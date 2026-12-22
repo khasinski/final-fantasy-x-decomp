@@ -13,7 +13,7 @@ long func_002F2078(const char *s, char **end, int base);
 unsigned long func_002F76E0(const char *s, char **end, int base);
 int func_002F5D70(void *buf, int size, int count, W11File *fp);
 int ungetc(int c, W11File *fp);
-double func_002ED078(const char *s);
+double atof(const char *s);
 
 #define VF_LONG 0x01
 #define VF_LONGDBL 0x02
@@ -551,7 +551,7 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
             if ((flags & VF_SUPPRESS) == 0) {
                 double res;
                 *p = 0;
-                res = func_002ED078(buf);
+                res = atof(buf);
                 if (flags & VF_LONG) {
                     *VF_VA_ARG(ap, double *) = res;
                 } else if (flags & VF_LONGDBL) {
@@ -617,7 +617,7 @@ char *func_002F4578(char *tab, char *fmt)
     }
 }
 
-int func_002F4680(const char *fmt, void *ap)
+int vprintf(const char *fmt, void *ap)
 {
     return func_002F2250(D_005681A4->_stdout, fmt, ap);
 }
@@ -636,7 +636,7 @@ int func_002F46B0(char *buf, const char *fmt, void *ap)
     return ret;
 }
 
-long func_002F4708(W11Reent *ptr, int fd, const void *buf, int n)
+long _write_r(W11Reent *ptr, int fd, const void *buf, int n)
 {
     int r;
 
@@ -660,7 +660,7 @@ int func_002F4768(W11File *fp)
         if (fp->_flags & 4) {
             if (fp->_ub_base != 0) {
                 if (fp->_ub_base != fp->_ubuf) {
-                    func_002ED6D8(fp->_data, fp->_ub_base);
+                    _free_r(fp->_data, fp->_ub_base);
                 }
                 fp->_ub_base = 0;
             }
@@ -682,7 +682,7 @@ int func_002F4768(W11File *fp)
     return 0;
 }
 
-int func_002F4878(void *ptr, int a)
+int _close_r(void *ptr, int a)
 {
     W11Reent *re = ptr;
     int r;
@@ -697,7 +697,7 @@ int func_002F4878(void *ptr, int a)
     return r;
 }
 
-int func_002F48D0(W11Bigint *b, W11Bigint *S)
+int quorem(W11Bigint *b, W11Bigint *S)
 {
     int n;
     int borrow, y;
@@ -783,7 +783,7 @@ W11Bigint *_d2b(W11Reent *ptr, double _d, int *e, int *bits);
 #define dtoa_dval(x) ((x).value)
 #define dtoa_Bcopy(x, y) func_002EEF1C((char *)&(x)->_sign, (char *)&(y)->_sign, (y)->_wds * sizeof(u32) + 2 * sizeof(int))
 
-char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt, int *sign, char **rve)
+char *_dtoa_r(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt, int *sign, char **rve)
 {
     int bbits, b2, b5, be, dig, i, ieps, ilim, ilim0, ilim1,
         j, j1, k, k0, k_check, leftright, m2, m5, s2, s5,
@@ -800,7 +800,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
     if (ptr->_result) {
         ptr->_result->_k = ptr->_result_k;
         ptr->_result->_maxwds = 1 << ptr->_result_k;
-        func_002F64A0(ptr, ptr->_result);
+        _Bfree(ptr, ptr->_result);
         ptr->_result = 0;
     }
 
@@ -1082,7 +1082,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
             if (m5 > 0) {
                 mhi = _pow5mult(ptr, mhi, m5);
                 b1 = func_002F68B0(ptr, mhi, b);
-                func_002F64A0(ptr, b);
+                _Bfree(ptr, b);
                 b = b1;
             }
             if ((j = b5 - m5)) {
@@ -1161,11 +1161,11 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
         }
 
         for (i = 1;; i++) {
-            dig = func_002F48D0(b, S) + '0';
+            dig = quorem(b, S) + '0';
             j = func_002F6D58(b, mlo);
             delta = func_002F6DC0(ptr, S, mhi);
             j1 = delta->_sign ? 1 : func_002F6D58(b, delta);
-            func_002F64A0(ptr, delta);
+            _Bfree(ptr, delta);
             if (j1 == 0 && !mode && !(dtoa_word1(d) & 1)) {
                 if (dig == '9') {
                     goto round_9_up; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1210,7 +1210,7 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
         }
     } else {
         for (i = 1;; i++) {
-            *s++ = dig = func_002F48D0(b, S) + '0';
+            *s++ = dig = quorem(b, S) + '0';
             if (i >= ilim) {
                 break;
             }
@@ -1236,15 +1236,15 @@ char *func_002F4AE8(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt,
         s++;
     }
 ret:
-    func_002F64A0(ptr, S);
+    _Bfree(ptr, S);
     if (mhi) {
         if (mlo && mlo != mhi) {
-            func_002F64A0(ptr, mlo);
+            _Bfree(ptr, mlo);
         }
-        func_002F64A0(ptr, mhi);
+        _Bfree(ptr, mhi);
     }
 ret1:
-    func_002F64A0(ptr, b);
+    _Bfree(ptr, b);
     *s = 0;
     *decpt = k + 1;
     if (rve) {

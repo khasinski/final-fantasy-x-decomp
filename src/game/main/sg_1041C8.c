@@ -61,7 +61,7 @@ void func_00104358(void) {
     }
     sceGsSetDefLoadImage(&sp, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
-    func_002DAC50(&sp, D_0057D690);
+    sceGsExecLoadImage(&sp, D_0057D690);
     func_002DA610(0, 0);
 }
 

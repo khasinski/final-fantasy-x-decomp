@@ -5,7 +5,7 @@
 #include "ffx/menu_caption.h"
 #include "ffx/yi_snd_req.h"
 
-int func_002F4680(const char *fmt, void *ap);
+int vprintf(const char *fmt, void *ap);
 char *func_002F0458(char *s, int c);
 char *func_002F0DD0(char *s, int c);
 
@@ -136,7 +136,7 @@ int func_0017A508(const char *fmt, ...)
     char *ap;
 
     R4_VA_START(ap, fmt);
-    return func_002F4680(fmt, ap);
+    return vprintf(fmt, ap);
 }
 
 /* Padding before the embedded font bitmap. */

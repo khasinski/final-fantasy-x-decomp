@@ -914,8 +914,8 @@ extern u32 D_00327800[];
 extern u8 D_00338260[];
 extern u8 D_0033CA20[];
 extern u8 D_00355630[];
-void func_002DD128(void *);
-void func_002DCE38(void *, const void *, const void *);
+void sceVu0UnitMatrix(void *);
+void sceVu0MulMatrix(void *, const void *, const void *);
 void func_0025CB68(void)
 {
     float modelMatrix[16] __attribute__((aligned(16)));
@@ -2454,8 +2454,8 @@ void AbmapDrawBoard(void)
     MMI_ZERO_MAT4(placementMatrix);
     placementMatrix[14] = 16640.0f;
     placementMatrix[15] = 1.0f;
-    func_002DD128(modelMatrix);
-    func_002DCE38(view, (u8 *)(*manager) + 0x113D0, modelMatrix);
+    sceVu0UnitMatrix(modelMatrix);
+    sceVu0MulMatrix(view, (u8 *)(*manager) + 0x113D0, modelMatrix);
     if (((menu->options.flags >> 14) & 3) != 2) {
         param.drawId = 0x44;
         op1_md_draw((OmdH *)D_0033CA20, &param);

@@ -293,7 +293,7 @@ typedef struct YiSys5468 {
 extern u64 D_0056C300[2];
 extern const float D_0056C310;
 extern const float D_0056C314;
-void func_002DD610(void *, float, float, float, float, float, float, float, float, float);
+void sceVu0ViewScreenMatrix(void *, float, float, float, float, float, float, float, float, float);
 void yiPkUnpackMatrixDma(V2Blk40 *, R2Qw *, int);
 void yiRender_setupparamVU1(Sys597F00 *);
 void yiRender_setupparamGS(Sys597F00 *);
@@ -347,7 +347,7 @@ void func_00175468(Sys597F00 *s0, int a1, int a2, int a3)
     *(YiBlk10 *)s->v68170 = *(YiBlk10 *)v10;
     ((float *)s->v68170)[3] = -1.0f;
 
-    func_002DD610(&s->m67F50, 512.0f, 1.0f, 0.47f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 2.0f, 65536.0f);
+    sceVu0ViewScreenMatrix(&s->m67F50, 512.0f, 1.0f, 0.47f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 2.0f, 65536.0f);
 
     s->m67F90 = *(V2Blk40 *)m30;
     s->m67FD0 = *(V2Blk40 *)m30;
@@ -509,7 +509,7 @@ void yiRender_updatematrixp(YiRender5C08 *s)
     yiPkUnpackMatrix(&s->m680D0, s->pkt67E00, 0x18);
     yiPkUnpackMatrix(&s->m68110, s->pkt67E60, 0x1C);
     yiPkUnpackMatrix(&s->m68090, s->pkt67EC0, 0x20);
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[0] = s->f68210;
     m[5] = s->f68214;
     m[10] = s->f68218;
@@ -550,7 +550,7 @@ void yiRender_resetobj(Sys597F00 *sys)
     }
     s->f68240[0] = s->f68240[1] = s->f68240[2] = s->f68240[3] = 0.0f;
     s->f68230[0] = s->f68230[1] = s->f68230[2] = s->f68230[3] = 1.0f;
-    func_002DD128(&s->m68050);
+    sceVu0UnitMatrix(&s->m68050);
     yiRender_setupparamVU1(sys);
     yiRender_setupparamGS(sys);
     yiAnimInfo_init(&s->anim9F1FC);
@@ -1072,24 +1072,24 @@ void yiRender_draw(void *p, int v)
     func_00175270((YiRenderBCB *)s);
     s->wBCB3C = 0;
     s->pBCB34 = s->pBCB30;
-    func_002DCE38(m50, s->m67F50, s->m67F90);
+    sceVu0MulMatrix(m50, s->m67F50, s->m67F90);
     _r778_func_00176138(s->f68390, s->f683A0);
-    func_002DD128(m90);
+    sceVu0UnitMatrix(m90);
     m90[0] = s->f68210[0];
     m90[5] = s->f68210[1];
     m90[10] = s->f68210[2];
-    func_002DCE38(m90, s->m67F90, m90);
+    sceVu0MulMatrix(m90, s->m67F90, m90);
     __asm__ volatile("lqc2     $vf1, 0x0(%0)\n"
                      "lqc2     $vf2, 0x10(%0)\n"
                      "lqc2     $vf3, 0x20(%0)\n"
                      "lqc2     $vf4, 0x30(%0)"
                      :
                      : "r"(m90));
-    func_002DD128(m90);
+    sceVu0UnitMatrix(m90);
     m90[0] = s->f68210[0];
     m90[5] = s->f68210[1];
     m90[10] = s->f68210[2];
-    func_002DCE38(m110, s->m67F90, m90);
+    sceVu0MulMatrix(m110, s->m67F90, m90);
     r778_pkt(s, _r778_D_0030E950);
     r778_pkt(s, _r778_D_00579B00);
     r778_pkt(s, s->pkt677C0[v]);
@@ -1173,8 +1173,8 @@ void yiRender_draw(void *p, int v)
         if (!((s->w67F24 >> s->ent[i].h84) & 1)) {
             continue;
         }
-        func_002DCE38(m90, s->ent[i].m10, s->m67DB0);
-        func_002DCE38(m90, s->m67F90, m90);
+        sceVu0MulMatrix(m90, s->ent[i].m10, s->m67DB0);
+        sceVu0MulMatrix(m90, s->m67F90, m90);
         __asm__ volatile("lqc2     $vf1, 0x0(%0)\n"
                          "lqc2     $vf2, 0x10(%0)\n"
                          "lqc2     $vf3, 0x20(%0)\n"

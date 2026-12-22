@@ -199,7 +199,7 @@ extern volatile u8 D_00567EB1;
 extern u8 D_00567EB2;
 extern volatile u8 D_00567EB3;
 extern W11Reent *D_005681A4; /* newlib _impure_ptr (_REENT): printf, strtod, strtol, fflush(NULL) all go through it */
-extern int D_00568E7C; /* kernel semaphore id stored from CreateSema and passed to func_002F8420/func_002F8400 */
+extern int D_00568E7C; /* kernel semaphore id stored from CreateSema and passed to WaitSema/SignalSema */
 extern s32 D_0056A3C8;
 extern s32 D_0056A408;
 extern s8 D_00576479;
@@ -358,7 +358,7 @@ extern SqsMusicHeader D_00580E80;
 extern u8 D_00588E80[];
 extern AtelRumbleBank D_00588EC0;
 extern s32 D_0058CEC0;
-extern struct W3Whole D_0065FD40; /* DEBT(NAME): guess: global object operated on by func_002DD0C0 */
+extern struct W3Whole D_0065FD40; /* DEBT(NAME): guess: global object operated on by sceVu0CopyMatrix */
 extern s32 D_0065FF40;
 extern s32 D_0065FF70;
 extern BattleSoundBank *D_0065FF74;

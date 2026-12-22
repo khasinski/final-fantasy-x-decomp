@@ -198,7 +198,7 @@ void set_movie_matrix_sub(S58FE54 *a)
 }
 
 float func_002E8AB0(float);
-void func_002DD610(float *, float, float, float, float, float, float, float, float, float);
+void sceVu0ViewScreenMatrix(float *, float, float, float, float, float, float, float, float, float);
 
 void func_00254730(float *a0, int a1, int a2, S58FE54 *a3)
 {
@@ -228,7 +228,7 @@ void func_00254730(float *a0, int a1, int a2, S58FE54 *a3)
     }
     d = a3->f50510;
     sx = f20 / ((d + d) * t);
-    func_002DD610(a3->m1, d, sx, sx * aspect,
+    sceVu0ViewScreenMatrix(a3->m1, d, sx, sx * aspect,
         scr->f20, scr->f24,
         scr->f00, scr->f04,
         scr->f08, scr->f0C);

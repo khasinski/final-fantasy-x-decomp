@@ -6,4 +6,4 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-void func_002DC188(void) { int status; VU0_CFC2_NI(status, 28); status |= 2; VU0_CTC2_NI(28, status); }
+void sceDevVu0Reset(void) { int status; VU0_CFC2_NI(status, 28); status |= 2; VU0_CTC2_NI(28, status); }

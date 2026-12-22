@@ -490,9 +490,9 @@ float op_deg_get(float *dist, float x0, float y0, float x1, float y1)
 
 extern float D_004F4120[4];
 extern float D_004F4130[4];
-void func_002DCE80(void *a, void *b, void *c);
+void sceVu0OuterProduct(void *a, void *b, void *c);
 
-void func_002DD080(void *dst, void *a, void *b);
+void sceVu0TransMatrix(void *dst, void *a, void *b);
 
 /* Builds a frame whose third row is c and multiplies it into b. */
 int op_vector_m(float *a, void *b, float *c)
@@ -518,16 +518,16 @@ int op_vector_m(float *a, void *b, float *c)
     }
     __asm__ volatile("nop");
     if (nz) {
-        func_002DCE80(t, D_004F4120, c);
+        sceVu0OuterProduct(t, D_004F4120, c);
     } else {
-        func_002DCE80(t, D_004F4130, c);
+        sceVu0OuterProduct(t, D_004F4130, c);
     }
-    func_002DD128(m);
-    func_002DCEC8(m[0], t);
-    func_002DCEC8(m[2], c);
-    func_002DCE80(m[1], m[2], m[0]);
+    sceVu0UnitMatrix(m);
+    sceVu0Normalize(m[0], t);
+    sceVu0Normalize(m[2], c);
+    sceVu0OuterProduct(m[1], m[2], m[0]);
     /* DEBT(TYPE): Callers read an int result, but the original leaves v0 from the multiply. */
-    func_002DD080(pa, m, pb);
+    sceVu0TransMatrix(pa, m, pb);
 }
 
 int op_vector_m_to(float *a, void *b, void *c)

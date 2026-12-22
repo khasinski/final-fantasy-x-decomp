@@ -415,7 +415,7 @@ void func_00124D40(void)
 
 void func_00124D70(s32 prio)
 {
-    func_002F8270(func_002F82D0(), prio);
+    ChangeThreadPriority(GetThreadId(), prio);
 }
 
 void func_00124DA0(void)
@@ -487,7 +487,7 @@ void func_00124F18(int a)
     FlushCache(0);
     SYNC();
     SYNC_P();
-    p = func_002DB6D8(1);
+    p = sceDmaGetChan(1);
     p->chcr.word |= 0x40;
     sceDmaSend(p, (void *)a);
 }

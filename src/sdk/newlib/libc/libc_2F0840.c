@@ -42,7 +42,7 @@ double _ratio(W11Bigint *a, W11Bigint *b);
 #define dval(x) ((x).value)
 #define Bcopy(x, y) func_002EEF1C((char *)&(x)->_sign, (char *)&(y)->_sign, (y)->_wds * sizeof(u32) + 2 * sizeof(int))
 
-double func_002F0E20(W11Reent *ptr, const char *s00, char **se)
+double _strtod_r(W11Reent *ptr, const char *s00, char **se)
 {
     int bb2, bb5, bbe, bd2, bd5, bbbits, bs2, c, dsign, e1, esign, i, j,
         k, nd, nd0, nf, nz, nz0, sign;
@@ -322,7 +322,7 @@ dig_done:
         if (bb5 > 0) {
             bs = _pow5mult(ptr, bs, bb5);
             bb1 = func_002F68B0(ptr, bs, bb);
-            func_002F64A0(ptr, bb);
+            _Bfree(ptr, bb);
             bb = bb1;
         }
         if (bb2 > 0) {
@@ -441,17 +441,17 @@ dig_done:
             }
         }
     cont:
-        func_002F64A0(ptr, bb);
-        func_002F64A0(ptr, bd);
-        func_002F64A0(ptr, bs);
-        func_002F64A0(ptr, delta);
+        _Bfree(ptr, bb);
+        _Bfree(ptr, bd);
+        _Bfree(ptr, bs);
+        _Bfree(ptr, delta);
     }
 retfree:
-    func_002F64A0(ptr, bb);
-    func_002F64A0(ptr, bd);
-    func_002F64A0(ptr, bs);
-    func_002F64A0(ptr, bd0);
-    func_002F64A0(ptr, delta);
+    _Bfree(ptr, bb);
+    _Bfree(ptr, bd);
+    _Bfree(ptr, bs);
+    _Bfree(ptr, bd0);
+    _Bfree(ptr, delta);
 ret:
     if (se) {
         *se = (char *)s;
@@ -467,21 +467,21 @@ ret:
 
 double func_002F1D20(const char *s, char **end)
 {
-    return func_002F0E20(D_005681A4, s, end);
+    return _strtod_r(D_005681A4, s, end);
 }
 
-float func_002F1D50(const char *s, char **end)
+float strtodf(const char *s, char **end)
 {
     return (float)func_002F1D20(s, end);
 }
 
 char *func_002F1D78(char *s, const char *delim)
 {
-    return func_002F1DA0(s, delim, &D_005681A4->_strtok_last);
+    return strtok_r(s, delim, &D_005681A4->_strtok_last);
 }
 
 /* strtok_r; the gotos are those of the BSD source */
-char *func_002F1DA0(char *s, const char *delim, char **lasts)
+char *strtok_r(char *s, const char *delim, char **lasts)
 {
     char *spanp;
     int c, sc;
@@ -519,7 +519,7 @@ cont:
     }
 }
 
-long func_002F1E40(W11Reent *rptr, const char *nptr, char **endptr, int base)
+long _strtol_r(W11Reent *rptr, const char *nptr, char **endptr, int base)
 {
     const char *s = nptr;
     unsigned long acc;
@@ -580,10 +580,10 @@ long func_002F1E40(W11Reent *rptr, const char *nptr, char **endptr, int base)
 
 long func_002F2078(const char *s, char **end, int base)
 {
-    return func_002F1E40(D_005681A4, s, end, base);
+    return _strtol_r(D_005681A4, s, end, base);
 }
 
-int func_002F20B0(W11Reent *ptr, int fd)
+int _system_r(W11Reent *ptr, int fd)
 {
     if (fd == 0) {
         return 0;
@@ -594,7 +594,7 @@ int func_002F20B0(W11Reent *ptr, int fd)
 
 int func_002F20E8(int fd)
 {
-    return func_002F20B0(D_005681A4, fd);
+    return _system_r(D_005681A4, fd);
 }
 
 int func_002F2110(int c)

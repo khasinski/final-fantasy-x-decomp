@@ -11,7 +11,7 @@ void func_00188D98(s32 arg0, s32 arg1) {
 
     Sg_MFIFOSync();
     func_002DA610(0, 0);
-    temp_2 = func_002DB6D8(2);
+    temp_2 = sceDmaGetChan(2);
     sceDmaSync(temp_2, 0, 0x100);
     temp_2->chcr.bytes[0] |= 1;
     *(u8 *)(temp_2) |= 0x40;
@@ -83,7 +83,7 @@ typedef struct YiMat4 { /* DEBT(TYPE): 8-byte aligned 4x4 matrix (copied with ld
 } __attribute__((aligned(8))) YiMat4;
 
 extern const YiVec4 D_0056D140;
-void func_002DCF48(void *dst, void *src);
+void sceVu0InversMatrix(void *dst, void *src);
 
 float func_00188F48(Sys597F00 *s) {
     YiMat4 m;
@@ -93,8 +93,8 @@ float func_00188F48(Sys597F00 *s) {
     v = D_0056D140;
     v.y = -s->fC0DE4;
     *(YiMat4 *)&m = *(YiMat4 *)&s->m67F90;
-    func_002DCF48(&m, &m);
-    func_002DCE08(&out, &m, &v);
+    sceVu0InversMatrix(&m, &m);
+    sceVu0ApplyMatrix(&out, &m, &v);
     return (out.y / ((208.0f / s->f68390) * 64.0f)) * 208.0f - 208.0f;
 }
 
@@ -148,7 +148,7 @@ typedef struct YiGridV { /* DEBT(TYPE): view of scratchpad vertex j: rgba[9], st
 
 
 void Sg_MFIFOSync(void);
-float func_002E95C8(float x, float y); /* fmodf */
+float fmodf(float x, float y); /* fmodf */
 #define YI_GRID(j) ((YiGridV *)(spr + (j) * 16))
 #define YI_GRID2(j) ((YiGridV *)(spr + ((j) << 4)))
 
@@ -280,8 +280,8 @@ void yiScreff_draw(Sys597F00 *s)
         b = (float)(i * 64) * (s->fC0DFC * 3.0f) + -s->fC0DE8 * 3.0f;
         yi_gs_tag(p, 0, 0x302E4000, 0x512);
         tag = p++;
-        a = func_002E95C8(u0, 6.2831855f);
-        b = func_002E95C8(b, 6.2831855f);
+        a = fmodf(u0, 6.2831855f);
+        b = fmodf(b, 6.2831855f);
         if (i == 0) {
             for (j = 0; j < 9; j++) {
                 xi = i * 64;
@@ -296,7 +296,7 @@ void yiScreff_draw(Sys597F00 *s)
                 if (ph > 3.141592653589793) {
                     ph -= 6.283185307179586;
                 }
-                ph2 = func_002E95C8((float)(j * 52) * (s->fC0DFC * 3.0f) + -s->fC0DEC * 3.0f, 6.2831855f);
+                ph2 = fmodf((float)(j * 52) * (s->fC0DFC * 3.0f) + -s->fC0DEC * 3.0f, 6.2831855f);
                 ss += func_002E89C0(b) * s->fC0E00 / 3.0f * alpha;
                 tt += func_002E89C0(ph2) * s->fC0E00 / 3.0f * alpha;
                 ph2 += step;
@@ -337,12 +337,12 @@ void yiScreff_draw(Sys597F00 *s)
         }
         u0 = (float)((i + 1) * 64) * s->fC0DFC + s->fC0DE8;
         b = (float)((i + 1) * 64) * (s->fC0DFC * 3.0f) + -s->fC0DE8 * 3.0f;
-        a = func_002E95C8(u0, 6.2831855f);
-        b = func_002E95C8(b, 6.2831855f);
+        a = fmodf(u0, 6.2831855f);
+        b = fmodf(b, 6.2831855f);
         ph = s->fC0DEC;
         ph2 = -ph * 3.0f;
-        ph = func_002E95C8(ph, 6.2831855f);
-        ph2 = func_002E95C8(ph2, 6.2831855f);
+        ph = fmodf(ph, 6.2831855f);
+        ph2 = fmodf(ph2, 6.2831855f);
         for (j = 0; j < 9; j++) {
             if (s->wC0DE0 & 1) {
                 if (!(s->wC0DE0 & 2)) {
@@ -477,7 +477,7 @@ void yiScreff_draw(Sys597F00 *s)
     s->fC0DE8 += s->fC0DF8 * 1.5;
     s->wC0E10++;
     s->fC0DEC += s->fC0DF8;
-    *(u8 *)func_002DB6D8(2) &= 0xBF;
+    *(u8 *)sceDmaGetChan(2) &= 0xBF;
 }
 
 void func_0018A4E8(void)

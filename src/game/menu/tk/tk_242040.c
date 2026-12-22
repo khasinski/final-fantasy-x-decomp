@@ -40,7 +40,7 @@ void MenuMain_LoadVramBlock(void *n, int y, int h)
     sceGsSetDefLoadImage(&D_0069BC70, (s16)(y / 64), 8, 0, 0, 0, 0x200, (s16)(h / 2048));
     FlushCache(0);
     func_002DA610(0, 0);
-    func_002DAC50(&D_0069BC70, n);
+    sceGsExecLoadImage(&D_0069BC70, n);
     func_002DA610(0, 0);
 }
 
@@ -58,7 +58,7 @@ void func_00242258(void *n, int y, int size)
     sceGsSetDefLoadImage(&D_0069BC70, (s16)(y / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
     FlushCache(0);
     func_002DA610(0, 0);
-    func_002DAC50(&D_0069BC70, n);
+    sceGsExecLoadImage(&D_0069BC70, n);
     func_002DA610(0, 0);
 }
 
@@ -67,7 +67,7 @@ void func_00242300(void *n, int y)
     sceGsSetDefLoadImage(&D_0069BC70, (s16)(y / 64), 4, 0x13, 0, 0, 0x100, 0x100);
     FlushCache(0);
     func_002DA610(0, 0);
-    func_002DAC50(&D_0069BC70, n);
+    sceGsExecLoadImage(&D_0069BC70, n);
     func_002DA610(0, 0);
 }
 
@@ -1169,7 +1169,7 @@ void TkMn2DrawScreenStrips(int a0, int a1, int a2, int a3)
         sceGsSetDefLoadImage(&D_0069BC70, (s16)(0x68000 / 64), 8, 1, 0, 0, 0x200, (s16)(size / 0x600));
         FlushCache(0);
         func_002DA610(0, 0);
-        func_002DAC50(&D_0069BC70, src);
+        sceGsExecLoadImage(&D_0069BC70, src);
         func_002DA610(0, 0);
         src += 0xC000;
         func_00225DE0(a2, y, a0, a1);
@@ -1221,7 +1221,7 @@ void func_002449E0(SgDBuffDc *env, int i)
     unsigned long disp;
 
     FlushCache(0);
-    func_002DB640(env, i);
+    sceGsSwapDBuffDc(env, i);
     e = &env->disp[i & 1];
     disp = e->display;
     GS_PMODE = e->pmode | 0x8021;

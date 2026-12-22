@@ -4,12 +4,12 @@
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
 #define sceTtyWrite sceTtyWrite_orig
-#define func_002F9C00 func_002F9C00_orig
+#define deci2Putchar deci2Putchar_orig
 #include "ffx/platform_libc_ext.h"
 #undef sceTtyWrite
-#undef func_002F9C00
+#undef deci2Putchar
 int sceTtyWrite(const char *src, int len);
-void func_002F9C00(int c);
+void deci2Putchar(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
 
@@ -35,7 +35,7 @@ int func_002F9318(int c)
     D_00791A38.count = i + 1;
     D_00791A38.ent[i].flag = 0;
     D_00791A38.ent[i].c = t;
-    func_002F8410(D_00791A30);
+    iSignalSema(D_00791A30);
     return t;
 }
 
@@ -50,7 +50,7 @@ int func_002F93B0(u32 c)
     D_00791A38.count = i + 1;
     D_00791A38.ent[i].flag = 1;
     D_00791A38.ent[i].c = c;
-    func_002F8410(D_00791A30);
+    iSignalSema(D_00791A30);
     return c;
 }
 
@@ -72,11 +72,11 @@ int func_002F9430(int c)
     D_00791A38.count = i + 1;
     D_00791A38.ent[i].flag = 2;
     D_00791A38.ent[i].c = t;
-    func_002F8410(D_00791A30);
+    iSignalSema(D_00791A30);
     return t;
 }
 
-int func_002F94C8(u16 a, int b, int c)
+int sceDeci2Open(u16 a, int b, int c)
 {
     G4SifReq req;
 
@@ -87,12 +87,12 @@ int func_002F94C8(u16 a, int b, int c)
     return Deci2Call(1, &req);
 }
 
-int func_002F9510(int a)
+int sceDeci2Close(int a)
 {
     return Deci2Call(2, &a);
 }
 
-int func_002F9538(int a, s8 b)
+int sceDeci2ReqSend(int a, s8 b)
 {
     W11Args2 args;
 
@@ -101,12 +101,12 @@ int func_002F9538(int a, s8 b)
     return Deci2Call(3, &args);
 }
 
-int func_002F9568(int a)
+int sceDeci2Poll(int a)
 {
     return Deci2Call(4, &a);
 }
 
-int func_002F9590(int a, int b, u16 c)
+int sceDeci2ExRecv(int a, int b, u16 c)
 {
     W11Args3 args;
 
@@ -116,7 +116,7 @@ int func_002F9590(int a, int b, u16 c)
     return Deci2Call(-5, &args);
 }
 
-int func_002F95C8(int a, int b, u16 c)
+int sceDeci2ExSend(int a, int b, u16 c)
 {
     W11Args3 args;
 
@@ -126,7 +126,7 @@ int func_002F95C8(int a, int b, u16 c)
     return Deci2Call(-6, &args);
 }
 
-int func_002F9600(int a, s8 b)
+int sceDeci2ExReqSend(int a, s8 b)
 {
     W11Args2 args;
 
@@ -135,17 +135,17 @@ int func_002F9600(int a, s8 b)
     return Deci2Call(-7, &args);
 }
 
-int func_002F9630(int a)
+int sceDeci2ExLock(int a)
 {
     return Deci2Call(-8, &a);
 }
 
-int func_002F9658(int a)
+int sceDeci2ExUnLock(int a)
 {
     return Deci2Call(-9, &a);
 }
 
-int func_002F9680(int a)
+int kputs(int a)
 {
     return Deci2Call(0x10, &a);
 }
@@ -194,7 +194,7 @@ extern char D_00578B48[];
 extern char D_00578B60[];
 extern char D_00578B78[];
 
-int func_002FA4A8(const char *fmt, ...);
+int kprintf(const char *fmt, ...);
 
 void sceTtyHandler(int type, int len, TtyState *st)
 {
@@ -205,11 +205,11 @@ void sceTtyHandler(int type, int len, TtyState *st)
     case 2:
         if (len != 0) {
             if ((u32)(st->rx_pos + len) > 0x140) {
-                func_002FA4A8(D_00578B20);
+                kprintf(D_00578B20);
             }
-            len = func_002F9590(st->sid, (int)(st->rx_buf + st->rx_pos), (u16)len);
+            len = sceDeci2ExRecv(st->sid, (int)(st->rx_buf + st->rx_pos), (u16)len);
             if (len < 0) {
-                func_002FA4A8(D_00578B48);
+                kprintf(D_00578B48);
             }
             st->rx_pos += len;
         } else {
@@ -222,9 +222,9 @@ void sceTtyHandler(int type, int len, TtyState *st)
         }
         break;
     case 3:
-        r = func_002F95C8(st->sid, (int)st->tx_ptr, (u16)st->tx_rem);
+        r = sceDeci2ExSend(st->sid, (int)st->tx_ptr, (u16)st->tx_rem);
         if (r < 0) {
-            func_002FA4A8(D_00578B60, r);
+            kprintf(D_00578B60, r);
             st->busy = 0;
         } else {
             st->tx_ptr += r;
@@ -233,7 +233,7 @@ void sceTtyHandler(int type, int len, TtyState *st)
         break;
     case 4:
         if (st->tx_rem != 0) {
-            func_002FA4A8(D_00578B78, st->tx_rem);
+            kprintf(D_00578B78, st->tx_rem);
         }
         st->busy = 0;
         break;
@@ -255,7 +255,7 @@ int sceTtyWrite(const char *src, int len)
     if (st->busy != 0) {
         return -1;
     }
-    func_00300280();
+    DIntr();
     pkt = (u8 *)((u32)D_00791FC0 | 0x20000000);
     st->busy = 1;
     st->tx_ptr = pkt;
@@ -277,15 +277,15 @@ int sceTtyWrite(const char *src, int len)
     }
     D_00791F90.tx_rem = out + 0xC;
     *(u16 *)pkt = D_00791F90.tx_rem;
-    if (func_002F9538(D_00791F90.sid, (s8)pkt[7]) < 0) {
+    if (sceDeci2ReqSend(D_00791F90.sid, (s8)pkt[7]) < 0) {
         *(int *)&D_00791F90.busy = 0;
-        func_003002C8();
+        EIntr();
         return -1;
     }
     while (D_00791F90.busy != 0) {
-        ((void (*)(int))func_002F9568)(D_00791F90.sid);
+        ((void (*)(int))sceDeci2Poll)(D_00791F90.sid);
     }
-    func_003002C8();
+    EIntr();
     return sent;
 }
 
@@ -323,7 +323,7 @@ int sceTtyInit(void)
     u8 *pkt;
 
     FlushCache(0);
-    D_00791F90.sid = func_002F94C8(0x210, (int)&D_00791F90, (int)sceTtyHandler);
+    D_00791F90.sid = sceDeci2Open(0x210, (int)&D_00791F90, (int)sceTtyHandler);
     if (D_00791F90.sid < 0) {
         return 0;
     }
@@ -342,7 +342,7 @@ int sceTtyInit(void)
     return 1;
 }
 
-int func_002F9BC8(int c)
+int kputchar(int c)
 {
     while (*(volatile u32 *)0x1000F130 & 0x8000) { /* volatile: EE SIO_ISR (HW MMIO) */
     }
@@ -350,36 +350,36 @@ int func_002F9BC8(int c)
     return c;
 }
 
-void func_002F9C00(int c)
+void deci2Putchar(int c)
 {
     if (D_00568DE4 >= 0x7E) {
         D_00568DE4 = 0;
         D_00792240[0x7F] = 0;
-        func_002F9680((int)D_00792240);
+        kputs((int)D_00792240);
     }
     if (c == '\n') {
         int i = D_00568DE4;
         D_00568DE4 = 0;
         D_00792240[i] = c;
         D_00792240[i + 1] = 0;
-        func_002F9680((int)D_00792240);
+        kputs((int)D_00792240);
     } else {
         D_00792240[D_00568DE4++] = c;
     }
 }
 
-void func_002F9CB0(int c)
+void serialPutchar(int c)
 {
     if (c == '\n') {
-        func_002F9BC8('\r');
-        func_002F9BC8('\n');
+        kputchar('\r');
+        kputchar('\n');
     } else {
-        func_002F9BC8(c);
+        kputchar(c);
     }
 }
 
 /* double to int for the printf code: 2-bit rounding of the shifted mantissa, 9999 when too large */
-int func_002F9CE8(unsigned long x)
+int ftoi(unsigned long x)
 {
     long e;
 
@@ -412,7 +412,7 @@ extern char D_00578B98[];
 extern char D_00578BA0[];
 unsigned long func_003003B0(double);
 
-void func_002F9D78(double x)
+void printfloat(double x)
 {
     int exp = 0;
     int d;
@@ -432,12 +432,12 @@ void func_002F9D78(double x)
             exp++;
         }
     }
-    d = func_002F9CE8(func_003003B0(x * 1000000.0));
-    func_002FA4A8(D_00578B90, d);
+    d = ftoi(func_003003B0(x * 1000000.0));
+    kprintf(D_00578B90, d);
     if (exp >= 0) {
-        func_002FA4A8(D_00578B98, exp);
+        kprintf(D_00578B98, exp);
     } else {
-        func_002FA4A8(D_00578BA0, exp);
+        kprintf(D_00578BA0, exp);
     }
 }
 long func_002E9C38(long, long);
@@ -622,7 +622,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                 if (fv == 0.0f) {
                     ((void (*)(int))D_00568DE8)('0');
                 } else {
-                    func_002F9D78((double)fv);
+                    printfloat((double)fv);
                 }
                 break;
             }
@@ -662,7 +662,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
 
 /* Module: EE kernel/syscall wrapper library, SIO, misc libc */
 
-int func_002FA4A8(const char *fmt, ...)
+int kprintf(const char *fmt, ...)
 {
     void *ap;
 
@@ -670,7 +670,7 @@ int func_002FA4A8(const char *fmt, ...)
     return func_002F9EE0(fmt, ap);
 }
 
-int func_002FA4E0(const char *fmt, ...)
+int scePrintf(const char *fmt, ...)
 {
     void *ap;
     void *old;
@@ -678,32 +678,32 @@ int func_002FA4E0(const char *fmt, ...)
 
     R7_VA_START(ap, fmt, 7);
     old = D_00568DE8;
-    D_00568DE8 = func_002F9C00;
+    D_00568DE8 = deci2Putchar;
     ret = func_002F9EE0(fmt, ap);
     D_00568DE8 = old;
     return ret;
 }
 
-void func_002FA540(void *packet, void *context)
+void _set_sreg(void *packet, void *context)
 {
     SifCmdSetReg *cmd = packet;
     SifCmdState *state = context;
     state->sreg[cmd->index] = cmd->value;
 }
 
-void func_002FA560(void *packet, void *context)
+void _change_addr(void *packet, void *context)
 {
     SifCmdAddress *cmd = packet;
     SifCmdState *state = context;
     state->iopbuf = cmd->address;
 }
 
-int func_002FA570(int i)
+int sceSifGetSreg(int i)
 {
     return D_007924C0[i];
 }
 
-int func_002FA588(int i, int v)
+int sceSifSetSreg(int i, int v)
 {
     return D_007924C0[i] = v;
 }
@@ -716,7 +716,7 @@ SifCmdState *func_002FA5A8(void)
 /*
  * Adapted from the ICO decompilation (third-party code).
  *
- * func_002FA5B8 (sceSifInitCmd) and the shared command types are
+ * sceSifInitCmd (sceSifInitCmd) and the shared command types are
  * adapted from the ICO decompilation's sce/libkernl/sifcmd.c: renamed to this
  * project's names, using this unit's data declarations, and with the two
  * system handlers registered in this game's order.
@@ -726,7 +726,7 @@ SifCmdState *func_002FA5A8(void)
  * Copyright (c) 2026 the ico decompilation contributors).
  *
  * The licence notice is retained verbatim further down in this file, at
- * func_002FA8F8, which is adapted from the same source. That notice applies to
+ * _sceSifSendCmd, which is adapted from the same source. That notice applies to
  * these parts as well; it does not relicense the rest of this file or the
  * repository.
  */
@@ -741,18 +741,18 @@ int func_002F8F40(int ch);
  * not used, but the declaration matters: a call that returns a value sets $v0, and the compiler then keeps the next
  * temporary out of $v0. Declared void, $v0 and $v1 come out exchanged after the second call. */
 int sceSifSetReg(u32 reg, u32 val);
-int func_002FAAB0(void);
+int _sceSifCmdIntrHdlr(void);
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 
 
-void func_002FA5B8(void)
+void sceSifInitCmd(void)
 {
     SifCmdSlot *h;
     int i;
 
-    func_00300280();
+    DIntr();
     if (D_00568DEC != 0) {
-        func_003002C8();
+        EIntr();
         return;
     }
     D_00568DEC = 1;
@@ -774,11 +774,11 @@ void func_002FA5B8(void)
     for (i = 0; i < 32; i++) {
         D_007924C0[i] = 0;
     }
-    D_007923C0[0].fn = func_002FA560;
+    D_007923C0[0].fn = _change_addr;
     D_007923C0[0].data = &D_00792398;
-    D_007923C0[1].fn = func_002FA540;
+    D_007923C0[1].fn = _set_sreg;
     D_007923C0[1].data = &D_00792398;
-    func_003002C8();
+    EIntr();
     FlushCache(0);
     if (*(volatile u32 *)0x1000E010 & 0x20) { /* volatile: DMA D_STAT (HW MMIO) */
         *(volatile u32 *)0x1000E010 = 0x20; /* volatile: DMA D_STAT (HW MMIO) */
@@ -786,7 +786,7 @@ void func_002FA5B8(void)
     if ((*(volatile u32 *)0x1000C000 & 0x100) == 0) { /* volatile: DMA D5_CHCR (SIF0) (HW MMIO) */
         sceSifSetDChain();
     }
-    D_00792394 = AddDmacHandler(5, func_002FAAB0, 0);
+    D_00792394 = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
     func_002F8F40(5);
     D_00792398.iopbuf = sceSifGetReg(0x80000000);
     if (D_00792398.iopbuf != 0) {
@@ -804,14 +804,14 @@ void func_002FA5B8(void)
     func_002FAA30(SIF_CMD_INIT, &D_00792380, sizeof(D_00792380), 0, 0, 0);
 }
 
-void func_002FA838(void)
+void sceSifExitCmd(void)
 {
     func_002F8ED8(5);
     RemoveDmacHandler(5, D_00792394);
     D_00568DEC = 0;
 }
 
-SifCmdSlot *func_002FA870(SifCmdSlot *a, int b)
+SifCmdSlot *sceSifSetCmdBuffer(SifCmdSlot *a, int b)
 {
     SifCmdSlot *old = D_00792398.usrtbl;
 
@@ -820,7 +820,7 @@ SifCmdSlot *func_002FA870(SifCmdSlot *a, int b)
     return old;
 }
 
-SifCmdSlot *func_002FA888(SifCmdSlot *a, int b)
+SifCmdSlot *sceSifSetSysCmdBuffer(SifCmdSlot *a, int b)
 {
     SifCmdSlot *old = D_00792398.systbl;
 
@@ -829,7 +829,7 @@ SifCmdSlot *func_002FA888(SifCmdSlot *a, int b)
     return old;
 }
 
-void func_002FA8A0(u32 id, SifCmdHandler handler, void *data)
+void sceSifAddCmdHandler(u32 id, SifCmdHandler handler, void *data)
 {
     u32 offset = (id & 0x7fffffff) * sizeof(SifCmdSlot);
     SifCmdSlot *entry;
@@ -843,7 +843,7 @@ void func_002FA8A0(u32 id, SifCmdHandler handler, void *data)
     entry->data = data;
 }
 
-void func_002FA8D0(u32 id)
+void sceSifRemoveCmdHandler(u32 id)
 {
     u32 offset = (id & 0x7fffffff) * sizeof(SifCmdSlot);
     SifCmdSlot *entry;
@@ -859,10 +859,10 @@ void func_002FA8D0(u32 id)
 /*
  * Adapted from the ICO decompilation (third-party code; notice below).
  *
- * func_002FA8F8 (_sceSifSendCmd) and the shared command and DMA types
+ * _sceSifSendCmd (_sceSifSendCmd) and the shared command and DMA types
  * are adapted from the ICO decompilation's sce/libkernl/sifcmd.c, sifcmd.h
  * and sifrpc.h, using this project's names and shared types.
- * The notice applies to these parts and to func_002FA5B8 (sceSifInitCmd) and
+ * The notice applies to these parts and to sceSifInitCmd (sceSifInitCmd) and
  * the corresponding types in ffx/sif_command.h, which are adapted from the same source; it does
  * not relicense the rest of this file or the repository.
  *
@@ -891,7 +891,7 @@ void func_002FA8D0(u32 id)
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-int func_002FA8F8(u32 command, int flags, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
+int _sceSifSendCmd(u32 command, int flags, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
 {
     SifDmaTransfer dmat[2];
     SifCmdHeader *header;
@@ -911,7 +911,7 @@ int func_002FA8F8(u32 command, int flags, void *packet, int packetSize, void *so
         dmat[0].attributes.mode = SIF_DMA_NORMAL;
         count = 1;
         if (flags & 4) {
-            func_002FABD8(source, dataSize);
+            sceSifWriteBackDCache(source, dataSize);
         }
     } else {
         header->dsize = 0;
@@ -924,7 +924,7 @@ int func_002FA8F8(u32 command, int flags, void *packet, int packetSize, void *so
     header->psize = packetSize;
     dmat[count].attributes.mode = SIF_DMA_COMMAND;
     count++;
-    func_002FABD8(packet, packetSize);
+    sceSifWriteBackDCache(packet, packetSize);
     if (flags & 1) {
         return isceSifSetDma(dmat, count);
     }
@@ -933,16 +933,16 @@ int func_002FA8F8(u32 command, int flags, void *packet, int packetSize, void *so
 
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
 {
-    return func_002FA8F8(command, 0, packet, packetSize, source, iopAddress, dataSize);
+    return _sceSifSendCmd(command, 0, packet, packetSize, source, iopAddress, dataSize);
 }
 
-int func_002FAA70(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
+int isceSifSendCmd(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
 {
-    return func_002FA8F8(command, 1, packet, packetSize, source, iopAddress, dataSize);
+    return _sceSifSendCmd(command, 1, packet, packetSize, source, iopAddress, dataSize);
 }
 
 /* SIF command interrupt handler: copies the received packet out of the receive buffer and dispatches it. */
-int func_002FAAB0(void)
+int _sceSifCmdIntrHdlr(void)
 {
     u_long128 packet[7];
     SifCmdState *st;
@@ -952,7 +952,7 @@ int func_002FAAB0(void)
     int n; /* packet size, quad count, then the command id */
     int i;
 
-    func_003002C8();
+    EIntr();
     st = &D_00792398;
     header = (volatile SifCmdHeader *)st->sendbuf; /* volatile: uncached SIF DMA command buffer */
     n = header->psize;
@@ -989,4 +989,4 @@ int func_002FAAB0(void)
     return 0;
 }
 
-INCLUDE_HASM("sdk/libkernl/tty_2F9318", func_002FABD8);
+INCLUDE_HASM("sdk/libkernl/tty_2F9318", sceSifWriteBackDCache);

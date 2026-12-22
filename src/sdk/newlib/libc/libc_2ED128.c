@@ -16,34 +16,34 @@ int func_002ED128(W11File *fp)
     if (fp->_flags == 0) {
         return 0;
     }
-    r = fp->_flags & 8 ? func_002ED230(fp) : 0;
+    r = fp->_flags & 8 ? fflush(fp) : 0;
     if (fp->_close != 0 && fp->_close(fp->_cookie) < 0) {
         r = -1;
     }
     if (fp->_flags & 0x80) {
-        func_002ED6D8(fp->_data, fp->_bf_base);
+        _free_r(fp->_data, fp->_bf_base);
     }
     if (fp->_ub_base != 0) {
         if (fp->_ub_base != fp->_ubuf) {
-            func_002ED6D8(fp->_data, fp->_ub_base);
+            _free_r(fp->_data, fp->_ub_base);
         }
         fp->_ub_base = 0;
     }
     if (fp->_lb_base != 0) {
-        func_002ED6D8(fp->_data, fp->_lb_base);
+        _free_r(fp->_data, fp->_lb_base);
         fp->_lb_base = 0;
     }
     fp->_flags = 0;
     return r;
 }
 
-int func_002ED230(W11File *fp)
+int fflush(W11File *fp)
 {
     u8 *p;
     int n, t;
 
     if (fp == 0) {
-        return func_002EE058(D_005681A4, func_002ED230);
+        return _fwalk(D_005681A4, fflush);
     }
     V7_CHECK_INIT(fp);
     t = fp->_flags;
@@ -87,7 +87,7 @@ struct W11Glue *func_002ED390(W11Reent *d, int n)
     struct W11Glue *g;
     W11File *p;
 
-    g = func_002EE630(d, sizeof(*g) + n * sizeof(W11File));
+    g = _malloc_r(d, sizeof(*g) + n * sizeof(W11File));
     if (g == 0) {
         return 0;
     }
@@ -139,7 +139,7 @@ found:
 
 void _cleanup_r(W11Reent *r)
 {
-    func_002EE058(r, func_002ED230);
+    _fwalk(r, fflush);
 }
 
 void func_002ED4F0(void)
@@ -159,7 +159,7 @@ void func_002ED500(W11Reent *s)
     s->__sglue._iobs = &s->__sf[0];
 }
 
-W11File *func_002ED590(W11Reent *ptr, const char *file, const char *mode)
+W11File *_fopen_r(W11Reent *ptr, const char *file, const char *mode)
 {
     W11File *fp;
     int f;
@@ -171,7 +171,7 @@ W11File *func_002ED590(W11Reent *ptr, const char *file, const char *mode)
     if ((fp = func_002ED400(ptr)) == 0) {
         return 0;
     }
-    if ((f = func_002EF1A0(fp->_data, file, oflags, 0666)) < 0) {
+    if ((f = _open_r(fp->_data, file, oflags, 0666)) < 0) {
         fp->_flags = 0;
         return 0;
     }
@@ -183,14 +183,14 @@ W11File *func_002ED590(W11Reent *ptr, const char *file, const char *mode)
     fp->_seek = func_002F01F0;
     fp->_close = func_002F0258;
     if (fp->_flags & 0x100) {
-        func_002EDB68(fp, 0, 2);
+        fseek(fp, 0, 2);
     }
     return fp;
 }
 
 W11File *func_002ED670(const char *file, const char *mode)
 {
-    return func_002ED590(D_005681A4, file, mode);
+    return _fopen_r(D_005681A4, file, mode);
 }
 
 int func_002ED6A0(W11File *fp, const char *fmt, ...)
@@ -202,7 +202,7 @@ int func_002ED6A0(W11File *fp, const char *fmt, ...)
 }
 
 /* _free_r (dlmalloc fREe) */
-void func_002ED6D8(W11Reent *ptr, void *mem)
+void _free_r(W11Reent *ptr, void *mem)
 {
     V7MChunk *p;
     u32 hd;
@@ -235,7 +235,7 @@ void func_002ED6D8(W11Reent *ptr, void *mem)
         p->size = sz | 1;
         V7_TOP = p;
         if ((unsigned long)sz >= (unsigned long)D_005685B0) {
-            func_002ED9F8(ptr, D_005685B8);
+            _malloc_trim_r(ptr, D_005685B8);
         }
         func_002EF198(ptr);
         return;
@@ -302,11 +302,11 @@ void func_002ED6D8(W11Reent *ptr, void *mem)
 extern char *D_005685C0; /* sbrk_base */
 extern struct { int arena; } D_005685D8; /* current_mallinfo */
 struct W11Reent;
-u32 func_002EFF40(struct W11Reent *ptr, int a); /* _sbrk_r */
+u32 _sbrk_r(struct W11Reent *ptr, int a); /* _sbrk_r */
 unsigned long func_002EAC90(unsigned long a, unsigned long b); /* __udivdi3 */
-void func_002EE3D8(W11Reent *ptr, u32 nb); /* malloc_extend_top */
+void malloc_extend_top(W11Reent *ptr, u32 nb); /* malloc_extend_top */
 
-int func_002ED9F8(W11Reent *ptr, u32 pad)
+int _malloc_trim_r(W11Reent *ptr, u32 pad)
 {
     long top_size;
     long extra;
@@ -321,14 +321,14 @@ int func_002ED9F8(W11Reent *ptr, u32 pad)
         func_002EF198(ptr);
         return 0;
     }
-    current_brk = (void *)func_002EFF40(ptr, 0);
+    current_brk = (void *)_sbrk_r(ptr, 0);
     if (current_brk != (char *)V7_TOP + top_size) {
         func_002EF198(ptr);
         return 0;
     }
-    new_brk = (void *)func_002EFF40(ptr, -extra);
+    new_brk = (void *)_sbrk_r(ptr, -extra);
     if (new_brk == (char *)(-1)) {
-        current_brk = (void *)func_002EFF40(ptr, 0);
+        current_brk = (void *)_sbrk_r(ptr, 0);
         top_size = current_brk - (char *)V7_TOP;
         if (top_size >= 16) {
             D_005685D8.arena = current_brk - D_005685C0;
@@ -345,7 +345,7 @@ int func_002ED9F8(W11Reent *ptr, u32 pad)
 }
 
 /* fseek; the gotos are those of the BSD source */
-int func_002EDB68(W11File *fp, long offset, int whence)
+int fseek(W11File *fp, long offset, int whence)
 {
     W11Reent *data;
     W11SeekFn seekfn;
@@ -357,7 +357,7 @@ int func_002EDB68(W11File *fp, long offset, int whence)
     V7_CHECK_INIT(fp);
     data = fp->_data;
     if (fp->_flags & 0x100 && fp->_flags & 8) {
-        func_002ED230(fp);
+        fflush(fp);
     }
     if ((seekfn = fp->_seek) == 0) {
         data->_errno = 29;
@@ -365,7 +365,7 @@ int func_002EDB68(W11File *fp, long offset, int whence)
     }
     switch (whence) {
     case 1:
-        func_002ED230(fp);
+        fflush(fp);
         if (fp->_flags & 0x1000) {
             curoff = fp->_offset;
         } else {
@@ -401,7 +401,7 @@ int func_002EDB68(W11File *fp, long offset, int whence)
         goto dumb; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     if ((fp->_flags & 0x400) == 0) {
-        if (seekfn != func_002F01F0 || fp->_file < 0 || func_002EDFF8(data, fp->_file, &st) || (st.st_mode & 0xF000) != 0x8000) {
+        if (seekfn != func_002F01F0 || fp->_file < 0 || _fstat_r(data, fp->_file, &st) || (st.st_mode & 0xF000) != 0x8000) {
             fp->_flags |= 0x800;
             goto dumb; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -411,7 +411,7 @@ int func_002EDB68(W11File *fp, long offset, int whence)
     if (whence == 0) {
         target = offset;
     } else {
-        if (func_002EDFF8(data, fp->_file, &st)) {
+        if (_fstat_r(data, fp->_file, &st)) {
             goto dumb; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         target = st.st_size + offset;
@@ -447,7 +447,7 @@ int func_002EDB68(W11File *fp, long offset, int whence)
         fp->_r = n - o;
         if (fp->_ub_base != 0) {
             if (fp->_ub_base != fp->_ubuf) {
-                func_002ED6D8(fp->_data, fp->_ub_base);
+                _free_r(fp->_data, fp->_ub_base);
             }
             fp->_ub_base = 0;
         }
@@ -461,7 +461,7 @@ int func_002EDB68(W11File *fp, long offset, int whence)
     fp->_r = 0;
     if (fp->_ub_base != 0) {
         if (fp->_ub_base != fp->_ubuf) {
-            func_002ED6D8(fp->_data, fp->_ub_base);
+            _free_r(fp->_data, fp->_ub_base);
         }
         fp->_ub_base = 0;
     }
@@ -477,12 +477,12 @@ int func_002EDB68(W11File *fp, long offset, int whence)
     return 0;
 
 dumb:
-    if (func_002ED230(fp) || seekfn(fp->_cookie, offset, whence) == -1) {
+    if (fflush(fp) || seekfn(fp->_cookie, offset, whence) == -1) {
         return -1;
     }
     if (fp->_ub_base != 0) {
         if (fp->_ub_base != fp->_ubuf) {
-            func_002ED6D8(fp->_data, fp->_ub_base);
+            _free_r(fp->_data, fp->_ub_base);
         }
         fp->_ub_base = 0;
     }
@@ -494,7 +494,7 @@ dumb:
 
 /* Module: newlib libc (reent, stdio, strtod/strtol, rand) */
 
-int func_002EDFF8(W11Reent *ptr, int fd, V7Stat *st)
+int _fstat_r(W11Reent *ptr, int fd, V7Stat *st)
 {
     int r;
 
@@ -508,7 +508,7 @@ int func_002EDFF8(W11Reent *ptr, int fd, V7Stat *st)
     return r;
 }
 
-int func_002EE058(W11Reent *ptr, int (*function)(W11File *))
+int _fwalk(W11Reent *ptr, int (*function)(W11File *))
 {
     W11File *fp;
     int n;
@@ -527,17 +527,17 @@ int func_002EE058(W11Reent *ptr, int (*function)(W11File *))
 
 char *func_002EE0F0(const char *name, int *offset)
 {
-    return func_002EE148(D_005681A4, name, offset);
+    return _findenv_r(D_005681A4, name, offset);
 }
 
-char *func_002EE120(const char *name)
+char *getenv(const char *name)
 {
     int offset;
 
-    return func_002EE148(D_005681A4, name, &offset);
+    return _findenv_r(D_005681A4, name, &offset);
 }
 
-char *func_002EE148(W11Reent *reent_ptr, const char *name, int *offset)
+char *_findenv_r(W11Reent *reent_ptr, const char *name, int *offset)
 {
     int len;
     char **p;
@@ -566,11 +566,11 @@ char *func_002EE148(W11Reent *reent_ptr, const char *name, int *offset)
     return 0;
 }
 
-char *func_002EE268(W11Reent *r, const char *name)
+char *_getenv_r(W11Reent *r, const char *name)
 {
     int offset;
 
-    return func_002EE148(r, name, &offset);
+    return _findenv_r(r, name, &offset);
 }
 
 void func_002EE288(W11File *fp)
@@ -584,7 +584,7 @@ void func_002EE288(W11File *fp)
         fp->_bf_size = 1;
         return;
     }
-    if (fp->_file < 0 || func_002EDFF8(fp->_data, fp->_file, &st) < 0) {
+    if (fp->_file < 0 || _fstat_r(fp->_data, fp->_file, &st) < 0) {
         couldbetty = 0;
         size = 0x400;
         fp->_flags |= 0x800;
@@ -598,7 +598,7 @@ void func_002EE288(W11File *fp)
             fp->_flags |= 0x800;
         }
     }
-    if ((p = func_002EE630(fp->_data, size)) == 0) {
+    if ((p = _malloc_r(fp->_data, size)) == 0) {
         fp->_flags |= 2;
         fp->_bf_base = fp->_p = fp->_nbuf;
         fp->_bf_size = 1;
@@ -607,7 +607,7 @@ void func_002EE288(W11File *fp)
         fp->_flags |= 0x80;
         fp->_bf_base = fp->_p = p;
         fp->_bf_size = size;
-        if (couldbetty && func_002F8AE8(fp->_file)) {
+        if (couldbetty && isatty(fp->_file)) {
             fp->_flags |= 1;
         }
     }
@@ -616,7 +616,7 @@ void func_002EE288(W11File *fp)
 extern unsigned long D_005685C8;
 extern unsigned long D_005685D0;
 
-void func_002EE3D8(W11Reent *ptr, u32 nb)
+void malloc_extend_top(W11Reent *ptr, u32 nb)
 {
     char *brk;
     u32 front_misalign;
@@ -633,7 +633,7 @@ void func_002EE3D8(W11Reent *ptr, u32 nb)
         sbrk_size = (int)(((unsigned long)(u32)sbrk_size + (pagesz - 1)) & ~(pagesz - 1));
     }
 
-    brk = (void *)func_002EFF40(ptr, sbrk_size);
+    brk = (void *)_sbrk_r(ptr, sbrk_size);
     if (brk == (char *)-1 || (brk < old_end && old_top != V7_BIN_AT(0))) {
         return;
     }
@@ -656,7 +656,7 @@ void func_002EE3D8(W11Reent *ptr, u32 nb)
             correction = 0;
         }
         correction += (u32)(pagesz - (((u32)(brk + sbrk_size)) & (pagesz - 1)));
-        new_brk = (void *)func_002EFF40(ptr, correction);
+        new_brk = (void *)_sbrk_r(ptr, correction);
         if (new_brk == (char *)-1) {
             return;
         }
@@ -674,7 +674,7 @@ void func_002EE3D8(W11Reent *ptr, u32 nb)
             ((V7MChunk *)((char *)old_top + old_top_size))->size = 5;
             ((V7MChunk *)((char *)old_top + old_top_size))->fd = (V7MChunk *)5;
             if (old_top_size >= 16) {
-                func_002ED6D8(ptr, (char *)old_top + 8);
+                _free_r(ptr, (char *)old_top + 8);
             }
         }
     }
@@ -696,7 +696,7 @@ void func_002EE3D8(W11Reent *ptr, u32 nb)
     : ((((unsigned long)(sz)) >> 9) <= 1364) ? 124 + (((unsigned long)(sz)) >> 18) \
     : 126)
 
-void *func_002EE630(W11Reent *ptr, int bytes)
+void *_malloc_r(W11Reent *ptr, int bytes)
 {
     V7MChunk *victim;
     u32 victim_size;
@@ -854,7 +854,7 @@ void *func_002EE630(W11Reent *ptr, int bytes)
 
     remainder_size = V7_LONG_SUB_SIZE_T(V7_TOP->size & ~3, nb);
     if ((V7_TOP->size & ~3) < nb || remainder_size < 16) {
-        func_002EE3D8(ptr, nb);
+        malloc_extend_top(ptr, nb);
         remainder_size = V7_LONG_SUB_SIZE_T(V7_TOP->size & ~3, nb);
         if ((V7_TOP->size & ~3) < nb || remainder_size < 16) {
             func_002EF198(ptr);

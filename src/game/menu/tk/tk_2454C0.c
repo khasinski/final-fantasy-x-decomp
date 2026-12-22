@@ -1534,7 +1534,7 @@ void func_002491D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 
 void func_002492A0(u8 *buf) /* DEBT(TYPE): argument unused, the global is reread */
 {
-    DmaChannel *h = func_002DB6D8(1);
+    DmaChannel *h = sceDmaGetChan(1);
 
     DMA_ENABLE_TAG_TRANSFER(h);
     func_00124F08();

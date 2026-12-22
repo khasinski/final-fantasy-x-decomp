@@ -70,7 +70,7 @@ void func_0021FF88(void)
     func_002DA610(0, 0);
     TkSyncV(0);
     FlushCache(0);
-    func_002DB640(D_00692CF0, D_00693030);
+    sceGsSwapDBuffDc(D_00692CF0, D_00693030);
     D_00693030++;
 }
 

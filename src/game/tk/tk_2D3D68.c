@@ -136,12 +136,12 @@ s32 TkSyncV(s32 a)
     s0 = D_0078B100;
 
     while (s0 < s1) {
-        func_002F8420(func_002D2050());
+        WaitSema(func_002D2050());
         s0 = D_0078B100;
     }
     s1 = s0;
     do {
-        func_002F8420(func_002D2050());
+        WaitSema(func_002D2050());
         s0 = D_0078B100;
     } while (s1 == s0);
     s0--;

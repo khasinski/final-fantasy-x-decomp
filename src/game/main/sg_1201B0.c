@@ -28,7 +28,7 @@ void Sg_CreateVectorFromHV(float *v, float a, float b)
     v[3] = 1.0f;
 }
 
-void func_002DCE80(void *a, void *b, void *c);
+void sceVu0OuterProduct(void *a, void *b, void *c);
 
 void Sg_VectorToMatrix2(float (*m)[4], float *v)
 {
@@ -45,12 +45,12 @@ void Sg_VectorToMatrix2(float (*m)[4], float *v)
     tmp[1] = v[1];
     tmp[2] = v[2];
     tmp[3] = 1.0f;
-    func_002DCEC8(v2, tmp);
-    func_002DCE80(tmp, up, v2);
-    func_002DCEC8(v1, tmp);
-    func_002DCE80(tmp, v1, v2);
-    func_002DCEC8(v3, tmp);
-    func_002DD128(m);
+    sceVu0Normalize(v2, tmp);
+    sceVu0OuterProduct(tmp, up, v2);
+    sceVu0Normalize(v1, tmp);
+    sceVu0OuterProduct(tmp, v1, v2);
+    sceVu0Normalize(v3, tmp);
+    sceVu0UnitMatrix(m);
     m[0][0] = v2[0];
     m[0][1] = v2[1];
     m[0][2] = v2[2];

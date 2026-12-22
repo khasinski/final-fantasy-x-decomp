@@ -11,7 +11,7 @@
 void TOInitScreen(void)
 {
     TOSetScreenWH(0x200, 0x1A0);
-    D_006632B0 = func_002DB6D8(1);
+    D_006632B0 = sceDmaGetChan(1);
 }
 
 extern u32 *_to_pkt_buf __asm__("D_006632B4");

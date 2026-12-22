@@ -547,7 +547,7 @@ int Sa_CdRead_task(int lbn, int size, void *buf, void *mode, int a4)
             wait1 = 120;
             wait2 = 600;
             for (i = 0; i < 60; i++) {
-                if (func_002E1C70() != 0) {
+                if (sceCdStandby() != 0) {
                     break;
                 }
                 task_wait(1);
@@ -782,7 +782,7 @@ void cd_read_thread_sector(SysVt *cd, CdReadRequest *rec, int idx)
         }
         if (cnt == 1) {
             for (j = 0; j < 16; j++) {
-                if (func_002E1BA0(rec->lsn) == 1) {
+                if (sceCdSeek(rec->lsn) == 1) {
                     break;
                 }
                 task_wait(1);
@@ -1223,7 +1223,7 @@ void CdEnvInit(int mode)
             while (sceCdSync(1) != 0) {
                 TkSyncV(0);
             }
-            while (func_002E1C70() == 0) {
+            while (sceCdStandby() == 0) {
                 TkSyncV(0);
             }
         }

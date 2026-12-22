@@ -617,7 +617,7 @@ void func_001732D0(void) {
 void func_001732F8(float *m)
 {
     if (!(D_00597F00.w67F20 & 0x800) && m != 0) {
-        func_002DD0C0(&D_005FFE50[0], m);
+        sceVu0CopyMatrix(&D_005FFE50[0], m);
         D_00597F00.f68398 = m[8];
         D_00597F00.f6839C = m[9];
     }
@@ -628,10 +628,10 @@ void func_00173370(float *m)
     float t[16];
 
     if (!(D_00597F00.w67F20 & 0x800) && m != 0) {
-        func_002DCE38(t, m, &D_005FFF50);
-        func_002DD0C0(&D_005FFE90, t);
-        func_002DD0C0(&D_005FFED0, t);
-        func_002DD0C0(&D_005FFF10, t);
+        sceVu0MulMatrix(t, m, &D_005FFF50);
+        sceVu0CopyMatrix(&D_005FFE90, t);
+        sceVu0CopyMatrix(&D_005FFED0, t);
+        sceVu0CopyMatrix(&D_005FFF10, t);
         D_00597F00.f68000[0] = D_00597F00.f68000[2] = D_00597F00.f68000[1] = 0.0f;
         D_00597F00.f68390 = MsCameraGetScrDpt();
     }
@@ -648,15 +648,15 @@ void func_00173450(float *m, float *n)
     float t[16];
 
     if (m != 0) {
-        func_002DD0C0(&D_005FFE50[0], m);
+        sceVu0CopyMatrix(&D_005FFE50[0], m);
         D_00597F00.f68398 = m[8];
         D_00597F00.f6839C = m[9];
     }
     if (n != 0) {
-        func_002DCE38(t, n, &D_005FFE50[4]);
-        func_002DD0C0(&D_005FFE50[1], t);
-        func_002DD0C0(&D_005FFE50[2], t);
-        func_002DD0C0(&D_005FFE50[3], t);
+        sceVu0MulMatrix(t, n, &D_005FFE50[4]);
+        sceVu0CopyMatrix(&D_005FFE50[1], t);
+        sceVu0CopyMatrix(&D_005FFE50[2], t);
+        sceVu0CopyMatrix(&D_005FFE50[3], t);
         D_00597F00.f68000[0] = D_00597F00.f68000[2] = D_00597F00.f68000[1] = 0.0f;
         D_00597F00.f68390 = MsCameraGetScrDpt();
     }
@@ -727,11 +727,11 @@ int yiGetDrawMask(void) {
 }
 
 void yiSetColorScale(void *a) {
-    func_002DD0B0(D_00600130, a);
+    sceVu0CopyVector(D_00600130, a);
 }
 
 void yiGetColorScale(void *a) {
-    func_002DD0B0(a, D_00600130);
+    sceVu0CopyVector(a, D_00600130);
 }
 
 void yiSetColorOffset(int *c)
@@ -751,11 +751,11 @@ void yiGetColorOffsetInt(int *c)
 }
 
 void func_00173808(void *a) {
-    func_002DD0B0(D_00600140, a);
+    sceVu0CopyVector(D_00600140, a);
 }
 
 void func_00173818(void *a) {
-    func_002DD0B0(a, D_00600140);
+    sceVu0CopyVector(a, D_00600140);
 }
 
 void func_00173828(float *x, float *y, float *z)
@@ -810,7 +810,7 @@ void yiSetFogParam(float x, float y, float z)
 }
 
 void func_00173A28(void *a) {
-    func_002DD0B0(a, D_00600280);
+    sceVu0CopyVector(a, D_00600280);
 }
 
 void yiSetFogColor(int *rgba) {
@@ -884,9 +884,9 @@ typedef struct {
     float v[4];
 } YiVec4;
 
-void func_002DD270(void *d, void *a, float r);
-void func_002DD318(void *d, void *a, float r);
-void func_002DD1C8(void *d, void *a, float r);
+void sceVu0RotMatrixX(void *d, void *a, float r);
+void sceVu0RotMatrixY(void *d, void *a, float r);
+void sceVu0RotMatrixZ(void *d, void *a, float r);
 
 void yiSetRotTransDObj(u32 i, YiVec4 *a, YiVec4 *b)
 {
@@ -899,9 +899,9 @@ void yiSetRotTransDObj(u32 i, YiVec4 *a, YiVec4 *b)
         *v50 = *a;
         v60 = (YiVec4 *)D_00597F00.ent[i].v60;
         *v60 = *b;
-        func_002DD128(&t);
+        sceVu0UnitMatrix(&t);
         yiRotMatrixSeq(&t, v50->v, D_00597F00.ent[i].h86);
-        func_002DD080(&t, &t, v60->v);
+        sceVu0TransMatrix(&t, &t, v60->v);
         *D_00597F00.ent[i].m10 = t;
     }
 }
@@ -911,11 +911,11 @@ void yiSetRotTransGroup(int id, YiVec4 *a, YiVec4 *b)
     Blk64 t;
     u32 i;
 
-    func_002DD128(&t);
-    func_002DD270(&t, &t, a->v[0]);
-    func_002DD318(&t, &t, a->v[1]);
-    func_002DD1C8(&t, &t, a->v[2]);
-    func_002DD080(&t, &t, b->v);
+    sceVu0UnitMatrix(&t);
+    sceVu0RotMatrixX(&t, &t, a->v[0]);
+    sceVu0RotMatrixY(&t, &t, a->v[1]);
+    sceVu0RotMatrixZ(&t, &t, a->v[2]);
+    sceVu0TransMatrix(&t, &t, b->v);
     for (i = 0; i < D_00597F00.w687B8; i++) {
         if (D_00597F00.ent[i].h84 == id) {
             *(YiVec4 *)D_00597F00.ent[i].v50 = *a;
@@ -933,12 +933,12 @@ void yiAddRotTransDObj(u32 i, float *a, float *b)
 
     if (i < D_00597F00.w687B8) {
         v50 = D_00597F00.ent[i].v50;
-        func_002DD020(v50, v50, a);
+        sceVu0AddVector(v50, v50, a);
         v60 = D_00597F00.ent[i].v60;
-        func_002DD020(v60, v60, b);
-        func_002DD128(&t);
+        sceVu0AddVector(v60, v60, b);
+        sceVu0UnitMatrix(&t);
         yiRotMatrixSeq(&t, v50, D_00597F00.ent[i].h86);
-        func_002DD080(&t, &t, v60);
+        sceVu0TransMatrix(&t, &t, v60);
         *D_00597F00.ent[i].m10 = t;
     }
 }
@@ -1038,7 +1038,7 @@ void yiGetBattleCenter(float *v)
 {
     int i;
 
-    func_002DD0B0(v, D_00600150);
+    sceVu0CopyVector(v, D_00600150);
     for (i = 0; i < 4; i++) {
         v[i] *= D_00597F00.f68210[i];
     }
@@ -1050,7 +1050,7 @@ void func_001745E8(void *input)
     float *values;
     s32 remaining;
 
-    func_002DD0B0((D_00600110 + 16), input);
+    sceVu0CopyVector((D_00600110 + 16), input);
     values = (D_00600110 + 16);
     remaining = 3;
     do
@@ -1210,15 +1210,15 @@ void yiGetLightInfo(void)
     Sg_LightGetDir(0, axis[0]);
     Sg_LightGetDir(1, axis[1]);
     Sg_LightGetDir(2, axis[2]);
-    func_002DCEC8(axis[0], axis[0]);
-    func_002DCEC8(axis[1], axis[1]);
-    func_002DCEC8(axis[2], axis[2]);
+    sceVu0Normalize(axis[0], axis[0]);
+    sceVu0Normalize(axis[1], axis[1]);
+    sceVu0Normalize(axis[2], axis[2]);
     Sg_LightGetColor(0, col[0]);
     Sg_LightGetColor(1, col[1]);
     Sg_LightGetColor(2, col[2]);
     Sg_LightGetColor(3, col[3]);
-    func_002DD4E8(&D_005FFFD0[0], axis[0], axis[1], axis[2]);
-    func_002DD5A8(&D_005FFFD0[1], col[0], col[1], col[2], col[3]);
+    sceVu0NormalLightMatrix(&D_005FFFD0[0], axis[0], axis[1], axis[2]);
+    sceVu0LightColorMatrix(&D_005FFFD0[1], col[0], col[1], col[2], col[3]);
 }
 
 typedef struct {
@@ -1284,13 +1284,13 @@ void yiPushRenderState(void)
     _yi_D_00597F00.save_f68374 = _yi_D_00597F00.f68374;
     _yi_D_00597F00.save_f68378 = _yi_D_00597F00.f68378;
     _yi_D_00597F00.save_f6837C = _yi_D_00597F00.f6837C;
-    func_002DD0B0(_yi_D_00597F00.save_f68380, _yi_D_00597F00.f68380);
-    func_002DD0B0(_yi_D_00597F00.save_f68230, _yi_D_00597F00.f68230);
-    func_002DD0B0(_yi_D_00597F00.save_f68240, _yi_D_00597F00.f68240);
+    sceVu0CopyVector(_yi_D_00597F00.save_f68380, _yi_D_00597F00.f68380);
+    sceVu0CopyVector(_yi_D_00597F00.save_f68230, _yi_D_00597F00.f68230);
+    sceVu0CopyVector(_yi_D_00597F00.save_f68240, _yi_D_00597F00.f68240);
     for (i = 0; i < 128; i++) {
         _yi_D_00597F00.save[i].f00 = _yi_D_00597F00.cur[i].f88;
-        func_002DD0B0(_yi_D_00597F00.save[i].f10, _yi_D_00597F00.cur[i].f40);
-        func_002DD0B0(_yi_D_00597F00.save[i].f20, _yi_D_00597F00.cur[i].f50);
+        sceVu0CopyVector(_yi_D_00597F00.save[i].f10, _yi_D_00597F00.cur[i].f40);
+        sceVu0CopyVector(_yi_D_00597F00.save[i].f20, _yi_D_00597F00.cur[i].f50);
         __builtin_memcpy(&_yi_D_00597F00.save[i].m30, &_yi_D_00597F00.cur[i].m00, 0x40);
     }
 }
@@ -1304,13 +1304,13 @@ int yiPopRenderState(void)
     _yi_D_00597F00.f68374 = _yi_D_00597F00.save_f68374;
     _yi_D_00597F00.f68378 = _yi_D_00597F00.save_f68378;
     _yi_D_00597F00.f6837C = _yi_D_00597F00.save_f6837C;
-    func_002DD0B0(_yi_D_00597F00.f68380, _yi_D_00597F00.save_f68380);
-    func_002DD0B0(_yi_D_00597F00.f68230, _yi_D_00597F00.save_f68230);
-    func_002DD0B0(_yi_D_00597F00.f68240, _yi_D_00597F00.save_f68240);
+    sceVu0CopyVector(_yi_D_00597F00.f68380, _yi_D_00597F00.save_f68380);
+    sceVu0CopyVector(_yi_D_00597F00.f68230, _yi_D_00597F00.save_f68230);
+    sceVu0CopyVector(_yi_D_00597F00.f68240, _yi_D_00597F00.save_f68240);
     for (i = 0; i < 128; i++) {
         _yi_D_00597F00.cur[i].f88 = _yi_D_00597F00.save[i].f00;
-        func_002DD0B0(_yi_D_00597F00.cur[i].f40, _yi_D_00597F00.save[i].f10);
-        func_002DD0B0(_yi_D_00597F00.cur[i].f50, _yi_D_00597F00.save[i].f20);
+        sceVu0CopyVector(_yi_D_00597F00.cur[i].f40, _yi_D_00597F00.save[i].f10);
+        sceVu0CopyVector(_yi_D_00597F00.cur[i].f50, _yi_D_00597F00.save[i].f20);
         __builtin_memcpy(&_yi_D_00597F00.cur[i].m00, &_yi_D_00597F00.save[i].m30, 0x40);
     }
 }

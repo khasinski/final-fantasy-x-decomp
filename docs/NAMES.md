@@ -36,7 +36,7 @@ The port matching catalogued **3,304** PS2 functions (**2,147 high**, **743 medi
 `tools/apply_names.py` applies high-confidence game symbol names (`0x00100000..0x002DDA00`) across `src/`, `include/`, `asm/`, and `config/`. `config/names_applied.tsv` lists every applied symbol.
 
 Selection rules enforced by `tools/apply_names.py`:
-- Only `confidence=high` entries in `game/` units are applied (SDK units and `sce*` symbols are excluded).
+- Only `confidence=high` entries are applied. In `sdk/` units, and for `sce*` names, only the sources `ico` and `scedb` count.
 - Compiler builtins, standard C library names (`main`, `memcpy`, `memcmp`, `setjmp`, etc.), C keywords, duplicate mappings (`DUPNAME`), conflicts (`CONFLICT`), and case-insensitive filename collisions are skipped and logged in `config/names_skipped.tsv`.
 - All tools (`tools/m.sh`, `tools/fdiff.py`, `tools/draft.sh`) accept both the applied name and the original `func_XXXXXXXX` / `D_XXXXXXXX` identifier via `tools/ffxsyms.py`.
 
@@ -48,7 +48,12 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
 ## Other sources
 
 - `ico` / `ico-mainmap-sizeseq`: Sony library names from ICO's retail MAIN.MAP, aligned by function-size
-  sequence. These are the only names applied in `sdk/` units.
+  sequence. Only the high rows are usable: the medium ones were often one entry off.
+- `scedb`: Sony SDK, newlib and libgcc names from the symbol database of `LostTemplarRH/sce-symbol-scanner`
+  (built from games that shipped with symbols). Method `bytes`: the function has the same bytes once the
+  relocated fields are masked; `bytes+calls`: matching callers also refer to it by that name; `calls`: only
+  the callers do. C library and libgcc names that the compiler treats specially (`memcpy`, `__divdi3`) stay in
+  the table and are not applied. Very short functions match by chance outside `sdk/`, so do not use it there.
 - `ico` / `syscall-number`: the kernel stubs `0x002F7FF0..0x002F8850`, named by the syscall number in the stub.
   The size sequence cannot order them, because all the stubs have the same size.
 - `ffxsym` / `agent-pc`: names from ffx-rust's `symbols/ffx.sym` (FFX.exe), matched function by function; the

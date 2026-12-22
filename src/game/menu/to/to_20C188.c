@@ -97,7 +97,7 @@ int TOFTCTransfer(FtcHdr *p)
 void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int h)
 {
     Qword tag[2];
-    DmaChannel *ch = func_002DB6D8(2);
+    DmaChannel *ch = sceDmaGetChan(2);
     int size;
     int qwc;
     int bw;
@@ -165,7 +165,7 @@ void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f)
 
 void func_0020C700(int sbp, int spsm, int ssax, int ssay, int unused4, int unused5, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
 {
-    DmaChannel *dma = func_002DB6D8(2);
+    DmaChannel *dma = sceDmaGetChan(2);
     Qword dmatag;
     int bw = rrw / 64;
 

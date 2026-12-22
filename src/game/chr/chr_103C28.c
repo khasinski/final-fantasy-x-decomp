@@ -188,9 +188,9 @@ void func_00104158(ChrTexture *p)
 {
     FlushCache(0);
     func_002DA610(0, 0);
-    func_002DAC50(&p->img_dma, p->img_buf);
+    sceGsExecLoadImage(&p->img_dma, p->img_buf);
     func_002DA610(0, 0);
-    func_002DAC50(&p->clut_dma, p->clut_buf);
+    sceGsExecLoadImage(&p->clut_dma, p->clut_buf);
     func_002DA610(0, 0);
 }
 

@@ -76,7 +76,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     if (k->useMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     } else {
         draw.viewMatrix = 0;
     }
@@ -211,7 +211,7 @@ void pppScaleLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 }
 
 void func_00279368(ScriptWork *p) {
-    func_002DCE38(p->m50, &D_006A3AB0, p->m10);
+    sceVu0MulMatrix(p->m50, &D_006A3AB0, p->m10);
 }
 
 void pppMoveLoopCon(ScriptWork *base, T6_PrEnt *ctx) {
@@ -351,7 +351,7 @@ void func_00279740(ScriptWork *base, T6_PrEnt *ctx) {
 void func_00279768(void) {
 }
 
-extern void func_002DCF48(void *, void *);
+extern void sceVu0InversMatrix(void *, void *);
 
 void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_PrEnt *ctx)
 {
@@ -395,15 +395,15 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
         return;
     }
     if (k->billboard != 0) {
-        func_002DCF48(mat0, D_006A3970);
-        func_002DD0C0(mat1, D_006A3930);
-        func_002DD948(&mat1[12], &mat0[12]);
-        func_002DCE38(mat3, mat1, base->m10);
-        func_002DCE38(mat2, D_006A3970, mat3);
-        func_002DCE38(mat2, D_006A3A70, mat2);
+        sceVu0InversMatrix(mat0, D_006A3970);
+        sceVu0CopyMatrix(mat1, D_006A3930);
+        sceVu0CopyVectorXYZ(&mat1[12], &mat0[12]);
+        sceVu0MulMatrix(mat3, mat1, base->m10);
+        sceVu0MulMatrix(mat2, D_006A3970, mat3);
+        sceVu0MulMatrix(mat2, D_006A3A70, mat2);
     } else {
-        func_002DD0C0(mat2, base->m50);
-        func_002DD0C0(mat3, base->m10);
+        sceVu0CopyMatrix(mat2, base->m50);
+        sceVu0CopyMatrix(mat3, base->m10);
     }
     draw.flags = 0;
     if (k->mode & 2) {
@@ -426,7 +426,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     if (k->flag2000 != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat4;
-        func_002DCE38(mat4, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat4, D_006A39B0, base->m10);
     } else {
         draw.viewMatrix = 0;
     }
@@ -482,7 +482,7 @@ void func_00279C10(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
         v.y = pt->y;
         v.z = pt->z;
         v.w = 1.0f;
-        func_002DCE08(&v, base->m10, &v);
+        sceVu0ApplyMatrix(&v, base->m10, &v);
         dst = SCRIPT_WORK_FIELD(m, &ev->destination);
         dst->x = v.x - D_006A3930->x;
         dst->y = v.y - D_006A3930->y;

@@ -71,8 +71,8 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
     if (work->previous == 0) {
         work->step = 1.0f / (float)(p->count + 1);
     } else {
-        func_002DD0B0(&previous, work->previous);
-        func_002DD038(&delta, position, &previous);
+        sceVu0CopyVector(&previous, work->previous);
+        sceVu0SubVector(&delta, position, &previous);
         remaining = p->count;
         step = work->step;
         while (remaining > 0.0f) {
@@ -93,7 +93,7 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
             t = step * remaining;
             sample = SCRIPT_WORK_FIELD(*out, &p->position);
             remaining -= 1.0f;
-            func_002DD068(&offset, &delta, t);
+            sceVu0ScaleVector(&offset, &delta, t);
             KeVu0AddVecXYZ(sample, &previous, &offset);
         }
     }
@@ -292,7 +292,7 @@ void func_00286150(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->value);
         if (key->flags[0] & 2) {
             FlushCache(0);
-            func_002DAC50(image, colors);
+            sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
             func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
@@ -335,7 +335,7 @@ void func_00286368(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) {
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
         if (key->flags[0] & 2) {
             FlushCache(0);
-            func_002DAC50(image, colors);
+            sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
             func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
@@ -691,7 +691,7 @@ typedef struct KeBmpReq_s {
 } KeBmpReq;
 
 extern char D_00574450[], D_00574460[], D_00574470[], D_00574480[], D_00574488[], D_00574490[], D_00574498[];
-void func_002DCF48(void *, void *);
+void sceVu0InversMatrix(void *, void *);
 void pppKeMdlBmpDraw(KeBmpReq *req);
 
 #define FABS287(x) ({ double _d = (x); if (func_002EC198(_d, 0.0) < 0) _d = func_002EBC08(0.0, _d); _d; })
@@ -836,10 +836,10 @@ void func_00287058(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
         col[2] = (s16)w[2] >> 7;
         col[3] = (s16)w[3] >> 7;
     }
-    func_002DD068(col, col, 1.0f / 128.0f);
-    func_002DCE38(m, D_006A3930, base->m10);
-    func_002DD038((Vec4 *)v, (Vec4 *)m[3], (Vec4 *)dst);
-    func_002DCEC8(v, v);
+    sceVu0ScaleVector(col, col, 1.0f / 128.0f);
+    sceVu0MulMatrix(m, D_006A3930, base->m10);
+    sceVu0SubVector((Vec4 *)v, (Vec4 *)m[3], (Vec4 *)dst);
+    sceVu0Normalize(v, v);
     req.proj = base->m50;
     req.mdl = D_006A3924->res[arg->shape].shape;
     req.mdl2 = D_006A3924->res[arg->tri].shape;
@@ -847,9 +847,9 @@ void func_00287058(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
     req.col = col;
     req.v1C = col;
     req.out = D_006A3BCC;
-    func_002DCF48(m2, m);
-    func_002DCE08(v, m2, v);
-    func_002DCEC8(v, v);
+    sceVu0InversMatrix(m2, m);
+    sceVu0ApplyMatrix(v, m2, v);
+    sceVu0Normalize(v, v);
     req.dbg = arg->dbg;
     req.light = v;
     pppKeMdlBmpDraw(&req);

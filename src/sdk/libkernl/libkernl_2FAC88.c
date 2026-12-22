@@ -27,15 +27,15 @@ void _request_bind(void *packet, void *context);
 void _request_call(void *packet, void *context);
 
 void sceSifInitRpc(int unused) {
-    func_00300280();
+    DIntr();
     if (D_00568DF0 != 0) {
-        func_003002C8();
+        EIntr();
         return;
     }
     D_00568DF0 = 1;
-    func_003002C8();
-    func_002FA5B8();
-    func_00300280();
+    EIntr();
+    sceSifInitCmd();
+    DIntr();
     D_00793D40.pkt_table = (SifRpcPkt *)((int)D_00792540 | 0x20000000);
     D_00793D40.pkt_table_len = SIF_RPC_PACKET_COUNT;
     D_00793D40.unused0C = 0;
@@ -46,23 +46,23 @@ void sceSifInitRpc(int unused) {
     D_00793D40.client_table_len = SIF_RPC_PACKET_COUNT;
     D_00793D40.rdata_table_idx = 0;
     D_00793D40.pid = 1;
-    func_002FA8A0(SIF_RPC_END, _request_end, &D_00793D40);
-    func_002FA8A0(SIF_RPC_BIND, _request_bind, &D_00793D40);
-    func_002FA8A0(SIF_RPC_CALL, _request_call, &D_00793D40);
-    func_002FA8A0(SIF_RPC_OTHER_DATA, _request_rdata, &D_00793D40);
-    func_003002C8();
+    sceSifAddCmdHandler(SIF_RPC_END, _request_end, &D_00793D40);
+    sceSifAddCmdHandler(SIF_RPC_BIND, _request_bind, &D_00793D40);
+    sceSifAddCmdHandler(SIF_RPC_CALL, _request_call, &D_00793D40);
+    sceSifAddCmdHandler(SIF_RPC_OTHER_DATA, _request_rdata, &D_00793D40);
+    EIntr();
     if (sceSifGetReg(0x80000002) != 0) {
         return;
     }
     (D_00792540 + 1)->header.opt = 1;
     func_002FAA30(SIF_CMD_INIT, D_00792540 + 1, sizeof(SifCmdHeader), 0, 0, 0);
-    while (func_002FA570(0) == 0)
+    while (sceSifGetSreg(0) == 0)
         ;
     sceSifSetReg(0x80000002, 1);
 }
 
 void sceSifExitRpc(void) {
-    func_002FA838();
+    sceSifExitCmd();
     D_00568DF0 = 0;
 }
 
@@ -71,7 +71,7 @@ SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd) {
     s32 i;
     s32 id;
 
-    func_00300280();
+    DIntr();
     p = rd->pkt_table;
     for (i = 0; i < rd->pkt_table_len; i++, p++) {
         if (!(p->rec_id & 1)) {
@@ -85,11 +85,11 @@ SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd) {
             }
             p->pkt_addr = p;
             p->rpc_id = id;
-            func_003002C8();
+            EIntr();
             return p;
         }
     }
-    func_003002C8();
+    EIntr();
     return 0;
 }
 
@@ -113,7 +113,7 @@ SifRpcPkt *_sceRpcGetFPacket2(SifRpcState *rd, int idx) {
     return &rd->client_table[idx];
 }
 
-s32 func_002F8410(s32);
+s32 iSignalSema(s32);
 void _request_end(void *packet, void *context) {
     SifRpcPkt *pkt = packet;
     SifClientData *cd;
@@ -136,7 +136,7 @@ void _request_end(void *packet, void *context) {
     }
     cd = pkt->client;
     if (cd->sema >= 0) {
-        func_002F8410(cd->sema);
+        iSignalSema(cd->sema);
     }
     _sceRpcFreePacket(cd->pkt);
     cd->pkt = 0;
@@ -152,7 +152,7 @@ void _request_rdata(void *packet, void *context) {
     reply->pkt_addr = pkt_addr;
     reply->client = client;
     reply->data.call.command = SIF_RPC_OTHER_DATA;
-    func_002FAA70(SIF_RPC_END, reply, sizeof(*reply), req->data.transfer.src,
+    isceSifSendCmd(SIF_RPC_END, reply, sizeof(*reply), req->data.transfer.src,
                   (u32)req->data.transfer.dst, req->data.transfer.size);
 }
 
@@ -187,11 +187,11 @@ int sceSifGetOtherData(SifClientData *cd, void *src, void *dst, int size, int mo
         }
         if (func_002FAA30(SIF_RPC_OTHER_DATA, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
             _sceRpcFreePacket(pkt);
-            func_002F83F0(cd->sema);
+            DeleteSema(cd->sema);
             return -2;
         }
-        func_002F8420(cd->sema);
-        func_002F83F0(cd->sema);
+        WaitSema(cd->sema);
+        DeleteSema(cd->sema);
         return 0;
     }
     cd->sema = -1;
@@ -237,7 +237,7 @@ void _request_bind(void *packet, void *context) {
         reply->data.bind.buff = sd->buff;
         reply->data.bind.cbuff = sd->cbuff;
     }
-    func_002FAA70(SIF_RPC_END, reply, sizeof(*reply), 0, 0, 0);
+    isceSifSendCmd(SIF_RPC_END, reply, sizeof(*reply), 0, 0, 0);
 }
 
 int sceSifBindRpc(SifClientData *cd, u32 sid, int mode) {
@@ -265,11 +265,11 @@ int sceSifBindRpc(SifClientData *cd, u32 sid, int mode) {
         }
         if (func_002FAA30(SIF_RPC_BIND, pkt, sizeof(*pkt), 0, 0, 0) == 0) {
             _sceRpcFreePacket(pkt);
-            func_002F83F0(cd->sema);
+            DeleteSema(cd->sema);
             return -2;
         }
-        func_002F8420(cd->sema);
-        func_002F83F0(cd->sema);
+        WaitSema(cd->sema);
+        DeleteSema(cd->sema);
         return 0;
     }
     cd->sema = -1;
@@ -306,7 +306,7 @@ void _request_call(void *packet, void *context) {
     }
 }
 
-int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *volatile efarg) { /* volatile: SIF RPC end-callback argument */
+int sceSifCallRpc(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *volatile efarg) { /* volatile: SIF RPC end-callback argument */
     SifRpcPkt *pkt;
     SemaParam sema;
     s32 rpc_id;
@@ -338,13 +338,13 @@ int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
     pkt->data.call.server = serve;
     if (!(mode & 2)) {
         if (send == recv) {
-            func_002FABD8(send, ssize < rsize ? rsize : ssize);
+            sceSifWriteBackDCache(send, ssize < rsize ? rsize : ssize);
         } else {
             if (ssize > 0) {
-                func_002FABD8(send, ssize);
+                sceSifWriteBackDCache(send, ssize);
             }
             if (rsize > 0) {
-                func_002FABD8(recv, rsize);
+                sceSifWriteBackDCache(recv, rsize);
             }
         }
     }
@@ -371,12 +371,12 @@ int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
     pkt->data.call.rmode = 1;
     /* DEBT(CAST): a word load keeps the buffer address after the reply mode store. */
     if (func_002FAA30(SIF_RPC_CALL, pkt, sizeof(*pkt), send, *(s32 *)&cd->buff, ssize) == 0) {
-        func_002F83F0(cd->sema);
+        DeleteSema(cd->sema);
         _sceRpcFreePacket(pkt);
         return -2;
     }
-    func_002F8420(cd->sema);
-    func_002F83F0(cd->sema);
+    WaitSema(cd->sema);
+    DeleteSema(cd->sema);
     return 0;
 }
 
@@ -396,7 +396,7 @@ void sceSifSetRpcQueue(SifQueueData *queue, s32 key)
     SifQueueData *cursor;
     SifQueueData *tail;
 
-    func_00300280();
+    DIntr();
     queue->key = key;
     queue->active = 0;
     queue->link = 0;
@@ -422,7 +422,7 @@ void sceSifSetRpcQueue(SifQueueData *queue, s32 key)
         }
         tail->next = queue;
     }
-    func_003002C8();
+    EIntr();
 }
 
 void sceSifRegisterRpc(SifServeData *server, u32 command,
@@ -434,7 +434,7 @@ void sceSifRegisterRpc(SifServeData *server, u32 command,
     SifServeData *next;
     SifServeData *current;
 
-    func_00300280();
+    DIntr();
     /* DEBT(ORDER): clear both links before reading the registered server list. */
     ((volatile SifServeData *)server)->next = 0;
     ((volatile SifServeData *)server)->link = 0; /* DEBT(FAKE): queue view that steers store order */
@@ -459,14 +459,14 @@ void sceSifRegisterRpc(SifServeData *server, u32 command,
         }
         tail->link = server;
     }
-    func_003002C8();
+    EIntr();
 }
 
 SifServeData *sceSifRemoveRpc(SifServeData *sd, SifQueueData *qd)
 {
     SifServeData *s;
 
-    func_00300280();
+    DIntr();
     s = qd->link;
     if (s == sd) {
         qd->link = s->link;
@@ -479,7 +479,7 @@ SifServeData *sceSifRemoveRpc(SifServeData *sd, SifQueueData *qd)
             s = s->link;
         }
     }
-    func_003002C8();
+    EIntr();
     return s;
 }
 
@@ -487,7 +487,7 @@ SifQueueData *sceSifRemoveRpcQueue(SifQueueData *qd)
 {
     SifQueueData *q;
 
-    func_00300280();
+    DIntr();
     q = D_00793D40.active_queue;
     if (q == qd) {
         D_00793D40.active_queue = q->next;
@@ -500,7 +500,7 @@ SifQueueData *sceSifRemoveRpcQueue(SifQueueData *qd)
             q = q->next;
         }
     }
-    func_003002C8();
+    EIntr();
     return q;
 }
 
@@ -508,7 +508,7 @@ SifServeData *sceSifGetNextRequest(SifQueueData *qd)
 {
     SifServeData *sd;
 
-    func_00300280();
+    DIntr();
     sd = qd->start;
     if (sd == 0) {
         qd->active = 0;
@@ -516,7 +516,7 @@ SifServeData *sceSifGetNextRequest(SifQueueData *qd)
         qd->active = 1;
         qd->start = sd->next;
     }
-    func_003002C8();
+    EIntr();
     return sd;
 }
 
@@ -535,18 +535,18 @@ void sceSifExecRequest(SifServeData *sd) {
         rsize = sd->rsize;
     }
     if (sd->size > 0) {
-        func_002FABD8(sd->buff, sd->size);
+        sceSifWriteBackDCache(sd->buff, sd->size);
     }
     if (rsize > 0) {
-        func_002FABD8(ret, rsize);
+        sceSifWriteBackDCache(ret, rsize);
     }
-    func_00300280();
+    DIntr();
     if (sd->rid & 4) {
         pkt = _sceRpcGetFPacket2(&D_00793D40, (sd->rid >> 16) & 0xFFFF);
     } else {
         pkt = _sceRpcGetFPacket(&D_00793D40);
     }
-    CALL_func_003002C8_INT();
+    CALL_EIntr_INT();
     {
         SifClientData *client = sd->client;
         pkt->data.call.command = SIF_RPC_CALL;

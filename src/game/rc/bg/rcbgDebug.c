@@ -253,8 +253,8 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
 extern u8 D_003135C0[][0x10];
 void rcbgScaleMatrix100(float *matrix);
 void rcCalcPersMatrix(void *, void *);
-void func_002DCE08(void *, void *, void *);
-void func_002DCFD8(void *, void *, float);
+void sceVu0ApplyMatrix(void *, void *, void *);
+void sceVu0DivVectorXYZ(void *, void *, float);
 void rcPacketRect(void *, void *, float, float, float, float);
 void rcPacketLine(void *, void *, float, float, float, float);
 void rcbgGuidePackPoints(void *, void *, int, void *, void *);
@@ -340,8 +340,8 @@ void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
         rcCalcPersMatrix(sp00, sp40);
         v = (float *)((u32)(i << 4) + (u32)s6);
         VU0_STORE_UNIT_W(v);
-        func_002DCE08(v, sp00, v);
-        func_002DCFD8(v, v, v[3]);
+        sceVu0ApplyMatrix(v, sp00, v);
+        sceVu0DivVectorXYZ(v, v, v[3]);
     }
     for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
         int par = Ch_ElemGetParent(item, i);
@@ -383,8 +383,8 @@ void rcbgDrawGuidePoints(R2Pkt *a0, void *a1)
         rcbgScaleMatrix100((float *)sp40);
         rcCalcPersMatrix(sp00, sp40);
         VU0_STORE_UNIT_W(sp80);
-        func_002DCE08(sp80, sp00, sp80);
-        func_002DCFD8(sp80, sp80, sp80[3]);
+        sceVu0ApplyMatrix(sp80, sp00, sp80);
+        sceVu0DivVectorXYZ(sp80, sp80, sp80[3]);
         col = (i == *(s32 *)(s3 + 0x8D4)) ? 1 : 6;
         rcPacketRect(a0, D_003135C0[col], sp80[0], sp80[1], 4.0f, 14.0f / 3.0f);
     }
@@ -442,8 +442,8 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
 
     rcCalcPersMatrix(a1, a1);
     VU0_STORE_UNIT_W(v0);
-    func_002DCE08(v0, a1, v0);
-    func_002DCFD8(v0, v0, v0[3]);
+    sceVu0ApplyMatrix(v0, a1, v0);
+    sceVu0DivVectorXYZ(v0, v0, v0[3]);
 
     fmod = (float)(*(s32 *)(w + 0x58) % 8);
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
@@ -723,7 +723,7 @@ float rcbgSetProjectionMatrix(void *out, float fov) {
     return rcbgSetProjectionMatrixSub(out, 1, fov, 0, 0.0f, 0.0f);
 }
 
-void func_002DD610(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
+void sceVu0ViewScreenMatrix(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
 
 float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, float ox, float oy)
 {
@@ -750,9 +750,9 @@ float rcbgSetProjectionMatrixSub(void *out, int a1, float fov, float *out_f, flo
     d = 512.0f / ((scr->f1C + scr->f1C) * t);
     dy = d * (7.0f / 6.0f);
     if (flag != 0) {
-        func_002DD610(out, scr->f1C, d, dy, scr->f20 + ox, scr->f24 + oy, scr->f00, scr->f04, scr->f08 * 10.0f, scr->f0C * 65536.0f * 2.0f);
+        sceVu0ViewScreenMatrix(out, scr->f1C, d, dy, scr->f20 + ox, scr->f24 + oy, scr->f00, scr->f04, scr->f08 * 10.0f, scr->f0C * 65536.0f * 2.0f);
     } else {
-        func_002DD610(out, scr->f1C, d, dy, scr->f20 + ox, scr->f24 + oy, scr->f00, scr->f04, scr->f08, scr->f0C);
+        sceVu0ViewScreenMatrix(out, scr->f1C, d, dy, scr->f20 + ox, scr->f24 + oy, scr->f00, scr->f04, scr->f08, scr->f0C);
     }
     {
         float res = 256.0f / t;
@@ -785,7 +785,7 @@ u32 Yn_DepthToScreen(float z)
         v[2] = z * 10.0f;
         v[3] = 1.0f;
     }
-    func_002DCE08(v, D_00314260, v);
+    sceVu0ApplyMatrix(v, D_00314260, v);
     return (u32)(v[2] / v[3]);
 }
 
@@ -812,15 +812,15 @@ int func_00192508(float z)
         v[2] = z * 10.0f;
         v[3] = 1.0f;
     }
-    func_002DCE08(v, D_00314260, v);
+    sceVu0ApplyMatrix(v, D_00314260, v);
     v[2] = v[2] / v[3];
-    func_002DD0E8(out, v);
+    sceVu0FTOI4Vector(out, v);
     return out[2] / 0x3000;
 }
 
 void rcCalcPersMatrix(void *a, void *b) {
-    func_002DCE38(a, D_003142A0, b);
-    func_002DCE38(a, D_00314260, a);
+    sceVu0MulMatrix(a, D_003142A0, b);
+    sceVu0MulMatrix(a, D_00314260, a);
 }
 
 /* scale the xyz of one 16-byte matrix row by the x of $vf30 */
@@ -1151,7 +1151,7 @@ void func_00192E00(W3Voice *v, W3Pool *pool, float *rect)
     q++;
     *(u_long128 *)base = 0;
     base->w[0] = (((u32)((u8 *)q - (u8 *)base) >> 4) - 1) | 0x70000000;
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     FlushCache(0);
     sceDmaSend(ch, pool->pktCur);
     sceDmaSync(ch, 0, 0);
@@ -1290,13 +1290,13 @@ R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
 
     fv[0] = u0;
     fv[1] = v0;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     q->w[0] = iv[0];
     q->w[1] = iv[1];
     q++;
     fv[0] = x0 * c - y0 * s_xy;
     fv[1] = y0 * c + x0 * s_yx;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     iv[0] += 0x7FF8;
     iv[1] += 0x7FF8;
     q->w[0] = iv[0];
@@ -1307,13 +1307,13 @@ R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
 
     fv[0] = u0;
     fv[1] = v1;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     q->w[0] = iv[0];
     q->w[1] = iv[1];
     q++;
     fv[0] = x0 * c - y1 * s_xy;
     fv[1] = y1 * c + x0 * s_yx;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     iv[0] += 0x7FF8;
     iv[1] += 0x7FF8;
     q->w[0] = iv[0];
@@ -1324,13 +1324,13 @@ R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
 
     fv[0] = u1;
     fv[1] = v0;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     q->w[0] = iv[0];
     q->w[1] = iv[1];
     q++;
     fv[0] = x1 * c - y0 * s_xy;
     fv[1] = y0 * c + x1 * s_yx;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     iv[0] += 0x7FF8;
     iv[1] += 0x7FF8;
     q->w[0] = iv[0];
@@ -1341,13 +1341,13 @@ R2Qw *func_001933D0(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
 
     fv[0] = u1;
     fv[1] = v1;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     q->w[0] = iv[0];
     q->w[1] = iv[1];
     q++;
     fv[0] = x1 * c - y1 * s_xy;
     fv[1] = y1 * c + x1 * s_yx;
-    func_002DD0E8(iv, fv);
+    sceVu0FTOI4Vector(iv, fv);
     iv[0] += 0x7FF8;
     iv[1] += 0x7FF8;
     q->w[0] = iv[0];
@@ -1467,7 +1467,7 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
         z = Yn_DepthToScreen(zt);
         fv[0] = u;
         fv[1] = vt;
-        func_002DD0E8(iv, fv);
+        sceVu0FTOI4Vector(iv, fv);
         q->w[0] = iv[0];
         q->w[1] = iv[1];
         q++;
@@ -1475,7 +1475,7 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
         fv[1] = y0c + xs0;
         y1s = y * s_xy;
         y1c = y * c;
-        func_002DD0E8(iv, fv);
+        sceVu0FTOI4Vector(iv, fv);
         iv[0] += 0x7FF8;
         iv[1] += 0x7FF8;
         q->w[0] = iv[0];
@@ -1487,13 +1487,13 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
         z = Yn_DepthToScreen(zu);
         fv[0] = u;
         fv[1] = v;
-        func_002DD0E8(iv, fv);
+        sceVu0FTOI4Vector(iv, fv);
         q->w[0] = iv[0];
         q->w[1] = iv[1];
         q++;
         fv[0] = xc0 - y1s;
         fv[1] = y1c + xs0;
-        func_002DD0E8(iv, fv);
+        sceVu0FTOI4Vector(iv, fv);
         iv[0] += 0x7FF8;
         iv[1] += 0x7FF8;
         q->w[0] = iv[0];
@@ -1513,13 +1513,13 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
             xs = x * s_yx;
             fv[0] = u;
             fv[1] = vt;
-            func_002DD0E8(iv, fv);
+            sceVu0FTOI4Vector(iv, fv);
             q->w[0] = iv[0];
             q->w[1] = iv[1];
             q++;
             fv[0] = xc - yt * s_xy;
             fv[1] = yt * c + xs;
-            func_002DD0E8(iv, fv);
+            sceVu0FTOI4Vector(iv, fv);
             iv[0] += 0x7FF8;
             iv[1] += 0x7FF8;
             q->w[0] = iv[0];
@@ -1531,13 +1531,13 @@ R2Qw *func_00193728(R2Qw *q, float *rect, float *zp, float ang, float sx, float 
             z = Yn_DepthToScreen(zu);
             fv[0] = u;
             fv[1] = v;
-            func_002DD0E8(iv, fv);
+            sceVu0FTOI4Vector(iv, fv);
             q->w[0] = iv[0];
             q->w[1] = iv[1];
             q++;
             fv[0] = xc - y1s;
             fv[1] = y1c + xs;
-            func_002DD0E8(iv, fv);
+            sceVu0FTOI4Vector(iv, fv);
             iv[0] += 0x7FF8;
             iv[1] += 0x7FF8;
             q->w[0] = iv[0];

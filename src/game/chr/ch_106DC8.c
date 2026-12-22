@@ -163,7 +163,7 @@ void Ch_ElemGetMatrix(Chr *chr, int i, void *dst)
     ChrSlot *s = &chr->slots[i];
 
     if (dst) {
-        func_002DCE38(dst, chr->rootBone.matrix10, s->u90);
+        sceVu0MulMatrix(dst, chr->rootBone.matrix10, s->u90);
     }
 }
 
@@ -174,7 +174,7 @@ void *Ch_ElemGetBaseMatrix(Chr *chr, s32 i, void *src)
 
     if (src) {
         dst = &slot->u90;
-        func_002DD0C0(src, dst);
+        sceVu0CopyMatrix(src, dst);
     } else {
         dst = &slot->u90;
     }
@@ -187,7 +187,7 @@ void *Ch_GetRootGlobalMatrix(Chr *chr, void *src)
 
     if (src) {
         dst = &chr->rootBone.matrix10;
-        func_002DD0C0(src, dst);
+        sceVu0CopyMatrix(src, dst);
     } else {
         dst = &chr->rootBone.matrix10;
     }
@@ -200,7 +200,7 @@ void *Ch_GetRootLightMatrix(Chr *chr, void *src)
 
     if (src) {
         dst = &chr->rootBone.matrix50;
-        func_002DD0C0(src, dst);
+        sceVu0CopyMatrix(src, dst);
     } else {
         dst = &chr->rootBone.matrix50;
     }
@@ -216,9 +216,9 @@ s32 Ch_ElemGetParent(Chr *chr, s32 i)
 void Ch_ElemGetPos(Chr *chr, int bone, Vec4 *in, Vec4 *out)
 {
     float matrix[4][4];
-    func_002DCE38(matrix, chr->rootBone.matrix10, chr->slots[bone].u90);
+    sceVu0MulMatrix(matrix, chr->rootBone.matrix10, chr->slots[bone].u90);
     if (in != 0) {
-        func_002DCE08(out, matrix, in);
+        sceVu0ApplyMatrix(out, matrix, in);
     } else {
         out->x = matrix[3][0];
         out->y = matrix[3][1];

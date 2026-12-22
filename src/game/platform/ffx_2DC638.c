@@ -6,7 +6,7 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-void func_002DC638(void)
+void sceDevVu1Reset(void)
 {
     int status;
 

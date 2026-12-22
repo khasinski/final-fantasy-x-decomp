@@ -129,7 +129,7 @@ int func_002F5E90(W11File *fp, V7Uio *uio)
             } else if (fp->_p > fp->_bf_base && len > w) {
                 COPY(w);
                 fp->_p += w;
-                if (func_002ED230(fp)) {
+                if (fflush(fp)) {
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             } else if (len >= (w = fp->_bf_size)) {
@@ -160,7 +160,7 @@ int func_002F5E90(W11File *fp, V7Uio *uio)
             if (fp->_p > fp->_bf_base && s > w) {
                 COPY(w);
                 fp->_p += w;
-                if (func_002ED230(fp)) {
+                if (fflush(fp)) {
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
             } else if (s >= (w = fp->_bf_size)) {
@@ -175,7 +175,7 @@ int func_002F5E90(W11File *fp, V7Uio *uio)
                 fp->_p += w;
             }
             if ((nldist -= w) == 0) {
-                if (func_002ED230(fp)) {
+                if (fflush(fp)) {
                     goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
                 nlknown = 0;
@@ -220,7 +220,7 @@ u32 *localeconv(void)
     return _localeconv_r(D_005681A4);
 }
 
-int func_002F6358(W11Reent *ptr, int fd, long off, int whence)
+int _lseek_r(W11Reent *ptr, int fd, long off, int whence)
 {
     int r;
 
@@ -234,7 +234,7 @@ int func_002F6358(W11Reent *ptr, int fd, long off, int whence)
     return r;
 }
 
-int func_002F63B8(W11Reent *r, int *pwc, const char *s, int n, int *state)
+int _mbtowc_r(W11Reent *r, int *pwc, const char *s, int n, int *state)
 {
     int dummy;
     u8 *t = (u8 *)s;
@@ -258,7 +258,7 @@ W11Bigint *_Balloc(W11Reent *ptr, int k)
     W11Bigint *rv;
 
     if (ptr->_freelist == 0) {
-        ptr->_freelist = func_002F7990(ptr, sizeof(W11Bigint *), 16);
+        ptr->_freelist = _calloc_r(ptr, sizeof(W11Bigint *), 16);
         if (ptr->_freelist == 0) {
             return 0;
         }
@@ -267,7 +267,7 @@ W11Bigint *_Balloc(W11Reent *ptr, int k)
         ptr->_freelist[k] = rv->_next;
     } else {
         x = 1 << k;
-        rv = func_002F7990(ptr, 1, sizeof(W11Bigint) + (x - 1) * sizeof(rv->_x));
+        rv = _calloc_r(ptr, 1, sizeof(W11Bigint) + (x - 1) * sizeof(rv->_x));
         if (rv == 0) {
             return 0;
         }
@@ -278,7 +278,7 @@ W11Bigint *_Balloc(W11Reent *ptr, int k)
     return rv;
 }
 
-void func_002F64A0(W11Reent *ptr, W11Bigint *v)
+void _Bfree(W11Reent *ptr, W11Bigint *v)
 {
     W11Bigint **slots;
 
@@ -311,7 +311,7 @@ W11Bigint *func_002F64D0(W11Reent *ptr, W11Bigint *b, int m, int a)
         if (wds >= b->_maxwds) {
             b1 = _Balloc(ptr, b->_k + 1);
             func_002EEF1C(&b1->_sign, &b->_sign, b->_wds * sizeof(int) + 2 * sizeof(int));
-            func_002F64A0(ptr, b);
+            _Bfree(ptr, b);
             b = b1;
         }
         b->_x[wds++] = a;
@@ -517,7 +517,7 @@ W11Bigint *_pow5mult(W11Reent *ptr, W11Bigint *b, int k)
     for (;;) {
         if (k & 1) {
             b1 = func_002F68B0(ptr, b, p5);
-            func_002F64A0(ptr, b);
+            _Bfree(ptr, b);
             b = b1;
         }
         if (!(k >>= 1)) {
@@ -567,7 +567,7 @@ W11Bigint *_lshift(W11Reent *ptr, W11Bigint *b, int k)
         } while (x < xe);
     }
     b1->_wds = n1 - 1;
-    func_002F64A0(ptr, b);
+    _Bfree(ptr, b);
     return b1;
 }
 
@@ -781,7 +781,7 @@ double _mprec_log10(int dig)
     return v;
 }
 
-long func_002F7418(W11Reent *ptr, int fd, void *buf, int n)
+long _read_r(W11Reent *ptr, int fd, void *buf, int n)
 {
     int r;
 
@@ -875,7 +875,7 @@ int func_002F7718(W11File *fp)
     u8 *p;
 
     if (fp->_ub_base == fp->_ubuf) {
-        if ((p = func_002EE630(fp->_data, 0x400)) == 0) {
+        if ((p = _malloc_r(fp->_data, 0x400)) == 0) {
             return -1;
         }
         fp->_ub_base = p;
@@ -911,7 +911,7 @@ int ungetc(int c, W11File *fp)
             return -1;
         }
         if (fp->_flags & 8) {
-            if (func_002ED230(fp)) {
+            if (fflush(fp)) {
                 return -1;
             }
             fp->_flags &= ~8;
@@ -998,12 +998,12 @@ int ungetc(int c, W11File *fp)
         } \
     } while (0)
 
-void *func_002F7990(W11Reent *reent_ptr, int n, int elem_size)
+void *_calloc_r(W11Reent *reent_ptr, int n, int elem_size)
 {
     V7MChunk *p;
     u32 csz;
     u32 sz = (u32)n * (u32)elem_size;
-    void *mem = func_002EE630(reent_ptr, sz);
+    void *mem = _malloc_r(reent_ptr, sz);
 
     if (mem == 0) {
         return 0;

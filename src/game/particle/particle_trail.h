@@ -37,10 +37,10 @@ static inline void particleTrailRecord(ScriptWork *base, T6_PrEnt *ctx)
         w = SLOT_WORK(ParticleTrail, base, ctx, 0);
         if (base->frameTime == 0) {
             p = w->points;
-            func_002DD0B0(&v, &base->position.vector);
+            sceVu0CopyVector(&v, &base->position.vector);
             v.w = 1.0f;
             for (n = w->count; n > 0; n--) {
-                func_002DD0B0(p, &v);
+                sceVu0CopyVector(p, &v);
                 p++;
             }
         }

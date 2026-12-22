@@ -533,7 +533,7 @@ int MsGetSaveCommand(int chr, int id); /* bit-flag test per character */
 int func_001BFE30(int a);
 int MsImportantGet(int i);
 void op_spr_free(int n);
-CdCallback func_002E0738(CdCallback cb);
+CdCallback sceCdCallback(CdCallback cb);
 
 /* ---- functions of the w3 chunks, 0x1999A0-0x1A2AB0 ---- */
 int func_001999A0(void);
@@ -756,8 +756,8 @@ void *pppMemAlloc(HHead *heap, HHead *sub, int size);
 void pppMemFree(HHead *heap, HHead *sub, void *p);
 void pppFpDispDebug(void);
 int op_oef2_sound_cue_check(int a); /* callee asm reads no argument register (unused parameter); C callers c_293C08.c:81,c_29B560.c:59,... pass 1 */
-void func_002DD128(void *w);
-void func_002DD948(void *dst, float *src);
+void sceVu0UnitMatrix(void *w);
+void sceVu0CopyVectorXYZ(void *dst, float *src);
 void *func_002EEF1C(void *dst, const void *src, int n); /* DEBT(NAME): memcpy */
 void *func_002EF0D0(void *dst, int c, int n);
 int func_002F0978(const char *a, const char *b, u32 n); /* newlib strncasecmp (tolower compare) */

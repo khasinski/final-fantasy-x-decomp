@@ -8,21 +8,21 @@
 
 /* ---- VU0 micro memory / VIF0 helpers (c_2DB640, c_2DC650) ---- */
 
-/* VIF0 registers, accessed as volatile hardware registers (cf. func_002DCB68) */
+/* VIF0 registers, accessed as volatile hardware registers (cf. sceDevVif0Continue) */
 #define V7_VIF0_FBRST (*(volatile u32 *)0x10003810) /* volatile: VIF0_FBRST (HW MMIO) */
 #define V7_VIF0_ERR (*(volatile u32 *)0x10003820) /* volatile: VIF0_ERR (HW MMIO) */
 
-/* one VU0 data-memory qword as read back by func_002DC5F0 */
+/* one VU0 data-memory qword as read back by sceVu0MemReadQ */
 typedef union V7VuQword {
     u64 d[2];
     u16 h[8];
 } V7VuQword;
 
-V7VuQword func_002DC5F0(u16 addr);
+V7VuQword sceVu0MemReadQ(u16 addr);
 
 /* ---- libdma (c_2DB640) ---- */
 
-/* DMAC control registers (hardware, volatile). The final D_STAT mask store of func_002DB700
+/* DMAC control registers (hardware, volatile). The final D_STAT mask store of sceDmaReset
    is a plain store (it sits in a jal delay slot, which gcc never fills with a volatile access) */
 #define V7_D_CTRL (*(volatile u32 *)0x1000E000) /* volatile: DMA D_CTRL (HW MMIO) */
 #define V7_D_STAT (*(volatile u32 *)0x1000E010) /* volatile: DMA D_STAT (HW MMIO) */
@@ -30,23 +30,23 @@ V7VuQword func_002DC5F0(u16 addr);
 
 extern DmaChannel *D_00566250[10]; /* channel register blocks */
 extern int D_00566290[10]; /* nonzero: channel present */
-int func_002DB7F0(void *env);
+int sceDmaPutEnv(void *env);
 
 /* ---- newlib libc ---- */
 struct V7Uio;
 struct W11Glue;
-void *func_002EE630(W11Reent *ptr, int size); /* _malloc_r */
+void *_malloc_r(W11Reent *ptr, int size); /* _malloc_r */
 int func_002F0108(void *cookie, char *buf, int n); /* __sread */
 int func_002F0170(void *cookie, const char *buf, int n); /* __swrite */
 long func_002F01F0(void *cookie, long off, int whence); /* __sseek */
 int func_002F5E90(W11File *fp, struct V7Uio *uio); /* __sfvwrite */
-int func_002F22C8(W11Reent *ptr, W11File *fp, const char *fmt, void *ap); /* _vfprintf_r */
+int _vfprintf_r(W11Reent *ptr, W11File *fp, const char *fmt, void *ap); /* _vfprintf_r */
 int func_002F3A70(W11File *fp, const char *fmt, void *ap); /* __svfscanf */
 int func_002F0078(void *cookie, char *buf, int n); /* eofread */
 extern char D_005781D8[]; /* "\n" */
 extern double D_005789E0[]; /* mprec tens[] */
-int func_002F6358(W11Reent *ptr, int fd, long off, int whence); /* _lseek_r */
-long func_002F4708(W11Reent *ptr, int fd, const void *buf, int n); /* _write_r */
+int _lseek_r(W11Reent *ptr, int fd, long off, int whence); /* _lseek_r */
+long _write_r(W11Reent *ptr, int fd, const void *buf, int n); /* _write_r */
 /* libgcc soft-double helpers (__muldf3, __subdf3 = func_002EBC08, __cmpdf2 = func_002EC198, ...)
    are called by address: the link has no libgcc symbol names, so a double operation that the
    original compiled to a libcall is written as that call */
@@ -79,12 +79,12 @@ extern int D_00792394;
 extern int D_00568DEC;
 int func_002F9EE0(const char *fmt, void *ap);
 extern void *D_00568DE8;
-void func_002F9C00(int c);
+void deci2Putchar(int c);
 extern int D_00568E8C;
 extern int D_795368;
-int func_002FA8F8(u32 command, int flags, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
+int _sceSifSendCmd(u32 command, int flags, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 
-void *func_002F7990(W11Reent *ptr, int n, int size); /* _calloc_r */
+void *_calloc_r(W11Reent *ptr, int n, int size); /* _calloc_r */
 /* ctype tolower() as inlined by newlib (bit 0 of the ctype table = upper case) */
 static inline int v7_tolower(int c)
 {
@@ -96,15 +96,15 @@ void func_002ED338(W11File *ptr, int flags, int file, W11Reent *data); /* std() 
 double _b2d(W11Bigint *a, int *e); /* b2d */
 W11File *func_002ED400(W11Reent *ptr); /* __sfp */
 struct W11Glue *func_002ED390(W11Reent *d, int n); /* __sfmoreglue */
-int func_002EDB68(W11File *fp, long off, int whence); /* fseek */
+int fseek(W11File *fp, long off, int whence); /* fseek */
 
 W11Bigint *func_002F64D0(W11Reent *ptr, W11Bigint *b, int m, int a); /* __multadd */
 W11Bigint *func_002F68B0(W11Reent *ptr, W11Bigint *a, W11Bigint *b); /* __multiply */
-void func_002F64A0(W11Reent *ptr, W11Bigint *v); /* _Bfree */
+void _Bfree(W11Reent *ptr, W11Bigint *v); /* _Bfree */
 extern const int D_005789D0[3]; /* pow5mult p05[] */
 void *func_002F7A50(W11Reent *ptr, void *p, int n); /* _realloc_r */
 
-void func_002ED6D8(W11Reent *ptr, void *p); /* _free_r */
+void _free_r(W11Reent *ptr, void *p); /* _free_r */
 
 /* newlib CHECK_INIT(): give the stream a reent and make sure stdio is set up */
 #define V7_CHECK_INIT(fp) \
@@ -122,9 +122,9 @@ int func_002EFDC8(W11File *fp); /* __srefill */
 int func_002F0A58(const char *a, const char *b, unsigned n); /* strncmp (also in t2.h) */
 extern char **D_00568604; /* environ */
 
-int func_002F8AE8(int fd); /* isatty */
+int isatty(int fd); /* isatty */
 struct V7Stat;
-int func_002EDFF8(W11Reent *ptr, int fd, struct V7Stat *st); /* _fstat_r */
+int _fstat_r(W11Reent *ptr, int fd, struct V7Stat *st); /* _fstat_r */
 
 /* newlib struct stat as filled by func_002F8AF0 */
 typedef struct V7Stat {
@@ -135,7 +135,7 @@ typedef struct V7Stat {
     long st_size;
     u8 pad18[0x48 - 0x18];
     u64 field48; /* cleared by the console fstat stub */
-    u8 pad50[0x70 - 0x50]; /* DEBT(PADDING): size from the frames of func_002EE288/func_002EDB68 */
+    u8 pad50[0x70 - 0x50]; /* DEBT(PADDING): size from the frames of func_002EE288/fseek */
 } V7Stat;
 
 int func_002F6730(u32 x); /* __hi0bits */
@@ -144,7 +144,7 @@ int func_002F67B8(u32 *y); /* __lo0bits */
 int func_002F6D58(W11Bigint *a, W11Bigint *b); /* __mcmp */
 int func_002F7718(W11File *fp); /* __submore */
 
-char *func_002F4AE8(W11Reent *ptr, double d, int mode, int ndigits, int *decpt, int *sign, char **rve); /* _dtoa_r */
+char *_dtoa_r(W11Reent *ptr, double d, int mode, int ndigits, int *decpt, int *sign, char **rve); /* _dtoa_r */
 
 void *func_002EEFCC(void *dst, const void *src, int n); /* memmove */
 void *func_002EEDA8(const void *s, int c, int n); /* memchr */
@@ -160,7 +160,7 @@ typedef struct V7MChunk {
 extern V7MChunk *D_005681A8[]; /* av_ */
 extern unsigned long D_005685B0; /* trim_threshold */
 extern unsigned long D_005685B8; /* top_pad */
-int func_002ED9F8(W11Reent *ptr, u32 pad); /* _malloc_trim_r */
+int _malloc_trim_r(W11Reent *ptr, u32 pad); /* _malloc_trim_r */
 #define V7_BIN_AT(i) ((V7MChunk *)((char *)&D_005681A8[2 * (i) + 2] - 2 * sizeof(u32)))
 #define V7_TOP (V7_BIN_AT(0)->fd)
 #define V7_LAST_REMAINDER (V7_BIN_AT(1))

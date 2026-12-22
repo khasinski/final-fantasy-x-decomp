@@ -1760,7 +1760,7 @@ void *MsGetCameraMatrix(void) {
 }
 
 void MsCopyCameraMatrix(void *a0) {
-    func_002DD0C0(a0, D_003142A0);
+    sceVu0CopyMatrix(a0, D_003142A0);
 }
 
 void Cam_GetPos(u32 id, int which, float *x, float *y, float *z) {
@@ -1840,8 +1840,8 @@ void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e) {
     temp_4 = a & 1;
     D_003142E0 = temp_4;
     if (temp_4 != 0) {
-        func_002DD0C0(D_00314260, (void *) b);
-        func_002DD0C0(D_003142A0, (void *) c);
+        sceVu0CopyMatrix(D_00314260, (void *) b);
+        sceVu0CopyMatrix(D_003142A0, (void *) c);
         MMI_COPY_VEC_T0(&D_0065FDD0[0], d);
         MMI_COPY_VEC_T0(&D_0065FDD0[1], e);
         D_0065FDC0 = f;
@@ -2181,7 +2181,7 @@ void *MsGetScreenMatrix(void) {
 }
 
 void MsCopyScreenMatrix(void *a0) {
-    func_002DD0C0(a0, D_00314260);
+    sceVu0CopyMatrix(a0, D_00314260);
 }
 
 void MsSetScreen(s32 arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4, float fparg5, float fparg6, float fparg7, float arg_sp0) {

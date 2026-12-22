@@ -23,7 +23,7 @@ int _lf_bind(void)
             }
             if (D_795340.serve != 0) {
                 D_00568E8C = 0;
-                if (func_002FB4C8(&D_795340, 0xFF, 0, 0, 0, &D_00795140, 4, 0, 0) < 0) {
+                if (sceSifCallRpc(&D_795340, 0xFF, 0, 0, 0, &D_00795140, 4, 0, 0) < 0) {
                     return -0x10001;
                 }
                 /* DEBT(CAST): D_795368 is declared int (v7.h) but is copied as 4 unaligned bytes */
@@ -81,7 +81,7 @@ int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
     } else {
         D_00795140.w4 = 0;
     }
-    if (func_002FB4C8(&D_795340, 6, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 6, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
         return -0x10001;
     }
     {
@@ -93,7 +93,7 @@ int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
 
 /* Module: EE kernel/syscall wrapper library, SIO, misc libc */
 
-int func_002FF640(int id, int arglen, const char *args, int *res)
+int sceSifStopModule(int id, int arglen, const char *args, int *res)
 {
     if (_lf_bind() < 0) {
         return -0x10000;
@@ -113,7 +113,7 @@ int func_002FF640(int id, int arglen, const char *args, int *res)
     } else {
         D_00795140.w4 = 0;
     }
-    if (func_002FB4C8(&D_795340, 7, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 7, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
         return -0x10001;
     }
     {
@@ -123,7 +123,7 @@ int func_002FF640(int id, int arglen, const char *args, int *res)
     }
 }
 
-int func_002FF848(int id)
+int sceSifUnloadModule(int id)
 {
     if (_lf_bind() < 0) {
         return -0x10000;
@@ -132,13 +132,13 @@ int func_002FF848(int id)
         return -0x10004;
     }
     D_00795140.r.i = id;
-    if (func_002FB4C8(&D_795340, 8, 0, &D_00795140, 4, &D_00795140, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 8, 0, &D_00795140, 4, &D_00795140, 4, 0, 0) < 0) {
         return -0x10001;
     }
     return D_00795140.r.i;
 }
 
-int func_002FF8D8(const char *path)
+int sceSifSearchModuleByName(const char *path)
 {
     if (_lf_bind() < 0) {
         return -0x10000;
@@ -148,13 +148,13 @@ int func_002FF8D8(const char *path)
     }
     func_002F0C10(D_00795140.u.path, path, 0xFC);
     D_00795140.u.path[0xFB] = 0;
-    if (func_002FB4C8(&D_795340, 9, 0, &D_00795140, 0x200, &D_00795140, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 9, 0, &D_00795140, 0x200, &D_00795140, 4, 0, 0) < 0) {
         return -0x10001;
     }
     return D_00795140.r.i;
 }
 
-int func_002FF978(int id)
+int sceSifSearchModuleByAddress(int id)
 {
     if (_lf_bind() < 0) {
         return -0x10000;
@@ -163,7 +163,7 @@ int func_002FF978(int id)
         return -0x10004;
     }
     D_00795140.r.i = id;
-    if (func_002FB4C8(&D_795340, 0xA, 0, &D_00795140, 4, &D_00795140, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 0xA, 0, &D_00795140, 4, &D_00795140, 4, 0, 0) < 0) {
         return -0x10001;
     }
     return D_00795140.r.i;
@@ -206,7 +206,7 @@ int _sceSifLoadModule(int path_i, int arglen, int args_i, int *res, int rpc)
         D_00795140.arg[0] = 0;
         D_00795140.r.i = 0;
     }
-    if (func_002FB4C8(&D_795340, rpc, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, rpc, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
         return -0x10001;
     }
     {
@@ -242,7 +242,7 @@ int _sceSifLoadElfPart(const char *path, const char *arg, int result, int rpc)
     D_00795140.u.path[0xFB] = 0;
     func_002F0C10(D_00795140.arg, arg, 0xFC);
     D_00795140.arg[0xFB] = 0;
-    if (func_002FB4C8(&D_795340, rpc, 0, &D_00795140, 0x200, &D_00795140, 0x10, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, rpc, 0, &D_00795140, 0x200, &D_00795140, 0x10, 0, 0) < 0) {
         return -0x10001;
     }
     if (D_00795140.r.i == 0) {
@@ -273,7 +273,7 @@ int sceSifGetIopAddr(int addr, void *out, u32 type)
     }
     D_00795140.r.i = addr;
     D_00795140.w4 = type;
-    if (func_002FB4C8(&D_795340, 3, 0, &D_00795140, 0x20, &D_00795140, 0x20, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 3, 0, &D_00795140, 0x20, &D_00795140, 0x20, 0, 0) < 0) {
         return -0x10001;
     }
     if (type == 0) {
@@ -304,7 +304,7 @@ int sceSifSetIopAddr(int addr, void *data, int type)
     } else {
         return -0x10002;
     }
-    if (func_002FB4C8(&D_795340, 2, 0, &D_00795140, 0x20, &D_00795140, 0x10, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 2, 0, &D_00795140, 0x20, &D_00795140, 0x10, 0, 0) < 0) {
         return -0x10001;
     }
     return 0;

@@ -43,7 +43,7 @@ int func_0020CDB8(void)
 
 void func_0020CDE0(int id, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)
 {
-    DmaChannel *dma = func_002DB6D8(2);
+    DmaChannel *dma = sceDmaGetChan(2);
     SysVt *vt = GetCD();
     int size;
     Qword *pkt;

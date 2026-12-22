@@ -12,7 +12,7 @@ void func_00178648(s32 a, s32 b) {
 
     Sg_MFIFOSync();
     func_002DA610(0, 0);
-    temp_2 = func_002DB6D8(2);
+    temp_2 = sceDmaGetChan(2);
     sceDmaSync(temp_2, 0, 0x100);
     temp_2->chcr.bytes[0] |= 1;
     temp_2->chcr.bytes[0] |= 0x40;

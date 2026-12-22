@@ -9,7 +9,7 @@
 extern char D_00576B60[];
 extern char D_00576B78[];
 extern char D_00576BA0[];
-int func_002F8420(int);
+int WaitSema(int);
 void sceSifInitRpc(int);
 
 int sceMcInit(void)
@@ -25,7 +25,7 @@ int sceMcInit(void)
         D_0056638C = CreateSema(&sema);
     }
     sceMcSync(0, 0, 0);
-    func_002F8420(D_0056638C);
+    WaitSema(D_0056638C);
     sceSifInitRpc(0);
     while (1) {
         if (sceSifBindRpc(&D_0078C000, 0x80000400, 0) < 0) {
@@ -50,8 +50,8 @@ int sceMcInit(void)
             __asm__ volatile("nop");
         } while (i != 0);
     }
-    ret = func_002FB4C8(&D_0078C000, 0xFE, 0, &D_0078C080, 0x30, D_0078D5C0, 0xC, 0, 0);
-    func_002F8400(D_0056638C);
+    ret = sceSifCallRpc(&D_0078C000, 0xFE, 0, &D_0078C080, 0x30, D_0078D5C0, 0xC, 0, 0);
+    SignalSema(D_0056638C);
     if (ret < 0) {
         D_0078C000.serve = 0;
         return ret - 100;
@@ -81,19 +81,19 @@ int sceMcChangeThreadPriority(int a)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.origin = a;
-    ret = func_002FB4C8(&D_0078C000, 0x14, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0x14, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0x14;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -102,20 +102,20 @@ int sceMcGetSlotMax(int port)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.port = port;
-    ret = func_002FB4C8(&D_0078C000, 0x15, 0, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0x15, 0, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret != 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return ret;
     }
-    func_002F8400(D_0056638C);
+    SignalSema(D_0056638C);
     return D_0078D5C0[0];
 }
 
@@ -123,15 +123,15 @@ int sceMcOpen(int port, int slot, const char *path, int flags)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -210;
     }
     func_002F0C10(D_0078C0B0.name, path, 0x3FF);
@@ -139,11 +139,11 @@ int sceMcOpen(int port, int slot, const char *path, int flags)
     D_0078C0B0.flags = flags;
     D_0078C0B0.slot = slot;
     D_0078C0B0.name[0x3FF] = 0;
-    ret = func_002FB4C8(&D_0078C000, 2, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 2, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 2;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -162,19 +162,19 @@ int sceMcClose(int fd)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.fd = fd;
-    ret = func_002FB4C8(&D_0078C000, 3, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 3, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 3;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -183,21 +183,21 @@ int sceMcSeek(int fd, int offset, int origin)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.fd = fd;
     D_0078C080.offset = offset;
     D_0078C080.origin = origin;
-    ret = func_002FB4C8(&D_0078C000, 4, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 4, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 4;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -226,24 +226,24 @@ int sceMcRead(int fd, void *buf, int size)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.fd = fd;
     D_0078C080.param = &D_0078C500;
     D_0078C080.buffer = buf;
     D_0078C080.size = size;
-    func_002FABD8(buf, size);
-    func_002FABD8(&D_0078C500, 0xC0);
-    ret = func_002FB4C8(&D_0078C000, 5, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceIntrReadFixAlign, &D_0078C500);
+    sceSifWriteBackDCache(buf, size);
+    sceSifWriteBackDCache(&D_0078C500, 0xC0);
+    ret = sceSifCallRpc(&D_0078C000, 5, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceIntrReadFixAlign, &D_0078C500);
     if (ret == 0) {
         D_00566388 = 5;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -255,11 +255,11 @@ int sceMcWrite(int fd, void *buf, int size)
     int ret;
     u32 i;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.fd = fd;
@@ -277,11 +277,11 @@ int sceMcWrite(int fd, void *buf, int size)
         D_0078C080.data[i] = src[i];
     }
     FlushCache(0);
-    ret = func_002FB4C8(&D_0078C000, 6, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 6, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 6;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -297,7 +297,7 @@ void mcHearAlarm_(s32 a, s32 b, s32 sema)
 
 void mcDelayThread(u16 id)
 {
-    SetAlarm(id, mcHearAlarm, func_002F82D0());
+    SetAlarm(id, mcHearAlarm, GetThreadId());
     SleepThread();
 }
 
@@ -324,7 +324,7 @@ int sceMcSync(int mode, int *cmd, int *result)
         if (result != 0) {
             *result = D_0078D5C0[0];
         }
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -348,11 +348,11 @@ int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.port = port;
@@ -376,12 +376,12 @@ int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format)
     D_0078C028 = type;
     D_0078C02C = free;
     D_0078C030 = format;
-    func_002FABD8(&D_0078C500, 0xC0);
-    ret = func_002FB4C8(&D_0078C000, 1, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceGetInfoApdx, &D_0078C500);
+    sceSifWriteBackDCache(&D_0078C500, 0xC0);
+    ret = sceSifCallRpc(&D_0078C000, 1, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceGetInfoApdx, &D_0078C500);
     if (ret == 0) {
         D_00566388 = 1;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -390,15 +390,15 @@ int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McT
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     if (name == 0 || *name == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -210;
     }
     D_0078C0B0.port = port;
@@ -409,13 +409,13 @@ int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McT
     func_002F0C10(D_0078C0B0.name, name, 0x3FF);
     D_0078C0B0.name[0x3FF] = 0;
     if (maxent >= 0) {
-        func_002FABD8(table, maxent * sizeof(McTblGetDir));
+        sceSifWriteBackDCache(table, maxent * sizeof(McTblGetDir));
     }
-    ret = func_002FB4C8(&D_0078C000, 0xD, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0xD, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0xD;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -437,15 +437,15 @@ int sceMcChdir(int port, int slot, const char *path, char *dst)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -210;
     }
     D_0078C0B0.port = port;
@@ -453,12 +453,12 @@ int sceMcChdir(int port, int slot, const char *path, char *dst)
     D_0078C0B0.slot = slot;
     func_002F0C10(D_0078C0B0.name, path, 0x3FF);
     D_0078C0B0.name[0x3FF] = 0;
-    func_002FABD8(D_0078C5C0, 0x400);
-    ret = func_002FB4C8(&D_0078C000, 0xC, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, mceStorePwd, dst);
+    sceSifWriteBackDCache(D_0078C5C0, 0x400);
+    ret = sceSifCallRpc(&D_0078C000, 0xC, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, mceStorePwd, dst);
     if (ret == 0) {
         D_00566388 = 0xC;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -467,20 +467,20 @@ int sceMcFormat(int port, int slot)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.slot = slot;
     D_0078C080.port = port;
-    ret = func_002FB4C8(&D_0078C000, 0x10, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0x10, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0x10;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -489,15 +489,15 @@ int sceMcDelete(int port, int slot, const char *path)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -210;
     }
     func_002F0C10(D_0078C0B0.name, path, 0x3FF);
@@ -505,11 +505,11 @@ int sceMcDelete(int port, int slot, const char *path)
     D_0078C0B0.slot = slot;
     D_0078C0B0.name[0x3FF] = 0;
     D_0078C0B0.flags = 0;
-    ret = func_002FB4C8(&D_0078C000, 0xF, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0xF, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0xF;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -518,19 +518,19 @@ int sceMcFlush(int fd)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.fd = fd;
-    ret = func_002FB4C8(&D_0078C000, 0xA, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0xA, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0xA;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -539,15 +539,15 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u3
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     if (name == 0 || *name == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -210;
     }
     D_0078C0B0.port = port;
@@ -559,11 +559,11 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u3
     func_002F0C10(D_0078C0B0.name, name, 0x3FF);
     D_0078C0B0.name[0x3FF] = 0;
     FlushCache(0);
-    ret = func_002FB4C8(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0xE;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -572,15 +572,15 @@ int sceMcRename(int port, int slot, const char *path, const char *dst)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     if (path == 0 || *path == 0 || dst == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -210;
     }
     D_0078C0B0.port = port;
@@ -592,11 +592,11 @@ int sceMcRename(int port, int slot, const char *path, const char *dst)
     D_0078C040.name[0x1F] = 0;
     D_0078C0B0.table = &D_0078C040;
     FlushCache(0);
-    ret = func_002FB4C8(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0x13;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -605,20 +605,20 @@ int sceMcUnformat(int port, int slot)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     D_0078C080.slot = slot;
     D_0078C080.port = port;
-    ret = func_002FB4C8(&D_0078C000, 0x11, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0x11, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0x11;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -627,26 +627,26 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
 {
     int ret;
 
-    if (func_002F8430(D_0056638C) < 0) {
+    if (PollSema(D_0056638C) < 0) {
         return -200;
     }
     if (D_0078C000.serve == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
         return -210;
     }
     D_0078C0B0.port = port;
     D_0078C0B0.slot = slot;
     func_002F0C10(D_0078C0B0.name, path, 0x3FF);
     D_0078C0B0.name[0x3FF] = 0;
-    ret = func_002FB4C8(&D_0078C000, 0x12, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&D_0078C000, 0x12, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
     if (ret == 0) {
         D_00566388 = 0x12;
     } else {
-        func_002F8400(D_0056638C);
+        SignalSema(D_0056638C);
     }
     return ret;
 }
@@ -654,7 +654,7 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
 void func_002E06A8_(s32 a, s32 b, s32 sema) __asm__("func_002E06A8");
 void func_002E06A8_(s32 a, s32 b, s32 sema)
 {
-    func_002F8410(sema);
+    iSignalSema(sema);
     SYNC();
     EI();
 }

@@ -109,7 +109,7 @@ typedef struct SgDispEnv {
     u64 bgcolor;
 } SgDispEnv;
 
-/* Eight GIF A+D writes initialized by func_002D9EA8 or func_002DB460. */
+/* Eight GIF A+D writes initialized by sceGsSetDefDrawEnv or sceGsSetDefDrawEnv2. */
 typedef struct SgDrawBits {
     SgFrameBits frame;
     u64 frameReg;

@@ -105,7 +105,7 @@ void func_0019F4A0(Tim2Img *t, int bp, int bw) {
 
     sceGsSetDefLoadImage(li, bp, bw, t->texType, 0, 0, pic->width, pic->height);
     FlushCache(0);
-    func_002DAC50(li, t->image);
+    sceGsExecLoadImage(li, t->image);
     func_002DA610(0, 0);
 }
 
@@ -120,7 +120,7 @@ void func_0019F510(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int d
     rcdtTm2CopyRect(t, buf, x, y, w, h);
     sceGsSetDefLoadImage(li, bp, bw, t->texType, dx, dy, bw8, bh2);
     FlushCache(0);
-    func_002DAC50(li, buf);
+    sceGsExecLoadImage(li, buf);
     func_002DA610(0, 0);
     func_0018FC10(buf);
 }
@@ -150,7 +150,7 @@ void func_0019F6F8(Tim2Img *t, int bp) {
     if (pic->clutColors == 0x100) {
         sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, pic->clutColors / 16);
         FlushCache(0);
-        func_002DAC50(li, t->clut);
+        sceGsExecLoadImage(li, t->clut);
         func_002DA610(0, 0);
     } else if (pic->clutColors == 0x10) {
         func_002EF0D0(buf, 0, 0x400);
@@ -158,7 +158,7 @@ void func_0019F6F8(Tim2Img *t, int bp) {
         *(Tim2Clut8 *)&buf[0x40] = ((Tim2Clut8 *)t->clut)[1];
         sceGsSetDefLoadImage(li, (short)bp, 1, 0, 0, 0, 0x10, 0x10);
         FlushCache(0);
-        func_002DAC50(li, buf);
+        sceGsExecLoadImage(li, buf);
         func_002DA610(0, 0);
     }
 }

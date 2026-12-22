@@ -10,7 +10,7 @@
 #include "ffx/particle_light.h"
 #include "ffx/particle_work_ext.h"
 
-void func_002DCFD8(void *dst, const void *src, float divisor);
+void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 
 typedef struct KeOfsPtKey {
     int frameTime;
@@ -60,8 +60,8 @@ static inline void KeOfsPtCenter(Vec4 *out, OmdH *h)
                     c.x += (float)vb[p->v[2]].x;
                     c.y += (float)vb[p->v[2]].y;
                     c.z += (float)vb[p->v[2]].z;
-                    func_002DCFD8(&c, &c, 3.0f);
-                    func_002DD020(&sum, &sum, &c);
+                    sceVu0DivVectorXYZ(&c, &c, 3.0f);
+                    sceVu0AddVector(&sum, &sum, &c);
                 }
                 next = (OmdPrimH *)p;
                 break;
@@ -79,8 +79,8 @@ static inline void KeOfsPtCenter(Vec4 *out, OmdH *h)
                     c.x += (float)vb[p->v[2]].x;
                     c.y += (float)vb[p->v[2]].y;
                     c.z += (float)vb[p->v[2]].z;
-                    func_002DCFD8(&c, &c, 3.0f);
-                    func_002DD020(&sum, &sum, &c);
+                    sceVu0DivVectorXYZ(&c, &c, 3.0f);
+                    sceVu0AddVector(&sum, &sum, &c);
                 }
                 next = (OmdPrimH *)p;
                 break;
@@ -101,8 +101,8 @@ static inline void KeOfsPtCenter(Vec4 *out, OmdH *h)
                     c.x += (float)vb[p->v[3]].x;
                     c.y += (float)vb[p->v[3]].y;
                     c.z += (float)vb[p->v[3]].z;
-                    func_002DCFD8(&c, &c, 4.0f);
-                    func_002DD020(&sum, &sum, &c);
+                    sceVu0DivVectorXYZ(&c, &c, 4.0f);
+                    sceVu0AddVector(&sum, &sum, &c);
                 }
                 next = (OmdPrimH *)p;
                 break;
@@ -123,8 +123,8 @@ static inline void KeOfsPtCenter(Vec4 *out, OmdH *h)
                     c.x += (float)vb[p->v[3]].x;
                     c.y += (float)vb[p->v[3]].y;
                     c.z += (float)vb[p->v[3]].z;
-                    func_002DCFD8(&c, &c, 4.0f);
-                    func_002DD020(&sum, &sum, &c);
+                    sceVu0DivVectorXYZ(&c, &c, 4.0f);
+                    sceVu0AddVector(&sum, &sum, &c);
                 }
                 next = (OmdPrimH *)p;
                 break;
@@ -137,10 +137,10 @@ static inline void KeOfsPtCenter(Vec4 *out, OmdH *h)
         } while (left > 0);
     }
     if (h->pc > 0) {
-        func_002DCFD8(&sum, &sum, h->pc);
+        sceVu0DivVectorXYZ(&sum, &sum, h->pc);
     }
     sum.w = 1.0f;
-    func_002DD0B0(out, &sum);
+    sceVu0CopyVector(out, &sum);
 }
 
 void pppKeOfsPt(ScriptWork *base, KeOfsPtKey *key, T6_PrEnt *ctx)
@@ -218,8 +218,8 @@ void pppKeOfsMatXYZ(ScriptWork *base, PropertyEvent *event, T6_PrEnt *ctx)
     base->position.vector.z = zero;
     base->position.vector.y = zero;
     base->position.vector.x = zero;
-    func_002DD020(sum, center, offset);
-    func_002DCE08(&transformed, matrix, &pivot);
+    sceVu0AddVector(sum, center, offset);
+    sceVu0ApplyMatrix(&transformed, matrix, &pivot);
     base->position.vector.x = (pivot.x + work->translation.x) - transformed.x;
     base->position.vector.y = (pivot.y + work->translation.y) - transformed.y;
     base->position.vector.z = (pivot.z + work->translation.z) - transformed.z;
@@ -697,7 +697,7 @@ void pppPObjPosRot(V2Vec4 *position, V2Vec4 *color, const ScriptWorkRef *ref) {
         sp00[1] = src->y;
         sp00[2] = src->z;
         sp00[3] = 1.0f;
-        func_002DCE08(position->f, &D_006A3930, sp00);
+        sceVu0ApplyMatrix(position->f, &D_006A3930, sp00);
         position->f[3] = p->radius.value * mng->pose.scale[0];
         color->f[0] = (float)((double)(float)channels->channel[0] * (1.0 / PARTICLE_LIGHT_ONE));
         color->f[1] = (float)((double)(float)channels->channel[1] * (1.0 / PARTICLE_LIGHT_ONE));

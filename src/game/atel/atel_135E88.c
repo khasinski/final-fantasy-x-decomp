@@ -7,7 +7,7 @@
 
 extern float D_0058D160[16];
 extern float D_0058D1A0[16];
-void func_002DCF48(void *dst, void *src);
+void sceVu0InversMatrix(void *dst, void *src);
 
 void AtelSetSndCameraPos(void)
 {
@@ -22,14 +22,14 @@ void AtelSetSndCameraPos(void)
     if (ctrl->controlledActorId != 0xFFFF) {
         ActorState *st;
 
-        func_002DCF48(mat, D_0058D1A0);
+        sceVu0InversMatrix(mat, D_0058D1A0);
         st = AtelGetPosWorkAdrs(AtelGetBasicWork(ctrl->controlledActorId));
         mat[12] = st->x;
         mat[13] = st->y;
         mat[14] = st->z;
-        func_002DCF48(D_0058D160, mat);
+        sceVu0InversMatrix(D_0058D160, mat);
     } else {
-        func_002DD0C0(D_0058D160, D_0058D1A0);
+        sceVu0CopyMatrix(D_0058D160, D_0058D1A0);
     }
     AtelSetCurrentCtrl(old);
 }

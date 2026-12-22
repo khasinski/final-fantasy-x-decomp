@@ -60,7 +60,7 @@ void ppp_mdl_rev_matrix(ScriptWork *base, ParticleModelKey *key, T6_PrEnt *ctx)
     }
     base->position.vector.y = pos->y;
     base->position.vector.z = pos->z;
-    func_002DCE38(base->m50, D_006A3AB0, mat);
+    sceVu0MulMatrix(base->m50, D_006A3AB0, mat);
 }
 
 void ppp_mdl_rev_random_flags(ParticleModelKey *k, ParticleModelFlip *w)
@@ -134,7 +134,7 @@ void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
     if (k->options.useMatrix != 0) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     }
     if (k->options.useExtraWork != 0) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 4);
@@ -178,7 +178,7 @@ void pppShapeRevMatrix(ScriptWork *frame, ParticleShapeKey *key, T6_PrEnt *ctx)
     Vec4 *scale = SLOT_WORK(Vec4, frame, ctx, 2);
 
     manager = ppvMng;
-    func_002DD128(matrix);
+    sceVu0UnitMatrix(matrix);
     scaleX = scale->x;
     if (w->flip & SHAPE_FLIP_X) {
         scaleX = -scaleX;
@@ -193,11 +193,11 @@ void pppShapeRevMatrix(ScriptWork *frame, ParticleShapeKey *key, T6_PrEnt *ctx)
     frame->position.vector.x = position->x;
     frame->position.vector.y = position->y;
     frame->position.vector.z = position->z;
-    func_002DD068(frame->m50[0], matrix, manager->pose.scale[0]);
-    func_002DD068(frame->m50[1], &frame->m10[1], manager->pose.scale[1]);
-    func_002DD068(frame->m50[2], &frame->m10[2], manager->pose.scale[2]);
-    func_002DCE08(frame->m50[3], D_006A39B0, &frame->position.vector);
-    func_002DCE38(frame->m50, D_006A3A70, frame->m50);
+    sceVu0ScaleVector(frame->m50[0], matrix, manager->pose.scale[0]);
+    sceVu0ScaleVector(frame->m50[1], &frame->m10[1], manager->pose.scale[1]);
+    sceVu0ScaleVector(frame->m50[2], &frame->m10[2], manager->pose.scale[2]);
+    sceVu0ApplyMatrix(frame->m50[3], D_006A39B0, &frame->position.vector);
+    sceVu0MulMatrix(frame->m50, D_006A3A70, frame->m50);
 }
 
 void pppShapeRandFlip(ParticleShapeKey *k, ParticleShapeWork *w)
@@ -309,7 +309,7 @@ void func_0027A8D0(T6_PObj *o, T6_PrEnt *ctx)
     T6_PLife *life = *o->life;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
-    func_002DD128(s->matrix);
+    sceVu0UnitMatrix(s->matrix);
     s->delay = 0;
     s->parts = 0;
     s->next = 0;
@@ -409,7 +409,7 @@ void func_0027ABB0(Particle *p, PtEmitter *k, T6_PSysW *s)
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
     KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
-    func_002DD128(p->transform);
+    sceVu0UnitMatrix(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
     if ((k->draw.local.flipMask & 2) && op_random(1.0f) > 0.0f) {
         p->scale.x = -p->scale.x;
@@ -487,21 +487,21 @@ void func_0027AE48(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
-    func_002DD0C0(mF0, D_006A3970);
+    sceVu0CopyMatrix(mF0, D_006A3970);
     mF0[3][2] = zero;
     mF0[3][1] = zero;
     mF0[3][0] = zero;
-    func_002DCF48(mF0, mF0);
-    func_002DD0C0(m170, D_006A3930);
-    func_002DCEC8(m170[0], m170[0]);
-    func_002DCEC8(m170[1], m170[1]);
-    func_002DCEC8(m170[2], m170[2]);
+    sceVu0InversMatrix(mF0, mF0);
+    sceVu0CopyMatrix(m170, D_006A3930);
+    sceVu0Normalize(m170[0], m170[0]);
+    sceVu0Normalize(m170[1], m170[1]);
+    sceVu0Normalize(m170[2], m170[2]);
     m170[3][2] = zero;
     m170[3][1] = zero;
     m170[3][0] = zero;
-    func_002DCF48(m170, m170);
-    func_002DCE38(mF0, m170, mF0);
-    func_002DD128(m170);
+    sceVu0InversMatrix(m170, m170);
+    sceVu0MulMatrix(mF0, m170, mF0);
+    sceVu0UnitMatrix(m170);
     if (k->draw.local.scale.x != zero || k->draw.local.scale.y != zero || k->draw.local.scale.z != zero) {
         m170[0][0] = k->draw.local.scale.x;
         m170[1][1] = k->draw.local.scale.y;
@@ -514,7 +514,7 @@ void func_0027AE48(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
     m170[3][0] = k->draw.local.translation.x;
     m170[3][1] = k->draw.local.translation.y;
     m170[3][2] = k->draw.local.translation.z;
-    func_002DD128(m130);
+    sceVu0UnitMatrix(m130);
     VU0_MUL_MATRIX(m1B0, D_006A3A70, D_006A3970);
     VU0_MUL_MATRIX(m1F0, m1B0, D_006A3930);
     part = s->parts;
@@ -524,7 +524,7 @@ void func_0027AE48(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
         if (part->flags & 1) {
             shape = shapePacketAt(data, (part->frame + data->frames)->offset);
             MMI_MUL_COLOR(shapeWork.draw.color.channel, &s->colors[part->age], ppvMng->scale);
-            func_002DD128(mB0);
+            sceVu0UnitMatrix(mB0);
             mB0[0][0] = part->scale.x;
             mB0[1][1] = part->scale.y;
             mB0[2][2] = part->scale.z;
@@ -584,7 +584,7 @@ void func_0027BA78(PtEmitter *e, PtOwner *o)
             p->vel.x += e->acceleration.x;
             p->vel.y += e->acceleration.y;
             p->vel.z += e->acceleration.z;
-            func_002DD020(&p->position, &p->position, &p->vel);
+            sceVu0AddVector(&p->position, &p->position, &p->vel);
             p->scaleStep.x += e->scaleAccel.x;
             p->scaleStep.y += e->scaleAccel.y;
             p->scaleStep.z += e->scaleAccel.z;

@@ -34,7 +34,7 @@ void func_0026B218(ScriptWork *base, P26B218Key *k, T6_PrEnt *ctx)
         v.y = pt->y;
         v.z = pt->z;
         v.w = 1.0f;
-        func_002DCE08(&v, base->user->m10, &v);
+        sceVu0ApplyMatrix(&v, base->user->m10, &v);
         dst->x = v.x;
         dst->y = v.y;
         dst->z = v.z;
@@ -69,7 +69,7 @@ void func_0026B338(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
         v.y = pt->y;
         v.z = pt->z;
         v.w = 1.0f;
-        func_002DCE08(&v, base->m10, &v);
+        sceVu0ApplyMatrix(&v, base->m10, &v);
         dst = SCRIPT_WORK_FIELD(m, &ev->destination);
         dst->x = v.x;
         dst->y = v.y;

@@ -471,9 +471,9 @@ typedef struct ClothHdrB {
 } ClothHdrB;
 
 void Sg_CreateVectorFromHV(void *out, float a, float b);
-void func_002DCF00(void *a, void *b);
-void func_002DCF48(void *a, void *b);
-void func_002DCE08(void *out, void *m, void *in);
+void sceVu0TransposeMatrix(void *a, void *b);
+void sceVu0InversMatrix(void *a, void *b);
+void sceVu0ApplyMatrix(void *out, void *m, void *in);
 
 #define CF(off, T) (*(T *)((u8 *)chr + (off)))
 #define SPR ((ClothVec4 *)0x70000000)
@@ -577,12 +577,12 @@ s32 Sg_ClothStep(Chr *chr)
         v170.y = 0.0f;
         v170.z = 0.0f;
         v170.w = 1.0f;
-        func_002DCF00(m3, &CF(0x230, float));
+        sceVu0TransposeMatrix(m3, &CF(0x230, float));
         {
             ClothVec4 *p170;
 
             Sg_MatrixApplyVec3((p170 = &v170, (Vec4 *)&v180), (Vec4 *)m3, (Vec4 *)&CF(0x80, float));
-            func_002DCE08(&v160, &CF(0x1F0, float), p170);
+            sceVu0ApplyMatrix(&v160, &CF(0x1F0, float), p170);
         }
     }
     do {
@@ -594,7 +594,7 @@ s32 Sg_ClothStep(Chr *chr)
             if (info->group_count == 0) {
                 continue;
             }
-            func_002DCE38(m1, &CF(0x1F0, float), BONE(info->h0));
+            sceVu0MulMatrix(m1, &CF(0x1F0, float), BONE(info->h0));
             soft = chr->h81C == 0;
             if ((s32)(((s64)chr->flags.raw << 9) >> 32) & 1) {
                 v150.x = v150.y = v150.z = 0.0f;
@@ -636,28 +636,28 @@ s32 Sg_ClothStep(Chr *chr)
             work->f20 = m1[12];
             work->f24 = m1[13];
             work->f28 = m1[14];
-            func_002DCF48(m0, m1);
+            sceVu0InversMatrix(m0, m1);
             for (c = 0; c < CF(0x1CC, ClothHdrB *)->h2C; c++) {
                 col = &CF(0x1CC, ClothHdrB *)->cols[c];
                 cw = (ClothVec4 *)(CF(0x324, u8 *) + c * 0x60);
 
-                func_002DCE38(m2, &CF(0x1F0, float), BONE(col->hA));
+                sceVu0MulMatrix(m2, &CF(0x1F0, float), BONE(col->hA));
                 if ((u32)((u16)col->h8 - 1) < 2) {
                     Sg_MatrixApplyVec3((Vec4 *)(cw + 1), (Vec4 *)BONE(col->hA), (Vec4 *)((u8 *)col + 0x20));
                 }
-                func_002DCE08(SPR, m2, (u8 *)col + 0x10);
-                func_002DCE08(cw, m0, SPR);
+                sceVu0ApplyMatrix(SPR, m2, (u8 *)col + 0x10);
+                sceVu0ApplyMatrix(cw, m0, SPR);
                 cw->x *= f20;
                 cw->y *= f20;
                 cw->z *= f20;
             }
             if (has_plane) {
-                func_002DCE08(&v170, m0, &v160);
+                sceVu0ApplyMatrix(&v170, m0, &v160);
                 v170.x *= f20;
                 v170.y *= f20;
                 v170.z *= f20;
             }
-            func_002DCF48(m3, BONE(info->h0));
+            sceVu0InversMatrix(m3, BONE(info->h0));
             verts = work->dst_verts;
             for (j = 0; j < info->group_count; j++) {
                 ClothGrp *grp = &info->groups[j];
@@ -687,8 +687,8 @@ s32 Sg_ClothStep(Chr *chr)
                 k = 0;
                 Sg_MatrixApplyVec3((Vec4 *)wp, (Vec4 *)m0, (Vec4 *)wp);
                 for (; k < grp->b13; k++) {
-                    func_002DCE38(m2, m3, BONE(grp->p20[k].h10));
-                    func_002DCE08(&verts[grp->h1C + k], m2, &grp->p20[k]);
+                    sceVu0MulMatrix(m2, m3, BONE(grp->p20[k].h10));
+                    sceVu0ApplyMatrix(&verts[grp->h1C + k], m2, &grp->p20[k]);
                 }
                 total = grp->h1C + grp->b13;
                 idx = grp->idx;

@@ -13,7 +13,7 @@ void func_002EF190(W11Reent *ptr) {
 void func_002EF198(W11Reent *ptr) {
 }
 
-int func_002EF1A0(W11Reent *ptr, const char *path, int flags, int mode)
+int _open_r(W11Reent *ptr, const char *path, int flags, int mode)
 {
     int r;
 
@@ -27,12 +27,12 @@ int func_002EF1A0(W11Reent *ptr, const char *path, int flags, int mode)
     return r;
 }
 
-int func_002EF200(W11Reent *ptr, const char *fmt, ...)
+int _printf_r(W11Reent *ptr, const char *fmt, ...)
 {
     void *ap;
 
     R7_VA_START(ap, fmt, 6);
-    return func_002F22C8(ptr, ptr->_stdout, fmt, ap);
+    return _vfprintf_r(ptr, ptr->_stdout, fmt, ap);
 }
 
 int func_002EF240(char *fmt, ...)
@@ -46,7 +46,7 @@ int func_002EF240(char *fmt, ...)
     return ret;
 }
 
-int func_002EF290(W11Reent *ptr, const char *s)
+int _puts_r(W11Reent *ptr, const char *s)
 {
     int c = func_002F0840(s);
     V7Uio uio;
@@ -64,7 +64,7 @@ int func_002EF290(W11Reent *ptr, const char *s)
 
 int func_002EF318(const char *s)
 {
-    return func_002EF290(D_005681A4, s);
+    return _puts_r(D_005681A4, s);
 }
 
 #define QSORT_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -204,9 +204,9 @@ int func_002EFD78(void)
     return r->_rand_next & 0x7fffffff;
 }
 
-int func_002EFDA8(W11File *fp)
+int lflush(W11File *fp)
 {
-    return func_002ED230(fp);
+    return fflush(fp);
 }
 
 int func_002EFDC8(W11File *fp)
@@ -221,7 +221,7 @@ int func_002EFDC8(W11File *fp)
             return -1;
         }
         if (fp->_flags & 8) {
-            if (func_002ED230(fp)) {
+            if (fflush(fp)) {
                 return -1;
             }
             fp->_flags &= ~8;
@@ -232,7 +232,7 @@ int func_002EFDC8(W11File *fp)
     } else {
         if (fp->_ub_base != 0) {
             if (fp->_ub_base != fp->_ubuf) {
-                func_002ED6D8(fp->_data, fp->_ub_base);
+                _free_r(fp->_data, fp->_ub_base);
             }
             fp->_ub_base = 0;
             if ((fp->_r = fp->_ur) != 0) {
@@ -245,7 +245,7 @@ int func_002EFDC8(W11File *fp)
         func_002EE288(fp);
     }
     if (fp->_flags & (1 | 2)) {
-        func_002EE058(fp->_data, func_002EFDA8);
+        _fwalk(fp->_data, lflush);
     }
     fp->_p = fp->_bf_base;
     fp->_r = fp->_read(fp->_cookie, (char *)fp->_p, fp->_bf_size);
@@ -262,7 +262,7 @@ int func_002EFDC8(W11File *fp)
     return 0;
 }
 
-u32 func_002EFF40(W11Reent *ptr, int a)
+u32 _sbrk_r(W11Reent *ptr, int a)
 {
     u32 r;
 
@@ -276,7 +276,7 @@ u32 func_002EFF40(W11Reent *ptr, int a)
     return r;
 }
 
-int func_002EFFA0(W11Reent *ptr, char *buf, const char *fmt, ...)
+int _sprintf_r(W11Reent *ptr, char *buf, const char *fmt, ...)
 {
     W11File f;
     void *ap;
@@ -336,7 +336,7 @@ int func_002F0080(const char *str, const char *fmt, ...)
 int func_002F0108(void *cookie, char *buf, int n)
 {
     W11File *fp = cookie;
-    int ret = func_002F7418(fp->_data, fp->_file, buf, n);
+    int ret = _read_r(fp->_data, fp->_file, buf, n);
 
     if (ret >= 0) {
         fp->_offset += ret;
@@ -351,17 +351,17 @@ int func_002F0170(void *cookie, const char *buf, int n)
     W11File *fp = cookie;
     int w;
     if (fp->_flags & 0x100) {
-        func_002F6358(fp->_data, fp->_file, 0, 2);
+        _lseek_r(fp->_data, fp->_file, 0, 2);
     }
     fp->_flags &= ~0x1000;
-    w = func_002F4708(fp->_data, fp->_file, buf, n);
+    w = _write_r(fp->_data, fp->_file, buf, n);
     return w;
 }
 
 long func_002F01F0(void *cookie, long off, int whence)
 {
     W11File *fp = cookie;
-    long ret = func_002F6358(fp->_data, fp->_file, off, whence);
+    long ret = _lseek_r(fp->_data, fp->_file, off, whence);
 
     if (ret == -1) {
         fp->_flags &= ~0x1000;
@@ -375,10 +375,10 @@ long func_002F01F0(void *cookie, long off, int whence)
 int func_002F0258(void *cookie)
 {
     W11File *fp = cookie;
-    return func_002F4878(fp->_data, fp->_file);
+    return _close_r(fp->_data, fp->_file);
 }
 
-int func_002F0278(const char *s1, const char *s2)
+int strcasecmp(const char *s1, const char *s2)
 {
     while (*s1 != '\0' && v7_tolower(*s1) == v7_tolower(*s2)) {
         s1++;

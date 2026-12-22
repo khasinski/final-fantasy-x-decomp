@@ -11,11 +11,11 @@
 #undef rcbgFPm173Start
 
 void rcbgSetWorldMatrix(void *dst) {
-    func_002DD0C0(D_00313850, dst);
+    sceVu0CopyMatrix(D_00313850, dst);
 }
 
 void rcbgSetClipMatrix(float a, float b, float c, float d, float e) {
-    func_002DD128(D_00313910);
+    sceVu0UnitMatrix(D_00313910);
     D_00313910[15] = 0;
     D_00313910[11] = 1.0f;
     D_00313910[0] = (c + c) / a;
@@ -29,9 +29,9 @@ void func_0019A7F8(void) {
 }
 
 void func_0019A840(void) {
-    func_002DCE38(D_00313890, D_003142A0, D_00313850);
-    func_002DCE38(D_00313950, D_00313910, D_00313890);
-    func_002DCE38(D_003138D0, D_00314260, D_00313890);
+    sceVu0MulMatrix(D_00313890, D_003142A0, D_00313850);
+    sceVu0MulMatrix(D_00313950, D_00313910, D_00313890);
+    sceVu0MulMatrix(D_003138D0, D_00314260, D_00313890);
 }
 
 int rcbgClipVertex(char *m, char *v, int n) {
@@ -88,7 +88,7 @@ void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub)
                      : "=&r"(ki)
                      : "f"(k), "r"(p), "r"(v)
                      : "memory");
-    func_002DD128(sub);
+    sceVu0UnitMatrix(sub);
     rcMat4fSetScaleVec3f(sub, &e->scale);
     op_rt_m_yxz(sub, sub, v, &e->position);
 }
@@ -314,7 +314,7 @@ void rcbgFPm097Proc001(FPm097 *o)
             pa = &o->a;
             pb = &o->b;
             rot[0] = rot[1] = zero;
-            func_002DD128(m0);
+            sceVu0UnitMatrix(m0);
             op_rt_m_yxz(m0, m0, pv, pos);
         }
         ma_row3 = &ma[12];
@@ -329,7 +329,7 @@ void rcbgFPm097Proc001(FPm097 *o)
                 if (mng != 0) {
                     chr = rcuiMotionProc(e->arg);
                     if (chr != 0) {
-                        func_002DD128(ma);
+                        sceVu0UnitMatrix(ma);
                         RC_VEC4_COPY(ma_row3, &e->position);
                         ma[15] = 1.0f;
                         {
@@ -350,13 +350,13 @@ void rcbgFPm097Proc001(FPm097 *o)
                         op_rt_m_yxz(me, me, rot, zero3);
                         rcbgFPmGetElemMatrix(m160, chr, e->arg2);
                         m160[13] = o->f14;
-                        func_002DD128(m120);
+                        sceVu0UnitMatrix(m120);
                         VU0_RELOAD_FIRST_A0(m120_row3); /* DEBT(REG) */
                         VU0_COPY_VEC_VF31(m120_row3, m160_row3);
-                        func_002DCE38(m160, me, ma);
-                        func_002DCE38(m160, m120, m160);
-                        func_002DCE38(m160, m0, m160);
-                        func_002DD0C0(mng->mtx, m160);
+                        sceVu0MulMatrix(m160, me, ma);
+                        sceVu0MulMatrix(m160, m120, m160);
+                        sceVu0MulMatrix(m160, m0, m160);
+                        sceVu0CopyMatrix(mng->mtx, m160);
                     }
                 }
                 break;
@@ -364,7 +364,7 @@ void rcbgFPm097Proc001(FPm097 *o)
                 pppFpGetMngPtr(e->id, 0, &mng);
                 if (mng != 0) {
                     rcbgFPmGetMatrix(e, m1);
-                    func_002DCE38(mng->mtx, m0, m1);
+                    sceVu0MulMatrix(mng->mtx, m0, m1);
                 }
                 break;
             }
@@ -429,7 +429,7 @@ void rcbgFPm097shibukiProc(R2Obj19B1 *o)
     rcbgFPmGetMatrix(ent, mtx);
     pppFpGetMngPtr(ent->id, 0, &mng);
     if (mng != 0) {
-        func_002DD0C0(mng->mtx, mtx);
+        sceVu0CopyMatrix(mng->mtx, mtx);
     }
 }
 
@@ -638,9 +638,9 @@ void rcbgFPm565Proc001(void) {
         p1 = (FpWork565 *)rcbgFpGetWork(0x5A, 6, 2);
         p2 = (FpWork565 *)rcbgFpGetWork2(0x5A, 1, 6, 2);
         if (p1 != 0 && p2 != 0) {
-            func_002DD0C0(p1, m);
+            sceVu0CopyMatrix(p1, m);
             p1->bE5 = 1;
-            func_002DD0C0(sp00, m);
+            sceVu0CopyMatrix(sp00, m);
             sp00[12] = sp00[13] = sp00[14] = 0.0f;
             p2->f04 = 32768.0f - p1->fB8;
             p2->f10 = 32768.0f - p1->fC4;
@@ -650,7 +650,7 @@ void rcbgFPm565Proc001(void) {
                     pppFpGetMngPtr(e->id, &mng, &obj);
                     if (mng != 0) {
                         pppSetMatrix(mng);
-                        func_002DCE38(obj->mtx, m, D_006A3930);
+                        sceVu0MulMatrix(obj->mtx, m, D_006A3930);
                     }
                 }
             }

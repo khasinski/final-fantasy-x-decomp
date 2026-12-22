@@ -6,7 +6,7 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-void func_002DC700(int enabled) {
+void sceDevVu1PutDBit(int enabled) {
     u32 status;
     VU0_CFC2_NI(status, 28);
     if (enabled == 1) status |= 0x400;
@@ -14,7 +14,7 @@ void func_002DC700(int enabled) {
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(status));
 }
 
-void func_002DC730(int enabled) {
+void sceDevVu1PutTBit(int enabled) {
     u32 status;
     VU0_CFC2_NI(status, 28);
     if (enabled == 1) status |= 0x800;
@@ -22,7 +22,7 @@ void func_002DC730(int enabled) {
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(status));
 }
 
-u32 func_002DC760(void)
+u32 sceDevVu1GetDBit(void)
 {
     u32 v;
 
@@ -30,7 +30,7 @@ u32 func_002DC760(void)
     return (v >> 10) & 1;
 }
 
-u32 func_002DC770(void)
+u32 sceDevVu1GetTBit(void)
 {
     u32 v;
 
@@ -38,7 +38,7 @@ u32 func_002DC770(void)
     return (v >> 11) & 1;
 }
 
-int func_002DC780(void) {
+int sceDevVu1Sync(void) {
     u32 status;
     VU0_CFC2_NI(status, 29);
     if (status & 0x200) status = 1;
@@ -49,7 +49,7 @@ int func_002DC780(void) {
     return status;
 }
 
-void func_002DC7C8(int value)
+void sceDevVu1Exec(int value)
 {
     value &= 0xFFFF;
     __asm__ volatile("ctc2.ni %0, $vi31" : : "r"(value));

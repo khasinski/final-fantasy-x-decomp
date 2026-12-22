@@ -6,9 +6,9 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-int func_002DC7D8(void)
+int sceDevVu1GetTpc(void)
 {
-    return func_002DC5F0(0x43A).h[0];
+    return sceVu0MemReadQ(0x43A).h[0];
 }
 
 typedef struct Vu0State {
@@ -29,75 +29,75 @@ typedef union VuQ128 {
     u16 h[8];
 } VuQ128;
 
-void func_002DC5B0(u16 addr, void *q);
+void sceVu0MemWriteQ(u16 addr, void *q);
 
-int func_002DC800(Vu0State *st)
+int sceDevVu1GetCnd(Vu0State *st)
 {
     u32 i;
 
-    if (func_002DC580() != 0) {
+    if (sceVuCheckBusy() != 0) {
         return 0;
     }
     for (i = 0; i < 32; i++) {
-        st->vf[i] = ((VuQ128 (*)(u16))func_002DC5F0)(i + 0x400).q; /* DEBT(CAST): 128-bit qword return view */
+        st->vf[i] = ((VuQ128 (*)(u16))sceVu0MemReadQ)(i + 0x400).q; /* DEBT(CAST): 128-bit qword return view */
     }
-    st->w200 = (u32)func_002DC5F0(0x430).d[0];
-    st->w204 = (u32)func_002DC5F0(0x431).d[0];
-    st->w208 = (u32)func_002DC5F0(0x432).d[0];
-    st->w20C = (u32)func_002DC5F0(0x434).d[0];
-    st->w210 = (u32)func_002DC5F0(0x435).d[0];
-    st->w214 = (u32)func_002DC5F0(0x436).d[0];
-    st->w218 = (u32)func_002DC5F0(0x437).d[0];
+    st->w200 = (u32)sceVu0MemReadQ(0x430).d[0];
+    st->w204 = (u32)sceVu0MemReadQ(0x431).d[0];
+    st->w208 = (u32)sceVu0MemReadQ(0x432).d[0];
+    st->w20C = (u32)sceVu0MemReadQ(0x434).d[0];
+    st->w210 = (u32)sceVu0MemReadQ(0x435).d[0];
+    st->w214 = (u32)sceVu0MemReadQ(0x436).d[0];
+    st->w218 = (u32)sceVu0MemReadQ(0x437).d[0];
     for (i = 0; i < 16; i++) {
-        st->vi[i] = func_002DC5F0(i + 0x420).h[0];
+        st->vi[i] = sceVu0MemReadQ(i + 0x420).h[0];
     }
     return 1;
 }
 
-int func_002DC990(Vu0State *st)
+int sceDevVu1PutCnd(Vu0State *st)
 {
     u32 i;
     Qword q;
 
-    if (func_002DC580() != 0) {
+    if (sceVuCheckBusy() != 0) {
         return 0;
     }
     for (i = 0; i < 32; i++) {
         q.ul128 = st->vf[i];
-        func_002DC5B0(i + 0x400, &q);
+        sceVu0MemWriteQ(i + 0x400, &q);
     }
     q.ul128 = 0;
     q.ul64[0] = st->w200;
-    func_002DC5B0(0x430, &q);
+    sceVu0MemWriteQ(0x430, &q);
     q.ul64[0] = st->w204;
-    func_002DC5B0(0x431, &q);
+    sceVu0MemWriteQ(0x431, &q);
     q.ul64[0] = st->w208;
-    func_002DC5B0(0x432, &q);
+    sceVu0MemWriteQ(0x432, &q);
     q.ul64[0] = st->w20C;
-    func_002DC5B0(0x434, &q);
+    sceVu0MemWriteQ(0x434, &q);
     q.ul64[0] = st->w210;
-    func_002DC5B0(0x435, &q);
+    sceVu0MemWriteQ(0x435, &q);
     q.ul64[0] = st->w214;
-    func_002DC5B0(0x436, &q);
+    sceVu0MemWriteQ(0x436, &q);
     q.ul64[0] = st->w218;
-    func_002DC5B0(0x437, &q);
+    sceVu0MemWriteQ(0x437, &q);
     for (i = 0; i < 16; i++) {
         q.ul64[0] = st->vi[i];
-        func_002DC5B0(i + 0x420, &q);
+        sceVu0MemWriteQ(i + 0x420, &q);
     }
     return 1;
 }
 
-void func_002DCAD8(void)
+void sceDevVif0Reset(void)
 {
     /* VIF1 FBRST and ERR hardware registers. */
     *(volatile u32 *)0x10003810 = 1; /* volatile: VIF0_FBRST (HW MMIO) */
     *(volatile u32 *)0x10003820 = 6; /* volatile: VIF0_ERR (HW MMIO) */
 }
 
-int func_002DCB00(int a)
+int sceDevVif0Pause(int a)
 {
-    int s = func_002DCBD8();
+    int s = sceDevVif0Sync();
 
     if (s == 0) {
         return 0;
@@ -113,16 +113,16 @@ int func_002DCB00(int a)
     return 1;
 }
 
-int func_002DCB68(void)
+int sceDevVif0Continue(void)
 {
-    if (func_002DCBD8() != 1) {
+    if (sceDevVif0Sync() != 1) {
         return 0;
     }
     *(volatile u32 *)0x10003810 = 8; /* volatile: VIF0_FBRST (HW MMIO) */
     return 1;
 }
 
-u32 func_002DCBA8(u32 a, u32 b, u32 c)
+u32 sceDevVif0PutErr(u32 a, u32 b, u32 c)
 {
     /* VIF1 ERR mask: MII, ME0 and ME1. */
     u32 value = a | (b << 1) | (c << 2);
@@ -131,12 +131,12 @@ u32 func_002DCBA8(u32 a, u32 b, u32 c)
     return value;
 }
 
-u32 func_002DCBC8(void)
+u32 sceDevVif0GetErr(void)
 {
     return *(volatile u32 *)0x10003820; /* volatile: VIF0_ERR (HW MMIO) */
 }
 
-int func_002DCBD8(void)
+int sceDevVif0Sync(void)
 {
     u32 s = *(volatile u32 *)0x10003800; /* volatile: VIF0_STAT (HW MMIO) */
 
@@ -174,11 +174,11 @@ typedef struct Vif1RegisterState {
     u8 mode;
 } Vif1RegisterState;
 
-int func_002DCC28(Vif1RegisterState *state)
+int sceDevVif0GetCnd(Vif1RegisterState *state)
 {
     u32 cycle = *(volatile u32 *)0x10003840; /* volatile: VIF0_CYCLE (HW MMIO) */
 
-    if ((u32)func_002DCBD8() >= 2) {
+    if ((u32)sceDevVif0Sync() >= 2) {
         return 0;
     }
     state->r0 = *(volatile u32 *)0x10003900; /* volatile: VIF0_R0 (HW MMIO) */
@@ -203,7 +203,7 @@ int func_002DCC28(Vif1RegisterState *state)
     return 1;
 }
 
-int func_002DCDA8(u_long128 *src, int n)
+int sceDevVif0PutFifo(u_long128 *src, int n)
 {
     int i = 0;
 
@@ -217,7 +217,7 @@ int func_002DCDA8(u_long128 *src, int n)
     return i;
 }
 
-void func_002DCE08(void *dst, const void *matrix, const void *src)
+void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0x10(%0)\n"

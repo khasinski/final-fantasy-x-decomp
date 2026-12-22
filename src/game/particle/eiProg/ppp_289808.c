@@ -84,8 +84,8 @@ void func_00289B68(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     wk.current.w = ((s16)w->colors.end[3] * ppvMng->scale[3]) * acc * step;
     n = ev->count - 1;
     seg = n;
-    func_002DD038(&wk.previous, &wk.color, &wk.current);
-    func_002DCFB8(&wk.colorStep, &wk.previous, seg);
+    sceVu0SubVector(&wk.previous, &wk.color, &wk.current);
+    sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     /* DEBT(ORDER): the table slot's address in a variable puts the x18 store before the load */
     ref = &D_006A3924->tbl[ev->animation];
     wk.shape.draw.field18 = 0;
@@ -97,8 +97,8 @@ void func_00289B68(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     wk.shape.draw.params.p1 = 0;
     wk.shape.draw.params.p0 = 0;
     wk.shape.draw.secondMatrix = 0;
-    func_002DD0C0(wk.basis, base->m10);
-    func_002DD128(wk.projected);
+    sceVu0CopyMatrix(wk.basis, base->m10);
+    sceVu0UnitMatrix(wk.projected);
     t = ev->startScale;
     step = ev->spacing;
     dt = (t - ev->endScale) / seg;
@@ -109,15 +109,15 @@ void func_00289B68(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     idx = w->index;
     idx0 = idx;
     pts = w->points;
-    func_002DD0B0(&wk.current, &pts[idx]);
+    sceVu0CopyVector(&wk.current, &pts[idx]);
     idx++;
-    func_002DD0B0(&wk.previous, &wk.current);
+    sceVu0CopyVector(&wk.previous, &wk.current);
     rest = step;
     if (idx0 == TAIL_POINTS - 1) {
         idx = 0;
     }
-    func_002DD0B0(&wk.next, &pts[idx]);
-    func_002DD038(&wk.delta, &wk.next, &wk.previous);
+    sceVu0CopyVector(&wk.next, &pts[idx]);
+    sceVu0SubVector(&wk.delta, &wk.next, &wk.previous);
     acc = KeVu0VecLen(&wk.delta);
     seg = acc;
     time = w->time;
@@ -216,10 +216,10 @@ void func_0028A388(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
     w = SLOT_WORK(TailHazeWork, base, ctx, 0);
     if (base->frameTime == 0) {
         Vec4 *p = w->points;
-        func_002DD0B0(&tmp, &base->position.vector);
+        sceVu0CopyVector(&tmp, &base->position.vector);
         tmp.w = 1.0f;
         for (i = TAIL_HAZE_POINTS; i > 0; i--, p++) {
-            func_002DD0B0(p, &tmp);
+            sceVu0CopyVector(p, &tmp);
         }
     }
     if (w->index == 0) {
@@ -263,7 +263,7 @@ void func_0028A388(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
 }
 
 
-void func_002DCE08(void *, void *, void *);
+void sceVu0ApplyMatrix(void *, void *, void *);
 void func_002B2AD8(void *, u32, int, int);
 
 static inline void hazeSelectFrame(KeHazeArg *haze, SgDBuffDc *dbuf, s32 index)
@@ -359,8 +359,8 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     wk.ctx.color[3] = al;
     n = ev->count - 1;
     seg = n;
-    func_002DD038(&wk.prev, &wk.col, &wk.cur);
-    func_002DCFB8(&wk.dcol, &wk.prev, seg);
+    sceVu0SubVector(&wk.prev, &wk.col, &wk.cur);
+    sceVu0DivVector(&wk.dcol, &wk.prev, seg);
     ref = &D_006A3924->tbl[ev->animation];
     wk.draw.field18 = 0;
     wk.draw.flags = 0x80;
@@ -371,8 +371,8 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     wk.draw.params.p0 = 0;
     wk.draw.matrix = wk.m1;
     wk.draw.secondMatrix = 0;
-    func_002DD0C0(wk.m0, base->m10);
-    func_002DD128(wk.m1);
+    sceVu0CopyMatrix(wk.m0, base->m10);
+    sceVu0UnitMatrix(wk.m1);
     wk.ctx.mtx = D_006A3A70;
     wk.ctx.tbl = D_006A3A70;
     wk.sx = ev->width * mng->pose.scale[0];
@@ -381,7 +381,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     wk.ctx.offset[0] = wk.ctx.offset[2] = wk.ctx.offset[3] = 0.0f;
     wk.ctx.offset[1] = -w->offset.value;
     hazeSelectFrame(&wk.ctx, dbuf, dbIdx + ev->bufferOffset);
-    func_002DCE08(wk.ctx.offset, w2, wk.ctx.offset);
+    sceVu0ApplyMatrix(wk.ctx.offset, w2, wk.ctx.offset);
     hazeSetFlags(&wk.ctx, ev->flags);
     t = ev->startScale;
     step = ev->spacing;
@@ -393,15 +393,15 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     idx = w->index;
     idx0 = idx;
     pts = w->points;
-    func_002DD0B0(&wk.cur, &pts[idx]);
+    sceVu0CopyVector(&wk.cur, &pts[idx]);
     idx++;
-    func_002DD0B0(&wk.prev, &wk.cur);
+    sceVu0CopyVector(&wk.prev, &wk.cur);
     rest = step;
     if (idx0 == TAIL_HAZE_POINTS - 1) {
         idx = 0;
     }
-    func_002DD0B0(&wk.next, &pts[idx]);
-    func_002DD038(&wk.diff, &wk.next, &wk.prev);
+    sceVu0CopyVector(&wk.next, &pts[idx]);
+    sceVu0SubVector(&wk.diff, &wk.next, &wk.prev);
     acc = KeVu0VecLen(&wk.diff);
     seg = acc;
     div = anm->frames[0].duration;
@@ -605,7 +605,7 @@ void func_0028B148(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
     sp.offset[0] = sp.offset[2] = sp.offset[3] = 0.0f;
     sp.offset[1] = -offset->value;
     hazeSelectFrame(&sp, dbuf, dbIdx + arg->bufferOffset);
-    func_002DCE08(sp.offset, w2, sp.offset);
+    sceVu0ApplyMatrix(sp.offset, w2, sp.offset);
     hazeSetFlags(&sp, arg->flags);
     func_002830A0(&sp);
     if (func_002832F0(&sp) != 0) {

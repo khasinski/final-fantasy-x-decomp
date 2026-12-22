@@ -12,16 +12,16 @@ void Sg_MFIFOReset(void);
 void Ch_DrawMain(void);
 void Sg_DbReport(void);
 void func_002D0AD0(void);
-int func_002DAC50(void *packet, void *src);
-void func_002DCE38(void *a, const void *b, const void *c);
+int sceGsExecLoadImage(void *packet, void *src);
+void sceVu0MulMatrix(void *a, const void *b, const void *c);
 
 
 typedef struct R0Ent12 { s32 w0; s16 h4; s16 h6; s32 w8; } R0Ent12; /* DEBT(NAME): 12-byte records at D_0057E2B0 */
 extern R0Ent12 D_0057E2B0[50];
 
 extern V128 D_003035D0, D_003035E0, D_003035F0, D_00303600, D_00303610, D_00303620;
-void func_002DD5A8(void *a, void *b, void *c, void *d, void *e);
-void func_002DD4E8(void *a, void *b, void *c, void *d);
+void sceVu0LightColorMatrix(void *a, void *b, void *c, void *d, void *e);
+void sceVu0NormalLightMatrix(void *a, void *b, void *c, void *d);
 
 int Ch_RomReadEventMGRP(int a, int b);
 int Ch_RomReadEventMGRPsync(int a);

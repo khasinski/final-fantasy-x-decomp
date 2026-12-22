@@ -61,10 +61,10 @@ void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b)
     loc = opus_local_get(o, t);
     if (spl->local != 0) {
         op_unit_m_scale(o, 0.0625f);
-        func_002DCE38(o, loc, o);
-        func_002DCE38(o, o->m2C0, o);
+        sceVu0MulMatrix(o, loc, o);
+        sceVu0MulMatrix(o, o->m2C0, o);
     } else {
-        func_002DCE38(o, o->m2C0, loc);
+        sceVu0MulMatrix(o, o->m2C0, loc);
     }
     op_spline_draw_path3(spl->path.values, spl->table, spl->count, o, b->slots.workBuffer);
 }

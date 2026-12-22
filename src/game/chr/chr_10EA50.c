@@ -598,7 +598,7 @@ void func_0010F468(u8 *dst)
     *(u_long128 *)(dst + 0x1C0) = *(u_long128 *)&tag3;
 }
 
-void func_002DCE80(void *a, void *b, void *c);
+void sceVu0OuterProduct(void *a, void *b, void *c);
 
 void Sg_VectorToMatrix(float (*m)[4], float *v, int axes)
 {
@@ -612,12 +612,12 @@ void Sg_VectorToMatrix(float (*m)[4], float *v, int axes)
     up[2] = 1.0f;
     up[0] = 0.0f;
     up[1] = 0.0f;
-    func_002DCEC8(c, v);
-    func_002DCE80(a, up, c);
-    func_002DCEC8(b, a);
-    func_002DCE80(a, b, c);
-    func_002DCEC8(d, a);
-    func_002DD128(m);
+    sceVu0Normalize(c, v);
+    sceVu0OuterProduct(a, up, c);
+    sceVu0Normalize(b, a);
+    sceVu0OuterProduct(a, b, c);
+    sceVu0Normalize(d, a);
+    sceVu0UnitMatrix(m);
     r = (axes >> 8) & 0xF;
     m[r][0] = b[0];
     m[r][1] = b[1];
@@ -642,7 +642,7 @@ extern QwVec4 D_0057EC20[4];
 extern QwVec4 D_0057EC60;
 extern QwVec4 D_0057EC70;
 float *Sg_CameraGetPos(float *out);
-void func_002DCF00(void *, void *);
+void sceVu0TransposeMatrix(void *, void *);
 
 typedef struct Dst10F818 {
     u8 pad0[0x1D0];
@@ -662,26 +662,26 @@ void func_0010F818(Dst10F818 *dst)
     float mat0[4][4];
     float mat1[4][4];
 
-    func_002DD128(mat1);
+    sceVu0UnitMatrix(mat1);
     mat1[2][2] = 1000.0f;
     mat1[1][1] = 1000.0f;
     mat1[0][0] = 1000.0f;
-    func_002DCE38(mat0, D_00303760, mat1);
+    sceVu0MulMatrix(mat0, D_00303760, mat1);
     Sg_CameraGetPos(D_0057EC60.f);
     D_0057EC60.f[0] -= mat0[3][0];
     D_0057EC60.f[1] -= mat0[3][1];
     D_0057EC60.f[2] -= mat0[3][2];
     D_0057EC70.d[0] = D_0057EC60.d[0];
     D_0057EC70.d[1] = D_0057EC60.d[1];
-    func_002DCF00(mat0, mat0);
-    func_002DCE08(D_0057EC60.f, mat0, D_0057EC60.f);
+    sceVu0TransposeMatrix(mat0, mat0);
+    sceVu0ApplyMatrix(D_0057EC60.f, mat0, D_0057EC60.f);
     D_0057EC60.f[0] *= -1000.0f;
     D_0057EC60.f[1] *= -1000.0f;
     D_0057EC60.f[2] *= -1000.0f;
-    func_002DCE08(D_0057EC70.f, mat0, D_0057EC70.f);
-    func_002DCEC8(D_0057EC70.f, D_0057EC70.f);
+    sceVu0ApplyMatrix(D_0057EC70.f, mat0, D_0057EC70.f);
+    sceVu0Normalize(D_0057EC70.f, D_0057EC70.f);
     Sg_VectorToMatrix((float (*)[4])D_0057EC20, D_0057EC70.f, 0x12);
-    func_002DCF00(D_0057EC20, D_0057EC20);
+    sceVu0TransposeMatrix(D_0057EC20, D_0057EC20);
     D_0057EC60.f[3] = D_0057EB4C;
     D_0057EC70.f[3] = D_0057EB50;
     dst->w1D0 = (u8)D_0057EB54;

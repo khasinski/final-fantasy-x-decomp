@@ -40,7 +40,7 @@ s32 pppCheckViewCylinder(void *arg0, void *arg1, float arg2, float arg3, float a
     if (arg2 < 0.0f) {
         return 0;
     }
-    func_002DCE08(sp, arg0, arg1);
+    sceVu0ApplyMatrix(sp, arg0, arg1);
     if (arg2 < sp[2]) {
         return 0xF;
     }
@@ -97,7 +97,7 @@ extern u8 D_006A3BD0[];
 extern char D_00574000[];
 extern char D_00574008[];
 void pppFpInitHeapDisplay(int);
-void func_002DD128(void *);
+void sceVu0UnitMatrix(void *);
 
 void pppSetFpPdt(FpPdtTbl *pdt)
 {
@@ -138,7 +138,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
         attachment->flags = 0;
         attachment->target.raw = 0;
         attachment->boneIndex = 0;
-        func_002DD128(attachment->mtx);
+        sceVu0UnitMatrix(attachment->mtx);
         if (src->kind == 2) {
             D_006EA400 = 1;
         }
@@ -210,7 +210,7 @@ int pppFpGetPacketPeak(void)
 }
 
 extern char D_006A3A40[];
-extern void func_002DCE80(void *d, void *a, void *b);
+extern void sceVu0OuterProduct(void *d, void *a, void *b);
 
 void pppFpSetWoodMatrix(void) {
     float b[4];
@@ -224,18 +224,18 @@ void pppFpSetWoodMatrix(void) {
     a[0] = base[4];
     a[1] = base[5];
     a[2] = base[6];
-    func_002DCEC8(a, a);
+    sceVu0Normalize(a, a);
     o = (u_long128 *)D_006A3A40;
     *o = *(u_long128 *)a;
     b[0] = a[1];
     b[1] = -a[0];
     b[2] = 0;
     b[3] = 0;
-    func_002DCEC8(b, b);
+    sceVu0Normalize(b, b);
     q = o - 1;
     q[0] = *(u_long128 *)b;
-    func_002DCE80(c, b, a);
-    func_002DCEC8(c, c);
+    sceVu0OuterProduct(c, b, a);
+    sceVu0Normalize(c, c);
     q[3] = *(u_long128 *)(D_006A3970 + 0x30);
     q[2] = *(u_long128 *)c;
 }
@@ -317,29 +317,29 @@ void pppFpSetDrawMatrix(s32 arg0) {
     temp_4 = arg0 & 0xFF;
     switch (temp_4) {                               /* irregular */
     case 0:
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
+        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         return;
     case 1:
-        func_002DD0C0(D_006A39B0, D_006A3930);
-        func_002DCE08(&D_006A39B0[3], D_006A3970, &D_006A3930[0].x);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0CopyMatrix(D_006A39B0, D_006A3930);
+        sceVu0ApplyMatrix(&D_006A39B0[3], D_006A3970, &D_006A3930[0].x);
+        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         return;
     case 2:
-        func_002DCE38(D_006A39B0, D_006A3A30, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(D_006A39B0, D_006A3A30, D_006A3930);
+        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         return;
     default:
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
+        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         return;
     }
 }
 extern char D_00574038[];
 extern char D_00574048[];
 extern char D_00574058[];
-void func_002DCF48(void *, void *);
-void func_002DD0B0(void *, void *);
+void sceVu0InversMatrix(void *, void *);
+void sceVu0CopyVector(void *, void *);
 void func_002B4390(s32, s32);
 void func_002B41B0(const char *fmt, ...);
 struct Blk64;
@@ -355,7 +355,7 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
     if (attachment->flags & FP_ATTACH_MASK) {
         ParticleModelMatrix *g = D_006A3930;
         g->x = g->y = g->z = 0.0f;
-        func_002DD128(m);
+        sceVu0UnitMatrix(m);
         if (attachment->target.raw != 0) {
             if (attachment->flags & FP_ATTACH_CHARACTER) {
                 s32 k;
@@ -375,9 +375,9 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
             }
         }
         if (attachment->flags & FP_NORMALIZE_BASIS) {
-            func_002DCEC8(m[0], m[0]);
-            func_002DCEC8(m[1], m[1]);
-            func_002DCEC8(m[2], m[2]);
+            sceVu0Normalize(m[0], m[0]);
+            sceVu0Normalize(m[1], m[1]);
+            sceVu0Normalize(m[2], m[2]);
         }
         if (attachment->flags & FP_EXTRACT_SCALE) {
             u8 *gm = (u8 *)D_006A3930;
@@ -385,8 +385,8 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
             register u8 *r1 __asm__("$4"); /* DEBT(REG): address the second basis vector through a0 */
             float v;
 
-            func_002DD0C0(gm, attachment->mtx);
-            ((s32 (*)(void *, void *, void *))func_002DCE38)(gm, m, gm);
+            sceVu0CopyMatrix(gm, attachment->mtx);
+            ((s32 (*)(void *, void *, void *))sceVu0MulMatrix)(gm, m, gm);
             out = tmp;
             __asm__ volatile("lqc2     $vf10, 0(%0)\n"
                              "vmul.xyz $vf10, $vf10, $vf10\n"
@@ -433,11 +433,11 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
             s80->pose.scale[2] = v;
         } else {
             u8 *gm = (u8 *)D_006A3930;
-            func_002DCE38(gm, attachment->mtx, gm);
-            ((s32 (*)(void *, void *, void *))func_002DCE38)(gm, m, gm);
+            sceVu0MulMatrix(gm, attachment->mtx, gm);
+            ((s32 (*)(void *, void *, void *))sceVu0MulMatrix)(gm, m, gm);
         }
     } else if (attachment->flags & FP_USE_MATRIX) {
-        func_002DD0C0(D_006A3930, attachment->mtx);
+        sceVu0CopyMatrix(D_006A3930, attachment->mtx);
     } else {
         pppFpSetRotMatrix(s80, ent->rotationOrder);
     }
@@ -455,8 +455,8 @@ void pppFpInfPrint(void)
     Chr *ply;
     float dist;
 
-    func_002DCF48(inv_m, D_006A3970);
-    func_002DD0B0(&cam_pos, inv_m[3]);
+    sceVu0InversMatrix(inv_m, D_006A3970);
+    sceVu0CopyVector(&cam_pos, inv_m[3]);
     cam_pos.w = 0;
     ply = Sg_GetPlayer();
     if (ply != 0) {
@@ -465,7 +465,7 @@ void pppFpInfPrint(void)
     } else {
         ply_pos.x = ply_pos.y = ply_pos.z = ply_pos.w = 0.0f;
     }
-    ((s32 (*)(void *, void *, void *))func_002DD038)(&diff, &ply_pos, &cam_pos);
+    ((s32 (*)(void *, void *, void *))sceVu0SubVector)(&diff, &ply_pos, &cam_pos);
     {
         Vec4 *out = &len_vec;
         __asm__ volatile("lqc2     $vf10, 0(%0)\n"
@@ -496,7 +496,7 @@ void MsCopyScreenMatrix(void *);
 void MsCopyCameraMatrix(void *);
 void pppFpPointLightInit(void);
 void yiGetColorScale(void *);
-void func_002DD068(void *, void *, float);
+void sceVu0ScaleVector(void *, void *, float);
 s32 _pppRunPartFp(void *, s32);
 void pppFpPointLightProc(void);
 
@@ -553,7 +553,7 @@ void pppFpLoop(void)
             if (col[3] > 1.0f) {
                 col[3] = 1.0f;
             }
-            func_002DD068(col, col, 4096.0f);
+            sceVu0ScaleVector(col, col, 4096.0f);
             s80->scale[0] = (s16)col[0];
             s80->scale[1] = (s16)col[1];
             s80->scale[2] = (s16)col[2];
@@ -904,7 +904,7 @@ void pppFpSetStickPos(int id, float *position) {
 
     pppFpGetMngPtr(id, 0, &attachment);
     if (attachment != 0) {
-        func_002DD128(attachment->mtx);
+        sceVu0UnitMatrix(attachment->mtx);
         attachment->mtx[3][0] = position[0];
         attachment->mtx[3][1] = position[1];
         attachment->mtx[3][2] = position[2];

@@ -102,7 +102,7 @@ void Ch_ShadowSetHeight(Chr *chr, float v)
 }
 
 extern void *D_0057EA0C;
-void func_002DD900(void *out, void *m, void *v, s32 w);
+void sceVu0RotTransPers(void *out, void *m, void *v, s32 w);
 
 typedef union {
     struct {
@@ -162,7 +162,7 @@ ShadowPkt *func_0010AF90(void *mat, ShadowPkt *pkt, float r, float alpha, float 
     center[1] = y;
     center[2] = 0.0f;
     center[3] = 1.0f;
-    func_002DD900(pkt, mat, center, 0);
+    sceVu0RotTransPers(pkt, mat, center, 0);
     if ((s32)pkt->w.w0 < 0x6E70) {
         return orig;
     }
@@ -188,7 +188,7 @@ ShadowPkt *func_0010AF90(void *mat, ShadowPkt *pkt, float r, float alpha, float 
     pkt++;
     clipped = 0;
     for (i = 0; i < 13; i++) {
-        func_002DD900(pkt, mat, &ring[i], 0);
+        sceVu0RotTransPers(pkt, mat, &ring[i], 0);
         pkt->w.wC = 0;
         if ((s32)pkt->w.w0 < 0x6E70) {
             pkt->w.w0 = 0x6E70;
@@ -225,14 +225,14 @@ void *func_0010B230(Chr *chr, void *unused, void *pkt)
     float radius;
     float (*matrix)[4] = chr->matrix120;
 
-    func_002DD128(frame.matrix);
+    sceVu0UnitMatrix(frame.matrix);
     frame.matrix[0][1] = chr->normal[0];
     frame.matrix[1][1] = chr->normal[1];
     frame.matrix[2][1] = chr->normal[2];
     frame.matrix[3][0] = chr->v6A0.value.x;
     frame.matrix[3][1] = chr->f178;
     frame.matrix[3][2] = chr->v6A0.value.z;
-    func_002DCE38(matrix, D_0057EA10, frame.matrix);
+    sceVu0MulMatrix(matrix, D_0057EA10, frame.matrix);
     radius = func_002EC440(func_002EBC70(func_002ED038(chr->f4F0), 1.3));
     if (chr->h00 == 7 || chr->h00 == 0x6B) {
         radius = 3.9f;
@@ -263,7 +263,7 @@ s8 func_0010B348(void)
 extern s8 D_00303698[];
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
-extern void func_002DD900(void *, void *, void *, int);
+extern void sceVu0RotTransPers(void *, void *, void *, int);
 
 s32 func_0010B358(Chr *chr, void *m)
 {
@@ -281,7 +281,7 @@ s32 func_0010B358(Chr *chr, void *m)
 
     for (i = 0; i < 6; i++) {
         Ch_OptposGet(chr, *idx, tmp);
-        func_002DD900(pts[i], m, tmp, 0);
+        sceVu0RotTransPers(pts[i], m, tmp, 0);
         idx++;
         if (pts[i][0] < min_x) {
             min_x = pts[i][0];
@@ -331,7 +331,7 @@ s32 func_0010B358(Chr *chr, void *m)
 }
 
 s32 func_0010B358(Chr *chr, void *m);
-void func_002DD900(void *out, void *m, void *v, s32 w);
+void sceVu0RotTransPers(void *out, void *m, void *v, s32 w);
 
 s32 Ch_CullByDistance(Chr *chr)
 {
@@ -356,7 +356,7 @@ s32 Ch_CullByDistance(Chr *chr)
         return 1;
     }
     r = func_0010B358(chr, D_0057EA10);
-    func_002DD900(out, D_0057EA10, &chr->v6A0, 0);
+    sceVu0RotTransPers(out, D_0057EA10, &chr->v6A0, 0);
     chr->w6E0 = out[2];
     if (FLAGS_BIT(chr, 11)) {
         if (r != 0) {
@@ -400,7 +400,7 @@ void Ch_ModelGetMatrix(Chr *chr, s32 i, void *dst)
     if (dst) {
         ChrSlotData *d = chr->ents[i].data;
 
-        func_002DCE38(dst, chr->rootBone.matrix10, chr->slots[d->boneIndex].u90);
+        sceVu0MulMatrix(dst, chr->rootBone.matrix10, chr->slots[d->boneIndex].u90);
     }
 }
 
@@ -410,7 +410,7 @@ void *Ch_ModelGetBaseMatrix(Chr *chr, s32 i, void *dst)
     u8 *p = chr->slots[d->boneIndex].u90;
 
     if (dst) {
-        func_002DD0C0(dst, p);
+        sceVu0CopyMatrix(dst, p);
     }
     return p;
 }
@@ -894,7 +894,7 @@ s32 Ch_IsShadowHidden(Chr *);
 void Ch_TextureSetTex0(Chr *);
 void Sg_CalcViewClipMatrix(void *, u64);
 void Sg_CreateVectorFromHV(float *, float, float);
-void func_002DD718(float *out, float *p, float x, float y, float z, int flag);
+void sceVu0DropShadowMatrix(float *out, float *p, float x, float y, float z, int flag);
 struct QwPkt;
 struct QwPkt *Ch_CreateVu1Packet(ChrEnt *arg);
 
@@ -960,7 +960,7 @@ void func_0010C278(Chr *chr)
     Ch_EffectSetColor(shadeX, shadeY, shadeZ);
     Ch_PacketSetName(chr->hdr->w18);
     Sg_CalcViewClipMatrix(mat180, ((u64)chr->flags.raw >> 35) & 1);
-    func_002DCE38(mat140, mat180, func_00106420());
+    sceVu0MulMatrix(mat140, mat180, func_00106420());
     if (mode == 2 || mode == 3) {
         if (mode == 2) {
             float z = 0.0f;
@@ -971,22 +971,22 @@ void func_0010C278(Chr *chr)
             Sg_CreateVectorFromHV(vec1C0, (float)(chr->w6E4 != 0 ? chr->w6E4 : D_0057EAF0), (float)D_0057EAF4);
         }
         vec1C0[3] = 1.0f;
-        func_002DD718((float *)mat80, vec1C0, 0.0f, -3.0f, 0.0f, 0);
+        sceVu0DropShadowMatrix((float *)mat80, vec1C0, 0.0f, -3.0f, 0.0f, 0);
     }
     alpha = chr->tweens[CHR_TWEEN_ALPHA].cur;
     for (i = 0; i < chr->hdr->h06; i++) {
         ChrEnt *ent = &chr->ents[i];
         if (ent->b18 == 0 && ent->f14 != 0.0f) {
             Ch_EffectSetAlpha(ent->f14 * alpha);
-            func_002DCE38(mat0, chr->rootBone.matrix50, chr->slots[*(u16 *)ent->data].u90);
-            func_002DCE38(&D_003036B0, camMat, mat0);
-            func_002DCE38(D_00303760, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].u90);
-            func_002DCE38(D_003037A0, mat140, D_00303760);
-            func_002DCE38(D_00303720, D_0057EA10, D_00303760);
+            sceVu0MulMatrix(mat0, chr->rootBone.matrix50, chr->slots[*(u16 *)ent->data].u90);
+            sceVu0MulMatrix(&D_003036B0, camMat, mat0);
+            sceVu0MulMatrix(D_00303760, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].u90);
+            sceVu0MulMatrix(D_003037A0, mat140, D_00303760);
+            sceVu0MulMatrix(D_00303720, D_0057EA10, D_00303760);
             if ((u32)(mode - 2) < 2) {
-                func_002DCE38(mat40, mat80, D_00303760);
-                func_002DCE38(D_00303820, D_0057EA10, mat40);
-                func_002DCE38(D_003037E0, mat140, mat40);
+                sceVu0MulMatrix(mat40, mat80, D_00303760);
+                sceVu0MulMatrix(D_00303820, D_0057EA10, mat40);
+                sceVu0MulMatrix(D_003037E0, mat140, mat40);
             }
             Ch_CreateVu1Packet(ent);
         }
@@ -1168,7 +1168,7 @@ void Ch_DrawMain(void)
 
     timer = 0;
     count = 0;
-    func_002DCE38(D_0057EA10, func_00106430(), func_00106420());
+    sceVu0MulMatrix(D_0057EA10, func_00106430(), func_00106420());
     D_0057EAE9 = 0;
 
     for (p = D_00300664; p != D_00300664 + D_00300668; p++) {

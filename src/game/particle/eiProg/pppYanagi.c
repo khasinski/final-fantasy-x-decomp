@@ -13,7 +13,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 
-extern void func_002DCF48(void *dst, void *src);
+extern void sceVu0InversMatrix(void *dst, void *src);
 
 extern u8 D_00574210[];
 extern u8 D_00574240[];
@@ -41,7 +41,7 @@ void func_00270C78(ParticleGifPacket *packet)
 
 void func_00270C80(const void *chain)
 {
-    DmaChannel *h = func_002DB6D8(2);
+    DmaChannel *h = sceDmaGetChan(2);
 
     FlushCache(0);
     sceDmaSend(h, chain);
@@ -62,7 +62,7 @@ void ScreenProjection(struct W3Whole *arg0) {
     temp_f23 = 416.0f / ms_screen->f14;
     temp_f22 = ms_screen->f08;
     temp_f21 = ms_screen->f0C;
-    func_002DD128(arg0);
+    sceVu0UnitMatrix(arg0);
     temp_f2 = temp_f21 - temp_f22;
     temp_f20_2 = 2.0f * temp_f20;
     arg0->m[3][3] = 0.0f;
@@ -238,7 +238,7 @@ void func_002714A0(T6_PObj *o, T6_PrEnt *ctx)
     T6_PLife *life = *o->life;
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
-    func_002DD128(s->matrix);
+    sceVu0UnitMatrix(s->matrix);
     s->delay = 0;
     s->parts = 0;
     s->next = 0;
@@ -346,7 +346,7 @@ void func_00271790(Particle *p, PtEmitter *k, T6_PSysW *s)
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
     KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
-    func_002DD128(p->transform);
+    sceVu0UnitMatrix(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
@@ -415,21 +415,21 @@ void func_00271988(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
-    func_002DD0C0(mF0, D_006A3970);
+    sceVu0CopyMatrix(mF0, D_006A3970);
     mF0[3][2] = zero;
     mF0[3][1] = zero;
     mF0[3][0] = zero;
-    func_002DCF48(mF0, mF0);
-    func_002DD0C0(m170, D_006A3930);
-    func_002DCEC8(m170[0], m170[0]);
-    func_002DCEC8(m170[1], m170[1]);
-    func_002DCEC8(m170[2], m170[2]);
+    sceVu0InversMatrix(mF0, mF0);
+    sceVu0CopyMatrix(m170, D_006A3930);
+    sceVu0Normalize(m170[0], m170[0]);
+    sceVu0Normalize(m170[1], m170[1]);
+    sceVu0Normalize(m170[2], m170[2]);
     m170[3][2] = zero;
     m170[3][1] = zero;
     m170[3][0] = zero;
-    func_002DCF48(m170, m170);
-    func_002DCE38(mF0, m170, mF0);
-    func_002DD128(m170);
+    sceVu0InversMatrix(m170, m170);
+    sceVu0MulMatrix(mF0, m170, mF0);
+    sceVu0UnitMatrix(m170);
     if (k->draw.local.scale.x != zero || k->draw.local.scale.y != zero || k->draw.local.scale.z != zero) {
         m170[0][0] = k->draw.local.scale.x;
         m170[1][1] = k->draw.local.scale.y;
@@ -442,7 +442,7 @@ void func_00271988(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
     m170[3][0] = k->draw.local.translation.x;
     m170[3][1] = k->draw.local.translation.y;
     m170[3][2] = k->draw.local.translation.z;
-    func_002DD128(m130);
+    sceVu0UnitMatrix(m130);
     VU0_MUL_MATRIX(m1B0, D_006A3A70, D_006A3970);
     VU0_MUL_MATRIX(m1F0, m1B0, D_006A3930);
     part = s->parts;
@@ -452,7 +452,7 @@ void func_00271988(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *s)
         if (part->flags & 1) {
             shape = shapePacketAt(data, (part->frame + data->frames)->offset);
             MMI_MUL_COLOR(shapeWork.draw.color.channel, &s->colors[part->age], ppvMng->scale);
-            func_002DD128(mB0);
+            sceVu0UnitMatrix(mB0);
             mB0[0][0] = part->scale.x;
             mB0[1][1] = part->scale.y;
             mB0[2][2] = part->scale.z;
@@ -512,7 +512,7 @@ void func_002725B8(PtEmitter *e, PtOwner *o)
             p->vel.x += e->acceleration.x;
             p->vel.y += e->acceleration.y;
             p->vel.z += e->acceleration.z;
-            func_002DD020(&p->position, &p->position, &p->vel);
+            sceVu0AddVector(&p->position, &p->position, &p->vel);
             p->scaleStep.x += e->scaleAccel.x;
             p->scaleStep.y += e->scaleAccel.y;
             p->scaleStep.z += e->scaleAccel.z;
@@ -634,7 +634,7 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
             d->z = s->z;
         }
     }
-    func_002DD128(work->matrix);
+    sceVu0UnitMatrix(work->matrix);
     return 1;
 }
 
@@ -747,7 +747,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     if (k->useLocalMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     } else {
         draw.viewMatrix = 0;
     }
@@ -840,7 +840,7 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     if (mdl == 0) {
         return;
     }
-    func_002DD128(w->matrix);
+    sceVu0UnitMatrix(w->matrix);
     VU0_STORE_UNIT_W(&w->translation);
     VU0_STORE_UNIT_W(&w->rotation);
     VU0_STORE_UNIT_W(&w->scrollStep);
@@ -1162,7 +1162,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
     if (k->followCamera == 0) {
         VU0_STORE_UNIT_W(ofs);
     } else {
-        func_002DCF48(matD, D_006A3970);
+        sceVu0InversMatrix(matD, D_006A3970);
         VU0_KE_COPY_XYZW(ofs, &matD[12]);
         ofs[0] = (float)((double)ofs[0] - func_002E8D40((double)ofs[0], (double)stepx));
         ofs[2] = (float)((double)ofs[2] - func_002E8D40((double)ofs[2], (double)stepz));
@@ -1227,23 +1227,23 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
                     }
                 }
                 if (w->useMatrix == 0) {
-                    func_002DD128(matC);
+                    sceVu0UnitMatrix(matC);
                     matC[12] = w->translation.x + ofs[0] + pos[0];
                     matC[13] = w->translation.y;
                     matC[14] = w->translation.z + ofs[2] + pos[2];
                     op_rt_m_yxz(w->matrix, matC, rot, trans);
-                    func_002DCE38(matF, w->matrix, base->m10);
+                    sceVu0MulMatrix(matF, w->matrix, base->m10);
                 } else {
-                    func_002DD128(matC);
+                    sceVu0UnitMatrix(matC);
                     matC[12] = ofs[0] + pos[0];
                     matC[14] = ofs[2] + pos[2];
-                    func_002DD0C0(matG, w->matrix);
-                    func_002DCE38(matG, matG, matC);
-                    func_002DCE38(matF, matG, base->m10);
+                    sceVu0CopyMatrix(matG, w->matrix);
+                    sceVu0MulMatrix(matG, matG, matC);
+                    sceVu0MulMatrix(matF, matG, base->m10);
                 }
-                func_002DCE38(matF, D_006A3970, matF);
-                func_002DCE38(matE, D_006A3A70, matF);
-                func_002DCE38(matB, matA, matF);
+                sceVu0MulMatrix(matF, D_006A3970, matF);
+                sceVu0MulMatrix(matE, D_006A3A70, matF);
+                sceVu0MulMatrix(matB, matA, matF);
                 if (func_00270DD8((char *)matB, (char *)box, 4) == 0) {
                     draw.packet = D_006A3BCC;
                     D_006A3BCC = op1_md_draw((OmdH *)mdl2, &draw);
@@ -1496,7 +1496,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     }
     if (k->useMatrix != 0) {
         draw->viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     } else {
         draw->viewMatrix = 0;
     }
@@ -1557,7 +1557,7 @@ void func_00274A30(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a) {
     m->vel[3] = 0.0f;
     KeVecAddRandom(p1, key->variation, 0);
     VU0_COPY_VEC_VF31(p2, p1);
-    func_002DCEC8(p2, p2);
+    sceVu0Normalize(p2, p2);
     f = -(key->length + op_random(key->lengthVariation));
     __asm__ volatile("mfc1     %0, %1\n"
                      "lqc2     $vf31, 0(%2)\n"
@@ -1672,8 +1672,8 @@ void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_002DCFD8(void *dst, void *src, float s);
-int func_002DD9B0(void *v);
+void sceVu0DivVectorXYZ(void *dst, void *src, float s);
+int sceVu0ClipScreen(void *v);
 
 void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
 {
@@ -1696,8 +1696,8 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     c = SLOT_WORK(s16, base, ctx, 0);
     pkt.capacityBytes = 0x7FFFFFFF;
     ScreenProjection(&m1);
-    func_002DCE38(&m1, &m1, D_006A3970);
-    func_002DCE38(&m2, D_006A3A70, D_006A3970);
+    sceVu0MulMatrix(&m1, &m1, D_006A3970);
+    sceVu0MulMatrix(&m2, D_006A3A70, D_006A3970);
     col[0] = (c[0] * ppvMng->scale[0]) >> 19;
     col[1] = (c[1] * ppvMng->scale[1]) >> 19;
     col[2] = (c[2] * ppvMng->scale[2]) >> 19;
@@ -1720,11 +1720,11 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                          : "r"(p->pos), "r"(ofs), "r"(v1)
                          : "memory");
         if (func_00270DD8((char *)&m1, (char *)v0, 2) == 0) {
-            func_002DCE08(v0, &m2, v0);
-            func_002DCFD8(v0, v0, v0[3]);
-            func_002DCE08(v1, &m2, v1);
-            func_002DCFD8(v1, v1, v1[3]);
-            if (func_002DD9B0(v0) == 0 && func_002DD9B0(v1) == 0) {
+            sceVu0ApplyMatrix(v0, &m2, v0);
+            sceVu0DivVectorXYZ(v0, v0, v0[3]);
+            sceVu0ApplyMatrix(v1, &m2, v1);
+            sceVu0DivVectorXYZ(v1, v1, v1[3]);
+            if (sceVu0ClipScreen(v0) == 0 && sceVu0ClipScreen(v1) == 0) {
                 s32 *p4 = iv4;
                 s32 *p0;
                 q->ul64[0] = 0x4024C00000000001ULL;
@@ -1783,7 +1783,7 @@ void func_00275320(void *buf) {
         u_long128 v;
     } t;
 
-    func_002DCF48(&t, D_006A3970);
+    sceVu0InversMatrix(&t, D_006A3970);
     VU0_COPY_VEC_VF31(buf, &t.v);
 }
 
@@ -1842,7 +1842,7 @@ void func_002753C8(YanagiMotionKey *k, YanagiMotion *w) {
         if (shape == 0) {
             return;
         }
-        func_002DD128(w->matrix);
+        sceVu0UnitMatrix(w->matrix);
         VU0_STORE_UNIT_W(&w->translation);
         VU0_STORE_UNIT_W(&w->rotation);
         VU0_STORE_UNIT_W(&w->step);
@@ -1995,7 +1995,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         scale[2] = len;
         scale[3] = one;
     }
-    func_002DD128(matA);
+    sceVu0UnitMatrix(matA);
     MUL_COL_275500(draw.color.channel, SLOT_WORK(s16, base, ctx, 0), ppvMng->scale);
     if (draw.color.channel[3] == 0) {
         return;
@@ -2044,14 +2044,14 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     draw.localMatrix = b10;
     draw.viewMatrix = matD;
     draw.x40 = 0;
-    func_002DCF48(matB, D_006A3970);
+    sceVu0InversMatrix(matB, D_006A3970);
     matA[3].x = matB[3].x + w->translation.x;
     matA[3].y = matB[3].y + w->translation.y;
     matA[3].z = matB[3].z + w->translation.z;
     op_rt_m_yxz(w->matrix, matA, rot, trans);
-    func_002DCE38(matD, w->matrix, b10);
-    func_002DCE38(matD, D_006A3970, matD);
-    func_002DCE38(matC, D_006A3A70, matD);
+    sceVu0MulMatrix(matD, w->matrix, b10);
+    sceVu0MulMatrix(matD, D_006A3970, matD);
+    sceVu0MulMatrix(matC, D_006A3A70, matD);
     draw.packet = D_006A3BCC;
     D_006A3BCC = op1_md_draw(mdl, &draw);
 }
@@ -2078,7 +2078,7 @@ void func_00275B30(T6_PObj *o, T6_PrEnt *ctx)
     T6_PLife *life = *o->life;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
-    func_002DD128(s->matrix);
+    sceVu0UnitMatrix(s->matrix);
     s->delay = 0;
     s->next = 0;
     s->parts = 0;
@@ -2177,7 +2177,7 @@ void func_00275DF0(Particle *p, PtEmitterB *k, T6_PSysB *s)
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
     KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
-    func_002DD128(p->transform);
+    sceVu0UnitMatrix(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
@@ -2191,7 +2191,7 @@ void func_00275F00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
         s->delay--;
         return;
     }
-    func_002DCF48(mat, D_006A3970);
+    sceVu0InversMatrix(mat, D_006A3970);
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
         Vec4 *position;
@@ -2248,21 +2248,21 @@ void func_00276008(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
-    func_002DD0C0(mF0, D_006A3970);
+    sceVu0CopyMatrix(mF0, D_006A3970);
     mF0[3][2] = zero;
     mF0[3][1] = zero;
     mF0[3][0] = zero;
-    func_002DCF48(mF0, mF0);
-    func_002DD0C0(m170, D_006A3930);
-    func_002DCEC8(m170[0], m170[0]);
-    func_002DCEC8(m170[1], m170[1]);
-    func_002DCEC8(m170[2], m170[2]);
+    sceVu0InversMatrix(mF0, mF0);
+    sceVu0CopyMatrix(m170, D_006A3930);
+    sceVu0Normalize(m170[0], m170[0]);
+    sceVu0Normalize(m170[1], m170[1]);
+    sceVu0Normalize(m170[2], m170[2]);
     m170[3][2] = zero;
     m170[3][1] = zero;
     m170[3][0] = zero;
-    func_002DCF48(m170, m170);
-    func_002DCE38(mF0, m170, mF0);
-    func_002DD128(m170);
+    sceVu0InversMatrix(m170, m170);
+    sceVu0MulMatrix(mF0, m170, mF0);
+    sceVu0UnitMatrix(m170);
     if (k->draw.local.scale.x != zero || k->draw.local.scale.y != zero || k->draw.local.scale.z != zero) {
         m170[0][0] = k->draw.local.scale.x;
         m170[1][1] = k->draw.local.scale.y;
@@ -2275,7 +2275,7 @@ void func_00276008(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
     m170[3][0] = k->draw.local.translation.x;
     m170[3][1] = k->draw.local.translation.y;
     m170[3][2] = k->draw.local.translation.z;
-    func_002DD128(m130);
+    sceVu0UnitMatrix(m130);
     VU0_MUL_MATRIX(m1B0, D_006A3A70, D_006A3970);
     VU0_MUL_MATRIX(m1F0, m1B0, D_006A3930);
     part = s->parts;
@@ -2285,7 +2285,7 @@ void func_00276008(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
         if (part->flags & 1) {
             shape = shapePacketAt(data, (part->frame + data->frames)->offset);
             MMI_MUL_COLOR(shapeWork.draw.color.channel, &s->colors[part->age], ppvMng->scale);
-            func_002DD128(mB0);
+            sceVu0UnitMatrix(mB0);
             mB0[0][0] = part->scale.x;
             mB0[1][1] = part->scale.y;
             mB0[2][2] = part->scale.z;
@@ -2345,7 +2345,7 @@ void func_00276C38(PtEmitterB *e, PtOwnerB *o)
             p->vel.x += e->acceleration.x;
             p->vel.y += e->acceleration.y;
             p->vel.z += e->acceleration.z;
-            func_002DD020(&p->position, &p->position, &p->vel);
+            sceVu0AddVector(&p->position, &p->position, &p->vel);
             p->scaleStep.x += e->scaleAccel.x;
             p->scaleStep.y += e->scaleAccel.y;
             p->scaleStep.z += e->scaleAccel.z;

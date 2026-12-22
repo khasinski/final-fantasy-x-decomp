@@ -412,7 +412,7 @@ void func_00158410(void) {
     if (mode == 2 && D_0030D408 != 0) {
         if (D_0058FE60->frameReady != 0 && D_0058FE60->wF7148 != 0) {
             func_002DA610(0, 0);
-            ch = func_002DB6D8(2);
+            ch = sceDmaGetChan(2);
             psm = (D_0058FE60->output16 == 0) ? 0 : mode;
             pkt = Sg_PacketGetPtr();
             func_00158200(pkt, D_0058FE64, D_0058FE60->wF714C, D_0058FE60->wF7150, D_0058FE60->width, D_0058FE60->height, psm);
@@ -600,7 +600,7 @@ extern char D_0056B5D0[];
 int syncStrCheck(void *p);
 int syncStrCheckPC_HDD(void *p);
 void func_206C630(int a);
-int func_002E1D20(void);
+int sceCdPause(void);
 int func_002D64E0(int a);
 
 int Native_b004_MovieClose_Poll(void)
@@ -654,7 +654,7 @@ int Native_b004_MovieClose_Poll(void)
             goto step40; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 30:
         step30:
-            if (func_002E1D20() == 0) {
+            if (sceCdPause() == 0) {
                 break;
             }
             D_0030D407 = 35;

@@ -141,7 +141,7 @@ void func_0015B808(int a) {
 }
 
 CdCallback func_0015B830(CdCallback cb) {
-    return func_002E0738(cb);
+    return sceCdCallback(cb);
 }
 
 int func_0015B850(void) {

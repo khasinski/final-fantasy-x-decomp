@@ -729,7 +729,7 @@ int func_001ACD48(float x, float z, float x2, float z2)
 
 int Rng_ClockSeed(void) {
     u8 b[8];
-    func_002E2128(b);
+    sceCdReadClock(b);
     return (b[0] ^ b[1] ^ b[2] ^ b[3] ^ b[4] ^ b[5] ^ b[6] ^ b[7]) + 1;
 }
 

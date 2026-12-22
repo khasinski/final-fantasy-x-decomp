@@ -1,9 +1,9 @@
 #include "common.h"
 #include "ffx/chr_misc_ext.h"
 
-void func_002DD270(void *, void *, float);
-void func_002DD318(void *, void *, float);
-void func_002DD1C8(void *, void *, float);
+void sceVu0RotMatrixX(void *, void *, float);
+void sceVu0RotMatrixY(void *, void *, float);
+void sceVu0RotMatrixZ(void *, void *, float);
 void Sg_MatrixToQuaternion(float (*matrix)[4], float *quaternion);
 void Ch_IdShadeCalc(Chr *chr);
 void Ch_MotEvent(Chr *chr);
@@ -102,12 +102,12 @@ void Ch_NeckInit(Chr *chr)
     index = Ch_OptposGetElement(chr, 9, 0);
     if (index != 0) {
         ChrSlot *slot = &chr->slots[index];
-        func_002DD128(rotation);
-        func_002DD270(rotation, rotation, slot->rotation[0]);
-        func_002DD318(rotation, rotation, slot->rotation[1]);
-        func_002DD1C8(rotation, rotation, slot->rotation[2]);
-        func_002DCE38(neck->m20, slot->parent->u90, rotation);
-        func_002DD0C0(neck->m60, neck->m20);
+        sceVu0UnitMatrix(rotation);
+        sceVu0RotMatrixX(rotation, rotation, slot->rotation[0]);
+        sceVu0RotMatrixY(rotation, rotation, slot->rotation[1]);
+        sceVu0RotMatrixZ(rotation, rotation, slot->rotation[2]);
+        sceVu0MulMatrix(neck->m20, slot->parent->u90, rotation);
+        sceVu0CopyMatrix(neck->m60, neck->m20);
         Sg_MatrixToQuaternion(neck->m60, neck->qA0);
         neck->f10 = 3.141592f / 2.0f;
         __asm__ volatile (".balign 8" ::: "memory");
@@ -182,9 +182,9 @@ void Ch_Neck(Chr *chr)
         break;
     case 4:
         is_angle_mode = 1;
-        func_002DD128(mat);
-        func_002DD1C8(mat, mat, neck->uC0.f.f4);
-        func_002DD318((u8 *)chr + 0x470, mat, neck->uC0.f.f0);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, neck->uC0.f.f4);
+        sceVu0RotMatrixY((u8 *)chr + 0x470, mat, neck->uC0.f.f0);
         break;
     }
 
@@ -223,7 +223,7 @@ void Ch_Neck(Chr *chr)
         dir[0] -= target[0];
         dir[1] -= target[1];
         dir[2] -= target[2];
-        func_002DCEC8(dir, dir);
+        sceVu0Normalize(dir, dir);
         {
             double a = func_002E8C28(dir[2], dir[0]);
             float dx, dz, f10;
@@ -286,7 +286,7 @@ void Ch_Neck(Chr *chr)
         Sg_VectorToMatrix2(neck->m60, vec);
     }
 
-    func_002DCE38(neck->m60, neck->m20, neck->m60);
+    sceVu0MulMatrix(neck->m60, neck->m20, neck->m60);
     if (neck->fB0 != 0.0f) {
         Sg_MatrixToQuaternion(neck->m60, quat);
         Sg_QuaternionSlerp(quat, neck->qA0, quat, neck->fB0);

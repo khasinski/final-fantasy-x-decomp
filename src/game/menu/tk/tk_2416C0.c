@@ -6,7 +6,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-float func_002E93A0(float a);
+float acosf(float a);
 
 void Math_SemicircleTable(s16 *arr, int n, int scale)
 {
@@ -21,7 +21,7 @@ void Math_SemicircleTable(s16 *arr, int n, int scale)
         if (x < -1.0f) {
             x = -1.0f;
         }
-        *arr = (s16)(func_002E89C0(func_002E93A0(x)) * (float)scale * 16.0f);
+        *arr = (s16)(func_002E89C0(acosf(x)) * (float)scale * 16.0f);
     }
     base[0] = 0;
     base[n - 1] = 0;

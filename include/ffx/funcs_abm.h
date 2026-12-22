@@ -285,7 +285,7 @@ int Sqs_CallRpc(int a, int b);
 int sceSifSetDma(SifDmaTransfer *dma, int count);
 int isceSifSetDma(SifDmaTransfer *dma, int count);
 int sceSifBindRpc(SifClientData *cd, u32 sid, int mode);
-int func_002FB4C8(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *efarg); /* volatile: SIF RPC end-callback argument */
+int sceSifCallRpc(SifClientData *cd, int rpc, int mode, void *send, int ssize, void *recv, int rsize, SifRpcEndFunc endfunc, volatile void *efarg); /* volatile: SIF RPC end-callback argument */
 int sceSifCheckStatRpc(SifClientData *client);
 void Sqs_CallRpc2(int cmd, int nowait, SifRpcEndFunc endfunc, volatile void *efarg); /* volatile: SIF RPC end-callback argument */
 void func_00251360(int cmd, int a, int b, int c, int d, int e, int f, int g);
@@ -349,10 +349,10 @@ void func_00270C78(ParticleGifPacket *packet);
 void func_00293D48(int a, int b);
 void func_00293DC8(int a);
 void op_et_tex_load_triger(int a);
-void func_002DCFB8(void *dst, const void *src, float divisor);
+void sceVu0DivVector(void *dst, const void *src, float divisor);
 void func_002B2A28(OpChain10 *packet, int qwc, int priority, int unused);
 void func_002B2A80(); /* DEBT(TYPE): asm reads (void *a, int b, int c); C callers c_2567F0.c:72,c_2567F0.c:81 pass 0 */
 void *op_spr_alloc(int a);
-void func_002DCE38(void *a, const void *b, const void *c);
+void sceVu0MulMatrix(void *a, const void *b, const void *c);
 
 #endif /* FFX_FUNCS_ABM_H */

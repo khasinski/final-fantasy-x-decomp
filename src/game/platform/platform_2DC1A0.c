@@ -6,11 +6,11 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-int func_002DC1A0(void)
+int sceDevVu0Pause(void)
 {
     int r = 0;
 
-    switch (func_002DC2D0()) {
+    switch (sceDevVu0Sync()) {
     case 4: {
         u32 v;
 
@@ -29,15 +29,15 @@ int func_002DC1A0(void)
     return r;
 }
 
-int func_002DC200(void)
+int sceDevVu0Continue(void)
 {
     int r = 0;
-    int n = func_002DC2D0();
+    int n = sceDevVu0Sync();
 
     if (n < 4) {
         if (n > 0) {
             r = 1;
-            func_002DC310(func_002DC320());
+            sceDevVu0Exec(sceDevVu0GetTpc());
         }
     }
     return r;

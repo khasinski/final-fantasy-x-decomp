@@ -127,8 +127,8 @@ void func_001A2400(void *arg0)
     sub->localMatrix = obj->mC0;
     sub->lightLevel = 0x80;
     sub->baseLevel = 0x80;
-    func_002DD128(obj->m80);
-    func_002DD128(obj->mC0);
+    sceVu0UnitMatrix(obj->m80);
+    sceVu0UnitMatrix(obj->mC0);
 }
 
 void rcefChrFini(void *arg0) {
@@ -169,8 +169,8 @@ void func_001A2608(RcefObj100 *obj) {
     float *mC0 = obj->mC0;
     float *m80 = obj->m80;
 
-    func_002DCE38(m80, D_003142A0, mC0);
-    func_002DCE38(m80, D_00314260, m80);
+    sceVu0MulMatrix(m80, D_003142A0, mC0);
+    sceVu0MulMatrix(m80, D_00314260, m80);
     Ch_TextureLoadImage(obj->chr, -1);
     func_0010D4D8(obj->chr, -1);
     op1_mdc_draw(obj->buf, &obj->draw.request, mC0, 0, 0);
@@ -288,7 +288,7 @@ void func_001A2880(float angle)
     slot = D_00313F30.slots;
     for (; i < D_00313F30.count; i++, slot++) {
         if (!(slot->flags & 1)) {
-            double delta = func_002E93A0(rcVec3fDot(&direction, &slot->direction));
+            double delta = acosf(rcVec3fDot(&direction, &slot->direction));
             if (delta < 0.0) {
                 delta = 0.0 - delta;
             }
@@ -506,14 +506,14 @@ void func_001A2D10(float *matrix)
 }
 
 void rcMat4fSetScale001(float *p) {
-    func_002DD128(p);
+    sceVu0UnitMatrix(p);
     p[10] = 0.01f;
     p[5] = 0.01f;
     p[0] = 0.01f;
 }
 
 void rcMat4fSetScale0001(float *p) {
-    func_002DD128(p);
+    sceVu0UnitMatrix(p);
     p[10] = 0.001f;
     p[5] = 0.001f;
     p[0] = 0.001f;
@@ -579,7 +579,7 @@ void rcefGetChrElemPos(int a, int b, float *c, float *d)
                      : "f"(k), "r"(c)
                      : "memory");
     c[3] = 1.0f;
-    func_002DCE08(d, m, c);
+    sceVu0ApplyMatrix(d, m, c);
 }
 
 void rcefGetChrPosY0(int a, int b, float *c)
@@ -653,7 +653,7 @@ float rcefAngleWrap(float angle) {
 }
 
 float rcefVecToAngle(Vec4 *v) {
-    float r = func_002E93A0(-v->z);
+    float r = acosf(-v->z);
 
     if (v->x > 0.0f) {
         r = 6.2831855f - r;
@@ -863,7 +863,7 @@ void rcefSetChrBaseMatrix(s32 id, float *src, float *dst)
     s[1] *= sc;
     s[2] *= sc;
     if (dst != 0) {
-        func_002DD0C0(dst, src);
+        sceVu0CopyMatrix(dst, src);
         __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                          "qmtc2.ni %1, $vf30\n"
                          "vmulx.xyz $vf31, $vf31, $vf30x\n"
@@ -888,7 +888,7 @@ void rcefSetChrBaseMatrix(s32 id, float *src, float *dst)
         Ch_SetOrgMatrix(c, dst);
     } else {
         float *d = D_0065FD80;
-        func_002DD0C0(d, src);
+        sceVu0CopyMatrix(d, src);
         __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                          "qmtc2.ni %1, $vf30\n"
                          "vmulx.xyz $vf31, $vf31, $vf30x\n"
@@ -951,12 +951,12 @@ void func_001A3C50(int id, int elem, float *dst, float *in)
     float *p;
 
     c = rcefGetChrHandle(id);
-    func_002DD128(m3);
+    sceVu0UnitMatrix(m3);
     VU0_COPY_VEC_VF31(v0, in);
     rcefVecToField(v0);
     v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
     op_rt_m_yxz(m0, m3, v0, v1);
-    func_002DD128(m1);
+    sceVu0UnitMatrix(m1);
     Ch_ElemGetBaseMatrix(c, elem, m3);
     k = -0.001f;
     q = m1 + 12;
@@ -969,16 +969,16 @@ void func_001A3C50(int id, int elem, float *dst, float *in)
                      : "=&r"(ki)
                      : "f"(k), "r"(p), "r"(q)
                      : "memory");
-    func_002DD128(m2);
+    sceVu0UnitMatrix(m2);
     func_001B6790(id, m2 + 12);
     rcMat4fSetScale0001(dst);
-    func_002DCE38(dst, m1, dst);
-    func_002DCE38(dst, m0, dst);
+    sceVu0MulMatrix(dst, m1, dst);
+    sceVu0MulMatrix(dst, m0, dst);
     m1[12] = -m1[12];
     m1[13] = -m1[13];
     m1[14] = -m1[14];
-    func_002DCE38(dst, m1, dst);
-    func_002DCE38(dst, m2, dst);
+    sceVu0MulMatrix(dst, m1, dst);
+    sceVu0MulMatrix(dst, m2, dst);
 }
 
 void func_001A3DC8(int id, int elem, float *dst, float *in)
@@ -994,12 +994,12 @@ void func_001A3DC8(int id, int elem, float *dst, float *in)
     float *q;
     float *p;
 
-    func_002DD128(m3);
+    sceVu0UnitMatrix(m3);
     VU0_COPY_VEC_VF31(v0, in);
     rcefVecToField(v0);
     v1[0] = v1[1] = v1[2] = v1[3] = 0.0f;
     op_rt_m_yxz(m0, m3, v0, v1);
-    func_002DD128(m1);
+    sceVu0UnitMatrix(m1);
     Ch_ElemGetBaseMatrix(c, elem, m3);
     k = -0.001f;
     q = m1 + 12;
@@ -1013,8 +1013,8 @@ void func_001A3DC8(int id, int elem, float *dst, float *in)
                      : "f"(k), "r"(p), "r"(q)
                      : "memory");
     rcMat4fSetScale0001(dst);
-    func_002DCE38(dst, m1, dst);
-    func_002DCE38(dst, m0, dst);
+    sceVu0MulMatrix(dst, m1, dst);
+    sceVu0MulMatrix(dst, m0, dst);
 }
 
 void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
@@ -1036,7 +1036,7 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
     float *p;
 
     c = rcefGetChrHandle(id);
-    func_002DD128(m4);
+    sceVu0UnitMatrix(m4);
     VU0_COPY_VEC_VF31(v0, in_r);
     rcefVecToField(v0);
     v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
@@ -1046,7 +1046,7 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
     v0[1] = ang;
     rcefVecToField(v0);
     op_rt_m_yxz(m1, m4, v0, v2);
-    func_002DD128(m2);
+    sceVu0UnitMatrix(m2);
     Ch_ElemGetBaseMatrix(c, elem, m4);
     k = -0.01f;
     q = m2 + 12;
@@ -1059,20 +1059,20 @@ void func_001A3ED8(int id, int elem, float *dst, float *in, float ang)
                      : "=&r"(ki)
                      : "f"(k), "r"(p), "r"(q)
                      : "memory");
-    func_002DCE08(v1, m1, q);
+    sceVu0ApplyMatrix(v1, m1, q);
     VU0_SUB_XYZ_VF31_INPLACE(v1, q);
-    func_002DD128(m3);
+    sceVu0UnitMatrix(m3);
     q = m3 + 12;
     func_001B6790(id, q);
     VU0_SUB_XYZ_VF31_INPLACE(q, v1);
     rcMat4fSetScale001(dst);
-    func_002DCE38(dst, m2, dst);
-    func_002DCE38(dst, m0_r, dst);
+    sceVu0MulMatrix(dst, m2, dst);
+    sceVu0MulMatrix(dst, m0_r, dst);
     m2[12] = -m2[12];
     m2[13] = -m2[13];
     m2[14] = -m2[14];
-    func_002DCE38(dst, m2, dst);
-    func_002DCE38(dst, m3, dst);
+    sceVu0MulMatrix(dst, m2, dst);
+    sceVu0MulMatrix(dst, m3, dst);
 }
 
 void rcefGetChrElemOff(int a, int b, float *out)
@@ -1121,7 +1121,7 @@ void func_001A4210(float *m, float *rot)
     int ki;
     float *p;
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     v0[0] = v0[1] = v0[2] = v0[3] = 0.0f;
     p = v1;
     k = 651.89862060546875f;

@@ -101,8 +101,8 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     wk.current.w = (((s16)w->colors.end[3] * ppvMng->scale[3]) >> 19) * step;
     n = ev->tail.count - 1;
     seg = n;
-    func_002DD038(&wk.previous, &wk.color, &wk.current);
-    func_002DCFB8(&wk.colorStep, &wk.previous, seg);
+    sceVu0SubVector(&wk.previous, &wk.color, &wk.current);
+    sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     ref = &D_006A3924->tbl[ev->tail.animation];
     wk.shape.draw.matrix = buf->out;
     wk.shape.draw.flags = 0x80;
@@ -123,8 +123,8 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         wk.shape.draw.secondMatrix = 0;
     }
     anm = *ref;
-    func_002DD0C0(wk.basis, base->m10);
-    func_002DD128(wk.projected);
+    sceVu0CopyMatrix(wk.basis, base->m10);
+    sceVu0UnitMatrix(wk.projected);
     t = ev->tail.startScale;
     step = ev->tail.spacing;
     dt = (t - ev->tail.endScale) / seg;
@@ -135,15 +135,15 @@ void func_002908D0(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     idx = w->index;
     idx0 = idx;
     pts = w->points;
-    func_002DD0B0(&wk.current, &pts[idx]);
+    sceVu0CopyVector(&wk.current, &pts[idx]);
     idx++;
-    func_002DD0B0(&wk.previous, &wk.current);
+    sceVu0CopyVector(&wk.previous, &wk.current);
     rest = step;
     if (idx0 == TAIL_POINTS - 1) {
         idx = 0;
     }
-    func_002DD0B0(&wk.next, &pts[idx]);
-    func_002DD038(&wk.delta, &wk.next, &wk.previous);
+    sceVu0CopyVector(&wk.next, &pts[idx]);
+    sceVu0SubVector(&wk.delta, &wk.next, &wk.previous);
     acc = KeVu0VecLen(&wk.delta);
     seg = acc;
     time = w->time;

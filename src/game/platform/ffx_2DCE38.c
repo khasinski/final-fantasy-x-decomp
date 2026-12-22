@@ -5,7 +5,7 @@
 #include "ffx/op_trail.h"
 #include "ffx/platform_libc_ext.h"
 
-void func_002DCE38(void *dst, const void *left, const void *right)
+void sceVu0MulMatrix(void *dst, const void *left, const void *right)
 {
     __asm__ volatile("lqc2     $vf4, 0(%1)\n"
                      "lqc2     $vf5, 0x10(%1)\n"
@@ -28,7 +28,7 @@ void func_002DCE38(void *dst, const void *left, const void *right)
                      : "$7", "memory");
 }
 
-void func_002DCE80(void *dst, const void *lhs, const void *rhs)
+void sceVu0OuterProduct(void *dst, const void *lhs, const void *rhs)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -42,7 +42,7 @@ void func_002DCE80(void *dst, const void *lhs, const void *rhs)
 }
 
 /* dot product of the xyz of two vectors */
-float func_002DCEA0(const void *lhs, const void *rhs)
+float sceVu0InnerProduct(const void *lhs, const void *rhs)
 {
     float r;
 
@@ -56,7 +56,7 @@ float func_002DCEA0(const void *lhs, const void *rhs)
     return r;
 }
 
-void func_002DCEC8(void *dst, void *src)
+void sceVu0Normalize(void *dst, void *src)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "vmul.xyz $vf5, $vf4, $vf4\n"
@@ -75,7 +75,7 @@ void func_002DCEC8(void *dst, void *src)
                      : "memory");
 }
 
-void func_002DCF00(void *dst, const void *src)
+void sceVu0TransposeMatrix(void *dst, const void *src)
 {
     __asm__ volatile("lq       $8, 0(%1)\n"
                      "lq       $9, 0x10(%1)\n"
@@ -98,7 +98,7 @@ void func_002DCF00(void *dst, const void *src)
                      : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 
-void func_002DCF48(void *dst, const void *src)
+void sceVu0InversMatrix(void *dst, const void *src)
 {
     __asm__ volatile("lq       $8, 0(%1)\n"
                      "lq       $9, 0x10(%1)\n"
@@ -131,7 +131,7 @@ void func_002DCF48(void *dst, const void *src)
                      : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 
-void func_002DCFB8(void *dst, const void *src, float divisor)
+void sceVu0DivVector(void *dst, const void *src, float divisor)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "mfc1     $8, %1\n"
@@ -145,7 +145,7 @@ void func_002DCFB8(void *dst, const void *src, float divisor)
                      : "$8", "memory");
 }
 
-void func_002DCFD8(void *dst, const void *src, float divisor)
+void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "mfc1     $8, %1\n"
@@ -159,7 +159,7 @@ void func_002DCFD8(void *dst, const void *src, float divisor)
                      : "$8", "memory");
 }
 
-void func_002DCFF8(void *dst, const void *lhs, const void *rhs, float weight)
+void sceVu0InterVector(void *dst, const void *lhs, const void *rhs, float weight)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -175,7 +175,7 @@ void func_002DCFF8(void *dst, const void *lhs, const void *rhs, float weight)
                      : "$8", "memory");
 }
 
-void func_002DD020(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+void sceVu0AddVector(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -186,7 +186,7 @@ void func_002DD020(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
                      : "memory");
 }
 
-void func_002DD038(Vec4 *dst, Vec4 *lhs, Vec4 *rhs)
+void sceVu0SubVector(Vec4 *dst, Vec4 *lhs, Vec4 *rhs)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -197,7 +197,7 @@ void func_002DD038(Vec4 *dst, Vec4 *lhs, Vec4 *rhs)
                      : "memory");
 }
 
-void func_002DD050(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
+void sceVu0MulVector(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -208,7 +208,7 @@ void func_002DD050(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs)
                      : "memory");
 }
 
-void func_002DD068(void *dst, void *src, float scale)
+void sceVu0ScaleVector(void *dst, void *src, float scale)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "mfc1     $8, %1\n"
@@ -220,7 +220,7 @@ void func_002DD068(void *dst, void *src, float scale)
                      : "$8", "memory");
 }
 
-void func_002DD080(Blk64 *dst, Blk64 *src, float *offset)
+void sceVu0TransMatrix(Blk64 *dst, Blk64 *src, float *offset)
 {
     __asm__ volatile("lqc2     $vf4, 0(%2)\n"
                      "lqc2     $vf5, 0x30(%1)\n"
@@ -237,7 +237,7 @@ void func_002DD080(Blk64 *dst, Blk64 *src, float *offset)
                      : "$7", "$8", "$9", "memory");
 }
 
-void func_002DD0B0(void *pa, void *pb)
+void sceVu0CopyVector(void *pa, void *pb)
 {
     __asm__ volatile("lq       $6, 0(%1)\n"
                      "sq       $6, 0(%0)"
@@ -246,7 +246,7 @@ void func_002DD0B0(void *pa, void *pb)
                      : "$6", "memory");
 }
 
-void func_002DD0C0(void *pa, void *pb)
+void sceVu0CopyMatrix(void *pa, void *pb)
 {
     __asm__ volatile("lq       $6, 0(%1)\n"
                      "lq       $7, 0x10(%1)\n"
@@ -261,7 +261,7 @@ void func_002DD0C0(void *pa, void *pb)
                      : "$6", "$7", "$8", "$9", "memory");
 }
 
-void func_002DD0E8(void *dst, const void *src)
+void sceVu0FTOI4Vector(void *dst, const void *src)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "vftoi4.xyzw $vf5, $vf4\n"
@@ -271,7 +271,7 @@ void func_002DD0E8(void *dst, const void *src)
                      : "memory");
 }
 
-void func_002DD0F8(void *dst, const void *src)
+void sceVu0FTOI0Vector(void *dst, const void *src)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "vftoi0.xyzw $vf5, $vf4\n"
@@ -281,7 +281,7 @@ void func_002DD0F8(void *dst, const void *src)
                      : "memory");
 }
 
-void func_002DD108(void *dst, const void *src)
+void sceVu0ITOF4Vector(void *dst, const void *src)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "vitof4.xyzw $vf5, $vf4\n"
@@ -291,7 +291,7 @@ void func_002DD108(void *dst, const void *src)
                      : "memory");
 }
 
-void func_002DD118(void *dst, const void *src)
+void sceVu0ITOF0Vector(void *dst, const void *src)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "vitof0.xyzw $vf5, $vf4\n"
@@ -301,7 +301,7 @@ void func_002DD118(void *dst, const void *src)
                      : "memory");
 }
 
-void func_002DD128(void *dst)
+void sceVu0UnitMatrix(void *dst)
 {
     __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0\n"
                      "vadd.w   $vf4, $vf4, $vf0\n"
@@ -318,23 +318,23 @@ void func_002DD128(void *dst)
 }
 
 
-void func_002DD150(int unused0, int unused1, int unused2, int negate);
-INCLUDE_HASM("game/platform/ffx_2DCE38", func_002DD150);
+void _sceVu0ecossin(int unused0, int unused1, int unused2, int negate);
+INCLUDE_HASM("game/platform/ffx_2DCE38", _sceVu0ecossin);
 
-INCLUDE_HASM("game/platform/ffx_2DCE38", func_002DD1C8);
+INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixZ);
 
-INCLUDE_HASM("game/platform/ffx_2DCE38", func_002DD270);
+INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixX);
 
-INCLUDE_HASM("game/platform/ffx_2DCE38", func_002DD318);
+INCLUDE_HASM("game/platform/ffx_2DCE38", sceVu0RotMatrixY);
 
-void func_002DD3C0(void *m, void *src, float *v)
+void sceVu0RotMatrix(void *m, void *src, float *v)
 {
-    func_002DD1C8(m, src, v[2]);
-    func_002DD318(m, m, v[1]);
-    func_002DD270(m, m, v[0]);
+    sceVu0RotMatrixZ(m, src, v[2]);
+    sceVu0RotMatrixY(m, m, v[1]);
+    sceVu0RotMatrixX(m, m, v[0]);
 }
 
-void func_002DD410(void *dst, const void *src, float lower, float upper)
+void sceVu0ClampVector(void *dst, const void *src, float lower, float upper)
 {
     __asm__ volatile("mfc1     $8, %0\n"
                      "mfc1     $9, %1\n"
@@ -349,68 +349,68 @@ void func_002DD410(void *dst, const void *src, float lower, float upper)
                      : "$8", "$9", "memory");
 }
 
-void func_002DD438(s32 arg0, float *arg1, void *arg2, s32 *arg3) {
+void sceVu0CameraMatrix(s32 arg0, float *arg1, void *arg2, s32 *arg3) {
     u8 sp[0x10];
     u8 sp10[0x10];
     u8 sp20[0x20];
     u8 sp40[0x10];
 
-    func_002DD128(sp);
-    func_002DCE80(sp40, arg3, arg2);
-    func_002DCEC8(sp, sp40);
-    func_002DCEC8(sp20, arg2);
-    func_002DCE80(sp10, sp20, sp);
-    func_002DD080((Blk64 *) sp, (Blk64 *) sp, arg1);
-    func_002DCF48((u_long128 *)arg0, (const u_long128 *)sp);
+    sceVu0UnitMatrix(sp);
+    sceVu0OuterProduct(sp40, arg3, arg2);
+    sceVu0Normalize(sp, sp40);
+    sceVu0Normalize(sp20, arg2);
+    sceVu0OuterProduct(sp10, sp20, sp);
+    sceVu0TransMatrix((Blk64 *) sp, (Blk64 *) sp, arg1);
+    sceVu0InversMatrix((u_long128 *)arg0, (const u_long128 *)sp);
 }
 
-void func_002DD4E8(float *m, void *r0, void *r1, void *r2)
+void sceVu0NormalLightMatrix(float *m, void *r0, void *r1, void *r2)
 {
     u8 sp[0x10];
 
-    func_002DD068(sp, r0, -1.0f);
-    func_002DCEC8(&m[0], sp);
-    func_002DD068(sp, r1, -1.0f);
-    func_002DCEC8(&m[4], sp);
-    func_002DD068(sp, r2, -1.0f);
-    func_002DCEC8(&m[8], sp);
+    sceVu0ScaleVector(sp, r0, -1.0f);
+    sceVu0Normalize(&m[0], sp);
+    sceVu0ScaleVector(sp, r1, -1.0f);
+    sceVu0Normalize(&m[4], sp);
+    sceVu0ScaleVector(sp, r2, -1.0f);
+    sceVu0Normalize(&m[8], sp);
     m[12] = m[13] = m[14] = 0.0f;
     m[15] = 1.0f;
-    func_002DCF00((u_long128 *)m, (const u_long128 *)m);
+    sceVu0TransposeMatrix((u_long128 *)m, (const u_long128 *)m);
 }
 
-void func_002DD5A8(Vec4 *m, void *r0, void *r1, void *r2, void *r3)
+void sceVu0LightColorMatrix(Vec4 *m, void *r0, void *r1, void *r2, void *r3)
 {
-    func_002DD0B0(&m[0], r0);
-    func_002DD0B0(&m[1], r1);
-    func_002DD0B0(&m[2], r2);
-    func_002DD0B0(&m[3], r3);
+    sceVu0CopyVector(&m[0], r0);
+    sceVu0CopyVector(&m[1], r1);
+    sceVu0CopyVector(&m[2], r2);
+    sceVu0CopyVector(&m[3], r3);
 }
 
-void func_002DD610(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8)
+void sceVu0ViewScreenMatrix(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8)
 {
     Vec4 *m = a;
     Vec4 sp[4];
     float f20 = (-f6 * f7 + f5 * f8) / (-f7 + f8);
     float f21 = f8 * f7 * (-f5 + f6) / (-f7 + f8);
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[0].x = f0;
     m[1].y = f0;
     m[2].z = 0.0f;
     m[2].w = m[3].z = 1.0f;
     m[3].w = 0.0f;
-    func_002DD128(sp);
+    sceVu0UnitMatrix(sp);
     sp[0].x = f1;
     sp[1].y = f2;
     sp[2].z = f21;
     sp[3].x = f3;
     sp[3].y = f4;
     sp[3].z = f20;
-    func_002DCE38(m, sp, m);
+    sceVu0MulMatrix(m, sp, m);
 }
 
-void func_002DD718(float *out, float *p, float x, float y, float z, int flag)
+void sceVu0DropShadowMatrix(float *out, float *p, float x, float y, float z, int flag)
 {
     if (flag != 0) {
         float px = p[0];
@@ -460,7 +460,7 @@ void func_002DD718(float *out, float *p, float x, float y, float z, int flag)
     }
 }
 
-void func_002DD8A8(void *dst, const void *matrix, const void *src, int count, int integerDepth)
+void sceVu0RotTransPersN(void *dst, const void *matrix, const void *src, int count, int integerDepth)
 {
     __asm__ volatile("lqc2     $vf4, 0(%1)\n"
                      "lqc2     $vf5, 0x10(%1)\n"
@@ -489,7 +489,7 @@ void func_002DD8A8(void *dst, const void *matrix, const void *src, int count, in
                      : "memory");
 }
 
-void func_002DD900(void *a, void *b, void *c, int flag)
+void sceVu0RotTransPers(void *a, void *b, void *c, int flag)
 {
     __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
                      "lqc2     $vf5, 0x10(%0)\n"
@@ -513,7 +513,7 @@ void func_002DD900(void *a, void *b, void *c, int flag)
     __asm__ volatile("sqc2 $vf10, 0x0(%0)" : : "r"(a) : "memory");
 }
 
-void func_002DD948(void *dst, float *src)
+void sceVu0CopyVectorXYZ(void *dst, float *src)
 {
     float *d = dst;
 
@@ -522,7 +522,7 @@ void func_002DD948(void *dst, float *src)
     d[2] = src[2];
 }
 
-void func_002DD968(void *dst, const void *lhs, const void *rhs, float weight)
+void sceVu0InterVectorXYZ(void *dst, const void *lhs, const void *rhs, float weight)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "lqc2     $vf5, 0(%1)\n"
@@ -539,7 +539,7 @@ void func_002DD968(void *dst, const void *lhs, const void *rhs, float weight)
                      : "$8", "memory");
 }
 
-void func_002DD998(void *dst, const void *src, float scale)
+void sceVu0ScaleVectorXYZ(void *dst, const void *src, float scale)
 {
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
                      "mfc1     $8, %1\n"
@@ -551,7 +551,7 @@ void func_002DD998(void *dst, const void *src, float scale)
                      : "$8", "memory");
 }
 
-int func_002DD9B0(void *a)
+int sceVu0ClipScreen(void *a)
 {
     int r;
     u64 k;
@@ -571,7 +571,7 @@ int func_002DD9B0(void *a)
     return r & 0xC0;
 }
 
-int func_002DD9F8(void *a, void *b, void *c)
+int sceVu0ClipScreen3(void *a, void *b, void *c)
 {
     int r;
     u64 k;

@@ -685,7 +685,7 @@ extern YiVifCtx yiSplit_ctx __asm__("D_0030EE10");
 __asm__(".extern D_0030EE10, 0x4090");
 void *yiSplit_alloc(int) __asm__("yiMallocQuiet");
 void yiSplit_free(s32 h) __asm__("yiFree");
-void yiSplit_func_002DCE08(void *, void *, void *) __asm__("func_002DCE08");
+void yiSplit_sceVu0ApplyMatrix(void *, void *, void *) __asm__("sceVu0ApplyMatrix");
 
 static inline int yiSplit_in_tri(float *a, float *b, float *c, float *p)
 {
@@ -728,7 +728,7 @@ static inline int yiSplit_clip(float (*pts)[4], float *min, float *max, float *m
     if (mtx != 0) {
         for (i = 0; i < 3; i++) {
             v[i].w[3] = 0x3F800000;
-            yiSplit_func_002DCE08(&tri[i], mtx, &v[i]);
+            yiSplit_sceVu0ApplyMatrix(&tri[i], mtx, &v[i]);
         }
     } else {
         YiSplitVec *d = tri;
@@ -1134,7 +1134,7 @@ int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1
         ((u32 *)q)[2] = ((u32 *)vout1)[2];
         ((u32 *)q)[3] = 0x3F800000;
         if (mtx != 0) {
-            yiSplit_func_002DCE08(q, mtx, q);
+            yiSplit_sceVu0ApplyMatrix(q, mtx, q);
         }
         vout1 += 0x10;
         q += 0x10;
@@ -1152,7 +1152,7 @@ int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1
         ((u32 *)q)[2] = ((u32 *)vout2)[2];
         ((u32 *)q)[3] = 0x3F800000;
         if (mtx != 0) {
-            yiSplit_func_002DCE08(q, mtx, q);
+            yiSplit_sceVu0ApplyMatrix(q, mtx, q);
         }
         vout2 += 0x10;
         q += 0x10;
@@ -1455,7 +1455,7 @@ int func_001836E0(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, floa
         __asm__(""); /* DEBT(ORDER): keeps the constant store behind the three copies */
         ((u32 *)q)[3] = 0x3F800000;
         if (mtx != 0) {
-            yiSplit_func_002DCE08(q, mtx, q);
+            yiSplit_sceVu0ApplyMatrix(q, mtx, q);
         }
         vout += 0x10;
         q += 0x10;
@@ -1477,7 +1477,7 @@ typedef struct {
     void *w1C;
 } YiEmptyOmd;
 
-void func_002DD068(float *dst, float *src, float s);
+void sceVu0ScaleVector(float *dst, float *src, float s);
 
 int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *t1, float *t2, float *t3, int sp140) {
     float min[4];
@@ -1501,8 +1501,8 @@ int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *
         }
     }
 
-    func_002DD068(min, t2, 1.0f);
-    func_002DD068(max, t3, 1.0f);
+    sceVu0ScaleVector(min, t2, 1.0f);
+    sceVu0ScaleVector(max, t3, 1.0f);
 
     for (i = 0; (int)i < 4; i++) {
         if (min[i] > max[i]) {
@@ -1529,7 +1529,7 @@ int func_00184AA8(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, void *
                 pt[1] = ((float *)node)[1];
                 pt[2] = ((float *)node)[2];
                 pt[3] = 1.0f;
-                func_002DCE08(pt, t1, pt);
+                sceVu0ApplyMatrix(pt, t1, pt);
                 bmin[0] = pt[0] - ((float *)node)[11];
                 bmax[0] = pt[0] + ((float *)node)[11];
                 bmin[2] = pt[2] - ((float *)node)[11];

@@ -53,9 +53,9 @@ void func_0027F3A0(ParticleShapePlayer *p)
 
 /* Direct symbol for the view translation Z at D_006A39B0 + 0x38. */
 extern float D_006A39E8;
-extern void func_002DD068(void *, void *, float);
-extern float func_002DCEA0(void *, void *);
-extern void func_002DCE08(void *, void *, void *);
+extern void sceVu0ScaleVector(void *, void *, float);
+extern float sceVu0InnerProduct(void *, void *);
+extern void sceVu0ApplyMatrix(void *, void *, void *);
 
 void KeLnsLp_Update(ParticleLensUpdate *arg)
 {
@@ -68,41 +68,41 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
     float len;
 
     w = arg->work;
-    func_002DD0C0(mat1, arg->view);
+    sceVu0CopyMatrix(mat1, arg->view);
     if (w->directional != 0) {
-        func_002DD0C0(mat0, mat1);
+        sceVu0CopyMatrix(mat0, mat1);
         mat0[3].x = 0.0f;
         mat0[3].y = 0.0f;
         mat0[3].z = 0.0f;
-        func_002DCE08(&v0.vec, mat0, arg->position);
-        func_002DD068(&v1.vec, &mat1[3], -1.0f);
-        func_002DD038(&delta, &v1.vec, &v0.vec);
+        sceVu0ApplyMatrix(&v0.vec, mat0, arg->position);
+        sceVu0ScaleVector(&v1.vec, &mat1[3], -1.0f);
+        sceVu0SubVector(&delta, &v1.vec, &v0.vec);
     } else {
         v0.q = 0;
         v1.q = 0;
         v0.vec.w = 1.0f;
         v1.vec.w = 1.0f;
-        func_002DD128(mat0);
+        sceVu0UnitMatrix(mat0);
         mat0[3].x = D_006A39B0[3].x + w->position[0];
         mat0[3].y = D_006A39B0[3].y + w->position[1];
         mat0[3].z = D_006A39B0[3].z + w->position[2];
-        func_002DCE38(mat0, D_006A3A70, mat0);
-        func_002DCE08(&v0.vec, mat0, &v0.vec);
-        func_002DD068(&v0.vec, &v0.vec, 1.0f / v0.vec.w);
-        func_002DD128(mat0);
-        func_002DD0B0(&mat0[3], &D_006A39B0[3]);
-        func_002DCE38(mat0, D_006A3A70, mat0);
-        func_002DCE08(&v1.vec, mat0, &v1.vec);
-        func_002DD068(&v1.vec, &v1.vec, 1.0f / v1.vec.w);
-        func_002DD038(&delta, &v1.vec, &v0.vec);
+        sceVu0MulMatrix(mat0, D_006A3A70, mat0);
+        sceVu0ApplyMatrix(&v0.vec, mat0, &v0.vec);
+        sceVu0ScaleVector(&v0.vec, &v0.vec, 1.0f / v0.vec.w);
+        sceVu0UnitMatrix(mat0);
+        sceVu0CopyVector(&mat0[3], &D_006A39B0[3]);
+        sceVu0MulMatrix(mat0, D_006A3A70, mat0);
+        sceVu0ApplyMatrix(&v1.vec, mat0, &v1.vec);
+        sceVu0ScaleVector(&v1.vec, &v1.vec, 1.0f / v1.vec.w);
+        sceVu0SubVector(&delta, &v1.vec, &v0.vec);
         delta.y *= 0.9230768680572509765625f;
         delta.z = 512.0f;
     }
 
-    func_002DD128(w->transform);
-    func_002DCE08(&w->transform[3], mat1, arg->position);
+    sceVu0UnitMatrix(w->transform);
+    sceVu0ApplyMatrix(&w->transform[3], mat1, arg->position);
     if (delta.x == 0.0f && delta.y == 0.0f) {
-        func_002DD0B0(&w->basis.rows[3], &w->transform[3]);
+        sceVu0CopyVector(&w->basis.rows[3], &w->transform[3]);
     } else {
         Vec4 *basis = w->basis.rows;
         __asm__ volatile("lqc2     $vf18, 0(%0)\n"
@@ -135,20 +135,20 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
     } else {
         w->basis.offset.z = (D_006A39E8 + w->position[2]) * 0.001953125f;
     }
-    func_002DCEC8(&delta, &delta);
+    sceVu0Normalize(&delta, &delta);
     w->basis.offset.x = delta.x * w->basis.offset.z;
     w->basis.offset.y = delta.y * w->basis.offset.z;
-    func_002DD038(&v1.vec, &v1.vec, &v0.vec);
+    sceVu0SubVector(&v1.vec, &v1.vec, &v0.vec);
     len = KeVu0VecLen(&v1.vec);
     w->distanceXY = KeVu0VecLenXY(&v1.vec);
-    func_002DCEC8(&v0.vec, &v1.vec);
+    sceVu0Normalize(&v0.vec, &v1.vec);
 
     if (w->directional != 0) {
         float val;
         v1.vec.x = 0.0f;
         v1.vec.y = 0.0f;
         v1.vec.z = 1.0f;
-        v1.vec.x = (1.0f - (1.0f - func_002DCEA0(&v1.vec, &v0.vec)) * 0.5f) / 0.3f;
+        v1.vec.x = (1.0f - (1.0f - sceVu0InnerProduct(&v1.vec, &v0.vec)) * 0.5f) / 0.3f;
         if (v1.vec.x > 1.0f) {
             val = 0.0f;
         } else {
@@ -156,12 +156,12 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
         }
         w->basis.offset.intensity = val;
         if (w->direction.angularLimit >= 0.0f) {
-            func_002DD0C0(mat0, mat1);
+            sceVu0CopyMatrix(mat0, mat1);
             mat0[3].x = 0.0f;
             mat0[3].y = 0.0f;
             mat0[3].z = 0.0f;
-            func_002DCE08(&v1.vec, mat0, &v1.vec);
-            v1.vec.x = (1.0f - func_002DCEA0(&w->direction, &v0.vec)) * 0.5f;
+            sceVu0ApplyMatrix(&v1.vec, mat0, &v1.vec);
+            v1.vec.x = (1.0f - sceVu0InnerProduct(&w->direction, &v0.vec)) * 0.5f;
             v1.vec.x /= w->direction.angularLimit;
             if (v1.vec.x > 1.0f) {
                 val = 0.0f;
@@ -202,7 +202,7 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
 
 void func_0027F928(ParticleLensWork *w)
 {
-    func_002DD128(w->basis.rows);
+    sceVu0UnitMatrix(w->basis.rows);
     w->attenuation = 1.0f;
 }
 
@@ -233,9 +233,9 @@ void func_0027F960(ParticleLineDraw *arg, int flags)
         return;
     }
     if (lens->directional != 0) {
-        func_002DD0C0(m0, lens->transform);
+        sceVu0CopyMatrix(m0, lens->transform);
     } else {
-        func_002DD128(m0);
+        sceVu0UnitMatrix(m0);
         m0[3][2] = D_006A39E8 + lens->position[2];
     }
     {
@@ -300,7 +300,7 @@ void func_0027F960(ParticleLineDraw *arg, int flags)
         f *= arg->scale;
         m0[0][0] = lens->transform[0].x * f * arg->axisScale[0];
         m0[1][1] = lens->transform[1].y * f * arg->axisScale[1];
-        func_002DCE38(m1, arg->matrix, m0);
+        sceVu0MulMatrix(m1, arg->matrix, m0);
         func_0027F3A0(&pl);
     }
 }
@@ -344,9 +344,9 @@ void func_0027FD60(ParticleAttachDraw *arg, int flags)
 
     if (lens != (void *)&D_006EA450 && w->anim != 0 && lens->basis.offset.intensity != 0.0f) {
         if (lens->directional != 0) {
-            func_002DD0C0(m, lens->transform);
+            sceVu0CopyMatrix(m, lens->transform);
         } else {
-            func_002DD128(m);
+            sceVu0UnitMatrix(m);
             m[3][0] = D_006A39B0[3].x + lens->position[0];
             m[3][1] = D_006A39B0[3].y + lens->position[1];
             m[3][2] = D_006A39B0[3].z + lens->position[2];
@@ -354,10 +354,10 @@ void func_0027FD60(ParticleAttachDraw *arg, int flags)
         s = arg->scale;
         m[0][0] *= s;
         m[1][1] *= s;
-        func_002DD068(m[0], m[0], arg->axisScale[0]);
-        func_002DD068(m[1], m[1], arg->axisScale[1]);
-        func_002DD068(m[2], m[2], arg->axisScale[2]);
-        func_002DCE38(m, arg->matrix, m);
+        sceVu0ScaleVector(m[0], m[0], arg->axisScale[0]);
+        sceVu0ScaleVector(m[1], m[1], arg->axisScale[1]);
+        sceVu0ScaleVector(m[2], m[2], arg->axisScale[2]);
+        sceVu0MulMatrix(m, arg->matrix, m);
         {
             u32 col = arg->color.word;
             ParticleFrameCursor *pos = &w->cursor;
@@ -402,22 +402,22 @@ void func_0027FF18(ParticleTimedDraw *arg, int flags)
     if (lens->basis.offset.intensity == 0.0f) {
         return;
     }
-    func_002DD0B0(m[0], &lens->basis.rows[0]);
-    func_002DD0B0(m[1], &lens->basis.rows[1]);
-    func_002DD0B0(m[2], &lens->basis.rows[2]);
-    func_002DD0B0(m[3], &lens->transform[3]);
+    sceVu0CopyVector(m[0], &lens->basis.rows[0]);
+    sceVu0CopyVector(m[1], &lens->basis.rows[1]);
+    sceVu0CopyVector(m[2], &lens->basis.rows[2]);
+    sceVu0CopyVector(m[3], &lens->transform[3]);
     s = (arg->scale * lens->distanceXY) / (float)arg->duration;
-    func_002DD068(m[0], m[0], -s);
-    func_002DD068(m[1], m[1], s);
+    sceVu0ScaleVector(m[0], m[0], -s);
+    sceVu0ScaleVector(m[1], m[1], s);
     if (lens->directional == 0) {
         m[3][0] = D_006A39B0[3].x + lens->position[0];
         m[3][1] = D_006A39B0[3].y + lens->position[1];
         m[3][2] = D_006A39B0[3].z + lens->position[2];
     }
-    func_002DD068(m[0], m[0], arg->axisScale[0]);
-    func_002DD068(m[1], m[1], arg->axisScale[1]);
-    func_002DD068(m[2], m[2], arg->axisScale[2]);
-    func_002DCE38(m, arg->matrix, m);
+    sceVu0ScaleVector(m[0], m[0], arg->axisScale[0]);
+    sceVu0ScaleVector(m[1], m[1], arg->axisScale[1]);
+    sceVu0ScaleVector(m[2], m[2], arg->axisScale[2]);
+    sceVu0MulMatrix(m, arg->matrix, m);
     s = lens->distanceXY / (float)arg->mode;
     pl.draw.color.word = arg->color.word;
     a = (s > 1.0f) ? 1.0f : s;
@@ -477,9 +477,9 @@ void func_00280180(ParticleTimedDraw *arg, int flags)
         inv = 1.0f - r;
     }
     if (lens->directional != 0) {
-        func_002DD0C0(m, lens->transform);
+        sceVu0CopyMatrix(m, lens->transform);
     } else {
-        func_002DD128(m);
+        sceVu0UnitMatrix(m);
         m[3][0] = D_006A39B0[3].x + lens->position[0];
         m[3][1] = D_006A39B0[3].y + lens->position[1];
         m[3][2] = D_006A39B0[3].z + lens->position[2];
@@ -502,9 +502,9 @@ void func_00280180(ParticleTimedDraw *arg, int flags)
         m[1][1] = r * arg->scale + arg->scale;
         break;
     }
-    func_002DD068(m[0], m[0], arg->axisScale[0]);
-    func_002DD068(m[1], m[1], arg->axisScale[1]);
-    func_002DCE38(m, arg->matrix, m);
+    sceVu0ScaleVector(m[0], m[0], arg->axisScale[0]);
+    sceVu0ScaleVector(m[1], m[1], arg->axisScale[1]);
+    sceVu0MulMatrix(m, arg->matrix, m);
     {
         u32 col = arg->color.word;
         ParticleFrameCursor *pos = &w->cursor;

@@ -563,13 +563,13 @@ void Pad_ReadCurrDevice(s32 a0, s32 a1, W10Pad *a2, u8 *a3)
     a2->buttonsStick = s0;
 }
 
-int func_002DE228(int port, int slot, void *buf); /* scePadRead (libpad.c) */
+int scePadRead(int port, int slot, void *buf); /* scePadRead (libpad.c) */
 
 void Pad_ReadAndUpdate(s32 port, s32 slot, u8 *buf)
 {
     W10Pad *p = &D_0078ACC8[port][slot];
 
-    func_002DE228(port, slot, buf);
+    scePadRead(port, slot, buf);
     Pad_ReadCurrDevice(port, slot, p, buf);
     Pad_UpdateAnalog(p, buf, p->buttons);
 }
@@ -743,7 +743,7 @@ void TkOpenControler(s32 port, s32 slot) {
     if ((D_0078ACC0[port] >> slot) & 1) {
         return;
     }
-    while ((r = func_002DDED8(port, slot, &D_0078AEC0[port][slot])) != 1) {
+    while ((r = scePadPortOpen(port, slot, &D_0078AEC0[port][slot])) != 1) {
         TkSyncV(0);
     }
     D_0078ACC0[port] |= r << slot;

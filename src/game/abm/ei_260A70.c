@@ -1,6 +1,6 @@
 /* tu_284 0x260a70-0x265f78: low; ~ei (config/tu_map.tsv) */
 #define AbmapEnterItemMenu _hdr_AbmapEnterItemMenu
-#define func_002DD968 _hdr_func_002DD968
+#define sceVu0InterVectorXYZ _hdr_sceVu0InterVectorXYZ
 #define func_001BE7B8 _hdr_func_001BE7B8
 #define func_00293740 _hdr_func_00293740
 #include "common.h"
@@ -15,7 +15,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_vector.h"
 #undef func_001BE7B8
-#undef func_002DD968
+#undef sceVu0InterVectorXYZ
 #undef AbmapEnterItemMenu
 #undef func_00293740
 
@@ -24,7 +24,7 @@ AbmGridPoint *func_0025A0C8(int i);
 
 
 void AbmapEnterItemMenu(void);
-void func_002DD968(float *dst, float *src1, float *src2, float t);
+void sceVu0InterVectorXYZ(float *dst, float *src1, float *src2, float t);
 int func_001BE7B8(int id);
 void AbmapCalcMoveCosts(u16 id, u16 n, int bit);
 void func_00258410(int n, u8 mode);
@@ -41,12 +41,12 @@ void AbmapRunPart(Slot80 *arg0) __attribute__((register_precision(s3, 128)));
 /* DEBT(CAST) */
 void AbmapRunPart(Slot80 *arg0) {
     if (arg0->slotIndex != 0) {
-        func_002DD0C0(D_006A3A70, lpamng->m11390);
-        func_002DD0C0(D_006A3970, lpamng->transform.matrix);
+        sceVu0CopyMatrix(D_006A3A70, lpamng->m11390);
+        sceVu0CopyMatrix(D_006A3970, lpamng->transform.matrix);
         *(float *)(D_006A3A70 + 0x38) += 29184.0f;
         pppSetMatrix(arg0);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
+        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         D_006A3924 = D_006A3690;
         if (_pppRunPart(arg0, 0x30) != 0) {
             arg0->slotIndex = 0U;
@@ -158,7 +158,7 @@ void func_00260F60(void)
     ABM_QUAD(lpamng->position) = ABM_QUAD(cursor);
 }
 
-float func_002DCEA0(float *, float *);
+float sceVu0InnerProduct(float *, float *);
 
 WorkEnt *AbmapFindNodeInDirection(AbmGridPoint *pt, float *dir, EntFilterFn cb)
 {
@@ -188,7 +188,7 @@ WorkEnt *AbmapFindNodeInDirection(AbmGridPoint *pt, float *dir, EntFilterFn cb)
             v[0] = (float)e->x - px;
             v[1] = (float)e->y - py;
         }
-        dot = func_002DCEA0(v, dir);
+        dot = sceVu0InnerProduct(v, dir);
         if (dot > 0.5f) {
             __asm__ volatile("lqc2     $vf10, 0(%1)\n"
                              "vmul.xyz $vf10, $vf10, $vf10\n"
@@ -272,7 +272,7 @@ void AbmapState_HomeOnNode(void)
         p->radius = lpamng->targetRadius;
         lpamng->resume.update = 0;
     } else {
-        func_002DD968(v1, v0, lpamng->moveStart, lpamng->moveProgress);
+        sceVu0InterVectorXYZ(v1, v0, lpamng->moveStart, lpamng->moveProgress);
         p->x = v1[0];
         p->y = v1[1];
         p->radius = (lpamng->targetRadius - lpamng->startRadius) * lpamng->moveProgress + lpamng->startRadius;
@@ -445,7 +445,7 @@ void AbmapState_Warping(void)
             lpamng->labelLayoutDirty = 1;
             AbmapResetCursorCamera();
         } else {
-            func_002DD968(v1, v0, lpamng->moveStart, lpamng->moveProgress);
+            sceVu0InterVectorXYZ(v1, v0, lpamng->moveStart, lpamng->moveProgress);
             lpamng->position[0] = v1[0];
             lpamng->position[1] = v1[1];
         }
@@ -688,7 +688,7 @@ finish:
         }
     }
     if (lpamng->arcCenter == 0xFFFF) {
-        func_002DD968(v1, v0, lpamng->moveStart, lpamng->moveProgress);
+        sceVu0InterVectorXYZ(v1, v0, lpamng->moveStart, lpamng->moveProgress);
         ((float *)pt)[0] = v1[0];
         ((float *)pt)[1] = v1[1];
     } else {
@@ -1680,16 +1680,16 @@ void func_00264938(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, i
     }
 }
 
-void func_002DD610(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
+void sceVu0ViewScreenMatrix(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
 
 void InitLpamng(void)
 {
     func_0025AEB0((AbmMenuState *)0x1E6A998);
     lpamng = (GlobalWork *)0x1E6D0A0;
     func_00256408((void *)0x1E6D0A0, 0, 0x4BD8);
-    func_002DD610(lpamng->m11390, 512.0f, 1.0f, 1.0833334f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
-    func_002DD610(lpamng->m11450, 512.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
-    func_002DD128(lpamng->transform.matrix);
+    sceVu0ViewScreenMatrix(lpamng->m11390, 512.0f, 1.0f, 1.0833334f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+    sceVu0ViewScreenMatrix(lpamng->m11450, 512.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+    sceVu0UnitMatrix(lpamng->transform.matrix);
     lpamng->position[3] = 1.0f;
     ABM_QUAD(lpamng->previousPosition) = ABM_QUAD(lpamng->position);
     lpamng->scale[0] = lpamng->scale[1] = lpamng->scale[2] = lpamng->scale[3] = 1.0f;
@@ -1902,12 +1902,12 @@ after_25B160:
     if (lpamng->fadeFrame >= 0x65) {
         lpamng->fadeFrame = 0x64;
     }
-    func_002DD0B0(&v0, lpamng->position);
+    sceVu0CopyVector(&v0, lpamng->position);
     v1.x = 256.0f;
     v1.y = 208.0f;
     v1.z = 0.0f;
     v1.w = 1.0f;
-    func_002DD068(&v1, &v1, 1.0f / lpamng->scale[0]);
+    sceVu0ScaleVector(&v1, &v1, 1.0f / lpamng->scale[0]);
     if (v0.x < lpamng->gridMinX + 128.0f + v1.x) {
         if (lpamng->windowSide != 1) {
             lpamng->windowSide = 1;
@@ -1927,7 +1927,7 @@ after_25B160:
     v1.y = 208.0f;
     v1.z = 96.0f;
     v1.w = 1.0f;
-    func_002DD068(&v1, &v1, 1.0f / lpamng->scale[0]);
+    sceVu0ScaleVector(&v1, &v1, 1.0f / lpamng->scale[0]);
     v1.x -= v1.z;
     v1.y -= v1.z;
     {
@@ -1953,8 +1953,8 @@ after_25B160:
         }
     }
     pppGetRotMatrixXYZ(lpamng->transform.matrix, lpamng->rotation);
-    func_002DD0C0(lpamng->m11410, lpamng->transform.matrix);
-    func_002DCE38(lpamng->m11490, lpamng->m11450, lpamng->m11410);
+    sceVu0CopyMatrix(lpamng->m11410, lpamng->transform.matrix);
+    sceVu0MulMatrix(lpamng->m11490, lpamng->m11450, lpamng->m11410);
     {
         u8 *m = lpamng->transform.matrix;
         float *s = &lpamng->scale[0];
@@ -1973,11 +1973,11 @@ after_25B160:
                          : "memory");
     }
     v0.w = 1.0f;
-    func_002DCE08(&lpamng->transform.parts.translation[0], lpamng->transform.matrix, &v0);
+    sceVu0ApplyMatrix(&lpamng->transform.parts.translation[0], lpamng->transform.matrix, &v0);
     lpamng->transform.parts.translation[0] = -lpamng->transform.parts.translation[0];
     lpamng->transform.parts.translation[1] = -lpamng->transform.parts.translation[1];
     lpamng->transform.parts.translation[2] = -lpamng->transform.parts.translation[2] + 512.0f;
-    func_002DCE38(lpamng->m113D0, lpamng->m11390, lpamng->transform.matrix);
+    sceVu0MulMatrix(lpamng->m113D0, lpamng->m11390, lpamng->transform.matrix);
     if (lpamng->labelLayoutDirty != 0) {
         AbmapSpreadPlyTags();
         lpamng->labelLayoutDirty = 0;

@@ -6,7 +6,7 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-u32 func_002DC2B0(void)
+u32 sceDevVu0GetDBit(void)
 {
     u32 v;
 
@@ -14,7 +14,7 @@ u32 func_002DC2B0(void)
     return (v >> 2) & 1;
 }
 
-u32 func_002DC2C0(void)
+u32 sceDevVu0GetTBit(void)
 {
     u32 v;
 
@@ -22,7 +22,7 @@ u32 func_002DC2C0(void)
     return (v >> 3) & 1;
 }
 
-int func_002DC2D0(void)
+int sceDevVu0Sync(void)
 {
     u32 v;
 
@@ -39,7 +39,7 @@ int func_002DC2D0(void)
     return (v & 1) ? 4 : 0;
 }
 
-void func_002DC310(int addr)
+void sceDevVu0Exec(int addr)
 {
     __asm__ volatile("ctc2.ni  %0, $vi27\n"
                      "vcallmsr $vi27"
@@ -47,7 +47,7 @@ void func_002DC310(int addr)
                      : "r"(addr & 0xFFFF));
 }
 
-int func_002DC320(void)
+int sceDevVu0GetTpc(void)
 {
     int v;
 
@@ -57,11 +57,11 @@ int func_002DC320(void)
 
 #define VU0_CFC2_NI_NV(v, vi) __asm__("cfc2.ni %0, $vi" #vi : "=r"(v))
 
-int func_002DC330(u8 *buf)
+int sceDevVu0GetCnd(u8 *buf)
 {
     int v;
 
-    if (func_002DC170(buf) != 0) {
+    if (sceDevVu0CheckBusy(buf) != 0) {
         return 0;
     }
     VU0_CFC2_NI_NV(v, 16); *(u32 *)(buf + 0x200) = v;
@@ -89,12 +89,12 @@ int func_002DC330(u8 *buf)
     return 1;
 }
 
-int func_002DC410(u8 *buf)
+int sceDevVu0PutCnd(u8 *buf)
 {
     u8 *p = buf;
     int v;
 
-    if (func_002DC170() != 0) {
+    if (sceDevVu0CheckBusy() != 0) {
         return 0;
     }
     VU0_STORE_UNIT_W(p);

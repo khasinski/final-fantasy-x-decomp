@@ -23,9 +23,9 @@ void func_0028D760(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
 {
     ParticleModelMatrix *dst = SLOT_WORK(ParticleModelMatrix, base, ctx, 1);
 
-    func_002DCE38(base->m50, D_006A39B0, base->m10);
-    func_002DD0C0(dst, base->m50);
-    func_002DCE38(base->m50, D_006A3A70, base->m50);
+    sceVu0MulMatrix(base->m50, D_006A39B0, base->m10);
+    sceVu0CopyMatrix(dst, base->m50);
+    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
 }
 
 void func_0028D7D0(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
@@ -33,12 +33,12 @@ void func_0028D7D0(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     T6_ColMgr *mgr = ppvMng;
     ParticleModelMatrix *dst = SLOT_WORK(ParticleModelMatrix, base, ctx, 1);
 
-    func_002DD068(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
-    func_002DD068(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
-    func_002DD068(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
-    func_002DCE08(base->m50[3], D_006A39B0, &base->position.vector);
-    func_002DD0C0(dst, base->m50);
-    func_002DCE38(base->m50, D_006A3A70, base->m50);
+    sceVu0ScaleVector(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
+    sceVu0ApplyMatrix(base->m50[3], D_006A39B0, &base->position.vector);
+    sceVu0CopyMatrix(dst, base->m50);
+    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
 }
 
 void pppKeMatPht(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
@@ -59,23 +59,23 @@ void pppKeMatPht(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     m->x = pos->x;
     m->y = pos->y;
     m->z = pos->z;
-    func_002DD128(base->m10);
+    sceVu0UnitMatrix(base->m10);
     base->m10[0].x = scl->x;
     base->m10[1].y = scl->y;
     base->m10[2].z = scl->z;
-    func_002DD0B0(&base->position.vector, &m->x);
+    sceVu0CopyVector(&base->position.vector, &m->x);
 }
 
 void pppKeDMatPhtDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
 
-    func_002DCE38(SLOT_WORK(ParticleModelMatrix, base, ctx, 1), D_006A39B0, SLOT_WORK(ParticleModelMatrix, base, ctx, 0));
-    func_002DD068(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
-    func_002DD068(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
-    func_002DD068(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
-    func_002DCE08(base->m50[3], D_006A39B0, &base->position.vector);
-    func_002DCE38(base->m50, D_006A3A70, base->m50);
+    sceVu0MulMatrix(SLOT_WORK(ParticleModelMatrix, base, ctx, 1), D_006A39B0, SLOT_WORK(ParticleModelMatrix, base, ctx, 0));
+    sceVu0ScaleVector(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
+    sceVu0ApplyMatrix(base->m50[3], D_006A39B0, &base->position.vector);
+    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
 }
 
 void pppKeDMatPhtFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
@@ -84,15 +84,15 @@ void pppKeDMatPhtFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     T6_Row *dst = SLOT_WORK(T6_Row, base, ctx, 1);
     T6_Row *src = SLOT_WORK(T6_Row, base, ctx, 0);
 
-    func_002DD068(dst[0], src[0], mgr->pose.scale[0]);
-    func_002DD068(dst[1], src[1], mgr->pose.scale[1]);
-    func_002DD068(dst[2], src[2], mgr->pose.scale[2]);
-    func_002DCE08(dst[3], D_006A39B0, src[3]);
-    func_002DD068(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
-    func_002DD068(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
-    func_002DD068(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
-    func_002DCE08(base->m50[3], D_006A39B0, &base->position.vector);
-    func_002DCE38(base->m50, D_006A3A70, base->m50);
+    sceVu0ScaleVector(dst[0], src[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(dst[1], src[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(dst[2], src[2], mgr->pose.scale[2]);
+    sceVu0ApplyMatrix(dst[3], D_006A39B0, src[3]);
+    sceVu0ScaleVector(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
+    sceVu0ApplyMatrix(base->m50[3], D_006A39B0, &base->position.vector);
+    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
 }
 
 
@@ -567,7 +567,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (param->options.useMatrix) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     }
     if (param->options.useExtraWork) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 2);
@@ -618,7 +618,7 @@ void func_0028E938(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
     if (param->options.useMatrix) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     }
     if (param->options.useExtraWork) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 2);
@@ -677,7 +677,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (param->options.useMatrix) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     }
     if (param->options.useExtraWork) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 3);
@@ -735,7 +735,7 @@ void func_0028EEC8(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->value);
         if (key->flags[0] & 2) {
             FlushCache(0);
-            func_002DAC50(image, colors);
+            sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
             func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
@@ -802,7 +802,7 @@ void func_0028F0F8(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
         if (key->flags[0] & 2) {
             FlushCache(0);
-            func_002DAC50(image, colors);
+            sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
             func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);

@@ -191,14 +191,14 @@ float rcdtParseGetFloat(W3Reader *r)
         rcdtParseAdvance(r, 4);
         return f;
     }
-    f = (float)func_002ED078(r->cur);
+    f = (float)atof(r->cur);
     rcdtParseNextToken(r);
     return f;
 }
 
 float func_0019DC30(W3Reader *r)
 {
-    return (float)func_002ED078(r->cur);
+    return (float)atof(r->cur);
 }
 
 s64 func_0019DC58(W3Reader *r)
@@ -559,9 +559,9 @@ void rcdtRsdLoad_LoadMat(RsdData *d, char *file) {
     ext = func_002F0DD0(file, '.');
     if (ext != 0) {
         ext++;
-        if (func_002F0278(ext, D_0056DCB0) == 0) {
+        if (strcasecmp(ext, D_0056DCB0) == 0) {
             func_0019E960(d, file);
-        } else if (func_002F0278(ext, D_0056DCB8) == 0) {
+        } else if (strcasecmp(ext, D_0056DCB8) == 0) {
             func_0019EEB0(d, file);
         }
     }

@@ -679,7 +679,7 @@ void func_002259B8(void)
 }
 
 void func_002259E8(int a0) {
-    DmaChannel *p = func_002DB6D8(1);
+    DmaChannel *p = sceDmaGetChan(1);
 
     DMA_ENABLE_TAG_TRANSFER(p);
     FlushCache(0);

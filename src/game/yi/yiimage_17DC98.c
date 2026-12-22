@@ -307,7 +307,7 @@ int func_0017E788(Sys597F00 *ctx, YiImage *d, void *clut) {
     }
     FlushCache(0);
     func_002DA610(0, 0);
-    func_002DAC50(buf, clut);
+    sceGsExecLoadImage(buf, clut);
 }
 
 u32 func_0017E9D0(void) {
@@ -841,7 +841,7 @@ int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
     FlushCache(0);
     func_002DA610(0, 0);
-    func_002DAC50(buf, img->texData);
+    sceGsExecLoadImage(buf, img->texData);
     func_0017E788(s, img, img->clutData);
     func_002DA610(0, 0);
     func_0017EB28(s, img);
@@ -861,7 +861,7 @@ int func_001801A0(Sys597F00 *s, YiImage *img)
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
     FlushCache(0);
     func_002DA610(0, 0);
-    func_002DAC50(buf, img->texData);
+    sceGsExecLoadImage(buf, img->texData);
     func_0017E788(s, img, img->clutData);
     func_0017EB28(s, img);
     img->flags |= 0x10;

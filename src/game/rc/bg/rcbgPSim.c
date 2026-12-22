@@ -245,7 +245,7 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
     } else {
         nail->anchor = arg0->anchors[0];
     }
-    func_002DD128(nail->anchor);
+    sceVu0UnitMatrix(nail->anchor);
     {
         float (*m)[4] = nail->anchor;
         m[3][0] = center[0];
@@ -347,9 +347,9 @@ void rcbgPSimSetPos(void *p, int which, float *v) {
 
 void rcbgPSimGetPos(R2ObjA8 *o, int which, void *dst) {
     if (which == 0) {
-        func_002DD0B0(dst, o->anchors[0][3]);
+        sceVu0CopyVector(dst, o->anchors[0][3]);
     } else {
-        func_002DD0B0(dst, o->anchors[1][3]);
+        sceVu0CopyVector(dst, o->anchors[1][3]);
     }
 }
 

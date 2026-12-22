@@ -51,7 +51,7 @@ void *func_002F7A50(W11Reent *ptr, void *oldmem, int bytes)
     V7MChunk *fwd;
 
     if (oldmem == 0) {
-        return func_002EE630(ptr, bytes);
+        return _malloc_r(ptr, bytes);
     }
     func_002EF190(ptr);
 
@@ -132,7 +132,7 @@ void *func_002F7A50(W11Reent *ptr, void *oldmem, int bytes)
         }
 
         /* Must allocate */
-        newmem = func_002EE630(ptr, bytes);
+        newmem = _malloc_r(ptr, bytes);
         if (newmem == 0) {
             func_002EF198(ptr);
             return 0;
@@ -147,7 +147,7 @@ void *func_002F7A50(W11Reent *ptr, void *oldmem, int bytes)
 
         /* Otherwise copy, free, and exit */
         V7_MALLOC_COPY(newmem, oldmem, oldsize - 4);
-        func_002ED6D8(ptr, oldmem);
+        _free_r(ptr, oldmem);
         func_002EF198(ptr);
         return newmem;
     }
@@ -159,7 +159,7 @@ split: /* DEBT(GOTO): dlmalloc's own control flow */
         newp->size = (newp->size & 1) | nb;
         remainder->size = remainder_size | 1;
         V7_AT(remainder, remainder_size)->size |= 1;
-        func_002ED6D8(ptr, (char *)remainder + 8);
+        _free_r(ptr, (char *)remainder + 8);
     } else {
         newp->size = (newp->size & 1) | newsize;
         V7_AT(newp, newsize)->size |= 1;
@@ -170,14 +170,14 @@ split: /* DEBT(GOTO): dlmalloc's own control flow */
 
 /* Module: EE kernel/syscall wrapper library, SIO, misc libc */
 
-void func_002F7FC0(void);
-INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FC0);
+void RFU000_FullReset(void);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", RFU000_FullReset);
 
-void func_002F7FD0(void);
-INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FD0);
+void ResetEE(void);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", ResetEE);
 
-void func_002F7FE0(void);
-INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", func_002F7FE0);
+void SetGsCrt(void);
+INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", SetGsCrt);
 
 void RFU003(void);
 INCLUDE_HASM("sdk/newlib/libc/libc_2F3A70_2F5CB8", RFU003);

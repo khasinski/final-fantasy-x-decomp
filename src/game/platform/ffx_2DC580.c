@@ -7,7 +7,7 @@
 #include "ffx/platform_libc_ext.h"
 
 /* VPU-STAT (vi29): 1 when VU0 is busy or VU1 reports state 1 in bits 8..11 */
-int func_002DC580(void)
+int sceVuCheckBusy(void)
 {
     u32 st;
 
@@ -21,7 +21,7 @@ int func_002DC580(void)
     return 0;
 }
 
-void func_002DC5B0(u16 addr, V7VuQword *p)
+void sceVu0MemWriteQ(u16 addr, V7VuQword *p)
 {
     V7VuQword val;
     int vi1;
@@ -42,7 +42,7 @@ void func_002DC5B0(u16 addr, V7VuQword *p)
 #define VU0_CFC2_NI_NV(v, vi) __asm__("cfc2.ni %0, $vi" #vi : "=r"(v))
 #define VU0_QMFC2_NI_NV(v, vf) __asm__("qmfc2.ni %0, $vf" #vf : "=r"(v))
 
-V7VuQword func_002DC5F0(u16 addr)
+V7VuQword sceVu0MemReadQ(u16 addr)
 {
     V7VuQword val;
     int vi1;

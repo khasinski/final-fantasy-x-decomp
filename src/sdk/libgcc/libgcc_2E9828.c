@@ -7,7 +7,7 @@
 #include "ffx/platform_sound_ext.h"
 
 /* sceGsSetDefTexEnv-style packet: TEXFLUSH, TEX1_1, TEX0_1, CLAMP_1 (A+D pairs) */
-int func_002E9828(unsigned long *p, s16 flush, s16 tbp0, s16 tbw, s16 psm, s16 tw, s16 th, s16 tfx, s16 cbp, s16 cpsm, s16 cld, s16 filter)
+int sceGsSetDefTexEnv(unsigned long *p, s16 flush, s16 tbp0, s16 tbw, s16 psm, s16 tw, s16 th, s16 tfx, s16 cbp, s16 cpsm, s16 cld, s16 filter)
 {
     if (flush) {
         p[1] = 0x3F;

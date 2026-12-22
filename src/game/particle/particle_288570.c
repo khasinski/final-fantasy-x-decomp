@@ -203,8 +203,8 @@ void func_002889F0(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     wk.current.w = (ev->color[3] * mng->scale[3]) >> 19;
     n = ev->copies - 1;
     seg = n;
-    func_002DD038(&wk.previous, &wk.color, &wk.current);
-    func_002DCFB8(&wk.colorStep, &wk.previous, seg);
+    sceVu0SubVector(&wk.previous, &wk.color, &wk.current);
+    sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     w = SLOT_WORK(ParticleTrail, base, ctx, 0);
     wk.shape.draw.flags = 0x80;
     ref = &D_006A3924->tbl[ev->id];
@@ -217,11 +217,11 @@ void func_002889F0(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     wk.shape.draw.params.otIndex = 0;
     wk.shape.draw.params.depthBias = 0;
     shape = shapePacketAt(anm, ent->offset);
-    func_002DD0C0(wk.basis, base->m10);
+    sceVu0CopyMatrix(wk.basis, base->m10);
     VU0_KE_SCALE_XYZ(&wk.basis[0], &wk.basis[0], mng->pose.scale[0]);
     VU0_KE_SCALE_XYZ(&wk.basis[1], &wk.basis[1], mng->pose.scale[1]);
     t = 1.0f;
-    func_002DD128(wk.projected);
+    sceVu0UnitMatrix(wk.projected);
     step = ev->spacing;
     dt = (t - ev->endScale) / seg;
     dstep = step * dt;
@@ -232,15 +232,15 @@ void func_002889F0(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     idx0 = idx;
     pts = w->points;
     last = w->count - 1;
-    func_002DD0B0(&wk.current, &pts[idx]);
+    sceVu0CopyVector(&wk.current, &pts[idx]);
     idx++;
-    func_002DD0B0(&wk.previous, &wk.current);
+    sceVu0CopyVector(&wk.previous, &wk.current);
     rest = step;
     if (idx0 == last) {
         idx = 0;
     }
-    func_002DD0B0(&wk.next, &pts[idx]);
-    func_002DD038(&wk.delta, &wk.next, &wk.previous);
+    sceVu0CopyVector(&wk.next, &pts[idx]);
+    sceVu0SubVector(&wk.delta, &wk.next, &wk.previous);
     acc = KeVu0VecLen(&wk.delta);
     seg = acc;
     for (;;) {
@@ -338,8 +338,8 @@ void func_00289160(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
     wk.current.w = ((ev->endColor[3] * mng->scale[3]) >> 12) * step;
     n = ev->copies - 1;
     seg = n;
-    func_002DD038(&wk.previous, &wk.color, &wk.current);
-    func_002DCFB8(&wk.colorStep, &wk.previous, seg);
+    sceVu0SubVector(&wk.previous, &wk.color, &wk.current);
+    sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     w = SLOT_WORK(ParticleTrail, base, ctx, 0);
     wk.shape.draw.flags = 0x80;
     ref = &D_006A3924->tbl[ev->id];
@@ -353,10 +353,10 @@ void func_00289160(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
     wk.shape.draw.params.p0 = 0;
     wk.shape.draw.secondMatrix = 0;
     shape = shapePacketAt(anm, ent->offset);
-    func_002DD0C0(wk.basis, base->m10);
+    sceVu0CopyMatrix(wk.basis, base->m10);
     VU0_KE_SCALE_XYZ(&wk.basis[0], &wk.basis[0], mng->pose.scale[0]);
     VU0_KE_SCALE_XYZ(&wk.basis[1], &wk.basis[1], mng->pose.scale[1]);
-    func_002DD128(wk.projected);
+    sceVu0UnitMatrix(wk.projected);
     t = ev->startScale;
     step = ev->spacing;
     dt = (t - ev->endScale) / seg;
@@ -368,15 +368,15 @@ void func_00289160(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ctx)
     idx0 = idx;
     pts = w->points;
     last = w->count - 1;
-    func_002DD0B0(&wk.current, &pts[idx]);
+    sceVu0CopyVector(&wk.current, &pts[idx]);
     idx++;
-    func_002DD0B0(&wk.previous, &wk.current);
+    sceVu0CopyVector(&wk.previous, &wk.current);
     rest = step;
     if (idx0 == last) {
         idx = 0;
     }
-    func_002DD0B0(&wk.next, &pts[idx]);
-    func_002DD038(&wk.delta, &wk.next, &wk.previous);
+    sceVu0CopyVector(&wk.next, &pts[idx]);
+    sceVu0SubVector(&wk.delta, &wk.next, &wk.previous);
     acc = KeVu0VecLen(&wk.delta);
     seg = acc;
     if (ev->drawFirst == 0) {

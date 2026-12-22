@@ -34,7 +34,7 @@ void func_002CEFF0(void)
 /* DEBT(TYPE): this unit passes full words. The SDK's s16 prototype adds
  * sign extensions to the strip coordinates in op_oef2_texture_load. */
 int sceGsSetDefLoadImage(void *buf, int tbp, int bw, int psm, int x, int y, int w, int h);
-int func_002DAC50(void *packet, void *src);
+int sceGsExecLoadImage(void *packet, void *src);
 
 void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
 {
@@ -49,7 +49,7 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
         sceGsSetDefLoadImage(&D_006F2E80, v->base, v->bufferWidth, v->format, v->x, v->y, v->width, v->height);
         FlushCache(0);
         func_002DA610(0, 0);
-        func_002DAC50(&D_006F2E80, src);
+        sceGsExecLoadImage(&D_006F2E80, src);
         func_002DA610(0, 0);
         return;
     }
@@ -62,7 +62,7 @@ void op_gs_loadImage(const OpImageTransfer *v, u8 *src)
                       (lines << 16) >> 16); /* DEBT(FAKE): the two shifts reproduce the hoisted lui/srl pair */
         FlushCache(0);
         func_002DA610(0, 0);
-        func_002DAC50(&D_006F2E80, src);
+        sceGsExecLoadImage(&D_006F2E80, src);
         src += w << 8;
         func_002DA610(0, 0);
         dbp += w;
@@ -130,14 +130,14 @@ void func_002CF258(OpTim2 *tim2)
         data = tim2->data;
         func_002DA610(0, 0);
         FlushCache(0);
-        func_002DAC50(&li1, data);
+        sceGsExecLoadImage(&li1, data);
     }
     if (pic->clutSize != 0) {
         sceGsSetDefLoadImage(&li2, (pic->gsTex0Hi >> 5) & 0x3FFF, 1, D_004F4600[pic->clutType],
                       0, 0, 0x10, (s16)(pic->clutSize / 64));
         func_002DA610(0, 0);
         FlushCache(0);
-        func_002DAC50(&li2, data + pic->imageSize);
+        sceGsExecLoadImage(&li2, data + pic->imageSize);
     }
 }
 
@@ -344,7 +344,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
         sceGsSetDefLoadImage(li, tbp, bw / 64, t->format, x << 4, y << 4, (s16)w, (s16)h);
         FlushCache(0);
         func_002DA610(0, 0);
-        func_002DAC50(li, t->data);
+        sceGsExecLoadImage(li, t->data);
     } else {
         u8 *src;
         u16 dbp;
@@ -366,7 +366,7 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
             sceGsSetDefLoadImage(li, (s16)dbp, bw / 64, t->format, (u32)(x << 20) >> 16, 0, (s16)w, (s16)lines);
             FlushCache(0);
             func_002DA610(0, 0);
-            func_002DAC50(li, src);
+            sceGsExecLoadImage(li, src);
             src += ww << 8;
             func_002DA610(0, 0);
             dbp += ww;

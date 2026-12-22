@@ -441,9 +441,9 @@ extern u_long128 D_004F4250[];
 extern u8 D_004F4210[];
 double _b7590_cos(double) __asm__("func_002E8278");
 double _b7590_sin(double) __asm__("func_002E7B28");
-void func_002DD900(void *, void *, void *, int);
+void sceVu0RotTransPers(void *, void *, void *, int);
 void _b7590_func_002B2A80(void *, int, int, int) __asm__("func_002B2A80");
-void _b7590_func_002DCF48(volatile u_long128 *dst, const volatile u_long128 *src) __asm__("func_002DCF48"); /* DEBT(FAKE): qualifiers only steer the call site */
+void _b7590_sceVu0InversMatrix(volatile u_long128 *dst, const volatile u_long128 *src) __asm__("sceVu0InversMatrix"); /* DEBT(FAKE): qualifiers only steer the call site */
 
 #define B7590_RAD(a) ((a) * 3.1415920257568359375f * 0.00048828125f)
 
@@ -511,10 +511,10 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
         hdr->gif1 = 0x441;
     }
     q = (u8 *)m + 0x20;
-    func_002DD900((u8 *)m + 0x30, transform, v0, 0);
-    func_002DD900((u8 *)m + 0x60, transform, v1, 0);
-    func_002DD900((u8 *)m + 0x90, transform, v2, 0);
-    func_002DD900((u8 *)m + 0xC0, transform, v3, 0);
+    sceVu0RotTransPers((u8 *)m + 0x30, transform, v0, 0);
+    sceVu0RotTransPers((u8 *)m + 0x60, transform, v1, 0);
+    sceVu0RotTransPers((u8 *)m + 0x90, transform, v2, 0);
+    sceVu0RotTransPers((u8 *)m + 0xC0, transform, v3, 0);
     src = D_004F4250;
     for (i = 3; i >= 0; i--) {
         *(u_long128 *)(q + 0x20) = *(u_long128 *)(q + 0x10);
@@ -527,7 +527,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
         q += 0x30;
     }
     _b7590_func_002B2A80((u8 *)m, (q - (u8 *)m) / 16, 0, 0);
-    _b7590_func_002DCF48((u_long128 *)local, (const u_long128 *)local);
+    _b7590_sceVu0InversMatrix((u_long128 *)local, (const u_long128 *)local);
     block.request.flags = 0x41C;
     block.request.workBuffer = packet;
     block.request.drawId = 0x88;

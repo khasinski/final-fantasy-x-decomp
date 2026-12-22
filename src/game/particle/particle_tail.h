@@ -155,10 +155,10 @@ static inline void tailRecordPoint(ScriptWork *base, TailWork *work)
         Vec4 *p = work->points;
         int i;
 
-        func_002DD0B0(&initial, &base->position.vector);
+        sceVu0CopyVector(&initial, &base->position.vector);
         initial.w = 1.0f;
         for (i = TAIL_POINTS; i > 0; i--, p++) {
-            func_002DD0B0(p, &initial);
+            sceVu0CopyVector(p, &initial);
         }
     }
     if (work->index == 0) {

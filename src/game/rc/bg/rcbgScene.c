@@ -332,7 +332,7 @@ void rcbgSceneSetChadist(W3Pool *p)
         if (chr != 0) {
             Ch_GetPos(chr, &v[0], &v[1], &v[2]);
             v[3] = 1.0f;
-            func_002DCE08(v, D_003142A0, v);
+            sceVu0ApplyMatrix(v, D_003142A0, v);
             p->f108 = (v[2] / v[3]) * 0.1f;
         } else {
             p->f108 = 98.0f;

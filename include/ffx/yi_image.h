@@ -75,9 +75,9 @@ extern char D_0056CA08[]; /* "GSmem overflow." */
 
 /* ---- fork A ---- */
 extern char D_0056CD18[]; /* "Read Error" */
-void func_002DD1C8(void *dst, void *src, float a); /* rotations of a matrix, by axis */
-void func_002DD270(void *dst, void *src, float a);
-void func_002DD318(void *dst, void *src, float a);
+void sceVu0RotMatrixZ(void *dst, void *src, float a); /* rotations of a matrix, by axis */
+void sceVu0RotMatrixX(void *dst, void *src, float a);
+void sceVu0RotMatrixY(void *dst, void *src, float a);
 int func_00187D40(void *p, int a, int b, int c);
 /* ---- end fork A ---- */
 
@@ -175,7 +175,7 @@ extern char D_0056DCF0[]; /* "Assertion failed : %s, file:%s, line:%d" */
 extern char D_0056DD18[]; /* "cnt == self->m_cntPolygon" */
 extern char D_0056DD88[];
 extern char D_0056DDB8[];
-int func_002F0278(const char *a, const char *b); /* newlib strcasecmp (tolower compare) */
+int strcasecmp(const char *a, const char *b); /* newlib strcasecmp (tolower compare) */
 void func_0019E960(RsdData *d, char *file);
 void func_0019EEB0(RsdData *d, char *file);
 int rcdtChunkLoadFromFile(W3Pair *p, char *file);
@@ -227,7 +227,7 @@ extern char D_0056DDF0[]; /* "Image Type Error" */
 void rcdtTm2ClutAlphaToPs2(void *clut);
 int rcdtTm2LoadEx(Tim2Img *o, char *file, int swizzle);
 void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h);
-int func_002DAC50(void *packet, void *src); /* same as r0.h; sceGsExecLoadImage-like */
+int sceGsExecLoadImage(void *packet, void *src); /* same as r0.h; sceGsExecLoadImage-like */
 typedef struct Tim2Clut16 { u32 c[16]; } Tim2Clut16; /* a 16 colour CLUT */
 /* polygon written into the model by func_00195C58 */
 typedef struct GuidePoly { u8 col[3][4]; u16 v[3]; u16 h12; } GuidePoly;

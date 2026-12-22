@@ -1083,8 +1083,8 @@ u8 *func_002A88F8(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1, s
     }
     op_unit_m(mat);
     cur += 0x40;
-    func_002DCE38(mat, D_004F3FD0, mat);
-    func_002DCE38(mat, D_004F4010, mat);
+    sceVu0MulMatrix(mat, D_004F3FD0, mat);
+    sceVu0MulMatrix(mat, D_004F4010, mat);
 
     prev_ok = 0;
     {
@@ -1692,7 +1692,7 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         op_unit_m_scale(p->scale, 0.0625f);
         m = opus_local_get(th, sub);
         op_m_copy(p->local, m);
-        func_002DD610(p->projection, 512.0f, 0.8f, 0.87285f,
+        sceVu0ViewScreenMatrix(p->projection, 512.0f, 0.8f, 0.87285f,
                       sub->params[1].xyz[0] + 2048.0f,
                       sub->params[1].xyz[1] + 2048.0f,
                       1.0f, 16777215.0f, 1.0f, 65536.0f);

@@ -4,22 +4,22 @@
 #include "ffx/op_trail.h"
 #include "ffx/sif_rpc.h"
 
-void func_002E2220(u32 chcr)
+void setD3_CHCR(u32 chcr)
 {
-    func_00300280();
+    DIntr();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
     D8_CHCR = chcr;
     DMAC_ENABLEW = DMAC_ENABLER & 0xFFFEFFFF;
-    func_003002C8();
+    EIntr();
 }
 
 void func_002E2288(u32 chcr)
 {
-    func_00300280();
+    DIntr();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
     D9_CHCR = chcr;
     DMAC_ENABLEW = DMAC_ENABLER & 0xFFFEFFFF;
-    func_003002C8();
+    EIntr();
 }
 
 typedef struct {
@@ -43,7 +43,7 @@ void sceIpuStopDMA(IpuDmaEnv *env)
     env->d9_chcr = *(volatile u32 *)0x1000B400; /* volatile: DMA D4_CHCR (toIPU) (HW MMIO) */
     while ((*(volatile u32 *)0x10002010 & 0xF0) != 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
-    func_002E2220(0);
+    setD3_CHCR(0);
     env->d8_madr = *(volatile u32 *)0x1000B010; /* volatile: DMA D3_MADR (fromIPU) (HW MMIO) */
     env->d8_qwc = *(volatile u32 *)0x1000B020; /* volatile: DMA D3_QWC (fromIPU) (HW MMIO) */
     env->d8_chcr = *(volatile u32 *)0x1000B000; /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
@@ -64,7 +64,7 @@ void sceIpuRestartDMA(IpuDmaEnv *env)
     if (env->d8_madr != 0 && env->d8_qwc != 0) {
         *(volatile u32 *)0x1000B010 = env->d8_madr; /* volatile: DMA D3_MADR (fromIPU) (HW MMIO) */
         *(volatile u32 *)0x1000B020 = env->d8_qwc; /* volatile: DMA D3_QWC (fromIPU) (HW MMIO) */
-        func_002E2220(env->d8_chcr | 0x100);
+        setD3_CHCR(env->d8_chcr | 0x100);
     }
     while (*(volatile s32 *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
@@ -100,17 +100,17 @@ u32 sceIpuSync(int mode)
 
 void func_002E2590(u32 chcr)
 {
-    func_00300280();
+    DIntr();
     DMAC_ENABLEW = DMAC_ENABLER | 0x10000;
     D9_CHCR = chcr;
     DMAC_ENABLEW = DMAC_ENABLER & 0xFFFEFFFF;
-    func_003002C8();
+    EIntr();
 }
 
 extern volatile u_long128 D_00567E40[]; /* DEBT(FAKE): plain source table; volatile keeps the four FIFO loads in order */
 extern u_long128 D_00567E90[];
 
-void func_002E25F8(void)
+void sceIpuInit(void)
 {
     func_002E2590(1);
     *(volatile u32 *)0x10002010 = 0x40000000; /* volatile: IPU_CTRL (HW MMIO) */

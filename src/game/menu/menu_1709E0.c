@@ -46,7 +46,7 @@ void hdd_DrawBarSprite(void)
     DmaChannel *channel;
 
     packet = Sg_PacketGetPtr();
-    channel = func_002DB6D8(2);
+    channel = sceDmaGetChan(2);
     GsPkt_TexturedSprite(packet, D_0030E094 + 4, D_0030E094, 0x170, 0xF6, 0x80, 0x80);
     FlushCache(0);
     sceDmaSend(channel, packet);
@@ -59,7 +59,7 @@ void hdd_DrawWallSprite(void)
     DmaChannel *channel;
 
     packet = Sg_PacketGetPtr();
-    channel = func_002DB6D8(2);
+    channel = sceDmaGetChan(2);
     GsPkt_TexturedSprite(packet, D_0030E094 + 0x48, D_0030E094 + 0x44, 0, 0, 0x200, 0x200);
     FlushCache(0);
     sceDmaSend(channel, packet);

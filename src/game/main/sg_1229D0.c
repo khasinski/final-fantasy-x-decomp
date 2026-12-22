@@ -231,13 +231,13 @@ void Sg_MapInit(void)
     func_00122BF0();
 }
 
-void func_002DD900(void *out, void *a, void *b, int c);
+void sceVu0RotTransPers(void *out, void *a, void *b, int c);
 
 int Sg_IdProject(Quad *out, void *a1, void *a2)
 {
     s32 tmp[4];
 
-    func_002DD900(tmp, a2, a1, 0);
+    sceVu0RotTransPers(tmp, a2, a1, 0);
     if (tmp[2] < 0) {
         return 1;
     }
@@ -485,10 +485,10 @@ void Sg_IdDrawMain(void)
         b2 = func_00106420();
         b1 = func_00106430();
         func_002EF0D0(m2, 0, sizeof(m2));
-        func_002DD128(m2);
+        sceVu0UnitMatrix(m2);
         m2[0][0] = m2[1][1] = m2[2][2] = func_002EC440(func_002EBF18(1.0, func_002ED038(Sg_IdGetZoom())));
-        func_002DCE38(m1, b1, b2);
-        func_002DCE38(m1, m1, m2);
+        sceVu0MulMatrix(m1, b1, b2);
+        sceVu0MulMatrix(m1, m1, m2);
         for (; i < m->ngrp; i++) {
             Sg_IdDrawLines(m->vtx, &m->grp[i], m1, pkt, dmaGif);
             FlushCache(0);

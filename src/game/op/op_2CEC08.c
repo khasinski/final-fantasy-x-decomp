@@ -23,8 +23,8 @@
 
 extern s32 D_004F3FD0;
 extern s32 D_004F4010;
-void func_002DCE08(void *, void *, void *);
-void func_002DCE38(void *, const void *, const void *);
+void sceVu0ApplyMatrix(void *, void *, void *);
+void sceVu0MulMatrix(void *, const void *, const void *);
 void func_002B52C0(void *, void *, void *);
 
 
@@ -46,8 +46,8 @@ void func_002CEC08(void *a0, void *a1, void *a2) {
     OpPos4 *pos = a2;
     UNIT_MAT(q);
     pos->w = 0x3F800000;
-    func_002DCE08(&q[3], &D_004F3FD0, pos);
-    func_002DCE38(q, &D_004F4010, q);
+    sceVu0ApplyMatrix(&q[3], &D_004F3FD0, pos);
+    sceVu0MulMatrix(q, &D_004F4010, q);
     ctx->secondMatrix = 0;
     ctx->matrix = q;
     func_002CD590(a0, ctx);
@@ -59,8 +59,8 @@ void func_002CEC98(void *a0, void *a1, void *a2) {
     OpPos4 *pos = a2;
     UNIT_MAT(q);
     pos->w = 0x3F800000;
-    func_002DCE08(&q[3], &D_004F3FD0, pos);
-    func_002DCE38(q, &D_004F4010, q);
+    sceVu0ApplyMatrix(&q[3], &D_004F3FD0, pos);
+    sceVu0MulMatrix(q, &D_004F4010, q);
     ctx->matrix = q;
     ctx->secondMatrix = q;
     func_002CEFE8(a0, ctx);
@@ -74,8 +74,8 @@ void func_002CED28(void *a0, void *a1, void *a2, void *a3) {
     UNIT_MAT(q);
     func_002B52C0(q, q, a3);
     pos->w = 0x3F800000;
-    func_002DCE08(&q[3], &D_004F3FD0, pos);
-    func_002DCE38(q, &D_004F4010, q);
+    sceVu0ApplyMatrix(&q[3], &D_004F3FD0, pos);
+    sceVu0MulMatrix(q, &D_004F4010, q);
     ctx->matrix = q;
     ctx->secondMatrix = q;
     func_002CEFE8(a0, ctx);

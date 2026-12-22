@@ -170,7 +170,7 @@ void rcbgModelDraw(S2Vt *o)
     int ki;
 
     if ((o->flags & 4) == 0) {
-        func_002DCE38(m, o->mat100, o->matC0);
+        sceVu0MulMatrix(m, o->mat100, o->matC0);
         rcbgSetWorldMatrix(m);
         func_0019A840();
     }
@@ -501,7 +501,7 @@ int yiSegIntersect2(float *p0, float *p1, float *q0, float *q1, float *out)
 }
 
 extern float D_00313750[];
-extern float func_002E93A0(float a);
+extern float acosf(float a);
 extern void rcPrimTri(int a, float cx, float cy, float r, float rot);
 void rcPrimCircleLine(int a3, float cx, float cy, float r);
 
@@ -555,7 +555,7 @@ void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float
     dir[1] = p1[1] - p0[1];
     dir[2] = dir[3] = 0.0f;
     rcVec3fNormalize((Vec4 *)dir);
-    ang = func_002E93A0(dir[0]);
+    ang = acosf(dir[0]);
     if (dir[1] > 0.0f) {
         ang = 6.2831854820251465f - ang;
     }
@@ -648,7 +648,7 @@ void rcbgGuideUpdate(struct W3Sub *sub) {
 
 extern float D_00313780[];
 void MsRotMatrixY(float *dst, float *src, float angle);
-void func_002DCFD8(void *dst, const void *src, float divisor);
+void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 void rcPrimBatu(int color, float cx, float cy, float radius);
 void rcbgSetViewMatrix(void *out, float *eye, float *target, void *up, float angle);
 void rcbgGuideGetScreen(void *, float *, float *);
@@ -757,19 +757,19 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     RC_VEC3_SCALE(sv, tgt, 10.0f);
     gw = 32;
     gh = 34;
-    func_002DD128(mt);
+    sceVu0UnitMatrix(mt);
     rcMat4fSetTranslate(mt, -sv[0], -sv[1], -sv[2]);
-    func_002DD128(ms);
+    sceVu0UnitMatrix(ms);
     rcMat4fSetTranslateVec3f(ms, sv);
-    func_002DD128(mr);
+    sceVu0UnitMatrix(mr);
     MsRotMatrixY(mr, mr, rot);
-    func_002DCE38(m->mat100, mr, mt);
-    func_002DCE38(m->mat100, ms, m->mat100);
-    func_002DCE38(sub->matrix, m->mat100, m->matC0);
-    func_002DCE38(sub->matrix, view, sub->matrix);
-    func_002DCE38(sub->matrix, proj, sub->matrix);
-    func_002DCE38(mvp, view, m->mat100);
-    func_002DCE38(mvp, proj, mvp);
+    sceVu0MulMatrix(m->mat100, mr, mt);
+    sceVu0MulMatrix(m->mat100, ms, m->mat100);
+    sceVu0MulMatrix(sub->matrix, m->mat100, m->matC0);
+    sceVu0MulMatrix(sub->matrix, view, sub->matrix);
+    sceVu0MulMatrix(sub->matrix, proj, sub->matrix);
+    sceVu0MulMatrix(mvp, view, m->mat100);
+    sceVu0MulMatrix(mvp, proj, mvp);
     gs0[0] = 0x30000;
     gs0[2] = 0x131000108;
     gs0[4] = 0x44;
@@ -813,8 +813,8 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     v[1] = 0.0f;
     v[2] = 1.0f;
     v[3] = 1.0f;
-    func_002DCE08(v, mvp, v);
-    func_002DCFD8(v, v, v[3]);
+    sceVu0ApplyMatrix(v, mvp, v);
+    sceVu0DivVectorXYZ(v, v, v[3]);
     ox = x0 - 256;
     oy = y0 - 208;
     fy1 = (float)(y1 + 0x730);
@@ -873,8 +873,8 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
         v[2] = info.z;
         v[3] = 1.0f;
         v[1] = 0.0f;
-        func_002DCE08(v, mvp, v);
-        func_002DCFD8(v, v, v[3]);
+        sceVu0ApplyMatrix(v, mvp, v);
+        sceVu0DivVectorXYZ(v, v, v[3]);
         if (flags & 0x800) {
             idx = i;
             RC_VEC4_COPY(cur, v);
@@ -900,10 +900,10 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
                 AtelGetActorEndPos(info.id, &pe[0], &pe[1], &pe[2]);
                 pe[3] = 1.0f;
                 ps[3] = 1.0f;
-                func_002DCE08(ps, mvp, ps);
-                func_002DCFD8(ps, ps, ps[3]);
-                func_002DCE08(pe, mvp, pe);
-                func_002DCFD8(pe, pe, pe[3]);
+                sceVu0ApplyMatrix(ps, mvp, ps);
+                sceVu0DivVectorXYZ(ps, ps, ps[3]);
+                sceVu0ApplyMatrix(pe, mvp, pe);
+                sceVu0DivVectorXYZ(pe, pe, pe[3]);
                 rcPrimLine(ps[0], ps[1], pe[0], pe[1], (int)col);
             }
             break;
@@ -925,8 +925,8 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
                 v[2] = info.z;
                 v[3] = 1.0f;
                 v[1] = 0.0f;
-                func_002DCE08(v, mvp, v);
-                func_002DCFD8(v, v, v[3]);
+                sceVu0ApplyMatrix(v, mvp, v);
+                sceVu0DivVectorXYZ(v, v, v[3]);
                 rcbgGuideDrawPlayer(sub, cur, v, rect, rot, alpha);
             }
         }
@@ -1004,13 +1004,13 @@ void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
         RC_VEC4_COPY(vc, va);
         vb[2] = vb[2] + neg * (float)i;
         vc[2] = vb[2] + neg;
-        func_002DCE08(vd, mtx, vc);
-        func_002DCFD8(vd, vd, vd[3]);
+        sceVu0ApplyMatrix(vd, mtx, vc);
+        sceVu0DivVectorXYZ(vd, vd, vd[3]);
         if (hi < vd[1]) {
             continue;
         }
-        func_002DCE08(vd, mtx, vb);
-        func_002DCFD8(vd, vd, vd[3]);
+        sceVu0ApplyMatrix(vd, mtx, vb);
+        sceVu0DivVectorXYZ(vd, vd, vd[3]);
         if (vd[1] < lo) {
             continue;
         }
@@ -1022,16 +1022,16 @@ void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
         q = next;
         for (j = 0; j < 0x40; j++) {
             col = (byte & mask) ? 0 : 0xFFFFFFFF;
-            func_002DCE08(vd, mtx, vb);
-            func_002DCFD8(vd, vd, vd[3]);
+            sceVu0ApplyMatrix(vd, mtx, vb);
+            sceVu0DivVectorXYZ(vd, vd, vd[3]);
             RC_VEC4_FTOI4(vi, vd);
             q->w[0] = vi[0];
             q->w[1] = vi[1];
             q->w[2] = col;
             q->w[3] = 0;
             q++;
-            func_002DCE08(vd, mtx, vc);
-            func_002DCFD8(vd, vd, vd[3]);
+            sceVu0ApplyMatrix(vd, mtx, vc);
+            sceVu0DivVectorXYZ(vd, vd, vd[3]);
             RC_VEC4_FTOI4(vi, vd);
             q->w[0] = vi[0];
             q->w[1] = vi[1];
@@ -1040,16 +1040,16 @@ void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
             q++;
             vb[0] += step;
             vc[0] += step;
-            func_002DCE08(vd, mtx, vb);
-            func_002DCFD8(vd, vd, vd[3]);
+            sceVu0ApplyMatrix(vd, mtx, vb);
+            sceVu0DivVectorXYZ(vd, vd, vd[3]);
             RC_VEC4_FTOI4(vi, vd);
             q->w[0] = vi[0];
             q->w[1] = vi[1];
             q->w[2] = col;
             q->w[3] = 0;
             q++;
-            func_002DCE08(vd, mtx, vc);
-            func_002DCFD8(vd, vd, vd[3]);
+            sceVu0ApplyMatrix(vd, mtx, vc);
+            sceVu0DivVectorXYZ(vd, vd, vd[3]);
             RC_VEC4_FTOI4(vi, vd);
             q->w[0] = vi[0];
             q->w[1] = vi[1];

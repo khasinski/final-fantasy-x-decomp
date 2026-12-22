@@ -88,7 +88,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             float one = 1.0f;
             pv[3] = one;
         }
-        func_002DD900(&p->a, mtx, pv, 0);
+        sceVu0RotTransPers(&p->a, mtx, pv, 0);
         {
             r2_2_1 = p->a.q;
             p->b.q = r2_2_1;
@@ -151,7 +151,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
                 void *r4 = &p->a;
                 void *r5 = mtx;
                 void *r6 = pv;
-                func_002DD900(r4, r5, r6, 0);
+                sceVu0RotTransPers(r4, r5, r6, 0);
             }
             {
                 r2_2_1 = p->a.q;
@@ -201,7 +201,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
 
 void op_view_screen_set(void)
 {
-    func_002DD610(D_004F4050, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+    sceVu0ViewScreenMatrix(D_004F4050, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
 void func_002B3778(void)

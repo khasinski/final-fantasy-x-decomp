@@ -176,25 +176,25 @@ void yiAnimAttachDefault(Sys597F00 *s) {
 
 void yiRotMatrixSeq(void *m, float *rot, u32 order) {
     if (order == 0 || order == 3) {
-        func_002DD270(m, m, rot[0]);
+        sceVu0RotMatrixX(m, m, rot[0]);
     } else if (order == 4 || order == 1) {
-        func_002DD318(m, m, rot[1]);
+        sceVu0RotMatrixY(m, m, rot[1]);
     } else if (order == 2 || order == 5) {
-        func_002DD1C8(m, m, rot[2]);
+        sceVu0RotMatrixZ(m, m, rot[2]);
     }
     if (order == 1 || order == 2) {
-        func_002DD270(m, m, rot[0]);
+        sceVu0RotMatrixX(m, m, rot[0]);
     } else if (order == 0 || order == 5) {
-        func_002DD318(m, m, rot[1]);
+        sceVu0RotMatrixY(m, m, rot[1]);
     } else if (order == 3 || order == 4) {
-        func_002DD1C8(m, m, rot[2]);
+        sceVu0RotMatrixZ(m, m, rot[2]);
     }
     if (order == 4 || order == 5) {
-        func_002DD270(m, m, rot[0]);
+        sceVu0RotMatrixX(m, m, rot[0]);
     } else if (order == 2 || order == 3) {
-        func_002DD318(m, m, rot[1]);
+        sceVu0RotMatrixY(m, m, rot[1]);
     } else if (order == 0 || order == 1) {
-        func_002DD1C8(m, m, rot[2]);
+        sceVu0RotMatrixZ(m, m, rot[2]);
     }
 }
 
@@ -550,7 +550,7 @@ void yiKeyFrame_main(YiAnimSysFull *s, YiAnimEnt *e, u32 t)
     }
 }
 
-void func_002DD080(void *d, void *a, void *b);
+void sceVu0TransMatrix(void *d, void *a, void *b);
 
 void func_00188450(void *arg0)
 {
@@ -602,16 +602,16 @@ void func_00188450(void *arg0)
         switch (e->type) {
         case 4:
             Ch_ElemGetMatrix((void *)e->w0C, e->w10, &m0);
-            func_002DD128(m40);
+            sceVu0UnitMatrix(m40);
             f = 1.0f / Ch_GetDataScale((void *)e->w0C) * 100.0f;
             m40[0] = m40[5] = m40[10] = f;
-            func_002DCE38(&m0, &m0, m40);
+            sceVu0MulMatrix(&m0, &m0, m40);
             *(YiMat64 *)&s->dobj[e->targetId].m10 = m0;
             break;
         case 5:
             if (e->targetId < s->w687B8) {
                 key = &s->anim.keys[e->animIndex][e->keyIndex];
-                func_002DD128(&m80);
+                sceVu0UnitMatrix(&m80);
                 vC0[3] = 1.0f;
                 for (j = 0; j < 3; j++) {
                     vC0[j] = key->rot[j];
@@ -620,7 +620,7 @@ void func_00188450(void *arg0)
                 for (j = 0; j < 3; j++) {
                     vC0[j] = key->pos[j] + s->dobj[e->targetId].v60[j];
                 }
-                func_002DD080(&m80, &m80, vC0);
+                sceVu0TransMatrix(&m80, &m80, vC0);
                 *(YiMat64 *)&s->dobj[e->targetId].m10 = m80;
                 yiKeyFrame_main(s, e, t);
             }
@@ -635,14 +635,14 @@ void func_00188450(void *arg0)
                     yiHermiteVec4(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v110);
                     break;
                 case 2:
-                    func_002DD0B0(v110, e->interpKey->f40);
+                    sceVu0CopyVector(v110, e->interpKey->f40);
                     break;
                 }
                 v110[3] = 1.0f;
-                func_002DD0B0(s->dobj[e->targetId].v60, v110);
-                func_002DD128(&mD0);
+                sceVu0CopyVector(s->dobj[e->targetId].v60, v110);
+                sceVu0UnitMatrix(&mD0);
                 yiRotMatrixSeq(&mD0, s->dobj[e->targetId].v50, s->dobj[e->targetId].h86);
-                func_002DD080(&mD0, &mD0, s->dobj[e->targetId].v60);
+                sceVu0TransMatrix(&mD0, &mD0, s->dobj[e->targetId].v60);
                 *(YiMat64 *)&s->dobj[e->targetId].m10 = mD0;
                 func_00188138(s, e, t);
             }
@@ -657,15 +657,15 @@ void func_00188450(void *arg0)
                     yiHermiteVec4(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v160);
                     break;
                 case 2:
-                    func_002DD0B0(v160, e->interpKey->f40);
+                    sceVu0CopyVector(v160, e->interpKey->f40);
                     break;
                 }
                 v160[3] = 1.0f;
-                func_002DD0B0(s->dobj[e->targetId].v50, v160);
+                sceVu0CopyVector(s->dobj[e->targetId].v50, v160);
                 yiKeyFrameWrapAngles(s->dobj[e->targetId].v50);
-                func_002DD128(&m120);
+                sceVu0UnitMatrix(&m120);
                 yiRotMatrixSeq(&m120, s->dobj[e->targetId].v50, s->dobj[e->targetId].h86);
-                func_002DD080(&m120, &m120, s->dobj[e->targetId].v60);
+                sceVu0TransMatrix(&m120, &m120, s->dobj[e->targetId].v60);
                 *(YiMat64 *)&s->dobj[e->targetId].m10 = m120;
                 func_00188138(s, e, t);
             }
@@ -680,7 +680,7 @@ void func_00188450(void *arg0)
                     yiHermiteVec2(r, e->interpKey->f30, e->interpKey->f40, e->interpKey->f10, e->interpKey->f20, v1B0);
                     break;
                 case 2:
-                    func_002DD0B0(v1B0, e->interpKey->f40);
+                    sceVu0CopyVector(v1B0, e->interpKey->f40);
                     break;
                 }
                 s->dobj[e->targetId].f98 = v1B0[0];

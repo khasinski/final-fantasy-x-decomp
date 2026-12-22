@@ -129,9 +129,9 @@ extern s8 D_005661F5;
 extern IopModEntry D_00566188[];
 extern IopModEntry D_005660C8[];
 extern void sceSifInitRpc(int);
-extern int func_002E1420(int);
-extern int func_00300170(char *);
-extern int func_00300138(void);
+extern int sceCdInit(int);
+extern int sceSifRebootIop(char *);
+extern int sceSifSyncIop(void);
 extern int sceCdMmode(int);
 extern int sceFsReset(void);
 extern s32 func_00164A70(int);
@@ -163,17 +163,17 @@ void TkSg_IOPInit(void)
     }
 
     sceSifInitRpc(0);
-    func_002E1420(0);
+    sceCdInit(0);
     func_002F0008(buf, D_00576410, dir, D_00576418);
 
     if (_const_D_00576479 == 0) {
         if (D_005661F1 != 0) {
-            while (func_00300170(buf) == 0) {
+            while (sceSifRebootIop(buf) == 0) {
             }
-            while (func_00300138() == 0) {
+            while (sceSifSyncIop() == 0) {
             }
             sceSifInitRpc(0);
-            func_002E1420(0);
+            sceCdInit(0);
         }
         if (D_005661F5 == 0) {
             sceCdMmode(2);

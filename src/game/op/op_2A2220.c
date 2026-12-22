@@ -376,7 +376,7 @@ u16 *opu_ffxlight(ScriptThread *o, u16 *instruction)
                     qv = buf->color.q;
                     dst_light->color.q = qv;
                 }
-                func_002DCEC8(dst, dst);
+                sceVu0Normalize(dst, dst);
                 {
                     float f = *(float *)(src + 0x4C);
                     u32 sc1 = 0x3B800000U;

@@ -1170,7 +1170,7 @@ done:
  * SOFTWARE.
  */
 void KeThBP_Init(KeThBPInitArg *a);
-void func_002DCFF8(Vec4 *dst, Vec4 *a, Vec4 *b, float t); /* DEBT(NAME): sceVu0InterVector in kh1 */
+void sceVu0InterVector(Vec4 *dst, Vec4 *a, Vec4 *b, float t); /* DEBT(NAME): sceVu0InterVector in kh1 */
 /* DEBT(NAME): {sceVu0RotMatrixX, sceVu0RotMatrixY, sceVu0RotMatrixZ, 0} in kh1; the layout fits, the identities
  * are not confirmed here */
 extern void (*D_00373000[])(Vec4 *dst, void *src, float angle);
@@ -1323,35 +1323,35 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     q.r0 = p->r0;
     q.dw = p->dw;
     q.k = p->k;
-    func_002DD0B0(&tgt, p->pos);
+    sceVu0CopyVector(&tgt, p->pos);
     KeVu0CopyVecXYZ(&dir, &v->dir);
     dir.w = 0.0f;
-    func_002DD0B0(&cur, v->pos);
+    sceVu0CopyVector(&cur, v->pos);
     /* DEBT(ORDER): after the three vector copies; this order fixes reload's round-robin choice of spill regs */
     rem = ti - pos;
     lim2 = rem + extra;
     if ((fl & 0x120) == 0x100) {
-        func_002DD038(&d, &tgt, &cur);
+        sceVu0SubVector(&d, &tgt, &cur);
         q.dist = KeVu0VecLen(&d);
         q.w = q.w0;
         if (q.dist < q.r1) {
             q.w = q.w0 + (q.dw - q.dw * (q.dist - q.r0) / (q.r1 - q.r0));
         }
-        func_002DCEC8(&d, &d);
-        func_002DCFF8(&dir, &d, &dir, q.w);
+        sceVu0Normalize(&d, &d);
+        sceVu0InterVector(&dir, &d, &dir, q.w);
         if (nrm) {
-            func_002DCEC8(&dir, &dir);
+            sceVu0Normalize(&dir, &dir);
         }
         r = func_00282628();
         D_00373000[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
-        func_002DCE08(&dir, m, &dir);
-        func_002DCFF8(&dir, &dir, &v->dir, a->cfg->lerp);
+        sceVu0ApplyMatrix(&dir, m, &dir);
+        sceVu0InterVector(&dir, &dir, &v->dir, a->cfg->lerp);
         if (nrm) {
-            func_002DCEC8(&dir, &dir);
+            sceVu0Normalize(&dir, &dir);
         }
     }
     for (;;) {
-        func_002DD038(&d, &tgt, &cur);
+        sceVu0SubVector(&d, &tgt, &cur);
         q.dist = KeVu0VecLen(&d);
         if ((q.k != 0.0f && p->r0 < q.dist) || (q.k == 0.0f && q.dist < p->r0)) {
             if (!p->next) {
@@ -1375,7 +1375,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
                 goto done;
             }
             p = p->next;
-            func_002DD0B0(&tgt, p->pos);
+            sceVu0CopyVector(&tgt, p->pos);
             if (i == 0) {
                 o->path = p;
             }
@@ -1397,10 +1397,10 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         } else {
             v++;
         }
-        func_002DD0B0(&sB0, &cur);
+        sceVu0CopyVector(&sB0, &cur);
         KeVu0CopyVecXYZ(&sA0, &dir);
-        func_002DD068(&sC0, &dir, q.scl);
-        func_002DD020(&cur, &cur, &sC0);
+        sceVu0ScaleVector(&sC0, &dir, q.scl);
+        sceVu0AddVector(&cur, &cur, &sC0);
         KeVu0CopyVecXYZ(v->pos, &cur);
         q.w = q.w0;
         if (q.dist < q.r1) {
@@ -1409,18 +1409,18 @@ void KeThBP_Update(KeThBPUpdateArg *a)
         } else {
             fl &= ~0x2000;
         }
-        func_002DCEC8(&d, &d);
-        func_002DCFF8(&dir, &d, &dir, q.w);
+        sceVu0Normalize(&d, &d);
+        sceVu0InterVector(&dir, &d, &dir, q.w);
         if (nrm) {
-            func_002DCEC8(&dir, &dir);
+            sceVu0Normalize(&dir, &dir);
         }
         r = func_00282628();
         D_00373000[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
-        func_002DCE08(&dir, m, &dir);
+        sceVu0ApplyMatrix(&dir, m, &dir);
         if (i <= rem) {
-            func_002DCFF8(&dir, &dir, &v->dir, a->cfg->lerp);
+            sceVu0InterVector(&dir, &dir, &v->dir, a->cfg->lerp);
             if (nrm) {
-                func_002DCEC8(&dir, &dir);
+                sceVu0Normalize(&dir, &dir);
             }
             f = (2.0f * ((float)r * (1.0f / 32768.0f)) + -1.0f) * a->cfg->jitter;
             f += prev->f1c;
@@ -1664,7 +1664,7 @@ void KeThCp_Update(KeThCpUpdateArg *a)
         cp->flags &= ~2;
         f = 0x20;
     }
-    func_002DD128(&u);
+    sceVu0UnitMatrix(&u);
     u.paths = a->paths;
     u.pool = a->pool;
     u.cfg = a->cfg;
@@ -1722,7 +1722,7 @@ void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u6
         o = o->next;
     }
     if (cur != *pbuf) {
-        DmaChannel *ch = func_002DB6D8(2);
+        DmaChannel *ch = sceDmaGetChan(2);
         *d.gifTag |= 0x8000;
         prev->id = 0x70;
         func_002DA610(0, 0);
@@ -2145,7 +2145,7 @@ float KeVu0VecLenXY(Vec4 *v) {
 void KeVu0GetDist(Vec4 *a, Vec4 *b) {
     Vec4 d;
 
-    func_002DD038(&d, a, b);
+    sceVu0SubVector(&d, a, b);
     KeVu0VecLen(&d);
 }
 
@@ -2232,13 +2232,13 @@ void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
     step_col.y = p0[1];
     step_col.z = p0[2];
     step_col.w = p0[3];
-    func_002DD038(&step_col, &step_col, &cur_col);
-    func_002DCFB8(&step_col, &step_col, cnt);
+    sceVu0SubVector(&step_col, &step_col, &cur_col);
+    sceVu0DivVector(&step_col, &step_col, cnt);
     for (; i < n; i++) {
         u32 c = ((u32)cur_col.w << 24) | (u32)cur_col.x;
         c |= ((u32)cur_col.y << 8) | ((u32)cur_col.z << 16);
         *p = c;
-        func_002DD020(&cur_col, &cur_col, &step_col);
+        sceVu0AddVector(&cur_col, &cur_col, &step_col);
         p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
     }
     op_spr_free(sizeof(*steps));
@@ -2286,7 +2286,7 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     if (flags_in & 0x10) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        func_002DCE38(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
     }
     if (flags_in & 0x20) {
         draw.secondMatrix = secondMatrix;
@@ -2624,12 +2624,12 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
     if (D_006A3BC4 != 0) {
         return;
     }
-    func_002DD0C0(mat, base + 0x10);
+    sceVu0CopyMatrix(mat, base + 0x10);
     *(u_long128 *)(mat + 0x30) = 0;
     *(float *)(mat + 0x3C) = 1.0f;
-    func_002DCE08(&dir, mat, v_in);
-    func_002DCEC8(&dir, &dir);
-    func_002DD0B0(&pos, (Vec4 *)(base + 0x40));
+    sceVu0ApplyMatrix(&dir, mat, v_in);
+    sceVu0Normalize(&dir, &dir);
+    sceVu0CopyVector(&pos, (Vec4 *)(base + 0x40));
     if (*(s32 *)(base + 0xC) == ev->w00) {
         if (*(s32 *)(base + 0xC) == 0) {
             Pool *pool = SLOT_WORK(Pool, base, ctx, 1);
@@ -3163,7 +3163,7 @@ void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt 
     transform = base->m10;
     randomOrder = ev->burst.randomOrder;
     v.w = 1.0f;
-    func_002DD0C0(mat, transform);
+    sceVu0CopyMatrix(mat, transform);
     if (randomOrder != 0) {
         idx = r % positionGroup->n;
     } else {
@@ -3192,13 +3192,13 @@ void func_00284638(ScriptWork *base, const ParticlePairedPointKey *ev, T6_PrEnt 
             v.x = vp->x;
             v.y = vp->y;
             v.z = vp->z;
-            func_002DCE08(position, transform, &v);
+            sceVu0ApplyMatrix(position, transform, &v);
             vp = &directionPoints[vertex];
             v.x = vp->x;
             v.y = vp->y;
             v.z = vp->z;
         }
-        func_002DCE08(&v, mat, &v);
+        sceVu0ApplyMatrix(&v, mat, &v);
         KeVu0SubVecXYZ(direction, &v, &base->position.vector);
         if (randomOrder != 0) {
             idx = func_00282628() % positionGroup->n;
@@ -3240,11 +3240,11 @@ static inline void spawnPointDirection(ScriptWork *base, const ParticleDirection
     v.w = 1.0f;
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->direction);
-    func_002DCE08(&v, base->m10, &v);
+    sceVu0ApplyMatrix(&v, base->m10, &v);
     KeVu0CopyVecXYZ(at, &v);
-    func_002DD038(&v, &v, &base->position.vector);
-    func_002DCEC8(&v, &v);
-    func_002DD068(&v, &v, ev->scale);
+    sceVu0SubVector(&v, &v, &base->position.vector);
+    sceVu0Normalize(&v, &v);
+    sceVu0ScaleVector(&v, &v, ev->scale);
     KeVu0CopyVecXYZ(dir, &v);
 }
 
@@ -3296,10 +3296,10 @@ void func_00284B38(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     v.w = 1.0f;
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->orientation);
-    func_002DCE08(&v, base->m10, &v);
+    sceVu0ApplyMatrix(&v, base->m10, &v);
     KeVu0CopyVecXYZ(at, &v);
-    func_002DD038(&v, &v, &base->position.vector);
-    func_002DCEC8(&v, &v);
+    sceVu0SubVector(&v, &v, &base->position.vector);
+    sceVu0Normalize(&v, &v);
     KeVu0CopyVecXYZ(dir, &v);
 }
 
@@ -3348,12 +3348,12 @@ void func_00284D28(ScriptWork *base, const ParticlePointEvent *event, const T6_L
     at = SCRIPT_WORK_FIELD(*out, &ev->position);
     dir = SCRIPT_WORK_FIELD(*out, &ev->direction);
     norm = SCRIPT_WORK_FIELD(*out, &ev->normal);
-    func_002DCE08(&v, base->m10, &v);
+    sceVu0ApplyMatrix(&v, base->m10, &v);
     KeVu0CopyVecXYZ(at, &v);
-    func_002DD038(&v, &v, &base->position.vector);
-    func_002DCEC8(&v, &v);
+    sceVu0SubVector(&v, &v, &base->position.vector);
+    sceVu0Normalize(&v, &v);
     KeVu0CopyVecXYZ(norm, &v);
-    func_002DD068(&v, &v, ev->scale);
+    sceVu0ScaleVector(&v, &v, ev->scale);
     KeVu0CopyVecXYZ(dir, &v);
 }
 
@@ -3436,12 +3436,12 @@ void func_00284E70(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *
             v.y = vp->y;
             v.z = vp->z;
             v.w = 1.0f;
-            func_002DCE08(&v, base->m10, &v);
+            sceVu0ApplyMatrix(&v, base->m10, &v);
             KeVu0CopyVecXYZ(at, &v);
-            func_002DD038(&v, &v, &base->position.vector);
-            func_002DCEC8(&v, &v);
+            sceVu0SubVector(&v, &v, &base->position.vector);
+            sceVu0Normalize(&v, &v);
             KeVu0CopyVecXYZ(norm, &v);
-            func_002DD068(&v, &v, ev->scale);
+            sceVu0ScaleVector(&v, &v, ev->scale);
             KeVu0CopyVecXYZ(dir, &v);
             if (mode != 0) {
                 idx = func_00282628() % ent->n;

@@ -21,7 +21,7 @@ int Sqs_CallRpc(int cmd, int nowait)
         for (i = 0x10000; i != -1; i--) {
         }
     }
-    while (func_002FB4C8(D_0069BF20, cmd, nowait == 0, D_00327018, 0x40, D_00327020, 0x400, 0, 0) < 0) {
+    while (sceSifCallRpc(D_0069BF20, cmd, nowait == 0, D_00327018, 0x40, D_00327020, 0x400, 0, 0) < 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }
@@ -35,7 +35,7 @@ void Sqs_CallRpc2(int cmd, int nowait, SifRpcEndFunc endfunc, volatile void *efa
         for (i = 0x10000; i != -1; i--) {
         }
     }
-    while (func_002FB4C8(&D_0069BF48, cmd, nowait == 0, D_0032701C, 0x40, D_00327024, 0x40, endfunc, efarg) < 0) {
+    while (sceSifCallRpc(&D_0069BF48, cmd, nowait == 0, D_0032701C, 0x40, D_00327024, 0x40, endfunc, efarg) < 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }
@@ -119,7 +119,7 @@ int SqsIopCommandSend(void)
         }
     }
     size = (((int)_pkt_D_0032702C - (int)D_00327028) >> 5) << 5;
-    while (func_002FB4C8(D_0069BF20, 0, 1, D_0069C940, size, D_0069C880, 0x40, 0, 0) < 0) {
+    while (sceSifCallRpc(D_0069BF20, 0, 1, D_0069C940, size, D_0069C880, 0x40, 0, 0) < 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }
@@ -1194,7 +1194,7 @@ int func_00253988(int *out)
         for (i = 0x10000; i != -1; i--) {
         }
     }
-    while (func_002FB4C8(D_0069BF20, 0x18, 0, D_00327018, 0, out, 0x840, 0, 0) < 0) {
+    while (sceSifCallRpc(D_0069BF20, 0x18, 0, D_00327018, 0, out, 0x840, 0, 0) < 0) {
         for (i = 0x10000; i != -1; i--) {
         }
     }

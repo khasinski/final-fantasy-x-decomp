@@ -7,7 +7,7 @@
 /*
  * Adapted from the ICO decompilation (third-party code; notice below).
  *
- * func_002DDED8 (scePadPortOpen) is adapted from the ICO decompilation's
+ * scePadPortOpen (scePadPortOpen) is adapted from the ICO decompilation's
  * sce/libpad/libpad.c: renamed to this project's names and written with this
  * unit's existing types.
  * The notice applies to these parts only; it does not relicense the rest of
@@ -79,7 +79,7 @@ void _send_to_iop(int port, int slot)
     cnt = p->sequence + 1;
     dst = D_0078BC90[port][slot].iopBuffer + (cnt & 1);
     p->sequence = cnt;
-    func_002F8C30(p, p + 1);
+    SyncDCache(p, p + 1);
     dma[0].iopAddress = (u32)dst;
     dma[0].eeAddress = (u32)p;
     dma[0].size = sizeof(*p);
@@ -148,7 +148,7 @@ s32 scePadInit2(int mode) {
     }
     D_0078BF80.command = 0x10;
     D_0078BF80.payload.words[1] = 0;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     return D_0078BF80.payload.words[0];
@@ -158,7 +158,7 @@ s32 scePadEnd(void) {
     s32 a3;
 
     D_0078BF80.command = 0xF;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     a3 = D_0078BF80.payload.words[0];
@@ -172,7 +172,7 @@ extern char D_00576AA0[];
 extern char D_00576AD0[];
 extern PadOutput D_0078BD80[2][4][2];
 
-s32 func_002DDED8(s32 port, s32 slot, PadBuffer *buf)
+s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf)
 {
     int ret;
     PadOpenReply *reply;
@@ -207,7 +207,7 @@ s32 func_002DDED8(s32 port, s32 slot, PadBuffer *buf)
     D_0078BF80.port = port;
     D_0078BF80.slot = slot;
     D_0078BF80.payload.open.input = buf;
-    ret = func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0);
+    ret = sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0);
     if (ret < 0) {
         return 0;
     }
@@ -232,7 +232,7 @@ int scePadPortClose(int a, int b)
     D_0078BF80.port = a;
     D_0078BF80.slot = b;
     D_0078BF80.payload.words[1] = 1;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     D_0078BC90[a][b].open = 0;
@@ -244,7 +244,7 @@ PadFrame *scePadGetDmaStr(int a, int b)
     PadBuffer *v = D_0078BC90[a][b].input;
     int i;
 
-    func_002F8C30(v, v + 1);
+    SyncDCache(v, v + 1);
     i = v->frames[0].frame < v->frames[1].frame;
     return &v->frames[i];
 }
@@ -257,7 +257,7 @@ int scePadGetFrameCount(int a, int b)
     return scePadGetDmaStr(a, b)->frame;
 }
 
-int func_002DE228(int a, int b, void *dst)
+int scePadRead(int a, int b, void *dst)
 {
     PadFrame *h;
 
@@ -438,7 +438,7 @@ int scePadSetMainMode(int a, int b, int c, int d)
     D_0078BF80.command = 6;
     D_0078BF80.port = a;
     D_0078BF80.slot = b;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     if (D_0078BF80.payload.words[2] == 1) {
@@ -480,7 +480,7 @@ int scePadSetActAlign(int a, int b, u8 *src)
     for (i = 0; i < 6; i++) {
         dst[i] = src[i];
     }
-    if (func_002FB4C8(D_0078BC40, 1, 0, buf, sizeof(*buf), buf, sizeof(*buf), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, buf, sizeof(*buf), buf, sizeof(*buf), 0, 0) < 0) {
         return 0;
     }
     if (buf->payload.words[2] == 1) {
@@ -515,7 +515,7 @@ int scePadSetButtonInfo(int a, int b, int c)
     D_0078BF80.command = 0xA;
     D_0078BF80.port = a;
     D_0078BF80.slot = b;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     if (D_0078BF80.payload.words[1] == 1) {
@@ -554,7 +554,7 @@ int scePadSetVrefParam(int a, int b, U5Blk12 *src)
     D_0078BF80.command = 0xB;
     D_0078BF80.slot = b;
     D_0078BF80.payload.block = *src;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     if (D_0078BF80.payload.words[4] == 1) {
@@ -566,7 +566,7 @@ int scePadSetVrefParam(int a, int b, U5Blk12 *src)
 int scePadGetPortMax(void)
 {
     D_0078BF80.command = 0xC;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     return D_0078BF80.payload.words[0];
@@ -576,7 +576,7 @@ int scePadGetSlotMax(int a)
 {
     D_0078BF80.port = a;
     D_0078BF80.command = 0xD;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     return D_0078BF80.payload.words[0];
@@ -585,7 +585,7 @@ int scePadGetSlotMax(int a)
 int scePadGetModVersion(void)
 {
     D_0078BF80.command = 0x12;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     return D_0078BF80.payload.words[0];
@@ -595,7 +595,7 @@ int scePadSetWarningLevel(int a)
 {
     D_0078BF80.port = a;
     D_0078BF80.command = 0x14;
-    if (func_002FB4C8(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
+    if (sceSifCallRpc(D_0078BC40, 1, 0, &D_0078BF80, sizeof(PadRpc), &D_0078BF80, sizeof(PadRpc), 0, 0) < 0) {
         return 0;
     }
     return D_0078BF80.slot;

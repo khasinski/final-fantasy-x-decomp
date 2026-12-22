@@ -57,14 +57,14 @@ float func_002D4290(float v)
 }
 
 void TkNormalFVector(void *a) {
-    func_002DCEC8(a, a);
+    sceVu0Normalize(a, a);
 }
 
 float Math_WrapAngleFloor(float x)
 {
     float t = x + 3.1415927f;
 
-    t -= func_002E8750(t / 6.2831855f) * 6.2831855f;
+    t -= floorf(t / 6.2831855f) * 6.2831855f;
     return t - 3.1415927f;
 }
 
@@ -771,7 +771,7 @@ void func_002D56E8(float m[4][4], float *q)
     m[3][3] = ww + xx + yy + zz;
 }
 
-float func_002E93A0(float);
+float acosf(float);
 float func_002E89C0(float);
 
 void func_002D5798(float *out, float *q0, float *q1, float t)
@@ -812,7 +812,7 @@ void func_002D5798(float *out, float *q0, float *q1, float t)
         n1[i] = q1[i] / len1;
     }
 
-    omega = func_002E93A0(n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2] + n0[3] * n1[3]);
+    omega = acosf(n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2] + n0[3] * n1[3]);
     sin_o = func_002E89C0(omega);
     if (sin_o == 0.0f) {
         return;

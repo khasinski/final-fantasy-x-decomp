@@ -6,7 +6,7 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-void func_002DC250(int enabled) {
+void sceDevVu0PutDBit(int enabled) {
     u32 status;
     VU0_CFC2_NI(status, 28);
     if (enabled == 1) status |= 0x4;
@@ -14,7 +14,7 @@ void func_002DC250(int enabled) {
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(status));
 }
 
-void func_002DC280(int enabled) {
+void sceDevVu0PutTBit(int enabled) {
     u32 status;
     VU0_CFC2_NI(status, 28);
     if (enabled == 1) status |= 0x8;

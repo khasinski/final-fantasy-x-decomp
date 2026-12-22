@@ -5,7 +5,7 @@
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
 
-double func_002ED078(const char *s)
+double atof(const char *s)
 {
     return func_002F1D20(s, 0);
 }

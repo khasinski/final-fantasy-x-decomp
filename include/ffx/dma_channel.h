@@ -65,7 +65,7 @@ typedef struct DmaRegisterMap {
 #define DMA_GIF_CHANNEL ((DmaChannel *)0x1000A000)
 extern DmaChannel *D_003F395C; /* GIF channel cached by the effect renderer */
 
-DmaChannel *func_002DB6D8(int id);
+DmaChannel *sceDmaGetChan(int id);
 void sceDmaSend(DmaChannel *channel, const void *chain);
 void sceDmaSendN(DmaChannel *channel, const void *data, int count);
 void sceDmaRecvN(DmaChannel *channel, void *data, int count);

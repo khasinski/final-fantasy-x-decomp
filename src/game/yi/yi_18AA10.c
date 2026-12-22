@@ -207,7 +207,7 @@ void func_0018AFE8(u8 *dst, int count, int mode)
             sceGsSetDefLoadImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
             func_002DA610(0, 0);
-            func_002DAC50(&tag, dst);
+            sceGsExecLoadImage(&tag, dst);
             if (sub >= 4) {
                 sub = 0;
                 addr += 0x800;
@@ -217,7 +217,7 @@ void func_0018AFE8(u8 *dst, int count, int mode)
             addr += 0x100;
             FlushCache(0);
             func_002DA610(0, 0);
-            func_002DAC50(&tag, dst);
+            sceGsExecLoadImage(&tag, dst);
         }
     }
 }

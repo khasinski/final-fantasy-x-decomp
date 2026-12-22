@@ -487,7 +487,7 @@ void Cache_Entry(s32 kind, s32 id, void *payload);
 char *func_0011D5C0(s32 size);
 void *_Sg_PcRead(const char *filename, s32 mode);
 s32 yiGetRenderStatus(void);
-void func_002DD0C0(void *src, void *dst);
+void sceVu0CopyMatrix(void *src, void *dst);
 char *func_002F072C(char *dst, const char *src);
 int func_002F0840(const char *s);
 

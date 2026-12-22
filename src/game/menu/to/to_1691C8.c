@@ -936,7 +936,7 @@ done:
 }
 
 int sceGsSetDefLoadImage(void *, s16, s16, s16, s16, s16, s16, s16);
-int func_002DAC50(void *, void *);
+int sceGsExecLoadImage(void *, void *);
 
 void HddKabe_LoadImage(s32 *a0, s32 *a1, s32 *a2)
 {
@@ -948,11 +948,11 @@ void HddKabe_LoadImage(s32 *a0, s32 *a1, s32 *a2)
     sceGsSetDefLoadImage(sp, v, 1, 0, 0, 0, 0x10, 0x10);
     v += 4;
     FlushCache(0);
-    func_002DAC50(sp, a0 + 4);
+    sceGsExecLoadImage(sp, a0 + 4);
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(sp, v, a0[0] / 64, 0x13, 0, 0, a0[0], a0[1]);
     FlushCache(0);
-    func_002DAC50(sp, a0 + 0x104);
+    sceGsExecLoadImage(sp, a0 + 0x104);
     func_002DA610(0, 0);
 }
 
@@ -1080,7 +1080,7 @@ void menu_list_draw(void)
         ent = (To16AC00Ent *)(D_0030E0C8 + *(s32 *)hdr);
         count = *(s16 *)(hdr + 4);
         func_002DA610(0, 0);
-        ch = func_002DB6D8(2);
+        ch = sceDmaGetChan(2);
         for (i = 0; i < count; ) {
             int r18;
             int r24;
@@ -1404,7 +1404,7 @@ int SaMenu_loadSbinTextures(s32 arg0)
         sceGsSetDefLoadImage(sp, vram, 1, 0, 0, 0, 0x10, 0x10);
         vram += 4;
         FlushCache(0);
-        func_002DAC50(sp, base + e->s.clutOff);
+        sceGsExecLoadImage(sp, base + e->s.clutOff);
         func_002DA610(0, 0);
     }
     e = ents;
@@ -1436,7 +1436,7 @@ int SaMenu_loadSbinTextures(s32 arg0)
         h = e->s.h;
         sceGsSetDefLoadImage(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
         FlushCache(0);
-        func_002DAC50(sp, base + e->s.imgOff);
+        sceGsExecLoadImage(sp, base + e->s.imgOff);
         func_002DA610(0, 0);
         vram += (s32)(w * h * e->s.bpp) / 2048;
     }

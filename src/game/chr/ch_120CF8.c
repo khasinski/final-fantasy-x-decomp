@@ -40,7 +40,7 @@ void Sg_IdSetPtr(GuideSrc *map) {
     }
 }
 
-void func_002DCE80(void *a, void *b, void *c);
+void sceVu0OuterProduct(void *a, void *b, void *c);
 
 void Sg_CalcTriangleNormal(GuideVtx *v0, GuideVtx *v1, GuideVtx *v2, float *normal)
 {
@@ -54,8 +54,8 @@ void Sg_CalcTriangleNormal(GuideVtx *v0, GuideVtx *v1, GuideVtx *v2, float *norm
     d2[0] = v2->x - v0->x;
     d2[1] = v2->y - v0->y;
     d2[2] = v2->z - v0->z;
-    func_002DCE80(n, d2, d1);
-    func_002DCEC8(normal, n);
+    sceVu0OuterProduct(n, d2, d1);
+    sceVu0Normalize(normal, n);
 }
 
 int Sg_IdGetNormal(float *a, int i)
@@ -296,8 +296,8 @@ check_next:
     return Sg_IdWalk(chr, pos, next_idx);
 }
 
-void func_002DCE08(void *out, void *m, void *in);
-void func_002DCF48(void *dst, void *src);
+void sceVu0ApplyMatrix(void *out, void *m, void *in);
+void sceVu0InversMatrix(void *dst, void *src);
 
 void Sg_IdSlideEdge(float *pos, float *out)
 {
@@ -322,8 +322,8 @@ void Sg_IdSlideEdge(float *pos, float *out)
     d[0] = out[0] - pos[0];
     d[2] = out[2] - pos[2];
     d[1] = zero;
-    func_002DCEC8(n, dir);
-    func_002DD128(m);
+    sceVu0Normalize(n, dir);
+    sceVu0UnitMatrix(m);
     m[1][2] = zero;
     m[2][1] = zero;
     m[0][1] = zero;
@@ -333,11 +333,11 @@ void Sg_IdSlideEdge(float *pos, float *out)
     m[0][0] = n[0];
     m[2][0] = n[2];
     m[0][2] = -n[2];
-    func_002DCE08(v, m, d);
-    func_002DCF48(inv, m);
+    sceVu0ApplyMatrix(v, m, d);
+    sceVu0InversMatrix(inv, m);
     v[2] = zero;
 next:
-    func_002DCE08(w, inv, v);
+    sceVu0ApplyMatrix(w, inv, v);
     if (-n[2] * w[0] + n[0] * w[2] > 0.0f) {
         v[2] -= 1.0f;
         goto next; /* DEBT(GOTO): a structured loop hoists the float constants out of it */
@@ -615,7 +615,7 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
     diff[0] = a->position.value.x - b->position.value.x;
     diff[1] = 0.0f;
     diff[2] = a->position.value.z - b->position.value.z;
-    func_002DCEC8(diff, diff);
+    sceVu0Normalize(diff, diff);
     d = (w0 * r) / (w0 + w1);
     if (d < 0.0f) {
         return 0;

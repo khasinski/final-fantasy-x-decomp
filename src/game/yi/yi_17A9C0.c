@@ -32,7 +32,7 @@ typedef struct YiObj17A9C0 {
     int wAC;
 } YiObj17A9C0;
 
-void func_002DD128(void *m);
+void sceVu0UnitMatrix(void *m);
 
 void yiObjInit(YiObj17A9C0 *o)
 {
@@ -59,7 +59,7 @@ void yiObjInit(YiObj17A9C0 *o)
     o->w04 = 0;
     o->w08 = 0;
     o->w0C = 0x6C040014;
-    func_002DD128(&m);
+    sceVu0UnitMatrix(&m);
     o->m10 = m;
 }
 
@@ -567,7 +567,7 @@ void func_0017B390(void) {
     temp_2[1] = 1;
     temp_2[2] = 0x4D;
     temp_2[3] = 0;
-    temp_2_2 = func_002DB6D8(2);
+    temp_2_2 = sceDmaGetChan(2);
     sceDmaSync(temp_2_2, 0, 0x100);
     temp_2_2->chcr.bytes[0] |= 1;
     *(u8 *)(temp_2_2) |= 0x40;
@@ -579,10 +579,10 @@ void func_0017B390(void) {
 }
 
 int sceGsSetDefLoadImage(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s16 g);
-int func_002DAC50(void *ctx, void *buf);
+int sceGsExecLoadImage(void *ctx, void *buf);
 void yiLoadVramImage(YiLoadCtx *ctx, void *tex, void *p);
-void func_002DD270(void *dst, void *src, float a);
-void func_002DD318(void *dst, void *src, float a);
+void sceVu0RotMatrixX(void *dst, void *src, float a);
+void sceVu0RotMatrixY(void *dst, void *src, float a);
 void Sg_MFIFOSync(void);
 
 int yiMapFileRead(YiLoadCtx *ctx, u8 *data)
@@ -695,7 +695,7 @@ int yiMapFileRead(YiLoadCtx *ctx, u8 *data)
             } else {
                 func_002DA610(0, 0);
                 FlushCache(0);
-                func_002DAC50(&gs_ctx, data);
+                sceGsExecLoadImage(&gs_ctx, data);
             }
             data += chunk[1] - 0x40;
             ctx->texCnt++;
@@ -727,9 +727,9 @@ int yiMapFileRead(YiLoadCtx *ctx, u8 *data)
             u8 *mat;
             func_0017B028(ctx, (YiChunk4 *)data);
             mat = ctx->mat68090;
-            func_002DD128(mat);
-            func_002DD270(mat, mat, (float)((double)(ctx->angle0 / 180.0f) * 3.141592653589793));
-            func_002DD318(mat, mat, (float)((double)(ctx->angle1 / 180.0f) * 3.141592653589793));
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixX(mat, mat, (float)((double)(ctx->angle0 / 180.0f) * 3.141592653589793));
+            sceVu0RotMatrixY(mat, mat, (float)((double)(ctx->angle1 / 180.0f) * 3.141592653589793));
             data += chunk[1];
             break;
         }
@@ -1217,7 +1217,7 @@ void func_0017C778(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     pkt[1] = 0;
     pkt[2] = 0x06000001;
     pkt[3] = qwc | 0x51000000;
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     ch->chcr.bytes[0] |= 1;
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
@@ -1234,7 +1234,7 @@ void func_0017C778(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
     p[2] = 0;
     p[3] = 0;
     p += 4;
-    ch = func_002DB6D8(1);
+    ch = sceDmaGetChan(1);
     ch->chcr.bytes[0] |= 1;
     *(u8 *)ch &= 0xBF;
     ch->chcr.bytes[0] &= 0x7F;
@@ -1270,7 +1270,7 @@ void func_0017CA18(const GsStoreImage *packet, void *a1)
     func_002DA610(0, 0);
     *csr &= 0xFD;
     p = D_0065F790;
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     *(GsReadbackGif *)p = packet->gif;
     ch->chcr.bytes[0] |= 1;
     *(u8 *)ch &= 0xBF;

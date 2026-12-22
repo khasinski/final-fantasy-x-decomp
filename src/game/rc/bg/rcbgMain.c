@@ -21,10 +21,10 @@ void rcbgInit(void) {
     }
     g_pMainWork = _rcCalloc(1, 0x1C, D_0056D840, 46);
     g_pMainWork->sub = rcbgGuideNew();
-    func_002DD128(D_00313850);
-    func_002DD128(D_003138D0);
-    func_002DD128(D_00313910);
-    func_002DD128(D_00313950);
+    sceVu0UnitMatrix(D_00313850);
+    sceVu0UnitMatrix(D_003138D0);
+    sceVu0UnitMatrix(D_00313910);
+    sceVu0UnitMatrix(D_00313950);
     if (FFXIsDebug() && FFXIsPC()) {
         func_001910A0();
     }

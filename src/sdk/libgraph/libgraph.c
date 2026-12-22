@@ -12,9 +12,9 @@
 unsigned long GsPutIMR(unsigned long mask);
 int func_002F8E08(int irq);
 void RemoveIntcHandler(int irq, int id);
-void func_002F7FE0(int interlace, int omode, int ffmode);
+void SetGsCrt(int interlace, int omode, int ffmode);
 
-void func_002D98A8(int mode, int interlace, int omode, int ffmode)
+void sceGsResetGraph(int mode, int interlace, int omode, int ffmode)
 {
     GsVideoMode *gp;
 
@@ -37,7 +37,7 @@ void func_002D98A8(int mode, int interlace, int omode, int ffmode)
             gp->vimode = 0;
             gp->vblank_id = 0;
         }
-        func_002F7FE0(interlace & 1, omode & 0xFF, ffmode & 1);
+        SetGsCrt(interlace & 1, omode & 0xFF, ffmode & 1);
         break;
     case 1:
         *(volatile unsigned long *)0x12001000 = 0x100; /* volatile: GS CSR (HW MMIO) */
@@ -48,7 +48,7 @@ void func_002D98A8(int mode, int interlace, int omode, int ffmode)
         gp->interlace = interlace;
         gp->omode = omode;
         gp->version = (s16)((*(volatile unsigned long *)0x12001000 >> 16) & 0xFF); /* volatile: GS CSR (HW MMIO) */
-        func_002F7FE0(interlace & 1, omode & 0xFF, ffmode & 1);
+        SetGsCrt(interlace & 1, omode & 0xFF, ffmode & 1);
         break;
     }
 }
@@ -79,7 +79,7 @@ void sceGsResetPath(void)
 /*
  * Adapted from the ICO decompilation (third-party code; notice below).
  *
- * func_002D9AB0 (sceGsSetDefDispEnv) and the view type GsDispEnvWords declared
+ * sceGsSetDefDispEnv (sceGsSetDefDispEnv) and the view type GsDispEnvWords declared
  * with it are adapted from the ICO decompilation's sce/libgraph/graph003.c and
  * sce/libgraph/libgraph.h: renamed to this project's names, using this unit's
  * GsGParam view and data declarations, and with the two interlaced dy terms
@@ -128,7 +128,7 @@ typedef struct GsDispEnvWords {
 
 extern char D_00576480[]; /* "sceGsDefDispEnv:Not support displaymode for %d!!\n" */
 
-void func_002D9AB0(SgDispEnv *env, s16 psm, s16 w, s16 h, s16 dx, s16 dy)
+void sceGsSetDefDispEnv(SgDispEnv *env, s16 psm, s16 w, s16 h, s16 dx, s16 dy)
 {
     GsVideoMode *gp = &sceGsGetGParam()->fields;
 
@@ -234,7 +234,7 @@ void sceGsPutDispEnv(SgDispEnv *env) {
     }
 }
 
-s16 func_002D9DE0(s16 format, s16 width, s16 height) {
+s16 sceGszbufaddr(s16 format, s16 width, s16 height) {
     GsGParam *state = sceGsGetGParam();
     int columns = (width + 63) / 64;
     int rows;
@@ -244,15 +244,15 @@ s16 func_002D9DE0(s16 format, s16 width, s16 height) {
     return columns * rows * 2;
 }
 
-int func_002D9EA8(SgDrawEnv *p, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm)
+int sceGsSetDefDrawEnv(SgDrawEnv *p, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm)
 {
     p->ad.frame.reg = 0x4C;
     p->ad.frame.data = ((unsigned long)(((w + 63) >> 6) & 0x3F) << 16) | ((unsigned long)(psm & 0xF) << 24);
     p->ad.zbuf.reg = 0x4E;
     if (ztest == 0) {
-        p->ad.zbuf.data = func_002D9DE0(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24) | (1UL << 32);
+        p->ad.zbuf.data = sceGszbufaddr(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24) | (1UL << 32);
     } else {
-        p->ad.zbuf.data = func_002D9DE0(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24);
+        p->ad.zbuf.data = sceGszbufaddr(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24);
     }
     p->ad.xyoffset.reg = 0x18;
     p->ad.xyoffset.data = ((0x800UL - (s16)(w >> 1)) << 4) | ((0x800UL - (s16)(h >> 1)) << 36);
@@ -278,7 +278,7 @@ int func_002D9EA8(SgDrawEnv *p, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm)
     return 8;
 }
 
-int func_002DA090(unsigned long *p, s16 test, s16 x, s16 y, s16 width, s16 height, u8 r, u8 g, u8 b, u8 a, u32 z) {
+int sceGsSetDefClear(unsigned long *p, s16 test, s16 x, s16 y, s16 width, s16 height, u8 r, u8 g, u8 b, u8 a, u32 z) {
     unsigned long color = r | ((unsigned long)g << 8) | ((unsigned long)b << 16) | ((unsigned long)a << 24) | 0x3f80000000000000UL;
     unsigned long start = (x * 16) | ((unsigned long)(y * 16) << 16) | ((unsigned long)z << 32);
     unsigned long end = ((x + width) * 16) | ((unsigned long)((y + height) * 16) << 16) | ((unsigned long)z << 32);
@@ -329,15 +329,15 @@ void sceGsSetDefDBuff(SgDBuff *db, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm, s
     GsGParam *gp = sceGsGetGParam();
     s16 fbp;
 
-    func_002D9AB0(&db->disp[0], psm, w, h, 0, 0);
-    func_002D9AB0(&db->disp[1], psm, w, h, 0, 0);
-    func_002D9EA8(&db->page[0].draw, psm, w, h, ztest, zpsm);
-    func_002D9EA8(&db->page[1].draw, psm, w, h, ztest, zpsm);
+    sceGsSetDefDispEnv(&db->disp[0], psm, w, h, 0, 0);
+    sceGsSetDefDispEnv(&db->disp[1], psm, w, h, 0, 0);
+    sceGsSetDefDrawEnv(&db->page[0].draw, psm, w, h, ztest, zpsm);
+    sceGsSetDefDrawEnv(&db->page[1].draw, psm, w, h, ztest, zpsm);
     if (clear) {
         s16 x = 0x800 - (w >> 1);
         s16 y = 0x800 - (h >> 1);
-        func_002DA090(db->page[0].clear, ztest, x, y, w, h, 0, 0, 0, 0, 0);
-        func_002DA090(db->page[1].clear, ztest, x, y, w, h, 0, 0, 0, 0, 0);
+        sceGsSetDefClear(db->page[0].clear, ztest, x, y, w, h, 0, 0, 0, 0, 0);
+        sceGsSetDefClear(db->page[1].clear, ztest, x, y, w, h, 0, 0, 0, 0, 0);
     }
     *(u_long128 *)&db->page[0].tag = 0;
     *(u_long128 *)&db->page[1].tag = 0;
@@ -349,7 +349,7 @@ void sceGsSetDefDBuff(SgDBuff *db, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm, s
     db->page[1].tag.EOP = 1;
     db->page[1].tag.NREG = 1;
     db->page[1].tag.REGS0 = 0xE;
-    fbp = func_002D9DE0(psm, w, h);
+    fbp = sceGszbufaddr(psm, w, h);
     if ((gp->packed[0] & 0x0000ffff0000ffffUL) == 0x0000000100000001UL || gp->fields.interlace == 0) {
         s16 half = fbp >> 1;
         db->disp[1].dispfb.bits.FBP = half;
@@ -584,7 +584,7 @@ int sceGsSetDefStoreImage(GsStoreImage *p, s16 sbp, s16 sbw, s16 spsm, s16 x, s1
 
 extern char D_005767A0[];
 
-int func_002DAC50(void *packet, void *src)
+int sceGsExecLoadImage(void *packet, void *src)
 {
     unsigned int timeout = 0;
 
@@ -864,15 +864,15 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
     return 0;
 }
 
-int func_002DB460(SgDrawEnv *p, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm)
+int sceGsSetDefDrawEnv2(SgDrawEnv *p, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm)
 {
     p->ad.frame.reg = 0x4D;
     p->ad.frame.data = ((unsigned long)((w >> 6) & 0x3F) << 16) | ((unsigned long)(psm & 0xF) << 24);
     p->ad.zbuf.reg = 0x4F;
     if (ztest == 0) {
-        p->ad.zbuf.data = func_002D9DE0(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24) | (1UL << 32);
+        p->ad.zbuf.data = sceGszbufaddr(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24) | (1UL << 32);
     } else {
-        p->ad.zbuf.data = func_002D9DE0(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24);
+        p->ad.zbuf.data = sceGszbufaddr(psm, w, h) | ((unsigned long)(zpsm & 0xF) << 24);
     }
     p->ad.xyoffset.reg = 0x19;
     p->ad.xyoffset.data = ((0x800UL - (s16)(w >> 1)) << 4) | ((0x800UL - (s16)(h >> 1)) << 36);
@@ -900,7 +900,7 @@ int func_002DB460(SgDrawEnv *p, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm)
 
 /* Module: sound/misc glue, VU0 helpers */
 
-int func_002DB640(SgDBuffDc *base, int side)
+int sceGsSwapDBuffDc(SgDBuffDc *base, int side)
 {
     int ret;
 
@@ -914,14 +914,14 @@ int func_002DB640(SgDBuffDc *base, int side)
     return ret;
 }
 
-void func_002DB6A0(u8 *p, int n)
+void memclr(u8 *p, int n)
 {
     while (n-- != 0) {
         *p++ = 0;
     }
 }
 
-DmaChannel *func_002DB6D8(int id)
+DmaChannel *sceDmaGetChan(int id)
 {
     if ((u32)id < 10) {
         return D_00566250[id];
@@ -929,7 +929,7 @@ DmaChannel *func_002DB6D8(int id)
     return 0;
 }
 
-int func_002DB700(int mode)
+int sceDmaReset(int mode)
 {
     u32 env[5];
     int old = V7_D_CTRL & 1;
@@ -948,8 +948,8 @@ int func_002DB700(int mode)
     }
     V7_D_STAT = 0xFF1F;
     V7_D_STAT_W = V7_D_STAT & 0xFF1F0000;
-    func_002DB6A0((u8 *)env, sizeof(env));
-    func_002DB7F0(env);
+    memclr((u8 *)env, sizeof(env));
+    sceDmaPutEnv(env);
     if (mode == 1) {
         V7_D_CTRL |= 1;
     }
@@ -981,7 +981,7 @@ extern u8 D_005662B8[];
 extern u8 D_005662C8[];
 extern u8 D_005662D8[];
 
-int func_002DB7F0(void *arg)
+int sceDmaPutEnv(void *arg)
 {
     DmaEnv *env = arg;
     u32 ctrl, pcr, sqwc, rbsiz, rbadr;
@@ -1025,7 +1025,7 @@ int func_002DB7F0(void *arg)
     return 0;
 }
 
-R7Blk20 *func_002DB9C8(R7Blk20 *d)
+R7Blk20 *sceDmaGetEnv(R7Blk20 *d)
 {
     *d = D_005662E8;
     return d;

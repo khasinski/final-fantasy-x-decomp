@@ -80,11 +80,11 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
         return;
     q.ring = trail;
     QUERY_TRAIL(&q);
-    func_002DD0B0(&tip, e->tip->world[3]);
+    sceVu0CopyVector(&tip, e->tip->world[3]);
     worldPtr = world;
-    func_002DCE38(worldPtr, D_01B00A00, trailWorldMatrix(e));
+    sceVu0MulMatrix(worldPtr, D_01B00A00, trailWorldMatrix(e));
     viewPtr = view;
-    func_002DCE38(viewPtr, D_01B00980, trailWorldMatrix(e));
+    sceVu0MulMatrix(viewPtr, D_01B00980, trailWorldMatrix(e));
     {
         Vec *pp = &prev;
         prevPtr = pp;
@@ -264,7 +264,7 @@ spin:
                     out2 = o2m;
                 }
 main:
-                func_002DD0B0(nextPtr, cursor);
+                sceVu0CopyVector(nextPtr, cursor);
                 {
                     register Vec *sp_ asm("$7") = sidePtr;
                     register Vec *dp_ asm("$3") = deltaPtr;
@@ -308,7 +308,7 @@ main:
                 }
                 goto bottom; /* DEBT(GOTO): rotated loop branch; structured if/else likely original */
 first:
-                func_002DD0B0(nextPtr, cursor);
+                sceVu0CopyVector(nextPtr, cursor);
                 {
                     register Vec *sp_ asm("$5") = sidePtr;
                     register Vec *dp_ asm("$6") = deltaPtr;
@@ -320,14 +320,14 @@ first:
                 center.z = prev.z;
                 center.w = prev.w;
                 center.y = prev.y - 0.1f;
-                func_002DD0B0(firstPoint, centerPtr);
+                sceVu0CopyVector(firstPoint, centerPtr);
                 edge.y = center.y;
                 edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
                 edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-                func_002DD0B0(out1, edgePtr);
+                sceVu0CopyVector(out1, edgePtr);
                 edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
                 edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-                func_002DD0B0(out2, edgePtr);
+                sceVu0CopyVector(out2, edgePtr);
                 goto tail; /* DEBT(GOTO): rotated loop branch; structured if/else likely original */
 bottom:
                 {
@@ -349,19 +349,19 @@ bottom:
                     center.z = pz;
                     center.w = prev.w;
                     center.y = py;
-                    func_002DD0B0(a0_o, a1_c);
+                    sceVu0CopyVector(a0_o, a1_c);
                 }
                 edge.y = center.y;
                 edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
                 edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-                func_002DD0B0(out1, edgePtr);
+                sceVu0CopyVector(out1, edgePtr);
                 edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
                 edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-                func_002DD0B0(out2, edgePtr);
+                sceVu0CopyVector(out2, edgePtr);
 tail:
-                func_002DD0B0(olderPtr, prevPtr);
+                sceVu0CopyVector(olderPtr, prevPtr);
                 cursor++;
-                func_002DD0B0(prevPtr, nextPtr);
+                sceVu0CopyVector(prevPtr, nextPtr);
                 /* DEBT(ORDER): Recompute edge addresses after copying the previous sample. */
                 asm("" : "+r"(out0));
             } while (--left > 0);
@@ -395,7 +395,7 @@ check_span:
             } while (1);
         } while (1);
 last:
-        func_002DD0B0(nextPtr, cursor);
+        sceVu0CopyVector(nextPtr, cursor);
         section(deltaPtr, sidePtr, nextPtr, prevPtr);
         if (older.w <= 0.98f && prev.w <= 0.98f) {
             register u16 i_m3 asm("$5") = vi - 3;
@@ -434,14 +434,14 @@ last:
         center.z = prev.z;
         center.w = prev.w;
         center.y = prev.y - 0.1f;
-        func_002DD0B0(out0, centerPtr);
+        sceVu0CopyVector(out0, centerPtr);
         edge.y = center.y;
         edge.x = center.x + side.x * 4.0f * (1.0f - prev.w);
         edge.z = center.z + side.z * 4.0f * (1.0f - prev.w);
-        func_002DD0B0(out1, edgePtr);
+        sceVu0CopyVector(out1, edgePtr);
         edge.x = center.x - side.x * 4.0f * (1.0f - prev.w);
         edge.z = center.z - side.z * 4.0f * (1.0f - prev.w);
-        func_002DD0B0(out2, edgePtr);
+        sceVu0CopyVector(out2, edgePtr);
 
         ((TrailPrim *)faces)->ptype = -1;
         {
@@ -475,9 +475,9 @@ last:
                 draw.projection[0] = wp;
             }
             if (proj) {
-            func_002DD0C0(override, viewPtr);
+            sceVu0CopyMatrix(override, viewPtr);
             override[3].z -= 10.0f;
-            func_002DCE38(override, D_01B009C0, override);
+            sceVu0MulMatrix(override, D_01B009C0, override);
             draw.override = &override;
             } else {
                 draw.override = 0;

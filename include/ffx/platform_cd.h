@@ -21,24 +21,24 @@ typedef struct R7Pair { int w0; int w4; } R7Pair;
 extern SifCmdSlot *D_007923A4;
 extern SifCmdSlot *D_007923AC;
 
-int func_002EF290(W11Reent *r, const char *s);
-char *func_002F1DA0(char *s, const char *delim, char **lasts); /* strtok_r */
+int _puts_r(W11Reent *r, const char *s);
+char *strtok_r(char *s, const char *delim, char **lasts); /* strtok_r */
 u32 *_localeconv_r(W11Reent *r);
 u32 sceSifGetReg(u32 reg);
-void func_003002E0(void);
-void func_002F9090(void);
+void supplement_crt0(void);
+void InitAlarm(void);
 int func_002F9240(void);
-int func_002EF1A0(W11Reent *ptr, const char *path, int flags, int mode); /* _open_r */
-W11File *func_002ED590(W11Reent *r, const char *file, const char *mode); /* _fopen_r */
+int _open_r(W11Reent *ptr, const char *path, int flags, int mode); /* _open_r */
+W11File *_fopen_r(W11Reent *r, const char *file, const char *mode); /* _fopen_r */
 void func_002E9B10(void);
 void func_001000B8(int a);
 
 extern u8 D_005780C9[]; /* ctype table (bit0 upper, bit1 lower) */
 void func_002D05F0(int a);
 
-double func_002F0E20(W11Reent *r, const char *s, char **end);
+double _strtod_r(W11Reent *r, const char *s, char **end);
 char *_setlocale_r(W11Reent *r, int category, const char *locale);
-long func_002F1E40(W11Reent *r, const char *s, char **end, int base);
+long _strtol_r(W11Reent *r, const char *s, char **end, int base);
 unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int base);
 
 /* variadic argument pointer of the EE gcc: first anonymous argument = register save area just below next_arg;
@@ -58,10 +58,10 @@ extern R7Blk20 D_005662E8;
 #define UNCACHED(p) ((void *)((u32)(p) | 0x20000000))
 
 /* IOP RPC client (libcdvd): sceSifCallRpc and helpers */
-void func_002FABD8(void *addr, int size);
+void sceSifWriteBackDCache(void *addr, int size);
 int _sceCd_scmd_prechk(int cmd);
-int func_00300280(void); /* DEBT(TYPE): DI wrapper, returns the old status */
-void func_003002C8(void);
+int DIntr(void); /* DEBT(TYPE): DI wrapper, returns the old status */
+void EIntr(void);
 extern int D_005675C0[];
 extern SifClientData D_00567E08;
 extern int D_00567A00;
@@ -71,7 +71,7 @@ extern char D_00576DA0[];
 extern char D_00576DB0[];
 extern char D_00576DD0[];
 
-int func_002FA4E0(const char *fmt, ...);
+int scePrintf(const char *fmt, ...);
 
 
 /* libcdvd read request (sent with sceSifCallRpc, 0x18 bytes) */
@@ -124,7 +124,7 @@ void func_002B55F0(void *a, void *b, void *c, void *d);
 
 
 void func_002E06A8(void);
-long func_002F7418(W11Reent *ptr, int fd, void *buf, int n);
+long _read_r(W11Reent *ptr, int fd, void *buf, int n);
 extern SifClientData D_0078BC40[2];
 
 
@@ -143,8 +143,8 @@ extern double D_005778F8; /* C3 */
 extern double D_00577900; /* C2 */
 extern double D_00577908; /* C1 */
 
-float func_002E8750(float x); /* newlib libm floorf (sf_floor.c) */
-float func_002E8860(float x, int n); /* newlib libm scalbnf (sf_scalbn.c) */
+float floorf(float x); /* newlib libm floorf (sf_floor.c) */
+float scalbnf(float x, int n); /* newlib libm scalbnf (sf_scalbn.c) */
 extern int D_00577A10[]; /* init_jk */
 extern float D_00577A20[]; /* PIo2 */
 
@@ -155,7 +155,7 @@ extern float D_00577BE0[]; /* atanlo[4] */
 extern float D_00577BF0[]; /* aT[11] */
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
-#define CALL_func_003002C8_INT ((int (*)(void))func_003002C8)
+#define CALL_EIntr_INT ((int (*)(void))EIntr)
 
 /* DEBT(TYPE): soft-double libcall takes raw double bits in general-purpose argument registers. */
 #define CALL_func_002EC198_BITS ((int (*)(s64, s64))func_002EC198)

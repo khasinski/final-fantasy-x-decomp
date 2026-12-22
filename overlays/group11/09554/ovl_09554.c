@@ -259,7 +259,7 @@ void func_01B00FB0(W3Task *t)
     int hnd;
     float p[4];
 
-    hnd = func_001A3080(tgt, 6);
+    hnd = rcefGetChrElemNo(tgt, 6);
     p[0] = 0;
     p[1] = func_001A31D0(tgt);
     p[2] = (float)D_01B01420 * 1.5707964f / 30.0f + 3.1415927f;
@@ -294,7 +294,7 @@ void func_01B01198(W3Task *t)
     float p[4];
     float z;
 
-    hnd = func_001A3080(tgt, 6);
+    hnd = rcefGetChrElemNo(tgt, 6);
     if (D_01B01420 == 0) {
         func_001C69C8(tgt, 5, 1);
     }

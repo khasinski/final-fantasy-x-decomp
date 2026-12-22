@@ -364,8 +364,8 @@ ScriptWork *pppCreatePObject(T6_ColMgr *mgr, T6_PrCls *cls);
 void KeVu0CopyVecXYZ(void *dst, void *src);
 void KeVu0SubVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
 void KeVu0AddVecXYZ(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
-void func_002DCE08(void *out, void *m, void *in);
-void func_002DD068(void *dst, void *v, float s);
+void sceVu0ApplyMatrix(void *out, void *m, void *in);
+void sceVu0ScaleVector(void *dst, void *v, float s);
 /* ---- func_002853C0 ---- */
 double func_002E76D0(double x); /* newlib libm atan (s_atan.c) */
 

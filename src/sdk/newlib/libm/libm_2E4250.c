@@ -1061,8 +1061,8 @@ float func_002E6888(float x, float y)
 #undef C5
 #undef C6
 
-float func_002E8860(float x, int n); /* scalbnf */
-float func_002E8750(float x); /* floorf */
+float scalbnf(float x, int n); /* scalbnf */
+float floorf(float x); /* floorf */
 
 #define zero 0.0f
 #define one 1.0f
@@ -1099,8 +1099,8 @@ recompute:
         iq[i] = (int)(z - two8 * fw);
         z = q[j - 1] + fw;
     }
-    z = func_002E8860(z, q0);
-    z -= 8.0f * func_002E8750(z * 0.125f);
+    z = scalbnf(z, q0);
+    z -= 8.0f * floorf(z * 0.125f);
     n = (int)z;
     z -= (float)n;
     ih = 0;
@@ -1141,7 +1141,7 @@ recompute:
         if (ih == 2) {
             z = one - z;
             if (carry != 0) {
-                z -= func_002E8860(one, q0);
+                z -= scalbnf(one, q0);
             }
         }
     }
@@ -1172,7 +1172,7 @@ recompute:
             q0 -= 8;
         }
     } else {
-        z = func_002E8860(z, -q0);
+        z = scalbnf(z, -q0);
         if (z >= two8) {
             fw = (float)((int)(twon8 * z));
             iq[jz] = (int)(z - two8 * fw);
@@ -1183,7 +1183,7 @@ recompute:
             iq[jz] = (int)z;
         }
     }
-    fw = func_002E8860(one, q0);
+    fw = scalbnf(one, q0);
     for (i = jz; i >= 0; i--) {
         q[i] = fw * (float)iq[i];
         fw *= twon8;

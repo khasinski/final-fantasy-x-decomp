@@ -41,7 +41,7 @@ typedef struct OpRes1406 {
 } OpRes1406;
 
 /* c_173EA0 */
-extern Blk64 D_005FFE50[5]; /* DEBT(TYPE): five matrices, handed to func_002DD0C0 / func_002DCE38 */
+extern Blk64 D_005FFE50[5]; /* DEBT(TYPE): five matrices, handed to sceVu0CopyMatrix / sceVu0MulMatrix */
 extern Blk64 D_005FFE90, D_005FFED0, D_005FFF10, D_005FFF50; /* DEBT(CAST): D_005FFE50[1..4] as separate symbols, see func_00173370 */
 extern float D_00600150[4];
 extern char D_0056C238[]; /* "host0:/ffx/proj/map/f_particle/m%03d.bin" */
@@ -53,8 +53,8 @@ void func_0019BBD0(int n);
 void pppFpFree(void);
 void *yiLibReadmalloc(char *path);
 int yiLibFilesize(char *path);
-void func_002DD020(float *d, float *a, float *b);
-void func_002DD080(Blk64 *d, Blk64 *a, float *b);
+void sceVu0AddVector(float *d, float *a, float *b);
+void sceVu0TransMatrix(Blk64 *d, Blk64 *a, float *b);
 void yiRotMatrixSeq(Blk64 *m, float *v, int id);
 
 /* c_172DA0 */
@@ -156,7 +156,7 @@ void TkyiAssert(const char *msg);
 long func_002E9C38(long a, long b); /* as in s6.h: 64-bit divide */
 extern s64 D_00597978;
 extern s64 D_00597980;
-int func_002FDCC0(char *path); /* dopen */
+int sceDopen(char *path); /* dopen */
 int sceDread(int fd, void *ent); /* dread */
 int sceDclose(int fd); /* dclose */
 /* DEBT(NAME): directory entry filled by sceDread (iox_dirent_t-like) */

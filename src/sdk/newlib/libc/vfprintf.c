@@ -34,7 +34,7 @@ int func_002F2198(W11File *fp, const char *fmt, void *ap)
     fake._bf_size = fake._w = sizeof(buf);
     fake._lbfsize = 0;
     ret = func_002F2250(&fake, fmt, ap);
-    if (ret >= 0 && func_002ED230(&fake)) {
+    if (ret >= 0 && fflush(&fake)) {
         ret = -1;
     }
     if (fake._flags & 0x40) {
@@ -46,7 +46,7 @@ int func_002F2198(W11File *fp, const char *fmt, void *ap)
 int func_002F2250(W11File *fp, const char *fmt0, void *ap)
 {
     V7_CHECK_INIT(fp);
-    return func_002F22C8(fp->_data, fp, fmt0, ap);
+    return _vfprintf_r(fp->_data, fp, fmt0, ap);
 }
 
 extern int D_00568608;
@@ -63,9 +63,9 @@ extern const char D_00578340[];   /* "." */
 int func_002F7478(double x);
 int func_002E7E60(double x);
 char *func_002F37E0(W11Reent *data, double value, int ndigits, int flags, char *sign, int *decpt, int ch, int *length);
-int func_002F3990(char *p0, int exp, int fmtch);
+int exponent(char *p0, int exp, int fmtch);
 u32 *localeconv(void);
-int func_002F63B8(W11Reent *r, int *pwc, const char *s, int n, int *state);
+int _mbtowc_r(W11Reent *r, int *pwc, const char *s, int n, int *state);
 int func_002F0840(const char *s);
 
 #define BUF (308 + 39 + 1)
@@ -125,7 +125,7 @@ int func_002F0840(const char *s);
     iovp = iov; \
 }
 
-int func_002F22C8(W11Reent *data, W11File *fp, const char *fmt0, void *ap)
+int _vfprintf_r(W11Reent *data, W11File *fp, const char *fmt0, void *ap)
 {
     char *fmt;
     int ch;
@@ -173,7 +173,7 @@ int func_002F22C8(W11Reent *data, W11File *fp, const char *fmt0, void *ap)
 
     for (;;) {
         cp = fmt;
-        while ((n = func_002F63B8(D_005681A4, &wc, fmt, D_00568608, &state)) > 0) {
+        while ((n = _mbtowc_r(D_005681A4, &wc, fmt, D_00568608, &state)) > 0) {
             fmt += n;
             if (wc == '%') {
                 fmt--;
@@ -317,7 +317,7 @@ reswitch:
             }
             if (ch <= 'e') {
                 --expt;
-                expsize = func_002F3990(expstr, expt, ch);
+                expsize = exponent(expstr, expt, ch);
                 size = expsize + ndig;
                 if (ndig > 1 || flags & ALT) {
                     ++size;
@@ -557,7 +557,7 @@ char *func_002F37E0(W11Reent *data, double value, int ndigits, int flags, char *
     } else {
         *sign = '\000';
     }
-    digits = func_002F4AE8(data, value, mode, ndigits, decpt, &dsgn, &rve);
+    digits = _dtoa_r(data, value, mode, ndigits, decpt, &dsgn, &rve);
     if ((ch != 'g' && ch != 'G') || flags & 1) {
         bp = digits + ndigits;
         if (ch == 'f') {
@@ -577,7 +577,7 @@ char *func_002F37E0(W11Reent *data, double value, int ndigits, int flags, char *
     return digits;
 }
 
-int func_002F3990(char *p0, int exp, int fmtch)
+int exponent(char *p0, int exp, int fmtch)
 {
     char *p, *t;
     char expbuf[308];

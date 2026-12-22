@@ -62,10 +62,10 @@ void Sg_CalcCameraMatrix(void)
     MsCameraSetRect(h, 1, D_00307EC0);
 }
 
-void func_002DD128(void *);
-void func_002DD270(void *, void *, float);
-void func_002DD318(void *, void *, float);
-void func_002DCE08(void *, void *, void *);
+void sceVu0UnitMatrix(void *);
+void sceVu0RotMatrixX(void *, void *, float);
+void sceVu0RotMatrixY(void *, void *, float);
+void sceVu0ApplyMatrix(void *, void *, void *);
 extern float D_00307EE0[];
 extern float D_00307EF0[];
 extern s32 D_00307F00;
@@ -93,7 +93,7 @@ void Sg_CalcViewClipMatrix(float (*m)[4], s32 mode)
         near = 1.0f;
         w = 500.0f;
     }
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     hw = (near * w) / dpt;
     s = (near * 2.0f) / (hw * 2.0f);
     m[2][3] = 1.0f;
@@ -161,10 +161,10 @@ void func_00119840(void)
     v0[0] = -(fx * D_00580464) / 1000.0f;
     v0[1] = -(fy * D_00580464) / 1000.0f;
     v0[2] = 0.0f;
-    func_002DD128(m);
-    func_002DD270(m, m, -D_00307EF0[0]);
-    func_002DD318(m, m, D_00307EF0[1]);
-    func_002DCE08(v1, m, v0);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixX(m, m, -D_00307EF0[0]);
+    sceVu0RotMatrixY(m, m, D_00307EF0[1]);
+    sceVu0ApplyMatrix(v1, m, v0);
     D_00307EE0[0] += v1[0];
     D_00307EE0[1] += v1[1];
     D_00307EE0[2] += v1[2];

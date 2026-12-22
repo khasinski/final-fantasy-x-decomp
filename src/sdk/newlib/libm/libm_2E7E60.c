@@ -17,7 +17,7 @@ int func_002E7E60(double x)
     return ((u32)(hx)) >> 31;
 }
 
-int func_002E7E98(V128 *value)
+int matherr(V128 *value)
 {
     CALL_func_002EC198_BITS(value->hi, value->hi);
     return 0;
@@ -28,7 +28,7 @@ int func_002E7E98(V128 *value)
 
 extern const double D_00577B90[2];
 
-double func_002E7EC0(double x)
+double rint(double x)
 {
     int i0, j0, sx;
     unsigned int i, i1;
@@ -246,7 +246,7 @@ float func_002E8370(float x)
 #undef atanlo
 #undef aT
 
-float func_002E8618(float x, float y)
+float copysignf(float x, float y)
 {
     u32 ix, iy;
 
@@ -294,7 +294,7 @@ float func_002E8730(float x)
     return x;
 }
 
-float func_002E8750(float x)
+float floorf(float x)
 {
     int i0, j0;
     unsigned int i;
@@ -332,7 +332,7 @@ float func_002E8750(float x)
     return x;
 }
 
-int func_002E8838(float x)
+int isnanf(float x)
 {
     int ix;
 
@@ -346,7 +346,7 @@ int func_002E8838(float x)
 #define twom25 2.9802322388e-08f
 #define huge 1.0e+30f
 #define tiny 1.0e-30f
-float func_002E8860(float x, int n)
+float scalbnf(float x, int n)
 {
     int k, ix;
 
@@ -368,7 +368,7 @@ float func_002E8860(float x, int n)
     }
     k = k + n;
     if (k > 0xfe) {
-        return huge * func_002E8618(huge, x);
+        return huge * copysignf(huge, x);
     }
     if (k > 0) {
         SET_FLOAT_WORD(x, (ix & 0x807fffff) | (k << 23));
@@ -376,9 +376,9 @@ float func_002E8860(float x, int n)
     }
     if (k <= -25) {
         if (n > 50000) {
-            return huge * func_002E8618(huge, x);
+            return huge * copysignf(huge, x);
         } else {
-            return tiny * func_002E8618(tiny, x);
+            return tiny * copysignf(tiny, x);
         }
     }
     k += 25;
@@ -475,7 +475,7 @@ double func_002E8B38(double x)
         exc.retval = 0.0;
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {
@@ -505,7 +505,7 @@ double func_002E8C28(double y, double x)
         exc.err = 0;
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {
@@ -539,7 +539,7 @@ double func_002E8D40(double x, double y)
         }
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {
@@ -576,7 +576,7 @@ double func_002E8E60(double x, double y)
             exc.retval = x;
             if (D_00577B88 == 2) {
                 exc.retval = 1.0;
-            } else if (!func_002E7E98((V128 *)&exc)) {
+            } else if (!matherr((V128 *)&exc)) {
                 func_002ED118()->_errno = 33;
             }
             if (exc.err != 0) {
@@ -597,7 +597,7 @@ double func_002E8E60(double x, double y)
             exc.retval = 0.0;
             if (D_00577B88 != 0) {
                 exc.retval = 1.0;
-            } else if (!func_002E7E98((V128 *)&exc)) {
+            } else if (!matherr((V128 *)&exc)) {
                 func_002ED118()->_errno = 33;
             }
             if (exc.err != 0) {
@@ -618,7 +618,7 @@ double func_002E8E60(double x, double y)
             }
             if (D_00577B88 == 2) {
                 func_002ED118()->_errno = 33;
-            } else if (!func_002E7E98((V128 *)&exc)) {
+            } else if (!matherr((V128 *)&exc)) {
                 func_002ED118()->_errno = 33;
             }
             if (exc.err != 0) {
@@ -642,7 +642,7 @@ double func_002E8E60(double x, double y)
             }
             if (D_00577B88 == 2) {
                 func_002ED118()->_errno = 33;
-            } else if (!func_002E7E98((V128 *)&exc)) {
+            } else if (!matherr((V128 *)&exc)) {
                 func_002ED118()->_errno = 33;
             }
             if (exc.err != 0) {
@@ -658,19 +658,19 @@ double func_002E8E60(double x, double y)
             if (D_00577B88 == 0) {
                 exc.retval = 3.40282346638528859812e+38;
                 y = func_002EBC70(y, 0.5);
-                if (func_002EC198(x, 0.0) < 0 && func_002EC198(func_002E7EC0(y), y) != 0) {
+                if (func_002EC198(x, 0.0) < 0 && func_002EC198(rint(y), y) != 0) {
                     exc.retval = -3.40282346638528859812e+38;
                 }
             } else {
                 exc.retval = D_00577B80[0];
                 y = func_002EBC70(y, 0.5);
-                if (func_002EC198(x, 0.0) < 0 && func_002EC198(func_002E7EC0(y), y) != 0) {
+                if (func_002EC198(x, 0.0) < 0 && func_002EC198(rint(y), y) != 0) {
                     exc.retval = func_002EBC08(0.0, D_00577B80[0]);
                 }
             }
             if (D_00577B88 == 2) {
                 func_002ED118()->_errno = 34;
-            } else if (!func_002E7E98((V128 *)&exc)) {
+            } else if (!matherr((V128 *)&exc)) {
                 func_002ED118()->_errno = 34;
             }
             if (exc.err != 0) {
@@ -688,7 +688,7 @@ double func_002E8E60(double x, double y)
         exc.retval = 0.0;
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 34;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 34;
         }
         if (exc.err != 0) {
@@ -720,7 +720,7 @@ double func_002E9290(double x)
         }
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {
@@ -732,13 +732,13 @@ double func_002E9290(double x)
     }
 }
 
-float func_002E93A0(float x)
+float acosf(float x)
 {
     float z;
     LibmException exc;
 
     z = func_002E4A78(x);
-    if (D_00577B88 == -1 || func_002E8838(x)) {
+    if (D_00577B88 == -1 || isnanf(x)) {
         return z;
     }
     if (func_002E8730(x) > 1.0f) {
@@ -749,7 +749,7 @@ float func_002E93A0(float x)
         exc.retval = 0.0;
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {
@@ -767,7 +767,7 @@ float func_002E94A0(float y, float x)
     LibmException exc;
 
     z = func_002E4EA8(y, x);
-    if (D_00577B88 == -1 || func_002E8838(x) || func_002E8838(y)) {
+    if (D_00577B88 == -1 || isnanf(x) || isnanf(y)) {
         return z;
     }
     if (x == 0.0f && y == 0.0f) {
@@ -779,7 +779,7 @@ float func_002E94A0(float y, float x)
         exc.err = 0;
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {
@@ -791,13 +791,13 @@ float func_002E94A0(float y, float x)
     }
 }
 
-float func_002E95C8(float x, float y)
+float fmodf(float x, float y)
 {
     float z;
     LibmException exc;
 
     z = func_002E5190(x, y);
-    if (D_00577B88 == -1 || func_002E8838(y) || func_002E8838(x)) {
+    if (D_00577B88 == -1 || isnanf(y) || isnanf(x)) {
         return z;
     }
     if (y == 0.0f) {
@@ -813,7 +813,7 @@ float func_002E95C8(float x, float y)
         }
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {
@@ -831,7 +831,7 @@ float func_002E9708(float x)
     LibmException exc;
 
     z = func_002E57C0(x);
-    if (D_00577B88 == -1 || func_002E8838(x)) {
+    if (D_00577B88 == -1 || isnanf(x)) {
         return z;
     }
     if (x < 0.0f) {
@@ -846,7 +846,7 @@ float func_002E9708(float x)
         }
         if (D_00577B88 == 2) {
             func_002ED118()->_errno = 33;
-        } else if (!func_002E7E98((V128 *)&exc)) {
+        } else if (!matherr((V128 *)&exc)) {
             func_002ED118()->_errno = 33;
         }
         if (exc.err != 0) {

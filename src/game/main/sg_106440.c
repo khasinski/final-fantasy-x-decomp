@@ -35,8 +35,8 @@ V128 *Sg_GetLightPos(s32 unused, V128 *dst)
 
 void Sg_InitLight(void)
 {
-    func_002DD5A8(&D_00303650, &D_003035F0, &D_00303600, &D_00303610, &D_00303620);
-    func_002DD4E8(&D_0057E970, &D_003035C0, &D_003035D0, &D_003035E0);
+    sceVu0LightColorMatrix(&D_00303650, &D_003035F0, &D_00303600, &D_00303610, &D_00303620);
+    sceVu0NormalLightMatrix(&D_0057E970, &D_003035C0, &D_003035D0, &D_003035E0);
 }
 
 void Sg_LightSetDir(int i, void *v)
@@ -54,7 +54,7 @@ void Sg_LightSetDir(int i, void *v)
         D_003035E0 = *in;
         break;
     }
-    func_002DD4E8(&D_0057E970, &D_003035C0, &D_003035D0, &D_003035E0);
+    sceVu0NormalLightMatrix(&D_0057E970, &D_003035C0, &D_003035D0, &D_003035E0);
 }
 
 void Sg_LightGetDir(int i, V128 *v)
@@ -91,7 +91,7 @@ s32 Sg_LightSetColor(int i, void *v)
         D_00303620 = *in;
         break;
     }
-    func_002DD5A8(&D_00303650, &D_003035F0, &D_00303600, &D_00303610, &D_00303620);
+    sceVu0LightColorMatrix(&D_00303650, &D_003035F0, &D_00303600, &D_00303610, &D_00303620);
 }
 
 void Sg_LightGetColor(int i, void *v)
@@ -159,13 +159,13 @@ void Sg_LightSetChr(SgLight106810 *p)
     V128 v3;
     int f = p->b194;
 
-    func_002DD4E8(
+    sceVu0NormalLightMatrix(
         &D_0057E970,
         (v0 = (f & 1) ? p->v3C0 : D_003035C0, &v0),
         (v1 = (f & 2) ? p->v3D0 : D_003035D0, &v1),
         (v2 = (f & 4) ? p->v3E0 : D_003035E0, &v2)
     );
-    func_002DD5A8(
+    sceVu0LightColorMatrix(
         &D_00303650,
         (v0 = (f & 1) ? p->v380 : D_003035F0, &v0),
         (v1 = (f & 2) ? p->v390 : D_00303600, &v1),

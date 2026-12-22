@@ -120,6 +120,7 @@ def corpus_tokens():
     """(identifiers of the code in the rename scope: C/asm without comments and strings, config files;
         `_`-bounded parts of every identifier anywhere in the rename scope, comments and C strings included)"""
     code, raw = set(), set()
+    global INNER_PARTS
     for f in tree_files():
         if "/build/ee_asm/" in f:
             continue
@@ -129,8 +130,11 @@ def corpus_tokens():
             t = strip_c(t)
         code.update(re.findall(r"[A-Za-z_]\w*", t))
     allp = set()
+    INNER_PARTS = set()
     for tok in raw:
-        allp |= parts(tok)
+        ps = parts(tok)
+        allp |= ps
+        INNER_PARTS |= ps - {tok}
     return code, allp
 
 
@@ -198,7 +202,7 @@ def plan(verbose=True):
                 if addr < 0x100420:
                     skip("crt0"); continue
                 unit = "asm/text"
-            elif r["source"] == "ico" and unit and unit.startswith("sdk/"):
+            elif r["source"] in ("ico", "scedb") and unit and unit.startswith("sdk/"):
                 pass        # Sony library names from ICO's retail link map (docs/NAMES.md)
             elif addr >= GAME_END or not unit or not unit.startswith("game/"):
                 skip("sdk-region"); continue
@@ -210,7 +214,7 @@ def plan(verbose=True):
             skip("reserved-or-builtin"); continue
         if len(name) < 3 or SPLAT.fullmatch(name) or re.match(r"^(?:func|D|jtbl|piece|L)_[0-9A-Fa-f]+$", name):
             skip("reserved-or-builtin"); continue
-        if name.lower().startswith("sce") and r["source"] != "ico":
+        if name.lower().startswith("sce") and r["source"] not in ("ico", "scedb"):
             skip("sdk-name"); continue
         if re.match(r"FFX(?:Vu0|Samp0)", name):
             # Switch names of the VU0 helpers before libpad; on the PS2 they are probably Sony libvu0
@@ -226,8 +230,9 @@ def plan(verbose=True):
             skip("case-collision"); continue
         if name in toks:
             skip("collision"); continue
-        if name in allparts:
+        if name in allparts and (r["source"] != "scedb" or name in INNER_PARTS):
             # only in a comment, or as part of a longer identifier: a --revert could not tell it apart
+            # (Sony library names that a comment already mentions are let through: only that comment would change)
             skip("collision-comment-or-part"); continue
         if lower_toks.get(name.lower(), set()) - {name}:
             skip("case-collision"); continue
@@ -314,6 +319,8 @@ def injective(mapping):
     img = collections.defaultdict(set)
     for tok in toks:
         img[SPLAT.sub(lambda m: mapping.get(m.group(1), m.group(1)), tok)].add(tok)
+    code = corpus_tokens()[0]       # a name that so far is only in a comment is no identifier
+    img = {k: {x for x in v if x != k or k in code} for k, v in img.items()}
     bad = {k: v for k, v in img.items() if len(v) > 1}
     if bad:
         raise SystemExit(f"apply_names: rename would merge identifiers: {list(bad.items())[:5]}")

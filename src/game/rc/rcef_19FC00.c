@@ -93,7 +93,7 @@ void func_0019FE48(RcefMainCtx *o)
 extern float D_006A3970[16];
 extern float D_006A3A70[16];
 extern float D_00313EF0[16];
-void func_002DCF48(void *dst, void *src);
+void sceVu0InversMatrix(void *dst, void *src);
 void MsEffectTerminate(int key);
 
 void rcefScreenShake(RcefMainCtx *o);
@@ -106,9 +106,9 @@ void rcefMainProcRunAfter(RcefMainCtx *o)
     D_006A3924 = o->heap;
     MsCopyCameraMatrix(D_006A3970);
     MsCopyScreenMatrix(D_006A3A70);
-    func_002DD0C0(D_00313EF0, D_006A3970);
+    sceVu0CopyMatrix(D_00313EF0, D_006A3970);
     D_00313EF0[12] = D_00313EF0[13] = D_00313EF0[14] = 0.0f;
-    func_002DCF48(D_00313EF0, D_00313EF0);
+    sceVu0InversMatrix(D_00313EF0, D_00313EF0);
     D_006A3BCC = o->drawBuffer;
     rcefTaskCtrlProc(&sched->head);
     if (rcefTaskCtrlIsEnd(sched) != 0) {
@@ -415,7 +415,7 @@ void *func_001A04D8(int prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha_hi)
 void func_001A06A8(void *priority, void *packet) {
     DmaChannel *temp_16;
 
-    temp_16 = func_002DB6D8(2);
+    temp_16 = sceDmaGetChan(2);
     FlushCache(0);
     sceDmaSend(temp_16, packet);
     sceDmaSync(temp_16, 0, 0);
@@ -581,9 +581,9 @@ void rcefObjInit(void *p)
     o->particleScale[2] = o->particleScale[1] = o->particleScale[0] = 1.0f;
     o->rgba[2] = o->rgba[1] = o->rgba[0] = 1.0f;
     o->rgba[3] = 1.0f;
-    func_002DD128(o->localMatrix);
-    func_002DD128(o->worldMatrix);
-    func_002DD128(o->parentMatrix);
+    sceVu0UnitMatrix(o->localMatrix);
+    sceVu0UnitMatrix(o->worldMatrix);
+    sceVu0UnitMatrix(o->parentMatrix);
     rcefParInit(&o->particle);
     rcefAnimeInit(&o->animation);
     func_001A19F0(&o->draw);
@@ -679,13 +679,13 @@ void rcefObjCalcLocalMatrix(RcefObj *o)
         pRot = rot;
         VU0_SCALE_XYZ_VF31(pRot, angles, k);
     }
-    func_002DD128(m0);
+    sceVu0UnitMatrix(m0);
     rcMat4fSetScaleVec3f((float *)m0, scale);
     if (o->flagsBC & 0x2000) {
         float neg1 = -1.0f;
         float *m1_2;
         u32 ni;
-        func_002DD128(basis.v);
+        sceVu0UnitMatrix(basis.v);
         direction.v[0] = direction.v[1] = direction.v[2] = direction.v[3] = 0.0f;
         op_rt_m_yxz((float *)m2, (float *)m0, pRot, direction.v);
         rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
@@ -708,16 +708,16 @@ void rcefObjCalcLocalMatrix(RcefObj *o)
         rcVec3fNormalize(&basis.rows[0]);
         rcVec3fMul(basis.v[1], basis.v[0], m1_2);
         rcVec3fNormalize(&basis.rows[1]);
-        func_002DCE38(m0, basis.v, m2);
+        sceVu0MulMatrix(m0, basis.v, m2);
     }
     if (o->flagsBC & 0x4000) {
         rot[1] = 0.0f;
         rot[0] = 0.0f;
-        func_002DD128(m3);
+        sceVu0UnitMatrix(m3);
         v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
         op_rt_m_yxz((float *)m3, (float *)m3, pRot, v2);
-        func_002DCE38(m0, m3, m0);
-        func_002DCE38(m0, D_00313EF0, m0);
+        sceVu0MulMatrix(m0, m3, m0);
+        sceVu0MulMatrix(m0, D_00313EF0, m0);
         rot[2] = 0.0f;
     }
     op_rt_m_yxz(o->localMatrix, (float *)m0, pRot, pos);
@@ -742,7 +742,7 @@ void rcefObjCalcWorldMatrix(RcefObj *o)
         rcefObjCalcParentMatrix(o, o->parentMatrix);
         o->flagsBC |= 0x1000;
     }
-    func_002DCE38(o->worldMatrix, o->parentMatrix, o->localMatrix);
+    sceVu0MulMatrix(o->worldMatrix, o->parentMatrix, o->localMatrix);
 }
 
 extern void rcefGetChrMatrix(int, int, float *);
@@ -756,9 +756,9 @@ void rcefObjCalcParentMatrix(RcefObj *o, Vec4 *rows)
 
     if ((o->flagsBC & 6) == 0) {
         if (o->parent != 0) {
-            func_002DD0C0(rows, o->parent->worldMatrix);
+            sceVu0CopyMatrix(rows, o->parent->worldMatrix);
         } else {
-            func_002DD128(rows);
+            sceVu0UnitMatrix(rows);
         }
     } else if (o->flagsBC & 2) {
         rcefGetChrMatrix(o->character, o->optPos, (float *)rows);
@@ -779,7 +779,7 @@ void rcefObjCalcParentMatrix(RcefObj *o, Vec4 *rows)
             rcVec3fMul((float *)rows, direction.v, v1);
             rcVec3fMul((float *)&rows[1], (float *)rows, m2);
         } else {
-            func_002DD128(rows);
+            sceVu0UnitMatrix(rows);
         }
     }
     if (o->flagsBC & 0x10) {
@@ -789,7 +789,7 @@ void rcefObjCalcParentMatrix(RcefObj *o, Vec4 *rows)
         VU0_COPY_VEC_VF31(p1, m3);
         v2[0] = v2[1] = v2[2] = v2[3] = 0.0f;
         v2[1] = -Ch_GetRot(rcefGetChrHandle(o->character)) * 651.89862060546875f - 1024.0f;
-        func_002DD128(rows);
+        sceVu0UnitMatrix(rows);
         op_rt_m_yxz((float *)rows, (float *)rows, v2, p1);
     }
     if (o->flagsBC & 0x40) {
@@ -981,7 +981,7 @@ void rcefParProc(void *b)
         }
         pppSetMatrix(pp);
         if (o->mtx != 0) {
-            func_002DD0C0(D_006A3930, o->mtx);
+            sceVu0CopyMatrix(D_006A3930, o->mtx);
         }
         if ((s = o->scale) != 0) {
             D_006A3BB0.x = s[0] * o->sx;
@@ -1000,8 +1000,8 @@ void rcefParProc(void *b)
         pp->pose.scale[0] = rcVec3fLength(&D_006A3930->basis[0]);
         pp->pose.scale[1] = rcVec3fLength(&D_006A3930->basis[1]);
         pp->pose.scale[2] = rcVec3fLength(&D_006A3930->basis[2]);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
+        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         /* Self-stores of the heap pointer (likely a heap-select macro): reload deletes them, but the %hi base and its
            copy stay allocated across the calls (s4/s8 in the frame). */
         D_006A3924 = D_006A3924;
@@ -1047,8 +1047,8 @@ void rcefAnimeDraw(RcefAnimation *o) {
     float *color;
     int red, green, blue, alpha;
 
-    func_002DCE38(matrix, D_006A3970, o->matrix);
-    func_002DCE38(matrix, D_006A3A70, matrix);
+    sceVu0MulMatrix(matrix, D_006A3970, o->matrix);
+    sceVu0MulMatrix(matrix, D_006A3A70, matrix);
     color = o->color;
     red = (int)(color[0] * 128.0f);
     green = (int)(color[1] * 128.0f);
@@ -1150,8 +1150,8 @@ void func_001A1AB0(RcefDrawObj *effect) {
     float *color;
     s32 r, g, b, a;
 
-    func_002DCE38(transform, D_006A3970, effect->matrix);
-    func_002DCE38(transform, D_006A3A70, transform);
+    sceVu0MulMatrix(transform, D_006A3970, effect->matrix);
+    sceVu0MulMatrix(transform, D_006A3A70, transform);
     color = effect->color;
     r = (s32)(color[0] * 128.0f);
     g = (s32)(color[1] * 128.0f);

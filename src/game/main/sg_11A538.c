@@ -112,12 +112,12 @@ void Sg_SetDBuffDc(int side)
   odd = side & 1;
   if (odd)
   {
-    func_002D9AB0(&D_005804F0.disp[0], 1, w, h, 0, dy);
+    sceGsSetDefDispEnv(&D_005804F0.disp[0], 1, w, h, 0, dy);
     D_005804F0.disp[0].dispfb.bits.FBP = fbp0;
   }
   else
   {
-    func_002D9AB0(&D_005804F0.disp[1], 1, w, h, 0, dy);
+    sceGsSetDefDispEnv(&D_005804F0.disp[1], 1, w, h, 0, dy);
     D_005804F0.disp[1].dispfb.bits.FBP = fbp;
   }
   if (!odd)
@@ -127,8 +127,8 @@ void Sg_SetDBuffDc(int side)
     D_005804F0.page[0].tag.NREG = 1;
     D_005804F0.page[0].tag.PRE = 0;
     D_005804F0.page[0].tag.REGS0 = 0xE;
-    func_002D9EA8(&D_005804F0.page[0].draw[0], 1, w, h, ztest, 0x31);
-    func_002DB460(&D_005804F0.page[0].draw[1], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv(&D_005804F0.page[0].draw[0], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv2(&D_005804F0.page[0].draw[1], 1, w, h, ztest, 0x31);
     D_005804F0.page[0].draw[1].bits.frame.FBP = fbp;
     D_005804F0.page[0].draw[0].bits.frame.FBP = fbp;
     zbp = Sg_VramGetAddrZ() / 2048;
@@ -142,8 +142,8 @@ void Sg_SetDBuffDc(int side)
     D_005804F0.page[1].tag.NREG = 1;
     D_005804F0.page[1].tag.PRE = 0;
     D_005804F0.page[1].tag.REGS0 = 0xE;
-    func_002D9EA8(&D_005804F0.page[1].draw[0], 1, w, h, ztest, 0x31);
-    func_002DB460(&D_005804F0.page[1].draw[1], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv(&D_005804F0.page[1].draw[0], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv2(&D_005804F0.page[1].draw[1], 1, w, h, ztest, 0x31);
     D_005804F0.page[1].draw[1].bits.frame.FBP = 0;
     D_005804F0.page[1].draw[0].bits.frame.FBP = 0;
     zbp = Sg_VramGetAddrZ() / 2048;
@@ -421,12 +421,12 @@ void MsScreenInit(s32, s32);
 void func_00293148();
 void func_00293570();
 s32 SsInitIopSound(int unused);
-void func_002D98A8(s32, s32, s32, s32);
+void sceGsResetGraph(s32, s32, s32, s32);
 void sceGsResetPath();
-int func_002DB700(s32);
-void func_002DC188();
-void func_002DC638();
-void func_002DCAD8();
+int sceDmaReset(s32);
+void sceDevVu0Reset();
+void sceDevVu1Reset();
+void sceDevVif0Reset();
 void func_002DDAE8();
 int scePadInit(s32);
 void func_202C7C8();
@@ -439,26 +439,26 @@ extern DmaChannel *D_00307F4C;
 s32 Sg_MainInit(void) {
     s32 temp_16;
 
-    func_002DCAD8();
-    func_002DC188();
-    func_002DC638();
+    sceDevVif0Reset();
+    sceDevVu0Reset();
+    sceDevVu1Reset();
     func_002DDAE8();
-    func_002DB700(1);
+    sceDmaReset(1);
     MsBattleMemInit();
     MsDebugInfoRead();
     temp_16 = ((CALL_FFXGetVideoMode_INT() ^ 1) != 0) ? 2 : 3;
-    func_002D98A8(0, 1, temp_16, 0);
+    sceGsResetGraph(0, 1, temp_16, 0);
     sceGsResetPath();
-    dmaGif = func_002DB6D8(2);
-    D_00307F48 = func_002DB6D8(0);
-    D_00307F4C = func_002DB6D8(1);
+    dmaGif = sceDmaGetChan(2);
+    D_00307F48 = sceDmaGetChan(0);
+    D_00307F4C = sceDmaGetChan(1);
     func_002DA610(0, 0);
     func_0011A5A0(0);
-    func_002D98A8(0, 1, temp_16, 0);
+    sceGsResetGraph(0, 1, temp_16, 0);
     Sg_SetDBuffDc(1);
     Sg_SetDBuffDc(0);
     FlushCache(0);
-    func_002DB640(&D_005804F0, 0);
+    sceGsSwapDBuffDc(&D_005804F0, 0);
     Sg_DebugFill(-1);
     TkSg_IOPInit();
     SsInitIopSound(0);
@@ -779,7 +779,7 @@ void Sg_MainLoop(void)
     Counters_Snapshot();
     TkSyncV(2);
     D_00307F2C++;
-    func_002DB640(&D_005804F0, D_00307F2C);
+    sceGsSwapDBuffDc(&D_005804F0, D_00307F2C);
     Sg_SetTkAntiXYB(0, 1, 0x80);
     func_0011FC58(&D_005804F0.disp[D_00307F2C & 1]);
     if (func_001577F8() != 0) {

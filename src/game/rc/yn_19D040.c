@@ -45,7 +45,7 @@ void Yn_SeaSetAng(float *a)
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        func_002DD948(obj->angles, a);
+        sceVu0CopyVectorXYZ(obj->angles, a);
     }
 }
 
@@ -66,7 +66,7 @@ void Yn_SeaSetPos(float *a)
 
     obj = Yn_SeaGetWork();
     if (obj != 0) {
-        func_002DD948(obj->position, a);
+        sceVu0CopyVectorXYZ(obj->position, a);
     }
 }
 
@@ -83,12 +83,12 @@ float *Yn_SeaGetPos(void)
 
 void Yn_SeaSetMatrix(void *a)
 {
-    func_002DD0C0(&D_0065FD40, a);
+    sceVu0CopyMatrix(&D_0065FD40, a);
 }
 
 void Yn_SeaResetMatrix(void)
 {
-    func_002DD128(&D_0065FD40);
+    sceVu0UnitMatrix(&D_0065FD40);
 }
 
 struct W3Whole *Yn_SeaGetMatrix(void)

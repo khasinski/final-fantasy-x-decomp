@@ -107,7 +107,7 @@ void eiAbmCalc(void);
 
 /* also declared in s0.h / r0.h / q5.h (headers these chunks do not include) */
 int sceGsSetDefLoadImage(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s16 g);
-int func_002DAC50(void *packet, void *src);
+int sceGsExecLoadImage(void *packet, void *src);
 void *func_001F6F88(void *list, int a, int b, int c, int d);
 
 extern s16 D_0032628C;

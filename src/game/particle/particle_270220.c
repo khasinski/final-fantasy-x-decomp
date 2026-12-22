@@ -229,7 +229,7 @@ void pppEiWindFun(ScriptWork *base, ConeForceKey *k, T6_PrEnt *ctx)
     }
 }
 
-extern float func_002DCEA0(void *, void *);
+extern float sceVu0InnerProduct(void *, void *);
 
 typedef struct ConeForceEvent {
     s32 frameTime;
@@ -278,7 +278,7 @@ void pppEiWfacc(ScriptWork *base, ConeForceEvent *param, T6_PrEnt *ctx)
                      : "r"(vec)
                      : "memory");
     if (dist < cone->radius) {
-        dot = func_002DCEA0(&cone->direction.vector, vec);
+        dot = sceVu0InnerProduct(&cone->direction.vector, vec);
         if (dot > cone->minDot) {
             float t1 = (dot - cone->minDot) / (1.0f - cone->minDot);
             float t2 = (cone->radius - dist) / cone->radius;

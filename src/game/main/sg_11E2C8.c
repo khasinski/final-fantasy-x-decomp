@@ -267,9 +267,9 @@ void Sg_DbDraw(void)
     u8 *p;
 
     if (ffx_debugmode) {
-        func_002DD128(m);
+        sceVu0UnitMatrix(m);
         p = (u8 *)func_00106430();
-        func_002DCE38(m, p, func_00106420());
+        sceVu0MulMatrix(m, p, func_00106420());
         p = D_00580934;
         *p = 0;
         Sg_GsSetPacket(Sg_PacketGetPtr());
@@ -296,7 +296,7 @@ void Sg_DbDraw(void)
                 v[2] = *(float *)(p + 12);
                 v[3] = 1.0f;
                 p += 0x10;
-                func_002DD900(out, m, v, 0);
+                sceVu0RotTransPers(out, m, v, 0);
                 Sg_GsXYZF2L(out[0], out[1], out[2]);
                 break;
             }

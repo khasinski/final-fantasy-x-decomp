@@ -741,7 +741,7 @@ void MsBattleSpecial(void)
         tr[1] = -13.3f;
         tr[2] = -12.0f;
         tr[3] = 1.0f;
-        func_002DD128(mat);
+        sceVu0UnitMatrix(mat);
         MsRotMatrixY(mat, mat, -rot[1]);
         MsRotMatrixZ(mat, mat, -rot[2]);
         MsRotMatrixX(mat, mat, -rot[0]);
@@ -808,11 +808,11 @@ void MsSpecialChrMatrix(float *rot, float unused)
             }
             Ch_GetPos(ch, &pos[0], &pos[1], &pos[2]);
             m = D_00662D28->chrMatrix[i];
-            func_002DD128(tmp);
+            sceVu0UnitMatrix(tmp);
             MsRotMatrixZ(tmp, tmp, rot[2]);
             MsRotMatrixX(tmp, tmp, rot[0]);
             MsApplyMatrix(pos, tmp, pos);
-            func_002DD128(m);
+            sceVu0UnitMatrix(m);
             m[0] = (float)(c->f60 * 0.01);
             m[5] = (float)(c->f64 * 0.01);
             m[10] = (float)(c->f68 * 0.01);
@@ -834,7 +834,7 @@ void MsTransSpPos(int a, float *pos) {
 
     switch (D_00317306) {
     case 1:
-        func_002DD128(mat);
+        sceVu0UnitMatrix(mat);
         pos[1] -= D_00662D28->f844;
         if (a != 0) {
             MsRotMatrixX(mat, mat, -D_00662D28->f800);

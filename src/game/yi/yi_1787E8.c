@@ -143,11 +143,11 @@ int func_00178800(const u8 *str, int x0, int y0, int center, const u8 *rgba)
             }
 
             FlushCache(0);
-            sceDmaSync(func_002DB6D8(2), 0, 0x100);
+            sceDmaSync(sceDmaGetChan(2), 0, 0x100);
             func_002DA610(0, 0);
-            sceDmaSendN(func_002DB6D8(2), pkt, p - pkt);
+            sceDmaSendN(sceDmaGetChan(2), pkt, p - pkt);
             func_002DA610(0, 0);
-            sceDmaSync(func_002DB6D8(2), 0, 0x1000);
+            sceDmaSync(sceDmaGetChan(2), 0, 0x1000);
             str++;
             x += 8;
         }
@@ -260,11 +260,11 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
             }
 
             FlushCache(0);
-            sceDmaSync(func_002DB6D8(2), 0, 0x100);
+            sceDmaSync(sceDmaGetChan(2), 0, 0x100);
             func_002DA610(0, 0);
-            sceDmaSendN(func_002DB6D8(2), pkt, p - pkt);
+            sceDmaSendN(sceDmaGetChan(2), pkt, p - pkt);
             func_002DA610(0, 0);
-            sceDmaSync(func_002DB6D8(2), 0, 0x1000);
+            sceDmaSync(sceDmaGetChan(2), 0, 0x1000);
             str++;
             x += 8;
             cur_col++;
@@ -289,7 +289,7 @@ extern const YiColor D_0056C3E0;
 
 extern int func_002F46B0(char *buf, const char *fmt, char *ap);
 extern void sceGsResetPath(void);
-extern int func_002DE228(int port, int slot, u8 *buf);
+extern int scePadRead(int port, int slot, u8 *buf);
 extern void func_002EA328(int status) __attribute__((noreturn));
 
 #define YI_VA_START(ap, last) \
@@ -367,7 +367,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   func_002EF240(D_0056C348);
   func_002EF240(D_0056C360, file);
   func_002EF240(D_0056C370);
-  func_002F4680(fmt, ap); /* original bug: ap is used before va_start */
+  vprintf(fmt, ap); /* original bug: ap is used before va_start */
   func_002EF240(D_0056C388);
   for (i = 0x77; i >= 0; i--)
   {
@@ -380,7 +380,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   func_002EF240(D_0056C348);
   func_002EF240(D_0056C360, file);
   func_002EF240(D_0056C370);
-  func_002F4680(fmt, ap);
+  vprintf(fmt, ap);
   func_002EF240(D_0056C388);
   if (D_0030E9E0 == 0)
   {
@@ -442,11 +442,11 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   n = p - pkt;
   pkt->w[0] |= n - 1;
   FlushCache(0);
-  sceDmaSync(func_002DB6D8(2), 0, 0x100);
+  sceDmaSync(sceDmaGetChan(2), 0, 0x100);
   func_002DA610(0, 0);
-  sceDmaSendN(func_002DB6D8(2), pkt, n);
+  sceDmaSendN(sceDmaGetChan(2), pkt, n);
   func_002DA610(0, 0);
-  sceDmaSync(func_002DB6D8(2), 0, 0x100);
+  sceDmaSync(sceDmaGetChan(2), 0, 0x100);
   yiPrintGs(D_0056C3B0, cx, cy - 0xB8, 0x2E, 1, 1, (u8 *) (&fg));
   clear.r = 0;
   clear.g = 0;
@@ -474,7 +474,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
 
     while (1)
     {
-      if (func_002DE228(0, 0, pad) > 0)
+      if (scePadRead(0, 0, pad) > 0)
       {
         key = ((pad[2] << 8) | pad[3]) ^ 0xFFFF;
       }
@@ -574,7 +574,7 @@ void func_00179A10(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
     buf[0].w[0] |= n - 1;
     FlushCache(0);
     func_002DA610(0, 0);
-    sceDmaSendN(func_002DB6D8(2), buf, n);
+    sceDmaSendN(sceDmaGetChan(2), buf, n);
 }
 
 

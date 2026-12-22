@@ -30,7 +30,7 @@ void pppDrawShapeCameraDisPosCon(T6_PObj *o, T6_PrEnt *ctx)
     T6_PLife *life = *o->life;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
-    func_002DD128(s->matrix);
+    sceVu0UnitMatrix(s->matrix);
     s->delay = 0;
     s->next = 0;
     s->parts = 0;
@@ -129,11 +129,11 @@ void func_00277188(Particle *p, PtEmitterB *k, T6_PSysB *s)
     p->scaleStep.w = 0.0f;
     VU0_STORE_UNIT_W(&p->rotation);
     KeVecAddRandom(&p->rotation.x, k->rotationRange, 0);
-    func_002DD128(p->transform);
+    sceVu0UnitMatrix(p->transform);
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void func_002DCF48(void *, void *);
+void sceVu0InversMatrix(void *, void *);
 
 void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt *ctx)
 {
@@ -145,7 +145,7 @@ void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt 
         s->delay--;
         return;
     }
-    func_002DCF48(mat, D_006A3970);
+    sceVu0InversMatrix(mat, D_006A3970);
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
         func_00277188(p, k, s);
@@ -202,21 +202,21 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
-    func_002DD0C0(mF0, D_006A3970);
+    sceVu0CopyMatrix(mF0, D_006A3970);
     mF0[3][2] = zero;
     mF0[3][1] = zero;
     mF0[3][0] = zero;
-    func_002DCF48(mF0, mF0);
-    func_002DD0C0(m170, D_006A3930);
-    func_002DCEC8(m170[0], m170[0]);
-    func_002DCEC8(m170[1], m170[1]);
-    func_002DCEC8(m170[2], m170[2]);
+    sceVu0InversMatrix(mF0, mF0);
+    sceVu0CopyMatrix(m170, D_006A3930);
+    sceVu0Normalize(m170[0], m170[0]);
+    sceVu0Normalize(m170[1], m170[1]);
+    sceVu0Normalize(m170[2], m170[2]);
     m170[3][2] = zero;
     m170[3][1] = zero;
     m170[3][0] = zero;
-    func_002DCF48(m170, m170);
-    func_002DCE38(mF0, m170, mF0);
-    func_002DD128(m170);
+    sceVu0InversMatrix(m170, m170);
+    sceVu0MulMatrix(mF0, m170, mF0);
+    sceVu0UnitMatrix(m170);
     if (k->draw.local.scale.x != zero || k->draw.local.scale.y != zero || k->draw.local.scale.z != zero) {
         m170[0][0] = k->draw.local.scale.x;
         m170[1][1] = k->draw.local.scale.y;
@@ -229,7 +229,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
     m170[3][0] = k->draw.local.translation.x;
     m170[3][1] = k->draw.local.translation.y;
     m170[3][2] = k->draw.local.translation.z;
-    func_002DD128(m130);
+    sceVu0UnitMatrix(m130);
     VU0_MUL_MATRIX(m1B0, D_006A3A70, D_006A3970);
     VU0_MUL_MATRIX(m1F0, m1B0, D_006A3930);
     part = s->parts;
@@ -243,7 +243,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
         if (part->flags & 1) {
             shape = shapePacketAt(data, (part->frame + data->frames)->offset);
             MMI_MUL_COLOR(shapeWork.draw.color.channel, &s->colors[part->age], ppvMng->scale);
-            func_002DD128(mB0);
+            sceVu0UnitMatrix(mB0);
             mB0[0][0] = part->scale.x;
             mB0[1][1] = part->scale.y;
             mB0[2][2] = part->scale.z;
@@ -303,7 +303,7 @@ void pppShapeCameraDisPosStep(PtEmitterB *e, PtOwnerB *o)
             p->vel.x += e->acceleration.x;
             p->vel.y += e->acceleration.y;
             p->vel.z += e->acceleration.z;
-            func_002DD020(&p->position, &p->position, &p->vel);
+            sceVu0AddVector(&p->position, &p->position, &p->vel);
             p->scaleStep.x += e->scaleAccel.x;
             p->scaleStep.y += e->scaleAccel.y;
             p->scaleStep.z += e->scaleAccel.z;

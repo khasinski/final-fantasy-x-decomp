@@ -310,7 +310,7 @@ int opus_end_all_sub(int a);
 void op_et_astatus_effect_off(Chr *key);
 Chr *opd_target_handle_by_index(); /* DEBT(TYPE): asm reads (int a); func_0029B6xx calls it without arguments, opu_en_lock passes 0 */
 int op_oef2_tex_clut_cue_check(int a);
-void func_002DD038(Vec4 *out, Vec4 *a, Vec4 *b);
+void sceVu0SubVector(Vec4 *out, Vec4 *a, Vec4 *b);
 void func_206C380(void);
 void func_206C3B8(int a);
 int func_206C3F8(s32 used, s32 capacity, s32 label);
@@ -570,23 +570,23 @@ void SndExecMusicClearQue(s32 a, s32 b);
 void SndStatusUpdate(void);
 s32 func_002D6730(void);
 void SndClearFootSepWork(s32 a); /* callee asm reads no argument register (unused parameter); C callers c_2D6260.c:172,c_2D6260.c:183 pass 1 */
-void func_002DCEC8(void *a, void *b);
-s32 func_002DDED8(s32 port, s32 slot, PadBuffer *buf);
+void sceVu0Normalize(void *a, void *b);
+s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf);
 s32 scePadInfoAct(s32 a, s32 b, s32 c, s32 d);
 float func_002E8648(float x); /* newlib libm cosf (sf_cos.c) */
 float func_002E89C0(float x); /* newlib libm sinf (sf_sin.c) */
 float func_002E8AB0(float x); /* newlib libm tanf (sf_tan.c) */
 float func_002E94A0(float y, float x);
-void func_002F81F0(s32 tid); /* DeleteThread */
-void func_002F8230(s32 tid); /* TerminateThread */
-s32 func_002F82D0(void); /* GetThreadId */
-s32 func_002F82E0(s32 tid, ThreadParam *p); /* ReferThreadStatus */
+void DeleteThread(s32 tid); /* DeleteThread */
+void TerminateThread(s32 tid); /* TerminateThread */
+s32 GetThreadId(void); /* GetThreadId */
+s32 ReferThreadStatus(s32 tid, ThreadParam *p); /* ReferThreadStatus */
 s32 CreateSema(SemaParam *p);
-s32 func_002F83F0(s32 sema); /* DeleteSema */
-s32 func_002F8400(s32 sema); /* SignalSema */
-s32 func_002F8410(s32 sema); /* iSignalSema (EE syscall -0x43) */
-s32 func_002F8420(s32 sema); /* WaitSema (EE syscall 0x44); PollSema is func_002F8430 (0x45) */
-s32 func_002F8450(s32 sema, SemaParam *p); /* ReferSemaStatus */
+s32 DeleteSema(s32 sema); /* DeleteSema */
+s32 SignalSema(s32 sema); /* SignalSema */
+s32 iSignalSema(s32 sema); /* iSignalSema (EE syscall -0x43) */
+s32 WaitSema(s32 sema); /* WaitSema (EE syscall 0x44); PollSema is PollSema (0x45) */
+s32 ReferSemaStatus(s32 sema, SemaParam *p); /* ReferSemaStatus */
 void func_20662E8(s32 a);
 void func_20663D0(s32 a);
 void func_2066450(s32 a);

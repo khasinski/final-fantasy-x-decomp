@@ -17,7 +17,7 @@ void func_0026CCE8(ScriptWork *base, int a, T6_PrEnt *ctx)
     R6Vec3 *trans = SLOT_WORK(R6Vec3, base, ctx, 0);
     R6Vec3 *scale = SLOT_WORK(R6Vec3, base, ctx, 1);
 
-    func_002DD128(base->m10);
+    sceVu0UnitMatrix(base->m10);
     base->m10[0].x = scale->x;
     base->m10[1].y = scale->y;
     base->m10[2].z = scale->z;
@@ -57,7 +57,7 @@ void func_0026CD70(ScriptWork *base, ParentTransformKey *key) {
 void func_0026CDC0(ScriptWork *o, PropertyEvent *unused, T6_PrEnt *ctx) {
     R6Vec3 *w = SLOT_WORK(R6Vec3, o, ctx, 0);
 
-    func_002DD128(o->m10);
+    sceVu0UnitMatrix(o->m10);
     o->position.vector.x = w->x;
     o->position.vector.y = w->y;
     o->position.vector.z = w->z;
@@ -72,7 +72,7 @@ void pppChrSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[0][0] = D_006A3BB0.x + D_006A3BB0.x * k->factor;
     if (k->limit < m[0][0]) {
         m[0][0] = k->limit;
@@ -82,20 +82,20 @@ void pppChrSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
-    func_002DCE38(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->m10, m, o->m10);
 }
 
 void pppChrSclXZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[0][0] = D_006A3BB0.x + D_006A3BB0.x * k->factor;
     if (k->limit < m[0][0]) {
         m[0][0] = k->limit;
     }
     m[2][2] = m[0][0];
-    func_002DCE38(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->m10, m, o->m10);
 }
 
 extern float D_006A3BB4;
@@ -104,73 +104,73 @@ void pppChrSclYMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[1][1] = D_006A3BB4 + D_006A3BB4 * k->factor;
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
-    func_002DCE38(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->m10, m, o->m10);
 }
 
 void pppChrYSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[1][1] = D_006A3BB4 + D_006A3BB4 * k->factor;
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
     m[0][0] = m[1][1] = m[2][2];
-    func_002DCE38(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->m10, m, o->m10);
 }
 
 void pppChrXSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[0][0] = D_006A3BB0.x + D_006A3BB0.x * k->factor;
     if (k->limit < m[0][0]) {
         m[0][0] = k->limit;
     }
     m[1][1] = m[2][2] = m[0][0];
-    func_002DCE38(o->m10, m, o->m10);
+    sceVu0MulMatrix(o->m10, m, o->m10);
 }
 
 void func_0026D0A0(ScriptWork *p) {
-    func_002DCE38(p->m50, &D_006A3AB0, p->m10);
+    sceVu0MulMatrix(p->m50, &D_006A3AB0, p->m10);
 }
 
 void func_0026D0B8(ScriptWork *o)
 {
     T6_ColMgr *mgr = ppvMng;
 
-    func_002DD068(o->m50[0], &o->m10[0], mgr->pose.scale[0]);
-    func_002DD068(o->m50[1], &o->m10[1], mgr->pose.scale[1]);
-    func_002DD068(o->m50[2], &o->m10[2], mgr->pose.scale[2]);
-    func_002DCE08(o->m50[3], D_006A39B0, &o->position.vector);
-    func_002DCE38(o->m50, D_006A3A70, o->m50);
+    sceVu0ScaleVector(o->m50[0], &o->m10[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(o->m50[1], &o->m10[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(o->m50[2], &o->m10[2], mgr->pose.scale[2]);
+    sceVu0ApplyMatrix(o->m50[3], D_006A39B0, &o->position.vector);
+    sceVu0MulMatrix(o->m50, D_006A3A70, o->m50);
 }
 
-extern void func_002DD050(void *dst, void *a, void *b);
+extern void sceVu0MulVector(void *dst, void *a, void *b);
 
 void pppDrawMatrixNoRot(ScriptWork *o)
 {
     T6_ColMgr *mgr = ppvMng;
 
-    func_002DD068(o->m50[0], &o->m10[0], mgr->pose.scale[0]);
-    func_002DD068(o->m50[1], &o->m10[1], mgr->pose.scale[1]);
-    func_002DD068(o->m50[2], &o->m10[2], mgr->pose.scale[2]);
-    func_002DD050(o->m50[3], &o->position.vector, mgr->pose.scale);
+    sceVu0ScaleVector(o->m50[0], &o->m10[0], mgr->pose.scale[0]);
+    sceVu0ScaleVector(o->m50[1], &o->m10[1], mgr->pose.scale[1]);
+    sceVu0ScaleVector(o->m50[2], &o->m10[2], mgr->pose.scale[2]);
+    sceVu0MulVector(o->m50[3], &o->position.vector, mgr->pose.scale);
     o->m50[3][0] += D_006A39B0[3].x;
     o->m50[3][1] += D_006A39B0[3].y;
     o->m50[3][2] += D_006A39B0[3].z;
-    func_002DCE38(o->m50, D_006A3A70, o->m50);
+    sceVu0MulMatrix(o->m50, D_006A3A70, o->m50);
 }
 
 extern char D_006A3A00[];
-extern void func_002DCE80(void *d, void *a, void *b);
+extern void sceVu0OuterProduct(void *d, void *a, void *b);
 
 void pppDrawMatrixWoodSta(void) {
     float b[4];
@@ -184,21 +184,21 @@ void pppDrawMatrixWoodSta(void) {
     a[0] = base[1].x;
     a[1] = base[1].y;
     a[2] = base[1].z;
-    func_002DCEC8(a, a);
+    sceVu0Normalize(a, a);
     o = (u_long128 *)D_006A3A00;
     *o = *(u_long128 *)a;
     b[0] = a[1];
     b[1] = -a[0];
     b[2] = 0;
     b[3] = 0;
-    func_002DCEC8(b, b);
+    sceVu0Normalize(b, b);
     q = o - 1;
     q[0] = *(u_long128 *)b;
-    func_002DCE80(c, b, a);
-    func_002DCEC8(c, c);
+    sceVu0OuterProduct(c, b, a);
+    sceVu0Normalize(c, c);
     q[3] = *(u_long128 *)&D_006A39B0[3];
     q[2] = *(u_long128 *)c;
-    func_002DCE38(D_006A3AF0, D_006A3A70, q);
+    sceVu0MulMatrix(D_006A3AF0, D_006A3A70, q);
 }
 
 typedef union {
@@ -212,13 +212,13 @@ void pppDrawMatrixWood(ScriptWorkRows *storage)
     T6_ColMgr *manager = ppvMng;
     float (*output)[4] = work->m50;
 
-    func_002DD068(output, &work->m10[0], manager->pose.scale[0]);
-    func_002DD068(work->m50[1], &work->m10[1], manager->pose.scale[1]);
-    func_002DD068(work->m50[2], &work->m10[2], manager->pose.scale[2]);
+    sceVu0ScaleVector(output, &work->m10[0], manager->pose.scale[0]);
+    sceVu0ScaleVector(work->m50[1], &work->m10[1], manager->pose.scale[1]);
+    sceVu0ScaleVector(work->m50[2], &work->m10[2], manager->pose.scale[2]);
     storage->rows[offsetof(ScriptWork, m50[3]) / sizeof(u_long128)] =
         storage->rows[offsetof(ScriptWork, position) / sizeof(u_long128)];
-    func_002DCE38(output, D_006A3AF0, output);
-    func_002DCE08(work->m50[3], D_006A3AB0, &work->position.vector);
+    sceVu0MulMatrix(output, D_006A3AF0, output);
+    sceVu0ApplyMatrix(work->m50[3], D_006A3AB0, &work->position.vector);
 }
 
 void func_0026D3A8(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)

@@ -133,8 +133,8 @@ R2AnimFrame *rcbgLayerAnimStep(R2Anim *a);
 #endif
 void rcbgLayerMoveProc(W3Voice *v);
 
-void func_002DCE08(void *out, void *m, void *in);
-void func_002DD0E8(void *out, void *in);
+void sceVu0ApplyMatrix(void *out, void *m, void *in);
+void sceVu0FTOI4Vector(void *out, void *in);
 
 void rcbgTrxSetRegsAlloc(void *o, short a, short b, short c, short d, short e, short f, short g, int x);
 void rcbgPalAlloc(RcPaletteAnimation *b, int n);

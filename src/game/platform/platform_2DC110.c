@@ -17,7 +17,7 @@ typedef struct Vu0RegisterState {
     u16 vi[16];
 } Vu0RegisterState;
 
-u32 func_002DC110(volatile u32 *p) /* volatile: DMA CHCR register (HW MMIO) */
+u32 sceDmaPause(volatile u32 *p) /* volatile: DMA CHCR register (HW MMIO) */
 {
     u32 old;
 
@@ -30,7 +30,7 @@ u32 func_002DC110(volatile u32 *p) /* volatile: DMA CHCR register (HW MMIO) */
     return old;
 }
 
-u32 func_002DC158(u32 *p, u32 v)
+u32 sceDmaRestart(u32 *p, u32 v)
 {
     u32 old = *p;
 
@@ -38,7 +38,7 @@ u32 func_002DC158(u32 *p, u32 v)
     return (old >> 8) & 1;
 }
 
-int func_002DC170(void)
+int sceDevVu0CheckBusy(void)
 {
     u32 v;
 

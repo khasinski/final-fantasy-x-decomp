@@ -54,7 +54,7 @@ void HddKabe_FramePacket(u32 *pkt, int x, int y, int w, int h);
 void hdd_DrawBarSprite(void);
 void hdd_DrawWallSprite(void);
 int sceGsSetDefLoadImage(void *buf, short tbp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h);
-int func_002DAC50(void *buf, void *src);
+int sceGsExecLoadImage(void *buf, void *src);
 
 void TkyiAssert(const char *msg)
 {
@@ -446,7 +446,7 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
     DirListEnt *list;
     char *tmp;
 
-    fd = func_002FDCC0(path);
+    fd = sceDopen(path);
     if (fd < 0) {
         return 1;
     }
@@ -458,7 +458,7 @@ int hdd_WalkInstallDir(char *path, int *cnt, HddInstallEntry *out)
     if (n == 0) {
         return 0;
     }
-    fd = func_002FDCC0(path);
+    fd = sceDopen(path);
     if (fd < 0) {
         return 1;
     }
@@ -967,7 +967,7 @@ int func_00167A30(char *path, int mode)
     int n = 0;
     int fd;
 
-    fd = func_002FDCC0(path);
+    fd = sceDopen(path);
     if (fd < 0) {
         return 0;
     }
@@ -986,7 +986,7 @@ int func_00167AB8(char *path)
     int total = 0;
     int fd;
 
-    fd = func_002FDCC0(path);
+    fd = sceDopen(path);
     if (fd < 0) {
         return 0;
     }
@@ -1389,11 +1389,11 @@ void hdd_HelpPicture(int idx, int tbp)
     }
     sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
-    func_002DAC50(buf, pal);
+    sceGsExecLoadImage(buf, pal);
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(buf, tbp + 4, 2, 0x13, 0, 0, 0x80, 0x80);
     FlushCache(0);
-    func_002DAC50(buf, D_0030E0BC);
+    sceGsExecLoadImage(buf, D_0030E0BC);
     func_002DA610(0, 0);
 }
 
@@ -1426,11 +1426,11 @@ void hdd_WallFrame(int idx, int tbp)
     }
     sceGsSetDefLoadImage(buf, tbp, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
-    func_002DAC50(buf, pal);
+    sceGsExecLoadImage(buf, pal);
     func_002DA610(0, 0);
     sceGsSetDefLoadImage(buf, tbp + 4, 8, 0x13, 0, 0, 0x200, 0x200);
     FlushCache(0);
-    func_002DAC50(buf, D_0030E0BC);
+    sceGsExecLoadImage(buf, D_0030E0BC);
     func_002DA610(i, 0);
 }
 
@@ -1484,7 +1484,7 @@ void func_00168A60(void)
             return;
         }
         pkt = Sg_PacketGetPtr();
-        ch = func_002DB6D8(2);
+        ch = sceDmaGetChan(2);
         HddKabe_FramePacket(pkt, 0, 0, 0x200, 0x1A0);
         FlushCache(0);
         sceDmaSend(ch, pkt);

@@ -20,7 +20,7 @@ typedef struct {
 
 extern IopResetCmd D_795380;
 
-int func_002FFFD0(const char *arg, int mode)
+int sceSifResetIop(const char *arg, int mode)
 {
     SifDmaTransfer dma;
     int i;
@@ -41,7 +41,7 @@ int func_002FFFD0(const char *arg, int mode)
     dma.iopAddress = dst;
     dma.size = sizeof(D_795380);
     dma.attributes.word = SIF_DMA_COMMAND;
-    func_002FABD8(&D_795380, sizeof(D_795380));
+    sceSifWriteBackDCache(&D_795380, sizeof(D_795380));
     sceSifSetReg(4, 0x40000);
     if (sceSifSetDma(&dma, 1) != 0) {
         sceSifSetReg(4, 0x10000);
@@ -53,7 +53,7 @@ int func_002FFFD0(const char *arg, int mode)
     return 0;
 }
 
-int func_00300110(void)
+int sceSifIsAliveIop(void)
 {
     if (sceSifGetReg(4) & 0x10000) {
         return 1;
@@ -61,10 +61,10 @@ int func_00300110(void)
     return 0;
 }
 
-int func_00300138(void)
+int sceSifSyncIop(void)
 {
     if (sceSifGetReg(4) & 0x40000) {
-        func_002F8850();
+        sceResetttyinit();
         return 1;
     }
     return 0;
@@ -73,7 +73,7 @@ int func_00300138(void)
 /*
  * Adapted from the ICO decompilation (third-party code; notice below).
  *
- * func_00300170 (sceSifRebootIop) is adapted from the ICO decompilation's
+ * sceSifRebootIop (sceSifRebootIop) is adapted from the ICO decompilation's
  * sce/libkernl/iopreset.c: renamed to this project's names. The notice
  * applies to this function only; it does not relicense the rest of this
  * file or the repository.
@@ -109,7 +109,7 @@ extern char D_00578D80[];
 void sceSifInitRpc(int);
 void sceSifExitRpc(void);
 
-int func_00300170(const char *img)
+int sceSifRebootIop(const char *img)
 {
     char buf[0x50];
     char *s = D_00578D70;
@@ -132,10 +132,10 @@ int func_00300170(const char *img)
         *q++ = *img++;
     }
     *q = 0;
-    return func_002FFFD0(buf, 0);
+    return sceSifResetIop(buf, 0);
 }
 
-int func_00300280(void)
+int DIntr(void)
 {
     int initialStatus;
     int status;
@@ -152,8 +152,8 @@ int func_00300280(void)
     return initialStatus != 0;
 }
 
-int func_003002C8_(void) __asm__("func_003002C8"); /* the header declares it void; callers that need the result cast */
-int func_003002C8_(void)
+int EIntr_(void) __asm__("EIntr"); /* the header declares it void; callers that need the result cast */
+int EIntr_(void)
 {
     int st;
     __asm__ volatile("mfc0 %0, $12" : "=r"(st));
@@ -162,7 +162,7 @@ int func_003002C8_(void)
     return st != 0;
 }
 
-void func_003002E0(void)
+void supplement_crt0(void)
 {
     SemaParam a;
     SemaParam b;
@@ -175,10 +175,10 @@ void func_003002E0(void)
     D_00568E98 = CreateSema(&b);
 }
 
-void func_00300328(void)
+void _InitSys(void)
 {
-    func_003002E0();
-    func_002F9090();
+    supplement_crt0();
+    InitAlarm();
     func_002F9240();
 }
 

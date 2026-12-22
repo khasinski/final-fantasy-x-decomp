@@ -1505,7 +1505,7 @@ extern u8 D_00591F08[];
 void MovieViewer_ClutUpload(void)
 {
     func_002DA610(0, 0);
-    func_002E25F8();
+    sceIpuInit();
     movieHardWareInit();
     chr_texanim_clut_swizzle(D_0030DDF0, D_00591EC8, 0);
     chr_texanim_clut_swizzle(D_0030DDF0 + 0x40, D_00591F08, 0);
@@ -1877,7 +1877,7 @@ void func_0015FCE8(MovieWork *arg, MovieHeader *hdr)
     arg->wF714C = 0;
     arg->wF7150 = 0;
     arg->wF7148 = 0;
-    func_002E25F8();
+    sceIpuInit();
     movieHardWareInit();
     MovieViewer_TiledUpload((u32)arg->displayTags[0], (u32)arg, psm, w, h, arg->tbp0, fmt, 0);
     MovieViewer_TiledUpload((u32)arg->displayTags[1], (u32)arg, psm, w, h, arg->tbp1, fmt, 0);
@@ -1960,7 +1960,7 @@ void func_0015FCE8(MovieWork *arg, MovieHeader *hdr)
 
 void func_001600B8(void) {
     func_002DA610(0, 0);
-    func_002E25F8();
+    sceIpuInit();
     movieHardWareInit();
 }
 
@@ -1981,7 +1981,7 @@ void func_001600E0(ChrMovieBuf *arg)
     h = hdr->height;
     size = ((w / 16) * (h / 16)) << 10;
     ipu_ctrl = hdr->ipuControl;
-    func_002E25F8();
+    sceIpuInit();
     movieHardWareInit();
     MovieViewer_TiledUpload((u32)arg->state.displayTags, (u32)arg, 0x400, w, h, 0x3400, 0, 0);
     chr_texanim_clut_swizzle(D_00591EC8, D_0030DCF0, 0);

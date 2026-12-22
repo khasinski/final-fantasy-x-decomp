@@ -42,7 +42,7 @@ void (*TkRegistBGThreadFunc(void (*fn)(void)))(void);
 void func_00188450(void *p);
 
 
-void func_002DD0B0(void *a, void *b);
+void sceVu0CopyVector(void *a, void *b);
 
 void TexAnim_SetQword(int *p, int a, long b);
 
@@ -110,7 +110,7 @@ void func_001596C8(int a, int b);
 
 int sceCdGetError(void);
 
-void func_002E25F8(void);
+void sceIpuInit(void);
 
 void movieHardWareInit(void);
 

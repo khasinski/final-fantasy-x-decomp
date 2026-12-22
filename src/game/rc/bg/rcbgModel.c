@@ -31,8 +31,8 @@ void rcbgModelInit(void *p) {
     func_002EF0D0(o->drawState.bytes, 0, 0x70);
     rcBBoxInit(&o->v90);
     o->fB0 = o->fB4 = o->fB8 = o->fBC = 0.0f;
-    func_002DD128(o->matC0);
-    func_002DD128(o->mat100);
+    sceVu0UnitMatrix(o->matC0);
+    sceVu0UnitMatrix(o->mat100);
 }
 
 void func_00195078(void *p) {

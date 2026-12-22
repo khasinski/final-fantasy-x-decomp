@@ -1029,7 +1029,7 @@ void func_002D17F0(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
 
 
 
-void func_002DCEC8(void *a, void *b);
+void sceVu0Normalize(void *a, void *b);
 void op_unit_m_scale(void *m, float a);
 void op_mul_m(void *a, void *b, void *c);
 
@@ -1040,13 +1040,13 @@ void func_002D1AB8(OmdH *p0, OpMdDrawReq *p1, u8 *p2, Vec4 *p3, int p4, u32 p5, 
 
     {
         void *a1;
-        __asm__(""); /* DEBT(ORDER): keeps prologue and first func_002DCEC8 arg setup order */
+        __asm__(""); /* DEBT(ORDER): keeps prologue and first sceVu0Normalize arg setup order */
         a1 = p1->localMatrix;
         m4 = &p3[4];
-        func_002DCEC8(p3, a1);
+        sceVu0Normalize(p3, a1);
     }
-    func_002DCEC8(&p3[1], (Vec4 *)p1->localMatrix + 1);
-    func_002DCEC8(&p3[2], (Vec4 *)p1->localMatrix + 2);
+    sceVu0Normalize(&p3[1], (Vec4 *)p1->localMatrix + 1);
+    sceVu0Normalize(&p3[2], (Vec4 *)p1->localMatrix + 2);
     op_unit_m_scale(m4, (float)p4 * 0.000244140625f);
     op_mul_m(m4, p3, m4);
     __asm__(""); /* DEBT(ORDER): prevents scheduler from hoisting dead 0x70003f00 load into jal delay slot */

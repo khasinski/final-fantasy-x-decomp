@@ -322,7 +322,7 @@ void Ch_DrawReserveCalcNorm(void)
     }
 }
 
-void func_002DCF48(void *dst, void *src);
+void sceVu0InversMatrix(void *dst, void *src);
 void func_00123EC4(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 void func_00123CD8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 void func_00124260(const u16 *records, Vec4 *dst, const Vec4 *matrix);
@@ -357,9 +357,9 @@ void Apply_Envelope(Chr *chr)
 
         if (prev != e->h04) {
             prev = e->h04;
-            func_002DCF48(m1, chr->slots[prev].u90);
+            sceVu0InversMatrix(m1, chr->slots[prev].u90);
         }
-        func_002DCE38(m0, m1, chr->slots[e->h00].u90);
+        sceVu0MulMatrix(m0, m1, chr->slots[e->h00].u90);
         if (e->h06 != 0) {
             func_00123EC4(e->records, chr->ents[e->h02].positions, m0);
         } else {
@@ -429,12 +429,12 @@ void func_00108178(Chr *chr, float a, float b)
 }
 
 extern char D_005695C0[];
-void func_002DD128(void *);
-void func_002DD0C0(void *, void *);
-void func_002DD270(void *, void *, float);
-void func_002DD318(void *, void *, float);
-void func_002DD1C8(void *, void *, float);
-void func_002DCE08(void *, void *, void *);
+void sceVu0UnitMatrix(void *);
+void sceVu0CopyMatrix(void *, void *);
+void sceVu0RotMatrixX(void *, void *, float);
+void sceVu0RotMatrixY(void *, void *, float);
+void sceVu0RotMatrixZ(void *, void *, float);
+void sceVu0ApplyMatrix(void *, void *, void *);
 float Sg_AngleApproach(float, float, float);
 void Ch_ElemCalcQuaternion(ChrSlot *slot);
 
@@ -454,15 +454,15 @@ void Ch_CalcElement(Chr *chr)
     s32 i;
     ChrSlot *slot = &chr->rootBone;
 
-    func_002DD128(slot->u90);
-    func_002DD128(slot->matrix10);
-    func_002DD128(slot->matrix50);
+    sceVu0UnitMatrix(slot->u90);
+    sceVu0UnitMatrix(slot->matrix10);
+    sceVu0UnitMatrix(slot->matrix50);
     if (chr->p1A8 != 0) {
         Chr *parent;
         ChrParam *p;
         float sc;
 
-        func_002DD128(SPAD_MAT);
+        sceVu0UnitMatrix(SPAD_MAT);
         parent = chr->p1A8;
         {
             one = 1.0f;
@@ -471,26 +471,26 @@ void Ch_CalcElement(Chr *chr)
         SPAD_MAT[2][2] = sc;
         SPAD_MAT[1][1] = sc;
         SPAD_MAT[0][0] = sc;
-        func_002DCE38(m0, parent->slots[chr->w1AC].u90, SPAD_MAT);
+        sceVu0MulMatrix(m0, parent->slots[chr->w1AC].u90, SPAD_MAT);
         v80 = *(Vec4CE *)chr->v1B0;
         p = chr->p1A8->param;
         v80.v.x *= p->f30;
         v80.v.y *= p->f30;
         v80.v.z *= p->f30;
-        func_002DCE08(&v80, m0, &v80);
+        sceVu0ApplyMatrix(&v80, m0, &v80);
         m0[3][0] = v80.v.x;
         m0[3][1] = v80.v.y;
         m0[3][2] = v80.v.z;
-        func_002DCE38(slot->matrix10, chr->p1A8->rootBone.matrix10, m0);
+        sceVu0MulMatrix(slot->matrix10, chr->p1A8->rootBone.matrix10, m0);
     } else if (chr->orgMatrix != 0) {
-        func_002DD0C0(slot->matrix10, chr->orgMatrix);
+        sceVu0CopyMatrix(slot->matrix10, chr->orgMatrix);
     } else {
         register float ry __asm__("$f20");
         float ry2;
         float pi;
         register float f0 __asm__("$f0");
 
-        func_002DD128(SPAD_MAT);
+        sceVu0UnitMatrix(SPAD_MAT);
         {
             float f30 = chr->param->f30;
             one = chr->param->f38;
@@ -501,7 +501,7 @@ void Ch_CalcElement(Chr *chr)
         SPAD_MAT[2][2] = chr->f68 * one;
         if (chr->f16C != 0.0f) {
             chr->f168 = Sg_AngleApproach(chr->f168, chr->f16C, chr->f170);
-            func_002DD270(SPAD_MAT, SPAD_MAT, chr->f168);
+            sceVu0RotMatrixX(SPAD_MAT, SPAD_MAT, chr->f168);
         }
         {
             register float c7ec4 __asm__("$f1") = *(float *)(gp - 0x7EC4);
@@ -522,13 +522,13 @@ void Ch_CalcElement(Chr *chr)
         while (ry < f0) {
             ry += *(float *)(gp - 0x7EAC);
         }
-        func_002DD318(SPAD_MAT, SPAD_MAT, ry);
+        sceVu0RotMatrixY(SPAD_MAT, SPAD_MAT, ry);
         SPAD_MAT[3][0] = chr->position.value.x + chr->f70;
         SPAD_MAT[3][1] = chr->position.value.y + chr->f74;
         SPAD_MAT[3][2] = chr->position.value.z + chr->f78;
-        func_002DD0C0(slot->matrix10, SPAD_MAT);
+        sceVu0CopyMatrix(slot->matrix10, SPAD_MAT);
     }
-    func_002DD128(m40);
+    sceVu0UnitMatrix(m40);
     {
         float f114 = chr->f114;
         float f3C = chr->param->f3C;
@@ -536,24 +536,24 @@ void Ch_CalcElement(Chr *chr)
         m40[1][1] = f3C / (chr->f64 * f114);
         m40[2][2] = f3C / (chr->f68 * f114);
     }
-    func_002DCE38(slot->matrix50, slot->matrix10, m40);
+    sceVu0MulMatrix(slot->matrix50, slot->matrix10, m40);
     slot = chr->slots;
     for (i = 0; i < chr->hdr->h0A; i++, slot++) {
         if (slot->wD0 != 0) {
-            func_002DD0C0(slot->u90, (void *)slot->wD0);
+            sceVu0CopyMatrix(slot->u90, (void *)slot->wD0);
             slot->wD0 = 0;
         } else {
-            func_002DD128(SPAD_MAT);
+            sceVu0UnitMatrix(SPAD_MAT);
             SPAD_MAT[0][0] = slot->scale[0];
             SPAD_MAT[1][1] = slot->scale[1];
             SPAD_MAT[2][2] = slot->scale[2];
-            func_002DD270(SPAD_MAT, SPAD_MAT, slot->rotation[0]);
-            func_002DD318(SPAD_MAT, SPAD_MAT, slot->rotation[1]);
-            func_002DD1C8(SPAD_MAT, SPAD_MAT, slot->rotation[2]);
+            sceVu0RotMatrixX(SPAD_MAT, SPAD_MAT, slot->rotation[0]);
+            sceVu0RotMatrixY(SPAD_MAT, SPAD_MAT, slot->rotation[1]);
+            sceVu0RotMatrixZ(SPAD_MAT, SPAD_MAT, slot->rotation[2]);
             SPAD_MAT[3][0] = slot->translation[0];
             SPAD_MAT[3][1] = slot->translation[1];
             SPAD_MAT[3][2] = slot->translation[2];
-            func_002DCE38(slot->u90, slot->parent->u90, SPAD_MAT);
+            sceVu0MulMatrix(slot->u90, slot->parent->u90, SPAD_MAT);
             if (slot->wD4 != 0) {
                 Ch_ElemCalcQuaternion(slot);
             }
@@ -694,7 +694,7 @@ void Ch_OptposGetTop(Chr *chr, V128 *dst)
     *dst = chr->v6B0.packed;
 }
 
-void func_002DCE08(void *dst, void *m, void *v);
+void sceVu0ApplyMatrix(void *dst, void *m, void *v);
 
 void Ch_OptposCalc(Chr *chr)
 {
@@ -725,7 +725,7 @@ void Ch_OptposCalc(Chr *chr)
     for (i = 0; i < n; i++, e++) {
         s32 idx = e->key & 0x3FFF;
 
-        func_002DCE38(m, chr->rootBone.matrix10, chr->slots[e->val].u90);
+        sceVu0MulMatrix(m, chr->rootBone.matrix10, chr->slots[e->val].u90);
         switch ((s16)e->key & 0xC000) {
         case 0:
         case 0x8000:
@@ -738,7 +738,7 @@ void Ch_OptposCalc(Chr *chr)
             v1.value.y = e->offset[1] * s;
             v1.value.z = e->offset[2] * s;
             v1.value.w = 1.0f;
-            func_002DCE08(&chr->optPositions[idx], m, &v1);
+            sceVu0ApplyMatrix(&chr->optPositions[idx], m, &v1);
             break;
         }
         chr->optPositions[idx].value.w = 1.0f;
@@ -831,11 +831,11 @@ void Ch_IdShadeCalc(Chr *chr)
     v[0] = Sg_VectorGetLength2(sv->pos40, sv->pos90);
     v[1] = Sg_VectorGetLength2(sv->pos40, sv->posA0);
     v[2] = Sg_VectorGetLength2(sv->pos40, sv->posB0);
-    func_002DCEC8(v, v);
+    sceVu0Normalize(v, v);
     v[0] = 1.0f - v[0];
     v[1] = 1.0f - v[1];
     v[2] = 1.0f - v[2];
-    func_002DCEC8(v, v);
+    sceVu0Normalize(v, v);
     v[0] *= Ch_IdGetShade0(chr) / 31.0f;
     v[1] *= Ch_IdGetShade1(chr) / 31.0f;
     v[2] *= Ch_IdGetShade2(chr) / 31.0f;
@@ -1410,7 +1410,7 @@ void Ch_ElemCalcQuaternion(ChrSlot *slot) {
         y = slot->pos[1];
         z = slot->pos[2];
         if (t == 1.0f) {
-            func_002DD0C0(slot->u90, (void *)slot->wD4);
+            sceVu0CopyMatrix(slot->u90, (void *)slot->wD4);
         } else if (t != 0.0f) {
             Sg_MatrixToQuaternion((float (*)[4])slot->u90, q0);
             Sg_MatrixToQuaternion((float (*)[4])slot->wD4, q1);

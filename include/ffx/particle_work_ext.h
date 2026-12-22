@@ -30,7 +30,7 @@ typedef struct V6Wk {
 } V6Wk;
 
 /* ---- particle update (func_002725B8, func_0027BA78). DEBT(NAME): names guessed from the use ---- */
-void func_002DD020(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
+void sceVu0AddVector(Vec4 *dst, const Vec4 *lhs, const Vec4 *rhs);
 
 void pppDeletePObject(ScriptWork *o);
 

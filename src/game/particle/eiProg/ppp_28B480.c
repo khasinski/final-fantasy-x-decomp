@@ -25,7 +25,7 @@ void pppKeLnsLpDraw(ScriptWork *base, ParticleLensMessage *msg, T6_PrEnt *ctx)
         v.ul128 = 0;
         v.f32[2] = 1.0f;
         v.f32[3] = 1.0f;
-        func_002DCE08(v.f32, base->m10, v.f32);
+        sceVu0ApplyMatrix(v.f32, base->m10, v.f32);
         KeVu0CopyVecXYZ(&w->direction, v.f32);
     }
     w->position[0] = base->position.vector.x;
@@ -236,13 +236,13 @@ void pppKeLnsLpTDraw(ScriptWork *base, ParticleLensSampleMessage *msg, T6_PrEnt 
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    func_002DCE08(v, base->m50, v);
-    func_002DD068(w->projected.vector, v, 1.0f / v[3]);
+    sceVu0ApplyMatrix(v, base->m50, v);
+    sceVu0ScaleVector(w->projected.vector, v, 1.0f / v[3]);
     w->projected.stamped.frame = D_0036F1F0.u.head.frame;
 }
 
 
-void func_002DD0E8(void *out, void *in);
+void sceVu0FTOI4Vector(void *out, void *in);
 void op_spr_free(int size);
 
 void pppKeLnsLpTOtDraw(void *context, int index, int frame)
@@ -299,7 +299,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
     rect2[1] = s6 + (rect2[1] << 4);
     rect2[2] = s7 + ((rect2[2] + 1) << 4);
     rect2[3] = s6 + ((rect2[3] + 1) << 4);
-    func_002DD0E8(v10, w->projected.vector);
+    sceVu0FTOI4Vector(v10, w->projected.vector);
     d0 = w->sampleWidth;
     d1 = w->sampleHeight;
     rect1[0] = v10[0] - (d0 << 3);
@@ -400,7 +400,7 @@ void func_0028C230(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
     w->color.channel[1] = (msg->color[1] * ppvMng->scale[1]) >> 12;
     w->color.channel[2] = (msg->color[2] * ppvMng->scale[2]) >> 12;
     w->color.channel[3] = (msg->color[3] * ppvMng->scale[3]) >> 12;
-    func_002DD0B0(w->axisScale, mgr->pose.scale);
+    sceVu0CopyVector(w->axisScale, mgr->pose.scale);
 }
 
 void func_0028C310(void *context, int index, int frame) {
@@ -440,7 +440,7 @@ void func_0028C3D0(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
     w->color.channel[1] = (msg->draw.color[1] * ppvMng->scale[1]) >> 12;
     w->color.channel[2] = (msg->draw.color[2] * ppvMng->scale[2]) >> 12;
     w->color.channel[3] = (msg->draw.color[3] * ppvMng->scale[3]) >> 12;
-    func_002DD0B0(w->axisScale, mgr->pose.scale);
+    sceVu0CopyVector(w->axisScale, mgr->pose.scale);
 }
 
 void func_0028C4C0(void *context, int index, int frame) {
@@ -483,7 +483,7 @@ void func_0028C590(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
     w->draw.color.channel[1] = (msg->draw.color[1] * ppvMng->scale[1]) >> 12;
     w->draw.color.channel[2] = (msg->draw.color[2] * ppvMng->scale[2]) >> 12;
     w->draw.color.channel[3] = (msg->draw.color[3] * ppvMng->scale[3]) >> 12;
-    func_002DD0B0(w->draw.axisScale, mgr->pose.scale);
+    sceVu0CopyVector(w->draw.axisScale, mgr->pose.scale);
 }
 
 void func_0028C690(void *context, int index, int frame)
@@ -527,7 +527,7 @@ void func_0028C770(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
     w->draw.color.channel[1] = (msg->draw.color[1] * ppvMng->scale[1]) >> 12;
     w->draw.color.channel[2] = (msg->draw.color[2] * ppvMng->scale[2]) >> 12;
     w->draw.color.channel[3] = (msg->draw.color[3] * ppvMng->scale[3]) >> 12;
-    func_002DD0B0(w->draw.axisScale, mgr->pose.scale);
+    sceVu0CopyVector(w->draw.axisScale, mgr->pose.scale);
 }
 
 void func_0028C868(void *context, int index, int frame)
@@ -612,8 +612,8 @@ typedef union {
     u64 d[2];
 } Vec4U;
 
-void func_002DCEC8(void *dst, void *src);
-void func_002DCFF8(void *dst, void *a, void *b, float t);
+void sceVu0Normalize(void *dst, void *src);
+void sceVu0InterVector(void *dst, void *a, void *b, float t);
 int func_00282628(void);
 
 void pppKeHmgEff(ScriptWork *base, const ParticleHomingKey *msg, T6_PrEnt *ctx)
@@ -635,18 +635,18 @@ void pppKeHmgEff(ScriptWork *base, const ParticleHomingKey *msg, T6_PrEnt *ctx)
         Vec4 *velocity = SLOT_WORK(Vec4, base, ctx, 1);
         float speed;
 
-        func_002DD038(&toward.vector, w->target, position);
-        func_002DCEC8(&toward.vector, &toward.vector);
-        func_002DD0B0(&direction.vector, velocity);
+        sceVu0SubVector(&toward.vector, w->target, position);
+        sceVu0Normalize(&toward.vector, &toward.vector);
+        sceVu0CopyVector(&direction.vector, velocity);
         speed = KeVu0VecLen(&direction.vector);
-        func_002DCEC8(&direction.vector, &direction.vector);
-        func_002DD020(&sum.vector, &direction.vector, &toward.vector);
+        sceVu0Normalize(&direction.vector, &direction.vector);
+        sceVu0AddVector(&sum.vector, &direction.vector, &toward.vector);
         if (sum.d[0] == 0 && sum.d[1] == 0) {
             toward.f[func_00282628() % 3] += 0.05f;
         }
-        func_002DCFF8(&toward.vector, &toward.vector, &direction.vector, w->blend);
-        func_002DCEC8(&toward.vector, &toward.vector);
-        func_002DD068(&toward.vector, &toward.vector, speed);
+        sceVu0InterVector(&toward.vector, &toward.vector, &direction.vector, w->blend);
+        sceVu0Normalize(&toward.vector, &toward.vector);
+        sceVu0ScaleVector(&toward.vector, &toward.vector, speed);
         KeVu0CopyVecXYZ(velocity, &toward.vector);
     }
 }
@@ -696,11 +696,11 @@ void pppKeGrvEff(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
             Vec4 *velocity = (Vec4 *)(base->data + slots[1]);
             float len;
 
-            func_002DD038(&delta, tgt->center, position);
+            sceVu0SubVector(&delta, tgt->center, position);
             len = KeVu0VecLen(&delta);
-            func_002DCEC8(&delta, &delta);
+            sceVu0Normalize(&delta, &delta);
             if (len < tgt->radius) {
-                func_002DD068(&delta, &delta, (1.0f - len / tgt->radius) * tgt->strength);
+                sceVu0ScaleVector(&delta, &delta, (1.0f - len / tgt->radius) * tgt->strength);
                 KeVu0AddVecXYZ(velocity, velocity, &delta);
             }
         }
@@ -801,14 +801,14 @@ void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
             velocity = SLOT_WORK(Vec4, base, ctx, 1);
             if (sphere->radius != 0.0f) {
                 ball.radius = sphere->radius;
-                func_002DD038(&ball.origin, position, sphere->center);
-                func_002DD0B0(&ball.displacement, velocity);
+                sceVu0SubVector(&ball.origin, position, sphere->center);
+                sceVu0CopyVector(&ball.displacement, velocity);
                 if (KeVu0ItrsBallLine(&ball) != 0) {
                     if (!(ball.t < D_005744A8) && !(ball.t > 1.0f)) {
                         hit->flags |= PARTICLE_HIT_FOUND;
-                        func_002DD068(&offset, &ball.displacement, ball.t);
-                        func_002DD020(&offset, &offset, &ball.origin);
-                        func_002DD020(&hit->position, hit->sphere->center, &offset);
+                        sceVu0ScaleVector(&offset, &ball.displacement, ball.t);
+                        sceVu0AddVector(&offset, &offset, &ball.origin);
+                        sceVu0AddVector(&hit->position, hit->sphere->center, &offset);
                         if (hit->flags & PARTICLE_HIT_STOP) {
                             KeVu0SubVecXYZ(velocity, &hit->position, position);
                             base->frameTime = 0xFFFF0000;
@@ -890,12 +890,12 @@ void pppKeParMatR(ScriptWork *o)
     float rot[4][4];
     Vec4 pos;
 
-    func_002DCEC8(rot[0], &p->m10[0]);
-    func_002DCEC8(rot[1], &p->m10[1]);
-    func_002DCEC8(rot[2], &p->m10[2]);
-    func_002DCE08(&pos, p->m10, &o->position.vector);
-    func_002DCE38(o->m10, rot, o->m10);
-    func_002DD0B0(&o->position.vector, &pos);
+    sceVu0Normalize(rot[0], &p->m10[0]);
+    sceVu0Normalize(rot[1], &p->m10[1]);
+    sceVu0Normalize(rot[2], &p->m10[2]);
+    sceVu0ApplyMatrix(&pos, p->m10, &o->position.vector);
+    sceVu0MulMatrix(o->m10, rot, o->m10);
+    sceVu0CopyVector(&o->position.vector, &pos);
 }
 
 u32 func_002ECF38(float v);
@@ -988,8 +988,8 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     delta.y = (float)(s32)((col1 >> 8) & 0xFF);
     delta.z = (float)(s32)((col1 >> 16) & 0xFF);
     delta.w = (float)(s32)(col1 >> 24);
-    func_002DD038(&delta, &delta, &cur);
-    func_002DCFB8(&delta, &delta, span);
+    sceVu0SubVector(&delta, &delta, &cur);
+    sceVu0DivVector(&delta, &delta, span);
     for (; i < pos; i++) {
         u32 c = func_002ECF38(cur.w) << 24;
         u32 gb;
@@ -998,12 +998,12 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
         gb = func_002ECF38(cur.y) << 8;
         gb |= func_002ECF38(cur.z) << 16;
         *dst = c | gb;
-        func_002DD020(&cur, &cur, &delta);
+        sceVu0AddVector(&cur, &cur, &delta);
         dst += buf->steps.step[i & (PARTICLE_CLUT_BLOCK - 1)];
     }
     sceGsSetDefLoadImage(&image, (u16)tex0.cbp, 4, (u16)tex0.cpsm, 0, 0, 16, 16);
     FlushCache(0);
-    func_002DAC50(&image, buf);
+    sceGsExecLoadImage(&image, buf);
     func_002DA610(0, 0);
     op_spr_free(sizeof(ParticleClutBuffer));
 }

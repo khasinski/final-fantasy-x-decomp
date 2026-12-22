@@ -12,9 +12,9 @@ extern char D_00568638[], D_00568D78[];
 extern void func_002F9028(int id, int value);
 extern void func_002F9038(void *dst, void *src, int size);
 extern void FlushCache(int mode);
-extern int func_002F9080(int id);
+extern int GetEntryAddress(int id);
 
-void func_002F9090(void)
+void InitAlarm(void)
 {
     unsigned int i;
 
@@ -26,7 +26,7 @@ void func_002F9090(void)
         FlushCache(2);
         func_002F9028(D_00568DA0[1].id, D_00568DA0[1].value);
         for (i = 2; i < 8; i++) {
-            func_002F9028(D_00568DA0[i].id, func_002F9080(D_00568DA0[i].id));
+            func_002F9028(D_00568DA0[i].id, GetEntryAddress(D_00568DA0[i].id));
         }
     }
 }

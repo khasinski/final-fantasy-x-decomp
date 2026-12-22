@@ -11,7 +11,7 @@
 /* c_1A2D58 */
 int func_001B6E48(int id, float *out);
 float rcefAngleWrap(float a);
-float func_002E93A0(float a); /* newlib libm acosf wrapper (wf_acos.c, name "acosf") */
+float acosf(float a); /* newlib libm acosf wrapper (wf_acos.c, name "acosf") */
 
 /* c_1A65E0 */
 int func_001A65E0(int id);

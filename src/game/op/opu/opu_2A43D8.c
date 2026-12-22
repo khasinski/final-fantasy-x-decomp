@@ -65,7 +65,7 @@ u16 *opu_world(ScriptThread *o, u16 *p)
 }
 
 void op_vector_m(void *dst, void *a, void *b);
-void func_002DD438(s32 arg0, float *arg1, void *arg2, s32 *arg3);
+void sceVu0CameraMatrix(s32 arg0, float *arg1, void *arg2, s32 *arg3);
 extern float D_0054B7A0[];
 
 u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
@@ -112,7 +112,7 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
     if ((s16)s2->flags & 0x8000) {
         op_mul_m(s3->data.localMatrix, s2->localMatrix, s0);
     } else if (s2->flags & 0x200) {
-        func_002DD438((s32)(s3->data.localMatrix), (float *)(s3->pos), s2, (s32 *)D_0054B7A0);
+        sceVu0CameraMatrix((s32)(s3->data.localMatrix), (float *)(s3->pos), s2, (s32 *)D_0054B7A0);
     } else {
         op_m_copy(s3->data.localMatrix, s0);
     }
@@ -138,7 +138,7 @@ u16 *opu_matrix_etc(ScriptThread *th, u16 *pc)
         sub->control.local.id = pc[1];
         p = opus_local_get(th, sub);
         pc += 2;
-        func_002DCF48(th, p);
+        sceVu0InversMatrix(th, p);
         op_apply_m_w1(sub->pos, th, sub->pos);
         func_002B5978(sub->params[1].xyz, sub->pos, 16.0f);
         sub->control.local.id = savedLocalId;
@@ -242,7 +242,7 @@ search:
 
 void opus_view_screen_matrix(void *a)
 {
-    func_002DD610(a, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+    sceVu0ViewScreenMatrix(a, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
 u16 *func_002A4AA0(ScriptThread *thread, u16 *op)
@@ -519,7 +519,7 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
                              : "r"(th), "r"(base)
                              : "memory");
         }
-        func_002DD068(p->pose.scale, e, sub->data.particle.scale * sub->params[0].w * 0.00390625f);
+        sceVu0ScaleVector(p->pose.scale, e, sub->data.particle.scale * sub->params[0].w * 0.00390625f);
         pppSetMatrix_p(p);
         loc = opus_local_get(th, sub);
         op_m_copy(D_006A3970, loc);
@@ -537,8 +537,8 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
                 OPU_PART_M_COPY(cp, cq);
             }
         }
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
+        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
             D_006A3BCC = (u8 *)D_003F3950;
         } else {

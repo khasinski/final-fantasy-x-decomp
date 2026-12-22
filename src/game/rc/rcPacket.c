@@ -60,7 +60,7 @@ int rcPacketDataCloseAdr(R2Pkt *b)
 }
 
 void rcPacketDataDraw(R2Pkt *b) {
-    DmaChannel *p = func_002DB6D8(2);
+    DmaChannel *p = sceDmaGetChan(2);
 
     FlushCache(0);
     sceDmaSend(p, b->base);
@@ -212,8 +212,8 @@ void rcPacketLine(R2Pkt *pkt, float *col, float x0, float y0, float x1, float y1
     pkt->cur = cur;
 }
 
-extern void func_002DCFD8(float *, float *, float);
-extern int func_002DD9B0(float *);
+extern void sceVu0DivVectorXYZ(float *, float *, float);
+extern int sceVu0ClipScreen(float *);
 
 void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat)
 {
@@ -225,8 +225,8 @@ void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat
     int i;
     u64 prim;
 
-    func_002DCE38(m, D_003142A0, mat);
-    func_002DCE38(m, D_00314260, m);
+    sceVu0MulMatrix(m, D_003142A0, mat);
+    sceVu0MulMatrix(m, D_00314260, m);
     cur->d.lo = 0x1000000000000001UL;
     cur->d.hi = 1;
     cur++;
@@ -245,10 +245,10 @@ void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat
     for (i = 0; i < n; i++) {
         VU0_COPY_VEC_VF31(v, (float *)((i << 4) + (u32)verts));
         v[3] = 1.0f;
-        func_002DCE08(v, m, v);
+        sceVu0ApplyMatrix(v, m, v);
         flag <<= 1;
-        func_002DCFD8(v, v, v[3]);
-        flag |= func_002DD9B0(v);
+        sceVu0DivVectorXYZ(v, v, v[3]);
+        flag |= sceVu0ClipScreen(v);
         flag &= 3;
         if (flag == 0) {
             s32 *ip = itmp;

@@ -92,8 +92,8 @@ void _sceRpcFreePacket(SifRpcPkt *pkt);
 SifRpcPkt *_sceRpcGetFPacket(SifRpcState *rd);
 SifRpcPkt *_sceRpcGetFPacket2(SifRpcState *rd, int idx);
 int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
-int func_002FAA70(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
-void func_002FA838(void);
+int isceSifSendCmd(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
+void sceSifExitCmd(void);
 void sceSifExecRequest(SifServeData *sd);
 SifServeData *sceSifGetNextRequest(SifQueueData *qd);
 
@@ -117,7 +117,7 @@ typedef struct FioCallback {
     void *arg;
 } FioCallback;
 extern FioCallback D_00795100;
-int func_002FC250(void);
+int sceFsInit(void);
 int func_002EEE88(const void *a, const void *b, int n); /* memcmp; also in t4.h, which needs r4.h */
 void _sceFsIobSemaMK(void);
 
@@ -159,7 +159,7 @@ extern SifReadCompletion D_0078C500;
 extern s32 D_0078D5C0[];        /* rpc receive buffer */
 extern s32 D_00566388;          /* last command */
 extern s32 D_0056638C;          /* client semaphore */
-s32 func_002F8430(s32 sema);    /* PollSema */
+s32 PollSema(s32 sema);    /* PollSema */
 void mceIntrReadFixAlign(volatile void *p); /* volatile: SIF RPC end-callback argument */
 int scePadSetReqState(int a, int b, int c);
 typedef struct U5Blk12 {        /* 12 bytes, byte aligned */
@@ -180,11 +180,11 @@ extern char D_0078C5C0[0x400];  /* dir/table name returned by the IOP (read unca
 
 /* ---- cdvd client (Sony libcdvd, c_2E08F0) ---- */
 void _sceCd_cd_callback(volatile void *arg); /* volatile: SIF RPC end-callback argument */
-void func_002FA8A0(u32 cid, SifCmdHandler func, void *data); /* sceSifAddCmdHandler */
-void func_002FA8D0(u32 cid);                         /* sceSifRemoveCmdHandler */
+void sceSifAddCmdHandler(u32 cid, SifCmdHandler func, void *data); /* sceSifAddCmdHandler */
+void sceSifRemoveCmdHandler(u32 cid);                         /* sceSifRemoveCmdHandler */
 void _sceCd_Poff_Intr(void *packet, void *context);
 void _Cdvd_cbLoop(void *arg);  /* callback thread entry */
-int func_002E0C30(void);
+int PowerOffCB(void);
 extern int D_005663FC;
 extern int D_00566440;
 extern char D_00576CA0[];
@@ -194,9 +194,9 @@ extern s32 D_0078D610;
 extern ThreadParam D_0078D618;
 extern ThreadParam D_0078D648;
 extern char D_00584670[];       /* _gp */
-s32 func_002F81E0(ThreadParam *p);          /* CreateThread */
-void func_002F8200(s32 tid, void *arg);     /* StartThread */
-void func_002F8270(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
+s32 CreateThread(ThreadParam *p);          /* CreateThread */
+void StartThread(s32 tid, void *arg);     /* StartThread */
+void ChangeThreadPriority(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
 
 /* ---- event resource slots (c_298D80) ---- */
 void func_00120108(char *fmt, ...); /* debug print, also in t6.h */
@@ -238,7 +238,7 @@ extern int D_00568E94;
 extern int D_00568E98;
 int _lf_bind(void);
 int _lf_version(void);
-void func_002F8850(void);
+void sceResetttyinit(void);
 
 /* ---- memory card wrappers (c_2D8340) ---- */
 extern int D_0078BA54;          /* card change mask seen last time */

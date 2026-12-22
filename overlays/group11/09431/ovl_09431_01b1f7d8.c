@@ -134,13 +134,13 @@ void func_01B1F7D8(void *arg)
         {
             void *a2 = m980;
             __asm__("" : "+r"(a2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            func_002DCE38(world, D_01B00AB0, a2);
+            sceVu0MulMatrix(world, D_01B00AB0, a2);
         }
         {
             void *a1 = D_01B00A30;
             void *a2 = m980;
             __asm__("" : "+r"(a2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            func_002DCE38(view, a1, a2);
+            sceVu0MulMatrix(view, a1, a2);
         }
     }
     {
@@ -300,20 +300,20 @@ void func_01B1F7D8(void *arg)
         for (;;) {
             __asm__("" : "+r"(sz0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             if ((left = *sz0) > 0) {
-                func_002DD0B0(f_next, cursor);
+                sceVu0CopyVector(f_next, cursor);
                 { r5 = (int)sidePtr; __asm__("" : "+r"(r5)); section((Vec *)rightIndex, (Vec *)r5, f_next, &prev); } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                 center.x = prev.x;
                 center.z = prev.z;
                 center.w = prev.w;
                 center.y = prev.y - drop;
-                func_002DD0B0(firstPoint, centerPtr);
+                sceVu0CopyVector(firstPoint, centerPtr);
                 edge.y = center.y;
                 edge.x = center.x + (side.x + side.x) * prev.w;
                 edge.z = center.z + (side.z + side.z) * prev.w;
-                func_002DD0B0(out1, f_edge);
+                sceVu0CopyVector(out1, f_edge);
                 edge.x = center.x - (side.x + side.x) * prev.w;
                 edge.z = center.z - (side.z + side.z) * prev.w;
-                func_002DD0B0(out2, f_edge);
+                sceVu0CopyVector(out2, f_edge);
                 goto tail; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
             }
             { r6 = (Vec *)q.points[1]; __asm__("" : "+r"(r6)); cursor = r6; } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -335,7 +335,7 @@ void func_01B1F7D8(void *arg)
             prevRight = vi - 1;
             rightIndex = vi + 2;
 main:
-            func_002DD0B0(nextPtr, cursor);
+            sceVu0CopyVector(nextPtr, cursor);
             { r3 = (s32)sidePtr; r4 = (u32)deltaPtr; r5 = (int)nextPtr; __asm__("" : "+r"(r3), "+r"(r4), "+r"(r5)); section((Vec *)r4, (Vec *)r3, (Vec *)r5, &prev); } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             {
                 Vec *a0_o0;
@@ -367,26 +367,26 @@ main:
                 center.z = prev.z;
                 center.w = prev.w;
                 center.y = prev.y - 0.2f;
-                func_002DD0B0(a0_o0, centerPtr);
+                sceVu0CopyVector(a0_o0, centerPtr);
             }
             edge.y = center.y;
             edge.x = center.x + (side.x + side.x) * prev.w;
             edge.z = center.z + (side.z + side.z) * prev.w;
-            func_002DD0B0(out1, edgePtr);
+            sceVu0CopyVector(out1, edgePtr);
             edge.x = center.x - (side.x + side.x) * prev.w;
             edge.z = center.z - (side.z + side.z) * prev.w;
-            func_002DD0B0(out2, edgePtr);
+            sceVu0CopyVector(out2, edgePtr);
             vi += 3;
 tail:
             left--;
-            func_002DD0B0(olderPtr, &prev);
+            sceVu0CopyVector(olderPtr, &prev);
             {
                 r4 = (u32)cursor;
                 r5 = (int)nextPtr;
                 __asm__("" : "+r"(r4), "+r"(r5)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                 r4 += sizeof(Vec);
                 cursor = (Vec *)r4;
-                func_002DD0B0(&prev, (Vec *)r5);
+                sceVu0CopyVector(&prev, (Vec *)r5);
             }
             /* DEBT(ORDER): Recompute edge addresses and face indices after copying prev. */
             __asm__ volatile("" : "+r"(out0), "+r"(vi));
@@ -437,7 +437,7 @@ check_span:
         } while (1);
     } while (1);
 last:
-    func_002DD0B0(nextPtr, cursor);
+    sceVu0CopyVector(nextPtr, cursor);
     {
         r6 = sidePtr;
         r7 = (s32)deltaPtr;
@@ -469,16 +469,16 @@ last:
         center.z = prev.z;
         center.w = prev.w;
         center.y = prev.y - 0.2f;
-        func_002DD0B0((Vec *)r4, centerPtr);
+        sceVu0CopyVector((Vec *)r4, centerPtr);
     }
     faces = faces1;
     edge.y = center.y;
     edge.x = center.x + (side.x + side.x) * prev.w;
     edge.z = center.z + (side.z + side.z) * prev.w;
-    func_002DD0B0(out1, edgePtr);
+    sceVu0CopyVector(out1, edgePtr);
     edge.x = center.x - (side.x + side.x) * prev.w;
     edge.z = center.z - (side.z + side.z) * prev.w;
-    func_002DD0B0(out2, edgePtr);
+    sceVu0CopyVector(out2, edgePtr);
 
     {
         s8 m1 = -1;

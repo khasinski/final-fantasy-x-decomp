@@ -126,19 +126,19 @@ typedef struct PadSlot {
 } PadSlot;
 
 extern PadSlot D_0078BC90[2][4];
-void func_002F8C30(void *start, void *end);
+void SyncDCache(void *start, void *end);
 int scePadGetButtonMask(int a, int b);
 int scePadSetButtonInfo(int a, int b, int c);
-int func_002DC2D0(void);
-int func_002DC320(void);
-void func_002DC310(int a);
-int func_002DC780(void);
-int func_002DC7D8(void);
-void func_002DC7C8(int a);
-int func_002DCBD8(void);
-void func_002DD1C8(void *dst, void *src, float angle);
-void func_002DD318(void *dst, void *src, float a);
-void func_002DD270(void *dst, void *src, float a);
+int sceDevVu0Sync(void);
+int sceDevVu0GetTpc(void);
+void sceDevVu0Exec(int a);
+int sceDevVu1Sync(void);
+int sceDevVu1GetTpc(void);
+void sceDevVu1Exec(int a);
+int sceDevVif0Sync(void);
+void sceVu0RotMatrixZ(void *dst, void *src, float angle);
+void sceVu0RotMatrixY(void *dst, void *src, float a);
+void sceVu0RotMatrixX(void *dst, void *src, float a);
 extern void (*D_0078D604)(int);
 extern int D_0078D608;
 extern int D_005663E4;
@@ -160,12 +160,12 @@ extern u32 *D_0078C02C;
 extern u32 *D_0078C030;
 extern CdCallback D_0078D600;
 int sceCdSync(int a);
-int func_00300280(void); /* DEBT(TYPE): DI wrapper, returns the old status */
-void func_003002C8(void);
+int DIntr(void); /* DEBT(TYPE): DI wrapper, returns the old status */
+void EIntr(void);
 
 void AtelSetEffectFlag(int a);
-void func_002DD610(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
-float func_002E8750(float x);
+void sceVu0ViewScreenMatrix(void *a, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
+float floorf(float x);
 float Math_MinAbs(float a, float b);
 void op_md_tex0_reset(void *p, u64 v);
 /* Points have a four-float stride. The following table has four contiguous

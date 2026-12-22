@@ -73,7 +73,7 @@ void rcMat4fSetTranslateVec3f(void *o, float *v) {
 }
 
 void rcMat4fSetScale(float *m, float x, float y, float z) {
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[0] = x;
     m[5] = y;
     m[10] = z;

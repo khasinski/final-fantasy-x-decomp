@@ -3,10 +3,10 @@
 #include "vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
-#define func_002F9C00 func_002F9C00_orig
+#define deci2Putchar deci2Putchar_orig
 #include "ffx/platform_libc_ext.h"
-#undef func_002F9C00
-void func_002F9C00(int c);
+#undef deci2Putchar
+void deci2Putchar(int c);
 #include "ffx/platform_cd.h"
 #include "ffx/op_sif_ext.h"
 
@@ -100,14 +100,14 @@ INCLUDE_HASM("sdk/libkernl/tty", iSetAlarm);
 void iReleaseAlarm(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReleaseAlarm);
 
-void func_002F81E0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F81E0);
+void CreateThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", CreateThread);
 
-void func_002F81F0(s32 tid);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F81F0);
+void DeleteThread(s32 tid);
+INCLUDE_HASM("sdk/libkernl/tty", DeleteThread);
 
-void func_002F8200(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8200);
+void StartThread(void);
+INCLUDE_HASM("sdk/libkernl/tty", StartThread);
 
 void ExitThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", ExitThread);
@@ -115,8 +115,8 @@ INCLUDE_HASM("sdk/libkernl/tty", ExitThread);
 void ExitDeleteThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", ExitDeleteThread);
 
-void func_002F8230(s32 tid);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8230);
+void TerminateThread(s32 tid);
+INCLUDE_HASM("sdk/libkernl/tty", TerminateThread);
 
 void iTerminateThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", iTerminateThread);
@@ -127,8 +127,8 @@ INCLUDE_HASM("sdk/libkernl/tty", DisableDispatchThread);
 void EnableDispatchThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", EnableDispatchThread);
 
-void func_002F8270(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8270);
+void ChangeThreadPriority(void);
+INCLUDE_HASM("sdk/libkernl/tty", ChangeThreadPriority);
 
 void iChangeThreadPriority(void);
 INCLUDE_HASM("sdk/libkernl/tty", iChangeThreadPriority);
@@ -145,11 +145,11 @@ INCLUDE_HASM("sdk/libkernl/tty", ReleaseWaitThread);
 void iReleaseWaitThread(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReleaseWaitThread);
 
-s32 func_002F82D0(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F82D0);
+s32 GetThreadId(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetThreadId);
 
-s32 func_002F82E0(s32 tid, ThreadParam * p);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F82E0);
+s32 ReferThreadStatus(s32 tid, ThreadParam * p);
+INCLUDE_HASM("sdk/libkernl/tty", ReferThreadStatus);
 
 void iReferThreadStatus(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReferThreadStatus);
@@ -199,26 +199,26 @@ INCLUDE_HASM("sdk/libkernl/tty", RFU063);
 s32 CreateSema(SemaParam * p);
 INCLUDE_HASM("sdk/libkernl/tty", CreateSema);
 
-s32 func_002F83F0(s32 sema);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F83F0);
+s32 DeleteSema(s32 sema);
+INCLUDE_HASM("sdk/libkernl/tty", DeleteSema);
 
-s32 func_002F8400(s32 sema);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8400);
+s32 SignalSema(s32 sema);
+INCLUDE_HASM("sdk/libkernl/tty", SignalSema);
 
-s32 func_002F8410(s32 sema);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8410);
+s32 iSignalSema(s32 sema);
+INCLUDE_HASM("sdk/libkernl/tty", iSignalSema);
 
-s32 func_002F8420(s32 sema);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8420);
+s32 WaitSema(s32 sema);
+INCLUDE_HASM("sdk/libkernl/tty", WaitSema);
 
-void func_002F8430(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8430);
+void PollSema(void);
+INCLUDE_HASM("sdk/libkernl/tty", PollSema);
 
 void iPollSema(void);
 INCLUDE_HASM("sdk/libkernl/tty", iPollSema);
 
-s32 func_002F8450(s32 sema, SemaParam * p);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F8450);
+s32 ReferSemaStatus(s32 sema, SemaParam * p);
+INCLUDE_HASM("sdk/libkernl/tty", ReferSemaStatus);
 
 void iReferSemaStatus(void);
 INCLUDE_HASM("sdk/libkernl/tty", iReferSemaStatus);
@@ -407,7 +407,7 @@ INCLUDE_HASM("sdk/libkernl/tty", MachineType);
 void GetMemorySize(void);
 INCLUDE_HASM("sdk/libkernl/tty", GetMemorySize);
 
-void func_002F8850(void)
+void sceResetttyinit(void)
 {
     D_00568630 = 0;
 }
@@ -509,7 +509,7 @@ u32 func_002F8A38(int a)
     return ret;
 }
 
-int func_002F8AE8(int fd)
+int isatty(int fd)
 {
     return 1;
 }
@@ -546,7 +546,7 @@ int func_002F8B60(void)
     return -1;
 }
 
-void func_002F8B88(int a, int b)
+void _sceSDC(int a, int b)
 {
     u32 lo = a, hi = b;
     u32 i, t;
@@ -576,26 +576,26 @@ void func_002F8B88(int a, int b)
     }
 }
 
-void func_002F8C30(void *start, void *end)
+void SyncDCache(void *start, void *end)
 {
     int en;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        func_00300280();
+        DIntr();
     }
-    func_002F8B88((u32)start & 0xFFFFFFC0, (u32)end & 0xFFFFFFC0);
+    _sceSDC((u32)start & 0xFFFFFFC0, (u32)end & 0xFFFFFFC0);
     if (en) {
-        func_003002C8();
+        EIntr();
     }
 }
 
-void func_002F8CB0(u32 a, u32 b)
+void iSyncDCache(u32 a, u32 b)
 {
-    func_002F8B88(a & ~0x3F, b & ~0x3F);
+    _sceSDC(a & ~0x3F, b & ~0x3F);
 }
 
-void func_002F8CC8(int a, int b)
+void _sceIDC(int a, int b)
 {
     u32 lo = a, hi = b;
     u32 i, t;
@@ -625,24 +625,24 @@ void func_002F8CC8(int a, int b)
     }
 }
 
-void func_002F8D70_(u32 a, u32 b) __asm__("func_002F8D70");
-void func_002F8D70_(u32 a, u32 b)
+void InvalidDCache_(u32 a, u32 b) __asm__("InvalidDCache");
+void InvalidDCache_(u32 a, u32 b)
 {
     int en;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        func_00300280();
+        DIntr();
     }
-    func_002F8CC8(a & 0xFFFFFFC0, b & 0xFFFFFFC0);
+    _sceIDC(a & 0xFFFFFFC0, b & 0xFFFFFFC0);
     if (en) {
-        func_003002C8();
+        EIntr();
     }
 }
 
-void func_002F8DF0(u32 a, u32 b)
+void iInvalidDCache(u32 a, u32 b)
 {
-    func_002F8CC8(a & 0xFFFFFFC0, b & 0xFFFFFFC0);
+    _sceIDC(a & 0xFFFFFFC0, b & 0xFFFFFFC0);
 }
 
 int func_002F8E08(int a)
@@ -651,12 +651,12 @@ int func_002F8E08(int a)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        func_00300280();
+        DIntr();
     }
     r = ((int (*)(int))_DisableIntc)(a);
     SYNC();
     if (en) {
-        func_003002C8();
+        EIntr();
     }
     return r;
 }
@@ -667,12 +667,12 @@ int func_002F8E70(int a)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        func_00300280();
+        DIntr();
     }
     r = ((int (*)(int))_EnableIntc)(a);
     SYNC();
     if (en) {
-        func_003002C8();
+        EIntr();
     }
     return r;
 }
@@ -683,12 +683,12 @@ int func_002F8ED8(int a)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        func_00300280();
+        DIntr();
     }
     r = ((int (*)(int))_DisableDmac)(a);
     SYNC();
     if (en) {
-        func_003002C8();
+        EIntr();
     }
     return r;
 }
@@ -699,12 +699,12 @@ int func_002F8F40(int a)
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
     en &= 0x10000;
     if (en) {
-        func_00300280();
+        DIntr();
     }
     r = ((int (*)(int))_EnableDmac)(a);
     SYNC();
     if (en) {
-        func_003002C8();
+        EIntr();
     }
     return r;
 }
@@ -741,7 +741,7 @@ INCLUDE_HASM("sdk/libkernl/tty", func_002F9028);
 void func_002F9038(void);
 INCLUDE_HASM("sdk/libkernl/tty", func_002F9038);
 
-int func_002F9048(u32 *dst, u32 *src, u32 n)
+int kCopy(u32 *dst, u32 *src, u32 n)
 {
     u32 i;
 
@@ -752,5 +752,5 @@ int func_002F9048(u32 *dst, u32 *src, u32 n)
     return 0;
 }
 
-void func_002F9080(void);
-INCLUDE_HASM("sdk/libkernl/tty", func_002F9080);
+void GetEntryAddress(void);
+INCLUDE_HASM("sdk/libkernl/tty", GetEntryAddress);
