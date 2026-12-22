@@ -22,7 +22,7 @@ typedef struct InnerObj {
     TrackVal *p148;     /* 0x148 */
     u8 pad14C[0x4];
     void *p150;         /* 0x150 */
-    void *p154;         /* 0x154 */
+    s32 p154;           /* 0x154 */
 } InnerObj;
 
 typedef struct OuterObj {
