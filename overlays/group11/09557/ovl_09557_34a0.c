@@ -45,7 +45,7 @@ loop:
             *(volatile void **)&p->p10 = D_01B10530;
             p->w14 = 1;
             func_01B0E198(p);
-            MsSetDamage((int)D_01B00648, D_01B00658, 0);
+            MsSetDamage(D_01B00648, D_01B00658, 0);
             TkSetVibrateStream(7, 2, func_002B49A0(D_01B00640, 5, 0));
             *(s32 *)(s0 + 0x18) += 1;
         }

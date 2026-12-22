@@ -8,7 +8,7 @@ extern HeapMgr D_01B007E0;
 struct Chr;
 extern void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
 struct PtrHolder8;
-extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, int a, int b);
+extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *a, int b);
 
 int func_01B00F80(Slot80 *p)
 {
@@ -41,6 +41,6 @@ int func_01B00F80(Slot80 *p)
         p->pose.scale[3] = one;
     }
 
-    op_oef2_se_3d_on(D_01B007D0, (int)&mtx[12], 0x100);
+    op_oef2_se_3d_on(D_01B007D0, &mtx[12], 0x100);
     return 1;
 }

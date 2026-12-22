@@ -43,7 +43,7 @@ extern u8 g_pppCameraMatrix[];
 extern u8 g_pppWorldViewMatrix[];
 extern u8 g_pppScreenMatrix[];
 extern u8 g_pppWorldScreenMatrix[];
-extern int g_pppPacketPtr;
+extern void *g_pppPacketPtr;
 
 int func_01B00FE8(char *fmt, ...);
 void func_01B01018(char *fmt, ...);
@@ -147,7 +147,7 @@ int func_01B00AA0(void)
     g_PppCurrentHeapMgr = &D_01B00528;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = (int)D_01B00518;
+    g_pppPacketPtr = D_01B00518;
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01080(0x20, 0x1A);
         func_01B01040(D_01B013B8, D_01B005E8.frame);

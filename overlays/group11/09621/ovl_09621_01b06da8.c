@@ -18,7 +18,7 @@ typedef struct S6DA8Ctx {
     S6DA8Obj *obj;
 } S6DA8Ctx;
 
-extern void *D_01B007B8;
+extern int D_01B007B8;
 extern u8 D_01B00B80[];
 
 extern void MsEffectEndMotion(s32 a0, s32 a1);
@@ -65,7 +65,7 @@ set_motion:
         }
         break;
     case 10000:
-        MsSetDamage((int)D_01B007B8, s0->p20->s54, 2);
+        MsSetDamage(D_01B007B8, s0->p20->s54, 2);
         {
             S6DA8Sub20 *q = s0->p20;
             MsDamageSetMotion(q->s54, 15, 1);

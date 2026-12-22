@@ -9,7 +9,7 @@ typedef struct {
     u8 s60[0x40];
 } Elem3AF0;
 
-extern void *OVL_9487_D0;
+extern int OVL_9487_D0;
 extern void *OVL_9487_D1;
 extern int OVL_9487_D2;
 extern int OVL_9487_D3;
@@ -32,13 +32,13 @@ int OVL_9487_FUNC(Elem3AF0 *a0)
             }
             OVL_9487_FN0(p->s20);
             if (--p->w08 == 20) {
-                void *a;
+                int a;
                 if (++OVL_9487_D4 > OVL_9487_D3) {
                     OVL_9487_D4 = OVL_9487_D3;
                 }
                 a = OVL_9487_D0;
                 __asm__("" : "+r"(a) : : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                MsSetDamage((int)a, p->w00, 0);
+                MsSetDamage(a, p->w00, 0);
             }
             if (p->w08 == 0) {
                 int dummy = OVL_9487_D4;

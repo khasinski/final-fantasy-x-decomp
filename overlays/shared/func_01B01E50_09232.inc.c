@@ -6,7 +6,7 @@ int SHARED_FN(void)
     Sg_PLightDefine(1, 0.0f, 0.0f, 0.0f, 1, 1, 1, 1, 100.0f);
     Sg_PLightDefine(2, 0.0f, 0.0f, 0.0f, 1, 1, 1, 2, 100.0f);
     Sg_PLightDefine(3, 0.0f, 0.0f, 0.0f, 1, 1, 1, 3, 100.0f);
-    Ch_PLightSetEnable((struct Chr *)SHARED_S1, 0xF);
+    Ch_PLightSetEnable(SHARED_S1, 0xF);
     Ch_SetCalcNorm(SHARED_S1, 1);
     return 1;
 }

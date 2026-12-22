@@ -13,7 +13,7 @@ extern void g_fn_6a40(int, u32, int, void *);
 extern float g_fn_69f0(int);
 extern void *g_fn_63e8(int);
 struct Chr;
-extern void Ch_EffectSetMotionEventFunc(struct Chr *chr, s32 a, s32 b);
+extern void Ch_EffectSetMotionEventFunc(struct Chr *chr, void (*a)(void *, int), s32 b);
 extern void g_fn_4bd0(void *);
 
 void func_01B04BE0(void *a0)
@@ -60,7 +60,7 @@ void func_01B04CC0(void *a0, int a1)
 
 void func_01B04D98(void)
 {
-    Ch_EffectSetMotionEventFunc(g_fn_63e8(-1), (s32)func_01B04CC0, 0);
+    Ch_EffectSetMotionEventFunc(g_fn_63e8(-1), func_01B04CC0, 0);
 }
 
 void func_01B04DC8(void)

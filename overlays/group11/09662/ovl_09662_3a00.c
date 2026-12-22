@@ -34,7 +34,7 @@ typedef struct {
 } Task9662;
 
 extern s32 g_ovl_ptr_4f4;
-extern s32 g_ovl_ptr_eddc;
+extern void *g_ovl_ptr_eddc;
 
 
 extern void fn_ovl_9780(void *);
@@ -114,7 +114,7 @@ void ovl_09662_3a00(Task9662 *a0)
             p[0] = w->sub120;
             p[1] = g_ovl_dat_8e8;
             p[2] = sub430;
-            p[3] = (void *)g_ovl_ptr_eddc;
+            p[3] = g_ovl_ptr_eddc;
             p[4] = g_ovl_dat_edb0;
             p[5] = (void *)1;
             fn_ovl_ca18(p);

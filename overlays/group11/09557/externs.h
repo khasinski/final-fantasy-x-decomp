@@ -3,7 +3,7 @@
 
 /* Shared extern declarations for overlay container 09557. */
 extern void *D_01B00640;
-extern void *D_01B00648;
+extern int D_01B00648;
 extern unsigned char D_01B00800[];
 extern unsigned char D_01B00A10[];
 extern unsigned char D_01B00A24;

@@ -19,7 +19,7 @@ extern char D_01B01598[];
 
 extern u8 g_pppCameraMatrix[];
 extern u8 g_pppScreenMatrix[];
-extern int g_pppPacketPtr;
+extern void *g_pppPacketPtr;
 
 int func_01B011C0(char *fmt, ...);
 int func_01B01218(char *fmt, ...);

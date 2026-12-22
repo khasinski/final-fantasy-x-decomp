@@ -19,7 +19,7 @@ typedef struct {
 
 extern s32 D_01B00AE0[];
 extern void D_01B036E0(void *arg0, void *arg1);
-extern void *D_01B0DEA8;
+extern s32 D_01B0DEA8;
 extern Unk20C0Work D_01B0DF88;
 
 extern int MsGetChrReelKind(int id);
@@ -31,7 +31,7 @@ void func_01B020C0(void) {
     s32 i;
 
     func_01B073A8(-1);
-    idx = MsGetChrReelKind((int)D_01B0DEA8);
+    idx = MsGetChrReelKind(D_01B0DEA8);
     w->unk204 = 1;
     w->unk1F0 = D_01B00AE0[idx];
     w->unk200 = 0;

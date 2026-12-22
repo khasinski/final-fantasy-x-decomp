@@ -7,12 +7,12 @@ extern HeapMgr D_01B00658;
 extern int D_01B00A90;
 extern char D_01B02508[];
 
-void func_01B01D08(int, int, float (*)[4]);
+void func_01B01D08(void *, int, float (*)[4]);
 void func_01B01E98(float (*)[4], float *);
 void func_01B01E08(float (*)[4], float);
 int func_01B02170(char *, ...);
 
-void func_01B00BB8(float (*out)[4], int chr, int bone, float y, float s)
+void func_01B00BB8(float (*out)[4], void *chr, int bone, float y, float s)
 {
     float m0[4][4];
     float m1[4][4];

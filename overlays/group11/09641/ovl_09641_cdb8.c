@@ -3,7 +3,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern s32 D_01B0004C;
+extern void *D_01B0004C;
 extern struct Oef2Hdr *D_01B00960;
 extern s32 D_01B00B84;
 extern T6_PrOps D_01B00050;
@@ -47,7 +47,7 @@ s32 func_01B0CDB8(void) {
 
     func_01B0B460();
     D_01B1B0C0 = D_01D072E0;
-    D_01B0004C = (s32)(D_01D072E0 + 0x5190);
+    D_01B0004C = D_01D072E0 + 0x5190;
 
     sp10 = D_01B00F40;
     func_01B18F80(&sp10);

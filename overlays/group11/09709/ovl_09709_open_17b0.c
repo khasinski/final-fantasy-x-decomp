@@ -11,7 +11,7 @@ extern HeapMgr D_01B00658;
 extern char D_01B02620[];
 
 int func_01B02170(char *, ...);
-void func_01B01D08(int, int, float (*)[4]);
+void func_01B01D08(void *, int, float (*)[4]);
 void func_01B01E98(float (*)[4], float *);
 void func_01B01E08(float (*)[4], float);
 

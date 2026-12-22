@@ -43,10 +43,11 @@ void func_01B03760(TaskArg3760 *a0) {
     float sp0[4];
     union {
         void *p[12];
+        int i[12];
         struct {
             void *p00;
             void *p04;
-            void *p08;
+            int p08;
             u8 b0C;
         } m5c48;
         struct {
@@ -102,12 +103,12 @@ loop:
                 struct {
                     void *p00;
                     void *p04;
-                    void *p08;
+                    int p08;
                     void *p0C;
                     u8 b10;
                 } *p20m = (void *)&a10.p[4];
                 p20m->p04 = s2;
-                a10.p[6] = D_01B00648;
+                a10.i[6] = D_01B00648;
                 a10.p[4] = fp + 0x60;
                 a10.p[7] = 0;
                 *(u8 *)&a10.p[8] = 0;

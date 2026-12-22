@@ -11,5 +11,5 @@ void func_01B04960(void) {
     dst = sub->trans.f;
     src = work->origin.f;
     MMI_COPY_VEC_A3(dst, src);
-    sub->rot.v.y = *(float *)((u8 *)work + 0x8000 + (offsetof(FlightScene, yaw) - 0x8000));
+    sub->rot.v.y = work->yaw;
 }

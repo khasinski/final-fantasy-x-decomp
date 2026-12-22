@@ -7,7 +7,7 @@ int SHARED_FN(void)
     g_PppCurrentHeapMgr = &SHARED_S2;
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
-    g_pppPacketPtr = (int)SHARED_S3;
+    g_pppPacketPtr = SHARED_S3;
     if (AtelGetEffectFlag(0) != 0) {
         SHARED_S4(0x20, 0x1A);
         SHARED_S5(SHARED_S6, SHARED_S7.frame);
