@@ -10,6 +10,16 @@ Source code targets plain C89 compiled with `ee-gcc 2.9-991111-01 -O2 -G0`. Func
 - **Headers**: Basic fixed-width and 128-bit types live in `include/common.h`. Subsystem declarations live in `include/ffx/`. Keep a single struct definition per type in `include/`.
 - **Comments**: Document only non-obvious hardware, ABI, or codegen constraints.
 
+## Pointer Width
+
+The PS2 build has 32-bit pointers; the code should also stay correct with 64-bit ones. `python3 -P tools/lp64check.py [--list] [PATH ...]`
+lists the pointer/integer conversions that would truncate an address (clang syntax pass, about 10 seconds, no effect on the build).
+
+- Give the variable, field or parameter its real pointer type. If one slot holds either a number or an address, use a union with a pointer member.
+- Use `uptr`/`sptr` (`include/common.h`) only where the address really is treated as a number: alignment, cached/uncached aliases, DMA tags.
+- Not reported by the tool: `* 4` or `<< 2` strides over pointer tables, hard-coded offsets past a pointer field, `int` arrays that
+  hold addresses. Use indexing, struct members, `offsetof` and `sizeof`.
+
 ## Debt Markers
 
 When a byte match currently relies on a workaround, mark it on the same line or immediately above with `/* DEBT(KIND): reason */` so `python3 -P tools/status.py --debt` can track it:

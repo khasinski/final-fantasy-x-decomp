@@ -8,6 +8,16 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 
+/* An address held in an integer. The EE has 32-bit pointers, so here it is u32/s32; a 64-bit host needs
+ * the full width. Use it wherever a pointer is cast to an integer and back (tools/lp64check.py lists the rest). */
+#if defined(__LP64__) || defined(_WIN64)
+typedef unsigned long long uptr;
+typedef signed long long sptr;
+#else
+typedef unsigned int uptr;
+typedef signed int sptr;
+#endif
+
 /* The period compiler bundle has no stddef.h. */
 #ifndef offsetof
 #define offsetof(type, member) ((u32)&((type *)0)->member)
