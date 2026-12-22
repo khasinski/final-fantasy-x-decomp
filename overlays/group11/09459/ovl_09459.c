@@ -193,11 +193,11 @@ void func_01B00A70(W3Task *t)
     t->frame[t->sp].arg1--;
     if (t->frame[t->sp].arg1 > 0) {
         r = RcefStartTask(&D_00313CB0, func_01B00B90);
-        r->frame[r->sp].count = (int)t;
+        r->frame[r->sp].count = (sptr)t;
         r = RcefStartTask(&D_00313CB0, func_01B00D98);
-        r->frame[r->sp].count = (int)t;
+        r->frame[r->sp].count = (sptr)t;
         r = RcefStartTask(&D_00313CB0, func_01B00D98);
-        r->frame[r->sp].count = (int)t;
+        r->frame[r->sp].count = (sptr)t;
     } else {
         r = RcefStartTask(&D_00313CB0, func_01B00F90);
         r->frame[r->sp].count = t->frame[t->sp].count;

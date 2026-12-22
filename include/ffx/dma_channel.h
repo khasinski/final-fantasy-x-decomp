@@ -48,8 +48,8 @@ typedef struct DmaRegisterMap {
 } DmaRegisterMap;
 
 /* MADR and TADR select scratchpad memory with bit 31. */
-#define DMA_SCRATCHPAD_ADDR(packet) ((u32)(packet) | 0x80000000U)
-#define DMA_SCRATCHPAD_CHAIN(packet) ((const void *)DMA_SCRATCHPAD_ADDR(packet))
+#define DMA_SCRATCHPAD_ADDR(packet) ((u32)(uptr)(packet) | 0x80000000U)
+#define DMA_SCRATCHPAD_CHAIN(packet) ((const void *)((uptr)(packet) | 0x80000000U))
 
 /* DEBT(ORDER): the menu writes CHCR in the delay slot of the following call. */
 #define DMA_ENABLE_TAG_TRANSFER(channel) (((DmaChannelRegs *)(channel))->chcr.word |= 0x40)

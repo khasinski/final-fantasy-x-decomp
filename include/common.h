@@ -20,7 +20,7 @@ typedef signed int sptr;
 
 /* The period compiler bundle has no stddef.h. */
 #ifndef offsetof
-#define offsetof(type, member) ((u32)&((type *)0)->member)
+#define offsetof(type, member) ((u32)(uptr)&((type *)0)->member)
 #endif
 
 #include "asm_include.h"

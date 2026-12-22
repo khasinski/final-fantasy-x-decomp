@@ -343,7 +343,7 @@ struct W3Task;
 typedef void (*W3TaskFn)();
 
 typedef struct W3Frame {
-    int count;   /* e.g. remaining wait ticks */
+    sptr count;  /* e.g. remaining wait ticks; some tasks keep their parent W3Task * here */
     int arg1;
     int arg2;
     int arg3;

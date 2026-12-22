@@ -41,7 +41,7 @@ void func_01B01300(W3Task *t)
     cnt = t->frame[t->sp].count;
     if ((func_002EFD78() & 0xF) == 0) {
         W3Task *c = RcefStartTask(&D_00313CB0, func_01B01630);
-        c->frame[c->sp].count = (int)t;
+        c->frame[c->sp].count = (sptr)t;
     }
     cnt++;
     if (cnt >= D_01B01AB8) {
