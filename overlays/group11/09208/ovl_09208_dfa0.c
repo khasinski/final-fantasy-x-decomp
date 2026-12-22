@@ -48,7 +48,7 @@ typedef struct {
     int w3C;
 } SceneEffectGroup;
 
-extern void TkSetVibrateStream(int, int, int);
+extern void TkSetVibrateStream(int, int, void *);
 extern int MsGetBattleScene(void);
 extern int MsGetChrPos(int, float *);
 extern void MsSetChrPos(int, float *);
@@ -503,7 +503,7 @@ dispatch:
     case 0xA:
         frame = object->stateFrames;
         if (frame >= 0xF) {
-            TkSetVibrateStream(7, 0, (int)op_oef2_a_get(D_01B00848, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00848, 5, 0));
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
@@ -889,7 +889,7 @@ dispatch:
         object->state = 0x33U;
         /* fall through */
     case 0x33: {
-        TkSetVibrateStream(7, 1, (int)op_oef2_a_get(D_01B00848, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
         /* DEBT(FAKE): Reserve s1 for the later resource node so the header base stays in s2. */
         asm volatile("" ::: "$17");
         D_01B0BC50.state = 0x19A;
