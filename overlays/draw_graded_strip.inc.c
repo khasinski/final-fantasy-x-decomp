@@ -61,7 +61,7 @@ static inline void build_strip(Strip *s) {
 
     p = s->backing;
     header = (TrailHeader *)p;
-    p = (u8 *)(((u32)p + sizeof(TrailHeader) + 15) & ~15);
+    p = (u8 *)(((uptr)p + sizeof(TrailHeader) + 15) & ~(uptr)15);
     vertices = (EgoFloat4 *)p;
     p += 10 * sizeof(EgoFloat4);
     primitive = (TrailPrim *)p;
@@ -220,11 +220,11 @@ static inline void build_strip(Strip *s) {
         ((u_long128 *)previous)[4] = ((u_long128 *)next)[4];
     }
     {
-        u32 tail = (u32)quad + 3;
-        p = (u8 *)(tail & ~3);
+        uptr tail = (uptr)quad + 3;
+        p = (u8 *)(tail & ~(uptr)3);
     }
     ((TrailPrim *)p)->ptype = -1;
-    s->backing = (u8 *)(((u32)(p + sizeof(TrailPrim)) + 15) & ~15);
+    s->backing = (u8 *)(((uptr)(p + sizeof(TrailPrim)) + 15) & ~(uptr)15);
 }
 
 void DRAW_GRADED_STRIP(void *node, void *unused) {
