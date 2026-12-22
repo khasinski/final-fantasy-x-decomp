@@ -74,17 +74,17 @@ extern float D_01B1C128;
 extern void func_01B0A898(void *, void *);
 extern void func_01B0AD98(void *, void *);
 extern void func_01B0E198(TargetGroupInit *);
-extern void func_01B0EA28(CameraTarget *);
-extern void func_01B0EA48(CameraTarget *);
-extern void func_01B0EAC8(CameraValue *);
-extern void func_01B0EAE0(CameraValue *);
-extern void func_01B0EC88(CameraAngle *);
-extern void func_01B0ED18(CameraPosition *);
-extern void func_01B0EE68(CameraRange *);
-extern void func_01B0EEF8(CameraInit *);
+extern void EgoCam_set_eye_src(CameraTarget *);
+extern void EgoCam_set_target_src(CameraTarget *);
+extern void EgoCam_set_target_damp(CameraValue *);
+extern void EgoCam_set_eye_damp(CameraValue *);
+extern void EgoCam_set_roll(CameraAngle *);
+extern void EgoCam_set_screen_offset(CameraPosition *);
+extern void EgoCam_start_depth_ramp(CameraRange *);
+extern void EgoCam_init(CameraInit *);
 extern void func_01B0F008(void *);
 extern void func_01B0F608(void *);
-extern void func_01B0FD50(BlurNodeInit *);
+extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B0FDD8(void *);
 extern void func_01B103A8(void *);
 extern void func_01B10410(ColorAndScalarFade *);
@@ -331,17 +331,17 @@ next_chr:
             m->cameraInit.parent = d10;
             m->cameraInit.distance = 600.0f;
             m70.cameraInit.object = p53;
-            func_01B0EEF8(&m->cameraInit);
+            EgoCam_init(&m->cameraInit);
         }
         m70.cameraValue.object = p5300;
         m70.cameraValue.value = 0.0f;
-        func_01B0EAC8(&m->cameraValue);
+        EgoCam_set_target_damp(&m->cameraValue);
         m70.setTarget.object = p5300;
         m70.setTarget.target = p7220;
-        func_01B0EA28(&m->setTarget);
+        EgoCam_set_eye_src(&m->setTarget);
         m70.setTarget.target = p71d0;
         m70.setTarget.object = p5300;
-        func_01B0EA48(&m->setTarget);
+        EgoCam_set_target_src(&m->setTarget);
         s1->timer = 0;
         s1->state++;
         /* fallthrough */
@@ -376,7 +376,7 @@ next_chr:
         m->blur.parent = D_01B00D30;
         m->blur.position = &D_01B00A20;
         m->blur.transform = &D_01B00AB0;
-        func_01B0FD50(&m->blur);
+        EgdBlur2_init(&m->blur);
         {
             /* DEBT(ORDER): Keep the color and zoom stores interleaved with the fade message as in retail. */
             volatile BlurNode *initial = p6eb0;
@@ -450,7 +450,7 @@ next_chr:
                 m70.cameraPosition.object = p5300;
                 m->cameraPosition.position = vp;
                 p7780->w20 = 0;
-                func_01B0ED18(&a0b->cameraPosition);
+                EgoCam_set_screen_offset(&a0b->cameraPosition);
             }
         }
         s1->state++;
@@ -481,7 +481,7 @@ next_chr:
             t = t * f20;
             f1c = f1c + t;
             vec40[1] = f1c;
-            func_01B0ED18(&m->cameraPosition);
+            EgoCam_set_screen_offset(&m->cameraPosition);
         }
         s1->f20 *= 0.98f;
         break;
@@ -524,7 +524,7 @@ next_chr:
             vec40[2] = 0.0f;
         }
         m70.cameraPosition.object = p5300;
-        func_01B0ED18(&m->cameraPosition);
+        EgoCam_set_screen_offset(&m->cameraPosition);
         s1->cameraAngle = 0;
         s1->state++;
         /* fallthrough */
@@ -553,7 +553,7 @@ next_chr:
                 /* DEBT(FAKE): Retail recomputes the message address from $sp here instead of reusing the
                  * register that already holds it. */
                 __asm__("addiu %0, $sp, 112" : "=r"(angle));
-                func_01B0EC88(angle);
+                EgoCam_set_roll(angle);
             }
         }
         {
@@ -570,7 +570,7 @@ next_chr:
             m70.cameraPosition.object = p53;
             vec40[1] = v24;
             vec40[2] = 0.0f;
-            func_01B0ED18(&a0->cameraPosition);
+            EgoCam_set_screen_offset(&a0->cameraPosition);
         }
         break;
     }
@@ -640,16 +640,16 @@ next_chr:
             vec40[0] = 0.0f;
             vec40[2] = 0.0f;
             m70.cameraPosition.object = p5300;
-            func_01B0ED18(&a0->cameraPosition);
+            EgoCam_set_screen_offset(&a0->cameraPosition);
         }
         m70.cameraAngle.angle = s1->cameraAngle;
         m70.cameraAngle.object = p5300;
-        func_01B0EC88(&m->cameraAngle);
+        EgoCam_set_roll(&m->cameraAngle);
         m70.range.object = p5300;
         m->range.distance = 786.0f;
         m70.range.rate = 0.0f;
         m70.range.mode = 0;
-        func_01B0EE68(&m->range);
+        EgoCam_start_depth_ramp(&m->range);
         s1->timer = 0;
         s1->state++;
         break;
@@ -718,16 +718,16 @@ next_chr:
             vec40[2] = 0.0f;
 
             m70.cameraPosition.object = p53;
-            func_01B0ED18(&a0->cameraPosition);
+            EgoCam_set_screen_offset(&a0->cameraPosition);
         }
         m70.range.object = p5300;
         m->range.distance = 786.0f;
         m70.range.rate = 0.0f;
         m70.range.mode = 0;
-        func_01B0EE68(&m->range);
+        EgoCam_start_depth_ramp(&m->range);
         m70.cameraAngle.angle = 0;
         m70.cameraAngle.object = p5300;
-        func_01B0EC88(&m->cameraAngle);
+        EgoCam_set_roll(&m->cameraAngle);
         s1->state++;
         break;
     }
@@ -782,19 +782,19 @@ next_chr:
             vec40[2] = 0.0f;
 
             m70.cameraPosition.object = p53;
-            func_01B0ED18(&a0->cameraPosition);
+            EgoCam_set_screen_offset(&a0->cameraPosition);
         }
         m70.range.object = p5300;
         m->range.distance = 786.0f;
         m70.range.rate = 0.0f;
         m70.range.mode = 0;
-        func_01B0EE68(&m->range);
+        EgoCam_start_depth_ramp(&m->range);
         m70.cameraAngle.object = p5300;
         m70.cameraAngle.angle = 0;
-        func_01B0EC88(&m->cameraAngle);
+        EgoCam_set_roll(&m->cameraAngle);
         m70.setTarget.object = p5300;
         m70.setTarget.target = p52c0;
-        func_01B0EA28(&m->setTarget);
+        EgoCam_set_eye_src(&m->setTarget);
         s1->state++;
         break;
     }
@@ -802,7 +802,7 @@ next_chr:
         Msg70 *m = &m70;
         m70.cameraValue.object = p5300;
         m->cameraValue.value = 0.9f;
-        func_01B0EAE0(&m->cameraValue);
+        EgoCam_set_eye_damp(&m->cameraValue);
         s1->state++;
         /* fallthrough */
     }
@@ -813,7 +813,7 @@ next_chr:
             sceVu0CopyVector(p7220->translation, p52c0->position);
             m70.setTarget.object = p5300;
             m70.setTarget.target = p7220;
-            func_01B0EA28(&m70.setTarget);
+            EgoCam_set_eye_src(&m70.setTarget);
             s1->state++;
         }
         break;
@@ -831,7 +831,7 @@ next_chr:
              * value store before the object store as in retail. */
             do {
                 __asm__("" : "+r"(a));
-                func_01B0EAE0(&a->cameraValue);
+                EgoCam_set_eye_damp(&a->cameraValue);
             } while (0);
         }
         f80 = p71d0[1].translation;

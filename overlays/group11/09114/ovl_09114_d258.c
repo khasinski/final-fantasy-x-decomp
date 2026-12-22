@@ -226,10 +226,10 @@ extern void func_01B0FEF8(EgoAncBldDirectionalInit *);
 extern void func_01B119D8(void *);
 extern void func_01B11A98(void *);
 extern void func_01B11C78(void *);
-extern void func_01B11CE0(void *);
+extern void EgoThTgt_init(void *);
 extern void func_01B11F30(void *);
 extern void func_01B121B0(void *);
-extern void func_01B121D0(BlurNodeInit *);
+extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B12258(void *);
 extern void func_01B12890(ColorAndScalarFade *);
 extern void EgoFlash_start_fade(ColorTransitionMessage *);
@@ -635,7 +635,7 @@ retry:
             /* DEBT(ORDER): Keep the fade pointer live while the object store fills the call delay slot. */
             asm("" : "+r"(command));
             m60.blur.object = &D_01B042B0;
-            func_01B121D0(&m60.blur);
+            EgdBlur2_init(&m60.blur);
             START_BLUR_FADE(m60, command, colorFade, &D_01B042B0, func_01B12890, 0.05f);
             s8->state = 60;
         }
@@ -1065,7 +1065,7 @@ retry:
                 ((volatile JointAttachment *)joint)->transform.joint = 0;
                 m60.p.p0 = link;
                 m60.p.pC = 0;
-                func_01B11CE0(m);
+                EgoThTgt_init(m);
                 link->values[0] = 30.0f;
                 link->values[1] = f1;
                 link->values[2] = 2.0f;
@@ -1150,7 +1150,7 @@ retry:
             m60.p.p8 = c30;
             m60.p.p0 = r_19_p;
             m60.p.pC = r_20_p;
-            func_01B11CE0(command);
+            EgoThTgt_init(command);
             {
                 EgoIVec *rotation = p5120;
                 EgoVec *sc;

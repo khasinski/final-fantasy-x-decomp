@@ -89,7 +89,7 @@ extern void func_01B0F0A0(void *);
 extern void func_01B0F188(void *);
 extern void func_01B0F720(EgoAncBldDirectionalInit *);
 extern void func_01B111B8(void *);
-extern void func_01B111D8(void *);
+extern void EgdBlur2_init(void *);
 extern void func_01B11260(void *);
 extern void func_01B11830(void *);
 extern void func_01B11898(void *);
@@ -622,7 +622,7 @@ retry:
             init = command;
             asm("" : "+r"(init) : "r"(&D_01B042B0), "m"(m60.h));
             m60.h.p.p0 = &D_01B042B0;
-            func_01B111D8(init);
+            EgdBlur2_init(init);
             D_01B042B0.f28 = 64.0f;
             D_01B042B0.f24 = 64.0f;
             D_01B042B0.f20 = 64.0f;

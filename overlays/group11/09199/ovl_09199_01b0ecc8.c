@@ -5,7 +5,7 @@ typedef struct {
     s32 val;
 } ArgECC8_09199_01b0ecc8;
 
-void func_01B0ECC8(ArgECC8_09199_01b0ecc8 *a)
+void EgoCam_set_roll_rad(ArgECC8_09199_01b0ecc8 *a)
 {
     s32 v = a->val;
     u8 *o = a->obj;

@@ -142,7 +142,7 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
     }
 }
 
-void func_01B11280(Ovl09114Ctx1280_09114_11280 *ctx) {
+void EgoCam_visit(Ovl09114Ctx1280_09114_11280 *ctx) {
     float m0[4][4];
     s32 ang[4];
     Ovl09114Ctx1280_09114_11280 sub0;

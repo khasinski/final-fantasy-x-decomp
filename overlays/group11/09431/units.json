@@ -441,7 +441,7 @@
       "D_01B2E0A8": "0x01B2E0A8",
       "D_01B2E0D4": "0x01B2E0D4",
       "func_01B1CD50": "0x01B1CD50",
-      "func_01B20BC8": "0x01B20BC8",
+      "EgoThTgt_init": "0x01B20BC8",
       "func_01B20EC8": "0x01B20EC8",
       "func_01B261F0": "0x01B261F0",
       "func_01B271D8": "0x01B271D8",
@@ -600,7 +600,7 @@
     "syms": {
       "D_01B00B08": "0x01B00B08",
       "func_01B1A6C8": "0x01B1A6C8",
-      "func_01B20BC8": "0x01B20BC8",
+      "EgoThTgt_init": "0x01B20BC8",
       "func_01B20C38": "0x01B20C38",
       "func_01B20D88": "0x01B20D88",
       "func_01B224C0": "0x01B224C0",

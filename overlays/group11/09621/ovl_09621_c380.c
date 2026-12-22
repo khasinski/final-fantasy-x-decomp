@@ -144,7 +144,7 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
     }
 }
 
-void func_01B0C380(Ovl09114Ctx1280_09621_c380 *ctx) {
+void EgoCam_visit_no_screen_offset(Ovl09114Ctx1280_09621_c380 *ctx) {
     float m0[4][4];
     s32 ang[4];
     Ovl09114Ctx1280_09621_c380 sub0;

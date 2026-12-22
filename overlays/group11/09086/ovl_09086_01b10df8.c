@@ -21,7 +21,7 @@ struct Msg10DF8 {
 
 extern void func_01B110F8(Msg10DF8 *);
 
-void func_01B10DF8(register Msg10DF8 *s0)
+void EgoRtPos_visit(register Msg10DF8 *s0)
 {
     func_01B110F8(s0);
     if (!(s0->flags & 1)) {

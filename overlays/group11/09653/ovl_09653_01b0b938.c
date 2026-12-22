@@ -71,10 +71,10 @@ extern void func_01B0D358(ParticleTracker **);
 extern void func_01B0EDC0(ParticleNodeInit *);
 extern void func_01B0EE80(ParticleNode **);
 extern void func_01B0F068(ParticleNode **);
-extern void func_01B0F0D0(LinkedEffectInit *);
+extern void EgoThTgt_init(LinkedEffectInit *);
 extern void func_01B0F140(LinkedEffectNode **);
 extern void func_01B0F290(LinkedEffectNode **);
-extern void func_01B0F318(BlurNodeInit *);
+extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B0F3A0(BlurNode **);
 extern void func_01B0F970(BlurNode **);
 extern void func_01B0F9D8(ColorAndScalarFade *);
@@ -283,13 +283,13 @@ retry:
                 m50.linkedInit.node = p51f0;
                 m50.linkedInit.source = firstLinkedSource;
                 m50.linkedInit.link = 0;
-                func_01B0F0D0(&m50.linkedInit);
+                EgoThTgt_init(&m50.linkedInit);
             }
             m->linkedInit.parent = D_01B00D00;
             m50.linkedInit.node = p5240;
             m50.linkedInit.source = p7190;
             m50.linkedInit.link = p51f0;
-            func_01B0F0D0(&m50.linkedInit);
+            EgoThTgt_init(&m50.linkedInit);
             KeThResHd_Init(effectPool, 1, 96);
             KeThResHd_Init(secondaryPool, 4, 64);
             {
@@ -695,7 +695,7 @@ retry:
                 m->blur.parent = &D_01B00D40;
                 m->blur.transform = &D_01B00AC0;
                 m50.blur.object = p6e40;
-                func_01B0F318(&m->blur);
+                EgdBlur2_init(&m->blur);
                 START_BLUR_FADE_29(m50, m, colorFade, p6e40, func_01B0F9D8);
                 s4->w2C = 0;
                 s4->state++;

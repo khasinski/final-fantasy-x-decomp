@@ -42,14 +42,14 @@ extern float D_01B1B3F8;
 
 extern void func_01B0CF90(void *);
 extern void func_01B0D438(void *);
-extern void func_01B0DCF8(void *);
-extern void func_01B0DD18(void *);
-extern void func_01B0DD98(void *);
-extern void func_01B0DDB0(void *);
-extern void func_01B0DF58(void *);
-extern void func_01B0DFE8(void *);
-extern void func_01B0E138(void *);
-extern void func_01B0E1C8(void *);
+extern void EgoCam_set_eye_src(void *);
+extern void EgoCam_set_target_src(void *);
+extern void EgoCam_set_target_damp(void *);
+extern void EgoCam_set_eye_damp(void *);
+extern void EgoCam_set_roll(void *);
+extern void EgoCam_set_screen_offset(void *);
+extern void EgoCam_start_depth_ramp(void *);
+extern void EgoCam_init(void *);
 extern void func_01B0E2D8(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B10C68(void *);
@@ -336,28 +336,28 @@ void func_01B0AA28(ControllerTask *a0)
                 first->translation[1] = 0.0f;
                 first->translation[2] = f21;
                 frame.u.m0.p[0] = camera;
-                func_01B0E1C8(arg0);
+                EgoCam_init(arg0);
             }
 
             {
                 r2_4_1 = m;
                 frame.u.m0.p[0] = camera;
                 frame.u.m0.p[1] = 0;
-                func_01B0DD98(r2_4_1);
+                EgoCam_set_target_damp(r2_4_1);
             }
 
             {
                 r2_4_1 = m;
                 frame.u.m0.p[0] = camera;
                 frame.u.m0.p[1] = second;
-                func_01B0DCF8(r2_4_1);
+                EgoCam_set_eye_src(r2_4_1);
             }
 
             {
                 r2_4_1 = m;
                 frame.u.m0.p[0] = camera;
                 frame.u.m0.p[1] = first;
-                func_01B0DD18(r2_4_1);
+                EgoCam_set_target_src(r2_4_1);
             }
 
             {
@@ -457,7 +457,7 @@ void func_01B0AA28(ControllerTask *a0)
             frame.u.m0.p[0] = camera;
             frame.u.m0.w[2] = 0;
             frame.u.m0.w[3] = 0;
-            func_01B0E138(m);
+            EgoCam_start_depth_ramp(m);
         } else {
             float f1;
             float f0;
@@ -473,7 +473,7 @@ void func_01B0AA28(ControllerTask *a0)
             frame.u.m0.p[0] = camera;
             frame.u.m0.w[2] = 0;
             frame.u.m0.w[3] = 0;
-            func_01B0E138(m);
+            EgoCam_start_depth_ramp(m);
         }
         {
             float *vp = frame.vec;
@@ -484,16 +484,16 @@ void func_01B0AA28(ControllerTask *a0)
             frame.vec[1] = 0.0f;
             frame.vec[2] = 0.0f;
             frame.u.m0.p[0] = camera;
-            func_01B0DFE8(arg0);
+            EgoCam_set_screen_offset(arg0);
         }
 
         frame.u.m0.p[0] = camera;
         frame.u.m0.p[1] = 0;
-        func_01B0DF58(m);
+        EgoCam_set_roll(m);
 
         frame.u.m0.p[0] = camera;
         frame.u.m0.p[1] = motion;
-        func_01B0DCF8(m);
+        EgoCam_set_eye_src(m);
 
         obj->state++;
         break;
@@ -502,7 +502,7 @@ void func_01B0AA28(ControllerTask *a0)
         CallMsg *m = &frame.u.m0;
         m->p[0] = camera;
         m->f[1] = 0.9f;
-        func_01B0DDB0(m);
+        EgoCam_set_eye_damp(m);
         obj->state++;
     }
     case 402:
@@ -512,7 +512,7 @@ void func_01B0AA28(ControllerTask *a0)
             sceVu0CopyVector(second->translation, &motion->position.v);
             frame.u.m0.p[0] = camera;
             frame.u.m0.p[1] = second;
-            func_01B0DCF8(&frame.u.m0);
+            EgoCam_set_eye_src(&frame.u.m0);
             obj->state++;
         }
         break;
@@ -526,8 +526,8 @@ void func_01B0AA28(ControllerTask *a0)
         frame.u.m0.p[1] = 0;
         {
             CallMsg *m_first = &frame.u.m0;
-            func_01B0DDB0(m_first);
-            __asm__("" : "+r"(m_first) :  : "memory"); /* DEBT(ORDER): blocks hoisting case 700 loads across func_01B0DDB0 */
+            EgoCam_set_eye_damp(m_first);
+            __asm__("" : "+r"(m_first) :  : "memory"); /* DEBT(ORDER): blocks hoisting case 700 loads across EgoCam_set_eye_damp */
         }
 
         translation = second->translation;
@@ -602,12 +602,12 @@ void func_01B0AA28(ControllerTask *a0)
             int val = 2048;
             frame.u.m0.p[0] = camera;
             ((CallMsg *)c_r1)->w[1] = val;
-            func_01B0DF58(c_r1);
+            EgoCam_set_roll(c_r1);
         } else {
             int val = 512;
             frame.u.m0.p[0] = camera;
             ((CallMsg *)c_r1)->w[1] = val;
-            func_01B0DF58(c_r1);
+            EgoCam_set_roll(c_r1);
         }
         obj->state++;
         break;

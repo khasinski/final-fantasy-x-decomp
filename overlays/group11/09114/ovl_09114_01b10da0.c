@@ -1,6 +1,6 @@
 #include "../../camera_commands.h"
 
-void func_01B10DA0(CameraValue *a)
+void EgoCam_set_target_damp(CameraValue *a)
 {
     u8 *p = a->object;
     p[0x139] = 0;

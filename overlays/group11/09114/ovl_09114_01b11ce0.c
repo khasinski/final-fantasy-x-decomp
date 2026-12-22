@@ -25,7 +25,7 @@ typedef struct {
 
 extern EgoClass g_vtable_1ce0; /* EgoThTgt */
 
-void func_01B11CE0(Arg1CE0_09114_01b11ce0 *a)
+void EgoThTgt_init(Arg1CE0_09114_01b11ce0 *a)
 {
     EgoThTgt *n = a->node;
     EgoThTgt *p = a->parent;

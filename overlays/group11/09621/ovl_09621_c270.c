@@ -46,7 +46,7 @@ typedef struct {
 
 #define ZERO_VF0(p, off) __asm__ volatile("sqc2 $vf0, " #off "(%0)" : : "r"(p) : "memory")
 
-int func_01B0C270(ArgC270 *arg) {
+int EgoCam_init_no_pause(ArgC270 *arg) {
     EgoCam *s0 = arg->obj;
     EgoCam *parent = arg->parent;
     u8 *p;

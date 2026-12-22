@@ -90,11 +90,11 @@ extern void MsGetMapCenter(float *);
 
 extern void func_01B0D2D8(void *);
 extern void func_01B0D370(void *);
-extern void func_01B0D518(void *);
-extern void func_01B0D588(void *);
-extern void func_01B0D648(void *);
-extern void func_01B0D6A8(void *);
-extern void func_01B0D738(void *);
+extern void EgoCam_set_roll(void *);
+extern void EgoCam_start_screen_offset(void *);
+extern void EgoCam_start_eye_ramp(void *);
+extern void EgoCam_start_depth_ramp(void *);
+extern void EgoCam_init(void *);
 extern void func_01B0D848(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B0F0C8(void *);
@@ -123,11 +123,11 @@ extern void func_01B14D30(void *);
 
 DEF_PP(func_01B0D2D8)
 DEF_PI(func_01B0D370)
-DEF_PI(func_01B0D518)
-DEF_PPPI(func_01B0D588)
-DEF_PPF(func_01B0D648)
-DEF_PFII(func_01B0D6A8)
-DEF_PPF_021(func_01B0D738)
+DEF_PI(EgoCam_set_roll)
+DEF_PPPI(EgoCam_start_screen_offset)
+DEF_PPF(EgoCam_start_eye_ramp)
+DEF_PFII(EgoCam_start_depth_ramp)
+DEF_PPF_021(EgoCam_init)
 DEF_P1(func_01B0D848)
 DEF_P1(EgoNode_detach)
 DEF_PIFF(func_01B0E640)
@@ -222,7 +222,7 @@ static inline void call_d738_p(void *a0, void *a1, float a2) {
     m.a0 = D_01B043B0;
     m.a2 = a2;
     m.a1 = a1;
-    func_01B0D738(&m);
+    EgoCam_init(&m);
 }
 
 static inline void call_d648_p(void *a0, void *a1, float a2) {
@@ -230,7 +230,7 @@ static inline void call_d648_p(void *a0, void *a1, float a2) {
     m.a0 = a0;
     m.a2 = a2;
     m.a1 = a1;
-    func_01B0D648(&m);
+    EgoCam_start_eye_ramp(&m);
 }
 
 static inline void call_13488_p(void *a0, void *a1, float one) {
@@ -271,7 +271,7 @@ static inline void call_func_01B0D648_r(void *a0, void *a1, float a2) {
     *(void * volatile *)&p->a1 = a1;
     p->a2 = a2;
     m.a0 = a0;
-    func_01B0D648(p);
+    EgoCam_start_eye_ramp(p);
 }
 
 typedef struct { void *a0; float a1; s32 a2; s32 a3; } Msg902;
@@ -322,7 +322,7 @@ static inline void set_902_cam(VecObj_09641_b828 *p5060, RotObj_09641_b828 *p51E
         m.a0 = r43B0;
         m.a2 = 0;
         m.a3 = 0;
-        func_01B0D6A8(a0r);
+        EgoCam_start_depth_ramp(a0r);
     }
 }
 
@@ -506,8 +506,8 @@ void func_01B0B828(ArgB828 *arg)
             vec1[1] = 0.0f;
             vec2[0] = 0.0f;
             vec2[1] = 0.0f;
-            call_pppi(func_01B0D588, p43B0, vec1, vec2, 0);
-            call_pfii(func_01B0D6A8, p43B0, 400.0f, 0, 0);
+            call_pppi(EgoCam_start_screen_offset, p43B0, vec1, vec2, 0);
+            call_pfii(EgoCam_start_depth_ramp, p43B0, 400.0f, 0, 0);
 
             if (MsGetBattleScene() != 0x02370000) {
                 u8 *p = MsGetBattleList(16, &count);
@@ -563,7 +563,7 @@ void func_01B0B828(ArgB828 *arg)
 
             call_func_01B0D648_r(p43B0, vec1, 0.01f);
             set_902_cam(p5060, p51E0, p4D70, p43B0, one, m70);
-            call_pi(func_01B0D518, p43B0, -2048);
+            call_pi(EgoCam_set_roll, p43B0, -2048);
 
             w->f1C = 0.0f;
             w->w38 = 0;
@@ -580,7 +580,7 @@ void func_01B0B828(ArgB828 *arg)
             vec1[3] = 1.0f;
             sceVu0ApplyMatrix(vec1, (u8 *)p5B40 - 0x4A0, vec1);
 
-            call_ppf(func_01B0D648, p43B0, vec1, 1.0f);
+            call_ppf(EgoCam_start_eye_ramp, p43B0, vec1, 1.0f);
 
             w->state++;
         }
@@ -593,7 +593,7 @@ void func_01B0B828(ArgB828 *arg)
             vec1[3] = 1.0f;
             sceVu0ApplyMatrix(vec1, (u8 *)p5B40 - 0x4A0, vec1);
 
-            call_ppf(func_01B0D648, p43B0, vec1, 0.4f);
+            call_ppf(EgoCam_start_eye_ramp, p43B0, vec1, 0.4f);
 
             p4330->w3C = 0;
             call_piff(func_01B0E640, p4330, 0, 0.05f, 1.0f);

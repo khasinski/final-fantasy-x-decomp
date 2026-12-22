@@ -135,9 +135,9 @@ extern void func_01B0BD80(void *);
 extern void func_01B0BDA0(void *);
 extern void func_01B0BE20(void *);
 extern void func_01B0BE38(void *);
-extern void func_01B0BFE0(void *);
+extern void EgoCam_set_roll(void *);
 extern void func_01B0C1C0(void *);
-extern void func_01B0C270(void *);
+extern void EgoCam_init_no_pause(void *);
 extern void func_01B0C378(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B0D610(void *);
@@ -256,7 +256,7 @@ again:
         p->camera.parent = D_01B00BD0;
         p->camera.value = 600.0f;
         a.camera.object = &w->camera;
-        func_01B0C270(p);
+        EgoCam_init_no_pause(p);
         a.word.object = &w->camera;
         D_01B17EB8 = &w->camera;
         a.word.value = 0;
@@ -386,7 +386,7 @@ again:
             r_2_i.i = 0x600;
             a.word.object = &w->camera;
             p->word.value = r_2_i.i;
-            func_01B0BFE0(p);
+            EgoCam_set_roll(p);
         }
         w->delay = 140;
         w->stage++;
@@ -401,7 +401,7 @@ again:
     case 160:
         a.word.object = &w->camera;
         a.word.value = 0;
-        func_01B0BFE0(&a.word);
+        EgoCam_set_roll(&a.word);
         Sg_EnFocus(0);
         {
             r_2_i.i = -0x400;

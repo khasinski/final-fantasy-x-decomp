@@ -16,7 +16,7 @@ typedef struct {
 
 extern void func_01B10470(Msg102D8 *);
 
-void func_01B102D8(register Msg102D8 *s0)
+void EgoAddVec_visit(register Msg102D8 *s0)
 {
     func_01B10470(s0);
     if (!(s0->flags & 1)) {

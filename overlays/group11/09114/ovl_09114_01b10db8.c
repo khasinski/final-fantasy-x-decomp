@@ -28,7 +28,7 @@ typedef struct S10DB8Arg {
 } S10DB8Arg;
 
 
-void func_01B10DB8(S10DB8Arg *a0)
+void EgoCam_start_orbit(S10DB8Arg *a0)
 {
     float tmp[4];
     S10DB8Obj *obj = a0->p00;
@@ -74,7 +74,7 @@ void func_01B10DB8(S10DB8Arg *a0)
     obj->vA0[2] = tmp[2];
 }
 
-void func_01B10F48(CameraAngle *a0)
+void EgoCam_set_roll(CameraAngle *a0)
 {
     S10DB8Obj *obj = a0->object;
     float ang = (float)a0->angle * 3.1415927f * (1.0f / 32768.0f);

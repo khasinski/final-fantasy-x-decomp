@@ -1136,3 +1136,37 @@ overlays/group11/09609/ovl_09609_3318.c	func_01B03318	reels_slot_draw_reel	Sets 
 overlays/group11/09609/ovl_09609_35f0.c	func_01B035F0	reels_slot_draw_result_strip	Draws a compact 3-symbol result strip with 8-frame fade-in and rectangular border
 overlays/group11/09609/ovl_09609_35f0.c	func_01B036E0	reels_slot_draw	After-OT3D draw callback uploading symbol textures/CLUTs 0xC..0x16 and drawing active reels and completed result strips
 overlays/group11/09609/ovl_09609_4478.c	func_01B04478	reels_elem_hit_start_with_se	Variant of reels_elem_hit_start that also triggers 3D SE (effect_se_3d_play) and controller vibration
+overlays/group11/09114/ovl_09114_01b10ce8.c	func_01B10CE8	EgoCam_set_eye_src	Sets or clears EgoCam vector30Source (unk128) node providing eye target position
+overlays/group11/09114/ovl_09114_01b10ce8.c	func_01B10D08	EgoCam_set_target_src	Sets or clears EgoCam vector50Source (unk12C) node providing look-at target position
+overlays/group11/09114/ovl_09114_vector_commands.c	func_01B10D28	EgoCam_set_target	Writes command->vector to both current (vec40) and goal (vec50) look-at target slots of EgoCam
+overlays/group11/09114/ovl_09114_vector_commands.c	func_01B10D48	EgoCam_set_target_goal	Writes command->vector to goal look-at target slot (vec50) of EgoCam for smooth damping
+overlays/group11/09114/ovl_09114_vector_commands.c	func_01B10D68	EgoCam_set_eye	Writes command->vector to both current (vec20) and goal (vec30) eye position slots of EgoCam
+overlays/group11/09114/ovl_09114_01b10d88.c	func_01B10D88	EgoCam_set_eye_damp	Selects exponential damping mode (b13A=0) and sets eye damping factor vec60[0] on EgoCam
+overlays/group11/09114/ovl_09114_01b10da0.c	func_01B10DA0	EgoCam_set_target_damp	Selects exponential damping mode (b139=0) and sets look-at target damping factor vec60[1] on EgoCam
+overlays/group11/09114/ovl_09114_01b10db8.c	func_01B10DB8	EgoCam_start_orbit	Starts 3-axis orbit/roll interpolation (mode 0 exponential, mode 1 linear), sets u130|=9, and caches eye-target delta vA0
+overlays/group11/09114/ovl_09114_01b10db8.c	func_01B10F48	EgoCam_set_roll	Sets EgoCam roll angle (f7C=f8C) from s16 angle * pi/32768 and clears z-orbit progress
+overlays/group11/09199/ovl_09199_01b0ecc8.c	func_01B0ECC8	EgoCam_set_roll_rad	Sets EgoCam roll angle (0x7C=0x8C) directly from radian value and converts to s16 angle at 0x94
+overlays/group11/09114/ovl_09114_01b10f88.c	func_01B10F88	EgoCam_set_screen_offset	Sets both current (vB0) and goal (vC0) screen offset vectors on EgoCam
+overlays/group11/09114/ovl_09114_01b10f88.c	func_01B10FB8	EgoCam_start_screen_offset	Starts damped screen-offset transition toward p04 with rates p08 in mode 0 or 1 on EgoCam
+overlays/group11/09114/ovl_09114_01b10f88.c	func_01B11078	EgoCam_start_eye_ramp	Starts linear eye position ramp (b13A=1) from current vec20 to target vector over rate seconds on EgoCam
+overlays/group11/09114/ovl_09114_01b110d8.c	func_01B110D8	EgoCam_start_depth_ramp	Starts screen-depth (ScrDpt) transition from current f68 to distance with rate for mode < 2 on EgoCam
+overlays/group11/09114/ovl_09114_01b110d8.c	func_01B11120	EgoCam_set_flag	Sets or clears bit (1 << shift) in EgoCam flags word w130
+overlays/group11/09114/ovl_09114_01b110d8.c	func_01B11168	EgoCam_init	Initializes EgoCam node, acquires MsEffectCameraGet(1,0,7), queries ScrDpt, pauses special camera, and resets camera move
+overlays/group11/09641/ovl_09641_d6a8.c	func_01B110D8	EgoCam_start_depth_ramp	Identical EgoCam_start_depth_ramp body in 09641
+overlays/group11/09641/ovl_09641_d6a8.c	func_01B11120	EgoCam_set_flag	Identical EgoCam_set_flag body in 09641
+overlays/group11/09641/ovl_09641_d6a8.c	func_01B11168	EgoCam_init	Identical EgoCam_init body in 09641
+overlays/group11/09621/ovl_09621_c270.c	func_01B0C270	EgoCam_init_no_pause	Variant of EgoCam_init without MsBattleSpecialCameraPause(1)
+overlays/group11/09114/ovl_09114_11280.c	func_01B11280	EgoCam_visit	EgoCam::visit (docs/ego-methods.tsv): visits children/sources, steps damping/orbit/depth/offset, and pushes MsCameraSet* and MsScreenOffsetID
+overlays/group11/09621/ovl_09621_c380.c	func_01B0C380	EgoCam_visit_no_screen_offset	Variant of EgoCam_visit (docs/ego-methods.tsv, 09621) omitting MsScreenOffsetID
+overlays/group11/09114/ovl_09114_01b11ce0.c	func_01B11CE0	EgoThTgt_init	Initializes EgoThTgt node with g_vtable_1ce0 (EgoThTgt), links into parent, and stores target/aux nodes p40/p44
+overlays/group11/09114/ovl_09114_01b11d58.c	func_01B11D58	EgoThTgt_visit	EgoThTgt::visit: visits children and p40/p44 nodes, copies p40->v20 to v20 and stores p44->v20 pointer in p3C
+overlays/group11/09199/ovl_09199_01b0dca8.c	func_01B0DCA8	EgoThLine_visit	EgoThLine::visit (docs/ego-methods.tsv): updates thunderbolt line particle tracker via UpdateParticleTracker
+overlays/group11/09086/ovl_09086_01b085a8.c	ovl_09086_01b085a8	EgdBlur_visit	EgdBlur::visit (docs/ego-methods.tsv): visits children and submits fullscreen zoom-blur packet via build_blur_pkt and op_packet_add_ot_model
+overlays/group11/09114/ovl_09114_01b121d0.c	func_01B121D0	EgdBlur2_init	Initializes EgdBlur2 node with g_vtable_21d0 (EgdBlur2), links into parent, stores transform/position, and sets fade.flags=2
+overlays/group11/09086/ovl_09086_01b11a78.c	func_01B11A78	EgoAddIVec_visit	EgoAddIVec::visit (7 EgoAddIVec containers): adds integer 4-vector n->v[0..3] into parent->v[0..3]
+overlays/group11/09086/ovl_09086_01b102d8.c	func_01B102D8	EgoAddVec_visit	EgoAddVec::visit (6 EgoAddVec containers): adds float vector n->v20 into parent->v20 via sceVu0AddVector
+overlays/group11/09086/ovl_09086_01b106b8.c	func_01B106B8	EgoRtPos_init	Initializes EgoRtPos node via EgoNode_attach and stores source vector (p30) and matrix (p34) nodes
+overlays/group11/09086/ovl_09086_01b10df8.c	func_01B10DF8	EgoRtPos_visit	EgoRtPos::visit (6 EgoRtPos containers): visits vector p30 and matrix p34 and transforms via sceVu0ApplyMatrix
+overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fca8	EgoFlash_start_fade_and_detach	Identical body to ovl_09114_12b70.c: calls EgoFlash_start_fade and sets auto-detach bit 1 in f5C
+overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fce0	EgoNode_push_front	Prepends a child node at the head of parent's circular child list and increments child_count
+overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fd18	EgoNode_detach	Identical body to EgoNode_detach: unlinks node from parent's circular child list and clears parent pointer
