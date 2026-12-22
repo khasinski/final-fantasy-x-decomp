@@ -1,6 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
+struct Chr;
+
 typedef struct Node4178 {
     void *vt;
     struct Node4178 *prev;
@@ -27,7 +29,11 @@ typedef struct Node4178 {
     u8 sub180[0x50];
     u8 sub1D0[0x18];
     float f1E8;
-    int f1EC;
+    /* DEBT(TYPE): union keeps alias set 0 so f1EC store stays ordered with int loads/stores. */
+    union {
+        struct Chr *p;
+        int i;
+    } f1EC;
     int f1F0;
     int f1F4;
     int f1F8;
@@ -40,7 +46,11 @@ typedef struct Arg4178_09230 {
     int f8;
     int fC;
     int f10;
-    int f14;
+    /* DEBT(TYPE): union keeps alias set 0 with sibling int fields. */
+    union {
+        struct Chr *p;
+        int i;
+    } f14;
     int f18;
     int f1C;
 } Arg4178_09230;
@@ -80,12 +90,12 @@ void func_01B04178(Arg4178_09230 *a0)
     }
 
     {
-        int x = arg->f14;
+        struct Chr *x = arg->f14.p;
         void *s0 = n->sub150;
         int f8 = arg->f8;
         void *a2 = s0;
         int y;
-        n->f1EC = x;
+        n->f1EC.p = x;
         n->f140 = f8;
         y = arg->f18;
         n->f1FC = 0;
@@ -105,7 +115,7 @@ void func_01B04178(Arg4178_09230 *a0)
             n->f148 = fC;
             n->f144 = f10;
             n->f1F8 = z;
-            func_001072F8((struct Chr *)x, y, a2);
+            func_001072F8(x, y, a2);
             func_002DD068(s0, s0, load_1e6());
             func_002DD068(n->sub160, n->sub160, load_1e6());
             func_002DD068(n->sub170, n->sub170, load_1e6());
