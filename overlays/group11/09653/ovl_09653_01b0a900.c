@@ -41,9 +41,15 @@ typedef struct {
     void *w[6];
 } Msg6A900;
 
+/* DEBT(TYPE): pinned $3 holds pointers and bitmask int; unpinned local drops $6 allocation. */
+typedef union {
+    u8 *p;
+    int i;
+} RegA900;
+
 void func_01B0A900(MsgA900 *a0)
 {
-    register u8 *b __asm__("$3");
+    register RegA900 b __asm__("$3");
     register u8 *d760 __asm__("$2");
     struct {
         union {
@@ -90,9 +96,9 @@ void func_01B0A900(MsgA900 *a0)
             void **a0_c20 = frame.u.m0;
 
             *(float *)&frame.u.m0[2] = 0.5f;
-            b = frame.base;
+            b.p = frame.base;
 
-            frame.u.m0[0] = b;
+            frame.u.m0[0] = b.p;
             __asm__ volatile("" : "+r"(a0_c20)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             frame.u.m0[1] = 0;
             func_01B0D5F8(a0_c20);
@@ -158,24 +164,24 @@ void func_01B0A900(MsgA900 *a0)
                     register u8 *d6f0 __asm__("$5");
                     void **a0_0;
                     walk = D_01B1B71C;
-                    b = D_01B00D40;
-                    frame.u.m0[1] = b;
+                    b.p = D_01B00D40;
+                    frame.u.m0[1] = b.p;
                     __asm__("" : "+r"(walk));
                     d6f0 = D_01B1B6F0;
-                    b = (u8 *)1;
-                    __asm__("" : "+r"(d6f0), "+r"(walk) : "r"(b));
+                    b.p = (u8 *)1;
+                    __asm__("" : "+r"(d6f0), "+r"(walk) : "r"(b.p));
                     frame.u.m0[0] = s6;
                     a0_0 = frame.u.m0;
 
                     frame.u.m0[3] = walk;
                     frame.u.m0[4] = d6f0;
                     __asm__(""
-                            : "+r"(a0_0), "+r"(b)
+                            : "+r"(a0_0), "+r"(b.p)
                             : "m"(frame.u.m0[3]), "m"(frame.u.m0[4])
                             : "memory");
                     frame.u.m0[2] = s2;
 
-                    frame.u.m0[5] = b;
+                    frame.u.m0[5] = b.p;
                     func_01B19338(a0_0);
                 }
 
@@ -212,9 +218,10 @@ void func_01B0A900(MsgA900 *a0)
                 func_01B18A90(frame.u.m0);
 
                 {
-                    b = (u8 *)(1 << i);
-                    frame.saved_mask = (int)b;
-                    walk = (u8 *)~(int)b;
+                    b.i = 1 << i;
+                    frame.saved_mask = b.i;
+                    /* DEBT(TYPE): union on pinned $6 hoists frame.base to $4; unpinned int reuses $3 instead of $6. */
+                    walk = (u8 *)~b.i;
                     {
                         int bits = s5->f34 & (int)walk;
                         s5->f34 = bits;
