@@ -181,10 +181,12 @@ static inline void setup_animation(Msg50 *msg, Msg50 *m, AnimationNode *node,
 
 void func_01B0C000(ArgC000 *arg)
 {
+    /* DEBT(TYPE): unpinned int/ptr locals change regalloc on pinned $3/$5 */
+    typedef union { void *p; int i; } RegS;
     register void *r2 __asm__("$2");
-    register void *r3 __asm__("$3");
+    register RegS r3 __asm__("$3");
     register void *r4 __asm__("$4");
-    register int r5 __asm__("$5");
+    register RegS r5 __asm__("$5");
     register void *r6 __asm__("$6");
     register ResourceNode *r17 __asm__("$17");
     register float step __asm__("$f2");
@@ -423,8 +425,8 @@ retry:
                 ((ComponentTransformInit *)&m50)->scale = p7270;
             }
             func_01B16D98(&m->transform);
-            r3 = (void *)5;
-            setup_animation(&m50, m, p8cb0, p77b0, (int)r3);
+            r3.i = 5;
+            setup_animation(&m50, m, p8cb0, p77b0, r3.i);
             func_01B19D70(&m->animation);
             s7->state++;
         }
@@ -463,8 +465,8 @@ retry:
                 m50.transform.scale = p73c0;
             }
             func_01B16D98(&m->transform);
-            r3 = (void *)8;
-            setup_animation(&m50, m, p90b0, p7cf0, (int)r3);
+            r3.i = 8;
+            setup_animation(&m50, m, p90b0, p7cf0, r3.i);
             func_01B19D70(&m->animation);
             s7->state++;
         }
@@ -500,18 +502,18 @@ retry:
                 parent = &D_01B00D30;
                 m->animation.parent = parent;
                 m50.animation.resource = r6;
-                r3 = D_01B1C130;
-                r5 = 8;
-                m->animation.data = r3;
-                m->animation.index = r5;
+                r3.p = D_01B1C130;
+                r5.i = 8;
+                m->animation.data = r3.p;
+                m->animation.index = r5.i;
             }
             {
-                r3 = &D_01B08CB0[3];
-                r5 = (int)&D_01B077B0[3];
+                r3.p = &D_01B08CB0[3];
+                r5.p = &D_01B077B0[3];
                 /* DEBT(ORDER): Form both addresses before the final two stores. */
-                asm("" : "+r"(r3), "+r"(r5));
-                m50.animation.object = (AnimationNode *)r3;
-                m50.animation.transform = (ComponentTransformNode *)r5;
+                asm("" : "+r"(r3.p), "+r"(r5.p));
+                m50.animation.object = r3.p;
+                m50.animation.transform = r5.p;
             }
             func_01B19D70(&m->animation);
             s7->state = 20;
@@ -547,8 +549,8 @@ retry:
             ((ComponentTransformInit *)&m50)->rotation = rotationBase;
             ((ComponentTransformInit *)&m50)->scale = p72a0;
             func_01B16D98(&m->transform);
-            r3 = (void *)7;
-            setup_animation(&m50, m, p8db0, p7900, (int)r3);
+            r3.i = 7;
+            setup_animation(&m50, m, p8db0, p7900, r3.i);
             func_01B19D70(&m->animation);
             s7->w2C = 0;
             s7->state++;
@@ -682,8 +684,8 @@ retry:
         ((ComponentTransformInit *)&m50)->rotation = rotationBase;
         ((ComponentTransformInit *)&m50)->scale = p73f0;
         func_01B16D98(&m->transform);
-        r3 = (void *)3;
-        setup_animation(&m50, m, p91b0, p7e40, (int)r3);
+        r3.i = 3;
+        setup_animation(&m50, m, p91b0, p7e40, r3.i);
         func_01B19D70(&m->animation);
         D_01B09BC8.state = 30;
         s7->w2C = 0;
@@ -749,7 +751,7 @@ retry:
                 /* DEBT(ORDER): Load the header before the parent store. */
                 struct Oef2Hdr *resource = *(struct Oef2Hdr *volatile *)&D_01B00848;
                 void *source;
-                r5 = 2;
+                r5.i = 2;
                 r17 = &D_01B09AB0[2];
                 *(void *volatile *)&message->parent = &D_01B00CF0;
                 source = &D_01B00AB0;
@@ -759,9 +761,9 @@ retry:
                 m50.resource.target = p7130;
                 /* DEBT(ORDER): Keep the header live until the target is stored so its
                    store separates the two halves of the node address. */
-                asm("" : "+r"(resource) : "r"(r4), "r"(r5), "m"(m50.resource.target));
+                asm("" : "+r"(resource) : "r"(r4), "r"(r5.i), "m"(m50.resource.target));
                 m50.resource.resource = resource;
-                message->index = r5;
+                message->index = r5.i;
                 {
                     ResourceNodeInit *arg = message;
                     m50.resource.object = r17;
@@ -801,7 +803,7 @@ retry:
                 ResourceNodeInit *message = &m50.resource;
                 /* DEBT(ORDER): Load the header before writing the parent and source in that order. */
                 struct Oef2Hdr *resource = *(struct Oef2Hdr *volatile *)&D_01B00848;
-                r5 = 5;
+                r5.i = 5;
                 r17 = &D_01B09AB0[4];
                 /* DEBT(FAKE): Create a dummy a0 live range across address calculations. */
                 asm("" : "=r"(r4));
@@ -809,9 +811,9 @@ retry:
                 *(void *volatile *)&message->source = &D_01B00AB0;
                 m50.resource.target = p5280;
                 /* DEBT(FAKE): End the dummy range with the index ready at the target store. */
-                asm("" : "+m"(m50.resource.target) : "r"(r4), "r"(r5));
+                asm("" : "+m"(m50.resource.target) : "r"(r4), "r"(r5.i));
                 m50.resource.resource = resource;
-                message->index = r5;
+                message->index = r5.i;
                 message->object = r17;
                 func_01B19500(message);
             }
@@ -850,12 +852,12 @@ retry:
         {
             Msg50 *m = &m50;
             {
-                r5 = (int)D_01B1C130;
+                r5.p = D_01B1C130;
                 r6 = *(void *volatile *)&D_01B1C15C; /* DEBT(FAKE): volatile read steers load order */
                 m50.animation.object = p8fb0;
                 *(void *volatile *)&m->animation.parent = &D_01B00D30;
                 m50.animation.resource = r6;
-                m->animation.data = (void *)r5;
+                m->animation.data = r5.p;
                 m50.animation.transform = p7ba0;
                 m50.animation.index = 0;
                 func_01B19D70(&m->animation);
@@ -868,12 +870,12 @@ retry:
                 {
                     void *target = D_01B00A20;
                     void *source = p7ba0;
-                    r5 = 3;
+                    r5.i = 3;
                     m50.resource.source = source;
                     m->resource.target = target;
                     m50.resource.resource = r6;
                 }
-                m->resource.index = r5;
+                m->resource.index = r5.i;
                 m->resource.object = r17;
                 func_01B19500(&m->resource);
                 m50.countdown.object = r17;
@@ -985,14 +987,14 @@ retry:
         break;
     case 10000: {
         Msg50 *call;
-        r3 = &m50;
+        r3.p = &m50;
         m50.lightFade.fade.object = p6d30;
-        ((Msg50 *)r3)->lightFade.fade.rate = 0.1f;
-        ((Msg50 *)r3)->lightFade.endThreshold = 1.0f;
+        ((Msg50 *)r3.p)->lightFade.fade.rate = 0.1f;
+        ((Msg50 *)r3.p)->lightFade.endThreshold = 1.0f;
         *(u32 *)&D_01B09DC0.state = 10000;
         /* DEBT(ORDER): Keep the message pointer live across the first shutdown signal. */
-        asm("" : "+r"(r3) : "m"(D_01B09DC0.state));
-        call = (Msg50 *)r3;
+        asm("" : "+r"(r3.p) : "m"(D_01B09DC0.state));
+        call = r3.p;
         /* DEBT(ORDER): Keep the argument move between the stores to factors[3] and factors[2]. */
         asm("" : "+r"(call));
         p6d30->factors[2] = 1.0f;
