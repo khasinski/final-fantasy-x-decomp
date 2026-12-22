@@ -196,9 +196,9 @@ float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
         ActorBind *b;
         char *fmt;
         int id;
-        func_002EF240(D_0056A860);
+        func_002EF240(g_AtelPopStackFloatFmt);
         b = AtelGetSlotBind(a, a->slotIdx);
-        fmt = D_0056A878;
+        fmt = g_AtelStackIdPcFmt;
         id = a->id;
         a2 = AtelGetBindPCOffset(a, b);
         func_002EF240(fmt, id, a2);
@@ -1992,7 +1992,7 @@ void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
     AtelPushStackInteger(a, ctx, res);
 }
 
-extern int D_0030B8C8[];
+extern int g_ScriptOp75ConstTable[];
 int MsBattleCheck_thunk(void);
 int AtelGetEntryPoint(Actor *a, int n);
 int AtelGetPartyWorker(int id);
@@ -2496,7 +2496,7 @@ check_wait:
         a->floatRegs[op - 0x5D] = AtelPopStackFloat(a, ctx);
         break;
     case 0x75:
-        AtelPushStackInteger(a, ctx, D_0030B8C8[arg]);
+        AtelPushStackInteger(a, ctx, g_ScriptOp75ConstTable[arg]);
         break;
     case 0x28:
         AtelPushStackInteger(a, ctx, bind->intRegs[0]);

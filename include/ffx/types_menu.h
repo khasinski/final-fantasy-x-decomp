@@ -178,7 +178,7 @@ typedef struct UiRgba {
 struct MenuSlot;
 typedef s32 (*WindowHandler)(struct MenuSlot *window);
 
-/* D_00323710 has eleven window styles followed by two empty rows. */
+/* g_TOWindowCallbacks has eleven window styles followed by two empty rows. */
 typedef struct WindowCallbacks {
     WindowHandler init;
     WindowHandler opening;

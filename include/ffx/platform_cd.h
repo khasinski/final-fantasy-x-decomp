@@ -62,10 +62,10 @@ void sceSifWriteBackDCache(void *addr, int size);
 int _sceCd_scmd_prechk(int cmd);
 int DIntr(void); /* DEBT(TYPE): DI wrapper, returns the old status */
 void EIntr(void);
-extern int D_005675C0[];
-extern SifClientData D_00567E08;
-extern int D_00567A00;
-extern int D_005663EC;
+extern int g_SceCdSCmdRecvBuf[];
+extern SifClientData g_SceCdSCmdClient;
+extern int g_SceCdMmodeSendBuf;
+extern int g_SceCdSCmdSema;
 extern int D_005663D0;
 extern char D_00576DA0[];
 extern char D_00576DB0[];
@@ -91,14 +91,14 @@ typedef struct R7CdRead {
     void *p14;
 } R7CdRead;
 
-extern R7CdRead D_005664C0;
+extern R7CdRead g_SceCdReadRequest;
 extern int D_005663F4;
 extern volatile int D_00566414; /* volatile: set by the cdvd RPC end callback _sceCd_cd_callback (SIF interrupt context) */
-extern int D_005663F0;
-extern int D_005663E8;
+extern int g_SceCdBusyFlag;
+extern int g_SceCdNCmdSema;
 extern int D_00567580;
 extern int D_005674C0[];
-extern SifClientData D_00567590;
+extern SifClientData g_SceCdNCmdClient;
 extern char D_00576D78[];
 extern char D_00576D90[];
 int sceCdNcmdDiskReady(void);
@@ -106,8 +106,8 @@ int _sceCd_ncmd_prechk(int a);
 void _sceCd_cd_read_intr(volatile void *data); /* volatile: SIF RPC end-callback argument */
 
 
-extern int D_00568E80;
-extern int D_00568E84;
+extern int g_SceFsIobSema;
+extern int g_SceFsSemaSlotsSema;
 
 /* DEBT(NAME): thread argument of TkBGThreadEntry */
 typedef struct R7Thr {
@@ -125,7 +125,7 @@ void op_rt_m_zxy(void *a, void *b, void *c, void *d);
 
 void func_002E06A8(void);
 long _read_r(W11Reent *ptr, int fd, void *buf, int n);
-extern SifClientData D_0078BC40[2];
+extern SifClientData g_PadRpcClients[2];
 
 
 float func_002E6888(float x, float y); /* fdlibm __kernel_cosf (kf_cos.c) */

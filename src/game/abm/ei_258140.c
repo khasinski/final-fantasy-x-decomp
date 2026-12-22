@@ -749,18 +749,18 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
     return p;
 }
 
-extern s32 D_0032792C;
-extern s32 D_00327930;
-extern s32 D_00327934;
-extern s32 D_00327938;
-extern s32 D_0032793C;
-extern s32 D_00327940;
-extern s32 D_00327944;
-extern s32 D_00327948;
-extern s32 D_0032794C;
-extern s32 D_00327950;
-extern s32 D_00327954;
-extern s32 D_00327958;
+extern s32 g_AbmapPlyTagNameWidth;
+extern s32 g_AbmapPlyTagNameHeight;
+extern s32 g_AbmapPlyTagLabelWidth;
+extern s32 g_AbmapPlyTagLabelHeight;
+extern s32 g_AbmapPlyTagLabelOffsetX;
+extern s32 g_AbmapPlyTagLabelOffsetY;
+extern s32 g_AbmapPlyTagLabelOffsetXAlt;
+extern s32 g_AbmapPlyTagLabelOffsetYAlt;
+extern s32 g_AbmapPlyTagTextOffsetXRight;
+extern s32 g_AbmapPlyTagTextMarginLeft;
+extern s32 g_AbmapPlyTagTextOffsetYUpper;
+extern s32 g_AbmapPlyTagTextOffsetYLower;
 
 
 void AbmapSetupPlyTag(AbmGridPoint *h)
@@ -770,20 +770,20 @@ void AbmapSetupPlyTag(AbmGridPoint *h)
     register s32 x __asm__("$21") = h->nameWidth;
     s32 y = h->nameHeight;
 
-    D_0032792C = x;
-    D_00327938 = y + 2;
-    h->labelHeight = (s16)D_00327938;
-    D_00327930 = y;
-    D_00327934 = x + w;
-    D_0032793C = 0;
-    D_00327940 = 0;
-    D_00327944 = ((y + 4) / 2) << 4;
-    D_00327948 = (y + 4) << 4;
-    D_0032794C = 11;
-    D_00327950 = 10;
-    D_00327954 = -18;
-    D_00327958 = 0;
-    h->halfLabelHeight = D_00327938 >> 1;
+    g_AbmapPlyTagNameWidth = x;
+    g_AbmapPlyTagLabelHeight = y + 2;
+    h->labelHeight = (s16)g_AbmapPlyTagLabelHeight;
+    g_AbmapPlyTagNameHeight = y;
+    g_AbmapPlyTagLabelWidth = x + w;
+    g_AbmapPlyTagLabelOffsetX = 0;
+    g_AbmapPlyTagLabelOffsetY = 0;
+    g_AbmapPlyTagLabelOffsetXAlt = ((y + 4) / 2) << 4;
+    g_AbmapPlyTagLabelOffsetYAlt = (y + 4) << 4;
+    g_AbmapPlyTagTextOffsetXRight = 11;
+    g_AbmapPlyTagTextMarginLeft = 10;
+    g_AbmapPlyTagTextOffsetYUpper = -18;
+    g_AbmapPlyTagTextOffsetYLower = 0;
+    h->halfLabelHeight = g_AbmapPlyTagLabelHeight >> 1;
     h->labelPadding = w;
 }
 
@@ -800,36 +800,36 @@ AbmGridPoint *AbmapPositionPlyTag(int i)
     p->v10[2] = 0.0f;
     p->v10[3] = 1.0f;
     if ((p->placement & 4) == 0) {
-        dx = D_0032793C;
-        dy = D_00327940;
+        dx = g_AbmapPlyTagLabelOffsetX;
+        dy = g_AbmapPlyTagLabelOffsetY;
     } else {
-        dx = D_00327944;
-        dy = D_00327948;
+        dx = g_AbmapPlyTagLabelOffsetXAlt;
+        dy = g_AbmapPlyTagLabelOffsetYAlt;
     }
     switch (p->placement & 3) {
     case 0:
         p->labelOffsetX16 = dx;
         p->labelOffsetY16 = -dy;
-        p->textOffsetX = D_0032794C;
-        p->textOffsetY = D_00327954;
+        p->textOffsetX = g_AbmapPlyTagTextOffsetXRight;
+        p->textOffsetY = g_AbmapPlyTagTextOffsetYUpper;
         break;
     case 1:
         p->labelOffsetX16 = -dx;
         p->labelOffsetY16 = -dy;
-        p->textOffsetX = -D_00327950 - D_0032792C;
-        p->textOffsetY = D_00327954;
+        p->textOffsetX = -g_AbmapPlyTagTextMarginLeft - g_AbmapPlyTagNameWidth;
+        p->textOffsetY = g_AbmapPlyTagTextOffsetYUpper;
         break;
     case 2:
         p->labelOffsetX16 = -dx;
         p->labelOffsetY16 = dy;
-        p->textOffsetX = -D_00327950 - D_0032792C;
-        p->textOffsetY = D_00327958;
+        p->textOffsetX = -g_AbmapPlyTagTextMarginLeft - g_AbmapPlyTagNameWidth;
+        p->textOffsetY = g_AbmapPlyTagTextOffsetYLower;
         break;
     case 3:
         p->labelOffsetX16 = dx;
         p->labelOffsetY16 = dy;
-        p->textOffsetX = D_0032794C;
-        p->textOffsetY = D_00327958;
+        p->textOffsetX = g_AbmapPlyTagTextOffsetXRight;
+        p->textOffsetY = g_AbmapPlyTagTextOffsetYLower;
         break;
     }
     return p;
@@ -884,8 +884,8 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
     v[1] = y;
     switch (obj->placement & 3) {
     case 0: {
-        float h = (float)D_00327938;
-        float w = (float)D_00327934;
+        float h = (float)g_AbmapPlyTagLabelHeight;
+        float w = (float)g_AbmapPlyTagLabelWidth;
         float t1;
         ((float *)out)[0] = x;
         ((float *)out)[3] = y;
@@ -896,8 +896,8 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
         break;
     }
     case 1: {
-        float w = (float)D_00327934;
-        float h = (float)D_00327938;
+        float w = (float)g_AbmapPlyTagLabelWidth;
+        float h = (float)g_AbmapPlyTagLabelHeight;
         out[3] = y;
         out[2] = x;
         out[0] = x - w;
@@ -905,8 +905,8 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
         break;
     }
     case 2: {
-        float w = (float)D_00327934;
-        float h = (float)D_00327938;
+        float w = (float)g_AbmapPlyTagLabelWidth;
+        float h = (float)g_AbmapPlyTagLabelHeight;
         out[2] = x;
         out[1] = y;
         out[0] = x - w;
@@ -914,8 +914,8 @@ void AbmapPlyTagRect(AbmGridPoint *obj, float *out)
         break;
     }
     case 3: {
-        float w = (float)D_00327934;
-        register float h __asm__("$f0") = (float)D_00327938; /* DEBT(REG): keep label height live across the output stores */
+        float w = (float)g_AbmapPlyTagLabelWidth;
+        register float h __asm__("$f0") = (float)g_AbmapPlyTagLabelHeight; /* DEBT(REG): keep label height live across the output stores */
         ((float *)out)[0] = x;
         ((float *)out)[1] = y;
         __asm__(""); /* DEBT(ORDER): preserve the order of projected label bounds calculations */
@@ -1251,14 +1251,14 @@ void AbmapSetKindSizes(int a)
 
     for (i = 0; i < 8; i++) {
         dst = lpamng->ptsF808[i];
-        src = (S6Hdr *)op_oef2_a_get((struct Oef2Hdr *)a, 2, D_00327920[i]);
+        src = (S6Hdr *)op_oef2_a_get((struct Oef2Hdr *)a, 2, g_AbmapKindSizeIndexTable[i]);
         dst[0] = src->x;
         dst[1] = src->y;
     }
 }
 
-extern ShapeAnimation *D_003276E0[];
-extern ShapeAnimation *D_00327730[];
+extern ShapeAnimation *g_AbmapIconShapePrimaryTable[];
+extern ShapeAnimation *g_AbmapIconShapeSecondaryTable[];
 extern ShapeAnimation D_0033B910;
 extern ShapeAnimation D_0033B8A0;
 extern ShapeAnimation D_0033B830;
@@ -1282,12 +1282,12 @@ void AbmapSetupKindShapes(void)
         int wcmp;
         register u32 w __asm__("$3"); /* DEBT(REG): match the register used for icon width arithmetic */
 
-        hdr = D_003276E0[p->icon];
+        hdr = g_AbmapIconShapePrimaryTable[p->icon];
         off = hdr->frames[0].offset;
         tmp = (OpShapePacket *)((u8 *)hdr + off);
         dst->active = tmp;
         tex = tmp;
-        hdr = D_00327730[p->icon];
+        hdr = g_AbmapIconShapeSecondaryTable[p->icon];
         off = hdr->frames[0].offset;
         tmp = (OpShapePacket *)((u8 *)hdr + off);
         dst->inactive = tmp;
@@ -1341,43 +1341,43 @@ void AbmapLoadOef(void)
     menu = MsGetSaveMenu();
     if (FFXGetLang() != 0) {
         if (((menu->options.flags >> 14) & 3) == 2) {
-            abmap_load_cd_file(0xC, D_003F3940);
+            abmap_load_cd_file(0xC, g_OpEffectPacketBufPtr);
         } else {
-            abmap_load_cd_file(0, D_003F3940);
+            abmap_load_cd_file(0, g_OpEffectPacketBufPtr);
         }
     } else if (FFXGetLang() == 0 && func_001BD360() == 0) {
         if (((menu->options.flags >> 14) & 3) == 2) {
-            abmap_load_cd_file(0xC, D_003F3940);
+            abmap_load_cd_file(0xC, g_OpEffectPacketBufPtr);
         } else {
-            abmap_load_cd_file(0, D_003F3940);
+            abmap_load_cd_file(0, g_OpEffectPacketBufPtr);
         }
     } else {
         if (((menu->options.flags >> 14) & 3) == 2) {
-            abmap_load_cd_file(0xE, D_003F3940);
+            abmap_load_cd_file(0xE, g_OpEffectPacketBufPtr);
         } else {
-            abmap_load_cd_file(0xD, D_003F3940);
+            abmap_load_cd_file(0xD, g_OpEffectPacketBufPtr);
         }
     }
-    D_006A38F8 = (int)D_003F3940;
-    op_oef2_set2((char *)D_006A38F8);
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)D_006A38F8, 0, 0x23, 0x100);
+    g_AbmapOef = (int)g_OpEffectPacketBufPtr;
+    op_oef2_set2((char *)g_AbmapOef);
+    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 0, 0x23, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)D_006A38F8, 0x24, 1000, 0x100);
+    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 0x24, 1000, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
     op_oef2_tex_clut_ovl_trans(0x100);
     op_oef2_tex_clut_ovl_clear(0x100);
-    AbmapSetKindSizes(D_006A38F8);
+    AbmapSetKindSizes(g_AbmapOef);
     AbmapSetupKindShapes();
 }
 
 void abmap_init_ppp(void)
 {
-    D_00327910 = 0;
+    g_AbmapRunning = 0;
     op_et_tex_load_triger(0);
     op_tex_vdisp_load_triger(0);
-    if (D_00327928 == 0) {
-        D_00327928 = 1;
-        _pppInitData(&D_00327970, &D_003271C0);
+    if (g_AbmapPppInitDone == 0) {
+        g_AbmapPppInitDone = 1;
+        _pppInitData(&g_AbmapPppHeapCfg, &g_AbmapPppProps);
     }
 }
 

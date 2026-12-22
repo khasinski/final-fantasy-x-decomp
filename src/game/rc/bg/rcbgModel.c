@@ -63,7 +63,7 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
         s32 type;
         v0_tmp = sizeof(RcModelPartDesc);
         off = i * (s32)v0_tmp;
-        tbl = D_00313710;
+        tbl = g_rcbgPrimSizeTable;
         a0_tmp = (u32)off + (u32)desc->parts;
         __asm__("" : "+r"(a0_tmp)); /* DEBT(ORDER): keep the address calculation ahead of the type and count loads */
         type = ((RcModelPartDesc *)a0_tmp)->type;
@@ -121,7 +121,7 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
             ph->b06 = 0;
             ph->b07 = 0;
             ph->d08 = 0;
-            ptr = (u8 *)ph + (D_00313710[p->type] * p->count + 0x10);
+            ptr = (u8 *)ph + (g_rcbgPrimSizeTable[p->type] * p->count + 0x10);
         }
         ph = (RcModelPartHdr *)ptr;
         {
@@ -138,9 +138,9 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
             ph->type = neg1;
             sub = &o->drawState.setup;
             sub->w00 = c1c;
-            p20 = D_003138D0;
-            p04 = (s32)D_00303550;
-            p30 = D_00313890;
+            p20 = g_RcbgScreenWorldMatrix;
+            p04 = (s32)g_SgPacketPtr;
+            p30 = g_RcbgViewWorldMatrix;
             c44 = 0x44;
             o->data = hdr;
             c80 = 0x80;

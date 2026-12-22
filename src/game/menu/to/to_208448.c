@@ -9,7 +9,7 @@
 
 void *func_00208448(void)
 {
-    return D_003241C0;
+    return g_TOChangeMacroTablePtr;
 }
 
 void func_00208458(u8 *src, u8 *dst)
@@ -22,15 +22,15 @@ void func_00208458(u8 *src, u8 *dst)
             } else {
                 index = (*src - 0x2B) * 0x1A0 + (src[1] - 0x30) * 2;
             }
-            *dst++ = D_00323960[index];
-            *dst++ = D_00323960[index + 1];
+            *dst++ = g_TOSjisConvTable[index];
+            *dst++ = g_TOSjisConvTable[index + 1];
             src = TOSkipCode(src);
         }
     } else {
         while (*src != 0) {
             index = (*src - 0x30) * 2;
-            *dst++ = D_00323960[index];
-            *dst++ = D_00323960[index + 1];
+            *dst++ = g_TOSjisConvTable[index];
+            *dst++ = g_TOSjisConvTable[index + 1];
             src = TOSkipCode(src);
         }
     }
@@ -41,12 +41,12 @@ void func_00208458(u8 *src, u8 *dst)
 
 void TOInitWindowCallBack(MenuSlot *s)
 {
-    s->init = D_00323710[s->style].init;
-    s->opening = D_00323710[s->style].opening;
-    s->onOpen = D_00323710[s->style].onOpen;
-    s->closing = D_00323710[s->style].closing;
-    s->onClose = D_00323710[s->style].onClose;
-    s->draw = D_00323710[s->style].draw;
+    s->init = g_TOWindowCallbacks[s->style].init;
+    s->opening = g_TOWindowCallbacks[s->style].opening;
+    s->onOpen = g_TOWindowCallbacks[s->style].onOpen;
+    s->closing = g_TOWindowCallbacks[s->style].closing;
+    s->onClose = g_TOWindowCallbacks[s->style].onClose;
+    s->draw = g_TOWindowCallbacks[s->style].draw;
 }
 
 int TOWinNoUpdate(MenuSlot *window)
@@ -550,9 +550,9 @@ int _TODrawWindowHelp(MenuSlot *w)
     f.box.y1 = w->cur[3];
     f.col = w->color;
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    ((int (*)(int, int, s16, s16, s16, int, int))TODrawMenuPlateXYWC2_Rfix)(0x10D, 0x10E, D_00324248, D_0032424A, D_0032424C, D_00324250, D_00324254);
-    ((int (*)(int, int, s16, s16, s16, int, int))TODrawMenuPlateXYWC2_Rfix)(0xCE, 0xCF, D_0032425C, D_0032425E, D_00324260, 0x40000000, 0x40000000);
-    TOMkpShapeXY(0x106, D_00324248 + 0x50, D_0032424A);
+    ((int (*)(int, int, s16, s16, s16, int, int))TODrawMenuPlateXYWC2_Rfix)(0x10D, 0x10E, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+    ((int (*)(int, int, s16, s16, s16, int, int))TODrawMenuPlateXYWC2_Rfix)(0xCE, 0xCF, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
+    TOMkpShapeXY(0x106, g_TOHelpWinX + 0x50, g_TOHelpWinY);
     TOMakePktScissor(0, 8, 0x1FF, 0x1C);
     return 0;
 }

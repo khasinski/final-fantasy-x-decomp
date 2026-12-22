@@ -52,7 +52,7 @@ typedef struct W10Pad {
 /* ---- c_2D5180: event flag sets / command queue (module name unknown) ---- */
 
 
-typedef struct W10Cmd {     /* DEBT(NAME): guessed; entry of the 17-slot queue at D_0078BAE0 */
+typedef struct W10Cmd {     /* DEBT(NAME): guessed; entry of the 17-slot queue at g_SndClearQueue */
     s16 id;
     s16 val;
     s32 arg;
@@ -303,7 +303,7 @@ typedef struct Rec0E {
     s8 b0A;
     u8 pad0B[3];
 } Rec0E;
-extern Rec0E D_006930B8[];
+extern Rec0E g_BtlEndListEntries[];
 
 /* 8-byte entry of the D_00692928 queue (4 entries); DEBT(NAME): fields named by offset */
 typedef struct Ent8 { s16 h0; s16 h2; s16 h4; s16 h6; } Ent8;
@@ -477,7 +477,7 @@ typedef struct R4Ptrs {
 
 typedef void (*CdCallback)(int); /* libcdvd completion handler (sceCdCallback) */
 
-/* Battle command windows in D_003249C0, stride 0xCC. */
+/* Battle command windows in g_TOBtlMenuWindowStack, stride 0xCC. */
 typedef struct BattleMenuWindow BattleMenuWindow;
 typedef int (*BattleMenuCallback)(BattleMenuWindow *window);
 struct BattleMenuWindow {

@@ -467,7 +467,7 @@ ret:
 
 double strtod(const char *s, char **end)
 {
-    return _strtod_r(D_005681A4, s, end);
+    return _strtod_r(g_LibcImpurePtr, s, end);
 }
 
 float strtodf(const char *s, char **end)
@@ -477,7 +477,7 @@ float strtodf(const char *s, char **end)
 
 char *func_002F1D78(char *s, const char *delim)
 {
-    return strtok_r(s, delim, &D_005681A4->_strtok_last);
+    return strtok_r(s, delim, &g_LibcImpurePtr->_strtok_last);
 }
 
 /* strtok_r; the gotos are those of the BSD source */
@@ -580,7 +580,7 @@ long _strtol_r(W11Reent *rptr, const char *nptr, char **endptr, int base)
 
 long func_002F2078(const char *s, char **end, int base)
 {
-    return _strtol_r(D_005681A4, s, end, base);
+    return _strtol_r(g_LibcImpurePtr, s, end, base);
 }
 
 int _system_r(W11Reent *ptr, int fd)
@@ -594,7 +594,7 @@ int _system_r(W11Reent *ptr, int fd)
 
 int system(int fd)
 {
-    return _system_r(D_005681A4, fd);
+    return _system_r(g_LibcImpurePtr, fd);
 }
 
 int func_002F2110(int c)

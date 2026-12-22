@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* D_00764990 is cleared as a single 0xa0-byte block during OP initialization.
+/* g_OpRuntimeState is cleared as a single 0xa0-byte block during OP initialization.
  * DEBT(NAME): primary and mirror describe the two dispatcher paths. */
 typedef struct OpRuntimeState {
     u8 pauseMasks[2];           /* updates pause when the masks overlap */
@@ -26,6 +26,6 @@ typedef struct OpRuntimeState {
     u8 pad45[0x5B];
 } OpRuntimeState;
 
-extern OpRuntimeState D_00764990;
+extern OpRuntimeState g_OpRuntimeState;
 
 #endif

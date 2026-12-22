@@ -8,14 +8,14 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
-extern u8 D_00323930[];
+extern u8 g_TOGlyphInfo[];
 
 int TOGetChangeMacroWidth(int a, u8 *b, int c);
 int _TODrawMovieMessageWaitNamesp(MenuCmd *win);
 
 void *TOGetFFXToAlbhedTblAdrs(void)
 {
-    return &D_006673D8;
+    return &g_TOFFXToAlbhedTable;
 }
 
 typedef struct AlbhedTbl {
@@ -25,7 +25,7 @@ typedef struct AlbhedTbl {
     u8 f3;
 } AlbhedTbl;
 
-extern AlbhedTbl _albhed_D_006673D8[] __asm__("D_006673D8");
+extern AlbhedTbl _albhed_g_TOFFXToAlbhedTable[] __asm__("g_TOFFXToAlbhedTable");
 
 s32 TOConvAlbhedWord(u8 *src, u8 *dst)
 {
@@ -40,11 +40,11 @@ s32 TOConvAlbhedWord(u8 *src, u8 *dst)
             dst[1] = 0;
             return 0;
         } else if ((u32)(c - 0x5F) < 0x50) {
-            if ((D_0031D1E0 >> _albhed_D_006673D8[*src - 0x5F].f2) & 1) {
+            if ((g_TOAlbhedFlg >> _albhed_g_TOFFXToAlbhedTable[*src - 0x5F].f2) & 1) {
                 *dst++ = *src;
                 ret = 2;
             } else {
-                *dst++ = _albhed_D_006673D8[*src - 0x5F].f1;
+                *dst++ = _albhed_g_TOFFXToAlbhedTable[*src - 0x5F].f1;
                 ret = 1;
             }
             *dst = 0;
@@ -60,11 +60,11 @@ s32 TOConvAlbhedWord(u8 *src, u8 *dst)
         c = *src;
         __asm__("" : : : "memory");
         if ((c >= 0x50 && c < 0x6A) || (c >= 0x70 && c < 0x8A)) {
-            if ((D_0031D1E0 >> _albhed_D_006673D8[*src - 0x50].f2) & 1) {
+            if ((g_TOAlbhedFlg >> _albhed_g_TOFFXToAlbhedTable[*src - 0x50].f2) & 1) {
                 *dst++ = *src;
                 ret = 2;
             } else {
-                *dst++ = _albhed_D_006673D8[*src - 0x50].f1;
+                *dst++ = _albhed_g_TOFFXToAlbhedTable[*src - 0x50].f1;
                 ret = 1;
             }
             *dst = 0;
@@ -78,7 +78,7 @@ s32 TOConvAlbhedWord(u8 *src, u8 *dst)
         __asm__("" : "+r"(d));
         d[1] = 0;
     }
-    ret = (D_0031D1E0 == 0x3FFFFFF) ? 2 : 0;
+    ret = (g_TOAlbhedFlg == 0x3FFFFFF) ? 2 : 0;
 done:
     return ret;
 }
@@ -86,17 +86,17 @@ done:
 void TOSetAlbhedFlg(int v)
 {
     if (v == -1) {
-        D_0031D1E0 = 0;
+        g_TOAlbhedFlg = 0;
     } else if ((u32)v < 0x1A) {
         D_003194D0.menu.alBhedFlags |= 1 << v;
     } else if (v == 0xFF) {
-        D_0031D1E0 = 0x3FFFFFF;
+        g_TOAlbhedFlg = 0x3FFFFFF;
     }
 }
 
 s32 TOGetAlbhedFlg(void)
 {
-    return D_0031D1E0;
+    return g_TOAlbhedFlg;
 }
 
 void *func_002023D0(void)
@@ -313,11 +313,11 @@ void TOSetDrawInfo(u8 *text, MenuCmd *win, TextItem *out)
 /* DEBT(ORDER): the handlers go through temporaries so all loads come before the stores */
 void TOInitMessageCallBack(MenuCmd *m)
 {
-    MessageHandler f0 = D_00323648[m->x08].fn[0];
-    MessageHandler f1 = D_00323648[m->x08].fn[1];
-    MessageHandler f2 = D_00323648[m->x08].fn[2];
-    MessageHandler f3 = D_00323648[m->x08].fn[3];
-    MessageHandler f4 = D_00323648[m->x08].fn[4];
+    MessageHandler f0 = g_TOMessageCallbackTable[m->x08].fn[0];
+    MessageHandler f1 = g_TOMessageCallbackTable[m->x08].fn[1];
+    MessageHandler f2 = g_TOMessageCallbackTable[m->x08].fn[2];
+    MessageHandler f3 = g_TOMessageCallbackTable[m->x08].fn[3];
+    MessageHandler f4 = g_TOMessageCallbackTable[m->x08].fn[4];
 
     m->fn[0] = f0;
     m->fn[1] = f1;
@@ -327,11 +327,11 @@ void TOInitMessageCallBack(MenuCmd *m)
     if (TOGetMessageWindowMode() == 1) {
         m->draw = _TODrawMovieMessageWaitNamesp;
     } else {
-        m->draw = D_00323648[m->x08].draw;
+        m->draw = g_TOMessageCallbackTable[m->x08].draw;
     }
     {
-        MessageHandler f5 = D_00323648[m->x08].initText;
-        MessageHandler f6 = D_00323648[m->x08].initWindow;
+        MessageHandler f5 = g_TOMessageCallbackTable[m->x08].initText;
+        MessageHandler f6 = g_TOMessageCallbackTable[m->x08].initWindow;
 
         m->initWindow = f6;
         m->initText = f5;
@@ -679,7 +679,7 @@ s32 TOTextScrollStep(MenuCmd *m)
     return 0;
 }
 
-extern TextItem D_00323918;
+extern TextItem g_TOTextItem;
 
 int _TODrawMessageWaitNamesp(MenuCmd *win)
 {
@@ -687,13 +687,13 @@ int _TODrawMessageWaitNamesp(MenuCmd *win)
     u8 albhed_buf[0x10];
     int line = 0;
     s16 start_x;
-    TextItem *p = &D_00323918;
-    u8 *buf = D_00323930;
+    TextItem *p = &g_TOTextItem;
+    u8 *buf = g_TOGlyphInfo;
 
     win->cursor = win->pageStart;
-    D_00323918 = win->pageItem;
+    g_TOTextItem = win->pageItem;
     p->box = win->box;
-    D_00323918.col = win->color;
+    g_TOTextItem.col = win->color;
     p->f12 = win->h1A;
     win->x8C = 0;
     start_x = win->box.x0;

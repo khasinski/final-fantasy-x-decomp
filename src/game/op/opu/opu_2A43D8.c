@@ -480,10 +480,10 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
         } else {
             D_006A3BC4 = 0;
         }
-        D_006A3BB0.x = 1.0f;
-        D_006A3BB0.y = 1.0f;
-        D_006A3BB0.z = 1.0f;
-        D_006A3BB0.w = 1.0f;
+        g_pppChrScale.x = 1.0f;
+        g_pppChrScale.y = 1.0f;
+        g_pppChrScale.z = 1.0f;
+        g_pppChrScale.w = 1.0f;
         p = sub->work.particle;
         if (owu_chr_drawoff_back[sub->characterId] & sub->flags.drawOffMask) {
             p->scale[0] = 0;
@@ -626,7 +626,7 @@ u16 *opu_motion(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-extern int D_003736A0[];
+extern int g_OpuMotionIdTable[];
 
 /* opu_motion_etc (ffx-rust): speed / end-motion commands of the unit's character */
 u16 *func_002A5658(ScriptThread *th, u16 *pc)
@@ -646,7 +646,7 @@ u16 *func_002A5658(ScriptThread *th, u16 *pc)
         break;
     case 0x2000:
         func_002967E8(th, pc);
-        MsEffectEndMotion(u->characterId, D_003736A0[pc[1]]);
+        MsEffectEndMotion(u->characterId, g_OpuMotionIdTable[pc[1]]);
         pc += 2;
         break;
     }

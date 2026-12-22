@@ -64,7 +64,7 @@ typedef union ParticleScratch {
     char raw[4];
 } ParticleScratch;
 
-extern ParticleScratch D_006EA450;
+extern ParticleScratch g_KeLensDummy;
 
 void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a);
 void opu_unit_free_by_id(OpusPool *obj, int a);
@@ -81,8 +81,8 @@ typedef struct R6Wkw0w1C {
 
 extern char D_005735F8[];   /* "rect_iscroll" */
 extern char D_00573670[];   /* "rect_abscroll" */
-extern s16 D_0069BEE0[4];
-extern s16 D_0069BEE8[4];
+extern s16 g_TkMenuItemListRect[4];
+extern s16 g_TkMenuAbilityListRect[4];
 
 typedef struct R6HeapRef2 {
     u8 pad0[4];
@@ -112,7 +112,7 @@ typedef struct R6Ptr0 { void *p0; } R6Ptr0;
 void AbmapDrawGridTexture(int a, int b);
 
 typedef struct Oef2SoundRef { int id; int flags; } Oef2SoundRef;
-extern Oef2SoundRef D_006EA550[OEF2_CUE_CAPACITY];
+extern Oef2SoundRef g_OpOef2SepRefTable[OEF2_CUE_CAPACITY];
 
 extern u8 D_006A3A70[];
 
@@ -138,7 +138,7 @@ void func_206C440(int a, int b);
 typedef struct R6Vec3 { float x; float y; float z; } R6Vec3;
 
 
-extern R6Vec3 D_0054B7C0;
+extern R6Vec3 g_OpuDebugCamTarget;
 void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target);
 
 #endif

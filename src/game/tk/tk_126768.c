@@ -129,7 +129,7 @@ s32 Native_101d_SetVarSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 s32 *func_00126D08(void)
 {
-    return &D_0056A408;
+    return &g_TkBuildDateStringB;
 }
 
 s32 Native_005f_WaitForever(void)

@@ -137,7 +137,7 @@ typedef struct SaveParty {
     u16 startingItems[8];
     u8 startingCounts[8];
     s32 yojimboCompatibility;
-    s32 yojimboType; /* D_0031D278, MsGetYoujinbouType/MsSetYoujinbouType (port names MsGet/SetYoujinbouType, low confidence) */
+    s32 yojimboType; /* g_MsYoujinbouType, MsGetYoujinbouType/MsSetYoujinbouType (port names MsGet/SetYoujinbouType, low confidence) */
     s32 tidusOverdriveUses;
     u8 pad68[0x1C];
 } SaveParty;
@@ -177,7 +177,7 @@ typedef struct SaveCommandUse {
     u16 bits[22];
 } SaveCommandUse;
 
-/* The script table at D_0036E230 contains 139 eight-byte records. */
+/* The script table at g_AtelMonsterCaptureGroups contains 139 eight-byte records. */
 enum { CAPTURE_GROUP_ENTRY_COUNT = 139 };
 typedef struct MonsterCaptureEntry {
     u16 monsterId;
@@ -188,12 +188,12 @@ typedef struct MonsterCaptureEntry {
 
 /* Bitsets use the low four ID bits as the bit index in a halfword. */
 typedef struct SaveBattleHistory {
-    u16 itemsGained[16]; /* D_0031D69C */
-    u16 itemsSpent[16]; /* D_0031D6BC */
+    u16 itemsGained[16]; /* g_SaveItemCheck */
+    u16 itemsSpent[16]; /* g_SaveItemUse */
     u8 monsterCaptures[512]; /* capture count per monster, 0..10 (AddMonsterCapture); a late save fills 139 entries.
                                 DEBT(TYPE): ATEL can pass unchecked 12-bit indices. */
-    u16 monstersMet[32]; /* D_0031D8DC */
-    u16 monstersDefeated[32]; /* D_0031D91C */
+    u16 monstersMet[32]; /* g_SaveMonsterMeet */
+    u16 monstersDefeated[32]; /* g_SaveMonsterDefeat */
     u16 keyItems[8];
 } SaveBattleHistory;
 
@@ -265,8 +265,8 @@ typedef struct SaveData {
     u8 itemCounts[256];
     SaveBattleHistory history;
     SaveEquipment equipment[200]; /* 0x449C, also addressed as D_0031D96C */
-    PartySlot slot[18]; /* D_0031EA9C..D_0031F504 */
-    SaveCommandUse commandUse[18]; /* D_0031F504..D_0031F81C */
+    PartySlot slot[18]; /* D_0031EA9C..g_SaveCommandUse */
+    SaveCommandUse commandUse[18]; /* g_SaveCommandUse..g_SaveChrNames */
     SaveCharacterName names[18];
     u32 checksum;
 } SaveData;
@@ -455,7 +455,7 @@ typedef struct SummonEffects {
  * IDs 8..17 begin at 0x31FAD0, after both terminated status tables. */
 typedef struct BattleEffectTables {
     BattleStatusEffect timed[BTL_TIMED_COUNT + 1];
-    BattleStatusEffect permanent[16 + 1]; /* also exported as D_0031FA88 */
+    BattleStatusEffect permanent[16 + 1]; /* also exported as g_StatusTable2 */
     u8 pad7C[4];
     SummonEffects summons[10];
 } BattleEffectTables;

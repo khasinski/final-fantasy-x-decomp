@@ -15,7 +15,7 @@ void Atel_StepSprites(void) {
     int frame;
     int t;
 
-    if (D_0058F7E8 != 0 && MsBattleCheck_thunk() == 0 && D_0058F7F4 != 0) {
+    if (g_AtelShapeBuffer != 0 && MsBattleCheck_thunk() == 0 && D_0058F7F4 != 0) {
         for (i = 0x7F; i >= 0; i--, e++) {
             if (e->active != 0) {
                 frame = e->frame;
@@ -48,7 +48,7 @@ u64 *func_0014C478(int a, u64 *p)
     p[3] = 0xE;
     next = p + 6;
     p[4] = 1;
-    p[5] = D_006F2CE0.tex1.ad.reg;
+    p[5] = g_GsEnvInitPacket.tex1.ad.reg;
     func_002B2B30(p, 3, a, 0);
     return next;
 }
@@ -60,8 +60,8 @@ u64 *func_0014C4E0(int a, u64 *p)
     p[2] = 0x1000000000000001ULL;
     p[3] = 0xE;
     next = p + 6;
-    p[4] = D_006F2CE0.tex1.ad.data;
-    p[5] = D_006F2CE0.tex1.ad.reg;
+    p[4] = g_GsEnvInitPacket.tex1.ad.data;
+    p[5] = g_GsEnvInitPacket.tex1.ad.reg;
     func_002B2B30(p, 3, a, 0);
     return next;
 }
@@ -83,7 +83,7 @@ void AtelExecDrawShape(void) {
     int mode;
     int i;
 
-    if (D_0058F7E8 == 0) {
+    if (g_AtelShapeBuffer == 0) {
         return;
     }
     if (MsBattleCheck_thunk() != 0) {
@@ -93,7 +93,7 @@ void AtelExecDrawShape(void) {
         return;
     }
     e = atelShapeSlots;
-    ptr = D_0058F7E8;
+    ptr = g_AtelShapeBuffer;
     shapeWork.draw.flags = 0x70;
     mode = 1;
     shapeWork.draw.field00 = 0;
@@ -103,8 +103,8 @@ void AtelExecDrawShape(void) {
     shapeWork.draw.params.p1 = 0;
     shapeWork.draw.field18 = 0;
     shapeWork.draw.params.depthBias = 0;
-    if (D_0058F7F0 != 0) {
-        ptr = func_002CFC70((u8 *)ptr, 8, D_0058F7F0, 0x1A00, 0x1B00);
+    if (g_AtelShapeTexture != 0) {
+        ptr = func_002CFC70((u8 *)ptr, 8, g_AtelShapeTexture, 0x1A00, 0x1B00);
     }
     for (i = 0; i < 0x80; i++, e++) {
         if (e->active != 0 && e->animation != 0) {
@@ -130,7 +130,7 @@ void AtelExecDrawShape(void) {
                 mode = e->drawMode;
             }
             shapeWork.draw.packet = ptr;
-            if (D_0058F7EC > (u32)ptr + op_shape_packet_size(shape)) {
+            if (g_AtelShapeBufferLimit > (u32)ptr + op_shape_packet_size(shape)) {
                 ptr = op_shape_draw(shape, &shapeWork.draw);
             } else {
                 break;
@@ -144,9 +144,9 @@ void AtelExecDrawShape(void) {
 
 void func_0014C7F8(u64 *buffer, s32 size, struct OpTim2 *texture)
 {
-    D_0058F7E8 = buffer;
-    D_0058F7EC = (s32)buffer + size - 0xA0;
-    D_0058F7F0 = texture;
+    g_AtelShapeBuffer = buffer;
+    g_AtelShapeBufferLimit = (s32)buffer + size - 0xA0;
+    g_AtelShapeTexture = texture;
     D_0058F7F4 = 1;
 }
 
@@ -316,11 +316,11 @@ void func_0014CB88(void)
     AtelClearShape();
 }
 
-extern u32 D_0030BA90[];
+extern u32 g_AtelDigitDivisors[];
 
 void Atel_PutDigits(u32 val, char *dst, int base_char)
 {
-    u32 *tbl = D_0030BA90;
+    u32 *tbl = g_AtelDigitDivisors;
     u32 d = *tbl++;
 
     while (d != 0) {
@@ -337,11 +337,11 @@ void Atel_PutDigits(u32 val, char *dst, int base_char)
     *dst = 0;
 }
 
-extern u32 D_0030BAC0[];
+extern u32 g_AtelDigitDivisors64[];
 
 void AtelPutDigits64(s64 val, char *dst, int base_char)
 {
-    u32 *tbl = D_0030BAC0;
+    u32 *tbl = g_AtelDigitDivisors64;
     u32 d = *tbl++;
 
     while (d != 0) {

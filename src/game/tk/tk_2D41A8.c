@@ -10,7 +10,7 @@ float fabsf(float);
 #include "ffx/sif_rpc.h"
 
 void func_002D41A8(s32 unused, u16 b, s32 c) {
-    D_0078B160[c] = b;
+    g_TkSyncHTable[c] = b;
     D_0078B138[c] = -1;
 }
 
@@ -27,7 +27,7 @@ void TkFlushSyncH(int v) {
 }
 
 s32 TkGetSyncH(s32 i) {
-    return D_0078B160[i];
+    return g_TkSyncHTable[i];
 }
 
 void func_002D4210(void) {

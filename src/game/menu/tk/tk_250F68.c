@@ -11,14 +11,14 @@
 void TkMenuExecHddCopyTask(void)
 {
     Thunk_hdd_ReadModuleFiles();
-    D_00326FFC = 1;
+    g_TkMenuHddCopyTaskActive = 1;
 }
 
 void MenuHdd_Close(void)
 {
     SysIf *sys;
 
-    D_00326FFC = 0;
+    g_TkMenuHddCopyTaskActive = 0;
     sys = MenuMain_GetTask();
     if (sys != 0) {
         sys->fn(TkMenuExecHddCopyTask, 0, 0);
@@ -36,7 +36,7 @@ void TkMenuCtrlHdd(Task *t)
         t->control.step = 1;
         break;
     case 1:
-        if (*(volatile s32 *)&D_00326FFC != 0) { /* volatile: async HDD copy task completion flag */
+        if (*(volatile s32 *)&g_TkMenuHddCopyTaskActive != 0) { /* volatile: async HDD copy task completion flag */
             TkMenuMainSleepMenu(0x14);
             TkMenuMainActiveMenu(1, 0);
         }

@@ -572,7 +572,7 @@ void func_00142FF0(int id, float *px, float *py, float *pz) {
     ActorState *st;
 
     if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
-        id = D_0058E3DC;
+        id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
     if (px) {
@@ -592,7 +592,7 @@ void Atel_GetEventActorRot(int id, float *a, float *b, float *c) {
     ActorState *st;
 
     if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
-        id = D_0058E3DC;
+        id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
     if (a) {
@@ -723,7 +723,7 @@ void AtelSetEventActorPos(int id, float x, float y, float z) {
     ActorState *st;
 
     if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
-        id = D_0058E3DC;
+        id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
     st->x = x;
@@ -737,7 +737,7 @@ void AtelSetEventActorRot(int id, float x, float y, float z) {
     ActorState *st;
 
     if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
-        id = D_0058E3DC;
+        id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
     st->pose.rotation.pitch = x;
@@ -751,7 +751,7 @@ void AtelGetEventActorPosRot(int id, int mode, float *a, float *b, float *c) {
     ActorState *st;
 
     if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
-        id = D_0058E3DC;
+        id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
     if (mode) {
@@ -783,7 +783,7 @@ void AtelSetEventActorPosRot(int id, int mode, float x, float y, float z) {
     ActorState *st;
 
     if (id < 0 || id >= AtelGetCtrlworkActorTotal(D_0058E3D8)) {
-        id = D_0058E3DC;
+        id = g_AtelCurActorIndex;
     }
     st = AtelGetPosWorkAdrs(AtelGetBasicWork(id));
     if (mode) {

@@ -3,7 +3,7 @@
 
 /* ======== types from the 0x14xxxx-0x17xxxx (w2) ======== */
 
-/* Character record, 0x1D8 bytes per entry, D_0030E0C0 points at the array.
+/* Character record, 0x1D8 bytes per entry, g_KernelSlotRecords points at the array.
  * DEBT(NAME): member names are placeholders (<type letter><hex offset>); only the
  * offsets/widths that the accessors in c_16CB98..c_16EBA8 use are known. The u16 table
  * h_B2[] holds text ids (it is passed to the string lookup Kernel_GetAbilityName). */

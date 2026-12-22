@@ -176,9 +176,9 @@ int KeBornPtBurst(ScriptWork *base, const ParticlePointEvent *event, ParticlePoi
     int idx;
 
     pts = base->pts;
-    grp = &D_006A3924->grp[(s16)groupIndex];
+    grp = &g_PppCurrentHeapMgr->grp[(s16)groupIndex];
     if (pts == 0) {
-        pts = D_006A3924->res[grp->res].pts;
+        pts = g_PppCurrentHeapMgr->res[grp->res].pts;
     }
     if (rand_mode != 0) {
         idx = KeVu0RndI() % grp->n;

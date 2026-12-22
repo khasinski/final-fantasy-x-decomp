@@ -713,7 +713,7 @@ void MsExchangeSummon(int a, int b) {
         MsExchangeChr(a, b, 1, 0);
         i = 0;
         for (j = 15; j < 18; j++, i++) {
-            D_003192B5[i] = j;
+            g_BtlParty[i] = j;
             if (j != b) {
                 MsGetChr(j)->params.f391 = a;
                 MsExchangeChr(0xFF, j, 1, 0);
@@ -729,7 +729,7 @@ void MsExchangeSummon(int a, int b) {
 void MsEscapeAll(void) {
     int i;
     for (i = 0; i < 7; i++) {
-        u8 id = D_003192B5[i];
+        u8 id = g_BtlParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
             c->fDC = 0;
@@ -767,7 +767,7 @@ int func_001D1510(int id, int cmd, int mode, int *out_a, int *out_b) {
 
     switch (mode) {
     case 0:
-        if (((D_0031D1DC.options.flags >> 11) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
+        if (((g_SaveMenu.options.flags >> 11) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
             ret = p->first.magicEffect;
             val_b = p->first.lowerMusic;
         } else {
@@ -946,7 +946,7 @@ void MsExchangeParty(void) {
 void func_001D1A30(void) {
     int i;
     for (i = 0; i < 7; i++) {
-        int id = D_003192BC[i];
+        int id = g_BtlPartySaved[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
             if (c->condition.bytes.escaped == 0) {
@@ -1086,16 +1086,16 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
 }
 
 void MsComBufInit(void) {
-    D_00662628 = 0;
+    g_BtlComBufCount = 0;
 }
 
 int MsComBufAdd(int commandId, int effect0, int effect1) {
     int r = 0;
-    int n = D_00662628;
+    int n = g_BtlComBufCount;
     if (n < 8) {
-        MagicEffectOverride *e = &D_00662630[n];
+        MagicEffectOverride *e = &g_BtlComBufEntries[n];
         r = 1;
-        D_00662628 = n + 1;
+        g_BtlComBufCount = n + 1;
         e->commandId = commandId;
         e->magicEffect[0] = effect0;
         e->magicEffect[1] = effect1;
@@ -1108,13 +1108,13 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
     int res;
 
     if ((u32)(p->commandOwner - 8) < 10) {
-        if (((D_0031D1DC.options.flags >> 11) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
+        if (((g_SaveMenu.options.flags >> 11) & 1) || MsGetSaveCommandUse(id, cmd) == 0) {
             idx = 0;
         } else {
             idx = 1;
         }
     } else {
-        idx = D_003193EE;
+        idx = g_BtlUnderwater;
     }
     res = p->magicEffect[idx];
     if (p->b58 == 0x24 || p->b58 == 0x34 || p->b58 == 0x44 || p->b58 == 0x54) {
@@ -1145,8 +1145,8 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
         res = sp0[idx];
     } else {
         int i;
-        MagicEffectOverride *e = D_00662630;
-        for (i = 0; i < D_00662628; i++, e++) {
+        MagicEffectOverride *e = g_BtlComBufEntries;
+        for (i = 0; i < g_BtlComBufCount; i++, e++) {
             if (cmd == e->commandId) {
                 res = e->magicEffect[idx];
             }

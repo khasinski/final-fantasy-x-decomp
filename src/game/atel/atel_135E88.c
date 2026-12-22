@@ -5,8 +5,8 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
-extern float D_0058D160[16];
-extern float D_0058D1A0[16];
+extern float g_AtelSndActorCameraMatrix[16];
+extern float g_AtelSndCameraMatrix[16];
 void sceVu0InversMatrix(void *dst, void *src);
 
 void AtelSetSndCameraPos(void)
@@ -15,21 +15,21 @@ void AtelSetSndCameraPos(void)
     EvGameState *old;
     EvGameState *ctrl;
 
-    MsCopyCameraMatrix(D_0058D1A0);
+    MsCopyCameraMatrix(g_AtelSndCameraMatrix);
     D_0058D1E0 = -1;
     old = AtelChangeCurrentCtrl(0);
     ctrl = AtelGetCurCtrlWork();
     if (ctrl->controlledActorId != 0xFFFF) {
         ActorState *st;
 
-        sceVu0InversMatrix(mat, D_0058D1A0);
+        sceVu0InversMatrix(mat, g_AtelSndCameraMatrix);
         st = AtelGetPosWorkAdrs(AtelGetBasicWork(ctrl->controlledActorId));
         mat[12] = st->x;
         mat[13] = st->y;
         mat[14] = st->z;
-        sceVu0InversMatrix(D_0058D160, mat);
+        sceVu0InversMatrix(g_AtelSndActorCameraMatrix, mat);
     } else {
-        sceVu0CopyMatrix(D_0058D160, D_0058D1A0);
+        sceVu0CopyMatrix(g_AtelSndActorCameraMatrix, g_AtelSndCameraMatrix);
     }
     AtelSetCurrentCtrl(old);
 }
@@ -41,7 +41,7 @@ void AtelClearCameraMatrixFlag(void) {
 extern float Math_SegmentNearestT(void *p0, void *p1, void *p2);
 extern s32 AtelGetEventActorType(s32 id);
 
-extern u_long128 D_0058D150;
+extern u_long128 g_AtelSndZeroVec;
 
 void Snd3dFootRequest(Snd3dWork *work, int b, int c)
 {
@@ -66,7 +66,7 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
     v0[3] = 1.0f;
     if (flags & ATEL_SOUND_LISTEN_AT_ACTOR) {
         if (D_0058D1E0 != 1) {
-            float *m = D_0058D160;
+            float *m = g_AtelSndActorCameraMatrix;
             __asm__ volatile("lqc2     $vf16, 0(%0)\n"
                              "lqc2     $vf17, 0x10(%0)\n"
                              "lqc2     $vf18, 0x20(%0)\n"
@@ -78,7 +78,7 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
         D_0058D1E0 = 1;
     } else {
         if (D_0058D1E0 != 0) {
-            float *m = D_0058D1A0;
+            float *m = g_AtelSndCameraMatrix;
             __asm__ volatile("lqc2     $vf16, 0(%0)\n"
                              "lqc2     $vf17, 0x10(%0)\n"
                              "lqc2     $vf18, 0x20(%0)\n"
@@ -134,7 +134,7 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
                          :
                          : "r"(v1), "r"(v0)
                          : "memory");
-        t = Math_SegmentNearestT(&D_0058D150, v0, v1);
+        t = Math_SegmentNearestT(&g_AtelSndZeroVec, v0, v1);
     } else {
         __asm__ volatile("vaddx.xyzw $vf25, $vf24, $vf0x");
         t = 0.0f;
@@ -225,7 +225,7 @@ void AtelSetSnd3dVolumeTotalRatio(float v) {
 }
 
 void AtelSetSnd3dVolumeDiffRatio(float v) {
-    D_0058D1E8 = v;
+    g_AtelSnd3dVolumeDiffRatio = v;
 }
 
 /* DEBT(CAST): the loop compares EE addresses as signed words. */
@@ -235,7 +235,7 @@ void AtelExecSound(void)
     Snd3dWork *entry;
     float value;
 
-    value = D_0058D1E4 + D_0058D1E8;
+    value = D_0058D1E4 + g_AtelSnd3dVolumeDiffRatio;
     D_0058D1E4 = value;
     if (value < 0.0f)
     {
@@ -299,12 +299,12 @@ void AtelClearSnd3dWorkAll(void) {
         AtelClearSnd3dWork(i);
     }
     D_0058D1E4 = 0;
-    D_0058D1E8 = 0;
+    g_AtelSnd3dVolumeDiffRatio = 0;
 }
 
 
 void AtelInitCalcSound(void)
 {
     AtelClearSnd3dWorkAll();
-    VU0_STORE_VF0(&D_0058D150);
+    VU0_STORE_VF0(&g_AtelSndZeroVec);
 }

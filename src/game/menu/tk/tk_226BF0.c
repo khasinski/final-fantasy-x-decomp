@@ -349,24 +349,24 @@ u8 *TkMn2GetAbilityMes(int id) {
 
 u8 *TkMn2ArmsMes(int a0) { return MsMenuGetText(5, a0, MsGetSaveConfigHiragana()); }
 
-extern s16 D_00325878[2];
+extern s16 g_TkMenuWeaponAbilityIconOfs[2];
 
 void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
 {
-    FlagRec plate = D_00325A40;
+    FlagRec plate = g_TkMn2SummonItemPlate;
     int px;
     int py;
 
     plate.rect[0] = x;
     plate.rect[1] = y;
     TkMn2DrawCommonWindow(&plate);
-    px = x + D_00325A58[0];
-    py = y + D_00325A58[1];
+    px = x + g_TkMn2SummonReqCellOfs[0];
+    py = y + g_TkMn2SummonReqCellOfs[1];
     func_00226D88(px, py, 8);
-    func_00226E10(px + D_00325878[0] + 0x58, py + D_00325878[1], 0xD7);
-    func_00226E10(x + D_00325A60[0] + 0x10, y + D_00325A60[1], 0xFF);
-    px = x + D_00325A58[0];
-    py = y + D_00325A58[1];
+    func_00226E10(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    func_00226E10(x + g_TkMn2SummonReqIconOfs[0] + 0x10, y + g_TkMn2SummonReqIconOfs[1], 0xFF);
+    px = x + g_TkMn2SummonReqCellOfs[0];
+    py = y + g_TkMn2SummonReqCellOfs[1];
     if (id >= 0) {
         int val = MsGetSaveItemNum(id);
         register int one __asm__("$16") = 1;
@@ -376,10 +376,10 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
         int y3;
 
         TkMn2DrawMenuItem(id, px, py, lack);
-        x2 = x + D_00325A60[0];
-        py = y + D_00325A60[1];
+        x2 = x + g_TkMn2SummonReqIconOfs[0];
+        py = y + g_TkMn2SummonReqIconOfs[1];
         px = x2 + 0x10;
-        TkMn2DrawValueMR(x2 + D_00325A68[0], py + D_00325A68[1], val, lack);
+        TkMn2DrawValueMR(x2 + g_TkMn2SummonReqValueOfs[0], py + g_TkMn2SummonReqValueOfs[1], val, lack);
         val -= cost;
         x3 = px + D_00325A70[0] - 0x10;
         y3 = py + D_00325A70[1];
@@ -393,23 +393,23 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
 
 void TkMn2ItemRequireWindow2(int x, int y, int id, int cost)
 {
-    FlagRec plate = D_00325AD0;
+    FlagRec plate = g_TkMn2KaizouItemPlate;
     int px;
     int py;
 
     plate.rect[0] = x;
     plate.rect[1] = y;
     TkMn2DrawCommonWindow(&plate);
-    func_00226210(plate.rect[0] - D_00325AC8[0], plate.rect[1] - D_00325AC8[1], 8);
-    func_00226210(plate.rect[0] + D_00325AF0[0] - D_00325AD0.rect[0],
-                  plate.rect[1] + D_00325AF0[1] - D_00325AD0.rect[1], 9);
+    func_00226210(plate.rect[0] - g_TkMn2KaizouReqFrameOfs[0], plate.rect[1] - g_TkMn2KaizouReqFrameOfs[1], 8);
+    func_00226210(plate.rect[0] + D_00325AF0[0] - g_TkMn2KaizouItemPlate.rect[0],
+                  plate.rect[1] + D_00325AF0[1] - g_TkMn2KaizouItemPlate.rect[1], 9);
     px = x + D_00325AE8[0];
     py = y + D_00325AE8[1];
-    func_00226E10(px + D_00325878[0] + 0x58, py + D_00325878[1], 0x10B);
+    func_00226E10(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0x10B);
     {
-        int ox = D_00325AD0.rect[0] - 0x10;
+        int ox = g_TkMn2KaizouItemPlate.rect[0] - 0x10;
         px = (x + D_00325AF8[0]) - ox;
-        py = (y + D_00325AF8[1]) - D_00325AD0.rect[1];
+        py = (y + D_00325AF8[1]) - g_TkMn2KaizouItemPlate.rect[1];
     }
     func_00226E10(px, py, 0xFF);
     if (id >= 0) {

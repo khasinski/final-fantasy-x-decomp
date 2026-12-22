@@ -12,37 +12,37 @@ void AtelDebugPrintLightDir(const char *s, float *v) {
 }
 
 void Atel_SaveLights(void) {
-    Sg_LightGetColor(0, D_0058E5C0);
-    AtelDebugPrintLightColor(D_0056A650, D_0058E5C0);
-    Sg_LightGetColor(1, D_0058E5D0);
-    AtelDebugPrintLightColor(D_0056A658, D_0058E5D0);
-    Sg_LightGetColor(2, D_0058E5E0);
-    AtelDebugPrintLightColor(D_0056A660, D_0058E5E0);
-    Sg_LightGetColor(3, D_0058E5F0);
-    AtelDebugPrintLightColor(D_0056A668, D_0058E5F0);
-    Sg_LightGetDir(0, D_0058E600);
-    AtelDebugPrintLightDir(D_0056A670, D_0058E600);
-    Sg_LightGetDir(1, D_0058E610);
-    AtelDebugPrintLightDir(D_0056A678, D_0058E610);
-    Sg_LightGetDir(2, D_0058E620);
-    AtelDebugPrintLightDir(D_0056A680, D_0058E620);
+    Sg_LightGetColor(0, g_AtelSavedLightColor0);
+    AtelDebugPrintLightColor(g_AtelSavedLightColor0Label, g_AtelSavedLightColor0);
+    Sg_LightGetColor(1, g_AtelSavedLightColor1);
+    AtelDebugPrintLightColor(g_AtelSavedLightColor1Label, g_AtelSavedLightColor1);
+    Sg_LightGetColor(2, g_AtelSavedLightColor2);
+    AtelDebugPrintLightColor(g_AtelSavedLightColor2Label, g_AtelSavedLightColor2);
+    Sg_LightGetColor(3, g_AtelSavedLightColor3);
+    AtelDebugPrintLightColor(g_AtelSavedAmbientColorLabel, g_AtelSavedLightColor3);
+    Sg_LightGetDir(0, g_AtelSavedLightDir0);
+    AtelDebugPrintLightDir(g_AtelSavedLightDir0Label, g_AtelSavedLightDir0);
+    Sg_LightGetDir(1, g_AtelSavedLightDir1);
+    AtelDebugPrintLightDir(g_AtelSavedLightDir1Label, g_AtelSavedLightDir1);
+    Sg_LightGetDir(2, g_AtelSavedLightDir2);
+    AtelDebugPrintLightDir(g_AtelSavedLightDir2Label, g_AtelSavedLightDir2);
 }
 
 void Atel_RestoreLights(void) {
-    Sg_LightSetColor(0, D_0058E5C0);
-    AtelDebugPrintLightColor(D_0056A650, D_0058E5C0);
-    Sg_LightSetColor(1, D_0058E5D0);
-    AtelDebugPrintLightColor(D_0056A658, D_0058E5D0);
-    Sg_LightSetColor(2, D_0058E5E0);
-    AtelDebugPrintLightColor(D_0056A660, D_0058E5E0);
-    Sg_LightSetColor(3, D_0058E5F0);
-    AtelDebugPrintLightColor(D_0056A668, D_0058E5F0);
-    Sg_LightSetDir(0, D_0058E600);
-    AtelDebugPrintLightDir(D_0056A670, D_0058E600);
-    Sg_LightSetDir(1, D_0058E610);
-    AtelDebugPrintLightDir(D_0056A678, D_0058E610);
-    Sg_LightSetDir(2, D_0058E620);
-    AtelDebugPrintLightDir(D_0056A680, D_0058E620);
+    Sg_LightSetColor(0, g_AtelSavedLightColor0);
+    AtelDebugPrintLightColor(g_AtelSavedLightColor0Label, g_AtelSavedLightColor0);
+    Sg_LightSetColor(1, g_AtelSavedLightColor1);
+    AtelDebugPrintLightColor(g_AtelSavedLightColor1Label, g_AtelSavedLightColor1);
+    Sg_LightSetColor(2, g_AtelSavedLightColor2);
+    AtelDebugPrintLightColor(g_AtelSavedLightColor2Label, g_AtelSavedLightColor2);
+    Sg_LightSetColor(3, g_AtelSavedLightColor3);
+    AtelDebugPrintLightColor(g_AtelSavedAmbientColorLabel, g_AtelSavedLightColor3);
+    Sg_LightSetDir(0, g_AtelSavedLightDir0);
+    AtelDebugPrintLightDir(g_AtelSavedLightDir0Label, g_AtelSavedLightDir0);
+    Sg_LightSetDir(1, g_AtelSavedLightDir1);
+    AtelDebugPrintLightDir(g_AtelSavedLightDir1Label, g_AtelSavedLightDir1);
+    Sg_LightSetDir(2, g_AtelSavedLightDir2);
+    AtelDebugPrintLightDir(g_AtelSavedLightDir2Label, g_AtelSavedLightDir2);
 }
 
 int AtelGetMaxLoveParamIndex(void) {

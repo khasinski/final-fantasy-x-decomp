@@ -25,7 +25,7 @@ void TexAnim_StartOld(int a0, int a1, int a2)
     }
 }
 
-extern char D_0056B9B0[];
+extern char g_TexAnimOldSrcFileName[];
 void tex_anim_pos_set_old(int a0, int a1, int a2);
 
 typedef struct {
@@ -51,7 +51,7 @@ void chr_texanim_set_old(int idx, Chr *owner, ChrParamSub *sub)
     int j;
     int cnt;
 
-    w = (TexAnimWorkOld *)user_malloc(sizeof(TexAnimWorkOld), 10, D_0056B9B0, 0x69);
+    w = (TexAnimWorkOld *)user_malloc(sizeof(TexAnimWorkOld), 10, g_TexAnimOldSrcFileName, 0x69);
     D_0078D898[idx].work = w;
     D_0078D898[idx].animation = 0;
     ent = w->ent;

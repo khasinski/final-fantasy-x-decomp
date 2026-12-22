@@ -192,8 +192,8 @@ typedef struct YiMesh1854D8 {
     s16 v_cnt;
 } YiMesh1854D8;
 
-extern float D_0056CF64;
-extern float D_0056CF68;
+extern float g_YiBoundsMinInit;
+extern float g_YiBoundsMaxInit;
 
 int yiBoundsMinMax(YiMesh1854D8 *m, float *min, float *max)
 {
@@ -203,8 +203,8 @@ int yiBoundsMinMax(YiMesh1854D8 *m, float *min, float *max)
 
     v = (float *)((u8 *)m + m->v_ofs);
     for (i = 0; i < 3; i++) {
-        min[i] = D_0056CF64;
-        max[i] = D_0056CF68;
+        min[i] = g_YiBoundsMinInit;
+        max[i] = g_YiBoundsMaxInit;
     }
     min[3] = 1.0f;
     max[3] = 1.0f;

@@ -326,8 +326,8 @@ void Vibrate_UpdateVolume(void)
                 m1 = v1;
             }
         }
-        D_0058F918 = m0;
-        D_0058F919 = m1;
+        g_TkVibrateVolume0 = m0;
+        g_TkVibrateVolume1 = m1;
     }
 }
 
@@ -337,7 +337,7 @@ void TkGetVibrateVolume(int *a, int *b)
         *a = 0;
         *b = 0;
     } else {
-        *a = D_0058F918;
-        *b = D_0058F919;
+        *a = g_TkVibrateVolume0;
+        *b = g_TkVibrateVolume1;
     }
 }

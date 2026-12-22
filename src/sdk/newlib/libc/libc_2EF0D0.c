@@ -17,11 +17,11 @@ int _open_r(W11Reent *ptr, const char *path, int flags, int mode)
 {
     int r;
 
-    D_0057CBC0 = 0;
+    g_LibcErrno = 0;
     r = func_002F89F8(path, flags, mode);
     if (r == -1) {
-        if (D_0057CBC0 != 0) {
-            ptr->_errno = D_0057CBC0;
+        if (g_LibcErrno != 0) {
+            ptr->_errno = g_LibcErrno;
         }
     }
     return r;
@@ -41,8 +41,8 @@ int func_002EF240(char *fmt, ...)
     void *ap;
 
     R7_VA_START(ap, fmt, 7);
-    D_005681A4->_stdout->_data = D_005681A4;
-    ret = func_002F2250(D_005681A4->_stdout, fmt, ap);
+    g_LibcImpurePtr->_stdout->_data = g_LibcImpurePtr;
+    ret = func_002F2250(g_LibcImpurePtr->_stdout, fmt, ap);
     return ret;
 }
 
@@ -64,7 +64,7 @@ int _puts_r(W11Reent *ptr, const char *s)
 
 int func_002EF318(const char *s)
 {
-    return _puts_r(D_005681A4, s);
+    return _puts_r(g_LibcImpurePtr, s);
 }
 
 #define QSORT_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -193,12 +193,12 @@ loop:
 
 void func_002EFD68(u32 seed)
 {
-    D_005681A4->_rand_next = seed;
+    g_LibcImpurePtr->_rand_next = seed;
 }
 
 int func_002EFD78(void)
 {
-    W11Reent *r = D_005681A4;
+    W11Reent *r = g_LibcImpurePtr;
 
     r->_rand_next = r->_rand_next * 1103515245 + 12345;
     return r->_rand_next & 0x7fffffff;
@@ -266,11 +266,11 @@ u32 _sbrk_r(W11Reent *ptr, int a)
 {
     u32 r;
 
-    D_0057CBC0 = 0;
+    g_LibcErrno = 0;
     r = func_002F8A38(a);
     if (r == 0xFFFFFFFF) {
-        if (D_0057CBC0 != 0) {
-            ptr->_errno = D_0057CBC0;
+        if (g_LibcErrno != 0) {
+            ptr->_errno = g_LibcErrno;
         }
     }
     return r;
@@ -302,7 +302,7 @@ int func_002F0008(char *buf, const char *fmt, ...)
     f._flags = 0x208;
     f._bf_base = f._p = (u8 *)buf;
     f._bf_size = f._w = 0x7FFFFFFF;
-    f._data = D_005681A4;
+    f._data = g_LibcImpurePtr;
     ret = func_002F2250(&f, fmt, ap);
     *f._p = 0;
     return ret;
@@ -325,7 +325,7 @@ int func_002F0080(const char *str, const char *fmt, ...)
     f._read = func_002F0078;
     f._ub_base = 0;
     f._lb_base = 0;
-    f._data = D_005681A4;
+    f._data = g_LibcImpurePtr;
     R7_VA_START(ap, fmt, 6);
     ret = func_002F3A70(&f, fmt, ap);
     return ret;

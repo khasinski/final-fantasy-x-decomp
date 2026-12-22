@@ -151,7 +151,7 @@ ScriptWork *pppCreatePObject(T6_ColMgr *m, T6_PrCls *cls)
     ScriptWork **prev;
     int prio;
 
-    o = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, def->eventTableOffset + def->n * sizeof(PropertyEvent *));
+    o = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, def->eventTableOffset + def->n * sizeof(PropertyEvent *));
     if (o == 0) {
         return 0;
     }
@@ -210,7 +210,7 @@ void pppDeletePObject(ScriptWork *o)
     } else if (cls->first == o) {
         cls->first = o->next;
     }
-    pppMemFree(&D_006A3924->main, &D_006A3924->sub, o);
+    pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, o);
 }
 
 void _pppAllFreePObject(Slot80 *s)
@@ -224,7 +224,7 @@ void _pppAllFreePObject(Slot80 *s)
     }
     s->list = 0;
     if (s->classes != 0) {
-        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->classes);
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->classes);
         s->classes = 0;
     }
     D_006A3BC8 = 0;
@@ -295,7 +295,7 @@ void _pppStartPart(T6_ColMgr *mng, s32 a1, PppPdt *part, s32 a3)
     mng->definitions = (T6_PrDef **)classWords;
     mng->count = cnt;
     if (cnt != 0) {
-        void *mem = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, cnt * sizeof(T6_PrCls));
+        void *mem = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, cnt * sizeof(T6_PrCls));
         mng->classes = mem;
         if (mem == 0) {
             mng->status = PPP_SLOT_IDLE;
@@ -420,7 +420,7 @@ void _pppInitData(HeapCfg *file, T6_PrOps *ops)
 
 void pppInitEnv(HeapMgr *m, HeapCfg *cfg, void *buf, int size)
 {
-    D_006A3924 = m;
+    g_PppCurrentHeapMgr = m;
     if (cfg != 0) {
         m->res = cfg->res;
         m->tbl = cfg->tbl;
@@ -433,7 +433,7 @@ void pppInitEnv(HeapMgr *m, HeapCfg *cfg, void *buf, int size)
 void func_00267AC0(void) {
 }
 
-extern s32 D_0036F20C;
+extern s32 g_pppAdvancePropertyCount;
 extern char D_00573FD0[];
 
 /* The FP runner aborts immediately if a callback exhausts both heaps. */
@@ -459,7 +459,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
         if (def == 0) {
             continue;
         }
-        D_0036F20C += cls->count;
+        g_pppAdvancePropertyCount += cls->count;
         if (cls->count == 0) {
             continue;
         }

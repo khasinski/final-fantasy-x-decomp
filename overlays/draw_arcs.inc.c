@@ -232,7 +232,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     *(u32 *)(buf->data + 36) = effect[0xC3];
     *(u_long64 *)(buf->data + 40) = 0x42;
     func_002DA610(0, 0);
-    sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(buf));
+    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(buf));
     func_002DA610(0, 0);
     p = (u32)&buf->point_tag;
     ((u_long64 *)p)[0] = 0x2024400000000001UL;

@@ -107,7 +107,7 @@ typedef struct AbmMenuState {
     AbmMenuReqFn onChoice;
 } AbmMenuState;
 
-/* DEBT(NAME): guess, object with a state word at 0x28 and a flag byte at 0x45 (pointed to by D_0069BE40.. globals) */
+/* DEBT(NAME): guess, object with a state word at 0x28 and a flag byte at 0x45 (pointed to by g_TkMenuItemGearWindow.. globals) */
 typedef struct StateObj {
     u8 pad0[0x28];
     int state;

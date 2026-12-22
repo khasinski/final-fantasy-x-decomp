@@ -226,7 +226,7 @@ void rcbgGuidePackPoints(R2Pkt *pkt, float *verts, int n, float *col, float *mat
     u64 prim;
 
     sceVu0MulMatrix(m, D_003142A0, mat);
-    sceVu0MulMatrix(m, D_00314260, m);
+    sceVu0MulMatrix(m, g_ScreenMatrix, m);
     cur->d.lo = 0x1000000000000001UL;
     cur->d.hi = 1;
     cur++;
@@ -277,7 +277,7 @@ void rcPrimDraw2D(int prim, float *verts, int n, int col_arg)
         prim |= 0x80;
     }
     rcPacketDataInit(&pkt);
-    rcPacketDataOpenAdr(&pkt, D_00303550);
+    rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     cur = pkt.cur;
     cur->d.hi = 0x51;
     cur->d.lo = (u64)n | 0x0000400000000000UL | ((u64)prim << 47) | 0x2000000000000000UL;

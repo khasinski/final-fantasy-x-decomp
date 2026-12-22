@@ -94,7 +94,7 @@ void opu_main_host(int id_, int chr_)
     if (MsBattleChrStart()) {
         th->inBattle = 1;
     }
-    if (Sg_GetCurExecFrames() == 0 || (D_00764990.pauseMasks[0] & D_00764990.pauseMasks[1])) {
+    if (Sg_GetCurExecFrames() == 0 || (g_OpRuntimeState.pauseMasks[0] & g_OpRuntimeState.pauseMasks[1])) {
         th->updatesPaused = 1;
         th->skipFirstPass = -1;
     } else {
@@ -255,7 +255,7 @@ op_loop:
         if (op & 0x100) {
             pc = res->callbacks->commands[op & 0xFF](th, pc);
         } else {
-            pc = D_00373118[op & 0xFF](th, pc);
+            pc = g_OpusCommandHandlerTable[op & 0xFF](th, pc);
         }
         if (th->yieldTicks == 0) {
             goto op_loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -308,7 +308,7 @@ u16 *opu_end(ScriptThread *th, u16 *pc)
         }
         opus_prog_off(&th->pool, th->slotIndex);
         opus_draw_off(&th->pool.slots, th->slotIndex);
-        if (D_007649A0) {
+        if (g_OpDebugMode) {
             func_2069EB8(th->slotIndex);
         }
         th->listCursor--;
@@ -396,7 +396,7 @@ u16 *opu_wait_cond(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x9000:
-        if (D_00703FFB) {
+        if (g_OpEventEffect) {
             pc += 1;
         } else {
             th->yieldTicks = 1;
@@ -1084,7 +1084,7 @@ int opus_get_monster_index(struct Oef2Hdr *v) {
         return -1;
     }
     for (i = 0; i < 8; i++) {
-        if (D_00703E20.resources[i] == v) {
+        if (g_OpusHandlePool.resources[i] == v) {
             return i;
         }
     }
@@ -1092,7 +1092,7 @@ int opus_get_monster_index(struct Oef2Hdr *v) {
 }
 
 int opus_get_monster_gstex(int k) {
-    int b = D_00703E20.textureMask.bits[k];
+    int b = g_OpusHandlePool.textureMask.bits[k];
     int flag;
     int i;
 
@@ -1113,7 +1113,7 @@ int opus_get_monster_gstex(int k) {
 }
 
 int opus_get_monster_gsclut(int k) {
-    int b = D_00703E20.textureMask.bits[k];
+    int b = g_OpusHandlePool.textureMask.bits[k];
     int flag;
     int i;
 
@@ -1137,7 +1137,7 @@ int opus_get_weapon_index(struct Oef2Hdr *v) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (D_00703E20.weapon[i] == v) {
+        if (g_OpusHandlePool.weapon[i] == v) {
             return i;
         }
     }
@@ -1148,7 +1148,7 @@ int opus_get_weapon_index_by_chrid(int v) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (D_00703E20.flags[i] == v) {
+        if (g_OpusHandlePool.flags[i] == v) {
             return i;
         }
     }
@@ -1159,8 +1159,8 @@ struct Oef2Hdr *opus_get_weapon_a_by_chrid(int flag) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (D_00703E20.flags[i] == flag) {
-            return D_00703E20.weapon[i];
+        if (g_OpusHandlePool.flags[i] == flag) {
+            return g_OpusHandlePool.weapon[i];
         }
     }
     return 0;

@@ -221,9 +221,9 @@ typedef OpusCommand *OpusCommandHandler;
  * return the unchanged PC, but the spline callback has no result. */
 typedef void (*OpusUpdateHandler)(struct ScriptThread *, u16 *);
 
-extern OpusCommandHandler D_00373118[];
+extern OpusCommandHandler g_OpusCommandHandlerTable[];
 extern OpusUpdateHandler jtbl_00373518[];
-extern OpusDrawHandler D_003736C0[];
+extern OpusDrawHandler g_OppDrawHandlerTable[];
 
 typedef struct OpusPoolCallbacks {
     void (*prepareParticle)(ScriptSub *);
@@ -249,7 +249,7 @@ typedef struct OpusCallbacks {
     OpusCommandHandler *commands;  /* opcode has bit 8 set */
 } OpusCallbacks;
 
-extern OpusCallbacks D_003737A0;
+extern OpusCallbacks g_OpusCallbacks;
 
 /* Three execution lists and one draw list share the same 0x100-byte slots. */
 typedef struct IdList {
@@ -283,7 +283,7 @@ typedef struct OpusPool {
     float initialVector[4];
     OpusCallbacks *callbacks;
     u8 *packetCursor;
-    u8 *packetBase;             /* NULL selects the shared packet buffer at D_003F3940 */
+    u8 *packetBase;             /* NULL selects the shared packet buffer at g_OpEffectPacketBufPtr */
     int camera;
     OpusResource resources[16];
     u8 *buffer;
@@ -311,7 +311,7 @@ typedef struct OpusResidentStorage {
     ScriptSub subs[OPUS_RESIDENT_CAPACITY];
 } OpusResidentStorage;
 
-extern OpusResidentStorage D_00764A30;
+extern OpusResidentStorage g_OpusResidentStorage;
 
 /* Commands share the first three vectors. The visibility command clears
  * the first two quadwords and marks one byte for each targeted actor. */

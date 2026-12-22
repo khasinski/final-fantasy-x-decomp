@@ -7,28 +7,28 @@
 #include "ffx/battle_fx_ext.h"
 
 void MsImportantInit(void) {
-    D_00662E0C = 0;
-    D_00662E10 = 0;
+    g_KernelImportantSize = 0;
+    g_KernelImportant = 0;
 }
 
 int MsImportantRead(void) {
-    D_00662E0C = MsGetFileSize(0xD, 7, 0x18);
-    if (D_00662E10 == 0) {
+    g_KernelImportantSize = MsGetFileSize(0xD, 7, 0x18);
+    if (g_KernelImportant == 0) {
         Sg_MemSetAlign(0x40);
-        D_00662E10 = user_malloc(D_00662E0C, 5, D_0056F7D0, -1);
-        MsMemCheckRegist(D_00662E10, D_00662E0C);
+        g_KernelImportant = user_malloc(g_KernelImportantSize, 5, D_0056F7D0, -1);
+        MsMemCheckRegist(g_KernelImportant, g_KernelImportantSize);
     }
-    GetCD()->readFile(0x18, D_00662E10, 0, 0);
+    GetCD()->readFile(0x18, g_KernelImportant, 0, 0);
     return 0;
 }
 
 KeyItemData *MsImportantPtr(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, D_00662E10, pos);
+    return MsGetExcelData(a & 0xFFF, g_KernelImportant, pos);
 }
 
 int MsImportantName(int a) {
     u8 *pos;
-    KeyItemData *t = MsGetExcelData(a & 0xFFF, D_00662E10, &pos);
+    KeyItemData *t = MsGetExcelData(a & 0xFFF, g_KernelImportant, &pos);
     return (s32)pos + t->name.parts[MsGetSaveConfigHiragana()].offset;
 }
 
@@ -61,37 +61,37 @@ void MsImportantReset(int i)
 }
 
 int MsImportantFree(void) {
-    if (D_00662E10 != 0) {
-        user_free(D_00662E10, 5);
-        D_00662E10 = 0;
+    if (g_KernelImportant != 0) {
+        user_free(g_KernelImportant, 5);
+        g_KernelImportant = 0;
     }
     return 0;
 }
 
 void MsWeaponNameInit(void) {
-    D_00662E14 = 0;
-    D_00662E18 = 0;
+    g_WeaponNameTableSize = 0;
+    g_WeaponNameTable = 0;
 }
 
 void MsWeaponNameRead(void)
 {
     void *value0;
 
-    D_00662E14 = MsGetFileSize(0xD, 7, 0x1B);
-    if (D_00662E18 == 0)
+    g_WeaponNameTableSize = MsGetFileSize(0xD, 7, 0x1B);
+    if (g_WeaponNameTable == 0)
     {
         Sg_MemSetAlign(0x40);
-        value0 = user_malloc(D_00662E14, 5, D_0056F7E0, -1);
-        D_00662E18 = value0;
-        MsMemCheckRegist(value0, D_00662E14);
+        value0 = user_malloc(g_WeaponNameTableSize, 5, D_0056F7E0, -1);
+        g_WeaponNameTable = value0;
+        MsMemCheckRegist(value0, g_WeaponNameTableSize);
     }
-    GetCD()->readFile(0x1B, D_00662E18, 0, 0);
+    GetCD()->readFile(0x1B, g_WeaponNameTable, 0, 0);
 }
 
 void MsWeaponNameFree(void) {
-    if (D_00662E18 != 0) {
-        user_free(D_00662E18, 5);
-        D_00662E18 = 0;
+    if (g_WeaponNameTable != 0) {
+        user_free(g_WeaponNameTable, 5);
+        g_WeaponNameTable = 0;
     }
 }
 
@@ -118,7 +118,7 @@ int MsWeaponNameNum(SaveEquipment *r)
 u8 *MsWeaponName(int index, int owner, int alt, u16 *nameId) {
     u8 *pos;
     u8 slot = owner;
-    WeaponNameEntry *entry = MsGetExcelData(index & 0xFFF, D_00662E18, &pos);
+    WeaponNameEntry *entry = MsGetExcelData(index & 0xFFF, g_WeaponNameTable, &pos);
     if (nameId != 0) {
         *nameId = entry->nameId[slot];
     }

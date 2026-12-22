@@ -32,7 +32,7 @@ void func_01B00D50(int a);
 
 void func_01B00820(void)
 {
-    V6MirrorState *d = &D_00764990;
+    V6MirrorState *d = &g_OpRuntimeState;
 
     D_0054D5E8[1] = 0;
     d->b11 = 0;

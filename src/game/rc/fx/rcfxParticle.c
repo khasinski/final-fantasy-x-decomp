@@ -12,7 +12,7 @@ void func_001A43B0(void)
 }
 
 R2Obj1A44 *rcfxParticleNew(void) {
-    R2Obj1A44 *p = _rcAlloc(sizeof(*p), D_0056DE20, 0x14);
+    R2Obj1A44 *p = _rcAlloc(sizeof(*p), g_RcfxParticleSrcName, 0x14);
 
     rcfxParticleInit(p);
     return p;
@@ -63,10 +63,10 @@ void rcfxParticleFini(void *p) {
 
 void rcfxParticleSetCnt(R2Obj1A44 *o, int n) {
     o->count = n;
-    o->positions = _rcRealloc(o->positions, n * 16, D_0056DE20, 0x46);
-    o->normals = _rcRealloc(o->normals, n * 16, D_0056DE20, 0x47);
-    o->velocity = _rcRealloc(o->velocity, n * 16, D_0056DE20, 0x48);
-    o->force = _rcRealloc(o->force, n * 16, D_0056DE20, 0x49);
+    o->positions = _rcRealloc(o->positions, n * 16, g_RcfxParticleSrcName, 0x46);
+    o->normals = _rcRealloc(o->normals, n * 16, g_RcfxParticleSrcName, 0x47);
+    o->velocity = _rcRealloc(o->velocity, n * 16, g_RcfxParticleSrcName, 0x48);
+    o->force = _rcRealloc(o->force, n * 16, g_RcfxParticleSrcName, 0x49);
 }
 
 void rcfxParticleAddForce(R2Obj1A44 *o, RcfxForce *f)
@@ -77,7 +77,7 @@ void rcfxParticleAddForce(R2Obj1A44 *o, RcfxForce *f)
     for (i = 0; i < o->forceCount; i++) {
         if (f->priority < o->forces[i]->priority) {
             int n;
-            o->forces = _rcRealloc(o->forces, (o->forceCount + 1) * 4, D_0056DE20, 0x58);
+            o->forces = _rcRealloc(o->forces, (o->forceCount + 1) * 4, g_RcfxParticleSrcName, 0x58);
             n = o->forceCount;
             o->forceCount = n + 1;
             for (j = n; j > i; j--) {
@@ -87,7 +87,7 @@ void rcfxParticleAddForce(R2Obj1A44 *o, RcfxForce *f)
             return;
         }
     }
-    o->forces = _rcRealloc(o->forces, (o->forceCount + 1) * 4, D_0056DE20, 0x65);
+    o->forces = _rcRealloc(o->forces, (o->forceCount + 1) * 4, g_RcfxParticleSrcName, 0x65);
     {
         int n = o->forceCount;
         o->forceCount = n + 1;

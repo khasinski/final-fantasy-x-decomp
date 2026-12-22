@@ -10,7 +10,7 @@ void AtelUpdatePadState(void)
 {
     if (func_00124B50 != 0) {
         int i = TkGetLastSyncVCounter() - 1;
-        D_0058E98A = 0;
+        g_AtelPadHeld2 = 0;
         D_0058E988 = 0;
         i = -i;
         D_0058E98C = 0;
@@ -18,7 +18,7 @@ void AtelUpdatePadState(void)
         D_0058E990 = 0;
         D_0058E992 = 0;
         for (; i <= 0; i++) {
-            D_0058E98A |= TkGetControlerHist(1, 0, i);
+            g_AtelPadHeld2 |= TkGetControlerHist(1, 0, i);
             D_0058E988 |= TkGetControlerHist(0, 0, i);
             D_0058E98C |= TkGetControlerReptHist(0, 0, i);
             D_0058E98E |= TkGetControlerRept2Hist(0, 0, i);
@@ -26,7 +26,7 @@ void AtelUpdatePadState(void)
             D_0058E992 |= TkGetControlerTrigRHist(0, 0, i);
         }
     } else {
-        D_0058E98A = 0;
+        g_AtelPadHeld2 = 0;
         D_0058E98C = 0;
         D_0058E98E = 0;
         D_0058E990 = 0;
@@ -39,7 +39,7 @@ int AtelGetPadHeld(void) {
 }
 
 int AtelGetPadHeld2(void) {
-    return D_0058E98A;
+    return g_AtelPadHeld2;
 }
 
 int AtelGetControlerRept(void) {
@@ -61,17 +61,17 @@ int AtelGetPadTrigR(void) {
 s32 AtelReportError(Actor *a, s32 b) {
     s32 v0;
     if (b != 0xA) {
-        D_0058E994 = 0;
+        g_AtelErrorCount = 0;
     }
     /* DEBT(ORDER): preserve the second test of the error code after resetting the counter. */
     __asm__("");
     if (b == 0xA) {
-        v0 = (D_0058E994 + 1) & 0xFF;
-        D_0058E994 = v0;
+        v0 = (g_AtelErrorCount + 1) & 0xFF;
+        g_AtelErrorCount = v0;
         /* DEBT(ORDER): share the return path after storing the incremented counter. */
         __asm__("");
     } else {
-        v0 = D_0058E994;
+        v0 = g_AtelErrorCount;
     }
     return v0;
 }
@@ -79,7 +79,7 @@ s32 AtelReportError(Actor *a, s32 b) {
 AtelMessageWindow *AtelGetMesWinWork(int id)
 {
     id = id < 0 ? 0 : (id < 8 ? id : 7);
-    return &D_0058E630[AtelGetMenuExecStatus()][id];
+    return &g_AtelMesWinWorks[AtelGetMenuExecStatus()][id];
 }
 
 int AtelGetCtrlworkActorTotal(EvGameState *p) {
@@ -100,23 +100,23 @@ int AtelGetCurrentActorTotal(void) {
 }
 
 void AtelClearBasicWorkCache(void) {
-    D_0058E99C = 0;
+    g_AtelBasicWorkCacheActor = 0;
 }
 
-extern s16 D_0058E998;
-extern s16 D_0058E99A;
+extern s16 g_AtelBasicWorkCacheCtrlId;
+extern s16 g_AtelBasicWorkCacheId;
 
 Actor *AtelGetBasicWork(int id) {
     u8 *base;
     u8 *res;
     int lines, backgrounds, eventLines, fullActors;
 
-    if (D_0058E99C != 0 && D_0058E3D8->controllerId == D_0058E998 && id == D_0058E99A) {
-        return D_0058E99C;
+    if (g_AtelBasicWorkCacheActor != 0 && D_0058E3D8->controllerId == g_AtelBasicWorkCacheCtrlId && id == g_AtelBasicWorkCacheId) {
+        return g_AtelBasicWorkCacheActor;
     }
-    D_0058E998 = D_0058E3D8->controllerId;
+    g_AtelBasicWorkCacheCtrlId = D_0058E3D8->controllerId;
     base = D_0058E3D8->actorWork;
-    D_0058E99A = id;
+    g_AtelBasicWorkCacheId = id;
     if (id < 0) {
         id = 0;
         AtelReportError(0, 9);
@@ -154,7 +154,7 @@ Actor *AtelGetBasicWork(int id) {
             }
         }
     }
-    D_0058E99C = (Actor *)res;
+    g_AtelBasicWorkCacheActor = (Actor *)res;
     return (Actor *)res;
 }
 
@@ -863,7 +863,7 @@ void AtelClearInteractionActive(void) {
 extern int AtelGetPadHeld2(void);
 extern int Atel_WindowsBusy(void);
 extern void Atel_AddLoveParam(int, int);
-extern int D_0058E3E0;
+extern int g_AtelCtrlWorkIndex;
 
 void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
 {
@@ -883,7 +883,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
         if (flag != 0) {
             AtelClearInteractionActive();
             w->flags.init.b2 = 0;
-            if (D_0058E3E0 < 2) {
+            if (g_AtelCtrlWorkIndex < 2) {
                 trig = TkGetControlerBind(0, 0, AtelGetControler());
                 TkGetControlerBind(0, 0, AtelGetPadHeld());
                 TkGetControlerBind(0, 0, AtelGetPadHeld2());
@@ -918,7 +918,7 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
         for (i = 0; i < total; i++) {
             Actor *a;
             int r;
-            D_0058E3DC = i;
+            g_AtelCurActorIndex = i;
             a = AtelGetBasicWork(i);
             if (flag != 0) {
                 r = Script_Run(a, b8, 1);
@@ -965,10 +965,10 @@ void Atel_RunCtrlWorkers(EvGameState *w, int flag, int clear_flag)
     } while (res != 0);
 }
 
-extern char D_0056A810[];
-extern char D_0056A828[];
-extern char D_0056A838[];
-extern char D_0056A848[];
+extern char g_AtelCtrlEventIniFmt[];
+extern char g_AtelMsgDecodeSignal[];
+extern char g_AtelMsgEventStart[];
+extern char g_AtelCtrlEventInitFmt[];
 void op_event_effect_init(void);
 void AtelClearPauseFlag(void);
 
@@ -986,7 +986,7 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     done = 1;
     total = AtelGetCtrlworkActorTotal(w);
     w->flags.init.b2 = 0;
-    if (D_0058E3E0 < 2) {
+    if (g_AtelCtrlWorkIndex < 2) {
         trig = TkGetControlerBind(0, 0, AtelGetControler());
     } else {
         trig = 0;
@@ -1002,10 +1002,10 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     for (i = 0; i < total; i++) {
         Actor *a;
 
-        D_0058E3DC = i;
-        func_002F0008(buf, D_0056A810, i, w->w20C);
+        g_AtelCurActorIndex = i;
+        func_002F0008(buf, g_AtelCtrlEventIniFmt, i, w->w20C);
         AtelPs2DebugString(buf);
-        a = AtelGetBasicWork(D_0058E3DC);
+        a = AtelGetBasicWork(g_AtelCurActorIndex);
         if (!(a->flags34.w & 0x10)) {
             Script_Run(a, 0, 1);
         }
@@ -1016,16 +1016,16 @@ void AtelExecCtrlEventInit(EvGameState *w, int flag)
     w->flags.init.b3 = done;
     if (done != 0) {
         i = 0;
-        AtelPs2DebugString(D_0056A828);
+        AtelPs2DebugString(g_AtelMsgDecodeSignal);
         for (; i < total; i++) {
             AtelDecodeSignal(i, -1);
         }
-        AtelPs2DebugString(D_0056A838);
+        AtelPs2DebugString(g_AtelMsgEventStart);
         op_event_effect_init();
         AtelClearPauseFlag();
         w->f210.b.b4 = 1;
     } else {
-        func_002F0008(buf, D_0056A848, w->w20C);
+        func_002F0008(buf, g_AtelCtrlEventInitFmt, w->w20C);
         AtelPs2DebugString(buf);
         w->w20C++;
     }

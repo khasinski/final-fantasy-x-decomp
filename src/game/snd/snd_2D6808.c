@@ -8,25 +8,25 @@
 s32 *SndGetFootSepWork(s32 a, s32 b, s32 c);
 
 void TkSndSetFootKickStay(s32 v) {
-    D_0078BA48 = v;
+    g_SndFootKickStay = v;
 }
 
-extern s32 D_0078B188[16][4];
-extern s32 D_0078B288[16][4];
-extern s32 D_0078B388[16][4];
-extern s32 D_0078B488[16];
-extern s32 D_0078B4C8[16];
-extern s32 D_0078B508[16];
-extern s32 D_0078B548[16];
-extern s32 D_0078B588[16];
-extern s32 D_0078B5C8[16][4];
-extern s32 D_0078B6C8[16][4];
-extern s32 D_0078B7C8[16][4];
-extern s32 D_0078B8C8[16];
-extern s32 D_0078B908[16];
-extern s32 D_0078B948[16];
-extern s32 D_0078B988[16];
-extern s32 D_0078B9C8[16];
+extern s32 g_SndFootSepWork[16][4];
+extern s32 g_SndFootSepKind1[16][4];
+extern s32 g_SndFootSepKind5[16][4];
+extern s32 g_SndFootSepKind2[16];
+extern s32 g_SndFootSepKind3[16];
+extern s32 g_SndFootSepKind6[16];
+extern s32 g_SndFootSepKind7[16];
+extern s32 g_SndFootSepKind4[16];
+extern s32 g_SndFootSepKind8[16][4];
+extern s32 g_SndFootSepKind9[16][4];
+extern s32 g_SndFootSepKind13[16][4];
+extern s32 g_SndFootSepKind10[16];
+extern s32 g_SndFootSepKind11[16];
+extern s32 g_SndFootSepKind14[16];
+extern s32 g_SndFootSepKind15[16];
+extern s32 g_SndFootSepKind12[16];
 
 s32 *SndGetFootSepWork(s32 a, s32 b, s32 c)
 {
@@ -36,49 +36,49 @@ s32 *SndGetFootSepWork(s32 a, s32 b, s32 c)
 
     switch (a) {
     case 10:
-        return &D_0078B8C8[b];
+        return &g_SndFootSepKind10[b];
     case 11:
-        return &D_0078B908[b];
+        return &g_SndFootSepKind11[b];
     case 12:
-        return &D_0078B9C8[b];
+        return &g_SndFootSepKind12[b];
     case 14:
-        return &D_0078B948[b];
+        return &g_SndFootSepKind14[b];
     case 15:
-        return &D_0078B988[b];
+        return &g_SndFootSepKind15[b];
     case 13:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = D_0078B7C8[0];
+        base = g_SndFootSepKind13[0];
         return (s32 *)((b << 4) + (u32)(base + c));
     case 9:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = D_0078B6C8[0];
+        base = g_SndFootSepKind9[0];
         return (s32 *)((b << 4) + (u32)(base + c));
     case 8:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = D_0078B5C8[0];
+        base = g_SndFootSepKind8[0];
         return (s32 *)((b << 4) + (u32)(base + c));
     case 2:
-        return &D_0078B488[b];
+        return &g_SndFootSepKind2[b];
     case 3:
-        return &D_0078B4C8[b];
+        return &g_SndFootSepKind3[b];
     case 4:
-        return &D_0078B588[b];
+        return &g_SndFootSepKind4[b];
     case 6:
-        return &D_0078B508[b];
+        return &g_SndFootSepKind6[b];
     case 7:
-        return &D_0078B548[b];
+        return &g_SndFootSepKind7[b];
     case 5:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = D_0078B388[0];
+        base = g_SndFootSepKind5[0];
         return (s32 *)((b << 4) + (u32)(base + c));
     case 1:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = D_0078B288[0];
+        base = g_SndFootSepKind1[0];
         return (s32 *)((b << 4) + (u32)(base + c));
     case 0:
     default:
         c = (c < 0) ? 0 : (c > 3 ? 3 : c);
-        base = D_0078B188[0];
+        base = g_SndFootSepWork[0];
         return (s32 *)((b << 4) + (u32)(base + c));
     }
 }
@@ -88,7 +88,7 @@ void SndClearFootSepWork(s32 unused)
     int i, j, k;
     int limit;
 
-    D_0078BA48 = 0;
+    g_SndFootKickStay = 0;
     for (i = 0; i < 16; i++) {
         switch (i) {
         case 2: case 3: case 4: case 6: case 7:
@@ -119,7 +119,7 @@ void SndRemoveFootSepWork(void) {
     D_0078BA38.cur = 0xFFFFFFFF;
     D_0078BA40.cur = 0xFFFFFFFF;
 
-    D_0078BA4C = 0;
+    g_SndFoot3dCtrl = 0;
     D_0078BA50 = 0;
 }
 
@@ -129,7 +129,7 @@ void SndInitFootSepWork(void) {
     D_0078BA30.cur = 0xFFFFFFFF;
     D_0078BA38.cur = 0xFFFFFFFF;
     D_0078BA40.cur = 0xFFFFFFFF;
-    D_0078BA4C = 0;
+    g_SndFoot3dCtrl = 0;
     D_0078BA50 = 0;
 }
 
@@ -308,7 +308,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
             v = 0;
         }
         var = v;
-        if (D_0078BA48) {
+        if (g_SndFootKickStay) {
             kind += 8;
         }
         sep = *SndGetFootSepWork(kind, ch, pan);
@@ -320,13 +320,13 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
     if (kind != 0xFF) {
         sep += var;
     }
-    slot = (ch < 16) ? D_0078BA98[ch] : 0;
+    slot = (ch < 16) ? g_SndPcToActorFoot[ch] : 0;
     if (!((mask >> ch) & 1)) {
         return;
     }
-    if (!(((s32)D_0078BA28.cur >> ch) & 1) || (wk = D_0078BA4C) == 0 || slot < 0) {
+    if (!(((s32)D_0078BA28.cur >> ch) & 1) || (wk = g_SndFoot3dCtrl) == 0 || slot < 0) {
         D_0078BBA0 = 1;
-        D_0078BBA1 = pan;
+        g_TkSndLastKickId = pan;
         SndSepPlaySimple(sep);
     } else {
         wk->work.sep = sep;
@@ -334,7 +334,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         wk->work.param = &wk->params;
         wk->params.flags = (wk->params.flags | 2) & ~1;
         D_0078BBA0 = 1;
-        D_0078BBA1 = pan;
+        g_TkSndLastKickId = pan;
         Snd3dFootRequest(&wk->work, 1, 0x100);
     }
 }

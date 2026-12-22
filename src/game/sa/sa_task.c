@@ -25,24 +25,24 @@ void sa_task_start(s32 on)
     int i;
 
     for (i = 7; i >= 0; i--) {
-        D_00597E38[i].group = 0;
+        g_SaTaskGroups[i].group = 0;
     }
 }
 
 SaTask *task_create_in_group(int n, SaTaskEntry entry, int arg, int priority)
 {
     SaTask *ret;
-    s32 savedScheduler = D_0057CB98;
-    SaTaskGroup *ctx = D_00597E38[n].group;
-    s32 savedCapacity = D_0057CBA0;
+    s32 savedScheduler = g_SaTaskScheduler;
+    SaTaskGroup *ctx = g_SaTaskGroups[n].group;
+    s32 savedCapacity = g_SaTaskCapacity;
 
-    D_0057CBA4 = ctx->tasks.address;
-    D_0057CB98 = ctx->scheduler.address;
-    D_0057CBA8 = ctx->queues.address;
-    D_0057CBA0 = ctx->capacity;
+    g_SaTaskTasks = ctx->tasks.address;
+    g_SaTaskScheduler = ctx->scheduler.address;
+    g_SaTaskQueues = ctx->queues.address;
+    g_SaTaskCapacity = ctx->capacity;
     ret = task_create_asm(entry, arg, priority);
-    D_0057CB98 = savedScheduler;
-    D_0057CBA0 = savedCapacity;
+    g_SaTaskScheduler = savedScheduler;
+    g_SaTaskCapacity = savedCapacity;
     return ret;
 }
 
@@ -88,19 +88,19 @@ SaTask *task_create_group7(SaTaskEntry entry, int arg, int priority)
 
 void sa_task_run_in_group(int n)
 {
-    s32 savedScheduler = D_0057CB98;
-    SaTaskGroup *ctx = D_00597E38[n].group;
-    s32 savedCapacity = D_0057CBA0;
+    s32 savedScheduler = g_SaTaskScheduler;
+    SaTaskGroup *ctx = g_SaTaskGroups[n].group;
+    s32 savedCapacity = g_SaTaskCapacity;
 
-    D_0057CB9C = D_00597E38[n].address;
-    D_0057CBA4 = ctx->tasks.address;
-    D_0057CB98 = ctx->scheduler.address;
-    D_0057CBA8 = ctx->queues.address;
-    D_0057CBA0 = ctx->capacity;
+    g_SaTaskGroupAddr = g_SaTaskGroups[n].address;
+    g_SaTaskTasks = ctx->tasks.address;
+    g_SaTaskScheduler = ctx->scheduler.address;
+    g_SaTaskQueues = ctx->queues.address;
+    g_SaTaskCapacity = ctx->capacity;
     ctx->count++;
     func_001710D4();
-    D_0057CB98 = savedScheduler;
-    D_0057CBA0 = savedCapacity;
+    g_SaTaskScheduler = savedScheduler;
+    g_SaTaskCapacity = savedCapacity;
 }
 
 void sa_task_run_g0(void)
@@ -146,7 +146,7 @@ void sa_task_run_g7(void)
 /* DEBT(CAST): the allocator's interface accepts an integer address. */
 void sa_task_delete_in_group(int n)
 {
-    SaGroupRef *slot = &D_00597E38[n];
+    SaGroupRef *slot = &g_SaTaskGroups[n];
     SaTaskGroup *task = slot->group;
 
     if (task->owned != 0) {
@@ -198,16 +198,16 @@ void sa_task_delete_g7(void)
 SaTask *task_create_global(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority)
 {
     SaTask *ret;
-    s32 savedScheduler = D_0057CB98;
-    s32 savedCapacity = D_0057CBA0;
+    s32 savedScheduler = g_SaTaskScheduler;
+    s32 savedCapacity = g_SaTaskCapacity;
 
-    D_0057CBA4 = ctx->tasks.address;
-    D_0057CB98 = ctx->scheduler.address;
-    D_0057CBA8 = ctx->queues.address;
-    D_0057CBA0 = ctx->capacity;
+    g_SaTaskTasks = ctx->tasks.address;
+    g_SaTaskScheduler = ctx->scheduler.address;
+    g_SaTaskQueues = ctx->queues.address;
+    g_SaTaskCapacity = ctx->capacity;
     ret = task_create_asm(entry, arg, priority);
-    D_0057CB98 = savedScheduler;
-    D_0057CBA0 = savedCapacity;
+    g_SaTaskScheduler = savedScheduler;
+    g_SaTaskCapacity = savedCapacity;
     return ret;
 }
 
@@ -222,17 +222,17 @@ int sa_task_buff_size_get(int n)
     return (n * sizeof(SaTask) + (n << 5) + 0x607) & 0xFFFFFFC0;
 }
 
-extern char D_0056C178[]; /* "i!=TASK_GRUPE_MAX" */
-extern SaStartSlot D_0030E8C8[8]; /* group call functions */
-extern SaHookSlot D_0030E8E8[8]; /* group enter functions */
-extern SaHookSlot D_0030E908[8]; /* group leave functions */
+extern char g_SaTaskGroupMaxAssertStr[]; /* "i!=TASK_GRUPE_MAX" */
+extern SaStartSlot g_SaGroupStartSlots[8]; /* group call functions */
+extern SaHookSlot g_SaGroupEnterHooks[8]; /* group enter functions */
+extern SaHookSlot g_SaGroupLeaveHooks[8]; /* group leave functions */
 void task_init_asm(void);
 
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
 {
     int taskBytes = n * sizeof(SaTask);
-    s32 savedScheduler = D_0057CB98;
-    s32 savedCapacity = D_0057CBA0;
+    s32 savedScheduler = g_SaTaskScheduler;
+    s32 savedCapacity = g_SaTaskCapacity;
     s32 taskBase;
     u32 align;
     int i;
@@ -245,35 +245,35 @@ SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
     }
     grp->tasks.ptr = (SaTask *)taskBase;
     for (i = 0; i < 8; i++) {
-        if (D_00597E38[i].group == 0) {
+        if (g_SaTaskGroups[i].group == 0) {
             break;
         }
     }
     if (i == 8) {
-        movie_err(D_0056C178, D_0056C190, 0xFE);
+        movie_err(g_SaTaskGroupMaxAssertStr, g_SaTaskSrcFileName, 0xFE);
     }
-    D_00597E38[i].group = grp;
+    g_SaTaskGroups[i].group = grp;
     grp->group = i;
     grp->tasks.ptr = (SaTask *)taskBase; /* DEBT(ORDER): repeat the base store after publishing the group. */
-    D_0057CBA4 = taskBase;
+    g_SaTaskTasks = taskBase;
     grp->scheduler.ptr = (SaScheduler *)(taskBase + taskBytes);
-    D_0057CB98 = grp->scheduler.address;
+    g_SaTaskScheduler = grp->scheduler.address;
     grp->queues.ptr = (SaTaskLink *)(grp->scheduler.ptr + 1);
-    D_0057CBA8 = grp->queues.address;
+    g_SaTaskQueues = grp->queues.address;
     grp->capacity = n;
-    D_0057CBA0 = n;
-    grp->call.start = D_0030E8C8[i].start;
-    grp->enter.fn = D_0030E8E8[i].fn;
-    grp->leave.fn = D_0030E908[i].fn;
+    g_SaTaskCapacity = n;
+    grp->call.start = g_SaGroupStartSlots[i].start;
+    grp->enter.fn = g_SaGroupEnterHooks[i].fn;
+    grp->leave.fn = g_SaGroupLeaveHooks[i].fn;
     grp->owned = owned;
     grp->count = 0;
     task_init_asm();
-    D_0057CB98 = savedScheduler;
-    D_0057CBA0 = savedCapacity;
+    g_SaTaskScheduler = savedScheduler;
+    g_SaTaskCapacity = savedCapacity;
     return grp;
 }
 
 SaTaskGroup *sa_task_init(int n)
 {
-    return sa_task_init2(n, user_malloc(sa_task_buff_size_get(n), 10, D_0056C190, 0x11A), 1);
+    return sa_task_init2(n, user_malloc(sa_task_buff_size_get(n), 10, g_SaTaskSrcFileName, 0x11A), 1);
 }

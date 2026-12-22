@@ -7,19 +7,19 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-extern int D_0030D40C;
+extern int g_MovieFrameNo;
 
-extern int D_0030D400;
+extern int g_MovieDispMode;
 
-extern u8 D_0030DCE0[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern u8 g_MovieCdModeTable[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
-extern struct MovWork *D_0030DDF4;
+extern struct MovWork *g_MovieDecodeWork;
 
 extern u8 D_0030DE25;
 
-extern int D_00595F50;
+extern int g_CdReadBuffer;
 
-extern s8 D_0030DE24;
+extern s8 g_CdReadErrDisp;
 
 extern char D_0030DE38[]; /* "DVD FILE" */
 
@@ -29,18 +29,18 @@ extern int D_0030DE44;
 
 extern s8 D_0030DE50;
 
-extern s8 D_0030DE81;
+extern s8 g_HddMounted;
 
 extern int D_0030DE90;
 
-extern void (*D_0030E068)(void);
+extern void (*g_SaMenuTask)(void);
 void menu_task_set(void (*callback)(void));
 
-extern int D_0030E060;
+extern int g_SaMenuFtcBuf;
 
-extern int D_00597A04;
+extern int g_SaMenuCurRecordFlag;
 
-extern char D_0056C1A0[]; /* build stamp "Nov  8 2001  12:36:33" (__DATE__ "  " __TIME__) */
+extern char g_SaBuildStamp[]; /* build stamp "Nov  8 2001  12:36:33" (__DATE__ "  " __TIME__) */
 
 typedef struct Q3Grp { /* DEBT(NAME): 0x720-byte group, walked by yiAnimAttachDefault */
     u32 w00;
@@ -211,33 +211,33 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after D_00597F00; large object, 
 
 extern Sys597F00 D_00597F00;
 
-extern u8 D_00600130[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern u8 g_YiColorScale[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
-extern u8 D_00600140[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern u8 g_YiColorShift[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
 extern u8 D_00600280[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
-extern int D_00307F30;
+extern int g_SgVCount;
 
-extern int D_0065FD28;
+extern int g_YiClutAllocCount;
 
-extern int D_0031712C;
+extern int g_MsCameraPriorityMask;
 
-extern int D_0058FE50;
+extern int g_MovieWorkBase;
 
 extern int D_00307F2C;
 
-extern u8 D_00313850[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern u8 g_RcbgWorldMatrix[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
 void rcefObjClearMode(RcefObj *o);
 
-extern int D_00591EC0;
+extern int g_MovieCdCbStatus;
 
-extern int D_00591EC4;
+extern int g_MovieCdError;
 
-extern u16 D_00597A18;
+extern u16 g_SaMenuPadTrg;
 
-extern SgDBuffDc *D_0030E9E0;
+extern SgDBuffDc *g_YiGsPrintDbuff;
 
 extern int D_0030E9E4;
 
@@ -246,23 +246,23 @@ typedef struct Q3Link { /* DEBT(NAME): guessed: node with a link at 0x14 */
     struct Q3Link *link14;
 } Q3Link;
 
-extern int D_00314250;
+extern int g_MsScreenWidth;
 
-extern int D_00314254;
+extern int g_MsScreenHeight;
 
-extern char D_0056BB30[]; /* assert text "PcFileTblSet  DVD MODE ONLY" */
+extern char g_CdAssertDvdModeOnlyPcFileTblSet[]; /* assert text "PcFileTblSet  DVD MODE ONLY" */
 
-extern char D_0056BB20[]; /* "libmscd.c" */
+extern char g_CdSrcFileName[]; /* "libmscd.c" */
 
-extern char D_0056BB50[]; /* assert text "PCload  DVD MODE ONLY" */
+extern char g_CdAssertDvdModeOnlyPcLoad[]; /* assert text "PCload  DVD MODE ONLY" */
 
-extern u8 D_00591F50[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern u8 g_SaReadBuf[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
 extern int D_0030D414;
 
 extern u8 *D_0030DDF0;
 
-extern int D_0030DE58;
+extern int g_HddInstallBusy;
 
 typedef union ChrMovieBuf {
     struct {
@@ -301,7 +301,7 @@ extern TexAnimSlot D_0078D898[64];
 
 extern Rec597490 D_00597490[];
 
-extern s8 D_0030DE94;
+extern s8 g_HddInstallInfo;
 
 typedef struct Q3Tab { /* DEBT(NAME): table of words indexed by a halfword at 6 */
     u8 pad_00[6];
@@ -310,11 +310,11 @@ typedef struct Q3Tab { /* DEBT(NAME): table of words indexed by a halfword at 6 
     int *tab;
 } Q3Tab;
 
-extern char D_0056C6B0[]; /* "yiMemory.c", source file name handed to the allocator */
+extern char g_YiMemorySrcFileName[]; /* "yiMemory.c", source file name handed to the allocator */
 
 extern u8 D_0030DE19;
 
-extern SaTaskGroup *D_00595F64;
+extern SaTaskGroup *g_CdTaskGroup;
 
 typedef struct Obj17A110 { /* DEBT(NAME): named after its chunk; only cleared members are known */
     u8 v00[0x10];  /* three 16-byte blocks copied with yiCopyVec4 */
@@ -389,29 +389,29 @@ void yiAnimInfo_init(YiAnimInfo *info);
 
 /* memory-mapped EE register (DMA channel registers at 0x1000A000 / 0x1000B400) */
 
-extern s8 D_00591F48;
+extern s8 g_ChrMovieActive;
 
-extern s8 D_00591F49;
+extern s8 g_ChrMovieIndex;
 
 extern char D_00597A08[];
 
-extern int D_00313C90[];
+extern int g_RcdtTm2PsmTable[];
 
-extern s16 D_00591E70;
+extern s16 g_AudioStartCount;
 
-extern u32 *D_0078E4C0;
+extern u32 *g_CdFileSectorTable;
 
-extern int D_0030DE2C;
+extern int g_CdSectorBase;
 
-extern s8 D_0030E0C4;
+extern s8 g_SaMenuRequest;
 
-extern int D_0030E0DC;
+extern int g_KernelPostRequestArg;
 
-extern int D_0030E0E0;
+extern int g_KernelPostRequestKind;
 
-extern s8 D_0030E0C5;
+extern s8 g_SaMenuMoveAllowed;
 
-extern u16 D_00597A1C;
+extern u16 g_SaMenuPadRep;
 
 extern u8 D_005661F4;
 
@@ -430,7 +430,7 @@ typedef struct Obj190E38 { /* DEBT(NAME): named after its chunk */
 } Obj190E38;
 
 
-typedef struct S58FE54 { /* DEBT(NAME): named after D_0058FE54; large object, only these words are known */
+typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, only these words are known */
     u8 pad_00000[0x10100];
     s32 w10100[1];
     u8 pad_10104[0x2DDC0 - 0x10104];
@@ -514,9 +514,9 @@ void func_00254730(float *data, int width, int height, S58FE54 *work);
 
 extern int D_0030D3EC;
 
-extern S58FE54 *D_0058FE54;
+extern S58FE54 *g_MovieWork;
 
-extern char D_0056B950[]; /* "SYNC WAIT !!!" */
+extern char g_MovieSyncWaitMsg[]; /* "SYNC WAIT !!!" */
 
 typedef struct Obj190E70 { /* DEBT(NAME): named after its chunk; owns a buffer at 0xC */
     u8 pad_00[0xC];
@@ -524,13 +524,13 @@ typedef struct Obj190E70 { /* DEBT(NAME): named after its chunk; owns a buffer a
 } Obj190E70;
 
 
-extern int D_0030D410;
+extern int g_MovieMode;
 
-extern char D_00597958[];
+extern char g_HddNameBuf[];
 
-extern char D_0056BD60[];
+extern char g_HddModuleFilePathFmt[];
 
-extern s8 D_0030DE51;
+extern s8 g_HddInstallState;
 
 extern int D_0030D3F0;
 
@@ -548,9 +548,9 @@ extern char D_0056DBA8[]; /* "rcdtChunk.c", source file name handed to the alloc
 
 extern char D_0056DBB8[]; /* "rcdtParse.c", source file name handed to the allocator */
 
-extern char D_0056DE20[]; /* "rcfxParticle.c", source file name handed to the allocator */
+extern char g_RcfxParticleSrcName[]; /* "rcfxParticle.c", source file name handed to the allocator */
 
-extern char D_0056DE70[]; /* "rcfxDamp.c", source file name handed to the allocator */
+extern char g_RcfxDampSrcName[]; /* "rcfxDamp.c", source file name handed to the allocator */
 
 typedef struct Obj199038 { /* DEBT(NAME): named after its chunk; 0x120 bytes */
     s32 w00;
@@ -559,11 +559,11 @@ typedef struct Obj199038 { /* DEBT(NAME): named after its chunk; 0x120 bytes */
     u8 pad_100[0x20];
 } Obj199038;
 
-extern char D_0056DE50[]; /* "rcfxWind.c", source file name handed to the allocator */
+extern char g_RcfxWindSrcName[]; /* "rcfxWind.c", source file name handed to the allocator */
 
-extern char D_0056DE60[]; /* "rcfxGravity.c", source file name handed to the allocator */
+extern char g_RcfxGravitySrcName[]; /* "rcfxGravity.c", source file name handed to the allocator */
 
-extern int D_00313720;
+extern int g_GuideFlags;
 
 void yiScreff_init(Sys597F00 *s);
 void yiRender_initfog(Sys597F00 *s);
@@ -573,29 +573,29 @@ void yiScreff_entry(Sys597F00 *s, int a);
 /* Data used by the newly recovered script/debug helpers. */
 extern s32 D_0030D3F4;
 extern s32 D_0030D3F8;
-extern s32 D_0030DDF8;
+extern s32 g_CdReadId;
 extern s8 D_0030DDFC;
-extern s32 D_0030DE00;
-extern s32 D_0030DE04;
-extern s32 D_0030E094;
-extern s32 D_00595F54;
-extern s32 D_00595F58;
-extern s32 D_00595F5C;
+extern s32 g_CdReadElapsedTicks;
+extern s32 g_CdReadLastSize;
+extern s32 g_HddMenuTexVramBase;
+extern s32 g_CdSavedReadSector;
+extern s32 g_CdSavedReadSize;
+extern s32 g_CdSavedReadBuffer;
 
 /* DEBT(TYPE): reset globals; pointer views follow the existing m2c context. */
-extern s32 D_0030E0BC;
-extern s32 D_00597A0C;
-extern s32 D_00597A14;
-extern s32 D_0030E0CC;
-extern s32 D_0030E0B8;
-extern void *D_0030E0AC;
-extern s32 D_00597A24;
-extern void *D_0030E0A8;
-extern s32 D_0030E0C8; /* address of the loaded map record block (used as an integer base) */
-extern s32 D_00597E30;
-extern void *D_0030E0B0;
-extern void *D_0030E0B4;
-extern s16 D_00597A1A;
+extern s32 g_HelpPictureBuf;
+extern s32 g_SaMenuListCount;
+extern s32 g_SaMenuCurList;
+extern s32 g_SaMenuTexBuf;
+extern s32 g_MsgExpandBuf;
+extern void *g_SaMenuShapeRects;
+extern s32 g_HelpMemUsed;
+extern void *g_SaMenuLists;
+extern s32 g_SaMenuData; /* address of the loaded map record block (used as an integer base) */
+extern s32 g_SaMenuValueSlots;
+extern void *g_SaMenuTexts;
+extern void *g_SaMenuValuePairs;
+extern s16 g_SaMenuPad;
 
 int chr_texanim_draw_sub_old(int index, int value);
 int chr_texanim_draw_sub_new(int index, int value);

@@ -46,15 +46,15 @@ void Ch_RelObjRelocate(RelObj *obj, s32 d)
     }
 }
 
-extern char D_0057DA98[];
-extern char D_005693D0[];
+extern char g_ChrChrNameBuf[];
+extern char g_ChrFmtNameTypeId[];
 
 int ch_create_chrname(int v)
 {
     int k = (v >> 12) & 0xF;
-    char *buf = D_0057DA98;
+    char *buf = g_ChrChrNameBuf;
 
-    func_002F0008(buf, D_005693D0, sg_getdbname(k), sg_getdbtype(k), v & 0xFFF);
+    func_002F0008(buf, g_ChrFmtNameTypeId, sg_getdbname(k), sg_getdbtype(k), v & 0xFFF);
     return (int)buf;
 }
 
@@ -64,10 +64,10 @@ char *ch_create_name(int v)
     char *buf;
 
     if (v == 0) {
-        return D_005693E0;
+        return g_ChrNameZeroString;
     }
-    buf = D_0057DAA8;
-    func_002F0008(buf, D_005693E8, sg_getdbtype(k), v & 0xFFF);
+    buf = g_ChrNameBuf;
+    func_002F0008(buf, g_ChrFmtTypeId, sg_getdbtype(k), v & 0xFFF);
     return buf;
 }
 

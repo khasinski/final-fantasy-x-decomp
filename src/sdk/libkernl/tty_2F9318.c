@@ -28,7 +28,7 @@ int iWakeupThread(int c)
     if (t != c) {
         return ((int (*)(int))_iWakeupThread)(c);
     }
-    if ((u32)t >= 0x100 || D_00568DE0 == 0) {
+    if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
     i = D_00791A38.count & 0x1FF;
@@ -43,7 +43,7 @@ int iRotateThreadReadyQueue(u32 c)
 {
     int i;
 
-    if (c >= 0x80 || D_00568DE0 == 0) {
+    if (c >= 0x80 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
     i = D_00791A38.count & 0x1FF;
@@ -65,7 +65,7 @@ int iSuspendThread(int c)
     if (t != c) {
         return ((int (*)(int))_iSuspendThread)(c);
     }
-    if ((u32)t >= 0x100 || D_00568DE0 == 0) {
+    if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
     i = D_00791A38.count & 0x1FF;
@@ -240,13 +240,13 @@ void sceTtyHandler(int type, int len, TtyState *st)
     }
 }
 
-extern TtyState D_00791F90;
-extern u8 D_00791FC0[];
-extern u8 D_00792100[];
+extern TtyState g_TtyState;
+extern u8 g_TtyTxPacket[];
+extern u8 g_TtyRxBuf[];
 
 int sceTtyWrite(const char *src, int len)
 {
-    TtyState *st = &D_00791F90;
+    TtyState *st = &g_TtyState;
     int out = 0;
     int sent = 0;
     u8 *pkt;
@@ -256,7 +256,7 @@ int sceTtyWrite(const char *src, int len)
         return -1;
     }
     DIntr();
-    pkt = (u8 *)((u32)D_00791FC0 | 0x20000000);
+    pkt = (u8 *)((u32)g_TtyTxPacket | 0x20000000);
     st->busy = 1;
     st->tx_ptr = pkt;
     dst = pkt + 0xC;
@@ -275,15 +275,15 @@ int sceTtyWrite(const char *src, int len)
             break;
         }
     }
-    D_00791F90.tx_rem = out + 0xC;
-    *(u16 *)pkt = D_00791F90.tx_rem;
-    if (sceDeci2ReqSend(D_00791F90.sid, (s8)pkt[7]) < 0) {
-        *(int *)&D_00791F90.busy = 0;
+    g_TtyState.tx_rem = out + 0xC;
+    *(u16 *)pkt = g_TtyState.tx_rem;
+    if (sceDeci2ReqSend(g_TtyState.sid, (s8)pkt[7]) < 0) {
+        *(int *)&g_TtyState.busy = 0;
         EIntr();
         return -1;
     }
-    while (D_00791F90.busy != 0) {
-        ((void (*)(int))sceDeci2Poll)(D_00791F90.sid);
+    while (g_TtyState.busy != 0) {
+        ((void (*)(int))sceDeci2Poll)(g_TtyState.sid);
     }
     EIntr();
     return sent;
@@ -296,7 +296,7 @@ int sceTtyRead(void *buf, int n)
 
     for (i = 0; i < n; i++) {
         while (1) {
-            int cnt = *(volatile int *)&D_00791F90.ring->count; /* volatile: ring count updated by SIF/TTY IRQ callback */
+            int cnt = *(volatile int *)&g_TtyState.ring->count; /* volatile: ring count updated by SIF/TTY IRQ callback */
             __asm__ volatile("nop");
             __asm__ volatile("nop");
             __asm__ volatile("nop");
@@ -305,8 +305,8 @@ int sceTtyRead(void *buf, int n)
                 break;
             }
         }
-        dst[i] = *D_00791F90.ring->rd;
-        QueuePeekReadDone(D_00791F90.ring);
+        dst[i] = *g_TtyState.ring->rd;
+        QueuePeekReadDone(g_TtyState.ring);
         if (dst[i] == '\n' || dst[i] == '\r') {
             return i + 1;
         }
@@ -314,8 +314,8 @@ int sceTtyRead(void *buf, int n)
     return i;
 }
 
-extern int D_00568DE4;
-extern char D_00792240[];
+extern int g_SceDeci2PutcharIndex;
+extern char g_TtyPutcharLineBuf[];
 
 
 int sceTtyInit(void)
@@ -323,22 +323,22 @@ int sceTtyInit(void)
     u8 *pkt;
 
     FlushCache(0);
-    D_00791F90.sid = sceDeci2Open(0x210, (int)&D_00791F90, (int)sceTtyHandler);
-    if (D_00791F90.sid < 0) {
+    g_TtyState.sid = sceDeci2Open(0x210, (int)&g_TtyState, (int)sceTtyHandler);
+    if (g_TtyState.sid < 0) {
         return 0;
     }
-    D_00791F90.busy = 0;
-    D_00791F90.tx_rem = 0;
-    D_00791F90.rx_pos = 0;
-    D_00791F90.rx_buf = (u8 *)((u32)D_00792100 | 0x20000000);
-    pkt = (u8 *)((u32)D_00791FC0 | 0x20000000);
-    D_00791F90.tx_ptr = pkt;
+    g_TtyState.busy = 0;
+    g_TtyState.tx_rem = 0;
+    g_TtyState.rx_pos = 0;
+    g_TtyState.rx_buf = (u8 *)((u32)g_TtyRxBuf | 0x20000000);
+    pkt = (u8 *)((u32)g_TtyTxPacket | 0x20000000);
+    g_TtyState.tx_ptr = pkt;
     *(u16 *)(pkt + 4) = 0x210;
     pkt[6] = 'E';
     pkt[7] = 'H';
     *(u16 *)(pkt + 2) = 0;
     *(u32 *)(pkt + 8) = 0;
-    D_00791F90.ring = (W11Ring *)QueueInit(0x100);
+    g_TtyState.ring = (W11Ring *)QueueInit(0x100);
     return 1;
 }
 
@@ -352,19 +352,19 @@ int kputchar(int c)
 
 void deci2Putchar(int c)
 {
-    if (D_00568DE4 >= 0x7E) {
-        D_00568DE4 = 0;
-        D_00792240[0x7F] = 0;
-        kputs((int)D_00792240);
+    if (g_SceDeci2PutcharIndex >= 0x7E) {
+        g_SceDeci2PutcharIndex = 0;
+        g_TtyPutcharLineBuf[0x7F] = 0;
+        kputs((int)g_TtyPutcharLineBuf);
     }
     if (c == '\n') {
-        int i = D_00568DE4;
-        D_00568DE4 = 0;
-        D_00792240[i] = c;
-        D_00792240[i + 1] = 0;
-        kputs((int)D_00792240);
+        int i = g_SceDeci2PutcharIndex;
+        g_SceDeci2PutcharIndex = 0;
+        g_TtyPutcharLineBuf[i] = c;
+        g_TtyPutcharLineBuf[i + 1] = 0;
+        kputs((int)g_TtyPutcharLineBuf);
     } else {
-        D_00792240[D_00568DE4++] = c;
+        g_TtyPutcharLineBuf[g_SceDeci2PutcharIndex++] = c;
     }
 }
 
@@ -419,7 +419,7 @@ void printfloat(double x)
 
     if (x < 0.0) {
         x = 0.0 - x;
-        ((void (*)(int))D_00568DE8)('-');
+        ((void (*)(int))g_SceTtyPutcharFunc)('-');
     }
     if (x < 0.1) {
         while (x < 0.1) {
@@ -518,7 +518,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))D_00568DE8)(*p++);
+                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
                 }
                 break;
             case 'x':
@@ -551,7 +551,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))D_00568DE8)(*p++);
+                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
                 }
                 break;
             case 'd':
@@ -572,7 +572,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                 } else {
                     if (v < 0) {
                         v = -v;
-                        ((void (*)(int))D_00568DE8)('-');
+                        ((void (*)(int))g_SceTtyPutcharFunc)('-');
                     }
                     while (v != 0) {
                         *--p = func_002EA5C8(v, 10) + '0';
@@ -583,7 +583,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))D_00568DE8)(*p++);
+                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
                 }
                 break;
             case 'u':
@@ -611,7 +611,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                     p = pad;
                 }
                 while (*p != '\0') {
-                    ((void (*)(int))D_00568DE8)(*p++);
+                    ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
                 }
                 break;
             case 'e':
@@ -620,7 +620,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                 ap += 8;
                 fv = *(float *)(ap - 8);
                 if (fv == 0.0f) {
-                    ((void (*)(int))D_00568DE8)('0');
+                    ((void (*)(int))g_SceTtyPutcharFunc)('0');
                 } else {
                     printfloat((double)fv);
                 }
@@ -631,16 +631,16 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
                 ap += 8;
                 sp = *(char **)(ap - 8);
                 if (*sp == '\0') {
-                    ((void (*)(int))D_00568DE8)('(');
-                    ((void (*)(int))D_00568DE8)('n');
-                    ((void (*)(int))D_00568DE8)('u');
-                    ((void (*)(int))D_00568DE8)('l');
-                    ((void (*)(int))D_00568DE8)('l');
-                    ((void (*)(int))D_00568DE8)(')');
+                    ((void (*)(int))g_SceTtyPutcharFunc)('(');
+                    ((void (*)(int))g_SceTtyPutcharFunc)('n');
+                    ((void (*)(int))g_SceTtyPutcharFunc)('u');
+                    ((void (*)(int))g_SceTtyPutcharFunc)('l');
+                    ((void (*)(int))g_SceTtyPutcharFunc)('l');
+                    ((void (*)(int))g_SceTtyPutcharFunc)(')');
                 } else {
                     p = sp;
                     do {
-                        ((void (*)(int))D_00568DE8)(*p++);
+                        ((void (*)(int))g_SceTtyPutcharFunc)(*p++);
                     } while (*p != '\0');
                 }
                 break;
@@ -648,13 +648,13 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
             case 'c':
                 ap += 8;
                 v = *(signed char *)(ap - 8);
-                ((void (*)(int))D_00568DE8)((int)v);
+                ((void (*)(int))g_SceTtyPutcharFunc)((int)v);
                 break;
             default:
                 break;
             }
         } else {
-            ((void (*)(int))D_00568DE8)(*fmt);
+            ((void (*)(int))g_SceTtyPutcharFunc)(*fmt);
         }
         fmt++;
     }
@@ -677,10 +677,10 @@ int scePrintf(const char *fmt, ...)
     int ret;
 
     R7_VA_START(ap, fmt, 7);
-    old = D_00568DE8;
-    D_00568DE8 = deci2Putchar;
+    old = g_SceTtyPutcharFunc;
+    g_SceTtyPutcharFunc = deci2Putchar;
     ret = func_002F9EE0(fmt, ap);
-    D_00568DE8 = old;
+    g_SceTtyPutcharFunc = old;
     return ret;
 }
 
@@ -700,17 +700,17 @@ void _change_addr(void *packet, void *context)
 
 int sceSifGetSreg(int i)
 {
-    return D_007924C0[i];
+    return g_SifCmdSregs[i];
 }
 
 int sceSifSetSreg(int i, int v)
 {
-    return D_007924C0[i] = v;
+    return g_SifCmdSregs[i] = v;
 }
 
 SifCmdState *func_002FA5A8(void)
 {
-    return &D_00792398;
+    return &g_SifCmdState;
 }
 
 /*
@@ -730,10 +730,10 @@ SifCmdState *func_002FA5A8(void)
  * these parts as well; it does not relicense the rest of this file or the
  * repository.
  */
-extern int D_007922C0[];        /* send buffer */
-extern int D_00792340[];        /* acknowledge buffer */
-extern SifCmdAddress D_00792380;        /* init packet */
-extern SifCmdSlot D_007923C0[]; /* system handler table */
+extern int g_SifCmdSendBuf[];        /* send buffer */
+extern int g_SifCmdAckBuf[];        /* acknowledge buffer */
+extern SifCmdAddress g_SifCmdInitPacket;        /* init packet */
+extern SifCmdSlot g_SifCmdSystemTable[]; /* system handler table */
 void sceSifSetDChain(void);
 int AddDmacHandler(int ch, void *handler, int next);
 int EnableDmac(int ch);
@@ -756,28 +756,28 @@ void sceSifInitCmd(void)
         return;
     }
     D_00568DEC = 1;
-    D_00792398.sendbuf = (int)D_007922C0 | 0x20000000;
-    D_00792398.ackbuf = (int)D_00792340 | 0x20000000;
-    D_00792398.iopbuf = 0;
-    D_00792398.systbl = D_007923C0;
-    D_00792398.nsys = 0x20;
-    D_00792398.usrtbl = 0;
-    D_00792398.nusr = 0;
-    D_00792398.sreg = D_007924C0;
+    g_SifCmdState.sendbuf = (int)g_SifCmdSendBuf | 0x20000000;
+    g_SifCmdState.ackbuf = (int)g_SifCmdAckBuf | 0x20000000;
+    g_SifCmdState.iopbuf = 0;
+    g_SifCmdState.systbl = g_SifCmdSystemTable;
+    g_SifCmdState.nsys = 0x20;
+    g_SifCmdState.usrtbl = 0;
+    g_SifCmdState.nusr = 0;
+    g_SifCmdState.sreg = g_SifCmdSregs;
     /* Both loops count with the one i, which ends at 32. */
-    h = D_007923C0;
+    h = g_SifCmdSystemTable;
     for (i = 0; i < 32; i++) {
         h->fn = 0;
         h->data = 0;
         h++;
     }
     for (i = 0; i < 32; i++) {
-        D_007924C0[i] = 0;
+        g_SifCmdSregs[i] = 0;
     }
-    D_007923C0[0].fn = _change_addr;
-    D_007923C0[0].data = &D_00792398;
-    D_007923C0[1].fn = _set_sreg;
-    D_007923C0[1].data = &D_00792398;
+    g_SifCmdSystemTable[0].fn = _change_addr;
+    g_SifCmdSystemTable[0].data = &g_SifCmdState;
+    g_SifCmdSystemTable[1].fn = _set_sreg;
+    g_SifCmdSystemTable[1].data = &g_SifCmdState;
     EIntr();
     FlushCache(0);
     if (*(volatile u32 *)0x1000E010 & 0x20) { /* volatile: DMA D_STAT (HW MMIO) */
@@ -786,46 +786,46 @@ void sceSifInitCmd(void)
     if ((*(volatile u32 *)0x1000C000 & 0x100) == 0) { /* volatile: DMA D5_CHCR (SIF0) (HW MMIO) */
         sceSifSetDChain();
     }
-    D_00792394 = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
+    g_SifDmacHandlerId = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
     EnableDmac(5);
-    D_00792398.iopbuf = sceSifGetReg(0x80000000);
-    if (D_00792398.iopbuf != 0) {
-        D_00792380.address = (int)D_007922C0;
-        sceSifSendCmd(SIF_CMD_CHANGE_ADDR, &D_00792380, sizeof(D_00792380), 0, 0, 0);
+    g_SifCmdState.iopbuf = sceSifGetReg(0x80000000);
+    if (g_SifCmdState.iopbuf != 0) {
+        g_SifCmdInitPacket.address = (int)g_SifCmdSendBuf;
+        sceSifSendCmd(SIF_CMD_CHANGE_ADDR, &g_SifCmdInitPacket, sizeof(g_SifCmdInitPacket), 0, 0, 0);
         return;
     }
     while ((sceSifGetReg(4) & 0x20000) == 0) {
     }
-    D_00792398.iopbuf = sceSifGetReg(2);
-    sceSifSetReg(0x80000000, D_00792398.iopbuf);
-    sceSifSetReg(0x80000001, (u32)&D_00792398);
-    D_00792380.address = (int)D_007922C0;
-    D_00792380.header.opt = 0;
-    sceSifSendCmd(SIF_CMD_INIT, &D_00792380, sizeof(D_00792380), 0, 0, 0);
+    g_SifCmdState.iopbuf = sceSifGetReg(2);
+    sceSifSetReg(0x80000000, g_SifCmdState.iopbuf);
+    sceSifSetReg(0x80000001, (u32)&g_SifCmdState);
+    g_SifCmdInitPacket.address = (int)g_SifCmdSendBuf;
+    g_SifCmdInitPacket.header.opt = 0;
+    sceSifSendCmd(SIF_CMD_INIT, &g_SifCmdInitPacket, sizeof(g_SifCmdInitPacket), 0, 0, 0);
 }
 
 void sceSifExitCmd(void)
 {
     DisableDmac(5);
-    RemoveDmacHandler(5, D_00792394);
+    RemoveDmacHandler(5, g_SifDmacHandlerId);
     D_00568DEC = 0;
 }
 
 SifCmdSlot *sceSifSetCmdBuffer(SifCmdSlot *a, int b)
 {
-    SifCmdSlot *old = D_00792398.usrtbl;
+    SifCmdSlot *old = g_SifCmdState.usrtbl;
 
-    D_00792398.usrtbl = a;
-    D_00792398.nusr = b;
+    g_SifCmdState.usrtbl = a;
+    g_SifCmdState.nusr = b;
     return old;
 }
 
 SifCmdSlot *sceSifSetSysCmdBuffer(SifCmdSlot *a, int b)
 {
-    SifCmdSlot *old = D_00792398.systbl;
+    SifCmdSlot *old = g_SifCmdState.systbl;
 
-    D_00792398.systbl = a;
-    D_00792398.nsys = b;
+    g_SifCmdState.systbl = a;
+    g_SifCmdState.nsys = b;
     return old;
 }
 
@@ -918,7 +918,7 @@ int _sceSifSendCmd(u32 command, int flags, void *packet, int packetSize, void *s
         header->dest = 0;
     }
     dmat[count].eeAddress = (unsigned int)packet;
-    dmat[count].iopAddress = D_00792398.iopbuf;
+    dmat[count].iopAddress = g_SifCmdState.iopbuf;
     dmat[count].size = packetSize;
     header->cid = command;
     header->psize = packetSize;
@@ -953,7 +953,7 @@ int _sceSifCmdIntrHdlr(void)
     int i;
 
     EIntr();
-    st = &D_00792398;
+    st = &g_SifCmdState;
     header = (volatile SifCmdHeader *)st->sendbuf; /* volatile: uncached SIF DMA command buffer */
     n = header->psize;
     if (n == 0) {

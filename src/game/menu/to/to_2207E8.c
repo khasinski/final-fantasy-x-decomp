@@ -271,16 +271,16 @@ u8 *TOMenuGetGetCommandHelp(int id)
 
 void TOMenuHelpSetExtMode(s32 a, s32 b)
 {
-    D_0032579C = a;
-    D_003257A0 = b;
+    g_TOMenuHelpExtMode = a;
+    g_TOMenuHelpExtArg = b;
 }
 
 s32 TOMenuHelpGetExtMode(void)
 {
-    return D_0032579C;
+    return g_TOMenuHelpExtMode;
 }
 
 s32 TOMenuHelpGetExtArg(void)
 {
-    return D_003257A0;
+    return g_TOMenuHelpExtArg;
 }

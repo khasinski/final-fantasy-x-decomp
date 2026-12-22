@@ -8,30 +8,30 @@
 
 float Sg_IdGetZoom(void)
 {
-    return D_00580B30;
+    return g_SgIdScale;
 }
 
 GuideSrc *Sg_IdGetPtr(void)
 {
-    return D_00580B34;
+    return g_SgIdMapPtr;
 }
 
-extern s32 D_00580B28;
+extern s32 g_SgIdTriangleCount;
 void Sg_IdSetPtr(GuideSrc *map) {
     Chr *chr;
 
-    D_00580B34 = map;
+    g_SgIdMapPtr = map;
     if (map != 0) {
         GuideGrp *group = map->grp;
-        D_00580B28 = group->ntri;
-        D_00308900 = group->tri;
-        D_00580B2C = map->vtx;
-        D_00580B30 = map->scale / 10.0f;
+        g_SgIdTriangleCount = group->ntri;
+        g_SgIdTriangles = group->tri;
+        g_SgIdVertices = map->vtx;
+        g_SgIdScale = map->scale / 10.0f;
     } else {
-        D_00580B28 = 0;
-        D_00308900 = 0;
-        D_00580B2C = 0;
-        D_00580B30 = 1.0f;
+        g_SgIdTriangleCount = 0;
+        g_SgIdTriangles = 0;
+        g_SgIdVertices = 0;
+        g_SgIdScale = 1.0f;
     }
     for (chr = D_00300664; chr != D_00300664 + D_00300668; chr++) {
         if (chr->active != 0) {
@@ -60,7 +60,7 @@ void Sg_CalcTriangleNormal(GuideVtx *v0, GuideVtx *v1, GuideVtx *v2, float *norm
 
 int Sg_IdGetNormal(float *a, int i)
 {
-    GuideTri *t = D_00308900;
+    GuideTri *t = g_SgIdTriangles;
     GuideTri *e;
     int pad[2]; /* DEBT(PADDING): unused 16-byte frame slot in the original */
 
@@ -71,13 +71,13 @@ int Sg_IdGetNormal(float *a, int i)
         return -1;
     }
     e = &t[i];
-    Sg_CalcTriangleNormal(&D_00580B2C[e->v[0]], &D_00580B2C[e->v[1]], &D_00580B2C[e->v[2]], a);
+    Sg_CalcTriangleNormal(&g_SgIdVertices[e->v[0]], &g_SgIdVertices[e->v[1]], &g_SgIdVertices[e->v[2]], a);
     return 0;
 }
 
 float Sg_IdGetHeight(float *a, int i)
 {
-    GuideTri *t = D_00308900;
+    GuideTri *t = g_SgIdTriangles;
     GuideTri *e;
     GuideVtx *p;
     float v[4];
@@ -90,8 +90,8 @@ float Sg_IdGetHeight(float *a, int i)
         return 0.0f;
     }
     e = &t[i];
-    Sg_CalcTriangleNormal(&D_00580B2C[e->v[0]], &D_00580B2C[e->v[1]], &D_00580B2C[e->v[2]], n);
-    p = (GuideVtx *)(e->v[0] * sizeof(*p) + (u32)D_00580B2C);
+    Sg_CalcTriangleNormal(&g_SgIdVertices[e->v[0]], &g_SgIdVertices[e->v[1]], &g_SgIdVertices[e->v[2]], n);
+    p = (GuideVtx *)(e->v[0] * sizeof(*p) + (u32)g_SgIdVertices);
     v[0] = p->x;
     v[1] = p->y;
     v[2] = p->z;
@@ -108,15 +108,15 @@ s32 Sg_IdFindTriangle(float *pos)
     s32 i;
     GuideVtx *v[3];
 
-    if (D_00308900 == 0) {
+    if (g_SgIdTriangles == 0) {
         return -1;
     }
-    verts = D_00580B2C;
-    poly = D_00308900;
+    verts = g_SgIdVertices;
+    poly = g_SgIdTriangles;
     best = -1;
     last = -1;
     best_y = 0;
-    for (i = 0; i < D_00580B28; i++, poly++) {
+    for (i = 0; i < g_SgIdTriangleCount; i++, poly++) {
         v[0] = &verts[poly->v[0]];
         v[1] = &verts[poly->v[1]];
         v[2] = &verts[poly->v[2]];
@@ -147,7 +147,7 @@ s32 Sg_IdFindTriangle(float *pos)
         }
         best = last;
     }
-    poly = &D_00308900[best];
+    poly = &g_SgIdTriangles[best];
     v[0] = &verts[poly->v[0]];
     v[1] = &verts[poly->v[1]];
     v[2] = &verts[poly->v[2]];
@@ -161,12 +161,12 @@ float func_001212E0(float x, float y, float z)
     v[0] = x;
     v[1] = y;
     v[2] = z;
-    return Sg_IdFindTriangle(v) / D_00580B30;
+    return Sg_IdFindTriangle(v) / g_SgIdScale;
 }
 
 int Sg_IdMatchChr(Chr *chr, int i)
 {
-    u32 v = D_00308900[i].surface & 0x7F;
+    u32 v = g_SgIdTriangles[i].surface & 0x7F;
 
 again:
     switch (v) {
@@ -185,7 +185,7 @@ again:
     case 0x34: case 0x35: case 0x36: case 0x37:
     case 0x38: case 0x39: case 0x3A: case 0x3B:
     case 0x3C: case 0x3D: case 0x3E: case 0x3F:
-        v = D_00580B38[v - 0x30];
+        v = g_ChrIdMapTable[v - 0x30];
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     default:
         return 0;
@@ -194,13 +194,13 @@ again:
 
 void func_00121418(float v)
 {
-    D_00308904 = v;
+    g_SgIdMaxStepHeight = v;
 }
 
 extern s32 D_00580B88;
-extern GuideVtx *D_00580B8C;
-extern GuideVtx *D_00580B90;
-extern float D_00580B94;
+extern GuideVtx *g_SgIdEdgeV0;
+extern GuideVtx *g_SgIdEdgeV1;
+extern float g_SgIdStepHeight;
 
 s32 Sg_IdWalk(Chr *chr, float *pos, s32 idx)
 {
@@ -216,8 +216,8 @@ s32 Sg_IdWalk(Chr *chr, float *pos, s32 idx)
     if (idx == -1) {
         return 1;
     }
-    poly = &D_00308900[idx];
-    verts = D_00580B2C;
+    poly = &g_SgIdTriangles[idx];
+    verts = g_SgIdVertices;
     next_idx = 0;
     e0 = 0;
     e1 = 0;
@@ -272,24 +272,24 @@ s32 Sg_IdWalk(Chr *chr, float *pos, s32 idx)
     }
 check_next:
     if (next_idx != -1 && Sg_IdMatchChr(chr, next_idx) != 0) {
-        D_00580B8C = e0;
-        D_00580B90 = e1;
+        g_SgIdEdgeV0 = e0;
+        g_SgIdEdgeV1 = e1;
         return 1;
     }
     if (D_00580B88 >= 11) {
-        D_00580B8C = e0;
-        D_00580B90 = e1;
+        g_SgIdEdgeV0 = e0;
+        g_SgIdEdgeV1 = e1;
         return 1;
     }
     if (next_idx == -1) {
-        D_00580B8C = e0;
-        D_00580B90 = e1;
+        g_SgIdEdgeV0 = e0;
+        g_SgIdEdgeV1 = e1;
         return 1;
     }
     Sg_IdGetNormal(nrm, next_idx);
-    if (nrm[1] != 0.0f && Sg_IdGetHeight(pos, next_idx) < chr->mapPosition[1] - D_00580B94) {
-        D_00580B8C = e0;
-        D_00580B90 = e1;
+    if (nrm[1] != 0.0f && Sg_IdGetHeight(pos, next_idx) < chr->mapPosition[1] - g_SgIdStepHeight) {
+        g_SgIdEdgeV0 = e0;
+        g_SgIdEdgeV1 = e1;
         return 1;
     }
     D_00580B88++;
@@ -314,8 +314,8 @@ void Sg_IdSlideEdge(float *pos, float *out)
     GuideVtx *e0;
     GuideVtx *e1;
 
-    e0 = D_00580B8C;
-    e1 = D_00580B90;
+    e0 = g_SgIdEdgeV0;
+    e1 = g_SgIdEdgeV1;
     dir[0] = (float)(e1->x - e0->x);
     dir[2] = (float)(e1->z - e0->z);
     dir[1] = zero;
@@ -356,7 +356,7 @@ s32 Ch_IdGetMap(Chr *chr)
     s32 v = chr->surface & 0x7F;
 
     if (v >= 0x30 && v < 0x40) {
-        return D_00580B38[v - 0x30];
+        return g_ChrIdMapTable[v - 0x30];
     }
     return v;
 }
@@ -422,12 +422,12 @@ u32 Ch_IdGetShade2(Chr *chr)
 
 void Sg_IdSetMapTable(s32 i, s32 v)
 {
-    D_00580B38[i - 0x30] = v;
+    g_ChrIdMapTable[i - 0x30] = v;
 }
 
 s32 Sg_IdGetMapTable(s32 i)
 {
-    return D_00580B38[i - 0x30];
+    return g_ChrIdMapTable[i - 0x30];
 }
 
 void func_00121BC8(void)
@@ -475,7 +475,7 @@ void Sg_IdEventInitAll(void)
     int i;
 
     for (i = 19; i >= 0; i--) {
-        D_00580B38[i] = 0;
+        g_ChrIdMapTable[i] = 0;
     }
     for (i = 0; i < 4; i++) {
         D_00580B98[i] = 0;
@@ -492,7 +492,7 @@ void Sg_IdChrMove(Chr *chr)
     s16 saved_idx;
     s32 i;
 
-    if (D_00308900 == 0) {
+    if (g_SgIdTriangles == 0) {
         chr->position.value.x += chr->displacement[0];
         chr->position.value.z += chr->displacement[2];
         chr->surface = 0xFFFE0000;
@@ -502,7 +502,7 @@ void Sg_IdChrMove(Chr *chr)
         chr->f178 = 0.0f;
         return;
     }
-    scale = D_00580B30;
+    scale = g_SgIdScale;
     flag = 0;
     {
         float x = chr->position.value.x * scale;
@@ -510,7 +510,7 @@ void Sg_IdChrMove(Chr *chr)
         pos[0] = x;
         pos[1] = y;
         pos[2] = chr->position.value.z * scale;
-        D_00580B94 = D_00308904 * scale;
+        g_SgIdStepHeight = g_SgIdMaxStepHeight * scale;
         chr->mapPosition[0] = x;
         chr->mapPosition[1] = y;
         /* DEBT(ORDER): keep the three scaled coordinates live before storing Z. */
@@ -557,8 +557,8 @@ void Sg_IdChrMove(Chr *chr)
         }
     }
 done:
-    if (chr->u828.s.h82E != -1 && D_00308900 != 0) {
-        chr->surface = D_00308900[chr->u828.s.h82E].surface;
+    if (chr->u828.s.h82E != -1 && g_SgIdTriangles != 0) {
+        chr->surface = g_SgIdTriangles[chr->u828.s.h82E].surface;
     } else {
         chr->surface = 0xFFFE0000;
     }
@@ -655,7 +655,7 @@ s32 Sg_ChrPushApart(Chr *a, Chr *b, float r, float d)
     return a->flags.collision.b5 | b->flags.collision.b5;
 }
 
-extern Chr *D_00580BA8[];
+extern Chr *g_SgPushChrs[];
 
 void Sg_ChrSortByZ(s32 n)
 {
@@ -665,13 +665,13 @@ void Sg_ChrSortByZ(s32 n)
     for (i = 0; i < n; i++) {
         k = i;
         for (j = i; j < n; j++) {
-            if (D_00580BA8[k]->position.value.z >= D_00580BA8[j]->position.value.z) {
+            if (g_SgPushChrs[k]->position.value.z >= g_SgPushChrs[j]->position.value.z) {
                 k = j;
             }
         }
-        tmp = D_00580BA8[i];
-        D_00580BA8[i] = D_00580BA8[k];
-        D_00580BA8[k] = tmp;
+        tmp = g_SgPushChrs[i];
+        g_SgPushChrs[i] = g_SgPushChrs[k];
+        g_SgPushChrs[k] = tmp;
     }
 }
 
@@ -684,7 +684,7 @@ void func_00122430(s32 a, s32 b)
     }
 }
 
-extern s32 D_00580C48;
+extern s32 g_SgPushChrCount;
 
 void Sg_ChrMovePushApart(void)
 {
@@ -701,11 +701,11 @@ void Sg_ChrMovePushApart(void)
     }
     iter = 0;
     do {
-        D_00580C48 = 0;
+        g_SgPushChrCount = 0;
         for (c = D_00300664; c != D_00300664 + D_00300668; c++) {
             if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
                 if (c->flags.collision.b8 == 0) {
-                    D_00580BA8[D_00580C48++] = c;
+                    g_SgPushChrs[g_SgPushChrCount++] = c;
                 }
                 if (c->flags.collision.b7 != 0) {
                     c->position.value.x += c->displacement[0];
@@ -727,12 +727,12 @@ void Sg_ChrMovePushApart(void)
                 }
             }
         }
-        Sg_ChrSortByZ(D_00580C48);
+        Sg_ChrSortByZ(g_SgPushChrCount);
         moved = 0;
-        for (i = 0; i < D_00580C48; i++) {
+        for (i = 0; i < g_SgPushChrCount; i++) {
             Chr *b;
-            c = D_00580BA8[i];
-            for (j = i + 1; j < D_00580C48 && (b = D_00580BA8[j], !(c->position.value.z + c->collisionRadius * 2.0f < b->position.value.z - b->collisionRadius * 2.0f)); j++) {
+            c = g_SgPushChrs[i];
+            for (j = i + 1; j < g_SgPushChrCount && (b = g_SgPushChrs[j], !(c->position.value.z + c->collisionRadius * 2.0f < b->position.value.z - b->collisionRadius * 2.0f)); j++) {
                 float rsum;
                 float dist;
                 if (c->position.value.x + c->collisionRadius * 2.0f < b->position.value.x - b->collisionRadius * 2.0f) {

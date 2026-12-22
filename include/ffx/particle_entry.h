@@ -8,125 +8,125 @@
 
 #define SYS_TBL ((SysEntry *)0x1D57300)
 
-extern int D_00693D9C;
-extern Task *D_0032602C;
-extern Task *D_00326038;
+extern int g_MenuKaizouState;
+extern Task *g_TkMenuAskYesNoWindow;
+extern Task *g_TOMenuYesNoWindow;
 extern int D_00323954;
 extern u8 D_0069A686;
-extern u8 D_0069A687;
-extern u8 D_0069A7EC;
+extern u8 g_TkMenuSaveSyncStep;
+extern u8 g_TkMenuDummyControlerFlag;
 extern int D_0069A7D8[];
-extern int D_0069A7DC;
+extern int g_TkMenuDummyControlerPending;
 extern u8 D_00572FD0[];
-extern u8 D_0069BB84;
+extern u8 g_TkMenuScreenX2Flag;
 extern int D_0069A87C;
-extern int D_0069A7FC;
-extern int D_0069A800;
+extern int g_TkMenuDrawShadeRatio;
+extern int g_TkMenuDrawShadeRatioStep;
 extern SysIf *D_0069A7F4;
 extern int D_0069A7F0;
-extern u8 D_0069A804;
+extern u8 g_TkMenuFrameCount;
 extern int D_0069BBC0;
-extern int D_0069BBF0;
-extern int D_0069BB9C;
-extern int D_0069BB98;
-extern int D_0069BBEC;
-extern int D_0069BBAC;
+extern int g_TkMenuSummonEnableMask;
+extern int g_TkMenuHelpRatioDiff2;
+extern int g_TkMenuHelpRatio;
+extern int g_TkMenuSummonTotalMax;
+extern int g_TkMenuPlayerCount;
 extern int D_0069BBE4;
-extern int D_0069BBB0;
-extern int D_0069BBB8;
-extern int D_0069BBB4;
+extern int g_TkMenuInPartyCount;
+extern int g_TkMenuPartyBits;
+extern int g_TkMenuCurrentPlayerPos;
 extern int D_0069BBE8;
 extern int D_0069A7F8;
 extern s8 D_0069BBBC;
 extern s8 D_0069BBF4;
 extern int D_0069A86C;
-extern int D_0069BCD0;
-extern int D_0069BCD4;
+extern int g_TkMn2MainFrameRatioDiff;
+extern int g_TkMn2MainFrameRatio;
 extern s8 D_00326439;
 extern u8 D_00573078[];
-extern int D_0069BCF8;
-extern int D_0069BE2C;
-extern int D_0069BE48;
-extern int D_0069BE4C;
-extern int D_0069BE44;
+extern int g_TkMenuMainCmdSlide;
+extern int g_TkMenuMainMaxOptions;
+extern int g_TkMenuItemListMax;
+extern int g_TkMenuImportantListMax;
+extern int g_TkMenuImportantCounter;
 extern int D_0069BE50;
 extern u8 D_00573A90[];
-extern float D_0036E688[];
-extern float D_0036E718[];
+extern float g_NkzAuronLimitTimeTable[];
+extern float g_NkzTidusLimitTimeTable[];
 extern u8 D_00370918[];
-extern u8 D_00704013;
+extern u8 g_OpBattleStreamOn;
 
-extern Task *D_00693D58;
-extern Task *D_00693D5C;
-extern Task *D_00326030;
-extern Task *D_00326034;
-extern Task *D_0069A64C;
-extern Task *D_0069A658;
-extern Task *D_0069A648;
+extern Task *g_MenuKaizouWeaponWindow;
+extern Task *g_MenuKaizouItemWindow;
+extern Task *g_TkMenuSubCmdWindow0;
+extern Task *g_TkMenuSubCmdWindow1;
+extern Task *g_TkMenuSaveChoiceWindow;
+extern Task *g_TkMenuSaveLoadSubWindow;
+extern Task *g_TkMenuSaveMesWindow;
 extern Task *D_0069A644;
 
-extern Task *D_00694124;
-extern Task *D_00694128;
+extern Task *g_TkMenuWShopSelWindow;
+extern Task *g_TkMenuIShopSellListWindow;
 
-extern Task *D_00693FD0;
-extern Task *D_00693FD4;
-extern Task *D_00693FD8;
-extern Task *D_00693FDC;
-extern Task *D_00693FE0;
-extern Task *D_0069412C;
-extern Task *D_00694130;
-extern Task *D_00694120;
+extern Task *g_MenuWShopListWindow;
+extern Task *g_MenuWShopSubWindow1;
+extern Task *g_MenuWShopBuyWindow;
+extern Task *g_MenuWShopSellWindow;
+extern Task *g_TkMenuWShopSubWindow4;
+extern Task *g_TkMenuIShopBuyWindow;
+extern Task *g_TkMenuIShopSellWindow;
+extern Task *g_TkMenuIShopGilWindow;
 
 
 
 /* DEBT(NAME): 8-byte table entry, members guessed */
 typedef struct Q6Ent8 { int w0; s16 h4; s16 h6; } Q6Ent8;
 
-extern int D_0069A7C8;
-extern u8 D_0069BBA0[];
+extern int g_TkMenuSaveRequiredKB;
+extern u8 g_TkMenuPlayerList[];
 extern u8 D_0069BBC8[];
 extern u8 *TkMenuHelpMessage;
-extern u8 *D_0069BB90;
-extern int D_0069BB94;
-extern Q6Ent8 D_0069BD08[];
-extern Task *D_0069BCE0;
-extern int D_0069BCF4;
+extern u8 *g_TkMenuHelpMessagePtr;
+extern int g_TkMenuHelpWindowAnim;
+extern Q6Ent8 g_TkMenuMainOptionTable[];
+extern Task *g_TkMenuMainCmdWindow;
+extern int g_TkMenuMainCmdDone;
 extern u8 D_00326438;
-extern int D_0069BEF8;
+extern int g_TkMenuHelpParam;
 extern u8 D_00572218[];
 extern u8 D_00572220[];
 extern u8 D_00572370[];
 extern u8 D_00572378[];
-extern MenuConfigItem **D_00693F70;
+extern MenuConfigItem **g_TkMenuConfigRowList;
 extern int D_00693E30;
 
 typedef struct Pt16s { s16 x, y; } Pt16s;
-extern u16 *D_00693D60;
-extern Pt16s D_003260B8;
-extern Pt16s D_003261D8;
+extern u16 *g_MenuKaizouWeaponList;
+extern Pt16s g_TkMn2WShopListOfs;
+extern Pt16s g_TkMn2IShopRowRect;
 
-extern int D_00694080;
-extern int D_00694084;
+extern int g_TkMenuWShopShopId;
+extern int g_MenuWShopStockOwner;
 extern u8 D_005726A8[];
 extern u8 D_005726B0[];
 extern int D_00694110;
 extern u8 D_00572B08[];
-extern int D_0069A610;
-extern u8 D_0069A7C0;
-extern u8 D_0069A7C1;
-extern int D_0069A678;
+extern int g_TkMenuTutoIndex;
+extern u8 g_TkMenuSaveScanSlot;
+extern u8 g_TkMenuSaveScanState;
+extern int g_MenuSaveCounter;
 extern int D_0069A67C;
 extern int D_0069BBA8;
 extern int D_0069BBF8;
 extern u8 D_00573618[];
 extern u8 D_00572A70[];
 extern u8 D_00572A78[];
-extern u8 D_0069BBD8[];
+extern u8 g_TkMenuSummonIdTable[];
 extern u8 D_00574D88[];
 extern u8 D_00574DA8[];
-extern u8 D_00703FFB;
+extern u8 g_OpEventEffect;
 
-extern s16 D_0069BCE4;
+extern s16 g_TkMenuMainFade;
 
 void AbmapRectTweenIn(AbmMenuWindow *w); /* window resize callback */
 
@@ -139,23 +139,23 @@ extern char D_00572078[];
 extern u8 D_00572068[];
 extern u8 D_00572070[];
 extern u8 D_00571FA0[];
-extern int D_00693E38;
-extern int D_00693E34;
-extern int D_00693ED4;
-extern FlagRec D_00693F18;
-extern Pt16s D_00693ED0;
-extern s32 D_00693F6C; /* Word count; MenuParty_CursorPrev reads its low byte. */
-extern Pt16s D_003260C0;
-extern FlagRec D_003261E8;
+extern int g_TkMenuNameEntryInSide;
+extern int g_TkMenuNameEntrySideCursor;
+extern int g_TkMenuNameEntryTargetNameStepY;
+extern FlagRec g_TkMenuNameEntryTargetPlate;
+extern Pt16s g_TkMenuNameEntryTargetNamePos;
+extern s32 g_TkMenuConfigRows; /* Word count; MenuParty_CursorPrev reads its low byte. */
+extern Pt16s g_TkMn2WShopPanelPos;
+extern FlagRec g_TkMn2IShopBuySellPlate;
 
-extern u8 D_0069A7E0[4];
-extern u8 D_0069A7E8[4];
+extern u8 g_TkMenuDummyAnalogLeft[4];
+extern u8 g_TkMenuDummyAnalogRight[4];
 void TkMenuInitSaveChoice();
 void TkMenuDrawSaveChoice(Task *window);
 void MenuSave_DrawMesBox();
 
-extern u8 D_0069BBA0[];
-extern int D_0069BBB8;
+extern u8 g_TkMenuPlayerList[];
+extern int g_TkMenuPartyBits;
 
 extern u8 *D_0069BCDC;
 u8 *func_001F85A8();
@@ -164,16 +164,16 @@ u8 *MenuDraw_CurvedBox();
 
 extern u8 D_005733A8[];
 extern u8 D_00573610[];
-extern void (*D_0030E078)(void);
+extern void (*g_MenuHelpDrawFunc)(void);
 extern struct V5Proc *D_0069A808[];
-extern int D_0069A870;
+extern int g_TkMenuDrawSkipMask;
 extern int D_0069A874;
 
 extern int D_006A3910;
 extern int D_006A3914;
 extern int D_006A3918;
-extern int D_0069BF7C;
-extern int D_00327000;
-extern int D_0069CD44;
+extern int g_SqsSeTimePlayCounter;
+extern int g_SqsIopInitArg;
+extern int g_SqsMusicInfoDst;
 
 #endif

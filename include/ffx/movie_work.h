@@ -24,7 +24,7 @@ struct Sys597F00;
 struct S58FE54;
 
 /* ---- sa_task.c (task groups, c_170BC4/c_171C98); ELF strings "sa_task.c", "i!=TASK_GRUPE_MAX" ---- */
-extern char D_0056C190[]; /* "sa_task.c" */
+extern char g_SaTaskSrcFileName[]; /* "sa_task.c" */
 
 /* ---- misc ---- */
 void func_001609A8(s32 x, s32 y, char *str); /* debug text print, stubbed out */
@@ -41,13 +41,13 @@ typedef struct OpRes1406 {
 } OpRes1406;
 
 /* c_173EA0 */
-extern Blk64 D_005FFE50[5]; /* DEBT(TYPE): five matrices, handed to sceVu0CopyMatrix / sceVu0MulMatrix */
-extern Blk64 D_005FFE90, D_005FFED0, D_005FFF10, D_005FFF50; /* DEBT(CAST): D_005FFE50[1..4] as separate symbols, see yiSetCameraMatrix */
-extern float D_00600150[4];
-extern char D_0056C238[]; /* "host0:/ffx/proj/map/f_particle/m%03d.bin" */
-extern char D_0056C268[]; /* "host0:/ffx/proj/map/f_particle/m%03d.pdt" */
-extern char D_0056C298[]; /* "host0:/ffx/proj/map/f_particle/b%03d.bin" */
-extern char D_0056C2C8[]; /* "host0:/ffx/proj/map/f_particle/b%03d.pdt" */
+extern Blk64 g_YiRenderMatrices[5]; /* DEBT(TYPE): five matrices, handed to sceVu0CopyMatrix / sceVu0MulMatrix */
+extern Blk64 D_005FFE90, D_005FFED0, D_005FFF10, g_YiCameraMulMatrix; /* DEBT(CAST): g_YiRenderMatrices[1..4] as separate symbols, see yiSetCameraMatrix */
+extern float g_YiBattleCenter[4];
+extern char g_YiFieldParticleBinPathFmt[]; /* "host0:/ffx/proj/map/f_particle/m%03d.bin" */
+extern char g_YiFieldParticlePdtPathFmt[]; /* "host0:/ffx/proj/map/f_particle/m%03d.pdt" */
+extern char g_YiBattleFieldParticleBinPathFmt[]; /* "host0:/ffx/proj/map/f_particle/b%03d.bin" */
+extern char g_YiBattleFieldParticlePdtPathFmt[]; /* "host0:/ffx/proj/map/f_particle/b%03d.pdt" */
 void yiLoadFieldParticle(char *bin, char *pdt);
 void Yn_PreBgChangeStage(int n);
 void pppFpFree(void);
@@ -68,11 +68,11 @@ SaTaskGroup *sa_task_init(int n);
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *t, int owned);
 void *yiMalloc64(int size);
 void yiTexReadCallback(CdReadRequest *req);
-extern Blk64 D_005FFFD0[2]; /* DEBT(TYPE): two matrices built by yiGetLightInfo */
+extern Blk64 g_YiLightInfo[2]; /* DEBT(TYPE): two matrices built by yiGetLightInfo */
 int yiOmd_BuildInBounds(struct Sys597F00 *s, void *buf, u32 size, void *aux, u32 flags, void *matrix, float *min, float *max, int debug);
 
 /* c_159A88 */
-extern s8 D_0030D438[];
+extern s8 g_MovieIdCdTable[];
 /* DEBT(NAME): 0x68-byte record passed by value to the stub handlers Native_b009_MovieCameraWait_Result & co. */
 typedef struct Arg68 { u32 w[0x1A]; } Arg68;
 extern const u8 func_00186C00[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
@@ -81,7 +81,7 @@ void SndSetStraightStreamVolumeDirect(int a);
 void func_002D76B8(int a, int b, int c, int d);
 
 /* c_15ACC0 */
-extern s8 D_00591EB0;
+extern s8 g_MovieCdReadPending;
 int MovieCdGetReadStatus(void);
 void CdReadSectors(int a, int n, int c, u8 *d, struct S58FE54 *s);
 int hdd_MovieDiscWait(int a, struct S58FE54 *s);
@@ -95,12 +95,12 @@ void read_err_disp_set(u8 v);
 void sa_read_flag_init(void);
 int movie_hdd_file_open(int i, u64 sector);
 void audioStop(struct S58FE54 *s);
-extern int D_00591E78[2];
-extern int D_00591E9C;
-extern int D_00591EA0;
-extern int D_00591EA4;
-extern int D_00591EA8;
-extern int D_00591EAC;
+extern int g_MovieCdReadPos[2];
+extern int g_MovieCdSectorRemain;
+extern int g_MovieCdReqLsn;
+extern int g_MovieCdLastLsn;
+extern int g_MovieCdReqSectors;
+extern int g_MovieCdLastSectors;
 void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, struct S58FE54 *s); /* DEBT(TYPE) */
 /* IPU scratchpad layout initialized by IpuInitBlockPointers. */
 typedef struct MovWork {
@@ -118,44 +118,44 @@ typedef struct MovWork {
 
 void MovieStr_SetWork(MovWork *work);
 void IpuInitBlockPointers(void);
-extern u8 D_0030DD70[64];
-extern u8 D_0030DDB0[64];
+extern u8 g_MovZigzagScanTable[64];
+extern u8 g_MovAlternateScanTable[64];
 
 /* c_157938, c_166358 */
-extern char D_0056B5A8[]; /* "movie_buff_org!=NULL" */
-extern char D_0056B5C0[]; /* "moviefunc.ac" */
+extern char g_MovieAssertBuffOrgNotNull[]; /* "movie_buff_org!=NULL" */
+extern char g_MovieSrcFileName[]; /* "moviefunc.ac" */
 extern s8 D_0030D405;
 extern s8 D_0030D404;
-extern char D_0056BD70[]; /* "hdd0:%s,%s" */
-extern char D_0056BD80[]; /* "hdd_mount_in" */
-extern char D_0056BD90[]; /* "pfs0:" */
-extern char D_0056BD98[]; /* "hdd_mount_out_err" */
-extern char D_0056BDB0[]; /* "hdd_mount_out_ok" */
-extern char D_0056BDC8[]; /* "hdd_unmount_in" */
-extern char D_0056BDD8[]; /* "hdd_unmount_out_ok" */
-extern char D_0056BDF0[]; /* "hdd_unmount_out_err" */
+extern char g_HddPartitionNameFmt[]; /* "hdd0:%s,%s" */
+extern char g_HddMountInMsg[]; /* "hdd_mount_in" */
+extern char g_HddPfsMountPoint[]; /* "pfs0:" */
+extern char g_HddMountOutErrMsg[]; /* "hdd_mount_out_err" */
+extern char g_HddMountOutOkMsg[]; /* "hdd_mount_out_ok" */
+extern char g_HddUnmountInMsg[]; /* "hdd_unmount_in" */
+extern char g_HddUnmountOutOkMsg[]; /* "hdd_unmount_out_ok" */
+extern char g_HddUnmountOutErrMsg[]; /* "hdd_unmount_out_err" */
 extern s8 D_0030DE68[8];
 int sceMount(char *dev, char *path, int flag, void *arg, int len); /* mount */
 void hdd_set_pass_names_x(void);
 void hdd_set_pass_names(void);
 char *GetSaveProductCode(void);
-extern char D_00597988[0x40]; /* path of the async read job */
-extern u8 *D_005979C8;
-extern int D_005979CC;
-extern s64 D_005979D0;
+extern char g_HddReadReqPath[0x40]; /* path of the async read job */
+extern u8 *g_HddReadReqBuf;
+extern int g_HddReadReqSize;
+extern s64 g_HddReadReqOffset;
 extern int D_0058FE68;
 extern int D_0058FE6C;
-extern int D_0030DE54;
+extern int g_HddHeadCount;
 int hdd_rmode_get(int i);
 int TOMovieMessageEnd(void);
-extern SaTaskGroup *D_0030D418;
-extern char D_0056BEA8[]; /* "hdd_format_check_in" */
-extern char D_0056BEC8[]; /* "hdd_format_check_out" */
+extern SaTaskGroup *g_MovieTaskGroup;
+extern char g_HddFormatCheckInMsg[]; /* "hdd_format_check_in" */
+extern char g_HddFormatCheckOutMsg[]; /* "hdd_format_check_out" */
 int sceDevctl(char *dev, int cmd, void *arg, int arglen, void *buf, int buflen); /* devctl */
 void TkyiAssert(const char *msg);
 long func_002E9C38(long a, long b); /* as in s6.h: 64-bit divide */
-extern s64 D_00597978;
-extern s64 D_00597980;
+extern s64 g_HddInstallTotal;
+extern s64 g_HddInstallDone;
 int sceDopen(char *path); /* dopen */
 int sceDread(int fd, void *ent); /* dread */
 int sceDclose(int fd); /* dclose */
@@ -167,7 +167,7 @@ typedef struct DirEnt {
     u8 padC[0x150 - 0xC];
 } DirEnt;
 
-/* DEBT(TYPE): 20-float backing view; divisors occupy [0..3], output aliases D_00600150 at [16..19]. */
+/* DEBT(TYPE): 20-float backing view; divisors occupy [0..3], output aliases g_YiBattleCenter at [16..19]. */
 extern float D_00600110[20];
 
 #endif

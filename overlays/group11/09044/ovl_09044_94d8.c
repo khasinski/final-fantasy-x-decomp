@@ -260,7 +260,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
         setup->test_reg = 0x47ULL;
     }
     func_002DA610(0, 0);
-    sceDmaSend(D_003F395C, (void *)((u32)buf | 0x80000000U));
+    sceDmaSend(g_OpDmaGif, (void *)((u32)buf | 0x80000000U));
     func_002DA610(0, 0);
 
     {

@@ -433,11 +433,11 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n)
     s32 nxt;
     float *p;
 
-    idx = D_004F3F80;
+    idx = g_OpScratchStackIdx;
     nxt = idx + 1;
-    buf = D_00703F20.samples[idx];
-    D_00703F20.samples[nxt] = buf + ((n + 3) & 0xFC);
-    D_004F3F80 = nxt;
+    buf = g_OpScratchStack.samples[idx];
+    g_OpScratchStack.samples[nxt] = buf + ((n + 3) & 0xFC);
+    g_OpScratchStackIdx = nxt;
     mx = tbl + n;
     my = mx + n;
     mz = my + n;
@@ -467,8 +467,8 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n)
         p += 4;
     }
     dst[2] = op_spline(t, buf, tbl, mz, n);
-    top = D_004F3F80;
-    D_004F3F80 = top - 1;
+    top = g_OpScratchStackIdx;
+    g_OpScratchStackIdx = top - 1;
 }
 
 double func_002E9290(double);
@@ -488,8 +488,8 @@ float op_deg_get(float *dist, float x0, float y0, float x1, float y1)
     return (int)(-((float)func_002E8C28(dy, dx) * 2048.0f / 3.141592f) + -1024.0f) & 0xFFF;
 }
 
-extern float D_004F4120[4];
-extern float D_004F4130[4];
+extern float g_OpAxisYVec[4];
+extern float g_OpAxisZVec[4];
 void sceVu0OuterProduct(void *a, void *b, void *c);
 
 void sceVu0TransMatrix(void *dst, void *a, void *b);
@@ -518,9 +518,9 @@ int op_vector_m(float *a, void *b, float *c)
     }
     __asm__ volatile("nop");
     if (nz) {
-        sceVu0OuterProduct(t, D_004F4120, c);
+        sceVu0OuterProduct(t, g_OpAxisYVec, c);
     } else {
-        sceVu0OuterProduct(t, D_004F4130, c);
+        sceVu0OuterProduct(t, g_OpAxisZVec, c);
     }
     sceVu0UnitMatrix(m);
     sceVu0Normalize(m[0], t);

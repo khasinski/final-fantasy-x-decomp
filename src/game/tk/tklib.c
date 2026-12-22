@@ -11,12 +11,12 @@ int func_00124FE8(int a, u16 b);
 
 void TkStoreLang(void)
 {
-    D_00580E68 = FFXGetLang();
+    g_TkSavedLang = FFXGetLang();
 }
 
 u8 TkGetSavedLang(void)
 {
-    return D_00580E68;
+    return g_TkSavedLang;
 }
 
 void func_00124478(u8 v)
@@ -31,7 +31,7 @@ u8 func_00124488(void)
 
 AtelRumbleBank *TkGetCommonVibrate(void)
 {
-    return &D_00588EC0;
+    return &g_TkCommonVibrate;
 }
 
 void func_001244A8(u8 v)
@@ -51,7 +51,7 @@ u8 TkGetTGS(void)
 
 u8 *TkGetFFXCofingAdrs(void)
 {
-    return D_00588E80;
+    return g_TkFFXConfig;
 }
 
 void TkMsImportantSet(int a)
@@ -110,7 +110,7 @@ void TkRestoreEventJumpPrev(SaveData *r)
 
 SqsMusicHeader *func_001245D8(void)
 {
-    return &D_00580E80;
+    return &g_TkSqsMusicHeader;
 }
 
 s32 func_001245E8(void)
@@ -140,7 +140,7 @@ u8 func_00124628(void)
 
 s32 TkGetEncountCounterEventStart(void)
 {
-    return D_00580E60;
+    return g_TkEncountCounterEventStart;
 }
 
 int TkGetEventNewGame(void)
@@ -173,21 +173,21 @@ void *TkMalloc(s32 size)
 
 void TkMemLock(int unused)
 {
-    Sg_MemCheck(0, D_0056A080, 0x173);
-    Sg_MemCheck(1, D_0056A080, 0x174);
+    Sg_MemCheck(0, g_TkMemCheckFileName, 0x173);
+    Sg_MemCheck(1, g_TkMemCheckFileName, 0x174);
 }
 
 void TkMemUnlock(int unused)
 {
-    Sg_MemCheck(0, D_0056A080, 0x17E);
-    Sg_MemCheck(1, D_0056A080, 0x17F);
+    Sg_MemCheck(0, g_TkMemCheckFileName, 0x17E);
+    Sg_MemCheck(1, g_TkMemCheckFileName, 0x17F);
 }
 
 void TkFree(void *buffer)
 {
     user_free(buffer, 4);
-    Sg_MemCheck(0, D_0056A080, 0x18E);
-    Sg_MemCheck(1, D_0056A080, 0x18F);
+    Sg_MemCheck(0, g_TkMemCheckFileName, 0x18E);
+    Sg_MemCheck(1, g_TkMemCheckFileName, 0x18F);
 }
 
 void TkSetMapGroupDrawStatus(s32 bit, s32 on)
@@ -214,34 +214,34 @@ void TkSetFadeOut(s32 v)
 
 void TkSetStartMapIndex(s32 a, s32 b)
 {
-    D_00580E50 = a;
-    D_00580E54 = b;
+    g_TkStartMapId = a;
+    g_TkStartMapEventIndex = b;
 }
 
 void TkSetLocalStartMapIndex(s32 a, s32 b)
 {
-    D_00580E58 = a;
-    D_00580E5C = b;
+    g_TkLocalStartMapId = a;
+    g_TkLocalStartMapEventIndex = b;
 }
 
 s32 TkGetStartMapEventId(void)
 {
-    return D_00580E50;
+    return g_TkStartMapId;
 }
 
 s32 TkGetStartMapEventIndex(void)
 {
-    return D_00580E54;
+    return g_TkStartMapEventIndex;
 }
 
 s32 TkGetLocalStartMapEventId(void)
 {
-    return D_00580E58;
+    return g_TkLocalStartMapId;
 }
 
 s32 func_001248B8(void)
 {
-    return D_00580E5C;
+    return g_TkLocalStartMapEventIndex;
 }
 
 void func_001248C8(u8 *s)
@@ -403,7 +403,7 @@ void TkSetEventJump(int a, int b)
     if (old_a < 0) {
         TkRestoreEventJumpMapIndex(r);
     }
-    D_00580E44 = 1;
+    g_TkEventJumpRequest = 1;
 }
 
 void func_00124D40(void)
@@ -441,10 +441,10 @@ void func_00124E00(int v)
     TOInitSceneMessageWindow();
     TkRemoveScene();
     AtelEventSetUp(v);
-    D_00580E44 = 0;
+    g_TkEventJumpRequest = 0;
     D_00580E4C = 1;
     D_00580E48 = 0;
-    D_00580E60 = MsGetSaveBattleCount();
+    g_TkEncountCounterEventStart = MsGetSaveBattleCount();
 }
 
 void func_00124E70(void)
@@ -460,7 +460,7 @@ s32 func_00124E98(void)
 
 void TkCtrl(void)
 {
-    if (D_00580E44) {
+    if (g_TkEventJumpRequest) {
         if (D_00580E48 <= 0) {
             func_00124E00(TkGetSaveEventAddress()->location.eventId);
         } else {
@@ -588,17 +588,17 @@ void *TkCdReadWithMallocWithMessage(int a, int b)
 
     api->f10(a);
     size = api->f14(b);
-    AtelPs2DebugString(D_0056A088);
+    AtelPs2DebugString(g_TkCdReadMsgEventMalloc);
     buffer = TkMalloc(size);
-    AtelPs2DebugString(D_0056A098);
+    AtelPs2DebugString(g_TkCdReadMsgEventMallocDone);
     buffer[0] = 0;
     buffer[1] = 0;
     buffer[2] = 0;
     buffer[3] = 0;
     FlushCache(0);
-    AtelPs2DebugString(D_0056A0B0);
+    AtelPs2DebugString(g_TkCdReadMsgEventRead);
     api->readFile(b, buffer, 0, 0);
-    AtelPs2DebugString(D_0056A0C0);
+    AtelPs2DebugString(g_TkCdReadMsgEventReadSync);
     api->f8(0);
     FlushCache(0);
     return buffer;
@@ -722,9 +722,9 @@ typedef struct {
 } DiscInfo125638;
 
 extern DiscInfo125638 D_0056A118;
-extern const char D_0056A128[];
-extern const char D_0056A138[];
-extern const char D_0056A148[];
+extern const char g_TkDiscInfoDebugFmt0[];
+extern const char g_TkDiscInfoDebugFmt1[];
+extern const char g_TkDiscInfoDebugFmt2[];
 void file_offset_get(int *src);
 void func_00164A80(int a);
 void sa_cd_callback_init(int a);
@@ -735,9 +735,9 @@ void TkInitStartMap(void)
         DiscInfo125638 info = D_0056A118;
 
         if (D_00576479 == 0) {
-            func_002EF240(D_0056A128, info.a[0]);
-            func_002EF240(D_0056A138, info.a[1]);
-            func_002EF240(D_0056A148, info.a[2]);
+            func_002EF240(g_TkDiscInfoDebugFmt0, info.a[0]);
+            func_002EF240(g_TkDiscInfoDebugFmt1, info.a[1]);
+            func_002EF240(g_TkDiscInfoDebugFmt2, info.a[2]);
             file_offset_get(info.a);
         }
     }
@@ -753,27 +753,27 @@ void TkInitScene_SendShoutStream(void)
     int size;
     void *buffer;
 
-    func_00125558(D_0056A158);
+    func_00125558(g_TkMsgShout1);
     size = TkCdSize(0x18, 5);
     buffer = TkCdReadWithMalloc(0x18, 5);
-    func_00125558(D_0056A160);
+    func_00125558(g_TkMsgShout2);
     SndStandbyShoutStream(buffer, size);
-    func_00125558(D_0056A168);
+    func_00125558(g_TkMsgShout3);
     SndDataSendSync(1);
     if (buffer != 0)
     {
         TkFree(buffer);
     }
-    func_00125558(D_0056A170);
+    func_00125558(g_TkMsgShout4);
 }
 
 void func_00125788(void)
 {
     s32 r;
 
-    func_00125558(D_0056A178);
+    func_00125558(g_TkMsgBattleMusic1);
     r = TkCdSize(0x26, 0x10);
-    func_00125558(D_0056A188);
+    func_00125558(g_TkMsgBattleMusic2);
     TkCdRead(0x26, 0x10, func_001245D8());
     D_0058CEC0 = r;
 }
@@ -782,15 +782,15 @@ void TkInitScene_LoadShoutStream(void)
 {
     SqsSeBlockHeader *buffer;
 
-    func_00125558(D_0056A198);
+    func_00125558(g_TkMsgSndSaveInit);
     TkCdSize(0x18, 0);
     buffer = TkCdReadWithMalloc(0x18, 0);
-    func_00125558(D_0056A1A8);
+    func_00125558(g_TkMsgSndBlock);
     SqsSeBlockDataSend(buffer);
-    func_00125558(D_0056A1B8);
+    func_00125558(g_TkMsgSndBlock1);
     SndDataSendSync(1);
     SqsReportStandbyStatus(1);
-    func_00125558(D_0056A1C8);
+    func_00125558(g_TkMsgSendSyncDone);
     TkFree(buffer);
 }
 
@@ -798,21 +798,21 @@ void func_00125878(void)
 {
     int i;
 
-    func_00125558(D_0056A1D8);
+    func_00125558(g_TkMsgSndSaveStb);
     for (i = 0; i < 0x62; i++) {
         func_00252768(i, 1);
         SqsReportStandbyStatus(1);
     }
-    func_00125558(D_0056A1E8);
+    func_00125558(g_TkMsgSndSaveStbDone);
 }
 
-extern const char D_0056A200[];
-extern const char D_0056A220[];
-extern const char D_0056A238[];
-extern const char D_0056A250[];
-extern const char D_0056A268[];
-extern const char D_0056A280[];
-extern const char D_0056A298[];
+extern const char g_TkMsgInitWaveInfoReadFile[];
+extern const char g_TkMsgInitWaveRegistWave[];
+extern const char g_TkMsgInitWaveTransToIop[];
+extern const char g_TkMsgInitWaveTransDone[];
+extern const char g_TkMsgMusicInfoReadFile[];
+extern const char g_TkMsgMusicInfoTransToIop[];
+extern const char g_TkMsgMusicInfoTransDone[];
 
 static inline void tkLoadOptionalBuffer(int id, int load, void **buf, int *size)
 {
@@ -833,15 +833,15 @@ void TkSqsLoadWaveInfo(int load)
     int addr;
 
     if (D_00576479 == 0) {
-        func_00125558(D_0056A200);
+        func_00125558(g_TkMsgInitWaveInfoReadFile);
         tkLoadOptionalBuffer(0x2C, load, &buf, &size);
-        func_00125558(D_0056A220);
+        func_00125558(g_TkMsgInitWaveRegistWave);
         cd = GetCD();
         cd->f10(0x2C);
         addr = cd->f04(0);
-        func_00125558(D_0056A238);
+        func_00125558(g_TkMsgInitWaveTransToIop);
         SqsInitWaveInfo(buf, size, addr);
-        func_00125558(D_0056A250);
+        func_00125558(g_TkMsgInitWaveTransDone);
         if (buf != 0) {
             TkFree(buf);
         }
@@ -856,14 +856,14 @@ void TkSqsLoadInfo(int load)
     int addr;
 
     if (D_00576479 == 0) {
-        func_00125558(D_0056A268);
+        func_00125558(g_TkMsgMusicInfoReadFile);
         tkLoadOptionalBuffer(0x2D, load, &buf, &size);
         cd = GetCD();
         cd->f10(0x2D);
         addr = cd->f04(0);
-        func_00125558(D_0056A280);
+        func_00125558(g_TkMsgMusicInfoTransToIop);
         SqsInitMusicInfo(buf, size, addr);
-        func_00125558(D_0056A298);
+        func_00125558(g_TkMsgMusicInfoTransDone);
         if (buf != 0) {
             TkFree(buf);
         }
@@ -872,33 +872,33 @@ void TkSqsLoadInfo(int load)
 
 void TkInitSoundData(void)
 {
-    func_00125558(D_0056A2B0);
+    func_00125558(g_TkMsgSndInit);
     SndInitWork();
-    func_00125558(D_0056A2C0);
+    func_00125558(g_TkMsgWaveInfo);
     TkSqsLoadWaveInfo(1);
-    func_00125558(D_0056A2D0);
+    func_00125558(g_TkMsgWaveWithSet);
     SndSortCommonWaveWithSet(0);
-    func_00125558(D_0056A2E0);
+    func_00125558(g_TkMsgSoundSave);
     TkInitScene_LoadShoutStream();
-    func_00125558(D_0056A2F0);
+    func_00125558(g_TkMsgSoundSave2);
     func_00125878();
-    func_00125558(D_0056A300);
+    func_00125558(g_TkMsgMusicInfo);
     TkSqsLoadInfo(1);
-    func_00125558(D_0056A310);
+    func_00125558(g_TkMsgShout);
     TkInitScene_SendShoutStream();
-    func_00125558(D_0056A318);
+    func_00125558(g_TkMsgBattle);
     func_00125788();
 }
 
 void TkRefreshHDDMode(void)
 {
-    char *s = D_0056A320;
+    char *s = g_TkHddModeEmptyString;
 
     if (D_005661F4) {
         s = get_hdd_name(0x2C);
     }
     SqsInitWaveInfoHdd(s);
-    s = D_0056A320;
+    s = g_TkHddModeEmptyString;
     if (D_005661F4) {
         s = get_hdd_name(0x2D);
     }
@@ -980,17 +980,17 @@ void TkInitSaveWork(void)
 
 u16 Math_SinLookup(s32 i)
 {
-    return D_00308940[i / 64];
+    return g_MathSinLookupTable[i / 64];
 }
 
 int Math_CosLookup(int a)
 {
-    return D_00308940[(0x1000 - a) / 64];
+    return g_MathSinLookupTable[(0x1000 - a) / 64];
 }
 
 void func_00125DC8(void)
 {
-    u16 *p = D_00308940;
+    u16 *p = g_MathSinLookupTable;
     int v;
     int i;
 
@@ -1008,7 +1008,7 @@ void func_00125DC8(void)
 
 void TkLoadVibrate(void)
 {
-    TkCdRead(0x18, 8, &D_00588EC0);
+    TkCdRead(0x18, 8, &g_TkCommonVibrate);
 }
 
 void func_00125E38(void)
@@ -1016,8 +1016,8 @@ void func_00125E38(void)
     TkLoadVibrate();
 }
 
-extern char D_0056A328[], D_0056A338[], D_0056A340[], D_0056A350[], D_0056A358[];
-extern char D_0056A370[], D_0056A380[], D_0056A390[], D_0056A398[], D_0056A3A0[], D_0056A3A8[], D_0056A3B8[];
+extern char g_TkMsgMapInfo[], g_TkMsgToInit[], g_TkMsgAtelInit[], g_TkMsgEvJmp[], g_SndProjectBasePathUs[];
+extern char g_TkMsgInitSound[], g_TkMsgInitVoice[], g_TkMsgHdd[], g_TkMsgVibrate[], g_TkMsgAbMap[], g_TkMsgMenuIcon[], g_TkMsgTkInitDone[];
 void func_20645E0(void);
 void TkInitDeci2(void);
 void TkInitThreads(void);
@@ -1077,19 +1077,19 @@ void func_00125E40(void)
     cfg = TkGetFFXCofingAdrs();
     (*(void (**)(int))((u8 *)cd + 0x7C))((s8)cfg[0xA]);
     (*(void (**)(int))((u8 *)cd + 0x84))((s8)cfg[0xF]);
-    func_00125558(D_0056A328);
+    func_00125558(g_TkMsgMapInfo);
     func_001254B8();
-    func_00125558(D_0056A338);
+    func_00125558(g_TkMsgToInit);
     TOInit();
     func_001254E0();
-    func_00125558(D_0056A340);
+    func_00125558(g_TkMsgAtelInit);
     AtelInitTotal();
-    func_00125558(D_0056A350);
+    func_00125558(g_TkMsgEvJmp);
     func_00125DC8();
     lang = FFXGetLang();
     if (lang < 7) {
         if (lang > 0) {
-            SsSetProjectBase(D_0056A358);
+            SsSetProjectBase(g_SndProjectBasePathUs);
         }
     }
     switch (FFXGetVideoMode()) {
@@ -1100,18 +1100,18 @@ void func_00125E40(void)
         SndSetCycleMode(1);
         break;
     }
-    func_00125558(D_0056A370);
+    func_00125558(g_TkMsgInitSound);
     TkInitSoundData();
-    func_00125558(D_0056A380);
+    func_00125558(g_TkMsgInitVoice);
     func_00125560();
-    func_00125558(D_0056A390);
+    func_00125558(g_TkMsgHdd);
     TkRefreshHDDMode();
-    func_00125558(D_0056A398);
+    func_00125558(g_TkMsgVibrate);
     func_00125E38();
-    func_00125558(D_0056A3A0);
+    func_00125558(g_TkMsgAbMap);
     eiAbmLoad();
-    func_00125558(D_0056A3A8);
+    func_00125558(g_TkMsgMenuIcon);
     func_00242050();
     TkStoreLang();
-    func_00125558(D_0056A3B8);
+    func_00125558(g_TkMsgTkInitDone);
 }

@@ -19,7 +19,7 @@ void sceVu0MulMatrix(void *a, const void *b, const void *c);
 typedef struct R0Ent12 { s32 w0; s16 h4; s16 h6; s32 w8; } R0Ent12; /* DEBT(NAME): 12-byte records at D_0057E2B0 */
 extern R0Ent12 D_0057E2B0[50];
 
-extern V128 D_003035D0, D_003035E0, D_003035F0, D_00303600, D_00303610, D_00303620;
+extern V128 g_SgLightDir1, g_SgLightDir2, g_SgLightColor0, g_SgLightColor1, g_SgLightColor2, g_SgLightAmbientColor;
 void sceVu0LightColorMatrix(void *a, void *b, void *c, void *d, void *e);
 void sceVu0NormalLightMatrix(void *a, void *b, void *c, void *d);
 
@@ -28,8 +28,8 @@ int Ch_RomReadEventMGRPsync(int a);
 void Ch_TextureLoadAnim(Chr *chr);
 void Sg_FocusReset(void);
 typedef struct R0Cmd8 { u8 b0, b1, b2, b3; u16 h4, h6; } R0Cmd8; /* DEBT(NAME): same layout as Cmd8 */
-extern R0Cmd8 D_005803E8;
-extern char D_00569AD0[];
+extern R0Cmd8 g_SgBlurCmd;
+extern char g_SgViewerUserName[];
 
 void func_2031678(int a);
 extern s32 D_003038E8;
@@ -78,13 +78,13 @@ typedef struct R0Heap {
     MemBlk *first, *last;
     MemBlk *free_min;
 } R0Heap;
-extern R0Heap D_005808C8[3];
+extern R0Heap g_SgMemHeaps[3];
 int Sg_MemCheckMCB(R0Blk *b);
 void _Sg_MemCheckMCBerr(R0Blk *b);
 extern R0Blk *D_005808D8;
 extern u8 D_00569C70[];
-extern u8 *D_00580930;
-extern char D_00569D50[];
+extern u8 *g_SgDbBufferStart;
+extern char g_SgDbSrcFileName[];
 typedef struct R0Blk32 { V128 a, b; } R0Blk32;
 
 typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* DEBT(NAME): record compared by Sg_SymCompare */

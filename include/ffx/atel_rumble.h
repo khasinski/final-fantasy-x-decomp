@@ -12,39 +12,39 @@
 
 /* Requested and active battle end status. */
 extern AtelBattleEndStatus D_0058E3F8;
-extern AtelBattleEndStatus D_0058E3FC;
+extern AtelBattleEndStatus g_AtelBattleEndKeepStatus;
 extern s32 D_0058E400;
-extern s32 D_0058E404;
-extern s32 D_0058E40C;
-extern s32 D_0058E410;
-extern s32 D_0058E414;
+extern s32 g_AtelBattleEndStatusArg2;
+extern s32 g_AtelMotionRequestKeyA;
+extern s32 g_AtelMotionRequestKeyB;
+extern s32 g_AtelMotionRequestResult;
 extern s32 D_0058E41C;
 extern s32 D_0058E420; /* bit set indexed by 0..31 */
 extern u8 D_0058E430;
-extern u8 D_0058E431;
+extern u8 g_AtelNotAuronPatchFlag;
 extern s32 D_0058E598[];
 extern s32 D_0058E5A8[4];
 extern s32 D_0030B8B8;
 extern s32 D_0030B8C4;
 extern s8 D_0030D406;
 extern s32 D_0058D43C;
-extern s32 D_0058D440;
+extern s32 g_AtelAlbhedDicBits;
 extern s32 D_0058F7F4;
 extern u8 D_0058F91A;
 extern s8 D_0058F933;
 extern s32 D_0058F934;
 extern float D_0058F938;
-extern u8 D_0058F93C;
-extern s32 D_0058F940;
+extern u8 g_AtelEventMode;
+extern s32 g_AtelMusicNumber;
 extern u8 D_0058F944;
 extern u8 D_0058F945;
 extern s32 D_0058F948;
-extern s32 D_0058F94C;
-extern s32 D_0058F9D0;
-extern s32 D_0058F9E0[2];
-extern s8 D_0058F930;
-extern s8 D_0058F931;
-extern s8 D_0058F932;
+extern s32 g_AtelPauseDelay;
+extern s32 g_AtelMenuOpenPollCount;
+extern s32 g_BtlSplineCounts[2];
+extern s8 g_AtelPageState;
+extern s8 g_AtelPreBgPage;
+extern s8 g_AtelIdPage;
 
 /* callee prototypes used by the wrappers in this range (parameter lists reconstructed from call sites) */
 void Atel_TranslateBGSeps(int a, int b, int c);
@@ -78,12 +78,12 @@ int Atel_BattleEndSepStep(s32 *state);
 int Atel_ChrRegCallback(s32 *st);
 int Atel_EffectDoneCallback(int *st);
 int Atel_CameraCallback(int *st);
-extern char D_0056AE00[];
-extern char D_0056AE08[];
-extern char D_0056AE70[];
-extern char D_0056AE98[];
-extern char D_0056AEA0[];
-extern u8 D_0056B590[];
+extern char g_AtelStrBattleEndSndClr[];
+extern char g_AtelStrBattleEndSndReg[];
+extern char g_AtelStrBattleEndChrReg[];
+extern char g_AtelStrEffectDone[];
+extern char g_AtelStrBattleEndCamera[];
+extern u8 g_BuildDateString[];
 
 typedef struct AtelRumbleChannel {
     AtelRumbleKey *next;
@@ -135,13 +135,13 @@ typedef struct AtelRumbleSlot {
 } AtelRumbleSlot;
 extern AtelShapeSlot atelShapeSlots[128];
 extern AtelRumbleSlot D_0058F7F8[8];
-extern AtelOperation *D_0058E9A8[];
-extern s32 D_0058E3E8;
-extern s32 D_0058E3EC;
-extern char D_0056AE88[];
-extern u64 *D_0058F7E8;
-extern volatile u32 D_0058F7EC; /* DEBT(FAKE): no interrupt user; volatile only steers the reload */
-extern struct OpTim2 *D_0058F7F0;
+extern AtelOperation *g_AtelNativeTables[];
+extern s32 g_AtelBattleEndMovieId;
+extern s32 g_AtelBattleEndMovieArg;
+extern char g_AtelStrBattleEndMovie[];
+extern u64 *g_AtelShapeBuffer;
+extern volatile u32 g_AtelShapeBufferLimit; /* DEBT(FAKE): no interrupt user; volatile only steers the reload */
+extern struct OpTim2 *g_AtelShapeTexture;
 
 int Atel_BattleEndMovieStep(s32 *state);
 int AtelCommandHasOperand(int a);

@@ -9,12 +9,12 @@
 
 MenuSceneBank *TkMenuGetSceneDataAdrs(int a)
 {
-    return D_00690268[a];
+    return g_TkMenuSceneBankTable[a];
 }
 
 void TkMenuSetSceneDataAdrs(int i, void *e)
 {
-    D_00690268[i] = e;
+    g_TkMenuSceneBankTable[i] = e;
 }
 
 MenuScene *TkMenuGetSceneRecord(int a, int idx)
@@ -176,7 +176,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
     y = UI_LERP(a->y, b->y, t);
     if (flags & UI_PRIM_SCREEN) {
         x += D_00690288;
-        y += D_0069028C;
+        y += g_TkMenuSceneOffsetY;
     }
     switch (kind) {
     case 4: {
@@ -198,7 +198,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
 
         if (flags & UI_PRIM_SCREEN) {
             p10 += D_00690288;
-            p12 += D_0069028C;
+            p12 += g_TkMenuSceneOffsetY;
         }
         s1.col0 = col0;
         s1.col1 = col1;
@@ -482,7 +482,7 @@ int TkMenuExecScene(int a, int idx)
     }
     res = 0;
     D_00690288 = e->x;
-    D_0069028C = e->y;
+    g_TkMenuSceneOffsetY = e->y;
     root = TkMenuGetSceneDataAdrs(a);
     ofs = (s32 *)((u8 *)root + root->commandTable);
     grp = (MenuTrackGroup *)((u8 *)root + (e->groupAndFlags & 0x3FFFFFFF));

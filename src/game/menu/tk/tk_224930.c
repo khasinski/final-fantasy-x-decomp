@@ -12,12 +12,12 @@
 
 s32 TkMn2GetDrawEndMax(void)
 {
-    return D_00693848;
+    return g_TkMn2DrawEndMax;
 }
 
 s32 TkMn2GetDrawUsedMax(void)
 {
-    return D_00693854;
+    return g_TkMn2DrawUsedMax;
 }
 
 int func_00224950(int a0, int a1) { return ((a0 << 1) * (a1 + 2)) / 4; }
@@ -51,7 +51,7 @@ int func_002249B8(SaveEquipment *equipment)
 
 
 
-extern u8 D_0036F1D8[];
+extern u8 g_TkMn2OverDriveTypeOrder[];
 u16 *MsSaveItemTypeBuffer(s32 *count);
 u8 *MsSaveItemNumBuffer(s32 *count);
 int TkMenuSummonEnableMask(void);
@@ -311,7 +311,7 @@ void TkMn2BuildItemList(int mode, int arg1)
         int mask = TkMn2GetOverDriveType(chr);
 
         for (i = 0; i < 20; i++) {
-            chr = D_0036F1D8[i];
+            chr = g_TkMn2OverDriveTypeOrder[i];
 
             if ((mask >> chr) & 1) {
                 p->h0 = chr;
@@ -442,10 +442,10 @@ void TkMn2BuildItemList_thunk(int a0, int a1) { TkMn2BuildItemList(a0, a1); }
 
 void TkMn2SetFontShade(s32 a, s32 b, s32 c, s32 d)
 {
-    D_003257E8[0] = a;
-    D_003257F0[0] = b;
-    D_003257F8[0] = c;
-    D_00325800[0] = d;
+    g_TkMn2FontShade0[0] = a;
+    g_TkMn2FontShade1[0] = b;
+    g_TkMn2FontShade2[0] = c;
+    g_TkMn2FontShade3[0] = d;
 }
 
 void TkMn2SaveFontShade(void)
@@ -453,10 +453,10 @@ void TkMn2SaveFontShade(void)
     int i;
 
     for (i = 1; i > 0; i--) {
-        D_003257E8[i] = D_003257E8[i - 1];
-        D_003257F0[i] = D_003257F0[i - 1];
-        D_003257F8[i] = D_003257F8[i - 1];
-        D_00325800[i] = D_00325800[i - 1];
+        g_TkMn2FontShade0[i] = g_TkMn2FontShade0[i - 1];
+        g_TkMn2FontShade1[i] = g_TkMn2FontShade1[i - 1];
+        g_TkMn2FontShade2[i] = g_TkMn2FontShade2[i - 1];
+        g_TkMn2FontShade3[i] = g_TkMn2FontShade3[i - 1];
     }
 }
 
@@ -465,10 +465,10 @@ void TkMn2RestoreFontShade(void)
     int i;
 
     for (i = 0; i < 1; i++) {
-        D_003257E8[i] = D_003257E8[i + 1];
-        D_003257F0[i] = D_003257F0[i + 1];
-        D_003257F8[i] = D_003257F8[i + 1];
-        D_00325800[i] = D_00325800[i + 1];
+        g_TkMn2FontShade0[i] = g_TkMn2FontShade0[i + 1];
+        g_TkMn2FontShade1[i] = g_TkMn2FontShade1[i + 1];
+        g_TkMn2FontShade2[i] = g_TkMn2FontShade2[i + 1];
+        g_TkMn2FontShade3[i] = g_TkMn2FontShade3[i + 1];
     }
 }
 
@@ -654,16 +654,16 @@ void TkMn2DrawInitPacket(void)
     s32 size = TOMenuGetPacketBuffSize();
     s32 half = size / 128 << 6; /* second half of the double-buffered command area */
 
-    if (D_00693850 == (CmdRec *)base) {
+    if (g_TkMn2DrawBase == (CmdRec *)base) {
         D_0069384C = (CmdRec *)(base + half);
     } else {
         D_0069384C = (CmdRec *)base;
     }
-    D_003257E8[0] = 0x80;
-    D_003257F0[0] = 0x80;
-    D_003257F8[0] = 0x80;
-    D_00325800[0] = 0x80;
-    D_00693850 = D_0069384C;
+    g_TkMn2FontShade0[0] = 0x80;
+    g_TkMn2FontShade1[0] = 0x80;
+    g_TkMn2FontShade2[0] = 0x80;
+    g_TkMn2FontShade3[0] = 0x80;
+    g_TkMn2DrawBase = D_0069384C;
 }
 
 void func_002259B8(void)
@@ -690,15 +690,15 @@ void TkVU1SyncPath_thunk(void) { TkVU1SyncPath(); }
 
 void TkMn2DrawKickPacketBody(int a)
 {
-    u32 used = (u32)D_0069384C - (u32)D_00693850; /* DEBT(TYPE): high-water marks kept as addresses */
+    u32 used = (u32)D_0069384C - (u32)g_TkMn2DrawBase; /* DEBT(TYPE): high-water marks kept as addresses */
     u32 cur;
 
-    if ((u32)D_00693854 < used) {
-        D_00693854 = used;
+    if ((u32)g_TkMn2DrawUsedMax < used) {
+        g_TkMn2DrawUsedMax = used;
     }
     cur = (u32)D_0069384C;
-    if ((u32)D_00693848 < cur) {
-        D_00693848 = cur;
+    if ((u32)g_TkMn2DrawEndMax < cur) {
+        g_TkMn2DrawEndMax = cur;
     }
     if (a != 0) {
         TkMn2DrawScissorClear();
@@ -706,7 +706,7 @@ void TkMn2DrawKickPacketBody(int a)
     func_002259B8();
     TkVU1SyncPath_thunk();
     if ((u32)D_0069384C < 0x2000000) {
-        func_002259E8((int)D_00693850);
+        func_002259E8((int)g_TkMn2DrawBase);
     } else {
         func_002EF240(D_00571378);
     }
@@ -731,7 +731,7 @@ void TkMn2DrawCharFace(int a, int b, int c)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_00200040(p + 1, c, a, b, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = (CmdRec *)func_00200040(p + 1, c, a, b, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -860,8 +860,8 @@ void func_00225F30(int x, int y, int k)
     u32 n;
 
     if ((TkMenuGetPartyBits() >> k) & 1) {
-        TkMn2DrawRect(x + ((s16 *)&D_00326DA0)[0], y + ((s16 *)&D_00326DA0)[1], /* DEBT(CAST): S6Pt is not visible here */
-                      0x200, D_00326DAE, D_00326D98, D_00326DA4);
+        TkMn2DrawRect(x + ((s16 *)&g_TkMn2MainPlatePos)[0], y + ((s16 *)&g_TkMn2MainPlatePos)[1], /* DEBT(CAST): S6Pt is not visible here */
+                      0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
     p = D_0069384C;
     D_0069384C = p + 1;
@@ -881,8 +881,8 @@ int func_00226018(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no v
     u32 n;
 
     if ((TkMenuGetPartyBits() >> k) & 1) {
-        TkMn2DrawRect(x + ((s16 *)&D_00326DA0)[0], y + ((s16 *)&D_00326DA0)[1], /* DEBT(CAST): S6Pt is not visible here */
-                      0x200, D_00326DAE, D_00326D98, D_00326DA4);
+        TkMn2DrawRect(x + ((s16 *)&g_TkMn2MainPlatePos)[0], y + ((s16 *)&g_TkMn2MainPlatePos)[1], /* DEBT(CAST): S6Pt is not visible here */
+                      0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
     p = D_0069384C;
     D_0069384C = p + 1;
@@ -947,7 +947,7 @@ void func_00226210(int a, int b, int c)
 void func_00226290(int a, int b, int c)
 {
     CmdRec *p;
-    u32 col = D_003257E8[0] | (D_003257F0[0] << 8) | (D_003257F8[0] << 16) | (D_00325800[0] << 24);
+    u32 col = g_TkMn2FontShade0[0] | (g_TkMn2FontShade1[0] << 8) | (g_TkMn2FontShade2[0] << 16) | (g_TkMn2FontShade3[0] << 24);
     u32 n;
 
     p = D_0069384C;
@@ -968,7 +968,7 @@ void TkMn2DrawMesL(int a, int b, u8 *c, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = TOAddPktBaseMesFontRGBA(p + 1, c, a, b, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAddPktBaseMesFontRGBA(p + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -984,7 +984,7 @@ void TkMn2DrawMesExtL(int a, int b, u8 *c, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = TOAddPktBaseMesFontLClutRGBA(p + 1, 0, c, a, b, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAddPktBaseMesFontLClutRGBA(p + 1, 0, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1005,7 +1005,7 @@ void TkMn2DrawMesM(int a, int b, u8 *c, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = TOAdpStrFontMCode(p + 1, c, a, b, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAdpStrFontMCode(p + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1022,7 +1022,7 @@ void TkMn2DrawMesMR(int x, int y, u8 *text, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = TOAdpStrFontMCode(p + 1, text, x - w, y, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAdpStrFontMCode(p + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -1160,7 +1160,7 @@ void TkMn2DrawMesLR(int x, int y, u8 *text, int d)
     u32 n;
 
     D_0069384C = p + 1;
-    D_0069384C = TOAddPktBaseMesFontRGBA(p + 1, text, x - w, y, d, D_003257E8[0], D_003257F0[0], D_003257F8[0], D_00325800[0]);
+    D_0069384C = TOAddPktBaseMesFontRGBA(p + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;

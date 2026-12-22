@@ -7,22 +7,22 @@
 
 void TkMcSetDebugLock(int v)
 {
-    D_0078BC0C = v;
+    g_TkMcDebugLock = v;
 }
 
 int TkMcGetDebugLock(void)
 {
-    return D_0078BC0C;
+    return g_TkMcDebugLock;
 }
 
 void TkMcSetLoadFilePos(int i, int v)
 {
-    D_0078BC10[i] = v;
+    g_TkMcLoadFilePos[i] = v;
 }
 
 int TkMcGetLoadFilePos(int i)
 {
-    return D_0078BC10[i];
+    return g_TkMcLoadFilePos[i];
 }
 
 int TkMcSync(int mode, int a, int b)
@@ -37,8 +37,8 @@ int TkMcSync(int mode, int a, int b)
     }
     r = sceMcSync(mode, &v0, &v1);
     if (r == 1 && v0 == 1 && v1 < 0) {
-        if (TkMcGetLoadFilePos(D_0078BC08) >= 0) {
-            TkMcSetLoadFilePos(D_0078BC08, -1);
+        if (TkMcGetLoadFilePos(g_TkMcLastPort) >= 0) {
+            TkMcSetLoadFilePos(g_TkMcLastPort, -1);
         }
     }
     t = v0;
@@ -67,11 +67,11 @@ int MenuSave_McSync(int mode, int a, int b)
 
 int TkMcSetFileInfo(const char *name, McTblGetDir *info, u32 flags)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcSetFileInfo(D_0078BC04, 0, name, info, flags);
+    return sceMcSetFileInfo(g_TkMcExecPort, 0, name, info, flags);
 }
 
 int TkMcSeek(int a, int b, int c)
@@ -84,11 +84,11 @@ int TkMcSeek(int a, int b, int c)
 
 int TkMcRename(const char *path, const char *newName)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcRename(D_0078BC04, 0, path, newName);
+    return sceMcRename(g_TkMcExecPort, 0, path, newName);
 }
 
 int MenuSave_McWrite(int fd, void *buffer, int size)
@@ -109,47 +109,47 @@ int TkMcRead(int fd, void *buffer, int size)
 
 int TkMcOpen(const char *path, int flags)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcOpen(D_0078BC04, 0, path, flags);
+    return sceMcOpen(g_TkMcExecPort, 0, path, flags);
 }
 
 int TkMcMkdir(const char *path)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcMkdir(D_0078BC04, 0, path);
+    return sceMcMkdir(g_TkMcExecPort, 0, path);
 }
 
 int TkMcGetEntSpace(const char *path)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcGetEntSpace(D_0078BC04, 0, path);
+    return sceMcGetEntSpace(g_TkMcExecPort, 0, path);
 }
 
 int TkMcGetDir(const char *name, int flags, int maxent, McTblGetDir *table)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcGetDir(D_0078BC04, 0, name, flags, maxent, table);
+    return sceMcGetDir(g_TkMcExecPort, 0, name, flags, maxent, table);
 }
 
 int TkMcFormat(void)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcFormat(D_0078BC04, 0);
+    return sceMcFormat(g_TkMcExecPort, 0);
 }
 
 int TkMcFlush(int a)
@@ -162,11 +162,11 @@ int TkMcFlush(int a)
 
 int TkMcDelete(const char *path)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcDelete(D_0078BC04, 0, path);
+    return sceMcDelete(g_TkMcExecPort, 0, path);
 }
 
 int TkMcClose(int a)
@@ -179,47 +179,47 @@ int TkMcClose(int a)
 
 int TkMcChdir(const char *path)
 {
-    D_0078BC08 = D_0078BC04;
+    g_TkMcLastPort = g_TkMcExecPort;
     if (TkGetTGS() != 0) {
         return 0;
     }
-    return sceMcChdir(D_0078BC04, 0, path, 0);
+    return sceMcChdir(g_TkMcExecPort, 0, path, 0);
 }
 
 void TkMcSetExecPort(int v)
 {
-    D_0078BC04 = v;
+    g_TkMcExecPort = v;
 }
 
 int TkMcGetExecPort(void)
 {
-    return D_0078BC04;
+    return g_TkMcExecPort;
 }
 
 int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format)
 {
-    D_0078BC08 = port;
+    g_TkMcLastPort = port;
     if (TkGetTGS() != 0) {
         return 0;
     }
     return sceMcGetInfo(port, 0, type, free, format);
 }
 
-/* DEBT(FAKE): second alias prevents CSE from merging the address and value of D_0078BC00 */
-extern u32 _D_0078BC00 __asm__("D_0078BC00");
+/* DEBT(FAKE): second alias prevents CSE from merging the address and value of g_TkMcPortSel */
+extern u32 _g_TkMcPortSel __asm__("g_TkMcPortSel");
 
 void func_002D90C0(void)
 {
-    D_0078BC08 = D_0078BC00;
+    g_TkMcLastPort = g_TkMcPortSel;
     if (TkGetTGS() == 0) {
-        TkMcGetInfo(D_0078BC00, &_D_0078BC00, 0, 0);
+        TkMcGetInfo(g_TkMcPortSel, &_g_TkMcPortSel, 0, 0);
     }
 }
 
 void TkMcResetPorts(void)
 {
     TkMcSetExecPort(0);
-    D_0078BC00 = 0;
+    g_TkMcPortSel = 0;
     TkMcSetDebugLock(0);
 }
 

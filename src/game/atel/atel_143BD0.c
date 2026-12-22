@@ -1011,7 +1011,7 @@ void Atel_ExecCtrlWorks(int from, int to)
     AtelUpdatePadState();
     for (i = from; i < to; i++) {
         AtelChangeCurrentCtrl(i);
-        D_0058E3E0 = i;
+        g_AtelCtrlWorkIndex = i;
         if (D_0058E3D8->b08 < 3) {
             if (D_0058E3D8->flags.u & 1) {
                 D_0058E3D8->onEvent(D_0058E3D8);

@@ -59,7 +59,7 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     OppCmd16 *p = (OppCmd16 *)pc;
     u16 v = p->arg;
 
-    *(u16 *)((u8 *)w + D_00373720[(o->flags & 0x7000) >> 12]) = v;
+    *(u16 *)((u8 *)w + g_OppAnimChannelOffsetTable[(o->flags & 0x7000) >> 12]) = v;
     return pc + sizeof(*p);
 }
 
@@ -92,7 +92,7 @@ u8 *opp_anmm_scale(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork *w)
 {
     register u32 idx __asm__("$9") = o->flags & 0x7000; /* DEBT(REG): idx in $9 holds the animation channel selector used to index the destination offsets. */
-    register s16 *tbl __asm__("$10") = D_00373720; /* DEBT(REG): tbl in $10 holds the animation channel-to-offset table base. */
+    register s16 *tbl __asm__("$10") = g_OppAnimChannelOffsetTable; /* DEBT(REG): tbl in $10 holds the animation channel-to-offset table base. */
     register s32 arg __asm__("$11") = p->arg; /* DEBT(REG): arg in $11 holds the animation command scalar passed to the random vector calculation. */
     s64 r;
     register s32 rv __asm__("$8"); /* DEBT(REG): rv in $8 holds the random vector result transferred into the integer assignment. */
@@ -356,7 +356,7 @@ u8 *opp_anmm_scale_cscale(ScriptThread *o, OpusPool *r, u8 *pc, AnimWork *w)
     OppCmdScaleRange *p = (OppCmdScaleRange *)pc;
     ScriptSub *sub = &r->slots.subs[w->subIndex];
     int mode = o->flags & 0xE00;
-    s16 *dst = (s16 *)((u8 *)w + D_00373720[(o->flags & 0x7000) >> 12]);
+    s16 *dst = (s16 *)((u8 *)w + g_OppAnimChannelOffsetTable[(o->flags & 0x7000) >> 12]);
     s16 v = *dst;
     float f = v;
 
@@ -392,17 +392,17 @@ u8 *opp_anmm_sword_attribute(ScriptThread *o, OpusPool *r, u8 *p, AnimWork *w)
     int v;
 
     if (!(o->flags & 0x1000)) {
-        v = D_00703E20.weaponLevel[i] + 1;
+        v = g_OpusHandlePool.weaponLevel[i] + 1;
         if (v >= 0x7F) {
             v = 0x7F;
         }
     } else {
-        v = D_00703E20.weaponLevel[i] - 1;
+        v = g_OpusHandlePool.weaponLevel[i] - 1;
         if (v <= 0) {
             v = 0;
         }
     }
-    D_00703E20.weaponLevel[i] = v;
+    g_OpusHandlePool.weaponLevel[i] = v;
     return p + 2;
 }
 
@@ -453,7 +453,7 @@ void func_002B2A80(OpChain10 *, int, int, int);
 void opp_blur(ScriptThread *o, OpusPool *b)
 {
     ScriptSub *t;
-    GsEnvPacket *g = &D_006F2CE0;
+    GsEnvPacket *g = &g_GsEnvInitPacket;
     OppSpritePacket *p;
     u64 fl;
     u64 v0;
@@ -634,8 +634,8 @@ void opus_blur_path3(ScriptSub *a)
     float f1;
     register float f2 __asm__("$f2"); /* DEBT(REG): f2 in $f2 holds the floating-point intermediate used to derive the packet field. */
 
-    __asm__("lui %0, %%hi(D_006F2CE0)" : "=r"(v1)); /* DEBT(FAKE) */
-    __asm__("addiu %0, %1, %%lo(D_006F2CE0)" : "=r"(g) : "r"(v1));
+    __asm__("lui %0, %%hi(g_GsEnvInitPacket)" : "=r"(v1)); /* DEBT(FAKE) */
+    __asm__("addiu %0, %1, %%lo(g_GsEnvInitPacket)" : "=r"(g) : "r"(v1));
     v0 = g->frame.ad.data & 0x1FF;
     OPP_KEEP(v0); /* DEBT(ORDER): Materialize v0 before extracting the GS mode field. */
     fl = v0 & 0xFFFF;
@@ -757,7 +757,7 @@ void opus_blur_path3(ScriptSub *a)
             func_002DA610(z, 0);
         }
     }
-    sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
     op_spr_free(sizeof(*p));
 }

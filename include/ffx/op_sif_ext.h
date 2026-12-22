@@ -26,11 +26,11 @@ void KeLnsShpPlay_Step(ParticleShapePlayer *p);
 void KeLnsShpPlay_Draw(ParticleShapePlayer *p);
 
 /* ---- #88 c_29B560 ---- */
-extern struct Oef2Hdr *D_00703E28;
+extern struct Oef2Hdr *g_OpEtEncountOef2Hdr;
 void op_et_encount_effect_on(int a, int b);
 
 /* ---- #91, #92 c_2D1D68 ---- */
-extern s8 D_00561F10[];
+extern s8 g_TkPadButtonBitTable[];
 extern char D_00575FF0[];
 int TkFindPadButton(int a, int b, int c);
 int TkGetControlerBindAnalogIndex(int a, int b, int c);
@@ -63,8 +63,8 @@ typedef struct G4SifReq { /* DEBT(NAME): 16-byte stack command packet for Deci2C
 int sceDeci2Open(u16 a, int b, int c);
 
 /* ---- #100 c_2FE618 ---- */
-extern u8 D_0056862C[4];
-extern void *D_00568E90;
+extern u8 g_SifRpcVersionString[4];
+extern void *g_SceLoadFileVersionString;
 int func_002EEE88(); /* DEBT(TYPE): unprototyped for K&R argument evaluation order */
 int _lf_version(void);
 

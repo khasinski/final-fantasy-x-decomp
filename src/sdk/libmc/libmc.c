@@ -18,17 +18,17 @@ int sceMcInit(void)
     int ret;
     int i;
 
-    if (D_0056638C < 0) {
+    if (g_SceMcSema < 0) {
         sema.option = 0;
         sema.initCount = 1;
         sema.maxCount = 1;
-        D_0056638C = CreateSema(&sema);
+        g_SceMcSema = CreateSema(&sema);
     }
     sceMcSync(0, 0, 0);
-    WaitSema(D_0056638C);
+    WaitSema(g_SceMcSema);
     sceSifInitRpc(0);
     while (1) {
-        if (sceSifBindRpc(&D_0078C000, 0x80000400, 0) < 0) {
+        if (sceSifBindRpc(&g_McRpcClient, 0x80000400, 0) < 0) {
             func_002EF240(D_00576B60);
             while (1) {
                 __asm__ volatile("nop");
@@ -38,7 +38,7 @@ int sceMcInit(void)
                 __asm__ volatile("nop");
             }
         }
-        if (D_0078C000.serve != 0) {
+        if (g_McRpcClient.serve != 0) {
             break;
         }
         i = 0x100000;
@@ -50,50 +50,50 @@ int sceMcInit(void)
             __asm__ volatile("nop");
         } while (i != 0);
     }
-    ret = sceSifCallRpc(&D_0078C000, 0xFE, 0, &D_0078C080, 0x30, D_0078D5C0, 0xC, 0, 0);
-    SignalSema(D_0056638C);
+    ret = sceSifCallRpc(&g_McRpcClient, 0xFE, 0, &g_McDescParam, 0x30, g_McRpcResult, 0xC, 0, 0);
+    SignalSema(g_SceMcSema);
     if (ret < 0) {
-        D_0078C000.serve = 0;
+        g_McRpcClient.serve = 0;
         return ret - 100;
     }
-    if (D_0078D5C0[1] < 0x20A) {
+    if (g_McRpcResult[1] < 0x20A) {
         func_002EF240(D_00576B78);
-        D_0078C000.serve = 0;
+        g_McRpcClient.serve = 0;
         return -120;
     }
-    if (D_0078D5C0[2] < 0x20E) {
+    if (g_McRpcResult[2] < 0x20E) {
         func_002EF240(D_00576BA0);
-        D_0078C000.serve = 0;
+        g_McRpcClient.serve = 0;
         return -121;
     }
-    return D_0078D5C0[0];
+    return g_McRpcResult[0];
 }
 
 SifClientData *_lmcGetClientPtr(s32 **rdata, s32 **cmd)
 {
-    *rdata = D_0078D5C0;
-    *cmd = &D_00566388;
-    D_0078D5C0[15] = D_0056638C;
-    return &D_0078C000;
+    *rdata = g_McRpcResult;
+    *cmd = &g_SceMcCurrentCmd;
+    g_McRpcResult[15] = g_SceMcSema;
+    return &g_McRpcClient;
 }
 
 int sceMcChangeThreadPriority(int a)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.origin = a;
-    ret = sceSifCallRpc(&D_0078C000, 0x14, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    g_McDescParam.origin = a;
+    ret = sceSifCallRpc(&g_McRpcClient, 0x14, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0x14;
+        g_SceMcCurrentCmd = 0x14;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -102,48 +102,48 @@ int sceMcGetSlotMax(int port)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.port = port;
-    ret = sceSifCallRpc(&D_0078C000, 0x15, 0, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    g_McDescParam.port = port;
+    ret = sceSifCallRpc(&g_McRpcClient, 0x15, 0, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret != 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return ret;
     }
-    SignalSema(D_0056638C);
-    return D_0078D5C0[0];
+    SignalSema(g_SceMcSema);
+    return g_McRpcResult[0];
 }
 
 int sceMcOpen(int port, int slot, const char *path, int flags)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return -210;
     }
-    func_002F0C10(D_0078C0B0.name, path, 0x3FF);
-    D_0078C0B0.port = port;
-    D_0078C0B0.flags = flags;
-    D_0078C0B0.slot = slot;
-    D_0078C0B0.name[0x3FF] = 0;
-    ret = sceSifCallRpc(&D_0078C000, 2, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    g_McNameParam.port = port;
+    g_McNameParam.flags = flags;
+    g_McNameParam.slot = slot;
+    g_McNameParam.name[0x3FF] = 0;
+    ret = sceSifCallRpc(&g_McRpcClient, 2, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 2;
+        g_SceMcCurrentCmd = 2;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -153,7 +153,7 @@ int sceMcMkdir(int port, int slot, const char *path)
     int ret = sceMcOpen(port, slot, path, 0x40);
 
     if (ret == 0) {
-        D_00566388 = 0xB;
+        g_SceMcCurrentCmd = 0xB;
     }
     return ret;
 }
@@ -162,19 +162,19 @@ int sceMcClose(int fd)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.fd = fd;
-    ret = sceSifCallRpc(&D_0078C000, 3, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    g_McDescParam.fd = fd;
+    ret = sceSifCallRpc(&g_McRpcClient, 3, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 3;
+        g_SceMcCurrentCmd = 3;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -183,21 +183,21 @@ int sceMcSeek(int fd, int offset, int origin)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.fd = fd;
-    D_0078C080.offset = offset;
-    D_0078C080.origin = origin;
-    ret = sceSifCallRpc(&D_0078C000, 4, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    g_McDescParam.fd = fd;
+    g_McDescParam.offset = offset;
+    g_McDescParam.origin = origin;
+    ret = sceSifCallRpc(&g_McRpcClient, 4, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 4;
+        g_SceMcCurrentCmd = 4;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -226,24 +226,24 @@ int sceMcRead(int fd, void *buf, int size)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.fd = fd;
-    D_0078C080.param = &D_0078C500;
-    D_0078C080.buffer = buf;
-    D_0078C080.size = size;
+    g_McDescParam.fd = fd;
+    g_McDescParam.param = &g_McReadCompletion;
+    g_McDescParam.buffer = buf;
+    g_McDescParam.size = size;
     sceSifWriteBackDCache(buf, size);
-    sceSifWriteBackDCache(&D_0078C500, 0xC0);
-    ret = sceSifCallRpc(&D_0078C000, 5, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceIntrReadFixAlign, &D_0078C500);
+    sceSifWriteBackDCache(&g_McReadCompletion, 0xC0);
+    ret = sceSifCallRpc(&g_McRpcClient, 5, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, mceIntrReadFixAlign, &g_McReadCompletion);
     if (ret == 0) {
-        D_00566388 = 5;
+        g_SceMcCurrentCmd = 5;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -255,33 +255,33 @@ int sceMcWrite(int fd, void *buf, int size)
     int ret;
     u32 i;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.fd = fd;
+    g_McDescParam.fd = fd;
     if (size < 17) {
-        D_0078C080.origin = size;
-        D_0078C080.size = 0;
-        D_0078C080.buffer = 0;
+        g_McDescParam.origin = size;
+        g_McDescParam.size = 0;
+        g_McDescParam.buffer = 0;
     } else {
         base = src - 16; /* DEBT(FAKE): keeps (src - 16) from being folded */
-        D_0078C080.origin = ((u32)(src - 1) & 0xFFFFFFF0) - (u32)base;
-        D_0078C080.size = size - D_0078C080.origin;
-        D_0078C080.buffer = src + D_0078C080.origin;
+        g_McDescParam.origin = ((u32)(src - 1) & 0xFFFFFFF0) - (u32)base;
+        g_McDescParam.size = size - g_McDescParam.origin;
+        g_McDescParam.buffer = src + g_McDescParam.origin;
     }
-    for (i = 0; i < D_0078C080.origin; i++) {
-        D_0078C080.data[i] = src[i];
+    for (i = 0; i < g_McDescParam.origin; i++) {
+        g_McDescParam.data[i] = src[i];
     }
     FlushCache(0);
-    ret = sceSifCallRpc(&D_0078C000, 6, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&g_McRpcClient, 6, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 6;
+        g_SceMcCurrentCmd = 6;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -305,26 +305,26 @@ int sceMcSync(int mode, int *cmd, int *result)
 {
     int ret;
 
-    if (D_00566388 == 0) {
+    if (g_SceMcCurrentCmd == 0) {
         return -1;
     }
-    ret = sceSifCheckStatRpc(&D_0078C000);
+    ret = sceSifCheckStatRpc(&g_McRpcClient);
     if (mode == 0 && ret != 0) {
-        while (sceSifCheckStatRpc(&D_0078C000) != 0) {
+        while (sceSifCheckStatRpc(&g_McRpcClient) != 0) {
             mcDelayThread(0x3C);
         }
         ret = 0;
     }
     ret = ret == 0;
     if (cmd != 0) {
-        *cmd = D_00566388;
+        *cmd = g_SceMcCurrentCmd;
     }
     if (ret != 0) {
-        D_00566388 = 0;
+        g_SceMcCurrentCmd = 0;
         if (result != 0) {
-            *result = D_0078D5C0[0];
+            *result = g_McRpcResult[0];
         }
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -333,14 +333,14 @@ void mceGetInfoApdx(volatile void *arg) /* volatile: SIF RPC async completion ca
 {
     u32 *r = (u32 *)((u32)arg | 0x20000000);
 
-    if (D_0078C028 != 0) {
-        *D_0078C028 = r[0];
+    if (g_McInfoTypePtr != 0) {
+        *g_McInfoTypePtr = r[0];
     }
-    if (D_0078C02C != 0) {
-        *D_0078C02C = r[1];
+    if (g_McInfoFreePtr != 0) {
+        *g_McInfoFreePtr = r[1];
     }
-    if (D_0078C030 != 0) {
-        *D_0078C030 = r[0x24];
+    if (g_McInfoFormatPtr != 0) {
+        *g_McInfoFormatPtr = r[0x24];
     }
 }
 
@@ -348,40 +348,40 @@ int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.port = port;
-    D_0078C080.slot = slot;
-    D_0078C080.param = &D_0078C500;
+    g_McDescParam.port = port;
+    g_McDescParam.slot = slot;
+    g_McDescParam.param = &g_McReadCompletion;
     if (type != 0) {
-        D_0078C080.origin = 1;
+        g_McDescParam.origin = 1;
     } else {
-        D_0078C080.origin = 0;
+        g_McDescParam.origin = 0;
     }
     if (free != 0) {
-        D_0078C080.offset = 1;
+        g_McDescParam.offset = 1;
     } else {
-        D_0078C080.offset = 0;
+        g_McDescParam.offset = 0;
     }
     if (format != 0) {
-        D_0078C080.size = 1;
+        g_McDescParam.size = 1;
     } else {
-        D_0078C080.size = 0;
+        g_McDescParam.size = 0;
     }
-    D_0078C028 = type;
-    D_0078C02C = free;
-    D_0078C030 = format;
-    sceSifWriteBackDCache(&D_0078C500, 0xC0);
-    ret = sceSifCallRpc(&D_0078C000, 1, 1, &D_0078C080, 0x30, D_0078D5C0, 4, mceGetInfoApdx, &D_0078C500);
+    g_McInfoTypePtr = type;
+    g_McInfoFreePtr = free;
+    g_McInfoFormatPtr = format;
+    sceSifWriteBackDCache(&g_McReadCompletion, 0xC0);
+    ret = sceSifCallRpc(&g_McRpcClient, 1, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, mceGetInfoApdx, &g_McReadCompletion);
     if (ret == 0) {
-        D_00566388 = 1;
+        g_SceMcCurrentCmd = 1;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -390,32 +390,32 @@ int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McT
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
     if (name == 0 || *name == 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return -210;
     }
-    D_0078C0B0.port = port;
-    D_0078C0B0.slot = slot;
-    D_0078C0B0.flags = flags;
-    D_0078C0B0.maxent = maxent;
-    D_0078C0B0.table = table;
-    func_002F0C10(D_0078C0B0.name, name, 0x3FF);
-    D_0078C0B0.name[0x3FF] = 0;
+    g_McNameParam.port = port;
+    g_McNameParam.slot = slot;
+    g_McNameParam.flags = flags;
+    g_McNameParam.maxent = maxent;
+    g_McNameParam.table = table;
+    func_002F0C10(g_McNameParam.name, name, 0x3FF);
+    g_McNameParam.name[0x3FF] = 0;
     if (maxent >= 0) {
         sceSifWriteBackDCache(table, maxent * sizeof(McTblGetDir));
     }
-    ret = sceSifCallRpc(&D_0078C000, 0xD, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&g_McRpcClient, 0xD, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0xD;
+        g_SceMcCurrentCmd = 0xD;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -427,8 +427,8 @@ void mceStorePwd(volatile void *arg) /* volatile: SIF RPC async completion callb
 
     if (dst != 0) {
         /* DEBT(TYPE): strlen is declared int in funcs.h, the code compares it unsigned (size_t) */
-        n = (u32)func_002F0840(UNCACHED(D_0078C5C0)) < 0x400 ? func_002F0840(UNCACHED(D_0078C5C0)) : 0x3FF;
-        func_002EEF1C(dst, UNCACHED(D_0078C5C0), n);
+        n = (u32)func_002F0840(UNCACHED(g_McPwdBuf)) < 0x400 ? func_002F0840(UNCACHED(g_McPwdBuf)) : 0x3FF;
+        func_002EEF1C(dst, UNCACHED(g_McPwdBuf), n);
         dst[n] = 0;
     }
 }
@@ -437,28 +437,28 @@ int sceMcChdir(int port, int slot, const char *path, char *dst)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return -210;
     }
-    D_0078C0B0.port = port;
-    D_0078C0B0.table = D_0078C5C0;
-    D_0078C0B0.slot = slot;
-    func_002F0C10(D_0078C0B0.name, path, 0x3FF);
-    D_0078C0B0.name[0x3FF] = 0;
-    sceSifWriteBackDCache(D_0078C5C0, 0x400);
-    ret = sceSifCallRpc(&D_0078C000, 0xC, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, mceStorePwd, dst);
+    g_McNameParam.port = port;
+    g_McNameParam.table = g_McPwdBuf;
+    g_McNameParam.slot = slot;
+    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    g_McNameParam.name[0x3FF] = 0;
+    sceSifWriteBackDCache(g_McPwdBuf, 0x400);
+    ret = sceSifCallRpc(&g_McRpcClient, 0xC, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, mceStorePwd, dst);
     if (ret == 0) {
-        D_00566388 = 0xC;
+        g_SceMcCurrentCmd = 0xC;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -467,20 +467,20 @@ int sceMcFormat(int port, int slot)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.slot = slot;
-    D_0078C080.port = port;
-    ret = sceSifCallRpc(&D_0078C000, 0x10, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    g_McDescParam.slot = slot;
+    g_McDescParam.port = port;
+    ret = sceSifCallRpc(&g_McRpcClient, 0x10, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0x10;
+        g_SceMcCurrentCmd = 0x10;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -489,27 +489,27 @@ int sceMcDelete(int port, int slot, const char *path)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return -210;
     }
-    func_002F0C10(D_0078C0B0.name, path, 0x3FF);
-    D_0078C0B0.port = port;
-    D_0078C0B0.slot = slot;
-    D_0078C0B0.name[0x3FF] = 0;
-    D_0078C0B0.flags = 0;
-    ret = sceSifCallRpc(&D_0078C000, 0xF, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    g_McNameParam.port = port;
+    g_McNameParam.slot = slot;
+    g_McNameParam.name[0x3FF] = 0;
+    g_McNameParam.flags = 0;
+    ret = sceSifCallRpc(&g_McRpcClient, 0xF, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0xF;
+        g_SceMcCurrentCmd = 0xF;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -518,19 +518,19 @@ int sceMcFlush(int fd)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.fd = fd;
-    ret = sceSifCallRpc(&D_0078C000, 0xA, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    g_McDescParam.fd = fd;
+    ret = sceSifCallRpc(&g_McRpcClient, 0xA, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0xA;
+        g_SceMcCurrentCmd = 0xA;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -539,31 +539,31 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u3
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
     if (name == 0 || *name == 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return -210;
     }
-    D_0078C0B0.port = port;
-    D_0078C0B0.slot = slot;
+    g_McNameParam.port = port;
+    g_McNameParam.slot = slot;
     flags &= 7;
-    D_0078C0B0.flags = flags;
-    D_0078C040 = *info;
-    D_0078C0B0.table = &D_0078C040;
-    func_002F0C10(D_0078C0B0.name, name, 0x3FF);
-    D_0078C0B0.name[0x3FF] = 0;
+    g_McNameParam.flags = flags;
+    g_McRenameDirEntry = *info;
+    g_McNameParam.table = &g_McRenameDirEntry;
+    func_002F0C10(g_McNameParam.name, name, 0x3FF);
+    g_McNameParam.name[0x3FF] = 0;
     FlushCache(0);
-    ret = sceSifCallRpc(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&g_McRpcClient, 0xE, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0xE;
+        g_SceMcCurrentCmd = 0xE;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -572,31 +572,31 @@ int sceMcRename(int port, int slot, const char *path, const char *dst)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
     if (path == 0 || *path == 0 || dst == 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return -210;
     }
-    D_0078C0B0.port = port;
-    D_0078C0B0.slot = slot;
-    D_0078C0B0.flags = 0x10;
-    func_002F0C10(D_0078C0B0.name, path, 0x3FF);
-    D_0078C0B0.name[0x3FF] = 0;
-    func_002F0C10(D_0078C040.name, dst, 0x20);
-    D_0078C040.name[0x1F] = 0;
-    D_0078C0B0.table = &D_0078C040;
+    g_McNameParam.port = port;
+    g_McNameParam.slot = slot;
+    g_McNameParam.flags = 0x10;
+    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    g_McNameParam.name[0x3FF] = 0;
+    func_002F0C10(g_McRenameDirEntry.name, dst, 0x20);
+    g_McRenameDirEntry.name[0x1F] = 0;
+    g_McNameParam.table = &g_McRenameDirEntry;
     FlushCache(0);
-    ret = sceSifCallRpc(&D_0078C000, 0xE, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    ret = sceSifCallRpc(&g_McRpcClient, 0xE, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0x13;
+        g_SceMcCurrentCmd = 0x13;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -605,20 +605,20 @@ int sceMcUnformat(int port, int slot)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
-    D_0078C080.slot = slot;
-    D_0078C080.port = port;
-    ret = sceSifCallRpc(&D_0078C000, 0x11, 1, &D_0078C080, 0x30, D_0078D5C0, 4, 0, 0);
+    g_McDescParam.slot = slot;
+    g_McDescParam.port = port;
+    ret = sceSifCallRpc(&g_McRpcClient, 0x11, 1, &g_McDescParam, 0x30, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0x11;
+        g_SceMcCurrentCmd = 0x11;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }
@@ -627,26 +627,26 @@ int sceMcGetEntSpace(int port, int slot, const char *path)
 {
     int ret;
 
-    if (PollSema(D_0056638C) < 0) {
+    if (PollSema(g_SceMcSema) < 0) {
         return -200;
     }
-    if (D_0078C000.serve == 0) {
-        SignalSema(D_0056638C);
+    if (g_McRpcClient.serve == 0) {
+        SignalSema(g_SceMcSema);
         return -100;
     }
     if (path == 0 || *path == 0) {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
         return -210;
     }
-    D_0078C0B0.port = port;
-    D_0078C0B0.slot = slot;
-    func_002F0C10(D_0078C0B0.name, path, 0x3FF);
-    D_0078C0B0.name[0x3FF] = 0;
-    ret = sceSifCallRpc(&D_0078C000, 0x12, 1, &D_0078C0B0, 0x414, D_0078D5C0, 4, 0, 0);
+    g_McNameParam.port = port;
+    g_McNameParam.slot = slot;
+    func_002F0C10(g_McNameParam.name, path, 0x3FF);
+    g_McNameParam.name[0x3FF] = 0;
+    ret = sceSifCallRpc(&g_McRpcClient, 0x12, 1, &g_McNameParam, 0x414, g_McRpcResult, 4, 0, 0);
     if (ret == 0) {
-        D_00566388 = 0x12;
+        g_SceMcCurrentCmd = 0x12;
     } else {
-        SignalSema(D_0056638C);
+        SignalSema(g_SceMcSema);
     }
     return ret;
 }

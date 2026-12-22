@@ -334,26 +334,26 @@ s32 MsDebugAddWeapon(s32 arg0, s32 arg1, s32 arg2) {
 
 void MsFieldItemRead(void) {
     GetCD()->f10(0xD);
-    D_00662DFC = GetCD()->f14(0x19);
+    g_MsFieldItemTable0Size = GetCD()->f14(0x19);
     Sg_MemSetAlign(0x40);
-    D_00662E00 = user_malloc(D_00662DFC, 5, D_0056F7B8, -1);
-    MsMemCheckRegist(D_00662E00, D_00662DFC);
-    GetCD()->readFile(0x19, D_00662E00, 0, 0);
-    D_00662E04 = GetCD()->f14(0x1A);
+    g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, 5, D_0056F7B8, -1);
+    MsMemCheckRegist(g_MsFieldItemTable0, g_MsFieldItemTable0Size);
+    GetCD()->readFile(0x19, g_MsFieldItemTable0, 0, 0);
+    g_MsFieldItemTable1Size = GetCD()->f14(0x1A);
     Sg_MemSetAlign(0x40);
-    D_00662E08 = user_malloc(D_00662E04, 5, D_0056F7C0, -1);
-    MsMemCheckRegist(D_00662E08, D_00662E04);
-    GetCD()->readFile(0x1A, D_00662E08, 0, 0);
+    g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, 5, D_0056F7C0, -1);
+    MsMemCheckRegist(g_MsFieldItemTable1, g_MsFieldItemTable1Size);
+    GetCD()->readFile(0x1A, g_MsFieldItemTable1, 0, 0);
 }
 
 void MsFieldItemFree(void) {
-    if (D_00662E00 != 0) {
-        user_free(D_00662E00, 5);
-        D_00662E00 = 0;
+    if (g_MsFieldItemTable0 != 0) {
+        user_free(g_MsFieldItemTable0, 5);
+        g_MsFieldItemTable0 = 0;
     }
-    if (D_00662E08 != 0) {
-        user_free(D_00662E08, 5);
-        D_00662E08 = 0;
+    if (g_MsFieldItemTable1 != 0) {
+        user_free(g_MsFieldItemTable1, 5);
+        g_MsFieldItemTable1 = 0;
     }
 }
 
@@ -375,7 +375,7 @@ void func_001DD5F8(int idx, BattleRewards *buf)
     FieldReward *ent;
     int slot;
 
-    ent = MsGetExcelData(idx, D_00662E00, 0);
+    ent = MsGetExcelData(idx, g_MsFieldItemTable0, 0);
     switch (ent->kind) {
     case 2:
         BattleRewards_AddItem(ent->id, ent->quantity, buf);
@@ -387,7 +387,7 @@ void func_001DD5F8(int idx, BattleRewards *buf)
     case 5:
         slot = BattleRewards_NewGear(buf);
         if (slot >= 0) {
-            FieldEquipment *wrom = MsGetExcelData(ent->id, D_00662E08, 0);
+            FieldEquipment *wrom = MsGetExcelData(ent->id, g_MsFieldItemTable1, 0);
             SaveEquipment *w = &buf->equipment[slot];
             int slots;
             int n;

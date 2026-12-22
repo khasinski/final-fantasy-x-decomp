@@ -26,8 +26,8 @@ CdCallback sceCdCallback(CdCallback cb)
         return 0;
     }
     DIntr();
-    old = D_0078D600;
-    D_0078D600 = cb;
+    old = g_CdCallback;
+    g_CdCallback = cb;
     EIntr();
     return old;
 }
@@ -40,14 +40,14 @@ void _sceCd_cd_callback(volatile void *arg) /* volatile: CDVD SIF RPC async call
     D_00566418 = D_00566414;
     if (D_00566414 == 0xB) {
         D_00566414 = 0;
-        *(volatile int *)&D_005663F0 = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile int *)&g_SceCdBusyFlag = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
         return;
     }
-    iSignalSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
-    if (D_005663D4 != 0 && D_0078D600 != 0) {
+    iSignalSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    if (D_005663D4 != 0 && g_CdCallback != 0) {
         iSignalSema(*(volatile int *)&D_005663E0); /* volatile: CDVD SIF RPC async semaphore/busy state */
     } else {
-        D_005663F0 = 0;
+        g_SceCdBusyFlag = 0;
     }
     D_00566414 = 0;
 }
@@ -57,22 +57,22 @@ void _Cdvd_cbLoop(void *arg)
     while (1) {
         WaitSema(D_005663E0);
         if (D_00566414 == -1) {
-            D_005663F0 = 0;
+            g_SceCdBusyFlag = 0;
             D_00566414 = 0;
             D_005663D4 = 0;
             D_0078D60C = 0;
             ExitDeleteThread();
         }
         if (D_005663D0 > 0) {
-            scePrintf(D_00576BC8, D_0078D600, *(int *)&D_00566418);
+            scePrintf(D_00576BC8, g_CdCallback, *(int *)&D_00566418);
         }
-        if (D_0078D600 != 0) {
+        if (g_CdCallback != 0) {
             if (D_00566418 != 0) {
-                D_0078D600(*(int *)&D_00566418);
+                g_CdCallback(*(int *)&D_00566418);
             }
         }
         __asm__(""); /* DEBT(ORDER): keep busy flag clear at loop back-edge rather than hoisted into if delay slot */
-        D_005663F0 = 0;
+        g_SceCdBusyFlag = 0;
     }
 }
 
@@ -83,12 +83,12 @@ int sceCdInitEeCB(int prio, void *stack, int size)
     if (D_005663D4 == 0) {
         D_0078D610 = GetThreadId();
         ReferThreadStatus(D_0078D610, &D_0078D618);
-        D_0078D648.stackSize = size;
-        D_0078D648.gpReg = D_00584670;
-        D_0078D648.entry = _Cdvd_cbLoop;
-        D_0078D648.stack = stack;
-        D_0078D648.initPriority = prio;
-        D_005663D4 = CreateThread(&D_0078D648);
+        g_CdCallbackThreadParam.stackSize = size;
+        g_CdCallbackThreadParam.gpReg = g_GpValue;
+        g_CdCallbackThreadParam.entry = _Cdvd_cbLoop;
+        g_CdCallbackThreadParam.stack = stack;
+        g_CdCallbackThreadParam.initPriority = prio;
+        D_005663D4 = CreateThread(&g_CdCallbackThreadParam);
         StartThread(D_005663D4, 0);
     } else {
         ChangeThreadPriority(D_005663D4, prio);
@@ -122,15 +122,15 @@ void cmd_sem_init(void)
 {
     SemaParam sema;
 
-    if (D_005663E8 == -1 || D_005663EC == -1) {
+    if (g_SceCdNCmdSema == -1 || g_SceCdSCmdSema == -1) {
         sema.initCount = 1;
         sema.maxCount = 1;
         sema.option = 0;
-        *(volatile int *)&D_005663E8 = CreateSema(&sema); /* volatile: CDVD SIF RPC async semaphore/busy state */
-        D_005663EC = CreateSema(&sema);
+        *(volatile int *)&g_SceCdNCmdSema = CreateSema(&sema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+        g_SceCdSCmdSema = CreateSema(&sema);
         sema.initCount = 0;
         *(volatile int *)&D_005663E0 = CreateSema(&sema); /* volatile: CDVD SIF RPC async semaphore/busy state */
-        *(volatile int *)&D_005663F0 = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile int *)&g_SceCdBusyFlag = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
     }
 }
 
@@ -139,8 +139,8 @@ void cdvd_exit(void) {
         D_00566414 = -1;
         SignalSema(*(volatile int *)&D_005663E0); /* volatile: CDVD SIF RPC async semaphore/busy state */
     }
-    DeleteSema(D_005663E8);
-    DeleteSema(D_005663EC);
+    DeleteSema(g_SceCdNCmdSema);
+    DeleteSema(g_SceCdSCmdSema);
     DeleteSema(D_005663E0);
     DIntr();
     sceSifRemoveCmdHandler(0x80000012U);
@@ -155,17 +155,17 @@ void *sceCdPOffCallback(void (*func)(int), int arg)
         PowerOffCB();
     }
     DIntr();
-    old = D_0078D604;
-    D_0078D608 = arg;
-    D_0078D604 = func;
+    old = g_CdPowerOffCallback;
+    g_CdPowerOffCallbackArg = arg;
+    g_CdPowerOffCallback = func;
     EIntr();
     return old;
 }
 
 void _sceCd_Poff_Intr(void *packet, void *context)
 {
-    if (D_0078D604 != 0 && D_005663E4 == 0) {
-        D_0078D604(D_0078D608);
+    if (g_CdPowerOffCallback != 0 && D_005663E4 == 0) {
+        g_CdPowerOffCallback(g_CdPowerOffCallbackArg);
     }
 }
 
@@ -194,19 +194,19 @@ typedef struct CdFileBuf {
     void *self;
 } CdFileBuf;
 
-extern int D_005663DC;
+extern int g_SceCdLastNCmd;
 extern int D_005663F8;
 extern int D_00566400;
 extern int D_00566404;
 extern int D_0056640C;
 extern int D_00566410;
-extern CdFileBuf D_0078D680;
-extern int D_0078D7C0[];
-extern SifClientData D_0078D800;
+extern CdFileBuf g_CdSearchFileBuf;
+extern int g_CdSearchFileResult[];
+extern SifClientData g_CdSearchRpcClient;
 extern SifClientData D_0078D828;
-extern SifClientData D_0078D850;
+extern SifClientData g_CdDiskReadyRpcClient;
 extern int D_0078D880[];
-extern int D_0078D890[];
+extern int g_CdDiskReadyBuf[];
 extern char D_00576BF0[];
 extern char D_00576C10[];
 extern char D_00576C28[];
@@ -227,20 +227,20 @@ int sceCdSearchFile(CdFileInfo *fp, const u8 *name)
     int ret;
 
     cmd_sem_init();
-    ret = PollSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
-    if (D_005663E8 != ret) {
+    ret = PollSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    if (g_SceCdNCmdSema != ret) {
         return 0;
     }
-    D_005663DC = 1;
+    g_SceCdLastNCmd = 1;
     ReferThreadStatus(D_0078D610, &D_0078D618);
     if (sceCdSync(1) != 0) {
-        SignalSema(D_005663E8);
+        SignalSema(g_SceCdNCmdSema);
         return 0;
     }
     sceSifInitRpc(0);
     if (D_00566400 < 0) {
         while (1) {
-            if (sceSifBindRpc(&D_0078D800, 0x80000597, 0) < 0) {
+            if (sceSifBindRpc(&g_CdSearchRpcClient, 0x80000597, 0) < 0) {
                 if (D_005663D0 > 0) {
                     scePrintf(D_00576BF0);
                 }
@@ -249,7 +249,7 @@ int sceCdSearchFile(CdFileInfo *fp, const u8 *name)
                 }
                 continue;
             }
-            if (D_0078D800.serve != 0) {
+            if (g_CdSearchRpcClient.serve != 0) {
                 D_00566400 = 0;
                 break;
             }
@@ -259,23 +259,23 @@ int sceCdSearchFile(CdFileInfo *fp, const u8 *name)
         }
     }
     for (j = 0; j < 0x100; j++) {
-        if ((D_0078D680.path[j] = name[j]) == '\0') {
+        if ((g_CdSearchFileBuf.path[j] = name[j]) == '\0') {
             break;
         }
     }
     if (j == 0x100) {
-        D_0078D680.path[0xFF] = '\0';
+        g_CdSearchFileBuf.path[0xFF] = '\0';
     }
-    D_0078D680.self = &D_0078D680;
+    g_CdSearchFileBuf.self = &g_CdSearchFileBuf;
     if (D_005663D0 > 0) {
-        scePrintf(D_00576C10, D_0078D680.path);
+        scePrintf(D_00576C10, g_CdSearchFileBuf.path);
     }
-    sceSifWriteBackDCache(&D_0078D680, sizeof(D_0078D680));
-    if (sceSifCallRpc(&D_0078D800, 0, 0, &D_0078D680, sizeof(D_0078D680), D_0078D7C0, 4, 0, 0) < 0) {
-        SignalSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    sceSifWriteBackDCache(&g_CdSearchFileBuf, sizeof(g_CdSearchFileBuf));
+    if (sceSifCallRpc(&g_CdSearchRpcClient, 0, 0, &g_CdSearchFileBuf, sizeof(g_CdSearchFileBuf), g_CdSearchFileResult, 4, 0, 0) < 0) {
+        SignalSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         return 0;
     }
-    __builtin_memcpy(fp, UNCACHED(&D_0078D680), sizeof(CdFileInfo));
+    __builtin_memcpy(fp, UNCACHED(&g_CdSearchFileBuf), sizeof(CdFileInfo));
     if (D_005663D0 > 0) {
         ((void (*)(const char *, ...))scePrintf)(D_00576C28, fp->name);
     }
@@ -285,8 +285,8 @@ int sceCdSearchFile(CdFileInfo *fp, const u8 *name)
     if (D_005663D0 > 0) {
         ((void (*)(const char *, ...))scePrintf)(D_00576C48, fp->lsn);
     }
-    ret = *(int *)UNCACHED(D_0078D7C0);
-    SignalSema(D_005663E8);
+    ret = *(int *)UNCACHED(g_CdSearchFileResult);
+    SignalSema(g_SceCdNCmdSema);
     return ret;
 }
 
@@ -301,23 +301,23 @@ int _sceCd_ncmd_prechk(int cmd)
     int ret;
 
     cmd_sem_init();
-    ret = PollSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
-    if (D_005663E8 != ret) {
+    ret = PollSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    if (g_SceCdNCmdSema != ret) {
         if (D_005663D0 > 0) {
-            scePrintf(D_00576C60, cmd, D_005663DC);
+            scePrintf(D_00576C60, cmd, g_SceCdLastNCmd);
         }
         return 0;
     }
-    D_005663DC = cmd;
+    g_SceCdLastNCmd = cmd;
     ReferThreadStatus(D_0078D610, &D_0078D618);
     if (sceCdSync(1) != 0) {
-        SignalSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
+        SignalSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         return 0;
     }
     sceSifInitRpc(0);
     if (D_005663F8 < 0) {
         while (1) {
-            if (sceSifBindRpc(&D_00567590, 0x80000595, 0) < 0) {
+            if (sceSifBindRpc(&g_SceCdNCmdClient, 0x80000595, 0) < 0) {
                 if (D_005663D0 > 0) {
                     scePrintf(D_00576C88);
                 }
@@ -326,7 +326,7 @@ int _sceCd_ncmd_prechk(int cmd)
                 }
                 continue;
             }
-            if (D_00567590.serve != 0) {
+            if (g_SceCdNCmdClient.serve != 0) {
                 break;
             }
             i = 0x100000;
@@ -345,12 +345,12 @@ int sceCdNcmdDiskReady(void)
     if (_sceCd_ncmd_prechk(2) == 0) {
         return 0;
     }
-    if (sceSifCallRpc(&D_00567590, 0xE, 0, 0, 0, &D_00566440, 4, 0, 0) < 0) {
-        SignalSema(D_005663E8);
+    if (sceSifCallRpc(&g_SceCdNCmdClient, 0xE, 0, 0, 0, &g_SceCdNcmdDiskReadyRecvBuf, 4, 0, 0) < 0) {
+        SignalSema(g_SceCdNCmdSema);
         return 0;
     }
-    ret = *(int *)UNCACHED(&D_00566440);
-    SignalSema(D_005663E8);
+    ret = *(int *)UNCACHED(&g_SceCdNcmdDiskReadyRecvBuf);
+    SignalSema(g_SceCdNCmdSema);
     return ret;
 }
 
@@ -360,12 +360,12 @@ int sceCdSync(int mode)
         if (D_005663D0 > 0) {
             scePrintf(D_00576CA0);
         }
-        while (D_005663F0 != 0 || sceSifCheckStatRpc(&D_00567590) != 0) {
+        while (g_SceCdBusyFlag != 0 || sceSifCheckStatRpc(&g_SceCdNCmdClient) != 0) {
             sceCdDelayThread(0x3C);
         }
         return 0;
     }
-    if (D_005663F0 != 0 || sceSifCheckStatRpc(&D_00567590) != 0) {
+    if (g_SceCdBusyFlag != 0 || sceSifCheckStatRpc(&g_SceCdNCmdClient) != 0) {
         return 1;
     }
     return 0;
@@ -377,15 +377,15 @@ int sceCdSyncS(int mode)
         if (D_005663D0 > 0) {
             scePrintf(D_00576CB0);
         }
-        while (sceSifCheckStatRpc(&D_00567E08) != 0) {
+        while (sceSifCheckStatRpc(&g_SceCdSCmdClient) != 0) {
             sceCdDelayThread(0x3C);
         }
         return 0;
     }
-    return sceSifCheckStatRpc(&D_00567E08);
+    return sceSifCheckStatRpc(&g_SceCdSCmdClient);
 }
 
-extern int D_005663D8;
+extern int g_SceCdLastSCmd;
 extern int D_00566408;
 extern char D_00576CC0[];
 extern char D_00576CE8[];
@@ -396,23 +396,23 @@ int _sceCd_scmd_prechk(int cmd)
     int ret;
 
     cmd_sem_init();
-    ret = PollSema(*(volatile int *)&D_005663EC); /* volatile: CDVD SIF RPC async semaphore/busy state */
-    if (D_005663EC != ret) {
+    ret = PollSema(*(volatile int *)&g_SceCdSCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    if (g_SceCdSCmdSema != ret) {
         if (D_005663D0 > 0) {
-            scePrintf(D_00576CC0, cmd, D_005663D8);
+            scePrintf(D_00576CC0, cmd, g_SceCdLastSCmd);
         }
         return 0;
     }
-    D_005663D8 = cmd;
+    g_SceCdLastSCmd = cmd;
     ReferThreadStatus(D_0078D610, &D_0078D618);
     if (sceCdSyncS(1) != 0) {
-        SignalSema(*(volatile int *)&D_005663EC); /* volatile: CDVD SIF RPC async semaphore/busy state */
+        SignalSema(*(volatile int *)&g_SceCdSCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         return 0;
     }
     sceSifInitRpc(0);
     if (D_00566408 < 0) {
         while (1) {
-            if (sceSifBindRpc(&D_00567E08, 0x80000593, 0) < 0) {
+            if (sceSifBindRpc(&g_SceCdSCmdClient, 0x80000593, 0) < 0) {
                 if (D_005663D0 > 0) {
                     scePrintf(D_00576CE8);
                 }
@@ -421,7 +421,7 @@ int _sceCd_scmd_prechk(int cmd)
                 }
                 continue;
             }
-            if (D_00567E08.serve != 0) {
+            if (g_SceCdSCmdClient.serve != 0) {
                 break;
             }
             i = 0x100000;
@@ -508,7 +508,7 @@ int sceCdInit(int mode)
             D_0078D880[0] = mode;
             D_0056640C = 0;
             sceSifWriteBackDCache(D_0078D880, 4);
-            p = D_005675C0;
+            p = g_SceCdSCmdRecvBuf;
             if (sceSifCallRpc(&D_0078D828, 0, 0, D_0078D880, 4, p, 16, 0, 0) < 0) {
                 *(volatile int *)&D_005663E4 = 0; /* volatile: CDVD SIF RPC async init/busy flag */
                 return 0;
@@ -536,8 +536,8 @@ int sceCdInit(int mode)
             scePrintf(D_00576D20);
         }
         cdvd_exit();
-        *(volatile int *)&D_005663E8 = -1; /* volatile: CDVD SIF RPC async semaphore/busy state */
-        *(volatile int *)&D_005663EC = -1; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile int *)&g_SceCdNCmdSema = -1; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile int *)&g_SceCdSCmdSema = -1; /* volatile: CDVD SIF RPC async semaphore/busy state */
         *(volatile int *)&D_005663E0 = -1; /* volatile: CDVD SIF RPC async semaphore/busy state */
         break;
     case 0:
@@ -560,18 +560,18 @@ int sceCdDiskReady(int mode)
         scePrintf(D_00576D30);
     }
     cmd_sem_init();
-    ret = PollSema(*(volatile int *)&D_005663EC); /* volatile: CDVD SIF RPC async semaphore/busy state */
-    if (D_005663EC != ret) {
+    ret = PollSema(*(volatile int *)&g_SceCdSCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    if (g_SceCdSCmdSema != ret) {
         return 6;
     }
     if (sceCdSyncS(1) != 0) {
-        SignalSema(D_005663EC);
+        SignalSema(g_SceCdSCmdSema);
         return (mode != 8) ? 6 : -1;
     }
     sceSifInitRpc(0);
     if (D_00566404 < 0) {
         while (1) {
-            if (sceSifBindRpc(&D_0078D850, 0x8000059A, 0) < 0) {
+            if (sceSifBindRpc(&g_CdDiskReadyRpcClient, 0x8000059A, 0) < 0) {
                 if (D_005663D0 > 0) {
                     scePrintf(D_00576D40);
                 }
@@ -580,7 +580,7 @@ int sceCdDiskReady(int mode)
                 }
                 continue;
             }
-            if (D_0078D850.serve != 0) {
+            if (g_CdDiskReadyRpcClient.serve != 0) {
                 D_00566404 = 0;
                 break;
             }
@@ -589,24 +589,24 @@ int sceCdDiskReady(int mode)
             }
         }
     }
-    D_0078D890[0] = mode;
-    sceSifWriteBackDCache(D_0078D890, 4);
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_0078D850, 0, 0, D_0078D890, 4, recv, 4, 0, 0) < 0) {
-        SignalSema(*(volatile int *)&D_005663EC); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    g_CdDiskReadyBuf[0] = mode;
+    sceSifWriteBackDCache(g_CdDiskReadyBuf, 4);
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_CdDiskReadyRpcClient, 0, 0, g_CdDiskReadyBuf, 4, recv, 4, 0, 0) < 0) {
+        SignalSema(*(volatile int *)&g_SceCdSCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         return (mode != 8) ? 6 : -1;
     }
     if (D_005663D0 > 0) {
         scePrintf(D_00576D60);
     }
     ret = *(int *)UNCACHED(recv);
-    SignalSema(D_005663EC);
+    SignalSema(g_SceCdSCmdSema);
     return ret;
 }
 
 int sceCdMmode(int a)
 {
-    int *buf = &D_00567A00;
+    int *buf = &g_SceCdMmodeSendBuf;
     int *recv;
     int r;
 
@@ -615,19 +615,19 @@ int sceCdMmode(int a)
     }
     *buf = a;
     sceSifWriteBackDCache(buf, 4);
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_00567E08, 0x22, 0, buf, 4, recv, 4, 0, 0) < 0) {
-        SignalSema(D_005663EC);
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_SceCdSCmdClient, 0x22, 0, buf, 4, recv, 4, 0, 0) < 0) {
+        SignalSema(g_SceCdSCmdSema);
         return 0;
     }
     r = *(int *)UNCACHED(recv);
-    SignalSema(D_005663EC);
+    SignalSema(g_SceCdSCmdSema);
     return r;
 }
 
 int sceCdRead(int lbn, int sectors, void *buf, R7CdMode *mode)
 {
-    R7CdRead *req = &D_005664C0;
+    R7CdRead *req = &g_SceCdReadRequest;
     int size;
 
     if ((D_005663F4 & 1) == 0) {
@@ -665,7 +665,7 @@ int sceCdRead(int lbn, int sectors, void *buf, R7CdMode *mode)
         sceSifWriteBackDCache(buf, size);
     }
     sceSifWriteBackDCache(D_005674C0, 0x90);
-    sceSifWriteBackDCache(req, sizeof(D_005664C0));
+    sceSifWriteBackDCache(req, sizeof(g_SceCdReadRequest));
     sceSifWriteBackDCache(&D_00567580, 4);
     if (D_005663D0 > 0) {
         scePrintf(D_00576D78);
@@ -673,14 +673,14 @@ int sceCdRead(int lbn, int sectors, void *buf, R7CdMode *mode)
     {
         s32 one = 1;
         D_00566414 = one;
-        *(volatile s32 *)&D_005663F0 = one; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile s32 *)&g_SceCdBusyFlag = one; /* volatile: CDVD SIF RPC async semaphore/busy state */
     }
     {
         void *p74c0 = D_005674C0;
-        if (sceSifCallRpc(&D_00567590, 1, 1, req, sizeof(D_005664C0), 0, 0, _sceCd_cd_read_intr, p74c0) < 0) {
+        if (sceSifCallRpc(&g_SceCdNCmdClient, 1, 1, req, sizeof(g_SceCdReadRequest), 0, 0, _sceCd_cd_read_intr, p74c0) < 0) {
             D_00566414 = 0;
-            *(volatile int *)&D_005663F0 = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
-            SignalSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
+            *(volatile int *)&g_SceCdBusyFlag = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
+            SignalSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
             return 0;
         }
     }
@@ -692,7 +692,7 @@ int sceCdRead(int lbn, int sectors, void *buf, R7CdMode *mode)
 
 int sceCdSeek(int lbn)
 {
-    R7CdRead *req = &D_005664C0;
+    R7CdRead *req = &g_SceCdReadRequest;
 
     if (sceCdNcmdDiskReady() == 6) {
         return 0;
@@ -704,11 +704,11 @@ int sceCdSeek(int lbn)
     sceSifWriteBackDCache(req, 4);
     {
         D_00566414 = 4;
-        *(volatile s32 *)&D_005663F0 = 1; /* volatile: CDVD SIF RPC async semaphore/busy state */
-        if (sceSifCallRpc(&D_00567590, 5, 1, req, 4, 0, 0, _sceCd_cd_callback, &D_00566414) < 0) {
+        *(volatile s32 *)&g_SceCdBusyFlag = 1; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        if (sceSifCallRpc(&g_SceCdNCmdClient, 5, 1, req, 4, 0, 0, _sceCd_cd_callback, &D_00566414) < 0) {
             D_00566414 = 0;
-            *(volatile int *)&D_005663F0 = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
-            SignalSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
+            *(volatile int *)&g_SceCdBusyFlag = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
+            SignalSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
             return 0;
         }
     }
@@ -724,11 +724,11 @@ s32 sceCdStandby(void)
         return 0;
     }
     D_00566414 = 5;
-    *(volatile s32 *)&D_005663F0 = 1; /* volatile: CDVD SIF RPC async semaphore/busy state */
-    if (sceSifCallRpc(&D_00567590, 6, 1, 0, 0, 0, 0, _sceCd_cd_callback, (void *)&D_00566414) < 0) {
+    *(volatile s32 *)&g_SceCdBusyFlag = 1; /* volatile: CDVD SIF RPC async semaphore/busy state */
+    if (sceSifCallRpc(&g_SceCdNCmdClient, 6, 1, 0, 0, 0, 0, _sceCd_cd_callback, (void *)&D_00566414) < 0) {
         D_00566414 = 0;
-        *(volatile int *)&D_005663F0 = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
-        SignalSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile int *)&g_SceCdBusyFlag = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        SignalSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         return 0;
     }
     return 1;
@@ -743,11 +743,11 @@ s32 sceCdPause(void)
         return 0;
     }
     D_00566414 = 7;
-    *(volatile s32 *)&D_005663F0 = 1; /* volatile: CDVD SIF RPC async semaphore/busy state */
-    if (sceSifCallRpc(&D_00567590, 8, 1, 0, 0, 0, 0, _sceCd_cd_callback, (void *)&D_00566414) < 0) {
+    *(volatile s32 *)&g_SceCdBusyFlag = 1; /* volatile: CDVD SIF RPC async semaphore/busy state */
+    if (sceSifCallRpc(&g_SceCdNCmdClient, 8, 1, 0, 0, 0, 0, _sceCd_cd_callback, (void *)&D_00566414) < 0) {
         D_00566414 = 0;
-        *(volatile int *)&D_005663F0 = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
-        SignalSema(*(volatile int *)&D_005663E8); /* volatile: CDVD SIF RPC async semaphore/busy state */
+        *(volatile int *)&g_SceCdBusyFlag = 0; /* volatile: CDVD SIF RPC async semaphore/busy state */
+        SignalSema(*(volatile int *)&g_SceCdNCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         return 0;
     }
     return 1;
@@ -761,13 +761,13 @@ int sceCdGetDiskType(void)
     if (_sceCd_scmd_prechk(1) == 0) {
         return 0;
     }
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_00567E08, 3, 0, 0, 0, recv, 4, 0, 0) < 0) {
-        SignalSema(D_005663EC);
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_SceCdSCmdClient, 3, 0, 0, 0, recv, 4, 0, 0) < 0) {
+        SignalSema(g_SceCdSCmdSema);
         return 0;
     }
     r = *(int *)UNCACHED(recv);
-    SignalSema(D_005663EC);
+    SignalSema(g_SceCdSCmdSema);
     return r;
 }
 
@@ -779,13 +779,13 @@ int sceCdGetError(void)
     if (_sceCd_scmd_prechk(3) == 0) {
         return -1;
     }
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_00567E08, 4, 0, 0, 0, recv, 4, 0, 0) < 0) {
-        SignalSema(D_005663EC);
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_SceCdSCmdClient, 4, 0, 0, 0, recv, 4, 0, 0) < 0) {
+        SignalSema(g_SceCdSCmdSema);
         return -1;
     }
     r = *(int *)UNCACHED(recv);
-    SignalSema(D_005663EC);
+    SignalSema(g_SceCdSCmdSema);
     return r;
 }
 
@@ -797,13 +797,13 @@ int sceCdStatus(void)
     if (_sceCd_scmd_prechk(2) == 0) {
         return -1;
     }
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_00567E08, 0xC, 0, 0, 0, recv, 4, 0, 0) < 0) {
-        SignalSema(D_005663EC);
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_SceCdSCmdClient, 0xC, 0, 0, 0, recv, 4, 0, 0) < 0) {
+        SignalSema(g_SceCdSCmdSema);
         return -1;
     }
     r = *(int *)UNCACHED(recv);
-    SignalSema(D_005663EC);
+    SignalSema(g_SceCdSCmdSema);
     if (D_005663D0 >= 2) {
         scePrintf(D_00576DA0);
     }
@@ -819,15 +819,15 @@ int sceCdBreak(void)
         return 0;
     }
     D_00566414 = 8;
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_00567E08, 0x16, 0, 0, 0, recv, 4, 0, 0) < 0) {
-        SignalSema(*(volatile int *)&D_005663EC); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_SceCdSCmdClient, 0x16, 0, 0, 0, recv, 4, 0, 0) < 0) {
+        SignalSema(*(volatile int *)&g_SceCdSCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
         D_00566414 = 0;
         return 0;
     }
     D_00566414 = 0;
     r = *(int *)UNCACHED(recv);
-    SignalSema(*(volatile int *)&D_005663EC); /* volatile: CDVD SIF RPC async semaphore/busy state */
+    SignalSema(*(volatile int *)&g_SceCdSCmdSema); /* volatile: CDVD SIF RPC async semaphore/busy state */
     return r;
 }
 
@@ -839,14 +839,14 @@ int sceCdPowerOff(int *out)
     if (_sceCd_scmd_prechk(0x21) == 0) {
         return 0;
     }
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_00567E08, 0x21, 0, 0, 0, recv, 8, 0, 0) < 0) {
-        SignalSema(D_005663EC);
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_SceCdSCmdClient, 0x21, 0, 0, 0, recv, 8, 0, 0) < 0) {
+        SignalSema(g_SceCdSCmdSema);
         return 0;
     }
     *out = *(int *)UNCACHED(recv + 1);
     r = *(int *)UNCACHED(recv);
-    SignalSema(D_005663EC);
+    SignalSema(g_SceCdSCmdSema);
     return r;
 }
 
@@ -861,9 +861,9 @@ int sceCdReadClock(R7Pair *out)
     if (D_005663D0 > 0) {
         scePrintf(D_00576DB0);
     }
-    recv = D_005675C0;
-    if (sceSifCallRpc(&D_00567E08, 1, 0, 0, 0, recv, 0x10, 0, 0) < 0) {
-        SignalSema(D_005663EC);
+    recv = g_SceCdSCmdRecvBuf;
+    if (sceSifCallRpc(&g_SceCdSCmdClient, 1, 0, 0, 0, recv, 0x10, 0, 0) < 0) {
+        SignalSema(g_SceCdSCmdSema);
         return 0;
     }
     *out = *(R7Pair *)UNCACHED(recv + 1);
@@ -871,6 +871,6 @@ int sceCdReadClock(R7Pair *out)
         scePrintf(D_00576DD0);
     }
     r = *(int *)UNCACHED(recv);
-    SignalSema(D_005663EC);
+    SignalSema(g_SceCdSCmdSema);
     return r;
 }

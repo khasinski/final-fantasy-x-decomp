@@ -14,21 +14,21 @@ int func_001691C8(void) {
 void movie_reset(void)
 {
     /* DEBT(ORDER): independent resets preserve original address/store scheduling. */
-    D_0030E0C8 = 0;
-    D_0030E0CC = 0;
-    D_0030E0BC = 0;
-    D_00597E30 = 0;
-    D_0030E0A8 = 0;
-    D_00597A0C = 0;
-    D_0030E0AC = 0;
-    D_0030E0B0 = 0;
-    D_0030E0B4 = 0;
-    D_0030E0B8 = 0;
-    D_00597A24 = 0;
-    D_0030E0C0 = 0;
-    D_00597A18 = 0;
-    D_00597A1A = 0;
-    D_00597A1C = 0;
+    g_SaMenuData = 0;
+    g_SaMenuTexBuf = 0;
+    g_HelpPictureBuf = 0;
+    g_SaMenuValueSlots = 0;
+    g_SaMenuLists = 0;
+    g_SaMenuListCount = 0;
+    g_SaMenuShapeRects = 0;
+    g_SaMenuTexts = 0;
+    g_SaMenuValuePairs = 0;
+    g_MsgExpandBuf = 0;
+    g_HelpMemUsed = 0;
+    g_KernelSlotRecords = 0;
+    g_SaMenuPadTrg = 0;
+    g_SaMenuPad = 0;
+    g_SaMenuPadRep = 0;
 }
 
 typedef struct {
@@ -95,18 +95,18 @@ typedef struct {
     void *p34;
 } To30E070;
 
-extern To169278Ent *D_00597A10;
-extern To169278Ent *D_00597A20;
-extern s32 D_00597A28;
+extern To169278Ent *g_SaMenuCurRecord;
+extern To169278Ent *g_SaMenuShownList;
+extern s32 g_SaMenuCurRecordOffset;
 typedef union {
     s32 w;
     u16 h;
 } ToRegVal;
 
-extern ToRegVal *_to_D_00597E30 __asm__("D_00597E30");
-extern SaTaskGroup *D_0030E064;
-extern To30E070 _to_D_0030E070 __asm__("D_0030E070");
-extern int (**D_0030E098)(int);
+extern ToRegVal *_to_g_SaMenuValueSlots __asm__("g_SaMenuValueSlots");
+extern SaTaskGroup *g_SaMenuTaskGroup;
+extern To30E070 _to_g_HddMenuEnterFunc __asm__("g_HddMenuEnterFunc");
+extern int (**g_SaMenuCondFuncs)(int);
 void TOMenuHelpSetExtMode(int, int);
 void TOMenuTermHelp(void);
 void ResetRecords(void);
@@ -123,23 +123,23 @@ void MenuCursorBlocked(void)
     To169278Ent *target;
     int i;
 
-    D_0030E0C5 = 0;
-    if (D_0030E0A8 == 0) {
+    g_SaMenuMoveAllowed = 0;
+    if (g_SaMenuLists == 0) {
         return;
     }
-    if (D_00597A10 == 0) {
+    if (g_SaMenuCurRecord == 0) {
         return;
     }
     pad = 0;
-    switch (D_00597A10->b02) {
+    switch (g_SaMenuCurRecord->b02) {
     case 0:
-        pad = D_00597A1A;
+        pad = g_SaMenuPad;
         break;
     case 1:
-        pad = D_00597A18;
+        pad = g_SaMenuPadTrg;
         break;
     case 2:
-        pad = D_00597A1C;
+        pad = g_SaMenuPadRep;
         break;
     }
     if (pad == 0) {
@@ -157,16 +157,16 @@ void MenuCursorBlocked(void)
     if (dir < 0) {
         return;
     }
-    target = (To169278Ent *)(D_0030E0C8 + D_00597A10->links[dir].off);
+    target = (To169278Ent *)(g_SaMenuData + g_SaMenuCurRecord->links[dir].off);
     if (target == 0) {
         return;
     }
-    if (D_0030E0A8 == 0) {
+    if (g_SaMenuLists == 0) {
         return;
     }
-    for (i = 0; i < D_00597A0C; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (s32)D_0030E0A8);
-        To169278Ent *p = (To169278Ent *)(D_0030E0C8 + hdr[0]);
+    for (i = 0; i < g_SaMenuListCount; i++) {
+        s32 *hdr = (s32 *)((i * 8) + (s32)g_SaMenuLists);
+        To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         int n = *(s16 *)(hdr + 1);
         int j;
 
@@ -174,10 +174,10 @@ void MenuCursorBlocked(void)
             if (p == target) {
                 int blocked = 0;
 
-                if (D_00597A10->links[dir].fnIdx >= 0) {
-                    int r = _to_D_0030E070.fn[D_00597A10->links[dir].fnIdx](D_00597A10->links[dir].arg);
+                if (g_SaMenuCurRecord->links[dir].fnIdx >= 0) {
+                    int r = _to_g_HddMenuEnterFunc.fn[g_SaMenuCurRecord->links[dir].fnIdx](g_SaMenuCurRecord->links[dir].arg);
 
-                    if (D_00597A10->links[dir].mode == 0) {
+                    if (g_SaMenuCurRecord->links[dir].mode == 0) {
                         if (r == 0) {
                             blocked = 1;
                         }
@@ -188,7 +188,7 @@ void MenuCursorBlocked(void)
                     }
                 }
                 if (blocked == 0) {
-                    D_0030E0C5 = 1;
+                    g_SaMenuMoveAllowed = 1;
                     return;
                 }
             }
@@ -198,7 +198,7 @@ void MenuCursorBlocked(void)
 
 void MenuCursorStep(ToRegVal *arg0)
 {
-    s32 oldIdx = D_00597A14;
+    s32 oldIdx = g_SaMenuCurList;
     u16 pad;
     int dir;
     To169278Ent *target;
@@ -207,33 +207,33 @@ void MenuCursorStep(ToRegVal *arg0)
     int r;
 
     arg0->w = 0;
-    if (D_0030E0C4 != 0) {
-        if (D_0030E0C4 == 1) {
-            TOMenuHelpSetExtMode(D_0030E0E0, D_0030E0DC);
+    if (g_SaMenuRequest != 0) {
+        if (g_SaMenuRequest == 1) {
+            TOMenuHelpSetExtMode(g_KernelPostRequestKind, g_KernelPostRequestArg);
             TOMenuTermHelp();
         }
-        D_0030E0C4 = 2;
-        D_00597A1A = 0;
-        D_00597A18 = 0;
-        D_00597A1C = 0;
+        g_SaMenuRequest = 2;
+        g_SaMenuPad = 0;
+        g_SaMenuPadTrg = 0;
+        g_SaMenuPadRep = 0;
         return;
     }
-    if (D_0030E0A8 == 0) {
+    if (g_SaMenuLists == 0) {
         return;
     }
-    if (D_00597A10 == 0) {
+    if (g_SaMenuCurRecord == 0) {
         return;
     }
     pad = 0;
-    switch (D_00597A10->b02) {
+    switch (g_SaMenuCurRecord->b02) {
     case 0:
-        pad = D_00597A1A;
+        pad = g_SaMenuPad;
         break;
     case 1:
-        pad = D_00597A18;
+        pad = g_SaMenuPadTrg;
         break;
     case 2:
-        pad = D_00597A1C;
+        pad = g_SaMenuPadRep;
         break;
     }
     if (pad != 0) {
@@ -248,12 +248,12 @@ void MenuCursorStep(ToRegVal *arg0)
         if (pad & 0x10) dir = 6;
         played = 0;
         if (dir >= 0) {
-            target = (To169278Ent *)(D_0030E0C8 + D_00597A10->links[dir].off);
-            if (target != 0 && D_0030E0A8 != 0) {
-                for (i = 0; i < D_00597A0C; i++) {
+            target = (To169278Ent *)(g_SaMenuData + g_SaMenuCurRecord->links[dir].off);
+            if (target != 0 && g_SaMenuLists != 0) {
+                for (i = 0; i < g_SaMenuListCount; i++) {
                     s32 idx8 = i * 8;
-                    s32 *hdr = (s32 *)(idx8 + (s32)D_0030E0A8);
-                    register s32 base __asm__("$4") = D_0030E0C8;
+                    s32 *hdr = (s32 *)(idx8 + (s32)g_SaMenuLists);
+                    register s32 base __asm__("$4") = g_SaMenuData;
                     register s32 off __asm__("$2") = hdr[0];
                     int n = *(s16 *)(hdr + 1);
                     register To169278Ent *p __asm__("$17") = (To169278Ent *)(base + off);
@@ -263,10 +263,10 @@ void MenuCursorStep(ToRegVal *arg0)
                         if (p == target) {
                             int blocked = 0;
 
-                            if (D_00597A10->links[dir].fnIdx >= 0) {
-                                r = _to_D_0030E070.fn[D_00597A10->links[dir].fnIdx](D_00597A10->links[dir].arg);
+                            if (g_SaMenuCurRecord->links[dir].fnIdx >= 0) {
+                                r = _to_g_HddMenuEnterFunc.fn[g_SaMenuCurRecord->links[dir].fnIdx](g_SaMenuCurRecord->links[dir].arg);
 
-                                if (D_00597A10->links[dir].mode == 0) {
+                                if (g_SaMenuCurRecord->links[dir].mode == 0) {
                                     if (r == 0) {
                                         blocked = 1;
                                     }
@@ -277,36 +277,36 @@ void MenuCursorStep(ToRegVal *arg0)
                                 }
                             }
                             if (blocked == 0) {
-                                if (D_00597A10->hF6 != 0 && played == 0 && i != oldIdx) {
+                                if (g_SaMenuCurRecord->hF6 != 0 && played == 0 && i != oldIdx) {
                                     played = 1;
-                                    SndSepPlaySimple(D_00597A10->hF6 | 0x80000000);
+                                    SndSepPlaySimple(g_SaMenuCurRecord->hF6 | 0x80000000);
                                 }
-                                if (D_00597A10->hF0 != 0 && played == 0 && i == oldIdx) {
-                                    SndSepPlaySimple(D_00597A10->hF0 | 0x80000000);
+                                if (g_SaMenuCurRecord->hF0 != 0 && played == 0 && i == oldIdx) {
+                                    SndSepPlaySimple(g_SaMenuCurRecord->hF0 | 0x80000000);
                                 }
-                                D_00597A10 = target;
-                                D_00597A14 = i;
+                                g_SaMenuCurRecord = target;
+                                g_SaMenuCurList = i;
                                 if (i != oldIdx) {
                                     ResetRecords();
                                 }
-                                D_00597A28 = D_00597A14 - D_0030E0C8;
+                                g_SaMenuCurRecordOffset = g_SaMenuCurList - g_SaMenuData;
                                 if (p->h1C != 0) {
-                                    s32 *tbl = (s32 *)((s32)D_0030E0B4 + (p->h1E << 3));
+                                    s32 *tbl = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E << 3));
                                     int k;
 
                                     for (k = 0; k < p->h1C; k++, tbl += 2) {
-                                        _to_D_00597E30[tbl[0]].w = tbl[1];
+                                        _to_g_SaMenuValueSlots[tbl[0]].w = tbl[1];
                                     }
                                 }
-                                D_00597A1A = 0;
-                                D_00597A18 = 0;
-                                D_00597A1C = 0;
+                                g_SaMenuPad = 0;
+                                g_SaMenuPadTrg = 0;
+                                g_SaMenuPadRep = 0;
                                 arg0->w = 1;
                                 return;
                             } else {
-                                if (D_00597A10->hF8 != 0) {
+                                if (g_SaMenuCurRecord->hF8 != 0) {
                                     played = 1;
-                                    SndSepPlaySimple(D_00597A10->hF8 | 0x80000000);
+                                    SndSepPlaySimple(g_SaMenuCurRecord->hF8 | 0x80000000);
                                 }
                             }
                         }
@@ -315,18 +315,18 @@ void MenuCursorStep(ToRegVal *arg0)
             }
         }
     }
-    if (D_0030E0C4 == 0) {
-        switch (D_00597A10->bFB) {
+    if (g_SaMenuRequest == 0) {
+        switch (g_SaMenuCurRecord->bFB) {
         case 0:
             break;
         case 1:
-            if (D_00597A18 & 0x40) {
+            if (g_SaMenuPadTrg & 0x40) {
                 int blocked = 0;
 
-                if (D_00597A10->h100 >= 0) {
-                    r = D_0030E098[D_00597A10->h100](D_00597A10->h102);
+                if (g_SaMenuCurRecord->h100 >= 0) {
+                    r = g_SaMenuCondFuncs[g_SaMenuCurRecord->h100](g_SaMenuCurRecord->h102);
 
-                    if (D_00597A10->bFC == 0) {
+                    if (g_SaMenuCurRecord->bFC == 0) {
                         if (r == 0) {
                             blocked = 1;
                         }
@@ -337,31 +337,31 @@ void MenuCursorStep(ToRegVal *arg0)
                     }
                 }
                 if (blocked == 0) {
-                    D_0030E0E0 = D_00597A10->bFA;
-                    D_0030E0DC = 0;
-                    if (D_00597A10->hFE != -1) {
-                        D_0030E0DC = _to_D_00597E30[D_00597A10->hFE].w;
+                    g_KernelPostRequestKind = g_SaMenuCurRecord->bFA;
+                    g_KernelPostRequestArg = 0;
+                    if (g_SaMenuCurRecord->hFE != -1) {
+                        g_KernelPostRequestArg = _to_g_SaMenuValueSlots[g_SaMenuCurRecord->hFE].w;
                     }
-                    if (D_00597A10->hF2 != 0) {
-                        SndSepPlaySimple(D_00597A10->hF2 | 0x80000000);
+                    if (g_SaMenuCurRecord->hF2 != 0) {
+                        SndSepPlaySimple(g_SaMenuCurRecord->hF2 | 0x80000000);
                     }
-                    D_0030E0C4 = 1;
+                    g_SaMenuRequest = 1;
                     arg0->w = 2;
                 } else {
-                    if (D_00597A10->hF8 != 0) {
-                        SndSepPlaySimple(D_00597A10->hF8 | 0x80000000);
+                    if (g_SaMenuCurRecord->hF8 != 0) {
+                        SndSepPlaySimple(g_SaMenuCurRecord->hF8 | 0x80000000);
                     }
                 }
             }
             break;
         case 2:
-            if (D_00597A18 & 0x20) {
+            if (g_SaMenuPadTrg & 0x20) {
                 int blocked = 0;
 
-                if (D_00597A10->h100 >= 0) {
-                    r = D_0030E098[D_00597A10->h100](D_00597A10->h102);
+                if (g_SaMenuCurRecord->h100 >= 0) {
+                    r = g_SaMenuCondFuncs[g_SaMenuCurRecord->h100](g_SaMenuCurRecord->h102);
 
-                    if (D_00597A10->bFC == 0) {
+                    if (g_SaMenuCurRecord->bFC == 0) {
                         if (r == 0) {
                             blocked = 1;
                         }
@@ -372,19 +372,19 @@ void MenuCursorStep(ToRegVal *arg0)
                     }
                 }
                 if (blocked == 0) {
-                    D_0030E0E0 = D_00597A10->bFA;
-                    D_0030E0DC = 0;
-                    if (D_00597A10->hFE != -1) {
-                        D_0030E0DC = _to_D_00597E30[D_00597A10->hFE].w;
+                    g_KernelPostRequestKind = g_SaMenuCurRecord->bFA;
+                    g_KernelPostRequestArg = 0;
+                    if (g_SaMenuCurRecord->hFE != -1) {
+                        g_KernelPostRequestArg = _to_g_SaMenuValueSlots[g_SaMenuCurRecord->hFE].w;
                     }
-                    if (D_00597A10->hF4 != 0) {
-                        SndSepPlaySimple(D_00597A10->hF4 | 0x80000000);
+                    if (g_SaMenuCurRecord->hF4 != 0) {
+                        SndSepPlaySimple(g_SaMenuCurRecord->hF4 | 0x80000000);
                     }
-                    D_0030E0C4 = 1;
+                    g_SaMenuRequest = 1;
                     arg0->w = 2;
                 } else {
-                    if (D_00597A10->hF8 != 0) {
-                        SndSepPlaySimple(D_00597A10->hF8 | 0x80000000);
+                    if (g_SaMenuCurRecord->hF8 != 0) {
+                        SndSepPlaySimple(g_SaMenuCurRecord->hF8 | 0x80000000);
                     }
                 }
             }
@@ -402,21 +402,21 @@ void menu_list_step(void)
     int i;
     int idx;
 
-    if (D_0030E064 != 0) {
-        D_0030E064->enter.fn();
+    if (g_SaMenuTaskGroup != 0) {
+        g_SaMenuTaskGroup->enter.fn();
     }
     TODebugGetPadPrintFlag();
-    D_00597A1A = TOMenuGetControlPad();
-    D_00597A18 = TOMenuGetControlPadTrg();
-    D_00597A1C = (TOMenuGetControlPadRep() & 0xFF0F) | (D_00597A18 & 0xF0);
+    g_SaMenuPad = TOMenuGetControlPad();
+    g_SaMenuPadTrg = TOMenuGetControlPadTrg();
+    g_SaMenuPadRep = (TOMenuGetControlPadRep() & 0xFF0F) | (g_SaMenuPadTrg & 0xF0);
 
 retry_top:
-    D_00597A04 = 0;
-    if (D_0030E0A8 != 0) {
+    g_SaMenuCurRecordFlag = 0;
+    if (g_SaMenuLists != 0) {
         s32 *hdr;
-        idx = D_00597A14;
-        hdr = (s32 *)((idx * 8) + (s32)D_0030E0A8);
-        p = (To169278Ent *)(D_0030E0C8 + hdr[0]);
+        idx = g_SaMenuCurList;
+        hdr = (s32 *)((idx * 8) + (s32)g_SaMenuLists);
+        p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         n = *(s16 *)(hdr + 1);
 
         for (i = 0; i < n; i++, p++) {
@@ -426,32 +426,32 @@ retry_top:
                 break;
             case 2:
                 if (p->h116 != 0) {
-                    D_00597A1A = 0;
-                    D_00597A18 = 0;
-                    D_00597A1C = 0;
+                    g_SaMenuPad = 0;
+                    g_SaMenuPadTrg = 0;
+                    g_SaMenuPadRep = 0;
                 }
                 break;
             }
         }
     }
     MenuCursorBlocked();
-    if (D_0030E0C4 == 0 && D_0030E0A8 != 0) {
+    if (g_SaMenuRequest == 0 && g_SaMenuLists != 0) {
         int changed;
         int curIdx;
         s32 *hdr;
 
-        idx = D_00597A14;
-        hdr = (s32 *)((idx * 8) + (s32)D_0030E0A8);
-        p = (To169278Ent *)(D_0030E0C8 + hdr[0]);
+        idx = g_SaMenuCurList;
+        hdr = (s32 *)((idx * 8) + (s32)g_SaMenuLists);
+        p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         n = *(s16 *)(hdr + 1);
         curIdx = idx;
-        changed = (p != D_00597A20);
-        if (D_00597A10 == 0) {
-            D_00597A28 = (s32)p;
+        changed = (p != g_SaMenuShownList);
+        if (g_SaMenuCurRecord == 0) {
+            g_SaMenuCurRecordOffset = (s32)p;
         } else {
-            D_00597A28 = idx - D_0030E0C8;
+            g_SaMenuCurRecordOffset = idx - g_SaMenuData;
         }
-        D_00597A20 = p;
+        g_SaMenuShownList = p;
 
         for (i = 0; i < n; i++, p++) {
             int argA;
@@ -459,16 +459,16 @@ retry_top:
 
             argA = 0;
             if (p->h18 >= 0) {
-                argA = _to_D_00597E30[p->h18].w;
+                argA = _to_g_SaMenuValueSlots[p->h18].w;
             }
             argB = 0;
             if (p->h24 >= 0) {
-                argB = _to_D_00597E30[p->h24].w;
+                argB = _to_g_SaMenuValueSlots[p->h24].w;
             }
-            if (p == D_00597A10) {
-                D_00597A04 = 1;
+            if (p == g_SaMenuCurRecord) {
+                g_SaMenuCurRecordFlag = 1;
             } else {
-                D_00597A04 = 0;
+                g_SaMenuCurRecordFlag = 0;
             }
             if (p->b00 != 0) {
                 if (p->b00 == 6) {
@@ -478,30 +478,30 @@ retry_top:
                     }
                 }
             } else {
-                MsgExpandCodes((u8 *)D_0030E0B8, (u8 *)D_0030E0C8 + *(s32 *)((argA * 4) + ((p->h16 * 4) + (s32)D_0030E0B0)), argB, &flag0, 0);
+                MsgExpandCodes((u8 *)g_MsgExpandBuf, (u8 *)g_SaMenuData + *(s32 *)((argA * 4) + ((p->h16 * 4) + (s32)g_SaMenuTexts)), argB, &flag0, 0);
                 if (flag0 != 0) {
-                    for (idx = 0; idx < D_00597A0C; idx++) {
-                        s32 *hdr2 = (s32 *)((idx * 8) + (s32)D_0030E0A8);
+                    for (idx = 0; idx < g_SaMenuListCount; idx++) {
+                        s32 *hdr2 = (s32 *)((idx * 8) + (s32)g_SaMenuLists);
 
-                        p = (To169278Ent *)(D_0030E0C8 + hdr2[0]);
+                        p = (To169278Ent *)(g_SaMenuData + hdr2[0]);
                         n = *(s16 *)(hdr2 + 1);
                         for (i = 0; i < n; i++, p++) {
-                            if (p == D_00597A10) {
-                                D_00597A14 = idx;
-                                D_00597A28 = idx - D_0030E0C8;
+                            if (p == g_SaMenuCurRecord) {
+                                g_SaMenuCurList = idx;
+                                g_SaMenuCurRecordOffset = idx - g_SaMenuData;
                                 if (p->h1C != 0) {
-                                    s32 *initPairs = (s32 *)((s32)D_0030E0B4 + (p->h1E * 8));
+                                    s32 *initPairs = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E * 8));
                                     int r;
                                     for (r = 0; r < p->h1C; r++, initPairs += 2) {
-                                        _to_D_00597E30[initPairs[0]].w = initPairs[1];
+                                        _to_g_SaMenuValueSlots[initPairs[0]].w = initPairs[1];
                                     }
                                 }
-                                if (curIdx != D_00597A14) {
+                                if (curIdx != g_SaMenuCurList) {
                                     ResetRecords();
                                 }
-                                D_00597A1A = 0;
-                                D_00597A18 = 0;
-                                D_00597A1C = 0;
+                                g_SaMenuPad = 0;
+                                g_SaMenuPadTrg = 0;
+                                g_SaMenuPadRep = 0;
                                 goto retry_top; /* DEBT(GOTO): preserve ee-gcc CFG */
                             }
                         }
@@ -511,20 +511,20 @@ retry_top:
             }
         }
 
-        p = D_00597A20;
+        p = g_SaMenuShownList;
         for (i = 0; i < n; i++, p++) {
             if (p->b104 & 1) {
                 u16 pad = 0;
 
                 switch (p->b106) {
                 case 0:
-                    pad = D_00597A1A;
+                    pad = g_SaMenuPad;
                     break;
                 case 1:
-                    pad = D_00597A18;
+                    pad = g_SaMenuPadTrg;
                     break;
                 case 2:
-                    pad = D_00597A1A;
+                    pad = g_SaMenuPad;
                     break;
                 }
                 if (pad != 0) {
@@ -535,7 +535,7 @@ retry_top:
                     int maxVal;
 
                     step = (!(p->b104 & 4)) ? -1 : 1;
-                    val = _to_D_00597E30[p->h10C].w;
+                    val = _to_g_SaMenuValueSlots[p->h10C].w;
                     idx = p->h10C;
 
                     switch (p->b105) {
@@ -565,7 +565,7 @@ retry_top:
                         if (val < minVal) val = maxVal;
                         if (val > maxVal) val = minVal;
                     }
-                    _to_D_00597E30[(s16)idx].w = val;
+                    _to_g_SaMenuValueSlots[(s16)idx].w = val;
                 }
             }
         }
@@ -585,8 +585,8 @@ typedef struct {
     u8 b7;
 } To16A048Cmd;
 
-extern s32 D_005979F8;
-extern s32 D_005979FC;
+extern s32 g_SaMenuNumFlag;
+extern s32 g_SaMenuNumValue;
 
 void MenuTextCode(u8 **a0, u8 **a1, int a2)
 {
@@ -605,10 +605,10 @@ void MenuTextCode(u8 **a0, u8 **a1, int a2)
     case 0:
         switch (cmd.b0) {
         case 0:
-            val = D_0030E098[cmd.h2](cmd.h4);
+            val = g_SaMenuCondFuncs[cmd.h2](cmd.h4);
             break;
         case 1:
-            val = _to_D_00597E30[cmd.h4].w;
+            val = _to_g_SaMenuValueSlots[cmd.h4].w;
             break;
         }
         if (cmd.b6 == 0) {
@@ -638,13 +638,13 @@ void MenuTextCode(u8 **a0, u8 **a1, int a2)
                 *dst++ = digits[i];
             }
         } else {
-            D_005979F8 = cmd.b6;
-            D_005979FC = val;
+            g_SaMenuNumFlag = cmd.b6;
+            g_SaMenuNumValue = val;
         }
         break;
     case 1: {
         u8 *s;
-        strAddr = D_0030E098[cmd.h2](cmd.h4 + a2);
+        strAddr = g_SaMenuCondFuncs[cmd.h2](cmd.h4 + a2);
         s = (u8 *)strAddr;
 
         for (i = 0; s[i] != 0; i++) {
@@ -687,10 +687,10 @@ typedef struct {
     s32 w8;
 } To16A268Call;
 
-extern s32 D_00597A00;
-extern void (**D_0030E09C)(int, int);
-extern void (**D_0030E0A4)(int);
-extern char D_0056C028[];
+extern s32 g_MenuListTextCodeFlag;
+extern void (**g_MsgSetCodeHandlers)(int, int);
+extern void (**g_MsgCallCodeHandlers)(int);
+extern char g_MsgBufferOverMsg[];
 
 u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
 {
@@ -709,8 +709,8 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
         stack[i] = 0;
     }
     for (;;) {
-        if ((s32)dst - (s32)D_0030E0B8 >= 0x4000) {
-            yiAssert(0, D_0056C020, D_0056C028);
+        if ((s32)dst - (s32)g_MsgExpandBuf >= 0x4000) {
+            yiAssert(0, g_AssertErrPrefix, g_MsgBufferOverMsg);
         }
         c = *src++;
         if (c == 0) {
@@ -721,7 +721,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
             u32 code = (c2 << 8) + c;
 
             if (code == 0xF90B) {
-                D_00597A00 = 1;
+                g_MenuListTextCodeFlag = 1;
             } else if (c == 0x13 && (u32)(c2 - 0x30) < 8) {
                 *dst++ = c;
                 *dst++ = c2;
@@ -737,18 +737,18 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                 src += 16;
                 switch (cond.b0) {
                 case 0:
-                    lhs = D_0030E098[cond.h4](cond.h6);
+                    lhs = g_SaMenuCondFuncs[cond.h4](cond.h6);
                     break;
                 case 1:
-                    lhs = _to_D_00597E30[cond.h6].w;
+                    lhs = _to_g_SaMenuValueSlots[cond.h6].w;
                     break;
                 }
                 switch (cond.b2) {
                 case 0:
-                    rhs = D_0030E098[cond.h8](cond.hA);
+                    rhs = g_SaMenuCondFuncs[cond.h8](cond.hA);
                     break;
                 case 1:
-                    rhs = _to_D_00597E30[cond.hA].w;
+                    rhs = _to_g_SaMenuValueSlots[cond.hA].w;
                     break;
                 case 2:
                 default:
@@ -870,10 +870,10 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                     memcpy(&setCmd, src, 12);
                     switch (setCmd.b0) {
                     case 0:
-                        D_0030E09C[setCmd.h4](setCmd.h2, setCmd.w8);
+                        g_MsgSetCodeHandlers[setCmd.h4](setCmd.h2, setCmd.w8);
                         break;
                     case 1:
-                        _to_D_00597E30[setCmd.h2].w = setCmd.w8;
+                        _to_g_SaMenuValueSlots[setCmd.h2].w = setCmd.w8;
                         break;
                     }
                 }
@@ -883,7 +883,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                     int off;
 
                     memcpy(&off, src, 4);
-                    *(int *)&D_00597A10 = D_0030E0C8 + off;
+                    *(int *)&g_SaMenuCurRecord = g_SaMenuData + off;
                     *arg3 = 1;
                     return 0;
                 }
@@ -893,23 +893,23 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                     memcpy(&callCmd, src, 12);
                     switch (callCmd.b2) {
                     case 0: {
-                        int v = _to_D_0030E070.fn[callCmd.h4](callCmd.h6);
-                        ((void (**)(int))_to_D_0030E070.p34)[callCmd.h0](v);
+                        int v = _to_g_HddMenuEnterFunc.fn[callCmd.h4](callCmd.h6);
+                        ((void (**)(int))_to_g_HddMenuEnterFunc.p34)[callCmd.h0](v);
                         break;
                     }
                     case 1: {
-                        int v = _to_D_00597E30[callCmd.h6].w;
-                        D_0030E0A4[callCmd.h0](v);
+                        int v = _to_g_SaMenuValueSlots[callCmd.h6].w;
+                        g_MsgCallCodeHandlers[callCmd.h0](v);
                         break;
                     }
                     case 3: {
                         int v = callCmd.w8;
-                        D_0030E0A4[callCmd.h0](v);
+                        g_MsgCallCodeHandlers[callCmd.h0](v);
                         break;
                     }
                     case 2:
                     case 4:
-                        D_0030E0A4[callCmd.h0](0);
+                        g_MsgCallCodeHandlers[callCmd.h0](0);
                         break;
                     }
                 }
@@ -941,7 +941,7 @@ int sceGsExecLoadImage(void *, void *);
 void HddKabe_LoadImage(s32 *a0, s32 *a1, s32 *a2)
 {
     u8 sp[0x60];
-    int v = D_0030E094;
+    int v = g_HddMenuTexVramBase;
 
     *a1 = a0[0];
     *a2 = a0[1];
@@ -964,7 +964,7 @@ typedef struct {
     s8 b2B;
 } To16AB78Arg;
 
-extern int (**D_0030E098)(int);
+extern int (**g_SaMenuCondFuncs)(int);
 
 int MenuRecordCondition(To16AB78Arg *p)
 {
@@ -973,7 +973,7 @@ int MenuRecordCondition(To16AB78Arg *p)
     if (p->h20 < 0) {
         return 0;
     }
-    r = D_0030E098[p->h20](p->h22);
+    r = g_SaMenuCondFuncs[p->h20](p->h22);
     switch (p->b2B) {
     case 0:
         if (r == 0) {
@@ -1039,7 +1039,7 @@ typedef struct {
 } To78E498;
 
 extern To78E498 _to_D_0078E498 __asm__("D_0078E498");
-extern s32 D_0030E0D0, D_0030E0D4, D_0030E0DC, D_0030E0E0;
+extern s32 g_HddProgressPicData, g_HddWallPicData, g_KernelPostRequestArg, g_KernelPostRequestKind;
 extern void hdd_DrawProgress(void);
 extern void hdd_kabe_disp(void);
 extern void menu_list_drawShape(u8 *, To16AC00Ent *, int, int);
@@ -1072,12 +1072,12 @@ void menu_list_draw(void)
     To16AC00Ent *ent;
 
     pkt = Sg_PacketGetPtr();
-    if (D_0030E0D4 != 0) {
+    if (g_HddWallPicData != 0) {
         hdd_kabe_disp();
     }
-    if (D_0030E0A8 != 0) {
-        u8 *hdr = (u8 *)((D_00597A14 * 8) + (s32)D_0030E0A8);
-        ent = (To16AC00Ent *)(D_0030E0C8 + *(s32 *)hdr);
+    if (g_SaMenuLists != 0) {
+        u8 *hdr = (u8 *)((g_SaMenuCurList * 8) + (s32)g_SaMenuLists);
+        ent = (To16AC00Ent *)(g_SaMenuData + *(s32 *)hdr);
         count = *(s16 *)(hdr + 4);
         func_002DA610(0, 0);
         ch = sceDmaGetChan(2);
@@ -1091,28 +1091,28 @@ void menu_list_draw(void)
 
             r18 = 0;
             if (ent->h18 >= 0) {
-                r18 = _to_D_00597E30[ent->h18].w;
+                r18 = _to_g_SaMenuValueSlots[ent->h18].w;
             }
             r24 = 0;
             if (ent->h24 >= 0) {
-                r24 = _to_D_00597E30[ent->h24].w;
+                r24 = _to_g_SaMenuValueSlots[ent->h24].w;
             }
             r28 = 0;
             r26 = 0;
             if (ent->h26 >= 0) {
-                r26 = _to_D_00597E30[ent->h26].w;
+                r26 = _to_g_SaMenuValueSlots[ent->h26].w;
             }
             if (ent->h28 >= 0) {
-                r28 = _to_D_00597E30[ent->h28].w;
+                r28 = _to_g_SaMenuValueSlots[ent->h28].w;
             }
-            if (ent == (To16AC00Ent *)D_00597A10) {
-                D_00597A04 = 1;
+            if (ent == (To16AC00Ent *)g_SaMenuCurRecord) {
+                g_SaMenuCurRecordFlag = 1;
             } else {
-                D_00597A04 = 0;
+                g_SaMenuCurRecordFlag = 0;
             }
             if (ent->b00 == 2) {
-                if (D_00597A10 != 0) {
-                    To16AC00Ent *cur = (To16AC00Ent *)D_00597A10;
+                if (g_SaMenuCurRecord != 0) {
+                    To16AC00Ent *cur = (To16AC00Ent *)g_SaMenuCurRecord;
                     x = ent->h0C + r26 + cur->h10;
                     y = ent->h0E + r28 + cur->h12;
                 } else {
@@ -1173,19 +1173,19 @@ void menu_list_draw(void)
             switch (ent->b00) {
             case 0:
                 if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
-                    u8 *src = (u8 *)D_0030E0C8 + *(s32 *)((r18 * 4) + ((ent->h16 * 4) + (s32)D_0030E0B0));
-                    D_00597A00 = 0;
-                    D_005979F8 = 0;
-                    MsgExpandCodes((u8 *)D_0030E0B8, src, r24, 0, &flag);
-                    if (*(u8 *)D_0030E0B8 != 0) {
+                    u8 *src = (u8 *)g_SaMenuData + *(s32 *)((r18 * 4) + ((ent->h16 * 4) + (s32)g_SaMenuTexts));
+                    g_MenuListTextCodeFlag = 0;
+                    g_SaMenuNumFlag = 0;
+                    MsgExpandCodes((u8 *)g_MsgExpandBuf, src, r24, 0, &flag);
+                    if (*(u8 *)g_MsgExpandBuf != 0) {
                         if (flag != 0) {
-                            TOGetEasyMesWHFontL((u8 *)D_0030E0B8, &mw, &mh);
+                            TOGetEasyMesWHFontL((u8 *)g_MsgExpandBuf, &mw, &mh);
                             HddKabe_FramePacket(pkt, x, y, mw, mh);
                             FlushCache(0);
                             sceDmaSend(ch, pkt);
                             func_002DA610(0, 0);
                         }
-                        end = TOAddPktBaseMesFontLClutRGBA(pkt + 0x10, 7, (u8 *)D_0030E0B8, x, y, 0, 0x80, 0x80, 0x80, 0x80);
+                        end = TOAddPktBaseMesFontLClutRGBA(pkt + 0x10, 7, (u8 *)g_MsgExpandBuf, x, y, 0, 0x80, 0x80, 0x80, 0x80);
                         {
                             u_long128 z1 = 0;
                             register u_long128 z2 __asm__("$2");
@@ -1208,22 +1208,22 @@ void menu_list_draw(void)
                         func_002DA610(0, 0);
                     }
                     {
-                        int flg = D_00597A00 ? 0x25 : 0;
-                        switch (D_005979F8) {
+                        int flg = g_MenuListTextCodeFlag ? 0x25 : 0;
+                        switch (g_SaMenuNumFlag) {
                         case 0:
                             break;
                         case 1:
-                            end = TOAdpValueFontMClutRight(pkt + 0x10, D_005979FC, x + 0x3C, y, flg);
+                            end = TOAdpValueFontMClutRight(pkt + 0x10, g_SaMenuNumValue, x + 0x3C, y, flg);
                             goto send_dma_tag; /* DEBT(GOTO): preserve ee-gcc CFG */
                         case 2:
-                            end = TOAdpValueFont3d80(pkt + 0x10, D_005979FC, x + 0x3C, y, flg);
+                            end = TOAdpValueFont3d80(pkt + 0x10, g_SaMenuNumValue, x + 0x3C, y, flg);
                             goto send_dma_tag; /* DEBT(GOTO): preserve ee-gcc CFG */
                         }
                     }
                 }
                 break;
             case 2:
-                if (D_00597A10 != 0 && MenuRecordCondition((To16AB78Arg *)ent) == 0) {
+                if (g_SaMenuCurRecord != 0 && MenuRecordCondition((To16AB78Arg *)ent) == 0) {
                     menu_list_drawShape(pkt, ent, x, y);
                     FlushCache(0);
                     sceDmaSend(ch, pkt);
@@ -1240,7 +1240,7 @@ void menu_list_draw(void)
                 break;
             case 3:
                 if (MenuRecordCondition((To16AB78Arg *)ent) == 0) {
-                    int val = D_0030E098[ent->h16](r18);
+                    int val = g_SaMenuCondFuncs[ent->h16](r18);
                     switch (ent->b2A) {
                     case 0:
                         end = TOAdpValueFontLClutRight(pkt + 0x10, val, x, y, 0);
@@ -1272,17 +1272,17 @@ void menu_list_draw(void)
                 }
                 break;
             case 4:
-                if ((D_00597A18 & 0x40) != 0 && D_0030E0C4 == 0) {
-                    D_0030E0E0 = ent->bFA;
+                if ((g_SaMenuPadTrg & 0x40) != 0 && g_SaMenuRequest == 0) {
+                    g_KernelPostRequestKind = ent->bFA;
                     if (ent->hFE == -1) {
-                        D_0030E0DC = 0;
+                        g_KernelPostRequestArg = 0;
                     } else {
-                        D_0030E0DC = _to_D_00597E30[ent->hFE].w;
+                        g_KernelPostRequestArg = _to_g_SaMenuValueSlots[ent->hFE].w;
                     }
                     if (ent->hF2 != 0) {
                         SndSepPlaySimple(ent->hF2 | (-2147483647 - 1));
                     }
-                    D_0030E0C4 = 1;
+                    g_SaMenuRequest = 1;
                 }
                 break;
             case 6:
@@ -1297,18 +1297,18 @@ void menu_list_draw(void)
                             break;
                         }
                         _to_D_0078E498.fn10(ent->h14);
-                        _to_D_0078E498.fn0(ent->h16 + r18, (void *)D_0030E0BC, 0, 0);
+                        _to_D_0078E498.fn0(ent->h16 + r18, (void *)g_HelpPictureBuf, 0, 0);
                         ent->b2A = 1;
                     case 1:
                         if (_to_D_0078E498.fn8(1) != 0) {
                             break;
                         }
-                        HddKabe_LoadImage((s32 *)D_0030E0BC, &w, &h);
+                        HddKabe_LoadImage((s32 *)g_HelpPictureBuf, &w, &h);
                         ent->h08 = w;
                         ent->h0A = h;
                         ent->b2A = 2;
                     case 2:
-                        GsPkt_TexturedSprite(pkt, D_0030E094 + 4, D_0030E094, x, y, ent->h08, ent->h0A);
+                        GsPkt_TexturedSprite(pkt, g_HddMenuTexVramBase + 4, g_HddMenuTexVramBase, x, y, ent->h08, ent->h0A);
                         FlushCache(0);
                         sceDmaSend(ch, pkt);
                         func_002DA610(0, 0);
@@ -1327,37 +1327,37 @@ void menu_list_draw(void)
             }
         }
     }
-    if (D_0030E0D0 != 0) {
+    if (g_HddProgressPicData != 0) {
         hdd_DrawProgress();
     }
 }
 
 void movie_end(void)
 {
-    extern s32 D_0030E05C, D_0030E0D0, D_0030E0D4, D_0030E0D8;
+    extern s32 D_0030E05C, g_HddProgressPicData, g_HddWallPicData, D_0030E0D8;
     extern s32 dvd_hdd_copy_system_cnf_buff;
 
-    D_0030E0C8 = 0;
-    D_00597E30 = 0;
-    D_0030E0CC = 0;
-    D_0030E0A8 = 0;
-    D_00597A0C = 0;
-    D_0030E0AC = 0;
-    D_0030E0B0 = 0;
-    D_0030E0B8 = 0;
-    D_0030E0C0 = 0;
-    D_0030E0BC = 0;
-    D_0030E060 = 0;
-    D_0030E0D0 = 0;
+    g_SaMenuData = 0;
+    g_SaMenuValueSlots = 0;
+    g_SaMenuTexBuf = 0;
+    g_SaMenuLists = 0;
+    g_SaMenuListCount = 0;
+    g_SaMenuShapeRects = 0;
+    g_SaMenuTexts = 0;
+    g_MsgExpandBuf = 0;
+    g_KernelSlotRecords = 0;
+    g_HelpPictureBuf = 0;
+    g_SaMenuFtcBuf = 0;
+    g_HddProgressPicData = 0;
     D_0030E0D8 = 0;
-    D_0030E0D4 = 0;
+    g_HddWallPicData = 0;
     dvd_hdd_copy_system_cnf_buff = 0;
     D_0030E05C = 0;
-    if (D_0030E064 != 0) {
-        D_0030E064->leave.fn();
-        D_0030E064 = 0;
+    if (g_SaMenuTaskGroup != 0) {
+        g_SaMenuTaskGroup->leave.fn();
+        g_SaMenuTaskGroup = 0;
     }
-    D_0030E068 = 0;
+    g_SaMenuTask = 0;
 }
 
 typedef union {
@@ -1383,8 +1383,8 @@ typedef union {
     s32 raw[4];
 } To16B5B0Tex;
 
-extern s32 D_0030E090;
-extern To16B5B0Tex _to_D_00597A30[] __asm__("D_00597A30");
+extern s32 g_SaMenuVramBase;
+extern To16B5B0Tex _to_g_SaMenuTextures[] __asm__("g_SaMenuTextures");
 
 int SaMenu_loadSbinTextures(s32 arg0)
 {
@@ -1392,15 +1392,15 @@ int SaMenu_loadSbinTextures(s32 arg0)
     u8 *base = (u8 *)arg0;
     To16B5B0Ent *ents = (To16B5B0Ent *)(base + 0x10);
     To16B5B0Ent *e;
-    int vram = D_0030E090;
+    int vram = g_SaMenuVramBase;
     int i;
 
     func_002DA610(0, 0);
     e = ents;
     for (i = 0; i < *(s32 *)(base + 4); i++, e++) {
-        _to_D_00597A30[i].s.w = e->s.w;
-        _to_D_00597A30[i].s.h = e->s.h;
-        _to_D_00597A30[i].s.cbp = vram;
+        _to_g_SaMenuTextures[i].s.w = e->s.w;
+        _to_g_SaMenuTextures[i].s.h = e->s.h;
+        _to_g_SaMenuTextures[i].s.cbp = vram;
         sceGsSetDefLoadImage(sp, vram, 1, 0, 0, 0, 0x10, 0x10);
         vram += 4;
         FlushCache(0);
@@ -1430,8 +1430,8 @@ int SaMenu_loadSbinTextures(s32 arg0)
             psm = 0;
             break;
         }
-        _to_D_00597A30[i].s.psm = psm;
-        _to_D_00597A30[i].s.tbp = vram;
+        _to_g_SaMenuTextures[i].s.psm = psm;
+        _to_g_SaMenuTextures[i].s.tbp = vram;
         w = e->s.w;
         h = e->s.h;
         sceGsSetDefLoadImage(sp, vram, w / 64, psm, 0, 0, w, e->s.h);
@@ -1445,14 +1445,14 @@ int SaMenu_loadSbinTextures(s32 arg0)
 
 void SetFileTables(void)
 {
-    s32 *hdr = (s32 *)D_0030E0C8;
+    s32 *hdr = (s32 *)g_SaMenuData;
 
     if (hdr != 0) {
-        D_0030E0A8 = (u8 *)hdr + hdr[2];
-        D_00597A0C = hdr[1];
-        D_0030E0AC = (u8 *)hdr + hdr[3];
-        D_0030E0B0 = (u8 *)hdr + hdr[4];
-        D_0030E0B4 = (u8 *)hdr + hdr[5];
+        g_SaMenuLists = (u8 *)hdr + hdr[2];
+        g_SaMenuListCount = hdr[1];
+        g_SaMenuShapeRects = (u8 *)hdr + hdr[3];
+        g_SaMenuTexts = (u8 *)hdr + hdr[4];
+        g_SaMenuValuePairs = (u8 *)hdr + hdr[5];
     }
 }
 
@@ -1480,10 +1480,10 @@ typedef struct {
 
 void ResetRecords(void)
 {
-    To16B838Hdr *hdr = (To16B838Hdr *)((D_00597A14 * 8) + (s32)D_0030E0A8); /* DEBT(CAST): index-first address sum, as in MenuCursorBlocked */
+    To16B838Hdr *hdr = (To16B838Hdr *)((g_SaMenuCurList * 8) + (s32)g_SaMenuLists); /* DEBT(CAST): index-first address sum, as in MenuCursorBlocked */
     int j;
     int n = hdr->cnt;
-    To16B838Ent *p = (To16B838Ent *)((u8 *)D_0030E0C8 + hdr->off);
+    To16B838Ent *p = (To16B838Ent *)((u8 *)g_SaMenuData + hdr->off);
 
     for (j = 0; j < n; j++, p++) {
         p->h114 = p->h120;
@@ -1497,31 +1497,31 @@ void FindRecordFlagged(void)
 {
     int i;
 
-    D_00597A28 = 0;
-    D_00597A20 = 0;
-    D_00597A10 = 0;
-    D_00597A14 = 0;
-    if (D_0030E0A8 == 0) {
+    g_SaMenuCurRecordOffset = 0;
+    g_SaMenuShownList = 0;
+    g_SaMenuCurRecord = 0;
+    g_SaMenuCurList = 0;
+    if (g_SaMenuLists == 0) {
         return;
     }
-    for (i = 0; i < D_00597A0C; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (s32)D_0030E0A8);
-        To169278Ent *p = (To169278Ent *)(D_0030E0C8 + hdr[0]);
+    for (i = 0; i < g_SaMenuListCount; i++) {
+        s32 *hdr = (s32 *)((i * 8) + (s32)g_SaMenuLists);
+        To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         int n = *(s16 *)(hdr + 1);
         int j;
 
         ResetRecords();
         for (j = 0; j < n; j++, p++) {
             if (p->b01 & 1) {
-                D_00597A10 = p;
-                D_00597A14 = i;
-                D_00597A28 = i - D_0030E0C8;
+                g_SaMenuCurRecord = p;
+                g_SaMenuCurList = i;
+                g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->h1C != 0) {
-                    s32 *q = (s32 *)((s32)D_0030E0B4 + (p->h1E << 3));
+                    s32 *q = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E << 3));
                     int k;
 
                     for (k = 0; k < p->h1C; k++, q += 2) {
-                        _to_D_00597E30[q[0]].w = q[1];
+                        _to_g_SaMenuValueSlots[q[0]].w = q[1];
                     }
                 }
                 return;
@@ -1532,34 +1532,34 @@ void FindRecordFlagged(void)
 
 void FindRecordAt(void)
 {
-    To169278Ent *target = (To169278Ent *)(D_0030E0C8 + D_00597A28);
+    To169278Ent *target = (To169278Ent *)(g_SaMenuData + g_SaMenuCurRecordOffset);
     int i;
 
-    D_00597A28 = 0;
-    D_00597A20 = 0;
-    D_00597A10 = 0;
-    D_00597A14 = 0;
-    if (D_0030E0A8 == 0) {
+    g_SaMenuCurRecordOffset = 0;
+    g_SaMenuShownList = 0;
+    g_SaMenuCurRecord = 0;
+    g_SaMenuCurList = 0;
+    if (g_SaMenuLists == 0) {
         return;
     }
-    for (i = 0; i < D_00597A0C; i++) {
-        s32 *hdr = (s32 *)((i * 8) + (s32)D_0030E0A8);
-        To169278Ent *p = (To169278Ent *)(D_0030E0C8 + hdr[0]);
+    for (i = 0; i < g_SaMenuListCount; i++) {
+        s32 *hdr = (s32 *)((i * 8) + (s32)g_SaMenuLists);
+        To169278Ent *p = (To169278Ent *)(g_SaMenuData + hdr[0]);
         int n = *(s16 *)(hdr + 1);
         int j;
 
         ResetRecords();
         for (j = 0; j < n; j++, p++) {
             if (p == target) {
-                D_00597A10 = p;
-                D_00597A14 = i;
-                D_00597A28 = i - D_0030E0C8;
+                g_SaMenuCurRecord = p;
+                g_SaMenuCurList = i;
+                g_SaMenuCurRecordOffset = i - g_SaMenuData;
                 if (p->h1C != 0) {
-                    s32 *q = (s32 *)((s32)D_0030E0B4 + (p->h1E << 3));
+                    s32 *q = (s32 *)((s32)g_SaMenuValuePairs + (p->h1E << 3));
                     int k;
 
                     for (k = 0; k < p->h1C; k++, q += 2) {
-                        _to_D_00597E30[q[0]].w = q[1];
+                        _to_g_SaMenuValueSlots[q[0]].w = q[1];
                     }
                 }
                 return;
@@ -1568,7 +1568,7 @@ void FindRecordAt(void)
     }
 }
 
-extern char D_0056C118[];
+extern char g_HelpMemGetAssertMsg[];
 
 int HelpMem_Get(int a0, int a1)
 {
@@ -1576,55 +1576,55 @@ int HelpMem_Get(int a0, int a1)
     int ret;
 
     if (a0 == 0) {
-        D_00597A24 = 0;
+        g_HelpMemUsed = 0;
     }
     a1 = ((a1 + 0x3F) / 64) * 64;
-    ret = TOMenuGetHelpWorkAdrs() + D_00597A24;
-    D_00597A24 += a1;
-    if (D_00597A24 >= max) {
-        ((void (*)(int, char *, char *, int, int))yiAssert)(0, D_0056C020, D_0056C118, D_00597A24, max); /* DEBT(CAST) */
+    ret = TOMenuGetHelpWorkAdrs() + g_HelpMemUsed;
+    g_HelpMemUsed += a1;
+    if (g_HelpMemUsed >= max) {
+        ((void (*)(int, char *, char *, int, int))yiAssert)(0, g_AssertErrPrefix, g_HelpMemGetAssertMsg, g_HelpMemUsed, max); /* DEBT(CAST) */
     }
     return ret;
 }
 
 void HelpMem_Free(int a) {
-    D_00597A24 -= ((a + 0x3F) / 64) * 64;
-    if (D_00597A24 < 0) {
-        yiAssert(0, D_0056C020, D_0056C140);
+    g_HelpMemUsed -= ((a + 0x3F) / 64) * 64;
+    if (g_HelpMemUsed < 0) {
+        yiAssert(0, g_AssertErrPrefix, g_HelpMemFreeAssertMsg);
     }
 }
 
 void menu_task_set(void (*v)(void)) {
-    D_0030E068 = v;
+    g_SaMenuTask = v;
 }
 
 int SaMenu_HasTask(void) {
-    return D_0030E068 != 0;
+    return g_SaMenuTask != 0;
 }
 
 void SaMenu_TaskLoop(void)
 {
     for (;;) {
-        if (D_0030E068 != 0) {
-            D_0030E068();
-            D_0030E068 = 0;
+        if (g_SaMenuTask != 0) {
+            g_SaMenuTask();
+            g_SaMenuTask = 0;
         }
         task_wait(1);
     }
 }
 
-extern int (*D_0030E0E8[])(int);
+extern int (*g_SaMenuCondFuncTable[])(int);
 extern void (*D_0030E860[])(int, int);
 extern void (*D_0030E8A0[])(int);
-extern s32 D_00597E34;
-extern void *_bce0_B8 __asm__("D_0030E0B8");
-extern void *_bce0_D0 __asm__("D_0030E0D0");
-extern void *_bce0_D4 __asm__("D_0030E0D4");
+extern s32 g_SaMenuTextureHandle;
+extern void *_bce0_B8 __asm__("g_MsgExpandBuf");
+extern void *_bce0_D0 __asm__("g_HddProgressPicData");
+extern void *_bce0_D4 __asm__("g_HddWallPicData");
 extern void *_bce0_D8 __asm__("D_0030E0D8");
 extern u8 *dvd_hdd_copy_system_cnf_buff;
 extern s32 D_0057CB88;
 extern s32 D_0057CB8C;
-extern s32 D_0057CB94;
+extern s32 g_HddProgressFrame;
 void TOMenuClearControlPadBuff(void);
 struct FtcHdr;
 int TOFTCTransfer(struct FtcHdr *p);
@@ -1642,103 +1642,103 @@ void sa_menu_start(u32 arg0)
     flag = arg0 & 0x8000;
     arg0 &= 0xFF;
     TOMenuClearControlPadBuff();
-    D_00597A18 = 0;
-    D_00597A1A = 0;
-    D_00597A1C = 0;
+    g_SaMenuPadTrg = 0;
+    g_SaMenuPad = 0;
+    g_SaMenuPadRep = 0;
     switch (arg0) {
     default:
     case 0:
-        _to_D_0030E070.w14 = 1;
-        _to_D_0030E070.w18 = 2;
-        _to_D_0030E070.w30 = 3;
-        _to_D_0030E070.fn = D_0030E0E8;
-        _to_D_0030E070.p2C = D_0030E860;
-        _to_D_0030E070.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.w14 = 1;
+        _to_g_HddMenuEnterFunc.w18 = 2;
+        _to_g_HddMenuEnterFunc.w30 = 3;
+        _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
+        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
+        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
         break;
     case 1:
-        _to_D_0030E070.w14 = 4;
-        _to_D_0030E070.w18 = 5;
-        _to_D_0030E070.w30 = 6;
-        _to_D_0030E070.fn = D_0030E0E8;
-        _to_D_0030E070.p2C = D_0030E860;
-        _to_D_0030E070.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.w14 = 4;
+        _to_g_HddMenuEnterFunc.w18 = 5;
+        _to_g_HddMenuEnterFunc.w30 = 6;
+        _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
+        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
+        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
         break;
     case 2:
-        _to_D_0030E070.w14 = 7;
-        _to_D_0030E070.w18 = 8;
-        _to_D_0030E070.w30 = 9;
-        _to_D_0030E070.fn = D_0030E0E8;
-        _to_D_0030E070.p2C = D_0030E860;
-        _to_D_0030E070.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.w14 = 7;
+        _to_g_HddMenuEnterFunc.w18 = 8;
+        _to_g_HddMenuEnterFunc.w30 = 9;
+        _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
+        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
+        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
         break;
     case 3:
-        _to_D_0030E070.w14 = 10;
-        _to_D_0030E070.w18 = 11;
-        _to_D_0030E070.w30 = 12;
-        _to_D_0030E070.fn = D_0030E0E8;
-        _to_D_0030E070.p2C = D_0030E860;
-        _to_D_0030E070.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.w14 = 10;
+        _to_g_HddMenuEnterFunc.w18 = 11;
+        _to_g_HddMenuEnterFunc.w30 = 12;
+        _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
+        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
+        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
         break;
     case 4:
-        _to_D_0030E070.w14 = 13;
-        _to_D_0030E070.w18 = 14;
-        _to_D_0030E070.w30 = 0;
-        _to_D_0030E070.fn = D_0030E0E8;
-        _to_D_0030E070.p2C = D_0030E860;
-        _to_D_0030E070.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.w14 = 13;
+        _to_g_HddMenuEnterFunc.w18 = 14;
+        _to_g_HddMenuEnterFunc.w30 = 0;
+        _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
+        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
+        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
         break;
     }
     D_00597A08[0] = 0;
     D_00597A08[1] = 0;
     D_00597A08[2] = 0;
     D_00597A08[3] = 0;
-    D_0030E068 = 0;
-    D_0030E0C5 = 0;
-    D_0030E0C4 = 0;
-    D_0030E0DC = 0;
+    g_SaMenuTask = 0;
+    g_SaMenuMoveAllowed = 0;
+    g_SaMenuRequest = 0;
+    g_KernelPostRequestArg = 0;
     if (func_001BD360() == 0) {
-        _to_D_0030E070.w1C = 0x30;
+        _to_g_HddMenuEnterFunc.w1C = 0x30;
     } else {
-        _to_D_0030E070.w1C = 3;
+        _to_g_HddMenuEnterFunc.w1C = 3;
     }
-    D_0078E498.f10(_to_D_0030E070.w1C);
-    size = D_0078E498.f14(_to_D_0030E070.w18);
-    D_0030E0CC = HelpMem_Get(0, size);
-    D_0078E498.readFile(_to_D_0030E070.w18, (void *)D_0030E0CC, 0, 0);
+    D_0078E498.f10(_to_g_HddMenuEnterFunc.w1C);
+    size = D_0078E498.f14(_to_g_HddMenuEnterFunc.w18);
+    g_SaMenuTexBuf = HelpMem_Get(0, size);
+    D_0078E498.readFile(_to_g_HddMenuEnterFunc.w18, (void *)g_SaMenuTexBuf, 0, 0);
     D_0078E498.f8(0);
-    _to_D_0030E070.w24 = D_00597E34 = SaMenu_loadSbinTextures(D_0030E0CC);
+    _to_g_HddMenuEnterFunc.w24 = g_SaMenuTextureHandle = SaMenu_loadSbinTextures(g_SaMenuTexBuf);
     HelpMem_Free(size);
-    D_0030E0CC = 0;
+    g_SaMenuTexBuf = 0;
 
-    D_0030E060 = HelpMem_Get(1, D_0078E498.f14(0x12));
-    D_0078E498.readFile(0x12, (void *)D_0030E060, 0, 0);
+    g_SaMenuFtcBuf = HelpMem_Get(1, D_0078E498.f14(0x12));
+    D_0078E498.readFile(0x12, (void *)g_SaMenuFtcBuf, 0, 0);
     D_0078E498.f8(0);
-    TOFTCTransfer((struct FtcHdr *)D_0030E060);
+    TOFTCTransfer((struct FtcHdr *)g_SaMenuFtcBuf);
 
     {
         SaTaskGroup *tsk = sa_task_init2(1, (SaTaskGroup *)HelpMem_Get(1, sa_task_buff_size_get(1)), 0);
-        D_0030E064 = tsk;
+        g_SaMenuTaskGroup = tsk;
         tsk->call.start(SaMenu_TaskLoop, 1, 0);
     }
 
-    _to_D_00597E30 = (ToRegVal *)HelpMem_Get(1, 0x400);
-    func_002EF0D0(_to_D_00597E30, 0, 0x400);
+    _to_g_SaMenuValueSlots = (ToRegVal *)HelpMem_Get(1, 0x400);
+    func_002EF0D0(_to_g_SaMenuValueSlots, 0, 0x400);
     _bce0_B8 = (void *)HelpMem_Get(1, 0x4000);
     func_002EF0D0(_bce0_B8, 0, 0x4000);
 
-    D_0030E0C0 = (ChrRec1D8 *)0;
+    g_KernelSlotRecords = (ChrRec1D8 *)0;
     _bce0_D0 = 0;
     _bce0_D8 = 0;
     _bce0_D4 = 0;
-    D_0057CB90 = 0;
+    g_HddResourceSize = 0;
     dvd_hdd_copy_system_cnf_buff = 0;
     D_0030E05C = 0;
     if (arg0 == 4) {
-        D_0057CB94 = -1;
+        g_HddProgressFrame = -1;
         D_0057CB88 = 0;
         D_0057CB8C = 0;
         size = ((int (*)(int))((s32 *)&D_0078E498)[5])(0xF);
-        D_0057CB90 = size;
+        g_HddResourceSize = size;
         _bce0_D8 = (void *)HelpMem_Get(1, size);
         D_0078E498.readFile(0xF, _bce0_D8, 0, 0);
         D_0078E498.f8(0);
@@ -1759,20 +1759,20 @@ void sa_menu_start(u32 arg0)
         D_0078E498.readFile(0xD, dvd_hdd_copy_system_cnf_buff, 0, 0);
         D_0078E498.f8(0);
         dvd_hdd_copy_system_cnf_buff[D_0030E05C] = 0;
-        D_0078E498.f10(_to_D_0030E070.w1C);
+        D_0078E498.f10(_to_g_HddMenuEnterFunc.w1C);
     } else {
-        D_0030E0C0 = (ChrRec1D8 *)HelpMem_Get(1, D_0078E498.f14(0));
-        D_0078E498.readFile(0, D_0030E0C0, 0, 0);
+        g_KernelSlotRecords = (ChrRec1D8 *)HelpMem_Get(1, D_0078E498.f14(0));
+        D_0078E498.readFile(0, g_KernelSlotRecords, 0, 0);
         D_0078E498.f8(0);
     }
     {
-        int p = HelpMem_Get(1, D_0078E498.f14(_to_D_0030E070.w14));
-        int id = _to_D_0030E070.w14;
-        D_0030E0C8 = p;
+        int p = HelpMem_Get(1, D_0078E498.f14(_to_g_HddMenuEnterFunc.w14));
+        int id = _to_g_HddMenuEnterFunc.w14;
+        g_SaMenuData = p;
         D_0078E498.readFile(id, (void *)p, 0, 0);
     }
     D_0078E498.f8(0);
-    D_0030E0BC = (s32)(void *)HelpMem_Get(1, 0x42000);
+    g_HelpPictureBuf = (s32)(void *)HelpMem_Get(1, 0x42000);
     SetFileTables();
     if (arg0 == 4) {
         disk_open_check_set(1);
@@ -1786,7 +1786,7 @@ void sa_menu_start(u32 arg0)
 }
 
 int func_0016C318(void) {
-    return D_0030E060;
+    return g_SaMenuFtcBuf;
 }
 
 typedef union {
@@ -1854,12 +1854,12 @@ void menu_list_drawShape(u8 *pkt, To16AC00Ent *ent, int x, int y)
 
     ofs = 0;
     if (ent->h18 >= 0) {
-        ofs = _to_D_00597E30[ent->h18].w;
+        ofs = _to_g_SaMenuValueSlots[ent->h18].w;
     }
-    r = (ToSprRect *)D_0030E0AC;
+    r = (ToSprRect *)g_SaMenuShapeRects;
     r += ent->h16;
     r += ofs;
-    t = (ToSprTex *)&_to_D_00597A30[r->tex];
+    t = (ToSprTex *)&_to_g_SaMenuTextures[r->tex];
     psm = t->psm;
     w = t->w;
     h = t->h;
@@ -1879,8 +1879,8 @@ void menu_list_drawShape(u8 *pkt, To16AC00Ent *ent, int x, int y)
     if (h > 256) th = 9;
     if (h > 512) th = 10;
 
-    tbp = _to_D_00597A30[r->tex].s.tbp;
-    cbp = _to_D_00597A30[r->tex].s.cbp;
+    tbp = _to_g_SaMenuTextures[r->tex].s.tbp;
+    cbp = _to_g_SaMenuTextures[r->tex].s.cbp;
     sw = ent->h08;
     sh = ent->h0A;
     p[0].q = 0;
@@ -2051,7 +2051,7 @@ int func_0016CB78(int id) {
     return MsGetSavePlayerPtr_thunk(id)->kills;
 }
 
-/* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (D_0030E0C0[i]). */
+/* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (g_KernelSlotRecords[i]). */
 
 int func_0016CB98(int a) {
     return MsGetSaveItemNum(a);
@@ -2090,7 +2090,7 @@ int Thunk_hdd_rmode_get(int i) {
 }
 
 int PadButtonBit5(void) {
-    if (D_00597A18 & 0x20) {
+    if (g_SaMenuPadTrg & 0x20) {
         return 1;
     }
     return 0;
@@ -2101,8 +2101,8 @@ s32 PadShoulderHeld(void) {
     register s32 var_2 __asm__("$2");
 
     var_2 = 0;
-    if (D_0030E0C5 != 0) {
-        var_2 = ((D_00597A18 | D_00597A1C) & 0xF000) != 0;
+    if (g_SaMenuMoveAllowed != 0) {
+        var_2 = ((g_SaMenuPadTrg | g_SaMenuPadRep) & 0xF000) != 0;
     }
     return var_2;
 }
@@ -2112,12 +2112,12 @@ int KernelJoined(int id) {
 }
 
 int PadButtonBit6(void) {
-    if (D_00597A18 & 0x40) {
+    if (g_SaMenuPadTrg & 0x40) {
         return 1;
     }
     return 0;
 }
 
 int func_0016CD88(void) {
-    return D_00597A04;
+    return g_SaMenuCurRecordFlag;
 }

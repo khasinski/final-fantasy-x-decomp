@@ -141,7 +141,7 @@ int MsSetChrWeak(int id, int mode) {
             }
         }
         if (mode == 2) {
-            if (D_003193EE != 0) {
+            if (g_BtlUnderwater != 0) {
                 mode = 1;
             }
             if (MsGetRamChrSummon(id) != 0) {

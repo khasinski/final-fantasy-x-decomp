@@ -637,12 +637,12 @@ s32 Ch_GetKeepFps(Chr *chr)
 
 void Ch_MotionSetHalf(s32 v)
 {
-    D_003038B8 = v;
+    g_ChrMotionHalf = v;
 }
 
 s32 Ch_MotionGetHalf(void)
 {
-    return D_003038B8;
+    return g_ChrMotionHalf;
 }
 
 s32 Ch_SeqFrame(Chr *chr);
@@ -664,13 +664,13 @@ void Ch_Anim(Chr *chr, s32 apply)
             Ch_IncrementFrame(chr);
             step = (chr->h760 * chr->h75C) >> 8;
             step = step * chr->w7EC / 0x1E00;
-            if (D_003038B8 != 0) {
+            if (g_ChrMotionHalf != 0) {
                 step /= 2;
             }
             goto apply; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         step = chr->h760;
-        if (D_003038B8 != 0) {
+        if (g_ChrMotionHalf != 0) {
             step /= 2;
         }
         chr->w74C += step;
@@ -698,7 +698,7 @@ void Ch_Anim(Chr *chr, s32 apply)
         }
         chr->h762 = step;
         Ch_SeqFrame(chr);
-        if (D_003038B8 != 0) {
+        if (g_ChrMotionHalf != 0) {
             step /= 2;
         }
         if (apply != 0) {

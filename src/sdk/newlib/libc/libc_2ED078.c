@@ -29,5 +29,5 @@ void func_002ED0E0(u8 *p, u32 n)
 
 W11Reent *func_002ED118(void)
 {
-    return D_005681A4;
+    return g_LibcImpurePtr;
 }

@@ -11,7 +11,7 @@
 #undef MsInsertInputCue
 
 extern char D_0056F6B0[];
-extern s8 D_00317306;
+extern s8 g_BtlSpecialKind;
 int yiDisposeAnimDObj(int a, int b);
 void yiSetRotTransDObj(int id, float *rot, float *tr);
 void Yn_SeaSetUvSpd(float x, float z);
@@ -119,7 +119,7 @@ int MsInsertCommandCue(int id, u8 *p, int a, int b, int c, int d, int e)
             }
         }
         if (found != 0) {
-            ent = D_00317690.entries;
+            ent = g_BtlCommandCue.entries;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
                 if (ent->f4 == 0) {
@@ -129,7 +129,7 @@ int MsInsertCommandCue(int id, u8 *p, int a, int b, int c, int d, int e)
             }
         }
         if ((b & 0xF0) != 0) {
-            ent = &D_00317690.entries[pos];
+            ent = &g_BtlCommandCue.entries[pos];
             for (i = pos; i < n; i++, ent++) {
                 if ((ent->f7 & 0xF0) == 0 || ent->f7 > b) {
                     pos = i;
@@ -140,7 +140,7 @@ int MsInsertCommandCue(int id, u8 *p, int a, int b, int c, int d, int e)
                 pos = i;
             }
         }
-        ent = D_00317690.entries;
+        ent = g_BtlCommandCue.entries;
         for (i = n; i > pos; i--) {
             BattleCommand *dst = &ent[i];
             BattleCommand *src = dst - 1;
@@ -148,7 +148,7 @@ int MsInsertCommandCue(int id, u8 *p, int a, int b, int c, int d, int e)
         }
         ch = MsGetChr(id);
         ch->fAA7++;
-        ent = &D_00317690.entries[pos];
+        ent = &g_BtlCommandCue.entries[pos];
         *ent = *(BattleCommand *)p;
         ent->f7 = b;
         ent->sub = c;
@@ -174,7 +174,7 @@ BattleCommand *MsGetCommandCue(void)
 
 int MsDeleteCommandCue(int id, int idx, int flag)
 {
-    BattleCommandQueue *tbl = &D_00317690;
+    BattleCommandQueue *tbl = &g_BtlCommandCue;
     int n = tbl->count;
     BtlChr *chr;
     int i;
@@ -206,7 +206,7 @@ int MsDeleteCommandCue(int id, int idx, int flag)
         }
         if (deleted > 0) {
             n--;
-            D_00318801 = n;
+            g_BtlCommandCueCount = n;
         }
         return deleted;
     }
@@ -216,7 +216,7 @@ int MsDeleteCommandCue(int id, int idx, int flag)
 int MsCleanCommandCue(int a, int b) {
     int sum = 0;
     int i;
-    for (i = D_00318801 - 1; i >= 0; i--) {
+    for (i = g_BtlCommandCueCount - 1; i >= 0; i--) {
         sum += MsDeleteCommandCue(a, i, b);
     }
     return sum;
@@ -227,7 +227,7 @@ BattleCommand *MsGetChrCommand(int id)
     BtlChr *c = MsGetChr(id);
 
     if (c->fAA5 != 0xFF) {
-        return &D_00317690.entries[c->fAA5];
+        return &g_BtlCommandCue.entries[c->fAA5];
     }
     return &c->f3EC;
 }
@@ -237,13 +237,13 @@ BattleCommand *MsGetChrCommand2(int id)
     BtlChr *c = MsGetChr(id);
 
     if (c->fAA5 != 0xFF) {
-        return &D_00317690.entries[c->fAA5];
+        return &g_BtlCommandCue.entries[c->fAA5];
     }
     return 0;
 }
 
 int MsExeComandCue(int id, int v) {
-    BattleCommandQueue *t = &D_00317690;
+    BattleCommandQueue *t = &g_BtlCommandCue;
     int r = 0;
     if (t->count > 0) {
         BtlChr *c = MsGetChr(id);
@@ -342,7 +342,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             }
         }
         if (found != 0) {
-            ent = (GsEnt8 *)D_003174A0.e;
+            ent = (GsEnt8 *)g_BtlInputCue.e;
             pos = 0;
             for (i = 0; i < n; i++, ent++) {
                 if (ent->f3 == 0) {
@@ -352,7 +352,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
             }
         }
         if ((a & 0xF0) != 0) {
-            ent = (GsEnt8 *)&D_003174A0.e[pos];
+            ent = (GsEnt8 *)&g_BtlInputCue.e[pos];
             for (i = pos; i < n; i++, ent++) {
                 if ((ent->f4 & 0xF0) == 0 || ent->f4 > a) {
                     pos = i;
@@ -363,13 +363,13 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
                 pos = i;
             }
         }
-        ent = (GsEnt8 *)D_003174A0.e;
+        ent = (GsEnt8 *)g_BtlInputCue.e;
         for (i = n; i > pos; i--) {
             ent[i] = ent[i - 1];
         }
         ch = MsGetChr(id);
         ch->fAA6++;
-        ent = (GsEnt8 *)&D_003174A0.e[pos];
+        ent = (GsEnt8 *)&g_BtlInputCue.e[pos];
         ent->f4 = a;
         ent->id = id;
         ent->f2 = b;
@@ -378,7 +378,7 @@ int MsInsertInputCue(int id, int a, int b, int c, int d, int e)
         if (c == 0) {
             ch->params.f31C = 0;
         }
-        D_003174A0.id = n + 1;
+        g_BtlInputCue.id = n + 1;
         return -1;
     }
     return 0;
@@ -394,8 +394,8 @@ GsEnt8 *MsGetInputCue(void)
 
 int MsDeleteInputCue(int id, int idx, int a2, int flag)
 {
-    Ent3174A0 *tbl = D_003174A0.e;
-    int n = D_003174A0.id;
+    Ent3174A0 *tbl = g_BtlInputCue.e;
+    int n = g_BtlInputCue.id;
     if (n > 0 && idx != 0xFF) {
         int act = 0;
         BtlChr *chr = MsGetChr(id);
@@ -436,7 +436,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
         }
         if (deleted > 0) {
             n -= deleted;
-            D_00318800 = n;
+            g_BtlInputCueCount = n;
         }
         if (act != 0) {
             MsActionRequest(id, 0xFF, 6, 0, 0, 0);
@@ -449,7 +449,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
 int MsCleanInputCue(int a, int b) {
     int sum = 0;
     int i;
-    for (i = D_00318800 - 1; i >= 0; i--) {
+    for (i = g_BtlInputCueCount - 1; i >= 0; i--) {
         sum += MsDeleteInputCue(a, i, 0, b);
     }
     return sum;
@@ -457,10 +457,10 @@ int MsCleanInputCue(int a, int b) {
 
 int MsExeInputCue(int id, int v) {
     int r = 0;
-    if (D_003174A0.id > 0) {
+    if (g_BtlInputCue.id > 0) {
         BtlChr *c = MsGetChr(id);
         if (c->fAA4 != 0xFF) {
-            Ent3174A0 *e = &D_003174A0.e[c->fAA4];
+            Ent3174A0 *e = &g_BtlInputCue.e[c->fAA4];
             if (e->b0 == id) {
                 e->b3 = v;
                 r = 1;
@@ -472,10 +472,10 @@ int MsExeInputCue(int id, int v) {
 
 int MsCheckTurnInputCue(int id) {
     int r = 0;
-    if (D_003174A0.id > 0) {
+    if (g_BtlInputCue.id > 0) {
         BtlChr *c = MsGetChr(id);
         if (c->fAA4 != 0xFF) {
-            Ent3174A0 *e = &D_003174A0.e[c->fAA4];
+            Ent3174A0 *e = &g_BtlInputCue.e[c->fAA4];
             if (e->b0 == id) {
                 r = e->b2 != 0;
             }
@@ -526,13 +526,13 @@ void MsBattleSpecialInit(int mode)
     Blk662D28 *p;
     int i;
 
-    D_00662D28 = 0;
+    g_BtlSpecialMem = 0;
     switch (mode) {
     case 1:
         func_0019D0B0();
         func_0019D0B8();
         p = user_malloc(0x870, 5, D_0056F6B0, -1);
-        D_00662D28 = p;
+        g_BtlSpecialMem = p;
         p->f838 = 0.002f;
         p->up = 0;
         p->f854 = 0;
@@ -559,13 +559,13 @@ void MsBattleSpecialInit(int mode)
         break;
     case 2:
         p = user_malloc(0x870, 5, D_0056F6B0, -1);
-        D_00662D28 = p;
+        g_BtlSpecialMem = p;
         p->up = 0;
         p->f844 = 0;
         break;
     case 3:
         p = user_malloc(0x870, 5, D_0056F6B0, -1);
-        D_00662D28 = p;
+        g_BtlSpecialMem = p;
         p->up = 0;
         p->f844 = 0;
         break;
@@ -580,27 +580,27 @@ void MsBattleSpecialFree(void) {
     switch (D_003172F0.f16) {
     case 1:
         MsScreenResetShake(0);
-        MsSetNormalUpVector(D_00662D28->up);
-        user_free(D_00662D28, 5);
-        D_00662D28 = 0;
+        MsSetNormalUpVector(g_BtlSpecialMem->up);
+        user_free(g_BtlSpecialMem, 5);
+        g_BtlSpecialMem = 0;
         break;
     case 2:
         Yn_SeaResetMatrix();
-        MsSetNormalUpVector(D_00662D28->up);
-        user_free(D_00662D28, 5);
-        D_00662D28 = 0;
+        MsSetNormalUpVector(g_BtlSpecialMem->up);
+        user_free(g_BtlSpecialMem, 5);
+        g_BtlSpecialMem = 0;
         break;
     case 3:
         Yn_SeaResetMatrix();
-        MsSetNormalUpVector(D_00662D28->up);
-        user_free(D_00662D28, 5);
-        D_00662D28 = 0;
+        MsSetNormalUpVector(g_BtlSpecialMem->up);
+        user_free(g_BtlSpecialMem, 5);
+        g_BtlSpecialMem = 0;
         break;
     }
     D_003172F0.f16 = 0;
 }
 
-#define SP D_00662D28
+#define SP g_BtlSpecialMem
 
 void MsBattleSpecial(void)
 {
@@ -616,7 +616,7 @@ void MsBattleSpecial(void)
     int i;
     float f22, f23, f21, f25;
 
-    switch (D_00317306) {
+    switch (g_BtlSpecialKind) {
     case 1:
         ch = MsGetChrHandle(0x17);
         handle = Yn_PSimGetHandle(0);
@@ -765,7 +765,7 @@ void MsBattleSpecial(void)
         MsGetChr(0x14);
         ch = MsGetChrHandle(0x14);
         if (ch != 0) {
-            MsSpecialSeaMatrix(ch, 0xE, D_00662D28);
+            MsSpecialSeaMatrix(ch, 0xE, g_BtlSpecialMem);
         }
         Yn_SeaSetUvSpd(0.0f, 6.0f);
         break;
@@ -773,7 +773,7 @@ void MsBattleSpecial(void)
         MsGetChr(0x14);
         ch = MsGetChrHandle(0x14);
         if (ch != 0) {
-            MsSpecialSeaMatrix(ch, 5, D_00662D28);
+            MsSpecialSeaMatrix(ch, 5, g_BtlSpecialMem);
         }
         Yn_SeaSetUvSpd(0.0f, 6.0f);
         break;
@@ -797,7 +797,7 @@ void MsSpecialChrMatrix(float *rot, float unused)
     float ang;
     int i;
 
-    if (D_00662D28 != 0) {
+    if (g_BtlSpecialMem != 0) {
         for (i = 0; i < 31; i++) {
             BtlChr *c = MsGetChr(i);
             Chr *ch = c->chr;
@@ -807,7 +807,7 @@ void MsSpecialChrMatrix(float *rot, float unused)
                 continue;
             }
             Ch_GetPos(ch, &pos[0], &pos[1], &pos[2]);
-            m = D_00662D28->chrMatrix[i];
+            m = g_BtlSpecialMem->chrMatrix[i];
             sceVu0UnitMatrix(tmp);
             MsRotMatrixZ(tmp, tmp, rot[2]);
             MsRotMatrixX(tmp, tmp, rot[0]);
@@ -832,25 +832,25 @@ void MsSpecialChrMatrix(float *rot, float unused)
 void MsTransSpPos(int a, float *pos) {
     float mat[16];
 
-    switch (D_00317306) {
+    switch (g_BtlSpecialKind) {
     case 1:
         sceVu0UnitMatrix(mat);
-        pos[1] -= D_00662D28->f844;
+        pos[1] -= g_BtlSpecialMem->f844;
         if (a != 0) {
-            MsRotMatrixX(mat, mat, -D_00662D28->f800);
-            MsRotMatrixZ(mat, mat, -D_00662D28->f808);
+            MsRotMatrixX(mat, mat, -g_BtlSpecialMem->f800);
+            MsRotMatrixZ(mat, mat, -g_BtlSpecialMem->f808);
         } else {
-            MsRotMatrixZ(mat, mat, D_00662D28->f808);
-            MsRotMatrixX(mat, mat, D_00662D28->f800);
+            MsRotMatrixZ(mat, mat, g_BtlSpecialMem->f808);
+            MsRotMatrixX(mat, mat, g_BtlSpecialMem->f800);
         }
         MsApplyMatrix(pos, mat, pos);
         break;
     case 2:
     case 3:
-        D_00662D28->mat7C0[12] = 0.0f;
-        D_00662D28->mat7C0[13] = 0.0f;
-        D_00662D28->mat7C0[14] = 0.0f;
-        MsApplyMatrix(pos, D_00662D28->mat7C0, pos);
+        g_BtlSpecialMem->mat7C0[12] = 0.0f;
+        g_BtlSpecialMem->mat7C0[13] = 0.0f;
+        g_BtlSpecialMem->mat7C0[14] = 0.0f;
+        MsApplyMatrix(pos, g_BtlSpecialMem->mat7C0, pos);
         break;
     }
 }
@@ -859,7 +859,7 @@ void MsSpCameraProcess(float *at, float *eye, V2Vec4 *up) {
     if (D_0031941C != 0) {
         MsTransSpPos(0, at);
         MsTransSpPos(0, eye);
-        D_00662D28->up = &up->vec;
+        g_BtlSpecialMem->up = &up->vec;
         MsSetNormalUpVector(&up->vec);
         MsTransSpPos(0, up->f);
     }

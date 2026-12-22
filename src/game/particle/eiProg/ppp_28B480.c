@@ -62,7 +62,7 @@ void KeLnsAttach_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
         if (msg->idx == 0xFFFF) {
             w->anim = 0;
         } else {
-            p = D_006A3924->tbl + msg->idx;
+            p = g_PppCurrentHeapMgr->tbl + msg->idx;
             if (p != w->anim) {
                 w->anim = p;
                 w->cursor.elapsed = (*p)->frames[0].duration;
@@ -102,7 +102,7 @@ void KeLnsLine_Msg(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx) {
         if (msg->draw.animation.idx == 0xFFFF) {
             w->anim = 0;
         } else {
-            p = D_006A3924->tbl + msg->draw.animation.idx;
+            p = g_PppCurrentHeapMgr->tbl + msg->draw.animation.idx;
             if (p != w->anim) {
                 KeLnsLine_SetShp(w, p, msg->seed);
             }
@@ -147,7 +147,7 @@ void KeLnsStretch_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
         if (msg->idx == 0xFFFF) {
             w->anim = 0;
         } else {
-            p = D_006A3924->tbl + msg->idx;
+            p = g_PppCurrentHeapMgr->tbl + msg->idx;
             if (p != w->anim) {
                 KeLnsAttach_SetShp(w, p);
             }
@@ -187,7 +187,7 @@ void KeLnsScale_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
         if (msg->idx == 0xFFFF) {
             w->anim = 0;
         } else {
-            p = D_006A3924->tbl + msg->idx;
+            p = g_PppCurrentHeapMgr->tbl + msg->idx;
             if (p != w->anim) {
                 w->anim = p;
                 w->cursor.elapsed = (*p)->frames[0].duration;
@@ -238,7 +238,7 @@ void pppKeLnsLpTDraw(ScriptWork *base, ParticleLensSampleMessage *msg, T6_PrEnt 
     v[3] = 1.0f;
     sceVu0ApplyMatrix(v, base->m50, v);
     sceVu0ScaleVector(w->projected.vector, v, 1.0f / v[3]);
-    w->projected.stamped.frame = D_0036F1F0.u.head.frame;
+    w->projected.stamped.frame = g_pppOtList.u.head.frame;
 }
 
 
@@ -273,7 +273,7 @@ void pppKeLnsLpTOtDraw(void *context, int index, int frame)
 
     /* DEBT(ORDER): separate the slot base from the incoming pointer for rectangle load scheduling. */
     __asm__("" : "+r"(w));
-    if (w->projected.stamped.frame != D_0036F1F0.u.head.frame) {
+    if (w->projected.stamped.frame != g_pppOtList.u.head.frame) {
         w->work.basis.offset.intensity = 0.0f;
         return;
     }
@@ -367,13 +367,13 @@ void pppKeLnsLpTCon(ScriptWork *base, T6_PrEnt *ctx) {
     KeLnsLens_InitBasis(&w->work);
     w->work.direction.angularLimit = 0.0f;
     w->work.range = 0.0f;
-    w->work.phase = D_003730E4;
+    w->work.phase = g_KeLnsLpTPhaseCounter;
     w->sampleWidth = 0;
     w->sampleHeight = 0;
     w->work.intervalMinusOne = 2;
-    pppCallbackListAdd(&D_0036F1F0, &w->node, pppKeLnsLpTOtDraw, w);
-    w->projected.stamped.frame = ~D_0036F1F0.u.head.frame;
-    D_003730E4++;
+    pppCallbackListAdd(&g_pppOtList, &w->node, pppKeLnsLpTOtDraw, w);
+    w->projected.stamped.frame = ~g_pppOtList.u.head.frame;
+    g_KeLnsLpTPhaseCounter++;
 }
 
 void pppKeLnsLpTCon2(ScriptWork *base, T6_PrEnt *ctx) {
@@ -384,7 +384,7 @@ void pppKeLnsLpTCon2(ScriptWork *base, T6_PrEnt *ctx) {
 }
 
 void pppKeLnsLpTDes(ScriptWork *base, T6_PrEnt *ctx) {
-    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleLensEmitter, base, ctx, 0)->node);
+    pppCallbackListRemove(&g_pppOtList, &SLOT_WORK(ParticleLensEmitter, base, ctx, 0)->node);
 }
 
 void KeLnsAttachOt_Update(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ctx)
@@ -419,11 +419,11 @@ void KeLnsAttachOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleAttachEmitter *w = SLOT_WORK(ParticleAttachEmitter, base, ctx, 0);
 
     func_0027FF00(&w->work);
-    pppCallbackListAdd(&D_0036F1F0, &w->node, KeLnsAttachOt_Draw, w);
+    pppCallbackListAdd(&g_pppOtList, &w->node, KeLnsAttachOt_Draw, w);
 }
 
 void KeLnsAttachOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
-    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleAttachEmitter, base, ctx, 0)->node);
+    pppCallbackListRemove(&g_pppOtList, &SLOT_WORK(ParticleAttachEmitter, base, ctx, 0)->node);
 }
 
 void KeLnsLineOt_Update(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
@@ -461,11 +461,11 @@ void KeLnsLineOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
 
     KeLnsLine_Init(&w->slot);
     w->slot.count = 4;
-    pppCallbackListAdd(&D_0036F1F0, &w->node, KeLnsLineOt_Draw, w);
+    pppCallbackListAdd(&g_pppOtList, &w->node, KeLnsLineOt_Draw, w);
 }
 
 void KeLnsLineOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
-    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleLineEmitter, base, ctx, 0)->node);
+    pppCallbackListRemove(&g_pppOtList, &SLOT_WORK(ParticleLineEmitter, base, ctx, 0)->node);
 }
 
 void KeLnsStretchOt_Update(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
@@ -505,11 +505,11 @@ void KeLnsStretchOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleTimedEmitter *w = SLOT_WORK(ParticleTimedEmitter, base, ctx, 0);
 
     func_00280168(&w->draw.work);
-    pppCallbackListAdd(&D_0036F1F0, &w->draw.node, KeLnsStretchOt_Draw, w);
+    pppCallbackListAdd(&g_pppOtList, &w->draw.node, KeLnsStretchOt_Draw, w);
 }
 
 void KeLnsStretchOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
-    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleTimedEmitter, base, ctx, 0)->draw.node);
+    pppCallbackListRemove(&g_pppOtList, &SLOT_WORK(ParticleTimedEmitter, base, ctx, 0)->draw.node);
 }
 
 void KeLnsScaleOt_Update(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
@@ -549,11 +549,11 @@ void KeLnsScaleOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleAxisEmitter *w = SLOT_WORK(ParticleAxisEmitter, base, ctx, 0);
 
     func_002803A8(&w->draw.work);
-    pppCallbackListAdd(&D_0036F1F0, &w->draw.node, KeLnsScaleOt_Draw, w);
+    pppCallbackListAdd(&g_pppOtList, &w->draw.node, KeLnsScaleOt_Draw, w);
 }
 
 void KeLnsScaleOt_Des(ScriptWork *base, T6_PrEnt *ctx) {
-    pppCallbackListRemove(&D_0036F1F0, &SLOT_WORK(ParticleAxisEmitter, base, ctx, 0)->draw.node);
+    pppCallbackListRemove(&g_pppOtList, &SLOT_WORK(ParticleAxisEmitter, base, ctx, 0)->draw.node);
 }
 
 typedef struct ParticleLensDeltaKey {
@@ -590,7 +590,7 @@ void KeLnsLens_DeltaCon(ScriptWork *base, T6_PrEnt *ctx) {
 }
 
 /* A missing target uses the shared scratch address as a sentinel. */
-#define PARTICLE_NO_TARGET ((void *)&D_006EA450)
+#define PARTICLE_NO_TARGET ((void *)&g_KeLensDummy)
 
 #define PARTICLE_BIND_TARGET(dst, ref) \
     { \
@@ -854,7 +854,7 @@ typedef struct ParticleRotationWork {
     IVec4 previous;
 } ParticleRotationWork;
 
-extern u_long128 D_003730A0;
+extern u_long128 g_KeMatTranslateRowIdentity;
 
 void pppKeMatSN(ScriptWork *base, const void *unused, T6_PrEnt *ctx) {
     IVec4 t;
@@ -873,7 +873,7 @@ void pppKeMatSN(ScriptWork *base, const void *unused, T6_PrEnt *ctx) {
     t.z -= z;
     d->previous.z = z;
     pppGetRotMatrixXYZ(d->rotation, &t.x);
-    d->rotation[3].ul128 = D_003730A0;
+    d->rotation[3].ul128 = g_KeMatTranslateRowIdentity;
 }
 
 void pppKeMatSNCon(ScriptWork *base, T6_PrEnt *ctx) {
@@ -930,7 +930,7 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     }
     buf = (ParticleClutBuffer *)op_spr_alloc(sizeof(ParticleClutBuffer));
     {
-        ParticleClutSteps *src = &D_00373060;
+        ParticleClutSteps *src = &g_KeMdlClutSteps;
         register u_long128 q __asm__("$2"); /* DEBT(REG): load both palette stride quadwords through v0. */
         T6_LtRes *e;
         float f0;
@@ -949,7 +949,7 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
         __asm__("" : "+r"(key) : "r"(pos) : "memory");
         col0 = key->endColor;
         buf->steps.quad[1] = q;
-        e = &D_006A3924->res[idx];
+        e = &g_PppCurrentHeapMgr->res[idx];
         {
             u64 packed = ((u64)e->tex0Hi << 32) | (u64)e->tex0Lo;
             __builtin_memcpy(&tex0, &packed, sizeof(tex0));
@@ -960,7 +960,7 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
             pos = -PARTICLE_CLUT_COUNT;
         }
         pos += PARTICLE_CLUT_COUNT;
-        dst = buf->colors + ((pos & (PARTICLE_CLUT_COUNT - PARTICLE_CLUT_BLOCK)) + D_00373080[pos & (PARTICLE_CLUT_BLOCK - 1)]);
+        dst = buf->colors + ((pos & (PARTICLE_CLUT_COUNT - PARTICLE_CLUT_BLOCK)) + g_KeMdlClutBlockOfs[pos & (PARTICLE_CLUT_BLOCK - 1)]);
         for (i = pos; i < PARTICLE_CLUT_COUNT; i++) {
             *dst = col1;
             dst += buf->steps.step[i & (PARTICLE_CLUT_BLOCK - 1)];

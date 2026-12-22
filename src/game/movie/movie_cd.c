@@ -6,12 +6,12 @@
 #include "ffx/movie_work.h"
 
 void *MovieGetCdModeTable(void) {
-    return D_0030DCE0;
+    return g_MovieCdModeTable;
 }
 
 void sa_read_flag_init(void) {
-    D_00591EC0 = 0;
-    D_00591EC4 = 0;
+    g_MovieCdCbStatus = 0;
+    g_MovieCdError = 0;
 }
 
 int CdDiscWait(S58FE54 *s)
@@ -20,7 +20,7 @@ int CdDiscWait(S58FE54 *s)
         return 0;
     }
     if (sceCdStatus() == 1) {
-        D_00591EB0 = 1;
+        g_MovieCdReadPending = 1;
         audioStop(s);
         for (;;) {
             if (sceCdDiskReady(1) == 2) {
@@ -56,11 +56,11 @@ int CdOpenCheck_sub(int a)
     return 1;
 }
 
-extern s32 D_00591EB4;
-extern s32 D_00591EB8;
-extern s32 D_00591EBC;
-extern char D_0056B800[];
-extern char D_0056B810[];
+extern s32 g_MovieCdReqBuf;
+extern s32 g_MovieCdLastSectorBuf;
+extern s32 g_MovieCdReqMode;
+extern char g_MovieAssertCdFdValid[];
+extern char g_MovieCdSrcFileName[];
 int hd_file_read_no_wait(int unused, char *buf, int size, int i, int fd);
 struct R7CdMode;
 int sceCdRead(int lbn, int sectors, void *buf, struct R7CdMode *mode);
@@ -68,26 +68,26 @@ int sceCdBreak(void);
 
 void CdReadSectors(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
 {
-    D_00591EB4 = buf;
-    D_00591EBC = (int)mode;
-    D_00591EA0 = lsn;
-    D_00591EA8 = sectors;
-    if (D_00591EB0 == 0) {
-        if (lsn == D_00591EA4 + D_00591EAC - 1) {
+    g_MovieCdReqBuf = buf;
+    g_MovieCdReqMode = (int)mode;
+    g_MovieCdReqLsn = lsn;
+    g_MovieCdReqSectors = sectors;
+    if (g_MovieCdReadPending == 0) {
+        if (lsn == g_MovieCdLastLsn + g_MovieCdLastSectors - 1) {
             FlushCache(0);
-            __builtin_memcpy((void *)buf, (void *)D_00591EB8, 0x800);
+            __builtin_memcpy((void *)buf, (void *)g_MovieCdLastSectorBuf, 0x800);
             buf += 0x800;
             sectors -= 1;
             lsn++;
         }
     }
-    D_00591EAC = sectors;
-    D_00591EB0 = 1;
-    D_00591EA4 = lsn;
+    g_MovieCdLastSectors = sectors;
+    g_MovieCdReadPending = 1;
+    g_MovieCdLastLsn = lsn;
     if (s->b5075D != 0) {
-        D_00591EB8 = buf + ((sectors - 1) << 11);
+        g_MovieCdLastSectorBuf = buf + ((sectors - 1) << 11);
         if (s->w50544 < 0) {
-            movie_err(D_0056B800, D_0056B810, 0xC2);
+            movie_err(g_MovieAssertCdFdValid, g_MovieCdSrcFileName, 0xC2);
         }
         hd_file_read_no_wait(lsn, (char *)buf, sectors << 11, s->b50764, s->w50544);
     } else {
@@ -98,9 +98,9 @@ void CdReadSectors(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
             for (cnt = 0; cnt < 60; cnt++) {
                 if (sceCdDiskReady(1) == 2) {
                     sa_read_flag_init();
-                    D_00591EB8 = buf + ((sectors - 1) << 11);
-                    D_00591EC0 = 0;
-                    if (D_00591EC4 == 0) {
+                    g_MovieCdLastSectorBuf = buf + ((sectors - 1) << 11);
+                    g_MovieCdCbStatus = 0;
+                    if (g_MovieCdError == 0) {
                         FlushCache(0);
                         if (sceCdRead(lsn, sectors, (void *)buf, (struct R7CdMode *)mode) == 1) {
                             return;
@@ -129,15 +129,15 @@ int MovieCdRead(int a, int size, int c, S58FE54 *s)
     } else {
         m = n;
     }
-    D_00591EB0 = 1;
-    CdReadSectors(a, m, c, D_0030DCE0, s);
+    g_MovieCdReadPending = 1;
+    CdReadSectors(a, m, c, g_MovieCdModeTable, s);
     hdd_MovieDiscWait(0, s);
     return 1;
 }
 
 void MovieCdCallback(int a) {
-    D_00591EC0 = a;
-    D_00591EC4 = sceCdGetError();
+    g_MovieCdCbStatus = a;
+    g_MovieCdError = sceCdGetError();
 }
 
 CdCallback MovieCdSetCallback(CdCallback cb) {
@@ -145,23 +145,23 @@ CdCallback MovieCdSetCallback(CdCallback cb) {
 }
 
 int MovieCdGetReadStatus(void) {
-    if (D_00591EC4 == 0) {
-        return D_00591EC0 == 1 ? 0 : -1;
+    if (g_MovieCdError == 0) {
+        return g_MovieCdCbStatus == 1 ? 0 : -1;
     }
-    return D_00591EC4;
+    return g_MovieCdError;
 }
 
 int movieOpenCd(S58FE54 *s)
 {
-    D_00591E9C = 0;
-    D_00591EA0 = 0;
-    D_00591EA4 = 0;
-    D_00591EA8 = 0;
-    D_00591EAC = 0;
-    D_00591EB0 = 1;
+    g_MovieCdSectorRemain = 0;
+    g_MovieCdReqLsn = 0;
+    g_MovieCdLastLsn = 0;
+    g_MovieCdReqSectors = 0;
+    g_MovieCdLastSectors = 0;
+    g_MovieCdReadPending = 1;
     sa_read_flag_init();
-    D_00591E78[0] = s->w506E4;
-    D_00591E78[1] = s->w506E8;
+    g_MovieCdReadPos[0] = s->w506E4;
+    g_MovieCdReadPos[1] = s->w506E8;
     if (s->b5075D != 0) {
         return movie_hdd_file_open(s->b50764, s->w506E4);
     }
@@ -172,23 +172,23 @@ int hdd_StreamRead(int n, u8 *buf, int *out, S58FE54 *s)
 {
     int sectors;
 
-    if (D_00591E9C != 0) {
+    if (g_MovieCdSectorRemain != 0) {
         int tmp = n + 0x800;
-        *out = 0x800 - D_00591E9C;
-        n = tmp - D_00591E9C;
-        D_00591E78[0]--;
+        *out = 0x800 - g_MovieCdSectorRemain;
+        n = tmp - g_MovieCdSectorRemain;
+        g_MovieCdReadPos[0]--;
     } else {
         *out = 0;
     }
     sectors = n / 0x800;
     if (n & 0x7FF) {
-        D_00591E9C = 0x800 - (n % 0x800);
+        g_MovieCdSectorRemain = 0x800 - (n % 0x800);
         sectors++;
     } else {
-        D_00591E9C = 0;
+        g_MovieCdSectorRemain = 0;
     }
-    CdReadSectors(D_00591E78[0], sectors, (int)buf, D_0030DCE0, s);
-    D_00591E78[0] += sectors;
+    CdReadSectors(g_MovieCdReadPos[0], sectors, (int)buf, g_MovieCdModeTable, s);
+    g_MovieCdReadPos[0] += sectors;
     return 1;
 }
 
@@ -205,7 +205,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
         for (;;) {
             sceIoctl(s->w50544, 1, &st);
             if (st == 0) {
-                D_00591EB0 = 0;
+                g_MovieCdReadPending = 0;
                 return 1;
             }
             movie_wait();
@@ -224,15 +224,15 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
             while (cnt < 0x96) {
                 int r = MovieCdGetReadStatus();
                 if (r == 0) {
-                    D_00591EB0 = 0;
+                    g_MovieCdReadPending = 0;
                     return 1;
                 }
                 if (r != -1) {
                     cnt = 0;
                     sa_read_flag_init();
-                    D_00591EB0 = 1;
+                    g_MovieCdReadPending = 1;
                     CdDiscWait(s);
-                    CdReadSectors(D_00591EA0, D_00591EA8, D_00591EB4, D_0030DCE8, s);
+                    CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, D_0030DCE8, s);
                 }
                 movie_wait();
                 if (a0 != 0) {
@@ -245,7 +245,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
                 }
                 cnt++;
             }
-            CdReadSectors(D_00591EA0, D_00591EA8, D_00591EB4, D_0030DCE8, s);
+            CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, D_0030DCE8, s);
         }
     }
 }
@@ -253,11 +253,11 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
 int hdd_DiskChangedCached(S58FE54 *s)
 {
     if (s->b5075D != 0) {
-        return D_00591EB0;
+        return g_MovieCdReadPending;
     }
     if (MovieCdGetReadStatus() != 0) {
         return 1;
     }
-    D_00591EB0 = 0;
+    g_MovieCdReadPending = 0;
     return 0;
 }

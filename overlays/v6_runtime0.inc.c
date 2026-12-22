@@ -68,7 +68,7 @@ void V6_RT0_FN_INIT_DECL(OvlR6Obj *o);
 #ifdef V6_RT0_FN_SHUTDOWN
 void V6_RT0_FN_SHUTDOWN(void)
 {
-    V6MirrorState *d = &D_00764990;
+    V6MirrorState *d = &g_OpRuntimeState;
 
     D_0054D5E8[1] = 0;
     d->b11 = 0;

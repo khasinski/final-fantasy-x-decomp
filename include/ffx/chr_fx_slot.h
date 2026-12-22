@@ -4,18 +4,18 @@
 #include "common.h"
 
 /* c_1008D8: 8-byte rodata strings (resource-name suffixes: "skl", ...) */
-extern char D_00568F60[];
-extern char D_00568F68[];
-extern char D_00568F70[];
-extern char D_00568F78[];
-extern char D_00568F80[];
-extern char D_00568F88[];
-extern char D_00568F90[];
+extern char g_ChrDbNameSkl[];
+extern char g_ChrDbNamePc[];
+extern char g_ChrDbNameMon[];
+extern char g_ChrDbNameNpc[];
+extern char g_ChrDbNameSum[];
+extern char g_ChrDbNameWep[];
+extern char g_ChrDbNameObj[];
 
 s32 Ch_SetMotionSeq(Chr *chr, void *arg, s32 id, s32 x, s32 y);
 
 /* c_126830 */
-extern char D_0056A420[];
+extern char g_AtelChNDataDisposeFmt[];
 u32 AtelGetBindMaskStatus(void);
 void Atel_SetBindMask(int id); /* v0: was u16; the asm compares and divides it signed */
 int Ch_DataReadSync(int chr);
@@ -44,7 +44,7 @@ typedef struct OpVec3 {
 
 extern char D_00569C80[]; /* "src/main/mem.c" */
 
-/* c_117E18: 16-byte screen-effect slot of D_005803D8[5] (fades / ramps). DEBT(NAME): guessed names */
+/* c_117E18: 16-byte screen-effect slot of g_SgFxSlots[5] (fades / ramps). DEBT(NAME): guessed names */
 typedef struct FxSlot {
     u8 kind;
     u8 b1;
@@ -56,7 +56,7 @@ typedef struct FxSlot {
     s16 hA;
     u8 pad0C[4];
 } FxSlot;
-extern GsDmaPkt D_0057F7D0[];
+extern GsDmaPkt g_SgDrawEnvPacket[];
 void Sg_GsStart(void);
 void Sg_GsEnd(void);
 void Sg_GsTEST(int a, int b, int c, int d, int e, int f, int g, int h);
@@ -80,15 +80,15 @@ typedef struct HdlRec {
 typedef struct RelEnt { u8 pad00[8]; s32 w8; s32 wC; } RelEnt;
 typedef struct RelObj { s32 w0; u16 h4; u16 h6; u16 h8; u16 hA; s32 wC; s32 w10; } RelObj;
 typedef struct RelTop { struct RelTop *self; s32 count; s32 w8; RelObj *objs; } RelTop;
-extern HdlRec D_0057DAD8[100];
-extern char D_005693F0[], D_00569400[], D_00569410[], D_00569420[];
+extern HdlRec g_ChrSequences[100];
+extern char g_ChrAssertAddMseqFunc[], g_ChrAssertMseqErrMsg[], g_ChrAssertAddMgrpFunc[], g_ChrAssertMgrpErrMsg[];
 void SG_AddSequence(RelObj *src, s32 arg);
 void Ch_RelObjRelocate(RelObj *o, s32 d);
 void SG_RelocateGroup(int top);
 void SG_RemoveSequence(RelObj *src);
 s32 SG_FindMotionGroup(int a, int b, int c);
 void SG_RemoveMotionGroup(s32 w);
-extern HdlRec *D_0057E2A8;
+extern HdlRec *g_ChrSequenceHead;
 void Ch_SeqLink(void);
 
 /* GS upload and save-block helpers */
@@ -124,8 +124,8 @@ ChrTimView *Ch_TimGetView(ChrTimView *out);
 void func_002EA328(s32 status) __attribute__((noreturn)); /* never returns: the error exit */
 
 /* c_111500 */
-extern Handle *D_0057F450[]; /* DEBT(TYPE): second pointer table of handles, sorted by Cache_SortSweepList */
-extern char D_00569658[], D_005696C8[], D_005696F0[], D_005696F8[], D_00569700[];
+extern Handle *g_CacheSweepList[]; /* DEBT(TYPE): second pointer table of handles, sorted by Cache_SortSweepList */
+extern char g_CacheAssertModuleName[], D_005696C8[], D_005696F0[], D_005696F8[], D_00569700[];
 char *ch_create_name(int v);
 void Cache_SortSweepList(int n, int desc);
 
@@ -148,12 +148,12 @@ void Sg_MemErrMCB(R0Blk *blk, char *msg, int c);
 
 /* c_101B70: character pool setup */
 ChrSlotData *func_00100178(int i, int a, int b);
-extern u8 D_00569338[];
+extern u8 g_ChrWorkLabel[];
 void Ch_Allocate_InitAll(int n);
 void ChN_DisposeSystemMGRP(int, int);
 int Sg_CacheDisposeChr(int);
 int ch_create_chrname(int id);
-extern char D_005692A0[], D_005692B8[];
+extern char g_ChrAssertDisposeFunc[], g_ChrAssertDisposeMsg[];
 int ChN_DataDispose(int id, int quiet);
 
 /* c_102B98 */

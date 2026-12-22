@@ -16,10 +16,10 @@ enum {
     SIF_RPC_PACKET_COUNT = 32
 };
 
-extern int D_00568DF0;
-extern SifRpcPkt D_00792540[SIF_RPC_PACKET_COUNT];
-extern SifRpcPkt D_00792D40[SIF_RPC_PACKET_COUNT];
-extern SifRpcPkt D_00793540[SIF_RPC_PACKET_COUNT];
+extern int g_SceSifRpcInitFlag;
+extern SifRpcPkt g_SifRpcPktTable[SIF_RPC_PACKET_COUNT];
+extern SifRpcPkt g_SifRpcRdataTable[SIF_RPC_PACKET_COUNT];
+extern SifRpcPkt g_SifRpcClientTable[SIF_RPC_PACKET_COUNT];
 void sceSifSetReg(u32, int);
 void _request_end(void *packet, void *context);
 void _request_rdata(void *packet, void *context);
@@ -28,34 +28,34 @@ void _request_call(void *packet, void *context);
 
 void sceSifInitRpc(int unused) {
     DIntr();
-    if (D_00568DF0 != 0) {
+    if (g_SceSifRpcInitFlag != 0) {
         EIntr();
         return;
     }
-    D_00568DF0 = 1;
+    g_SceSifRpcInitFlag = 1;
     EIntr();
     sceSifInitCmd();
     DIntr();
-    D_00793D40.pkt_table = (SifRpcPkt *)((int)D_00792540 | 0x20000000);
-    D_00793D40.pkt_table_len = SIF_RPC_PACKET_COUNT;
-    D_00793D40.unused0C = 0;
-    D_00793D40.unused10 = 0;
-    D_00793D40.rdata_table = (SifRpcPkt *)((int)D_00792D40 | 0x20000000);
-    D_00793D40.rdata_table_len = SIF_RPC_PACKET_COUNT;
-    D_00793D40.client_table = (SifRpcPkt *)((int)D_00793540 | 0x20000000);
-    D_00793D40.client_table_len = SIF_RPC_PACKET_COUNT;
-    D_00793D40.rdata_table_idx = 0;
-    D_00793D40.pid = 1;
-    sceSifAddCmdHandler(SIF_RPC_END, _request_end, &D_00793D40);
-    sceSifAddCmdHandler(SIF_RPC_BIND, _request_bind, &D_00793D40);
-    sceSifAddCmdHandler(SIF_RPC_CALL, _request_call, &D_00793D40);
-    sceSifAddCmdHandler(SIF_RPC_OTHER_DATA, _request_rdata, &D_00793D40);
+    g_SifRpcState.pkt_table = (SifRpcPkt *)((int)g_SifRpcPktTable | 0x20000000);
+    g_SifRpcState.pkt_table_len = SIF_RPC_PACKET_COUNT;
+    g_SifRpcState.unused0C = 0;
+    g_SifRpcState.unused10 = 0;
+    g_SifRpcState.rdata_table = (SifRpcPkt *)((int)g_SifRpcRdataTable | 0x20000000);
+    g_SifRpcState.rdata_table_len = SIF_RPC_PACKET_COUNT;
+    g_SifRpcState.client_table = (SifRpcPkt *)((int)g_SifRpcClientTable | 0x20000000);
+    g_SifRpcState.client_table_len = SIF_RPC_PACKET_COUNT;
+    g_SifRpcState.rdata_table_idx = 0;
+    g_SifRpcState.pid = 1;
+    sceSifAddCmdHandler(SIF_RPC_END, _request_end, &g_SifRpcState);
+    sceSifAddCmdHandler(SIF_RPC_BIND, _request_bind, &g_SifRpcState);
+    sceSifAddCmdHandler(SIF_RPC_CALL, _request_call, &g_SifRpcState);
+    sceSifAddCmdHandler(SIF_RPC_OTHER_DATA, _request_rdata, &g_SifRpcState);
     EIntr();
     if (sceSifGetReg(0x80000002) != 0) {
         return;
     }
-    (D_00792540 + 1)->header.opt = 1;
-    sceSifSendCmd(SIF_CMD_INIT, D_00792540 + 1, sizeof(SifCmdHeader), 0, 0, 0);
+    (g_SifRpcPktTable + 1)->header.opt = 1;
+    sceSifSendCmd(SIF_CMD_INIT, g_SifRpcPktTable + 1, sizeof(SifCmdHeader), 0, 0, 0);
     while (sceSifGetSreg(0) == 0)
         ;
     sceSifSetReg(0x80000002, 1);
@@ -63,7 +63,7 @@ void sceSifInitRpc(int unused) {
 
 void sceSifExitRpc(void) {
     sceSifExitCmd();
-    D_00568DF0 = 0;
+    g_SceSifRpcInitFlag = 0;
 }
 
 SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd) {
@@ -160,7 +160,7 @@ int sceSifGetOtherData(SifClientData *cd, void *src, void *dst, int size, int mo
     SifRpcPkt *pkt;
     SemaParam sema;
 
-    pkt = _sceRpcGetPacket(&D_00793D40);
+    pkt = _sceRpcGetPacket(&g_SifRpcState);
     if (pkt == 0) {
         return -1;
     }
@@ -246,7 +246,7 @@ int sceSifBindRpc(SifClientData *cd, u32 sid, int mode) {
 
     cd->command = 0;
     cd->serve = 0;
-    pkt = _sceRpcGetPacket(&D_00793D40);
+    pkt = _sceRpcGetPacket(&g_SifRpcState);
     if (pkt == 0) {
         return -1;
     }
@@ -312,7 +312,7 @@ int sceSifCallRpc(SifClientData *cd, int rpc, int mode, void *send, int ssize, v
     s32 rpc_id;
     void *serve;
 
-    pkt = _sceRpcGetPacket(&D_00793D40);
+    pkt = _sceRpcGetPacket(&g_SifRpcState);
     if (pkt == 0) {
         return -1;
     }
@@ -403,13 +403,13 @@ void sceSifSetRpcQueue(SifQueueData *queue, s32 key)
     queue->start = 0;
     queue->end = 0;
     queue->next = 0;
-    if (D_00793D40.active_queue == 0)
+    if (g_SifRpcState.active_queue == 0)
     {
-        D_00793D40.active_queue = queue;
+        g_SifRpcState.active_queue = queue;
     }
     else
     {
-        tail = D_00793D40.active_queue;
+        tail = g_SifRpcState.active_queue;
         cursor = tail->next;
         if (cursor != 0)
         {
@@ -488,9 +488,9 @@ SifQueueData *sceSifRemoveRpcQueue(SifQueueData *qd)
     SifQueueData *q;
 
     DIntr();
-    q = D_00793D40.active_queue;
+    q = g_SifRpcState.active_queue;
     if (q == qd) {
-        D_00793D40.active_queue = q->next;
+        g_SifRpcState.active_queue = q->next;
     } else {
         while (q != 0) {
             if (q->next == qd) {
@@ -542,9 +542,9 @@ void sceSifExecRequest(SifServeData *sd) {
     }
     DIntr();
     if (sd->rid & 4) {
-        pkt = _sceRpcGetFPacket2(&D_00793D40, (sd->rid >> 16) & 0xFFFF);
+        pkt = _sceRpcGetFPacket2(&g_SifRpcState, (sd->rid >> 16) & 0xFFFF);
     } else {
-        pkt = _sceRpcGetFPacket(&D_00793D40);
+        pkt = _sceRpcGetFPacket(&g_SifRpcState);
     }
     CALL_EIntr_INT();
     {

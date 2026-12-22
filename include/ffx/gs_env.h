@@ -32,8 +32,8 @@ static inline u_long128 gsEnvQuad(const GsEnvEntry *entry)
     return *quad;
 }
 
-extern GsEnvPacket D_006A3510; /* Sphere Grid copy */
-extern GsEnvPacket D_006F2CE0;
-extern GsEnvPacket D_006F2D90;
+extern GsEnvPacket g_AbmapGsEnvPacket; /* Sphere Grid copy */
+extern GsEnvPacket g_GsEnvInitPacket;
+extern GsEnvPacket g_OpMdGsEnvPacket;
 
 #endif

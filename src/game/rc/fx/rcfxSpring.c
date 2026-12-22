@@ -8,7 +8,7 @@
 #include "vu0.h"
 
 RcfxSpring *rcfxSpringNew(void) {
-    RcfxSpring *p = _rcAlloc(sizeof(*p), D_0056DE30, 0x13);
+    RcfxSpring *p = _rcAlloc(sizeof(*p), g_RcfxSpringSrcName, 0x13);
 
     rcfxSpringInit(p);
     return p;
@@ -47,8 +47,8 @@ void rcfxSpringFini(RcfxSpring *o) {
 
 void rcfxSpringSetCnt(RcfxSpring *o, s32 n) {
     o->count = n;
-    o->pairs = _rcRealloc(o->pairs, n * sizeof(*o->pairs), D_0056DE30, 0x37);
-    o->rest = _rcRealloc(o->rest, n * sizeof(*o->rest), D_0056DE30, 0x38);
+    o->pairs = _rcRealloc(o->pairs, n * sizeof(*o->pairs), g_RcfxSpringSrcName, 0x37);
+    o->rest = _rcRealloc(o->rest, n * sizeof(*o->rest), g_RcfxSpringSrcName, 0x38);
 }
 
 void func_001A4BD0(RcfxForce *base, R2Obj1A44 *particles)

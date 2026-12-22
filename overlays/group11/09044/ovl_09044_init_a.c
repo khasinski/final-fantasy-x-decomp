@@ -43,8 +43,8 @@ void func_01B00438(OvlR6Obj *th)
 void func_01B00550(void)
 {
     D_0054D5EC = 0;
-    D_00764990.b11 = 0;
-    if (D_00764990.mirror == 0) {
+    g_OpRuntimeState.b11 = 0;
+    if (g_OpRuntimeState.mirror == 0) {
         return;
     }
     func_206C3B8(1);

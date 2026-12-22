@@ -84,7 +84,7 @@ void yiAnimEnt_Clear(YiAnimEnt *o) {
     o->interpKey = 0;
 }
 
-extern s32 D_0065FD18; /* != 0: animation timing follows the vblank counter (Sg_GetKeepFps) */
+extern s32 g_YiUseVCount; /* != 0: animation timing follows the vblank counter (Sg_GetKeepFps) */
 
 void yiAnimInfo_init(YiAnimInfo *info) {
     u32 *headers;
@@ -108,7 +108,7 @@ void yiAnimInfo_init(YiAnimInfo *info) {
     i = 63;
     entry = info->entries;
 
-    D_0065FD18 = ((int (*)(void))Sg_GetKeepFps)(); /* DEBT(TYPE): compiled against an int-returning prototype */
+    g_YiUseVCount = ((int (*)(void))Sg_GetKeepFps)(); /* DEBT(TYPE): compiled against an int-returning prototype */
     info->activeCount = 0;
     do {
         i--;
@@ -265,7 +265,7 @@ int yiKeyFrame_attachDObj(void *arg0, int id, int animIdx, int loop)
     u32 t;
     int key;
 
-    if (D_0065FD18 == 0) {
+    if (g_YiUseVCount == 0) {
         t = yiGetFCount();
     } else {
         t = yiGetVCount();
@@ -330,7 +330,7 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
     u32 t;
     int i;
 
-    if (D_0065FD18 == 0) {
+    if (g_YiUseVCount == 0) {
         t = yiGetFCount();
     } else {
         t = yiGetVCount();
@@ -379,7 +379,7 @@ int func_00187EA0(void *arg0, int id, int a, int b)
             return 0;
         }
     }
-    if (D_0065FD18 == 0) {
+    if (g_YiUseVCount == 0) {
         t = yiGetFCount();
     } else {
         t = yiGetVCount();
@@ -574,7 +574,7 @@ void yiAnim_UpdateAll(void *arg0)
     float f;
 
     s->wBCB24 = s->wBCB20;
-    if (D_0065FD18 == 0) {
+    if (g_YiUseVCount == 0) {
         t = yiGetFCount();
     } else {
         t = yiGetVCount();

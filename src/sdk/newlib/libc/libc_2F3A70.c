@@ -619,7 +619,7 @@ char *func_002F4578(char *tab, char *fmt)
 
 int vprintf(const char *fmt, void *ap)
 {
-    return func_002F2250(D_005681A4->_stdout, fmt, ap);
+    return func_002F2250(g_LibcImpurePtr->_stdout, fmt, ap);
 }
 
 int func_002F46B0(char *buf, const char *fmt, void *ap)
@@ -630,7 +630,7 @@ int func_002F46B0(char *buf, const char *fmt, void *ap)
     f._flags = 0x208;
     f._bf_base = f._p = (u8 *)buf;
     f._bf_size = f._w = 0x7FFFFFFF;
-    f._data = D_005681A4;
+    f._data = g_LibcImpurePtr;
     ret = func_002F2250(&f, fmt, ap);
     *f._p = 0;
     return ret;
@@ -640,11 +640,11 @@ long _write_r(W11Reent *ptr, int fd, const void *buf, int n)
 {
     int r;
 
-    D_0057CBC0 = 0;
+    g_LibcErrno = 0;
     r = func_002F8900(fd, buf, n);
     if (r == -1) {
-        if (D_0057CBC0 != 0) {
-            ptr->_errno = D_0057CBC0;
+        if (g_LibcErrno != 0) {
+            ptr->_errno = g_LibcErrno;
         }
     }
     return r;
@@ -687,11 +687,11 @@ int _close_r(void *ptr, int a)
     W11Reent *re = ptr;
     int r;
 
-    D_0057CBC0 = 0;
+    g_LibcErrno = 0;
     r = func_002F8A20(a);
     if (r == -1) {
-        if (D_0057CBC0 != 0) {
-            re->_errno = D_0057CBC0;
+        if (g_LibcErrno != 0) {
+            re->_errno = g_LibcErrno;
         }
     }
     return r;

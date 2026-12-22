@@ -6,7 +6,7 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-extern MessageInput *D_00669AE0[];
+extern MessageInput *g_TOMsgSelects[];
 
 /* Each macro argument keeps the original type while the formatter edits its working copy. */
 typedef struct MenuMacroArg {
@@ -46,58 +46,58 @@ extern ReqQueue D_00692C00;
 extern ReqQueue D_00692C20;
 
 extern MenuCmd *D_00668740[];
-extern MenuSlot *D_0066B508[];
+extern MenuSlot *g_TOWindows[];
 
 extern s8 D_00319435;
 
 extern u8 D_0056FE60[];
 
-extern u8 D_006632D0[];
+extern u8 g_TOFreeBuff[];
 
-extern s32 D_0032363C;
+extern s32 g_TOAddPktEnabled;
 
-extern u8 D_006673D8[];
+extern u8 g_TOFFXToAlbhedTable[];
 
 
 extern u8 D_005700B0[];
 
 extern u8 D_005702D0[];
 
-extern u8 *D_003241C0;
+extern u8 *g_TOChangeMacroTablePtr;
 
 extern u8 D_00570358[];
 
 extern s32 D_0068EEDC;
 
-extern s32 D_0068EEE0;
+extern s32 g_TOMessageWindowMode;
 
-extern s32 D_0068F190;
+extern s32 g_TOLang;
 
-extern s32 D_0068F194;
+extern s32 g_TOLangSwapFlag;
 
-extern s32 D_0068F198;
+extern s32 g_TOVideoMode;
 
-extern u8 *D_0066B590;
+extern u8 *g_TOMenuTexAdrs;
 
-extern u8 *D_0066B594;
+extern u8 *g_TOBtlMenuTexAdrs;
 
-extern u8 *D_0066B58C;
+extern u8 *g_TOStrTexAdrs;
 
-extern u8 *D_0066B588;
+extern u8 *g_TOIconTexAdrs;
 
-extern u8 *D_0066B598;
+extern u8 *g_TOClutPackAdrs;
 
-extern u8 D_0066B5A0[];
+extern u8 g_TOSeqSysData[];
 
-extern u8 D_0066BDA0[];
+extern u8 g_TOSeqMenuData[];
 
-extern u8 D_00670DA0[];
+extern u8 g_TOSeqBattleData[];
 
-extern s32 D_003238B4;
+extern s32 g_TOSwapEnvExecFlag;
 
 extern u8 D_00570A48[];
 
-extern s8 D_00323958;
+extern s8 g_TODebugPrintFlag;
 
 extern s16 D_003249A8;
 
@@ -116,45 +116,45 @@ typedef struct LibraState {
     InfoWinParam info;
 } LibraState;
 
-extern InfoWinParam D_00692508;
-extern LibraState D_006925C0;
+extern InfoWinParam g_TOBtlInfoWinParam;
+extern LibraState g_TOBtlLibraState;
 
 
 
 
-extern s8 D_006928A0;
+extern s8 g_TOBtlStatusWinMode;
 
-extern u16 D_003238E2;
+extern u16 g_TOMenuPadHold;
 
-extern u16 D_003238E4;
+extern u16 g_TOMenuPadTrigger;
 
-extern u16 D_003238E6;
+extern u16 g_TOMenuPadRepeat;
 
-extern u16 D_003238E8;
+extern u16 g_TOMenuPadHold2;
 
-extern u16 D_003238EA;
+extern u16 g_TOMenuPadTrigger2;
 
-extern u16 D_003238EC;
+extern u16 g_TOMenuPadRepeat2;
 
-extern s32 D_00693088;
+extern s32 g_TOMenuOpenParam;
 
-extern s32 D_0032579C;
+extern s32 g_TOMenuHelpExtMode;
 
-extern s32 D_003257A0;
+extern s32 g_TOMenuHelpExtArg;
 
 extern s32 D_0031FCBC;
 
-extern s32 D_00693848;
+extern s32 g_TkMn2DrawEndMax;
 
-extern s32 D_00693854;
+extern s32 g_TkMn2DrawUsedMax;
 
 extern s32 D_00693858;
 
 extern s32 D_0069385C;
 
-extern s16 D_00693A74;
+extern s16 g_TkMn2StatusBGDiff;
 
-extern s16 D_00693A76;
+extern s16 g_TkMn2StatusBGValue;
 
 
 
@@ -163,13 +163,13 @@ void TOSeqDraw(int i, int b);
 
 void TODapsInit(void);
 
-extern float D_0069266C;
+extern float g_TOBtlLimitTimerNowTime;
 
-extern float D_00692668;
+extern float g_TOBtlLimitTimerStartTime;
 
 extern s8 D_00690298;
 
-extern s32 D_006932F8;
+extern s32 g_TkBtlEndDrawFlag;
 
 extern s16 D_00323638;
 
@@ -177,21 +177,21 @@ extern s16 D_0032363A;
 
 extern s32 D_00693AB4;
 
-extern s32 D_003257E8[]; /* 2 entries, [0] is current */
+extern s32 g_TkMn2FontShade0[]; /* 2 entries, [0] is current */
 
-extern s32 D_003257F0[]; /* 2 entries, [0] is current */
+extern s32 g_TkMn2FontShade1[]; /* 2 entries, [0] is current */
 
-extern s32 D_003257F8[]; /* 2 entries, [0] is current */
+extern s32 g_TkMn2FontShade2[]; /* 2 entries, [0] is current */
 
-extern s32 D_00325800[]; /* 2 entries, [0] is current */
+extern s32 g_TkMn2FontShade3[]; /* 2 entries, [0] is current */
 
-extern s32 D_003257E0;
+extern s32 g_TkMn2SummonGrowMax;
 
-extern s32 D_006632B4;
+extern s32 g_TOPktBuf;
 
 extern s32 D_006632B8;
 
-extern s32 D_006632BC;
+extern s32 g_TOPktBuffKickLimit;
 
 s32 TOGetWordCount(s32 id, u8 *text);
 int TOGetWordCountLimit(int id, u8 *text, int limit);
@@ -280,27 +280,27 @@ void *TOMkpShapePartIndexXYWHC2(void *list, int a, int b, int c, int d, int e, i
 
 extern Task *D_00693360;
 
-extern Task *D_00693AA8;
+extern Task *g_TkMenuEquipWeaponWindow;
 
-extern Task *D_00693B78;
+extern Task *g_TkMenuSummonWindow;
 
-extern Task *D_00693C50;
+extern Task *g_TkMenuLimitWindow;
 
-extern Task *D_00693C54;
+extern Task *g_TkMenuLimitModeWindow;
 
 void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4);
 
 void func_00246CB8(int a, int b, int c);
 
-extern s8 D_003249AC;
+extern s8 g_TOBtlInfoWinOpen;
 
-extern s16 D_00692500;
+extern s16 g_TOBtlInfoWinLastTarget;
 
-extern s32 D_00323640;
+extern s32 g_TOPktSide;
 
 extern s8 D_00692C3C;
 
-extern s16 D_00325694;
+extern s16 g_TODrawMenuMode;
 
 void SndStartStream(void);
 
@@ -324,15 +324,15 @@ void *func_001F9378(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 void *func_001F9D78(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
-extern MenuShapeBank D_00321328;
+extern MenuShapeBank g_TOShapeBank0;
 
-extern MenuShapeBank D_00322190;
+extern MenuShapeBank g_TOShapeBank1;
 
-extern MenuShapeBank D_00323440;
+extern MenuShapeBank g_TOShapeBank2;
 
 extern char D_00571138[];
 
-extern s8 D_003249AE;
+extern s8 g_TOBtlWakkaLimitWinState;
 
 extern char D_00570CC0[];
 
@@ -340,7 +340,7 @@ extern char D_00570FA0[];
 
 int TOSeqCheckTermScene(int a, const char *name);
 
-extern s32 D_00323950;
+extern s32 g_TOMenuOpenFlag;
 
 extern s32 D_00323954;
 
@@ -350,11 +350,11 @@ void TOMenuClearControlPadBuff(void);
 
 extern CmdRec *D_0069384C;
 
-extern Task *D_00693B80;
+extern Task *g_TkMenuSummonGrowWindow;
 
 extern char D_00571BB0[];
 
-extern Task *D_00693B84;
+extern Task *g_TkMenuSummonWindow2;
 
 typedef struct Slot16 {
     s16 h0; /* dirty flag */
@@ -366,7 +366,7 @@ typedef struct Slot16 {
     s16 hC;
     s16 hE;
 } Slot16;
-extern Slot16 D_006672D8[];
+extern Slot16 g_TOWindowEntries[];
 
 void SetSummonGrowMax(void);
 
@@ -397,7 +397,7 @@ extern char D_005719B8[];
 
 extern char D_005719C0[];
 
-extern s32 D_00692038;
+extern s32 g_TOBtlActiveChrMask;
 
 extern s32 D_00690698;
 
@@ -405,11 +405,11 @@ extern u8 D_00690678[];
 
 int TOSeqStartSceneDrawContinue(int a, const char *name);
 
-extern u8 D_00693090;
+extern u8 g_TOMenuAtelActiveFlag;
 
-extern Task *D_00693860[];
+extern Task *g_TkMenuStatusPageWindowTasks[];
 
-extern s32 D_00693C00;
+extern s32 g_TkMenuSummonGrowState;
 
 void func_00204C60(int id);
 
@@ -422,7 +422,7 @@ typedef struct Ent32 {
     u8 pad9[0x13];
     s32 w1C; /* table index for TkMenuIsTermScene */
 } Ent32;
-extern Ent32 D_0068F440[][8];
+extern Ent32 g_TOSeqSlots[][8];
 
 typedef struct LimitTimerState {
     s32 state;
@@ -431,19 +431,19 @@ typedef struct LimitTimerState {
     float elapsedFrames;
     float duration, remaining, displayed;
 } LimitTimerState;
-extern LimitTimerState D_00692658;
+extern LimitTimerState g_TOBtlLimitTimer;
 
 void TOInitPadData(void);
 
 void TOSetExeMessageWindowArea(int a);
 
-extern s32 D_003249A0;
+extern s32 g_TOBtlWindowActive;
 
 extern char D_00570F80[];
 
-extern s16 D_00692656;
+extern s16 g_TOBtlLimitWinTextY;
 
-extern s32 D_00693BEC;
+extern s32 g_TkMenuSummonCmdCount;
 
 int msVoiceCheckStanby(int a);
 
@@ -453,22 +453,22 @@ void TOOpenWindow(int i);
 
 void TOOpenMessage(int i);
 
-extern char D_0068FA60[]; /* text with inline control codes (8 = locate), built by to_20E8A0.c */
+extern char g_TODapsBuf[]; /* text with inline control codes (8 = locate), built by to_20E8A0.c */
 
-extern s16 D_00690262;
+extern s16 g_TODapsPosY;
 
-extern s16 D_00324976;
+extern s16 g_TODapsBufPos;
 
-extern s16 D_00690260;
+extern s16 g_TODapsPosX;
 
 extern char D_00570E28[];
 
 int TOSeqStartSceneNoErase(int a, const char *name);
 
-extern s32 D_00318C70;
+extern s32 g_BtlMessageLast;
 
 
-extern Rec0E D_006930B8[];
+extern Rec0E g_BtlEndListEntries[];
 
 typedef struct Rec12 {
     s16 h0;
@@ -477,33 +477,33 @@ typedef struct Rec12 {
     s16 h6;
     s32 w8;
 } Rec12;
-extern Rec12 D_0068F740[];
+extern Rec12 g_TONumberQueue[];
 
-extern s32 D_0068F8C0;
+extern s32 g_TONumberQueueCount;
 
-extern u8 *D_003257B0;
+extern u8 *g_BtlEndMessagePrev;
 
-extern u8 *D_003257AC;
+extern u8 *g_BtlEndMessage;
 
-extern s16 D_00693310;
+extern s16 g_BtlEndFadeTicker;
 
-extern s32 D_00693328;
+extern s32 g_BtlEndSpoilWeaponTop;
 
-extern s32 D_00693338[];
+extern s32 g_TkBtlEndSpoilWeaponCursor[];
 
-extern u16 *D_003257B4;
+extern u16 *g_BtlEndSaveWeaponList;
 
 int SwapSaveGear(int a, int b);
 
 void _TOBtlGetMainPad(BattleMenuWindow *wk);
 
-extern u32 D_006930A8;
+extern u32 g_TkBtlEndGilStep;
 
-extern u32 D_006930AC;
+extern u32 g_BtlEndGilLeft;
 
-extern s32 D_00693AA0;
+extern s32 g_TkMenuEquipFade;
 
-extern s32 D_00693ABC;
+extern s32 g_TkMenuEquipListOpen;
 
 void TkMn2GetStatusWeaponMesPos(s16 *out, int a);
 

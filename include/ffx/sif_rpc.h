@@ -85,7 +85,7 @@ typedef struct SifRpcState {
     SifQueueData *active_queue; /* 0x28 */
 } SifRpcState;
 
-extern SifRpcState D_00793D40;
+extern SifRpcState g_SifRpcState;
 
 SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd);
 void _sceRpcFreePacket(SifRpcPkt *pkt);
@@ -105,18 +105,18 @@ typedef struct FioSlot {
     s32 flags;                  /* reservation bit plus the open flags, zero when free */
     u8 pad08[8];
 } FioSlot;
-extern FioSlot D_00794E80[FIO_SLOT_COUNT];
-extern int D_00568E78;          /* fio RPC bound */
-extern u8 D_0056862C[4];
-extern u8 D_007950A8[4];
-extern u8 *D_00568E88;
+extern FioSlot g_FioSlots[FIO_SLOT_COUNT];
+extern int g_SceFsInitFlag;          /* fio RPC bound */
+extern u8 g_SifRpcVersionString[4];
+extern u8 g_FioVersion[4];
+extern u8 *g_SceFsVersionString;
 typedef void (*SifFileCallback)(void *arg);
 
 typedef struct FioCallback {
     SifFileCallback func;
     void *arg;
 } FioCallback;
-extern FioCallback D_00795100;
+extern FioCallback g_FioCallbacks;
 int sceFsInit(void);
 int func_002EEE88(const void *a, const void *b, int n); /* memcmp; also in t4.h, which needs r4.h */
 void _sceFsIobSemaMK(void);
@@ -152,13 +152,13 @@ typedef struct SifReadCompletion {      /* read completion data, filled by the I
     u8 buf2[64];                /* 0x50 */
 } SifReadCompletion;
 
-extern SifClientData D_0078C000;
-extern McDescParam D_0078C080;
-extern McNameParam D_0078C0B0;
-extern SifReadCompletion D_0078C500;
-extern s32 D_0078D5C0[];        /* rpc receive buffer */
-extern s32 D_00566388;          /* last command */
-extern s32 D_0056638C;          /* client semaphore */
+extern SifClientData g_McRpcClient;
+extern McDescParam g_McDescParam;
+extern McNameParam g_McNameParam;
+extern SifReadCompletion g_McReadCompletion;
+extern s32 g_McRpcResult[];        /* rpc receive buffer */
+extern s32 g_SceMcCurrentCmd;          /* last command */
+extern s32 g_SceMcSema;          /* client semaphore */
 s32 PollSema(s32 sema);    /* PollSema */
 void mceIntrReadFixAlign(volatile void *p); /* volatile: SIF RPC end-callback argument */
 int scePadSetReqState(int a, int b, int c);
@@ -166,7 +166,7 @@ typedef struct U5Blk12 {        /* 12 bytes, byte aligned */
     u8 b[12];
 } U5Blk12;
 
-extern McTblGetDir D_0078C040;
+extern McTblGetDir g_McRenameDirEntry;
 void mceGetInfoApdx(volatile void *arg); /* volatile: SIF RPC end-callback argument */
 
 /* ---- cdvd callback thread (c_2DF880) ---- */
@@ -176,7 +176,7 @@ extern int D_005663E0;          /* callback thread semaphore */
 extern int D_0078D60C;
 extern char D_00576BC8[];
 void ExitDeleteThread(void);
-extern char D_0078C5C0[0x400];  /* dir/table name returned by the IOP (read uncached) */
+extern char g_McPwdBuf[0x400];  /* dir/table name returned by the IOP (read uncached) */
 
 /* ---- cdvd client (Sony libcdvd, c_2E08F0) ---- */
 void _sceCd_cd_callback(volatile void *arg); /* volatile: SIF RPC end-callback argument */
@@ -186,14 +186,14 @@ void _sceCd_Poff_Intr(void *packet, void *context);
 void _Cdvd_cbLoop(void *arg);  /* callback thread entry */
 int PowerOffCB(void);
 extern int D_005663FC;
-extern int D_00566440;
+extern int g_SceCdNcmdDiskReadyRecvBuf;
 extern char D_00576CA0[];
 extern char D_00576CB0[];
 void sceCdDelayThread(u16 ms);
 extern s32 D_0078D610;
 extern ThreadParam D_0078D618;
-extern ThreadParam D_0078D648;
-extern char D_00584670[];       /* _gp */
+extern ThreadParam g_CdCallbackThreadParam;
+extern char g_GpValue[];       /* _gp */
 s32 CreateThread(ThreadParam *p);          /* CreateThread */
 void StartThread(s32 tid, void *arg);     /* StartThread */
 void ChangeThreadPriority(s32 tid, s32 prio);      /* ChangeThreadPriority, also in q0.h */
@@ -233,7 +233,7 @@ typedef struct U5LfBuf {         /* loadfile RPC buffer (0x200 bytes) */
     } u;                         /* 0x008 */
     char arg[0xFC];              /* 0x104 */
 } U5LfBuf;
-extern U5LfBuf D_00795140;
+extern U5LfBuf g_LoadFileBuf;
 extern int D_00568E94;
 extern int D_00568E98;
 int _lf_bind(void);
@@ -241,7 +241,7 @@ int _lf_version(void);
 void sceResetttyinit(void);
 
 /* ---- memory card wrappers (c_2D8340) ---- */
-extern int D_0078BA54;          /* card change mask seen last time */
+extern int g_SndIopErrorMask;          /* card change mask seen last time */
 int TkMcSync(int a, int b, int c);
 int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format);
 int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table);

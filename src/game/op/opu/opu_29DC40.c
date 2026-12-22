@@ -1091,7 +1091,7 @@ u16 *opu_v_rev(ScriptThread *th, u16 *pc)
     ScriptSub *sub = th->sub;
     u16 flags = th->flags;
     u16 op = pc[1];
-    float *v = OPUS_FLOAT_AT(sub, D_003735B0[op & 0xF]);
+    float *v = OPUS_FLOAT_AT(sub, g_OpuVRevOffsetTable[op & 0xF]);
     u16 pos = op & 0x8000;
     u16 fx;
     u16 fy;

@@ -79,14 +79,14 @@ typedef struct R4Pair {
     s16 val;
 } R4Pair;
 
-extern s8 *D_003173E0;
+extern s8 *g_BtlVoiceEvent;
 extern s32 D_00319320;
-extern MenuFont D_0066B530[];
+extern MenuFont g_TOFonts[];
 extern MenuCaption D_00692458[];
-extern MenuSceneBank *D_00690268[8];
-extern R4Obj *D_0066AF00[];
-extern SysVt *D_0068F420;
-extern DmaChannel *D_006632B0;
+extern MenuSceneBank *g_TkMenuSceneBankTable[8];
+extern R4Obj *g_TOMacroDic[];
+extern SysVt *g_TOCdLib;
+extern DmaChannel *g_TODmaChannel;
 
 s8 Native_70cf_BtlGetVoiceEvent(void);
 float Atel_GetBattleCountF(void);
@@ -146,7 +146,7 @@ int TOIsMessageStatus3Pressed(int a);
 int TOOpenBtlWinTarget(BattleMenuWindow *window);
 int TOWaitBtlWinMain(BattleMenuWindow *o);
 
-extern int D_006672D0;
+extern int g_TODrawFbp;
 
 /* The display-list cursor g_TOPktCursor is advanced one 16-byte quadword at a time; packet words are stored through the
  * Qword union (types.h), so GIF_CUR() is the quadword the next store goes to. */
@@ -219,7 +219,7 @@ void TOMkpFont3d80StringRGBA(char *a, int b, int c, int d, int e, int f, int g, 
 void TOMkpFont3d80SmallStringRGBA(char *a, int b, int c, int d, int e, int f, int g, int h);
 void TOMkpBaseMesFontLClutRGBA(int a, void *b, int c, int d, int e, int f, int g, int h, int i);
 
-extern u8 *D_0066B584;
+extern u8 *g_TOTextureImage;
 u8 *MsBattleGetFontAddress(void);
 
 #endif
@@ -231,8 +231,8 @@ int MsCheckStartEffect(int id, int v);
 extern char D_0056FE48[];
 int func_002EF240(char *fmt, ...);
 float MsGetChrCamWidth(int id);
-extern const WindowCallbacks D_00323710[13];
-extern u8 D_006926D8[];
+extern const WindowCallbacks g_TOWindowCallbacks[13];
+extern u8 g_TOBtlLuluLimitThresholdTbl[];
 void TOSeqClearSlots(void);
 void TOSeqInitParam(void);
 int TOControlMessage(int i);
@@ -256,7 +256,7 @@ int TOSeqHasScene(int i, const char *name);
         (p)++; \
     }
 #define GIFP_AD_TAG(p, nloop) GIFP_AD(p, 0x1000000000008000UL | (nloop), 0xE)
-extern char D_0056FF90[];
+extern char g_TOFmtDecimal[];
 void *TOAdpFontMCode(void *list, u8 *s, int x, int y, int a, int b, int c, int d, int e);
 void *TODrawFont3d80Glyph(void *list, char *s, int b, int c, int d, int e, int f, int g, int h);
 
@@ -282,7 +282,7 @@ typedef struct R4Msg {
 #define R4PT(i) (D_0068F0A8[i])
 void TOFuncPadMessageSelect(int id);
 
-extern BattleMenuWindow D_003249C0[8];
+extern BattleMenuWindow g_TOBtlMenuWindowStack[8];
 
 typedef struct BattleCursorSave {
     s16 isTarget;
@@ -298,8 +298,8 @@ typedef struct BattleCursorSave {
     s16 h22;
 } BattleCursorSave;
 
-extern u8 D_006906A0[18];
-extern BattleCursorSave D_006906B8[18][10];
+extern u8 g_TOBtlCursorMemorySetFlags[18];
+extern BattleCursorSave g_TOBtlCursorSaveTable[18][10];
 
 /* Target selection and its saved copy. Groups 0..19 are allies, 20..27 enemies. */
 typedef struct BattleTargetSelection {
@@ -335,14 +335,14 @@ typedef struct BattleTargetSelection {
     s16 previousCursor;
 } BattleTargetSelection;
 extern BattleTargetSelection toTarget __attribute__((aligned(8)));
-extern BattleTargetSelection D_00325170 __attribute__((aligned(8)));
-extern s8 D_00325020;
+extern BattleTargetSelection g_TOBtlSavedTargetSelection __attribute__((aligned(8)));
+extern s8 g_BtlActionDepth;
 int TOCheckBtlCommandTarget(int a, int b);
 void *TOAdpShapePair(void *list, int a, int b, int c, int d, int e, u32 f, u32 g);
 void *TOAdpMenuSheetCell(void *list, int a, int b, int c, u32 d);
-extern s32 D_003238BC;
-extern s32 D_003238C0;
-extern s32 D_003238C4;
+extern s32 g_TOSwapEnvMenuState;
+extern s32 g_TOSwapEnvMenuLanguage;
+extern s32 g_TOSwapEnvMenuDone;
 
 
 void TOMkpShapeXY(int a, int b, int c);
@@ -398,12 +398,12 @@ typedef struct BattleDamageGlyph {
     V4Rgba4 color;
 } BattleDamageGlyph;
 
-extern BattleDamageGlyph D_00692050[64];
-extern s16 D_00692450;
+extern BattleDamageGlyph g_TOBtlDamageGlyphs[64];
+extern s16 g_TOBtlDamageGlyphCount;
 void TOValueToMesFontL(int a, void *out, int c);
 
-int MsSetOwnerEffect7(int id, int b, int c);
-int MsSetOwnerEffect8(int id, int b, int c);
+int MsSetCommonEffect7(int id, int b, int c);
+int MsSetCommonEffect8(int id, int b, int c);
 float MsGetChrTargetDir(int id, float a);
 float MsNearRag(float a, float b);
 int MsGetChrDir(int id, float *out);

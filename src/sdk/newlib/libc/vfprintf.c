@@ -173,7 +173,7 @@ int _vfprintf_r(W11Reent *data, W11File *fp, const char *fmt0, void *ap)
 
     for (;;) {
         cp = fmt;
-        while ((n = _mbtowc_r(D_005681A4, &wc, fmt, D_00568608, &state)) > 0) {
+        while ((n = _mbtowc_r(g_LibcImpurePtr, &wc, fmt, D_00568608, &state)) > 0) {
             fmt += n;
             if (wc == '%') {
                 fmt--;

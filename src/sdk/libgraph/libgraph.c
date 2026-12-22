@@ -55,7 +55,7 @@ void sceGsResetGraph(int mode, int interlace, int omode, int ffmode)
 
 GsGParam *sceGsGetGParam(void)
 {
-    return &D_00566210;
+    return &g_SceGsGParam;
 }
 
 extern u_long128 _lg_D_00566220[2] __asm__("D_00566220");
@@ -924,7 +924,7 @@ void memclr(u8 *p, int n)
 DmaChannel *sceDmaGetChan(int id)
 {
     if ((u32)id < 10) {
-        return D_00566250[id];
+        return g_SceDmaChannelTable[id];
     }
     return 0;
 }
@@ -936,8 +936,8 @@ int sceDmaReset(int mode)
     int i;
 
     for (i = 0; i < 10; i++) {
-        if (D_00566290[i] != 0) {
-            DmaChannel *ch = D_00566250[i];
+        if (g_SceDmaChannelEnableTable[i] != 0) {
+            DmaChannel *ch = g_SceDmaChannelTable[i];
             ch->sadr = 0;
             ch->chcr.word = 0;
             ch->tadr = 0;

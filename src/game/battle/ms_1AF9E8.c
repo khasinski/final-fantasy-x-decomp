@@ -42,9 +42,9 @@ void func_001AFA20(int n) {
 }
 
 void MsBtlReadInit(void) {
-    D_0065FF70 = 0;
+    g_BtlMonScriptBinCount = 0;
     D_003172F0.f59 = D_003172F0.f5A = 0;
-    D_0065FF74 = 0;
+    g_MsBtlReadSoundBank = 0;
 }
 
 void MsBtlReadCueManage(void);
@@ -253,7 +253,7 @@ void MsBtlReadManage(void)
 }
 
 void MsBtlReadFileDone(CdReadRequest *req) {
-    D_00317300 = 7;
+    g_BtlStatus = 7;
 }
 
 int TOFTCTransfer(void *p);
@@ -386,8 +386,8 @@ void Mon_AttachData(int id) {
         }
     }
     c->scriptActorCount = c->requests->actorCount;
-    c->scriptBin = D_0065FF70;
-    D_0065FF70++;
+    c->scriptBin = g_BtlMonScriptBinCount;
+    g_BtlMonScriptBinCount++;
 }
 
 extern char D_0056E240[];
@@ -551,12 +551,12 @@ void MsBtlReadScene(int arg) {
     GetCD()->f10(0x29);
     sz = GetCD()->f14(arg);
     Sg_MemSetAlign(0x40);
-    D_0065FF74 = user_malloc(sz, 5, D_0056E258, -1);
-    GetCD()->readFile(arg, D_0065FF74, MsBtlReadSceneDone, 0);
+    g_MsBtlReadSoundBank = user_malloc(sz, 5, D_0056E258, -1);
+    GetCD()->readFile(arg, g_MsBtlReadSoundBank, MsBtlReadSceneDone, 0);
 }
 
 void MsBtlReadSceneDone(CdReadRequest *req) {
-    BattleSoundBank *p = D_0065FF74;
+    BattleSoundBank *p = g_MsBtlReadSoundBank;
     int off = p->soundOffset;
 
     if (p->sectionCount >= 2 && off != 0) {
@@ -568,9 +568,9 @@ void MsBtlReadSceneDone(CdReadRequest *req) {
 }
 
 void MsBtlReadSceneFree(void) {
-    if (D_0065FF74 != 0) {
-        user_free(D_0065FF74, 5);
-        D_0065FF74 = 0;
+    if (g_MsBtlReadSoundBank != 0) {
+        user_free(g_MsBtlReadSoundBank, 5);
+        g_MsBtlReadSoundBank = 0;
     }
 }
 

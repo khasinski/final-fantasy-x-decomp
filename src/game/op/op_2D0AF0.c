@@ -381,7 +381,7 @@ void func_002D0F58(OmdH *a0, OpMdDrawReq *a1, OpRenderScratch *a2)
 
 
 
-extern u_long128 _func_002D10D8_env[] __asm__("D_00703FA0");
+extern u_long128 _func_002D10D8_env[] __asm__("g_OpFogParam");
 
 void func_002D10D8(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
 {

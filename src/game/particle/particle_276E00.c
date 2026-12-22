@@ -12,12 +12,12 @@ int pppDrawShapeCameraDisPosAlloc(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
-    s->parts = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, k->count * sizeof(*s->parts));
+    s->parts = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, k->count * sizeof(*s->parts));
     if (s->parts == 0) {
         return 0;
     }
     func_002EF0D0(s->parts, 0, k->count * sizeof(*s->parts));
-    s->colors = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, s->nrec * sizeof(*s->colors));
+    s->colors = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->nrec * sizeof(*s->colors));
     if (s->colors == 0) {
         return 0;
     }
@@ -44,11 +44,11 @@ void pppDrawShapeCameraDisPosDes(T6_PObj *base, T6_PrEnt *ctx)
     T6_PSysB *w = SLOT_WORK(T6_PSysB, base, ctx, 0);
 
     if (w->parts != 0) {
-        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->parts);
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, w->parts);
         w->parts = 0;
     }
     if (w->colors != 0) {
-        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->colors);
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, w->colors);
         w->colors = 0;
     }
 }
@@ -66,7 +66,7 @@ void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     if (k->id == 0xFFFF) {
         return;
     }
-    if (D_006A3924->tbl[k->id] == 0) {
+    if (g_PppCurrentHeapMgr->tbl[k->id] == 0) {
         return;
     }
     if (s->parts == 0 && !pppDrawShapeCameraDisPosAlloc(o, k, ctx)) {
@@ -184,7 +184,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
     if (k->id == 0xFFFF) {
         return;
     }
-    entry = D_006A3924->tbl + k->id;
+    entry = g_PppCurrentHeapMgr->tbl + k->id;
     shapeWork.draw.flags = 0;
     if (k->draw.flag800 != 0) {
         shapeWork.draw.flags = 0x800;
@@ -286,7 +286,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
 
 void pppShapeCameraDisPosStep(PtEmitterB *e, PtOwnerB *o)
 {
-    ShapeAnimation *anim = D_006A3924->tbl[e->id];
+    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;

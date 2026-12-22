@@ -5,7 +5,7 @@
 #include "ffx/atel_actor_table.h"
 
 void AtelClearCallbackQue(int i) {
-    AtelCallbackEntry *e = D_0058CF48[i].entries;
+    AtelCallbackEntry *e = g_AtelCallbackQueues[i].entries;
     int j;
 
     for (j = ATEL_QUEUE_SLOTS - 1; j >= 0; j--) {
@@ -28,29 +28,29 @@ void AtelRegistCallbackQue2(int i, AtelQueueCallback fn, char *name) {
     int n;
 
     for (n = 0; n < ATEL_QUEUE_CAPACITY; n++) {
-        if (D_0058CF48[i].entries[n].fn == 0) {
-            D_0058CF48[i].entries[n].fn = fn;
-            D_0058CF48[i].entries[n].state = 0;
-            func_002F0C10(D_0058CF48[i].entries[n].name, name, ATEL_CALLBACK_NAME_BYTES - 1);
-            D_0058CF48[i].entries[n].name[ATEL_CALLBACK_NAME_BYTES - 1] = 0;
-            D_0058CF48[i].entries[n + 1].fn = 0;
+        if (g_AtelCallbackQueues[i].entries[n].fn == 0) {
+            g_AtelCallbackQueues[i].entries[n].fn = fn;
+            g_AtelCallbackQueues[i].entries[n].state = 0;
+            func_002F0C10(g_AtelCallbackQueues[i].entries[n].name, name, ATEL_CALLBACK_NAME_BYTES - 1);
+            g_AtelCallbackQueues[i].entries[n].name[ATEL_CALLBACK_NAME_BYTES - 1] = 0;
+            g_AtelCallbackQueues[i].entries[n + 1].fn = 0;
             break;
         }
     }
 }
 
 void AtelRegistCallbackQue(int i, AtelQueueCallback fn) {
-    AtelRegistCallbackQue2(i, fn, D_0056A510);
+    AtelRegistCallbackQue2(i, fn, g_AtelCallbackQueDefaultName);
 }
 
 s32 AtelExecCallbackQue(s32 i) {
-    AtelCallbackEntry *dst = D_0058CF48[i].entries;
+    AtelCallbackEntry *dst = g_AtelCallbackQueues[i].entries;
     int n;
     s32 ret;
 
     if (dst->fn != 0) {
-        if (dst->fn(&D_0058CF48[i].entries[0].state) != 0) {
-            AtelCallbackEntry *src = &D_0058CF48[i].entries[1];
+        if (dst->fn(&g_AtelCallbackQueues[i].entries[0].state) != 0) {
+            AtelCallbackEntry *src = &g_AtelCallbackQueues[i].entries[1];
 
             for (n = 0; n < ATEL_QUEUE_CAPACITY; n++) {
                 dst->fn = src->fn;
@@ -59,9 +59,9 @@ s32 AtelExecCallbackQue(s32 i) {
                 src++;
                 dst++;
             }
-            D_0058CF48[i].entries[ATEL_QUEUE_CAPACITY].fn = 0;
+            g_AtelCallbackQueues[i].entries[ATEL_QUEUE_CAPACITY].fn = 0;
         }
-        ret = (D_0058CF48[i].entries[0].fn == 0);
+        ret = (g_AtelCallbackQueues[i].entries[0].fn == 0);
     } else {
         ret = 1;
     }
@@ -69,21 +69,21 @@ s32 AtelExecCallbackQue(s32 i) {
 }
 
 int AtelCheckCallbackQue(int i) {
-    return D_0058CF48[i].entries[0].fn != 0;
+    return g_AtelCallbackQueues[i].entries[0].fn != 0;
 }
 
 int AtelGetCallbackQueState(int i) {
-    if (D_0058CF48[i].entries[0].fn != 0) {
-        return D_0058CF48[i].entries[0].state;
+    if (g_AtelCallbackQueues[i].entries[0].fn != 0) {
+        return g_AtelCallbackQueues[i].entries[0].state;
     }
     return 0;
 }
 
 char *AtelGetCallbackQueName(int i) {
-    if (D_0058CF48[i].entries[0].fn != 0) {
-        return D_0058CF48[i].entries[0].name;
+    if (g_AtelCallbackQueues[i].entries[0].fn != 0) {
+        return g_AtelCallbackQueues[i].entries[0].name;
     }
-    return D_0056A518;
+    return g_AtelCallbackQueNoneName;
 }
 
 s32 AtelCountCallbackQue(s32 arg0) {
@@ -93,7 +93,7 @@ s32 AtelCountCallbackQue(s32 arg0) {
 
     count = 0;
     index = 0;
-    entry = D_0058CF48[arg0].entries;
+    entry = g_AtelCallbackQueues[arg0].entries;
     if (entry->fn != 0) {
         count = 1;
         do {

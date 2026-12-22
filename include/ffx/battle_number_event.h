@@ -36,7 +36,7 @@ typedef struct Blk662D28 { /* DEBT(NAME): 0x870-byte block allocated by c_1D9F08
     s32 f860;
     float f864;
 } Blk662D28;
-extern Blk662D28 *D_00662D28;
+extern Blk662D28 *g_BtlSpecialMem;
 void MsTransSpPos(int a, float *pos);
 void MsSetNormalUpVector(Vec4 *p);
 void op_et_encount_effect_on(int a, u32 b);
@@ -74,13 +74,13 @@ extern char D_0056F7F8[];
 extern char D_0056F800[];
 
 int MsInsertBtlCommand(BattleCommand *e, int a, int b, int c);
-extern s8 D_00319419;
+extern s8 g_BtlKeepFps;
 void MsEffectCameraEnd(int flag);
 
 int MsEffectResetMotionDisable(BtlChr *c);
 int MsGetFileSize(int a, int b, int c);
 extern char D_0056F7D0[];
-extern u8 D_0031FF50[8][8];
+extern u8 g_BtlShoutStreams[8][8];
 void SndStartShoutStream(int a, int b, int c);
 
 void MsSortCommandList(u16 *src, u16 *dst, int n);
@@ -93,17 +93,17 @@ int MsInsertCommandCue(int id, BattleCommand *e, int n, int a, int b, int c, int
 
 extern SaveEquipment D_0031FCEE[8];
 extern SaveEquipment D_0031FE9E[8];
-extern s32 D_0031FA14;
+extern s32 g_MsEventEffectCounter;
 int MsSetChrPos(int id, float *pos);
 
 extern char D_0056E960[];
 extern char D_0056E970[];
 void op_et_battle_init(struct Oef2Hdr *h);
 int MsExchangeChr(int a, int b, int c, int d);
-extern s8 D_00319427;
+extern s8 g_BtlLimitFade;
 int MsEffectLimitStart(int a, int b);
 
-extern s8 D_00317346;
+extern s8 g_BtlNoHeadTarget;
 
 int MsCheckWrongStatus(BattleActionData *act);
 
@@ -114,8 +114,8 @@ void MsMenuReadTextDone(CdReadRequest *req);
 void MsSetCommandUse(int id, int a, int b);
 void MsEffectEnd(BtlChr *c, int a, int b, int d);
 void MsEffectCameraCall(int arg, int b);
-extern u8 *D_003173D8;
+extern u8 *g_BtlFileText;
 
-extern s8 D_00317337;
+extern s8 g_BtlNoChrEffectResource;
 
 #endif

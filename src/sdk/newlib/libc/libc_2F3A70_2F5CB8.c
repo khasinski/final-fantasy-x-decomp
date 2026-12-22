@@ -212,23 +212,23 @@ u32 *_localeconv_r(W11Reent *r)
 
 char *setlocale(int category, const char *locale)
 {
-    return _setlocale_r(D_005681A4, category, locale);
+    return _setlocale_r(g_LibcImpurePtr, category, locale);
 }
 
 u32 *localeconv(void)
 {
-    return _localeconv_r(D_005681A4);
+    return _localeconv_r(g_LibcImpurePtr);
 }
 
 int _lseek_r(W11Reent *ptr, int fd, long off, int whence)
 {
     int r;
 
-    D_0057CBC0 = 0;
+    g_LibcErrno = 0;
     r = func_002F8A30(fd, off, whence);
     if (r == -1) {
-        if (D_0057CBC0 != 0) {
-            ptr->_errno = D_0057CBC0;
+        if (g_LibcErrno != 0) {
+            ptr->_errno = g_LibcErrno;
         }
     }
     return r;
@@ -785,11 +785,11 @@ long _read_r(W11Reent *ptr, int fd, void *buf, int n)
 {
     int r;
 
-    D_0057CBC0 = 0;
+    g_LibcErrno = 0;
     r = func_002F8980(fd, buf, n);
     if (r == -1) {
-        if (D_0057CBC0 != 0) {
-            ptr->_errno = D_0057CBC0;
+        if (g_LibcErrno != 0) {
+            ptr->_errno = g_LibcErrno;
         }
     }
     return r;
@@ -866,7 +866,7 @@ unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int ba
 
 unsigned long func_002F76E0(const char *a, char **b, int c)
 {
-    return _strtoul_r(D_005681A4, a, b, c);
+    return _strtoul_r(g_LibcImpurePtr, a, b, c);
 }
 
 int func_002F7718(W11File *fp)

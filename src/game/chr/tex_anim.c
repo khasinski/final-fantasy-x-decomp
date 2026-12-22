@@ -79,15 +79,15 @@ void chr_texanim_init(void) {
             D_0078D898[i].flags[j] = 0;
         }
     }
-    D_00591F48 = 0;
-    D_00591F49 = -1;
+    g_ChrMovieActive = 0;
+    g_ChrMovieIndex = -1;
 }
 
 
 void ChrMovie_MainIfActive(void)
 {
-    if (D_00591F48 && D_00591F49 >= 0) {
-        chr_movie_main(D_00591F49);
+    if (g_ChrMovieActive && g_ChrMovieIndex >= 0) {
+        chr_movie_main(g_ChrMovieIndex);
     }
 }
 
@@ -139,7 +139,7 @@ void MovieDebug_DrawString(s32 x, s32 y, u8 *str, s32 a3, s32 a4)
 void func_00160BA8(void)
 {
     if (TODebugGetPadPrintFlag()) {
-        func_001609A8(0x20, 0x4C, D_0056B950);
+        func_001609A8(0x20, 0x4C, g_MovieSyncWaitMsg);
     }
 }
 
@@ -196,7 +196,7 @@ void chr_texanim_memory_move_new(ChrParamSub *sub, int idx)
     }
 }
 
-extern char D_0056B960[];
+extern char g_TexAnimNewSrcFileName[];
 void TexAnim_ResetPos(int a0, int a1, int a2);
 
 typedef struct {
@@ -222,7 +222,7 @@ void chr_texanim_set_new(int idx, Chr *owner, ChrParamSub *sub)
     int j;
     int cnt;
 
-    w = (TexAnimWorkNew *)user_malloc(sizeof(TexAnimWorkNew), 10, D_0056B960, 0x90);
+    w = (TexAnimWorkNew *)user_malloc(sizeof(TexAnimWorkNew), 10, g_TexAnimNewSrcFileName, 0x90);
     D_0078D898[idx].work = w;
     D_0078D898[idx].animation = 0;
     for (i = 31; i >= 0; i--) {
@@ -294,7 +294,7 @@ typedef struct {
     s8 b[6];
 } TaNewInitList;
 
-extern TaNewInitList D_0056B988;
+extern TaNewInitList g_TexAnimNewPassInitList;
 
 typedef struct {
     float f00;
@@ -305,7 +305,7 @@ typedef struct {
 
 void chr_texanim_main_sub_new(int idx)
 {
-    TaNewInitList pass0_list = D_0056B988;
+    TaNewInitList pass0_list = g_TexAnimNewPassInitList;
     s8 pass1_list[48];
     TexAnimTexture *tex_tbl;
     TexAnimSlot *r;

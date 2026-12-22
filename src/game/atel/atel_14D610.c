@@ -20,7 +20,7 @@ void Atel_NameToLang1(u8 *src, u8 *dst)
                 c <<= 8;
                 c |= *src++;
             }
-            p = D_0030BAD8;
+            p = g_AtelNameConvTableWide;
             start = *p;
             while (count = *++p, p++, start != 0) {
                 if ((u32)c >= start && c < start + count) {
@@ -48,7 +48,7 @@ void Atel_NameFromLang1(u8 *src, u8 *dst)
     if (FFXGetLang() == 0) {
         do {
             c = *src++;
-            code = D_0030BBB0[c];
+            code = g_AtelNameConvTable[c];
             if (code >= 0x100) {
                 *dst++ = code >> 8;
             }
@@ -94,48 +94,48 @@ void AtelSetHalfTurnAngle(float v)
 
 void Atel_JumpToEntrance(int a)
 {
-    D_0058F930 = 1;
-    D_0058F931 = a;
-    D_0058F932 = -1;
+    g_AtelPageState = 1;
+    g_AtelPreBgPage = a;
+    g_AtelIdPage = -1;
     TkSetEventJumpMapNo(TkGetNowEventJumpMapNo(), a);
 }
 
 void AtelRecoverPreBgPage(void)
 {
-    if (D_0058F931 >= 0) {
-        yiSetPreBgPage(D_0058F931);
+    if (g_AtelPreBgPage >= 0) {
+        yiSetPreBgPage(g_AtelPreBgPage);
     }
-    if (D_0058F932 >= 0) {
-        yiSetIDPage(D_0058F932);
+    if (g_AtelIdPage >= 0) {
+        yiSetIDPage(g_AtelIdPage);
     }
 }
 
 void AtelSetMapIdPage(int v)
 {
-    D_0058F930 = 2;
-    D_0058F932 = v;
+    g_AtelPageState = 2;
+    g_AtelIdPage = v;
 }
 
 void AtelClearPreBgPage(void)
 {
-    D_0058F930 = 0;
-    D_0058F931 = -1;
-    D_0058F932 = -1;
+    g_AtelPageState = 0;
+    g_AtelPreBgPage = -1;
+    g_AtelIdPage = -1;
 }
 
 void AtelApplyPendingPage(void)
 {
-    switch (D_0058F930) {
+    switch (g_AtelPageState) {
     case 1:
-        if (D_0058F931 >= 0) {
-            yiSetPreBgPage(D_0058F931);
+        if (g_AtelPreBgPage >= 0) {
+            yiSetPreBgPage(g_AtelPreBgPage);
         }
         break;
     case 2:
-        if (D_0058F932 >= 0) {
-            yiSetIDPage(D_0058F932);
+        if (g_AtelIdPage >= 0) {
+            yiSetIDPage(g_AtelIdPage);
         }
         break;
     }
-    D_0058F930 = 0;
+    g_AtelPageState = 0;
 }

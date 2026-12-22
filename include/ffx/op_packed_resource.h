@@ -35,7 +35,7 @@ void *op_oef2_entry_link(W10PackedResource *resource, int index);
 int op_file_read(const char *path, void *buffer);
 
 /* Interrupt handler registration. */
-extern int D_0078ACAC;
+extern int g_TkVsyncHandlerId;
 int DisableIntc(int irq);
 void RemoveIntcHandler(int irq, int handler_id);
 int EnableIntc(int irq);

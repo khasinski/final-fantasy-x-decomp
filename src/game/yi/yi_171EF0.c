@@ -617,7 +617,7 @@ void yiTerm(void) {
 void yiSetScreenMatrix(float *m)
 {
     if (!(D_00597F00.w67F20 & 0x800) && m != 0) {
-        sceVu0CopyMatrix(&D_005FFE50[0], m);
+        sceVu0CopyMatrix(&g_YiRenderMatrices[0], m);
         D_00597F00.f68398 = m[8];
         D_00597F00.f6839C = m[9];
     }
@@ -628,7 +628,7 @@ void yiSetCameraMatrix(float *m)
     float t[16];
 
     if (!(D_00597F00.w67F20 & 0x800) && m != 0) {
-        sceVu0MulMatrix(t, m, &D_005FFF50);
+        sceVu0MulMatrix(t, m, &g_YiCameraMulMatrix);
         sceVu0CopyMatrix(&D_005FFE90, t);
         sceVu0CopyMatrix(&D_005FFED0, t);
         sceVu0CopyMatrix(&D_005FFF10, t);
@@ -648,15 +648,15 @@ void yiSetOverrideMatrix(float *m, float *n)
     float t[16];
 
     if (m != 0) {
-        sceVu0CopyMatrix(&D_005FFE50[0], m);
+        sceVu0CopyMatrix(&g_YiRenderMatrices[0], m);
         D_00597F00.f68398 = m[8];
         D_00597F00.f6839C = m[9];
     }
     if (n != 0) {
-        sceVu0MulMatrix(t, n, &D_005FFE50[4]);
-        sceVu0CopyMatrix(&D_005FFE50[1], t);
-        sceVu0CopyMatrix(&D_005FFE50[2], t);
-        sceVu0CopyMatrix(&D_005FFE50[3], t);
+        sceVu0MulMatrix(t, n, &g_YiRenderMatrices[4]);
+        sceVu0CopyMatrix(&g_YiRenderMatrices[1], t);
+        sceVu0CopyMatrix(&g_YiRenderMatrices[2], t);
+        sceVu0CopyMatrix(&g_YiRenderMatrices[3], t);
         D_00597F00.f68000[0] = D_00597F00.f68000[2] = D_00597F00.f68000[1] = 0.0f;
         D_00597F00.f68390 = MsCameraGetScrDpt();
     }
@@ -727,11 +727,11 @@ int yiGetDrawMask(void) {
 }
 
 void yiSetColorScale(void *a) {
-    sceVu0CopyVector(D_00600130, a);
+    sceVu0CopyVector(g_YiColorScale, a);
 }
 
 void yiGetColorScale(void *a) {
-    sceVu0CopyVector(a, D_00600130);
+    sceVu0CopyVector(a, g_YiColorScale);
 }
 
 void yiSetColorOffset(int *c)
@@ -751,11 +751,11 @@ void yiGetColorOffsetInt(int *c)
 }
 
 void yiSetColorShift(void *a) {
-    sceVu0CopyVector(D_00600140, a);
+    sceVu0CopyVector(g_YiColorShift, a);
 }
 
 void yiGetColorShift(void *a) {
-    sceVu0CopyVector(a, D_00600140);
+    sceVu0CopyVector(a, g_YiColorShift);
 }
 
 void func_00173828(float *x, float *y, float *z)
@@ -1038,7 +1038,7 @@ void yiGetBattleCenter(float *v)
 {
     int i;
 
-    sceVu0CopyVector(v, D_00600150);
+    sceVu0CopyVector(v, g_YiBattleCenter);
     for (i = 0; i < 4; i++) {
         v[i] *= D_00597F00.f68210[i];
     }
@@ -1063,12 +1063,12 @@ void func_001745E8(void *input)
 
 void func_00174648(Blk64 *p)
 {
-    D_005FFF50 = *p;
+    g_YiCameraMulMatrix = *p;
 }
 
 void func_00174698(Blk64 *p)
 {
-    *p = D_005FFF50;
+    *p = g_YiCameraMulMatrix;
 }
 
 int yiAttachAnimDObj(int a, int b, int c) {
@@ -1142,8 +1142,8 @@ void yiLoadFieldParticleNo(int n)
     char bin[0x100];
     char pdt[0x100];
 
-    func_002F0008(bin, D_0056C238, n);
-    func_002F0008(pdt, D_0056C268, n);
+    func_002F0008(bin, g_YiFieldParticleBinPathFmt, n);
+    func_002F0008(pdt, g_YiFieldParticlePdtPathFmt, n);
     yiLoadFieldParticle(bin, pdt);
 }
 
@@ -1152,8 +1152,8 @@ void yiLoadBattleFieldParticleNo(int n)
     char bin[0x100];
     char pdt[0x100];
 
-    func_002F0008(bin, D_0056C298, n);
-    func_002F0008(pdt, D_0056C2C8, n);
+    func_002F0008(bin, g_YiBattleFieldParticleBinPathFmt, n);
+    func_002F0008(pdt, g_YiBattleFieldParticlePdtPathFmt, n);
     yiLoadFieldParticle(bin, pdt);
 }
 
@@ -1217,8 +1217,8 @@ void yiGetLightInfo(void)
     Sg_LightGetColor(1, col[1]);
     Sg_LightGetColor(2, col[2]);
     Sg_LightGetColor(3, col[3]);
-    sceVu0NormalLightMatrix(&D_005FFFD0[0], axis[0], axis[1], axis[2]);
-    sceVu0LightColorMatrix(&D_005FFFD0[1], col[0], col[1], col[2], col[3]);
+    sceVu0NormalLightMatrix(&g_YiLightInfo[0], axis[0], axis[1], axis[2]);
+    sceVu0LightColorMatrix(&g_YiLightInfo[1], col[0], col[1], col[2], col[3]);
 }
 
 typedef struct {

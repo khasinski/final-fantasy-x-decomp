@@ -9,31 +9,31 @@
 
 /* q4 area: globals and records first seen in chunks c_1A8850..c_1EC020 */
 extern u8 D_0056DFB0[];
-extern s32 D_00662628;
-extern u8 D_00662CA0[];
+extern s32 g_BtlComBufCount;
+extern u8 g_BtlMoveTarget[];
 extern s32 ZanmatoSep;
-extern s32 D_00662E0C;
-extern ExcelTable *D_00662E10; /* important-item text table (MsImportantRead) */
-extern s32 D_00662E14;
-extern ExcelTable *D_00662E18; /* weapon-name text table (MsWeaponNameRead) */
-extern s32 D_00662EE4;
-extern s32 D_00662FE0;
-extern s32 D_00662FE4;
-extern void *D_00662FE8;
-extern struct Q4Node *D_00662FF0;
-extern u8 D_00663000[];
-extern s8 D_003193EF;
-extern s8 D_00319405;
-extern u8 D_00319415;
-extern u8 D_00663280;
-extern u8 D_00663281;
+extern s32 g_KernelImportantSize;
+extern ExcelTable *g_KernelImportant; /* important-item text table (MsImportantRead) */
+extern s32 g_WeaponNameTableSize;
+extern ExcelTable *g_WeaponNameTable; /* weapon-name text table (MsWeaponNameRead) */
+extern s32 g_SepTransCount;
+extern s32 g_BtlMemCheck;
+extern s32 g_BtlMemCheckBuf;
+extern void *g_BtlRegMotion;
+extern struct Q4Node *g_Sep3dList;
+extern u8 g_MsSEP3DNodeTable[];
+extern s8 g_BtlRegMotionFlag;
+extern s8 g_BtlBattleType;
+extern u8 g_BtlCheckPartyPos;
+extern u8 g_BtlScriptListCount;
+extern u8 g_BtlScriptListIndex;
 
-extern s32 D_00662660[];
-extern float D_00663200[];
-extern s32 D_00663240[];
-extern s32 D_003188A0[];
-extern u16 D_006632A8;
-extern float D_00318804;
+extern s32 g_BtlMoveSplineCounts[];
+extern float g_BtlEffectCameraFloats[];
+extern s32 g_BtlEffectCameraWords[];
+extern s32 g_BtlReelEntries[];
+extern u16 g_BtlRandFixed;
+extern float g_MsBtlCenterScale;
 
 void func_002156C0(s8);
 void MsRegMotionDispose(void);
@@ -45,9 +45,9 @@ typedef struct BattleExcelFile {
     s32 size;
     ExcelTable *data;
 } BattleExcelFile;
-extern BattleExcelFile D_00662D30[17];
-extern struct BattleNumberEvent *D_00662D1C;
-typedef struct Q4Node { u8 b0; u8 b1; u8 b2; u8 b3; s16 h4; s16 h6; s32 key; struct Q4Node *next; float pos[4]; } Q4Node; /* pos: DEBT(TYPE) length guessed (MsSEP3Dprocess) */ /* DEBT(NAME): list at D_00662FF0 */
+extern BattleExcelFile g_BtlMenuText[17];
+extern struct BattleNumberEvent *g_BtlNumbers;
+typedef struct Q4Node { u8 b0; u8 b1; u8 b2; u8 b3; s16 h4; s16 h6; s32 key; struct Q4Node *next; float pos[4]; } Q4Node; /* pos: DEBT(TYPE) length guessed (MsSEP3Dprocess) */ /* DEBT(NAME): list at g_Sep3dList */
 
 
 typedef struct BattleSoundTransfer {
@@ -64,10 +64,10 @@ typedef struct BattleSoundTransfer {
     } status;
 } BattleSoundTransfer;
 
-extern BattleSoundTransfer D_00662E20[16];
+extern BattleSoundTransfer g_SepTransQueue[16];
 int MsSEPtransProcess(void);
-extern s32 D_00662EE0;
-extern u16 D_00663288[];
+extern s32 g_SepTransHead;
+extern u16 g_BtlScriptList[];
 u32 MsChrSeGet(u32 id, int b);
 int MsResetAvoidFlag(int a, int b);
 int MsActionRequest(int id, int b, int c, int d, int e, BattleCommand *command);
@@ -79,17 +79,17 @@ typedef struct MagicEffectOverride {
     u16 commandId;
     u16 magicEffect[2];
 } MagicEffectOverride;
-extern MagicEffectOverride D_00662630[8];
-extern SphereGridBonuses D_00662EF0[];
+extern MagicEffectOverride g_BtlComBufEntries[8];
+extern SphereGridBonuses g_BtlAbilityMap[];
 extern s16 D_0031D1DE;
 void MsSetRamChr(int a, int b);
 int MsGetBasicDivide(int a, int b, int c);
 void MsRelife(int a, BtlChr *chr, int on);
 void MsAttachWeaponData(int a);
 int MsBtlReadWeapon(void);
-extern s32 D_00317134;
-extern ExcelTable *D_00662E00;
-extern ExcelTable *D_00662E08;
+extern s32 g_MsRndSeedClock;
+extern ExcelTable *g_MsFieldItemTable0;
+extern ExcelTable *g_MsFieldItemTable1;
 int MsRandCheck(int a, int b);
 int MsSetChrEffect(int a, int b, int c, int d, int e);
 typedef struct MsAtelCandidate {
@@ -98,7 +98,7 @@ typedef struct MsAtelCandidate {
     s16 tag;
     s16 index;
 } MsAtelCandidate;
-extern MsAtelCandidate D_00661890[16];
+extern MsAtelCandidate g_MsAtelRequestCandidates[16];
 int MsSetChrWeak(int a, int b);
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 void Ch_SetPos(Chr *chr, float x, float z);
@@ -106,7 +106,7 @@ void op_et_bindeff_off_signal(Chr *chr);
 int op_et_eff(struct Oef2Hdr *a, int b, int c, int d);
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
 BtlChr *MsGetWeaponSpecial(int kind, int flag);
-extern float D_00318808;
+extern float g_BtlGround;
 int MsSetChrSpecular(int id, float f, int b);
 int MsLimitTidusLearn(int id);
 void MsSetChrHeight(int id);

@@ -119,7 +119,7 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
 }
 
 RcfxWind *rcfxWindNew(void) {
-    RcfxWind *p = _rcAlloc(sizeof(*p), D_0056DE50, 0x15);
+    RcfxWind *p = _rcAlloc(sizeof(*p), g_RcfxWindSrcName, 0x15);
 
     rcfxWindInit(p);
     return p;

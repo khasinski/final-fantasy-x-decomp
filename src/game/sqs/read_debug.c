@@ -24,8 +24,8 @@ void read_chgname_init(void)
 {
     int i;
 
-    if (D_003271BC == 0) {
-        D_003271BC = 1;
+    if (g_ReadChgNameInited == 0) {
+        g_ReadChgNameInited = 1;
         for (i = 0; i < 16; i++) {
             D_006A3190[i] = 0;
             D_006A31D0[i] = 0;
@@ -61,7 +61,7 @@ s32 *func_00254B90(void)
     return GetCD()->fileNames;
 }
 
-extern char D_006A3210[];
+extern char g_PcFileNameBuf[];
 extern char *Sg_GetUserName2(void);
 
 int PcFileName(int idx)
@@ -84,12 +84,12 @@ int PcFileName(int idx)
         s32 j;
         s32 m;
 
-        for (; D_006A3210[dst_i] = src[src_i], src[src_i] != '\0'; src_i++, dst_i++) {
+        for (; g_PcFileNameBuf[dst_i] = src[src_i], src[src_i] != '\0'; src_i++, dst_i++) {
             if (src[src_i] == '$' && src[src_i + 1] == 'U' && src[src_i + 2] == 'S' &&
                 src[src_i + 3] == 'E' && src[src_i + 4] == 'R' && src[src_i + 5] == '$') {
                 if (user != 0) {
                     for (k = 0; ; k++) {
-                        D_006A3210[dst_i++] = user[k];
+                        g_PcFileNameBuf[dst_i++] = user[k];
                         if (user[k] == '\0') {
                             break;
                         }
@@ -106,7 +106,7 @@ int PcFileName(int idx)
                         if (pat[k] == '\0') {
                             pat = (char *)D_006A31D0[j];
                             for (m = 0; ; m++) {
-                                D_006A3210[dst_i++] = pat[m];
+                                g_PcFileNameBuf[dst_i++] = pat[m];
                                 if (pat[m] == '\0') {
                                     break;
                                 }
@@ -118,7 +118,7 @@ int PcFileName(int idx)
                 }
             }
         }
-        src = D_006A3210;
+        src = g_PcFileNameBuf;
     }
     return (int)src;
 }
@@ -132,7 +132,7 @@ int CDfileName_PC(int a)
 
 int func_00254EB8(int i, int a)
 {
-    return PcFileName(D_0078E4C4[i] + a);
+    return PcFileName(g_CdModuleFileTable[i] + a);
 }
 
 /* libmscd / sce file I/O */
@@ -175,7 +175,7 @@ s32 CDfileSize_PC(s32 id) {
 
 int func_00254FD0(int a)
 {
-    return cd_file_sector(D_0078E4B8 + a);
+    return cd_file_sector(g_CdModuleFileBase + a);
 }
 
 void HddRead_Check(int fd, const char *name)
@@ -237,8 +237,8 @@ typedef struct {
     char name[1];
 } PcFileEntry;
 
-extern char D_0078F330[][0x80];
-extern char D_006A3410[];
+extern char g_CdChannelNames[][0x80];
+extern char g_SaHddExFilePath[];
 extern char D_00573868[];
 extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
 
@@ -261,7 +261,7 @@ void sa_HddExFileRead(void)
     scratch = (u8 *)get_read_buffer();
     scratch_payload = scratch + 5;
     for (i = 0; i < 64; i++) {
-        CdReadRequest *req = &D_0078E530[i];
+        CdReadRequest *req = &g_CdChannels[i];
         if (req->active == 0) {
             continue;
         }
@@ -278,8 +278,8 @@ void sa_HddExFileRead(void)
             PcFileEntry *entry = hdd_install_find(req->file_type, req->file_id);
             if (entry != 0) {
                 int fd;
-                func_002F0008(D_006A3410, D_00573868, entry->name);
-                fd = sceOpen(D_006A3410, 0x8001);
+                func_002F0008(g_SaHddExFilePath, D_00573868, entry->name);
+                fd = sceOpen(g_SaHddExFilePath, 0x8001);
                 if (fd < 0) {
                     BREAK();
                 }
@@ -365,7 +365,7 @@ void sa_HddExFileRead(void)
                         }
                         {
                             D_0030DE34 = 1;
-                            D_0057CB80.request = req;
+                            g_CdDecodeWork.request = req;
                             ((int (*)(void))TkSignalSemaBGThread)();
                             if (D_0030DE34) {
                                 do {
@@ -381,7 +381,7 @@ void sa_HddExFileRead(void)
                 }
             } else {
                 if (req->lsn != 0) {
-                    char *path = D_0078F330[i];
+                    char *path = g_CdChannelNames[i];
                     int fd = sceOpen(path, 1);
                     cd->fd5C = fd;
                     HddRead_Check(fd, path);
@@ -392,7 +392,7 @@ void sa_HddExFileRead(void)
                     FlushCache(0);
                     goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                 } else {
-                    char *path = D_0078F330[i];
+                    char *path = g_CdChannelNames[i];
                     int fd = sceOpen(path, 0x8001);
                     cd->fd5C = fd;
                     HddRead_Check(fd, path);
@@ -439,23 +439,23 @@ void pc_fat_index_filename_set(void)
     /* DEBT(ORDER): independent configuration writes retain original scheduling. */
     if (D_005661F4 == 0)
     {
-        D_00327080[BATTLE_LANG_OFFSET] = language[0];
-        D_00327080[BATTLE_LANG_OFFSET + 1] = language[1];
-        D_003270B0[BATTLE_LANG_OFFSET] = language[0];
-        D_003270B0[BATTLE_LANG_OFFSET + 1] = language[1];
-        D_003270E0[BATTLE_LANG_OFFSET] = language[0];
-        D_003270E0[BATTLE_LANG_OFFSET + 1] = language[1];
-        D_0078E498.fat = (u32 *)pc_ReadWholeFile(D_00327080, 0);
-        D_0078E498.groupOffsets = (s16 *)pc_ReadWholeFile(D_003270B0, 0);
-        D_0078E498.fileNames = func_00255100(D_003270E0, 0);
+        g_BtlFatIndexFileName[BATTLE_LANG_OFFSET] = language[0];
+        g_BtlFatIndexFileName[BATTLE_LANG_OFFSET + 1] = language[1];
+        g_BtlGroupOffsetsFileName[BATTLE_LANG_OFFSET] = language[0];
+        g_BtlGroupOffsetsFileName[BATTLE_LANG_OFFSET + 1] = language[1];
+        g_BtlFileNamesFileName[BATTLE_LANG_OFFSET] = language[0];
+        g_BtlFileNamesFileName[BATTLE_LANG_OFFSET + 1] = language[1];
+        D_0078E498.fat = (u32 *)pc_ReadWholeFile(g_BtlFatIndexFileName, 0);
+        D_0078E498.groupOffsets = (s16 *)pc_ReadWholeFile(g_BtlGroupOffsetsFileName, 0);
+        D_0078E498.fileNames = func_00255100(g_BtlFileNamesFileName, 0);
         return;
     }
-    D_00327110[CDIDX_LANG_OFFSET] = language[0];
-    D_00327110[CDIDX_LANG_OFFSET + 1] = language[1];
-    D_00327138[CDIDX_LANG_OFFSET] = language[0];
-    D_00327138[CDIDX_LANG_OFFSET + 1] = language[1];
-    D_0078E498.fat = (u32 *)pc_ReadWholeFile(D_00327110, 0);
-    D_0078E498.groupOffsets = (s16 *)pc_ReadWholeFile(D_00327138, 0);
+    g_CdIdxFatFileName[CDIDX_LANG_OFFSET] = language[0];
+    g_CdIdxFatFileName[CDIDX_LANG_OFFSET + 1] = language[1];
+    g_CdIdxGroupOffsetsFileName[CDIDX_LANG_OFFSET] = language[0];
+    g_CdIdxGroupOffsetsFileName[CDIDX_LANG_OFFSET + 1] = language[1];
+    D_0078E498.fat = (u32 *)pc_ReadWholeFile(g_CdIdxFatFileName, 0);
+    D_0078E498.groupOffsets = (s16 *)pc_ReadWholeFile(g_CdIdxGroupOffsetsFileName, 0);
     D_0078E498.fileNames = 0;
 }
 
@@ -466,10 +466,10 @@ u8 *pc_module_sizetbl_set(void)
     MsSetCountryName(buf);
     {
         u8 first = buf[0];
-        D_00327160[CDIDX_LANG_OFFSET] = first;
+        g_CdIdxSizeTblFileName[CDIDX_LANG_OFFSET] = first;
     }
-    D_00327160[CDIDX_LANG_OFFSET + 1] = buf[1];
-    return (u8 *)pc_ReadWholeFile(D_00327160, 0);
+    g_CdIdxSizeTblFileName[CDIDX_LANG_OFFSET + 1] = buf[1];
+    return (u8 *)pc_ReadWholeFile(g_CdIdxSizeTblFileName, 0);
 }
 
 s32 pc_sizetbl_set(void)
@@ -479,10 +479,10 @@ s32 pc_sizetbl_set(void)
     MsSetCountryName(buf);
     {
         u8 first = buf[0];
-        D_00327190[CDIDX_LANG_OFFSET] = first;
+        g_CdIdxModuleSizeFileName[CDIDX_LANG_OFFSET] = first;
     }
-    D_00327190[CDIDX_LANG_OFFSET + 1] = buf[1];
-    return pc_ReadWholeFile(D_00327190, 0);
+    g_CdIdxModuleSizeFileName[CDIDX_LANG_OFFSET + 1] = buf[1];
+    return pc_ReadWholeFile(g_CdIdxModuleSizeFileName, 0);
 }
 
 int func_00255960(int sector, u8 *dst, int size, CdCompletion callback, const CdReadArgs *args)

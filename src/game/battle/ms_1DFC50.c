@@ -43,9 +43,9 @@ void MsMusicVolume(int a, int b)
     SndMusicVolumeTranslate(SndGetNowPlayMusic(), b, a);
 }
 
-extern u16 D_0031FF90[];
-extern u16 D_0031FFD8[];
-extern u16 D_00320020[];
+extern u16 g_BtlChrSeTable[];
+extern u16 g_BtlChrSeTableOther[];
+extern u16 g_BtlChrSeTableMonster[];
 
 typedef struct {
     u8 pad0[0x14];
@@ -75,13 +75,13 @@ u32 MsChrSeGet(u32 id, int idx)
     int ok;
 
     if ((s32)id < 8) {
-        tbl = D_0031FF90;
+        tbl = g_BtlChrSeTable;
     } else if ((s32)id < 20) {
-        tbl = D_0031FFD8;
+        tbl = g_BtlChrSeTableOther;
     } else if ((s32)id < 28) {
-        tbl = D_00320020;
+        tbl = g_BtlChrSeTableMonster;
     } else {
-        tbl = D_0031FFD8;
+        tbl = g_BtlChrSeTableOther;
     }
 
     chr = (BtlChr1DFD60 *)MsGetChr(id);
@@ -105,10 +105,10 @@ u32 MsChrSeGet(u32 id, int idx)
             chr->bD0 = ((s8)(u8)chr->bD0 % 2) + 1;
         }
         if ((v & 0x400) != 0) {
-            add = (u8)D_003193EE & 1;
+            add = (u8)g_BtlUnderwater & 1;
         }
         if ((v & 0x800) != 0) {
-            if (D_003193EE != 0) {
+            if (g_BtlUnderwater != 0) {
                 add = 8;
             }
         }
@@ -251,7 +251,7 @@ int MsRegSEfade(int a, u32 key, int c)
 void MsInitChrAbilityMap(void) {
     int i;
     for (i = 0; i < 8; i++) {
-        MsStructClear(&D_00662EF0[i], sizeof(D_00662EF0[i]));
+        MsStructClear(&g_BtlAbilityMap[i], sizeof(g_BtlAbilityMap[i]));
     }
 }
 
@@ -259,7 +259,7 @@ SphereGridBonuses *MsGetAbilityMap(int i) {
     if ((u32)i >= 8) {
         return 0;
     }
-    return &D_00662EF0[i];
+    return &g_BtlAbilityMap[i];
 }
 
 void MsAbilityMapSetCommand(int a, int v)
@@ -335,7 +335,7 @@ void MsSetBallSpline(int id) {
             MsGetChrDir(target, rot);
             MsVectorPolar2Rect(tmp, 0, rot[0], 0.0f, 40.0f);
             MsAddPoint(pos, pos, tmp);
-            if (D_003193EE == 0) {
+            if (g_BtlUnderwater == 0) {
                 pos[1] = MsGetChrGround(target);
             }
         } else {
@@ -344,7 +344,7 @@ void MsSetBallSpline(int id) {
             if (dmg == 1) {
                 MsVectorNormal2(tmp, chr->f50, pos, d);
                 MsAddPoint(pos, pos, tmp);
-                if (D_003193EE == 0) {
+                if (g_BtlUnderwater == 0) {
                     pos[1] = MsGetChrGround(target);
                 }
             }

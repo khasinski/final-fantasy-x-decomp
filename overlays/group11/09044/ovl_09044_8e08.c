@@ -189,7 +189,7 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         setup->alpha_reg = 0x42ULL;
     }
     func_002DA610(0, 0);
-    sceDmaSend(D_003F395C, (void *)((u32)buf | 0x80000000));
+    sceDmaSend(g_OpDmaGif, (void *)((u32)buf | 0x80000000));
     func_002DA610(0, 0);
 
     {

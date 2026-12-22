@@ -492,7 +492,7 @@ last:
         r7 = 0x44;
         __asm__("" : : "r"(r6), "r"(r7)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         {
-            ctx = D_00303550;
+            ctx = g_SgPacketPtr;
             __asm__("" : "+r"(r6) : "r"(ctx)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             draw.flags = (u32)r6;
             __asm__("" : "+r"(r7) : "m"(draw.flags)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */

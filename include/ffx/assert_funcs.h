@@ -32,6 +32,6 @@ extern int D_00658D20;
 extern int D_00658D24;
 extern int D_00658D28;
 extern int D_00658D2C;
-extern char D_0056BEC0[]; /* "hdd0:" */
+extern char g_HddDeviceName[]; /* "hdd0:" */
 
 #endif

@@ -37,13 +37,13 @@ extern char D_00571010[];
 extern char D_00571018[];
 extern char D_00571020[];
 
-extern s16 D_00324300; /* default list position */
-extern s16 D_00324302;
-extern s16 D_00325022; /* minimum frame right edge */
+extern s16 g_TOBtlWindowLayoutPosX; /* default list position */
+extern s16 g_TOBtlWindowLayoutPosY;
+extern s16 g_TOBtlWindowMinWidth; /* minimum frame right edge */
 void TOBtlScanCommandWH(BattleMenuWindow *list);
 
-extern int D_00324304;
-extern int D_00324308;
+extern int g_TOBtlWinFrameColor0;
+extern int g_TOBtlWinFrameColor1;
 void func_001F3068(int x, int y, int icon);
 void TOMkpMesValueType(int digits, int value, int x, int y, int dim);
 void TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int page);
@@ -51,12 +51,12 @@ int MsGetCommandMP(int owner, BattleActionData *ent);
 int TOCheckBtlCommandUse(int owner, int item);
 
 /* boot/load sequencer of c_20B6A8 */
-extern s32 D_003238A8; /* step */
-extern s32 D_003238AC;
-extern s32 D_003238B0; /* done flag */
-extern s32 D_003238B8;
-extern u8 D_00324140[];
-extern u8 D_00323960[];
+extern s32 g_TOSwapEnvNBState; /* step */
+extern s32 g_TOSwapEnvLanguage;
+extern s32 g_TOSwapEnvDone; /* done flag */
+extern s32 g_TOSwapEnvBattleReadIdx;
+extern u8 g_TOChangeMacroBuf[];
+extern u8 g_TOSjisConvTable[];
 extern char D_005708A0[];
 extern char D_005708B0[];
 void *TOGetFFXToAlbhedTblAdrs(void);
@@ -89,13 +89,13 @@ typedef struct UiPrim {
 
 #define UI_PRIM_KIND 0x7FF
 #define UI_PRIM_EASE 0x7000 /* easing of the blend, see MenuScene_KeyEase */
-#define UI_PRIM_SCREEN 0x8000 /* add the screen offset D_00690288/D_0069028C */
+#define UI_PRIM_SCREEN 0x8000 /* add the screen offset D_00690288/g_TkMenuSceneOffsetY */
 
 /* blend between key values v and w: t == 1 gives v */
 #define UI_LERP(v, w, t) ((w) == (v) ? (v) : (int)((w) * (1.0f - (t)) + (v) * (t)))
 
 extern s32 D_00690288; /* screen offset x */
-extern s32 D_0069028C; /* screen offset y */
+extern s32 g_TkMenuSceneOffsetY; /* screen offset y */
 void TOSeqDrawRect(UiPrim *p);
 void TOMkpUiPrimLine(UiPrim *p);
 void TOMakePktSeqPrimLayout(UiPrim *p);
@@ -120,7 +120,7 @@ typedef struct R4Frame {
     u16 w;
     u16 h;
 } R4Frame;
-extern R4Frame D_00323848[];
+extern R4Frame g_TOMessageWindowFrameTable[];
 s32 TOGetMessageWindowMode(void);
 
 /* DEBT(NAME): clamp used by the window placement code of c_20A6A8 */
@@ -172,17 +172,17 @@ void TOBtlAddCursorQueue(int a, s16 x, s16 y);
 void TOMkpButtonIcon(int c, int x, int y);
 
 /* GS image upload packet: GIF tag + BITBLTBUF/TRXPOS/TRXREG/TRXDIR (A+D), then the IMAGE tag */
-extern u64 D_0068F0D0[24];
+extern u64 g_TOGsCopyPacket[24];
 
 void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 
 extern char D_00570A38[];
 void TODVDFileRead(int group, int id, void *buf);
 
-extern s8 D_003238C8;
-extern s8 D_003238C9;
-extern s8 D_003238CA;
-extern void *D_0068F42C;
+extern s8 g_TOMovieMessageEnable;
+extern s8 g_TOMovieMessageFlagB;
+extern s8 g_TOMovieMessageFlagC;
+extern void *g_TOMovieMsgImageBuf;
 void TOClearMessageSlot(int i);
 void TOSetMessageWindowMode(s32 v);
 

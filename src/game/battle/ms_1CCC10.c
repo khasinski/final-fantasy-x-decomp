@@ -20,13 +20,13 @@ u32 MsGetEffID(int serial, int kind, int actorId) {
 }
 
 void MsEffectEnvInit(void) {
-    D_0066261C = 0;
+    g_MsDebugEffectScript = 0;
 }
 
 void MsEffectEnvFree(void) {
-    if (D_0066261C != 0) {
-        user_free(D_0066261C, 5);
-        D_0066261C = 0;
+    if (g_MsDebugEffectScript != 0) {
+        user_free(g_MsDebugEffectScript, 5);
+        g_MsDebugEffectScript = 0;
     }
 }
 
@@ -48,7 +48,7 @@ void MsEffectWeaponFree(int id) {
 
 void func_001CCD10(CdReadRequest *req) {
     MsGetChr(req->user.character.id)->readPending = 0;
-    D_003193F8 = 0;
+    g_BtlEffectOverlayBusy = 0;
 }
 
 s32 MsEffectFileNumber(s32 a, s32 b) {
@@ -58,7 +58,7 @@ s32 MsEffectFileNumber(s32 a, s32 b) {
         u16 *entry;
         u16 start;
         b++;
-        entry = (u16 *)((u32)a * sizeof(*entry) + (u32)D_00317370);
+        entry = (u16 *)((u32)a * sizeof(*entry) + (u32)g_BtlEffectFiles);
         start = entry[0];
         if (b < entry[1] - start) {
             result = start + b;
@@ -96,9 +96,9 @@ int MsEffectRead(int chr_id, int eff_id)
             MsAtelCamInit();
             chr->fABE = 0;
             chr->fACD = 0;
-            D_0066261C = 0;
+            g_MsDebugEffectScript = 0;
             if (D_003172F0.debugEffectScript != 0 && D_00576479 == 1 && FFXIsDebug() != 0) {
-                D_0066261C = func_204E8D0(eff_id);
+                g_MsDebugEffectScript = func_204E8D0(eff_id);
             }
             GetCD()->f10(0x11);
             chr->effectState = 1;
@@ -323,7 +323,7 @@ void MsEffectBackToIdle(int a, BtlChr *c) {
     u8 k;
     MsActionRequest(a, 0xFF, 7, 0, 2, 0);
     MsPopBtlPos(c);
-    MsMenuOpenTitleWindow(D_003192F8, 0x3C);
+    MsMenuOpenTitleWindow(g_BtlParsedCommand, 0x3C);
     k = c->presentation.motion[0];
     c->fB2 = 0xFF;
     MsSetMotion(a, k, 1, 1, 1, 0, 0);
@@ -338,10 +338,10 @@ void MsEffectProcess(int mode) {
 
     switch (mode) {
     case 0:
-        D_003737A0.effect.process0(0);
+        g_OpusCallbacks.effect.process0(0);
         break;
     case 1:
-        D_003737A0.effect.process1(0);
+        g_OpusCallbacks.effect.process1(0);
         break;
     }
     if (MsGetChrTop() != 0) {
@@ -366,7 +366,7 @@ void MsEffectProcess(int mode) {
     }
     if ((u8)D_00662618 == 4 || (u8)D_00662618 == 5) {
         one = 1;
-        obj = D_00662614;
+        obj = g_MsEventEffectOverlay;
         FlushCache(0);
         if (mode != 0) {
             if (mode == one) {
@@ -398,9 +398,9 @@ void MsEffectFree(int id) {
                 c->fABE = 0;
             }
             MsAtelCamFree();
-            if (D_0066261C != 0) {
-                user_free(D_0066261C, 5);
-                D_0066261C = 0;
+            if (g_MsDebugEffectScript != 0) {
+                user_free(g_MsDebugEffectScript, 5);
+                g_MsDebugEffectScript = 0;
             }
             if (c->effectOverlay != 0) {
                 g->f2C = g->f2D;
@@ -422,8 +422,8 @@ void MsEffectFree(int id) {
 
 void MsEffectCamRegist(BtlChr *o) {
     BattleEffectOverlay *p = o->effectOverlay;
-    if (D_0066261C != 0) {
-        MsAtelCamRegist(D_0066261C);
+    if (g_MsDebugEffectScript != 0) {
+        MsAtelCamRegist(g_MsDebugEffectScript);
     } else if (p != 0 && p->script != 0) {
         MsAtelCamRegist(p->script);
     }
@@ -857,12 +857,12 @@ void MsEffectWaitFlag(int flag) {
 
 void MsEventEffectInit(void) {
     D_00662618 = 0;
-    D_00662614 = 0;
-    D_00662620 = 0;
+    g_MsEventEffectOverlay = 0;
+    g_MsEventEffectId = 0;
 }
 
 void func_001CE5F0(CdReadRequest *req) {
-    if (D_00662614 != 0 && D_00662618 == 1) {
+    if (g_MsEventEffectOverlay != 0 && D_00662618 == 1) {
         D_00662618 = 3;
     }
 }
@@ -878,7 +878,7 @@ int MsEventEffectRead(int a) {
         if (GetCD()->f14(a) > 0) {
             BattleEffectOverlay *addr = (BattleEffectOverlay *)0x01B00000;
             D_00662618 = 1;
-            D_00662614 = addr;
+            g_MsEventEffectOverlay = addr;
             op_ovl_effect_init();
             GetCD()->readFile(a, (void *)0x1B00000, func_001CE5F0, 0);
         }
@@ -891,22 +891,22 @@ int MsEventEffectRead(int a) {
 void MsEventEffectProcess(void)
 {
     if (D_00662618 == 6) {
-        if (D_00662614 != 0) {
+        if (g_MsEventEffectOverlay != 0) {
             FlushCache(0);
-            D_00662614->release(0);
+            g_MsEventEffectOverlay->release(0);
             FlushCache(0);
             MsEffectCameraEnd(1);
             op_ovl_effect_free();
             D_00662618 = 0;
-            D_00662614 = 0;
-            Sg_SetKeepFps(D_00319419);
+            g_MsEventEffectOverlay = 0;
+            Sg_SetKeepFps(g_BtlKeepFps);
         }
     }
 }
 
 int MsEventEffectFree(void) {
     if (D_00662618 != 0) {
-        yiAssert(1, D_0056E930, D_0056E948, D_00662620);
+        yiAssert(1, D_0056E930, D_0056E948, g_MsEventEffectId);
         D_00662618 = 6;
         MsEventEffectProcess();
         return 1;
@@ -922,15 +922,15 @@ int MsEventEffectStart(int a) {
     if (D_00662618 == 3) {
         int id;
         BattleEffectOverlay *cb;
-        D_00319419 = Sg_SetKeepFps(0);
-        id = MsGetEffID(D_0031FA14, 0x80, a);
-        D_00662620 = id;
+        g_BtlKeepFps = Sg_SetKeepFps(0);
+        id = MsGetEffID(g_MsEventEffectCounter, 0x80, a);
+        g_MsEventEffectId = id;
         D_00662618 = 4;
-        cb = D_00662614;
+        cb = g_MsEventEffectOverlay;
         FlushCache(0);
         FlushCache(2);
         cb->start(id);
-        D_0031FA14++;
+        g_MsEventEffectCounter++;
     }
     return D_00662618;
 }

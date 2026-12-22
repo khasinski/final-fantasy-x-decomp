@@ -10,12 +10,12 @@
 
 void *func_0011D598(s32 a)
 {
-    return user_malloc(a, 6, D_00569D40, 0x6D);
+    return user_malloc(a, 6, g_SgMemSrcPath, 0x6D);
 }
 
 char *func_0011D5C0(s32 size)
 {
-    return func_0011D420(size, 6, D_00569D40, 0x71);
+    return func_0011D420(size, 6, g_SgMemSrcPath, 0x71);
 }
 
 void func_0011D5E8(void *h)
@@ -54,7 +54,7 @@ void func_0011D6C8(void *a)
 
 char *func_0011D6D0(const char *s)
 {
-    return func_002F072C(user_malloc(func_002F0840(s) + 1, 0xD, D_00569D40, 0x99), s);
+    return func_002F072C(user_malloc(func_002F0840(s) + 1, 0xD, g_SgMemSrcPath, 0x99), s);
 }
 
 s32 func_0011D718(s32 a, s32 b)
@@ -64,5 +64,5 @@ s32 func_0011D718(s32 a, s32 b)
 
 GsDmaPkt *func_0011D740(void)
 {
-    return D_00580928;
+    return g_SgGsPacket;
 }

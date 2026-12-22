@@ -11,10 +11,10 @@ void MsAtelCameraInit(void)
     int i;
 
     for (i = 0; i < 3; i++) {
-        D_0058FE10[i] = 0;
-        D_0058FE20[i] = 0;
-        D_0058FE30[i] = 0;
-        D_0058FE40[i] = 0;
+        g_MsAtelCameraIdKind1[i] = 0;
+        g_MsAtelCameraIdKind0[i] = 0;
+        g_MsAtelCameraIdKind2[i] = 0;
+        g_MsAtelCameraIdKind3[i] = 0;
     }
 }
 
@@ -26,28 +26,28 @@ int MsAtelGetCameraID(int a, int kind, u32 i)
     if (i < 3) {
         switch (kind) {
         case 0:
-            p = &D_0058FE20[i];
+            p = &g_MsAtelCameraIdKind0[i];
             if (*p == 0) {
                 *p = MsCameraGet(a, i, 3);
             }
             h = *p;
             break;
         case 1:
-            p = &D_0058FE10[i];
+            p = &g_MsAtelCameraIdKind1[i];
             if (*p == 0) {
                 *p = MsCameraGet(a, i, 1);
             }
             h = *p;
             break;
         case 2:
-            p = &D_0058FE30[i];
+            p = &g_MsAtelCameraIdKind2[i];
             if (*p == 0) {
                 *p = MsCameraGet(a, i, 5);
             }
             h = *p;
             break;
         case 3:
-            p = &D_0058FE40[i];
+            p = &g_MsAtelCameraIdKind3[i];
             if (*p == 0) {
                 *p = MsCameraGet(a, i, 7);
             }
@@ -63,20 +63,20 @@ void MsAtelFreeCameraID(int kind, u32 i)
     if (i < 3) {
         switch (kind) {
         case 0:
-            MsCameraFree(D_0058FE20[i]);
-            D_0058FE20[i] = 0;
+            MsCameraFree(g_MsAtelCameraIdKind0[i]);
+            g_MsAtelCameraIdKind0[i] = 0;
             break;
         case 1:
-            MsCameraFree(D_0058FE10[i]);
-            D_0058FE10[i] = 0;
+            MsCameraFree(g_MsAtelCameraIdKind1[i]);
+            g_MsAtelCameraIdKind1[i] = 0;
             break;
         case 2:
-            MsCameraFree(D_0058FE30[i]);
-            D_0058FE30[i] = 0;
+            MsCameraFree(g_MsAtelCameraIdKind2[i]);
+            g_MsAtelCameraIdKind2[i] = 0;
             break;
         case 3:
-            MsCameraFree(D_0058FE40[i]);
-            D_0058FE40[i] = 0;
+            MsCameraFree(g_MsAtelCameraIdKind3[i]);
+            g_MsAtelCameraIdKind3[i] = 0;
             break;
         }
     }
@@ -89,26 +89,26 @@ void MsAtelResetMoveCameraID(int kind)
     switch (kind) {
     case 0:
         for (i = 0; i < 3; i++) {
-            MsCameraResetMove(D_0058FE20[i], 0);
-            MsCameraResetMove(D_0058FE20[i], 1);
+            MsCameraResetMove(g_MsAtelCameraIdKind0[i], 0);
+            MsCameraResetMove(g_MsAtelCameraIdKind0[i], 1);
         }
         break;
     case 1:
         for (i = 0; i < 3; i++) {
-            MsCameraResetMove(D_0058FE10[i], 0);
-            MsCameraResetMove(D_0058FE10[i], 1);
+            MsCameraResetMove(g_MsAtelCameraIdKind1[i], 0);
+            MsCameraResetMove(g_MsAtelCameraIdKind1[i], 1);
         }
         break;
     case 2:
         for (i = 0; i < 3; i++) {
-            MsCameraResetMove(D_0058FE30[i], 0);
-            MsCameraResetMove(D_0058FE30[i], 1);
+            MsCameraResetMove(g_MsAtelCameraIdKind2[i], 0);
+            MsCameraResetMove(g_MsAtelCameraIdKind2[i], 1);
         }
         break;
     case 3:
         for (i = 0; i < 3; i++) {
-            MsCameraResetMove(D_0058FE40[i], 0);
-            MsCameraResetMove(D_0058FE40[i], 1);
+            MsCameraResetMove(g_MsAtelCameraIdKind3[i], 0);
+            MsCameraResetMove(g_MsAtelCameraIdKind3[i], 1);
         }
         break;
     }
@@ -150,17 +150,17 @@ void MsBindOffCamera(Actor *a)
 
     if (h != 0) {
         for (i = 0; i < 3; i++) {
-            if (h == D_0058FE10[i]) {
-                D_0058FE10[i] = 0;
+            if (h == g_MsAtelCameraIdKind1[i]) {
+                g_MsAtelCameraIdKind1[i] = 0;
             }
-            if (h == D_0058FE20[i]) {
-                D_0058FE20[i] = 0;
+            if (h == g_MsAtelCameraIdKind0[i]) {
+                g_MsAtelCameraIdKind0[i] = 0;
             }
-            if (h == D_0058FE30[i]) {
-                D_0058FE30[i] = 0;
+            if (h == g_MsAtelCameraIdKind2[i]) {
+                g_MsAtelCameraIdKind2[i] = 0;
             }
-            if (h == D_0058FE40[i]) {
-                D_0058FE40[i] = 0;
+            if (h == g_MsAtelCameraIdKind3[i]) {
+                g_MsAtelCameraIdKind3[i] = 0;
             }
         }
         MsCameraFree(h);

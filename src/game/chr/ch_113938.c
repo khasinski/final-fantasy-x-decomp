@@ -8,17 +8,17 @@
 
 void func_00113938(s16 v)
 {
-    D_0057F620 = v;
+    g_EffectPacketTexIdx = v;
 }
 
 void Ch_EffectPacketStoreMAT(s16 v)
 {
-    D_0057F624 = v;
+    g_EffectPacketMat = v;
 }
 
 void Ch_EffectPacketStorePRG(s16 v)
 {
-    D_0057F628 = v;
+    g_EffectPacketPrg = v;
 }
 
 void func_00113968(s16 v)
@@ -37,7 +37,7 @@ typedef struct G0Slot16 {
 
 void Ch_EffectPacketStoreEND(void)
 {
-    G0Slot16 *s = (G0Slot16 *)D_0057F60C; /* DEBT(CAST) */
+    G0Slot16 *s = (G0Slot16 *)g_EffectPacketWritePtr; /* DEBT(CAST) */
 
     if (s != 0) {
         s->b0 = 0;
@@ -45,9 +45,9 @@ void Ch_EffectPacketStoreEND(void)
         s->wC = 0;
         s->p8 = 0;
         s->h2 = 0;
-        D_0057F60C += 0x10;
+        g_EffectPacketWritePtr += 0x10;
     } else {
-        D_0057F610 += 0x10;
+        g_EffectPacketSize += 0x10;
     }
 }
 
@@ -85,54 +85,54 @@ typedef struct {
     u16 pad1A;
 } EffectPolyEnt;
 
-extern EffectPolyHdr *D_0057F608;
-extern ChrTextureInfo *D_0057F630;
-extern s32 D_0057F614;
-extern s32 D_0057F618;
-extern s32 D_0057F61C;
-extern s16 D_0057F622;
-extern s16 D_0057F626;
-extern s16 D_0057F62A;
+extern EffectPolyHdr *g_EffectPolyHdr;
+extern ChrTextureInfo *g_EffectPacketTexInfo;
+extern s32 g_EffectPacketPolyCount;
+extern s32 g_EffectPacketMaxVtx;
+extern s32 g_EffectPacketMaxNorm;
+extern s16 g_EffectPacketPrevTexIdx;
+extern s16 g_EffectPacketPrevMat;
+extern s16 g_EffectPacketPrevPrg;
 extern s16 Ch_EffectPrevTexAttr;
 
 #define EFF_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 void Ch_EffectPacketStorePoly(EffectVtx *a0, EffectVtx *a1, EffectVtx *a2, int unusedCount)
 {
-    if (D_0057F620 != D_0057F622 || D_0057F624 != D_0057F626 ||
-        D_0057F628 != D_0057F62A || Ch_EffectTexAttr != Ch_EffectPrevTexAttr) {
-        D_0057F622 = D_0057F620;
-        D_0057F626 = D_0057F624;
-        D_0057F62A = D_0057F628;
+    if (g_EffectPacketTexIdx != g_EffectPacketPrevTexIdx || g_EffectPacketMat != g_EffectPacketPrevMat ||
+        g_EffectPacketPrg != g_EffectPacketPrevPrg || Ch_EffectTexAttr != Ch_EffectPrevTexAttr) {
+        g_EffectPacketPrevTexIdx = g_EffectPacketTexIdx;
+        g_EffectPacketPrevMat = g_EffectPacketMat;
+        g_EffectPacketPrevPrg = g_EffectPacketPrg;
         Ch_EffectPrevTexAttr = Ch_EffectTexAttr;
-        if (D_0057F60C != 0) {
-            D_0057F630 = D_003036A8 != 0 ? D_003036A8 + D_0057F620 : 0;
-            D_0057F608 = (EffectPolyHdr *)D_0057F60C;
-            D_0057F608->b00 = 0;
-            D_0057F608->h02 = 0;
-            D_0057F608->b01 = 0x10;
-            D_0057F608->b04 = 0xC0;
-            D_0057F608->b05 = 0xC0;
-            D_0057F608->b06 = 0xC0;
-            D_0057F608->b07 = 0x7F;
-            if (D_0057F630 != 0) {
-                D_0057F608->w08 = D_0057F630->tex0.words[0];
-                D_0057F608->w0C = D_0057F630->tex0.words[1];
-                D_0057F608->b10 = D_0057F630->b11;
-                D_0057F608->b11 = D_0057F630->b12;
+        if (g_EffectPacketWritePtr != 0) {
+            g_EffectPacketTexInfo = D_003036A8 != 0 ? D_003036A8 + g_EffectPacketTexIdx : 0;
+            g_EffectPolyHdr = (EffectPolyHdr *)g_EffectPacketWritePtr;
+            g_EffectPolyHdr->b00 = 0;
+            g_EffectPolyHdr->h02 = 0;
+            g_EffectPolyHdr->b01 = 0x10;
+            g_EffectPolyHdr->b04 = 0xC0;
+            g_EffectPolyHdr->b05 = 0xC0;
+            g_EffectPolyHdr->b06 = 0xC0;
+            g_EffectPolyHdr->b07 = 0x7F;
+            if (g_EffectPacketTexInfo != 0) {
+                g_EffectPolyHdr->w08 = g_EffectPacketTexInfo->tex0.words[0];
+                g_EffectPolyHdr->w0C = g_EffectPacketTexInfo->tex0.words[1];
+                g_EffectPolyHdr->b10 = g_EffectPacketTexInfo->b11;
+                g_EffectPolyHdr->b11 = g_EffectPacketTexInfo->b12;
             } else {
-                D_0057F608->w0C = 0;
-                D_0057F608->w08 = 0;
-                D_0057F608->b10 = 0x44;
-                D_0057F608->b11 = 0x80;
+                g_EffectPolyHdr->w0C = 0;
+                g_EffectPolyHdr->w08 = 0;
+                g_EffectPolyHdr->b10 = 0x44;
+                g_EffectPolyHdr->b11 = 0x80;
             }
-            D_0057F60C += 0x20;
+            g_EffectPacketWritePtr += 0x20;
         } else {
-            D_0057F610 += 0x20;
+            g_EffectPacketSize += 0x20;
         }
     }
-    if (D_0057F60C != 0) {
-        EffectPolyEnt *e = (EffectPolyEnt *)D_0057F60C;
+    if (g_EffectPacketWritePtr != 0) {
+        EffectPolyEnt *e = (EffectPolyEnt *)g_EffectPacketWritePtr;
 
         e->h06 = 0;
         e->v0 = a0->v;
@@ -141,8 +141,8 @@ void Ch_EffectPacketStorePoly(EffectVtx *a0, EffectVtx *a1, EffectVtx *a2, int u
         e->n0 = a0->n;
         e->n1 = a1->n;
         e->n2 = a2->n;
-        if (D_0057F630 != 0) {
-            ChrTextureInfo *tex = D_0057F630;
+        if (g_EffectPacketTexInfo != 0) {
+            ChrTextureInfo *tex = g_EffectPacketTexInfo;
             e->u0 = (s32)((a0->u * 4096.0f) / (tex->width * 16.0f));
             e->t0 = (s32)((a0->t * 4096.0f) / (tex->height * 16.0f));
             e->u1 = (s32)((a1->u * 4096.0f) / (tex->width * 16.0f));
@@ -150,19 +150,19 @@ void Ch_EffectPacketStorePoly(EffectVtx *a0, EffectVtx *a1, EffectVtx *a2, int u
             e->u2 = (s32)((a2->u * 4096.0f) / (tex->width * 16.0f));
             e->t2 = (s32)((a2->t * 4096.0f) / (tex->height * 16.0f));
         }
-        D_0057F60C += 0x1C;
-        D_0057F608->h02++;
+        g_EffectPacketWritePtr += 0x1C;
+        g_EffectPolyHdr->h02++;
     } else {
-        D_0057F610 += 0x1C;
-        D_0057F618 = EFF_MAX(EFF_MAX(EFF_MAX(a0->v, a1->v), a2->v), D_0057F618);
-        D_0057F61C = EFF_MAX(EFF_MAX(EFF_MAX(a0->n, a1->n), a2->n), D_0057F61C);
-        D_0057F614++;
+        g_EffectPacketSize += 0x1C;
+        g_EffectPacketMaxVtx = EFF_MAX(EFF_MAX(EFF_MAX(a0->v, a1->v), a2->v), g_EffectPacketMaxVtx);
+        g_EffectPacketMaxNorm = EFF_MAX(EFF_MAX(EFF_MAX(a0->n, a1->n), a2->n), g_EffectPacketMaxNorm);
+        g_EffectPacketPolyCount++;
     }
 }
 
 s32 Ch_EffectPacketGetCurPtr(void)
 {
-    return D_0057F60C;
+    return g_EffectPacketWritePtr;
 }
 
 typedef struct EffectPacketHdr {
@@ -177,40 +177,40 @@ typedef struct EffectPacketHdr {
     char b17;
 } EffectPacketHdr;
 
-extern EffectPacketHdr *D_0057F604;
+extern EffectPacketHdr *g_EffectPacketHdr;
 s32 sg_getvtex(void);
 s32 sg_getnorm(void);
 
 void Ch_EffectPacketSetPtr(int v)
 {
-    D_0057F60C = v;
-    D_0057F622 = -1;
-    D_0057F626 = -1;
-    D_0057F62A = -1;
+    g_EffectPacketWritePtr = v;
+    g_EffectPacketPrevTexIdx = -1;
+    g_EffectPacketPrevMat = -1;
+    g_EffectPacketPrevPrg = -1;
     Ch_EffectPrevTexAttr = -1;
     if (v != 0) {
-        s32 next = D_0057F60C + 0x20;
+        s32 next = g_EffectPacketWritePtr + 0x20;
 
         ((EffectPacketHdr *)v)->w04 = (EffectPacketHdr *)(next - v);
-        D_0057F60C = next;
+        g_EffectPacketWritePtr = next;
         ((EffectPacketHdr *)v)->w00 = 0;
-        D_0057F604 = (EffectPacketHdr *)v;
-        D_0057F604->w08 = sg_getvtex() - (s32)D_0057F604;
-        D_0057F604->w0C = sg_getnorm() - (s32)D_0057F604;
-        D_0057F604->h10 = D_0057F614;
-        D_0057F604->h12 = D_0057F618 + 1;
-        D_0057F604->h14 = D_0057F61C + 1;
-        D_0057F604->b16 = 0;
-        D_0057F604->b17 = 0;
+        g_EffectPacketHdr = (EffectPacketHdr *)v;
+        g_EffectPacketHdr->w08 = sg_getvtex() - (s32)g_EffectPacketHdr;
+        g_EffectPacketHdr->w0C = sg_getnorm() - (s32)g_EffectPacketHdr;
+        g_EffectPacketHdr->h10 = g_EffectPacketPolyCount;
+        g_EffectPacketHdr->h12 = g_EffectPacketMaxVtx + 1;
+        g_EffectPacketHdr->h14 = g_EffectPacketMaxNorm + 1;
+        g_EffectPacketHdr->b16 = 0;
+        g_EffectPacketHdr->b17 = 0;
     } else {
-        D_0057F610 = 0x20;
-        D_0057F614 = 0;
-        D_0057F618 = 0;
-        D_0057F61C = 0;
+        g_EffectPacketSize = 0x20;
+        g_EffectPacketPolyCount = 0;
+        g_EffectPacketMaxVtx = 0;
+        g_EffectPacketMaxNorm = 0;
     }
 }
 
 s32 Ch_EffectPacketGetSize(void)
 {
-    return D_0057F610;
+    return g_EffectPacketSize;
 }

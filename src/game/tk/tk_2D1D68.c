@@ -12,12 +12,12 @@ void TkBusyWait(s32 n) {
     s32 i;
 
     for (i = 0; i < n; i++) {
-        D_0078ACBC++;
+        g_TkBusyWaitCounter++;
     }
 }
 
 s32 func_002D1DA0(void) {
-    return D_0078ACBC;
+    return g_TkBusyWaitCounter;
 }
 
 extern char D_00575FD8[];
@@ -48,7 +48,7 @@ void D_002D1E68(int sid)
 }
 
 extern u8 D_00788C20[];
-extern u8 D_00584670[];
+extern u8 g_GpValue[];
 void func_002D1DB0(void *);
 void D_002D1E68(int);
 
@@ -63,7 +63,7 @@ void func_002D1E70(void)
     sem.option = 0;
     sid = CreateSema(&sem);
     th.stackSize = 0x1000;
-    th.gpReg = D_00584670;
+    th.gpReg = g_GpValue;
     th.entry = func_002D1DB0;
     th.stack = D_00788C20;
     th.initPriority = 1;
@@ -75,23 +75,23 @@ void func_002D1E70(void)
 
 s32 TkGetThreadId(s32 mode) {
     mode = W10_CLAMP_IDX(mode);
-    return D_0078ACA0[mode];
+    return g_TkThreadIds[mode];
 }
 
 void TkSetThreadFunc(s32 mode, void (*v)(void)) {
     if (mode < 3) {
         mode = W10_CLAMP_IDX(mode);
-        D_0078ACB0[mode] = v;
+        g_TkThreadFuncs[mode] = v;
     }
 }
 
 void (*func_002D1F88(s32 mode))(void) {
     mode = W10_CLAMP_IDX(mode);
-    return D_0078ACB0[mode];
+    return g_TkThreadFuncs[mode];
 }
 
 void TkSignalThreadSema(s32 i) {
-    iSignalSema(D_00788BC0[i]);
+    iSignalSema(g_TkThreadSemas[i]);
 }
 
 void TkSignalSemaBGThread(void) {
@@ -99,9 +99,9 @@ void TkSignalSemaBGThread(void) {
 }
 
 void (*TkRegistBGThreadFunc(void (*fn)(void)))(void) {
-    void (*old)(void) = D_0078AC60[0];
+    void (*old)(void) = g_TkBgThreadFuncs[0];
 
-    D_0078AC60[0] = fn;
+    g_TkBgThreadFuncs[0] = fn;
     return old;
 }
 
@@ -110,41 +110,41 @@ void TkWaitSemaBGThread(void) {
 }
 
 void func_002D2000(void) {
-    iSignalSema(D_0078AC80);
+    iSignalSema(g_TkSyncVSema);
 }
 
 void func_002D2010(void) {
     SemaParam st;
 
-    ReferSemaStatus(D_0078AC80, &st);
+    ReferSemaStatus(g_TkSyncVSema, &st);
     if (st.numWaitThreads != 0) {
-        SignalSema(D_0078AC80);
+        SignalSema(g_TkSyncVSema);
     }
 }
 
 s32 func_002D2050(void) {
-    return D_0078AC80;
+    return g_TkSyncVSema;
 }
 
 void TkThreadEntry(ThreadParam *p) {
     for (;;) {
         volatile s32 tid = GetThreadId(); /* DEBT(FAKE): volatile keeps unused stack slot for tid */
-        WaitSema(D_00788BC0[p->option]);
-        if (D_0078ACB0[p->option] != 0) {
-            D_0078ACB0[p->option]();
+        WaitSema(g_TkThreadSemas[p->option]);
+        if (g_TkThreadFuncs[p->option] != 0) {
+            g_TkThreadFuncs[p->option]();
         }
     }
 }
 
 void TkSetVsyncHandler(void (*handler)(void))
 {
-    if (D_0078ACAC != -1) {
+    if (g_TkVsyncHandlerId != -1) {
         DisableIntc(2);
-        RemoveIntcHandler(2,D_0078ACAC);
-        D_0078ACAC = -1;
+        RemoveIntcHandler(2,g_TkVsyncHandlerId);
+        g_TkVsyncHandlerId = -1;
     }
-    if (handler && D_0078ACAC == -1) {
-        D_0078ACAC = AddIntcHandler(2,handler,-1);
+    if (handler && g_TkVsyncHandlerId == -1) {
+        g_TkVsyncHandlerId = AddIntcHandler(2,handler,-1);
         EnableIntc(2);
     }
 }
@@ -166,15 +166,15 @@ s32 TkGetThreadStatus(void) {
 void TkBGThreadEntry(ThreadParam *p) {
     for (;;) {
         WaitSema(D_0078AC58[p->option]);
-        if (D_0078AC60[p->option] != 0) {
-            D_0078AC60[p->option]();
+        if (g_TkBgThreadFuncs[p->option] != 0) {
+            g_TkBgThreadFuncs[p->option]();
         }
     }
 }
 
-extern ThreadParam D_0078AC20[];
-extern u8 D_00789C20[];
-extern SemaParam D_0078AC68[];
+extern ThreadParam g_TkBGThreadParams[];
+extern u8 g_TkBGThreadStack[];
+extern SemaParam g_TkBGThreadSemaParams[];
 
 void TkInitBGThread(void)
 {
@@ -182,32 +182,32 @@ void TkInitBGThread(void)
     s32 i;
 
     for (i = 0; i < 1; i++) {
-        D_0078AC68[i].initCount = 0;
-        D_0078AC68[i].maxCount = 0x10000;
-        D_0078AC68[i].option = i;
-        D_0078AC58[i] = CreateSema(&D_0078AC68[i]);
-        th = &D_0078AC20[i];
+        g_TkBGThreadSemaParams[i].initCount = 0;
+        g_TkBGThreadSemaParams[i].maxCount = 0x10000;
+        g_TkBGThreadSemaParams[i].option = i;
+        D_0078AC58[i] = CreateSema(&g_TkBGThreadSemaParams[i]);
+        th = &g_TkBGThreadParams[i];
         th->entry = (void (*)(void *))TkBGThreadEntry;
-        th->stack = &D_00789C20[i * 0x1000];
+        th->stack = &g_TkBGThreadStack[i * 0x1000];
         th->stackSize = 0x1000;
-        th->gpReg = D_00584670;
+        th->gpReg = g_GpValue;
         th->initPriority = 0x21;
         th->option = i;
-        D_0078AC50[i] = CreateThread(th);
-        StartThread(D_0078AC50[i], th);
+        g_TkBgThreadIds[i] = CreateThread(th);
+        StartThread(g_TkBgThreadIds[i], th);
     }
 }
 
 void func_002D2330(void) {
-    D_0078AC88.maxCount = 0x10000;
-    D_0078AC88.initCount = 0;
-    D_0078AC88.option = 0;
-    D_0078AC80 = CreateSema(&D_0078AC88);
+    g_TkSyncVSemaParam.maxCount = 0x10000;
+    g_TkSyncVSemaParam.initCount = 0;
+    g_TkSyncVSemaParam.option = 0;
+    g_TkSyncVSema = CreateSema(&g_TkSyncVSemaParam);
 }
 
-extern ThreadParam D_00788B30[];
-extern u8 D_00785B30[];
-extern SemaParam D_00788BD0[];
+extern ThreadParam g_TkThreadParams[];
+extern u8 g_TkThreadStacks[];
+extern SemaParam g_TkThreadSemaParams[];
 
 void TkInitThreads(void)
 {
@@ -216,25 +216,25 @@ void TkInitThreads(void)
     s32 j;
 
     TkSyncVDI();
-    D_0078ACAC = -1;
+    g_TkVsyncHandlerId = -1;
     for (j = 0; j >= 0; j--) {
-        D_0078AC60[j] = 0;
+        g_TkBgThreadFuncs[j] = 0;
     }
     func_002D1E70();
     for (i = 0; i < 3; i++) {
-        D_00788BD0[i].initCount = 0;
-        D_00788BD0[i].maxCount = 0x10000;
-        D_00788BD0[i].option = i;
-        D_00788BC0[i] = CreateSema(&D_00788BD0[i]);
-        th = &D_00788B30[i];
+        g_TkThreadSemaParams[i].initCount = 0;
+        g_TkThreadSemaParams[i].maxCount = 0x10000;
+        g_TkThreadSemaParams[i].option = i;
+        g_TkThreadSemas[i] = CreateSema(&g_TkThreadSemaParams[i]);
+        th = &g_TkThreadParams[i];
         th->entry = (void (*)(void *))TkThreadEntry;
-        th->stack = &D_00785B30[i * 0x1000];
+        th->stack = &g_TkThreadStacks[i * 0x1000];
         th->stackSize = 0x1000;
-        th->gpReg = D_00584670;
+        th->gpReg = g_GpValue;
         th->initPriority = 0x1F;
         th->option = i;
-        D_0078ACA0[i] = CreateThread(th);
-        StartThread(D_0078ACA0[i], th);
+        g_TkThreadIds[i] = CreateThread(th);
+        StartThread(g_TkThreadIds[i], th);
     }
     TkInitBGThread();
     func_002D2330();
@@ -254,13 +254,13 @@ void TkTermThreads(void)
         tid = TkGetThreadId(i);
         TerminateThread(tid);
         DeleteThread(tid);
-        DeleteSema(D_00788BC0[i]);
+        DeleteSema(g_TkThreadSemas[i]);
     }
-    DeleteSema(D_0078AC80);
+    DeleteSema(g_TkSyncVSema);
     for (j = 0; j < 1; j++) {
         DeleteSema(D_0078AC58[j]);
-        TerminateThread(D_0078AC50[j]);
-        DeleteThread(D_0078AC50[j]);
+        TerminateThread(g_TkBgThreadIds[j]);
+        DeleteThread(g_TkBgThreadIds[j]);
     }
     TkSyncVEI();
     TkSetVsyncHandler(0);

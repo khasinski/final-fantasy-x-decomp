@@ -24,7 +24,7 @@ int func_002F9240(void)
 {
     ThreadParam thread;
     SemaParam sema;
-    if (D_00568DE0 > 0) return -1;
+    if (g_KernelThreadRequestThreadId > 0) return -1;
     sema.maxCount = 255;
     sema.initCount = 0;
     D_00791A30 = CreateSema(&sema);
@@ -32,16 +32,16 @@ int func_002F9240(void)
     thread.entry = func_002F9168;
     thread.stack = D_00791630;
     thread.stackSize = 0x400;
-    thread.gpReg = D_00584670;
+    thread.gpReg = g_GpValue;
     thread.initPriority = 0;
-    D_00568DE0 = CreateThread(&thread);
-    if (D_00568DE0 < 0) {
+    g_KernelThreadRequestThreadId = CreateThread(&thread);
+    if (g_KernelThreadRequestThreadId < 0) {
         DeleteSema(D_00791A30);
         return -1;
     }
     D_00791A38.w0 = 0;
     D_00791A38.count = 0;
-    StartThread(D_00568DE0, &D_00791A38);
+    StartThread(g_KernelThreadRequestThreadId, &D_00791A38);
     ChangeThreadPriority(GetThreadId(), 1);
-    return D_00568DE0;
+    return g_KernelThreadRequestThreadId;
 }

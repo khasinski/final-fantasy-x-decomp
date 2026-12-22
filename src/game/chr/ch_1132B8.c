@@ -8,8 +8,8 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_motion_names.h"
 
-extern void *D_0057F5E8[];
-extern char D_00569748[];
+extern void *g_ChTableByKind[];
+extern char g_ChrRomReadSrcFileName[];
 extern u8 D_00569750[];
 extern char D_005697C0[];
 extern s16 D_003038C0[];
@@ -25,10 +25,10 @@ void Ch_RomDataReadInit(void)
 
     D_0078E498.f10(0x14);
     i = 0;
-    p = D_0057F5E8;
+    p = g_ChTableByKind;
     do {
         size = D_0078E498.f14(i);
-        buf = user_malloc(size, 6, D_00569748, 0x19);
+        buf = user_malloc(size, 6, g_ChrRomReadSrcFileName, 0x19);
         *p = buf;
         Sg_MemSetStr(buf, D_00569750, i);
         D_0078E498.readFile(i, *p, 0, 0);
@@ -38,7 +38,7 @@ void Ch_RomDataReadInit(void)
     D_0078E498.f8(0);
 }
 
-extern int (*D_0078E4A8)(int);
+extern int (*g_CdSetModuleFunc)(int);
 
 int Ch_RomGetNum(int id)
 {
@@ -53,7 +53,7 @@ int Ch_RomGetNum(int id)
     if (kind >= 8) {
         return -1;
     }
-    tbl = (s16 *)D_0057F5E8[kind];
+    tbl = (s16 *)g_ChTableByKind[kind];
     i = 0;
     if (*tbl > 0) {
         do {
@@ -68,7 +68,7 @@ int Ch_RomGetNum(int id)
     if (!found) {
         return -1;
     }
-    D_0078E4A8(D_003038C0[kind]);
+    g_CdSetModuleFunc(D_003038C0[kind]);
     return idx;
 }
 
@@ -79,7 +79,7 @@ void Ch_RomReadChrCB(CdReadRequest *req)
 
 s32 Ch_ReadSync(int unused)
 {
-    return D_0078E4A0();
+    return g_CdReadSyncFunc();
 }
 
 extern char D_00569760[];
@@ -104,7 +104,7 @@ s32 Ch_DataRead(s32 id)
     if (idx < 0 || (size = D_0078E498.f14(idx)) == 0) {
         return -1;
     }
-    mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, D_00569748, 0x60);
+    mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x60);
     func_002F0008(buf, D_00569760, ch_create_section(id), ch_create_name(id));
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     req.kind = 1;
@@ -152,7 +152,7 @@ s32 Ch_MgrpRead(int id, int grp)
     if (size == 0x10) {
         return -1;
     }
-    mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, D_00569748, 0x8B);
+    mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x8B);
     func_002F0008(buf, D_005697A8, ch_create_chrname(id), grp);
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);
@@ -191,7 +191,7 @@ int Ch_RomReadEventMGRP(int file, int x)
         return 0;
     }
     Sg_MemSetAlign(0x40);
-    mem = user_malloc(size, 6, D_00569748, 0xB0);
+    mem = user_malloc(size, 6, g_ChrRomReadSrcFileName, 0xB0);
     func_002F0008(buf, D_005697C0, x);
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);

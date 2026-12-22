@@ -18,10 +18,10 @@ void yiDumpVu1Mem(void)
     func_002DA610(0, 0);
     sceGsSyncV(0);
     for (i = 0; i < 0x400; i++) {
-        func_002EF240(D_0056C3F8, i, i);
-        func_002EF240(D_0056C408, *p++);
-        func_002EF240(D_0056C408, *p++);
-        func_002EF240(D_0056C408, *p++);
+        func_002EF240(g_YiDumpVu1AddrFmt, i, i);
+        func_002EF240(g_YiDumpVu1WordFmt, *p++);
+        func_002EF240(g_YiDumpVu1WordFmt, *p++);
+        func_002EF240(g_YiDumpVu1WordFmt, *p++);
         func_002EF240(D_0056C410, *p++);
         if ((i & 0xF) == 0) {
             sceGsSyncV(0);
@@ -37,9 +37,9 @@ void yiDumpVu1Code(void)
     func_002DA610(0, 0);
     sceGsSyncV(0);
     for (i = 0; i < 0x800; i++) {
-        func_002EF240(D_0056C3F8, i, i);
-        func_002EF240(D_0056C408, *p++);
-        func_002EF240(D_0056C418, *p++);
+        func_002EF240(g_YiDumpVu1AddrFmt, i, i);
+        func_002EF240(g_YiDumpVu1WordFmt, *p++);
+        func_002EF240(g_YiDumpVu1CodeFmt, *p++);
         if ((i & 0xF) == 0) {
             sceGsSyncV(0);
         }

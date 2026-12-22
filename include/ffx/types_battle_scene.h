@@ -174,7 +174,7 @@ typedef struct BattleInventoryLists {
 
 /* Game/system work area at D_003172F0 (0x2148 bytes).
    DEBT(NAME): was "SysCfg" (w4) and "GameState" (w5) for the same global; merged. Member names are offset
-   placeholders. Many small globals between 0x3172F0 and 0x319438 (D_00317304, D_0031731C, ...) alias members of it. */
+   placeholders. Many small globals between 0x3172F0 and 0x319438 (g_BtlCameraState, g_BtlDebugCameraSleepOn, ...) alias members of it. */
 typedef struct GameState {
     u8 pad0[0x10];
     s8 battlePhase;

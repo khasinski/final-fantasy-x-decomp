@@ -63,7 +63,7 @@ typedef struct DmaRegisterMap {
 #define DMA_STATUS (*(volatile u32 *)0x1000E010) /* volatile: DMA D_STAT (HW MMIO) */
 #define DMA_GIF_COMPLETE 4U
 #define DMA_GIF_CHANNEL ((DmaChannel *)0x1000A000)
-extern DmaChannel *D_003F395C; /* GIF channel cached by the effect renderer */
+extern DmaChannel *g_OpDmaGif; /* GIF channel cached by the effect renderer */
 
 DmaChannel *sceDmaGetChan(int id);
 void sceDmaSend(DmaChannel *channel, const void *chain);

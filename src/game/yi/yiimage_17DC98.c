@@ -1,5 +1,5 @@
 /* tu_130 0x17dc98-0x180618: low; ~yiImage (config/tu_map.tsv) */
-#define yiImage_printusemem _hdr_yiImage_printusemem
+#define yiImage_AllocVram _hdr_yiImage_AllocVram
 #define yiImageVramAlloc _hdr_yiImageVramAlloc
 #define yiImage_dumpall _hdr_yiImage_dumpall
 #define func_00180370 _hdr_func_00180370
@@ -10,7 +10,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
-#undef yiImage_printusemem
+#undef yiImage_AllocVram
 #undef yiImageVramAlloc
 #undef yiImage_dumpall
 #undef func_00180370
@@ -20,48 +20,48 @@ void yiImage_GSSInit(int a, int mode)
 {
     switch (mode) {
     case 0:
-        D_0030ECB8 = D_0030ECC8 = 0;
-        D_0030ECD8 = 0x90000;
-        D_0030ECBC = D_0030ECCC = D_0030ECDC = 0;
-        D_0030ECEC = D_0030ECF0 = 0x90000;
-        D_0030ECF4 = 0x9C000;
+        g_YiVramRegion2Start = g_YiVramRegion2Next = 0;
+        g_YiVramRegion2Limit = 0x90000;
+        g_YiVramRegion3Start = g_YiVramRegion3Next = g_YiVramRegion3Limit = 0;
+        g_YiLastAreaStart = g_YiLastAreaNext = 0x90000;
+        g_YiLastAreaEnd = 0x9C000;
         break;
     case 1:
-        D_0030ECB8 = D_0030ECC8 = 0x1C000;
-        D_0030ECD8 = 0xAC000;
-        D_0030ECBC = D_0030ECCC = D_0030ECDC = 0;
-        D_0030ECEC = D_0030ECF0 = 0xAC000;
-        D_0030ECF4 = 0xB8000;
+        g_YiVramRegion2Start = g_YiVramRegion2Next = 0x1C000;
+        g_YiVramRegion2Limit = 0xAC000;
+        g_YiVramRegion3Start = g_YiVramRegion3Next = g_YiVramRegion3Limit = 0;
+        g_YiLastAreaStart = g_YiLastAreaNext = 0xAC000;
+        g_YiLastAreaEnd = 0xB8000;
         break;
     case 2:
-        D_0030ECB8 = D_0030ECC8 = 0;
-        D_0030ECD8 = 0x60000;
-        D_0030ECBC = D_0030ECCC = 0x84000;
-        D_0030ECDC = 0xB4000;
-        D_0030ECEC = D_0030ECF0 = 0x60000;
-        D_0030ECF4 = 0x68000;
+        g_YiVramRegion2Start = g_YiVramRegion2Next = 0;
+        g_YiVramRegion2Limit = 0x60000;
+        g_YiVramRegion3Start = g_YiVramRegion3Next = 0x84000;
+        g_YiVramRegion3Limit = 0xB4000;
+        g_YiLastAreaStart = g_YiLastAreaNext = 0x60000;
+        g_YiLastAreaEnd = 0x68000;
         break;
     }
-    D_0030ECC0 = D_0030ECD0 = 0xBC000;
-    D_0030ECE0 = 0xE0000 - (a << 14);
-    D_0030ECC4 = D_0030ECD4 = 0xF0000;
-    D_0030ECE4 = 0x100000;
-    D_0030ECE8 = 0xFFFFFFFF;
+    g_YiVramRegion0Start = g_YiVramRegion0Next = 0xBC000;
+    g_YiVramRegion0Limit = 0xE0000 - (a << 14);
+    g_YiVramRegion1Start = g_YiVramRegion1Next = 0xF0000;
+    g_YiVramRegion1Limit = 0x100000;
+    g_YiPsmt4PageCache = 0xFFFFFFFF;
 }
 
-u32 yiImage_printusemem(s32 size, s32 fmt)
+u32 yiImage_AllocVram(s32 size, s32 fmt)
 {
     s32 n = (size + 0x3F) / 64;
 
     size = n << 6;
-    if (D_0030ECD0 + size <= D_0030ECE0) {
-        u32 r = D_0030ECD0;
-        D_0030ECD0 = r + size;
+    if (g_YiVramRegion0Next + size <= g_YiVramRegion0Limit) {
+        u32 r = g_YiVramRegion0Next;
+        g_YiVramRegion0Next = r + size;
         return r >> 6;
     }
-    if (D_0030ECD4 + size <= D_0030ECE4) {
-        u32 r = D_0030ECD4;
-        D_0030ECD4 = r + size;
+    if (g_YiVramRegion1Next + size <= g_YiVramRegion1Limit) {
+        u32 r = g_YiVramRegion1Next;
+        g_YiVramRegion1Next = r + size;
         return r >> 6;
     }
     switch (fmt) {
@@ -74,14 +74,14 @@ u32 yiImage_printusemem(s32 size, s32 fmt)
     default:
         return 0xFFFFFFFF;
     }
-    if (D_0030ECCC + size <= D_0030ECDC) {
-        u32 r = D_0030ECCC;
-        D_0030ECCC = r + size;
+    if (g_YiVramRegion3Next + size <= g_YiVramRegion3Limit) {
+        u32 r = g_YiVramRegion3Next;
+        g_YiVramRegion3Next = r + size;
         return r >> 6;
     }
-    if (D_0030ECC8 + size <= D_0030ECD8) {
-        u32 r = D_0030ECC8;
-        D_0030ECC8 = r + size;
+    if (g_YiVramRegion2Next + size <= g_YiVramRegion2Limit) {
+        u32 r = g_YiVramRegion2Next;
+        g_YiVramRegion2Next = r + size;
         return r >> 6;
     }
     return 0xFFFFFFFF;
@@ -92,17 +92,17 @@ s32 func_0017DF50(void) {
     register s32 var_2 __asm__("$2");
 
     var_2 = 0;
-    if (D_0030ECD4 != D_0030ECE4) {
-        var_2 = D_0030ECD4 != 0xF0000;
+    if (g_YiVramRegion1Next != g_YiVramRegion1Limit) {
+        var_2 = g_YiVramRegion1Next != 0xF0000;
     }
     return var_2;
 }
 
 void yiVramSetLimit(s32 arg0) {
-    D_0030ECE0 = 0xE0000 - (arg0 << 0xE);
+    g_YiVramRegion0Limit = 0xE0000 - (arg0 << 0xE);
 }
 
-extern u32 D_0030ECA0;
+extern u32 g_YiClutBase;
 extern char D_0056C6C0[];
 extern char D_0056C700[];
 extern char D_0056C740[];
@@ -110,37 +110,37 @@ extern char D_0056C780[];
 extern char D_0056C7C0[];
 extern char D_0056C800[];
 
-void yiImage_PrintVramUsage(S2Ctx *ctx) {
+void yiImage_printusemem(S2Ctx *ctx) {
     float total;
     float used;
     float ratio;
 
-    total = (float)(u32)(D_0030ECE0 - D_0030ECC0);
-    used = (float)(u32)(D_0030ECD0 - D_0030ECC0);
+    total = (float)(u32)(g_YiVramRegion0Limit - g_YiVramRegion0Start);
+    used = (float)(u32)(g_YiVramRegion0Next - g_YiVramRegion0Start);
     func_002EF240(D_0056C6C0, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
 
-    total = (float)(u32)(D_0030ECE4 - D_0030ECC4);
-    used = (float)(u32)(D_0030ECD4 - D_0030ECC4);
+    total = (float)(u32)(g_YiVramRegion1Limit - g_YiVramRegion1Start);
+    used = (float)(u32)(g_YiVramRegion1Next - g_YiVramRegion1Start);
     func_002EF240(D_0056C700, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
 
-    if (D_0030ECDC != D_0030ECBC) {
-        total = (float)(u32)(D_0030ECDC - D_0030ECBC);
-        used = (float)(u32)(D_0030ECCC - D_0030ECBC);
+    if (g_YiVramRegion3Limit != g_YiVramRegion3Start) {
+        total = (float)(u32)(g_YiVramRegion3Limit - g_YiVramRegion3Start);
+        used = (float)(u32)(g_YiVramRegion3Next - g_YiVramRegion3Start);
         total *= 0.25f;
         used *= 0.25f;
         func_002EF240(D_0056C740, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
     }
 
-    total = (float)(u32)(D_0030ECD8 - D_0030ECB8);
-    used = (float)(u32)(D_0030ECC8 - D_0030ECB8);
+    total = (float)(u32)(g_YiVramRegion2Limit - g_YiVramRegion2Start);
+    used = (float)(u32)(g_YiVramRegion2Next - g_YiVramRegion2Start);
     total *= 0.25f;
     used *= 0.25f;
     ratio = used / total;
     func_002EF240(D_0056C780, (double)(ratio * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
 
-    if (D_0030ECF4 != D_0030ECEC) {
-        total = (float)(u32)(D_0030ECF4 - D_0030ECEC);
-        used = (float)(u32)(D_0030ECF0 - D_0030ECEC);
+    if (g_YiLastAreaEnd != g_YiLastAreaStart) {
+        total = (float)(u32)(g_YiLastAreaEnd - g_YiLastAreaStart);
+        used = (float)(u32)(g_YiLastAreaNext - g_YiLastAreaStart);
         total *= 0.25f;
         used *= 0.25f;
         ratio = used / total;
@@ -152,8 +152,8 @@ void yiImage_PrintVramUsage(S2Ctx *ctx) {
         goto mode01; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 1:
     mode01:
-        total = (float)(u32)(D_0030ECA8 - D_0030ECA0);
-        used = (float)(u32)(D_0030ECA4 - D_0030ECA0);
+        total = (float)(u32)(g_YiClutEnd - g_YiClutBase);
+        used = (float)(u32)(g_YiClutNext - g_YiClutBase);
         total *= 0.25f;
         used *= 0.25f;
         ratio = used / total;
@@ -173,10 +173,10 @@ void yiImage_PrintVramUsage(S2Ctx *ctx) {
 }
 
 s32 yiVramAlloc(s32 arg0) {
-    u32 temp_2 = D_0030ECD0;
+    u32 temp_2 = g_YiVramRegion0Next;
     u32 temp_3_2 = temp_2 + (((arg0 + 0x3F) / 64) << 6);
-    if ((u32) D_0030ECE0 >= temp_3_2) {
-        D_0030ECD0 = temp_3_2;
+    if ((u32) g_YiVramRegion0Limit >= temp_3_2) {
+        g_YiVramRegion0Next = temp_3_2;
         return temp_2 >> 6;
     }
     return -1;
@@ -185,47 +185,47 @@ s32 yiVramAlloc(s32 arg0) {
 int yiImageVramAlloc(Q3Res *r) {
     switch (r->psm) {
     case 0x14:
-        if (D_0030ECE8 != 0xFFFFFFFFU) {
-            r->bp = D_0030ECE8;
+        if (g_YiPsmt4PageCache != 0xFFFFFFFFU) {
+            r->bp = g_YiPsmt4PageCache;
             r->psm = 0x24;
-            D_0030ECE8 = 0xFFFFFFFFU;
+            g_YiPsmt4PageCache = 0xFFFFFFFFU;
         } else {
-            r->bp = yiImage_printusemem(0x2000, 0x14);
+            r->bp = yiImage_AllocVram(0x2000, 0x14);
             if ((u32)r->bp < 0x2E00) {
                 r->psm = 0x2C;
-                D_0030ECE8 = r->bp;
+                g_YiPsmt4PageCache = r->bp;
             }
         }
         break;
     case 0x13:
-        r->bp = yiImage_printusemem(0x4000, 0x13);
+        r->bp = yiImage_AllocVram(0x4000, 0x13);
         if ((u32)r->bp < 0x2E00) {
             r->psm = 0x1B;
         }
         break;
     case 2:
-        r->bp = yiImage_printusemem(0x8000, 2);
+        r->bp = yiImage_AllocVram(0x8000, 2);
         break;
     case 0:
     case 1:
-        r->bp = yiImage_printusemem(0x10000, 0);
+        r->bp = yiImage_AllocVram(0x10000, 0);
         break;
     }
 }
 
-extern u8 D_0065FC10;
+extern u8 g_YiLastAreaPsmt4Flag;
 
 int yiImageTakeLastPage(Q3Res *a, YiImage *b) {
-    u32 diff = (u32)(D_0030ECF4 - D_0030ECEC) >> 8;
+    u32 diff = (u32)(g_YiLastAreaEnd - g_YiLastAreaStart) >> 8;
 
     if (diff < b->h) {
         return 0;
     }
-    if (D_0030ECF0 == D_0030ECEC) {
-        D_0065FC10 = 0;
+    if (g_YiLastAreaNext == g_YiLastAreaStart) {
+        g_YiLastAreaPsmt4Flag = 0;
         switch (a->psm) {
         case 0x14:
-            D_0065FC10 = 1;
+            g_YiLastAreaPsmt4Flag = 1;
             a->psm = 0x2C;
             break;
         case 0x13:
@@ -235,16 +235,16 @@ int yiImageTakeLastPage(Q3Res *a, YiImage *b) {
             return 0;
         }
         a->h = diff;
-        a->bp = (u32)D_0030ECEC >> 6;
-        D_0030ECF0 = D_0030ECF4;
+        a->bp = (u32)g_YiLastAreaStart >> 6;
+        g_YiLastAreaNext = g_YiLastAreaEnd;
     } else {
-        if (D_0065FC10 != 0) {
+        if (g_YiLastAreaPsmt4Flag != 0) {
             switch (a->psm) {
             case 0x14:
                 a->psm = 0x24;
-                a->bp = (u32)D_0030ECEC >> 6;
+                a->bp = (u32)g_YiLastAreaStart >> 6;
                 a->h = diff;
-                D_0065FC10 = 0;
+                g_YiLastAreaPsmt4Flag = 0;
                 return 1;
             }
         }
@@ -253,10 +253,10 @@ int yiImageTakeLastPage(Q3Res *a, YiImage *b) {
 }
 
 void yiImage_SetClutRange(s32 arg0, s32 arg1) {
-    D_0030ECA0 = D_0030ECA4 = arg0;
-    D_0030ECA8 = arg1;
-    D_0030ECAC = 0;
-    D_0030ECB0 = 0;
+    g_YiClutBase = g_YiClutNext = arg0;
+    g_YiClutEnd = arg1;
+    g_YiClutCbp = 0;
+    g_YiClutCsaCounter = 0;
 }
 
 int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
@@ -266,28 +266,28 @@ int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
     case 0x14:
     case 0x24:
     case 0x2C:
-        d->csa = D_0030ECB0;
+        d->csa = g_YiClutCsaCounter;
         if (d->csa == 0) {
             if (ctx->mode >= 2) {
                 if (ctx->mode < 5) {
-                    D_0030ECB4 = yiClutAlloc_get256idx();
-                    D_0030ECAC = yiClutAlloc_get256(ctx->mode);
+                    g_YiClutIndex = yiClutAlloc_get256idx();
+                    g_YiClutCbp = yiClutAlloc_get256(ctx->mode);
                 }
             } else {
-                D_0030ECAC = yiImage_GSmallocclut(0x100);
+                g_YiClutCbp = yiImage_GSmallocclut(0x100);
             }
         }
-        d->cbp = D_0030ECAC;
-        d->clutIndex = D_0030ECB4;
+        d->cbp = g_YiClutCbp;
+        d->clutIndex = g_YiClutIndex;
         if (ctx->mode >= 2) {
             if (ctx->mode < 5) {
                 yiClutAlloc_copy16((struct R2Sys460 *)ctx, clut, d->clutIndex, d->csa);
             }
         }
         sceGsSetDefLoadImage(buf, d->cbp, 1, 0, (d->csa & 1) << 3, (s16)((d->csa >> 1) << 1), 8, 2);
-        D_0030ECB0++;
-        if (D_0030ECB0 >= 0x10) {
-            D_0030ECB0 = 0;
+        g_YiClutCsaCounter++;
+        if (g_YiClutCsaCounter >= 0x10) {
+            g_YiClutCsaCounter = 0;
         }
         break;
     case 0x13:
@@ -311,14 +311,14 @@ int yiImage_AllocUploadClut(Sys597F00 *ctx, YiImage *d, void *clut) {
 }
 
 u32 yiImage_GetClutNext(void) {
-    return D_0030ECA4;
+    return g_YiClutNext;
 }
 
 int yiImage_GSmallocclut(int n) {
-    u32 p = D_0030ECA4;
+    u32 p = g_YiClutNext;
 
-    D_0030ECA4 = p + ((u32)(n + 63) >> 6);
-    if (D_0030ECA4 > D_0030ECA8) {
+    g_YiClutNext = p + ((u32)(n + 63) >> 6);
+    if (g_YiClutNext > g_YiClutEnd) {
         yiAssert(0, D_0056C928, D_0056C940);
     } else {
         return p;
@@ -510,7 +510,7 @@ int yiImageRman_foecrentry(Sys597F00 *s, YiImage *img) {
         yiAssert(0, D_0056C960, D_0056C978);
         return 0;
     }
-    s->res[s->w9E7D8].bp = yiImage_printusemem(size, s->res[s->w9E7D8].psm);
+    s->res[s->w9E7D8].bp = yiImage_AllocVram(size, s->res[s->w9E7D8].psm);
     if (s->res[s->w9E7D8].bp == -1) {
         yiImage_dumpall(s);
         yiAssert(0, D_0056C960, D_0056CA08);
@@ -606,12 +606,12 @@ int yiImage_dumpall(Sys597F00 *s) {
     u32 total;
 
     for (i = 0; i < s->w9E7D8; i++) {
-        for (k = 0; D_0030EC28[k].name != 0; k++) {
-            if (s->res[i].psm == D_0030EC28[k].psm) {
+        for (k = 0; g_YiPsmNameTable[k].name != 0; k++) {
+            if (s->res[i].psm == g_YiPsmNameTable[k].psm) {
                 break;
             }
         }
-        func_002EF240(D_0056CB48, D_0030EC28[k].name, s->res[i].bp << 6);
+        func_002EF240(D_0056CB48, g_YiPsmNameTable[k].name, s->res[i].bp << 6);
         used = 0;
         for (img = s->res[i].list; img != 0; img = img->next) {
             func_002EF240(D_0056CB60, img->name);
@@ -635,8 +635,8 @@ extern char D_0056CC40[];
 extern char D_0056CC68[];
 extern char D_0056CC78[];
 extern char D_0056CC90[];
-extern u32 D_0030EC08[];
-extern u32 D_0030EBF0[];
+extern u32 g_YiTim2ImagePsmTable[];
+extern u32 g_YiTim2ClutPsmTable[];
 void *yiMalloc(int size);
 
 u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
@@ -666,7 +666,7 @@ u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
             sceRead(fd, img->texData, tim.pic.imageSize);
         }
         {
-            register u32 *psmTbl __asm__("$4") = D_0030EC08; /* DEBT(REG): match $a0/$v1 allocation */
+            register u32 *psmTbl __asm__("$4") = g_YiTim2ImagePsmTable; /* DEBT(REG): match $a0/$v1 allocation */
 
             img->w = tim.pic.width;
             img->h = tim.pic.height;
@@ -674,7 +674,7 @@ u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
         }
         if ((tim.pic.clutType & 0x1F) != 0) {
             img->clutFlag = 1;
-            img->clutPsm = D_0030EBF0[tim.pic.clutType & 0x1F];
+            img->clutPsm = g_YiTim2ClutPsmTable[tim.pic.clutType & 0x1F];
             if (tim.pic.clutSize != 0) {
                 img->clutData = yiMalloc(tim.pic.clutSize);
                 clut = img->clutData;
@@ -732,7 +732,7 @@ typedef struct {
     u32 pad : 28;
 } YiTimHdr;
 
-extern YiTimRgba D_0065F810[256];
+extern YiTimRgba g_YiTimClutWork[256];
 extern char D_0056CCB8[];
 extern char D_0056CCC8[];
 
@@ -771,31 +771,31 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
         sceRead(fd, clutBuf, clutSize);
         FlushCache(0);
         for (i = 0; i < clutSize / 2; i++) {
-            D_0065F810[i].r = clutBuf[i].r << 3;
-            D_0065F810[i].g = clutBuf[i].g << 3;
-            D_0065F810[i].b = clutBuf[i].b << 3;
+            g_YiTimClutWork[i].r = clutBuf[i].r << 3;
+            g_YiTimClutWork[i].g = clutBuf[i].g << 3;
+            g_YiTimClutWork[i].b = clutBuf[i].b << 3;
             if (clutBuf[i].a == 1) {
-                D_0065F810[i].a = 0;
+                g_YiTimClutWork[i].a = 0;
                 img->flags |= 1;
             } else {
-                D_0065F810[i].a = 0x80;
+                g_YiTimClutWork[i].a = 0x80;
             }
         }
         for (i = 0; i < clutSize / 64; i++) {
             for (j = 0; j < 8; j++) {
-                tmp[j] = D_0065F810[i * 32 + 8 + j];
+                tmp[j] = g_YiTimClutWork[i * 32 + 8 + j];
             }
             for (j = 0; j < 8; j++) {
-                D_0065F810[i * 32 + 8 + j] = D_0065F810[i * 32 + 16 + j];
+                g_YiTimClutWork[i * 32 + 8 + j] = g_YiTimClutWork[i * 32 + 16 + j];
             }
             for (j = 0; j < 8; j++) {
-                D_0065F810[i * 32 + 16 + j] = tmp[j];
+                g_YiTimClutWork[i * 32 + 16 + j] = tmp[j];
             }
         }
     }
     allocSize = clutSize * 2;
     img->clutData = yiMalloc(allocSize);
-    func_002EEF1C(img->clutData, D_0065F810, allocSize);
+    func_002EEF1C(img->clutData, g_YiTimClutWork, allocSize);
     sceRead(fd, imgHdr, 0xC);
     imgSize = *(s32 *)imgHdr - 0xC;
     img->texData = yiMalloc(imgSize);

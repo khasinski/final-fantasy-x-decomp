@@ -129,11 +129,11 @@ int func_0016E838(int chr) {
 }
 
 s32 func_0016E858(int i) {
-    return D_0030E0C0[i].w194;
+    return g_KernelSlotRecords[i].w194;
 }
 
 s32 KernelGilAfter(int i) {
-    s32 v = MsGetGIL() - D_0030E0C0[i].w194;
+    s32 v = MsGetGIL() - g_KernelSlotRecords[i].w194;
 
     if (v < 0) {
         v = 0;

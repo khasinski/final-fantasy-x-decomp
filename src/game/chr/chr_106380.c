@@ -7,20 +7,20 @@
 
 void Ch_SysSetCameraMatrix(Blk64 *src)
 {
-    D_0057E8B0 = *src;
+    g_ChrCameraMatrix = *src;
 }
 
 void Ch_SysSetScreenMatrix(Blk64 *src)
 {
-    D_0057E8F0 = *src;
+    g_ChrScreenMatrix = *src;
 }
 
 Blk64 *Ch_SysGetScreenMatrixPtr(void)
 {
-    return &D_0057E8F0;
+    return &g_ChrScreenMatrix;
 }
 
 Blk64 *Ch_SysGetCameraMatrixPtr(void)
 {
-    return &D_0057E8B0;
+    return &g_ChrCameraMatrix;
 }

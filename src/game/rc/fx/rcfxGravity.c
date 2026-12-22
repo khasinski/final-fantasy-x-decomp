@@ -69,7 +69,7 @@ void rcfxWindCalc(RcfxForce *force, R2Obj1A44 *particles)
 }
 
 RcfxGravity *rcfxGravityNew(void) {
-    RcfxGravity *p = _rcAlloc(sizeof(*p), D_0056DE60, 0x12);
+    RcfxGravity *p = _rcAlloc(sizeof(*p), g_RcfxGravitySrcName, 0x12);
 
     rcfxGravityInit(p);
     return p;

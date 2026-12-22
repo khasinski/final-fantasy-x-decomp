@@ -158,7 +158,7 @@ void pppKeOfsPt(ScriptWork *base, KeOfsPtKey *key, T6_PrEnt *ctx)
         if (key->model == 0xFFFF) {
             return;
         }
-        h = D_006A3924->res[key->model].shape;
+        h = g_PppCurrentHeapMgr->res[key->model].shape;
         KeOfsPtCenter(&w->center, h);
     }
     w->translation.x += key->translationDelta[0];
@@ -382,7 +382,7 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
         return;
     }
     {
-        T6_LtRes *res = &D_006A3924->res[param->model];
+        T6_LtRes *res = &g_PppCurrentHeapMgr->res[param->model];
         mdl = res->shape;
     }
     if (mdl->flag & 1) {
@@ -403,15 +403,15 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
         LightLevels *p = scriptWorkRef(&param->lights.levels);
         draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
         draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
-        pppNeiMdlLightSetup(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
-        pppNeiMdlLightSetup(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
-        pppNeiMdlLightSetup(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
-        pppNeiMdlLightSetup(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
+        pppNeiMdlLightSetup(&g_pppLightPositions.rows[0], &g_pppLightColors.rows[0], &param->lights.light[0]);
+        pppNeiMdlLightSetup(&g_pppLightPositions.rows[1], &g_pppLightColors.rows[1], &param->lights.light[1]);
+        pppNeiMdlLightSetup(&g_pppLightPositions.rows[2], &g_pppLightColors.rows[2], &param->lights.light[2]);
+        pppNeiMdlLightSetup(&g_pppLightPositions.rows[3], &g_pppLightColors.rows[3], &param->lights.light[3]);
     }
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
     draw.textureOffsets.packed = 0;
@@ -438,7 +438,7 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     }
     draw.flags = 0xC0;
     {
-        T6_LtRes *res = &D_006A3924->res[param->model];
+        T6_LtRes *res = &g_PppCurrentHeapMgr->res[param->model];
         mdl = res->shape;
     }
     if (!(mdl->flag & 2)) {
@@ -454,19 +454,19 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
         LightLevels *p = scriptWorkRef(&param->lights.levels);
         draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
         draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
-        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
-        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
-        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
-        pppNeiMdlSemiLightSetup(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
+        pppNeiMdlSemiLightSetup(&g_pppLightPositions.rows[0], &g_pppLightColors.rows[0], &param->lights.light[0]);
+        pppNeiMdlSemiLightSetup(&g_pppLightPositions.rows[1], &g_pppLightColors.rows[1], &param->lights.light[1]);
+        pppNeiMdlSemiLightSetup(&g_pppLightPositions.rows[2], &g_pppLightColors.rows[2], &param->lights.light[2]);
+        pppNeiMdlSemiLightSetup(&g_pppLightPositions.rows[3], &g_pppLightColors.rows[3], &param->lights.light[3]);
     }
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
     draw.x40 = 0;
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
     draw.secondMatrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
     D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
@@ -500,7 +500,7 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
         return;
     }
     {
-        T6_LtRes *res = &D_006A3924->res[param->motion.resIdx];
+        T6_LtRes *res = &g_PppCurrentHeapMgr->res[param->motion.resIdx];
         mdl = res->shape;
     }
     if (mdl->flag & 1) {
@@ -521,16 +521,16 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
         LightLevels *p = scriptWorkRef(&param->lights.levels);
         draw.lightLevel = func_002EC338(func_002EBC70(func_002ED038(p->light.value), 128.0));
         draw.baseLevel = func_002EC338(func_002EBC70(func_002ED038(p->base.value), 128.0));
-        pppNeiMdlTsLightSetup(&D_006A3B30.rows[0], &D_006A3B70.rows[0], &param->lights.light[0]);
-        pppNeiMdlTsLightSetup(&D_006A3B30.rows[1], &D_006A3B70.rows[1], &param->lights.light[1]);
-        pppNeiMdlTsLightSetup(&D_006A3B30.rows[2], &D_006A3B70.rows[2], &param->lights.light[2]);
-        pppNeiMdlTsLightSetup(&D_006A3B30.rows[3], &D_006A3B70.rows[3], &param->lights.light[3]);
+        pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[0], &g_pppLightColors.rows[0], &param->lights.light[0]);
+        pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[1], &g_pppLightColors.rows[1], &param->lights.light[1]);
+        pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[2], &g_pppLightColors.rows[2], &param->lights.light[2]);
+        pppNeiMdlTsLightSetup(&g_pppLightPositions.rows[3], &g_pppLightColors.rows[3], &param->lights.light[3]);
     }
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
     draw.uv.offset.u = (s32)(work->u * 65536.0f);
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.uv.offset.v = (s32)(work->v * 65536.0f);
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
@@ -653,7 +653,7 @@ void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *para
     }
 
     {
-        ShapeAnimation **entry = D_006A3924->tbl + param->shape;
+        ShapeAnimation **entry = g_PppCurrentHeapMgr->tbl + param->shape;
         s32 ofs;
         shapeWork.draw.field18 = 0;
         *(u64 *)&shapeWork.draw.params = 0; /* DEBT(CAST): preserve the single doubleword clear after the matrix store. */
@@ -746,7 +746,7 @@ void pppNeiChrPointLightDes(void) {
 }
 
 void func_00293148(void) {
-    pppCallbackListInit(&D_0036F1F0);
+    pppCallbackListInit(&g_pppOtList);
 }
 
 void func_00293158(void *unused1, void *unused2) {

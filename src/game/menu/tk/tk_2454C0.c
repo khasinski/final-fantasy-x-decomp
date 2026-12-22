@@ -35,7 +35,7 @@ int TkMenuDraw1612WidthHeight(u8 *text, int font) { return func_00205E40(font, t
 void TkMenuDrawInitString(void)
 {
     TkVU1SyncPath();
-    D_0069BCD8 = D_0069BCDC = Sg_PacketGetPtr();
+    g_TkMenuPacketBase = D_0069BCDC = Sg_PacketGetPtr();
 }
 
 void TkMenuDrawScissorClear(void) { TkMenuDrawScissorRect(0, 0, 0x1FF, 0x19F); }
@@ -82,7 +82,7 @@ void TkMenuDrawScrollBar(int x, int y, int h, int top, int page, int total)
 {
     int rx = x;
     register int ry __asm__("$18") = y; /* DEBT(REG): retain the scrollbar origin in s2 across sprite calls. */
-    TkSpr *spr = TkMenuGetTableEntry(0x2C, &D_003264A0);
+    TkSpr *spr = TkMenuGetTableEntry(0x2C, &g_TkMenuSpriteTable);
     int bar_h = h - 0x18;
     int alpha = TkMenuGetFrameCount() << 3;
 
@@ -114,11 +114,11 @@ void TkMenuDrawFrameBox(int id, int x, int y, int w, int h)
     TkMenuDrawSp3(x + w - 0x10, y, id + 1);
     TkMenuDrawSp3(x, y + h - 0x10, id + 2);
     TkMenuDrawSp3(x + w - 0x10, y + h - 0x10, id + 3);
-    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 4, &D_003264A0), x + 0x10, y, w - 0x20);
-    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 5, &D_003264A0), x, y + 0x10, h - 0x20);
-    TkMenuDrawSp3StretchRD(TkMenuGetTableEntry(id + 6, &D_003264A0), x + 0x10, y + 0x10, w - 0x20, h - 0x20);
-    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 7, &D_003264A0), x + w - 0x10, y + 0x10, h - 0x20);
-    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 8, &D_003264A0), x + 0x10, y + h - 0x10, w - 0x20);
+    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 4, &g_TkMenuSpriteTable), x + 0x10, y, w - 0x20);
+    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 5, &g_TkMenuSpriteTable), x, y + 0x10, h - 0x20);
+    TkMenuDrawSp3StretchRD(TkMenuGetTableEntry(id + 6, &g_TkMenuSpriteTable), x + 0x10, y + 0x10, w - 0x20, h - 0x20);
+    TkMenuDrawSp3StretchD(TkMenuGetTableEntry(id + 7, &g_TkMenuSpriteTable), x + w - 0x10, y + 0x10, h - 0x20);
+    TkMenuDrawSp3StretchR(TkMenuGetTableEntry(id + 8, &g_TkMenuSpriteTable), x + 0x10, y + h - 0x10, w - 0x20);
 }
 
 void TkMenuDrawScissorRect(int x, int y, int w, int h)
@@ -963,7 +963,7 @@ GsAdPacket *MenuDraw_Sp3Body(GsAdPacket *q, int unused, int x, int y, int id, in
 
     x <<= 4;
     y <<= 4;
-    spr = TkMenuGetTableEntry(id, &D_003264A0);
+    spr = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable);
     x += 0x7000;
     y += 0x7300;
     tex = TOGetGsRegWord();
@@ -1020,7 +1020,7 @@ GsAdPacket *MenuDraw_Sp3RBody(GsAdPacket *q, int unused, int x, int y, int id, i
 
     x <<= 4;
     y <<= 4;
-    spr = TkMenuGetTableEntry(id, &D_003264A0);
+    spr = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable);
     x += 0x7000;
     y += 0x7300;
     tex = TOGetGsRegWord();
@@ -1070,7 +1070,7 @@ GsAdPacket *MenuDraw_Sp3UBody(GsAdPacket *q, int unused, int x, int y, int id, i
 
     x <<= 4;
     y <<= 4;
-    spr = TkMenuGetTableEntry(id, &D_003264A0);
+    spr = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable);
     x += 0x7000;
     y += 0x7300;
     tex = TOGetGsRegWord();
@@ -1201,9 +1201,9 @@ GsAdPacket *TkMenuDrawEndCapBarR(GsAdPacket *q, int x, int y, int id, int w, int
 {
     TkSprPart *p;
     GsAdPacket *cur;
-    register TkSpr *src __asm__("$19") = TkMenuGetTableEntry(id, &D_003264A0); /* DEBT(REG): keep the sprite in s3 and the packet cursor in s2. */
+    register TkSpr *src __asm__("$19") = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable); /* DEBT(REG): keep the sprite in s3 and the packet cursor in s2. */
 
-    TkMenuGetTableEntry(id + 1, &D_003264A0);
+    TkMenuGetTableEntry(id + 1, &g_TkMenuSpriteTable);
     switch (flag) {
     case 0:
         w -= 0x24;
@@ -1276,9 +1276,9 @@ GsAdPacket *TkMenuDrawEndCapBarL(GsAdPacket *q, int x, int y, int id, int w, int
 {
     TkSprPart *p;
     GsAdPacket *cur;
-    TkSpr *src = TkMenuGetTableEntry(id, &D_003264A0);
+    TkSpr *src = TkMenuGetTableEntry(id, &g_TkMenuSpriteTable);
 
-    TkMenuGetTableEntry(id + 1, &D_003264A0);
+    TkMenuGetTableEntry(id + 1, &g_TkMenuSpriteTable);
     switch (flag) {
     case 0:
         w -= 0x24;
@@ -1445,13 +1445,13 @@ GsAdPacket *TkMenuDrawThreeSegmentBar(GsAdPacket *q, int x, int y, int w1, int w
     int ry = y;
     int rw1 = w1;
     int rw2 = w2;
-    TkSpr *s1 = TkMenuGetTableEntry(0x29, &D_003264A0);
+    TkSpr *s1 = TkMenuGetTableEntry(0x29, &g_TkMenuSpriteTable);
     TkSpr *s2;
     u64 tex;
     GsAdPacket *p2;
 
     rw1 -= 0x10;
-    s2 = TkMenuGetTableEntry(0x2A, &D_003264A0);
+    s2 = TkMenuGetTableEntry(0x2A, &g_TkMenuSpriteTable);
     rw2 -= 0x10;
     tex = TOGetGsRegWord();
     q[0].data = 0x1000000000000001UL;
@@ -1539,14 +1539,14 @@ void func_002492A0(u8 *buf) /* DEBT(TYPE): argument unused, the global is reread
     DMA_ENABLE_TAG_TRANSFER(h);
     TkVU1SyncPath();
     FlushCache(0);
-    sceDmaSend(h, D_0069BCD8);
+    sceDmaSend(h, g_TkMenuPacketBase);
 }
 
 void TkMenuDrawKick(void)
 {
     TkMenuDrawScissorClear();
     func_00245598();
-    func_002492A0(D_0069BCD8);
+    func_002492A0(g_TkMenuPacketBase);
     TkVU1SyncPath();
     TkMenuDrawInitString();
 }

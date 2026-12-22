@@ -6,7 +6,7 @@
 #include "ffx/movie_work.h"
 
 void MovieStr_SetWork(MovWork *v) {
-    D_0030DDF4 = v;
+    g_MovieDecodeWork = v;
 }
 
 void MovieViewer_Init(int a, int b, int c, int d);
@@ -155,9 +155,9 @@ int syncStrCheck(S58FE54 *s)
     return syncStrCheckPC_HDD(s);
 }
 
-extern char D_0056B820[];
-extern char D_0056B848[];
-extern char D_0056B858[];
+extern char g_MovieAssertEndBelowWorkStart[];
+extern char g_MovieStrSrcFileName[];
+extern char g_MovieAssertEndBelowWorkLimit[];
 
 void MovieViewer_AllocBuffers(void)
 {
@@ -188,11 +188,11 @@ void MovieViewer_AllocBuffers(void)
     end = _mov_D_0030DDF0->w503D4 + 4;
     if (_mov_D_0030DDF0->b5075F == 0) {
         if (end > 0x1EFFFFFU) {
-            movie_err(D_0056B820, D_0056B848, 0x172);
+            movie_err(g_MovieAssertEndBelowWorkStart, g_MovieStrSrcFileName, 0x172);
         }
     } else {
         if (end > 0x1FA003FU) {
-            movie_err(D_0056B858, D_0056B848, 0x17A);
+            movie_err(g_MovieAssertEndBelowWorkLimit, g_MovieStrSrcFileName, 0x17A);
         }
     }
 }
@@ -250,8 +250,8 @@ typedef struct MovieMainWork {
 } MovieMainWork;
 
 extern MovieMainWork *_movm_D_0030DDF0 __asm__("D_0030DDF0");
-extern char D_0056B8A8[];
-extern char _movm_D_0056B8A8[] __asm__("D_0056B8A8");
+extern char g_MovieAssertEndAdrsMagic[];
+extern char _movm_g_MovieAssertEndAdrsMagic[] __asm__("g_MovieAssertEndAdrsMagic");
 void func_00158FE8(void);
 void func_00159640(int);
 void MovieViewer_Start(int, int);
@@ -479,7 +479,7 @@ void func_0015CB00(void)
                 movie_wait();
             }
             if (*_movm_D_0030DDF0->p503D4 != 0x12345678) {
-                movie_err(D_0056B8A8, (char *)D_0056B848, 0x2C5);
+                movie_err(g_MovieAssertEndAdrsMagic, (char *)g_MovieStrSrcFileName, 0x2C5);
             }
             if ((_movm_D_0030DDF0->w505C0 & 8) != 0) {
                 break;
@@ -507,7 +507,7 @@ void func_0015CB00(void)
     }
     _movm_D_0030DDF0->w506DC = 0;
     if (*_movm_D_0030DDF0->p503D4 != 0x12345678) {
-        movie_err(_movm_D_0056B8A8, (char *)D_0056B848, 0x2DF);
+        movie_err(_movm_g_MovieAssertEndAdrsMagic, (char *)g_MovieStrSrcFileName, 0x2DF);
     }
     ((void (*)(int, int))Sg_SetDispMode)(0, 0);
     func_00159640(0);
@@ -651,9 +651,9 @@ void MovieViewer_PictureSetup(void)
     IpuInitBlockPointers();
     *(volatile u32 *)0x10002010 = 0x40000000; /* volatile: IPU_CTRL (HW MMIO) */
     if (_mov2_D_0030DDF0->p5059C[8] == 0) {
-        runMovieDecoder(D_0030DDF4->decoderStack, sizeof(D_0030DDF4->decoderStack), MovieViewer_IntraDecode, 0);
+        runMovieDecoder(g_MovieDecodeWork->decoderStack, sizeof(g_MovieDecodeWork->decoderStack), MovieViewer_IntraDecode, 0);
     } else {
-        runMovieDecoder(D_0030DDF4->decoderStack, sizeof(D_0030DDF4->decoderStack), MovieViewer_PredictedDecode, 0);
+        runMovieDecoder(g_MovieDecodeWork->decoderStack, sizeof(g_MovieDecodeWork->decoderStack), MovieViewer_PredictedDecode, 0);
     }
     _mov2_D_0030DDF0->w506DC = 1;
 }
@@ -754,25 +754,25 @@ void MovieViewer_FrameOut(void)
     func_002DA610(0, 0);
 }
 
-extern char D_0056B8C0[];
-extern char D_0056B8D0[];
-extern char D_0056B8E0[];
-extern char D_0056B8E8[];
-extern char D_0056B8F0[];
-extern char D_0056B900[];
+extern char g_MovieDbgFmtEe[];
+extern char g_MovieDbgFmtIop[];
+extern char g_MovieDbgFmtPcm[];
+extern char g_MovieDbgFmtVol[];
+extern char g_MovieDbgFmtFrame[];
+extern char g_MovieDbgFmtFuka[];
 
 void print_sound_debug_info(void)
 {
     char buf[0x80];
     int *p = (int *)(D_0030DDF0 + 0x50730);
 
-    func_002F0008(buf, D_0056B8C0, p[0], p[1]);
+    func_002F0008(buf, g_MovieDbgFmtEe, p[0], p[1]);
     func_001609A8(0x20, 0x66, buf);
-    func_002F0008(buf, D_0056B8D0, p[3], p[2]);
+    func_002F0008(buf, g_MovieDbgFmtIop, p[3], p[2]);
     func_001609A8(0x20, 0x76, buf);
-    func_002F0008(buf, D_0056B8E0, p[4]);
+    func_002F0008(buf, g_MovieDbgFmtPcm, p[4]);
     func_001609A8(0x20, 0x86, buf);
-    func_002F0008(buf, D_0056B8E8, p[5]);
+    func_002F0008(buf, g_MovieDbgFmtVol, p[5]);
     func_001609A8(0x20, 0x96, buf);
 }
 
@@ -782,10 +782,10 @@ void movie_csc(void)
     u8 *p = D_0030DDF0;
     int v;
 
-    func_002F0008(buf, D_0056B8F0, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
+    func_002F0008(buf, g_MovieDbgFmtFrame, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
     func_001609A8(0x20, 0x20, buf);
     v = ((int (*)(int))func_0011AC68)(0);
-    func_002F0008(buf, D_0056B900, v);
+    func_002F0008(buf, g_MovieDbgFmtFuka, v);
     func_001609A8(0x20, 0x36, buf);
 }
 
@@ -803,7 +803,7 @@ void func_0015DDB8(void)
     }
     *(volatile int *)0x10002010 = 0x40000000; /* volatile: IPU_CTRL (HW MMIO) */
     func_00157808();
-    func_00171530(D_0030DDF4->decoderStack, sizeof(D_0030DDF4->decoderStack), MovieViewer_FrameOut, 0);
+    func_00171530(g_MovieDecodeWork->decoderStack, sizeof(g_MovieDecodeWork->decoderStack), MovieViewer_FrameOut, 0);
     if (TODebugGetPadPrintFlag() != 0) {
         movie_csc();
     }
@@ -891,7 +891,7 @@ int MovieViewer_IntraDecode(void *arg)
         next_mb = mb + 1;
         while (*(volatile s32 *)0x10002010 < 0) /* volatile: IPU_CTRL (HW MMIO) */
             ;
-        loadImage(D_0030DDF4->decoded, 0x300);
+        loadImage(g_MovieDecodeWork->decoded, 0x300);
         {
             r2_5_1 = ipu_ctrl;
             *(volatile u32 *)0x10002010 = r2_5_1; /* volatile: IPU_CTRL (HW MMIO) */
@@ -902,7 +902,7 @@ int MovieViewer_IntraDecode(void *arg)
             ;
         while ((*(volatile u32 *)0x1000B000 >> 8) & 1) /* volatile: DMA D3_CHCR (fromIPU) (HW MMIO) */
             ;
-        TexAnim_LoadImageRegs(*(s32 *)(D_0030DDF0 + 0x503C8) + idx * 0x300, D_0030DDF4->decoded, 0x300);
+        TexAnim_LoadImageRegs(*(s32 *)(D_0030DDF0 + 0x503C8) + idx * 0x300, g_MovieDecodeWork->decoded, 0x300);
         while ((*(volatile u32 *)0x1000D000 >> 8) & 1) /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
             ;
         MovieViewer_BlockStep(idx, 0, 0, 2);
@@ -1040,7 +1040,7 @@ int MovieViewer_PredictedDecode(void *arg)
         }
         switch (type) {
         case 1:
-            loadImage(D_0030DDF4->decoded, 0x300);
+            loadImage(g_MovieDecodeWork->decoded, 0x300);
             {
                 volatile u32 *p6 = (volatile u32 *)0x10002010; /* volatile: IPU_CTRL (HW MMIO) */
                 volatile u32 *p4; /* volatile: IPU_CMD (HW MMIO) */
@@ -1073,7 +1073,7 @@ int MovieViewer_PredictedDecode(void *arg)
             }
             break;
         case 2:
-            loadImage(D_0030DDF4->decoded, 0x300);
+            loadImage(g_MovieDecodeWork->decoded, 0x300);
             {
                 volatile u32 *p6; /* volatile: EE T0_COUNT pointer (HW MMIO) */
                 u32 v5;
@@ -1344,10 +1344,10 @@ void IpuLoadMacroblock(int mb, int dx, int dy)
     px = mb_x * 16 + dx;
     py = mb_y * 16 + dy;
     ref_mb = ref_y * w + ref_x;
-    GsSetFrameRegs(D_0030DDF4->reference[0], *(s32 *)(D_0030DDF0 + 0x503C8) + ref_mb * 0x300, 0x600);
+    GsSetFrameRegs(g_MovieDecodeWork->reference[0], *(s32 *)(D_0030DDF0 + 0x503C8) + ref_mb * 0x300, 0x600);
     while ((*(volatile u32 *)0x1000D000 >> 9) & 1) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
     }
-    GsSetFrameRegs(D_0030DDF4->reference[2], *(s32 *)(D_0030DDF0 + 0x503C8) + (ref_mb + *(s32 *)(D_0030DDF0 + 0x50514)) * 0x300, 0x600);
+    GsSetFrameRegs(g_MovieDecodeWork->reference[2], *(s32 *)(D_0030DDF0 + 0x503C8) + (ref_mb + *(s32 *)(D_0030DDF0 + 0x50514)) * 0x300, 0x600);
     if (px < 0 || px > *(s32 *)(D_0030DDF0 + 0x5051C) - 16 || py < 0 || py > *(s32 *)(D_0030DDF0 + 0x50520) - 16) {
         int mask[4];
         int i;
@@ -1392,7 +1392,7 @@ void IpuLoadMacroblock(int mb, int dx, int dy)
         }
         for (i = 0; i < 4; i++) {
             if (mask[i] != 0) {
-                func_00170DC4(D_0030DDF4->reference[i]);
+                func_00170DC4(g_MovieDecodeWork->reference[i]);
             }
         }
     }
@@ -1405,10 +1405,10 @@ void func_00170BC4(void *p);
 void MovieViewer_BlockStep(int a, int b, int c, int d)
 {
     if (d == 2) {
-        func_00170D4C(D_0030DDF4, b);
+        func_00170D4C(g_MovieDecodeWork, b);
     }
     if (d == 3) {
-        func_00170E14(D_0030DDF4->decoded);
+        func_00170E14(g_MovieDecodeWork->decoded);
     }
     if (d & 1) {
         b %= 16;
@@ -1419,22 +1419,22 @@ void MovieViewer_BlockStep(int a, int b, int c, int d)
         if (c < 0) {
             c += 16;
         }
-        D_0030DDF4->motionX = b;
-        D_0030DDF4->motionY = c;
-        func_00170BC4(D_0030DDF4);
+        g_MovieDecodeWork->motionX = b;
+        g_MovieDecodeWork->motionY = c;
+        func_00170BC4(g_MovieDecodeWork);
     }
-    TexAnim_LoadImageRegs(_mov_D_0030DDF0->w503CC + a * 0x180, D_0030DDF4->output, 0x180);
+    TexAnim_LoadImageRegs(_mov_D_0030DDF0->w503CC + a * 0x180, g_MovieDecodeWork->output, 0x180);
 }
 
-void chr_texanim_clut_swizzle(u8 *dst, u8 *src, int alt)
+void MovReorderQuantMatrix(u8 *dst, u8 *src, int alt)
 {
     u8 *order;
     int i;
 
     if (alt == 0) {
-        order = D_0030DD70;
+        order = g_MovZigzagScanTable;
     } else {
-        order = D_0030DDB0;
+        order = g_MovAlternateScanTable;
     }
     for (i = 0; i < 64; i++) {
         dst[i] = src[order[i]];
@@ -1484,7 +1484,7 @@ void TexAnim_LoadImageRegs(int dst, const void *src, int size)
 
 void IpuInitBlockPointers(void)
 {
-    MovWork *w = D_0030DDF4;
+    MovWork *w = g_MovieDecodeWork;
 
     w->decodedPtr = w->decoded;
     w->outputPtr = w->output;
@@ -1499,16 +1499,16 @@ void IpuInitBlockPointers(void)
     w->q58 = 0x7F007F007F007F00;
 }
 
-extern u8 D_00591EC8[];
-extern u8 D_00591F08[];
+extern u8 g_MovClutBufA[];
+extern u8 g_MovClutBufB[];
 
 void MovieViewer_ClutUpload(void)
 {
     func_002DA610(0, 0);
     sceIpuInit();
     movieHardWareInit();
-    chr_texanim_clut_swizzle(D_0030DDF0, D_00591EC8, 0);
-    chr_texanim_clut_swizzle(D_0030DDF0 + 0x40, D_00591F08, 0);
+    MovReorderQuantMatrix(D_0030DDF0, g_MovClutBufA, 0);
+    MovReorderQuantMatrix(D_0030DDF0 + 0x40, g_MovClutBufB, 0);
     FlushCache(0);
     TexAnim_LoadImage101((int)D_0030DDF0, 0x40);
     *(volatile int *)0x10002000 = 0x50000000; /* volatile: IPU_CMD (HW MMIO) */
@@ -1551,7 +1551,7 @@ typedef struct {
 } MovieStrOpen;
 
 extern MovieStrOpen *_movopen_D_0030DDF0 __asm__("D_0030DDF0");
-extern char D_0056B908[];
+extern char g_MovieAssertHddFdValid[];
 int MovieCdRead(int a, int size, int c, struct S58FE54 *s);
 int func_206C550(int a, u8 *b, MovieStrOpen *s);
 int movieOpenCd(MovieStrOpen *s);
@@ -1568,7 +1568,7 @@ void MovieViewer_Start(int a0, int a1)
         } else {
             _movopen_D_0030DDF0->w50544 = movie_hdd_file_open(_movopen_D_0030DDF0->b50764, _movopen_D_0030DDF0->w506EC);
             if (_movopen_D_0030DDF0->w50544 < 0) {
-                movie_err(D_0056B908, D_0056B848, 0x86D);
+                movie_err(g_MovieAssertHddFdValid, g_MovieStrSrcFileName, 0x86D);
             }
             MovieCdRead(_movopen_D_0030DDF0->w506EC, _movopen_D_0030DDF0->w506F0, (int)_movopen_D_0030DDF0->b10080, (struct S58FE54 *)_movopen_D_0030DDF0);
             sceClose(_movopen_D_0030DDF0->w50544);
@@ -1579,8 +1579,8 @@ void MovieViewer_Start(int a0, int a1)
     }
     FlushCache(0);
     for (i = 0; i < 0x40; i++) {
-        D_00591EC8[i] = _movopen_D_0030DDF0->b10080[i];
-        D_00591F08[i] = _movopen_D_0030DDF0->b100C0[i];
+        g_MovClutBufA[i] = _movopen_D_0030DDF0->b10080[i];
+        g_MovClutBufB[i] = _movopen_D_0030DDF0->b100C0[i];
     }
     FlushCache(0);
     {
@@ -1842,8 +1842,8 @@ void func_0015FCB8(int a)
     *(volatile int *)0x1000B400 = 0x105; /* volatile: DMA D4_CHCR (toIPU) (HW MMIO) */
 }
 
-extern u8 D_0030DCF0[];
-extern u8 D_0030DD30[];
+extern u8 g_MovIntraQuantMatrix[];
+extern u8 g_MovNonIntraQuantMatrix[];
 void MovieViewer_TiledUpload(u32 tag, u32 data, int stride, int w, int h, int tbp, int psm, int flag);
 void GsRefTags(u32 tag_addr, u32 data_addr, int size);
 void task_wait(int a);
@@ -1881,8 +1881,8 @@ void func_0015FCE8(MovieWork *arg, MovieHeader *hdr)
     movieHardWareInit();
     MovieViewer_TiledUpload((u32)arg->displayTags[0], (u32)arg, psm, w, h, arg->tbp0, fmt, 0);
     MovieViewer_TiledUpload((u32)arg->displayTags[1], (u32)arg, psm, w, h, arg->tbp1, fmt, 0);
-    chr_texanim_clut_swizzle(D_00591EC8, D_0030DCF0, 0);
-    chr_texanim_clut_swizzle(D_00591F08, D_0030DD30, 0);
+    MovReorderQuantMatrix(g_MovClutBufA, g_MovIntraQuantMatrix, 0);
+    MovReorderQuantMatrix(g_MovClutBufB, g_MovNonIntraQuantMatrix, 0);
     FlushCache(0);
     arg->frame = 0;
     while (1) {
@@ -1984,8 +1984,8 @@ void func_001600E0(ChrMovieBuf *arg)
     sceIpuInit();
     movieHardWareInit();
     MovieViewer_TiledUpload((u32)arg->state.displayTags, (u32)arg, 0x400, w, h, 0x3400, 0, 0);
-    chr_texanim_clut_swizzle(D_00591EC8, D_0030DCF0, 0);
-    chr_texanim_clut_swizzle(D_00591F08, D_0030DD30, 0);
+    MovReorderQuantMatrix(g_MovClutBufA, g_MovIntraQuantMatrix, 0);
+    MovReorderQuantMatrix(g_MovClutBufB, g_MovNonIntraQuantMatrix, 0);
     FlushCache(0);
     arg->state.frame = 0;
     arg->state.flags = 0;
@@ -2063,9 +2063,9 @@ void chr_texanim_memory_move(ChrParamSub *a, int b) {
     }
 }
 
-extern char D_0056B918[];
-extern char D_0056B930[];
-extern char D_0056B938[];
+extern char g_TexAnimAssertSlotAvail[];
+extern char g_TexAnimAssertIdNonNegative[];
+extern char g_TexAnimAssertIdBelowMax[];
 void chr_texanim_set_old(int i, Chr *b, ChrParamSub *a);
 void chr_texanim_set_new(int i, Chr *b, ChrParamSub *a);
 
@@ -2084,8 +2084,8 @@ int chr_texanim_set(ChrParamSub *sub, Chr *owner)
             p->kind = hdr->kind;
             switch (hdr->kind) {
             case 1:
-                D_00591F48 = 1;
-                D_00591F49 = i;
+                g_ChrMovieActive = 1;
+                g_ChrMovieIndex = i;
                 break;
             case 2:
                 switch (p->version) {
@@ -2102,7 +2102,7 @@ int chr_texanim_set(ChrParamSub *sub, Chr *owner)
         }
     }
     if (i == 0x40) {
-        movie_err(D_0056B918, D_0056B848, 0xAFE);
+        movie_err(g_TexAnimAssertSlotAvail, g_MovieStrSrcFileName, 0xAFE);
         return -1;
     }
     return -1;
@@ -2129,10 +2129,10 @@ void chr_texanim_del(int i)
     ChrMovieBuf *p;
 
     if (i < 0) {
-        movie_err(D_0056B930, D_0056B848, 0xB0F);
+        movie_err(g_TexAnimAssertIdNonNegative, g_MovieStrSrcFileName, 0xB0F);
     }
     if (i >= 0x40) {
-        movie_err(D_0056B938, D_0056B848, 0xB10);
+        movie_err(g_TexAnimAssertIdBelowMax, g_MovieStrSrcFileName, 0xB10);
     }
     switch (D_0078D898[i].kind) {
     case 1:
@@ -2141,8 +2141,8 @@ void chr_texanim_del(int i)
             p->state.task->leave.fn();
             user_free(D_0078D898[i].work, 0xA);
             D_0078D898[i].work = 0;
-            D_00591F48 = 0;
-            D_00591F49 = -1;
+            g_ChrMovieActive = 0;
+            g_ChrMovieIndex = -1;
         }
         break;
     case 2:
@@ -2165,7 +2165,7 @@ void chr_movie_main(int i)
 
     if (p == 0) {
         Sg_MemSetAlign(0x40);
-        p = (ChrMovieBuf *)user_malloc(sizeof(ChrMovieBuf), 0xA, D_0056B848, 0xB2E);
+        p = (ChrMovieBuf *)user_malloc(sizeof(ChrMovieBuf), 0xA, g_MovieStrSrcFileName, 0xB2E);
         t = sa_task_init(1);
         p->state.task = t;
         p->state.file = D_0078D898[i].header;

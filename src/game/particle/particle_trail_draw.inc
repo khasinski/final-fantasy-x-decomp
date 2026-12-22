@@ -55,7 +55,7 @@
     sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     w = SLOT_WORK(ParticleTrail, base, ctx, 0);
     wk.shape.draw.flags = 0x80;
-    ref = &D_006A3924->tbl[ev->id];
+    ref = &g_PppCurrentHeapMgr->tbl[ev->id];
     if (!extended) {
         wk.shape.draw.field18 = 0; /* DEBT(ORDER): between the table lookup and its load */
         anm = *ref;

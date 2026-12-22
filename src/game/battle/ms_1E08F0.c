@@ -193,30 +193,30 @@ int MsChangeWeaponWakka(int a) {
 }
 
 void MsMemCheckInit(void) {
-    D_00662FE0 = 0x40;
-    D_00662FE4 = 0;
+    g_BtlMemCheck = 0x40;
+    g_BtlMemCheckBuf = 0;
 }
 
 void MsMemCheckRegist(void *handle, int size) {
     size += 0x10;
-    D_00662FE0 += ((size + 0x3F) / 64) * 64;
+    g_BtlMemCheck += ((size + 0x3F) / 64) * 64;
 }
 
 void MsMemCheckSum(int n) {
-    int sz = n - D_00662FE0 - 0x10;
+    int sz = n - g_BtlMemCheck - 0x10;
     if (sz > 0) {
         /* DEBT(TYPE): storing the address as a word preserves the original allocation sequence. */
-        D_00662FE4 = (s32)user_malloc(sz / 64 * 64, 5, D_0056F7F8, -1);
+        g_BtlMemCheckBuf = (s32)user_malloc(sz / 64 * 64, 5, D_0056F7F8, -1);
     }
-    if (n < D_00662FE0) {
+    if (n < g_BtlMemCheck) {
         MsBattleError(D_0056F800);
     }
 }
 
 void MsMemCheckFree(void) {
-    if (D_00662FE4 != 0) {
-        user_free((void *)D_00662FE4, 5);
-        D_00662FE4 = 0;
+    if (g_BtlMemCheckBuf != 0) {
+        user_free((void *)g_BtlMemCheckBuf, 5);
+        g_BtlMemCheckBuf = 0;
     }
 }
 
@@ -536,12 +536,12 @@ void MsSetMonsterCheck(int i, u16 *bits)
 
 u16 *MsGetSaveMonsterMeet(void)
 {
-    return D_0031D8DC;
+    return g_SaveMonsterMeet;
 }
 
 u16 *MsGetSaveMonsterDefeat(void)
 {
-    return D_0031D91C;
+    return g_SaveMonsterDefeat;
 }
 
 int AddMonsterCapture(int idx, int delta)
@@ -579,13 +579,13 @@ int MsMonsterCapture(int a, int id) {
 }
 
 void MsRegMotionReadDone(CdReadRequest *req) {
-    D_003193EF = 1;
-    Ch_RegMotionSetup(D_00662FE8);
+    g_BtlRegMotionFlag = 1;
+    Ch_RegMotionSetup(g_BtlRegMotion);
 }
 
 void MsRegMotionInit(void) {
-    D_00662FE8 = 0;
-    D_003193EF = 0;
+    g_BtlRegMotion = 0;
+    g_BtlRegMotionFlag = 0;
 }
 
 int MsRegMotionRead(int a) {
@@ -598,18 +598,18 @@ int MsRegMotionRead(int a) {
         GetCD()->f10(0x2E);
         size = ((GetCD()->f14(0) + 0x8F) & 0xFFFFFF80) - 0x10;
         Sg_MemSetAlign(0x40);
-        D_00662FE8 = user_malloc(size, 5, D_0056F8D0, -1);
-        Ch_RegMotionEntryCache(D_00662FE8);
-        GetCD()->readFile(0, D_00662FE8, MsRegMotionReadDone, 0);
+        g_BtlRegMotion = user_malloc(size, 5, D_0056F8D0, -1);
+        Ch_RegMotionEntryCache(g_BtlRegMotion);
+        GetCD()->readFile(0, g_BtlRegMotion, MsRegMotionReadDone, 0);
     }
     return D_003172F0.f20FF;
 }
 
 void MsRegMotionDispose(void) {
-    D_003193EF = 0;
-    if (D_00662FE8 != 0) {
+    g_BtlRegMotionFlag = 0;
+    if (g_BtlRegMotion != 0) {
         if (ChN_SystemMgrpLoaded() != 0) {
-            D_00662FE8 = 0;
+            g_BtlRegMotion = 0;
             Ch_RegMotionDispose();
         }
     }
@@ -617,7 +617,7 @@ void MsRegMotionDispose(void) {
 
 W5OffTbl *MsSetMotBinAddress(BtlChr *c, int idx)
 {
-    u16 *t = (u16 *)D_00317374;
+    u16 *t = (u16 *)g_BtlMotBin;
     void *p = 0;
 
     if (t != 0 && idx >= 0 && idx < t[0]) {
@@ -755,10 +755,10 @@ int MsVoiceStatus(void) {
 
 int MsSetVoiceWait(int v)
 {
-    return D_00319310 = v;
+    return g_BtlVoiceStreamId = v;
 }
 
 int MsSetVoiceId(int v)
 {
-    return D_00319314 = v;
+    return g_MsVoiceSystemMessage = v;
 }

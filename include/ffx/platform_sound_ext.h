@@ -101,7 +101,7 @@ typedef union {
 
 /* DEBT(NAME): persistent sound-device record, with the two flags cleared by TkInitDeci2. */
 typedef struct W11SoundDevice { u8 pad0[8]; u8 b08, b09; u16 h0A; char buf0C[0x100]; } W11SoundDevice;
-extern W11SoundDevice D_00565F50;
+extern W11SoundDevice g_TkDeci2Packet;
 int func_2064278(W11SoundDevice *state, int a, int b, int c, int d); /* DEBT(TYPE): external entry's call signature inferred from argument registers. */
 
 extern char D_005769B0[];

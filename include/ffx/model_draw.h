@@ -14,7 +14,7 @@ typedef struct ModelClipData {
     u8 packetData[0x1D0];
 } __attribute__((aligned(16))) ModelClipData;
 
-extern ModelClipData D_004F43A0;
+extern ModelClipData g_OpClipBounds;
 
 /* The model and shape paths count input and emitted primitives separately. */
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
     s32 drawnQuads, drawnTriangles, drawnShapes;
 } OpDrawStats;
 
-extern OpDrawStats D_006F2E60;
+extern OpDrawStats g_OpDrawStats;
 
 /* Draw requests consume four rows. Light setup clears an absent row in one store. */
 typedef union ModelLightTable {
@@ -30,8 +30,8 @@ typedef union ModelLightTable {
     V2Vec4 rows[4];
 } ModelLightTable;
 
-extern ModelLightTable D_006A3B30;
-extern ModelLightTable D_006A3B70;
+extern ModelLightTable g_pppLightPositions;
+extern ModelLightTable g_pppLightColors;
 
 u8 *op1_mdc_draw(MdcHdr *mdc, OpMdDrawReq *req, void *model, void *local, void *camera);
 void opps_md_parallel4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool, ScriptSub *sub, const s16 *args);

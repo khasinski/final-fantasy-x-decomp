@@ -107,8 +107,8 @@ void func_002E2590(u32 chcr)
     EIntr();
 }
 
-extern volatile u_long128 D_00567E40[]; /* DEBT(FAKE): plain source table; volatile keeps the four FIFO loads in order */
-extern u_long128 D_00567E90[];
+extern volatile u_long128 g_IpuIntraQuantMatrix[]; /* DEBT(FAKE): plain source table; volatile keeps the four FIFO loads in order */
+extern u_long128 g_IpuVqClut[];
 
 void sceIpuInit(void)
 {
@@ -119,22 +119,22 @@ void sceIpuInit(void)
     *(volatile u32 *)0x10002000 = 0; /* volatile: IPU_CMD (HW MMIO) */
     while (*(volatile s32 *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
-    *(volatile u_long128 *)0x10007010 = D_00567E40[0]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E40[1]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E40[2]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E40[3]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E40[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E40[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E40[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E40[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[0]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[1]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[2]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[3]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuIntraQuantMatrix[4]; /* volatile: IPU_in_FIFO (HW MMIO) */
     *(volatile u32 *)0x10002000 = 0x50000000; /* volatile: IPU_CMD (HW MMIO) */
     while (*(volatile s32 *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
     *(volatile u32 *)0x10002000 = 0x58000000; /* volatile: IPU_CMD (HW MMIO) */
     while (*(volatile s32 *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }
-    *(volatile u_long128 *)0x10007010 = D_00567E90[0]; /* volatile: IPU_in_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10007010 = D_00567E90[1]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuVqClut[0]; /* volatile: IPU_in_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10007010 = g_IpuVqClut[1]; /* volatile: IPU_in_FIFO (HW MMIO) */
     *(volatile u32 *)0x10002000 = 0x60000000; /* volatile: IPU_CMD (HW MMIO) */
     while (*(volatile s32 *)0x10002010 < 0) { /* volatile: IPU_CTRL (HW MMIO) */
     }

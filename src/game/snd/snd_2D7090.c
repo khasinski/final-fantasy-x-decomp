@@ -20,7 +20,7 @@ u32 SndSep_HandleIndex(u32 v) {
 }
 
 void SndPlay(s32 a, s32 b, s32 c, s32 d) {
-    if (D_0078BB9D == 0) {
+    if (g_SndSepLockFlag == 0) {
         SqsSePlay(a, b, c, d);
     }
 }
@@ -140,15 +140,15 @@ s32 Atel_StreamSeek(s32 *sector, s32 *count, s32 *mode, s32 id, u32 pos) {
     if (pos == 0xFFFFFFFF) {
         n = 1;
         SndStreamPCName(id, name);
-        D_0078BBA4 = 0x78;
-        func_002F072C(D_0078BBB0, name);
-        func_002F072C(D_0078BBD0, name);
-        SndToUpper(D_0078BBB0);
+        g_SndStreamFileNameTimer = 0x78;
+        func_002F072C(g_SndStreamFileName, name);
+        func_002F072C(g_SndCurStreamFileName, name);
+        SndToUpper(g_SndStreamFileName);
         pos = SndStreamDVDPos(0x504);
         *mode = 0x19;
     } else {
         SndStreamPCName(id, name2);
-        func_002F072C(D_0078BBD0, name2);
+        func_002F072C(g_SndCurStreamFileName, name2);
     }
     cd = GetCD();
     cd->f10(*mode);
@@ -195,16 +195,16 @@ void func_002D7480(u32 id, int a1, int a2) {
     if (D_00576479 != 0 && D_005661F4 == 0) {
         if (SndStreamDVDPos(id) == 0xFFFFFFFF) {
             SndStreamPCName(id, buf);
-            D_0078BBA4 = 0x78;
-            func_002F072C(D_0078BBB0, buf);
+            g_SndStreamFileNameTimer = 0x78;
+            func_002F072C(g_SndStreamFileName, buf);
             id = 0x504;
-            func_002F072C(D_0078BBD0, buf);
-            SndToUpper(D_0078BBB0);
+            func_002F072C(g_SndCurStreamFileName, buf);
+            SndToUpper(g_SndStreamFileName);
             a1 = 0x19;
             a2 = 1;
         }
         SndStreamPCName(id, buf);
-        func_002F072C(D_0078BBD0, buf);
+        func_002F072C(g_SndCurStreamFileName, buf);
         func_00252BB0((int)buf, 0, 0);
     } else {
         u32 v = SndStreamDVDPos(id);
@@ -225,8 +225,8 @@ void func_002D7480(u32 id, int a1, int a2) {
         func_00252BB0((int)name, r, off);
     }
     SndSqsIopFrame();
-    D_0078BB70.pend |= 1;
-    D_0078BA1C |= D_0078BB70.pend;
+    g_SndStandbyState.pend |= 1;
+    D_0078BA1C |= g_SndStandbyState.pend;
 }
 
 void SndStandbyStream(s32 v)
@@ -236,7 +236,7 @@ void SndStandbyStream(s32 v)
 
     Atel_GetVoiceStreamParams((u32) v, &first, &second);
     func_002D7480((u32) v, first, second);
-    D_0078BA14 = 1;
+    g_SndStandbyVoiceFlag = 1;
 }
 
 void func_002D76A8(void)
@@ -277,8 +277,8 @@ void SndStandbyBattleStream(int a, int b)
 void SndStartBattleStream(int a, int b, int c)
 {
     SqsBattleStreamingStart(a, b, c);
-    D_0078BB70.pend |= 1;
-    D_0078BA1C |= D_0078BB70.pend;
+    g_SndStandbyState.pend |= 1;
+    D_0078BA1C |= g_SndStandbyState.pend;
 }
 
 void SndStandbyShoutStream(void *buffer, int size)
@@ -290,41 +290,41 @@ void SndStartShoutStream(s32 arg0, s32 arg1, s32 arg2) {
     u32 temp_2;
 
     ((void (*)(s32, s32, s32))SqsShoutStreamingStart)(arg0, arg1, (TkCheckPlayVoice() != 0) ? arg2 : 0); /* DEBT(TYPE): SqsShoutStreamingStart reads only the first argument */
-    temp_2 = D_0078BB80.pend | 1;
-    D_0078BB80.pend = temp_2;
-    D_0078BA0C |= temp_2;
+    temp_2 = g_SndShoutStreamState.pend | 1;
+    g_SndShoutStreamState.pend = temp_2;
+    g_SndShoutStreamBusy |= temp_2;
 }
 
 void SndStartStream(void) {
     u32 temp_3;
     u32 temp_5;
 
-    D_0078BA08 |= 1;
-    D_0078BA10 |= 1;
-    D_0078BA14 = 0;
+    g_SndStreamBusyFlags |= 1;
+    g_SndVagStreamBusy |= 1;
+    g_SndStandbyVoiceFlag = 0;
     iVoiceStart(0x3F, (TkCheckPlayVoice() == 0) ? 0 : 0x7F);
-    temp_3 = D_0078BB70.pend | 1;
-    temp_5 = D_0078BB90.pend | 1;
-    D_0078BB90.pend = temp_5;
+    temp_3 = g_SndStandbyState.pend | 1;
+    temp_5 = g_SndVagStreamState.pend | 1;
+    g_SndVagStreamState.pend = temp_5;
     D_0078BA1C |= temp_3;
-    D_0078BA10 |= temp_5;
-    D_0078BB70.pend = temp_3;
+    g_SndVagStreamBusy |= temp_5;
+    g_SndStandbyState.pend = temp_3;
 }
 
 void SndStartStream2(s32 a, s32 b) {
     u32 temp_3;
     u32 temp_5;
 
-    D_0078BA10 |= 1;
-    D_0078BA08 = 1;
-    D_0078BA14 = 0;
+    g_SndVagStreamBusy |= 1;
+    g_SndStreamBusyFlags = 1;
+    g_SndStandbyVoiceFlag = 0;
     iVoiceStart(a, (TkCheckPlayVoice() != 0) ? b : 0);
-    temp_3 = D_0078BB70.pend | 1;
-    temp_5 = D_0078BB90.pend | 1;
-    D_0078BB90.pend = temp_5;
+    temp_3 = g_SndStandbyState.pend | 1;
+    temp_5 = g_SndVagStreamState.pend | 1;
+    g_SndVagStreamState.pend = temp_5;
     D_0078BA1C |= temp_3;
-    D_0078BA10 |= temp_5;
-    D_0078BB70.pend = temp_3;
+    g_SndVagStreamBusy |= temp_5;
+    g_SndStandbyState.pend = temp_3;
 }
 
 void SndStopStream(void)
@@ -341,11 +341,11 @@ void SndStopBattleStream(void)
 
 int SndGetStreamState(void)
 {
-    int a = D_0078BA0C;
-    int b = D_0078BA08;
+    int a = g_SndShoutStreamBusy;
+    int b = g_SndStreamBusyFlags;
     int c = b | a;
 
-    D_0078BA08 = c;
+    g_SndStreamBusyFlags = c;
     return (c | b) | a;
 }
 

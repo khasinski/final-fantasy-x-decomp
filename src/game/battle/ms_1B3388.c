@@ -30,7 +30,7 @@ BattleFieldEntry *MsBtlListField(int i) {
 }
 
 BattleEncounterTable *MsBtlListEncount(int id) {
-    return (BattleEncounterTable *)(D_003173EC + MsBtlListField(id)->encounterOffset);
+    return (BattleEncounterTable *)(g_MsBtlEncounterFile + MsBtlListField(id)->encounterOffset);
 }
 
 BattleEncounterGroup *MsBtlListGroup(int a, int n) {
@@ -95,7 +95,7 @@ int MsBtlListFieldNum(int id) {
 }
 
 int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *out) {
-    BattleFormation *p = D_003173D0;
+    BattleFormation *p = g_MsBtlFormationTable;
     register u8 *base __asm__("$12") = (u8 *)p; /* DEBT(REG): retain the table base in t4 across formation selection */
     int ret = 0;
     float *vptr = 0;
@@ -287,14 +287,14 @@ void func_001B3A80(void) {
     BattleFormation *p;
     int r;
     func_001B38E8(3);
-    p = D_003173D0;
+    p = g_MsBtlFormationTable;
     if (p->scalarCount > 0) {
         r = func_001ACEA0() % p->scalarCount;
     }
 }
 
 s8 func_001B3AD0(void) {
-    return D_003173D0->formationCount;
+    return g_MsBtlFormationTable->formationCount;
 }
 
 void MsPushBtlPosAll(void) {
@@ -439,7 +439,7 @@ void MsSetChrPosAfterSummon(int summoner, int unusedId, int unusedFlag)
     BtlChr *chr;
 
     for (i = 0; i < 7; i++) {
-        u8 id = D_003192B5[i];
+        u8 id = g_BtlParty[i];
 
         if (id == 0xFF) {
             continue;

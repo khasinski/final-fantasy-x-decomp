@@ -12,8 +12,8 @@
 #include "ffx/battle_fx_ext.h"
 
 void MsScreenInit(int a, int b) {
-    D_00314250 = a;
-    D_00314254 = b;
+    g_MsScreenWidth = a;
+    g_MsScreenHeight = b;
 }
 
 extern float D_0065FDC0;
@@ -31,29 +31,29 @@ void MsCameraInit(void)
     if (FFXIsDebug() != 0) {
         func_2037E98();
     }
-    ms_camera_now = &D_00314840[0];
+    ms_camera_now = &g_MsCameras[0];
     ms_screen_now = &ms_screen[0];
     D_003142E0 = 0;
     D_0065FDC0 = 1024.0f;
-    D_0031712C = 0;
+    g_MsCameraPriorityMask = 0;
     MsEffectCameraInit();
     MsSplineInit();
     for (i = 0; i < 3; i++) {
-        MsCameraState *cam = &D_00314840[i];
+        MsCameraState *cam = &g_MsCameras[i];
         MsStructClear(cam, sizeof(MsCameraState));
         cam->up.vec.y = -1.0f;
         cam->bC94 = -1;
         for (j = 0; j < 2; j++) {
             /* DEBT(CAST): keep track and area strides separate in the two initialization loops. */
-            MsCameraState *r0 = &D_00314840[i];
+            MsCameraState *r0 = &g_MsCameras[i];
             u8 *r = (u8 *)r0 + j * sizeof(MsCameraTrack);
             r[offsetof(MsCameraState, rec[0].endpoint)] = j;
-            *(float **)(r + offsetof(MsCameraState, rec[0].origin)) = D_00314840[i].rec[1 - j].v50;
+            *(float **)(r + offsetof(MsCameraState, rec[0].origin)) = g_MsCameras[i].rec[1 - j].v50;
         }
         for (k = 0; k < 4; k++) {
-            D_00314840[i].slotParams[k].screenDepth = 1024.0f;
+            g_MsCameras[i].slotParams[k].screenDepth = 1024.0f;
             for (j = 0; j < 2; j++) {
-                u8 *a = (u8 *)&D_00314840[i] + k * sizeof(MsCameraArea) + j * sizeof(MsCameraTrack);
+                u8 *a = (u8 *)&g_MsCameras[i] + k * sizeof(MsCameraArea) + j * sizeof(MsCameraTrack);
                 *(float *)(a + offsetof(MsCameraState, rec[0].area[0].f60)) = 1.0f;
                 *(float *)(a + offsetof(MsCameraState, rec[0].area[0].v50[3])) = 1.0f;
             }
@@ -64,14 +64,14 @@ void MsCameraInit(void)
         MsStructClear(scr, sizeof(*scr));
         scr->fC1 = i;
         scr->fD0 = -1;
-        scr->f38 = (float)D_00314250;
-        scr->f3C = (float)D_00314254;
+        scr->f38 = (float)g_MsScreenWidth;
+        scr->f3C = (float)g_MsScreenHeight;
         for (k = 0; k < 2; k++) {
             u8 *p = (u8 *)&ms_screen[i] + k * 0x10;
-            *(float *)(p + 0x48) = (float)D_00314250;
-            *(float *)(p + 0x4C) = (float)D_00314254;
-            *(float *)(p + 0x88) = (float)D_00314250;
-            *(float *)(p + 0x8C) = (float)D_00314254;
+            *(float *)(p + 0x48) = (float)g_MsScreenWidth;
+            *(float *)(p + 0x4C) = (float)g_MsScreenHeight;
+            *(float *)(p + 0x88) = (float)g_MsScreenWidth;
+            *(float *)(p + 0x8C) = (float)g_MsScreenHeight;
         }
         MsSetScreen(i, 512.0f, 0.8f, 14.0f / 15.0f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 65536.0f);
     }
@@ -126,13 +126,13 @@ void MsCameraProcess(void)
     int c1;
 
     for (i = 0; i < 3; i++) {
-        D_00314840[i].bC91 = 1;
+        g_MsCameras[i].bC91 = 1;
     }
     for (i = 0; i < 3; i++) {
         if (ms_screen[i].fC0 == 0) {
             continue;
         }
-        cam = &D_00314840[ms_screen[i].fC1];
+        cam = &g_MsCameras[ms_screen[i].fC1];
         if (cam->bC91 == 0) {
             continue;
         }
@@ -304,7 +304,7 @@ void MsCameraProcess(void)
         cam->fC98 = cam->fC9C;
         ent->f1C = cam->fC9C;
         if (ms_effect_camera_flag != 0) {
-            cam->fCA8 = D_00317128;
+            cam->fCA8 = g_MsEffectCameraDepth;
         } else if (D_003142E0 != 0) {
             cam->fCA8 = D_0065FDC0;
         }
@@ -390,11 +390,11 @@ s32 MsCameraFindTopSlot(s32 id) {
     s32 k;
 
     for (k = 0; k < 4; k++) {
-        s32 prio = (D_00314840[i].slot[k].id & 0xFF0000) >> 16;
+        s32 prio = (g_MsCameras[i].slot[k].id & 0xFF0000) >> 16;
 
-        prio += D_00314840[i].slot[k].priorityOffset;
+        prio += g_MsCameras[i].slot[k].priorityOffset;
 
-        if (max < prio && D_00314840[i].slot[k].disabled == 0 && D_00314840[i].slot[k].b5 == 0) {
+        if (max < prio && g_MsCameras[i].slot[k].disabled == 0 && g_MsCameras[i].slot[k].b5 == 0) {
             max = prio;
             best = k;
         }
@@ -415,14 +415,14 @@ int MsCameraIDcheck(u32 h)
 
     if (((h >> 16) & 0xFF) == 0) {
         for (k = 0; k < 4; k++) {
-            if ((D_00314840[i].slot[k].id & 0xFF0000) != 0 && D_00314840[i].slot[k].b5 == 0) {
+            if ((g_MsCameras[i].slot[k].id & 0xFF0000) != 0 && g_MsCameras[i].slot[k].b5 == 0) {
                 return 0;
             }
         }
         return -1;
     }
     for (k = 0; k < 4; k++) {
-        if (D_00314840[i].slot[k].id == h && D_00314840[i].slot[k].b5 == 0) {
+        if (g_MsCameras[i].slot[k].id == h && g_MsCameras[i].slot[k].b5 == 0) {
             return -1;
         }
     }
@@ -433,7 +433,7 @@ int MsCameraGetID(int a) {
     u8 id = a;
     int k = MsCameraFindTopSlot(id);
 
-    return D_00314840[id].slot[k].disabled != 0 || D_00314840[id].slot[k].b5 != 0 ? 0 : D_00314840[id].slot[k].id;
+    return g_MsCameras[id].slot[k].disabled != 0 || g_MsCameras[id].slot[k].b5 != 0 ? 0 : g_MsCameras[id].slot[k].id;
 }
 
 int MsCameraGetNum(int a) {
@@ -474,7 +474,7 @@ int MsCameraGet(int a, int b, int c)
     for (i = 0; i < 4; i++) {
         int mid, hi;
 
-        id = D_00314840[b].slot[i].id;
+        id = g_MsCameras[b].slot[i].id;
         mid = ((id & 0xFF0000) >> 16) & 0xF;
         hi = (u32)(id & 0xFF000000) >> 24;
         if (a == hi && c == mid && b == (id & 0xFF)) {
@@ -483,16 +483,16 @@ int MsCameraGet(int a, int b, int c)
     }
     base = (a << 24) + b;
     for (i = 0; i < 4; i++) {
-        if ((((D_00314840[b].slot[i].id & 0xFF0000) >> 16) & 0xF) == 0) {
+        if ((((g_MsCameras[b].slot[i].id & 0xFF0000) >> 16) & 0xF) == 0) {
             k = MsCameraFindTopSlot(b);
             id = base + ((i << 8) + (c << 16));
-            D_00314840[b].slot[i].id = id;
-            D_00314840[b].slot[i].disabled = 0;
-            D_00314840[b].slot[i].priorityOffset = 0;
+            g_MsCameras[b].slot[i].id = id;
+            g_MsCameras[b].slot[i].disabled = 0;
+            g_MsCameras[b].slot[i].priorityOffset = 0;
             if (k != i) {
-                D_00314840[b].slotParams[i] = D_00314840[b].slotParams[k];
+                g_MsCameras[b].slotParams[i] = g_MsCameras[b].slotParams[k];
                 for (j = 0; j < 2; j++) {
-                    MsCameraTrack *rec = &D_00314840[b].rec[j];
+                    MsCameraTrack *rec = &g_MsCameras[b].rec[j];
                     MsCameraArea *dst = &rec->area[i];
                     MsCameraArea *src = &rec->area[k];
 
@@ -514,12 +514,12 @@ int MsCameraFree(int id)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (func_001A6660(D_00314840[id & 0xFF].slot[i].id) == func_001A6660(id)) {
-            D_00314840[id & 0xFF].slot[i].id = 0;
+        if (func_001A6660(g_MsCameras[id & 0xFF].slot[i].id) == func_001A6660(id)) {
+            g_MsCameras[id & 0xFF].slot[i].id = 0;
             n++;
-            D_00314840[id & 0xFF].slot[i].disabled = 0;
-            D_00314840[id & 0xFF].slot[i].b5 = 0;
-            D_00314840[id & 0xFF].slot[i].priorityOffset = 0;
+            g_MsCameras[id & 0xFF].slot[i].disabled = 0;
+            g_MsCameras[id & 0xFF].slot[i].b5 = 0;
+            g_MsCameras[id & 0xFF].slot[i].priorityOffset = 0;
         }
     }
     return n;
@@ -529,7 +529,7 @@ void MsCameraFreeAll(int id) {
     int i;
 
     for (i = 3; i >= 0; i--) {
-        D_00314840[id & 0xFF].slot[i].id = 0;
+        g_MsCameras[id & 0xFF].slot[i].id = 0;
     }
 }
 
@@ -538,8 +538,8 @@ void MsCameraSleep(int id, int on) {
 
     on &= 1;
     for (i = 0; i < 4; i++) {
-        if (D_00314840[id & 0xFF].slot[i].id == id) {
-            D_00314840[id & 0xFF].slot[i].disabled = on;
+        if (g_MsCameras[id & 0xFF].slot[i].id == id) {
+            g_MsCameras[id & 0xFF].slot[i].disabled = on;
         }
     }
 }
@@ -547,22 +547,22 @@ void MsCameraSleep(int id, int on) {
 void MsCameraPriority(int id, int v) {
     int i;
 
-    if (D_0031712C == 0) {
+    if (g_MsCameraPriorityMask == 0) {
         for (i = 0; i < 4; i++) {
-            if (D_00314840[id & 0xFF].slot[i].id == id) {
-                D_00314840[id & 0xFF].slot[i].priorityOffset = v;
+            if (g_MsCameras[id & 0xFF].slot[i].id == id) {
+                g_MsCameras[id & 0xFF].slot[i].priorityOffset = v;
             }
         }
     }
 }
 
 void MsCameraPriorityMask(int v) {
-    D_0031712C = v;
+    g_MsCameraPriorityMask = v;
 }
 
 int MsSetCheckChange(int id, int which, int flag, int kind)
 {
-    MsCameraState *cam = &D_00314840[id & 0xFF];
+    MsCameraState *cam = &g_MsCameras[id & 0xFF];
     MsCameraTrack *rec = &cam->rec[which];
     struct MsCameraSlotParams *ent = &cam->slotParams[(id & 0xFF00) >> 8];
     MsCameraArea *area;
@@ -710,7 +710,7 @@ void MsCameraSetSpline(s32 h, s32 which, ScriptSpline *var, float x, float y, s3
     if ((MsCameraIDcheck((u32) h) != 0) && (var != 0))
     {
         which &= 1;
-        state = &D_00314840[h & 0xFF];
+        state = &g_MsCameras[h & 0xFF];
         record = &state->rec[which];
         area = &record->area[(s32) (h & 0xFF00) >> 8];
         area->obj = var;
@@ -1051,8 +1051,8 @@ void MsCameraSetRoll(s32 h, float v) {
     s32 cur;
 
     if (MsCameraIDcheck(h) != 0) {
-        p = &D_00314840[h & 0xFF];
-        area = &D_00314840[h & 0xFF].rec[1].area[(h & 0xFF00) >> 8];
+        p = &g_MsCameras[h & 0xFF];
+        area = &g_MsCameras[h & 0xFF].rec[1].area[(h & 0xFF00) >> 8];
         e = &p->slotParams[(h & 0xFF00) >> 8];
         area->b07 = 0;
         e->f0 = v;
@@ -1071,8 +1071,8 @@ void MsCameraSetScrDpt(s32 h, float v) {
     s32 cur;
 
     if (MsCameraIDcheck(h) != 0) {
-        p = &D_00314840[h & 0xFF];
-        area = &D_00314840[h & 0xFF].rec[1].area[(h & 0xFF00) >> 8];
+        p = &g_MsCameras[h & 0xFF];
+        area = &g_MsCameras[h & 0xFF].rec[1].area[(h & 0xFF00) >> 8];
         e = &p->slotParams[(h & 0xFF00) >> 8];
         area->b07 = 0;
         e->screenDepth = v;
@@ -1090,7 +1090,7 @@ void MsCameraSetDepthMaskMode(int id, int v)
     struct MsCameraSlotParams *e;
 
     if (MsCameraIDcheck(id) != 0) {
-        p = &D_00314840[id & 0xFF];
+        p = &g_MsCameras[id & 0xFF];
         e = &p->slotParams[(id & 0xFF00) >> 8];
         p->wCB0 = 1;
         if (v < 0) {
@@ -1109,7 +1109,7 @@ void func_001A8340(int h, int which, int v)
     struct MsCameraSlotParams *e;
 
     if (MsCameraIDcheck(h) != 0) {
-        p = &D_00314840[h & 0xFF];
+        p = &g_MsCameras[h & 0xFF];
         which &= 1;
         p->wCB0 = 1;
         e = &p->slotParams[(h & 0xFF00) >> 8];
@@ -1321,7 +1321,7 @@ void MsCameraSetSplineFilter(int a, int b, ScriptSpline *obj, float f, int type)
 void MsCameraResetFilter(int a, int b) {
     if (MsCameraIDcheck(a)) {
         b &= 1;
-        D_00314840[a & 0xFF].rec[b].area[(a & 0xFF00) >> 8].nlim = 0;
+        g_MsCameras[a & 0xFF].rec[b].area[(a & 0xFF00) >> 8].nlim = 0;
     }
 }
 
@@ -1527,7 +1527,7 @@ void func_001A9550(int id, int which, int c, int total, int mode) {
     r = MsCameraGetID(id);
     if (r == id) {
         which &= 1;
-        cam = &D_00314840[r & 0xFF];
+        cam = &g_MsCameras[r & 0xFF];
         rec = &cam->rec[which];
         rec->b1 = c;
         area = &rec->area[(r & 0xFF00) >> 8];
@@ -1564,7 +1564,7 @@ void func_001A96A8(int id, int which, int c, int t0, int t1, int t2, int h4) {
     r = MsCameraGetID(id);
     if (r == id) {
         which &= 1;
-        cam = &D_00314840[r & 0xFF];
+        cam = &g_MsCameras[r & 0xFF];
         rec = &cam->rec[which];
         rec->b1 = c;
         area = &rec->area[(r & 0xFF00) >> 8];
@@ -1671,7 +1671,7 @@ void MsCameraSetScale(s32 arg0, float fparg0, float fparg1, float fparg2, float 
 
     id = MsCameraGetID(arg0);
     if (id == arg0) {
-        cam = &D_00314840[id & 0xFF];
+        cam = &g_MsCameras[id & 0xFF];
         cam->fC92 = 1;
         cam->v20[0] = fparg3;
         cam->v20[1] = fparg4;
@@ -1685,7 +1685,7 @@ void MsCameraSetScale(s32 arg0, float fparg0, float fparg1, float fparg2, float 
 void MsCameraResetScale(int a) {
     int r = MsCameraGetID(a);
     if (r == a) {
-        MsCameraState *p = &D_00314840[(u8)r];
+        MsCameraState *p = &g_MsCameras[(u8)r];
         p->fC92 = 0;
     }
 }
@@ -1699,7 +1699,7 @@ int Cam_IsMoving(int a, int which)
     int i;
 
     which &= 1;
-    state = &D_00314840[a & 0xFF];
+    state = &g_MsCameras[a & 0xFF];
     rec = &state->rec[which];
     area = &rec->area[MsCameraFindTopSlot(a & 0xFF)];
     if (which == 1) {
@@ -1733,7 +1733,7 @@ int MsCameraResetMove(int id, int which) {
 
     if (MsCameraGetID(id) == id) {
         flag = which & 8;
-        cam = &D_00314840[id & 0xFF];
+        cam = &g_MsCameras[id & 0xFF];
         which &= 1;
         rec = &cam->rec[which];
         if (which == 1) {
@@ -1819,7 +1819,7 @@ float MsCameraGetScrDpt(void) {
 ScriptSpline *MsCameraGetSplineAddress(int side)
 {
     int screen = ms_screen_now->fC1;
-    u8 *data = (u8 *)&D_00314840[screen];
+    u8 *data = (u8 *)&g_MsCameras[screen];
     int area;
 
     side &= 1;
@@ -1840,7 +1840,7 @@ void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e) {
     temp_4 = a & 1;
     D_003142E0 = temp_4;
     if (temp_4 != 0) {
-        sceVu0CopyMatrix(D_00314260, (void *) b);
+        sceVu0CopyMatrix(g_ScreenMatrix, (void *) b);
         sceVu0CopyMatrix(D_003142A0, (void *) c);
         MMI_COPY_VEC_T0(&D_0065FDD0[0], d);
         MMI_COPY_VEC_T0(&D_0065FDD0[1], e);
@@ -1882,7 +1882,7 @@ int MsCameraReset(int id, int which) {
     if (cur == id) {
         int k = (cur & 0xFF00) >> 8;
 
-        cam = &D_00314840[cur & 0xFF];
+        cam = &g_MsCameras[cur & 0xFF];
         rec = &cam->rec[which];
         ent = &cam->slotParams[k];
         area = &rec->area[k];
@@ -1900,24 +1900,24 @@ int MsCameraReset(int id, int which) {
 
 void MsEffectCameraInit(void) {
     ms_effect_camera_flag = 0;
-    D_00317128 = 1024.0f;
-    D_0065FDF0 = 0;
-    MMI_SQ_ZERO(0x0, &D_0065FE10);
-    MMI_SQ_ZERO(0x0, &D_0065FE00);
-    MMI_SQ_ZERO(0x0, &D_0065FE20);
-    D_0065FE20.f[1] = -1.0f;
+    g_MsEffectCameraDepth = 1024.0f;
+    g_MsEffectCameraRoll = 0;
+    MMI_SQ_ZERO(0x0, &g_MsEffectCameraLookAt);
+    MMI_SQ_ZERO(0x0, &g_MsEffectCameraEye);
+    MMI_SQ_ZERO(0x0, &g_MsEffectCameraUp);
+    g_MsEffectCameraUp.f[1] = -1.0f;
 }
 
 void MsEffectCameraSet(float *pos, float *at, float a, float b) {
     ms_effect_camera_flag = 1;
     if (pos != 0) {
-        MMI_COPY_VEC_T0(&D_0065FE10, pos);
+        MMI_COPY_VEC_T0(&g_MsEffectCameraLookAt, pos);
     }
     if (at != 0) {
-        MMI_COPY_VEC_T0(&D_0065FE00, at);
+        MMI_COPY_VEC_T0(&g_MsEffectCameraEye, at);
     }
-    D_00317128 = a;
-    D_0065FDF0 = b;
+    g_MsEffectCameraDepth = a;
+    g_MsEffectCameraRoll = b;
 }
 
 void MsEffectCameraReset(void) {
@@ -1949,14 +1949,14 @@ int MsScreenProcess(int idx)
     c = p->fC1;
     MsCameraFindTopSlot(c);
     ms_screen_now = p;
-    ms_camera_now = &D_00314840[c];
+    ms_camera_now = &g_MsCameras[c];
     for (i = 0; i < 2; i++) {
         cur = p->current[i];
         oth = p->current[1 - i];
         v60 = p->offset[i];
         MMI_COPY_VEC_T0(cur, p->base[i]);
-        v60[0] = (oth[2] - (float)D_00314250) * 0.5f;
-        v60[1] = (oth[3] - (float)D_00314254) * 0.5f;
+        v60[0] = (oth[2] - (float)g_MsScreenWidth) * 0.5f;
+        v60[1] = (oth[3] - (float)g_MsScreenHeight) * 0.5f;
         if (p->fC2[i] != 0) {
             switch (p->fC2[i]) {
             case 1:
@@ -1974,8 +1974,8 @@ int MsScreenProcess(int idx)
             MsCameraMoveCalc(0, &p->current[i][j], &p->fade[i][j], p->target[i][j]);
         }
         if (p->fC2[i] == 3) {
-            cur[0] += ((float)D_00314250 - cur[2]) * 0.5f;
-            cur[1] += ((float)D_00314254 - cur[3]) * 0.5f;
+            cur[0] += ((float)g_MsScreenWidth - cur[2]) * 0.5f;
+            cur[1] += ((float)g_MsScreenHeight - cur[3]) * 0.5f;
         }
     }
     for (j = 0; j < 2; j++) {
@@ -1995,10 +1995,10 @@ int MsScreenProcess(int idx)
         v60[1] = (float)(int)v60[1];
     }
     if (ms_effect_camera_flag != 0) {
-        _sp_MsScreenMatrix(D_00314260, p);
-        _sp_MsCameraMatrix(D_003142A0, &D_0065FE00, &D_0065FE10, &D_0065FE20, D_0065FDF0);
+        _sp_MsScreenMatrix(g_ScreenMatrix, p);
+        _sp_MsCameraMatrix(D_003142A0, &g_MsEffectCameraEye, &g_MsEffectCameraLookAt, &g_MsEffectCameraUp, g_MsEffectCameraRoll);
     } else if (D_003142E0 == 0) {
-        _sp_MsScreenMatrix(D_00314260, p);
+        _sp_MsScreenMatrix(g_ScreenMatrix, p);
         _sp_MsCameraMatrix(D_003142A0, &ms_camera_now->rec[1].v10, &ms_camera_now->rec[0].v10, ms_camera_now, ms_camera_now->fC98);
     }
     if (ms_camera_now->wCB0 != 0) {
@@ -2177,11 +2177,11 @@ void MsScreenOffsetID(int a, float x, float y) {
 }
 
 void *MsGetScreenMatrix(void) {
-    return D_00314260;
+    return g_ScreenMatrix;
 }
 
 void MsCopyScreenMatrix(void *a0) {
-    sceVu0CopyMatrix(a0, D_00314260);
+    sceVu0CopyMatrix(a0, g_ScreenMatrix);
 }
 
 void MsSetScreen(s32 arg0, float fparg0, float fparg1, float fparg2, float fparg3, float fparg4, float fparg5, float fparg6, float fparg7, float arg_sp0) {
@@ -2414,7 +2414,7 @@ int MsCamSetBtl(u32 h, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCamer
 void MsCameraShake(int id, int which, int mask, int a, float f, int b, int c, int d) {
     int cur = MsCameraGetID(id);
     if (cur == id) {
-        MsCameraState *u = &D_00314840[cur & 0xFF];
+        MsCameraState *u = &g_MsCameras[cur & 0xFF];
         MsCameraTrack *r;
         int i;
         which &= 1;
@@ -2632,7 +2632,7 @@ void MsCameraResetShake(int h, int which) {
     int cur = MsCameraGetID(h);
     if (cur == h) {
         int i;
-        MsCameraState *u = &D_00314840[cur & 0xFF];
+        MsCameraState *u = &g_MsCameras[cur & 0xFF];
         MsCameraTrack *r;
         which &= 1;
         r = &u->rec[which];

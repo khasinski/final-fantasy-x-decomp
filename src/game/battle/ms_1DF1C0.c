@@ -7,8 +7,8 @@
 
 void MsSEPtransInit(void) {
     int i;
-    D_00662EE0 = 0;
-    D_00662EE4 = 0;
+    g_SepTransHead = 0;
+    g_SepTransCount = 0;
     D_00662EE8 = 0;
     for (i = 127; i >= 0; i--) {
         D_003172F0.w175C[i] = 0;
@@ -18,13 +18,13 @@ void MsSEPtransInit(void) {
 }
 
 int MsSEPtransCheck(void) {
-    return D_00662EE4 != 0 ? -1 : 0;
+    return g_SepTransCount != 0 ? -1 : 0;
 }
 
 int MsSEPtransCheckWave(void) {
     int r = 0;
-    if (D_00662EE4 > 0) {
-        BattleSoundTransfer *e = &D_00662E20[D_00662EE0];
+    if (g_SepTransCount > 0) {
+        BattleSoundTransfer *e = &g_SepTransQueue[g_SepTransHead];
         r = 2;
         if (e->status.fields.wave == 0) {
             r = 1;
@@ -37,12 +37,12 @@ void MsSEPtransRegist(s32 owner, void *data, s32 size, s32 wave) {
     BattleSoundTransfer *entry;
     s32 tail;
 
-    while (D_00662EE4 >= 0x10) {
+    while (g_SepTransCount >= 0x10) {
         MsSEPtransProcess();
     }
-    tail = D_00662EE0 + D_00662EE4;
-    D_00662EE4 += 1;
-    entry = &D_00662E20[tail % 16];
+    tail = g_SepTransHead + g_SepTransCount;
+    g_SepTransCount += 1;
+    entry = &g_SepTransQueue[tail % 16];
     entry->data = data;
     entry->size = size;
     entry->status.fields.owner = owner;
@@ -52,8 +52,8 @@ void MsSEPtransRegist(s32 owner, void *data, s32 size, s32 wave) {
 
 int MsSEPtransProcess(void)
 {
-    if (D_00662EE4 > 0) {
-        BattleSoundTransfer *e = &D_00662E20[D_00662EE0];
+    if (g_SepTransCount > 0) {
+        BattleSoundTransfer *e = &g_SepTransQueue[g_SepTransHead];
         if (e->status.fields.state == 0) {
             e->status.fields.state = 1;
             if (e->status.fields.wave == 0) {
@@ -66,7 +66,7 @@ int MsSEPtransProcess(void)
                 e->status.fields.state = 2;
                 SndStandbySepWave();
             } else {
-                D_00662EE4--;
+                g_SepTransCount--;
                 if (e->status.fields.owner != 0xFF) {
                     BtlChr *c = MsGetChr(e->status.fields.owner);
                     if (--c->pendingSoundTransfers == 0) {
@@ -78,7 +78,7 @@ int MsSEPtransProcess(void)
                         MsBtlReadSceneFree();
                     }
                 }
-                D_00662EE0 = (D_00662EE0 + 1) % 16;
+                g_SepTransHead = (g_SepTransHead + 1) % 16;
             }
         }
         return -1;
@@ -244,7 +244,7 @@ void MsSEPclearPlayers(void)
 int MsSoundStreamPlay(int a, int b) {
     if (SndIsReadShoutVoiceStatus() != 0) return -1;
     if ((u32)a < 8 && (u32)b < 8) {
-        u8 v = *(D_0031FF50[a] + b);
+        u8 v = *(g_BtlShoutStreams[a] + b);
         if (v != 0xFF) {
             SndStartShoutStream(v, 0x3F, 0x7F);
             return 0;
@@ -294,7 +294,7 @@ int MsSetVoiceCheck(int id, int n, int a, Actor *b, int *c) {
 }
 
 s32 MsSEPtransAmount(void) {
-    return D_00662EE4;
+    return g_SepTransCount;
 }
 
 void MsMusicReadStart(int a)

@@ -365,7 +365,7 @@ int rcdtParseGetMode(W3Reader *r) {
 }
 
 void *rcdtRsd2New(void) {
-    void *p = _rcAlloc(0x20, D_0056DBD0, 0x1C);
+    void *p = _rcAlloc(0x20, g_RcdtSrcFileName, 0x1C);
 
     rcdtRsd2Init(p);
     return p;
@@ -417,7 +417,7 @@ int func_0019E248(RsdData *d, char *file) {
     char *s;
     int n;
 
-    keys = D_0056DC10;
+    keys = g_RcdtRsdKeys;
     func_002F072C(dir, file);
     s = func_002F0DD0(dir, '/');
     if (s != 0) {
@@ -428,14 +428,14 @@ int func_0019E248(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        rcPrint(D_0056DC30, D_0056DBD0, 96);
-        rcPrint(D_0056DC48);
+        rcPrint(g_RcdtErrorFmt, g_RcdtSrcFileName, 96);
+        rcPrint(g_RcdtRsdNotFoundMsg);
         return 0;
     }
     rd = rcdtParseNew();
     rcdtParseSet(rd, blk);
     rcdtParseSetMode(rd, 1);
-    rcdtParseAddSeparators(rd, (u8 *)D_0056DC68);
+    rcdtParseAddSeparators(rd, (u8 *)g_RcdtRsdSeparators);
     while (!rcdtParseIsEnd(rd)) {
         if (*rd->cur == '@' || *rd->cur == '#') {
             rcdtParseAdvanceLine(rd);
@@ -463,12 +463,12 @@ int func_0019E248(RsdData *d, char *file) {
         case 3:
             n = rcdtParseGetInt(rd);
             if (n > 0) {
-                d->names = _rcAlloc(n * 4, D_0056DBD0, 139);
+                d->names = _rcAlloc(n * 4, g_RcdtSrcFileName, 139);
             }
             break;
         case 4:
             n = rcdtParseGetInt(rd);
-            d->names[n] = _rcAlloc(rcdtParseTokenLenText(rd) + 1, D_0056DBD0, 146);
+            d->names[n] = _rcAlloc(rcdtParseTokenLenText(rd) + 1, g_RcdtSrcFileName, 146);
             rcdtParseGetText(rd, (u8 *)d->names[n]);
             break;
         case 5:
@@ -498,7 +498,7 @@ void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        rcPrint(D_0056DC30, D_0056DBD0, 180);
+        rcPrint(g_RcdtErrorFmt, g_RcdtSrcFileName, 180);
         rcPrint(D_0056DC88);
         return;
     }
@@ -512,7 +512,7 @@ void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
     d->nnrm = rcdtParseGetInt(rd);
     d->nprim = rcdtParseGetInt(rd);
     rcdtParseAdvanceLine(rd);
-    v = d->vtx = _rcAlloc(d->nvtx * sizeof(Vec4), D_0056DBD0, 200);
+    v = d->vtx = _rcAlloc(d->nvtx * sizeof(Vec4), g_RcdtSrcFileName, 200);
     for (i = 0; i < d->nvtx; i++) {
         v->x = rcdtParseGetFloat(rd);
         v->y = rcdtParseGetFloat(rd);
@@ -521,7 +521,7 @@ void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
         v++;
     }
     rcdtParseAdvanceLine(rd);
-    v = d->nrm = _rcAlloc(d->nnrm * sizeof(Vec4), D_0056DBD0, 214);
+    v = d->nrm = _rcAlloc(d->nnrm * sizeof(Vec4), g_RcdtSrcFileName, 214);
     for (i = 0; i < d->nnrm; i++) {
         v->x = rcdtParseGetFloat(rd);
         v->y = rcdtParseGetFloat(rd);
@@ -530,7 +530,7 @@ void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
         v++;
     }
     rcdtParseAdvanceLine(rd);
-    d->prim = _rcAlloc(d->nprim * sizeof(RsdPrim), D_0056DBD0, 227);
+    d->prim = _rcAlloc(d->nprim * sizeof(RsdPrim), g_RcdtSrcFileName, 227);
     func_002EF0D0(d->prim, 0, d->nprim * sizeof(RsdPrim));
     p = d->prim;
     for (i = 0; i < d->nprim; i++) {
@@ -559,9 +559,9 @@ void rcdtRsdLoad_LoadMat(RsdData *d, char *file) {
     ext = func_002F0DD0(file, '.');
     if (ext != 0) {
         ext++;
-        if (strcasecmp(ext, D_0056DCB0) == 0) {
+        if (strcasecmp(ext, g_RcdtExtMat) == 0) {
             rcdtRsdLoad_LoadMatRsd(d, file);
-        } else if (strcasecmp(ext, D_0056DCB8) == 0) {
+        } else if (strcasecmp(ext, g_RcdtExtMa2) == 0) {
             rcdtRsdLoad_LoadMatRsd2(d, file);
         }
     }
@@ -581,7 +581,7 @@ void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        rcPrint(D_0056DC30, D_0056DBD0, 301);
+        rcPrint(g_RcdtErrorFmt, g_RcdtSrcFileName, 301);
         rcPrint(D_0056DCC0);
         return;
     }
@@ -593,7 +593,7 @@ void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
     }
     n = rcdtParseGetInt(rd);
     if (n != d->nprim) {
-        rcPrint(D_0056DCF0, D_0056DD18, D_0056DBD0, 316);
+        rcPrint(D_0056DCF0, D_0056DD18, g_RcdtSrcFileName, 316);
     }
     p = d->prim;
     for (i = 0; i < n; i++) {
@@ -689,7 +689,7 @@ void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        rcPrint(D_0056DC30, D_0056DBD0, 436);
+        rcPrint(g_RcdtErrorFmt, g_RcdtSrcFileName, 436);
         rcPrint(D_0056DD88);
         return;
     }
@@ -701,7 +701,7 @@ void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file) {
     }
     n = rcdtParseGetInt(rd);
     if (n != d->nprim) {
-        rcPrint(D_0056DCF0, D_0056DD18, D_0056DBD0, 450);
+        rcPrint(D_0056DCF0, D_0056DD18, g_RcdtSrcFileName, 450);
     }
     p = d->prim;
     for (i = 0; i < n; i++) {

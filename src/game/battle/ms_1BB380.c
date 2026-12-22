@@ -302,18 +302,18 @@ int MsGetDamageLimit(int arg, int other) {
 
 void MsGetRamPartyMember(int *a, int *b, int *c) {
     if (a != 0) {
-        *a = D_003192B5[0];
+        *a = g_BtlParty[0];
     }
     if (b != 0) {
-        *b = D_003192B5[1];
+        *b = g_BtlParty[1];
     }
     if (c != 0) {
-        *c = D_003192B5[2];
+        *c = g_BtlParty[2];
     }
 }
 
 void *MsGetComData(int id, u8 **base) {
-    void *r = &D_00662580;
+    void *r = &g_MsPlayerCommandData;
     int type = id >> 12;
     int full = id;
 
@@ -468,19 +468,19 @@ int MsGetStatusThreat(int id) {
 }
 
 PlayerCommandData *MsGetRomPlyCommand(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, D_0031734C, pos);
+    return MsGetExcelData(a & 0xFFF, g_MsRomPlyCommandTable, pos);
 }
 
 BattleActionData *MsGetRomMonCommand1(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, D_00317350, pos);
+    return MsGetExcelData(a & 0xFFF, g_MsRomMonCommand1Table, pos);
 }
 
 BattleActionData *MsGetRomMonCommand2(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, D_00317354, pos);
+    return MsGetExcelData(a & 0xFFF, g_KernelMonMagic2, pos);
 }
 
 BattleItemData *MsGetRomItem(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, D_00317360, pos);
+    return MsGetExcelData(a & 0xFFF, g_MsRomItemTable, pos);
 }
 
 BattleAutoAbility *MsGetRomAbility(int a, u8 **pos) {
@@ -488,13 +488,13 @@ BattleAutoAbility *MsGetRomAbility(int a, u8 **pos) {
 }
 
 u8 MsGetRomCTBcount(int a) {
-    BattleCtbEntry *e = MsGetExcelData(MsCheckRange(a, 1, 255) - 1, D_0031736C, 0);
+    BattleCtbEntry *e = MsGetExcelData(MsCheckRange(a, 1, 255) - 1, g_KernelCtbBase, 0);
 
     return e->baseCount;
 }
 
 BattleCtbEntry *MsGetRomCTBbase(int a) {
-    return MsGetExcelData(MsCheckRange(a, 1, 255) - 1, D_0031736C, 0);
+    return MsGetExcelData(MsCheckRange(a, 1, 255) - 1, g_KernelCtbBase, 0);
 }
 
 BattleUpgrade *MsGetRomSummonGrow(s32 *out) {

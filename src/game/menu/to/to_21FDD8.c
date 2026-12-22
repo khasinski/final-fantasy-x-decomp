@@ -10,9 +10,9 @@
 
 void TOMenuInit(void)
 {
-    D_00323950 = 0;
+    g_TOMenuOpenFlag = 0;
     D_00323954 = 0;
-    D_00693088 = 0;
+    g_TOMenuOpenParam = 0;
     D_00692C00.n = 0;
     D_00692C20.n = 0;
     TOMenuClearControlPadBuff();
@@ -29,10 +29,10 @@ int TOMenuOpen(int a)
         return 1;
     }
     D_00325798 = func_001BD360();
-    D_00323950 = 1;
+    g_TOMenuOpenFlag = 1;
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(2);
-    D_00693088 = a;
+    g_TOMenuOpenParam = a;
     TOTransTextureMenu();
     TOSeqBuffFlashScene(1);
     TkMenuStart(a);
@@ -41,7 +41,7 @@ int TOMenuOpen(int a)
     if (D_00325798 != func_001BD360()) {
         TOSwapInternationalMessageWindow();
     }
-    D_00323950 = 0;
+    g_TOMenuOpenFlag = 0;
     return 0;
 }
 
@@ -52,7 +52,7 @@ void TODrawMenu(void)
 {
     TOSetAddPkt();
     TOOpenPktbuff();
-    D_00325678[D_00325694]();
+    g_TODrawMenuFuncTable[g_TODrawMenuMode]();
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TOClosePktbuff();
     TODrawKick();
@@ -61,8 +61,8 @@ void TODrawMenu(void)
 }
 
 void TOInitMenuGraph(void) {
-    SgDBuffDc **out = &D_00692CF0;
-    *out = Sg_GetDBuffDC(&D_00693030);
+    SgDBuffDc **out = &g_TOMenuDBuffDc;
+    *out = Sg_GetDBuffDC(&g_TOMenuDrawBuffIdx);
 }
 
 void TOSwapMenuDrawBuff(void)
@@ -70,8 +70,8 @@ void TOSwapMenuDrawBuff(void)
     func_002DA610(0, 0);
     TkSyncV(0);
     FlushCache(0);
-    sceGsSwapDBuffDc(D_00692CF0, D_00693030);
-    D_00693030++;
+    sceGsSwapDBuffDc(g_TOMenuDBuffDc, g_TOMenuDrawBuffIdx);
+    g_TOMenuDrawBuffIdx++;
 }
 
 typedef struct {
@@ -180,7 +180,7 @@ void TOMenuClearControlPadBuff(void)
 u16 TOMenuGetControlPad(void)
 {
     if (TkMenuGetDummyControlerFlag() == 1) {
-        return D_003238E2;
+        return g_TOMenuPadHold;
     }
     if (D_003238D0.h12 & 0xF000) {
         return D_003238D0.h12;
@@ -191,7 +191,7 @@ u16 TOMenuGetControlPad(void)
 u16 TOMenuGetControlPadTrg(void)
 {
     if (TkMenuGetDummyControlerFlag() == 1) {
-        return D_003238E4;
+        return g_TOMenuPadTrigger;
     }
     if (D_003238D0.h12 & 0xF000) {
         return D_003238D0.h14;
@@ -202,7 +202,7 @@ u16 TOMenuGetControlPadTrg(void)
 u16 TOMenuGetControlPadRep(void)
 {
     if (TkMenuGetDummyControlerFlag() == 1) {
-        return D_003238E6;
+        return g_TOMenuPadRepeat;
     }
     if (D_003238D0.h12 & 0xF000) {
         return D_003238D0.h16;
@@ -212,32 +212,32 @@ u16 TOMenuGetControlPadRep(void)
 
 u16 TOMenuGetSimpleControlPad(void)
 {
-    return D_003238E2;
+    return g_TOMenuPadHold;
 }
 
 u16 TOMenuGetSimpleControlPadTrg(void)
 {
-    return D_003238E4;
+    return g_TOMenuPadTrigger;
 }
 
 u16 TOMenuGetSimpleControlPadRep(void)
 {
-    return D_003238E6;
+    return g_TOMenuPadRepeat;
 }
 
 u16 TOMenuGetControlPad2(void)
 {
-    return D_003238E8;
+    return g_TOMenuPadHold2;
 }
 
 u16 TOMenuGetControlPadTrg2(void)
 {
-    return D_003238EA;
+    return g_TOMenuPadTrigger2;
 }
 
 u16 TOMenuGetControlPadRep2(void)
 {
-    return D_003238EC;
+    return g_TOMenuPadRepeat2;
 }
 
 int TOMenuGetControlPadAnalogHist(int a, int b, int c, int d)
@@ -258,14 +258,14 @@ void func_002204E0(void)
 void TOGetMainMenuDataP(void)
 {
     if (D_003238D0.h14 & 0x40) {
-        D_00693088 = 0;
+        g_TOMenuOpenParam = 0;
         SndPlayClick(4);
     }
     if (D_003238D0.h14 & 1) {
         SndPlayClick(1);
         D_00692C3C = 1;
         TOInitMessageWindow(7);
-        D_00325694 = 2;
+        g_TODrawMenuMode = 2;
     } else {
         if (TOMenuGetControlPadRep() & 0x1000) {
             SndPlayClick(1);
@@ -295,21 +295,21 @@ void func_00220618(int a)
 {
     if (a == 0) {
         D_00692C3C = 0;
-        D_00325694 = 0;
+        g_TODrawMenuMode = 0;
     }
 }
 
 void TOMenuAtelStart(void)
 {
     AtelCommonSetUp(6, (u8 *)0x1D34B00, (ScrBlobQ *)0x1D36B00, (AtelTextEntry *)0x1D3EB00, 0, 0);
-    D_00693090 = 1;
+    g_TOMenuAtelActiveFlag = 1;
 }
 
 void TOMenuAtelFree(void)
 {
-    if (D_00693090 != 0) {
+    if (g_TOMenuAtelActiveFlag != 0) {
         AtelCtrlRemove(6);
-        D_00693090 = 0;
+        g_TOMenuAtelActiveFlag = 0;
     }
 }
 
@@ -323,12 +323,12 @@ void TOMenuAtelReq(int a, int b, int c)
 
 s32 func_00220718(void)
 {
-    return D_00693088;
+    return g_TOMenuOpenParam;
 }
 
 void func_00220728(s32 v)
 {
-    D_00693088 = (v ^ D_00693088) & 0xFFFF0000;
+    g_TOMenuOpenParam = (v ^ g_TOMenuOpenParam) & 0xFFFF0000;
 }
 
 int func_00220748(int a, int b)

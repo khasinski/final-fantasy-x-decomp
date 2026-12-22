@@ -8,20 +8,20 @@
 
 void TODapsInit(void)
 {
-    func_002EF0D0(D_0068FA60, 0, 0x800);
-    D_00324976 = 0;
-    D_00690260 = 10;
-    D_00690262 = 10;
+    func_002EF0D0(g_TODapsBuf, 0, 0x800);
+    g_TODapsBufPos = 0;
+    g_TODapsPosX = 10;
+    g_TODapsPosY = 10;
 }
 
 void TODapsSetPos(int x, int y)
 {
-    if (D_00324976 < 0x7C0) {
-        D_0068FA60[D_00324976++] = 8; /* control code: locate */
-        D_0068FA60[D_00324976++] = x / 100;
-        D_0068FA60[D_00324976++] = x % 100;
-        D_0068FA60[D_00324976++] = y / 100;
-        D_0068FA60[D_00324976++] = y % 100;
+    if (g_TODapsBufPos < 0x7C0) {
+        g_TODapsBuf[g_TODapsBufPos++] = 8; /* control code: locate */
+        g_TODapsBuf[g_TODapsBufPos++] = x / 100;
+        g_TODapsBuf[g_TODapsBufPos++] = x % 100;
+        g_TODapsBuf[g_TODapsBufPos++] = y / 100;
+        g_TODapsBuf[g_TODapsBufPos++] = y % 100;
     }
 }
 
@@ -29,9 +29,9 @@ void TODapsString(char *s)
 {
     int n = func_002F0840(s);
 
-    if (n != 0 && D_00324976 + n < 0x7C0) {
-        func_002F072C(D_0068FA60 + D_00324976, s);
-        D_00324976 += n;
+    if (n != 0 && g_TODapsBufPos + n < 0x7C0) {
+        func_002F072C(g_TODapsBuf + g_TODapsBufPos, s);
+        g_TODapsBufPos += n;
     }
 }
 
@@ -56,8 +56,8 @@ void TODapsPrintf(char *fmt, ...)
 void TODapsMakePkt(void)
 {
     char ch;
-    int x = D_00690260;
-    int y = D_00690262;
+    int x = g_TODapsPosX;
+    int y = g_TODapsPosY;
     s16 col = 0;
     char *p;
 
@@ -67,26 +67,26 @@ void TODapsMakePkt(void)
     } else {
         TOMakePktScissor(0, 0, 0x27F, 0x19F);
     }
-    p = D_0068FA60;
+    p = g_TODapsBuf;
     while (*p != 0) {
         switch (*p) {
         case 8:
             p++;
-            D_00690260 = *p++ * 100;
-            D_00690260 += *p++;
-            x = D_00690260;
+            g_TODapsPosX = *p++ * 100;
+            g_TODapsPosX += *p++;
+            x = g_TODapsPosX;
             col = 0;
-            D_00690262 = *p++ * 100;
-            D_00690262 += *p++;
-            y = D_00690262;
+            g_TODapsPosY = *p++ * 100;
+            g_TODapsPosY += *p++;
+            y = g_TODapsPosY;
             break;
         case 9:
             col = (col + 4) / 4 * 4;
-            x = D_00690260 + col * 12;
+            x = g_TODapsPosX + col * 12;
             p++;
             break;
         case 10:
-            x = D_00690260;
+            x = g_TODapsPosX;
             y += 14;
             col = 0;
             p++;

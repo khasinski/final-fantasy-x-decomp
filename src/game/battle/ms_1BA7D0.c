@@ -135,8 +135,8 @@ void MsAdvanceCTBlistChr(int id, int a1, s32 *a2, u8 *a3, u8 *a4) {
 }
 
 extern u8 *MsOrderCalc(s32 *);
-extern BattleCommand D_00318810; /* D_003172F0.previewCommand */
-extern CtbListEntry D_00317420[32]; /* D_003172F0.turnOrder */
+extern BattleCommand g_MsBtlPreviewCommand; /* D_003172F0.previewCommand */
+extern CtbListEntry g_BtlCtbList[32]; /* D_003172F0.turnOrder */
 
 CtbListEntry *MsGetCTBlist(s32 *out_cnt)
 {
@@ -174,7 +174,7 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     if (act_id >= 0 && ctb[act_id] >= 0) {
         MsSetCTBlistEntry(0, act_id, ctb);
         slot = 1;
-        MsCalcDamageCTB(&D_00318810, ctb, cost, spd, slw);
+        MsCalcDamageCTB(&g_MsBtlPreviewCommand, ctb, cost, spd, slw);
         MsAdvanceCTBlistChr(act_id, cost, ctb, spd, slw);
     }
 
@@ -214,7 +214,7 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     if (out_cnt != 0) {
         *out_cnt = 0x20;
     }
-    return D_00317420;
+    return g_BtlCtbList;
 }
 
 int func_001BB140(BtlChr *c) {

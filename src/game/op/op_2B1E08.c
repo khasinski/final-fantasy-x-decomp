@@ -11,7 +11,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
 #include "ffx/globals.h"
-extern u64 D_006F2D00;
+extern u64 g_GsEnvFrameEntry;
 
 void op_init_draw(void)
 {
@@ -20,44 +20,44 @@ void op_init_draw(void)
     ops_init_spr();
 }
 
-extern u64 D_006F2F58;
+extern u64 g_OpGsZbufReg;
 extern s32 D_003F3824;
 extern s32 D_003F3828;
 extern s16 D_00551C88;
-extern OpChain10 D_006F3960[];
-extern OpChain10 D_006F3A20[];
-extern OpChain10 D_006F3B20[];
+extern OpChain10 g_OpOtBucketMain[];
+extern OpChain10 g_OpWotBucket[];
+extern OpChain10 g_OpModelOrderingTable[];
 extern OpChain10 D_00703B60[];
 extern OpChain10 D_00703C60[];
 extern u_long128 D_00703B20;
-extern u_long128 D_00703C50;
+extern u_long128 g_OpWotChainEndTag;
 extern u_long128 D_00703D10;
 void op_ot_chain_init(void);
 void op_wot_chain_init(void);
 void func_002B2B30(OpChain10 *, int, int, int);
 
-extern s8 D_003F3820;
-extern u8 D_003F3A00[];
+extern s8 g_OpsInitDrawDone;
+extern u8 g_OpEffectPacketBuf[];
 extern s32 D_003F394C;
 extern u8 D_00704030[];
 extern s16 _op_D_00551C88[3] __asm__("D_00551C88");
 extern s16 D_00551C90[3];
-extern DmaChannel *D_003F3954;
-extern DmaChannel *D_003F3958;
-extern DmaChannel *D_003F3960;
-extern DmaChannel *D_003F3964;
-extern u32 D_006F2E40;
+extern DmaChannel *g_OpDmaVif0;
+extern DmaChannel *g_OpDmaVif1;
+extern DmaChannel *g_OpDmaFromSpr;
+extern DmaChannel *g_OpDmaToSpr;
+extern u32 g_OpInitDrawColor;
 extern float D_006F2E50[4];
 
 void ops_init_draw_work(void)
 {
     int i;
 
-    if (D_003F3820 != 0) {
+    if (g_OpsInitDrawDone != 0) {
         return;
     }
-    D_003F3820 = 1;
-    D_003F3940 = D_003F3A00;
+    g_OpsInitDrawDone = 1;
+    g_OpEffectPacketBufPtr = g_OpEffectPacketBuf;
     D_003F394C = 0x01D00000;
     sceVu0UnitMatrix(D_00704030 + 0x00);
     sceVu0UnitMatrix(D_00704030 + 0x40);
@@ -69,12 +69,12 @@ void ops_init_draw_work(void)
     _op_D_00551C88[2] = 0;
     _op_D_00551C88[1] = 0;
     _op_D_00551C88[0] = 0;
-    D_003F3954 = sceDmaGetChan(0);
-    D_003F3958 = sceDmaGetChan(1);
-    D_003F395C = sceDmaGetChan(2);
-    D_003F3960 = sceDmaGetChan(8);
-    D_003F3964 = sceDmaGetChan(9);
-    D_006F2E40 = 0x80808080;
+    g_OpDmaVif0 = sceDmaGetChan(0);
+    g_OpDmaVif1 = sceDmaGetChan(1);
+    g_OpDmaGif = sceDmaGetChan(2);
+    g_OpDmaFromSpr = sceDmaGetChan(8);
+    g_OpDmaToSpr = sceDmaGetChan(9);
+    g_OpInitDrawColor = 0x80808080;
     D_006F2E50[3] = 1.0f;
     D_006F2E50[2] = 1.0f;
     D_006F2E50[1] = 1.0f;
@@ -103,7 +103,7 @@ static inline void initGsEnvRegisters(GsEnvPacket *dst, const SgDrawEnv *src)
     dst->texa.ad.data = 0x8000000000ULL;
     dst->texa.ad.reg = 0x3B;
     dst->clamp.ad.data = 0;
-    dst->fogcol.ad.data = (u64)((u8 *)&D_00703FA0)[0] | ((u64)((u8 *)&D_00703FA0)[1] << 8) | ((u64)((u8 *)&D_00703FA0)[2] << 16);
+    dst->fogcol.ad.data = (u64)((u8 *)&g_OpFogParam)[0] | ((u64)((u8 *)&g_OpFogParam)[1] << 8) | ((u64)((u8 *)&g_OpFogParam)[2] << 16);
     dst->fogcol.ad.reg = 0x3D;
 }
 
@@ -117,17 +117,17 @@ void op_gs1_init(SgDBuff *base, int page)
 
     op_fog_param_set();
     mask = 0xFFFFFFFFULL;
-    dst = &D_006F2CE0;
+    dst = &g_GsEnvInitPacket;
     dst->gif.ul64[0] = 0x9000000000008001ULL;
     dst->gif.ul64[1] = 0x00000EEEEEEEEEEEULL;
     dst->frame.ad.data = src->ad.frame.data;
     dst->frame.ad.reg = 0x4C;
     zbuf = src->ad.zbuf.data;
-    D_006F2F58 = zbuf & mask;
+    g_OpGsZbufReg = zbuf & mask;
     dst->zbuf.ad.data = zbuf | (1ULL << 32);
     initGsEnvRegisters(dst, src);
 
-    dst = &D_006F2D90;
+    dst = &g_OpMdGsEnvPacket;
     dst->gif.ul64[0] = 0x9000000000008001ULL;
     dst->gif.ul64[1] = 0x00000EEEEEEEEEEEULL;
     dst->frame.ad.data = src->ad.frame.data;
@@ -138,14 +138,14 @@ void op_gs1_init(SgDBuff *base, int page)
     initGsEnvRegisters(dst, src);
 
     op_ot_chain_init();
-    func_002B2B30(&D_006F2CE0.dma, sizeof(D_006F2CE0) / sizeof(Qword), 0, 0);
-    func_002B2B30(&D_006F2D90.dma, sizeof(D_006F2D90) / sizeof(Qword), 0x103A, 0);
-    D_006F2E60.submittedQuads = 0;
-    D_006F2E60.submittedTriangles = 0;
-    D_006F2E60.submittedShapes = 0;
-    D_006F2E60.drawnQuads = 0;
-    D_006F2E60.drawnTriangles = 0;
-    D_006F2E60.drawnShapes = 0;
+    func_002B2B30(&g_GsEnvInitPacket.dma, sizeof(g_GsEnvInitPacket) / sizeof(Qword), 0, 0);
+    func_002B2B30(&g_OpMdGsEnvPacket.dma, sizeof(g_OpMdGsEnvPacket) / sizeof(Qword), 0x103A, 0);
+    g_OpDrawStats.submittedQuads = 0;
+    g_OpDrawStats.submittedTriangles = 0;
+    g_OpDrawStats.submittedShapes = 0;
+    g_OpDrawStats.drawnQuads = 0;
+    g_OpDrawStats.drawnTriangles = 0;
+    g_OpDrawStats.drawnShapes = 0;
 }
 
 void op_gs1_init_thunk(SgDBuff *base, int page) {
@@ -156,7 +156,7 @@ void op_gs1_init_thunk(SgDBuff *base, int page) {
 void op_gs1_transfer(void)
 {
     u_long128 buf[11];
-    GsEnvPacket *s = &D_006F2CE0;
+    GsEnvPacket *s = &g_GsEnvInitPacket;
 
     buf[0] = 0x7000000A;
     buf[1] = s->gif.ul128;
@@ -171,7 +171,7 @@ void op_gs1_transfer(void)
     buf[10] = s->fogcol.quad;
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003F395C, buf);
+    sceDmaSend(g_OpDmaGif, buf);
     func_002DA610(0, 0);
 }
 
@@ -456,7 +456,7 @@ void func_002B2730(s32 a) {
 
 void func_002B2748(s32 a, s32 b)
 {
-    s32 v = D_006F2D00 & 0x1FF;
+    s32 v = g_GsEnvFrameEntry & 0x1FF;
 
     if (b == 0) {
         if (v != 0) {
@@ -485,7 +485,7 @@ void op_texflush(void)
     p[4] = 0;
     p[5] = 0x3FUL;
     func_002DA610(0, 0);
-    sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
     op_spr_free(0x100);
 }
@@ -504,13 +504,13 @@ void op_ot_draw(void) {
     op_tex_pool_load();
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003F395C, D_006F3960);
+    sceDmaSend(g_OpDmaGif, g_OpOtBucketMain);
     func_002DA610(0, 0);
-    pppCallbackListRun(&D_0036F1F0);
+    pppCallbackListRun(&g_pppOtList);
     func_002B2D40();
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003F395C, D_00703B60);
+    sceDmaSend(g_OpDmaGif, D_00703B60);
     if (D_00703FF0.b[7] != 0) {
         op_wot_chain_init();
     }
@@ -518,11 +518,11 @@ void op_ot_draw(void) {
     if (D_00703FF0.b[7] != 0) {
         func_002DA610(0, 0);
         FlushCache(0);
-        sceDmaSend(D_003F395C, D_006F3A20);
+        sceDmaSend(g_OpDmaGif, g_OpWotBucket);
     }
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003F395C, D_00703C60);
+    sceDmaSend(g_OpDmaGif, D_00703C60);
     func_002DA610(0, 0);
     _m2c_op_ot_draw_func_002B2D50();
     D_00551C88 = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
@@ -546,7 +546,7 @@ void op_ot_chain_init(void)
     u_long128 end;
     u_long128 *p2;
 
-    bucket = D_006F3960;
+    bucket = g_OpOtBucketMain;
     val = 0x20000000;
     remaining = 0x103A;
     do {
@@ -562,7 +562,7 @@ void op_ot_chain_init(void)
     end = 0x70000000;
     *p1 = end;
     __asm__(""); /* DEBT(ORDER): finish this end tag before loading the next address. */
-    p2 = &D_00703C50;
+    p2 = &g_OpWotChainEndTag;
     *p2 = end;
     __asm__(""); /* DEBT(ORDER): finish this end tag before loading the next address. */
     p1 = &D_00703D10;
@@ -575,7 +575,7 @@ void op_wot_chain_init(void) {
     s32 remaining;
     u_long128 val;
 
-    bucket = D_006F3A20;
+    bucket = g_OpWotBucket;
     val = 0x20000000;
     remaining = 0x1022;
     do {
@@ -587,7 +587,7 @@ void op_wot_chain_init(void) {
         bucket = next;
         __asm__(""); /* DEBT(ORDER): keep the bucket advance out of the branch delay slot. */
     } while (remaining >= 0);
-    D_00703C50 = 0x70000000;
+    g_OpWotChainEndTag = 0x70000000;
 }
 
 
@@ -643,7 +643,7 @@ static inline void link_ordered_packet(OpChain10 *pkt_, int priority, OpChain10 
 void func_002B2A28(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
-    link_ordered_packet(pkt, priority, D_006F3A20, 0x10);
+    link_ordered_packet(pkt, priority, g_OpWotBucket, 0x10);
 }
 
 void func_002B2A80(OpChain10 *pkt, int qwc, int prio, int unused)
@@ -655,13 +655,13 @@ void func_002B2A80(OpChain10 *pkt, int qwc, int prio, int unused)
 void func_002B2AD8(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
-    link_ordered_packet(pkt, priority, D_006F3B20, 0x1000);
+    link_ordered_packet(pkt, priority, g_OpModelOrderingTable, 0x1000);
 }
 
 void func_002B2B30(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
-    link_ordered_packet(pkt, priority, D_006F3960, 0x103C);
+    link_ordered_packet(pkt, priority, g_OpOtBucketMain, 0x103C);
 }
 
 extern char D_00575B00[];
@@ -670,7 +670,7 @@ extern char D_00575B30[];
 
 void op_ot_chain_check(void)
 {
-    OpChain10 *p = D_006F3960;
+    OpChain10 *p = g_OpOtBucketMain;
     OpChain10 *prev = 0;
 
     do {

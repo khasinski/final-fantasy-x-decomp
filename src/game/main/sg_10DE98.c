@@ -5,16 +5,16 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/atel_actor_table.h"
 
-/* DEBT(FAKE): ee-gcc 2.9 schedules D_0057EB34=a before D_0057EB38=0 and lui v0,0x7000 before D_0057EB30=0 when D_0057EB30 is non-volatile. */
+/* DEBT(FAKE): ee-gcc 2.9 schedules g_SgMfifoBase=a before g_SgMfifoBusyWaits=0 and lui v0,0x7000 before g_SgMfifoSide=0 when g_SgMfifoSide is non-volatile. */
 s32 Sg_MFIFOInitState(s32 a) {
-    /* DEBT(REG): retain the D_0057EB30 base in a2 across the D_0057EB34 store. */
+    /* DEBT(REG): retain the g_SgMfifoSide base in a2 across the g_SgMfifoBase store. */
     register s32 hi2 __asm__("$6") = 0x580000;
-    /* DEBT(REG): D_0057EB3C clear uses a separate base in a1. */
+    /* DEBT(REG): g_SgMfifoFullWaits clear uses a separate base in a1. */
     register s32 hi5 __asm__("$5");
-    D_0057EB38 = 0;
-    /* DEBT(ORDER): keep D_0057EB38=0 ahead of D_0057EB34=a and hi2 live in a2. */
+    g_SgMfifoBusyWaits = 0;
+    /* DEBT(ORDER): keep g_SgMfifoBusyWaits=0 ahead of g_SgMfifoBase=a and hi2 live in a2. */
     __asm__("" : "+r"(a) : "r"(hi2) : "memory");
-    D_0057EB34 = a;
+    g_SgMfifoBase = a;
     hi5 = 0x580000;
     /* DEBT(FAKE): prevent folding hi5 into hi2. */
     __asm__("" : : "r"(hi5));
@@ -25,12 +25,12 @@ s32 Sg_MFIFOInitState(s32 a) {
 
 void *Sg_GetSpadPtr(void)
 {
-    return (void *)(D_0057EB30 ? 0x70002000 : 0x70000000);
+    return (void *)(g_SgMfifoSide ? 0x70002000 : 0x70000000);
 }
 
 void *func_0010DEE0(void)
 {
-    return (void *)(D_0057EB30 ? 0x70000000 : 0x70002000);
+    return (void *)(g_SgMfifoSide ? 0x70000000 : 0x70002000);
 }
 
 void *func_0010DF00(void)
@@ -57,7 +57,7 @@ void Sg_MFIFOReset(void)
 
 s32 func_0010DFF8(s32 a)
 {
-    return (a - (D_0057EB30 ? 0x70002000 : 0x70000000)) >> 4;
+    return (a - (g_SgMfifoSide ? 0x70002000 : 0x70000000)) >> 4;
 }
 
 void *SendSpadToMFIFO(void *addr)
@@ -66,18 +66,18 @@ void *SendSpadToMFIFO(void *addr)
     u32 bytes;
     u32 free_bytes;
 
-    if (D_0057EB30 != 0) {
+    if (g_SgMfifoSide != 0) {
         qwc = ((s32)addr - 0x70002000) >> 4;
         if (qwc == 0) {
             return addr;
         }
         while (*(volatile u32 *)0x1000D000 & 0x100) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
-            D_0057EB38++;
+            g_SgMfifoBusyWaits++;
         }
         bytes = qwc << 4;
         *(volatile u32 *)0x1000D080 = 0x2000; /* volatile: DMA D8_SADR (fromSPR) (HW MMIO) */
         *(volatile u32 *)0x1000D020 = qwc; /* volatile: DMA D8_QWC (fromSPR) (HW MMIO) */
-        D_0057EB3C--;
+        g_SgMfifoFullWaits--;
         do {
             u32 a = *(volatile u32 *)0x10009030; /* volatile: DMA D1_TADR (VIF1) (HW MMIO) */
             u32 b = *(volatile u32 *)0x1000D010; /* volatile: DMA D8_MADR (fromSPR) (HW MMIO) */
@@ -87,11 +87,11 @@ void *SendSpadToMFIFO(void *addr)
             } else {
                 free_bytes = 0x200000;
             }
-            (*(volatile s32 *)&D_0057EB3C)++; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
+            (*(volatile s32 *)&g_SgMfifoFullWaits)++; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
         } while (bytes >= free_bytes);
         __asm__ volatile("sync.l; sync.p");
         *(volatile u32 *)0x1000D000 = 0x100; /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
-        D_0057EB30 = 0;
+        g_SgMfifoSide = 0;
         return (void *)0x70000000;
     } else {
         qwc = ((s32)addr - 0x70000000) >> 4;
@@ -99,12 +99,12 @@ void *SendSpadToMFIFO(void *addr)
             return addr;
         }
         while (*(volatile u32 *)0x1000D000 & 0x100) { /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
-            D_0057EB38++;
+            g_SgMfifoBusyWaits++;
         }
         bytes = qwc << 4;
         *(volatile u32 *)0x1000D080 = 0; /* volatile: DMA D8_SADR (fromSPR) (HW MMIO) */
         *(volatile u32 *)0x1000D020 = qwc; /* volatile: DMA D8_QWC (fromSPR) (HW MMIO) */
-        D_0057EB3C--;
+        g_SgMfifoFullWaits--;
         do {
             u32 a = *(volatile u32 *)0x10009030; /* volatile: DMA D1_TADR (VIF1) (HW MMIO) */
             u32 b = *(volatile u32 *)0x1000D010; /* volatile: DMA D8_MADR (fromSPR) (HW MMIO) */
@@ -114,11 +114,11 @@ void *SendSpadToMFIFO(void *addr)
             } else {
                 free_bytes = 0x200000;
             }
-            (*(volatile s32 *)&D_0057EB3C)++; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
+            (*(volatile s32 *)&g_SgMfifoFullWaits)++; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
         } while (bytes >= free_bytes);
         __asm__ volatile("sync.l; sync.p");
         *(volatile u32 *)0x1000D000 = 0x100; /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
-        D_0057EB30 = 1;
+        g_SgMfifoSide = 1;
         return (void *)0x70002000;
     }
 }
@@ -138,8 +138,8 @@ void *func_0010E280(void *addr)
 
 void Sg_DbReport(void)
 {
-    if (D_0057EB38 < 4) {
-        *(volatile s32 *)&D_0057EB3C; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
+    if (g_SgMfifoBusyWaits < 4) {
+        *(volatile s32 *)&g_SgMfifoFullWaits; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
     }
 }
 
@@ -161,9 +161,9 @@ void Sg_MFIFOSpadSync(void)
 
 extern char D_00569628[];
 void DebugPrintf(char *fmt, ...);
-extern u16 D_0057EB2C;
-extern EffectVtx *D_0057EB28;
-extern EffectVtx D_0057EB10[3];
+extern u16 g_ChrStripIndex;
+extern EffectVtx *g_ChrStripCurVtx;
+extern EffectVtx g_ChrStripRing[3];
 
 void Sg_MFIFOSync(void)
 {
@@ -188,22 +188,22 @@ void Sg_MFIFOSync(void)
 void Ch_EffectPacketStoreStrip(u16 *p)
 {
     if (p == 0) {
-        D_0057EB2C = 0;
+        g_ChrStripIndex = 0;
         return;
     }
-    D_0057EB28 = &D_0057EB10[D_0057EB2C % 3];
-    D_0057EB28->v = (p[0] & 0x8000) ? p[-((p[0] & 0x7FFF) * 4) / 3] : p[0];
-    D_0057EB28->n = (p[1] & 0x8000) ? p[-((p[1] & 0x7FFF) * 4) / 3 - 1] : p[1];
-    D_0057EB28->u = p[2];
-    D_0057EB28->t = p[3];
-    if (D_0057EB2C >= 2) {
-        if (D_0057EB2C & 1) {
-            Ch_EffectPacketStorePoly(&D_0057EB10[(D_0057EB2C - 2) % 3], &D_0057EB10[(D_0057EB2C - 1) % 3], D_0057EB28, 3);
+    g_ChrStripCurVtx = &g_ChrStripRing[g_ChrStripIndex % 3];
+    g_ChrStripCurVtx->v = (p[0] & 0x8000) ? p[-((p[0] & 0x7FFF) * 4) / 3] : p[0];
+    g_ChrStripCurVtx->n = (p[1] & 0x8000) ? p[-((p[1] & 0x7FFF) * 4) / 3 - 1] : p[1];
+    g_ChrStripCurVtx->u = p[2];
+    g_ChrStripCurVtx->t = p[3];
+    if (g_ChrStripIndex >= 2) {
+        if (g_ChrStripIndex & 1) {
+            Ch_EffectPacketStorePoly(&g_ChrStripRing[(g_ChrStripIndex - 2) % 3], &g_ChrStripRing[(g_ChrStripIndex - 1) % 3], g_ChrStripCurVtx, 3);
         } else {
-            Ch_EffectPacketStorePoly(&D_0057EB10[(D_0057EB2C - 1) % 3], &D_0057EB10[(D_0057EB2C - 2) % 3], D_0057EB28, 3);
+            Ch_EffectPacketStorePoly(&g_ChrStripRing[(g_ChrStripIndex - 1) % 3], &g_ChrStripRing[(g_ChrStripIndex - 2) % 3], g_ChrStripCurVtx, 3);
         }
     }
-    D_0057EB2C++;
+    g_ChrStripIndex++;
 }
 
 /* DEBT(CAST): the triangle list omits the unused count passed by the strip path. */

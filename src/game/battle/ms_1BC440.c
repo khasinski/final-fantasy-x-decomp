@@ -125,7 +125,7 @@ void MsSetSaveStartGame(void)
     MsSetSaveConfigEnglish(0);
     MsInitSaveWeaponEquipFlag();
     TkInitSaveWork();
-    AbmapBuildInitialSave(D_0031B6BC);
+    AbmapBuildInitialSave(g_SaveAbilityMap);
 }
 
 void MsDebugFullMember(void) {
@@ -244,7 +244,7 @@ void MsDebugSetAllSP(void) {
 }
 
 void MsDebugFullGill(void) {
-    D_0031D218 = 999999899;
+    g_SaveGil = 999999899;
 }
 
 void MsDebugWeakAll(void) {
@@ -302,35 +302,35 @@ void MsDebugAbilityOne(void) {
 }
 
 int MsGetSaveConfigStereo(void) {
-    return D_0031D1DC.options.flags & 1;
+    return g_SaveMenu.options.flags & 1;
 }
 
 void MsSetSaveConfigStereo(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~1U) | (on & 1);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~1U) | (on & 1);
 }
 
 int MsGetSaveConfigCursorSave(void) {
-    return (D_0031D1DC.options.flags >> 1) & 1;
+    return (g_SaveMenu.options.flags >> 1) & 1;
 }
 
 void MsSetSaveConfigCursorSave(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~2U) | ((on & 1) << 1);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~2U) | ((on & 1) << 1);
 }
 
 int MsGetSaveConfigController(void) {
-    return (D_0031D1DC.options.flags >> 2) & 1;
+    return (g_SaveMenu.options.flags >> 2) & 1;
 }
 
 void MsSetSaveConfigController(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~4U) | ((on & 1) << 2);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~4U) | ((on & 1) << 2);
 }
 
 int MsGetSaveConfigHiragana(void) {
-    return (D_0031D1DC.options.flags >> 3) & 1;
+    return (g_SaveMenu.options.flags >> 3) & 1;
 }
 
 void MsSetSaveConfigHiragana(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~8U) | ((on & 1) << 3);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~8U) | ((on & 1) << 3);
 }
 
 int MsGetCheckEnglish(void) {
@@ -345,7 +345,7 @@ int MsGetBattleMessageFlag(void) {
     int r = 0;
     if (MsGetCheckEnglish() != 0) {
         r = -1;
-        if (D_00319437 != 0) {
+        if (g_BtlMessageOff != 0) {
             r = 0;
         }
     }
@@ -365,42 +365,42 @@ int func_001BD360(void) {
 int MsSetSaveConfigEnglish(int a) {
     int mode = FFXGetLang();
     if (MsGetCheckEnglish() != 0 && mode != 6) {
-        D_0031D1DC.options.flags = (D_0031D1DC.options.flags & 0xFFFEFFFF) | ((a & 1) << 16);
+        g_SaveMenu.options.flags = (g_SaveMenu.options.flags & 0xFFFEFFFF) | ((a & 1) << 16);
     } else {
-        D_0031D1DC.options.flags &= 0xFFFEFFFF;
+        g_SaveMenu.options.flags &= 0xFFFEFFFF;
     }
 }
 
 int MsGetSaveConfigVibrate(void) {
-    return (D_0031D1DC.options.flags >> 4) & 1;
+    return (g_SaveMenu.options.flags >> 4) & 1;
 }
 
 void MsSetSaveConfigVibrate(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x10U) | ((on & 1) << 4);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x10U) | ((on & 1) << 4);
 }
 
 int MsGetSaveConfigCreditName(void) {
-    return (D_0031D1DC.options.flags >> 5) & 1;
+    return (g_SaveMenu.options.flags >> 5) & 1;
 }
 
 void MsSetSaveConfigCreditName(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x20U) | ((on & 1) << 5);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x20U) | ((on & 1) << 5);
 }
 
 int MsGetSaveConfigSubTitle(void) {
-    return (D_0031D1DC.options.flags >> 9) & 1;
+    return (g_SaveMenu.options.flags >> 9) & 1;
 }
 
 void MsSetSaveConfigSubTitle(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x200U) | ((on & 1) << 9);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x200U) | ((on & 1) << 9);
 }
 
 int MsGetSaveConfigGuideMap(void) {
-    return (D_0031D1DC.options.flags >> 6) & 1;
+    return (g_SaveMenu.options.flags >> 6) & 1;
 }
 
 void MsSetSaveConfigGuideMap(int on) {
-    D_0031D1DC.options.flags = (D_0031D1DC.options.flags & ~0x40U) | ((on & 1) << 6);
+    g_SaveMenu.options.flags = (g_SaveMenu.options.flags & ~0x40U) | ((on & 1) << 6);
 }
 
 void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
@@ -630,7 +630,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
 
 char *MsGetSaveChrName(int id) {
     if (MsBtlChrNumCheck(id)) {
-        return D_0031F81C[id];
+        return g_SaveChrNames[id];
     }
     return 0;
 }
@@ -787,13 +787,13 @@ void MsSetSavePlyFix(u8 id, int on) {
 
 void MsGetSavePartyMember(int *a, int *b, int *c) {
     if (a != 0) {
-        *a = D_0031D228[0];
+        *a = g_SaveInParty[0];
     }
     if (b != 0) {
-        *b = D_0031D228[1];
+        *b = g_SaveInParty[1];
     }
     if (c != 0) {
-        *c = D_0031D228[2];
+        *c = g_SaveInParty[2];
     }
 }
 
@@ -810,7 +810,7 @@ SaveData *MsGetSaveEventAddress(void) {
 void MsSetSaveParty(void) {
     int i;
     for (i = 0; i < 3; i++) {
-        D_0031D228[i] = D_003192B5[i];
+        g_SaveInParty[i] = g_BtlParty[i];
     }
 }
 
@@ -820,7 +820,7 @@ void MsSetSaveOutParty(void) {
     int i;
 
     for (i = 0; i < 17; i++) {
-        *d++ = D_003192C3[i];
+        *d++ = g_MsPartyReserveList[i];
     }
 }
 
@@ -878,19 +878,19 @@ void MsSetSaveData(void) {
 }
 
 s32 MsGetSaveBattleCount(void) {
-    return D_0031D1E4;
+    return g_SaveBattleCount;
 }
 
 void *MsGetSaveAbilityMap(void) {
-    return D_0031B6BC;
+    return g_SaveAbilityMap;
 }
 
 void *MsGetSaveWalkMap(void) {
-    return D_0031C9DC;
+    return g_SaveWalkMap;
 }
 
 s32 MsGetGIL(void) {
-    return D_0031D218;
+    return g_SaveGil;
 }
 
 void MsSetGIL(s32 gil) {
@@ -900,7 +900,7 @@ void MsSetGIL(s32 gil) {
     if (gil > 999999999) {
         gil = 999999999;
     }
-    D_0031D218 = gil;
+    g_SaveGil = gil;
 }
 
 int MsPayGIL(int cost) {
@@ -923,7 +923,7 @@ s32 func_001BE5C0(int id) {
 }
 
 int MsGetNextAP(int a0) {
-    BattlePlayerData *player = MsGetExcelData(a0, D_00317358, 0);
+    BattlePlayerData *player = MsGetExcelData(a0, g_MsPlayerDataTable, 0);
     int lvl = D_003194D0.slot[a0].sphereLevels + D_003194D0.slot[a0].sphereLevelsUsed;
     if (lvl < 0x65) {
         int lvl2 = lvl * lvl;
@@ -975,7 +975,7 @@ PartySlot *MsGetSavePlayerPtr(int id) {
 
 void MsSetSaveParamAll(void) {
     int i;
-    D_003173F7 = 1;
+    g_BtlEncountOn = 1;
     for (i = 0; i < 18; i++) {
         MsSetSaveParam(i);
     }
@@ -1023,7 +1023,7 @@ void MsSetSaveParam(int id)
         a.fields.stats[5] = st.fields.stats[5];
         a.fields.stats[6] = sum / e->growth[5].divisor + st.fields.stats[6] * e->growth[5].summonerTenths / 10;
         a.fields.stats[7] = sum / e->growth[6].divisor + st.fields.stats[7] * e->growth[6].summonerTenths / 10;
-        n = (u32)D_0031D1DC.battleCount / 30;
+        n = (u32)g_SaveMenu.battleCount / 30;
         if (n > 0) {
             AeonStatMinimum *q;
 
@@ -1109,7 +1109,7 @@ void MsSetSaveParam(int id)
         }
     }
     {
-        BattleDamagePercent *mod = &D_0031F988[id];
+        BattleDamagePercent *mod = &g_MsDamagePercentMods[id];
         mod->physicalBoost = pct.fields.physicalBoost;
         mod->magicBoost = pct.fields.magicBoost;
         mod->physicalReduction = pct.fields.physicalReduction;
@@ -1136,7 +1136,7 @@ void MsSetSaveParam(int id)
     p->hp = MsCheckRange(p->hp, 0, p->maxHp);
     p->mp = MsCheckRange(p->mp, 0, p->maxMp);
     if (MsGetSavePlyJoin(id) != 0 && ((p->abilityFlags[2] >> 1) & 1)) {
-        D_003173F7 = 0;
+        g_BtlEncountOn = 0;
     }
 }
 
@@ -1194,37 +1194,37 @@ u8 MsSaveEncountCheck(void) {
 }
 
 void MsInitParamData(void) {
-    MsStructClear(D_0031F988, sizeof(D_0031F988));
+    MsStructClear(g_MsDamagePercentMods, sizeof(g_MsDamagePercentMods));
 }
 
 int MsGetSaveChrMan(int a) {
-    BattlePlayerData *e = MsGetExcelData(a, D_00317358, 0);
+    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
 
     return e->flags & 1;
 }
 
 int MsGetSaveChrFemale(int a) {
-    BattlePlayerData *e = MsGetExcelData(a, D_00317358, 0);
+    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
 
     return (e->flags >> 1) & 1;
 }
 
 int MsGetSaveChrSummon(int a) {
-    BattlePlayerData *e = MsGetExcelData(a, D_00317358, 0);
+    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
 
     return (e->flags >> 2) & 1;
 }
 
 SaveMenu *MsGetSaveMenu(void) {
-    return &D_0031D1DC;
+    return &g_SaveMenu;
 }
 
 SaveCommandPanel *MsGetSaveMenuPanel(void) {
-    return &D_0031D1F8;
+    return &g_SaveMenuPanel;
 }
 
 void *MsGetSaveEventFlag(void) {
-    return D_0031D29C;
+    return g_SaveEventFlags;
 }
 
 void *func_001BF420(void) {
@@ -1235,14 +1235,14 @@ u8 *MsGetSaveInParty(int *n) {
     if (n != 0) {
         *n = 3;
     }
-    return D_0031D228;
+    return g_SaveInParty;
 }
 
 u8 *MsGetSaveOutParty(int *n) {
     if (n != 0) {
         *n = 0x11;
     }
-    return D_0031D22B;
+    return g_SaveOutParty;
 }
 
 void MsSaveAddHP(int id, int add) {
@@ -1346,7 +1346,7 @@ extern SaveDataInfoView _sd_info_view __asm__("D_003194D0");
 int MsSaveAddInfoData(int id, int kind) {
     register int ret __asm__("$4") = 0;
 
-    if (id < 0x12 && (u8)D_00319405 != 2) {
+    if (id < 0x12 && (u8)g_BtlBattleType != 2) {
         switch (kind) {
         case 0:
             ret = MsCheckRange(_sd_info_view.slot[id].f50 + 1, 0, 999999999);

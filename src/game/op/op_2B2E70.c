@@ -110,7 +110,7 @@ void op_flash_path3(s32 col, s32 a1, s32 a2)
     GsEnvPacket *gs;
 
     p = (u8 *)op_spr_alloc(0x100);
-    gs = &D_006F2CE0;
+    gs = &g_GsEnvInitPacket;
     *(u64 *)(p + 0x00) = 0x70000007ULL;
     *(u64 *)(p + 0x10) = 0x60A3400000008001ULL;
     *(u64 *)(p + 0x18) = 0xE441EEULL;
@@ -129,7 +129,7 @@ void op_flash_path3(s32 col, s32 a1, s32 a2)
     *(u_long128 *)(p + 0x60) = v1;
     *(u_long128 *)(p + 0x70) = gs->test.quad;
     func_002DA610(0, 0);
-    sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(p));
+    sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(p));
     func_002DA610(0, 0);
     op_spr_free(0x100);
 }
@@ -204,7 +204,7 @@ void op_frame_draw_acc_path3(int arg0)
     u32 c;
 
     op_gs1_transfer();
-    gs = &D_006F2CE0;
+    gs = &g_GsEnvInitPacket;
     fbp = gs->frame.ad.data & 0x1FF;
     if (arg0 == 0) {
         if (fbp != 0) {
@@ -272,6 +272,6 @@ void op_frame_draw_acc_path3(int arg0)
     pkt.dma_pad = 0ULL;
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003F395C, &pkt);
+    sceDmaSend(g_OpDmaGif, &pkt);
     func_002DA610(0, 0);
 }

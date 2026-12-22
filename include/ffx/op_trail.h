@@ -9,13 +9,13 @@
 
 extern u8 D_007649A1;
 extern int D_00566278;
-extern int D_00568630;
+extern int g_SceTtyInitFlag;
 extern u32 D_00578988[];
-extern SifCmdState D_00792398;
-extern int D_007924C0[];
+extern SifCmdState g_SifCmdState;
+extern int g_SifCmdSregs[];
 
 /* ---- animation bytecode interpreter (0x2AE200) ---- */
-extern s16 D_00373720[];
+extern s16 g_OppAnimChannelOffsetTable[];
 
 /* Each sample records the two bone positions at the edges of the trail.
  * The history ring follows this header, then the interpolated pairs. */
@@ -47,10 +47,10 @@ typedef union OpScratchStack {
     float *samples[OP_SCRATCH_DEPTH];
 } OpScratchStack;
 
-extern OpScratchStack D_00703F20;
-extern OpScratchStack D_00764130;
-extern s8 D_004F3F80;
-extern s8 D_004F4110;
+extern OpScratchStack g_OpScratchStack;
+extern OpScratchStack g_OpSprTailStack;
+extern s8 g_OpScratchStackIdx;
+extern s8 g_OpSprTailTop;
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 
 int op_mdc_size_get_main(int a, int b, int c, int d);
@@ -93,7 +93,7 @@ typedef struct SndReq { /* DEBT(NAME): request block built on the stack, 0x70 by
     u8 pad48[0x28];
 } SndReq;
 
-extern int D_0078BC08; /* DEBT(NAME): copy of D_0078BC04/D_0078BC00 made before each sound command */
+extern int g_TkMcLastPort; /* DEBT(NAME): copy of g_TkMcExecPort/g_TkMcPortSel made before each sound command */
 int sceMcFormat(int a, int b);
 int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format);
 
@@ -125,7 +125,7 @@ typedef struct PadSlot {
     int w18;
 } PadSlot;
 
-extern PadSlot D_0078BC90[2][4];
+extern PadSlot g_PadSlots[2][4];
 void SyncDCache(void *start, void *end);
 int scePadGetButtonMask(int a, int b);
 int scePadSetButtonInfo(int a, int b, int c);
@@ -139,12 +139,12 @@ int sceDevVif0Sync(void);
 void sceVu0RotMatrixZ(void *dst, void *src, float angle);
 void sceVu0RotMatrixY(void *dst, void *src, float a);
 void sceVu0RotMatrixX(void *dst, void *src, float a);
-extern void (*D_0078D604)(int);
-extern int D_0078D608;
+extern void (*g_CdPowerOffCallback)(int);
+extern int g_CdPowerOffCallbackArg;
 extern int D_005663E4;
-extern void (**D_00567EB4)(void);
+extern void (**g_CrtFuncListCursor)(void);
 
-extern int D_0057CBC0; /* DEBT(NAME): errno set by the syscall stubs, copied into reent->_errno by the *_r wrappers */
+extern int g_LibcErrno; /* DEBT(NAME): errno set by the syscall stubs, copied into reent->_errno by the *_r wrappers */
 u32 func_002F8A38(int a);
 int func_002F8900(int fd, const void *buf, int n);
 int func_002F8980(int fd, void *buf, int n);
@@ -155,10 +155,10 @@ int fstat(int fd, struct V7Stat *st);
 void mcHearAlarm(void);
 void SetAlarm(int a, void (*fn)(void), int b);
 void SleepThread(void);
-extern u32 *D_0078C028;
-extern u32 *D_0078C02C;
-extern u32 *D_0078C030;
-extern CdCallback D_0078D600;
+extern u32 *g_McInfoTypePtr;
+extern u32 *g_McInfoFreePtr;
+extern u32 *g_McInfoFormatPtr;
+extern CdCallback g_CdCallback;
 int sceCdSync(int a);
 int DIntr(void); /* DEBT(TYPE): DI wrapper, returns the old status */
 void EIntr(void);
@@ -217,7 +217,7 @@ typedef struct Oef2UploadQueue {
     u16 head;
     u16 count;
 } Oef2UploadQueue;
-extern Oef2UploadQueue D_00764430;
+extern Oef2UploadQueue g_OpOef2CueRing;
 
 /* os_texcuev retains resources for reloading after a VRAM overlap.
  * Clearing a mask may leave holes below the last live slot. */
@@ -228,7 +228,7 @@ typedef struct Oef2ResidentSet {
     u8 kinds[OEF2_QUEUE_CAPACITY];
     void *resources[OEF2_QUEUE_CAPACITY];
 } Oef2ResidentSet;
-extern Oef2ResidentSet D_00764740;
+extern Oef2ResidentSet g_OpOef2TexClutOvlSet;
 
 /* Each trail contains a ring, optional ground-clamped points and a packet table.
  * The VU writes cumulative distance from the newest point as raw float bits. */
@@ -254,8 +254,8 @@ void op_mfifo_init(OpPointFifo *fifo, u16 type, u16 flags, s32 capacity);
 int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
 
 /* String tables selected by scePadStateIntToStr / scePadReqIntToStr. */
-extern char *D_00566348[8];
-extern char *D_00566368[4];
+extern char *g_ScePadStateStrTable[8];
+extern char *g_ScePadReqStrTable[4];
 extern char D_00576B28;
 
 /* GS environment packet constructed by op_gs_store. */

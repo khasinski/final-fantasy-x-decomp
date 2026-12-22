@@ -29,7 +29,7 @@ void pppRandCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.bytes;
+                dst = g_KeLensDummy.bytes;
             }
             dst[0] += func_0026F218(k->delta[0], *v);
             dst[1] += func_0026F218(k->delta[1], *v);
@@ -59,7 +59,7 @@ void pppRandUpCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.bytes;
+                dst = g_KeLensDummy.bytes;
             }
             dst[0] += func_0026F380(k->delta[0], *v);
             dst[1] += func_0026F380(k->delta[1], *v);
@@ -90,7 +90,7 @@ void pppRandDownCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.bytes;
+                dst = g_KeLensDummy.bytes;
             }
             dst[0] += func_0026F4E8(k->delta[0], *v);
             dst[1] += func_0026F4E8(k->delta[1], *v);
@@ -122,7 +122,7 @@ void pppRandHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.halves;
+                dst = g_KeLensDummy.halves;
             }
             dst[0] += func_0026F650(k->delta[0], *v);
             dst[1] += func_0026F650(k->delta[1], *v);
@@ -152,7 +152,7 @@ void pppRandUpHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.halves;
+                dst = g_KeLensDummy.halves;
             }
             dst[0] += func_0026F7B8(k->delta[0], *v);
             dst[1] += func_0026F7B8(k->delta[1], *v);
@@ -183,7 +183,7 @@ void pppRandDownHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.halves;
+                dst = g_KeLensDummy.halves;
             }
             dst[0] += func_0026F920(k->delta[0], *v);
             dst[1] += func_0026F920(k->delta[1], *v);
@@ -231,7 +231,7 @@ void pppSRandFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
         if (k->dst != -1) {
             dst = particleKeyTarget(base, k->dst);
         } else {
-            dst = D_006EA450.vector;
+            dst = g_KeLensDummy.vector;
         }
         dst[0] += func_0026FA88(k->delta[0], v[0]);
         dst[1] += func_0026FA88(k->delta[1], v[1]);

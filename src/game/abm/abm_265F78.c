@@ -205,13 +205,13 @@ typedef struct {
     float v[5];
 } FloatTab5;
 
-extern FloatTab5 D_00573D10;
+extern FloatTab5 g_AbmapLevelScale;
 
 int AbmapScaledLevelValue(int a0, int a1, int a2)
 {
-    FloatTab5 t1 = D_00573D10;
+    FloatTab5 t1 = g_AbmapLevelScale;
     int x = a0 + 50;
-    FloatTab5 t2 = D_00573D10;
+    FloatTab5 t2 = g_AbmapLevelScale;
 
     if (a2 == 4) {
         return 100000;

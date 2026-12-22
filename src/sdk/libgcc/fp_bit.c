@@ -118,7 +118,7 @@ fp_number_type *func_002EB970(fp_number_type *a, fp_number_type *b, fp_number_ty
     if (isinf(a)) {
         /* adding infinities with opposite signs yields a NaN */
         if (isinf(b) && a->sign != b->sign) {
-            return &D_00791608;
+            return &g_FpTheNanDf;
         }
         return a;
     }
@@ -250,14 +250,14 @@ static inline fp_number_type *fpmul_parts(fp_number_type *a, fp_number_type *b, 
     }
     if (isinf(a)) {
         if (iszero(b)) {
-            return &D_00791608;
+            return &g_FpTheNanDf;
         }
         a->sign = a->sign != b->sign;
         return a;
     }
     if (isinf(b)) {
         if (iszero(a)) {
-            return &D_00791608;
+            return &g_FpTheNanDf;
         }
         b->sign = a->sign != b->sign;
         return b;
@@ -359,7 +359,7 @@ static inline fp_number_type *fpdiv_parts(fp_number_type *a, fp_number_type *b)
 
     if (isinf(a) || iszero(a)) {
         if (a->class == b->class) {
-            return &D_00791608;
+            return &g_FpTheNanDf;
         }
         return a;
     }
@@ -693,7 +693,7 @@ fp_number_sf *func_002EC638(fp_number_sf *a, fp_number_sf *b, fp_number_sf *tmp)
     }
     if (isinf_sf(a)) {
         if (isinf_sf(b) && a->sign != b->sign) {
-            return &D_00791620;
+            return &g_FpTheNanSf;
         }
         return a;
     }
@@ -821,14 +821,14 @@ static inline fp_number_sf *fpmul_parts_sf(fp_number_sf *a, fp_number_sf *b, fp_
     }
     if (isinf_sf(a)) {
         if (iszero_sf(b)) {
-            return &D_00791620;
+            return &g_FpTheNanSf;
         }
         a->sign = a->sign != b->sign;
         return a;
     }
     if (isinf_sf(b)) {
         if (iszero_sf(a)) {
-            return &D_00791620;
+            return &g_FpTheNanSf;
         }
         b->sign = a->sign != b->sign;
         return b;
@@ -911,7 +911,7 @@ static inline fp_number_sf *fpdiv_parts_sf(fp_number_sf *a, fp_number_sf *b)
 
     if (isinf_sf(a) || iszero_sf(a)) {
         if (a->class == b->class) {
-            return &D_00791620;
+            return &g_FpTheNanSf;
         }
         return a;
     }

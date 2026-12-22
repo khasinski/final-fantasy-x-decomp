@@ -40,7 +40,7 @@ void MsLimitTypeProcess(void) {
     if (g->f14 == 0 && g->f1752 == 1 && g->pendingOverdriveUnlocks != 0 && MsCountChrActing() == 0) {
         flag = 0;
         for (i = 0; i < 7; i++) {
-            id = D_003192B5[i];
+            id = g_BtlParty[i];
             if (id != 0xFF) {
                 p = &D_0031EA9C[id];
                 MsGetChr(id);
@@ -71,8 +71,8 @@ void MsLimitTypeProcess(void) {
     }
 }
 
-extern u16 D_00320068[];
-extern s32 D_00320070[];
+extern u16 g_TidusLimits[];
+extern s32 g_TidusLimitNeeds[];
 
 int MsLimitTidusLearn(int id) {
     int r = 0;
@@ -82,8 +82,8 @@ int MsLimitTidusLearn(int id) {
         MsGetChr(0);
         D_003194D0.party.tidusOverdriveUses++;
         for (i = 0; i < 4; i++) {
-            u16 cmd = D_00320068[i];
-            if (MsGetSaveCommand(id, cmd) == 0 && D_003194D0.party.tidusOverdriveUses >= D_00320070[i]) {
+            u16 cmd = g_TidusLimits[i];
+            if (MsGetSaveCommand(id, cmd) == 0 && D_003194D0.party.tidusOverdriveUses >= g_TidusLimitNeeds[i]) {
                 r = 1;
                 D_003172F0.limitCommand = cmd;
                 D_003172F0.pendingOverdriveUnlocks = 1;
@@ -123,13 +123,13 @@ int MsLimitTypeExpGet(int i, int k, int force) {
     return r;
 }
 
-extern s8 D_00317336;
+extern s8 g_BtlLimitFrozen;
 
 int MsLimitUp(int a, BtlChr *c, int b) {
     u8 old;
     int val;
 
-    if (D_00317336 == 0 && !((c->params.statusFlags2 >> 10) & 1) && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
+    if (g_BtlLimitFrozen == 0 && !((c->params.statusFlags2 >> 10) & 1) && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
         if ((c->params.abilityFlags[1] >> 1) & 1) {
             b *= 3;
         } else if (c->params.abilityFlags[1] & 1) {
@@ -422,7 +422,7 @@ int MsLimitCommandProcess(int id, BtlChr *chr, BattleCommand *ent, int idx) {
 
 void MsSummonLimitSave(BtlChr *c)
 {
-    if (D_00319423 != 0) {
+    if (g_BtlSummonLimit != 0) {
         c->params.savedOverdrive = c->params.overdrive;
         c->params.overdrive = c->params.maxOverdrive;
         c->params.f27F = 1;
@@ -494,7 +494,7 @@ int MsEffectLimitCheck(int arg, BtlChr *c) {
         break;
     }
     if (sel != 0) {
-        D_00319427 = 0;
+        g_BtlLimitFade = 0;
         MsEffectLimitStart(id, 0);
     }
     return r;
@@ -921,7 +921,7 @@ void MsSetLimitParty(int id, BtlChr *c) {
     int i;
     c->params.f31C = 0;
     for (i = 0; i < 7; i++) {
-        u8 k = D_003192B5[i];
+        u8 k = g_BtlParty[i];
         if (k != 0xFF && k != id) {
             BtlChr *t = MsGetChr(k);
             t->fA80 = c->fA80;
@@ -934,7 +934,7 @@ void MsSetLimitParty(int id, BtlChr *c) {
     }
 }
 
-extern u16 D_00320080[];
+extern u16 g_ReelCommands[];
 int MsGetReelResultKind(u8 *symbols, s32 *out_value);
 void *MsGetReelEntry(u32 i);
 
@@ -988,7 +988,7 @@ void MsSetReelResult(int id, u8 *reels, float f0, float f1)
 
         cmd_id = 0;
         if (res != 0 && n != 0) {
-            cmd_id = D_00320080[res - 1];
+            cmd_id = g_ReelCommands[res - 1];
             cmd = MsGetCommand(id, 0, -1, 0, &cmd_id);
             switch ((cmd->targeting >> 2) & 3) {
             case 0:
@@ -1180,7 +1180,7 @@ int MsCountSlotsOf(u8 *p, int v)
 
 void *MsGetReelEntry(u32 i) {
     if (i < 4) {
-        return &D_003188A0[i];
+        return &g_BtlReelEntries[i];
     }
     return 0;
 }
@@ -1211,7 +1211,7 @@ int MsGetChrReelKind(int arg)
 
 int MsSetHeadTarget(int id, int mask) {
     int r = 0;
-    if (D_00317346 == 0) {
+    if (g_BtlNoHeadTarget == 0) {
         BtlChr *c = MsGetChr(id);
         if (c->chr != 0 && c->fF7 != 0) {
             int t = id;

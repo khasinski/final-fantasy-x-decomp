@@ -3,39 +3,39 @@
 
 
 /* single-byte flags in the system block next to D_003172F0 (set/read by script opcodes in c_1EE1C8) */
-extern s8 D_00317318;
-extern s8 D_00317319;
-extern s8 D_0031731A;
-extern s8 D_0031732B;
-extern s8 D_00317321;
-extern s8 D_00317328;
-extern s8 D_00317329;
-extern s8 D_0031732A;
-extern s8 D_0031732C;
-extern s8 D_0031732D;
-extern s8 D_0031732E;
+extern s8 g_BtlDebugNoDamageMonster;
+extern s8 g_BtlDebugNoDamageParty;
+extern s8 g_BtlAutoOff;
+extern s8 g_BtlDebugTrace;
+extern s8 g_BtlDebugFreeMp;
+extern s8 g_BtlDebugNoVariance;
+extern s8 g_BtlDebugNoCrit;
+extern s8 g_BtlDebugAlwaysHit;
+extern s8 g_BtlDebugNoCost;
+extern s8 g_BtlDebugAlwaysCrit;
+extern s8 g_BtlDebugDamage1;
 extern s8 D_0031732F;
 extern s8 D_00317330;
-extern s8 D_00317331;
-extern s8 D_00317332;
-extern s8 D_00317333;
-extern s8 D_00317334;
-extern s8 D_00317342;
-extern u8 D_00317343;
+extern s8 g_BtlDebugRareSteal;
+extern s8 g_BtlDebugApX100;
+extern s8 g_BtlDebugGilX100;
+extern s8 g_BtlNoOverkill;
+extern s8 g_BtlMenuSkipAll;
+extern u8 g_BtlFirstAttackSet;
 extern u8 D_0031EAC9;
 
 /* colour/alpha pairs for the four draw styles of TOAdpShapeByKind */
-extern int D_003241D8;
-extern int D_003241DC;
-extern int D_003241E0;
-extern int D_003241E4;
-extern int D_003241E8;
-extern int D_003241EC;
-extern int D_003241F0;
-extern int D_003241F4;
+extern int g_TOSeqShapeKindGroup0ColorA;
+extern int g_TOSeqShapeKindGroup0ColorB;
+extern int g_TOSeqShapeKindGroup1ColorA;
+extern int g_TOSeqShapeKindGroup1ColorB;
+extern int g_TOSeqShapeKindGroup2ColorA;
+extern int g_TOSeqShapeKindGroup2ColorB;
+extern int g_TOSeqShapeKindGroup3ColorA;
+extern int g_TOSeqShapeKindGroup3ColorB;
 
 /* Menu panel work blocks (c_21A660, c_21B9C8). DEBT(NAME): member names are offsets. */
-typedef struct S4PanelA { /* D_00692690 */
+typedef struct S4PanelA { /* g_TOBtlTidusLimitWin */
     s16 state;
     s16 h2;
     s16 h4;
@@ -49,7 +49,7 @@ typedef struct S4PanelA { /* D_00692690 */
     s32 w14;
 } S4PanelA;
 
-typedef struct S4PanelB { /* D_006926A8 */
+typedef struct S4PanelB { /* g_TOBtlLuluLimitWin */
     s16 state;
     s16 h2;
     s16 h4;
@@ -67,7 +67,7 @@ typedef struct S4PanelB { /* D_006926A8 */
     u8 pad2A[2];
 } S4PanelB;
 
-typedef struct S4PanelC { /* D_00692678 */
+typedef struct S4PanelC { /* g_TOBtlAuronLimitWin */
     s16 state;
     s16 h2;
     s16 h4;
@@ -78,9 +78,9 @@ typedef struct S4PanelC { /* D_00692678 */
     u16 *w10;
 } S4PanelC;
 
-extern S4PanelC D_00692678;
-extern S4PanelA D_00692690;
-extern S4PanelB D_006926A8;
+extern S4PanelC g_TOBtlAuronLimitWin;
+extern S4PanelA g_TOBtlTidusLimitWin;
+extern S4PanelB g_TOBtlLuluLimitWin;
 
 void TOMkpShapeThreePartBar(int a, int b, int c);
 void TOMkpBaseMesFont(void *id, int x, int y, int z);
@@ -90,8 +90,8 @@ void TODrawBoxXYWHC2FW(int a, int b, int c, int d, int e, int f, int g);
 u16 *MsGetSaveWindow(int id, int mode, s32 *count);
 void TOMkpPadButtonData(int a, int b, int c);
 
-extern s16 D_0069261A;
-extern s16 D_0069261C;
+extern s16 g_TOBtlLibraWinRectX;
+extern s16 g_TOBtlLibraWinRectY;
 extern char D_00570F10[]; /* string in rodata */
 
 void TOPlaceMessageWindow(int id, int x, int y, int w, int h);
@@ -117,15 +117,15 @@ typedef struct S4Req {
 } S4Req;
 
 extern u8 D_0067A5A0[];
-extern u8 D_0068A5A0[];
+extern u8 g_TOFontPixelBuf[];
 extern u8 D_0068E5A0[];
 extern u8 D_0068EA60[];
 extern u8 D_0068EBE0[];
 extern u8 D_0068ED60[];
 extern u8 D_0068E990[];
 
-extern s8 D_0069066C;
-extern s8 D_0069066D;
+extern s8 g_TOBtlAuronLimitSuccess;
+extern s8 g_TOBtlTidusLimitSuccess;
 extern char D_00570F90[];
 extern char D_00570F98[];
 extern char D_00571028[];
@@ -150,6 +150,6 @@ void TOControlMsSetMenuCommand(void);
 
 /* Text panel resource id, origin, and dimensions used by _TOBtlDrawLibraRight. */
 extern s16 D_006925C2;
-extern s16 D_0069264E, D_00692650, D_00692652, D_00692654;
+extern s16 g_TOBtlLibraRightRectX, g_TOBtlLibraRightRectY, g_TOBtlLibraRightRectW, g_TOBtlLibraRightRectH;
 
 #endif

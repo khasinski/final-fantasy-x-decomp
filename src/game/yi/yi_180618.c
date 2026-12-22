@@ -112,14 +112,14 @@ void Yi_FileClose(int a) {
     }
 }
 
-extern char D_0030ECF8[][0x80];
+extern char g_YiPackedFileNames[][0x80];
 extern char D_0056CD28[];
 extern char D_0056CD60[];
 extern char D_0056CD88[];
 extern char D_0056CD98[];
 extern char D_0056CDA8[];
 extern char D_0056CDB8[];
-extern char D_0065FC18[];
+extern char g_YiPackedFileName[];
 void func_002EA328(int a) __attribute__((noreturn));
 
 char *Yi_LookupPackedFileName(u32 group, int idx)
@@ -131,20 +131,20 @@ char *Yi_LookupPackedFileName(u32 group, int idx)
         func_002EF240(D_0056CD28);
         func_002EA328(0);
     }
-    D_0065FC18[0] = 0;
-    fd = Yi_OpenHostFile(D_0030ECF8[group]);
+    g_YiPackedFileName[0] = 0;
+    fd = Yi_OpenHostFile(g_YiPackedFileNames[group]);
     Yi_FileSeek(fd, 0, 0);
     Yi_FileSeek(fd, idx * 8, 0);
     Yi_ReadFileChunked(fd, (char *)hdr, 8);
     Yi_FileSeek(fd, hdr[0], 0);
-    Yi_ReadFileChunked(fd, D_0065FC18, hdr[1]);
+    Yi_ReadFileChunked(fd, g_YiPackedFileName, hdr[1]);
     Yi_FileClose(fd);
     func_002EF240(D_0056CD60);
     func_002EF240(D_0056CD88, hdr[0]);
     func_002EF240(D_0056CD98, idx);
     func_002EF240(D_0056CDA8, hdr[1]);
-    func_002EF240(D_0056CDB8, D_0065FC18);
-    return D_0065FC18;
+    func_002EF240(D_0056CDB8, g_YiPackedFileName);
+    return g_YiPackedFileName;
 }
 
 /* TkReadMapFile */

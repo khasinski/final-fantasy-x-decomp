@@ -5,7 +5,7 @@
 #include "ffx/atel_actor_table.h"
 
 char *func_001365D0(void) {
-    return D_0056A520;
+    return g_AtelBuildDateStringB;
 }
 
 int Native_c008_VarAddressDropOne(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -16,7 +16,7 @@ int Native_c008_VarAddressDropOne(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_c000_SaveEventToHost(void) {
     if (TkIsDebug()) {
         void *rec = TkGetSaveEventAddress();
-        int h = func_2058538(D_0030B2C0);
+        int h = func_2058538(g_AtelSaveEventHostPath);
 
         if (h >= 0) {
             func_20585F0(h, rec, 0x21EC);
@@ -30,7 +30,7 @@ int Native_c000_SaveEventToHost(void) {
 int Native_c001_SaveEventFromHost(void) {
     if (TkIsDebug()) {
         void *rec = TkGetSaveEventAddress();
-        int h = func_2058460(D_0030B2C0);
+        int h = func_2058460(g_AtelSaveEventHostPath);
 
         if (h >= 0) {
             func_20585B8(h, rec, 0x21EC);
@@ -106,7 +106,7 @@ int Native_c00c_LoadFieldParticle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug() != 0) {
-        func_002EF240(D_0056A538);
+        func_002EF240(g_AtelMsgLoadFieldParticleWarn);
         return yiLoadFieldParticleNo(v);
     }
     return 1;
@@ -116,7 +116,7 @@ int Native_c00b_LoadBtlFieldParticle(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
     int v = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug() != 0) {
-        func_002EF240(D_0056A588);
+        func_002EF240(g_AtelMsgLoadBtlFieldParticleWarn);
         return yiLoadBattleFieldParticleNo(v);
     }
     return 1;

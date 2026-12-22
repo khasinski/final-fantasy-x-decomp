@@ -16,18 +16,18 @@ int _lf_bind(void)
 {
     int i;
 
-    if (D_00568E8C < 0) {
+    if (g_SceLoadFileBindState < 0) {
         while (1) {
             if (sceSifBindRpc(&D_795340, 0x80000006, 0) < 0) {
                 return -1;
             }
             if (D_795340.serve != 0) {
-                D_00568E8C = 0;
-                if (sceSifCallRpc(&D_795340, 0xFF, 0, 0, 0, &D_00795140, 4, 0, 0) < 0) {
+                g_SceLoadFileBindState = 0;
+                if (sceSifCallRpc(&D_795340, 0xFF, 0, 0, 0, &g_LoadFileBuf, 4, 0, 0) < 0) {
                     return -0x10001;
                 }
                 /* DEBT(CAST): D_795368 is declared int (v7.h) but is copied as 4 unaligned bytes */
-                *(B4 *)&D_795368 = *(B4 *)&D_00795140;
+                *(B4 *)&D_795368 = *(B4 *)&g_LoadFileBuf;
                 return 0;
             }
             i = 0x100000;
@@ -41,12 +41,12 @@ int _lf_bind(void)
 
 int _lf_version(void)
 {
-    u8 *p = D_0056862C;
+    u8 *p = g_SifRpcVersionString;
     int ret = 0;
 
     if (func_002EEE88(&D_795368, p, 4) != 0) {
-        if (func_002EEE88(&D_795368, D_00568E90, 4) != 0) {
-            ret = func_002EEE88(p, D_00568E90, 4) != 0;
+        if (func_002EEE88(&D_795368, g_SceLoadFileVersionString, 4) != 0) {
+            ret = func_002EEE88(p, g_SceLoadFileVersionString, 4) != 0;
         }
     }
     return ret;
@@ -54,7 +54,7 @@ int _lf_version(void)
 
 int sceSifLoadFileReset(void)
 {
-    D_00568E8C = -1;
+    g_SceLoadFileBindState = -1;
     func_002EF0D0(&D_795368, 0, 4);
     return 0;
 }
@@ -69,24 +69,24 @@ int _sceSifLoadModuleBuffer(int id, int arglen, int args_i, int *res)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    D_00795140.r.i = id;
+    g_LoadFileBuf.r.i = id;
     if (args != 0) {
         if (arglen >= 0xFD) {
-            __builtin_memcpy(D_00795140.arg, args, 0xFC);
-            D_00795140.w4 = 0xFC;
+            __builtin_memcpy(g_LoadFileBuf.arg, args, 0xFC);
+            g_LoadFileBuf.w4 = 0xFC;
         } else {
-            func_002EEF1C(D_00795140.arg, args, arglen);
-            D_00795140.w4 = arglen;
+            func_002EEF1C(g_LoadFileBuf.arg, args, arglen);
+            g_LoadFileBuf.w4 = arglen;
         }
     } else {
-        D_00795140.w4 = 0;
+        g_LoadFileBuf.w4 = 0;
     }
-    if (sceSifCallRpc(&D_795340, 6, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 6, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 8, 0, 0) < 0) {
         return -0x10001;
     }
     {
-        int ret = D_00795140.r.i;
-        *res = D_00795140.w4;
+        int ret = g_LoadFileBuf.r.i;
+        *res = g_LoadFileBuf.w4;
         return ret;
     }
 }
@@ -101,24 +101,24 @@ int sceSifStopModule(int id, int arglen, const char *args, int *res)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    D_00795140.r.i = id;
+    g_LoadFileBuf.r.i = id;
     if (args != 0) {
         if (arglen >= 0xFD) {
-            __builtin_memcpy(D_00795140.arg, args, 0xFC);
-            D_00795140.w4 = 0xFC;
+            __builtin_memcpy(g_LoadFileBuf.arg, args, 0xFC);
+            g_LoadFileBuf.w4 = 0xFC;
         } else {
-            func_002EEF1C(D_00795140.arg, args, arglen);
-            D_00795140.w4 = arglen;
+            func_002EEF1C(g_LoadFileBuf.arg, args, arglen);
+            g_LoadFileBuf.w4 = arglen;
         }
     } else {
-        D_00795140.w4 = 0;
+        g_LoadFileBuf.w4 = 0;
     }
-    if (sceSifCallRpc(&D_795340, 7, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 7, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 8, 0, 0) < 0) {
         return -0x10001;
     }
     {
-        int ret = D_00795140.r.i;
-        *res = D_00795140.w4;
+        int ret = g_LoadFileBuf.r.i;
+        *res = g_LoadFileBuf.w4;
         return ret;
     }
 }
@@ -131,11 +131,11 @@ int sceSifUnloadModule(int id)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    D_00795140.r.i = id;
-    if (sceSifCallRpc(&D_795340, 8, 0, &D_00795140, 4, &D_00795140, 4, 0, 0) < 0) {
+    g_LoadFileBuf.r.i = id;
+    if (sceSifCallRpc(&D_795340, 8, 0, &g_LoadFileBuf, 4, &g_LoadFileBuf, 4, 0, 0) < 0) {
         return -0x10001;
     }
-    return D_00795140.r.i;
+    return g_LoadFileBuf.r.i;
 }
 
 int sceSifSearchModuleByName(const char *path)
@@ -146,12 +146,12 @@ int sceSifSearchModuleByName(const char *path)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    func_002F0C10(D_00795140.u.path, path, 0xFC);
-    D_00795140.u.path[0xFB] = 0;
-    if (sceSifCallRpc(&D_795340, 9, 0, &D_00795140, 0x200, &D_00795140, 4, 0, 0) < 0) {
+    func_002F0C10(g_LoadFileBuf.u.path, path, 0xFC);
+    g_LoadFileBuf.u.path[0xFB] = 0;
+    if (sceSifCallRpc(&D_795340, 9, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 4, 0, 0) < 0) {
         return -0x10001;
     }
-    return D_00795140.r.i;
+    return g_LoadFileBuf.r.i;
 }
 
 int sceSifSearchModuleByAddress(int id)
@@ -162,11 +162,11 @@ int sceSifSearchModuleByAddress(int id)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    D_00795140.r.i = id;
-    if (sceSifCallRpc(&D_795340, 0xA, 0, &D_00795140, 4, &D_00795140, 4, 0, 0) < 0) {
+    g_LoadFileBuf.r.i = id;
+    if (sceSifCallRpc(&D_795340, 0xA, 0, &g_LoadFileBuf, 4, &g_LoadFileBuf, 4, 0, 0) < 0) {
         return -0x10001;
     }
-    return D_00795140.r.i;
+    return g_LoadFileBuf.r.i;
 }
 
 int sceSifLoadModuleBuffer(int a, int b, int c)
@@ -192,26 +192,26 @@ int _sceSifLoadModule(int path_i, int arglen, int args_i, int *res, int rpc)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    func_002F0C10(D_00795140.u.path, path, 0xFC);
-    D_00795140.u.path[0xFB] = 0;
+    func_002F0C10(g_LoadFileBuf.u.path, path, 0xFC);
+    g_LoadFileBuf.u.path[0xFB] = 0;
     if (args != 0) {
         if (arglen >= 0xFD) {
-            __builtin_memcpy(D_00795140.arg, args, 0xFC);
-            D_00795140.r.i = 0xFC;
+            __builtin_memcpy(g_LoadFileBuf.arg, args, 0xFC);
+            g_LoadFileBuf.r.i = 0xFC;
         } else {
-            func_002EEF1C(D_00795140.arg, args, arglen);
-            D_00795140.r.i = arglen;
+            func_002EEF1C(g_LoadFileBuf.arg, args, arglen);
+            g_LoadFileBuf.r.i = arglen;
         }
     } else {
-        D_00795140.arg[0] = 0;
-        D_00795140.r.i = 0;
+        g_LoadFileBuf.arg[0] = 0;
+        g_LoadFileBuf.r.i = 0;
     }
-    if (sceSifCallRpc(&D_795340, rpc, 0, &D_00795140, 0x200, &D_00795140, 8, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, rpc, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 8, 0, 0) < 0) {
         return -0x10001;
     }
     {
-        int ret = D_00795140.r.i;
-        *res = D_00795140.w4;
+        int ret = g_LoadFileBuf.r.i;
+        *res = g_LoadFileBuf.w4;
         return ret;
     }
 }
@@ -238,18 +238,18 @@ int _sceSifLoadElfPart(const char *path, const char *arg, int result, int rpc)
     if (_lf_version() != 0) {
         return -0x10004;
     }
-    func_002F0C10(D_00795140.u.path, path, 0xFC);
-    D_00795140.u.path[0xFB] = 0;
-    func_002F0C10(D_00795140.arg, arg, 0xFC);
-    D_00795140.arg[0xFB] = 0;
-    if (sceSifCallRpc(&D_795340, rpc, 0, &D_00795140, 0x200, &D_00795140, 0x10, 0, 0) < 0) {
+    func_002F0C10(g_LoadFileBuf.u.path, path, 0xFC);
+    g_LoadFileBuf.u.path[0xFB] = 0;
+    func_002F0C10(g_LoadFileBuf.arg, arg, 0xFC);
+    g_LoadFileBuf.arg[0xFB] = 0;
+    if (sceSifCallRpc(&D_795340, rpc, 0, &g_LoadFileBuf, 0x200, &g_LoadFileBuf, 0x10, 0, 0) < 0) {
         return -0x10001;
     }
-    if (D_00795140.r.i == 0) {
+    if (g_LoadFileBuf.r.i == 0) {
         return -0x10003;
     }
-    res[0] = D_00795140.r.i;
-    res[1] = D_00795140.w4;
+    res[0] = g_LoadFileBuf.r.i;
+    res[1] = g_LoadFileBuf.w4;
     return 0;
 }
 
@@ -271,17 +271,17 @@ int sceSifGetIopAddr(int addr, void *out, u32 type)
     if (type >= 3) {
         return -0x10002;
     }
-    D_00795140.r.i = addr;
-    D_00795140.w4 = type;
-    if (sceSifCallRpc(&D_795340, 3, 0, &D_00795140, 0x20, &D_00795140, 0x20, 0, 0) < 0) {
+    g_LoadFileBuf.r.i = addr;
+    g_LoadFileBuf.w4 = type;
+    if (sceSifCallRpc(&D_795340, 3, 0, &g_LoadFileBuf, 0x20, &g_LoadFileBuf, 0x20, 0, 0) < 0) {
         return -0x10001;
     }
     if (type == 0) {
-        *(u8 *)out = D_00795140.r.b;
+        *(u8 *)out = g_LoadFileBuf.r.b;
     } else if (type == 1) {
-        *(u16 *)out = D_00795140.r.h;
+        *(u16 *)out = g_LoadFileBuf.r.h;
     } else if (type == 2) {
-        *(u32 *)out = D_00795140.r.i;
+        *(u32 *)out = g_LoadFileBuf.r.i;
     } else {
         return -0x10002;
     }
@@ -293,18 +293,18 @@ int sceSifSetIopAddr(int addr, void *data, int type)
     if (_lf_bind() < 0) {
         return -0x10000;
     }
-    D_00795140.r.i = addr;
-    D_00795140.w4 = type;
+    g_LoadFileBuf.r.i = addr;
+    g_LoadFileBuf.w4 = type;
     if (type == 0) {
-        D_00795140.u.b = *(u8 *)data;
+        g_LoadFileBuf.u.b = *(u8 *)data;
     } else if (type == 1) {
-        D_00795140.u.h = *(u16 *)data;
+        g_LoadFileBuf.u.h = *(u16 *)data;
     } else if (type == 2) {
-        D_00795140.u.w = *(u32 *)data;
+        g_LoadFileBuf.u.w = *(u32 *)data;
     } else {
         return -0x10002;
     }
-    if (sceSifCallRpc(&D_795340, 2, 0, &D_00795140, 0x20, &D_00795140, 0x10, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_795340, 2, 0, &g_LoadFileBuf, 0x20, &g_LoadFileBuf, 0x10, 0, 0) < 0) {
         return -0x10001;
     }
     return 0;

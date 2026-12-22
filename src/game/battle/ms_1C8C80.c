@@ -311,7 +311,7 @@ int MsGetEndBattleStatus(int unused) {
     int i;
 
     for (i = 0; i < 7; i++) {
-        u8 id = D_003192B5[i];
+        u8 id = g_BtlParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
             if (c->fA92 != 0 && c->fA93 != 0 && c->params.currentHp > 0 && (c->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
@@ -881,7 +881,7 @@ void MsBattleProcess_ChrDamage(void)
 }
 
 int MsCheckRestMotion(int id, BtlChr *c) {
-    if (c->fDC != 0 && c->fAA7 == 0 && c->f1C8 == 0 && c->fF2 == 0 && c->fDD != 0 && D_00319404 != id) {
+    if (c->fDC != 0 && c->fAA7 == 0 && c->f1C8 == 0 && c->fF2 == 0 && c->fDD != 0 && g_BtlTurnEndActor != id) {
         return 1;
     }
     return 0;
@@ -1316,7 +1316,7 @@ int MsCheckPartyDying(void) {
     int r = 0;
     int i = 0;
     while (i < 3) {
-        u8 id = D_003192B5[i];
+        u8 id = g_BtlParty[i];
         i++;
         if (id == 0xFF) continue;
         if (MsGetChr(id)->fF6 != 0) {
@@ -1332,19 +1332,19 @@ int MsCheckChrHold(int id, BtlChr *chr, BattleCommand *command) {
 }
 
 void MsDebugCameraSleepInit(void) {
-    D_00662610 = -1;
+    g_BtlDebugCameraSleep = -1;
 }
 
 void MsDebugCameraSleep(int v) {
     int i;
     int j;
-    if (D_00662610 != v) {
+    if (g_BtlDebugCameraSleep != v) {
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 4; j++) {
-                D_00314840[i].slot[j].b5 = v & 1;
+                g_MsCameras[i].slot[j].b5 = v & 1;
             }
         }
-        D_00662610 = v;
+        g_BtlDebugCameraSleep = v;
     }
 }
 
@@ -1725,7 +1725,7 @@ int MsCheckSameSide(int a, int mask) {
 }
 
 void MsInitMimic(void) {
-    MsStructClear(&D_00318858, sizeof(D_00318858));
+    MsStructClear(&g_BtlMimic, sizeof(g_BtlMimic));
 }
 
 int MsGetCommandFar(int a, BattleActionData *p) {

@@ -12,7 +12,7 @@ s32 Sg_CaptureGetGuiHide(void)
     s32 r = 0;
 
     if (D_00307FE0 != 0) {
-        r = D_00580B08 != 0;
+        r = g_SgCaptureGuiHide != 0;
     }
     return r;
 }
@@ -20,9 +20,9 @@ s32 Sg_CaptureGetGuiHide(void)
 void Sg_CaptureEnable(void)
 {
     D_00307FE0 = 1;
-    D_00580B08 = 1 - (D_00580B05 & 1);
-    D_00307FE4 = 3;
-    D_00307FE8 = 0;
+    g_SgCaptureGuiHide = 1 - (g_SgCaptureGui & 1);
+    g_SgCaptureDelay = 3;
+    g_SgCaptureId = 0;
     D_00307FEC = 0;
     D_00580B10[0] = D_02004A28;
     D_00580B10[1] = D_02004A2C;
@@ -34,12 +34,12 @@ void Sg_CaptureEnable(void)
 void Sg_CaptureEnable_Kari(int a, int b)
 {
     if (b != 0) {
-        D_00307FE8 = a;
+        g_SgCaptureId = a;
         D_00307FE0 = b;
-        D_00580B08 = 1;
-        D_00307FE4 = 3;
+        g_SgCaptureGuiHide = 1;
+        g_SgCaptureDelay = 3;
         D_00307FEC = 0;
-        D_00307FF0 = 0;
+        g_SgCaptureCounter = 0;
         D_00580B10[0] = D_02004A28;
         D_00580B10[1] = D_02004A2C;
         D_00580B10[2] = D_02004A1C;
@@ -50,11 +50,11 @@ void Sg_CaptureEnable_Kari(int a, int b)
 
 void Sg_CaptureEnable_KariOn(int v)
 {
-    D_00307FE8 = v;
+    g_SgCaptureId = v;
     D_00307FE0 = 1;
-    D_00580B08 = 1;
+    g_SgCaptureGuiHide = 1;
     D_00307FEC = 1;
-    D_00307FF0 = 0;
+    g_SgCaptureCounter = 0;
     D_00580B10[0] = D_02004A28;
     D_00580B10[1] = D_02004A2C;
     D_00580B10[2] = D_02004A1C;
@@ -86,19 +86,19 @@ s32 Sg_Capture(void) {
             func_202CF08(buf, buf);
             D_00307FF4 = 0;
         }
-        func_002F0008(buf, D_00569EA0, Sg_GetUserName(), D_00307FE8, D_00580B10[0], D_00580B10[1], D_00580B10[2], D_00580B10[3], (s32) D_00580B10[4], D_00307FF0);
+        func_002F0008(buf, D_00569EA0, Sg_GetUserName(), g_SgCaptureId, D_00580B10[0], D_00580B10[1], D_00580B10[2], D_00580B10[3], (s32) D_00580B10[4], g_SgCaptureCounter);
     } else {
-        func_002F0008(buf, D_00569EE0, D_00307FE8, (s32) D_00580B10[0], D_00580B10[1], D_00580B10[2], D_00580B10[3], D_00580B10[4], D_00307FF0);
+        func_002F0008(buf, D_00569EE0, g_SgCaptureId, (s32) D_00580B10[0], D_00580B10[1], D_00580B10[2], D_00580B10[3], D_00580B10[4], g_SgCaptureCounter);
     }
     if (D_00307FEC != 0) {
         Sg_CaptureToFile(buf);
-        D_00307FF0 += 1;
-    } else if (D_00307FE4 == 0) {
+        g_SgCaptureCounter += 1;
+    } else if (g_SgCaptureDelay == 0) {
         Sg_CaptureToFile(buf);
-        D_00307FF0 += 1;
+        g_SgCaptureCounter += 1;
         D_00307FE0 -= 1;
     } else {
-        D_00307FE4 -= 1;
+        g_SgCaptureDelay -= 1;
     }
     return 1;
 }

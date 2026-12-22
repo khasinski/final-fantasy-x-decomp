@@ -7,7 +7,7 @@
 
 s32 *func_00126108(void)
 {
-    return &D_0056A3C8;
+    return &g_TkBuildDateStringA;
 }
 
 s32 Native_100a_Echo(Actor *a, AtelOpState *unused, ScriptCtx *ctx)

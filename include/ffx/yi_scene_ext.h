@@ -19,15 +19,15 @@ typedef struct R2Pair08 { int f0; int f4; int f8; } R2Pair08;
 typedef struct R2Obj6C { u8 pad0[0x6C]; float f6C; } R2Obj6C;
 
 
-extern u32 D_0030ECA4;
-extern u32 D_0030ECA8;
+extern u32 g_YiClutNext;
+extern u32 g_YiClutEnd;
 extern char D_0056C928[];
 extern char D_0056C940[];
 void yiAssert(int a, char *file, char *fmt, ...);
 extern float D_0056D3AC;
 extern float D_0056D3B0;
-extern float D_0065FD30;
-extern int D_00313724;
+extern float g_GuideSavedLimit;
+extern int g_GuideTarget;
 
 
 
@@ -54,7 +54,7 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out);
 
 
 /* ---- batch 8 ---- */
-extern u8 D_00313710[];
+extern u8 g_rcbgPrimSizeTable[];
 extern const u64 D_0056D948[];
 extern char D_0056D3A0[];
 void rcbgSetReg(u64 *pkt);
@@ -64,7 +64,7 @@ typedef struct R2Vt { u32 id; void *fn4; void *fn8; int wC; } R2Vt;
 
 
 /* ---- batch 9 ---- */
-/* D_00314870 starts at the first track in D_00314840. Keep its own
+/* D_00314870 starts at the first track in g_MsCameras. Keep its own
  * relocation while stepping between full camera states. */
 typedef struct MsCameraTrackPair {
     MsCameraTrack rec[2];
@@ -93,7 +93,7 @@ typedef struct R2Obj1A44 {
 } R2Obj1A44;
 typedef struct R2Obj19B1 { int w0, w4; float f8; int wC, w10; } R2Obj19B1;
 
-extern u8 D_00661920[];
+extern u8 g_MsBtlDummyChr[];
 
 
 /* ---- batch 10 ---- */
@@ -106,9 +106,9 @@ void rcbgModelCreateFromOMD(struct S2Vt *model, int v);
 void rcbgModelSetScale(void *p, float v);
 typedef struct R2OwnerBC { u8 pad0[0xBC]; void *fBC; } R2OwnerBC;
 
-extern s32 D_00317138[];
-extern s32 D_0065FE30[];
-extern u16 D_00317248[];
+extern s32 g_BrndMulTable[];
+extern s32 g_MsRandState[];
+extern u16 g_BrndXorTable[];
 extern s32 D_00319464;
 float MsCalcChrDir(int id, BtlChr *c);
 int MsBattleReadDataNB(int i);
@@ -242,26 +242,26 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles);
 void rcfxNailSetCnt(RcfxNail *o, s32 n);
 
 
-extern u32 D_0030ECB8;
-extern u32 D_0030ECBC;
-extern u32 D_0030ECC0;
-extern u32 D_0030ECC4;
-extern u32 D_0030ECC8;
-extern u32 D_0030ECCC;
-extern u32 D_0030ECD0;
-extern u32 D_0030ECD4;
-extern u32 D_0030ECD8;
-extern u32 D_0030ECDC;
-extern u32 D_0030ECE0;
-extern u32 D_0030ECE4;
-extern u32 D_0030ECE8;
-extern u32 D_0030ECEC;
-extern u32 D_0030ECF0;
-extern u32 D_0030ECF4;
+extern u32 g_YiVramRegion2Start;
+extern u32 g_YiVramRegion3Start;
+extern u32 g_YiVramRegion0Start;
+extern u32 g_YiVramRegion1Start;
+extern u32 g_YiVramRegion2Next;
+extern u32 g_YiVramRegion3Next;
+extern u32 g_YiVramRegion0Next;
+extern u32 g_YiVramRegion1Next;
+extern u32 g_YiVramRegion2Limit;
+extern u32 g_YiVramRegion3Limit;
+extern u32 g_YiVramRegion0Limit;
+extern u32 g_YiVramRegion1Limit;
+extern u32 g_YiPsmt4PageCache;
+extern u32 g_YiLastAreaStart;
+extern u32 g_YiLastAreaNext;
+extern u32 g_YiLastAreaEnd;
 
-extern int D_00313728;
-extern int D_0031372C;
-extern int D_00313730;
+extern int g_GuideSize;
+extern int g_GuidePosX;
+extern int g_GuidePosY;
 void rcbgGuideSetFlag8(struct W3Sub *sub, int a);
 int func_00197C70(struct W3Sub *sub);
 

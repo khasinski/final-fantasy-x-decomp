@@ -299,16 +299,16 @@ void *TOAddPktBaseMesFontLClutRGBA_copy(void *list, int a, void *b, int c, int d
     return TOAddPktBaseMesFontLClutTypeRGBA(list, a, b, c, d, e, 0, f, g, h, i);
 }
 
-extern R4CharInfo D_00323930;
-extern TextItem D_00323918;
+extern R4CharInfo g_TOGlyphInfo;
+extern TextItem g_TOTextItem;
 struct TextItem;
 void *TOAddPktChangeMacro(int a0, u8 *s, struct TextItem *it);
 
 void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x, int y, int clut, int f12, int r, int g, int b, int a)
 {
     u8 *str = (u8 *)str_arg;
-    R4CharInfo *glyph = &D_00323930;
-    TextItem *it = &D_00323918;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TextItem *it = &g_TOTextItem;
 
     func_002EF0D0(glyph, 0, 0x20);
     func_002EF0D0(it, 0, 0x14);
@@ -383,8 +383,8 @@ u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode);
 
 void *TOAddPktMesFont1612(void *list, u8 *str, int x, int y, int clut, int r, int g, int b, int a, int inter)
 {
-    R4CharInfo *glyph = &D_00323930;
-    TextItem *it = &D_00323918;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TextItem *it = &g_TOTextItem;
 
     func_002EF0D0(glyph, 0, 0x20);
     func_002EF0D0(it, 0, 0x14);

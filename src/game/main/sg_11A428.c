@@ -18,7 +18,7 @@ void Sg_SetUserName(const char *s)
 
 s8 Sg_GetViewerMode(void)
 {
-    return D_00580820;
+    return g_SgViewerMode;
 }
 
 s32 Sg_GetUserName(void)
@@ -28,15 +28,15 @@ s32 Sg_GetUserName(void)
 
 char *Sg_GetUserName2(void)
 {
-    return Sg_GetViewerMode() ? D_00569AD0 : (char *)D_00307F08; /* DEBT(TYPE): D_00307F08 is declared s32 but holds a string pointer */
+    return Sg_GetViewerMode() ? g_SgViewerUserName : (char *)D_00307F08; /* DEBT(TYPE): D_00307F08 is declared s32 but holds a string pointer */
 }
 
 void SgStrdupD(int argc, char **argv)
 {
     ((int (*)(s32))Sg_SetLRButtonMode)(0); /* DEBT(CAST): caller expects int return */
     D_00580822 = -1;
-    D_00580821 = 0;
-    D_00580820 = 0;
+    g_SgEffectMatrix = 0;
+    g_SgViewerMode = 0;
     if (ffx_debugmode != 0 && argc >= 2) {
         Sg_SetUserName(argv[1]);
     }

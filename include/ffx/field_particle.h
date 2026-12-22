@@ -13,7 +13,7 @@ typedef struct S2Load {
     u32 state;
 } S2Load;
 
-extern u32 yiImage_printusemem(u32 a, int b);
+extern u32 yiImage_AllocVram(u32 a, int b);
 
 float AtelGetRotYawFromID(int id);
 
@@ -36,7 +36,7 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
 
 extern void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub);
 
-extern int D_0065FF44, D_0065FF68, D_0065FF6C;
+extern int D_0065FF44, g_MsBattleReadState, g_MsBattleReadStep;
 extern void MsBattleExe(int a, int b, int c, int d);
 extern int MsBtlReadSetScene(void);
 extern void MsBtlScriptRecordShift(void);
@@ -60,7 +60,7 @@ typedef struct S2Ctx {
 } S2Ctx;
 
 
-extern u32 D_0030ECAC, D_0030ECB0, D_0030ECB4;
+extern u32 g_YiClutCbp, g_YiClutCsaCounter, g_YiClutIndex;
 extern int yiImage_GSmallocclut(int n);
 extern int yiClutAlloc_get256(int mode);
 struct R2Sys460;
@@ -211,11 +211,11 @@ extern s8 D_00317316;
 extern char D_00319438[], D_0056E048[], D_0056E078[];
 #define S2_PcFileTblSet(s, n) (((void (*)(char *, int))PcFileTblSet)((s), (n))) /* DEBT(CAST): C definition takes one int, the original callers pass a string and a count */
 extern void rcfxParticleFiniForces(void *o);
-extern char D_0056DB70[], D_0056DE30[], D_0056DE40[];
+extern char D_0056DB70[], g_RcfxSpringSrcName[], g_RcfxNailSrcName[];
 extern void rcbgTrxTexDelete(W3ImgPair *p);
 extern void rcbgTrxTexInit(W3ImgPair *p);
 extern void rcbgTrxTexFini(W3ImgPair *p);
-extern char D_0056DB98[], D_0056DBD0[];
+extern char D_0056DB98[], g_RcdtSrcFileName[];
 struct R2Vt2;
 extern void rcbgFPm097Init(struct R2Vt2 *p);
 extern void rcbgFPm173Init(struct R2Vt2 *p);

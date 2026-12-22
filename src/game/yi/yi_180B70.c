@@ -389,7 +389,7 @@ int func_001812C8(void *unused, int *arg1, u32 arg2) {
     }
 }
 
-extern u32 D_0030EE00[4];
+extern u32 g_YiVifInitPacket[4];
 
 typedef struct YiPktNode {
     u8 pad00[0x44];
@@ -405,7 +405,7 @@ void yiVifExecPacketChain(u8 *arg0) {
     YiPktNode *node;
 
     yiVifCtx_Clear((R2Big4000 *)&ctx);
-    yiExecVIFpacket(&ctx, D_0030EE00, 4);
+    yiExecVIFpacket(&ctx, g_YiVifInitPacket, 4);
     head = (YiPktNode *)((YiConvOff *)(arg0 + 0x68000))->head;
     if (head != 0) {
         node = head;
@@ -551,7 +551,7 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
         vptr = (u32 *)(*(u8 **)(node + 0x44) + 0x10);
         rem = *(u32 *)(node + 0x48) * 4;
         sub = (YiOmdSub2 *)p;
-        n = yiExecVIFpacket((YiVifCtx *)&ctx, D_0030EE00, 4);
+        n = yiExecVIFpacket((YiVifCtx *)&ctx, g_YiVifInitPacket, 4);
         p += 0x20; vptr += n; dst->h10++; rem -= n;
         sub->b01 = 0x20; has_tex = 0; sub->b00 = 0; sub->h02 = 0;
         sub->w08 = 0; sub->w0C = 0; sub->w10 = 0; sub->w14 = 0;
@@ -676,13 +676,13 @@ void yiVu0_TransformVertices(float *m, float *v, int cnt)
     } while (n != 0);
 }
 
-extern YiVifCtx yiSplit_ctx __asm__("D_0030EE10");
+extern YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx");
 /* DEBT(FAKE): the original translation unit defined this object itself, so the assembler knew it was not small
  * data when func_00181C28 was assembled.  Here it is an undefined external, and for those the assembler emits `la`
  * as a relaxable frag; a backward branch to a label right in front of such a frag is then mistaken for an R5900
  * short loop and padded with four nops.  Announcing the symbol with its size (what gcc itself prints at the end of
  * the file) before the function avoids that; it emits no code or data. */
-__asm__(".extern D_0030EE10, 0x4090");
+__asm__(".extern g_YiSplitCtx, 0x4090");
 void *yiSplit_alloc(int) __asm__("yiMallocQuiet");
 void yiSplit_free(s32 h) __asm__("yiFree");
 void yiSplit_sceVu0ApplyMatrix(void *, void *, void *) __asm__("sceVu0ApplyMatrix");
@@ -875,7 +875,7 @@ int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1
     for (; node != 0; node = *(u8 **)(node + 0x54)) {
         vptr = *(u32 **)(node + 0x44);
         rem = *(u32 *)(node + 0x48) * 4;
-        n = yiExecVIFpacket(ctx, D_0030EE00, 4);
+        n = yiExecVIFpacket(ctx, g_YiVifInitPacket, 4);
         subp1 = (YiOmdSub2 *)p1;
         rem -= n;
         vptr += n;
@@ -1231,7 +1231,7 @@ int func_001836E0(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, floa
     for (; node != 0; node = *(u8 **)(node + 0x54)) {
         vptr = *(u32 **)(node + 0x44);
         rem = *(u32 *)(node + 0x48) * 4;
-        n = yiExecVIFpacket(ctx, D_0030EE00, 4);
+        n = yiExecVIFpacket(ctx, g_YiVifInitPacket, 4);
         subp = (YiOmdSub2 *)p;
         rem -= n;
         vptr += n;

@@ -874,9 +874,9 @@ void AtelEventLoadMusic(ScrBlobQ *script)
 
     if (n < 0) {
         n &= 0xFFFF;
-        AtelPs2DebugString(D_0056AF30);
+        AtelPs2DebugString(g_AtelStrLoadMusicStart);
         SndMusicRead(n);
-        AtelPs2DebugString(D_0056AF48);
+        AtelPs2DebugString(g_AtelStrLoadMusicSyncWait);
         SndSyncMusicStandby(1);
     }
 }
@@ -1005,12 +1005,12 @@ int AtelGetWaterBattleEffect(void)
 
 void AtelClearNotAuronPatchFlag(void)
 {
-    D_0058E431 = 0;
+    g_AtelNotAuronPatchFlag = 0;
 }
 
 void AtelSetNotAuronPatchFlag(void)
 {
-    D_0058E431 = 1;
+    g_AtelNotAuronPatchFlag = 1;
 }
 
 void AtelClearEffectParam(void)
@@ -1054,9 +1054,9 @@ void AtelForceStopEffectOvl(void)
 
 void AtelInitMotionRequest(void)
 {
-    D_0058E414 = 0;
-    D_0058E40C = -1;
-    D_0058E410 = -1;
+    g_AtelMotionRequestResult = 0;
+    g_AtelMotionRequestKeyA = -1;
+    g_AtelMotionRequestKeyB = -1;
 }
 
 void TkCh_Dispose(Chr *v)
@@ -1171,7 +1171,7 @@ void AtelSetMCFPInWater(s32 a, s32 b, s32 c, s32 d)
 void AtelRegistAlbhedDic(s32 a, s32 b)
 {
     D_0058D43C = a;
-    D_0058D440 = b;
+    g_AtelAlbhedDicBits = b;
 }
 
 void AtelFlushAlbhedDic(void)
@@ -1180,8 +1180,8 @@ void AtelFlushAlbhedDic(void)
 
     if (D_0058D43C != 0)
     {
-        mask = D_0031D1E0;
-        pending = D_0058D440;
+        mask = g_TOAlbhedFlg;
+        pending = g_AtelAlbhedDicBits;
         for (i = 0; i < 26; i++)
         {
             if (!((mask >> i) & 1) && ((pending >> i) & 1))
@@ -1189,7 +1189,7 @@ void AtelFlushAlbhedDic(void)
         }
     }
     D_0058D43C = 0;
-    D_0058D440 = 0;
+    g_AtelAlbhedDicBits = 0;
 }
 
 s32 AtelGetAlbhedDicBits(void)
@@ -1197,5 +1197,5 @@ s32 AtelGetAlbhedDicBits(void)
     if (D_0058D43C == 0) {
         return 0;
     }
-    return D_0058D440;
+    return g_AtelAlbhedDicBits;
 }

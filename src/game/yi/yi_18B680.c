@@ -114,8 +114,8 @@ void yiPalette_AddBlueBias(Sys597F00 *p)
     *(volatile int *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
-extern float D_00312EC0[4];
-extern u64 D_00312ED0;
+extern float g_YiColorHslVuConstVec[4];
+extern u64 g_YiColorHslVuConstI;
 
 /* RGBA8 -> (hue, saturation, lightness, alpha) floats, n pixels. */
 void yiColor_RgbToHslVu(float *dst, u32 *src, int n)
@@ -126,7 +126,7 @@ void yiColor_RgbToHslVu(float *dst, u32 *src, int n)
     float h[4];
     int i;
 
-    VU0_LOAD_VF1_I(D_00312EC0, &D_00312ED0);
+    VU0_LOAD_VF1_I(g_YiColorHslVuConstVec, &g_YiColorHslVuConstI);
     for (i = 0; i < n; i++) {
         u32 w = *src;
         u32 c = w;
@@ -198,8 +198,8 @@ void yiColor_RgbToHslVu(float *dst, u32 *src, int n)
 }
 
 
-extern float D_00312EE0[4];
-extern u64 D_00312EF0;
+extern float g_YiColorHsvVuConstVec[4];
+extern u64 g_YiColorHsvVuConstI;
 
 /* RGBA8 -> (hue, saturation, value, alpha) floats, n pixels. */
 void yiColor_RgbToHsvVu(void *dst_p, void *src_p, int n)
@@ -215,7 +215,7 @@ void yiColor_RgbToHsvVu(void *dst_p, void *src_p, int n)
     int f2;
     int i;
 
-    VU0_LOAD_VF1_I(D_00312EE0, &D_00312EF0);
+    VU0_LOAD_VF1_I(g_YiColorHsvVuConstVec, &g_YiColorHsvVuConstI);
     dst = (float *)dst_p;
     src = (u32 *)src_p;
     for (i = 0; i < n; i++) {

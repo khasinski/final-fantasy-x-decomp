@@ -13,14 +13,14 @@ void MsAtelRegistInit(void) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        D_0065FF88[i].count = 0;
-        D_0065FF88[i].actorWork = 0;
-        D_0065FF88[i].actorBytes = 0;
-        D_0065FF88[i].localWork = 0;
-        D_0065FF88[i].localBytes = 0;
+        g_MsAtelRegistry[i].count = 0;
+        g_MsAtelRegistry[i].actorWork = 0;
+        g_MsAtelRegistry[i].actorBytes = 0;
+        g_MsAtelRegistry[i].localWork = 0;
+        g_MsAtelRegistry[i].localBytes = 0;
     }
-    MsStructClear(D_00660088, 0x1000);
-    MsStructClear(D_00661088, 0x800);
+    MsStructClear(g_MsAtelBattleWorkBuf, 0x1000);
+    MsStructClear(g_MsAtelActorWorkBuf, 0x800);
     MsAtelRequestInit();
 }
 
@@ -28,11 +28,11 @@ void MsAtelRegistFree(void) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        if (D_0065FF88[i].actorWork) {
-            user_free(D_0065FF88[i].actorWork, 5);
+        if (g_MsAtelRegistry[i].actorWork) {
+            user_free(g_MsAtelRegistry[i].actorWork, 5);
         }
-        if (D_0065FF88[i].localWork) {
-            user_free(D_0065FF88[i].localWork, 5);
+        if (g_MsAtelRegistry[i].localWork) {
+            user_free(g_MsAtelRegistry[i].localWork, 5);
         }
     }
     MsAtelCamFree();
@@ -42,12 +42,12 @@ void MsAtelRegistFree(void) {
 }
 
 int MsAtelRegist(int a, const void *name, ScrBlobQ *script) {
-    int n = D_0065FF88[a].count;
+    int n = g_MsAtelRegistry[a].count;
 
     if (n < 8) {
-        D_0065FF88[a].count = n + 1;
-        D_0065FF88[a].scriptFlags[n] = 0;
-        D_0065FF88[a].scripts[n] = script;
+        g_MsAtelRegistry[a].count = n + 1;
+        g_MsAtelRegistry[a].scriptFlags[n] = 0;
+        g_MsAtelRegistry[a].scripts[n] = script;
         return 0;
     }
     return -1;
@@ -60,18 +60,18 @@ void MsAtelSetUp(int n) {
     int work;
     int local;
 
-    for (i = 0; i < D_0065FF88[n].count; i++) {
-        D_0065FF88[n].actorBytes += AtelGetActorBufferSize(D_0065FF88[n].scripts[i]);
-        D_0065FF88[n].localBytes += AtelGetMyBufferSize(D_0065FF88[n].scripts[i]);
+    for (i = 0; i < g_MsAtelRegistry[n].count; i++) {
+        g_MsAtelRegistry[n].actorBytes += AtelGetActorBufferSize(g_MsAtelRegistry[n].scripts[i]);
+        g_MsAtelRegistry[n].localBytes += AtelGetMyBufferSize(g_MsAtelRegistry[n].scripts[i]);
     }
     if (n != 2) {
-        D_0065FF88[n].actorWork = user_malloc(D_0065FF88[n].actorBytes, 5, D_0056E2A0, -1);
-        D_0065FF88[n].localWork = user_malloc(D_0065FF88[n].localBytes, 5, D_0056E2B0, -1);
+        g_MsAtelRegistry[n].actorWork = user_malloc(g_MsAtelRegistry[n].actorBytes, 5, D_0056E2A0, -1);
+        g_MsAtelRegistry[n].localWork = user_malloc(g_MsAtelRegistry[n].localBytes, 5, D_0056E2B0, -1);
     } else {
-        D_0065FF88[2].actorWork = D_00661088;
-        work = (D_0065FF88[2].actorBytes + 15) / 16 * 16;
-        D_0065FF88[2].localWork = D_00661088 + work;
-        local = (D_0065FF88[2].localBytes + 15) / 16 * 16;
+        g_MsAtelRegistry[2].actorWork = g_MsAtelActorWorkBuf;
+        work = (g_MsAtelRegistry[2].actorBytes + 15) / 16 * 16;
+        g_MsAtelRegistry[2].localWork = g_MsAtelActorWorkBuf + work;
+        local = (g_MsAtelRegistry[2].localBytes + 15) / 16 * 16;
         if (work + local > 0x800) {
             MsBattleError(D_0056E2C0);
         }
@@ -93,7 +93,7 @@ void MsAtelSetUp(int n) {
         break;
     }
     if (cb) {
-        AtelBattleSetUp(D_0065FF88[n].scripts, D_0065FF88[n].scriptFlags, D_0065FF88[n].count, D_00660088, D_0065FF88[n].localWork, D_0065FF88[n].actorWork, kind, cb);
+        AtelBattleSetUp(g_MsAtelRegistry[n].scripts, g_MsAtelRegistry[n].scriptFlags, g_MsAtelRegistry[n].count, g_MsAtelBattleWorkBuf, g_MsAtelRegistry[n].localWork, g_MsAtelRegistry[n].actorWork, kind, cb);
     }
 }
 
@@ -142,17 +142,17 @@ void MsAtelUpdate2(EvGameState *ctrl) {
 }
 
 void MsAtelRequestInit(void) {
-    D_00661888 = 0;
+    g_MsAtelRequestCount = 0;
 }
 
 void MsAtelRequestAdd(int a, int b, int c, int d) {
-    int n = D_00661888;
+    int n = g_MsAtelRequestCount;
     if (n < 16) {
-        D_00661890[n].controller = a;
-        D_00661890[n].source = b;
-        D_00661890[n].tag = c;
-        D_00661890[n].index = d;
-        D_00661888 = n + 1;
+        g_MsAtelRequestCandidates[n].controller = a;
+        g_MsAtelRequestCandidates[n].source = b;
+        g_MsAtelRequestCandidates[n].tag = c;
+        g_MsAtelRequestCandidates[n].index = d;
+        g_MsAtelRequestCount = n + 1;
     }
 }
 
@@ -216,7 +216,7 @@ set_neg1:
     return 0;
 }
 
-extern u8 D_003193FB;
+extern u8 g_BtlChrScriptsReady;
 
 MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
     MsAtelTarget *res = 0;
@@ -235,7 +235,7 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
         }
         break;
     case 3:
-        if (D_003193FB == 0) {
+        if (g_BtlChrScriptsReady == 0) {
             return 0;
         }
         {
@@ -254,7 +254,7 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
             return 0;
         }
         off = 0;
-        res = MsAtelFindTarget(D_00661918, c, &sp0);
+        res = MsAtelFindTarget(g_MsAtelCamRequestTable, c, &sp0);
         break;
     }
     if (out != 0) {
@@ -284,27 +284,27 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
     res = -1;
     if (ent != 0) {
         found = 0;
-        for (i = 0; i < D_00661888; i++) {
-            req_val = D_00661890[i].index;
-            switch (D_00661890[i].controller) {
+        for (i = 0; i < g_MsAtelRequestCount; i++) {
+            req_val = g_MsAtelRequestCandidates[i].index;
+            switch (g_MsAtelRequestCandidates[i].controller) {
             case 2:
-                bin = D_00661890[i].source;
+                bin = g_MsAtelRequestCandidates[i].source;
                 kind = 0;
-                found = MsAtelFindTarget(D_003172F0.sceneBanks[bin].requests, D_00661890[i].tag, &req_val);
+                found = MsAtelFindTarget(D_003172F0.sceneBanks[bin].requests, g_MsAtelRequestCandidates[i].tag, &req_val);
                 break;
             case 3:
                 {
                     BtlChr *chr;
                     kind = 1;
-                    chr = MsGetChr(D_00661890[i].source);
+                    chr = MsGetChr(g_MsAtelRequestCandidates[i].source);
                     bin = chr->scriptBin;
-                    found = MsAtelFindTarget(chr->requests, D_00661890[i].tag, &req_val);
+                    found = MsAtelFindTarget(chr->requests, g_MsAtelRequestCandidates[i].tag, &req_val);
                 }
                 break;
             case 4:
                 kind = 2;
                 bin = 0;
-                found = MsAtelFindTarget(D_00661918, D_00661890[i].tag, &req_val);
+                found = MsAtelFindTarget(g_MsAtelCamRequestTable, g_MsAtelRequestCandidates[i].tag, &req_val);
                 break;
             }
             if (found != 0 && req_val >= 0) {
@@ -341,7 +341,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
             sig.request.kind = 0;
             sig.request.level = 7;
             sig.request.entry = req_val;
-            sig.controller = D_00661890[i].controller;
+            sig.controller = g_MsAtelRequestCandidates[i].controller;
             sig.bin = bin;
             sig.index = found->actor;
             AtelRegistSignal2(&sig.request);
@@ -806,9 +806,9 @@ int MsAtelCamRegist(BattleEffectScript *o) {
         MsAtelActorWorkInit(2, 0, 0);
         MsAtelActorWorkInit(2, 0, 1);
         MsAtelActorWorkInit(2, 0, 2);
-        D_00661914 = (ScrBlobQ *)((u8 *)o + o->scriptOffset);
-        D_00661918 = (MsAtelRequestTable *)((u8 *)o + o->requestTableOffset);
-        MsAtelRegist(2, 0, D_00661914);
+        g_MsAtelCamScript = (ScrBlobQ *)((u8 *)o + o->scriptOffset);
+        g_MsAtelCamRequestTable = (MsAtelRequestTable *)((u8 *)o + o->requestTableOffset);
+        MsAtelRegist(2, 0, g_MsAtelCamScript);
         MsAtelSetUp(2);
         D_00661910 = -1;
         return -1;
@@ -823,11 +823,11 @@ void MsAtelCamInit(void) {
     register s32 v1 __asm__("$3") = 0x660000; /* DEBT(REG): use v1 for the camera script pointer store. */
 
     __asm__("" : "+r"(v0)); /* DEBT(ORDER): issue three independent high-half loads before the registry adjustment. */
-    registry = (MsAtelRegistry *)(v0 - 120); /* DEBT(CAST): address of D_0065FF88. */
+    registry = (MsAtelRegistry *)(v0 - 120); /* DEBT(CAST): address of g_MsAtelRegistry. */
     __asm__("" :  : "r"(registry)); /* DEBT(ORDER): finish the registry adjustment before clearing the active byte. */
     *(u8 *)(a1 + 6416) = 0;
     *(ScrBlobQ **)(v1 + 6420) = 0;
-    D_00661918 = 0;
+    g_MsAtelCamRequestTable = 0;
     registry[2].count = 0;
     registry[2].actorWork = 0;
     registry[2].actorBytes = 0;

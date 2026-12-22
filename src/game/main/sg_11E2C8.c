@@ -8,106 +8,106 @@
 
 void Sg_GsUV(int x, int y)
 {
-    s32 i = D_00580920;
+    s32 i = g_SgGsPacketIndex;
 
-    D_00580928[i].cmd.id.d = 3;
-    D_00580928[i].cmd.q.v.x = x << 4;
-    D_00580928[i].cmd.q.v.y = y << 4;
-    D_00580928[i].cmd.q.v.z = 0;
-    D_00580920 = i + 1;
+    g_SgGsPacket[i].cmd.id.d = 3;
+    g_SgGsPacket[i].cmd.q.v.x = x << 4;
+    g_SgGsPacket[i].cmd.q.v.y = y << 4;
+    g_SgGsPacket[i].cmd.q.v.z = 0;
+    g_SgGsPacketIndex = i + 1;
 }
 
 void Sg_GsUV2(int x, int y)
 {
-    s32 i = D_00580920;
+    s32 i = g_SgGsPacketIndex;
 
-    D_00580928[i].cmd.id.d = 3;
-    D_00580928[i].cmd.q.v.x = (x << 4) + 0xF;
-    D_00580928[i].cmd.q.v.y = (y << 4) + 0xF;
-    D_00580928[i].cmd.q.v.z = 0;
-    D_00580920 = i + 1;
+    g_SgGsPacket[i].cmd.id.d = 3;
+    g_SgGsPacket[i].cmd.q.v.x = (x << 4) + 0xF;
+    g_SgGsPacket[i].cmd.q.v.y = (y << 4) + 0xF;
+    g_SgGsPacket[i].cmd.q.v.z = 0;
+    g_SgGsPacketIndex = i + 1;
 }
 
 void Sg_GsTEXFLUSH(void)
 {
-    s32 i = D_00580920;
+    s32 i = g_SgGsPacketIndex;
 
-    D_00580928[i].cmd.id.d = 0x3F;
-    D_00580920 = i + 1;
+    g_SgGsPacket[i].cmd.id.d = 0x3F;
+    g_SgGsPacketIndex = i + 1;
 }
 
 void Sg_Gs0(void)
 {
-    sgClearQword(&D_00580928[D_00580920].data.ul128);
+    sgClearQword(&g_SgGsPacket[g_SgGsPacketIndex].data.ul128);
 }
 
 Cmd16 *Sg_GsGet(void)
 {
-    return &D_00580928[D_00580920].cmd;
+    return &g_SgGsPacket[g_SgGsPacketIndex].cmd;
 }
 
 void Sg_GsInc(void)
 {
-    D_00580920++;
+    g_SgGsPacketIndex++;
 }
 
 void Sg_DbColor(s32 a, s32 b, s32 c)
 {
-    u8 *p = D_00580934;
+    u8 *p = g_SgDbBufferCur;
 
     if (ffx_debugmode) {
         p[0] = 2;
         p[1] = a;
         p[2] = b;
         p[3] = c;
-        D_00580934 += 4;
+        g_SgDbBufferCur += 4;
     }
 }
 
 void Sg_DbLine(void)
 {
-    u8 *p = D_00580934;
+    u8 *p = g_SgDbBufferCur;
 
     if (ffx_debugmode) {
         *(s16 *)(p + 2) = 1; /* DEBT(CAST): s16 stores through the byte cursor (a union/s16 member does not reload the cursor like the original); DEBT(ORDER): scheduler flips these two stores */
         *(s16 *)p = 1;
-        D_00580934 += 4;
+        g_SgDbBufferCur += 4;
     }
 }
 
 void Sg_DbLineStrip(void)
 {
-    u8 *p = D_00580934;
+    u8 *p = g_SgDbBufferCur;
 
     if (ffx_debugmode) {
         *(s16 *)(p + 2) = 2; /* DEBT(CAST), DEBT(ORDER): see Sg_DbLine */
         *(s16 *)p = 1;
-        D_00580934 += 4;
+        g_SgDbBufferCur += 4;
     }
 }
 
 void Sg_DbVertex(float *v)
 {
-    s32 *p = (s32 *)D_00580934;
+    s32 *p = (s32 *)g_SgDbBufferCur;
 
     if (ffx_debugmode) {
         p[0] = 3;
         ((float *)p)[1] = v[0];
         ((float *)p)[2] = v[1];
         ((float *)p)[3] = v[2];
-        D_00580934 += 0x10;
+        g_SgDbBufferCur += 0x10;
     }
 }
 
 void Sg_Db2DVertex(s32 a, s32 b)
 {
-    u8 *p = D_00580934;
+    u8 *p = g_SgDbBufferCur;
 
     if (ffx_debugmode) {
         *(s16 *)p = 4; /* DEBT(CAST): see Sg_DbLine */
         *(s16 *)(p + 2) = a;
         *(s16 *)(p + 4) = b;
-        D_00580934 += 8;
+        g_SgDbBufferCur += 8;
     }
 }
 
@@ -136,12 +136,12 @@ void Sg_DbBoxX(s32 left, s32 top, s32 right, s32 bottom)
     Sg_Db2DVertex(left, top);
 }
 
-extern float D_00580938[];
-extern float D_00580970[];
-extern char D_00569D58[];
+extern float g_SgDbSinTable[];
+extern float g_SgDbCosTable[];
+extern char g_SgTestSrcFileName[];
 extern char D_00569D60[];
 extern char D_00569D70[];
-extern void *D_005809A4;
+extern void *g_SgTestBuf;
 void Ch_MemMoveSetTrigger(void);
 void Sg_MapSetName(char *, int);
 void Sg_MapInit(void);
@@ -155,8 +155,8 @@ void Sg_DbInitTables(void)
 
     for (i = 0; i < 13; i++) {
         a = (float)i * (3.141592f * 2.0f) / 12.0f;
-        D_00580970[i] = func_002E8648(a);
-        D_00580938[i] = func_002E89C0(a);
+        g_SgDbCosTable[i] = func_002E8648(a);
+        g_SgDbSinTable[i] = func_002E89C0(a);
     }
 }
 
@@ -190,8 +190,8 @@ void Sg_DbCircle(float *v, float r)
 
     Sg_DbLineStrip();
     for (i = 0; i < 13; i++) {
-        p[0] = v[0] + D_00580938[i] * r;
-        p[2] = v[2] + D_00580970[i] * r;
+        p[0] = v[0] + g_SgDbSinTable[i] * r;
+        p[2] = v[2] + g_SgDbCosTable[i] * r;
         p[1] = v[1];
         Sg_DbVertex(p);
     }
@@ -204,8 +204,8 @@ void Sg_DbCircleXY(float *v, float r)
 
     Sg_DbLineStrip();
     for (i = 0; i < 13; i++) {
-        p[0] = v[0] + D_00580938[i] * r;
-        p[1] = v[1] + D_00580970[i] * r;
+        p[0] = v[0] + g_SgDbSinTable[i] * r;
+        p[1] = v[1] + g_SgDbCosTable[i] * r;
         p[2] = v[2];
         Sg_DbVertex(p);
     }
@@ -218,8 +218,8 @@ void Sg_DbCircleYZ(float *v, float r)
 
     Sg_DbLineStrip();
     for (i = 0; i < 13; i++) {
-        p[1] = v[1] + D_00580938[i] * r;
-        p[2] = v[2] + D_00580970[i] * r;
+        p[1] = v[1] + g_SgDbSinTable[i] * r;
+        p[2] = v[2] + g_SgDbCosTable[i] * r;
         p[0] = v[0];
         Sg_DbVertex(p);
     }
@@ -254,7 +254,7 @@ void Sg_DbColor8(s32 f)
 void Sg_DbInitAll(void)
 {
     if (ffx_debugmode) {
-        D_00580930 = D_00580934 = func_0011D420(0x10000, 6, D_00569D50, 0x209);
+        g_SgDbBufferStart = g_SgDbBufferCur = func_0011D420(0x10000, 6, g_SgDbSrcFileName, 0x209);
         Sg_DbInitTables();
     }
 }
@@ -270,12 +270,12 @@ void Sg_DbDraw(void)
         sceVu0UnitMatrix(m);
         p = (u8 *)Ch_SysGetCameraMatrixPtr();
         sceVu0MulMatrix(m, p, Ch_SysGetScreenMatrixPtr());
-        p = D_00580934;
+        p = g_SgDbBufferCur;
         *p = 0;
         Sg_GsSetPacket(Sg_PacketGetPtr());
         Sg_GsStart();
         Sg_GsTEST(1, 1, 0, 0, 0, 0, 0, 0);
-        p = D_00580930;
+        p = g_SgDbBufferStart;
         while (*p != 0) {
             switch (*p) {
             case 1:
@@ -302,7 +302,7 @@ void Sg_DbDraw(void)
             }
         }
         Sg_GsEnd();
-        D_00580934 = D_00580930;
+        g_SgDbBufferCur = g_SgDbBufferStart;
     }
 }
 
@@ -313,10 +313,10 @@ int Sg_Test(int cmd)
 {
     switch (cmd) {
     case 2:
-        D_005809A4 = user_malloc(0x10000, 6, D_00569D58, 0xB);
+        g_SgTestBuf = user_malloc(0x10000, 6, g_SgTestSrcFileName, 0xB);
         break;
     case 3:
-        user_free(D_005809A4, 6);
+        user_free(g_SgTestBuf, 6);
         Ch_MemMoveSetTrigger();
         break;
     case 0:

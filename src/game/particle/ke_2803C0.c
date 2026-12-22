@@ -161,8 +161,8 @@ typedef union KeQw {
     u32 w[4];
 } KeQw;
 
-extern KeQw D_00373010[3];      /* GIF tags: [0] setup, [1] strip body, [2] strip start / end */
-extern u_long128 D_00373040;
+extern KeQw g_KeThGifTagTable[3];      /* GIF tags: [0] setup, [1] strip body, [2] strip start / end */
+extern u_long128 g_KeThGifEndTag;
 
 typedef struct KeTestPacket {
     u32 data[2];
@@ -172,7 +172,7 @@ typedef struct KeTestPacket {
 extern union {
     KeTestPacket test;
     u_long128 quad;
-} D_006F2D40;
+} g_GsEnvTestEntry;
 
 /* Strip state shared by KeThBP_MkGifPk and its stages (0x40 bytes of scratch from op_spr_alloc) */
 typedef struct KeStrip {
@@ -208,7 +208,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     /* first triangle of the strip: projects the points in $vf11/$vf12, loads the third */
     void func_002803F8(void)
     {
-        KeQw *tags = D_00373010;
+        KeQw *tags = g_KeThGifTagTable;
         register KeStrip *s __asm__("$11") = st; /* DEBT(REG): hold strip state in t3 matching original strip asm */
 
         __asm__ volatile("ori      $2, $0, 0x8000\n"
@@ -495,7 +495,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     /* strip body: one segment (two vertices) per pass */
     void func_00280860(void)
     {
-        KeQw *tags = D_00373010;
+        KeQw *tags = g_KeThGifTagTable;
         KeStrip *s = st;
 
         __asm__ volatile("ori      $2, $0, 0x8000\n"
@@ -804,7 +804,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     /* strip end */
     void func_00280D28(void)
     {
-        register KeQw *tags __asm__("$11") = D_00373010; /* DEBT(REG): hold tag table in t3 matching original strip asm */
+        register KeQw *tags __asm__("$11") = g_KeThGifTagTable; /* DEBT(REG): hold tag table in t3 matching original strip asm */
         register KeStrip *s __asm__("$10"); /* DEBT(REG): hold strip state in t2 matching original strip asm */
 
         st->tagAt = st->pkt;
@@ -991,7 +991,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         u32 *scl = a->scale;
         void *tex = a->texData;
         /* DEBT(FAKE): the tag table is an operand of the original block that the block does not use */
-        void *tags = D_00373010;
+        void *tags = g_KeThGifTagTable;
 
         __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                          "lqc2     $vf2, 0x10(%0)\n"
@@ -1080,7 +1080,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         s->count0 = bp->activeHead;
     }
     st->tagAt = st->pkt;
-    *st->pkt = D_00373010[0];
+    *st->pkt = g_KeThGifTagTable[0];
     st->pkt++;
     st->pkt->d[0] = a->test1;
     st->pkt->d[1] = 0x47;
@@ -1127,10 +1127,10 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     }
 done:
     end = (KeStripEnd *)st->pkt;
-    end->gifTag = D_00373040;
+    end->gifTag = g_KeThGifEndTag;
     a->pktPtr = (u8 *)(end + 1);
     a->gifTag = (u64 *)&end->gifTag;
-    end->test = D_006F2D40.quad;
+    end->test = g_GsEnvTestEntry.quad;
     op_spr_free(0x40);
     return 1;
 }
@@ -1173,7 +1173,7 @@ void KeThBP_Init(KeThBPInitArg *a);
 void sceVu0InterVector(Vec4 *dst, Vec4 *a, Vec4 *b, float t); /* DEBT(NAME): sceVu0InterVector in kh1 */
 /* DEBT(NAME): {sceVu0RotMatrixX, sceVu0RotMatrixY, sceVu0RotMatrixZ, 0} in kh1; the layout fits, the identities
  * are not confirmed here */
-extern void (*D_00373000[])(Vec4 *dst, void *src, float angle);
+extern void (*g_KeThBPWobbleFuncs[])(Vec4 *dst, void *src, float angle);
 
 typedef struct KeThQ {
     float scl;
@@ -1343,7 +1343,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
             sceVu0Normalize(&dir, &dir);
         }
         r = KeVu0RndI();
-        D_00373000[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
+        g_KeThBPWobbleFuncs[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
         sceVu0ApplyMatrix(&dir, m, &dir);
         sceVu0InterVector(&dir, &dir, &v->dir, a->cfg->lerp);
         if (nrm) {
@@ -1415,7 +1415,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
             sceVu0Normalize(&dir, &dir);
         }
         r = KeVu0RndI();
-        D_00373000[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
+        g_KeThBPWobbleFuncs[r % 3](m, a->mat, a->cfg->angle * (float)(r % 1001 - 500) / 500.0f);
         sceVu0ApplyMatrix(&dir, m, &dir);
         if (i <= rem) {
             sceVu0InterVector(&dir, &dir, &v->dir, a->cfg->lerp);
@@ -1778,7 +1778,7 @@ int KeAngleXY(float *v, float *out)
 
 /* NAME guess: LCG random step */
 void KeRandSeedStep(void) {
-    D_00373050 = (D_00373050 * 0x80D + 7) & 0xFFFF;
+    g_KeRandSeed = (g_KeRandSeed * 0x80D + 7) & 0xFFFF;
 }
 
 int KeVu0RndI(void) {
@@ -2193,7 +2193,7 @@ void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
     {
         register ParticleClutSteps *s __asm__("$4"); /* DEBT(REG): load the palette step table in a0 before saving the scratch address. */
         steps = op_spr_alloc(sizeof(*steps));
-        s = &D_00373060;
+        s = &g_KeMdlClutSteps;
         steps->quad[0] = s->quad[0];
         steps->quad[1] = s->quad[1];
     }
@@ -2202,7 +2202,7 @@ void KeMdl_MkTkClut(u32 c0, u32 c1, u32 *dst, float f)
             n = -PARTICLE_CLUT_COUNT;
         }
         n += PARTICLE_CLUT_COUNT;
-        p = dst + (n & (PARTICLE_CLUT_COUNT - PARTICLE_CLUT_BLOCK)) + D_00373080[n & (PARTICLE_CLUT_BLOCK - 1)];
+        p = dst + (n & (PARTICLE_CLUT_COUNT - PARTICLE_CLUT_BLOCK)) + g_KeMdlClutBlockOfs[n & (PARTICLE_CLUT_BLOCK - 1)];
         for (i = n; i < PARTICLE_CLUT_COUNT; i++) {
             *p = startColor.word;
             p += steps->step[i & (PARTICLE_CLUT_BLOCK - 1)];
@@ -2297,13 +2297,13 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     draw.specular = specular;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.base.palette = paletteOffset;
     draw.uv.offset.u = u_off << 16;
     draw.uv.offset.v = v_off << 16;
     draw.matrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
     draw.textureOffsets.base.texture = 0;
@@ -2356,7 +2356,7 @@ void func_002830A0(KeHazeArg *a)
     buf->restoreTest.reg = 0x47;
     ofs = a->xyoffset;
     {
-        KeTestPacket *test = &D_006F2D40.test;
+        KeTestPacket *test = &g_GsEnvTestEntry.test;
         buf->restoreTest.data[0] = test->data[0];
         buf->restoreTest.data[1] = test->data[1];
     }
@@ -2633,8 +2633,8 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
     if (*(s32 *)(base + 0xC) == ev->w00) {
         if (*(s32 *)(base + 0xC) == 0) {
             Pool *pool = SLOT_WORK(Pool, base, ctx, 1);
-            void *src = (ev->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&ev->source) : (void *)&D_006EA450;
-            if (w->paths == (void *)&D_006EA450) {
+            void *src = (ev->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&ev->source) : (void *)&g_KeLensDummy;
+            if (w->paths == (void *)&g_KeLensDummy) {
                 return;
             }
             w->paths = src;
@@ -2810,8 +2810,8 @@ void func_00283BA0(ScriptWork *base, Ke3BA0Key *k, T6_PrEnt *ctx)
         w->f10 = k->f8;
         w->f18 = k->f4;
         w->f14 = k->fC;
-        w->src = (k->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&k->source) : (void *)&D_006EA450;
-        if (w->src == &D_006EA450) {
+        w->src = (k->source.classIndex != SCRIPT_CLASS_NONE) ? scriptWorkRef(&k->source) : (void *)&g_KeLensDummy;
+        if (w->src == &g_KeLensDummy) {
             w->src = 0;
         }
     }
@@ -3148,7 +3148,7 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
     if (ev->position.classIndex == SCRIPT_CLASS_NONE || ev->direction.classIndex == SCRIPT_CLASS_NONE) {
         return;
     }
-    res = D_006A3924;
+    res = g_PppCurrentHeapMgr;
     directionGroup = (T6_LtGrp *)(ev->directionGroup * sizeof(T6_LtGrp) + (u32)res->grp); /* DEBT(CAST): preserve the EE add operand order for the direction group */
     nextPoint = SLOT_WORK(u16, base, ctx, 0);
     directionPoints = res->res[directionGroup->res].pts;
@@ -3395,7 +3395,7 @@ void KeBornPtNrm_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEn
         if (ev->position.classIndex == SCRIPT_CLASS_NONE || ev->direction.classIndex == SCRIPT_CLASS_NONE || ev->normal.classIndex == SCRIPT_CLASS_NONE) {
             return;
         }
-        res = D_006A3924;
+        res = g_PppCurrentHeapMgr;
         wk = SLOT_WORK(u16, base, ctx, 0);
         ent = &res->grp[ev->groupIndex];
         ptr = base->pts;

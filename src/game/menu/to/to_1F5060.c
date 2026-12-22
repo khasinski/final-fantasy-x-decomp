@@ -253,7 +253,7 @@ void *TOAdpValueFontM(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, D_0056FF90, n);
+    func_002F0008(buf, g_TOFmtDecimal, n);
     return TOAdpStrFontM(list, buf, x, y, d, 0x80, 0x80, 0x80, 0x80);
 }
 
@@ -261,7 +261,7 @@ void *TOAdpValueFontMClutRight(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, D_0056FF90, n);
+    func_002F0008(buf, g_TOFmtDecimal, n);
     x += 2;
     return TOAdpStrFontM(list, buf, x - func_002F0840(buf) * 12, y, d, 0x80, 0x80, 0x80, 0x80);
 }
@@ -322,7 +322,7 @@ void *TOAdpValueFont3d80(void *list, int n, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, D_0056FF90, n);
+    func_002F0008(buf, g_TOFmtDecimal, n);
     x += 2;
     return TODrawFont3d80String(list, buf, x - func_002F0840(buf) * 10, y, d, 0x80, 0x80, 0x80, 0x80);
 }
@@ -459,12 +459,12 @@ void *TODrawFont3d80SmallGlyph(void *list, char *s, int x, int y, int a, int r, 
 
 void TOInitAddPkt(void)
 {
-    D_0032363C = 0;
+    g_TOAddPktEnabled = 0;
 }
 
 void TOSetAddPkt(void)
 {
-    D_0032363C = 1;
+    g_TOAddPktEnabled = 1;
 }
 
 u64 TOGetGsRegWord(void)
@@ -647,18 +647,18 @@ void *TOAdpWindowFrameSheet3F00(void *list, int x0, int y0, int x1, int y1)
     return g_TOPktCursor;
 }
 
-extern R4CharInfo D_00323930;
-extern TextItem D_00323918;
+extern R4CharInfo g_TOGlyphInfo;
+extern TextItem g_TOTextItem;
 
 void *TOAddPktMesFontLChar(void *list, u8 *a, int b, int c)
 {
-    R4CharInfo *glyph = &D_00323930;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
     TextItem *it;
 
     func_002EF0D0(glyph, 0, 0x20);
-    func_002EF0D0(&D_00323918, 0, 0x14);
+    func_002EF0D0(&g_TOTextItem, 0, 0x14);
     g_TOPktCursor = list;
-    it = &D_00323918;
+    it = &g_TOTextItem;
     it->box.x0 = b;
     it->box.y0 = c;
     it->col.c[0] = 0x80;
@@ -692,8 +692,8 @@ void *TOAddPktMesFontLStyleAlpha(void *list, u8 *a, int b, int c, int d, int e)
 void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, int g, int b, int a)
 {
     int rx = x;
-    R4CharInfo *glyph = &D_00323930;
-    TextItem *it = &D_00323918;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
+    TextItem *it = &g_TOTextItem;
 
     func_002EF0D0(glyph, 0, 0x20);
     func_002EF0D0(it, 0, 0x14);
@@ -753,8 +753,8 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it);
 
 void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style, int r, int g, int b, int a)
 {
-    TextItem *it = &D_00323918;
-    R4CharInfo *glyph = &D_00323930;
+    TextItem *it = &g_TOTextItem;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
 
     func_002EF0D0(glyph, 0, 0x20);
     func_002EF0D0(it, 0, 0x14);
@@ -807,7 +807,7 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style
 
 void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
 {
-    R4CharInfo *glyph = &D_00323930;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
     u8 c;
 
     func_002EF0D0(glyph, 0, 0x20);
@@ -844,8 +844,8 @@ void *TOAdpStrFontS(void *list, void *p, int x, int y, int style)
 {
     register int rx __asm__("$17") = x; /* DEBT(REG): break s1/s2 tie between x and y across memset calls */
     u8 *s = (u8 *)p;
-    TextItem *it = &D_00323918;
-    R4CharInfo *glyph = &D_00323930;
+    TextItem *it = &g_TOTextItem;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
 
     func_002EF0D0(glyph, 0, 32);
     func_002EF0D0(it, 0, 20);
@@ -878,12 +878,12 @@ void *TOAdpValueFontS(void *list, int number, int x, int y, int style)
     char buf[32];
     u8 *s;
     TextItem *it;
-    R4CharInfo *glyph = &D_00323930;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
     func_002EF0D0(glyph, 0, 32);
-    func_002EF0D0(&D_00323918, 0, 20);
+    func_002EF0D0(&g_TOTextItem, 0, 20);
     g_TOPktCursor = list;
-    func_002F0008(buf, D_0056FF90, number);
-    it = &D_00323918;
+    func_002F0008(buf, g_TOFmtDecimal, number);
+    it = &g_TOTextItem;
     it->box.x0 = x;
     it->box.y0 = y;
     it->col.c[0] = 0x80;
@@ -904,13 +904,13 @@ void *TOAdpValueFontSRight(void *list, int number, int x, int y, int style)
     char buf[32];
     u8 *s;
     TextItem *it;
-    R4CharInfo *glyph = &D_00323930;
+    R4CharInfo *glyph = &g_TOGlyphInfo;
     func_002EF0D0(glyph, 0, 32);
-    func_002EF0D0(&D_00323918, 0, 20);
+    func_002EF0D0(&g_TOTextItem, 0, 20);
     g_TOPktCursor = list;
-    func_002F0008(buf, D_0056FF90, number);
+    func_002F0008(buf, g_TOFmtDecimal, number);
     x -= func_002F0840(buf) * 11;
-    it = &D_00323918;
+    it = &g_TOTextItem;
     it->box.x0 = x;
     it->box.y0 = y;
     it->col.c[0] = 0x80;
@@ -930,6 +930,6 @@ void *TOAdpValueFontLRight(void *list, int v, int x, int y, int d)
 {
     char buf[32];
 
-    func_002F0008(buf, D_0056FF90, v);
+    func_002F0008(buf, g_TOFmtDecimal, v);
     return TOAddPktMesFontLStyle(list, buf, x - func_002F0840(buf) * 12, y, d);
 }

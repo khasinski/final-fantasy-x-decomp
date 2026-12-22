@@ -7,12 +7,12 @@
 
 void AtelRegistMusicNumber(s32 v)
 {
-    D_0058F940 = v;
+    g_AtelMusicNumber = v;
 }
 
 s32 AtelGetMusicNumber(void)
 {
-    return D_0058F940;
+    return g_AtelMusicNumber;
 }
 
 void AtelSetVagStreamVolume(int v)
@@ -37,15 +37,15 @@ u8 AtelGetVoicePan(void)
 
 void AtelSetEventMode(int v)
 {
-    D_0058F93C = v;
+    g_AtelEventMode = v;
 }
 
 int AtelGetEventMode(void)
 {
-    if (D_0058F93C == 0xFF) {
+    if (g_AtelEventMode == 0xFF) {
         return func_002D98A0();
     }
-    return D_0058F93C;
+    return g_AtelEventMode;
 }
 
 void func_0014D9E8(void) {
@@ -58,7 +58,7 @@ void yiReset_thunk(void)
 
 void AtelFreeActorBuffer(int i)
 {
-    void **p = &D_0030BDD0[i];
+    void **p = &g_AtelActorBuffers[i];
     void *buffer = *p;
 
     if (buffer != 0) {
@@ -77,13 +77,13 @@ void *AtelAllocActorBuffer(int i, int v)
     FlushCache(0);
     buffer = TkMalloc(v);
     FlushCache(0);
-    D_0030BDD0[i] = buffer;
+    g_AtelActorBuffers[i] = buffer;
     return buffer;
 }
 
 void AtelFreeBinHdrBuffer(int i)
 {
-    void **p = &D_0030BDD8[i];
+    void **p = &g_AtelBinHdrBuffers[i];
     void *buffer = *p;
 
     if (buffer != 0) {
@@ -97,7 +97,7 @@ void AtelFreeBinHdrBuffer(int i)
 void AtelSetBinHdrBuffer(int i, void *event)
 {
     AtelFreeBinHdrBuffer(i);
-    D_0030BDD8[i] = event;
+    g_AtelBinHdrBuffers[i] = event;
 }
 
 void AtelSetMovieState(s32 v)
@@ -161,26 +161,26 @@ s32 AtelGetBattleEnd(void)
 void Atel_InitMovieState(void)
 {
     AtelSetMovieState(ATEL_MOVIE_IDLE);
-    D_0058F924 = 0;
-    D_0058F928.allocation = 0;
-    D_0058F92C.allocation = 0;
+    g_AtelMovieHeader = 0;
+    g_AtelMovieTaskBuffer.allocation = 0;
+    g_AtelMovieBuffer.allocation = 0;
 }
 
 void AtelMovieReleaseBuffers(int all)
 {
     MovieStopAndRelease();
     if (all) {
-        if (D_0058F92C.allocation) {
-            TkFree(D_0058F92C.allocation);
-            D_0058F92C.allocation = 0;
+        if (g_AtelMovieBuffer.allocation) {
+            TkFree(g_AtelMovieBuffer.allocation);
+            g_AtelMovieBuffer.allocation = 0;
         }
-        if (D_0058F928.allocation) {
-            TkFree(D_0058F928.allocation);
-            D_0058F928.allocation = 0;
+        if (g_AtelMovieTaskBuffer.allocation) {
+            TkFree(g_AtelMovieTaskBuffer.allocation);
+            g_AtelMovieTaskBuffer.allocation = 0;
         }
-        if (D_0058F924) {
-            TkFree(D_0058F924);
-            D_0058F924 = 0;
+        if (g_AtelMovieHeader) {
+            TkFree(g_AtelMovieHeader);
+            g_AtelMovieHeader = 0;
         }
     }
 }
@@ -214,7 +214,7 @@ int AtelMovieStartPlay(void)
     case ATEL_MOVIE_CHANGE_FLAGS:
     case ATEL_MOVIE_STOP_KEEP_BUFFERS:
         r = 1;
-        MovieStartFromMemory(AtelGetSaveMovieFlags(), D_0058F924, D_0058F920, D_0058F92C.work, D_0058F928.group);
+        MovieStartFromMemory(AtelGetSaveMovieFlags(), g_AtelMovieHeader, g_AtelMovieCdSize, g_AtelMovieBuffer.work, g_AtelMovieTaskBuffer.group);
         AtelSetMovieState(ATEL_MOVIE_PLAYING);
         break;
     }
@@ -228,31 +228,31 @@ void AtelMoviePrepareBuffers(void)
 
     switch (AtelGetMovieState()) {
     case ATEL_MOVIE_CHANGE_FLAGS:
-        AtelPs2DebugString(D_0056B0D0);
+        AtelPs2DebugString(g_AtelStrMovieInitRdy2);
         AtelMovieReleaseBuffers(0);
         break;
     case ATEL_MOVIE_LOAD: {
-        s32 *p0 = &D_0058F920;
-        MovieHeader **p1 = &D_0058F924;
-        AtelPs2DebugString(D_0056B0E8);
+        s32 *p0 = &g_AtelMovieCdSize;
+        MovieHeader **p1 = &g_AtelMovieHeader;
+        AtelPs2DebugString(g_AtelStrMovieInitWait);
         AtelMovieReleaseBuffers(1);
         MovieGetCdFileInfo(AtelGetSaveMovieId(), &a, &b);
         *p0 = TkCdSize(a, b);
         *p1 = TkCdReadWithMalloc(a, b);
-        AtelPs2DebugString(D_0056B100);
+        AtelPs2DebugString(g_AtelStrMovieInitSaTask);
         {
             int t = sa_task_buff_size_get(1);
-            AtelPs2DebugString(D_0056B118);
-            D_0058F928.allocation = TkMalloc(t);
+            AtelPs2DebugString(g_AtelStrMovieInitMalloc1);
+            g_AtelMovieTaskBuffer.allocation = TkMalloc(t);
         }
-        AtelPs2DebugString(D_0056B138);
+        AtelPs2DebugString(g_AtelStrMovieInitMalloc1Done);
         {
             int t = MovieCalcMemWorkSize(*p1);
-            AtelPs2DebugString(D_0056B158);
-            D_0058F92C.allocation = TkMalloc(t);
+            AtelPs2DebugString(g_AtelStrMovieInitMalloc2);
+            g_AtelMovieBuffer.allocation = TkMalloc(t);
         }
-        AtelPs2DebugString(D_0056B178);
-        AtelPs2DebugString(D_0056B198);
+        AtelPs2DebugString(g_AtelStrMovieInitMalloc2Done);
+        AtelPs2DebugString(g_AtelStrMovieInitChange);
         AtelSetMovieState(ATEL_MOVIE_READY);
         break;
     }
@@ -346,7 +346,7 @@ void func_0014E1A8(void) {
 void AtelClearPauseFlag(void)
 {
     D_0058F948 = 0;
-    D_0058F94C = 0;
+    g_AtelPauseDelay = 0;
 }
 
 void AtelSetPauseFlag(void)
@@ -373,8 +373,8 @@ void Atel_CheckPause(void)
     gs = AtelGetCurCtrlWork();
 
     gs->f210.w &= ~4;
-    if (D_0058F94C != 0) {
-        D_0058F94C--;
+    if (g_AtelPauseDelay != 0) {
+        g_AtelPauseDelay--;
     }
 
     ok = 1;
@@ -382,35 +382,35 @@ void Atel_CheckPause(void)
     if ((gs->flags.u & 1) == 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
-    if (pad1 == 0x800 && pad2 == pad1 && D_0058F94C == 0) {
+    if (pad1 == 0x800 && pad2 == pad1 && g_AtelPauseDelay == 0) {
         AtelSetPauseFlag();
     }
     if ((gs->flags.u & 8) == 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     if (MovieIsActive() != 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     if (MsBattleCheck_thunk() != 0 || (gs->flags.u & 0x3000000) != 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     if (Atel_EffectIdlePoll(0) == 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     if ((gs->flags.u & 0x80000400U) != 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     if (AtelGetTotalActorNumber2() == 0) {
         AtelClearPauseFlag();
@@ -422,14 +422,14 @@ void Atel_CheckPause(void)
             if (r > 0) {
                 AtelClearPauseFlag();
                 ok = 0;
-                D_0058F94C = 12;
+                g_AtelPauseDelay = 12;
             }
         }
     }
     if ((((u32)gs->f210.w >> 4) & 1) == 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     if ((((u32)gs->f210.w >> 3) & 1) == 0) {
         AtelClearPauseFlag();
@@ -438,7 +438,7 @@ void Atel_CheckPause(void)
     if ((((u32)gs->f210.w >> 1) & 1) != 0) {
         AtelClearPauseFlag();
         ok = 0;
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     if (ok != 0 && D_0058F948 == 0 && func_00124488() == 0 && get_hdd_err() != 0) {
         hdd = 1;
@@ -452,7 +452,7 @@ void Atel_CheckPause(void)
         ((int (*)(s32))Sg_MenuSetReserve)(hdd | 0x41000000U);
         gs->f210.w |= 4;
         AtelClearPauseFlag();
-        D_0058F94C = 12;
+        g_AtelPauseDelay = 12;
     }
     AtelSetCurrentCtrl(save);
 }
@@ -614,50 +614,50 @@ void AtelRemoveActorBuffer(void)
     }
 }
 
-extern char D_0056B278[];
-extern char D_0056B288[];
-extern char D_0056B2A0[];
-extern char D_0056B2B8[];
-extern char D_0056B2C8[];
-extern char D_0056B2D8[];
-extern char D_0056B2E8[];
-extern char D_0056B2F8[];
-extern char D_0056B310[];
-extern char D_0056B320[];
-extern char D_0056B338[];
-extern char D_0056B348[];
-extern char D_0056B360[];
-extern char D_0056B370[];
-extern char D_0056B380[];
-extern char D_0056B390[];
-extern char D_0056B3A8[];
-extern char D_0056B3B8[];
-extern char D_0056B3D0[];
-extern char D_0056B3E0[];
-extern char D_0056B3F0[];
-extern char D_0056B400[];
-extern char D_0056B410[];
-extern char D_0056B420[];
-extern char D_0056B430[];
-extern char D_0056B440[];
-extern char D_0056B450[];
-extern char D_0056B460[];
-extern char D_0056B478[];
-extern char D_0056B488[];
-extern char D_0056B4A0[];
-extern char D_0056B4B0[];
-extern char D_0056B4C8[];
-extern char D_0056B4D0[];
-extern char D_0056B4E0[];
-extern char D_0056B4F0[];
-extern char D_0056B500[];
-extern char D_0056B510[];
-extern char D_0056B520[];
-extern char D_0056B530[];
-extern char D_0056B540[];
-extern char D_0056B550[];
-extern char D_0056B568[];
-extern char D_0056B578[];
+extern char g_AtelSetupMsgInitWork[];
+extern char g_AtelSetupMsgInitOnmemMovie[];
+extern char g_AtelSetupMsgInitOnmemMovieDone[];
+extern char g_AtelSetupMsgLoadEvent[];
+extern char g_AtelSetupMsgLoadEventDone[];
+extern char g_AtelSetupMsgNoEvent[];
+extern char g_AtelSetupMsgInitBinHdr[];
+extern char g_AtelSetupMsgInitBinHdrDone[];
+extern char g_AtelSetupMsgInitBattle[];
+extern char g_AtelSetupMsgInitBattleDone[];
+extern char g_AtelSetupMsgInitActorBuf[];
+extern char g_AtelSetupMsgInitActorBufDone[];
+extern char g_AtelSetupMsgRegistFtc[];
+extern char g_AtelSetupMsgRegistFtcDone[];
+extern char g_AtelSetupMsgActorSetup[];
+extern char g_AtelSetupMsgActorSetupDone[];
+extern char g_AtelSetupMsgCdReadSync1[];
+extern char g_AtelSetupMsgCdReadSync1Done[];
+extern char g_AtelSetupMsgLoadMusic[];
+extern char g_AtelSetupMsgLoadMusicDone[];
+extern char g_AtelSetupMsgRegistSep[];
+extern char g_AtelSetupMsgRegistSepDone[];
+extern char g_AtelSetupMsgClearFoot[];
+extern char g_AtelSetupMsgSetupFoot3D[];
+extern char g_AtelSetupMsgLoadMap[];
+extern char g_AtelSetupMsgLoadMapDone[];
+extern char g_AtelSetupMsgSetupGuideMap[];
+extern char g_AtelSetupMsgSetupGuideMapDone[];
+extern char g_AtelSetupMsgRegistFoot[];
+extern char g_AtelSetupMsgRegistFootDone[];
+extern char g_AtelSetupMsgSetEventSnd[];
+extern char g_AtelSetupMsgSetEventSndDone[];
+extern char g_AtelSetupMsgKickBg[];
+extern char g_AtelSetupMsgKickBgDone[];
+extern char g_AtelSetupMsgKickIop[];
+extern char g_AtelSetupMsgKickIopDone[];
+extern char g_AtelSetupMsgPlayMusic[];
+extern char g_AtelSetupMsgPlayMusicDone[];
+extern char g_AtelSetupMsgKickIop2[];
+extern char g_AtelSetupMsgKickIop2Done[];
+extern char g_AtelSetupMsgRegistVolume[];
+extern char g_AtelSetupMsgRegistVolumeDone[];
+extern char g_AtelSetupMsgCdReadSync2[];
+extern char g_AtelSetupMsgEventSetupTerminate[];
 
 extern void AtelResetMsgWindowBanks(void);
 extern int MsBattleExeClear(void);
@@ -702,7 +702,7 @@ void AtelEventSetUp(int id)
     AtelTextEntry *p8;
     AtelTextEntry *p14;
 
-    AtelPs2DebugString(D_0056B278);
+    AtelPs2DebugString(g_AtelSetupMsgInitWork);
     AtelResetMsgWindowBanks();
     func_0014D9E8();
     AtelSetOverlayStatus(0);
@@ -723,37 +723,37 @@ void AtelEventSetUp(int id)
     AtelClearNotAuronPatchFlag();
     AtelClearEffectParam();
     AtelInitMotionRequest();
-    AtelPs2DebugString(D_0056B288);
+    AtelPs2DebugString(g_AtelSetupMsgInitOnmemMovie);
     AtelMoviePrepareBuffers();
-    AtelPs2DebugString(D_0056B2A0);
+    AtelPs2DebugString(g_AtelSetupMsgInitOnmemMovieDone);
     if (TkIsDebug()) {
         func_2058750();
     }
-    AtelPs2DebugString(D_0056B2B8);
+    AtelPs2DebugString(g_AtelSetupMsgLoadEvent);
     ev = TkCdReadWithMallocWithMessage(0xC, id * 0x12);
-    AtelPs2DebugString(D_0056B2C8);
+    AtelPs2DebugString(g_AtelSetupMsgLoadEventDone);
     if (ev[0] != 'E' || ev[1] != 'V') {
-        AtelPs2DebugString(D_0056B2D8);
+        AtelPs2DebugString(g_AtelSetupMsgNoEvent);
         while (1) {
         }
     }
     p8 = 0;
     p14 = 0;
-    AtelPs2DebugString(D_0056B2E8);
+    AtelPs2DebugString(g_AtelSetupMsgInitBinHdr);
     AtelSetBinHdrBuffer(0, ev);
     header = (AtelEventHeader *)ev;
     s3 = (ScrBlobQ *)(ev + header->scriptOffset);
     AtelPs2DebugString2((char *)s3 + s3->initOffset);
     s1 = AtelGetBinHdrExpandSpFlags(s3);
     mapIdx = AtelGetMapIndex(s3, 0);
-    AtelPs2DebugString(D_0056B2F8);
-    AtelPs2DebugString(D_0056B310);
+    AtelPs2DebugString(g_AtelSetupMsgInitBinHdrDone);
+    AtelPs2DebugString(g_AtelSetupMsgInitBattle);
     MsBattleInitAtEvent(mapIdx);
-    AtelPs2DebugString(D_0056B320);
-    AtelPs2DebugString(D_0056B338);
+    AtelPs2DebugString(g_AtelSetupMsgInitBattleDone);
+    AtelPs2DebugString(g_AtelSetupMsgInitActorBuf);
     bufSize = AtelGetActorBufferSize(s3);
     buf = AtelAllocActorBuffer(0, bufSize);
-    AtelPs2DebugString(D_0056B348);
+    AtelPs2DebugString(g_AtelSetupMsgInitActorBufDone);
     if (header->textOffset != 0) {
         p8 = (AtelTextEntry *)(ev + header->textOffset);
     }
@@ -762,10 +762,10 @@ void AtelEventSetUp(int id)
     }
     if (header->transferOffset != 0) {
         char *p10 = ev + header->transferOffset;
-        AtelPs2DebugString(D_0056B360);
+        AtelPs2DebugString(g_AtelSetupMsgRegistFtc);
         AtelRegistExpandFTCAdrs((int)p10);
         TOFTCTransfer(p10);
-        AtelPs2DebugString(D_0056B370);
+        AtelPs2DebugString(g_AtelSetupMsgRegistFtcDone);
     } else {
         AtelRegistExpandFTCAdrs(0);
     }
@@ -798,72 +798,72 @@ void AtelEventSetUp(int id)
             AtelActorSetUp2(buf, s3, p8, p14, 0, 0, bufSize);
         }
     } else {
-        AtelPs2DebugString(D_0056B380);
+        AtelPs2DebugString(g_AtelSetupMsgActorSetup);
         AtelActorSetUp2(buf, s3, p8, p14, 0, 0, bufSize);
-        AtelPs2DebugString(D_0056B390);
+        AtelPs2DebugString(g_AtelSetupMsgActorSetupDone);
     }
-    AtelPs2DebugString(D_0056B3A8);
+    AtelPs2DebugString(g_AtelSetupMsgCdReadSync1);
     TkCdReadSync(0);
-    AtelPs2DebugString(D_0056B3B8);
-    AtelPs2DebugString(D_0056B3D0);
+    AtelPs2DebugString(g_AtelSetupMsgCdReadSync1Done);
+    AtelPs2DebugString(g_AtelSetupMsgLoadMusic);
     AtelEventLoadMusic(s3);
-    AtelPs2DebugString(D_0056B3E0);
+    AtelPs2DebugString(g_AtelSetupMsgLoadMusicDone);
     {
         int off = header->sepOffset;
         AtelSepHeader *pC = off ? (AtelSepHeader *)(ev + off) : 0;
-        AtelPs2DebugString(D_0056B3F0);
+        AtelPs2DebugString(g_AtelSetupMsgRegistSep);
         AtelEventSetUpSep(s3, pC, 1);
     }
-    AtelPs2DebugString(D_0056B400);
+    AtelPs2DebugString(g_AtelSetupMsgRegistSepDone);
     SndSepLock(0);
-    AtelPs2DebugString(D_0056B410);
+    AtelPs2DebugString(g_AtelSetupMsgClearFoot);
     SndEventClearPcToActorFoot();
-    AtelPs2DebugString(D_0056B420);
+    AtelPs2DebugString(g_AtelSetupMsgSetupFoot3D);
     AtelEventSetUpFoot3d(s3);
-    AtelPs2DebugString(D_0056B430);
+    AtelPs2DebugString(g_AtelSetupMsgLoadMap);
     if (s1 & 1) {
         AtelMapLoadNoCache(mapIdx);
     } else {
         AtelMapLoad(mapIdx);
     }
-    AtelPs2DebugString(D_0056B440);
+    AtelPs2DebugString(g_AtelSetupMsgLoadMapDone);
     AtelClearPreBgPage();
     if (mapIdx > 0) {
-        AtelPs2DebugString(D_0056B450);
+        AtelPs2DebugString(g_AtelSetupMsgSetupGuideMap);
         AtelEventSetupGuideMap();
-        AtelPs2DebugString(D_0056B460);
+        AtelPs2DebugString(g_AtelSetupMsgSetupGuideMapDone);
     }
-    AtelPs2DebugString(D_0056B478);
+    AtelPs2DebugString(g_AtelSetupMsgRegistFoot);
     AtelEventRegistFootInfo(s3);
-    AtelPs2DebugString(D_0056B488);
-    AtelPs2DebugString(D_0056B4A0);
+    AtelPs2DebugString(g_AtelSetupMsgRegistFootDone);
+    AtelPs2DebugString(g_AtelSetupMsgSetEventSnd);
     SndEventSetSoundEvent((void *)AtelGetBinHdrExpandSoundEvent(s3));
-    AtelPs2DebugString(D_0056B4B0);
+    AtelPs2DebugString(g_AtelSetupMsgSetEventSndDone);
     func_002D6C08();
-    AtelPs2DebugString(D_0056B4C8);
+    AtelPs2DebugString(g_AtelSetupMsgKickBg);
     AtelEventKickBGSep(s3, 1);
-    AtelPs2DebugString(D_0056B4D0);
-    AtelPs2DebugString(D_0056B4E0);
+    AtelPs2DebugString(g_AtelSetupMsgKickBgDone);
+    AtelPs2DebugString(g_AtelSetupMsgKickIop);
     TkSndUpdate();
     TkSyncV(0);
-    AtelPs2DebugString(D_0056B4F0);
-    AtelPs2DebugString(D_0056B500);
+    AtelPs2DebugString(g_AtelSetupMsgKickIopDone);
+    AtelPs2DebugString(g_AtelSetupMsgPlayMusic);
     AtelEventPlayMusic(s3);
-    AtelPs2DebugString(D_0056B510);
-    AtelPs2DebugString(D_0056B520);
+    AtelPs2DebugString(g_AtelSetupMsgPlayMusicDone);
+    AtelPs2DebugString(g_AtelSetupMsgKickIop2);
     TkSndUpdate();
     TkSyncV(0);
-    AtelPs2DebugString(D_0056B530);
+    AtelPs2DebugString(g_AtelSetupMsgKickIop2Done);
     AtelAllClearEffectFlag();
     func_00138A48();
-    AtelPs2DebugString(D_0056B540);
+    AtelPs2DebugString(g_AtelSetupMsgRegistVolume);
     AtelSetVagStreamVolume(0x7F);
     AtelSetVoicePan(0x3F);
-    AtelPs2DebugString(D_0056B550);
+    AtelPs2DebugString(g_AtelSetupMsgRegistVolumeDone);
     Yn_GuideMapSetDispProg(1);
-    AtelPs2DebugString(D_0056B568);
+    AtelPs2DebugString(g_AtelSetupMsgCdReadSync2);
     TkCdReadSync(0);
-    AtelPs2DebugString(D_0056B578);
+    AtelPs2DebugString(g_AtelSetupMsgEventSetupTerminate);
 }
 
 void AtelEventRemove(void) {
@@ -922,8 +922,8 @@ void AtelInitActorBuffer(void)
     int i;
 
     for (i = 0; i < 2; i++) {
-        D_0030BDD0[i] = 0;
-        D_0030BDD8[i] = 0;
+        g_AtelActorBuffers[i] = 0;
+        g_AtelBinHdrBuffers[i] = 0;
         D_0030BDE0[i] = 0;
     }
     if (TkIsDebug()) {
@@ -948,10 +948,10 @@ s8 AtelCheckMenuOtakaraFlag(void)
 
 int TkCdSizeKBCached(void)
 {
-    if (D_0030BDCC < 0) {
-        D_0030BDCC = (TkCdSize(0x2A, 0) + 0x3FF) / 1024 + 0x1F;
+    if (g_TkCdSizeKBCached < 0) {
+        g_TkCdSizeKBCached = (TkCdSize(0x2A, 0) + 0x3FF) / 1024 + 0x1F;
     }
-    return D_0030BDCC;
+    return g_TkCdSizeKBCached;
 }
 
 char *AtelGetSummonNameforFinalBattleSelector(int id)
@@ -963,8 +963,8 @@ char *AtelGetSummonNameforFinalBattleSelector(int id)
     } else {
         s = MsGetSaveChrName(id);
         if (func_00138240() == 0) {
-            Atel_NameFromLang1((u8 *)s, (u8 *)D_0058F950);
-            s = D_0058F950;
+            Atel_NameFromLang1((u8 *)s, (u8 *)g_AtelSummonNameBuf);
+            s = g_AtelSummonNameBuf;
         }
     }
     return s;
@@ -975,7 +975,7 @@ int AtelCheckCaptMonster(int mode, int group, int minimum, int unused)
     int result = 0;
     int total = NkzGetMonsterListNum();
     int i;
-    MonsterCaptureEntry (*table)[CAPTURE_GROUP_ENTRY_COUNT] = &D_0036E230;
+    MonsterCaptureEntry (*table)[CAPTURE_GROUP_ENTRY_COUNT] = &g_AtelMonsterCaptureGroups;
 
     switch (mode) {
     case 2:

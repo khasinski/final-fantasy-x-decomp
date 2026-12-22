@@ -44,8 +44,8 @@ int TOTextWidthGlyphs(u8 *s)
 
 void TONumberQueueClear(void)
 {
-    func_002EF0D0(D_0068F740, 0, 0x180);
-    D_0068F8C0 = 0;
+    func_002EF0D0(g_TONumberQueue, 0, 0x180);
+    g_TONumberQueueCount = 0;
 }
 
 void TODrawFontString(u8 *s, s16 x, s16 y)
@@ -75,7 +75,7 @@ void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
     }
 }
 
-extern u8 D_00324380[][4];
+extern u8 g_TOFontGlyphTable[][4];
 
 int TOFontGlyphSprite(u8 *s, R4CharInfo *out)
 {
@@ -90,17 +90,17 @@ int TOFontGlyphSprite(u8 *s, R4CharInfo *out)
         c = s[0] - 0x30;
     }
     out->h2 = 0x14;
-    w = D_00324380[c][3];
+    w = g_TOFontGlyphTable[c][3];
     out->h12 = 8;
     out->h10 = w;
-    u = D_00324380[c][0];
+    u = g_TOFontGlyphTable[c][0];
     out->h6 = u;
-    v = D_00324380[c][1];
+    v = g_TOFontGlyphTable[c][1];
     out->hA = u + w;
     out->h8 = v;
     out->hC = v + 8;
-    out->h16 = D_00324380[c][2];
-    out->h4 = (u64)(D_00324380[c][2] & 8) >> 3;
+    out->h16 = g_TOFontGlyphTable[c][2];
+    out->h4 = (u64)(g_TOFontGlyphTable[c][2] & 8) >> 3;
     return (int)s;
 }
 
@@ -123,13 +123,13 @@ void TONumberFontString(const char *s, u8 *d)
 
 void TONumberQueuePush(int a, int b, int c)
 {
-    int n = D_0068F8C0;
+    int n = g_TONumberQueueCount;
 
-    D_0068F8C0 = n + 1;
-    D_0068F740[n].h0 = 1;
-    D_0068F740[n].h4 = a;
-    D_0068F740[n].h6 = b;
-    D_0068F740[n].w8 = c;
+    g_TONumberQueueCount = n + 1;
+    g_TONumberQueue[n].h0 = 1;
+    g_TONumberQueue[n].h4 = a;
+    g_TONumberQueue[n].h6 = b;
+    g_TONumberQueue[n].w8 = c;
 }
 
 void TODrawNumberQueue(void)
@@ -139,10 +139,10 @@ void TODrawNumberQueue(void)
     int i;
 
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-    for (i = 0; i < D_0068F8C0; i++) {
-        func_002F0008(buf, D_00570A68, D_0068F740[i].w8);
+    for (i = 0; i < g_TONumberQueueCount; i++) {
+        func_002F0008(buf, D_00570A68, g_TONumberQueue[i].w8);
         TONumberFontString(buf, work);
-        TOMkpFont3d80String(work, D_0068F740[i].h4, D_0068F740[i].h6);
+        TOMkpFont3d80String(work, g_TONumberQueue[i].h4, g_TONumberQueue[i].h6);
     }
     TONumberQueueClear();
 }

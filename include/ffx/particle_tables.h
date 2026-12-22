@@ -56,20 +56,20 @@ extern char D_005726C0[];
 /* Memory card path separator including its terminator. */
 extern char D_00572CB0[2];
 
-extern u8 D_0069A688;
-extern s16 D_003261D0[2];
+extern u8 g_TkMenuLoadMode;
+extern s16 g_TkMn2IShopGilPlatePos[2];
 void TkMn2DrawGillPlate(int x, int y, int n);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 
-extern s16 D_00694138[2]; /* text origin x, y */
-extern s16 D_00694140;    /* alternative x origin */
+extern s16 g_TkMenuIShopRowPairPos[2]; /* text origin x, y */
+extern s16 g_TkMenuIShopRowPairRightX;    /* alternative x origin */
 extern char D_00572CB8[];
 
 int opus_get_eff_status_index(int key, int resourceIndex, int add);
 extern char D_00574FE0[];
 extern char D_00575010[];
-extern Pt16 D_00325BD8[];
-extern Pt16 D_00325BF0[];
+extern Pt16 g_MenuItemCursorTableIntl[];
+extern Pt16 g_MenuItemCursorTableJp[];
 extern Pt16 D_00325C20[];
 extern Pt16 D_00325C38[];
 
@@ -81,22 +81,22 @@ extern char D_00574C88[];
 typedef struct U4Id4 { u16 id; u8 pad2[2]; } U4Id4;
 extern U4Id4 D_00325B18[];
 extern U4Id4 D_00325B60[];
-void Menu_ParseItemKeys(u8 *s);
+void MenuNameEntry_ParseName(u8 *s);
 
 /* layout names looked up by TkMn2GetMainPos */
 extern char D_00573090[], D_005730A0[], D_005730B0[], D_005730C0[], D_005730D0[], D_005730E0[];
-extern s16 D_00326DA8[4];
-extern s16 D_0069BE30[4];
-extern s16 D_0069BE38[4];
+extern s16 g_TkMn2MainPlateRect[4];
+extern s16 g_TkMn2MainPos[4];
+extern s16 g_TkMn2MainRect[4];
 
-extern int D_0069A7CC;
+extern int g_TkMenuSaveLoadDoneFlag;
 extern Task *D_0069A640;
-extern u8 D_0069A660[2];
+extern u8 g_TkMenuSaveChoiceEnabled[2];
 void MenuSaveLoad_ResetToggles(void);
 
-extern SaveData *D_0069A60C; /* backup copy of the save block taken before a menu edits it */
+extern SaveData *g_MenuTutoSaveBackupPtr; /* backup copy of the save block taken before a menu edits it */
 
-extern s16 D_00325878[2];
+extern s16 g_TkMenuWeaponAbilityIconOfs[2];
 void func_00226D88(int x, int y, int a);
 void func_00226E10(int x, int y, int a);
 void TkMn2DrawMesL(int x, int y, u8 *text, int style);
@@ -111,8 +111,8 @@ int sceGsExecLoadImage(void *packet, void *src);
 void *func_001F6F88(void *list, int a, int b, int c, int d);
 
 extern s16 D_0032628C;
-extern ExcelTable *D_00694088;
-extern ExcelTable *D_0069408C;
+extern ExcelTable *g_MenuWShopAbilityPriceTable;
+extern ExcelTable *g_MenuWShopStockTable;
 Task *MenuWShop_OpenSubWindow4(void);
 Task *MenuWShop_OpenWindow3(void);
 void MenuMain_StoreFrameBlock(void *dst, int src, int size);
@@ -185,32 +185,32 @@ typedef struct U4VecSrc {
 } U4VecSrc;
 
 /* flag tables picked by MenuConfig_SelectRowList */
-extern MenuConfigItem *D_00325F70[];
-extern MenuConfigItem *D_00325F98[];
-extern MenuConfigItem *D_00325FB8[];
-extern MenuConfigItem *D_00325FE0[];
+extern MenuConfigItem *g_TkMenuConfigRowListOtherLangHdd[];
+extern MenuConfigItem *g_TkMenuConfigRowListOtherLangNoHdd[];
+extern MenuConfigItem *g_TkMenuConfigRowListJpHdd[];
+extern MenuConfigItem *g_TkMenuConfigRowListJpNoHdd[];
 void MenuConfig_LoadLayout(void);
 
-extern struct Pt16s D_00693D88; /* list origin x, y (Pt16s, q6.h) */
+extern struct Pt16s g_TkMenuKaizouRowsPos; /* list origin x, y (Pt16s, q6.h) */
 void MenuKaizou_DrawRow(int a, int x, int y, int i, int b);
 void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page);
 void MenuWShop_StockWindowCtrl(Task *t);
 
 
-extern FlagRec D_00693F30;
+extern FlagRec g_TkMenuNameEntryFramePlate;
 void TkMn2DrawCommonWindow(FlagRec *a);
-void MenuItem_DrawKeyUseCells(Task *a);
+void MenuNameEntry_DrawTypedName(Task *a);
 void MenuNameEntry_DrawKeys(Task *a);
-void MenuItem_DrawKeyCursor(Task *a, int b, int c);
+void MenuNameEntry_DrawKeyCursor(Task *a, int b, int c);
 
 int TkMenuMainGetIgnoreJoinFlag(void);
-extern int D_003708C8;
+extern int g_pppFpTexBuf;
 extern char D_00573FF0[];
 
 void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock);
 void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused);
 
-extern struct Pt16s D_00326110;
+extern struct Pt16s g_TkMn2WShopOwnerFacePos;
 int func_00226018(int x, int y, int n);
 void MenuWShop_DrawCompare(Task *t, int a);
 Task *TkMenuOpenNameEntryWindow(int a0, int a1);

@@ -13,7 +13,7 @@ void TkMenuSetDummyControlerFlag(int a);
 void MenuTuto_RestoreNames(void)
 {
     SaveData *rec = TkGetSaveEventAddress();
-    SaveData *bak = D_0069A60C;
+    SaveData *bak = g_MenuTutoSaveBackupPtr;
     char *name;
     int ofs;
     int i;
@@ -21,7 +21,7 @@ void MenuTuto_RestoreNames(void)
     for (i = 0; i < 18; i++) {
         name = MsGetSaveChrName(i);
         ofs = name - (char *)&D_003194D0;
-        func_002F072C(name, (char *)D_0069A60C + ofs); /* DEBT(CAST): same offset inside the backup copy of D_003194D0 */
+        func_002F072C(name, (char *)g_MenuTutoSaveBackupPtr + ofs); /* DEBT(CAST): same offset inside the backup copy of D_003194D0 */
     }
     rec->alternatePortrait = bak->alternatePortrait;
 }
@@ -34,14 +34,14 @@ typedef struct TutoEntry {
     s32 wC;
 } TutoEntry;
 
-extern SaveFile *D_0069A608;
+extern SaveFile *g_TkMenuTutoBuffer;
 /* Both in-memory copies use doubleword transfers. */
 typedef union AlignedSaveData {
     SaveData data;
     u64 alignment;
 } AlignedSaveData;
-extern AlignedSaveData D_00694150;
-extern TutoEntry D_00326290[];
+extern AlignedSaveData g_TkMenuTutoSaveDataBackup;
+extern TutoEntry g_TkMenuTutoTable[];
 extern char D_00572BD0[];
 extern char D_00572BE8[];
 extern char D_00572C10[];
@@ -86,10 +86,10 @@ void TkMenuCtrlTuto(Task *o)
         }
         break;
     case 3:
-        D_0069A608 = TOMenuGetAbilitymapWorkAdrs_thunk();
-        D_0069A60C = &D_00694150.data;
-        D_00694150 = *(AlignedSaveData *)&D_003194D0; /* DEBT(CAST): preserve aligned doubleword backup transfers. */
-        MENU_READ_AND_SET_STATE(D_00326290[D_0069A610].w8, D_00326290[D_0069A610].wC, D_0069A608, st, 4);
+        g_TkMenuTutoBuffer = TOMenuGetAbilitymapWorkAdrs_thunk();
+        g_MenuTutoSaveBackupPtr = &g_TkMenuTutoSaveDataBackup.data;
+        g_TkMenuTutoSaveDataBackup = *(AlignedSaveData *)&D_003194D0; /* DEBT(CAST): preserve aligned doubleword backup transfers. */
+        MENU_READ_AND_SET_STATE(g_TkMenuTutoTable[g_TkMenuTutoIndex].w8, g_TkMenuTutoTable[g_TkMenuTutoIndex].wC, g_TkMenuTutoBuffer, st, 4);
         break;
     case 4:
         {
@@ -98,7 +98,7 @@ void TkMenuCtrlTuto(Task *o)
                 break;
             }
             func_002EF240(D_00572BD0);
-            __builtin_memcpy(&D_003194D0, &D_0069A608->body, sizeof(SaveData));
+            __builtin_memcpy(&D_003194D0, &g_TkMenuTutoBuffer->body, sizeof(SaveData));
             MsSetSaveConfigEnglish(cfg);
             MenuTuto_RestoreNames();
             TkMenuRefreshPartyList();
@@ -108,18 +108,18 @@ void TkMenuCtrlTuto(Task *o)
         }
         break;
     case 5:
-        TOMenuAtelReq(1, 0, D_00326290[D_0069A610].w4);
-        func_002EF240(D_00572BE8, D_0069A610, D_00326290[D_0069A610].w4);
+        TOMenuAtelReq(1, 0, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
+        func_002EF240(D_00572BE8, g_TkMenuTutoIndex, g_TkMenuTutoTable[g_TkMenuTutoIndex].w4);
         TkMn2SetMainFrameRatioDiff(-16);
-        ((void (*)(int, int))TkMenuMainActiveMenu)(D_00326290[D_0069A610].w0, 0);
-        func_002EF240(D_00572C10, D_00326290[D_0069A610].w0);
+        ((void (*)(int, int))TkMenuMainActiveMenu)(g_TkMenuTutoTable[g_TkMenuTutoIndex].w0, 0);
+        func_002EF240(D_00572C10, g_TkMenuTutoTable[g_TkMenuTutoIndex].w0);
         func_002EF240(D_00572C28, TkMenuGetPlayerListMax());
         func_002EF240(D_00572C40, TkMenuGetSummonListMax());
         *st = 6;
         break;
     case 6:
     case 7:
-        if (((TkMenuMainGetMenuActiveMask() >> D_00326290[D_0069A610].w0) & 1) == 0) {
+        if (((TkMenuMainGetMenuActiveMask() >> g_TkMenuTutoTable[g_TkMenuTutoIndex].w0) & 1) == 0) {
             *st = 8;
         }
         break;
@@ -138,7 +138,7 @@ void TkMenuCtrlTuto(Task *o)
         *st = 10;
     case 10:
         TkMenuSetDummyControlerFlag(0);
-        *(AlignedSaveData *)&D_003194D0 = *(AlignedSaveData *)D_0069A60C; /* DEBT(CAST): preserve aligned doubleword restore transfers. */
+        *(AlignedSaveData *)&D_003194D0 = *(AlignedSaveData *)g_MenuTutoSaveBackupPtr; /* DEBT(CAST): preserve aligned doubleword restore transfers. */
         TkMenuRefreshPartyList();
         func_00242668();
         TkMsSetSaveParamAll();
@@ -154,7 +154,7 @@ void func_0023CB98(Task *o) { o->control.step = 0; }
 
 void MenuTuto_SetChoice(int a, int b) {
     D_00323954 = 1;
-    D_0069A610 = b;
+    g_TkMenuTutoIndex = b;
 }
 
 void func_0023CBB8(void) {

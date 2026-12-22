@@ -14,8 +14,8 @@ int Native_d000_DebugAbilityMap(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
     return 0;
 }
 
-extern float D_00327068;
-extern float D_0032706C;
+extern float g_SplineNearT;
+extern float g_SplineNearLength;
 float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *ox, float *oy, float *oz, int flag)
 {
     float p0[4];
@@ -27,7 +27,7 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
     /* DEBT(REG): keep the point table in s5 across all three samples. */
     register Vec4 *pts __asm__("$21") = sp->points;
     int count = sp->count;
-    float step = 10.0f / D_0032706C;
+    float step = 10.0f / g_SplineNearLength;
 
     for (i = 0; i < 40; i++) {
         float dt = step / (float)(i * i + 1);
@@ -35,9 +35,9 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
         float dx, dy, dz;
 
         if (flag == 0) {
-            TkMtCalcSpline(pp1, pts, count, D_00327068 - dt);
+            TkMtCalcSpline(pp1, pts, count, g_SplineNearT - dt);
         } else {
-            TkMtCalcSpline3(pp1, pts, count, D_00327068 - dt);
+            TkMtCalcSpline3(pp1, pts, count, g_SplineNearT - dt);
         }
         dx = p1[0] - x;
         dy = p1[1] - y;
@@ -45,9 +45,9 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
         d1 = dx * dx + dy * dy + dz * dz;
 
         if (flag == 0) {
-            TkMtCalcSpline(pp2, pts, count, D_00327068 + dt);
+            TkMtCalcSpline(pp2, pts, count, g_SplineNearT + dt);
         } else {
-            TkMtCalcSpline3(pp2, pts, count, D_00327068 + dt);
+            TkMtCalcSpline3(pp2, pts, count, g_SplineNearT + dt);
         }
         dx = p2[0] - x;
         dy = p2[1] - y;
@@ -55,9 +55,9 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
         d2 = dx * dx + dy * dy + dz * dz;
 
         if (flag == 0) {
-            TkMtCalcSpline(p0, pts, count, D_00327068);
+            TkMtCalcSpline(p0, pts, count, g_SplineNearT);
         } else {
-            TkMtCalcSpline3(p0, pts, count, D_00327068);
+            TkMtCalcSpline3(p0, pts, count, g_SplineNearT);
         }
         dx = p0[0] - x;
         dy = p0[1] - y;
@@ -72,12 +72,12 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
         }
         if (d1 < d2) {
             if (d1 < d0) {
-                D_00327068 -= dt;
-                if (D_00327068 < 0.0f) {
+                g_SplineNearT -= dt;
+                if (g_SplineNearT < 0.0f) {
                     *ox = p0[0];
                     *oy = p0[1];
                     *oz = p0[2];
-                    return D_00327068 + dt;
+                    return g_SplineNearT + dt;
                 }
                 *ox = p1[0];
                 *oy = p1[1];
@@ -89,12 +89,12 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
             }
         } else {
             if (d2 < d0) {
-                D_00327068 += dt;
-                if (D_00327068 > 1.0f) {
+                g_SplineNearT += dt;
+                if (g_SplineNearT > 1.0f) {
                     *ox = p0[0];
                     *oy = p0[1];
                     *oz = p0[2];
-                    return D_00327068 - dt;
+                    return g_SplineNearT - dt;
                 }
                 *ox = p2[0];
                 *oy = p2[1];
@@ -106,7 +106,7 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
             }
         }
     }
-    return D_00327068;
+    return g_SplineNearT;
 }
 
 float sqrtf(float);
@@ -125,9 +125,9 @@ float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, in
     float step;
     float min_d2;
 
-    *(s32 *)&D_0032706C = 0;
-    t = D_0032706C;
-    D_00327068 = t;
+    *(s32 *)&g_SplineNearLength = 0;
+    t = g_SplineNearLength;
+    g_SplineNearT = t;
     pts = sp->points;
     count = sp->count;
     step = 1.0f / (float)(count * 10);
@@ -147,14 +147,14 @@ float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, in
         diff[0] = p[0] - prev[0];
         diff[1] = p[1] - prev[1];
         diff[2] = p[2] - prev[2];
-        D_0032706C += sqrtf(diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2]);
+        g_SplineNearLength += sqrtf(diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2]);
         diff[0] = p[0] - rx;
         diff[1] = p[1] - ry;
         diff[2] = p[2] - rz;
         d2 = diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2];
         if (d2 < min_d2) {
             min_d2 = d2;
-            D_00327068 = t;
+            g_SplineNearT = t;
         }
         t += step;
         prev[0] = p[0];
@@ -259,7 +259,7 @@ int sa_decode(int a, u8 *p)
 {
     int out;
 
-    D_00327070[*p](p, a, &out);
+    g_SaDecodeMethods[*p](p, a, &out);
     return out;
 }
 

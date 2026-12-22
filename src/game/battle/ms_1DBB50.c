@@ -15,21 +15,21 @@ int MsPaymentProcess(BtlChr *c)
 void MsMenuReadTextDone(CdReadRequest *req) {
     u32 i = req->user.battle.id;
     if (i < 0x11) {
-        D_00662D30[i].loading = 0;
+        g_BtlMenuText[i].loading = 0;
     }
 }
 
 void MsMenuInitText(void) {
     int i;
     for (i = 0; i < 17; i++) {
-        MsStructClear(&D_00662D30[i], 0xC);
+        MsStructClear(&g_BtlMenuText[i], 0xC);
     }
 }
 
 int MsMenuReadText(int i, int flag) {
     if ((u32)i < 0x11) {
         CdReadArgs arg;
-        BattleExcelFile *r = &D_00662D30[i];
+        BattleExcelFile *r = &g_BtlMenuText[i];
         arg.key = i;
         r->loading = 1;
         r->size = MsGetFileSize(0x27, flag ? 9 : 0x27, i);
@@ -47,7 +47,7 @@ int MsMenuReadText(int i, int flag) {
 int MsMenuFreeText(u32 i) {
     BattleExcelFile *r;
     if (i <= 16) {
-        r = &D_00662D30[i];
+        r = &g_BtlMenuText[i];
         if (r->data != 0) {
             if (r->loading != 0) {
                 return -1;
@@ -62,7 +62,7 @@ int MsMenuFreeText(u32 i) {
 
 int MsMenuGetTextStatus(u32 i) {
     if (i < 0x11) {
-        BattleExcelFile *r = &D_00662D30[i];
+        BattleExcelFile *r = &g_BtlMenuText[i];
         if (r->data != 0) {
             return r->loading;
         }
@@ -73,7 +73,7 @@ int MsMenuGetTextStatus(u32 i) {
 u8 *MsMenuGetText(int kind, int id, int hira)
 {
     u8 *pos;
-    BattleExcelFile *r = &D_00662D30[kind];
+    BattleExcelFile *r = &g_BtlMenuText[kind];
     u8 *res;
 
     id &= 0xFFF;
@@ -83,7 +83,7 @@ u8 *MsMenuGetText(int kind, int id, int hira)
         case 3:
         case 16:
             if (func_001BD360() == 1) {
-                r = &D_00662D30[16];
+                r = &g_BtlMenuText[16];
             }
             if (r->data != 0 && r->loading == 0) {
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
@@ -93,7 +93,7 @@ u8 *MsMenuGetText(int kind, int id, int hira)
         case 7:
         case 14:
             if (func_001BD360() == 1) {
-                r = &D_00662D30[14];
+                r = &g_BtlMenuText[14];
             }
             if (r->data != 0 && r->loading == 0) {
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
@@ -103,7 +103,7 @@ u8 *MsMenuGetText(int kind, int id, int hira)
         case 9:
         case 15:
             if (func_001BD360() == 1) {
-                r = &D_00662D30[15];
+                r = &g_BtlMenuText[15];
             }
             if (r->data != 0 && r->loading == 0) {
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
@@ -147,7 +147,7 @@ u8 *MsMenuGetText(int kind, int id, int hira)
 u8 *MsMenuGetHelp(int kind, int id, int hira)
 {
     u8 *pos;
-    BattleExcelFile *r = &D_00662D30[kind];
+    BattleExcelFile *r = &g_BtlMenuText[kind];
     u8 *res;
 
     id &= 0xFFF;
@@ -163,7 +163,7 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
         case 3:
         case 16:
             if (func_001BD360() == 1) {
-                r = &D_00662D30[16];
+                r = &g_BtlMenuText[16];
             }
             if (r->data != 0 && r->loading == 0) {
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
@@ -173,7 +173,7 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
         case 7:
         case 14:
             if (func_001BD360() == 1) {
-                r = &D_00662D30[14];
+                r = &g_BtlMenuText[14];
             }
             if (r->data != 0 && r->loading == 0) {
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
@@ -183,7 +183,7 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
         case 9:
         case 15:
             if (func_001BD360() == 1) {
-                r = &D_00662D30[15];
+                r = &g_BtlMenuText[15];
             }
             if (r->data != 0 && r->loading == 0) {
                 BattleText *p = MsGetExcelData(id, r->data, &pos);
@@ -230,12 +230,12 @@ u8 *MsGetRomBtlText(int a, int b)
 
 MenuCommandEntry *MsMenuStatusNum(int a, u8 **b)
 {
-    return MsGetExcelData(a, D_00317378, b);
+    return MsGetExcelData(a, g_StatusRom, b);
 }
 
 int MsMenuStatusNumSize(void)
 {
-    return MsGetExcelDataNum(D_00317378, 0);
+    return MsGetExcelDataNum(g_StatusRom, 0);
 }
 
 int MsMenuCheckLook(void) {
@@ -364,7 +364,7 @@ void *MsGetMenuChrInfo(int id, int kind)
             int idx;
 
             chr = MsGetChr(id);
-            tbl = D_003173D8;
+            tbl = g_BtlFileText;
             idx = 0xFF;
             switch (kind) {
             case 1:
@@ -383,7 +383,7 @@ void *MsGetMenuChrInfo(int id, int kind)
         }
         if (MsGetRamChrMonster(id) == 0) {
             u8 *base;
-            BattleText *p = MsGetExcelData(id, D_00317358, &base);
+            BattleText *p = MsGetExcelData(id, g_MsPlayerDataTable, &base);
 
             switch (kind) {
             case 0:
@@ -441,7 +441,7 @@ void MsMenuCloseTitleWindow(int keep) {
 
 void func_001DC768(u8 v)
 {
-    D_00319417 = v;
+    g_BtlSetCommandFlag = v;
 }
 
 u8 *func_001DC778(int a, int b)

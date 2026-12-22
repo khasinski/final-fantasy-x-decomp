@@ -162,13 +162,13 @@ float MsCalcChrDir(int id, BtlChr *c) {
     MsGetChrCenter(20, 8, v1);
     if (MsGetRamChrMonster(id) != 0) {
         MsSubPoint(v2, v0, v1);
-        MsMulVector(v2, D_00318804);
+        MsMulVector(v2, g_MsBtlCenterScale);
         MsAddPoint(v0, v0, v2);
         MsGetChrBtlPos(id, v1);
         MsVectorRect2Polar(v0, v1, polar, 0, 0);
     } else {
         MsSubPoint(v2, v1, v0);
-        MsMulVector(v2, D_00318804);
+        MsMulVector(v2, g_MsBtlCenterScale);
         MsAddPoint(v1, v1, v2);
         MsGetChrBtlPos(id, v0);
         MsVectorRect2Polar(v1, v0, polar, 0, 0);

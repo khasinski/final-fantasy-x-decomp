@@ -21,10 +21,10 @@ void rcbgInit(void) {
     }
     g_pMainWork = _rcCalloc(1, 0x1C, D_0056D840, 46);
     g_pMainWork->sub = rcbgGuideNew();
-    sceVu0UnitMatrix(D_00313850);
-    sceVu0UnitMatrix(D_003138D0);
+    sceVu0UnitMatrix(g_RcbgWorldMatrix);
+    sceVu0UnitMatrix(g_RcbgScreenWorldMatrix);
     sceVu0UnitMatrix(D_00313910);
-    sceVu0UnitMatrix(D_00313950);
+    sceVu0UnitMatrix(g_RcbgClipWorldMatrix);
     if (FFXIsDebug() && FFXIsPC()) {
         func_001910A0();
     }
@@ -307,15 +307,15 @@ void rcbgLoadBin(YnChunk *c) {
 }
 
 char *rcbgChunkTag(int id) {
-    return D_003136D8[id];
+    return g_rcbgChunkTags[id];
 }
 
 int rcbgChkId(char *tag) {
     int i;
     int r = -1;
 
-    for (i = 0; D_003136D8[i] != 0; i++) {
-        if (func_002F0A58(tag, D_003136D8[i], 4) == 0) {
+    for (i = 0; g_rcbgChunkTags[i] != 0; i++) {
+        if (func_002F0A58(tag, g_rcbgChunkTags[i], 4) == 0) {
             r = i;
             break;
         }

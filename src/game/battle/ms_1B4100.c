@@ -14,30 +14,30 @@
 void MsBtlChrInit(void);
 
 void MsBtlChrInitMem(void) {
-    D_00662570 = 0;
-    D_00662574 = 0;
-    D_00662578 = 0;
+    g_MsBtlChrMemBase = 0;
+    g_MsBtlMonTable = 0;
+    g_MsBtlChrWeaponMem = 0;
 }
 
 void MsBtlChrGetMem(void) {
     void *p = user_malloc(0x17DB0, 5, D_0056E370, -1);
 
-    D_00662570 = p;
-    D_00662574 = (BtlChr *)((u8 *)p + 0xF640);
-    D_00662578 = user_malloc(0x1360, 5, D_0056E378, -1);
+    g_MsBtlChrMemBase = p;
+    g_MsBtlMonTable = (BtlChr *)((u8 *)p + 0xF640);
+    g_MsBtlChrWeaponMem = user_malloc(0x1360, 5, D_0056E378, -1);
     MsBtlChrInit();
 }
 
 u8 *MsGetChrTop(void) {
-    return D_00662570;
+    return g_MsBtlChrMemBase;
 }
 
 void MsBtlChrFreeMem(void) {
-    if (D_00662570 != 0) {
-        user_free(D_00662570, 5);
+    if (g_MsBtlChrMemBase != 0) {
+        user_free(g_MsBtlChrMemBase, 5);
     }
-    if (D_00662578 != 0) {
-        user_free(D_00662578, 5);
+    if (g_MsBtlChrWeaponMem != 0) {
+        user_free(g_MsBtlChrWeaponMem, 5);
     }
     MsBtlChrInitMem();
 }
@@ -47,15 +47,15 @@ void MsBtlChrInit(void) {
     int i = 0x1E;
 
     do {
-        MsStructClear(D_00662570 + off, 0xC50);
+        MsStructClear(g_MsBtlChrMemBase + off, 0xC50);
         i--;
         off += 0xC50;
     } while (i >= 0);
-    MsStructClear(D_00661920, 0xC50);
+    MsStructClear(g_MsBtlDummyChr, 0xC50);
     off = 0;
     i = 0x3D;
     do {
-        MsStructClear(D_00662578 + off, 0x50);
+        MsStructClear(g_MsBtlChrWeaponMem + off, 0x50);
         i--;
         off += 0x50;
     } while (i >= 0);
@@ -68,25 +68,25 @@ int MsBtlChrNumCheck(int id) {
 BtlChr *MsGetChr(int id) {
     id &= 0xFF;
     if (id < 0x1F) {
-        return (BtlChr *)(D_00662570 + id * 0xC50);
+        return (BtlChr *)(g_MsBtlChrMemBase + id * 0xC50);
     }
     if (id < 0x5D) {
-        return (BtlChr *)(D_00662578 + (id * 0x50 - 0x9B0));
+        return (BtlChr *)(g_MsBtlChrWeaponMem + (id * 0x50 - 0x9B0));
     }
-    return (BtlChr *)D_00661920;
+    return (BtlChr *)g_MsBtlDummyChr;
 }
 
 BtlChr *MsGetMon(int id) {
-    return &D_00662574[(u8)id];
+    return &g_MsBtlMonTable[(u8)id];
 }
 
 BtlChr *MsGetWeapon(int id, int flag) {
     id &= 0xFF;
     if (id < 0x1F) {
         if (flag == 0) {
-            return (BtlChr *)(D_00662578 + id * 0x50); /* DEBT(CAST): the 0x50-byte weapon records are handed out as BtlChr */
+            return (BtlChr *)(g_MsBtlChrWeaponMem + id * 0x50); /* DEBT(CAST): the 0x50-byte weapon records are handed out as BtlChr */
         }
-        return (BtlChr *)(D_00662578 + (id * 0x50 + 0x9B0));
+        return (BtlChr *)(g_MsBtlChrWeaponMem + (id * 0x50 + 0x9B0));
     }
     return 0;
 }

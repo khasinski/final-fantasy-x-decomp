@@ -115,7 +115,7 @@ void func_002AF368(ScriptThread *o, OpusPool *b)
     pkt->sprite.st1 = (u_long128)0x000000003F8000003F8000003F800000;
     pkt->sprite.xyz1 = (u_long128)0x00000000FFFFFFFE0000880000008000;
     {
-        GsEnvPacket *gs = &D_006F2CE0;
+        GsEnvPacket *gs = &g_GsEnvInitPacket;
         pkt->sprite.restore = gsEnvQuad(&gs->tex1);
     }
     func_002B2A80(&pkt->header.dma, sizeof(*pkt) / sizeof(Qword), 0, 0);
@@ -147,12 +147,12 @@ void func_002AF4B8(u16 *src)
     pkt->sprite.xyz0 = (u_long128)0x00000000FFFFFFFE0000780000007200;
     pkt->sprite.st1 = (u_long128)0x000000003F8000003F8000003F800000;
     pkt->sprite.xyz1 = (u_long128)0x00000000FFFFFFFE0000880000008000;
-    pkt->sprite.restore = D_006F2CE0.tex1.quad;
+    pkt->sprite.restore = g_GsEnvInitPacket.tex1.quad;
     MMI_SQ_ZERO(0x0, pkt);
     pkt->header.dma.tag = 0x7000000A;
     FlushCache(0);
     func_002DA610(0, 0);
-    sceDmaSend(D_003F395C, pkt);
+    sceDmaSend(g_OpDmaGif, pkt);
     func_002DA610(0, 0);
 }
 

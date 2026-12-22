@@ -114,31 +114,31 @@ void TOClearAllEntries(void)
     int i;
 
     for (i = 0; i < 16; i++) {
-        func_002EF0D0(&D_006672D8[i], 0, 0x10);
+        func_002EF0D0(&g_TOWindowEntries[i], 0, 0x10);
     }
 }
 
 void TOMenuSet(int i, int v)
 {
     if (i < 0x10) {
-        D_006672D8[i].hE = v;
+        g_TOWindowEntries[i].hE = v;
     }
 }
 
 void TOMoveEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
-        if (x == D_006672D8[i].h2 && y == D_006672D8[i].h4) {
+        if (x == g_TOWindowEntries[i].h2 && y == g_TOWindowEntries[i].h4) {
             return;
         }
-        D_006672D8[i].h0 = 1;
-        D_006672D8[i].h2 = x;
-        D_006672D8[i].h4 = y;
-        if (D_006672D8[i].hE != 1) {
-            D_006672D8[i].h6 = v;
-            D_006672D8[i].h8 = 0;
-            D_006672D8[i].hC = v / 14 + 2;
-            D_006672D8[i].hA = 0;
+        g_TOWindowEntries[i].h0 = 1;
+        g_TOWindowEntries[i].h2 = x;
+        g_TOWindowEntries[i].h4 = y;
+        if (g_TOWindowEntries[i].hE != 1) {
+            g_TOWindowEntries[i].h6 = v;
+            g_TOWindowEntries[i].h8 = 0;
+            g_TOWindowEntries[i].hC = v / 14 + 2;
+            g_TOWindowEntries[i].hA = 0;
         }
     }
 }
@@ -146,17 +146,17 @@ void TOMoveEntry(int i, int x, int y, int v)
 void TOMoveWindowEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
-        if (x == D_006672D8[i].h2 && y == D_006672D8[i].h4) {
+        if (x == g_TOWindowEntries[i].h2 && y == g_TOWindowEntries[i].h4) {
             return;
         }
-        D_006672D8[i].h0 = 1;
-        D_006672D8[i].h2 = x;
-        D_006672D8[i].h4 = y;
-        if (D_006672D8[i].hE != 1) {
-            D_006672D8[i].h6 = v;
-            D_006672D8[i].h8 = v;
-            D_006672D8[i].hC = 10;
-            D_006672D8[i].hA = 10;
+        g_TOWindowEntries[i].h0 = 1;
+        g_TOWindowEntries[i].h2 = x;
+        g_TOWindowEntries[i].h4 = y;
+        if (g_TOWindowEntries[i].hE != 1) {
+            g_TOWindowEntries[i].h6 = v;
+            g_TOWindowEntries[i].h8 = v;
+            g_TOWindowEntries[i].hC = 10;
+            g_TOWindowEntries[i].hA = 10;
         }
     }
 }
@@ -164,18 +164,18 @@ void TOMoveWindowEntry(int i, int x, int y, int v)
 void TOStartWindowEntry(int i, int x, int y, int v)
 {
     if (i < 16) {
-        if (x == D_006672D8[i].h2 && y == D_006672D8[i].h4) {
+        if (x == g_TOWindowEntries[i].h2 && y == g_TOWindowEntries[i].h4) {
             return;
         }
-        D_006672D8[i].h0 = 1;
-        D_006672D8[i].h2 = x;
-        D_006672D8[i].h4 = y;
-        if (D_006672D8[i].hE == 0) {
-            D_006672D8[i].h6 = v;
-            D_006672D8[i].h8 = 0;
-            D_006672D8[i].hC = v / 14 + 2;
-            D_006672D8[i].hA = 0;
-            D_006672D8[i].hE = 1;
+        g_TOWindowEntries[i].h0 = 1;
+        g_TOWindowEntries[i].h2 = x;
+        g_TOWindowEntries[i].h4 = y;
+        if (g_TOWindowEntries[i].hE == 0) {
+            g_TOWindowEntries[i].h6 = v;
+            g_TOWindowEntries[i].h8 = 0;
+            g_TOWindowEntries[i].hC = v / 14 + 2;
+            g_TOWindowEntries[i].hA = 0;
+            g_TOWindowEntries[i].hE = 1;
         }
     }
 }
@@ -183,21 +183,21 @@ void TOStartWindowEntry(int i, int x, int y, int v)
 void TOClearEntry(int i)
 {
     if (i < 16) {
-        func_002EF0D0(&D_006672D8[i], 0, 0x10);
+        func_002EF0D0(&g_TOWindowEntries[i], 0, 0x10);
     }
 }
 
 CmdRec *TOAddPktWindowEntryBar(int i, CmdRec *list)
 {
-    if (D_006672D8[i].h0 == 0) return list;
+    if (g_TOWindowEntries[i].h0 == 0) return list;
     {
-        if (D_006672D8[i].hA < D_006672D8[i].hC) {
-            D_006672D8[i].hA++;
+        if (g_TOWindowEntries[i].hA < g_TOWindowEntries[i].hC) {
+            g_TOWindowEntries[i].hA++;
         }
-        D_006672D8[i].h8 = D_006672D8[i].h6 * RatioSquared(D_006672D8[i].hA, D_006672D8[i].hC);
-        list = TOAddPktShapeXY(list, 0xE2, D_006672D8[i].h2 - 5, D_006672D8[i].h4);
-        list = func_001FE1C8(list, 0xE3, D_006672D8[i].h2 + 11, D_006672D8[i].h4, D_006672D8[i].h8 - 11, 0, 0x80808080, 0x80808080);
-        list = TOAddPktShapeXY(list, 0xE4, D_006672D8[i].h2 + D_006672D8[i].h8, D_006672D8[i].h4);
+        g_TOWindowEntries[i].h8 = g_TOWindowEntries[i].h6 * RatioSquared(g_TOWindowEntries[i].hA, g_TOWindowEntries[i].hC);
+        list = TOAddPktShapeXY(list, 0xE2, g_TOWindowEntries[i].h2 - 5, g_TOWindowEntries[i].h4);
+        list = func_001FE1C8(list, 0xE3, g_TOWindowEntries[i].h2 + 11, g_TOWindowEntries[i].h4, g_TOWindowEntries[i].h8 - 11, 0, 0x80808080, 0x80808080);
+        list = TOAddPktShapeXY(list, 0xE4, g_TOWindowEntries[i].h2 + g_TOWindowEntries[i].h8, g_TOWindowEntries[i].h4);
     }
     return list;
 }
@@ -206,13 +206,13 @@ CmdRec *TOAddPktWindowEntryBar(int i, CmdRec *list)
 
 void TOMkpWindowEntryBar(int i)
 {
-    if (D_006672D8[i].h0 != 0) {
-        if (D_006672D8[i].hA < D_006672D8[i].hC) {
-            D_006672D8[i].hA++;
+    if (g_TOWindowEntries[i].h0 != 0) {
+        if (g_TOWindowEntries[i].hA < g_TOWindowEntries[i].hC) {
+            g_TOWindowEntries[i].hA++;
         }
-        D_006672D8[i].h8 = D_006672D8[i].h6 * RatioSquared(D_006672D8[i].hA, D_006672D8[i].hC);
-        TOMkpShapeXY(0xE2, D_006672D8[i].h2 - 5, D_006672D8[i].h4);
-        TOMkpShapeXYWHC2(0xE3, D_006672D8[i].h2 + 11, D_006672D8[i].h4, D_006672D8[i].h8 - 11, 0, 0x80808080, 0x80808080);
-        TOMkpShapeXY(0xE4, D_006672D8[i].h2 + D_006672D8[i].h8, D_006672D8[i].h4);
+        g_TOWindowEntries[i].h8 = g_TOWindowEntries[i].h6 * RatioSquared(g_TOWindowEntries[i].hA, g_TOWindowEntries[i].hC);
+        TOMkpShapeXY(0xE2, g_TOWindowEntries[i].h2 - 5, g_TOWindowEntries[i].h4);
+        TOMkpShapeXYWHC2(0xE3, g_TOWindowEntries[i].h2 + 11, g_TOWindowEntries[i].h4, g_TOWindowEntries[i].h8 - 11, 0, 0x80808080, 0x80808080);
+        TOMkpShapeXY(0xE4, g_TOWindowEntries[i].h2 + g_TOWindowEntries[i].h8, g_TOWindowEntries[i].h4);
     }
 }

@@ -28,8 +28,8 @@ V7VuQword sceVu0MemReadQ(u16 addr);
 #define V7_D_STAT (*(volatile u32 *)0x1000E010) /* volatile: DMA D_STAT (HW MMIO) */
 #define V7_D_STAT_W (*(u32 *)0x1000E010) /* DEBT(FAKE): non-volatile alias of D_STAT */
 
-extern DmaChannel *D_00566250[10]; /* channel register blocks */
-extern int D_00566290[10]; /* nonzero: channel present */
+extern DmaChannel *g_SceDmaChannelTable[10]; /* channel register blocks */
+extern int g_SceDmaChannelEnableTable[10]; /* nonzero: channel present */
 int sceDmaPutEnv(void *env);
 
 /* ---- newlib libc ---- */
@@ -69,18 +69,18 @@ typedef struct V7CharQ {
         u8 c;
     } ent[512];
 } V7CharQ;
-extern int D_00568DE0;
+extern int g_KernelThreadRequestThreadId;
 extern V7CharQ D_00791A38;
 extern int D_00791A30; /* semaphore */
 
 int DisableDmac(int irq);
 int RemoveDmacHandler(int irq, int id);
-extern int D_00792394;
+extern int g_SifDmacHandlerId;
 extern int D_00568DEC;
 int func_002F9EE0(const char *fmt, void *ap);
-extern void *D_00568DE8;
+extern void *g_SceTtyPutcharFunc;
 void deci2Putchar(int c);
-extern int D_00568E8C;
+extern int g_SceLoadFileBindState;
 extern int D_795368;
 int _sceSifSendCmd(u32 command, int flags, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 
@@ -110,7 +110,7 @@ void _free_r(W11Reent *ptr, void *p); /* _free_r */
 #define V7_CHECK_INIT(fp) \
     do { \
         if ((fp)->_data == 0) { \
-            (fp)->_data = D_005681A4; \
+            (fp)->_data = g_LibcImpurePtr; \
         } \
         if (!(fp)->_data->__sdidinit) { \
             func_002ED500((fp)->_data); \
@@ -158,8 +158,8 @@ typedef struct V7MChunk {
     struct V7MChunk *bk;
 } V7MChunk;
 extern V7MChunk *D_005681A8[]; /* av_ */
-extern unsigned long D_005685B0; /* trim_threshold */
-extern unsigned long D_005685B8; /* top_pad */
+extern unsigned long g_MallocTrimThreshold; /* trim_threshold */
+extern unsigned long g_MallocTopPad; /* top_pad */
 int _malloc_trim_r(W11Reent *ptr, u32 pad); /* _malloc_trim_r */
 #define V7_BIN_AT(i) ((V7MChunk *)((char *)&D_005681A8[2 * (i) + 2] - 2 * sizeof(u32)))
 #define V7_TOP (V7_BIN_AT(0)->fd)

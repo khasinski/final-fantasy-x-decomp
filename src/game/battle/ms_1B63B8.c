@@ -133,7 +133,7 @@ int MsGetChrTopPos(int a, float *v) {
     if (MsBtlChrNumCheck(id) != 0) {
         c = MsGetChr(id);
         func_001B66E0(c, v);
-        if (c->f1C5 != 0 || D_003193EE != 0) {
+        if (c->f1C5 != 0 || g_BtlUnderwater != 0) {
             v[1] = v[1] - MsGetChrHeight(id) * 0.5f;
         } else {
             v[1] = v[1] - MsGetChrHeight(id);
@@ -149,7 +149,7 @@ int MsGetChrCenterPos(int a, float *v) {
     if (MsBtlChrNumCheck(id) != 0) {
         c = MsGetChr(id);
         func_001B66E0(c, v);
-        if (c->f1C5 == 0 && D_003193EE == 0) {
+        if (c->f1C5 == 0 && g_BtlUnderwater == 0) {
             v[1] = v[1] - MsGetChrHeight(id) * 0.5f;
         }
         return -1;
@@ -166,7 +166,7 @@ int MsGetChrBottomPos(int id, float *pos) {
     }
     c = MsGetChr(id);
     func_001B66E0(c, pos);
-    if (c->f1C5 != 0 || D_003193EE != 0) {
+    if (c->f1C5 != 0 || g_BtlUnderwater != 0) {
         pos[1] += MsGetChrHeight(id) * 0.5f;
     }
     return -1;

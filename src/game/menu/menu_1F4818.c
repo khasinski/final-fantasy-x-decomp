@@ -76,52 +76,52 @@ void *TOAdpShapeByKind(void *list, int a, int b, int sel)
 {
     switch (sel) {
     case 0:
-        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241D8, D_003241DC);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 1:
-        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241D8, D_003241DC);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 2:
-        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241D8, D_003241DC);
+        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 3:
-        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, D_003241D8, D_003241DC);
+        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 8:
-        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241E0, D_003241E4);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 9:
-        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241E0, D_003241E4);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 10:
-        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241E0, D_003241E4);
+        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 11:
-        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, D_003241E0, D_003241E4);
+        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 16:
-        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241E8, D_003241EC);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 17:
-        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241E8, D_003241EC);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 18:
-        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241E8, D_003241EC);
+        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 19:
-        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, D_003241E8, D_003241EC);
+        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 24:
-        list = TOAdpShapeDaDb(list, a, b, 0xD1, D_003241F0, D_003241F4);
+        list = TOAdpShapeDaDb(list, a, b, 0xD1, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     case 25:
-        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, D_003241F0, D_003241F4);
+        list = TOAdpShapeDaDbIconD7(list, a, b, 0xD1, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     case 26:
-        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, D_003241F0, D_003241F4);
+        list = TOAdpShapeDaDbIcon10b(list, a, b, 0xD1, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     case 27:
-        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, D_003241F0, D_003241F4);
+        list = TOAdpShapeDaDbIcon10a(list, a, b, 0xD1, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     }
     return list;
@@ -131,52 +131,52 @@ void TOMkpShapeByKind(int a, int b, int sel)
 {
     switch (sel) {
     case 0:
-        TOMkpShapeDaDb(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDb(a, b, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 1:
-        TOMkpShapeDaDbIconD7(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDbIconD7(a, b, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 2:
-        TOMkpShapeDaDbIcon10b(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDbIcon10b(a, b, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 3:
-        TOMkpShapeDaDbIcon10a(a, b, D_003241D8, D_003241DC);
+        TOMkpShapeDaDbIcon10a(a, b, g_TOSeqShapeKindGroup0ColorA, g_TOSeqShapeKindGroup0ColorB);
         break;
     case 8:
-        TOMkpShapeDaDb(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDb(a, b, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 9:
-        TOMkpShapeDaDbIconD7(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDbIconD7(a, b, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 10:
-        TOMkpShapeDaDbIcon10b(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDbIcon10b(a, b, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 11:
-        TOMkpShapeDaDbIcon10a(a, b, D_003241E0, D_003241E4);
+        TOMkpShapeDaDbIcon10a(a, b, g_TOSeqShapeKindGroup1ColorA, g_TOSeqShapeKindGroup1ColorB);
         break;
     case 16:
-        TOMkpShapeDaDb(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDb(a, b, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 17:
-        TOMkpShapeDaDbIconD7(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDbIconD7(a, b, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 18:
-        TOMkpShapeDaDbIcon10b(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDbIcon10b(a, b, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 19:
-        TOMkpShapeDaDbIcon10a(a, b, D_003241E8, D_003241EC);
+        TOMkpShapeDaDbIcon10a(a, b, g_TOSeqShapeKindGroup2ColorA, g_TOSeqShapeKindGroup2ColorB);
         break;
     case 24:
-        TOMkpShapeDaDb(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDb(a, b, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     case 25:
-        TOMkpShapeDaDbIconD7(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDbIconD7(a, b, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     case 26:
-        TOMkpShapeDaDbIcon10b(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDbIcon10b(a, b, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     case 27:
-        TOMkpShapeDaDbIcon10a(a, b, D_003241F0, D_003241F4);
+        TOMkpShapeDaDbIcon10a(a, b, g_TOSeqShapeKindGroup3ColorA, g_TOSeqShapeKindGroup3ColorB);
         break;
     }
 }

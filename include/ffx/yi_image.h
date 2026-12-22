@@ -54,14 +54,14 @@ typedef struct YiImage {
 int yiImageVramAlloc(Q3Res *r);
 int yiImageTakeLastPage(Q3Res *r, YiImage *img);
 int yiImageRman_serch(Sys597F00 *s, Q3Res *r, YiImage *img);
-u32 yiImage_printusemem(u32 size, int psm);
+u32 yiImage_AllocVram(u32 size, int psm);
 int yiIsPow2(int mask);
 int yiPow2Ceil(int a);
 int yiImageRectFree(Q3Res *r, YiImage *list, YiImage *img);
 int yiImage_dumpall(Sys597F00 *s);
 /* names of the pixel storage modes, terminated by a NULL name */
 typedef struct YiPsmName { char *name; u32 psm; } YiPsmName;
-extern YiPsmName D_0030EC28[];
+extern YiPsmName g_YiPsmNameTable[];
 int func_002EF240(char *fmt, ...); /* newlib printf (vfprintf on _REENT->_stdout) */
 extern char D_0056CB48[]; /* "mode : '%s' BP:%04x" */
 extern char D_0056CB60[]; /* "    name : '%s'" */
@@ -82,7 +82,7 @@ int yiAnim_StartGroupAnim(void *p, int a, int b, int c);
 /* ---- end fork A ---- */
 
 /* ---- fork C ---- */
-/* 16-byte chunk header of the rcbg binary data ("YNED", "YNGM", ... tags in D_003136D8) */
+/* 16-byte chunk header of the rcbg binary data ("YNED", "YNGM", ... tags in g_rcbgChunkTags) */
 typedef struct YnChunk {
     char tag[4];
     int size;      /* payload size in 16-byte units */
@@ -90,7 +90,7 @@ typedef struct YnChunk {
     u16 index;     /* 0xA */
     u8 padC[4];
 } YnChunk;
-extern char *D_003136D8[]; /* NULL-terminated chunk tag table */
+extern char *g_rcbgChunkTags[]; /* NULL-terminated chunk tag table */
 extern char D_0056D840[]; /* "rcbgMain.c" */
 extern char D_0056D850[]; /* "Error in %s, line %d: " */
 extern char D_0056D868[]; /* "Bin Data: Header Error" */
@@ -137,8 +137,8 @@ void func_00198F60(void);
 void rcbgGuideDelete(void *p);
 void Yn_BattleCaptureNum(void);
 void rcbgPreAddFpObjects(void);
-extern float D_003138D0[16];
-extern float D_00313950[16];
+extern float g_RcbgScreenWorldMatrix[16];
+extern float g_RcbgClipWorldMatrix[16];
 /* polygon record of an RSD model (0x60 bytes) */
 typedef struct RsdPrim {
     u32 flags;     /* bit0: set from the first value of the record */
@@ -163,18 +163,18 @@ typedef struct RsdData {
     char **names;  /* 0x1C */
 } RsdData;
 typedef struct RsdKeys { u8 *key[7]; } RsdKeys; /* NULL-terminated keyword table */
-extern RsdKeys D_0056DC10; /* DEBT(CAST): the original is probably an initialised local array; kept as extern data */
-extern char D_0056DC30[]; /* "Error in %s, line %d: " */
-extern char D_0056DC48[]; /* "rcdtRsdLoad : File not found." */
-extern char D_0056DC68[]; /* "[]=" */
+extern RsdKeys g_RcdtRsdKeys; /* DEBT(CAST): the original is probably an initialised local array; kept as extern data */
+extern char g_RcdtErrorFmt[]; /* "Error in %s, line %d: " */
+extern char g_RcdtRsdNotFoundMsg[]; /* "rcdtRsdLoad : File not found." */
+extern char g_RcdtRsdSeparators[]; /* "[]=" */
 extern char D_0056DC88[];
-extern char D_0056DCB0[]; /* "mat" */
-extern char D_0056DCB8[]; /* "ma2" */
+extern char g_RcdtExtMat[]; /* "mat" */
+extern char g_RcdtExtMa2[]; /* "ma2" */
 extern char D_0056DCC0[]; /* "rcdtRsdLoad::LoadMatRsd : File not found." */
 extern char D_0056DCF0[]; /* "Assertion failed : %s, file:%s, line:%d" */
 extern char D_0056DD18[]; /* "cnt == self->m_cntPolygon" */
 extern char D_0056DD88[];
-extern char D_0056DDB8[];
+extern char g_RcdtTm2SrcName[];
 int strcasecmp(const char *a, const char *b); /* newlib strcasecmp (tolower compare) */
 void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file);
 void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file);
@@ -254,8 +254,8 @@ void MsBattleError(char *name);
 void MsAtelUpdate0(EvGameState *ctrl);
 void MsAtelUpdate1(EvGameState *ctrl);
 void MsAtelUpdate2(EvGameState *ctrl);
-extern u8 D_00660088[];
-extern u8 D_00661088[];
+extern u8 g_MsAtelBattleWorkBuf[];
+extern u8 g_MsAtelActorWorkBuf[];
 extern char D_0056E2A0[]; /* "act_work" */
 extern char D_0056E2B0[]; /* "act_local" */
 extern char D_0056E2C0[]; /* "cam" */
@@ -264,7 +264,7 @@ extern char D_0056E2C0[]; /* "cam" */
 /* ---- fork B ---- */
 #include "ffx/yi_scene_ext.h"
 #include "ffx/field_particle.h"
-/* Event-script operation table D_00312F00. */
+/* Event-script operation table g_AtelNativeTableId8. */
 int func_002EF240(char *fmt, ...);
 extern char D_0056D378[]; /* "**** mpfpbindpos id:%d pos:%f,%f,%f" */
 void AtelBindFp(Actor *a, int b, int c);

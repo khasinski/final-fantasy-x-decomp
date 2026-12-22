@@ -29,16 +29,16 @@ void *TODVDFileReadAuto(int group, int id)
 
 void TODVDFileStartRead(int group, int id, void *buffer)
 {
-    D_0068F420 = GetCD();
-    D_0068F420->f10(group);
-    if (D_0068F420->f14(id) != 0) {
-        D_0068F420->readFile(id, buffer, 0, 0);
+    g_TOCdLib = GetCD();
+    g_TOCdLib->f10(group);
+    if (g_TOCdLib->f14(id) != 0) {
+        g_TOCdLib->readFile(id, buffer, 0, 0);
     }
 }
 
 int TODVDFileReadPoll(void)
 {
-    return D_0068F420->f8(1);
+    return g_TOCdLib->f8(1);
 }
 
 void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int rrw, int rrh)

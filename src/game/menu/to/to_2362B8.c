@@ -96,7 +96,7 @@ Task *func_00236560(u8 *text, u8 *a, u8 *b, int c)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    D_00326038 = t;
+    g_TOMenuYesNoWindow = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
@@ -126,7 +126,7 @@ Task *MenuSubCmd_OpenMainA(u8 *text, u8 *a, u8 *b, int c)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    D_00326038 = t;
+    g_TOMenuYesNoWindow = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
@@ -155,7 +155,7 @@ Task *MenuSubCmd_OpenMainB(u8 *text, u8 *a, u8 *b, int c)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    D_00326038 = t;
+    g_TOMenuYesNoWindow = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
@@ -185,7 +185,7 @@ Task *MenuSubCmd_OpenMainC(u8 *text, u8 *a, u8 *b, int c)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    D_00326038 = t;
+    g_TOMenuYesNoWindow = t;
     t->onRegister = 0;
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
@@ -213,12 +213,12 @@ Task *MenuSubCmd_OpenMainC(u8 *text, u8 *a, u8 *b, int c)
 
 void TOMenuCloseYesNoWindow(void)
 {
-    if (D_00326038 != 0) {
-        if (D_00326038->data.prompt.style == 2) {
+    if (g_TOMenuYesNoWindow != 0) {
+        if (g_TOMenuYesNoWindow->data.prompt.style == 2) {
             TOSeqStopScene(1, D_005723C0);
         }
-        D_00326038->closeRequested = 1;
-        D_00326038 = 0;
+        g_TOMenuYesNoWindow->closeRequested = 1;
+        g_TOMenuYesNoWindow = 0;
     }
 }
 
@@ -233,7 +233,7 @@ Task *MenuSubCmd_OpenC(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_Open
 Task *TkMenuOpenSubCmdWindow2(u8 *text, u8 *a, u8 *b, int c) { return func_00236560(text, a, b, c); }
 
 Task *TOMenuGetYesNoWindow(void) {
-    return D_00326038;
+    return g_TOMenuYesNoWindow;
 }
 
 /* Index the non-leading fields in words so EE GCC adds the field offset
@@ -243,7 +243,7 @@ Task *TOMenuGetYesNoWindow(void) {
 
 void TkMenuRefreshSubCmdHelp(void)
 {
-    Task *t = D_00326030;
+    Task *t = g_TkMenuSubCmdWindow0;
 
     if (t != 0) {
         TkMenuSetHelpMessage(CHOICE_HELP(t, t->selection));
@@ -482,7 +482,7 @@ void MenuSubCmd_DrawItems(Task *o)
 
     TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
-    p = D_00326030;
+    p = g_TkMenuSubCmdWindow0;
     cnt = (u16)o->itemCount - 1;
     spc = o->choiceSpacing;
     ty = p->y + 2;
@@ -606,24 +606,24 @@ reg:
 
 void func_002375F8(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
 {
-    D_00326030 = TkMenuOpenSubCmdWindowMain(a, b, c, d, 0x17D, e);
-    D_00326030->x = 0x11;
-    D_00326030->y = 0x25;
+    g_TkMenuSubCmdWindow0 = TkMenuOpenSubCmdWindowMain(a, b, c, d, 0x17D, e);
+    g_TkMenuSubCmdWindow0->x = 0x11;
+    g_TkMenuSubCmdWindow0->y = 0x25;
 }
 
 Task *TkMenuOpenSubCmdWindowRect(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e, int f)
 {
-    D_00326030 = TkMenuOpenSubCmdWindowMain(a, b, c, d, f, e);
-    D_00326030->x = 0x11;
-    D_00326030->y = 0x25;
-    return D_00326030;
+    g_TkMenuSubCmdWindow0 = TkMenuOpenSubCmdWindowMain(a, b, c, d, f, e);
+    g_TkMenuSubCmdWindow0->x = 0x11;
+    g_TkMenuSubCmdWindow0->y = 0x25;
+    return g_TkMenuSubCmdWindow0;
 }
 
 void MenuSubCmd_CenterX(Task *o) { o->x = (0x200 - o->width) / 2; }
 
 void MenuSubCmd_CenterOpen(void) {
-    if (D_00326030) {
-        MenuSubCmd_CenterX(D_00326030);
+    if (g_TkMenuSubCmdWindow0) {
+        MenuSubCmd_CenterX(g_TkMenuSubCmdWindow0);
     }
 }
 
@@ -632,74 +632,74 @@ Task *TkMenuOpenSubCmdWindowBeside(MenuSelectionCheck a, u8 **b, u8 **c, int d, 
     int y = 0x165;
     int x;
 
-    if (D_00326030 != 0) {
-        y = D_00326030->width;
+    if (g_TkMenuSubCmdWindow0 != 0) {
+        y = g_TkMenuSubCmdWindow0->width;
         y = y - 0x18; /* DEBT(ORDER): split found by the permuter */
-        y -= CHOICE_WIDTH(D_00326030, D_00326030->selection);
+        y -= CHOICE_WIDTH(g_TkMenuSubCmdWindow0, g_TkMenuSubCmdWindow0->selection);
     }
-    D_00326034 = TkMenuOpenSubCmdWindowMain(a, b, c, d, y, e);
-    D_00326034->transition = 0;
-    D_00326034->layer = 3;
-    D_00326034->owner = 0;
-    D_00326034->canClose = MenuSubCmd_CursorAtTop;
-    D_00326034->draw = MenuSubCmd_DrawItems;
-    if (D_00326030 != 0) {
-        x = D_00326030->x + D_00326030->width - D_00326034->width;
+    g_TkMenuSubCmdWindow1 = TkMenuOpenSubCmdWindowMain(a, b, c, d, y, e);
+    g_TkMenuSubCmdWindow1->transition = 0;
+    g_TkMenuSubCmdWindow1->layer = 3;
+    g_TkMenuSubCmdWindow1->owner = 0;
+    g_TkMenuSubCmdWindow1->canClose = MenuSubCmd_CursorAtTop;
+    g_TkMenuSubCmdWindow1->draw = MenuSubCmd_DrawItems;
+    if (g_TkMenuSubCmdWindow0 != 0) {
+        x = g_TkMenuSubCmdWindow0->x + g_TkMenuSubCmdWindow0->width - g_TkMenuSubCmdWindow1->width;
     } else {
         x = 0x30;
     }
-    D_00326034->data.list.hidePlate = 1;
-    D_00326034->x = x;
-    D_00326034->y = 0x25;
-    D_00326034->data.list.cursorOffset = -1;
-    return D_00326034;
+    g_TkMenuSubCmdWindow1->data.list.hidePlate = 1;
+    g_TkMenuSubCmdWindow1->x = x;
+    g_TkMenuSubCmdWindow1->y = 0x25;
+    g_TkMenuSubCmdWindow1->data.list.cursorOffset = -1;
+    return g_TkMenuSubCmdWindow1;
 }
 
 void TkMenuSetSubCmdWindowCursor(int v) {
-    if (D_00326030) {
-        D_00326030->selectionStep = 1;
-        D_00326030->results[0] = v;
-        D_00326030->selection = v;
-        D_00326030->state = 6;
+    if (g_TkMenuSubCmdWindow0) {
+        g_TkMenuSubCmdWindow0->selectionStep = 1;
+        g_TkMenuSubCmdWindow0->results[0] = v;
+        g_TkMenuSubCmdWindow0->selection = v;
+        g_TkMenuSubCmdWindow0->state = 6;
     }
 }
 
 void TkMenuRestartSubCmdWindow2(void) {
-    if (D_00326030) {
-        D_00326030->selectionStep = 0;
-        D_00326030->state = 1;
+    if (g_TkMenuSubCmdWindow0) {
+        g_TkMenuSubCmdWindow0->selectionStep = 0;
+        g_TkMenuSubCmdWindow0->state = 1;
     }
 }
 
 void TkMenuRestartSubCmdWindow1(void) {
-    if (D_00326034) {
-        D_00326034->selectionStep = 0;
-        D_00326034->state = 1;
+    if (g_TkMenuSubCmdWindow1) {
+        g_TkMenuSubCmdWindow1->selectionStep = 0;
+        g_TkMenuSubCmdWindow1->state = 1;
     }
 }
 
 void TkMenuCloseSubCmdWindow(void) {
-    if (D_00326030) {
-        D_00326030->closeRequested = 1;
-        D_00326030 = 0;
+    if (g_TkMenuSubCmdWindow0) {
+        g_TkMenuSubCmdWindow0->closeRequested = 1;
+        g_TkMenuSubCmdWindow0 = 0;
     }
 }
 
 void TkMenuCloseSubCmdWindow1(void) {
-    if (D_00326034) {
-        D_00326034->closeRequested = 1;
-        D_00326034 = 0;
+    if (g_TkMenuSubCmdWindow1) {
+        g_TkMenuSubCmdWindow1->closeRequested = 1;
+        g_TkMenuSubCmdWindow1 = 0;
     }
 }
 
 void MenuSubCmd_SetValue(int v) {
-    if (D_00326030) {
-        D_00326030->transitionStep = v;
+    if (g_TkMenuSubCmdWindow0) {
+        g_TkMenuSubCmdWindow0->transitionStep = v;
     }
 }
 
 void MenuSubCmd_SetValue2(int v) {
-    if (D_00326034) {
-        D_00326034->transitionStep = v;
+    if (g_TkMenuSubCmdWindow1) {
+        g_TkMenuSubCmdWindow1->transitionStep = v;
     }
 }

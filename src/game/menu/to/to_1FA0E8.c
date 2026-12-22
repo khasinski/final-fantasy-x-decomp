@@ -14,20 +14,20 @@ void *TOAdpWindowPlainXY2(void *list, int x0, int y0, int w, int h)
 
     w -= x0;
     h -= y0;
-    list = func_001FE1C8(list, 0xC8, x0, y0, 0, 0, D_003241C4, D_003241C4);
-    list = func_001FE1C8(list, 0xC9, x0 + t->w, y0, w - t->w, 0, D_003241C4, D_003241C8);
-    list = func_001FE1C8(list, 0xCA, x0, y0 + t->h, 0, h - t->h, D_003241C4, D_003241C4);
-    return func_001FE1C8(list, 0xCB, x0 + t->w, y0 + t->h, w - t->w, h - t->h, D_003241C4, D_003241C8);
+    list = func_001FE1C8(list, 0xC8, x0, y0, 0, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+    list = func_001FE1C8(list, 0xC9, x0 + t->w, y0, w - t->w, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
+    list = func_001FE1C8(list, 0xCA, x0, y0 + t->h, 0, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+    return func_001FE1C8(list, 0xCB, x0 + t->w, y0 + t->h, w - t->w, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
 }
 
 void *TOAdpWindowPlain(void *list, int x, int y, int w, int h)
 {
     MenuShapePart *t = TOGetEasyShapeAdrs(0xC8)->parts;
 
-    list = func_001FE1C8(list, 0xC8, x, y, 0, 0, D_003241C4, D_003241C4);
-    list = func_001FE1C8(list, 0xC9, x + t->w, y, w - t->w, 0, D_003241C4, D_003241C8);
-    list = func_001FE1C8(list, 0xCA, x, y + t->h, 0, h - t->h, D_003241C4, D_003241C4);
-    return func_001FE1C8(list, 0xCB, x + t->w, y + t->h, w - t->w, h - t->h, D_003241C4, D_003241C8);
+    list = func_001FE1C8(list, 0xC8, x, y, 0, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+    list = func_001FE1C8(list, 0xC9, x + t->w, y, w - t->w, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
+    list = func_001FE1C8(list, 0xCA, x, y + t->h, 0, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+    return func_001FE1C8(list, 0xCB, x + t->w, y + t->h, w - t->w, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
 }
 
 void *TOAdpWindowFrame(void *list, int x, int y, int w, int h, u32 c0, u32 c1)
@@ -46,10 +46,10 @@ void TOMkpWindowPlainXY2(int x0, int y0, int w, int h)
 
     w -= x0;
     h -= y0;
-    TOMkpShapeXYWHC2(0xC8, x0, y0, 0, 0, D_003241C4, D_003241C4);
-    TOMkpShapeXYWHC2(0xC9, x0 + t->w, y0, w - t->w, 0, D_003241C4, D_003241C8);
-    TOMkpShapeXYWHC2(0xCA, x0, y0 + t->h, 0, h - t->h, D_003241C4, D_003241C4);
-    TOMkpShapeXYWHC2(0xCB, x0 + t->w, y0 + t->h, w - t->w, h - t->h, D_003241C4, D_003241C8);
+    TOMkpShapeXYWHC2(0xC8, x0, y0, 0, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+    TOMkpShapeXYWHC2(0xC9, x0 + t->w, y0, w - t->w, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
+    TOMkpShapeXYWHC2(0xCA, x0, y0 + t->h, 0, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+    TOMkpShapeXYWHC2(0xCB, x0 + t->w, y0 + t->h, w - t->w, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
     TOCtrlPkt();
 }
 
@@ -65,18 +65,18 @@ void TOMkpWindowPlain(int x, int y, int w, int h)
         register int ww __asm__("$16") = w;
         t = TOGetEasyShapeAdrs(0xC8)->parts;
         __asm__("" : "+r"(xx));
-        func_001FDD78(0xC8, xx, y, ww, t->h, D_003241C4, D_003241C4);
-        func_001FDD78(0xCA, xx, y + t->h, ww, h - t->h, D_003241C4, D_003241C4);
+        func_001FDD78(0xC8, xx, y, ww, t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        func_001FDD78(0xCA, xx, y + t->h, ww, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
     } else {
         register int xx __asm__("$18") = rx;
-        TOMkpShapeXYWHC2(0xC8, xx, y, 0, 0, D_003241C4, D_003241C4);
+        TOMkpShapeXYWHC2(0xC8, xx, y, 0, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
         __asm__("" : "+r"(xx)); /* DEBT(ORDER): keep x copy in s2 across draw calls */
         {
             register int tw __asm__("$7") = t->w;
-            TOMkpShapeXYWHC2(0xC9, xx + tw, y, w - tw, 0, D_003241C4, D_003241C8);
+            TOMkpShapeXYWHC2(0xC9, xx + tw, y, w - tw, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
         }
-        TOMkpShapeXYWHC2(0xCA, xx, y + t->h, 0, h - t->h, D_003241C4, D_003241C4);
-        TOMkpShapeXYWHC2(0xCB, xx + t->w, y + t->h, w - t->w, h - t->h, D_003241C4, D_003241C8);
+        TOMkpShapeXYWHC2(0xCA, xx, y + t->h, 0, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        TOMkpShapeXYWHC2(0xCB, xx + t->w, y + t->h, w - t->w, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor1);
     }
     TOCtrlPkt();
 }
@@ -390,7 +390,7 @@ void TOSetPktSide(int mode)
 {
     mode--;
     if ((u32)mode < 2) {
-        D_00323640 = mode;
+        g_TOPktSide = mode;
     }
 }
 
@@ -883,7 +883,7 @@ void TOMkpBtlRatioNumber(float value, int b, int c, u32 rgba)
     char buf[0x10];
     int i;
 
-    func_002F0008(buf, D_00570080, func_002ED038(value));
+    func_002F0008(buf, g_TOFmtFixed2, func_002ED038(value));
     for (i = 0; i < 16 && buf[i] != 0; i++, b += 20) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             TOMkpShapeXYC2(buf[i] + 0x1B0, b, c, rgba, rgba);
@@ -900,7 +900,7 @@ void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba)
     char buf[0x10];
     int i;
 
-    func_002F0008(buf, D_00570088, a);
+    func_002F0008(buf, g_TOFmtDecimal2, a);
     for (i = 0; i < 8 && buf[i] != 0; i++, b += 16) {
         if (buf[i] >= '0' && buf[i] <= '9') {
             TOMkpShapeXYC2(buf[i] + 0x1BA, b, c, rgba, rgba);
@@ -917,9 +917,9 @@ void TOMkpSetFrameBase(void)
     SgDBuffDc *p = Sg_GetDBuffDC(&D_006672D4);
 
     if (D_006672D4 & 1) {
-        D_006672D0 = p->page[1].draw[0].bits.frame.FBP;
+        g_TODrawFbp = p->page[1].draw[0].bits.frame.FBP;
     } else {
-        D_006672D0 = p->page[0].draw[0].bits.frame.FBP;
+        g_TODrawFbp = p->page[0].draw[0].bits.frame.FBP;
     }
     GIF_AD_TAG(1);
     TOGsFRAME(0, 8, 0, 0);
@@ -930,7 +930,7 @@ void TOMkpRestoreFrame(void)
     GIF_CUR()->ul64[0] = 0x1000000000008001UL;
     GIF_CUR()->ul64[1] = 0xE;
     GIF_NEXT();
-    TOGsFRAME(D_006672D0, 8, 1, 0);
+    TOGsFRAME(g_TODrawFbp, 8, 1, 0);
 }
 
 void TOMkpFrameBufSprite(int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1, int a)
@@ -1110,17 +1110,17 @@ MenuShape *TOGetShapeFromBank(MenuShapeBank *tbl, u32 index)
 
 MenuShape *TOGetWindowLayoutBank0(u32 id)
 {
-    return TOGetShapeFromBank(&D_00321328, id);
+    return TOGetShapeFromBank(&g_TOShapeBank0, id);
 }
 
 MenuShape *TOGetWindowLayoutBank1(u32 id)
 {
-    return TOGetShapeFromBank(&D_00322190, id);
+    return TOGetShapeFromBank(&g_TOShapeBank1, id);
 }
 
 MenuShape *TOGetWindowLayoutBank2(u32 id)
 {
-    return TOGetShapeFromBank(&D_00323440, id);
+    return TOGetShapeFromBank(&g_TOShapeBank2, id);
 }
 
 MenuShape *TOGetEasyShapeAdrs(u32 id)
@@ -1376,13 +1376,13 @@ void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g)
     TOCtrlPkt();
 }
 
-extern u32 D_003241CC;
-extern u32 D_003241D0;
-extern u32 D_003241D4;
+extern u32 g_TOCursorColorHand;
+extern u32 g_TOCursorColorMode4;
+extern u32 g_TOCursorColorMode5;
 
 Qword *func_001FE2F8(Qword *p, int mode, int x, int y)
 {
-    u32 col = D_003241CC;
+    u32 col = g_TOCursorColorHand;
     int r = col & 0xFF;
     int g = (col >> 8) & 0xFF;
     int b = (col >> 16) & 0xFF;
@@ -1440,7 +1440,7 @@ Qword *func_001FE2F8(Qword *p, int mode, int x, int y)
 CmdRec *func_001FE578(CmdRec *p_in, int mode, int x, int y)
 {
     Qword *p = (Qword *)p_in; /* DEBT(CAST): CmdRec and Qword are both 16-byte GIF packet entries */
-    u32 col = D_003241CC;
+    u32 col = g_TOCursorColorHand;
     int r = col & 0xFF;
     int g = (col >> 8) & 0xFF;
     int b = (col >> 16) & 0xFF;
@@ -1506,10 +1506,10 @@ void func_001FE7F8(int mode, int x, int y)
 
     if (mode == 0) {
         id = 0x2D;
-        r = D_003241CC & 0xFF;
-        g = (D_003241CC >> 8) & 0xFF;
-        b = (D_003241CC >> 16) & 0xFF;
-        a = D_003241CC >> 24;
+        r = g_TOCursorColorHand & 0xFF;
+        g = (g_TOCursorColorHand >> 8) & 0xFF;
+        b = (g_TOCursorColorHand >> 16) & 0xFF;
+        a = g_TOCursorColorHand >> 24;
         flag = 0;
     }
     if (mode == 4) {
@@ -1526,10 +1526,10 @@ void func_001FE7F8(int mode, int x, int y)
         if (y > 0x197) {
             y = 0x197;
         }
-        r = D_003241D0 & 0xFF;
-        g = (D_003241D0 >> 8) & 0xFF;
-        b = (D_003241D0 >> 16) & 0xFF;
-        a = D_003241D0 >> 24;
+        r = g_TOCursorColorMode4 & 0xFF;
+        g = (g_TOCursorColorMode4 >> 8) & 0xFF;
+        b = (g_TOCursorColorMode4 >> 16) & 0xFF;
+        a = g_TOCursorColorMode4 >> 24;
         flag = 0;
     }
     if (mode == 5) {
@@ -1546,10 +1546,10 @@ void func_001FE7F8(int mode, int x, int y)
         if (y > 0x197) {
             y = 0x197;
         }
-        r = D_003241D4 & 0xFF;
-        g = (D_003241D4 >> 8) & 0xFF;
-        b = (D_003241D4 >> 16) & 0xFF;
-        a = D_003241D4 >> 24;
+        r = g_TOCursorColorMode5 & 0xFF;
+        g = (g_TOCursorColorMode5 >> 8) & 0xFF;
+        b = (g_TOCursorColorMode5 >> 16) & 0xFF;
+        a = g_TOCursorColorMode5 >> 24;
         flag = 0;
     }
     hdr = TOGetWindowLayoutBank0(id);

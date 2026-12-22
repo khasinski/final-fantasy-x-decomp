@@ -11,42 +11,42 @@
 
 s32 Sg_RegSetValue(int i, int v)
 {
-    RegEntry *e = &D_00303558[i];
+    RegEntry *e = &g_SgRegTable[i];
 
     switch (e->kind) {
     case 1:
-        D_0057D690[e->off] = v;
+        g_SgRegBytes[e->off] = v;
         break;
     case 2:
-        D_0057D690[e->off] = v;
-        D_0057D690[e->off + 1] = v >> 8;
+        g_SgRegBytes[e->off] = v;
+        g_SgRegBytes[e->off + 1] = v >> 8;
         break;
     }
-    return D_0057DA90 = 1;
+    return g_SgRegDirty = 1;
 }
 
 void Sg_RegSetString(int idx, char *str)
 {
-    if ((u32)func_002F0840(str) < D_00303558[idx].kind) {
-        func_002F072C((char *)D_0057D690 + D_00303558[idx].off, str);
-        D_0057DA90 = 1;
+    if ((u32)func_002F0840(str) < g_SgRegTable[idx].kind) {
+        func_002F072C((char *)g_SgRegBytes + g_SgRegTable[idx].off, str);
+        g_SgRegDirty = 1;
     }
 }
 
 u8 *Sg_RegGetPtr(s32 idx)
 {
-    return D_0057D690 + D_00303558[idx].off;
+    return g_SgRegBytes + g_SgRegTable[idx].off;
 }
 
 int Sg_RegGetValue(int i, int def)
 {
-    RegEntry *e = &D_00303558[i];
+    RegEntry *e = &g_SgRegTable[i];
 
     switch (e->kind) {
     case 1:
-        return D_0057D690[D_00303558[i].off];
+        return g_SgRegBytes[g_SgRegTable[i].off];
     case 2:
-        return (D_0057D690[e->off + 1] << 8) | D_0057D690[e->off];
+        return (g_SgRegBytes[e->off + 1] << 8) | g_SgRegBytes[e->off];
     default:
         return def;
     }
@@ -54,14 +54,14 @@ int Sg_RegGetValue(int i, int def)
 
 void Sg_RegUploadVram(void) {
     GsLoadImage sp;
-    if ((D_0057D690[0] != 0x29) || (D_0057D690[1] != 0xFF)) {
-        CALL_func_002ED0E0_INT(D_0057D690, 0x400);
-        D_0057D690[0] = 0x29;
-        D_0057D690[1] = 0xFFU;
+    if ((g_SgRegBytes[0] != 0x29) || (g_SgRegBytes[1] != 0xFF)) {
+        CALL_func_002ED0E0_INT(g_SgRegBytes, 0x400);
+        g_SgRegBytes[0] = 0x29;
+        g_SgRegBytes[1] = 0xFFU;
     }
     sceGsSetDefLoadImage(&sp, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
-    sceGsExecLoadImage(&sp, D_0057D690);
+    sceGsExecLoadImage(&sp, g_SgRegBytes);
     func_002DA610(0, 0);
 }
 
@@ -72,28 +72,28 @@ void Sg_LoadVramResource(void)
     s32 off = 2;
 
     for (i = 0; i < 20; i++) {
-        D_00303558[i].off = off;
-        off += D_00303558[i].kind;
+        g_SgRegTable[i].off = off;
+        off += g_SgRegTable[i].kind;
     }
     sceGsSetDefStoreImage(&ctx, 0x2EFC, 1, 0, 0, 0, 0x10, 0x10);
     FlushCache(0);
-    sceGsExecStoreImage(&ctx, D_0057D690);
+    sceGsExecStoreImage(&ctx, g_SgRegBytes);
     func_002DA610(0, 0);
     FlushCache(0);
-    if (D_0057D690[0] != 0x29 || D_0057D690[1] != 0xFF) {
+    if (g_SgRegBytes[0] != 0x29 || g_SgRegBytes[1] != 0xFF) {
         Sg_RegUploadVram();
     }
 }
 
 void Sg_RegUpdate(void)
 {
-    if (D_0057DA90 != 0) {
-        D_0057DA94 = 30;
+    if (g_SgRegDirty != 0) {
+        g_SgRegFlushTimer = 30;
     }
-    D_0057DA90 = 0;
-    if (D_0057DA94 != 0) {
-        D_0057DA94--;
-        if (D_0057DA94 == 0) {
+    g_SgRegDirty = 0;
+    if (g_SgRegFlushTimer != 0) {
+        g_SgRegFlushTimer--;
+        if (g_SgRegFlushTimer == 0) {
             Sg_RegUploadVram();
         }
     }

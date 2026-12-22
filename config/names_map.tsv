@@ -2842,7 +2842,7 @@ func_0015E858	MovieViewer_Audio	ffxsym	agent-pc	high	pc@0x77c360 mode +0x506c8 0
 func_0015E910	MovieDecoder_runCommand	ffxsym	agent-pc	high	pc@0x77e460 switch on record command 0x40/0x50/0x1c30/0x6400...
 func_0015ED58	IpuLoadMacroblock	ffxsym	agent-pc	high	pc@0x77e210 loads macroblock rows with offset, clears outside-frame quarters
 func_0015F028	MovieViewer_BlockStep	ffxsym	agent-pc	high	pc@0x77c3c0 mode 2 AddBlock2, 3 ClearBlock0, odd x/y mod 16 AddBlock1
-func_0015F140	chr_texanim_clut_swizzle	ffxsym	agent-pc	high	pc@0x77ca10 dst[i]=src[table[i]] 64 bytes, two tables by flag
+func_0015F140	MovReorderQuantMatrix	ps2	agent-review	high	dst[i] = src[order[i]], 64 bytes, zigzag or alternate scan order; called with the MPEG intra/non-intra matrices
 func_0015F198	TexAnim_LoadImage101	ffxsym	agent-pc	high	pc@0x77e7c0 addr>=0x70000000 less 0x80000000, bytes/16, cmd 0x101
 func_0015F1F8	loadImage	ffxsym	agent-pc	high	pc@0x77e730 same addr fixup, DMA ch 0x1000B0xx, cmd 0x100
 func_0015F258	GsSetFrameRegs	ffxsym	agent-pc	high	pc@0x77e830 0xff0000, &=0x7cf, src,dst,size/16, 0x101; caller IpuLoadMacroblock
@@ -3543,9 +3543,9 @@ func_0017DC08	yiMallocD	ffxsym	agent-review	high	name checked against the C body
 func_0017DC30	yiMallocQuiet	ffxsym	agent-pc	high	pc@0x90bc10 error-ignore flag set then user_malloc
 func_0017DC70	yiFree	ffxsym	agent-pc	high	pc@0x90bbc0 frees block with kind 0xC
 func_0017DC98	yiImage_GSSInit	switch	callgraph	high	sw@710053be80 votes=2 struct=1 size=1.00 strs=0
-func_0017DE50	yiImage_printusemem	switch	strings	high	sw@710053c190 strs=6/6 score=6.00 e.g.'GSmem(texture UL area) *** %5.1f%%(%3.1f'; steam@918ba0 strings+bridge agrees
+func_0017DE50	yiImage_AllocVram	ps2	agent-review	high	takes (size, format) from the free VRAM regions, returns the block address; the strings of yiImage_printusemem belong to func_0017DF98
 func_0017DF80	yiVramSetLimit	ffxsym	agent-pc	high	pc@0x919630 D_ECE0 = 0xE0000 - (pages<<14) = (0x38-pages)<<14
-func_0017DF98	yiImage_PrintVramUsage	ps2	agent-review	high	name checked against the C body; printf usage percentages of every VRAM region and clut
+func_0017DF98	yiImage_printusemem	switch	strings	high	prints the GSmem(texture ... area) usage strings that identify the Switch function
 func_0017E558	yiVramAlloc	ffxsym	agent-pc	high	pc@0x918130 bump alloc rounded to 64, returns addr>>6 or -1 past limit
 func_0017E5A8	yiImageVramAlloc	ffxsym	agent-pc	high	pc@0x917d80 psm 0x14/0x13 -> 0x2c/0x1b below page 0x2e00, PSMT4 page cache
 func_0017E688	yiImageTakeLastPage	ffxsym	agent-pc	high	pc@0x917e70 last area as 0x1b/0x2c, second PSMT4 shares as 0x24
@@ -5076,8 +5076,8 @@ func_001CF130	MsStatusEffectCheck	switch	xport	high	sw@7100352120 via steam call
 func_001CF278	MsStatusDefenseEffect	switch	xport	medium	sw@7100352470 via steam callgraph(medium)
 func_001CF3F0	MsStatusEffectClear	switch	xport	high	sw@7100352970 via steam callgraph(high); steam@79f130 callgraph agrees
 func_001CF458	MsSetChrEffect8	ffxsym	agent-pc	high	pc@0x79eba0 calls chr effect kind 8 with global 1, counts +fAD3
-func_001CF4B0	MsSetOwnerEffect7	ffxsym	agent-pc	high	pc@0x79eca0 op_et_eff owner with MsGetEffID kind 7, counts
-func_001CF558	MsSetOwnerEffect8	ffxsym	agent-pc	high	pc@0x79ec40 op_et_eff owner with MsGetEffID kind 8, counts
+func_001CF4B0	MsSetCommonEffect7	ps2	agent-review	high	effect kind 7 from the common battle effect data (g_BtlEffectData); no owner resource involved
+func_001CF558	MsSetCommonEffect8	ps2	agent-review	high	effect kind 8 from the common battle effect data (g_BtlEffectData); no owner resource involved
 func_001CF600	MsSetChrEffectNext	ffxsym	agent-pc	high	pc@0x79ebe0 effect id from chr counter MsGetEffID kind 0xe, op_et_eff
 func_001CF6A8	MsSetStealEffect	ffxsym	agent-pc	high	pc@0x79ed00 MsSetChrEffectNext with 9 or 10
 func_001CF6D0	MsSetStealGillEffect	ffxsym	agent-pc	high	pc@0x79ed20 MsSetChrEffectNext with 0x4c or 0x4d
@@ -6912,22 +6912,22 @@ func_00232C88	MenuItem_CellTable	ffxsym	agent-pc	high	pc@0x8c4f80 U4Id4 table by
 func_00232D30	MenuItem_CursorTable	ffxsym	agent-pc	high	pc@0x8c4ff0 Pt16 list by target/language
 func_00232DB8	MenuNameEntry_LoadLayout	ffxsym	agent-pc	high	pc@0x8c5050 GetCommonPlate 0xda/0xdb + SeqGetNum/Color layout
 func_00232F48	MenuNameEntry_Commit	ffxsym	agent-pc	high	pc@0x8c4e60 key entries copied into save name
-func_00233060	Menu_ParseItemKeys	ffxsym	agent-pc	high	pc@0x8c5280 splits key string into 4-byte entries, rest cleared
-func_00233110	MenuItem_LoadTargetKeys	ffxsym	agent-pc	high	pc@0x8c5320 target>=0: ParseItemKeys(GetNameMes)
+func_00233060	MenuNameEntry_ParseName	ps2	agent-review	high	splits a name string into the 32 typed-character entries of the name entry
+func_00233110	MenuNameEntry_LoadDefaultName	ps2	agent-review	high	loads the default name of the character (by language) into the name entry
 func_002331A8	MenuItem_DrawTargetFace	ffxsym	agent-pc	high	pc@0x8c3ec0 StatusBG + face by target >=8
 func_00233280	MenuNameEntry_OpenCharWindow	ffxsym	agent-review	high	name checked against the C body; pc@0x8c43f0 window with chr arg stored, face draw
 func_00233328	MenuItem_DrawCellCursor	ffxsym	agent-pc	high	pc@0x8c4a90 cursor when side column flag ==1
 func_00233398	MenuItem_DrawTargetNames	ffxsym	agent-pc	high	pc@0x8c4030 per cursor-table name with plate and cursor
 func_00233520	MenuItem_IsUsable2	ffxsym	agent-pc	high	pc@0x8c3550 lists 4 and 3-with-target use key-use flag
 func_00233560	MenuNameEntry_RegistWindow	ffxsym	agent-pc	high	pc@0x8c4450 allocs window with name entry callbacks, registers
-func_002335E0	MenuItem_KeyRowCount	ffxsym	agent-pc	high	pc@0x8c5180 rows of three by language table
+func_002335E0	MenuNameEntry_KeyRowCount	ps2	agent-review	high	rows of the character grid by language
 func_00233698	MenuItem_CursorCount	ffxsym	agent-pc	high	pc@0x8c5030 entries of CursorTable before terminator
 func_002336E8	MenuItem_SetCell	ffxsym	agent-pc	high	pc@0x8c5260 cell = x + 15*y
-func_00233700	MenuItem_TypeKey	ffxsym	agent-pc	high	pc@0x8c4c90 key under cursor into first empty key-use cell
+func_00233700	MenuNameEntry_TypeKey	ps2	agent-review	high	character under the cursor into the first empty entry
 func_00233890	MenuNameEntry_DeleteKey	ffxsym	agent-pc	high	pc@0x8c44d0 clears last key-use entry
 func_002338D0	MenuNameEntry_WindowCtrl	ffxsym	agent-pc	high	pc@0x8c3580 name entry control state machine
-func_00234100	MenuItem_DrawKeyCursor	ffxsym	agent-pc	high	pc@0x8c4b60 cursor at cell (col%5, row)
-func_002341E8	MenuItem_DrawKeyUseCells	ffxsym	agent-pc	high	pc@0x8c4770 centred key-use cells, (10-n)*step/2
+func_00234100	MenuNameEntry_DrawKeyCursor	ps2	agent-review	high	cursor on the character grid
+func_002341E8	MenuNameEntry_DrawTypedName	ps2	agent-review	high	draws the typed name characters centred
 func_00234428	MenuNameEntry_DrawKeys	ffxsym	agent-pc	high	pc@0x8c4550 key rows, 3 per line, names from table
 func_00234628	MenuNameEntry_Draw	ffxsym	agent-pc	high	pc@0x8c3d00 name entry draw step
 func_002346D8	TkMenuOpenNameEntryWindow	ffxsym	agent-pc	high	pc@0x8c4250 help 0x200c/0x204e/0x200b, target<0x12 else -1
@@ -7068,8 +7068,8 @@ func_0023B3E0	MenuShop_DrawRows	ffxsym	agent-pc	high	pc@0x8dabf0 loop of MenuSho
 func_0023B488	MenuWShop_BuyListCursor	ffxsym	agent-pc	high	pc@0x8dab70 cursor at row (selection - firstRow) * 0x20 for the buy list
 func_0023B4C8	MenuWShop_BuyListDraw	ffxsym	agent-pc	high	pc@0x8da050 buy list draw: plates, item count, scroll bar
 func_0023B708	MenuWShop_OpenSelWindow	ffxsym	agent-pc	high	pc@0x8da8f0 list window kept in D_00694124 (0x0186ac34), 10 rows, itemCount from the shop count
-func_0023B7B8	MenuTuto_CloseWindow	ffxsym	agent-pc	high	pc@0x8d9b30 close D_00694124 and stop its scene
-func_0023B7F0	MenuTuto_RestartWindow	ffxsym	agent-pc	high	pc@0x8daaa0 TkMenuRestartSelFileWindow on D_00694124
+func_0023B7B8	MenuWShop_CloseSelWindow	ps2	agent-review	high	closes the window of MenuWShop_OpenSelWindow (D_00694124); not the tutorial
+func_0023B7F0	MenuWShop_RestartSelWindow	ps2	agent-review	high	restarts the window of MenuWShop_OpenSelWindow
 func_0023B810	MenuWShop_SellWindowCtrl	ffxsym	agent-pc	high	pc@0x8d9df0 sell list ctrl while sub-cmd busy
 func_0023B838	MenuItem_DrawRow	ffxsym	agent-pc	high	pc@0x8daf50 list row: plate, owned count, item name
 func_0023B940	MenuItem_DrawRowPairs	ffxsym	agent-pc	high	pc@0x8daea0 two-column rows, one row pair per step
@@ -7077,8 +7077,8 @@ func_0023BA20	MenuWShop_SellWindowCursor	ffxsym	agent-pc	high	pc@0x8dae00 two-co
 func_0023BAA0	MenuWShop_DrawSellWindow	ffxsym	agent-pc	high	pc@0x8da470 two-column sell list draw with scroll and cursor
 func_0023BC30	MenuWShop_UsableByte	ffxsym	agent-pc	high	pc@0x8d9b00 (list, i) returns byte +3 of the item list entry
 func_0023BC48	MenuWShop_OpenSellWindow	ffxsym	agent-pc	high	pc@0x8da950 window over inventory list, kept in D_00694128 (0x0186ac38)
-func_0023BD00	MenuTuto_CloseWindow2	ffxsym	agent-pc	high	pc@0x8d9b60 close D_00694128 and stop its scene
-func_0023BD40	MenuTuto_RestartWindow2	ffxsym	agent-pc	high	pc@0x8daac0 restart D_00694128
+func_0023BD00	MenuWShop_CloseSellWindow	ps2	agent-review	high	closes the window of MenuWShop_OpenSellWindow (D_00694128); not the tutorial
+func_0023BD40	MenuWShop_RestartSellWindow	ps2	agent-review	high	restarts the window of MenuWShop_OpenSellWindow
 func_0023BD68	MenuWShop_DrawGil	ps2	agent-review	high	name checked against the C body; draw of the gil panel window: MsGetGIL then gil plate
 func_0023BDD0	MenuWShop_OpenWindow3	ffxsym	agent-pc	high	pc@0x8da9c0 gil window kept in D_00694120 (0x0186ac30), layer 2 group 3
 func_0023BE40	TkMenuWShopCloseWindow3	ffxsym	agent-pc	high	pc@0x8d9b90 close D_00694120

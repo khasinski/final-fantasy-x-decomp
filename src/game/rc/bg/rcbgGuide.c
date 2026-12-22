@@ -150,7 +150,7 @@ void rcbgModelSetAlpha(S2Vt *model, s32 alpha) {
                 if (part->type >= 4) {
                     color[15] = value;
                 }
-                color += D_00313710[part->type];
+                color += g_rcbgPrimSizeTable[part->type];
             }
             remaining -= part->count;
             part = (RcModelPartHdr *)color;
@@ -201,7 +201,7 @@ void rcbgModelDraw(S2Vt *o)
         v[3][1] = v[1][1];
         v[3][2] = v[0][2];
         v[3][3] = v[2][3] = v[0][3] = v[1][3] = 1.0f;
-        if (rcbgClipVertex(D_00313950, v0p, 4) != 0) {
+        if (rcbgClipVertex(g_RcbgClipWorldMatrix, v0p, 4) != 0) {
             return;
         }
     }
@@ -216,7 +216,7 @@ RcModelPartHdr *rcbgModelGetPrimHeader(S2Vt *o, int n) {
     int i;
 
     for (i = 0; i < n; i++) {
-        p = (RcModelPartHdr *)((u8 *)p + (D_00313710[p->type] * p->count + sizeof(*p)));
+        p = (RcModelPartHdr *)((u8 *)p + (g_rcbgPrimSizeTable[p->type] * p->count + sizeof(*p)));
     }
     return p;
 }
@@ -324,7 +324,7 @@ void rcbgGuideInit(void *p) {
 
     func_002EF0D0(o, 0, sizeof(*o));
     o->f6C = 350.0f;
-    D_00313720 |= 0x100;
+    g_GuideFlags |= 0x100;
     Guide_FadeOff();
 }
 
@@ -500,7 +500,7 @@ int yiSegIntersect2(float *p0, float *p1, float *q0, float *q1, float *out)
     return ret;
 }
 
-extern float D_00313750[];
+extern float g_RcbgGuideColorTable[];
 extern float acosf(float a);
 extern void rcPrimTri(int a, float cx, float cy, float r, float rot);
 void rcPrimCircleLine(int a3, float cx, float cy, float r);
@@ -561,7 +561,7 @@ void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float
     }
 
     t = (float)(obj->frame & 0xF) / 15.0f;
-    base = D_00313750;
+    base = g_RcbgGuideColorTable;
     col[0] = (base[4] - 204.0f) * t + 204.0f;
     col[1] = (base[5] - 96.0f) * t + 96.0f;
     col[2] = (base[6] - 32.0f) * t + 32.0f;
@@ -575,8 +575,8 @@ void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float
 }
 
 extern s32 D_00313734;
-extern s32 D_00313738;
-extern s32 D_0031373C;
+extern s32 g_RcbgGuideHoldLimit;
+extern s32 g_RcbgGuideHoldCounter;
 extern s32 D_00313740;
 extern s32 D_00313744;
 extern s32 D_00313748;
@@ -586,9 +586,9 @@ void Guide_FadeStep(int a0)
     if (a0 != 0) {
         switch (D_00313734) {
         case 0:
-            D_0031373C++;
-            if (D_0031373C >= D_00313738) {
-                D_0031373C = 0;
+            g_RcbgGuideHoldCounter++;
+            if (g_RcbgGuideHoldCounter >= g_RcbgGuideHoldLimit) {
+                g_RcbgGuideHoldCounter = 0;
                 D_00313734 = 1;
             }
             break;
@@ -615,9 +615,9 @@ void Guide_FadeStep(int a0)
             D_00313734 = 3;
             break;
         case 2:
-            D_0031373C++;
-            if (D_0031373C > D_00313738) {
-                D_0031373C = 0;
+            g_RcbgGuideHoldCounter++;
+            if (g_RcbgGuideHoldCounter > g_RcbgGuideHoldLimit) {
+                g_RcbgGuideHoldCounter = 0;
                 D_00313734 = 3;
             }
             break;
@@ -637,7 +637,7 @@ void Guide_FadeStep(int a0)
 
 void Guide_FadeOff(void) {
     D_00313734 = 0;
-    D_0031373C = 0;
+    g_RcbgGuideHoldCounter = 0;
     D_00313744 = 0;
     D_00313748 = 0;
 }
@@ -710,7 +710,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
     if (m == 0) {
         return;
     }
-    if (!(D_00313720 & 1)) {
+    if (!(g_GuideFlags & 1)) {
         Guide_FadeOff();
         return;
     }
@@ -840,7 +840,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
         rcbgGuideUpdateWalk(sub, mvp, rect);
         gs0[4] = 0x44;
     }
-    if (D_00313720 & 0x100) {
+    if (g_GuideFlags & 0x100) {
         rcbgModelDraw(m);
     }
     idx = -1;
@@ -880,7 +880,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
             RC_VEC4_COPY(cur, v);
             continue;
         }
-        RC_VEC4_COPY(col, &D_00313750[kind * 4]);
+        RC_VEC4_COPY(col, &g_RcbgGuideColorTable[kind * 4]);
         if (flags & 0x1000) {
             col[3] = blink;
         } else {
@@ -913,7 +913,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
             break;
         }
         if (flags & 0x400) {
-            rcPrimCircleLine((int)&D_00313750[k2 * 4], v[0], v[1], 10.0f);
+            rcPrimCircleLine((int)&g_RcbgGuideColorTable[k2 * 4], v[0], v[1], 10.0f);
         }
     }
     if (flag) {
@@ -982,7 +982,7 @@ void rcbgGuideUpdateWalk(GuideMap *arg0, void *mtx, float *pos)
     va[2] = (m->v90.v[6] + 2.0f) * 10.0f;
     va[3] = 1.0f;
     rcPacketDataInit(&pkt);
-    rcPacketDataOpenAdr(&pkt, D_00303550);
+    rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
     q->d.lo = 3 | ((u64)1 << 60);
     q->d.hi = 0xE;
@@ -1111,13 +1111,13 @@ void Guide_RevealFog(GuideMap *arg0, float fx, float fz) {
 }
 
 void rcbgGuideGetScreen(void *unused, float *scale, float *pos) {
-    *scale = D_00313728 * (1.0f / 256.0f);
-    pos[0] = D_0031372C - 256.0f;
-    pos[1] = D_00313730 - 208.0f;
+    *scale = g_GuideSize * (1.0f / 256.0f);
+    pos[0] = g_GuidePosX - 256.0f;
+    pos[1] = g_GuidePosY - 208.0f;
 }
 
 void rcbgGuideSetTarget(struct W3Sub *sub, int a) {
-    D_00313724 = a;
+    g_GuideTarget = a;
     switch (a) {
     case 0:
         rcbgGuideSetSize(sub, 0x80);
@@ -1143,44 +1143,44 @@ void rcbgGuideSetTarget(struct W3Sub *sub, int a) {
 }
 
 void rcbgGuideSetSize(struct W3Sub *sub, int a) {
-    D_00313728 = a;
+    g_GuideSize = a;
 }
 
 void rcbgGuideSetPos(struct W3Sub *sub, int a, int b) {
-    D_0031372C = a;
-    D_00313730 = b;
+    g_GuidePosX = a;
+    g_GuidePosY = b;
 }
 
 void rcbgGuideSetFlag3(struct W3Sub *sub, int a) {
     if (a != 0) {
-        D_00313720 |= 8;
+        g_GuideFlags |= 8;
     } else {
-        D_00313720 &= ~8U;
+        g_GuideFlags &= ~8U;
     }
 }
 
 void rcbgGuideSetDispProg(struct W3Sub *sub, int a) {
     if (a != 0) {
-        D_00313720 |= 1;
+        g_GuideFlags |= 1;
     } else {
-        D_00313720 &= ~1U;
+        g_GuideFlags &= ~1U;
     }
 }
 
 void rcbgGuideSetFlag8(struct W3Sub *sub, int a) {
     if (a != 0) {
-        D_00313720 |= 0x100;
+        g_GuideFlags |= 0x100;
     } else {
-        D_00313720 &= ~0x100U;
+        g_GuideFlags &= ~0x100U;
     }
 }
 
 void rcbgGuideSetFlags(struct W3Sub *sub, int a) {
-    D_00313720 |= a;
+    g_GuideFlags |= a;
 }
 
 void rcbgGuideClearFlags(struct W3Sub *sub, int a) {
-    D_00313720 &= ~a;
+    g_GuideFlags &= ~a;
 }
 
 int func_00197C70(struct W3Sub *sub) {
@@ -1205,9 +1205,9 @@ float rcbgGuideGetLimit(struct W3Sub *sub) {
 }
 
 int func_00197CB8(void) {
-    return D_00313720;
+    return g_GuideFlags;
 }
 
 int rcbgGuideGetTarget(void) {
-    return D_00313724;
+    return g_GuideTarget;
 }

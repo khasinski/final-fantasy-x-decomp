@@ -75,13 +75,13 @@ double func_002E9938(double x, double *iptr) {
 
 void func_002E9B10(void)
 {
-    while (*D_00567EB4) {
-        D_00567EB4++;
-        (*(D_00567EB4 - 1))();
+    while (*g_CrtFuncListCursor) {
+        g_CrtFuncListCursor++;
+        (*(g_CrtFuncListCursor - 1))();
     }
 }
 
-extern void (*D_0057CBB0[])(void); /* __CTOR_LIST__ */
+extern void (*g_CtorList[])(void); /* __CTOR_LIST__ */
 
 /* __do_global_ctors */
 
@@ -91,15 +91,15 @@ extern void (*D_0057CBB0[])(void); /* __CTOR_LIST__ */
 void func_002E9B68(void)
 {
     do {
-        unsigned long nptrs = (int)D_0057CBB0[0];
+        unsigned long nptrs = (int)g_CtorList[0];
         unsigned i;
 
         if (nptrs == (unsigned long)-1) {
-            for (nptrs = 0; D_0057CBB0[nptrs + 1] != 0; nptrs++) {
+            for (nptrs = 0; g_CtorList[nptrs + 1] != 0; nptrs++) {
             }
         }
         for (i = nptrs; i >= 1; i--) {
-            D_0057CBB0[i]();
+            g_CtorList[i]();
         }
     } while (0);
 }

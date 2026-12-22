@@ -69,7 +69,7 @@ void ovl_09194_01b06db8(Obj6DB8 *s0) {
         float fm3 = -3.0f;
         s32 cm2000;
         u8 *p12e0;
-        void *arg680;
+        s32 arg680;
         s0->f71 = 1;
         s0->f610 = 0;
         cm2000 = -0x2000;

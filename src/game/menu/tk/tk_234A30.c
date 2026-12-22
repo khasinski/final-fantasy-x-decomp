@@ -10,22 +10,22 @@
 void MenuConfig_LoadLayout(void)
 {
     if (FFXGetHddEnable() == 1) {
-        TkMn2GetCommonPlate(&D_00693F78, D_00572230, D_00572240, D_00572250, 0xCC, 0xCD);
-        D_00693FBC = V5_TkMn2SeqGetNum_int(D_00572260);
+        TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, D_00572230, D_00572240, D_00572250, 0xCC, 0xCD);
+        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(D_00572260);
     } else {
-        TkMn2GetCommonPlate(&D_00693F78, D_00572270, D_00572240, D_00572250, 0xCC, 0xCD);
-        D_00693FBC = V5_TkMn2SeqGetNum_int(D_00572288);
+        TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, D_00572270, D_00572240, D_00572250, 0xCC, 0xCD);
+        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(D_00572288);
     }
-    TkMn2SeqGetRect(D_005722A0, D_00693F90);
+    TkMn2SeqGetRect(D_005722A0, g_TkMenuConfigRowRect);
     TkMn2SeqGetRect(D_005722B0, D_00693FA0);
     TkMn2SeqGetRect(D_005722C0, D_00693FC0);
-    TkMn2SeqGetPos(D_005722D0, D_00693F98);
-    TkMn2SeqGetPos(D_005722E0, D_00693FB0);
+    TkMn2SeqGetPos(D_005722D0, g_TkMenuConfigRowPos);
+    TkMn2SeqGetPos(D_005722E0, g_TkMenuConfigOptionPos);
     TkMn2SeqGetPos(D_005722F0, D_00693FA8);
     D_00693FB4 = TkMn2SeqGetColor(D_00572300);
     D_00693FB8 = TkMn2SeqGetColor(D_00572310);
-    D_00693FC8 = TkMn2SeqGetColor(D_00572320);
-    D_00693FCC = TkMn2SeqGetColor(D_00572330);
+    g_TkMenuConfigPlateColorA = TkMn2SeqGetColor(D_00572320);
+    g_TkMenuConfigPlateColorB = TkMn2SeqGetColor(D_00572330);
 }
 
 void MenuConfig_GetSoundMode(MenuConfigItem *o) {
@@ -291,18 +291,18 @@ void MenuConfig_SetHdd(MenuConfigItem *o)
 }
 
 MenuConfigItem *MenuConfig_GetRow(int i) {
-    return D_00693F70[i];
+    return g_TkMenuConfigRowList[i];
 }
 
 void MenuParty_CursorPrev(void)
 {
     do {
-        D_00693F68--;
-        if ((s8)D_00693F68 < 0) {
+        g_TkMenuConfigCursor--;
+        if ((s8)g_TkMenuConfigCursor < 0) {
             /* DEBT(CAST): this routine reads only the low byte of the word count. */
-            D_00693F68 = *(u8 *)&D_00693F6C - 1;
+            g_TkMenuConfigCursor = *(u8 *)&g_TkMenuConfigRows - 1;
         }
-    } while (D_00693F70[(s8)D_00693F68]->enabled != 1);
+    } while (g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor]->enabled != 1);
 }
 
 void MenuParty_CursorNext(void)
@@ -311,13 +311,13 @@ void MenuParty_CursorNext(void)
 
     do
     {
-        next = D_00693F68 + 1;
-        D_00693F68 = (u8) next;
-        if ((s8) next >= D_00693F6C)
+        next = g_TkMenuConfigCursor + 1;
+        g_TkMenuConfigCursor = (u8) next;
+        if ((s8) next >= g_TkMenuConfigRows)
         {
-            D_00693F68 = 0;
+            g_TkMenuConfigCursor = 0;
         }
-    } while (D_00693F70[(s8) D_00693F68]->enabled != 1);
+    } while (g_TkMenuConfigRowList[(s8) g_TkMenuConfigCursor]->enabled != 1);
 }
 
 extern s32 D_00325F1C;
@@ -366,7 +366,7 @@ void TkMenuCtrlConfig(Task *t)
                 if (trg & 0x8000) {
                     MenuConfigItem *r;
                     SndSepPlaySimple(0x80000001);
-                    r = D_00693F70[(s8)D_00693F68];
+                    r = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
                     if (--r->selection < 0) {
                         r->selection = r->count - 1;
                     }
@@ -375,7 +375,7 @@ void TkMenuCtrlConfig(Task *t)
                 if (trg & 0x2000) {
                     MenuConfigItem *r;
                     SndSepPlaySimple(0x80000001);
-                    r = D_00693F70[(s8)D_00693F68];
+                    r = g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor];
                     if (++r->selection >= r->count) {
                         r->selection = 0;
                     }
@@ -387,7 +387,7 @@ void TkMenuCtrlConfig(Task *t)
             }
             break;
         case 4:
-            if (D_00693F60 != func_001BD360()) {
+            if (g_TkMenuConfigEnglish != func_001BD360()) {
                 *step = 6;
             } else {
                 SndSepPlaySimple(0x80000004);
@@ -398,7 +398,7 @@ void TkMenuCtrlConfig(Task *t)
             *step = 11;
             break;
         case 6: {
-            Task **p = &D_00693F64;
+            Task **p = &g_TkMenuConfigWindows;
             *p = MenuSubCmd_OpenC(TkMenuConfigMes(0x22), 0, 0);
             TOSwapInternationalEnvInit(func_001BD360());
             *step = 7;
@@ -443,23 +443,23 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
     int i;
 
     cfg = MenuConfig_GetRow(idx);
-    box = D_00693F78;
+    box = g_TkMenuConfigRowPlate;
     box.rect[1] += y;
     box.rect[0] += x;
-    box.rect[1] += idx * (D_00693FBC - 5);
+    box.rect[1] += idx * (g_TkMenuConfigRowStepY - 5);
     TkMn2DrawCommonPlateR(&box);
-    sx = box.rect[0] + D_00693FB0[0];
-    sy = box.rect[1] + D_00693FB0[1];
+    sx = box.rect[0] + g_TkMenuConfigOptionPos[0];
+    sy = box.rect[1] + g_TkMenuConfigOptionPos[1];
     TkMn2DrawMesL(sx, sy, TkMenuConfigMes(cfg->title), 0);
-    if (idx == (s8)D_00693F68) {
+    if (idx == (s8)g_TkMenuConfigCursor) {
         func_00235710(sx, sy, 0);
     }
-    box.rect[0] += D_00693F98[0];
-    box.rect[1] += D_00693F98[1];
-    box.rect[2] = D_00693F90[2];
-    box.rect[3] = D_00693F90[3];
-    box.x08 = D_00693FC8;
-    box.x0C = D_00693FCC;
+    box.rect[0] += g_TkMenuConfigRowPos[0];
+    box.rect[1] += g_TkMenuConfigRowPos[1];
+    box.rect[2] = g_TkMenuConfigRowRect[2];
+    box.rect[3] = g_TkMenuConfigRowRect[3];
+    box.x08 = g_TkMenuConfigPlateColorA;
+    box.x0C = g_TkMenuConfigPlateColorB;
     box.x10 = 0xD8;
     box.x14 = 0xD9;
     TkMn2DrawCommonWindow(&box);
@@ -469,8 +469,8 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
         void *str;
         int w;
 
-        sx = box.rect[0] + (i + 1) * D_00693F90[2] / (cfg->count + 1);
-        sy = box.rect[1] + D_00693F98[1];
+        sx = box.rect[0] + (i + 1) * g_TkMenuConfigRowRect[2] / (cfg->count + 1);
+        sy = box.rect[1] + g_TkMenuConfigRowPos[1];
         str = TkMenuConfigMes(msg);
         w = TkMn2StringWidth(str);
         sx -= w / 2;
@@ -478,7 +478,7 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
         if (i == cfg->selection && cfg->enabled != 0) {
             func_00225BE8(idx, sx, sy, w);
         }
-        if (idx == (s8)D_00693F68 && i == cfg->selection) {
+        if (idx == (s8)g_TkMenuConfigCursor && i == cfg->selection) {
             TkMenuSetHelpMessage(TkMenuConfigHelp(msg));
         }
     }
@@ -488,7 +488,7 @@ void MenuConfig_DrawRows(int unused)
 {
     int i;
 
-    for (i = 0; i < D_00693F6C; i++) {
+    for (i = 0; i < g_TkMenuConfigRows; i++) {
         MenuConfig_DrawOptionRow(0, 0, i);
         ((int (*)(void))TkMn2DrawKickSyncPacket2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
     }
@@ -506,19 +506,19 @@ void MenuConfig_Draw(int a0) {
 void MenuConfig_SelectRowList(void) {
     if (TOGetFFXLang() == 0) {
         if (FFXGetHddEnable() == 1) {
-            D_00693F6C = 10;
-            D_00693F70 = D_00325FB8;
+            g_TkMenuConfigRows = 10;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListJpHdd;
         } else {
-            D_00693F6C = 9;
-            D_00693F70 = D_00325FE0;
+            g_TkMenuConfigRows = 9;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListJpNoHdd;
         }
     } else {
         if (FFXGetHddEnable() == 1) {
-            D_00693F6C = 9;
-            D_00693F70 = D_00325F70;
+            g_TkMenuConfigRows = 9;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListOtherLangHdd;
         } else {
-            D_00693F6C = 8;
-            D_00693F70 = D_00325F98;
+            g_TkMenuConfigRows = 8;
+            g_TkMenuConfigRowList = g_TkMenuConfigRowListOtherLangNoHdd;
         }
     }
     MenuConfig_LoadLayout();
@@ -527,11 +527,11 @@ void MenuConfig_SelectRowList(void) {
 void MenuConfig_Open(Task *task) {
     int i = 0;
 
-    D_00693F60 = func_001BD360();
+    g_TkMenuConfigEnglish = func_001BD360();
     task->control.step = 0;
-    D_00693F68 = 0;
-    for (; i < D_00693F6C; i++) {
-        MenuConfigItem *record = D_00693F70[i];
+    g_TkMenuConfigCursor = 0;
+    for (; i < g_TkMenuConfigRows; i++) {
+        MenuConfigItem *record = g_TkMenuConfigRowList[i];
         record->initialize(record);
     }
     TkMn2SeqStartScene("scene4");

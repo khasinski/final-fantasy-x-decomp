@@ -136,7 +136,7 @@ void SndMusicClear(u32 id)
 
 void SndDataSendSync(int a)
 {
-    D_0078BA18 = SqsDataSendingCompleted(a);
+    g_SndDataSendingFlag = SqsDataSendingCompleted(a);
 }
 
 void SndMusicReplayPointSet(void)

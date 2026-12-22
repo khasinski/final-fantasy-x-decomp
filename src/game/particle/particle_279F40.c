@@ -146,10 +146,10 @@ void pppDrawMdlRevDraw(ScriptWork *base, ParticleModelKey *k, T6_PrEnt *ctx)
     draw.specular = ppvMng->specular;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
     draw.textureOffsets.packed = 0;
@@ -242,7 +242,7 @@ void pppDrawShapeRevDraw(ScriptWork *base, ParticleShapeKey *k, T6_PrEnt *ctx)
         pppShapeRandFlip(k, w);
     }
     pppShapeRevMatrix(base, k, ctx);
-    entry = D_006A3924->tbl + k->animation;
+    entry = g_PppCurrentHeapMgr->tbl + k->animation;
     shapeWork.draw.flags = 0x80;
     if (k->enable800 != 0) {
         shapeWork.draw.flags = 0x880;
@@ -287,16 +287,16 @@ int pppDrawShapeFieldRevAlloc(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
 {
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
-    s->parts = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, k->count * sizeof(*s->parts));
+    s->parts = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, k->count * sizeof(*s->parts));
     if (s->parts == 0) {
         return 0;
     }
     func_002EF0D0(s->parts, 0, k->count * sizeof(*s->parts));
-    s->aux = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, 0xC);
+    s->aux = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, 0xC);
     if (s->aux == 0) {
         return 0;
     }
-    s->colors = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, s->nrec * sizeof(*s->colors));
+    s->colors = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->nrec * sizeof(*s->colors));
     if (s->colors == 0) {
         return 0;
     }
@@ -324,12 +324,12 @@ void pppDrawShapeFieldRevDes(T6_PObj *o, T6_PrEnt *ctx)
     T6_PSysW *s = SLOT_WORK(T6_PSysW, o, ctx, 0);
 
     if (s->parts != 0) {
-        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->parts);
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->parts);
         s->parts = 0;
     }
-    pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->aux);
+    pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->aux);
     if (s->colors != 0) {
-        pppMemFree(&D_006A3924->main, &D_006A3924->sub, s->colors);
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->colors);
         s->colors = 0;
     }
 }
@@ -347,7 +347,7 @@ void pppDrawShapeFieldRevDraw(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
     if (k->id == 0xFFFF) {
         return;
     }
-    if (D_006A3924->tbl[k->id] == 0) {
+    if (g_PppCurrentHeapMgr->tbl[k->id] == 0) {
         return;
     }
     if (s->parts == 0 && !pppDrawShapeFieldRevAlloc(o, k, ctx)) {
@@ -469,7 +469,7 @@ void pppDrawShapeFieldRevRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSys
     if (k->id == 0xFFFF) {
         return;
     }
-    entry = D_006A3924->tbl + k->id;
+    entry = g_PppCurrentHeapMgr->tbl + k->id;
     shapeWork.draw.flags = 0;
     if (k->draw.flag800 != 0) {
         shapeWork.draw.flags = 0x800;
@@ -567,7 +567,7 @@ void pppDrawShapeFieldRevRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSys
 
 void pppShapeFieldRevStep(PtEmitter *e, PtOwner *o)
 {
-    ShapeAnimation *anim = D_006A3924->tbl[e->id];
+    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;

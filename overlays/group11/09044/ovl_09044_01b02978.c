@@ -149,6 +149,6 @@ void func_01B02978(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3Ed
     }
     func_002DA610(0, 0);
     func_002F8660(0);
-    sceDmaSend(D_003F395C, pkt);
+    sceDmaSend(g_OpDmaGif, pkt);
     func_002DA610(0, 0);
 }

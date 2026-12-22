@@ -8,7 +8,7 @@
 #include "ffx/yi_snd_req.h"
 
 void func_001787E8(SgDBuffDc *a, int b) {
-    D_0030E9E0 = a;
+    g_YiGsPrintDbuff = a;
     D_0030E9E4 = b;
 }
 
@@ -49,8 +49,8 @@ static inline void yi_set_gs_reg(R2Qw *p, u64 val, int reg)
 }
 
 extern const u8 func_0017A600[];
-extern R2Qw D_0065F550[16][2];
-extern R2Qw D_0065B550[];
+extern R2Qw g_YiPrintGlyphPixels[16][2];
+extern R2Qw g_YiGsPacketBuf[];
 
 int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
 {
@@ -59,7 +59,7 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
     int x;
     int y;
 
-    D_0030E9E0 = Sg_GetDBuffDC(&dbuf_idx);
+    g_YiGsPrintDbuff = Sg_GetDBuffDC(&dbuf_idx);
     x = x0;
     y = y0;
     bg_color = rgba[0] | ((rgba[3] << 24) | ((rgba[2] << 16) | (rgba[1] << 8)));
@@ -85,15 +85,15 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
                 int j;
                 for (j = 0; j < 8; j++) {
                     if (bits & 0x80) {
-                        D_0065F550[i][j / 4].w[j % 4] = 0xFFFFFFFF;
+                        g_YiPrintGlyphPixels[i][j / 4].w[j % 4] = 0xFFFFFFFF;
                     } else {
-                        D_0065F550[i][j / 4].w[j % 4] = bg_color;
+                        g_YiPrintGlyphPixels[i][j / 4].w[j % 4] = bg_color;
                     }
                     bits <<= 1;
                 }
             }
 
-            pkt = D_0065B550;
+            pkt = g_YiGsPacketBuf;
             pkt->w[0] = 0;
             pkt->w[1] = 0x10030000;
             pkt->w[2] = 0x0E;
@@ -106,13 +106,13 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
                 u32 psm;
 
                 if (dbuf_idx & 1) {
-                    u64 d = D_0030E9E0->disp[1].dispfb.value;
-                    fbp = D_0030E9E0->disp[1].dispfb.words[0] & 0x1FF;
+                    u64 d = g_YiGsPrintDbuff->disp[1].dispfb.value;
+                    fbp = g_YiGsPrintDbuff->disp[1].dispfb.words[0] & 0x1FF;
                     fbw = (int)(d >> 9) & 0x3F;
                     psm = (int)(d >> 15) & 0x1F;
                 } else {
-                    u64 d = D_0030E9E0->disp[0].dispfb.value;
-                    fbp = D_0030E9E0->disp[0].dispfb.words[0] & 0x1FF;
+                    u64 d = g_YiGsPrintDbuff->disp[0].dispfb.value;
+                    fbp = g_YiGsPrintDbuff->disp[0].dispfb.words[0] & 0x1FF;
                     fbw = (int)(d >> 9) & 0x3F;
                     psm = (int)(d >> 15) & 0x1F;
                 }
@@ -138,7 +138,7 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
             for (i = 0; i < 16; i++, p++) {
                 int j;
                 for (j = 0; j < 4; j++) {
-                    p->w[j] = D_0065F550[i / 2][i % 2].w[j];
+                    p->w[j] = g_YiPrintGlyphPixels[i / 2][i % 2].w[j];
                 }
             }
 
@@ -165,7 +165,7 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
     u32 cur_col;
     u32 cur_row;
 
-    D_0030E9E0 = Sg_GetDBuffDC(&dbuf_idx);
+    g_YiGsPrintDbuff = Sg_GetDBuffDC(&dbuf_idx);
     x = x0;
     y = y0;
     cur_col = 0;
@@ -202,15 +202,15 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
                 int j;
                 for (j = 0; j < 8; j++) {
                     if (bits & 0x80) {
-                        D_0065F550[i][j / 4].w[j % 4] = 0xFFFFFFFF;
+                        g_YiPrintGlyphPixels[i][j / 4].w[j % 4] = 0xFFFFFFFF;
                     } else {
-                        D_0065F550[i][j / 4].w[j % 4] = bg_color;
+                        g_YiPrintGlyphPixels[i][j / 4].w[j % 4] = bg_color;
                     }
                     bits <<= 1;
                 }
             }
 
-            pkt = D_0065B550;
+            pkt = g_YiGsPacketBuf;
             pkt->w[0] = 0;
             pkt->w[1] = 0x10030000;
             pkt->w[2] = 0x0E;
@@ -223,13 +223,13 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
                 u32 psm;
 
                 if (dbuf_idx & 1) {
-                    u64 d = D_0030E9E0->disp[1].dispfb.value;
-                    fbp = D_0030E9E0->disp[1].dispfb.words[0] & 0x1FF;
+                    u64 d = g_YiGsPrintDbuff->disp[1].dispfb.value;
+                    fbp = g_YiGsPrintDbuff->disp[1].dispfb.words[0] & 0x1FF;
                     fbw = (int)(d >> 9) & 0x3F;
                     psm = (int)(d >> 15) & 0x1F;
                 } else {
-                    u64 d = D_0030E9E0->disp[0].dispfb.value;
-                    fbp = D_0030E9E0->disp[0].dispfb.words[0] & 0x1FF;
+                    u64 d = g_YiGsPrintDbuff->disp[0].dispfb.value;
+                    fbp = g_YiGsPrintDbuff->disp[0].dispfb.words[0] & 0x1FF;
                     fbw = (int)(d >> 9) & 0x3F;
                     psm = (int)(d >> 15) & 0x1F;
                 }
@@ -255,7 +255,7 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
             for (i = 0; i < 32; i++, p++) {
                 int j;
                 for (j = 0; j < 4; j++) {
-                    p->w[j] = D_0065F550[i / 2][i % 2].w[j];
+                    p->w[j] = g_YiPrintGlyphPixels[i / 2][i % 2].w[j];
                 }
             }
 
@@ -272,20 +272,20 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
     }
 }
 
-extern const YiColor D_0056C338;
-extern const YiColor D_0056C340;
-extern char D_0056C348[];
-extern char D_0056C360[];
-extern char D_0056C370[];
-extern char D_0056C388[];
+extern const YiColor g_YiAssertTextColor;
+extern const YiColor g_YiAssertFrameColor;
+extern char g_YiAssertBannerStr[];
+extern char g_YiAssertFileFmt[];
+extern char g_YiAssertMsgBeginStr[];
+extern char g_YiAssertMsgEndStr[];
 extern char D_0056C3A0[];
-extern char D_0056C3B0[];
+extern char g_YiAssertTitleStr[];
 
-extern const YiColor D_0056C3C0;
+extern const YiColor g_YiColorTransGray;
 extern const YiColor D_0056C3C8;
-extern const YiColor D_0056C3D0;
-extern const YiColor D_0056C3D8;
-extern const YiColor D_0056C3E0;
+extern const YiColor g_YiColorTransGreen;
+extern const YiColor g_YiColorTransRed;
+extern const YiColor g_YiColorTransBlue;
 
 extern int func_002F46B0(char *buf, const char *fmt, char *ap);
 extern void sceGsResetPath(void);
@@ -362,27 +362,27 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   int key;
   R2Qw *pkt;
   R2Qw *p;
-  fg = D_0056C338;
-  frame = D_0056C340;
-  func_002EF240(D_0056C348);
-  func_002EF240(D_0056C360, file);
-  func_002EF240(D_0056C370);
+  fg = g_YiAssertTextColor;
+  frame = g_YiAssertFrameColor;
+  func_002EF240(g_YiAssertBannerStr);
+  func_002EF240(g_YiAssertFileFmt, file);
+  func_002EF240(g_YiAssertMsgBeginStr);
   vprintf(fmt, ap); /* original bug: ap is used before va_start */
-  func_002EF240(D_0056C388);
+  func_002EF240(g_YiAssertMsgEndStr);
   for (i = 0x77; i >= 0; i--)
   {
     sceGsSyncV(0);
   }
 
   BREAK();
-  D_0030E9E0 = Sg_GetDBuffDC(&dbuf);
+  g_YiGsPrintDbuff = Sg_GetDBuffDC(&dbuf);
   YI_VA_START(ap, fmt);
-  func_002EF240(D_0056C348);
-  func_002EF240(D_0056C360, file);
-  func_002EF240(D_0056C370);
+  func_002EF240(g_YiAssertBannerStr);
+  func_002EF240(g_YiAssertFileFmt, file);
+  func_002EF240(g_YiAssertMsgBeginStr);
   vprintf(fmt, ap);
-  func_002EF240(D_0056C388);
-  if (D_0030E9E0 == 0)
+  func_002EF240(g_YiAssertMsgEndStr);
+  if (g_YiGsPrintDbuff == 0)
   {
     if (cont == 0)
     {
@@ -393,7 +393,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   }
   func_002DA610(0, 0);
   sceGsResetPath();
-  pkt = D_0065B550;
+  pkt = g_YiGsPacketBuf;
   pkt->w[0] = 0x8000;
   pkt->w[1] = 0x10030000;
   pkt->w[2] = 0xE;
@@ -401,17 +401,17 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   p = pkt + 1;
   if (dbuf & 1)
   {
-    fbd.dispfb.FBP = D_0030E9E0->disp[1].dispfb.words[0] & 0x1FF;
-    fbd.dispfb.FBW = ((int) (D_0030E9E0->disp[1].dispfb.value >> 9)) & 0x3F;
-    fbd.dispfb.PSM = ((int) (D_0030E9E0->disp[1].dispfb.value >> 15)) & 0x1F;
-    smode2 = D_0030E9E0->disp[1].smode2.raw;
+    fbd.dispfb.FBP = g_YiGsPrintDbuff->disp[1].dispfb.words[0] & 0x1FF;
+    fbd.dispfb.FBW = ((int) (g_YiGsPrintDbuff->disp[1].dispfb.value >> 9)) & 0x3F;
+    fbd.dispfb.PSM = ((int) (g_YiGsPrintDbuff->disp[1].dispfb.value >> 15)) & 0x1F;
+    smode2 = g_YiGsPrintDbuff->disp[1].smode2.raw;
   }
   else
   {
-    fbd.dispfb.FBP = D_0030E9E0->disp[0].dispfb.words[0] & 0x1FF;
-    fbd.dispfb.FBW = ((int) (D_0030E9E0->disp[0].dispfb.value >> 9)) & 0x3F;
-    fbd.dispfb.PSM = ((int) (D_0030E9E0->disp[0].dispfb.value >> 15)) & 0x1F;
-    smode2 = D_0030E9E0->disp[0].smode2.raw;
+    fbd.dispfb.FBP = g_YiGsPrintDbuff->disp[0].dispfb.words[0] & 0x1FF;
+    fbd.dispfb.FBW = ((int) (g_YiGsPrintDbuff->disp[0].dispfb.value >> 9)) & 0x3F;
+    fbd.dispfb.PSM = ((int) (g_YiGsPrintDbuff->disp[0].dispfb.value >> 15)) & 0x1F;
+    smode2 = g_YiGsPrintDbuff->disp[0].smode2.raw;
   }
   {
     u64 d = *((u64 *) (&fbd.dispfb));
@@ -420,7 +420,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
     psm = ((int) (d >> 15)) & 0x1F;
   }
   cx = fbw * 32;
-  cy = (((int) (D_0030E9E0->disp[0].display >> 44)) & 0x7FF) >> 1;
+  cy = (((int) (g_YiGsPrintDbuff->disp[0].display >> 44)) & 0x7FF) >> 1;
   y0 = cy - 0xC0;
   x0 = cx - 0xC0;
   yi_set_gs_reg(p++, (((u64) fbp) | (((u64) fbw) << 16)) | (((u64) psm) << 24), 0x4C);
@@ -447,7 +447,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   sceDmaSendN(sceDmaGetChan(2), pkt, n);
   func_002DA610(0, 0);
   sceDmaSync(sceDmaGetChan(2), 0, 0x100);
-  yiPrintGs(D_0056C3B0, cx, cy - 0xB8, 0x2E, 1, 1, (u8 *) (&fg));
+  yiPrintGs(g_YiAssertTitleStr, cx, cy - 0xB8, 0x2E, 1, 1, (u8 *) (&fg));
   clear.r = 0;
   clear.g = 0;
   clear.b = 0;
@@ -517,11 +517,11 @@ void func_00179A10(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
     int n;
     u64 x0;
 
-    c1 = D_0056C3C0;
+    c1 = g_YiColorTransGray;
     c2 = D_0056C3C8;
-    c3 = D_0056C3D0;
-    c4 = D_0056C3D8;
-    c5 = D_0056C3E0;
+    c3 = g_YiColorTransGreen;
+    c4 = g_YiColorTransRed;
+    c5 = g_YiColorTransBlue;
 
     p = buf;
     yi_set_gs_reg32(p++, 0x8000, 0x11030000, 0xE);
@@ -585,9 +585,9 @@ void yiDumpMatrix(float (*m)[4])
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            func_002EF240(D_0056C3E8, func_002ED038(m[i][j]));
+            func_002EF240(g_YiMatrixElemFmt, func_002ED038(m[i][j]));
         }
-        func_002EF240(D_0056C3F0);
+        func_002EF240(g_YiDumpMatrixNewlineStr);
     }
-    func_002EF240(D_0056C3F0);
+    func_002EF240(g_YiDumpMatrixNewlineStr);
 }

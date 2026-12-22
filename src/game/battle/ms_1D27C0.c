@@ -97,7 +97,7 @@ void func_001D2958(int arg0)
         if (chr->accelFrames == 2) {
             MsSetBallSpline(arg0);
         }
-        sp = &D_00662670[chr->accelFrames].path;
+        sp = &g_BtlMoveSplineData[chr->accelFrames].path;
         TkMtCalcSpline(pos, sp->points, sp->count, (float)chr->f112 / (float)chr->f11A);
         MsSetChrPos(arg0, pos);
         {
@@ -143,7 +143,7 @@ void func_001D2958(int arg0)
         float ret = MsGetMoveTargetPos(arg0, chr, chr->fD5, tp, 0);
 
         if (arg0 == 0) {
-            MMI_COPY_VEC_T0(D_00662CA0, tp);
+            MMI_COPY_VEC_T0(g_BtlMoveTarget, tp);
         }
         if (chr->fD5 & 0x80) {
             register float d __asm__("$f1");
@@ -267,9 +267,9 @@ void func_001D2958(int arg0)
     }
 }
 
-extern s8 D_00319408;
+extern s8 g_BtlSummoner;
 extern u8 D_00319400;
-extern s32 D_00662CB0;
+extern s32 g_BtlMoveFrame;
 float MsDirTurn(BtlChr *c, float ang);
 
 float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *out_s7)
@@ -289,7 +289,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
         ang = c->f1D4[c->f1D1];
         break;
     case 6: {
-        BtlChr *p = MsGetChr(D_00319408);
+        BtlChr *p = MsGetChr(g_BtlSummoner);
         r = -1;
         ang = p->f1D4[p->f1D1];
         break;
@@ -304,7 +304,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
         /* fallthrough */
     case 2:
         if (c->directionTargetId == 0xFF) {
-            D_00662CB0 = 4;
+            g_BtlMoveFrame = 4;
             r = MsGetChrTargetInfo(id, 12, pos, 0, 0);
         } else if (id != c->directionTargetId) {
             func_001B6790(c->directionTargetId, pos);
@@ -318,7 +318,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
         }
         break;
     case 7:
-        D_00662CB0 = 4;
+        g_BtlMoveFrame = 4;
         r = MsGetChrTargetInfo(D_00319400, 12, pos, 0, 0);
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
@@ -635,14 +635,14 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         MsGetChrEscapePos(id, pos);
         break;
     case 4:
-        c = MsGetChr(D_00319408);
+        c = MsGetChr(g_BtlSummoner);
         MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos);
         break;
     case 18:
         MsGetSummonerPos(MsGetChr(D_003172F0.f2118), D_003172F0.f2118, 3, pos);
         break;
     case 5:
-        c = MsGetChr(D_00319408);
+        c = MsGetChr(g_BtlSummoner);
         MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind + BTL_POS_ESCAPE_DELTA, c->battlePosition.index, pos);
         break;
     case 1:
@@ -703,9 +703,9 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         break;
     case 12:
         if ((1 << id) != c->fA80) {
-            D_00662CB0 = c->moveCount + 1;
+            g_BtlMoveFrame = c->moveCount + 1;
             if ((s8)c->fD8 != 0) {
-                D_00662CB0 -= c->f112;
+                g_BtlMoveFrame -= c->f112;
             }
             MsGetChrTargetInfo(id, 12, pos, &w, &h);
             {
@@ -777,7 +777,7 @@ float MsGetSummonDir(int id) {
     float pos1[4];
     float pos2[4];
     float dir;
-    BtlChr *c = MsGetChr(D_00319408);
+    BtlChr *c = MsGetChr(g_BtlSummoner);
 
     MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos2);
     func_001B6790(id, pos1);
@@ -834,18 +834,18 @@ void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
 
 void MsMoveSplineSet(u32 i) {
     if (i < 3) {
-        D_00662660[i] = 0;
+        g_BtlMoveSplineCounts[i] = 0;
     }
 }
 
 void MsMoveSplineRegist(u32 idx, int chr_id, int mode, const float *pos)
 {
     if (idx < 3) {
-        int cnt = D_00662660[idx];
+        int cnt = g_BtlMoveSplineCounts[idx];
         if (cnt < 0x20) {
             u_long128 *dst;
-            D_00662660[idx] = cnt + 1;
-            dst = (u_long128 *)((u8 *)&D_00662670[idx] + (cnt + 1) * sizeof(Vec4));
+            g_BtlMoveSplineCounts[idx] = cnt + 1;
+            dst = (u_long128 *)((u8 *)&g_BtlMoveSplineData[idx] + (cnt + 1) * sizeof(Vec4));
             if (pos != 0) {
                 MMI_COPY_VEC_T0(dst, pos);
             }
@@ -864,10 +864,10 @@ void MsMoveSpline(s32 a, s32 b, s32 c, float f, s32 d)
     value = f;
     if ((u32) a < 3U)
     {
-        count = D_00662660[a];
+        count = g_BtlMoveSplineCounts[a];
         if (count > 0)
         {
-            D_00662670[a].path.count = count;
+            g_BtlMoveSplineData[a].path.count = count;
             chr = MsGetChr(b);
             chr->fD5 = 7;
             chr->f11A = (u16) c;
@@ -893,7 +893,7 @@ void MsSetChrHeight(int id) {
     BtlChr *c = MsGetChr(id);
     switch (c->f1CC) {
     case 0:
-        c->f1F4 = D_00318808 - MsGetChrHeight(id) * 0.5f + c->f1F8;
+        c->f1F4 = g_BtlGround - MsGetChrHeight(id) * 0.5f + c->f1F8;
         break;
     case 1:
         c->f1F4 = 0;
@@ -918,11 +918,11 @@ void MsGetChrPredictPos(int id, float *out)
     cnt = chr->f112;
     if (mode == 7) {
         ScriptSpline *sp;
-        cnt += D_00662CB0;
+        cnt += g_BtlMoveFrame;
         if (cnt > chr->f11A) {
             cnt = chr->f11A;
         }
-        sp = &D_00662670[chr->accelFrames].path;
+        sp = &g_BtlMoveSplineData[chr->accelFrames].path;
         TkMtCalcSpline(tmp, sp->points, sp->count, (float)cnt / (float)chr->f11A);
         MsAddPoint(out, out, tmp);
     } else if (mode != 0) {
@@ -930,7 +930,7 @@ void MsGetChrPredictPos(int id, float *out)
         if (flag == 0) {
             if (chr->fD5 & 0x80) {
                 float max_spd = chr->maxSpeed;
-                int n = D_00662CB0;
+                int n = g_BtlMoveFrame;
                 float dist = 0.0f;
                 float spd = chr->moveSpeed;
                 float accel;
@@ -957,7 +957,7 @@ void MsGetChrPredictPos(int id, float *out)
                 float s164 = chr->moveDistance;
                 register float r __asm__("$f12") = ret;
                 float s160 = chr->distanceMoved;
-                MsGetChrMoveAccelPos(chr, cnt + D_00662CB0, tmp, out, r);
+                MsGetChrMoveAccelPos(chr, cnt + g_BtlMoveFrame, tmp, out, r);
                 chr->moveDistance = s164;
                 chr->distanceMoved = s160;
             }
@@ -990,5 +990,5 @@ int MsGetChrMoveFrameRest(int id) {
 }
 
 u8 *MsMoveTargetPos(void) {
-    return D_00662CA0;
+    return g_BtlMoveTarget;
 }

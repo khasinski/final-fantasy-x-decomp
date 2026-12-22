@@ -233,7 +233,7 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
     regs.r[2] = 0x44;
     rcbgSetReg(regs.r);
     rcPacketDataInit(&pkt);
-    rcPacketDataOpenAdr(&pkt, D_00303550);
+    rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     for (i = 0; i < dbg->w828; i++) {
         item = dbg->arr874[i];
         rcbgGuideMarker(&pkt, item);
@@ -250,7 +250,7 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
     rcbgRestoreReg();
 }
 
-extern u8 D_003135C0[][0x10];
+extern u8 g_RcbgDebugColors[][0x10];
 void rcbgScaleMatrix100(float *matrix);
 void rcCalcPersMatrix(void *, void *);
 void sceVu0ApplyMatrix(void *, void *, void *);
@@ -297,7 +297,7 @@ void rcbgGuideMarker(R2Pkt *pkt, void *item)
     VU0_COPY_VEC_VF31(&verts[4], &verts[0]);
     verts[2].x = verts[2].y = verts[2].z = verts[2].w = 0.0f;
     col = (dbg->arr874[dbg->w8B4] == item) ? 1 : 6;
-    rcbgGuidePackPoints(pkt, verts, 5, D_003135C0[col], mtx);
+    rcbgGuidePackPoints(pkt, verts, 5, g_RcbgDebugColors[col], mtx);
     {
         DbgVec4 *v;
         u32 ang2;
@@ -307,7 +307,7 @@ void rcbgGuideMarker(R2Pkt *pkt, void *item)
             v->z = -eff_sin_t[(ang2 >> 4) & 0xFFF] * r;
         }
     }
-    rcbgGuidePackPoints(pkt, verts, 33, D_003135C0[col], mtx);
+    rcbgGuidePackPoints(pkt, verts, 33, g_RcbgDebugColors[col], mtx);
 }
 
 void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
@@ -351,7 +351,7 @@ void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
             } else {
                 col = 6;
             }
-            rcPacketLine(pkt, D_003135C0[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], ((float (*)[4])s6)[par][0], ((float (*)[4])s6)[par][1]);
+            rcPacketLine(pkt, g_RcbgDebugColors[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], ((float (*)[4])s6)[par][0], ((float (*)[4])s6)[par][1]);
         }
     }
     for (i = 0; i < *(s32 *)(s3 + 0x8BC); i++) {
@@ -360,7 +360,7 @@ void rcbgGuideSkeleton(R2Pkt *pkt, void *item)
         } else {
             col = 6;
         }
-        rcPacketRect(pkt, D_003135C0[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], 4.0f, 14.0f / 3.0f);
+        rcPacketRect(pkt, g_RcbgDebugColors[col], ((float (*)[4])s6)[i][0], ((float (*)[4])s6)[i][1], 4.0f, 14.0f / 3.0f);
     }
     if (*(s32 *)(s3 + 0x8C0) != 0) {
         Ch_ElemGetMatrix(item, *(s32 *)(s3 + 0x8C8), sp40);
@@ -386,7 +386,7 @@ void rcbgDrawGuidePoints(R2Pkt *a0, void *a1)
         sceVu0ApplyMatrix(sp80, sp00, sp80);
         sceVu0DivVectorXYZ(sp80, sp80, sp80[3]);
         col = (i == *(s32 *)(s3 + 0x8D4)) ? 1 : 6;
-        rcPacketRect(a0, D_003135C0[col], sp80[0], sp80[1], 4.0f, 14.0f / 3.0f);
+        rcPacketRect(a0, g_RcbgDebugColors[col], sp80[0], sp80[1], 4.0f, 14.0f / 3.0f);
     }
     Ch_OptposGetMatrix(a1, *(s32 *)(s3 + 0x8D4), 0, sp40);
     rcbgScaleMatrix100((float *)sp40);
@@ -399,10 +399,10 @@ void rcbgGuideAxisMarkerUnit(R2Pkt *a0, void *a1)
     rcbgGuideAxisMarker(a0, a1, 1);
 }
 
-extern u8 D_003135D0[];
-extern u8 D_00313640[];
-extern u8 D_00313670[];
-extern u8 D_003136A0[];
+extern u8 g_RcbgGuideAxisColors[];
+extern u8 g_RcbgGuideAxisPointsX[];
+extern u8 g_RcbgGuideAxisPointsY[];
+extern u8 g_RcbgGuideAxisPointsZ[];
 void rcPacketCircle(R2Pkt *a0, float *a1, float x, float y, float z);
 
 void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
@@ -418,27 +418,27 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
                      "vmulx.xyzw $vf31, $vf31, $vf30x\n"
                      "sqc2     $vf31, 0(%1)"
                      :
-                     : "r"(D_003135D0), "r"(v1), "r"(s)
+                     : "r"(g_RcbgGuideAxisColors), "r"(v1), "r"(s)
                      : "memory");
-    rcbgGuidePackPoints(a0, D_00313640, 3, v1, a1);
+    rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsX, 3, v1, a1);
 
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                      "qmtc2.ni %1, $vf30\n"
                      "vmulx.xyzw $vf31, $vf31, $vf30x\n"
                      "sqc2     $vf31, 0(%2)"
                      :
-                     : "r"(D_003135D0 + 0x10), "r"(s), "r"(v1)
+                     : "r"(g_RcbgGuideAxisColors + 0x10), "r"(s), "r"(v1)
                      : "memory");
-    rcbgGuidePackPoints(a0, D_00313670, 3, v1, a1);
+    rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsY, 3, v1, a1);
 
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                      "qmtc2.ni %1, $vf30\n"
                      "vmulx.xyzw $vf31, $vf31, $vf30x\n"
                      "sqc2     $vf31, 0(%2)"
                      :
-                     : "r"(D_003135D0 + 0x30), "r"(s), "r"(v1)
+                     : "r"(g_RcbgGuideAxisColors + 0x30), "r"(s), "r"(v1)
                      : "memory");
-    rcbgGuidePackPoints(a0, D_003136A0, 3, v1, a1);
+    rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsZ, 3, v1, a1);
 
     rcCalcPersMatrix(a1, a1);
     VU0_STORE_UNIT_W(v0);
@@ -451,7 +451,7 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
                      "vmulx.xyzw $vf31, $vf31, $vf30x\n"
                      "sqc2     $vf31, 0(%2)"
                      :
-                     : "r"(D_003135D0 + 0x60), "r"(s), "r"(v1)
+                     : "r"(g_RcbgGuideAxisColors + 0x60), "r"(s), "r"(v1)
                      : "memory");
     rcPacketCircle(a0, v1, v0[0], v0[1], fmod);
 }
@@ -499,7 +499,7 @@ void rcbgDebugDrawLayerTex(int idx)
     rcbgTrxSetNo(v->sub90.img, 0);
     rcbgPalSetNo(&v->palette, 0);
     rcPacketDataInit(&pkt);
-    rcPacketDataOpenAdr(&pkt, D_00303550);
+    rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
     q->d.lo = 7 | ((u64)1 << 60);
     q->d.hi = 0xE;
@@ -572,7 +572,7 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     psm = D_0056D7C0;
     z = Yn_DepthToScreen(0.1f);
     rcPacketDataInit(&pkt);
-    rcPacketDataOpenAdr(&pkt, D_00303550);
+    rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
     q->d.lo = 5 | ((u64)1 << 60);
     q->d.hi = 0xE;
@@ -785,7 +785,7 @@ u32 Yn_DepthToScreen(float z)
         v[2] = z * 10.0f;
         v[3] = 1.0f;
     }
-    sceVu0ApplyMatrix(v, D_00314260, v);
+    sceVu0ApplyMatrix(v, g_ScreenMatrix, v);
     return (u32)(v[2] / v[3]);
 }
 
@@ -812,7 +812,7 @@ int rcbgGetZ(float z)
         v[2] = z * 10.0f;
         v[3] = 1.0f;
     }
-    sceVu0ApplyMatrix(v, D_00314260, v);
+    sceVu0ApplyMatrix(v, g_ScreenMatrix, v);
     v[2] = v[2] / v[3];
     sceVu0FTOI4Vector(out, v);
     return out[2] / 0x3000;
@@ -820,7 +820,7 @@ int rcbgGetZ(float z)
 
 void rcCalcPersMatrix(void *a, void *b) {
     sceVu0MulMatrix(a, D_003142A0, b);
-    sceVu0MulMatrix(a, D_00314260, a);
+    sceVu0MulMatrix(a, g_ScreenMatrix, a);
 }
 
 /* scale the xyz of one 16-byte matrix row by the x of $vf30 */
@@ -870,7 +870,7 @@ void rcbgSetReg(u64 *regs) {
         n++;
     }
     rcPacketDataInit(&pkt);
-    rcPacketDataOpenAdr(&pkt, D_00303550);
+    rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
     q->d.lo = n | (u64)1 << 60;
     q->d.hi = 0xE;
@@ -890,7 +890,7 @@ void rcbgRestoreReg(void) {
     R2Qw *q;
 
     rcPacketDataInit(&pkt);
-    rcPacketDataOpenAdr(&pkt, D_00303550);
+    rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
     q = func_00192848(q);
     pkt.cur = q;
@@ -902,17 +902,17 @@ R2Qw *func_00192848(R2Qw *p) {
     p->d.lo = 4 | (u64)1 << 60;
     p->d.hi = 0xE;
     p++;
-    p->d.lo = D_006F2CE0.zbuf.ad.data;
-    p->d.hi = D_006F2CE0.zbuf.ad.reg;
+    p->d.lo = g_GsEnvInitPacket.zbuf.ad.data;
+    p->d.hi = g_GsEnvInitPacket.zbuf.ad.reg;
     p++;
-    p->d.lo = D_006F2CE0.test.ad.data;
-    p->d.hi = D_006F2CE0.test.ad.reg;
+    p->d.lo = g_GsEnvInitPacket.test.ad.data;
+    p->d.hi = g_GsEnvInitPacket.test.ad.reg;
     p++;
-    p->d.lo = D_006F2CE0.tex1.ad.data;
-    p->d.hi = D_006F2CE0.tex1.ad.reg;
+    p->d.lo = g_GsEnvInitPacket.tex1.ad.data;
+    p->d.hi = g_GsEnvInitPacket.tex1.ad.reg;
     p++;
-    p->d.lo = D_006F2CE0.texa.ad.data;
-    p->d.hi = D_006F2CE0.texa.ad.reg;
+    p->d.lo = g_GsEnvInitPacket.texa.ad.data;
+    p->d.hi = g_GsEnvInitPacket.texa.ad.reg;
     return p + 1;
 }
 

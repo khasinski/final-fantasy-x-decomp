@@ -33,23 +33,23 @@ void TOBtlSetDirectHelpMes(char *s);
 
 void TOBtlCtrlHelpWin(void)
 {
-    if (D_003252A4 == 0xFF) {
+    if (g_TOBtlActiveChrIdx == 0xFF) {
         TOBtlCloseHelpWin();
         return;
     }
-    if (D_003238E4 & 0x100) {
+    if (g_TOMenuPadTrigger & 0x100) {
         if (((MsGetSaveMenu()->options.flags >> 10) & 1) == 0) {
             MsGetSaveMenu()->options.flags = MsGetSaveMenu()->options.flags | 0x400;
         } else {
             MsGetSaveMenu()->options.flags = MsGetSaveMenu()->options.flags & 0xFFFFFBFF;
         }
     }
-    if (D_003249C0[D_00325020].isTarget == 0) {
-        switch ((D_003249C0 + D_00325020)->commandId) {
+    if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 0) {
+        switch ((g_TOBtlMenuWindowStack + g_BtlActionDepth)->commandId) {
         case 0x3002:
         case 0x3117:
         case 0x3118: {
-            s16 id = (D_003249C0 + D_00325020)->items[(D_003249C0 + D_00325020)->cursor];
+            s16 id = (g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[(g_TOBtlMenuWindowStack + g_BtlActionDepth)->cursor];
             if (id == 0xFF) {
                 TOBtlCloseHelpWin();
                 return;
@@ -63,19 +63,19 @@ void TOBtlCtrlHelpWin(void)
             TOBtlSetDirectHelpMes(MsGetRomBtlText(0x3014, 0));
             break;
         default: {
-            if ((D_003249C0 + D_00325020)->items[(D_003249C0 + D_00325020)->cursor] == 0xFF) {
+            if ((g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[(g_TOBtlMenuWindowStack + g_BtlActionDepth)->cursor] == 0xFF) {
                 TOBtlCloseHelpWin();
                 return;
             }
-            TOBtlSetCommandHelpMes((u16)(D_003249C0 + D_00325020)->items[(D_003249C0 + D_00325020)->cursor]);
+            TOBtlSetCommandHelpMes((u16)(g_TOBtlMenuWindowStack + g_BtlActionDepth)->items[(g_TOBtlMenuWindowStack + g_BtlActionDepth)->cursor]);
             break;
         }
         }
         TOBtlOpenHelpWin();
         return;
     }
-    if (D_003249C0[D_00325020].isTarget == 1) {
-        if ((D_003249C0 + D_00325020)->commandId == 0x3056) {
+    if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 1) {
+        if ((g_TOBtlMenuWindowStack + g_BtlActionDepth)->commandId == 0x3056) {
             if (toTarget.selectedMask & 0x38000) {
                 u8 *base;
                 BattleText *com = MsGetComData(0x30FF, &base);
@@ -107,9 +107,9 @@ void TOBtlDrawHelpWin(void)
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
         if (D_003249AB == 1) {
             TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-            TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, D_00324248, D_0032424A, D_0032424C, D_00324250, D_00324254);
-            TODrawMenuPlateXYWC2_Rfix(6, 7, D_0032425C, D_0032425E, D_00324260, 0x40000000, 0x40000000);
-            TOMkpShapeXY(0x3E, D_00324248 + 0x50, D_0032424A);
+            TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+            TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
+            TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
             TOMkpBaseMesFontLClut(0, D_00692480, 0x28, 0xC, 0);
         }
     }
@@ -138,10 +138,10 @@ void TOBtlSetCommandHelpMes(u16 id)
 
     BattleText *text = MsGetComData(id, &base);
     s = (char *)(base + text->help.parts[0].offset);
-    _TOGetMessageWH(0, (u8 *)s, D_00692478, &D_0069247A, 0, 0);
+    _TOGetMessageWH(0, (u8 *)s, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
     func_002EF0D0(D_00692480, 0, 0x80);
     func_002F072C(D_00692480, s);
-    _TOGetMessageWH(0, (u8 *)D_00692480, D_00692478, &D_0069247A, 0, 0);
+    _TOGetMessageWH(0, (u8 *)D_00692480, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
 }
 
 void TOBtlSetTargetHelpMes(int id)
@@ -187,7 +187,7 @@ void TOBtlSetTargetHelpMes(int id)
         }
     }
     func_002F032C(D_00692480, name);
-    _TOGetMessageWH(0, (u8 *)D_00692480, D_00692478, &D_0069247A, 0, 0);
+    _TOGetMessageWH(0, (u8 *)D_00692480, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
 }
 
 void TOBtlSetChangeHelpMes(unsigned int id)
@@ -209,7 +209,7 @@ void TOBtlSetChangeHelpMes(unsigned int id)
             text = (char *)base + command->help.parts[0].offset;
         }
         func_002F072C((char *)D_00692480, text);
-        _TOGetMessageWH(0, D_00692480, &D_00692478[0], &D_0069247A, 0, 0);
+        _TOGetMessageWH(0, D_00692480, &g_TOBtlHelpMesWH[0], &D_0069247A, 0, 0);
     }
 }
 
@@ -218,41 +218,41 @@ void TOBtlSetDirectHelpMes(char *s)
     if (s != 0) {
         func_002EF0D0(D_00692480, 0, 0x80);
         func_002F072C(D_00692480, s);
-        _TOGetMessageWH(0, (u8 *)D_00692480, D_00692478, &D_0069247A, 0, 0);
+        _TOGetMessageWH(0, (u8 *)D_00692480, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
     }
 }
 
 void TOBtlInitInfoWin(void)
 {
-    D_003249AC = 0;
-    D_00692500 = 0xFF;
+    g_TOBtlInfoWinOpen = 0;
+    g_TOBtlInfoWinLastTarget = 0xFF;
 }
 
 void TOBtlCtrlInfoWin(void)
 {
-    if (D_003249C0[D_00325020].isTarget != 1) {
-        D_003249AC = 0;
+    if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget != 1) {
+        g_TOBtlInfoWinOpen = 0;
         return;
     }
     if (MsMenuCheckLook() == -1) {
         if ((u16)toTarget.selectedId >= 0x14 && (u16)toTarget.selectedId < 0x1C && MsMenuCheckChrLook((u16)toTarget.selectedId) == 1) {
-            if ((u16)D_00692500 != (u16)toTarget.selectedId) {
+            if ((u16)g_TOBtlInfoWinLastTarget != (u16)toTarget.selectedId) {
                 TOBtlSetInfoWinParam((u16)toTarget.selectedId);
-                D_00692500 = toTarget.selectedId;
+                g_TOBtlInfoWinLastTarget = toTarget.selectedId;
             }
-            D_003249AC = 1;
-            goto check_live; /* DEBT(GOTO): matches single D_003249AC = 0 fallthrough */
+            g_TOBtlInfoWinOpen = 1;
+            goto check_live; /* DEBT(GOTO): matches single g_TOBtlInfoWinOpen = 0 fallthrough */
         }
     }
-    D_003249AC = 0;
+    g_TOBtlInfoWinOpen = 0;
 check_live:
     if (MsMenuCheckChrLive((u16)toTarget.selectedId) == 1) {
         if ((u16)toTarget.selectedId >= 0x14 && (u16)toTarget.selectedId < 0x1C) {
-            if ((u16)D_00692500 != (u16)toTarget.selectedId) {
+            if ((u16)g_TOBtlInfoWinLastTarget != (u16)toTarget.selectedId) {
                 TOBtlSetInfoWinParam((u16)toTarget.selectedId);
-                D_00692500 = toTarget.selectedId;
+                g_TOBtlInfoWinLastTarget = toTarget.selectedId;
             }
-            D_003249AC = 1;
+            g_TOBtlInfoWinOpen = 1;
         }
     }
 }

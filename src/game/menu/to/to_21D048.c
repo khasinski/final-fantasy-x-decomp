@@ -82,15 +82,15 @@ void TOBtlDrawStatusLimitGauge(int val, int x, int y)
 
     r1.v[0] = x;
     r1.v[1] = y;
-    r1.v[2] = D_00324348;
-    r1.v[3] = D_0032434A;
-    r2.v[0] = x + D_00324350 - 1;
-    r2.v[1] = y + D_00324352;
-    r2.v[2] = D_00324354;
-    r2.v[3] = D_00324356;
+    r1.v[2] = g_TOBtlGaugeFrameW;
+    r1.v[3] = g_TOBtlGaugeFrameH;
+    r2.v[0] = x + g_TOBtlGaugeFillOfsX - 1;
+    r2.v[1] = y + g_TOBtlGaugeFillOfsY;
+    r2.v[2] = g_TOBtlGaugeFillW;
+    r2.v[3] = g_TOBtlGaugeFillH;
     TOMakePktBoxXYWHRGBA(r1.v[0], r1.v[1], r1.v[2], r1.v[3], 0, 0, 0, 0x80);
-    if (D_00324354 != 0 && val != 0) {
-        if (val >= D_00324354) {
+    if (g_TOBtlGaugeFillW != 0 && val != 0) {
+        if (val >= g_TOBtlGaugeFillW) {
             TOMakePktBoxXYWHRGBA(r2.v[0], r2.v[1], r2.v[2], r2.v[3], 0xF7, 0x79, 0x2E, 0x80);
         } else {
             TODrawBoxXYWHC2FW(r2.v[0], r2.v[1], val, r2.v[3], 0x808AF8FF, 0x801777E3, r2.v[2]);
@@ -102,15 +102,15 @@ void TOBtlInitEnemyLimit(void)
 {
     int i;
 
-    func_002EF0D0(D_006928A8, 0, 0x80);
-    for (i = 0; i < D_00692020; i++) {
-        if (D_00692028[i] != 0xFF && MsGetChrLimitBarFlag(D_00692028[i]) == 1) {
-            int cur = MsGetChrLimitGauge(D_00692028[i]);
-            int max = MsGetChrLimitGaugeMax(D_00692028[i]);
-            int val = (cur * D_00324354) / max;
+    func_002EF0D0(g_TOBtlEnemyLimitBars, 0, 0x80);
+    for (i = 0; i < g_TOBtlEnemyCount; i++) {
+        if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
+            int cur = MsGetChrLimitGauge(g_TOBtlEnemyIds[i]);
+            int max = MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]);
+            int val = (cur * g_TOBtlGaugeFillW) / max;
 
-            D_006928A8[i].w0 = val;
-            D_006928A8[i].w4 = val;
+            g_TOBtlEnemyLimitBars[i].w0 = val;
+            g_TOBtlEnemyLimitBars[i].w4 = val;
         }
     }
 }
@@ -119,21 +119,21 @@ void TOBtlCtrlEnemyLimit(void)
 {
     int i;
 
-    for (i = 0; i < D_00692020; i++) {
-        if (D_00692028[i] != 0xFF && MsGetChrLimitBarFlag(D_00692028[i]) == 1) {
-            if (MsGetChrLimitGaugeMax(D_00692028[i]) > 0) {
-                int cur = MsGetChrLimitGauge(D_00692028[i]);
-                int max = MsGetChrLimitGaugeMax(D_00692028[i]);
+    for (i = 0; i < g_TOBtlEnemyCount; i++) {
+        if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
+            if (MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]) > 0) {
+                int cur = MsGetChrLimitGauge(g_TOBtlEnemyIds[i]);
+                int max = MsGetChrLimitGaugeMax(g_TOBtlEnemyIds[i]);
 
-                D_006928A8[i].w0 = (cur * D_00324354) / max;
+                g_TOBtlEnemyLimitBars[i].w0 = (cur * g_TOBtlGaugeFillW) / max;
             } else {
-                D_006928A8[i].w0 = 0;
+                g_TOBtlEnemyLimitBars[i].w0 = 0;
             }
-            if (D_006928A8[i].w4 < D_006928A8[i].w0) {
-                D_006928A8[i].w4 += 6;
+            if (g_TOBtlEnemyLimitBars[i].w4 < g_TOBtlEnemyLimitBars[i].w0) {
+                g_TOBtlEnemyLimitBars[i].w4 += 6;
             }
-            if (D_006928A8[i].w4 > D_006928A8[i].w0) {
-                D_006928A8[i].w4 = D_006928A8[i].w0;
+            if (g_TOBtlEnemyLimitBars[i].w4 > g_TOBtlEnemyLimitBars[i].w0) {
+                g_TOBtlEnemyLimitBars[i].w4 = g_TOBtlEnemyLimitBars[i].w0;
             }
         }
     }
@@ -146,10 +146,10 @@ void TOBtlDrawEnemyLimit(void)
     int i;
 
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-    for (i = 0; i < D_00692020; i++) {
-        if (D_00692028[i] != 0xFF && MsGetChrLimitBarFlag(D_00692028[i]) == 1) {
-            MsGetChrGroundPos(D_00692028[i], &x, &y);
-            TOBtlDrawStatusLimitGauge(D_006928A8[i].w4, x - D_00324354 / 2, y);
+    for (i = 0; i < g_TOBtlEnemyCount; i++) {
+        if (g_TOBtlEnemyIds[i] != 0xFF && MsGetChrLimitBarFlag(g_TOBtlEnemyIds[i]) == 1) {
+            MsGetChrGroundPos(g_TOBtlEnemyIds[i], &x, &y);
+            TOBtlDrawStatusLimitGauge(g_TOBtlEnemyLimitBars[i].w4, x - g_TOBtlGaugeFillW / 2, y);
         }
     }
 }
@@ -159,13 +159,13 @@ void TOBtlInitChrNum(void)
     u16 *ids;
     int i;
 
-    ids = TOGetSaveWindow(0, 9, &D_00692008);
-    for (i = 0; i < D_00692008; i++) {
-        D_00692010[i] = ids[i];
+    ids = TOGetSaveWindow(0, 9, &g_TOBtlAllyCount);
+    for (i = 0; i < g_TOBtlAllyCount; i++) {
+        g_TOBtlAllyIds[i] = ids[i];
     }
-    ids = TOGetSaveWindow(0, 0xB, &D_00692020);
-    for (i = 0; i < D_00692020; i++) {
-        D_00692028[i] = ids[i];
+    ids = TOGetSaveWindow(0, 0xB, &g_TOBtlEnemyCount);
+    for (i = 0; i < g_TOBtlEnemyCount; i++) {
+        g_TOBtlEnemyIds[i] = ids[i];
     }
 }
 
@@ -174,13 +174,13 @@ void TOBtlLoadTargetLists(void)
     u16 *ids;
     int i;
 
-    ids = TOGetSaveWindow(0, 9, &D_00692008);
-    for (i = 0; i < D_00692008; i++) {
-        D_00692010[i] = ids[i];
+    ids = TOGetSaveWindow(0, 9, &g_TOBtlAllyCount);
+    for (i = 0; i < g_TOBtlAllyCount; i++) {
+        g_TOBtlAllyIds[i] = ids[i];
     }
-    ids = TOGetSaveWindow(0, 0xB, &D_00692020);
-    for (i = 0; i < D_00692020; i++) {
-        D_00692028[i] = ids[i];
+    ids = TOGetSaveWindow(0, 0xB, &g_TOBtlEnemyCount);
+    for (i = 0; i < g_TOBtlEnemyCount; i++) {
+        g_TOBtlEnemyIds[i] = ids[i];
     }
 }
 
@@ -191,7 +191,7 @@ void TOBtlInitTargetWork(int a, int b)
     func_002EF0D0(&toTarget, 0, sizeof(toTarget));
     toTarget.owner = a;
     toTarget.commandId = b;
-    r = &D_003249C0[D_00325020];
+    r = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
     r->cursor = 0;
     r->targetMask = 0;
 }
@@ -200,14 +200,14 @@ int TOBtlMakeTargetListBit(void)
 {
     int i;
 
-    for (i = 0; i < D_00692008; i++) {
-        toTarget.allyMask |= 1 << D_00692010[i];
+    for (i = 0; i < g_TOBtlAllyCount; i++) {
+        toTarget.allyMask |= 1 << g_TOBtlAllyIds[i];
     }
-    for (i = 0; i < D_00692020; i++) {
-        toTarget.enemyMask |= 1 << D_00692028[i];
+    for (i = 0; i < g_TOBtlEnemyCount; i++) {
+        toTarget.enemyMask |= 1 << g_TOBtlEnemyIds[i];
     }
     toTarget.participantMask = toTarget.allyMask | toTarget.enemyMask;
-    return D_00692008 + D_00692020;
+    return g_TOBtlAllyCount + g_TOBtlEnemyCount;
 }
 
 void TOBtlMakeTargetGroupBit(void)
@@ -345,14 +345,14 @@ void TOBtlMakeTargetTargetBit(void)
     toTarget.enemyCount = 0;
     switch (toTarget.groupMode) {
     case 0:
-        for (i = 0; i < D_00692008; i++) {
-            bit = toTarget.eligibleMask & toTarget.groups[D_00692010[i]];
+        for (i = 0; i < g_TOBtlAllyCount; i++) {
+            bit = toTarget.eligibleMask & toTarget.groups[g_TOBtlAllyIds[i]];
             if (bit != 0) {
                 toTarget.allyGroups[toTarget.allyCount++] = bit;
             }
         }
-        for (i = 0; i < D_00692020; i++) {
-            bit = toTarget.eligibleMask & toTarget.groups[D_00692028[i]];
+        for (i = 0; i < g_TOBtlEnemyCount; i++) {
+            bit = toTarget.eligibleMask & toTarget.groups[g_TOBtlEnemyIds[i]];
             if (bit != 0) {
                 toTarget.enemyGroups[toTarget.enemyCount++] = bit;
             }
@@ -428,11 +428,11 @@ void TOBtlMakeTargetTargetBit(void)
         toTarget.selectedId = 0xFF;
     }
 
-    r = D_003249C0;
-    r[D_00325020].targetMask = toTarget.selectedMask;
-    r[D_00325020].targetSide = toTarget.side;
-    r[D_00325020].targetMode = toTarget.groupMode;
-    r[D_00325020].cursor = toTarget.cursor;
+    r = g_TOBtlMenuWindowStack;
+    r[g_BtlActionDepth].targetMask = toTarget.selectedMask;
+    r[g_BtlActionDepth].targetSide = toTarget.side;
+    r[g_BtlActionDepth].targetMode = toTarget.groupMode;
+    r[g_BtlActionDepth].cursor = toTarget.cursor;
 }
 
 void _TOBtlGetTargetPad(BattleMenuWindow *arg)
@@ -495,10 +495,10 @@ void _TOBtlGetTargetPad(BattleMenuWindow *arg)
     } else {
         toTarget.selectedId = 0xFF;
     }
-    r = D_003249C0;
-    r[D_00325020].cursor = toTarget.cursor;
-    r[D_00325020].targetMask = toTarget.selectedMask;
-    r[D_00325020].targetSide = toTarget.side;
+    r = g_TOBtlMenuWindowStack;
+    r[g_BtlActionDepth].cursor = toTarget.cursor;
+    r[g_BtlActionDepth].targetMask = toTarget.selectedMask;
+    r[g_BtlActionDepth].targetSide = toTarget.side;
     MsSetBtlTarget((u16)toTarget.owner, toTarget.selectedMask);
     if (D_003238D0.h14 & 0x40) {
         MsResetBtlTarget(arg->owner);
@@ -674,56 +674,56 @@ int TOBtlSearchRevNearTarget(void)
 
 void TOBtlMemoryCursorPos(void)
 {
-    u16 cmd = D_003249C0[1].commandId;
+    u16 cmd = g_TOBtlMenuWindowStack[1].commandId;
     int i, j;
 
     if (cmd == 0xFFFE || cmd == 0xFFFF || cmd == 0x3002) {
         return;
     }
-    for (i = 0; i <= D_00325020; i++) {
-        D_006906B8[D_003252A4][i].isTarget = D_003249C0[i].isTarget;
-        D_006906B8[D_003252A4][i].selectionCount = D_003249C0[i].selectionCount;
-        for (j = 0; j < D_003249C0[i].selectionCount; j++) {
-            D_006906B8[D_003252A4][i].selectedRows[j] = D_003249C0[i].selectedRows[j];
-            D_006906B8[D_003252A4][i].selectedItems[j] = D_003249C0[i].selectedItems[j];
+    for (i = 0; i <= g_BtlActionDepth; i++) {
+        g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].isTarget = g_TOBtlMenuWindowStack[i].isTarget;
+        g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].selectionCount = g_TOBtlMenuWindowStack[i].selectionCount;
+        for (j = 0; j < g_TOBtlMenuWindowStack[i].selectionCount; j++) {
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].selectedRows[j] = g_TOBtlMenuWindowStack[i].selectedRows[j];
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].selectedItems[j] = g_TOBtlMenuWindowStack[i].selectedItems[j];
         }
         {
-            BattleMenuWindow *src = &D_003249C0[i];
-            D_006906B8[D_003252A4][i].commandId = src->commandId;
-            D_006906B8[D_003252A4][i].targetMask = src->targetMask;
-            D_006906B8[D_003252A4][i].targetSide = src->targetSide;
-            D_006906B8[D_003252A4][i].targetMode = src->targetMode;
-            D_006906B8[D_003252A4][i].cursor = src->cursor;
-            D_006906B8[D_003252A4][i].top = src->top;
+            BattleMenuWindow *src = &g_TOBtlMenuWindowStack[i];
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].commandId = src->commandId;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetMask = src->targetMask;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetSide = src->targetSide;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].targetMode = src->targetMode;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].cursor = src->cursor;
+            g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][i].top = src->top;
         }
     }
-    D_006906A0[D_003252A4] = 1;
+    g_TOBtlCursorMemorySetFlags[g_TOBtlActiveChrIdx] = 1;
 }
 
 void TOBtlSetDefaultCursorPos(void)
 {
-    BattleMenuWindow *windows = D_003249C0;
+    BattleMenuWindow *windows = g_TOBtlMenuWindowStack;
     int found = 0;
     int i, j;
 
-    if (windows[D_00325020].commandId != D_006906B8[D_003252A4][D_00325020].commandId) {
+    if (windows[g_BtlActionDepth].commandId != g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].commandId) {
         return;
     }
-    if (windows[D_00325020].isTarget == 0) {
-        for (i = 0; i < windows[D_00325020].count; i++) {
-            if (D_006906B8[D_003252A4][D_00325020].selectedItems[windows[D_00325020].selectionIndex] ==
-                windows[D_00325020].items[i]) {
+    if (windows[g_BtlActionDepth].isTarget == 0) {
+        for (i = 0; i < windows[g_BtlActionDepth].count; i++) {
+            if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].selectedItems[windows[g_BtlActionDepth].selectionIndex] ==
+                windows[g_BtlActionDepth].items[i]) {
                 found = 1;
                 break;
             }
         }
         if (found == 1) {
-            D_003249C0[D_00325020].isTarget = D_006906B8[D_003252A4][D_00325020].isTarget;
-            D_003249C0[D_00325020].selectedRows[D_003249C0[D_00325020].selectionIndex] = i;
-            D_003249C0[D_00325020].selectedItems[D_003249C0[D_00325020].selectionIndex] = D_006906B8[D_003252A4][D_00325020].selectedItems[D_003249C0[i].selectionIndex];
-            D_003249C0[D_00325020].commandId = D_006906B8[D_003252A4][D_00325020].commandId;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].isTarget;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].selectedRows[g_TOBtlMenuWindowStack[g_BtlActionDepth].selectionIndex] = i;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].selectedItems[g_TOBtlMenuWindowStack[g_BtlActionDepth].selectionIndex] = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].selectedItems[g_TOBtlMenuWindowStack[i].selectionIndex];
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].commandId;
             {
-                BattleMenuWindow *cur = &D_003249C0[D_00325020];
+                BattleMenuWindow *cur = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
                 cur->top = (i / cur->cols) * cur->cols - cur->cols;
                 if (cur->count < cur->cols * cur->rows) {
                     cur->top = 0;
@@ -737,22 +737,22 @@ void TOBtlSetDefaultCursorPos(void)
                 }
             }
             {
-                BattleMenuWindow *cur2 = &D_003249C0[D_00325020];
+                BattleMenuWindow *cur2 = &g_TOBtlMenuWindowStack[g_BtlActionDepth];
                 cur2->cursor = i;
-                cur2->targetMask = D_006906B8[D_003252A4][D_00325020].targetMask;
+                cur2->targetMask = g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask;
             }
         } else {
-            D_003249C0[D_00325020].cursor = 0;
-            D_003249C0[D_00325020].top = 0;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].cursor = 0;
+            g_TOBtlMenuWindowStack[g_BtlActionDepth].top = 0;
         }
     }
-    if (D_003249C0[D_00325020].isTarget == 1) {
-        if (D_006906B8[D_003252A4][D_00325020].targetMask != 0) {
-            switch (D_006906B8[D_003252A4][D_00325020].targetMode) {
+    if (g_TOBtlMenuWindowStack[g_BtlActionDepth].isTarget == 1) {
+        if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask != 0) {
+            switch (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMode) {
             case 0:
-                if (D_006906B8[D_003252A4][D_00325020].targetSide == 0) {
+                if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetSide == 0) {
                     for (i = 0; i < 0x14; i++) {
-                        if (toTarget.allyGroups[i] == D_006906B8[D_003252A4][D_00325020].targetMask) {
+                        if (toTarget.allyGroups[i] == g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask) {
                             toTarget.selectedMask = toTarget.allyGroups[i];
                             toTarget.cursor = i;
                             toTarget.side = 0;
@@ -768,7 +768,7 @@ void TOBtlSetDefaultCursorPos(void)
                     }
                 } else {
                     for (i = 0; i < 8; i++) {
-                        if (toTarget.enemyGroups[i] == D_006906B8[D_003252A4][D_00325020].targetMask) {
+                        if (toTarget.enemyGroups[i] == g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask) {
                             toTarget.selectedMask = toTarget.enemyGroups[i];
                             toTarget.side = 1;
                             toTarget.cursor = i;
@@ -785,7 +785,7 @@ void TOBtlSetDefaultCursorPos(void)
                 }
                 break;
             case 2:
-                if (D_006906B8[D_003252A4][D_00325020].targetSide == 0) {
+                if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetSide == 0) {
                     toTarget.selectedMask = toTarget.allyGroups[0];
                     toTarget.groupCount = toTarget.allyCount;
                     toTarget.selectedId = 0xFF;
@@ -803,9 +803,9 @@ void TOBtlSetDefaultCursorPos(void)
                 }
                 break;
             case 1:
-                if (D_006906B8[D_003252A4][D_00325020].targetSide == 0) {
+                if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetSide == 0) {
                     for (i = 0; i < toTarget.allyCount; i++) {
-                        if (D_006906B8[D_003252A4][D_00325020].targetMask & toTarget.allyGroups[i]) {
+                        if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask & toTarget.allyGroups[i]) {
                             toTarget.cursor = i;
                             toTarget.groupCount = toTarget.allyCount;
                             toTarget.selectedMask = toTarget.allyGroups[i];
@@ -817,7 +817,7 @@ void TOBtlSetDefaultCursorPos(void)
                     }
                 } else {
                     for (i = 0; i < toTarget.enemyCount; i++) {
-                        if (D_006906B8[D_003252A4][D_00325020].targetMask & toTarget.enemyGroups[i]) {
+                        if (g_TOBtlCursorSaveTable[g_TOBtlActiveChrIdx][g_BtlActionDepth].targetMask & toTarget.enemyGroups[i]) {
                             toTarget.side = 1;
                             toTarget.cursor = i;
                             toTarget.selectedMask = toTarget.enemyGroups[i];
@@ -867,8 +867,8 @@ void TOBtlDrawDamageValue2(void)
 
     func_002EF0D0(&sp, 0, 4);
     TOMkpSetEnvSubFont();
-    for (i = 0; i < D_00692450; i++) {
-        BattleDamageGlyph *base = D_00692050;
+    for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
+        BattleDamageGlyph *base = g_TOBtlDamageGlyphs;
         BattleDamageGlyph *e = &base[i];
 
         if ((u32)e->code < 10) {
@@ -883,7 +883,7 @@ void TOBtlDrawDamageValue2(void)
             TOMakePktBtlIconA(3, e->x, e->y, e->color.c[3]);
         }
     }
-    D_00692450 = 0;
+    g_TOBtlDamageGlyphCount = 0;
 }
 
 void TOBtlDrawChangeSeqAnm0(int p, int x, int y)
@@ -908,28 +908,28 @@ void TOBtlDrawParamPlate(int id, int x, int y)
 
     r0[0] = x;
     r0[1] = y;
-    r0[2] = D_0032432C;
-    r0[3] = D_0032432E;
-    col[0] = D_00324330;
-    col[1] = D_00324331;
-    col[2] = D_00324332;
-    col[3] = D_00324333;
-    p20[0] = D_00324334 + x;
-    p20[1] = D_00324336 + y;
-    p30[0] = D_00324338 + x;
-    p30[1] = D_0032433A + y;
-    p40[0] = D_0032433C + x;
-    p40[1] = D_0032433E + y;
-    p50[0] = D_00324340 + x;
-    p50[1] = D_00324342 + y;
-    p60[0] = D_00324344 + x;
-    p60[1] = D_00324346 + y;
-    p60[2] = D_00324348;
-    p60[3] = D_0032434A;
-    p70[0] = D_00324350 + p60[0];
-    p70[1] = D_00324352 + p60[1];
-    p70[2] = D_00324354;
-    p70[3] = D_00324356;
+    r0[2] = g_TOBtlParamPlateW;
+    r0[3] = g_TOBtlParamPlateH;
+    col[0] = g_TOBtlParamPlateColorR;
+    col[1] = g_TOBtlParamPlateColorG;
+    col[2] = g_TOBtlParamPlateColorB;
+    col[3] = g_TOBtlParamPlateColorA;
+    p20[0] = g_TOBtlParamPlateHpIconOfsX + x;
+    p20[1] = g_TOBtlParamPlateHpIconOfsY + y;
+    p30[0] = g_TOBtlParamPlateHpValueOfsX + x;
+    p30[1] = g_TOBtlParamPlateHpValueOfsY + y;
+    p40[0] = g_TOBtlParamPlateMpIconOfsX + x;
+    p40[1] = g_TOBtlParamPlateMpIconOfsY + y;
+    p50[0] = g_TOBtlParamPlateMpValueOfsX + x;
+    p50[1] = g_TOBtlParamPlateMpValueOfsY + y;
+    p60[0] = g_TOBtlGaugeFrameX + x;
+    p60[1] = g_TOBtlGaugeFrameY + y;
+    p60[2] = g_TOBtlGaugeFrameW;
+    p60[3] = g_TOBtlGaugeFrameH;
+    p70[0] = g_TOBtlGaugeFillOfsX + p60[0];
+    p70[1] = g_TOBtlGaugeFillOfsY + p60[1];
+    p70[2] = g_TOBtlGaugeFillW;
+    p70[3] = g_TOBtlGaugeFillH;
 
     TOMakePktBoxXYWHRGBA(r0[0], r0[1], r0[2], r0[3], col[0], col[1], col[2], col[3]);
     TOMkpShapeXY(0xE9, p20[0], p20[1]);

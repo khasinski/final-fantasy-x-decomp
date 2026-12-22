@@ -40,7 +40,7 @@ void TOValueToMesFontL(int val, void *out, int width)
     *dst = 0;
 }
 
-extern s32 D_003236E0[];
+extern s32 g_TOPowersOfTen[];
 
 int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
 {
@@ -58,7 +58,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
         len = func_002F0840(buf);
         if (len > width) {
             register int off __asm__("$3") = width << 2; /* DEBT(REG): pin to match ee-gcc allocation */
-            register int div __asm__("$3") = *(s32 *)((u8 *)D_003236E0 + off); /* DEBT(REG): pin to match ee-gcc allocation */
+            register int div __asm__("$3") = *(s32 *)((u8 *)g_TOPowersOfTen + off); /* DEBT(REG): pin to match ee-gcc allocation */
             int rem;
             __asm__("" : "+r"(mode)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             rem = val % div;
@@ -90,7 +90,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
         }
     }
     if (mode == 1) {
-        s32 *tp = &D_003236E0[width];
+        s32 *tp = &g_TOPowersOfTen[width];
         register int raw __asm__("$4") = *tp; /* DEBT(REG): pin to match ee-gcc allocation */
         register int max __asm__("$3") = raw - 1; /* DEBT(REG): pin to match ee-gcc allocation */
         val = val > max ? max : val < 0 ? 0 : val;
@@ -116,58 +116,58 @@ void TOSetMessageChoice(int id, int count, int x, int y, int width)
 {
     int i;
     D_00668740[id]->inputMode = MESSAGE_INPUT_NUMBER;
-    D_00669AE0[id]->state = 0;
-    D_00669AE0[id]->first = 0;
-    D_00669AE0[id]->limit = count;
-    D_00669AE0[id]->cursor = D_00669AE0[id]->cursor > count - 1 ? count - 1 : D_00669AE0[id]->cursor < 0 ? 0 : D_00669AE0[id]->cursor;
-    D_00669AE0[id]->cancelCursor = D_00669AE0[id]->cancelCursor > count - 1 ? count - 1 : D_00669AE0[id]->cancelCursor < 0 ? 0 : D_00669AE0[id]->cancelCursor;
+    g_TOMsgSelects[id]->state = 0;
+    g_TOMsgSelects[id]->first = 0;
+    g_TOMsgSelects[id]->limit = count;
+    g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cursor > count - 1 ? count - 1 : g_TOMsgSelects[id]->cursor < 0 ? 0 : g_TOMsgSelects[id]->cursor;
+    g_TOMsgSelects[id]->cancelCursor = g_TOMsgSelects[id]->cancelCursor > count - 1 ? count - 1 : g_TOMsgSelects[id]->cancelCursor < 0 ? 0 : g_TOMsgSelects[id]->cancelCursor;
     width /= count;
     for (i = 0; i < count; i++) {
-        D_00669AE0[id]->entries[i].flag = 1;
-        D_00669AE0[id]->entries[i].width = width;
-        D_00669AE0[id]->entries[i].x = x;
-        D_00669AE0[id]->entries[i].y = y;
+        g_TOMsgSelects[id]->entries[i].flag = 1;
+        g_TOMsgSelects[id]->entries[i].width = width;
+        g_TOMsgSelects[id]->entries[i].x = x;
+        g_TOMsgSelects[id]->entries[i].y = y;
         x += width;
     }
 }
 
 int func_00207A80(int i)
 {
-    return D_00669AE0[i]->value;
+    return g_TOMsgSelects[i]->value;
 }
 
 void func_00207AA0(int id)
 {
-    if (D_003238E4 & 0x20) {
+    if (g_TOMenuPadTrigger & 0x20) {
         func_00204C60(id);
     }
 }
 
 void TOFuncPadMessageSelect(int id)
 {
-    int previous = D_00669AE0[id]->cursor;
+    int previous = g_TOMsgSelects[id]->cursor;
     if (D_003238D0.h14 & 0x40) {
-        if (D_00669AE0[id]->cursor != D_00669AE0[id]->cancelCursor) {
-            D_00669AE0[id]->cursor = D_00669AE0[id]->cancelCursor;
+        if (g_TOMsgSelects[id]->cursor != g_TOMsgSelects[id]->cancelCursor) {
+            g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cancelCursor;
             SndPlayClick(4);
         }
         return;
     }
     if (D_003238D0.h14 & 0x20) {
-        D_00669AE0[id]->choices[D_00669AE0[id]->choiceCount++] = D_00669AE0[id]->cursor;
-        if (D_00669AE0[id]->choiceCount == D_00669AE0[id]->requiredChoices)
-            D_00669AE0[id]->state = 2;
+        g_TOMsgSelects[id]->choices[g_TOMsgSelects[id]->choiceCount++] = g_TOMsgSelects[id]->cursor;
+        if (g_TOMsgSelects[id]->choiceCount == g_TOMsgSelects[id]->requiredChoices)
+            g_TOMsgSelects[id]->state = 2;
         SndPlayClick(1);
         return;
     }
     {
-        if (D_003238D0.h16 & 0x6000) D_00669AE0[id]->cursor++;
-        if (D_003238D0.h16 & 0x9000) D_00669AE0[id]->cursor--;
-        if (D_00669AE0[id]->cursor >= D_00669AE0[id]->limit)
-            D_00669AE0[id]->cursor = D_00669AE0[id]->first;
-        if (D_00669AE0[id]->cursor < D_00669AE0[id]->first)
-            D_00669AE0[id]->cursor = D_00669AE0[id]->limit - 1;
-        if (D_00669AE0[id]->cursor != previous) SndPlayClick(1);
+        if (D_003238D0.h16 & 0x6000) g_TOMsgSelects[id]->cursor++;
+        if (D_003238D0.h16 & 0x9000) g_TOMsgSelects[id]->cursor--;
+        if (g_TOMsgSelects[id]->cursor >= g_TOMsgSelects[id]->limit)
+            g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->first;
+        if (g_TOMsgSelects[id]->cursor < g_TOMsgSelects[id]->first)
+            g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->limit - 1;
+        if (g_TOMsgSelects[id]->cursor != previous) SndPlayClick(1);
     }
 }
 
@@ -178,53 +178,53 @@ void TOFuncPadMessageInputValue(int id)
     int i;
 
     func_002EF0D0(digits, 0, 16);
-    val = D_00669AE0[id]->value;
+    val = g_TOMsgSelects[id]->value;
     for (i = 7; i >= 0; i--) {
-        digits[i] = val / D_003236E0[i];
-        val %= D_003236E0[i];
+        digits[i] = val / g_TOPowersOfTen[i];
+        val %= g_TOPowersOfTen[i];
     }
     if (D_003238D0.h16 & 0x2000) {
-        D_00669AE0[id]->cursor++;
+        g_TOMsgSelects[id]->cursor++;
         SndPlayClick(1);
     }
     if (D_003238D0.h16 & 0x8000) {
-        D_00669AE0[id]->cursor--;
+        g_TOMsgSelects[id]->cursor--;
         SndPlayClick(1);
     }
     if (D_003238D0.h16 & 0x1000) {
-        int pos = D_00669AE0[id]->cursor + 1;
-        int idx = D_00669AE0[id]->limit - pos;
+        int pos = g_TOMsgSelects[id]->cursor + 1;
+        int idx = g_TOMsgSelects[id]->limit - pos;
 
         if (digits[idx] == 9) {
-            D_00669AE0[id]->value -= D_003236E0[idx] * 9;
+            g_TOMsgSelects[id]->value -= g_TOPowersOfTen[idx] * 9;
         } else {
-            D_00669AE0[id]->value += D_003236E0[idx];
+            g_TOMsgSelects[id]->value += g_TOPowersOfTen[idx];
         }
         SndPlayClick(1);
     }
     if (D_003238D0.h16 & 0x4000) {
-        int pos = D_00669AE0[id]->cursor + 1;
-        int idx = D_00669AE0[id]->limit - pos;
+        int pos = g_TOMsgSelects[id]->cursor + 1;
+        int idx = g_TOMsgSelects[id]->limit - pos;
 
         if (digits[idx] == 0) {
-            D_00669AE0[id]->value += D_003236E0[idx] * 9;
+            g_TOMsgSelects[id]->value += g_TOPowersOfTen[idx] * 9;
         } else {
-            D_00669AE0[id]->value -= D_003236E0[idx];
+            g_TOMsgSelects[id]->value -= g_TOPowersOfTen[idx];
         }
         SndPlayClick(1);
     }
-    D_00669AE0[id]->cursor = D_00669AE0[id]->cursor > D_00669AE0[id]->limit - 1
-        ? (s8)(D_00669AE0[id]->cursor - (D_00669AE0[id]->limit - D_00669AE0[id]->first))
-        : (D_00669AE0[id]->cursor < D_00669AE0[id]->first
-            ? (s8)(D_00669AE0[id]->cursor + (D_00669AE0[id]->limit - D_00669AE0[id]->first))
-            : D_00669AE0[id]->cursor);
+    g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cursor > g_TOMsgSelects[id]->limit - 1
+        ? (s8)(g_TOMsgSelects[id]->cursor - (g_TOMsgSelects[id]->limit - g_TOMsgSelects[id]->first))
+        : (g_TOMsgSelects[id]->cursor < g_TOMsgSelects[id]->first
+            ? (s8)(g_TOMsgSelects[id]->cursor + (g_TOMsgSelects[id]->limit - g_TOMsgSelects[id]->first))
+            : g_TOMsgSelects[id]->cursor);
     if (D_003238D0.h14 & 0x40) {
-        D_00669AE0[id]->cursor = D_00669AE0[id]->cancelCursor;
-        D_00669AE0[id]->value = D_00669AE0[id]->initialValue;
+        g_TOMsgSelects[id]->cursor = g_TOMsgSelects[id]->cancelCursor;
+        g_TOMsgSelects[id]->value = g_TOMsgSelects[id]->initialValue;
         SndPlayClick(4);
     }
     if (D_003238D0.h14 & 0x20) {
-        D_00669AE0[id]->state = 2;
+        g_TOMsgSelects[id]->state = 2;
         SndPlayClick(1);
     }
 }
@@ -233,7 +233,7 @@ int TOIsMessageStatus3Pressed(int a)
 {
     a = TOGetMessageStatus(a);
     if (a == 3) {
-        if (D_003238E4 & 0x20) {
+        if (g_TOMenuPadTrigger & 0x20) {
             return 1;
         }
     }

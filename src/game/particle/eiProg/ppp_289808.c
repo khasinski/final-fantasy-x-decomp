@@ -87,7 +87,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     sceVu0SubVector(&wk.previous, &wk.color, &wk.current);
     sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     /* DEBT(ORDER): the table slot's address in a variable puts the x18 store before the load */
-    ref = &D_006A3924->tbl[ev->animation];
+    ref = &g_PppCurrentHeapMgr->tbl[ev->animation];
     wk.shape.draw.field18 = 0;
     anm = *ref;
     wk.shape.draw.matrix = buf->out;
@@ -361,7 +361,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     seg = n;
     sceVu0SubVector(&wk.prev, &wk.col, &wk.cur);
     sceVu0DivVector(&wk.dcol, &wk.prev, seg);
-    ref = &D_006A3924->tbl[ev->animation];
+    ref = &g_PppCurrentHeapMgr->tbl[ev->animation];
     wk.draw.field18 = 0;
     wk.draw.flags = 0x80;
     anm = *ref;

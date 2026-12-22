@@ -137,7 +137,7 @@ int Native_70e5_SetOwnerEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    MsSetOwnerEffect7(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
+    MsSetCommonEffect7(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
     return 0;
 }
 
@@ -147,7 +147,7 @@ int Native_70e6_SetOwnerEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    MsSetOwnerEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
+    MsSetCommonEffect8(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), z, 0, 1), y, x);
     return 0;
 }
 

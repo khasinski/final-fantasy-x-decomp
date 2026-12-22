@@ -18,7 +18,7 @@ void TOSortMessageWindowPriority(s16 *out);
 
 void TOClearWindowSlot(s32 i)
 {
-    func_002EF0D0(D_0066B508[i], 0, sizeof(MenuSlot));
+    func_002EF0D0(g_TOWindows[i], 0, sizeof(MenuSlot));
 }
 
 void TOSetExeWindowArea(int a)
@@ -27,11 +27,11 @@ void TOSetExeWindowArea(int a)
 
     if (a == 0) {
         for (i = 7; i >= 0; i--) {
-            D_0066B508[i] = &D_0066AF48[i];
+            g_TOWindows[i] = &g_TOWindowBufA[i];
         }
     } else {
         for (i = 7; i >= 0; i--) {
-            D_0066B508[i] = &D_0066B228[i];
+            g_TOWindows[i] = &g_TOWindowBufB[i];
         }
     }
 }
@@ -47,24 +47,24 @@ void TOSnapWindowRect(MenuSlot *w)
 
 MenuSlot *TOGetWindowStructAdrs(s32 idx)
 {
-    return D_0066B508[idx];
+    return g_TOWindows[idx];
 }
 
 void TOOpenWindow(int i)
 {
-    MenuSlot *s = D_0066B508[i];
+    MenuSlot *s = g_TOWindows[i];
 
     s->active = 1;
     s->state = 0;
     s->init(s);
-    s = D_0066B508[i];
+    s = g_TOWindows[i];
     s->state = 1;
     s->update = s->opening;
 }
 
 int TOControlWindow(int i)
 {
-    MenuSlot *m = D_0066B508[i];
+    MenuSlot *m = g_TOWindows[i];
 
     if (m->active == 0) {
         return 0;
@@ -74,7 +74,7 @@ int TOControlWindow(int i)
 
 int TOCloseWindow(int i)
 {
-    MenuSlot *s = D_0066B508[i];
+    MenuSlot *s = g_TOWindows[i];
 
     if (s->active != 0) {
         s->state = 3;
@@ -84,12 +84,12 @@ int TOCloseWindow(int i)
 
 s16 TOGetWindowType(s32 i)
 {
-    return D_0066B508[i]->style;
+    return g_TOWindows[i]->style;
 }
 
 void TODrawWindow(int i)
 {
-    MenuSlot *s = D_0066B508[i];
+    MenuSlot *s = g_TOWindows[i];
 
     if (s->active != 0) {
         s->draw(s);
@@ -98,18 +98,18 @@ void TODrawWindow(int i)
 
 s32 TOSetWindowStatus(s32 i, s16 v)
 {
-    D_0066B508[i]->state = v;
+    g_TOWindows[i]->state = v;
     return 0;
 }
 
 int TOGetWindowStatus(int i)
 {
-    return D_0066B508[i]->state;
+    return g_TOWindows[i]->state;
 }
 
 int TOSetWindowKind(int i, int v)
 {
-    MenuSlot *s = D_0066B508[i];
+    MenuSlot *s = g_TOWindows[i];
 
     s->style = v;
     TOInitWindowCallBack(s);
@@ -117,7 +117,7 @@ int TOSetWindowKind(int i, int v)
 
 void TOSetWindowRect(int i, int x, int y, int w, int h)
 {
-    MenuSlot *m = D_0066B508[i];
+    MenuSlot *m = g_TOWindows[i];
 
     m->width = w;
     m->height = h;
@@ -129,7 +129,7 @@ void TOSetWindowRect(int i, int x, int y, int w, int h)
 
 void _TOGetWindowRect(s32 i, s32 *x, s32 *y, s32 *w, s32 *h)
 {
-    MenuSlot *s = D_0066B508[i];
+    MenuSlot *s = g_TOWindows[i];
 
     *x = s->target[0];
     *y = s->target[1];
@@ -139,10 +139,10 @@ void _TOGetWindowRect(s32 i, s32 *x, s32 *y, s32 *w, s32 *h)
 
 void TOSetWindowRGBA(s32 i, u8 a, u8 b, u8 c, u8 d)
 {
-    D_0066B508[i]->color.r = a;
-    D_0066B508[i]->color.g = b;
-    D_0066B508[i]->color.b = c;
-    D_0066B508[i]->color.a = d;
+    g_TOWindows[i]->color.r = a;
+    g_TOWindows[i]->color.g = b;
+    g_TOWindows[i]->color.b = c;
+    g_TOWindows[i]->color.a = d;
 }
 
 void TOInitLanguage(void);
@@ -158,7 +158,7 @@ void TOInit(void)
     TOInitPadData();
     TOInitScreen();
     D_0068EEDC = 0;
-    D_0068EEE0 = 0;
+    g_TOMessageWindowMode = 0;
     p = TODVDFileReadAuto(0x12, 0);
     TOFTCTransfer(p);
     user_free(p, 2);
@@ -172,24 +172,24 @@ void TOInit(void)
     } else {
         lang = 0x12;
     }
-    D_0066B590 = TODVDFileReadAuto(lang, 0xB);
-    D_0066B594 = TODVDFileReadAuto(lang, 0xA);
-    D_0066B58C = TODVDFileReadAuto(lang, 0xF);
-    D_0066B588 = TODVDFileReadAuto(lang, 0xE);
-    D_0066B598 = TODVDFileReadAuto(lang, 8);
-    TODVDFileRead(lang, 6, D_00324140);
-    D_003241C0 = D_00324140;
+    g_TOMenuTexAdrs = TODVDFileReadAuto(lang, 0xB);
+    g_TOBtlMenuTexAdrs = TODVDFileReadAuto(lang, 0xA);
+    g_TOStrTexAdrs = TODVDFileReadAuto(lang, 0xF);
+    g_TOIconTexAdrs = TODVDFileReadAuto(lang, 0xE);
+    g_TOClutPackAdrs = TODVDFileReadAuto(lang, 8);
+    TODVDFileRead(lang, 6, g_TOChangeMacroBuf);
+    g_TOChangeMacroTablePtr = g_TOChangeMacroBuf;
     TODVDFileRead(lang, 5, TOGetFFXToAlbhedTblAdrs());
-    TODVDFileRead(lang, 7, D_00323960);
-    TODVDFileRead(lang, 0x16, D_00670DA0);
-    D_0066B584 = TODVDFileReadAuto(0x12, 0x13);
-    TODVDFileRead(0x12, 0x14, D_0066B5A0);
-    TODVDFileRead(0x12, 0x15, D_0066BDA0);
+    TODVDFileRead(lang, 7, g_TOSjisConvTable);
+    TODVDFileRead(lang, 0x16, g_TOSeqBattleData);
+    g_TOTextureImage = TODVDFileReadAuto(0x12, 0x13);
+    TODVDFileRead(0x12, 0x14, g_TOSeqSysData);
+    TODVDFileRead(0x12, 0x15, g_TOSeqMenuData);
     TOSeqClearSlots();
     TkMenuInitSeq();
-    TkMenuSetSceneDataAdrs(0, D_0066B5A0);
-    TkMenuSetSceneDataAdrs(1, D_0066BDA0);
-    TkMenuSetSceneDataAdrs(2, D_00670DA0);
+    TkMenuSetSceneDataAdrs(0, g_TOSeqSysData);
+    TkMenuSetSceneDataAdrs(1, g_TOSeqMenuData);
+    TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
     TOSeqInitParam();
     MacroDic_Load();
     D_00323910[0] = 0x12;
@@ -212,7 +212,7 @@ void TOInit(void)
     TODapsInit();
     TOMenuInit();
     TOBtlInit();
-    D_00323958 = 0;
+    g_TODebugPrintFlag = 0;
 }
 
 void TOReset1(void)
@@ -221,7 +221,7 @@ void TOReset1(void)
 
     TOInitPadData();
     D_0068EEDC = 0;
-    D_0068EEE0 = 0;
+    g_TOMessageWindowMode = 0;
     TOSetExeMessageWindowArea(1);
     for (i = 0; i < 8; i++) {
         TOInitMessageWindow(i);
@@ -245,41 +245,41 @@ void TOReset2(void)
 {
     TOSeqClearSlots();
     TkMenuInitSeq();
-    TkMenuSetSceneDataAdrs(0, D_0066B5A0);
-    TkMenuSetSceneDataAdrs(1, D_0066BDA0);
-    TkMenuSetSceneDataAdrs(2, D_00670DA0);
+    TkMenuSetSceneDataAdrs(0, g_TOSeqSysData);
+    TkMenuSetSceneDataAdrs(1, g_TOSeqMenuData);
+    TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
     TOSeqInitParam();
 }
 
-extern int D_003241CC;
-extern int D_003241D0;
-extern int D_003241D4;
-extern u8 D_003241F8;
+extern int g_TOCursorColorHand;
+extern int g_TOCursorColorMode4;
+extern int g_TOCursorColorMode5;
+extern u8 g_TOSeqColor0R;
 extern u8 D_003241F9;
 extern u8 D_003241FA;
 extern u8 D_003241FB;
-extern u8 D_003241FC;
-extern u8 D_003241FD;
-extern u8 D_003241FE;
-extern u8 D_003241FF;
-extern u8 D_00324200;
-extern u8 D_00324201;
-extern u8 D_00324202;
-extern u8 D_00324203;
+extern u8 g_TkMenuColor0R;
+extern u8 g_TkMenuColor0B;
+extern u8 g_TkMenuColor0G;
+extern u8 g_TkMenuColor0A;
+extern u8 g_TkMenuColor1R;
+extern u8 g_TkMenuColor1B;
+extern u8 g_TkMenuColor1G;
+extern u8 g_TkMenuColor1A;
 extern s16 D_00324244;
 extern s16 D_00324246;
-extern int D_00324278;
-extern int D_0032427C;
-extern int D_00324288;
-extern int D_0032428C;
-extern int D_00324298;
-extern int D_0032429C;
-extern int D_003242A0;
-extern int D_003242A4;
+extern int g_TkMenuMainPlateAColor0;
+extern int g_TkMenuMainPlateAColor1;
+extern int g_TkMenuMainPlateBColor0;
+extern int g_TkMenuMainPlateBColor1;
+extern int g_MenuItemTargetShadowColor0;
+extern int g_MenuItemTargetShadowColor1;
+extern int g_MenuItemTargetBackColor0;
+extern int g_MenuItemTargetBackColor1;
 extern int D_003242A8;
 extern int D_003242AC;
-extern int D_003242B0;
-extern int D_003242B4;
+extern int g_MenuItemTargetFrameColor0;
+extern int g_MenuItemTargetFrameColor1;
 extern int D_003242C0;
 extern int D_003242C4;
 extern s16 D_003242C8;
@@ -288,8 +288,8 @@ extern s16 D_003242DC;
 extern s16 D_003242DE;
 extern s16 D_003242E0;
 extern s16 D_003242E2;
-extern int D_003242E4;
-extern int D_003242E8;
+extern int g_TOChrPlateAltColor0;
+extern int g_TOChrPlateAltColor1;
 extern s16 D_003242EC;
 extern s16 D_003242EE;
 extern s16 D_003242F0;
@@ -298,10 +298,10 @@ extern int D_003242F4;
 extern int D_003242F8;
 extern s16 D_003242FC;
 extern s16 D_003242FE;
-extern int D_00324314;
-extern int D_00324318;
-extern int D_0032431C;
-extern int D_00324320;
+extern int g_TOBtlStatusWinColorA0;
+extern int g_TOBtlStatusWinColorA1;
+extern int g_TOBtlStatusWinColorB0;
+extern int g_TOBtlStatusWinColorB1;
 extern int D_0032434C;
 extern s16 D_00324378;
 extern const char D_00570370[];
@@ -395,115 +395,115 @@ extern const char D_00570820[];
 extern const char D_00570828[];
 extern const char D_00570830[];
 
-extern s16 D_00324208;
-extern int D_0032420C;
-extern int D_00324210;
-extern s16 D_00324214;
-extern s16 D_00324216;
-extern s16 D_00324228;
-extern s16 D_0032422A;
-extern s16 D_0032422C;
-extern s16 D_0032422E;
-extern int D_00324264;
-extern int D_00324268;
-extern s16 D_0032426C;
-extern s16 D_0032426E;
+extern s16 g_TOChrPlateWidth;
+extern int g_TOChrPlateColor0;
+extern int g_TOChrPlateColor1;
+extern s16 g_TOChrPlateNameX;
+extern s16 g_TOChrPlateNameY;
+extern s16 g_TOChrPlateApBaseX;
+extern s16 g_TOChrPlateApBaseY;
+extern s16 g_TOChrPlateSLvValueDX;
+extern s16 g_TOChrPlateSLvValueDY;
+extern int g_TOHelpPlateColor0;
+extern int g_TOHelpPlateColor1;
+extern s16 g_TOHelpTextOfsX;
+extern s16 g_TOHelpTextOfsY;
 
 void TOSeqInitParam(void)
 {
     s16 dummy;
 
-    TOSeqGetColor(1, D_00570370, &D_003241C4);
-    TOSeqGetColor(1, D_00570380, &D_003241C8);
-    TOSeqGetColor(1, D_00570390, &D_003241D4);
-    TOSeqGetColor(1, D_00570398, &D_003241D0);
-    TOSeqGetColor(1, D_005703A0, &D_003241CC);
-    TOSeqGetColor(1, D_005703A8, &D_003241D8);
-    TOSeqGetColor(1, D_005703B8, &D_003241DC);
-    TOSeqGetColor(1, D_005703C8, &D_003241E0);
-    TOSeqGetColor(1, D_005703D8, &D_003241E4);
-    TOSeqGetColor(1, D_005703E8, &D_003241E8);
-    TOSeqGetColor(1, D_005703F8, &D_003241EC);
-    TOSeqGetColor(1, D_00570408, &D_003241F0);
-    TOSeqGetColor(1, D_00570418, &D_003241F4);
-    TOSeqGetColorRGBA(1, D_00570428, &D_003241F8, &D_003241FA, &D_003241F9, &D_003241FB);
-    TOSeqGetColorRGBA(1, D_00570438, &D_003241FC, &D_003241FE, &D_003241FD, &D_003241FF);
-    TOSeqGetColorRGBA(1, D_00570448, &D_00324200, &D_00324202, &D_00324201, &D_00324203);
-    TOSeqGetRect(1, D_00570458, &D_00324204, &D_00324206, &D_00324208, &dummy);
-    TOSeqGetNum(1, D_00570468, &D_0032420A);
-    TOSeqGetColor(1, D_00570478, &D_0032420C);
-    TOSeqGetColor(1, D_00570488, &D_00324210);
-    TOSeqGetPoint(1, D_00570498, &D_00324214, &D_00324216);
-    TOSeqGetPoint(1, D_005704A8, &D_00324218, &D_0032421A);
-    TOSeqGetPoint(1, D_005704B8, &D_0032421C, &D_0032421E);
-    TOSeqGetPoint(1, D_005704C8, &D_00324220, &D_00324222);
-    TOSeqGetPoint(1, D_005704D8, &D_00324224, &D_00324226);
-    TOSeqGetPoint(1, D_005704E8, &D_00324228, &D_0032422A);
-    TOSeqGetPoint(1, D_005704F8, &D_0032422C, &D_0032422E);
-    TOSeqGetRect(1, D_00570508, &D_00324230, &D_00324232, &D_00324234, &D_00324236);
-    TOSeqGetColor(1, D_00570518, &D_0032423C);
-    TOSeqGetColor(1, D_00570528, &D_00324240);
-    TOSeqGetNum(1, D_00570538, &D_00324238);
+    TOSeqGetColor(1, D_00570370, &g_TOSeqWindowColor0);
+    TOSeqGetColor(1, D_00570380, &g_TOSeqWindowColor1);
+    TOSeqGetColor(1, D_00570390, &g_TOCursorColorMode5);
+    TOSeqGetColor(1, D_00570398, &g_TOCursorColorMode4);
+    TOSeqGetColor(1, D_005703A0, &g_TOCursorColorHand);
+    TOSeqGetColor(1, D_005703A8, &g_TOSeqShapeKindGroup0ColorA);
+    TOSeqGetColor(1, D_005703B8, &g_TOSeqShapeKindGroup0ColorB);
+    TOSeqGetColor(1, D_005703C8, &g_TOSeqShapeKindGroup1ColorA);
+    TOSeqGetColor(1, D_005703D8, &g_TOSeqShapeKindGroup1ColorB);
+    TOSeqGetColor(1, D_005703E8, &g_TOSeqShapeKindGroup2ColorA);
+    TOSeqGetColor(1, D_005703F8, &g_TOSeqShapeKindGroup2ColorB);
+    TOSeqGetColor(1, D_00570408, &g_TOSeqShapeKindGroup3ColorA);
+    TOSeqGetColor(1, D_00570418, &g_TOSeqShapeKindGroup3ColorB);
+    TOSeqGetColorRGBA(1, D_00570428, &g_TOSeqColor0R, &D_003241FA, &D_003241F9, &D_003241FB);
+    TOSeqGetColorRGBA(1, D_00570438, &g_TkMenuColor0R, &g_TkMenuColor0G, &g_TkMenuColor0B, &g_TkMenuColor0A);
+    TOSeqGetColorRGBA(1, D_00570448, &g_TkMenuColor1R, &g_TkMenuColor1G, &g_TkMenuColor1B, &g_TkMenuColor1A);
+    TOSeqGetRect(1, D_00570458, &g_TkMenuMainBaseX, &g_TkMenuMainBaseY, &g_TOChrPlateWidth, &dummy);
+    TOSeqGetNum(1, D_00570468, &g_TkMenuMainRowStep);
+    TOSeqGetColor(1, D_00570478, &g_TOChrPlateColor0);
+    TOSeqGetColor(1, D_00570488, &g_TOChrPlateColor1);
+    TOSeqGetPoint(1, D_00570498, &g_TOChrPlateNameX, &g_TOChrPlateNameY);
+    TOSeqGetPoint(1, D_005704A8, &g_TOChrPlateHpIconX, &g_TOChrPlateHpIconY);
+    TOSeqGetPoint(1, D_005704B8, &g_TOChrPlateHpX, &g_TOChrPlateHpY);
+    TOSeqGetPoint(1, D_005704C8, &g_TOChrPlateMpIconX, &g_TOChrPlateMpIconY);
+    TOSeqGetPoint(1, D_005704D8, &g_TOChrPlateMpX, &g_TOChrPlateMpY);
+    TOSeqGetPoint(1, D_005704E8, &g_TOChrPlateApBaseX, &g_TOChrPlateApBaseY);
+    TOSeqGetPoint(1, D_005704F8, &g_TOChrPlateSLvValueDX, &g_TOChrPlateSLvValueDY);
+    TOSeqGetRect(1, D_00570508, &g_MenuMainCmdWindowX, &g_MenuMainCmdWindowY, &g_TOMesBoxW, &g_TOMesBoxH);
+    TOSeqGetColor(1, D_00570518, &g_TOMesBoxColor0);
+    TOSeqGetColor(1, D_00570528, &g_TOMesBoxColor1);
+    TOSeqGetNum(1, D_00570538, &g_MenuMainOptionRowStep);
     TOSeqGetPoint(1, D_00570548, &D_00324244, &D_00324246);
-    TOSeqGetRect(1, D_00570558, &D_00324248, &D_0032424A, &D_0032424C, &dummy);
-    TOSeqGetColor(1, D_00570568, &D_00324250);
-    TOSeqGetColor(1, D_00570578, &D_00324254);
-    TOSeqGetRect(1, D_00570588, &D_0032425C, &D_0032425E, &D_00324260, &dummy);
-    TOSeqGetColor(1, D_00570598, &D_00324264);
-    TOSeqGetColor(1, D_005705A8, &D_00324268);
-    TOSeqGetPoint(1, D_005705B8, &D_0032426C, &D_0032426E);
-    TOSeqGetRect(1, D_005705C8, &D_00324270, &D_00324272, &D_00324274, &dummy);
-    TOSeqGetColor(1, D_005705E0, &D_00324278);
-    TOSeqGetColor(1, D_005705F8, &D_0032427C);
-    TOSeqGetRect(1, D_00570610, &D_00324280, &D_00324282, &D_00324284, &dummy);
-    TOSeqGetColor(1, D_00570620, &D_00324288);
-    TOSeqGetColor(1, D_00570630, &D_0032428C);
-    TOSeqGetPoint(1, D_00570640, &D_00324290, &D_00324292);
-    TOSeqGetPoint(1, D_00570650, &D_00324294, &D_00324296);
-    TOSeqGetColor(1, D_00570660, &D_00324298);
-    TOSeqGetColor(1, D_00570660, &D_0032429C);
-    TOSeqGetColor(1, D_00570670, &D_003242A0);
-    TOSeqGetColor(1, D_00570680, &D_003242A4);
+    TOSeqGetRect(1, D_00570558, &g_TOHelpWinX, &g_TOHelpWinY, &g_TOHelpWinW, &dummy);
+    TOSeqGetColor(1, D_00570568, &g_TOHelpWinColor0);
+    TOSeqGetColor(1, D_00570578, &g_TOHelpWinColor1);
+    TOSeqGetRect(1, D_00570588, &g_TOHelpPlateX, &g_TOHelpPlateY, &g_TOHelpPlateW, &dummy);
+    TOSeqGetColor(1, D_00570598, &g_TOHelpPlateColor0);
+    TOSeqGetColor(1, D_005705A8, &g_TOHelpPlateColor1);
+    TOSeqGetPoint(1, D_005705B8, &g_TOHelpTextOfsX, &g_TOHelpTextOfsY);
+    TOSeqGetRect(1, D_005705C8, &g_TkMenuMainPlateAX, &g_TkMenuMainPlateAY, &g_TkMenuMainPlateAW, &dummy);
+    TOSeqGetColor(1, D_005705E0, &g_TkMenuMainPlateAColor0);
+    TOSeqGetColor(1, D_005705F8, &g_TkMenuMainPlateAColor1);
+    TOSeqGetRect(1, D_00570610, &g_TkMenuMainPlateBX, &g_TkMenuMainPlateBY, &g_TkMenuMainPlateBW, &dummy);
+    TOSeqGetColor(1, D_00570620, &g_TkMenuMainPlateBColor0);
+    TOSeqGetColor(1, D_00570630, &g_TkMenuMainPlateBColor1);
+    TOSeqGetPoint(1, D_00570640, &g_TkMenuMainPlateBIconOfsX, &g_TkMenuMainPlateBIconOfsY);
+    TOSeqGetPoint(1, D_00570650, &g_TkMenuMainPlateBTextOfsX, &g_TkMenuMainPlateBTextOfsY);
+    TOSeqGetColor(1, D_00570660, &g_MenuItemTargetShadowColor0);
+    TOSeqGetColor(1, D_00570660, &g_MenuItemTargetShadowColor1);
+    TOSeqGetColor(1, D_00570670, &g_MenuItemTargetBackColor0);
+    TOSeqGetColor(1, D_00570680, &g_MenuItemTargetBackColor1);
     TOSeqGetColor(1, D_00570690, &D_003242A8);
     TOSeqGetColor(1, D_00570690, &D_003242AC);
-    TOSeqGetColor(1, D_005706A0, &D_003242B0);
-    TOSeqGetColor(1, D_005706B0, &D_003242B4);
+    TOSeqGetColor(1, D_005706A0, &g_MenuItemTargetFrameColor0);
+    TOSeqGetColor(1, D_005706B0, &g_MenuItemTargetFrameColor1);
     TOSeqGetColor(1, D_005706C0, &D_003242C0);
     TOSeqGetColor(1, D_005706D0, &D_003242C4);
     TOSeqGetPoint(1, D_005706E0, &D_003242C8, &D_003242CA);
     TOSeqGetRect(1, D_005706F0, &D_003242DC, &D_003242DE, &D_003242E0, &D_003242E2);
-    TOSeqGetColor(1, D_00570700, &D_003242E4);
-    TOSeqGetColor(1, D_00570710, &D_003242E8);
+    TOSeqGetColor(1, D_00570700, &g_TOChrPlateAltColor0);
+    TOSeqGetColor(1, D_00570710, &g_TOChrPlateAltColor1);
     TOSeqGetRect(1, D_00570720, &D_003242EC, &D_003242EE, &D_003242F0, &D_003242F2);
     TOSeqGetColor(1, D_00570730, &D_003242F4);
     TOSeqGetColor(1, D_00570740, &D_003242F8);
     TOSeqGetPoint(1, D_00570750, &D_003242FC, &D_003242FE);
-    TOSeqGetPoint(2, D_00570760, &D_00324300, &D_00324302);
-    TOSeqGetColor(2, D_00570768, &D_00324304);
-    TOSeqGetColor(2, D_00570770, &D_00324308);
-    TOSeqGetPoint(2, D_00570778, &D_0032430C, &D_0032430E);
-    TOSeqGetNum(2, D_00570780, &D_00324310);
-    TOSeqGetNum(2, D_00570788, &D_00324312);
-    TOSeqGetColor(2, D_00570790, &D_00324314);
-    TOSeqGetColor(2, D_00570798, &D_00324318);
-    TOSeqGetColor(2, D_005707A0, &D_0032431C);
-    TOSeqGetColor(2, D_005707A8, &D_00324320);
-    TOSeqGetPoint(2, D_005707B0, &D_00324324, &D_00324326);
-    TOSeqGetRect(2, D_005707B8, &D_00324328, &D_0032432A, &D_0032432C, &D_0032432E);
-    TOSeqGetColorRGBA(2, D_005707C0, &D_00324330, &D_00324331, &D_00324332, &D_00324333);
-    TOSeqGetPoint(2, D_005707C8, &D_00324334, &D_00324336);
-    TOSeqGetPoint(2, D_005707D0, &D_00324338, &D_0032433A);
-    TOSeqGetPoint(2, D_005707D8, &D_0032433C, &D_0032433E);
-    TOSeqGetPoint(2, D_005707E0, &D_00324340, &D_00324342);
-    TOSeqGetRect(2, D_005707E8, &D_00324344, &D_00324346, &D_00324348, &D_0032434A);
+    TOSeqGetPoint(2, D_00570760, &g_TOBtlWindowLayoutPosX, &g_TOBtlWindowLayoutPosY);
+    TOSeqGetColor(2, D_00570768, &g_TOBtlWinFrameColor0);
+    TOSeqGetColor(2, D_00570770, &g_TOBtlWinFrameColor1);
+    TOSeqGetPoint(2, D_00570778, &g_TOBtlStatusWinX, &g_TOBtlStatusWinY);
+    TOSeqGetNum(2, D_00570780, &g_TOBtlStatusWinWidth);
+    TOSeqGetNum(2, D_00570788, &g_TOBtlStatusWinRowStep);
+    TOSeqGetColor(2, D_00570790, &g_TOBtlStatusWinColorA0);
+    TOSeqGetColor(2, D_00570798, &g_TOBtlStatusWinColorA1);
+    TOSeqGetColor(2, D_005707A0, &g_TOBtlStatusWinColorB0);
+    TOSeqGetColor(2, D_005707A8, &g_TOBtlStatusWinColorB1);
+    TOSeqGetPoint(2, D_005707B0, &g_TOBtlStatusWinPartOfsX, &g_TOBtlStatusWinPartOfsY);
+    TOSeqGetRect(2, D_005707B8, &g_TOBtlStatusWinParamOfsX, &g_TOBtlStatusWinParamOfsY, &g_TOBtlParamPlateW, &g_TOBtlParamPlateH);
+    TOSeqGetColorRGBA(2, D_005707C0, &g_TOBtlParamPlateColorR, &g_TOBtlParamPlateColorG, &g_TOBtlParamPlateColorB, &g_TOBtlParamPlateColorA);
+    TOSeqGetPoint(2, D_005707C8, &g_TOBtlParamPlateHpIconOfsX, &g_TOBtlParamPlateHpIconOfsY);
+    TOSeqGetPoint(2, D_005707D0, &g_TOBtlParamPlateHpValueOfsX, &g_TOBtlParamPlateHpValueOfsY);
+    TOSeqGetPoint(2, D_005707D8, &g_TOBtlParamPlateMpIconOfsX, &g_TOBtlParamPlateMpIconOfsY);
+    TOSeqGetPoint(2, D_005707E0, &g_TOBtlParamPlateMpValueOfsX, &g_TOBtlParamPlateMpValueOfsY);
+    TOSeqGetRect(2, D_005707E8, &g_TOBtlGaugeFrameX, &g_TOBtlGaugeFrameY, &g_TOBtlGaugeFrameW, &g_TOBtlGaugeFrameH);
     TOSeqGetColor(2, D_005707F0, &D_0032434C);
-    TOSeqGetRect(2, D_005707F8, &D_00324350, &D_00324352, &D_00324354, &D_00324356);
-    TOSeqGetRect(2, D_00570800, &D_00324358, &D_0032435A, &D_0032435C, &D_0032435E);
-    TOSeqGetNum(2, D_00570808, &D_00324360);
-    TOSeqGetPoint(2, D_00570810, &D_00324362, &D_00324364);
-    TOSeqGetPoint(2, D_00570818, &D_00324366, &D_00324368);
-    TOSeqGetPoint(2, D_00570820, &D_0032436A, &D_0032436C);
-    TOSeqGetPoint(2, D_00570828, &D_0032436E, &D_00324370);
+    TOSeqGetRect(2, D_005707F8, &g_TOBtlGaugeFillOfsX, &g_TOBtlGaugeFillOfsY, &g_TOBtlGaugeFillW, &g_TOBtlGaugeFillH);
+    TOSeqGetRect(2, D_00570800, &g_TOBtlSummonListX, &g_TOBtlChangeListY, &g_TOBtlSummonPrimW, &g_TOBtlSummonPrimH);
+    TOSeqGetNum(2, D_00570808, &g_TOBtlSummonListRowPitch);
+    TOSeqGetPoint(2, D_00570810, &g_TOBtlChangePrimNameOfsX, &g_TOBtlSummonPrimNameOfsY);
+    TOSeqGetPoint(2, D_00570818, &g_TOBtlChangePrimShapeOfsX, &g_TOBtlChangePrimShapeOfsY);
+    TOSeqGetPoint(2, D_00570820, &g_TOBtlSummonPrimPlateOfsX, &g_TOBtlSummonPrimPlateOfsY);
+    TOSeqGetPoint(2, D_00570828, &g_TOBtlCtbWindowX, &g_TOBtlCtbWindowY);
     TOSeqGetNum(2, D_00570830, &D_00324378);
 }
 
@@ -649,7 +649,7 @@ void TODrawMessageWindow(void)
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     TODrawNumberQueue();
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
-    if (D_00323958 != 0) {
+    if (g_TODebugPrintFlag != 0) {
         TOMkpPadButtonState(0xA, 0x172);
     }
     TOClosePktbuff();
@@ -751,8 +751,8 @@ void TOSetMessageWindowPosition(int i, int align, int x, int y)
     k = R4PT(i)->p10->style;
     tw = R4PT(i)->p14->w;
     th = R4PT(i)->p14->h;
-    w = D_00323848[k].x + D_00323848[k].w;
-    h = D_00323848[k].y + D_00323848[k].h;
+    w = g_TOMessageWindowFrameTable[k].x + g_TOMessageWindowFrameTable[k].w;
+    h = g_TOMessageWindowFrameTable[k].y + g_TOMessageWindowFrameTable[k].h;
     w += tw;
     h += th;
 
@@ -816,8 +816,8 @@ int TOGetMessageWindowWH(int font, u8 *text)
 {
     s16 size[2];
     int k = R4PT(font)->p10->style;
-    s16 x = D_00323848[k].x + D_00323848[k].w;
-    s16 y = D_00323848[k].y + D_00323848[k].h;
+    s16 x = g_TOMessageWindowFrameTable[k].x + g_TOMessageWindowFrameTable[k].w;
+    s16 y = g_TOMessageWindowFrameTable[k].y + g_TOMessageWindowFrameTable[k].h;
 
     _TOGetMessageWH(font, text, &size[0], &size[1], R4PT(font)->p14->h1A, 0);
     x += R4PT(font)->p14->h3C;
@@ -832,10 +832,10 @@ void TOPlaceMessageWindow(int id, int x, int y, int w, int h)
         TOSetMessageArea(id, x, y, w, h);
     } else {
         int k = R4PT(id)->p10->style;
-        int dx = (s16)D_00323848[k].x;
-        int dy = (s16)D_00323848[k].y;
+        int dx = (s16)g_TOMessageWindowFrameTable[k].x;
+        int dy = (s16)g_TOMessageWindowFrameTable[k].y;
 
-        TOSetMessageArea(id, x + dx, y + dy, w - (dx + (s16)D_00323848[k].w), h - (dy + (s16)D_00323848[k].h));
+        TOSetMessageArea(id, x + dx, y + dy, w - (dx + (s16)g_TOMessageWindowFrameTable[k].w), h - (dy + (s16)g_TOMessageWindowFrameTable[k].h));
     }
 }
 
@@ -931,12 +931,12 @@ int TOSetMessageWindowFocus(int i)
 
 void TOSetMessageWindowMode(s32 v)
 {
-    D_0068EEE0 = v;
+    g_TOMessageWindowMode = v;
 }
 
 s32 TOGetMessageWindowMode(void)
 {
-    return D_0068EEE0;
+    return g_TOMessageWindowMode;
 }
 
 void TOInitLanguage(void)
@@ -945,172 +945,172 @@ void TOInitLanguage(void)
     case 0:
         switch (FFXGetAsiaMode()) {
         case 0:
-            D_0068F190 = 0;
-            D_0068F194 = 1;
-            D_0068F198 = 0;
+            g_TOLang = 0;
+            g_TOLangSwapFlag = 1;
+            g_TOVideoMode = 0;
             break;
         case 1:
-            D_0068F190 = 0x11;
-            D_0068F194 = 1;
-            D_0068F198 = 0;
+            g_TOLang = 0x11;
+            g_TOLangSwapFlag = 1;
+            g_TOVideoMode = 0;
             break;
         case 2:
-            D_0068F190 = 0x12;
-            D_0068F194 = 1;
-            D_0068F198 = 0;
+            g_TOLang = 0x12;
+            g_TOLangSwapFlag = 1;
+            g_TOVideoMode = 0;
             break;
         }
         break;
     case 1:
-        D_0068F190 = 1;
-        D_0068F194 = 0;
-        D_0068F198 = 0;
+        g_TOLang = 1;
+        g_TOLangSwapFlag = 0;
+        g_TOVideoMode = 0;
         break;
     case 6:
-        D_0068F190 = 2;
-        D_0068F194 = 0;
-        D_0068F198 = 1;
+        g_TOLang = 2;
+        g_TOLangSwapFlag = 0;
+        g_TOVideoMode = 1;
         break;
     case 2:
-        D_0068F190 = 3;
-        D_0068F194 = 0;
-        D_0068F198 = 1;
+        g_TOLang = 3;
+        g_TOLangSwapFlag = 0;
+        g_TOVideoMode = 1;
         break;
     case 3:
-        D_0068F190 = 4;
-        D_0068F194 = 0;
-        D_0068F198 = 1;
+        g_TOLang = 4;
+        g_TOLangSwapFlag = 0;
+        g_TOVideoMode = 1;
         break;
     case 4:
-        D_0068F190 = 5;
-        D_0068F194 = 0;
-        D_0068F198 = 1;
+        g_TOLang = 5;
+        g_TOLangSwapFlag = 0;
+        g_TOVideoMode = 1;
         break;
     case 5:
-        D_0068F190 = 6;
-        D_0068F194 = 0;
-        D_0068F198 = 1;
+        g_TOLang = 6;
+        g_TOLangSwapFlag = 0;
+        g_TOVideoMode = 1;
         break;
     }
 }
 
 s32 TOGetFFXLang(void)
 {
-    return D_0068F190;
+    return g_TOLang;
 }
 
 s32 TOGetFFXLangSwapFlag(void)
 {
-    return D_0068F194;
+    return g_TOLangSwapFlag;
 }
 
 s32 TOGetFFXVideoMode(void)
 {
-    return D_0068F198;
+    return g_TOVideoMode;
 }
 
 u8 *TOGetFontImageAdrs(int i)
 {
-    return D_0066B530[i].pixels;
+    return g_TOFonts[i].pixels;
 }
 
 u8 *TOGetFontWidthTblAdrs(int i)
 {
-    return D_0066B530[i].widths;
+    return g_TOFonts[i].widths;
 }
 
 void *TOGetMenuTexAdrs(void)
 {
-    return D_0066B590;
+    return g_TOMenuTexAdrs;
 }
 
 void *TOGetBtlMenuTexAdrs(void)
 {
-    return D_0066B594;
+    return g_TOBtlMenuTexAdrs;
 }
 
 void *TOGetStrTexAdrs(void)
 {
-    return D_0066B58C;
+    return g_TOStrTexAdrs;
 }
 
 void *TOGetIconTexAdrs(void)
 {
-    return D_0066B588;
+    return g_TOIconTexAdrs;
 }
 
 void *TOGetClutPackAdrs(void)
 {
-    return D_0066B598;
+    return g_TOClutPackAdrs;
 }
 
 void *TOGetSeqSysAdrs(void)
 {
-    return &D_0066B5A0;
+    return &g_TOSeqSysData;
 }
 
 void *TOGetSeqMenuAdrs(void)
 {
-    return &D_0066BDA0;
+    return &g_TOSeqMenuData;
 }
 
 void *TOGetSeqBattleAdrs(void)
 {
-    return &D_00670DA0;
+    return &g_TOSeqBattleData;
 }
 
 void TOSwapInternationalEnvInit(int a)
 {
     MsSetSaveConfigEnglish_void(a);
-    D_003238A8 = 0;
+    g_TOSwapEnvNBState = 0;
     switch (a) {
     case 1:
-        D_003238AC = 4;
+        g_TOSwapEnvLanguage = 4;
         break;
     default:
-        D_003238AC = 0x12;
+        g_TOSwapEnvLanguage = 0x12;
         break;
     }
-    D_003238B0 = 0;
-    D_003238B4 = 0;
-    D_003238B8 = 0;
+    g_TOSwapEnvDone = 0;
+    g_TOSwapEnvExecFlag = 0;
+    g_TOSwapEnvBattleReadIdx = 0;
 }
 
 s32 TOSwapInternationalEnvExec(void)
 {
-    D_003238B4 = 1;
-    TODVDFileRead(D_003238AC, 0xB, TOGetMenuTexAdrs());
-    TODVDFileRead(D_003238AC, 0xA, TOGetBtlMenuTexAdrs());
-    TODVDFileRead(D_003238AC, 0xF, TOGetStrTexAdrs());
-    TODVDFileRead(D_003238AC, 0xE, TOGetIconTexAdrs());
-    TODVDFileRead(D_003238AC, 8, TOGetClutPackAdrs());
-    TODVDFileRead(D_003238AC, 6, D_00324140);
-    TODVDFileRead(D_003238AC, 5, TOGetFFXToAlbhedTblAdrs());
-    TODVDFileRead(D_003238AC, 7, D_00323960);
+    g_TOSwapEnvExecFlag = 1;
+    TODVDFileRead(g_TOSwapEnvLanguage, 0xB, TOGetMenuTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, 0xA, TOGetBtlMenuTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, 0xF, TOGetStrTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, 0xE, TOGetIconTexAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, 8, TOGetClutPackAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, 6, g_TOChangeMacroBuf);
+    TODVDFileRead(g_TOSwapEnvLanguage, 5, TOGetFFXToAlbhedTblAdrs());
+    TODVDFileRead(g_TOSwapEnvLanguage, 7, g_TOSjisConvTable);
     TOSeqInitAllScene(2);
-    TODVDFileRead(D_003238AC, 0x16, D_00670DA0);
-    TkMenuSetSceneDataAdrs(2, D_00670DA0);
+    TODVDFileRead(g_TOSwapEnvLanguage, 0x16, g_TOSeqBattleData);
+    TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
     TOSeqInitParam();
     MsBattleReadData();
-    D_003238B4 = 0;
-    D_003238B0 = 1;
+    g_TOSwapEnvExecFlag = 0;
+    g_TOSwapEnvDone = 1;
     return 1;
 }
 
 s32 TOSwapInternationalEnvExecNonBlock(void)
 {
-    s32 *st = &D_003238A8;
+    s32 *st = &g_TOSwapEnvNBState;
 
     switch (*st) {
     case 0:
-        D_003238B4 = 1;
+        g_TOSwapEnvExecFlag = 1;
         *st = 1;
         break;
     case 1:
         *st = 2;
         break;
     case 2:
-        TODVDFileStartRead(D_003238AC, 0xB, TOGetMenuTexAdrs());
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xB, TOGetMenuTexAdrs());
         *st = 3;
         break;
     case 3:
@@ -1119,7 +1119,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 4:
-        TODVDFileStartRead(D_003238AC, 0xA, TOGetBtlMenuTexAdrs());
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xA, TOGetBtlMenuTexAdrs());
         *st = 5;
         break;
     case 5:
@@ -1128,7 +1128,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 6:
-        TODVDFileStartRead(D_003238AC, 0xF, TOGetStrTexAdrs());
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xF, TOGetStrTexAdrs());
         *st = 7;
         break;
     case 7:
@@ -1137,7 +1137,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 8:
-        TODVDFileStartRead(D_003238AC, 0xE, TOGetIconTexAdrs());
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 0xE, TOGetIconTexAdrs());
         *st = 9;
         break;
     case 9:
@@ -1146,7 +1146,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 10:
-        TODVDFileStartRead(D_003238AC, 8, TOGetClutPackAdrs());
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 8, TOGetClutPackAdrs());
         *st = 11;
         break;
     case 11:
@@ -1155,7 +1155,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 12:
-        TODVDFileStartRead(D_003238AC, 6, D_00324140);
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 6, g_TOChangeMacroBuf);
         *st = 13;
         break;
     case 13:
@@ -1164,7 +1164,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 14:
-        TODVDFileStartRead(D_003238AC, 5, TOGetFFXToAlbhedTblAdrs());
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 5, TOGetFFXToAlbhedTblAdrs());
         *st = 15;
         break;
     case 15:
@@ -1173,7 +1173,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 16:
-        TODVDFileStartRead(D_003238AC, 7, D_00323960);
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 7, g_TOSjisConvTable);
         *st = 17;
         break;
     case 17:
@@ -1186,7 +1186,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         *st = 19;
         /* fallthrough */
     case 19:
-        TODVDFileStartRead(D_003238AC, 0x16, D_00670DA0);
+        TODVDFileStartRead(g_TOSwapEnvLanguage, 0x16, g_TOSeqBattleData);
         *st = 20;
         break;
     case 20:
@@ -1195,16 +1195,16 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         }
         break;
     case 21:
-        TkMenuSetSceneDataAdrs(2, D_00670DA0);
+        TkMenuSetSceneDataAdrs(2, g_TOSeqBattleData);
         TOSeqInitParam();
         *st = 22;
         break;
     case 22:
         *st = 23;
-        D_003238B8 = 0;
+        g_TOSwapEnvBattleReadIdx = 0;
         break;
     case 23:
-        if (MsBattleReadDataNB(D_003238B8) != 0) {
+        if (MsBattleReadDataNB(g_TOSwapEnvBattleReadIdx) != 0) {
             *st = 24;
         } else {
             *st = 26;
@@ -1217,7 +1217,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         break;
     case 25:
         *st = 23;
-        D_003238B8++;
+        g_TOSwapEnvBattleReadIdx++;
         break;
     case 26:
         *st = 27;
@@ -1226,21 +1226,21 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
         *st = 28;
         break;
     case 28:
-        D_003238B0 = 1;
-        D_003238B4 = 0;
+        g_TOSwapEnvDone = 1;
+        g_TOSwapEnvExecFlag = 0;
         break;
     }
-    if (D_00323958) {
+    if (g_TODebugPrintFlag) {
         TODapsSetPos(0x1E, 0x1E);
-        TODapsPrintf(D_005708A0, D_003238A8);
-        TODapsPrintf(D_005708B0, D_003238B8);
+        TODapsPrintf(D_005708A0, g_TOSwapEnvNBState);
+        TODapsPrintf(D_005708B0, g_TOSwapEnvBattleReadIdx);
     }
-    return D_003238B0;
+    return g_TOSwapEnvDone;
 }
 
 s32 func_0020BED0(void)
 {
-    return D_003238B4;
+    return g_TOSwapEnvExecFlag;
 }
 
 int func_0020BEE0(void)
@@ -1256,21 +1256,21 @@ int func_0020BEE0(void)
 void TOSwapInternationalEnvInitMenu(int a)
 {
     MsSetSaveConfigEnglish_void(a);
-    D_003238BC = 0;
+    g_TOSwapEnvMenuState = 0;
     switch (a) {
     case 1:
-        D_003238C0 = 4;
+        g_TOSwapEnvMenuLanguage = 4;
         break;
     default:
-        D_003238C0 = 0x12;
+        g_TOSwapEnvMenuLanguage = 0x12;
         break;
     }
-    D_003238C4 = 0;
+    g_TOSwapEnvMenuDone = 0;
 }
 
 int TOSwapInternationalEnvExecMenu(void)
 {
-    s32 *st = &D_003238BC;
+    s32 *st = &g_TOSwapEnvMenuState;
 
     switch (*st) {
     case 0:
@@ -1280,7 +1280,7 @@ int TOSwapInternationalEnvExecMenu(void)
         *st = 2;
         break;
     case 2:
-        TODVDFileStartRead(D_003238C0, 0xD, (void *)0x1D3EB00);
+        TODVDFileStartRead(g_TOSwapEnvMenuLanguage, 0xD, (void *)0x1D3EB00);
         *st = 3;
         break;
     case 3:
@@ -1289,8 +1289,8 @@ int TOSwapInternationalEnvExecMenu(void)
         }
         break;
     case 6:
-        D_003238C4 = 1;
+        g_TOSwapEnvMenuDone = 1;
         break;
     }
-    return D_003238C4;
+    return g_TOSwapEnvMenuDone;
 }

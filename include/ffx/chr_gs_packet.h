@@ -124,8 +124,8 @@ static inline void sgClearQword(u_long128 *slot)
     *slot = 0;
 }
 
-extern s32 D_00580924;    /* index of the open GIF tag in D_00580928 */
-extern GsDmaPkt *D_0058092C; /* the open GIF tag (NLOOP patched when the list is closed) */
+extern s32 g_SgGsPacketStartIdx;    /* index of the open GIF tag in g_SgGsPacket */
+extern GsDmaPkt *g_SgGsPacketHead; /* the open GIF tag (NLOOP patched when the list is closed) */
 
 s32 Native_0110_MsgGetInputValue(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 

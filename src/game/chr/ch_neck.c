@@ -364,5 +364,5 @@ void Ch_CalcMiddle_Batch(void)
         }
     }
     Ch_RequestCalcNormal();
-    D_0057E9B0[2] = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT (HW MMIO) */
+    g_ChrFuka[2] = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT (HW MMIO) */
 }

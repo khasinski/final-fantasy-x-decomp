@@ -12,47 +12,47 @@ void func_0011FC58(SgDispEnv *env)
     u64 display = env->display;
     u64 pmode = env->pmode;
 
-    if (D_00580B24 != 0) {
-        pmode |= (D_00580B20 << 8) | 0x21;
+    if (g_SgTkAntiEnable != 0) {
+        pmode |= (g_SgTkAntiB << 8) | 0x21;
         *(volatile u64 *)0x12000000 = pmode; /* volatile: GS PMODE (HW MMIO) */
         *(volatile u64 *)0x12000070 = env->dispfb.value; /* volatile: GS DISPFB1 (HW MMIO) */
         *(volatile u64 *)0x12000090 = env->dispfb.value; /* volatile: GS DISPFB2 (HW MMIO) */
         *(volatile u64 *)0x120000A0 = display; /* volatile: GS DISPLAY2 (HW MMIO) */
-        display -= (D_00580B1C << 12) | D_00580B18;
+        display -= (g_SgTkAntiY << 12) | g_SgTkAntiX;
         *(volatile u64 *)0x12000080 = display; /* volatile: GS DISPLAY1 (HW MMIO) */
     }
 }
 
 void Sg_ToggleEnableTkAnti(void)
 {
-    D_00580B24 = ((u8)D_00580B24 + 1) & 1;
+    g_SgTkAntiEnable = ((u8)g_SgTkAntiEnable + 1) & 1;
 }
 
 s8 func_0011FD00(s32 v)
 {
-    s8 old = D_00580B24;
+    s8 old = g_SgTkAntiEnable;
 
-    D_00580B24 = v & 1;
+    g_SgTkAntiEnable = v & 1;
     return old;
 }
 
 int Sg_SetTkAntiXYB(int a, int b, int c)
 {
-    D_00580B18 = a;
-    D_00580B1C = b;
-    D_00580B20 = c;
+    g_SgTkAntiX = a;
+    g_SgTkAntiY = b;
+    g_SgTkAntiB = c;
 }
 
 int Sg_GetTkAntiXYB(int *a, int *b, int *c)
 {
     if (a != 0) {
-        *a = D_00580B18;
+        *a = g_SgTkAntiX;
     }
     if (b != 0) {
-        *b = D_00580B1C;
+        *b = g_SgTkAntiY;
     }
     if (c != 0) {
-        *c = D_00580B20;
+        *c = g_SgTkAntiB;
     }
 }
 
@@ -61,7 +61,7 @@ u16 Sg_SjisToJis(u16 c)
     int hi = c >> 8;
     int lo = c & 0xFF;
 
-    if (hi < 0xF0 && (D_00307FF9[hi] & 4) && (D_00307FF9[lo] & 8)) {
+    if (hi < 0xF0 && (g_SgSjisCharClass[hi] & 4) && (g_SgSjisCharClass[lo] & 8)) {
         if (hi >= 0xE0) {
             hi -= 0x40;
         }
@@ -88,10 +88,10 @@ void Sg_SjisToEucStr(s32 a0, s32 a1)
 
     while (*s != 0) {
         u8 b = *s;
-        u8 f = D_00307FF9[b];
+        u8 f = g_SgSjisCharClass[b];
 
         if (!(f & 3)) {
-            if (!(f & 4) || !(D_00307FF9[s[1]] & 8)) {
+            if (!(f & 4) || !(g_SgSjisCharClass[s[1]] & 8)) {
                 *d = b;
                 s++;
             } else {
@@ -117,7 +117,7 @@ void func_0011FEC8(s32 a, s32 b)
 extern char D_00569F18[];
 extern char D_00569F70[];
 extern char D_00569FA0[];
-extern void *D_003080FC;
+extern void *g_SgAssertCurFunc;
 char *Sg_GetFuncName(u32 a);
 void Ch_FunctionHistoryDump(void);
 
@@ -138,18 +138,18 @@ void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
         __asm__ volatile("sw $31, 0(%0)" : : "r"(t7) : "memory");
     }
     s_pc = (int)Sg_GetFuncName(pc);
-    if (D_003080FC != 0) {
-        s_cur = (const char *)Sg_GetFuncName((int)D_003080FC);
+    if (g_SgAssertCurFunc != 0) {
+        s_cur = (const char *)Sg_GetFuncName((int)g_SgAssertCurFunc);
     } else {
-        s_cur = D_00569DE8;
+        s_cur = g_SgEmptyStr;
     }
     s_ra = (int)Sg_GetFuncName((int)ra);
-    func_002F0008(buf1, D_00569F18, s_ra, msg, file, line, s_pc, pc, s_cur, D_003080FC, expr != 0 ? expr : D_00569DE8);
+    func_002F0008(buf1, D_00569F18, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
     func_0011FEC8((s32)buf1, (s32)buf2);
     if (flag != 0) {
         Ch_FunctionHistoryDump();
         ((int (*)(int))Sg_MemDump)(0);
-        func_002F0008(buf1, D_00569F70, file, line, s_pc, pc, s_cur, D_003080FC, expr != 0 ? expr : D_00569DE8);
+        func_002F0008(buf1, D_00569F70, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
         func_0011FEC8((s32)buf1, (s32)buf2);
         func_002F0008(buf1, D_00569FA0, s_ra, msg);
         yiAssert(flag == 2, buf1, buf2);

@@ -23,7 +23,7 @@ void opu_test_data_read(int unusedMode)
 {
     HwRegs2008250 *hw = &D_2008250;
 
-    if (D_007649A0 != 0) {
+    if (g_OpDebugMode != 0) {
         if (hw->h40 & OP_TEST_ENCOUNTER) {
             op_et_encount_effect_free(hw->encounter.header);
             op_file_read(hw->paths.encounter.header, hw->encounter.header);
@@ -75,12 +75,12 @@ double func_002E9290(double a);
 double func_002ED038(float a);
 double func_002E8278(double a);
 double func_002E7B28(double a);
-extern u32 D_00551CBC;
-extern float D_0054B7D0;
-extern float D_0054B7D4;
+extern u32 g_OpPad1State;
+extern float g_OpuDebugCamDist;
+extern float g_OpuDebugCamHeight;
 extern s32 D_0054B7D8;
-extern R6Vec3 D_0054B780;
-extern R6Vec3 D_0054B790;
+extern R6Vec3 g_OpuDebugCamPos;
+extern R6Vec3 g_OpuDebugCamDir;
 
 typedef struct {
     u8 b0;
@@ -107,7 +107,7 @@ typedef struct {
     u8 pad44;
     s8 b45;
 } OpDbg;
-#define DBG (*(OpDbg *)&D_00764990)
+#define DBG (*(OpDbg *)&g_OpRuntimeState)
 
 void opu_debug_check(void)
 {
@@ -129,7 +129,7 @@ void opu_debug_check(void)
     }
 
     flag = 0;
-    pad = &D_00551CBC;
+    pad = &g_OpPad1State;
     if ((pad[0] & 0x8) && (pad[2] & 0x2) && hw->b8 != 0) {
         if (DBG.b3F != 0) {
             DBG.b3F = 0;
@@ -196,15 +196,15 @@ do_reload:
                 }
             }
             {
-                struct Oef2Hdr *h0 = D_00703E20.cur;
+                struct Oef2Hdr *h0 = g_OpusHandlePool.cur;
                 opu_et_init();
                 obj0 = D_0054D5E8[0];
-                obj0->callbacks = &D_003737A0;
+                obj0->callbacks = &g_OpusCallbacks;
                 op_et_battle_init(h0);
-                op_et_ffx_init(D_00703E20.encounter);
+                op_et_ffx_init(g_OpusHandlePool.encounter);
             }
             if (!(hw->h40 & 0xFE) && (hw->h40 & OP_TEST_BATTLE) && reload != 0) {
-                opu_et_unit(D_00703E20.cur, 0, hw->battleIndex, -2);
+                opu_et_unit(g_OpusHandlePool.cur, 0, hw->battleIndex, -2);
             }
             if ((hw->h40 & OP_TEST_ENCOUNTER) && reload != 0 && hw->encounterIndex != 0) {
                 opu_et_unit(hw->encounter.header, 0, hw->encounterIndex, -3);
@@ -329,17 +329,17 @@ do_reload:
                     astep = 0x80;
                 }
                 if (pad[0] & 0x80) {
-                    if (pad[0] & 0x8000) D_0054B7C0.x -= step;
-                    if (pad[0] & 0x2000) D_0054B7C0.x += step;
-                    if (pad[0] & 0x1000) D_0054B7C0.y -= step;
-                    if (pad[0] & 0x4000) D_0054B7C0.y += step;
-                    if (pad[0] & 0x0004) D_0054B7C0.z -= step;
-                    if (pad[0] & 0x0008) D_0054B7C0.z += step;
+                    if (pad[0] & 0x8000) g_OpuDebugCamTarget.x -= step;
+                    if (pad[0] & 0x2000) g_OpuDebugCamTarget.x += step;
+                    if (pad[0] & 0x1000) g_OpuDebugCamTarget.y -= step;
+                    if (pad[0] & 0x4000) g_OpuDebugCamTarget.y += step;
+                    if (pad[0] & 0x0004) g_OpuDebugCamTarget.z -= step;
+                    if (pad[0] & 0x0008) g_OpuDebugCamTarget.z += step;
                 } else {
-                    if (pad[0] & 0x8000) D_0054B7D0 -= step;
-                    if (pad[0] & 0x2000) D_0054B7D0 += step;
-                    if (pad[0] & 0x1000) D_0054B7D4 -= step;
-                    if (pad[0] & 0x4000) D_0054B7D4 += step;
+                    if (pad[0] & 0x8000) g_OpuDebugCamDist -= step;
+                    if (pad[0] & 0x2000) g_OpuDebugCamDist += step;
+                    if (pad[0] & 0x1000) g_OpuDebugCamHeight -= step;
+                    if (pad[0] & 0x4000) g_OpuDebugCamHeight += step;
                     if (pad[0] & 0x0004) D_0054B7D8 -= astep;
                     if (pad[0] & 0x0008) D_0054B7D8 += astep;
                 }
@@ -363,17 +363,17 @@ do_tgt:
                         if (i != 0) {
                             float pos[4];
                             Ch_OptposGet((Chr *)i, 0, pos);
-                            op_xyz_scale(&D_0054B7C0.x, pos, 1.0f);
+                            op_xyz_scale(&g_OpuDebugCamTarget.x, pos, 1.0f);
                             DBG.b45 = ((u16 (*)(int))opus_chr_draw_index_nth)(DBG.b3E);
                         }
-                        angle = D_0054B7C0.y;
-                        angle -= D_0054B780.y;
+                        angle = g_OpuDebugCamTarget.y;
+                        angle -= g_OpuDebugCamPos.y;
                         {
-                            float bx = D_0054B780.x;
-                            dx = D_0054B7C0.x;
+                            float bx = g_OpuDebugCamPos.x;
+                            dx = g_OpuDebugCamTarget.x;
                             dx -= bx;
                         }
-                        dz = D_0054B7C0.z - D_0054B780.z;
+                        dz = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;
                         angle = angle * angle;
                         dx = dx * dx;
                         {
@@ -386,20 +386,20 @@ do_tgt:
                         if (dx >= (float)hw->maxCameraDistance) {
                             dx = (float)hw->maxCameraDistance;
                         }
-                        D_0054B7D0 = dx;
+                        g_OpuDebugCamDist = dx;
                     }
                 }
                 angle = 3.141592f;
                 angle = (float)D_0054B7D8 * angle;
                 angle /= 2048.0f;
-                D_0054B780.z = (float)(func_002E8278((double)angle) * (double)D_0054B7D0 + (double)D_0054B7C0.z);
-                D_0054B780.y = D_0054B7D4;
-                D_0054B780.x = (float)(func_002E7B28((double)angle) * (double)D_0054B7D0 + (double)D_0054B7C0.x);
-                D_0054B790.x = D_0054B7C0.x - D_0054B780.x;
-                D_0054B790.y = D_0054B7C0.y - D_0054B780.y;
-                D_0054B790.z = D_0054B7C0.z - D_0054B780.z;
-                MsCameraSetRect(DBG.w18, 1, (void *)&D_0054B780);
-                MsCameraSetRect(DBG.w18, 0, (void *)&D_0054B7C0);
+                g_OpuDebugCamPos.z = (float)(func_002E8278((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.z);
+                g_OpuDebugCamPos.y = g_OpuDebugCamHeight;
+                g_OpuDebugCamPos.x = (float)(func_002E7B28((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.x);
+                g_OpuDebugCamDir.x = g_OpuDebugCamTarget.x - g_OpuDebugCamPos.x;
+                g_OpuDebugCamDir.y = g_OpuDebugCamTarget.y - g_OpuDebugCamPos.y;
+                g_OpuDebugCamDir.z = g_OpuDebugCamTarget.z - g_OpuDebugCamPos.z;
+                MsCameraSetRect(DBG.w18, 1, (void *)&g_OpuDebugCamPos);
+                MsCameraSetRect(DBG.w18, 0, (void *)&g_OpuDebugCamTarget);
             }
         }
     }
@@ -495,9 +495,9 @@ void opd_camera_change(int a) {
     HwRegs2008250 *hw = &D_2008250;
 
     if (a != 0) {
-        D_00764990.cameraHandle = MsCameraGet(3, 0, 7);
-        MsCameraSetRoll(D_00764990.cameraHandle, 0.0f);
-        MsCameraSetScrDpt(D_00764990.cameraHandle, 1024.0f);
+        g_OpRuntimeState.cameraHandle = MsCameraGet(3, 0, 7);
+        MsCameraSetRoll(g_OpRuntimeState.cameraHandle, 0.0f);
+        MsCameraSetScrDpt(g_OpRuntimeState.cameraHandle, 1024.0f);
         MsBattleSpecialCameraPause(1);
         func_001CB798(0);
         if (hw->b6 != 0) {
@@ -561,15 +561,15 @@ void op_et_encount_effect_on(int a, int b)
 {
     HwRegs2008250 *hw = &D_2008250;
 
-    if (D_007649A0 == 0) {
-        if (D_00703E28 != 0) {
-            ((EncounterUnitCall)opu_et_unit)(D_00703E28, 0, a + 8, b);
+    if (g_OpDebugMode == 0) {
+        if (g_OpEtEncountOef2Hdr != 0) {
+            ((EncounterUnitCall)opu_et_unit)(g_OpEtEncountOef2Hdr, 0, a + 8, b);
         }
     } else if (hw->h40 & OP_TEST_ENCOUNTER) {
         ((EncounterUnitCall)opu_et_unit)(hw->encounter.header, 0, hw->encounterIndex, b);
     } else {
-        if (D_00703E28 != 0) {
-            ((EncounterUnitCall)opu_et_unit)(D_00703E28, 0, a + 8, b);
+        if (g_OpEtEncountOef2Hdr != 0) {
+            ((EncounterUnitCall)opu_et_unit)(g_OpEtEncountOef2Hdr, 0, a + 8, b);
         }
     }
 }
@@ -620,7 +620,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     case 0x1000:
         func_002967E8(th, pc);
         v = MsEffectGetLastMagicNum();
-        if (D_007649A0 != 0 && (s16)th->h3B8 != 0) {
+        if (g_OpDebugMode != 0 && (s16)th->h3B8 != 0) {
             v = (s16)th->h3B8;
         }
         if (v != (s16)pc[1]) {
@@ -633,7 +633,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     case 0x2000:
         func_002967E8(th, pc);
         v = MsEffectGetLastMagicNum();
-        if (D_007649A0 != 0 && (s16)th->h3B8 != 0) {
+        if (g_OpDebugMode != 0 && (s16)th->h3B8 != 0) {
             v = (s16)th->h3B8;
         }
         if (v == (s16)pc[1]) {
@@ -727,9 +727,9 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 0xA000:
-        if (D_007649A0 != 0) {
+        if (g_OpDebugMode != 0) {
             HwRegs2008250 *hw = &D_2008250;
-            u32 *pad = &D_00551CBC;
+            u32 *pad = &g_OpPad1State;
             if (D_00703FFA != 0 ? (hw->h40 & OP_TEST_EXTRA) : (hw->h40 & OP_TEST_BATTLE)) {
                 if ((*pad & 0xA0) == 0xA0) {
                     pc += 1;
@@ -821,7 +821,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
     }
     case 0xF000:
         v = (s16)(th->flags & 0x800);
-        if (D_007649A0 != 0) {
+        if (g_OpDebugMode != 0) {
             if (v == 0) {
                 ofs = (s16)pc[1];
                 goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1096,7 +1096,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 3:
-        if (D_007649A0 != 0) {
+        if (g_OpDebugMode != 0) {
             u8 cid = (u8)pc[1];
             if (owu_chr_hd[cid] == 0) {
                 int i = opus_get_chr_status_index(opd_target_handle_by_index(0), 0, 0);
@@ -1318,7 +1318,7 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
         MsCameraResetMove(th->pool.camera, 1);
         break;
     case 2:
-        if (D_007649A0 != 0) {
+        if (g_OpDebugMode != 0) {
             func_001CB798(1);
         }
         if (cam != 0) {
@@ -1364,11 +1364,11 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
         MsEffectCameraReset();
         break;
     case 9:
-        D_00703FFC = pc[1] + 0x1000;
+        g_OpCameraLimit = pc[1] + 0x1000;
         opus_camera_limit(&th->pool);
         break;
     case 10:
-        D_00703FFC = 0;
+        g_OpCameraLimit = 0;
         break;
     case 11:
         MsBattleSpecialCameraPause(0);
@@ -1439,8 +1439,8 @@ u16 *opu_mem(ScriptThread *th, u16 *pc) {
         p2 = p1 + s2;
         o->packetCursor = p2;
         o->packetBase = p2;
-        o->slots.workBuffer = D_00303550;
-        o->slots.buffer2C = D_00303550;
+        o->slots.workBuffer = g_SgPacketPtr;
+        o->slots.buffer2C = g_SgPacketPtr;
         o->callbacks->pool.initMemory(o);
         break;
     }
@@ -1551,9 +1551,9 @@ u16 *opu_dbg(ScriptThread *th, u16 *pc)
         break;
     case 2:
         pc += 2;
-        D_0054B7C0.x = sub->pos[0];
-        D_0054B7C0.y = sub->pos[1];
-        D_0054B7C0.z = sub->pos[2];
+        g_OpuDebugCamTarget.x = sub->pos[0];
+        g_OpuDebugCamTarget.y = sub->pos[1];
+        g_OpuDebugCamTarget.z = sub->pos[2];
         break;
     case 3:
         opu_dbg_draw_sprite(th, sub, opusJumpAt(pc, 2));
@@ -1784,12 +1784,12 @@ void opu_dbg_draw_sprite(ScriptThread *th, ScriptSub *sub, u16 *target)
     pkt->st1 = (u_long128)0x000000003F8000003F8000003F800000;
     pkt->xyz1 = (u_long128)0x00000000FFFFFFFE0000880000008000;
     {
-        GsEnvPacket *gs = &D_006F2CE0;
+        GsEnvPacket *gs = &g_GsEnvInitPacket;
         pkt->restoreTex1 = gsEnvQuad(&gs->tex1);
     }
     func_002DA610(0, 0);
     {
-        DmaChannel *ch = D_003F395C;
+        DmaChannel *ch = g_OpDmaGif;
         u32 mask = 0x80000000U;
         sceDmaSend(ch, (void *)((u32)pkt - mask));
     }
@@ -1821,7 +1821,7 @@ void opus_camera_limit(OpusPool *pool) {
             d = op_length_get(v0, v3) * (float)((s16)D_00703FF0.hC - 0x1000) * 0.00390625f;
             MsCameraSetRect(cam, 1, v3);
             MsCameraSetScrDpt(cam, dpt - d);
-            if (D_007649A0 != 0 && D_2008250.b0B != 0) {
+            if (g_OpDebugMode != 0 && D_2008250.b0B != 0) {
                 op_flash_path3_forced(0x80800000, 0x48, 0);
             }
         }

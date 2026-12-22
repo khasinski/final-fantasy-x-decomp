@@ -3,7 +3,7 @@
 
 #include "ffx/types.h"
 
-/* D_00373118, indexed by the low byte of the opcode. Shared entries
+/* g_OpusCommandHandlerTable, indexed by the low byte of the opcode. Shared entries
  * are declared once. The dispatcher supplies the current instruction
  * and resumes at the halfword address returned by the handler. */
 OpusCommand opu_end; /* 00 */
@@ -140,7 +140,7 @@ OpusCommand opf_cirz_gw; /* 9 */
 void opf_spl_gw(ScriptThread *th, u16 *pc); /* 10 */
 OpusCommand opf_rel2; /* 11 */
 
-/* D_003736C0, indexed by the resident draw selector. */
+/* g_OppDrawHandlerTable, indexed by the resident draw selector. */
 OpusDraw opp_anm; /* 1 */
 OpusDraw opp_md; /* 2 */
 OpusDraw opp_flash; /* 4 */

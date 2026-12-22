@@ -7,7 +7,7 @@
 #include "ffx/battle_fx_ext.h"
 
 RcfxNail *rcfxNailNew(void) {
-    RcfxNail *p = _rcAlloc(sizeof(*p), D_0056DE40, 0x12);
+    RcfxNail *p = _rcAlloc(sizeof(*p), g_RcfxNailSrcName, 0x12);
 
     rcfxNailInit(p);
     return p;
@@ -57,8 +57,8 @@ void rcfxNailFini(RcfxNail *p) {
 
 void rcfxNailSetCnt(RcfxNail *o, s32 n) {
     o->count = n;
-    o->indices = _rcRealloc(o->indices, n * 4, D_0056DE40, 0x3D);
-    o->local = _rcRealloc(o->local, n * 16, D_0056DE40, 0x3E);
-    o->target = _rcRealloc(o->target, n * 16, D_0056DE40, 0x3F);
-    o->current = _rcRealloc(o->current, n * 16, D_0056DE40, 0x40);
+    o->indices = _rcRealloc(o->indices, n * 4, g_RcfxNailSrcName, 0x3D);
+    o->local = _rcRealloc(o->local, n * 16, g_RcfxNailSrcName, 0x3E);
+    o->target = _rcRealloc(o->target, n * 16, g_RcfxNailSrcName, 0x3F);
+    o->current = _rcRealloc(o->current, n * 16, g_RcfxNailSrcName, 0x40);
 }

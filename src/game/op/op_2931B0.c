@@ -40,8 +40,8 @@ void func_00293E08(void);
 void SndStandbySepWave(void);
 int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
 
-extern s32 D_003730F0;
-extern u8 D_004F8620[];
+extern s32 g_OpInitFfxDone;
+extern u8 g_OpEncounterOef2Buf[];
 extern char D_005744B0[];
 void ops_init_work(void);
 void func_206B608(void);
@@ -68,26 +68,26 @@ void op_init_ffx(void)
 {
     HwRegs2008250 *d2 = &D_2008250;
 
-    if (D_003730F0 != 0) {
+    if (g_OpInitFfxDone != 0) {
         return;
     }
-    D_003730F0 = 1;
+    g_OpInitFfxDone = 1;
     ops_init_work();
     if (FFXIsDebug() != 0) {
         s32 v = func_0011A428();
         if (v == 1 || v == 2) {
             func_206B608();
-            D_00764990.debugMode44 = 1;
+            g_OpRuntimeState.debugMode44 = 1;
         } else {
             func_206A6B0();
-            D_00764990.debugMode44 = 0;
+            g_OpRuntimeState.debugMode44 = 0;
         }
     } else {
-        D_00764990.mirror = 0;
+        g_OpRuntimeState.mirror = 0;
     }
     op_init_draw();
-    if (D_00764990.primary != 0) {
-        D_00764990.mirror = 0;
+    if (g_OpRuntimeState.primary != 0) {
+        g_OpRuntimeState.mirror = 0;
     }
     func_002B22F8(0x3400, 0xC00);
     func_002EFD68(0x3F4CF27B);
@@ -99,9 +99,9 @@ void op_init_ffx(void)
                          : "r"(seed));
     }
     {
-        if (D_00764990.mirror != 0) {
+        if (g_OpRuntimeState.mirror != 0) {
             if (d2->b8 != 0) {
-                D_00764990.b3F = 1;
+                g_OpRuntimeState.b3F = 1;
                 TkSetDebugMenuStatus(0);
             }
             if (d2->b2 != 0) {
@@ -110,30 +110,30 @@ void op_init_ffx(void)
             func_2069D88();
         }
     }
-    if (D_00764990.primary == 0) {
+    if (g_OpRuntimeState.primary == 0) {
         int (*fn)(s32);
         s32 b10_2;
         opu_et_init();
-        fn = D_003737A0.effect.start;
+        fn = g_OpusCallbacks.effect.start;
         fn(0);
-        D_00703E20.encounter = (struct Oef2Hdr *)D_004F8620;
-        b10_2 = D_00764990.mirror;
+        g_OpusHandlePool.encounter = (struct Oef2Hdr *)g_OpEncounterOef2Buf;
+        b10_2 = g_OpRuntimeState.mirror;
         if (b10_2 != 0) {
             opu_test_data_read(0);
-            if (D_00764990.userNameMatch != 0) {
+            if (g_OpRuntimeState.userNameMatch != 0) {
                 if (d2->h40 & OP_TEST_BATTLE) {
                     struct Oef2Hdr *v = d2->battle.header;
-                    D_00703E20.cur = v;
+                    g_OpusHandlePool.cur = v;
                     op_et_battle_init(v);
                 }
                 if (d2->h40 & OP_TEST_ENCOUNTER) {
-                    D_00703E20.encounter = d2->encounter.header;
+                    g_OpusHandlePool.encounter = d2->encounter.header;
                 }
             }
         }
-        op_et_ffx_init(D_00703E20.encounter);
+        op_et_ffx_init(g_OpusHandlePool.encounter);
     }
-    if (D_00764990.w1C != 0) {
+    if (g_OpRuntimeState.w1C != 0) {
         func_002B4220(0x3000);
         func_002B4340();
         op_num(D_005744B0);
@@ -143,10 +143,10 @@ void op_init_ffx(void)
         func_002B4580(0);
         func_002B45E0();
     }
-    if (D_00764990.mirror != 0) {
+    if (g_OpRuntimeState.mirror != 0) {
         func_206C380();
     }
-    if (D_00764990.primary != 0) {
+    if (g_OpRuntimeState.primary != 0) {
         d2->h42 = 0x2C00;
         func_002B4220(0x2C0000);
         op_et_tex_load_triger(0);
@@ -162,16 +162,16 @@ void ops_init_work(void)
     char *name;
 
     if (FFXIsPC() != 0) {
-        primary = D_00764990.primary;
+        primary = g_OpRuntimeState.primary;
     } else {
         primary = 0;
     }
-    func_002EF0D0(&D_00764990, 0, sizeof(D_00764990));
-    D_00764990.primary = primary;
-    D_00764990.mode15 = 1;
+    func_002EF0D0(&g_OpRuntimeState, 0, sizeof(g_OpRuntimeState));
+    g_OpRuntimeState.primary = primary;
+    g_OpRuntimeState.mode15 = 1;
     ops_init_spr();
-    func_002EF0D0(&D_00703E20, 0, sizeof(D_00703E20));
-    p = &D_00703E20.flags[3];
+    func_002EF0D0(&g_OpusHandlePool, 0, sizeof(g_OpusHandlePool));
+    p = &g_OpusHandlePool.flags[3];
     for (i = 3; i >= 0; i--, p--) {
         *p = 0xFF;
     }
@@ -188,7 +188,7 @@ void ops_init_work(void)
     op_oef2_sound_init();
     func_00293E08();
     name = (char *)Sg_GetUserName();
-    D_00764990.userNameMatch = 0;
+    g_OpRuntimeState.userNameMatch = 0;
     if (name != 0) {
         for (i = 0; i < 7; i++) {
             if (D_003730F8[i] != *name) {
@@ -196,7 +196,7 @@ void ops_init_work(void)
             }
             name++;
         }
-        D_00764990.userNameMatch = 1;
+        g_OpRuntimeState.userNameMatch = 1;
     }
 }
 
@@ -204,10 +204,10 @@ void op_loop_ffx_before(void)
 {
     HwRegs2008250 *hw = &D_2008250;
 
-    if (D_00764990.mirror != 0 && hw->b2 != 0) {
+    if (g_OpRuntimeState.mirror != 0 && hw->b2 != 0) {
         func_002B4340();
     }
-    if (D_00764990.primary != 0) {
+    if (g_OpRuntimeState.primary != 0) {
         func_002B4340();
     }
 }
@@ -227,11 +227,11 @@ void op_loop_ffx_after(void)
     op_pad_set(0, 0, TkGetControlerHist(0, 0, 0) & 0xFFFF);
     op_pad_set(1, 0, TkGetControlerHist(1, 0, 0) & 0xFFFF);
     func_002B2298();
-    D_003F3944 = D_003F3940;
+    g_OpEffectPacketCursor = g_OpEffectPacketBufPtr;
     D_003F3950 = D_003F394C;
-    if (D_00764990.mirror != 0) {
+    if (g_OpRuntimeState.mirror != 0) {
         opu_debug_check();
-        if (D_00764990.mirror != 0) {
+        if (g_OpRuntimeState.mirror != 0) {
             func_2058390();
         }
     }
@@ -270,7 +270,7 @@ void op_loop_end_ffx(void)
     HwRegs2008250 *hw = &D_2008250;
     int cue;
 
-    if (D_00764990.mirror != 0) {
+    if (g_OpRuntimeState.mirror != 0) {
         HHead *heap;
         s16 sync;
 
@@ -278,13 +278,13 @@ void op_loop_end_ffx(void)
         sync = TkGetSyncH(3);
         D_00551C90 = sync;
         TkRestartSyncH(3);
-        func_206C3F8(opd_heap_seg_size_sum((u8 *)D_00764A30.header.pool.heap), 0x60000, 0x800);
-        heap = &D_006F2CB0.main;
+        func_206C3F8(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
+        heap = &g_OpPartHeapMgr.main;
         cue = (int)heap->last - (int)heap->first;
         func_206C3F8(heap->used, cue / 2, 0x801);
-        func_206C3F8(D_003F3944 - D_003F3940, 0xC0000, 0x802);
+        func_206C3F8(g_OpEffectPacketCursor - g_OpEffectPacketBufPtr, 0xC0000, 0x802);
         if (hw->b1 != 0) {
-            if (D_00764990.b0C == 0) {
+            if (g_OpRuntimeState.b0C == 0) {
                 if (hw->b3 != 0) {
                     func_2068188();
                     func_2068988();
@@ -307,7 +307,7 @@ void op_loop_end_ffx(void)
                 func_206C488();
             }
         }
-        if (D_00764990.debugMode44 == 1) {
+        if (g_OpRuntimeState.debugMode44 == 1) {
             func_20694D0();
         }
     }
@@ -343,7 +343,7 @@ void op_loop_end_ffx(void)
         TODapsSetPos(0x10, 0x28);
         TODapsString(buf);
     }
-    if (D_00764990.mirror != 0) {
+    if (g_OpRuntimeState.mirror != 0) {
         func_2058398();
     }
 }
@@ -517,33 +517,33 @@ int opd_heap_seg_size_sum(u8 *p)
 }
 
 void func_00293D48(int a, int b) {
-    if (D_007649A0 != 0) {
+    if (g_OpDebugMode != 0) {
         func_206C3B8(b);
         func_206C440(a, b);
     }
 }
 
 void op_heap_display_set_par(s32 used, s32 capacity, s32 label) {
-    if (D_007649A0 != 0) {
+    if (g_OpDebugMode != 0) {
         func_206C3F8(used, capacity, label);
     }
 }
 
 void op_heap_display_set(int a) {
-    if (D_007649A0 != 0) {
+    if (g_OpDebugMode != 0) {
         func_206C3B8(a);
     }
 }
 
 void func_00293DE8(void) {
-    if (D_007649A0 != 0) {
+    if (g_OpDebugMode != 0) {
         func_206C380();
     }
 }
 
 void func_00293E08(void)
 {
-    V6Env *e = &D_00703FA0;
+    V6Env *e = &g_OpFogParam;
     int unused[4]; /* DEBT(PADDING): the original reserves a 16-byte frame */
 
     e->v20[1] = 0.0f; /* DEBT(ORDER): first store moved to reproduce the schedule */
@@ -562,7 +562,7 @@ void func_00293E08(void)
 
 void op_fog_param_set(void)
 {
-    V6Env *e = &D_00703FA0;
+    V6Env *e = &g_OpFogParam;
     int rgb[8]; /* DEBT(PADDING): 3 used, the original buffer is 0x20 bytes */
 
     yiGetFogColor(rgb);
@@ -582,7 +582,7 @@ void op_et_tex_load_triger(int on)
     int i;
     u8 unused[0x340]; /* DEBT(PADDING): the original frame has an unused 0x340-byte local */
 
-    D_00703FF3 = on;
+    g_OpEtTexLoadTrigger = on;
     e = owu_chr_status;
     if (on) {
         for (i = 0; i < 208; i++, e++) {
@@ -634,7 +634,7 @@ typedef struct {
     float panScale;
 } Op3dSoundParam;
 
-extern Op3dSoundParam D_006EA750;
+extern Op3dSoundParam g_Op3dSoundParam;
 
 enum {
     CUE_IDLE = 0,
@@ -645,14 +645,14 @@ enum {
 
 #define CUE_STREAM_PENDING ((Oef2SoundCue *)-1)
 
-extern Oef2SoundRef D_006EA650[OEF2_CUE_CAPACITY];
+extern Oef2SoundRef g_OpOef2SoundRefTableAlt[OEF2_CUE_CAPACITY];
 
 void op_oef2_sound_init(void)
 {
     Oef2SoundQueue *q = &D_006EA790;
     Op3dSoundParam *s;
-    Oef2SoundRef *e0 = D_006EA550;
-    Oef2SoundRef *e1 = D_006EA650;
+    Oef2SoundRef *e0 = g_OpOef2SepRefTable;
+    Oef2SoundRef *e1 = g_OpOef2SoundRefTableAlt;
     int i;
 
     for (i = 0; i < OEF2_CUE_CAPACITY; i++) {
@@ -665,7 +665,7 @@ void op_oef2_sound_init(void)
         q->pending[i] = 0;
         q->flags[i] = 0;
     }
-    s = &D_006EA750;
+    s = &g_Op3dSoundParam;
     q->head = 0;
     q->count = 0;
     q->streams[1] = 0;
@@ -695,7 +695,7 @@ int op_oef2_sep_is_loaded(Oef2SoundCue *o) {
     }
     key = o->data.sep->id;
     for (i = 0; i < OEF2_CUE_CAPACITY; i++) {
-        if (D_006EA550[i].id == key) {
+        if (g_OpOef2SepRefTable[i].id == key) {
             return 1;
         }
     }
@@ -715,7 +715,7 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags)
 
     if (op_oef2_sep_is_loaded(o) == 0) {
         p = o->data.sep;
-        e = D_006EA550;
+        e = g_OpOef2SepRefTable;
         for (i = 0; i < OEF2_CUE_CAPACITY; i++, e++) {
             if (e->id == 0) {
                 e->id = p->id;
@@ -755,13 +755,13 @@ void op_oef2_stream_load(Oef2SoundCue *ent, int ch, int unused)
     if (ent != 0) {
         p = ent->data.stream;
         if (ent->type == OEF2_CUE_STREAM) {
-            D_00704013 = 1;
+            g_OpBattleStreamOn = 1;
             if (ch == 0) {
                 V6_D76F0((int)p, 0);
-                D_006EA8A0[0] = ent;
+                g_OpOef2StreamCueRefs[0] = ent;
             } else {
                 V6_D76F0(0, (int)p);
-                D_006EA8A0[1] = ent;
+                g_OpOef2StreamCueRefs[1] = ent;
             }
         }
     }
@@ -769,7 +769,7 @@ void op_oef2_stream_load(Oef2SoundCue *ent, int ch, int unused)
 
 void op_oef2_sep_free_all(int flags)
 {
-    Oef2SoundRef *e = D_006EA550;
+    Oef2SoundRef *e = g_OpOef2SepRefTable;
     int i;
     int rest;
     int key;
@@ -964,7 +964,7 @@ int op_3d_vol_pan_get(const float *pos, int vol, int *out_vol)
     float v0[4];
     float v1[4];
     float pad[8];
-    Op3dSoundParam *s = &D_006EA750;
+    Op3dSoundParam *s = &g_Op3dSoundParam;
     float *vp = v0;
     float d;
     float f;
@@ -1032,13 +1032,13 @@ int op_oef2_se_3d_on(Oef2SoundCue *ent, const float *position, int volumeScale)
     }
     if (ent->type == OEF2_CUE_STREAM) {
         n = 0;
-        D_00704013 = 1;
+        g_OpBattleStreamOn = 1;
         SndStopBattleStream();
-        if (D_006EA8A0[0] == ent) {
+        if (g_OpOef2StreamCueRefs[0] == ent) {
             SndStartBattleStream(0, pan, vol);
             n++;
         }
-        if (D_006EA8A0[1] == ent) {
+        if (g_OpOef2StreamCueRefs[1] == ent) {
             SndStartBattleStream(1, pan, vol);
             n++;
         }
@@ -1096,13 +1096,13 @@ int op_oef2_se_on(Oef2SoundCue *ent, int pan, int volumeScale)
     }
     if (ent->type == OEF2_CUE_STREAM) {
         n = 0;
-        D_00704013 = 1;
+        g_OpBattleStreamOn = 1;
         SndStopBattleStream();
-        if (D_006EA8A0[0] == ent) {
+        if (g_OpOef2StreamCueRefs[0] == ent) {
             SndStartBattleStream(0, pan, vol);
             n++;
         }
-        if (D_006EA8A0[1] == ent) {
+        if (g_OpOef2StreamCueRefs[1] == ent) {
             SndStartBattleStream(1, pan, vol);
             n++;
         }
@@ -1122,5 +1122,5 @@ void op_oef2_se_fade_out(Oef2SoundCue *h, int a)
 }
 
 u8 func_00294CC8(void) {
-    return D_00704013;
+    return g_OpBattleStreamOn;
 }

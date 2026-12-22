@@ -20,21 +20,21 @@ void func_0017DB20(void) {
 }
 
 void *yiMalloc(int size) {
-    return user_malloc(size, 0xC, D_0056C6B0, -1);
+    return user_malloc(size, 0xC, g_YiMemorySrcFileName, -1);
 }
 
 void *yiMalloc64(int size) {
     Sg_MemSetAlign(0x40);
-    return user_malloc(size, 0xC, D_0056C6B0, -1);
+    return user_malloc(size, 0xC, g_YiMemorySrcFileName, -1);
 }
 
 void *yiMallocD(int size) {
-    return func_0011D420(size, 0xC, D_0056C6B0, -1);
+    return func_0011D420(size, 0xC, g_YiMemorySrcFileName, -1);
 }
 
 void *yiMallocQuiet(int size) {
     Sg_MemSetErrorIgnore(1);
-    return user_malloc(size, 0xC, D_0056C6B0, -1);
+    return user_malloc(size, 0xC, g_YiMemorySrcFileName, -1);
 }
 
 void yiFree(void *h) {

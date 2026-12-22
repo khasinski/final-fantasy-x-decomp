@@ -289,28 +289,28 @@ void func_001148E0(float v)
 
 void Sg_GlobalSetWind(float x, float y, float z)
 {
-    D_0057F638 = y;
-    D_0057F63C = z;
-    D_0057F634 = x;
+    g_SgWindDirH = y;
+    g_SgWindDirV = z;
+    g_SgWindSpeed = x;
 }
 
 void Sg_GlobalGetWind(float *x, float *y, float *z)
 {
     if (y != 0) {
-        *y = D_0057F638;
+        *y = g_SgWindDirH;
     }
     if (z != 0) {
-        *z = D_0057F63C;
+        *z = g_SgWindDirV;
     }
     if (x != 0) {
-        *x = D_0057F634;
+        *x = g_SgWindSpeed;
     }
 }
 
 void Sg_GlobalInitWind(void) {
-    D_0057F638 = 0.0f;
-    D_0057F63C = 0.0f;
-    D_0057F634 = 0.01f;
+    g_SgWindDirH = 0.0f;
+    g_SgWindDirV = 0.0f;
+    g_SgWindSpeed = 0.01f;
 }
 
 void Ch_WindSetEnable(Chr *chr, s32 v)
@@ -388,24 +388,24 @@ void Ch_ClothSetAtariJimenCheck(Chr *chr)
 
 void Ch_ClothSetParaEdit(s8 v)
 {
-    D_0057F644 = v;
+    g_ChrClothParaEdit = v;
 }
 
 s8 Ch_ClothGetParaEdit(void)
 {
-    return D_0057F644;
+    return g_ChrClothParaEdit;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
 void Ch_ClothSetY(float v)
 {
-    D_0057F648 = v;
+    g_ChrClothY = v;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
 void Ch_ClothSetXZ(float v)
 {
-    D_0057F64C = v;
+    g_ChrClothXZ = v;
 }
 
 void Ch_ClothEnableGrav(Chr *chr, int v)
@@ -525,8 +525,8 @@ s32 Sg_ClothStep(Chr *chr)
         wind = chr->f818 * scale;
         Sg_CreateVectorFromHV(&v120, chr->f810, chr->f814);
     } else {
-        wind = D_0057F634 * scale;
-        Sg_CreateVectorFromHV(&v120, D_0057F638, D_0057F63C);
+        wind = g_SgWindSpeed * scale;
+        Sg_CreateVectorFromHV(&v120, g_SgWindDirH, g_SgWindDirV);
     }
     f27 = CF(0x820, float);
     wp = &v100;

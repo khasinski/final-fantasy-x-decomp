@@ -55,7 +55,7 @@ void opp_main(u16 id)
         base = r->slots.subs;
         MMI_SQ_ZERO(0, z);
     }
-    if ((D_00764990.pauseMasks[0] & D_00764990.pauseMasks[1]) || Sg_GetCurExecFrames() == 0) {
+    if ((g_OpRuntimeState.pauseMasks[0] & g_OpRuntimeState.pauseMasks[1]) || Sg_GetCurExecFrames() == 0) {
         th->updatesPaused = 1;
     } else {
         th->updatesPaused = 0;
@@ -92,7 +92,7 @@ void opp_main(u16 id)
                 tb = callbacks->draw;
                 tb[c](th, r);
             } else {
-                D_003736C0[c](th, r);
+                g_OppDrawHandlerTable[c](th, r);
             }
             n = (u16)th->listCursor + 1;
             th->listCursor = n;
@@ -1140,7 +1140,7 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
         return;
     }
     tp = sub->a8.p;
-    g = &D_006F2CE0;
+    g = &g_GsEnvInitPacket;
     w = (KeHazeArg *)th->scratch.bytes;
     MMI_SQ_ZERO(0, w);
     one = 1.0f;
@@ -1258,7 +1258,7 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
 }
 
 
-extern OppAnimHandler D_00373728[];
+extern OppAnimHandler g_OppAnimHandlerTable[];
 extern float eff_sin_t[];
 void opus_chara_root_m_get(void *dst, Chr *chr);
 void opus_get_bone_matrix(void *dst, Chr *chr, int id);
@@ -1418,7 +1418,7 @@ top:
             /* DEBT(FAKE): Split the callback table address so its high half is loaded before saving the iteration count. */
             u8 *tblhi;
             n += 1;
-            __asm__("lui %0, %%hi(D_00373728)" : "=r"(tblhi)); /* DEBT(FAKE) */
+            __asm__("lui %0, %%hi(g_OppAnimHandlerTable)" : "=r"(tblhi)); /* DEBT(FAKE) */
             sp.n = n;
             next = e + 1;
         again:
@@ -1428,7 +1428,7 @@ top:
                 OppAnimHandler *slot;
                 OpusPool *bb;
                 ScriptThread *a0v;
-                __asm__("addiu %0, %1, %%lo(D_00373728)" : "=r"(r7) : "r"(tblhi));
+                __asm__("addiu %0, %1, %%lo(g_OppAnimHandlerTable)" : "=r"(r7) : "r"(tblhi));
                 a0v = th;
                 index = op & 0xFF;
                 th->flags = op;

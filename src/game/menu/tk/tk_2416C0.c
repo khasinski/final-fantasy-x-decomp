@@ -193,7 +193,7 @@ void *func_00241F60(void) {
 }
 
 void TkMenuSetScreenX2Flag(int v) {
-    D_0069BB84 = v;
+    g_TkMenuScreenX2Flag = v;
 }
 
 int TkMn2GetMenuMode(void) {
@@ -201,15 +201,15 @@ int TkMn2GetMenuMode(void) {
 }
 
 int TkMenuGetDrawShadeRatio(void) {
-    return D_0069A7FC;
+    return g_TkMenuDrawShadeRatio;
 }
 
 void TkMenuDrawShadeRatioDiff(int v) {
-    D_0069A7FC = v;
+    g_TkMenuDrawShadeRatio = v;
 }
 
 void func_00241FB0(int v) {
-    D_0069A800 = v;
+    g_TkMenuDrawShadeRatioStep = v;
 }
 
 SysIf * MenuMain_GetTask(void) {

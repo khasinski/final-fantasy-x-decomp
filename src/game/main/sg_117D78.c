@@ -1,18 +1,18 @@
 /* tu_025 0x117d78-0x1194e0: low; ~Sg (config/tu_map.tsv) */
-#define D_00580449 _hdr_D_00580449
-#define D_0058044A _hdr_D_0058044A
-#define D_0058044B _hdr_D_0058044B
-#define D_0058044C _hdr_D_0058044C
+#define g_SgAccClearMode _hdr_g_SgAccClearMode
+#define g_SgAccClearR _hdr_g_SgAccClearR
+#define g_SgAccClearG _hdr_g_SgAccClearG
+#define g_SgAccClearB _hdr_g_SgAccClearB
 #include "common.h"
 #include "ffx/chr_cmd.h"
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_fx_slot.h"
 #include "ffx/chr_gs_packet.h"
-#undef D_00580449
-#undef D_0058044A
-#undef D_0058044B
-#undef D_0058044C
+#undef g_SgAccClearMode
+#undef g_SgAccClearR
+#undef g_SgAccClearG
+#undef g_SgAccClearB
 
 typedef struct {
     u8 kind;
@@ -57,30 +57,30 @@ void func_001181B8(int a);
 void yiGetBackColor(int *v);
 extern s32 D_00307EB0;
 extern s8 D_00580448;
-extern s8 D_00580449;
-extern s8 D_0058044A;
-extern s8 D_0058044B;
-extern s8 D_0058044C;
+extern s8 g_SgAccClearMode;
+extern s8 g_SgAccClearR;
+extern s8 g_SgAccClearG;
+extern s8 g_SgAccClearB;
 
 void Sg_Flash(int a, int b, int c, int d)
 {
-    D_005803F8.b0 = 6;
-    D_00580428 |= 4;
-    D_005803F8.h4 = a;
-    D_005803F8.h6 = a;
-    D_005803F8.b1 = b;
-    D_005803F8.b2 = c;
-    D_005803F8.b3 = d;
+    g_SgFlashCmd.b0 = 6;
+    g_SgFilterActiveMask |= 4;
+    g_SgFlashCmd.h4 = a;
+    g_SgFlashCmd.h6 = a;
+    g_SgFlashCmd.b1 = b;
+    g_SgFlashCmd.b2 = c;
+    g_SgFlashCmd.b3 = d;
 }
 
-extern FxSlot _sg_fx_slots[] __asm__("D_005803D8");
-extern FxSlotSigned _sg_fx_signed[] __asm__("D_005803D8");
+extern FxSlot _sg_fx_slots[] __asm__("g_SgFxSlots");
+extern FxSlotSigned _sg_fx_signed[] __asm__("g_SgFxSlots");
 
 void Sg_Fade_Common(int a, int b, int c)
 {
     FxSlot *s = &_sg_fx_slots[4];
 
-    D_00580428 |= 0x10;
+    g_SgFilterActiveMask |= 0x10;
     if (b) {
         s->kind = c ? 4 : 2;
     } else {
@@ -115,25 +115,25 @@ void Sg_FadeIn(int v)
 
 s16 Sg_GetBlur(void)
 {
-    return D_005803EE;
+    return g_SgBlurAmount;
 }
 
 int Sg_Blur(int a)
 {
-    D_005803E8.b0 = 1;
-    D_00580428 |= 2;
+    g_SgBlurCmd.b0 = 1;
+    g_SgFilterActiveMask |= 2;
     if (a) {
-        D_005803E8.h6 = a;
-        D_005803E8.h4 = 1;
+        g_SgBlurCmd.h6 = a;
+        g_SgBlurCmd.h4 = 1;
     } else {
-        D_005803E8.h4 = 0;
-        D_005803E8.h6 = 0;
+        g_SgBlurCmd.h4 = 0;
+        g_SgBlurCmd.h6 = 0;
     }
 }
 
 s16 Sg_AccGetAlpha(void)
 {
-    return D_005803DE;
+    return g_SgAccAlpha;
 }
 
 void Sg_AccSetAlpha(int a, int b)
@@ -141,7 +141,7 @@ void Sg_AccSetAlpha(int a, int b)
     FxSlotSigned *s = _sg_fx_signed;
 
     s->kind = 0;
-    D_00580428 |= 1;
+    g_SgFilterActiveMask |= 1;
     s->h4 = b;
     if (b != 0) {
         s16 a16 = a;
@@ -176,7 +176,7 @@ void Sg_FilterAdd(int a, int b, int c, int d)
     FxSlot *s = (FxSlot *)&D_00580408;
 
     s->kind = 7;
-    D_00580428 |= 8;
+    g_SgFilterActiveMask |= 8;
     if (d != 0) {
         s->h4 = 1;
         s->b2 = b;
@@ -206,12 +206,12 @@ void Sg_FilterReset(void)
 
 void Sg_FadeReset(void)
 {
-    D_0058041C = 0;
+    g_SgFadeCounter = 0;
 }
 
 s16 Sg_FadeGetCounter(void)
 {
-    return D_0058041C;
+    return g_SgFadeCounter;
 }
 
 void Sg_DrawFilterFill(FxSlot *s, int v)
@@ -219,42 +219,42 @@ void Sg_DrawFilterFill(FxSlot *s, int v)
     Sg_GsRGBAQ(s->b1, s->b2, s->b3, v);
     Sg_GsPRIM(0x46);
     Sg_GsXYZF2(0, 0);
-    Sg_GsXYZF2(D_00307F40, D_00307F44);
+    Sg_GsXYZF2(g_SgScreenWidth, g_SgScreenHeight);
 }
 
 s32 Sg_EnFocus(s32 v)
 {
-    s32 old = D_00580444;
+    s32 old = g_SgFocusEnable;
 
-    D_00580444 = v & 1;
+    g_SgFocusEnable = v & 1;
     return old;
 }
 
 s32 Sg_GetFocusEnable(void)
 {
-    return D_00580444 & 0x1;
+    return g_SgFocusEnable & 0x1;
 }
 
 s32 Sg_GetFocus(s32 i)
 {
-    return D_00580430[i];
+    return g_SgFocusTable[i];
 }
 
 void Sg_SetFocus(s32 i, s32 v)
 {
-    D_00580430[i] = v;
+    g_SgFocusTable[i] = v;
     if (v != 0) {
-        D_00580440 |= 1 << v;
+        g_SgFocusMask |= 1 << v;
         Sg_EnFocus(1);
     } else {
-        D_00580440 &= ~1;
+        g_SgFocusMask &= ~1;
     }
 }
 
 void Sg_ToggleEnableFocus(void)
 {
-    D_00580444 = (D_00580444 + 1) & 1;
-    if (D_00580444) {
+    g_SgFocusEnable = (g_SgFocusEnable + 1) & 1;
+    if (g_SgFocusEnable) {
         Sg_SetFocus(0, Sg_GetFocus(0));
         Sg_SetFocus(1, Sg_GetFocus(1));
     }
@@ -269,9 +269,9 @@ void Sg_FocusReset(void)
 
 void Sg_InitFilter(void)
 {
-    CALL_func_002ED0E0_INT(D_005803D8, 0x50U);
-    D_00580428 = 0;
-    D_00580440 = 0;
+    CALL_func_002ED0E0_INT(g_SgFxSlots, 0x50U);
+    g_SgFilterActiveMask = 0;
+    g_SgFocusMask = 0;
     Sg_FocusReset();
 }
 
@@ -280,7 +280,7 @@ void func_001181B8(int a)
     GsTex0Pkt *p = (GsTex0Pkt *)Sg_GsGet();
 
     p->q = 0;
-    p->s.u.tex0.tbp0 = (u32)D_005803D4 >> 6;
+    p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDisp >> 6;
     p->s.u.tex0.tbw = 8;
     p->s.u.tex0.psm = 1;
     p->s.u.tex0.tw = 9;
@@ -327,27 +327,27 @@ void Sg_DrawFilter(void)
 {
     s32 i;
 
-    if (D_00580428 == 0 && D_00580440 == 0) {
+    if (g_SgFilterActiveMask == 0 && g_SgFocusMask == 0) {
         return;
     }
-    Sg_GsSetPacket(D_0057F7D0);
+    Sg_GsSetPacket(g_SgDrawEnvPacket);
     Sg_GsStart();
-    if (D_00580444 != 0 && D_00580440 != 0) {
+    if (g_SgFocusEnable != 0 && g_SgFocusMask != 0) {
         Sg_GsTEST(1, 1, 0, 0, 0, 0, 1, 2);
-        if (D_00580430[0] != 0) {
-            Sg_DrawFilterQuad(D_00580430[0]);
+        if (g_SgFocusTable[0] != 0) {
+            Sg_DrawFilterQuad(g_SgFocusTable[0]);
         }
-        if (D_00580430[1] != 0) {
-            Sg_DrawFilterQuad(D_00580430[1]);
+        if (g_SgFocusTable[1] != 0) {
+            Sg_DrawFilterQuad(g_SgFocusTable[1]);
         }
     }
     Sg_GsTEST(1, 1, 0, 0, 0, 0, 1, 1);
     for (i = 0; i < 5; i++) {
-        FxSlotSigned *s = &((FxSlotSigned *)D_005803D8)[i];
+        FxSlotSigned *s = &((FxSlotSigned *)g_SgFxSlots)[i];
         s32 v;
 
         if (s->h4 == 0) {
-            D_00580428 &= ~(1 << i);
+            g_SgFilterActiveMask &= ~(1 << i);
             continue;
         }
         switch (s->kind) {
@@ -392,7 +392,7 @@ void Sg_DrawFilter(void)
             Sg_DrawFilterFill((FxSlot *)s, v);
             break;
         case 1:
-            if (D_00307F40 == 0x200) {
+            if (g_SgScreenWidth == 0x200) {
                 func_001181B8(s->h6);
             }
             break;
@@ -414,7 +414,7 @@ void Sg_DrawFilter(void)
             if (s->h6 != 0 && s->h4 == 0) {
                 s->h4 = 1;
             }
-            if (D_00307EAC == 0 && D_00307F40 == 0x200) {
+            if (D_00307EAC == 0 && g_SgScreenWidth == 0x200) {
                 Sg_AccDrawAlphaQuad(s->h6);
             }
             break;
@@ -471,17 +471,17 @@ void Sg_AccRequestCurrent(int unused)
 
 void Sg_AccSetDrawMap(s8 v)
 {
-    D_0058044E = v;
+    g_SgAccDrawMapEnable = v;
 }
 
 void Sg_AccSetDrawChr(s8 v)
 {
-    D_0058044F = v;
+    g_SgAccDrawChrEnable = v;
 }
 
 void Sg_AccEnableBG(s8 v)
 {
-    D_00580450 = v;
+    g_SgAccBgEnable = v;
 }
 
 void Sg_AccDrawAlphaQuad(int a)
@@ -513,7 +513,7 @@ void sg_AccSetCurrent(void)
     if (D_00307EAC != 0) {
         GsTex0Pkt *p;
 
-        Sg_GsSetPacket(D_0057F7D0);
+        Sg_GsSetPacket(g_SgDrawEnvPacket);
         Sg_GsStart();
         Sg_GsFRAME_16(0xD0, 0);
         Sg_GsTEXFLUSH();
@@ -564,11 +564,11 @@ void Sg_AccSetFrameChr(void)
     GsDmaPkt *buffer;
 
     buffer = Sg_GetSpadPtr();
-    if (D_0058044F != 0)
+    if (g_SgAccDrawChrEnable != 0)
     {
         Sg_GsSetPacket(buffer);
         Sg_GsStartVIF();
-        if (D_0058044F != 0)
+        if (g_SgAccDrawChrEnable != 0)
         {
             Sg_GsFRAME_16(0xD0, 0);
             Sg_GsFRAME2_16(0xD0, 0);
@@ -585,7 +585,7 @@ void Sg_AccDrawBG(void)
 {
     Sg_GsSetPacket(Sg_GetSpadPtr());
     Sg_GsStartVIF();
-    if (D_00580450) {
+    if (g_SgAccBgEnable) {
         Sg_GsFRAME_16(0xD0, 0);
         Sg_GsFRAME2_16(0xD0, 0);
     } else {
@@ -599,7 +599,7 @@ void Sg_AccSetFrameMap(void)
     GsDmaPkt *buffer;
 
     buffer = Sg_GetSpadPtr();
-    if (D_0058044E != 0)
+    if (g_SgAccDrawMapEnable != 0)
     {
         Sg_GsSetPacket(buffer);
         Sg_GsStartVIF();
@@ -613,10 +613,10 @@ void Sg_AccSetFrameMap(void)
 
 void Sg_AccSetClear(int a, int b, int c, int d)
 {
-    D_00580449 = a;
-    D_0058044A = b;
-    D_0058044B = c;
-    D_0058044C = d;
+    g_SgAccClearMode = a;
+    g_SgAccClearR = b;
+    g_SgAccClearG = c;
+    g_SgAccClearB = d;
 }
 
 void Sg_AccInit(void)
@@ -641,7 +641,7 @@ s32 Sg_VramGetAddrZ(void)
 
 s32 Sg_VramGetAddrDisp(void)
 {
-    return D_005803D4;
+    return g_SgVramAddrDisp;
 }
 
 s32 Sg_VramGetAddrDraw(void)
@@ -651,12 +651,12 @@ s32 Sg_VramGetAddrDraw(void)
 
 void Sg_DrawSetClearIgnore(s8 v)
 {
-    D_00307EB4 = v;
+    g_SgClearIgnoreCount = v;
 }
 
 void Sg_DrawSetClearIgnoreZ(s8 v)
 {
-    D_00307EB5 = v;
+    g_SgClearIgnoreZFlag = v;
 }
 
 void Sg_DrawSetEnvironmentInit(void)
@@ -664,42 +664,42 @@ void Sg_DrawSetEnvironmentInit(void)
     s32 col[4];
 
     D_005803D0 = (D_00307F2C & 1) ? 0 : 0x34000;
-    D_005803D4 = (D_00307F2C & 1) ? 0x34000 : 0;
-    if (D_00307EB5 != 0) {
+    g_SgVramAddrDisp = (D_00307F2C & 1) ? 0x34000 : 0;
+    if (g_SgClearIgnoreZFlag != 0) {
         D_00580448 = -1;
-        D_00307EB5 = 0;
+        g_SgClearIgnoreZFlag = 0;
     } else {
         D_00580448 = 0;
     }
     yiGetBackColor(col);
-    Sg_GsSetPacket(D_0057F7D0);
+    Sg_GsSetPacket(g_SgDrawEnvPacket);
     Sg_GsStart();
     Sg_GsDIMX();
     Sg_GsDTHE(0);
     Sg_GsFRAME((s32)((u32)D_005803D0 >> 0xB), 0);
     Sg_GsXYOFFSET(0, 0);
-    Sg_GsSCISSOR(0, D_00307F40, 0, D_00307F44);
+    Sg_GsSCISSOR(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF(0);
     Sg_GsFRAME2((s32)((u32)D_005803D0 >> 0xB), 0);
     Sg_GsXYOFFSET2(0, 0);
-    Sg_GsSCISSOR2(0, D_00307F40, 0, D_00307F44);
+    Sg_GsSCISSOR2(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF2(0);
-    if (D_00307EB4 == 0) {
+    if (g_SgClearIgnoreCount == 0) {
         Sg_GsTEST2(0, 0, 0, 0, 0, 0, 1, 1);
         Sg_GsPRIM(0x206);
         Sg_GsRGBAQ(col[0], col[1], col[2], 0);
         Sg_GsXYZF2(0, 0);
-        Sg_GsXYZF2(D_00307F40, D_00307F44);
-        if (D_00580449 != 0) {
-            if (D_00580449 == 2) {
-                Sg_GsRGBAQ(D_0058044A, D_0058044B, D_0058044C, 0);
+        Sg_GsXYZF2(g_SgScreenWidth, g_SgScreenHeight);
+        if (g_SgAccClearMode != 0) {
+            if (g_SgAccClearMode == 2) {
+                Sg_GsRGBAQ(g_SgAccClearR, g_SgAccClearG, g_SgAccClearB, 0);
             }
             Sg_GsFRAME2_16(0xD0, 0);
             Sg_GsXYZF2(0, 0);
-            Sg_GsXYZF2(D_00307F40, D_00307F44);
+            Sg_GsXYZF2(g_SgScreenWidth, g_SgScreenHeight);
         }
     } else {
-        D_00307EB4 = D_00307EB4 - 1;
+        g_SgClearIgnoreCount = g_SgClearIgnoreCount - 1;
     }
     Sg_GsEnd();
     Sg_GsSync();
@@ -710,16 +710,16 @@ s32 Sg_DrawSetEnvironmentInitMovie(void)
 {
     s32 pad[4];
 
-    D_005803D0 = (D_00307F2C & 1) ? 0 : (D_00307F40 * D_00307F44);
-    Sg_GsSetPacket(D_0057F7D0);
+    D_005803D0 = (D_00307F2C & 1) ? 0 : (g_SgScreenWidth * g_SgScreenHeight);
+    Sg_GsSetPacket(g_SgDrawEnvPacket);
     Sg_GsStart();
     Sg_GsFRAME((u32)D_005803D0 >> 0xB, 0);
     Sg_GsXYOFFSET(0, 0);
-    Sg_GsSCISSOR(0, D_00307F40, 0, D_00307F44);
+    Sg_GsSCISSOR(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF(1);
     Sg_GsFRAME2((u32)D_005803D0 >> 0xB, 0);
     Sg_GsXYOFFSET2(0, 0);
-    Sg_GsSCISSOR2(0, D_00307F40, 0, D_00307F44);
+    Sg_GsSCISSOR2(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF2(1);
     Sg_GsEnd();
     Sg_GsSync();

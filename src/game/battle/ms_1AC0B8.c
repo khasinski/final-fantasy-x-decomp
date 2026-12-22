@@ -14,7 +14,7 @@ int MsCameraCheckShake(int id, int which) {
     MsCameraTrack *rec;
 
     which &= 1;
-    u = &D_00314840[id & 0xFF];
+    u = &g_MsCameras[id & 0xFF];
     rec = &u->rec[which];
     for (i = 0; i < 3; i++) {
         if (rec->e5B0[i].mode != 0) {
@@ -743,10 +743,10 @@ void MsRandMize(s32 arg0)
     seed = Rng_ClockSeed();
     seed *= arg0 + 1;
     /* DEBT(ORDER): independent seed updates retain original scheduling. */
-    D_00317130 = (seed * 0x420C56D7) + 0x2E0A;
-    D_00317134 = (seed * 0x599E67E6) + 0x301D;
+    g_MsRndSeed = (seed * 0x420C56D7) + 0x2E0A;
+    g_MsRndSeedClock = (seed * 0x599E67E6) + 0x301D;
     func_001ACEA0();
-    output = D_0065FE30;
+    output = g_MsRandState;
     do
     {
         remaining -= 1;
@@ -755,11 +755,11 @@ void MsRandMize(s32 arg0)
     } while (remaining >= 0);
 }
 
-/* random number generator: LCG with multiplier 0x5D588B65 on the seed D_00317130 */
+/* random number generator: LCG with multiplier 0x5D588B65 on the seed g_MsRndSeed */
 int func_001ACEA0(void) {
-    s32 seed = D_00317130 * 0x5D588B65 + 0x3C35;
-    D_00317130 = (seed >> 16) + (seed << 16);
-    return D_00317130 & 0x7FFFFFFF;
+    s32 seed = g_MsRndSeed * 0x5D588B65 + 0x3C35;
+    g_MsRndSeed = (seed >> 16) + (seed << 16);
+    return g_MsRndSeed & 0x7FFFFFFF;
 }
 
 float frnd(void) {
@@ -773,18 +773,18 @@ int func_001ACF10(void) {
     int v;
 
     /* DEBT(TYPE): TkGetTotalSyncVCounter returns s64; this caller was compiled against an int prototype */
-    v = D_00317134 * 0x6C078965 + ((int (*)(void))TkGetTotalSyncVCounter)() + 0x4F07;
-    D_00317134 = (v >> 16) + (v << 16);
-    return D_00317134 & 0x7FFFFFFF;
+    v = g_MsRndSeedClock * 0x6C078965 + ((int (*)(void))TkGetTotalSyncVCounter)() + 0x4F07;
+    g_MsRndSeedClock = (v >> 16) + (v << 16);
+    return g_MsRndSeedClock & 0x7FFFFFFF;
 }
 
 int brnd(int i) {
     int v;
-    D_0065FE30[i] = D_0065FE30[i] * D_00317138[i];
-    D_0065FE30[i] ^= D_00317248[i];
-    v = D_0065FE30[i];
-    D_0065FE30[i] = (v >> 16) + (v << 16);
-    return D_0065FE30[i] & 0x7FFFFFFF;
+    g_MsRandState[i] = g_MsRandState[i] * g_BrndMulTable[i];
+    g_MsRandState[i] ^= g_BrndXorTable[i];
+    v = g_MsRandState[i];
+    g_MsRandState[i] = (v >> 16) + (v << 16);
+    return g_MsRandState[i] & 0x7FFFFFFF;
 }
 
 u8 *func_001ACFC8(void) {

@@ -48,12 +48,12 @@ void func_0015A568(u8 *out, int ch)
 }
 
 void func_0015A628(void) {
-    D_0030E070();
+    g_HddMenuEnterFunc();
 }
 
 void audioInit(S58FE54 *s)
 {
-    D_00591E70 = 0;
+    g_AudioStartCount = 0;
     s->w50750 = 1;
     s->b50765 = 0;
     s->w506CC = 0;
@@ -74,7 +74,7 @@ void audioInit(S58FE54 *s)
 
 void audioStop(S58FE54 *s)
 {
-    if (D_00591E70 != 0) {
+    if (g_AudioStartCount != 0) {
         s->w506D4 = -1;
         s->w506D0 = 0;
         s->w506CC = 0;
@@ -82,7 +82,7 @@ void audioStop(S58FE54 *s)
         s->w50750 = 2;
         SndSetStraightStreamVolumeDirect(0);
         SqsStraightStreamingStop();
-        D_00591E70 = 0;
+        g_AudioStartCount = 0;
         SndDataSendSync(1);
     }
 }
@@ -109,16 +109,16 @@ void SndDataSendStraightStream_sub(int a, int b, int c, int d, S58FE54 *s)
 }
 
 void alreadyStarted_inc(int a) {
-    if (D_00591E70 < *(int *)(a + 0x50750)) { /* DEBT(CAST): raw address arithmetic, base object unknown */
-        D_00591E70++;
+    if (g_AudioStartCount < *(int *)(a + 0x50750)) { /* DEBT(CAST): raw address arithmetic, base object unknown */
+        g_AudioStartCount++;
     }
 }
 
 void AudioStartOnce(S58FE54 *s)
 {
-    if (D_00591E70 == s->w50750) {
+    if (g_AudioStartCount == s->w50750) {
         AudioStartStream(s);
-        D_00591E70 = s->w50750 + 1;
+        g_AudioStartCount = s->w50750 + 1;
     }
 }
 
@@ -230,7 +230,7 @@ void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, S58FE54 *s0)
     audioDma((s16 *)out, (int)c, s0);
 }
 
-extern s32 D_0030D5B8[][2];
+extern s32 g_AdpcmFilterTable[][2];
 
 void MovieViewer_AdpcmDecode(u8 *src, u8 *dst, s32 *state)
 {
@@ -246,8 +246,8 @@ void MovieViewer_AdpcmDecode(u8 *src, u8 *dst, s32 *state)
         u8 hdr = *src++;
         int shift = hdr & 0xF;
         int filter = (s8)hdr >> 4;
-        s32 f0 = D_0030D5B8[filter][0];
-        s32 f1 = D_0030D5B8[filter][1];
+        s32 f0 = g_AdpcmFilterTable[filter][0];
+        s32 f1 = g_AdpcmFilterTable[filter][1];
 
         s16 *p = out + 1;
 
@@ -383,7 +383,7 @@ typedef struct {
     u8 b[0x700];
 } Ac3NullBlk;
 
-extern Ac3NullBlk D_0030D5E0;
+extern Ac3NullBlk g_Ac3NullBlock;
 void movie_wait(void);
 
 void null_ac3_data_ten(int frames, S58FE54 *s0)
@@ -402,7 +402,7 @@ void null_ac3_data_ten(int frames, S58FE54 *s0)
     }
     ac3 = (Ac3NullBlk *)((u8 *)s + 0x4BDC0);
     for (i = 0; i < 5; i++) {
-        __builtin_memcpy(&ac3[i], &D_0030D5E0, 0x700);
+        __builtin_memcpy(&ac3[i], &g_Ac3NullBlock, 0x700);
     }
     s->w50720 = 0;
     ((S58FE54 *)s)->w5072C = -1;

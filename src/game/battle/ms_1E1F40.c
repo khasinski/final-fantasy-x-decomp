@@ -8,8 +8,8 @@
 #include "vu0.h"
 
 void MsSEP3Dinit(void) {
-    D_00662FF0 = 0;
-    MsStructClear(D_00663000, 0x200);
+    g_Sep3dList = 0;
+    MsStructClear(g_MsSEP3DNodeTable, 0x200);
 }
 
 void MsSEP3DPos(int mode, int a, float *pos)
@@ -35,7 +35,7 @@ void MsSEP3DPos(int mode, int a, float *pos)
 Q4Node *MsSEP3DFind(int key) {
     Q4Node *r = 0;
     Q4Node *n;
-    for (n = D_00662FF0; n != 0; n = n->next) {
+    for (n = g_Sep3dList; n != 0; n = n->next) {
         if (n->key == key) {
             r = n;
             break;
@@ -44,7 +44,7 @@ Q4Node *MsSEP3DFind(int key) {
     return r;
 }
 
-extern s8 D_00319422;
+extern s8 g_BtlSep3dOff;
 
 int MsSEP3Dregist(int mode, int id, int key, int flag, int pos)
 {
@@ -55,12 +55,12 @@ int MsSEP3Dregist(int mode, int id, int key, int flag, int pos)
     int pan;
     int i;
 
-    if (D_00319422 != 0) {
+    if (g_BtlSep3dOff != 0) {
         return 0;
     }
     found = 0;
-    prev = &D_00662FF0;
-    for (node = D_00662FF0; node != 0; node = node->next) {
+    prev = &g_Sep3dList;
+    for (node = g_Sep3dList; node != 0; node = node->next) {
         if (node->key == key && found == 0) {
             found = node;
         }
@@ -68,8 +68,8 @@ int MsSEP3Dregist(int mode, int id, int key, int flag, int pos)
     }
     if (found == 0) {
         for (i = 0; i < 16; i++) {
-            if (((Q4Node *)D_00663000)[i].b0 == 0) {
-                found = &((Q4Node *)D_00663000)[i];
+            if (((Q4Node *)g_MsSEP3DNodeTable)[i].b0 == 0) {
+                found = &((Q4Node *)g_MsSEP3DNodeTable)[i];
                 *prev = found;
                 found->next = 0;
                 break;
@@ -107,8 +107,8 @@ int MsSEP3Dregist(int mode, int id, int key, int flag, int pos)
 }
 
 int MsSEP3Dprocess(void) {
-    Q4Node *node = D_00662FF0;
-    Q4Node **prev = &D_00662FF0;
+    Q4Node *node = g_Sep3dList;
+    Q4Node **prev = &g_Sep3dList;
     int n = 0;
     int h;
     int d;
@@ -165,7 +165,7 @@ int MsSEP3DfadeOut(u32 a, int val)
 int MsSEP3DfadeOutAll(int v) {
     Q4Node *n;
     int cnt = 0;
-    for (n = D_00662FF0; n != 0; n = n->next) {
+    for (n = g_Sep3dList; n != 0; n = n->next) {
         if (n->h4 == 0) {
             n->h4 = v;
             n->h6 = v;

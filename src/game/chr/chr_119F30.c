@@ -67,11 +67,11 @@ extern char D_00569A68[];
 extern char D_00569A80[];
 extern char D_00569A98[];
 extern char D_00569AB0[];
-extern char D_00569AC0[];
+extern char g_SgEmptyFuncName[];
 extern s32 D_005804D4;
-extern s32 D_005804D8;
-extern Rec16_119F30 *D_005804DC;
-extern char *D_005804E0;
+extern s32 g_SgSymCount;
+extern Rec16_119F30 *g_SgSymTable;
+extern char *g_SgSymStrings;
 
 void *func_0011D598(s32);
 void func_0011D5E8(void *h);
@@ -89,7 +89,7 @@ void Sg_LoadElfSymbols(char *filename)
     s32 num_syms;
     s32 i;
 
-    D_005804E4 = 0;
+    g_SgSymLoaded = 0;
     eh = &ehdr;
     func_002EF240(D_00569A48, filename);
     Sg_PcReadL(filename, eh, 0, sizeof(Elf32Ehdr_119F30));
@@ -98,8 +98,8 @@ void Sg_LoadElfSymbols(char *filename)
     Sg_PcReadL(filename, phdr, eh->e_phoff, eh->e_phentsize * eh->e_phnum);
     Sg_PcReadL(filename, shdr, eh->e_shoff, eh->e_shentsize * eh->e_shnum);
 
-    D_005804DC = 0;
-    D_005804E0 = 0;
+    g_SgSymTable = 0;
+    g_SgSymStrings = 0;
 
     for (i = 0; i < eh->e_shnum; i++) {
         if (shdr[i].sh_type == 3) {
@@ -108,7 +108,7 @@ void Sg_LoadElfSymbols(char *filename)
     }
 
     if (str_shdr != 0) {
-        D_005804E0 = (char *)addr;
+        g_SgSymStrings = (char *)addr;
         Sg_PcReadL(filename, (void *)0x05F01000, str_shdr->sh_offset, str_shdr->sh_size);
         addr += str_shdr->sh_size;
         while ((u32)addr & 0xF) {
@@ -116,7 +116,7 @@ void Sg_LoadElfSymbols(char *filename)
         }
     }
 
-    if (D_005804E0 == 0) {
+    if (g_SgSymStrings == 0) {
         return;
     }
 
@@ -125,7 +125,7 @@ void Sg_LoadElfSymbols(char *filename)
         if (shdr[i].sh_type == 2) {
             sym_shdr = &shdr[i];
             num_syms = sym_shdr->sh_size / sym_shdr->sh_entsize;
-            D_005804DC = (Rec16_119F30 *)addr;
+            g_SgSymTable = (Rec16_119F30 *)addr;
             Sg_PcReadL(filename, addr, sym_shdr->sh_offset, sym_shdr->sh_size);
             addr += sym_shdr->sh_size;
             while ((u32)addr & 0xF) {
@@ -135,16 +135,16 @@ void Sg_LoadElfSymbols(char *filename)
         }
     }
 
-    func_002EF240(D_00569A68, D_005804E0);
-    func_002EF240(D_00569A80, D_005804DC);
+    func_002EF240(D_00569A68, g_SgSymStrings);
+    func_002EF240(D_00569A80, g_SgSymTable);
     func_002EF240(D_00569A98, addr);
 
-    if (D_005804DC != 0 && D_005804E0 != 0) {
-        func_002EF340(D_005804DC, num_syms, 0x10, Sg_SymCompare);
-        D_005804D8 = 0;
+    if (g_SgSymTable != 0 && g_SgSymStrings != 0) {
+        func_002EF340(g_SgSymTable, num_syms, 0x10, Sg_SymCompare);
+        g_SgSymCount = 0;
         D_005804D4 = 0;
         for (i = 0; i < num_syms; i++) {
-            if (((R0Sort *)D_005804DC)[i].b0C == 2 || ((R0Sort *)D_005804DC)[i].b0C == 0x12) {
+            if (((R0Sort *)g_SgSymTable)[i].b0C == 2 || ((R0Sort *)g_SgSymTable)[i].b0C == 0x12) {
                 D_005804D4 = i;
                 break;
             }
@@ -152,20 +152,20 @@ void Sg_LoadElfSymbols(char *filename)
         i = D_005804D4;
         if (i < num_syms) {
             do {
-                u8 info = ((R0Sort *)D_005804DC)[i].b0C;
+                u8 info = ((R0Sort *)g_SgSymTable)[i].b0C;
                 if (info == 2 || info == 0x12) {
-                    D_005804D8++;
+                    g_SgSymCount++;
                 } else {
                     break;
                 }
                 i++;
             } while (i < num_syms);
         }
-        func_002EF240(D_00569AB0, D_005804D4, D_005804D8);
+        func_002EF240(D_00569AB0, D_005804D4, g_SgSymCount);
         {
-            s32 cnt = D_005804D8;
+            s32 cnt = g_SgSymCount;
             if (cnt != 0) {
-                D_005804E4 = 1;
+                g_SgSymLoaded = 1;
             }
         }
     }
@@ -179,39 +179,39 @@ char *Sg_GetFuncName(u32 a)
     Rec16_119F30 *p;
     s32 n;
 
-    D_005804E8 = 0;
-    if (D_005804E4 == 0) {
-        return D_00569AC0;
+    g_SgSymFound = 0;
+    if (g_SgSymLoaded == 0) {
+        return g_SgEmptyFuncName;
     }
-    p = &D_005804DC[D_005804D4];
-    n = D_005804D8;
+    p = &g_SgSymTable[D_005804D4];
+    n = g_SgSymCount;
     for (n--; n != -1; n--, p++) {
         if (a >= p->w4) {
-            D_005804E8 = (Triple *)p;
-            return D_005804E0 + p->w0;
+            g_SgSymFound = (Triple *)p;
+            return g_SgSymStrings + p->w0;
         }
     }
-    return D_00569AC0;
+    return g_SgEmptyFuncName;
 }
 
 s32 Sg_SymGetAddr(void)
 {
-    if (D_005804E8 == 0) {
+    if (g_SgSymFound == 0) {
         return 0;
     }
-    if (D_005804E4 == 0) {
+    if (g_SgSymLoaded == 0) {
         return 0;
     }
-    return D_005804E8->w4;
+    return g_SgSymFound->w4;
 }
 
 s32 Sg_SymGetSize(void)
 {
-    if (D_005804E8 == 0) {
+    if (g_SgSymFound == 0) {
         return 0;
     }
-    if (D_005804E4 == 0) {
+    if (g_SgSymLoaded == 0) {
         return 0;
     }
-    return D_005804E8->w8;
+    return g_SgSymFound->w8;
 }

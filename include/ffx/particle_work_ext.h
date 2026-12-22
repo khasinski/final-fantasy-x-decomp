@@ -78,7 +78,7 @@ typedef struct V6Env {
     float v30[4];
     float v40[4];
 } V6Env;
-extern V6Env D_00703FA0;
+extern V6Env g_OpFogParam;
 
 void func_00173828(float *x, float *y, float *z); /* as in t2.h */
 void yiGetFogColor(int *v); /* as in t2.h */
@@ -100,9 +100,9 @@ void op_et_battle_init(struct Oef2Hdr *h);
 extern T6_PrOps D_0036F210[];
 
 /* DEBT(NAME): words saved/restored around opu_main_host by opu_run_battle_host */
-extern u8 *D_003F3940;
-extern u8 *D_003F3944;
-extern u8 *D_003F3948;
+extern u8 *g_OpEffectPacketBufPtr;
+extern u8 *g_OpEffectPacketCursor;
+extern u8 *g_OpEffectPacketEnd;
 void opu_main_host(int a, int b);
 
 int Ch_IdGetEffectTable(Chr *c);
@@ -125,9 +125,9 @@ typedef struct PointSpawnState {
 
 enum { OP_PARTICLE_SLOTS = 0x100 };
 /* Zero marks a free slot, otherwise the key combines resource index and serial. */
-extern int D_006EA8B0[OP_PARTICLE_SLOTS];
-extern Slot80 D_006EACB0[OP_PARTICLE_SLOTS];
-extern u8 D_00373820[];
+extern int g_OpPartSlotKeys[OP_PARTICLE_SLOTS];
+extern Slot80 g_OpPartSlots[OP_PARTICLE_SLOTS];
+extern u8 g_OpPartHeapBuf[];
 
 
 int opus_get_weapon_index_by_chrid(int v); /* as in s6.h */

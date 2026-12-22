@@ -41,8 +41,8 @@ void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h)
 
 void TODrawMesBox(u8 *id, int x, int y, int z)
 {
-    TOMakePktBoxXYWHRGBA(x + 4, y + 4, D_00324234, D_00324236, 0, 0, 0, 0x80);
-    func_001FF398(x, y, D_00324234, D_00324236, D_0032423C, D_00324240);
+    TOMakePktBoxXYWHRGBA(x + 4, y + 4, g_TOMesBoxW, g_TOMesBoxH, 0, 0, 0, 0x80);
+    func_001FF398(x, y, g_TOMesBoxW, g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
     TOMkpBaseMesFont(id, x + 15, y + 2, z);
 }
 
@@ -51,8 +51,8 @@ void TODrawMesBoxFit(u8 *text, int x, int y, int z)
     s16 size[2];
 
     _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
-    TOMakePktBoxXYWHRGBA(x + 4, y + 4, 0x1DE - size[0], D_00324236, 0, 0, 0, 0x80);
-    func_001FF398(x, y, 0x1E2 - size[0], D_00324236, D_0032423C, D_00324240);
+    TOMakePktBoxXYWHRGBA(x + 4, y + 4, 0x1DE - size[0], g_TOMesBoxH, 0, 0, 0, 0x80);
+    func_001FF398(x, y, 0x1E2 - size[0], g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
     TOMkpBaseMesFont(text, x + 0xF, y + 2, z);
 }
 

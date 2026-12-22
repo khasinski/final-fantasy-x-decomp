@@ -438,7 +438,7 @@ void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     req.x30 = col;
     req.x34 = col;
     req.x18 = D_006A3BCC;
-    req.x1C = D_006A3924->res[msg->idx].shape;
+    req.x1C = g_PppCurrentHeapMgr->res[msg->idx].shape;
     req.x20 = s0->f0 * mgr->pose.scale[0];
     req.x24 = msg->b15;
     req.x44 = base->pts;
@@ -726,9 +726,9 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
             return;
         }
         buf = op_spr_alloc(0x50);
-        q = D_006A3924->res[arg->shape].shape;
+        q = g_PppCurrentHeapMgr->res[arg->shape].shape;
         vtx = omdVertices(q);
-        q = D_006A3924->res[arg->tri].shape;
+        q = g_PppCurrentHeapMgr->res[arg->tri].shape;
         p = omdPrimitives(q);
         do {
             ent = (OmdGT3 *)(p + 1);
@@ -824,9 +824,9 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
     if (arg->target.classIndex != SCRIPT_CLASS_NONE) {
         dst = scriptWorkRef(&arg->target);
     } else {
-        dst = D_006EA450.raw;
+        dst = g_KeLensDummy.raw;
     }
-    if (dst == D_006EA450.raw) {
+    if (dst == g_KeLensDummy.raw) {
         return;
     }
     {
@@ -841,8 +841,8 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
     sceVu0SubVector((Vec4 *)v, (Vec4 *)m[3], (Vec4 *)dst);
     sceVu0Normalize(v, v);
     req.proj = base->m50;
-    req.mdl = D_006A3924->res[arg->shape].shape;
-    req.mdl2 = D_006A3924->res[arg->tri].shape;
+    req.mdl = g_PppCurrentHeapMgr->res[arg->shape].shape;
+    req.mdl2 = g_PppCurrentHeapMgr->res[arg->tri].shape;
     req.mtx = m;
     req.col = col;
     req.v1C = col;
@@ -1061,7 +1061,7 @@ static inline void keBmpSetup(const void *wk, const KeBmpReq *req)
  * side of the C label gives the same two barriers. */
 #define KE_BMP_BARRIER() __asm__("")
 
-extern s32 D_003730E0;
+extern s32 g_KeMdlBmpLastDbg;
 extern char D_00574418[], D_00574420[], D_00574430[], D_00574440[], D_00574450[], D_00574460[], D_00574470[];
 void func_002B2AD8(void *, s32, s32, s32);
 
@@ -1144,7 +1144,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
             wk->pos[2][1] = v->y;
             wk->pos[2][2] = v->z;
             /* Keep the debug flag address in the register shared by both tests. */
-            if (n == req->dbg && *(s32 *)(packet = (u8 *)&D_003730E0) != n) {
+            if (n == req->dbg && *(s32 *)(packet = (u8 *)&g_KeMdlBmpLastDbg) != n) {
                 func_002EF240(D_00574418);
                 func_002EF240(D_00574420, wk->pos[0][0], wk->pos[0][1], wk->pos[0][2]);
                 func_002EF240(D_00574430, wk->pos[1][0], wk->pos[1][1], wk->pos[1][2]);
@@ -1183,7 +1183,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
             wk->fn[0] = fc->normal[0];
             wk->fn[1] = fc->normal[1];
             wk->fn[2] = fc->normal[2];
-            if (n == req->dbg && *(s32 *)(packet = (u8 *)&D_003730E0) != n) {
+            if (n == req->dbg && *(s32 *)(packet = (u8 *)&g_KeMdlBmpLastDbg) != n) {
                 func_002EF240(D_00574450, wk->uv[0][0], wk->uv[0][1]);
                 func_002EF240(D_00574460, wk->uv[1][0], wk->uv[1][1]);
                 func_002EF240(D_00574470, wk->uv[2][0], wk->uv[2][1]);
@@ -1208,8 +1208,8 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
             KE_BMP_BARRIER();
         }
     } while (ph->header.ptype != -1);
-    if (D_003730E0 != req->dbg) {
-        D_003730E0 = req->dbg;
+    if (g_KeMdlBmpLastDbg != req->dbg) {
+        g_KeMdlBmpLastDbg = req->dbg;
     }
     req->out = out;
     op_spr_free(0x1A0);

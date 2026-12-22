@@ -15,66 +15,66 @@ void func_0010EA50(s32 v)
 void Ch_PacketSetCull(int vArg)
 {
     s8 v = vArg;
-    D_0057EB40 = v;
+    g_ChrPacketCull = v;
 }
 
 void Ch_PacketSetTexture(int vArg)
 {
     s8 v = vArg;
-    D_0057EB44 = v;
+    g_ChrPacketTexture = v;
 }
 
 void Ch_PacketSetShadow(int vArg)
 {
     s8 v = vArg;
-    D_0057EB41 = v;
+    g_ChrPacketShadow = v;
 }
 
 void Ch_PacketSetShadowSemi(u8 v)
 {
-    D_0057EB49 = v;
+    g_ChrPacketShadowSemi = v;
 }
 
 void Ch_PacketSetShadowColor(int a, int b, int c)
 {
-    D_0057EB46 = a;
-    D_0057EB47 = b;
-    D_0057EB48 = c;
+    g_ChrPacketShadowColorR = a;
+    g_ChrPacketShadowColorG = b;
+    g_ChrPacketShadowColorB = c;
 }
 
 void Ch_PacketSetShadowTexture(int vArg)
 {
     s8 v = vArg;
-    D_0057EB43 = v;
+    g_ChrPacketShadowTexture = v;
 }
 
 void Ch_PacketSetFSpecular(int vArg)
 {
     s8 v = vArg;
-    D_0057EB45 = v;
+    g_ChrPacketFSpecular = v;
 }
 
 void Ch_PacketSetSpecular(s8 v)
 {
-    D_0057EB42 = v;
+    g_ChrPacketSpecular = v;
 }
 
 void Ch_PacketSetSpecSize(float v)
 {
-    D_0057EB4C = v;
+    g_ChrPacketSpecSize = v;
 }
 
 void func_0010EB00(float v)
 {
-    D_0057EB50 = v;
+    g_ChrPacketSpecCoefficient = v;
 }
 
 void Ch_PacketSetSpecColor(int a, int b, int c, int d)
 {
-    D_0057EB54 = a;
-    D_0057EB55 = b;
-    D_0057EB56 = c;
-    D_0057EB57 = d;
+    g_ChrPacketSpecColorR = a;
+    g_ChrPacketSpecColorG = b;
+    g_ChrPacketSpecColorB = c;
+    g_ChrPacketSpecColorA = d;
 }
 
 s32 func_0010EB38(void)
@@ -84,24 +84,24 @@ s32 func_0010EB38(void)
 
 void Ch_PacketSetName(s32 v)
 {
-    D_0057EB7C = v;
+    g_ChrPacketMaterialTable = v;
 }
 
 void Ch_EffectSetAlpha(float v)
 {
-    D_0057EB8C = (s32)(v * 128.0f);
+    g_ChrEffectAlpha = (s32)(v * 128.0f);
 }
 
 void Ch_EffectSetColor(float a, float b, float c)
 {
-    D_0057EB80 = a;
-    D_0057EB84 = b;
-    D_0057EB88 = c;
+    g_ChrEffectColorR = a;
+    g_ChrEffectColorG = b;
+    g_ChrEffectColorB = c;
 }
 
 s32 *Ch_EffectPacketGetBuffer(void)
 {
-    return &D_0057EBA0;
+    return &g_ChrEffectPacket;
 }
 
 void func_0010EBC0(void)
@@ -146,7 +146,7 @@ typedef union {
     } bf;
 } GifTagBF;
 
-extern u64 D_0057EB90[2];
+extern u64 g_ChrPacketGifTag[2];
 void func_00173828(float *a, float *b, float *c);
 
 void *func_0010EBD8(QwPkt *pkt)
@@ -195,40 +195,40 @@ void *func_0010EBD8(QwPkt *pkt)
 
     pkt->d[0] = p->tex0.value;
     pkt->d[1] = 6;
-    D_0057EB90[0] = 0x1000000000000001ULL;
-    D_0057EB90[1] = (D_0057EB44 != 0) ? 0xE : 0xF;
+    g_ChrPacketGifTag[0] = 0x1000000000000001ULL;
+    g_ChrPacketGifTag[1] = (g_ChrPacketTexture != 0) ? 0xE : 0xF;
     pkt++;
 
     pkt->d[0] = 0;
     pkt->w[2] = 0;
     pkt->w[3] = 0x6C010027;
     pkt++;
-    pkt->d[0] = D_0057EB90[0];
-    pkt->d[1] = D_0057EB90[1];
+    pkt->d[0] = g_ChrPacketGifTag[0];
+    pkt->d[1] = g_ChrPacketGifTag[1];
     pkt++;
 
     pkt->d[0] = 0;
     pkt->w[2] = 0;
     pkt->w[3] = 0x6C010213;
     pkt++;
-    pkt->d[0] = D_0057EB90[0];
-    pkt->d[1] = D_0057EB90[1];
+    pkt->d[0] = g_ChrPacketGifTag[0];
+    pkt->d[1] = g_ChrPacketGifTag[1];
     pkt++;
 
     pkt->d[0] = 0;
     pkt->w[2] = 0;
     pkt->w[3] = 0x6C0100DE;
     pkt++;
-    pkt->d[0] = D_0057EB90[0];
-    pkt->d[1] = D_0057EB90[1];
+    pkt->d[0] = g_ChrPacketGifTag[0];
+    pkt->d[1] = g_ChrPacketGifTag[1];
     pkt++;
 
     pkt->d[0] = 0;
     pkt->w[2] = 0;
     pkt->w[3] = 0x6C0102CA;
     pkt++;
-    pkt->d[0] = D_0057EB90[0];
-    pkt->d[1] = D_0057EB90[1];
+    pkt->d[0] = g_ChrPacketGifTag[0];
+    pkt->d[1] = g_ChrPacketGifTag[1];
     pkt++;
 
     pkt->d[0] = 0;
@@ -319,7 +319,7 @@ void *Ch_EffectPacketBuildSetup(QwPkt *pkt)
 extern u_long128 D_00578E00;
 
 void *Ch_DrawBuildSetupPacket(QwPkt *pkt) {
-    Ch_EffectPacketBuildSetup((QwPkt *)&D_0057EBA0);
+    Ch_EffectPacketBuildSetup((QwPkt *)&g_ChrEffectPacket);
     pkt->q = D_00578E00;
     return func_0010EBD8(pkt + 1);
 }
@@ -337,25 +337,25 @@ void *Ch_PacketAppendFlush(void *arg0) {
 
 void *Ch_PacketSetMaterialColor(QwPkt *pkt, s32 idx)
 {
-    u8 *p = ((u8 **)D_0057EB7C)[idx];
+    u8 *p = ((u8 **)g_ChrPacketMaterialTable)[idx];
     QwPkt unused;
 
     pkt->d[0] = 0x10000002;
     pkt->w[2] = 0x10000000;
     pkt->w[3] = 0x6C010023;
     pkt++;
-    pkt->f[0] = (float)p[4] * D_0057EB80 * 2.0f;
-    pkt->f[1] = (float)p[5] * D_0057EB84 * 2.0f;
-    pkt->f[2] = (float)p[6] * D_0057EB88 * 2.0f;
-    pkt->f[3] = (float)D_0057EB8C;
+    pkt->f[0] = (float)p[4] * g_ChrEffectColorR * 2.0f;
+    pkt->f[1] = (float)p[5] * g_ChrEffectColorG * 2.0f;
+    pkt->f[2] = (float)p[6] * g_ChrEffectColorB * 2.0f;
+    pkt->f[3] = (float)g_ChrEffectAlpha;
     pkt++;
     pkt->d[0] = 0x14000000;
     pkt->d[1] = 0;
     return pkt + 1;
 }
 
-extern s32 D_0057EB70;
-extern ChrTextureInfo *D_0057EB78;
+extern s32 g_ChrPacketTexMode;
+extern ChrTextureInfo *g_ChrPacketTexEntry;
 
 QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
 {
@@ -366,8 +366,8 @@ QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
         return pkt;
     }
     ent = &base[idx];
-    D_0057EB78 = ent;
-    if (D_0057EB70 == 2) {
+    g_ChrPacketTexEntry = ent;
+    if (g_ChrPacketTexMode == 2) {
         pkt->q = 0x10000007U;
     } else {
         pkt->q = 0x10000009U;
@@ -398,7 +398,7 @@ QwPkt *Ch_PacketSetTex0Alpha(QwPkt *pkt, s32 idx)
         pkt->d[1] = v_eee;
         v_7 = 7;
         __asm__ volatile("" : "+r"(v_3f) : "r"(v_7) : "$6"); /* DEBT(ORDER): load the flush register number before storing the GIF list. */
-        mode = D_0057EB70;
+        mode = g_ChrPacketTexMode;
         pkt++;
         pkt->d[1] = v_3f;
         v_43 = 0x43;
@@ -446,22 +446,22 @@ s32 Ch_PacketSetTexMode(QwPkt *pkt, s32 mode)
 {
     s32 ret = 0;
 
-    if (mode == 0 && D_0057EB70 != 0) {
-        D_0057EB70 = 0;
+    if (mode == 0 && g_ChrPacketTexMode != 0) {
+        g_ChrPacketTexMode = 0;
         mode = 1;
     } else {
-        D_0057EB70 = mode;
+        g_ChrPacketTexMode = mode;
     }
     if (mode == 1) {
         pkt->d[0] = 0;
         pkt->w[2] = 0;
         pkt->w[3] = 0x6C010027;
         pkt++;
-        pkt->d[0] = D_0057EB90[0];
-        pkt->d[1] = D_0057EB90[1];
+        pkt->d[0] = g_ChrPacketGifTag[0];
+        pkt->d[1] = g_ChrPacketGifTag[1];
         pkt++;
         {
-            register ChrTextureInfo *p78 __asm__("$3") = D_0057EB78; /* DEBT(REG): test the active texture in v1. */
+            register ChrTextureInfo *p78 __asm__("$3") = g_ChrPacketTexEntry; /* DEBT(REG): test the active texture in v1. */
             if (p78 != 0) {
                 u_long128 z = 0;
                 register ChrTextureInfo *p __asm__("$5") = p78; /* DEBT(REG): keep the texture in a1 across tag writes. */
@@ -495,7 +495,7 @@ s32 Ch_PacketSetTexMode(QwPkt *pkt, s32 mode)
         }
         ret = 6;
     } else if (mode == 2) {
-        ChrTextureInfo *p = D_0057EB78;
+        ChrTextureInfo *p = g_ChrPacketTexEntry;
         if (p != 0) {
             pkt->q = 0;
             pkt->w[3] = 0x6C010027;
@@ -557,16 +557,16 @@ void Ch_PacketBuildShadowTags(u8 *dst)
     *(u_long128 *)&tag2 = 0;
     *(u_long128 *)&tag1 = 0;
 
-    rgba[0] = *(u8 *)&D_0057EB46;
-    rgba[1] = *(u8 *)&D_0057EB47;
-    rgba[2] = *(u8 *)&D_0057EB48;
+    rgba[0] = *(u8 *)&g_ChrPacketShadowColorR;
+    rgba[1] = *(u8 *)&g_ChrPacketShadowColorG;
+    rgba[2] = *(u8 *)&g_ChrPacketShadowColorB;
     rgba[3] = 0xFF;
 
-    reg[0] = ((u8)D_0057EB49 != 0) ? 2 : 0;
+    reg[0] = ((u8)g_ChrPacketShadowSemi != 0) ? 2 : 0;
     reg[2] = 0x22;
 
-    flag = D_0057EB43;
-    if (*(u8 *)&D_0057EB46 != 0 || *(u8 *)&D_0057EB47 != 0 || *(u8 *)&D_0057EB48 != 0) {
+    flag = g_ChrPacketShadowTexture;
+    if (*(u8 *)&g_ChrPacketShadowColorR != 0 || *(u8 *)&g_ChrPacketShadowColorG != 0 || *(u8 *)&g_ChrPacketShadowColorB != 0) {
         flag = 0;
     }
 
@@ -638,9 +638,9 @@ typedef union QwVec4 {
     u_long128 q;
 } QwVec4;
 
-extern QwVec4 D_0057EC20[4];
-extern QwVec4 D_0057EC60;
-extern QwVec4 D_0057EC70;
+extern QwVec4 g_ChrSpecLightMatrix[4];
+extern QwVec4 g_ChrSpecLightCamPos;
+extern QwVec4 g_ChrSpecLightDir;
 float *Sg_CameraGetPos(float *out);
 void sceVu0TransposeMatrix(void *, void *);
 
@@ -667,32 +667,32 @@ void Ch_PacketBuildSpecLight(Dst10F818 *dst)
     mat1[1][1] = 1000.0f;
     mat1[0][0] = 1000.0f;
     sceVu0MulMatrix(mat0, D_00303760, mat1);
-    Sg_CameraGetPos(D_0057EC60.f);
-    D_0057EC60.f[0] -= mat0[3][0];
-    D_0057EC60.f[1] -= mat0[3][1];
-    D_0057EC60.f[2] -= mat0[3][2];
-    D_0057EC70.d[0] = D_0057EC60.d[0];
-    D_0057EC70.d[1] = D_0057EC60.d[1];
+    Sg_CameraGetPos(g_ChrSpecLightCamPos.f);
+    g_ChrSpecLightCamPos.f[0] -= mat0[3][0];
+    g_ChrSpecLightCamPos.f[1] -= mat0[3][1];
+    g_ChrSpecLightCamPos.f[2] -= mat0[3][2];
+    g_ChrSpecLightDir.d[0] = g_ChrSpecLightCamPos.d[0];
+    g_ChrSpecLightDir.d[1] = g_ChrSpecLightCamPos.d[1];
     sceVu0TransposeMatrix(mat0, mat0);
-    sceVu0ApplyMatrix(D_0057EC60.f, mat0, D_0057EC60.f);
-    D_0057EC60.f[0] *= -1000.0f;
-    D_0057EC60.f[1] *= -1000.0f;
-    D_0057EC60.f[2] *= -1000.0f;
-    sceVu0ApplyMatrix(D_0057EC70.f, mat0, D_0057EC70.f);
-    sceVu0Normalize(D_0057EC70.f, D_0057EC70.f);
-    Sg_VectorToMatrix((float (*)[4])D_0057EC20, D_0057EC70.f, 0x12);
-    sceVu0TransposeMatrix(D_0057EC20, D_0057EC20);
-    D_0057EC60.f[3] = D_0057EB4C;
-    D_0057EC70.f[3] = D_0057EB50;
-    dst->w1D0 = (u8)D_0057EB54;
-    dst->w1D4 = (u8)D_0057EB55;
-    dst->w1D8 = (u8)D_0057EB56;
-    dst->w1DC = (u8)D_0057EB57;
-    dst->q220 = D_0057EC70.q;
-    dst->q210 = D_0057EC60.q;
-    dst->q1E0 = D_0057EC20[0].q;
-    dst->q1F0 = D_0057EC20[1].q;
-    dst->q200 = D_0057EC20[2].q;
+    sceVu0ApplyMatrix(g_ChrSpecLightCamPos.f, mat0, g_ChrSpecLightCamPos.f);
+    g_ChrSpecLightCamPos.f[0] *= -1000.0f;
+    g_ChrSpecLightCamPos.f[1] *= -1000.0f;
+    g_ChrSpecLightCamPos.f[2] *= -1000.0f;
+    sceVu0ApplyMatrix(g_ChrSpecLightDir.f, mat0, g_ChrSpecLightDir.f);
+    sceVu0Normalize(g_ChrSpecLightDir.f, g_ChrSpecLightDir.f);
+    Sg_VectorToMatrix((float (*)[4])g_ChrSpecLightMatrix, g_ChrSpecLightDir.f, 0x12);
+    sceVu0TransposeMatrix(g_ChrSpecLightMatrix, g_ChrSpecLightMatrix);
+    g_ChrSpecLightCamPos.f[3] = g_ChrPacketSpecSize;
+    g_ChrSpecLightDir.f[3] = g_ChrPacketSpecCoefficient;
+    dst->w1D0 = (u8)g_ChrPacketSpecColorR;
+    dst->w1D4 = (u8)g_ChrPacketSpecColorG;
+    dst->w1D8 = (u8)g_ChrPacketSpecColorB;
+    dst->w1DC = (u8)g_ChrPacketSpecColorA;
+    dst->q220 = g_ChrSpecLightDir.q;
+    dst->q210 = g_ChrSpecLightCamPos.q;
+    dst->q1E0 = g_ChrSpecLightMatrix[0].q;
+    dst->q1F0 = g_ChrSpecLightMatrix[1].q;
+    dst->q200 = g_ChrSpecLightMatrix[2].q;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
@@ -706,7 +706,7 @@ extern u_long128 cv_303720[4] __asm__("D_00303720");
 extern u_long128 cv_303820[4] __asm__("D_00303820");
 extern u_long128 cv_3037E0[4] __asm__("D_003037E0");
 extern u_long128 cv_3037A0[4] __asm__("D_003037A0");
-extern u_long128 cv_303650[4] __asm__("D_00303650");
+extern u_long128 cv_303650[4] __asm__("g_SgLightColorMatrix");
 extern u_long128 cv_3036B0[4] __asm__("D_003036B0");
 typedef union { u64 d[2]; struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; u64 regs; } bf; } Vu1Tag;
 typedef struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; } Vu1Lo;
@@ -739,11 +739,11 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
 
     func_00123878(arg->positions, arg->normals);
     if (D_003036A8 == 0) {
-        D_0057EB44 = 0;
-        D_0057EB43 = 0;
+        g_ChrPacketTexture = 0;
+        g_ChrPacketShadowTexture = 0;
     }
-    if (D_0057EB45 != 0) {
-        D_0057EB42 = 1;
+    if (g_ChrPacketFSpecular != 0) {
+        g_ChrPacketSpecular = 1;
     }
     pkt = func_0010DF00();
     pkt->d[1] = 0;
@@ -777,10 +777,10 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     pkt[20].q = cv_3036B0[0];
     pkt[21].q = cv_3036B0[1];
     pkt[22].q = cv_3036B0[2];
-    if (D_0057EB41 != 0) {
+    if (g_ChrPacketShadow != 0) {
         Ch_PacketBuildShadowTags((u8 *)pkt);
     }
-    if (D_0057EB42 != 0) {
+    if (g_ChrPacketSpecular != 0) {
         Ch_PacketBuildSpecLight((Dst10F818 *)pkt);
     }
     tag = &cv_57EB60;
@@ -792,14 +792,14 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     last = -1;
     pkt++;
     mode = 0;
-    D_0057EB78 = 0;
+    g_ChrPacketTexEntry = 0;
     first = 1;
     part = hdr->parts;
     cur[1] = 0xFF;
     cur[2] = 0xFF;
     cur[0] = 0xFF;
     next = 0;
-    D_0057EB70 = -1;
+    g_ChrPacketTexMode = -1;
     wait = 0;
     for (i = 0; i < hdr->partCount; i++, part++) {
         if (cur[1] != part->material) {
@@ -807,7 +807,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             last = -1;
             pkt = Ch_PacketSetMaterialColor(pkt, part->material);
         }
-        if (cur[2] != part->texture && D_0057EB44 != 0) {
+        if (cur[2] != part->texture && g_ChrPacketTexture != 0) {
             cur[2] = part->texture;
             last = -1;
             pkt = Ch_PacketSetTex0Alpha(pkt, part->texture);
@@ -823,7 +823,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
                 t.PRIM = (part->flags & 1) ? 0xC : 0xB;
                 *(Vu1Lo *)tag = t;
                 prim = t.PRIM;
-                if ((part->flags & 2) && D_0057EB44 != 0) {
+                if ((part->flags & 2) && g_ChrPacketTexture != 0) {
                     prim |= 0x110;
                 }
                 u = t;
@@ -836,13 +836,13 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             }
             tag->d[1] = 0x413;
             mode = 0;
-            if ((part->flags & 4) || D_0057EB40 == 0) {
+            if ((part->flags & 4) || g_ChrPacketCull == 0) {
                 mode = 1;
             }
-            if ((part->flags & 8) && D_0057EB42 != 0) {
+            if ((part->flags & 8) && g_ChrPacketSpecular != 0) {
                 mode |= 2;
             }
-            if (D_0057EB41 != 0) {
+            if (g_ChrPacketShadow != 0) {
                 mode |= 4;
             }
         }
@@ -854,7 +854,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             last = mode;
             next = cv_569640[mode].b;
             j = cv_569640[mode].c;
-            if (j != D_0057EB70 || cur[2] == 0xFF) {
+            if (j != g_ChrPacketTexMode || cur[2] == 0xFF) {
                 j = Ch_PacketSetTexMode(pkt, j);
                 head->d[0] = (j + 1) | 0x10000000;
                 pkt += j;

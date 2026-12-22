@@ -7,13 +7,13 @@
 
 void SndSpuMemorySortSwitch(int a)
 {
-    D_0078BBA2 = a;
+    g_SndSpuMemorySortSwitch = a;
     func_00251B08(a);
 }
 
 u8 SndGetSpuMemorySortSwitch(void)
 {
-    return D_0078BBA2;
+    return g_SndSpuMemorySortSwitch;
 }
 
 int SndSqsIopSoundSystemStatus(void)
@@ -34,11 +34,11 @@ int SndSqsIopSoundErrorStatus(void)
 
     for (i = 0; i < 16; i++) {
         bit = 1 << i;
-        if ((mask & bit) && !(D_0078BA54 & bit)) {
+        if ((mask & bit) && !(g_SndIopErrorMask & bit)) {
             D_0078BA58[i] = SqsReportIopSoundStatus(i);
         }
     }
-    D_0078BA54 = mask;
+    g_SndIopErrorMask = mask;
     return mask;
 }
 
@@ -79,13 +79,13 @@ void func_002D88E0(char *s)
 
     if (TkIsDebug()) {
         W11SoundDevice *p;
-        func_002F072C(D_00565F50.buf0C, s);
-        p = &D_00565F50;
-        p->h0A = func_002F0840(D_00565F50.buf0C);
+        func_002F072C(g_TkDeci2Packet.buf0C, s);
+        p = &g_TkDeci2Packet;
+        p->h0A = func_002F0840(g_TkDeci2Packet.buf0C);
         while (func_20645B0() != 0)
             ;
         for (i = 0; i < 0x80; i++) {
-            if (func_2064500(&D_00565F50, 0x10C) >= 0) {
+            if (func_2064500(&g_TkDeci2Packet, 0x10C) >= 0) {
                 break;
             }
             while (func_20645B0() != 0)
@@ -98,8 +98,8 @@ void func_002D88E0(char *s)
 void TkInitDeci2(void)
 {
     if (TkIsDebug()) {
-        func_2064278(&D_00565F50, 0x10C, 0xEFFA, 0x45, 0x48);
-        D_00565F50.b08 = 0;
-        D_00565F50.b09 = 0;
+        func_2064278(&g_TkDeci2Packet, 0x10C, 0xEFFA, 0x45, 0x48);
+        g_TkDeci2Packet.b08 = 0;
+        g_TkDeci2Packet.b09 = 0;
     }
 }

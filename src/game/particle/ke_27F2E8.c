@@ -52,7 +52,7 @@ void KeLnsShpPlay_Draw(ParticleShapePlayer *p)
 }
 
 /* Direct symbol for the view translation Z at D_006A39B0 + 0x38. */
-extern float D_006A39E8;
+extern float g_pppWorldViewTranslationZ;
 extern void sceVu0ScaleVector(void *, void *, float);
 extern float sceVu0InnerProduct(void *, void *);
 extern void sceVu0ApplyMatrix(void *, void *, void *);
@@ -133,7 +133,7 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
     if (w->directional != 0) {
         w->basis.offset.z = w->transform[3].z * 0.001953125f;
     } else {
-        w->basis.offset.z = (D_006A39E8 + w->position[2]) * 0.001953125f;
+        w->basis.offset.z = (g_pppWorldViewTranslationZ + w->position[2]) * 0.001953125f;
     }
     sceVu0Normalize(&delta, &delta);
     w->basis.offset.x = delta.x * w->basis.offset.z;
@@ -223,7 +223,7 @@ void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
     s32 cnt;
     KeLnsItem *it;
 
-    if (lens == (void *)&D_006EA450) {
+    if (lens == (void *)&g_KeLensDummy) {
         return;
     }
     if (s->anim == 0) {
@@ -236,7 +236,7 @@ void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
         sceVu0CopyMatrix(m0, lens->transform);
     } else {
         sceVu0UnitMatrix(m0);
-        m0[3][2] = D_006A39E8 + lens->position[2];
+        m0[3][2] = g_pppWorldViewTranslationZ + lens->position[2];
     }
     {
         ShapeAnimation **anim = s->anim;
@@ -326,7 +326,7 @@ void KeLnsLine_SetShp(KeLnsSlot *s, ShapeAnimation **anim, int seed)
 void KeLnsLine_Init(KeLnsSlot *o) {
     o->anim = 0;
     o->flags = 0;
-    o->lens = (void *)&D_006EA450;
+    o->lens = (void *)&g_KeLensDummy;
 }
 
 
@@ -342,7 +342,7 @@ void KeLnsAttach_Draw(ParticleAttachDraw *arg, int flags)
     ParticleLensWork *lens = w->lens;
     float s;
 
-    if (lens != (void *)&D_006EA450 && w->anim != 0 && lens->basis.offset.intensity != 0.0f) {
+    if (lens != (void *)&g_KeLensDummy && w->anim != 0 && lens->basis.offset.intensity != 0.0f) {
         if (lens->directional != 0) {
             sceVu0CopyMatrix(m, lens->transform);
         } else {
@@ -380,7 +380,7 @@ void KeLnsAttach_Draw(ParticleAttachDraw *arg, int flags)
 
 void func_0027FF00(AttachWork *o) {
     o->anim = 0;
-    o->lens = (void *)&D_006EA450;
+    o->lens = (void *)&g_KeLensDummy;
 }
 
 void KeLnsStretch_Draw(ParticleTimedDraw *arg, int flags)
@@ -393,7 +393,7 @@ void KeLnsStretch_Draw(ParticleTimedDraw *arg, int flags)
     float s;
     float a;
 
-    if (lens == (void *)&D_006EA450) {
+    if (lens == (void *)&g_KeLensDummy) {
         return;
     }
     if (w->anim == 0) {
@@ -447,7 +447,7 @@ void KeLnsAttach_SetShp(AttachWork *w, ShapeAnimation **p) {
 
 void func_00280168(AttachWork *o) {
     o->anim = 0;
-    o->lens = (void *)&D_006EA450;
+    o->lens = (void *)&g_KeLensDummy;
 }
 
 void KeLnsScale_Draw(ParticleTimedDraw *arg, int flags)
@@ -461,7 +461,7 @@ void KeLnsScale_Draw(ParticleTimedDraw *arg, int flags)
     float inv;
     float s;
 
-    if (lens == (void *)&D_006EA450) {
+    if (lens == (void *)&g_KeLensDummy) {
         return;
     }
     if (w->anim == 0) {
@@ -527,5 +527,5 @@ void KeLnsScale_Draw(ParticleTimedDraw *arg, int flags)
 
 void func_002803A8(AttachWork *o) {
     o->anim = 0;
-    o->lens = (void *)&D_006EA450;
+    o->lens = (void *)&g_KeLensDummy;
 }

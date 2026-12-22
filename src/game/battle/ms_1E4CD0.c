@@ -79,13 +79,13 @@ int func_001E4F20(int *out)
 
 int func_001E4F40(int unused)
 {
-    return D_003188B0;
+    return g_BtlGilAmount;
 }
 
 void func_001E4F50(void) {
 }
 
-extern u8 D_00319296[];
+extern u8 g_BtlBattleList[];
 
 u8 *MsGetBattleList(int mode, int *out) {
     int count = 0;
@@ -93,7 +93,7 @@ u8 *MsGetBattleList(int mode, int *out) {
     int i;
     int j;
     u8 id;
-    u8 *res = D_00319296;
+    u8 *res = g_BtlBattleList;
 
     switch (mode) {
     case 5:
@@ -114,7 +114,7 @@ u8 *MsGetBattleList(int mode, int *out) {
     case 16:
         for (i = 0; i < 7; i++) {
             BtlChr *c;
-            id = D_003192B5[i];
+            id = g_BtlParty[i];
             c = MsGetChr(id);
             if (id != 0xFF && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[count++] = id;
@@ -210,7 +210,7 @@ u8 *MsGetTargetList(int characterId, int *out) {
         }
         seen = 0;
         for (i = 0; i < 7; i++) {
-            u8 chr_id = D_003192B5[i];
+            u8 chr_id = g_BtlParty[i];
             if (chr_id != 0xFF && ((mask >> chr_id) & 1)) {
                 res[count] = chr_id;
                 seen |= 1 << chr_id;
@@ -348,7 +348,7 @@ u8 *MsGetTargetRandomList2(int arg, int *out)
         r = MsGetChr(id)->hitTargets;
     }
     if (out != 0) {
-        *out = D_0031942E;
+        *out = g_BtlRandomTargetCount;
     }
     return r;
 }
@@ -420,7 +420,7 @@ float MsLineSideDist(int mode, float *a, float *b, float *c) {
 
 int MsGetYoujinbouCom(void)
 {
-    return D_0031D274;
+    return g_SaveYoujinbouCom;
 }
 
 void MsAddYoujinbouCom(int delta)
@@ -430,12 +430,12 @@ void MsAddYoujinbouCom(int delta)
 
 int MsGetYoujinbouType(void)
 {
-    return D_0031D278;
+    return g_MsYoujinbouType;
 }
 
 void MsSetYoujinbouType(int v)
 {
-    D_0031D278 = v;
+    g_MsYoujinbouType = v;
 }
 
 int MsGetSummonEnergy(int id) {
@@ -635,7 +635,7 @@ int func_001E6280(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 }
 
 int Native_7004_BtlSetCenterScale(Actor *a, AtelOpState *u, ScriptCtx *c) {
-    D_00318804 = AtelPopStackFloat(a, c);
+    g_MsBtlCenterScale = AtelPopStackFloat(a, c);
     return 0;
 }
 
@@ -705,7 +705,7 @@ int Native_7011_BtlSetDebugCameraSleep(Actor *ctx, AtelOpState *unused, ScriptCt
 {
     int v = AtelPopStackInteger(ctx, arg);
 
-    D_0031731C = v & 1;
+    g_BtlDebugCameraSleepOn = v & 1;
     return 0;
 }
 
@@ -719,12 +719,12 @@ int func_001E6530(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 
 int Native_7014_BtlGetParsedCommand(void)
 {
-    return D_003192F8;
+    return g_BtlParsedCommand;
 }
 
 s8 Native_7005_BtlIsUnderwater(void)
 {
-    return D_003193EE;
+    return g_BtlUnderwater;
 }
 
 int Native_7015_DebugPrint(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
@@ -750,13 +750,13 @@ int Native_705f_DebugPrint(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
 
 int Native_7022_BtlSetFirstAttack(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
-    D_003193FC = AtelPopStackInteger(ctx, arg);
+    g_BtlFirstAttack = AtelPopStackInteger(ctx, arg);
     return 0;
 }
 
 s8 Native_70da_BtlGetFirstAttack(void)
 {
-    return D_003193FC;
+    return g_BtlFirstAttack;
 }
 
 int Native_7024_BtlGetBattleId(void)
@@ -814,7 +814,7 @@ int Native_7034_BtlSetEndForced(Actor *a, AtelOpState *u, ScriptCtx *c) {
 
 u8 Native_7035_BtlGetEndForced(void)
 {
-    return D_00319411;
+    return g_BtlEndForced;
 }
 
 int Native_703c_AtelRequestSystem(Actor *a, int *out, ScriptCtx *ctx) {
@@ -853,7 +853,7 @@ int Native_7097_AtelRequestSystem_Poll(int a, int *b) {
 
 int Native_703d_BtlCameraStateClear(void)
 {
-    D_00317304 = 0;
+    g_BtlCameraState = 0;
     return 0;
 }
 
@@ -920,7 +920,7 @@ int Native_703f_BtlRunEvent(Actor *a, int *out, ScriptCtx *ctx) {
     if (y < 0) {
         y = 0;
     }
-    if (D_0031732B != 0) {
+    if (g_BtlDebugTrace != 0) {
         func_002EF240(D_0056FB38, x);
     }
     r = MsAtelRequestCamera(y, 0xFF, x, 0xFFFF, 1, 2, a, &v);
@@ -1135,7 +1135,7 @@ void Native_7099_BtlSetPadOrientation(Actor *ctx, void *unused, ScriptCtx *arg)
 {
     int v = AtelPopStackInteger(ctx, arg);
 
-    D_003193ED = v & 3;
+    g_MsBattleCursorType = v & 3;
 }
 
 int Native_70a0_BtlSetSpCameraOn(Actor *a, AtelOpState *u, ScriptCtx *c) {
@@ -1153,7 +1153,7 @@ void Native_70a2_RegMotionRead(Actor *ctx, int *out, ScriptCtx *arg)
 }
 
 int Native_70a2_RegMotionRead_Poll(void) {
-    return D_003193EF != 0 ? 5 : 0;
+    return g_BtlRegMotionFlag != 0 ? 5 : 0;
 }
 
 int Native_70a4_ChnSystemMgrpReset(void) {
@@ -1181,12 +1181,12 @@ int Native_70a5_BtlSetMapCenter(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 
 void Native_70a6_BtlSetEscapeRule(Actor *ctx, void *unused, ScriptCtx *arg)
 {
-    D_0031941F = AtelPopStackInteger(ctx, arg);
+    g_BtlEscapeRule = AtelPopStackInteger(ctx, arg);
 }
 
 void Native_70b8_BtlSetMenuSkipOn(Actor *ctx, void *unused, ScriptCtx *arg)
 {
-    D_00319420 = AtelPopStackInteger(ctx, arg);
+    g_BtlMenuSkipOn = AtelPopStackInteger(ctx, arg);
 }
 
 int Native_70af_GetVoiceEventFlag(void) {
@@ -1248,7 +1248,7 @@ int Native_70e3_BtlAllocMemory(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 }
 
 s8 Native_7101_BtlGetDebugFull(void) {
-    return D_00317325;
+    return g_BtlDebugFull;
 }
 
 void func_001E7848(Actor *ctx, void *unused, ScriptCtx *arg)
@@ -1257,23 +1257,23 @@ void func_001E7848(Actor *ctx, void *unused, ScriptCtx *arg)
 }
 
 int Native_7113_BtlSetStealRule(void) {
-    D_00319405 = 1;
+    g_BtlBattleType = 1;
     return 0;
 }
 
 int Native_7114_BtlSetStealRule(void) {
-    D_00319405 = 2;
+    g_BtlBattleType = 2;
     return 0;
 }
 
 void Native_7118_BtlSetNoSummonReturn(Actor *ctx, void *unused, ScriptCtx *arg)
 {
-    D_00319431 = AtelPopStackInteger(ctx, arg);
+    g_BtlNoSummonReturn = AtelPopStackInteger(ctx, arg);
 }
 
 void Native_7119_BtlSetCounterOn(Actor *ctx, void *unused, ScriptCtx *arg)
 {
-    D_00319432 = AtelPopStackInteger(ctx, arg);
+    g_BtlCounterOn = AtelPopStackInteger(ctx, arg);
 }
 
 void Native_711c_BtlSetEndEffect(Actor *ctx, void *unused, ScriptCtx *arg)
@@ -1339,7 +1339,7 @@ int Native_7016_ActorQueueMotion(Actor *a, void *op, ScriptCtx *ctx) {
     if (id != 0xFF && c->fB3 == 0) {
         MsTerminateMotion(c);
         c->fB2 = motion;
-        if (D_0031732B != 0) {
+        if (g_BtlDebugTrace != 0) {
             func_002EF240(D_0056FBB0, id, motion, c->fF2, c->fF3);
         }
     }

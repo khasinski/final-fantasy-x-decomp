@@ -48,14 +48,14 @@ int MsGetExcelDataNum(ExcelTable *table, int i) {
 }
 
 void MsBtlInitItemMem(void) {
-    D_006625E0 = 0;
+    g_BtlItemMem = 0;
     btl_ply_win = 0;
 }
 
 void MsBtlGetItemMem(void) {
-    D_006625E0 = user_malloc(31 * sizeof(*D_006625E0), 5, D_0056E430, -1);
-    if (D_006625E0) {
-        MsStructClear(D_006625E0, 31 * sizeof(*D_006625E0));
+    g_BtlItemMem = user_malloc(31 * sizeof(*g_BtlItemMem), 5, D_0056E430, -1);
+    if (g_BtlItemMem) {
+        MsStructClear(g_BtlItemMem, 31 * sizeof(*g_BtlItemMem));
     }
     btl_ply_win = user_malloc(31 * sizeof(*btl_ply_win), 5, D_0056E440, -1);
     if (btl_ply_win) {
@@ -64,9 +64,9 @@ void MsBtlGetItemMem(void) {
 }
 
 void MsBtlFreeItemMem(void) {
-    if (D_006625E0 != 0) {
-        user_free(D_006625E0, 5);
-        D_006625E0 = 0;
+    if (g_BtlItemMem != 0) {
+        user_free(g_BtlItemMem, 5);
+        g_BtlItemMem = 0;
     }
     if (btl_ply_win != 0) {
         user_free(btl_ply_win, 5);
@@ -126,7 +126,7 @@ void MsCheckStatus(void) {
     }
 }
 
-extern PlayerCommandData D_00662580;
+extern PlayerCommandData g_MsPlayerCommandData;
 void MsSetRamChrParam(int id);
 int MsSetChrImageDamageAttack(void *c);
 void MsSetRamChrAbility(int id, BtlChr *chr);
@@ -141,7 +141,7 @@ void MsSetRamChrData(void)
     BtlChr *c;
     BtlChr *w;
 
-    MsStructClear(&D_00662580, sizeof(D_00662580));
+    MsStructClear(&g_MsPlayerCommandData, sizeof(g_MsPlayerCommandData));
     for (i = 0; i < 0x5D; i++) {
         int a;
         int b;
@@ -252,7 +252,7 @@ void MsSetRamChrData(void)
         w->fD = 0xF;
     }
     for (i = 0; i < 3; i++) {
-        u8 id = D_0031D228[i];
+        u8 id = g_SaveInParty[i];
         if (id != 0xFF) {
             c = MsGetChr(id);
             c->battlePosition.index = i;
@@ -262,13 +262,13 @@ void MsSetRamChrData(void)
                 c->fB8 = i;
             }
         }
-        D_003192B5[i] = id;
+        g_BtlParty[i] = id;
     }
     for (; i < 7; i++) {
-        D_003192B5[i] = 0xFF;
+        g_BtlParty[i] = 0xFF;
     }
     for (i = 0; i < 0x11; i++) {
-        D_003192C3[i] = _ram_D_003194D0[offsetof(SaveData, party.reserve) + i];
+        g_MsPartyReserveList[i] = _ram_D_003194D0[offsetof(SaveData, party.reserve) + i];
     }
     for (i = 0; i < 0x12; i++) {
         c = MsGetChr(i);
@@ -559,7 +559,7 @@ void MsSetRamChr(int unused, int id)
         {
             register s32 off __asm__("$2") = id * sizeof(BtlItemSlot); /* DEBT(REG): compute the item offset in v0 before loading the slot. */
             u16 c3000 = 0x3000;
-            r5 = (u32)D_006625E0;
+            r5 = (u32)g_BtlItemMem;
             params->statusFlags = 0;
             params->statusFlags2 = 0;
             params->f386 = c3000;
@@ -681,7 +681,7 @@ void MsSetRamChr(int unused, int id)
                 BtlItemSlot *src;
                 r5 = m48->itemsOffset;
                 src = (BtlItemSlot *)((u8 *)m48 + (s32)r5);
-                dst = &D_006625E0[id];
+                dst = &g_BtlItemMem[id];
                 *dst = *src;
                 c->items = dst;
             }

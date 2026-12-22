@@ -14,7 +14,7 @@ struct W3Sub {
     float matrix[16];
     float center[4];
     float extent, width, depth;
-    float f6C;       /* saved/restored through D_0065FD30 */
+    float f6C;       /* saved/restored through g_GuideSavedLimit */
     u8 *walkBits; /* 64 by 64 map cells, one bit per cell */
     int frame;
     u8 pad78[8];
@@ -69,11 +69,11 @@ void func_001921D8(void);
 void rcbgSetUnitMatrix(float *m);
 
 /* ======== 0x1AAxxx: camera/shake state (DEBT(NAME): guesses) ======== */
-extern float D_00317128;
-extern float D_0065FDF0;
-extern u_long128 D_0065FE00;
-extern u_long128 D_0065FE10;
-extern V2Vec4 D_0065FE20;
+extern float g_MsEffectCameraDepth;
+extern float g_MsEffectCameraRoll;
+extern u_long128 g_MsEffectCameraEye;
+extern u_long128 g_MsEffectCameraLookAt;
+extern V2Vec4 g_MsEffectCameraUp;
 
 
 struct R2Obj1A44;
@@ -84,10 +84,10 @@ void func_00198730(struct R2ObjA8 *o);
 void rcbgPSimGetPos(struct R2ObjA8 *o, int which, void *dst);
 
 /* ======== 0x19A8xx: matrices ======== */
-extern float D_00313890[16];
+extern float g_RcbgViewWorldMatrix[16];
 #ifndef FFX_T2_H
-extern float D_003138D0[16];
-extern float D_00313950[16];
+extern float g_RcbgScreenWorldMatrix[16];
+extern float g_RcbgClipWorldMatrix[16];
 #endif
 
 /* ======== 0x19D8xx ======== */
@@ -163,7 +163,7 @@ void func_001A0B38(void *p);
 /* ======== 0x1A2400: GS draw block (DEBT(NAME): guesses) ======== */
 typedef struct V2GsSub {
     int w00;
-    int p04;       /* buffer address (D_00303550) */
+    int p04;       /* buffer address (g_SgPacketPtr) */
     u8 b08;
     u8 pad09[0xF];
     u8 c18[4];     /* rgba */
@@ -207,13 +207,13 @@ int func_002F2130(int c); /* tolower */
 
 /* ======== 0x17A1xx: debug dumps ======== */
 /* printf (func_002EF240) is called without a prototype here: these callers evaluate the arguments in K&R order. DEBT(TYPE) */
-extern char D_0056C3E8[]; /* "%f " style format */
-extern char D_0056C3F0[]; /* "\n" */
+extern char g_YiMatrixElemFmt[]; /* "%f " style format */
+extern char g_YiDumpMatrixNewlineStr[]; /* "\n" */
 
-extern char D_0056C3F8[];
-extern char D_0056C408[];
+extern char g_YiDumpVu1AddrFmt[];
+extern char g_YiDumpVu1WordFmt[];
 extern char D_0056C410[];
-extern char D_0056C418[];
+extern char g_YiDumpVu1CodeFmt[];
 
 void Ch_SetSpecularAlpha(Chr *chr, float f, int b);
 int MsSetChrTransparent(int id, float f, int b);

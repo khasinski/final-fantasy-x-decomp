@@ -194,7 +194,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     *(u32 *)pkt = i + dmaEnd;
     FlushCache(0);
     ((void (*)(int, int))func_002DA610)(0, 0);
-    sceDmaSend(D_003F395C, pkt);
+    sceDmaSend(g_OpDmaGif, pkt);
     ((void (*)(int, int))func_002DA610)(0, 0);
 }
 
@@ -225,10 +225,10 @@ void func_002B37B8(void) {
 
 void ops_init_spr(void)
 {
-    D_00703F20.address[0] = 0x70000000;
-    D_00764130.address[0] = 0x70004000;
-    D_004F3F80 = 0;
-    D_004F4110 = 0;
+    g_OpScratchStack.address[0] = 0x70000000;
+    g_OpSprTailStack.address[0] = 0x70004000;
+    g_OpScratchStackIdx = 0;
+    g_OpSprTailTop = 0;
 }
 
 void func_002B37F0(void) {
@@ -243,7 +243,7 @@ typedef struct OpPadState {
 } OpPadState;
 
 
-extern OpPadState D_00551CA8[];
+extern OpPadState g_OpPadState[];
 
 void op_pad_set(int pad, int unused_arg, u16 in)
 {
@@ -251,8 +251,8 @@ void op_pad_set(int pad, int unused_arg, u16 in)
     HwRegs2008250 *hw = &D_2008250;
     OpPadState *p;
 
-    if (D_007649A0 != 0) {
-        p = &D_00551CA8[pad];
+    if (g_OpDebugMode != 0) {
+        p = &g_OpPadState[pad];
         if (hw->b8 == 0) {
             in = 0;
         }
@@ -274,16 +274,16 @@ void op_pad_set(int pad, int unused_arg, u16 in)
 void func_002EA328(int) __attribute__((noreturn));
 
 void *op_spr_alloc(s32 a) {
-    s32 idx = D_004F3F80;
+    s32 idx = g_OpScratchStackIdx;
     s32 v6;
     s32 v7;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = D_00703F20.address[idx];
+        v6 = g_OpScratchStack.address[idx];
         v7 = v6 + a;
-        if (v7 <= (s32)D_00764130.address[D_004F4110]) {
+        if (v7 <= (s32)g_OpSprTailStack.address[g_OpSprTailTop]) {
             idx++;
-            D_004F3F80 = idx;
-            D_00703F20.address[idx] = v7;
+            g_OpScratchStackIdx = idx;
+            g_OpScratchStack.address[idx] = v7;
             return (void *)v6;
         }
     }
@@ -294,16 +294,16 @@ void *op_spr_alloc(s32 a) {
 }
 
 s32 op_spr_alloc_tail(s32 arg0) {
-    s32 idx = D_004F4110;
+    s32 idx = g_OpSprTailTop;
     s32 v6;
     s32 v4;
     if (idx < OP_SCRATCH_DEPTH - 1) {
-        v6 = D_00764130.address[idx];
+        v6 = g_OpSprTailStack.address[idx];
         v4 = v6 - arg0;
-        if (v4 >= (s32)D_00703F20.address[idx]) {
+        if (v4 >= (s32)g_OpScratchStack.address[idx]) {
             idx++;
-            D_004F4110 = idx;
-            D_00764130.address[idx] = v6;
+            g_OpSprTailTop = idx;
+            g_OpSprTailStack.address[idx] = v6;
             return v4;
         }
     }
@@ -312,12 +312,12 @@ s32 op_spr_alloc_tail(s32 arg0) {
 }
 
 void op_spr_free(s32 n) {
-    s32 idx = D_004F3F80;
+    s32 idx = g_OpScratchStackIdx;
     s32 prev;
     if (idx > 0) {
         prev = idx - 1;
-        if ((s32)(D_00703F20.address[idx] - D_00703F20.address[prev]) == n) {
-            D_004F3F80 = prev;
+        if ((s32)(g_OpScratchStack.address[idx] - g_OpScratchStack.address[prev]) == n) {
+            g_OpScratchStackIdx = prev;
             return;
         }
     }
@@ -329,12 +329,12 @@ void op_spr_free(s32 n) {
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-managed return address. */
 void op_spr_free_tail(s32 n) {
-    s32 idx = D_004F4110;
+    s32 idx = g_OpSprTailTop;
     s32 prev;
     if (idx > 0) {
         prev = idx - 1;
-        if ((s32)(D_00764130.address[prev] - D_00764130.address[idx]) == n) {
-            D_004F4110 = prev;
+        if ((s32)(g_OpSprTailStack.address[prev] - g_OpSprTailStack.address[idx]) == n) {
+            g_OpSprTailTop = prev;
             return;
         }
     }
@@ -344,14 +344,14 @@ void op_spr_free_tail(s32 n) {
 }
 
 s32 op_spr_check_tail(s32 arg0) {
-    if (arg0 + (s32)&D_00703F20 > (s32)D_00764130.address[D_004F4110 + 1]) {
+    if (arg0 + (s32)&g_OpScratchStack > (s32)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
         return -1;
     }
     return 0;
 }
 
 s32 op_spr_check(s32 arg0) {
-    if ((s32)&D_00764130 - arg0 < (s32)D_00703F20.address[D_004F3F80 + 1]) {
+    if ((s32)&g_OpSprTailStack - arg0 < (s32)g_OpScratchStack.address[g_OpScratchStackIdx + 1]) {
         return -1;
     }
     return 0;
@@ -360,10 +360,10 @@ s32 op_spr_check(s32 arg0) {
 void func_002B3B48(const char *path, void *buffer)
 {
     s8 saved;
-    saved = D_00764990.mode15;
-    D_00764990.mode15 = 1;
+    saved = g_OpRuntimeState.mode15;
+    g_OpRuntimeState.mode15 = 1;
     op_file_read(path, buffer);
-    D_00764990.mode15 = saved;
+    g_OpRuntimeState.mode15 = saved;
 }
 
 extern char D_00575BC0[];
@@ -375,7 +375,7 @@ int op_file_read(const char *path, void *buffer)
     int fd;
     int size;
 
-    if (D_00764990.mirror == 0 || D_00764990.mode15 == 0) {
+    if (g_OpRuntimeState.mirror == 0 || g_OpRuntimeState.mode15 == 0) {
         return 0;
     }
     fd = sceOpen((int)path, 1);
@@ -400,7 +400,7 @@ int op_debug_file_size_get(int a)
     int fd;
     int size;
 
-    if (D_007649A0 == 0) {
+    if (g_OpDebugMode == 0) {
         return 0;
     }
     fd = sceOpen(a, 1);
@@ -721,105 +721,105 @@ void op_num(const char *fmt, ...)
         "addiu $29, $29, 0x10\n"
         "2:\n\t"
         ".set reorder"
-        : : "r"(&D_00764990) : "$2", "memory");
+        : : "r"(&g_OpRuntimeState) : "$2", "memory");
 }
 
 void func_002B4220(s32 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_20662E8(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_20662E8(a);
     }
 }
 
 void func_002B4280(s32 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_20663D0(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_20663D0(a);
     }
 }
 
 void func_002B42E0(s32 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_2066450(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_2066450(a);
     }
 }
 
 void func_002B4340(void) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_2066460();
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_2066460();
     }
 }
 
 void op_num_xy_set(s32 a, s32 b) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_20675D8(a, b);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_20675D8(a, b);
     }
 }
 
 void func_002B4400(s32 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_2067610(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_2067610(a);
     }
 }
 
 void func_002B4460(s32 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_2067700(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_2067700(a);
     }
 }
 
 void func_002B44C0(s32 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_2067808(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_2067808(a);
     }
 }
 
 void func_002B4520(s32 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_20679D8(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_20679D8(a);
     }
 }
 
 void func_002B4580(s8 a) {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_20675F0(a);
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_20675F0(a);
     }
 }
 
 void func_002B45E0(void)
 {
-    if (D_00764990.primary) {
+    if (g_OpRuntimeState.primary) {
         func_2067600();
     }
-    if (D_00764990.mirror) {
+    if (g_OpRuntimeState.mirror) {
         func_2067600();
     }
 }

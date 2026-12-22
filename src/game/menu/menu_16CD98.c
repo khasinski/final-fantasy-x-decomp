@@ -453,7 +453,7 @@ int KernelSaveCommand_3071(int chr) {
     return MsGetSaveCommand(chr, 0x3071);
 }
 
-/* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (D_0030E0C0[i]). */
+/* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (g_KernelSlotRecords[i]). */
 
 int KernelSaveCommand_3072(int chr) {
     return MsGetSaveCommand(chr, 0x3072);

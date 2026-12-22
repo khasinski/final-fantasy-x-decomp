@@ -73,12 +73,12 @@ void pppChrSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
     float m[4][4];
 
     sceVu0UnitMatrix(m);
-    m[0][0] = D_006A3BB0.x + D_006A3BB0.x * k->factor;
+    m[0][0] = g_pppChrScale.x + g_pppChrScale.x * k->factor;
     if (k->limit < m[0][0]) {
         m[0][0] = k->limit;
     }
     m[2][2] = m[0][0];
-    m[1][1] = D_006A3BB0.y + D_006A3BB0.y * k->factor;
+    m[1][1] = g_pppChrScale.y + g_pppChrScale.y * k->factor;
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
@@ -90,7 +90,7 @@ void pppChrSclXZMatrix(ScriptWork *o, ParticleScaleKey *k)
     float m[4][4];
 
     sceVu0UnitMatrix(m);
-    m[0][0] = D_006A3BB0.x + D_006A3BB0.x * k->factor;
+    m[0][0] = g_pppChrScale.x + g_pppChrScale.x * k->factor;
     if (k->limit < m[0][0]) {
         m[0][0] = k->limit;
     }
@@ -98,14 +98,14 @@ void pppChrSclXZMatrix(ScriptWork *o, ParticleScaleKey *k)
     sceVu0MulMatrix(o->m10, m, o->m10);
 }
 
-extern float D_006A3BB4;
+extern float g_pppChrScaleY;
 
 void pppChrSclYMatrix(ScriptWork *o, ParticleScaleKey *k)
 {
     float m[4][4];
 
     sceVu0UnitMatrix(m);
-    m[1][1] = D_006A3BB4 + D_006A3BB4 * k->factor;
+    m[1][1] = g_pppChrScaleY + g_pppChrScaleY * k->factor;
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
@@ -117,7 +117,7 @@ void pppChrYSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
     float m[4][4];
 
     sceVu0UnitMatrix(m);
-    m[1][1] = D_006A3BB4 + D_006A3BB4 * k->factor;
+    m[1][1] = g_pppChrScaleY + g_pppChrScaleY * k->factor;
     if (k->limit < m[1][1]) {
         m[1][1] = k->limit;
     }
@@ -130,7 +130,7 @@ void pppChrXSclXYZMatrix(ScriptWork *o, ParticleScaleKey *k)
     float m[4][4];
 
     sceVu0UnitMatrix(m);
-    m[0][0] = D_006A3BB0.x + D_006A3BB0.x * k->factor;
+    m[0][0] = g_pppChrScale.x + g_pppChrScale.x * k->factor;
     if (k->limit < m[0][0]) {
         m[0][0] = k->limit;
     }
@@ -247,10 +247,10 @@ void pppDrawMdlDraw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.specular = ppvMng->specular;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
     draw.textureOffsets.packed = 0;
@@ -282,13 +282,13 @@ void pppDrawMdlSemiDraw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ct
     draw.specular = ppvMng->specular;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
     draw.x40 = 0;
     draw.secondMatrix = draw.matrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
     D_006A3BCC = op1_md_draw(mdl, &draw);
@@ -331,10 +331,10 @@ void pppDrawMdlTsDraw(ScriptWork *base, const ParticleModelUv *param, T6_PrEnt *
     draw.specular = ppvMng->specular;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
-    draw.workBuffer = D_00303550;
+    draw.workBuffer = g_SgPacketPtr;
     draw.matrix = base->m50;
-    draw.lightColors = D_006A3B70.vectors;
-    draw.lightPositions = D_006A3B30.vectors;
+    draw.lightColors = g_pppLightColors.vectors;
+    draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
     draw.packet = D_006A3BCC;
     draw.textureOffsets.packed = 0;
@@ -371,7 +371,7 @@ void pppDrawShape0(u8 *base, u8 *k, T6_PrEnt *ctx)
     if (*(u32 *)(k + 4) == 0xFFFF) {
         return;
     }
-    entry = D_006A3924->tbl + *(u32 *)(k + 4);
+    entry = g_PppCurrentHeapMgr->tbl + *(u32 *)(k + 4);
     shapeWork.draw.secondMatrix = base + 0x50;
     shapeWork.draw.matrix = base + 0x50;
     shapeWork.draw.flags = 0x80;

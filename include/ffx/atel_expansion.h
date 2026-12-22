@@ -137,8 +137,8 @@ void TOSwapInternationalEnvInit(int v);
 int TOSwapInternationalEnvExec(void);
 void TkSetMessageSpeed(int a, float f);
 int func_00138220(void);
-extern AtelCallbackQueue D_0058CF48[ATEL_QUEUE_COUNT];
-extern char D_0056A510[];
+extern AtelCallbackQueue g_AtelCallbackQueues[ATEL_QUEUE_COUNT];
+extern char g_AtelCallbackQueDefaultName[];
 
 
 extern char D_0056A400[];
@@ -151,10 +151,10 @@ char *AtelGetSummonNameforFinalBattleSelector(int i);
 
 extern int D_0058D1E0;
 extern float D_0058D1E4;
-extern float D_0058D1E8;
-extern char D_0056A520[];
-extern char D_0056A518[];
-extern char D_0030B2C0[];
+extern float g_AtelSnd3dVolumeDiffRatio;
+extern char g_AtelBuildDateStringB[];
+extern char g_AtelCallbackQueNoneName[];
+extern char g_AtelSaveEventHostPath[];
 extern Snd3dWork D_0058D1F0[ATEL_SOUND_SLOTS];
 void AtelMapLoad(int v);
 void AtelMapLoadBtl(int v);
@@ -169,8 +169,8 @@ int func_2058460(char *name);
 int func_2058630(int handle);
 void func_20585B8(int h, void *buf, int size);
 
-extern char D_0056A538[];
-extern char D_0056A588[];
+extern char g_AtelMsgLoadFieldParticleWarn[];
+extern char g_AtelMsgLoadBtlFieldParticleWarn[];
 int func_002EF240(const char *fmt, ...);
 int yiLoadFieldParticleNo(int v);
 int yiLoadBattleFieldParticleNo(int v);
@@ -207,51 +207,51 @@ int MsSetSaveCommandMenuPanel(int a, int b);
 int func_002F0008(char *buf, const char *fmt, ...);
 void AtelPs2DebugString2(char *s);
 void FFXSetLang(int v);
-extern char D_0056A628[];
-extern char D_0056A638[];
-extern float D_0058D448[2];
+extern char g_AtelDebugPs2DecFmt[];
+extern char g_AtelDebugPs2HexFmt[];
+extern float g_TkMessageSpeed[2];
 
 extern u32 D_0058E440;
-extern u32 D_0058E488;
-extern u32 D_0058E448[16];
-extern char D_0056A688[];
-extern int D_0058E434;
-extern int D_0058E438;
-extern int D_0058E43C;
+extern u32 g_AtelBindMaskUnion;
+extern u32 g_AtelBindMask[16];
+extern char g_AtelVersionString[];
+extern int g_AtelBattleEndMovieFadeoutTime;
+extern int g_AtelBattleEndMovieFadeoutFrames;
+extern int g_AtelBattleEndMovieFadeoutWait;
 extern int D_0058E940;
-extern int D_0058E948[];
-extern int D_0058E968[];
-extern u32 D_0058E424;
+extern int g_AtelSepQueueIds[];
+extern int g_AtelSepQueueFades[];
+extern u32 g_AtelEffectFlags2;
 typedef void (*AtelEventHook)(void);
 void AtelRegistEventHooks(AtelEventHook a, AtelEventHook b);
-extern AtelEventHook D_0058E934;
-extern AtelEventHook D_0058E938;
+extern AtelEventHook g_AtelEventHookA;
+extern AtelEventHook g_AtelEventHookB;
 
-extern s8 D_0058E931;
+extern s8 g_AtelInWater;
 extern int D_0058E408;
 extern u8 D_0058E932;
-extern s8 D_0058E930;
+extern s8 g_AtelMenuExecStatus;
 
-extern char D_0056A5E0[];
+extern char g_AtelMsgCopyToSaveRam[];
 extern char D_0056A5F8[];
 void TkCdRead(s32 group, s32 index, void *buffer);
 
 void Sg_LightGetColor(int i, void *v);
 void Sg_LightGetDir(int i, float *v);
-extern float D_0058E5C0[4];
-extern float D_0058E5D0[4];
-extern float D_0058E5E0[4];
-extern float D_0058E5F0[4];
-extern float D_0058E600[4];
-extern float D_0058E610[4];
-extern float D_0058E620[4];
-extern char D_0056A650[];
-extern char D_0056A658[];
-extern char D_0056A660[];
-extern char D_0056A668[];
-extern char D_0056A670[];
-extern char D_0056A678[];
-extern char D_0056A680[];
+extern float g_AtelSavedLightColor0[4];
+extern float g_AtelSavedLightColor1[4];
+extern float g_AtelSavedLightColor2[4];
+extern float g_AtelSavedLightColor3[4];
+extern float g_AtelSavedLightDir0[4];
+extern float g_AtelSavedLightDir1[4];
+extern float g_AtelSavedLightDir2[4];
+extern char g_AtelSavedLightColor0Label[];
+extern char g_AtelSavedLightColor1Label[];
+extern char g_AtelSavedLightColor2Label[];
+extern char g_AtelSavedAmbientColorLabel[];
+extern char g_AtelSavedLightDir0Label[];
+extern char g_AtelSavedLightDir1Label[];
+extern char g_AtelSavedLightDir2Label[];
 
 extern int D_00325A34;
 extern int D_003258F4;
@@ -268,7 +268,7 @@ extern int D_0032631C;
 void op_et_bindeff2_off(Chr *key);
 
 
-extern u32 D_0058E93C;
+extern u32 g_AtelPlayTimeFrames;
 
 /* Optional ATEL header. Offsets are relative to the start of the script. */
 typedef struct AtelExpansion {
@@ -287,16 +287,16 @@ typedef struct AtelExpansionExtra {
     float guideRotations[1];
 } AtelExpansionExtra;
 
-extern char D_0056A6A0[];
+extern char g_AtelBinHdrExpandName[];
 
 AtelExpansion *AtelGetBinHdrExpand(ScrBlobQ *p);
 AtelExpansionExtra *AtelGetBinHdrExpandExtra(ScrBlobQ *p);
 float AtelGetBinHdrExpandGuideAng(ScrBlobQ *p);
 
-extern int D_0058E40C;
-extern int D_0058E410;
-extern int D_0058E414;
-extern char D_0030B900[];
+extern int g_AtelMotionRequestKeyA;
+extern int g_AtelMotionRequestKeyB;
+extern int g_AtelMotionRequestResult;
+extern char g_AtelBinHdrExpandListEmpty[];
 
 int yiBattleMapRead(int a, int b);
 int yiFieldMapRead(int a, int b);
@@ -324,16 +324,16 @@ char *AtelGetTextEntryString(AtelTextEntry *p, int i);
 char *AtelGetTextEntryAltString(AtelTextEntry *p, int i);
 int AtelGetTextEntryOptions(AtelTextEntry *p, int i);
 
-extern EvGameState D_0058D450[];
+extern EvGameState g_AtelCtrlWorks[];
 
 
 extern u16 D_0058E988;
-extern u16 D_0058E98A;
+extern u16 g_AtelPadHeld2;
 extern u16 D_0058E98C;
 extern u16 D_0058E98E;
 extern u16 D_0058E990;
 extern u16 D_0058E992;
-extern int D_0058E994;
+extern int g_AtelErrorCount;
 /* The actor buffer stores full actors, backgrounds, lines, event lines and
    namespace-only records in that order. Each group uses a different prefix. */
 #define ATEL_ACTOR_BYTES ((int)sizeof(Actor))
@@ -342,15 +342,15 @@ extern int D_0058E994;
 #define ATEL_EVENT_LINE_BYTES ((int)(offsetof(Actor, work.compact.extraPool) + sizeof(AtelExtraSignalPool *)))
 #define ATEL_NAMESPACE_BYTES ((int)offsetof(Actor, h30))
 
-extern Actor *D_0058E99C;
+extern Actor *g_AtelBasicWorkCacheActor;
 char *Msg_Get(int a, int b, int c);
 
-extern AtelMessageWindow D_0058E630[][8];
+extern AtelMessageWindow g_AtelMesWinWorks[][8];
 extern char D_0030B8C0[];
 
 int AtelGetMenuExecStatus(void);
 
-extern char D_0030B908[];
+extern char g_AtelBinHdrCamInfoDefault[];
 CamInfo *AtelGetBinHdrCamInfo(ScrBlobQ *p, int k);
 
 void AtelSetSystemEntry(Actor *a, int b, int i, int v);
@@ -364,9 +364,9 @@ void Sg_FadeOut(int v);
 void Sg_FadeOutW(int v);
 void AtelCallEventHookA(void);
 
-extern char D_0056A6A8[];
-extern char D_0056A6E0[];
-extern char D_0056A6C0[];
+extern char g_AtelMapIndexNoneFmt[];
+extern char g_AtelMapIndexDefaultFmt[];
+extern char g_AtelMapIndexCountryFmt[];
 int AtelGetMapIndex(ScrBlobQ *p, int i);
 
 int func_0013B068(Actor *a);
@@ -443,8 +443,8 @@ void AtelExecCtrlEvent(EvGameState *w);
 
 void Atel_StartMoveBlock(Actor *a, int p, int q, int h);
 
-extern char D_0056A860[];
-extern char D_0056A878[];
+extern char g_AtelPopStackFloatFmt[];
+extern char g_AtelStackIdPcFmt[];
 int Script_Run(Actor *a, int c, int d);
 void AtelDecodeSignal(int i, int v);
 void AtelExecInitFunc(EvGameState *p);
@@ -541,7 +541,7 @@ int AtelGetMyWorkSize(int id);
 void AtelClearActorLocalVars(Actor *a);
 void AtelSetMyWorkAdrs(int id, char *vars);
 
-extern int D_0058E3DC;
+extern int g_AtelCurActorIndex;
 int AtelRequestMapCamera(ScrBlobQ *a);
 void Atel_FreeLineSignals(Actor *a);
 void Atel_ResetLineTable(Actor *a);

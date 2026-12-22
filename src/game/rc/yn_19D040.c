@@ -83,17 +83,17 @@ float *Yn_SeaGetPos(void)
 
 void Yn_SeaSetMatrix(void *a)
 {
-    sceVu0CopyMatrix(&D_0065FD40, a);
+    sceVu0CopyMatrix(&g_YnSeaMatrix, a);
 }
 
 void Yn_SeaResetMatrix(void)
 {
-    sceVu0UnitMatrix(&D_0065FD40);
+    sceVu0UnitMatrix(&g_YnSeaMatrix);
 }
 
 struct W3Whole *Yn_SeaGetMatrix(void)
 {
-    return &D_0065FD40;
+    return &g_YnSeaMatrix;
 }
 
 void Yn_SeaSetUvSpd(float x, float y)

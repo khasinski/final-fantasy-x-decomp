@@ -66,11 +66,11 @@ ScriptSpline *MsAtelGetSpline(Actor *a, int i)
     ScriptSpline *rec;
 
     if ((u32)i < 2) {
-        rec = &D_0058F9F0[i].path;
-        if (D_0058F9E0[i] < 3) {
+        rec = &g_BtlSplineBuf[i].path;
+        if (g_BtlSplineCounts[i] < 3) {
             return 0;
         }
-        rec->count = D_0058F9E0[i];
+        rec->count = g_BtlSplineCounts[i];
     } else {
         rec = AtelGetRealVarAdrs(a, i);
     }
@@ -139,15 +139,15 @@ int Native_604b_CamPathAddFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 void MsSplineInit(void)
 {
-    D_0058F9E0[0] = 0;
-    D_0058F9E0[1] = 0;
+    g_BtlSplineCounts[0] = 0;
+    g_BtlSplineCounts[1] = 0;
 }
 
 void MsSplineSet(int h, int which)
 {
     if (MsCameraGetID(h) == h) {
         which &= 1;
-        D_0058F9E0[which] = 0;
+        g_BtlSplineCounts[which] = 0;
     }
 }
 
@@ -155,10 +155,10 @@ void MsSplineRegist(int h, int which) {
     int cur = MsCameraGetID(h);
     if (cur == h) {
         which &= 1;
-        if (D_0058F9E0[which] < 32) {
+        if (g_BtlSplineCounts[which] < 32) {
             int i;
-            float *dst = D_0058F9F0[which].slots[++D_0058F9E0[which]];
-            MsCameraState *u = &D_00314840[(u8)cur];
+            float *dst = g_BtlSplineBuf[which].slots[++g_BtlSplineCounts[which]];
+            MsCameraState *u = &g_MsCameras[(u8)cur];
             float *src = u->rec[which].v50;
             for (i = 0; i < 3; i++) {
                 dst[i] = src[i];

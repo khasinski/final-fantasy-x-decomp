@@ -7,7 +7,7 @@
 #include "ffx/battle_fx_ext.h"
 
 /* Linker alias for D_003172F0.inventory.equipment returned by MsGetSaveWeaponList. */
-extern u16 D_00318F46[];
+extern u16 g_BtlWeaponList[];
 
 int MsSetSaveCommandUse(int id, int cmd, int on) {
     if ((cmd >> 12) == 3 && id < 18) {
@@ -17,7 +17,7 @@ int MsSetSaveCommandUse(int id, int cmd, int on) {
         int m;
         cmd &= 0xFFF;
         i = cmd / 16;
-        p = &D_0031F504[id];
+        p = &g_SaveCommandUse[id];
         cmd &= 15;
         inv = (1 << cmd) ^ 0xFFFF;
         m = 1 << cmd;
@@ -38,7 +38,7 @@ int MsGetSaveCommandUse(int id, int cmd) {
         int m;
         cmd &= 0xFFF;
         i = cmd / 16;
-        p = &D_0031F504[id];
+        p = &g_SaveCommandUse[id];
         cmd &= 15;
         m = 1 << cmd;
         if (p->bits[i] & m) {
@@ -65,7 +65,7 @@ u16 *MsSaveItemTypeBuffer(int *n) {
     if (n != 0) {
         *n = 0x70;
     }
-    return D_0031D39C;
+    return g_SaveItemIds;
 }
 
 void MsSetItemCheck(int n, u16 *bits) {
@@ -79,7 +79,7 @@ u8 *MsSaveItemNumBuffer(int *n) {
     if (n != 0) {
         *n = 0x70;
     }
-    return D_0031D59C;
+    return g_SaveItemCounts;
 }
 
 void MsSetItemWindow(void);
@@ -179,11 +179,11 @@ void MsSetUseItem(int vArg) {
 }
 
 u16 *MsGetItemCheck(void) {
-    return D_0031D69C;
+    return g_SaveItemCheck;
 }
 
 u16 *MsGetSaveItemUse(void) {
-    return D_0031D6BC;
+    return g_SaveItemUse;
 }
 
 SaveEquipment *MsGetSaveWeapon(int id, s32 *name_out) {
@@ -333,7 +333,7 @@ u16 *MsGetSaveWeaponList(int chr, int kind, int unequipped, int *out) {
     if (out != 0) {
         *out = n;
     }
-    return D_00318F46;
+    return g_BtlWeaponList;
 }
 
 int MsRemoveSaveWeapon(int id) {
@@ -445,17 +445,17 @@ int func_001C0618(int a, int b) {
 }
 
 int func_001C0680(int a, int x) {
-    BattlePlayerData *e = MsGetExcelData(a, D_00317358, 0);
+    BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
     int sq = x * x;
     return (x * e->apCubic + e->apQuadratic) * sq - e->apLinear;
 }
 
 int func_001C06D0(int a) {
-    MsGetExcelData(a, D_00317358, 0);
+    MsGetExcelData(a, g_MsPlayerDataTable, 0);
     return 100;
 }
 
 int func_001C06F8(int a) {
-    MsGetExcelData(a, D_00317358, 0);
+    MsGetExcelData(a, g_MsPlayerDataTable, 0);
     return 100;
 }

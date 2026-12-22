@@ -38,16 +38,16 @@ void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     x = pos[0] + cam->x;
     y = pos[1] + cam->y;
     z = pos[2] + cam->z;
-    if (D_003708BC < D_003708C0) {
-        Sg_PLightDefine(D_003708BC, x, y, z, k->f4, rx, ry, rz, k->b8);
+    if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
+        Sg_PLightDefine(g_pppFpPointLightNext, x, y, z, k->f4, rx, ry, rz, k->b8);
         size = k->size;
         if (size == 0.0f) {
             size = 2.0f;
         }
-        _part_PLightSetAttenuation(D_003708BC, func_002ED038(size));
+        _part_PLightSetAttenuation(g_pppFpPointLightNext, func_002ED038(size));
     }
-    D_003708C4 |= 1 << k->b8;
-    D_003708BC++;
+    g_pppFpPointLightMask |= 1 << k->b8;
+    g_pppFpPointLightNext++;
 }
 
 void func_002782F8(void) {
@@ -86,7 +86,7 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
-        shape = D_006A3924->res[k->id].shape;
+        shape = g_PppCurrentHeapMgr->res[k->id].shape;
         if (size == 0.0f) {
             size = 2.0f;
         }
@@ -95,13 +95,13 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
             px = pt->x + x;
             py = pt->y + y;
             pz = pt->z + z;
-            if (D_003708BC < D_003708C0) {
-                Sg_PLightDefine(D_003708BC, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                _part_PLightSetAttenuation(D_003708BC, func_002ED038(size));
+            if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                _part_PLightSetAttenuation(g_pppFpPointLightNext, func_002ED038(size));
             }
-            D_003708BC++;
+            g_pppFpPointLightNext++;
         }
-        D_003708C4 |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->b8;
     }
 }
 
@@ -142,7 +142,7 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
         x = pos[0] + cam->x;
         y = pos[1] + cam->y;
         z = pos[2] + cam->z;
-        shape = D_006A3924->res[k->id].shape;
+        shape = g_PppCurrentHeapMgr->res[k->id].shape;
         if (size == 0.0f) {
             size = 2.0f;
         }
@@ -151,13 +151,13 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
             px = pt->x * scl[0] + x;
             py = pt->y * scl[1] + y;
             pz = pt->z * scl[2] + z;
-            if (D_003708BC < D_003708C0) {
-                Sg_PLightDefine(D_003708BC, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                _part_PLightSetAttenuation(D_003708BC, func_002ED038(size));
+            if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                _part_PLightSetAttenuation(g_pppFpPointLightNext, func_002ED038(size));
             }
-            D_003708BC++;
+            g_pppFpPointLightNext++;
         }
-        D_003708C4 |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->b8;
     }
 }
 
@@ -171,7 +171,7 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
 {
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
-    T6_LtGrp *grp = &D_006A3924->grp[k->grp];
+    T6_LtGrp *grp = &g_PppCurrentHeapMgr->grp[k->grp];
     ParticleModelMatrix *cam;
     T6_LtPt *pts;
     T6_LtPt *pt;
@@ -191,7 +191,7 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     if (grp != 0) {
         pts = base->pts;
         if (pts == 0) {
-            pts = D_006A3924->res[grp->res].pts;
+            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
         }
         cam = D_006A3930;
         sc = (s16)rot->s >> 7;
@@ -210,13 +210,13 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             px = pt->x + x;
             py = pt->y + y;
             pz = pt->z + z;
-            if (D_003708BC < D_003708C0) {
-                Sg_PLightDefine(D_003708BC, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                _part_PLightSetAttenuation(D_003708BC, func_002ED038(size));
+            if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                _part_PLightSetAttenuation(g_pppFpPointLightNext, func_002ED038(size));
             }
-            D_003708BC++;
+            g_pppFpPointLightNext++;
         }
-        D_003708C4 |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->b8;
     }
 }
 
@@ -231,7 +231,7 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
     float *scl = SLOT_WORK(float, base, ctx, 3);
-    T6_LtGrp *grp = &D_006A3924->grp[k->grp];
+    T6_LtGrp *grp = &g_PppCurrentHeapMgr->grp[k->grp];
     ParticleModelMatrix *cam;
     T6_LtPt *pts;
     T6_LtPt *pt;
@@ -251,7 +251,7 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     if (grp != 0) {
         pts = base->pts;
         if (pts == 0) {
-            pts = D_006A3924->res[grp->res].pts;
+            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
         }
         cam = D_006A3930;
         sc = (s16)rot->s >> 7;
@@ -270,12 +270,12 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
             px = pt->x * scl[0] + x;
             py = pt->y * scl[1] + y;
             pz = pt->z * scl[2] + z;
-            if (D_003708BC < D_003708C0) {
-                Sg_PLightDefine(D_003708BC, px, py, pz, k->f4, rx, ry, rz, k->b8);
-                _part_PLightSetAttenuation(D_003708BC, func_002ED038(size));
+            if (g_pppFpPointLightNext < g_pppFpPointLightMax) {
+                Sg_PLightDefine(g_pppFpPointLightNext, px, py, pz, k->f4, rx, ry, rz, k->b8);
+                _part_PLightSetAttenuation(g_pppFpPointLightNext, func_002ED038(size));
             }
-            D_003708BC++;
+            g_pppFpPointLightNext++;
         }
-        D_003708C4 |= 1 << k->b8;
+        g_pppFpPointLightMask |= 1 << k->b8;
     }
 }

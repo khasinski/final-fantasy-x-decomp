@@ -291,7 +291,7 @@ void ResetEncountExe(int a) {
 }
 
 s8 MsBattleWater(void) {
-    return D_003193EE;
+    return g_BtlUnderwater;
 }
 
 void Enc_ResetWeights(int a, int b) {
@@ -689,11 +689,11 @@ int MsBattleExeSetIndex(int flag, int v) {
 }
 
 s8 MsBattleGetStatus(void) {
-    return D_00317300;
+    return g_BtlStatus;
 }
 
 s8 func_001AE520(void) {
-    return D_003193EC;
+    return g_BtlStartReady;
 }
 
 int MsBtlEncountEffect(int a, int *out) {
@@ -923,7 +923,7 @@ int MsBattleGetNum(void) {
 }
 
 void MsBattleEncountFlag(int flag) {
-    D_00317317 = flag & 1;
+    g_BtlEncountFade = flag & 1;
 }
 
 int AtelGetBindPCFromID(int id);
@@ -1185,7 +1185,7 @@ void MsGetMapCenter(u_long128 *dst)
 }
 
 s8 MsBattleCursorType(void) {
-    return D_003193ED;
+    return g_MsBattleCursorType;
 }
 
 u8 *MsBattleGetFontAddress(void) {
@@ -1242,46 +1242,46 @@ int MsBattleReadDataNB(int reset) {
         if (cur != D_0065FF44) {
             r = -1;
             if (reset == 0) {
-                D_0065FF68 = 0;
-                D_0065FF6C = 0;
+                g_MsBattleReadState = 0;
+                g_MsBattleReadStep = 0;
             }
-            switch (D_0065FF68) {
+            switch (g_MsBattleReadState) {
             case 0:
                 MsBattleExe(-1, 0, 0, 1);
-                D_0065FF68 = 1;
+                g_MsBattleReadState = 1;
                 break;
             case 1:
                 MsBtlReadSetScene();
                 MsBtlScriptRecordShift();
-                D_0065FF68 = 2;
+                g_MsBattleReadState = 2;
                 break;
             case 2:
-                if (Kernel_LoadTables(D_0065FF6C)) {
-                    D_0065FF6C++;
+                if (Kernel_LoadTables(g_MsBattleReadStep)) {
+                    g_MsBattleReadStep++;
                 } else {
-                    D_0065FF6C = 0;
-                    D_0065FF68 = 3;
+                    g_MsBattleReadStep = 0;
+                    g_MsBattleReadState = 3;
                 }
                 break;
             case 3:
-                if (func_001AF948(D_0065FF6C)) {
-                    D_0065FF6C++;
+                if (func_001AF948(g_MsBattleReadStep)) {
+                    g_MsBattleReadStep++;
                 } else {
-                    D_0065FF6C = 0;
-                    D_0065FF68 = 4;
+                    g_MsBattleReadStep = 0;
+                    g_MsBattleReadState = 4;
                 }
                 break;
             case 4:
                 MsImportantRead();
-                D_0065FF68 = 5;
+                g_MsBattleReadState = 5;
                 break;
             case 5:
                 MsWeaponNameRead();
-                D_0065FF68 = 6;
+                g_MsBattleReadState = 6;
                 break;
             case 6:
                 eiAbmSetLang();
-                D_0065FF68 = 7;
+                g_MsBattleReadState = 7;
                 break;
             default:
                 D_0065FF44 = cur;

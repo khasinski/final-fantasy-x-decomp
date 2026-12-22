@@ -11,10 +11,10 @@
 void TOInitScreen(void)
 {
     TOSetScreenWH(0x200, 0x1A0);
-    D_006632B0 = sceDmaGetChan(1);
+    g_TODmaChannel = sceDmaGetChan(1);
 }
 
-extern u32 *_to_pkt_buf __asm__("D_006632B4");
+extern u32 *_to_pkt_buf __asm__("g_TOPktBuf");
 extern Quad32 *_to_TOAdpWords4(void *, int, int, int, int) __asm__("TOAdpWords4");
 
 /* DEBT(TYPE): declared int without a return value; a void callee would be tail-called by TOCtrlPkt */
@@ -42,7 +42,7 @@ void TODrawKick(void)
     if ((((char *)g_TOPktCursor - (char *)_to_pkt_buf) >> 4) >= 3) {
         FlushCache(0);
         func_002DA610_int(0, 0);
-        sceDmaSend(D_006632B0, _to_pkt_buf);
+        sceDmaSend(g_TODmaChannel, _to_pkt_buf);
         func_002DA610(0, 0);
     }
 }
@@ -50,8 +50,8 @@ void TODrawKick(void)
 /* DEBT(TYPE): int return, no value on the early exits (TOOpenPktbuff is the tail call and is not sibcalled) */
 int TOCtrlPkt(void)
 {
-    if (D_0032363C != 0) {
-        if (!(g_TOPktCursor < (void *)D_006632BC)) {
+    if (g_TOAddPktEnabled != 0) {
+        if (!(g_TOPktCursor < (void *)g_TOPktBuffKickLimit)) {
             TOClosePktbuff();
             TODrawKick();
             return TOOpenPktbuff();
@@ -66,14 +66,14 @@ void *TOGetPktAdrs(void)
 
 void *TOGetFreeBuffAdrs(void)
 {
-    return &D_006632D0;
+    return &g_TOFreeBuff;
 }
 
 void TOSetPktBuffAdrs(s32 base, s32 off1, s32 off2)
 {
-    D_006632B4 = base;
+    g_TOPktBuf = base;
     D_006632B8 = base + off1;
-    D_006632BC = base + off2;
+    g_TOPktBuffKickLimit = base + off2;
 }
 
 void TOSetScreenWH(s16 a, s16 b)
@@ -318,15 +318,15 @@ void TOMakePktMovieFont1612Font(TextItem *it, R4CharInfo *ci)
 typedef struct {
     s8 xy[10][2];
 } To56FE90;
-extern To56FE90 D_0056FE78;
-extern To56FE90 D_0056FE90;
+extern To56FE90 g_TOMovieFontEdgeOffsets;
+extern To56FE90 g_TOFontEdgeOffsets;
 void TOGsXY2(int a, int b);
 void TOGsXYFrac(int a, int b, int c, int d);
 void TOGsXYZ2Offset(int a, int b);
 
 void func_001F0A20(TextItem *it, R4CharInfo *ci)
 {
-    To56FE90 tbl = D_0056FE78;
+    To56FE90 tbl = g_TOMovieFontEdgeOffsets;
     int i;
 
     GIF_AD(0x5000400000008001UL, 0x1EEEEUL);
@@ -451,7 +451,7 @@ void _TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *ci)
 
 void func_001F1408(TextItem *it, R4CharInfo *ci)
 {
-    To56FE90 tbl = D_0056FE90;
+    To56FE90 tbl = g_TOFontEdgeOffsets;
     int i;
 
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
@@ -470,7 +470,7 @@ void func_001F1408(TextItem *it, R4CharInfo *ci)
 
 void func_001F1630(TextItem *it, R4CharInfo *ci)
 {
-    To56FE90 tbl = D_0056FE90;
+    To56FE90 tbl = g_TOFontEdgeOffsets;
     int i;
 
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
@@ -513,7 +513,7 @@ void TOMakePktFontLItalicFont(TextItem *it, R4CharInfo *ci)
 
 void TOMakePktFontLItalicEdge(TextItem *it, R4CharInfo *ci)
 {
-    To56FE90 tbl = D_0056FE90;
+    To56FE90 tbl = g_TOFontEdgeOffsets;
     int i;
 
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);

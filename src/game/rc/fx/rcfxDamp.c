@@ -28,7 +28,7 @@ void rcfxGravityCalc(RcfxForce *base, R2Obj1A44 *particles)
 }
 
 RcfxDamp *rcfxDampNew(void) {
-    RcfxDamp *p = _rcAlloc(sizeof(*p), D_0056DE70, 0x12);
+    RcfxDamp *p = _rcAlloc(sizeof(*p), g_RcfxDampSrcName, 0x12);
 
     rcfxDampInit(p);
     return p;

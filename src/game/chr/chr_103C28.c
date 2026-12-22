@@ -9,8 +9,8 @@
 
 void Ch_TexSetVramBases(s32 textureBase, s32 paletteBase)
 {
-    D_0057D680 = textureBase;
-    D_0057D684 = paletteBase;
+    g_ChrTexTbp = textureBase;
+    g_ChrTexCbp = paletteBase;
 }
 
 u32 Ch_RelocOffsetTable(u32 *p)
@@ -25,12 +25,12 @@ u32 Ch_RelocOffsetTable(u32 *p)
 
 void Ch_TimSetSource(ChrTimHeader *tim)
 {
-    D_0057D688 = tim;
+    g_ChrTimHeader = tim;
 }
 
 ChrTimView *Ch_TimGetView(ChrTimView *out)
 {
-    ChrTimHeader *hdr = D_0057D688;
+    ChrTimHeader *hdr = g_ChrTimHeader;
     u8 *block = (u8 *)hdr;
 
     block += sizeof(*hdr);
@@ -48,7 +48,7 @@ ChrTimView *Ch_TimGetView(ChrTimView *out)
     return out;
 }
 
-extern char D_005693C0[];
+extern char g_ChrTexEmptyName[];
 
 typedef struct ChrTexture {
     u16 cbp;
@@ -105,8 +105,8 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
         break;
     }
     }
-    tex->tbp = D_0057D680;
-    tex->cbp = D_0057D684;
+    tex->tbp = g_ChrTexTbp;
+    tex->cbp = g_ChrTexCbp;
     tex->src_h = rp.image->height;
     tex->tex_w = 1;
     tex->tex_h = 1;
@@ -122,7 +122,7 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
     } else {
         tex->stride = tex->tex_w;
     }
-    dst = user_malloc(tex->stride * tex->src_h, 6, D_005693C0, 0x9C);
+    dst = user_malloc(tex->stride * tex->src_h, 6, g_ChrTexEmptyName, 0x9C);
     tex->img_buf = dst;
     src = rp.pixels;
     if (tex->bpp == 4) {
@@ -142,17 +142,17 @@ void Ch_TexInitFromTim(ChrTexture *tex, ChrTimHeader *tim_addr)
             }
         }
     }
-    D_0057D680 += (tex->stride * tex->tex_h) / 256;
+    g_ChrTexTbp += (tex->stride * tex->tex_h) / 256;
     if (tex->bpp == 4) {
         tex->clut_h = 2;
         clut_cnt = 16;
-        D_0057D684 += 1;
-        tex->clut_buf = user_malloc(0x80, 6, D_005693C0, 0xC3);
+        g_ChrTexCbp += 1;
+        tex->clut_buf = user_malloc(0x80, 6, g_ChrTexEmptyName, 0xC3);
     } else {
         tex->clut_h = 16;
         clut_cnt = 256;
-        D_0057D684 += 4;
-        tex->clut_buf = user_malloc(0x400, 6, D_005693C0, 0xC8);
+        g_ChrTexCbp += 4;
+        tex->clut_buf = user_malloc(0x400, 6, g_ChrTexEmptyName, 0xC8);
     }
     cdst = tex->clut_buf;
     csrc = rp.colors;

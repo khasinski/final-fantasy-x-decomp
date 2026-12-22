@@ -10,26 +10,26 @@
 void GsPkt_TexturedSprite(u8 *pkt, s32 tbp, s32 cbp, int x, int y, int w, int h);
 
 void KernelPostRequest1(int a) {
-    if (D_0030E0C4 == 0) {
-        D_0030E0E0 = 1;
-        D_0030E0C4 = 1;
-        D_0030E0DC = a;
+    if (g_SaMenuRequest == 0) {
+        g_KernelPostRequestKind = 1;
+        g_SaMenuRequest = 1;
+        g_KernelPostRequestArg = a;
     }
 }
 
 void KernelPostRequest0(int a) {
-    if (D_0030E0C4 == 0) {
-        D_0030E0E0 = 0;
-        D_0030E0DC = a;
-        D_0030E0C4 = 1;
+    if (g_SaMenuRequest == 0) {
+        g_KernelPostRequestKind = 0;
+        g_KernelPostRequestArg = a;
+        g_SaMenuRequest = 1;
     }
 }
 
 void KernelPostRequest3(int a) {
-    if (D_0030E0C4 == 0) {
-        D_0030E0E0 = 3;
-        D_0030E0DC = a;
-        D_0030E0C4 = 1;
+    if (g_SaMenuRequest == 0) {
+        g_KernelPostRequestKind = 3;
+        g_KernelPostRequestArg = a;
+        g_SaMenuRequest = 1;
     }
 }
 
@@ -47,7 +47,7 @@ void hdd_DrawBarSprite(void)
 
     packet = Sg_PacketGetPtr();
     channel = sceDmaGetChan(2);
-    GsPkt_TexturedSprite(packet, D_0030E094 + 4, D_0030E094, 0x170, 0xF6, 0x80, 0x80);
+    GsPkt_TexturedSprite(packet, g_HddMenuTexVramBase + 4, g_HddMenuTexVramBase, 0x170, 0xF6, 0x80, 0x80);
     FlushCache(0);
     sceDmaSend(channel, packet);
     func_002DA610(0, 0);
@@ -60,7 +60,7 @@ void hdd_DrawWallSprite(void)
 
     packet = Sg_PacketGetPtr();
     channel = sceDmaGetChan(2);
-    GsPkt_TexturedSprite(packet, D_0030E094 + 0x48, D_0030E094 + 0x44, 0, 0, 0x200, 0x200);
+    GsPkt_TexturedSprite(packet, g_HddMenuTexVramBase + 0x48, g_HddMenuTexVramBase + 0x44, 0, 0, 0x200, 0x200);
     FlushCache(0);
     sceDmaSend(channel, packet);
     func_002DA610(0, 0);

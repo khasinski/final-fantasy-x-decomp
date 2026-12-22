@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 
 Tim2Img *rcdtTm2New(void) {
-    Tim2Img *p = _rcAlloc(sizeof(Tim2Img), D_0056DDB8, 27);
+    Tim2Img *p = _rcAlloc(sizeof(Tim2Img), g_RcdtTm2SrcName, 27);
 
     rcdtTm2Init(p);
     return p;
@@ -47,7 +47,7 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        rcPrint(D_0056DDC8, D_0056DDB8, 63);
+        rcPrint(D_0056DDC8, g_RcdtTm2SrcName, 63);
         rcPrint(D_0056DDE0);
         return 0;
     }
@@ -67,16 +67,16 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
         size = w * h;
         break;
     default:
-        rcPrint(D_0056DDC8, D_0056DDB8, 88);
+        rcPrint(D_0056DDC8, g_RcdtTm2SrcName, 88);
         rcPrint(D_0056DDF0);
         return 0;
     }
     ofs = pic->headerSize + sizeof(t->fileHdr);
     rcdtParseSetPos(rd, ofs);
-    t->image = _rcAlloc(size, D_0056DDB8, 94);
+    t->image = _rcAlloc(size, g_RcdtTm2SrcName, 94);
     rcdtParseGetBin(rd, t->image, size);
     rcdtParseSetPos(rd, ofs + pic->imageSize);
-    t->clut = _rcAlloc(pic->clutSize, D_0056DDB8, 99);
+    t->clut = _rcAlloc(pic->clutSize, g_RcdtTm2SrcName, 99);
     rcdtParseGetBin(rd, t->clut, pic->clutSize);
     if (swizzle != 0) {
         rcdtTm2ClutAlphaToPs2(t->clut);
@@ -116,7 +116,7 @@ void rcdtTm2SendRect(Tim2Img *t, int bp, int bw, int x, int y, int w, int h, int
     int bh2 = (h + 1) & ~1;
     u8 *buf;
 
-    buf = _rcCalloc(1, bw8 * bh2, D_0056DDB8, 162);
+    buf = _rcCalloc(1, bw8 * bh2, g_RcdtTm2SrcName, 162);
     rcdtTm2CopyRect(t, buf, x, y, w, h);
     sceGsSetDefLoadImage(li, bp, bw, t->texType, dx, dy, bw8, bh2);
     FlushCache(0);
@@ -286,7 +286,7 @@ int rcdtTm2GetPsm(Tim2Pic *o) {
     int v = 0;
 
     if (o->imageType != 0) {
-        v = D_00313C90[o->imageType - 1];
+        v = g_RcdtTm2PsmTable[o->imageType - 1];
     }
     return v;
 }

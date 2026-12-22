@@ -11,7 +11,7 @@
 #include "particle_trail.h"
 
 typedef u32 u128 __attribute__((mode(TI)));
-extern u128 D_006F2D00[];
+extern u128 g_GsEnvFrameEntry[];
 
 
 void pppFrameSpriteSend(void *arg0, u8 *arg1)
@@ -65,7 +65,7 @@ void pppFrameSpriteSend(void *arg0, u8 *arg1)
     p32[32] = x;
     p32[24] = x;
     y = xy->OFY;
-    p128[9] = D_006F2D00[0];
+    p128[9] = g_GsEnvFrameEntry[0];
     p32[28] = 0x2000;
     p32[32] = x + 0x2000;
     p32[29] = 0x1A00;
@@ -75,7 +75,7 @@ void pppFrameSpriteSend(void *arg0, u8 *arg1)
     p32[34] = 0xFFFFFFFFU;
     p32[35] = 0;
     p32[26] = 0xFFFFFFFFU;
-    p128[10] = D_006F2D00[5];
+    p128[10] = g_GsEnvFrameEntry[5];
     p32[27] = 0;
     p32[25] = y;
 
@@ -140,9 +140,9 @@ void pppFrameSpriteQueue(void)
     p32[32] = x;
     p32[24] = x;
     y = xy->OFY;
-    *(u128 *)(pkt + 0x90) = D_006F2D00[0];
+    *(u128 *)(pkt + 0x90) = g_GsEnvFrameEntry[0];
     p32[20] = 0;
-    *(u128 *)(pkt + 0xA0) = D_006F2D00[5];
+    *(u128 *)(pkt + 0xA0) = g_GsEnvFrameEntry[5];
     p32[35] = 0;
     p32[27] = 0;
     p32[34] = 0xFFFFFFFF;
@@ -207,7 +207,7 @@ void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
     sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     w = SLOT_WORK(ParticleTrail, base, ctx, 0);
     wk.shape.draw.flags = 0x80;
-    ref = &D_006A3924->tbl[ev->id];
+    ref = &g_PppCurrentHeapMgr->tbl[ev->id];
     wk.shape.draw.field18 = 0; /* DEBT(ORDER): between the table lookup and its load */
     anm = *ref;
     ent = &anm->frames[w->frame];
@@ -342,7 +342,7 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
     sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
     w = SLOT_WORK(ParticleTrail, base, ctx, 0);
     wk.shape.draw.flags = 0x80;
-    ref = &D_006A3924->tbl[ev->id];
+    ref = &g_PppCurrentHeapMgr->tbl[ev->id];
     wk.shape.draw.field18 = 0; /* DEBT(ORDER): between the table lookup and its load */
     anm = *ref;
     ent = &anm->frames[w->frame];

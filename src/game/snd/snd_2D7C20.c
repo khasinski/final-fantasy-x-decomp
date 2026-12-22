@@ -59,15 +59,15 @@ void SndSepTrans(void *a, int b)
 void SndSepTransNonblock(void *a, int b)
 {
     SqsSeSeparateDataSend(a, b, 1);
-    D_0078BB70.pend |= 1;
-    D_0078BA1C |= D_0078BB70.pend;
+    g_SndStandbyState.pend |= 1;
+    D_0078BA1C |= g_SndStandbyState.pend;
 }
 
 void SndSepTransSepOnly(void *a, int b)
 {
     SqsSeSeparateDataSend(a, b, 0);
-    D_0078BB70.pend |= 1;
-    D_0078BA1C |= D_0078BB70.pend;
+    g_SndStandbyState.pend |= 1;
+    D_0078BA1C |= g_SndStandbyState.pend;
 }
 
 void SndStandbySepWave(void)
@@ -79,16 +79,16 @@ void SndStandbySepWave(void)
 void SndStandbyBattleWaveBlock(SqsBankHdr *bank, int size)
 {
     D_0078BA1C = 1;
-    D_0078BA18 = 1;
+    g_SndDataSendingFlag = 1;
     if (size <= 0x2FFFF)
     {
-        if ((D_0078BA10 | D_0078BA0C) != 0)
+        if ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0)
         {
             do
             {
                 TkSndUpdateMain();
                 CALL_TkSyncV_INT(0);
-            } while ((D_0078BA10 | D_0078BA0C) != 0);
+            } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
         }
         SqsBattleWaveDataSend(bank, size);
         SndSqsIopFrame();
@@ -100,21 +100,21 @@ void SndStandbyBattleWave(SqsBankHdr *bank, int size)
 {
     u32 pending;
 
-    D_0078BA18 = D_0078BA1C = 1;
+    g_SndDataSendingFlag = D_0078BA1C = 1;
     if (size <= 0x2FFFF)
     {
-        if ((D_0078BA10 | D_0078BA0C) != 0)
+        if ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0)
         {
             do
             {
                 TkSndUpdateMain();
                 CALL_TkSyncV_INT(0);
-            } while ((D_0078BA10 | D_0078BA0C) != 0);
+            } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
         }
         SqsBattleWaveDataSend(bank, size);
         SndSqsIopFrame();
-        pending = D_0078BB70.pend | 1;
-        D_0078BB70.pend = pending;
+        pending = g_SndStandbyState.pend | 1;
+        g_SndStandbyState.pend = pending;
         D_0078BA1C |= pending;
     }
 }
@@ -174,29 +174,29 @@ void SndInitWork(void)
 {
     SndInitFootSepWork();
     D_0078BA1C = 0;
-    D_0078BA08 = 0;
-    D_0078BA14 = 0;
+    g_SndStreamBusyFlags = 0;
+    g_SndStandbyVoiceFlag = 0;
     SndInitNowPlayMusic();
     SndClearMusicClearQue();
     SndSpuMemorySortSwitch(0);
-    D_0078BB70.cur = 0;
-    D_0078BB80.cur = 0;
-    D_0078BB90.cur = 0;
-    D_0078BB70.pend = 0;
-    D_0078BB80.pend = 0;
-    D_0078BB90.pend = 0;
-    D_0078BB80.w8 = 0;
-    D_0078BB90.w8 = 0;
+    g_SndStandbyState.cur = 0;
+    g_SndShoutStreamState.cur = 0;
+    g_SndVagStreamState.cur = 0;
+    g_SndStandbyState.pend = 0;
+    g_SndShoutStreamState.pend = 0;
+    g_SndVagStreamState.pend = 0;
+    g_SndShoutStreamState.w8 = 0;
+    g_SndVagStreamState.w8 = 0;
 }
 
 void SndMusicStandby(SqsMusicHeader *music, int size)
 {
-    D_0078BBA8 = SqsMusicDataSend(music);
+    g_SndBattleMusicDataSize = SqsMusicDataSend(music);
 }
 
 int SndGetBattleMusicDataSize(void)
 {
-    return D_0078BBA8;
+    return g_SndBattleMusicDataSize;
 }
 
 void SndMusicRead(u32 id)
@@ -206,17 +206,17 @@ void SndMusicRead(u32 id)
     if (id < 0x100U)
     {
         SndCancelMusicClear(id);
-        if ((D_0078BA10 | D_0078BA0C) != 0)
+        if ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0)
         {
             do
             {
                 TkSndUpdateMain();
                 CALL_TkSyncV_INT(0);
-            } while ((D_0078BA10 | D_0078BA0C) != 0);
+            } while ((g_SndVagStreamBusy | g_SndShoutStreamBusy) != 0);
         }
         SqsMusicDataRead(id);
-        pending = D_0078BB70.pend | 1;
-        D_0078BB70.pend = pending;
+        pending = g_SndStandbyState.pend | 1;
+        g_SndStandbyState.pend = pending;
         D_0078BA1C |= pending;
     }
 }

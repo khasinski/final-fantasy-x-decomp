@@ -23,7 +23,7 @@ typedef struct CdPackedSize {
     u8 lo, mid, hi;
 } CdPackedSize;
 
-extern u8 *D_00595F68;
+extern u8 *g_CdPackedSizes;
 
 /* The installation index stores the first 0x24 bytes. The scan appends the file name. */
 typedef struct HddInstallEntry {
@@ -38,15 +38,15 @@ typedef struct HddInstallEntry {
 
 int hdd_install_check(HddInstallEntry *entries);
 
-extern int D_0030DE30;
-extern HddInstallEntry *D_00595F6C;
-extern s8 D_0030DE4C;
-extern u8 D_0030DE4E;
-extern char D_0056BD40[];
-extern char D_00597470[];
-extern int D_0030DE08[4];
+extern int g_CdHddInstallCount;
+extern HddInstallEntry *g_CdHddInstallTable;
+extern s8 g_PrintfDumpAppend;
+extern u8 g_PrintfMaskMode;
+extern char g_PrintfLogPath[];
+extern char g_PrintfMaskString[];
+extern int g_CdSearchFileInfo[4];
 extern s8 D_0030DE68[8];
-extern s8 D_0030DE78[8];
+extern s8 g_HddPassNameR[8];
 
 int sceWrite(int fd, void *buf, int size);
 struct CdFileInfo;
@@ -56,15 +56,15 @@ void printf2(char *fmt, va_list ap);
 void sa_printf(char *fmt, ...);
 
 
-extern s8 D_0030DE4D;
-extern s8 D_0030DE4F;
-extern u8 D_00596070[0x1400];
-extern int D_0030DE54;
+extern s8 g_PrintfOutputMode;
+extern s8 g_PrintfInitDone;
+extern u8 g_PrintfLogRing[0x1400];
+extern int g_HddHeadCount;
 
 /* ---- c_14D4B0 ---- */
-extern u16 D_0030BBB0[256]; /* character code conversion table */
-extern void *D_0030BDD0[2]; /* Actor work buffers. */
-extern void *D_0030BDD8[2]; /* Loaded event files. */
+extern u16 g_AtelNameConvTable[256]; /* character code conversion table */
+extern void *g_AtelActorBuffers[2]; /* Actor work buffers. */
+extern void *g_AtelBinHdrBuffers[2]; /* Loaded event files. */
 void yiSetPreBgPage(int a);
 void yiSetIDPage(int a);
 void MovieStartFromMemory(int flags, MovieHeader *a1, int a2, MovieWork *a3, SaTaskGroup *group);
@@ -72,13 +72,13 @@ void MovieStopAndRelease(void);
 void TkSetEventJumpMapNo(int a, int b);
 int TkGetNowEventJumpMapNo(void);
 
-extern u16 D_0030BAD8[]; /* code ranges: {first, count, code[count]}..., ends with first == 0 */
+extern u16 g_AtelNameConvTableWide[]; /* code ranges: {first, count, code[count]}..., ends with first == 0 */
 int TkCheckSoftWareReset(void);
 
 /* ---- c_14E5E0 ---- */
-extern int D_0030BDCC;
+extern int g_TkCdSizeKBCached;
 extern int D_0030BDE0[2]; /* DEBT(TYPE): reset with the buffer slots, payload still unknown. */
-extern char D_0058F950[];
+extern char g_AtelSummonNameBuf[];
 EvGameState *AtelGetCtrlWork(int i); /* same as q1.h */
 void Vibrate_UpdateVolume(void);
 void TkGetVibrateVolume(int *a, int *b);
@@ -94,7 +94,7 @@ void Atel_StepSprites(void);
 void AtelExecSound(void);
 void AtelExecEventSound(void);
 
-extern MonsterCaptureEntry D_0036E230[CAPTURE_GROUP_ENTRY_COUNT];
+extern MonsterCaptureEntry g_AtelMonsterCaptureGroups[CAPTURE_GROUP_ENTRY_COUNT];
 
 /* ---- c_14F628 / c_150630: script opcode handlers ---- */
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
@@ -109,10 +109,10 @@ void Ch_SetRotX(Chr *chr, float angle, float v);
 int Ch_DataReadSync(int h);
 
 /* ---- c_153730: effect handles of the script effect opcodes ---- */
-extern int D_0058FE10[3]; /* kind 1 */
-extern int D_0058FE20[3]; /* kind 0 */
-extern int D_0058FE30[3]; /* kind 2 */
-extern int D_0058FE40[3]; /* kind 3 */
+extern int g_MsAtelCameraIdKind1[3]; /* kind 1 */
+extern int g_MsAtelCameraIdKind0[3]; /* kind 0 */
+extern int g_MsAtelCameraIdKind2[3]; /* kind 2 */
+extern int g_MsAtelCameraIdKind3[3]; /* kind 3 */
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 int MsCameraFree(int h);
 int AtelGetActorId(Actor *a);
@@ -145,20 +145,20 @@ void MsCameraSetTargetPolar(int id, int which, int flags, ScriptSpline *obj, flo
 void MsCameraSetBtl(int h, int which, int id, int a, int b, int c, float x, float y, float z, float w);
 
 /* ---- c_156900 ---- */
-extern SplineBuffer D_0058F9F0[2];
-extern int D_0030D408;
-extern int D_0058FE58;
-extern int D_0058FE5C;
+extern SplineBuffer g_BtlSplineBuf[2];
+extern int g_MovieMemActive;
+extern int g_MovieMemWorkAlloc;
+extern int g_MovieMemDataAlloc;
 extern int D_0058FE68;
 extern int D_0058FE6C;
-extern u8 D_0030D3E8;
+extern u8 g_MovieMemInUse;
 int MsScreenMoveCheck(int h, int which);
 int MsCameraCheckShake(int h, int which);
 void chr_texanim_init(void);
 void MsCameraSetSpline(int h, int which, ScriptSpline *var, float x, float y, int n);
 void sa_task_start(int on);
 int sceCdInitEeCB(int id, void *buf, int size);
-extern u8 D_0058FE70[0x2000];
+extern u8 g_CdCallbackBuf[0x2000];
 void MovieCdCallback(int a);
 void CdEnvInit(int a);
 void MsEnvInit(void);

@@ -17,52 +17,52 @@ s32 func_002D3D70(void) {
 }
 
 void TkClearSoundSyncVFlag(void) {
-    D_0078B124 = 0;
+    g_TkSoundSyncVFlag = 0;
 }
 
 void TkSetSoundSyncVFlag(void) {
-    D_0078B124 = 1;
+    g_TkSoundSyncVFlag = 1;
 }
 
 s32 TkGetSoundSyncVFlag(void) {
-    return D_0078B124;
+    return g_TkSoundSyncVFlag;
 }
 
 void TkClearSoundSyncVFlag2(void) {
-    D_0078B128 = 0;
+    g_TkSoundSyncVFlag2 = 0;
 }
 
 void TkSetSoundSyncVFlag2(void) {
-    D_0078B128 = 1;
+    g_TkSoundSyncVFlag2 = 1;
 }
 
 s32 TkGetSoundSyncVFlag2(void) {
-    return D_0078B128;
+    return g_TkSoundSyncVFlag2;
 }
 
 void TkClearSoundSyncVFlag3(void) {
-    D_0078B12C = 0;
+    g_TkSoundSyncVFlag3 = 0;
 }
 
 void TkSetSoundSyncVFlag3(void) {
-    D_0078B12C = 1;
+    g_TkSoundSyncVFlag3 = 1;
 }
 
 s32 TkGetSoundSyncVFlag3(void) {
-    return D_0078B12C;
+    return g_TkSoundSyncVFlag3;
 }
 
 void TkIncSyncVCounter(void) {
     D_0078B110++;
-    D_0078B100++;
+    g_TkSyncVCounter++;
 }
 
 s32 TkGetSyncVCounter(void) {
-    return D_0078B100;
+    return g_TkSyncVCounter;
 }
 
 void func_002D3E40(void) {
-    D_0078B134 = (s32)GS_CSR;
+    g_TkGsCsrLatest = (s32)GS_CSR;
     func_002D2010();
     TkUpdateScanControler();
 }
@@ -73,13 +73,13 @@ void VsyncHandler(void)
     int flag;
 
     SYNC();
-    flag = D_0078B0F0;
+    flag = g_TkSyncVActive;
     TkIncSyncVCounter();
     if (flag != 0) {
         if (TkGetThreadId(0) >= 0) {
             TkSignalThreadSema(0);
         }
-        if (D_0078B0E0 == 0) {
+        if (g_TkSyncVDICount == 0) {
             for (i = 1; i < 3; i++) {
                 if (TkGetThreadId(i) >= 0) {
                     TkSignalThreadSema(i);
@@ -96,11 +96,11 @@ int TkSetSyncVActive(int value)
     SYNC();
     SYNC_P();
     /* Read the shared value before replacing it, between the synchronization barriers. */
-    (void)D_0078B0F0;
-    D_0078B0F0 = value;
+    (void)g_TkSyncVActive;
+    g_TkSyncVActive = value;
     SYNC();
     SYNC_P();
-    return D_0078B0F0;
+    return g_TkSyncVActive;
 }
 
 void TkSetSyncVCallback(s32 a, void (*fn)(void)) {
@@ -111,15 +111,15 @@ void TkSetSyncVCallback(s32 a, void (*fn)(void)) {
 }
 
 s32 TkSyncVDI(void) {
-    D_0078B0E0++;
+    g_TkSyncVDICount++;
     return TkSetSyncVActive(0);
 }
 
 s32 TkSyncVEI(void) {
-    if (D_0078B0E0 > 0) {
-        D_0078B0E0 = D_0078B0E0 - 1;
+    if (g_TkSyncVDICount > 0) {
+        g_TkSyncVDICount = g_TkSyncVDICount - 1;
     } else {
-        D_0078B0E0 = 0;
+        g_TkSyncVDICount = 0;
     }
     return TkSetSyncVActive(1);
 }
@@ -133,24 +133,24 @@ s32 TkSyncV(s32 a)
     if (a > zero) {
         s1 = a;
     }
-    s0 = D_0078B100;
+    s0 = g_TkSyncVCounter;
 
     while (s0 < s1) {
         WaitSema(func_002D2050());
-        s0 = D_0078B100;
+        s0 = g_TkSyncVCounter;
     }
     s1 = s0;
     do {
         WaitSema(func_002D2050());
-        s0 = D_0078B100;
+        s0 = g_TkSyncVCounter;
     } while (s1 == s0);
     s0--;
-    D_0078B130 = D_0078B134;
+    g_TkGsCsrSaved = g_TkGsCsrLatest;
     func_002D41E0();
     TkSyncVDI();
-    D_0078B100 = 1;
+    g_TkSyncVCounter = 1;
     TkSyncVEI();
-    D_0078B120 = s0;
+    g_TkLastSyncVCounter = s0;
     TkSetSoundSyncVFlag();
     TkSetSoundSyncVFlag2();
     TkSetSoundSyncVFlag3();
@@ -159,11 +159,11 @@ s32 TkSyncV(s32 a)
 }
 
 s32 TkGetGsRegisterCSR(void) {
-    return D_0078B130;
+    return g_TkGsCsrSaved;
 }
 
 s32 TkGetLastSyncVCounter(void) {
-    return D_0078B120;
+    return g_TkLastSyncVCounter;
 }
 
 s64 TkGetTotalSyncVCounter(void) {
@@ -171,11 +171,11 @@ s64 TkGetTotalSyncVCounter(void) {
 }
 
 void TkInitSyncV(void) {
-    D_0078B120 = 0;
-    D_0078B100 = 0;
+    g_TkLastSyncVCounter = 0;
+    g_TkSyncVCounter = 0;
     D_0078B110 = 0;
-    D_0078B0F0 = 0;
-    D_0078B0E0 = 0;
+    g_TkSyncVActive = 0;
+    g_TkSyncVDICount = 0;
     TkSetSyncVCallback(0, func_002D3E40);
     TkSetSoundSyncVFlag();
     TkSetSoundSyncVFlag2();

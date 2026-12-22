@@ -7,28 +7,28 @@
 #include "ffx/funcs.h"
 
 /* r3 area: globals/prototypes first needed by chunks c_1BB140..c_1ED130 */
-extern u8 D_0031D22B[];
-extern u16 D_0031D39C[]; /* 0x70 item type ids (MsSaveItemTypeBuffer) */
-extern u8 D_0031D59C[];
+extern u8 g_SaveOutParty[];
+extern u16 g_SaveItemIds[]; /* 0x70 item type ids (MsSaveItemTypeBuffer) */
+extern u8 g_SaveItemCounts[];
 int Battle_ScriptPlayMotion(Actor *a, void *u, ScriptCtx *c, int flag);
 BtlChr *Atel_BtlMoveTargetDist(Actor *a, void *b, ScriptCtx *c, float f);
 extern s32 D_00662EE8;
-extern s8 D_00317318;
-extern s8 D_00317319;
+extern s8 g_BtlDebugNoDamageMonster;
+extern s8 g_BtlDebugNoDamageParty;
 s32 MsGetChrBtlPos(int id, float *v);
 int MsSetChrPosReset(int id, float *v);
 void Ch_RegMotionDispose(void);
 int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int a6);
-extern BattleCommand D_00662CC8;
-extern s32 D_00662CC0;
-extern s32 D_00662CBC;
-extern struct BattleNumberEvent *D_00662D20;
-extern struct BattleNumberEvent **D_00662D24;
+extern BattleCommand g_MsActionRequestCommand;
+extern s32 g_MsActionRequestSlot;
+extern s32 g_MsActionRequestForceInsert;
+extern struct BattleNumberEvent *g_BtlNumberList;
+extern struct BattleNumberEvent **g_BtlNumberTail;
 extern char D_0056F6A8[];
-extern u8 D_00662D10[];
+extern u8 g_BtlNumberDigits[];
 extern char D_0056FA38[];
 extern char D_0056FA58[];
-extern SaveCommandUse D_0031F504[18];
+extern SaveCommandUse g_SaveCommandUse[18];
 extern char D_0056FA20[];
 extern char D_0056FA78[];
 float MsNearRag(float a, float b);
@@ -56,16 +56,16 @@ void TOBtlCloseSignWindow(void);
 float MsGetMoveTargetDist(int id, int v, int flag);
 int MsSetChrDirF(int id, float v);
 void Atel_NameFromLang1(u8 *a, u8 *b);
-extern s8 D_00317325;
-extern s8 D_00319402;
-extern s8 D_00319403;
-extern s8 D_0031941A;
+extern s8 g_BtlDebugFull;
+extern s8 g_MsTurnActor;
+extern s8 g_MsDyingChr;
+extern s8 g_BtlReflected;
 void MsAutoInsertAbility(int a, int b, int c, int d, int e);
 int MsCheckTargetsNear(int a, BtlChr *c, int d);
 void MsUseChrMpLimit(int id);
 
-extern s8 D_00318800;
-extern s8 D_00318801;
+extern s8 g_BtlInputCueCount;
+extern s8 g_BtlCommandCueCount;
 int MsDeleteCommandCue(int a, int b, int c);
 int MsDeleteInputCue(int a, int b, int c, int d);
 void MsMoveSplineRegist(u32 idx, int chr_id, int mode, const float *pos);
@@ -76,20 +76,20 @@ u32 MsChrSePlay2(int id, int b);
 u32 MsRegSEplay2(int id, u32 v);
 int MsSoundStreamPlay(int a, int b);
 int MsAutoCommandStatusCheck(BtlChr *c, int b, int d, int e);
-extern u8 D_003192BC[7];
+extern u8 g_BtlPartySaved[7];
 void MsBtlChrFree(int id, int v);
 int MsGetChrInfo(int a, int b, int c, void *d);
 void Ch_NeckSetRot(Chr *chr, float a, float b);
 typedef struct Ent3174A0 { u8 b0; u8 b1; u8 b2; u8 b3; u8 pad4[4]; } Ent3174A0; /* 8-byte entries indexed by BtlChr.fAA4 */
 typedef struct Tbl3174A0 { Ent3174A0 e[620]; s8 id; } Tbl3174A0; /* DEBT(TYPE): length guessed from the offset of id (0x1360) */
-extern Tbl3174A0 D_003174A0;
+extern Tbl3174A0 g_BtlInputCue;
 int MsMessageCueRegist(int op, int arg0, int arg1, int skipBelow, int duration);
 int MsActChangeCommand(int id, int a, int b);
 float MsGetChrGround(int id);
 float MsPointLen2D(float *a, float *b);
 float MsPointLen(float *a, float *b);
-int MsSetOwnerEffect8(int id, int a, int b);
-int MsSetOwnerEffect7(int id, int a, int b);
+int MsSetCommonEffect8(int id, int a, int b);
+int MsSetCommonEffect7(int id, int a, int b);
 void MsSetTargetDir(int a, int b);
 extern char D_0056FA90[];
 extern char D_0056FAB0[];
@@ -104,14 +104,14 @@ void Ch_NeckSetTargetPos(Chr *c, float *v);
 extern char D_0056FD18[];
 int MsCheckUseCommand(int id, BattleActionData *t, int v);
 void MsMoveSpline(int a, int b, int c, float f, int d);
-extern s8 D_0031732B;
+extern s8 g_BtlDebugTrace;
 extern char D_0056FB38[];
 extern char D_0056FB88[];
 int MsRegistCommandCue(int id, BattleCommand *p, int a, int b, int c);
 int MsSearchScriptTarget(int id, int a, int b, int c, int d, int e);
 int MsCameraFree(int h);
 /* DEBT(NAME): command work has a count at zero and a 0x210-byte stride, indexed by channel 0..2. */
-extern SplineBuffer D_00662670[3];
+extern SplineBuffer g_BtlMoveSplineData[3];
 
 void MsEffectReflect(int id, BtlChr *chr);
 

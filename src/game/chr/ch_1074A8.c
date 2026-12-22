@@ -18,12 +18,12 @@ register u8 *gp __asm__("$28");
 
 s32 Ch_GetFuka(s32 i)
 {
-    return D_0057E9B0[i];
+    return g_ChrFuka[i];
 }
 
 void Ch_SetFuka(s32 i, s32 v)
 {
-    D_0057E9B0[i] = v;
+    g_ChrFuka[i] = v;
 }
 
 float Sg_AngleApproach(float a, float b, float step)
@@ -142,18 +142,18 @@ void Ch_MoveMotion(Chr *chr)
 
 void Sg_SetSuimen(float v)
 {
-    D_0057E9D0 = v;
-    D_0057E9D4 = v;
+    g_SgWaterSurfaceY = v;
+    g_SgWaterLimitY = v;
 }
 
 float Sg_GetSuimen(void)
 {
-    return D_0057E9D0;
+    return g_SgWaterSurfaceY;
 }
 
 void Sg_SetWaterLimit(float v)
 {
-    D_0057E9D4 = v;
+    g_SgWaterLimitY = v;
 }
 
 void Ch_AutoMotion(Chr *chr)
@@ -179,7 +179,7 @@ void Ch_AutoMotion(Chr *chr)
     }
     if (chr->vm.b2A == 0) {
         if (chr->f160 != 0.0f) {
-            if (chr->position.value.y < D_0057E9D0 + 1.0f) {
+            if (chr->position.value.y < g_SgWaterSurfaceY + 1.0f) {
                 SET_MOTION_OR_SEQUENCE(chr, 2, chr->w768[18]);
             } else {
                 SET_MOTION_OR_SEQUENCE(chr, 2, chr->w768[19]);
@@ -218,12 +218,12 @@ void FloatTween_Step(FloatTween *t)
 
 void Ch_GuiSetCalcNormAll(s32 v)
 {
-    D_0057E9D8 = v & 0x1;
+    g_ChrGuiCalcNormal = v & 0x1;
 }
 
 s32 Ch_GuiGetCalcNormal(void)
 {
-    return D_0057E9D8;
+    return g_ChrGuiCalcNormal;
 }
 
 void Ch_ReserveCalcNorm(Chr *chr)
@@ -282,12 +282,12 @@ void Ch_AllReserveCalcNorm(void)
 
 void Ch_RequestCalcNormal(void)
 {
-    D_0057E9DC = 0x1;
+    g_ChrCalcNormalRequest = 0x1;
 }
 
 void Ch_CalcNormalAutoInit(void)
 {
-    D_0057E9E0 = 0;
+    g_ChrCalcNormCursor = 0;
 }
 
 void Ch_DrawReserveCalcNorm(void)
@@ -299,26 +299,26 @@ void Ch_DrawReserveCalcNorm(void)
         return;
     }
     n /= 40;
-    if (D_0057E9E0 == 0) {
-        D_0057E9E0 = (s32)D_00300664;
+    if (g_ChrCalcNormCursor == 0) {
+        g_ChrCalcNormCursor = (s32)D_00300664;
     }
-    p = (Chr *)D_0057E9E0;
+    p = (Chr *)g_ChrCalcNormCursor;
     while (n != 0) {
         p++;
         if (p >= D_00300664 + D_00300668) {
             p = D_00300664;
         }
-        if (p == (Chr *)D_0057E9E0) {
+        if (p == (Chr *)g_ChrCalcNormCursor) {
             break;
         }
         if (p->active && (p->flags.raw & 6) && ((s32)((u64)p->flags.raw >> 38) & 1)) {
             Ch_ReserveCalcNorm2(p);
             n--;
-            D_0057E9E0 = (s32)p;
+            g_ChrCalcNormCursor = (s32)p;
         }
     }
     if (n != 0) {
-        D_0057E9E0 = 0;
+        g_ChrCalcNormCursor = 0;
     }
 }
 
@@ -338,13 +338,13 @@ void Apply_Envelope(Chr *chr)
     s32 prev;
     s32 i;
 
-    if (D_0057E9D8 != 0 || ((s32)chr->flags.raw & 1) || (FLAGS_BIT(chr, 3) && D_0057E9DC != 0) || FLAGS_BIT(chr, 4)) {
+    if (g_ChrGuiCalcNormal != 0 || ((s32)chr->flags.raw & 1) || (FLAGS_BIT(chr, 3) && g_ChrCalcNormalRequest != 0) || FLAGS_BIT(chr, 4)) {
         s32 b4;
 
         do_norm = 1;
         if (FLAGS_BIT(chr, 3)) {
             chr->flags.raw &= ~8;
-            D_0057E9DC--;
+            g_ChrCalcNormalRequest--;
         }
         b4 = FLAGS_BIT(chr, 4);
         if (b4 != 0) {
@@ -510,7 +510,7 @@ void Ch_CalcElement(Chr *chr)
         }
         ry2 = ry;
         if (!(ry < *(float *)(gp - 0x7EC0) && ry > *(float *)(gp - 0x7EBC))) {
-            func_002F0008(D_00308100, D_005695C0, func_002ED038(ry));
+            func_002F0008(g_SgStringWorkBuf, D_005695C0, func_002ED038(ry));
         }
         pi = *(volatile float *)(gp - 0x7EB8); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
         if (ry2 > pi) {
@@ -850,12 +850,12 @@ void Ch_EffectSetMotionEventFunc(Chr *chr, ChrMotionCallback callback, s32 conte
 
 void Ch_SetDumpMotEv(s8 v)
 {
-    D_00303634 = v;
+    g_ChrDumpMotEv = v;
 }
 
 s8 Ch_GetDumpMotEv(void)
 {
-    return D_00303634;
+    return g_ChrDumpMotEv;
 }
 
 s32 MsEffectSignal(s32 id, s32 a, s32 b);
@@ -971,7 +971,7 @@ void Ch_ClothResetAll(void)
 }
 
 int Sg_MemGetSize(u8 *p);
-extern char D_005695F8[];
+extern char g_ChrBlkSrcFileName[];
 
 void MoveChrBlk_(void)
 {
@@ -984,7 +984,7 @@ void MoveChrBlk_(void)
             ParamTbl *mem;
 
             Sg_MemSetAlign(0x80);
-            mem = user_malloc(size, 6, D_005695F8, 0x4B8);
+            mem = user_malloc(size, 6, g_ChrBlkSrcFileName, 0x4B8);
             func_002EEF1C(mem, old, size);
             user_free(old, 6);
             Ch_MoveChrBlk(mem, old);
@@ -1049,7 +1049,7 @@ void Ch_CalcMain(void)
 
             tmp = p->f174;
             if (Sg_GetKeepFps() == 2 && FLAGS_BIT(p, 20)) {
-                spd = p->f160 * *(float *)(gp - 0x7E9C) * D_00307F3C;
+                spd = p->f160 * *(float *)(gp - 0x7E9C) * g_SgFrameStepScale;
             } else {
                 spd = p->f160 * *(float *)(gp - 0x7E98);
             }
@@ -1063,8 +1063,8 @@ void Ch_CalcMain(void)
         p->previousPosition = p->position;
     }
     Sg_ChrMovePushApart();
-    if (D_0057E9D4 < D_0057E9D0) {
-        D_0057E9D4 = D_0057E9D0;
+    if (g_SgWaterLimitY < g_SgWaterSurfaceY) {
+        g_SgWaterLimitY = g_SgWaterSurfaceY;
     }
     for (p = D_00300664; p != (D_00300664 + D_00300668); p++) {
         if (!p->active) {
@@ -1074,7 +1074,7 @@ void Ch_CalcMain(void)
             continue;
         }
         {
-            s32 sub = (D_0057E9D0 < p->position.value.y - 8.5f);
+            s32 sub = (g_SgWaterSurfaceY < p->position.value.y - 8.5f);
             register s64 flg __asm__("$4") = p->flags.raw; /* DEBT(REG): update the movement flag in a0 before the next character */
             flg = (flg & ~(1LL << 29)) | ((s64)sub << 29);
             p->flags.raw = flg;
@@ -1098,16 +1098,16 @@ void Ch_CalcMain(void)
             float g = *(volatile float *)(gp - 0x7E94); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
 
             tmp = 0.0f;
-            if (D_0057E9D0 < p->position.value.y - 8.5f) {
+            if (g_SgWaterSurfaceY < p->position.value.y - 8.5f) {
                 tmp = 1.0f;
-            } else if (D_0057E9D0 < p->position.value.y) {
-                tmp = (p->position.value.y - D_0057E9D0) / 8.5f;
+            } else if (g_SgWaterSurfaceY < p->position.value.y) {
+                tmp = (p->position.value.y - g_SgWaterSurfaceY) / 8.5f;
             }
             if (tmp != 0.0f) {
                 damp = 0.5f;
                 p->f510 -= g * 0.5f;
-                if (p->position.value.y < D_0057E9D4) {
-                    p->position.value.y += (D_0057E9D4 - p->position.value.y) / 10.0f;
+                if (p->position.value.y < g_SgWaterLimitY) {
+                    p->position.value.y += (g_SgWaterLimitY - p->position.value.y) / 10.0f;
                     if (p->f510 < 0.0f) {
                         p->f510 = 0.0f;
                     }
@@ -1147,7 +1147,7 @@ void Ch_CalcMain(void)
             }
         }
     }
-    D_0057E9B0[1] = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT (HW MMIO) */
+    g_ChrFuka[1] = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
 void func_00109B80(void) {
@@ -1171,23 +1171,23 @@ void Ch_GuiSetMouthTh(s32 v)
     if (v > 200) {
         v = 200;
     }
-    D_00303638 = v;
+    g_ChrMouthTh = v;
 }
 
 s16 Ch_GuiGetMouthTh(void)
 {
-    return D_00303638;
+    return g_ChrMouthTh;
 }
 
 void Ch_GuiSetTalk(s8 a, s8 b)
 {
-    D_00303636 = a;
-    D_00303637 = b;
+    g_ChrGuiTalkA = a;
+    g_ChrGuiTalkB = b;
 }
 
 s8 Ch_GuiGetTalk(void)
 {
-    return D_00303636;
+    return g_ChrGuiTalkA;
 }
 
 typedef struct {
@@ -1206,7 +1206,7 @@ void Ch_MouthInit(Chr *chr) {
     ((MouthWork *)&chr->b4E0)->f04 = *(float *)(gp - 0x7E90);
 }
 
-extern u8 D_00303640[];
+extern u8 g_ChrMouthTalkTable[];
 
 void Ch_Mouth(Chr *chr)
 {
@@ -1215,7 +1215,7 @@ void Ch_Mouth(Chr *chr)
     MouthWork *m = (MouthWork *)&chr->b4E0;
     s32 elem_idx;
 
-    switch (D_00303636) {
+    switch (g_ChrGuiTalkA) {
     case 1:
     case 3:
         break;
@@ -1251,8 +1251,8 @@ void Ch_Mouth(Chr *chr)
         }
     }
 
-    if (D_00303636 == 1) {
-        m->h0A = D_00303640[D_00303637];
+    if (g_ChrGuiTalkA == 1) {
+        m->h0A = g_ChrMouthTalkTable[g_ChrGuiTalkB];
     }
     m->b0D--;
 
@@ -1389,7 +1389,7 @@ void Ch_Mouth(Chr *chr)
     }
 
     if (chr->textureAnim != 0) {
-        if (m->h08 > D_00303638) {
+        if (m->h08 > g_ChrMouthTh) {
             tex_anim_pos_set(chr->textureAnimSlot, 1, 0);
         } else {
             tex_anim_pos_set(chr->textureAnimSlot, 1, 1);

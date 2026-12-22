@@ -27,7 +27,7 @@ u32 Ch_IdGetShade(Chr *chr)
 
 s8 Sg_IdExistShade(void)
 {
-    return D_00580C50;
+    return g_SgIdShadeFlag;
 }
 
 void Sg_IdFixupAndSet(GuideSrc *m)
@@ -39,7 +39,7 @@ void Sg_IdFixupAndSet(GuideSrc *m)
         Sg_IdSetPtr(0);
         return;
     }
-    D_00580C50 = (m->version >= 0x1203);
+    g_SgIdShadeFlag = (m->version >= 0x1203);
     diff = (s32)m - m->base;
     if (diff != 0) {
         GuideGrp *p;
@@ -63,11 +63,11 @@ void Sg_MapSetPtr(GuideSrc *map)
 
 s32 Sg_SwitchDrawId(void)
 {
-    D_0030890C++;
-    if (D_0030890C >= 4) {
-        D_0030890C = 0;
+    g_SgIdDrawMode++;
+    if (g_SgIdDrawMode >= 4) {
+        g_SgIdDrawMode = 0;
     }
-    return D_0030890C;
+    return g_SgIdDrawMode;
 }
 
 void Sg_IdInitAll(void)
@@ -92,7 +92,7 @@ void Sg_MapInitAll(void)
     value0 = Sg_RegGetPtr(5);
     if (value0 != 0)
     {
-        func_002F072C((s8 *) D_00580D18, (s8 *) value0);
+        func_002F072C((s8 *) g_SgMapDirNames, (s8 *) value0);
     }
     value1 = Sg_RegGetPtr(7);
     if (value1 != 0)
@@ -102,7 +102,7 @@ void Sg_MapInitAll(void)
     value2 = Sg_RegGetPtr(6);
     if (value2 != 0)
     {
-        func_002F072C((s8 *) D_00580C58, (s8 *) value2);
+        func_002F072C((s8 *) g_SgMapNames, (s8 *) value2);
     }
     value3 = Sg_RegGetPtr(8);
     if (value3 != 0)
@@ -124,64 +124,64 @@ void Sg_MapInitAll(void)
 
 void func_00122BF0(void)
 {
-    Sg_RegSetString(5, D_00580D18[0].b);
-    Sg_RegSetString(7, D_00580D18[1].b);
-    Sg_RegSetString(6, D_00580C58[0].b);
-    Sg_RegSetString(8, D_00580C58[1].b);
-    Sg_RegSetString(0xC, D_00580D18[2].b);
-    Sg_RegSetString(0xD, D_00580C58[2].b);
+    Sg_RegSetString(5, g_SgMapDirNames[0].b);
+    Sg_RegSetString(7, g_SgMapDirNames[1].b);
+    Sg_RegSetString(6, g_SgMapNames[0].b);
+    Sg_RegSetString(8, g_SgMapNames[1].b);
+    Sg_RegSetString(0xC, g_SgMapDirNames[2].b);
+    Sg_RegSetString(0xD, g_SgMapNames[2].b);
 }
 
 void Sg_MapSetDirSelect(s32 a)
 {
-    D_00308910 = a;
+    g_SgMapDirSelect = a;
     Sg_RegSetValue(14, a);
 }
 
 s32 Sg_MapGetDirSelect(void)
 {
-    return D_00308910;
+    return g_SgMapDirSelect;
 }
 
 Rec64 *Sg_MapGetName(s32 which)
 {
     if (which != 0) {
-        return &D_00580C58[D_00308910];
+        return &g_SgMapNames[g_SgMapDirSelect];
     }
-    return &D_00580D18[D_00308910];
+    return &g_SgMapDirNames[g_SgMapDirSelect];
 }
 
 void Sg_MapSetName(const char *s, int on)
 {
     if (on) {
-        func_002F072C(D_00580C58[D_00308910].b, s);
+        func_002F072C(g_SgMapNames[g_SgMapDirSelect].b, s);
     } else {
-        func_002F072C(D_00580D18[D_00308910].b, s);
+        func_002F072C(g_SgMapDirNames[g_SgMapDirSelect].b, s);
     }
     func_00122BF0();
 }
 
 void Sg_MapSetEnableShade(s8 v)
 {
-    D_00580DE0 = v;
+    g_SgMapEnableShade = v;
 }
 
 s8 Sg_MapGetEnableShade(void)
 {
-    return D_00580DE0;
+    return g_SgMapEnableShade;
 }
 
 void func_00122D50(void) {
 }
 
-extern char *D_00580DD8;
-extern char *D_00580DDC;
-extern char D_00569FD0[];
-extern char D_00569FF8[];
-extern char D_0056A018[];
-extern char D_0056A040[];
-extern char D_0056A058[];
-extern char D_0056A070[];
+extern char *g_SgMapCurDirName;
+extern char *g_SgMapCurName;
+extern char g_SgMapPathSugiDataFmt[];
+extern char g_SgMapPathMasterFmt[];
+extern char g_SgMapPathBtlMasterFmt[];
+extern char g_SgMapObjDataFileFmt[];
+extern char g_SgMapTexDataFileFmt[];
+extern char g_SgMapIdFileFmt[];
 
 void Sg_MapInit(void)
 {
@@ -192,39 +192,39 @@ void Sg_MapInit(void)
 
     func_00122D50();
     yiReset();
-    D_00308100[0] = 0;
-    D_00580DD8 = (char *)D_00580D18[D_00308910].b;
-    D_00580DDC = (char *)D_00580C58[D_00308910].b;
+    g_SgStringWorkBuf[0] = 0;
+    g_SgMapCurDirName = (char *)g_SgMapDirNames[g_SgMapDirSelect].b;
+    g_SgMapCurName = (char *)g_SgMapNames[g_SgMapDirSelect].b;
     switch (Sg_MapGetDirSelect()) {
     case 1:
-        if (D_00580DE0 != 0) {
-            func_002F0008(D_00308100, D_00569FD0, D_00580DD8, D_00580DDC);
-            func_002F072C(path0, D_00580DDC);
-            func_002F072C(path1, D_00580DDC);
+        if (g_SgMapEnableShade != 0) {
+            func_002F0008(g_SgStringWorkBuf, g_SgMapPathSugiDataFmt, g_SgMapCurDirName, g_SgMapCurName);
+            func_002F072C(path0, g_SgMapCurName);
+            func_002F072C(path1, g_SgMapCurName);
             path0[4] = 0;
             path1[6] = 0;
-            func_002F0008(base, D_00569FF8, path0, path1);
+            func_002F0008(base, g_SgMapPathMasterFmt, path0, path1);
         } else {
-            func_002F0008(base, D_00569FD0, D_00580DD8, D_00580DDC);
+            func_002F0008(base, g_SgMapPathSugiDataFmt, g_SgMapCurDirName, g_SgMapCurName);
         }
         break;
     case 0:
-        func_002F0008(base, D_00569FF8, D_00580DD8, D_00580DDC);
+        func_002F0008(base, g_SgMapPathMasterFmt, g_SgMapCurDirName, g_SgMapCurName);
         break;
     case 2:
-        func_002F0008(base, D_0056A018, D_00580DD8, D_00580DDC);
+        func_002F0008(base, g_SgMapPathBtlMasterFmt, g_SgMapCurDirName, g_SgMapCurName);
         break;
     }
-    func_002F0008(path0, D_0056A040, base);
-    func_002F0008(path1, D_0056A058, base);
+    func_002F0008(path0, g_SgMapObjDataFileFmt, base);
+    func_002F0008(path1, g_SgMapTexDataFileFmt, base);
     yiMapSetup(path0, path1);
     p = 0;
-    if (D_00308100[0] != 0) {
-        func_002F0008(path0, D_0056A070, D_00308100);
+    if (g_SgStringWorkBuf[0] != 0) {
+        func_002F0008(path0, g_SgMapIdFileFmt, g_SgStringWorkBuf);
         p = Sg_PcRead(path0);
     }
     if (p == 0) {
-        func_002F0008(path0, D_0056A070, base);
+        func_002F0008(path0, g_SgMapIdFileFmt, base);
         p = Sg_PcRead(path0);
     }
     Sg_IdFixupAndSet(p);
@@ -274,8 +274,8 @@ typedef union {
     u64 d[2];
 } PktQ;
 
-extern s32 D_00580DE4;
-extern Cmd16 *D_00580DE8;
+extern s32 g_SgIdPacketIndex;
+extern Cmd16 *g_SgIdPacket;
 
 typedef struct {
     u64 NLOOP : 15;
@@ -293,20 +293,20 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
     s32 count;
     Cmd16 *pkt = a3;
 
-    D_00580DE8 = pkt;
-    D_00580DE4 = 1;
-    *(u_long128 *)&D_00580DE8[D_00580DE4] = 0;
-    D_00580DE8[D_00580DE4].q.raw = 0x1000000000000001ULL;
-    D_00580DE8[D_00580DE4].id.d = 0x0000000000EEEEEEULL;
-    D_00580DE4++;
-    *(u_long128 *)&D_00580DE8[D_00580DE4] = 0;
-    D_00580DE8[D_00580DE4].q.raw = 0x00000000000707FAULL;
-    D_00580DE8[D_00580DE4].id.d = 0x0000000000000047ULL;
-    D_00580DE4++;
-    giftag = &D_00580DE8[D_00580DE4];
-    D_00580DE8[D_00580DE4].q.raw = 0x6005C00000008000ULL;
+    g_SgIdPacket = pkt;
+    g_SgIdPacketIndex = 1;
+    *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
+    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x1000000000000001ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000EEEEEEULL;
+    g_SgIdPacketIndex++;
+    *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
+    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x00000000000707FAULL;
+    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000000047ULL;
+    g_SgIdPacketIndex++;
+    giftag = &g_SgIdPacket[g_SgIdPacketIndex];
+    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x6005C00000008000ULL;
     giftag->id.d = 0x0000000000414141ULL;
-    D_00580DE4++;
+    g_SgIdPacketIndex++;
     tri = a1->tri;
     rgba[3] = 0x80;
     v[2][3] = 1.0f;
@@ -323,7 +323,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             v[0][1] = y;
             v[0][2] = z;
         }
-        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 1], v[0], a2) != 0) {
+        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], a2) != 0) {
             continue;
         }
         {
@@ -335,7 +335,7 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             v[1][1] = y;
             v[1][2] = z;
         }
-        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 3], v[1], a2) != 0) {
+        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[1], a2) != 0) {
             continue;
         }
         {
@@ -347,13 +347,13 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             v[2][1] = y;
             v[2][2] = z;
         }
-        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 5], v[2], a2) != 0) {
+        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 5], v[2], a2) != 0) {
             continue;
         }
         {
             s32 col = Sg_IdGetShade(tri->surface);
-            s32 idx = D_00580DE4;
-            IdRgba *q = (IdRgba *)((idx << 4) + (u32)D_00580DE8);
+            s32 idx = g_SgIdPacketIndex;
+            IdRgba *q = (IdRgba *)((idx << 4) + (u32)g_SgIdPacket);
             IdRgba *q2 = q + 2;
             IdRgba *q4 = q + 4;
             count++;
@@ -363,12 +363,12 @@ void Sg_IdDrawTriangles(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 
             q2->a = 0x80;
             q[4].r = q4->g = q4->b = (col >> 7) & 0xF8;
             q4->a = 0x80;
-            D_00580DE4 = idx + 6;
+            g_SgIdPacketIndex = idx + 6;
         }
     }
     ((IdGifTag *)giftag)->NLOOP = count;
-    ((PktQ *)D_00580DE8)[0].q = 0;
-    ((PktQ *)D_00580DE8)[0].w[0] = (D_00580DE4 - 1) | 0x70000000;
+    ((PktQ *)g_SgIdPacket)[0].q = 0;
+    ((PktQ *)g_SgIdPacket)[0].w[0] = (g_SgIdPacketIndex - 1) | 0x70000000;
 }
 
 void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4)
@@ -382,7 +382,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
     Cmd16 *pkt = a3;
 
     D_00308914 = 0;
-    switch (D_0030890C) {
+    switch (g_SgIdDrawMode) {
     case 1:
         break;
     case 2:
@@ -395,20 +395,20 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
         }
         break;
     }
-    D_00580DE4 = 1;
-    D_00580DE8 = pkt;
-    *(u_long128 *)&D_00580DE8[D_00580DE4] = 0;
-    D_00580DE8[D_00580DE4].q.raw = 0x1000000000000001ULL;
-    D_00580DE8[D_00580DE4].id.d = 0x0000000000EEEEEEULL;
-    D_00580DE4++;
-    *(u_long128 *)&D_00580DE8[D_00580DE4] = 0;
-    D_00580DE8[D_00580DE4].q.raw = 0x00000000000707FAULL;
-    D_00580DE8[D_00580DE4].id.d = 0x0000000000000047ULL;
-    D_00580DE4++;
-    giftag = &D_00580DE8[D_00580DE4];
-    D_00580DE8[D_00580DE4].q.raw = 0x4001C00000008000ULL;
+    g_SgIdPacketIndex = 1;
+    g_SgIdPacket = pkt;
+    *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
+    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x1000000000000001ULL;
+    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000EEEEEEULL;
+    g_SgIdPacketIndex++;
+    *(u_long128 *)&g_SgIdPacket[g_SgIdPacketIndex] = 0;
+    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x00000000000707FAULL;
+    g_SgIdPacket[g_SgIdPacketIndex].id.d = 0x0000000000000047ULL;
+    g_SgIdPacketIndex++;
+    giftag = &g_SgIdPacket[g_SgIdPacketIndex];
+    g_SgIdPacket[g_SgIdPacketIndex].q.raw = 0x4001C00000008000ULL;
     giftag->id.d = 0x0000000000004441ULL;
-    D_00580DE4++;
+    g_SgIdPacketIndex++;
     tri = a1->tri;
     rgba[3] = 0x80;
     v[2][3] = 1.0f;
@@ -425,7 +425,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             v[0][1] = y;
             v[0][2] = z;
         }
-        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 1], v[0], a2) != 0) {
+        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 1], v[0], a2) != 0) {
             continue;
         }
         {
@@ -437,7 +437,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             v[1][1] = y;
             v[1][2] = z;
         }
-        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 2], v[1], a2) != 0) {
+        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 2], v[1], a2) != 0) {
             continue;
         }
         {
@@ -449,23 +449,23 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             v[2][1] = y;
             v[2][2] = z;
         }
-        if (Sg_IdProject((Quad *)&D_00580DE8[D_00580DE4 + 3], v[2], a2) != 0) {
+        if (Sg_IdProject((Quad *)&g_SgIdPacket[g_SgIdPacketIndex + 3], v[2], a2) != 0) {
             continue;
         }
         {
             u32 c = (D_00308914 != 0) ? (tri->surface & 0x3F) : (i & 0x3F);
-            PktQ *q = (PktQ *)((D_00580DE4 << 4) + (u32)D_00580DE8);
+            PktQ *q = (PktQ *)((g_SgIdPacketIndex << 4) + (u32)g_SgIdPacket);
             q[0].s[0] = (c & 3) << 6;
             q[0].s[1] = (c << 4) & 0xC0;
             q[0].s[2] = (c >> 4) << 6;
             q[0].s[3] = 0x80;
-            D_00580DE4 += 4;
+            g_SgIdPacketIndex += 4;
             count++;
         }
     }
     ((IdGifTag *)giftag)->NLOOP = count;
-    ((PktQ *)D_00580DE8)[0].q = 0;
-    ((PktQ *)D_00580DE8)[0].w[0] = (D_00580DE4 - 1) | 0x70000000;
+    ((PktQ *)g_SgIdPacket)[0].q = 0;
+    ((PktQ *)g_SgIdPacket)[0].w[0] = (g_SgIdPacketIndex - 1) | 0x70000000;
 }
 
 void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3, DmaChannel *a4);
@@ -480,7 +480,7 @@ void Sg_IdDrawMain(void)
     float m1[4][4];
     float m2[4][4];
 
-    if (m != 0 && D_0030890C != 0) {
+    if (m != 0 && g_SgIdDrawMode != 0) {
         i = 0;
         b2 = Ch_SysGetScreenMatrixPtr();
         b1 = Ch_SysGetCameraMatrixPtr();

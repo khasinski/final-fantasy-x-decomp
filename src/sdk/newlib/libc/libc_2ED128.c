@@ -43,7 +43,7 @@ int fflush(W11File *fp)
     int n, t;
 
     if (fp == 0) {
-        return _fwalk(D_005681A4, fflush);
+        return _fwalk(g_LibcImpurePtr, fflush);
     }
     V7_CHECK_INIT(fp);
     t = fp->_flags;
@@ -144,7 +144,7 @@ void _cleanup_r(W11Reent *r)
 
 void func_002ED4F0(void)
 {
-    _cleanup_r(D_005681A4);
+    _cleanup_r(g_LibcImpurePtr);
 }
 
 void func_002ED500(W11Reent *s)
@@ -190,7 +190,7 @@ W11File *_fopen_r(W11Reent *ptr, const char *file, const char *mode)
 
 W11File *func_002ED670(const char *file, const char *mode)
 {
-    return _fopen_r(D_005681A4, file, mode);
+    return _fopen_r(g_LibcImpurePtr, file, mode);
 }
 
 int func_002ED6A0(W11File *fp, const char *fmt, ...)
@@ -234,8 +234,8 @@ void _free_r(W11Reent *ptr, void *mem)
         }
         p->size = sz | 1;
         V7_TOP = p;
-        if ((unsigned long)sz >= (unsigned long)D_005685B0) {
-            _malloc_trim_r(ptr, D_005685B8);
+        if ((unsigned long)sz >= (unsigned long)g_MallocTrimThreshold) {
+            _malloc_trim_r(ptr, g_MallocTopPad);
         }
         func_002EF198(ptr);
         return;
@@ -299,8 +299,8 @@ void _free_r(W11Reent *ptr, void *mem)
     func_002EF198(ptr);
 }
 
-extern char *D_005685C0; /* sbrk_base */
-extern struct { int arena; } D_005685D8; /* current_mallinfo */
+extern char *g_MallocSbrkBase; /* sbrk_base */
+extern struct { int arena; } g_MallocCurrentMallinfo; /* current_mallinfo */
 struct W11Reent;
 u32 _sbrk_r(struct W11Reent *ptr, int a); /* _sbrk_r */
 unsigned long func_002EAC90(unsigned long a, unsigned long b); /* __udivdi3 */
@@ -331,14 +331,14 @@ int _malloc_trim_r(W11Reent *ptr, u32 pad)
         current_brk = (void *)_sbrk_r(ptr, 0);
         top_size = current_brk - (char *)V7_TOP;
         if (top_size >= 16) {
-            D_005685D8.arena = current_brk - D_005685C0;
+            g_MallocCurrentMallinfo.arena = current_brk - g_MallocSbrkBase;
             V7_TOP->size = top_size | 1;
         }
         func_002EF198(ptr);
         return 0;
     } else {
         V7_TOP->size = (top_size - extra) | 1;
-        D_005685D8.arena -= extra;
+        g_MallocCurrentMallinfo.arena -= extra;
         func_002EF198(ptr);
         return 1;
     }
@@ -498,11 +498,11 @@ int _fstat_r(W11Reent *ptr, int fd, V7Stat *st)
 {
     int r;
 
-    D_0057CBC0 = 0;
+    g_LibcErrno = 0;
     r = fstat(fd, st);
     if (r == -1) {
-        if (D_0057CBC0 != 0) {
-            ptr->_errno = D_0057CBC0;
+        if (g_LibcErrno != 0) {
+            ptr->_errno = g_LibcErrno;
         }
     }
     return r;
@@ -527,14 +527,14 @@ int _fwalk(W11Reent *ptr, int (*function)(W11File *))
 
 char *_findenv(const char *name, int *offset)
 {
-    return _findenv_r(D_005681A4, name, offset);
+    return _findenv_r(g_LibcImpurePtr, name, offset);
 }
 
 char *getenv(const char *name)
 {
     int offset;
 
-    return _findenv_r(D_005681A4, name, &offset);
+    return _findenv_r(g_LibcImpurePtr, name, &offset);
 }
 
 char *_findenv_r(W11Reent *reent_ptr, const char *name, int *offset)
@@ -613,8 +613,8 @@ void func_002EE288(W11File *fp)
     }
 }
 
-extern unsigned long D_005685C8;
-extern unsigned long D_005685D0;
+extern unsigned long g_MallocMaxSbrkedMem;
+extern unsigned long g_MallocMaxTotalMem;
 
 void malloc_extend_top(W11Reent *ptr, u32 nb)
 {
@@ -627,9 +627,9 @@ void malloc_extend_top(W11Reent *ptr, u32 nb)
     u32 old_top_size = old_top->size & ~3;
     char *old_end = (char *)old_top + old_top_size;
     unsigned long pagesz = 4096;
-    int sbrk_size = (int)((unsigned long)nb + D_005685B8 + 16);
+    int sbrk_size = (int)((unsigned long)nb + g_MallocTopPad + 16);
 
-    if (D_005685C0 != (char *)-1) {
+    if (g_MallocSbrkBase != (char *)-1) {
         sbrk_size = (int)(((unsigned long)(u32)sbrk_size + (pagesz - 1)) & ~(pagesz - 1));
     }
 
@@ -638,15 +638,15 @@ void malloc_extend_top(W11Reent *ptr, u32 nb)
         return;
     }
 
-    D_005685D8.arena += sbrk_size;
+    g_MallocCurrentMallinfo.arena += sbrk_size;
     if (brk == old_end) {
         top_size = sbrk_size + old_top_size;
         V7_TOP->size = top_size | 1;
     } else {
-        if (D_005685C0 == (char *)-1) {
-            D_005685C0 = brk;
+        if (g_MallocSbrkBase == (char *)-1) {
+            g_MallocSbrkBase = brk;
         } else {
-            D_005685D8.arena += brk - old_end;
+            g_MallocCurrentMallinfo.arena += brk - old_end;
         }
         front_misalign = ((u32)(brk + 8)) & 15;
         if (front_misalign > 0) {
@@ -660,7 +660,7 @@ void malloc_extend_top(W11Reent *ptr, u32 nb)
         if (new_brk == (char *)-1) {
             return;
         }
-        D_005685D8.arena += correction;
+        g_MallocCurrentMallinfo.arena += correction;
         V7_TOP = (V7MChunk *)brk;
         top_size = (new_brk - brk) + correction;
         V7_TOP->size = top_size | 1;
@@ -678,11 +678,11 @@ void malloc_extend_top(W11Reent *ptr, u32 nb)
             }
         }
     }
-    if ((unsigned long)D_005685D8.arena > D_005685C8) {
-        D_005685C8 = D_005685D8.arena;
+    if ((unsigned long)g_MallocCurrentMallinfo.arena > g_MallocMaxSbrkedMem) {
+        g_MallocMaxSbrkedMem = g_MallocCurrentMallinfo.arena;
     }
-    if ((unsigned long)D_005685D8.arena > D_005685D0) {
-        D_005685D0 = D_005685D8.arena;
+    if ((unsigned long)g_MallocCurrentMallinfo.arena > g_MallocMaxTotalMem) {
+        g_MallocMaxTotalMem = g_MallocCurrentMallinfo.arena;
     }
 }
 

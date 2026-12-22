@@ -26,20 +26,20 @@ void AtelSetLoveParamDisable(int bit, int on) {
 void AtelUpdateBindMaskUnion(void) {
     int i;
 
-    D_0058E488 = 0;
+    g_AtelBindMaskUnion = 0;
     for (i = 0; i < 16; i++) {
-        D_0058E488 |= D_0058E448[i];
+        g_AtelBindMaskUnion |= g_AtelBindMask[i];
     }
 }
 
 u32 AtelGetBindMaskStatus(void) {
-    return D_0058E488;
+    return g_AtelBindMaskUnion;
 }
 
 void Atel_SetBindMask(int id)
 {
     if (id < 0x200) {
-        D_0058E448[id / 32] |= 1 << (id % 32);
+        g_AtelBindMask[id / 32] |= 1 << (id % 32);
         AtelUpdateBindMaskUnion();
     }
 }
@@ -47,7 +47,7 @@ void Atel_SetBindMask(int id)
 void Atel_ClearBindMask(int id)
 {
     if (id < 0x200) {
-        D_0058E448[id / 32] &= ~(1 << (id % 32));
+        g_AtelBindMask[id / 32] &= ~(1 << (id % 32));
         AtelUpdateBindMaskUnion();
     }
 }
@@ -56,7 +56,7 @@ void AtelAllClearBindMask(void) {
     int i;
 
     for (i = 15; i >= 0; i--) {
-        D_0058E448[i] = 0;
+        g_AtelBindMask[i] = 0;
     }
     AtelUpdateBindMaskUnion();
 }
@@ -78,13 +78,13 @@ int func_00138738(void) {
 }
 
 char *AtelGetVersion(void) {
-    return D_0056A688;
+    return g_AtelVersionString;
 }
 
 void AtelRegistBattleEndMovieFadeout(int a, int b, int c) {
-    D_0058E434 = a;
-    D_0058E438 = b;
-    D_0058E43C = c;
+    g_AtelBattleEndMovieFadeoutTime = a;
+    g_AtelBattleEndMovieFadeoutFrames = b;
+    g_AtelBattleEndMovieFadeoutWait = c;
 }
 
 void AtelClearSepQueue(void) {
@@ -94,8 +94,8 @@ void AtelClearSepQueue(void) {
 void AtelPushSepQueue(int a, int b) {
     int i = D_0058E940;
 
-    D_0058E948[i] = a;
-    D_0058E968[i] = b;
+    g_AtelSepQueueIds[i] = a;
+    g_AtelSepQueueFades[i] = b;
     D_0058E940 = i + 1;
 }
 
@@ -103,7 +103,7 @@ void Atel_FadeOutQueuedSeps(void) {
     int i;
 
     for (i = 0; i < D_0058E940; i++) {
-        SndSepVolumeFadeOut(D_0058E948[i], D_0058E968[i]);
+        SndSepVolumeFadeOut(g_AtelSepQueueIds[i], g_AtelSepQueueFades[i]);
     }
     AtelClearSepQueue();
 }
@@ -149,19 +149,19 @@ void AtelBindEff2OffSome(Actor *a, int mode) {
 }
 
 void func_00138A48(void) {
-    D_0058E424 = 0;
+    g_AtelEffectFlags2 = 0;
 }
 
 void func_00138A58(int bit) {
-    D_0058E424 |= 1 << bit;
+    g_AtelEffectFlags2 |= 1 << bit;
 }
 
 void func_00138A78(int bit) {
-    D_0058E424 &= ~(1 << bit);
+    g_AtelEffectFlags2 &= ~(1 << bit);
 }
 
 u32 AtelGetEffectFlags(void) {
-    return D_0058E424;
+    return g_AtelEffectFlags2;
 }
 
 void Atel_PlayTimeUpdate(void)
@@ -170,9 +170,9 @@ void Atel_PlayTimeUpdate(void)
     u32 limit;
     int v;
 
-    D_0058E93C++;
+    g_AtelPlayTimeFrames++;
     limit = FFXGetVideoMode() ? 50 : 60;
-    if (D_0058E93C >= limit) {
+    if (g_AtelPlayTimeFrames >= limit) {
         v = r->playSeconds;
         if (v < 0) {
             r->playSeconds = 0;
@@ -182,24 +182,24 @@ void Atel_PlayTimeUpdate(void)
         } else {
             r->playSeconds = 0x36EE7F;
         }
-        D_0058E93C = 0;
+        g_AtelPlayTimeFrames = 0;
     }
 }
 
 void AtelRegistEventHooks(AtelEventHook a, AtelEventHook b) {
-    D_0058E934 = a;
-    D_0058E938 = b;
+    g_AtelEventHookA = a;
+    g_AtelEventHookB = b;
 }
 
 void AtelCallEventHookA(void) {
-    if (D_0058E934 != 0) {
-        D_0058E934();
+    if (g_AtelEventHookA != 0) {
+        g_AtelEventHookA();
     }
 }
 
 void AtelCallEventHookB(void) {
-    if (D_0058E938 != 0) {
-        D_0058E938();
+    if (g_AtelEventHookB != 0) {
+        g_AtelEventHookB();
     }
 }
 
@@ -208,11 +208,11 @@ int MsBattleCheck_thunk(void) {
 }
 
 int AtelGetInWater(void) {
-    return D_0058E931;
+    return g_AtelInWater;
 }
 
 void AtelSetInWater(int v) {
-    D_0058E931 = v;
+    g_AtelInWater = v;
 }
 
 int AtelGetEffectState(void) {
@@ -240,11 +240,11 @@ int AtelGetSepGroupMask(void) {
 }
 
 int AtelGetMenuExecStatus(void) {
-    return D_0058E930;
+    return g_AtelMenuExecStatus;
 }
 
 void AtelSetMenuExecStatus(int v) {
-    D_0058E930 = v;
+    g_AtelMenuExecStatus = v;
 }
 
 float func_00138C88(void) {
@@ -352,7 +352,7 @@ char *Atel_GetBinHdrExpandName(ScrBlobQ *p) {
             return (char *)p + q->w10;
         }
     }
-    return D_0056A6A0;
+    return g_AtelBinHdrExpandName;
 }
 
 float AtelGetBinHdrExpandGuideAng(ScrBlobQ *p) {
@@ -467,8 +467,8 @@ typedef struct AtelKeyTable {
 } AtelKeyTable;
 
 int func_00139298(AtelKeyTable *t, int key, int key2) {
-    if (key == D_0058E40C && key == D_0058E410) {
-        return D_0058E414;
+    if (key == g_AtelMotionRequestKeyA && key == g_AtelMotionRequestKeyB) {
+        return g_AtelMotionRequestResult;
     }
     return -1;
 }
@@ -527,7 +527,7 @@ char *AtelGetBinHdrExpandList(ScrBlobQ *p) {
             return (char *)p + q->listOffset;
         }
     }
-    return D_0030B900;
+    return g_AtelBinHdrExpandListEmpty;
 }
 
 u16 *func_00139440(int dump) {
@@ -538,7 +538,7 @@ u16 *func_00139440(int dump) {
     if (D_0058E3D8->script != 0) {
         tbl = (u16 *)AtelGetBinHdrExpandList(D_0058E3D8->script);
     } else {
-        tbl = (u16 *)D_0030B900;
+        tbl = (u16 *)g_AtelBinHdrExpandListEmpty;
     }
     AtelSetCurrentCtrl(old);
     if (dump != 0) {
@@ -889,7 +889,7 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
     AtelExpansionExtra *s;
 
     if (v == 0) {
-        func_002EF240(D_0056A6A8);
+        func_002EF240(g_AtelMapIndexNoneFmt);
         return -1;
     }
     v = ((CamInfo *)((char *)p + v))[i].mapIndex;
@@ -908,12 +908,12 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
                 lang = 0;
             }
             v = ((int *)((char *)p + s->localizedMapsOffset))[lang];
-            func_002EF240(D_0056A6C0, v, lang);
+            func_002EF240(g_AtelMapIndexCountryFmt, v, lang);
         } else {
-            func_002EF240(D_0056A6E0, v);
+            func_002EF240(g_AtelMapIndexDefaultFmt, v);
         }
     } else {
-        func_002EF240(D_0056A6E0, v);
+        func_002EF240(g_AtelMapIndexDefaultFmt, v);
     }
     return v;
 }
@@ -1026,7 +1026,7 @@ CamInfo *AtelGetBinHdrCamInfo(ScrBlobQ *p, int k) {
         }
         r = (CamInfo *)((char *)p + k);
     } else {
-        r = (CamInfo *)D_0030B908;
+        r = (CamInfo *)g_AtelBinHdrCamInfoDefault;
     }
     return r;
 }
@@ -1123,7 +1123,7 @@ EvGameState *AtelGetCurCtrlWork(void) {
 }
 
 EvGameState *AtelGetCtrlWork(int i) {
-    return &D_0058D450[i];
+    return &g_AtelCtrlWorks[i];
 }
 
 EvGameState *AtelSetCurrentCtrl(EvGameState *ctrl) {

@@ -58,7 +58,7 @@ R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p)
 
 void func_0019A2E0(W3Img *img)
 {
-    R2Qw *p = D_00303550;
+    R2Qw *p = g_SgPacketPtr;
     DmaChannel *ch;
 
     p->tag.qwc = 5;
@@ -87,7 +87,7 @@ void func_0019A2E0(W3Img *img)
     p->tag.pad = 0;
     ch = sceDmaGetChan(2);
     FlushCache(0);
-    sceDmaSend(ch, D_00303550);
+    sceDmaSend(ch, g_SgPacketPtr);
     sceDmaSync(ch, 0, 0);
 }
 

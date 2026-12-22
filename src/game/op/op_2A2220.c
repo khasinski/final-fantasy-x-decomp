@@ -492,7 +492,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x1000:
-        if (D_00764990.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (u32)p <= 0x01FFFFFFU) {
+        if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (u32)p <= 0x01FFFFFFU) {
             p += 2;
             break;
         }
@@ -500,7 +500,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
         if (idx < 0) {
             goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        if (D_00703E20.textureMask.used[idx] != 0) {
+        if (g_OpusHandlePool.textureMask.used[idx] != 0) {
             p += 2;
             break;
         }
@@ -510,7 +510,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             int i;
 
             for (i = 0; i < 8; i++) {
-                used_mask |= D_00703E20.textureMask.used[i];
+                used_mask |= g_OpusHandlePool.textureMask.used[i];
             }
             bit = D_00373680[arg];
             for (i = 0; i < 2; i++) {
@@ -522,10 +522,10 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
         found_slot:
             {
-                u8 *base = (u8 *)&D_00703E20;
-                int off0 = idx * sizeof(D_00703E20.tex[0]);
-                u8 *clut_b = (u8 *)D_00703E20.clut;
-                u8 *tex_b = (u8 *)D_00703E20.tex;
+                u8 *base = (u8 *)&g_OpusHandlePool;
+                int off0 = idx * sizeof(g_OpusHandlePool.tex[0]);
+                u8 *clut_b = (u8 *)g_OpusHandlePool.clut;
+                u8 *tex_b = (u8 *)g_OpusHandlePool.tex;
                 /* DEBT(ORDER): Keep base, clut_b, tex_b live here to preserve instruction scheduling. */
                 __asm__ volatile("" : "+r"(base));
                 base = base + idx;
@@ -569,7 +569,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
     case 0x2000:
         {
             s16 *p_next;
-            if (D_00764990.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (u32)p <= 0x01FFFFFFU) {
+            if (g_OpRuntimeState.mirror != 0 && (D_2008250.h40 & OP_TEST_MONSTER) && (u32)p <= 0x01FFFFFFU) {
                 p_next = p + 2;
                 goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -577,7 +577,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             if (idx < 0) {
                 goto err; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            if ((D_00703E20.textureMask.used[idx] & 0x80) == 0) {
+            if ((g_OpusHandlePool.textureMask.used[idx] & 0x80) == 0) {
                 int t0 = opus_get_monster_gstex(idx);
                 int t1;
                 Oef2Texture *tex;
@@ -600,13 +600,13 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                     func_002B4BA8(src, tex_id, clut_id, a, b);
                 }
                 {
-                    u8 *pool = (u8 *)&D_00703E20;
+                    u8 *pool = (u8 *)&g_OpusHandlePool;
                     /* DEBT(REG): Keep the texture pair offset in v1 through the slot scan. */
                     register int off __asm__("$3");
                     u8 *tex_p;
                     Oef2Texture **tp;
                     Oef2Texture **tp_cur;
-                    off = idx * sizeof(D_00703E20.tex[0]);
+                    off = idx * sizeof(g_OpusHandlePool.tex[0]);
                     tex_p = (u8 *)((HandlePool *)pool)->tex;
                     p_next = p + 2;
                     tp = (Oef2Texture **)((u32)off + (u32)tex_p);
@@ -640,7 +640,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             p = p_next;
             break;
         err:
-            if (D_00764990.mirror != 0) {
+            if (g_OpRuntimeState.mirror != 0) {
                 DebugPrintf(D_005755E8);
                 p_next = p + 2;
                 goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -925,7 +925,7 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
 
 void func_002A38A0(ScriptThread *p, u8 *t, int flag)
 {
-    GsEnvPacket *g = &D_006F2CE0;
+    GsEnvPacket *g = &g_GsEnvInitPacket;
     u16 fba;
     u64 q2;
     s32 r2;
@@ -1116,7 +1116,7 @@ void func_002A38A0(ScriptThread *p, u8 *t, int flag)
         A38_T(0x160) = t2;
         func_002DA610(z0, z1);
     }
-    sceDmaSend(D_003F395C, (void *)((s32)p - (s32)0x80000000));
+    sceDmaSend(g_OpDmaGif, (void *)((s32)p - (s32)0x80000000));
     func_002DA610(0, 0);
 }
 

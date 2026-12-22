@@ -547,22 +547,22 @@ void yiArc_readmem(void *a, R2Mat40 *b) {
     }
 }
 
-extern s32 D_0065F750[12]; /* DMA tag + VIF codes sent by func_0017B390 */
+extern s32 g_YiFrameGifPacket[12]; /* DMA tag + VIF codes sent by func_0017B390 */
 void func_0017B390(void) {
     DmaChannel *temp_2_2;
     s32 *temp_2;
     s32 *temp_3;
 
-    D_0065F750[0] = 0x8004;
-    D_0065F750[1] = 0x10000000;
-    temp_3 = &D_0065F750[4];
-    D_0065F750[2] = 0xE;
-    D_0065F750[3] = 0;
+    g_YiFrameGifPacket[0] = 0x8004;
+    g_YiFrameGifPacket[1] = 0x10000000;
+    temp_3 = &g_YiFrameGifPacket[4];
+    g_YiFrameGifPacket[2] = 0xE;
+    g_YiFrameGifPacket[3] = 0;
     temp_3[0] = 0x01000000;
     temp_3[1] = 1;
     temp_3[2] = 0x4C;
     temp_3[3] = 0;
-    temp_2 = &D_0065F750[8];
+    temp_2 = &g_YiFrameGifPacket[8];
     temp_2[0] = 0x01000000;
     temp_2[1] = 1;
     temp_2[2] = 0x4D;
@@ -574,7 +574,7 @@ void func_0017B390(void) {
     temp_2_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2_2);
     FlushCache(0);
-    sceDmaSendN(temp_2_2, D_0065F750, 5);
+    sceDmaSendN(temp_2_2, g_YiFrameGifPacket, 5);
     func_002DA610(0, 0);
 }
 
@@ -893,7 +893,7 @@ void yiLoadVramImage(YiLoadCtx *ctx, void *texture, void *pixels)
     }
 }
 
-extern u8 D_0030E9E8[];
+extern u8 g_YiSwizzleColumns4Tbl[];
 
 static inline int yi_unpack_nibble(int value, unsigned shift)
 {
@@ -916,13 +916,13 @@ int yiSwizzleColumns4(u8 *src0, u8 *dst0)
         index = (bank & 1) << 7;
         for (row = 0; row < 16; row++) {
             for (pair = 0; pair < 4; pair++) {
-                pixel = D_0030E9E8[index];
+                pixel = g_YiSwizzleColumns4Tbl[index];
                 shiftLo = (pixel & 1) << 2;
                 byteIndex = pixel >> 1;
                 byteLo = src[byteIndex];
                 packed = yi_unpack_nibble(byteLo, shiftLo);
 
-                pixel = D_0030E9E8[index + 1];
+                pixel = g_YiSwizzleColumns4Tbl[index + 1];
                 byteIndex = pixel >> 1;
                 byteHi = src[byteIndex];
                 shiftHi = (pixel & 1) << 2;
@@ -939,11 +939,11 @@ int yiSwizzleColumns4(u8 *src0, u8 *dst0)
     return 0;
 }
 
-extern u8 D_0030EAE8[];
-extern u8 D_0030EB68[];
-extern u8 D_0030EB88[];
-extern u8 D_0030EBA8[];
-extern u8 D_0030EBC8[];
+extern u8 g_YiSwizzleColumnsTbl[];
+extern u8 g_YiSwizzlePage4BlockTable[];
+extern u8 g_YiSwizzlePage4IndexTable[];
+extern u8 g_YiSwizzlePageBlockTable[];
+extern u8 g_YiSwizzlePageIndexTable[];
 void *yiMalloc(int size);
 void yiFree(void *h);
 
@@ -959,7 +959,7 @@ int yiSwizzleColumns(u8 *src, u8 *dst)
         idx = (i & 1) << 6;
         for (j = 0; j < 16; j++) {
             for (k = 0; k < 4; k++) {
-                d[n] = s[D_0030EAE8[idx]];
+                d[n] = s[g_YiSwizzleColumnsTbl[idx]];
                 idx++;
                 n++;
             }
@@ -985,7 +985,7 @@ int yiSwizzlePage4(int w, int h, u8 *src, u8 *dst)
     n = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int idx = D_0030EB88[n];
+            int idx = g_YiSwizzlePage4IndexTable[n];
             tblX[idx] = j;
             tblY[idx] = i;
             n++;
@@ -997,7 +997,7 @@ int yiSwizzlePage4(int w, int h, u8 *src, u8 *dst)
     func_002EF0D0(buf2, 0, 0x100);
     for (i = 0; i < ny; i++) {
         for (j = 0; j < nx; j++) {
-            int blk = D_0030EB68[i * nx + j];
+            int blk = g_YiSwizzlePage4BlockTable[i * nx + j];
             u8 *p1 = src + i * (sw << 4) + j * 16;
             u8 *b1 = buf1;
             u8 *p2;
@@ -1038,7 +1038,7 @@ int yiSwizzlePage(int w, int h, u8 *src, u8 *dst)
     n = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int idx = D_0030EBC8[n];
+            int idx = g_YiSwizzlePageIndexTable[n];
             tblX[idx] = j;
             tblY[idx] = i;
             n++;
@@ -1050,7 +1050,7 @@ int yiSwizzlePage(int w, int h, u8 *src, u8 *dst)
     func_002EF0D0(buf2, 0, 0x100);
     for (i = 0; i < ny; i++) {
         for (j = 0; j < nx; j++) {
-            int blk = D_0030EBA8[i * nx + j];
+            int blk = g_YiSwizzlePageBlockTable[i * nx + j];
             u8 *p1 = src + i * (sw << 4) + j * 16;
             u8 *b1 = buf1;
             u8 *p2;
@@ -1095,7 +1095,7 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
         }
     }
     if (i == 11) {
-        func_002ED6A0(*(void **)((u8 *)D_005681A4 + 0xC), "Error : width is not 2^n\n");
+        func_002ED6A0(*(void **)((u8 *)g_LibcImpurePtr + 0xC), "Error : width is not 2^n\n");
         return -1;
     }
     for (i = 0; i < 11; i++) {
@@ -1104,7 +1104,7 @@ int yiSwizzleImage(int w, int h, u8 *src, u8 *dst)
         }
     }
     if (i == 11) {
-        func_002ED6A0(*(void **)((u8 *)D_005681A4 + 0xC), "Error : width is not 2^n\n");
+        func_002ED6A0(*(void **)((u8 *)g_LibcImpurePtr + 0xC), "Error : width is not 2^n\n");
         return -1;
     }
 

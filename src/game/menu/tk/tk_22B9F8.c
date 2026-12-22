@@ -11,23 +11,23 @@
 void TkMenuDrawMenuAbility(int id, int x, int y, int a);
 void TkMn2DrawMenuWeapon(int id, int x, int y, int a);
 void func_002274A0(int a, int b, int c, int d);
-extern s32 D_00693B30[];
-extern s32 D_00693B50[];
-extern s32 D_00693AA4;
+extern s32 g_TkMenuEquipKeptHP[];
+extern s32 g_TkMenuEquipKeptMP[];
+extern s32 g_TkMenuEquipFadeStep;
 
 void TkMenuEquipLoadLayout(void)
 {
-    TkMn2SeqGetRect(D_00571860, D_00693AC8);
-    TkMn2SeqGetPos(D_00571870, D_00693AD0);
-    TkMn2SeqGetRect(D_00571880, D_00693AD8);
-    TkMn2SeqGetPos(D_00571890, D_00693AE0);
-    TkMn2SeqGetRect(D_005718A0, D_00693AE8);
+    TkMn2SeqGetRect(D_00571860, g_TkMenuEquipFrameRectA);
+    TkMn2SeqGetPos(D_00571870, g_TkMenuEquipListPos);
+    TkMn2SeqGetRect(D_00571880, g_TkMenuEquipFrameRectB);
+    TkMn2SeqGetPos(D_00571890, g_TkMenuEquipAbilityPos);
+    TkMn2SeqGetRect(D_005718A0, g_TkMenuEquipScrollBarRect);
 }
 
 void MenuWeapon_BuildKindList(int a, int b)
 {
     TkMn2BuildItemList_thunk(0x14);
-    D_00693AB0 = TkMn2GetListMax();
+    g_TkMenuWeaponKindCount = TkMn2GetListMax();
 }
 
 void MenuEquip_DrawWeaponAbilities(void)
@@ -41,14 +41,14 @@ void MenuEquip_DrawWeaponAbilities(void)
     if (D_00693AC0 != 0xFF) {
         i = 0;
         w = MsGetSaveWeapon(D_00693AC0, &buf);
-        x = D_00693AE0[0];
-        y = D_00693AE0[1];
+        x = g_TkMenuEquipAbilityPos[0];
+        y = g_TkMenuEquipAbilityPos[1];
         for (; i < w->slots; i++, y += 0x20) {
             func_00226D88(x, y, 0x10);
-            func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
+            func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         }
-        x = D_00693AE0[0];
-        y = D_00693AE0[1];
+        x = g_TkMenuEquipAbilityPos[0];
+        y = g_TkMenuEquipAbilityPos[1];
         for (i = 0; i < 4; i++, y += 0x20) {
             int id = w->abilities[i];
 
@@ -63,9 +63,9 @@ void TkMenuEquip_DrawCursor(void)
 {
     s16 v[2];
 
-    if (D_00693AA0 >= 0x1000) {
+    if (g_TkMenuEquipFade >= 0x1000) {
         TkMn2GetStatusWeaponMesPos(v, D_00693AB4);
-        func_002270F8(v[0], v[1], D_00693ABC);
+        func_002270F8(v[0], v[1], g_TkMenuEquipListOpen);
     }
 }
 
@@ -81,7 +81,7 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
 
         e += i;
         func_00226D88(x, y, 0);
-        func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
+        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (e->h0 != 0) {
             MsGetSaveWeapon(e->h0, &buf);
             TkMn2DrawMenuWeapon(e->h0, x, y, 0);
@@ -95,8 +95,8 @@ void MenuWeapon_DrawRows(int a, int b, int c, int x, int y)
 {
     int i;
 
-    x += D_00693AD0[0];
-    y += D_00693AD0[1];
+    x += g_TkMenuEquipListPos[0];
+    y += g_TkMenuEquipListPos[1];
     for (i = -1; i < 6; i++) {
         MenuWeapon_DrawRow((Task *)a, x, y, i + c, b);
         TkMn2DrawKickSyncPacket2_int();
@@ -109,17 +109,17 @@ void MenuWeapon_DrawList(Task *t)
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
     if (t->firstRow == t->targetRow) {
-        func_002274A0(D_00693AD0[1], 0xA0, 0, t->transition);
+        func_002274A0(g_TkMenuEquipListPos[1], 0xA0, 0, t->transition);
         MenuWeapon_DrawRows((int)t, 0, t->firstRow, 0, -0x20);
     } else {
-        func_002274A0(D_00693AD0[1], 0xA0, 1, t->transition);
+        func_002274A0(g_TkMenuEquipListPos[1], 0xA0, 1, t->transition);
         MenuWeapon_DrawRows((int)t, 1, t->firstRow, 0, -0x20);
-        func_002274A0(D_00693AD0[1], 0xA0, 2, t->transition);
+        func_002274A0(g_TkMenuEquipListPos[1], 0xA0, 2, t->transition);
         MenuWeapon_DrawRows((int)t, 2, t->targetRow, 0, (-(t->transition * 0xA0)) / 4096 - 0x20);
     }
     TkMn2DrawScissorClear();
-    MenuWeapon_DrawListCursor(t, D_00693AD0[0] + 0xC, D_00693AD0[1] + 1);
-    TkMn2DrawVertBar(D_00693AE8[0], D_00693AE8[1], D_00693AE8[2], D_00693AE8[3], t->firstRow, t->extent, (u16)t->itemCount);
+    MenuWeapon_DrawListCursor(t, g_TkMenuEquipListPos[0] + 0xC, g_TkMenuEquipListPos[1] + 1);
+    TkMn2DrawVertBar(g_TkMenuEquipScrollBarRect[0], g_TkMenuEquipScrollBarRect[1], g_TkMenuEquipScrollBarRect[2], g_TkMenuEquipScrollBarRect[3], t->firstRow, t->extent, (u16)t->itemCount);
     func_00225B00();
 }
 
@@ -142,7 +142,7 @@ void MenuEquip_OpenWeaponWindow(int a, int b)
     t->canClose = func_0022BF08;
     t->control.check = func_0022BF18;
     t->onRegister = MenuEquip_WindowIdle;
-    t->itemCount = D_00693AB0;
+    t->itemCount = g_TkMenuWeaponKindCount;
     t->selection = 0;
     t->firstRow = 0;
     t->targetRow = 0;
@@ -152,22 +152,22 @@ void MenuEquip_OpenWeaponWindow(int a, int b)
     t->y = 0x32;
     t->playSound = 0;
     TkMenuMainRegistWindow(t);
-    D_00693AA8 = t;
+    g_TkMenuEquipWeaponWindow = t;
 }
 
 void TkMenuEquipClearWindow(void)
 {
-    if (D_00693AA8 != 0) {
-        D_00693AA8->selectionStep = 0;
-        D_00693AA8->state = 0;
+    if (g_TkMenuEquipWeaponWindow != 0) {
+        g_TkMenuEquipWeaponWindow->selectionStep = 0;
+        g_TkMenuEquipWeaponWindow->state = 0;
     }
 }
 
 void TkMenuEquipCloseWindow(void)
 {
-    if (D_00693AA8 != 0) {
-        D_00693AA8->closeRequested = 1;
-        D_00693AA8 = 0;
+    if (g_TkMenuEquipWeaponWindow != 0) {
+        g_TkMenuEquipWeaponWindow->closeRequested = 1;
+        g_TkMenuEquipWeaponWindow = 0;
     }
 }
 
@@ -180,7 +180,7 @@ void MenuEquip_PickItem(void)
 {
     SysEntry *e = SYS_TBL;
 
-    e += D_00693AA8->selection;
+    e += g_TkMenuEquipWeaponWindow->selection;
     if (e->h0 != 0) {
         D_00693AC0 = e->h0;
     } else {
@@ -202,15 +202,15 @@ int TkMn2ArmsRefreshArms(int *stp)
 again:
     switch (st) {
     case 0:
-        D_00693B70 = -1;
+        g_TkMn2ArmsRefreshIndex = -1;
         /* fallthrough */
     case 1:
         *stp = 9;
         /* fallthrough */
     case 9:
-        D_00693B70++;
-        if (D_00693B70 < total) {
-            Actor *w = AtelGetBasicWork(D_00693B70);
+        g_TkMn2ArmsRefreshIndex++;
+        if (g_TkMn2ArmsRefreshIndex < total) {
+            Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
             int id = func_0013B068(w);
             register int ok __asm__("$5") = 0; /* DEBT(REG): keep the eligibility flag in a1 and actor ID in a0. */
             if (w->bindingType == ATEL_BIND_CHARACTER && w->character != 0) {
@@ -233,10 +233,10 @@ again:
         st = 3;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 3: {
-        Actor *w = AtelGetBasicWork(D_00693B70);
+        Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         int id = func_0013B068(w);
         if (w->attachmentMask & 1) {
-            if (D_00693AF0[id] != TkMenuGetWeapon(id)) {
+            if (g_TkMenuEquipCharWeaponIds[id] != TkMenuGetWeapon(id)) {
                 if (w->attachments.bindings.parts.characters[0] != 0) {
                     TkCh_Dispose(w->attachments.bindings.parts.characters[0]);
                 }
@@ -255,7 +255,7 @@ again:
     }
     case 4:
     case_4: {
-        Actor *w = AtelGetBasicWork(D_00693B70);
+        Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         if (Ch_DataReadSync(w->attachments.modelIds[0]) == 1) {
             break;
         }
@@ -263,7 +263,7 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 5: {
-        Actor *w = AtelGetBasicWork(D_00693B70);
+        Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         Chr *ch = TkCh_Allocate(w->attachments.modelIds[0]);
         w->attachments.bindings.parts.characters[0] = ch;
         Ch_SoundSetId(ch, 0xF);
@@ -274,10 +274,10 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 6: {
-        Actor *w = AtelGetBasicWork(D_00693B70);
+        Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         int id = func_0013B068(w);
         if (w->attachmentMask & 2) {
-            if (D_00693B10[id] != TkMenuGetArmor(id)) {
+            if (g_TkMenuEquipCharArmorIds[id] != TkMenuGetArmor(id)) {
                 if (w->attachments.bindings.parts.characters[1] != 0) {
                     TkCh_Dispose(w->attachments.bindings.parts.characters[1]);
                 }
@@ -301,7 +301,7 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 7: {
-        Actor *w = AtelGetBasicWork(D_00693B70);
+        Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         if (Ch_DataReadSync(w->attachments.modelIds[1]) == 1) {
             break;
         }
@@ -309,7 +309,7 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 8: {
-        Actor *w = AtelGetBasicWork(D_00693B70);
+        Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
         Chr *ch = TkCh_Allocate(w->attachments.modelIds[1]);
         w->attachments.bindings.parts.characters[1] = ch;
         Ch_SoundSetId(ch, 0xF);
@@ -327,7 +327,7 @@ again:
     return ret;
 }
 
-extern int D_00693AB8;
+extern int g_TkMenuEquipOldGear;
 extern char D_005718E0[];
 extern char D_005718F0[];
 extern char D_00571900[];
@@ -359,13 +359,13 @@ void TkMenuCtrlEquip(Task *t)
     pad0 = TOMenuGetControlPad();
     padRep = TOMenuGetControlPadRep();
     padTrg = TOMenuGetControlPadTrg();
-    Menu_CursorEase(0, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4);
-    D_00693AA0 += D_00693AA4;
-    if (D_00693AA0 > 0x1000) {
-        D_00693AA0 = 0x1000;
+    Menu_CursorEase(0, &D_003258C8, &D_003258CC, &D_003258D0, &g_TkMenuFacePlayerPos);
+    g_TkMenuEquipFade += g_TkMenuEquipFadeStep;
+    if (g_TkMenuEquipFade > 0x1000) {
+        g_TkMenuEquipFade = 0x1000;
     }
-    if (D_00693AA0 < 0) {
-        D_00693AA0 = 0;
+    if (g_TkMenuEquipFade < 0) {
+        g_TkMenuEquipFade = 0;
     }
     st = t->control.step;
     stp = &t->control.step;
@@ -380,7 +380,7 @@ again:
         st = 1;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 1:
-        if (D_00693AA0 < 0x1000) {
+        if (g_TkMenuEquipFade < 0x1000) {
             break;
         }
         *stp = 2;
@@ -468,7 +468,7 @@ again:
     case 15: {
         int type = MenuEquip_IsAltMode();
         MenuEquip_OpenWeaponWindow(TkMenuGetCurrentPlayer(), type);
-        D_00693ABC = 1;
+        g_TkMenuEquipListOpen = 1;
         *stp = 17;
         break;
     }
@@ -484,11 +484,11 @@ again:
         break;
     case 19:
         MenuEquip_PickItem();
-        if (D_00693AA8->selectionStep > 0) {
+        if (g_TkMenuEquipWeaponWindow->selectionStep > 0) {
             *stp = 20;
             break;
         }
-        if (D_00693AA8->selectionStep < 0) {
+        if (g_TkMenuEquipWeaponWindow->selectionStep < 0) {
             *stp = 26;
         }
         break;
@@ -504,25 +504,25 @@ again:
 
         switch (D_00693AB4) {
         case 0:
-            D_00693AB8 = TkMenuGetWeapon(chr);
+            g_TkMenuEquipOldGear = TkMenuGetWeapon(chr);
             break;
         case 1:
-            D_00693AB8 = TkMenuGetArmor(chr);
+            g_TkMenuEquipOldGear = TkMenuGetArmor(chr);
             break;
         }
         type = MenuEquip_IsAltMode();
         e = SYS_TBL;
-        e += D_00693AA8->results[0];
+        e += g_TkMenuEquipWeaponWindow->results[0];
         item = (e->h0 != 0) ? e->h0 : 0xFF;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
-        func_002EF240(D_005718E0, D_00693B30[chr]);
+        func_002EF240(D_005718E0, g_TkMenuEquipKeptHP[chr]);
         func_002EF240(D_005718F0, TkMenuGetHP(chr));
         flag = 0;
-        if (D_00693B30[chr] > TkMenuGetHP(chr)) {
+        if (g_TkMenuEquipKeptHP[chr] > TkMenuGetHP(chr)) {
             flag |= 1;
         }
-        if (D_00693B50[chr] > TkMenuGetMP(chr)) {
+        if (g_TkMenuEquipKeptMP[chr] > TkMenuGetMP(chr)) {
             flag |= 2;
         }
         func_002EF240(D_00571900, flag);
@@ -542,10 +542,10 @@ again:
             st = 23;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        MsEquipSaveWeapon(chr, type, D_00693AB8);
+        MsEquipSaveWeapon(chr, type, g_TkMenuEquipOldGear);
         TkMsSetSaveParam(chr);
-        TkMenuSetHP(chr, D_00693B30[chr]);
-        TkMenuSetMP(chr, D_00693B50[chr]);
+        TkMenuSetHP(chr, g_TkMenuEquipKeptHP[chr]);
+        TkMenuSetMP(chr, g_TkMenuEquipKeptMP[chr]);
         TkMenuOpenSubCmdWindow(s_msg, s_yes, s_no);
         st = 21;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -583,12 +583,12 @@ again:
         int type = MenuEquip_IsAltMode();
         SysEntry *e = SYS_TBL;
         int item;
-        e += D_00693AA8->results[0];
+        e += g_TkMenuEquipWeaponWindow->results[0];
         item = (e->h0 != 0) ? e->h0 : 0xFF;
         MsEquipSaveWeapon(chr, type, item);
         TkMsSetSaveParam(chr);
-        D_00693B30[chr] = TkMenuGetHP(chr);
-        D_00693B50[chr] = TkMenuGetMP(chr);
+        g_TkMenuEquipKeptHP[chr] = TkMenuGetHP(chr);
+        g_TkMenuEquipKeptMP[chr] = TkMenuGetMP(chr);
         st = 24;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
@@ -602,11 +602,11 @@ again:
         *stp = 27;
         break;
     case 25:
-        D_00693ABC = 0;
+        g_TkMenuEquipListOpen = 0;
         *stp = 7;
         break;
     case 27:
-        D_00693ABC = 0;
+        g_TkMenuEquipListOpen = 0;
         *stp = 7;
         break;
     case 28:
@@ -630,9 +630,9 @@ void MenuEquip_Draw(void)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    CALL_MenuStatus_DrawPage_INT(0, 0, TkMenuGetCurrentPlayer(), 0, &D_003258C8, &D_003258CC, &D_003258D0, &D_003258D4, D_00693AA0);
-    func_00226210(D_00693AC8[0], D_00693AC8[1], 6);
-    func_00226210(D_00693AD8[0], D_00693AD8[1], 7);
+    CALL_MenuStatus_DrawPage_INT(0, 0, TkMenuGetCurrentPlayer(), 0, &D_003258C8, &D_003258CC, &D_003258D0, &g_TkMenuFacePlayerPos, g_TkMenuEquipFade);
+    func_00226210(g_TkMenuEquipFrameRectA[0], g_TkMenuEquipFrameRectA[1], 6);
+    func_00226210(g_TkMenuEquipFrameRectB[0], g_TkMenuEquipFrameRectB[1], 7);
     CALL_TkMenuEquip_DrawCursor_INT();
     MenuEquip_DrawWeaponAbilities();
     func_00225B00();
@@ -646,23 +646,23 @@ void MenuEquip_Open(Task *t)
     int p;
 
     t->control.step = 0;
-    D_00693ABC = 0;
+    g_TkMenuEquipListOpen = 0;
     D_00693AC0 = 0xFF;
     D_003258C8 = 0;
     D_003258CC = TkMenuGetCurrentPlayerPos();
     D_003258D0 = TkMenuGetCurrentPlayerPos();
-    D_003258D4 = TkMenuGetCurrentPlayerPos();
+    g_TkMenuFacePlayerPos = TkMenuGetCurrentPlayerPos();
     for (i = 0; i < 7; i++) {
-        D_00693B10[i] = TkMenuGetArmor(i);
-        D_00693AF0[i] = TkMenuGetWeapon(i);
-        D_00693B30[i] = TkMenuGetHP(i);
-        D_00693B50[i] = TkMenuGetMP(i);
+        g_TkMenuEquipCharArmorIds[i] = TkMenuGetArmor(i);
+        g_TkMenuEquipCharWeaponIds[i] = TkMenuGetWeapon(i);
+        g_TkMenuEquipKeptHP[i] = TkMenuGetHP(i);
+        g_TkMenuEquipKeptMP[i] = TkMenuGetMP(i);
     }
     D_00693AB4 = 0;
     p = TkMenuGetCurrentPlayer();
     MenuWeapon_BuildKindList(p, MenuEquip_IsAltMode());
-    D_00693AA4 = 0x155;
-    D_00693AA0 = 0;
+    g_TkMenuEquipFadeStep = 0x155;
+    g_TkMenuEquipFade = 0;
     TkMn2SeqStartScene(D_005719B0);
     TkMn2SeqStartScene(D_005719B8);
     TkMn2SeqStartScene(D_005719C0);

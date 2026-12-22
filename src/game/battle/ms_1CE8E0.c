@@ -10,13 +10,13 @@
 #undef MsSetWeaponEffectAttribute
 
 s32 MsEffectGetLastMagicNum(void) {
-    return D_00319308;
+    return g_BtlLastMagic2;
 }
 
 int MsEffectGetLastMagicNum2(int id) {
     int r = -1;
     if (((u8 *)&id)[offsetof(BattleEffectKey, kind)] == 2) {
-        r = D_00319308;
+        r = g_BtlLastMagic2;
     }
     return r;
 }
@@ -30,7 +30,7 @@ int MsGetSummonerNum(int id) {
 }
 
 s8 MsGetAnimaChainOff(void) {
-    return D_00319426;
+    return g_BtlAnimaChainOff;
 }
 
 void func_001CE970(void) {
@@ -81,7 +81,7 @@ void MsEffectForceFree(int a) {
     } else {
         FlushCache(0);
         ((int (*)(int))FlushCache)(2); /* DEBT(CAST): FlushCache returns int, declared void in funcs.h */
-        (*(void (**)(int))0x1B00020)(D_00662620); /* DEBT(CAST): indirect call through fixed vector */
+        (*(void (**)(int))0x1B00020)(g_MsEventEffectId); /* DEBT(CAST): indirect call through fixed vector */
     }
 }
 
@@ -115,13 +115,13 @@ int MsEtEffectNumber(BattleStatusEffect *p, int n) {
 }
 
 void MsEtEffectInit(void) {
-    int r = MsEtEffectNumber(D_0031FA18, 0);
+    int r = MsEtEffectNumber(g_StatusTable, 0);
     r = MsEtEffectNumber(D_0031FA50.timed, r);
-    MsEtEffectNumber(D_0031FA88, r);
+    MsEtEffectNumber(g_StatusTable2, r);
 }
 
 void MsEtEffectReadInit(void) {
-    D_00662624 = 0;
+    g_MsEtEffectBuf = 0;
 }
 
 void MsEtEffectReadTex(void) {
@@ -145,29 +145,29 @@ void MsEtEffectRead(void)
         MsBattleError(D_0056E960);
     }
     Sg_MemSetAlign(0x40);
-    D_00662624 = user_malloc(0x50FF0, 5, D_0056E970, -1);
-    GetCD()->readFile(7, D_00662624, 0, 0);
+    g_MsEtEffectBuf = user_malloc(0x50FF0, 5, D_0056E970, -1);
+    GetCD()->readFile(7, g_MsEtEffectBuf, 0, 0);
     GetCD()->f8(0);
-    op_et_battle_init(D_00662624);
+    op_et_battle_init(g_MsEtEffectBuf);
 }
 
 void MsEtEffectSet(void) {
     op_et_battle_effect_init();
-    D_0031737C = D_00662624;
+    g_BtlEffectData = g_MsEtEffectBuf;
 }
 
 void MsEtEffectStop(void) {
-    if (D_00662624 != 0) {
+    if (g_MsEtEffectBuf != 0) {
         op_et_battle_effect_free();
     }
 }
 
 void MsEtEffectFree(void) {
-    if (D_00662624 != 0) {
+    if (g_MsEtEffectBuf != 0) {
         op_et_battle_effect_free();
-        user_free(D_00662624, 5);
-        D_00662624 = 0;
-        D_0031737C = 0;
+        user_free(g_MsEtEffectBuf, 5);
+        g_MsEtEffectBuf = 0;
+        g_BtlEffectData = 0;
     }
 }
 
@@ -206,7 +206,7 @@ int MsStatusEffectReflect(int id) {
     if (c->reflectEffectKey == 0) {
         r = MsGetEffID(c->reflectEffectSerial, 9, id);
         c->reflectEffectSerial++;
-        op_et_eff(D_0031737C, 0, 0xF, r);
+        op_et_eff(g_BtlEffectData, 0, 0xF, r);
         c->reflectEffectKey = r;
     }
     return r;
@@ -229,7 +229,7 @@ u32 MsEtCriticalEffect(int id, int unused) {
     BtlChr *c = MsGetChr(id);
     u32 r = MsGetEffID(c->sharedEffectSerial, 0xC, id);
     c->sharedEffectSerial++;
-    op_et_eff(D_0031737C, 0, 0x36, r);
+    op_et_eff(g_BtlEffectData, 0, 0x36, r);
     return r;
 }
 
@@ -242,14 +242,14 @@ void MsStatusEffectCheck(int id) {
 
     if (c->condition.bytes.escaped == 0) {
         for (i = 0; i < 12; i++) {
-            MsStatusEffect(id, c, &D_0031FA18[i], (c->params.statusFlags >> i) & 1, c->statusEffects);
+            MsStatusEffect(id, c, &g_StatusTable[i], (c->params.statusFlags >> i) & 1, c->statusEffects);
         }
         b = c->params.statusTurns;
         for (i = 0; i < 13; i++) {
             MsStatusEffect(id, c, &D_0031FA50.timed[i], b[i], c->statusEffects);
         }
         for (i = 0; i < 16; i++) {
-            MsStatusEffect(id, c, &D_0031FA88[i], (c->params.statusFlags2 >> i) & 1, c->statusEffects);
+            MsStatusEffect(id, c, &g_StatusTable2[i], (c->params.statusFlags2 >> i) & 1, c->statusEffects);
         }
     }
     v = MsGetColorStatus(id);
@@ -350,24 +350,24 @@ int MsSetChrEffect8(int a, int b, int c, int unused) {
     return 0;
 }
 
-int MsSetOwnerEffect7(int id, int a, int b) {
+int MsSetCommonEffect7(int id, int a, int b) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->sharedEffectSerial, 7, id);
     c->sharedEffectSerial = c->sharedEffectSerial + 1;
-    if (op_et_eff(D_0031737C, a, b, v) > 0) {
+    if (op_et_eff(g_BtlEffectData, a, b, v) > 0) {
         c->fAD2++;
         r = 1;
     }
     return r;
 }
 
-int MsSetOwnerEffect8(int id, int a, int b) {
+int MsSetCommonEffect8(int id, int a, int b) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     u32 v = MsGetEffID(c->sharedEffectSerial, 8, id);
     c->sharedEffectSerial = c->sharedEffectSerial + 1;
-    if (op_et_eff(D_0031737C, a, b, v) > 0) {
+    if (op_et_eff(g_BtlEffectData, a, b, v) > 0) {
         c->fAD3++;
         r = 1;
     }
@@ -412,7 +412,7 @@ s32 MsSetChrEffect(s32 a, s32 b, s32 c, s32 d, s32 e) {
         }
         temp_17 = MsGetEffID((s32) var_4, c, a);
         var_4_2 = 0;
-        if ((e == 0) || (D_00317337 == 0)) {
+        if ((e == 0) || (g_BtlNoChrEffectResource == 0)) {
             var_4_2 = temp_16->effectResource;
         }
         r = op_et_eff(var_4_2, b, d, (s32) temp_17);
@@ -455,7 +455,7 @@ void func_001CF8A0(Chr *key) {
 }
 
 u8 MsCheckStat(int i) {
-    return D_0031FA18[i].flags;
+    return g_StatusTable[i].flags;
 }
 
 u8 MsCheckStatCount(int i) {
@@ -463,11 +463,11 @@ u8 MsCheckStatCount(int i) {
 }
 
 u8 MsCheckStat2(int i) {
-    return D_0031FA88[i].flags;
+    return g_StatusTable2[i].flags;
 }
 
 int MsCheckWrongStatus(BattleActionData *p) {
-    BattleStatusEffect *e = D_0031FA18;
+    BattleStatusEffect *e = g_StatusTable;
     int i;
     u8 *b1;
     int v1, v2;
@@ -492,7 +492,7 @@ int MsCheckWrongStatus(BattleActionData *p) {
                 return -1;
             }
         }
-        e = D_0031FA88;
+        e = g_StatusTable2;
         for (i = 0; i < 16; i++, e++) {
             if (((p->statusMask >> i) & 1) > 0 && (e->flags & BTL_STATUS_GROUP_80)) {
                 return -1;
@@ -714,7 +714,7 @@ int MsEffectSetGuard(int id) {
             MsRegSEplay(id, a);
         }
         if (b >= 0) {
-            MsSetOwnerEffect8(id, 0, b);
+            MsSetCommonEffect8(id, 0, b);
         }
     }
     return 0;

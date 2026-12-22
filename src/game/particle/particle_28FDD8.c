@@ -103,7 +103,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     seg = n;
     sceVu0SubVector(&wk.previous, &wk.color, &wk.current);
     sceVu0DivVector(&wk.colorStep, &wk.previous, seg);
-    ref = &D_006A3924->tbl[ev->tail.animation];
+    ref = &g_PppCurrentHeapMgr->tbl[ev->tail.animation];
     wk.shape.draw.matrix = buf->out;
     wk.shape.draw.flags = 0x80;
     wk.shape.draw.params.depthBias = 0;

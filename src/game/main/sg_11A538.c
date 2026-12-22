@@ -1,7 +1,7 @@
 /* tu_029 0x11a538-0x11ba20: low; ~Sg (config/tu_map.tsv) */
 #define Sg_Main _hdr_Sg_Main
 #define Sg_MainInit _hdr_Sg_MainInit
-#define D_00580821 _hdr_D_00580821
+#define g_SgEffectMatrix _hdr_g_SgEffectMatrix
 #define op_gs1_transfer _hdr_op_gs1_transfer
 #define TkSyncV _hdr_TkSyncV
 #include "common.h"
@@ -13,11 +13,11 @@
 #include "ffx/chr_motion_names.h"
 #undef TkSyncV
 #undef op_gs1_transfer
-#undef D_00580821
+#undef g_SgEffectMatrix
 #undef Sg_MainInit
 #undef Sg_Main
 
-extern s8 D_00580821;
+extern s8 g_SgEffectMatrix;
 void MsCameraProcess(void);
 void MsEffectProcess(int);
 void Sg_SetDBuffDc(int);
@@ -30,46 +30,46 @@ SgDBuffDc *Sg_GetDBuffDC(s32 *p)
     if (p != 0) {
         *p = D_00307F2C;
     }
-    return &D_005804F0;
+    return &g_SgDBuffDc;
 }
 
 s32 Sg_GetScreenWidth(void)
 {
-    return D_00307F40;
+    return g_SgScreenWidth;
 }
 
 s32 Sg_GetScreenHeight(void)
 {
-    return D_00307F44;
+    return g_SgScreenHeight;
 }
 
 s8 Sg_GetDispMode(void)
 {
-    return D_00580823;
+    return g_SgDispMode;
 }
 
 void Sg_SetScreenWH(s32 a, s32 b)
 {
-    D_00307F40 = a;
-    D_00307F44 = b;
+    g_SgScreenWidth = a;
+    g_SgScreenHeight = b;
 }
 
 void Sg_SetDispMode(s8 v)
 {
-    D_00580823 = v;
+    g_SgDispMode = v;
 }
 
 void Sg_SetDispModeBef(s8 v)
 {
-    D_00580824 = v;
+    g_SgDispModeBef = v;
 }
 
 void Sg_SetMovieGomiAvoid(s8 v)
 {
-    D_00580825 = v;
+    g_SgMovieGomiAvoid = v;
 }
 
-extern s16 D_00307F10[];
+extern s16 g_SgScreenSizeTable[];
 void Sg_SetDBuffDc(int side)
 {
   int odd;
@@ -86,13 +86,13 @@ void Sg_SetDBuffDc(int side)
   {
     dy = 0x34;
   }
-  Sg_SetScreenWH(D_00307F10[D_00580823 * 2], D_00307F10[(D_00580823 * 2) + 1]);
-  if (D_00580823 != 0)
+  Sg_SetScreenWH(g_SgScreenSizeTable[g_SgDispMode * 2], g_SgScreenSizeTable[(g_SgDispMode * 2) + 1]);
+  if (g_SgDispMode != 0)
   {
     ztest = 0;
   }
-  w = D_00307F40;
-  h = D_00307F44;
+  w = g_SgScreenWidth;
+  h = g_SgScreenHeight;
   /* DEBT(FAKE): fbp0 is always 0 and both arms compute the same fbp; the
      arms are cross-jumped into one. A plain `fbp0 = 0` constant-folds into
      the disp[0] store; the original keeps it in a ($s8). The
@@ -112,136 +112,136 @@ void Sg_SetDBuffDc(int side)
   odd = side & 1;
   if (odd)
   {
-    sceGsSetDefDispEnv(&D_005804F0.disp[0], 1, w, h, 0, dy);
-    D_005804F0.disp[0].dispfb.bits.FBP = fbp0;
+    sceGsSetDefDispEnv(&g_SgDBuffDc.disp[0], 1, w, h, 0, dy);
+    g_SgDBuffDc.disp[0].dispfb.bits.FBP = fbp0;
   }
   else
   {
-    sceGsSetDefDispEnv(&D_005804F0.disp[1], 1, w, h, 0, dy);
-    D_005804F0.disp[1].dispfb.bits.FBP = fbp;
+    sceGsSetDefDispEnv(&g_SgDBuffDc.disp[1], 1, w, h, 0, dy);
+    g_SgDBuffDc.disp[1].dispfb.bits.FBP = fbp;
   }
   if (!odd)
   {
-    D_005804F0.page[0].tag.NLOOP = 16;
-    D_005804F0.page[0].tag.EOP = 1;
-    D_005804F0.page[0].tag.NREG = 1;
-    D_005804F0.page[0].tag.PRE = 0;
-    D_005804F0.page[0].tag.REGS0 = 0xE;
-    sceGsSetDefDrawEnv(&D_005804F0.page[0].draw[0], 1, w, h, ztest, 0x31);
-    sceGsSetDefDrawEnv2(&D_005804F0.page[0].draw[1], 1, w, h, ztest, 0x31);
-    D_005804F0.page[0].draw[1].bits.frame.FBP = fbp;
-    D_005804F0.page[0].draw[0].bits.frame.FBP = fbp;
+    g_SgDBuffDc.page[0].tag.NLOOP = 16;
+    g_SgDBuffDc.page[0].tag.EOP = 1;
+    g_SgDBuffDc.page[0].tag.NREG = 1;
+    g_SgDBuffDc.page[0].tag.PRE = 0;
+    g_SgDBuffDc.page[0].tag.REGS0 = 0xE;
+    sceGsSetDefDrawEnv(&g_SgDBuffDc.page[0].draw[0], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv2(&g_SgDBuffDc.page[0].draw[1], 1, w, h, ztest, 0x31);
+    g_SgDBuffDc.page[0].draw[1].bits.frame.FBP = fbp;
+    g_SgDBuffDc.page[0].draw[0].bits.frame.FBP = fbp;
     zbp = Sg_VramGetAddrZ() / 2048;
-    D_005804F0.page[0].draw[1].bits.zbuf.ZBP = zbp;
-    D_005804F0.page[0].draw[0].bits.zbuf.ZBP = zbp;
+    g_SgDBuffDc.page[0].draw[1].bits.zbuf.ZBP = zbp;
+    g_SgDBuffDc.page[0].draw[0].bits.zbuf.ZBP = zbp;
   }
   else
   {
-    D_005804F0.page[1].tag.NLOOP = 16;
-    D_005804F0.page[1].tag.EOP = 1;
-    D_005804F0.page[1].tag.NREG = 1;
-    D_005804F0.page[1].tag.PRE = 0;
-    D_005804F0.page[1].tag.REGS0 = 0xE;
-    sceGsSetDefDrawEnv(&D_005804F0.page[1].draw[0], 1, w, h, ztest, 0x31);
-    sceGsSetDefDrawEnv2(&D_005804F0.page[1].draw[1], 1, w, h, ztest, 0x31);
-    D_005804F0.page[1].draw[1].bits.frame.FBP = 0;
-    D_005804F0.page[1].draw[0].bits.frame.FBP = 0;
+    g_SgDBuffDc.page[1].tag.NLOOP = 16;
+    g_SgDBuffDc.page[1].tag.EOP = 1;
+    g_SgDBuffDc.page[1].tag.NREG = 1;
+    g_SgDBuffDc.page[1].tag.PRE = 0;
+    g_SgDBuffDc.page[1].tag.REGS0 = 0xE;
+    sceGsSetDefDrawEnv(&g_SgDBuffDc.page[1].draw[0], 1, w, h, ztest, 0x31);
+    sceGsSetDefDrawEnv2(&g_SgDBuffDc.page[1].draw[1], 1, w, h, ztest, 0x31);
+    g_SgDBuffDc.page[1].draw[1].bits.frame.FBP = 0;
+    g_SgDBuffDc.page[1].draw[0].bits.frame.FBP = 0;
     zbp = Sg_VramGetAddrZ() / 2048;
-    D_005804F0.page[1].draw[1].bits.zbuf.ZBP = zbp;
-    D_005804F0.page[1].draw[0].bits.zbuf.ZBP = zbp;
+    g_SgDBuffDc.page[1].draw[1].bits.zbuf.ZBP = zbp;
+    g_SgDBuffDc.page[1].draw[0].bits.zbuf.ZBP = zbp;
   }
 }
 
 
 s8 Sg_EnableCalcMap(s32 v)
 {
-    s8 old = D_00580826;
+    s8 old = g_SgEnableCalcMap;
 
-    D_00580826 = v & 1;
+    g_SgEnableCalcMap = v & 1;
     return old;
 }
 
 s8 Sg_EnableGetCalcMap(void)
 {
-    return D_00580826;
+    return g_SgEnableCalcMap;
 }
 
 s8 Sg_EnableCalcChr(s32 v)
 {
-    s8 old = D_00580827;
+    s8 old = g_SgEnableCalcChr;
 
-    D_00580827 = v & 1;
+    g_SgEnableCalcChr = v & 1;
     return old;
 }
 
 s8 Sg_EnableGetCalcChr(void)
 {
-    return D_00580827;
+    return g_SgEnableCalcChr;
 }
 
 s8 Sg_EnableCalcCam(s32 v)
 {
-    s8 old = D_00580828;
+    s8 old = g_SgEnableCalcCam;
 
-    D_00580828 = v & 1;
+    g_SgEnableCalcCam = v & 1;
     return old;
 }
 
 s8 Sg_EnableGetCalcCam(void)
 {
-    return D_00580828;
+    return g_SgEnableCalcCam;
 }
 
 s8 Sg_EnableDrawMap(s32 v)
 {
-    s8 old = D_00580829;
+    s8 old = g_SgEnableDrawMap;
 
-    D_00580829 = v & 1;
+    g_SgEnableDrawMap = v & 1;
     return old;
 }
 
 s8 Sg_EnableGetDrawMap(void)
 {
-    return D_00580829;
+    return g_SgEnableDrawMap;
 }
 
 s8 Sg_EnableDrawChr(s32 v)
 {
-    s8 old = D_0058082A;
+    s8 old = g_SgEnableDrawChr;
 
-    D_0058082A = v & 1;
+    g_SgEnableDrawChr = v & 1;
     return old;
 }
 
 s8 Sg_EnableGetDrawChr(void)
 {
-    return D_0058082A;
+    return g_SgEnableDrawChr;
 }
 
 s8 Sg_EnableDrawGui(s32 v)
 {
-    s8 old = D_0058082B;
+    s8 old = g_SgEnableDrawGui;
 
-    D_0058082B = v & 1;
+    g_SgEnableDrawGui = v & 1;
     return old;
 }
 
 s8 Sg_EnableGetDrawGui(void)
 {
-    return D_0058082B;
+    return g_SgEnableDrawGui;
 }
 
 s8 Sg_EnableDrawMenu(s32 v)
 {
-    s8 old = D_0058082C;
+    s8 old = g_SgEnableDrawMenu;
 
-    D_0058082C = v & 1;
+    g_SgEnableDrawMenu = v & 1;
     return old;
 }
 
 s8 Sg_EnableGetDrawMenu(void)
 {
-    return D_0058082C;
+    return g_SgEnableDrawMenu;
 }
 
 void func_0011AA80(void) {
@@ -254,22 +254,22 @@ s8 func_0011AA88(void)
 
 void Sg_SetMapAlphaFast(s8 v)
 {
-    D_0058082E = v;
+    g_SgMapAlphaFast = v;
 }
 
 s8 Sg_GetMapAlphaFast(void)
 {
-    return D_0058082E;
+    return g_SgMapAlphaFast;
 }
 
 void func_0011AAB8(s32 v)
 {
-    D_00580831 = v & 0x1;
+    g_SgResource9 = v & 0x1;
 }
 
 s8 func_0011AAC8(void)
 {
-    return D_00580831;
+    return g_SgResource9;
 }
 
 void func_0011AAD8(s8 v)
@@ -284,63 +284,63 @@ s8 func_0011AAE8(void)
 
 s32 Sg_ToggleResource9(void)
 {
-    D_00580831 = ((u8)D_00580831 + 1) & 1; /* DEBT(TYPE): read unsigned here, signed below */
-    func_00104518(D_00580831);
-    return 1 - D_00580831;
+    g_SgResource9 = ((u8)g_SgResource9 + 1) & 1; /* DEBT(TYPE): read unsigned here, signed below */
+    func_00104518(g_SgResource9);
+    return 1 - g_SgResource9;
 }
 
 void Sg_ToggleTkAnti(void)
 {
-    D_0058082F = ((u8)D_0058082F + 1) & 1;
+    g_SgTkAnti = ((u8)g_SgTkAnti + 1) & 1;
 }
 
 s8 Sg_EnableGetTkAnti(void)
 {
-    return D_0058082F;
+    return g_SgTkAnti;
 }
 
 s8 Sg_EnableTkAnti(s32 v)
 {
-    s8 old = D_0058082F;
+    s8 old = g_SgTkAnti;
 
-    D_0058082F = v & 1;
+    g_SgTkAnti = v & 1;
     return old;
 }
 
 void Sg_EffectRoutineEnable(s8 v)
 {
-    D_00580830 = v;
+    g_SgEffectRoutineEnable = v;
 }
 
 void func_0011AB90(void)
 {
-    D_00580821 = (D_00580821 + 1) & 1;
+    g_SgEffectMatrix = (g_SgEffectMatrix + 1) & 1;
 }
 
 void Sg_SetPause(s8 v)
 {
-    D_00580833 = v;
+    g_SgPause = v;
 }
 
 s8 Sg_GetPause(void)
 {
-    return D_00580833;
+    return g_SgPause;
 }
 
 void Counters_Snapshot(void)
 {
-    D_00580838.counters[0] += T0_COUNT;
-    D_00580870 = D_00580838;
+    g_SgCounters.counters[0] += T0_COUNT;
+    g_SgCountersSnapshot = g_SgCounters;
 }
 
 s32 func_0011AC68(void)
 {
-    return D_00580870.counters[0];
+    return g_SgCountersSnapshot.counters[0];
 }
 
 void TOInitFont1208(void)
 {
-    func_002EF0D0(&D_00580838, 0, sizeof(D_00580838));
+    func_002EF0D0(&g_SgCounters, 0, sizeof(g_SgCounters));
     T0_COUNT = 0;
 }
 
@@ -351,21 +351,21 @@ s32 func_0011ACB0(void)
 
 s32 Sg_GetFuka(int i)
 {
-    return D_00580870.counters[i];
+    return g_SgCountersSnapshot.counters[i];
 }
 
 void func_0011ACD8(void)
 {
-    D_005808AC = D_00580838.counters[0] + *(volatile s32 *)0x10000800; /* volatile: EE T1_COUNT (HW MMIO) */
+    D_005808AC = g_SgCounters.counters[0] + *(volatile s32 *)0x10000800; /* volatile: EE T1_COUNT (HW MMIO) */
 }
 
 s32 Counters_Flush(int i)
 {
     u32 t = T0_COUNT;
 
-    D_00580838.counters[0] += t;
+    g_SgCounters.counters[0] += t;
     if (i != -1) {
-        D_00580838.counters[i] += t;
+        g_SgCounters.counters[i] += t;
     }
     T0_COUNT = 0;
     return 0;
@@ -373,19 +373,19 @@ s32 Counters_Flush(int i)
 
 s32 Sg_SetKeepFps(int v)
 {
-    s8 old = D_005808B4;
-    D_005808B4 = v;
+    s8 old = g_SgKeepFps;
+    g_SgKeepFps = v;
     return old;
 }
 
 s8 Sg_GetKeepFps(void)
 {
-    return D_005808B4;
+    return g_SgKeepFps;
 }
 
 float func_0011AD70(void)
 {
-    return D_00307F3C;
+    return g_SgFrameStepScale;
 }
 
 s32 func_0011AD80(void)
@@ -395,7 +395,7 @@ s32 func_0011AD80(void)
 
 void func_0011AD90(void)
 {
-    D_00307F30++;
+    g_SgVCount++;
     D_00307F34++;
     TkScanControler();
     if (ffx_debugmode) {
@@ -458,7 +458,7 @@ s32 Sg_MainInit(void) {
     Sg_SetDBuffDc(1);
     Sg_SetDBuffDc(0);
     FlushCache(0);
-    sceGsSwapDBuffDc(&D_005804F0, 0);
+    sceGsSwapDBuffDc(&g_SgDBuffDc, 0);
     Sg_DebugFill(-1);
     TkSg_IOPInit();
     SsInitIopSound(0);
@@ -505,22 +505,22 @@ s32 Sg_MainInit(void) {
     Sg_MenuSetReserve(-1);
     TkSetSyncVCallback(1, &func_0011AD90);
     Sg_SetMovieGomiAvoid(0);
-    D_005808B0 = D_00307F30;
+    g_SgMainPrevCount = g_SgVCount;
     D_00307F2C = 0;
-    ((void (*)(int, int, s8))func_00124E00)((ffx_debugmode != 0) ? 0 : 0x17, D_00307F30, ffx_debugmode); /* DEBT(TYPE): tklib.c reads only the first argument */
+    ((void (*)(int, int, s8))func_00124E00)((ffx_debugmode != 0) ? 0 : 0x17, g_SgVCount, ffx_debugmode); /* DEBT(TYPE): tklib.c reads only the first argument */
     Sg_SetScreenCenter(0x100, 0xD0);
     return Sg_CalcScreenMatrix();
 }
 
 void Sg_MenuSetReserve(s32 a)
 {
-    D_005808B8 = a;
-    D_005808BC = -1;
+    g_SgMenuPendingId = a;
+    g_SgMenuResult = -1;
 }
 
 s32 Sg_MenuGetResult(void)
 {
-    return D_005808BC;
+    return g_SgMenuResult;
 }
 
 /* DEBT(ORDER): independent counter/result updates retain the original schedule. */
@@ -532,21 +532,21 @@ s32 Sg_MainCheckMenu(void)
     s32 result;
 
     result = 0;
-    if (D_005808B8 != -1)
+    if (g_SgMenuPendingId != -1)
     {
-        saved_count = D_00307F30;
-        status = TOMenuOpen(D_005808B8);
-        D_005808BC = status;
+        saved_count = g_SgVCount;
+        status = TOMenuOpen(g_SgMenuPendingId);
+        g_SgMenuResult = status;
         if (status == 0)
         {
             next_count = saved_count + 1;
             result = 1;
-            D_00307F30 = next_count;
-            D_005808B0 = next_count;
+            g_SgVCount = next_count;
+            g_SgMainPrevCount = next_count;
         }
-        D_005808B8 = -1;
+        g_SgMenuPendingId = -1;
     }
-    if (D_003038F8 & 0x10)
+    if (g_SgPadPressed & 0x10)
     {
         Sg_MenuSetReserve(0U);
     }
@@ -555,14 +555,14 @@ s32 Sg_MainCheckMenu(void)
 
 void Sg_MainCalcRate(void)
 {
-    u32 diff = (D_00307F30 - D_005808B0) << 7;
+    u32 diff = (g_SgVCount - g_SgMainPrevCount) << 7;
 
     D_00307F38 = diff;
-    D_00307F3C = (float)diff * (1.0f / 256.0f);
-    D_005808B0 = D_00307F30;
+    g_SgFrameStepScale = (float)diff * (1.0f / 256.0f);
+    g_SgMainPrevCount = g_SgVCount;
     if (Sg_GetCurExecFrames() != 1) {
         D_00307F38 = 0x100;
-        D_00307F3C = 1.0f;
+        g_SgFrameStepScale = 1.0f;
     }
 }
 
@@ -572,7 +572,7 @@ void Sg_MainDebug(int dummy)
     Counters_Flush(4);
     if (ffx_debugmode) {
         Sg_DbDraw();
-        if (Sg_CaptureGetGuiHide() == 0 && D_0058082B != 0) {
+        if (Sg_CaptureGetGuiHide() == 0 && g_SgEnableDrawGui != 0) {
             func_20318C8(dmaGif, Sg_PacketGetPtr());
             Sg_RegUpdate();
         }
@@ -605,17 +605,17 @@ void Sg_MainLoop(void)
             TkCtrl();
             TOControlMessageWindow();
             Counters_Flush(5);
-            if (D_00580823 == 0) {
+            if (g_SgDispMode == 0) {
                 op_loop_ffx_before();
                 MsEffectProcess(0);
                 Counters_Flush(0xB);
             }
             MsCameraProcess();
-            if (D_00580823 == 0) {
+            if (g_SgDispMode == 0) {
                 Yn_FieldProc();
                 Counters_Flush(5);
             }
-            if (D_00580827 != 0) {
+            if (g_SgEnableCalcChr != 0) {
                 Ch_CalcMain();
             }
             Counters_Flush(2);
@@ -623,28 +623,28 @@ void Sg_MainLoop(void)
         }
         if (Sg_GetCurExecFrames() == 0) {
             MsEffectProcess(0);
-            if (D_00580828 != 0) {
+            if (g_SgEnableCalcCam != 0) {
                 Sg_CameraSetPlayer();
                 MsCameraProcess();
             }
         }
         Counters_Flush(5);
-        if (D_00580827 != 0) {
+        if (g_SgEnableCalcChr != 0) {
             Ch_CalcMiddle_Batch();
             Counters_Flush(2);
         }
-        if (D_00580829 != 0 && D_00580831 != 0) {
+        if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
             yiAnimMain();
             Counters_Flush(4);
         }
-        D_00580824 = D_00580823;
+        g_SgDispModeBef = g_SgDispMode;
         MovieMainUpdate();
         Counters_Flush(7);
         Sg_SetDBuffDc(D_00307F2C);
-        if (D_00580823 != 0) {
+        if (g_SgDispMode != 0) {
             Sg_DrawSetEnvironmentInitMovie();
         }
-        if (D_00580823 == 0) {
+        if (g_SgDispMode == 0) {
             Sg_DrawSetEnvironmentInit();
             Yn_SetChadist();
             Sg_MFIFOReset();
@@ -664,7 +664,7 @@ void Sg_MainLoop(void)
                     if (d == 0) {
                         D_0058082D = i;
                     }
-                    if ((s8)D_00580821 != 0) {
+                    if ((s8)g_SgEffectMatrix != 0) {
                         func_00293158(m1, m0);
                     } else {
                         MsCopyCameraMatrix(m1);
@@ -679,28 +679,28 @@ void Sg_MainLoop(void)
                     Sg_DrawSetEnvironment(i);
                     Counters_Flush(3);
                     Sg_AccSetFrameMap();
-                    if (D_00580829 != 0 && D_00580831 != 0) {
+                    if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                         Sg_AccSetFrameChr();
                         yiDisp();
                         Counters_Flush(4);
                     }
-                    if (D_0058082E != 0) {
-                        if (D_00580829 != 0 && D_00580831 != 0) {
+                    if (g_SgMapAlphaFast != 0) {
+                        if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                             yiDisp2();
                             Counters_Flush(4);
                         }
-                        if (D_0058082A != 0 && D_00580832 != 0) {
+                        if (g_SgEnableDrawChr != 0 && D_00580832 != 0) {
                             Sg_AccDrawBG();
                             Ch_DrawMain();
                             Counters_Flush(2);
                         }
                     } else {
-                        if (D_0058082A != 0 && D_00580832 != 0) {
+                        if (g_SgEnableDrawChr != 0 && D_00580832 != 0) {
                             Sg_AccDrawBG();
                             Ch_DrawMain();
                             Counters_Flush(2);
                         }
-                        if (D_00580829 != 0 && D_00580831 != 0) {
+                        if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                             Sg_AccSetFrameChr();
                             yiDisp2();
                             Counters_Flush(4);
@@ -714,7 +714,7 @@ void Sg_MainLoop(void)
             Sg_MFIFOSpadSync();
             Sg_MFIFOSync();
             Counters_Flush(8);
-            if (D_00580830 != 0 && D_00580824 == 0 && D_00580825 == 0) {
+            if (g_SgEffectRoutineEnable != 0 && g_SgDispModeBef == 0 && g_SgMovieGomiAvoid == 0) {
                 int n;
                 for (i = 0; (n = Sg_GetCurExecFrames()) ? (i < n) : (i < 1); i++) {
                     op_loop_ffx_after();
@@ -723,7 +723,7 @@ void Sg_MainLoop(void)
                         MsBattleDraw();
                         TkDrawNoTrans();
                         Counters_Flush(3);
-                        if (D_00580829 != 0 && D_00580831 != 0) {
+                        if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                             Yn_DrawScene();
                             if (func_0010EB38() != 0) {
                                 Ch_DrawShadow(0);
@@ -732,7 +732,7 @@ void Sg_MainLoop(void)
                         }
                     }
                     op_gs1_transfer();
-                    if (D_0058082F != 0) {
+                    if (g_SgTkAnti != 0) {
                         yiCallFieldParticle();
                     }
                     MsEffectProcess(1);
@@ -751,17 +751,17 @@ void Sg_MainLoop(void)
         Counters_Flush(7);
         Sg_DrawFilter();
         sg_AccSetCurrent();
-        if (D_00580823 == 0) {
-            if (D_00580829 != 0 && D_00580831 != 0) {
+        if (g_SgDispMode == 0) {
+            if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                 func_00173108();
             }
             AtelDrawSemiTrans_thunk();
-            if (D_0058082C != 0) {
+            if (g_SgEnableDrawMenu != 0) {
                 TODrawMessageWindow();
             }
             TkDrawDebug();
             Counters_Flush(3);
-            if (D_00580830 != 0 && ffx_debugmode != 0) {
+            if (g_SgEffectRoutineEnable != 0 && ffx_debugmode != 0) {
                 func_002B4340();
             }
             Counters_Flush(0xB);
@@ -779,9 +779,9 @@ void Sg_MainLoop(void)
     Counters_Snapshot();
     TkSyncV(2);
     D_00307F2C++;
-    sceGsSwapDBuffDc(&D_005804F0, D_00307F2C);
+    sceGsSwapDBuffDc(&g_SgDBuffDc, D_00307F2C);
     Sg_SetTkAntiXYB(0, 1, 0x80);
-    func_0011FC58(&D_005804F0.disp[D_00307F2C & 1]);
+    func_0011FC58(&g_SgDBuffDc.disp[D_00307F2C & 1]);
     if (func_001577F8() != 0) {
         TOSetEnvMovieMessage();
     }

@@ -11,7 +11,7 @@
 #undef rcbgFPm173Start
 
 void rcbgSetWorldMatrix(void *dst) {
-    sceVu0CopyMatrix(D_00313850, dst);
+    sceVu0CopyMatrix(g_RcbgWorldMatrix, dst);
 }
 
 void rcbgSetClipMatrix(float a, float b, float c, float d, float e) {
@@ -29,9 +29,9 @@ void rcbgSetClipMatrixFromScreen(void) {
 }
 
 void rcbgUpdateMatrix(void) {
-    sceVu0MulMatrix(D_00313890, D_003142A0, D_00313850);
-    sceVu0MulMatrix(D_00313950, D_00313910, D_00313890);
-    sceVu0MulMatrix(D_003138D0, D_00314260, D_00313890);
+    sceVu0MulMatrix(g_RcbgViewWorldMatrix, D_003142A0, g_RcbgWorldMatrix);
+    sceVu0MulMatrix(g_RcbgClipWorldMatrix, D_00313910, g_RcbgViewWorldMatrix);
+    sceVu0MulMatrix(g_RcbgScreenWorldMatrix, g_ScreenMatrix, g_RcbgViewWorldMatrix);
 }
 
 int rcbgClipVertex(char *m, char *v, int n) {
@@ -229,11 +229,11 @@ void rcbgFPm097Proc010(void *p)
 {
 }
 
-extern FieldParticleEntry D_00313990[9];
+extern FieldParticleEntry g_RcbgFPm097List[9];
 struct FPm097;
 void rcbgFPm097Proc001(struct FPm097 *o);
 void rcbgFPm097Proc000(R2Vt2 *arg0) {
-    if (rcbgFPmStartList(D_00313990, 9) != 0) {
+    if (rcbgFPmStartList(g_RcbgFPm097List, 9) != 0) {
         arg0->p8 = rcbgFPm097Proc001;
     }
 }
@@ -278,7 +278,7 @@ void rcbgFPm097Proc001(FPm097 *o)
     int i;
 
     if (o->w10 == 0) {
-        e = D_00313990;
+        e = g_RcbgFPm097List;
         for (i = 0; i < 9; i++, e++) {
             if (e->type == 4) {
                 chr = rcuiMotionProc(e->arg);
@@ -321,7 +321,7 @@ void rcbgFPm097Proc001(FPm097 *o)
         m120_row3 = &m120[12];
         m160_row3 = &m160[12];
         zero3[0] = zero3[1] = zero3[2] = zero;
-        e = D_00313990;
+        e = g_RcbgFPm097List;
         for (i = 0; i < 9; i++) {
             switch (e->type) {
             case 4:
@@ -424,7 +424,7 @@ void rcbgFPm097shibukiProc(R2Obj19B1 *o)
         break;
     }
     /* DEBT(CAST): one-based table addressing relocates against the preceding matrix. */
-    ent = (FieldParticleEntry *)((u8 *)D_00313950 + o->w4 * sizeof(*ent));
+    ent = (FieldParticleEntry *)((u8 *)g_RcbgClipWorldMatrix + o->w4 * sizeof(*ent));
     ent->scale.y = ratio;
     rcbgFPmGetMatrix(ent, mtx);
     pppFpGetMngPtr(ent->id, 0, &mng);
@@ -600,10 +600,10 @@ void rcbgFPm565Proc010(void *p)
 {
 }
 
-extern FieldParticleEntry D_00313BD0[3];
+extern FieldParticleEntry g_RcbgFPm565List[3];
 void rcbgFPm565Proc001(void);
 void rcbgFPm565Proc000(R2Vt2 *arg0) {
-    if (rcbgFPmStartList(D_00313BD0, 3) != 0) {
+    if (rcbgFPmStartList(g_RcbgFPm565List, 3) != 0) {
         arg0->p8 = rcbgFPm565Proc001;
     }
 }
@@ -644,7 +644,7 @@ void rcbgFPm565Proc001(void) {
             sp00[12] = sp00[13] = sp00[14] = 0.0f;
             p2->f04 = 32768.0f - p1->fB8;
             p2->f10 = 32768.0f - p1->fC4;
-            e = D_00313BD0;
+            e = g_RcbgFPm565List;
             for (i = 0; i < 3; i++, e++) {
                 if (e->type == 5) {
                     pppFpGetMngPtr(e->id, &mng, &obj);

@@ -357,8 +357,8 @@
 #define OP_SHAPE_TRANSFORM_SPRITE_FOG(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "lui $4, %%hi(D_00703FA0)\n\t" \
-        "addiu $4, $4, %%lo(D_00703FA0)\n\t" \
+        "lui $4, %%hi(g_OpFogParam)\n\t" \
+        "addiu $4, $4, %%lo(g_OpFogParam)\n\t" \
         "lhu $15, 0x2(%4)\n\t" \
         "daddu %1, $0, $0\n\t" \
         "lw $2, 0x4(%5)\n\t" \
@@ -1001,8 +1001,8 @@
 #define OP_SHAPE_TRANSFORM_QUAD_FOG(shape, draw, verts, attrs, pkt, drawn) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "lui $4, %%hi(D_00703FA0)\n\t" \
-        "addiu $4, $4, %%lo(D_00703FA0)\n\t" \
+        "lui $4, %%hi(g_OpFogParam)\n\t" \
+        "addiu $4, $4, %%lo(g_OpFogParam)\n\t" \
         "lhu $15, 0x2(%4)\n\t" \
         "daddu %1, $0, $0\n\t" \
         "lw $2, 0x4(%5)\n\t" \

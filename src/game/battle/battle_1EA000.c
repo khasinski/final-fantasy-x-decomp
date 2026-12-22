@@ -36,7 +36,7 @@ int Native_7098_CheckDefenseMotion(Actor *a) {
 
 int Native_709a_BtlIsTurnEndActor(Actor *a) {
     u8 id = *AtelGetBattleIdAdrs2(a);
-    if (id != 0xFF && D_00319404 == id) {
+    if (id != 0xFF && g_BtlTurnEndActor == id) {
         return 0;
     }
     return 1;
@@ -83,12 +83,12 @@ int Native_70e2_ChrSetTextureAnim(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 
 int func_001EA318(Actor *a, AtelOpState *u, ScriptCtx *c) {
     int v = AtelPopStackInteger(a, c);
-    D_00319426 = v & 1;
+    g_BtlAnimaChainOff = v & 1;
     return v;
 }
 
 s8 func_001EA340(void) {
-    return D_00319426;
+    return g_BtlAnimaChainOff;
 }
 
 int func_001EA350(void) {
@@ -229,7 +229,7 @@ int Native_700b_BtlUseCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
         c = MsGetChr(id);
         v = MsAutoCommandStatusCheck(c, 0, c->params.f28B == 0, 1);
         func_002EF240(D_0056FC98, id, x, MsGetChrBit(id, y, 0, 1), v);
-        if (v != 0 && D_0031731A == 0) {
+        if (v != 0 && g_BtlAutoOff == 0) {
             MsActCommandAdd(id, x, MsGetChrBit(id, y, 0, 1), 0, -1);
             r = 1;
         }
@@ -475,7 +475,7 @@ int Native_70a1_ActorGetSlotRef(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
         return MsGetChr(h)->f0C;
     }
     for (i = 0; i < 18; i++) {
-        if (D_003192B5[i] == h) {
+        if (g_BtlParty[i] == h) {
             return -6 - i;
         }
     }
@@ -609,11 +609,11 @@ int Native_706a_ActorCheckTargetBit(Actor *a, AtelOpState *unused, ScriptCtx *ct
 }
 
 s8 Native_708d_BtlGetTurnActor(void) {
-    return D_00319402;
+    return g_MsTurnActor;
 }
 
 s8 Native_70ae_BtlGetDying(void) {
-    return D_00319403;
+    return g_MsDyingChr;
 }
 
 int Native_7091_ChrCopyName(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -637,7 +637,7 @@ int Native_70dc_ChrSetName(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     BtlChr *c = MsGetChr(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), y, 0, 1));
-    u8 *t = D_003173D8;
+    u8 *t = g_BtlFileText;
     u8 *src = 0;
     int i;
     if (t != 0) {
@@ -652,11 +652,11 @@ int Native_70dc_ChrSetName(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 }
 
 s8 Native_7096_BtlGetReflected(void) {
-    return D_0031941A;
+    return g_BtlReflected;
 }
 
 int Native_70c5_BtlGetPartyLeaves(void) {
-    return D_00319415 != 0;
+    return g_BtlCheckPartyPos != 0;
 }
 
 int Native_70cc_BtlSetTargets(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -830,12 +830,12 @@ int MsRandCheck(int a, int b)
     if (b < 0) {
         return 1;
     }
-    if (a == 0 || D_006632A8 == 0) {
+    if (a == 0 || g_BtlRandFixed == 0) {
         n = (u8)brnd(0x12);
         func_002EF240(D_0056FD30, a, n, b);
         return n < b;
     }
-    return a == D_006632A8;
+    return a == g_BtlRandFixed;
 }
 
 int Native_70f3_RandCheck(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -845,35 +845,35 @@ int Native_70f3_RandCheck(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
 }
 
 int Native_70fa_BtlSetRandFixed(Actor *a, AtelOpState *u, ScriptCtx *c) {
-    D_006632A8 = AtelPopStackInteger(a, c);
+    g_BtlRandFixed = AtelPopStackInteger(a, c);
     return 0;
 }
 
 u16 Native_70fc_BtlGetRandFixed(void) {
-    return D_006632A8;
+    return g_BtlRandFixed;
 }
 
 int Native_70f6_BtlListClear(void) {
-    D_00663280 = 0;
-    D_00663281 = 0;
+    g_BtlScriptListCount = 0;
+    g_BtlScriptListIndex = 0;
     return 0;
 }
 
 int Native_70f7_BtlListAppend(Actor *a, AtelOpState *u, ScriptCtx *c) {
     int v = AtelPopStackInteger(a, c);
-    if (D_00663280 < 16) {
-        D_00663288[D_00663280] = v;
-        D_00663280++;
+    if (g_BtlScriptListCount < 16) {
+        g_BtlScriptList[g_BtlScriptListCount] = v;
+        g_BtlScriptListCount++;
     }
     return v;
 }
 
 int Native_70f8_BtlListNext(void) {
     int r = 0;
-    if (D_00663281 < D_00663280) {
-        int i = D_00663281;
-        D_00663281++;
-        r = D_00663288[i];
+    if (g_BtlScriptListIndex < g_BtlScriptListCount) {
+        int i = g_BtlScriptListIndex;
+        g_BtlScriptListIndex++;
+        r = g_BtlScriptList[i];
     }
     return r;
 }
@@ -905,7 +905,7 @@ int Native_70fd_ActorSetSlotPair(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    if (D_006632A8 == 0) {
+    if (g_BtlRandFixed == 0) {
         c->params.f3D4 = 1;
         c->params.f3D5 = 0;
         c->params.f3E6[0] = x;
@@ -933,7 +933,7 @@ int Native_70fe_ActorSetSlotQuad(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
 
 int Native_70ff_BtlGetTargets(Actor *a) {
     int v = MsGetChr(*AtelGetBattleIdAdrs2(a))->fA80;
-    D_003192F0 = v;
+    g_BtlScriptTargets = v;
     return v;
 }
 
@@ -1292,7 +1292,7 @@ int Native_7095_GetMoveFrameRest(Actor *ctx)
 
 int MsBattleStatusMenuless(void)
 {
-    s8 s = D_00317300;
+    s8 s = g_BtlStatus;
 
     if (s == 1 || s == 2 || s == 0x18 || s == 0x1B || s == 0x1E) {
         return 1;
@@ -1305,7 +1305,7 @@ void Native_7064_BtlStreamStandby(Actor *ctx, int *out, ScriptCtx *arg)
     int v = AtelPopStackInteger(ctx, arg);
 
     *out = v;
-    D_00318C6C = v;
+    g_BtlStreamStandbyId = v;
 }
 
 int Native_7064_BtlStreamStandby_Poll(void) {
@@ -1401,14 +1401,14 @@ int Native_706d_SoundStreamPlay(Actor *a, int *out, ScriptCtx *c) {
 
 int Native_706d_SoundStreamPlay_Poll(void) {
     int r = 0;
-    if (SndSyncMusicStandby(0) == 0 || D_003193EE != 0) {
+    if (SndSyncMusicStandby(0) == 0 || g_BtlUnderwater != 0) {
         r = 5;
     }
     return r;
 }
 
 int Native_706d_SoundStreamPlay_Int(Actor *a, int *args) {
-    if (D_003193EE == 0) {
+    if (g_BtlUnderwater == 0) {
         if (MsBattleStatusMenuless() != 0) {
             MsSoundStreamPlay(Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), args[1], 0, 1), args[0]);
             return 0;
@@ -1562,7 +1562,7 @@ int Native_7124_SetVoiceId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    D_00318C70 = v;
+    g_BtlMessageLast = v;
     if (MsGetBattleMessageFlag() != 0) {
         MsSetVoiceId(v);
     }
@@ -1571,7 +1571,7 @@ int Native_7124_SetVoiceId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 s8 Native_70cf_BtlGetVoiceEvent(void)
 {
-    return D_003173E0[1];
+    return g_BtlVoiceEvent[1];
 }
 
 int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -1585,32 +1585,32 @@ int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         MsDebugFullItem();
         return v;
     case 1:
-        D_00317319 = f;
+        g_BtlDebugNoDamageParty = f;
         break;
     case 2:
         D_003172F0.f29 = f;
         D_003172F0.f28 = f;
         break;
     case 3:
-        D_0031731A = f;
+        g_BtlAutoOff = f;
         break;
     case 4:
-        D_00317321 = f;
+        g_BtlDebugFreeMp = f;
         break;
     case 5:
-        D_0031732C = f;
+        g_BtlDebugNoCost = f;
         break;
     case 6:
-        D_00317328 = f;
+        g_BtlDebugNoVariance = f;
         break;
     case 7:
-        D_00317329 = f;
+        g_BtlDebugNoCrit = f;
         break;
     case 8:
-        D_0031732A = f;
+        g_BtlDebugAlwaysHit = f;
         break;
     case 9:
-        D_0031732B = f;
+        g_BtlDebugTrace = f;
         break;
     case 10:
         MsDebugSetAllSP();
@@ -1624,13 +1624,13 @@ int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         return v;
     }
     case 12:
-        D_00317318 = f;
+        g_BtlDebugNoDamageMonster = f;
         break;
     case 13:
-        D_0031732D = f;
+        g_BtlDebugAlwaysCrit = f;
         break;
     case 14:
-        D_0031732E = f;
+        g_BtlDebugDamage1 = f;
         break;
     case 15:
         D_0031732F = f;
@@ -1639,16 +1639,16 @@ int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         D_00317330 = f;
         break;
     case 17:
-        D_00317331 = f;
+        g_BtlDebugRareSteal = f;
         break;
     case 18:
-        D_00317332 = f;
+        g_BtlDebugApX100 = f;
         break;
     case 19:
-        D_00317333 = f;
+        g_BtlDebugGilX100 = f;
         break;
     case 20:
-        D_00317334 = f;
+        g_BtlNoOverkill = f;
         break;
     case 21:
         MsDebugFullCommand();
@@ -1657,13 +1657,13 @@ int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         MsDebugFullSummon();
         return v;
     case 23:
-        D_00317342 = f;
+        g_BtlMenuSkipAll = f;
         break;
     case 24:
         D_00317335 = f;
         break;
     case 25:
-        D_00317343 = v;
+        g_BtlFirstAttackSet = v;
         break;
     }
     return v;
@@ -1679,7 +1679,7 @@ int Native_707e_BtlGetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     case 0:
         break;
     case 1:
-        r = D_00317319;
+        r = g_BtlDebugNoDamageParty;
         break;
     case 2:
         if (D_003172F0.f29 != 0) {
@@ -1687,34 +1687,34 @@ int Native_707e_BtlGetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         }
         break;
     case 3:
-        r = D_0031731A;
+        r = g_BtlAutoOff;
         break;
     case 4:
-        r = D_00317321;
+        r = g_BtlDebugFreeMp;
         break;
     case 5:
-        r = D_0031732C;
+        r = g_BtlDebugNoCost;
         break;
     case 6:
-        r = D_00317328;
+        r = g_BtlDebugNoVariance;
         break;
     case 7:
-        r = D_00317329;
+        r = g_BtlDebugNoCrit;
         break;
     case 8:
-        r = D_0031732A;
+        r = g_BtlDebugAlwaysHit;
         break;
     case 9:
-        r = D_0031732B;
+        r = g_BtlDebugTrace;
         break;
     case 12:
-        r = D_00317318;
+        r = g_BtlDebugNoDamageMonster;
         break;
     case 13:
-        r = D_0031732D;
+        r = g_BtlDebugAlwaysCrit;
         break;
     case 14:
-        r = D_0031732E;
+        r = g_BtlDebugDamage1;
         break;
     case 15:
         r = D_0031732F;
@@ -1723,25 +1723,25 @@ int Native_707e_BtlGetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         r = D_00317330;
         break;
     case 17:
-        r = D_00317331;
+        r = g_BtlDebugRareSteal;
         break;
     case 18:
-        r = D_00317332;
+        r = g_BtlDebugApX100;
         break;
     case 19:
-        r = D_00317333;
+        r = g_BtlDebugGilX100;
         break;
     case 20:
-        r = D_00317334;
+        r = g_BtlNoOverkill;
         break;
     case 23:
-        r = D_00317342;
+        r = g_BtlMenuSkipAll;
         break;
     case 24:
         r = D_00317335;
         break;
     case 25:
-        r = D_00317343;
+        r = g_BtlFirstAttackSet;
         break;
     }
     return r;

@@ -11,21 +11,21 @@
 
 void TkMenuKaizouLoadLayout(void)
 {
-    TkMn2GetCommonPlate(&D_00325AD0, D_00571E90, D_00571EA0, D_00571EB0, 0, 0);
-    TkMn2SeqGetPos(D_00571EC0, D_00693D68);
-    TkMn2SeqGetRect(D_00571ED0, D_00693D70);
-    TkMn2SeqGetRect(D_00571EE0, D_00693D78);
-    TkMn2SeqGetPos(D_00571EF0, D_00693D80);
-    TkMn2SeqGetPos(D_00571F00, &D_00693D88);
-    TkMn2SeqGetRect(D_00571F10, D_00693D90);
+    TkMn2GetCommonPlate(&g_TkMn2KaizouItemPlate, D_00571E90, D_00571EA0, D_00571EB0, 0, 0);
+    TkMn2SeqGetPos(D_00571EC0, g_TkMenuKaizouIconPos);
+    TkMn2SeqGetRect(D_00571ED0, g_TkMenuKaizouFrameRectA);
+    TkMn2SeqGetRect(D_00571EE0, g_TkMenuKaizouFrameRectB);
+    TkMn2SeqGetPos(D_00571EF0, g_TkMenuKaizouAbilityPos);
+    TkMn2SeqGetPos(D_00571F00, &g_TkMenuKaizouRowsPos);
+    TkMn2SeqGetRect(D_00571F10, g_TkMenuKaizouScrollBarRect);
     TkMn2SeqGetRect(D_00571F20, D_00325B00);
-    TkMn2SeqGetPos(D_00571F30, D_00325AC8);
+    TkMn2SeqGetPos(D_00571F30, g_TkMn2KaizouReqFrameOfs);
     TkMn2SeqGetPos(D_00571F40, D_00325AE8);
     TkMn2SeqGetRect(D_00571F50, D_00325AF0);
     TkMn2SeqGetPos(D_00571F60, D_00325AF8);
     TkMn2SeqGetPos(D_00571F70, D_00325B08);
     TkMn2SeqGetPos(D_00571F80, D_00325B10);
-    TkMn2SeqGetPos(D_00571F90, D_00693D98);
+    TkMn2SeqGetPos(D_00571F90, g_TkMenuKaizouWeaponTitlePos);
 }
 
 void MenuKaizou_AddAbility(SaveEquipment *r, int id) {
@@ -46,7 +46,7 @@ void func_00231780(int a0)
 {
     s32 buf;
 
-    TkMn2BuildItemList_thunk(5, MsGetSaveWeapon(D_00693D60[a0], &buf));
+    TkMn2BuildItemList_thunk(5, MsGetSaveWeapon(g_MenuKaizouWeaponList[a0], &buf));
 }
 
 int MenuEquip_IsSelectable(int id, int b)
@@ -76,8 +76,8 @@ extern char D_00571FA8[];
 extern char D_00571FB8[];
 extern char D_00571FC8[];
 extern char D_00571FD8[];
-extern char D_00693DA0[];
-extern char D_00693DE0[];
+extern char g_TkMenuKaizouNameBufA[];
+extern char g_TkMenuKaizouNameBufB[];
 void MenuKaizou_OpenListWindow(int a0);
 void MenuKaizou_RestartItemList(void);
 void TkMenuKaizouCloseWindow2(void);
@@ -93,7 +93,7 @@ void UpdateGearCustomizationMenuState(Task *t)
     int st;
 
     ((int (*)(void))TkMn2CalcStatusBGRatio)();
-    state = &D_00693D9C;
+    state = &g_MenuKaizouState;
     st = *state;
 loop:
     switch (st) {
@@ -111,7 +111,7 @@ loop:
     case 2:
         ((int (*)(Task *))TkMenuCtrlSelFileWindow)(t);
         if (t->selectionStep > 0) {
-            if (MenuEquip_IsSelectable(D_00693D60[t->selection], 0) != 0) {
+            if (MenuEquip_IsSelectable(g_MenuKaizouWeaponList[t->selection], 0) != 0) {
                 PLAY_SE(0x80000001);
                 st = 5;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -119,7 +119,7 @@ loop:
                 SaveEquipment *p;
 
                 PLAY_SE(0x80000003);
-                p = MsGetSaveWeapon(D_00693D60[t->selection], &scratch.weaponBase);
+                p = MsGetSaveWeapon(g_MenuKaizouWeaponList[t->selection], &scratch.weaponBase);
                 if (((p->flags >> 2) & 1) || ((p->flags >> 3) & 1)) {
                     scratch.prompt = TOMenuGetSummonMes(0x1A);
                 } else {
@@ -155,15 +155,15 @@ loop:
         *state = 7;
         break;
     case 7:
-        if (D_00693D5C->selectionStep < 0) {
+        if (g_MenuKaizouItemWindow->selectionStep < 0) {
             *state = 8;
             break;
         }
-        if (D_00693D5C->selectionStep != 0) {
+        if (g_MenuKaizouItemWindow->selectionStep != 0) {
             SysEntry *slot = SYS_TBL;
             u8 *mes;
 
-            slot += D_00693D5C->selection;
+            slot += g_MenuKaizouItemWindow->selection;
             ((int (*)(int, int, int))TkMn2SetMacroParam)(1, 0x35, slot->h0);
             switch (slot->b2) {
             case 0xB:
@@ -253,24 +253,24 @@ loop:
         SaveEquipment *w;
         u8 *mes;
 
-        slot += D_00693D5C->selection;
+        slot += g_MenuKaizouItemWindow->selection;
         tbl = &TkMn2GetKaizou()[slot->b3];
-        w = MsGetSaveWeapon(D_00693D60[D_00693D58->selection], &name);
-        func_002F072C(D_00693DA0, (char *)name);
+        w = MsGetSaveWeapon(g_MenuKaizouWeaponList[g_MenuKaizouWeaponWindow->selection], &name);
+        func_002F072C(g_TkMenuKaizouNameBufA, (char *)name);
         MenuKaizou_AddAbility(w, slot->h0);
         MsSetWeaponName(w);
         MsSaveItemUse(tbl->materialId, -tbl->amount);
         func_002EF240(D_00571FD8);
         SndSepPlaySimple(0x80000063);
-        MsGetSaveWeapon(D_00693D60[D_00693D58->selection], &name);
-        func_002F072C(D_00693DE0, (char *)name);
-        if (func_002F05E8(D_00693DE0, D_00693DA0) == 0) {
+        MsGetSaveWeapon(g_MenuKaizouWeaponList[g_MenuKaizouWeaponWindow->selection], &name);
+        func_002F072C(g_TkMenuKaizouNameBufB, (char *)name);
+        if (func_002F05E8(g_TkMenuKaizouNameBufB, g_TkMenuKaizouNameBufA) == 0) {
             mes = TOMenuGetSummonMes(0x1E);
         } else {
             mes = TOMenuGetSummonMes(0x1F);
         }
-        TkMn2SetMacroParam(0, 0, D_00693DA0);
-        TkMn2SetMacroParam(2, 0, D_00693DE0);
+        TkMn2SetMacroParam(0, 0, g_TkMenuKaizouNameBufA);
+        TkMn2SetMacroParam(2, 0, g_TkMenuKaizouNameBufB);
         TkMenuOpenSubCmdWindow(mes, 0, 0);
         TOMenuGetYesNoWindow()->layer = 4;
         *state = 0xA;
@@ -282,7 +282,7 @@ loop:
 int MenuKaizou_WeaponByte4(Task *t)
 {
     s32 buf;
-    SaveEquipment *p = MsGetSaveWeapon(D_00693D60[t->selection], &buf);
+    SaveEquipment *p = MsGetSaveWeapon(g_MenuKaizouWeaponList[t->selection], &buf);
 
     if (p->occupied == 0) {
         return -1;
@@ -298,8 +298,8 @@ void func_00231E10(int level)
 
     alpha <<= 24;
     if (alpha) {
-        c0 = (D_0032587C & 0xFFFFFF) | alpha;
-        c1 = (D_00325880 & 0xFFFFFF) | alpha;
+        c0 = (g_TkMn2StatusBGColor0 & 0xFFFFFF) | alpha;
+        c1 = (g_TkMn2StatusBGColor1 & 0xFFFFFF) | alpha;
         TkMn2DrawRect(0, D_00693D6A, 0x200, 0x1A0 - D_00693D6A, c0, c1);
     }
 }
@@ -319,24 +319,24 @@ void MenuKaizou_DrawRow(int a, int x, int y, int i, int b)
         return;
     }
     func_00226D88(x, y, 0);
-    func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
-    p = MsGetSaveWeapon(D_00693D60[i], buf);
+    func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    p = MsGetSaveWeapon(g_MenuKaizouWeaponList[i], buf);
     if (p->occupied == 0) {
         return;
     }
     if ((p->flags >> 1) & 1) {
         return;
     }
-    b = MenuEquip_IsSelectable(D_00693D60[i], 0) == 0;
-    TkMn2DrawMenuWeapon(D_00693D60[i], x, y, b);
+    b = MenuEquip_IsSelectable(g_MenuKaizouWeaponList[i], 0) == 0;
+    TkMn2DrawMenuWeapon(g_MenuKaizouWeaponList[i], x, y, b);
 }
 
 void MenuKaizou_DrawRows(int a, int b, int c, int x, int y)
 {
     int i;
 
-    x += D_00693D88.x;
-    y += D_00693D88.y;
+    x += g_TkMenuKaizouRowsPos.x;
+    y += g_TkMenuKaizouRowsPos.y;
     for (i = -1; i < 10; i++) {
         MenuKaizou_DrawRow(a, x, y, i + c, b);
         TkMn2DrawKickSyncPacket2_int();
@@ -349,7 +349,7 @@ void TkMenuDrawMenuAbility(int, int, int, int);
 void MenuKaizou_DrawWeaponAbilities(int i)
 {
     s32 buf[4];
-    SaveEquipment *p = MsGetSaveWeapon(D_00693D60[i], buf);
+    SaveEquipment *p = MsGetSaveWeapon(g_MenuKaizouWeaponList[i], buf);
     int x;
     int y;
     int j;
@@ -357,14 +357,14 @@ void MenuKaizou_DrawWeaponAbilities(int i)
     if (p->occupied == 0) {
         return;
     }
-    x = D_00693D80[0];
-    y = D_00693D80[1];
+    x = g_TkMenuKaizouAbilityPos[0];
+    y = g_TkMenuKaizouAbilityPos[1];
     for (j = 0; j < p->slots; j++, y += 0x20) {
         func_00226D88(x, y, 0x10);
-        func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
+        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     }
-    x = D_00693D80[0];
-    y = D_00693D80[1];
+    x = g_TkMenuKaizouAbilityPos[0];
+    y = g_TkMenuKaizouAbilityPos[1];
     for (j = 0; j < 4; j++, y += 0x20) {
         u16 id = p->abilities[j];
 
@@ -383,7 +383,7 @@ void MenuKaizou_Draw(Task *t)
     TkVU1SyncPath_thunk();
     V5_TkMn2DrawInitPacket_void();
     TkMenuGetCurrentPlayer();
-    y = D_00693D88.y;
+    y = g_TkMenuKaizouRowsPos.y;
     if (t->firstRow == t->targetRow) {
         func_002274A0(y, 0x120, 0, t->transition);
         MenuKaizou_DrawRows((int)t, 0, t->firstRow, 0, -0x20);
@@ -394,25 +394,25 @@ void MenuKaizou_Draw(Task *t)
         MenuKaizou_DrawRows((int)t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();
-    y = D_00693D88.y;
-    MenuKaizou_DrawCursor(t, D_00693D88.x + 0xC, y + 1);
-    TkMn2DrawVertBar(D_00693D90[0], D_00693D90[1], D_00693D90[2], D_00693D90[3], t->firstRow, t->extent, (u16)t->itemCount);
-    func_00226210(D_00693D78[0], D_00693D78[1], 7);
-    func_00226210(D_00693D70[0], D_00693D70[1], 6);
+    y = g_TkMenuKaizouRowsPos.y;
+    MenuKaizou_DrawCursor(t, g_TkMenuKaizouRowsPos.x + 0xC, y + 1);
+    TkMn2DrawVertBar(g_TkMenuKaizouScrollBarRect[0], g_TkMenuKaizouScrollBarRect[1], g_TkMenuKaizouScrollBarRect[2], g_TkMenuKaizouScrollBarRect[3], t->firstRow, t->extent, (u16)t->itemCount);
+    func_00226210(g_TkMenuKaizouFrameRectB[0], g_TkMenuKaizouFrameRectB[1], 7);
+    func_00226210(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 6);
     func_00231E10(TkMn2GetStatusBG());
     MenuKaizou_DrawWeaponAbilities(t->selection);
-    func_00225F30(D_00693D68[0], D_00693D68[1], MenuKaizou_WeaponByte4(t));
+    func_00225F30(g_TkMenuKaizouIconPos[0], g_TkMenuKaizouIconPos[1], MenuKaizou_WeaponByte4(t));
     func_00225B00();
 }
 
 int func_00232348(Task *window) { return 1; }
 
 void MenuKaizou_ResetState(Task *window) {
-    D_00693D9C = 0;
+    g_MenuKaizouState = 0;
 }
 
 int MenuKaizou_IsSelectable(Task *window, int i, int action) {
-    return MenuEquip_IsSelectable(D_00693D60[i], 1) != 0;
+    return MenuEquip_IsSelectable(g_MenuKaizouWeaponList[i], 1) != 0;
 }
 
 void MenuKaizou_OpenWindow(void)
@@ -430,24 +430,24 @@ void MenuKaizou_OpenWindow(void)
     t->control.check = MenuKaizou_IsSelectable;
     t->owner = 1;
     t->requiredSelections = 1;
-    t->itemCount = D_00693D64;
+    t->itemCount = g_MenuKaizouWeaponCount;
     t->group = 3;
     t->playSound = 0;
     t->extent = 9;
     TkMenuMainRegistWindow(t);
-    D_00693D58 = t;
+    g_MenuKaizouWeaponWindow = t;
 }
 
 void MenuKaizou_RestartWeaponList(void) {
-    if (D_00693D58) {
-        TkMenuRestartSelFileWindow(D_00693D58);
+    if (g_MenuKaizouWeaponWindow) {
+        TkMenuRestartSelFileWindow(g_MenuKaizouWeaponWindow);
     }
 }
 
 void TkMenuKaizouCloseWindow(void) {
-    if (D_00693D58) {
-        D_00693D58->closeRequested = 1;
-        D_00693D58 = 0;
+    if (g_MenuKaizouWeaponWindow) {
+        g_MenuKaizouWeaponWindow->closeRequested = 1;
+        g_MenuKaizouWeaponWindow = 0;
     }
 }
 
@@ -467,9 +467,9 @@ void MenuKaizou_DrawWeaponTitle(int x, int y, int i)
 {
     s32 buf[4];
 
-    MsGetSaveWeapon(D_00693D60[i], buf);
+    MsGetSaveWeapon(g_MenuKaizouWeaponList[i], buf);
     func_00226D88(x, y, 0);
-    func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
+    func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     TkMn2DrawMesL(x + 0x1D, y + 1, (u8 *)buf[0], 0);
 }
 
@@ -483,7 +483,7 @@ void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
 
         entry += index;
         func_00226D88(x, y, 0x10);
-        func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
+        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (entry->b3 != 0xFF) {
             int mode;
             int type = entry->b2;
@@ -511,8 +511,8 @@ void MenuKaizouItem_DrawRows(Task *task, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 var_6;
 
     var_16 = -1;
-    temp_19 = arg3 + D_00693D88.x;
-    var_17 = arg4 + D_00693D88.y;
+    temp_19 = arg3 + g_TkMenuKaizouRowsPos.x;
+    var_17 = arg4 + g_TkMenuKaizouRowsPos.y;
     var_6 = var_17;
     do {
         temp_7 = var_16 + arg2;
@@ -546,12 +546,12 @@ void DrawGearCustomizationMenu(Task *t)
         cost = 100;
     }
     if (item >= 0) {
-        TkMn2ItemRequireWindow(D_00325AD0.rect[0], D_00325AD0.rect[1], item, cost, 0);
+        TkMn2ItemRequireWindow(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
         func_00226210(D_00325B00[0], D_00325B00[1], 0x10);
     }
     TkMenuGetCurrentPlayer();
-    func_00226210(D_00693D70[0], D_00693D70[1], 7);
-    y = D_00693D88.y;
+    func_00226210(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 7);
+    y = g_TkMenuKaizouRowsPos.y;
     if (t->firstRow == t->targetRow) {
         func_002274A0(y, 0x120, 0, t->transition);
         MenuKaizouItem_DrawRows(t, 0, t->firstRow, 0, -0x20);
@@ -562,10 +562,10 @@ void DrawGearCustomizationMenu(Task *t)
         MenuKaizouItem_DrawRows(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();
-    y = D_00693D88.y;
-    MenuKaizouItem_DrawCursor(t, D_00693D88.x + 0xC, y + 1);
-    TkMn2DrawVertBar(D_00693D90[0], D_00693D90[1], D_00693D90[2], D_00693D90[3], t->firstRow, t->extent, (u16)t->itemCount);
-    MenuKaizou_DrawWeaponTitle(D_00693D98[0], D_00693D98[1], D_00693D58->selection);
+    y = g_TkMenuKaizouRowsPos.y;
+    MenuKaizouItem_DrawCursor(t, g_TkMenuKaizouRowsPos.x + 0xC, y + 1);
+    TkMn2DrawVertBar(g_TkMenuKaizouScrollBarRect[0], g_TkMenuKaizouScrollBarRect[1], g_TkMenuKaizouScrollBarRect[2], g_TkMenuKaizouScrollBarRect[3], t->firstRow, t->extent, (u16)t->itemCount);
+    MenuKaizou_DrawWeaponTitle(g_TkMenuKaizouWeaponTitlePos[0], g_TkMenuKaizouWeaponTitlePos[1], g_MenuKaizouWeaponWindow->selection);
     func_00225B00();
 }
 
@@ -596,19 +596,19 @@ void MenuKaizou_OpenListWindow(int a)
     t->extent = 9;
     TkMenuMainRegistWindow(t);
     TkMn2SeqStartScene(D_00571FA0);
-    D_00693D5C = t;
+    g_MenuKaizouItemWindow = t;
 }
 
 void MenuKaizou_RestartItemList(void) {
-    if (D_00693D5C) {
-        TkMenuRestartSelFileWindow(D_00693D5C);
+    if (g_MenuKaizouItemWindow) {
+        TkMenuRestartSelFileWindow(g_MenuKaizouItemWindow);
     }
 }
 
 void TkMenuKaizouCloseWindow2(void) {
-    if (D_00693D5C) {
-        D_00693D5C->closeRequested = 1;
-        D_00693D5C = 0;
+    if (g_MenuKaizouItemWindow) {
+        g_MenuKaizouItemWindow->closeRequested = 1;
+        g_MenuKaizouItemWindow = 0;
     }
 }
 
@@ -624,7 +624,7 @@ void TkMenuCtrlKaizou(Task *o)
         MenuKaizou_OpenWindow();
         *state = 1;
     case 1:
-        if (D_00693D58->selectionStep < 0) {
+        if (g_MenuKaizouWeaponWindow->selectionStep < 0) {
             *state = 2;
         }
         break;
@@ -651,14 +651,14 @@ void MenuKaizou_InitList(Task *o)
     int i;
 
     o->control.step = 0;
-    D_00693D60 = MsGetSaveWeaponList(-1, -1, 0, &count);
+    g_MenuKaizouWeaponList = MsGetSaveWeaponList(-1, -1, 0, &count);
     for (i = count - 1; i > 0; i--) {
-        if (MsGetSaveWeapon(D_00693D60[i], &idx)->occupied != 0) {
+        if (MsGetSaveWeapon(g_MenuKaizouWeaponList[i], &idx)->occupied != 0) {
             i++;
             break;
         }
     }
-    D_00693D64 = i;
+    g_MenuKaizouWeaponCount = i;
     TkMn2InitStatusBG();
     TkMn2SeqStartScene(D_00572068);
     TkMn2SeqStartScene(D_00572070);

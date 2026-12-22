@@ -140,7 +140,7 @@ int Native_0254_SaveMenuSetBits1415(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     *flags = (*flags & ~0xC000) | ((v & 3) << 14);
-    AbmapBuildInitialSave(D_0031B6BC);
+    AbmapBuildInitialSave(g_SaveAbilityMap);
     return v;
 }
 

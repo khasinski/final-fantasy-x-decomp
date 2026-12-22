@@ -71,13 +71,13 @@ typedef struct TexAnimWorkNew {
 } TexAnimWorkNew;
 
 /* ---- c_161DA0 (Cd_AllocHddInstallTable, Cd_ProcessBGRequest) ---- */
-extern int D_0030DE30;
+extern int g_CdHddInstallCount;
 extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
 void hd_file_read_th_main(void);
 
 /* ---- c_162DE0 (cd_channel_clear, cd_file_size_bytes, cd_size_from_table, cd_CheckDisk) ---- */
-extern s32 D_0078E4B0;
-extern u8 D_0078F330[][0x80];
+extern s32 g_CdReadFuncsMode;
+extern u8 g_CdChannelNames[][0x80];
 extern u8 D_0030DE20[];
 int MovieCdGetReadStatus(void);
 int sceCdDiskReady(int a);
@@ -85,17 +85,17 @@ s32 sceCdBreak(void);
 int CdReadDirect(s32 a, s32 b, s32 c, void *d);
 
 /* ---- c_16BB88 (HelpMem_Free) ---- */
-extern s32 D_00597A24;
-extern char D_0056C020[];
-extern char D_0056C140[];
+extern s32 g_HelpMemUsed;
+extern char g_AssertErrPrefix[];
+extern char g_HelpMemFreeAssertMsg[];
 void yiAssert(int cont, char *file, char *fmt, ...);
 
 /* ---- c_171718 (sa_task_run_in_group) ---- */
-extern s32 D_0057CB98;
-extern s32 D_0057CB9C; /* DEBT(TYPE): active SaTaskGroup address stored as a word alongside the scheduler state. */
-extern s32 D_0057CBA0;
-extern s32 D_0057CBA4;
-extern s32 D_0057CBA8;
+extern s32 g_SaTaskScheduler;
+extern s32 g_SaTaskGroupAddr; /* DEBT(TYPE): active SaTaskGroup address stored as a word alongside the scheduler state. */
+extern s32 g_SaTaskCapacity;
+extern s32 g_SaTaskTasks;
+extern s32 g_SaTaskQueues;
 void func_001710D4(void);
 
 #endif

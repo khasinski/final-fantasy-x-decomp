@@ -53,7 +53,7 @@ int TkParseLast2Digits(const char *s)
 
 int func_002D92B8(void)
 {
-    return D_005661E8;
+    return g_TkIopModLoadedMask;
 }
 
 int FFXGetHddEnable(void)
@@ -126,8 +126,8 @@ extern s8 D_005661F1;
 extern s8 D_005661F2;
 extern s8 D_005661F3;
 extern s8 D_005661F5;
-extern IopModEntry D_00566188[];
-extern IopModEntry D_005660C8[];
+extern IopModEntry g_TkIopModListSecondary[];
+extern IopModEntry g_TkIopModListPrimary[];
 extern void sceSifInitRpc(int);
 extern int sceCdInit(int);
 extern int sceSifRebootIop(char *);
@@ -183,13 +183,13 @@ void TkSg_IOPInit(void)
         sceFsReset();
     }
 
-    D_005661E8 = 0;
+    g_TkIopModLoadedMask = 0;
     if (TkGetTGS() != 0) {
         cnt = 6;
-        mods = D_00566188;
+        mods = g_TkIopModListSecondary;
     } else {
         cnt = 0xC;
-        mods = D_005660C8;
+        mods = g_TkIopModListPrimary;
     }
 
     for (i = 0; i < cnt; i++) {
@@ -247,7 +247,7 @@ void TkSg_IOPInit(void)
                 }
             }
             if (r >= 0) {
-                D_005661E8 |= 1 << i;
+                g_TkIopModLoadedMask |= 1 << i;
             }
         }
 

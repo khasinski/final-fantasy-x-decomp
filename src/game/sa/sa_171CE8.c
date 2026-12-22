@@ -259,5 +259,5 @@ int func_00171ED8(void) {
 }
 
 void *sa_build_stamp_get(void) {
-    return D_0056C1A0;
+    return g_SaBuildStamp;
 }

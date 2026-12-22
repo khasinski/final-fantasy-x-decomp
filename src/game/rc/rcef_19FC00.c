@@ -26,7 +26,7 @@ void rcefMainInit(RcefMainCtx *o, int a1, u8 *a2, int a3, int t0, u8 *t1, int t2
     int i;
 
     pppInitEnv(env, 0, (void *)a3, t0);
-    D_006A3924 = env;
+    g_PppCurrentHeapMgr = env;
     o->state = 0;
     o->eff_id = a1;
     o->res = (struct Oef2Hdr *)(a2 + 0x10);
@@ -71,7 +71,7 @@ void rcefMainFini(void *p) {
 
     temp_4 = o->heap;
     temp_6 = o->par_tbl;
-    D_006A3924 = temp_4;
+    g_PppCurrentHeapMgr = temp_4;
     if (temp_6 != 0) {
         pppMemFree(&temp_4->main, &temp_4->sub, temp_6);
         o->par_tbl = 0;
@@ -81,12 +81,12 @@ void rcefMainFini(void *p) {
 
 void rcefMainSetEnv(RcefMainCtx *o)
 {
-    D_006A3924 = o->heap;
+    g_PppCurrentHeapMgr = o->heap;
 }
 
 void rcefMainSetEnv2(RcefMainCtx *o)
 {
-    D_006A3924 = o->heap;
+    g_PppCurrentHeapMgr = o->heap;
 }
 
 
@@ -103,7 +103,7 @@ void rcefMainProcRunAfter(RcefMainCtx *o)
 {
     W3Sched *sched = &o->sched;
 
-    D_006A3924 = o->heap;
+    g_PppCurrentHeapMgr = o->heap;
     MsCopyCameraMatrix(D_006A3970);
     MsCopyScreenMatrix(D_006A3A70);
     sceVu0CopyMatrix(D_00313EF0, D_006A3970);
@@ -400,11 +400,11 @@ void *rcefColorDrawBuffered(int prio, void *buf, u32 rgba, u8 alpha_lo, u8 alpha
     p->ul64[0] = 0x1000000000000002UL;
     p->ul64[1] = 0xE;
     p++;
-    p->ul64[0] = D_006F2CE0.zbuf.ad.data;
-    p->ul64[1] = D_006F2CE0.zbuf.ad.reg;
+    p->ul64[0] = g_GsEnvInitPacket.zbuf.ad.data;
+    p->ul64[1] = g_GsEnvInitPacket.zbuf.ad.reg;
     p++;
-    p->ul64[0] = D_006F2CE0.test.ad.data;
-    p->ul64[1] = D_006F2CE0.test.ad.reg;
+    p->ul64[0] = g_GsEnvInitPacket.test.ad.data;
+    p->ul64[1] = g_GsEnvInitPacket.test.ad.reg;
     p++;
     ctx.cur = p;
     rcPacketDataCloseAdr(&ctx);
@@ -428,7 +428,7 @@ void rcefColorDrawImmediate(int unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
     Qword *p;
 
     rcPacketDataInit(&ctx);
-    rcPacketDataOpenAdr((struct R2Pkt *)&ctx, D_00303550);
+    rcPacketDataOpenAdr((struct R2Pkt *)&ctx, g_SgPacketPtr);
     p = ctx.cur;
     p->ul64[0] = 0x1000000000000004UL;
     p->ul64[1] = 0xE;
@@ -466,11 +466,11 @@ void rcefColorDrawImmediate(int unused, u32 rgba, u8 alpha_lo, u8 alpha_hi)
     p->ul64[0] = 0x1000000000000002UL;
     p->ul64[1] = 0xE;
     p++;
-    p->ul64[0] = D_006F2CE0.zbuf.ad.data;
-    p->ul64[1] = D_006F2CE0.zbuf.ad.reg;
+    p->ul64[0] = g_GsEnvInitPacket.zbuf.ad.data;
+    p->ul64[1] = g_GsEnvInitPacket.zbuf.ad.reg;
     p++;
-    p->ul64[0] = D_006F2CE0.test.ad.data;
-    p->ul64[1] = D_006F2CE0.test.ad.reg;
+    p->ul64[0] = g_GsEnvInitPacket.test.ad.data;
+    p->ul64[1] = g_GsEnvInitPacket.test.ad.reg;
     p++;
     ctx.cur = p;
     rcPacketDataCloseAdr(&ctx);
@@ -555,7 +555,7 @@ void func_001A0AB0(void) {
 
 void *rcefObjNew(void)
 {
-    void *p = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, sizeof(RcefObj));
+    void *p = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, sizeof(RcefObj));
 
     rcefObjInit(p);
     return p;
@@ -564,7 +564,7 @@ void *rcefObjNew(void)
 void func_001A0B38(void *p)
 {
     rcefObjProc(p);
-    pppMemFree(&D_006A3924->main, &D_006A3924->sub, p);
+    pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, p);
 }
 
 void rcefObjInit(void *p)
@@ -967,7 +967,7 @@ void rcefParProc(void *b)
     if (o->flags & 1) {
         t = &o->tbl->header;
         pp = &o->part;
-        h = D_006A3924;
+        h = g_PppCurrentHeapMgr;
         res = t->res;
         tbl = t->tbl;
         grp = t->grp;
@@ -975,7 +975,7 @@ void rcefParProc(void *b)
         h->tbl = tbl;
         h->grp = grp;
         if (!(o->flags & 2)) {
-            D_006A3924 = h;
+            g_PppCurrentHeapMgr = h;
             _pppStartPart(pp, 0x1000, t->parts[o->idx], 1);
             o->flags |= 2;
         }
@@ -984,9 +984,9 @@ void rcefParProc(void *b)
             sceVu0CopyMatrix(D_006A3930, o->mtx);
         }
         if ((s = o->scale) != 0) {
-            D_006A3BB0.x = s[0] * o->sx;
-            D_006A3BB0.y = s[1] * o->sy;
-            D_006A3BB0.z = s[2] * o->sz;
+            g_pppChrScale.x = s[0] * o->sx;
+            g_pppChrScale.y = s[1] * o->sy;
+            g_pppChrScale.z = s[2] * o->sz;
         }
         if ((c = o->rgba) != 0) {
             for (i = 0; i < 4; i++) {
@@ -1004,9 +1004,9 @@ void rcefParProc(void *b)
         sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
         /* Self-stores of the heap pointer (likely a heap-select macro): reload deletes them, but the %hi base and its
            copy stay allocated across the calls (s4/s8 in the frame). */
-        D_006A3924 = D_006A3924;
+        g_PppCurrentHeapMgr = g_PppCurrentHeapMgr;
         if (_pppRunPart(pp, 0x30)) {
-            D_006A3924 = D_006A3924;
+            g_PppCurrentHeapMgr = g_PppCurrentHeapMgr;
             _pppAllFreePObject(pp);
             o->flags = 0;
         }
@@ -1117,12 +1117,12 @@ void rcefSetupDraw(RcefDrawObj *o, int *mdl, float *mtx, float *col)
     o->matrix = mtx;
     o->color = col;
     req->flags = 0x1C;
-    req->workBuffer = D_00303550;
+    req->workBuffer = g_SgPacketPtr;
     /* The EE writes only the low byte of drawId. */
     ((u8 *)&req->drawId)[0] = 0x44;
     req->matrix = o->transformed;
-    req->lightColors = D_006A3B70.vectors;
-    req->lightPositions = D_006A3B30.vectors;
+    req->lightColors = g_pppLightColors.vectors;
+    req->lightPositions = g_pppLightPositions.vectors;
     req->localMatrix = mtx;
 }
 
@@ -1264,7 +1264,7 @@ void rcefTaskKill(W3Task *t)
     t->prev->next = t->next;
     t->next->prev = t->prev;
     rcefTaskDestruct(t);
-    pppMemFree(&D_006A3924->main, &D_006A3924->sub, t);
+    pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, t);
 }
 
 void rcefTaskCtrlInit(W3Sched *s)

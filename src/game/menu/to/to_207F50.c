@@ -5,7 +5,7 @@
 #include "ffx/menu_caption.h"
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
-extern u8 D_00323930[];
+extern u8 g_TOGlyphInfo[];
 
 
 void TODrawPlainTextDefault(u8 *name, int x, int y)
@@ -18,13 +18,13 @@ void func_00207F60(int a, int b, int c, u8 d)
     TODrawPlainText((u8 *)a, b, c, d, 0x80);
 }
 
-extern TextItem D_00323918;
+extern TextItem g_TOTextItem;
 void TOMakePktFont1612(void *p, void *q);
 
 void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4)
 {
-    TextItem *p = &D_00323918;
-    u8 *q = D_00323930;
+    TextItem *p = &g_TOTextItem;
+    u8 *q = g_TOGlyphInfo;
 
     func_002EF0D0(q, 0, 0x20);
     func_002EF0D0(p, 0, 0x14);
@@ -80,14 +80,14 @@ void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2);
 
 void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
 {
-    TextItem *p = &D_00323918;
-    u8 *q = D_00323930;
+    TextItem *p = &g_TOTextItem;
+    u8 *q = g_TOGlyphInfo;
 
     func_002EF0D0(q, 0, 0x20);
     func_002EF0D0(p, 0, 0x14);
     p->box.x0 = x;
     p->box.y0 = y;
-    D_00323918.col.c[0] = 0x80;
+    g_TOTextItem.col.c[0] = 0x80;
     p->col.c[1] = 0x80;
     p->col.c[2] = 0x80;
     p->col.c[3] = 0x80;
@@ -118,7 +118,7 @@ void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
 void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2) {
     u8 *p;
 
-    func_002EF0D0(D_00323930, 0, 0x20);
+    func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
     p = TOGetChangeMacroAddress(arg0, arg1);
     if (p != 0) {
         while (*p != 0) {
@@ -129,8 +129,8 @@ void TODrawMacroExpansion(s32 arg0, u8 *arg1, TextItem *arg2) {
             } else if (TOGetGroup(*p) == 3) {
                 { u8 *_a1 = p; __asm__("" : "+r"(_a1)); TODrawMacroExpansion(arg0, _a1, arg2); } /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             } else {
-                TOGetFontInfo(p, D_00323930);
-                TOMakePktFont1612(arg2, D_00323930);
+                TOGetFontInfo(p, g_TOGlyphInfo);
+                TOMakePktFont1612(arg2, g_TOGlyphInfo);
             }
             p = TOSkipCode(p);
         }

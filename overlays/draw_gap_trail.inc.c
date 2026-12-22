@@ -451,7 +451,7 @@ last:
             u32 col;
             u32 proj;
             asm("");
-            ctx = D_00303550;
+            ctx = g_SgPacketPtr;
             col = 0x80808080;
             proj = e->projected;
             asm("" :  : "r"(mat));

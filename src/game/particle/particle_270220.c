@@ -40,7 +40,7 @@ void pppSRandDownCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.bytes;
+                dst = g_KeLensDummy.bytes;
             }
             dst[0] += func_00270220(k->delta[0], v[0]);
             dst[1] += func_00270220(k->delta[1], v[1]);
@@ -83,7 +83,7 @@ void pppSRandHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.halves;
+                dst = g_KeLensDummy.halves;
             }
             dst[0] += func_002703C0(k->delta[0], v[0]);
             dst[1] += func_002703C0(k->delta[1], v[1]);
@@ -124,7 +124,7 @@ void pppSRandUpHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.halves;
+                dst = g_KeLensDummy.halves;
             }
             dst[0] += func_00270558(k->delta[0], v[0]);
             dst[1] += func_00270558(k->delta[1], v[1]);
@@ -166,7 +166,7 @@ void pppSRandDownHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             if (k->dst != -1) {
                 dst = particleKeyTarget(base, k->dst);
             } else {
-                dst = D_006EA450.halves;
+                dst = g_KeLensDummy.halves;
             }
             dst[0] += func_002706F8(k->delta[0], v[0]);
             dst[1] += func_002706F8(k->delta[1], v[1]);
@@ -250,12 +250,12 @@ void pppEiWfacc(ScriptWork *base, ConeForceEvent *param, T6_PrEnt *ctx)
     if (param->cone.classIndex != SCRIPT_CLASS_NONE) {
         cone = scriptWorkRef(&param->cone);
     } else {
-        cone = &D_006EA450.cone;
+        cone = &g_KeLensDummy.cone;
     }
     if (param->origin.classIndex != SCRIPT_CLASS_NONE) {
         origin = scriptWorkRef(&param->origin);
     } else {
-        origin = D_006EA450.vector;
+        origin = g_KeLensDummy.vector;
     }
     vec[0] = p0[0] - origin[0];
     vec[1] = p0[1] - origin[1];

@@ -7,73 +7,73 @@
 #include "ffx/yi_snd_req.h"
 #undef yiClutAlloc_get256
 
-extern s32 D_0065FD1C;
-extern s32 D_0065FD20;
-extern u32 D_0065FD24;
-extern u32 D_0065FD2C;
+extern s32 g_YiClutAllocBase;
+extern s32 g_YiClutAllocNext;
+extern u32 g_YiClutAllocSplit;
+extern u32 g_YiClutAllocSub;
 
 void yiClutAlloc_init(int mode)
 {
     switch (mode) {
     case 2:
-        D_0065FD1C = D_0065FD20 = 0xB4000;
-        D_0065FD24 = 0x20;
+        g_YiClutAllocBase = g_YiClutAllocNext = 0xB4000;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 3:
-        D_0065FD1C = D_0065FD20 = 0x18000;
-        D_0065FD24 = 0x20;
+        g_YiClutAllocBase = g_YiClutAllocNext = 0x18000;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 4:
-        D_0065FD1C = D_0065FD20 = 0x82000;
-        D_0065FD24 = 0x10;
+        g_YiClutAllocBase = g_YiClutAllocNext = 0x82000;
+        g_YiClutAllocSplit = 0x10;
         break;
     }
-    D_0065FD28 = 0;
-    D_0065FD2C = 0;
+    g_YiClutAllocCount = 0;
+    g_YiClutAllocSub = 0;
 }
 
 int yiClutAlloc_get256idx(void) {
-    return D_0065FD28;
+    return g_YiClutAllocCount;
 }
 
-extern s32 D_00312EA0[4];
-extern s32 D_00312EB0[4];
+extern s32 g_YiClutOffsetsMode2[4];
+extern s32 g_YiClutOffsetsMode34[4];
 
-/* next CLUT address in VRAM words / 64; q3.h declares the slot counter D_0065FD28 as int, it is compared unsigned */
+/* next CLUT address in VRAM words / 64; q3.h declares the slot counter g_YiClutAllocCount as int, it is compared unsigned */
 s32 yiClutAlloc_get256(s32 mode) {
     s32 *ofs;
     s32 addr;
 
-    if ((u32)D_0065FD28 >= 0x48U) {
+    if ((u32)g_YiClutAllocCount >= 0x48U) {
         BREAK();
         return -1;
     }
     if (mode == 2) {
-        ofs = D_00312EA0;
+        ofs = g_YiClutOffsetsMode2;
     } else if (mode >= 2) {
         if (mode < 5) {
-            ofs = D_00312EB0;
+            ofs = g_YiClutOffsetsMode34;
         }
     }
-    if ((u32)D_0065FD28 == D_0065FD24) {
-        D_0065FD20 = 0xB8000;
+    if ((u32)g_YiClutAllocCount == g_YiClutAllocSplit) {
+        g_YiClutAllocNext = 0xB8000;
     }
-    if ((u32)D_0065FD28 < D_0065FD24) {
-        addr = D_0065FD20 + ofs[D_0065FD2C++];
-        if (D_0065FD2C >= 4U) {
-            D_0065FD2C = 0;
-            D_0065FD20 += 0x800;
+    if ((u32)g_YiClutAllocCount < g_YiClutAllocSplit) {
+        addr = g_YiClutAllocNext + ofs[g_YiClutAllocSub++];
+        if (g_YiClutAllocSub >= 4U) {
+            g_YiClutAllocSub = 0;
+            g_YiClutAllocNext += 0x800;
         }
     } else {
-        addr = D_0065FD20;
-        D_0065FD20 += 0x100;
+        addr = g_YiClutAllocNext;
+        g_YiClutAllocNext += 0x100;
     }
-    D_0065FD28 += 1;
+    g_YiClutAllocCount += 1;
     return addr / 64;
 }
 
-extern u32 _yi_D_00312EA0[] __asm__("D_00312EA0"); /* DEBT(TYPE): u32 shifts */
-extern u32 _yi_D_00312EB0[] __asm__("D_00312EB0"); /* DEBT(TYPE): u32 shifts */
+extern u32 _yi_g_YiClutOffsetsMode2[] __asm__("g_YiClutOffsetsMode2"); /* DEBT(TYPE): u32 shifts */
+extern u32 _yi_g_YiClutOffsetsMode34[] __asm__("g_YiClutOffsetsMode34"); /* DEBT(TYPE): u32 shifts */
 
 void func_0018ABA8(u8 *dst, int count, int mode)
 {
@@ -86,26 +86,26 @@ void func_0018ABA8(u8 *dst, int count, int mode)
     switch (mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_D_00312EA0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode2;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_D_00312EB0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode34;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
-        D_0065FD24 = 0x10;
-        tbl = _yi_D_00312EB0;
+        g_YiClutAllocSplit = 0x10;
+        tbl = _yi_g_YiClutOffsetsMode34;
         break;
     }
     sub = 0;
     for (i = 0; i < count; i++, dst += 0x400) {
-        if ((u32)i == D_0065FD24) {
+        if ((u32)i == g_YiClutAllocSplit) {
             addr = 0xB8000;
         }
-        if ((u32)i < D_0065FD24) {
+        if ((u32)i < g_YiClutAllocSplit) {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
             func_002DA610(0, 0);
@@ -135,26 +135,26 @@ int func_0018ADB8(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end
     switch (mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_D_00312EA0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode2;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_D_00312EB0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode34;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
-        D_0065FD24 = 0x10;
-        tbl = _yi_D_00312EB0;
+        g_YiClutAllocSplit = 0x10;
+        tbl = _yi_g_YiClutOffsetsMode34;
         break;
     }
     sub = 0;
     for (i = 0; i < count; i++) {
-        if ((u32)i == D_0065FD24) {
+        if ((u32)i == g_YiClutAllocSplit) {
             addr = 0xB8000;
         }
-        if ((u32)i < D_0065FD24) {
+        if ((u32)i < g_YiClutAllocSplit) {
             sceGsSetDefStoreImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
             func_002DA610(0, 0);
@@ -184,26 +184,26 @@ void yiClutAlloc_UploadAll(u8 *dst, int count, int mode)
     switch (mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_D_00312EA0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode2;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_D_00312EB0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode34;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
-        D_0065FD24 = 0x10;
-        tbl = _yi_D_00312EB0;
+        g_YiClutAllocSplit = 0x10;
+        tbl = _yi_g_YiClutOffsetsMode34;
         break;
     }
     sub = 0;
     for (i = 0; i < count; i++, dst += 0x400) {
-        if ((u32)i == D_0065FD24) {
+        if ((u32)i == g_YiClutAllocSplit) {
             addr = 0xB8000;
         }
-        if ((u32)i < D_0065FD24) {
+        if ((u32)i < g_YiClutAllocSplit) {
             sceGsSetDefLoadImage(&tag, (s16)(addr / 64 + (tbl[sub++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
             FlushCache(0);
             func_002DA610(0, 0);
@@ -261,22 +261,22 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode)
     switch (o->mode) {
     case 2:
         addr = 0xB4000;
-        tbl = _yi_D_00312EA0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode2;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 3:
         addr = 0x18000;
-        tbl = _yi_D_00312EB0;
-        D_0065FD24 = 0x20;
+        tbl = _yi_g_YiClutOffsetsMode34;
+        g_YiClutAllocSplit = 0x20;
         break;
     case 4:
         addr = 0x82000;
-        tbl = _yi_D_00312EB0;
-        D_0065FD24 = 0x10;
+        tbl = _yi_g_YiClutOffsetsMode34;
+        g_YiClutAllocSplit = 0x10;
         break;
     default:
         addr = 0xB4000;
-        tbl = _yi_D_00312EA0;
+        tbl = _yi_g_YiClutOffsetsMode2;
         break;
     }
 
@@ -291,7 +291,7 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode)
         u32 *qp;
         u64 trxpos = GS_TRXPOS;
 
-        if ((u32)i == D_0065FD24) {
+        if ((u32)i == g_YiClutAllocSplit) {
             addr = 0xB8000;
         }
         qp = (u32 *)&o->packet.rec[i];
@@ -300,7 +300,7 @@ void yiClutAlloc_makepacket(void *ctx, const R2Quad *src, int count, u32 mode)
         qp[2] = 0xE;
         qp[3] = 0;
         qp += 4;
-        if ((u32)i < D_0065FD24) {
+        if ((u32)i < g_YiClutAllocSplit) {
             u64 v = ((u64)((addr >> 6) + (tbl[sub++] >> 6)) << 32) | ((u64)1 << 48);
             u32 *q = qp;
             qp += 4;

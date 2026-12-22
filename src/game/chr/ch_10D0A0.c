@@ -236,5 +236,5 @@ zero:
 
 SgPointLight **Sg_PLightGetPtr(void)
 {
-    return &D_0057EAFC;
+    return &g_SgPLightList;
 }

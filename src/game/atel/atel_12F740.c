@@ -1315,16 +1315,16 @@ void Native_01c5_AlBhedDictionary(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     TkMcSetExecPort(y);
 }
 
-extern s32 D_0058CF00;
-extern s32 D_0058CF04;
-extern s32 D_0058CF08;
-extern s32 D_0058CF0C;
-extern s32 D_0058CF40;
+extern s32 g_AtelCardType;
+extern s32 g_AtelCardFreeKB;
+extern s32 g_AtelCardFormatted;
+extern s32 g_AtelCardFileHandle;
+extern s32 g_AtelCardDictionaryBuf;
 
 
-extern s32 D_0030B170[4];
-extern McTblGetDir D_0030B280;
-extern char D_00326F58[];
+extern s32 g_AtelCardSlotUsedMask[4];
+extern McTblGetDir g_AtelCardDirEntry;
+extern char g_MenuSaveFilePath[];
 
 int Native_01c5_AlBhedDictionary_Poll(Actor *a, AtelOpState *op)
 {
@@ -1354,10 +1354,10 @@ again:
         op->card.phase = 3;
         /* fallthrough */
     case 3:
-        D_0058CF00 = 0;
-        D_0058CF04 = 0;
-        D_0058CF08 = 0;
-        if (TkMcGetInfo(TkMcGetExecPort(), &D_0058CF00, &D_0058CF04, &D_0058CF08) != 0) {
+        g_AtelCardType = 0;
+        g_AtelCardFreeKB = 0;
+        g_AtelCardFormatted = 0;
+        if (TkMcGetInfo(TkMcGetExecPort(), &g_AtelCardType, &g_AtelCardFreeKB, &g_AtelCardFormatted) != 0) {
             op->card.phase = 1;
             break;
         }
@@ -1387,7 +1387,7 @@ again:
             } else {
                 op->card.result = 2;
             }
-            if (D_0058CF00 != 2) {
+            if (g_AtelCardType != 2) {
                 op->card.result = 0;
             }
             state = 0x12;
@@ -1395,7 +1395,7 @@ again:
         case -1:
             if (op->card.firstAttempt == 0) {
                 op->card.result = 5;
-                if (D_0058CF00 != 2) {
+                if (g_AtelCardType != 2) {
                     op->card.result = 0;
                 }
                 state = 0x12;
@@ -1404,15 +1404,15 @@ again:
             /* fallthrough */
         case 0:
             op->card.firstAttempt = 0;
-            if (D_0058CF08 == 0) {
+            if (g_AtelCardFormatted == 0) {
                 if (op->card.mode == 1) {
-                    if (D_0058CF00 != 2) {
+                    if (g_AtelCardType != 2) {
                         op->card.result = 0;
                     } else {
                         op->card.result = 4;
                     }
                 } else {
-                    if (D_0058CF00 != 2) {
+                    if (g_AtelCardType != 2) {
                         op->card.result = 0;
                     } else {
                         op->card.result = 2;
@@ -1421,12 +1421,12 @@ again:
                 state = 0x12;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            if (D_0058CF00 != 2) {
+            if (g_AtelCardType != 2) {
                 op->card.result = 0;
                 state = 0x12;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            if (op->card.mode == 1 && D_0058CF04 >= TkCdSizeKBCached()) {
+            if (op->card.mode == 1 && g_AtelCardFreeKB >= TkCdSizeKBCached()) {
                 op->card.result = 4;
                 state = 0x12;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1448,10 +1448,10 @@ again:
     case 5: {
         int i;
         for (i = 0; i < 4; i++) {
-            D_0030B170[i] = 0;
+            g_AtelCardSlotUsedMask[i] = 0;
         }
-        TkMcMakePath(D_0030B180, D_00326F58);
-        if (TkMcGetDir(D_0030B180, 0, 1, &D_0030B280) == 0) {
+        TkMcMakePath(g_AtelCardPathBuf, g_MenuSaveFilePath);
+        if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 6;
             state = 6;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1460,7 +1460,7 @@ again:
         break;
     }
     case 7:
-        if (TkMcGetDir(D_0030B180, 1, 1, &D_0030B280) == 0) {
+        if (TkMcGetDir(g_AtelCardPathBuf, 1, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 6;
             state = 6;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1477,8 +1477,8 @@ again:
             break;
         }
         if (res6 == 1) {
-            int idx = TkParseLast2Digits(D_0030B280.name);
-            D_0030B170[idx / 32] |= 1 << idx;
+            int idx = TkParseLast2Digits(g_AtelCardDirEntry.name);
+            g_AtelCardSlotUsedMask[idx / 32] |= 1 << idx;
             op->card.phase = 7;
             state = 7;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1499,13 +1499,13 @@ again:
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         idx = op->card.slot;
-        if (!((D_0030B170[idx / 32] >> idx) & 1)) {
+        if (!((g_AtelCardSlotUsedMask[idx / 32] >> idx) & 1)) {
             op->card.slot = idx + 1;
             state = 8;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        func_002D9198(D_0030B180, D_00326F58, idx);
-        if (TkMcGetDir(D_0030B180, 0, 1, &D_0030B280) == 0) {
+        func_002D9198(g_AtelCardPathBuf, g_MenuSaveFilePath, idx);
+        if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 9;
             state = 9;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1527,7 +1527,7 @@ again:
             break;
         }
         if (res9 == 1) {
-            if (D_0030B280.size == sizeof(SaveFile)) {
+            if (g_AtelCardDirEntry.size == sizeof(SaveFile)) {
                 if (op->card.mode == 1) {
                     op->card.result = 4;
                     state = 0x12;
@@ -1537,7 +1537,7 @@ again:
                 state = 0xA;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            if (op->card.mode == 1 && D_0058CF04 + (int)((u32)(D_0030B280.size + 0x3FF) >> 10) >= 0x1A) {
+            if (op->card.mode == 1 && g_AtelCardFreeKB + (int)((u32)(g_AtelCardDirEntry.size + 0x3FF) >> 10) >= 0x1A) {
                 op->card.result = 4;
                 state = 0x12;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1555,7 +1555,7 @@ again:
         break;
     }
     case 0xA:
-        if (TkMcOpen(D_0030B180, 1) != 0) {
+        if (TkMcOpen(g_AtelCardPathBuf, 1) != 0) {
             op->card.phase = 2;
             break;
         }
@@ -1563,14 +1563,14 @@ again:
         state = 0xB;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 0xB: {
-        int st = MenuSave_McSync(1, 0, &D_0058CF0C);
+        int st = MenuSave_McSync(1, 0, &g_AtelCardFileHandle);
         if (st == 0) {
             break;
         }
         if (st < 0) {
             op->card.phase = 2;
         }
-        if (D_0058CF0C < 0) {
+        if (g_AtelCardFileHandle < 0) {
             op->card.phase = 8;
             op->card.slot++;
         }
@@ -1579,7 +1579,7 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 0xC:
-        if (TkMcSeek(D_0058CF0C, 0x3D50, 0) != 0) {
+        if (TkMcSeek(g_AtelCardFileHandle, 0x3D50, 0) != 0) {
             op->card.phase = 2;
             break;
         }
@@ -1603,7 +1603,7 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 0xE:
-        if (TkMcRead(D_0058CF0C, &D_0058CF40, sizeof(D_0058CF40)) != 0) {
+        if (TkMcRead(g_AtelCardFileHandle, &g_AtelCardDictionaryBuf, sizeof(g_AtelCardDictionaryBuf)) != 0) {
             op->card.phase = 2;
             break;
         }
@@ -1628,7 +1628,7 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
     case 0x10:
-        if (TkMcClose(D_0058CF0C) != 0) {
+        if (TkMcClose(g_AtelCardFileHandle) != 0) {
             op->card.phase = 2;
             break;
         }
@@ -1645,7 +1645,7 @@ again:
         }
         if (res17 == 0) {
             op->card.slot++;
-            op->card.dictionary |= D_0058CF40;
+            op->card.dictionary |= g_AtelCardDictionaryBuf;
             op->card.found = 1;
             op->card.phase = 8;
             break;

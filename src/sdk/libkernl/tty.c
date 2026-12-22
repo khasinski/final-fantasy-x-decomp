@@ -409,7 +409,7 @@ INCLUDE_HASM("sdk/libkernl/tty", GetMemorySize);
 
 void sceResetttyinit(void)
 {
-    D_00568630 = 0;
+    g_SceTtyInitFlag = 0;
 }
 
 void VSync(void)
@@ -442,7 +442,7 @@ long VSync2(void)
 /* write(): only stdout/stderr */
 int func_002F8900(int fd, const void *buf, int n)
 {
-    if ((fd == 1 || fd == 2) && (D_00568630 != 0 || (sceTtyInit() != 0 && (D_00568630 = 1) != 0))) {
+    if ((fd == 1 || fd == 2) && (g_SceTtyInitFlag != 0 || (sceTtyInit() != 0 && (g_SceTtyInitFlag = 1) != 0))) {
         return sceTtyWrite(buf, n);
     }
     return -1;
@@ -451,7 +451,7 @@ int func_002F8900(int fd, const void *buf, int n)
 /* read(): only stdin, the console is opened on first use */
 int func_002F8980(int fd, void *buf, int n)
 {
-    if (fd == 0 && (D_00568630 != 0 || (sceTtyInit() != 0 && (D_00568630 = 1) != 0))) {
+    if (fd == 0 && (g_SceTtyInitFlag != 0 || (sceTtyInit() != 0 && (g_SceTtyInitFlag = 1) != 0))) {
         return sceTtyRead(buf, n);
     }
     return -1;
@@ -478,7 +478,7 @@ int func_002F8A30(int fd, long off, int whence)
     return -1;
 }
 
-extern u32 D_00568634;
+extern u32 g_SbrkCurrentPtr;
 u32 func_002F8A38(int a)
 {
     int en, t;
@@ -493,7 +493,7 @@ u32 func_002F8A38(int a)
             __asm__ volatile("mfc0 %0, $12" : "=r"(t));
         } while (t & 0x10000);
     }
-    end = D_00568634 + a;
+    end = g_SbrkCurrentPtr + a;
     if (((u32(*)(void))EndOfHeap)() < end) {
         func_002ED118()->_errno = 12;
         if (en) {
@@ -501,8 +501,8 @@ u32 func_002F8A38(int a)
         }
         return -1;
     }
-    ret = D_00568634;
-    D_00568634 = end;
+    ret = g_SbrkCurrentPtr;
+    g_SbrkCurrentPtr = end;
     if (en) {
         EI();
     }

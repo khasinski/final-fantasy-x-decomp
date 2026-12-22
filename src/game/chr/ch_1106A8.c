@@ -139,7 +139,7 @@ void Ch_SetHiju(Chr *chr, float v)
 void Ch_MotionSetMoves(Chr *chr, s32 i, s32 v)
 {
     if (v == -1) {
-        chr->w768[i] = D_00303868[i];
+        chr->w768[i] = g_ChrDefaultMoves[i];
     } else {
         chr->w768[i] = v;
     }

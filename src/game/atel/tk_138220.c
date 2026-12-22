@@ -17,16 +17,16 @@ void TkInitMessageSpeed(void) {
     int i;
 
     for (i = 1; i >= 0; i--) {
-        D_0058D448[i] = 2.0f;
+        g_TkMessageSpeed[i] = 2.0f;
     }
 }
 
 float TkGetMessageSpeed(int i) {
     i = i != 0;
-    return D_0058D448[i];
+    return g_TkMessageSpeed[i];
 }
 
 void TkSetMessageSpeed(int i, float v) {
     i = i != 0;
-    D_0058D448[i] = v;
+    g_TkMessageSpeed[i] = v;
 }

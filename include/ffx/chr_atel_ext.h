@@ -11,18 +11,18 @@ void AtelMovieReleaseBuffers(int v);
 extern u8 D_0030B968[ATEL_SYSTEM_EVENT_COUNT];
 extern u8 D_0030B970[ATEL_SYSTEM_EVENT_COUNT];
 extern u8 D_0030B978[ATEL_SYSTEM_EVENT_COUNT];
-extern AtelSystemEntries D_0030B980;
-extern AtelSystemEntries D_0030B990;
-extern AtelSystemEntries D_0030B9A0;
-extern AtelSystemEntries D_0030B9B0;
+extern AtelSystemEntries g_AtelSystemEntriesDefault;
+extern AtelSystemEntries g_AtelSystemEntriesType2;
+extern AtelSystemEntries g_AtelSystemEntriesType5;
+extern AtelSystemEntries g_AtelSystemEntriesType6;
 
-extern char D_0056BF00[];
-extern char D_0056BF18[];
-extern char D_0056BF30[];
-extern char D_0056BF48[];
-extern char D_0056BF60[];
-extern char D_0056BF78[];
-extern char D_0056BF90[];
+extern char g_SaveProductCodeUS[];
+extern char g_SaveProductCodeSces50492[];
+extern char g_SaveProductCodeSces50491[];
+extern char g_SaveProductCodeSces50493[];
+extern char g_SaveProductCodeSces50494[];
+extern char g_SaveProductCodeSces50490[];
+extern char g_SaveProductCodeSlps25088[];
 
 
 
@@ -40,15 +40,15 @@ void func_00135E28(int a);
 
 void Sg_GlobalSetWind(float, float, float);
 
-extern char D_0056B0D0[];
-extern char D_0056B0E8[];
-extern char D_0056B100[];
-extern char D_0056B118[];
-extern char D_0056B138[];
-extern char D_0056B158[];
-extern char D_0056B178[];
-extern char D_0056B198[];
-extern s32 D_0058F920;
+extern char g_AtelStrMovieInitRdy2[];
+extern char g_AtelStrMovieInitWait[];
+extern char g_AtelStrMovieInitSaTask[];
+extern char g_AtelStrMovieInitMalloc1[];
+extern char g_AtelStrMovieInitMalloc1Done[];
+extern char g_AtelStrMovieInitMalloc2[];
+extern char g_AtelStrMovieInitMalloc2Done[];
+extern char g_AtelStrMovieInitChange[];
+extern s32 g_AtelMovieCdSize;
 void MovieGetCdFileInfo(int a, int *b, int *c);
 s32 TkCdSize(int a, int b);
 int sa_task_buff_size_get(int a);
@@ -65,13 +65,13 @@ void AtelRecoverPreBgPage(void);
 
 int AtelSetGuideMapFlag();
 
-extern s32 D_0058E418;
+extern s32 g_AtelBattleGuideMapNo;
 
-extern s32 D_0058E428;
+extern s32 g_AtelBattleDrawMask;
 
-extern FieldParticleSnapshot D_0058E490;
+extern FieldParticleSnapshot g_AtelBattleFieldParticles;
 
-extern s32 D_0058E3E4;
+extern s32 g_AtelBattleEndSepGroup;
 
 int AtelGetSepGroupMask(void);
 

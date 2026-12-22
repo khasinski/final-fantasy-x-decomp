@@ -18,7 +18,7 @@ typedef struct {
     s16 maximum;
 } OppCmdScaleRange;
 
-/* D_00373728 in opcode order. Each handler returns the next bytecode address. */
+/* g_OppAnimHandlerTable in opcode order. Each handler returns the next bytecode address. */
 OppAnimCommand opp_anmm_end;
 OppAnimCommand opp_anmm_wait;
 OppAnimCommand opp_anmm_jump;

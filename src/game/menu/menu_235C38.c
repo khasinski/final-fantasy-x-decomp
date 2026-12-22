@@ -141,7 +141,7 @@ Task *TkMenuOpenAskYesNoWindowMain(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     Task *temp_2;
 
     temp_2 = TkMenuMainAllocWindow();
-    D_0032602C = temp_2;
+    g_TkMenuAskYesNoWindow = temp_2;
     temp_2->update = TkMenuCtrlAskYesNoWindow;
     temp_2->draw = TkMenuDrawAskYesNoWindow;
     temp_2->canClose = func_00235F48;
@@ -165,9 +165,9 @@ Task *TkMenuOpenAskYesNoWindowMain(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
 
 void TkMenuCloseAskYesNoWindow(void)
 {
-    if (D_0032602C) {
-        D_0032602C->closeRequested = 1;
-        D_0032602C = 0;
+    if (g_TkMenuAskYesNoWindow) {
+        g_TkMenuAskYesNoWindow->closeRequested = 1;
+        g_TkMenuAskYesNoWindow = 0;
     }
 }
 
@@ -176,7 +176,7 @@ Task *TkMenuOpenAskYesNoWindow(u8 *a0, u8 *a1, u8 *a2) { return TkMenuOpenAskYes
 Task *TkMenuOpenAskYesNoWindow2(u8 *a0, u8 *a1, u8 *a2, int a3) { return TkMenuOpenAskYesNoWindowMain(a0, a1, a2, a3); }
 
 Task *TkMenuGetAskYesNoWindow(void) {
-    return D_0032602C;
+    return g_TkMenuAskYesNoWindow;
 }
 
 void TOMenuCtrlYesNoWindow(Task *o)

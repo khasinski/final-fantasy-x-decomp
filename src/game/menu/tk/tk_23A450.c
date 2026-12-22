@@ -25,17 +25,17 @@ void TkMn2GetIShopPos(void)
     TkMn2SeqGetRect(D_005727B0, D_006940A8);
     TkMn2SeqGetRect(D_005727C0, D_006940B0);
     TkMn2SeqGetRect(D_005727D0, D_00326240);
-    TkMn2SeqGetRect(D_005727E0, D_00326180);
-    TkMn2SeqGetRect(D_005727F0, &D_003261D8);
+    TkMn2SeqGetRect(D_005727E0, g_TkMn2IShopScrollBarRect);
+    TkMn2SeqGetRect(D_005727F0, &g_TkMn2IShopRowRect);
     TkMn2SeqGetRect(D_00572800, D_006940B8);
     TkMn2SeqGetRect(D_00572810, D_006940C0);
-    TkMn2SeqGetPos(D_00572820, D_003261D0);
+    TkMn2SeqGetPos(D_00572820, g_TkMn2IShopGilPlatePos);
     TkMn2SeqGetPos(D_00572830, D_003261C8);
     TkMn2SeqGetPos(D_00572840, D_00326238);
-    TkMn2SeqGetPos(D_00572850, D_003261E0);
-    TkMn2SeqGetPos(D_00572860, D_003261B8);
-    TkMn2SeqGetPos(D_00572870, D_00326178);
-    TkMn2SeqGetPos(D_00572880, D_006940C8);
+    TkMn2SeqGetPos(D_00572850, g_TkMn2IShopRowIconOfs);
+    TkMn2SeqGetPos(D_00572860, g_TkMn2IShopRowPriceOfs);
+    TkMn2SeqGetPos(D_00572870, g_TkMn2IShopBuyListRowOfs);
+    TkMn2SeqGetPos(D_00572880, g_TkMenuWShopBuyCountPos);
     TkMn2SeqGetPos(D_00572890, D_00326248);
     TkMn2SeqGetPos(D_005728A0, D_00326250);
     TkMn2SeqGetPos(D_005728B0, D_00326268);
@@ -44,8 +44,8 @@ void TkMn2GetIShopPos(void)
     TkMn2SeqGetPos(D_005728E0, D_006940D8);
     TkMn2SeqGetPos(D_005728F0, D_003261C0);
     TkMn2SeqGetPos(D_00572900, D_00326230);
-    TkMn2SeqGetPos(D_00572910, D_00326258);
-    TkMn2SeqGetPos(D_00572920, D_00326260);
+    TkMn2SeqGetPos(D_00572910, g_TkMn2IShopBuySellCountOfs);
+    TkMn2SeqGetPos(D_00572920, g_TkMn2IShopBuySellMaxCountOfs);
     D_006940DC = TkMn2SeqGetColor(D_00572930);
     D_006940E0 = TkMn2SeqGetColor(D_00572940);
     D_006940E4 = TkMn2SeqGetColor(D_00572950);
@@ -55,16 +55,16 @@ void TkMn2GetIShopPos(void)
     D_006940F4 = TkMn2SeqGetColor(D_00572990);
     D_006940F8 = TkMn2SeqGetColor(D_005729A0);
     D_006940FC = TkMn2SeqGetColor(D_005729B0);
-    TkMn2SeqGetPos(D_005729C0, D_00694138);
-    TkMn2SeqGetPos(D_005729D0, &D_00694140);
-    TkMn2SeqGetRect(D_005729E0, D_00694148);
+    TkMn2SeqGetPos(D_005729C0, g_TkMenuIShopRowPairPos);
+    TkMn2SeqGetPos(D_005729D0, &g_TkMenuIShopRowPairRightX);
+    TkMn2SeqGetRect(D_005729E0, g_TkMenuIShopSellScrollBarRect);
     D_00694100 = TkMn2SeqGetColor(D_005729F0);
     D_00694104 = TkMn2SeqGetColor(D_00572A00);
-    TkMn2SeqGetPos(D_00572A10, D_00326278);
-    TkMn2SeqGetPos(D_00572A20, D_00326280);
-    TkMn2GetCommonPlate(&D_00326188, D_005727B0, D_00572930, D_00572940, 0, 0);
-    TkMn2GetCommonPlate(&D_003261A0, D_005727F0, D_00572950, D_00572960, 0xda, 0xdb);
-    TkMn2GetCommonPlate(&D_003261E8, D_00572800, D_005729F0, D_00572A00, 0, 0);
+    TkMn2SeqGetPos(D_00572A10, g_TkMn2GillPlateValueOfs);
+    TkMn2SeqGetPos(D_00572A20, g_TkMn2GillPlateBaseOfs);
+    TkMn2GetCommonPlate(&g_TkMn2IShopBuyListPlate, D_005727B0, D_00572930, D_00572940, 0, 0);
+    TkMn2GetCommonPlate(&g_TkMn2IShopRowPlate, D_005727F0, D_00572950, D_00572960, 0xda, 0xdb);
+    TkMn2GetCommonPlate(&g_TkMn2IShopBuySellPlate, D_00572800, D_005729F0, D_00572A00, 0, 0);
     TkMn2GetCommonPlate(&D_00326200, D_00572810, D_00572990, D_00572990, 0, 0);
     TkMn2GetCommonPlate(&D_00326218, D_005727C0, D_00572970, D_00572980, 0xda, 0xdb);
 }
@@ -82,15 +82,15 @@ void MenuWShop_Start(void)
     help[1] = TkMenuMainHelp(0x17);
     help[2] = TkMenuMainHelp(0x18);
     TkMenuOpenSubCmdWindowRect(0, labels, help, 3, 2, D_0032628C);
-    D_00694124 = 0;
-    D_00694128 = 0;
+    g_TkMenuWShopSelWindow = 0;
+    g_TkMenuIShopSellListWindow = 0;
 }
 
 int MenuShop_Price(int id)
 {
     long r;
 
-    ShopPrice *price = TkMn2GetExcelData(id & 0xFFF, D_00694118);
+    ShopPrice *price = TkMn2GetExcelData(id & 0xFFF, g_TkMenuIShopPriceTable);
     r = func_002EAC30((u32)price->gil, Get_g_AtelShopRatio());
     r = func_002E9C38(r, 100);
     if (r == 0) {
@@ -101,14 +101,14 @@ int MenuShop_Price(int id)
 
 int MenuShop_SellPrice(int a0)
 {
-    ShopPrice *price = TkMn2GetExcelData(a0 & 0xFFF, D_00694118);
+    ShopPrice *price = TkMn2GetExcelData(a0 & 0xFFF, g_TkMenuIShopPriceTable);
 
     return func_00266DE8(D_00694110, price->gil);
 }
 
 void MenuWShop_CountSlots(void)
 {
-    ShopStock *p = TkMn2GetExcelData(D_00694110, D_0069411C);
+    ShopStock *p = TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
     int n = 0;
     int i;
 
@@ -119,7 +119,7 @@ void MenuWShop_CountSlots(void)
             break;
         }
     }
-    D_00694114.value = n;
+    g_TkMenuIShopCount.value = n;
 }
 
 void MenuShop_BuyWindowCtrl(Task *o)
@@ -231,7 +231,7 @@ void MenuShop_DrawBuySellPanel(Task *t) {
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    TkMn2BuySellWindow(D_003261E8.rect[0], D_003261E8.rect[1], MENU_SHOP(t)->item, t->selection, t->selection + MENU_SHOP(t)->owned, MENU_SHOP(t)->price, MENU_SHOP(t)->gil);
+    TkMn2BuySellWindow(g_TkMn2IShopBuySellPlate.rect[0], g_TkMn2IShopBuySellPlate.rect[1], MENU_SHOP(t)->item, t->selection, t->selection + MENU_SHOP(t)->owned, MENU_SHOP(t)->price, MENU_SHOP(t)->gil);
     func_00225B00();
 }
 
@@ -240,7 +240,7 @@ int func_0023AD38(Task *window) { return 1; }
 Task *MenuShop_OpenBuyWindow(Task *src)
 {
     Task *t = TkMenuMainAllocWindow();
-    ShopStock *tbl = TkMn2GetExcelData(D_00694110, D_0069411C);
+    ShopStock *tbl = TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
 
     t->layer = 4;
     t->group = 3;
@@ -253,7 +253,7 @@ Task *MenuShop_OpenBuyWindow(Task *src)
     MENU_SHOP(t)->owned = MsGetSaveItemNum(MENU_SHOP(t)->item);
     MENU_SHOP(t)->gil = MsGetGIL();
     t->selection = 1;
-    D_0069412C = t;
+    g_TkMenuIShopBuyWindow = t;
     TkMenuMainRegistWindow(t);
     return t;
 }
@@ -261,10 +261,10 @@ Task *MenuShop_OpenBuyWindow(Task *src)
 void TkMenuWShopCloseWindow(void) {
     Task *t;
 
-    if (D_0069412C) {
-        D_0069412C->closeRequested = 1;
-        t = D_0069412C;
-        D_0069412C = 0;
+    if (g_TkMenuIShopBuyWindow) {
+        g_TkMenuIShopBuyWindow->closeRequested = 1;
+        t = g_TkMenuIShopBuyWindow;
+        g_TkMenuIShopBuyWindow = 0;
         t->draw = 0;
     }
 }
@@ -374,7 +374,7 @@ void MenuShop_DrawSellPanel(Task *t) {
     TkMn2DrawInitPacket();
     a = -MENU_SHOP(t)->price;
     b = MENU_SHOP(t)->owned - t->selection;
-    TkMn2BuySellWindow(D_003261E8.rect[0], D_003261E8.rect[1], MENU_SHOP(t)->item, t->selection, b, a, MENU_SHOP(t)->gil);
+    TkMn2BuySellWindow(g_TkMn2IShopBuySellPlate.rect[0], g_TkMn2IShopBuySellPlate.rect[1], MENU_SHOP(t)->item, t->selection, b, a, MENU_SHOP(t)->gil);
     func_00225B00();
 }
 
@@ -388,7 +388,7 @@ Task *MenuShop_OpenSellWindow(Task *src)
     e = &e[src->selection];
     t = TkMenuMainAllocWindow();
 
-    TkMn2GetExcelData(D_00694110, D_0069411C);
+    TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
     t->layer = 4;
     t->group = 3;
     MENU_SHOP(t)->source = src;
@@ -400,7 +400,7 @@ Task *MenuShop_OpenSellWindow(Task *src)
     MENU_SHOP(t)->owned = MsGetSaveItemNum(e->h0);
     MENU_SHOP(t)->gil = MsGetGIL();
     t->selection = 1;
-    D_00694130 = t;
+    g_TkMenuIShopSellWindow = t;
     TkMenuMainRegistWindow(t);
     return t;
 }
@@ -408,10 +408,10 @@ Task *MenuShop_OpenSellWindow(Task *src)
 void TkMenuWShopCloseWindow2(void) {
     Task *t;
 
-    if (D_00694130) {
-        D_00694130->closeRequested = 1;
-        t = D_00694130;
-        D_00694130 = 0;
+    if (g_TkMenuIShopSellWindow) {
+        g_TkMenuIShopSellWindow->closeRequested = 1;
+        t = g_TkMenuIShopSellWindow;
+        g_TkMenuIShopSellWindow = 0;
         t->draw = 0;
     }
 }
@@ -420,9 +420,9 @@ void MenuWShop_BuyWindowCtrl(Task *t)
 {
     ShopStock *p;
 
-    if (D_00326030->selectionStep > 0) {
+    if (g_TkMenuSubCmdWindow0->selectionStep > 0) {
         TkMenuCtrlSelFileWindow(t);
-        p = TkMn2GetExcelData(D_00694110, D_0069411C);
+        p = TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
         TkMenuSetHelpMessage(TkMn2GetItemHelp(p->ids[t->selection]));
     }
 }
@@ -453,12 +453,12 @@ void MenuShop_DrawRow(Task *t, int x, int y, int i, int b, ShopStock *tbl)
     }
     id = tbl->ids[i];
     price = MenuShop_Price(id);
-    rec = D_003261A0;
+    rec = g_TkMn2IShopRowPlate;
     rec.rect[0] = x;
     rec.rect[1] = y;
     TkMn2DrawCommonPlateL(&rec);
-    func_00226E10(x + D_003261E0[0] + 0x60, y + D_003261E0[1], 0xD4);
-    TkMn2DrawValueSR(x + D_003261DC - D_003261B8[0], y + D_003261B8[1], price, 0x25);
+    func_00226E10(x + g_TkMn2IShopRowIconOfs[0] + 0x60, y + g_TkMn2IShopRowIconOfs[1], 0xD4);
+    TkMn2DrawValueSR(x + g_TkMn2IShopRowWidth - g_TkMn2IShopRowPriceOfs[0], y + g_TkMn2IShopRowPriceOfs[1], price, 0x25);
     TkMn2DrawMenuItem(id, x, y, MenuShop_CanBuy(id) == 0);
 }
 
@@ -468,8 +468,8 @@ void MenuShop_DrawRows(Task *task, int mode, int firstRow, int dx, int dy, ShopS
     s32 i;
     s32 y;
 
-    x = dx + D_003261D8.x;
-    y = dy + D_003261D8.y;
+    x = dx + g_TkMn2IShopRowRect.x;
+    y = dy + g_TkMn2IShopRowRect.y;
     i = -1;
     do
     {
@@ -483,7 +483,7 @@ void MenuShop_DrawRows(Task *task, int mode, int firstRow, int dx, int dy, ShopS
 void MenuWShop_BuyListCursor(Task *t, int x, int y) {
     x += 0xC;
     y += 1;
-    func_002270F8(x + D_003261D8.x, y + D_003261D8.y + ((t->selection - t->firstRow) << 5), 0);
+    func_002270F8(x + g_TkMn2IShopRowRect.x, y + g_TkMn2IShopRowRect.y + ((t->selection - t->firstRow) << 5), 0);
 }
 
 void func_002274A0(int, int, int, int);
@@ -499,17 +499,17 @@ void MenuWShop_BuyListDraw(Task *t)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     V5_TkMn2DrawInitPacket_void();
-    list = TkMn2GetExcelData(D_00694110, D_0069411C);
-    TkMn2DrawCommonWindow(&D_00326188);
+    list = TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
+    TkMn2DrawCommonWindow(&g_TkMn2IShopBuyListPlate);
     func_00226290(D_00326170[0], D_00326170[1], 9);
-    px = D_00326188.rect[0] + D_00326178[0];
-    py = D_00326188.rect[1] + D_00326178[1];
+    px = g_TkMn2IShopBuyListPlate.rect[0] + g_TkMn2IShopBuyListRowOfs[0];
+    py = g_TkMn2IShopBuyListPlate.rect[1] + g_TkMn2IShopBuyListRowOfs[1];
     func_00226E10(px, py, 0xFD);
     if (t->selectionStep >= 0) {
         int cnt = MsGetSaveItemNum(list->ids[t->selection]);
-        TkMn2DrawValueMR(px + D_006940C8[0], py + D_006940C8[1], cnt, 0);
+        TkMn2DrawValueMR(px + g_TkMenuWShopBuyCountPos[0], py + g_TkMenuWShopBuyCountPos[1], cnt, 0);
     }
-    y = D_003261D8.y;
+    y = g_TkMn2IShopRowRect.y;
     if (t->firstRow == t->targetRow) {
         func_002274A0(y, 0x140, 0, t->transition);
         MenuShop_DrawRows(t, 0, t->firstRow, 0, -0x20, list);
@@ -520,10 +520,10 @@ void MenuWShop_BuyListDraw(Task *t)
         MenuShop_DrawRows(t, 2, t->targetRow, 0, -(t->transition * 0x140) / 0x1000 - 0x20, list);
     }
     TkMn2DrawScissorClear();
-    if (D_00326030->selectionStep > 0 && D_00326030->selection != 2) {
+    if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != 2) {
         MenuWShop_BuyListCursor(t, 0, 0);
     }
-    TkMn2DrawVertBar(D_00326180[0], D_00326180[1], D_00326180[2], D_00326180[3], t->firstRow, t->extent, (u16)t->itemCount);
+    TkMn2DrawVertBar(g_TkMn2IShopScrollBarRect[0], g_TkMn2IShopScrollBarRect[1], g_TkMn2IShopScrollBarRect[2], g_TkMn2IShopScrollBarRect[3], t->firstRow, t->extent, (u16)t->itemCount);
     func_00225B00();
 }
 
@@ -536,7 +536,7 @@ Task *MenuWShop_OpenSelWindow(void) {
     temp_2 = TkMenuMainAllocWindow();
     temp_2->group = temp_2->layer = 3;
     temp_2->requiredSelections = 1;
-    count = D_00694114.low;
+    count = g_TkMenuIShopCount.low;
     temp_2->selection = 0;
     temp_2->firstRow = 0;
     temp_2->targetRow = 0;
@@ -547,35 +547,35 @@ Task *MenuWShop_OpenSelWindow(void) {
     temp_2->selectionStep = -1;
     temp_2->playSound = 0;
     temp_2->extent = 0xA;
-    D_00694124 = temp_2;
+    g_TkMenuWShopSelWindow = temp_2;
     TkMenuMainRegistWindow(temp_2);
     TkMn2SeqStartScene((s8 *) D_00572A70);
     return temp_2;
 }
 
-void MenuTuto_CloseWindow(void)
+void MenuWShop_CloseSelWindow(void)
 {
     Task *t;
 
-    if (D_00694124) {
-        D_00694124->closeRequested = 1;
-        t = D_00694124;
+    if (g_TkMenuWShopSelWindow) {
+        g_TkMenuWShopSelWindow->closeRequested = 1;
+        t = g_TkMenuWShopSelWindow;
         t->layer = 2;
-        D_00694124 = 0;
+        g_TkMenuWShopSelWindow = 0;
         t->draw = 0;
     }
     TkMn2SeqStopScene(D_00572A70);
 }
 
-void MenuTuto_RestartWindow(void) {
-    if (D_00694124) {
-        TkMenuRestartSelFileWindow(D_00694124);
+void MenuWShop_RestartSelWindow(void) {
+    if (g_TkMenuWShopSelWindow) {
+        TkMenuRestartSelFileWindow(g_TkMenuWShopSelWindow);
     }
 }
 
 void MenuWShop_SellWindowCtrl(Task *a)
 {
-    if (D_00326030->selectionStep > 0) {
+    if (g_TkMenuSubCmdWindow0->selectionStep > 0) {
         TkMn2CtrlSelItemsWindow(a);
     }
 }
@@ -591,7 +591,7 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
     if (n >= 0 && n < (u16)t->itemCount) {
         e += n;
         func_00226D88(x, y, 10);
-        func_00226E10(x + D_00325878[0] + 0x58, y + D_00325878[1], 0xD7);
+        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (e->b3 != 0) {
             TkMn2DrawValueMR(x + 0xD3, y + 6, MsGetSaveItemNum(e->h0), 0);
             TkMn2DrawMenuItem(e->h0, x, y, 0);
@@ -606,11 +606,11 @@ void MenuItem_DrawRowPairs(Task *t, int b, int page, int x, int y)
     int r = page * 2 - 1;
     int l = page * 2 - 2;
 
-    y += D_00694138[1];
+    y += g_TkMenuIShopRowPairPos[1];
     for (i = 0; i < 12; i++) {
-        MenuItem_DrawRow(t, x + D_00694138[0], y, l, b);
+        MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairPos[0], y, l, b);
         l += 2;
-        MenuItem_DrawRow(t, x + D_00694140, y, r, b);
+        MenuItem_DrawRow(t, x + g_TkMenuIShopRowPairRightX, y, r, b);
         TkMn2DrawKickSyncPacket2();
         y += 0x20;
         r += 2;
@@ -623,13 +623,13 @@ void MenuWShop_SellWindowCursor(Task *t, int x, int y)
 
     if (t->selection & 1) {
         int x0 = x + 0xC;
-        x = x0 + D_00694140;
+        x = x0 + g_TkMenuIShopRowPairRightX;
     } else {
         int x1 = x + 0xC;
-        x = x1 + D_00694138[0];
+        x = x1 + g_TkMenuIShopRowPairPos[0];
     }
     y0 = y + 1;
-    y = y0 + D_00694138[1];
+    y = y0 + g_TkMenuIShopRowPairPos[1];
     func_002270F8(x, y + ((t->selection / 2 - t->firstRow) << 5), 0);
 }
 
@@ -641,8 +641,8 @@ void MenuWShop_DrawSellWindow(Task *t)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     V5_TkMn2DrawInitPacket_void();
-    TkMn2GetExcelData(D_00694110, D_0069411C);
-    y = D_00694138[1];
+    TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
+    y = g_TkMenuIShopRowPairPos[1];
     if (t->firstRow == t->targetRow) {
         func_002274A0(y - 4, 0x144, 0, t->transition);
         MenuItem_DrawRowPairs(t, 0, t->firstRow, 0, -0x20);
@@ -653,8 +653,8 @@ void MenuWShop_DrawSellWindow(Task *t)
         MenuItem_DrawRowPairs(t, 2, t->targetRow, 0, -(t->transition * 0x140) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();
-    TkMn2DrawVertBar(D_00694148[0], D_00694148[1], D_00694148[2], D_00694148[3], t->firstRow, t->extent, ((u16)t->itemCount + 1) >> 1);
-    if (D_00326030->selectionStep > 0 && D_00326030->selection != 2) {
+    TkMn2DrawVertBar(g_TkMenuIShopSellScrollBarRect[0], g_TkMenuIShopSellScrollBarRect[1], g_TkMenuIShopSellScrollBarRect[2], g_TkMenuIShopSellScrollBarRect[3], t->firstRow, t->extent, ((u16)t->itemCount + 1) >> 1);
+    if (g_TkMenuSubCmdWindow0->selectionStep > 0 && g_TkMenuSubCmdWindow0->selection != 2) {
         MenuWShop_SellWindowCursor(t, 0, 0);
     }
     func_00225B00();
@@ -688,28 +688,28 @@ Task *MenuWShop_OpenSellWindow(void)
     t->selectionStep = 0;
     t->playSound = 0;
     t->extent = 10;
-    D_00694128 = t;
+    g_TkMenuIShopSellListWindow = t;
     TkMenuMainRegistWindow(t);
     TkMn2SeqStartScene(D_00572A78);
     return t;
 }
 
-void MenuTuto_CloseWindow2(void) {
+void MenuWShop_CloseSellWindow(void) {
     Task *t;
 
-    if (D_00694128) {
-        D_00694128->closeRequested = 1;
-        t = D_00694128;
+    if (g_TkMenuIShopSellListWindow) {
+        g_TkMenuIShopSellListWindow->closeRequested = 1;
+        t = g_TkMenuIShopSellListWindow;
         t->layer = 2;
-        D_00694128 = 0;
+        g_TkMenuIShopSellListWindow = 0;
         t->draw = 0;
         TkMn2SeqStopScene(D_00572A78);
     }
 }
 
-void MenuTuto_RestartWindow2(void) {
-    if (D_00694128) {
-        TkMenuRestartWindow(D_00694128);
+void MenuWShop_RestartSellWindow(void) {
+    if (g_TkMenuIShopSellListWindow) {
+        TkMenuRestartWindow(g_TkMenuIShopSellListWindow);
     }
 }
 
@@ -724,7 +724,7 @@ void MenuWShop_DrawGil(Task *window)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    TkMn2DrawGillPlate(D_003261D0[0], D_003261D0[1], n);
+    TkMn2DrawGillPlate(g_TkMn2IShopGilPlatePos[0], g_TkMn2IShopGilPlatePos[1], n);
     func_00225B00();
 }
 
@@ -739,7 +739,7 @@ Task * MenuWShop_OpenWindow3(void)
     t->canClose = func_0023BDC8;
     t->layer = 0x2;
     t->group = 0x3;
-    D_00694120 = t;
+    g_TkMenuIShopGilWindow = t;
     TkMenuMainRegistWindow(t);
     return t;
 }
@@ -747,16 +747,16 @@ Task * MenuWShop_OpenWindow3(void)
 void TkMenuWShopCloseWindow3(void) {
     Task *t;
 
-    if (D_00694120) {
-        D_00694120->closeRequested = 1;
-        t = D_00694120;
-        D_00694120 = 0;
+    if (g_TkMenuIShopGilWindow) {
+        g_TkMenuIShopGilWindow->closeRequested = 1;
+        t = g_TkMenuIShopGilWindow;
+        g_TkMenuIShopGilWindow = 0;
         t->draw = 0;
     }
 }
 
-extern s32 D_00694108;
-extern s32 D_0069410C;
+extern s32 g_TkMenuIShopStockSize;
+extern s32 g_TkMenuIShopPart3Size;
 
 void TkMenuCtrlWShop(Task *o)
 {
@@ -771,16 +771,16 @@ void TkMenuCtrlWShop(Task *o)
 again:
     switch (st) {
     case 0:
-        D_00694108 = TkCdSize(0x2F, 1);
-        D_0069410C = TkCdSize(0x2F, 3);
-        D_00694118 = TOMenuGetAbilitymapWorkAdrs_thunk();
-        D_0069411C = (ExcelTable *)((u8 *)TOMenuGetAbilitymapWorkAdrs_thunk() + ((D_00694108 + 0x3F) / 64) * 64);
+        g_TkMenuIShopStockSize = TkCdSize(0x2F, 1);
+        g_TkMenuIShopPart3Size = TkCdSize(0x2F, 3);
+        g_TkMenuIShopPriceTable = TOMenuGetAbilitymapWorkAdrs_thunk();
+        g_TkMenuIShopStockTable = (ExcelTable *)((u8 *)TOMenuGetAbilitymapWorkAdrs_thunk() + ((g_TkMenuIShopStockSize + 0x3F) / 64) * 64);
         *state = 1;
     case 1:
         if (TkCdReadSync(1) != 0) {
             break;
         }
-        MENU_READ_AND_SET_STATE(0x2F, 1, D_00694118, state, 2);
+        MENU_READ_AND_SET_STATE(0x2F, 1, g_TkMenuIShopPriceTable, state, 2);
         break;
     case 2:
         if (TkCdReadSync(1) != 0) {
@@ -789,7 +789,7 @@ again:
         *state = 3;
         break;
     case 3:
-        MENU_READ_AND_SET_STATE(0x2F, 3, D_0069411C, state, 4);
+        MENU_READ_AND_SET_STATE(0x2F, 3, g_TkMenuIShopStockTable, state, 4);
     case 4:
         if (TkCdReadSync(1) != 0) {
             break;
@@ -813,29 +813,29 @@ again:
         st = 7;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 7:
-        switch (D_00326030->selection) {
+        switch (g_TkMenuSubCmdWindow0->selection) {
         case 0:
-            if (D_00694124 == 0) {
+            if (g_TkMenuWShopSelWindow == 0) {
                 MenuWShop_OpenSelWindow();
             }
-            MenuTuto_CloseWindow2();
+            MenuWShop_CloseSellWindow();
             break;
         case 1:
-            if (D_00694128 == 0) {
+            if (g_TkMenuIShopSellListWindow == 0) {
                 MenuWShop_OpenSellWindow();
             }
-            MenuTuto_CloseWindow();
+            MenuWShop_CloseSelWindow();
             break;
         case 2:
             break;
         }
-        if (D_00326030->selectionStep < 0) {
+        if (g_TkMenuSubCmdWindow0->selectionStep < 0) {
             *state = 0x1E;
             st = 0x1E;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        if (D_00326030->selectionStep != 0) {
-            switch (D_00326030->selection) {
+        if (g_TkMenuSubCmdWindow0->selectionStep != 0) {
+            switch (g_TkMenuSubCmdWindow0->selection) {
             case 0:
                 *state = 8;
                 break;
@@ -854,17 +854,17 @@ again:
         break;
     case 8:
     case 9:
-        MenuTuto_RestartWindow();
+        MenuWShop_RestartSelWindow();
         *state = 0xA;
         break;
     case 0xA:
-        if (D_00694124->selectionStep < 0) {
+        if (g_TkMenuWShopSelWindow->selectionStep < 0) {
             *state = 0xC;
             break;
         }
-        if (D_00694124->selectionStep != 0) {
-            ShopStock *p = TkMn2GetExcelData(D_00694110, D_0069411C);
-            if (MenuShop_CanBuy(p->ids[D_00694124->selection]) != 0) {
+        if (g_TkMenuWShopSelWindow->selectionStep != 0) {
+            ShopStock *p = TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
+            if (MenuShop_CanBuy(p->ids[g_TkMenuWShopSelWindow->selection]) != 0) {
                 PLAY_SE(0x80000001);
                 st = 0xB;
                 goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -879,10 +879,10 @@ again:
         *state = 0xF;
         break;
     case 0xD: {
-        ShopStock *p = TkMn2GetExcelData(D_00694110, D_0069411C);
+        ShopStock *p = TkMn2GetExcelData(D_00694110, g_TkMenuIShopStockTable);
         u8 *msg;
 
-        if (MsGetSaveItemNum(p->ids[D_00694124->selection]) >= 99) {
+        if (MsGetSaveItemNum(p->ids[g_TkMenuWShopSelWindow->selection]) >= 99) {
             msg = TkMenuMainMes(0x19);
         } else {
             msg = TkMenuMainMes(0x1A);
@@ -901,15 +901,15 @@ again:
         break;
     }
     case 0xF:
-        MenuShop_OpenBuyWindow(D_00694124);
+        MenuShop_OpenBuyWindow(g_TkMenuWShopSelWindow);
         *state = 0x10;
         break;
     case 0x10:
-        if (D_0069412C->selectionStep < 0) {
+        if (g_TkMenuIShopBuyWindow->selectionStep < 0) {
             st = 0x12;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        if (D_0069412C->selectionStep != 0) {
+        if (g_TkMenuIShopBuyWindow->selectionStep != 0) {
             st = 0x11;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -921,15 +921,15 @@ again:
         break;
     case 0x13:
     case 0x14:
-        MenuTuto_RestartWindow2();
+        MenuWShop_RestartSellWindow();
         *state = 0x15;
         break;
     case 0x15:
-        if (D_00694128->selectionStep < 0) {
+        if (g_TkMenuIShopSellListWindow->selectionStep < 0) {
             *state = 0x17;
             break;
         }
-        if (D_00694128->selectionStep != 0) {
+        if (g_TkMenuIShopSellListWindow->selectionStep != 0) {
             PLAY_SE(0x80000001);
             st = 0x16;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -943,15 +943,15 @@ again:
         *state = 6;
         break;
     case 0x1A:
-        MenuShop_OpenSellWindow(D_00694128);
+        MenuShop_OpenSellWindow(g_TkMenuIShopSellListWindow);
         *state = 0x1B;
         break;
     case 0x1B:
-        if (D_00694130->selectionStep < 0) {
+        if (g_TkMenuIShopSellWindow->selectionStep < 0) {
             st = 0x1D;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        if (D_00694130->selectionStep != 0) {
+        if (g_TkMenuIShopSellWindow->selectionStep != 0) {
             st = 0x1C;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -966,8 +966,8 @@ again:
         *state = 0x14;
         break;
     case 0x1E:
-        MenuTuto_CloseWindow2();
-        MenuTuto_CloseWindow();
+        MenuWShop_CloseSellWindow();
+        MenuWShop_CloseSelWindow();
         MENU_CALL_AND_SET_STATE(TkMn2SetMainFrameRatioDiff(0x10), state, 0x1F);
         break;
     case 0x1F:
@@ -1033,11 +1033,11 @@ void TkMenuIShopDebugDraw(void)
         TODapsPrintf(D_00572B68, pad);
         TODapsPrintf(D_00572B78, rep);
         ((void (*)(const char *, ...))TODapsPrintf)(D_00572B88, trg);
-        TkMenuDebugPrintTaskState(D_00572B98, D_00326030);
-        TkMenuDebugPrintTaskState(D_00572BA0, D_00694124);
-        TkMenuDebugPrintTaskState(D_00572BA8, D_00694128);
-        TkMenuDebugPrintTaskState(D_00572BB0, D_0069412C);
-        TkMenuDebugPrintTaskState(D_00572BB8, D_00694130);
-        TkMenuDebugPrintProcState(D_00572BC0, &D_00326148);
+        TkMenuDebugPrintTaskState(D_00572B98, g_TkMenuSubCmdWindow0);
+        TkMenuDebugPrintTaskState(D_00572BA0, g_TkMenuWShopSelWindow);
+        TkMenuDebugPrintTaskState(D_00572BA8, g_TkMenuIShopSellListWindow);
+        TkMenuDebugPrintTaskState(D_00572BB0, g_TkMenuIShopBuyWindow);
+        TkMenuDebugPrintTaskState(D_00572BB8, g_TkMenuIShopSellWindow);
+        TkMenuDebugPrintProcState(D_00572BC0, &g_TkMenuIShopProcs);
     }
 }

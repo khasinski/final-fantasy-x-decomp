@@ -15,27 +15,27 @@ typedef struct NumAnimEntry {
     u8 alpha;
 } NumAnimEntry;
 
-extern NumAnimEntry D_0031FB90[];
+extern NumAnimEntry g_BtlNumberFrames[];
 int MsNumberPut(int character, int index, int glyph, int x, int y, int width, int height, int lifetime, int color, int flags);
 int TOBtlSetDamageValue(s16 x, s16 y, int val, u8 r, u8 g, u8 b, u8 a);
 
 void MsNumberInit(void) {
-    D_00662D1C = 0;
+    g_BtlNumbers = 0;
 }
 
 void MsNumberGetMem(void) {
-    if (D_00662D1C == 0) {
-        D_00662D1C = user_malloc(128 * sizeof(BattleNumberEvent), 5, D_0056F6A8, -1);
-        MsStructClear(D_00662D1C, 128 * sizeof(BattleNumberEvent));
-        D_00662D20 = 0;
-        D_00662D24 = &D_00662D20;
+    if (g_BtlNumbers == 0) {
+        g_BtlNumbers = user_malloc(128 * sizeof(BattleNumberEvent), 5, D_0056F6A8, -1);
+        MsStructClear(g_BtlNumbers, 128 * sizeof(BattleNumberEvent));
+        g_BtlNumberList = 0;
+        g_BtlNumberTail = &g_BtlNumberList;
     }
 }
 
 void MsNumberFreeMem(void) {
-    if (D_00662D1C != 0) {
-        user_free(D_00662D1C, 5);
-        D_00662D1C = 0;
+    if (g_BtlNumbers != 0) {
+        user_free(g_BtlNumbers, 5);
+        g_BtlNumbers = 0;
     }
 }
 
@@ -143,12 +143,12 @@ int MsNumberDigits(int v, u8 **out) {
     int n = 0;
     if (v >= 0) {
         do {
-            D_00662D10[n++] = v % 10;
+            g_BtlNumberDigits[n++] = v % 10;
             v /= 10;
         } while (v != 0 && n < 9);
     }
     if (out != 0) {
-        *out = D_00662D10;
+        *out = g_BtlNumberDigits;
     }
     return n;
 }
@@ -160,9 +160,9 @@ void MsNumberCalcProcess(void) {
     BattleNumberEvent **prev;
     int c2;
 
-    prev = &D_00662D20;
+    prev = &g_BtlNumberList;
     c1 = 0;
-    e = D_00662D20;
+    e = g_BtlNumberList;
     c2 = 0;
     total = 0;
     while (e != 0) {
@@ -187,7 +187,7 @@ void MsNumberCalcProcess(void) {
         }
         e = e->next;
     }
-    D_00662D24 = prev;
+    g_BtlNumberTail = prev;
     D_003172F0.f2103 = c1;
     D_003172F0.f2104 = c2;
     D_003172F0.f2105 = total;
@@ -200,7 +200,7 @@ void MsNumberDrawProcess(void)
     BattleNumberEvent *e;
     int r, g, b;
     int x, y;
-    int state = D_00317300;
+    int state = g_BtlStatus;
 
     if (state != 0x1F && state != 0x20 && state != 0x21) {
         for (i = 0; i < 0x1F; i++) {
@@ -234,7 +234,7 @@ void MsNumberDrawProcess(void)
     r = 0;
     g = 0;
     b = 0;
-    e = D_00662D20;
+    e = g_BtlNumberList;
     while (e != 0) {
         if (e->delay == 0) {
             int col;
@@ -258,7 +258,7 @@ void MsNumberDrawProcess(void)
                 b = 0x58;
                 break;
             }
-            tbl = &D_0031FB90[t - e->index];
+            tbl = &g_BtlNumberFrames[t - e->index];
             alpha = tbl->alpha;
             if (e->lifetime - 5 < t) {
                 alpha = (e->lifetime - t) * 32;
@@ -377,11 +377,11 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
 }
 
 int MsNumberPut(int character, int index, int glyph, int x, int y, int width, int height, int lifetime, int color, int flags) {
-    BattleNumberEvent *e = D_00662D1C;
+    BattleNumberEvent *e = g_BtlNumbers;
     int i;
     for (i = 0; i < 0x80; i++, e++) {
         if (e->flags == 0) {
-            *D_00662D24 = e;
+            *g_BtlNumberTail = e;
             e->flags = flags;
             e->color = color;
             e->character = character;
@@ -394,7 +394,7 @@ int MsNumberPut(int character, int index, int glyph, int x, int y, int width, in
             e->offsetY = y;
             e->width = width;
             e->height = height;
-            D_00662D24 = &e->next;
+            g_BtlNumberTail = &e->next;
             e->next = 0;
             return 1;
         }

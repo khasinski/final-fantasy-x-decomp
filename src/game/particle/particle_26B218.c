@@ -27,8 +27,8 @@ void pppPointGroupPickWorld(ScriptWork *base, P26B218Key *k, T6_PrEnt *ctx)
 
     if (k->id != 0xFFFFFFFF && k->grp >= 0) {
         idxp = SLOT_WORK(u16, base, ctx, 0);
-        grp = &D_006A3924->grp[k->grp];
-        pt = &D_006A3924->res[grp->res].pts[grp->idx[*idxp]];
+        grp = &g_PppCurrentHeapMgr->grp[k->grp];
+        pt = &g_PppCurrentHeapMgr->res[grp->res].pts[grp->idx[*idxp]];
         dst = SLOT_WORK(R6Vec3, base, ctx, 1);
         v.x = pt->x;
         v.y = pt->y;
@@ -92,10 +92,10 @@ void pppPointSpawnWorldStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
         return;
     }
     if (w->delay == 0) {
-        grp = &D_006A3924->grp[ev->groupIndex];
+        grp = &g_PppCurrentHeapMgr->grp[ev->groupIndex];
         pts = base->pts;
         if (pts == 0) {
-            pts = D_006A3924->res[grp->res].pts;
+            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
         }
         i = ev->burst.count;
         switch (ev->burst.randomOrder) {
@@ -171,10 +171,10 @@ void pppPointSpawnLocalStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
         return;
     }
     if (w->delay == 0) {
-        grp = &D_006A3924->grp[ev->groupIndex];
+        grp = &g_PppCurrentHeapMgr->grp[ev->groupIndex];
         pts = base->pts;
         if (pts == 0) {
-            pts = D_006A3924->res[grp->res].pts;
+            pts = g_PppCurrentHeapMgr->res[grp->res].pts;
         }
         i = ev->burst.count;
         switch (ev->burst.randomOrder) {
@@ -240,7 +240,7 @@ void pppPointSpawnIndexStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
         return;
     }
     if (w->delay == 0) {
-        grp = &D_006A3924->grp[ev->groupIndex];
+        grp = &g_PppCurrentHeapMgr->grp[ev->groupIndex];
         i = ev->burst.count;
         switch (ev->burst.randomOrder) {
         case 0:
@@ -297,13 +297,13 @@ void pppPointMorphStep(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
     if (k->resourceA == 0xFFFF && k->resourceB == 0xFFFF) {
         return;
     }
-    a = D_006A3924->res[k->resourceA].pts;
-    b = D_006A3924->res[k->resourceB].pts;
-    n = D_006A3924->res[k->resourceA].pointCount;
+    a = g_PppCurrentHeapMgr->res[k->resourceA].pts;
+    b = g_PppCurrentHeapMgr->res[k->resourceB].pts;
+    n = g_PppCurrentHeapMgr->res[k->resourceA].pointCount;
     t = w->weight;
     dst = w->points;
     if (dst == 0) {
-        T6_LtPt *p = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, n << 3);
+        T6_LtPt *p = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, n << 3);
         w->points = p;
         if (p == 0) {
             return;
@@ -338,7 +338,7 @@ void pppPointMorphFree(ScriptWork *base, T6_PrEnt *ctx) {
     PointMorphWork *w = SLOT_WORK(PointMorphWork, base, ctx, 0);
 
     if (w->points != 0) {
-        pppMemFree(&D_006A3924->main, &D_006A3924->sub, w->points);
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, w->points);
         w->points = 0;
     }
 }

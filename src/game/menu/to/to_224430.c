@@ -128,10 +128,10 @@ void Menu_FadeStep(Task *o) {
     }
 }
 
-extern s32 D_00324278;
-extern s32 D_0032427C;
-extern s32 D_00324288;
-extern s32 D_0032428C;
+extern s32 g_TkMenuMainPlateAColor0;
+extern s32 g_TkMenuMainPlateAColor1;
+extern s32 g_TkMenuMainPlateBColor0;
+extern s32 g_TkMenuMainPlateBColor1;
 void TOMkpUIPicture(int, int, int, int);
 void TOSeqSetScenePosByName(int, void *, int, int);
 
@@ -158,19 +158,19 @@ void TOMenuDrawWorldMapWindow(Task *t)
             TOSeqStartScene(1, D_005712E0);
             TOSeqSetScenePosByName(1, D_005712E0, mx, my);
         }
-        if (D_00324270 < D_00324280) {
-            minx = D_00324270;
+        if (g_TkMenuMainPlateAX < g_TkMenuMainPlateBX) {
+            minx = g_TkMenuMainPlateAX;
         } else {
-            minx = D_00324280;
+            minx = g_TkMenuMainPlateBX;
         }
-        r1 = D_00324270 + D_00324274;
-        r2 = D_00324280 + D_00324284;
+        r1 = g_TkMenuMainPlateAX + g_TkMenuMainPlateAW;
+        r2 = g_TkMenuMainPlateBX + g_TkMenuMainPlateBW;
         minx = (0x200 - (((r1 < r2) ? r1 : r2) - minx)) / 2 - minx;
-        TOMkpShapePair(0xD2, 0xD3, D_00324270 + minx, D_00324272, D_00324274, D_00324278, D_0032427C);
-        TOMkpShapePair(0xD8, 0xD9, D_00324280 + minx, D_00324282, D_00324284, D_00324288, D_0032428C);
-        TOMkpShapeXY(0xEF, D_00324280 + D_00324290 + minx, D_00324282 + D_00324292);
+        TOMkpShapePair(0xD2, 0xD3, g_TkMenuMainPlateAX + minx, g_TkMenuMainPlateAY, g_TkMenuMainPlateAW, g_TkMenuMainPlateAColor0, g_TkMenuMainPlateAColor1);
+        TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX + minx, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
+        TOMkpShapeXY(0xEF, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minx, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
         a = AtelGetPlaceId();
-        TODrawPlainTextDefault(AtelGetSaveDicName(a, func_001BD360()), D_00324280 + D_00324294 + minx, D_00324282 + D_00324296);
+        TODrawPlainTextDefault(AtelGetSaveDicName(a, func_001BD360()), g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minx, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
     }
     TOMenuDrawKickTmp();
 }

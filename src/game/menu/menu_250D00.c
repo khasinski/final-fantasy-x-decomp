@@ -7,8 +7,8 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-extern void (*D_0030E080)(int);
-extern void (*D_0030E074)(void);
+extern void (*g_MenuHelpStartFunc)(int);
+extern void (*g_MenuHelpStepFunc)(void);
 
 void TkMenuCtrlHelp(Task *o)
 {
@@ -22,12 +22,12 @@ void TkMenuCtrlHelp(Task *o)
         *state = 1;
     case 1:
         if (TOMenuGetFirstReadEndFlag() != 0) {
-            if (D_0069BEF8 == 0) {
-                D_0030E080(1);
-                D_0069BEF0 = 0;
+            if (g_TkMenuHelpParam == 0) {
+                g_MenuHelpStartFunc(1);
+                g_TkMenuHelpAppliedParam = 0;
             } else {
-                D_0030E080(D_0069BEF8);
-                D_0069BEF0 = D_0069BEF8;
+                g_MenuHelpStartFunc(g_TkMenuHelpParam);
+                g_TkMenuHelpAppliedParam = g_TkMenuHelpParam;
             }
             *state = 2;
         }
@@ -35,7 +35,7 @@ void TkMenuCtrlHelp(Task *o)
     case 2:
         *state = 3;
     case 3:
-        D_0030E074();
+        g_MenuHelpStepFunc();
         break;
     }
 }
@@ -47,39 +47,39 @@ void TkMenuHelpDrawExt(void) {
     func_001F0328(0, 0, 0x200, 0x1A0, 0x80000000, 0x80000000);
     TOMenuDrawKickTmp();
     TkVU1SyncPath();
-    D_0030E078();
+    g_MenuHelpDrawFunc();
     TkVU1SyncPath();
     TODapsDraw();
 }
 
 void HddMenuEnter(void)
 {
-    D_0069BEF0 = 0;
-    D_0069BEF4 = 0;
-    D_0030E070();
+    g_TkMenuHelpAppliedParam = 0;
+    g_TkMenuHelpParamLow = 0;
+    g_HddMenuEnterFunc();
 }
 
 void TkMenuHelpSetParam(Task *t, int v) {
-    D_0069BEF8 = v & 0xFFFF;
-    D_0069BEF4 = v & 0xFFF;
+    g_TkMenuHelpParam = v & 0xFFFF;
+    g_TkMenuHelpParamLow = v & 0xFFF;
     t->control.step = 0;
 }
 
 void HddMenuFunc(void)
 {
-    D_0030E07C();
+    g_HddMenuFunc();
 }
 
 void TOMenuTermHelp(void)
 {
-    if (D_0069BEF4 == 3) {
+    if (g_TkMenuHelpParamLow == 3) {
         SndSepPlaySimple(0x8000006C);
     } else {
         SndSepPlaySimple(0x80000004);
     }
     TkMenuMainSleepMenu(11);
-    if (D_0069BEF0 == 0) {
+    if (g_TkMenuHelpAppliedParam == 0) {
         TkMenuMainActiveMenu(1, 0);
     }
-    D_0069BEF4 = 0;
+    g_TkMenuHelpParamLow = 0;
 }

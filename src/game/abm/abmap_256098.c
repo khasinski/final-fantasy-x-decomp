@@ -34,8 +34,8 @@ void abmap_start_effect_part(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    D_006A3924 = D_006A3690;
-    _pppStartPart(o, 0x1000, D_00327980[id], 1);
+    g_PppCurrentHeapMgr = g_AbmapHeapMgr;
+    _pppStartPart(o, 0x1000, g_AbmapPppPartTable[id], 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
     o->pose.position.x = x;
@@ -58,7 +58,7 @@ void abmap_run_effect_part(Slot80 *o)
         pppSetMatrix(o);
         sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
         sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = D_006A3690;
+        g_PppCurrentHeapMgr = g_AbmapHeapMgr;
         if (_pppRunPart(o, 0x30) != 0) {
             o->slotIndex = 0;
         }
@@ -140,8 +140,8 @@ void abmap_set_link_cells(WorkEnt2 *r)
 
 void abmap_alloc_gif_buffers(void)
 {
-    D_006A3900[0] = op_spr_alloc(0x200);
-    D_006A3900[1] = op_spr_alloc(0x200);
+    g_AbmapGifPackets[0] = op_spr_alloc(0x200);
+    g_AbmapGifPackets[1] = op_spr_alloc(0x200);
 }
 
 void abmap_free_gif_buffers(void)
@@ -157,8 +157,8 @@ void func_00256650(s64 a, s64 b)
     s64 *p;
     int qwc;
 
-    D_00327914 ^= 1;
-    p = D_006A3900[D_00327914];
+    g_AbmapPacketBufIndex ^= 1;
+    p = g_AbmapGifPackets[g_AbmapPacketBufIndex];
     p[0] = 0x1000000000008001;
     p[1] = 0xE;
     qwc = 2;
@@ -178,8 +178,8 @@ void func_00256708(int x0, int y0, int x1, int y1, s64 rgba)
     int *w;
     int qwc;
 
-    D_00327914 ^= 1;
-    p = D_006A3900[D_00327914];
+    g_AbmapPacketBufIndex ^= 1;
+    p = g_AbmapGifPackets[g_AbmapPacketBufIndex];
     w = (int *)p;
     p[0] = 0x3000C00000008001;
     p[1] = 0x55E;
@@ -320,14 +320,14 @@ void abmap_draw_shape(u8 *arg0, float x, float y, float z)
     }
 }
 
-extern u8 D_0033ADB0[];
-extern u8 D_0033AE90[];
-extern u8 D_0033AFE0[];
-extern u8 D_0033B7C0[];
-extern u8 D_0033AE20[];
-extern u8 D_0033B750[];
-extern u8 D_0033AF00[];
-extern u8 D_0033AF70[];
+extern u8 g_AbmapWindowFrameTopLeftShape[];
+extern u8 g_AbmapWindowFrameTopRightShape[];
+extern u8 g_AbmapWindowFrameBottomLeftShape[];
+extern u8 g_AbmapWindowFrameBottomRightShape[];
+extern u8 g_AbmapWindowFrameTopMidShape[];
+extern u8 g_AbmapWindowFrameBottomMidShape[];
+extern u8 g_AbmapWindowFrameLeftShape[];
+extern u8 g_AbmapWindowFrameRightShape[];
 void abmap_draw_window_bg(int, int, int, int);
 
 void abmap_draw_window_frame(int x0, int y0, int x1, int y1)
@@ -349,21 +349,21 @@ void abmap_draw_window_frame(int x0, int y0, int x1, int y1)
     fy = (float)y0;
     abmap_draw_window_bg(x0 - 3, y0 - 7, x1 + 4, y1 + 8);
     h += 1;
-    abmap_draw_shape(D_0033ADB0, fx - 4.0f, fy - 8.0f, 29440.0f);
-    abmap_draw_shape(D_0033AE90, fx + w + 3.0f, fy - 8.0f, 29440.0f);
-    abmap_draw_shape(D_0033AFE0, fx - 4.0f, fy + h + 7.0f, 29440.0f);
-    abmap_draw_shape(D_0033B7C0, fx + w + 3.0f, fy + h + 7.0f, 29440.0f);
+    abmap_draw_shape(g_AbmapWindowFrameTopLeftShape, fx - 4.0f, fy - 8.0f, 29440.0f);
+    abmap_draw_shape(g_AbmapWindowFrameTopRightShape, fx + w + 3.0f, fy - 8.0f, 29440.0f);
+    abmap_draw_shape(g_AbmapWindowFrameBottomLeftShape, fx - 4.0f, fy + h + 7.0f, 29440.0f);
+    abmap_draw_shape(g_AbmapWindowFrameBottomRightShape, fx + w + 3.0f, fy + h + 7.0f, 29440.0f);
     curx = fx;
     i = nx;
     while (i--) {
-        abmap_draw_shape(D_0033AE20, curx, fy - 8.0f, 29440.0f);
-        abmap_draw_shape(D_0033B750, curx, fy + h + 7.0f, 29440.0f);
+        abmap_draw_shape(g_AbmapWindowFrameTopMidShape, curx, fy - 8.0f, 29440.0f);
+        abmap_draw_shape(g_AbmapWindowFrameBottomMidShape, curx, fy + h + 7.0f, 29440.0f);
         curx += 16.0f;
     }
     i = ny;
     while (i--) {
-        abmap_draw_shape(D_0033AF00, fx - 4.0f, fy, 29440.0f);
-        abmap_draw_shape(D_0033AF70, fx + w + 3.0f, fy, 29440.0f);
+        abmap_draw_shape(g_AbmapWindowFrameLeftShape, fx - 4.0f, fy, 29440.0f);
+        abmap_draw_shape(g_AbmapWindowFrameRightShape, fx + w + 3.0f, fy, 29440.0f);
         fy += 20.0f;
     }
 }
@@ -390,12 +390,12 @@ void func_00256EB8(R6Dump *d) {
 
 AbmNodeParam *abmap_get_node_param(int a, u8 **out)
 {
-    return MsGetExcelData(a, D_006A38F0, out);
+    return MsGetExcelData(a, g_AbmapExcelTable, out);
 }
 
 AbmSphereParam *abmap_get_sphere_param(int a, u8 **out)
 {
-    return MsGetExcelData(a, D_006A38F4, out);
+    return MsGetExcelData(a, g_AbmapSphereParams, out);
 }
 
 u8 *func_00256F58(u8 *base, BattleTextOffset *tbl)

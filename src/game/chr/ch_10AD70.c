@@ -44,7 +44,7 @@ void Ch_Check(s32 a, s32 b)
 
     for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
         if (p->active && p->hdr->h06 == 0) {
-            func_002F0008(D_00308100, D_00569600, p->w04, a, b);
+            func_002F0008(g_SgStringWorkBuf, D_00569600, p->w04, a, b);
         }
     }
 }
@@ -54,9 +54,9 @@ void func_0010AE48(void) {
 
 s32 Ch_EnableSetTexture(s32 v)
 {
-    s8 old = D_0057EA08;
+    s8 old = g_ChrEnableTexture;
 
-    D_0057EA08 = v & 1;
+    g_ChrEnableTexture = v & 1;
     if (v != old && ffx_debugmode) {
         func_2035A80();
     }
@@ -65,7 +65,7 @@ s32 Ch_EnableSetTexture(s32 v)
 
 s8 Ch_EnableGetTexture(void)
 {
-    return D_0057EA08;
+    return g_ChrEnableTexture;
 }
 
 s8 Ch_SysSetSwitch7d8(s32 v)
@@ -81,8 +81,8 @@ void func_0010AEC8(void)
     D_00303690 = ((u8)D_00303690 + 1) & 1; /* DEBT(TYPE): read as unsigned here, signed elsewhere */
 }
 
-extern float D_0057EA50[];
-extern float D_0057EA88[];
+extern float g_ChrCircleCos[];
+extern float g_ChrCircleSin[];
 
 void Ch_InitCircleTable(void)
 {
@@ -91,8 +91,8 @@ void Ch_InitCircleTable(void)
 
     for (i = 0; i < 13; i++) {
         a = (float)i * (3.141592f * 2.0f) / 12.0f;
-        D_0057EA50[i] = func_002E8648(a);
-        D_0057EA88[i] = func_002E89C0(a);
+        g_ChrCircleCos[i] = func_002E8648(a);
+        g_ChrCircleSin[i] = func_002E89C0(a);
     }
 }
 
@@ -101,7 +101,7 @@ void Ch_ShadowSetHeight(Chr *chr, float v)
     chr->f188 = v;
 }
 
-extern void *D_0057EA0C;
+extern void *g_ChrShadowPacketHead;
 void sceVu0RotTransPers(void *out, void *m, void *v, s32 w);
 
 typedef union {
@@ -141,13 +141,13 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
 
     vp = ring;
     for (i = 0; i < 13; i++, vp++) {
-        vp->x = D_0057EA50[i] * r;
+        vp->x = g_ChrCircleCos[i] * r;
         vp->y = y;
-        vp->z = D_0057EA88[i] * r;
+        vp->z = g_ChrCircleSin[i] * r;
         vp->w = 1.0f;
     }
     ((volatile u64 *)pkt)[0] = 0; /* DEBT(FAKE): keeps the overwritten packet store */
-    *(void *volatile *)&D_0057EA0C = pkt;
+    *(void *volatile *)&g_ChrShadowPacketHead = pkt;
     ((volatile u64 *)pkt)[1] = 0x4444444444444E4EULL; /* DEBT(FAKE): keeps the packet store order */
     ((volatile u64 *)pkt)[0] = 0x0126C00000008001ULL; /* DEBT(FAKE): keeps the overwritten packet store */
     pkt++;
@@ -212,7 +212,7 @@ ShadowPkt *Ch_ShadowBuildCirclePacket(void *mat, ShadowPkt *pkt, float r, float 
     return pkt;
 }
 
-extern float D_0057EA10[4][4];
+extern float g_ChrWorldToScreen[4][4];
 double func_002EBC70(double, double);
 
 void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
@@ -232,7 +232,7 @@ void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
     frame.matrix[3][0] = chr->v6A0.value.x;
     frame.matrix[3][1] = chr->f178;
     frame.matrix[3][2] = chr->v6A0.value.z;
-    sceVu0MulMatrix(matrix, D_0057EA10, frame.matrix);
+    sceVu0MulMatrix(matrix, g_ChrWorldToScreen, frame.matrix);
     radius = func_002EC440(func_002EBC70(func_002ED038(chr->f4F0), 1.3));
     if (chr->h00 == 7 || chr->h00 == 0x6B) {
         radius = 3.9f;
@@ -242,12 +242,12 @@ void *Ch_DrawSingleShadow(Chr *chr, void *unused, void *pkt)
 
 void Ch_SetDrawIcon(s32 v)
 {
-    D_0057EABC = v & 0x1;
+    g_ChrDrawIcon = v & 0x1;
 }
 
 s8 Ch_GetDrawIcon(void)
 {
-    return D_0057EABC;
+    return g_ChrDrawIcon;
 }
 
 void Ch_SetDrawIcon2(s32 v)
@@ -260,7 +260,7 @@ s8 Ch_GetDrawIcon2(void)
     return D_0057EABD;
 }
 
-extern s8 D_00303698[];
+extern s8 g_ChrScreenBoundOptpos[];
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 extern void sceVu0RotTransPers(void *, void *, void *, int);
@@ -275,7 +275,7 @@ s32 Ch_CalcScreenBounds(Chr *chr, void *m)
     s32 max_x = (s32)0xFFFF2320;
     s32 max_y = (s32)0xFFFF1C80;
     u32 i;
-    s8 *idx = D_00303698;
+    s8 *idx = g_ChrScreenBoundOptpos;
     int dx, dy, d;
     u64 vis;
 
@@ -355,8 +355,8 @@ s32 Ch_CullByDistance(Chr *chr)
     if (chr->b18C != 0) {
         return 1;
     }
-    r = Ch_CalcScreenBounds(chr, D_0057EA10);
-    sceVu0RotTransPers(out, D_0057EA10, &chr->v6A0, 0);
+    r = Ch_CalcScreenBounds(chr, g_ChrWorldToScreen);
+    sceVu0RotTransPers(out, g_ChrWorldToScreen, &chr->v6A0, 0);
     chr->w6E0 = out[2];
     if (FLAGS_BIT(chr, 11)) {
         if (r != 0) {
@@ -431,7 +431,7 @@ void Ch_ModelCreateEffectPacket(Chr *chr, s32 index, s32 value)
 
     entry = &chr->ents[index];
     func_00123878(entry->positions, entry->normals);
-    D_003036A8 = D_0057EA08 ? chr->textureLinks : 0;
+    D_003036A8 = g_ChrEnableTexture ? chr->textureLinks : 0;
     Ch_TextureSetTex0(chr);
     Ch_EffectPacketSetPtr(value);
     Ch_EffectPacketCreateMain(entry);
@@ -524,16 +524,16 @@ typedef union {
     s16 h[8];
 } Pkt16;
 
-extern s32 D_0057EAC0;
-extern s32 D_0057EAC4;
-extern s32 D_0057EAC8;
-extern s32 D_0057EACC;
-extern s32 D_0057EAD0;
-extern s32 D_0057EAD4;
-extern s32 D_0057EAD8;
-extern s32 D_0057EADC;
-extern s32 D_0057EAE0;
-extern s32 D_0057EAE4;
+extern s32 g_ChrTexDynCursor;
+extern s32 g_ChrTexDynLimit;
+extern s32 g_ChrTexDynBase;
+extern s32 g_ChrImagePrevStart;
+extern s32 g_ChrImagePrevEnd;
+extern s32 g_ChrClutVramCursor;
+extern s32 g_ChrClutVramLimit;
+extern s32 g_ChrClutVramBase;
+extern s32 g_ChrClutPrevStart;
+extern s32 g_ChrClutPrevEnd;
 Pkt16 *Ch_PacketAppendFlush(Pkt16 *pkt);
 Pkt16 *Ch_TextureUploadPktWrite(Pkt16 *pkt, ChrTextureUpload *t);
 Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt);
@@ -548,7 +548,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
     s32 prev_start;
     s32 need_flush;
 
-    if (!D_0057EA08) {
+    if (!g_ChrEnableTexture) {
         D_003036A8 = 0;
         return pkt;
     }
@@ -556,36 +556,36 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
     if (D_003036A8 != 0) {
         t = chr->clutUploads;
         first = -1;
-        prev_start = D_0057EAE0;
+        prev_start = g_ChrClutPrevStart;
         need_flush = 1;
-        prev_end = D_0057EAE4;
+        prev_end = g_ChrClutPrevEnd;
         last_end = 0;
         for (i = 0; i < chr->clutCount; i++, t++) {
             if ((s16)t->fixedBase == -1) {
                 u16 size = t->blocks;
-                if (D_0057EAD4 + size > D_0057EAD8) {
-                    D_0057EAD4 = D_0057EADC;
+                if (g_ChrClutVramCursor + size > g_ChrClutVramLimit) {
+                    g_ChrClutVramCursor = g_ChrClutVramBase;
                 }
-                if (Chr_RangeClass(prev_start, prev_end, D_0057EAD4, D_0057EAD4 + size) != 0) {
+                if (Chr_RangeClass(prev_start, prev_end, g_ChrClutVramCursor, g_ChrClutVramCursor + size) != 0) {
                     if (need_flush != 0) {
                         pkt = Ch_PacketAppendFlush(pkt);
                         need_flush = 0;
                     }
                 }
                 if (first == -1) {
-                    first = D_0057EAD4;
+                    first = g_ChrClutVramCursor;
                 }
                 {
-                    s32 cur = D_0057EAD4;
+                    s32 cur = g_ChrClutVramCursor;
                     ChrTextureUpload *tp;
                     u16 sz;
                     u16 tbp;
                     tp = t;
                     sz = t->blocks;
-                    tbp = D_0057EAD4;
+                    tbp = g_ChrClutVramCursor;
                     cur = cur + (s32)sz;
                     t->tbp = tbp;
-                    D_0057EAD4 = cur;
+                    g_ChrClutVramCursor = cur;
                     Sg_GsloadSetBase(tp);
                 }
                 pkt = Ch_TextureUploadPktWrite(pkt, t);
@@ -600,22 +600,22 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
             }
         }
         i = 0;
-        D_0057EAE0 = first;
-        D_0057EAE4 = D_0057EAD4;
+        g_ChrClutPrevStart = first;
+        g_ChrClutPrevEnd = g_ChrClutVramCursor;
 
         need_flush = 1;
         t = chr->imageUploads;
-        prev_start = D_0057EACC;
+        prev_start = g_ChrImagePrevStart;
         first = -1;
-        prev_end = D_0057EAD0;
+        prev_end = g_ChrImagePrevEnd;
         for (; i < chr->imageCount; i++, t++) {
             register s32 h68 __asm__("$2") = (s16)t->fixedBase; /* DEBT(REG): test the signed fixed base in v0 before allocating VRAM. */
             if (h68 == -1) {
                 u16 size = t->blocks;
-                if (D_0057EAC0 + size > D_0057EAC4) {
-                    D_0057EAC0 = D_0057EAC8;
+                if (g_ChrTexDynCursor + size > g_ChrTexDynLimit) {
+                    g_ChrTexDynCursor = g_ChrTexDynBase;
                 }
-                if (Chr_RangeClass(prev_start, prev_end, D_0057EAC0, D_0057EAC0 + size) != 0) {
+                if (Chr_RangeClass(prev_start, prev_end, g_ChrTexDynCursor, g_ChrTexDynCursor + size) != 0) {
                     if (need_flush != 0) {
                         pkt = Ch_PacketAppendFlush(pkt);
                         need_flush = 0;
@@ -624,7 +624,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                 {
                     register s32 sz __asm__("$2") = t->blocks; /* DEBT(REG): load the image block count into v0 before the sentinel check. */
                     register s32 neg1 __asm__("$4") = -1; /* DEBT(REG): keep the first-allocation sentinel in a0. */
-                    s32 cur = D_0057EAC0;
+                    s32 cur = g_ChrTexDynCursor;
                     register s32 cond __asm__("$6"); /* DEBT(REG): hold the first-allocation test in a2 while computing the next address. */
                     register u16 tbp __asm__("$7"); /* DEBT(REG): keep the image base in a3 until the halfword store. */
                     register s32 sz2 __asm__("$5"); /* DEBT(REG): copy the block count to a1 for the range end. */
@@ -632,7 +632,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                     s32 le;
                     __asm__("" : "+r"(neg1)); /* DEBT(ORDER): load the block count before testing the first allocation. */
                     cond = first ^ neg1;
-                    tbp = D_0057EAC0;
+                    tbp = g_ChrTexDynCursor;
                     __asm__("" : "+r"(tbp)); /* DEBT(ORDER): compute the sentinel comparison before copying the base. */
                     sz2 = sz;
                     nxt = cur + sz;
@@ -645,7 +645,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                     le = cur + sz2;
                     __asm__("" : "+r"(nxt) : "r"(le)); /* DEBT(ORDER): retain the separate range-end calculation. */
                     last_end = le;
-                    D_0057EAC0 = nxt;
+                    g_ChrTexDynCursor = nxt;
                     Sg_GsloadSetBase(t);
                 }
                 if (t->data != 0) {
@@ -661,8 +661,8 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
                 }
             }
         }
-        D_0057EAD0 = last_end;
-        D_0057EACC = first;
+        g_ChrImagePrevEnd = last_end;
+        g_ChrImagePrevStart = first;
         if (chr->textureAnim != 0 && ((s32)((u64)chr->flags.raw >> 40) & 1) && D_0057EAE8 != 0) {
             pkt = chr_texanim_draw(chr->textureAnimSlot, pkt, first);
         }
@@ -673,7 +673,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
 
 s8 func_0010BE28(void)
 {
-    return D_0057EAE9;
+    return g_ChrTexFixedUploaded;
 }
 
 Pkt16 *Ch_TextureUploadFixed(Chr *chr, Pkt16 *pkt)
@@ -681,14 +681,14 @@ Pkt16 *Ch_TextureUploadFixed(Chr *chr, Pkt16 *pkt)
     ChrTextureUpload *t;
     s32 i;
 
-    if (!D_0057EA08) {
+    if (!g_ChrEnableTexture) {
         D_003036A8 = 0;
         return pkt;
     }
     D_003036A8 = chr->textureLinks;
     if (D_003036A8 != 0) {
         Ch_TextureSetImageBase(chr, 1, 0x3400);
-        D_0057EAE9 = 1;
+        g_ChrTexFixedUploaded = 1;
         t = chr->imageUploads;
         for (i = 0; i < chr->imageCount; i++, t++) {
             if ((s16)t->fixedBase != -1) {
@@ -754,87 +754,87 @@ void func_0010C098(void) {
 
 void Ch_DrawSetParaEdit(s8 v)
 {
-    D_003036A5 = v;
+    g_ChrDrawParaEdit = v;
 }
 
 s8 Ch_DrawGetParaEdit(void)
 {
-    return D_003036A5;
+    return g_ChrDrawParaEdit;
 }
 
 void Ch_DrawSetFourceSpec(s8 v)
 {
-    D_003036A6 = v;
+    g_ChrDrawFourceSpec = v;
 }
 
 s8 Ch_DrawGetFourceSpec(void)
 {
-    return D_003036A6;
+    return g_ChrDrawFourceSpec;
 }
 
 void Ch_DrawSetDisableSpec(s8 v)
 {
-    D_003036A7 = v;
+    g_ChrDrawDisableSpec = v;
 }
 
 s8 Ch_DrawGetDisableSpec(void)
 {
-    return D_003036A7;
+    return g_ChrDrawDisableSpec;
 }
 
 u8 Ch_DrawGetShadowMode(void)
 {
-    return D_0057EAEA;
+    return g_ChrShadowMode;
 }
 
 u8 Ch_DrawGetShadowSemi(void)
 {
-    return D_0057EAEB;
+    return g_ChrShadowSemi;
 }
 
 void Ch_DrawSetShadowMode(u8 v)
 {
-    D_0057EAEA = v;
+    g_ChrShadowMode = v;
 }
 
 void func_0010C130(u8 v)
 {
-    D_0057EAEB = v;
+    g_ChrShadowSemi = v;
 }
 
 void Ch_DrawSetShadowColor(s8 a, s8 b, s8 c)
 {
-    D_0057EAEC = a;
-    D_0057EAED = b;
-    D_0057EAEE = c;
+    g_ChrShadowColor = a;
+    g_ChrShadowColorG = b;
+    g_ChrShadowColorB = c;
 }
 
 void Ch_DrawGetShadowColor(s32 *a, s32 *b, s32 *c)
 {
     if (a) {
-        *a = D_0057EAEC;
+        *a = g_ChrShadowColor;
     }
     if (b) {
-        *b = D_0057EAED;
+        *b = g_ChrShadowColorG;
     }
     if (c) {
-        *c = D_0057EAEE;
+        *c = g_ChrShadowColorB;
     }
 }
 
 void Ch_DrawSetShadowDir(s32 a, s32 b)
 {
-    D_0057EAF0 = a;
-    D_0057EAF4 = b;
+    g_ChrShadowDirAngle = a;
+    g_ChrShadowDirElev = b;
 }
 
 void Ch_DrawGetShadowDir(s32 *a, s32 *b)
 {
     if (a != 0) {
-        *a = D_0057EAF0;
+        *a = g_ChrShadowDirAngle;
     }
     if (b != 0) {
-        *b = D_0057EAF4;
+        *b = g_ChrShadowDirElev;
     }
 }
 
@@ -917,8 +917,8 @@ void Ch_DrawSetPacketParams(Chr *chr)
     s32 i;
     float alpha;
 
-    if (D_0057EAEA != 0) {
-        mode = D_0057EAEA - 1;
+    if (g_ChrShadowMode != 0) {
+        mode = g_ChrShadowMode - 1;
     } else {
         mode = chr->b18F;
     }
@@ -931,14 +931,14 @@ void Ch_DrawSetPacketParams(Chr *chr)
     if (mode == 2 || mode == 3) {
         Ch_PacketSetShadow(1);
         Ch_PacketSetShadowTexture(chr->param->b65);
-        Ch_PacketSetShadowColor(D_0057EAEC, D_0057EAED, D_0057EAEE);
-        Ch_PacketSetShadowSemi(D_0057EAEB);
+        Ch_PacketSetShadowColor(g_ChrShadowColor, g_ChrShadowColorG, g_ChrShadowColorB);
+        Ch_PacketSetShadowSemi(g_ChrShadowSemi);
     } else {
         Ch_PacketSetShadow(0);
     }
-    Ch_PacketSetFSpecular(D_003036A6);
-    Ch_PacketSetSpecular(D_003036A7 == 0);
-    if (D_003036A5 == 0) {
+    Ch_PacketSetFSpecular(g_ChrDrawFourceSpec);
+    Ch_PacketSetSpecular(g_ChrDrawDisableSpec == 0);
+    if (g_ChrDrawParaEdit == 0) {
         float f = chr->tweens[CHR_TWEEN_EFFECT].cur;
         if (f == 0.0f) {
             Ch_PacketSetFSpecular(0);
@@ -968,7 +968,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
             vec1C0[1] = -1.0f;
             vec1C0[0] = z;
         } else {
-            Sg_CreateVectorFromHV(vec1C0, (float)(chr->w6E4 != 0 ? chr->w6E4 : D_0057EAF0), (float)D_0057EAF4);
+            Sg_CreateVectorFromHV(vec1C0, (float)(chr->w6E4 != 0 ? chr->w6E4 : g_ChrShadowDirAngle), (float)g_ChrShadowDirElev);
         }
         vec1C0[3] = 1.0f;
         sceVu0DropShadowMatrix((float *)mat80, vec1C0, 0.0f, -3.0f, 0.0f, 0);
@@ -982,10 +982,10 @@ void Ch_DrawSetPacketParams(Chr *chr)
             sceVu0MulMatrix(&D_003036B0, camMat, mat0);
             sceVu0MulMatrix(D_00303760, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].u90);
             sceVu0MulMatrix(D_003037A0, mat140, D_00303760);
-            sceVu0MulMatrix(D_00303720, D_0057EA10, D_00303760);
+            sceVu0MulMatrix(D_00303720, g_ChrWorldToScreen, D_00303760);
             if ((u32)(mode - 2) < 2) {
                 sceVu0MulMatrix(mat40, mat80, D_00303760);
-                sceVu0MulMatrix(D_00303820, D_0057EA10, mat40);
+                sceVu0MulMatrix(D_00303820, g_ChrWorldToScreen, mat40);
                 sceVu0MulMatrix(D_003037E0, mat140, mat40);
             }
             Ch_CreateVu1Packet(ent);
@@ -1001,7 +1001,7 @@ void Ch_DrawIcons(Chr *c)
 {
     U0Vec tmp;
 
-    if (D_0057EABC != 0) {
+    if (g_ChrDrawIcon != 0) {
         Sg_DbColor8(4);
         Sg_DbLine();
         Sg_DbVertex(&c->v6B0);
@@ -1091,8 +1091,8 @@ void Ch_DrawShadow(s32 use_spad)
             if (v != 3) {
                 s32 mode;
 
-                if (D_0057EAEA != 0) {
-                    mode = D_0057EAEA - 1;
+                if (g_ChrShadowMode != 0) {
+                    mode = g_ChrShadowMode - 1;
                 } else {
                     mode = p->b18F;
                 }
@@ -1168,8 +1168,8 @@ void Ch_DrawMain(void)
 
     timer = 0;
     count = 0;
-    sceVu0MulMatrix(D_0057EA10, Ch_SysGetCameraMatrixPtr(), Ch_SysGetScreenMatrixPtr());
-    D_0057EAE9 = 0;
+    sceVu0MulMatrix(g_ChrWorldToScreen, Ch_SysGetCameraMatrixPtr(), Ch_SysGetScreenMatrixPtr());
+    g_ChrTexFixedUploaded = 0;
 
     for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
         if (!p->active) {
@@ -1281,18 +1281,18 @@ void Ch_DrawMain(void)
     *(volatile u32 *)0x10000000 = 0; /* volatile: EE T0_COUNT (HW MMIO) */
     timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
     pkt = Ch_DrawBuildSetupPacket(Sg_GetSpadPtr());
-    if (sum != 0 || D_003036A6 != 0) {
+    if (sum != 0 || g_ChrDrawFourceSpec != 0) {
         pkt = Ch_TextureSendSpecular(pkt);
     }
     __asm__("" : "+r"(pkt)); /* DEBT(ORDER): keep pkt move in SendSpadToMFIFO delay slot */
     SendSpadToMFIFO(pkt);
     {
-        D_0057EAC8 = D_0057EAC0 = 0x3C00;
-        D_0057EAC4 = 0x4000;
-        D_0057EAD4 = 0x2EE0;
-        D_0057EADC = 0x2EE0;
-        D_0057EAD8 = (D_0057EACC = (D_0057EAD0 = 0x4000) - 1, 0x2EF8);
-        D_0057EAE0 = (D_0057EAE4 = 0x2EF8) - 1;
+        g_ChrTexDynBase = g_ChrTexDynCursor = 0x3C00;
+        g_ChrTexDynLimit = 0x4000;
+        g_ChrClutVramCursor = 0x2EE0;
+        g_ChrClutVramBase = 0x2EE0;
+        g_ChrClutVramLimit = (g_ChrImagePrevStart = (g_ChrImagePrevEnd = 0x4000) - 1, 0x2EF8);
+        g_ChrClutPrevStart = (g_ChrClutPrevEnd = 0x2EF8) - 1;
         __asm__("" : "+r"(p) : "r"(pkt));
     }
 

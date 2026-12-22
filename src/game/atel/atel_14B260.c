@@ -125,15 +125,15 @@ AtelSystemEntries *AtelGetSystemEntriesByType(int type)
     switch (type) {
     case 2:
     case 3:
-        return &D_0030B990;
+        return &g_AtelSystemEntriesType2;
     case 5:
-        return &D_0030B9A0;
+        return &g_AtelSystemEntriesType5;
     case 6:
-        return &D_0030B9B0;
+        return &g_AtelSystemEntriesType6;
     case 1:
     case 4:
     default:
-        return &D_0030B980;
+        return &g_AtelSystemEntriesDefault;
     }
 }
 
@@ -243,15 +243,15 @@ int func_0014B8B8(void)
 
 AtelOperation *AtelGetOperation(u32 v)
 {
-    return D_0058E9A8[v >> 12] + (v & 0xFFF);
+    return g_AtelNativeTables[v >> 12] + (v & 0xFFF);
 }
 
 void AtelSetNativeTable(int i, AtelOperation *p)
 {
     if (p) {
-        D_0058E9A8[i] = p;
+        g_AtelNativeTables[i] = p;
     } else {
-        D_0058E9A8[i] = D_0030B9C0;
+        g_AtelNativeTables[i] = g_AtelOperationsEmpty;
     }
 }
 
@@ -309,8 +309,8 @@ void AtelInitActor(void);
 void AtelExecCtrlEvent(EvGameState *w);
 int AtelRequestMapCamera(ScrBlobQ *bin);
 void AtelSetBattleSceneGroup(int i);
-extern char D_0056AFA8[];
-extern char D_0056AFB8[];
+extern char g_AtelStrSetupChar[];
+extern char g_AtelStrSetupCharDone[];
 
 void AtelCommonSetUp(int ctrl_id, u8 *actorWork, ScrBlobQ *bin, AtelTextEntry *messages, int arg4, AtelDbgWork *dbg)
 {
@@ -375,7 +375,7 @@ void AtelCharSetUp(ScrBlobQ *p)
     if (n < 0x24) {
         n = 0x24;
     }
-    AtelPs2DebugString(D_0056AF98);
+    AtelPs2DebugString(g_AtelStrSetupChar2);
     Sg_EventjumpInit(n);
 }
 
@@ -429,9 +429,9 @@ void AtelActorSetUp2(u8 *actorWork, ScrBlobQ *b, AtelTextEntry *messages, AtelTe
         AtelInitBasicWork(&info, 1);
         AtelInitSourceCodeDebugWork(i, dbg);
     }
-    AtelPs2DebugString(D_0056AFA8);
+    AtelPs2DebugString(g_AtelStrSetupChar);
     AtelCharSetUp(bin);
-    AtelPs2DebugString(D_0056AFB8);
+    AtelPs2DebugString(g_AtelStrSetupCharDone);
     AtelRequestMapCamera(bin);
     AtelSetSaveDicIndex(0);
     AtelSetBattleSceneGroup(0);

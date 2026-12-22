@@ -19,12 +19,12 @@ extern char D_00570D00[];
 int MsCheckLeftWindow(int id);
 int TOOpenBtlWinMain(BattleMenuWindow *window);
 
-extern s8 D_003249AD;
-/* popup window rectangle (follows the four BattleMessagePopup records at D_00692560) */
-extern s16 D_006925B6;
-extern s16 D_006925B8;
-extern s16 D_006925BA;
-extern s16 D_006925BC;
+extern s8 g_TOBtlInfoWinMesOpen;
+/* popup window rectangle (follows the four BattleMessagePopup records at g_TOBtlInfoWinMesPopups) */
+extern s16 g_TOBtlInfoWinMesScissorX1;
+extern s16 g_TOBtlInfoWinMesScissorY1;
+extern s16 g_TOBtlInfoWinMesScissorX2;
+extern s16 g_TOBtlInfoWinMesScissorY2;
 void TODrawScissorXY2(int x0, int y0, int x1, int y1);
 
 int MsGetCommandMP(int owner, BattleActionData *ent); /* as in t4.h */
@@ -42,10 +42,10 @@ void TOSwapInternationalMessageWindow(void);
 extern s32 D_00325798;
 
 /* id lists filled from TOGetSaveWindow (count word, then u16 ids) */
-extern s32 D_00692008;
-extern u16 D_00692010[];
-extern s32 D_00692020;
-extern u16 D_00692028[];
+extern s32 g_TOBtlAllyCount;
+extern u16 g_TOBtlAllyIds[];
+extern s32 g_TOBtlEnemyCount;
+extern u16 g_TOBtlEnemyIds[];
 
 /* 0x24-byte menu command definitions: handlers copied into MenuCmd.fn[0..4], fD4, fD8, f10C */
 typedef struct V4MenuDef {
@@ -55,11 +55,11 @@ typedef struct V4MenuDef {
     MessageHandler initWindow;
     u8 pad20[4];
 } V4MenuDef;
-extern V4MenuDef D_00323648[];
+extern V4MenuDef g_TOMessageCallbackTable[];
 s32 TOGetMessageWindowMode(void);
 s32 _TODrawMovieMessageWaitNamesp(struct MenuCmd *m);
 
-extern s16 D_00692478[]; /* text size (w, h) of D_00692480 */
+extern s16 g_TOBtlHelpMesWH[]; /* text size (w, h) of D_00692480 */
 extern s16 D_0069247A; /* height half of the pair above (passed separately to _TOGetMessageWH) */
 
 int MsSetVoice(int id, int a, int b, Actor *c, int *d); /* as defined in c_1DF4E8.c */
@@ -70,8 +70,8 @@ typedef struct V4Bar {
     s32 w4;
     u8 pad8[8];
 } V4Bar;
-extern V4Bar D_006928A8[];
-extern s16 D_00324354;
+extern V4Bar g_TOBtlEnemyLimitBars[];
+extern s16 g_TOBtlGaugeFillW;
 int MsGetChrLimitBarFlag(int id);
 
 void *TODVDFileReadAuto(int group, int id); /* as defined in c_20C700.c */
@@ -87,15 +87,15 @@ typedef struct V4ColRect {
     s16 rc[4];
     u8 pad0C[0x20 - 0x0C]; /* DEBT(PADDING): rest of the record unknown (frame size) */
 } V4ColRect;
-/* window layout constants (D_00324248..) */
-extern s16 D_00324248;
-extern s16 D_0032424A;
-extern s16 D_0032424C;
-extern s32 D_00324250;
-extern s32 D_00324254;
-extern s16 D_0032425C;
-extern s16 D_0032425E;
-extern s16 D_00324260;
+/* window layout constants (g_TOHelpWinX..) */
+extern s16 g_TOHelpWinX;
+extern s16 g_TOHelpWinY;
+extern s16 g_TOHelpWinW;
+extern s32 g_TOHelpWinColor0;
+extern s32 g_TOHelpWinColor1;
+extern s16 g_TOHelpPlateX;
+extern s16 g_TOHelpPlateY;
+extern s16 g_TOHelpPlateW;
 
 void TOTransTexture(void);
 
@@ -105,27 +105,27 @@ extern char D_0056FCE0[];
 extern char D_0056FD08[];
 extern char D_0056FD10[];
 
-extern char D_00570080[]; /* number format string */
+extern char g_TOFmtFixed2[]; /* number format string */
 
-extern s32 D_003241C4; /* window colours */
-extern s32 D_003241C8;
+extern s32 g_TOSeqWindowColor0; /* window colours */
+extern s32 g_TOSeqWindowColor1;
 
 int func_00160C20(void);
 int func_00160C30(void);
 void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f); /* as defined in c_20B6A8.c */
 /* GS frame-buffer setup (c_20C700) */
-extern s32 D_0068F424;
+extern s32 g_TOMovieMsgWorkBase;
 extern s32 D_0068F428;
 extern s32 D_0068F430;
-extern s32 D_0068F434;
-extern s32 D_0068F438;
-extern s16 D_003238CC;
-extern s16 D_003238CE;
+extern s32 g_TOMovieMsgPktBuf;
+extern s32 g_TOMovieMsgPktBufSize;
+extern s16 g_TOMovieMessageX;
+extern s16 g_TOMovieMessageY;
 
 void func_002040F8(int i);
 void TOSetMacroCommandBaseType(int r, int c, int v);
 void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v);
-extern u8 *D_003257A8;
+extern u8 *g_BtlEndLegendText;
 
 /* icon tables copied to the stack by TOBtlDrawInfoWinElementLamp */
 extern V4Rect4 D_00570E38;

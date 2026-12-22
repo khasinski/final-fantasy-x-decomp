@@ -9,7 +9,7 @@
 int DebugCanTakeDamage(int id);
 void Ch_TextureSetAnimTimer(Chr *chr, int value);
 
-extern s8 D_003193F0;
+extern s8 g_BtlPause;
 int AfterDamageProcess(int a, int b, int id, int *out, int z);
 int MsCheckHitPending(int a, int b, int id);
 int MsDamageCheckDeath(int a, int b, int c, int d);
@@ -47,7 +47,7 @@ int MsSetDamage(int a, int v, int z) {
                 c->params.dieAfterAction = 0;
             }
             c->fAA9 = 0;
-            D_003193F0 = 6;
+            g_BtlPause = 6;
             MsDeleteInputCue(id, c->fAA4, 1, 0);
         }
     }
@@ -550,7 +550,7 @@ int MsSetDeath(int id, int arg1) {
     if (c->condition.bytes.death == 1) {
         if (MsCheckDeathMotion(id, c)) {
             c->fF6 = 1;
-            D_00319403 = id;
+            g_MsDyingChr = id;
             MsEffectResetMotionDisable(c);
             MsResetChrPos(id, c);
             MsSetDeathProcess(id, c);
@@ -859,7 +859,7 @@ int MsThreatProcess(int id, BtlChr *c) {
 void MsSetPartyRelifeTime(void) {
     int i;
     for (i = 0; i < 7; i++) {
-        int id = D_003192B5[i];
+        int id = g_BtlParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
             c->params.currentHp = 0;
@@ -874,7 +874,7 @@ void MsOrderInit(void) {
 
 void MsOrderRegist(int v) {
     if (D_006625E8 < 31) {
-        D_006625F0[D_006625E8++] = v;
+        g_BtlOrders[D_006625E8++] = v;
     }
 }
 
@@ -898,26 +898,26 @@ u8 *MsOrderCalc(int *out) {
     }
     for (i = 0; i < D_006625E8 - 1; i++) {
         best = i;
-        m = MsOrderKey(D_006625F0[i]);
+        m = MsOrderKey(g_BtlOrders[i]);
         for (j = i + 1; j < D_006625E8; j++) {
-            v = MsOrderKey(D_006625F0[j]);
+            v = MsOrderKey(g_BtlOrders[j]);
             if (v < m) {
                 m = v;
                 best = j;
             }
         }
         if (best != i) {
-            t = D_006625F0[i];
-            D_006625F0[i] = D_006625F0[best];
-            D_006625F0[best] = t;
+            t = g_BtlOrders[i];
+            g_BtlOrders[i] = g_BtlOrders[best];
+            g_BtlOrders[best] = t;
         }
     }
-    return D_006625F0;
+    return g_BtlOrders;
 }
 
 int DebugCanTakeDamage(int id) {
     int r;
-    if ((MsGetRamChrMonster(id) == 1 && D_00317318 != 0) || (MsGetRamChrMonster(id) == 0 && D_00317319 != 0)) {
+    if ((MsGetRamChrMonster(id) == 1 && g_BtlDebugNoDamageMonster != 0) || (MsGetRamChrMonster(id) == 0 && g_BtlDebugNoDamageParty != 0)) {
         r = 0;
     } else {
         r = 1;

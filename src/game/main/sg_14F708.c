@@ -140,13 +140,13 @@ int Native_401c_AccEnableBG(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 int Native_401d_MenuOpen(Actor *a, void *op, ScriptCtx *ctx)
 {
     Sg_MenuSetReserve(AtelPopStackInteger(a, ctx));
-    D_0058F9D0 = 1;
+    g_AtelMenuOpenPollCount = 1;
     return 1;
 }
 
 int Native_401d_MenuOpen_Poll(void)
 {
-    return --D_0058F9D0 == -1;
+    return --g_AtelMenuOpenPollCount == -1;
 }
 
 int Native_401d_MenuOpen_Result(void) {

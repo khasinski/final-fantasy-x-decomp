@@ -108,15 +108,15 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
         }
     }
 
-    if (D_00662CC8.actionCount != 0 && (u32)a4 < 2) {
+    if (g_MsActionRequestCommand.actionCount != 0 && (u32)a4 < 2) {
         if (a5 != 0) {
-            D_00662CC8.f4 = a5->f4;
-            *a5 = D_00662CC8;
+            g_MsActionRequestCommand.f4 = a5->f4;
+            *a5 = g_MsActionRequestCommand;
         } else if (a4 == 0) {
-            MsSetBtlCommand(&D_00662CC8, 0, 0);
+            MsSetBtlCommand(&g_MsActionRequestCommand, 0, 0);
         } else {
             BtlChr *chr = 0;
-            if (a1 != 0xFF && D_00662CBC == 0) {
+            if (a1 != 0xFF && g_MsActionRequestForceInsert == 0) {
                 chr = MsGetChr(a1);
                 if (chr != 0 && chr->activeCommandSub == 0) {
                     if (MsCheckCommandCue(id, 1) != 0) {
@@ -125,7 +125,7 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
                 }
             }
             if (chr == 0) {
-                MsInsertBtlCommand(&D_00662CC8, D_00662CC0, a4, a1);
+                MsInsertBtlCommand(&g_MsActionRequestCommand, g_MsActionRequestSlot, a4, a1);
             }
         }
     }
@@ -153,10 +153,10 @@ int MsActionTarget(int mask, int v, int unused2, int unused3, int w, int mode) {
 
 int MsActionRequestSet(int a) {
     if (ZanmatoSep != -1) {
-        MsStructClear(&D_00662CC8, sizeof(D_00662CC8));
-        D_00662CC8.id = a;
-        D_00662CC0 = 0;
-        D_00662CBC = 0;
+        MsStructClear(&g_MsActionRequestCommand, sizeof(g_MsActionRequestCommand));
+        g_MsActionRequestCommand.id = a;
+        g_MsActionRequestSlot = 0;
+        g_MsActionRequestForceInsert = 0;
         return 0;
     }
     return -1;
@@ -168,8 +168,8 @@ void *MsGetReelEntry(u32 i);
 int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
     int res = -1;
     if (ZanmatoSep != -1) {
-        if (id == D_00662CC8.id && D_00662CC8.actionCount < 4) {
-            BattleAction *sub = &D_00662CC8.actions[D_00662CC8.actionCount];
+        if (id == g_MsActionRequestCommand.id && g_MsActionRequestCommand.actionCount < 4) {
+            BattleAction *sub = &g_MsActionRequestCommand.actions[g_MsActionRequestCommand.actionCount];
             BattleActionData *cmd_obj;
             int valid_mask;
             int i;
@@ -180,7 +180,7 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
             cmd_obj = MsGetCommand(id, 0, -1, sub, 0);
             if (cmd_obj != 0) {
                 if (e >= 0) {
-                    D_00662CC0 = e;
+                    g_MsActionRequestSlot = e;
                 }
                 valid_mask = 0;
                 allow_dead = (cmd_obj->targeting >> 6) & 1;
@@ -196,8 +196,8 @@ int MsActCommandAdd(int id, int cmd, int mask, int d, int e) {
                 if (valid_mask != 0) {
                     MsSetChrTarget(id, valid_mask);
                     res = 0;
-                    D_00662CBC = d;
-                    D_00662CC8.actionCount++;
+                    g_MsActionRequestForceInsert = d;
+                    g_MsActionRequestCommand.actionCount++;
                 }
             }
         }
@@ -406,8 +406,8 @@ float func_001D57A8(BtlChr *c) {
     return f;
 }
 
-extern s8 D_00317327;
-extern s8 D_0031732C;
+extern s8 g_BtlStatInvert1B;
+extern s8 g_BtlDebugNoCost;
 extern int msCheckSameTarget(int, BtlChr *, int);
 extern int MsGetChrVigor(int);
 
@@ -467,7 +467,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (c->f1C5 != 0) sum++;
                 break;
             case 27:
-                if (D_00317327 == 0) { if ((s8)c->fAAC != 0) sum++; } else { if ((s8)c->fAAC == 0) sum++; }
+                if (g_BtlStatInvert1B == 0) { if ((s8)c->fAAC != 0) sum++; } else { if ((s8)c->fAAC == 0) sum++; }
                 break;
             case 9:
                 sum += c->params.strength; cnt++;
@@ -1226,7 +1226,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += MsGetYoujinbouCom();
                 break;
             case 274:
-                sum += D_003188B0;
+                sum += g_BtlGilAmount;
                 break;
             case 275:
                 if (sub != 0 && sum < sub->b112) sum = sub->b112;
@@ -1250,7 +1250,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if ((u32)c->params.currentHp < ((u32)c->params.maxHp >> 1)) sum++;
                 break;
             case 282:
-                if ((u32)(i - 0xF) < 3 && (c->params.overdrive >= c->params.maxOverdrive || D_0031732C != 0) && c->condition.bytes.death == 0 && ((c->params.statusFlags2 >> 10) & 1) == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) sum++;
+                if ((u32)(i - 0xF) < 3 && (c->params.overdrive >= c->params.maxOverdrive || g_BtlDebugNoCost != 0) && c->condition.bytes.death == 0 && ((c->params.statusFlags2 >> 10) & 1) == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) sum++;
                 break;
             case 283:
                 if ((u32)c->params.currentHp >= (u32)c->params.maxHp) sum++;
@@ -2263,7 +2263,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 MsAddYoujinbouCom(val);
                 break;
             case 274:
-                D_003188B0 = val;
+                g_BtlGilAmount = val;
                 break;
             case 275:
                 if (sub != 0) sub->b112 = val;

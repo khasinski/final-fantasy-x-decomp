@@ -126,8 +126,8 @@ typedef struct {
     u16 h16;
 } PadWorkLocal;
 extern PadWorkLocal _pad_D_003238D0 __asm__("D_003238D0");
-extern s32 _w_D_003250D8 __asm__("D_003250D8");
-extern s16 _h_D_003252A4 __asm__("D_003252A4");
+extern s32 _w_g_TOBtlTargetSelectedMask __asm__("g_TOBtlTargetSelectedMask");
+extern s16 _h_g_TOBtlActiveChrIdx __asm__("g_TOBtlActiveChrIdx");
 int TOBtlDrawCommandWindow(BattleMenuWindow *o);
 void _TOBtlAddCursorQueue(int a, s16 x, s16 y) __asm__("TOBtlAddCursorQueue");
 void _func_001F0328(int x, int y, int w, int h, u32 c0, u32 c1) __asm__("func_001F0328");
@@ -155,8 +155,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         o->showZero = 0;
         o->nfields = 1;
         o->fields[0] = 0x1000;
-        o->posX = D_00324300;
-        o->posY = D_00324302;
+        o->posX = g_TOBtlWindowLayoutPosX;
+        o->posY = g_TOBtlWindowLayoutPosY;
         o->cols = 1;
         o->rows = 3;
         break;
@@ -166,8 +166,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         o->nfields = 2;
         o->fields[0] = 0x1000;
         o->fields[1] = 0x403;
-        o->posX = D_00324300;
-        o->posY = D_00324302;
+        o->posX = g_TOBtlWindowLayoutPosX;
+        o->posY = g_TOBtlWindowLayoutPosY;
         o->cols = 2;
         o->rows = 3;
         break;
@@ -178,8 +178,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         o->nfields = 2;
         o->fields[0] = 0x1000;
         o->fields[1] = 0x402;
-        o->posX = D_00324300;
-        o->posY = D_00324302;
+        o->posX = g_TOBtlWindowLayoutPosX;
+        o->posY = g_TOBtlWindowLayoutPosY;
         o->cols = 2;
         o->rows = 3;
         break;
@@ -191,8 +191,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         o->fields[0] = 0x100;
         o->fields[1] = 0x1000;
         o->fields[2] = 0x202;
-        o->posX = D_00324300;
-        o->posY = D_00324302;
+        o->posX = g_TOBtlWindowLayoutPosX;
+        o->posY = g_TOBtlWindowLayoutPosY;
         o->cols = 2;
         o->rows = 3;
         break;
@@ -202,8 +202,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         o->showZero = 0;
         o->fields[0] = 0x700;
         o->fields[1] = 0x1000;
-        o->posX = D_00324300;
-        o->posY = D_00324302;
+        o->posX = g_TOBtlWindowLayoutPosX;
+        o->posY = g_TOBtlWindowLayoutPosY;
         o->cols = 1;
         o->rows = 3;
         break;
@@ -212,8 +212,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         o->showZero = 1;
         o->nfields = 1;
         o->fields[0] = 0x1000;
-        o->posX = D_00324300;
-        o->posY = D_00324302;
+        o->posX = g_TOBtlWindowLayoutPosX;
+        o->posY = g_TOBtlWindowLayoutPosY;
         o->cols = 1;
         o->rows = 3;
         break;
@@ -226,8 +226,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
         o->showZero = 1;
         o->fields[0] = 0x1100;
         o->fields[1] = 0x1200;
-        o->posX = D_00324300;
-        o->posY = D_00324302;
+        o->posX = g_TOBtlWindowLayoutPosX;
+        o->posY = g_TOBtlWindowLayoutPosY;
         o->cols = 1;
         o->rows = 3;
         break;
@@ -242,8 +242,8 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
     o->frame[1] = o->posY;
     o->frame[2] = o->posX + w + 32;
     o->frame[3] = o->posY + h + 2;
-    if (o->frame[2] < D_00325022) {
-        o->frame[2] = D_00325022;
+    if (o->frame[2] < g_TOBtlWindowMinWidth) {
+        o->frame[2] = g_TOBtlWindowMinWidth;
     }
     o->area[0] = o->posX + 16;
     o->area[1] = o->posY + 1;
@@ -321,7 +321,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *o)
 
     n = o->count - 1;
     pages = (n + o->cols) / o->cols;
-    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], D_00324304, D_00324308);
+    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
     _TOMkpScrollBar(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
     TOMakePktScissor(o->area[0], o->area[1], o->area[2], o->area[3]);
     o->draw(o);
@@ -471,18 +471,18 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
-            D_003252A8.id = o->owner;
-            D_003252A8.actionCount = 1;
-            D_003252A8.actions[0].commandIds[0] = cmd;
-            D_003252A8.actions[0].commandIds[1] = 0xFF;
+            g_TOBtlPendingCommand.id = o->owner;
+            g_TOBtlPendingCommand.actionCount = 1;
+            g_TOBtlPendingCommand.actions[0].commandIds[0] = cmd;
+            g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
             bit = 1 << o->owner;
-            _w_D_003250D8 = bit;
-            D_003252A8.actions[0].targets = bit;
-            MsSetBtlCommand(&D_003252A8, 0, 0);
-            func_00215360(_h_D_003252A4);
+            _w_g_TOBtlTargetSelectedMask = bit;
+            g_TOBtlPendingCommand.actions[0].targets = bit;
+            MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
+            func_00215360(_h_g_TOBtlActiveChrIdx);
             _TOBtlCloseHelpWin();
             _TOSeqInitAllScene(2);
-            _h_D_003252A4 = 0xFF;
+            _h_g_TOBtlActiveChrIdx = 0xFF;
             SndPlayClick(1);
             return;
         }
@@ -511,7 +511,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
             SndPlayClick(4);
             return;
         }
-        if (D_00325020 > 0) {
+        if (g_BtlActionDepth > 0) {
             TOBtlSetPrevAction();
             ((u8 *)o)[1]++;
             SndPlayClick(1);
@@ -640,18 +640,18 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
         int cmd = MsMenuGetChrSkipCommand(o->owner);
         if (cmd != 0) {
             int bit;
-            D_003252A8.id = o->owner;
-            D_003252A8.actionCount = 1;
-            D_003252A8.actions[0].commandIds[0] = cmd;
-            D_003252A8.actions[0].commandIds[1] = 0xFF;
+            g_TOBtlPendingCommand.id = o->owner;
+            g_TOBtlPendingCommand.actionCount = 1;
+            g_TOBtlPendingCommand.actions[0].commandIds[0] = cmd;
+            g_TOBtlPendingCommand.actions[0].commandIds[1] = 0xFF;
             bit = 1 << o->owner;
-            _w_D_003250D8 = bit;
-            D_003252A8.actions[0].targets = bit;
-            MsSetBtlCommand(&D_003252A8, 0, 0);
-            func_00215360(_h_D_003252A4);
+            _w_g_TOBtlTargetSelectedMask = bit;
+            g_TOBtlPendingCommand.actions[0].targets = bit;
+            MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
+            func_00215360(_h_g_TOBtlActiveChrIdx);
             _TOBtlCloseHelpWin();
             _TOSeqInitAllScene(2);
-            _h_D_003252A4 = 0xFF;
+            _h_g_TOBtlActiveChrIdx = 0xFF;
             SndPlayClick(1);
             return;
         }
@@ -680,7 +680,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
             SndPlayClick(4);
             return;
         }
-        if (D_00325020 > 0) {
+        if (g_BtlActionDepth > 0) {
             TOBtlSetPrevAction();
             ((u8 *)o)[1]++;
             SndPlayClick(1);
@@ -804,7 +804,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o)
 
     n = o->count - 1;
     pages = (n + o->cols) / o->cols;
-    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], D_00324304, D_00324308);
+    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
     _TOMkpScrollBar(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
     TOMakePktScissor(o->area[0], o->area[1], o->area[2], o->area[3]);
     o->draw(o);
@@ -912,9 +912,9 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o)
 
 void TOBtlDrawSummonPrim(int p, int x, int y)
 {
-    TOMkpBtlWindowFrame(x, y, D_0032435C, D_0032435E);
-    TOMkpEasyMesFontLCenter(TOBtlGetChrName(p), x + D_0032435C / 2, y + D_00324364);
-    TOBtlDrawParamPlate(p, x + D_0032436A, y + D_0032436C);
+    TOMkpBtlWindowFrame(x, y, g_TOBtlSummonPrimW, g_TOBtlSummonPrimH);
+    TOMkpEasyMesFontLCenter(TOBtlGetChrName(p), x + g_TOBtlSummonPrimW / 2, y + g_TOBtlSummonPrimNameOfsY);
+    TOBtlDrawParamPlate(p, x + g_TOBtlSummonPrimPlateOfsX, y + g_TOBtlSummonPrimPlateOfsY);
 }
 
 int TOOpenBtlWinSummon(BattleMenuWindow *window)
@@ -941,8 +941,8 @@ int func_002123B0(void)
     return 0;
 }
 
-extern s16 D_00324358; /* parameter plate x */
-extern s16 D_00324360; /* parameter plate row pitch */
+extern s16 g_TOBtlSummonListX; /* parameter plate x */
+extern s16 g_TOBtlSummonListRowPitch; /* parameter plate row pitch */
 
 s32 TODrawWaitBtlWinSummon(BattleMenuWindow *o)
 {
@@ -952,11 +952,11 @@ s32 TODrawWaitBtlWinSummon(BattleMenuWindow *o)
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     id = o->items[o->cursor];
     if (id == 0x30FF) {
-        TOBtlDrawSummonPrim(0xF, D_00324358, 0xB4);
-        TOBtlDrawSummonPrim(0x10, D_00324358, D_00324360 + 0xB4);
-        TOBtlDrawSummonPrim(0x11, D_00324358, D_00324360 * 2 + 0xB4);
+        TOBtlDrawSummonPrim(0xF, g_TOBtlSummonListX, 0xB4);
+        TOBtlDrawSummonPrim(0x10, g_TOBtlSummonListX, g_TOBtlSummonListRowPitch + 0xB4);
+        TOBtlDrawSummonPrim(0x11, g_TOBtlSummonListX, g_TOBtlSummonListRowPitch * 2 + 0xB4);
     } else {
-        TOBtlDrawSummonPrim(id, D_00324358, D_00324360 * 2 + 0xB4);
+        TOBtlDrawSummonPrim(id, g_TOBtlSummonListX, g_TOBtlSummonListRowPitch * 2 + 0xB4);
     }
     {
         s32 x = o->area[0] + (o->cursor % o->cols) * (o->colWidth + 0x10);
@@ -1081,21 +1081,21 @@ void TOInitGilInput(int n)
     char buf[0x10];
     s32 max;
 
-    func_002EF0D0(&D_006902A0, 0, 0x1C);
+    func_002EF0D0(&g_TOBtlGilInputBox, 0, 0x1C);
     max = MsGetGIL();
-    D_006902A0.w8 = max;
+    g_TOBtlGilInputBox.w8 = max;
     if (n < 0 || max < n) {
-        D_006902A0.wC = max;
+        g_TOBtlGilInputBox.wC = max;
     } else {
-        D_006902A0.wC = n;
+        g_TOBtlGilInputBox.wC = n;
     }
-    D_006902A0.w14 = D_006902A0.w8;
-    D_006902A0.w10 = 0;
-    D_006902A0.h6 = 0;
-    D_006902A0.h4 = 0;
-    func_002F0008(buf, D_00570C90, D_006902A0.wC);
-    D_006902A0.h2 = func_002F0840(buf) - 1;
-    D_00325670 = 0;
+    g_TOBtlGilInputBox.w14 = g_TOBtlGilInputBox.w8;
+    g_TOBtlGilInputBox.w10 = 0;
+    g_TOBtlGilInputBox.h6 = 0;
+    g_TOBtlGilInputBox.h4 = 0;
+    func_002F0008(buf, D_00570C90, g_TOBtlGilInputBox.wC);
+    g_TOBtlGilInputBox.h2 = func_002F0840(buf) - 1;
+    g_TOBtlGilInputAmount = 0;
 }
 
 int TOOpenBtlWinInputGil(BattleMenuWindow *window)
@@ -1115,44 +1115,44 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *work)
 {
     BattleMenuWindow *o = work;
     Pow10Tbl pow10 = D_00570C98;
-    u16 pad = D_003238E6;
+    u16 pad = g_TOMenuPadRepeat;
 
     if (pad & 0x8000) {
-        D_006902A0.h4++;
+        g_TOBtlGilInputBox.h4++;
         SndPlayClick(1);
     }
     if (pad & 0x2000) {
-        D_006902A0.h4--;
+        g_TOBtlGilInputBox.h4--;
         SndPlayClick(1);
     }
-    if (D_006902A0.h4 < 0) {
-        D_006902A0.h4 = D_006902A0.h2;
+    if (g_TOBtlGilInputBox.h4 < 0) {
+        g_TOBtlGilInputBox.h4 = g_TOBtlGilInputBox.h2;
     }
-    if (D_006902A0.h4 > D_006902A0.h2) {
-        D_006902A0.h4 = 0;
+    if (g_TOBtlGilInputBox.h4 > g_TOBtlGilInputBox.h2) {
+        g_TOBtlGilInputBox.h4 = 0;
     }
     if (pad & 0x1000) {
-        if (D_006902A0.w10 < D_006902A0.wC) {
+        if (g_TOBtlGilInputBox.w10 < g_TOBtlGilInputBox.wC) {
             SndPlayClick(1);
         }
-        D_006902A0.w10 += pow10.v[D_006902A0.h4];
+        g_TOBtlGilInputBox.w10 += pow10.v[g_TOBtlGilInputBox.h4];
     }
     if (pad & 0x4000) {
-        if (D_006902A0.w10 > 0) {
+        if (g_TOBtlGilInputBox.w10 > 0) {
             SndPlayClick(1);
         }
-        D_006902A0.w10 -= pow10.v[D_006902A0.h4];
+        g_TOBtlGilInputBox.w10 -= pow10.v[g_TOBtlGilInputBox.h4];
     }
-    if (D_006902A0.w10 > D_006902A0.wC) {
-        D_006902A0.w10 = D_006902A0.wC;
+    if (g_TOBtlGilInputBox.w10 > g_TOBtlGilInputBox.wC) {
+        g_TOBtlGilInputBox.w10 = g_TOBtlGilInputBox.wC;
     }
-    if (D_006902A0.w10 < 0) {
-        D_006902A0.w10 = 0;
+    if (g_TOBtlGilInputBox.w10 < 0) {
+        g_TOBtlGilInputBox.w10 = 0;
     }
-    D_006902A0.w14 = D_006902A0.w8 - D_006902A0.w10;
+    g_TOBtlGilInputBox.w14 = g_TOBtlGilInputBox.w8 - g_TOBtlGilInputBox.w10;
     if (pad & 0x20) {
         if (TOBtlSetNextAction(o->owner, o->items[0]) == 1) {
-            D_00325670 = D_006902A0.w10;
+            g_TOBtlGilInputAmount = g_TOBtlGilInputBox.w10;
             SndPlayClick(1);
         } else {
             SndPlayClick(3);
@@ -1160,8 +1160,8 @@ int TOWaitBtlWinInputGil(BattleMenuWindow *work)
         return;
     }
     if (pad & 0x40) {
-        if (D_00325020 > 0) {
-            D_00325670 = 0;
+        if (g_BtlActionDepth > 0) {
+            g_TOBtlGilInputAmount = 0;
             TOBtlSetPrevAction();
             ((u8 *)o)[1]++;
             SndPlayClick(4);
@@ -1219,29 +1219,29 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
     o->frame[1] = o->posY;
     o->frame[2] = o->posX + totalW + 32;
     o->frame[3] = o->posY + totalH + 2;
-    if (o->frame[2] < D_00325022) {
-        o->frame[2] = D_00325022;
+    if (o->frame[2] < g_TOBtlWindowMinWidth) {
+        o->frame[2] = g_TOBtlWindowMinWidth;
     }
     o->area[0] = o->posX + 16;
     o->area[1] = o->posY + 1;
     o->area[2] = o->area[0] + totalW;
     o->area[3] = o->area[1] + totalH;
-    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], D_00324304, D_00324308);
+    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
     TOMakePktScissor(o->area[0] - 20, o->area[1], o->area[2], o->area[3]);
     x = o->area[2];
     y0 = o->area[1];
     y = y0 + 4;
     _TOMkpBaseMesFontPlain(o->label[0], o->area[0] - 20, y);
     if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
-        int off = D_006902A0.h4 * 12 + 12;
+        int off = g_TOBtlGilInputBox.h4 * 12 + 12;
         _func_001F0328(x - off, y, 12, 20, 0x80008080, 0x80008080);
     } else {
-        int off = D_006902A0.h4 * 9 + 9;
+        int off = g_TOBtlGilInputBox.h4 * 9 + 9;
         _func_001F0328(x - off, y, 9, 20, 0x80008080, 0x80008080);
     }
-    _TOMkpValueFontLClutRightType(9, D_006902A0.w10, x, y, 0);
+    _TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w10, x, y, 0);
     y = y0 + 0x22;
     _TOMkpBaseMesFontPlain(o->label[1], o->area[0] - 20, y);
-    _TOMkpValueFontLClutRightType(9, D_006902A0.w14, x, y, 0);
+    _TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w14, x, y, 0);
     return 0;
 }

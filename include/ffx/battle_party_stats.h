@@ -32,9 +32,9 @@ void MsRegMotionReadDone(CdReadRequest *req);
 int MsDeathEffectStart(int id, int kind);
 int MsGetRndChr(int id, int b);
 int MsGetCommandUse(int id, int k);
-extern s8 D_0031732D; /* also in s4.h */
-extern s8 D_0031732C; /* also in s4.h */
-extern s8 D_00317321; /* also in s4.h */
+extern s8 g_BtlDebugAlwaysCrit; /* also in s4.h */
+extern s8 g_BtlDebugNoCost; /* also in s4.h */
+extern s8 g_BtlDebugFreeMp; /* also in s4.h */
 
 /* c_1B8BC8, c_1DF4E8, c_1E08F0 */
 int MsChrUnableToAct(int n);
@@ -98,14 +98,14 @@ typedef union PartyStatBlock {
 } PartyStatBlock;
 
 /* c_1DD2D0 */
-extern s32 D_00662DFC; /* sizes and buffers of two resident files loaded by MsFieldItemRead */
-extern s32 D_00662E04;
+extern s32 g_MsFieldItemTable0Size; /* sizes and buffers of two resident files loaded by MsFieldItemRead */
+extern s32 g_MsFieldItemTable1Size;
 extern char D_0056F7B8[];
 extern char D_0056F7C0[];
 
 /* c_1E9F68, c_1BE1F8 */
 extern char D_0056FC98[];
-extern s8 D_0031731A; /* also in s4.h */
+extern s8 g_BtlAutoOff; /* also in s4.h */
 void MsReturnParty(void);
 
 /* c_1E08F0 */

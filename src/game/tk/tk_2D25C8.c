@@ -11,7 +11,7 @@ void TkSetPadButtonMap(s32 a, s32 b, s32 c, s32 d) {
 }
 
 int TkFindPadButton(int a, int b, int c) {
-    u8 target = D_00561F10[c];
+    u8 target = g_TkPadButtonBitTable[c];
     int i;
 
     for (i = 0; i < 16; i++) {
@@ -39,7 +39,7 @@ int TkGetControlerBindAnalogIndex(int a, int b, int c) {
         func_002EF240(D_00575FF0, c);
         return 0;
     }
-    for (i = 0, p = D_00561F10; ; i++) {
+    for (i = 0, p = g_TkPadButtonBitTable; ; i++) {
         if (v == *p++) {
             return i + 4;
         }
@@ -61,25 +61,25 @@ int TkGetControlerBind(s32 a, s32 b, int maskArg) {
 }
 
 W10PadEnt *Pad_GetFrame(s32 a, s32 b, s32 c) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     return &p->ring[(p->head + c) & 3];
 }
 
 void func_002D2768(s32 a, s32 b, s32 v) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     p->active = v;
 }
 
 u8 TkGetControlerActuatorMode(s32 a, s32 b) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     return p->active;
 }
 
 s32 func_002D27B8(s32 a, s32 b) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
     s32 v = 0;
     if (p->type == 5) {
         v = p->shift[0] != 8;
@@ -91,25 +91,25 @@ s32 func_002D27B8(s32 a, s32 b) {
 }
 
 void Pad_SetActuatorFE(s32 a, s32 b, s32 v) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     p->val[0] = v;
 }
 
 void Pad_SetActuatorFF(s32 a, s32 b, s32 v) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     p->val[1] = v;
 }
 
 u8 TkGetControlerId(s32 a, s32 b) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     return p->stat[0];
 }
 
 u8 TkGetControlerPress(s32 a, s32 b) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     return p->stat[2];
 }
@@ -158,7 +158,7 @@ u8 TkGetControlerAnalogHist(s32 a, s32 b, s32 idx, s32 c) {
 }
 
 u8 TkGetControlerAnalog(s32 a, s32 b, s32 idx) {
-    W10Pad *p = &D_0078ACC8[a][b];
+    W10Pad *p = &g_TkControlerPads[a][b];
 
     return p->axes[idx];
 }
@@ -232,7 +232,7 @@ void Pad_ResetSlots(W10Pad *p) {
 }
 
 /* button masks scanned by Pad_RepeatButtons */
-extern u16 D_00561F20[4];
+extern u16 g_PadRepeatMasks[4];
 
 s32 Pad_RepeatButtons(W10Pad *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_5;
@@ -248,7 +248,7 @@ s32 Pad_RepeatButtons(W10Pad *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     register u8 *base __asm__("$3");
     u16 *end;
 
-    var_11 = D_00561F20;
+    var_11 = g_PadRepeatMasks;
     base = (u8 *)arg0->repCnt;
     end = &var_11[4];
     var_8 = (u16 *)((arg4 * 8) + (s32)base);
@@ -316,14 +316,14 @@ void Pad_UpdateAnalog(W10Pad *p, u8 *buf, u16 buttons)
     src += 4;
     if (rem > 0) {
         for (i = 0; rem > 0 && i < 8; i++, src++) {
-            if ((buttons >> (u8)D_00561F10[i]) & 1) {
+            if ((buttons >> (u8)g_TkPadButtonBitTable[i]) & 1) {
                 p->axes[i + 4] = *src;
             }
             rem--;
         }
     } else {
         for (i = 0; i < 8; i++) {
-            if ((buttons >> (u8)D_00561F10[i]) & 1) {
+            if ((buttons >> (u8)g_TkPadButtonBitTable[i]) & 1) {
                 p->axes[i + 4] = 0x3F;
             }
         }
@@ -378,7 +378,7 @@ static inline W10PadEnt *_tk_pad_ring(W10Pad *p, u8 idx)
 
 void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info)
 {
-    W10Pad *p = &D_0078ACC8[port][slot];
+    W10Pad *p = &g_TkControlerPads[port][slot];
     u8 old_head = p->head;
     W10PadEnt *prev;
     W10PadEnt *cur;
@@ -436,7 +436,7 @@ int scePadEnterPressMode(int, int);
 
 int Pad_CheckPressMode(int port, int slot, int state, u8 *info)
 {
-    W10Pad *p = &D_0078ACC8[port][slot];
+    W10Pad *p = &g_TkControlerPads[port][slot];
 
     if (scePadInfoPressMode(port, slot) == 1) {
         if ((info[1] & 0xF) != 9) {
@@ -567,7 +567,7 @@ int scePadRead(int port, int slot, void *buf); /* scePadRead (libpad.c) */
 
 void Pad_ReadAndUpdate(s32 port, s32 slot, u8 *buf)
 {
-    W10Pad *p = &D_0078ACC8[port][slot];
+    W10Pad *p = &g_TkControlerPads[port][slot];
 
     scePadRead(port, slot, buf);
     Pad_ReadCurrDevice(port, slot, p, buf);
@@ -585,7 +585,7 @@ int scePadSetActDirect(int, int, void *);
 void Pad_ScanPort(s32 port, s32 slot, W10PadInfo *info)
 {
     u8 *buf = (u8 *)info;
-    W10Pad *p = &D_0078ACC8[port][slot];
+    W10Pad *p = &g_TkControlerPads[port][slot];
     s32 ret = 0;
     s32 st;
     s32 r;
@@ -714,10 +714,10 @@ void TkUpdateScanControler(void) {
     s32 i, j;
 
     for (i = 0; i < 2; i++) {
-        mask = D_0078ACC0[i];
+        mask = g_TkControlerOpenMask[i];
         for (j = 0; j < 1; j++) {
             if ((mask >> j) & 1) {
-                Pad_ScanPort(i, j, &D_0078AE80[i][j]);
+                Pad_ScanPort(i, j, &g_TkPadInfo[i][j]);
             }
         }
     }
@@ -728,10 +728,10 @@ void TkScanControler(void) {
     s32 i, j;
 
     for (i = 0; i < 2; i++) {
-        mask = D_0078ACC0[i];
+        mask = g_TkControlerOpenMask[i];
         for (j = 0; j < 1; j++) {
             if ((mask >> j) & 1) {
-                Pad_UpdateFrame(i, j, &D_0078AE80[i][j]);
+                Pad_UpdateFrame(i, j, &g_TkPadInfo[i][j]);
             }
         }
     }
@@ -740,13 +740,13 @@ void TkScanControler(void) {
 void TkOpenControler(s32 port, s32 slot) {
     s32 r;
 
-    if ((D_0078ACC0[port] >> slot) & 1) {
+    if ((g_TkControlerOpenMask[port] >> slot) & 1) {
         return;
     }
-    while ((r = scePadPortOpen(port, slot, &D_0078AEC0[port][slot])) != 1) {
+    while ((r = scePadPortOpen(port, slot, &g_TkPadBuffers[port][slot])) != 1) {
         TkSyncV(0);
     }
-    D_0078ACC0[port] |= r << slot;
+    g_TkControlerOpenMask[port] |= r << slot;
 }
 
 void Pad_PortClose(s32 a, s32 b) {
@@ -764,9 +764,9 @@ void Pad_PortClose(s32 a, s32 b) {
             var_17 += 1;
         } while (var_17 < 2);
     }
-    if (((s32) D_0078ACC0[a] >> b) & 1) {
+    if (((s32) g_TkControlerOpenMask[a] >> b) & 1) {
         scePadPortClose(a, b);
-        D_0078ACC0[a] &= ~(1 << b);
+        g_TkControlerOpenMask[a] &= ~(1 << b);
     }
 }
 
@@ -774,13 +774,13 @@ void TkInitControlerWork(void) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        D_0078ACC0[i] = 0;
+        g_TkControlerOpenMask[i] = 0;
     }
 }
 
 void Pad_ClearAnalogWork(s32 port, s32 slot)
 {
-    W10Pad *p = &D_0078ACC8[port][slot];
+    W10Pad *p = &g_TkControlerPads[port][slot];
     s32 i, j;
 
     for (i = 0; i < 2; i++) {
@@ -792,7 +792,7 @@ void Pad_ClearAnalogWork(s32 port, s32 slot)
 
 void Pad_InitWork(s32 port, s32 slot)
 {
-    W10Pad *p = &D_0078ACC8[port][slot];
+    W10Pad *p = &g_TkControlerPads[port][slot];
     s32 i;
 
     p->type = p->pad9E = 1;

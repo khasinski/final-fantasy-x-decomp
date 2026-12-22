@@ -567,7 +567,7 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
         sub->flags.events |= work->params->completionFlags;
     } else {
         /* Quadword loads preserve the order of the GS setup stores. */
-        GsEnvPacket *env = &D_006F2CE0;
+        GsEnvPacket *env = &g_GsEnvInitPacket;
         Vec4 *unitMtx = ctx->identity;
 
         spr->setup.dma[0] = 0x70000005ULL;
@@ -581,7 +581,7 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
         spr->setup.clamp.data = 0ULL;
         spr->setup.clamp.reg = 8ULL;
         func_002DA610(0, 0);
-        sceDmaSend(D_003F395C, DMA_SCRATCHPAD_CHAIN(&spr->setup));
+        sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(&spr->setup));
         func_002DA610(0, 0);
 
         spr->pieceTag.ul64[0] = 0xA02DC00000008001ULL;
@@ -589,7 +589,7 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
         op_mul_m(ctx->viewLocal, camera, local);
         op_unit_m(unitMtx);
 
-        OP_MDC_BREAK_INIT_VU0(&D_004F43A0, ctx);
+        OP_MDC_BREAK_INIT_VU0(&g_OpClipBounds, ctx);
         {
             register Qword *cursor __asm__("$2") = &spr->buffers[0][2]; /* DEBT(REG): ee-gcc otherwise uses a0 for the packet cursor */
             ctx->base = spr;
@@ -617,8 +617,8 @@ void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera
             op_mul_m(ctx->viewPiece, ctx->viewLocal, ctx->viewPiece);
             OP_MDC_BREAK_DRAW_PIECE(e, ctx, spr);
         }
-        D_006F2E60.submittedTriangles += ctx->processed;
-        D_006F2E60.drawnTriangles += ctx->pieces;
+        g_OpDrawStats.submittedTriangles += ctx->processed;
+        g_OpDrawStats.drawnTriangles += ctx->pieces;
     }
 
     func_002DA610(0, 0);
@@ -1160,8 +1160,8 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
     }
 
     func_002B2AD8(pkt, (cur - pkt) / 16, 0x3FF, 0);
-    D_006F2E60.submittedQuads += count;
-    D_006F2E60.drawnQuads += count;
+    g_OpDrawStats.submittedQuads += count;
+    g_OpDrawStats.drawnQuads += count;
     return cur;
 }
 
@@ -1384,7 +1384,7 @@ u16 *opu_et_etc(ScriptThread *th, u16 *pc)
         HandlePool *hp;
         register Oef2Hdr *effect __asm__("$17"); /* DEBT(REG): Reuse s1 for the effect pointer after the character lookup. */
         a1 = opus_get_weapon_index_by_chrid(chrid);
-        hp = &D_00703E20;
+        hp = &g_OpusHandlePool;
         effect = hp->weapon[a1];
         if (effect == 0) {
             pc += 3;
@@ -3058,7 +3058,7 @@ void opus_encount5_draw(ScriptThread *th_arg, ScriptSub *sub, EncRayWork *work, 
     }
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003F395C, pkt);
+    sceDmaSend(g_OpDmaGif, pkt);
     func_002DA610(0, 0);
 }
 
@@ -3287,7 +3287,7 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
         }
         buf = (void *)func_001E4F20(0);
         if (buf == 0) {
-            if (D_007649A0 == 0) {
+            if (g_OpDebugMode == 0) {
                 DebugPrintf(D_005759F8);
                 func_002EA328(1);
             }

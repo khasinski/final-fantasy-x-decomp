@@ -31,9 +31,9 @@ void func_00216FD8(int a) {
 void TOBtlDrawSimpleHelpMes(int i)
 {
     if (D_00692458[i].visible != 0) {
-        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, D_00324248, D_0032424A, D_0032424C, D_00324250, D_00324254);
-        TODrawMenuPlateXYWC2_Rfix(6, 7, D_0032425C, D_0032425E, D_00324260, 0x40000000, 0x40000000);
-        TOMkpShapeXY(0x3E, D_00324248 + 0x50, D_0032424A);
+        TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
+        TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
+        TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
         TOMkpBaseMesFontLClutTypeRGBA(D_00692458[i].font, (int)D_00692458[i].text, (0x200 - D_00692458[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
     }
 }
@@ -232,12 +232,12 @@ typedef struct {
     u8 c[5][4][4];
 } BtlBarPal;
 
-extern BtlBarPal D_00570DD8;
+extern BtlBarPal g_TOBtlBarPal;
 
 void TOBtlDrawGradientBarTwoPart(int x, int y, int w, int h, int col)
 {
     R4Quad q;
-    BtlBarPal pal = D_00570DD8;
+    BtlBarPal pal = g_TOBtlBarPal;
     s16 mid = w - 0x3C;
     int x2;
 
@@ -261,10 +261,10 @@ int TOBtlSetDamageValue(s16 x, s16 y, int code, u8 c0, u8 c1, u8 c2, u8 c3)
 {
     BattleDamageGlyph *e;
 
-    if (D_00692450 >= 0x3F) {
+    if (g_TOBtlDamageGlyphCount >= 0x3F) {
         return -1;
     }
-    e = &D_00692050[D_00692450];
+    e = &g_TOBtlDamageGlyphs[g_TOBtlDamageGlyphCount];
     e->color.c[3] = c3;
     e->x = x;
     e->y = y;
@@ -272,17 +272,17 @@ int TOBtlSetDamageValue(s16 x, s16 y, int code, u8 c0, u8 c1, u8 c2, u8 c3)
     e->color.c[1] = c1;
     e->color.c[2] = c2;
     e->code = code;
-    return D_00692450 = D_00692450 + 1;
+    return g_TOBtlDamageGlyphCount = g_TOBtlDamageGlyphCount + 1;
 }
 
 int TOBtlSetDamageGlyph(s16 x, s16 y, int w4, int code, u8 c0, u8 c1, u8 c2, u8 c3)
 {
     BattleDamageGlyph *e;
 
-    if (D_00692450 >= 0x3F) {
+    if (g_TOBtlDamageGlyphCount >= 0x3F) {
         return -1;
     }
-    e = &D_00692050[D_00692450];
+    e = &g_TOBtlDamageGlyphs[g_TOBtlDamageGlyphCount];
     e->color.c[3] = c3;
     e->x = x;
     e->y = y;
@@ -291,7 +291,7 @@ int TOBtlSetDamageGlyph(s16 x, s16 y, int w4, int code, u8 c0, u8 c1, u8 c2, u8 
     e->color.c[2] = c2;
     e->code = code;
     e->w4 = w4;
-    return D_00692450 = D_00692450 + 1;
+    return g_TOBtlDamageGlyphCount = g_TOBtlDamageGlyphCount + 1;
 }
 
 void TOBtlDrawDamageGlyphs(void)
@@ -303,8 +303,8 @@ void TOBtlDrawDamageGlyphs(void)
 
     func_002EF0D0(str, 0, 4);
     TOMkpPlainDrawRegs();
-    for (i = 0; i < D_00692450; i++) {
-        BattleDamageGlyph *e = &D_00692050[i];
+    for (i = 0; i < g_TOBtlDamageGlyphCount; i++) {
+        BattleDamageGlyph *e = &g_TOBtlDamageGlyphs[i];
         item.f13 = 0;
         item.box.x0 = e->x;
         item.box.y0 = e->y;
@@ -325,20 +325,20 @@ void TOBtlDrawDamageGlyphs(void)
                 str[0] = (e->code - 0x41) * 2 - 0xC;
             }
         }
-        if (i[D_00692050].code >= 0x61 && i[D_00692050].code <= 0x7A) {
-            if (i[D_00692050].code >= 0x67) {
+        if (i[g_TOBtlDamageGlyphs].code >= 0x61 && i[g_TOBtlDamageGlyphs].code <= 0x7A) {
+            if (i[g_TOBtlDamageGlyphs].code >= 0x67) {
                 str[2] = 0;
                 str[0] = 0x23;
-                str[1] = (i[D_00692050].code - 0x67) * 2 + 0x31;
+                str[1] = (i[g_TOBtlDamageGlyphs].code - 0x67) * 2 + 0x31;
             } else {
                 str[1] = 0;
-                str[0] = (i[D_00692050].code - 0x61) * 2 - 0xB;
+                str[0] = (i[g_TOBtlDamageGlyphs].code - 0x61) * 2 - 0xB;
             }
         }
         TOFontGlyphSprite(str, &glyph);
         TOGlyphAdvance(&item, &glyph);
     }
-    D_00692450 = 0;
+    g_TOBtlDamageGlyphCount = 0;
 }
 
 void TODrawBoxXYWHC2FW(int x, int y, int w, int h, u32 c0, u32 c1, int maxw);
@@ -352,12 +352,12 @@ void TOBtlDrawLimitGauge(int id, int x, int y)
 
     r0[0] = x;
     r0[1] = y;
-    r0[2] = D_00324348;
-    r0[3] = D_0032434A;
-    r1[0] = D_00324350 + x - 1;
-    r1[1] = D_00324352 + y;
-    r1[2] = D_00324354;
-    r1[3] = D_00324356;
+    r0[2] = g_TOBtlGaugeFrameW;
+    r0[3] = g_TOBtlGaugeFrameH;
+    r1[0] = g_TOBtlGaugeFillOfsX + x - 1;
+    r1[1] = g_TOBtlGaugeFillOfsY + y;
+    r1[2] = g_TOBtlGaugeFillW;
+    r1[3] = g_TOBtlGaugeFillH;
     TOMakePktBoxXYWHRGBA(r0[0], r0[1], r0[2], r0[3], 0, 0, 0, 0x80);
     gmax = (double)MsGetChrLimitGaugeMax(id);
     gcur = (double)MsGetChrLimitGauge(id);

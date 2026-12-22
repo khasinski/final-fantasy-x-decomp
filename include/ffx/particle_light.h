@@ -15,12 +15,12 @@
 extern s32 D_003258C8;
 extern s32 D_003258CC;
 extern s32 D_003258D0;
-extern s32 D_003258D4;
-extern u16 D_0069BE6A;
-extern u8 D_0069BE6D;
-extern s16 D_0069BE78[];
-extern s16 D_0069BE88[];
-extern s16 D_0069BE98[];
+extern s32 g_TkMenuFacePlayerPos;
+extern u16 g_TkMenuUseItemId;
+extern u8 g_TkMenuTargetMode;
+extern s16 g_TkMenuAbilityCursorRow[];
+extern s16 g_TkMenuAbilityCursorColumn[];
+extern s16 g_TkMenuAbilityTopRow[];
 int TkMenuGetPlayerListMax(void);
 int func_002429D0(void);
 void TkMenuSetPrevPlayer(void);
@@ -71,7 +71,7 @@ extern u8 D_00573C88[];
 extern u8 D_00573CA0[];
 
 /* ---- opu_camera (script opcode: camera/actor link) ---- */
-extern s16 D_00703FFC;
+extern s16 g_OpCameraLimit;
 void op_xyz_scale(float *dst, float *src, float s);
 void MsCameraSetRoll(int h, float a);
 void MsCameraSetScrDpt(int h, float a);
@@ -139,8 +139,8 @@ extern char D_005740F8[];   /* table rule */
 extern char D_00574168[];   /* "%02d %02d %d %s %s  %s %08x %04x %04x\n" */
 extern char D_00574190[];   /* "ON " */
 extern char D_00574198[];   /* "\n---- FP Disp Status End\n" */
-extern char *D_003708F0[];  /* "END ", "RUN ", "STOP" */
-extern char *D_00370900[];  /* "-----", "MAP-D", ... */
+extern char *g_pppFpDebugStateNameTable[];  /* "END ", "RUN ", "STOP" */
+extern char *g_pppFpDebugKindNameTable[];  /* "-----", "MAP-D", ... */
 
 /* ---- pppAngleLoop ---- */
 void pppAngleLoopRestart(ParticleIntVectorKey *key, ParticleIntVectorWork *w);
@@ -180,7 +180,7 @@ s8 func_002706F8(s16 a, float s);
 /* DEBT(ORDER): an explicit five-bit shift preserves the table load
  * order in the particle callbacks that use 32-byte resource records. */
 #define PARTICLE_RESOURCE(index) \
-    ((T6_LtRes *)((u8 *)D_006A3924->res + ((u32)(index) << 5)))
+    ((T6_LtRes *)((u8 *)g_PppCurrentHeapMgr->res + ((u32)(index) << 5)))
 
 /* Model events start with the trigger time and a resource index.
  * The draw options follow the optional draw ID or UV animation data. */
@@ -245,8 +245,8 @@ typedef union ParticleClutSteps {
     s8 step[PARTICLE_CLUT_BLOCK];
 } ParticleClutSteps;
 
-extern ParticleClutSteps D_00373060;
-extern s8 D_00373080[PARTICLE_CLUT_BLOCK];
+extern ParticleClutSteps g_KeMdlClutSteps;
+extern s8 g_KeMdlClutBlockOfs[PARTICLE_CLUT_BLOCK];
 
 typedef struct ParticleClutBuffer {
     u32 colors[PARTICLE_CLUT_COUNT];
@@ -487,7 +487,7 @@ typedef struct ParticlePullField {
 typedef float T6_Row[4]; /* one matrix row / vector */
 
 /* ---- op_et_tex_load_triger ---- */
-extern s8 D_00703FF3;
+extern s8 g_OpEtTexLoadTrigger;
 
 /* ---- op_oef2_sep_wave_load ---- */
 int op_oef2_sep_is_loaded(Oef2SoundCue *o);
@@ -505,7 +505,7 @@ int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
 /* ---- op_oef2_se_3d_on ---- */
 int op_3d_vol_pan_get(const float *position, int volumeScale, int *outVolume);
 void DebugPrintf(char *fmt, ...); /* DEBT(NAME): debug print */
-extern Oef2SoundCue *D_006EA8A0[2]; /* DEBT(NAME): the two entries currently on the streaming channels */
+extern Oef2SoundCue *g_OpOef2StreamCueRefs[2]; /* DEBT(NAME): the two entries currently on the streaming channels */
 extern char D_005745F0[];
 
 /* ---- op_oef2_se_3d_move ---- */
@@ -557,7 +557,7 @@ int op_deg_in_check(float v, float lo, float hi);
 /* ---- opu_s_div ---- */
 
 /* ---- opu_v_rev ---- */
-extern s16 D_003735B0[]; /* byte offsets of the vectors inside ScriptSub */
+extern s16 g_OpuVRevOffsetTable[]; /* byte offsets of the vectors inside ScriptSub */
 
 /* ---- opus_set_chr_pos ---- */
 void Ch_SetPos3(Chr *chr, float x, float y, float z);
@@ -583,7 +583,7 @@ void func_002EA328(int a) __attribute__((noreturn)); /* exit(): never returns */
 u16 *opu_unit(ScriptThread *th, u16 *pc);
 
 /* ---- SqsInitWaveInfo ---- */
-extern int D_0069CD40;
+extern int g_SqsIopWaveInfoBuf;
 
 /* ---- PcReadFunc_set ---- */
 #define T6_VT (&D_0078E498)
@@ -618,7 +618,7 @@ u16 AbmapFindNextConnectingNode(u16 start, u16 cur, WorkEnt2 **out);
 AbmLinkSample *abmap_calc_one_link_points(WorkEnt2 *l);
 
 /* ---- eiAbmDrawImmediate ---- */
-extern int D_006A38F8;
+extern int g_AbmapOef;
 void abmap_send_gs_env(void);
 void abmap_send_zbuf_packet(void);
 void AbmapProjectGrid(void);
@@ -636,7 +636,7 @@ void abmap_draw_chr_rings_and_labels(void);
 void AbmapDrawPanels(void);
 
 /* ---- AbmapPadCommandHandler ---- */
-extern int D_006A3600;
+extern int g_AbmapCjkText;
 void AbmapInitChoosingMoveTarget(void);
 void AbmapEnterItemMenu(void);
 void abmap_start_window_tween(int i, int a, int b, int c, int d);
@@ -647,8 +647,8 @@ void AbmapWaitMoveEnterCommandMenu(void);
 
 /* ---- AbmapMarkLockedEntries ---- */
 /* ---- func_002659F8 ---- */
-extern int D_006A36BC;
-extern SgDBuff D_006A36C0;
+extern int g_OpGs1DBuffIndex;
+extern SgDBuff g_OpGs1DBuff;
 void op_loop_ffx_before(void);
 void op_loop_ffx_after(void);
 void op_oef2_tex_clut_cue_loop(void);
@@ -658,36 +658,36 @@ void op_ot_draw(void);
 void op_loop_end_ffx(void);
 
 /* ---- Sqs_CallRpc ---- */
-extern SifClientData D_0069BF20[2];
-extern int *D_00327020;
+extern SifClientData g_SqsIopRpcClient[2];
+extern int *g_SqsRpcRecvBuf;
 
 /* ---- Sqs_CallRpc2 ---- */
-extern SifClientData D_0069BF48; /* second client, also addressed directly by the command sender */
+extern SifClientData g_SqsIopRpcClient2; /* second client, also addressed directly by the command sender */
 
 /* ---- SqsSifDmaState ---- */
 int sceSifDmaStat(int a);
 
 /* ---- SqsReportStandbyStatus ---- */
-/* D_00327010 is advanced by the SIF RPC end callback (interrupt context); SqsReportStandbyStatus busy-waits on it and the
+/* g_SqsStandbyCounts is advanced by the SIF RPC end callback (interrupt context); SqsReportStandbyStatus busy-waits on it and the
    original reloads it every pass, hence the volatile view. */
-#define T6_REQ_CNT ((volatile int *)D_00327010) /* DEBT(CAST): globals.h declares it non-volatile */
-extern int *D_00327028;
-extern int *D_0032702C;
+#define T6_REQ_CNT ((volatile int *)g_SqsStandbyCounts) /* DEBT(CAST): globals.h declares it non-volatile */
+extern int *g_SqsCmdPacketBase;
+extern int *g_SqsCmdPacketCursor;
 
 extern char D_00573700[]; /* "Music Data Head Error !! ( Head = %2.2X %2.2X %2.2X %2.2X )\n" */
 extern char D_00573740[]; /* "Music Data Size Error !! ( Size = 0x%8.8X )\n" */
 
 /* @@T6_INSERT@@ */
 
-extern PppPdt **D_00327980;
+extern PppPdt **g_AbmapPppPartTable;
 
 /* Two-byte language codes embedded in writable host paths. */
 enum {
     BATTLE_LANG_OFFSET = sizeof("host:/ffx/proj/battle/") - 1,
     CDIDX_LANG_OFFSET = sizeof("host:/ffx/proj/prog/cdidx/") - 1
 };
-extern char D_00327080[], D_003270B0[], D_003270E0[];
-extern char D_00327110[], D_00327138[], D_00327160[], D_00327190[];
+extern char g_BtlFatIndexFileName[], g_BtlGroupOffsetsFileName[], g_BtlFileNamesFileName[];
+extern char g_CdIdxFatFileName[], g_CdIdxGroupOffsetsFileName[], g_CdIdxSizeTblFileName[], g_CdIdxModuleSizeFileName[];
 extern s8 D_005661F4;
 /* DEBT(TYPE): the helper returns int; its shared declaration is still void. */
 #define CALL_MsSetCountryName_INT ((int (*)(void *))MsSetCountryName)

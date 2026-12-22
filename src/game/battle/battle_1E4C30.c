@@ -8,28 +8,28 @@
 
 void MsEffectSetCameraBufFloat(u32 i, float v) {
     if (i < 16) {
-        D_00663200[i] = v;
+        g_BtlEffectCameraFloats[i] = v;
     }
 }
 
 float MsEffectGetCameraBufFloat(u32 i) {
     float r = 0.0f;
     if (i < 16) {
-        r = D_00663200[i];
+        r = g_BtlEffectCameraFloats[i];
     }
     return r;
 }
 
 void MsEffectSetCameraBuf(u32 i, int v) {
     if (i < 16) {
-        D_00663240[i] = v;
+        g_BtlEffectCameraWords[i] = v;
     }
 }
 
 int MsEffectGetCameraBuf(u32 i) {
     int r = 0;
     if (i < 16) {
-        r = D_00663240[i];
+        r = g_BtlEffectCameraWords[i];
     }
     return r;
 }

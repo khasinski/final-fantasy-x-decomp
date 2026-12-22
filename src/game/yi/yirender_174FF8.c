@@ -134,7 +134,7 @@ int func_00175270(YiRenderBCB *s)
 }
 
 int yiGetVCount(void) {
-    return D_00307F30;
+    return g_SgVCount;
 }
 
 int yiGetFCount(void) {
@@ -632,26 +632,26 @@ void func_00175FA8(Sys597F00 *s0)
     s->size68200[3] = s->max681F0[3] = s->min681E0[3] = 1.0f;
 }
 
-extern float D_0065B530;
-extern float D_0065B534;
-extern float D_0065B538;
-extern float D_0065B53C;
-extern float D_0065B540;
-extern float D_0065B544;
+extern float g_YiFrustumRatioX;
+extern float g_YiFrustumRatioY;
+extern float g_YiFrustumCosX;
+extern float g_YiFrustumCosY;
+extern float g_YiFrustumNegCosX;
+extern float g_YiFrustumNegCosY;
 double func_002E9290(double);
 
 void func_00176138(float a, float b)
 {
-    D_0065B530 = ((b * 3.0f + 512.0f) / 1.6f) / a;
-    D_0065B534 = ((b * 3.0f + 416.0f) / 1.6f) / a;
-    func_002ED038(1.0f / (D_0065B530 * D_0065B530 + 1.0f));
-    D_0065B538 = func_002E9290(1.0f / (D_0065B530 * D_0065B530 + 1.0f));
-    func_002ED038(1.0f / (D_0065B534 * D_0065B534 + 1.0f));
-    D_0065B53C = func_002E9290(1.0f / (D_0065B534 * D_0065B534 + 1.0f));
-    func_002ED038(D_0065B530 * D_0065B530 + 1.0f);
-    D_0065B540 = -func_002EBF18(1.0, func_002E9290(D_0065B530 * D_0065B530 + 1.0f));
-    func_002ED038(D_0065B534 * D_0065B534 + 1.0f);
-    D_0065B544 = -func_002EBF18(1.0, func_002E9290(D_0065B534 * D_0065B534 + 1.0f));
+    g_YiFrustumRatioX = ((b * 3.0f + 512.0f) / 1.6f) / a;
+    g_YiFrustumRatioY = ((b * 3.0f + 416.0f) / 1.6f) / a;
+    func_002ED038(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    g_YiFrustumCosX = func_002E9290(1.0f / (g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    func_002ED038(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    g_YiFrustumCosY = func_002E9290(1.0f / (g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
+    func_002ED038(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f);
+    g_YiFrustumNegCosX = -func_002EBF18(1.0, func_002E9290(g_YiFrustumRatioX * g_YiFrustumRatioX + 1.0f));
+    func_002ED038(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f);
+    g_YiFrustumNegCosY = -func_002EBF18(1.0, func_002E9290(g_YiFrustumRatioY * g_YiFrustumRatioY + 1.0f));
 }
 
 void func_00176360(void) {
@@ -830,10 +830,10 @@ extern float _r778_D_0030E9D0[] __asm__("D_0030E9D0");
 extern u16 _r778_D_00579B00[] __asm__("D_00579B00");
 struct R778Node;
 extern struct R778Node *_r778_D_0065AD30[0x200] __asm__("D_0065AD30");
-extern float _r778_D_0065B530 __asm__("D_0065B530");
-extern float _r778_D_0065B534 __asm__("D_0065B534");
-extern float _r778_D_0065B540 __asm__("D_0065B540");
-extern float _r778_D_0065B544 __asm__("D_0065B544");
+extern float _r778_g_YiFrustumRatioX __asm__("g_YiFrustumRatioX");
+extern float _r778_g_YiFrustumRatioY __asm__("g_YiFrustumRatioY");
+extern float _r778_g_YiFrustumNegCosX __asm__("g_YiFrustumNegCosX");
+extern float _r778_g_YiFrustumNegCosY __asm__("g_YiFrustumNegCosY");
 void _r778_yiRender_updatematrixp(void *) __asm__("yiRender_updatematrixp");
 void _r778_func_00176138(float, float) __asm__("func_00176138");
 /* seen as returning int here, like func_00175270: after a call whose int result is unused the allocator
@@ -992,14 +992,14 @@ static inline float r778_cull(float *pos, float *dv, float *sc, float *c, float 
     {
         nx = -c[0];
 
-        if (r[3] < _r778_D_0065B540 * (_r778_D_0065B530 * c[2] + nx)) {
+        if (r[3] < _r778_g_YiFrustumNegCosX * (_r778_g_YiFrustumRatioX * c[2] + nx)) {
             return -1.0f;
         }
     }
     {
         nx = -c[1];
 
-        if (r[3] < _r778_D_0065B544 * (_r778_D_0065B534 * c[2] + nx)) {
+        if (r[3] < _r778_g_YiFrustumNegCosY * (_r778_g_YiFrustumRatioY * c[2] + nx)) {
             return -1.0f;
         }
     }

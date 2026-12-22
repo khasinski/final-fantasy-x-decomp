@@ -4,7 +4,7 @@
 /* ======== types from the 0x1A8850-0x1D0D48 battle/party/system code (w4) ======== */
 
 /* Worker 4 header: 0x1A8850-0x1D0D48. This range looks like the battle character / party / system
-   config code: 31 BtlChr records (stride 0xC50, array pointer D_00662574, id validated by
+   config code: 31 BtlChr records (stride 0xC50, array pointer g_MsBtlMonTable, id validated by
    MsBtlChrNumCheck), 18 party slots (stride 0x94) and a big system block at D_003172F0.
    No source file name string for this range was found in the ELF (neighbours: "BtlResident",
    "INIT BATTLE"). All struct and member names below are guesses unless noted (DEBT(NAME)). */
@@ -33,7 +33,7 @@ typedef union BattleCondition {
 #define BATTLE_ACTIVE_OR_SCRIPT_MASK 0x00FF00FFu
 #define BATTLE_DEATH_OR_STONE_MASK 0x00FF00FFu
 
-/* Battle/party character record, stride 0xC50, array at D_00662574 (see MsGetMon).
+/* Battle/party character record, stride 0xC50, array at g_MsBtlMonTable (see MsGetMon).
    Only members touched by decompiled code are named. */
 typedef struct BattlePositionRef {
     s8 formation, kind, index;
@@ -92,7 +92,7 @@ typedef struct BattleCommand {
     BattleAction actions[4];
 } BattleCommand;
 
-/* D_00317690 is also the tail of the input and command queues in GameState. */
+/* g_BtlCommandCue is also the tail of the input and command queues in GameState. */
 typedef struct BattleCommandQueue {
     BattleCommand entries[62];
     s8 inputCount;
@@ -104,7 +104,7 @@ typedef struct BattleCommandQueue {
 
 /* ======== types from the 0x1A8850-0x1D0D48 battle/party/system code (w4) ======== */
 
-/* Battle/party character record, stride 0xC50, array at D_00662574 (see MsGetMon), returned by MsGetChr(id).
+/* Battle/party character record, stride 0xC50, array at g_MsBtlMonTable (see MsGetMon), returned by MsGetChr(id).
    DEBT(NAME): merged from the w4 "BtlChr" and the w5 "Chr" (same record: both come from MsGetChr) -- member names
    are f<hex offset>; only members touched by decompiled code are named. Signedness of fB3/fE0/f1C5/f1C8 differs between
    the two views (see the DEBT(TYPE) notes). */

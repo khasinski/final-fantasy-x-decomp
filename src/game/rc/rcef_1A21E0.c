@@ -25,7 +25,7 @@ extern s32 D_00313E48;
 
 void func_001A21E0(W3Task *t)
 {
-    if (D_00313CCC.head.next == t && D_00313CCC.tail.prev == D_00313CCC.head.next) {
+    if (g_RcefTaskSched.head.next == t && g_RcefTaskSched.tail.prev == g_RcefTaskSched.head.next) {
         rcefTaskRetSeqCont(t);
     }
 }
@@ -84,7 +84,7 @@ void *rcefChrAlloc(void)
 {
     void *obj;
 
-    obj = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, 0x100);
+    obj = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, 0x100);
     rcefChrInit(obj);
     return obj;
 }
@@ -92,7 +92,7 @@ void *rcefChrAlloc(void)
 void rcefChrDelete(void *obj)
 {
     rcefChrFini(obj);
-    pppMemFree(&D_006A3924->main, &D_006A3924->sub, obj);
+    pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, obj);
 }
 
 typedef struct RcefObj100 {
@@ -115,7 +115,7 @@ void rcefChrInit(void *arg0)
     obj->buf = 0;
     func_002EF0D0(&obj->draw, 0, sizeof(obj->draw));
     sub->flags = 0x1C;
-    sub->workBuffer = D_00303550;
+    sub->workBuffer = g_SgPacketPtr;
     *(u8 *)&sub->drawId = 0x44;
     sub->color.channel[3] = 0x80;
     sub->color.channel[2] = 0x80;
@@ -140,7 +140,7 @@ void rcefChrFini(void *arg0) {
     Ch_DrawEnEffect(obj->chr, 0);
     buf = obj->buf;
     if (buf != 0) {
-        pppMemFree(&D_006A3924->main, &D_006A3924->sub, buf);
+        pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, buf);
         obj->buf = 0;
     }
 }
@@ -153,13 +153,13 @@ void rcefChrNew(RcefObj100 *o, int id, int a2, int a3)
 
     o->chr = rcefGetChrHandle(id);
     size = op_mdc_size_get((int)o->chr, a2, a3);
-    o->buf = pppMemAlloc(&D_006A3924->main, &D_006A3924->sub, size);
+    o->buf = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, size);
     Ch_TextureSetImageBase(o->chr, -1, 0x3C00);
     Ch_TextureSetClutBase(o->chr, -1, 0x2EE0);
     if (a3 == 0) {
-        op_mdc_all_make(o->buf, o->chr, a2, D_00303550);
+        op_mdc_all_make(o->buf, o->chr, a2, g_SgPacketPtr);
     } else {
-        op_mdc_all_make_delhide(o->buf, o->chr, a2, D_00303550);
+        op_mdc_all_make_delhide(o->buf, o->chr, a2, g_SgPacketPtr);
     }
     Ch_GetRootGlobalMatrix(o->chr, o->mC0);
     Ch_DrawEnEffect(o->chr, 1);
@@ -170,7 +170,7 @@ void func_001A2608(RcefObj100 *obj) {
     float *m80 = obj->m80;
 
     sceVu0MulMatrix(m80, D_003142A0, mC0);
-    sceVu0MulMatrix(m80, D_00314260, m80);
+    sceVu0MulMatrix(m80, g_ScreenMatrix, m80);
     Ch_TextureLoadImage(obj->chr, -1);
     Ch_TextureLoadClut(obj->chr, -1);
     op1_mdc_draw(obj->buf, &obj->draw.request, mC0, 0, 0);
@@ -197,8 +197,8 @@ typedef struct RcefTargetGroup {
 } RcefTargetGroup;
 
 extern RcefTargetGroup D_00313F30;
-extern s16 D_00314230;
-extern s16 D_00314232;
+extern s16 g_RcefTargetCount;
+extern s16 g_RcefTargetDelay;
 extern float D_00314234;
 extern float D_00314240[4];
 
@@ -317,12 +317,12 @@ void rcefTargetClear(int i)
 
 int rcefTargetGetCount(void)
 {
-    return D_00314230;
+    return g_RcefTargetCount;
 }
 
 void rcefTargetSetDelay(int v)
 {
-    D_00314232 = v;
+    g_RcefTargetDelay = v;
 }
 
 float rcefTargetGetDist(s32 arg0) {
