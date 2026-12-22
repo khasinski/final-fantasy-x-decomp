@@ -7,7 +7,7 @@ extern void *D_01B00048;
 extern u8 D_01B00A98[];
 
 extern int func_002D0570(int);
-extern void func_001CDC58(void *, int);
+extern void func_001CDC58(int, int);
 
 int func_01B070B0(void)
 {

@@ -5,7 +5,7 @@
 extern void *D_006A3924;
 extern int D_01B00044;
 extern void *D_01B0004C;
-extern void *D_01B00678;
+extern int D_01B00678;
 extern unsigned char D_01B007A0[];
 extern unsigned char D_01B00800[];
 extern unsigned char D_01B00830[];
