@@ -34,7 +34,7 @@ int func_01B015C0(Slot80 *p)
 
 int func_01B01670(Slot80 *p)
 {
-    func_00107428((struct Chr *)D_01B00A94, 7, 0, (struct Vec4 *)&p->pose.position.x);
+    func_00107428(D_01B00A94, 7, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B0062C;
     func_002675B0(p);
     func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);

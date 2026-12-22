@@ -10,11 +10,11 @@ extern float D_01B00628;
 extern HeapCfg *D_01B00654;
 extern HeapMgr D_01B00658;
 extern Slot80 D_01B00790[];
-extern int D_01B00A98;
+extern struct Chr *D_01B00A98;
 extern char D_01B02598[];
 
 int func_01B02170(char *, ...);
-void func_01B00BB8(float (*)[4], int, int, float, float);
+void func_01B00BB8(float (*)[4], void *, int, float, float);
 
 int func_01B011B0(Slot80 *p)
 {

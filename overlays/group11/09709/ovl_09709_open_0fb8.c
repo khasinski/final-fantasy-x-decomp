@@ -7,11 +7,12 @@ extern float D_01B0061C;
 extern HeapCfg *D_01B00654;
 extern HeapMgr D_01B00658;
 extern int D_01B00A90;
-extern int D_01B00A94;
+struct Chr;
+extern struct Chr *D_01B00A94;
 extern char D_01B02568[];
 
 int func_01B02170(char *, ...);
-void func_01B00BB8(float (*)[4], int, int, float, float);
+void func_01B00BB8(float (*)[4], void *, int, float, float);
 
 #define SHARED_FN func_01B00FB8
 #define SHARED_S1 func_01B02170
