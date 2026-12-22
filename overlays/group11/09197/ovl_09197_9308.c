@@ -174,7 +174,7 @@ void func_01B09308(Arg9308 *arg)
 
     switch (ctx->state) {
     case 0:
-        func_0014D3F0(7, 0, (int)func_002B49A0(D_01B006E0, 5, 0));
+        func_0014D3F0(7, 0, func_002B49A0(D_01B006E0, 5, 0));
 
         sc.c2.p00 = &D_01B00EE0;
         sc.c2.p04 = D_01B00AC8;
@@ -426,7 +426,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c6.p14 = (void *)1;
         func_01B124C8(&sc.c6);
 
-        func_0014D3F0(7, 1, (int)func_002B49A0(D_01B006E0, 5, 0));
+        func_0014D3F0(7, 1, func_002B49A0(D_01B006E0, 5, 0));
 
         sc.c6.p00 = D_01B08B30;
         sc.c6.p04 = D_01B00AC8;
