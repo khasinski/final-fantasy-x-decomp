@@ -60,8 +60,8 @@ void func_002B5348(void *dst, void *src, void *a, void *b);
 void func_002B5978(float *dst, float *src, float s);
 void op_unit_m_scale(void *m, float s);
 void op_md_draw_map_test(int model, void *matrix, int packet);
-void func_002CF040(s16 *v, int src);
-void func_002CF1D0(s16 *values, int destination);
+void func_002CF040(s16 *v, void *src);
+void func_002CF1D0(s16 *values, void *destination);
 void *opus_local_get(P2TexObj_09065_texmap *th, P2Param_09065_texmap *sub);
 
 s16 *func_01B026A8(P2TexObj_09065_texmap *th, s16 *pc)
@@ -131,7 +131,7 @@ s16 *func_01B026A8(P2TexObj_09065_texmap *th, s16 *pc)
         up.y = 0;
         up.w = 0x100;
         up.h = 0x100;
-        func_002CF1D0((s16 *)&up, (int)op_malloc(th->heap, 0x40000));
+        func_002CF1D0((s16 *)&up, op_malloc(th->heap, 0x40000));
         break;
     case 0x3000:
         func_002967E8(th, pc);
@@ -150,7 +150,7 @@ s16 *func_01B026A8(P2TexObj_09065_texmap *th, s16 *pc)
         up.y = 0;
         up.w = 0x100;
         up.h = 0x100;
-        func_002CF040((s16 *)&up, (int)prm->buf);
+        func_002CF040((s16 *)&up, prm->buf);
         break;
     }
     return pc;
