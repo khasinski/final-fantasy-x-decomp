@@ -96,8 +96,8 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
         {
             OmdH *h0 = (OmdH *)GAP_TRAIL_HEADER;
             register u32 cnt asm("$2") = trail->count;
-            u32 mask;
-            u32 fp_raw;
+            uptr mask;
+            uptr fp_raw;
             int vc;
             OmdH *h1;
             register TrailPrim *g_v0 asm("$2");
@@ -109,8 +109,8 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
             s8 pt;
             volatile OmdH *h2; /* DEBT(FAKE): volatile pointer only steers OmdH field store order */
             TrailPrim *g1;
-            mask = ~15u;
-            fp_raw = (u32)h0 + offsetof(OmdH, prim) + 15;
+            mask = ~(uptr)15u;
+            fp_raw = (uptr)&h0->prim + 15;
             vc = cnt << 1;
             asm("" : "+r"(fp_raw), "+r"(vc), "+r"(mask));
             firstPoint = (Vec *)(fp_raw & mask);
@@ -125,10 +125,10 @@ void DRAW_GAP_TRAIL(TrailEffect *e, int unused)
                 asm("" :  : "r"(h1) : "$6");
             }
             group = g_v0;
-            pa = (u32)g_v0 - (u32)h1;
+            pa = (u8 *)g_v0 - (u8 *)h1;
             alpha_v = 0x44;
             asm("");
-            va = (u32)firstPoint - (u32)h1;
+            va = (u8 *)firstPoint - (u8 *)h1;
             asm("");
             h1->blend.bytes.alpha = alpha_v;
             pc1 = 1;
