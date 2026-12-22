@@ -14,7 +14,7 @@
       "fn_ovl_0d98": "0x01B00D98",
       "fn_ovl_0ec0": "0x01B00EC0",
       "fn_ovl_0fe8": "0x01B00FE8",
-      "fn_ovl_23d8": "0x01B023D8",
+      "effect_targets_pick_weighted_hits": "0x01B023D8",
       "effect_set_map_color_mod": "0x01B02E18",
       "effect_sound_seq_init": "0x01B03090",
       "effect_task_alloc": "0x01B035A8",

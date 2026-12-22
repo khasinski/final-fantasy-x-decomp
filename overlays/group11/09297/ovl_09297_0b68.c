@@ -24,7 +24,7 @@ extern float g_648[];
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void ovl_6e68(P8CharacterPath *, int, void *, int, float, float, float);
-extern void ovl_2f30(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void ovl_20c0(int);
 extern void ovl_51f0(int);
 extern void ovl_54d8(int);
@@ -34,7 +34,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int ovl_6d68(EffectScript *);
 extern int particle_mgr_update(P8PppMgr *, void *);
-extern void ovl_3288(P8Motion *, int);
+extern void effect_motion_seq_end(P8Motion *, int);
 extern void ovl_22b0(int, int);
 extern void ovl_5330(void);
 extern void ovl_0b48(P8Task *);
@@ -66,7 +66,7 @@ int ovl_09297_0b68(void)
     pos[2] = 60.0f;
     pos[3] = 1.0f;
     ovl_6e68(&g_7440, -1, pos, 28, 0.7f, 1.3f, 0.99f);
-    ovl_2f30(-1, &g_7440.motion, g_5e0);
+    effect_motion_seq_init(-1, &g_7440.motion, g_5e0);
     ovl_20c0(-1);
     ovl_51f0(1);
     ovl_54d8(0);
@@ -90,7 +90,7 @@ void ovl_09297_0cf8(P8Task *task)
     int b = particle_mgr_update(&g_7590, g_7cf4);
 
     if (b == 1 && a == 1) {
-        ovl_3288(&g_7440.motion, 1);
+        effect_motion_seq_end(&g_7440.motion, 1);
         ovl_22b0(-1, 0);
         ovl_5330();
         SetTaskCountdown(task, 3, ovl_0b48);

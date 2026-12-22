@@ -12,7 +12,7 @@ extern int MsRestartMagicCamera(s32);
 extern void func_01B06418(void);
 extern void func_01B06678(void);
 extern s32 func_01B070D8(s32);
-extern int func_01B08DC8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B0A730(void);
 extern void func_01B0B148(void);
 extern void func_01B0D350(EffectScript *, EffectScriptWord *);
@@ -57,5 +57,5 @@ void func_01B061E8(P8Task *arg0) {
         break;
     }
 
-    func_01B08DC8(&D_01B0DC88);
+    effect_motion_seq_update(&D_01B0DC88);
 }

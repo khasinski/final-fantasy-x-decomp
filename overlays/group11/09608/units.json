@@ -14,7 +14,7 @@
       "func_01B01150": "0x01B01150",
       "func_01B01B50": "0x01B01B50",
       "func_01B02330": "0x01B02330",
-      "func_01B02B38": "0x01B02B38",
+      "effect_motion_seq_init": "0x01B02B38",
       "effect_se_play": "0x01B03118",
       "effect_task_alloc": "0x01B03710",
       "effect_task_enqueue": "0x01B038D8",
@@ -58,7 +58,7 @@
       "D_01B045D8": "0x01B045D8",
       "D_01B04AE4": "0x01B04AE4",
       "func_01B01E18": "0x01B01E18",
-      "func_01B02BF0": "0x01B02BF0",
+      "effect_motion_seq_update": "0x01B02BF0",
       "particle_mgr_update": "0x01B03B50"
     },
     "cflags": [

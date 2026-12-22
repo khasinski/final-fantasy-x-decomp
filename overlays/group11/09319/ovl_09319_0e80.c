@@ -30,7 +30,7 @@ extern u8 D_01B0B310[];
 extern void func_01B01360(P8Vec *, int);
 extern void *func_01B016F8(int);
 extern void func_01B018B0(int, P8Vec *, int);
-extern void func_01B030A0(int, P8Vec *, Work09319_09319 *);
+extern void effect_target_make_scale_rot_mtx(int, P8Vec *, Work09319_09319 *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_task_free(void *);
 extern int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
@@ -120,7 +120,7 @@ void ovl_09319_0e80(void *task)
         }
         break;
     }
-    func_01B030A0(1, mat, w);
+    effect_target_make_scale_rot_mtx(1, mat, w);
     sceVu0ScaleVectorXYZ(&mat[0], &mat[0], scale[0]);
     sceVu0ScaleVectorXYZ(&mat[1], &mat[1], scale[1]);
     sceVu0ScaleVectorXYZ(&mat[2], &mat[2], scale[2]);

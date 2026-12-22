@@ -12,7 +12,7 @@ extern u8 D_01B004C8[];
 void func_01B01298(SeededTrail *, ShapeAnimation *);
 void func_01B01D10(s32, Vec4, s32);
 float func_01B02160(s32);
-void func_01B05360(Vec4, Vec4, Vec4);
+void vec3_dir_to_pitch_yaw(Vec4, Vec4, Vec4);
 void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
 void effect_sound_seq_init(void *, void *, void *);
 
@@ -65,7 +65,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     e->control[3].f[2] += sp50[2];
 
     lim = func_01B02160(0) + 5.0f;
-    func_01B05360(sp40, e->control[0].f, e->control[3].f);
+    vec3_dir_to_pitch_yaw(sp40, e->control[0].f, e->control[3].f);
 
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixZ(mat, mat, op_random(1.5707964f));

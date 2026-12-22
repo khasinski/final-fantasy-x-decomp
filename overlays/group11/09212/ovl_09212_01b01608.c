@@ -88,8 +88,8 @@ void func_01B04C00(s32, s32);
 void func_01B04C30(s32, s32);
 void func_01B04D78(s32, s32, float);
 void func_01B04E08(s32, void *);
-void func_01B05388(s32, void *, void *);
-extern int func_01B05638(P8Motion *);
+void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern int effect_motion_seq_update(P8Motion *);
 void effect_set_map_color_mod(s32);
 void effect_set_map_render(s32);
 P8Task *effect_task_alloc(P8TaskFn);
@@ -155,8 +155,8 @@ void func_01B01748(P8Task *a0)
     if (ret == 0) {
         copy_q(&w->q9B0, &w->qA90);
         copy_q(&w->q9F0, &w->qAB0);
-        func_01B05638(&D_01B0A8A8);
-        func_01B05638(&D_01B0A8C8);
+        effect_motion_seq_update(&D_01B0A8A8);
+        effect_motion_seq_update(&D_01B0A8C8);
         func_01B01AF8(&w->vEC0);
         func_01B08068();
     } else {
@@ -190,12 +190,12 @@ void func_01B01888(void)
     copy_q2(&w->qA80, rot);
     copy_q(&w->qA90, pos);
     func_01B04E08(0, w->f980);
-    func_01B05388(0, w->f980, rot);
+    effect_target_make_scale_rot_mtx(0, w->f980, rot);
     copy_q(&w->q9B0, &w->qA90);
     copy_q(&w->qAA0, rot);
     copy_q(&w->qAB0, pos);
     func_01B04E08(-1, w->f9C0);
-    func_01B05388(-1, w->f9C0, rot);
+    effect_target_make_scale_rot_mtx(-1, w->f9C0, rot);
     copy_q(&w->q9F0, &w->qAB0);
     func_01B04900(-1, 1);
     func_01B04860(-1, 0);

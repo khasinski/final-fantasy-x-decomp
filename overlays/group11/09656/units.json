@@ -239,7 +239,7 @@
       "func_01B03C18": "0x01B03C18",
       "effect_task_free": "0x01B05E08",
       "particle_mgr_get_shape_anim": "0x01B06678",
-      "func_01B07098": "0x01B07098",
+      "mtx_scale_xyz": "0x01B07098",
       "func_01B074B0": "0x01B074B0",
       "func_01B09EB8": "0x01B09EB8"
     }
@@ -259,7 +259,7 @@
       "func_01B03C18": "0x01B03C18",
       "func_01B03C68": "0x01B03C68",
       "particle_mgr_get_shape_anim": "0x01B06678",
-      "func_01B07040": "0x01B07040",
+      "mtx_rot_zxy": "0x01B07040",
       "func_01B074B0": "0x01B074B0",
       "func_01B09EB8": "0x01B09EB8"
     }
@@ -283,7 +283,7 @@
       "func_01B037C8": "0x01B037C8",
       "func_01B045D0": "0x01B045D0",
       "func_01B04A38": "0x01B04A38",
-      "func_01B05508": "0x01B05508",
+      "effect_motion_seq_end": "0x01B05508",
       "particle_mgr_start": "0x01B060E8",
       "particle_apply_damage": "0x01B066A8"
     }
@@ -317,7 +317,7 @@
     "syms": {
       "D_01B0A988": "0x01B0A988",
       "D_01B0A98C": "0x01B0A98C",
-      "func_01B06F20": "0x01B06F20"
+      "vec3_add_rotated_offset": "0x01B06F20"
     }
   },
   {
@@ -337,7 +337,7 @@
       "D_01B0A988": "0x01B0A988",
       "D_01B0A990": "0x01B0A990",
       "func_01B01D88": "0x01B01D88",
-      "func_01B05268": "0x01B05268",
+      "effect_motion_seq_update": "0x01B05268",
       "effect_task_free": "0x01B05E08",
       "func_01B07470": "0x01B07470",
       "func_01B07C98": "0x01B07C98",
@@ -362,9 +362,9 @@
       "func_01B03C18": "0x01B03C18",
       "func_01B03EF8": "0x01B03EF8",
       "func_01B04A38": "0x01B04A38",
-      "func_01B04FB8": "0x01B04FB8",
-      "func_01B06E18": "0x01B06E18",
-      "func_01B06F20": "0x01B06F20"
+      "effect_target_make_scale_rot_mtx": "0x01B04FB8",
+      "vec3_dir_to_pitch_yaw": "0x01B06E18",
+      "vec3_add_rotated_offset": "0x01B06F20"
     }
   },
   {
@@ -378,7 +378,7 @@
     "discovered_code_bytes": 348,
     "syms": {
       "D_01B0A988": "0x01B0A988",
-      "func_01B04FB8": "0x01B04FB8",
+      "effect_target_make_scale_rot_mtx": "0x01B04FB8",
       "func_01B09908": "0x01B09908",
       "func_01B0A3B8": "0x01B0A3B8"
     }

@@ -43,9 +43,9 @@ void func_01B024B0(int idx, int visible);
 void func_01B02520(int idx, int a1);
 void func_01B026A8(int visible);
 void func_01B02798(int visible);
-float func_01B02EE0(int idx);
-void *func_01B03AD0(int chr);
-void func_01B03B08(int arg, P7Targets *t, u8 *list);
+float effect_target_get_data_scale(int idx);
+void *effect_chr_get_handle(int chr);
+void effect_targets_fill_damage_info(int arg, P7Targets *t, u8 *list);
 
 /* resident */
 int MsGetEff2Chr(int arg);

@@ -11,7 +11,7 @@ extern void *D_01B0656C;
 extern void D_01B00880(P8Task *);
 extern void particle_apply_damage(P8PObj *);
 
-extern int func_01B03210(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_vec_copy(void *, void *);
 extern s32 effect_sound_seq_update(void *);
 extern s32 particle_mgr_update(void *, void *);
@@ -23,7 +23,7 @@ extern s32 func_01B01520(s32);
 void ovl_09328_0e18(P8Task *s2)
 {
     EffectVec v;
-    s32 s1 = func_01B03210(&D_01B064B8);
+    s32 s1 = effect_motion_seq_update(&D_01B064B8);
     s32 s0;
     s32 r;
 

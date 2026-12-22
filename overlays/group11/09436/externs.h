@@ -11,7 +11,7 @@ extern int func_01B029D8(int);
 extern float func_01B02F98(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B06380(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void func_01B09048(void *, int, int, float, float);
 
 #endif /* OVL_09436_EXTERNS_H */

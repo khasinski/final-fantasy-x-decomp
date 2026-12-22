@@ -13,9 +13,9 @@ extern void fn_0920(P8Task *);
 extern int particle_mgr_update(void *, int);
 extern void func_01B02C30(int, int);
 extern void func_01B02688(int, int);
-extern float func_01B04E00(float, float, float, float, float);
-extern void func_01B031B0(int, void *, void *);
-extern int func_01B03460(P8Motion *);
+extern float bezier_eval_cubic(float, float, float, float, float);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 
 void ovl_09295_0e50(P8Task *task)
@@ -64,9 +64,9 @@ void ovl_09295_0f88(P8Task *task)
         t = 1.0f;
     }
 
-    pos[0] = func_01B04E00(e->control[0][0], e->control[1][0], e->control[2][0], e->control[3][0], t);
-    pos[1] = func_01B04E00(e->control[0][1], e->control[1][1], e->control[2][1], e->control[3][1], t);
-    pos[2] = func_01B04E00(e->control[0][2], e->control[1][2], e->control[2][2], e->control[3][2], t);
+    pos[0] = bezier_eval_cubic(e->control[0][0], e->control[1][0], e->control[2][0], e->control[3][0], t);
+    pos[1] = bezier_eval_cubic(e->control[0][1], e->control[1][1], e->control[2][1], e->control[3][1], t);
+    pos[2] = bezier_eval_cubic(e->control[0][2], e->control[1][2], e->control[2][2], e->control[3][2], t);
     sceVu0AddVector(pos, e->origin, pos);
     pos[3] = 1.0f;
 
@@ -82,10 +82,10 @@ void ovl_09295_0f88(P8Task *task)
         *angp = ang;
     }
 
-    func_01B031B0(e->target, e->transform, angp);
+    effect_target_make_scale_rot_mtx(e->target, e->transform, angp);
     MMI_COPY_VEC_A3(e->position, pos);
 
-    if (func_01B03460(&e->motion) == 1 && e->remaining <= 0) {
+    if (effect_motion_seq_update(&e->motion) == 1 && e->remaining <= 0) {
         e->done = 1;
         effect_task_free(task);
     }

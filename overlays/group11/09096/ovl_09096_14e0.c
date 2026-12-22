@@ -4,7 +4,7 @@
 
 extern P8Motion D_01B054A8;
 
-extern int func_01B037F8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B02780(int, int);
 extern void func_01B01898(void);
 extern void effect_apply_damage(int, int);
@@ -15,7 +15,7 @@ extern void func_01B004C8(P8Task *);
 
 void ovl_09096_14e0(P8Task *t)
 {
-    int done = func_01B037F8(&D_01B054A8);
+    int done = effect_motion_seq_update(&D_01B054A8);
 
     if (D_01B05550 == 1) {
         if (D_01B05548 > 0) {

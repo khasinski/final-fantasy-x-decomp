@@ -89,10 +89,10 @@ int func_01B00958(void);
 void func_01B00A30(int effect);
 int func_01B00BE0(int index);
 struct Chr *func_01B00C08(int index);
-struct Chr *func_01B01BF0(int id);
+struct Chr *effect_chr_get_handle(int id);
 void func_01B00CF0(int index, float *out, int mode);
-void func_01B01A08(MotionSequence *seq, int speed);
-void func_01B01A38(MotionSequence *seq, int mode);
+void effect_motion_seq_set_speed_battle(MotionSequence *seq, int speed);
+void effect_motion_seq_end_battle(MotionSequence *seq, int mode);
 void effect_se_play_simple(void *resource, int index);
 
 struct HeapCfg;

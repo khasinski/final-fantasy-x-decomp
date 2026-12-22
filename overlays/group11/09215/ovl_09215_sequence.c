@@ -39,14 +39,14 @@ extern Effect_09215 D_01B06140[], D_01B06AC0[];
 extern Burst_09215 D_01B07440[];
 extern u8 D_01B09140[][64], D_01B0EBC0[], D_01B00568[];
 extern void func_01B02938(int, int, int);
-extern void func_01B03010(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
 extern void func_01B01628(int, float *, int);
 extern float func_01B01500(int);
 extern int func_01B013D8(int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void func_01B04C78(float *, float *, float *);
-extern void func_01B04D80(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void func_01B01038(Burst_09215 *);
 extern void particle_apply_damage(Effect_09215 *);
 extern void **particle_mgr_get_shape_anim(void *, int);
@@ -82,9 +82,9 @@ void ovl_09215_sequence(void)
         break;
     case 1:
         if (state->index < D_01B005DC)
-            func_01B03010(-1, &state->motion, D_01B00580);
+            effect_motion_seq_init(-1, &state->motion, D_01B00580);
         else
-            func_01B03010(-1, &state->motion, D_01B00588);
+            effect_motion_seq_init(-1, &state->motion, D_01B00588);
         state->delay = 14;
         state->phase = 2;
         break;
@@ -104,12 +104,12 @@ void ovl_09215_sequence(void)
         model = D_01B09140[index];
         effect_sound_seq_init(model, D_01B0EBC0, D_01B00568);
         burst->effect.model = model;
-        func_01B04C78(&burst->effect.angle, burst->effect.pos, burst->target);
+        vec3_dir_to_pitch_yaw(&burst->effect.angle, burst->effect.pos, burst->target);
         burst->effect.angle = 0.0f;
         delta[2] = -17.0f;
         delta[0] = 0.0f;
         delta[1] = 0.0f;
-        func_01B04D80(&burst->effect.angle, burst->effect.pos, delta);
+        vec3_add_rotated_offset(&burst->effect.angle, burst->effect.pos, delta);
         burst->effect.pos[1] += 11.0f;
         burst->callback = func_01B01038;
         burst->w394 = -1;

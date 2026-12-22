@@ -35,10 +35,10 @@ extern void func_01B02008(void *);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float func_01B01898(s32);
 extern void func_01B06768(P8CharacterPath *, s32, float *, s32, float, float, float);
-extern void func_01B033A8(s32, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void func_01B019C0(s32, void *, s32);
 extern void func_01B02C30(s32, void *);
-extern void func_01B031B0(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B06B98(P8SoundFollower *, void *, void *, s32);
@@ -82,7 +82,7 @@ s32 ovl_09295_0940(void)
     {
         P8CharacterPath *o = &D_01B06D10;
         func_01B06768(o, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
-        func_01B033A8(-1, &o->motion, D_01B004A0);
+        effect_motion_seq_init(-1, &o->motion, D_01B004A0);
         o->delay = 0xE;
         o->onStep = func_01B01130;
         o->flags |= P8_PATH_RUN_SEQUENCE_DURING_DELAY;
@@ -100,7 +100,7 @@ s32 ovl_09295_0940(void)
         s3->rotation[1] = func_01B01898(i);
         s3->rotation[2] = 0.0f;
         s3->rotation[3] = 0.0f;
-        func_01B031B0(i, s3->transform, s3->rotation);
+        effect_target_make_scale_rot_mtx(i, s3->transform, s3->rotation);
         func_01B019C0(i, s3->position, 0);
         copy_vec(s3->origin, s3->position);
         s3->control[0][0] = s3->control[0][1] = s3->control[0][2] = 0.0f;
@@ -108,13 +108,13 @@ s32 ovl_09295_0940(void)
         v00[1] = 0.0f;
         v00[2] = op_random_p(30.0f) + 60.0f;
         copy_vec(s3->control[1], s3->control[0]);
-        func_01B05118(s3->rotation, s3->control[1], v00);
+        vec3_add_rotated_offset(s3->rotation, s3->control[1], v00);
         s3->control[1][1] -= op_random(20.0f) + 90.0f;
         v00[2] += v00[2] * 0.6f;
         copy_vec(s3->control[2], s3->control[0]);
-        func_01B05118(s3->rotation, s3->control[2], v00);
+        vec3_add_rotated_offset(s3->rotation, s3->control[2], v00);
         copy_vec(s3->control[3], s3->control[0]);
-        func_01B05118(s3->rotation, s3->control[3], v00);
+        vec3_add_rotated_offset(s3->rotation, s3->control[3], v00);
         s3->control[3][1] += 400.0f;
         s3->delay = 0x25;
         s3->remaining = 0x32;
@@ -123,7 +123,7 @@ s32 ovl_09295_0940(void)
         s3->angularVelocity = op_random_p(1.0f) * -0.17453294f + -0.10471976f;
         s3->target = i;
         s3->done = 0;
-        func_01B033A8(i, &s3->motion, D_01B00490);
+        effect_motion_seq_init(i, &s3->motion, D_01B00490);
         t = effect_task_alloc(func_01B00F88);
         t->arg.work = s3;
         t->group = 1;

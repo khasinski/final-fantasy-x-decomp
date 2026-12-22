@@ -4,7 +4,7 @@
 
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
 void effect_task_free(P8Task *task);
-void func_01B048B0(EffectVec *rot, EffectVec *from, EffectVec *to);
+void vec3_dir_to_pitch_yaw(EffectVec *rot, EffectVec *from, EffectVec *to);
 void func_01B04F68(Flight *s, float m[4][4], int a2);
 void func_01B051A8(AnimatedTrail *p, float m[4][4], EffectVec *pos);
 
@@ -21,7 +21,7 @@ void func_01B05A10(Flight *s, float speed)
     s->vel.y = 0.0f;
     s->vel.w = 0.0f;
     s->vel.z = -speed;
-    func_01B048B0(&rot, &s->pos, &s->target);
+    vec3_dir_to_pitch_yaw(&rot, &s->pos, &s->target);
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixX(m, m, rot.x);
     sceVu0RotMatrixY(m, m, rot.y);

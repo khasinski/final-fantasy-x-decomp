@@ -119,14 +119,14 @@ extern void effect_task_enqueue(P8Task *);
 extern void func_01B08CD8(void *, s32);
 extern void func_01B065C0(void);
 extern s32 func_01B087E8(EffectScript *);
-extern int func_01B043B8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B06DE8(void);
 extern void effect_task_free(void *);
 extern s32 particle_mgr_update(void *, void *);
 extern void func_01B02918(s32, void *, s32);
 extern float func_01B027F0(s32);
 extern void func_01B03B88(s32, void *);
-extern void func_01B04108(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B03680(s32, s32);
 extern void func_01B035E0(s32, s32);
 extern void func_01B06C70(s32);
@@ -136,8 +136,8 @@ extern void func_01B03F60(s32);
 extern void effect_set_map_render(s32);
 extern void func_01B06DB0(void);
 extern void *func_01B03F20(s32);
-extern void func_01B06070(void *, void *, void *);
-extern void func_01B061E8(void *, float);
+extern void vec3_add_rotated_offset(void *, void *, void *);
+extern void mtx_scale_xyz(void *, float);
 extern void func_01B040D8(s32, float);
 extern void func_01B08AA0(void *, s32, s32, float, float);
 extern void particle_mgr_free(void *, void *);
@@ -237,10 +237,10 @@ void ovl_09646_14c8(P8Task *a0)
         copy_vec(w->v18F0, w->v1A10);
         copy_vec(w->v1930, w->v1A30);
         copy_vec(w->v1970, w->v1A50);
-        func_01B043B8(&D_01B09820);
-        func_01B043B8(&D_01B09840);
-        func_01B043B8(&D_01B09860);
-        func_01B043B8(&D_01B09880);
+        effect_motion_seq_update(&D_01B09820);
+        effect_motion_seq_update(&D_01B09840);
+        effect_motion_seq_update(&D_01B09860);
+        effect_motion_seq_update(&D_01B09880);
         func_01B06DE8();
     } else {
         w->w230C = 1;
@@ -278,25 +278,25 @@ void ovl_09646_1668(void)
     }
     copy_vec(w->v1990, v00);
     func_01B03B88(0, w->m17C0);
-    func_01B04108(0, w->m17C0, p10);
+    effect_target_make_scale_rot_mtx(0, w->m17C0, p10);
     copy_vec(w->v17F0, w->v1990);
 
     copy_vec(w->v19A0, p10);
     copy_vec(w->v19B0, v00);
     func_01B03B88(-1, w->m1800);
-    func_01B04108(-1, w->m1800, p10);
+    effect_target_make_scale_rot_mtx(-1, w->m1800, p10);
     copy_vec(w->v1830, w->v19B0);
 
     copy_vec(w->v19C0, p10);
     copy_vec(w->v19D0, v00);
     func_01B03B88(1, w->m1840);
-    func_01B04108(1, w->m1840, p10);
+    effect_target_make_scale_rot_mtx(1, w->m1840, p10);
     copy_vec(w->v1870, w->v19D0);
 
     copy_vec(w->v19E0, p10);
     copy_vec(w->v19F0, v00);
     func_01B03B88(2, w->m1880);
-    func_01B04108(2, w->m1880, p10);
+    effect_target_make_scale_rot_mtx(2, w->m1880, p10);
     copy_vec(w->v18B0, w->v19F0);
 
     func_01B03680(-1, 1);
@@ -374,17 +374,17 @@ void ovl_09646_1940(void)
     copy_vec(w->v19B0, w->v1A60);
     v10[0] = -16.5f;
     v10[2] = -0.8f;
-    func_01B06070(v00, w->v19B0, v10);
+    vec3_add_rotated_offset(v00, w->v19B0, v10);
 
     copy_vec(w->v19D0, w->v1A60);
     v10[0] = 0.0f;
     v10[2] = 15.5f;
-    func_01B06070(v00, w->v19D0, v10);
+    vec3_add_rotated_offset(v00, w->v19D0, v10);
 
     copy_vec(w->v19F0, w->v1A60);
     v10[0] = 16.5f;
     v10[2] = -0.8f;
-    func_01B06070(v00, w->v19F0, v10);
+    vec3_add_rotated_offset(v00, w->v19F0, v10);
 
     func_01B03B88(3, w->m18C0);
     copy_vec(w->v1A00, w->v19A0);
@@ -393,8 +393,8 @@ void ovl_09646_1940(void)
         copy_vec(d, w->v19B0);
     }
     w->v1A10[1] -= 1.0f;
-    func_01B04108(3, w->m18C0, w->v1A00);
-    func_01B061E8(w->m18C0, 2.2f);
+    effect_target_make_scale_rot_mtx(3, w->m18C0, w->v1A00);
+    mtx_scale_xyz(w->m18C0, 2.2f);
     func_01B040D8(3, 2.2f);
 
     func_01B03B88(4, w->m1900);
@@ -404,8 +404,8 @@ void ovl_09646_1940(void)
         copy_vec(d, w->v19D0);
     }
     w->v1A30[1] -= 1.0f;
-    func_01B04108(4, w->m1900, w->v1A20);
-    func_01B061E8(w->m1900, 2.0f);
+    effect_target_make_scale_rot_mtx(4, w->m1900, w->v1A20);
+    mtx_scale_xyz(w->m1900, 2.0f);
     func_01B040D8(4, 2.0f);
 
     func_01B03B88(5, w->m1940);
@@ -415,8 +415,8 @@ void ovl_09646_1940(void)
         copy_vec(d, w->v19F0);
     }
     w->v1A50[1] -= 1.0f;
-    func_01B04108(5, w->m1940, w->v1A40);
-    func_01B061E8(w->m1940, 2.0f);
+    effect_target_make_scale_rot_mtx(5, w->m1940, w->v1A40);
+    mtx_scale_xyz(w->m1940, 2.0f);
     func_01B040D8(5, 2.0f);
 }
 
@@ -599,17 +599,17 @@ void ovl_09646_20e8(void)
     copy_vec(w->v19B0, w->v1A60);
     v10[0] = -8.5f;
     v10[2] = -0.8f;
-    func_01B06070(v00, w->v19B0, v10);
+    vec3_add_rotated_offset(v00, w->v19B0, v10);
 
     copy_vec(w->v19D0, w->v1A60);
     v10[0] = 0.0f;
     v10[2] = 13.0f;
-    func_01B06070(v00, w->v19D0, v10);
+    vec3_add_rotated_offset(v00, w->v19D0, v10);
 
     copy_vec(w->v19F0, w->v1A60);
     v10[0] = 8.5f;
     v10[2] = -0.8f;
-    func_01B06070(v00, w->v19F0, v10);
+    vec3_add_rotated_offset(v00, w->v19F0, v10);
 }
 
 void ovl_09646_2278(void)
@@ -630,19 +630,19 @@ void ovl_09646_2278(void)
     copy_vec(w->v1AA0[0], w->v1A60);
     v10[0] = -16.5f;
     v10[2] = -20.0f;
-    func_01B06070(v00, w->v1AA0[0], v10);
+    vec3_add_rotated_offset(v00, w->v1AA0[0], v10);
 
     copy_vec(w->v1A70[1], w->v19D0);
     copy_vec(w->v1AA0[1], w->v1A60);
     v10[0] = 0.0f;
     v10[2] = -25.0f;
-    func_01B06070(v00, w->v1AA0[1], v10);
+    vec3_add_rotated_offset(v00, w->v1AA0[1], v10);
 
     copy_vec(w->v1A70[2], w->v19F0);
     copy_vec(w->v1AA0[2], w->v1A60);
     v10[0] = 16.5f;
     v10[2] = -20.0f;
-    func_01B06070(v00, w->v1AA0[2], v10);
+    vec3_add_rotated_offset(v00, w->v1AA0[2], v10);
 
     w->timer[0] = 0x43;
     w->timer[1] = 0x1C;

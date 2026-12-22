@@ -37,11 +37,11 @@ extern u8 D_01B02D88[];
 extern void particle_mgr_free(void *, void *);
 extern s32 func_01B04408(s32);
 extern void func_01B03AC8(s32, float *, s32);
-extern void func_01B07220(float *, float *, float *);
-extern void func_01B052B8(s32, void *, void *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B04D38(s32, void *);
 extern void particle_mgr_start(void *, void *, float, s32, s32, s32, s32);
-extern void func_01B07118(float *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(float *, void *, void *);
 
 static inline void copy_vec(float *dst, float *src)
 {
@@ -74,14 +74,14 @@ void func_01B02DA8(void)
     sp20[1] = -25.0f;
     sp20[2] = 80.0f;
     sp20[3] = 1.0f;
-    func_01B07220(sp10, sp0, sp20);
+    vec3_add_rotated_offset(sp10, sp0, sp20);
 
     copy_vec(w->f1C30, sp0);
     w->f1BF0[0] = 0.0f;
     w->f1BF0[1] = w->f1F10;
     w->f1BF0[2] = 0.0f;
     w->f1BF0[3] = 0.0f;
-    func_01B052B8(1, w->f1BB0, w->f1BF0);
+    effect_target_make_scale_rot_mtx(1, w->f1BB0, w->f1BF0);
 
     copy_vec(w->f1BE0, sp0);
     copy_vec(w->f1C00, sp0);
@@ -89,7 +89,7 @@ void func_01B02DA8(void)
 
     sub = &w->f130;
     particle_mgr_start(D_01B0A508, sub, 0.04f, 1, 0, 0, 0);
-    func_01B07118(sp10, w->f1C30, w->f1C40);
+    vec3_dir_to_pitch_yaw(sp10, w->f1C30, w->f1C40);
 
     sub->rot[0] = sp10[0];
     sub->rot[1] = sp10[1];

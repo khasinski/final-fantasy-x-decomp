@@ -108,3 +108,31 @@ overlays/group11/09053/ovl_09053_01b038e8.c	func_01B038E8	effect_sound_seq_updat
 overlays/group11/09088/ovl_09088_1b20.c	ovl_09088_1b20	effect_sound_seq_update_2d	Steps timed 2D sound commands in a SoundSequence via effect_se_play_simple without 3D SE tracking.
 overlays/group11/09053/ovl_09053_01b03a88.c	func_01B03A88	effect_vec_copy	Copies a 16-byte vector quadword from src to dst via copyEffectVector.
 overlays/group11/09053/ovl_09053_f3_01b03a98.c	func_01B03A98	effect_vibrate_stream_play	Starts a controller vibration stream from OEF2 group 9 at index a1 via TkSetVibrateStream(7, a2, ...).
+overlays/group11/09053/ovl_09053_bezier.c	func_01B04BF0	bezier_eval_quad	Evaluates quadratic Bezier blend a*(1-t)^2 + 2*b*(1-t)*t + c*t^2.
+overlays/group11/09053/ovl_09053_bezier.c	func_01B04C28	bezier_eval_cubic	Evaluates cubic Bezier blend a*(1-t)^3 + 3*b*(1-t)^2*t + 3*c*(1-t)*t^2 + d*t^3.
+overlays/group11/09053/ovl_09053_bezier.c	func_01B04C80	curve_blend_5pt	Evaluates 5-point degree-4 curve blend with (1, 4, 4, 4, 1) polynomial weights.
+overlays/group11/09053/ovl_09053_orient.c	func_01B04E38	vec3_dir_to_pitch_yaw	Computes pitch and wrapped yaw Euler angles pointing from 'from' to 'to', with roll=0.
+overlays/group11/09053/ovl_09053_orient.c	func_01B04F40	vec3_add_rotated_offset	Rotates offset vector by X then Y (rot[0], rot[1]) and adds it to pos with w=1.
+overlays/group11/09053/ovl_09053_matrot.c	func_01B05060	mtx_rot_zxy	Applies Z, X, and Y Euler rotations in sequence to a 4x4 matrix via sceVu0RotMatrixZ/X/Y.
+overlays/group11/09053/ovl_09053_matrot.c	func_01B050B8	mtx_scale_xyz	Uniformly scales the three basis rows m[0..2] of a 4x4 matrix by s via sceVu0ScaleVectorXYZ.
+overlays/group11/09053/ovl_09053_angspline.c	func_01B05110	angle_unwrap_signed	Unwraps angle b by +/-2*pi when a and b have opposite signs and |a - b| > pi.
+overlays/group11/09053/ovl_09053_angspline.c	func_01B05198	angle_unwrap_near	Unwraps angle b by +/-2*pi so that |b - a| <= pi.
+overlays/group11/09053/ovl_09053_angspline.c	func_01B05210	angle_table_sample_smooth	Samples a strided periodic angle table at fractional index x with smooth neighbor blending wrapped to [-pi, pi].
+overlays/group11/09053/ovl_09053_f3_01b03ad0.c	func_01B03AD0	effect_chr_get_handle	Resolves character handle via MsGetChrHandle when mode==0 or AtelGetCharHandleFromBindPC otherwise.
+overlays/group11/09053/ovl_09053_f3_01b02ee0.c	func_01B02EE0	effect_target_get_data_scale	Returns Ch_GetDataScale for the target character handle at idx.
+overlays/group11/09053/ovl_09053_f3_01b02ee0.c	func_01B02F08	effect_target_make_scale_mtx	Builds a diagonal scale matrix from target's dataScale*0.001 and Ch_GetScaleX/Y/Z.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B02FD8	effect_target_make_scale_rot_mtx	Builds target's scale matrix via effect_target_make_scale_mtx and applies Z/X/Y Euler rotations.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03038	effect_target_get_root_light_mtx	Fetches target character's root light matrix via Ch_GetRootLightMatrix.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03068	effect_get_light_dir_mtx	Copies current scene light direction matrix from Sg_GetLightDirMatrix into dst.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03098	effect_get_light_color_mtx	Fetches Sg_LightGetColor(0..3), doubles RGB channels, and packs them via sceVu0LightColorMatrix.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03178	effect_target_set_texture_base	Updates target character's texture image base and CLUT base via Ch_TextureSetImageBase/ClutBase.
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B031D0	effect_motion_seq_init	Initializes a P8Motion script runner for target id with mode-dependent kind (0 battle, 1 field).
+overlays/group11/09053/ovl_09053_chrmtx.c	func_01B03240	effect_motion_seq_init_sys	Initializes a P8Motion script runner with kind=2 (Ch_SetSysMotion) and direct target handle.
+overlays/group11/09053/ovl_09053_01b03288.c	func_01B03288	effect_motion_seq_update	Advances a P8Motion command script across battle/field/sys motion modes and returns done status.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03520	effect_motion_seq_set_speed	Sets playback speed for the target character bound to P8Motion m.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03528	effect_motion_seq_end	Ends battle motion via MsEffectEndMotion when kind==0 and marks P8Motion m->done=1.
+overlays/group11/09088/ovl_09088_18a8.c	ovl_09088_18a8	effect_motion_seq_update_battle	Advances a battle-only MotionSequence via MsEffectSetMotion/MsEffectCheckMotion without kind dispatch.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A08	effect_motion_seq_set_speed_battle	Sets playback speed on a battle MotionSequence character directly via Ch_SetMotionSpeed.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A38	effect_motion_seq_end_battle	Unconditionally calls MsEffectEndMotion(t->chr, mode) and marks MotionSequence finished=1.
+overlays/group11/09053/ovl_09053_dmginfo.c	func_01B03B08	effect_targets_fill_damage_info	Populates target ids, handles, per-target MsGetDamageInfo/MsGetDamageStatus records, and total hit count.
+overlays/group11/09053/ovl_09053_pickslot.c	func_01B02BD8	effect_targets_pick_weighted_hits	Fills out[0..total) with random target indices drawn without replacement weighted by each target's damage hit count.

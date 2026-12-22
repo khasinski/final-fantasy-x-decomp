@@ -53,7 +53,7 @@ extern void func_01B01200(void);
 extern void func_01B01318(void);
 extern float func_01B01788(int);
 extern void func_01B018B0(int, Vec4 *, int);
-extern void func_01B03298(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -122,7 +122,7 @@ int ovl_09319_0b50(void)
         func_01B05558(sub, &D_01B0B310, D_01B006A8, 1);
         sub->target = -1;
     }
-    func_01B03298(-1, &D_01B056C8, D_01B00700);
+    effect_motion_seq_init(-1, &D_01B056C8, D_01B00700);
     effect_task_enqueue(effect_task_alloc(D_01B00E80));
     t = effect_task_alloc(D_01B00DF0);
     t->group = 2;

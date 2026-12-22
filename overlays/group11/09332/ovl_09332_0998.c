@@ -14,7 +14,7 @@ extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_0fc0(int, void *, int);
 extern void MsScreenOffset(float, float);
 extern int particle_mgr_update(void *, void *);
-extern int fn_ovl_2a60(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_vec_copy(void *, float *);
 extern int effect_sound_seq_update(void *);
 extern void fn_ovl_1fe8(int, int, int);
@@ -59,7 +59,7 @@ void ovl_09332_0998(P8Task *t)
     }
     r0 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_4724);
     for (i = 0; i < 2; i++) {
-        fn_ovl_2a60(&g_ovl_snd[i]);
+        effect_motion_seq_update(&g_ovl_snd[i]);
     }
     fn_ovl_0fc0(-1, pos, 0);
     effect_vec_copy(g_ovl_dat_4420, pos);

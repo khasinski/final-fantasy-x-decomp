@@ -32,7 +32,7 @@ extern u8 g_680[];
 extern int g_7584;
 
 extern int ovl_seq_step(EffectScript *);
-extern int ovl_check_7570(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void ovl_0ed0(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
@@ -43,7 +43,7 @@ void ovl_09491_0d38(void *task)
 {
     Work9491_09491_0d38 *w = g_work;
     int a = ovl_seq_step(&g_seq);
-    int b = ovl_check_7570(&g_7570);
+    int b = effect_motion_seq_update(&g_7570);
 
     if (a != 0 && b != 0) {
         w->done = 1;

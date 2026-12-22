@@ -162,7 +162,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -196,7 +196,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -229,7 +229,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -263,7 +263,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -296,7 +296,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -330,7 +330,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -359,12 +359,12 @@
       "func_01B00BE0": "0x01B00BE0",
       "func_01B00C08": "0x01B00C08",
       "effect_apply_damage": "0x01B013E8",
-      "func_01B01A08": "0x01B01A08",
-      "func_01B01A38": "0x01B01A38",
+      "effect_motion_seq_set_speed_battle": "0x01B01A08",
+      "effect_motion_seq_end_battle": "0x01B01A38",
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -398,7 +398,7 @@
       "effect_set_map_color_mod": "0x01B01AB8",
       "effect_se_play_simple": "0x01B01AD8",
       "effect_sound_seq_init_2d": "0x01B01B08",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "effect_list_pool_init": "0x01B025D0"
@@ -430,7 +430,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_pool_free_count": "0x01B01C98",
       "effect_task_run_group": "0x01B01CA8",
@@ -463,7 +463,7 @@
       "effect_save_screen_color_no_bg": "0x01B01A68",
       "effect_restore_screen_color_no_bg": "0x01B01A90",
       "effect_set_map_color_mod": "0x01B01AB8",
-      "func_01B01BF0": "0x01B01BF0",
+      "effect_chr_get_handle": "0x01B01BF0",
       "effect_task_pool_init": "0x01B01C28",
       "effect_task_run_group": "0x01B01CA8",
       "particle_mgr_get_resource": "0x01B02570",
@@ -623,8 +623,8 @@
     "discovered_code_bytes": 348,
     "syms": {
       "func_001CE050": "0x001CE050",
-      "func_01B01A08": "0x01B01A08",
-      "func_01B01A38": "0x01B01A38"
+      "effect_motion_seq_set_speed_battle": "0x01B01A08",
+      "effect_motion_seq_end_battle": "0x01B01A38"
     },
     "cflags": [
       "-O2"
@@ -736,7 +736,7 @@
     "syms": {
       "D_01B00620": "0x01B00620",
       "func_001CE048": "0x001CE048",
-      "func_01B01BF0": "0x01B01BF0"
+      "effect_chr_get_handle": "0x01B01BF0"
     },
     "cflags": [
       "-O2"

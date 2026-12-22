@@ -1,7 +1,7 @@
 /* Overlay 09559: rank 268 track curve evaluator (0x01B03D08..0x01B03E40). */
 #include "scene_camera.h"
 
-float func_01B01A98(float, float, float, float, float, float);
+float curve_blend_5pt(float, float, float, float, float, float);
 float func_01B01B00(float, float *, int, int);
 
 void func_01B03D08(CameraTrack *a0, float *a1) {
@@ -11,7 +11,7 @@ void func_01B03D08(CameraTrack *a0, float *a1) {
         float t;
         a0->phase += a0->step;
         q = a0->curve;
-        t = func_01B01A98(q[0], q[1], q[2], q[3], q[4], a0->phase);
+        t = curve_blend_5pt(q[0], q[1], q[2], q[3], q[4], a0->phase);
         if (t >= (float)a0->count) {
             t = (float)a0->count - 1e-6;
         }

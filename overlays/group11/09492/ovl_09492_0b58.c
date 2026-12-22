@@ -15,7 +15,7 @@ extern u8 D_01B71000[];
 extern void MsEffectTerminate(int);
 extern void func_01B00D88(void);
 extern void func_01B00ED8(void);
-extern int func_01B044D0(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);
@@ -65,7 +65,7 @@ void func_01B00C68(P8Task *a0)
     func_01B066D8();
     D_01B00884 = D_01B0909C;
     r0 = func_01B08900(&D_01B09018);
-    r1 = func_01B044D0(&D_01B09078);
+    r1 = effect_motion_seq_update(&D_01B09078);
     if (r0 != 0 && r1 != 0) {
         w->done = 1;
         func_01B00ED8();

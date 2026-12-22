@@ -15,7 +15,7 @@ extern void func_01B00800(P8Task *);
 int func_01B00D90(int);
 s32 MsGetChrBtlPos(int, float *);
 void func_01B04C88(P8CharacterPath *, int, void *, int, float, float, float);
-int func_01B02A80(P8Motion *);
+int effect_motion_seq_update(P8Motion *);
 int particle_mgr_update(void *, void *);
 
 void func_01B00AF8(P8Task *t)
@@ -39,7 +39,7 @@ void func_01B00AF8(P8Task *t)
         done = flg != 0;
     }
 
-    r1 = func_01B02A80(&D_01B05128);
+    r1 = effect_motion_seq_update(&D_01B05128);
     r2 = particle_mgr_update(D_01B057F8, D_01B0583C);
     if (r2 == 1 && r1 == 1 && done == 1) {
         SetTaskCountdown(t, 3, func_01B00800);

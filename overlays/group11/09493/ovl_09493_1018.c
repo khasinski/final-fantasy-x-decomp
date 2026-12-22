@@ -48,7 +48,7 @@ void ovl_09493_1018(void)
     s0->fF50[2] = 0.0f;
     s0->fF50[3] = 0.0f;
     s0->fF50[1] = s0->f5710;
-    func_01B03EE8(-1, s0->fD10, s0->fF50);
+    effect_target_make_scale_rot_mtx(-1, s0->fD10, s0->fF50);
     {
         u_long128 *dst = &s0->vD40;
         MMI_COPY_VEC_A3(dst, src);

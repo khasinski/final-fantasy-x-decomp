@@ -5,7 +5,7 @@ extern u8 D_01B0A2F8[];
 extern u8 *D_01B0A480;
 
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void func_01B06F08(void *a0, void *a1, void *a2);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void func_01B022D8(void *a0);
 
 void func_01B02708(void)
@@ -31,6 +31,6 @@ void func_01B02708(void)
     v1[1] = -24.0f;
     v1[2] = 0.0f;
     v1[3] = 1.0f;
-    func_01B06F08(v0, s1, v1);
+    vec3_add_rotated_offset(v0, s1, v1);
     func_01B022D8(s1);
 }

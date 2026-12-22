@@ -45,8 +45,8 @@ extern void *func_01B01258(int);
 extern float func_01B012E8(int);
 extern void func_01B01410(int, Vec4 *, int);
 extern void func_01B01F88(int);
-extern void func_01B02DF8(int, P8Motion *, const P8MotCmd *);
-extern int func_01B02EB0(P8Motion *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_set_map_color_mod(int);
 extern void effect_se_play(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -115,7 +115,7 @@ int ovl_09520_0bf8(void)
     effect_set_map_color_mod(1);
     func_01B01F88(-1);
     effect_se_play(res, 0, 64, 256);
-    func_01B02DF8(-1, &D_01B04AA8, D_01B007C0);
+    effect_motion_seq_init(-1, &D_01B04AA8, D_01B007C0);
     effect_task_enqueue(effect_task_alloc(func_01B00F68));
     effect_task_enqueue(effect_task_alloc(ovl_09520_0ed8));
     return 0;
@@ -123,7 +123,7 @@ int ovl_09520_0bf8(void)
 
 void ovl_09520_0ed8(P8Task *a0)
 {
-    int r = func_01B02EB0(&D_01B04AA8);
+    int r = effect_motion_seq_update(&D_01B04AA8);
     if (particle_mgr_update(&D_01B04B58, D_01B05064) == 1 && r == 1) {
         Ch_ClutDispose(func_01B01258(-1));
         a0->arg.value = 3;

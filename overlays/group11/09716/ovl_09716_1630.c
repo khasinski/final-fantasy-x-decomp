@@ -22,7 +22,7 @@ extern int D_01B07EC4;
 extern Obj9716 *D_01B07ED0;
 
 extern int func_01B07AB0(EffectScript *);
-extern int func_01B03D30(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
 extern void func_01B01778(void);
 extern void MsEffectTerminate(int);
@@ -33,7 +33,7 @@ void func_01B01630(void *a0)
 {
     Obj9716 *s1 = D_01B07ED0;
     int s0 = func_01B07AB0(&D_01B07E50);
-    func_01B03D30(&D_01B07EB0);
+    effect_motion_seq_update(&D_01B07EB0);
     if (s0 == 1) {
         s1->w5D0 = 1;
         effect_task_free(a0);

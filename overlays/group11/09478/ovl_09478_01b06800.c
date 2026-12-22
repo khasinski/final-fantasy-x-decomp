@@ -32,7 +32,7 @@ void func_01B06800(void)
         u_long128 *dst = (u_long128 *)(s0 + 0xC90);
         MMI_COPY_VEC_A3(dst, src);
     }
-    func_01B0A560(0, s2);
+    effect_target_make_scale_rot_mtx(0, s2);
     func_01B060C8();
     func_01B09AA8(0, 1);
 }

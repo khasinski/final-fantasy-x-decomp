@@ -76,7 +76,7 @@
       "D_01B08848": "0x01B08848",
       "D_01B08868": "0x01B08868",
       "func_01B00DC0": "0x01B00DC0",
-      "func_01B03910": "0x01B03910",
+      "effect_motion_seq_update": "0x01B03910",
       "effect_task_free": "0x01B044B0",
       "func_01B082A0": "0x01B082A0"
     }
@@ -113,7 +113,7 @@
       "D_01B08868": "0x01B08868",
       "func_01B01D48": "0x01B01D48",
       "func_01B01E70": "0x01B01E70",
-      "func_01B054C0": "0x01B054C0"
+      "vec3_dir_to_pitch_yaw": "0x01B054C0"
     }
   },
   {

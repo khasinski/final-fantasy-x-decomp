@@ -2,7 +2,7 @@
 
 /* Eased angle-triple track step (family F9, TU rank 89, file09206). */
 
-float func_01B089F8(float a, float b, float c, float d, float e, float t);
+float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
 float func_01B08A60(float x, float *tbl, int n, int stride);
 
 void func_01B0A2B0(EffectTrack *t, float out[3])
@@ -15,7 +15,7 @@ void func_01B0A2B0(EffectTrack *t, float out[3])
 
         t->pos += t->step;
         w = t->arg;
-        x = func_01B089F8(w[0], w[1], w[2], w[3], w[4], t->pos);
+        x = curve_blend_5pt(w[0], w[1], w[2], w[3], w[4], t->pos);
         out[0] = func_01B08A60(x, src, t->count, 3);
         out[1] = func_01B08A60(x, src + 1, t->count, 3);
         out[2] = func_01B08A60(x, src + 2, t->count, 3);

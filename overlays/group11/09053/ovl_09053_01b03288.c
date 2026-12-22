@@ -5,7 +5,7 @@
 extern int D_01B00788; /* Packed battle character id and kind. */
 extern int MsEffectCheckMotion(int);
 extern int Ch_GetWaitMotion(void *);
-extern void func_01B03520(P8Motion *, int);
+extern void effect_motion_seq_set_speed(P8Motion *, int);
 extern void Ch_MotionSetNextHokan(void *, int);
 extern void func_01B022C0(int);
 extern void MsEffectPlayEndMotion(int arg);
@@ -14,9 +14,9 @@ extern void Ch_ResetMotion(void *);
 extern void Ch_SetSequence(void *, int);
 extern void Ch_SetSysMotion(void *, int, int);
 extern int Ch_GetSeqFrame(void *);
-extern void func_01B03528(P8Motion *, int);
+extern void effect_motion_seq_end(P8Motion *, int);
 
-int func_01B03288(P8Motion *m)
+int effect_motion_seq_update(P8Motion *m)
 {
     int ready;
     const P8MotCmd *c;
@@ -47,7 +47,7 @@ int func_01B03288(P8Motion *m)
         c = &m->cmds[++m->pc];
         switch (c->cmd) {
         case -2:
-            func_01B03520(m, c->arg);
+            effect_motion_seq_set_speed(m, c->arg);
             continue;
         case -3:
             Ch_MotionSetNextHokan(m->handle.chr, 0);
@@ -85,23 +85,23 @@ int func_01B03288(P8Motion *m)
         }
         switch (c->arg) {
         case -1:
-            func_01B03528(m, 0);
+            effect_motion_seq_end(m, 0);
             break;
         case -2:
             m->wait = 0;
             m->timer = 0;
             break;
         case -3:
-            func_01B03528(m, 1);
+            effect_motion_seq_end(m, 1);
             break;
         case -4:
             m->done = 1;
             break;
         case -5:
-            func_01B03528(m, 3);
+            effect_motion_seq_end(m, 3);
             break;
         case -6:
-            func_01B03528(m, 2);
+            effect_motion_seq_end(m, 2);
             break;
         case -7:
             if (wait_val <= 0) {

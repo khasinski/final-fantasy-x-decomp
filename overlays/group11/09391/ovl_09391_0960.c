@@ -32,7 +32,7 @@ extern void fn_ovl_0b98(void);
 extern void fn_ovl_0bc8(void);
 extern int fn_ovl_0c60(int);
 extern void fn_ovl_1290(void);
-extern void fn_ovl_3298(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
 extern OvlTaskObj_09391_0960 *effect_task_alloc(void *);
 extern void effect_task_enqueue(OvlTaskObj_09391_0960 *);
@@ -74,7 +74,7 @@ int ovl_09391_0960(void)
     {
         int d = delay - 25;
         g_ovl_dat_04e0[0].arg = d;
-        fn_ovl_3298(-1, &g_ovl_6438, (d > 0) ? &g_ovl_dat_04e0[0] : &g_ovl_dat_04e0[1]);
+        effect_motion_seq_init(-1, &g_ovl_6438, (d > 0) ? &g_ovl_dat_04e0[0] : &g_ovl_dat_04e0[1]);
     }
     fn_ovl_5c50(g_ovl_6460, 1.0f, 0.5f, 8, 0);
     fn_ovl_5c50(g_ovl_6460 + 0x40, 0.5f, 1.0f, 16, delay + 20);

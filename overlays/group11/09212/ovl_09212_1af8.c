@@ -1,7 +1,7 @@
 #define SCENE D_01B0A8E8
 #define MODEL D_01B0A8EC
 #define GET_CHARACTER func_01B039E0
-#define SET_RANGE func_01B05528
+#define SET_RANGE effect_target_set_texture_base
 #define GET_MATRICES effect_copy_screen_camera_mtx
 #define INIT_RESOURCE func_01B07880
 #define UPDATE_COLOR func_01B01AF8

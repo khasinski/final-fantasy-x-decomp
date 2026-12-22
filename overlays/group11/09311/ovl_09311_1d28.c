@@ -6,7 +6,7 @@ extern void D_01B00BC0(P8Task *);
 extern P8Motion D_01B06598;
 extern u8 D_01B06728[];
 
-extern int func_01B04210(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_sound_seq_update(void *);
 extern void effect_vec_copy(void *, void *);
 extern int particle_mgr_update(void *, void *);
@@ -20,7 +20,7 @@ void ovl_09311_1d28(P8Task *task)
     func_01B02770(-1, pos, 0);
     effect_vec_copy(D_01B066D0, pos);
     effect_sound_seq_update(D_01B066D0);
-    a = func_01B04210(&D_01B06598);
+    a = effect_motion_seq_update(&D_01B06598);
     b = particle_mgr_update(D_01B06728, D_01B069D4);
     if (b == 1 && a == 1) {
         SetTaskCountdown(task, 3, D_01B00BC0);

@@ -40,10 +40,10 @@ void func_01B013C0(TargetMotion_09492 *s2)
         v3[2] = 0.0f;
         v3[3] = 0.0f;
         func_01B02A30(0, v4, 0);
-        func_01B06188(v3, v4, p3);
+        vec3_add_rotated_offset(v3, v4, p3);
         p3 = v4;
         func_01B02A30(0, v5, 0);
-        func_01B06188(v3, v5, p4);
+        vec3_add_rotated_offset(v3, v5, p4);
         p4 = v5;
     }
 
@@ -60,7 +60,7 @@ void func_01B013C0(TargetMotion_09492 *s2)
         float *a2 = pv1;
         float *a1 = v0;
         v1[3] = one;
-        func_01B06080(v3, a1, a2);
+        vec3_dir_to_pitch_yaw(v3, a1, a2);
         v3[0] = 0.0f;
         {
             float *p760 = s2->approach;
@@ -85,8 +85,8 @@ void func_01B013C0(TargetMotion_09492 *s2)
     }
 
     func_01B02A30(0, pv1, 0);
-    func_01B06080(v3, v0, pv1);
-    if (s2->targetRotation[1] <= func_01B06358(s2->targetRotation[1], v3[1])) {
+    vec3_dir_to_pitch_yaw(v3, v0, pv1);
+    if (s2->targetRotation[1] <= angle_unwrap_signed(s2->targetRotation[1], v3[1])) {
         s2->side = 0;
     } else {
         s2->side = 1;

@@ -57,8 +57,8 @@ extern double sqrt(double);
 extern s32 func_01B00FD0(int);
 extern void func_01B01220(int, Vec4 *, int);
 extern void func_01B017E0(int, int, float (*)[4]);
-extern void func_01B02C08(int, P8Motion *, const P8MotCmd *);
-extern int func_01B02CC0(P8Motion *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -114,7 +114,7 @@ int ovl_09216_0970(void)
         }
     }
 
-    func_01B02C08(-1, &D_01B04638, D_01B00530);
+    effect_motion_seq_init(-1, &D_01B04638, D_01B00530);
     effect_task_enqueue(effect_task_alloc(ovl_09216_0b98));
     return 0;
 }
@@ -123,7 +123,7 @@ void ovl_09216_0b98(P8Task *a0)
 {
     int r = particle_mgr_update(&D_01B05160, D_01B05404);
     ovl_09216_0c18();
-    if (func_01B02CC0(&D_01B04638) == 1 && r == 1) {
+    if (effect_motion_seq_update(&D_01B04638) == 1 && r == 1) {
         a0->arg.value = 3;
         a0->top->fn = D_01B00950;
     }

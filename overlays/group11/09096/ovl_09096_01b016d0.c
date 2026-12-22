@@ -7,13 +7,13 @@
 extern void *func_01B01BA0(int);
 struct Chr;
 extern void func_01B022A8(int, void *);
-extern void func_01B035A8(int, void *);
-extern void func_01B03608(void *);
+extern void effect_target_get_root_light_mtx(int, void *);
+extern void effect_get_light_color_mtx(void *);
 extern void func_01B00588(void *, void *, void *, void *, void *, void *, float, float);
 extern void func_01B01E88(int, void *);
 extern float func_01B01C30(int);
-extern float func_01B04A98(float, float, float, float);
-extern void func_01B04DE8(void *, void *, void *);
+extern float bezier_eval_quad(float, float, float, float);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B016D0(void)
 {
@@ -41,8 +41,8 @@ void func_01B01778(void)
 
     func_01B022A8(0, a);
     f1 = 1.0f;
-    func_01B035A8(0, b);
-    func_01B03608(c);
+    effect_target_get_root_light_mtx(0, b);
+    effect_get_light_color_mtx(c);
     col[0] = 80.0f;
     col[1] = 80.0f;
     col[2] = 220.0f;
@@ -75,7 +75,7 @@ void func_01B01898(void)
     v20[1] = func_01B01C30(0);
     v20[2] = 0.0f;
     z = v20[2];
-    f = func_01B04A98(z, 0.8f, z, (float)s0 / 50.0f);
+    f = bezier_eval_quad(z, 0.8f, z, (float)s0 / 50.0f);
     v10[0] = f;
     v10[1] = z;
     v10[2] = z;
@@ -83,6 +83,6 @@ void func_01B01898(void)
     if (D_01B05544 & 1) {
         v10[0] = -f;
     }
-    func_01B04DE8(v20, v00, v10);
+    vec3_add_rotated_offset(v20, v00, v10);
     func_01B01E88(0, v00);
 }

@@ -6,7 +6,7 @@
 #include "externs.h"
 
 
-void func_01B05388(int a0, void *a1, void *a2);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void sceVu0UnitMatrix(void *a0);
 void sceVu0RotMatrixY(void *a0, void *a1, float a2);
 void sceVu0MulMatrix(void *a0, void *a1, void *a2);
@@ -31,7 +31,7 @@ void func_01B028B0(void)
     *(float *)(s0 + 0xAF8) -= *(float *)(s0 + 0xAE8);
     *(float *)(s0 + 0xAB0) = *(float *)(s0 + 0xAF0) + op_random(0.1f);
     *(float *)(s0 + 0xAB8) = *(float *)(s0 + 0xAF8) + op_random(0.1f);
-    func_01B05388(-1, s1, s0 + 0xAA0);
+    effect_target_make_scale_rot_mtx(-1, s1, s0 + 0xAA0);
     p = (float *)(s0 + 0xAE4);
     {
         float step = 0.062831856f;
@@ -92,7 +92,7 @@ void func_01B02A98(void)
     *(float *)(s3 + 0xAE4) = 15.0f;
     *(float *)(s3 + 0xAF4) = 0.75f;
     *(float *)(s3 + 0xAA4) = scene->set.yaw;
-    func_01B05388(-1, s3 + 0x9C0, s3 + 0xAA0);
+    effect_target_make_scale_rot_mtx(-1, s3 + 0x9C0, s3 + 0xAA0);
     {
         u8 *dst = s3 + 0xAB0;
         MMI_COPY_VEC_A3(dst, s2);

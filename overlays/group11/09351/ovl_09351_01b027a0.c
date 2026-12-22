@@ -10,7 +10,7 @@ extern u8 D_01B0D6B8[];
 extern void D_01B02788(ParticleModel *);
 
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
-extern float func_01B09638(float a0, float a1, float a2, float a3, float a4);
+extern float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
 extern void particle_mgr_free(void *a0, void *a1);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
@@ -44,9 +44,9 @@ void func_01B02860(P8Task *a0)
         if (beam->progress > 1.0f) {
             beam->progress = 1.0f;
         }
-        v00[0] = func_01B09638(beam->control[0][0], beam->control[1][0], beam->control[2][0], beam->control[3][0], beam->progress);
-        v00[1] = func_01B09638(beam->control[0][1], beam->control[1][1], beam->control[2][1], beam->control[3][1], beam->progress);
-        v00[2] = func_01B09638(beam->control[0][2], beam->control[1][2], beam->control[2][2], beam->control[3][2], beam->progress);
+        v00[0] = bezier_eval_cubic(beam->control[0][0], beam->control[1][0], beam->control[2][0], beam->control[3][0], beam->progress);
+        v00[1] = bezier_eval_cubic(beam->control[0][1], beam->control[1][1], beam->control[2][1], beam->control[3][1], beam->progress);
+        v00[2] = bezier_eval_cubic(beam->control[0][2], beam->control[1][2], beam->control[2][2], beam->control[3][2], beam->progress);
         v00[3] = 1.0f;
         COPY_VEC(beam->model.position, v00);
         if (beam->remaining == 0) {

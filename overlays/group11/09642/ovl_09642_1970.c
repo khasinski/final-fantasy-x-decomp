@@ -9,7 +9,7 @@ extern Scene9642 *D_01B09148;
 
 extern void func_01B02578(int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void func_01B05830(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B05DC0(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08638(void);
 
@@ -28,7 +28,7 @@ void func_01B01970(void)
     v1.y = 0.0f;
     v1.z = 0.0f;
     v1.w = 1.0f;
-    func_01B05830(&v0, &w->poses[2].position.v, &v1);
+    vec3_add_rotated_offset(&v0, &w->poses[2].position.v, &v1);
 
     if (w->emissionFrames > 0) {
         ShapeAnimation **ptr;

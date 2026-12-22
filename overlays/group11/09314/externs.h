@@ -8,7 +8,7 @@ extern float func_01B01AB0(int);
 extern void func_01B01BD8(int, void *, int);
 extern void func_01B02EE8(int, int, int);
 extern void effect_task_free(void *);
-extern void func_01B05330(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B058C0(void *, void *);
 
 #endif /* OVL_09314_EXTERNS_H */

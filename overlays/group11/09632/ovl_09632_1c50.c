@@ -28,7 +28,7 @@ extern void func_01B03818(int);
 extern void func_01B038D0(int);
 extern void func_01B03C80(int, void *);
 extern void func_01B04058(int);
-extern void func_01B04750(void *, int);
+extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
 extern void func_01B06D68(int);
 extern void func_01B06EA8(void);
@@ -52,7 +52,7 @@ void func_01B01CC0(void)
     Ch_Dispose(func_01B02858(1));
     func_01B04058(0x3016);
     func_01B03C80(-1, 0);
-    func_01B04750(D_01B09660, 0);
+    effect_motion_seq_end(D_01B09660, 0);
     func_01B03818(1);
     func_01B038D0(1);
     func_01B036D8(-1, 1);

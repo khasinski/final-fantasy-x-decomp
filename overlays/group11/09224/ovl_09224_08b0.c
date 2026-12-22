@@ -22,10 +22,10 @@ extern void D_01B00BB8(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01260(s32, void *, s32);
 extern float func_01B01138(s32);
-extern void func_01B048B0(void *, void *, void *);
-extern void func_01B049B8(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B05128(AnimatedTrail *, ShapeAnimation *, EffectVec *);
-extern void func_01B02C48(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void func_01B055B8(FlightParticle *, s32);
 
 s32 ovl_09224_08b0(void)
@@ -58,12 +58,12 @@ s32 ovl_09224_08b0(void)
     s0->attachment = D_01B05FF0;
 
     func_01B01260(0, &v10, 1);
-    func_01B048B0(&v00, &s0->trans.f, &v10);
+    vec3_dir_to_pitch_yaw(&v00, &s0->trans.f, &v10);
     v00.x = 0.0f;
     v20.x = -0.5f;
     v20.y = 0.0f;
     v20.z = -10.5f;
-    func_01B049B8(&v00, &s0->trans.f, &v20);
+    vec3_add_rotated_offset(&v00, &s0->trans.f, &v20);
 
     w = &D_01B05D50;
     {
@@ -90,7 +90,7 @@ s32 ovl_09224_08b0(void)
     func_01B05A10(w, 8.0f);
 
     D_01B06074 = 0;
-    func_01B02C48(-1, &D_01B05D28, D_01B00418);
+    effect_motion_seq_init(-1, &D_01B05D28, D_01B00418);
     n = effect_task_alloc(D_01B00B88);
     n->group = 1;
     effect_task_enqueue(n);

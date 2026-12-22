@@ -2866,7 +2866,7 @@
     "functions": 1,
     "discovered_code_bytes": 52,
     "syms": {
-      "fn_op_2988": "0x01B02988"
+      "effect_motion_seq_init_sys": "0x01B02988"
     },
     "cflags": [
       "-O2"
@@ -2877,7 +2877,7 @@
         "text_start": "0x01B0AB38",
         "text_end": "0x01B0AB6C",
         "syms": {
-          "fn_op_2988": "0x01B06FB8"
+          "effect_motion_seq_init_sys": "0x01B06FB8"
         }
       },
       {
@@ -2885,7 +2885,7 @@
         "text_start": "0x01B0A300",
         "text_end": "0x01B0A334",
         "syms": {
-          "fn_op_2988": "0x01B06780"
+          "effect_motion_seq_init_sys": "0x01B06780"
         }
       },
       {
@@ -2893,7 +2893,7 @@
         "text_start": "0x01B09170",
         "text_end": "0x01B091A4",
         "syms": {
-          "fn_op_2988": "0x01B055F0"
+          "effect_motion_seq_init_sys": "0x01B055F0"
         }
       },
       {
@@ -2901,7 +2901,7 @@
         "text_start": "0x01B06470",
         "text_end": "0x01B064A4",
         "syms": {
-          "fn_op_2988": "0x01B02FA0"
+          "effect_motion_seq_init_sys": "0x01B02FA0"
         }
       },
       {
@@ -2909,7 +2909,7 @@
         "text_start": "0x01B071B0",
         "text_end": "0x01B071E4",
         "syms": {
-          "fn_op_2988": "0x01B03630"
+          "effect_motion_seq_init_sys": "0x01B03630"
         }
       },
       {
@@ -2917,7 +2917,7 @@
         "text_start": "0x01B05BD0",
         "text_end": "0x01B05C04",
         "syms": {
-          "fn_op_2988": "0x01B030C8"
+          "effect_motion_seq_init_sys": "0x01B030C8"
         }
       },
       {
@@ -2925,7 +2925,7 @@
         "text_start": "0x01B08F68",
         "text_end": "0x01B08F9C",
         "syms": {
-          "fn_op_2988": "0x01B053E8"
+          "effect_motion_seq_init_sys": "0x01B053E8"
         }
       },
       {
@@ -2933,7 +2933,7 @@
         "text_start": "0x01B0B7D0",
         "text_end": "0x01B0B804",
         "syms": {
-          "fn_op_2988": "0x01B07C50"
+          "effect_motion_seq_init_sys": "0x01B07C50"
         }
       },
       {
@@ -2941,7 +2941,7 @@
         "text_start": "0x01B06F80",
         "text_end": "0x01B06FB4",
         "syms": {
-          "fn_op_2988": "0x01B03400"
+          "effect_motion_seq_init_sys": "0x01B03400"
         }
       },
       {
@@ -2949,7 +2949,7 @@
         "text_start": "0x01B081E0",
         "text_end": "0x01B08214",
         "syms": {
-          "fn_op_2988": "0x01B04D10"
+          "effect_motion_seq_init_sys": "0x01B04D10"
         }
       },
       {
@@ -2957,7 +2957,7 @@
         "text_start": "0x01B06BC8",
         "text_end": "0x01B06BFC",
         "syms": {
-          "fn_op_2988": "0x01B036F8"
+          "effect_motion_seq_init_sys": "0x01B036F8"
         }
       },
       {
@@ -2965,7 +2965,7 @@
         "text_start": "0x01B07C50",
         "text_end": "0x01B07C84",
         "syms": {
-          "fn_op_2988": "0x01B040D0"
+          "effect_motion_seq_init_sys": "0x01B040D0"
         }
       },
       {
@@ -2973,7 +2973,7 @@
         "text_start": "0x01B06A90",
         "text_end": "0x01B06AC4",
         "syms": {
-          "fn_op_2988": "0x01B035C0"
+          "effect_motion_seq_init_sys": "0x01B035C0"
         }
       },
       {
@@ -2981,7 +2981,7 @@
         "text_start": "0x01B085F8",
         "text_end": "0x01B0862C",
         "syms": {
-          "fn_op_2988": "0x01B05128"
+          "effect_motion_seq_init_sys": "0x01B05128"
         }
       },
       {
@@ -2989,7 +2989,7 @@
         "text_start": "0x01B06BC0",
         "text_end": "0x01B06BF4",
         "syms": {
-          "fn_op_2988": "0x01B03040"
+          "effect_motion_seq_init_sys": "0x01B03040"
         }
       },
       {
@@ -2997,7 +2997,7 @@
         "text_start": "0x01B05D48",
         "text_end": "0x01B05D7C",
         "syms": {
-          "fn_op_2988": "0x01B02878"
+          "effect_motion_seq_init_sys": "0x01B02878"
         }
       },
       {
@@ -3005,7 +3005,7 @@
         "text_start": "0x01B05E58",
         "text_end": "0x01B05E8C",
         "syms": {
-          "fn_op_2988": "0x01B02988"
+          "effect_motion_seq_init_sys": "0x01B02988"
         }
       },
       {
@@ -3013,7 +3013,7 @@
         "text_start": "0x01B067E0",
         "text_end": "0x01B06814",
         "syms": {
-          "fn_op_2988": "0x01B03310"
+          "effect_motion_seq_init_sys": "0x01B03310"
         }
       },
       {
@@ -3021,7 +3021,7 @@
         "text_start": "0x01B081B0",
         "text_end": "0x01B081E4",
         "syms": {
-          "fn_op_2988": "0x01B04630"
+          "effect_motion_seq_init_sys": "0x01B04630"
         }
       },
       {
@@ -3029,7 +3029,7 @@
         "text_start": "0x01B08200",
         "text_end": "0x01B08234",
         "syms": {
-          "fn_op_2988": "0x01B04680"
+          "effect_motion_seq_init_sys": "0x01B04680"
         }
       },
       {
@@ -3037,7 +3037,7 @@
         "text_start": "0x01B090A0",
         "text_end": "0x01B090D4",
         "syms": {
-          "fn_op_2988": "0x01B05520"
+          "effect_motion_seq_init_sys": "0x01B05520"
         }
       },
       {
@@ -3045,7 +3045,7 @@
         "text_start": "0x01B07D20",
         "text_end": "0x01B07D54",
         "syms": {
-          "fn_op_2988": "0x01B041A0"
+          "effect_motion_seq_init_sys": "0x01B041A0"
         }
       },
       {
@@ -3053,7 +3053,7 @@
         "text_start": "0x01B07048",
         "text_end": "0x01B0707C",
         "syms": {
-          "fn_op_2988": "0x01B03B78"
+          "effect_motion_seq_init_sys": "0x01B03B78"
         }
       },
       {
@@ -3061,7 +3061,7 @@
         "text_start": "0x01B08E68",
         "text_end": "0x01B08E9C",
         "syms": {
-          "fn_op_2988": "0x01B052E8"
+          "effect_motion_seq_init_sys": "0x01B052E8"
         }
       },
       {
@@ -3069,7 +3069,7 @@
         "text_start": "0x01B08250",
         "text_end": "0x01B08284",
         "syms": {
-          "fn_op_2988": "0x01B04D80"
+          "effect_motion_seq_init_sys": "0x01B04D80"
         }
       },
       {
@@ -3077,7 +3077,7 @@
         "text_start": "0x01B08D88",
         "text_end": "0x01B08DBC",
         "syms": {
-          "fn_op_2988": "0x01B05208"
+          "effect_motion_seq_init_sys": "0x01B05208"
         }
       },
       {
@@ -3085,7 +3085,7 @@
         "text_start": "0x01B08F80",
         "text_end": "0x01B08FB4",
         "syms": {
-          "fn_op_2988": "0x01B05400"
+          "effect_motion_seq_init_sys": "0x01B05400"
         }
       },
       {
@@ -3093,7 +3093,7 @@
         "text_start": "0x01B079A8",
         "text_end": "0x01B079DC",
         "syms": {
-          "fn_op_2988": "0x01B038C8"
+          "effect_motion_seq_init_sys": "0x01B038C8"
         }
       },
       {
@@ -3101,7 +3101,7 @@
         "text_start": "0x01B0E8A8",
         "text_end": "0x01B0E8DC",
         "syms": {
-          "fn_op_2988": "0x01B0A7C8"
+          "effect_motion_seq_init_sys": "0x01B0A7C8"
         }
       },
       {
@@ -3109,7 +3109,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3117,7 +3117,7 @@
         "text_start": "0x01B06570",
         "text_end": "0x01B065A4",
         "syms": {
-          "fn_op_2988": "0x01B030A0"
+          "effect_motion_seq_init_sys": "0x01B030A0"
         }
       },
       {
@@ -3125,7 +3125,7 @@
         "text_start": "0x01B08008",
         "text_end": "0x01B0803C",
         "syms": {
-          "fn_op_2988": "0x01B04488"
+          "effect_motion_seq_init_sys": "0x01B04488"
         }
       },
       {
@@ -3133,7 +3133,7 @@
         "text_start": "0x01B07CD0",
         "text_end": "0x01B07D04",
         "syms": {
-          "fn_op_2988": "0x01B04150"
+          "effect_motion_seq_init_sys": "0x01B04150"
         }
       },
       {
@@ -3141,7 +3141,7 @@
         "text_start": "0x01B08DC0",
         "text_end": "0x01B08DF4",
         "syms": {
-          "fn_op_2988": "0x01B05240"
+          "effect_motion_seq_init_sys": "0x01B05240"
         }
       },
       {
@@ -3149,7 +3149,7 @@
         "text_start": "0x01B07318",
         "text_end": "0x01B0734C",
         "syms": {
-          "fn_op_2988": "0x01B03E48"
+          "effect_motion_seq_init_sys": "0x01B03E48"
         }
       },
       {
@@ -3157,7 +3157,7 @@
         "text_start": "0x01B05F68",
         "text_end": "0x01B05F9C",
         "syms": {
-          "fn_op_2988": "0x01B02A98"
+          "effect_motion_seq_init_sys": "0x01B02A98"
         }
       },
       {
@@ -3165,7 +3165,7 @@
         "text_start": "0x01B05F98",
         "text_end": "0x01B05FCC",
         "syms": {
-          "fn_op_2988": "0x01B02AC8"
+          "effect_motion_seq_init_sys": "0x01B02AC8"
         }
       },
       {
@@ -3173,7 +3173,7 @@
         "text_start": "0x01B09238",
         "text_end": "0x01B0926C",
         "syms": {
-          "fn_op_2988": "0x01B056B8"
+          "effect_motion_seq_init_sys": "0x01B056B8"
         }
       },
       {
@@ -3181,7 +3181,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3189,7 +3189,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3197,7 +3197,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3205,7 +3205,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3213,7 +3213,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3221,7 +3221,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3229,7 +3229,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3237,7 +3237,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3245,7 +3245,7 @@
         "text_start": "0x01B0A0C8",
         "text_end": "0x01B0A0FC",
         "syms": {
-          "fn_op_2988": "0x01B06478"
+          "effect_motion_seq_init_sys": "0x01B06478"
         }
       },
       {
@@ -3253,7 +3253,7 @@
         "text_start": "0x01B09FA8",
         "text_end": "0x01B09FDC",
         "syms": {
-          "fn_op_2988": "0x01B06428"
+          "effect_motion_seq_init_sys": "0x01B06428"
         }
       },
       {
@@ -3261,7 +3261,7 @@
         "text_start": "0x01B0CD48",
         "text_end": "0x01B0CD7C",
         "syms": {
-          "fn_op_2988": "0x01B09050"
+          "effect_motion_seq_init_sys": "0x01B09050"
         }
       },
       {
@@ -3269,7 +3269,7 @@
         "text_start": "0x01B08968",
         "text_end": "0x01B0899C",
         "syms": {
-          "fn_op_2988": "0x01B04DE8"
+          "effect_motion_seq_init_sys": "0x01B04DE8"
         }
       },
       {
@@ -3277,7 +3277,7 @@
         "text_start": "0x01B0A380",
         "text_end": "0x01B0A3B4",
         "syms": {
-          "fn_op_2988": "0x01B06800"
+          "effect_motion_seq_init_sys": "0x01B06800"
         }
       },
       {
@@ -3285,7 +3285,7 @@
         "text_start": "0x01B08F20",
         "text_end": "0x01B08F54",
         "syms": {
-          "fn_op_2988": "0x01B053A0"
+          "effect_motion_seq_init_sys": "0x01B053A0"
         }
       },
       {
@@ -3293,7 +3293,7 @@
         "text_start": "0x01B07FE8",
         "text_end": "0x01B0801C",
         "syms": {
-          "fn_op_2988": "0x01B04468"
+          "effect_motion_seq_init_sys": "0x01B04468"
         }
       },
       {
@@ -3301,7 +3301,7 @@
         "text_start": "0x01B088C0",
         "text_end": "0x01B088F4",
         "syms": {
-          "fn_op_2988": "0x01B04D40"
+          "effect_motion_seq_init_sys": "0x01B04D40"
         }
       },
       {
@@ -3309,7 +3309,7 @@
         "text_start": "0x01B06880",
         "text_end": "0x01B068B4",
         "syms": {
-          "fn_op_2988": "0x01B033B0"
+          "effect_motion_seq_init_sys": "0x01B033B0"
         }
       },
       {
@@ -3317,7 +3317,7 @@
         "text_start": "0x01B06DA0",
         "text_end": "0x01B06DD4",
         "syms": {
-          "fn_op_2988": "0x01B03220"
+          "effect_motion_seq_init_sys": "0x01B03220"
         }
       },
       {
@@ -3325,7 +3325,7 @@
         "text_start": "0x01B076B0",
         "text_end": "0x01B076E4",
         "syms": {
-          "fn_op_2988": "0x01B03B30"
+          "effect_motion_seq_init_sys": "0x01B03B30"
         }
       },
       {
@@ -3333,7 +3333,7 @@
         "text_start": "0x01B081C8",
         "text_end": "0x01B081FC",
         "syms": {
-          "fn_op_2988": "0x01B04648"
+          "effect_motion_seq_init_sys": "0x01B04648"
         }
       },
       {
@@ -3341,7 +3341,7 @@
         "text_start": "0x01B073D8",
         "text_end": "0x01B0740C",
         "syms": {
-          "fn_op_2988": "0x01B03858"
+          "effect_motion_seq_init_sys": "0x01B03858"
         }
       },
       {
@@ -3349,7 +3349,7 @@
         "text_start": "0x01B07EF0",
         "text_end": "0x01B07F24",
         "syms": {
-          "fn_op_2988": "0x01B04370"
+          "effect_motion_seq_init_sys": "0x01B04370"
         }
       },
       {
@@ -3357,7 +3357,7 @@
         "text_start": "0x01B09670",
         "text_end": "0x01B096A4",
         "syms": {
-          "fn_op_2988": "0x01B05AF0"
+          "effect_motion_seq_init_sys": "0x01B05AF0"
         }
       },
       {
@@ -3365,7 +3365,7 @@
         "text_start": "0x01B08EB8",
         "text_end": "0x01B08EEC",
         "syms": {
-          "fn_op_2988": "0x01B05338"
+          "effect_motion_seq_init_sys": "0x01B05338"
         }
       },
       {
@@ -3373,7 +3373,7 @@
         "text_start": "0x01B0C0D8",
         "text_end": "0x01B0C10C",
         "syms": {
-          "fn_op_2988": "0x01B07FF8"
+          "effect_motion_seq_init_sys": "0x01B07FF8"
         }
       },
       {
@@ -3381,7 +3381,7 @@
         "text_start": "0x01B08DA0",
         "text_end": "0x01B08DD4",
         "syms": {
-          "fn_op_2988": "0x01B05220"
+          "effect_motion_seq_init_sys": "0x01B05220"
         }
       },
       {
@@ -3389,7 +3389,7 @@
         "text_start": "0x01B05F58",
         "text_end": "0x01B05F8C",
         "syms": {
-          "fn_op_2988": "0x01B02A88"
+          "effect_motion_seq_init_sys": "0x01B02A88"
         }
       },
       {
@@ -3397,7 +3397,7 @@
         "text_start": "0x01B0CA78",
         "text_end": "0x01B0CAAC",
         "syms": {
-          "fn_op_2988": "0x01B08D80"
+          "effect_motion_seq_init_sys": "0x01B08D80"
         }
       },
       {
@@ -3405,7 +3405,7 @@
         "text_start": "0x01B05FB0",
         "text_end": "0x01B05FE4",
         "syms": {
-          "fn_op_2988": "0x01B02AE0"
+          "effect_motion_seq_init_sys": "0x01B02AE0"
         }
       },
       {
@@ -3413,7 +3413,7 @@
         "text_start": "0x01B071B8",
         "text_end": "0x01B071EC",
         "syms": {
-          "fn_op_2988": "0x01B03CE8"
+          "effect_motion_seq_init_sys": "0x01B03CE8"
         }
       },
       {
@@ -3421,7 +3421,7 @@
         "text_start": "0x01B07F40",
         "text_end": "0x01B07F74",
         "syms": {
-          "fn_op_2988": "0x01B043C0"
+          "effect_motion_seq_init_sys": "0x01B043C0"
         }
       },
       {
@@ -3429,7 +3429,7 @@
         "text_start": "0x01B06878",
         "text_end": "0x01B068AC",
         "syms": {
-          "fn_op_2988": "0x01B02CF8"
+          "effect_motion_seq_init_sys": "0x01B02CF8"
         }
       },
       {
@@ -3437,7 +3437,7 @@
         "text_start": "0x01B06190",
         "text_end": "0x01B061C4",
         "syms": {
-          "fn_op_2988": "0x01B02CC0"
+          "effect_motion_seq_init_sys": "0x01B02CC0"
         }
       },
       {
@@ -3445,7 +3445,7 @@
         "text_start": "0x01B0CD48",
         "text_end": "0x01B0CD7C",
         "syms": {
-          "fn_op_2988": "0x01B09050"
+          "effect_motion_seq_init_sys": "0x01B09050"
         }
       },
       {
@@ -3453,7 +3453,7 @@
         "text_start": "0x01B0CA78",
         "text_end": "0x01B0CAAC",
         "syms": {
-          "fn_op_2988": "0x01B08D80"
+          "effect_motion_seq_init_sys": "0x01B08D80"
         }
       },
       {
@@ -3461,7 +3461,7 @@
         "text_start": "0x01B0CD48",
         "text_end": "0x01B0CD7C",
         "syms": {
-          "fn_op_2988": "0x01B09050"
+          "effect_motion_seq_init_sys": "0x01B09050"
         }
       },
       {
@@ -3469,7 +3469,7 @@
         "text_start": "0x01B0CA78",
         "text_end": "0x01B0CAAC",
         "syms": {
-          "fn_op_2988": "0x01B08D80"
+          "effect_motion_seq_init_sys": "0x01B08D80"
         }
       },
       {
@@ -3477,7 +3477,7 @@
         "text_start": "0x01B0CD48",
         "text_end": "0x01B0CD7C",
         "syms": {
-          "fn_op_2988": "0x01B09050"
+          "effect_motion_seq_init_sys": "0x01B09050"
         }
       },
       {
@@ -3485,7 +3485,7 @@
         "text_start": "0x01B0CA78",
         "text_end": "0x01B0CAAC",
         "syms": {
-          "fn_op_2988": "0x01B08D80"
+          "effect_motion_seq_init_sys": "0x01B08D80"
         }
       },
       {
@@ -3493,7 +3493,7 @@
         "text_start": "0x01B0CD48",
         "text_end": "0x01B0CD7C",
         "syms": {
-          "fn_op_2988": "0x01B09050"
+          "effect_motion_seq_init_sys": "0x01B09050"
         }
       },
       {
@@ -3501,7 +3501,7 @@
         "text_start": "0x01B0CA78",
         "text_end": "0x01B0CAAC",
         "syms": {
-          "fn_op_2988": "0x01B08D80"
+          "effect_motion_seq_init_sys": "0x01B08D80"
         }
       },
       {
@@ -3509,7 +3509,7 @@
         "text_start": "0x01B05FB0",
         "text_end": "0x01B05FE4",
         "syms": {
-          "fn_op_2988": "0x01B02AE0"
+          "effect_motion_seq_init_sys": "0x01B02AE0"
         }
       }
     ]

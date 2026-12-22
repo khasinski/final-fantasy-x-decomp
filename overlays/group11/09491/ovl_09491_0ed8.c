@@ -39,10 +39,10 @@ extern u8 g_6b0[];
 extern u8 effect_apply_damage_all[];
 
 extern float ovl_get_dist(int);
-extern void ovl_cam_set(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void *ovl_get_se(int);
 extern void ovl_fade(void *, int, int, float, float);
-extern float ovl_bezier(float, float, float, float, float, float);
+extern float curve_blend_5pt(float, float, float, float, float, float);
 extern void ovl_set_pos(int, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_sound_seq_init(void *, void *, void *);
@@ -61,7 +61,7 @@ void ovl_09491_0ed8(void)
     v1[0] = 0.0f;
     v1[1] = 0.0f;
     v1[2] = ovl_get_dist(0) + 3.0f;
-    ovl_cam_set(v0, &w->pos600, v1);
+    vec3_add_rotated_offset(v0, &w->pos600, v1);
 
     {
         /* DEBT(REG): Use a0 for the first position copy. */
@@ -94,7 +94,7 @@ void ovl_09491_0fd0(void)
     p620 = (float *)&w->pos620;
     for (i = 0; i < 3; i++) {
         float d = p620[i] - p610[i];
-        pos[i] = p610[i] + ovl_bezier(d, d * 0.9f, d * 0.2f, d * 0.05f, 0.0f, t);
+        pos[i] = p610[i] + curve_blend_5pt(d, d * 0.9f, d * 0.2f, d * 0.05f, 0.0f, t);
     }
     ovl_set_pos(-1, pos);
 }

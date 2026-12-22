@@ -14,7 +14,7 @@ extern u8 D_01B0B6C0[];
 extern void func_01B01C98(int, void *, int);
 extern void func_01B01610(void);
 extern void func_01B05278(P8SoundFollower *, void *, int *, int);
-extern void func_01B03680(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B01488(P8Task *);
@@ -42,7 +42,7 @@ int ovl_09108_1378(void)
     } else {
         D_01B05488 = val + 0xF;
     }
-    func_01B03680(-1, &D_01B053E8, D_01B00088);
+    effect_motion_seq_init(-1, &D_01B053E8, D_01B00088);
     effect_task_enqueue(effect_task_alloc(func_01B01488));
     return 0;
 }

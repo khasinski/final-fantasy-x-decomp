@@ -40,10 +40,10 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B08100(void *);
 extern int func_01B07C10(EffectScript *);
-extern int func_01B03E90(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B04130(P8Motion *, int);
+extern void effect_motion_seq_end(P8Motion *, int);
 extern void func_01B082A8(void *);
 
 void func_01B01720(P8Task *a0);
@@ -86,7 +86,7 @@ void func_01B01720(P8Task *a0)
 {
     Obj9517 *s1 = D_01B087B0;
     int s0 = func_01B07C10(&D_01B08730);
-    int v1 = func_01B03E90(&D_01B08790);
+    int v1 = effect_motion_seq_update(&D_01B08790);
 
     if (s0 == 1 && v1 == 1) {
         s1->w664 = 1;
@@ -124,6 +124,6 @@ void func_01B01868(void)
 {
     Obj9517 *s0 = D_01B087B0;
 
-    func_01B04130(&D_01B08790, 0);
+    effect_motion_seq_end(&D_01B08790, 0);
     func_01B082A8(s0->sub390);
 }

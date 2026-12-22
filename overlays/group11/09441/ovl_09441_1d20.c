@@ -28,7 +28,7 @@ void func_01B01D20(void) {
     v2[1] = 0.0f;
     v2[2] = 130.0f;
     v2[3] = 1.0f;
-    func_01B06A80(v1, s->objects[0].trans.f, v2);
+    vec3_add_rotated_offset(v1, s->objects[0].trans.f, v2);
 
     s->objects[0].on_tick = 0;
     copy_vec(s->destination, s->objects[0].trans.f);
@@ -42,7 +42,7 @@ void func_01B01D20(void) {
         float *a1 = v0;
         v2[0] = 0.0f;
         v2[1] = 0.0f;
-        func_01B06A80(v1, a1, v2);
+        vec3_add_rotated_offset(v1, a1, v2);
     }
     func_01B03458(-1, v0);
 }

@@ -9,7 +9,7 @@ extern void *func_01B01F20(int);
 extern void func_01B02F98(int);
 extern void func_01B03348(int, int);
 extern void func_01B03720(int);
-extern void func_01B03E18(void *, int);
+extern void effect_motion_seq_end(void *, int);
 extern void func_01B06570(void);
 
 void func_01B013C8(void)
@@ -20,8 +20,8 @@ void func_01B013C8(void)
     func_01B03720(0x3013);
     func_01B03348(0, 0);
     func_01B03348(-1, 0);
-    func_01B03E18(D_01B090E8, 0);
-    func_01B03E18(D_01B09108, 0);
+    effect_motion_seq_end(D_01B090E8, 0);
+    effect_motion_seq_end(D_01B09108, 0);
     func_01B02DA0(0, 1);
     func_01B02DA0(-1, 1);
     func_01B031C8(-1, 0);

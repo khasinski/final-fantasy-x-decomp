@@ -45,7 +45,7 @@ TaskObj *effect_task_alloc(void (*fn)(TaskObj *));
 void effect_task_enqueue(TaskObj *t);
 void effect_task_free(TaskObj *t);
 void func_01B0C598(BlurObj *obj);
-float func_01B08968(float a0, float a1, float a2, float a3);
+float bezier_eval_quad(float a0, float a1, float a2, float a3);
 
 void func_01B0C2A0(TaskObj *t);
 
@@ -105,7 +105,7 @@ void func_01B0C2A0(TaskObj *t)
 
     f21 = (float)s1->w114;
     f20 = (float)s1->w118;
-    sc = func_01B08968(s1->fF8, s1->fFC, s1->f100, (float)(s1->w104 - s1->w108) / (float)s1->w104);
+    sc = bezier_eval_quad(s1->fF8, s1->fFC, s1->f100, (float)(s1->w104 - s1->w108) / (float)s1->w104);
 
     p->q = 0;
     p->d[0] = 0x602B400000008001ULL;

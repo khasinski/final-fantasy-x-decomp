@@ -6,7 +6,7 @@ extern u8 g_sym_0aa8[];
 
 extern void *g_fn_7ba8(int);
 extern void g_fn_7810(int, void *);
-extern void g_fn_7d90(int, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void g_fn_72d8(int, int);
 
 void func_01B04A48(void)
@@ -31,7 +31,7 @@ void func_01B04A48(void)
         st = st + 0xC90;
         MMI_COPY_VEC_A3(st, src2);
     }
-    g_fn_7d90(0, p, dst);
+    effect_target_make_scale_rot_mtx(0, p, dst);
     g_fn_72d8(0, 1);
 }
 

@@ -41,7 +41,7 @@ extern P8Motion D_01B09228;
 extern void func_01B01790(Sub2358 *);
 extern int func_01B02988(int);
 extern void func_01B02BD8(int, void *, int);
-extern void func_01B045C0(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_vibrate_stream_play(void *, int, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
@@ -57,7 +57,7 @@ void func_01B02358(Sub2358 *s)
     u8 *sub;
 
     func_01B01790(s);
-    ang = func_01B06500(s->v720[1], s->v730[1]);
+    ang = angle_unwrap_signed(s->v720[1], s->v730[1]);
     if (flag == 0) {
         if (s->v720[1] <= ang) {
             tbl = D_01B00660;
@@ -71,7 +71,7 @@ void func_01B02358(Sub2358 *s)
             tbl = D_01B006A8;
         }
     }
-    func_01B045C0(-1, &D_01B09228, tbl);
+    effect_motion_seq_init(-1, &D_01B09228, tbl);
 
     scale = (op_random(0.2f) + 1.0f) * 0.35f;
     idx = s->f958 - 1;

@@ -3,7 +3,7 @@
 
 extern Scene9478 *D_01B102F0;
 
-extern void func_01B0A560(int, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *);
 extern void effect_task_free(void *);
 
 void func_01B07348(void)
@@ -24,7 +24,7 @@ void func_01B07348(void)
         /* DEBT(ORDER): Form both vector addresses before the quadword load. */
         MMI_COPY_VEC_A3(dst, src);
     }
-    func_01B0A560(0, s0->scene.transforms[1].r);
+    effect_target_make_scale_rot_mtx(0, s0->scene.transforms[1].r);
     p = s0->scene.poseTask;
     if (p != 0) {
         effect_task_free(p);

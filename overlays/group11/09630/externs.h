@@ -5,7 +5,7 @@
 extern int D_01B0BF40;
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B11810;
-extern void func_01B06598(int, void *, void *);
-extern void func_01B08500(void *, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 #endif /* OVL_09630_EXTERNS_H */

@@ -46,13 +46,13 @@ extern u8 D_01B071E0[];
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern float func_01B01540(s32);
 extern void func_01B01668(s32, void *, s32);
-extern void func_01B04DC0(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B00FD0(void *);
 extern void func_01B00F60(void *);
 extern void func_01B00DF0(void *);
-extern void func_01B03050(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B059C0(void *, s32);
@@ -90,7 +90,7 @@ s32 ovl_09329_0970(void)
     v20.w = 1.0f;
     func_01B01668(-1, &v00, 0);
     v00.y -= 40.0f;
-    func_01B04DC0(&v10, &v00, &v20);
+    vec3_add_rotated_offset(&v10, &v00, &v20);
 
     s4 = D_01B06E50;
     particle_mgr_start(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
@@ -130,7 +130,7 @@ s32 ovl_09329_0970(void)
             v20.x = op_random(15.0f);
             v20.y = 10.0f;
             v20.z = 5.0f - op_random_p(40.0f);
-            func_01B04DC0(&v10, &s1->pos260, &v20);
+            vec3_add_rotated_offset(&v10, &s1->pos260, &v20);
             {
                 void (*fn)(void *) = func_01B00DF0;
                 s1->w290 = s5;
@@ -142,7 +142,7 @@ s32 ovl_09329_0970(void)
         }
     }
 
-    func_01B03050(-1, &D_01B07330, D_01B004F8);
+    effect_motion_seq_init(-1, &D_01B07330, D_01B004F8);
     n = effect_task_alloc(D_01B00D40);
     n->group = 1;
     effect_task_enqueue(n);

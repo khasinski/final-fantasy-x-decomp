@@ -16,16 +16,16 @@ extern void D_01B02F58(P8Task *);
 extern void func_01B061F8(s32 a0, float *a1, s32 a2);
 extern float func_01B06648(s32 a0);
 extern float func_01B099F0(float *a0, float *a1);
-extern void func_01B09848(float *dst, float *a1, float *a2);
+extern void vec3_dir_to_pitch_yaw(float *dst, float *a1, float *a2);
 extern float func_01B060D0(s32 a0);
 extern void func_01B07468(s32 a0, float (*m)[4]);
 extern void func_01B07318(s32 a0, s32 a1);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B079E8(s32 a0, void *a1, float *a2);
-extern void func_01B09A70(float (*m)[4], float *v);
+extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, float *a2);
+extern void mtx_rot_zxy(float (*m)[4], float *v);
 extern void func_01B06698(s32 a0, s32 a1, s32 a2, float *a3);
-extern void func_01B09950(float *a0, float *a1, float *a2);
+extern void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 
 void func_01B033B8(void)
 {
@@ -57,7 +57,7 @@ void func_01B033B8(void)
         }
         e->startRadius = dist;
         e->endRadius = dist;
-        func_01B09848(v10, g->ground, v00);
+        vec3_dir_to_pitch_yaw(v10, g->ground, v00);
         e->angle = v10[1];
         e->angularVelocity = 0.034906585f;
         e->velocity[0] = 0.0f;
@@ -103,18 +103,18 @@ void func_01B03640(void)
     float v40[4];
     ParticleScene9351 *g = D_01B0E828;
 
-    func_01B09848(g->facing, g->offsetPoint, g->origin);
+    vec3_dir_to_pitch_yaw(g->facing, g->offsetPoint, g->origin);
     g->facing[0] = -0.41887903f;
     g->facing[1] = g->heading;
     g->facing[2] = 0.0f;
-    func_01B079E8(-1, g->transform, g->facing);
+    effect_target_make_scale_rot_mtx(-1, g->transform, g->facing);
     COPY_VEC(g->transform[3], g->offsetPoint);
     v40[0] = 0.0f;
     v40[1] = 0.0f;
     v40[2] = 120.0f;
     v40[3] = 1.0f;
     sceVu0UnitMatrix(m00);
-    func_01B09A70(m00, g->facing);
+    mtx_rot_zxy(m00, g->facing);
     sceVu0ApplyMatrix(v40, m00, v40);
     sceVu0AddVector(g->launchPoint, g->offsetPoint, v40);
     g->launchPoint[3] = 1.0f;
@@ -139,7 +139,7 @@ void func_01B03778(float *a0)
     v00[0] = 0.0f;
     v00[1] = -2.0f;
     v00[2] = -2.0f;
-    func_01B09950(g->facing, a0, v00);
+    vec3_add_rotated_offset(g->facing, a0, v00);
 }
 
 void func_01B037E0(ParticleModel *a0)

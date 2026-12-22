@@ -8,7 +8,7 @@ extern int g_ovl_537c;
 extern u8 g_ovl_mgr[];
 
 extern void fn_ovl_09e0(P8Task *);
-extern int fn_ovl_2e48(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void fn_ovl_47b0(void *);
 
@@ -25,7 +25,7 @@ static inline void add_angle(float *p, float d)
 
 void ovl_09484_0dc0(P8Task *task)
 {
-    int r = fn_ovl_2e48(&g_ovl_52e8);
+    int r = effect_motion_seq_update(&g_ovl_52e8);
 
     add_angle(&g_ovl_ang, 0.15707963705062866f);
     fn_ovl_47b0(g_ovl_ptr_5390);

@@ -55,15 +55,15 @@ extern void func_01B017C8(int, Vec4 *, int);
 extern void func_01B02490(int, int);
 extern void func_01B02530(int, int);
 extern void func_01B02A38(int, void *);
-extern void func_01B02FB8(int, void *, Vec4 *);
-extern int func_01B03268(P8Motion *);
+extern void effect_target_make_scale_rot_mtx(int, void *, Vec4 *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int particle_mgr_update(P8PppMgr *, void *);
-extern void func_01B04F20(Vec4 *, Vec4 *, Vec4 *);
+extern void vec3_add_rotated_offset(Vec4 *, Vec4 *, Vec4 *);
 extern void func_01B05470(void);
 extern void func_01B05B20(int);
 extern void func_01B05C98(void);
@@ -115,8 +115,8 @@ void ovl_09640_0ee0(P8Task *a0)
     func_01B07698(&D_01B088A0);
     if (s0 == 0) {
         VEC_COPY(&s1->v400, &s1->v440);
-        func_01B03268(&D_01B08900);
-        func_01B03268(&D_01B08920);
+        effect_motion_seq_update(&D_01B08900);
+        effect_motion_seq_update(&D_01B08920);
         func_01B05C98();
     } else {
         s1->w74C = 1;
@@ -167,7 +167,7 @@ void ovl_09640_1008(void)
         /* DEBT(ORDER): Keep sub1 live at this point to preserve instruction scheduling. */
         __asm__("" : "+r"(sub1), "+r"(pv1), "+r"(p420));
         func_01B02A38(0, sub1);
-        func_01B02FB8(0, sub1, pv1);
+        effect_target_make_scale_rot_mtx(0, sub1, pv1);
     }
     VEC_COPY(&s1->v3C0, p420);
     VEC_COPY(&s1->v430, pv1);
@@ -180,7 +180,7 @@ void ovl_09640_1008(void)
         __asm__("" :  : "r"(sub2));
         s1->v440.y = fy + 47.0f;
         func_01B02A38(-1, sub2);
-        func_01B02FB8(-1, sub2, pv1);
+        effect_target_make_scale_rot_mtx(-1, sub2, pv1);
     }
     VEC_COPY(&s1->v400, p440);
     func_01B02530(-1, 1);
@@ -194,7 +194,7 @@ void ovl_09640_1008(void)
         v2.x = 0.0f;
         v2.y = 0.0f;
         v2.z = -5.0f;
-        func_01B04F20(pv1, p460, &v2);
+        vec3_add_rotated_offset(pv1, p460, &v2);
     }
     s1->w74C = 0;
     D_01B08914 = 1;

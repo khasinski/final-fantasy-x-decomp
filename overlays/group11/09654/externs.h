@@ -17,7 +17,7 @@ extern void g_fn_9798(int, int);
 extern void g_fn_9948(int);
 extern void g_fn_9a38(int, int);
 extern void g_fn_9ad8(int, int);
-extern void g_fn_c3c0(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void g_fn_cad0(void *, int);
 extern void g_fn_cc88(void *, int, int, float, float);
 extern unsigned char *g_state_db20;

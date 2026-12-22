@@ -3,8 +3,8 @@
 #define MESH_WORK D_01B0B1F8
 #define MESH_PREPARE func_01B01A40
 #define MESH_MODEL_ENTRY particle_mgr_get_resource
-#define MESH_ROTATE func_01B07910
-#define MESH_SCALE func_01B07968
+#define MESH_ROTATE mtx_rot_zxy
+#define MESH_SCALE mtx_scale_xyz
 #define MESH_DRAW func_01B01AE0
 #define MESH_FIRST_MODEL 13
 #include "draw_model_particles.h"

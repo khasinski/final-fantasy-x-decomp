@@ -14,12 +14,12 @@ extern P8PObj g_5830;
 extern u8 g_5730[];
 extern u8 g_460[];
 
-extern void ovl_2e68(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void ovl_0d68(P8PObj *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_0da0(void);
-extern int ovl_2f20(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void ovl_0938(P8Task *);
 
@@ -31,7 +31,7 @@ void ovl_09111_0b20(P8Task *task)
     if (g_57d4 > 0) {
         if (--g_57d4 == 0) {
             int idx;
-            ovl_2e68(-1, &g_55c8, g_518);
+            effect_motion_seq_init(-1, &g_55c8, g_518);
             idx = g_420[ovl_0d20()];
             particle_mgr_start(&g_57e8, &g_5830, 0, idx, 0, 0, 0.02f);
             g_5830.rot.v.y = ovl_1358(-1);
@@ -51,8 +51,8 @@ void ovl_09111_0b20(P8Task *task)
         }
     }
 
-    a = ovl_2f20(&g_55c8);
-    ovl_2f20(&g_55e8);
+    a = effect_motion_seq_update(&g_55c8);
+    effect_motion_seq_update(&g_55e8);
     b = particle_mgr_update(&g_57e8, g_5bc4);
     if (b == 1 && g_57e0 == 1 && a == 1) {
         SetTaskCountdown(task, 3, ovl_0938);

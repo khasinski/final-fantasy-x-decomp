@@ -46,7 +46,7 @@ void func_01B01698(void *a0);
 void func_01B01750(void);
 void func_01B075F0(void);
 int func_01B09818(EffectScript *);
-extern int func_01B053E8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 void func_01B019D8(void *a0);
 void func_01B07E18(void);
 void func_01B01940(void);
@@ -56,7 +56,7 @@ extern void MsEffectTerminate(int);
 void func_01B03948(int a0, void *a1, int a2);
 float func_01B03820(int a0);
 void func_01B04BB8(int a0, void *a1);
-void func_01B05138(int a0, void *a1, void *a2);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void func_01B046B0(int a0, int a1);
 void func_01B04610(int a0, int a1);
 void func_01B019A8(void *a0, int a1);
@@ -115,7 +115,7 @@ void func_01B01698(void *a0)
     func_01B09818(&D_01B0A160);
     if (s0 == 0) {
         copy_vec4(s1 + 0x9B0, s1 + 0xA50);
-        func_01B053E8(&D_01B0A1C0);
+        effect_motion_seq_update(&D_01B0A1C0);
         func_01B019D8(s1 + 0xE40);
         func_01B07E18();
     } else {
@@ -157,7 +157,7 @@ void func_01B017B8(void)
     copy_vec4(s1 + 0xA50, v0);
     s0 = s1 + 0x980;
     func_01B04BB8(-1, s0);
-    func_01B05138(-1, s0, v1);
+    effect_target_make_scale_rot_mtx(-1, s0, v1);
     copy_vec4(s1 + 0x9B0, s1 + 0xA50);
     func_01B046B0(-1, 1);
     func_01B04610(-1, 0);

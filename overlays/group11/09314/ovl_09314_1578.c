@@ -39,7 +39,7 @@ void ovl_09314_1578(P8Task *a0)
         MMI_COPY_VEC_A3(&s1->position, &v00);
         v20.y = op_random(6.2831855f);
         v10.z = op_random(10.0f) + 20.0f;
-        func_01B05330(&v20, &s1->position, &v10);
+        vec3_add_rotated_offset(&v20, &s1->position, &v10);
         s1->velocity[0] = 0.0f;
         s1->velocity[1] = 0.0f;
         s1->velocity[2] = 0.0f;

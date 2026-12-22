@@ -41,12 +41,12 @@ extern void func_01B01068(void);
 extern void func_01B05A98(void *, float, float, s32, s32);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern float func_01B04B38(float, float, float, float, float);
+extern float bezier_eval_cubic(float, float, float, float, float);
 extern struct Chr *func_01B01540(s32);
-extern void func_01B03438(P8Motion *, s32);
+extern void effect_motion_seq_end(P8Motion *, s32);
 extern void func_01B02D40(s32);
 extern void func_01B011B8(void);
-extern int func_01B03198(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 
 void ovl_09249_0c80(void)
 {
@@ -98,7 +98,7 @@ void ovl_09249_0c80(void)
                     s4->w548--;
                 } else {
                     s4->w544--;
-                    s4->vec3E0.v.y = func_01B04B38(s4->vec3F0.v.y, s4->vec3F0.v.y, s4->vec3F0.v.y - 5.0f, s4->vec3F0.v.y - 50.0f, (float)s4->w544 / 80.0f);
+                    s4->vec3E0.v.y = bezier_eval_cubic(s4->vec3F0.v.y, s4->vec3F0.v.y, s4->vec3F0.v.y - 5.0f, s4->vec3F0.v.y - 50.0f, (float)s4->w544 / 80.0f);
                 }
             } else {
                 s4->w54C = 70;
@@ -117,7 +117,7 @@ void ovl_09249_0c80(void)
         s4->w550--;
         s4->w540 = (s4->w550 << 7) / 25;
         if (s4->w550 <= 0) {
-            func_01B03438(&D_01B06290, 0);
+            effect_motion_seq_end(&D_01B06290, 0);
             Ch_Dispose(func_01B01540(1));
             func_01B02D40(12308);
             func_01B05A98(s4->sub440, 0.3f, 1.0f, 30, 10);
@@ -134,5 +134,5 @@ void ovl_09249_0c80(void)
         func_01B011B8();
     }
     MMI_COPY_VEC_A3(&s4->vec3C0, &s4->vec3E0);
-    func_01B03198(&D_01B06290);
+    effect_motion_seq_update(&D_01B06290);
 }

@@ -3,7 +3,7 @@
 /* Interpolator setup (family F9, TU rank 42, file09206). */
 
 EffectTrack *func_01B0A0D0(EffectCamera *obj, int sel);
-float func_01B08E88(float a, float b);
+float angle_unwrap_signed(float a, float b);
 
 void func_01B09D00(EffectCamera *obj, int sel, float *src, int count, int n)
 {
@@ -69,7 +69,7 @@ void func_01B09F60(EffectCamera *obj, int n, float from, float to)
 {
     EffectRamp *r = &obj->ramp[0];
 
-    r->a = func_01B08E88(from, to);
+    r->a = angle_unwrap_signed(from, to);
     r->b = from;
     r->end = to;
     r->len = n;

@@ -6,14 +6,14 @@ extern P8Motion g_ovl_dat_a;
 extern unsigned char g_ovl_dat_b[];
 extern int g_ovl_cnt;
 
-extern int fn_ovl_29b8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
 extern void fn_ovl_1c80(int, int);
 extern void fn_ovl_next(P8Task *);
 
 void ovl_09296_0aa8(P8Task *t)
 {
-    int a = fn_ovl_29b8(&g_ovl_dat_a);
+    int a = effect_motion_seq_update(&g_ovl_dat_a);
     int b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);
     if (b == 1 && a == 1) {
         fn_ovl_1c80(-1, 0);

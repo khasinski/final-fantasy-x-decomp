@@ -17,7 +17,7 @@ extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleMo
 extern void particle_apply_damage(void);
 extern s32 func_01B03578(s32);
 extern void func_01B04A38(s32, s32);
-extern void func_01B05508(void *, s32);
+extern void effect_motion_seq_end(void *, s32);
 extern void func_01B045D0(s32);
 
 void func_01B02F40(void) {
@@ -52,6 +52,6 @@ void func_01B02F40(void) {
     }
 
     func_01B04A38(-1, 0);
-    func_01B05508(D_01B0A968, 0);
+    effect_motion_seq_end(D_01B0A968, 0);
     func_01B045D0(1);
 }

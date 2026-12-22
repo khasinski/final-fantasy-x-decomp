@@ -38,7 +38,7 @@
       "func_01B03808": "0x01B03808",
       "func_01B03EF8": "0x01B03EF8",
       "func_01B04268": "0x01B04268",
-      "func_01B04D58": "0x01B04D58",
+      "effect_motion_seq_update": "0x01B04D58",
       "effect_set_map_color_mod": "0x01B050E8",
       "effect_task_alloc": "0x01B05878",
       "effect_task_free": "0x01B058F8",

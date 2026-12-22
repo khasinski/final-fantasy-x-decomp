@@ -29,7 +29,7 @@ extern float D_01B00500[][4];
 extern float D_01B005D0[][4];
 
 extern void func_01B02BD8(int, float *, int);
-extern void func_01B06330(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 
 void func_01B01518(State9435_1518 *s1)
 {
@@ -53,7 +53,7 @@ void func_01B01518(State9435_1518 *s1)
         v1[1] = 0.0f;
         v1[2] = p0[1];
         v1[3] = 1.0f;
-        func_01B06330(v3, v0, v1);
+        vec3_add_rotated_offset(v3, v0, v1);
         v4[0] = v0[0];
         v4[1] = v0[2];
         func_01B02BD8(0, v0, 0);
@@ -61,7 +61,7 @@ void func_01B01518(State9435_1518 *s1)
         v1[1] = 0.0f;
         v1[2] = p0[3];
         v1[3] = 1.0f;
-        func_01B06330(v3, v0, v1);
+        vec3_add_rotated_offset(v3, v0, v1);
         v4[2] = v0[0];
         v4[3] = v0[2];
         p0 = v4;
@@ -78,7 +78,7 @@ void func_01B01518(State9435_1518 *s1)
     COPY_VEC4(v0, s1->v7A0);
     v1[1] = v0[1];
     v1[3] = 1.0f;
-    func_01B06228(v3, v0, v1);
+    vec3_dir_to_pitch_yaw(v3, v0, v1);
     v3[0] = 0.0f;
     v3[2] = 0.0f;
     v2[0] = p0[0] + (p0[2] - p0[0]) * 0.5f;
@@ -98,8 +98,8 @@ void func_01B01518(State9435_1518 *s1)
     }
 
     func_01B02BD8(0, v1, 0);
-    func_01B06228(v3, v0, v1);
-    if (s1->v730[1] <= func_01B06500(s1->v730[1], v3[1])) {
+    vec3_dir_to_pitch_yaw(v3, v0, v1);
+    if (s1->v730[1] <= angle_unwrap_signed(s1->v730[1], v3[1])) {
         s1->w954 = 0;
     } else {
         s1->w954 = 1;

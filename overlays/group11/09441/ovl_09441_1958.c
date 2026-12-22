@@ -35,7 +35,7 @@ void func_01B01958(void) {
         func_01B03328(0, s->center, 4);
     }
     s->center[1] = s->origin[1];
-    func_01B06978(v, s->origin, s->center);
+    vec3_dir_to_pitch_yaw(v, s->origin, s->center);
     {
         /* DEBT(ORDER): Read yaw before initializing the scene counters. */
         float y = *(volatile float *)&v[1];

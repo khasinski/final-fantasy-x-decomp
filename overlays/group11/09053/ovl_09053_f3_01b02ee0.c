@@ -2,18 +2,18 @@
 
 /* F3 TU rank 56. */
 
-float func_01B02EE0(int idx)
+float effect_target_get_data_scale(int idx)
 {
     return Ch_GetDataScale(func_01B01630(idx));
 }
 
-void func_01B02F08(int idx, float *m)
+void effect_target_make_scale_mtx(int idx, float *m)
 {
     float s;
     void *h;
 
     sceVu0UnitMatrix(m);
-    s = func_01B02EE0(idx) * 0.001f;
+    s = effect_target_get_data_scale(idx) * 0.001f;
     m[10] = s;
     m[5] = s;
     m[0] = s;

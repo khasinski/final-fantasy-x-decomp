@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 
 extern void effect_copy_screen_camera_mtx(void *, void *);
-extern void func_01B05258(void *);
-extern void func_01B05228(void *);
+extern void effect_get_light_color_mtx(void *);
+extern void effect_get_light_dir_mtx(void *);
 
 void func_01B02AF8(Matrix model)
 {
@@ -48,8 +48,8 @@ void func_01B02AF8(Matrix model)
     effect_copy_screen_camera_mtx(mat1, mat2);
     sceVu0MulMatrix(mat0, mat2, model);
     sceVu0MulMatrix(mat0, mat1, mat0);
-    func_01B05258(mat3);
-    func_01B05228(mat4);
+    effect_get_light_color_mtx(mat3);
+    effect_get_light_dir_mtx(mat4);
 
     draw.matrix = mat0;
     draw.lightColors = mat3;

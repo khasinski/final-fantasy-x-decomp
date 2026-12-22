@@ -2,7 +2,7 @@
 #define WORK D_01B0A1E0
 #define MANAGER D_01B0A0B8
 #define START_EFFECT particle_mgr_start
-#define APPLY_ROTATION func_01B05138
+#define APPLY_ROTATION effect_target_make_scale_rot_mtx
 #define SET_SCALE func_01B04AC8
 #define RESOURCE particle_mgr_get_shape_anim
 #define INIT_TRAIL func_01B01CA8

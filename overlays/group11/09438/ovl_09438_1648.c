@@ -19,12 +19,12 @@ extern u8 D_01B00428[];
 
 void func_01B063F0(void);
 int func_01B08618(EffectScript *);
-extern int func_01B041E8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 void func_01B02748(int a0, void *a1, int a2);
 float func_01B02620(int a0);
 float func_01B02AB8(int a0);
-void func_01B05EA0(void *a0, void *a1, void *a2);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void func_01B00A38(void);
 void *func_01B02590(int a0);
 void func_01B02878(int a0, void *a1);
@@ -33,7 +33,7 @@ void func_01B08E20(SceneEffect *a0, void *a1, void *a2, int a3);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *a0, int a1);
 AnimatedParticleSlot *func_01B08920(void);
 void func_01B06430(ShapePlayer *, ShapeAnimation *);
-float func_01B05BE0(float f0, float f1, float f2, float f3, float f4, float f5);
+float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 
 void func_01B01828(void);
 
@@ -46,7 +46,7 @@ void func_01B01648(P8Task *a0)
     D_01B00764 = D_01B09060;
     r = func_01B08618(&D_01B08FD8);
     if (Sg_GetPause() == 0) {
-        int r2 = func_01B041E8(&D_01B09038);
+        int r2 = effect_motion_seq_update(&D_01B09038);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B01828();
@@ -89,7 +89,7 @@ void func_01B01760(void)
     ofs[1] = 0.0f;
     ofs[2] = func_01B02AB8(0) + 10.0f;
     ofs[3] = 1.0f;
-    func_01B05EA0(rot, p, ofs);
+    vec3_add_rotated_offset(rot, p, ofs);
     w->ready = 0;
     w->characterKey = -1;
     D_01B0904C = 1;
@@ -132,7 +132,7 @@ void func_01B018B8(EffectScript *command)
     ofs[1] = 0.0f;
     ofs[2] = -3.0f;
     ofs[3] = 1.0f;
-    func_01B05EA0(rot, pos, ofs);
+    vec3_add_rotated_offset(rot, pos, ofs);
     func_01B02878(-1, pos);
     if (func_01B05F80(pos, w->target) < 30.0f) {
         float *dst = w->returnPoint;
@@ -220,7 +220,7 @@ void func_01B01C60(EffectScript *command)
     p0 = w->returnPoint;
     for (i = 0; i < 3; i++) {
         float d = p1[i] - p0[i];
-        pos[i] = p0[i] + func_01B05BE0(d, d, d * 1.2f, d * 0.5f, 0.0f, t);
+        pos[i] = p0[i] + curve_blend_5pt(d, d, d * 1.2f, d * 0.5f, 0.0f, t);
     }
     func_01B02878(-1, pos);
     if (w->moveFrames < 0xF) {

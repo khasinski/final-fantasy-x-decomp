@@ -18,8 +18,8 @@ void effect_apply_damage(void *a0, s32 a1);
 void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
 void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
 void func_01B07970(void *a0);
-void func_01B0ABF8(void *a0, void *a1, void *a2);
-void func_01B0AAF0(void *a0, void *a1, void *a2);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
+void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float func_01B0AC98(void *a0, void *a1);
 void func_01B066E8(void);
 void *func_01B06578(void);
@@ -171,8 +171,8 @@ void func_01B05DC0(void)
             v3[2] = op_random(15.0f);
             break;
         }
-        func_01B0ABF8(v2, sub->end, v3);
-        func_01B0AAF0(sub->rotation, sub->start, sub->end);
+        vec3_add_rotated_offset(v2, sub->end, v3);
+        vec3_dir_to_pitch_yaw(sub->rotation, sub->start, sub->end);
         sub->remaining = (s32)(func_01B0AC98(sub->start, sub->end) / 10.0f);
         if (sub->remaining < 0) {
             sub->remaining = 1;

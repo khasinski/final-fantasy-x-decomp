@@ -32,7 +32,7 @@ int func_01B025A8(void);
 void func_01B02528(int);
 SceneCamera *func_01B025B8(int);
 void op_num(const char *, ...);
-void func_01B019F8(float *, float *, float *);
+void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void func_01B026D0(SceneCamera *, int, Vec3 *, int, int);
 void func_01B029A8(SceneCamera *, float *, int, int);
 void func_01B02A28(SceneCamera *, float *, int, int);
@@ -149,7 +149,7 @@ void func_01B02B28(void)
             tgt[0] += delta[0];
             tgt[1] += delta[1];
             tgt[2] += delta[2];
-            func_01B019F8(ang, c->eye, c->ref);
+            vec3_dir_to_pitch_yaw(ang, c->eye, c->ref);
             c->pitch = ang[0];
             c->yaw = ang[1];
         } else {

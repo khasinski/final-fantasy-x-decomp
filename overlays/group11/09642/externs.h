@@ -6,7 +6,7 @@ extern int func_01B01F58(int, int);
 extern void func_01B02D18(int, int);
 extern void func_01B02DA0(int, int);
 extern void func_01B031C8(int, int);
-extern void func_01B038C8(int, void *, void *);
-extern void func_01B05830(void *, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 #endif /* OVL_09642_EXTERNS_H */

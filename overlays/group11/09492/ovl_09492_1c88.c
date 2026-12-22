@@ -10,9 +10,9 @@ extern void MsSetChrMoveFlagAll(int);
 extern void func_01B02A30(int, float *, int);
 extern void func_01B02B60(int, float *);
 extern void func_01B03558(int, int);
-extern int func_01B03E20(u8 *);
+extern int effect_targets_pick_weighted_hits(u8 *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern float func_01B05EC8(float, float, float, float, float, float);
+extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float func_01B06228(float *, float *);
 extern void func_01B06718(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08A98(void);
@@ -38,7 +38,7 @@ void func_01B01D38(void)
     TargetScene *w = D_01B09098;
     TargetMotion_09492 *sub = &w->motion;
 
-    sub->count = func_01B03E20(sub->targets);
+    sub->count = effect_targets_pick_weighted_hits(sub->targets);
     sub->next = 0;
     sub->phase = 0;
     sub->unk97C = 0;
@@ -75,13 +75,13 @@ int func_01B01E18(TargetMotion_09492 *sub)
         return 1;
     }
     func_01B02A30(-1, pos, 0);
-    func_01B06080(rot, pos, sub->pivot);
+    vec3_dir_to_pitch_yaw(rot, pos, sub->pivot);
     rot[2] = 0.0f;
     ofs[0] = 0.0f;
     ofs[1] = 0.0f;
     ofs[2] = -3.5f;
     ofs[3] = 1.0f;
-    func_01B06188(rot, pos, ofs);
+    vec3_add_rotated_offset(rot, pos, ofs);
     func_01B01DA8(pos);
     sub->remaining--;
     return sub->remaining <= 0;
@@ -132,7 +132,7 @@ int func_01B02078(TargetMotion_09492 *sub)
     t = (float)sub->remaining / (float)sub->duration;
     for (i = 0; i < 3; i++) {
         float d = sub->end[i] - sub->start[i];
-        pos[i] = sub->start[i] + func_01B05EC8(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
+        pos[i] = sub->start[i] + curve_blend_5pt(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
     }
     func_01B01DA8(pos);
     if (sub->remaining < 20) {

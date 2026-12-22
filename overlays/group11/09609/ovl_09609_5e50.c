@@ -13,7 +13,7 @@ extern void func_01B06FA8(void *, void *, s32);
 extern float func_01B07A48(s32);
 extern void func_01B07C40(void *);
 extern void effect_apply_damage(s32, s32);
-extern void func_01B0ADC0(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float func_01B0AF68(void *, void *);
 
 void func_01B05E50(P8Task *arg0) {
@@ -123,8 +123,8 @@ void func_01B060C0(void) {
             break;
         }
 
-        func_01B0AEC8(&v2, &obj->motion.destination, &v3);
-        func_01B0ADC0(&obj->angles, &obj->position, &obj->motion.destination);
+        vec3_add_rotated_offset(&v2, &obj->motion.destination, &v3);
+        vec3_dir_to_pitch_yaw(&obj->angles, &obj->position, &obj->motion.destination);
         obj->remaining = (s32)(func_01B0AF68(&obj->position, &obj->motion.destination) / 10.0f);
         if (obj->remaining < 0) {
             obj->remaining = 1;

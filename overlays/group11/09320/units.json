@@ -15,7 +15,7 @@
       "D_01B05F9C": "0x01B0606C",
       "D_01B05FA0": "0x01B06070",
       "D_01B064A4": "0x01B06314",
-      "func_01B02EC8": "0x01B034A0",
+      "effect_motion_seq_update": "0x01B034A0",
       "particle_mgr_update": "0x01B04400"
     },
     "cflags": [
@@ -32,7 +32,7 @@
           "D_01B05F9C": "0x01B0606C",
           "D_01B05FA0": "0x01B06070",
           "D_01B064A4": "0x01B06314",
-          "func_01B02EC8": "0x01B034A0",
+          "effect_motion_seq_update": "0x01B034A0",
           "particle_mgr_update": "0x01B04400"
         }
       },
@@ -46,7 +46,7 @@
           "D_01B05F9C": "0x01B06074",
           "D_01B05FA0": "0x01B06078",
           "D_01B064A4": "0x01B06324",
-          "func_01B02EC8": "0x01B02D00",
+          "effect_motion_seq_update": "0x01B02D00",
           "particle_mgr_update": "0x01B03C60"
         }
       }
@@ -116,8 +116,8 @@
       "func_01B01A00": "0x01B01A00",
       "func_01B018D8": "0x01B018D8",
       "effect_sound_seq_init": "0x01B03AA8",
-      "func_01B05050": "0x01B05050",
-      "func_01B033E8": "0x01B033E8",
+      "vec3_dir_to_pitch_yaw": "0x01B05050",
+      "effect_motion_seq_init": "0x01B033E8",
       "effect_task_alloc": "0x01B03FC0",
       "effect_task_enqueue": "0x01B04188",
       "func_01B00B70": "0x01B00B70",

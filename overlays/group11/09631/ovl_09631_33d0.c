@@ -7,7 +7,7 @@
 
 void Sg_SetFocus(int a0, int a1);
 void particle_mgr_free(void *a0, void *a1);
-void func_01B05138(int a0, void *a1, void *a2);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B09A88(BlurTrack *a0, int a1);
 void func_01B09B90(ParticleShake *a0, int a1);
@@ -35,7 +35,7 @@ void func_01B033D0(void)
     particle_mgr_free(D_01B0A0B8, s0 + 0x850);
     *(float *)(s0 + 0xA44) = *(float *)(s0 + 0x3148);
     *(float *)(s0 + 0xA54) = *(float *)(s0 + 0xA64);
-    func_01B05138(-1, s0 + 0x980, s0 + 0xA40);
+    effect_target_make_scale_rot_mtx(-1, s0 + 0x980, s0 + 0xA40);
     particle_mgr_start(D_01B0A0B8, s2, 2, 0x15, 0, 0, 0.15f);
     copy_vec(s0 + 0x330, s3);
     *(float *)(s2 + 0xC4) = *(float *)(s0 + 0x3148);

@@ -1,7 +1,7 @@
 #include "vu0.h"
 #include "haze_scene.h"
 
-extern float func_01B05150(float, float, float, float, float);
+extern float bezier_eval_cubic(float, float, float, float, float);
 extern void sceVu0UnitMatrix(float (*)[4]);
 extern void func_01B01318(SeededTrail *, float (*)[4], float *);
 
@@ -28,9 +28,9 @@ void func_01B01090(P8Task *task)
     }
 
     sub = &elem->trail;
-    pos[0] = func_01B05150(elem->control[3].f[0], elem->control[2].f[0], elem->control[1].f[0], elem->control[0].f[0], t);
-    pos[1] = func_01B05150(elem->control[3].f[1], elem->control[2].f[1], elem->control[1].f[1], elem->control[0].f[1], t);
-    pos[2] = func_01B05150(elem->control[3].f[2], elem->control[2].f[2], elem->control[1].f[2], elem->control[0].f[2], t);
+    pos[0] = bezier_eval_cubic(elem->control[3].f[0], elem->control[2].f[0], elem->control[1].f[0], elem->control[0].f[0], t);
+    pos[1] = bezier_eval_cubic(elem->control[3].f[1], elem->control[2].f[1], elem->control[1].f[1], elem->control[0].f[1], t);
+    pos[2] = bezier_eval_cubic(elem->control[3].f[2], elem->control[2].f[2], elem->control[1].f[2], elem->control[0].f[2], t);
     pos[3] = 1.0f;
 
     sceVu0UnitMatrix(mtx);

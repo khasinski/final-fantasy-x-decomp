@@ -34,7 +34,7 @@ void func_01B02780(void) {
         motion->scale[0] = 1.0f;
         motion->scale[1] = 1.0f;
         motion->scale[2] = 1.0f;
-        func_01B04B18(i, motion->matrix, motion->rotation);
+        effect_target_make_scale_rot_mtx(i, motion->matrix, motion->rotation);
 
         motion->matrix[3][0] = motion->position[0];
         motion->matrix[3][1] = motion->position[1];

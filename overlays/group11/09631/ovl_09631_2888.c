@@ -6,7 +6,7 @@
 
 void particle_mgr_free(void *a0, void *a1);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void func_01B05138(int a0, void *a1, void *a2);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01CA8(ModelTrail *trail, TrailRes *resource);
 void func_01B04AC8(int a0, int a1, float f0, float f1, float f2);
@@ -35,7 +35,7 @@ void func_01B02888(void)
     *(float *)(s3 + 0xA84) = 15.0f;
     *(float *)(s3 + 0xA94) = 0.75f;
     *(float *)(s3 + 0xA44) = scene->set.yaw;
-    func_01B05138(-1, s3 + 0x980, s3 + 0xA40);
+    effect_target_make_scale_rot_mtx(-1, s3 + 0x980, s3 + 0xA40);
     {
         u8 *dst = s3 + 0xA50;
         MMI_COPY_VEC_A3(dst, s2);

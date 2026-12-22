@@ -13,7 +13,7 @@ typedef struct {
 extern FadeWork *D_01B0A480;
 extern MdcHdr *D_01B0A488;
 
-extern void func_01B05140(s32, s32, s32);
+extern void effect_target_set_texture_base(s32, s32, s32);
 extern void *func_01B035F8(s32);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
@@ -26,7 +26,7 @@ void func_01B02C88(void) {
     void *h;
     float (*mat_ptr)[4];
 
-    func_01B05140(0, 0x3C00, 0x2EE0);
+    effect_target_set_texture_base(0, 0x3C00, 0x2EE0);
     h = func_01B035F8(0);
     Ch_TextureLoadImage(h, -1);
     Ch_TextureLoadClut(h, -1);
@@ -77,5 +77,5 @@ void func_01B02C88(void) {
 
     op1_mdc_draw(D_01B0A488, mdcRequest(&draw), mat_ptr, m2, m1);
     func_002DA610(0, 0);
-    func_01B05140(0, -1, -1);
+    effect_target_set_texture_base(0, -1, -1);
 }

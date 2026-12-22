@@ -3,9 +3,9 @@
 
 extern u8 D_01B0DF58;
 
-extern void func_01B09338(void *, s32);
+extern void effect_motion_seq_end(void *, s32);
 
 void func_01B06980(void) {
     Sg_SetPause(0);
-    func_01B09338(&D_01B0DF58, 0);
+    effect_motion_seq_end(&D_01B0DF58, 0);
 }

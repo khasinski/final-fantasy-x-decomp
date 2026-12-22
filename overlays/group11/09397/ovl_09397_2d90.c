@@ -69,10 +69,10 @@ extern void func_01B02D48(Slot9397_D *);
 
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B09160(ParticleShake *, int);
-extern float func_01B06AD8(float, float, float, float);
+extern float bezier_eval_quad(float, float, float, float);
 extern void func_01B03C20(int, void *);
-extern void func_01B04F20(int, void *);
-extern void func_01B04F80(void *);
+extern void effect_target_get_root_light_mtx(int, void *);
+extern void effect_get_light_color_mtx(void *);
 extern int func_01B03518(int);
 extern void func_01B01848(int, void *, void *, void *, void *, void *, int);
 extern void effect_task_free(void *);
@@ -144,7 +144,7 @@ int func_01B02EF0(void)
                 s0->w2C = r;
                 s0->w28 = r;
             }
-            s0->f20 = func_01B06AD8(0.0f, s0->f24, 0.0f, (float)s0->w28 / (float)s0->w2C);
+            s0->f20 = bezier_eval_quad(0.0f, s0->f24, 0.0f, (float)s0->w28 / (float)s0->w2C);
             a0 = 0;
         } else {
             s0->f20 += 0.35f;
@@ -169,8 +169,8 @@ void func_01B03030(P8Task *a0)
 
     s3 = func_01B02EF0();
     func_01B03C20(-1, m0);
-    func_01B04F20(-1, m1);
-    func_01B04F80(m2);
+    effect_target_get_root_light_mtx(-1, m1);
+    effect_get_light_color_mtx(m2);
     s0 = func_01B03518(-1);
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);

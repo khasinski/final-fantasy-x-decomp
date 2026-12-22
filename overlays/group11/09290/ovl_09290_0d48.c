@@ -49,7 +49,7 @@ extern void sceVu0InterVectorXYZ(float *, float *, float *, float);
 extern void fn_ovl_0ee8(OvlPart_09290_0d48 *);
 extern OvlCtx_09290_0d48 *fn_ovl_1020(void);
 extern void effect_task_free(void *);
-extern float fn_ovl_4830(float, float, float, float);
+extern float bezier_eval_quad(float, float, float, float);
 
 void ovl_09290_0d48(void *task)
 {
@@ -84,7 +84,7 @@ void ovl_09290_0d48(void *task)
 
     ctx = &g_ovl_6110;
     sceVu0InterVectorXYZ(ctx->pos, arc->p0, arc->p1, arc->t);
-    ctx->pos[1] -= fn_ovl_4830(0.0f, 30.0f, 0.0f, arc->t);
+    ctx->pos[1] -= bezier_eval_quad(0.0f, 30.0f, 0.0f, arc->t);
     arc->t += 0.05f;
     if (arc->t >= 1.0f) {
         g_ovl_5f9c = 1;

@@ -18,12 +18,12 @@ void func_01B034B0(int a0, int a1);
 void func_01B039B8(int a0, void *a1);
 float func_01B02620(int a0);
 void func_01B02748(int a0, void *a1, int a2);
-void func_01B05EA0(void *a0, void *a1, void *a2);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void func_01B037B0(int a0, int a1);
 void func_01B08718(ColorTrack *a0, int a1);
 void func_01B02920(int a0, void *a1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
-float func_01B05BE0(float f0, float f1, float f2, float f3, float f4, float f5);
+float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 void func_01B02878(int a0, void *a1);
 
 void func_01B01F80(void)
@@ -77,7 +77,7 @@ void func_01B01F80(void)
         ofs[1] = 0.0f;
         ofs[2] = -10.0f;
         ofs[3] = 1.0f;
-        func_01B05EA0(rot, w->vel, ofs);
+        vec3_add_rotated_offset(rot, w->vel, ofs);
         w->acc[0] = w->vel[0] * 0.015f;
         w->acc[1] = 0.1f;
         w->acc[2] = w->vel[2] * 0.015f;
@@ -130,7 +130,7 @@ void func_01B02258(EffectScript *command)
     p0 = w->target;
     for (i = 0; i < 3; i++) {
         float d = p1[i] - p0[i];
-        pos[i] = p0[i] + func_01B05BE0(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
+        pos[i] = p0[i] + curve_blend_5pt(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
     }
     func_01B02878(-1, pos);
     if (w->moveFrames <= 0) {

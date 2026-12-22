@@ -12,7 +12,7 @@ extern u8 g_ovl_dat_04c8[];
 
 extern float fn_ovl_1bf0(int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void fn_ovl_4df0(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void fn_ovl_5668(AnimatedTrail *, ShapeAnimation *, float *);
 
 void ovl_09176_0c30(BeamWork *work)
@@ -45,7 +45,7 @@ void ovl_09176_0c30(BeamWork *work)
     off[1] = op_random_p(20.0f);
     off[2] = 0.0f;
     off[3] = 1.0f;
-    fn_ovl_4df0(rot, p0, p1);
+    vec3_dir_to_pitch_yaw(rot, p0, p1);
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, rot[1]);
     sceVu0ApplyMatrix(off, mat, off);

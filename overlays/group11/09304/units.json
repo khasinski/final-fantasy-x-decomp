@@ -12,15 +12,15 @@
       "func_01B00E78": "0x01B00E78",
       "func_01B01228": "0x01B01228",
       "func_01B01350": "0x01B01350",
-      "func_01B02D38": "0x01B02D38",
+      "effect_motion_seq_init": "0x01B02D38",
       "effect_sound_seq_init": "0x01B033F8",
       "effect_task_alloc": "0x01B03910",
       "effect_task_enqueue": "0x01B03AD8",
       "particle_mgr_init": "0x01B03B98",
       "particle_mgr_start": "0x01B03C70",
       "particle_mgr_get_shape_anim": "0x01B04200",
-      "func_01B049A0": "0x01B049A0",
-      "func_01B04AA8": "0x01B04AA8",
+      "vec3_dir_to_pitch_yaw": "0x01B049A0",
+      "vec3_add_rotated_offset": "0x01B04AA8",
       "func_01B05218": "0x01B05218",
       "func_01B056A8": "0x01B056A8",
       "g_buf_01B58C00": "0x01B58C00",
@@ -87,7 +87,7 @@
       "fn_5778": "0x01B05778",
       "effect_task_alloc": "0x01B03910",
       "effect_task_enqueue": "0x01B03AD8",
-      "func_01B049A0": "0x01B049A0"
+      "vec3_dir_to_pitch_yaw": "0x01B049A0"
     },
     "cflags": [
       "-O2"
@@ -101,7 +101,7 @@
           "fn_5778": "0x01B05778",
           "effect_task_alloc": "0x01B03910",
           "effect_task_enqueue": "0x01B03AD8",
-          "func_01B049A0": "0x01B049A0"
+          "vec3_dir_to_pitch_yaw": "0x01B049A0"
         }
       },
       {
@@ -112,7 +112,7 @@
           "fn_5778": "0x01B05EA8",
           "effect_task_alloc": "0x01B04040",
           "effect_task_enqueue": "0x01B04208",
-          "func_01B049A0": "0x01B050D0"
+          "vec3_dir_to_pitch_yaw": "0x01B050D0"
         }
       },
       {
@@ -123,7 +123,7 @@
           "fn_5778": "0x01B05D70",
           "effect_task_alloc": "0x01B03F08",
           "effect_task_enqueue": "0x01B040D0",
-          "func_01B049A0": "0x01B04F98"
+          "vec3_dir_to_pitch_yaw": "0x01B04F98"
         }
       },
       {
@@ -134,7 +134,7 @@
           "fn_5778": "0x01B05A50",
           "effect_task_alloc": "0x01B03BE8",
           "effect_task_enqueue": "0x01B03DB0",
-          "func_01B049A0": "0x01B04C78"
+          "vec3_dir_to_pitch_yaw": "0x01B04C78"
         }
       },
       {
@@ -145,7 +145,7 @@
           "fn_5778": "0x01B05B18",
           "effect_task_alloc": "0x01B03CB0",
           "effect_task_enqueue": "0x01B03E78",
-          "func_01B049A0": "0x01B04D40"
+          "vec3_dir_to_pitch_yaw": "0x01B04D40"
         }
       },
       {
@@ -156,7 +156,7 @@
           "fn_5778": "0x01B0C298",
           "effect_task_alloc": "0x01B087B8",
           "effect_task_enqueue": "0x01B08980",
-          "func_01B049A0": "0x01B09848"
+          "vec3_dir_to_pitch_yaw": "0x01B09848"
         }
       },
       {
@@ -167,7 +167,7 @@
           "fn_5778": "0x01B05BF0",
           "effect_task_alloc": "0x01B03D88",
           "effect_task_enqueue": "0x01B03F50",
-          "func_01B049A0": "0x01B04E18"
+          "vec3_dir_to_pitch_yaw": "0x01B04E18"
         }
       },
       {
@@ -178,7 +178,7 @@
           "fn_5778": "0x01B08470",
           "effect_task_alloc": "0x01B04430",
           "effect_task_enqueue": "0x01B045F8",
-          "func_01B049A0": "0x01B054C0"
+          "vec3_dir_to_pitch_yaw": "0x01B054C0"
         }
       }
     ]

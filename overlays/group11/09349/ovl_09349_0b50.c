@@ -63,15 +63,15 @@ extern u8 effect_apply_damage_all[];
 extern void particle_mgr_init(void *, void *, void *, int);
 extern float fn_1b40(int);
 extern void fn_16f0(int, void *, int);
-extern void fn_4d40(void *, void *, void *);
-extern void fn_4e48(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_5a48(void *, int, float);
 extern float fn_4ee8(void *, void *);
 extern void fn_5da8(void *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
-extern void fn_30d8(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
 extern void fn_5fe0(void *, int);
@@ -116,11 +116,11 @@ int ovl_09349_0b50(void)
     if (v20[1] > y) {
         v20[1] = y;
     }
-    fn_4d40(v00, p10, p20);
+    vec3_dir_to_pitch_yaw(v00, p10, p20);
     v30[0] = 0.0f;
     v30[1] = -13.0f;
     v30[2] = -12.0f;
-    fn_4e48(v00, p10, v30);
+    vec3_add_rotated_offset(v00, p10, v30);
 
     obj = &g_objs_6a20[2];
     particle_mgr_start(mgr, obj, 2, 0.03f, 0, 0, 0);
@@ -181,7 +181,7 @@ int ovl_09349_0b50(void)
     effect_set_map_color_mod(1);
     g_69d4 = 24;
     g_69d8 = t + 45;
-    fn_30d8(-1, &g_data_6588, g_data_06d8);
+    effect_motion_seq_init(-1, &g_data_6588, g_data_06d8);
     p = effect_task_alloc(fn_1070);
     p[0x18] = 1;
     effect_task_enqueue(p);

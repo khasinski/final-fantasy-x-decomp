@@ -56,7 +56,7 @@
       "func_01B01778": "0x01B01778",
       "func_01B02168": "0x01B02168",
       "func_01B02290": "0x01B02290",
-      "func_01B03D30": "0x01B03D30",
+      "effect_motion_seq_update": "0x01B03D30",
       "effect_task_free": "0x01B048D0",
       "particle_mgr_update": "0x01B04C90",
       "func_01B07AB0": "0x01B07AB0"

@@ -14,7 +14,7 @@ extern void MsEffectTerminate(int);
 extern int MsRestartMagicCamera(s32);
 extern u8 *MsGetTargetListWakka(int, s32 *, s32, s32 *);
 extern void func_01B06980(void);
-extern int func_01B09098(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern s32 particle_mgr_update(void *, void *);
 extern void func_01B0AA00(void);
 extern void func_01B0B418(void);
@@ -62,7 +62,7 @@ void func_01B064F0(P8Task *arg0) {
         break;
     }
 
-    func_01B09098(&D_01B0DF58);
+    effect_motion_seq_update(&D_01B0DF58);
 }
 
 void func_01B066A8(void) {

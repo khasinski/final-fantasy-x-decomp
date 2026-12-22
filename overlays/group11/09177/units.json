@@ -25,7 +25,7 @@
       "effect_sound_seq_init": "0x01B03868",
       "particle_mgr_start": "0x01B040E0",
       "particle_mgr_get_shape_anim": "0x01B04670",
-      "fn_ovl_4df0": "0x01B04E10",
+      "vec3_dir_to_pitch_yaw": "0x01B04E10",
       "fn_ovl_5668": "0x01B05688"
     },
     "cflags": [
@@ -77,7 +77,7 @@
       "fn_ovl_0c30": "0x01B00C30",
       "fn_ovl_0f20": "0x01B00F20",
       "effect_task_free": "0x01B03E00",
-      "fn_ovl_4be0": "0x01B04C00",
+      "bezier_eval_cubic": "0x01B04C00",
       "fn_ovl_5488": "0x01B054A8",
       "fn_ovl_56e8": "0x01B05708",
       "fn_ovl_5e10": "0x01B05E30"
@@ -98,7 +98,7 @@
           "fn_ovl_0c30": "0x01B00C30",
           "fn_ovl_0f20": "0x01B00F20",
           "effect_task_free": "0x01B03E00",
-          "fn_ovl_4be0": "0x01B04C00",
+          "bezier_eval_cubic": "0x01B04C00",
           "fn_ovl_5488": "0x01B054A8",
           "fn_ovl_56e8": "0x01B05708",
           "fn_ovl_5e10": "0x01B05E30"
@@ -116,7 +116,7 @@
           "fn_ovl_0c30": "0x01B00CD0",
           "fn_ovl_0f20": "0x01B00FC0",
           "effect_task_free": "0x01B03EA0",
-          "fn_ovl_4be0": "0x01B04CA0",
+          "bezier_eval_cubic": "0x01B04CA0",
           "fn_ovl_5488": "0x01B05548",
           "fn_ovl_56e8": "0x01B057A8",
           "fn_ovl_5e10": "0x01B05ED0"

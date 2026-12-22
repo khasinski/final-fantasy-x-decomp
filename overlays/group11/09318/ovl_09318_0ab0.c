@@ -23,7 +23,7 @@ extern void fn_ovl_11b8(int, void *, int);
 extern float fn_ovl_1090(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_45c0(void *, int);
-extern void fn_ovl_2ba0(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0d18(P8Task *);
@@ -72,7 +72,7 @@ int ovl_09318_0ab0(void)
     g_ovl_obj.blend = 72;
     g_ovl_obj.fix = 0;
     fn_ovl_45c0(&g_ovl_obj, 16);
-    fn_ovl_2ba0(-1, &g_ovl_dat_4748, g_ovl_dat_0660);
+    effect_motion_seq_init(-1, &g_ovl_dat_4748, g_ovl_dat_0660);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0d18));
     return 0;
 }

@@ -14,7 +14,7 @@ extern void *D_01B0A06C;
 
 extern void MsEffectTerminate(int);
 extern void func_01B01768(void);
-extern int func_01B05448(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void func_01B07650(void);
 extern int func_01B09878(EffectScript *);
@@ -28,8 +28,8 @@ void func_01B015D0(SceneTask *task)
     D_01B00834 = D_01B0A06C;
     r0 = func_01B09878(&D_01B09F68);
     func_01B09878(&D_01B09FC8);
-    r1 = func_01B05448(&D_01B0A028);
-    func_01B05448(&D_01B0A048);
+    r1 = effect_motion_seq_update(&D_01B0A028);
+    effect_motion_seq_update(&D_01B0A048);
     if (r0 != 0 && r1 != 0) {
         s->ready = 1;
         func_01B01768();

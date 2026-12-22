@@ -224,17 +224,17 @@ void func_01B03430(void)
     copy_vec(w->v19B0, w->v1A60);
     v10[0] = -8.5f;
     v10[2] = -0.8f;
-    func_01B073B8(v00, w->v19B0, v10);
+    vec3_add_rotated_offset(v00, w->v19B0, v10);
 
     copy_vec(w->v19D0, w->v1A60);
     v10[0] = 0.0f;
     v10[2] = 13.0f;
-    func_01B073B8(v00, w->v19D0, v10);
+    vec3_add_rotated_offset(v00, w->v19D0, v10);
 
     copy_vec(w->v19F0, w->v1A60);
     v10[0] = 8.5f;
     v10[2] = -0.8f;
-    func_01B073B8(v00, w->v19F0, v10);
+    vec3_add_rotated_offset(v00, w->v19F0, v10);
 }
 
 void func_01B035C0(void)
@@ -255,19 +255,19 @@ void func_01B035C0(void)
     copy_vec(w->v1AA0[0], w->v1A60);
     v10[0] = -16.5f;
     v10[2] = -20.0f;
-    func_01B073B8(v00, w->v1AA0[0], v10);
+    vec3_add_rotated_offset(v00, w->v1AA0[0], v10);
 
     copy_vec(w->v1A70[1], w->v19D0);
     copy_vec(w->v1AA0[1], w->v1A60);
     v10[0] = 0.0f;
     v10[2] = -25.0f;
-    func_01B073B8(v00, w->v1AA0[1], v10);
+    vec3_add_rotated_offset(v00, w->v1AA0[1], v10);
 
     copy_vec(w->v1A70[2], w->v19F0);
     copy_vec(w->v1AA0[2], w->v1A60);
     v10[0] = 16.5f;
     v10[2] = -20.0f;
-    func_01B073B8(v00, w->v1AA0[2], v10);
+    vec3_add_rotated_offset(v00, w->v1AA0[2], v10);
 
     w->timer[0] = 0x43;
     w->timer[1] = 0x1C;

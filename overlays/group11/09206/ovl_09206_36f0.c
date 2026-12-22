@@ -13,7 +13,7 @@ extern P8Motion D_01B0C868;
 extern MeshEffect09206 *D_01B0C888;
 extern u8 *D_01B0C88C;
 
-extern int func_01B07000(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
 extern void func_01B09208(void);
 extern void func_01B09A30(void);
@@ -33,10 +33,10 @@ void func_01B036F0(P8Task *a0)
         copy_vec(s1->transforms[1].r[3].f, s1->poses[1].position.f);
         copy_vec(s1->transforms[2].r[3].f, s1->poses[2].position.f);
         copy_vec(s1->transforms[3].r[3].f, s1->poses[3].position.f);
-        func_01B07000(&D_01B0C808);
-        func_01B07000(&D_01B0C828);
-        func_01B07000(&D_01B0C848);
-        func_01B07000(&D_01B0C868);
+        effect_motion_seq_update(&D_01B0C808);
+        effect_motion_seq_update(&D_01B0C828);
+        effect_motion_seq_update(&D_01B0C848);
+        effect_motion_seq_update(&D_01B0C868);
         func_01B09A30();
     } else {
         s1->finished = 1;

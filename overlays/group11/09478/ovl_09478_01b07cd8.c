@@ -20,7 +20,7 @@ extern void *func_01B08BB8(int idx);
 extern void func_01B09798(int idx, int a1);
 extern void effect_apply_damage(void *p, int a1);
 extern void effect_task_free(P8Task *arg0);
-extern void func_01B0C5E8(float m[4][4], float *rot);
+extern void mtx_rot_zxy(float m[4][4], float *rot);
 
 
 static inline void wrap_add(float *p, float d) {
@@ -110,7 +110,7 @@ void func_01B07CD8(P8Task *arg0) {
         Ch_TextureLoadClut(tex, -1);
 
         sceVu0UnitMatrix(m1);
-        func_01B0C5E8(m1, item->rot);
+        mtx_rot_zxy(m1, item->rot);
         sceVu0UnitMatrix(m0);
         m0[3][1] = item->planeY;
         sceVu0MulMatrix(m1, m0, m1);

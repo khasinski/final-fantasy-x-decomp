@@ -118,7 +118,7 @@
       "D_01B09388": "0x01B09388",
       "D_01B093A8": "0x01B093A8",
       "func_01B01A80": "0x01B01A80",
-      "func_01B04DC8": "0x01B04DC8",
+      "effect_motion_seq_update": "0x01B04DC8",
       "effect_task_free": "0x01B05968",
       "func_01B08B48": "0x01B08B48"
     }
@@ -138,8 +138,8 @@
       "func_01B032B8": "0x01B032B8",
       "func_01B037C8": "0x01B037C8",
       "particle_mgr_start": "0x01B05C48",
-      "func_01B06A80": "0x01B06A80",
-      "func_01B06C50": "0x01B06C50",
+      "vec3_add_rotated_offset": "0x01B06A80",
+      "angle_unwrap_signed": "0x01B06C50",
       "func_01B09098": "0x01B09098"
     }
   },
@@ -167,7 +167,7 @@
     "functions": 1,
     "syms": {
       "D_01B093A8": "0x01B093A8",
-      "func_01B067C0": "0x01B067C0"
+      "curve_blend_5pt": "0x01B067C0"
     }
   },
   {
@@ -206,7 +206,7 @@
       "func_01B04598": "0x01B04598",
       "effect_task_alloc": "0x01B058E8",
       "effect_task_enqueue": "0x01B05AB0",
-      "func_01B06978": "0x01B06978",
+      "vec3_dir_to_pitch_yaw": "0x01B06978",
       "func_01B06B20": "0x01B06B20"
     }
   },
@@ -224,7 +224,7 @@
       "D_01B093A8": "0x01B093A8",
       "func_01B04448": "0x01B04448",
       "func_01B04598": "0x01B04598",
-      "func_01B04B18": "0x01B04B18"
+      "effect_target_make_scale_rot_mtx": "0x01B04B18"
     }
   },
   {
@@ -250,7 +250,7 @@
       "func_01B03328": "0x01B03328",
       "func_01B03D00": "0x01B03D00",
       "func_01B04390": "0x01B04390",
-      "func_01B04B18": "0x01B04B18",
+      "effect_target_make_scale_rot_mtx": "0x01B04B18",
       "effect_sound_seq_init": "0x01B053D0",
       "effect_task_alloc": "0x01B058E8",
       "effect_task_free": "0x01B05968",
@@ -290,7 +290,7 @@
     "syms": {
       "D_01B007C0": "0x01B007C0",
       "D_01B093A8": "0x01B093A8",
-      "func_01B04B18": "0x01B04B18"
+      "effect_target_make_scale_rot_mtx": "0x01B04B18"
     }
   },
   {
@@ -310,7 +310,7 @@
       "func_01B03200": "0x01B03200",
       "func_01B03328": "0x01B03328",
       "func_01B03B68": "0x01B03B68",
-      "func_01B06978": "0x01B06978"
+      "vec3_dir_to_pitch_yaw": "0x01B06978"
     }
   },
   {
@@ -325,7 +325,7 @@
     "syms": {
       "D_01B093A8": "0x01B093A8",
       "func_01B03458": "0x01B03458",
-      "func_01B06A80": "0x01B06A80"
+      "vec3_add_rotated_offset": "0x01B06A80"
     }
   }
 ]

@@ -14,12 +14,12 @@ extern ParticleShake *g_68d8;
 extern int g_0688[];
 extern void fn_0b50(P8Task *);
 
-extern int func_01B032F0(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(P8PppMgr *, u8 *);
 extern void func_01B01E98(void *);
 extern float func_01B01CA0(int);
 extern void func_01B01850(int, void *, int);
-extern void func_01B04EA0(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern P8PObj *func_01B05F98(void);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void func_01B01E10(int, int, void *);
@@ -29,7 +29,7 @@ void ovl_09429_1120(P8Task *task)
     int r0;
     int r1;
 
-    r0 = func_01B032F0(&g_68a8);
+    r0 = effect_motion_seq_update(&g_68a8);
     r1 = particle_mgr_update(&g_68e0, g_6924);
     if (r1 == 1 && r0 == 1 && g_68d0 <= 0 && (g_68d8->flags & 0x8000) && (g_68d4->flags & 0x8000)) {
         task->arg.value = 3;
@@ -69,7 +69,7 @@ void ovl_09429_11d8(void)
     vB0[3] = 1.0f;
     func_01B01850(-1, v80, 0);
     v80[1] = vA0[1];
-    func_01B04EA0(v90, vA0, v80);
+    vec3_dir_to_pitch_yaw(v90, vA0, v80);
     sceVu0UnitMatrix(m1);
     m1[10] = 0.5f;
     sceVu0RotMatrixY(m1, m1, v90[1]);

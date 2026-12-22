@@ -35,7 +35,7 @@ extern signed char MsGetChrFormation(s32);
 extern int MsSetChrFormation(s32, s32);
 extern void func_01B017D8(s32, void *, s32);
 extern void func_01B019B0(s32, void *);
-extern void func_01B031C0(s32, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void func_01B068A8(P8SoundFollower *, void *, void *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -96,7 +96,7 @@ s32 ovl_09294_0900(void)
         func_01B019B0(i, v00);
         e++;
         func_01B06580(c, i, v00, 0x10, 0.6f, 1.2f, 1.0f);
-        func_01B031C0(i, &c->motion, D_01B00468);
+        effect_motion_seq_init(i, &c->motion, D_01B00468);
         c->delay = 0x25;
         c->onStep = func_01B00DA0;
     }
@@ -106,7 +106,7 @@ s32 ovl_09294_0900(void)
         func_01B068A8(o, D_01B0D2E0, D_01B00450, 1);
         o->target = -1;
     }
-    func_01B031C0(-1, &D_01B06A18, D_01B00478);
+    effect_motion_seq_init(-1, &D_01B06A18, D_01B00478);
 
     t = effect_task_alloc(func_01B00C48);
     t->group = 1;

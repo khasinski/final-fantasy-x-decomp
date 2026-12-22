@@ -242,7 +242,7 @@
       "effect_task_alloc": "0x01B03820",
       "effect_task_free": "0x01B038A0",
       "effect_task_enqueue": "0x01B039E8",
-      "func_01B048B0": "0x01B048B0",
+      "vec3_dir_to_pitch_yaw": "0x01B048B0",
       "func_01B04F68": "0x01B04F68",
       "func_01B051A8": "0x01B051A8"
     },
@@ -255,7 +255,7 @@
           "effect_task_alloc": "0x01B03820",
           "effect_task_free": "0x01B038A0",
           "effect_task_enqueue": "0x01B039E8",
-          "func_01B048B0": "0x01B048B0",
+          "vec3_dir_to_pitch_yaw": "0x01B048B0",
           "func_01B04F68": "0x01B04F68",
           "func_01B051A8": "0x01B051A8"
         }
@@ -268,7 +268,7 @@
           "effect_task_alloc": "0x01B03D30",
           "effect_task_free": "0x01B03DB0",
           "effect_task_enqueue": "0x01B03EF8",
-          "func_01B048B0": "0x01B04DC0",
+          "vec3_dir_to_pitch_yaw": "0x01B04DC0",
           "func_01B04F68": "0x01B05478",
           "func_01B051A8": "0x01B056B8"
         }
@@ -281,7 +281,7 @@
           "effect_task_alloc": "0x01B03C28",
           "effect_task_free": "0x01B03CA8",
           "effect_task_enqueue": "0x01B03DF0",
-          "func_01B048B0": "0x01B04CB8",
+          "vec3_dir_to_pitch_yaw": "0x01B04CB8",
           "func_01B04F68": "0x01B05370",
           "func_01B051A8": "0x01B055B0"
         }
@@ -294,7 +294,7 @@
           "effect_task_alloc": "0x01B03BA8",
           "effect_task_free": "0x01B03C28",
           "effect_task_enqueue": "0x01B03D70",
-          "func_01B048B0": "0x01B04C38",
+          "vec3_dir_to_pitch_yaw": "0x01B04C38",
           "func_01B04F68": "0x01B052F0",
           "func_01B051A8": "0x01B05530"
         }
@@ -307,7 +307,7 @@
           "effect_task_alloc": "0x01B03BD8",
           "effect_task_free": "0x01B03C58",
           "effect_task_enqueue": "0x01B03DA0",
-          "func_01B048B0": "0x01B04C68",
+          "vec3_dir_to_pitch_yaw": "0x01B04C68",
           "func_01B04F68": "0x01B05320",
           "func_01B051A8": "0x01B05560"
         }
@@ -344,15 +344,15 @@
       "D_01B82540": "0x01B82540",
       "func_01B01138": "0x01B01138",
       "func_01B01260": "0x01B01260",
-      "func_01B02C48": "0x01B02C48",
+      "effect_motion_seq_init": "0x01B02C48",
       "effect_sound_seq_init": "0x01B03308",
       "effect_task_alloc": "0x01B03820",
       "effect_task_enqueue": "0x01B039E8",
       "particle_mgr_init": "0x01B03AA8",
       "particle_mgr_start": "0x01B03B80",
       "particle_mgr_get_shape_anim": "0x01B04110",
-      "func_01B048B0": "0x01B048B0",
-      "func_01B049B8": "0x01B049B8",
+      "vec3_dir_to_pitch_yaw": "0x01B048B0",
+      "vec3_add_rotated_offset": "0x01B049B8",
       "func_01B04F48": "0x01B04F48",
       "func_01B05128": "0x01B05128",
       "func_01B055B8": "0x01B055B8",

@@ -39,7 +39,7 @@ extern void *func_01B01D28(int);
 extern void func_01B02948(int, int);
 extern void *func_01B02EB8(void *);
 extern void effect_copy_screen_camera_mtx(float (*)[4], float (*)[4]);
-extern void func_01B03240(int, int, int);
+extern void effect_target_set_texture_base(int, int, int);
 
 void ovl_09319_1200(void)
 {
@@ -52,7 +52,7 @@ void ovl_09319_1200(void)
     o->w04 = 2;
     o->pC4 = s1;
     s0 = func_01B01660(0);
-    func_01B03240(1, 15360, 12000);
+    effect_target_set_texture_base(1, 15360, 12000);
     if (s0 == 13) {
         Ch_ModelSetHide(s1, 1, 1);
     }

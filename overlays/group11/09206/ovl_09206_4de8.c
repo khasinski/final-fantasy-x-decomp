@@ -19,7 +19,7 @@ extern Work1970 *D_01B0C870;
 
 extern void func_01B05A00(int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void func_01B08CB8(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B09248(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0BD58(void);
 
@@ -38,7 +38,7 @@ void func_01B04DE8(void)
     v1.y = 0.0f;
     v1.z = 0.0f;
     v1.w = 1.0f;
-    func_01B08CB8(&v0, &w->v960, &v1);
+    vec3_add_rotated_offset(&v0, &w->v960, &v1);
 
     if (w->fD64 > 0) {
         ShapeAnimation **ptr;

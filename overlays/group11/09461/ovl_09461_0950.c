@@ -37,10 +37,10 @@ extern float func_01B01C10(int);
 extern int func_01B01AE8(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float func_01B05530(float *, float *);
-extern void func_01B05388(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void func_01B060D8(void *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
-extern void func_01B03720(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern P8Task *func_01B013A8(ScaledImpactParticle *, int);
@@ -103,7 +103,7 @@ int func_01B00950(void)
             particle_mgr_start(mgr, ctx, 1, 0.2f, t49 + r, 0, particle_apply_damage);
             func_01B01D38(i, ctx->trans.f, 1);
             ctx->param.chr = func_01B01AE8(i);
-            func_01B05388(v2, ctx->trans.f, v0);
+            vec3_dir_to_pitch_yaw(v2, ctx->trans.f, v0);
             ctx->rot.v.y = v2[1];
             effect_sound_seq_init(heap + 0x1F0040 + (i << 6), D_01B0D3E0, D_01B004B8);
             ctx->attachment = heap + 0x1F0040 + (i << 6);
@@ -115,7 +115,7 @@ int func_01B00950(void)
     effect_set_map_color_mod(1);
     D_01B06D58 = 0x1D;
     D_01B06D5C = 0x59;
-    func_01B03720(-1, &D_01B06328, D_01B004D0);
+    effect_motion_seq_init(-1, &D_01B06328, D_01B004D0);
 
     task = effect_task_alloc(func_01B00D48);
     task->group = 1;

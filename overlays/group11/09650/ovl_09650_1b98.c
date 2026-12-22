@@ -29,7 +29,7 @@ extern void *D_01B0A480;
 
 extern void MsEffectTerminate(int);
 extern void func_01B01E38(void);
-extern int func_01B05380(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void func_01B07588(void);
@@ -47,7 +47,7 @@ void func_01B01B98(void *a0)
     func_01B097B0(&D_01B0A3F8);
     if (r == 0) {
         copy_vec(s->vec9B0, s->vec9D0);
-        func_01B05380(&D_01B0A458);
+        effect_motion_seq_update(&D_01B0A458);
         func_01B07DB0();
     } else {
         s->w628C = 1;

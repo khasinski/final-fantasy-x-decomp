@@ -2,7 +2,7 @@
 #include "paths.h"
 
 extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void func_01B06FE8(void *, void *, void *), func_01B03890(int, void *, int);
+extern void vec3_add_rotated_offset(void *, void *, void *), func_01B03890(int, void *, int);
 extern void func_01B07758(void *, void *, void *);
 extern PathTask *effect_task_alloc(void (*)(PathTask *));
 extern void effect_task_enqueue(PathTask *);
@@ -38,7 +38,7 @@ extern void effect_task_enqueue(PathTask *);
         frame.offset.f[0] = (sign) * 2.0f; \
         frame.offset.f[2] = -18; \
     } \
-    func_01B06FE8(rotation, frame.point.f, offset); \
+    vec3_add_rotated_offset(rotation, frame.point.f, offset); \
     /* DEBT(ORDER): Require 1.0f at this point to constrain instruction scheduling. */ \
      \
     frame.point.f[1] += 1; \
@@ -54,12 +54,12 @@ extern void effect_task_enqueue(PathTask *);
     if (narrow) end[1] -= 3; \
     frame.offset.f[0] = (sign) * 3.0f; \
     frame.offset.w[2] = 0; \
-    func_01B06FE8(rotation, end, offset); \
+    vec3_add_rotated_offset(rotation, end, offset); \
     frame.point.w[0] = 0; frame.point.w[1] = 0; frame.point.w[2] = 0; \
     frame.point.f[3] = 1; \
     frame.offset.f[0] = (sign) * ((narrow) ? 10.0f : 20.0f); \
     frame.offset.w[2] = 0; \
-    func_01B06FE8(rotation, frame.point.f, offset); \
+    vec3_add_rotated_offset(rotation, frame.point.f, offset); \
     INTERPOLATE(quarter, spline->control[0], end, 0x3E800000u, qreg); \
     BEND_POINT(spline->control[1], (narrow) ? 30.0f : 10.0f); \
     INTERPOLATE(*middle, spline->control[0], end, 0x3F000000u, mreg); \

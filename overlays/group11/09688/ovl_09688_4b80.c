@@ -30,7 +30,7 @@ extern const P8MotCmd D_01B00FB8[];
 
 void func_01B066A0(void *a0);
 void func_01B07328(u32 a0, void *a1, s32 a2);
-void func_01B0AAF0(void *a0, void *a1, void *a2);
+void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float func_01B0AC98(void *a0, void *a1);
 void func_01B04B40(void *a0, s32 a1);
 void func_01B04A10(P8Task *);
@@ -42,12 +42,12 @@ void particle_apply_damage(P8PObj *);
 void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
 void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
-extern void func_01B08D10(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void func_01B06710(void);
-float func_01B0A8A8(float f0, float f1, float f2, float f3);
+float bezier_eval_quad(float f0, float f1, float f2, float f3);
 void func_01B07828(s32 a0, s32 a1, void *a2);
 void func_01B0D470(ColorTrack *a0, s32 a1);
-void func_01B0ABF8(void *a0, void *a1, void *a2);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 
 void func_01B04EE8(P8Task *task);
 void func_01B050A0(P8Task *task);
@@ -67,7 +67,7 @@ void func_01B04B80(void)
         u8 id = base->cur_slot->targets[i];
         copy_vec(sub->start, v0);
         func_01B07328(id, sub->end, 4);
-        func_01B0AAF0(sub->rotation, sub->start, sub->end);
+        vec3_dir_to_pitch_yaw(sub->rotation, sub->start, sub->end);
         sub->remaining = (s32)(func_01B0AC98(sub->start, sub->end) * 0.125f);
         if (sub->remaining < 0) {
             sub->remaining = 1;
@@ -192,7 +192,7 @@ void func_01B050A0(P8Task *task)
     if (sub->remaining > 0) {
         sub->remaining--;
         if (sub->remaining == 8) {
-            func_01B08D10(-1, &D_01B0DC88, D_01B00FB8);
+            effect_motion_seq_init(-1, &D_01B0DC88, D_01B00FB8);
             group->delay = 39;
         }
         if (sub->remaining == 0) {
@@ -205,7 +205,7 @@ void func_01B050A0(P8Task *task)
     for (i = 0; i < 3; i++) {
         tmp[i] = sub->start[i] * omt + sub->end[i] * t;
     }
-    tmp[1] = func_01B0A8A8(sub->start[1], sub->start[1] - 15.0f, sub->end[1], t);
+    tmp[1] = bezier_eval_quad(sub->start[1], sub->start[1] - 15.0f, sub->end[1], t);
     tmp[3] = 1.0f;
 
     if (sub->remaining <= 0) {
@@ -302,8 +302,8 @@ void func_01B05230(P8Task *task)
                 tmp[3] = one;
                 /* DEBT(ORDER): Store the homogeneous component before the Z component. */
                 tmp[2] = -prod;
-                func_01B0ABF8(p0, p1, p2);
-                func_01B0AAF0(v1, v2, tmp);
+                vec3_add_rotated_offset(p0, p1, p2);
+                vec3_dir_to_pitch_yaw(v1, v2, tmp);
                 {
                     float nz = -0.7f;
                     v2b0 = sub->v2B0;
@@ -316,7 +316,7 @@ void func_01B05230(P8Task *task)
                 }
             }
             MMI_COPY_VEC_A3(v2b0, v2);
-            func_01B0ABF8(v1, v2b0, tmp);
+            vec3_add_rotated_offset(v1, v2b0, tmp);
             MMI_COPY_VEC_A3(sub->end, v2a0);
             {
                 float len;

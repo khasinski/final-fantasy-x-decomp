@@ -27,7 +27,7 @@ void func_01B01288(void) {
     v1[1] = 0.0f;
     v1[2] = func_01B02F98(*(s32 *)(s + 0x54A4)) + 20.0f;
     v1[3] = 1.0f;
-    func_01B06380(v2, v0, v1);
+    vec3_add_rotated_offset(v2, v0, v1);
 
     v0[1] = *(float *)(s + 0xF74);
     d = func_01B06420(s + 0xF70, v0);

@@ -27,8 +27,8 @@ static inline void copy_vec(void *dst, void *src) {
 extern u8 *D_01B08E28;
 extern u8 D_01B08D60[];
 
-extern void func_01B05FC8(float *, float);
-extern float func_01B05B38(float, float, float, float, float);
+extern void mtx_scale_xyz(float *, float);
+extern float bezier_eval_cubic(float, float, float, float, float);
 extern void func_01B06640(void *, float *, float *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
@@ -57,7 +57,7 @@ void func_01B01608(void) {
     s32 i;
 
     sceVu0UnitMatrix(mat);
-    func_01B05FC8(mat, 0.06f);
+    mtx_scale_xyz(mat, 0.06f);
 
     it = (Item1CA0_09493 *)(s + 0x1250);
     for (i = 0; i < 16; it++, i++) {
@@ -71,7 +71,7 @@ void func_01B01608(void) {
             it->remaining--;
             t = (float)it->remaining / (float)it->duration;
             for (j = 0; j < 3; j++) {
-                vec[j] = func_01B05B38(endpoint[j], it->p20[j], it->p10[j], it->p00[j], t);
+                vec[j] = bezier_eval_cubic(endpoint[j], it->p20[j], it->p10[j], it->p00[j], t);
             }
             func_01B06640(it->render, mat, vec);
             if (it->remaining == 0) {
@@ -82,7 +82,7 @@ void func_01B01608(void) {
                 copy_vec(it->p40, endpoint);
                 t = 1.0f / (float)it->duration;
                 for (j = 0; j < 3; j++) {
-                    it->p50[j] = func_01B05B38(endpoint[j], it->p20[j], it->p10[j], it->p00[j], t);
+                    it->p50[j] = bezier_eval_cubic(endpoint[j], it->p20[j], it->p10[j], it->p00[j], t);
                 }
                 ENDPOINT_DELTA(endpoint, it->p50);
                 {

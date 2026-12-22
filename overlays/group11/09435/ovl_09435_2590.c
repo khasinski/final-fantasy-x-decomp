@@ -39,7 +39,7 @@ extern void func_01B02358(Sub2590 *);
 extern void func_01B02500(Sub2590 *);
 extern void func_01B02B68(int, float);
 extern void func_01B02BD8(int, void *, int);
-extern void func_01B04918(void *, int);
+extern void effect_motion_seq_end(void *, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 
 void func_01B02590(EffectScript *a0)
@@ -70,7 +70,7 @@ void func_01B02590(EffectScript *a0)
                 if (s->f958 < s->f95C) {
                     s->f96C = 0;
                 } else {
-                    func_01B04918(D_01B09228, 0);
+                    effect_motion_seq_end(D_01B09228, 0);
                     a0->state = r1;
                 }
             } else if (s->f960 == 0x17) {
@@ -101,7 +101,7 @@ void func_01B02590(EffectScript *a0)
         float ang;
         float t;
         s->f968--;
-        ang = func_01B06500(s->v720[1], s->v740[1]);
+        ang = angle_unwrap_signed(s->v720[1], s->v740[1]);
         t = (float)s->f968 / 10.0f;
         ang = ang * (1.0f - t) + s->v720[1] * t;
         if (ang > 3.14159274f) {

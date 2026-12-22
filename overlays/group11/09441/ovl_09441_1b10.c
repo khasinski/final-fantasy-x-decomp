@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "vu0.h"
 
-float func_01B06C50(float a0, float a1);
+float angle_unwrap_signed(float a0, float a1);
 void func_01B032B8(int a0, float a1);
 void func_01B037C8(int a0, int a1, int a2, void *a3);
 
@@ -15,7 +15,7 @@ void func_01B01B10(void)
     if (s0->turnFrames > 0) {
         s0->turnFrames -= 1;
     }
-    f0 = func_01B06C50(s0->initialYaw, s0->targetYaw);
+    f0 = angle_unwrap_signed(s0->initialYaw, s0->targetYaw);
     t = (float)s0->turnFrames * 0.0625f;
     ang = f0 * (1.0f - t) + s0->initialYaw * t;
     if (ang > 3.1415927f) {
@@ -46,7 +46,7 @@ void func_01B01BE0(P8PObj *a0)
         v2[1] = 0.0f;
         v2[2] = -1.5f;
         v2[3] = 1.0f;
-        func_01B06A80(v1, a0->trans.f, v2);
+        vec3_add_rotated_offset(v1, a0->trans.f, v2);
     }
 }
 

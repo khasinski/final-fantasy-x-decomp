@@ -7,7 +7,7 @@ extern float D_01B00F70;
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *t);
 void effect_task_free(P8Task *t);
-float func_01B08968(float a0, float a1, float a2, float a3);
+float bezier_eval_quad(float a0, float a1, float a2, float a3);
 float op_random(float a0);
 
 void func_01B0B818(P8Task *t);
@@ -44,8 +44,8 @@ void func_01B0B818(P8Task *t)
 
     if (s0->remaining > 0 && --s0->remaining > 0) {
         s0->phase += s0->increment;
-        f20 = func_01B08968(s0->curve[0][0], s0->curve[0][1], s0->curve[0][2], s0->phase);
-        f21 = func_01B08968(s0->curve[1][0], s0->curve[1][1], s0->curve[1][2], s0->phase);
+        f20 = bezier_eval_quad(s0->curve[0][0], s0->curve[0][1], s0->curve[0][2], s0->phase);
+        f21 = bezier_eval_quad(s0->curve[1][0], s0->curve[1][1], s0->curve[1][2], s0->phase);
         if (s0->flags & 1) {
             f20 = op_random(f20);
         }

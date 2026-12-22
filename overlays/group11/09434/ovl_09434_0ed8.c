@@ -46,13 +46,13 @@ extern void *ovl_get_se(int);
 extern void ovl_1d58(int, int, int, void *);
 extern void ovl_1e78(int, int, void *);
 extern float ovl_get_dist(int);
-extern void ovl_cam_set(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern int ovl_23b0(int, int);
 extern float ovl_50f0(void *, void *);
 extern void ovl_fade(void *, int, int, float, float);
-extern float ovl_bezier(float, float, float, float, float, float);
-extern float ovl_bezier3(float, float, float, float);
+extern float curve_blend_5pt(float, float, float, float, float, float);
+extern float bezier_eval_quad(float, float, float, float);
 extern void ovl_set_pos(int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_71d8(void *, int);
@@ -92,7 +92,7 @@ void ovl_09434_0fb0(void)
     v1[0] = 0.0f;
     v1[1] = 0.0f;
     v1[2] = ovl_get_dist(0) + 10.0f;
-    ovl_cam_set(v0, w->posac0, v1);
+    vec3_add_rotated_offset(v0, w->posac0, v1);
 
     w->fc98 = 50;
     {
@@ -136,11 +136,11 @@ void ovl_09434_11c8(void)
     t = (float)w->fc98 / 50.0f;
     for (i = 0; i < 3; i++) {
         float d = w->posac0[i] - w->posab0[i];
-        pos[i] = w->posab0[i] + ovl_bezier(d, d * 0.9f, d * 0.65f, d * 0.3, 0.0f, t);
+        pos[i] = w->posab0[i] + curve_blend_5pt(d, d * 0.9f, d * 0.65f, d * 0.3, 0.0f, t);
     }
     pos[1] = w->posab0[1];
     if (w->fc98 < 23) {
-        pos[1] += ovl_bezier3(0.0f, w->fc90, 0.0f, (float)w->fc98 / 23.0f);
+        pos[1] += bezier_eval_quad(0.0f, w->fc90, 0.0f, (float)w->fc98 / 23.0f);
     }
     ovl_set_pos(-1, pos);
 }

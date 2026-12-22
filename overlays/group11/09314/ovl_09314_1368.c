@@ -51,7 +51,7 @@ void ovl_09314_1368(Task1368 *a0)
     v30.y = 0.0f;
     v30.z = 2.0f;
     v30.w = 1.0f;
-    func_01B05330(&v10, &v00, &v30);
+    vec3_add_rotated_offset(&v10, &v00, &v30);
 
     v20.x = v20.y = v20.z = 0.0f;
     v20.w = 1.0f;
@@ -59,7 +59,7 @@ void ovl_09314_1368(Task1368 *a0)
     v30.y = 0.0f;
     v30.z = -0.2f;
     v30.w = 1.0f;
-    func_01B05330(&v10, &v20, &v30);
+    vec3_add_rotated_offset(&v10, &v20, &v30);
 
     s0 = func_01B07C40();
     if (s0 != 0) {

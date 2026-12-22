@@ -26,13 +26,13 @@ extern const P8MotCmd D_01B00420[];
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B063C8(void *, s32);
 extern float func_01B01648(s32);
-extern void func_01B04EC8(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern P8PObj *func_01B06418(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B010D8(Flight *);
-extern int func_01B02B60(s8 *);
+extern int effect_targets_pick_weighted_hits(s8 *);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void func_01B03158(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern P8Task *func_01B05AC8(BounceParticle *, s32);
@@ -95,7 +95,7 @@ s32 ovl_09328_08a0(void)
 
     func_01B01770(-1, v90, 0);
     v90[1] -= 41.0f;
-    func_01B04EC8(vA0, v90, vB0);
+    vec3_add_rotated_offset(vA0, v90, vB0);
 
     for (s2 = 0; s2 < 14; s2++) {
         float ang;
@@ -130,7 +130,7 @@ s32 ovl_09328_08a0(void)
         }
     }
 
-    func_01B02B60(arrC0);
+    effect_targets_pick_weighted_hits(arrC0);
     s3 = 23;
     s1 = (Flight *)(p + 0x162F40);
     for (s2 = 0; s2 < D_01B00478.total; s2++) {
@@ -151,7 +151,7 @@ s32 ovl_09328_08a0(void)
     }
 
     effect_sound_seq_init(D_01B064E0, D_01B0B8E0, D_01B003F0);
-    func_01B03158(-1, &D_01B064B8, D_01B00420);
+    effect_motion_seq_init(-1, &D_01B064B8, D_01B00420);
     t = effect_task_alloc(func_01B00DE8);
     t->group = 1;
     effect_task_enqueue(t);

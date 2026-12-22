@@ -15,7 +15,7 @@ extern P8Motion D_01B09338;
 
 extern void func_01B068D0(void);
 extern s32 func_01B08AF8(EffectScript *);
-extern int func_01B046C8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B01150(void);
 extern void effect_task_free(void *);
 
@@ -27,7 +27,7 @@ void func_01B00FC8(void *a0) {
     func_01B068D0();
     D_01B00B04 = D_01B0935C;
     r1 = func_01B08AF8(&D_01B092D8);
-    r2 = func_01B046C8(&D_01B09338);
+    r2 = effect_motion_seq_update(&D_01B09338);
     if (r1 != 0 && r2 != 0) {
         *(s32 *)(s + 0x54C8) = 1;
         func_01B01150();

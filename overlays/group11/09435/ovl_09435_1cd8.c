@@ -34,9 +34,9 @@ extern const P8MotCmd D_01B00650[];
 
 extern void func_01B02BD8(int, void *, int);
 extern void func_01B01790(Sub1CD8 *);
-extern void func_01B045C0(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float func_01B06410(void *, void *);
-extern void func_01B06330(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B01CD8(Sub1CD8 *s)
 {
@@ -51,7 +51,7 @@ void func_01B01CD8(Sub1CD8 *s)
         copy_vec4_a3(s->v740, s->v730);
         s->f968 = 6;
         s->f97C = 1;
-        func_01B045C0(-1, &D_01B09228, D_01B00650);
+        effect_motion_seq_init(-1, &D_01B09228, D_01B00650);
     }
     func_01B02BD8(-1, tmp, 0);
     {
@@ -99,6 +99,6 @@ void func_01B01CD8(Sub1CD8 *s)
         v20[3] = 0.0f;
         v10[0] = 0.0f;
         v10[1] = 0.0f;
-        func_01B06330(a0, a1, a2);
+        vec3_add_rotated_offset(a0, a1, a2);
     }
 }

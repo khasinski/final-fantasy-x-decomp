@@ -6,7 +6,7 @@
 #define GET_ANIMATION particle_mgr_get_shape_anim
 #define GET_HEIGHT func_01B03C18
 #define GET_JOINT func_01B03C68
-#define ROTATE_MATRIX func_01B07040
+#define ROTATE_MATRIX mtx_rot_zxy
 #define ALLOC_SLOT func_01B09EB8
 #define PLAY_SHAPE func_01B074B0
 #define EMIT_JOINT func_01B02200

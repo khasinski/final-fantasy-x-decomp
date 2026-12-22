@@ -57,8 +57,8 @@ extern int fn_ovl_0df0(int);
 extern float fn_ovl_0f18(int);
 extern void fn_ovl_1040(int, P8Vec *, int);
 extern int fn_ovl_1980(int);
-extern int fn_ovl_2430(signed char *);
-extern void fn_ovl_2a28(int, P8Motion *, const P8MotCmd *);
+extern int effect_targets_pick_weighted_hits(signed char *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern Ovl09536Task *effect_task_alloc(int (*)(void));
@@ -87,7 +87,7 @@ int ovl_09536_08b0(void) {
     g_ovl_ptr_5c00 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_dat_c870, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5c00, 0x40000);
-    fn_ovl_2430(targets);
+    effect_targets_pick_weighted_hits(targets);
 
     obj = g_ovl_objs;
     cf = (Ovl09536ColorFade *)(p + 0x140400);
@@ -132,7 +132,7 @@ int ovl_09536_08b0(void) {
 
     end_delay = delay - 60;
     g_ovl_cam_cfg[0].arg = end_delay;
-    fn_ovl_2a28(-1, &g_ovl_dat_4808, (end_delay > 0) ? &g_ovl_cam_cfg[0] : &g_ovl_cam_cfg[1]);
+    effect_motion_seq_init(-1, &g_ovl_dat_4808, (end_delay > 0) ? &g_ovl_cam_cfg[0] : &g_ovl_cam_cfg[1]);
 
     f = g_ovl_fades;
     fn_ovl_4490(&f[0], 1.0f, 0.5f, 8, 0);

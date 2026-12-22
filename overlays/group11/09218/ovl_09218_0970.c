@@ -78,8 +78,8 @@ extern float func_01B01930(int);
 extern void func_01B01980(int, int, int, Vec4 *);
 extern void func_01B01AA0(int, int, float (*)[4]);
 extern void func_01B02660(int, float, float, float, int);
-extern void func_01B02EC8(int, P8Motion *, const P8MotCmd *);
-extern int func_01B02F80(P8Motion *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -140,7 +140,7 @@ int ovl_09218_0970(void)
         }
     }
 
-    func_01B02EC8(-1, &D_01B048F8, D_01B00530);
+    effect_motion_seq_init(-1, &D_01B048F8, D_01B00530);
     effect_task_enqueue(effect_task_alloc(ovl_09218_0c00));
     return 0;
 }
@@ -151,7 +151,7 @@ void ovl_09218_0c00(P8Task *a0)
     int i;
 
     ovl_09218_0ce8();
-    if (func_01B02F80(&D_01B048F8) == 1 && r == 1) {
+    if (effect_motion_seq_update(&D_01B048F8) == 1 && r == 1) {
         for (i = 0; i < D_01B00578.w04; i++) {
             func_01B02660(i, 1.0f, 1.0f, 1.0f, 1);
         }

@@ -36,7 +36,7 @@ extern Ovl09209BD38 D_01B0BD38;
 extern void func_01B04D28(s32, float *, s32);
 extern float func_01B04C00(s32);
 extern void func_01B05F98(s32, void *);
-extern void func_01B06518(s32, void *, float *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, float *);
 extern void func_01B05968(s32, s32);
 extern s32 func_01B05458(void *);
 extern float func_01B05178(s32);
@@ -78,7 +78,7 @@ void ovl_09209_01b021a8(void)
     MMI_COPY_VEC_A3(w->f9C0, v1);
     MMI_COPY_VEC_A3(w->f9D0, v0);
     func_01B05F98(-1, w->f980);
-    func_01B06518(-1, w->f980, v1);
+    effect_target_make_scale_rot_mtx(-1, w->f980, v1);
     func_01B05968(-1, 0);
     ret = func_01B05458(w->f9F0);
     if (s7 == 0x018B0046) {

@@ -25,7 +25,7 @@ void func_01B01598(void *a0, int a1);
 void func_01B016D0(void);
 void particle_mgr_free(void *a0, void *a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void func_01B043E0(int a0, void *a1, void *a2);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
 void func_01B01D50(P8Task *task)
 {
@@ -135,7 +135,7 @@ void func_01B01FD8(P8Task *task)
 #define SHARED_S4 func_01B01898
 #define SHARED_S5 particle_mgr_free
 #define SHARED_S6 particle_mgr_start
-#define SHARED_S7 func_01B043E0
+#define SHARED_S7 effect_target_make_scale_rot_mtx
 #define SHARED_S8 effect_task_alloc
 #define SHARED_S9 func_01B01FD8
 #define SHARED_S10 effect_task_enqueue

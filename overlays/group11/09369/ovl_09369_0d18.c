@@ -55,7 +55,7 @@ extern unsigned char g_ovl_res[];
 extern void fn_ovl_0fb0(P8Task *);
 extern float fn_ovl_12f0(int);
 extern void fn_ovl_1418(int, OvlVec3_09369_0d18 *, int);
-extern void fn_ovl_2e00(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, OvlObj_09369_0d18 *, int, float, int, int, void *);
 extern void fn_ovl_50c0(OvlColor *, int);
 extern void fn_ovl_54b0(P8SoundFollower *, void *, void *, int);
@@ -116,6 +116,6 @@ void ovl_09369_0d18(P8Task *t) {
     cam = &g_ovl_cam;
     fn_ovl_54b0(cam, g_ovl_res, g_ovl_dat_0720, 1);
     cam->target = -1;
-    fn_ovl_2e00(-1, &g_ovl_dat_5628, g_ovl_dat_0738);
+    effect_motion_seq_init(-1, &g_ovl_dat_5628, g_ovl_dat_0738);
     t->top->fn = fn_ovl_0fb0;
 }

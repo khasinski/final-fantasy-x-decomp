@@ -18,7 +18,7 @@ extern P8Motion D_01B0A460;
 
 extern void func_01B07458(void);
 extern s32 func_01B09680(EffectScript *);
-extern int func_01B05250(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B07C80(void);
 extern void func_01B02160(void);
 
@@ -35,10 +35,10 @@ void func_01B01DB8(void *a0) {
         copy_vec(s + 0xB40, s + 0xC80);
         copy_vec(s + 0xB80, s + 0xCA0);
         copy_vec(s + 0xBC0, s + 0xCC0);
-        func_01B05250(&D_01B0A400);
-        func_01B05250(&D_01B0A420);
-        func_01B05250(&D_01B0A440);
-        func_01B05250(&D_01B0A460);
+        effect_motion_seq_update(&D_01B0A400);
+        effect_motion_seq_update(&D_01B0A420);
+        effect_motion_seq_update(&D_01B0A440);
+        effect_motion_seq_update(&D_01B0A460);
         func_01B07C80();
     } else {
         *(s32 *)(s + 0xEDC) = 1;

@@ -4,7 +4,7 @@
 extern s32 D_01B00D2C;
 extern void D_01B02510(P8Task *);
 
-extern void func_01B080C8(void *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
 extern float func_01B08270(float *, float *);
 
 void func_01B02698(void) {
@@ -20,7 +20,7 @@ void func_01B02698(void) {
         P8Task *task;
         MMI_COPY_VEC_A3(item->start, pos);
         func_01B04A88(i, item->end, 4);
-        func_01B080C8(item->angles, item->start, item->end);
+        vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
         item->remaining = (s32)(func_01B08270(item->start, item->end) * 0.125f);
         if (item->remaining < 0) {
             item->remaining = 1;

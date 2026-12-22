@@ -35,14 +35,14 @@ int func_002EFD78(void);
 P8Task *func_01B01320(ImpactParticle *a0, int a1);
 int func_01B01AA8(int a0);
 void func_01B01CF8(int a0, float *a1, int a2);
-extern void func_01B036E0(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void effect_set_map_color_mod(int a0);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
-void func_01B05348(float *a0, float *a1, float *a2);
+void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
 float func_01B054F0(float *a0, float *a1);
 void func_01B06098(void *a0, int a1, int a2, float a3, float a4);
 
@@ -97,7 +97,7 @@ int func_01B00950(void)
         particle_mgr_start(mgr, obj, 1, delay + (func_002EFD78() % 10), 0, particle_apply_damage, 0.2f);
         func_01B01CF8(i, obj->trans.f, 1);
         obj->param.chr = func_01B01AA8(i);
-        func_01B05348(v20, obj->trans.f, v00);
+        vec3_dir_to_pitch_yaw(v20, obj->trans.f, v00);
         obj->rot.v.y = v20[1];
         effect_sound_seq_init(base + (i * 0x40 + 0x18E040), D_01B0C730, D_01B004B8);
         obj->attachment = base + (i * 0x40 + 0x18E040);
@@ -109,7 +109,7 @@ int func_01B00950(void)
     D_01B06D18 = 0x1D;
     D_01B06D1C = 0x59;
     D_01B06D20 = 0x1E;
-    func_01B036E0(-1, &D_01B062E8, D_01B004D0);
+    effect_motion_seq_init(-1, &D_01B062E8, D_01B004D0);
 
     t = effect_task_alloc(D_01B00CF8);
     t->group = 1;

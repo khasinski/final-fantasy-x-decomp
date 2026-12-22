@@ -6,7 +6,7 @@ extern u8 g_sym_dae0[];
 
 extern void effect_task_free(void *);
 extern void g_fn_7810(int, int);
-extern void g_fn_82e0(void *, int);
+extern void effect_motion_seq_end(void *, int);
 extern void g_fn_7268(int, int);
 extern void g_fn_73a8(int);
 extern void g_fn_7460(int);
@@ -27,7 +27,7 @@ void func_01B06070(void)
         st->scene.reflectionTask = 0;
     }
     g_fn_7810(-1, 0);
-    g_fn_82e0(g_sym_dae0, 0);
+    effect_motion_seq_end(g_sym_dae0, 0);
     g_fn_7268(-1, 1);
     g_fn_73a8(1);
     g_fn_7460(1);

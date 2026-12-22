@@ -11,7 +11,7 @@ void SHARED_FN(void)
     if (g_state_db20->cleanedUp == 0) {
         g_fn_7460(1);
         g_fn_7810(-1, 0);
-        g_fn_82e0(g_sym_dae0, 0);
+        effect_motion_seq_end(g_sym_dae0, 0);
         g_fn_73a8(1);
         g_fn_af98();
     }

@@ -21,8 +21,8 @@ extern Ovl09493Work_1120 *D_01B08E28;
 
 extern void *func_01B02540(int);
 extern void func_01B02D40(void *);
-extern void func_01B05D48(void *, void *, void *);
-extern void func_01B05E50(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B05EF0(void *, void *);
 
 void ovl_09493_1120(void)
@@ -43,7 +43,7 @@ void ovl_09493_1120(void)
     s.sp20[2] = 0.0f;
     s.sp20[3] = 0.0f;
     s.sp10[0] = 0.0f;
-    func_01B05E50(s.sp20, &s.sp00, s.sp10);
+    vec3_add_rotated_offset(s.sp20, &s.sp00, s.sp10);
     s0->fFB0[1] = s0->f5710;
     func_01B05EF0(s0->fF60, &s.sp00);
     {
@@ -54,6 +54,6 @@ void ovl_09493_1120(void)
         s0->w5724 = n;
     }
     func_01B02D40(s0->fFC0);
-    func_01B05D48(s0->fFB0, &s.sp00, s0->fFC0);
+    vec3_dir_to_pitch_yaw(s0->fFB0, &s.sp00, s0->fFC0);
     s0->w5728 = op_et_weapon_afterimage(func_01B02540(-1), 0, 0, 0, 0, 0, 0);
 }

@@ -4,7 +4,7 @@
 extern Scene9478 *g_state_ptr;
 extern void g_sym_6e90(P8Task *);
 
-extern void g_fn_a560(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -25,7 +25,7 @@ void ovl_09478_01b072a8(void)
 
     base->scene.poses[1].rotation.v.z = -1.5707963705062866f;
     base->scene.poses[1].position.v.y -= 15.0f;
-    g_fn_a560(0, base->scene.transforms[1].r, rotation);
+    effect_target_make_scale_rot_mtx(0, base->scene.transforms[1].r, rotation);
 
     p = effect_task_alloc(g_sym_6e90);
     base->scene.poseTask = p;

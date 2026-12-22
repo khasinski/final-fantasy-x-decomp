@@ -20,7 +20,7 @@ extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_1050(int, void *, int);
 extern float fn_ovl_0f28(int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void fn_ovl_2a38(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0bf8(P8Task *);
@@ -55,7 +55,7 @@ int ovl_09513_0a38(void)
     p += 0x140040;
     effect_sound_seq_init(p, res, g_ovl_dat_05d0);
     ctx->attachment = p;
-    fn_ovl_2a38(-1, &g_ovl_dat_4468, g_ovl_dat_05e8);
+    effect_motion_seq_init(-1, &g_ovl_dat_4468, g_ovl_dat_05e8);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0bf8));
     return 0;
 }

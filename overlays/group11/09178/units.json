@@ -27,7 +27,7 @@
       "effect_sound_seq_init": "0x01B038C8",
       "particle_mgr_start": "0x01B04140",
       "particle_mgr_get_shape_anim": "0x01B046D0",
-      "fn_ovl_4df0": "0x01B04E70",
+      "vec3_dir_to_pitch_yaw": "0x01B04E70",
       "fn_ovl_5668": "0x01B056E8"
     },
     "cflags": [
@@ -55,7 +55,7 @@
           "effect_sound_seq_init": "0x01B038C8",
           "particle_mgr_start": "0x01B04140",
           "particle_mgr_get_shape_anim": "0x01B046D0",
-          "fn_ovl_4df0": "0x01B04E70",
+          "vec3_dir_to_pitch_yaw": "0x01B04E70",
           "fn_ovl_5668": "0x01B056E8"
         }
       },
@@ -80,7 +80,7 @@
           "effect_sound_seq_init": "0x01B03908",
           "particle_mgr_start": "0x01B04180",
           "particle_mgr_get_shape_anim": "0x01B04710",
-          "fn_ovl_4df0": "0x01B04EB0",
+          "vec3_dir_to_pitch_yaw": "0x01B04EB0",
           "fn_ovl_5668": "0x01B05728"
         }
       },
@@ -105,7 +105,7 @@
           "effect_sound_seq_init": "0x01B039C8",
           "particle_mgr_start": "0x01B04240",
           "particle_mgr_get_shape_anim": "0x01B047D0",
-          "fn_ovl_4df0": "0x01B04F70",
+          "vec3_dir_to_pitch_yaw": "0x01B04F70",
           "fn_ovl_5668": "0x01B057E8"
         }
       }

@@ -17,9 +17,9 @@ extern void *func_01B03630(int);
 extern void func_01B037E8(int, void *, int);
 extern float func_01B03B58(int);
 extern void func_01B04A58(int, void *);
-extern void func_01B04FD8(int, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B06F40(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B09970(void *, int, int, float, float);
 
 void func_01B01F90(void)
@@ -48,7 +48,7 @@ void func_01B02018(void)
     w->v1B90.y = w->f1F10;
     w->v1B90.z = 0.0f;
     w->v1B90.w = 0.0f;
-    func_01B04FD8(-1, w->f1B50, &w->v1B90);
+    effect_target_make_scale_rot_mtx(-1, w->f1B50, &w->v1B90);
     copy_vec(&w->v1B80, &w->v1C10);
     copy_vec(&w->v1BA0, &w->v1C10);
     func_01B04A58(-1, w->f1B50);
@@ -68,6 +68,6 @@ void func_01B02120(void)
     off.y = 0.0f;
     off.z = func_01B03B58(0) + 35.0f;
     func_01B037E8(0, &w->v1C20, 0);
-    func_01B06F40(&rot, &w->v1C20, &off);
+    vec3_add_rotated_offset(&rot, &w->v1C20, &off);
     copy_vec(&w->v1BA0, &w->v1C20);
 }

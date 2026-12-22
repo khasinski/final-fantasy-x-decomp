@@ -26,15 +26,15 @@ extern float func_01B01308(s32);
 extern void func_01B01430(s32, float *, s32);
 extern float func_01B017A0(s32);
 extern void func_01B025B0(s32, s32, float, float, float);
-extern void func_01B02E18(s32, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(s32);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
-extern void func_01B04A80(float *, float *, float *);
-extern void func_01B04B88(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float func_01B04C28(float *, float *);
 extern void func_01B05788(P8CharacterPath *, s32, float *, float, float, float, s32);
 extern void func_01B05AB0(void *, s32, s32);
@@ -67,12 +67,12 @@ s32 func_01B00980(void) {
         float *pvec1 = vec1;
         func_01B01430(0, pvec1, 0);
         vec1[1] = vec0[1];
-        func_01B04A80(vec2, vec0, pvec1);
+        vec3_dir_to_pitch_yaw(vec2, vec0, pvec1);
         vec2[0] = 0.0f;
         vec3[0] = 0.0f;
         vec3[1] = 0.0f;
         vec3[2] = func_01B017A0(0);
-        func_01B04B88(vec2, pvec1, vec3);
+        vec3_add_rotated_offset(vec2, pvec1, vec3);
 
         n = (s32)(func_01B04C28(vec0, pvec1) / 3.0f);
         particle_mgr_start(s6638, &D_01B06680, 0, n + 3, 0.07f, 2, effect_apply_damage_all);
@@ -89,7 +89,7 @@ s32 func_01B00980(void) {
 
         func_01B05788(&D_01B06450, -1, pvec1, 0.25f, 0.7f, 1.0f, n);
     }
-    func_01B02E18(-1, &D_01B06450.motion, D_01B00508);
+    effect_motion_seq_init(-1, &D_01B06450.motion, D_01B00508);
     D_01B06450.flags = P8_PATH_RUN_SEQUENCE_DURING_DELAY;
     D_01B06450.delay = 9;
     func_01B025B0(-1, n, 2.0f, 0.3f, 0.3f);

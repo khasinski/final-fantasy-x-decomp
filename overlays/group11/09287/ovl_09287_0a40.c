@@ -40,7 +40,7 @@ extern void MsMoveSplineSet(s32);
 extern void MsMoveSplineRegist(s32, s32, s32, void *);
 extern void MsMoveSpline(s32, s32, s32, s32, float);
 extern void func_01B05E70(P8SoundFollower *, void *, void *, s32);
-extern void func_01B030A8(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B05A18(void *, s32);
@@ -96,7 +96,7 @@ s32 ovl_09287_0a40(void)
     }
     {
         const P8MotCmd *a2_4e0 = D_01B004E0;
-        func_01B030A8(-1, &D_01B05FE8, a2_4e0);
+        effect_motion_seq_init(-1, &D_01B05FE8, a2_4e0);
     }
 
     t = effect_task_alloc(func_01B00D40);

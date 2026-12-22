@@ -12,11 +12,11 @@ extern s32 D_01B008F4;
 extern P8Motion D_01B0B1D8;
 
 extern void func_01B04098(s32, float *, s32);
-extern void func_01B05888(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
 extern void func_01B034F0(ParticleModel *);
 extern void func_01B0A1D8(void *, s32);
-extern void func_01B05DD8(P8Motion *, s32);
+extern void effect_motion_seq_end(P8Motion *, s32);
 extern void func_01B04EA0(s32);
 
 void func_01B03588(void) {
@@ -44,7 +44,7 @@ void func_01B03588(void) {
         target->scale[0] = 1.0f;
         target->scale[1] = 1.0f;
         target->scale[2] = 1.0f;
-        func_01B05888(i, target->matrix, target->rotation);
+        effect_target_make_scale_rot_mtx(i, target->matrix, target->rotation);
 
         target->matrix[12] = target->position[0];
         target->matrix[13] = target->position[1];
@@ -85,6 +85,6 @@ void func_01B03588(void) {
     }
 
     func_01B05308(-1, 0);
-    func_01B05DD8(&D_01B0B1D8, 0);
+    effect_motion_seq_end(&D_01B0B1D8, 0);
     func_01B04EA0(1);
 }

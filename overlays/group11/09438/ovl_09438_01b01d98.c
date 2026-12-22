@@ -1,8 +1,8 @@
 #include "scene.h"
 #include "vu0.h"
 
-extern void func_01B03E68(s32, float *);
-extern void func_01B03F38(s32, float *, float *);
+extern void effect_target_make_scale_mtx(s32, float *);
+extern void effect_target_make_scale_rot_mtx(s32, float *, float *);
 extern void func_01B03928(s32, s32, float);
 extern void func_01B034B0(s32, s32);
 
@@ -48,8 +48,8 @@ void ovl_09438_01b01d98(P8Task *a0)
     VU0_ADD_XYZ_INPLACE(pos, vel);
 
     m = work->matrix;
-    func_01B03E68(0, m);
-    func_01B03F38(0, m, work->rot);
+    effect_target_make_scale_mtx(0, m);
+    effect_target_make_scale_rot_mtx(0, m, work->rot);
 
     MMI_COPY_VEC_A3(&work->matrix[12], pos);
 

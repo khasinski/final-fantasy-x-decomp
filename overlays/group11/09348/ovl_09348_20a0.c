@@ -17,10 +17,10 @@ extern s32 D_01B0AB5C;
 void fn_01b03990(s32, float *, s32);
 float fn_01b03868(s32);
 void fn_01b04c00(s32, void *);
-void fn_01b05180(s32, void *, void *);
+void effect_target_make_scale_rot_mtx(s32, void *, void *);
 void fn_01b046f8(s32, s32);
 void fn_01b04658(s32, s32);
-void fn_01b070e8(void *, void *, void *);
+void vec3_add_rotated_offset(void *, void *, void *);
 
 void ovl_09348_20a0(void) {
     float v0[4];
@@ -39,7 +39,7 @@ void ovl_09348_20a0(void) {
     }
     copy_vec(s1->vec1540, v0);
     fn_01b04c00(0, s1->buf14B0);
-    fn_01b05180(0, s1->buf14B0, v1);
+    effect_target_make_scale_rot_mtx(0, s1->buf14B0, v1);
     copy_vec(s1->vec14E0, s1->vec1540);
     copy_vec_v1(s1->vec1550, v1);
     copy_vec(s1->vec1560, v0);
@@ -48,7 +48,7 @@ void ovl_09348_20a0(void) {
         u8 *b14f0;
         b14f0 = s1->buf14F0;
         fn_01b04c00(-1, b14f0);
-        fn_01b05180(-1, b14f0, v1);
+        effect_target_make_scale_rot_mtx(-1, b14f0, v1);
     }
     copy_vec(s1->vec1520, s1->vec1560);
     fn_01b046f8(-1, 1);
@@ -58,7 +58,7 @@ void ovl_09348_20a0(void) {
     v2[0] = 0.0f;
     v2[1] = 0.0f;
     v2[2] = -5.0f;
-    fn_01b070e8(v1, s1->vec1580, v2);
+    vec3_add_rotated_offset(v1, s1->vec1580, v2);
     s1->finished = 0;
     D_01B0AB5C = 1;
     D_01B0AB7C = 1;

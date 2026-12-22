@@ -38,14 +38,14 @@ extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
 extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
 extern void Ch_TextureLoadClut(void *a0, s32 a1);
 extern void func_01B04F78(void);
-extern void func_01B0C5E8(float (*)[4], float *);
-extern void func_01B0A620(void *);
+extern void mtx_rot_zxy(float (*)[4], float *);
+extern void effect_get_light_color_mtx(void *);
 extern void func_01B05138(void *, void *, float (*)[4], float (*)[4], void *, s32);
 extern void func_01B05050(void);
 extern void func_01B04190(void);
 extern void func_01B04360(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
 extern void func_01B04270(void);
-extern void func_01B0A560(s32, float (*)[4]);
+extern void effect_target_make_scale_rot_mtx(s32, float (*)[4]);
 
 static inline void wrap_angle(float *dst, float delta)
 {
@@ -163,7 +163,7 @@ void ovl_09478_01b06e90(void)
     v180[2] = -g->scene.offsetZ;
     v180[3] = 1.0f;
     sceVu0UnitMatrix(m00);
-    func_01B0C5E8(m00, g->scene.poses[1].rotation.f);
+    mtx_rot_zxy(m00, g->scene.poses[1].rotation.f);
     sceVu0ApplyMatrix(v180, m00, v180);
     {
         float half = 0.5f;
@@ -176,17 +176,17 @@ void ovl_09478_01b06e90(void)
     v180[2] = g->scene.offsetZ;
     v180[3] = 1.0f;
     sceVu0UnitMatrix(m00);
-    func_01B0C5E8(m00, g->scene.poses[1].rotation.f);
+    mtx_rot_zxy(m00, g->scene.poses[1].rotation.f);
     sceVu0ApplyMatrix(v180, m00, v180);
     sceVu0CopyMatrix(m00, g->scene.transforms[1].m);
     VU0_ADD_XYZ_INPLACE(m00[3], v180);
 
     res = D_01B10300;
-    func_01B0A620(st140);
+    effect_get_light_color_mtx(st140);
     {
         void *sub10 = res->sub10;
         sceVu0UnitMatrix(m100);
-        func_01B0C5E8(m100, g->scene.poses[0].rotation.f);
+        mtx_rot_zxy(m100, g->scene.poses[0].rotation.f);
 
         func_01B05138(s8, sub10, g->scene.transforms[1].m, m100, st140, 128);
         func_01B05138(s8, res->sub20, m00, m100, st140, 128);
@@ -203,7 +203,7 @@ void ovl_09478_01b06e90(void)
     m40[3][2] = -420.0f;
 
     sceVu0UnitMatrix(m80);
-    func_01B0C5E8(m80, g->scene.poses[1].rotation.f);
+    mtx_rot_zxy(m80, g->scene.poses[1].rotation.f);
     sceVu0UnitMatrix(mC0);
     sceVu0RotMatrixY(mC0, mC0, g->scene.angle);
 

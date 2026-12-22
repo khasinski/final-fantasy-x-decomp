@@ -20,7 +20,7 @@ extern void fn_ovl_0c08(P8Task *);
 extern void particle_apply_damage(P8PObj *);
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern int fn_ovl_24b8(s8 *);
+extern int effect_targets_pick_weighted_hits(s8 *);
 extern float fn_ovl_0fa0(int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_10c8(int, void *, int);
@@ -48,7 +48,7 @@ int ovl_09725_0990(void)
     mgr = &g_work_5098;
     mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
     particle_mgr_init(mgr, g_hdr_40, g_ptr_63e0, 0x40000);
-    fn_ovl_24b8(order);
+    effect_targets_pick_weighted_hits(order);
     obj = g_obj_50e0;
     heading = fn_ovl_0fa0(-1);
     g_tbl_478[30] = fn_ovl_0c90;

@@ -38,7 +38,7 @@ extern float fn_ovl_1058(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern int fn_ovl_15f8(int);
 extern void fn_ovl_17c8(float *);
-extern void fn_ovl_2b68(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0c88(P8Task *);
@@ -100,7 +100,7 @@ int ovl_09285_0928(void)
     arc->delay = delay;
     arc->idx = idx;
     arc->t = 0.0f;
-    fn_ovl_2b68(-1, &g_ovl_dat_4e38, g_ovl_dat_04e8);
+    effect_motion_seq_init(-1, &g_ovl_dat_4e38, g_ovl_dat_04e8);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0c88));
     effect_task_enqueue(effect_task_alloc(fn_ovl_0c08));
     return 0;

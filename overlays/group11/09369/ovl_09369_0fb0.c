@@ -9,7 +9,7 @@ extern void *g_ovl_ptr_62d4;
 extern void fn_ovl_0b60(P8Task *);
 extern void fn_ovl_1f90(int);
 extern void fn_ovl_20e0(int, int);
-extern int fn_ovl_2eb8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 
 void ovl_09369_0fb0(P8Task *t) {
@@ -24,7 +24,7 @@ void ovl_09369_0fb0(P8Task *t) {
         }
     }
     r0 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_62d4);
-    r1 = fn_ovl_2eb8(&g_ovl_dat_5628);
+    r1 = effect_motion_seq_update(&g_ovl_dat_5628);
     if (r1 == 1 && r0 == 1) {
         t->arg.value = 3;
         t->top->fn = fn_ovl_0b60;

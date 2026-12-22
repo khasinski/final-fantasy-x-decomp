@@ -7,7 +7,7 @@ extern P8PppMgr D_01B0C700;
 extern MeshEffect09206 *D_01B0C888;
 
 extern void func_01B04568(P8Task *);
-extern void func_01B06D50(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -37,7 +37,7 @@ void func_01B046E8(void)
     v0[0] = 0.0f;
     v0[1] = -16.0f;
     v0[2] = -2.0f;
-    func_01B08CB8(s1->mesh.modelRotation, s1->mesh.modelPosition, v0);
+    vec3_add_rotated_offset(s1->mesh.modelRotation, s1->mesh.modelPosition, v0);
     s1->mesh.rotation.vectors.overlay[0] = 0.0f;
     s1->mesh.rotation.vectors.overlay[2] = 0.0f;
     s1->mesh.rotation.vectors.reflection[0] = -0.75f;
@@ -48,13 +48,13 @@ void func_01B046E8(void)
     if (MsRnd() & 1) {
         copy_vec(v1, s3);
         v1[1] = wrap_val(v1[1] - 1.0995574f);
-        func_01B06D50(-1, s1->transforms[1].r, v1);
-        func_01B06D50(1, s1->transforms[2].r, v1);
+        effect_target_make_scale_rot_mtx(-1, s1->transforms[1].r, v1);
+        effect_target_make_scale_rot_mtx(1, s1->transforms[2].r, v1);
         v1[1] = wrap_val(s1->poses[1].rotation.v.y - 1.5707964f);
         v0[0] = 0.0f;
         v0[1] = 0.6f;
         v0[2] = 1.5f;
-        func_01B08CB8(v1, s2, v0);
+        vec3_add_rotated_offset(v1, s2, v0);
         copy_vec(s1->poses[2].position.f, s2);
         s1->restorePose = 1;
     } else {

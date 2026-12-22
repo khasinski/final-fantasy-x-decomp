@@ -7,10 +7,10 @@ extern ParticleScene9607 *D_01B0BC98;
 extern void func_01B049D0(s32, void *, s32);
 extern s32 func_01B05100(void *);
 extern float func_01B04E20(s32);
-extern void func_01B08020(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void func_01B05C40(s32, void *);
-extern void func_01B061C0(s32, void *, void *);
-extern void func_01B08128(void *, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B01718(void);
 extern void func_01B01968(void);
 
@@ -26,12 +26,12 @@ void func_01B015F8(void) {
     MMI_COPY_VEC_A3(start, sp0);
     ground = scene->ground;
     scene->ground[1] = func_01B04E20(func_01B05100(ground));
-    func_01B08020(sp10, sp0, ground);
+    vec3_dir_to_pitch_yaw(sp10, sp0, ground);
     sp10[0] = 0.0f;
     MMI_COPY_VEC_A3(scene->facing, sp10);
     MMI_COPY_VEC_A3(scene->source, sp0);
     func_01B05C40(-1, scene->transform);
-    func_01B061C0(-1, scene->transform, sp10);
+    effect_target_make_scale_rot_mtx(-1, scene->transform, sp10);
 
     scene->heading = sp10[1];
     sp20[0] = 0.0f;
@@ -39,7 +39,7 @@ void func_01B015F8(void) {
     sp20[2] = -60.0f;
     sp20[3] = 1.0f;
     MMI_COPY_VEC_A3(scene->offsetPoint, start);
-    func_01B08128(sp10, scene->offsetPoint, sp20);
+    vec3_add_rotated_offset(sp10, scene->offsetPoint, sp20);
 
     scene->updateTask = 0;
     scene->finished = 0;

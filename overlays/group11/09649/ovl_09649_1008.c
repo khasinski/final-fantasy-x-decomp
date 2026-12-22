@@ -10,7 +10,7 @@ extern ParticleScene9649 *D_01B0B1F8;
 extern u8 *D_01B0B200;
 
 extern void func_01B01CE0(void);
-extern int func_01B05B38(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
 extern void func_01B07D40(void);
 extern void func_01B08568(void);
@@ -24,7 +24,7 @@ void func_01B01008(P8Task *a0)
     D_01B00B04 = D_01B0B204;
     D_01B0B200 = D_01B0B174;
     if (func_01B09F68(&D_01B0B178) == 0) {
-        func_01B05B38(&D_01B0B1D8);
+        effect_motion_seq_update(&D_01B0B1D8);
         func_01B08568();
     } else if (s0->finished == 1) {
         s0->acknowledged = 1;

@@ -28,7 +28,7 @@ extern P8PObj D_01B07ED0;
 extern u8 D_01B006B0[];
 extern u8 D_01B006F0[];
 
-extern int func_01B03110(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern s32 func_01B064C8(EffectScript *);
 extern s32 particle_mgr_update(P8PppMgr *, void *);
 extern void func_01B06708(void);
@@ -45,7 +45,7 @@ extern void func_01B069A8(void *, s32, void *, void *, s32);
 
 void ovl_09347_0f38(P8Task *s3)
 {
-    s32 a = func_01B03110(&D_01B07DD8);
+    s32 a = effect_motion_seq_update(&D_01B07DD8);
     s32 b = func_01B064C8(&D_01B07D18);
     s32 c = func_01B064C8(&D_01B07D78);
     s32 d = particle_mgr_update(&D_01B07E88, D_01B08134);

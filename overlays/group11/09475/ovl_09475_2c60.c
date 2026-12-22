@@ -7,7 +7,7 @@ extern s32 Ch_TextureSetImageBase(void *, s32, s32);
 extern s32 Ch_TextureSetClutBase(void *, s32, s32);
 extern void Ch_TextureLoadClut(void *, s32);
 extern void func_01B01938(float *, float *, float *, float *);
-extern void func_01B06FF8(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 static inline float wrap_angle(float a) {
     if (a > 3.1415927f) {
@@ -71,7 +71,7 @@ void func_01B02C60(SceneTask *task) {
         vd[1] = 0.0f;
         vd[2] = 0.0f;
         vd[3] = 0.0f;
-        func_01B06FF8(vf, vd, ve);
+        vec3_dir_to_pitch_yaw(vf, vd, ve);
 
         vd[0] = 0.0f;
         vd[1] = -6.0f;

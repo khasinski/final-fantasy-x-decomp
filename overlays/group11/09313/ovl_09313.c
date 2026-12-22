@@ -59,21 +59,21 @@ void func_01B05800(void *a0, float f0, float f1, int a1, int a2);
 void effect_set_map_color_mod(int a0);
 void func_01B05A38(void *a0, int a1);
 void func_01B05B10(void *a0, void *a1, void *a2, int a3);
-extern void func_01B034F8(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_enqueue(P8Task *t);
 void *Sg_PacketGetPtr(void);
-extern int func_01B035B0(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 float func_01B019E8(int a0);
 P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 void func_01B01B10(int a0, void *a1, int a2);
-void func_01B02F00(void *a0);
+void effect_targets_pick_weighted_hits(void *a0);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 int func_01B018C0(int a0);
 void MsEffectEndMotion(int a0, int a1);
 void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void effect_task_free(P8Task *a0);
-void func_01B05268(void *a0, void *a1, void *a2);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 P8PObj *func_01B05A88(void);
 
 void func_01B00988(void);
@@ -109,7 +109,7 @@ int func_01B007A8(void)
     func_01B05A38(base + 0x160000, 0x40);
     func_01B05B10(D_01B062C0, &D_01B0B6E0, D_01B00338, 1);
     *(int *)(D_01B062C0 + 0x54) = -1;
-    func_01B034F8(-1, &D_01B05C88, D_01B00350);
+    effect_motion_seq_init(-1, &D_01B05C88, D_01B00350);
     t = effect_task_alloc(func_01B00A28);
     t->group = 1;
     effect_task_enqueue(t);
@@ -163,7 +163,7 @@ void func_01B00A40(P8Task *a0)
     P8PObj *s1;
     P8Task *t;
 
-    func_01B035B0(&D_01B05C88);
+    effect_motion_seq_update(&D_01B05C88);
     if (--a0->arg.value > 0) {
         return;
     }
@@ -199,7 +199,7 @@ void func_01B00A40(P8Task *a0)
     s1->trans.v.y -= 1.0f;
     s1->offset.v.z = -19.2f;
 
-    func_01B02F00(D_01B06320);
+    effect_targets_pick_weighted_hits(D_01B06320);
     D_01B06170.idx = 0;
     D_01B06170.wait = func_002EFD78() % 7;
     D_01B06170.count = 8;
@@ -220,7 +220,7 @@ void func_01B00A40(P8Task *a0)
 
 void func_01B00CF8(P8Task *a0)
 {
-    int r0 = func_01B035B0(&D_01B05C88);
+    int r0 = effect_motion_seq_update(&D_01B05C88);
     int r1 = particle_mgr_update(&D_01B06338, D_01B0637C);
     int i;
 
@@ -298,7 +298,7 @@ void func_01B00ED0(P8Task *a0)
     v[1] = 0.0f;
     v[2] = -9.6f;
     v[3] = 1.0f;
-    func_01B05268(rot, p->pos, v);
+    vec3_add_rotated_offset(rot, p->pos, v);
 
     p->pos[1] -= 22.0f;
     {

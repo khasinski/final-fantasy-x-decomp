@@ -7,7 +7,7 @@
 extern void func_01B03AC8(s32, void *, s32);
 extern float func_01B03E38(s32);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B07220(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B02190(void)
 {
@@ -26,7 +26,7 @@ void func_01B02190(void)
     v1[2] = func_01B03E38(0) + 35.0f;
     func_01B03AC8(0, s2, 3);
     *(float *)(s0 + 0x1C24) = *(float *)(s0 + 0x1C14);
-    func_01B07220(v0, s2, v1);
+    vec3_add_rotated_offset(v0, s2, v1);
     copy_vec(s0 + 0x1BA0, s2);
 
     s3 = s0 + 0xE40;

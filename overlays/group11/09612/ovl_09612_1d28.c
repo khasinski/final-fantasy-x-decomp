@@ -14,7 +14,7 @@ extern P8Motion D_01B0A548;
 
 extern void func_01B07038(void);
 extern s32 func_01B09260(EffectScript *);
-extern int func_01B04E30(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B02010(void);
 extern void effect_task_free(void *);
 
@@ -28,7 +28,7 @@ void func_01B01D28(void *a0) {
     func_01B09260(&D_01B0A4E8);
     if (r == 0) {
         MMI_COPY_VEC_A3(s->vec14E0, s->vec1500);
-        func_01B04E30(&D_01B0A548);
+        effect_motion_seq_update(&D_01B0A548);
         func_01B07860();
     } else {
         s->finished = 1;

@@ -6,8 +6,8 @@ extern void effect_apply_damage_all(P8PObj *);
 
 extern float func_01B04EA0(s32);
 extern void func_01B05098(float *);
-extern void func_01B080C8(void *, float *, float *);
-extern void func_01B081D0(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float func_01B08270(float *, float *);
 
 void func_01B03590(P8Task *arg0) {
@@ -105,8 +105,8 @@ void func_01B03758(void) {
                 break;
         }
 
-        func_01B081D0(v2, item->end, v3);
-        func_01B080C8(item->angles, item->start, item->end);
+        vec3_add_rotated_offset(v2, item->end, v3);
+        vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
         item->remaining = (s32)(func_01B08270(item->start, item->end) / 10.0f);
         if (item->remaining < 0) {
             item->remaining = 1;

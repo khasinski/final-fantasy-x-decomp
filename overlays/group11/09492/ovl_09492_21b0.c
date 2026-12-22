@@ -15,7 +15,7 @@ extern u8 g_buf_ea20[];
 
 extern void func_ovl_1610(TargetMotion_09492 *);
 extern int func_ovl_27e0(int);
-extern void func_ovl_4418(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_vibrate_stream_play(void *, int, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -36,7 +36,7 @@ void func_01B021B0(TargetMotion_09492 *s)
     u8 *sub;
 
     func_ovl_1610(s);
-    ang = func_ovl_6358(s->initialRotation[1], s->targetRotation[1]);
+    ang = angle_unwrap_signed(s->initialRotation[1], s->targetRotation[1]);
     if (flag == 0) {
         if (s->initialRotation[1] <= ang) {
             tbl = g_data_5a0;
@@ -50,7 +50,7 @@ void func_01B021B0(TargetMotion_09492 *s)
             tbl = g_data_600;
         }
     }
-    func_ovl_4418(-1, &g_state_9078, tbl);
+    effect_motion_seq_init(-1, &g_state_9078, tbl);
 
     scale = (op_random(0.2f) + 1.0f) * 0.35f;
     idx = s->next - 1;

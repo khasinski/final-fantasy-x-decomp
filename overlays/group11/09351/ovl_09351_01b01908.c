@@ -14,7 +14,7 @@ extern void *D_01B0E834;
 
 extern void MsEffectTerminate(int);
 extern void func_01B025E0(void);
-extern int func_01B07C98(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
 extern int particle_mgr_update(void *, void *);
 extern void func_01B09EA0(void);
@@ -29,7 +29,7 @@ void func_01B01908(P8Task *a0)
     D_01B01404 = D_01B0E834;
     D_01B0E830 = D_01B0E7A4;
     if (func_01B0C0C8(&D_01B0E7A8) == 0) {
-        func_01B07C98(&D_01B0E808);
+        effect_motion_seq_update(&D_01B0E808);
         func_01B0A6C8();
     } else if (s->finished == 1) {
         s->acknowledged = 1;

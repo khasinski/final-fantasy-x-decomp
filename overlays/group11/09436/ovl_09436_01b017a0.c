@@ -32,7 +32,7 @@ extern Work17A0 *D_01B09358;
 extern P8Motion D_01B09338;
 extern const P8MotCmd D_01B008A0[];
 extern u8 D_01B09290[];
-extern void func_01B04610(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B03FB8(s32, s32);
 
@@ -52,7 +52,7 @@ void ovl_09436_01b017a0(EffectScript *a0)
     }
 
     if (s1->i54B0 == 8) {
-        func_01B04610(-1, &D_01B09338, D_01B008A0);
+        effect_motion_seq_init(-1, &D_01B09338, D_01B008A0);
     }
     if (s1->i54B0 == 1) {
         Sub17A0 *s0 = &s1->sub;

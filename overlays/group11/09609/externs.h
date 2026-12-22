@@ -21,6 +21,6 @@ extern void func_01B08C70(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_se_3d_play(void *, int, void *, int);
 extern void effect_vibrate_stream_play(void *, int, int);
-extern void func_01B0AEC8(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 #endif /* OVL_09609_EXTERNS_H */

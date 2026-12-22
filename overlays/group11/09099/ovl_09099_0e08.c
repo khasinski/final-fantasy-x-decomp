@@ -28,7 +28,7 @@ extern u8 g_550[];
 
 extern int ovl_1a28(int);
 extern float ovl_1488(int);
-extern void ovl_2f98(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void ovl_5580(void *, void *, void *, int);
 extern OvlTask9099 *effect_task_alloc(void (*)(void *));
 extern void effect_task_enqueue(OvlTask9099 *);
@@ -36,7 +36,7 @@ extern void effect_apply_damage(int, int);
 extern void effect_task_free(void *);
 extern void ovl_2790(int, int, float);
 extern float ovl_4ab0(float, void *, int, int);
-extern float ovl_4fd8(float, void *, int, int);
+extern float angle_table_sample_smooth(float, void *, int, int);
 extern int ovl_1360(int);
 extern void MsSetChrDirF(int, float);
 extern void ovl_16e0(int, void *);
@@ -70,7 +70,7 @@ void ovl_09099_0e08(void)
 
     ovl_15b0(-1, v60, 0);
     ovl_15b0(0, v40, 0);
-    ovl_4c00(v70, v40, v60);
+    vec3_dir_to_pitch_yaw(v70, v40, v60);
     if (found == 1) {
         v70[1] = ovl_1488(0);
     }
@@ -87,14 +87,14 @@ void ovl_09099_0e08(void)
         dst += 4;
         sceVu0ApplyMatrix(v80, mat, src);
         VU0_ADD_XYZ_SRC_FIRST(dst, v40, v80);
-        ovl_4c00(v70, v50, dst);
+        vec3_dir_to_pitch_yaw(v70, v50, dst);
         dst[3] = v70[1];
         MMI_COPY_VEC_A3(v50, dst);
     }
 
     g_5900 = 0.0f;
     g_590c = 60;
-    ovl_2f98(0, &g_5718, g_568);
+    effect_motion_seq_init(0, &g_5718, g_568);
     ovl_5580(&g_58a0, g_res_data, g_550, 1);
     g_58a0.f54 = 0;
 
@@ -127,7 +127,7 @@ void ovl_09099_1060(void *task)
     pos[3] = 1.0f;
 
     if (g_5910 == 0) {
-        float ang = 4.712389f - ovl_4fd8(t, &g_5800[0][3], 6, 4);
+        float ang = 4.712389f - angle_table_sample_smooth(t, &g_5800[0][3], 6, 4);
         if (ang > 3.1415927f) {
             ang -= 6.2831855f;
         } else if (ang < -3.1415927f) {

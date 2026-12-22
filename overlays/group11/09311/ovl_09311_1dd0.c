@@ -29,7 +29,7 @@ extern int D_01B06720;
 
 extern void func_01B032E8(int);
 extern void func_01B03438(int, void *);
-extern void func_01B03E90(int, void *);
+extern void effect_target_make_scale_mtx(int, void *);
 
 static __inline__ void wrap_angle(float *p, float d)
 {
@@ -74,7 +74,7 @@ void ovl_09311_1dd0(void)
         D_01B06720 = -1;
     }
     s1->pos.y += 0.4f;
-    func_01B03E90(-1, m);
+    effect_target_make_scale_mtx(-1, m);
     sceVu0RotMatrixZ(s1->m, m, s1->f48);
     sceVu0RotMatrixX(s1->m, s1->m, s1->f40);
     sceVu0RotMatrixY(s1->m, s1->m, s1->f44);

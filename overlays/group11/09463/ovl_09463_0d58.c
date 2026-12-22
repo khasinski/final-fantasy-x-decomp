@@ -13,7 +13,7 @@ extern void g_fn_0960(P8Task *);
 
 extern void func_01B020F8(int, int);
 extern void func_01B025B0(int, int, float, float, float);
-extern void func_01B03170(void *, int);
+extern void effect_motion_seq_end(void *, int);
 extern int particle_mgr_update(void *, void *);
 
 void ovl_09463_0d58(P8Task *t)
@@ -23,7 +23,7 @@ void ovl_09463_0d58(P8Task *t)
         if (g_timer_6630 == 0) {
             func_01B020F8(-1, 0);
             func_01B025B0(-1, 1, 1.0f, 1.0f, 1.0f);
-            func_01B03170(g_data_6450, 1);
+            effect_motion_seq_end(g_data_6450, 1);
         }
     }
 

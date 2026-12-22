@@ -45,7 +45,7 @@ extern float func_01B036C0(int);
 extern void func_01B037E8(int, void *, int);
 extern void func_01B04A58(int, void *);
 extern void func_01B04D80(int);
-extern int func_01B05288(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void func_01B07490(void);
@@ -62,8 +62,8 @@ void func_01B01C18(void *a0)
     D_01B00CF4 = D_01B0A318;
     r = func_01B096B8(&D_01B0A270);
     if (Sg_GetPause() == 0) {
-        int r1 = func_01B05288(&D_01B0A2D0);
-        func_01B05288(&D_01B0A2F0);
+        int r1 = effect_motion_seq_update(&D_01B0A2D0);
+        effect_motion_seq_update(&D_01B0A2F0);
         if (r == 0 || r1 == 0) {
             copy_vec(&w->v1B80, &w->v1BA0);
             copy_vec(&w->v1BE0, &w->v1C00);

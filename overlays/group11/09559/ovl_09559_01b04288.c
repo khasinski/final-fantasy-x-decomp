@@ -6,7 +6,7 @@ extern char D_01B0B4D0[];
 extern char D_01B0B6F0[];
 
 void func_01B01768(int, const char *, int);
-float func_01B01A98(float, float, float, float, float, float);
+float curve_blend_5pt(float, float, float, float, float, float);
 float func_01B01B00(float, float *, int, int);
 
 void func_01B04338(CameraDepth *a0, float *a1);
@@ -52,7 +52,7 @@ void func_01B043B8(CameraDepth *a0, float *a1) {
         float t;
         a0->phase += a0->step;
         q = a0->curve;
-        t = func_01B01A98(q[0], q[1], q[2], q[3], q[4], a0->phase);
+        t = curve_blend_5pt(q[0], q[1], q[2], q[3], q[4], a0->phase);
         if (t >= (float)a0->count) {
             t = (float)a0->count - 1e-6;
         }

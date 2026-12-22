@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 extern void func_01B03EF8(int, void *);
 extern void func_01B039A8(int, void *, int);
-extern void func_01B06FF8(void *, void *, void *);
-extern void func_01B07100(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B01938(void *, void *, void *, void *);
 extern void func_01B046E0(int, int);
 
@@ -47,7 +47,7 @@ void ovl_09475_choose_triangles(void)
     world[3][0] = world[3][1] = world[3][2] = 0.0f;
     func_01B039A8(-1, origin, 1);
     func_01B039A8(0, position, 4);
-    func_01B06FF8(angles, origin, position);
+    vec3_dir_to_pitch_yaw(angles, origin, position);
     sceVu0UnitMatrix(matrix);
     angle = -angles[1] + 3.1415927f;
     if (angle > 3.1415927f)
@@ -70,7 +70,7 @@ void ovl_09475_choose_triangles(void)
             copy_vec(work->a[i], position);
             origin[1] = op_random(4000.0f);
             origin[2] = op_random(4000.0f);
-            func_01B07100(angles, work->a[i], origin);
+            vec3_add_rotated_offset(angles, work->a[i], origin);
             copy_vec(work->b[i], work->a[i]);
             copy_vec(work->c[i], work->a[i]);
             copy_vec(item->rotation, angles);
@@ -127,7 +127,7 @@ void ovl_09475_choose_triangles(void)
         sceVu0ApplyMatrix(c, matrix, item->points[2]);
         func_01B01938(position, a, b, c);
         VEC_SCALE(position, position, scale);
-        func_01B06FF8(item->direction, origin, position);
+        vec3_dir_to_pitch_yaw(item->direction, origin, position);
         func_01B046E0(part, 1);
         hit->vertices = 0;
     }

@@ -7,13 +7,13 @@ extern unsigned char g_ovl_dat_b[];
 extern int g_ovl_cnt;
 extern int g_ovl_rem;
 
-extern int fn_ovl_2d60(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
 extern void fn_ovl_next(P8Task *);
 
 void ovl_09486_0e70(P8Task *t)
 {
-    int a = fn_ovl_2d60(&g_ovl_dat_a);
+    int a = effect_motion_seq_update(&g_ovl_dat_a);
     int b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);
     if (b == 1 && a == 1 && g_ovl_rem <= 0) {
         t->arg.value = 3;

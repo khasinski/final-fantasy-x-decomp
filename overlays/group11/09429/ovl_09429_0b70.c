@@ -61,7 +61,7 @@ extern void fn_5ba8(BlurTrack *, int);
 extern void fn_5cb0(ParticleShake *, int);
 extern void fn_6020(void *);
 extern void fn_6738(void *, void *, void *, int);
-extern void fn_3238(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
 
@@ -216,7 +216,7 @@ int ovl_09429_0b70(void)
     *(int *)(p + 0x54) = -1;
     fn_6738(p + 0x60, &g_res_data, g_0658, 2);
 
-    fn_3238(-1, &g_68a8, g_06e0);
+    effect_motion_seq_init(-1, &g_68a8, g_06e0);
     q = effect_task_alloc(fn_10f0);
     q[0x18] = 1;
     effect_task_enqueue(q);

@@ -11,10 +11,10 @@ extern s32 D_01B0A55C;
 extern void func_01B03390(s32, float *, s32);
 extern float func_01B03268(s32);
 extern void func_01B04600(s32, void *);
-extern void func_01B04B80(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B040F8(s32, s32);
 extern void func_01B04058(s32, s32);
-extern void func_01B06AE8(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B01E90(void) {
     float v0[4];
@@ -36,7 +36,7 @@ void func_01B01E90(void) {
     }
     copy_vec(s->vec1500, v0);
     func_01B04600(-1, s->buf14B0);
-    func_01B04B80(-1, s->buf14B0, v1_p);
+    effect_target_make_scale_rot_mtx(-1, s->buf14B0, v1_p);
     copy_vec(s->vec14E0, s->vec1500);
     func_01B040F8(-1, 1);
     func_01B04058(-1, 0);
@@ -46,7 +46,7 @@ void func_01B01E90(void) {
     v2[0] = 0.0f;
     v2[1] = 0.0f;
     v2[2] = -5.0f;
-    func_01B06AE8(v1_p, s->vec1520, v2);
+    vec3_add_rotated_offset(v1_p, s->vec1520, v2);
     s->finished = 0;
     D_01B0A55C = 1;
 }

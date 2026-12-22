@@ -38,7 +38,7 @@ extern float func_01B01028(s32);
 extern void func_01B01150(s32, float *, int);
 extern s32 func_01B01B50(s32);
 extern void func_01B02330(s32, int, float);
-extern void func_01B02B38(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_se_play(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -86,7 +86,7 @@ int func_01B008D8(void)
         who = g_tbl_0040[i];
         if (MsGetChrStatDeath(func_01B00F00(who)) == 0) {
             g_arr_45c8[i] = g_tbl_0488[i];
-            func_01B02B38(who, &g_arr_4568[i], g_data_0498);
+            effect_motion_seq_init(who, &g_arr_4568[i], g_data_0498);
             switch (who) {
             case -1:
                 s = g_slot_4750;

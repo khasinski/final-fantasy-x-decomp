@@ -48,10 +48,10 @@ extern Ovl09494Work_09494_3188 *D_01B0A310;
 extern u8 D_01B00768[];
 extern u8 D_01B00790[];
 
-extern void func_01B04FD8(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B09970(void *, s32, s32, float, float);
 extern float func_01B06CE8(void *, s32, s32, float);
-extern float func_01B07210(void *, s32, s32, float);
+extern float angle_table_sample_smooth(void *, s32, s32, float);
 
 void func_01B03188(void) {
     Ovl09494Work_09494_3188 *w = D_01B0A310;
@@ -80,14 +80,14 @@ void func_01B03260(void) {
         t = func_01B06CE8(D_01B00768, 8, 1, t * 8.0f);
         lerp_vec(&w->v1BA0, &w->v1C10, &w->v1C30, t);
         a = (float)w->w1F28 / 60.0f;
-        a = func_01B07210(D_01B00790, 12, 1, a * 12.0f);
+        a = angle_table_sample_smooth(D_01B00790, 12, 1, a * 12.0f);
         if (a > 3.1415927f) {
             a -= 6.2831855f;
         } else if (a < -3.1415927f) {
             a += 6.2831855f;
         }
         w->v1B90.x = a;
-        func_01B04FD8(-1, w->f1B50, &w->v1B90);
+        effect_target_make_scale_rot_mtx(-1, w->f1B50, &w->v1B90);
         if (w->w1F28 == 0) {
             func_01B09970(w->f1E10, 30, 0, 0.5f, 1.0f);
         }

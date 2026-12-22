@@ -25,8 +25,8 @@ P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
-void func_01B04E38(float *a0, float *a1, float *a2);
-void func_01B04F40(float *a0, float *a1, float *a2);
+void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
+void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 
 int func_01B009D8(void)
 {
@@ -54,11 +54,11 @@ int func_01B009D8(void)
     func_01B017E8(-1, v30, 5);
     v30[1] -= 3.0f;
 
-    func_01B04E38(v00, v30, v20);
+    vec3_dir_to_pitch_yaw(v00, v30, v20);
     v10[0] = 0.0f;
     v10[1] = 0.0f;
     v10[2] = 6.0f;
-    func_01B04F40(v00, v20, v10);
+    vec3_add_rotated_offset(v00, v20, v10);
 
     p = &D_01B05D20;
     particle_mgr_start(mgr, p, 1, 0, 0, particle_apply_damage, 0.07f);
@@ -80,7 +80,7 @@ int func_01B009D8(void)
 
     effect_sound_seq_init(D_01B05B60, D_01B0B670, D_01B00540);
     v10[2] = 3.0f;
-    func_01B04F40(v00, v30, v10);
+    vec3_add_rotated_offset(v00, v30, v10);
     func_01B00D40(v20, v30, v00);
 
     t = effect_task_alloc(D_01B00CB8);

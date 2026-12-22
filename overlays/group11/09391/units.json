@@ -26,7 +26,7 @@
       "fn_ovl_0bc8": "0x01B00BC8",
       "fn_ovl_0c60": "0x01B00C60",
       "fn_ovl_1290": "0x01B01290",
-      "fn_ovl_3298": "0x01B03298",
+      "effect_motion_seq_init": "0x01B03298",
       "effect_set_map_color_mod": "0x01B036E0",
       "effect_task_alloc": "0x01B03E70",
       "effect_task_enqueue": "0x01B04038",
@@ -59,7 +59,7 @@
           "fn_ovl_0bc8": "0x01B00BC8",
           "fn_ovl_0c60": "0x01B00C60",
           "fn_ovl_1290": "0x01B01290",
-          "fn_ovl_3298": "0x01B03298",
+          "effect_motion_seq_init": "0x01B03298",
           "effect_set_map_color_mod": "0x01B036E0",
           "effect_task_alloc": "0x01B03E70",
           "effect_task_enqueue": "0x01B04038",
@@ -89,7 +89,7 @@
           "fn_ovl_0bc8": "0x01B00C38",
           "fn_ovl_0c60": "0x01B00CD0",
           "fn_ovl_1290": "0x01B01300",
-          "fn_ovl_3298": "0x01B03308",
+          "effect_motion_seq_init": "0x01B03308",
           "effect_set_map_color_mod": "0x01B03750",
           "effect_task_alloc": "0x01B03EE0",
           "effect_task_enqueue": "0x01B040A8",
@@ -116,7 +116,7 @@
       "g_ovl_mgr": "0x01B064E8",
       "g_ovl_ptr_652c": "0x01B0652C",
       "fn_ovl_0940": "0x01B00940",
-      "fn_ovl_3350": "0x01B03350",
+      "effect_motion_seq_update": "0x01B03350",
       "particle_mgr_update": "0x01B042B0",
       "fn_ovl_5fc0": "0x01B05FC0"
     },
@@ -134,7 +134,7 @@
           "g_ovl_mgr": "0x01B064E8",
           "g_ovl_ptr_652c": "0x01B0652C",
           "fn_ovl_0940": "0x01B00940",
-          "fn_ovl_3350": "0x01B03350",
+          "effect_motion_seq_update": "0x01B03350",
           "particle_mgr_update": "0x01B042B0",
           "fn_ovl_5fc0": "0x01B05FC0"
         }
@@ -149,7 +149,7 @@
           "g_ovl_mgr": "0x01B06558",
           "g_ovl_ptr_652c": "0x01B0659C",
           "fn_ovl_0940": "0x01B009B0",
-          "fn_ovl_3350": "0x01B033C0",
+          "effect_motion_seq_update": "0x01B033C0",
           "particle_mgr_update": "0x01B04320",
           "fn_ovl_5fc0": "0x01B06030"
         }

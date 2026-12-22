@@ -9,7 +9,7 @@ extern u8 D_01B0A7A0[];
 int particle_mgr_free(void *a0, void *a1);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B04D78(int a0, int a1, float f0);
-void func_01B05388(int a0, void *a1, void *a2);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
 #define SHARED_FN func_01B02C88
 #define SHARED_S1 D_01B0A8E8
@@ -78,7 +78,7 @@ void func_01B02E98(void)
         ang += 6.2831855f;
     }
     *p = ang;
-    func_01B05388(-1, s0 + 0x9C0, s0 + 0xAA0);
+    effect_target_make_scale_rot_mtx(-1, s0 + 0x9C0, s0 + 0xAA0);
     *(float *)(s0 + 0xAB4) += 15.0f;
     trail = ((FadeScene *)s0)->set.trails;
     for (i = 3; i >= 0; i--) {

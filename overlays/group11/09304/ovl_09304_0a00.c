@@ -25,13 +25,13 @@ extern u8 g_buf_01B58C00[];
 extern void func_01B00E78(ParticleProjectile *);
 extern float func_01B01228(int);
 extern void func_01B01350(int, float *, int);
-extern void func_01B02D38(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(void *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void func_01B04AA8(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void func_01B05218(AnimatedTrail *, ShapeAnimation *, float *);
 extern void func_01B056A8(void *, int, float);
 
@@ -73,14 +73,14 @@ int func_01B00A00(void)
 
     v50 = vec50;
     func_01B01350(0, v50, 1);
-    func_01B049A0(vec40, vec, v50);
+    vec3_dir_to_pitch_yaw(vec40, vec, v50);
     vec40[0] = 0.0f;
     vec60[0] = 0.0f;
     vec60[1] = 0.0f;
     vec60[2] = -12.0f;
-    func_01B04AA8(vec40, vec, vec60);
+    vec3_add_rotated_offset(vec40, vec, vec60);
     proj = g_proj_5a00;
-    func_01B049A0(vec40, v50, vec);
+    vec3_dir_to_pitch_yaw(vec40, v50, vec);
 
     sceVu0UnitMatrix(mtx);
     sceVu0RotMatrixY(mtx, mtx, vec40[1]);
@@ -122,7 +122,7 @@ int func_01B00A00(void)
         func_01B056A8(proj, 1, 8.0f);
     }
 
-    func_01B02D38(-1, &g_data_59d8, g_data_0588);
+    effect_motion_seq_init(-1, &g_data_59d8, g_data_0588);
 
     p = effect_task_alloc(g_data_0dc8);
     p->group = 1;

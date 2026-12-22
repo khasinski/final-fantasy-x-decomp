@@ -37,9 +37,9 @@ extern void func_01B01650(int, P8Point *);
 extern float func_01B017E8(int);
 extern int func_01B01DB8(int, int, int);
 extern int func_01B01E78(int);
-extern void func_01B02E60(int, P8Motion *, const P8MotCmd *);
-extern int func_01B02F18(P8Motion *);
-extern void func_01B031B8(P8Motion *, int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_motion_seq_end(P8Motion *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_vibrate_stream_play(void *, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -47,7 +47,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
 extern int particle_mgr_update(P8PppMgr *, void *);
-extern void func_01B04BD0(P8Point *, P8Point *, P8Point *);
+extern void vec3_add_rotated_offset(P8Point *, P8Point *, P8Point *);
 extern void func_01B05120(P8CharacterPath *, int, P8Point *, int, float, float, float);
 extern void func_01B05448(void *, int);
 extern void func_01B055B8(ParticleShake *, int);
@@ -98,7 +98,7 @@ int ovl_09552_0a58(void)
     v20.x = 0.0f;
     v20.y = 0.0f;
     v20.z = func_01B017E8(0) + 32.0f;
-    func_01B04BD0(&v10, &v00, &v20);
+    vec3_add_rotated_offset(&v10, &v00, &v20);
 
     func_01B05120(&D_01B059F0[0], -1, &v00, 27, 0.2f, 1.0f, 1.0f);
     D_01B05CA8 = 120;
@@ -176,7 +176,7 @@ int ovl_09552_0a58(void)
             effect_vibrate_stream_play(res2, 0, 0);
         }
     }
-    func_01B02E60(-1, &D_01B059C8, D_01B005F8);
+    effect_motion_seq_init(-1, &D_01B059C8, D_01B005F8);
     t = effect_task_alloc(ovl_09552_0f30);
     t->group = 2;
     effect_task_enqueue(t);
@@ -200,9 +200,9 @@ void ovl_09552_0f30(P8Task *a0)
             op_et_weapon_afterimage_fade(D_01B05CA0);
         }
     }
-    r = func_01B02F18(&D_01B059C8);
+    r = effect_motion_seq_update(&D_01B059C8);
     if (particle_mgr_update(&D_01B05CB0, D_01B061B4) == 1 && r == 1 && D_01B05CA4 == 0 && (D_01B059F0[1].flags & P8_PATH_COMPLETE)) {
-        func_01B031B8(&D_01B059C8, 0);
+        effect_motion_seq_end(&D_01B059C8, 0);
         a0->arg.value = 3;
         a0->top->fn = D_01B00A38;
     }

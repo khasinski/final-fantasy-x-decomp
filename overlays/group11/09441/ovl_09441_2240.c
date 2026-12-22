@@ -27,7 +27,7 @@ void func_01B02240(void) {
         v0[1] = base->center[1];
         p->startRadius = func_01B06B20(v0, base->center);
         p->endRadius = 80.0f;
-        func_01B06978(v1, base->center, v0);
+        vec3_dir_to_pitch_yaw(v1, base->center, v0);
 
         p->angle = v1[1];
         p->angularVelocity = 0.0f;

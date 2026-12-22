@@ -6,7 +6,7 @@
 extern P8Motion g_52d8;
 extern int g_539c;
 
-extern int fn_28b8(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int fn_4be0(void);
 extern void fn_0508(P8Task *);
 
@@ -14,7 +14,7 @@ void ovl_09109_0738(P8Task *t)
 {
     int done;
 
-    if (fn_28b8(&g_52d8) != 1) {
+    if (effect_motion_seq_update(&g_52d8) != 1) {
         return;
     }
     done = 0;

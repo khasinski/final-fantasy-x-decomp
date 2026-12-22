@@ -51,7 +51,7 @@ extern void fn_ovl_0f00(P8Task *);
 extern int fn_ovl_12c8(int);
 extern float fn_ovl_13f0(int);
 extern void fn_ovl_1518(int, void *, int);
-extern void fn_ovl_2f00(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -112,7 +112,7 @@ int ovl_09421_0950(void)
     t = effect_task_alloc(fn_ovl_0c38);
     t->group = 1;
     effect_task_enqueue(t);
-    fn_ovl_2f00(-1, &g_ovl_5578, g_ovl_dat_04d0);
+    effect_motion_seq_init(-1, &g_ovl_5578, g_ovl_dat_04d0);
     fn_ovl_4fd0(p + 0x180000, 512);
     t = effect_task_alloc(fn_ovl_0c68);
     t->group = 2;

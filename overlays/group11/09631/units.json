@@ -10,7 +10,7 @@
     "functions": 2,
     "syms": {
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B05138": "0x01B05138",
+      "effect_target_make_scale_rot_mtx": "0x01B05138",
       "func_01B01AE0": "0x01B01AE0"
     }
   },
@@ -25,8 +25,8 @@
     "functions": 3,
     "syms": {
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B05138": "0x01B05138",
-      "func_01B06D50": "0x01B06D50",
+      "effect_target_make_scale_rot_mtx": "0x01B05138",
+      "bezier_eval_quad": "0x01B06D50",
       "effect_get_saved_back_color": "0x01B05760",
       "func_01B019A8": "0x01B019A8",
       "func_01B09E70": "0x01B09E70",
@@ -48,7 +48,7 @@
       "D_01B0A1E4": "0x01B0A1E4",
       "func_01B03790": "0x01B03790",
       "effect_copy_screen_camera_mtx": "0x01B05018",
-      "func_01B052D8": "0x01B052D8",
+      "effect_target_set_texture_base": "0x01B052D8",
       "func_01B07630": "0x01B07630"
     }
   },
@@ -96,7 +96,7 @@
       "D_01B0A1E0": "0x01B0A1E0",
       "func_01B01CA8": "0x01B01CA8",
       "func_01B02D70": "0x01B02D70",
-      "func_01B05138": "0x01B05138",
+      "effect_target_make_scale_rot_mtx": "0x01B05138",
       "effect_task_alloc": "0x01B05F08",
       "effect_task_enqueue": "0x01B060D0",
       "particle_mgr_start": "0x01B06268",
@@ -144,7 +144,7 @@
     "syms": {
       "D_01B0A0B8": "0x01B0A0B8",
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B05138": "0x01B05138",
+      "effect_target_make_scale_rot_mtx": "0x01B05138",
       "effect_set_map_draw_group2": "0x01B057B8",
       "particle_mgr_start": "0x01B06268",
       "particle_mgr_free": "0x01B066D8",
@@ -163,7 +163,7 @@
     "functions": 1,
     "syms": {
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B05138": "0x01B05138"
+      "effect_target_make_scale_rot_mtx": "0x01B05138"
     }
   },
   {
@@ -236,8 +236,8 @@
       "func_01B049E0": "0x01B049E0",
       "func_01B04B28": "0x01B04B28",
       "func_01B04BB8": "0x01B04BB8",
-      "func_01B05138": "0x01B05138",
-      "func_01B053E8": "0x01B053E8",
+      "effect_target_make_scale_rot_mtx": "0x01B05138",
+      "effect_motion_seq_update": "0x01B053E8",
       "effect_set_map_color_mod": "0x01B05778",
       "effect_set_map_render": "0x01B05798",
       "effect_task_alloc": "0x01B05F08",
@@ -268,7 +268,7 @@
       "D_01B0A1E0": "0x01B0A1E0",
       "func_01B01CA8": "0x01B01CA8",
       "func_01B04AC8": "0x01B04AC8",
-      "func_01B05138": "0x01B05138",
+      "effect_target_make_scale_rot_mtx": "0x01B05138",
       "particle_mgr_start": "0x01B06268",
       "particle_mgr_free": "0x01B066D8",
       "particle_mgr_get_shape_anim": "0x01B067F8",
@@ -290,7 +290,7 @@
       "func_01B01CA8": "0x01B01CA8",
       "func_01B02228": "0x01B02228",
       "func_01B04AC8": "0x01B04AC8",
-      "func_01B05138": "0x01B05138",
+      "effect_target_make_scale_rot_mtx": "0x01B05138",
       "effect_task_alloc": "0x01B05F08",
       "effect_task_enqueue": "0x01B060D0",
       "particle_mgr_start": "0x01B06268",

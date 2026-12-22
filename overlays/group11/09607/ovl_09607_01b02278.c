@@ -12,7 +12,7 @@ void effect_task_free(P8Task *task);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
 void particle_mgr_free(void *a0, void *a1);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
-float func_01B07E10(float a0, float a1, float a2, float a3, float a4);
+float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
 void func_01B086B8(ShapePlayer *, ShapeAnimation *);
 AnimatedParticleSlot *func_01B0B1C8(void);
 
@@ -51,9 +51,9 @@ void func_01B02338(P8Task *task)
         if (it->progress > 1.0f) {
             it->progress = 1.0f;
         }
-        v[0] = func_01B07E10(it->control[0][0], it->control[1][0], it->control[2][0], it->control[3][0], it->progress);
-        v[1] = func_01B07E10(it->control[0][1], it->control[1][1], it->control[2][1], it->control[3][1], it->progress);
-        v[2] = func_01B07E10(it->control[0][2], it->control[1][2], it->control[2][2], it->control[3][2], it->progress);
+        v[0] = bezier_eval_cubic(it->control[0][0], it->control[1][0], it->control[2][0], it->control[3][0], it->progress);
+        v[1] = bezier_eval_cubic(it->control[0][1], it->control[1][1], it->control[2][1], it->control[3][1], it->progress);
+        v[2] = bezier_eval_cubic(it->control[0][2], it->control[1][2], it->control[2][2], it->control[3][2], it->progress);
         v[3] = 1.0f;
         copy_vec(it->model.position, v);
 

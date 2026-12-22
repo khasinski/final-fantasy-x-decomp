@@ -44,7 +44,7 @@ void func_01B05968(void)
             sceVu0RotMatrixY(p_m50, m10, g_fn_8c48(i));
             sceVu0CopyMatrix(mD0, p_m50);
             g_fn_8d70(i, v120, 0);
-            g_fn_c3c0(v130, v110, v120);
+            vec3_dir_to_pitch_yaw(v130, v110, v120);
             ang = -v130[1] + 3.1415927f;
             p_m90 = m90;
             if (ang > 3.1415927f) {

@@ -15,7 +15,7 @@ extern void FlushCache(int);
 extern int func_01B03948(int, int);
 extern int func_01B04408(int);
 extern void func_01B04D38(int, void *);
-extern void func_01B052B8(int, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void particle_mgr_free(void *, void *);
 extern void func_01B09C50(void *, int, int, float, float);
 

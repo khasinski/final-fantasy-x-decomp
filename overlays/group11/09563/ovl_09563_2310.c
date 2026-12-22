@@ -32,7 +32,7 @@ int func_01B01998(int);
 int func_01B01D90(void);
 void func_01B01D10(int);
 SceneCamera *func_01B01DA0(int);
-void func_01B011E0(float *, float *, float *);
+void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void func_01B01EB8(SceneCamera *, int, Vec3 *, int, int);
 void func_01B02190(SceneCamera *, float *, int, int);
 void func_01B02210(SceneCamera *, float *, int, int);
@@ -65,7 +65,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S8 func_01B01DA0
 #define SHARED_S9 D_01B05CE0
 #define SHARED_S10 D_01B05CF0
-#define SHARED_S11 func_01B011E0
+#define SHARED_S11 vec3_dir_to_pitch_yaw
 #define SHARED_S12 D_01B05D00
 #define SHARED_S13 D_01B05D10
 #define SHARED_S14 D_01B05D28

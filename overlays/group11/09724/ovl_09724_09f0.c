@@ -26,7 +26,7 @@ extern void fn_ovl_1228(int);
 extern void fn_ovl_1350(int, void *, int);
 extern float fn_ovl_17a0(int);
 extern int fn_ovl_1c90(int);
-extern int fn_ovl_2740(s8 *);
+extern int effect_targets_pick_weighted_hits(s8 *);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -57,7 +57,7 @@ int ovl_09724_09f0(void)
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(&g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_7960, 0x40000);
-    fn_ovl_2740(ids);
+    effect_targets_pick_weighted_hits(ids);
     ctx = g_ovl_5360;
     fn_ovl_1228(-1);
 

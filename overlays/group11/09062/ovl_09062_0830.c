@@ -21,8 +21,8 @@ extern const P8MotCmd g_data_03b8[];
 extern int g_tbl_2e8[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void func_01B03468(int, P8Motion *, const P8MotCmd *);
-extern int func_01B03520(P8Motion *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int func_01B016A0(void);
@@ -50,8 +50,8 @@ int ovl_09062_0830(void)
     for (i = 0; i < 24; i++, s++) {
         s->w3C = 0;
     }
-    func_01B03468(-1, &g_ovl_6108, g_data_03b8);
-    func_01B03520(&g_ovl_6108);
+    effect_motion_seq_init(-1, &g_ovl_6108, g_data_03b8);
+    effect_motion_seq_update(&g_ovl_6108);
     effect_task_enqueue(effect_task_alloc(fn_1250));
     idx = func_01B016A0();
     t = effect_task_alloc(fn_0978);

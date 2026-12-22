@@ -20,7 +20,7 @@ extern void effect_apply_damage_all(P8PObj *);
 
 void func_01B07538(void);
 int func_01B09760(EffectScript *);
-extern int func_01B05330(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(void *a0);
 int particle_mgr_update(void *a0, void *a1);
 void func_01B03890(int a0, void *a1, int a2);
@@ -33,10 +33,10 @@ void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void *func_01B03710(int a0, int a1);
 float Ch_GetDataScale(void *a0);
 void func_01B09860(void *a0, int a1);
-float func_01B06D28(float f0, float f1, float f2, float f3, float f4, float f5);
+float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 float func_01B06D90(float f0, void *a0, int a1, int a2);
 float func_01B07088(void *a0, void *a1);
-void func_01B06EE0(void *a0, void *a1, void *a2);
+void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 void func_01B077D8(void *a0, void *a1, void *a2);
 void particle_mgr_free(void *a0, void *a1);
 
@@ -51,7 +51,7 @@ void func_01B01868(void *a0)
     D_01B00974 = D_01B0A2C8;
     r = func_01B09760(&D_01B0A240);
     if (Sg_GetPause() == 0) {
-        int r2 = func_01B05330(&D_01B0A2A0);
+        int r2 = effect_motion_seq_update(&D_01B0A2A0);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B019D8();
@@ -281,13 +281,13 @@ void func_01B01FF0(PathTask *arg)
         path->spline.frames--;
     }
     if (path->spline.frames >= 0) {
-        float t = func_01B06D28(6.0f, 2.0f, 1.5f, 4.0f, 0.0f, (float)path->spline.frames / 50.0f);
+        float t = curve_blend_5pt(6.0f, 2.0f, 1.5f, 4.0f, 0.0f, (float)path->spline.frames / 50.0f);
         pos[0] = func_01B06D90(t, &path->startCopy[0], 7, 4);
         pos[1] = func_01B06D90(t, &path->startCopy[1], 7, 4);
         pos[2] = func_01B06D90(t, &path->startCopy[2], 7, 4);
         if (path->spline.mode == 2) {
             if (func_01B07088(path->moving.trans.f, pos) > 0.0f) {
-                func_01B06EE0(path->moving.rot.f, path->moving.trans.f, pos);
+                vec3_dir_to_pitch_yaw(path->moving.rot.f, path->moving.trans.f, pos);
             }
         }
         MMI_COPY_VEC_A3(path->moving.trans.f, pos);

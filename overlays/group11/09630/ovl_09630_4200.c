@@ -60,7 +60,7 @@ void func_01B04380(void) {
     sp0[0] = 0.0f;
     sp0[1] = -16.0f;
     sp0[2] = -2.0f;
-    func_01B08500(s1->mesh.modelRotation, s1->mesh.modelPosition, sp0);
+    vec3_add_rotated_offset(s1->mesh.modelRotation, s1->mesh.modelPosition, sp0);
 
     s1->mesh.rotation.vectors.overlay[0] = 0;
     s1->mesh.rotation.vectors.overlay[2] = 0;
@@ -81,8 +81,8 @@ void func_01B04380(void) {
             ang1 += 6.2831855f;
         }
         sp10[1] = ang1;
-        func_01B06598(-1, s1->transforms[0].r, sp10);
-        func_01B06598(1, s1->transforms[1].r, sp10);
+        effect_target_make_scale_rot_mtx(-1, s1->transforms[0].r, sp10);
+        effect_target_make_scale_rot_mtx(1, s1->transforms[1].r, sp10);
 
         ang2 = s1->poses[0].rotation.v.y - 1.5707964f;
         if (ang2 > 3.1415927f) {
@@ -94,7 +94,7 @@ void func_01B04380(void) {
         sp0[0] = 0.0f;
         sp0[1] = 0.6f;
         sp0[2] = 1.5f;
-        func_01B08500(sp10, s1->poses[0].position.f, sp0);
+        vec3_add_rotated_offset(sp10, s1->poses[0].position.f, sp0);
         MMI_COPY_VEC_A3(s1->poses[1].position.f, s1->poses[0].position.f);
         s1->restorePose = 1;
     } else {

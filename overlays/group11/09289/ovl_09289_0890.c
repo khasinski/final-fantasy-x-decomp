@@ -30,7 +30,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern OvlNode_09289_0890 *particle_mgr_start(void *, void *, int, int, float, int, int);
 extern void fn_ovl_0fa8(int, void *, int);
 extern float fn_ovl_0e80(int);
-extern void fn_ovl_2990(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern double sqrt(double);
 extern void fn_ovl_4c50(void *, void *, void *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -55,7 +55,7 @@ int ovl_09289_0890(void) {
     ctx->rot.v.y = fn_ovl_0e80(-1);
     ctx->trans.v.y -= 0.2f;
     node->f64 = 0.8f;
-    fn_ovl_2990(-1, &g_ovl_dat_4dc8, g_ovl_dat_0440);
+    effect_motion_seq_init(-1, &g_ovl_dat_4dc8, g_ovl_dat_0440);
 
     for (i = 0; i < g_ovl_hdr.count; i++) {
         float d;

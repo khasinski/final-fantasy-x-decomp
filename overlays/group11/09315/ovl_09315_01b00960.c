@@ -19,10 +19,10 @@ extern void func_01B01248(P8PObj *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void func_01B01D10(int, void *, int);
 extern float func_01B01BE8(int);
-extern void func_01B05360(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void effect_set_map_color_mod(int);
 extern void effect_se_play(void *, int, int, int);
-extern void func_01B036F8(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
 int func_01B00960(void)
 {
@@ -53,7 +53,7 @@ int func_01B00960(void)
     func_01B01D10(-1, v0, 0);
     fade = scene->fades;
     func_01B01D10(0, v1, 0);
-    func_01B05360(v2, v1, v0);
+    vec3_dir_to_pitch_yaw(v2, v1, v0);
 
     scene->yaw = v2[1];
     scene->spawnDelay = 0x32;
@@ -65,7 +65,7 @@ int func_01B00960(void)
     fade->end[2] = 0.7f;
     effect_set_map_color_mod(1);
     effect_se_play(&D_01B0BCC0, 0, 0x40, 0x100);
-    func_01B036F8(-1, &D_01B062F8, D_01B004E0);
+    effect_motion_seq_init(-1, &D_01B062F8, D_01B004E0);
 
     proc = effect_task_alloc(func_01B00B78);
     proc->group = 1;

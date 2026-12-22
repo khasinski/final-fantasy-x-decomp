@@ -12,7 +12,7 @@ extern P8Motion D_01B0A968;
 
 extern void func_01B07470(void);
 extern s32 func_01B09698(EffectScript *);
-extern int func_01B05268(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B07C98(void);
 extern void func_01B01D88(void);
 extern void effect_task_free(P8Task *);
@@ -27,7 +27,7 @@ void func_01B011A0(P8Task *a0) {
     func_01B09698(&D_01B0A908);
     if (s0 == 0) {
         RestoreParticleSource(s1);
-        func_01B05268(&D_01B0A968);
+        effect_motion_seq_update(&D_01B0A968);
         func_01B07C98();
     } else {
         s1->finished = 1;

@@ -51,7 +51,7 @@ extern void func_01B01320(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B01670(s32, void *, s32);
-extern void func_01B03058(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void func_01B064A8(EffectScript *, EffectScriptWord *);
 extern void func_01B065C8(s32);
 extern void func_01B068B0(s32);
@@ -83,7 +83,7 @@ s32 ovl_09347_0ce0(void)
     particle_mgr_init(s1, D_01B00040, D_01B08130, 0x40000);
     particle_mgr_start(s1, &D_01B08000, 1, 0, 0, 0, 0.4f);
     func_01B01670(-1, D_01B08000.vecD0, 1);
-    func_01B03058(-1, &D_01B07DD8, D_01B00790);
+    effect_motion_seq_init(-1, &D_01B07DD8, D_01B00790);
     func_01B064A8(&D_01B07D18, D_01B00720);
     func_01B064A8(&D_01B07D78, D_01B00748);
     func_01B065C8(1);

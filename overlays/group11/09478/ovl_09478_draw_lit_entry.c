@@ -12,7 +12,7 @@ typedef Vec Matrix[4];
 
 extern void *Sg_PacketGetPtr(void);
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
-extern void func_01B0A5F0(Matrix);
+extern void effect_get_light_dir_mtx(Matrix);
 extern void func_01B050F8(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
@@ -147,7 +147,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     info = 0;
     cnt = 0;
     effect_copy_screen_camera_mtx(screen, camera);
-    func_01B0A5F0(lighting);
+    effect_get_light_dir_mtx(lighting);
     full = 128;
     /* DEBT(TYPE): the narrowing cast gives the divide-by-zero trap its own copy of 128, as in retail. */
     opacity = (int)(alpha << 7) / (int)(short)full;

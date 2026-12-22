@@ -6,7 +6,7 @@ extern P8PppMgr D_01B0BF48;
 extern MeshEffect09630 *D_01B0C0B0;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B06598(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B06018(s32, void *);
 extern void func_01B05E98(s32, s32);
 extern void func_01B0AD78(ColorTrack *, s32);
@@ -58,14 +58,14 @@ void func_01B04640(void) {
     *(s2->offset.f) = -15.0f;
 
     if (s3->restorePose == 1) {
-        func_01B06598(-1, s3->transforms[0].r, s3->poses[0].rotation.f);
+        effect_target_make_scale_rot_mtx(-1, s3->transforms[0].r, s3->poses[0].rotation.f);
         MMI_COPY_VEC_A3(s3->poses[0].position.f, s3->restorePosition.f);
     }
 
     func_01B06018(2, s3->transforms[2].r);
     MMI_COPY_VEC_A3(s3->poses[2].rotation.f, s3->poses[0].rotation.f);
     MMI_COPY_VEC_A3(s3->poses[2].position.f, s3->poses[0].position.f);
-    func_01B06598(2, s3->transforms[2].r, s3->poses[2].rotation.f);
+    effect_target_make_scale_rot_mtx(2, s3->transforms[2].r, s3->poses[2].rotation.f);
     MMI_COPY_VEC_A3(s3->transforms[2].r[3].f, s3->poses[2].position.f);
     func_01B05E98(2, 1);
 

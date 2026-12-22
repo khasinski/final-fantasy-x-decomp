@@ -1,7 +1,7 @@
 #include "particle_projectile.h"
 
 #include "ovl_resident.h"
-extern void func_01B049A0(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_5778(P8Task *);
@@ -16,7 +16,7 @@ void ovl_09304_56a8(ParticleProjectile *o, int mode, float speed)
     o->velocity[1] = 0.0f;
     o->velocity[2] = -speed;
     o->velocity[3] = 0.0f;
-    func_01B049A0(ang, o->object.trans.f, o->target);
+    vec3_dir_to_pitch_yaw(ang, o->object.trans.f, o->target);
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixX(mat, mat, ang[0]);
     sceVu0RotMatrixY(mat, mat, ang[1]);

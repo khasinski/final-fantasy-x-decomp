@@ -31,7 +31,7 @@ extern void func_01B06018(int, int);
 extern void func_01B06340(int);
 extern void *func_01B063B0(int);
 extern void func_01B063F0(int);
-extern void func_01B06AE8(void *, int);
+extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
 extern void func_01B09100(int);
 extern void func_01B09240(void);
@@ -59,7 +59,7 @@ void func_01B03908(void)
     func_01B063F0(0x3011);
     func_01B063F0(0x3013);
     func_01B06018(-1, 0);
-    func_01B06AE8(D_01B0C050, 0);
+    effect_motion_seq_end(D_01B0C050, 0);
     func_01B05A70(-1, 1);
     func_01B05E98(-1, 0);
     func_01B059E8(-1, 1);

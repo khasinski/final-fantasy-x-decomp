@@ -867,7 +867,7 @@
     "syms": {
       "fn_0508": "0x01B00508",
       "fn_1840": "0x01B01840",
-      "fn_28b8": "0x01B028B8",
+      "effect_motion_seq_update": "0x01B028B8",
       "fn_4be0": "0x01B04BE0",
       "g_52d8": "0x01B052D8",
       "g_5328": "0x01B05328",
@@ -3413,7 +3413,7 @@
       "fn_ovl_0738": "0x01B00738",
       "fn_ovl_07e8": "0x01B007E8",
       "fn_ovl_0a38": "0x01B00A38",
-      "fn_ovl_2800": "0x01B02800",
+      "effect_motion_seq_init": "0x01B02800",
       "effect_task_alloc": "0x01B033D8",
       "effect_task_enqueue": "0x01B035A0",
       "fn_ovl_4aa8": "0x01B04AA8",

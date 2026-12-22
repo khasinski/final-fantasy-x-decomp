@@ -10,7 +10,7 @@ extern Cnt1160 D_01B008F8;
 
 extern void func_01B02C28(s32, float *, s32);
 extern float func_01B06420(void *, float *);
-extern void func_01B06278(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 void func_01B01160(void) {
     float v0[4];
@@ -33,7 +33,7 @@ void func_01B01160(void) {
 
     func_01B02C28(-1, v1, 0);
     func_01B02C28(best_idx, v0, 0);
-    func_01B06278(v2, v1, v0);
+    vec3_dir_to_pitch_yaw(v2, v1, v0);
     *(s32 *)(s + 0x54A4) = best_idx;
     *(float *)(s + 0x54A0) = v2[1];
 }

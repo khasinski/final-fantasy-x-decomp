@@ -11,7 +11,7 @@ extern struct Oef2Hdr g_ovl_res;
 extern void fn_ovl_0c30(BeamWork *);
 extern void fn_ovl_0f20(BeamWork *);
 extern void effect_task_free(P8Task *);
-extern float fn_ovl_4be0(float, float, float, float, float);
+extern float bezier_eval_cubic(float, float, float, float, float);
 extern void fn_ovl_56e8(AnimatedTrail *, void *, void *);
 
 void ovl_09176_1180(P8Task *task)
@@ -36,9 +36,9 @@ void ovl_09176_1180(P8Task *task)
     if (work->t > 1.0f) {
         work->t = 1.0f;
     }
-    pos[0] = fn_ovl_4be0(work->control[0].f[0], work->control[1].f[0], work->control[2].f[0], work->control[3].f[0], work->t);
-    pos[1] = fn_ovl_4be0(work->control[0].f[1], work->control[1].f[1], work->control[2].f[1], work->control[3].f[1], work->t);
-    pos[2] = fn_ovl_4be0(work->control[0].f[2], work->control[1].f[2], work->control[2].f[2], work->control[3].f[2], work->t);
+    pos[0] = bezier_eval_cubic(work->control[0].f[0], work->control[1].f[0], work->control[2].f[0], work->control[3].f[0], work->t);
+    pos[1] = bezier_eval_cubic(work->control[0].f[1], work->control[1].f[1], work->control[2].f[1], work->control[3].f[1], work->t);
+    pos[2] = bezier_eval_cubic(work->control[0].f[2], work->control[1].f[2], work->control[2].f[2], work->control[3].f[2], work->t);
     pos[3] = 1.0f;
 
     if (work->flightFrames == 0) {

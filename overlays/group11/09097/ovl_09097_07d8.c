@@ -7,7 +7,7 @@ extern int g_54c0;
 extern int g_54bc;
 extern u16 g_5448;
 
-extern int fn_29d0(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int fn_4cf8(void);
 extern int fn_0b50(void);
 extern int MsVoiceStatus(void);
@@ -19,7 +19,7 @@ void ovl_09097_07d8(P8Task *t)
     int done1;
     int done2;
 
-    if (fn_29d0(&g_53f8) != 1) {
+    if (effect_motion_seq_update(&g_53f8) != 1) {
         return;
     }
     done1 = 0;

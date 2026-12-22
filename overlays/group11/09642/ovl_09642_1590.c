@@ -71,7 +71,7 @@ void func_01B01590(void)
     func_01B03348(1, w->transforms[2].r);
     copy_vec4_a3(&w->poses[2].rotation.v, &w->poses[1].rotation.v);
     copy_vec4_a3(&w->poses[2].position.v, &w->poses[1].position.v);
-    func_01B038C8(1, w->transforms[2].r, &w->poses[2].rotation.v);
+    effect_target_make_scale_rot_mtx(1, w->transforms[2].r, &w->poses[2].rotation.v);
     copy_vec4_a3(&w->transforms[2].r[3].v, &w->poses[2].position.v);
     func_01B031C8(1, 1);
 

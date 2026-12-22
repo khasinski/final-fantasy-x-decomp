@@ -40,7 +40,7 @@ extern void func_01B090F8(void *);
 extern void func_01B08B60(void *, int);
 extern void func_01B06320(void);
 extern int func_01B08548(EffectScript *);
-extern int func_01B04118(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
@@ -96,7 +96,7 @@ void func_01B01710(P8Task *a0)
     func_01B06320();
     D_01B009A4 = D_01B097B0;
     s0 = func_01B08548(&D_01B09728);
-    v1 = func_01B04118(&D_01B09788);
+    v1 = effect_motion_seq_update(&D_01B09788);
     if (s0 == 1 && v1 == 1) {
         s1->wEBC = 1;
         func_01B01880();

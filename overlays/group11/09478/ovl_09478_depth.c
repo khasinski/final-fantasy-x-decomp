@@ -6,7 +6,7 @@ extern struct { int unused; int count; } D_01B00EE8;
 
 extern void func_01B08D70(int, float *, int);
 extern float func_01B090E0(int);
-extern void func_01B0C4C8(float *, void *, float *);
+extern void vec3_add_rotated_offset(float *, void *, float *);
 
 /* Difference of world positions, preserving the first input's fourth lane. */
 #define DIFFERENCE(dst, left, right) \
@@ -43,9 +43,9 @@ void func_01B08448(void)
     displacement[2] += 20.0f;
     displacement[3] = 1.0f;
     MMI_COPY_VEC_A3_SRC_FIRST(state + 0xCB0, state + 0xCA0);
-    func_01B0C4C8(rotation, (float *)(state + 0xCB0), displacement);
+    vec3_add_rotated_offset(rotation, (float *)(state + 0xCB0), displacement);
     displacement[2] = 100.0f;
     MMI_COPY_VEC_A3_SRC_FIRST(state + 0xC70, state + 0xCB0);
-    func_01B0C4C8(rotation, (float *)(state + 0xC70), displacement);
+    vec3_add_rotated_offset(rotation, (float *)(state + 0xC70), displacement);
     MMI_COPY_VEC_A3_SRC_FIRST(state + 0xC90, state + 0xC70);
 }

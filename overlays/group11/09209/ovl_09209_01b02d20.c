@@ -12,7 +12,7 @@ extern Mgr2D20 *g_ptr_bd58;
 extern MdcHdr *g_val_bd5c;
 
 struct Chr;
-extern void func_01B066B8(s32 a0, s32 a1, s32 a2);
+extern void effect_target_set_texture_base(s32 a0, s32 a1, s32 a2);
 extern struct Chr *func_01B04B70(s32 a0);
 extern void Ch_TextureLoadClut(struct Chr *chr, int v);
 extern void *Sg_PacketGetPtr(void);
@@ -41,7 +41,7 @@ void ovl_09209_01b02d20(void)
         mgr->w62A8--;
     }
 
-    func_01B066B8(-1, 15360, 12000);
+    effect_target_set_texture_base(-1, 15360, 12000);
     id = func_01B04B70(-1);
     Ch_TextureLoadImage(id, -1);
     Ch_TextureLoadClut(id, -1);
@@ -119,5 +119,5 @@ void ovl_09209_01b02d20(void)
     draw.lightPositions = mtx1B0;
     draw.localMatrix = mtx70;
     op1_mdc_draw(g_val_bd5c, mdcRequest(&draw), mtx70, mtx130, mtxF0);
-    func_01B066B8(-1, -1, -1);
+    effect_target_set_texture_base(-1, -1, -1);
 }

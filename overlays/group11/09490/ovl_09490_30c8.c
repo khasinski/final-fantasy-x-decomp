@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 extern void func_01B02CD0(P8Task *);
 extern void func_01B03080(P8PObj *);
-extern void func_01B080C8(void *, void *, void *);
-extern void func_01B081D0(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float func_01B08270(void *, void *);
 
 void func_01B030C8(EffectScript *arg0) {
@@ -48,7 +48,7 @@ void func_01B030C8(EffectScript *arg0) {
     if (sub->mode == 0) {
         v2.x = op_random(5.0f);
         v2.y = op_random(2.0f) + -16.0f;
-        func_01B081D0(&v1, &v0, &v2);
+        vec3_add_rotated_offset(&v1, &v0, &v2);
     }
 
     positionPtr = &obj->position;
@@ -62,7 +62,7 @@ void func_01B030C8(EffectScript *arg0) {
         obj->motion.destination.z += op_random(4.0f);
     }
 
-    func_01B080C8(&obj->angles, positionPtr, destinationPtr);
+    vec3_dir_to_pitch_yaw(&obj->angles, positionPtr, destinationPtr);
     obj->remaining = (s32)(func_01B08270(positionPtr, destinationPtr) / 6.0f);
     if (obj->remaining < 0) {
         obj->remaining = 1;

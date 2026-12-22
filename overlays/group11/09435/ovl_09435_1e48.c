@@ -47,8 +47,8 @@ extern void func_01B02BD8(int, Vec4_09435 *, int);
 extern void func_01B02D08(int, Vec4_09435 *);
 extern void func_01B03700(int, int);
 extern void func_01B03F98(Vec4_09435 *);
-extern int func_01B03FC8(u8 *);
-extern float func_01B06070(float, float, float, float, float, float);
+extern int effect_targets_pick_weighted_hits(u8 *);
+extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float func_01B06410(Vec4_09435 *, Vec4_09435 *);
 extern void func_01B068C0(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08C40(void);
@@ -74,7 +74,7 @@ void func_01B01EF8(void)
     Work9435_09435_1e48 *w = D_01B09248;
     Sub9435 *sub = &w->sub;
 
-    sub->w95C = func_01B03FC8(sub->targets);
+    sub->w95C = effect_targets_pick_weighted_hits(sub->targets);
     sub->w958 = 0;
     sub->w96C = 0;
     sub->w980 = 0;
@@ -161,7 +161,7 @@ int func_01B02220(Sub9435 *sub)
     t = (float)sub->w960 / (float)sub->w964;
     for (i = 0; i < 3; i++) {
         float d = sub->v7C0.v[i] - sub->v7B0.v[i];
-        pos.v[i] = sub->v7B0.v[i] + func_01B06070(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
+        pos.v[i] = sub->v7B0.v[i] + curve_blend_5pt(d, d * 1.1f, d * 0.8f, d * 0.4f, 0.0f, t);
     }
     func_01B01F68(&pos);
     if (sub->w960 < 20) {

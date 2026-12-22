@@ -7,7 +7,7 @@ extern u8 D_01B08A50[];
 extern void func_01B02CC0(int);
 extern void func_01B03070(int, int);
 extern void func_01B03448(int);
-extern void func_01B03B40(void *, int);
+extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
 extern void func_01B06298(void);
 
@@ -18,7 +18,7 @@ void ovl_09644_1478(void)
     func_01B03070(0, 0);
     func_01B03070(-1, 0);
     func_01B03070(1, 0);
-    func_01B03B40(D_01B08A50, 0);
+    effect_motion_seq_end(D_01B08A50, 0);
     func_01B02AC8(0, 1);
     func_01B02CC0(1);
     func_01B02AC8(-1, 1);

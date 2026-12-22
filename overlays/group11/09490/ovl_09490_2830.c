@@ -7,8 +7,8 @@ extern float D_01B00B38[];
 extern void particle_apply_damage(P8PObj *);
 
 extern s32 MsGetSaveChrWeaponModel(s32);
-extern void func_01B080C8(void *, void *, void *);
-extern void func_01B081D0(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B02830(void) {
     TrailScene *s = D_01B0B398;
@@ -210,15 +210,15 @@ void func_01B02CD0(P8Task *arg0) {
             pos.z = -pz;
         }
         pos.w = 1.0f;
-        func_01B081D0(anglesPtr, &obj->velocity, &pos);
-        func_01B080C8(&rot, &zero, &pos);
+        vec3_add_rotated_offset(anglesPtr, &obj->velocity, &pos);
+        vec3_dir_to_pitch_yaw(&rot, &zero, &pos);
 
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = -0.7f;
         pos.w = 1.0f;
         MMI_COPY_VEC_A3(&obj->direction, &zero);
-        func_01B081D0(&rot, &obj->direction, &pos);
+        vec3_add_rotated_offset(&rot, &obj->direction, &pos);
 
         MMI_COPY_VEC_A3(v270, &obj->velocity);
 

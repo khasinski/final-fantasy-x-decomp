@@ -22,7 +22,7 @@ void func_01B02088(void)
     *(float *)(s0 + 0x1B94) = *(float *)(s0 + 0x1F10);
     *(float *)(s0 + 0x1B98) = 0.0f;
     *(float *)(s0 + 0x1B9C) = 0.0f;
-    func_01B052B8(-1, s3, s0 + 0x1B90);
+    effect_target_make_scale_rot_mtx(-1, s3, s0 + 0x1B90);
     copy_vec(s0 + 0x1B80, s2);
     copy_vec(s0 + 0x1BA0, s2);
     func_01B04D38(-1, s3);

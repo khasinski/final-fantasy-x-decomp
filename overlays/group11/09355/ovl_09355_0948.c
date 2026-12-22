@@ -22,7 +22,7 @@ extern u8 D_01B67E00[];
 extern float func_01B00F20(int);
 extern void func_01B01048(int, P8Vec *, int);
 extern void func_01B01D10(int, int);
-extern void func_01B02A30(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_set_map_color_mod(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -30,8 +30,8 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B04698(P8Vec *, P8Vec *, P8Vec *);
-extern void func_01B047A0(P8Vec *, P8Vec *, P8Vec *);
+extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
+extern void vec3_add_rotated_offset(P8Vec *, P8Vec *, P8Vec *);
 extern void func_01B04CF0(P8CharacterPath *, int, P8Point *, int, float, float, float);
 extern void func_01B05018(void *, int);
 extern void func_01B051D0(P8Fade *, float, float, int, int);
@@ -68,18 +68,18 @@ int ovl_09355_0948(void)
     func_01B01048(-1, &v00, 0);
     func_01B01048(0, &v10, 0);
     v10.v.y = v00.v.y;
-    func_01B04698(&v20, &v00, &v10);
+    vec3_dir_to_pitch_yaw(&v20, &v00, &v10);
     v20.v.x = 0.0f;
     v30.v.x = 0.0f;
     v30.v.y = 0.0f;
     v30.v.z = 10.0f;
-    func_01B047A0(&v20, &v10, &v30);
+    vec3_add_rotated_offset(&v20, &v10, &v30);
 
     ctx->trans.v.x = v10.v.x;
     ctx->trans.v.z = v10.v.z;
 
     func_01B04CF0(&D_01B05420, -1, &v10.v, 30, 0.5f, 1.2f, 0.99f);
-    func_01B02A30(-1, &D_01B05420.motion, D_01B00508);
+    effect_motion_seq_init(-1, &D_01B05420.motion, D_01B00508);
 
     D_01B054E0.start[2] = 255;
     D_01B054E0.start[1] = 255;

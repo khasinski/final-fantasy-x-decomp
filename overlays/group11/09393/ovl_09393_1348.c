@@ -40,8 +40,8 @@ extern void particle_apply_hit_motion_only(void);
 
 void particle_mgr_start(void *, void *, int, int, float, int, void *);
 void func_01B01CA0(int, void *, int);
-extern void func_01B036F8(int, P8Motion *, const P8MotCmd *);
-void func_01B03490(int, void *, void *);
+extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
+void effect_target_make_scale_rot_mtx(int, void *, void *);
 void func_01B029D8(int, int);
 int func_01B01A50(int);
 void effect_sound_seq_init(void *, void *, void *);
@@ -98,7 +98,7 @@ void func_01B01348(Task09393 *t)
             vec[1] = a;
         }
 
-        func_01B036F8(chr, &D_01B07BB0[slot], D_01B006F8);
+        effect_motion_seq_init_sys(chr, &D_01B07BB0[slot], D_01B006F8);
         {
             float b = vec[1] + op_random(0.7853982f);
             if (b > 3.1415927f) {
@@ -108,7 +108,7 @@ void func_01B01348(Task09393 *t)
             }
             *(float *)((u8 *)w->unk19B0 + slot4 + 4) = b;
         }
-        func_01B03490(chr, w->unk18F0[slot], (u8 *)w->unk19B0 + slot4);
+        effect_target_make_scale_rot_mtx(chr, w->unk18F0[slot], (u8 *)w->unk19B0 + slot4);
         func_01B029D8(chr, 0);
 
         owner = func_01B01A50(tgt);

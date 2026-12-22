@@ -83,7 +83,7 @@ extern void func_01B03968(s32, float *);
 extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(u8 *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B05D48(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void func_01B086C8(Ovl09493Fade *, s32);
 extern void func_01B08838(Ovl09493Sub1130 *, s32);
 extern void func_01B08B18(float *, s32, s32, float, float);
@@ -162,7 +162,7 @@ void func_01B01F20(void) {
         item->unkDC = func_01B030A8(i, dur);
         if (item->unkDC == 1) {
             float a, b;
-            func_01B05D48(ang90, item->vA0, work->vecFC0);
+            vec3_dir_to_pitch_yaw(ang90, item->vA0, work->vecFC0);
             vec80[2] = 1.2f;
             sceVu0RotMatrixX(mat40, mat0, ang90[0]);
             sceVu0RotMatrixY(mat40, mat40, ang90[1]);

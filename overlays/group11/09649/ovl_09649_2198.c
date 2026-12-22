@@ -8,7 +8,7 @@ extern void D_01B01D38(P8Task *);
 
 extern void func_01B04098(s32, float *, s32);
 extern float func_01B07890(float *, float *);
-extern void func_01B076E8(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern float func_01B03F70(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -40,7 +40,7 @@ void func_01B02198(void) {
         }
         target->startRadius = dist;
         target->endRadius = dist;
-        func_01B076E8(angles, scene->ground, position);
+        vec3_dir_to_pitch_yaw(angles, scene->ground, position);
 
         angle = angles[1];
         speed = 0.034906585f;

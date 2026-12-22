@@ -3,7 +3,7 @@
 #define RESOURCES D_01B0A860
 #define GET_ANIMATION particle_mgr_get_shape_anim
 #define GET_HEIGHT func_01B03C18
-#define SCALE_MATRIX func_01B07098
+#define SCALE_MATRIX mtx_scale_xyz
 #define ALLOC_SLOT func_01B09EB8
 #define PLAY_SHAPE func_01B074B0
 #define END_TASK effect_task_free

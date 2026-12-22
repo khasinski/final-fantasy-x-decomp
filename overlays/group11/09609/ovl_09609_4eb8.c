@@ -15,9 +15,9 @@ extern u8 D_01C03DD0[];
 extern s32 MsGetSaveChrWeaponModel(s32);
 extern void func_01B06FA8(void *, void *, s32);
 extern void func_01B07AF8(s32, s32, void *);
-extern void func_01B08FE0(int, P8Motion *, const P8MotCmd *);
-extern float func_01B0AB78(float, float, float, float);
-extern void func_01B0ADC0(void *, void *, void *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern float bezier_eval_quad(float, float, float, float);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void func_01B0D740(void *, s32);
 
 void func_01B04EB8(void) {
@@ -181,7 +181,7 @@ void func_01B053A0(P8Task *arg0) {
     if (obj->remaining > 0) {
         obj->remaining--;
         if (obj->remaining == 8) {
-            func_01B08FE0(-1, &D_01B0DF58, D_01B00FF8);
+            effect_motion_seq_init(-1, &D_01B0DF58, D_01B00FF8);
             sub->delay = 0x1F;
         }
         if (obj->remaining == 0) {
@@ -199,7 +199,7 @@ void func_01B053A0(P8Task *arg0) {
         }
     }
 
-    pos.y = func_01B0AB78(obj->position.y, obj->position.y - 15.0f, obj->motion.destination.y, t);
+    pos.y = bezier_eval_quad(obj->position.y, obj->position.y - 15.0f, obj->motion.destination.y, t);
     pos.w = 1.0f;
 
     if (obj->remaining <= 0) {
@@ -293,15 +293,15 @@ void func_01B05530(P8Task *arg0) {
             }
             pos.z = -(t * 10.0f);
             pos.w = 1.0f;
-            func_01B0AEC8(v280, &obj->velocity, &pos);
-            func_01B0ADC0(&rot, &zero, &pos);
+            vec3_add_rotated_offset(v280, &obj->velocity, &pos);
+            vec3_dir_to_pitch_yaw(&rot, &zero, &pos);
 
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = -0.7f;
             pos.w = 1.0f;
             MMI_COPY_VEC_A3(&obj->direction, &zero);
-            func_01B0AEC8(&rot, &obj->direction, &pos);
+            vec3_add_rotated_offset(&rot, &obj->direction, &pos);
 
             MMI_COPY_VEC_A3(v270, &obj->velocity);
 

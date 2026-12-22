@@ -21,7 +21,7 @@ extern P8Targets D_01B00658;
 extern void particle_apply_damage(P8PObj *);
 
 int func_01B07940(EffectScript *);
-extern int func_01B03BC0(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(P8Task *a0);
 int particle_mgr_update(void *a0, void *a1);
 void func_01B02120(int a0, void *a1, int a2);
@@ -31,10 +31,10 @@ void *func_01B01F68(int a0);
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void func_01B07A40(ColorTrack *a0, int a1);
-extern void func_01B03B08(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void func_01B07E90(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
-void func_01B03510(u8 *buf);
+void effect_targets_pick_weighted_hits(u8 *buf);
 int func_01B02A60(int a0);
 int func_01B01ED0(int a0);
 void func_01B07BB0(TargetTrack *a0, int a1);
@@ -47,7 +47,7 @@ void func_01B016E8(P8Task *a0)
     int r = func_01B07940(&D_01B08120);
 
     if (Sg_GetPause() == 0) {
-        int r2 = func_01B03BC0(&D_01B08180);
+        int r2 = effect_motion_seq_update(&D_01B08180);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
             func_01B01848();
@@ -129,10 +129,10 @@ void func_01B018A0(void)
     color->fix = 0;
     func_01B07A40(color, 0x14);
     if (D_01B081B4 == 0) {
-        func_01B03B08(-1, &D_01B08180, D_01B00610);
+        effect_motion_seq_init(-1, &D_01B08180, D_01B00610);
     } else {
         P8EffectTrack *q;
-        func_01B03B08(-1, &D_01B08180, D_01B00600);
+        effect_motion_seq_init(-1, &D_01B08180, D_01B00600);
         q = &w->tracks[0];
         func_01B07E90(q, 0x14, 8, 1.0f, 0.5f);
         q->value10 = 0.6f;
@@ -158,7 +158,7 @@ void func_01B01A70(void)
     int delay = 0;
     int i;
 
-    func_01B03510(buf);
+    effect_targets_pick_weighted_hits(buf);
     tbl = (D_01B081B4 != 0) ? D_01B00558 : D_01B00570;
     for (i = 0; i < D_01B00658.count; i++) {
         u8 id = buf[i];

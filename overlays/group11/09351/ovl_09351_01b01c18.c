@@ -4,7 +4,7 @@
 #include "vu0.h"
 extern ParticleScene9351 *D_01B0E828;
 extern struct YiMesh1854D8 *D_01B0E82C;
-extern void func_01B09950(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void sceVu0RotMatrix(float *, float *, float *);
 
 void ovl_09351_01b01c18(void)
@@ -38,7 +38,7 @@ void ovl_09351_01b01c18(void)
     rot[3] = 0.0f;
 
     MMI_COPY_VEC_A3(v0, s3->front);
-    func_01B09950(rot, v0, off);
+    vec3_add_rotated_offset(rot, v0, off);
 
     a = s3->facing[1] - 1.74532926f;
     if (a > 3.14159274f) {

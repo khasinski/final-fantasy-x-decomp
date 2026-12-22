@@ -23,7 +23,7 @@ typedef struct {
 
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
-extern void ovl_46c0(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void ovl_6c30(P8Task *);
@@ -56,7 +56,7 @@ void ovl_09524_6990(LightMgr *m)
     dir = m->dir;
     col = m->col;
     for (i = 0; i < 3; i++, col++) {
-        ovl_46c0(v10, m->raw1F0[i], v0);
+        vec3_dir_to_pitch_yaw(v10, m->raw1F0[i], v0);
         v10[2] = 0.0f;
         v10[3] = 0.0f;
         copy_vec4_a3(dir->v00, v10);

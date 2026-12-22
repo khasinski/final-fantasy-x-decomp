@@ -99,8 +99,8 @@ void func_01B03C60(s32, void *, s32);
 void func_01B04928(s32, s32);
 void func_01B049C8(s32, s32);
 void func_01B04ED0(s32, void *);
-void func_01B05450(s32, void *, void *);
-extern int func_01B05700(P8Motion *);
+void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern int effect_motion_seq_update(P8Motion *);
 void effect_set_map_color_mod(s32);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_free(void *);
@@ -178,10 +178,10 @@ void func_01B018F8(P8Task *a0)
         copy_q(&w->q18F0, &w->q1A10);
         copy_q(&w->q1930, &w->q1A30);
         copy_q2(&w->q1970, &w->q1A50);
-        func_01B05700(&D_01B0AB68);
-        func_01B05700(&D_01B0AB88);
-        func_01B05700(&D_01B0ABA8);
-        func_01B05700(&D_01B0ABC8);
+        effect_motion_seq_update(&D_01B0AB68);
+        effect_motion_seq_update(&D_01B0AB88);
+        effect_motion_seq_update(&D_01B0ABA8);
+        effect_motion_seq_update(&D_01B0ABC8);
         func_01B08130();
     } else {
         w->w230C = 1;
@@ -214,25 +214,25 @@ void func_01B01A98(void)
     copy_q2(&w->q1980, rot);
     copy_q(&w->q1990, pos);
     func_01B04ED0(0, w->f17C0);
-    func_01B05450(0, w->f17C0, rot);
+    effect_target_make_scale_rot_mtx(0, w->f17C0, rot);
     copy_q(&w->q17F0, &w->q1990);
 
     copy_q(&w->q19A0, rot);
     copy_q(&w->q19B0, pos);
     func_01B04ED0(-1, w->f1800);
-    func_01B05450(-1, w->f1800, rot);
+    effect_target_make_scale_rot_mtx(-1, w->f1800, rot);
     copy_q(&w->q1830, &w->q19B0);
 
     copy_q(&w->q19C0, rot);
     copy_q(&w->q19D0, pos);
     func_01B04ED0(1, w->f1840);
-    func_01B05450(1, w->f1840, rot);
+    effect_target_make_scale_rot_mtx(1, w->f1840, rot);
     copy_q(&w->q1870, &w->q19D0);
 
     copy_q(&w->q19E0, rot);
     copy_q(&w->q19F0, pos);
     func_01B04ED0(2, w->f1880);
-    func_01B05450(2, w->f1880, rot);
+    effect_target_make_scale_rot_mtx(2, w->f1880, rot);
     copy_q(&w->q18B0, &w->q19F0);
 
     func_01B049C8(-1, 1);

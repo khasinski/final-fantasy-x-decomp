@@ -49,13 +49,13 @@ extern void Ch_TextureLoadClut(void *, int);
 extern void yiSetBackColor(void *);
 
 extern void func_01B03C80(int, void *);
-extern void func_01B04200(int, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_get_saved_back_color(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
-extern void func_01B06168(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void func_01B08CA0(void *, int, int, float, float);
 extern P8PObj *func_01B094C0(void);
 
@@ -149,7 +149,7 @@ void func_01B023C0(void)
     func_01B03C80(1, s->subB10);
     copy_vec(s->vecBD0, s->vecBF0);
     copy_vec(s->vecBE0, s->vecC00);
-    func_01B04200(1, s->subB10, s->vecBF0);
+    effect_target_make_scale_rot_mtx(1, s->subB10, s->vecBF0);
     s->vecC00[1] -= 5.0f;
     func_01B03748(1, 0);
 }
@@ -178,5 +178,5 @@ void func_01B024A8(void)
     v1[1] = 0.0f;
     v1[2] = -10.0f;
     v1[3] = 1.0f;
-    func_01B06168(v0, s->vecBE0, v1);
+    vec3_add_rotated_offset(v0, s->vecBE0, v1);
 }

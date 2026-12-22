@@ -33,7 +33,7 @@ extern P8Motion D_01B08A70;
 extern Ovl09644Work *D_01B08A90;
 
 extern void func_01B01478(void);
-extern int func_01B038A0(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B05AA8(void);
 extern void func_01B062D0(void);
 extern int func_01B07CD0(EffectScript *);
@@ -68,8 +68,8 @@ void ovl_09644_1170(void *s2)
             u_long128 *src = &s1->vCC0;
             MMI_COPY_VEC_A3(dst, src);
         }
-        func_01B038A0(&D_01B08A50);
-        func_01B038A0(&D_01B08A70);
+        effect_motion_seq_update(&D_01B08A50);
+        effect_motion_seq_update(&D_01B08A70);
         func_01B062D0();
     } else {
         s1->wEDC = 1;

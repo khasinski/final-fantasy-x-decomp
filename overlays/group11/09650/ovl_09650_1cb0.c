@@ -12,7 +12,7 @@ extern s32 D_01B0A46C;
 extern void func_01B038E0(s32, float *, s32);
 extern float func_01B037B8(s32);
 extern void func_01B04B50(s32, void *);
-extern void func_01B050D0(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B04520(s32, s32);
 extern void *func_01B04010(void *);
 extern float func_01B03D30(void *);
@@ -36,7 +36,7 @@ void func_01B01CB0(void) {
     copy_vec(s + 0x9D0, v0);
 
     func_01B04B50(-1, s + 0x980);
-    func_01B050D0(-1, s + 0x980, v1);
+    effect_target_make_scale_rot_mtx(-1, s + 0x980, v1);
     func_01B04520(-1, 0);
 
     p = func_01B04010(s + 0x9F0);

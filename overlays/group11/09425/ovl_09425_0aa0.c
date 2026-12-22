@@ -34,7 +34,7 @@ extern float fn_ovl_1068(int);
 extern void fn_ovl_45e0(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern void effect_se_play(void *, int, int, int);
-extern void fn_ovl_2b78(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0ce8(P8Task *);
@@ -75,8 +75,8 @@ int ovl_09425_0aa0(void)
     fade->start[0] = 0.75f;
     effect_set_map_color_mod(1);
     effect_se_play(res, 0, 64, 256);
-    fn_ovl_2b78(-1, &g_ovl_snd0, g_ovl_dat_0658);
-    fn_ovl_2b78(0, &g_ovl_snd1, g_ovl_dat_0668);
+    effect_motion_seq_init(-1, &g_ovl_snd0, g_ovl_dat_0658);
+    effect_motion_seq_init(0, &g_ovl_snd1, g_ovl_dat_0668);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0ce8));
     return 0;
 }

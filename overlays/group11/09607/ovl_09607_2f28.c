@@ -4,7 +4,7 @@
 extern u8 D_01B0BB70[];
 extern ParticleScene9607 *D_01B0BC98;
 
-extern void func_01B061C0(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 extern void func_01B0AC18(ParticleShake *, s32);
 extern void func_01B0B6C8(Burst *, s32);
@@ -29,7 +29,7 @@ void func_01B02F28(void) {
     scene->facing[1] = ang;
     scene->facing[2] = 0;
 
-    func_01B061C0(-1, scene->transform, scene->facing);
+    effect_target_make_scale_rot_mtx(-1, scene->transform, scene->facing);
     MMI_COPY_VEC_A3(scene->source, scene->offsetPoint);
 
     model = &scene->burstModel;
