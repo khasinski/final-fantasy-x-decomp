@@ -52,7 +52,7 @@ typedef struct {
     void *p0C;
 } ArgsB;
 
-extern s32 D_01B1055C;
+extern void *D_01B1055C;
 extern void func_01B03250(void);
 
 extern void func_01B09718(void *);
@@ -127,7 +127,7 @@ void func_01B032C8(Ovl09557Work_09557_32c8 *a0, Ovl09557Src *a1, Ovl09557Src *a2
         p->p00 = a0->f200;
         p->p04 = D_01B00A48;
         p->p08 = a0->f20;
-        p->p0C = (void *)D_01B1055C;
+        p->p0C = D_01B1055C;
         p->p10 = D_01B10530;
         p->p14 = (void *)2;
         func_01B0E198(p);
