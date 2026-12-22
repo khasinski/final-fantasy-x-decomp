@@ -76,6 +76,12 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
 - `ps2`, method `agent-review`: the name describes what the C code does and was checked against it. It is
   a description, not a name recovered from Square. Functions whose purpose is unclear keep `func_XXXXXXXX`.
 
+`tools/apply_names.py` does not touch `overlays/`. Applied names are used there too, except 26 whose local declarations
+differ from the shared header (`_pppRunPart`, `pppSetMatrix`, `MsGetTargetList`, `MsGetChrBtlPos`, `op_oef2_a_get`, ...):
+those overlay files keep `func_XXXXXXXX` until the types agree. Rename the `.inc` files together with the `.c` and `.h` files.
+
+[BATTLE_EFFECTS.md](BATTLE_EFFECTS.md) lists which commands use each battle effect overlay (`tools/battle_effects.py`).
+
 Global variables (`config/names_data.tsv`): rows marked `ps2` or `ffxsym` were compared with every kind of use in the C
 code and with the ROM contents. 4276 of the 5534 data labels are named; most of the rest are not
 used by C code, are compiler literals, or are written and never read. Frequent mistakes to look for in new proposals:
