@@ -29,7 +29,7 @@ typedef struct {
     float f3;
 } Ovl9133Msg60E8;
 
-extern void *D_01B004E0;
+extern int D_01B004E0;
 extern Ovl9133ObjC30 D_01B00C30;
 
 extern void func_01B060E8(void *);
@@ -64,7 +64,7 @@ void func_01B01548(Ovl9133Msg1548 *msg)
     case 0:
         if (t >= 0.5f) {
             u16 h;
-            MsSetDamage((int)D_01B004E0, -5, 0);
+            MsSetDamage(D_01B004E0, -5, 0);
             h = eff->h2D4;
             eff->h2D4 = h + 1;
         }
