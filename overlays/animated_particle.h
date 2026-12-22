@@ -58,7 +58,7 @@ float func_002EC440(double);
 /* DEBT(CAST): The signed displacement must be the first addend on EE. */
 static inline void *ParticleFrameImage(ShapeAnimation *data, int offset)
 {
-    return (void *)(offset + (u32)data);
+    return (void *)(offset + (uptr)data);
 }
 
 static inline void InitParticleAnimation(ParticleAnimation *p, ShapeAnimation *data)

@@ -1,6 +1,6 @@
+#include "common.h"
 #include "ovl_resident.h"
 #include "externs.h"
-typedef unsigned char u8;
 
 typedef struct {
     u8 pad00[0x20];
@@ -55,8 +55,8 @@ extern void EgoListItm_unlink(void *msg);
 
 /* DEBT(CAST): stride-48/256/336 base-offset helpers match ee-gcc addu + offset addressing */
 #define EFF_OFF48(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 48))
-/* DEBT(ORDER): ((idx) << 8) + (int)(eff) keeps addu $2,$2,$19; (u8 *)eff + ((idx) << 8) flips addu operands */
-#define EFF_OFF256(eff, idx) ((Ovl9120Eff *)(((idx) << 8) + (int)(eff)))
+/* DEBT(ORDER): ((idx) << 8) + (sptr)(eff) keeps addu $2,$2,$19; (u8 *)eff + ((idx) << 8) flips addu operands */
+#define EFF_OFF256(eff, idx) ((Ovl9120Eff *)(((idx) << 8) + (sptr)(eff)))
 #define EFF_OFF336(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 336))
 
 void ovl_09120_19f8(Ovl9120Task *task) {

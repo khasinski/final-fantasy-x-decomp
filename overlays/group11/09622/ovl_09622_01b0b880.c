@@ -206,8 +206,8 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
     {
         void **p = args;
         /* DEBT(FAKE): Cancelling XORs keep the second palette lookup separate in EE GCC. */
-        s32 idx = fp ^ (s32)s0;
-        idx ^= (s32)s0;
+        s32 idx = fp ^ (sptr)s0;
+        idx ^= (sptr)s0;
         p[0] = &s0->emitter[1];
         p[1] = D_01B00998;
         p[2] = sharedOrigin;

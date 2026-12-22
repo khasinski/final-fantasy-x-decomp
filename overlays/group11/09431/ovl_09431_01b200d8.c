@@ -162,7 +162,7 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
                 p->pos[0].y += dir.y;
                 p->pos[0].z += dir.z;
                 entry = &sheet->frames[anim->frame];
-                sample = (Vec4 *)((int)(i << 4) + (int)req.samples);
+                sample = (Vec4 *)((int)(i << 4) + (sptr)req.samples);
                 sample->w -= 0.2f;
                 if (sample->w <= 0.0f) {
                     sample->w = 0.0f;

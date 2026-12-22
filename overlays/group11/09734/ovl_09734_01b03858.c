@@ -42,7 +42,7 @@ void func_01B03858(SeqCtrl *s0)
 
     {
         /* DEBT(ORDER): &tbl[s0->idx] flips addu $17,$2,$18 to addu $17,$18,$2. */
-        SeqEntry *e = (SeqEntry *)((s0->idx << 4) + (u32)tbl);
+        SeqEntry *e = (SeqEntry *)((s0->idx << 4) + (uptr)tbl);
         if (e->end_frame == 0) {
             done = s0->seq_frame == (Ch_MotionGetFrame(s0->chr) >> 8) + 1;
         } else {

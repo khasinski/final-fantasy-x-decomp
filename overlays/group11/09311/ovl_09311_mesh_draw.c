@@ -417,7 +417,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
         if (grp->type == 1) {
             for (i = 0; i < grp->ntris; i++, tri++) {
                 /* DEBT(ORDER): pointer indexing (&proj_buf[tri->vi[k]]) flips addu operand order with sll. */
-                FACE_NORMAL(face, tri->vi[0] * 16 + (u32)proj_buf, tri->vi[1] * 16 + (u32)proj_buf, tri->vi[2] * 16 + (u32)proj_buf);
+                FACE_NORMAL(face, tri->vi[0] * 16 + (uptr)proj_buf, tri->vi[1] * 16 + (uptr)proj_buf, tri->vi[2] * 16 + (uptr)proj_buf);
                 if (face[2] < 0.0f) {
                     continue;
                 }

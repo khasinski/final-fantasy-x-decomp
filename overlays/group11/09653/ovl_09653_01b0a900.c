@@ -221,9 +221,9 @@ void func_01B0A900(MsgA900 *a0)
                     b.i = 1 << i;
                     frame.saved_mask = b.i;
                     /* DEBT(TYPE): union on pinned $6 hoists frame.base to $4; unpinned int reuses $3 instead of $6. */
-                    walk = (u8 *)~b.i;
+                    walk = (u8 *)(sptr)~b.i;
                     {
-                        int bits = s5->f34 & (int)walk;
+                        int bits = s5->f34 & (sptr)walk;
                         s5->f34 = bits;
                         __asm__("" : "+m"(frame.base) : "m"(s5->f34)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         {

@@ -53,7 +53,7 @@ static inline void fadeTrail(TrailQuery *query)
     s32 span, j;
     for (span = 0; span < 2; span++) {
         for (j = 0; j < query->count[span]; j++) {
-            EgoFloat4 *point = (EgoFloat4 *)((u32)j * sizeof(EgoFloat4) + (u32)query->points[span]);
+            EgoFloat4 *point = (EgoFloat4 *)((uptr)j * sizeof(EgoFloat4) + (uptr)query->points[span]);
             if (point->w <= 0.98f) {
                 float opacity = point->w - 0.03f;
                 point->w = opacity;

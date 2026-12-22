@@ -124,8 +124,8 @@ extern void PROJECT_VERTICES(Vec *, Vec *, int);
 static inline float face_z(Vec normal, Triangle *tri, Vec *projected)
 {
     /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
-    FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected, tri->vertex[1] * 16 + (u32)projected,
-                tri->vertex[2] * 16 + (u32)projected);
+    FACE_NORMAL(normal, tri->vertex[0] * 16 + (uptr)projected, tri->vertex[1] * 16 + (uptr)projected,
+                tri->vertex[2] * 16 + (uptr)projected);
     return normal[2];
 }
 

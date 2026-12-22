@@ -47,7 +47,7 @@ extern void fn_01b14e70(void *);
 #define BASE30(s, i)  ((Obj5008 *)((i) * sizeof(VecNode5008) + (u8 *)(s)))
 #define BASE150(s, i) ((Obj5008 *)((i) * sizeof(MtxNode5008) + (u8 *)(s)))
 /* DEBT(ORDER): pointer addition flips addu v0,v0,s6 to addu v0,s6,v0 at 0x22c/0x310. */
-#define BASE100(s, i) ((Obj5008 *)((u32)((i) << 8) + (u32)(s)))
+#define BASE100(s, i) ((Obj5008 *)((uptr)((i) << 8) + (uptr)(s)))
 
 #include "../../types/AliasP5008.h"
 

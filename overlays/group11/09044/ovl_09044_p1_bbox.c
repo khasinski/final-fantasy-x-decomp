@@ -36,7 +36,7 @@ void opus_md_list_bounds(MdcHdr *model, void *view, float *min, float *max)
 next:
     mesh = (OmdH *)part->pkt;
     k = mesh->vc;
-    v = (Vec4 *)(mesh->va + (int)mesh);
+    v = (Vec4 *)(mesh->va + (sptr)mesh);
     op_mul_m(m, view, part->mat);
     __asm__ volatile("lqc2     $vf28, 0x0(%0)\n"
                      "lqc2     $vf29, 0x10(%0)\n"

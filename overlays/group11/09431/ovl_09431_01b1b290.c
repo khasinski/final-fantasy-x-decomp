@@ -146,7 +146,7 @@ void func_01B1B290(PositionTrailTask *task)
                         return;
                     VU0_KE_COPY_XYZW(work.previous, work.next);
                     /* DEBT(TYPE): retail forms this address as an integer sum with the scaled index first. */
-                    VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(Vector) + (u32)history));
+                    VU0_KE_COPY_XYZW(work.next, (float *)(index * sizeof(Vector) + (uptr)history));
                     VU0_KE_SUB_XYZW(work.difference, work.next, work.previous);
                     remaining -= length;
                     length = VU0_KE_LENGTH_XYZ(work.difference);
