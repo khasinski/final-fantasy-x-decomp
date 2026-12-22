@@ -8,7 +8,8 @@ extern void *D_01B00864;
 extern void *D_01B00868;
 extern int D_01B00870;
 extern void *D_01B00874;
-extern int D_01B01254;
+struct Chr;
+extern struct Chr *D_01B01254;
 extern int D_01B01258;
 
 #endif /* OVL_09420_EXTERNS_H */

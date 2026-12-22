@@ -31,12 +31,12 @@ extern float D_01B007D0[];
 extern HeapCfg *D_01B00878;
 extern HeapMgr D_01B00880;
 extern u8 D_01B01130[];
-extern int D_01B01164;
+extern u8 *D_01B01164;
 extern void *D_01B01168;
 extern void *D_01B0116C;
 extern PPool_09420 D_01B01170;
 extern PPool_09420 D_01B011E0;
-extern int D_01B01250;
+extern struct Chr *D_01B01250;
 extern int D_01B01260;
 extern int D_01B01590;
 
@@ -57,9 +57,9 @@ void func_01B040D0(void *, int, float, float);
 struct Chr;
 void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-SpawnParticle_09420_u24d0 *func_01B024D0(void *a0, int a1, float *a2)
+SpawnParticle_09420_u24d0 *func_01B024D0(void *a0, void *a1, float *a2)
 {
-    SpawnParticle_09420_u24d0 *p = func_01B03F98(a0, (void *)a1);
+    SpawnParticle_09420_u24d0 *p = func_01B03F98(a0, a1);
 
     if (p == 0) {
         func_01B03858(D_01B04580);
@@ -82,7 +82,7 @@ SpawnParticle_09420_u24d0 *func_01B024D0(void *a0, int a1, float *a2)
 int func_01B026D8(void)
 {
     func_01B03858(D_01B04590);
-    D_01B01164 = (int)func_002B49A0(D_01B00874, 4, 0);
+    D_01B01164 = (u8 *)func_002B49A0(D_01B00874, 4, 0);
     func_01B03DE8(&D_01B011E0, D_01B0116C, 100);
     func_01B040D0(&D_01B011E0, 0, 0.0f, 0.0f);
     return 1;
@@ -94,7 +94,7 @@ int func_01B02758(PPool_09420 *pool)
     int i;
     SpawnParticle_09420_u24d0 *p;
 
-    func_00107428((struct Chr *)D_01B01250, 0x85, 0, (struct Vec4 *)pos);
+    func_00107428(D_01B01250, 0x85, 0, (struct Vec4 *)pos);
     if (D_01B01590 < 100) {
         p = func_01B024D0(pool, D_01B01164, pos);
         if (p == 0) {
@@ -125,7 +125,7 @@ int func_01B02758(PPool_09420 *pool)
 int func_01B02978(void)
 {
     func_01B03858(D_01B045B0);
-    D_01B01164 = (int)func_002B49A0(D_01B00874, 4, 0);
+    D_01B01164 = (u8 *)func_002B49A0(D_01B00874, 4, 0);
     func_01B03DE8(&D_01B01170, D_01B01168, 100);
     func_01B040D0(&D_01B01170, 0, 0.0f, 0.0f);
     return 1;
@@ -137,7 +137,7 @@ int func_01B029F8(PPool_09420 *pool)
     int i;
     SpawnParticle_09420_u24d0 *p;
 
-    func_00107428((struct Chr *)D_01B01254, 0xA, 0, (struct Vec4 *)pos);
+    func_00107428(D_01B01254, 0xA, 0, (struct Vec4 *)pos);
     if (D_01B01260 < 0x235 && D_01B01260 % 5 == 0) {
         func_01B024D0(pool, D_01B01164, pos);
     }
