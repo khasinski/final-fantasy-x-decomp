@@ -252,6 +252,8 @@ CASES.update({
                         "T_SEL(OVL_FAN_PROJECT(a0), ovl_fan_project(a0)); OVL_GET_STATUS(a3); OVL_AND(a3, 0x80);"),
     "ovl trace triangle": ("pppppp", "OVL_LOAD_RAY(a3 + 0x40, a3 + 0x50, a5); T_SEL(OVL_TRACE_TRIANGLE(a0, a1, a2, a3, a4), "
                            "ovl_trace_triangle(a0, a1, a2, (float *)(a3 + 208), (s32 *)(a3 + 212), (s8)a3[219], a4));"),
+    "chr triangle": ("tppppppp", "T_SEL(CHR_VU0_INIT_STATE(a0, a1, a2, a3, a1 + 0x60, a1 + 0x70, 0), T_NONE); T_SEL(CHR_VU0_MUL_MTX(a0, a4), T_NONE); "
+                     "T_SEL(CHR_VU0_DRAW_TRI(a0, a5, a6), chr_test(a0, a1, a2, a3, a4, a5, a6, a7));"),
 })
 # overlays end
 # helpers of the rc, yi and platform files
@@ -455,6 +457,26 @@ KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *point
 }"""
 
 OVL_ARC = """
+#define T_NONE ((void)0)
+/* the character triangle with the members of the 32-bit structs; the packets go to p */
+static void chr_test(u8 *b, u8 *c, u8 *tbl, u8 *projection, u8 *local, u8 *tri, u8 *normals, u8 *p)
+{
+    static ChrSpr spr;
+    ChrDrawCtx ctx;
+
+    __builtin_memcpy(&spr, b, 0x100);
+    __builtin_memcpy(&spr.fog_tex0, b + 0x110, 16);
+    __builtin_memcpy(spr.vu0_state, b + 0x120, sizeof(spr.vu0_state));
+    __builtin_memcpy(&ctx.f50, c + 0x50, 8);
+    ctx.q58 = *(u64 *)(c + 0x58);
+    ctx.light_colors = p + 0x200, ctx.light_directions = p + 0x280;
+    spr.cur = p;
+    CHR_VU0_INIT_STATE(&spr, &ctx, tbl, projection, c + 0x60, p + 0x2C0, ctx);
+    CHR_VU0_MUL_MTX(&spr, local);
+    CHR_VU0_DRAW_TRI(&spr, (ChrTri *)tri, normals);
+    __builtin_memcpy(b + 0x120, spr.vu0_state, sizeof(spr.vu0_state));
+    T_U(b, 0x10C) += spr.cur - p;
+}
 /* OVL_PUT_ARC with the members of the 32-bit structs; the packet at buf->cur is p */
 static void ovl_test_arc(u8 *b, u8 *a, u8 *p, const float *sine)
 {
@@ -515,6 +537,24 @@ def fixup(name, mem, rng):
             put(mem[0], 0x414, "f", rng.uniform(-20, 20)), put(mem[0], 0x420, "f", rng.uniform(-.1, .1))
             put(mem[1], 0x2C, "I", BASE * 3), put(mem[1], 0x38, "I", BASE * 5)
             put(mem[5], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name == "chr triangle":
+        spr, ctx, _, projection, local, tri, normals, out = mem
+        fix_projection(projection), fix_view(local)
+        for i, (x, y) in enumerate(((-60, -40), (0, 60), (60, -40)) if rng.random() < .8 else ((60, -40), (0, 60), (-60, -40))):
+            put(spr, 0x60 + 16 * i, "4f", x, y + rng.uniform(-20, 20), rng.uniform(-9, 9), 0)
+            put(spr, 0xD0 + 16 * i, "4i", *[rng.randint(0, 4096) for _ in range(4)])
+        put(spr, 0x10C, "I", BASE * 8)
+        put(ctx, 0x10, "2I", BASE * 8 + 0x200, BASE * 8 + 0x280), put(ctx, 0x30, "I", BASE * 8 + 0x2C0)
+        end = rng.choice((-900, -30, 30, 900))
+        put(ctx, 0x50, "2f", end + rng.uniform(5, 90), end)
+        put(ctx, 0x60, "4f", 1, 1.5, 1, 1)
+        put(tri, 0x14, "3H", *[rng.randrange(8) for _ in range(3)])
+        for i in range(32):
+            put(normals, 4 * i, "f", rng.uniform(-1, 1))
+        for i in range(48):
+            put(out, 0x200 + 4 * i, "f", rng.uniform(-.2, .8))
+        put(out, 0x2C0, "4f", 1, .8, .6, .9)
         return
     if name == "ovl transform mesh":
         put(mem[3], 0x12, "h", rng.choice((0, 1, 7)))
@@ -875,6 +915,11 @@ class Machine:
             put_reg(args[0], word(val(args[1]) >> int(args[2])))    # of small positive numbers
         elif op == "psraw":
             put_reg(args[0], [lift(lambda x: s32(x) >> int(args[2], 0) & U32)(x) for x in reg(args[1])])
+        elif op == "mtlo":
+            self.lo = val(args[0])
+        elif op == "maddu":
+            self.lo = self.lo + val(args[1]) * val(args[2]) & U32
+            put_reg(args[0], word(self.lo))
         elif op == "psllw":
             put_reg(args[0], [lift(lambda x: x << int(args[2], 0) & U32)(x) for x in reg(args[1])])
         elif op == "ppacw":
@@ -996,7 +1041,7 @@ class Machine:
             write("ACC", [mul(a[(k + 1) % 3], b[(k + 2) % 3]) for k in range(3)] + [None])
         elif op == "vopmsub":
             a, b = src(args[1]), src(args[2])
-            write(args[0], [sub(self.acc[k], mul(a[(k + 1) % 3], b[(k + 2) % 3])) for k in range(3)] + [None])
+            write(args[0], [sub(self.acc[k], mul(a[(k + 1) % 3], b[(k + 2) % 3])) for k in range(3)] + [None], True)
         elif op == "vclipw":
             w = abs(b2f(src(args[1])[0]))
             new = 0
@@ -1227,7 +1272,7 @@ class Vu0Helpers(unittest.TestCase):
                '#include "ppp_refract_vu0.h"', '#include "ffx/rc_vu0.h"', '#include "ffx/yi_vu0.h"', '#include "ffx/vu0_dev.h"',
                '#include "ffx/vu0_lib.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"',
                '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', '#include "game/op/opu/opu_vu0.h"',
-               '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"', '#include "vu0_overlay.h"',
+               '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"', '#include "vu0_overlay.h"', '#include "chr_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',

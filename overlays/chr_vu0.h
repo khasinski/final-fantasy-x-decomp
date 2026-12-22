@@ -1,6 +1,9 @@
 #ifndef OVERLAYS_CHR_VU0_H
 #define OVERLAYS_CHR_VU0_H
 
+#include "vu0.h"
+#include "vu0_overlay.h"
+
 /*
  * Shared VU0/MMI macro-mode helpers and scratchpad/model types for two-pass
  * height-fog character mesh rendering (overlays 09470:0x01B03F40 and
@@ -111,11 +114,15 @@ typedef struct {
     u8 pad39E7[9];           /* 0x39E7 */
 } ChrSpr;
 
+/* CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scale, col, context): the constants for the whole model, and the GIF state at spr->cur.
+ * context is what ctx points to. CHR_VU0_MUL_MTX: the matrices of one mesh. CHR_VU0_DRAW_TRI: the triangle in spr->vtx and spr->st,
+ * once textured and, above the start of the height fog, once more with the fog texture. */
+#if VU0_ASM
 /* INLINE_ASM: Initialize VU0 registers, GIF header packet, scaled view-projection
  * matrix, height-fog reciprocal, color scale, and light arrays in scratchpad.
  * Evidence: VU0 COP2 macro-mode (vsub, qmtc2, vaddx, lqc2, sqc2, vmulw, vmulx/y/z,
  * vsuby, vdiv, vwaitq, vaddq) and 128-bit MMI quadword copies (lq/sq). */
-#define CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scale, col_unused)            \
+#define CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scale, col_unused, context)   \
     __asm__ volatile(                                                        \
         ".set noreorder\n\t"                                                 \
         "vsub.xyzw $vf9, $vf0, $vf0\n\t"                                     \
@@ -481,5 +488,135 @@ typedef struct {
         :                                                                    \
         : "r"(spr), "r"(tri_ptr), "r"(nrm_base)                              \
         : "$2", "$3", "$4", "$5", "memory")
+
+#else
+/* $vf1..3: light colours, $vf4: model colour, $vf5: GIF tag, $vf7: fog texture, $vf10: fog start, end and 1 / (start - end),
+ * $vf23: GS screen size */
+static inline void chrInitState(ChrSpr *spr, const void *setup, u64 clampMask, const void *projection, const void *scale,
+                                const void *color, const float *fog, const void *lightColors, const void *lightDirections)
+{
+    const u8 *in = setup, *lights = lightColors;
+    Vu0Vec *vf = vu0_regs.vf, v = vu0m_load(scale), row[4];
+    u64 clamp;
+    int i;
+
+    vu0m_copy(spr->cur, in);
+    vu0m_copy(spr->cur + 0x20, in + 0x20);
+    vu0m_copy(spr->cur + 0x30, in + 0x30);
+    vu0m_copy(spr->cur + 0x10, in + 0x40);
+    __builtin_memcpy(&clamp, in + 0x40, sizeof(clamp));
+    clamp &= clampMask;
+    __builtin_memcpy(spr->cur + 0x10, &clamp, sizeof(clamp));
+    spr->cur += 0x40;
+
+    vu0m_load4(row, projection);
+    for (i = 0; i < 3; i++) {
+        row[i] = vu0m_scalev(row[i], v.f[i] * v.f[3], 4);
+    }
+    __builtin_memcpy(spr->vu0_state, row, sizeof(row));
+    vf[10] = vu0m_vec(fog[0], fog[1], vu0m_div(1.0f, fog[0] - fog[1]), 0.0f);
+    vf[5] = vu0m_load(&spr->gif_tag);
+    vf[7] = vu0m_load(&spr->fog_tex0);
+    vf[23] = vu0m_vec(4096.0f, 4096.0f, 0.5f, -1.0f);
+    v = vu0m_load(color);
+    vf[4] = vu0m_scalev(v, 255.0f, 3);
+    vf[4].f[3] = v.f[3] * 128.0f;
+    for (i = 0; i < 3; i++) {
+        vf[1 + i] = vu0m_load(lights + 16 * i);
+    }
+    vu0m_copy(spr->vu0_state + 0x70, lights + 0x30);
+    __builtin_memcpy(spr->vu0_state + 0x80, lightDirections, 0x30);
+}
+
+static inline float chrClamp(float x) { return x < 0.0f ? 0.0f : x > 1.0f ? 1.0f : x; }
+
+/* the sum of the three lights and the ambient light, times the model colour */
+static inline Vu0Vec chrLight(const ChrSpr *spr, Vu0Vec normal)
+{
+    Vu0Vec sum = vu0m_load(spr->vu0_state + 0x70);
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        float d = vu0m_dot3v(normal, vu0m_load(spr->vu0_state + 0x80 + 16 * i));
+
+        sum = vu0m_addv(sum, vu0m_scalev(vu0_regs.vf[1 + i], vu0m_max(d, 0.0f), 3), 3);
+    }
+    for (i = 0; i < 3; i++) {
+        sum.f[i] = chrClamp(sum.f[i]) * vu0_regs.vf[4].f[i];
+    }
+    return sum;
+}
+
+static inline void chrPutPass(ChrSpr *spr, Vu0Vec texture, const Vu0Vec *screen, const Vu0Vec *color, Vu0Vec weight)
+{
+    u8 *p = spr->cur;
+    int i;
+
+    vu0m_store(p, vu0_regs.vf[5]);
+    vu0m_store(p + 0x10, texture);
+    p += 0x20;
+    for (i = 0; i < 3; i++, p += 0x30) {
+        Vu0Vec st = vu0m_scalev(vu0m_itofv(vu0m_load(&spr->st[i]), 12, 4), screen[i].f[3], 2), rgba = color[i];
+
+        st.f[2] = screen[i].f[3];
+        rgba.f[3] = vu0_regs.vf[4].f[3] * weight.f[i];
+        vu0m_store(p, st);
+        vu0m_store(p + 0x10, vu0m_ftoiv(rgba, 0, 4));
+        ovl_put_screen_point(p + 0x20, screen[i]);
+    }
+    spr->cur = p;
+}
+
+static inline void chrDrawTriangle(ChrSpr *spr, const ChrTri *triangle, const u8 *normals)
+{
+    float start = vu0_regs.vf[10].f[0], end = vu0_regs.vf[10].f[1];
+    Vu0Vec screen[3], color[3], weight;
+    u16 index[3];
+    int i, below = 0, above = 0;
+
+    for (i = 0; i < 3; i++) {
+        Vu0Vec v = vu0m_load(&spr->vtx[i]);
+        float w;
+
+        v.f[3] = 1.0f;
+        v = ovl_xform(16, v);
+        w = v.f[3];
+        screen[i] = v = ovl_perspective(v);
+        if (!(w > 1.0f && v.f[0] > 0.0f && v.f[1] > 0.0f && v.f[0] < vu0_regs.vf[23].f[0] && v.f[1] < vu0_regs.vf[23].f[1])) {
+            return;
+        }
+    }
+    if (!(vu0m_crossv(vu0m_subv(screen[1], screen[0], 3), vu0m_subv(screen[2], screen[1], 3)).f[2] < 0.0f)) {
+        return;
+    }
+    index[0] = triangle->n0;
+    index[1] = triangle->n1;
+    index[2] = triangle->n2;
+    for (i = 0; i < 3; i++) {
+        float y = spr->vtx[i].y;
+
+        color[i] = chrLight(spr, vu0m_load(normals + 16 * index[i]));
+        below |= y < start;
+        above |= y > end;
+        weight.f[i] = 1.0f;
+    }
+    if (below) {
+        chrPutPass(spr, vu0m_load(&spr->tex0), screen, color, weight);
+        if (!above) {
+            return;
+        }
+        for (i = 0; i < 3; i++) {
+            weight.f[i] = chrClamp((spr->vtx[i].y - end) * vu0_regs.vf[10].f[2]);
+        }
+    }
+    chrPutPass(spr, vu0_regs.vf[7], screen, color, weight);
+}
+
+#define CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scale, col, context) \
+    chrInitState(spr, tbl, (context).q58, mtx, scale, col, &(context).f50, (context).light_colors, (context).light_directions)
+#define CHR_VU0_MUL_MTX(spr, local_mtx) \
+    (OVL_LOAD_ROWS4(27, 28, 29, 30, local_mtx), vu0m_mul_matrix(&vu0_regs.vf[16], (spr)->vu0_state, local_mtx))
+#define CHR_VU0_DRAW_TRI(spr, tri_ptr, nrm_base) chrDrawTriangle(spr, tri_ptr, nrm_base)
+#endif
 
 #endif /* OVERLAYS_CHR_VU0_H */

@@ -40,7 +40,7 @@ void func_01B03F40(void *ctxArg)
             void *mtx = ctx->mtx;
             void *col = ctx->col;
             void *scl = ctx->scl;
-            CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scl, col);
+            CHR_VU0_INIT_STATE(spr, ctx, tbl, mtx, scl, col, *ctx);
         }
 
         {
