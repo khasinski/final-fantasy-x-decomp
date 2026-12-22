@@ -82,7 +82,7 @@ again:
                     int offset16 = i * 16;
                     u8 *slot = (u8 *)st + offset16;
                     float jitter;
-                    u16 *timer = (u16 *)((u32)timer_base + i * 4);
+                    u16 *timer = (u16 *)(timer_base + i * 4);
                     clear_frame(&st->batch.frames[i]);
                     jitter = frnd() - 0.99f;
                     *timer = func_001ACEA0();
@@ -95,7 +95,7 @@ again:
                     {
                         /* DEBT(REG): Keep off2 in $2 for the value i * 2. */
                         register int off2 __asm__("$2") = i * 2;
-                        *(u16 *)((u32)angles + (u32)off2) = *timer;
+                        *(u16 *)((u8 *)angles + off2) = *timer;
                     }
                     SPRITE_POSITION(slot)[3] = 1.0f;
                     i++;

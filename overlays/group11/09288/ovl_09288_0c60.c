@@ -3,7 +3,7 @@
 
 typedef struct {
     u8 pad00[0x2C];
-    s32 w2C;
+    void *w2C;
     u8 pad30[0x10];
 } Mgr9288;
 
@@ -35,7 +35,7 @@ s32 func_01B00C60(void)
     D_01B04970[1] = D_01C93CC0;
     D_01B04978[1] = D_01D13CC0;
 
-    mgr->w2C = (int)op_oef2_a_get((struct Oef2Hdr *)D_01B09CA0, 8, 0);
+    mgr->w2C = op_oef2_a_get((struct Oef2Hdr *)D_01B09CA0, 8, 0);
     func_01B03AB8(mgr, D_01B00040, D_01B04970[0], 0x80000);
     sub = D_01B04710;
     func_01B03B90(mgr, sub, 0, 0, 0, 0, 0.01f);
@@ -44,7 +44,7 @@ s32 func_01B00C60(void)
     sub->trans.f[2] = 566.0f;
 
     mgr++;
-    mgr->w2C = (int)op_oef2_a_get((struct Oef2Hdr *)D_01B09CA0, 8, 1);
+    mgr->w2C = op_oef2_a_get((struct Oef2Hdr *)D_01B09CA0, 8, 1);
     sub++;
     func_01B03AB8(mgr, D_01B00428, D_01B04970[1], 0x80000);
     func_01B03B90(mgr, sub, 0, 0x8C, 0, 0, 0.09f);

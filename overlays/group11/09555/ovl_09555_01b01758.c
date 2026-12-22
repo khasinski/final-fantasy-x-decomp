@@ -24,7 +24,8 @@ typedef struct Ovl09555D1258 {
     u8 b15;
     u8 b16;
     u8 pad17[0x2D];
-    s32 w44[16];
+    /* DEBT(TYPE): alias-set-0 union keeps w44[idx] store ordered before w4 = 3. */
+    union { void *p; s32 i; } w44[16];
 } Ovl09555D1258;
 
 typedef struct Ovl09555Work {
@@ -137,9 +138,9 @@ s32 func_01B01758(void)
     d1258 = &D_01B01258;
     idx = func_01B03A10(-1);
     d1258->b15 = ++idx;
-    d1258->w44[idx] = func_001B4E58(idx);
+    d1258->w44[idx].p = func_001B4E58(idx);
     d1258->b16 = ++idx;
-    d1258->w44[idx] = func_001B4E58(idx);
+    d1258->w44[idx].p = func_001B4E58(idx);
     d1258->w4 = 3;
 
     mgr = &D_01B0AA60;

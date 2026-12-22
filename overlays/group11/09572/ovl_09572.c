@@ -24,25 +24,25 @@ void func_01B00580(W3Task *t)
 {
     Chr *chr = rcefGetChrHandle(D_00313CB0.caster);
 
-    Ch_ModelSetAlpha(chr, 1, 1.0f);
-    Ch_ModelSetHide((struct Chr *)(int)chr, 1, 0);
+    func_00110C30(chr, 1, 1.0f);
+    Ch_ModelSetHide(chr, 1, 0);
     D_01B00CC0 = 0;
-    rcefTaskSetSeq(t, func_01B00608);
-    rcefTaskCallSeq(t, func_001A2058);
+    func_001A1D08(t, func_01B00608);
+    func_001A1D50(t, func_001A2058);
 }
 
 void func_01B00608(W3Task *t)
 {
     func_001A2B58(0);
-    rcefTaskSetSeq(t, func_01B00650);
-    rcefTaskCallSeq(t, func_001A2098);
+    func_001A1D08(t, func_01B00650);
+    func_001A1D50(t, func_001A2098);
 }
 
 void func_01B00650(W3Task *t)
 {
-    rcefPlaySe(0);
-    rcefMainCreateTask(&D_00313CB0, func_01B00AE8);
-    rcefTaskSetSeqCont(t, func_01B00698);
+    func_001A4288(0);
+    func_0019FF90(&D_00313CB0, func_01B00AE8);
+    func_001A1D20(t, func_01B00698);
 }
 
 void func_01B00698(W3Task *t)
@@ -52,27 +52,27 @@ void func_01B00698(W3Task *t)
 
     if (D_01B00CC0 < 20) {
         if ((D_01B00CC0 & 7) == 0) {
-            rcefMainCreateTask(&D_00313CB0, func_01B00858);
+            func_0019FF90(&D_00313CB0, func_01B00858);
         }
     } else if (D_01B00CC0 < 70) {
         if (D_01B00CC0 % 5 == 0) {
-            rcefMainCreateTask(&D_00313CB0, func_01B00858);
+            func_0019FF90(&D_00313CB0, func_01B00858);
         }
     } else if (D_01B00CC0 % 3 == 0) {
-        rcefMainCreateTask(&D_00313CB0, func_01B00858);
+        func_0019FF90(&D_00313CB0, func_01B00858);
     }
     if (D_01B00CC0 >= 100) {
         if (D_01B00CC0 == 100) {
-            rcefMainCreateTask(&D_00313CB0, func_01B00A20);
+            func_0019FF90(&D_00313CB0, func_01B00A20);
         }
         if (D_01B00CC0 < 120) {
             float v = (float)(D_01B00CC0 - 100) / 20.0f;
 
-            Ch_ModelSetAlpha(chr, 1, 1.0f - v);
+            func_00110C30(chr, 1, 1.0f - v);
         } else {
-            Ch_ModelSetHide((struct Chr *)(int)chr, 1, 1);
-            rcefTaskSetSeq(t, func_01B00838);
-            rcefTaskCallSeq(t, func_001A21E0);
+            Ch_ModelSetHide(chr, 1, 1);
+            func_001A1D08(t, func_01B00838);
+            func_001A1D50(t, func_001A21E0);
         }
     }
     D_01B00CC0 = D_01B00CC0 + 1;
@@ -80,7 +80,7 @@ void func_01B00698(W3Task *t)
 
 void func_01B00838(W3Task *t)
 {
-    rcefTaskSetSeq(t, func_01B00848);
+    func_001A1D08(t, func_01B00848);
 }
 
 void func_01B00848(W3Task *t)
@@ -104,10 +104,10 @@ void func_01B00858(W3Task *t)
     dir[2] = (float)func_002EFD78() * k * 2.0f - one;
     sceVu0Normalize(dir, dir);
     h = (float)func_002EFD78() * k * 20.0f + 10.0f;
-    sceVu0ScaleVectorXYZ(pos, dir, h);
-    sceVu0ScaleVectorXYZ(vel, dir, 0.1f);
+    func_002DD998(pos, dir, h);
+    func_002DD998(vel, dir, 0.1f);
     o->flagsBC |= 0x2000;
-    rcefObjAttachChr(o, caster, 235);
+    func_001A1378(o, caster, 235);
     o->pos[0] = pos[0];
     o->pos[1] = pos[1];
     o->pos[2] = pos[2];
@@ -125,8 +125,8 @@ void func_01B00858(W3Task *t)
     o->scale[2] = 0.75f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
-    rcefTaskSetSeq(t, func_01B00848);
-    rcefTaskCallSeq(t, func_001A20D8);
+    func_001A1D08(t, func_01B00848);
+    func_001A1D50(t, func_001A20D8);
 }
 
 /* target flash: bind to the caster's chr, tint, kick a spark */
@@ -136,7 +136,7 @@ void func_01B00A20(W3Task *t)
     int caster = D_00313CB0.caster;
 
     o->flagsBC |= 0x10;
-    rcefObjAttachChr(o, caster, 235);
+    func_001A1378(o, caster, 235);
     o->pos[0] = 0;
     o->pos[1] = 15.0f;
     o->pos[2] = 0;
@@ -150,8 +150,8 @@ void func_01B00A20(W3Task *t)
     o->scale[2] = 0.65f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
-    rcefTaskSetSeq(&o->task, func_01B00848);
-    rcefTaskCallSeq(&o->task, func_001A20D8);
+    func_001A1D08(&o->task, func_01B00848);
+    func_001A1D50(&o->task, func_001A20D8);
 }
 
 /* second flash on the same target (bigger, tinted red) */
@@ -160,8 +160,8 @@ void func_01B00AE8(W3Task *t)
     int caster = D_00313CB0.caster;
 
     func_001A2B80(caster, 194);
-    rcefTaskSetSeq(t, func_01B00B58);
-    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
+    func_001A1D08(t, func_01B00B58);
+    func_001A1D50(t, func_001A2148);
     t->frame[t->sp].count = caster;
 }
 
@@ -175,8 +175,8 @@ void func_01B00B58(W3Task *t)
 
 int func_01B00B88(int eff_id)
 {
-    rcefMainInit(&D_00313CB0, eff_id, D_01B00CD0, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, D_01B00540, (struct HeapMgr *)D_01B00548);
-    rcefMainCreateTask(&D_00313CB0, func_01B00580);
+    func_0019FC00(&D_00313CB0, eff_id, D_01B00CD0, 0x01E40000, 0x000C0000, (u8 *)0x01D40000, 1, D_01B00540, (struct HeapMgr *)D_01B00548);
+    func_0019FF90(&D_00313CB0, func_01B00580);
     return 0;
 }
 
@@ -188,19 +188,19 @@ int func_01B00BF8(void)
 
 int func_01B00C20(void)
 {
-    rcefMainSetEnv(&D_00313CB0);
+    func_0019FE38(&D_00313CB0);
     return 0;
 }
 
 int func_01B00C48(void)
 {
-    rcefMainSetEnv2(&D_00313CB0);
+    func_0019FE48(&D_00313CB0);
     return 0;
 }
 
 int func_01B00C70(void)
 {
-    rcefMainProcRunAfter(&D_00313CB0);
+    func_0019FE58(&D_00313CB0);
     return 0;
 }
 

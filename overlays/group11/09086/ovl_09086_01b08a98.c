@@ -1,13 +1,13 @@
-#include "p6_short_visit.h"
+#include "common.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-typedef struct EgdBlur2 {
-    EgoClass *klass;              /* 0x00 */
+typedef struct Ovl09086BNode {
+    void **vtable;              /* 0x00 */
     u32 unk04;                  /* 0x04 */
-    struct EgdBlur2 *next; /* 0x08 */
+    struct Ovl09086BNode *next; /* 0x08 */
     u32 unk0C;                  /* 0x0C */
-    struct EgdBlur2 *head; /* 0x10 */
+    struct Ovl09086BNode *head; /* 0x10 */
     u32 unk14;                  /* 0x14 */
     u16 unk18;                  /* 0x18 */
     u8 b1A;                     /* 0x1A */
@@ -25,10 +25,10 @@ typedef struct EgdBlur2 {
     u8 *p70;                    /* 0x70 */
     u8 *p74;                    /* 0x74 */
     u8 b78;                     /* 0x78 */
-} EgdBlur2;
+} Ovl09086BNode;
 
 typedef struct Ovl09086BCtx {
-    EgdBlur2 *cur;
+    Ovl09086BNode *cur;
     u8 b04;
     u8 b05;
 } Ovl09086BCtx;
@@ -48,7 +48,7 @@ typedef struct {
     unsigned long alpha;        /* 0x28 (0x68) */
     unsigned long xyoff;        /* 0x30 (0x70) */
     float zoom;                 /* 0x38 (0x78) */
-    u32 pkt;                    /* 0x3C (0x7C) */
+    u8 *pkt;                    /* 0x3C (0x7C) */
     u8 ctx;                     /* 0x40 (0x80) */
     u8 b41;                     /* 0x41 (0x81) */
     u8 pad42[0xE];
@@ -66,17 +66,17 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
     s32 xyoff_i[4];             /* 0xA0 */
     s32 col[4];                 /* 0xB0 */
     s32 dbIdx;                  /* 0xC0 */
-    EgdBlur2 *s2;
+    Ovl09086BNode *s2;
 
     s2 = arg0->cur;
     if (s2->b1A == arg0->b05) {
         arg0->b04 = 0;
     } else {
-        EgdBlur2 *s0 = s2->head;
+        Ovl09086BNode *s0 = s2->head;
         while (s0 != s2) {
             arg0->cur = s0;
             s0 = s0->next;
-            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
+            ((void (*)(Ovl09086BCtx *))arg0->cur->vtable[7])(arg0);
         }
         arg0->cur = s2;
         s2->b1A = arg0->b05;
@@ -103,7 +103,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         float *pproj;
         s32 *pxy;
 
-        sceVu0MulMatrix(mat, D_01B00AC0, (float (*)[4])(s2->p74 + 0xA0));
+        func_002DCE38(mat, D_01B00AC0, (float (*)[4])(s2->p74 + 0xA0));
         v20 = s2->v20;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
 
@@ -112,7 +112,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         base = D_01B00048;
         pos3d = (float *)(s2->p70 + 0x20);
         p.pos3d = pos3d;
-        p.pkt = (u32)(base + 0x10);
+        p.pkt = base + 0x10;
         p.mat = mat;
         p.col_f = v20;
         xyoff = *(unsigned long *)(dbuf + 128);
@@ -208,8 +208,8 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         t1[19].ul = 0;
 
         p.pkt += 0x100;
-        op_packet_add_ot_after_ppp(base, (p.pkt - (u32)base) >> 4, 0, 0);
-        D_01B00048 = (u8 *)p.pkt;
+        func_002B2A80(base, (u32)(p.pkt - base) >> 4, 0, 0);
+        D_01B00048 = p.pkt;
     }
 
     if (s2->flags & 2) {

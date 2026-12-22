@@ -23,23 +23,23 @@ extern void fn_ovl_2878(void *);
 
 int ovl_09387_28d8(void)
 {
-    u32 arg0[4];
-    u32 arg10;
+    void *arg0[4];
+    void *arg10;
     u8 *s0;
     HeapCfg *v0;
 
     fn_ovl_1f30();
     g_ovl_4c = g_heap_1ce_b700;
-    arg10 = (u32)g_ovl_a30;
+    arg10 = g_ovl_a30;
     fn_ovl_c2f8(&arg10);
 
     s0 = g_ovl_a48;
-    arg0[0] = (u32)s0;
+    arg0[0] = s0;
     arg0[1] = 0;
     fn_ovl_3488(arg0);
     s0[0x1B] = 1;
 
-    arg0[0] = (u32)g_ovl_a68;
+    arg0[0] = g_ovl_a68;
     arg0[1] = 0;
     fn_ovl_3488(arg0);
 

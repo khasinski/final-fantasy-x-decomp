@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 typedef struct Elem1C9B8 {
     u8 pad00[0x74];
-    void *p74;
+    int p74;
     u8 pad78[0x28];
 } Elem1C9B8; /* 0xA0 */
 
@@ -29,7 +29,7 @@ typedef struct Ctx1C9B8 {
     Obj1C9B8 *obj;
 } Ctx1C9B8;
 
-extern void *g_ptr_0730;
+extern int g_ptr_0730;
 extern void g_fn_2ccf0(void *);
 extern void g_fn_2ccc8(void *);
 
@@ -58,14 +58,14 @@ retry:
     case 11:
         if (o->timer <= 0) {
             s32 idx;
-            float r = frnd() - 0.99f;
+            float r = func_001ACED8() - 0.99f;
 
             idx = 0;
             while (idx < o->list->count - 1 && !(r < o->prob[idx])) {
                 r -= o->prob[idx];
                 idx++;
             }
-            MsSetDamage((int)g_ptr_0730, (int)o->list->elems[idx].p74, 6);
+            func_001C5E90(g_ptr_0730, o->list->elems[idx].p74, 6);
             if (--o->rem <= 0) {
                 o->state = 10000;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */

@@ -49,7 +49,7 @@ extern u8 D_01B00AC0[];
 extern u32 g_SgPacketPtr;
 extern void func_01B14520(Msg141E8 *);
 struct OpMdDrawReq;
-extern int op1_md_draw(int a, struct OpMdDrawReq *req);
+extern void *op1_md_draw(void *a, struct OpMdDrawReq *req);
 
 void func_01B141E8(register Msg141E8 *s0)
 {
@@ -87,6 +87,6 @@ void func_01B141E8(register Msg141E8 *s0)
         dp.f28 = mat;
         dp.f2C = mat;
         dp.f34 = D_01B00048;
-        D_01B00048 = (void *)op1_md_draw((int)p, (struct OpMdDrawReq *)&dp);
+        D_01B00048 = op1_md_draw(p, (struct OpMdDrawReq *)&dp);
     }
 }

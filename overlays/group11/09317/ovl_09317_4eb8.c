@@ -1,13 +1,13 @@
-#include "p6_short_visit.h"
+#include "common.h"
 #include "blur_pkt.h"
 #include "ovl_resident.h"
 
-typedef struct EgdBlur {
-    EgoClass *klass;
+typedef struct Node4EB8 {
+    void **vtable;
     u32 unk04;
-    struct EgdBlur *next;
+    struct Node4EB8 *next;
     u32 unk0C;
-    struct EgdBlur *head;
+    struct Node4EB8 *head;
     u32 unk14;
     u16 unk18;
     u8 b1A;
@@ -20,17 +20,17 @@ typedef struct EgdBlur {
     u8 b2A;
     u8 b2B;
     float f2C;
-} EgdBlur;
+} Node4EB8;
 
 typedef struct Ctx4EB8 {
-    EgdBlur *cur;
+    Node4EB8 *cur;
     u8 b04;
     u8 b05;
 } Ctx4EB8;
 
 extern u8 *D_01B00048;
 
-extern void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
+extern void func_002B2AD8(void *pkt, u32 qwc, s32 pri, s32 flag);
 extern void func_01B04EB0(void *p);
 extern void func_01B05368(void *p);
 
@@ -39,8 +39,8 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
     void *arg80;
     void *arg84;
     s32 dbIdx;
-    EgdBlur *s2;
-    EgdBlur *cur;
+    Node4EB8 *s2;
+    Node4EB8 *cur;
     float weight;
     float alpha;
     u8 *dbuf;
@@ -50,11 +50,11 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
     if (s2->b1A == arg0->b05) {
         arg0->b04 = 0;
     } else {
-        EgdBlur *s0 = s2->head;
+        Node4EB8 *s0 = s2->head;
         while (s0 != s2) {
             arg0->cur = s0;
             s0 = s0->next;
-            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
+            ((void (*)(Ctx4EB8 *))arg0->cur->vtable[7])(arg0);
         }
         arg0->cur = s2;
         s2->b1A = arg0->b05;
@@ -95,7 +95,7 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
         dbuf = (u8 *)func_0011A538(&dbIdx);
         base = D_01B00048;
         p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
-        p.pkt = (u32)(base + 16);
+        p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
         p.ctx = 0;
         p.alpha = 68;
@@ -107,7 +107,7 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
         p.col[3] = (u8)(s32)alpha;
         p.zoom = cur->f2C;
         build_blur_pkt(&p);
-        op_packet_add_ot_model(base, (p.pkt - (u32)base) >> 4, 4096, 0);
-        D_01B00048 = (u8 *)p.pkt;
+        func_002B2AD8(base, (u32)(p.pkt - base) >> 4, 4096, 0);
+        D_01B00048 = p.pkt;
     }
 }

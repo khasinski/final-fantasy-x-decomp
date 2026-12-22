@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int op_oef2_tex_clut_cue_check(int);
+extern int func_002D0570(int);
 typedef struct {
     u8 pad00[0x18];
     u32 phase;          /* 0x18 */
@@ -51,7 +51,7 @@ typedef struct {
 typedef struct {
     void *a0;
     void *a1;
-    void *a2;
+    int a2;
     u8 a3;
 } Call4B_09387_20b8;
 
@@ -80,11 +80,17 @@ typedef struct {
 typedef struct {
     void *a0;
     void *a1;
+    void *a2;
+} Call3P_09387_20b8;
+
+typedef struct {
+    void *a0;
+    void *a1;
 } Call2_09387_20b8;
 
 extern void *g_668;
 extern void *g_66c;
-extern void *g_670;
+extern int g_670;
 extern u8 g_790[];
 extern u8 g_7f0[];
 extern u8 g_820[];
@@ -130,7 +136,7 @@ extern void func_1B0C050(void *);
 static inline void call_2d08(void *a0, void *a1, void *a2, void *a3, u8 a4) {
     Call5B c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; func_1B02D08(&c);
 }
-static inline void call_42b8(void *a0, void *a1, void *a2, u8 a3) {
+static inline void call_42b8(void *a0, void *a1, int a2, u8 a3) {
     Call4B_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; func_1B042B8(&c);
 }
 static inline void call_7058(void *a0, void *a1) {
@@ -146,7 +152,7 @@ static inline void call_7d10(void *a0, void *a1) {
     Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; func_1B07D10(&c);
 }
 static inline void call_3db0(void *a0, void *a1, void *a2) {
-    Call3_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = (u32)a2; func_1B03DB0(&c);
+    Call3P_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; func_1B03DB0(&c);
 }
 static inline void call_8e98(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
     Call6_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; c.a5 = a5; func_1B08E98(&c);
@@ -347,8 +353,8 @@ void func_01B020B8(Arg20B8 *arg)
         if (s->timer < 170) {
             break;
         }
-        MsEffectSetMotion((int)g_670, 0x4A);
-        op_oef2_tex_clut_cue_multi(g_668, 8, 10, 2);
+        func_001CE050(g_670, 0x4A);
+        func_002D02E8(g_668, 8, 10, 2);
         s->timer = 0;
         s->phase = 60;
         break;
@@ -364,7 +370,7 @@ void func_01B020B8(Arg20B8 *arg)
         if (s->timer < 0) {
             break;
         }
-        if (op_oef2_tex_clut_cue_check(2) != 0) {
+        if (func_002D0570(2) != 0) {
             break;
         }
 

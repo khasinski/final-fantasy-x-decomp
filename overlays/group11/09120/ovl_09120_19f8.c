@@ -44,7 +44,7 @@ typedef struct {
 } Ovl9120Task;
 
 extern float g_ovl_tbl_0378[];
-extern void *g_ovl_p38c;
+extern int g_ovl_p38c;
 extern u8 g_ovl_dat_0510[];
 extern void *g_ovl_res;
 extern u8 g_ovl_mgr[];
@@ -55,6 +55,7 @@ extern void fn_ovl_a5c0(void *msg);
 
 /* DEBT(CAST): stride-48/256/336 base-offset helpers match ee-gcc addu + offset addressing */
 #define EFF_OFF48(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 48))
+/* DEBT(ORDER): ((idx) << 8) + (int)(eff) keeps addu $2,$2,$19; (u8 *)eff + ((idx) << 8) flips addu operands */
 #define EFF_OFF256(eff, idx) ((Ovl9120Eff *)(((idx) << 8) + (int)(eff)))
 #define EFF_OFF336(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 336))
 
@@ -67,7 +68,7 @@ void ovl_09120_19f8(Ovl9120Task *task) {
     if (eff->fB10 >= g_ovl_tbl_0378[eff->wB14]) {
         u8 *p768;
         if (eff->wB14 >= 2) {
-            MsSetDamage((int)g_ovl_p38c, -5, 0);
+            func_001C5E90(g_ovl_p38c, -5, 0);
         }
 
         p768 = g_ovl_dat_0768;
@@ -75,12 +76,12 @@ void ovl_09120_19f8(Ovl9120Task *task) {
         m0[1] = p768;
         fn_ovl_6280(m0);
 
-        sceVu0CopyVector(&EFF_OFF48(eff, eff->wB14)->a[0].f20, eff->b500);
+        func_002DD0B0(&EFF_OFF48(eff, eff->wB14)->a[0].f20, eff->b500);
 
-        EFF_OFF48(eff, eff->wB14)->a[0].f20 += (frnd() - 1.0f) * 8.0f - 4.0f;
-        EFF_OFF48(eff, eff->wB14)->a[0].f24 += 2.5f - (frnd() - 1.0f) * 7.0f;
+        EFF_OFF48(eff, eff->wB14)->a[0].f20 += (func_001ACED8() - 1.0f) * 8.0f - 4.0f;
+        EFF_OFF48(eff, eff->wB14)->a[0].f24 += 2.5f - (func_001ACED8() - 1.0f) * 7.0f;
         {
-            float r = (frnd() - 1.0f) * 8.0f - 4.0f;
+            float r = (func_001ACED8() - 1.0f) * 8.0f - 4.0f;
             Ovl9120Eff *e = EFF_OFF48(eff, eff->wB14);
             e->a[0].f28 += r;
             e->a[0].f2C = 1.0f;
@@ -96,7 +97,7 @@ void ovl_09120_19f8(Ovl9120Task *task) {
             e->b[0].f28 = 1.0f;
         }
         {
-            float r = (frnd() - 1.0f) * 0.6f + 0.9f;
+            float r = (func_001ACED8() - 1.0f) * 0.6f + 0.9f;
             /* DEBT(FAKE): pin v1/a2/a3/t0 for 7408 message at 16(sp) */
             /* DEBT(ORDER): stores and empty asm barriers preserve 7408 sw/swc1 schedule */
             register int idx __asm__("$3") = eff->wB14;

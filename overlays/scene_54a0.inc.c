@@ -35,7 +35,10 @@ typedef struct {
     void *p10;
     void *p14;
     void *p18;
-    void *p1C;
+    union {
+        void *p;
+        s32 i;
+    } u1C;
 } Msg54A0;
 
 extern u8 D_01B04EB8[];
@@ -83,7 +86,8 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
     Msg54A0 *p;
     void **q;
     register s32 s5_val __asm__("$21"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register s32 r5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
+    /* DEBT(TYPE): pinned $5 holds s32 16 then D_01B00AB8 pointer. */
+    register union { s32 i; void *p; } r5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
     u8 *s3_400;
     register u8 *s7_2980 __asm__("$23"); /* DEBT(REG): pin to match ee-gcc allocation */
     u8 *s8_29b0;
@@ -168,18 +172,18 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
     {
         void *a2_a40 = D_01B00A40;
         u8 *v1_1380 = D_01B01380;
-        r5 = 16;
+        r5.i = 16;
         __asm__("" : "+r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         p->p04 = D_01B00A78;
         u.m.u0C.h.h0 = 64;
         u.m.p10 = s4_29e0;
-        u.m.u0C.h.h2 = r5;
+        u.m.u0C.h.h2 = r5.i;
         p->p18 = v1_1380;
         c_3_0 = *(void *volatile *)&sp.a1; /* DEBT(FAKE): volatile stack read steers load order */
         {
             void *v0_430 = *(void**)&sp.sub430;
             *(void *volatile *)&u.m.p08 = s1;
-            *(void *volatile *)&u.m.p1C = a2_a40;
+            *(void *volatile *)&u.m.u1C.p = a2_a40;
             u.m.p00 = v0_430;
             u.m.p14 = c_3_0;
             func_01B0A618(p);
@@ -203,20 +207,20 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
     r4 = func_002B49A0(D_01B00668, 4, 0);
     {
         void *v1_540;
-        void *v0_fl;
+        s32 v0_fl;
         p->p08 = s6_830;
         v1_540 = s1->sub540;
-        r5 = (s32)D_01B00AB8;
+        r5.p = D_01B00AB8;
         u.m.p00 = v1_540;
-        p->p04 = (void *)r5;
+        p->p04 = r5.p;
         u.m.p18 = r4;
         v1_540 = *(void *volatile *)&sp.sub430; /* DEBT(FAKE): volatile stack read steers load order */
-        v0_fl = (void *)*(s32 volatile *)&sp.flag; /* DEBT(FAKE): volatile stack read steers load order */
+        v0_fl = *(s32 volatile *)&sp.flag; /* DEBT(FAKE): volatile stack read steers load order */
         u.m.u0C.p = v1_540;
         v1_540 = sp.a1;
         u.m.p14 = r9;
         u.m.p10 = v1_540;
-        u.m.p1C = v0_fl;
+        u.m.u1C.i = v0_fl;
         func_01B09968(p);
     }
 

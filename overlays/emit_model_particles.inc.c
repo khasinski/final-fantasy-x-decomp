@@ -40,7 +40,8 @@ void EMIT_PARTICLES(void) {
     /* DEBT(ORDER): Keep effect live across this point. */
     __asm__ volatile("" : "+r"(effect));
     if (--emitter->countdown == 0) {
-    register u32 c_2_0 __asm__("$2");
+    /* DEBT(TYPE): pinned $2 holds mode constant (u32) then refs[0] (float *). */
+    register union { u32 u; float *p; } c_2_0 __asm__("$2");
         float position_scale;
         int i;
         /* DEBT(REG): Keep first in $19 for the assignment from &effect->colors[0]. */
@@ -93,13 +94,13 @@ void EMIT_PARTICLES(void) {
             ParticleModelUpdate callback = MODEL_UPDATE;
             int phase;
             {
-                c_2_0 = 2;
+                c_2_0.u = 2;
                 /* DEBT(ORDER): Require c_2_0 at this point to constrain instruction scheduling. */
-                model->mode = c_2_0;
+                model->mode = c_2_0.u;
             }
             model->update = callback;
-            c_2_0 = (u32)refs[0];
-            MMI_COPY_VEC_A3((float *)c_2_0, refs[1]);
+            c_2_0.p = refs[0];
+            MMI_COPY_VEC_A3(c_2_0.p, refs[1]);
             phase = 2;
             emitter->phase = phase;
         }

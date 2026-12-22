@@ -1,11 +1,11 @@
-#include "p6_short_visit.h"
+#include "common.h"
 
-typedef struct EgdBlur {
-    EgoClass *klass;
+typedef struct Ovl09647Node {
+    void **vtable;
     u32 unk04;
-    struct EgdBlur *next;
+    struct Ovl09647Node *next;
     u32 unk0C;
-    struct EgdBlur *head;
+    struct Ovl09647Node *head;
     u32 unk14;
     u16 unk18;
     u8 b1A;
@@ -13,10 +13,10 @@ typedef struct EgdBlur {
     u8 b1C;
     u8 pad1D[3];
     float f20;
-} EgdBlur;
+} Ovl09647Node;
 
 typedef struct Ovl09647Ctx {
-    EgdBlur *cur;
+    Ovl09647Node *cur;
     u8 b04;
     u8 b05;
 } Ovl09647Ctx;
@@ -35,17 +35,17 @@ typedef struct BlurPktParams_09647_01b07360 {
     unsigned long xyoff; /* 0x30 */
     float zoom;          /* 0x38 */
     u32 pad3C;           /* 0x3C */
-    u32 pkt;             /* 0x40 */
+    u8 *pkt;             /* 0x40 */
     u8 pad44[28];        /* 0x44 */
     u8 ctx;              /* 0x60 */
     u8 pad61[15];        /* 0x61 */
 } BlurPktParams_09647_01b07360;
 
-extern u_long128 g_GsEnvTestEntry;
+extern u_long128 D_006F2D40;
 extern u8 *D_01B00048;
 
 void *Sg_GetDBuffDC(s32 *p);
-void op_packet_add_ot_after_ppp(void *pkt, u32 qwc, s32 pri, s32 flag);
+void func_002B2A80(void *pkt, u32 qwc, s32 pri, s32 flag);
 
 static inline void copy_xy(float *d, float *s) {
     d[0] = s[0];
@@ -130,7 +130,7 @@ static inline void build_blur_pkt(BlurPktParams_09647_01b07360 *p) {
     t1[18].w[1] = y1;
     t1[19].ul = 0;
 
-    ((GsQword *)&t1[20])->q = g_GsEnvTestEntry;
+    ((GsQword *)&t1[20])->q = D_006F2D40;
 
     p->pkt += 272;
 }
@@ -138,7 +138,7 @@ static inline void build_blur_pkt(BlurPktParams_09647_01b07360 *p) {
 void func_01B07360(Ovl09647Ctx *arg0) {
     BlurPktParams_09647_01b07360 p;
     s32 dbIdx;
-    EgdBlur *s1;
+    Ovl09647Node *s1;
     u8 *dbuf;
     u8 *base;
 
@@ -146,11 +146,11 @@ void func_01B07360(Ovl09647Ctx *arg0) {
     if (s1->b1A == arg0->b05) {
         arg0->b04 = 0;
     } else {
-        EgdBlur *s0 = s1->head;
+        Ovl09647Node *s0 = s1->head;
         while (s0 != s1) {
             arg0->cur = s0;
             s0 = s0->next;
-            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
+            ((void (*)(Ovl09647Ctx *))arg0->cur->vtable[7])(arg0);
         }
         arg0->cur = s1;
         s1->b1A = arg0->b05;
@@ -158,11 +158,11 @@ void func_01B07360(Ovl09647Ctx *arg0) {
     }
 
     if (arg0->cur->b1C != 0) {
-        EgdBlur *cur;
+        Ovl09647Node *cur;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
         base = D_01B00048;
         p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
-        p.pkt = (u32)(base + 16);
+        p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
         p.ctx = 0;
         p.alpha = 68;
@@ -175,7 +175,7 @@ void func_01B07360(Ovl09647Ctx *arg0) {
         p.col[3] = cur->b1C;
         p.zoom = cur->f20;
         build_blur_pkt(&p);
-        op_packet_add_ot_after_ppp(base, (p.pkt - (u32)base) >> 4, 0, 0);
-        D_01B00048 = (u8 *)p.pkt;
+        func_002B2A80(base, (u32)(p.pkt - base) >> 4, 0, 0);
+        D_01B00048 = p.pkt;
     }
 }

@@ -11,7 +11,7 @@ extern float D_01B008C0[];
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 struct PtrHolder8;
-extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, int a, int b);
+extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *pos, int b);
 
 static __inline__ void start_part(HeapMgr *env, Slot80 *p, HeapMgr **envslot)
 {
@@ -41,7 +41,7 @@ int func_01B00CC8(Slot80 *p)
         Ch_OptposGet((struct Chr *)actor, 0x10, D_01B008C0);
     }
     if (D_01B008BC != 0) {
-        op_oef2_se_3d_on(D_01B0075C, (int)D_01B008C0, 0x100);
+        op_oef2_se_3d_on(D_01B0075C, D_01B008C0, 0x100);
     }
     return 1;
 }

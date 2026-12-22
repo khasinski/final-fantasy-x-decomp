@@ -42,7 +42,7 @@ typedef struct {
     u32 w28;
 } Data880_09222_1f00;
 
-extern s32 D_01B00410;
+extern void *D_01B00410;
 extern Data880_09222_1f00 D_01B00880;
 extern u_long128 D_01B00A80;
 extern u8 D_01B00C70[];
@@ -135,7 +135,7 @@ void ovl_09222_1f00(Arg8_09222_1f00 *ctx)
             }
 
             {
-                s32 d410 = D_01B00410;
+                void *d410 = D_01B00410;
                 register u8 *b20 __asm__("$3") = D_01B00B20; /* DEBT(REG): pin to match ee-gcc register allocation */
                 register s32 one __asm__("$5") = 1; /* DEBT(REG): pin to match ee-gcc register allocation */
                 register u8 *e50 __asm__("$17") = D_01B00E50; /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -144,8 +144,8 @@ void ovl_09222_1f00(Arg8_09222_1f00 *ctx)
                 p[1] = d7f8;
                 p[2] = b20;
                 p[3] = D_01B00540;
-                u.m30[4] = (void *)d410;
-                p[5] = (void *)one;
+                u.m30[4] = d410;
+                ((s32 *)p)[5] = one;
                 u.m30[0] = e50;
                 func_01B0CAC0(p);
 

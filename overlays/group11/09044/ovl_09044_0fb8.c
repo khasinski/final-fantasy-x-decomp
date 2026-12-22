@@ -46,10 +46,10 @@ typedef struct S0fb8Obj {
     u16 h02;
     u32 u04;
     u_long64 u08;
-    u32 p10;
+    u8 *p10;
     u32 p14;
     u32 u18;
-    u32 p1C;
+    u8 *p1C;
     u8 pad20[0x20];
     u8 mat40[0x40];
     float mat80[4][4];
@@ -128,20 +128,22 @@ void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
 
     i = 0;
     {
-        register u32 b1e __asm__("$2") = node->b1E; /* DEBT(REG): keep index in $2 when ctx is pinned */
-        b1e <<= 2;
-        b1e = (u32)ctx + b1e;
-        res = func_002B49A0(*(void **)(b1e + 0x60), 4, sub->h02);
+        /* DEBT(TYPE): pinned $2 holds scaled index (u32) then ctx+index (u8 *). */
+        register union { u8 *p; u32 u; } b1e __asm__("$2"); /* DEBT(REG): keep index in $2 when ctx is pinned */
+        b1e.u = node->b1E;
+        b1e.u <<= 2;
+        b1e.p = (u8 *)ctx + b1e.u;
+        res = func_002B49A0(*(void **)(b1e.p + 0x60), 4, sub->h02);
     }
     {
-        u32 m40;
+        u8 *m40;
         S0fb8Obj *a0_tmp;
         S0fb8Node *a1_tmp;
         u32 uc8;
         u32 p54;
         res_data = (u8 *)res + res->h10;
         obj_arg->h02 = 128;
-        m40 = (u32)obj_arg->mat40;
+        m40 = obj_arg->mat40;
         a1_tmp = node;
         a0_tmp = obj_arg;
         __asm__ volatile("" : "+r"(a1_tmp), "+r"(a0_tmp)); /* DEBT(ORDER): keep res_data/h02/m40/args before u08..p1C */

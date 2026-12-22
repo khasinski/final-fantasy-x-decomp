@@ -63,7 +63,7 @@ void func_01B0A2E8(P4Prm *prm, int alpha)
         ((u_long128 *)tail)[2] = g_GsEnvInitPacket[9];
         FlushCache(0);
         func_002DA610(0, 0);
-        sceDmaSend(g_OpDmaGif, (void *)((s32)pkt - (s32)0x80000000));
+        sceDmaSend(g_OpDmaGif, (void *)((sptr)pkt - (s32)0x80000000));
         func_002DA610(0, 0);
     }
     op_spr_free(0x1000);

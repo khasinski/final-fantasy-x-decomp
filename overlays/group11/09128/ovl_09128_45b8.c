@@ -10,7 +10,7 @@ typedef union {
     u_long64 d[2];
 } Qword;
 
-extern u32 g_pkt_cur;
+extern Qword *g_pkt_cur;
 extern float g_rot_vec[4];
 
 extern void sceVu0RotMatrix(float *dst, float *src, float *rot);
@@ -108,7 +108,7 @@ void ovl_09128_45b8(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s3
     s3 = model + *(u32 *)(model + 4);
     fp = model + *(u32 *)(model + 8);
     s6 = model + *(u32 *)(model + 12);
-    s2 = (Qword *)g_pkt_cur;
+    s2 = g_pkt_cur;
 
     sceVu0UnitMatrix(rot_mtx);
     sceVu0RotMatrix(rot_mtx, rot_mtx, g_rot_vec);
@@ -299,5 +299,5 @@ void ovl_09128_45b8(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s3
         s3 = s0;
     }
 
-    g_pkt_cur = (u32)s2;
+    g_pkt_cur = s2;
 }

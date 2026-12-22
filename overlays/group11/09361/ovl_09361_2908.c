@@ -16,7 +16,7 @@ typedef struct {
 typedef struct {
     u8 pad00[0x20];
     u8 obj[0x54];           /* 0x20 */
-    void *p74;              /* 0x74 */
+    int p74;                /* 0x74 */
     u8 pad78[0x28];
 } Ovl9361Item;
 
@@ -65,7 +65,7 @@ typedef struct {
 typedef struct {
     void *a0;
     void *a1;
-    void *a2;
+    int a2;
     u8 a3;
 } Msg4B_09361_2908;
 
@@ -104,34 +104,34 @@ typedef struct {
 
 extern void *D_01B004D8;
 extern void *D_01B004DC;
-extern void *D_01B004E0;
+extern int D_01B004E0;
 extern u8 D_01B00600[];
 extern u8 D_01B00630[];
 extern u8 D_01B00690[];
 extern u8 D_01B008B8[];
 extern u8 D_01B008D8[];
 extern Ovl9361B00 D_01B00900;
-extern EgoIVec D_01B00E40;
-extern EgoIVec D_01B00E70;
-extern EgoIVec D_01B00EA0[2];
-extern EgoIVec D_01B00F00[3];
+extern P6RotNode30 D_01B00E40;
+extern P6RotNode30 D_01B00E70;
+extern P6RotNode30 D_01B00EA0[2];
+extern P6RotNode30 D_01B00F00[3];
 extern u8 D_01B00F90[];
-extern EgoVec D_01B01030[2];
-extern EgoVec D_01B01090[2][2];
-extern EgoVec D_01B01150[3];
-extern EgoVec D_01B011E0[3];
-extern EgoStdMat D_01B01270[4];
-extern EgoStdMat D_01B017B0[3];
+extern P6Node30 D_01B01030[2];
+extern P6Node30 D_01B01090[2][2];
+extern P6Node30 D_01B01150[3];
+extern P6Node30 D_01B011E0[3];
+extern P6Obj150 D_01B01270[4];
+extern P6Obj150 D_01B017B0[3];
 extern u8 D_01B01BA0[2][0x100];
 extern u8 D_01B01DA0[3][0x100];
 extern Ovl9361Fade D_01B020A0;
-extern EgoSe D_01B02160;
-extern EgoSe D_01B02198;
-extern EgoSe D_01B021D0[2];
+extern P6SeObj D_01B02160;
+extern P6SeObj D_01B02198;
+extern P6SeObj D_01B021D0[2];
 extern u8 D_01B0DEB0[];
 extern void *D_01B0DEDC;
 
-extern float sceVu0InnerProduct(float *, float *);
+extern float func_002DCEA0(float *, float *);
 
 extern void func_01B03820(void *);
 extern void func_01B04890(void *);
@@ -165,7 +165,7 @@ static __inline__ void call_3820(void *a0, void *a1, void *a2, void *a3, u8 a4) 
     func_01B03820(&m);
 }
 
-static __inline__ void call_4dd0(void *a0, void *a1, void *a2, u8 a3) {
+static __inline__ void call_4dd0(void *a0, void *a1, int a2, u8 a3) {
     Msg4B_09361_2908 m;
     m.a1 = a1;
     m.a2 = a2;
@@ -394,10 +394,10 @@ void func_01B02908(void **arg)
 {
     Ovl9361Ctx *ctx = (Ovl9361Ctx *)arg[1];
     Ovl9361B00 *b00 = &D_01B00900;
-    EgoIVec *f00 = D_01B00F00;
-    EgoVec *p1150 = D_01B01150;
-    EgoVec *p11e0 = D_01B011E0;
-    EgoStdMat *o17b0 = D_01B017B0;
+    P6RotNode30 *f00 = D_01B00F00;
+    P6Node30 *p1150 = D_01B01150;
+    P6Node30 *p11e0 = D_01B011E0;
+    P6Obj150 *o17b0 = D_01B017B0;
     u8 (*p1da0)[0x100] = D_01B01DA0;
     float *mA0 = (float *)&D_01B01270[0].mA0[0];
     float v0[4];
@@ -427,7 +427,7 @@ top:
     }
 
     case 10: {
-        EgoSe *se10;
+        P6SeObj *se10;
         call_4970(D_01B00F90, 0xB2);
         se10 = &D_01B02160;
         call_8828_01(&D_01B01030[0], D_01B008B8);
@@ -461,11 +461,11 @@ top:
         }
         {
             u8 (*p1ba0)[0x100] = D_01B01BA0;
-            EgoStdMat *o1510 = &D_01B01270[2];
-            EgoVec (*p1090)[2] = D_01B01090;
-            EgoIVec *r = D_01B00EA0;
+            P6Obj150 *o1510 = &D_01B01270[2];
+            P6Node30 (*p1090)[2] = D_01B01090;
+            P6RotNode30 *r = D_01B00EA0;
             for (i = 0; i < 2; i++) {
-                EgoSe *se;
+                P6SeObj *se;
                 call_8828(&p1090[0][i], D_01B008B8);
                 p1090[0][i].v.x = 50.0f - (float)i * 100.0f;
                 p1090[0][i].v.y = -5.0f;
@@ -521,11 +521,11 @@ top:
             if (cnt14 > 0) {
                 do {
                     call_4c48(b00->items[i].obj, v0);
-                    sceVu0SubVector(v0, v0, (float *)&D_01B01030[1].v);
-                    sceVu0Normalize(v0, v0);
-                    sceVu0Normalize(v1, mA0);
+                    func_002DD038(v0, v0, (float *)&D_01B01030[1].v);
+                    func_002DCEC8(v0, v0);
+                    func_002DCEC8(v1, mA0);
                     if (ctx->flags[i] != 0) {
-                        if (sceVu0InnerProduct(v0, v1) <= -0.9f) {
+                        if (func_002DCEA0(v0, v1) <= -0.9f) {
                             call_8cf8(&f00[i], D_01B008B8);
                             call_4d98(b00->items[i].obj, &f00[i].v, &D_01B01030[1].v);
                             f00[i].v.y -= 0x2000;
@@ -540,7 +540,7 @@ top:
                             call_99b0(&o17b0[i], D_01B008B8, D_01B00690, &p1150[i], &f00[i], &p11e0[i]);
                             o17b0[i].order = 1;
                             call_bb10(p1da0[i], D_01B008D8, &o17b0[i], D_01B0DEDC, D_01B0DEB0, 0);
-                            MsSetDamage((int)D_01B004E0, (int)b00->items[i].p74, 0);
+                            func_001C5E90(D_01B004E0, b00->items[i].p74, 0);
                             ctx->flags[i] = 0;
                         }
                     }
@@ -561,9 +561,9 @@ top:
         }
         {
             u8 *h = (u8 *)0x01B00000;
-            EgoIVec *p;
+            P6RotNode30 *p;
             __asm__("" : "+r"(h)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p = (EgoIVec *)(h + 0x0E40);
+            p = (P6RotNode30 *)(h + 0x0E40);
             p->v.y -= 0x1000;
         }
         break;

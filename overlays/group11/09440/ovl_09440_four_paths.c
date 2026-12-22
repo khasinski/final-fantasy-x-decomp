@@ -135,8 +135,8 @@ void func_01B02280(void)
     frame.offset.w[1] = 0;
     rotation = frame.rotation.f;
     end = work->paths[0].spline.control[4];
-    recordOffset = (unsigned int)&((EffectWork *)0)->paths[0];
-    middleOffset = (unsigned int)&((EffectWork *)0)->paths[0].spline.control[2];
+    recordOffset = (unsigned int)(uptr)&((EffectWork *)0)->paths[0];
+    middleOffset = (unsigned int)(uptr)&((EffectWork *)0)->paths[0].spline.control[2];
     offset = frame.offset.f;
     frame.offset.f[3] = 1;
     for (; i < 4; cursor++) {

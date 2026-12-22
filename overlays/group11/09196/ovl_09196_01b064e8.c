@@ -9,7 +9,7 @@ typedef struct Work64E8 {
     u8 pad00[0x18];
     int timer;      /* 0x18 */
     int state;      /* 0x1C */
-    void *cam;      /* 0x20 */
+    int cam;        /* 0x20 */
     u8 *p24;        /* 0x24 */
     u8 *p28;        /* 0x28 */
     void *p2C;      /* 0x2C */
@@ -53,7 +53,7 @@ loop:
             void *t;
             MsSetScreenInfo(0, 1, 0);
             MsSetScreenInfo(1, 0, 1);
-            MsCameraFree((int)s0->cam);
+            MsCameraFree(s0->cam);
             t = s1->task;
             arg[0] = t;
             func_01B183A8(arg);
@@ -62,8 +62,8 @@ loop:
         break;
     }
 
-    MsCameraSetRect((int)s0->cam, 1, s0->p24 + 0x20);
-    MsCameraSetRect((int)s0->cam, 0, s0->p28 + 0x20);
+    MsCameraSetRect(s0->cam, 1, s0->p24 + 0x20);
+    MsCameraSetRect(s0->cam, 0, s0->p28 + 0x20);
     s0->fB0 -= 0.04f;
     s0->f154 += 0x90;
     s0->timer--;
