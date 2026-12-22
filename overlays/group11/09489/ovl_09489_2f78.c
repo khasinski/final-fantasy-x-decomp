@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern void *D_01B00724;
+extern int D_01B00724;
 extern void func_01B09520(void *);
 extern void func_01B09428(void *);
 extern void func_01B0A658(void *);
@@ -48,7 +48,7 @@ void func_01B02F78(Arg2F78 *a)
             break;
         }
         for (i = 0; i < *(int *)(w->p2E0 + 0x520); i++) {
-            func_001C5E90((int)D_01B00724, (int)(*(void **)(w->p2E0 + i * 0xA0 + 0x74)), 0x20);
+            func_001C5E90(D_01B00724, *(int *)(w->p2E0 + i * 0xA0 + 0x74), 0x20);
         }
         w->state2DC++;
         break;
