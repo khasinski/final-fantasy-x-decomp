@@ -5,7 +5,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int Native_6037_CamRefResetDir(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6037_refResetDirVector(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -14,7 +14,7 @@ int Native_6037_CamRefResetDir(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_6034_CamFocusCut(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6034_refResetMove(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -23,7 +23,7 @@ int Native_6034_CamFocusCut(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_6038_CamFocusWait(Actor *a, AtelOpState *op)
+int Native_6038_refWait(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -33,12 +33,12 @@ int Native_6038_CamFocusWait(Actor *a, AtelOpState *op)
     return r;
 }
 
-int Native_6039_CamFocusIsMoving(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6039_refCheck(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return Cam_IsMoving(MsAtelGetCamera(a, 0, 0), 0);
 }
 
-int Native_601c_CamSetFocusList(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_601c_camSetDataPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
     float r = AtelPopStackFloat(a, ctx) * 3.1415927f / 180.0f;
@@ -47,7 +47,7 @@ int Native_601c_CamSetFocusList(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return h;
 }
 
-int Native_601e_CamSetFocusList(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_601e_camSetDataPoint2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
     float r = AtelPopStackFloat(a, ctx) * 3.1415927f / 180.0f;
@@ -56,7 +56,7 @@ int Native_601e_CamSetFocusList(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return h;
 }
 
-int Native_601d_CamSetTargetPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_601d_camSetDataPointHypot(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
     float z = AtelPopStackFloat(a, ctx);
@@ -67,7 +67,7 @@ int Native_601d_CamSetTargetPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return h;
 }
 
-int Native_601f_CamSetTargetPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_601f_camSetDataPointHypot2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
     float z = AtelPopStackFloat(a, ctx);
@@ -78,7 +78,7 @@ int Native_601f_CamSetTargetPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return h;
 }
 
-int Native_6042_CamRefMoveStat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6042_refMoveStat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
@@ -86,7 +86,7 @@ int Native_6042_CamRefMoveStat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return h;
 }
 
-int func_00155DB8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6043_camMoveStat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
@@ -123,49 +123,49 @@ int MsAtelCameraSetBtlPc(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, i
     return h;
 }
 
-int Native_603e_CamSetBtl(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_603e_camSetBtl(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtl(a, op, ctx, 1);
     return 0;
 }
 
-int Native_603f_CamRefSetBtl(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_603f_refSetBtl(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtl(a, op, ctx, 0);
     return 0;
 }
 
-int Native_6040_CamEyeOrbitScaled(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6040_camSetBtlPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtlPc(a, op, ctx, 1, 1);
     return 0;
 }
 
-int Native_6041_CamFocusOrbitScaled(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6041_refSetBtlPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtlPc(a, op, ctx, 0, 1);
     return 0;
 }
 
-int Native_6044_CamEyeOrbit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6044_camSetBtlPolar2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtlPc(a, op, ctx, 1, 2);
     return 0;
 }
 
-int Native_6045_CamFocusOrbit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6045_refSetBtlPolar2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtlPc(a, op, ctx, 0, 2);
     return 0;
 }
 
-int Native_604c_CamEyeSetBtlPc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604c_camSetChrPolar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtlPc(a, op, ctx, 1, 3);
     return 0;
 }
 
-int Native_604d_CamEyeOrbit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604d_camSetChrPolar2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelCameraSetBtlPc(a, op, ctx, 1, 4);
     return 0;

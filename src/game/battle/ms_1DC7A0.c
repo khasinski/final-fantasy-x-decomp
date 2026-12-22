@@ -251,7 +251,7 @@ void MsGetItem(int a0, BtlChr *a1, BtlItemSlot *a2, int a3, int a4) {
         for (i = 0; i < 18; i++) {
             r = MsApUp(i, MsGetChr(i), ap, r);
         }
-        if (a1->params.f3C1 == 2) {
+        if (a1->params.deathCause == 2) {
             int r1 = brnd(MsGetRndChr(a0, 0));
             int r2 = brnd(MsGetRndChr(a0, 0));
             int cnt = MsCheckRange((int)((a2->bribeQuantity * sqrtf((float)a1->params.bribeThreshold) * 0.0625f * ((r1 % 11) + 20)) / 25.0f + (r2 & 1)), 1, 99);

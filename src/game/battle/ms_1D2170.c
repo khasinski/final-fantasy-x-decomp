@@ -13,13 +13,13 @@ s32 func_001D2170(BtlChr *c) {
 
     var_18 = 0;
     if (c->fFF == 0xFF) {
-        if (((c->condition.bytes.death != 2) && (c->condition.bytes.stone == 0) && (((c->participation.packed) & 0xFF0000FF) || (c->fB9 != 0))) || (((*(s32 *)((u8 *)(c) + (0xAA4))) & 0xFFFF0000) && ((temp_17 = c->f0C, (MsCheckInputCueExe((s32) temp_17) != 0)) || (MsCheckCommandCueExe((s32) temp_17) != 0)))) {
+        if (((c->condition.bytes.death != 2) && (c->condition.bytes.stone == 0) && (((c->participation.packed) & 0xFF0000FF) || (c->deathReturn != 0))) || (((*(s32 *)((u8 *)(c) + (0xAA4))) & 0xFFFF0000) && ((temp_17 = c->f0C, (MsCheckInputCueExe((s32) temp_17) != 0)) || (MsCheckCommandCueExe((s32) temp_17) != 0)))) {
             var_18 = 1;
         }
         if (var_18 != 0) {
             if (c->f38 != 0) {
-                if (c->fFE == 0) {
-                    if (c->fE6 == 0) {
+                if (c->liveMotion == 0) {
+                    if (c->adjustPosFlag == 0) {
                         return 1;
                     }
                 }
@@ -41,9 +41,9 @@ void MsMotionPosCheckAll(void)
 void MsMotionPosCheck(int id, BtlChr *c)
 {
     if (func_001D2170(c)) {
-        c->f1C8 = MsCheckBtlPos(id, c, c->f34);
+        c->adjustPos = MsCheckBtlPos(id, c, c->f34);
     } else {
-        c->f1C8 = 0;
+        c->adjustPos = 0;
     }
 }
 
@@ -67,11 +67,11 @@ void MsMotionProcess(void) {
             MsSetMotion(i, k, 0, 0, 1, 0, 0);
             continue;
         }
-        if (c->fD2 != 0 || c->fD5 != 0) {
+        if (c->moveFlag != 0 || c->fD5 != 0) {
             continue;
         }
         n = c->fE8;
-        if (c->f1C8 != 0) {
+        if (c->adjustPos != 0) {
             if (!MsCheckChrTouch(i, c)) {
                 continue;
             }
@@ -106,7 +106,7 @@ int MsCheckChrTouch(int id, BtlChr *c) {
         MsGetChrBtlPos(id, pos1);
         for (i = 0; i < 28; i++) {
             BtlChr *t = MsGetChr(i);
-            if (t->chr != 0 && t->f2D != 0 && id != i) {
+            if (t->chr != 0 && t->bodyHitFlag != 0 && id != i) {
                 float w = MsGetChrWidth(i) + w1;
                 func_001B6790(i, pos2);
                 if (MsPointLen2D(pos1, pos2) < w) {

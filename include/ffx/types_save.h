@@ -21,7 +21,7 @@ typedef struct PartySlot {
     u8 weapon; /* index into SaveData.equipment */
     u8 armor; /* index into SaveData.equipment */
     u8 stats[8]; /* strength, defense, magic, magicDefense, agility, luck, evasion, accuracy */
-    u8 b37;
+    u8 poisonPercent;
     u8 overdriveMode; /* TkMn2GetOverDriveId */
     u8 overdrive;
     u8 overdriveMax;
@@ -160,8 +160,8 @@ typedef struct BattlePlayerData {
     u8 mpMultiplierTenths;
     u8 summonerMpPercent;
     AeonGrowthRate growth[7];
-    u8 b2A;
-    u8 b2B;
+    u8 doomDuration;
+    u8 recoveryDuration;
 } BattlePlayerData;
 
 /* Table 14 contains ten aeons per 30-battle rank. */

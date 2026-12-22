@@ -201,7 +201,7 @@ int MsCheckPlyBtlPosAll(void) {
     if (MsBtlReadCueLevel() == 0) {
         r = 0;
         for (i = 0; i < 18; i++) {
-            if (MsGetChr(i)->f1C8 == 0) {
+            if (MsGetChr(i)->adjustPos == 0) {
                 continue;
             }
             D_003172F0.f2004 |= 1 << i;
@@ -216,7 +216,7 @@ int func_001C9278(void) {
     int r = 0;
     int i = 0;
     while (i < 0x1F) {
-        if (MsGetChr(i)->f1C8 != 0) {
+        if (MsGetChr(i)->adjustPos != 0) {
             D_003172F0.effects.bytes.actorId = i;
             r = 1;
             D_003172F0.effects.bytes.effectId = 0xFE;
@@ -314,7 +314,7 @@ int MsGetEndBattleStatus(int unused) {
         u8 id = g_BtlParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
-            if (c->fA92 != 0 && c->fA93 != 0 && c->params.currentHp > 0 && (c->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
+            if (c->existFlag != 0 && c->blowExistFlag != 0 && c->params.currentHp > 0 && (c->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
                 alive++;
                 if (c->participation.bytes.active != 0) {
                     active++;
@@ -330,7 +330,7 @@ int MsGetEndBattleStatus(int unused) {
         int allDead = 1;
         for (i = 0; i < 8; i++) {
             BtlChr *m = MsGetMon(i);
-            if (m->participation.bytes.active != 0 && m->fA92 != 0 && (m->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
+            if (m->participation.bytes.active != 0 && m->existFlag != 0 && (m->condition.packed & BATTLE_DEATH_OR_STONE_MASK) == 0) {
                 allDead = 0;
             }
         }
@@ -495,7 +495,7 @@ void MsBattleProcess_Status(void)
                 MsSetMotion(i, 0, 0, 0, 1, 0, 0);
             }
             if (c->condition.bytes.stone == 0 && c->f15 != 0) {
-                if (c->f1C8 != 0 || c->directionFramesLeft != 0 || c->fD5 != 0 || (c->fDC != 0 && c->fDD != 0)) {
+                if (c->adjustPos != 0 || c->directionFramesLeft != 0 || c->fD5 != 0 || (c->directionChangeFlag != 0 && c->directionChangeEffect != 0)) {
                     D_003172F0.effects.bytes.actorId = i;
                     busy = 1;
                     D_003172F0.effects.bytes.effectId = 0xFD;
@@ -587,7 +587,7 @@ void MsBattleProcess_Status(void)
             for (i = 0; i < 18; i++) {
                 r_16_1 = MsGetChr(i);
                 __asm__("" : "+r"(r_16_1)); /* DEBT(ORDER): move the returned character before testing motion flags. */
-                if (r_16_1->participation.bytes.active != 0 && r_16_1->fA92 != 0 && r_16_1->fFB != 0 && r_16_1->victoryMotionStarted == 0 && r_16_1->condition.bytes.stone == 0 && r_16_1->params.statusTurns[BTL_SLEEP] == 0 && r_16_1->condition.bytes.death == 0) {
+                if (r_16_1->participation.bytes.active != 0 && r_16_1->existFlag != 0 && r_16_1->winPose != 0 && r_16_1->victoryMotionStarted == 0 && r_16_1->condition.bytes.stone == 0 && r_16_1->params.statusTurns[BTL_SLEEP] == 0 && r_16_1->condition.bytes.death == 0) {
                     r_16_1->victoryMotionStarted = 1;
                     MsSetMotion(i, 0x2D, 0, 0, 1, 0, 0);
                 }
@@ -677,7 +677,7 @@ int MsBattleProcess_Order(void) {
     for (i = 0; i < 31; i++) {
         register BtlChr *c __asm__("$4") = MsGetChr(i);
         __asm__("" : "+r"(c));
-        if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1) && c->params.f31C == 0 && c->fA96 != 0) {
+        if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1) && c->params.ctb == 0 && c->actionOn != 0) {
             MsOrderRegist(i);
         }
     }
@@ -695,21 +695,21 @@ int MsBattleProcess_Order(void) {
                 BtlChr *c = MsGetChr(i);
                 if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1)) {
                     int next_ctb;
-                    if (c->params.f392 < 0xFF) {
-                        c->params.f392++;
+                    if (c->params.regenCounter < 0xFF) {
+                        c->params.regenCounter++;
                     }
-                    next_ctb = c->params.f31C;
+                    next_ctb = c->params.ctb;
                     next_ctb = next_ctb - 1;
                     if (next_ctb <= 0) {
                         next_ctb = 0;
                         c->fAA8 = 3;
-                        if (c->fA96 == 0) {
-                            next_ctb = c->params.f31D;
+                        if (c->actionOn == 0) {
+                            next_ctb = c->params.baseCtb;
                         }
                     } else if (D_003172F0.forceCtbOne != 0) {
                         next_ctb = 1;
                     }
-                    c->params.f31C = next_ctb;
+                    c->params.ctb = next_ctb;
                 }
             }
         }
@@ -845,7 +845,7 @@ void MsBattleProcess_ChrDamage(void)
         MsBattleSpecialCameraFree();
         MsResetAfterImage(c);
         c->fACF = 1;
-        c->fADA = -1;
+        c->soundHitCount = -1;
         c->fAAA = 0;
         c->fC1E = 0;
         c->fAA9 = 0;
@@ -881,7 +881,7 @@ void MsBattleProcess_ChrDamage(void)
 }
 
 int MsCheckRestMotion(int id, BtlChr *c) {
-    if (c->fDC != 0 && c->fAA7 == 0 && c->f1C8 == 0 && c->fF2 == 0 && c->fDD != 0 && g_BtlTurnEndActor != id) {
+    if (c->directionChangeFlag != 0 && c->fAA7 == 0 && c->adjustPos == 0 && c->fF2 == 0 && c->directionChangeEffect != 0 && g_BtlTurnEndActor != id) {
         return 1;
     }
     return 0;
@@ -985,7 +985,7 @@ void MsBattleProcess_InputCue(void)
                         MsSetBtlCommand(&ent, 0, cue->sub);
                     }
                 }
-                c->params.f3D6 = 0;
+                c->params.commandInputActive = 0;
             } else {
                 MsDeleteInputCue(id, 0, 0, 0);
             }
@@ -1045,7 +1045,7 @@ int MsCommandCueProcess(void)
         }
         id = e->id;
         c = MsGetChr(id);
-        if (c->fF3 != 0 || (s8)c->f1CE != 0) {
+        if (c->hitTerminateFlag != 0 || (s8)c->sleepRecoverFlag != 0) {
             break;
         }
         kind = e->sub;
@@ -1070,11 +1070,11 @@ int MsCommandCueProcess(void)
                     if (MsPaymentProcess(c) != 0) {
                         e->f4 = 1;
                         c->fAB0 = 3;
-                        c->params.f3A0 = 0;
+                        c->params.consent = 0;
                     }
                     break;
                 case 4:
-                    if (c->f1C8 != 0 || c->fF6 != 0) {
+                    if (c->adjustPos != 0 || c->fF6 != 0) {
                         break;
                     }
                     c->fA80 = 0;
@@ -1187,16 +1187,16 @@ int MsCommandCueProcess(void)
                                 if (retry != 0 && MsCheckTurnInputCue(id) != 0) {
                                     D_003172F0.effects.bytes.f213F = 0;
                                     c->fAB0 = 0;
-                                    c->params.f3D6 = 1;
+                                    c->params.commandInputActive = 1;
                                     MsExeInputCue(id, 0);
                                     MsDeleteCommandCue(id, c->fAA5, 0);
                                 }
                             }
-                            c->params.f38C = 0;
-                            c->params.f38D = 0;
+                            c->params.useMp = 0;
+                            c->params.useOverdrive = 0;
                             c->fAB2 = 0;
                         }
-                        if (c->params.f3A0 != 0) {
+                        if (c->params.consent != 0) {
                             MsPaymentProcessStart(c);
                             c->fAB0 = 4;
                             e->f4 = 6;
@@ -1225,7 +1225,7 @@ int MsCountChrReady(int mask) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
             if (c->fCB != 0) {
-                if (c->fCA != 0) {
+                if (c->attackReturnFlag != 0) {
                     n++;
                 }
             }
@@ -1262,7 +1262,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
             if ((targets >> i) & 1) {
                 int skip = 0;
 
-                if (far < c->f1BF && id != i) {
+                if (far < c->distance && id != i) {
                     skip = 1;
                     far_cnt++;
                 } else if (!allow_dead && c->condition.bytes.death != 0) {
@@ -1271,7 +1271,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
                 if (skip == 0) {
                     c->actionSourceId = id;
                     mask |= 1 << i;
-                    MsSetMotion(c->fE2, 0x1C, 0, 0, 1, 0, 0);
+                    MsSetMotion(c->damageChr, 0x1C, 0, 0, 1, 0, 0);
                     if (id != i && c->condition.bytes.death == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
                         if (bit27 != 0) {
                             msResetHeadTarget(c);
@@ -1282,7 +1282,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
                 }
             }
         }
-        if (cmd->b2B != 0 || ((cmd->flags >> 9) & 1) || ((cmd->flags20 >> 8) & 1)) {
+        if (cmd->hitCount != 0 || ((cmd->flags >> 9) & 1) || ((cmd->attackFlags >> 8) & 1)) {
             if (mask == 0) {
                 ret = 0;
             }
@@ -1396,7 +1396,7 @@ void MsBattleProcess_DebugStatus(void)
         y = line++ * 13 + 8;
         TODapsSetPos(0x104, y);
         TODapsString(buf);
-        func_002F0008(buf, g_MsDebugStatusChrFlagsFmt, MsCheckChrMotionAll(0), c->f1C8, c->fF6, c->fF2, c->fD2);
+        func_002F0008(buf, g_MsDebugStatusChrFlagsFmt, MsCheckChrMotionAll(0), c->adjustPos, c->fF6, c->fF2, c->moveFlag);
         TODapsSetPos(0x158, y);
         TODapsString(buf);
         func_002F0008(buf, g_MsDebugStatusReadFmt, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.f2106, SndIsReadStatus(), SndGetStreamState());
@@ -1417,7 +1417,7 @@ int MsSetBerserkCommand(int id, BtlChr *c, BattleCommand *e, int arg, int mode) 
     int cmd;
     int t;
     if (e != 0) {
-        k = c->params.f386;
+        k = c->params.forcedCommand;
         t = MsGetCommandTarget(id, k, mode, 1);
         if (k != 0 && t > 0) {
             cmd = k;
@@ -1441,15 +1441,15 @@ int MsSetProvokingCommand(int id, BtlChr *c, BattleCommand *e, int arg) {
     int r = 0;
 
     if (e != 0) {
-        int prov_id = c->params.f284;
-        int k = c->params.f386;
+        int prov_id = c->params.provokerId;
+        int k = c->params.forcedCommand;
         int cmd;
         BtlChr *prov = MsGetChr(prov_id);
         if (prov->participation.bytes.active == 0 || (prov->condition.packed & BATTLE_DEATH_OR_STONE_MASK) != 0) {
             c->params.statusFlags &= 0xFBFF;
             return 0;
         }
-        if (c->params.f28B != 0) {
+        if (c->params.provokeCommandFlag != 0) {
             return 0;
         }
         {
@@ -1590,7 +1590,7 @@ int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg) {
 int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int arg) {
     int r = 0;
     if ((c->params.statusFlags2 >> 14) & 1) {
-        if (c->params.f3D6 == 0 && e != 0) {
+        if (c->params.commandInputActive == 0 && e != 0) {
             if (c->params.doomCount == 0 || --c->params.doomCount == 0) {
                 r = 1;
                 e->actions[0].commandIds[0] = 0x3120;
@@ -1664,7 +1664,7 @@ int MsSetChrMimic(int id, BtlChr *c, BattleCommand *ent) {
                 }
                 sub->targets = targets;
             }
-            c->params.f39E = 1;
+            c->params.mimicPending = 1;
             {
                 int w = D_003172F0.mimicGil;
                 int g = MsGetGIL();
@@ -1697,7 +1697,7 @@ int MsCheckTargetsGone(int mask, BattleActionData *command)
 
             selected++;
             c = MsGetChr(i);
-            if (c->participation.bytes.active && c->fA99) {
+            if (c->participation.bytes.active && c->cursorOn) {
                 if (!MsGetChrStatDeath(i) || allow_dead) {
                     valid++;
                 }

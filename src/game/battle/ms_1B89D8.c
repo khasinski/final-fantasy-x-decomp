@@ -99,8 +99,8 @@ int MsGetChrID(BtlChr *o)
         a = b;
         break;
     }
-    o->f08 = b;
-    o->f04 = a;
+    o->motionGroupId = b;
+    o->modelId = a;
     return r;
 }
 
@@ -151,7 +151,7 @@ void MsSetRamChrData(void)
         c->f14 = i;
         c->specialWeaponId = 0xFF;
         c->f11 = 1;
-        c->f24 = 1;
+        c->modelOn = 1;
         c->f37 = 1;
         if (D_003172F0.f20FE != 0) {
             a = (i <= 0x11) ? 3 : 1;
@@ -161,8 +161,8 @@ void MsSetRamChrData(void)
             b = 1;
         }
         c->f2A[2] = 3;
-        c->f21 = 1;
-        c->f22 = 1;
+        c->motionDisposeFlag = 1;
+        c->modelDisposeFlag = 1;
         c->f25 = b;
         c->f26[1] = -1;
         c->f26[2] = -1;
@@ -174,46 +174,46 @@ void MsSetRamChrData(void)
     for (i = 0; i < 0x1F; i++) {
         c = MsGetChr(i);
         MsClearDamageSlots(c);
-        c->fA92 = 1;
-        c->fA93 = 1;
+        c->existFlag = 1;
+        c->blowExistFlag = 1;
         c->fA94 = 1;
         c->fA9E = 0xFF;
         c->f40 = 1.0f;
         c->f44 = 1.0f;
         c->f15 = 1;
-        c->f1B = 1;
-        c->f1C = 0;
+        c->visibleOut = 1;
+        c->visibleOutOn = 0;
         c->weaponVisible = 1;
         for (j = 0; j < 4; j++) {
-            c->f16[j] = 1;
+            c->visible[j] = 1;
         }
-        c->f2D = 1;
+        c->bodyHitFlag = 1;
         for (j = 0; j < 4; j++) {
             c->f2E[j] = 1;
         }
-        c->f23 = 1;
-        c->fE2 = i;
-        c->fAB9 = 1;
+        c->fastModelFlag = 1;
+        c->damageChr = i;
+        c->cursorElement = 1;
         c->fAA4 = 0xFF;
         c->fAA5 = 0xFF;
-        c->fACE = 8;
+        c->effectHitCount = 8;
         c->fACF = 1;
         c->fAEC = 1;
         c->fAD5 = 1;
         c->fB1 = 0x10;
         MsMagicEffectSet(i, c);
         c->fBC = 0x100;
-        c->fC0 = 0x100;
+        c->motionSpeedNormal = 0x100;
         c->scaleMultiplier = 8;
         c->f17C = 40.0f;
-        c->fFB = 1;
-        c->fDD = 1;
+        c->winPose = 1;
+        c->directionChangeEffect = 1;
         c->fFF = 0xFF;
-        c->f102 = 0xFF;
+        c->numberPrintElement = 0xFF;
         c->fB2 = 0xFF;
-        c->f10F = 0;
-        c->fC8 = 0;
-        c->fC9 = 0;
+        c->weakMotion = 0;
+        c->attackMotionType = 0;
+        c->returnMotionType = 0;
         c->fCF = 1;
         c->fF8 = 0xFF;
         c->infoIndex = 0xFF;
@@ -228,17 +228,17 @@ void MsSetRamChrData(void)
         c->f194 = 3.0f;
         c->f198 = 3.0f;
         c->f190 = 0.4f;
-        c->f170 = 6;
-        c->f172 = 6;
-        c->f178 = j;
-        c->f179 = 0x20;
-        c->f17A = 0x20;
+        c->turnFrames = 6;
+        c->returnTurnFrames = 6;
+        c->idle2Probability = j;
+        c->attackIncSpeed = 0x20;
+        c->attackDecSpeed = 0x20;
         c->f19C = 50.0f;
         c->f1B0 = 0.2f;
         c->f32 = 1;
         c->f1F4 = 0;
         c->f1CC = 1;
-        c->params.f394 = 0xFF;
+        c->params.guardedId = 0xFF;
         if (D_003172F0.f20FE != 0) {
             c->f34 = 0;
         } else {
@@ -259,7 +259,7 @@ void MsSetRamChrData(void)
             c->f10 = 1;
             c->participation.bytes.active = 1;
             if (i == 1) {
-                c->fB8 = i;
+                c->centerChrFlag = i;
             }
         }
         g_BtlParty[i] = id;
@@ -274,11 +274,11 @@ void MsSetRamChrData(void)
         c = MsGetChr(i);
         if (MsGetSavePlyJoin(i) == 1 || c->f10 != 0) {
             c->f10 = 1;
-            c->fA96 = 1;
-            c->fA9A = 1;
-            c->fA97 = 1;
-            c->fA98 = 1;
-            c->fA99 = 1;
+            c->actionOn = 1;
+            c->effectTargetFlag = 1;
+            c->ctbListOn = 1;
+            c->hpListOn = 1;
+            c->cursorOn = 1;
         }
     }
     for (i = 0; i < 0x12; i++) {
@@ -289,33 +289,33 @@ void MsSetRamChrData(void)
         MsSetRamChr(0, i);
         for (j = 0; j < 2; j++) {
             w = MsGetWeapon(i, j);
-            w->f04 = MsGetSaveWeaponModel(c->params.equipmentIds[j]);
+            w->modelId = MsGetSaveWeaponModel(c->params.equipmentIds[j]);
         }
     }
     for (i = 0; i < 0x1F; i++) {
         c = MsGetChr(i);
         if (MsGetRamChrMonster(i) != 0) {
-            c->fB5 = 3;
+            c->deathPattern = 3;
             c->fB6 = 3;
-            c->fFD = 3;
+            c->appearMotionFlag = 3;
             c->battlePosition.kind = BTL_POS_MONSTER;
         } else {
-            c->fB5 = 0;
+            c->deathPattern = 0;
             c->fB6 = 0;
             if (MsGetRamChrSummon(i) != 0) {
                 c->battlePosition.index = i - 8;
                 c->battlePosition.kind = BTL_POS_SUMMON;
                 c->f1E = 1;
-                c->fFD = 8;
-                c->fB9 = 1;
+                c->appearMotionFlag = 8;
+                c->deathReturn = 1;
                 c->fAD5 = 0;
                 if (i == 0x10) {
-                    c->fB8 = 1;
+                    c->centerChrFlag = 1;
                 }
             } else {
                 c->battlePosition.kind = BTL_POS_PARTY;
-                c->fFD = 8;
-                c->fF7 = 1;
+                c->appearMotionFlag = 8;
+                c->neckTargetFlag = 1;
             }
         }
     }
@@ -330,11 +330,11 @@ void MsSetRamChrData(void)
             c->fAB3 = 1;
             c->f10 = 1;
             c->f39 = 1;
-            c->fA96 = 1;
-            c->fA9A = 1;
-            c->fA97 = 1;
-            c->fA98 = 1;
-            c->fA99 = 1;
+            c->actionOn = 1;
+            c->effectTargetFlag = 1;
+            c->ctbListOn = 1;
+            c->hpListOn = 1;
+            c->cursorOn = 1;
             c->participation.bytes.active = 1;
             c->hitReactionFlags = 3;
         }
@@ -403,7 +403,7 @@ int MsChrUnableToAct(int id) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
 
-    if (c->params.currentHp <= 0 || c->fA94 == 0 || c->condition.bytes.escaped != 0 || c->params.f398 != 0) {
+    if (c->params.currentHp <= 0 || c->fA94 == 0 || c->condition.bytes.escaped != 0 || c->params.recoveryBattles != 0) {
         r = 1;
     }
     return r;
@@ -528,31 +528,31 @@ void MsSetRamChr(int unused, int id)
         }
         params->flags250 = ex->flags;
         params->partyFlags = ps->partyFlags;
-        params->f27A = MsCheckRange(ps->b37, 0, 0xFF);
-        params->f285 = 0xFF;
-        params->f286 = 0xFF;
-        params->flags278 = 0;
-        params->f27B = ps->overdriveMode;
+        params->poisonPercent = MsCheckRange(ps->poisonPercent, 0, 0xFF);
+        params->threatenedBy = 0xFF;
+        params->threatTargetId = 0xFF;
+        params->specialFlags = 0;
+        params->overdriveMode = ps->overdriveMode;
         params->overdrive = ps->overdrive;
         params->maxOverdrive = ps->overdriveMax;
         params->doomCount = 0;
-        params->doomDuration = ex->b2A;
+        params->doomDuration = ex->doomDuration;
         params->captureId = 0;
-        params->f398 = ps->recoveryBattles;
-        params->f399 = ex->b2B;
-        params->f28C = ps->ap;
+        params->recoveryBattles = ps->recoveryBattles;
+        params->recoveryDuration = ex->recoveryDuration;
+        params->ap = ps->ap;
         params->currentHp = ps->hp;
         params->currentMp = ps->mp;
         params->overkillThreshold = ps->maxHp;
-        params->f3A4 = params->currentHp;
-        params->f3A8 = params->currentMp;
-        params->f3BC = -1;
-        params->f391 = 0xFF;
-        params->f3A1 = 0x32;
-        params->f3D9 = 0;
+        params->hpBeforeDamage = params->currentHp;
+        params->mpBeforeDamage = params->currentMp;
+        params->shownStatusColor = -1;
+        params->summonerId = 0xFF;
+        params->energy = 0x32;
+        params->limitBarFlagCam = 0;
         c->overkillRemaining = params->overkillThreshold;
-        params->f282 = id;
-        params->f283 = 0;
+        params->iconType = id;
+        params->iconNumber = 0;
         params->apMultiplier = 1.0f;
         params->gilStealRate = 0xFF;
         MsSetRamChrParam(id);
@@ -562,18 +562,18 @@ void MsSetRamChr(int unused, int id)
             r5 = (u32)g_BtlItemMem;
             params->statusFlags = 0;
             params->statusFlags2 = 0;
-            params->f386 = c3000;
+            params->forcedCommand = c3000;
             r7 = (u8 *)r5 + off;
             c->items = (BtlItemSlot *)r7;
         }
         if (MsGetRamChrSummon(id) != 0) {
-            params->f388 = 0;
+            params->skipCommand = 0;
         } else {
-            params->f388 = 0x3021;
+            params->skipCommand = 0x3021;
         }
-        params->flags278 |= 0x200;
-        params->f393 = 0xFF;
-        params->f394 = 0xFF;
+        params->specialFlags |= 0x200;
+        params->guardAttackerId = 0xFF;
+        params->guardedId = 0xFF;
         for (j = 0; j < 0x16; j++) {
             params->commandUseFlags[j] = 0;
         }
@@ -599,9 +599,9 @@ void MsSetRamChr(int unused, int id)
             u8 *m2F;
 
             {
-                u16 w08 = m->h74;
-                c->f08 = w08;
-                __asm__("" : "+r"(m) : "m"(c->f08)); /* DEBT(ORDER): commit the model ID before reading status resistance. */
+                u16 w08 = m->motionGroupId;
+                c->motionGroupId = w08;
+                __asm__("" : "+r"(m) : "m"(c->motionGroupId)); /* DEBT(ORDER): commit the motion group ID before reading status resistance. */
             }
             m2F = m->statusResist;
             __asm__("" : "+r"(lang) : "r"(m2F)); /* DEBT(ORDER): keep the name lookup after the resistance pointer is formed. */
@@ -636,44 +636,44 @@ void MsSetRamChr(int unused, int id)
             params->luck = MsCheckRange(m->stats[5], 1, 0xFF);
             params->evasion = MsCheckRange(m->stats[6], 0, 0xFF);
             params->accuracy = MsCheckRange(m->stats[7], 1, 0xFF);
-            params->f27A = MsCheckRange(m->b2A, 0, 0xFF);
-            params->flags278 = m->flags;
+            params->poisonPercent = MsCheckRange(m->poisonPercent, 0, 0xFF);
+            params->specialFlags = m->specialFlags;
             params->damageFormula = 1;
-            params->f285 = 0xFF;
-            params->f286 = 0xFF;
+            params->threatenedBy = 0xFF;
+            params->threatTargetId = 0xFF;
             params->attackPower = 0x10;
             params->maxOverdrive = 0x64;
-            params->f27B = 0;
+            params->overdriveMode = 0;
             params->overdrive = 0;
             params->doomCount = 0;
-            params->doomDuration = m->b77;
+            params->doomDuration = m->doomDuration;
             params->captureId = m->captureId;
-            params->f398 = 0;
-            params->f399 = 0;
+            params->recoveryBattles = 0;
+            params->recoveryDuration = 0;
             params->currentHp = m->hp;
             params->currentMp = m->mp;
             params->overkillThreshold = m->overkill;
             c->overkillRemaining = params->overkillThreshold;
-            params->f391 = 0xFF;
-            params->f3D9 = 1;
-            params->f3BC = -1;
-            params->f3A4 = params->currentHp;
-            params->f3A8 = params->currentMp;
-            params->f3A1 = 0;
-            params->f299 = 0;
-            params->f29A = m->elements[0];
-            params->f29B = m->elements[1];
-            params->f29C = m->elements[2];
-            params->f29D = m->elements[3];
-            params->f2FC = 0;
+            params->summonerId = 0xFF;
+            params->limitBarFlagCam = 1;
+            params->shownStatusColor = -1;
+            params->hpBeforeDamage = params->currentHp;
+            params->mpBeforeDamage = params->currentMp;
+            params->energy = 0;
+            params->attackElements = 0;
+            params->elementAbsorb = m->elements[0];
+            params->elementNull = m->elements[1];
+            params->elementResist = m->elements[2];
+            params->elementWeak = m->elements[3];
+            params->hasConditionalAuto = 0;
             params->autoStatus.flags = 0;
             params->autoStatus.flags2 = 0;
-            params->baseAutoStatus.flags = m->h48;
+            params->baseAutoStatus.flags = m->autoStatusFlags;
             {
-                u16 h4A = m->h4A;
+                u16 h4A = m->autoStatusTimed;
                 params->baseAutoStatus.timed = h4A;
             }
-            params->baseAutoStatus.flags2 = m->h4C;
+            params->baseAutoStatus.flags2 = m->autoStatusFlags2;
             params->extraAutoStatus.flags = 0;
             params->extraAutoStatus.timed = 0;
             params->extraAutoStatus.flags2 = 0;
@@ -688,11 +688,11 @@ void MsSetRamChr(int unused, int id)
             for (i = 0; i < 0x19; i++) {
                 params->statusResist[i] = MsCheckRange(params->statusResist[i] + m2F[i], 0, 0xFF);
             }
-            params->f31A = m->h4E;
-            params->f386 = m->h70;
-            params->f394 = params->f393 = params->f388 = 0xFF;
-            params->f282 = m->b76;
-            params->f283 = 0;
+            params->extraStatusResist = m->extraStatusResist;
+            params->forcedCommand = m->forcedCommand;
+            params->guardedId = params->guardAttackerId = params->skipCommand = 0xFF;
+            params->iconType = m->iconType;
+            params->iconNumber = 0;
         }
         params->gilStealRate = 0xFF;
         params->apMultiplier = 1.0f;

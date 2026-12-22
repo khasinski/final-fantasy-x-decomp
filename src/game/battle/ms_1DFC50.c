@@ -327,10 +327,10 @@ void MsSetBallSpline(int id) {
     if (target >= 0) {
         dmg = MsGetDamageResult(owner_id, target, 0, 0, 0);
     }
-    switch (chr->fE0) {
+    switch (chr->motionLevel) {
     case 0:
     case 1:
-        if (target == owner_id && chr->fE0 == 0) {
+        if (target == owner_id && chr->motionLevel == 0) {
             func_001B6790(target, pos);
             MsGetChrDir(target, rot);
             MsVectorPolar2Rect(tmp, 0, rot[0], 0.0f, 40.0f);
@@ -407,7 +407,7 @@ void MsSetBallSpline(int id) {
             MsMoveSplineRegist(2, 0, 0, opt);
             MsMoveSplineRegist(2, 0, 0, opt);
             if ((int)chr->f11A - (int)chr->f112 < 8) {
-                chr->fE0 = 3;
+                chr->motionLevel = 3;
             }
         }
         break;

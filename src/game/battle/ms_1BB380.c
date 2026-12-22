@@ -356,21 +356,21 @@ void *MsGetComData(int id, u8 **base) {
 }
 
 void MsSetAutoStatus(BtlChr *c) {
-    u8 f2FE = c->params.f2FE;
-    u8 f2D2 = c->params.statusTurns[BTL_REGEN];
-    u8 f2D3 = c->params.statusTurns[BTL_HASTE];
+    u8 weakLevel = c->params.weakLevel;
+    u8 regen = c->params.statusTurns[BTL_REGEN];
+    u8 haste = c->params.statusTurns[BTL_HASTE];
     u16 m, m1, v, dst;
     int i;
 
     c->params.autoStatus.flags = c->params.baseAutoStatus.flags;
     c->params.autoStatus.timed = c->params.baseAutoStatus.timed;
     c->params.autoStatus.flags2 = c->params.baseAutoStatus.flags2;
-    if ((u32)(f2FE - 1) < 2) {
+    if ((u32)(weakLevel - 1) < 2) {
         c->params.autoStatus.flags |= c->params.extraAutoStatus.flags;
         c->params.autoStatus.timed |= c->params.extraAutoStatus.timed;
         c->params.autoStatus.flags2 |= c->params.extraAutoStatus.flags2;
     }
-    c->params.f2FF = f2FE;
+    c->params.appliedWeakLevel = weakLevel;
     m = c->params.autoStatus.flags;
     v = c->params.statusFlags;
     dst = c->params.savedStatusFlags;
@@ -389,7 +389,7 @@ void MsSetAutoStatus(BtlChr *c) {
             c->params.statusTurns[i] = 0xFF;
         }
     }
-    if (f2D3 == 0 && c->params.statusTurns[BTL_HASTE] != 0 && c->params.statusTurns[BTL_SLOW] < 0xFF) {
+    if (haste == 0 && c->params.statusTurns[BTL_HASTE] != 0 && c->params.statusTurns[BTL_SLOW] < 0xFF) {
         c->params.statusTurns[BTL_SLOW] = 0;
     }
     m = c->params.autoStatus.flags2;
@@ -403,8 +403,8 @@ void MsSetAutoStatus(BtlChr *c) {
     }
     c->params.statusFlags2 = v;
     c->params.savedStatusFlags2 = dst;
-    if (c->params.statusTurns[BTL_REGEN] != 0 && f2D2 == 0) {
-        c->params.f392 = 0;
+    if (c->params.statusTurns[BTL_REGEN] != 0 && regen == 0) {
+        c->params.regenCounter = 0;
     }
 }
 
@@ -446,23 +446,23 @@ void MsClearAutoStatus(BtlChr *p) {
 }
 
 u8 MsGetRamChrIconType(int id) {
-    return MsGetChr(id)->params.f282;
+    return MsGetChr(id)->params.iconType;
 }
 
 u8 MsGetRamChrIconNumber(int id) {
-    return MsGetChr(id)->params.f283;
+    return MsGetChr(id)->params.iconNumber;
 }
 
 int MsGetRamChrDisableZan(int arg) {
     u8 id = arg;
-    return (MsGetChr(id)->params.flags278 >> 9) & 1;
+    return (MsGetChr(id)->params.specialFlags >> 9) & 1;
 }
 
 int MsGetStatusThreat(int id) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
     if ((c->params.statusFlags >> 11) & 1) {
-        r = c->params.f286 == 0xFF;
+        r = c->params.threatTargetId == 0xFF;
     }
     return r;
 }

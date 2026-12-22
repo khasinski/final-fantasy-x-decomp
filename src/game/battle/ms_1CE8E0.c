@@ -22,11 +22,11 @@ int MsEffectGetLastMagicNum2(int id) {
 }
 
 s8 MsEffectGetTargetFlag(u8 id) {
-    return MsGetChr(id)->fA9A;
+    return MsGetChr(id)->effectTargetFlag;
 }
 
 int MsGetSummonerNum(int id) {
-    return MsGetChr((u8)id)->params.f391;
+    return MsGetChr((u8)id)->params.summonerId;
 }
 
 s8 MsGetAnimaChainOff(void) {
@@ -92,7 +92,7 @@ int MsEffectCheckTarget(int mask) {
     for (i = 0; i < 31; i++) {
         if ((mask >> i) & 1) {
             n++;
-            if (MsGetChr(i)->fA9A != 0) {
+            if (MsGetChr(i)->effectTargetFlag != 0) {
                 bits |= 1 << i;
             }
         }
@@ -253,12 +253,12 @@ void MsStatusEffectCheck(int id) {
         }
     }
     v = MsGetColorStatus(id);
-    c->params.f3B8 = v;
+    c->params.statusColor = v;
     chr = c->chr;
-    if (v != c->params.f3BC && chr != 0) {
+    if (v != c->params.shownStatusColor && chr != 0) {
         op_et_astatus_effect_change(chr, v);
     }
-    c->params.f3BC = v;
+    c->params.shownStatusColor = v;
 }
 
 s32 func_001CF278(int unused0, s32 arg1, s32 arg2)
@@ -472,7 +472,7 @@ int MsCheckWrongStatus(BattleActionData *p) {
     u8 *b1;
     int v1, v2;
 
-    if (((p->flags20 >> 4) & 1) == 0) {
+    if (((p->attackFlags >> 4) & 1) == 0) {
         if ((p->damageFlags & 7) != 0) {
             return -1;
         }
@@ -511,8 +511,8 @@ void MsMagicEffectSet(int a, BtlChr *c) {
         x = 0x1E;
         y = 0x1F;
     }
-    c->fAD0 = x;
-    c->fAD1 = y;
+    c->magicEffectGround = x;
+    c->magicEffectWater = y;
 }
 
 s32 MsMagicEffectStart(s32 id, s32 v) {
@@ -530,19 +530,19 @@ s32 MsMagicEffectStart(s32 id, s32 v) {
             var_2 = -1;
             if (temp_2->fACF != 0) {
                 if (v == 0) {
-                    if ((D_003172F0.f20FE != 0) || (temp_2->f1C5 != 0)) {
+                    if ((D_003172F0.f20FE != 0) || (temp_2->flying != 0)) {
                         var_18 = 0x35;
-                        if (temp_2->params.f280 == 0) {
-                            var_18 = temp_2->fAD1;
+                        if (temp_2->params.usingOverdrive == 0) {
+                            var_18 = temp_2->magicEffectWater;
                         }
                     } else {
                         var_18 = 0x34;
-                        if (temp_2->params.f280 == 0) {
-                            var_18 = temp_2->fAD0;
+                        if (temp_2->params.usingOverdrive == 0) {
+                            var_18 = temp_2->magicEffectGround;
                         }
                     }
                 } else {
-                    if ((D_003172F0.f20FE != 0) || (temp_2->f1C5 != 0)) {
+                    if ((D_003172F0.f20FE != 0) || (temp_2->flying != 0)) {
                         var_18 = 0x21;
                     } else {
                         var_18 = 0x20;
@@ -619,7 +619,7 @@ int MsSetWeaponEffectAttribute(int id, BtlChr *c) {
     int i;
 
     if (c->condition.bytes.escaped == 0) {
-        int attr = c->params.f299;
+        int attr = c->params.attackElements;
         for (i = 0; i < 4; i++) {
             int on = 0;
             int eff_type = 0;
@@ -727,7 +727,7 @@ int MsDeathEffectStart(int id, int kind) {
         BtlChr *c = MsGetChr(id);
         int se;
 
-        if (c->params.f3C1 == 3) {
+        if (c->params.deathCause == 3) {
             kind = 1;
         }
         se = 0;

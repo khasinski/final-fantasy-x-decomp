@@ -8,25 +8,25 @@
 #include "ffx/yi_map.h"
 #include "ffx/cd_hdd_install.h"
 
-int Native_605f_CamResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605f_refResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsCameraResetShake(MsAtelGetCamera(a, 0, 0), 0);
     return 0;
 }
 
-int Native_6060_CamResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6060_camResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsCameraResetShake(MsAtelGetCamera(a, 0, 0), 1);
     return 0;
 }
 
-int Native_6061_ScreenResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6061_camResetScreenShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsScreenResetShake(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
-int Native_Cam_6063(Actor *a, AtelOpState *op)
+int Native_6063_camWaitShake(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -36,7 +36,7 @@ int Native_Cam_6063(Actor *a, AtelOpState *op)
     return r;
 }
 
-int Native_Cam_6062(Actor *a, AtelOpState *op)
+int Native_6062_refWaitShake(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -46,12 +46,12 @@ int Native_Cam_6062(Actor *a, AtelOpState *op)
     return r;
 }
 
-void Native_Cam_6064(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_6064_camWaitScreenShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     op->screenShake.screen = AtelPopStackInteger(a, ctx);
 }
 
-int Native_Cam_6064_Poll(Actor *a, AtelOpState *op)
+int Native_6064_camWaitScreenShake_Poll(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -91,17 +91,17 @@ int MsAtelCameraSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
     return h;
 }
 
-int Native_6046_CamSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6046_camSetSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraSpline(a, op, ctx, 1);
 }
 
-int Native_6047_CamRefSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6047_refSetSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraSpline(a, op, ctx, 0);
 }
 
-int Native_6048_CamPathClearEye(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6048_camStartSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -110,7 +110,7 @@ int Native_6048_CamPathClearEye(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_6049_CamPathAddEye(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6049_camRegSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -119,7 +119,7 @@ int Native_6049_CamPathAddEye(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_604a_CamPathClearFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604a_refStartSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -128,7 +128,7 @@ int Native_604a_CamPathClearFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_604b_CamPathAddFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604b_refRegSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -168,7 +168,7 @@ void MsSplineRegist(int h, int which) {
     }
 }
 
-int func_001575D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6059_refSetSplineFilter(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     ScriptSpline *v2;
@@ -181,7 +181,7 @@ int func_001575D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00157668(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605a_refSetSplineFilter2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     float f;
@@ -196,7 +196,7 @@ int func_00157668(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00157710(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605b_camSetSpline2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     ScriptSpline *v2;

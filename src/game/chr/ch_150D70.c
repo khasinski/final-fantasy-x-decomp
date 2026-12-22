@@ -67,7 +67,7 @@ int Native_5016_ChrSetOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_5017_ChrSetGroundMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5017_chSetGravMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *r1;
     int r2;

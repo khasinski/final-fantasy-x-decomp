@@ -38,11 +38,11 @@ void MsSetRamChrParam(int chr_id)
     sub->damageFormula = 1;
     sub->attackPower = 0x10;
     sub->critBonus = 0;
-    sub->f299 = 0;
-    sub->f29A = 0;
-    sub->f29B = 0;
-    sub->f29C = 0;
-    sub->f29D = 0;
+    sub->attackElements = 0;
+    sub->elementAbsorb = 0;
+    sub->elementNull = 0;
+    sub->elementResist = 0;
+    sub->elementWeak = 0;
     for (i = 0; i < 0x19; i++) {
         sub->attackStatus.rate[i] = 0;
     }
@@ -50,7 +50,7 @@ void MsSetRamChrParam(int chr_id)
         sub->attackStatus.turns[i] = 0;
     }
     sub->attackStatusFlags = 0;
-    sub->f2FC = 0;
+    sub->hasConditionalAuto = 0;
     sub->autoStatus.flags = 0;
     sub->autoStatus.timed = 0;
     sub->autoStatus.flags2 = 0;
@@ -63,7 +63,7 @@ void MsSetRamChrParam(int chr_id)
     for (i = 0; i < 0x19; i++) {
         sub->statusResist[i] = 0;
     }
-    sub->f31A = 0;
+    sub->extraStatusResist = 0;
     for (i = 0; i < 3; i++) {
         sub->abilityFlags[i] = 0;
     }
@@ -79,11 +79,11 @@ void MsSetRamChrParam(int chr_id)
                 u16 ab = wpn[i]->abilities[j];
                 if (ab != 0 && ab != 0xFF) {
                     BattleAutoAbility *a = MsGetExcelData(ab & 0xFFF, D_003172F0.autoAbilityTable, 0);
-                    sub->f299 |= a->attackElements;
-                    sub->f29A |= a->elements[0];
-                    sub->f29B |= a->elements[1];
-                    sub->f29C |= a->elements[2];
-                    sub->f29D |= a->elements[3];
+                    sub->attackElements |= a->attackElements;
+                    sub->elementAbsorb |= a->elements[0];
+                    sub->elementNull |= a->elements[1];
+                    sub->elementResist |= a->elements[2];
+                    sub->elementWeak |= a->elements[3];
                     for (k = 0; k < 0x19; k++) {
                         sub->attackStatus.rate[k] = MsCheckRange(sub->attackStatus.rate[k] + a->attackStatus.rate[k], 0, 0xFE);
                     }
@@ -92,7 +92,7 @@ void MsSetRamChrParam(int chr_id)
                     }
                     sub->attackStatusFlags |= a->attackStatusFlags;
                     if (a->flags & 1) {
-                        sub->f2FC = 1;
+                        sub->hasConditionalAuto = 1;
                         sub->extraAutoStatus.flags |= a->autoStatus.flags;
                         sub->extraAutoStatus.timed |= a->autoStatus.timed;
                         sub->extraAutoStatus.flags2 |= a->autoStatus.flags2;
@@ -104,7 +104,7 @@ void MsSetRamChrParam(int chr_id)
                     for (k = 0; k < 0x19; k++) {
                         sub->statusResist[k] = MsCheckRange(sub->statusResist[k] + a->statusResist[k], 0, 0xFF);
                     }
-                    sub->f31A |= a->resistFlags;
+                    sub->extraStatusResist |= a->resistFlags;
                     for (k = 0; k < 3; k++) {
                         sub->abilityFlags[k] |= a->abilityFlags[k];
                     }
@@ -160,8 +160,8 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
         BtlChr *c = MsGetChr(slot);
         spd[slot] = c->params.statusTurns[BTL_HASTE];
         slw[slot] = c->params.statusTurns[BTL_SLOW];
-        if (c->participation.bytes.active != 0 && c->fA97 != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1)) {
-            ctb[slot] = c->params.f31C;
+        if (c->participation.bytes.active != 0 && c->ctbListOn != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1)) {
+            ctb[slot] = c->params.ctb;
         } else {
             ctb[slot] = -1;
         }
@@ -262,7 +262,7 @@ s32 MsGetRamChrMPmax(int id) {
 }
 
 u8 MsGetRamChrCTBmax(int id) {
-    return MsGetChr(id)->params.f31D;
+    return MsGetChr(id)->params.baseCtb;
 }
 
 int MsGetRamChrMan(int id) {

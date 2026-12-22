@@ -210,7 +210,7 @@ typedef struct GameState {
     s8 f35;
     s8 f36, f37, f38, f39;
     s8 forceHit;
-    s8 f3B; /* debug print switch (Native_706c_ActorPlaySound) */
+    s8 f3B; /* debug print switch (Native_706c_btlSoundEffectNormal) */
     s8 f3C;
     u8 pad3D;
     s8 forceDamage1, forceDamage10000, forceDamage100000;

@@ -11,7 +11,7 @@ int func_001B5298(int arg, int v) {
     BtlChr *c;
     if (MsBtlChrNumCheck(id)) {
         c = MsGetChr(id);
-        c->savedPosition.formation = c->battlePosition.formation = v;
+        c->movePosition.formation = c->battlePosition.formation = v;
         return -1;
     }
     return 0;
@@ -20,7 +20,7 @@ int func_001B5298(int arg, int v) {
 int MsSetChrMoveFlag(int arg, int v) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        MsGetChr(id)->fD2 = v;
+        MsGetChr(id)->moveFlag = v;
         return -1;
     }
     return 0;
@@ -29,21 +29,21 @@ int MsSetChrMoveFlag(int arg, int v) {
 int MsGetChrDist(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->f1BF;
+        return MsGetChr(id)->distance;
     }
     return 0;
 }
 
 u8 MsGetChrGroup(int id) {
     if (MsBtlChrNumCheck((u8)id)) {
-        return MsGetChr((u8)id)->f1C4 & 7;
+        return MsGetChr((u8)id)->group & 7;
     }
     return 0;
 }
 
 int MsGetChrFly(int id) {
     if (MsBtlChrNumCheck((u8)id)) {
-        return MsGetChr((u8)id)->f1C5;
+        return MsGetChr((u8)id)->flying;
     }
     return 0;
 }
@@ -65,7 +65,7 @@ int MsGetChrEventFlag(int a, int b) {
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
         u16 v;
-        r = c->fA9D;
+        r = c->eventChr;
         v = c->fA9E;
         if (r != 0 && v != 0xFF && v != b) {
             r = 2;
@@ -77,7 +77,7 @@ int MsGetChrEventFlag(int a, int b) {
 int MsGetChrCursorFlag(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->fA99;
+        return MsGetChr(id)->cursorOn;
     }
     return 0;
 }
@@ -96,14 +96,14 @@ u8 MsGetChrEffectLevel(u8 id) {
 u8 func_001B5560(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->fACC;
+        return MsGetChr(id)->effectVar;
     }
     return 0;
 }
 
 u8 MsGetChrLimitType(u8 id) {
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->params.f27B;
+        return MsGetChr(id)->params.overdriveMode;
     }
     return 0;
 }
@@ -190,10 +190,10 @@ int msSetChrVisibleReq(int id, int idx, int v) {
     id &= 0xFF;
     c = MsGetChr(id);
 
-    c->f16[idx] = v;
+    c->visible[idx] = v;
     chr = c->chr;
     for (i = 0; i < 4; i++) {
-        if (c->f16[i] == 0) {
+        if (c->visible[i] == 0) {
             vis = 0;
         }
     }
@@ -270,9 +270,9 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
     BtlChr *c = MsGetChr(id);
     Chr *chr;
 
-    c->f16[idx] = v;
+    c->visible[idx] = v;
     for (i = 0; i < 4; i++) {
-        if (c->f16[i] == 0) {
+        if (c->visible[i] == 0) {
             vis = 0;
         }
     }
@@ -281,7 +281,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
         Ch_SetHideBattle(chr, 0);
         func_00110718(chr, 0);
         if (vis == 0) {
-            c->f1B = 0;
+            c->visibleOut = 0;
             Ch_SetHideEvent(chr, 1);
         }
         r = 1;
@@ -377,7 +377,7 @@ int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags)
     chr = c->chr;
     if (chr != 0 && (flags & 1)) {
         c->f40 = f2;
-        c->fE3 = 0;
+        c->appearInvisibleFlag = 0;
         r = 1;
         MsSetChrVisibleAppear(id, 1);
         Ch_SetTransparent(chr, f1, 0);
@@ -470,7 +470,7 @@ int msSetChrBodyHit(BtlChr *c, int i, int v)
             break;
         }
     }
-    c->f2D = all;
+    c->bodyHitFlag = all;
     if (chr != 0) {
         Ch_EnBodyHit(chr, all);
     }

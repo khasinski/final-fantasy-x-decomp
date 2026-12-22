@@ -985,7 +985,6 @@ func_00126A80	Native_101a_DistanceXZ	ffxsym	agent-pc	high	script native handler,
 func_00126B38	Native_101b_Distance3D	ffxsym	agent-review	high	slot 2 of 0x101b in the ROM table; same id as FFX.exe
 func_00126CB8	Native_101c_SetVarSlot	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_101c_SetVarSlot
 func_00126CE0	Native_101d_SetVarSlot	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_101d_SetVarSlot
-func_00126D18	Native_005f_WaitForever	ffxsym	agent-review	high	slot 1 of 0x005f in the ROM table; same id as FFX.exe
 func_00126D20	Native_0000_WaitFrames	ffxsym	agent-review	high	slot 0 of 0x0000 in the ROM table; same id as FFX.exe
 func_00126D50	Native_0000_WaitFrames_Poll	ffxsym	agent-review	high	slot 1 of 0x0000 in the ROM table; same id as FFX.exe
 func_00126D68	Native_0007_ChrDetachModel	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_0007_ChrDetachModel; was AtelBindElemOff (medium)
@@ -2438,7 +2437,6 @@ func_00150D70	Native_5013_ChrSetFieldMode	ffxsym	agent-pc	high	script native han
 func_00150DE0	Native_5014_ChrSetShade	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_5014_ChrSetShade
 func_00150E58	Native_5015_ChrSetShadeColor	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_5015_ChrSetShadeColor
 func_00150F08	Native_5016_ChrSetOffset	ffxsym	agent-review	high	slot 3 of 0x5016 in the ROM table; same id as FFX.exe
-func_00150FA0	Native_5017_ChrSetGroundMode	ffxsym	agent-review	high	slot 3 of 0x5017 in the ROM table; same id as FFX.exe
 func_00151000	Native_5018_ChrSetMotionSpeed	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_5018_ChrSetMotionSpeed
 func_00151060	Native_5019_ChrPlayMotionMarks	ps2	agent-review	high	slot 3 of 0x5019 in the ROM table; named from the code
 func_00151088	Native_501a_ChrPlayMotion	ffxsym	agent-review	high	slot 3 of 0x501a in the ROM table; same id as FFX.exe
@@ -2595,142 +2593,13 @@ func_00154BB8	MsAtelCameraMoveFrame	ps2	agent-review	high	name checked against t
 func_00154C40	MsAtelCameraMoveAcc	ffxsym	agent-pc	high	pc@0x7ba5b0 four ints popped -> MsCameraMoveAcc(cam,side,mode,..)
 func_00154D10	MsAtelCameraMoveDivide	ffxsym	agent-pc	high	pc@0x7bb520 four floats -> MsCameraMoveDivide
 func_00154DD0	MsAtelCameraDirVector	ffxsym	agent-pc	high	pc@0x7bb210 three floats -> MsCameraSetDirVector
-func_00154E70	Native_6000_CamSuspend	ffxsym	agent-review	high	slot 3 of 0x6000 in the ROM table; same id as FFX.exe
-func_00154EC0	Native_6001_CamResume	ffxsym	agent-review	high	slot 3 of 0x6001 in the ROM table; same id as FFX.exe
-func_00154F10	Native_6076_CamFreeAll	ps2	agent-review	high	slot 3 of 0x6076 in the ROM table; named from the code
-func_00154F30	Native_603a_CamSetRoll	ffxsym	agent-review	high	slot 3 of 0x603a in the ROM table; same id as FFX.exe
-func_00154FB0	Native_603b_CamSetScreenDepth	ffxsym	agent-review	high	slot 3 of 0x603b in the ROM table; same id as FFX.exe
-func_00155010	Native_6077_CamGetRoll_ResultF	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6077_CamGetRoll_ResultF
-func_00155060	Native_6078_CamGetScreenDepth	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6078_CamGetScreenDepth
-func_00155080	Native_6002_CamSetPos	ffxsym	agent-review	high	slot 3 of 0x6002 in the ROM table; same id as FFX.exe
-func_001550A0	Native_6003_CamGetPos	ffxsym	agent-review	high	slot 3 of 0x6003 in the ROM table; same id as FFX.exe
-func_001550C0	Native_6085_CamGetEyeVars	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6085_CamGetEyeVars
-func_001550E0	Native_6004_CamSetPolar	ffxsym	agent-review	high	slot 3 of 0x6004 in the ROM table; same id as FFX.exe
-func_00155108	Native_6005_CamSetPolar	ps2	agent-review	high	slot 3 of 0x6005 in the ROM table; named from the code
-func_00155130	Native_6006_CamEyeAddArea	ps2	agent-review	high	slot 3 of 0x6006 in the ROM table; named from the code
-func_00155158	Native_6007_CamEyeAddArea	ps2	agent-review	high	slot 3 of 0x6007 in the ROM table; named from the code
-func_00155180	Native_6008_CamEyeAddArea	ps2	agent-review	high	slot 3 of 0x6008 in the ROM table; named from the code
-func_001551A8	Native_6009_CamSetTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6009_CamSetTarget
-func_001551C8	Native_603c_CamSetYaw	ps2	agent-review	high	slot 3 of 0x603c in the ROM table; named from the code
-func_001551E8	Native_600a_CamLineFilter	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_600a_CamLineFilter
-func_00155210	Native_600b_CamAddLineArea	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_600b_CamAddLineArea
-func_00155238	Native_600c_CamEyeAddCircleArea	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_600c_CamEyeAddCircleArea
-func_00155260	Native_600d_CamAddCircleArea	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_600d_CamAddCircleArea
-func_00155288	Native_600f_CamClearAreas	ps2	agent-review	high	slot 3 of 0x600f in the ROM table; named from the code
-func_00155330	Native_6010_CamMove	ffxsym	agent-review	high	slot 3 of 0x6010 in the ROM table; same id as FFX.exe
-func_001553A8	Native_6013_CamEyeMoveFrame	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6013_CamEyeMoveFrame
-func_001553D0	Native_6014_CamMoveEased	ffxsym	agent-review	high	slot 3 of 0x6014 in the ROM table; same id as FFX.exe
-func_001553F8	Native_6015_CamMoveEased	ps2	agent-review	high	slot 3 of 0x6015 in the ROM table; named from the code
-func_00155420	Native_6017_CamMoveDivide	ps2	agent-review	high	slot 3 of 0x6017 in the ROM table; named from the code
-func_00155440	Native_6018_CamSetDir	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6018_CamSetDir
-func_00155460	Native_6019_CamResetDirVector	ps2	agent-review	high	slot 3 of 0x6019 in the ROM table; named from the code
-func_001554A0	Native_6016_CamMoveFinish	ffxsym	agent-review	high	slot 3 of 0x6016 in the ROM table; same id as FFX.exe
-func_001554E0	Native_601a_CamWait	ffxsym	agent-review	high	slot 1 of 0x601a in the ROM table; same id as FFX.exe
-func_00155520	Native_601b_CamIsMoving	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_601b_CamIsMoving
-func_00155550	Native_6020_CamRefSetPos	ffxsym	agent-review	high	slot 3 of 0x6020 in the ROM table; same id as FFX.exe
-func_00155570	Native_6021_CamRefGetPos	ps2	agent-review	high	slot 3 of 0x6021 in the ROM table; named from the code
-func_00155590	Native_6086_CamGetRefVars	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6086_CamGetRefVars
-func_001555B0	Native_6022_CamRefSetPolar	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6022_CamRefSetPolar
-func_001555D8	Native_6023_CamRefAddPolar	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6023_CamRefAddPolar
-func_00155600	Native_6024_CamEyeAddAreaMinus1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6024_CamEyeAddAreaMinus1
-func_00155628	Native_6025_CamEyeAddArea0	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6025_CamEyeAddArea0
-func_00155650	Native_6026_CamEyeAddArea1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6026_CamEyeAddArea1
-func_00155678	Native_6027_CamRefSetTarget	ffxsym	agent-review	high	slot 3 of 0x6027 in the ROM table; same id as FFX.exe
-func_00155698	Native_603d_CamRefSetYaw	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_603d_CamRefSetYaw
-func_001556B8	Native_6028_CamRefAddLineArea	ps2	agent-review	high	slot 3 of 0x6028 in the ROM table; named from the code
-func_001556E0	Native_6029_CamRefAddLineArea	ffxsym	agent-review	high	slot 3 of 0x6029 in the ROM table; same id as FFX.exe
-func_00155708	Native_602a_CamRefAddCircleArea	ffxsym	agent-review	high	slot 3 of 0x602a in the ROM table; same id as FFX.exe
-func_00155730	Native_602b_CamRefAddCircleArea	ffxsym	agent-review	high	slot 3 of 0x602b in the ROM table; same id as FFX.exe
-func_00155758	Native_602d_CamRefClearAreas	ffxsym	agent-review	high	slot 3 of 0x602d in the ROM table; same id as FFX.exe
-func_00155800	Native_602e_CamFocusTimeLinear	ffxsym	agent-review	high	slot 3 of 0x602e in the ROM table; same id as FFX.exe
-func_00155828	Native_602f_CamRefMoveFrame	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_602f_CamRefMoveFrame
-func_00155878	Native_6031_CamRefMoveFrame3	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6031_CamRefMoveFrame3
-func_001558A0	Native_6032_CamFocusTimeEase	ffxsym	agent-review	high	slot 3 of 0x6032 in the ROM table; same id as FFX.exe
-func_001558C8	Native_6033_CamRefMoveAcc	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6033_CamRefMoveAcc
-func_001558F0	Native_6035_CamRefMoveDivide	ps2	agent-review	high	slot 3 of 0x6035 in the ROM table; named from the code
-func_00155910	Native_6036_CamRefSetDir	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6036_CamRefSetDir
-func_00155930	Native_6037_CamRefResetDir	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6037_CamRefResetDir
-func_00155970	Native_6034_CamFocusCut	ffxsym	agent-review	high	slot 3 of 0x6034 in the ROM table; same id as FFX.exe
-func_001559B0	Native_6038_CamFocusWait	ffxsym	agent-review	high	slot 1 of 0x6038 in the ROM table; same id as FFX.exe
-func_001559F0	Native_6039_CamFocusIsMoving	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6039_CamFocusIsMoving
-func_00155A20	Native_601c_CamSetFocusList	ps2	agent-review	high	slot 3 of 0x601c in the ROM table; named from the code
-func_00155AD0	Native_601e_CamSetFocusList	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_601e_CamSetFocusList
-func_00155B80	Native_601d_CamSetTargetPolar	ps2	agent-review	high	slot 3 of 0x601d in the ROM table; named from the code
-func_00155C68	Native_601f_CamSetTargetPolar	ps2	agent-review	high	slot 3 of 0x601f in the ROM table; named from the code
-func_00155D50	Native_6042_CamRefMoveStat	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6042_CamRefMoveStat
 func_00155E20	MsAtelCameraSetBtl	ffxsym	agent-pc	high	pc@0x7bad10 camera native: cam id, /100 scale, MsCameraSetBtl(h,side,id,0,..)
 func_00155F00	MsAtelCameraSetBtlPc	ffxsym	agent-pc	high	pc@0x7badb0 pops dist/yaw/pitch/x, MsCameraSetBtl with mode
-func_00156070	Native_603e_CamSetBtl	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_603e_CamSetBtl
-func_00156090	Native_603f_CamRefSetBtl	ps2	agent-review	high	slot 3 of 0x603f in the ROM table; named from the code
-func_001560B0	Native_6040_CamEyeOrbitScaled	ffxsym	agent-review	high	slot 3 of 0x6040 in the ROM table; same id as FFX.exe
-func_001560D8	Native_6041_CamFocusOrbitScaled	ffxsym	agent-review	high	slot 3 of 0x6041 in the ROM table; same id as FFX.exe
-func_00156100	Native_6044_CamEyeOrbit	ffxsym	agent-review	high	slot 3 of 0x6044 in the ROM table; same id as FFX.exe
-func_00156128	Native_6045_CamFocusOrbit	ffxsym	agent-review	high	slot 3 of 0x6045 in the ROM table; same id as FFX.exe
-func_00156150	Native_604c_CamEyeSetBtlPc	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_604c_CamEyeSetBtlPc
-func_00156178	Native_604d_CamEyeOrbit	ps2	agent-review	high	slot 3 of 0x604d in the ROM table; named from the code
-func_001561A0	Native_6065_CamSetPriority	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6065_CamSetPriority
-func_00156200	Native_607d_CamBlur	ps2	agent-review	high	slot 3 of 0x607d in the ROM table; named from the code
-func_00156260	Native_607e_CamSetDepthMaskMode	ps2	agent-review	high	slot 3 of 0x607e in the ROM table; named from the code
-func_00156340	Native_6080_BtlRandom	ffxsym	agent-review	high	slot 3 of 0x6080 in the ROM table; same id as FFX.exe
-func_00156368	Native_6087_CamReset	ps2	agent-review	high	slot 3 of 0x6087 in the ROM table; named from the code
-func_001563A8	Native_6088_CamReset	ps2	agent-review	high	slot 3 of 0x6088 in the ROM table; named from the code
-func_001563E8	Native_604e_CamSetScreenVector	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_604e_CamSetScreenVector
-func_001564C8	Native_6075_ScreenSetCamNo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6075_ScreenSetCamNo
-func_00156528	Native_604f_CamSetScreenCamera	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_604f_CamSetScreenCamera
-func_00156558	Native_6050_CamSetScreenVector2	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6050_CamSetScreenVector2
-func_00156608	Native_6052_ScreenSetLink0	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6052_ScreenSetLink0
-func_00156668	Native_6051_ScreenSetLink1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6051_ScreenSetLink1
-func_001566C8	Native_6053_ScreenMoveKind1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6053_ScreenMoveKind1
-func_00156730	Native_6054_ScreenMoveKind3	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6054_ScreenMoveKind3
-func_00156798	Native_6055_ScreenMoveAcc	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6055_ScreenMoveAcc
-func_00156830	Native_6056_ScreenMoveSide1Kind1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6056_ScreenMoveSide1Kind1
-func_00156898	Native_6057_ScreenMoveSide1Kind3	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6057_ScreenMoveSide1Kind3
-func_00156900	Native_6058_ScreenMoveAccSide1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6058_ScreenMoveAccSide1
-func_00156998	Native_6079_ScreenMoveReset	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6079_ScreenMoveReset
-func_001569C8	Native_607a_ScreenMoveResetSide1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_607a_ScreenMoveResetSide1
-func_00156A48	Native_607c_ScreenMoveWaitSide1_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_607c_ScreenMoveWaitSide1_Poll
-func_00156A80	Native_607b_ScreenMoveWait	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_607b_ScreenMoveWait
-func_00156AD0	Native_607b_ScreenMoveWait_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_607b_ScreenMoveWait_Poll
 func_00156B08	MsAtelCameraShake	ffxsym	agent-pc	high	pc@0x7bb8c0 camera from worker, pops int,int,int,float,int -> MsCameraShake(cam,side,mode..)
-func_00156BF8	Native_605c_CamShake	ps2	agent-review	high	slot 3 of 0x605c in the ROM table; named from the code
-func_00156C18	Native_605d_CamShake	ps2	agent-review	high	slot 3 of 0x605d in the ROM table; named from the code
-func_00156C38	Native_6066_CamFocusShakeKind2	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6066_CamFocusShakeKind2
-func_00156C58	Native_6067_CamEyeShakeKind2	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6067_CamEyeShakeKind2
-func_00156C78	Native_6069_CamFocusShakeKind3	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6069_CamFocusShakeKind3
-func_00156C98	Native_606a_CamEyeShakeKind3	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_606a_CamEyeShakeKind3
-func_00156CB8	Native_606c_CamFocusShakeKind4	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_606c_CamFocusShakeKind4
-func_00156CD8	Native_606d_CamEyeShakeKind4	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_606d_CamEyeShakeKind4
-func_00156CF8	Native_606f_CamFocusShakeKind5	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_606f_CamFocusShakeKind5
-func_00156D18	Native_6070_CamEyeShakeKind5	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6070_CamEyeShakeKind5
-func_00156D38	Native_6072_CamFocusShakeKind6	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6072_CamFocusShakeKind6
-func_00156D58	Native_6073_CamEyeShakeKind6	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6073_CamEyeShakeKind6
-func_00156D78	Native_6081_CamFocusShakeKind7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6081_CamFocusShakeKind7
-func_00156D98	Native_6082_CamEyeShakeKind7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6082_CamEyeShakeKind7
-func_00156DB8	Native_6083_CamShake	ps2	agent-review	high	slot 3 of 0x6083 in the ROM table; named from the code
-func_00156DD8	Native_6084_CamShake	ps2	agent-review	high	slot 3 of 0x6084 in the ROM table; named from the code
 func_00156DF8	MsAtelScreenShake	ffxsym	agent-pc	high	pc@0x7bb840 pops int,int,int,float,int,int -> MsScreenShake(kind); 6 wrappers
-func_00156ED8	Native_605e_ScreenShakeKind1	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_605e_ScreenShakeKind1
-func_00156EF8	Native_6068_ScreenShakeKind2	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6068_ScreenShakeKind2
-func_00156F18	Native_606b_ScreenShake	ps2	agent-review	high	slot 3 of 0x606b in the ROM table; named from the code
-func_00156F38	Native_606e_ScreenShakeKind4	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_606e_ScreenShakeKind4
-func_00156F58	Native_6071_ScreenShake	ps2	agent-review	high	slot 3 of 0x6071 in the ROM table; named from the code
-func_00156F78	Native_6074_ScreenShakeKind6	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6074_ScreenShakeKind6
 func_00156F98	Native_6089_ScreenShakeKind9	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6089_ScreenShakeKind9
-func_001570A0	Native_605f_CamResetShake	ps2	agent-review	high	slot 3 of 0x605f in the ROM table; named from the code
-func_001570D0	Native_6060_CamResetShake	ps2	agent-review	high	slot 3 of 0x6060 in the ROM table; named from the code
-func_00157100	Native_6061_ScreenResetShake	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_6061_ScreenResetShake
-func_00157128	Native_Cam_6063	ffxsym	agent-pc	high	pc@0x7b99a0 poll 5 once camera-op(cam,1) is 0
-func_00157168	Native_Cam_6062	ffxsym	agent-pc	high	pc@0x7b9a20 poll 5 once camera-op(cam,0) is 0
-func_001571A8	Native_Cam_6064	ffxsym	agent-pc	high	pc@0x7b9aa0 stores popped id into args word
-func_001571D8	Native_Cam_6064_Poll	ffxsym	agent-review	high	poll slot of 0x6064 in the ROM table
 func_00157208	MsAtelGetSpline	ps2	agent-review	high	name checked against the C body; spline index 0/1 -> built-in buffer (>=3 pts) else script var
 func_00157278	MsAtelCameraSpline	ffxsym	agent-pc	high	pc@0x7bb970 pops flags,speed,t,k; MsCameraSetSpline; wrappers 6046/6047
-func_00157350	Native_6046_CamSpline	ps2	agent-review	high	slot 3 of 0x6046 in the ROM table; named from the code
-func_00157370	Native_6047_CamRefSpline	ps2	agent-review	high	slot 3 of 0x6047 in the ROM table; named from the code
-func_00157390	Native_6048_CamPathClearEye	ps2	agent-review	high	slot 3 of 0x6048 in the ROM table; named from the code
-func_001573D0	Native_6049_CamPathAddEye	ffxsym	agent-review	high	slot 3 of 0x6049 in the ROM table; same id as FFX.exe
-func_00157410	Native_604a_CamPathClearFocus	ps2	agent-review	high	slot 3 of 0x604a in the ROM table; named from the code
-func_00157450	Native_604b_CamPathAddFocus	ffxsym	agent-review	high	slot 3 of 0x604b in the ROM table; same id as FFX.exe
 func_00157490	MsSplineInit	switch	xport	high	sw@7100392430 via steam callgraph(high); steam@7baa20 callgraph agrees
 func_001574A8	MsSplineSet	ffxsym	agent-review	high	pc@0x7bab60 clears the spline count when MsCameraGetID(h) == h; between MsSplineInit and MsSplineRegist
 func_001574F8	MsSplineRegist	ffxsym	agent-pc	high	pc@0x7baac0 adds cam point + MsNearRag roll to spline list; callees match
@@ -3653,7 +3522,6 @@ func_0018D418	Native_8006_MapJumpToEntrance_Poll	ffxsym	agent-pc	high	script nat
 func_0018D420	Native_8007_FpRunAll	ps2	agent-review	high	slot 3 of 0x8007 in the ROM table; named from the code
 func_0018D440	Native_8008_FpFreeAll	ps2	agent-review	high	slot 3 of 0x8008 in the ROM table; named from the code
 func_0018D460	Native_8009_FpBind	ffxsym	agent-review	high	slot 3 of 0x8009 in the ROM table; same id as FFX.exe
-func_0018D4C0	Native_800a_FpBindPos	ffxsym	agent-review	high	slot 3 of 0x800a in the ROM table; same id as FFX.exe
 func_0018D5B8	Native_800b_FpUnbind	ffxsym	agent-review	high	slot 3 of 0x800b in the ROM table; same id as FFX.exe
 func_0018D600	Native_800c_FpSetDisp	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_800c_FpSetDisp
 func_0018D638	Native_800e_MapPartGetCount	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_800e_MapPartGetCount
@@ -5434,292 +5302,38 @@ func_001E5F60	MsStoneRegist	switch	xport	high	sw@710037a460 via steam callgraph(
 func_001E5FF8	MsStoneEffectProcess	switch	agent-review	high	name checked against the C body; sw@710037a4f0 via steam callgraph(medium); steam@7a26b0 callgraph agrees
 func_001E6100	MsStoneEffectCheck	switch	xport	high	sw@710037a5f0 via steam callgraph(high); steam@7a2690 callgraph agrees
 func_001E6118	MsStoneMove	switch	xport	high	sw@710037a610 via steam callgraph(high); steam@7a2770 xport agrees
-func_001E6160	Native_7002_BtlLabelExe	ffxsym	agent-review	high	slot 0 of 0x7002 in the ROM table; same id as FFX.exe
-func_001E61D0	Native_7002_BtlLabelExe_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7002_BtlLabelExe_Poll
-func_001E61D8	Native_708a_EncResetWeights	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_708a_EncResetWeights
-func_001E6200	Native_708b_EncGetGroupWeight	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_708b_EncGetGroupWeight
-func_001E6228	Native_708c_EncSetGroupWeight	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_708c_EncSetGroupWeight
-func_001E62B0	Native_7004_BtlSetCenterScale	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7004_BtlSetCenterScale
 func_001E62D8	Native_7009_ChrSetGravMode	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7009_ChrSetGravMode
-func_001E63B0	Native_7055_ChrSetBodyHit	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7055_ChrSetBodyHit
-func_001E6478	Native_700a_ChrSetHeight	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_700a_ChrSetHeight
-func_001E6500	Native_7011_BtlSetDebugCameraSleep	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7011_BtlSetDebugCameraSleep
-func_001E6560	Native_7014_BtlGetParsedCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7014_BtlGetParsedCommand
-func_001E6570	Native_7005_BtlIsUnderwater	ffxsym	agent-review	high	slot 3 of 0x7005 in the ROM table; same id as FFX.exe
-func_001E6580	Native_7015_DebugPrint	ffxsym	agent-review	high	slot 3 of 0x7015 in the ROM table; same id as FFX.exe
-func_001E65E8	Native_70b1_DebugPrint	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b1_DebugPrint
-func_001E6650	Native_705f_DebugPrint	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_705f_DebugPrint
-func_001E66C0	Native_7022_BtlSetFirstAttack	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7022_BtlSetFirstAttack
-func_001E66E8	Native_70da_BtlGetFirstAttack	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70da_BtlGetFirstAttack
-func_001E66F8	Native_7024_BtlGetBattleId	ffxsym	agent-review	high	slot 3 of 0x7024 in the ROM table; same id as FFX.exe
-func_001E6718	Native_70df_BtlCheckField	ps2	agent-review	high	slot 3 of 0x70df in the ROM table; named from the code
-func_001E6778	Native_702f_ChrReset	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_702f_ChrReset
-func_001E6858	Native_7034_BtlSetEndForced	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7034_BtlSetEndForced
-func_001E68A0	Native_7035_BtlGetEndForced	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7035_BtlGetEndForced
-func_001E68B0	Native_703c_AtelRequestSystem	ffxsym	agent-review	high	slot 0 of 0x703c in the ROM table; same id as FFX.exe
-func_001E6950	Native_703c_AtelRequestSystem_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_703c_AtelRequestSystem_Poll
-func_001E6970	Native_7097_AtelRequestSystem	ffxsym	agent-review	high	slot 0 of 0x7097 in the ROM table; same id as FFX.exe
-func_001E6A10	Native_7097_AtelRequestSystem_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7097_AtelRequestSystem_Poll
-func_001E6A30	Native_703d_BtlCameraStateClear	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_703d_BtlCameraStateClear
-func_001E6A40	Native_703e_WaitBtlIdle_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_703e_WaitBtlIdle_Poll
-func_001E6C08	Native_7081_WaitMainPhase_Poll	ps2	agent-review	high	done once g_BtlMainPhaseStarted is 1
-func_001E6C20	Native_703f_BtlRunEvent	ffxsym	agent-review	high	slot 0 of 0x703f in the ROM table; same id as FFX.exe
-func_001E6CD8	Native_703f_BtlRunEvent_Poll	ffxsym	agent-review	high	slot 1 of 0x703f in the ROM table; same id as FFX.exe
 func_001E6CF8	Clamp0To6	ffxsym	agent-pc	high	pc@0x7a86e0 clamps n to 0..6; used by message-window natives
-func_001E6D18	Native_7042_MsgDrawAmes	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7042_MsgDrawAmes
 func_001E6E08	Native_711f_BtlMsgDrawAmes	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_711f_BtlMsgDrawAmes
-func_001E6F08	Native_7072_MsgDrawEvjimaku	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7072_MsgDrawEvjimaku
 func_001E6FA0	Native_7120_BtlMsgShow	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7120_BtlMsgShow
-func_001E7000	Native_70b7_MsgDrawEvjimakuAlbhed	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b7_MsgDrawEvjimakuAlbhed
 func_001E7098	Native_7121_BtlMsgDrawAlbhed	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7121_BtlMsgDrawAlbhed
-func_001E7140	Native_7043_MsgWaitClose	ffxsym	agent-review	high	slot 0 of 0x7043 in the ROM table; same id as FFX.exe
-func_001E7178	Native_7043_MsgWaitClose_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7043_MsgWaitClose_Poll
-func_001E71D8	Native_70a9_MsgWaitCloseStream	ffxsym	agent-review	high	slot 0 of 0x70a9 in the ROM table; same id as FFX.exe
-func_001E7210	Native_70a9_MsgWaitCloseStream_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a9_MsgWaitCloseStream_Poll
-func_001E72A0	Native_7044_MsgCloseWindow	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7044_MsgCloseWindow
-func_001E72D0	Native_7056_BtlSpecialInit	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7056_BtlSpecialInit
-func_001E7338	Native_70b4_WeaponSetTransparent	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b4_WeaponSetTransparent
-func_001E73A8	Native_7079_ChrRefreshEquipment	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7079_ChrRefreshEquipment
-func_001E7438	Native_7099_BtlSetPadOrientation	ffxsym	agent-review	high	slot 3 of 0x7099 in the ROM table; same id as FFX.exe
-func_001E7460	Native_70a0_BtlSetSpCameraOn	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a0_BtlSetSpCameraOn
-func_001E74A8	Native_70a2_RegMotionRead	ps2	agent-review	high	slot 0 of 0x70a2 in the ROM table; named from the code
-func_001E74D8	Native_70a2_RegMotionRead_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a2_RegMotionRead_Poll
-func_001E74F0	Native_70a4_ChnSystemMgrpReset	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a4_ChnSystemMgrpReset
-func_001E7510	Native_70a5_BtlSetMapCenter	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a5_BtlSetMapCenter
-func_001E75D8	Native_70a6_BtlSetEscapeRule	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a6_BtlSetEscapeRule
-func_001E7600	Native_70b8_BtlSetMenuSkipOn	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b8_BtlSetMenuSkipOn
-func_001E7628	Native_70af_GetVoiceEventFlag	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70af_GetVoiceEventFlag
-func_001E7648	Native_70de_GetConfigSubTitle	ps2	agent-review	high	slot 3 of 0x70de in the ROM table; named from the code
-func_001E7668	Native_70e8_GetGil	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e8_GetGil
-func_001E76E0	Native_70ee_PickCommandBySum	ps2	agent-review	high	returns command 0x30DE..0x30E2 by the sum of its two arguments
-func_001E7798	Native_70eb_BtlRandom	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70eb_BtlRandom
-func_001E77B8	Native_70e3_BtlAllocMemory	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e3_BtlAllocMemory
-func_001E7838	Native_7101_BtlGetDebugFull	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7101_BtlGetDebugFull
-func_001E7870	Native_7113_BtlSetStealRule	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7113_BtlSetStealRule
-func_001E7888	Native_7114_BtlSetStealRule	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7114_BtlSetStealRule
-func_001E78A0	Native_7118_BtlSetNoSummonReturn	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7118_BtlSetNoSummonReturn
-func_001E78C8	Native_7119_BtlSetCounterOn	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7119_BtlSetCounterOn
-func_001E78F0	Native_711c_BtlSetEndEffect	ffxsym	agent-review	high	slot 3 of 0x711c in the ROM table; same id as FFX.exe
-func_001E7A40	Native_7016_ActorQueueMotion	ffxsym	agent-review	high	pc@0x7a2a20 slot of 0x7016 in the ROM table; ends the motion and stores the next one
-func_001E7AF0	Native_7039_ChrDeathTerminate	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7039_ChrDeathTerminate
-func_001E7B40	Native_710c_BtlCountCommandHold	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_710c_BtlCountCommandHold
 func_001E7BE0	ms_motion_trans	switch	xport	high	sw@7100381fa0 via steam callgraph(high); steam@7a8ca0 callgraph agrees
 func_001E7D80	Battle_ScriptPlayMotion	ffxsym	agent-pc	high	pc@0x7a8fc0 script core of native 0x7007/0x706f/0x70a3: pops motion, ms_motion_trans, returns frames<<8/speed; was MsEffectSetMotion (low)
-func_001E7F58	Native_7007_ActorPlayMotion	ffxsym	agent-review	high	slot 3 of 0x7007 in the ROM table; same id as FFX.exe
-func_001E7F78	Native_706f_ActorPlayMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_706f_ActorPlayMotion
-func_001E7F98	Native_70a3_ActorPlayMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a3_ActorPlayMotion
 func_001E8028	MsWaitMotionPick	ffxsym	agent-pc	high	pc@0x7a8c50 Ch_GetWaitMotion && !field -> 0 else v; caller Native_ActorWaitMotion
-func_001E8070	Native_7008_ActorWaitMotion	ffxsym	agent-review	high	slot 1 of 0x7008 in the ROM table; same id as FFX.exe
-func_001E8128	Native_702b_ChrGetWaitMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_702b_ChrGetWaitMotion
-func_001E8180	Native_7003_ChrSetDirTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7003_ChrSetDirTarget
-func_001E81F8	Native_7006_ChrSetDirTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7006_ChrSetDirTarget
-func_001E8288	Native_7108_ChrSetDirTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7108_ChrSetDirTarget
-func_001E8318	Native_7057_ChrSetDirTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7057_ChrSetDirTarget
-func_001E83B8	Native_7112_ChrSetDirTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7112_ChrSetDirTarget
-func_001E8458	Native_7115_ChrSetDirLeave	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7115_ChrSetDirLeave
-func_001E8480	Native_7023_SelMeanSetMove	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7023_SelMeanSetMove
-func_001E8550	Native_70c1_ChrGetDistance	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c1_ChrGetDistance
-func_001E8620	Native_7045_SelFirstSetMove	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7045_SelFirstSetMove
 func_001E86B8	MsCueMoveSpeed	ffxsym	agent-pc	high	pc@0x7a88e0 speed field doubled when kind 0x1d and target flag set
-func_001E8700	Native_70b0_ChrGetMoveSteps	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b0_ChrGetMoveSteps
-func_001E8838	Native_70b6_SelCueMoveSpeed	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b6_SelCueMoveSpeed
-func_001E88E0	Native_7077_SelGetTargetDist	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7077_SelGetTargetDist
-func_001E89C8	Native_700e_BtlSetDamage	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_700e_BtlSetDamage; was rcefSetDamage (low)
-func_001E8A20	Native_7013_ChrSetSp	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7013_ChrSetSp
 func_001E8C40	MsGetDirDivide	switch	xport	high	sw@7100382180 via bridge steam callgraph(high); steam@7a8810 callgraph+bridge agrees
 func_001E8DF0	MsGetBasicDivide	ffxsym	agent-pc	high	pc@0x7a8720 (i,n,mode) turn sector via MsNearRag; caller MsGetDirDivide
-func_001E8F58	Native_700d_ActorMoveTowardTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_700d_ActorMoveTowardTarget
-func_001E9050	Native_708f_ActorGetBasicDivide	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_708f_ActorGetBasicDivide
-func_001E90A0	Native_7107_ChrDirTurnSteps	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7107_ChrDirTurnSteps
-func_001E9138	Native_7028_ChrSetScale	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7028_ChrSetScale
-func_001E91F8	Native_70bf_ChrBindSetScale	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70bf_ChrBindSetScale
-func_001E9268	Native_70c0_ChrGetLiftHeight	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c0_ChrGetLiftHeight
-func_001E92C0	Native_702e_GetTargetDist	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_702e_GetTargetDist
-func_001E9320	Native_7059_GetTargetDist	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7059_GetTargetDist
-func_001E9470	Native_7036_ChrSetTransparent	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7036_ChrSetTransparent
-func_001E9510	Native_7094_ChrSetTransparent	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7094_ChrSetTransparent
-func_001E9628	Native_704d_NoOp	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_704d_NoOp
-func_001E96A0	Native_704b_ChrSetMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_704b_ChrSetMotion
-func_001E97B0	Native_704b_ChrSetMotion_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_704b_ChrSetMotion_Poll
-func_001E97D0	Native_7075_WeaponSetMotion	ffxsym	agent-review	high	slot 0 of 0x7075 in the ROM table; same id as FFX.exe
-func_001E98F8	Native_7075_WeaponSetMotion_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7075_WeaponSetMotion_Poll
 func_001E9918	MsAnyChrMotion	ffxsym	agent-pc	high	pc@0x7a8be0 1 when any actor in mask has motion byte set; callers 704c start/poll
-func_001E9998	Native_704c_ChrWaitMotionBit	ffxsym	agent-review	high	slot 0 of 0x704c in the ROM table; same id as FFX.exe
-func_001E9A08	Native_704c_ChrWaitMotionBit_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_704c_ChrWaitMotionBit_Poll
-func_001E9A38	Native_7100_AnyChrMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7100_AnyChrMotion
-func_001E9AA0	Native_7052_ActorSetTargetActor	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7052_ActorSetTargetActor
-func_001E9BA8	Native_7054_ChrSetPosOptpos	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7054_ChrSetPosOptpos
-func_001E9C98	Native_7058_ChrCheckMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7058_ChrCheckMotion
-func_001E9D40	Native_706b_ChrModelSetHide	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_706b_ChrModelSetHide
-func_001E9DF0	Native_7073_ChrAttachWeapon	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7073_ChrAttachWeapon
 func_001E9E38	Native_7125_ChrAttachWeapon	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7125_ChrAttachWeapon
 func_001E9E78	Native_7123_ChrAttachWeapon	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7123_ChrAttachWeapon
-func_001E9EA0	Native_7074_ChrDetachWeapon	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7074_ChrDetachWeapon
-func_001E9EE8	Native_707a_GetDamageResult	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_707a_GetDamageResult
-func_001E9F68	Native_70e4_GetDamageLimit	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e4_GetDamageLimit
-func_001EA000	Native_7080_ChrSetAltParts	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7080_ChrSetAltParts
-func_001EA048	Native_7086_ChrUseMpLimit	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7086_ChrUseMpLimit
-func_001EA070	Native_7098_CheckDefenseMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7098_CheckDefenseMotion
-func_001EA0B8	Native_709a_BtlIsTurnEndActor	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_709a_BtlIsTurnEndActor
-func_001EA138	Native_709e_ChrEffectSignal	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_709e_ChrEffectSignal
-func_001EA1D8	Native_70d7_DamageSetMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d7_DamageSetMotion
-func_001EA288	Native_70e2_ChrSetTextureAnim	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e2_ChrSetTextureAnim
-func_001EA460	Native_7103_ChrSetNeckTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7103_ChrSetNeckTarget
-func_001EA598	Native_7110_ChrSetMouthAutoTalk	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7110_ChrSetMouthAutoTalk
 func_001EA618	Native_7122_ChrSetAutoTalk	ps2	agent-review	high	slot 3 of 0x7122 in the ROM table; named from the code
-func_001EA698	Native_7111_ChrClearMouthAutoTalk	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7111_ChrClearMouthAutoTalk
-func_001EA718	Native_711a_ChrSetWind	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_711a_ChrSetWind
-func_001EA7E0	Native_711d_ChrSetShadowHeight	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_711d_ChrSetShadowHeight
-func_001EA858	Native_700b_BtlUseCommand	ffxsym	agent-review	high	slot 3 of 0x700b in the ROM table; same id as FFX.exe
-func_001EA980	Native_705a_BtlQueueCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_705a_BtlQueueCommand
-func_001EAA28	Native_7117_BtlQueueCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7117_BtlQueueCommand
 func_001EAAF0	Native_700f_GetActorProperty	ffxsym	agent-review	high	slot 3 of 0x700f in the ROM table; same id as FFX.exe
 func_001EAB60	Native_70aa_GetSelfProperty	ffxsym	agent-review	high	slot 3 of 0x70aa in the ROM table; same id as FFX.exe
 func_001EABB8	Native_7018_SetActorsProperty	ffxsym	agent-review	high	slot 3 of 0x7018 in the ROM table; same id as FFX.exe
 func_001EAC40	Native_SetActorProperty	ffxsym	agent-pc	high	pc@0x7a5360 2 pops, MsSetChrStatInfo(self,prop,-13,value); same as PC 0x70ab
-func_001EACB0	Native_70a7_ChrGetMotionInfo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a7_ChrGetMotionInfo
 func_001EAD28	Native_70ac_ChrGetMotionInfo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ac_ChrGetMotionInfo
 func_001EAD70	Native_70a8_ChrSetMotionInfo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70a8_ChrSetMotionInfo
 func_001EAE08	Native_70b2_SetSelfFloatProperty	ffxsym	agent-review	high	slot 3 of 0x70b2 in the ROM table; same id as FFX.exe
-func_001EAE78	Native_7010_BtlSelectTarget	ffxsym	agent-review	high	slot 3 of 0x7010 in the ROM table; same id as FFX.exe
-func_001EAF80	Native_7025_ActTargetSearch	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7025_ActTargetSearch
 func_001EB048	MsSearchScriptTarget	ffxsym	agent-pc	high	pc@0x7a8f60 MsGetChrBit+MsActTargetSearch+MsGetSameTarget(set,pick,id); callers 70f9/70fb natives
-func_001EB100	Native_70f9_SearchScriptTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f9_SearchScriptTarget
-func_001EB1C0	Native_7069_BtlFindActor	ffxsym	agent-review	high	slot 3 of 0x7069 in the ROM table; same id as FFX.exe
-func_001EB268	Native_7019_ActReCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7019_ActReCommand
 func_001EB2A8	Native_701a_GetComInfo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_701a_GetComInfo
 func_001EB318	Native_7078_ChrGetComInfo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7078_ChrGetComInfo
-func_001EB3B8	Native_701b_CueAddCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_701b_CueAddCommand
-func_001EB448	Native_701e_BtlCountActorsInBoth	ffxsym	agent-review	high	slot 3 of 0x701e in the ROM table; same id as FFX.exe
-func_001EB518	Native_7021_ActorGetId	ffxsym	agent-review	high	slot 3 of 0x7021 in the ROM table; same id as FFX.exe
-func_001EB580	Native_70a1_ActorGetSlotRef	ffxsym	agent-review	high	slot 3 of 0x70a1 in the ROM table; same id as FFX.exe
-func_001EB638	Native_7037_ChrAddExtraCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7037_ChrAddExtraCommand
-func_001EB6A8	Native_7038_ChrDelExtraCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7038_ChrDelExtraCommand
 func_001EB898	MsChrRelifeByMask	ps2	agent-review	high	name checked against the C body; PC MsSetChrVisibleBtl2Event body (name taken by func_001B5B28): relife mask actors, MsSetMotion 0x27
-func_001EBA30	Native_7050_ChrVisibleBtl2Event	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7050_ChrVisibleBtl2Event
-func_001EBAA0	Native_7050_ChrVisibleBtl2Event_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7050_ChrVisibleBtl2Event_Poll
-func_001EBAC0	Native_706a_ActorCheckTargetBit	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_706a_ActorCheckTargetBit
-func_001EBB40	Native_708d_BtlGetTurnActor	ffxsym	agent-review	high	slot 3 of 0x708d in the ROM table; same id as FFX.exe
-func_001EBB50	Native_70ae_BtlGetDying	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ae_BtlGetDying
-func_001EBB60	Native_7091_ChrCopyName	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7091_ChrCopyName
-func_001EBC40	Native_70dc_ChrSetName	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70dc_ChrSetName
-func_001EBD20	Native_7096_BtlGetReflected	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7096_BtlGetReflected
-func_001EBD30	Native_70c5_BtlGetPartyLeaves	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c5_BtlGetPartyLeaves
-func_001EBD40	Native_70cc_BtlSetTargets	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70cc_BtlSetTargets
-func_001EBDB0	Native_70cd_BtlAddTargets	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70cd_BtlAddTargets
-func_001EBE30	Native_70ce_BtlRemoveTargets	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ce_BtlRemoveTargets
-func_001EBF18	Native_70d6_CalcDamageCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d6_CalcDamageCommand
-func_001EC020	Native_70e0_ActorPartnerReady	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e0_ActorPartnerReady
-func_001EC118	Native_70e7_SetCommandTargets	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e7_SetCommandTargets
 func_001EC1B8	MsSetCommandScriptTarget	ffxsym	agent-pc	high	pc@0x7a8b40 MsGetCommandTarget2 -> +0xdc0, MsCheckUseCommand<0 -> 0, debug prints
-func_001EC2B8	Native_70f4_SetCommandScriptTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f4_SetCommandScriptTarget
-func_001EC328	Native_70ec_GetItemCount	ps2	agent-review	high	slot 3 of 0x70ec in the ROM table; named from the code
-func_001EC350	Native_70ed_SaveItemUse	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ed_SaveItemUse
-func_001EC3A8	Native_70f1_ItemSlotsClear	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f1_ItemSlotsClear
-func_001EC410	Native_70f2_ItemSlotAdd	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f2_ItemSlotAdd
-func_001EC4A8	Native_70f5_CheckUseCommand	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f5_CheckUseCommand
-func_001EC558	Native_7106_GetSaveCommand	ps2	agent-review	high	slot 3 of 0x7106 in the ROM table; named from the code
 func_001EC5D0	MsRandCheck	ffxsym	agent-pc	high	pc@0x7a8ad0 b<0:1; fixed rand u16 compare; brnd(0x12) < n with debug print
-func_001EC658	Native_70f3_RandCheck	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f3_RandCheck
-func_001EC6B0	Native_70fa_BtlSetRandFixed	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70fa_BtlSetRandFixed
-func_001EC6D8	Native_70fc_BtlGetRandFixed	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70fc_BtlGetRandFixed
-func_001EC6E8	Native_70f6_BtlListClear	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f6_BtlListClear
-func_001EC700	Native_70f7_BtlListAppend	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f7_BtlListAppend
-func_001EC758	Native_70f8_BtlListNext	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70f8_BtlListNext
-func_001EC7A0	Native_70fb_SearchScriptTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70fb_SearchScriptTarget
-func_001EC8A8	Native_70fd_ActorSetSlotPair	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70fd_ActorSetSlotPair
-func_001EC950	Native_70fe_ActorSetSlotQuad	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70fe_ActorSetSlotQuad
-func_001ECA08	Native_70ff_BtlGetTargets	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ff_BtlGetTargets
-func_001ECA38	Native_7109_SelSetGravMode	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7109_SelSetGravMode
 func_001ECB50	Atel_BtlMoveTargetDist	ffxsym	agent-pc	high	pc@0x7a9150 pops 8 args, calls move-target-dist with gravity f; shared by 700c/7053
-func_001ECCB0	Native_700c_BtlMoveTargetDist	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_700c_BtlMoveTargetDist
-func_001ECCD8	Native_7085_BtlMoveTargetDistMark	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7085_BtlMoveTargetDistMark
-func_001ECD10	Native_7053_BtlMoveTargetDist	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7053_BtlMoveTargetDist
-func_001ECD68	Native_702c_ChrMoveToTarget	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_702c_ChrMoveToTarget
-func_001ED1A0	Native_702d_MotionSpeedReset	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_702d_MotionSpeedReset
-func_001ED218	Native_7046_MoveSplineSet	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7046_MoveSplineSet
-func_001ED240	Native_7047_MoveSplineRegist	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7047_MoveSplineRegist
-func_001ED2B8	Native_7048_MoveSplineRegistPos	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7048_MoveSplineRegistPos
-func_001ED338	Native_7049_ChrMoveSpline	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7049_ChrMoveSpline
-func_001ED3E8	Native_7076_MoveBallSpline	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7076_MoveBallSpline
-func_001ED5B0	Native_708e_ActorMotionPosCheck	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_708e_ActorMotionPosCheck
-func_001ED650	Native_707f_ChrResetBtlPos	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_707f_ChrResetBtlPos
-func_001ED6B8	Native_7092_ChrGetGroundDist	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7092_ChrGetGroundDist
-func_001ED748	Native_7093_CheckRestMotion	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7093_CheckRestMotion
-func_001ED798	Native_7095_GetMoveFrameRest	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7095_GetMoveFrameRest
 func_001ED7D8	MsBattleStatusMenuless	ffxsym	agent-pc	high	pc@0x7a8c20 status in {1,2,0x18,0x1b,0x1e}
-func_001ED818	Native_7064_BtlStreamStandby	ffxsym	agent-review	high	slot 0 of 0x7064 in the ROM table; same id as FFX.exe
-func_001ED850	Native_7064_BtlStreamStandby_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7064_BtlStreamStandby_Poll
-func_001ED898	Native_7064_BtlStreamStandby_Result	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7064_BtlStreamStandby_Result
-func_001ED8C0	Native_7065_BtlStreamStart_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7065_BtlStreamStart_Poll
-func_001ED908	Native_7065_BtlStreamStart_Result	ffxsym	agent-review	high	slot 3 of 0x7065 in the ROM table; same id as FFX.exe
-func_001ED928	Native_7066_SndStopStream	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7066_SndStopStream
-func_001ED948	Native_7067_VoiceIsStreaming	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7067_VoiceIsStreaming
-func_001ED968	Native_7068_VoiceStreamWait_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7068_VoiceStreamWait_Poll
-func_001ED990	Native_706c_ActorPlaySound	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_706c_ActorPlaySound
-func_001EDAA8	Native_706d_SoundStreamPlay	ffxsym	agent-review	high	slot 0 of 0x706d in the ROM table; same id as FFX.exe
-func_001EDB08	Native_706d_SoundStreamPlay_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_706d_SoundStreamPlay_Poll
-func_001EDB50	Native_706d_SoundStreamPlay_Int	ffxsym	agent-pc	high	pc@0x7a6ea0 not underwater and menuless -> stream play word0/word1, 0; else 1
-func_001EDBD0	Native_706e_ChrSetVoice	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_706e_ChrSetVoice
-func_001EDCB8	Native_706e_ChrSetVoice_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_706e_ChrSetVoice_Poll
-func_001EDCD8	Native_707c_WaitActorSoundReady	ps2	agent-review	high	slot 1 of 0x707c in the ROM table; named from the code
-func_001EDD48	Native_707b_ChrSePlay	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_707b_ChrSePlay
-func_001EDDD0	Native_70c8_ChrSePlay2	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c8_ChrSePlay2
-func_001EDE58	Native_70c9_ChrSePlayUnhasted	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c9_ChrSePlayUnhasted
-func_001EDEE0	Native_7087_ChrSeFade	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7087_ChrSeFade
-func_001EDF88	Native_7088_RegSePlay	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7088_RegSePlay
-func_001EE010	Native_70ca_RegSePlay2	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ca_RegSePlay2
-func_001EE098	Native_70cb_RegSePlay3	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70cb_RegSePlay3
-func_001EE120	Native_7089_RegSeFade	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7089_RegSeFade
-func_001EE1C8	Native_70b3_SetVoiceWait	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b3_SetVoiceWait
 func_001EE1F0	Native_7124_SetVoiceId	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7124_SetVoiceId
-func_001EE238	Native_70cf_BtlGetVoiceEvent	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70cf_BtlGetVoiceEvent
-func_001EE248	Native_707d_BtlSetFlag	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_707d_BtlSetFlag
-func_001EE438	Native_707e_BtlGetFlag	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_707e_BtlGetFlag
-func_001EE590	Native_70c4_ActorHasWeaponFlag	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c4_ActorHasWeaponFlag
-func_001EE650	Native_70ad_EquipmentHasUnmarked	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ad_EquipmentHasUnmarked
-func_001EE670	Native_705b_ChrGetCamWidth	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_705b_ChrGetCamWidth
-func_001EE6E8	Native_705c_ChrGetCamHeight	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_705c_ChrGetCamHeight
-func_001EE780	Native_70b9_ChrGetInfoB	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70b9_ChrGetInfoB
-func_001EE7F8	Native_70ba_ChrGetInfoA	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ba_ChrGetInfoA
-func_001EE870	Native_709b_ChrGetPosY	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_709b_ChrGetPosY
-func_001EE8E0	Native_70c2_ChrGetAngleTo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c2_ChrGetAngleTo
-func_001EE9E8	Native_709c_ActorAngleTo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_709c_ActorAngleTo
-func_001EEAF0	Native_709f_GetTargetDirDiff	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_709f_GetTargetDirDiff
-func_001EEBB8	Native_70c3_ChrGetTargetDir	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c3_ChrGetTargetDir
-func_001EEC60	Native_70be_ChrGetDir	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70be_ChrGetDir
-func_001EED00	Native_70c6_GetEffectCameraWord	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c6_GetEffectCameraWord
-func_001EED28	Native_70c7_GetEffectCameraFloat	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c7_GetEffectCameraFloat
-func_001EED50	Atel_GetFramesSinceActionF	ps2	agent-review	high	returns the frame counter that MsBattleProcess resets after an action
-func_001EED60	Native_710e_ReelFirstSetByte	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_710e_ReelFirstSetByte
 func_001EEE20	Native_711e_BtlGetCommand3029Count	ffxsym	agent-review	high	slot 3 of 0x711e in the ROM table; same id as FFX.exe
-func_001EEE30	Native_7017_ChrSetEffect7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7017_ChrSetEffect7
-func_001EEEC8	Native_7082_ChrSetEffect	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7082_ChrSetEffect
-func_001EEF38	Native_7083_WeaponEffectCreate	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7083_WeaponEffectCreate
-func_001EEFE0	Native_7084_ResetAfterImage	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7084_ResetAfterImage
-func_001EF010	Native_7062_ChrSetEffect8	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7062_ChrSetEffect8
-func_001EF080	Native_7090_EtCriticalEffect	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7090_EtCriticalEffect
-func_001EF0D0	Native_70d3_ChrSetEffect7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d3_ChrSetEffect7
-func_001EF190	Native_70e5_SetCommonEffect7	ps2	agent-review	high	script side of MsSetCommonEffect7
-func_001EF228	Native_70e6_SetCommonEffect8	ps2	agent-review	high	script side of MsSetCommonEffect8
-func_001EF2C0	Native_70d4_ChrSetEffect8	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d4_ChrSetEffect8
-func_001EF3B8	Native_705e_ResetBindEffect	ffxsym	agent-review	high	slot 3 of 0x705e in the ROM table; same id as FFX.exe
-func_001EF3E0	Native_7020_CheckStartEffect	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7020_CheckStartEffect
-func_001EF430	Native_7040_MagicEffectStart	ffxsym	agent-review	high	slot 3 of 0x7040 in the ROM table; same id as FFX.exe
-func_001EF490	Native_7041_NoOp	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7041_NoOp
-func_001EF4B0	Native_7051_WaitEffect7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7051_WaitEffect7
-func_001EF4E8	Native_70bc_ChrWaitEffect7	ffxsym	agent-review	high	slot 0 of 0x70bc in the ROM table; same id as FFX.exe
-func_001EF548	Native_70bc_ChrWaitEffect7_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70bc_ChrWaitEffect7_Poll
-func_001EF580	Native_70d1_ChrGetEffect7Count	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d1_ChrGetEffect7Count
-func_001EF5E0	Native_7063_WaitEffect8	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7063_WaitEffect8
-func_001EF618	Native_70bd_ChrWaitEffect8	ffxsym	agent-review	high	slot 0 of 0x70bd in the ROM table; same id as FFX.exe
-func_001EF678	Native_70bd_ChrWaitEffect8_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70bd_ChrWaitEffect8_Poll
-func_001EF6B0	Native_70d2_ChrGetEffect8Count	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d2_ChrGetEffect8Count
-func_001EF710	Native_7060_StatusEffectCheck	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7060_StatusEffectCheck
-func_001EF748	Native_7061_StatusEffectClear	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7061_StatusEffectClear
-func_001EF780	Native_70ef_EffectSendSignal	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ef_EffectSendSignal
-func_001EF800	Native_7104_ComBufAdd	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7104_ComBufAdd
-func_001EF8B0	Native_7116_EffectSetGuard	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7116_EffectSetGuard
 func_001EF8D8	Native_9000_DebugPrint	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_9000_DebugPrint
 func_001EF910	TOInitScreen	ffxsym	agent-pc	high	pc@0x8fae20 TOSetScreenWH(0x200,0x1a0)+sceDmaGetChan(1); FFX TOInitScreen_008fae20 same; caller TOInit
 func_001EF940	TOOpenPktbuff	ffxsym	agent-pc	high	pc@0x904600 sets packet cursor to buffer start, writes header; pairs with Close; fh bsim
@@ -10014,3 +9628,439 @@ func_003002E0	supplement_crt0	scedb	bytes+calls	high	libkernl; called by name x1
 func_00300328	_InitSys	scedb	bytes	high	libkernl; bytes match
 func_00300350	__fixdfdi	scedb	bytes+calls	high	libgcc; called by name x1, bytes match
 func_003003B0	__fixunsdfdi	scedb	bytes+calls	high	libgcc; called by name x3, bytes match
+func_00126D18	Native_005f_halt	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00150FA0	Native_5017_chSetGravMode	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00154E70	Native_6000_camSleep	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00154EC0	Native_6001_camWakeUp	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155080	Native_6002_camSetPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001550A0	Native_6003_camGetPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001550E0	Native_6004_camSetPolar	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155108	Native_6005_camSetPolarOffset	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155130	Native_6006_camSetHypot	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155158	Native_6007_camSetHypot2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155180	Native_6008_camSetHypot3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001551A8	Native_6009_camSetAct	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001551E8	Native_600a_camSetFilter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155210	Native_600b_camSetFilter2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155238	Native_600c_camSetFilterY	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155260	Native_600d_camSetFilterY2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001552C8	Native_600e_camSleepFilter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155288	Native_600f_camResetFilter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155330	Native_6010_camMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155358	Native_6011_camMovePolar	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155380	Native_6012_camMoveCos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001553A8	Native_6013_camMovePolarCos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001553D0	Native_6014_camMoveAcc	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001553F8	Native_6015_camMovePolarAcc	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001554A0	Native_6016_camResetMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155420	Native_6017_camSetInertia	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155440	Native_6018_camSetDirVector	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155460	Native_6019_camResetDirVector	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001554E0	Native_601a_camWait	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155520	Native_601b_camCheck	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155A20	Native_601c_camSetDataPoint	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155B80	Native_601d_camSetDataPointHypot	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155AD0	Native_601e_camSetDataPoint2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155C68	Native_601f_camSetDataPointHypot2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155550	Native_6020_refSetPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155570	Native_6021_refGetPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001555B0	Native_6022_refSetPolar	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001555D8	Native_6023_refSetPolarOffset	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155600	Native_6024_refSetHypot	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155628	Native_6025_refSetHypot2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155650	Native_6026_refSetHypot3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155678	Native_6027_refSetAct	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001556B8	Native_6028_refSetFilter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001556E0	Native_6029_refSetFilter2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155708	Native_602a_refSetFilterY	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155730	Native_602b_refSetFilterY2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155798	Native_602c_refSleepFilter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155758	Native_602d_refResetFilter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155800	Native_602e_refMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155828	Native_602f_refMovePolar	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155850	Native_6030_refMoveCos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155878	Native_6031_refMovePolarCos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001558A0	Native_6032_refMoveAcc	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001558C8	Native_6033_refMovePolarAcc	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155970	Native_6034_refResetMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001558F0	Native_6035_refSetInertia	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155910	Native_6036_refSetDirVector	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155930	Native_6037_refResetDirVector	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001559B0	Native_6038_refWait	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001559F0	Native_6039_refCheck	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00154F30	Native_603a_camSetRoll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00154FB0	Native_603b_camSetScrDpt	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001551C8	Native_603c_camSetAct2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155698	Native_603d_refSetAct2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156070	Native_603e_camSetBtl	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156090	Native_603f_refSetBtl	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001560B0	Native_6040_camSetBtlPolar	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001560D8	Native_6041_refSetBtlPolar	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155D50	Native_6042_refMoveStat	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155DB8	Native_6043_camMoveStat	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156100	Native_6044_camSetBtlPolar2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156128	Native_6045_refSetBtlPolar2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157350	Native_6046_camSetSpline	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157370	Native_6047_refSetSpline	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157390	Native_6048_camStartSpline	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001573D0	Native_6049_camRegSpline	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157410	Native_604a_refStartSpline	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157450	Native_604b_refRegSpline	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156150	Native_604c_camSetChrPolar	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156178	Native_604d_camSetChrPolar2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001563E8	Native_604e_camScrSet	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156528	Native_604f_camScrOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156558	Native_6050_camDrawSet	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156668	Native_6051_camDrawLink	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156608	Native_6052_camScrLink	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001566C8	Native_6053_camScrMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156730	Native_6054_camScrMoveCos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156798	Native_6055_camScrMoveAcc	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156830	Native_6056_camDrawMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156898	Native_6057_camDrawMoveCos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156900	Native_6058_camDrawMoveAcc	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001575D8	Native_6059_refSetSplineFilter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157668	Native_605a_refSetSplineFilter2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157710	Native_605b_camSetSpline2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156BF8	Native_605c_refSetShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156C18	Native_605d_camSetShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156ED8	Native_605e_camSetScreenShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001570A0	Native_605f_refResetShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001570D0	Native_6060_camResetShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157100	Native_6061_camResetScreenShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157168	Native_6062_refWaitShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00157128	Native_6063_camWaitShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001571A8	Native_6064_camWaitScreenShake	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001571D8	Native_6064_camWaitScreenShake_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001561A0	Native_6065_camPriority	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156C38	Native_6066_refSetShakeB	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156C58	Native_6067_camSetShakeB	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156EF8	Native_6068_camSetScreenShakeB	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156C78	Native_6069_refSetShake2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156C98	Native_606a_camSetShake2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156F18	Native_606b_camSetScreenShake2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156CB8	Native_606c_refSetShake2B	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156CD8	Native_606d_camSetShake2B	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156F38	Native_606e_camSetScreenShake2B	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156CF8	Native_606f_refSetShake3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156D18	Native_6070_camSetShake3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156F58	Native_6071_camSetScreenShake3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156D38	Native_6072_refSetShake3B	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156D58	Native_6073_camSetShake3B	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156F78	Native_6074_camSetScreenShake3B	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001564C8	Native_6075_camScrSetCam	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00154F10	Native_6076_camFreeBattle	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155010	Native_6077_camGetRoll_ResultF	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155060	Native_6078_camGetScrDpt	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156998	Native_6079_camScrResetMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001569C8	Native_607a_camDrawResetMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156A80	Native_607b_camScrWait	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156AD0	Native_607b_camScrWait_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001569F8	Native_607c_camDrawWait	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156A48	Native_607c_camDrawWait_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156200	Native_607d_camBlur	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156260	Native_607e_camFocus	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001562C0	Native_607f_camSetFocus	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156340	Native_6080_camRand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156D78	Native_6081_refSetShake4	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156D98	Native_6082_camSetShake4	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156DB8	Native_6083_refSetShake5	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156DD8	Native_6084_camSetShake5	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001550C0	Native_6085_camGetRealPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00155590	Native_6086_refGetRealPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00156368	Native_6087_refReset	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001563A8	Native_6088_camReset	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7998	Native_7000_btlTerminateAction	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6280	Native_7001_btlSetRandPosFlag	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6160	Native_7002_btlExe	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E61D0	Native_7002_btlExe_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8180	Native_7003_btlDirTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E62B0	Native_7004_btlSetDirRate	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6570	Native_7005_btlGetWater	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E81F8	Native_7006_btlDirBasic	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7F58	Native_7007_btlSetMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8070	Native_7008_btlWaitMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6478	Native_700a_btlSetHeight	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA858	Native_700b_btlSetDirectCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ECCB0	Native_700c_btlMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8F58	Native_700d_btlDirPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E89C8	Native_700e_btlSetDamage	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EAE78	Native_7010_btlSearchChr	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6500	Native_7011_btlCameraMode	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E79D8	Native_7012_btlTerminateEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8A20	Native_7013_btlChrSp	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6560	Native_7014_btlGetComNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6580	Native_7015_btlPrint	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7A40	Native_7016_btlTerminateMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEE30	Native_7017_btlSetNormalEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB268	Native_7019_btlGetReCom	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB3B8	Native_701b_btlChangeReCom	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8A90	Native_701c_btlSetMotionLevel	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8AF0	Native_701d_btlGetMotionLevel	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB448	Native_701e_btlCountChr	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8BE0	Native_701f_btlChgWaitMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF3E0	Native_7020_btlCheckStartEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB518	Native_7021_btlGetChrNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E66C0	Native_7022_btlSetFirstAttack	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8480	Native_7023_btlDistTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E66F8	Native_7024_btlGetBtlScene	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EAF80	Native_7025_btlSearchChr2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8B38	Native_7026_btlSetWeak	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8B98	Native_7027_btlGetWeak	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9138	Native_7028_btlSetScale	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED568	Native_702a_btlCheckBtlPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8128	Native_702b_btlCheckMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ECD68	Native_702c_btlSetHoming	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED1A0	Native_702d_btlResetMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E92C0	Native_702e_btlMoveTargetDist	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6778	Native_702f_btlOut	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED1E0	Native_7030_btlGetMoveFlag	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7B98	Native_7031_btlStartMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6350	Native_7033_btlSetEnMapID	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6858	Native_7034_btlComplete	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E68A0	Native_7035_btlGetCompInfo	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9470	Native_7036_btlSetTrans	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB638	Native_7037_btlAddCom	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB6A8	Native_7038_btlDelCom	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7AF0	Native_7039_btlTerminateDeath	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E95C0	Native_703a_btlSetSpeed	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB710	Native_703b_btlSetCommandUse	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E68B0	Native_703c_btlOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6950	Native_703c_btlOff_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6A30	Native_703d_btlOn	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6A40	Native_703e_btlWait_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6C20	Native_703f_camReq	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6CD8	Native_703f_camReq_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF430	Native_7040_btlMagicStart	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF490	Native_7041_btlMagicEnd	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6D18	Native_7042_btlMes	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7140	Native_7043_btlMesWait	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7178	Native_7043_btlMesWait_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E72A0	Native_7044_btlMesClose	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8620	Native_7045_btlDistTargetFrame	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED218	Native_7046_btlSplineStart	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED240	Native_7047_btlSplineRegist	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED2B8	Native_7048_btlSplineRegistPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED338	Native_7049_btlSplineMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED4B0	Native_704a_btlCheckMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E96A0	Native_704b_btlReqMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E97B0	Native_704b_btlReqMotion_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9998	Native_704c_btlWaitReqMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9A08	Native_704c_btlWaitReqMotion_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9628	Native_704d_btlSetDeathLevel	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9630	Native_704e_btlSetDeathPattern	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB7E8	Native_704f_btlSetEventChrFlag	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBA30	Native_7050_btlResetParam	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBAA0	Native_7050_btlResetParam_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF4B0	Native_7051_btlWaitNormalEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9AA0	Native_7052_btlChrLink	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ECD10	Native_7053_btlMoveJump	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9BA8	Native_7054_btlSetChrPosElem	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E63B0	Native_7055_btlSetBodyHit	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E72D0	Native_7056_btlSetSpecialBattle	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8318	Native_7057_btlDirMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9C98	Native_7058_btlCheckMotionNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9320	Native_7059_btlMoveTargetDist2D	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA980	Native_705a_btlSetAbsCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE670	Native_705b_btlGetCamWidth	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE6E8	Native_705c_btlGetCamHeight	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF358	Native_705d_btlSetBindEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF3B8	Native_705e_btlResetBindEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6650	Native_705f_btlPrintF	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF710	Native_7060_btlSetStatEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF748	Native_7061_btlClearStatEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF010	Native_7062_btlSetHitEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF5E0	Native_7063_btlWaitHitEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED818	Native_7064_btlVoiceStandby	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED850	Native_7064_btlVoiceStandby_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED898	Native_7064_btlVoiceStandby_Result	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED8C0	Native_7065_btlVoiceStart_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED908	Native_7065_btlVoiceStart_Result	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED928	Native_7066_btlVoiceStop	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED948	Native_7067_btlGetVoiceStatus	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED968	Native_7068_btlVoiceSync_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB1C0	Native_7069_btlSearchChrCamera	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBAC0	Native_706a_btlCheckTargetOwn	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9D40	Native_706b_btlSetModelHide	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED990	Native_706c_btlSoundEffectNormal	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDAA8	Native_706d_btlSoundStreamNormal	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDB08	Native_706d_btlSoundStreamNormal_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDB50	Native_706d_btlSoundStreamNormal_Result	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDBD0	Native_706e_btlReqVoice	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDCB8	Native_706e_btlReqVoice_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7F78	Native_706f_btlSetMotion2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E72F8	Native_7070_btlStatusOn	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7318	Native_7071_btlStatusOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6F08	Native_7072_btlmes2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9DF0	Native_7073_btlAttachWeapon	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9EA0	Native_7074_btlDetachWeapon	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E97D0	Native_7075_btlReqWeaponMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E98F8	Native_7075_btlReqWeaponMotion_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED3E8	Native_7076_btlBallSplineMove	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E88E0	Native_7077_btlDistTargetFrameBall	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E73A8	Native_7079_btlResetWeapon	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9EE8	Native_707a_btlGetCalcResult	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDD48	Native_707b_btlSoundEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDCD8	Native_707c_btlWaitSound	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE248	Native_707d_btlSetDebug	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE438	Native_707e_btlGetDebug	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED650	Native_707f_btlSetBtlPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA000	Native_7080_btlChangeAuron	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6C08	Native_7081_btlWaitExe_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEEC8	Native_7082_btlSetFreeEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEF38	Native_7083_btlSetAfterImage	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEFE0	Native_7084_btlResetAfterImage	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ECCD8	Native_7085_btlMoveAttack	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA048	Native_7086_btlUseChrMpLimit	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDEE0	Native_7087_btlSoundEffectFade	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDF88	Native_7088_btlRegSoundEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE120	Native_7089_btlRegSoundEffectFade	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E61D8	Native_708a_btlInitEncount	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6200	Native_708b_btlGetEncount	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6228	Native_708c_btlSetEncount	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBB40	Native_708d_btlGetLastActionChr	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED5B0	Native_708e_btlCheckBtlPos2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9050	Native_708f_btlDirPosBasic	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF080	Native_7090_btlSetCriticalEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBB60	Native_7091_btlChangeChrName	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED6B8	Native_7092_btlGetGroundDist	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED748	Native_7093_btlCheckDirFlag	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9510	Native_7094_btlSetTransVisible	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED798	Native_7095_btlGetMoveFrameRest	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBD20	Native_7096_btlGetReflect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6970	Native_7097_btlOff2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6A10	Native_7097_btlOff2_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA070	Native_7098_btlCheckDefenseMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7438	Native_7099_btlSetCursorType	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA0B8	Native_709a_btlCheckPoison	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE870	Native_709b_btlGetChrPosY	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE9E8	Native_709c_btlGetTargetDir	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E80E0	Native_709d_btlWaitMotion_avoid	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA138	Native_709e_btlSetMotionSignal	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEAF0	Native_709f_btlGetChrTargetDir	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7460	Native_70a0_btlSetUpVectorFlag	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB580	Native_70a1_btlGetChrNum2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E74A8	Native_70a2_btlMotionRead	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E74D8	Native_70a2_btlMotionRead_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7F98	Native_70a3_btlSetMotionAbs	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E74F0	Native_70a4_btlMotionDispose	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7510	Native_70a5_btlSetMapCenter	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E75D8	Native_70a6_btlSetEscape	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EACB0	Native_70a7_btlGetMotionData	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E71D8	Native_70a9_btlmeswait_voice	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7210	Native_70a9_btlmeswait_voice_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE650	Native_70ad_btlCheckWakkaWeapon	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBB50	Native_70ae_btlGetLastDeathChr	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7628	Native_70af_btlGetVoiceFlag	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8700	Native_70b0_btlDistTargetFrame2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E65E8	Native_70b1_btlPrintSp	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE1C8	Native_70b3_btlVoiceSet	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7338	Native_70b4_btlFadeOutWeapon	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA0F8	Native_70b5_btlResetMotionSpeed	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8838	Native_70b6_btlDistTargetFrameSpd	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7000	Native_70b7_btlmesa	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7600	Native_70b8_btlSetSkipMode	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE780	Native_70b9_btlGetCamWidth2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE7F8	Native_70ba_btlGetCamHeight2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ED130	Native_70bb_btlMoveLeave	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF4E8	Native_70bc_btlWaitNomEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF548	Native_70bc_btlWaitNomEff_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF618	Native_70bd_btlWaitHitEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF678	Native_70bd_btlWaitHitEff_Poll	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEC60	Native_70be_btlGetChrDir	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E91F8	Native_70bf_btlSetBindScale	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9268	Native_70c0_btlGetHeight	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8550	Native_70c1_btlDistTarget2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE8E0	Native_70c2_btlGetTargetDirH	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEBB8	Native_70c3_btlGetChrTargetDir2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE590	Native_70c4_btlEquipWakkaWeapon	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBD30	Native_70c5_btlCheckRetBtlPos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EED00	Native_70c6_btlGetCameraBuffer	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EED28	Native_70c7_btlGetCameraBufferFloat	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDDD0	Native_70c8_btlSoundEffect2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EDE58	Native_70c9_btlSoundEffect3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE010	Native_70ca_btlRegSoundEffect2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE098	Native_70cb_btlRegSoundEffect3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBD40	Native_70cc_btlSetOwnTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBDB0	Native_70cd_btlAddOwnTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBE30	Native_70ce_btlSubOwnTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EE238	Native_70cf_btlGetReverbe	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6530	Native_70d0_btlSetCameraSelectMode	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF580	Native_70d1_btlGetNomEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF6B0	Native_70d2_btlGetHitEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF0D0	Native_70d3_btlSetNomEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF2C0	Native_70d4_btlSetHitEff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBEB0	Native_70d5_btlSetSummoner	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBF18	Native_70d6_btlGetAssumeDamage	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA1D8	Native_70d7_btlSetDamageMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA318	Native_70d8_btlSetAnimaChainOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA350	Native_70d9_btlExeAnimaChainOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E66E8	Native_70da_btlGetFirstAttack	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA340	Native_70db_btlGetAnimaChainOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EBC40	Native_70dc_btlChangeChrNameID	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7848	Native_70dd_btlSetDebugCount	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7648	Native_70de_btlGetSubTitle	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E6718	Native_70df_btlCheckBtlScene	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC020	Native_70e0_btlGetReaction	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC0B0	Native_70e1_btlGetNormalAttack	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA288	Native_70e2_btlSetTexAnime	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E77B8	Native_70e3_btlGetEffectMemory	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9F68	Native_70e4_btlGetCalcResultLimit	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF190	Native_70e5_btlSetNomEffReg	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF228	Native_70e6_btlSetHitEffReg	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC118	Native_70e7_btlSetRandomTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7668	Native_70e8_btlGetGold	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7688	Native_70e9_btlGetYoujinboType	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E76A8	Native_70ea_btlSetYoujinboType	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7798	Native_70eb_btlGetYoujinboRandom	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC328	Native_70ec_btlGetItemNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC350	Native_70ed_btlGetItem	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E76E0	Native_70ee_btlGetYoujinboCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF780	Native_70ef_btlSetEffSignal	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EED50	Native_70f0_btlGetCameraCount	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC3A8	Native_70f1_btlCommandClear	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC410	Native_70f2_btlCommandSet	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC658	Native_70f3_btlCheckMegasRandom	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC2B8	Native_70f4_btlGetCommandTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC4A8	Native_70f5_btlCheckUseCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC6E8	Native_70f6_btlInitCommandBuffer	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC700	Native_70f7_btlSetCommandBuffer	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC758	Native_70f8_btlGetCommandBuffer	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EB100	Native_70f9_btlSearchChr3	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC6B0	Native_70fa_btlSetMegasRandomCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC7A0	Native_70fb_btlGetCommandTargetSearch	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC6D8	Native_70fc_btlGetMegasRandomCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC8A8	Native_70fd_btlSetUpLimit	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC950	Native_70fe_btlSetUpLimit2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ECA08	Native_70ff_btlSetDeltaTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E9A38	Native_7100_btlCheckReqMotion	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7838	Native_7101_btlGetFullCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA3A0	Native_7102_btlFaseTarget	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA460	Native_7103_btlFaseTargetXYZ	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF800	Native_7104_btlSetCommandEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF878	Native_7105_btlWaitStone	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EC558	Native_7106_btlCheckGetCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E90A0	Native_7107_btlDirPosBasic2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8288	Native_7108_btlDirBasic2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001ECA38	Native_7109_btlSetAppear	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA508	Native_710a_btlSetSummonTiming	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA520	Native_710b_btlWaitSummonTiming	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7B40	Native_710c_btlTerminateStone	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA558	Native_710d_btlDefensePosOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EED60	Native_710e_btlGetWakkaLimitSkill	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEDA8	Native_710f_btlGetWakkaLimitNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA598	Native_7110_btlMouseOn	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA698	Native_7111_btlMouseOff	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E83B8	Native_7112_btlDirMove2	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7870	Native_7113_btlMonsterFarm	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E7888	Native_7114_btlSphereMonitor	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E8458	Native_7115_btlDirResetLeave	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EF8B0	Native_7116_btlSetSummonDefenseEffect	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EAA28	Native_7117_btlSetDeathCommand	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E78A0	Native_7118_btlSetSummonGameOver	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E78C8	Native_7119_btlSetCounterFlag	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA718	Native_711a_btlSetWind	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EEDF8	Native_711b_btlSetCameraStandard	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001E78F0	Native_711c_btlSetGameOverEffNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_001EA7E0	Native_711d_btlSetShadowHeight	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_0018D4C0	Native_800a_mpfpbindpos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code

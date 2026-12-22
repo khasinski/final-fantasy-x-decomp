@@ -97,7 +97,7 @@ void MsCalcCursorPos(void)
         }
         chr = c->chr;
         if (chr != 0) {
-            Ch_OptposGet(chr, c->fAB9, pos50);
+            Ch_OptposGet(chr, c->cursorElement, pos50);
         } else {
             MsGetChrCenterPos(i, pos50);
         }
@@ -111,7 +111,7 @@ void MsCalcCursorPos(void)
         c->cursor.x = x;
         c->cursor.y = y;
         {
-            u8 opt = c->f102;
+            u8 opt = c->numberPrintElement;
             if (opt == 0xFF || chr == 0) {
                 func_001B69D0(i, pos40);
             } else {
@@ -119,7 +119,7 @@ void MsCalcCursorPos(void)
             }
         }
         {
-            float h = c->f1A8;
+            float h = c->damageNumberPos;
             MMI_COPY_VEC_T0(pos50, pos40);
             pos50[1] -= h;
         }

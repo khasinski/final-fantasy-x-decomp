@@ -495,25 +495,25 @@ typedef struct BattleActionData {
     /* 0x19 */ u8 commandOwner;
     /* 0x1A */ u16 targeting;
     /* 0x1C */ u32 flags;
-    /* 0x20 */ u16 flags20;
+    /* 0x20 */ u16 attackFlags; /* 0-1 physical/magical, 2 can crit, 3 weapon crit, 4 heals, 5 cures status, 6 9999 limit, 7 99999 limit, 8 steals gil */
     /* 0x22 */ u8 menuTargetFlags;
     /* 0x23 */ u8 damageFlags;
-    /* 0x24 */ u8 b24;
+    /* 0x24 */ u8 ctbRank; /* turn delay class (MsGetNextCTB), 3 by default */
     /* 0x25 */ u8 mpCost;
     /* 0x26 */ u8 overdriveCost;
-    /* 0x27 */ u8 b27;
+    /* 0x27 */ u8 critBonus;
     /* 0x28 */ u8 damageFormula;
     /* 0x29 */ u8 accuracy;
     /* 0x2A */ u8 power;
-    /* 0x2B */ u8 b2B;
-    /* 0x2C */ u8 b2C;
-    /* 0x2D */ u8 b2D;
+    /* 0x2B */ u8 hitCount;
+    /* 0x2C */ u8 shatterChance; /* percent, petrified target */
+    /* 0x2D */ u8 elements;
     /* 0x2E */ BattleStatusRates status;
     /* 0x54 */ u16 statusMask;
     /* 0x56 */ u16 statMask;
-    /* 0x58 */ u8 b58;
+    /* 0x58 */ u8 overdriveKind;
     /* 0x59 */ u8 statIncrement;
-    /* 0x5A */ u8 b5A;
+    /* 0x5A */ u8 specialBuffs;
     /* 0x5B */ u8 pad5B;
 } BattleActionData;
 
