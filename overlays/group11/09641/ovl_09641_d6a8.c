@@ -1,3 +1,4 @@
+#include "ego.h"
 #include "vu0.h"
 #include "ovl_resident.h"
 
@@ -14,14 +15,14 @@ typedef struct {
     u32 set;
 } Arg1120_09641_d6a8;
 
-typedef struct Node1168_09641_d6a8 Node1168_09641_d6a8;
-struct Node1168_09641_d6a8 {
-    void *vtbl;
-    Node1168_09641_d6a8 *prev;
-    Node1168_09641_d6a8 *next;
-    Node1168_09641_d6a8 *tail;
-    Node1168_09641_d6a8 *head;
-    Node1168_09641_d6a8 *parent;
+typedef struct EgoCam EgoCam;
+struct EgoCam {
+    EgoClass *klass;
+    EgoCam *prev;
+    EgoCam *next;
+    EgoCam *tail;
+    EgoCam *head;
+    EgoCam *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
@@ -51,12 +52,12 @@ struct Node1168_09641_d6a8 {
 };
 
 typedef struct {
-    Node1168_09641_d6a8 *node;
-    Node1168_09641_d6a8 *parent;
+    EgoCam *node;
+    EgoCam *parent;
     float f08;
 } Arg1168;
 
-extern u8 g_vtable_1168[];
+extern EgoClass g_vtable_1168; /* EgoCam */
 extern int func_001CEA70(int, int, int);
 extern void func_001D9F08(int);
 extern int func_001A9DB8(s32, int);
@@ -88,12 +89,12 @@ void func_01B11120(Arg1120_09641_d6a8 *a)
 
 int func_01B11168(Arg1168 *a)
 {
-    Node1168_09641_d6a8 *n = a->node;
-    Node1168_09641_d6a8 *p = a->parent;
+    EgoCam *n = a->node;
+    EgoCam *p = a->parent;
     u8 *v;
     float f;
 
-    n->vtbl = g_vtable_1168;
+    n->klass = &g_vtable_1168;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;

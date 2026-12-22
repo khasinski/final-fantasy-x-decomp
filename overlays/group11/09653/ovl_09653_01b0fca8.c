@@ -1,7 +1,7 @@
-#include "common.h"
+#include "ego.h"
 
 typedef struct NodeFCA8 {
-    void *vtbl;
+    EgoClass *klass;
     struct NodeFCA8 *prev;
     struct NodeFCA8 *next;
     struct NodeFCA8 *tail;

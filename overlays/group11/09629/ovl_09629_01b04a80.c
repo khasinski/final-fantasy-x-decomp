@@ -1,19 +1,14 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 
 typedef struct Ctx4A80 Ctx4A80;
 
-typedef struct Vtbl4A80 {
-    u8 pad00[0x1C];
-    void (*fn1C)(Ctx4A80 *);
-} Vtbl4A80;
-
-typedef struct Node4A80 {
-    Vtbl4A80 *vtable;   /* 0x00 */
+typedef struct EgoChrOvr {
+    EgoClass *klass;   /* 0x00 */
     u8 pad04[0x4];
-    struct Node4A80 *next;  /* 0x08 */
+    struct EgoChrOvr *next;  /* 0x08 */
     u8 pad0C[0x4];
-    struct Node4A80 *child; /* 0x10 */
+    struct EgoChrOvr *child; /* 0x10 */
     u8 pad14[0x6];
     u8 b1A;             /* 0x1A */
     u8 pad1B[0x51];
@@ -28,10 +23,10 @@ typedef struct Node4A80 {
     u16 hA4;            /* 0xA4 */
     u8 padA6[0x4];
     s16 hAA;            /* 0xAA */
-} Node4A80;
+} EgoChrOvr;
 
 struct Ctx4A80 {
-    Node4A80 *cur;      /* 0x00 */
+    EgoChrOvr *cur;      /* 0x00 */
     u8 b04;             /* 0x04 */
     u8 b05;             /* 0x05 */
 };
@@ -74,8 +69,8 @@ void ovl_09629_01b04a80(Ctx4A80 *a0)
     DrawParam4A80 param;    /* sp+0x50 */
     void *msg1;             /* sp+0xC0 */
     void *msg2;             /* sp+0xC4 */
-    Node4A80 *s2 = a0->cur;
-    Node4A80 *s0;
+    EgoChrOvr *s2 = a0->cur;
+    EgoChrOvr *s0;
 
     if (s2->b1A == a0->b05) {
         a0->b04 = 0;
@@ -84,7 +79,7 @@ void ovl_09629_01b04a80(Ctx4A80 *a0)
         while (s0 != s2) {
             a0->cur = s0;
             s0 = s0->next;
-            a0->cur->vtable->fn1C(a0);
+            a0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
         }
         a0->cur = s2;
         s2->b1A = a0->b05;
@@ -96,7 +91,7 @@ void ovl_09629_01b04a80(Ctx4A80 *a0)
     }
 
     {
-        Node4A80 *s1 = a0->cur;
+        EgoChrOvr *s1 = a0->cur;
         if (s1->hAA-- > 0) {
             return;
         }

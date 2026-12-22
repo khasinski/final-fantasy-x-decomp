@@ -1,13 +1,13 @@
-#include "common.h"
+#include "ego.h"
 #include "ovl_resident.h"
 
-typedef struct NodeD0D8 {
-    void *vtable;           /* 0x00 */
-    struct NodeD0D8 *prev;  /* 0x04 */
-    struct NodeD0D8 *next;  /* 0x08 */
-    struct NodeD0D8 *tail;  /* 0x0C */
-    struct NodeD0D8 *head;  /* 0x10 */
-    struct NodeD0D8 *parent;/* 0x14 */
+typedef struct EgoChrOvr {
+    EgoClass *klass;           /* 0x00 */
+    struct EgoChrOvr *prev;  /* 0x04 */
+    struct EgoChrOvr *next;  /* 0x08 */
+    struct EgoChrOvr *tail;  /* 0x0C */
+    struct EgoChrOvr *head;  /* 0x10 */
+    struct EgoChrOvr *parent;/* 0x14 */
     u16 count;              /* 0x18 */
     u8 flag1A;              /* 0x1A */
     u8 flag1B;              /* 0x1B */
@@ -28,24 +28,24 @@ typedef struct NodeD0D8 {
     u16 fA6;                /* 0xA6 */
     u16 fA8;                /* 0xA8 */
     u16 fAA;                /* 0xAA */
-} NodeD0D8;
+} EgoChrOvr;
 
 typedef struct ArgD0D8 {
-    NodeD0D8 *node;
-    NodeD0D8 *parent;
+    EgoChrOvr *node;
+    EgoChrOvr *parent;
     void *f8;
     void *fC;
     void *f10;
 } ArgD0D8;
 
-extern u8 D_01B0A770[];
+extern EgoClass D_01B0A770; /* EgoChrOvr */
 
 void func_01B0D0D8(ArgD0D8 *a0)
 {
-    NodeD0D8 *s0 = a0->node;
-    NodeD0D8 *parent = a0->parent;
+    EgoChrOvr *s0 = a0->node;
+    EgoChrOvr *parent = a0->parent;
 
-    s0->vtable = D_01B0A770;
+    s0->klass = &D_01B0A770;
     s0->flag1A = 0xFF;
     s0->head = s0;
     s0->tail = s0;

@@ -1,14 +1,9 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 struct CtxF148;
 
-typedef struct {
-    u8 pad0[0x1C];
-    void (*update)(struct CtxF148 *);
-} VtblF148;
-
 typedef struct NodeF148 {
-    VtblF148 *vtbl;
+    EgoClass *klass;
     struct NodeF148 *prev;
     struct NodeF148 *next;
     struct NodeF148 *tail;
@@ -58,7 +53,7 @@ void ovl_09653_01b0f148(CtxF148 *a0) {
         while (s0 != s2) {
             a0->node = s0;
             s0 = s0->next;
-            a0->node->vtbl->update(a0);
+            a0->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
         }
         a0->node = s2;
         s2->flag_1a = a0->tick;
@@ -70,12 +65,12 @@ void ovl_09653_01b0f148(CtxF148 *a0) {
         NodeF148 *n1 = s0->f40;
         sub1.tick = a0->tick;
         sub1.node = n1;
-        n1->vtbl->update(&sub1);
+        n1->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub1);
         if (s0->f44 != 0) {
             NodeF148 *n2 = s0->f44;
             sub2.node = n2;
             sub2.tick = a0->tick;
-            n2->vtbl->update(&sub2);
+            n2->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub2);
             s0->f3C = &s0->f44->f20;
         } else {
             s0->f3C = 0;

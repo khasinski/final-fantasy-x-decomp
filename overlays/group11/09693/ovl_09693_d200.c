@@ -1,21 +1,16 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 #include "externs.h"
 
-typedef struct NodeD200 NodeD200;
+typedef struct EgoChrOvr EgoChrOvr;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*fn1C)(void *);
-} VtblD200;
-
-struct NodeD200 {
-    VtblD200 *vtbl;
-    NodeD200 *prev;
-    NodeD200 *next;
-    NodeD200 *tail;
-    NodeD200 *head;
-    NodeD200 *parent;
+struct EgoChrOvr {
+    EgoClass *klass;
+    EgoChrOvr *prev;
+    EgoChrOvr *next;
+    EgoChrOvr *tail;
+    EgoChrOvr *head;
+    EgoChrOvr *parent;
     u16 nchild;
     u8 b1A;
     u8 b1B;
@@ -36,7 +31,7 @@ struct NodeD200 {
 };
 
 typedef struct {
-    NodeD200 *node;
+    EgoChrOvr *node;
     u8 flag4;
     u8 stamp5;
 } CtxD200;
@@ -76,17 +71,17 @@ void func_01B0D200(CtxD200 *s1) {
     PktD200 pkt;
     void *mC0[1];
     void *mC4[1];
-    NodeD200 *s2 = s1->node;
+    EgoChrOvr *s2 = s1->node;
     (void)pad40;
 
     if (s2->b1A == s1->stamp5) {
         s1->flag4 = 0;
     } else {
-        NodeD200 *s0 = s2->head;
+        EgoChrOvr *s0 = s2->head;
         while (s0 != s2) {
             s1->node = s0;
             s0 = s0->next;
-            s1->node->vtbl->fn1C(s1);
+            s1->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)s1);
         }
         s1->node = s2;
         s2->b1A = s1->stamp5;
@@ -94,7 +89,7 @@ void func_01B0D200(CtxD200 *s1) {
     }
 
     if (s1->flag4 & 1) {
-        NodeD200 *n = s1->node;
+        EgoChrOvr *n = s1->node;
         if (n->hAA-- <= 0) {
             if (*((u8 *)&n->w78 + 3) != 0) {
                 pkt.w00 = 0x1C;

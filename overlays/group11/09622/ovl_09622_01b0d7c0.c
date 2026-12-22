@@ -1,20 +1,15 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 #include "ovl_resident.h"
-typedef struct NodeD7C0 NodeD7C0;
+typedef struct EgoThCst EgoThCst;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*fn1C)(void *);
-} VtblD7C0;
-
-struct NodeD7C0 {
-    VtblD7C0 *vtbl;
-    NodeD7C0 *prev;
-    NodeD7C0 *next;
-    NodeD7C0 *tail;
-    NodeD7C0 *head;
-    NodeD7C0 *parent;
+struct EgoThCst {
+    EgoClass *klass;
+    EgoThCst *prev;
+    EgoThCst *next;
+    EgoThCst *tail;
+    EgoThCst *head;
+    EgoThCst *parent;
     u16 nchild;
     u8 b1A;
     u8 b1B;
@@ -30,7 +25,7 @@ struct NodeD7C0 {
 };
 
 typedef struct {
-    NodeD7C0 *node;
+    EgoThCst *node;
     u8 flag4;
     u8 stamp5;
 } CtxD7C0;
@@ -54,17 +49,17 @@ void func_01B0D7C0(CtxD7C0 *s1) {
     void *p50[6];
     float sp70[2] = { 1.0f, 13.0f / 12.0f };
     void *m80[3];
-    NodeD7C0 *s2 = s1->node;
+    EgoThCst *s2 = s1->node;
     (void)pad00;
 
     if (s2->b1A == s1->stamp5) {
         s1->flag4 = 0;
     } else {
-        NodeD7C0 *s0 = s2->head;
+        EgoThCst *s0 = s2->head;
         while (s0 != s2) {
             s1->node = s0;
             s0 = s0->next;
-            s1->node->vtbl->fn1C(s1);
+            s1->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)s1);
         }
         s1->node = s2;
         s2->b1A = s1->stamp5;
@@ -74,7 +69,7 @@ void func_01B0D7C0(CtxD7C0 *s1) {
     {
         register u8 *sp_p1 __asm__("$29") = (u8 *)pad00; /* DEBT(REG): pin to match ee-gcc register allocation */
         if (s1->flag4 & 1) {
-            NodeD7C0 *s0 = s1->node;
+            EgoThCst *s0 = s1->node;
             func_002DD068(sp_p1 + 0x40, s0->p48 + 0xC0, -1.0f);
             {
                 sp_p1 = (u8 *)pad00;

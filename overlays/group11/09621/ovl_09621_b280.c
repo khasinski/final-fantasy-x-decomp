@@ -1,25 +1,13 @@
-#include "common.h"
+#include "p6_attach.h"
 
 #include "ovl_resident.h"
-extern u8 D_01B05110[];
+extern EgoClass D_01B05110; /* EgoMovMat */
 extern u8 D_01B008E0[];
 extern u8 D_01B00930[];
 
-typedef struct Node_09621 {
-    void *unk00;
-    struct Node_09621 *unk04;
-    struct Node_09621 *unk08;
-    struct Node_09621 *unk0C;
-    struct Node_09621 *unk10;
-    struct Node_09621 *unk14;
-    u16 unk18;
-    u8 unk1A;
-    u8 unk1B;
-} Node_09621;
-
 typedef struct {
     u8 *unk00;
-    Node_09621 *unk04;
+    EgoNode *unk04;
     void *unk08;
     void *unk0C;
     void *unk10;
@@ -28,27 +16,10 @@ typedef struct {
 
 void func_01B0B280(ArgB280 *a0) {
     u8 *s1 = a0->unk00;
-    Node_09621 *parent = a0->unk04;
-    Node_09621 *node = (Node_09621 *)s1;
+    EgoNode *parent = a0->unk04;
+    EgoNode *node = (EgoNode *)s1;
 
-    node->unk00 = D_01B05110;
-    node->unk1A = 0xFF;
-    node->unk10 = node;
-    node->unk0C = node;
-    node->unk14 = parent;
-    node->unk1B = 0;
-
-    if (parent != 0) {
-        node->unk04 = parent;
-        node->unk08 = parent->unk10;
-        if (parent->unk10 == parent) {
-            parent->unk0C = node;
-        } else {
-            parent->unk10->unk04 = node;
-        }
-        parent->unk10 = node;
-        parent->unk18++;
-    }
+    EgoAttachNode(node, parent, &D_01B05110);
 
     {
         void *a3 = a0->unk0C;

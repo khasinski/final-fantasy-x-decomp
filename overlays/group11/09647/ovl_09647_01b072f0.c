@@ -1,30 +1,30 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node72F0 {
-    void *vtbl;
-    struct Node72F0 *prev;
-    struct Node72F0 *next;
-    struct Node72F0 *tail;
-    struct Node72F0 *head;
-    struct Node72F0 *parent;
+typedef struct EgdBlur {
+    EgoClass *klass;
+    struct EgdBlur *prev;
+    struct EgdBlur *next;
+    struct EgdBlur *tail;
+    struct EgdBlur *head;
+    struct EgdBlur *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
-} Node72F0;
+} EgdBlur;
 
 typedef struct {
-    Node72F0 *node;
-    Node72F0 *parent;
+    EgdBlur *node;
+    EgdBlur *parent;
 } Arg72F0;
 
-extern u8 g_vt_72f0[];
+extern EgoClass g_vt_72f0; /* EgdBlur */
 
 void func_01B072F0(Arg72F0 *a0)
 {
-    Node72F0 *n = a0->node;
-    Node72F0 *p = a0->parent;
+    EgdBlur *n = a0->node;
+    EgdBlur *p = a0->parent;
 
-    n->vtbl = g_vt_72f0;
+    n->klass = &g_vt_72f0;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;
