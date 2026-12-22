@@ -11,7 +11,7 @@ typedef Vec Matrix[4];
 #include "../../textured_mesh_geometry.h"
 
 extern void *func_002DB6D8(int);
-extern void func_002DBA28(void *, u32);
+extern void func_002DBA28(void *, void *);
 extern u64 *op_oef2_a_get(void *, int, int);
 extern char D_01B167A0[];
 extern void func_01B0A440(Matrix, Matrix);
@@ -158,7 +158,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     p = (Qword *)0x70000030;
     p->d[0] = tex0;
     p->d[1] = 6;
-    func_002DBA28(ch, 0xF0000000);
+    func_002DBA28(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     color[0] = 128;
@@ -173,7 +173,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
         row2 = model[2];
         origin = model[3];
         next = bank + 1;
-        p = (Qword *)((bank & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (bank & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
         p->q = 0;
         p->w[0] = 0x700001A4;
         p++;
@@ -258,6 +258,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
         tri = (Triangle *)(grp + 1);
         if (grp->kind == 16) {
             for (j = 0; j < grp->count; j++, tri++) {
+                /* DEBT(ORDER): pointer indexing (&projected[tri->vertex[k]]) flips addu operand order with sll. */
                 FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected, tri->vertex[1] * 16 + (u32)projected,
                             tri->vertex[2] * 16 + (u32)projected);
                 if (normal[2] > 0.0f) {
@@ -278,10 +279,10 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
                 p += 10;
                 if (++cnt >= 20) {
                     func_002DA610(0, 0);
-                    func_002DBA28(ch, (u32)pkt | 0x80000000);
+                    func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
                     cnt = 0;
                     info ^= 1;
-                    p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
+                    p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
                     pkt = p;
                     p->q = 0;
                     p->w[0] = 0x700001A4;
@@ -294,9 +295,9 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
             pkt->w[0] = (cnt * 21) | 0x70000000;
             cnt = 0;
             func_002DA610(0, 0);
-            func_002DBA28(ch, (u32)pkt | 0x80000000);
+            func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
             info ^= 1;
-            p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
+            p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
             pkt = p;
             p->q = 0;
             p->w[0] = 0x700001A4;
