@@ -176,29 +176,29 @@ typedef struct { void *a0; void *a1; void *a2; void *a3; void *a4; void *a5; } M
 
 static inline void call_14ca8_1(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
     Msg6 m;
-    u32 r4;
-    register u32 r3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
+    u8 *r4;
+    register u8 *r3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
     register Msg6 *p __asm__("$2"); /* DEBT(REG): pin to match ee-gcc allocation */
     (void)a0; (void)a2;
-    r4 = 0x01B00000;
-    r3 = 0x01B00000;
+    r4 = (u8 *)0x01B00000;
+    r3 = (u8 *)0x01B00000;
     __asm__ volatile("" : "+r"(r4), "+r"(r3)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     r4 += 0x5600;
     m.a3 = a3;
     p = &m;
     __asm__("" :  : "r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    m.a0 = (void *)r4;
+    m.a0 = r4;
     r3 += 0x0D30;
-    r4 = (u32)p;
+    r4 = (u8 *)p;
     __asm__ volatile("" : "+r"(r4)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-    p->a2 = (void *)r3;
-    r3 = 0x01B00000;
+    p->a2 = r3;
+    r3 = (u8 *)0x01B00000;
     __asm__ volatile("" : "+r"(r3)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     m.a4 = a4;
     r3 += 0x0CD0;
     p->a1 = a1;
-    p->a5 = (void *)r3;
-    func_01B14CA8((void *)r4);
+    p->a5 = r3;
+    func_01B14CA8(r4);
 }
 
 static inline void call_14ca8_2(RotObj_09641_b828 *s0, void *a0, void *a1, void *a2, void *a3, void *a4, void *a5) {
@@ -440,36 +440,36 @@ void func_01B0B828(ArgB828 *arg)
                 {
                     float f1;
                     float f0;
-                    u32 v1_hi;
-                    register u32 r3_ __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
+                    u8 *v1_hi;
+                    register u8 *r3_ __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
                     call_13488_v2(p5060, D_01B00F90);
                     f1 = -7.0f;
                     f0 = -10.0f;
                     __asm__("" : "+f"(f1), "+f"(f0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    v1_hi = 0x01B00000;
+                    v1_hi = (u8 *)0x01B00000;
                     p5060->x = f1;
                     p5060->y = f0;
                     __asm__ volatile("" : "+r"(v1_hi)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                     r3_ = v1_hi + 0x51E0;
                     p5060->z = m70_900;
-                    call_13ff0_p((void *)r3_, D_01B00F90);
+                    call_13ff0_p(r3_, D_01B00F90);
                     {
                         Msg6 m;
                         Msg6 *p = &m;
-                        register u32 r4 __asm__("$4"); /* DEBT(REG): pin to match ee-gcc allocation */
-                        u32 r2;
+                        register u8 *r4 __asm__("$4"); /* DEBT(REG): pin to match ee-gcc allocation */
+                        u8 *r2;
                         Msg6 *a0r;
-                        r4 = 0x01B00000;
-                        r2 = 0x01B00000;
+                        r4 = (u8 *)0x01B00000;
+                        r2 = (u8 *)0x01B00000;
                         __asm__ volatile("" : "+r"(r4), "+r"(r2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         r4 += 0x5060;
                         r2 += 0x0CD0;
-                        m.a3 = (void *)r4;
-                        r3_ = 0x01B00000;
+                        m.a3 = r4;
+                        r3_ = (u8 *)0x01B00000;
                         __asm__("" : "+r"(r3_)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        *(void * volatile *)&p->a5 = (void *)r2;
+                        *(void * volatile *)&p->a5 = r2;
                         r3_ += 0x51E0;
-                        r2 = 0x01B00000;
+                        r2 = (u8 *)0x01B00000;
                         __asm__("" : "+r"(r3_), "+r"(r2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         *(volatile s32 *)&((RotObj_09641_b828 *)r3_)->x = 0;
                         *(volatile s32 *)&((RotObj_09641_b828 *)r3_)->y = 0;
@@ -478,15 +478,15 @@ void func_01B0B828(ArgB828 *arg)
                         *(volatile s32 *)&((RotObj_09641_b828 *)r3_)->z = 0;
                         a0r = p;
                         __asm__ volatile("" : "+r"(a0r)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                        m.a0 = (void *)r2;
-                        r3_ = 0x01B00000;
-                        r2 = 0x01B00000;
+                        m.a0 = r2;
+                        r3_ = (u8 *)0x01B00000;
+                        r2 = (u8 *)0x01B00000;
                         __asm__("" : "+r"(r3_), "+r"(r2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         p->a1 = D_01B00F90;
                         r3_ += 0x5600;
                         r2 += 0x51E0;
-                        m.a2 = (void *)r3_;
-                        m.a4 = (void *)r2;
+                        m.a2 = r3_;
+                        m.a4 = r2;
                         func_01B14CA8(a0r);
                     }
                 }
