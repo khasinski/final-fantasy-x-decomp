@@ -47,6 +47,11 @@ typedef struct {
     Arc arcs[1];
 } ArcList;
 
+typedef union {
+    u8 *p;
+    u32 u;
+} ArcBufPtr; /* DEBT(TYPE): alias-set-0 union keeps buf->cur/start from reordering past *(u32 *)p |= 0x8000 and list->count */
+
 typedef struct {
     u8 data[0x1000];
     s32 alpha, alpha_step, pad1008, pad100C, angle_step, segments;
@@ -54,7 +59,7 @@ typedef struct {
     u32 pad1020, total_vertices, pad1028, pad102C;
     u32 diff;
     u8 pad1034[12];
-    u32 start, cur, last;
+    ArcBufPtr start, cur, last;
     u8 pad104C[0xB4];
     u_long128 point_tag, strip_tag;
 } ArcBuffer;
@@ -188,10 +193,10 @@ extern u32 func_002DA610(s32, s32);
 
 /* Finalize the GIF packet and submit its DMA chain. Full buffers alternate between scratch pages. */
 #define FLUSH_ARCS(swap_buffers) { \
-    p = buf->last; \
+    p = buf->last.p; \
     *(u32 *)p |= 0x8000; \
-    p = buf->start; \
-    diff = (s32)(buf->cur - p); \
+    p = buf->start.p; \
+    diff = (s32)(buf->cur.p - p); \
     p -= 16; \
     MMI_SQ_ZERO(0, p); \
     diff = (diff / 16) + 0x70000000; \
@@ -203,7 +208,7 @@ extern u32 func_002DA610(s32, s32);
         buf->total_vertices += vertex_count; \
         diff = (diff + 1) & 1; \
         buf->diff = diff; \
-        buf->start = buf->cur = (u32)(buf->data + (diff << 11)); \
+        buf->start.p = buf->cur.p = buf->data + (diff << 11); \
     } else { \
         buf->total_vertices += vertex_count; \
     } \
@@ -215,7 +220,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     int vertex_count;
     u32 arc_index;
     Arc *arc;
-    u32 p;
+    u8 *p;
     s32 diff;
     __asm__ volatile("lqc2     $vf16, 0(%0)\n"
                      "lqc2     $vf17, 16(%0)\n"
@@ -234,7 +239,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     func_002DA610(0, 0);
     sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(buf));
     func_002DA610(0, 0);
-    p = (u32)&buf->point_tag;
+    p = (u8 *)&buf->point_tag;
     ((u_long64 *)p)[0] = 0x2024400000000001UL;
     ((u_long64 *)p)[1] = 0x41;
     ((u_long64 *)p)[2] = 0x2025400000000001UL;
@@ -244,7 +249,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
                      :
                      : "r"(buf)
                      : "memory");
-    buf->cur = buf->start = (u32)(buf->data + 16);
+    buf->cur.p = buf->start.p = buf->data + 16;
     arc = list->arcs;
     vertex_count = 0;
     for (arc_index = 0; arc_index < list->count; arc++, arc_index++) {
