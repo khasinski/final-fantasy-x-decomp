@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern int D_01B00578;
-extern void *D_01B0057C;
+extern int D_01B0057C;
 extern int D_01B00594;
 extern void *D_01B005A0;
 extern void *D_01B005A4;
