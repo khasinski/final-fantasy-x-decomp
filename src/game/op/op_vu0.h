@@ -295,11 +295,19 @@ static inline void OPUS_MOTION_INTEGRATE(void *p)
     "vrinit   R, $vf25w"
 /* out = random value as a float, or as an int cut towards zero. bits is an integer scratch variable. */
 #define OP_RAND_FLOAT(out, bits, range) \
-    __asm__ volatile(OP_RAND_SIGNED_INSNS("qmtc2.ni %2, $vf30\n\t") OP_RAND_FLOAT_RESULT_INSNS \
-                     : "=r"(bits), "=f"(out) : "r"(range) : "$3", "$4", "$5")
+    { \
+        union { float f; u32 u; } _range; \
+        _range.f = (range); \
+        __asm__ volatile(OP_RAND_SIGNED_INSNS("qmtc2.ni %0, $vf30\n\t") : : "r"(_range.u) : "$3", "$4", "$5"); \
+        __asm__ volatile(OP_RAND_FLOAT_RESULT_INSNS : "=r"(bits), "=f"(out)); \
+    }
 #define OP_RAND_FLOAT_POSITIVE(out, bits, range) \
-    __asm__ volatile(OP_RAND_UNSIGNED_INSNS("qmtc2.ni %2, $vf30\n\t") OP_RAND_FLOAT_RESULT_INSNS \
-                     : "=r"(bits), "=f"(out) : "r"(range) : "$3", "$5")
+    { \
+        union { float f; u32 u; } _range; \
+        _range.f = (range); \
+        __asm__ volatile(OP_RAND_UNSIGNED_INSNS("qmtc2.ni %0, $vf30\n\t") : : "r"(_range.u) : "$3", "$5"); \
+        __asm__ volatile(OP_RAND_FLOAT_RESULT_INSNS : "=r"(bits), "=f"(out)); \
+    }
 #define OP_RAND_INT(out, range) \
     __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_SIGNED_INSNS("vitof0.xyzw $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
                      : "=r"(out) : "r"(range) : "$3", "$4", "$5")

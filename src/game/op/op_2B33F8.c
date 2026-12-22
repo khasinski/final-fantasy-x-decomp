@@ -72,7 +72,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             float tt;
             d = func_002ED038((float)i++);
             /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
-            MIPS_LD_CONST(k, D_00575B48);
+            MIPS_LD_CONST_SPLIT(k, D_00575B48);
             e = func_002EBC70(d, k);
             tt = func_002EC440(func_002EBBB0(e, func_002ED038(ph)));
             {

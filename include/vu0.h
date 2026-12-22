@@ -1483,6 +1483,25 @@ static inline void vu0_morph_weight(float t)
 #define MIPS_NOP() ((void)0)
 #define MIPS_ADDI0(d, imm) ((d) = (imm))
 #define MIPS_ASM_ORI(v, imm) ((v) |= (imm))
+/* The register number names a slot of vu0_regs */
+#undef MMI_ASM_LQ
+#undef MMI_ASM_LQ_IN2
+#undef MMI_ASM_SQ
+#define MMI_ASM_LQ(r, off, p) (vu0_regs.gpr[r] = vu0m_load((const u8 *)(p) + (off)))
+#define MMI_ASM_LQ_IN2(r, off, n, a, b) MMI_ASM_LQ(r, off, (n) ? (const u8 *)(b) : (const u8 *)(a))
+#define MMI_ASM_SQ(r, off, p) vu0m_store((u8 *)(p) + (off), vu0_regs.gpr[r])
+#endif
+
+/* MIPS_LD_CONST with one instruction per statement. The compiler counts statements when it decides what to move out of a
+ * loop, so the two are not interchangeable there. A plain block: a do-while would align the label after the loop. */
+#if VU0_ASM
+#define MIPS_LD_CONST_SPLIT(d, sym) \
+    { \
+        __asm__ volatile(".set noat\n\tlui $1, %%hi(" #sym ")\n\t.set at" : : : "$1"); \
+        __asm__ volatile(".set noat\n\tld %0, %%lo(" #sym ")($1)\n\t.set at" : "=r"(d)); \
+    }
+#else
+#define MIPS_LD_CONST_SPLIT(d, sym) MIPS_LD_CONST(d, sym)
 #endif
 
 /* Two written-out nops */
