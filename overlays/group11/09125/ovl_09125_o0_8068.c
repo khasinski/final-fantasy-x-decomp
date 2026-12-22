@@ -1,7 +1,7 @@
 /* Shared P6 -O0 helper: VU0 vec3 add (64B, -O0). */
 #include "p6_overlay.h"
 
-void func_01B08068(register float *v0, register float *v1, register float *v2)
+void ego_vec3_add(register float *v0, register float *v1, register float *v2)
 {
     __asm__ volatile (
         "lqc2    $vf1, 0x0(%1)\n\t"

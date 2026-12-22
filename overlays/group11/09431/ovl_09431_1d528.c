@@ -4,8 +4,8 @@
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B00B28[], D_01B008E0[], D_01B008B0[];
 extern void *D_01B00640;
 extern void func_01B1D1F0(void *);
-extern void func_01B2CC48(void *);
-extern void func_01B2D050(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B1F268(void *);
 extern void func_01B20038(void *);
 extern void func_01B1EF88(void *);
@@ -37,10 +37,10 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
     msg.arg[0] = obj;
     msg.arg[1] = func_01B1D1F0;
     msg.arg[2] = obj;
-    func_01B2CC48(msg.arg);
+    EgoTask_init(msg.arg);
     msg.arg[0] = D_01B00AF0;
     msg.arg[1] = obj;
-    func_01B2D050(msg.arg);
+    EgoTaskTag_push_back(msg.arg);
 
     {
         void *parent = D_01B00B08;

@@ -8,7 +8,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 extern void *D_01B0C0B8;
 extern void *D_01B0C0BC;
 
-void func_01B09430(s32);
+void effect_camera_get_slot(s32);
 void mtx_rot_zxy(void *, void *);
 void effect_copy_screen_camera_mtx(void *, void *);
 void effect_get_light_color_mtx(void *);
@@ -40,7 +40,7 @@ void ovl_09630_01b03d10(void) {
 
     add_angle(&work->mesh.rotation.vectors.overlay[1], 0.062831856f);
 
-    func_01B09430(0);
+    effect_camera_get_slot(0);
     sceVu0UnitMatrix(m_110);
     mtx_rot_zxy(m_110, work->mesh.rotation.vectors.overlay);
     effect_copy_screen_camera_mtx(m_10, m_50);

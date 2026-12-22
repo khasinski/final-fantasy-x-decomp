@@ -3,7 +3,7 @@ typedef unsigned short u16;
 extern void fn_ovl_9c40(void *);
 extern int fn_sys_1c5e90(void *, int, int);
 extern void fn_ovl_5ef0(void *);
-extern void fn_ovl_b540(void *);
+extern void EgoListItm_unlink(void *);
 extern u8 g_ovl_dat_990[];
 extern void *g_ovl_ptr_530;
 extern u8 g_ovl_dat_aa0[];
@@ -46,7 +46,7 @@ void ovl_09134_1498(void **arg) {
             m.d = 1.0f;
             fn_ovl_5ef0(&m);
             m_end = arg[0];
-            fn_ovl_b540(&m_end);
+            EgoListItm_unlink(&m_end);
         }
         break;
     }

@@ -120,7 +120,7 @@ extern void func_01B1B128(void *);
 extern void func_01B1B160(void *);
 extern void func_01B1B208(AnimationNodeInit *);
 extern void func_01B1B258(void *);
-extern void func_01B1B360(void *);
+extern void EgoNdPart_free(void *);
 
 extern struct Oef2Hdr *D_01B00960;
 extern u8 D_01B009C0[];
@@ -846,7 +846,7 @@ retry:
                 func_01B1A960(&command->countdown);
             }
             m94 = &D_01B061D0[0];
-            func_01B1B360(&m94);
+            EgoNdPart_free(&m94);
             s->timer = 0;
             s->state = 50;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1118,19 +1118,19 @@ retry:
 
     case 91:
         m98 = p62d0;
-        func_01B1B360(&m98);
+        EgoNdPart_free(&m98);
         m9C = p62d0;
         func_01B1B258(&m9C);
         r_3.p = &D_01B061D0[7];
         mA0 = r_3.p;
-        func_01B1B360(&mA0);
+        EgoNdPart_free(&mA0);
         /* DEBT(ORDER): Keep both slot addresses live across the message handoff.
          * Exclude v1 so slot 7 is reloaded in a0 before the next call. */
         asm("" : "+m"(mA0) : "r"(p68d0), "r"(p62d0) : "$3");
         mA4 = p68d0;
         func_01B1B258(&mA4);
         mA8 = &D_01B061D0[4];
-        func_01B1B360(&mA8);
+        EgoNdPart_free(&mA8);
         mAC = &D_01B061D0[4];
         func_01B1B258(&mAC);
         vec40[0] = 0.0f;
@@ -1349,7 +1349,7 @@ retry:
     case 10002: {
         float *position;
         mB0 = &D_01B061D0[0];
-        func_01B1B360(&mB0);
+        EgoNdPart_free(&mB0);
         mB4 = &D_01B061D0[0];
         func_01B1B258(&mB4);
         mB8 = p44f0;
@@ -1386,7 +1386,7 @@ retry:
         mD4 = p4b90;
         func_01B13058(&mD4);
         mD8 = arg->p0;
-        func_01B1C260(&mD8);
+        EgoListItm_unlink(&mD8);
         break;
     }
     }

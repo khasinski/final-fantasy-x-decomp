@@ -1,7 +1,7 @@
 /* Shared P6 -O2 helper: EgoTgts visit (hash 1313a3, 140B). */
 #include "p6_overlay.h"
 
-void func_01B033D8(EgoIter *it)
+void EgoNode_visit(EgoIter *it)
 {
     EgoNode *root = it->cur;
     EgoNode *n;

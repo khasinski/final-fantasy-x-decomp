@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 extern void effect_target_get_pos(void *a0, float *a1, s32 a2);
 extern void effect_target_get_bone_pos(void *a0, s32 a1, void *a2, float *a3);
-extern u8 *func_01B0D958(s32 a0);
+extern u8 *effect_camera_get_slot(s32 a0);
 extern void effect_copy_screen_camera_mtx(float (*a0)[4], float (*a1)[4]);
 extern void sceVu0RotTransPers(s32 *dst, float (*mat)[4], float *src, s32 a3);
 
@@ -33,7 +33,7 @@ void ovl_09478_01b10040(u8 *a0)
             flag = 1;
             break;
         case 4: {
-            u8 *p = func_01B0D958(*(s32 *)(a0 + 288));
+            u8 *p = effect_camera_get_slot(*(s32 *)(a0 + 288));
             if (*(s8 *)(p + 326) == 0) {
                 MMI_COPY_VEC_A3(vC0, p + 96);
             } else {

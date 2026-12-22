@@ -39,8 +39,8 @@ extern void fn_ovl_9688(ComponentTransformInit *msg);
 extern void fn_ovl_af40(void *);
 extern void fn_ovl_af78(void *);
 extern void fn_ovl_b7e8(void *);
-extern void fn_ovl_c798(void *);
-extern void fn_ovl_cba0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void ovl_09729_2ab8(Ovl9729Eff *eff, void *tgt, float scale) {
     ComponentCommandBuffer message;
@@ -54,11 +54,11 @@ void ovl_09729_2ab8(Ovl9729Eff *eff, void *tgt, float scale) {
     message.words[0] = eff;
     message.words[1] = (void *)fn_ovl_2968;
     message.words[2] = eff;
-    fn_ovl_c798(message.words);
+    EgoTask_init(message.words);
 
     message.words[0] = g_ovl_dat_0980;
     message.words[1] = eff;
-    fn_ovl_cba0(message.words);
+    EgoTaskTag_push_back(message.words);
 
     p998 = g_ovl_dat_0998;
     message.words[0] = p288;

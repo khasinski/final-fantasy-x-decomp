@@ -180,7 +180,7 @@ extern void func_01B0ABA0(void *);
 extern void func_01B0B1A0(void *);
 extern void func_01B0B220(void *);
 extern void func_01B0B758(void *);
-extern void func_01B0BAC8(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B0BBD8(void *);
 extern void func_01B0BD18(void *);
 extern void func_01B0D4C0(void *);
@@ -196,8 +196,8 @@ extern void func_01B15278(void *);
 extern void func_01B15A40(void *);
 extern void func_01B15AE8(void *);
 extern void func_01B15B38(void *);
-extern void func_01B15C40(void *);
-extern void func_01B16B40(void *);
+extern void EgoNdPart_free(void *);
+extern void EgoListItm_unlink(void *);
 
 enum { SLOT_TASK = 13, SLOT_SOUND, SLOT_RIGHT, SLOT_LEFT_TRANSFORM, SLOT_RESULT, SLOT_RELEASE, SLOT_BLUR, SLOT_POSITION, SLOT_COUNT };
 /* DEBT(FAKE): read of a spill slot (reload at this use) */
@@ -258,7 +258,7 @@ again:
         s2_reg = &w->bodyRotation;
         bodyScale = &w->bodyScale;
         s4_reg = &w->bodyTransform;
-        func_01B0BAC8(p);
+        EgoTgts_init(p);
         {
             r2_3_1 = &w->sound;
             a.init.object = bodyPosition;
@@ -774,7 +774,7 @@ again:
             w->scale.value[0] = 1.0f;
             if (!(w->bodyEffect.flags & 4)) {
                 r[0] = &w->bodyEffect;
-                func_01B15C40(&r[0]);
+                EgoNdPart_free(&r[0]);
             }
             r[1] = &w->bodyEffect;
             func_01B15B38(&r[1]);
@@ -964,7 +964,7 @@ again:
                 w->scale.value[0] = 1.0f;
                 if (!flg) {
                     r[2] = s4_reg;
-                    func_01B15C40(&r[2]);
+                    EgoNdPart_free(&r[2]);
                 }
             }
             r[3] = s4_reg;
@@ -1051,7 +1051,7 @@ again:
                 if (!(w->leftEffect.flags & 4)) {
                     s7_effect = &w->leftEffect;
                     r[4] = s7_effect;
-                    func_01B15C40(&r[4]);
+                    EgoNdPart_free(&r[4]);
                 } else {
                     s7_effect = &w->leftEffect;
                 }
@@ -1113,7 +1113,7 @@ again:
             if (!(w->leftEffect.flags & 4)) {
                 s7_effect = &w->leftEffect;
                 r[6] = s7_effect;
-                func_01B15C40(&r[6]);
+                EgoNdPart_free(&r[6]);
             } else {
                 s7_effect = &w->leftEffect;
             }
@@ -1189,7 +1189,7 @@ again:
             func_01B0BBD8(&r[9]);
             r2_4_1 = *(Reg89B8 *)&r[SLOT_TASK];
             r[10] = ((Task_09621_89b8 *)r2_4_1.p)->task;
-            func_01B16B40(&r[10]);
+            EgoListItm_unlink(&r[10]);
             op_et_tex_load_triger(1);
             r[11] = D_01B00C60;
             func_01B0A660(&r[11]);

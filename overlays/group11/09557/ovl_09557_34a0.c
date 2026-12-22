@@ -58,7 +58,7 @@ loop:
         break;
     case 10000:
         m30[0] = a0->task;
-        func_01B0F1F0(m30);
+        EgoListItm_unlink(m30);
         *(s32 *)(s0 + 0x18) = 20000;
         break;
     }

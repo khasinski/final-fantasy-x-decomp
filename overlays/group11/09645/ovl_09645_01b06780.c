@@ -127,7 +127,7 @@ extern void fn_01b0d708(void *);
 extern void fn_01b0e1b0(void *);
 extern int fn_01b0fef0(void *);
 extern void fn_01b10ba8(void *);
-extern void fn_01b13d60(void *);
+extern void EgoListItm_unlink(void *);
 
 extern void MsEffectSetSpeed(s32, s32);
 extern int MsSetChrVisibleAppear(s32, s32);
@@ -432,7 +432,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg3C = fp->f390;
             fn_01b085e8(&msg3C);
             msg40 = arg0->f00;
-            fn_01b13d60(&msg40);
+            EgoListItm_unlink(&msg40);
             break;
     }
 }

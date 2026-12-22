@@ -18,8 +18,8 @@ extern int effect_motion_seq_update(P8Motion *);
 extern s32 particle_mgr_update(void *, void *);
 extern void func_01B0AA00(void);
 extern void shape_draw_work_reset(void);
-extern void func_01B0D620(EffectScript *, EffectScriptWord *);
-extern s32 func_01B0D640(EffectScript *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
+extern s32 effect_script_run(EffectScript *);
 
 void func_01B06720(void);
 
@@ -31,12 +31,12 @@ void func_01B064F0(P8Task *arg0) {
 
     switch (work->state) {
     case 0:
-        func_01B0D620(&D_01B0DEF8, &D_01B00B10);
+        effect_script_start(&D_01B0DEF8, &D_01B00B10);
         work->state = 1;
         break;
     case 1:
         func_01B0AA00();
-        if (func_01B0D640(&D_01B0DEF8) == 1) {
+        if (effect_script_run(&D_01B0DEF8) == 1) {
             MsRestartMagicCamera(effect_target_get_chr_id(-1));
             func_01B06720();
             work->state = 2;
@@ -45,12 +45,12 @@ void func_01B064F0(P8Task *arg0) {
     case 2: {
         FlightSlot *slot = &work->slots[work->next];
         work->current = slot;
-        func_01B0D620(&D_01B0DEF8, D_01B00F58[slot->scriptIndex]);
+        effect_script_start(&D_01B0DEF8, D_01B00F58[slot->scriptIndex]);
         work->state = 3;
         work->next++;
     }
     case 3:
-        if (func_01B0D640(&D_01B0DEF8) == 1) {
+        if (effect_script_run(&D_01B0DEF8) == 1) {
             if (work->next >= work->count) {
                 work->done = 1;
                 func_01B06980();

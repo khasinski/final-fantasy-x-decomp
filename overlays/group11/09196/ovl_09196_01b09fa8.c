@@ -20,8 +20,8 @@ extern u8 g_sym_96f0[];
 extern void *g_PppCurrentHeapMgr;
 
 extern s32 op_oef2_tex_clut_cue_check(s32);
-extern void fn_01b187a8(void *);
-extern void fn_01b0ca60(Ctx9FA8 *);
+extern void EgoTaskTag_run_tasks(void *);
+extern void EgoCtrl_visit(Ctx9FA8 *);
 
 s32 ovl_09196_01b09fa8(void) {
     Ctx9FA8 ctx;
@@ -58,15 +58,15 @@ s32 ovl_09196_01b09fa8(void) {
     g_tick_0738++;
 
     m1[0] = g_sym_0b00;
-    fn_01b187a8(m1);
+    EgoTaskTag_run_tasks(m1);
 
     ctx.node = g_sym_0b50;
     ctx.tick = g_tick_0738;
-    fn_01b0ca60(&ctx);
+    EgoCtrl_visit(&ctx);
 
     ctx.node = g_sym_0b90;
     ctx.tick = g_tick_0738;
-    fn_01b0ca60(&ctx);
+    EgoCtrl_visit(&ctx);
 
     return 0;
 }

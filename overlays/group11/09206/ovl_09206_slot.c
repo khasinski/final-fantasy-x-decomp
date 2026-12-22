@@ -5,7 +5,7 @@
 extern int D_01B115A8;
 extern EffectCamera D_01B115B0[];
 
-EffectCamera *func_01B09BE8(int i)
+EffectCamera *effect_camera_get_slot(int i)
 {
     if (i == -1) {
         i = D_01B115A8;

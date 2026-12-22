@@ -110,7 +110,7 @@ extern void *D_01B0EA3C;
 extern int MsGetMotionNum(int);
 
 extern void func_01B04428(void *);
-extern void func_01B02E78(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B07E80(void *);
 extern void func_01B04150(void *);
 extern void func_01B0AF58(void *);
@@ -123,11 +123,11 @@ extern void func_01B0BE08(void *);
 extern void func_01B0BDD0(void *);
 extern void func_01B02168(void *, void *);
 extern void func_01B073D8(void *);
-extern void func_01B03058(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B02F88(void *);
 extern void func_01B045D0(void *);
 extern void func_01B044C8(void *);
-extern void func_01B0D6D0(void *);
+extern void EgoListItm_unlink(void *);
 
 static inline void call_4428(void *p0, void *p4, int p8, u8 bC)
 {
@@ -147,7 +147,7 @@ static inline void call_2e78(void *p0, void *p4, int p8, void *pC, u8 b10)
     a.p8 = p8;
     a.pC = pC;
     a.b10 = b10;
-    func_01B02E78(&a);
+    EgoTgts_init(&a);
 }
 
 static inline void call_7e80(void *p0, void *p4)
@@ -374,7 +374,7 @@ top:
     case 0x2710:
         if (s->wDE8 == 0x4E20) {
             d0 = s->s30;
-            func_01B03058(&d0);
+            EgoNode_detach(&d0);
             d1 = s->s30;
             func_01B02F88(&d1);
             d2 = s->s570;
@@ -382,7 +382,7 @@ top:
             d3 = s->s570;
             func_01B044C8(&d3);
             d4 = task->p0;
-            func_01B0D6D0(&d4);
+            EgoListItm_unlink(&d4);
         }
         break;
     }

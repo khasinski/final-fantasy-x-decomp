@@ -80,7 +80,7 @@ struct Oef2Hdr;
 int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
 void sceVu0CopyVector(void *, void *);
 
-void func_01B06360(void);
+void ego_targets_init_battle(void);
 void func_01B079D0(void *);
 void func_01B09818(void *);
 void func_01B0C9E8(void *);
@@ -89,14 +89,14 @@ void func_01B11740(void *);
 void func_01B12258(void *);
 void func_01B13678(void *);
 void func_01B14AC8(void *);
-void func_01B18650(void *);
+void EgoTaskTag_init(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 
-DEF_CALL1(func_01B18650)
+DEF_CALL1(EgoTaskTag_init)
 DEF_CALL2(func_01B0C9E8)
 DEF_CALL2(func_01B11270)
 DEF_CALL4(func_01B11740)
@@ -123,7 +123,7 @@ s32 func_01B09888(void)
 {
     float f38;
 
-    func_01B06360();
+    ego_targets_init_battle();
     D_01B0004C = D_01D4B540;
     op_oef2_set2(D_01B00730);
     op_oef2_set2(D_01B00734);
@@ -135,8 +135,8 @@ s32 func_01B09888(void)
     op_oef2_stream_cue(op_oef2_a_get(D_01B00734, 6, 6), 0, 2);
     op_oef2_stream_cue(op_oef2_a_get(D_01B00734, 6, 7), 1, 2);
 
-    call_func_01B18650(D_01B00B00);
-    call_func_01B18650(D_01B00B18);
+    call_EgoTaskTag_init(D_01B00B00);
+    call_EgoTaskTag_init(D_01B00B18);
 
     call_func_01B0C9E8(&D_01B00B30, 0);
     D_01B00B30.b1B = 1;

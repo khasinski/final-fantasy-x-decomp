@@ -31,7 +31,7 @@ void ovl_09222_2588(Arg4 *ctx)
             Arg4 arg;
             MsEffectEndMotion(D_01B00418, 0);
             arg.p00 = ctx->p00;
-            func_01B0E388(&arg);
+            EgoListItm_unlink(&arg);
         }
         break;
     }

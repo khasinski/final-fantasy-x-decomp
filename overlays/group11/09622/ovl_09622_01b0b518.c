@@ -1,8 +1,8 @@
 #include "paired_effect.h"
 
 void func_01B0D7B8(void *);
-void func_01B0D9B0(void *);
-void func_01B17580(void *);
+void EgoNode_detach(void *);
+void EgoListItm_unlink(void *);
 
 void func_01B0B518(PairedEffectTask *arg)
 {
@@ -56,11 +56,11 @@ void func_01B0B518(PairedEffectTask *arg)
                 void *m2[1];
                 void *m3[1];
                 m0[0] = &w->emitter[0];
-                func_01B0D9B0(m0);
+                EgoNode_detach(m0);
                 m1[0] = &w->emitter[0];
                 func_01B0D7B8(m1);
                 m2[0] = &w->emitter[1];
-                func_01B0D9B0(m2);
+                EgoNode_detach(m2);
                 m3[0] = &w->emitter[1];
                 func_01B0D7B8(m3);
                 w->state = 20;
@@ -80,7 +80,7 @@ void func_01B0B518(PairedEffectTask *arg)
             {
                 void *m4[1];
                 m4[0] = arg->task;
-                func_01B17580(m4);
+                EgoListItm_unlink(m4);
                 w->state = 20000;
             }
             break;

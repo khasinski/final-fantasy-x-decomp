@@ -7,11 +7,11 @@ extern u8 g_ovl_dat_c08[];
 extern void *g_ovl_ptr_810;
 extern void *g_ovl_ptr_814;
 
-extern void fn_ovl_4a08(void *msg);
+extern void EgoTgts_init(void *msg);
 extern void fn_ovl_8d58(void *msg);
 extern void fn_ovl_8e88(void *msg);
 extern void fn_ovl_8f68(void *msg);
-extern void fn_ovl_dd50(void *msg);
+extern void EgoListItm_unlink(void *msg);
 extern int fn_sys_1bb3f0(void *a0, void *a1, int *a2, int *a3, int *a4);
 extern float fn_sys_1aced8(void);
 extern void fn_ovl_3eb8(void *a0, void *a1, float farg);
@@ -48,7 +48,7 @@ static __inline__ void call_4a08(void *a, void *b, void *c, void *d, u8 e) {
     m.c = c;
     m.d = d;
     m.e = e;
-    fn_ovl_4a08(&m);
+    EgoTgts_init(&m);
 }
 
 static __inline__ void call_8d58(void *a, void *b) {
@@ -179,7 +179,7 @@ void ovl_09483_41f8(void **arg) {
         if (fn_sys_1ce1a8(g_ovl_ptr_814) != 0) {
             fn_sys_1ce2f0(g_ovl_ptr_814, 0);
             m_end = arg[0];
-            fn_ovl_dd50(&m_end);
+            EgoListItm_unlink(&m_end);
         }
         break;
     }

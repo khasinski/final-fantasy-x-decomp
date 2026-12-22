@@ -10,8 +10,8 @@ extern u8 g_sym_0ad8[];
 extern int g_word_1574;
 extern int g_word_157c;
 
-extern void g_fn_15fb8(void *);
-extern void g_fn_163c0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void g_fn_072f0(void *);
 extern void g_fn_0ef80(void *);
 extern void g_fn_0f0b0(void *);
@@ -23,11 +23,11 @@ void func_01B062B8(void)
     msg[0] = g_sym_1538;
     msg[1] = g_sym_57a0;
     msg[2] = 0;
-    g_fn_15fb8(msg);
+    EgoTask_init(msg);
 
     msg[0] = g_sym_0a48;
     msg[1] = g_sym_1538;
-    g_fn_163c0(msg);
+    EgoTaskTag_push_back(msg);
 
     msg[0] = g_sym_1550;
     msg[1] = g_sym_0ab8;

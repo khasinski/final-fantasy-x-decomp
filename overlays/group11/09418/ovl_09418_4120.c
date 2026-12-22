@@ -177,7 +177,7 @@ void func_01B04120(Arg4120 *a0)
     case 1001:
         if ((int)s7->w28 >= 35) {
             p30 = D_01B00BA0;
-            func_01B0C1A0(&p30);
+            EgoNdPart_free(&p30);
             p34 = D_01B00BA0;
             func_01B0C098(&p34);
             s7->state = 10000;
@@ -185,7 +185,7 @@ void func_01B04120(Arg4120 *a0)
         break;
     case 10000:
         p38 = a0->p00;
-        func_01B0D0A0(&p38);
+        EgoListItm_unlink(&p38);
         break;
     }
     s7->w28++;

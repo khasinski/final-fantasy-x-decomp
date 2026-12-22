@@ -14,8 +14,8 @@ typedef struct {
 extern EgoTaskTag D_01B00A70;
 extern EgoNode D_01B00A88;
 
-void func_01B12748(StartOrbit *);
-void func_01B12B50(QueueOrbit *);
+void EgoTask_init(StartOrbit *);
+void EgoTaskTag_push_back(QueueOrbit *);
 
 void func_01B05FC0(OrbitWork *work, const float *end, const float *start)
 {
@@ -28,11 +28,11 @@ void func_01B05FC0(OrbitWork *work, const float *end, const float *start)
     args.init.task = &work->task;
     args.init.callback = func_01B05698;
     args.init.work = work;
-    func_01B12748(&args.init);
+    EgoTask_init(&args.init);
 
     args.enqueue.queue = &D_01B00A70;
     args.enqueue.task = &work->task;
-    func_01B12B50(&args.enqueue);
+    EgoTaskTag_push_back(&args.enqueue);
 
     args.orbit.node = &D_01B04BF0;
     args.orbit.parent = &D_01B00A88;

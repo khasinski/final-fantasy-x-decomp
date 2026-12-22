@@ -69,7 +69,7 @@ int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, shor
 void FlushCache(int);
 int sceGsExecStoreImage(void *, void *);
 void particle_mgr_free(void *, void *);
-float func_01B00EF0(void);
+float effect_camera_get_depth_scale(void);
 RetCtx *particle_mgr_start(void *, void *, int, int, float, int, void *);
 void func_01B07488(void *, int);
 void func_01B075F8(void *, int);
@@ -177,7 +177,7 @@ void func_01B01378(void)
         particle_mgr_free(mgr, &w->ctx5);
     }
 
-    sc = func_01B00EF0() * 0.000157f;
+    sc = effect_camera_get_depth_scale() * 0.000157f;
     ctx = &w->ctx4;
     r = particle_mgr_start(mgr, ctx, 4, 0, sc, 0, 0);
     sc2 = sc * 0.9285714f;

@@ -4,7 +4,7 @@ extern void func_01B0CBD8(void *);
 extern void func_01B0CB30(void *);
 extern void func_01B0B408(void *);
 extern void func_01B0B310(void *);
-extern void func_01B0FC98(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B04B18(BatchTask *s4) {
     /* DEBT(PADDING): Reserve the first stack quadword before the teardown messages. */
@@ -82,7 +82,7 @@ loop:
                 m24[0] = s2;
                 func_01B0B310(m24);
                 m28[0] = s4->task;
-                func_01B0FC98(m28);
+                EgoListItm_unlink(m28);
                 s3->state = 20000;
             }
         }

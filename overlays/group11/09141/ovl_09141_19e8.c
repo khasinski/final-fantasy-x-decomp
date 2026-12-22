@@ -40,8 +40,8 @@ extern HeapCfg *D_01B0D82C;
 extern u8 D_01BBD370[];
 extern u8 D_01DBD370[];
 
-extern void func_01B014E0(void);
-extern void func_01B0C760(void *);
+extern void ego_targets_init_battle(void);
+extern void EgoTaskTag_init(void *);
 extern void func_01B02308(void *);
 extern void func_01B07060(void *);
 extern void func_01B08398(void *);
@@ -53,7 +53,7 @@ static __inline__ void call_c760(void *a0)
 {
     void *m[1];
     m[0] = a0;
-    func_01B0C760(m);
+    EgoTaskTag_init(m);
 }
 
 static __inline__ void call_9300(void *a0, void *a1, void *a2, void *a3, void *a4, void *a5)
@@ -73,7 +73,7 @@ int func_01B019E8(void)
     void *m0[2];
     u8 b;
 
-    func_01B014E0();
+    ego_targets_init_battle();
     D_01B0004C = D_01DBD370;
 
     call_c760(D_01B008A0);

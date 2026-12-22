@@ -33,8 +33,8 @@ extern u8 g_sym_12e0[];
 extern u8 g_sym_1380[];
 
 extern void fn_01b06888(void);
-extern void fn_01b166c8(void *);
-extern void fn_01b16ad0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void fn_01b08738(void *);
 extern void fn_01b0c8f0(void *);
 
@@ -52,11 +52,11 @@ void ovl_09194_01b06db8(Obj6DB8 *s0) {
     msg.p[0] = s0;
     msg.p[1] = (void *)fn_01b06888;
     msg.p[2] = s0;
-    fn_01b166c8(&msg);
+    EgoTask_init(&msg);
 
     msg.p[0] = g_sym_0a60;
     msg.p[1] = s0;
-    fn_01b16ad0(&msg);
+    EgoTaskTag_push_back(&msg);
 
     s0->f1C = 0;
     msg.p[0] = s0->f20;

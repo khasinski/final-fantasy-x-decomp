@@ -44,9 +44,9 @@ typedef struct {
 } Arg3AE08;
 
 extern u8 D_01B00CD8[];
-extern void func_01B1AD20(void *);
-extern void func_01B1ADC8(void *);
-extern void func_01B1B128(void *);
+extern void EgoTask_init(void *);
+extern void EgoListItm_unlink(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B0AE08(MsgAE08 *a0)
 {
@@ -100,7 +100,7 @@ top:
     case 10000:
         {
             void *m = a0->p00;
-            func_01B1ADC8(&m);
+            EgoListItm_unlink(&m);
         }
         break;
     }
@@ -116,11 +116,11 @@ void func_01B0AFE8(ObjAE08 *a0, SubB_AE08 *a1, SubB_AE08 *a2, SubA_AE08 *a3, Sub
     m.a = a0;
     m.b = func_01B0AE08;
     m.c = a0;
-    func_01B1AD20(&m);
+    EgoTask_init(&m);
 
     m.a = D_01B00CD8;
     m.b = a0;
-    func_01B1B128(&m);
+    EgoTaskTag_push_back(&m);
 
     a0->p1C = a3;
     a0->p20 = t0;

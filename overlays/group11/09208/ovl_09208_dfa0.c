@@ -109,8 +109,8 @@ extern void func_01B1B6E0(ResourceCountdown *);
 extern void func_01B1B718(ResourceNodeInit *);
 extern void func_01B1BF88(EgoPartArg *);
 extern void func_01B1BFD8(void *);
-extern void func_01B1C0E0(void *);
-extern void func_01B1CFE0(void *);
+extern void EgoNdPart_free(void *);
+extern void EgoListItm_unlink(void *);
 
 /* CE38's three 09140 symbols resolve to the same address. DFA0 forms
  * 091D0 as 09140 + 0x90 and uses 09200 for another scale node. The
@@ -987,7 +987,7 @@ dispatch:
     case 0x35: {
         if (positionEffect0->tracker.flags & 1) {
             m7C = particleObject4;
-            func_01B1C0E0(&m7C);
+            EgoNdPart_free(&m7C);
             m80 = particleObject4;
             func_01B1BFD8(&m80);
             m84 = particleTransform4;
@@ -1098,11 +1098,11 @@ dispatch:
             m94 = blur;
             func_01B11FF0(&m94);
             m98 = particleObject5;
-            func_01B1C0E0(&m98);
+            EgoNdPart_free(&m98);
             m9C = particleObject5;
             func_01B1BFD8(&m9C);
             mA0 = particleObject3;
-            func_01B1C0E0(&mA0);
+            EgoNdPart_free(&mA0);
             mA4 = particleObject3;
             func_01B1BFD8(&mA4);
             mA8 = positionEffect0;
@@ -1180,7 +1180,7 @@ dispatch:
         func_01B13DD8(&mDC);
         {
             mE0 = update->node;
-            func_01B1CFE0(&mE0);
+            EgoListItm_unlink(&mE0);
         }
         frame = object->stateFrames;
         break;

@@ -11,8 +11,8 @@ extern u8 g_sym_0a98[];
 extern u8 g_sym_0ad8[];
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void g_fn_6b70(void *);
-extern void g_fn_bb38(void *);
+extern void EgoTaskTag_run_tasks(void *);
+extern void EgoCtrl_visit(void *);
 
 typedef struct {
     void *node;
@@ -54,12 +54,12 @@ loop:
     g_sym_0048 = g_sym_004c;
     g_tick_0a74++;
     m1[0] = g_sym_0a48;
-    g_fn_6b70(m1);
+    EgoTaskTag_run_tasks(m1);
     m0.node = g_sym_0a98;
     m0.tag = g_tick_0a74;
-    g_fn_bb38(&m0);
+    EgoCtrl_visit(&m0);
     m0.node = g_sym_0ad8;
     m0.tag = g_tick_0a74;
-    g_fn_bb38(&m0);
+    EgoCtrl_visit(&m0);
     return 0;
 }

@@ -114,7 +114,7 @@ extern u8 g_19b0[];
 extern u8 g_d390[];
 extern void *g_d3bc;
 
-extern void func_1B02D08(void *);
+extern void EgoTgts_init(void *);
 extern void func_1B042B8(void *);
 extern void func_1B07058(void *);
 extern void func_1B03E90(void *);
@@ -131,10 +131,10 @@ extern void func_1B07268(void *);
 extern void func_1B03D40(void *);
 extern void func_1B04460(void *);
 extern void func_1B04358(void *);
-extern void func_1B0C050(void *);
+extern void EgoListItm_unlink(void *);
 
 static inline void call_2d08(void *a0, void *a1, void *a2, void *a3, u8 a4) {
-    Call5B c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; func_1B02D08(&c);
+    Call5B c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; c.a4 = a4; EgoTgts_init(&c);
 }
 static inline void call_42b8(void *a0, void *a1, int a2, u8 a3) {
     Call4B_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; func_1B042B8(&c);
@@ -282,7 +282,7 @@ static inline void call_3d40(void *a0, void *a1, u32 a2) {
 }
 static inline void call_4460(void *a0) { void *p = a0; func_1B04460(&p); }
 static inline void call_4358(void *a0) { void *p = a0; func_1B04358(&p); }
-static inline void call_c050(void *a0) { void *p = a0; func_1B0C050(&p); }
+static inline void call_c050(void *a0) { void *p = a0; EgoListItm_unlink(&p); }
 
 void func_01B020B8(Arg20B8 *arg)
 {

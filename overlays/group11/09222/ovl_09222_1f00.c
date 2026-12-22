@@ -168,7 +168,7 @@ void ovl_09222_1f00(Arg8_09222_1f00 *ctx)
                 m60 = w->u2C8;
                 func_01B0C458(&m60);
                 m64 = ctx->p00;
-                func_01B0E388(&m64);
+                EgoListItm_unlink(&m64);
             }
         }
         break;

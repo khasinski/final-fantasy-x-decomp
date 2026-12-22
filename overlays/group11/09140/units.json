@@ -23,7 +23,7 @@
       "D_01B01708": "0x01B01708",
       "D_01B0D930": "0x01B0D930",
       "D_01B0D95C": "0x01B0D95C",
-      "fn_ovl_13b8": "0x01B013B8",
+      "ego_chr_is_flying": "0x01B013B8",
       "fn_ovl_2fc8": "0x01B02FC8",
       "fn_ovl_3268": "0x01B03268",
       "fn_ovl_6008": "0x01B06008",
@@ -33,8 +33,8 @@
       "fn_ovl_ace8": "0x01B0ACE8",
       "fn_ovl_ad20": "0x01B0AD20",
       "fn_ovl_b590": "0x01B0B590",
-      "fn_ovl_c540": "0x01B0C540",
-      "fn_ovl_c948": "0x01B0C948"
+      "EgoTask_init": "0x01B0C540",
+      "EgoTaskTag_push_back": "0x01B0C948"
     },
     "cflags": [
       "-O2"

@@ -40,8 +40,8 @@ extern void func_01B0AAA8(void *);
 extern void func_01B0C360(void *);
 extern void func_01B0C398(void *);
 extern void func_01B0CC08(void *);
-extern void func_01B0DBB8(void *);
-extern void func_01B0DFC0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B03E98(Ovl9727Eff_09727 *eff, void *arg1, float arg2) {
     void *m0[10];
@@ -50,11 +50,11 @@ void func_01B03E98(Ovl9727Eff_09727 *eff, void *arg1, float arg2) {
     m0[0] = eff;
     m0[1] = func_01B03BD8;
     m0[2] = eff;
-    func_01B0DBB8(m0);
+    EgoTask_init(m0);
 
     m0[0] = D_01B00BD0;
     m0[1] = eff;
-    func_01B0DFC0(m0);
+    EgoTaskTag_push_back(m0);
 
     m0[0] = eff->b220;
     m0[1] = D_01B00BE8;

@@ -16,8 +16,8 @@ extern void *D_01B00668;
 extern HeapCfg *D_01B0E3BC;
 extern void *D_01B0E3C0;
 
-void func_01B02A80(void);
-void func_01B0D2D0(void *);
+void ego_targets_init_battle(void);
+void EgoTaskTag_init(void *);
 void func_01B05118(void *);
 void func_01B03F20(void *);
 
@@ -32,12 +32,12 @@ int func_01B03F78(void)
 
     u8 *base;
 
-    func_01B02A80();
+    ego_targets_init_battle();
     base = D_01CBA630;
     D_01B0E3C0 = base;
     D_01B0004C = base + 0x40000;
     arg.c = D_01B00A30;
-    func_01B0D2D0(&arg.c);
+    EgoTaskTag_init(&arg.c);
     arg.b = 0;
     arg.a = D_01B00A48;
     func_01B05118(&arg);

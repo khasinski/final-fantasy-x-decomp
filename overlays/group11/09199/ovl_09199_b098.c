@@ -108,7 +108,7 @@ typedef struct {
 } EffectLinkMessage;
 
 extern void func_01B16D98(EffectLinkMessage *);
-extern void func_01B1ADC8(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef struct {
     void *p0;
@@ -868,7 +868,7 @@ next_chr:
         mB0 = p5300;
         func_01B0F008(&mB0);
         mB4 = s0->p0;
-        func_01B1ADC8(&mB4);
+        EgoListItm_unlink(&mB4);
         break;
     }
 

@@ -31,9 +31,9 @@ extern u8 g_vec_0fe0[];
 extern u8 g_vec_0fd0[];
 extern u8 g_vec_11d0[];
 
-extern void g_fn_a930(void *);
+extern void EgoNode_detach(void *);
 extern void g_fn_a1a8(void *);
-extern void g_fn_6770(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B05460(Arg5460 *a0)
 {
@@ -87,11 +87,11 @@ void func_01B05460(Arg5460 *a0)
         if (s1->f2CA0 >= 2.0f) {
             u8 *s0 = s1->x540;
             m1 = s0;
-            g_fn_a930(&m1);
+            EgoNode_detach(&m1);
             m2 = s0;
             g_fn_a1a8(&m2);
             m3 = s1->x418;
-            g_fn_6770(&m3);
+            EgoListItm_unlink(&m3);
         }
         break;
     }

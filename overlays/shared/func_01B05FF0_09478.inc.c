@@ -13,6 +13,6 @@ void SHARED_FN(void)
         effect_target_set_org_mtx(-1, 0);
         effect_motion_seq_end(g_sym_dae0, 0);
         effect_set_other_allies_visible(1);
-        g_fn_af98();
+        effect_camera_free();
     }
 }

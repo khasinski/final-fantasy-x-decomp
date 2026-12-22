@@ -5,9 +5,9 @@
 extern void (*D_01B026F0[])(EgoFloat4 *m, EgoInt4 *ang);   /* euler-to-matrix, by EgoStdMat.order */
 
 void func_01B09B18(EgoIter *it);
-void func_01B09D00(EgoFloat4 *dst, EgoFloat4 *a, EgoFloat4 *b);
+void ego_vec3_add(EgoFloat4 *dst, EgoFloat4 *a, EgoFloat4 *b);
 
-void func_01B09630(register EgoIter *it)
+void EgoStdMat_visit(register EgoIter *it)
 {
     EgoStdMat *obj = (EgoStdMat *)it->cur;
     EgoStdMat *parent = obj->u120.p.parent;
@@ -56,5 +56,5 @@ void func_01B09630(register EgoIter *it)
     sceVu0MulMatrix(obj->mE0, parent->mE0, obj->m60);
     sceVu0MulMatrix(obj->mA0, parent->mA0, obj->m20);
     sceVu0ApplyMatrix(&obj->mA0[3], parent->mE0, &obj->m20[3]);
-    func_01B09D00(&obj->mA0[3], &obj->mA0[3], &parent->mA0[3]);
+    ego_vec3_add(&obj->mA0[3], &obj->mA0[3], &parent->mA0[3]);
 }

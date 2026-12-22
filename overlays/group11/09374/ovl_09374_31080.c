@@ -55,7 +55,7 @@ void ovl_09374_31080(void **arg) {
         break;
     case 10000:
         m_end = arg[0];
-        fn_ovl_39c10(&m_end);
+        EgoListItm_unlink(&m_end);
         break;
     }
     *(int *)(ctx + 40) += 1;

@@ -22,12 +22,12 @@ extern EffectScriptWord g_528[];
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void ovl_7150(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void ovl_7270(void *, int);
 extern void shape_draw_work_reset(void);
-extern int ovl_7170(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern void ovl_0c88(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
@@ -53,7 +53,7 @@ int ovl_09732_0a60(void)
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, g_7858, 0x40000);
     ovl_09732_0c78();
-    ovl_7150(&g_7860, g_528);
+    effect_script_start(&g_7860, g_528);
 
     task = effect_task_alloc(ovl_09732_0b90);
     task->group = 1;
@@ -73,7 +73,7 @@ void ovl_09732_0b90(P8Task *task)
 
     shape_draw_work_reset();
     g_794 = g_78c0;
-    if (ovl_7170(&g_7860) == 1) {
+    if (effect_script_run(&g_7860) == 1) {
         w->done = 1;
         ovl_0c88();
         effect_task_free(task);

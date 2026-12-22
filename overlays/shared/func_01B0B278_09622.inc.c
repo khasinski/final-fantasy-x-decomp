@@ -29,7 +29,7 @@ loop:
             void *m8[1];
 
             m0[0] = w->effect;
-            func_01B16680(m0);
+            EgoNdPart_free(m0);
             m1[0] = w->effect;
             func_01B16578(m1);
             m2[0] = &w->transform;
@@ -41,11 +41,11 @@ loop:
             m5[0] = &w->scale;
             func_01B11D80(m5);
             m6[0] = &w->origin;
-            func_01B0DBC0(m6);
+            EgoNode_detach(m6);
             m7[0] = &w->origin;
             func_01B0DA98(m7);
             m8[0] = arg->task;
-            func_01B17580(m8);
+            EgoListItm_unlink(m8);
             w->state = 20000;
         }
         break;

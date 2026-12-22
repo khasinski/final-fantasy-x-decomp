@@ -42,11 +42,11 @@ void ovl_09432_4428(OvlObj4428 *obj, void *a1, float f12)
     msg.w[0] = obj;
     msg.w[1] = D_01B04350;
     msg.w[2] = obj;
-    func_01B0E668(&msg);
+    EgoTask_init(&msg);
 
     msg.w[0] = D_01B00B50;
     msg.w[1] = obj;
-    func_01B0EA70(&msg);
+    EgoTaskTag_push_back(&msg);
 
     msg.w[0] = p170;
     msg.w[1] = D_01B00B68;

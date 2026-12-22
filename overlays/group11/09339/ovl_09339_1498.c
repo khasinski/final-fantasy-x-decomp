@@ -62,7 +62,7 @@ extern void fn_ovl_6770(void *);
 extern void fn_ovl_5f00(void *);
 extern void fn_ovl_5ec8(void *);
 extern void fn_ovl_3450(void *);
-extern void fn_ovl_77c8(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef union {
     void *p;
@@ -258,7 +258,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
     case 10000:
         MsEffectEndMotion(20, 0);
         arg34 = a0->w00;
-        fn_ovl_77c8(&arg34);
+        EgoListItm_unlink(&arg34);
         break;
     }
 }

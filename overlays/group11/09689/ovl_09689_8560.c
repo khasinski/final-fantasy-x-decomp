@@ -23,12 +23,12 @@ void func_01B08560(u8 *a0, void *a1) {
     arg.p.a = a0;
     arg.p.b = (void *)func_01B08488;
     arg.p.c = a0;
-    func_01B11900(&arg.p);
+    EgoTask_init(&arg.p);
 
     f20 = 1.0f;
     arg.p.a = D_01B009E0;
     arg.p.b = a0;
-    func_01B11D08(&arg.p);
+    EgoTaskTag_push_back(&arg.p);
 
     arg.p.a = s3;
     arg.p.b = D_01B009F8;

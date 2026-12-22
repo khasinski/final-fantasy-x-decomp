@@ -2,8 +2,8 @@
 
 void func_01B0EBD0(void *a0);
 void func_01B0EC90(void *a0);
-void func_01B0ED98(void *a0);
-void func_01B0FC98(void *a0);
+void EgoNdPart_free(void *a0);
+void EgoListItm_unlink(void *a0);
 
 void func_01B04230(AttachedTask *task)
 {
@@ -37,11 +37,11 @@ void func_01B04230(AttachedTask *task)
             void *a0 = p;
             void *a1;
             void *a2;
-            func_01B0ED98(&a0);
+            EgoNdPart_free(&a0);
             a1 = p;
             func_01B0EC90(&a1);
             a2 = task->task;
-            func_01B0FC98(&a2);
+            EgoListItm_unlink(&a2);
             s->state = 0x4E20;
         }
         break;

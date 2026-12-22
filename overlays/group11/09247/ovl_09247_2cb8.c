@@ -66,11 +66,11 @@ void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
     u.p.f0 = (u8 *)obj;
     u.p.f4 = D_01B029E8;
     u.p.f8 = (u8 *)obj;
-    func_01B0E360(&u.p);
+    EgoTask_init(&u.p);
 
     u.p.f0 = D_01B00C20;
     u.p.f4 = (u8 *)obj;
-    func_01B0E768(&u.p);
+    EgoTaskTag_push_back(&u.p);
 
     obj->w480 = a3;
     obj->w4A8 = a4;

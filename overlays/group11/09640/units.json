@@ -69,11 +69,11 @@
       "particle_mgr_update": "0x01B041C8",
       "vec3_add_rotated_offset": "0x01B04F20",
       "shape_draw_work_reset": "0x01B05470",
-      "func_01B05B20": "0x01B05B20",
-      "func_01B05C98": "0x01B05C98",
-      "func_01B05E50": "0x01B05E50",
-      "func_01B07678": "0x01B07678",
-      "func_01B07698": "0x01B07698",
+      "effect_camera_init": "0x01B05B20",
+      "effect_camera_update_all": "0x01B05C98",
+      "effect_camera_get_slot": "0x01B05E50",
+      "effect_script_start": "0x01B07678",
+      "effect_script_run": "0x01B07698",
       "func_01B07DB8": "0x01B07DB8"
     },
     "cflags": [
@@ -112,7 +112,7 @@
     "functions": 1,
     "discovered_code_bytes": 8,
     "syms": {
-      "func_01B05C98": "0x01B05C98"
+      "effect_camera_update_all": "0x01B05C98"
     },
     "cflags": [
       "-O2"

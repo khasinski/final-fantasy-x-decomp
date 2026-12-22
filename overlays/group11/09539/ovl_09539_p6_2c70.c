@@ -5,8 +5,8 @@ extern u8 g_ovl_dat_a08[];
 extern void *g_ovl_ptr_630;
 extern void *g_ovl_ptr_634;
 
-extern void fn_ovl_3550(void *msg);
-extern void fn_ovl_c898(void *msg);
+extern void EgoTgts_init(void *msg);
+extern void EgoListItm_unlink(void *msg);
 extern int fn_sys_1bb3f0(void *a0, void *a1, int *a2, int *a3, int *a4);
 extern float fn_sys_1aced8(void);
 extern void fn_ovl_2ad0(void *a0, void *a1, float farg);
@@ -30,7 +30,7 @@ static __inline__ void call_3550(void *a, void *b, void *c, void *d, u8 e) {
     m.c = c;
     m.d = d;
     m.e = e;
-    fn_ovl_3550(&m);
+    EgoTgts_init(&m);
 }
 
 typedef struct {
@@ -111,7 +111,7 @@ void ovl_09539_p6_2c70(void **arg) {
         if (fn_sys_1ce1a8(g_ovl_ptr_634) != 0) {
             fn_sys_1ce2f0(g_ovl_ptr_634, 0);
             m_end = arg[0];
-            fn_ovl_c898(&m_end);
+            EgoListItm_unlink(&m_end);
         }
         break;
     }

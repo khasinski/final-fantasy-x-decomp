@@ -2,7 +2,7 @@
 
 extern void func_01B0E820(EgoFadeScale *msg);
 extern void func_01B0CE90(void *msg);
-extern void func_01B17580(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 void ovl_09622_01b0bda8(EgoFadeTask *a0)
 {
@@ -59,7 +59,7 @@ retry:
         case 11:
             if (s0->timer <= 0) {
                 msg[1] = a0->task;
-                func_01B17580(&msg[1]);
+                EgoListItm_unlink(&msg[1]);
                 s0->state = 20000;
             }
             break;

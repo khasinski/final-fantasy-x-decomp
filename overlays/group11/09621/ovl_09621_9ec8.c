@@ -1,7 +1,7 @@
 #include "common.h"
 #include "externs.h"
 
-extern void func_01B05758(void);
+extern void ego_sync_camera_and_pause(void);
 extern void func_01B12B98(void *);
 extern void MsEffectTerminate(int);
 extern s32 D_01B00044;
@@ -27,10 +27,10 @@ s32 func_01B09EC8(void) {
     D_01B00CE0++;
     g_PppCurrentHeapMgr = D_01B17E88;
     D_01B00048 = D_01B0004C;
-    func_01B05758();
+    ego_sync_camera_and_pause();
 
     p = D_01B00B80;
-    func_01B16F40(&p);
+    EgoTaskTag_run_tasks(&p);
 
     arg.a = D_01B00970;
     arg.b = D_01B00CE0;
@@ -38,11 +38,11 @@ s32 func_01B09EC8(void) {
 
     arg.a = D_01B00BB0;
     arg.b = D_01B00CE0;
-    func_01B0D000(&arg);
+    EgoCtrl_visit(&arg);
 
     arg.a = D_01B00BF0;
     arg.b = D_01B00CE0;
-    func_01B0D000(&arg);
+    EgoCtrl_visit(&arg);
 
     {
         u32 flag = *(u32 *)(D_01B00B80 + 0x10) & 1;

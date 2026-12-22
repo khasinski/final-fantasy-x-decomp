@@ -18,8 +18,8 @@ typedef struct {
 } Ovl9120Eff_09120;
 
 extern void fn_ovl_19f8(void);
-extern void fn_ovl_a518(void *msg);
-extern void fn_ovl_a920(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_34e0(void *msg);
 extern void fn_ovl_3240(void *msg);
 extern void fn_ovl_8cf8(void *msg);
@@ -41,11 +41,11 @@ void ovl_09120_1cc8(Ovl9120Eff_09120 *eff) {
     m0[0] = eff;
     m0[1] = (void *)fn_ovl_19f8;
     m0[2] = eff;
-    fn_ovl_a518(m0);
+    EgoTask_init(m0);
 
     m0[0] = g_ovl_dat_0750;
     m0[1] = eff;
-    fn_ovl_a920(m0);
+    EgoTaskTag_push_back(m0);
 
     p820 = g_ovl_dat_0820;
     p768 = g_ovl_dat_0768;

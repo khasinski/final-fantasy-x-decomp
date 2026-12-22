@@ -72,7 +72,7 @@ extern float Ch_GetDataScale(P1Chr *);
 
 extern void func_01B03F40(DrawCtx_09470_4bb0 *);
 extern void func_01B04B68(EgoChrOvr **);
-extern void func_01B04EC8(EgoChrOvr **);
+extern void EgoNode_detach(EgoChrOvr **);
 
 typedef struct {
     float mtx[4][4];
@@ -229,7 +229,7 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
     func_01B03F40(&frame.ctx);
     if (node->flags & 0x10) {
         frame.arg1 = node;
-        func_01B04EC8(&frame.arg1);
+        EgoNode_detach(&frame.arg1);
         frame.arg2 = node;
         func_01B04B68(&frame.arg2);
     }

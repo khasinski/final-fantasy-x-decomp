@@ -5,7 +5,7 @@
 extern unsigned char D_01B101A8[];
 extern unsigned char *D_01B102F0;
 extern void effect_target_make_scale_rot_mtx(int, void *);
-extern float g_fn_67d0(void);
+extern float effect_camera_get_depth_scale(void);
 extern void g_fn_fd00(void *, int);
 extern unsigned char g_sym_1a8[];
 

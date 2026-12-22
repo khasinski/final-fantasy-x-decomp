@@ -149,7 +149,7 @@ void ovl_09464_1f00(EffectContext *ctx)
                 m60 = w->sprite;
                 func_01B0C4E8(&m60);
                 m64 = ctx->task;
-                func_01B0E418(&m64);
+                EgoListItm_unlink(&m64);
             }
         }
         break;

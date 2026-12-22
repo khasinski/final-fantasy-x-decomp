@@ -18,7 +18,7 @@ extern P8Motion D_01B09038;
 extern u8 D_01B00428[];
 
 void shape_draw_work_reset(void);
-int func_01B08618(EffectScript *);
+int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 void effect_target_get_pos(int a0, void *a1, int a2);
@@ -44,7 +44,7 @@ void func_01B01648(P8Task *a0)
 
     shape_draw_work_reset();
     D_01B00764 = D_01B09060;
-    r = func_01B08618(&D_01B08FD8);
+    r = effect_script_run(&D_01B08FD8);
     if (Sg_GetPause() == 0) {
         int r2 = effect_motion_seq_update(&D_01B09038);
         if (r != 0 && r2 != 0) {

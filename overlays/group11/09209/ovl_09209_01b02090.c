@@ -11,9 +11,9 @@ extern EffectScript D_01B0BCD8;
 extern P8Motion D_01B0BD38;
 
 extern void shape_draw_work_reset(void);
-extern int func_01B0ABF8(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-extern void func_01B091F8(void);
+extern void effect_camera_update_all(void);
 extern void func_01B02428(void);
 extern void effect_task_free(void *);
 
@@ -24,12 +24,12 @@ void func_01B02090(void *a0)
 
     shape_draw_work_reset();
     D_01B01054 = D_01B0BD60;
-    r = func_01B0ABF8(&D_01B0BC78);
-    func_01B0ABF8(&D_01B0BCD8);
+    r = effect_script_run(&D_01B0BC78);
+    effect_script_run(&D_01B0BCD8);
     if (r == 0) {
         MMI_COPY_VEC_A3(s1 + 0x9B0, s1 + 0x9D0);
         effect_motion_seq_update(&D_01B0BD38);
-        func_01B091F8();
+        effect_camera_update_all();
     } else {
         *(int *)(s1 + 0x62B0) = 1;
         func_01B02428();

@@ -382,7 +382,7 @@ retry:
             arg34 = st->sub2310;
             func_01B07038(&arg34);
             arg38 = a0->w00;
-            func_01B0E710(&arg38);
+            EgoListItm_unlink(&arg38);
         }
         break;
     }

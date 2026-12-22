@@ -12,11 +12,11 @@ void func_01B04320(AttachedEffect *s0, EgoStdMat *s5) {
     args[0] = s0;
     args[1] = (void *)func_01B04230;
     args[2] = s0;
-    func_01B0FBF0(args);
+    EgoTask_init(args);
 
     args[0] = D_01B00B80;
     args[1] = s0;
-    func_01B0FFF8(args);
+    EgoTaskTag_push_back(args);
 
     args[0] = s2;
     args[1] = D_01B00B98;

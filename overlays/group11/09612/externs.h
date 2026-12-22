@@ -7,6 +7,6 @@ extern unsigned char D_01B0A3C0[];
 extern unsigned char *D_01B0A56C;
 extern unsigned char D_01B0FC10[];
 extern unsigned char D_01C00070[];
-extern void func_01B07860(void);
+extern void effect_camera_update_all(void);
 
 #endif /* OVL_09612_EXTERNS_H */

@@ -15,11 +15,11 @@ typedef struct {
     Ovl9141Data7838 *p; /* 0x00 */
 } Ovl9141Arg7838;
 
-extern void func_01B07A90(Ovl9141Arg7838 *arg);
+extern void EgoNode_attach(Ovl9141Arg7838 *arg);
 
 void func_01B07838(register Ovl9141Arg7838 *arg)
 {
-    func_01B07A90(arg);
+    EgoNode_attach(arg);
     arg->p->f30 = 1.0f;
     arg->p->f34 = 1.0f;
     arg->p->f38 = 1.0f;

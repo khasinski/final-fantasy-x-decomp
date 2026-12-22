@@ -5,8 +5,8 @@
 extern u8 D_01B02CD8[];
 extern void *D_01B1055C;
 
-static __inline__ void call_f148(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; func_01B0F148(m); }
-static __inline__ void call_f550(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B0F550(m); }
+static __inline__ void call_f148(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; EgoTask_init(m); }
+static __inline__ void call_f550(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; EgoTaskTag_push_back(m); }
 static __inline__ void call_96a0(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B096A0(m); }
 static __inline__ void call_b380(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B0B380(m); }
 static __inline__ void call_b408(void *a, u8 b) { struct { void *a; u8 pad; u8 b; } m; m.a = a; m.b = b; func_01B0B408(&m); }

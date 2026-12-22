@@ -4,8 +4,8 @@
 
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
-extern void func_01B04250(void);
-extern void func_01B0C110(void *);
+extern void ego_targets_init_battle(void);
+extern void EgoTaskTag_init(void *);
 extern void func_01B05798(void *);
 extern void func_01B06130(void *);
 extern void func_01B07D48(void *);
@@ -13,7 +13,7 @@ extern void func_01B067D8(void *);
 extern void func_01B08CB0(void *);
 extern void func_01B05C60(void *);
 extern void func_01B07790(void *);
-extern float func_01B0C600(void *);
+extern float ego_vec_angle_xz(void *);
 extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
 extern s32 MsGetDamageResult(s32, u8, void *, void *, void *);
@@ -62,10 +62,10 @@ s32 func_01B04CA8(void) {
     void *p0;
     s32 tmp;
 
-    func_01B04250();
+    ego_targets_init_battle();
     D_01B0004C = D_01D58200;
     p0 = D_01B008B0;
-    func_01B0C110(&p0);
+    EgoTaskTag_init(&p0);
 
     arg.p.a = D_01B008C8;
     arg.p.b = 0;
@@ -157,7 +157,7 @@ s32 func_01B04CA8(void) {
         MsGetChrPos(D_01B004EC, arg.vecs.v0);
         MsGetChrPos(id, arg.vecs.u.v1);
         sceVu0SubVector(arg.vecs.v0, arg.vecs.u.v1, arg.vecs.v0);
-        D_01B00E10 = func_01B0C600(arg.vecs.v0);
+        D_01B00E10 = ego_vec_angle_xz(arg.vecs.v0);
         MsSetChrRot(D_01B004EC, D_01B00E10);
     }
 

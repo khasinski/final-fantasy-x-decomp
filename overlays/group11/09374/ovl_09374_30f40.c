@@ -2,8 +2,8 @@
 typedef unsigned char u8;
 
 extern void fn_ovl_30c58(void);
-extern void fn_ovl_39b68(void *msg);
-extern void fn_ovl_39f70(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_32858(void *msg);
 extern void fn_ovl_38348(void *msg);
 extern void fn_ovl_38310(void *msg);
@@ -16,14 +16,14 @@ static __inline__ void call_39b68(void *a, void *b, void *c) {
     m[0] = a;
     m[1] = b;
     m[2] = c;
-    fn_ovl_39b68(m);
+    EgoTask_init(m);
 }
 
 static __inline__ void call_39f70(void *a, void *b) {
     void *m[2];
     m[0] = a;
     m[1] = b;
-    fn_ovl_39f70(m);
+    EgoTaskTag_push_back(m);
 }
 
 static __inline__ void call_358d0(void *a, void *b) {

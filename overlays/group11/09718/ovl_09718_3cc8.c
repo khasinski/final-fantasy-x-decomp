@@ -21,11 +21,11 @@ typedef struct {
     u8 sub594[0x40];
 } Work9718;
 
-extern s32 fn_ovl_3568(s32);
+extern s32 ego_chr_is_flying(s32);
 extern void fn_ovl_38b8(void);
 extern void fn_ovl_3a00(void);
-extern void fn_ovl_d9c8(void *);
-extern void fn_ovl_ddd0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void fn_ovl_9730(void *);
 extern void fn_ovl_5a38(void *);
 extern void fn_ovl_a8b8(void *);
@@ -56,15 +56,15 @@ void ovl_09718_3cc8(Work9718 *w, EgoChr *target, float scale)
     float c10;
     float cm5;
 
-    if (fn_ovl_3568(target->id) != 0) {
+    if (ego_chr_is_flying(target->id) != 0) {
         p[0] = w;
         p[1] = (void *)fn_ovl_38b8;
         p[2] = w;
-        fn_ovl_d9c8(p);
+        EgoTask_init(p);
 
         p[0] = g_ovl_dat_8b0;
         p[1] = w;
-        fn_ovl_ddd0(p);
+        EgoTaskTag_push_back(p);
 
         p8c8 = g_ovl_dat_8c8;
         sub220 = w->sub220;
@@ -125,11 +125,11 @@ void ovl_09718_3cc8(Work9718 *w, EgoChr *target, float scale)
         p[0] = w;
         p[1] = (void *)fn_ovl_3a00;
         p[2] = w;
-        fn_ovl_d9c8(p);
+        EgoTask_init(p);
 
         p[0] = g_ovl_dat_8b0;
         p[1] = w;
-        fn_ovl_ddd0(p);
+        EgoTaskTag_push_back(p);
 
         p8c8 = g_ovl_dat_8c8;
         sub220 = w->sub220;

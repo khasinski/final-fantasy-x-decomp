@@ -24,8 +24,8 @@ extern u8 D_01B0DBD0[];
 extern u8 D_01BC70C0[];
 extern u8 D_01CC70C0[];
 
-extern void func_01B01CE0(void);
-extern void func_01B0CB30(void *);
+extern void ego_targets_init_battle(void);
+extern void EgoTaskTag_init(void *);
 extern void func_01B035F0(Arg35F0 *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
@@ -36,10 +36,10 @@ int ovl_09150_27e0(void)
     Arg35F0 arg;
     void *p;
 
-    func_01B01CE0();
+    ego_targets_init_battle();
     D_01B0004C = D_01CC70C0;
     p = D_01B00AD0;
-    func_01B0CB30(&p);
+    EgoTaskTag_init(&p);
     arg.p0 = &D_01B00AE8;
     arg.w4 = 0;
     func_01B035F0(&arg);

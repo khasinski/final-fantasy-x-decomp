@@ -10,7 +10,7 @@ extern void effect_motion_seq_end(void *, int);
 extern void effect_target_set_visible(int, int);
 extern void effect_set_other_allies_visible(int);
 extern void effect_set_opponents_visible(int);
-extern void g_fn_af98(void);
+extern void effect_camera_free(void);
 
 int func_01B06058(void)
 {
@@ -32,6 +32,6 @@ void func_01B06070(void)
     effect_set_other_allies_visible(1);
     effect_set_opponents_visible(1);
     MsEffectCameraEnd(0);
-    g_fn_af98();
+    effect_camera_free();
     st->cleanedUp = 1;
 }

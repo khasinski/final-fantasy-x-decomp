@@ -19,11 +19,11 @@ void func_01B02DB0(u8 *a0, void *a1, void *a2) {
     arg.p.a = a0;
     arg.p.b = (void *)func_01B02CD8;
     arg.p.c = a0;
-    func_01B0E9E0(&arg.p);
+    EgoTask_init(&arg.p);
 
     arg.p.a = D_01B00B00;
     arg.p.b = a0;
-    func_01B0EDE8(&arg.p);
+    EgoTaskTag_push_back(&arg.p);
 
     arg.p.a = s2;
     arg.p.b = D_01B00B18;

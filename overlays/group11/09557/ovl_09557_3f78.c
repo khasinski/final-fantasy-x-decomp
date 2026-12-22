@@ -41,15 +41,15 @@ extern u8 D_01CADF80[];
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
-extern void func_01B02860(void);
+extern void ego_targets_init_battle(void);
 extern void func_01B03760(void);
 extern void func_01B043A8(void *);
 extern void func_01B04410(void *);
-extern void func_01B04630(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B04E18(void *);
-extern void func_01B0F148(void *);
-extern void func_01B0F498(void *);
-extern void func_01B0F550(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B03F78(Obj3F78 *o)
 {
@@ -57,10 +57,10 @@ void func_01B03F78(Obj3F78 *o)
     m.p0 = o;
     m.p4 = (void *)func_01B03760;
     m.p8 = o;
-    func_01B0F148(&m);
+    EgoTask_init(&m);
     m.p0 = D_01B00A10;
     m.p4 = o;
-    func_01B0F550(&m);
+    EgoTaskTag_push_back(&m);
     o->w50 = 0;
     o->w18 = 0;
 }
@@ -70,10 +70,10 @@ int func_01B03FD8(void)
     Msg2_09557_3f78 m;
     void *p;
 
-    func_01B02860();
+    ego_targets_init_battle();
     D_01B0004C = D_01CADF80;
     p = D_01B00A10;
-    func_01B0F498(&p);
+    EgoTaskTag_init(&p);
     m.p0 = &D_01B00A28;
     m.p4 = 0;
     func_01B04E18(&m);
@@ -100,7 +100,7 @@ int func_01B04108(void)
     void *p1;
 
     p0 = D_01B00A68;
-    func_01B04630(&p0);
+    EgoNode_detach(&p0);
     p1 = D_01B00A68;
     func_01B04410(&p1);
     return 0;

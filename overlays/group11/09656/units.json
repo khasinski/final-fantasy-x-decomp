@@ -31,7 +31,7 @@
     "discovered_code_bytes": 8,
     "functions": 1,
     "syms": {
-      "func_01B07C98": "0x01B07C98"
+      "effect_camera_update_all": "0x01B07C98"
     }
   },
   {
@@ -62,8 +62,8 @@
     "functions": 1,
     "syms": {
       "D_01B0A988": "0x01B0A988",
-      "func_01B07B20": "0x01B07B20",
-      "func_01B07E50": "0x01B07E50"
+      "effect_camera_init": "0x01B07B20",
+      "effect_camera_get_slot": "0x01B07E50"
     }
   },
   {
@@ -123,7 +123,7 @@
       "D_01B00984": "0x01B00984",
       "D_01B009A0": "0x01B009A0",
       "D_01B0A988": "0x01B0A988",
-      "func_01B07E50": "0x01B07E50"
+      "effect_camera_get_slot": "0x01B07E50"
     }
   },
   {
@@ -158,7 +158,7 @@
       "effect_task_alloc": "0x01B05D88",
       "effect_task_enqueue": "0x01B05F50",
       "particle_mgr_init": "0x01B06010",
-      "func_01B09678": "0x01B09678",
+      "effect_script_start": "0x01B09678",
       "func_01B09E20": "0x01B09E20"
     }
   },
@@ -340,8 +340,8 @@
       "effect_motion_seq_update": "0x01B05268",
       "effect_task_free": "0x01B05E08",
       "shape_draw_work_reset": "0x01B07470",
-      "func_01B07C98": "0x01B07C98",
-      "func_01B09698": "0x01B09698"
+      "effect_camera_update_all": "0x01B07C98",
+      "effect_script_run": "0x01B09698"
     }
   },
   {

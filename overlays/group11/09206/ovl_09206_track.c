@@ -5,7 +5,7 @@
 float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
 float float_table_sample_smooth(float x, float *tbl, int n, int stride);
 
-void func_01B0A2B0(EffectTrack *t, float out[3])
+void effect_camera_track_step_table_eased(EffectTrack *t, float out[3])
 {
     float *src = t->src;
 

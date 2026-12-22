@@ -13,7 +13,7 @@ extern void func_01B138B0(void *);
 extern void func_01B17A08(void *);
 extern void func_01B18B00(void *);
 extern void func_01B19840(void *);
-extern void func_01B1D7E8(void *);
+extern void EgoListItm_unlink(void *);
 extern unsigned char g_sym_0f40[];
 extern unsigned char g_sym_0f90[];
 extern unsigned char g_sym_0fd0[];

@@ -34,10 +34,10 @@ extern ObjAB8 D_01B00AB8;
 extern void *D_01B17B58[];
 extern void *g_PppCurrentHeapMgr;
 
-extern void func_01B04F58(void);
-extern void func_01B16B70(Msg78F8B *);
+extern void ego_sync_camera_and_pause(void);
+extern void EgoTaskTag_run_tasks(Msg78F8B *);
 extern void func_01B127C8(Msg78F8 *);
-extern void func_01B0BB38(Msg78F8 *);
+extern void EgoCtrl_visit(Msg78F8 *);
 
 int func_01B078F8(void)
 {
@@ -49,10 +49,10 @@ int func_01B078F8(void)
     }
 
     g_PppCurrentHeapMgr = D_01B17B58;
-    func_01B04F58();
+    ego_sync_camera_and_pause();
 
     m1.p0 = &D_01B00A60;
-    func_01B16B70(&m1);
+    EgoTaskTag_run_tasks(&m1);
 
     m0.p0 = D_01B00830;
     m0.tag = D_01B00A74;
@@ -60,11 +60,11 @@ int func_01B078F8(void)
 
     m0.p0 = D_01B00A78;
     m0.tag = D_01B00A74;
-    func_01B0BB38(&m0);
+    EgoCtrl_visit(&m0);
 
     m0.p0 = &D_01B00AB8;
     m0.tag = D_01B00A74;
-    func_01B0BB38(&m0);
+    EgoCtrl_visit(&m0);
 
     if (D_01B00A60.f10 & D_01B00A58) {
         if (D_01B00AB8.count == 0) {

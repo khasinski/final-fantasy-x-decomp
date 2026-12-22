@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 
 
-void func_01B07F98(register void *out, register void *m0, register void *m1)
+void ego_mtx_mul(register void *out, register void *m0, register void *m1)
 {
     DIntr();
     __asm__ volatile(

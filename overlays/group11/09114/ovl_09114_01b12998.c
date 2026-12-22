@@ -30,7 +30,7 @@ typedef struct Visit12998 {
 
 extern void *g_pkt_0048;
 extern void *op_flash_ot(void *, u32, unsigned char, unsigned char);
-extern void g_fn_12be0(void *);
+extern void EgoNode_detach(void *);
 
 static inline void iter_children(Visit12998 *it)
 {
@@ -91,7 +91,7 @@ void ovl_09114_01b12998(Visit12998 *ctx)
             }
         } else if (n->flags & 1) {
             msg[0] = n;
-            g_fn_12be0(msg);
+            EgoNode_detach(msg);
         }
     }
 }

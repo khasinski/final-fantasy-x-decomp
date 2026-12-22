@@ -49,9 +49,9 @@ extern s32 D_01B00828;
 extern ObjF80_09138_1f18 D_01B00F80;
 extern void *D_01B0E3FC;
 
-extern int func_01B01BC8(u32);
+extern int ego_chr_is_flying(u32);
 extern void func_01B06CB8(void *);
-extern void func_01B0D088(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09138_1f18(Task9138 *a0)
 {
@@ -72,7 +72,7 @@ void ovl_09138_1f18(Task9138 *a0)
             func_01B07760(p);
 
             sceVu0CopyVector(&w->pos370, &w->pos3A0);
-            if (func_01B01BC8(D_01B00838) != 0) {
+            if (ego_chr_is_flying(D_01B00838) != 0) {
                 w->pos370.y += 20.0f;
             } else {
                 w->pos370.y += 4.0f;
@@ -178,7 +178,7 @@ void ovl_09138_1f18(Task9138 *a0)
             func_01B06CB8(p);
 
             p[12] = a0->w00;
-            func_01B0D088(&p[12]);
+            EgoListItm_unlink(&p[12]);
         }
         break;
     }

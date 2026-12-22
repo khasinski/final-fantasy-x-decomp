@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_01B0E408(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef struct {
     void *f0;
@@ -24,7 +24,7 @@ loop:
         goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
     case 10000: {
         void *p = arg->f0;
-        func_01B0E408(&p);
+        EgoListItm_unlink(&p);
         break;
     }
     }

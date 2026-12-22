@@ -5,16 +5,16 @@
 #include "ovl_resident.h"
 extern Scene9642 *D_01B09148;
 
-extern void func_01B06430(int);
-extern EffectCamera *func_01B06760(int);
+extern void effect_camera_init(int);
+extern EffectCamera *effect_camera_get_slot(int);
 
 void func_01B01358(void)
 {
     Scene9642 *w = D_01B09148;
     EffectCamera *o;
 
-    func_01B06430(0);
-    o = func_01B06760(0);
+    effect_camera_init(0);
+    o = effect_camera_get_slot(0);
     o->useTransform = 1;
     sceVu0UnitMatrix(o);
     sceVu0RotMatrixY(o, o, w->heading);

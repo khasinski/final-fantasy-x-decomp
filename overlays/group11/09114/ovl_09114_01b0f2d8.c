@@ -20,9 +20,9 @@ extern u32 D_01B00F50;
 extern u32 D_01B1FBD8;
 extern int D_01B00B80;
 
-extern void func_01B0B488(void);
-extern void func_01B1DBE8(void *);
-extern void func_01B131F8(void *);
+extern void ego_sync_camera_and_pause(void);
+extern void EgoTaskTag_run_tasks(void *);
+extern void EgoCtrl_visit(void *);
 extern void MsEffectTerminate(int);
 void func_01B0F2D8(void *arg0, void *arg1)
 {
@@ -34,22 +34,22 @@ void func_01B0F2D8(void *arg0, void *arg1)
     }
 
     g_PppCurrentHeapMgr = D_01B1EB50;
-    func_01B0B488();
+    ego_sync_camera_and_pause();
 
     ctx.node = D_01B00D30;
     ctx.tick = D_01B00964;
     func_01B19840(&ctx);
 
     m[0] = &D_01B00F58;
-    func_01B1DBE8(m);
+    EgoTaskTag_run_tasks(m);
 
     ctx.node = D_01B00F70;
     ctx.tick = D_01B00964;
-    func_01B131F8(&ctx);
+    EgoCtrl_visit(&ctx);
 
     ctx.node = &D_01B00FB0;
     ctx.tick = D_01B00964;
-    func_01B131F8(&ctx);
+    EgoCtrl_visit(&ctx);
 
     if (D_01B00F58.f10 & D_01B00F50) {
         if (D_01B00FB0.f18 == 0) {

@@ -9,10 +9,10 @@ int func_01B0B430(EgoPair9693 *w, EgoPairActor *actor, int side, EgoVec *origin,
     m[0] = w;
     m[1] = (void *)func_01B0B0C8;
     m[2] = w;
-    func_01B16C58(m);
+    EgoTask_init(m);
     m[0] = D_01B00960;
     m[1] = w;
-    func_01B17060(m);
+    EgoTaskTag_push_back(m);
     w->parent = parent;
     w->common.secondOrigin = origin;
     w->common.side = side;

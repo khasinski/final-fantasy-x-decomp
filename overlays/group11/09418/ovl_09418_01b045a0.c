@@ -16,13 +16,13 @@ extern HeapCfg *D_01B0F4FC;
 extern u8 D_01BC3480;
 extern u8 D_01CC3480;
 
-extern void func_01B02E48(void);
+extern void ego_targets_init_simple(void);
 extern void func_01B040C8(void *);
 extern void func_01B04120(void *);
 extern void func_01B04EE8(void *);
-extern void func_01B0CFF8(void *);
-extern void func_01B0D348(void *);
-extern void func_01B0D400(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 typedef struct {
     u8 pad00[0x18];
@@ -43,11 +43,11 @@ void func_01B04538(OvlB_09418_01b045a0 *a0) {
     arg0.p00 = a0;
     arg0.p04 = (void *)func_01B04120;
     arg0.p08 = a0;
-    func_01B0CFF8(&arg0);
+    EgoTask_init(&arg0);
 
     arg0.p00 = &D_01B00B40;
     arg0.p04 = a0;
-    func_01B0D400(&arg0);
+    EgoTaskTag_push_back(&arg0);
 
     a0->f18 = 0;
     a0->f1C = a0->f20 = 0.0f;
@@ -63,10 +63,10 @@ int func_01B045A0(void) {
     } arg0;
     void *tmp10;
 
-    func_01B02E48();
+    ego_targets_init_simple();
     D_01B0004C = &D_01CC3480;
     tmp10 = &D_01B00B40;
-    func_01B0D348(&tmp10);
+    EgoTaskTag_init(&tmp10);
 
     arg0.p00 = D_01B00B58;
     arg0.p04 = 0;

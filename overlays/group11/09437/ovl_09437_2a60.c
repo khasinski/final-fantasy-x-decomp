@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern void effect_copy_screen_camera_mtx(void *, void *);
-extern float func_01B08600(void);
+extern float effect_camera_get_depth_scale(void);
 
 void func_01B02A60(u8 *s2)
 {
@@ -20,7 +20,7 @@ void func_01B02A60(u8 *s2)
     v[3] = 1.0f;
     sceVu0ApplyMatrix(s2 + 0xD0, s2 + 0x80, v);
     *(float *)(s2 + 0xDC) = 1.0f;
-    sc = func_01B08600() * 0.001f;
+    sc = effect_camera_get_depth_scale() * 0.001f;
     *(float *)(s2 + 0x6C) = sc;
     *(float *)(s2 + 0x68) = sc;
     *(float *)(s2 + 0x64) = sc;

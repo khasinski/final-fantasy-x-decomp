@@ -18,9 +18,9 @@ extern u8 D_01C4DB70[];
 extern void func_01B02A60(void);
 extern void func_01B02F38(struct EgoGroupEffect *);
 extern void func_01B03A40(void *);
-extern void func_01B0BBF8(EgoTaskTag **);
+extern void EgoTaskTag_init(EgoTaskTag **);
 
-int func_01B02FA0(void)
+int ego_effect_init(void)
 {
     void *msg[2];
     EgoTaskTag *root;
@@ -29,7 +29,7 @@ int func_01B02FA0(void)
     func_01B02A60();
     D_01B0004C = D_01C4DB70;
     root = &D_01B008A0;
-    func_01B0BBF8(&root);
+    EgoTaskTag_init(&root);
 
     msg[0] = &D_01B008B8;
     msg[1] = 0;

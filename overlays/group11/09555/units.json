@@ -50,11 +50,11 @@
       "particle_mgr_init": "0x01B064A8",
       "particle_mgr_update": "0x01B06660",
       "shape_draw_work_reset": "0x01B07908",
-      "func_01B07FB8": "0x01B07FB8",
-      "func_01B08130": "0x01B08130",
-      "func_01B082E8": "0x01B082E8",
-      "func_01B09B10": "0x01B09B10",
-      "func_01B09B30": "0x01B09B30",
+      "effect_camera_init": "0x01B07FB8",
+      "effect_camera_update_all": "0x01B08130",
+      "effect_camera_get_slot": "0x01B082E8",
+      "effect_script_start": "0x01B09B10",
+      "effect_script_run": "0x01B09B30",
       "func_01B0A020": "0x01B0A020"
     },
     "container_layouts": [
@@ -103,11 +103,11 @@
           "particle_mgr_init": "0x01B064A8",
           "particle_mgr_update": "0x01B06660",
           "shape_draw_work_reset": "0x01B07908",
-          "func_01B07FB8": "0x01B07FB8",
-          "func_01B08130": "0x01B08130",
-          "func_01B082E8": "0x01B082E8",
-          "func_01B09B10": "0x01B09B10",
-          "func_01B09B30": "0x01B09B30",
+          "effect_camera_init": "0x01B07FB8",
+          "effect_camera_update_all": "0x01B08130",
+          "effect_camera_get_slot": "0x01B082E8",
+          "effect_script_start": "0x01B09B10",
+          "effect_script_run": "0x01B09B30",
           "func_01B0A020": "0x01B0A020"
         }
       },
@@ -156,11 +156,11 @@
           "particle_mgr_init": "0x01B05160",
           "particle_mgr_update": "0x01B05318",
           "shape_draw_work_reset": "0x01B065C0",
-          "func_01B07FB8": "0x01B06C70",
-          "func_01B08130": "0x01B06DE8",
-          "func_01B082E8": "0x01B06FA0",
-          "func_01B09B10": "0x01B087C8",
-          "func_01B09B30": "0x01B087E8",
+          "effect_camera_init": "0x01B06C70",
+          "effect_camera_update_all": "0x01B06DE8",
+          "effect_camera_get_slot": "0x01B06FA0",
+          "effect_script_start": "0x01B087C8",
+          "effect_script_run": "0x01B087E8",
           "func_01B0A020": "0x01B08CD8"
         }
       }
@@ -223,7 +223,7 @@
       "shape_player_init": "0x01B07948",
       "func_01B07B28": "0x01B07B28",
       "func_01B07BA8": "0x01B07BA8",
-      "func_01B080F8": "0x01B080F8",
+      "effect_camera_free": "0x01B080F8",
       "func_01B09C30": "0x01B09C30",
       "func_01B09DE8": "0x01B09DE8",
       "func_01B0A0B8": "0x01B0A0B8"

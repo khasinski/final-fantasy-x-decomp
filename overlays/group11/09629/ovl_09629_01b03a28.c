@@ -34,11 +34,11 @@ void ovl_09629_01b03a28(Obj3A28 *o)
     p[1] = g_fn_36e0;
     msg[0] = o->subB8;
     msg[2] = o;
-    func_01B0D050(p);
+    EgoTask_init(p);
 
     msg[0] = g_sym_0a20;
     msg[1] = o->subB8;
-    func_01B0D458(p);
+    EgoTaskTag_push_back(p);
 
     Sg_LightGetColor(3, o->v00);
     tmp[0] = 0.3f;

@@ -26,17 +26,17 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void ovl_6e68(P8CharacterPath *, int, void *, int, float, float, float);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_target_bindeff_off(int);
-extern void ovl_51f0(int);
-extern void ovl_54d8(int);
-extern EffectCamera *ovl_5520(int);
-extern void ovl_6d48(EffectScript *, EffectScriptWord *);
+extern void effect_camera_init(int);
+extern void effect_camera_set_active(int);
+extern EffectCamera *effect_camera_get_slot(int);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern int ovl_6d68(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern int particle_mgr_update(P8PppMgr *, void *);
 extern void effect_motion_seq_end(P8Motion *, int);
 extern void effect_target_set_visible_appear(int, int);
-extern void ovl_5330(void);
+extern void effect_camera_free(void);
 extern void effect_task_terminate_after_delay(P8Task *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_get_pos(int, void *, int);
@@ -44,7 +44,7 @@ extern float effect_target_get_yaw(int);
 extern void effect_target_set_gravity(int, int);
 extern int effect_target_get_handle(int);
 extern void Ch_EnMapID(int, int);
-extern void ovl_5638(EffectCamera *, int, float *, int, int);
+extern void effect_camera_track_set_table(EffectCamera *, int, float *, int, int);
 extern void ovl_7190(ParticleShake *, int);
 
 void ovl_09297_0cf8(P8Task *task);
@@ -68,10 +68,10 @@ int ovl_09297_0b68(void)
     ovl_6e68(&g_7440, -1, pos, 28, 0.7f, 1.3f, 0.99f);
     effect_motion_seq_init(-1, &g_7440.motion, g_5e0);
     effect_target_bindeff_off(-1);
-    ovl_51f0(1);
-    ovl_54d8(0);
+    effect_camera_init(1);
+    effect_camera_set_active(0);
 
-    cam = ovl_5520(-1);
+    cam = effect_camera_get_slot(-1);
     cam->ref1.x = -376.0f;
     cam->ref1.y = 65.0f;
     cam->ref1.z = 199.0f;
@@ -79,20 +79,20 @@ int ovl_09297_0b68(void)
     cam->ref0.y = -5.0f;
     cam->ref0.z = 64.0f;
 
-    ovl_6d48(&g_7530, g_568);
+    effect_script_start(&g_7530, g_568);
     effect_task_enqueue(effect_task_alloc(ovl_09297_0cf8));
     return 0;
 }
 
 void ovl_09297_0cf8(P8Task *task)
 {
-    int a = ovl_6d68(&g_7530);
+    int a = effect_script_run(&g_7530);
     int b = particle_mgr_update(&g_7590, g_7cf4);
 
     if (b == 1 && a == 1) {
         effect_motion_seq_end(&g_7440.motion, 1);
         effect_target_set_visible_appear(-1, 0);
-        ovl_5330();
+        effect_camera_free();
         SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
 }
@@ -163,7 +163,7 @@ void ovl_09297_0f98(void)
 
 void ovl_09297_1078(void)
 {
-    EffectCamera *cam = ovl_5520(-1);
+    EffectCamera *cam = effect_camera_get_slot(-1);
 
     cam->ref1.x = 128.0f;
     cam->ref1.y = -16.0f;
@@ -175,10 +175,10 @@ void ovl_09297_1078(void)
 
 void ovl_09297_10d8(void)
 {
-    EffectCamera *cam = ovl_5520(-1);
+    EffectCamera *cam = effect_camera_get_slot(-1);
 
-    ovl_5638(cam, 0, g_630, 2, 40);
-    ovl_5638(cam, 1, g_648, 2, 40);
+    effect_camera_track_set_table(cam, 0, g_630, 2, 40);
+    effect_camera_track_set_table(cam, 1, g_648, 2, 40);
 }
 
 void ovl_09297_1138(void)

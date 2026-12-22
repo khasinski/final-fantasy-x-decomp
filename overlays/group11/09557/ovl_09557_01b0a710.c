@@ -9,10 +9,10 @@ typedef struct ArgA710 {
     ObjA710 *obj;
 } ArgA710;
 
-extern void func_01B0AA40(ArgA710 *);
+extern void EgoNode_attach(ArgA710 *);
 
 void func_01B0A710(register ArgA710 *s0)
 {
-    func_01B0AA40(s0);
+    EgoNode_attach(s0);
     s0->obj->f38 = 0;
 }

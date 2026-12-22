@@ -9,7 +9,7 @@ extern void func_01B26338(void *);
 extern void func_01B28D10(void *);
 extern void func_01B28DB8(void *);
 extern void func_01B2CCC8(void *);
-extern void func_01B2CCF0(void *);
+extern void EgoListItm_unlink(void *);
 
 #include "../../types/Targets.h"
 #include "externs.h"
@@ -256,7 +256,7 @@ again:
                     func_01B28D10(&c15);
                 }
                 c16 = event->node;
-                func_01B2CCF0(&c16);
+                EgoListItm_unlink(&c16);
                 c17 = event->node;
                 func_01B2CCC8(&c17);
                 obj->state = 20000;

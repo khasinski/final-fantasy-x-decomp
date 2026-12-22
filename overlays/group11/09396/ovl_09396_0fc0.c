@@ -14,13 +14,13 @@ typedef struct Ovl09396Ctx {
 extern u8 *D_01B07B68;
 
 
-float func_01B00EF0(void);
+float effect_camera_get_depth_scale(void);
 int particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 void func_01B00FC0(void)
 {
     Ovl09396Ctx *ctx = (Ovl09396Ctx *)(D_01B07B68 + 0x5F0);
-    float sc = func_01B00EF0() * 0.008f;
+    float sc = effect_camera_get_depth_scale() * 0.008f;
 
     particle_mgr_start(D_01B07AA0, ctx, 5, 0, sc, 0, 0);
     {

@@ -2,7 +2,7 @@
 
 extern void g_fn_ba8(void *);
 extern void g_fn_c88(void *);
-extern void g_fn_390(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef struct {
     int a;
@@ -103,7 +103,7 @@ loop:
         break;
     case 10000:
         msg4.a = *(int *)(a0 + 0);
-        g_fn_390(&msg4);
+        EgoListItm_unlink(&msg4);
         break;
     }
 

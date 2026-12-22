@@ -528,3 +528,214 @@ overlays/group11/09335/ovl_09335_p1_5e50.c	func_01B05E50	opus_md_draw_band_nofog
 overlays/group11/09044/ovl_09044_p1_7518.c	func_01B07518	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
 overlays/group11/09065/ovl_09065_p1_7938.c	func_01B07938	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
 overlays/group11/09335/ovl_09335_p1_73a8.c	func_01B073A8	opus_md_draw_tri_dissolve_nofog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha without fog (p1_md_7938.inc.c, VTX_SHIFT=4).
+overlays/group11/09047/ovl_09047_base.c	func_01B03548	EgoBs2_init	Installs EgoBs2 class pointer (D_01B025F0) on a->node.
+overlays/group11/09047/ovl_09047_base.c	func_01B035C8	EgoBs2_reset_count	Resets EgoCounter::count to 0.
+overlays/group11/09047/ovl_09047_base.c	func_01B035F8	EgoNode_init	Installs EgoNode class pointer (D_01B02610) and attaches node via EgoNode_attach.
+overlays/group11/09047/ovl_09047_node.c	func_01B03778	EgoNode_attach	Initializes EgoNode child ring/mark=255 and appends node to parent child list if parent != NULL (func_01B03778_09047.inc.c).
+overlays/group11/09125/ovl_09125_o0_1f60.c	func_01B01F60	EgoNode_attach	Initializes EgoNode child ring/mark=255 and appends node to parent child list if parent != NULL (func_01B03778_09047.inc.c).
+overlays/group11/09047/ovl_09047_node.c	func_01B03868	EgoNode_visit	Visits EgoNode children in reverse order when root->mark != it->mark, updates mark, and sets it->done = 1 (func_01B03868_09047.inc.c).
+overlays/group11/09125/ovl_09125_o0_2050.c	func_01B02050	EgoNode_visit	Visits EgoNode children in reverse order when root->mark != it->mark, updates mark, and sets it->done = 1 (func_01B03868_09047.inc.c).
+overlays/group11/09047/ovl_09047_p6_33d8.c	func_01B033D8	EgoNode_visit	Optimized (-O2) copy of EgoNode_visit: visits children reverse-order when root->mark != it->mark and updates mark/done.
+overlays/group11/09047/ovl_09047_node.c	func_01B03940	EgoNode_detach	Unlinks EgoNode from its parent circular child list and clears node->parent (func_01B03940_09047.inc.c).
+overlays/group11/09125/ovl_09125_o0_2170.c	func_01B02170	EgoNode_detach	Unlinks EgoNode from its parent circular child list and clears node->parent (func_01B03940_09047.inc.c).
+overlays/group11/09047/ovl_09047_p6_34a0.c	func_01B034A0	EgoNode_detach	Optimized (-O2) copy of EgoNode_detach: unlinks EgoNode from its parent circular child list.
+overlays/group11/09047/ovl_09047_node2.c	func_01B07CB8	EgoNode_append_child	Appends a child node to the tail of parent circular child list and increments parent->count.
+overlays/group11/09125/ovl_09125_o0_1a10.c	func_01B01A10	EgoNode_append_child	Appends a child node to the tail of parent circular child list and increments parent->count.
+overlays/group11/09047/ovl_09047_p6_3468.c	func_01B03468	EgoNode_append_child	Optimized (-O2) copy of EgoNode_append_child: appends child node to parent circular child list.
+overlays/group11/09125/ovl_09125_o0_1e20.c	func_01B01E20	EgoCtrl_visit	EgoCtrl visit method (docs/ego-methods.tsv): skips traversal when cur->b1B != 0 and global pause D_01B00040 != 0, else calls EgoNode_visit.
+overlays/group11/09047/ovl_09047_p6_32c0.c	func_01B032C0	EgoTgts_init	Initializes EgoTgts node (klass = D_01B025B0), attaches to parent, fetches MsGetTargetList, and initializes per-target EgoChr slots.
+overlays/group11/09047/ovl_09047_p6_2fa0.c	func_01B02FA0	ego_effect_init	Initializes Ego effect runtime: targets, root EgoTaskTag and EgoNodes, OEF2 header/PPP heap, texture/sound cues, and group effect.
+overlays/group11/09047/ovl_09047_unlink.c	func_01B0B6A8	EgoListItm_unlink	EgoListItm/EgoTaskItm/EgoTask unlink method (docs/ego-methods.tsv): removes item from its doubly-linked ring.
+overlays/group11/09047/ovl_09047_task2.c	func_01B0B818	EgoTaskItm_run	EgoTaskItm run method (docs/ego-methods.tsv): unlinks self and sets removed=1 when flags & 1, else removed=0.
+overlays/group11/09047/ovl_09047_task2.c	func_01B0B8A8	EgoTask_init	Initializes EgoTask (klass = D_01B02790, self-linked ring, callback func and context).
+overlays/group11/09047/ovl_09047_task.c	func_01B0B9C8	EgoTask_run	EgoTask run method (docs/ego-methods.tsv): unlinks self if flags & 1, otherwise invokes a->obj->func(&call).
+overlays/group11/09047/ovl_09047_task.c	func_01B0BAB0	EgoListTag_init	Initializes EgoListTag (klass = D_01B027B8) and initializes its empty ring.
+overlays/group11/09047/ovl_09047_ringadd.c	func_01B0BB38	EgoListTag_push_back	Inserts an EgoListItm at the tail of an EgoListTag circular ring.
+overlays/group11/09047/ovl_09047_task3.c	func_01B0BBF8	EgoTaskTag_init	Initializes EgoTaskTag (klass = D_01B027D8), empties its ring, and sets idle flag=1.
+overlays/group11/09047/ovl_09047_link.c	func_01B0BCB0	EgoTaskTag_push_back	Appends a task item to EgoTaskTag ring and clears the idle bit (flags &= ~1).
+overlays/group11/09047/ovl_09047_link.c	func_01B0BD50	EgoTaskTag_run_tasks	EgoTaskTag runTasks method (docs/ego-methods.tsv): dispatches EGO_TASK_RUN across ring items when unpaused and marks idle when empty.
+overlays/group11/09047/ovl_09047_se2.c	func_01B0A260	EgoSe_start	Sets EgoSe delay and arms pending sound trigger flag (flags |= 1).
+overlays/group11/09047/ovl_09047_se2.c	func_01B0A2A8	EgoSe_init	Initializes EgoSe node with OEF2 sound entry (chunk 6), transform frame, position node, vol=64, and w28=256.
+overlays/group11/09047/ovl_09047_se.c	func_01B0A370	EgoSe_visit	Visits EgoSe position/frame, counts down delay to trigger op_oef2_se_on/op_oef2_se_3d_on, or updates 3D sound position via op_oef2_se_3d_move.
+overlays/group11/09047/ovl_09047_pppfree.c	func_01B0AA50	EgoNdPart_free	Frees EgoNdPart particle via _pppAllFreePObject on its HeapMgr and invokes parent cleanup.
+overlays/group11/09047/ovl_09047_pppctl.c	func_01B0AB00	EgoNdPart_set_delay	Sets EgoNdPart start delay field from control message.
+overlays/group11/09047/ovl_09047_pppctl.c	func_01B0AB38	EgoNdPart_set_active	Clears or sets EgoNdPart suspended flag (bit 2) based on a->val.
+overlays/group11/09047/ovl_09047_pppctl.c	func_01B0ABA8	EgoNdPart_start_color_fade	Starts linear color fade on EgoNdPart from current particle.scale/4096 to targetColor over a->time frames.
+overlays/group11/09047/ovl_09047_ppp.c	func_01B0ACD8	EgoNdPart_init	Initializes EgoNdPart node, attaches transform and HeapMgr, starts particle via _pppStartPart, and copies scale.
+overlays/group11/09047/ovl_09047_ppp.c	func_01B0ADE0	EgoNdPart_stop	Stops EgoNdPart particle via _pppAllFreePObject unless already finished (flags & 4).
+overlays/group11/09125/ovl_09125_o0_91b8.c	func_01B091B8	EgoNdPart_visit	EgoNdPart visit method: steps delay/color fade, builds world/view/screen matrices, runs _pppRunPart, destroys when done, and fires callbacks.
+overlays/group11/09047/ovl_09047_pprun.c	func_01B0B568	ego_ppp_run_part	Selects g_PppCurrentHeapMgr = heap and invokes _pppRunPart(part, flags).
+overlays/group11/09125/ovl_09125_o0_5540.c	func_01B05540	ego_vec3_len	Computes 3-component vector length sqrt(x^2 + y^2 + z^2) in VU0.
+overlays/group11/09125/ovl_09125_o0_7f98.c	func_01B07F98	ego_mtx_mul	Computes 4x4 matrix product out = m0 * m1 in VU0 bracketed by DIntr/EIntr.
+overlays/group11/09125/ovl_09125_o0_8068.c	func_01B08068	ego_vec3_add	Adds 3-component vectors v0.xyz = v1.xyz + v2.xyz in VU0.
+overlays/group11/09125/ovl_09125_o0_9888.c	func_01B09888	ego_vec3_scale	Scales a 3-component vector dst.xyz = src.xyz * s in VU0.
+overlays/group11/09125/ovl_09125_o0_af38.c	func_01B0AF38	ego_sqrtf	Computes scalar float square root using VU0 vsqrt.
+overlays/group11/09125/ovl_09125_open_0f48.c	func_01B00F48	ego_chr_is_flying	Returns 1 if MsGetChrModelID(chr_id) is in the flying-model whitelist (0x1071..0x108C), else MsGetChrFly(chr_id) != 0.
+overlays/group11/09047/ovl_09047_angle.c	func_01B07238	ego_dir_rad_to_yaw	Converts battle character facing radians to Ego yaw radians (3*pi/2 - rad).
+overlays/group11/09047/ovl_09047_angle.c	func_01B07278	ego_rad_to_angle16	Converts radians to 16-bit full-turn angle units (rad * 32768 / pi).
+overlays/group11/09047/ovl_09047_chrdir.c	func_01B072D8	ego_chr_get_yaw16	Reads MsGetChrDir(id) and converts it to a 16-bit Ego yaw angle.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B028F8	ego_targets_update_btl_pos	Populates target battle positions D_01B00500[i] via MsGetChrBtlPos for all D_01B004E4 targets.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02980	ego_root_mat_init	Initializes the root identity EgoStdMat (D_01B00690) with zero pos/rot and unit scale nodes.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02A60	ego_targets_init_battle	Initializes battle effect targets (MsGetEff2Chr, MsGetTargetList, target positions, ground Y, and root EgoStdMat).
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02B28	ego_targets_init_simple	Stores effect id and initializes root EgoStdMat without querying battle target lists.
+overlays/group11/09047/ovl_09047_tgt.c	func_01B02B38	ego_sync_camera_and_pause	Copies screen/camera matrices into Ego and PPP globals and updates pause flags from Sg_GetCurExecFrames().
+overlays/group11/09047/ovl_09047_rot.c	func_01B088C8	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (func_01B088C8_09047.inc.c).
+overlays/group11/09251/ovl_09251_d328.c	func_01B0D388	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (func_01B088C8_09047.inc.c).
+overlays/group11/09526/ovl_09526_b708.c	func_01B0B768	ego_mtx_rot_xyz	Builds 4x4 Euler rotation matrix Rx * Ry * Rz from 16-bit angles (func_01B088C8_09047.inc.c).
+overlays/group11/09047/ovl_09047_rot.c	func_01B08B50	ego_mtx_rot_yxz	Builds 4x4 Euler rotation matrix Ry * Rx * Rz from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B08DD8	ego_mtx_rot_yzx	Builds 4x4 Euler rotation matrix Ry * Rz * Rx from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B09060	ego_mtx_rot_zyx	Builds 4x4 Euler rotation matrix Rz * Ry * Rx from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B092E8	ego_mtx_rot_xzy	Builds 4x4 Euler rotation matrix Rx * Rz * Ry from 16-bit angles.
+overlays/group11/09047/ovl_09047_rot.c	func_01B09570	EgoStdMat_init	Initializes EgoStdMat node links (n0 pos, n1 rot, n2 scale, parent, order=0).
+overlays/group11/09047/ovl_09047_xform.c	func_01B09630	EgoStdMat_visit	EgoStdMat visit method: visits pos/rot/scale/parent nodes and composes local and world rotation/transform matrices.
+overlays/group11/09047/ovl_09047_ray.c	func_01B0BE70	ego_ray_sphere_hit	Tests ray-sphere intersection and writes nearest hit distance to ray->t, returning 1 on hit.
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C080	ego_vec_diff_angle_xz	Subtracts a - b and returns its XZ plane angle via ego_vec_angle_xz.
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C0E8	ego_vec_angle_xz	Computes quadrant-aware atan2(v[2], v[0]) in radians (or 2*pi if both are zero).
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C390	ego_vec_angle_yw	Computes quadrant-aware atan2(v[3], v[1]) in radians (or 2*pi if both are zero).
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C650	ego_vec_angle_wy	Computes quadrant-aware atan2(v[1], v[3]) in radians (or 2*pi if both are zero).
+overlays/group11/09047/ovl_09047_ray.c	func_01B0C910	ego_solve_arc_intercept	Solves quadratic orbit/arc intercept equation returning nearest/farthest distance *dist and -atan2(y, x) into *angle.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04A98	EgoChr_cloth_reset	Resets character cloth simulation via Ch_ClothReset2(c->chr).
+overlays/group11/09047/ovl_09047_chr.c	func_01B04AE8	EgoChr_calc_elements	Updates skeleton elements via Ch_CalcElement on the character and its two weapon handles.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04BB0	EgoChr_get_scale	Reads character XYZ scale and Ch_GetDataScale(c->chr) * 0.001f into output vec4.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04CA0	EgoChr_get_clamped_width	Writes (1, 1, 1, clamp(MsGetChrWidth(c->id), min, max)) into output vec4.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04DE0	EgoChr_set_gravity	Enables or disables character gravity via MsSetChrGravity and stores previous value in c->gravity.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04E70	EgoChr_set_clip	Sets character clipping enable flag via Ch_EnClip(c->chr, flag).
+overlays/group11/09047/ovl_09047_chr.c	func_01B04EC8	EgoChr_set_draw_situation	Sets Ch_DrawSetSituation on character and weapons, saving draw flags via op_et_draw_flags_save when non-zero.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04FF8	EgoChr_set_draw_en_effect	Calls Ch_DrawEnEffect(c->chr, a->a[0].i == 0).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05058	EgoChr_set_hide	Hides or shows character via Ch_SetHideEffect or MsSetChrVisible(c->id, arg == 0).
+overlays/group11/09047/ovl_09047_chr.c	func_01B050F0	EgoChr_set_shade_color	Sets character shade color via Ch_SetShadeCol(c->chr, r, g, b, mode).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05150	EgoChr_start_bounce	Configures vertical bounce physics (velocity, gravity, restitution, drag, count), disables chr gravity, and sets flags |= 0x40.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05250	EgoChr_set_pos	Sets battle character position via MsSetChrPos(c->id, a->a[0].v).
+overlays/group11/09047/ovl_09047_chr.c	func_01B052C8	EgoChr_set_org_mtx	Attaches an origin transform matrix via Ch_SetOrgMatrix(c->chr, org->mtxA0) and sets flags |= 0x10.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05340	EgoChr_clear_org_mtx	Clears Ch_SetOrgMatrix(c->chr, 0), clears flags bit 0x10, and snaps position to c->org->posD0.
+overlays/group11/09047/ovl_09047_chr.c	func_01B053E8	EgoChr_start_return_lerp	Starts exponential position lerp back to saved pos20 at rate a->a[0].f (flags |= 8).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05488	EgoChr_start_lerp_to	Saves current position in pos20 and starts exponential lerp toward a->a[0].v at rate a->a[1].f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05538	EgoChr_start_lerp_offset	Saves current position in pos20 and starts exponential lerp toward pos20 + a->a[0].v at rate a->a[1].f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05600	EgoChr_get_dist_to_chr	Computes 3D Euclidean distance between c->id and a->a[1].i via ego_vec3_len.
+overlays/group11/09047/ovl_09047_chr.c	func_01B056B8	EgoChr_calc_arc_height_to_chr	Computes launch elevation height (tan(ang)*dist/cos(ang) - dy) between c->id and target character a->a[1].i.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05818	EgoChr_calc_arc_height_to_pos	Computes launch elevation height (tan(ang)*dist/cos(ang) - dy) between c->id and target position a->a[1].v.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05960	EgoChr_get_yaw16_to_pos	Computes 16-bit Ego yaw vector (0, yaw16, 0) from c->id toward position a->a[1].v.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05A38	EgoChr_get_yaw16	Reads character facing as 16-bit Ego yaw vector (0, yaw16, 0).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05AF8	EgoChr_face_pos	Rotates character via MsSetChrRot to face target position a->a[0].v.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05BB8	EgoChr_set_rot	Sets character facing angle in radians via MsSetChrRot(c->id, a->a[0].f).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05C30	EgoChr_start_motion_move	Starts motion via MsEffectSetMotion and sets linear move toward a->a[1].v stopping a->a[2].f short.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05DC8	EgoChr_start_motion_move_delayed	Starts motion and linear move toward a->a[1].v with initial frame delay c->h98 = a->a[3].h.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05F78	EgoChr_set_transparent	Shows character, starts transparency fade, and arms auto-hide timer i5C when target alpha == 0.0f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06058	EgoChr_check_motion	Checks whether character motion has finished via Ch_GetWaitMotion or MsEffectCheckMotion.
+overlays/group11/09047/ovl_09047_chr.c	func_01B060D8	EgoChr_play_motion	Starts a one-shot motion sequence via Ch_ResetMotion+Ch_SetSequence or MsEffectSetMotion (flags |= 0x100).
+overlays/group11/09047/ovl_09047_chr.c	func_01B061A8	EgoChr_play_motion_loop	Starts a looping motion sequence (i64 = a->a[0].i, flags |= 0x120).
+overlays/group11/09047/ovl_09047_chr.c	func_01B06268	EgoChr_play_motion_then_loop	Starts motion a->a[0].i and sets follow-up loop motion i64 = a->a[1].i (flags |= 0x120).
+overlays/group11/09047/ovl_09047_chr.c	func_01B06328	EgoChr_get_top_pos	Queries character top position via MsGetChrTopPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06390	EgoChr_get_btl_pos	Queries character battle home position via MsGetChrBtlPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B063F8	EgoChr_get_ground_pos	Queries Ch_GetPos with Y replaced by Ch_GetJimen ground height.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06478	EgoChr_get_center_pos	Queries character center position via MsGetChrCenterPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B064E0	EgoChr_get_optpos17	Queries Ch_OptposGet(c->chr, 17, out) with w = 1.0f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06548	EgoChr_get_optpos17_grounded	Queries Ch_OptposGet(c->chr, 17, out) and sets Y to Ch_GetJimen when a->a[1].i != 0.
+overlays/group11/09047/ovl_09047_chr.c	func_01B065D8	EgoChr_get_pos	Queries character world position via Ch_GetPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06638	EgoChr_get_bone_pos	Queries character bone/element position via Ch_ElemGetPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06690	EgoChr_get_bottom_pos	Queries character bottom optional position via Ch_OptposGetBottom.
+overlays/group11/09047/ovl_09047_chr.c	func_01B066E0	EgoChr_get_optpos	Queries character optional position index via Ch_OptposGet.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06730	EgoChr_get_bone_mtx	Queries character bone/element matrix via Ch_ElemGetMatrix.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06780	EgoChr_get_root_mtx	Queries character root global matrix via Ch_GetRootGlobalMatrix.
+overlays/group11/09047/ovl_09047_chr.c	func_01B067D0	EgoChr_init	Initializes EgoChr from character ID via AtelGetCharHandleFromBindPC or MsGetChrHandle and saves initial scale/rot.
+overlays/group11/09047/ovl_09047_chr.c	func_01B068E0	EgoChr_init_from_handle	Initializes EgoChr directly from a Chr* handle (klass = D_01B02650, flags |= 0x81).
+overlays/group11/09047/ovl_09047_chr.c	func_01B06970	EgoChr_restore	Restores saved character gravity, scale, rotation, org matrix, motion, and draw situation on cleanup.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06B40	EgoChr_visit	EgoChr visit method: steps origin node, motion looping/idle return, delayed hide, linear move, exponential lerp, and bounce physics.
+overlays/group11/09206/ovl_09206_98b8.c	func_01B098B8	effect_camera_init	Acquires battle camera via MsEffectCameraGet(0,0,7), resets 3 EffectCamera slots, and optionally enqueues effect_camera_task_tick.
+overlays/group11/09206/ovl_09206_98b8.c	func_01B099F8	effect_camera_free	Frees the EffectCamera update P8Task if allocated and clears its global pointer.
+overlays/group11/09206/ovl_09206_98b8.c	func_01B09A30	effect_camera_update_all	Iterates all 3 EffectCamera slots calling effect_camera_update on each.
+overlays/group11/09206/ovl_09206_9a78.c	func_01B09A78	effect_camera_update	Steps track[0..1], roll/depth ramps, and optional shake on an EffectCamera; applies transform and pushes to MsCameraSet* when active.
+overlays/group11/09427/ovl_09427_4ec0.c	ovl_09427_4ec0	effect_camera_set_active	Switches active EffectCamera slot index, clearing previous slot active flag and setting new slot active=1.
+overlays/group11/09427/ovl_09427_4ec0.c	ovl_09427_4ef8	effect_camera_get_active	Returns the current active EffectCamera slot index.
+overlays/group11/09206/ovl_09206_slot.c	func_01B09BE8	effect_camera_get_slot	Returns pointer to EffectCamera slot i, or the currently active slot when i == -1.
+overlays/group11/09206/ovl_09206_9c10.c	func_01B09C10	effect_camera_track_set_lerp	Configures an EffectCamera track for mode 1 linear vector interpolation from a2 to a3 over t0 frames.
+overlays/group11/09206/ovl_09206_9c10.c	func_01B09C98	effect_camera_track_set_vel	Configures an EffectCamera track for mode 2 velocity+acceleration integration over t0 frames.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09D00	effect_camera_track_set_table	Configures an EffectCamera track for mode 3 smooth 3D keyframe table interpolation.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09D78	effect_camera_track_set_table_eased	Configures an EffectCamera track for mode 4 smooth 3D keyframe table with 5-weight Bernstein curve easing.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09E00	effect_camera_track_set_orbit	Configures an EffectCamera track for mode 5 spherical orbit (pitch, yaw, dist) relative to the opposite camera endpoint.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09EA8	effect_camera_track_set_orbit_eased	Configures an EffectCamera track for mode 6 spherical orbit relative to the opposite endpoint with 5-weight Bernstein easing.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09F60	effect_camera_roll_set_lerp	Configures EffectCamera ramp[0] (roll) for mode 1 unwrapped linear angle interpolation over n frames.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09FC8	effect_camera_roll_set_table	Configures EffectCamera ramp[0] (roll) for mode 2 smooth angle table sampling.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A010	effect_camera_depth_set_table	Configures EffectCamera ramp[1] (screen depth) for mode 1 smooth float table sampling.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A058	effect_camera_stop_tracks	Clears type to 0 on both EffectTrack slots and both EffectRamp slots of an EffectCamera.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A070	effect_camera_shake_start	Stores shake amplitudes and sample counts on an EffectCamera and enables shakeMode=1.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A090	effect_camera_shake_stop	Disables EffectCamera shake by clearing shakeMode to 0.
+overlays/group11/09206/ovl_09206_scale.c	func_01B0A098	effect_camera_get_depth_scale	Returns 1024.0f / MsCameraGetScrDpt() projection scale factor.
+overlays/group11/09427/ovl_09427_53f0.c	ovl_09427_53f0	effect_camera_get_track	Returns pointer to EffectCamera track[0] (+0x70) when sel==0 or track[1] (+0xB0) otherwise.
+overlays/group11/09427/ovl_09427_53f0.c	ovl_09427_5400	effect_camera_track_step	Dispatches EffectTrack stepping by mode 1..6 (lerp, vel, table, table_eased, orbit, orbit_eased).
+overlays/group11/09206/ovl_09206_a148.c	func_01B0A148	effect_camera_track_step_lerp	Steps EffectTrack mode 1 via sceVu0InterVectorXYZ and clamps to target endpoint on completion.
+overlays/group11/09206/ovl_09206_a148.c	func_01B0A198	effect_camera_track_step_vel	Steps EffectTrack mode 2 by adding acceleration into velocity and adding velocity into dst via VU0.
+overlays/group11/09206/ovl_09206_track3.c	func_01B0A1D8	effect_camera_track_step_table	Steps EffectTrack mode 3 by sampling a 3-float keyframe table with float_table_sample_smooth.
+overlays/group11/09206/ovl_09206_track.c	func_01B0A2B0	effect_camera_track_step_table_eased	Steps EffectTrack mode 4 by easing pos via curve_blend_5pt before sampling a 3-float keyframe table.
+overlays/group11/09206/ovl_09206_a3b0.c	func_01B0A3B0	effect_camera_track_step_orbit	Steps EffectTrack mode 5 by sampling (pitch, yaw, dist), rotating (0,0,dist) via mtx_rot_zxy, and adding tr->ref.
+overlays/group11/09206/ovl_09206_a3b0.c	func_01B0A4E0	effect_camera_track_step_orbit_eased	Steps EffectTrack mode 6 by easing pos via curve_blend_5pt before computing spherical orbit around tr->ref.
+overlays/group11/09206/ovl_09206_rampstep.c	func_01B0A638	effect_camera_roll_step	Dispatches EffectRamp (roll) mode 1 (lerp) and mode 2 (angle table).
+overlays/group11/09206/ovl_09206_ramp.c	func_01B0A670	effect_camera_roll_step_lerp	Steps roll EffectRamp mode 1 by linearly interpolating unwrapped angle and wrapping into [-PI, PI].
+overlays/group11/09206/ovl_09206_ramp.c	func_01B0A728	effect_camera_roll_step_table	Steps roll EffectRamp mode 2 by sampling an angle table with angle_table_sample_smooth.
+overlays/group11/09206/ovl_09206_ptstep.c	func_01B0A7A8	effect_camera_depth_step	Dispatches screen-depth EffectRamp mode 1 to effect_camera_depth_step_table.
+overlays/group11/09427/ovl_09427_5af0.c	ovl_09427_5af0	effect_camera_depth_step_table	Steps screen-depth EffectRamp mode 1 by sampling a float table with float_table_sample_smooth.
+overlays/group11/09206/ovl_09206_a850.c	func_01B0A850	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (via effect_camera_shake.inc.c).
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e5c0	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (same effect_camera_shake.inc.c body).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6730	effect_script_start	Initializes EffectScript VM (pc, onTick=0, loop_sp=0, call_sp=0, state=EFFECT_SCRIPT_RUNNING).
+overlays/group11/09206/ovl_09206_b430.c	func_01B0B430	effect_script_run	Plain EffectScript VM tick loop: dispatches opcodes while RUNNING, ticks wait/onWait, calls onTick, returns 1 when STOPPED.
+overlays/group11/09490/ovl_09490_a9c0.c	func_01B0A9C0	effect_script_run_gated	Gated EffectScript VM tick loop: returns 0 immediately while Sg_GetCurExecFrames()==0, otherwise executes effect_script_run logic.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A930	effect_script_op_wait	EffectScript opcode 0 (WAIT): sets state=EFFECT_SCRIPT_WAIT_FRAMES and wait=pc->cmd.arg.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6a0	effect_script_op_wait	EffectScript opcode 0 (WAIT): identical body to ovl_09206_a930.c:func_01B0A930.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A948	effect_script_op_goto	EffectScript opcode 1 (GOTO): jumps to pc[1].address.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6b8	effect_script_op_goto	EffectScript opcode 1 (GOTO): identical body to ovl_09206_a930.c:func_01B0A948.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A950	effect_script_op_goto_reg	EffectScript opcode 2 (GOTO_REG): jumps to address in vm->reg[pc->cmd.arg].
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6c0	effect_script_op_goto_reg	EffectScript opcode 2 (GOTO_REG): identical body to ovl_09206_a930.c:func_01B0A950.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A968	effect_script_op_loop	EffectScript opcode 3 (LOOP): pushes pc+1 and count=pc->cmd.arg onto the VM loop stack.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e6d8	effect_script_op_loop	EffectScript opcode 3 (LOOP): identical body to ovl_09206_a930.c:func_01B0A968.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0A9A8	effect_script_op_loop_end	EffectScript opcode 4 (LOOP_END): decrements finite loop counter and jumps to loop_pc or pops loop stack.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e718	effect_script_op_loop_end	EffectScript opcode 4 (LOOP_END): identical body to ovl_09206_a930.c:func_01B0A9A8.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA10	effect_script_op_call	EffectScript opcode 5 (CALL): pushes pc+2 onto call_pc stack and jumps to pc[1].address.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e780	effect_script_op_call	EffectScript opcode 5 (CALL): identical body to ovl_09206_a930.c:func_01B0AA10.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA38	effect_script_op_return	EffectScript opcode 6 (RETURN): pops and returns address from call_pc stack.
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e7a8	effect_script_op_return	EffectScript opcode 6 (RETURN): identical body to ovl_09206_a930.c:func_01B0AA38.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA58	effect_script_op_call_native	EffectScript opcode 7 (CALL_NATIVE): invokes C callback pc[1].callback().
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AA88	effect_script_op_wait_native	EffectScript opcode 8 (WAIT_NATIVE): sets state=EFFECT_SCRIPT_WAIT_CALLBACK and onWait=pc[1].vmCallback.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAA0	effect_script_op_on_tick	EffectScript opcode 9 (ON_TICK): installs per-wait-tick callback vm->onTick=pc[1].vmCallback.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAB0	effect_script_op_set_reg	EffectScript opcode 10 (SET_REG): stores immediate word pc[1].value into vm->reg[pc->cmd.arg].
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAD0	effect_script_op_set_reg_here	EffectScript opcode 11 (SET_REG_HERE): stores next-instruction address pc+1 into vm->reg[pc->cmd.arg].
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AAF0	effect_script_op_stop	EffectScript opcode 12 (STOP): sets vm->state=EFFECT_SCRIPT_STOPPED and returns pc.
+overlays/group11/09206/ovl_09206_a930.c	func_01B0AB00	effect_script_op_motion_start	EffectScript opcode 13 (MOTION_START): calls effect_motion_seq_init for target and motion list.
+overlays/group11/09427/ovl_09427_5e58.c	ovl_09427_5e58	effect_script_op_motion_start_model	EffectScript opcode 14 (MOTION_START_MODEL): calls effect_motion_seq_init_sys (model-bound motion kind 2).
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0AB70	effect_script_op_tex_cue	EffectScript opcode 15 (TEX_CUE): calls effect_tex_clut_cue_range(oef2, first, last).
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0ABA8	effect_script_op_tex_poll	EffectScript opcode 16 (TEX_POLL): calls effect_tex_clut_cue_poll().
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0ABD0	effect_script_op_particle_free	EffectScript opcode 17 (PARTICLE_FREE): calls particle_mgr_free(mgr, obj).
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0AC00	effect_script_op_particle_flag0	EffectScript opcode 18 (PARTICLE_FLAG0): sets or clears bit 0 of pc[1].particle->flags based on pc->cmd.arg.
+overlays/group11/09206/ovl_09206_ab70.c	func_01B0AC30	effect_script_op_target_visible	EffectScript opcode 19 (TARGET_VISIBLE): calls effect_target_set_visible(target, visible).
+overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5f80	effect_script_op_target_hide_model	EffectScript opcode 20 (TARGET_HIDE_MODEL): calls effect_target_set_hide_effect(target, hidden).
+overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5fb0	effect_script_op_targets_visible	EffectScript opcode 21 (TARGETS_VISIBLE): toggles visibility for every effect target.
+overlays/group11/09427/ovl_09427_5f80.c	ovl_09427_5fe0	effect_script_op_opponents_visible	EffectScript opcode 22 (ALL_VISIBLE): calls effect_set_opponents_visible(cmd->b).
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0ACF0	effect_script_op_camera_select	EffectScript opcode 23 (CAMERA_SELECT): calls effect_camera_set_active(pc->cmd.arg).
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0AD20	effect_script_op_camera_depth	EffectScript opcode 24 (CAMERA_DEPTH): sets slot->screenDepth = *pc[1].values.
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0AD58	effect_script_op_camera_ref1	EffectScript opcode 25 (CAMERA_REF1): copies float[3] from pc[1].values into slot->ref1.
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0ADA8	effect_script_op_camera_ref0	EffectScript opcode 26 (CAMERA_REF0): copies float[3] from pc[1].values into slot->ref0.
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0ADF8	effect_script_op_camera_roll	EffectScript opcode 27 (CAMERA_ROLL): sets slot->roll = *pc[1].values.
+overlays/group11/09206/ovl_09206_acf0.c	func_01B0AE30	effect_script_op_camera_track_table	EffectScript opcode 28 (CAMERA_TRACK3): calls effect_camera_track_set_table on selected camera slot.
+overlays/group11/09427/ovl_09427_6198.c	ovl_09427_6198	effect_script_op_camera_track_orbit	EffectScript opcode 29 (CAMERA_TRACK5): calls effect_camera_track_set_orbit on selected camera slot.
+overlays/group11/09427/ovl_09427_6198.c	ovl_09427_61e0	effect_script_op_camera_roll_table	EffectScript opcode 30 (CAMERA_ROLL_KEYS): calls effect_camera_roll_set_table on selected camera slot.
+overlays/group11/09427/ovl_09427_6198.c	ovl_09427_6220	effect_script_op_camera_depth_table	EffectScript opcode 31 (CAMERA_DEPTH_KEYS): calls effect_camera_depth_set_table on selected camera slot.
+overlays/group11/09206/ovl_09206_af40.c	func_01B0AF40	effect_script_op_target_shade	EffectScript opcode 32 (TARGET_SHADE): calls effect_target_set_shade_color with fixed-point RGB/4096.
+overlays/group11/09206/ovl_09206_af40.c	func_01B0AFA0	effect_script_op_target_alpha	EffectScript opcode 33 (TARGET_ALPHA): calls effect_target_set_transparent with fixed-point alpha/4096.
+overlays/group11/09427/ovl_09427_6308.c	ovl_09427_6308	effect_script_op_target_en_effect	EffectScript opcode 34 (TARGET_EN_EFFECT): calls effect_target_set_draw_en_effect(target, on).
+overlays/group11/09427/ovl_09427_6308.c	ovl_09427_6338	effect_script_op_se_on	EffectScript opcode 35 (SE_ON): calls effect_se_play(oef2, sound, arg0, arg1).
+overlays/group11/09427/ovl_09427_6308.c	ovl_09427_6370	effect_script_op_se_stream_cue	EffectScript opcode 36 (SE_STREAM_CUE): calls effect_sound_stream_cue(oef2, sound, arg).
+overlays/group11/09427/ovl_09427_6308.c	ovl_09427_63a8	effect_script_op_se_poll	EffectScript opcode 37 (SE_POLL): calls effect_sound_cue_poll().
+overlays/group11/09427/ovl_09427_6308.c	ovl_09427_63d0	effect_script_op_screen_blur	EffectScript opcode 38 (SCREEN_BLUR): calls Sg_Blur(cmd->a).
+overlays/group11/09427/ovl_09427_6308.c	ovl_09427_6400	effect_script_op_target_shadow	EffectScript opcode 39 (TARGET_SHADOW): calls effect_target_set_shadow(target, on).
+overlays/group11/09206/ovl_09206_b110.c	func_01B0B110	effect_script_op_camera_shake	EffectScript opcode 40 (CAMERA_SHAKE): calls effect_camera_shake_start with fixed-point amplitudes/4096 and sample counts.
+overlays/group11/09206/ovl_09206_b110.c	func_01B0B188	effect_script_op_camera_shake_stop	EffectScript opcode 41 (CAMERA_SHAKE_STOP): calls effect_camera_shake_stop on selected camera slot.
+overlays/group11/09206/ovl_09206_b110.c	func_01B0B1C0	effect_script_op_screen_focus	EffectScript opcode 42 (SCREEN_FOCUS): calls Sg_SetFocus(pc->cmd.arg, pc[1].value).
+overlays/group11/09206/ovl_09206_b110.c	func_01B0B1F0	effect_script_op_target_bindeff_on	EffectScript opcode 43 (TARGET_BIND_EFFECT): calls effect_target_bindeff_on(target).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6540	effect_script_op_target_bindeff_off	EffectScript opcode 44 (TARGET_UNBIND_EFFECT): calls effect_target_bindeff_off(target).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6570	effect_script_op_other_allies_visible	EffectScript opcode 45 (OTHERS_VISIBLE): calls effect_set_other_allies_visible(visible).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_65a0	effect_script_op_camera_track_table_eased	EffectScript opcode 46 (CAMERA_TRACK4): calls effect_camera_track_set_table_eased on selected camera slot.
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_65e8	effect_script_op_camera_track_orbit_eased	EffectScript opcode 47 (CAMERA_TRACK6): calls effect_camera_track_set_orbit_eased on selected camera slot.
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6630	effect_script_op_map_render	EffectScript opcode 48 (RENDER_ENABLE): calls effect_set_map_render(enable).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6660	effect_script_op_goto_if_native	EffectScript opcode 49 (GOTO_IF_NATIVE): jumps to pc[2].address when pc[1].predicate() == 1.
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_66a0	effect_script_op_vibrate	EffectScript opcode 50 (VIBRATE): calls effect_vibrate_stream_play(oef2, entry, arg).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_66d8	effect_script_op_party_visible	EffectScript opcode 51 (LIST9_VISIBLE): calls effect_set_party_visible(visible).
+overlays/group11/09427/ovl_09427_6540.c	ovl_09427_6708	effect_script_op_hide_opponents_if_allowed	EffectScript opcode 52 (HIDE_ALL_UNLESS_LISTED): calls effect_hide_opponents_if_allowed().

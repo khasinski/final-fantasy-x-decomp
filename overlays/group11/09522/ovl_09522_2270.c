@@ -48,11 +48,11 @@ void ovl_09522_2270(OvlObj2270 *s0, u8 *s2)
     a[0] = s0;
     a[1] = fn_ovl_1f48;
     a[2] = s0;
-    fn_ovl_bde0(a);
+    EgoTask_init(a);
 
     a[0] = g_ovl_b20;
     a[1] = s0;
-    fn_ovl_c1e8(a);
+    EgoTaskTag_push_back(a);
 
     s1 = g_ovl_b38;
     a[0] = s6;

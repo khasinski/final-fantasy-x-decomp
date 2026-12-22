@@ -54,7 +54,7 @@ extern int MsGetMotionNum(s32);
 extern void func_01B0BF88(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 extern void func_01B0F138(void *);
 extern void func_01B0F030(void *);
-extern void func_01B17580(void *);
+extern void EgoListItm_unlink(void *);
 
 static inline void call_01B0F138(void *p)
 {
@@ -74,7 +74,7 @@ static inline void call_01B17580(void *p)
 {
     void *m[1];
     m[0] = p;
-    func_01B17580(m);
+    EgoListItm_unlink(m);
 }
 
 void func_01B0C0B8(TaskArgC0B8 *arg)

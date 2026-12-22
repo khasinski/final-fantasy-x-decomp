@@ -23,11 +23,11 @@ void func_01B03740(u8 *a0, void *a1, void *a2, void *a3) {
     p->b = (void *)func_01B03310;
     arg.p.a = a0;
     arg.p.c = a0;
-    func_01B0E9E0(p);
+    EgoTask_init(p);
 
     arg.p.a = D_01B00B00;
     arg.p.b = a0;
-    func_01B0EDE8(p);
+    EgoTaskTag_push_back(p);
 
     {
         register u8 *b18 __asm__("$18") = D_01B00B18; /* DEBT(REG): pin to match ee-gcc register allocation */

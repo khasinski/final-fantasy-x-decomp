@@ -11,7 +11,7 @@ typedef struct {
 extern OvlState_09209_01b045d0 *D_01B0BD58;
 
 extern void effect_task_free(void *);
-extern void *func_01B093B0(int);
+extern void *effect_camera_get_slot(int);
 
 void func_01B045D0(void)
 {
@@ -28,6 +28,6 @@ void func_01B04610(float *out)
     float mtx[16];
     OvlState_09209_01b045d0 *s = D_01B0BD58;
 
-    sceVu0InversMatrix(mtx, func_01B093B0(0));
+    sceVu0InversMatrix(mtx, effect_camera_get_slot(0));
     sceVu0ApplyMatrix(out, mtx, s->vec9F0);
 }

@@ -33,9 +33,9 @@
       "func_01B0B680": "0x01B0B680",
       "func_01B0B6B8": "0x01B0B6B8",
       "func_01B0BF28": "0x01B0BF28",
-      "func_01B0CED8": "0x01B0CED8",
-      "func_01B0CF80": "0x01B0CF80",
-      "func_01B0D2E0": "0x01B0D2E0"
+      "EgoTask_init": "0x01B0CED8",
+      "EgoListItm_unlink": "0x01B0CF80",
+      "EgoTaskTag_push_back": "0x01B0D2E0"
     }
   }
 ]

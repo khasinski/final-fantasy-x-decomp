@@ -42,7 +42,7 @@ extern u8 g_ovl_b80[];
 extern void *g_ovl_d1fc;
 
 extern void fn_ovl_40f0(void *);
-extern void fn_ovl_2b40(void *);
+extern void EgoTgts_init(void *);
 extern void fn_ovl_3e50(void *);
 extern float MsGetChrWidth(int);
 extern void fn_ovl_ae30(void *);
@@ -52,7 +52,7 @@ extern void fn_ovl_a5c0(void *);
 extern void fn_ovl_a588(void *);
 extern void fn_ovl_2270(void *, void *);
 extern void fn_ovl_70a0(void *);
-extern void fn_ovl_2d20(void *);
+extern void EgoNode_detach(void *);
 extern void fn_ovl_2c50(void *);
 extern void fn_ovl_4298(void *);
 extern void fn_ovl_4190(void *);
@@ -131,7 +131,7 @@ void ovl_09522_23f0(OvlCtx2 *a0)
             a20.w2 = g_ovl_760;
             a20.w3 = 0;
             a20.b10 = 0;
-            fn_ovl_2b40(p2);
+            EgoTgts_init(p2);
         }
 
         a10.w[0] = s4->sub610;
@@ -256,7 +256,7 @@ void ovl_09522_23f0(OvlCtx2 *a0)
 
     case 10000:
         arg40 = s4->sub30;
-        fn_ovl_2d20(&arg40);
+        EgoNode_detach(&arg40);
         arg44 = s4->sub30;
         fn_ovl_2c50(&arg44);
         arg48 = s4->sub570;
@@ -264,7 +264,7 @@ void ovl_09522_23f0(OvlCtx2 *a0)
         arg4c = s4->sub570;
         fn_ovl_4190(&arg4c);
         arg50 = a0->w00;
-        fn_ovl_be88(&arg50);
+        EgoListItm_unlink(&arg50);
         break;
     }
 

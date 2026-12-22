@@ -9,8 +9,8 @@ extern u8 D_01B181A0[];
 extern void *D_01B181CC;
 
 extern void func_01B0B4C8(EgoDecayTask *);
-extern void func_01B16C58(void *);
-extern void func_01B17060(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B0DA50(void *);
 extern void func_01B11D68(void *);
 extern void func_01B13B48(void *);
@@ -18,8 +18,8 @@ extern void func_01B15CA8(void *);
 
 #define SHARED_FN func_01B0B608
 #define SHARED_S1 func_01B0B4C8
-#define SHARED_S2 func_01B16C58
-#define SHARED_S3 func_01B17060
+#define SHARED_S2 EgoTask_init
+#define SHARED_S3 EgoTaskTag_push_back
 #define SHARED_S4 func_01B0DA50
 #define SHARED_S5 func_01B11D68
 #define SHARED_S6 func_01B13B48

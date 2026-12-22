@@ -51,10 +51,10 @@ extern void *D_01B00640;
 extern int D_01B00734;
 extern s8 MsEffectGetTargetFlag(unsigned char);
 extern int MsGetChrBtlPos(int, float *);
-extern void func_01B22798(void *), func_01B211E8(void *), func_01B1ECC0(void *), func_01B25538(void *),
+extern void func_01B22798(void *), EgoTgts_init(void *), func_01B1ECC0(void *), func_01B25538(void *),
     func_01B25668(void *), func_01B266C0(void *), func_01B2B428(void *), func_01B2B3F0(void *),
     func_01B25748(void *), func_01B1EF20(void *), func_01B1ED28(void *), func_01B213C8(void *),
-    func_01B212F8(void *), func_01B22940(void *), func_01B22838(void *), func_01B2CCF0(void *);
+    func_01B212F8(void *), func_01B22940(void *), func_01B22838(void *), EgoListItm_unlink(void *);
 extern void func_01B1A2D0(void *, void *), func_01B1AFD8(void *, void *, void *, void *),
     func_01B1C758(void *, void *, void *, void *), func_01B1CC08(void *, void *),
     func_01B1DC80(void *, void *, void *, void *, void *);
@@ -100,7 +100,7 @@ static __inline__ void start_group(void *object, void *parent)
     m.targetSelector = D_01B00730;
     m.context = 0;
     m.flags = 0;
-    func_01B211E8(&m);
+    EgoTgts_init(&m);
 }
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
@@ -114,7 +114,7 @@ DEF_CALL1(func_01B213C8)
 DEF_CALL1(func_01B212F8)
 DEF_CALL1(func_01B22940)
 DEF_CALL1(func_01B22838)
-DEF_CALL1(func_01B2CCF0)
+DEF_CALL1(EgoListItm_unlink)
 
 static __inline__ void call_func_01B25538(void *a, void *b)
 {
@@ -273,7 +273,7 @@ loop:
             call_func_01B212F8(w->actor);
             call_func_01B22940(D_01B00C10);
             call_func_01B22838(D_01B00C10);
-            call_func_01B2CCF0(task->task);
+            call_EgoListItm_unlink(task->task);
         }
         break;
     }

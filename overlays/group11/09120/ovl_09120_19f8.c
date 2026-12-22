@@ -51,7 +51,7 @@ extern u8 g_ovl_mgr[];
 
 extern void fn_ovl_7408(void *msg);
 extern void fn_ovl_9568(void *msg);
-extern void fn_ovl_a5c0(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 /* DEBT(CAST): stride-48/256/336 base-offset helpers match ee-gcc addu + offset addressing */
 #define EFF_OFF48(eff, idx) ((Ovl9120Eff *)((u8 *)(eff) + (idx) * 48))
@@ -141,7 +141,7 @@ void ovl_09120_19f8(Ovl9120Task *task) {
         eff->wB14++;
         if (eff->wB14 >= 4) {
             m_end = task->self;
-            fn_ovl_a5c0(&m_end);
+            EgoListItm_unlink(&m_end);
         }
     }
 }

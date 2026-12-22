@@ -246,12 +246,12 @@
       "particle_mgr_init": "0x01B06190",
       "particle_mgr_update": "0x01B06348",
       "shape_draw_work_reset": "0x01B075F0",
-      "func_01B07CA0": "0x01B07CA0",
-      "func_01B07DE0": "0x01B07DE0",
-      "func_01B07E18": "0x01B07E18",
-      "func_01B07FD0": "0x01B07FD0",
-      "func_01B097F8": "0x01B097F8",
-      "func_01B09818": "0x01B09818"
+      "effect_camera_init": "0x01B07CA0",
+      "effect_camera_free": "0x01B07DE0",
+      "effect_camera_update_all": "0x01B07E18",
+      "effect_camera_get_slot": "0x01B07FD0",
+      "effect_script_start": "0x01B097F8",
+      "effect_script_run": "0x01B09818"
     }
   },
   {

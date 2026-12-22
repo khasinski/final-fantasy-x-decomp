@@ -21,6 +21,6 @@ extern void func_01B13488(void *);
 extern void func_01B13958(void *);
 extern void func_01B13FF0(void *);
 extern void func_01B14CA8(void *);
-extern void func_01B18CD8(void *);
+extern void EgoListItm_unlink(void *);
 
 #endif /* OVL_09641_EXTERNS_H */

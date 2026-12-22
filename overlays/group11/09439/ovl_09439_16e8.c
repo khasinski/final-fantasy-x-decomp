@@ -20,7 +20,7 @@ extern const P8MotCmd D_01B00610[];
 extern P8Targets D_01B00658;
 extern void particle_apply_damage(P8PObj *);
 
-int func_01B07940(EffectScript *);
+int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(P8Task *a0);
 int particle_mgr_update(void *a0, void *a1);
@@ -44,7 +44,7 @@ void func_01B01848(void);
 void func_01B016E8(P8Task *a0)
 {
     SceneWork_09439 *w = D_01B081A0;
-    int r = func_01B07940(&D_01B08120);
+    int r = effect_script_run(&D_01B08120);
 
     if (Sg_GetPause() == 0) {
         int r2 = effect_motion_seq_update(&D_01B08180);

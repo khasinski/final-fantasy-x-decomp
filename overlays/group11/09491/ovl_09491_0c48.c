@@ -18,7 +18,7 @@ extern EffectScriptWord g_seq_tbl[];
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void ovl_setup(void);
-extern void ovl_init_seq(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
 extern Ovl09491Task *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(Ovl09491Task *);
@@ -37,7 +37,7 @@ int ovl_09491_0c48(void)
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
     particle_mgr_init(mgr, g_hdr_40, heap, 0x40000);
     ovl_setup();
-    ovl_init_seq(&g_seq, g_seq_tbl);
+    effect_script_start(&g_seq, g_seq_tbl);
     effect_set_map_color_mod(1);
 
     t = effect_task_alloc(ovl_task1);

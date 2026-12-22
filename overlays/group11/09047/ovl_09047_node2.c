@@ -7,7 +7,7 @@ typedef struct EgoAddArg {
     EgoNode *node;
 } EgoAddArg;
 
-void func_01B07CB8(register EgoAddArg *a)
+void EgoNode_append_child(register EgoAddArg *a)
 {
     EgoNode *parent = a->parent;
     EgoNode *node = a->node;

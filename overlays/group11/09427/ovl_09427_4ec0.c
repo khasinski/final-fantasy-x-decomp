@@ -11,7 +11,7 @@ typedef struct {
 extern int g_slot_cur;
 extern SlotObj g_slots[];
 
-int ovl_09427_4ec0(int idx)
+int effect_camera_set_active(int idx)
 {
     int prev = g_slot_cur;
     g_slot_cur = idx;
@@ -20,7 +20,7 @@ int ovl_09427_4ec0(int idx)
     return prev;
 }
 
-int ovl_09427_4ef8(void)
+int effect_camera_get_active(void)
 {
     return g_slot_cur;
 }

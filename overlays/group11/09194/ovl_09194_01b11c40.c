@@ -60,7 +60,7 @@ typedef struct Ovl09194Call {
 void *memcpy(void *, const void *, u32);
 extern void (*D_01B04AF0[])(void *, void *);
 void func_01B12198(Ovl09194Arg *);
-void func_01B122B0(void *, void *, void *);
+void ego_vec3_add(void *, void *, void *);
 void sceVu0MulVector(void *, void *, void *);
 
 void func_01B11C40(register Ovl09194Arg *arg)
@@ -118,6 +118,6 @@ void func_01B11C40(register Ovl09194Arg *arg)
             sceVu0MulMatrix(node->fE0, parent->fE0, node->f60);
             sceVu0MulMatrix(node->fA0, parent->fA0, node->f20);
             sceVu0ApplyMatrix(node->fD0, parent->fE0, node->f50);
-            func_01B122B0(node->fD0, node->fD0, parent->fD0);
+            ego_vec3_add(node->fD0, node->fD0, parent->fD0);
         }
 }

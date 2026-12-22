@@ -17,10 +17,10 @@ extern u8 D_01B0B000[];
 
 extern void *g_PppCurrentHeapMgr;
 
-extern void func_01B011E8(void);
-extern void func_01B01E20(void *);
+extern void ego_sync_camera_and_pause(void);
+extern void EgoCtrl_visit(void *);
 extern void func_01B06B88(void *);
-extern void func_01B0A0B8(EgoTaskTag **);
+extern void EgoTaskTag_run_tasks(EgoTaskTag **);
 
 extern int op_oef2_tex_clut_cue_check(int);
 
@@ -66,19 +66,19 @@ int func_01B01758(void)
     if (D_01B00044 >= 4) {
         g_PppCurrentHeapMgr = D_01B0B000;
         D_01B00048 = D_01B0004C;
-        func_01B011E8();
+        ego_sync_camera_and_pause();
         D_01B00844++;
         root = &D_01B00830;
-        func_01B0A0B8(&root);
+        EgoTaskTag_run_tasks(&root);
         it.cur = (EgoNode *)D_01B00620;
         it.mark = D_01B00844;
         func_01B06B88(&it);
         it.cur = &D_01B00848;
         it.mark = D_01B00844;
-        func_01B01E20(&it);
+        EgoCtrl_visit(&it);
         it.cur = &D_01B00868;
         it.mark = D_01B00844;
-        func_01B01E20(&it);
+        EgoCtrl_visit(&it);
         if ((D_01B00830.flags & 1) != 0 && D_01B00868.count == 0) {
             MsEffectTerminate(D_01B00464);
             return 0;

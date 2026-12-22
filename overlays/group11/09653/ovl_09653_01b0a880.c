@@ -15,11 +15,11 @@ void func_01B0A880(u8 *a0, int a1)
     msg.p[0] = a0;
     msg.p[1] = g_sym_a638;
     msg.p[2] = a0;
-    g_fn_1a2e8(msg.p);
+    EgoTask_init(msg.p);
 
     msg.p[0] = g_sym_0ce8;
     msg.p[1] = a0;
-    g_fn_1a6f0(msg.p);
+    EgoTaskTag_push_back(msg.p);
 
     msg.i[0] = a1;
     msg.i[1] = 188;

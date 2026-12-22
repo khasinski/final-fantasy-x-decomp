@@ -16,9 +16,9 @@ extern P8Motion D_01B0AB48;
 extern P8Motion D_01B0AB68;
 
 extern void shape_draw_work_reset(void);
-extern s32 func_01B09860(EffectScript *);
+extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-extern void func_01B07E60(void);
+extern void effect_camera_update_all(void);
 extern void func_01B02288(void);
 extern void effect_task_free(void *);
 
@@ -28,13 +28,13 @@ void func_01B01F28(void *a0) {
 
     shape_draw_work_reset();
     D_01B01A64 = D_01B0AB8C;
-    r = func_01B09860(&D_01B0AA88);
-    func_01B09860(&D_01B0AAE8);
+    r = effect_script_run(&D_01B0AA88);
+    effect_script_run(&D_01B0AAE8);
     if (r == 0) {
         copy_vec(s->vec1520, s->vec1560);
         effect_motion_seq_update(&D_01B0AB48);
         effect_motion_seq_update(&D_01B0AB68);
-        func_01B07E60();
+        effect_camera_update_all();
     } else {
         s->finished = 1;
         func_01B02288();

@@ -13,8 +13,8 @@ extern u8 g_sym_b6f0[];
 extern void *g_PppCurrentHeapMgr;
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void g_fn_a790(void *);
-extern void g_fn_0330(void *);
+extern void EgoTaskTag_run_tasks(void *);
+extern void EgoCtrl_visit(void *);
 
 typedef struct {
     void *node;
@@ -60,12 +60,12 @@ loop:
     g_sym_0048 = g_sym_004c;
     g_tick_0cfc++;
     m1[0] = g_sym_0cd0;
-    g_fn_a790(m1);
+    EgoTaskTag_run_tasks(m1);
     m0.node = g_sym_0d20;
     m0.tag = g_tick_0cfc;
-    g_fn_0330(&m0);
+    EgoCtrl_visit(&m0);
     m0.node = g_sym_0d60;
     m0.tag = g_tick_0cfc;
-    g_fn_0330(&m0);
+    EgoCtrl_visit(&m0);
     return 0;
 }

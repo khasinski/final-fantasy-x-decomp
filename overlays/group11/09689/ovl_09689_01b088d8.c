@@ -48,7 +48,7 @@ void func_01B088D8(Ovl09432Ctx *a0) {
         break;
     case 10000:
         tmp20 = a0->p00;
-        func_01B119A8(&tmp20);
+        EgoListItm_unlink(&tmp20);
         tmp24 = a0->p00;
         func_01B11980(&tmp24);
         s->state18 = 20000;
@@ -67,11 +67,11 @@ void func_01B089A0(OvlSmall *a0, void *a1) {
     arg.p00 = a0;
     arg.p04 = func_01B088D8;
     arg.p08 = a0;
-    func_01B11900(&arg);
+    EgoTask_init(&arg);
 
     arg.p00 = &D_01B009E0;
     arg.p04 = a0;
-    func_01B11D08(&arg);
+    EgoTaskTag_push_back(&arg);
 
     arg.p00 = a1;
     arg.p04 = (void *)0x4A;

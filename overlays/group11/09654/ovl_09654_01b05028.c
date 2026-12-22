@@ -22,7 +22,7 @@ void func_01B05028(u8 *a0)
     sceVu0UnitMatrix(m1);
     sceVu0RotMatrixZ(m1, m1, 0.8796459436416626f);
     sceVu0MulMatrix(p80, p80, m1);
-    s = g_fn_4a18() * 0.0018f;
+    s = effect_camera_get_depth_scale() * 0.0018f;
     *(float *)(a0 + 0x6C) = s;
     *(float *)(a0 + 0x68) = s;
     *(float *)(a0 + 0x64) = s;

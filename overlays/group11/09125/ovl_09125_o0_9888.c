@@ -1,7 +1,7 @@
 /* Shared P6 -O0 helper (118 instances): VU0 3-component vector scale. */
 #include "p6_overlay.h"
 
-void func_01B09888(register void *dst, register void *src, register float s)
+void ego_vec3_scale(register void *dst, register void *src, register float s)
 {
     __asm__ volatile(
         "lqc2 $vf31, 0(%1)\n\t"

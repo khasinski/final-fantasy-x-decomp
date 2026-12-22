@@ -39,12 +39,12 @@ extern ObjF80_09138_2278 D_01B00F80;
 extern void *D_01B0E3FC;
 
 extern void func_01B01F18(void);
-extern void func_01B0CFE0(void *);
-extern void func_01B0D3E8(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B03D08(void *);
 extern void func_01B0B7C0(void *);
 extern void func_01B0B788(void *);
-extern s32 func_01B01BC8(u32);
+extern s32 ego_chr_is_flying(u32);
 extern void func_01B03A68(void *);
 extern void func_01B06AA8(void *);
 extern void func_01B06BD8(void *);
@@ -78,11 +78,11 @@ void ovl_09138_2278(Work9138_09138_2278 *w)
     u.p[0] = w;
     u.p[1] = (void *)func_01B01F18;
     u.p[2] = w;
-    func_01B0CFE0(u.p);
+    EgoTask_init(u.p);
 
     u.p[0] = D_01B00BF0;
     u.p[1] = w;
-    func_01B0D3E8(u.p);
+    EgoTaskTag_push_back(u.p);
 
     w->w830 = 0;
     w->h838 = 0;
@@ -156,7 +156,7 @@ void ovl_09138_2278(Work9138_09138_2278 *w)
     u.p[1] = 0;
     func_01B0B788(u.p);
 
-    if (func_01B01BC8(D_01B00838) != 0) {
+    if (ego_chr_is_flying(D_01B00838) != 0) {
         u.p[0] = pee0;
         u.p[1] = &w->pos3A0;
         u.p[2] = 0;

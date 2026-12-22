@@ -16,13 +16,13 @@ typedef struct {
 } Ovl9122Msg1388;
 
 extern int D_01B00558;
-extern void func_01B09DA8(void *);
+extern void EgoListItm_unlink(void *);
 
 static __inline__ void call_9da8(void *a0)
 {
     void *m[1];
     m[0] = a0;
-    func_01B09DA8(m);
+    EgoListItm_unlink(m);
 }
 
 void func_01B01388(Ovl9122Msg1388 *msg)

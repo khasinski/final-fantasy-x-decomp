@@ -141,7 +141,7 @@ void SHARED_FN(TaskCtx5008 *s7) {
             s6->f2C94++;
             if (s6->f2C94 >= 10) {
                 m3[0] = s7->task;
-                fn_01b16770(m3);
+                EgoListItm_unlink(m3);
             }
             s6->f2C9C += 0.1f;
         }

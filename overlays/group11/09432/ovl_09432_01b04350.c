@@ -38,7 +38,7 @@ void func_01B04350(void **s4)
         a5 = s2;
         func_01B0B5A8(&a5);
         a6 = s4[0];
-        func_01B0E710(&a6);
+        EgoListItm_unlink(&a6);
         a7 = s4[0];
         func_01B0E6E8(&a7);
         *(int *)(s3 + 0x18) = 0x4E20;

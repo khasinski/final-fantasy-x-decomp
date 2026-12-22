@@ -80,7 +80,7 @@
       "D_01B01DC0": "0x01B01DC0",
       "func_01B03448": "0x01B03448",
       "func_01B03308": "0x01B03308",
-      "func_01B03668": "0x01B03668"
+      "EgoNode_detach": "0x01B03668"
     },
     "container_layouts": [
       {
@@ -91,7 +91,7 @@
           "D_01B01DC0": "0x01B02590",
           "func_01B03448": "0x01B04B78",
           "func_01B03308": "0x01B04A38",
-          "func_01B03668": "0x01B04468"
+          "EgoNode_detach": "0x01B04468"
         }
       },
       {
@@ -102,7 +102,7 @@
           "D_01B01DC0": "0x01B01DC0",
           "func_01B03448": "0x01B03448",
           "func_01B03308": "0x01B03308",
-          "func_01B03668": "0x01B03668"
+          "EgoNode_detach": "0x01B03668"
         }
       },
       {
@@ -113,7 +113,7 @@
           "D_01B01DC0": "0x01B02850",
           "func_01B03448": "0x01B04D60",
           "func_01B03308": "0x01B04C20",
-          "func_01B03668": "0x01B04960"
+          "EgoNode_detach": "0x01B04960"
         }
       },
       {
@@ -124,7 +124,7 @@
           "D_01B01DC0": "0x01B02620",
           "func_01B03448": "0x01B060B0",
           "func_01B03308": "0x01B05FA8",
-          "func_01B03668": "0x01B04630"
+          "EgoNode_detach": "0x01B04630"
         }
       }
     ]
@@ -139,7 +139,7 @@
     "functions": 1,
     "discovered_code_bytes": 136,
     "syms": {
-      "func_01B0CDF0": "0x01B0CDF0"
+      "EgoListItm_unlink": "0x01B0CDF0"
     }
   },
   {
@@ -164,10 +164,10 @@
       "D_01B0E160": "0x01B0E160",
       "D_01BB60D0": "0x01BB60D0",
       "D_01DB60D0": "0x01DB60D0",
-      "func_01B022B0": "0x01B022B0",
+      "ego_targets_init_battle": "0x01B022B0",
       "func_01B02D48": "0x01B02D48",
       "func_01B03C08": "0x01B03C08",
-      "func_01B0D098": "0x01B0D098"
+      "EgoTaskTag_init": "0x01B0D098"
     }
   },
   {
@@ -271,7 +271,7 @@
       "func_01B0B4F0": "0x01B0B4F0",
       "func_01B0B528": "0x01B0B528",
       "func_01B0BD98": "0x01B0BD98",
-      "func_01B0CDF0": "0x01B0CDF0"
+      "EgoListItm_unlink": "0x01B0CDF0"
     }
   }
 ]

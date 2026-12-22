@@ -14,12 +14,12 @@ typedef struct {
     void *p0C;
 } Msg14148;
 
-extern void func_01B14430(Msg14148 *);
+extern void EgoNode_attach(Msg14148 *);
 
 void func_01B14148(register Msg14148 *s0)
 {
     Node14148 *n = s0->node;
-    func_01B14430(s0);
+    EgoNode_attach(s0);
     n->p1C = s0->p08;
     n->p20 = s0->p0C;
     *(u32 *)((u8 *)n + 0x24) = 0x80808080; /* DEBT(CAST): -O0 requires explicit addiu; direct member access shrinks .text by 4B */

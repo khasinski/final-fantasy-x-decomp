@@ -51,14 +51,14 @@ extern ObjC30_09126_1c38 D_01B00C30;
 
 extern void ovl_09126_1918(void);
 extern void ovl_09126_1a20(void);
-extern int func_01B015C8(u32);
+extern int ego_chr_is_flying(u32);
 extern void func_01B03730(void *);
 extern void func_01B064D0(void *);
 extern void func_01B06600(void *);
 extern void func_01B0B1B0(void *);
 extern void func_01B0B1E8(void *);
-extern void func_01B0CA08(void *);
-extern void func_01B0CE10(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void ovl_09126_1c38(Work9126_09126_1c38 *w)
 {
@@ -80,15 +80,15 @@ void ovl_09126_1c38(Work9126_09126_1c38 *w)
     a.c3730.d = 0;
     func_01B03730(&a.c3730);
 
-    if (func_01B015C8(D_01B004F0) != 0) {
+    if (ego_chr_is_flying(D_01B004F0) != 0) {
         a.c3p.a = w;
         a.c3p.b = (void *)ovl_09126_1918;
         a.c3p.c = w;
-        func_01B0CA08(&a.c3p);
+        EgoTask_init(&a.c3p);
 
         a.c2p.a = D_01B008A0;
         a.c2p.b = w;
-        func_01B0CE10(&a.c2p);
+        EgoTaskTag_push_back(&a.c2p);
 
         w->f580 = 0.0f;
         w->state = 0;
@@ -137,11 +137,11 @@ void ovl_09126_1c38(Work9126_09126_1c38 *w)
         a.c3p.a = w;
         a.c3p.b = (void *)ovl_09126_1a20;
         a.c3p.c = w;
-        func_01B0CA08(&a.c3p);
+        EgoTask_init(&a.c3p);
 
         a.c2p.a = D_01B008A0;
         a.c2p.b = w;
-        func_01B0CE10(&a.c2p);
+        EgoTaskTag_push_back(&a.c2p);
 
         w->f580 = 0.0f;
         w->state = 0;

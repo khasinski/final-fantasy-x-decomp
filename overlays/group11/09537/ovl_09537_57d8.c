@@ -77,7 +77,7 @@ static inline void call_ba68(void *p) { void *a = p; func_01B0BA68(&a); }
 static inline void call_b9c0(void *p) { void *a = p; func_01B0B9C0(&a); }
 static inline void call_d3b8(void *p) { void *a = p; func_01B0D3B8(&a); }
 static inline void call_d2b0(void *p) { void *a = p; func_01B0D2B0(&a); }
-static inline void call_eb28(int x) { int a = x; func_01B0EB28(&a); }
+static inline void call_eb28(int x) { int a = x; EgoListItm_unlink(&a); }
 
 void ovl_09537_57d8(OvlTask_09537_57d8 *task)
 {

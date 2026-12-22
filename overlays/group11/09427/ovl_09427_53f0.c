@@ -7,40 +7,40 @@ typedef struct {
     int mode;
 } TrackObj;
 
-extern void fn_case1(void *, void *);
-extern void fn_case2(void *, void *);
-extern void fn_case3(void *, void *);
-extern void fn_case4(void *, void *);
-extern void fn_case5(void *, void *);
-extern void fn_case6(void *, void *);
+extern void effect_camera_track_step_lerp(void *, void *);
+extern void effect_camera_track_step_vel(void *, void *);
+extern void effect_camera_track_step_table(void *, void *);
+extern void effect_camera_track_step_table_eased(void *, void *);
+extern void effect_camera_track_step_orbit(void *, void *);
+extern void effect_camera_track_step_orbit_eased(void *, void *);
 
-void *ovl_09427_53f0(u8 *p, int sel)
+void *effect_camera_get_track(u8 *p, int sel)
 {
     return p + (sel == 0 ? 112 : 176);
 }
 
-void ovl_09427_5400(TrackObj *p, void *out)
+void effect_camera_track_step(TrackObj *p, void *out)
 {
     switch (p->mode) {
     case 0:
         break;
     case 1:
-        fn_case1(p, out);
+        effect_camera_track_step_lerp(p, out);
         break;
     case 2:
-        fn_case2(p, out);
+        effect_camera_track_step_vel(p, out);
         break;
     case 3:
-        fn_case3(p, out);
+        effect_camera_track_step_table(p, out);
         break;
     case 4:
-        fn_case4(p, out);
+        effect_camera_track_step_table_eased(p, out);
         break;
     case 5:
-        fn_case5(p, out);
+        effect_camera_track_step_orbit(p, out);
         break;
     case 6:
-        fn_case6(p, out);
+        effect_camera_track_step_orbit_eased(p, out);
         break;
     }
 }

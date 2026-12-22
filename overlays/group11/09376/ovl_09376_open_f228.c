@@ -26,7 +26,7 @@ extern void func_01B14DB8(EgoStdMatInit *);
 extern void func_01B16670(void *);
 extern void func_01B166A8(EgoGroupMotion64 *);
 extern void func_01B16F18(EgoPartArg *);
-extern void func_01B17F70(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B0F228(EgoGroupCallback *arg)
 {
@@ -126,7 +126,7 @@ void func_01B0F228(EgoGroupCallback *arg)
         {
             void *end_msg[1];
             end_msg[0] = arg->task;
-            func_01B17F70(end_msg);
+            EgoListItm_unlink(end_msg);
         }
         break;
     }

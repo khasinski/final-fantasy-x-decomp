@@ -1,7 +1,7 @@
 #include "p6_short_visit.h"
 #include "script.h"
 
-extern void func_01B07E80(EgoShortVisit *);
+extern void EgoNode_visit(EgoShortVisit *);
 
 void func_01B08030(EgoShortVisit *arg)
 {
@@ -14,7 +14,7 @@ void func_01B08030(EgoShortVisit *arg)
         } tmp;
         tmp.w.cur = &o->basis->node;
         tmp.w.mark = arg->mark;
-        func_01B07E80(&tmp.w);
+        EgoNode_visit(&tmp.w);
         o->progress += o->step;
         o->step *= o->multiplier;
         if (o->progress * o->progress >= 1.0f) {

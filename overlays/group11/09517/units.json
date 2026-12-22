@@ -31,8 +31,8 @@
       "effect_task_enqueue": "0x01B04B78",
       "particle_mgr_init": "0x01B04C38",
       "particle_mgr_update": "0x01B04DF0",
-      "func_01B07BF0": "0x01B07BF0",
-      "func_01B07C10": "0x01B07C10",
+      "effect_script_start": "0x01B07BF0",
+      "effect_script_run": "0x01B07C10",
       "func_01B08100": "0x01B08100",
       "func_01B082A8": "0x01B082A8"
     }

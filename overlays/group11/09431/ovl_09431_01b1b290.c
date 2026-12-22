@@ -25,7 +25,7 @@ extern float KeVu0VecLen(void *);
 extern void *op_shape_draw(void *, Draw_09431 *);
 extern void func_01B26338(void *), func_01B26240(void *), func_01B27968(void *),
     func_01B278C0(void *), func_01B28DB8(void *), func_01B28D10(void *),
-    func_01B2CCF0(void *), func_01B2CCC8(void *);
+    EgoListItm_unlink(void *), func_01B2CCC8(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 DEF_CALL1(func_01B26338)
@@ -34,7 +34,7 @@ DEF_CALL1(func_01B27968)
 DEF_CALL1(func_01B278C0)
 DEF_CALL1(func_01B28DB8)
 DEF_CALL1(func_01B28D10)
-DEF_CALL1(func_01B2CCF0)
+DEF_CALL1(EgoListItm_unlink)
 DEF_CALL1(func_01B2CCC8)
 
 void func_01B1B290(PositionTrailTask *task)
@@ -165,7 +165,7 @@ void func_01B1B290(PositionTrailTask *task)
             call_func_01B278C0(&trail->rotation);
             call_func_01B28DB8(&trail->transform);
             call_func_01B28D10(&trail->transform);
-            call_func_01B2CCF0(task->handle);
+            call_EgoListItm_unlink(task->handle);
             call_func_01B2CCC8(task->handle);
             trail->state = 0x2000;
         }

@@ -37,8 +37,8 @@ extern void *g_ptr_2e0d4;   /* 0x01B2E0D4 */
 extern u8 g_sym_2e0a8[];    /* 0x01B2E0A8 */
 extern u8 g_sym_0650[];     /* 0x01B00650 */
 
-extern void func_01B2CC48(void *m);
-extern void func_01B2D050(void *m);
+extern void EgoTask_init(void *m);
+extern void EgoTaskTag_push_back(void *m);
 extern void func_01B261F0(void *m);
 extern void func_01B27870(void *m);
 extern void func_01B28CC0(void *m);
@@ -56,11 +56,11 @@ void ovl_09431_01b1a6c8(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1
     u0.m[0] = s0;
     u0.m[1] = g_sym_1a340;
     u0.m[2] = s0;
-    func_01B2CC48(u0.m);
+    EgoTask_init(u0.m);
 
     u0.m[0] = g_sym_0af0;
     u0.m[1] = s0;
-    func_01B2D050(u0.m);
+    EgoTaskTag_push_back(u0.m);
 
     u0.m[0] = s0->sub690;
     u0.m[1] = g_sym_0b08;

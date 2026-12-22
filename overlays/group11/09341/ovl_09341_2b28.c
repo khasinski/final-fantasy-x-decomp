@@ -108,7 +108,7 @@ extern void sceVu0ScaleVector(float *, float *, float);
 extern void FlushCache(s32);
 
 extern void func_01B02AE0(EgoChrOvr **);
-extern void func_01B03920(EgoChrOvr **);
+extern void EgoNode_detach(EgoChrOvr **);
 
 /* Keep repeated stack addresses local to each vector-library call. */
 static __inline__ DrawFrame *draw_frame(DrawFrame *frame)
@@ -182,7 +182,7 @@ void func_01B02B28(Visitor *visitor)
     if (D_01B00040 == 0) {
         if (--node->countdown == -1) {
             frame.arg1 = node;
-            func_01B03920(&frame.arg1);
+            EgoNode_detach(&frame.arg1);
             frame.arg2 = node;
             func_01B02AE0(&frame.arg2);
             return;
@@ -253,7 +253,7 @@ void func_01B02B28(Visitor *visitor)
         sceGsExecLoadImage(node->tex_buf, node->clut);
         if (zero_cnt >= 256) {
             frame.arg3 = node;
-            func_01B03920(&frame.arg3);
+            EgoNode_detach(&frame.arg3);
             frame.arg4 = node;
             func_01B02AE0(&frame.arg4);
             return;

@@ -32,7 +32,7 @@ extern u8 *D_01B00048;
 
 extern void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
 extern void func_01B04EB0(void *p);
-extern void func_01B05368(void *p);
+extern void EgoNode_detach(void *p);
 
 void func_01B04EB8(Ctx4EB8 *arg0) {
     BlurPktParams p;
@@ -83,7 +83,7 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
         cur->b2B &= 0xFE;
         if (cur->b2B & 2) {
             arg80 = cur;
-            func_01B05368(&arg80);
+            EgoNode_detach(&arg80);
             arg84 = cur;
             func_01B04EB0(&arg84);
         }

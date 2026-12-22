@@ -108,7 +108,7 @@ extern void fn_01b0eaf8(void *);
 extern void fn_01b118c8(void *);
 extern void fn_01b14740(void *);
 extern void fn_01b14778(void *);
-extern void fn_01b16040(void *);
+extern void EgoListItm_unlink(void *);
 
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
@@ -461,7 +461,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
 
         case 10000:
             msg3C = arg0->f00;
-            fn_01b16040(&msg3C);
+            EgoListItm_unlink(&msg3C);
             break;
     }
 }

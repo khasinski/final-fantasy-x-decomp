@@ -5,7 +5,7 @@
 extern u32 D_01B00850[];
 extern u8 D_01B01300[];
 
-extern void func_01B0D508(void *);
+extern void EgoNdPart_free(void *);
 extern void func_01B0D400(void *);
 extern void func_01B04FF8(void *);
 extern void func_01B0A210(void *);
@@ -14,7 +14,7 @@ extern void func_01B0A690(void *);
 extern void func_01B0A5E8(void *);
 extern void func_01B0B348(void *);
 extern void func_01B0B2A0(void *);
-extern void func_01B0E408(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef struct {
     void *f0;
@@ -83,7 +83,7 @@ case_0:
         *(float *)(s + 0x44) = 0.1f;
 
         sp20 = s + 0x380;
-        func_01B0D508(&sp20);
+        EgoNdPart_free(&sp20);
         sp24 = s + 0x380;
         func_01B0D400(&sp24);
 
@@ -151,7 +151,7 @@ case_10000:
 
         *(s32 *)(s + 0x4AC) = 20000;
         sp58 = arg->f0;
-        func_01B0E408(&sp58);
+        EgoListItm_unlink(&sp58);
     }
 done:
     *(s32 *)(s + 0x4A0) += 1;

@@ -4,7 +4,7 @@
 /* Shared extern declarations for overlay container 09654. */
 extern int g_cnt_ee8[2];
 extern void *g_fn_13e8(void *, void *, void *, void *, void *, void *, void *, void *, void *);
-extern float g_fn_4a18(void);
+extern float effect_camera_get_depth_scale(void);
 extern void effect_target_get_opt_pos(int, int, void *);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *effect_target_get_handle(int);

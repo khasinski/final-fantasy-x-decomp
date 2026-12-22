@@ -19,7 +19,7 @@ void func_01B04EB0(u8 *a0)
     v[3] = 1.0f;
     sceVu0ApplyMatrix(a0 + 0xD0, p80, v);
     *(float *)(a0 + 0xDC) = 1.0f;
-    s = g_fn_4a18() * 0.0018f;
+    s = effect_camera_get_depth_scale() * 0.0018f;
     *(float *)(a0 + 0x6C) = s;
     *(float *)(a0 + 0x68) = s;
     *(float *)(a0 + 0x64) = s;

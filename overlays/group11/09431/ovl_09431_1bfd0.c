@@ -4,8 +4,8 @@
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B00850[], D_01B00B28[];
 extern void *D_01B00640;
 extern void func_01B1BA30(void *);
-extern void func_01B2CC48(void *);
-extern void func_01B2D050(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B261F0(void *);
 extern void func_01B26C70(void *);
 extern void func_01B20610(void *);
@@ -32,12 +32,12 @@ void ovl_09431_1bfd0(u8 *obj, void *position, void *orientation, int angle, int 
     ((u8 **)p)[1] = (u8 *)func_01B1BA30;
     msg[0] = obj;
     msg[2] = obj;
-    func_01B2CC48(p);
+    EgoTask_init(p);
 
     component = obj + 0x2C0;
     msg[0] = D_01B00AF0;
     msg[1] = obj;
-    func_01B2D050(p);
+    EgoTaskTag_push_back(p);
 
     pos = obj + 0x50;
     msg[0] = pos;

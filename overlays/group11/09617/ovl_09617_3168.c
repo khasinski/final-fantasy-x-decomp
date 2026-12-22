@@ -53,11 +53,11 @@ void func_01B03168(Ovl09617Work *a0, EgoChr *a1) {
     s0->p04 = func_01B02EE0;
     a10.p00 = a0;
     a10.p08 = a0;
-    func_01B0E9E0(s0);
+    EgoTask_init(s0);
 
     a10.p00 = D_01B00B00;
     a10.p04 = a0;
-    func_01B0EDE8(s0);
+    EgoTaskTag_push_back(s0);
 
     a10.p00 = a0->f180;
     s0->p04 = D_01B00B18;

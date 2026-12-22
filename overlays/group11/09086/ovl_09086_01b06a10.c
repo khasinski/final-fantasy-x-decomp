@@ -32,8 +32,8 @@ extern u8 g_sym_2580[];
 extern u8 g_sym_2640[];
 
 extern void fn_01b05ec8(void);
-extern void fn_01b15f98(void *);
-extern void fn_01b163a0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void fn_01b11310(void *);
 extern void fn_01b0f5a0(void *);
 extern void fn_01b0a180(void *);
@@ -48,8 +48,8 @@ extern void MsCameraGetPosNow(s32, float *);
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 #define DEF_CALL10(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h, void *i, void *j) { void *m[10]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; m[6] = g; m[7] = h; m[8] = i; m[9] = j; name(m); }
 
-DEF_CALL3(fn_01b15f98)
-DEF_CALL2(fn_01b163a0)
+DEF_CALL3(EgoTask_init)
+DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL2(fn_01b11310)
 DEF_CALL2(fn_01b0f5a0)
 DEF_CALL10(fn_01b0a180)
@@ -84,8 +84,8 @@ static __inline__ void call_fn_01b12760_x(Obj6A10 *s0, void *a, void *b, void *c
 }
 
 void ovl_09086_01b06a10(Obj6A10 *s0) {
-    call_fn_01b15f98(s0, fn_01b05ec8, s0);
-    call_fn_01b163a0(g_sym_0b00, s0);
+    call_EgoTask_init(s0, fn_01b05ec8, s0);
+    call_EgoTaskTag_push_back(g_sym_0b00, s0);
 
     call_fn_01b11310(s0->f2D0, g_sym_0b20);
     call_fn_01b12760_x(s0, s0->f180, g_sym_0b20, g_sym_0de0, g_sym_0860, s0->f2D0, g_sym_0890);

@@ -43,7 +43,7 @@ extern void fn_ovl_a908(void *);
 extern void fn_ovl_a9b0(void *);
 extern void fn_ovl_c1f8(void *);
 extern void fn_ovl_c300(void *);
-extern void fn_ovl_da70(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09662_3a00(Task9662 *a0)
 {
@@ -172,7 +172,7 @@ void ovl_09662_3a00(Task9662 *a0)
             fn_ovl_c1f8(&p[25]);
 
             p[26] = a0->w00;
-            fn_ovl_da70(&p[26]);
+            EgoListItm_unlink(&p[26]);
             w->state = 255;
         }
         break;

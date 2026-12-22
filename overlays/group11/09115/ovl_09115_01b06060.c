@@ -395,7 +395,7 @@ again:
             t1 = &D_01B02C00[0];
             func_01B095E8(&t1);
             t2 = task->self;
-            func_01B127F0(&t2);
+            EgoListItm_unlink(&t2);
         }
         break;
     }

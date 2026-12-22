@@ -261,7 +261,7 @@ extern void func_01B1C6B0(void *);
 extern void func_01B1C6E8(void *);
 extern void func_01B1C790(AnimationNodeInit *);
 extern void func_01B1C7E0(void *);
-extern void func_01B1C8E8(void *);
+extern void EgoNdPart_free(void *);
 
 /* DEBT(ORDER): Alias D_01B05210 for state 62 transform 11 so GCC does not fold it from p5600 + 8. */
 extern ComponentTransformNode D_01B05210_c62[] __asm__("D_01B05210");
@@ -778,7 +778,7 @@ retry:
                 m60.pwp.p0 = target;
                 func_01B17ED8(m);
                 m94 = particle;
-                func_01B1C8E8(&m94);
+                EgoNdPart_free(&m94);
                 m98 = particle;
                 func_01B1C7E0(&m98);
                 {
@@ -1104,7 +1104,7 @@ retry:
             m9C = particle;
             /* DEBT(ORDER): Materialize xf in s7 before the first release call and keep &m9C in its delay slot. */
             asm("" : "+r"(xf), "+m"(m9C) : : "$4");
-            func_01B1C8E8(&m9C);
+            EgoNdPart_free(&m9C);
             /* DEBT(ORDER): Load 0.5f into f20 after the first release call without hoisting attachment or f70. */
             asm volatile("" : "=f"(r_f20) : "0"(0.5f));
             mA0 = particle;
@@ -1459,17 +1459,17 @@ retry:
 
     case 91:
         mA4 = p62d0;
-        func_01B1C8E8(&mA4);
+        EgoNdPart_free(&mA4);
         mA8 = p62d0;
         /* DEBT(ORDER): Keep the particle pointer live across release argument setup. */
         asm("" : : "r"(p62d0));
         func_01B1C7E0(&mA8);
         mAC = slot7;
-        func_01B1C8E8(&mAC);
+        EgoNdPart_free(&mAC);
         mB0 = slot7;
         func_01B1C7E0(&mB0);
         mB4 = &D_01B061D0[4];
-        func_01B1C8E8(&mB4);
+        EgoNdPart_free(&mB4);
         mB8 = &D_01B061D0[4];
         func_01B1C7E0(&mB8);
         mBC = &D_01B04510;
@@ -1678,7 +1678,7 @@ retry:
         /* The two character commands read the battle position and then restore it. */
         float *position;
         mC8 = &D_01B061D0[0];
-        func_01B1C8E8(&mC8);
+        EgoNdPart_free(&mC8);
         mCC = &D_01B061D0[0];
         func_01B1C7E0(&mCC);
         mD0 = p44f0;
@@ -1721,7 +1721,7 @@ retry:
         mEC = p4b90;
         func_01B14050(&mEC);
         mF0 = update->node;
-        func_01B1D7E8(&mF0);
+        EgoListItm_unlink(&mF0);
         s8->state = 20000;
         break;
     }

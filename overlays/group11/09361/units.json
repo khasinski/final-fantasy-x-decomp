@@ -37,7 +37,7 @@
       "D_01B021D0": "0x01B021D0",
       "D_01B0DEB0": "0x01B0DEB0",
       "D_01B0DEDC": "0x01B0DEDC",
-      "func_01B03820": "0x01B03820",
+      "EgoTgts_init": "0x01B03820",
       "func_01B04890": "0x01B04890",
       "func_01B04970": "0x01B04970",
       "func_01B04A18": "0x01B04A18",
@@ -57,7 +57,7 @@
       "func_01B0B268": "0x01B0B268",
       "func_01B0B2A0": "0x01B0B2A0",
       "func_01B0BB10": "0x01B0BB10",
-      "func_01B0CB68": "0x01B0CB68"
+      "EgoListItm_unlink": "0x01B0CB68"
     }
   }
 ]

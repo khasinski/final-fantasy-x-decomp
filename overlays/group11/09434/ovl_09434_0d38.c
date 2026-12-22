@@ -32,7 +32,7 @@ extern int g_eff_handle;
 extern u8 g_680[];
 extern int g_77fc;
 
-extern int ovl_seq_step(EffectScript *);
+extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void ovl_0ed0(void);
 extern void effect_task_free(void *);
@@ -43,7 +43,7 @@ extern void ovl_init_bf0(void *, void *, void *, int);
 void ovl_09434_0d38(void *task)
 {
     Work9434_09434_0d38 *w = g_work;
-    int a = ovl_seq_step(&g_seq);
+    int a = effect_script_run(&g_seq);
     int b = effect_motion_seq_update(&g_77e8);
 
     if (a != 0 && b != 0) {

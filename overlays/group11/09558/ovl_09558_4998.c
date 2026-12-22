@@ -18,11 +18,11 @@ void func_01B04998(MeshEffect *effect, EgoStdMat *parent, EgoVec *origin) {
     arg.task.effect = effect;
     arg.task.callback = func_01B04870;
     arg.task.work = effect;
-    func_01B0FBF0(&arg);
+    EgoTask_init(&arg);
 
     arg.words[0] = D_01B00B80;
     arg.words[1] = effect;
-    func_01B0FFF8(&arg);
+    EgoTaskTag_push_back(&arg);
 
     arg.words[0] = position;
     arg.words[1] = D_01B00B98;

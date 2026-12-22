@@ -19,11 +19,11 @@ void func_01B040C8(OvlA_09418_01b040c8 *a0) {
     arg.p00 = a0;
     arg.p04 = func_01B03C58;
     arg.p08 = a0;
-    func_01B0CFF8(&arg);
+    EgoTask_init(&arg);
 
     arg.p00 = &D_01B00B40;
     arg.p04 = a0;
-    func_01B0D400(&arg);
+    EgoTaskTag_push_back(&arg);
 
     a0->state110 = 0;
 }

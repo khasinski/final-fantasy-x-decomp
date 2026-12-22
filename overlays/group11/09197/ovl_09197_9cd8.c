@@ -25,20 +25,20 @@ extern HeapCfg *D_01B1488C;
 extern u8 D_01B9CAE0[];
 extern u8 D_01C9CAE0[];
 
-extern void func_01B09180(void);
+extern void ego_targets_init_battle(void);
 extern void func_01B09C70(void *);
 extern void func_01B0BE58(PairPtr *);
-extern void func_01B137C8(void **);
+extern void EgoTaskTag_init(void **);
 
 int func_01B09CD8(void)
 {
     PairPtr pair;
     void *p10;
 
-    func_01B09180();
+    ego_targets_init_battle();
     D_01B0004C = D_01C9CAE0;
     p10 = D_01B00AB0;
-    func_01B137C8(&p10);
+    EgoTaskTag_init(&p10);
 
     pair.p00 = &D_01B00AC8;
     pair.p04 = 0;

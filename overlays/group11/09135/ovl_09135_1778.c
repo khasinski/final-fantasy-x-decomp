@@ -2,8 +2,8 @@
 #include "externs.h"
 
 extern void fn_ovl_1668(void);
-extern void fn_ovl_c418(void *msg);
-extern void fn_ovl_c820(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_3140(void *msg);
 extern void fn_ovl_6b98(void *msg);
 extern void fn_ovl_2ea0(void *msg);
@@ -67,11 +67,11 @@ void ovl_09135_1778(Ovl9135Eff *eff) {
     message.words[0] = eff;
     message.words[1] = (void *)fn_ovl_1668;
     message.words[2] = eff;
-    fn_ovl_c418(message.words);
+    EgoTask_init(message.words);
 
     message.words[0] = g_ovl_dat_08a0;
     message.words[1] = eff;
-    fn_ovl_c820(message.words);
+    EgoTaskTag_push_back(message.words);
 
     eff->w2D0 = 0;
     eff->h2D4 = 0;

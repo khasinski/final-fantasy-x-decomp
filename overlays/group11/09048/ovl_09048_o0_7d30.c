@@ -9,11 +9,11 @@ typedef struct {
     void *chr;              /* 0x08 */
 } EgoPosInitArg;
 
-extern void func_01B080A8(void *);
+extern void EgoNode_attach(void *);
 
 void func_01B07D30(register EgoPosInitArg *arg)
 {
-    func_01B080A8(arg);
+    EgoNode_attach(arg);
     arg->obj->v.w = 1.0f;
     arg->obj->chr = arg->chr;
     arg->obj->mode = 1;

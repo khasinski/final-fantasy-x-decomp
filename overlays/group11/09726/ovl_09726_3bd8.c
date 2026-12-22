@@ -45,7 +45,7 @@ extern void fn_ovl_abe0(void *);
 extern void fn_ovl_ac88(void *);
 extern void fn_ovl_c4d0(void *);
 extern void fn_ovl_c5d8(void *);
-extern void fn_ovl_dd48(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09726_3bd8(void **arg) {
     ComponentCommandBuffer message;
@@ -65,7 +65,7 @@ void ovl_09726_3bd8(void **arg) {
             fn_ovl_9a08(message.words);
 
             sceVu0CopyVector(&eff->f270, eff->b240);
-            if (fn_ovl_3888(eff->p590->w54) != 0) {
+            if (ego_chr_is_flying(eff->p590->w54) != 0) {
                 eff->f274 += 20.0f;
             } else {
                 eff->f274 += 4.0f;
@@ -166,7 +166,7 @@ void ovl_09726_3bd8(void **arg) {
             end[13] = p1428;
             fn_ovl_c4d0(&end[13]);
             end[14] = arg[0];
-            fn_ovl_dd48(&end[14]);
+            EgoListItm_unlink(&end[14]);
             eff->w58C = 255;
         }
         break;

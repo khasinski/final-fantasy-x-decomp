@@ -36,7 +36,7 @@ void func_01B097E8(Args *);
 void func_01B09CB8(Args *);
 void func_01B0A970(Args *);
 void func_01B0CAD0(Args *);
-void func_01B0DB28(EgoListItm **);
+void EgoListItm_unlink(EgoListItm **);
 void func_01B032E0(EgoTaskCall *call);
 
 extern u8 D_01B00F20[];
@@ -440,7 +440,7 @@ loop_1:
         frame[26].p = D_01B01140;
         func_01B06AE8((Args *)&frame[26]);
         frame[27].link = &call->task->link;
-        func_01B0DB28(&frame[27].link);
+        EgoListItm_unlink(&frame[27].link);
         break;
     }
     state->counter2C++;

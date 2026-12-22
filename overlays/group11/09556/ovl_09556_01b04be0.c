@@ -43,8 +43,8 @@ typedef struct {
 extern u8 g_fn_4470[];
 extern struct Oef2Hdr *g_val_0500;
 
-extern void func_01B108C0(void *msg);
-extern void func_01B10CC8(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void func_01B0B7B0(void *msg);
 extern void func_01B0BC80(void *msg);
 extern void func_01B0C938(void *msg);
@@ -58,11 +58,11 @@ void ovl_09556_01b04be0(Obj4BE0 *o, Arg4BE0 *a1, s32 a2)
     m0[0] = o;
     m0[1] = g_fn_4470;
     m0[2] = o;
-    func_01B108C0(m0);
+    EgoTask_init(m0);
 
     m0[0] = g_sym_08d0;
     m0[1] = o;
-    func_01B10CC8(m0);
+    EgoTaskTag_push_back(m0);
 
     m0[0] = o->sub140;
     m0[1] = g_sym_08e8;

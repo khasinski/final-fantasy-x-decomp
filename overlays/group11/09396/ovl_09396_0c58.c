@@ -16,7 +16,7 @@ extern u8 D_01B07AA0[];
 extern EffectScript D_01B07AE8;
 extern P8Motion D_01B07B48;
 
-int func_01B07388(EffectScript *);
+int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(void *a0);
 int particle_mgr_update(void *a0, void *a1);
@@ -35,7 +35,7 @@ void func_01B00F20(void *a0, float *a1);
 void func_01B00C58(void *a0)
 {
     u8 *w = D_01B07B68;
-    int r0 = func_01B07388(&D_01B07AE8);
+    int r0 = effect_script_run(&D_01B07AE8);
     int r1 = effect_motion_seq_update(&D_01B07B48);
 
     if (r0 == 1 && r1 == 1) {

@@ -100,7 +100,7 @@ extern Elem38 D_01B026C0[];
 extern u8 D_01B0DA60[];
 extern void *D_01B0DA8C;
 
-extern void func_01B03618(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B07E38(void *);
 extern void func_01B088A8(void *);
 extern void func_01B04B58(void *);
@@ -110,7 +110,7 @@ extern void func_01B09560(void *);
 extern void func_01B0B6C0(void *);
 extern void func_01B0AE50(void *);
 extern void func_01B0AE18(void *);
-extern void func_01B0C718(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09050_2f08(Task2F08 *a0)
 {
@@ -129,7 +129,7 @@ void ovl_09050_2f08(Task2F08 *a0)
         arg.a5.p8 = D_01B00554;
         arg.a5.pC = 0;
         arg.a5.b10 = 0;
-        func_01B03618(&arg);
+        EgoTgts_init(&arg);
         st->state = 10;
     case 10:
         st->w28 = 100;
@@ -214,7 +214,7 @@ void ovl_09050_2f08(Task2F08 *a0)
         break;
     case 10000:
         p20 = a0->p00;
-        func_01B0C718(&p20);
+        EgoListItm_unlink(&p20);
         break;
     }
 

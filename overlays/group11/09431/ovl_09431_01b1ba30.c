@@ -98,7 +98,7 @@ extern void func_01B26338(void *);
 extern void func_01B26240(void *);
 extern void func_01B20900(void *);
 extern void func_01B20738(void *);
-extern void func_01B2CCF0(void *);
+extern void EgoListItm_unlink(void *);
 extern void func_01B2CCC8(void *);
 
 
@@ -220,7 +220,7 @@ static inline void ba30_01b2ccf0(void *p)
 {
     void *m[1];
     m[0] = p;
-    func_01B2CCF0(m);
+    EgoListItm_unlink(m);
 }
 
 static inline void ba30_01b2ccc8(void *p)

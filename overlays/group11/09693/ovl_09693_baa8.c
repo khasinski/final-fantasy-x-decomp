@@ -23,11 +23,11 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
     args[0] = effect;
     args[1] = (void *)func_01B0B768;
     args[2] = effect;
-    func_01B16C58(args);
+    EgoTask_init(args);
 
     args[0] = D_01B00960;
     args[1] = effect;
-    func_01B17060(args);
+    EgoTaskTag_push_back(args);
 
     ring = D_01B00978;
     {

@@ -16,8 +16,8 @@ extern float Ch_GetJimen(void *);
 extern void func_01B08370(void *);
 extern void func_01B09CA0(void *);
 extern void func_01B0C3F0(void *);
-extern void func_01B0E370(void *);
-extern void func_01B0E778(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 /* DEBT(FAKE): This C reconstruction reproduces the original high/low address
  * sequences and overlapping argument blocks with explicit scheduling hints. */
@@ -303,7 +303,7 @@ void func_01B021B0(Work09464 *work)
         u.s10.u10.p[0] = r_4;
         p->p[1] = r_2;
         a0m = p;
-        func_01B0E370(a0m);
+        EgoTask_init(a0m);
     }
 
     {
@@ -322,7 +322,7 @@ void func_01B021B0(Work09464 *work)
         /* DEBT(ORDER): Keep a0m live across the adjacent argument stores. */
         __asm__("" :  : "r"(a0m));
         u.s10.u10.p[0] = v0p;
-        func_01B0E778(a0m);
+        EgoTaskTag_push_back(a0m);
     }
 
     {

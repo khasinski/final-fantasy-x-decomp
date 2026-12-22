@@ -1,11 +1,11 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void func_01B07440(void *);
+extern void EgoNode_attach(void *);
 extern void func_01B073C0(void *, void *, void *);
 extern float func_01B07360(void *);
-extern float func_01B0C600(void *);
-extern s32 func_01B0CE28(void *, float, float, float, float, float *, float *);
+extern float ego_vec_angle_xz(void *);
+extern s32 ego_solve_arc_intercept(void *, float, float, float, float, float *, float *);
 
 typedef struct {
     u8 pad00[0x20];
@@ -32,13 +32,13 @@ void func_01B06FE0(register Arg6FE0 *a0) {
 
     p0 = a0->unk00;
     p1 = a0->unk04;
-    func_01B07440(a0);
+    EgoNode_attach(a0);
     func_01B073C0(v0, a0->unk08, p1->unk20);
     v0[3] = func_01B07360(v0);
-    v1[1] = -func_01B0C600(v0);
+    v1[1] = -ego_vec_angle_xz(v0);
     v0[0] = a0->unk0C;
     for (i = 0; i < 32; i++) {
-        if (func_01B0CE28(a0->unk14, v0[3], v0[1], a0->unk10, v0[0], &v0[2], &v1[2])) {
+        if (ego_solve_arc_intercept(a0->unk14, v0[3], v0[1], a0->unk10, v0[0], &v0[2], &v1[2])) {
             break;
         }
         v0[0] += 9.0f;

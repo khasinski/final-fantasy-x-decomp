@@ -66,16 +66,16 @@ extern s8 MsEffectGetTargetFlag(unsigned char);
 extern int MsGetChrBtlPos(int, float *);
 extern u8 *MsGetBattleList(int, int *);
 extern int MsSetChrTransparent(int id, float f, int b);
-extern void func_01B02D68(void *), func_01B07D70(void *), func_01B070B8(void *),
+extern void EgoTgts_init(void *), func_01B07D70(void *), func_01B070B8(void *),
     func_01B0A7E8(void *), func_01B0A7B0(void *), func_01B08EF8(void *),
-    func_01B02AC8(void *), func_01B071E8(void *), func_01B072C8(void *), func_01B0B2A0(void *);
+    func_01B02AC8(void *), func_01B071E8(void *), func_01B072C8(void *), EgoListItm_unlink(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL2R(name) static __inline__ void call_##name##_r(void *a, void *b) { void *m[2]; m[1] = b; m[0] = a; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[0] = a; m[5] = f; name(m); }
 
-DEF_CALL1(func_01B0B2A0)
+DEF_CALL1(EgoListItm_unlink)
 DEF_CALL2(func_01B07D70)
 DEF_CALL2R(func_01B07D70)
 DEF_CALL2(func_01B070B8)
@@ -93,7 +93,7 @@ static __inline__ void start_group(void *group, void *parent, int count)
     m.targetCount = count;
     m.unk0C = 0;
     m.flags = 1;
-    func_01B02D68(&m);
+    EgoTgts_init(&m);
 }
 
 static __inline__ void fade_in(FadeTarget_09468_01b01ca8 *fade, float rate, float value)
@@ -168,7 +168,7 @@ dispatch:
     switch (scene->state) {
     case 0: {
         /* The camera's address is taken before the group setup, so it stays in a saved
-           across func_01B02D68. */
+           across EgoTgts_init. */
         float *camera;
 
         op_wot_triger(1);
@@ -273,7 +273,7 @@ nextActor:;
         break;
     case 10000:
         op_wot_triger(0);
-        call_func_01B0B2A0(task->handle);
+        call_EgoListItm_unlink(task->handle);
         break;
     }
     scene->frame++;

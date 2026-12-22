@@ -155,7 +155,7 @@ extern void fn_01b11270(void *);
 extern void fn_01b13678(void *);
 extern void fn_01b13c30(void *);
 extern void fn_01b14ac8(void *);
-extern void fn_01b183a8(void *);
+extern void EgoListItm_unlink(void *);
 
 extern void MsEffectSetSpeed(s32, s32);
 extern void MsCameraSetScrDpt(s32, float);
@@ -748,7 +748,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg3C = s7->f390;
             fn_01b0a638(&msg3C);
             msg40 = arg0->f00;
-            fn_01b183a8(&msg40);
+            EgoListItm_unlink(&msg40);
             break;
     }
 }

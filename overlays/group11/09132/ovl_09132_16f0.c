@@ -1,12 +1,12 @@
 #include "transform_node_init.h"
 
 extern void fn_ovl_12b8(void);
-extern void fn_ovl_9cc0(void *msg);
-extern void fn_ovl_a0c8(void *msg);
+extern void EgoTask_init(void *msg);
+extern void EgoTaskTag_push_back(void *msg);
 extern void fn_ovl_2c88(void *msg);
 extern void fn_ovl_5a28(void *msg);
 extern void fn_ovl_6bb0(ComponentTransformInit *msg);
-extern int fn_ovl_0f68(int);
+extern int ego_chr_is_flying(int);
 extern void fn_ovl_29e8(void *msg);
 extern void fn_ovl_8d10(void *msg);
 extern void fn_ovl_84a0(void *msg);
@@ -72,11 +72,11 @@ void ovl_09132_16f0(Ovl9124Eff_09132_16f0 *eff)
     message.words[0] = eff;
     message.words[1] = (void *)fn_ovl_12b8;
     message.words[2] = eff;
-    fn_ovl_9cc0(message.words);
+    EgoTask_init(message.words);
 
     message.words[0] = g_ovl_dat_850;
     message.words[1] = eff;
-    fn_ovl_a0c8(message.words);
+    EgoTaskTag_push_back(message.words);
 
     eff->w2D0 = 0;
     eff->h2D4 = 0;
@@ -125,7 +125,7 @@ void ovl_09132_16f0(Ovl9124Eff_09132_16f0 *eff)
     }
     fn_ovl_6bb0(transform);
 
-    if (fn_ovl_0f68(g_ovl_b_4a0) != 0) {
+    if (ego_chr_is_flying(g_ovl_b_4a0) != 0) {
         message.words[0] = p920;
         message.words[1] = &eff->f170;
         message.words[2] = 0;

@@ -15,8 +15,8 @@ extern void func_01B11D68(void *);
 extern void func_01B12E90(void *);
 extern void func_01B13B48(void *);
 extern void func_01B15CA8(void *);
-extern void func_01B16C58(void *);
-extern void func_01B16D00(void *);
-extern void func_01B17060(void *);
+extern void EgoTask_init(void *);
+extern void EgoListItm_unlink(void *);
+extern void EgoTaskTag_push_back(void *);
 
 #endif /* OVL_09693_EXTERNS_H */

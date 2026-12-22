@@ -24,11 +24,11 @@ void ovl_09629_01b032e8(Obj32E8 *a0)
     msg[0] = a0;
     msg[1] = g_sym_3238;
     msg[2] = a0;
-    func_01B0D050(msg);
+    EgoTask_init(msg);
 
     msg[0] = g_sym_0a20;
     msg[1] = a0;
-    func_01B0D458(msg);
+    EgoTaskTag_push_back(msg);
 
     pppFpIDon(50);
 

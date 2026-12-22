@@ -37,7 +37,7 @@ extern EgoClass D_01B01DC0; /* EgoChrDraw */
 void Ch_DrawMainSituation(int a0);
 void func_01B03448(void *m);
 void func_01B03308(void *m);
-void func_01B03668(void *m);
+void EgoNode_detach(void *m);
 void func_01B03538(void *m);
 
 void func_01B034B0(EgoChrDraw **a0)
@@ -108,7 +108,7 @@ void func_01B03540(UpdArg3540 *a0)
             m1 = o->p1C;
             func_01B03308(&m1);
             m2 = o;
-            func_01B03668(&m2);
+            EgoNode_detach(&m2);
             m3 = o;
             func_01B03538(&m3);
         }

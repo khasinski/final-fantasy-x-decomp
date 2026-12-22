@@ -74,12 +74,12 @@ extern u8 g_750[];
 extern OvlG7B0 g_7b0;
 
 extern void fn_57d8(void);
-extern void func_01B0EA80(void *);
-extern void func_01B0EE88(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B07770(void *);
 extern void func_01B0D260(void *);
 extern void func_01B0D228(void *);
-extern void func_01B06498(void *);
+extern void EgoTgts_init(void *);
 extern void MsEffectEndMotion(int, int);
 
 void ovl_09537_5c58(OvlSlot_09537_5c58 *st, OvlItem_09537_5c58 *item, float scale)
@@ -90,11 +90,11 @@ void ovl_09537_5c58(OvlSlot_09537_5c58 *st, OvlItem_09537_5c58 *item, float scal
     args.p00 = st;
     args.p04 = fn_57d8;
     args.p08 = st;
-    func_01B0EA80(&args);
+    EgoTask_init(&args);
 
     args.p00 = g_750;
     args.p04 = st;
-    func_01B0EE88(&args);
+    EgoTaskTag_push_back(&args);
 
     args.p00 = st->s5A0;
     args.p04 = g_768;
@@ -149,7 +149,7 @@ void ovl_09537_5d78(OvlTask_09537_5c58 *task)
         args.w08 = g_388;
         args.w0C = 0;
         args.b10 = 1;
-        func_01B06498(&args);
+        EgoTgts_init(&args);
         st->state = 10;
         /* fallthrough */
     case 10:
@@ -195,7 +195,7 @@ void ovl_09537_5d78(OvlTask_09537_5c58 *task)
         if (MsEffectCheckMotion(g_38c)) {
             MsEffectEndMotion(g_38c, 0);
             x = task->w00;
-            func_01B0EB28(&x);
+            EgoListItm_unlink(&x);
         }
         break;
     }

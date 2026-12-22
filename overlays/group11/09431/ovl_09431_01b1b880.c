@@ -2,8 +2,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void func_01B2CC48(void *a0);
-extern void func_01B2D050(void *a0);
+extern void EgoTask_init(void *a0);
+extern void EgoTaskTag_push_back(void *a0);
 extern void func_01B261F0(void *a0);
 extern void func_01B27870(void *a0);
 extern void func_01B28CC0(void *a0);
@@ -20,11 +20,11 @@ void func_01B1B880(PositionTrail *trail, EgoStdMat *source)
     m[0] = trail;
     m[1] = func_01B1B290;
     m[2] = trail;
-    func_01B2CC48(m);
+    EgoTask_init(m);
 
     m[0] = D_01B00AF0;
     m[1] = trail;
-    func_01B2D050(m);
+    EgoTaskTag_push_back(m);
 
     m[0] = &trail->position;
     m[1] = D_01B00B08;

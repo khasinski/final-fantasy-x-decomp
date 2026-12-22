@@ -74,8 +74,8 @@ void func_01B05ED8(void *);
 void func_01B08CE8(void *);
 void func_01B091B8(void *);
 void func_01B09E70(void *);
-void func_01B0CF80(void *);
-void func_01B0D388(void *);
+void EgoTask_init(void *);
+void EgoTaskTag_push_back(void *);
 
 typedef struct {
     void *a;
@@ -88,8 +88,8 @@ typedef struct {
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[3] = d; m[5] = f; m[0] = a; m[1] = b; m[4] = e; m[2] = c; name(m); }
 
-DEF_CALL3(func_01B0CF80)
-DEF_CALL2(func_01B0D388)
+DEF_CALL3(EgoTask_init)
+DEF_CALL2(EgoTaskTag_push_back)
 DEF_CALL2(func_01B05B20)
 DEF_CALL4(func_01B042C8)
 DEF_CALL2(func_01B08CE8)
@@ -112,8 +112,8 @@ void func_01B03308(Ovl09245Task *a0, EgoChr *a1, Ovl09245Table_09245_01b03308 *a
 {
     s32 i;
 
-    call_func_01B0CF80(a0, func_01B02E70, a0);
-    call_func_01B0D388(D_01B00A30.f00, a0);
+    call_EgoTask_init(a0, func_01B02E70, a0);
+    call_EgoTaskTag_push_back(D_01B00A30.f00, a0);
 
     a0->w20 = a3;
     a0->p1C = a1;

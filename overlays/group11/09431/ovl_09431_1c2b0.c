@@ -7,7 +7,7 @@ extern void func_01B268E8(void *);
 extern void func_01B26778(void *);
 extern void func_01B28DB8(void *);
 extern void func_01B28D10(void *);
-extern void func_01B2CCF0(void *);
+extern void EgoListItm_unlink(void *);
 extern void func_01B2CCC8(void *);
 extern void func_01B1BFD0(void *, void *, void *, int, int, void *, void *, void *, float);
 
@@ -170,7 +170,7 @@ again:
             cleanup[5] = obj->matrix;
             func_01B28D10(&cleanup[5]);
             cleanup[6] = event->node;
-            func_01B2CCF0(&cleanup[6]);
+            EgoListItm_unlink(&cleanup[6]);
             cleanup[7] = event->node;
             func_01B2CCC8(&cleanup[7]);
             obj->state = 20000;

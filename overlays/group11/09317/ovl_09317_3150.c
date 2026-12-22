@@ -41,7 +41,7 @@ extern void func_01B097E8(void *);
 extern void func_01B068C0(void *);
 extern void func_01B0C260(void *);
 extern void func_01B0C228(void *);
-extern void func_01B0DB28(EgoListItm **);
+extern void EgoListItm_unlink(EgoListItm **);
 
 void func_01B03150(EgoTaskCall *call)
 {
@@ -89,7 +89,7 @@ void func_01B03150(EgoTaskCall *call)
             func_01B0C228(&u.c228);
 
             link = &call->task->link;
-            func_01B0DB28(&link);
+            EgoListItm_unlink(&link);
         }
     }
     st->timer++;

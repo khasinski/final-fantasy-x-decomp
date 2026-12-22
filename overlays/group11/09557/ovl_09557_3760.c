@@ -11,7 +11,7 @@ extern u8 D_01B00770[];
 extern u8 D_01B00AB0[];
 
 extern void func_01B05C48(void *);
-extern void func_01B04698(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B05890(void *);
 extern void func_01B05350(void *);
 extern void func_01B05548(void *);
@@ -33,7 +33,7 @@ extern void func_01B035E8(void *, void *, void *);
 
 static __inline__ void call_f1f0(void *p) {
     void *m = p;
-    func_01B0F1F0(&m);
+    EgoListItm_unlink(&m);
 }
 
 void func_01B03760(TaskArg3760 *a0) {
@@ -112,7 +112,7 @@ loop:
                 a10.p[4] = fp + 0x60;
                 a10.p[7] = 0;
                 *(u8 *)&a10.p[8] = 0;
-                func_01B04698(p20m);
+                EgoTgts_init(p20m);
             }
 
             {

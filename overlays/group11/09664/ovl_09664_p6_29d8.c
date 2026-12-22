@@ -6,7 +6,7 @@ extern void fn_ovl_97d8(void *msg);
 extern void fn_ovl_9730(void *msg);
 extern void fn_ovl_b128(void *msg);
 extern void fn_ovl_b020(void *msg);
-extern void fn_ovl_c898(void *msg);
+extern void EgoListItm_unlink(void *msg);
 
 void ovl_09664_p6_29d8(void **arg) {
     u8 *ctx = (u8 *)arg[1];
@@ -45,7 +45,7 @@ void ovl_09664_p6_29d8(void **arg) {
         m7 = ctx + 740;
         fn_ovl_b020(&m7);
         m8 = arg[0];
-        fn_ovl_c898(&m8);
+        EgoListItm_unlink(&m8);
     }
     *(int *)(ctx + 732) = 255;
 }

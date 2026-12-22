@@ -48,7 +48,7 @@ void func_01B04AE0(void **a0) {
                 void *p;
                 MsEffectEndMotion(D_01B004EC, 0);
                 p = *a0;
-                func_01B0BE68(&p);
+                EgoListItm_unlink(&p);
             }
             break;
     }

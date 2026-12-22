@@ -9,14 +9,14 @@ static inline void call_FBF0(void *a, void (*b)(CharacterTask *), CharacterEffec
 {
     struct { void *a; void (*b)(CharacterTask *); CharacterEffect *c; } arg;
     arg.a = a; arg.b = b; arg.c = c;
-    func_01B0FBF0(&arg);
+    EgoTask_init(&arg);
 }
 
 static inline void call_FFF8(void *a, void *b)
 {
     struct { void *a, *b; } arg;
     arg.a = a; arg.b = b;
-    func_01B0FFF8(&arg);
+    EgoTaskTag_push_back(&arg);
 }
 
 static inline void call_B790(void *a, void *b, void *c)

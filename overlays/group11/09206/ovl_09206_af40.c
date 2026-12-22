@@ -3,7 +3,7 @@
 void effect_target_set_shade_color(s32 a, float x, float y, float z, u32 b);
 void effect_target_set_transparent(s32 a, float x, u32 b);
 
-EffectScriptWord *func_01B0AF40(EffectScript *vm, EffectScriptWord *pc)
+EffectScriptWord *effect_script_op_target_shade(EffectScript *vm, EffectScriptWord *pc)
 {
     effect_target_set_shade_color(
         pc->signedHalf[1],
@@ -14,7 +14,7 @@ EffectScriptWord *func_01B0AF40(EffectScript *vm, EffectScriptWord *pc)
     return pc + 5;
 }
 
-EffectScriptWord *func_01B0AFA0(EffectScript *vm, EffectScriptWord *pc)
+EffectScriptWord *effect_script_op_target_alpha(EffectScript *vm, EffectScriptWord *pc)
 {
     effect_target_set_transparent(
         pc->signedHalf[1],

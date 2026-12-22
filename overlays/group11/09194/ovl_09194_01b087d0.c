@@ -29,8 +29,8 @@ struct Ovl09194Ctx87D0 {
     u8 pad6[10];
 };
 
-extern float fn_01b17470(float *v);
-extern float fn_01b16f08(float *v);
+extern float ego_vec_angle_wy(float *v);
+extern float ego_vec_angle_xz(float *v);
 
 void ovl_09194_01b087d0(Ovl09194Ctx87D0 *ctx) {
     EgoLookAng *node = ctx->node;
@@ -81,9 +81,9 @@ void ovl_09194_01b087d0(Ovl09194Ctx87D0 *ctx) {
             {
                 float *p = vec;
                 vec[3] = len;
-                ang[0] = (s32)(fn_01b17470(p) * 32768.0f / 3.1415927410125732421875f);
+                ang[0] = (s32)(ego_vec_angle_wy(p) * 32768.0f / 3.1415927410125732421875f);
             }
-            ang[1] = (s32)((4.7123889923095703125f - fn_01b16f08(vec)) * 32768.0f / 3.1415927410125732421875f);
+            ang[1] = (s32)((4.7123889923095703125f - ego_vec_angle_xz(vec)) * 32768.0f / 3.1415927410125732421875f);
         }
         ang[2] = 0;
 

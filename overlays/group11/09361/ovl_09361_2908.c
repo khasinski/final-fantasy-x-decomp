@@ -133,7 +133,7 @@ extern void *D_01B0DEDC;
 
 extern float sceVu0InnerProduct(float *, float *);
 
-extern void func_01B03820(void *);
+extern void EgoTgts_init(void *);
 extern void func_01B04890(void *);
 extern void func_01B04970(void *);
 extern void func_01B04A18(void *);
@@ -153,7 +153,7 @@ extern void func_01B099B0(void *);
 extern void func_01B0B268(void *);
 extern void func_01B0B2A0(void *);
 extern void func_01B0BB10(void *);
-extern void func_01B0CB68(void *);
+extern void EgoListItm_unlink(void *);
 
 static __inline__ void call_3820(void *a0, void *a1, void *a2, void *a3, u8 a4) {
     Msg5B m;
@@ -162,7 +162,7 @@ static __inline__ void call_3820(void *a0, void *a1, void *a2, void *a3, u8 a4) 
     m.a2 = a2;
     m.a4 = a4;
     m.a3 = a3;
-    func_01B03820(&m);
+    EgoTgts_init(&m);
 }
 
 static __inline__ void call_4dd0(void *a0, void *a1, int a2, u8 a3) {
@@ -387,7 +387,7 @@ static __inline__ void call_4e70(void *a0) {
 
 static __inline__ void call_cb68(void *a0) {
     void *m = a0;
-    func_01B0CB68(&m);
+    EgoListItm_unlink(&m);
 }
 
 void func_01B02908(void **arg)

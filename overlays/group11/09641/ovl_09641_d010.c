@@ -12,8 +12,8 @@ extern int D_01B1B0C4;
 extern int D_01B0ACA0;
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void func_01B190D8(void *);
-extern void func_01B0EC78(void *);
+extern void EgoTaskTag_run_tasks(void *);
+extern void EgoCtrl_visit(void *);
 
 typedef struct {
     void *node;
@@ -72,12 +72,12 @@ loop:
         D_01B1B0C4 = vfbd0;
     }
     m1[0] = D_01B00F40;
-    func_01B190D8(m1);
+    EgoTaskTag_run_tasks(m1);
     m0.node = D_01B00F90;
     m0.tag = D_01B00F6C;
-    func_01B0EC78(&m0);
+    EgoCtrl_visit(&m0);
     m0.node = D_01B00FD0;
     m0.tag = D_01B00F6C;
-    func_01B0EC78(&m0);
+    EgoCtrl_visit(&m0);
     return 0;
 }

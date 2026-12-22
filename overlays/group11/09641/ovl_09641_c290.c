@@ -9,8 +9,8 @@ typedef struct {
 
 extern u8 D_01B00F40[];
 extern void func_01B0B828(void *);
-extern void func_01B18C30(void *);
-extern void func_01B19038(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B0C290(WorkC290 *w)
 {
@@ -21,10 +21,10 @@ void func_01B0C290(WorkC290 *w)
     mp[1] = (void *)func_01B0B828;
     m[0] = w;
     m[2] = w;
-    func_01B18C30(mp);
+    EgoTask_init(mp);
     m[1] = w;
     m[0] = D_01B00F40;
-    func_01B19038(mp);
+    EgoTaskTag_push_back(mp);
     w->w34 = 0;
     w->state = 900;
 }

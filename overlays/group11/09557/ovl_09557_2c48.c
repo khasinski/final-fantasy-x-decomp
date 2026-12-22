@@ -34,10 +34,10 @@ void func_01B02C48(Obj9557_09557_2c48 *o, int a1, int a2, void *a3)
     m.p0 = o;
     m.p4 = (void *)func_01B029E8;
     m.p8 = o;
-    func_01B0F148(&m);
+    EgoTask_init(&m);
     m.p0 = D_01B00A10;
     m.p4 = o;
-    func_01B0F550(&m);
+    EgoTaskTag_push_back(&m);
     sceVu0CopyVector(o->v30, a3);
     o->w54 = a2;
     o->w50 = a1;
@@ -59,7 +59,7 @@ retry:
         {
             struct { u8 pad[0x10]; void *t; } s;
             s.t = a->p0;
-            func_01B0F1F0(&s.t);
+            EgoListItm_unlink(&s.t);
             o->state = 20000;
         }
         break;

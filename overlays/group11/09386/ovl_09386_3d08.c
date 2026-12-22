@@ -11,22 +11,22 @@ extern u8 g_ovl_dat_530[];
 extern u8 g_ovl_dat_758[];
 extern u8 g_ovl_dat_778[];
 
-extern void fn_ovl_3528(void);
-extern void fn_ovl_cc08(void *);
+extern void ego_sync_camera_and_pause(void);
+extern void EgoTaskTag_run_tasks(void *);
 extern void fn_ovl_96d8(void *);
-extern void fn_ovl_43c0(void *);
+extern void EgoCtrl_visit(void *);
 extern void fn_sys_1cddd8(void *);
 
-static __inline__ void call_cc08(void *a) { void *pad[4]; Msg1_09386 m; m.a = a; fn_ovl_cc08(&m); }
+static __inline__ void call_cc08(void *a) { void *pad[4]; Msg1_09386 m; m.a = a; EgoTaskTag_run_tasks(&m); }
 static __inline__ void call_96d8(void *a, u8 b5) { MsgStep m; m.a = a; m.b05 = b5; fn_ovl_96d8(&m); }
-static __inline__ void call_43c0(void *a, u8 b5) { MsgStep m; m.a = a; m.b05 = b5; fn_ovl_43c0(&m); }
+static __inline__ void call_43c0(void *a, u8 b5) { MsgStep m; m.a = a; m.b05 = b5; EgoCtrl_visit(&m); }
 
 int ovl_09386_3d08(void) {
     if (g_ovl_state_44 < 4) {
         return 0;
     }
     g_ovl_ptr_48 = g_ovl_ptr_4c;
-    fn_ovl_3528();
+    ego_sync_camera_and_pause();
     g_ovl_b_754 += 1;
     call_cc08(g_ovl_dat_740);
     call_96d8(g_ovl_dat_530, g_ovl_b_754);

@@ -8,7 +8,7 @@ float float_table_sample_smooth(float t, float *p, s32 n, int stride);
 void mtx_rot_zxy(void *m, float *rot);
 float angle_table_sample_smooth(float t, float *p, s32 n, int stride);
 
-void func_01B0A3B0(EffectTrack *tr, float *dst)
+void effect_camera_track_step_orbit(EffectTrack *tr, float *dst)
 {
     float m[4][4];
     float rot[4];
@@ -43,7 +43,7 @@ void func_01B0A3B0(EffectTrack *tr, float *dst)
     VU0_ADD_XYZ_SRC_FIRST(dst, tr->ref, vec);
 }
 
-void func_01B0A4E0(EffectTrack *tr, float *dst)
+void effect_camera_track_step_orbit_eased(EffectTrack *tr, float *dst)
 {
     float m[4][4];
     float rot[4];

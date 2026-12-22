@@ -123,8 +123,8 @@ extern void func_01B194C8(ResourceCountdown *);
 extern void func_01B19500(ResourceNodeInit *);
 extern void func_01B19D70(AnimationNodeInit *);
 extern void func_01B19DC0(void *);
-extern void func_01B19EC8(void *);
-extern void func_01B1ADC8(SceneTaskLink **);
+extern void EgoNdPart_free(void *);
+extern void EgoListItm_unlink(SceneTaskLink **);
 
 typedef union {
     ParticleNodeInit particle;
@@ -826,7 +826,7 @@ retry:
     case 53:
         if (p5280->flags & 1) {
             m8C = p90b0;
-            func_01B19EC8(&m8C);
+            EgoNdPart_free(&m8C);
             m90 = p90b0;
             func_01B19DC0(&m90);
             m94 = p7cf0;
@@ -932,11 +932,11 @@ retry:
             mA4 = p6e30;
             func_01B0FDD8(&mA4);
             mA8 = p91b0;
-            func_01B19EC8(&mA8);
+            EgoNdPart_free(&mA8);
             mAC = p91b0;
             func_01B19DC0(&mAC);
             mB0 = p8fb0;
-            func_01B19EC8(&mB0);
+            EgoNdPart_free(&mB0);
             mB4 = p8fb0;
             func_01B19DC0(&mB4);
             mB8 = p5280;
@@ -1014,7 +1014,7 @@ retry:
         mEC = p6ff0;
         func_01B11BC0(&mEC);
         taskToUnlink = arg->task;
-        func_01B1ADC8(&taskToUnlink);
+        EgoListItm_unlink(&taskToUnlink);
         break;
     }
     }

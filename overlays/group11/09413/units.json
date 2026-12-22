@@ -34,7 +34,7 @@
       "effect_task_alloc": "0x01B033E0",
       "effect_task_enqueue": "0x01B035A8",
       "particle_mgr_init": "0x01B03668",
-      "fn_ovl_6620": "0x01B06620",
+      "effect_script_start": "0x01B06620",
       "g_ovl_3d0": "0x01B003D0",
       "g_ovl_6750": "0x01B06750",
       "g_ovl_6890": "0x01B06890",

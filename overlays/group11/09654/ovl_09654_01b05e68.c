@@ -7,7 +7,7 @@ extern void g_fn_4b40(void *);
 void func_01B05E68(void)
 {
     u8 *sub = g_state_db20 + 0x260;
-    float s = g_fn_4a18() * 0.0005f;
+    float s = effect_camera_get_depth_scale() * 0.0005f;
 
     particle_mgr_start(g_sym_d9d8, sub, 2, 0, 0, 0, s);
     {

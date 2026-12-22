@@ -17,7 +17,7 @@ extern void func_01B07590(void *);
 extern void func_01B0B2C0(void *);
 extern void func_01B0CAE0(void *);
 extern void func_01B0EC40(void *);
-extern void func_01B0FBF0(void *);
-extern void func_01B0FFF8(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 #endif /* OVL_09558_EXTERNS_H */

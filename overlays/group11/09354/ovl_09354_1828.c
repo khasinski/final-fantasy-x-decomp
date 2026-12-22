@@ -40,7 +40,7 @@ extern void fn_ovl_70d8(void *);
 extern void fn_ovl_8990(void *);
 extern void fn_ovl_89c8(void *);
 extern void fn_ovl_9238(void *);
-extern void fn_ovl_a290(void *);
+extern void EgoListItm_unlink(void *);
 
 void ovl_09354_1828(Ovl9354Ctx *ctx) {
     void *m0[12];
@@ -147,7 +147,7 @@ void ovl_09354_1828(Ovl9354Ctx *ctx) {
             m52[0] = p8b0;
             fn_ovl_3250(m52);
             m56[0] = ctx->p00;
-            fn_ovl_a290(m56);
+            EgoListItm_unlink(m56);
         }
         break;
     }

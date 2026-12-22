@@ -163,8 +163,8 @@ extern void func_01B14110(void *);
 extern void func_01B14740(void *);
 extern void func_01B14778(void *);
 extern void func_01B14FE8(void *);
-extern void func_01B15140(void *);
-extern void func_01B16040(void *);
+extern void EgoNdPart_free(void *);
+extern void EgoListItm_unlink(void *);
 
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
@@ -427,7 +427,7 @@ again:
             w->nF30.v20.f[1] -= 0.1f;
             w->nF60.v20.f[3] = 0.2f;
             m56[0].p = w->nCE0;
-            func_01B15140(m56);
+            EgoNdPart_free(m56);
             call_func_01B14FE8(w->nCE0, D_01B00B40, w->nDE0, D_01B173AC, D_01B17380, (void *)1);
             call_func_01B14778(&D_01B026F8, D_01B00B20, w->nDE0, &D_01B00860, D_01B00734, (void *)1);
             D_01B026F8.f2C |= 6;
@@ -476,7 +476,7 @@ again:
             func_01B10168(m64);
             w->n00.v20.f[1] = -0.7f;
             m68[0].p = w->nCE0;
-            func_01B15140(m68);
+            EgoNdPart_free(m68);
             call_func_01B14FE8(w->nCE0, D_01B00B40, w->nDE0, D_01B173AC, D_01B17380, (void *)3);
             w->state = 50;
         }
@@ -526,7 +526,7 @@ again:
             Ch_MotionSetHokan(D_01B02440[1].chr, 0);
             w->nF60.v20.f[3] = 0.35f;
             m72[0].p = w->nCE0;
-            func_01B15140(m72);
+            EgoNdPart_free(m72);
             call_func_01B14FE8(w->nCE0, D_01B00B40, w->nDE0, D_01B173AC, D_01B17380, (void *)2);
             op_oef2_tex_clut_cue_multi(D_01B00730, 12, 12, 2);
             w->state++;
@@ -584,7 +584,7 @@ again:
 
             D_01B00B18 = 10000;
             m76[0].p = arg->f00;
-            func_01B16040(m76);
+            EgoListItm_unlink(m76);
         }
         break;
     }

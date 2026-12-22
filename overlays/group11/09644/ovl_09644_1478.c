@@ -9,7 +9,7 @@ extern void effect_target_set_org_mtx(int, int);
 extern void effect_chr_dispose_with_mgrp(int);
 extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
-extern void func_01B06298(void);
+extern void effect_camera_free(void);
 
 void ovl_09644_1478(void)
 {
@@ -24,6 +24,6 @@ void ovl_09644_1478(void)
     effect_target_set_visible(-1, 1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
-    func_01B06298();
+    effect_camera_free();
     particle_mgr_free_all(D_01B08948);
 }

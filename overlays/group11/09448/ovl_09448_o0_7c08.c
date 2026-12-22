@@ -3,7 +3,7 @@
 #include "model_light_fade.h"
 
 #include "ovl_resident.h"
-extern void func_01B082A8(void *);
+extern void EgoNode_attach(void *);
 extern void yiGetBackColor(int *);
 extern void yiGetFogColor(int *);
 
@@ -12,7 +12,7 @@ void func_01B07C08(register ModelLightInit *arg)
     ModelLight *obj = arg->object;
     int amb[4] __attribute__((aligned(16)));
 
-    func_01B082A8(arg);
+    EgoNode_attach(arg);
     yiGetBackColor(obj->originalColor);
     yiGetFogColor(amb);
     __asm__ volatile (

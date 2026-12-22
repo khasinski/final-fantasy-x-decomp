@@ -23,7 +23,7 @@ extern void g_fn_0c48(P8Task *);
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void func_01B07498(EffectScript *, EffectScriptWord *);
+extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B075B8(void *, int);
@@ -44,7 +44,7 @@ int ovl_09411_0b00(void)
         mgr->cfg = P8ParticleConfig(g_buf_d740, 0);
         particle_mgr_init(mgr, g_data_0040, g_ptr_7f90, 0x40000);
     }
-    func_01B07498(&g_data_7ef0, g_data_0590);
+    effect_script_start(&g_data_7ef0, g_data_0590);
     t = effect_task_alloc(g_fn_0c18);
     t->group = 1;
     effect_task_enqueue(t);

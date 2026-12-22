@@ -184,7 +184,7 @@ loop:
 
     case 10000:
         arg130 = a0->owner;
-        func_01B119A8(&arg130);
+        EgoListItm_unlink(&arg130);
         arg134 = a0->owner;
         func_01B11980(&arg134);
         st->batch.phase = 20000;

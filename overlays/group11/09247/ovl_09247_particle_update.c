@@ -12,7 +12,7 @@ extern float g_pppChrScale[4];
 extern int g_pppPacketPtr;
 extern int D_01B00048;
 
-extern void func_01B04618(void *);
+extern void EgoNode_detach(void *);
 
 void func_01B04280(Update *ctx)
 {
@@ -112,7 +112,7 @@ void func_01B04280(Update *ctx)
         g_PppCurrentHeapMgr = o->mgr;
         _pppAllFreePObject(pobj);
         msg[0] = o;
-        func_01B04618(msg);
+        EgoNode_detach(msg);
         o->flags |= 4U;
     }
     D_01B00048 = g_pppPacketPtr;

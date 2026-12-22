@@ -235,7 +235,7 @@ static __inline__ void call_d0f8(void *p0)
 {
     void *m[1];
     m[0] = p0;
-    func_01B0D0F8(m);
+    EgoListItm_unlink(m);
 }
 
 void func_01B03BF8(Arg3BF8 *a0)
@@ -550,7 +550,7 @@ retry:
             m2[0] = fp->sub030;
             func_01B060B8(m2);
             m3[0] = a0->p00;
-            func_01B0D0F8(m3);
+            EgoListItm_unlink(m3);
         }
         break;
     }

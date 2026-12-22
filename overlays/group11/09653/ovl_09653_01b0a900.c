@@ -245,7 +245,7 @@ void func_01B0A900(MsgA900 *a0)
 
     case 10000:
         frame.m2[0] = a0->f00;
-        func_01B1A390(frame.m2);
+        EgoListItm_unlink(frame.m2);
         break;
     }
 

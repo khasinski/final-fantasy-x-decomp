@@ -369,7 +369,7 @@ retry:
         break;
     case 10000:
         sk.sp24 = task->w00;
-        func_01B0CF20(&sk.sp24);
+        EgoListItm_unlink(&sk.sp24);
         break;
     }
 

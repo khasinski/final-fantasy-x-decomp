@@ -139,7 +139,7 @@ extern void func_01B0BFE0(void *);
 extern void func_01B0C1C0(void *);
 extern void func_01B0C270(void *);
 extern void func_01B0C378(void *);
-extern void func_01B0C938(void *);
+extern void EgoNode_detach(void *);
 extern void func_01B0D610(void *);
 extern void func_01B0DA00(void *);
 extern void func_01B10B58(void *);
@@ -151,8 +151,8 @@ extern void func_01B15240(void *);
 extern void func_01B15278(void *);
 extern void func_01B15AE8(void *);
 extern void func_01B15B38(void *);
-extern void func_01B15C40(void *);
-extern void func_01B16B40(void *);
+extern void EgoNdPart_free(void *);
+extern void EgoListItm_unlink(void *);
 
 #define INIT(objectPtr, fn) { \
     a.attach.init.object = objectPtr; \
@@ -658,7 +658,7 @@ again:
     case 411:
         if (w->delay < 40) {
             release0 = &w->effect;
-            func_01B15C40(&release0);
+            EgoNdPart_free(&release0);
             release1 = &w->effect;
             func_01B15B38(&release1);
             w->stage++;
@@ -897,11 +897,11 @@ again:
     case 10001:
         if (w->delay <= 0) {
             release2 = &w->camera;
-            func_01B0C938(&release2);
+            EgoNode_detach(&release2);
             release3 = &w->camera;
             func_01B0C378(&release3);
             release4 = task->task;
-            func_01B16B40(&release4);
+            EgoListItm_unlink(&release4);
         }
         break;
     }

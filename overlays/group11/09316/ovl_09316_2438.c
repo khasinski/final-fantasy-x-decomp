@@ -7,7 +7,7 @@ typedef struct {
     int timer;
 } Ovl9316Ctx;
 
-extern void func_01B0CDF0(EgoListItm **);
+extern void EgoListItm_unlink(EgoListItm **);
 
 void ovl_09316_2438(EgoTaskCall *arg)
 {
@@ -28,7 +28,7 @@ top:
         goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10000:
         m_end = &arg->task->link;
-        func_01B0CDF0(&m_end);
+        EgoListItm_unlink(&m_end);
         break;
     }
     ctx->timer -= 1;

@@ -22,9 +22,9 @@ extern int D_01B007B8;
 extern u8 D_01B00B80[];
 
 extern void MsEffectEndMotion(s32 a0, s32 a1);
-extern void func_01B16B40(void *a0);
-extern void func_01B16A98(void *a0);
-extern void func_01B16EA0(void *a0);
+extern void EgoListItm_unlink(void *a0);
+extern void EgoTask_init(void *a0);
+extern void EgoTaskTag_push_back(void *a0);
 
 void func_01B06DA8(S6DA8Ctx *a0)
 {
@@ -77,7 +77,7 @@ set_motion:
             MsEffectEndMotion(s0->p20->s54, 0);
             MsEffectEndMotion(s0->p20->s54, 5);
             m0 = a0->p00;
-            func_01B16B40(&m0);
+            EgoListItm_unlink(&m0);
             s0->u1C = 20000;
         }
         break;
@@ -93,11 +93,11 @@ void func_01B06F40(S6DA8Obj *a0, S6DA8Sub20 *a1)
     m[0] = a0;
     m[1] = func_01B06DA8;
     m[2] = a0;
-    func_01B16A98(m);
+    EgoTask_init(m);
 
     m[0] = D_01B00B80;
     m[1] = a0;
-    func_01B16EA0(m);
+    EgoTaskTag_push_back(m);
 
     MsEffectSetMotion(a1->s54, 64);
     a0->p20 = a1;

@@ -76,9 +76,9 @@ extern void func_01B09DC8(void *);
 extern void func_01B0B680(void *);
 extern void func_01B0B6B8(void *);
 extern void func_01B0BF28(void *);
-extern void func_01B0CED8(void *);
-extern void func_01B0CF80(void *);
-extern void func_01B0D2E0(void *);
+extern void EgoTask_init(void *);
+extern void EgoListItm_unlink(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void ovl_09139_1ec8(Task9139 *a0)
 {
@@ -202,7 +202,7 @@ void ovl_09139_1ec8(Task9139 *a0)
             func_01B06BB0(p);
 
             p[12] = a0->w00;
-            func_01B0CF80(&p[12]);
+            EgoListItm_unlink(&p[12]);
         }
         break;
     }
@@ -215,11 +215,11 @@ void ovl_09139_2230(Work9139 *w)
     p[0] = w;
     p[1] = (void *)ovl_09139_1ec8;
     p[2] = w;
-    func_01B0CED8(p);
+    EgoTask_init(p);
 
     p[0] = D_01B00BA0;
     p[1] = w;
-    func_01B0D2E0(p);
+    EgoTaskTag_push_back(p);
 
     w->f830 = 0.0f;
     w->state = 0;

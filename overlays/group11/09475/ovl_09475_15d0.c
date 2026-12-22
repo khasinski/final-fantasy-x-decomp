@@ -17,7 +17,7 @@ extern void func_01B01768(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
 extern void shape_draw_work_reset(void);
-extern int func_01B09878(EffectScript *);
+extern int effect_script_run(EffectScript *);
 
 void func_01B015D0(SceneTask *task)
 {
@@ -26,8 +26,8 @@ void func_01B015D0(SceneTask *task)
 
     shape_draw_work_reset();
     D_01B00834 = D_01B0A06C;
-    r0 = func_01B09878(&D_01B09F68);
-    func_01B09878(&D_01B09FC8);
+    r0 = effect_script_run(&D_01B09F68);
+    effect_script_run(&D_01B09FC8);
     r1 = effect_motion_seq_update(&D_01B0A028);
     effect_motion_seq_update(&D_01B0A048);
     if (r0 != 0 && r1 != 0) {

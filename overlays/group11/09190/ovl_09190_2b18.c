@@ -7,8 +7,8 @@ typedef struct {
 
 extern EgoNode D_01B00A80;
 extern void func_01B022F8(void *);
-extern void func_01B0CE78(void *);
-extern void func_01B0D280(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 
 void func_01B02B18(EgoEffInit9190 *eff)
 {
@@ -17,11 +17,11 @@ void func_01B02B18(EgoEffInit9190 *eff)
     msg[0] = eff;
     msg[1] = (void *)func_01B022F8;
     msg[2] = eff;
-    func_01B0CE78(msg);
+    EgoTask_init(msg);
 
     msg[0] = &D_01B00A80;
     msg[1] = eff;
-    func_01B0D280(msg);
+    EgoTaskTag_push_back(msg);
 
     eff->state = 0;
 }

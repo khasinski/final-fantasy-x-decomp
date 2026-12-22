@@ -177,7 +177,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
         break;
     case 10000:
         sp30 = task->w00;
-        func_01B0CF20(&sp30);
+        EgoListItm_unlink(&sp30);
         break;
     }
 

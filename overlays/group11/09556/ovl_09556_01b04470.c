@@ -60,7 +60,7 @@ extern float KeVu0VecLen(void *);
 extern void *op_shape_draw(void *, void *);
 extern void func_01B0B8F8(void *), func_01B0B800(void *), func_01B0BD78(void *),
     func_01B0BCD0(void *), func_01B0CA30(void *), func_01B0C988(void *),
-    func_01B10968(void *), func_01B10940(void *);
+    EgoListItm_unlink(void *), func_01B10940(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 DEF_CALL1(func_01B0B8F8)
@@ -69,7 +69,7 @@ DEF_CALL1(func_01B0BD78)
 DEF_CALL1(func_01B0BCD0)
 DEF_CALL1(func_01B0CA30)
 DEF_CALL1(func_01B0C988)
-DEF_CALL1(func_01B10968)
+DEF_CALL1(EgoListItm_unlink)
 DEF_CALL1(func_01B10940)
 
 /* Tier 1.5: rotate the first two matrix rows by the sine (x) and cosine (y) in rotation. */
@@ -235,7 +235,7 @@ retry:
         call_func_01B0BCD0(trail->rotation);
         call_func_01B0CA30(trail->emitter);
         call_func_01B0C988(trail->emitter);
-        call_func_01B10968(task->handle);
+        call_EgoListItm_unlink(task->handle);
         call_func_01B10940(task->handle);
         trail->state = 0x2000;
         break;

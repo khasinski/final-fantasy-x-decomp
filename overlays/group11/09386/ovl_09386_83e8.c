@@ -14,11 +14,11 @@ typedef struct {
     void *p08;
     void *p0c;
 } Ovl9386Msg83e8;
-extern void fn_ovl_8648(Ovl9386Msg83e8 *msg);
+extern void EgoNode_attach(Ovl9386Msg83e8 *msg);
 extern EgoClass g_ovl_vtbl_3060; /* EgoBonePos */
 
 void ovl_09386_83e8(Ovl9386Msg83e8 *msg) {
-    fn_ovl_8648(msg);
+    EgoNode_attach(msg);
     msg->obj->f2c = 1.0f;
     msg->obj->p40 = msg->p08;
     msg->obj->p44 = msg->p0c;

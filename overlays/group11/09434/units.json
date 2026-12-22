@@ -18,7 +18,7 @@
       "g_res_data": "0x01B0D790",
       "g_680": "0x01B00680",
       "g_77fc": "0x01B077FC",
-      "ovl_seq_step": "0x01B070D8",
+      "effect_script_run": "0x01B070D8",
       "effect_motion_seq_update": "0x01B03358",
       "ovl_0ed0": "0x01B00ED0",
       "effect_task_free": "0x01B03EF8",

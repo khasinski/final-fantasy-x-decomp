@@ -17,19 +17,19 @@ typedef struct EgoSeInit {
     int idx;                /* 0x14 */
 } EgoSeInit;
 
-void func_01B0A550(EgoSeInit *a);
+void EgoNode_attach(EgoSeInit *a);
 
-void func_01B0A260(register EgoSeStart *a)
+void EgoSe_start(register EgoSeStart *a)
 {
     a->obj->delay = a->delay;
     a->obj->flags |= 1;
 }
 
-void func_01B0A2A8(register EgoSeInit *a)
+void EgoSe_init(register EgoSeInit *a)
 {
     EgoSe *obj = a->obj;
 
-    func_01B0A550(a);
+    EgoNode_attach(a);
     obj->se = op_oef2_a_get(a->res, 6, a->idx);
     obj->frame = a->frame;
     obj->pos = a->pos;

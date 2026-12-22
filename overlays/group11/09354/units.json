@@ -20,8 +20,8 @@
     "syms": {
       "D_01B00790": "0x01B00790",
       "func_01B01828": "0x01B01828",
-      "func_01B0A1E8": "0x01B0A1E8",
-      "func_01B0A5F0": "0x01B0A5F0"
+      "EgoTask_init": "0x01B0A1E8",
+      "EgoTaskTag_push_back": "0x01B0A5F0"
     },
     "cflags": [
       "-O2"
@@ -34,8 +34,8 @@
         "syms": {
           "D_01B00790": "0x01B00A70",
           "func_01B01828": "0x01B06060",
-          "func_01B0A1E8": "0x01B12748",
-          "func_01B0A5F0": "0x01B12B50"
+          "EgoTask_init": "0x01B12748",
+          "EgoTaskTag_push_back": "0x01B12B50"
         }
       },
       {
@@ -45,8 +45,8 @@
         "syms": {
           "D_01B00790": "0x01B00CD8",
           "func_01B01828": "0x01B0C000",
-          "func_01B0A1E8": "0x01B1AD20",
-          "func_01B0A5F0": "0x01B1B128"
+          "EgoTask_init": "0x01B1AD20",
+          "EgoTaskTag_push_back": "0x01B1B128"
         }
       },
       {
@@ -56,8 +56,8 @@
         "syms": {
           "D_01B00790": "0x01B009C0",
           "func_01B01828": "0x01B01858",
-          "func_01B0A1E8": "0x01B0A410",
-          "func_01B0A5F0": "0x01B0A818"
+          "EgoTask_init": "0x01B0A410",
+          "EgoTaskTag_push_back": "0x01B0A818"
         }
       },
       {
@@ -67,8 +67,8 @@
         "syms": {
           "D_01B00790": "0x01B00CD8",
           "func_01B01828": "0x01B0DFA0",
-          "func_01B0A1E8": "0x01B1CF38",
-          "func_01B0A5F0": "0x01B1D340"
+          "EgoTask_init": "0x01B1CF38",
+          "EgoTaskTag_push_back": "0x01B1D340"
         }
       },
       {
@@ -78,8 +78,8 @@
         "syms": {
           "D_01B00790": "0x01B00790",
           "func_01B01828": "0x01B01828",
-          "func_01B0A1E8": "0x01B0A1E8",
-          "func_01B0A5F0": "0x01B0A5F0"
+          "EgoTask_init": "0x01B0A1E8",
+          "EgoTaskTag_push_back": "0x01B0A5F0"
         }
       },
       {
@@ -89,8 +89,8 @@
         "syms": {
           "D_01B00790": "0x01B00A30",
           "func_01B01828": "0x01B020B8",
-          "func_01B0A1E8": "0x01B0BFA8",
-          "func_01B0A5F0": "0x01B0C3B0"
+          "EgoTask_init": "0x01B0BFA8",
+          "EgoTaskTag_push_back": "0x01B0C3B0"
         }
       },
       {
@@ -100,8 +100,8 @@
         "syms": {
           "D_01B00790": "0x01B00F58",
           "func_01B01828": "0x01B0D248",
-          "func_01B0A1E8": "0x01B1C1B8",
-          "func_01B0A5F0": "0x01B1C5C0"
+          "EgoTask_init": "0x01B1C1B8",
+          "EgoTaskTag_push_back": "0x01B1C5C0"
         }
       },
       {
@@ -111,8 +111,8 @@
         "syms": {
           "D_01B00790": "0x01B00F58",
           "func_01B01828": "0x01B0C300",
-          "func_01B0A1E8": "0x01B18C30",
-          "func_01B0A5F0": "0x01B19038"
+          "EgoTask_init": "0x01B18C30",
+          "EgoTaskTag_push_back": "0x01B19038"
         }
       },
       {
@@ -122,8 +122,8 @@
         "syms": {
           "D_01B00790": "0x01B00CE8",
           "func_01B01828": "0x01B0B938",
-          "func_01B0A1E8": "0x01B1A2E8",
-          "func_01B0A5F0": "0x01B1A6F0"
+          "EgoTask_init": "0x01B1A2E8",
+          "EgoTaskTag_push_back": "0x01B1A6F0"
         }
       },
       {
@@ -133,8 +133,8 @@
         "syms": {
           "D_01B00790": "0x01B00CE8",
           "func_01B01828": "0x01B0B4A0",
-          "func_01B0A1E8": "0x01B19FF0",
-          "func_01B0A5F0": "0x01B1A3F8"
+          "EgoTask_init": "0x01B19FF0",
+          "EgoTaskTag_push_back": "0x01B1A3F8"
         }
       }
     ]
@@ -159,7 +159,7 @@
       "fn_ovl_8990": "0x01B08990",
       "fn_ovl_89c8": "0x01B089C8",
       "fn_ovl_9238": "0x01B09238",
-      "fn_ovl_a290": "0x01B0A290",
+      "EgoListItm_unlink": "0x01B0A290",
       "func_00299170": "0x00299170",
       "g_ovl_dat_04f0": "0x01B004F0",
       "g_ovl_dat_0550": "0x01B00550",
@@ -196,7 +196,7 @@
           "fn_ovl_8990": "0x01B08990",
           "fn_ovl_89c8": "0x01B089C8",
           "fn_ovl_9238": "0x01B09238",
-          "fn_ovl_a290": "0x01B0A290",
+          "EgoListItm_unlink": "0x01B0A290",
           "func_00299170": "0x00299170",
           "g_ovl_dat_04f0": "0x01B004F0",
           "g_ovl_dat_0550": "0x01B00550",

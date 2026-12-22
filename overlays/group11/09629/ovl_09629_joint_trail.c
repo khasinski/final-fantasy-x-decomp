@@ -25,7 +25,7 @@ typedef struct {
 extern float D_01B00960[16], D_01B009A0[16], eff_sin_t[4096];
 extern void *D_01B00048;
 extern void func_01B05E20(Query_09629 *);
-extern void func_01B0D0F8(void **), func_01B0D0D0(void **);
+extern void EgoListItm_unlink(void **), func_01B0D0D0(void **);
 
 static __inline__ void clear_frame(SpriteFrameCursor *frame)
 {
@@ -198,7 +198,7 @@ again:
         break;
     case 10000:
         disable = arg->owner;
-        func_01B0D0F8(&disable);
+        EgoListItm_unlink(&disable);
         remove = arg->owner;
         func_01B0D0D0(&remove);
         st->batch.phase = 20000;

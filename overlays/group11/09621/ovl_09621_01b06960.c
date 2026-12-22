@@ -9,8 +9,8 @@ typedef struct S6960Obj {
 } S6960Obj;
 
 extern void func_01B05808(void);
-extern void func_01B16A98(void *a0);
-extern void func_01B16EA0(void *a0);
+extern void EgoTask_init(void *a0);
+extern void EgoTaskTag_push_back(void *a0);
 extern u8 D_01B00B80[];
 
 void func_01B06960(S6960Obj *a0, void *a1, void *a2)
@@ -20,11 +20,11 @@ void func_01B06960(S6960Obj *a0, void *a1, void *a2)
     m[0] = a0;
     m[1] = func_01B05808;
     m[2] = a0;
-    func_01B16A98(m);
+    EgoTask_init(m);
 
     m[0] = D_01B00B80;
     m[1] = a0;
-    func_01B16EA0(m);
+    EgoTaskTag_push_back(m);
 
     a0->p88C = a2;
     a0->p888 = a1;

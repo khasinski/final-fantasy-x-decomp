@@ -72,7 +72,7 @@ retry:
                 func_01B05A70(&tmp0);
                 MsEffectEndMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), 0);
                 tmp1 = a0->p00;
-                func_01B0EA88(&tmp1);
+                EgoListItm_unlink(&tmp1);
                 *(u32 *)(s + 0x18) = 20000;
             }
             break;

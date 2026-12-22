@@ -6,7 +6,7 @@ extern EgoClass D_01B027D8; /* EgoTaskTag */
 
 void func_01B0BE28(EgoListItm *ring);
 
-void func_01B0BBF8(EgoTaskTag **a)
+void EgoTaskTag_init(EgoTaskTag **a)
 {
     EgoTaskTag *task;
     EgoTaskTag *self;

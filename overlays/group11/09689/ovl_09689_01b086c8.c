@@ -47,7 +47,7 @@ void func_01B086C8(OvlCtx_09689_01b086c8 *a0) {
         break;
     case 10000:
         tmp60 = a0->p00;
-        func_01B119A8(&tmp60);
+        EgoListItm_unlink(&tmp60);
         tmp64 = a0->p00;
         func_01B11980(&tmp64);
         s->state28 = 20000;

@@ -79,7 +79,7 @@ extern void func_01B091B8(void *);
 extern void func_01B0B728(void *);
 extern void func_01B0B760(void *);
 extern void func_01B0BFD0(void *);
-extern void func_01B0D028(void *);
+extern void EgoListItm_unlink(void *);
 
 typedef union {
     Cmd2_09245_2e70 c2;
@@ -241,7 +241,7 @@ retry:
             p30 = D_01B02050;
             func_01B042B0(&p30);
             p34 = arg->p00;
-            func_01B0D028(&p34);
+            EgoListItm_unlink(&p34);
         }
         break;
     }

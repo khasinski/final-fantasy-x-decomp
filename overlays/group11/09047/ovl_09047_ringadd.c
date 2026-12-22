@@ -2,7 +2,7 @@
 
 /* F2 TU rank 118: insert an EgoListItm at the end of a task ring. Compiled with -O0. */
 
-void func_01B0BB38(EgoTaskArg *a)
+void EgoListTag_push_back(EgoTaskArg *a)
 {
     EgoListItm *ring = &a->task->ring;
     EgoListItm *link = a->link;

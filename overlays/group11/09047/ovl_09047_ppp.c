@@ -6,14 +6,14 @@
  * vmulq/vftoi12/sqc2, inline asm in the original) and is not part of this unit. */
 
 void func_01B0B230(EgoStdMat *a);
-void func_01B0B258(EgoPartArg *a);
+void EgoNode_attach(EgoPartArg *a);
 
-void func_01B0ACD8(register EgoPartArg *a)
+void EgoNdPart_init(register EgoPartArg *a)
 {
     EgoNdPart *obj = a->obj;
     EgoFloat4 *scale;
 
-    func_01B0B258(a);
+    EgoNode_attach(a);
     func_01B0B230(a->transform);
     obj->transform = a->transform;
     obj->heap = a->heap;
@@ -27,7 +27,7 @@ void func_01B0ACD8(register EgoPartArg *a)
     obj->partCallbacks = 0;
 }
 
-void func_01B0ADE0(register EgoPartArg *a)
+void EgoNdPart_stop(register EgoPartArg *a)
 {
     int ret;
 

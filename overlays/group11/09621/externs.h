@@ -18,7 +18,7 @@ extern unsigned char D_01B015B0[];
 extern unsigned char D_01B17E88[];
 extern void *D_01B17EB4;
 extern void func_01B0A6C8(void *);
-extern void func_01B0D000(void *);
+extern void EgoCtrl_visit(void *);
 extern void func_01B0D610(void *);
 extern void func_01B0D6B8(void *);
 extern void func_01B0D840(void *);
@@ -28,7 +28,7 @@ extern void func_01B10B58(void *);
 extern void func_01B116C0(void *);
 extern void func_01B12B10(void *);
 extern void func_01B15AE8(void *);
-extern void func_01B16B40(void *);
-extern void func_01B16F40(void *);
+extern void EgoListItm_unlink(void *);
+extern void EgoTaskTag_run_tasks(void *);
 
 #endif /* OVL_09621_EXTERNS_H */

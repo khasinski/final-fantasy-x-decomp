@@ -222,7 +222,7 @@ retry:
         }
         case 10000:
             tmp1 = a0->p00;
-            func_01B0EA88(&tmp1);
+            EgoListItm_unlink(&tmp1);
             *(u32 *)(s + 0x18) = 20000;
             break;
     }

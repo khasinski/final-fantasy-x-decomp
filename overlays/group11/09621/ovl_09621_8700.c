@@ -72,8 +72,8 @@ extern u8 D_01B00CF0[];
 extern u8 D_01B00D00[];
 extern u8 D_01B07890[];
 
-extern void func_01B16A98(void *);
-extern void func_01B16EA0(void *);
+extern void EgoTask_init(void *);
+extern void EgoTaskTag_push_back(void *);
 extern void func_01B0DE08(void *);
 extern void func_01B0D5A0(void *);
 extern void func_01B11C78(void *);
@@ -91,11 +91,11 @@ void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
     m1.p00 = s0->b90;
     p1->p04 = D_01B07890;
     m1.p08 = s0;
-    func_01B16A98(p1);
+    EgoTask_init(p1);
 
     m1.p00 = D_01B00B80;
     m1.p04 = s0->b90;
-    func_01B16EA0(p1);
+    EgoTaskTag_push_back(p1);
 
     part = s0->b350;
     ChN_ReadSystemMGRP(0x301E, 1);

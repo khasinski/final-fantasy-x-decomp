@@ -33,9 +33,9 @@ extern void *effect_chr_alloc_with_mgrp(int);
 extern void effect_chr_dispose_with_mgrp(int);
 extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
-extern void func_01B09100(int);
-extern void func_01B09240(void);
-extern EffectCamera *func_01B09430(int);
+extern void effect_camera_init(int);
+extern void effect_camera_free(void);
+extern EffectCamera *effect_camera_get_slot(int);
 extern void func_01B0AEE8(BlurTrack *, int);
 extern void func_01B0B2D0(P8Fade *, int, int, float, float);
 
@@ -44,8 +44,8 @@ void func_01B03890(void)
     MeshEffect09630 *w = D_01B0C0B0;
     EffectCamera *o;
 
-    func_01B09100(0);
-    o = func_01B09430(0);
+    effect_camera_init(0);
+    o = effect_camera_get_slot(0);
     o->useTransform = 1;
     sceVu0UnitMatrix(o);
     sceVu0RotMatrixY(o, o, w->heading);
@@ -69,7 +69,7 @@ void func_01B03908(void)
     Sg_SetFocus(1, 0);
     Sg_Blur(0);
     particle_mgr_free_all(&D_01B0BF48);
-    func_01B09240();
+    effect_camera_free();
     MsEffectCameraEnd(0);
 }
 

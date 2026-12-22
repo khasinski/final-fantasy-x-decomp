@@ -10,12 +10,12 @@ extern EgoFloat4 g_pppWorldScreenMatrix[4];
 extern EgoFloat4 g_pppChrScale;
 extern void *g_pppPacketPtr;
 
-extern void func_01B096B0(EgoIter *it);
-extern void func_01B09888(EgoFloat4 *dst, EgoFloat4 *src, float s);
-extern int func_01B098D0(HeapMgr *mgr, Slot80 *pobj, int flags);
+extern void EgoNode_visit(EgoIter *it);
+extern void ego_vec3_scale(EgoFloat4 *dst, EgoFloat4 *src, float s);
+extern int ego_ppp_run_part(HeapMgr *mgr, Slot80 *pobj, int flags);
 extern void func_01B09948(EgoNdPart *o);
 
-void func_01B091B8(register EgoIter *it)
+void EgoNdPart_visit(register EgoIter *it)
 {
     EgoNdPart *o = (EgoNdPart *)it->cur;
     Slot80 *pobj = &o->particle;
@@ -23,7 +23,7 @@ void func_01B091B8(register EgoIter *it)
     int col[4];
     int dummy;
 
-    func_01B096B0(it);
+    EgoNode_visit(it);
     if ((it->done & 1) == 0) {
         return;
     }
@@ -70,14 +70,14 @@ void func_01B091B8(register EgoIter *it)
     sceVu0ScaleVector(&g_pppWorldMatrix[0], &g_pppWorldMatrix[0], scl.x);
     sceVu0ScaleVector(&g_pppWorldMatrix[1], &g_pppWorldMatrix[1], scl.y);
     sceVu0ScaleVector(&g_pppWorldMatrix[2], &g_pppWorldMatrix[2], scl.z);
-    func_01B09888(&scl, &scl, o->transform->scale.w);
+    ego_vec3_scale(&scl, &scl, o->transform->scale.w);
     sceVu0MulVector(&scl, &scl, &o->transform->scale);
     scl.w = 1.0f;
     sceVu0CopyVector(o->particle.pose.scale, &scl);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_pppPacketPtr = D_01B00048;
-    if (func_01B098D0(o->heap, pobj, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (ego_ppp_run_part(o->heap, pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         func_01B09948(o);
         o->flags |= 4;
     }

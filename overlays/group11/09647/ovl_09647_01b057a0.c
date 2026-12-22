@@ -77,8 +77,8 @@ extern void MsCameraSetRoll(s32 id, float val);
 extern void func_01B0F190(void *msg);
 extern void MsScreenOffset(float a, float b);
 extern void func_01B07E28(void *msg);
-extern void func_01B07740(void *msg);
-extern void func_01B16060(void *msg);
+extern void EgoNode_detach(void *msg);
+extern void EgoListItm_unlink(void *msg);
 extern int MsGetChrMotionLevel(int idx);
 
 void ovl_09647_01b057a0(void **arg0) {
@@ -204,9 +204,9 @@ retry:
                 m6_1 = &g_cam_0d10;
                 func_01B07E28(&m6_1);
                 m6_2 = &g_obj_1550;
-                func_01B07740(&m6_2);
+                EgoNode_detach(&m6_2);
                 m6_3 = *arg0;
-                func_01B16060(&m6_3);
+                EgoListItm_unlink(&m6_3);
             }
             break;
         }
@@ -344,9 +344,9 @@ retry:
                 m101_1 = &g_cam_0d10;
                 func_01B07E28(&m101_1);
                 m101_2 = &g_obj_1550;
-                func_01B07740(&m101_2);
+                EgoNode_detach(&m101_2);
                 m101_3 = *arg0;
-                func_01B16060(&m101_3);
+                EgoListItm_unlink(&m101_3);
             }
             break;
         }

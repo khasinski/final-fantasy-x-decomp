@@ -8,14 +8,14 @@ typedef struct {
 
 extern Vec3_6158 g_vec_08e0[];
 
-extern void *g_fn_b188(int);
+extern void *effect_camera_get_slot(int);
 
 void func_01B06100(void *a0)
 {
     u8 mat[0x40];
     u8 *st = g_state_db20;
 
-    sceVu0InversMatrix(mat, g_fn_b188(0));
+    sceVu0InversMatrix(mat, effect_camera_get_slot(0));
     sceVu0ApplyMatrix(a0, mat, st + 0xCB0);
 }
 

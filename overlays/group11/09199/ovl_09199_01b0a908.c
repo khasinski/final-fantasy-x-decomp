@@ -232,7 +232,7 @@ case_21:
 
 case_10000:
     m2[0] = a0->f00;
-    func_01B1ADC8(m2);
+    EgoListItm_unlink(m2);
 
 end_sw:
     fp->f30++;

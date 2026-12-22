@@ -24,8 +24,8 @@ typedef struct SCC08Obj {
 } SCC08Obj;
 
 extern void func_01B1C9B8(void);
-extern void func_01B2CC48(void *a0);
-extern void func_01B2D050(void *a0);
+extern void EgoTask_init(void *a0);
+extern void EgoTaskTag_push_back(void *a0);
 extern u8 D_01B00AF0[];
 extern s32 D_01B00730;
 
@@ -39,11 +39,11 @@ void func_01B1CC08(SCC08Obj *a0, SCC08Src *a1)
     m[0] = a0;
     m[1] = func_01B1C9B8;
     m[2] = a0;
-    func_01B2CC48(m);
+    EgoTask_init(m);
 
     m[0] = D_01B00AF0;
     m[1] = a0;
-    func_01B2D050(m);
+    EgoTaskTag_push_back(m);
 
     a0->total = 0;
     for (i = 0; i < a1->count; i++) {

@@ -32,7 +32,7 @@ typedef struct EgoInt4 {
     int x, y, z, w;
 } __attribute__((aligned(16))) EgoInt4;
 
-/* 0x30-byte transform component nodes, see func_01B02980 */
+/* 0x30-byte transform component nodes, see ego_root_mat_init */
 typedef struct EgoVec {
     EgoNode node;            /* 0x00 */
     u8 pad1C[4];

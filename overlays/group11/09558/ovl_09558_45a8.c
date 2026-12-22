@@ -24,13 +24,13 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
         *(volatile void **)&p[1] = (void *)func_01B04488;
         args[0] = s6;
         args[2] = s6;
-        func_01B0FBF0(p);
+        EgoTask_init(p);
     }
     {
         void **p = args;
         args[1] = s6;
         args[0] = D_01B00B80;
-        func_01B0FFF8(p);
+        EgoTaskTag_push_back(p);
     }
     {
         void **p = args;

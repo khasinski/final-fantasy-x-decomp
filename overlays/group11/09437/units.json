@@ -841,7 +841,7 @@
       "effect_task_alloc": "0x01B06088",
       "effect_task_enqueue": "0x01B06250",
       "particle_mgr_init": "0x01B06310",
-      "func_01B09978": "0x01B09978",
+      "effect_script_start": "0x01B09978",
       "func_01B09E88": "0x01B09E88",
       "func_01B0A420": "0x01B0A420"
     }
@@ -866,7 +866,7 @@
       "effect_motion_seq_update": "0x01B05568",
       "effect_task_free": "0x01B06108",
       "shape_draw_work_reset": "0x01B07770",
-      "func_01B09998": "0x01B09998"
+      "effect_script_run": "0x01B09998"
     }
   },
   {
@@ -1001,7 +1001,7 @@
     "discovered_code_bytes": 300,
     "syms": {
       "effect_copy_screen_camera_mtx": "0x01B05198",
-      "func_01B08600": "0x01B08600"
+      "effect_camera_get_depth_scale": "0x01B08600"
     }
   },
   {

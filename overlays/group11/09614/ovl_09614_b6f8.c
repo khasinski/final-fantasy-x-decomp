@@ -1113,7 +1113,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         mB4 = p43b0;
         func_01B10AA0(&mB4);
         mB8 = arg->p0;
-        func_01B1C260(&mB8);
+        EgoListItm_unlink(&mB8);
         break;
     }
 

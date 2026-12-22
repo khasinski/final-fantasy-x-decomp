@@ -2,7 +2,7 @@
 
 /* Scene-node forwarding methods, compiled with -O0. */
 void func_01B097A0(void *);
-void func_01B097E0(void *);
+void EgoStdMat_visit(void *);
 void func_01B09BE0(void *);
 void func_01B09C20(void *);
 
@@ -13,7 +13,7 @@ void func_01B08998(void *arg)
 
 void func_01B089D0(void *arg)
 {
-    func_01B097E0(arg);
+    EgoStdMat_visit(arg);
 }
 
 void func_01B08A08(void *arg)

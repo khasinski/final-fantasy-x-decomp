@@ -50,8 +50,8 @@ extern u8 g_sym_c2b0[];
 extern u8 g_sym_0af0[];
 extern u8 g_sym_0b08[];
 
-extern void func_01B2CC48(void *m);
-extern void func_01B2D050(void *m);
+extern void EgoTask_init(void *m);
+extern void EgoTaskTag_push_back(void *m);
 extern void func_01B266C0(void *m);
 extern void func_01B27870(void *m);
 extern int func_01B22728(void *m);
@@ -67,11 +67,11 @@ void ovl_09431_01b1c758(ObjC758 *s3, SubC758_S6 *s6, SubC758_S5 *s5, void *s7)
     m[0] = s3;
     m[1] = g_sym_c2b0;
     m[2] = s3;
-    func_01B2CC48(m);
+    EgoTask_init(m);
 
     m[0] = g_sym_0af0;
     m[1] = s3;
-    func_01B2D050(m);
+    EgoTaskTag_push_back(m);
 
     {
         u8 *sub8a90 = s3->sub8A90;

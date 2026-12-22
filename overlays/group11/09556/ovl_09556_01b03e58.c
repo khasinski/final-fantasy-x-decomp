@@ -99,7 +99,7 @@ void ovl_09556_01b03e58(Arg3E58 *arg)
         if (MsEffectCheckMotion(sub->p54) != 0) {
             MsEffectEndMotion(sub->p54, 0);
             m2[0] = arg->p00;
-            func_01B10968(m2);
+            EgoListItm_unlink(m2);
             o->state = 20000;
         }
         break;

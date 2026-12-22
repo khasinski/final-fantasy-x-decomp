@@ -284,7 +284,7 @@ void func_01B045A8(Ctx45A8 *a0)
 
     case 10000:
         arg50 = a0->p00;
-        func_01B0E710(&arg50);
+        EgoListItm_unlink(&arg50);
         arg54 = a0->p00;
         func_01B0E6E8(&arg54);
         s->state18 = 20000;

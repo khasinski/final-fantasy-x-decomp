@@ -50,7 +50,7 @@ extern void func_01B205A8(void *m);
 extern void func_01B200D0(void *m);
 extern void func_01B1F618(void *m);
 extern void func_01B1F338(void *m);
-extern void func_01B2CCF0(void *m);
+extern void EgoListItm_unlink(void *m);
 extern void func_01B2CCC8(void *m);
 
 void ovl_09431_01b1d1f0(ArgD1F0 *arg)
@@ -196,7 +196,7 @@ retry:
             c9[0] = o->sub6C0;
             func_01B1F338(c9);
             c10[0] = arg->p00;
-            func_01B2CCF0(c10);
+            EgoListItm_unlink(c10);
             c11[0] = arg->p00;
             func_01B2CCC8(c11);
             o->state = 0x2000;

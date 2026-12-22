@@ -66,7 +66,7 @@
       "effect_task_alloc": "0x01B051E8",
       "effect_task_enqueue": "0x01B053B0",
       "particle_mgr_init": "0x01B05470",
-      "func_01B08AD8": "0x01B08AD8"
+      "effect_script_start": "0x01B08AD8"
     }
   },
   {
@@ -166,7 +166,7 @@
       "effect_motion_seq_update": "0x01B046C8",
       "effect_task_free": "0x01B05268",
       "shape_draw_work_reset": "0x01B068D0",
-      "func_01B08AF8": "0x01B08AF8"
+      "effect_script_run": "0x01B08AF8"
     }
   },
   {

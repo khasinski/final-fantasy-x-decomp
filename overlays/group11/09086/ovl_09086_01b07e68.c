@@ -67,7 +67,7 @@ extern u8 D_01D1E680[];
 
 struct Oef2Hdr;
 
-void func_01B05E08(void);
+void ego_targets_init_simple(void);
 void func_01B06A10(void *);
 void func_01B07DF8(void *);
 void func_01B0AD18(void *);
@@ -81,14 +81,14 @@ void func_01B0FA70(void *);
 void func_01B10588(void *);
 void func_01B11310(void *);
 void func_01B12760(void *);
-void func_01B162E8(void *);
+void EgoTaskTag_init(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL4(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d) { void *m[4]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; name(m); }
 #define DEF_CALL6(name) static __inline__ void call_##name(void *a, void *b, void *c, void *d, void *e, void *f) { void *m[6]; m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; name(m); }
 
-DEF_CALL1(func_01B162E8)
+DEF_CALL1(EgoTaskTag_init)
 DEF_CALL2(func_01B0AD18)
 DEF_CALL2(func_01B0B250)
 DEF_CALL2(func_01B0B330)
@@ -124,7 +124,7 @@ static __inline__ void call_func_01B0BB48(void *a, void *b, s32 c, u8 d)
 
 s32 ovl_09086_01b07e68(void)
 {
-    func_01B05E08();
+    ego_targets_init_simple();
     D_01B0004C = D_01D1E680;
     op_oef2_set2(D_01B00730);
     op_oef2_set2(D_01B00734);
@@ -136,7 +136,7 @@ s32 ovl_09086_01b07e68(void)
 
     {
         void *v1 = D_01B00B00;
-        call_func_01B162E8(v1);
+        call_EgoTaskTag_init(v1);
     }
 
     call_func_01B0AD18(&D_01B00B20, 0);

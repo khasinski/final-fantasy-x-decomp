@@ -25,7 +25,7 @@ extern EgoMotionSlot D_01B0DCF0[64];
 extern struct HeapMgr D_01B192B0;
 extern void *D_01B192DC;
 
-extern int func_01B0EE08(int);
+extern int ego_chr_is_flying(int);
 extern void func_01B0F8D8(EgoTgtsInit64 *);
 extern void func_01B10BE8(void *);
 extern void func_01B13C28(void *);
@@ -33,7 +33,7 @@ extern void func_01B14DB0(EgoStdMatInit *);
 extern void func_01B16668(void *);
 extern void func_01B166A0(EgoGroupMotion64 *);
 extern void func_01B16F10(EgoPartArg *);
-extern void func_01B17F68(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B0F158(EgoGroupCallback *arg)
 {
@@ -97,7 +97,7 @@ void func_01B0F158(EgoGroupCallback *arg)
             func_01B14DB0(&msg.link);
             xf->order = 1;
 
-            if (func_01B0EE08(P6_GROUP_SLOT(grp, eff->index)->character.id) != 0) {
+            if (ego_chr_is_flying(P6_GROUP_SLOT(grp, eff->index)->character.id) != 0) {
                 msg.pos.w00 = P6_GROUP_SLOT(grp, eff->index);
                 msg.pos.w04 = &pos->v;
                 msg.pos.w08 = 0;
@@ -152,7 +152,7 @@ void func_01B0F158(EgoGroupCallback *arg)
                 if (next >= grp->count) {
                     void *end_msg[1];
                     end_msg[0] = arg->task;
-                    func_01B17F68(end_msg);
+                    EgoListItm_unlink(end_msg);
                 }
             }
             eff->state--;

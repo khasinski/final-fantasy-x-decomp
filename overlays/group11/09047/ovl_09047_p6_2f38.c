@@ -3,8 +3,8 @@
 #include "externs.h"
 
 extern void func_01B02BE8(EgoTaskCall *);
-extern void func_01B0B8A8(EgoTaskInit *);
-extern void func_01B0BCB0(EgoTaskArg *);
+extern void EgoTask_init(EgoTaskInit *);
+extern void EgoTaskTag_push_back(EgoTaskArg *);
 
 void func_01B02F38(EgoGroupEffect *eff)
 {
@@ -16,11 +16,11 @@ void func_01B02F38(EgoGroupEffect *eff)
     msg.init.obj = &eff->task;
     msg.init.func = func_01B02BE8;
     msg.init.context = eff;
-    func_01B0B8A8(&msg.init);
+    EgoTask_init(&msg.init);
 
     msg.enqueue.task = &D_01B008A0;
     msg.enqueue.link = &eff->task.link;
-    func_01B0BCB0(&msg.enqueue);
+    EgoTaskTag_push_back(&msg.enqueue);
 
     eff->state = 0;
     eff->elapsed = eff->elapsed20 = 0.0f;

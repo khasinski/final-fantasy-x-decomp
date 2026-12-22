@@ -71,7 +71,7 @@ extern void func_01B09650(void *);
 extern void func_01B0AF08(void *);
 extern void func_01B0AF40(void *);
 extern void func_01B0B7B0(void *);
-extern void func_01B0C808(void *);
+extern void EgoListItm_unlink(void *);
 
 void func_01B035D8(Task09386 *a0) {
     union {
@@ -257,7 +257,7 @@ again:
         arg34 = &D_01B007A0;
         func_01B05218(&arg34);
         arg38 = a0->p00;
-        func_01B0C808(&arg38);
+        EgoListItm_unlink(&arg38);
         break;
     }
 

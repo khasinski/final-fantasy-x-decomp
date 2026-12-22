@@ -292,7 +292,7 @@
       "effect_task_alloc": "0x01B03BA8",
       "effect_task_enqueue": "0x01B03D70",
       "particle_mgr_init": "0x01B03E30",
-      "func_01B07498": "0x01B07498",
+      "effect_script_start": "0x01B07498",
       "func_01B075B8": "0x01B075B8",
       "g_arg_7a20": "0x01B07A20",
       "g_buf_bac0": "0x01B8BAC0",
