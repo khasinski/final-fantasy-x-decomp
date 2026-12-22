@@ -19,7 +19,7 @@ extern void func_01B03598(void *, void *, void *);
 extern void func_01B04028(void);
 extern void func_01B04158(void *, int);
 extern void op_spline_xyz_table(void *, void *, int);
-extern void op_spline_draw_path3(u8 *spl, int a, int n, void *mtx, u8 *pkt);
+extern void op_spline_draw_path3(u8 *spl, void *a, int n, void *mtx, u8 *pkt);
 
 void func_01B042B0(void *a0, Vec4_09142_01b042b0 *pts, int count)
 {
@@ -55,5 +55,5 @@ reload:
     }
     func_01B04028();
     func_002DCE38(mtx, D_006A3A70, D_006A3970);
-    op_spline_draw_path3((u8 *)pts, (int)a0, count, mtx, D_01B047F0);
+    op_spline_draw_path3((u8 *)pts, a0, count, mtx, D_01B047F0);
 }
