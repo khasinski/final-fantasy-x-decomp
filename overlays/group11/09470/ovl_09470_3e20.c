@@ -30,7 +30,7 @@ extern void func_1B05728(CallArg0 *);
 extern s32 D_01B00044;
 extern u32 D_01B00048;
 extern u32 D_01B0004C;
-extern u32 D_006A3924;
+extern void *D_006A3924;
 extern u8 D_01B101A0;
 extern Obj880 D_01B00880;
 extern u8 D_01B00894;
@@ -46,7 +46,7 @@ s32 ovl_09470_3e20(void)
     if (D_01B00044 < 4) {
         return 0;
     }
-    D_006A3924 = (u32)&D_01B101A0;
+    D_006A3924 = &D_01B101A0;
     D_01B00048 = D_01B0004C;
     func_1B03438();
     D_01B00894++;
