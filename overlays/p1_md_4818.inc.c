@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/model_draw.h"
 #include "p1_md_vu0.h"
 
 extern void *op_spr_alloc(s32 size);
@@ -9,8 +10,6 @@ extern void op_md_vertex_point4_plus_ffx_fog(void *omd, void *req, void *spr);
 extern void op_md_ref_uv_make(void *omd, void *req, void *spr, void *uv_buf, s32 a4, s32 a5, s32 a6);
 
 extern u32 g_OpTexSizeTable[];
-extern u8 g_OpClipBounds[];
-extern s32 g_OpDrawStats[];
 
 void P1_MD_4818_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1MdArg4Tex *arg4)
 {
@@ -57,7 +56,7 @@ void P1_MD_4818_FUNC(P1MdOmd *omd, P1MdReq *req, P1MdArg2 *arg2, void *arg3, P1M
     vtx_buf = spr->vtx_buf;
     nrm_buf = spr->nrm_buf;
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
-    P1_MD_LOAD_CLIP_BOUNDS(g_OpClipBounds);
+    P1_MD_LOAD_CLIP_BOUNDS(&g_OpClipBounds);
 next_prim:
     switch (prim->type) {
     case 0x10:
@@ -83,7 +82,7 @@ next_prim:
             count = req->uv_u;
             uv_v = req->uv_v;
             P1_MD_UV_SCROLL_AND_KICK_STATE(spr, r8, count, uv_v);
-            r8 = g_OpDrawStats;
+            r8 = &g_OpDrawStats.submittedQuads;
             count = prim->tri_cnt;
             prev = r8[1];
             r8[1] = prev + count;
@@ -95,7 +94,7 @@ next_prim:
         break;
     }
     {
-        s32 *st = g_OpDrawStats;
+        s32 *st = &g_OpDrawStats.submittedQuads;
         s32 n = spr->tri_stat;
         prev = st[4];
         st[4] = prev + n;

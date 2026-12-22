@@ -1,6 +1,8 @@
 #ifndef FFX_OVL_P1_MD_VU0_H
 #define FFX_OVL_P1_MD_VU0_H
 
+#include "vu0.h"
+
 /* Reconstructed VU0/MMI & GIF-DMA macros for the shared p1 battle-effect model renderers.
  * Raw .word encodings are VU0 instructions ee-as 2.9 cannot encode (vclipw with partial dest field);
  * each carries its mnemonic in a comment.
@@ -174,6 +176,16 @@ typedef struct {
     u_long128 q30;
 } P1MdEnv;
 
+/* These are copies of the macros in src/game/op/op_md_vu0.h that the overlays carry, and variants of them:
+ *   P1_MD_DRAW_TRIS_4818   lit triangles with a reflection map; vertices 1 << vtx_shift bytes apart
+ *   P1_MD_DRAW_TRIS_4FD0   the same without light
+ *   P1_MD_DRAW_TRIS_2FE0   lit triangles that fade by the weights of their vertices (spr->uv_buf)
+ *   P1_MD_DRAW_TRIS_3078   and with the colour of the group and fog
+ *   P1_MD_DRAW_TRIS_73A8   lit triangles that can be broken: per face an index into the pieces, -1 = whole, -2 = gone
+ *   P1_MD_DRAW_TRIS_7938   and with fog
+ *   P1_MD_TRANSFORM_VERTS_5E50   projects the vertices, their weights go down with the height and the distance
+ *   P1_MD_TRANSFORM_VERTS_5F98   and with fog */
+#if VU0_ASM
 /* Tier 1 (docs/ASM_POLICY.md section 4): one sqc2 instruction. */
 #define P1_MD_SQC2_VF31(off, base) \
     __asm__ volatile("sqc2 $vf31, " #off "(%0)" : : "r"(base))
@@ -2705,5 +2717,229 @@ typedef struct {
         : "r"(vtx_buf), "r"(nrm_buf), "r"(spr) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", \
           "$16", "$17", "$18", "memory")
+#else
+#include "vu0_overlay.h"
+#include "../src/game/op/op_md_c.h"
+
+enum {
+    P1_MD_LIT = 0x1,        /* light colours per normal */
+    P1_MD_PRIM_COLOR = 0x2, /* colour of the group, else 0x80 */
+    P1_MD_FADE = 0x4,       /* table[vertex].x scales the colour */
+    P1_MD_ENV = 0x8,        /* table[normal] = texture coordinates of the reflection map */
+    P1_MD_FOG = 0x10,       /* the vertices are 0x20 bytes, with the fog value in the last word */
+};
+
+/* The pieces of a model that breaks */
+typedef struct {
+    const s16 *index; /* per face: the piece, -1 = not broken, -2 = not drawn */
+    s32 *face;        /* number of the next face */
+    const u8 *pieces; /* 0x60 bytes each, the last halfword is the alpha, 4.12 */
+} P1MdPieces;
+
+/* The packet of one face behind out, unless it is not visible. Returns the end of the packet, or 0. */
+static inline u8 *p1MdWriteFace(u8 *out, const u8 *record, const ModelRenderScratch *scratch, const u8 *vertices, int shift,
+                                const Vu0Vec *lights, const Vu0Vec *table, const u8 *piece, int form)
+{
+    Vu0Vec p[3];
+    OpMdFace face;
+    int k;
+
+    opMdReadFace(record, MD_FLAT, &face);
+    for (k = 0; k < 3; k++) {
+        p[k] = vu0m_load(vertices + (face.v[k] << shift));
+    }
+    if ((piece == 0 && opMdBackFace(scratch, MD_CLOCKWISE, p)) || opMdOutside(p, 3, &vu0_regs.vf[27])) {
+        return 0;
+    }
+    for (k = 0; k < 3; k++, out += 0x30) {
+        Vu0Vec color = form & P1_MD_PRIM_COLOR ? vu0m_load(&scratch->adTag) : opMdBytes(0x80808080U);
+        Vu0Vec scale = vu0m_load(&scratch->state.shading.color);
+        Vu0Vec uv = opMdFaceUv(scratch, 0, &face, k, 1), xyz = vu0m_ftoiv(p[k], 4, 3);
+
+        if (form & P1_MD_LIT) {
+            color = vu0m_mulv(color, vu0m_load(&lights[face.n[k]]), 3);
+        }
+        if (piece != 0) {
+            u16 alpha;
+
+            __builtin_memcpy(&alpha, piece + 0x5E, sizeof(alpha));
+            scale.f[3] = alpha / 4096.0f;
+        }
+        color = vu0m_addv(vu0m_mulv(color, scale, 4), vu0m_load(&scratch->state.shading.specular), 4);
+        if (form & P1_MD_FADE) {
+            color = vu0m_scalev(color, vu0m_load(&table[face.v[k]]).f[0], 4);
+        }
+        color = vu0m_clampv(color, 0.0f, 255.0f, 4);
+        if (!(form & P1_MD_FADE) && color.f[3] < 1.0f) {
+            color.f[3] = 1.0f;
+        }
+        xyz.i[3] = 0;
+        if (form & P1_MD_ENV) {
+            uv = vu0m_load(&table[face.n[k]]);
+            uv.i[0] += scratch->state.shading.uvScroll[0];
+            uv.i[1] += scratch->state.shading.uvScroll[1];
+            uv.i[2] = 0x1000 + scratch->state.shading.uvScroll[2];
+            uv.i[3] = 0;
+            uv = vu0m_itofv(uv, 12, 3);
+            xyz.i[2] += 0x4000;
+        }
+        if (form & P1_MD_FOG) {
+            __builtin_memcpy(&xyz.i[3], vertices + (face.v[k] << shift) + 0x1C, sizeof(s32));
+        }
+        vu0m_store(out, vu0m_scalev(uv, p[k].f[3], 3));
+        vu0m_store(out + 0x10, vu0m_ftoiv(color, 0, 4));
+        vu0m_store(out + 0x20, xyz);
+    }
+    return out;
+}
+
+/* Draws the faces of one group, up to eight per packet. The two packet buffers are at 0x800 and 0x1000 of the scratchpad
+ * block. Returns the record behind the last face. */
+static inline const void *p1MdDrawTriangles(const void *records, s32 count, const void *vertices, int shift, const void *lights,
+                                            void *spr, const void *table, const P1MdPieces *pieces, int form)
+{
+    ModelRenderScratch *scratch = spr;
+    const u8 *record = records;
+    int buffer = 0;
+
+    while (count > 0) {
+        u8 *packet, *out;
+        int faces = 0;
+
+        buffer ^= 1;
+        packet = (u8 *)spr + 0x800 + buffer * 0x800;
+        vu0m_copy(packet + 0x10, &scratch->primitiveTag);
+        out = packet + 0x20;
+        do {
+            const u8 *piece = 0;
+            u8 *end = 0;
+            int index = -1;
+
+            if (pieces != 0) {
+                index = pieces->index[*pieces->face];
+                *pieces->face = (*pieces->face & ~0xFFFF) | ((*pieces->face + 1) & 0xFFFF);
+                if (index >= 0) {
+                    piece = pieces->pieces + index * 0x60;
+                }
+            }
+            if (index != -2) {
+                end = p1MdWriteFace(out, record, scratch, vertices, shift, lights, table, piece, form);
+            }
+            if (end != 0) {
+                out = end;
+                faces++;
+            }
+            record += sizeof(OmdFlatTriangle);
+            count--;
+        } while (faces < 8 && count > 0);
+        if (form & P1_MD_ENV) {
+            scratch->triangles += faces;
+        }
+        if (faces != 0) {
+            u32 control = opMdWaitDma(DMA_GIF_CHANNEL);
+            u32 tag = 0x70000000 | ((packet[0x17] >> 4) * faces + 1);
+
+            packet[0x10] = faces;
+            vu0m_zero(packet, 16);
+            __builtin_memcpy(packet, &tag, sizeof(tag));
+            opMdStartGif(packet, control);
+        }
+    }
+    return record;
+}
+
+/* 1 up to the limit, then it goes down to 0 */
+static inline float p1MdWeight(float v, float limit, float slope)
+{
+    float weight = v <= limit ? 1.0f : 1.0f + (limit - v) * slope;
+
+    return weight <= 0.0f ? 0.0f : weight;
+}
+
+/* The transform without a second matrix. weights[i].x = the product of the weights of the height y and the distance z in the
+ * space of localMatrix; *last = the last vertex that is on one of the slopes. fog: the curve, for vertices of 0x20 bytes. */
+static inline void p1MdTransformFaded(const P1MdOmd *omd, OpMdDrawReq *req, void *vertices, Vu0Vec *weights, u16 *last,
+                                      float maxY, float maxZ, float slopeY, float slopeZ, const Vu0Vec *fog)
+{
+    Vu0Vec matrix[4], local[4];
+    u8 *out = vertices;
+    int i;
+
+    vu0m_load4(matrix, req->matrix);
+    vu0m_load4(local, req->localMatrix);
+    *last = 0;
+    req->secondMatrix = req->matrix;
+    for (i = 0; i < (u16)omd->vtx_cnt; i++, out += fog != 0 ? 0x20 : 0x10) {
+        Vu0Vec v = opMdPoint(req->geometry.tables.points, i, 0);
+        Vu0Vec p = vu0m_xform(local, v.f[0], v.f[1], v.f[2], v.f[3]);
+        float y = p1MdWeight(p.f[1], maxY, slopeY), z = p1MdWeight(p.f[2], maxZ, slopeZ);
+
+        if ((p.f[1] > maxY && y > 0.0f) || (p.f[2] > maxZ && z > 0.0f)) {
+            *last = i;
+        }
+        weights[i].f[0] = z * y;
+        p = vu0m_xform(matrix, v.f[0], v.f[1], v.f[2], v.f[3]);
+        if (!(p.f[3] > 0.0f)) {
+            vu0m_unit_w(out);
+            continue;
+        }
+        if (fog != 0) {
+            s32 value = vu0m_ftoi(opMdLimit(p.f[3] * fog->f[0] + fog->f[3], fog->f[3], fog->f[1]) * 16.0f);
+
+            __builtin_memcpy(out + 0x1C, &value, sizeof(value));
+        }
+        vu0m_store(out, ovl_perspective(p));
+    }
+}
+
+#define P1_MD_SQC2_VF31(off, base) OP_MD_STORE_COLOR(base)
+#define P1_MD_UNPACK_COLOR(color) OP_MD_UNPACK_COLOR(color)
+#define P1_MD_INIT_FOG_SPECULAR(spec_ptr, alpha, fog_val, spr) OP_MD_INIT_FOG_SPECULAR(spec_ptr, alpha, fog_val, spr)
+#define P1_MD_LOAD_CLIP_BOUNDS(clip_tab) OP_MD_LOAD_CLIP_BOUNDS(clip_tab)
+#define P1_MD_UNPACK_PRIM_COLOR(prim, spr) OP_MD_UNPACK_PRIM_COLOR(prim, spr)
+#define P1_MD_UV_SCROLL_AND_KICK_STATE(spr, uv_tab, uv_u, uv_v) \
+    OP_MD_ENV_UV_SCROLL_AND_KICK(spr, (const u32 *)(uv_tab), uv_u, uv_v)
+#define P1_MD_WAIT_DMA_END() OP_MD_WAIT_GIF_DMA()
+#define P1_MD_UNPACK_AMBIENT_COLOR(amb_ptr, spr) OP_MD_UNPACK_SPECULAR(amb_ptr, spr)
+#define P1_MD_TRANSFORM_VERTS_NOFOG(omd, req, spr) OP_MD_TRANSFORM_VERTS_DUAL((const OmdH *)(omd), req, spr)
+#define P1_MD_COPY_QW(dst, src) vu0m_copy(dst, src)
+#define P1_MD_ZERO_QW(off, base) MMI_SQ_ZERO(off, base)
+#define P1_MD_KICK_STATE_ZERO_UV(spr) \
+    (vu0m_zero(((ModelRenderScratch *)(spr))->state.shading.uvScroll, 16), OP_MD_KICK_STATE(spr))
+
+#define P1_MD_RUN(prim, count, vtx, shift, nrm, spr, pieces, form) \
+    ((prim) = (void *)(uptr)p1MdDrawTriangles(prim, count, vtx, shift, nrm, spr, (const Vu0Vec *)(spr)->uv_buf, pieces, form), \
+     (count) = 0)
+#define P1_MD_DRAW_TRIS_4818(prim, count, vtx_buf, nrm_buf, spr, vtx_shift) \
+    P1_MD_RUN(prim, count, vtx_buf, (vtx_shift)[0] - '0', nrm_buf, spr, 0, P1_MD_LIT | P1_MD_ENV)
+#define P1_MD_DRAW_TRIS_4FD0(prim, count, vtx_buf, spr, vtx_shift) \
+    P1_MD_RUN(prim, count, vtx_buf, (vtx_shift)[0] - '0', 0, spr, 0, P1_MD_ENV)
+#define P1_MD_DRAW_TRIS_2FE0(prim, count, vtx_buf, nrm_buf, spr) \
+    P1_MD_RUN(prim, count, vtx_buf, 4, nrm_buf, spr, 0, P1_MD_LIT | P1_MD_FADE)
+#define P1_MD_DRAW_TRIS_3078(prim, count, vtx_buf, nrm_buf, spr) \
+    P1_MD_RUN(prim, count, vtx_buf, 5, nrm_buf, spr, 0, P1_MD_LIT | P1_MD_FADE | P1_MD_PRIM_COLOR | P1_MD_FOG)
+#define P1_MD_DRAW_BREAKING(prim, count, vtx, shift, nrm, spr, form) \
+    do { \
+        P1MdPieces _pieces; \
+        _pieces.index = (const s16 *)(uptr)(spr)->u420; \
+        _pieces.face = &(spr)->s424; \
+        _pieces.pieces = (spr)->u430.p; \
+        P1_MD_RUN(prim, count, vtx, shift, nrm, spr, &_pieces, form); \
+    } while (0)
+#define P1_MD_DRAW_TRIS_73A8(prim, count, vtx_buf, nrm_buf, spr) \
+    P1_MD_DRAW_BREAKING(prim, count, vtx_buf, 4, nrm_buf, spr, P1_MD_LIT | P1_MD_PRIM_COLOR)
+#define P1_MD_DRAW_TRIS_7938(prim, count, vtx_buf, nrm_buf, spr, tail_branch) \
+    P1_MD_DRAW_BREAKING(prim, count, vtx_buf, 5, nrm_buf, spr, P1_MD_LIT | P1_MD_PRIM_COLOR | P1_MD_FOG)
+
+#define P1_MD_TRANSFORM_FADED(omd, req, spr, fog) \
+    p1MdTransformFaded(omd, (OpMdDrawReq *)(req), (spr)->vtx_buf, (Vu0Vec *)(spr)->uv_buf, &(spr)->h430, \
+                       (spr)->f414, (spr)->f418, (spr)->f424, (spr)->f428, fog)
+#define P1_MD_TRANSFORM_VERTS_5E50(omd, req, spr) P1_MD_TRANSFORM_FADED(omd, req, spr, 0)
+#define P1_MD_TRANSFORM_VERTS_5F98(omd, req, spr) \
+    do { \
+        extern u8 g_OpFogParam[]; \
+        P1_MD_TRANSFORM_FADED(omd, req, spr, (const Vu0Vec *)g_OpFogParam + 1); \
+    } while (0)
+#endif
 
 #endif

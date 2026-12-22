@@ -492,12 +492,12 @@ typedef struct {
 #else
 /* $vf1..3: light colours, $vf4: model colour, $vf5: GIF tag, $vf7: fog texture, $vf10: fog start, end and 1 / (start - end),
  * $vf23: GS screen size */
-static inline void chrInitState(ChrSpr *spr, const void *setup, u64 clampMask, const void *projection, const void *scale,
+static inline void chrInitState(ChrSpr *spr, const void *setup, unsigned long long clampMask, const void *projection, const void *scale,
                                 const void *color, const float *fog, const void *lightColors, const void *lightDirections)
 {
     const u8 *in = setup, *lights = lightColors;
     Vu0Vec *vf = vu0_regs.vf, v = vu0m_load(scale), row[4];
-    u64 clamp;
+    unsigned long long clamp;
     int i;
 
     vu0m_copy(spr->cur, in);

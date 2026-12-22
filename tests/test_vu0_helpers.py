@@ -254,6 +254,19 @@ CASES.update({
                            "ovl_trace_triangle(a0, a1, a2, (float *)(a3 + 208), (s32 *)(a3 + 212), (s8)a3[219], a4));"),
     "chr triangle": ("tppppppp", "T_SEL(CHR_VU0_INIT_STATE(a0, a1, a2, a3, a1 + 0x60, a1 + 0x70, 0), T_NONE); T_SEL(CHR_VU0_MUL_MTX(a0, a4), T_NONE); "
                      "T_SEL(CHR_VU0_DRAW_TRI(a0, a5, a6), chr_test(a0, a1, a2, a3, a4, a5, a6, a7));"),
+    "p1 reflection": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4818(prim, a8, a2, a3, a0, \"4\"), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_ENV));"),
+    "p1 reflection unlit": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_4FD0(prim, a8, a2, a0, \"5\"), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_ENV));"),
+    "p1 fade": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_2FE0(prim, a8, a2, a3, a0), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_FADE));"),
+    "p1 fade fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_3078(prim, a8, a2, a3, a0), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_LIT | P1_MD_FADE | P1_MD_PRIM_COLOR | P1_MD_FOG));"),
+    "p1 pieces": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_73A8(prim, a8, a2, a3, a0), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 4, P1_MD_LIT | P1_MD_PRIM_COLOR | 256));"),
+    "p1 pieces fog": ("ttppptitc", "int prim; prim = T_SEL(a1, 0); T_SEL(P1_MD_LOAD_CLIP_BOUNDS(a7), T_NONE); T_SEL(P1_MD_DRAW_TRIS_7938(prim, a8, a2, a3, a0, \"b 5b\\n\\taddi $14, $14, 1\\n\\t\"), "
+           "p1_test_draw(a0, a1, a2, a3, a4, a6, a5, a7, a8, 5, P1_MD_LIT | P1_MD_PRIM_COLOR | P1_MD_FOG | 256));"),
+    "p1 transform": ("ptppphtp", "T_SEL(P1_MD_TRANSFORM_VERTS_5E50(a5, a0, a1), p1_test_transform(a0, a1, a2, a3, a4, a5, a6, a7));"),
 })
 # overlays end
 # helpers of the rc, yi and platform files
@@ -457,6 +470,32 @@ KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *point
 }"""
 
 OVL_ARC = """
+/* the triangle loops of the p1 model drawers, with the scratchpad block in its 32-bit layout at b */
+static void p1_test_draw(u8 *b, u8 *records, u8 *vertices, u8 *lights, u8 *table, u8 *index, u8 *pieces, u8 *clip, int count, int shift, int form)
+{
+    static union { ModelRenderScratch s; u8 bytes[0x1800]; u_long128 align; } area;
+    P1MdPieces list;
+
+    __builtin_memcpy(area.bytes + 0x800, b + 0x800, 0x1000);
+    __builtin_memcpy(&area.s.adTag, b + 0x2E0, 16);
+    __builtin_memcpy(&area.s.primitiveTag, b + 0x1F0, 16);
+    __builtin_memcpy(&area.s.state.shading.color, b + 0x350, 48);
+    area.s.state.request.flags = T_U(b, 0x300);
+    area.s.triangles = T_U(b, 0x1E0);
+    vu0_regs.vf[27] = vu0m_load(clip + 0x30), vu0_regs.vf[28] = vu0m_load(clip + 0x40), vu0_regs.vf[29] = vu0m_load(clip + 0x50);
+    list.index = (const s16 *)index, list.face = (s32 *)(b + 0x424), list.pieces = pieces;
+    p1MdDrawTriangles(records, count, vertices, shift, lights, &area, table, form & 256 ? &list : 0, form & 255);
+    __builtin_memcpy(b + 0x800, area.bytes + 0x800, 0x1000);
+    T_U(b, 0x1E0) = area.s.triangles;
+}
+static void p1_test_transform(u8 *req, u8 *b, u8 *matrix, u8 *local, u8 *points, u8 *omd, u8 *out, u8 *weights)
+{
+    OpMdDrawReq r;
+
+    r.matrix = matrix, r.localMatrix = local, r.geometry.tables.points = (void *)points;
+    p1MdTransformFaded((P1MdOmd *)omd, &r, out, (Vu0Vec *)weights, (u16 *)(b + 0x430), T_F(b, 0x414), T_F(b, 0x418), T_F(b, 0x424), T_F(b, 0x428), 0);
+    T_U(req, 0x44) = T_U(req, 0x20);
+}
 #define T_NONE ((void)0)
 /* the character triangle with the members of the 32-bit structs; the packets go to p */
 static void chr_test(u8 *b, u8 *c, u8 *tbl, u8 *projection, u8 *local, u8 *tri, u8 *normals, u8 *p)
@@ -495,7 +534,8 @@ static void ovl_test_arc(u8 *b, u8 *a, u8 *p, const float *sine)
 }"""
 
 # (pointer argument, offset) of lanes that the asm fills from left-over or scratch registers and nobody reads
-IGNORE = {"tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}, "KE_LENGTH_XYZ_TO": {(0, 4), (0, 8), (0, 12)},
+IGNORE = {**{n: {(0, o) for o in (0x2C0, 0x434, *(b + 0x30 * i + 0xC for b in (0x820, 0x1020) for i in range(24)))} for n in ("p1 reflection", "p1 reflection unlit", "p1 fade", "p1 fade fog", "p1 pieces", "p1 pieces fog")},
+          "tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}, "KE_LENGTH_XYZ_TO": {(0, 4), (0, 8), (0, 12)},
           "OPU_LOAD_TEX0": {(0, 8), (0, 12)}, "OPU_LENGTH_XYZ": {(0, 0x14), (0, 0x18), (0, 0x1C)},
           **{"yi rgb to hs" + c: {(p, o) for p in (1, 2, 3) for o in (4, 8, 12)} for c in "vl"}}
 
@@ -537,6 +577,32 @@ def fixup(name, mem, rng):
             put(mem[0], 0x414, "f", rng.uniform(-20, 20)), put(mem[0], 0x420, "f", rng.uniform(-.1, .1))
             put(mem[1], 0x2C, "I", BASE * 3), put(mem[1], 0x38, "I", BASE * 5)
             put(mem[5], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name == "p1 transform":
+        req, spr, matrix, local, points, omd, out, weights = mem
+        fix_projection(matrix), fix_view(local)
+        put(req, 0x20, "I", BASE * 3), put(req, 0x2C, "I", BASE * 4), put(req, 0x38, "I", BASE * 5)
+        put(spr, 0x394, "I", BASE * 7), put(spr, 0x400, "I", BASE * 8)
+        put(spr, 0x414, "2f", rng.uniform(-30, 30), rng.uniform(280, 320)), put(spr, 0x424, "2f", .05, .05)
+        put(omd, 0x12, "h", rng.choice((0, 1, 9)))
+        for i in range(9):
+            put(points, 16 * i + 8, "f", rng.uniform(-20, 90))
+        return
+    if name.startswith("p1 "):
+        spr, records, vertices, lights, table, pieces, index, clip = mem
+        put(spr, 0x1E0, "i", 0), put(spr, 0x1F0, "2Q", 0x903DC00000008001, 0x412412412), put(spr, 0x300, "I", rng.choice((0, 0x10)))
+        put(spr, 0x2E0, "4f", *[rng.uniform(0, 255) for _ in range(4)])
+        put(spr, 0x350, "4f4i4f", *[rng.uniform(0, 1) for _ in range(4)], 100, -200, 0, 0, *[rng.uniform(0, 90) for _ in range(4)])
+        put(spr, 0x400, "I", BASE * 5), put(spr, 0x420, "Ii", BASE * 7, rng.randrange(3)), put(spr, 0x430, "I", BASE * 6)
+        for i in range(16):
+            put(vertices, 32 * i, "8f", *[rng.uniform(1700, 2400), rng.uniform(1700, 2400), rng.uniform(100, 900), rng.uniform(.001, .01)] * 2)
+            put(lights, 16 * i, "4f", *[rng.uniform(0, 1.5) for _ in range(4)])
+            put(table, 16 * i, "4i" if "reflection" in name else "4f", *[rng.randint(-4096, 4096) if "reflection" in name else rng.uniform(0, 1.3) for _ in range(4)])
+        for i in range(64):
+            put(records, 28 * i, "4H3I4H", *[rng.randrange(16) for _ in range(4)], *[rng.randrange(1 << 32) for _ in range(3)], *[rng.randrange(16) for _ in range(4)])
+        for i in range(80):
+            put(index, 2 * i, "h", rng.choice((-1, -1, -2, 0, 3)))
+        put(clip, 0x30, "12f", 2048, 2048, 500, 600, 0, 0, 0, 200, 0, 0, 0, 340)
         return
     if name == "chr triangle":
         spr, ctx, _, projection, local, tri, normals, out = mem
@@ -725,6 +791,9 @@ class Machine:
         return [mac for time, mac in self.history if time <= self.time - delay][-1]
 
     def at(self, addr, size):
+        if 0x10000000 <= addr < 0x10010000:     # DMA registers: the channel is always idle
+            self.mem.append(bytearray(16)), self.unknown.append(set())
+            return len(self.mem) - 1, 0
         n, off = divmod(addr, BASE)
         assert 0 < n <= len(self.mem) and off + size <= len(self.mem[n - 1]), hex(addr)
         return n - 1, off
@@ -769,6 +838,8 @@ class Machine:
             pc += 1
             if jump is not None:
                 pc, jump = jump, None
+            elif target == "skip":                  # a branch likely that is not taken drops its delay slot
+                pc += 1
             elif target:
                 places = labels[target[:-1]]
                 jump = min(p for p in places if p >= pc) if target[-1] == "f" else max(p for p in places if p < pc)
@@ -850,7 +921,8 @@ class Machine:
             put_reg(args[0], [n & U32, n >> 32 & U32, None, None])
         elif op in ("addi", "addiu", "andi"):
             n = int(args[2], 0)
-            put_reg(args[0], word(val(args[1]) & n if op == "andi" else val(args[1]) + n))
+            x = val(args[1])
+            put_reg(args[0], [None] * 4 if x is None else word(x & n if op == "andi" else x + n))
         elif op in ("add", "and"):
             a, b = val(args[1]), val(args[2])
             put_reg(args[0], word(a & b if op == "and" else a + b))
@@ -920,6 +992,20 @@ class Machine:
         elif op == "maddu":
             self.lo = self.lo + val(args[1]) * val(args[2]) & U32
             put_reg(args[0], word(self.lo))
+        elif op == "multu":
+            self.lo = val(args[0]) * val(args[1]) & U32
+        elif op == "mult":
+            self.lo = val(args[1]) * val(args[2]) & U32
+            put_reg(args[0], word(self.lo))
+        elif op == "mflo":
+            put_reg(args[0], word(self.lo))
+        elif op in ("sll", "srl"):
+            put_reg(args[0], word(val(args[1]) << int(args[2]) if op == "sll" else val(args[1]) >> int(args[2])))
+        elif op == "lbu":
+            i, off = self.at(addr(args[1]), 1)
+            put_reg(args[0], word(self.mem[i][off]))
+        elif op == "bnel":
+            return args[2] if val(args[0]) != val(args[1]) else "skip"
         elif op == "psllw":
             put_reg(args[0], [lift(lambda x: x << int(args[2], 0) & U32)(x) for x in reg(args[1])])
         elif op == "ppacw":
@@ -1271,8 +1357,9 @@ class Vu0Helpers(unittest.TestCase):
         src = ['#include "common.h"', '#include "vu0.h"', '#include "ffx/particle_prog_ext.h"', '#include "ppp_bmp_vu0.h"',
                '#include "ppp_refract_vu0.h"', '#include "ffx/rc_vu0.h"', '#include "ffx/yi_vu0.h"', '#include "ffx/vu0_dev.h"',
                '#include "ffx/vu0_lib.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"',
-               '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', '#include "game/op/opu/opu_vu0.h"',
-               '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"', '#include "vu0_overlay.h"', '#include "chr_vu0.h"',
+               '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', "#if !VU0_ASM", "static DmaChannelRegs test_dma;",
+               "#undef DMA_GIF_CHANNEL", "#define DMA_GIF_CHANNEL (test_dma.chcr.word = 0, &test_dma) /* always idle */", "#endif", '#include "game/op/opu/opu_vu0.h"',
+               '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"', '#include "vu0_overlay.h"', '#include "chr_vu0.h"', '#include "p1_md_vu0.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
@@ -1359,7 +1446,7 @@ class Vu0Helpers(unittest.TestCase):
             got = struct.unpack("<I", bytes(got))[0]
             self.assertTrue(want[0] == got if kind == "X" else same(want[0], got), "%s seed %d: result %#x, asm %#x" % (name, seed, got, want[0]))
         known = 0
-        for j, m in enumerate(mem):
+        for j, m in enumerate(mem[:len(c_mem)]):
             for off in range(0, len(m), 4):
                 if (j, off) in IGNORE.get(name, ()) or any(o in machine.unknown[j] for o in range(off, off + 4)):
                     continue
