@@ -32,7 +32,7 @@ static __inline__ OpMdDrawReq *nodeRequest(NodeDrawRequest *pkt)
 typedef struct {
     P6Node node;
     u8 pad1C[0x38];
-    void *animation;
+    s32 animation;
     struct Chr *character;
 } CharacterNode;
 
