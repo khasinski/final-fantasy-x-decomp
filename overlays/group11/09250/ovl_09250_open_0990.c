@@ -16,7 +16,8 @@ extern void *D_01B00790;
 extern void *D_01B00794;
 extern ShapeDrawWork D_01B007A0;
 extern u8 D_01B007E0;
-extern int D_01B00854;
+struct Chr;
+extern struct Chr *D_01B00854;
 extern int D_01B00870;
 extern int D_01B00878;
 extern char D_01B02A50[];
@@ -108,7 +109,7 @@ int func_01B00F60(void)
     if (bone == 0x98) {
         bone = 0x97;
     }
-    func_00107428((struct Chr *)D_01B00854, bone, 0, (struct Vec4 *)pos);
+    func_00107428(D_01B00854, bone, 0, (struct Vec4 *)pos);
     if (D_01B00878 < 0x168) {
         func_01B00C20(&D_01B007E0, D_01B00794, pos);
         func_01B00C20(&D_01B007E0, D_01B00794, pos);
@@ -119,7 +120,7 @@ int func_01B00F60(void)
     func_01B02458(&D_01B007E0);
     D_01B00870 = func_01B02730(&D_01B007E0);
     D_01B0054C = func_01B025F0(&D_01B007E0, &D_01B007A0, D_01B0054C, 0.0f);
-    if ((u32)D_01B0054C >= (u32)D_01B00548 + 0x80000) {
+    if ((u8 *)D_01B0054C >= (u8 *)D_01B00548 + 0x80000) {
         func_01B01E78(D_01B02A78);
     }
     func_002DA610(0, 0);
