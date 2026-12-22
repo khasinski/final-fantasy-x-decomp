@@ -99,7 +99,7 @@ See the [IOP and VU1 inventory](docs/IOP_VU_INVENTORY.md) for the other processo
 You'll need Python 3, Docker and your own PAL game ISO.
 See the [build instructions](docs/BUILD.md).
 
-For contributors: [source layout](docs/LAYOUT.md), [coding style](docs/STYLE.md)
+For contributors: [source layout](docs/LAYOUT.md), [coding style](docs/STYLE.md), [portability](docs/PORTABILITY.md)
 and [overlay guide](overlays/README.md). Join the project [Discord](https://discord.gg/arQfTWVf95) to coordinate work and chat.
 
 ## License
