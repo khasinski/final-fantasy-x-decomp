@@ -42,7 +42,7 @@ void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
     u8 *tri;
     u8 *p0;
     u8 *p1;
-    u32 p2;
+    u8 *p2;
     u8 *buf;
 
     buf = (u8 *)op_spr_alloc(0x100);
@@ -73,7 +73,7 @@ void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
             for (k = 0; k < ntri; k++) {
                 p0 = verts + (*(u16 *)(tri + 0) << 4);
                 p1 = verts + (*(u16 *)(tri + 2) << 4);
-                p2 = (u32)(verts + (*(u16 *)(tri + 4) << 4));
+                p2 = verts + (*(u16 *)(tri + 4) << 4);
 
                 __asm__ volatile("lqc2     $vf16, 0(%1)\n"
                                  "lqc2     $vf17, 0(%2)\n"
