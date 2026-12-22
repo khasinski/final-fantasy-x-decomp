@@ -7,7 +7,7 @@ extern float Ch_GetThicknessBtl(void *);
 float func_01B00F38(s32 a0)
 {
     s32 id = MsGetChrModelID(a0);
-    void *p = func_001B4E58(a0);
+    void *p = MsGetChrHandle(a0);
     float ret;
 
     switch (id) {

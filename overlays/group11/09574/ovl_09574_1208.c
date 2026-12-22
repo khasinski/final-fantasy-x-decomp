@@ -20,12 +20,11 @@ extern HeapCfg *D_01B007D8;
 extern HeapMgr D_01B007E0;
 extern int D_01B00914;
 extern int D_01B0091C;
-extern void *D_01B00920;
+extern struct Chr *D_01B00920;
 extern int D_01B00924;
 extern int D_01B00928;
 
 extern int op_oef2_sound_cue_multi(void *, u16, u16, int);
-extern void *MsGetChrHandle(int);
 extern int MsGetMotionNum(int);
 extern void func_01B01C30(void *, void *, int);
 

@@ -92,7 +92,7 @@ int func_01B0EB50(void)
     MsSetChrVisible(g_word_0b84, 0);
     g_fn_eaf0(g_sym_1b0ace8);
     g_fn_d1e8(g_sym_1b0aca8);
-    Ch_DrawSetSituation(func_001B4E58(g_word_0b84), 255);
+    Ch_DrawSetSituation(MsGetChrHandle(g_word_0b84), 255);
 
     return 0;
 }

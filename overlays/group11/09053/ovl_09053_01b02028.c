@@ -3,7 +3,8 @@
 #include "vu0.h"
 
 extern u8 *MsGetBattleList(int, int *);
-extern void *func_001B4E58(int);
+struct Chr;
+extern struct Chr *MsGetChrHandle(int);
 extern void Ch_GetPos(void *, float *, float *, float *);
 
 void func_01B02028(float *out)
@@ -17,7 +18,7 @@ void func_01B02028(float *out)
     ids = MsGetBattleList(0x13, &cnt);
     sum[0] = sum[1] = sum[2] = 0.0f;
     for (i = 0; i < cnt; i++) {
-        Ch_GetPos(func_001B4E58(ids[i]), &pos[0], &pos[1], &pos[2]);
+        Ch_GetPos(MsGetChrHandle(ids[i]), &pos[0], &pos[1], &pos[2]);
         VU0_ADD_XYZ(sum, sum, pos);
     }
     __asm__ volatile(

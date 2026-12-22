@@ -11,7 +11,7 @@ extern Slot80 D_01B012D0;
 extern Slot80 D_01B01350;
 extern HeapMgr D_01B013D0;
 extern u8 D_01B01400[];
-extern void *D_01D01410;
+extern struct Chr *D_01D01410;
 extern void *D_01D01414;
 extern void *D_01D01418;
 extern u16 D_01D01420;

@@ -21,7 +21,6 @@ typedef struct ChrInfo {
 } ChrInfo;
 
 
-void *MsGetChrHandle(int);
 struct Chr;
 void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
 float MsGetChrBtlDir(int);

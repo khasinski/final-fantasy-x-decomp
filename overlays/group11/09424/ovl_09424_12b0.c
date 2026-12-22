@@ -60,7 +60,7 @@ void ovl_09424_12e8(void)
 
 void *ovl_09424_1330(void)
 {
-    return func_001B4E58(20);
+    return MsGetChrHandle(20);
 }
 
 void ovl_09424_1350(void *a0)

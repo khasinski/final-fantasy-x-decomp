@@ -90,7 +90,7 @@ float Ch_GetScaleY(struct Chr *);
 float Ch_GetScaleZ(struct Chr *);
 float Ch_GetDataScale(struct Chr *chr);
 int MsGetChrModelID(s32);
-struct Chr *func_001B4E58(s32);
+struct Chr *MsGetChrHandle(s32);
 int MsGetChrPos(s32, float *);
 int MsGetChrDir(s32, float *);
 int MsGetChrMotionLevel(int);
@@ -186,7 +186,7 @@ s32 func_01B06F20(void)
     sceVu0CopyVector(D_01B00F80.v20, D_01B00FB0);
     D_01B00F80.v20[1] = D_01B00688;
 
-    D_01B00FF0 = func_001B4E58(D_01B00680);
+    D_01B00FF0 = MsGetChrHandle(D_01B00680);
 
     call_func_01B10348(&D_01B00CB0, &D_01B00A78);
 

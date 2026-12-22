@@ -186,7 +186,7 @@ void ovl_09203_1858(OvlTask_09203_1858 *task)
                 pC40->v[0] = 1.0f;
                 pC40->v[1] = 1.0f;
                 pC40->v[2] = 1.0f;
-                pC40->v[3] = Ch_GetDataScale((struct Chr *)func_001B4E58(D_01B005F8)) * 0.001f;
+                pC40->v[3] = Ch_GetDataScale(MsGetChrHandle(D_01B005F8)) * 0.001f;
 
                 {
                     OvlArgs6_09203_1858 *a6 = (OvlArgs6_09203_1858 *)&args;

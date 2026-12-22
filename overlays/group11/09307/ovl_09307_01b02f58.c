@@ -109,7 +109,6 @@ extern void func_01B0D930(void *);
 extern void func_01B0D968(void *);
 extern void func_01B08ED8(void *);
 extern float Ch_GetDataScale(void *);
-extern void *MsGetChrHandle(s32);
 extern s32 MsEffectCheckMotion(s32);
 extern void MsEffectEndMotion(s32, s32);
 

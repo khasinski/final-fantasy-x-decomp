@@ -179,7 +179,7 @@ s32 func_01B06808(void)
 
     calc_center(D_01B00CB0.v20);
 
-    D_01B00FF0 = func_001B4E58(D_01B00680);
+    D_01B00FF0 = MsGetChrHandle(D_01B00680);
 
     call_func_01B107A0(&D_01B00B30, &D_01B00A78);
     *(s32 *)&D_01B00B30.v20[0] = 0;

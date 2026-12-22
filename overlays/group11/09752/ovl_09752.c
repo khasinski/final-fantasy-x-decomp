@@ -25,7 +25,7 @@ typedef struct P52Part {
 
 typedef struct P52Ent {
     int chr;           /* 0x00 */
-    void *hnd;         /* 0x04 */
+    struct Chr *hnd;   /* 0x04 */
     int state;         /* 0x08 */
     int dur;           /* 0x0C */
     int cnt;           /* 0x10 */
@@ -126,7 +126,6 @@ void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void op_flash_path3(u32 rgba, int a, int b);
 void op_packet_add_ot_after_ppp(void *p, int a, int b, int c);
-void *func_001B4E58(int id);
 float MsGetChrBtlDir(int id);
 float MsGetChrHeight(int id);
 float MsGetChrWidth(int id);
@@ -251,7 +250,7 @@ void func_01B00970(P52Ent *e, int chr)
 
     e->chr = chr;
     if (chr != 255) {
-        e->hnd = func_001B4E58(e->chr);
+        e->hnd = MsGetChrHandle(e->chr);
         Ch_GetRootGlobalMatrix(e->hnd, e->m20);
         v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
         e->a16 = v;

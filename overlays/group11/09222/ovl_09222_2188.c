@@ -225,7 +225,7 @@ void func_01B02188(u8 *s1)
 
     sceVu0CopyVector(p550, D_01B00A80);
 
-    fval = Ch_GetJimen(func_001B4E58(D_01B00428));
+    fval = Ch_GetJimen(MsGetChrHandle(D_01B00428));
 
     {
         u8 *v0p = s1 + 0x500;

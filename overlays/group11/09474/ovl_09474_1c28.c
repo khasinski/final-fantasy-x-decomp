@@ -52,7 +52,7 @@ s32 func_01B01C28(void) {
     }
 
     D_01B00EA8[0x15] = 0x1E;
-    *(void **)(D_01B00EA8 + 0xBC) = func_001B4E58(0x1E);
+    *(void **)(D_01B00EA8 + 0xBC) = MsGetChrHandle(0x1E);
     *(s32 *)(D_01B00EA8 + 0x4) = 2;
 
     t = (P8PppMgr *)D_01B0A2F8;

@@ -204,7 +204,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       p.w[4].p = p_10a0;
       func_01B0CBE8(&p);
       p_1780->enabled = 1;
-      p_1780->w150 = func_001B4E58(D_01B005F8);
+      p_1780->w150 = MsGetChrHandle(D_01B005F8);
       p_1780->w154 = 0x63;
       p.w[0].p = p_1c40;
       p.w[1].p = D_01B009F8;
@@ -330,7 +330,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         void *r;
         asm("");
         p_1290->w30 = 0x1555;
-        r = func_001B4E58(id);
+        r = MsGetChrHandle(id);
         p.w[0].p = r_s5;
         p.w[1].p = p_9d8;
         p.w[2].p = p_11c0;
@@ -442,7 +442,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p_1000 = p_1000 + 0x1000;
         __asm__ volatile("" : "+r"(p_14e0), "+r"(p_1000) : "r"(p_1260), "r"(p_1050), "r"(p_1330));
         p_ac0 = p_ac0 + 0xAC0;
-        r = func_001B4E58(id);
+        r = MsGetChrHandle(id);
         f20_1 = 1.0f;
         __asm__ volatile("" : "+r"(r2_18_1) : "r"(p_1330));
         {
@@ -587,9 +587,9 @@ void func_01B027D8(Ctx27D8 *ctx)
       p_1160->v[2] = 0.012f;
       p_1160->v[3] = 1.0f;
       p_1160->v[1] = 0.0f;
-      Ch_CalcElement(func_001B4E58(D_01B005F8));
+      Ch_CalcElement(MsGetChrHandle(D_01B005F8));
       {
-        void *r = func_001B4E58(D_01B005F8);
+        void *r = MsGetChrHandle(D_01B005F8);
         p.w[1].p = p_9d8;
         p.w[2].p = p_1160;
         p.w[4].p = D_01B00750;

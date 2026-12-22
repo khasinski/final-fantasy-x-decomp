@@ -10,7 +10,6 @@ extern HeapCfg *D_01B009D0;
 extern int D_01B009BC;
 extern HeapMgr D_01B009D8;
 extern u8 *D_01B00F54;
-extern void *MsGetChrHandle(int);
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 

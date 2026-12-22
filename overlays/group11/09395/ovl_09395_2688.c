@@ -12,7 +12,7 @@ extern u8 D_01B009D8[];
 extern Slot2688 D_01B00B10[];
 extern s32 D_01B01004;
 extern float D_01B01010[4];
-extern void *D_01B011F4;
+extern struct Chr *D_01B011F4;
 
 extern void *Ch_Allocate(s32);
 extern void Ch_SetMotionType(void *, s32);
@@ -54,7 +54,7 @@ s32 func_01B026F0(void) {
     D_01B00F80[1] = 0.0f;
     D_01B00F80[2] = 0.0f;
     D_01B00F80[3] = 0.0f;
-    D_01B011F4 = func_001B4E58(20);
+    D_01B011F4 = MsGetChrHandle(20);
     func_01B05788(D_01B01308, D_01B00910, D_01B00788);
     sceVu0CopyVector(D_01B01010, D_01B00F70);
     D_01B01010[1] -= 10.0f;

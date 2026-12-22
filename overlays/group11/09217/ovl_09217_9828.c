@@ -62,9 +62,6 @@ extern u8 D_01B090B0[];
 extern u8 D_01B15B78[];
 extern void *D_01B15BA4;
 
-struct Chr;
-extern void *MsGetChrHandle(int arg);
-extern s32 MsEffectCheckMotion(u32);
 extern void MsEffectEndMotion(u32, s32);
 
 extern void func_01B0A318(void *);

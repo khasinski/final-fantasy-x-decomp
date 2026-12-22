@@ -20,7 +20,6 @@ extern float D_01B00B70[4];
 extern u8 D_01B00C48[], D_01B00660[];
 extern int op_oef2_sound_cue_multi(void *, u16, u16, int);
 extern int MsGetEff2Chr(int);
-extern void *MsGetChrHandle(int);
 extern void func_01B03300(void *, void *, int);
 
 extern void *D_01B0086C, *D_01B00870;

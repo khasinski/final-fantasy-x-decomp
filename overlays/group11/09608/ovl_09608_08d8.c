@@ -64,17 +64,17 @@ int func_01B008D8(void)
     if (func_01B01B50(-1) == 1) {
         idx += 1;
         obj->b14 = idx;
-        obj->arr44[idx] = func_001B4E58(idx);
+        obj->arr44[idx] = MsGetChrHandle(idx);
         idx += 1;
         obj->b15 = idx;
-        obj->arr44[idx] = func_001B4E58(idx);
+        obj->arr44[idx] = MsGetChrHandle(idx);
     } else {
         idx -= 1;
         obj->b14 = idx;
-        obj->arr44[idx] = func_001B4E58(idx);
+        obj->arr44[idx] = MsGetChrHandle(idx);
         idx -= 1;
         obj->b15 = idx;
-        obj->arr44[idx] = func_001B4E58(idx);
+        obj->arr44[idx] = MsGetChrHandle(idx);
     }
     obj->unk04 = 2;
 

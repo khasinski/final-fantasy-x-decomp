@@ -36,7 +36,6 @@ extern u8 *MsGetTargetLinkList(int, int *);
 extern void *MsGetWeaponHandle(int, int);
 extern int Sg_GetFocus(int);
 extern int MsMenuBitStatus2(int);
-extern void *MsGetChrHandle(int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {

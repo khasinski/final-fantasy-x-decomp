@@ -42,7 +42,7 @@ void *AtelGetCharHandleFromBindPC2(int chr_id);
 int AtelGetEffectFlag(int a0);
 void MsCopyCameraMatrix(void *m);
 void MsCopyScreenMatrix(void *m);
-void *MsGetChrHandle(int chr_id);
+struct Chr *MsGetChrHandle(int chr_id);
 int MsGetChrMotionSignal(int eff_id);
 float MsGetChrHeight(int chr_id);
 float MsGetChrWidth(int chr_id);

@@ -5,7 +5,7 @@ extern s32 D_01B00B84;
 
 int func_01B0F630(void)
 {
-    Ch_DrawSetSituation(func_001B4E58(D_01B00B84), 0);
+    Ch_DrawSetSituation(MsGetChrHandle(D_01B00B84), 0);
     op_wot_triger(0);
     return 0;
 }

@@ -96,7 +96,7 @@ void ovl_09342_1128(u8 *a0, int a1, int a2)
     for (i = 0; i < a1; i++) {
         u32 id = a0[i];
         void *p;
-        Ch_DrawSetSituation(func_001B4E58(id), a2);
+        Ch_DrawSetSituation(MsGetChrHandle(id), a2);
         p = MsGetWeaponHandle(id, 0);
         if (p != 0) {
             Ch_DrawSetSituation(p, a2);

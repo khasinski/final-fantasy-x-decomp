@@ -122,7 +122,7 @@ extern EgoAncBldAnchor D_01B012E0;
 extern ObjFade D_01B03350;
 extern ObjFade D_01B033B0;
 extern ObjFade D_01B03470;
-extern void *D_01B08AF0;
+extern struct Chr *D_01B08AF0;
 extern u8 D_01B08AF8[];
 extern u8 D_01B08B30[];
 extern u8 D_01B08B68[];
@@ -182,7 +182,7 @@ void func_01B09308(Arg9308 *arg)
 
         D_01B00EE0.b30 = D_01B006F8;
         D_01B00EE0.b31 |= 1;
-        D_01B08AF0 = func_001B4E58(D_01B006E8);
+        D_01B08AF0 = MsGetChrHandle(D_01B006E8);
 
         sc.c6.p00 = &D_01B00EA0;
         sc.c6.p04 = D_01B00AC8;
@@ -405,7 +405,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c2.p04 = D_01B00AC8;
         func_01B0D730(&sc.c2);
 
-        Ch_OptposGet(func_001B4E58(D_01B006F8), 0x11, D_01B00B70[2].v20_09197_9308.f);
+        Ch_OptposGet(MsGetChrHandle(D_01B006F8), 0x11, D_01B00B70[2].v20_09197_9308.f);
         D_01B00B70[2].v20_09197_9308.f[3] = 1.0f;
 
         sc.c6.p00 = &D_01B00D50;

@@ -23,7 +23,7 @@ typedef struct P51Part {
 
 typedef struct P51Ent {
     int chr;           /* 0x00 */
-    void *hnd;         /* 0x04 */
+    struct Chr *hnd;   /* 0x04 */
     int state;         /* 0x08 */
     int dur;           /* 0x0C */
     int cnt;           /* 0x10 */
@@ -49,7 +49,6 @@ extern u8 D_01D12B90[];
 
 void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
-void *func_001B4E58(int id);
 float MsGetChrBtlDir(int id);
 int MsEffectMotionLevel(int id);
 void func_001CDC58(int id, int v);
@@ -99,7 +98,7 @@ void func_01B00798(P51Ent *e, int chr)
 
     e->chr = chr;
     if (chr != 255) {
-        e->hnd = func_001B4E58(e->chr);
+        e->hnd = MsGetChrHandle(e->chr);
         v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
         e->a16 = v;
         e->a14 = v;

@@ -7,7 +7,7 @@
 
 typedef struct P48Ent {
     int chr;           /* 0x00 */
-    void *hnd;         /* 0x04 */
+    struct Chr *hnd;   /* 0x04 */
     int state;         /* 0x08 */
     int dur;           /* 0x0C */
     int cnt;           /* 0x10 */
@@ -31,8 +31,8 @@ extern u8 D_01C013C0[];
 extern int D_01D013C0;
 extern int D_01D013C4;
 extern int D_01D013C8;
-extern void *D_01D013CC;
-extern void *D_01D013D0;
+extern struct Chr *D_01D013CC;
+extern struct Chr *D_01D013D0;
 extern P48Ent D_01D013F0[3];
 extern HeapCfg D_01D01450;
 extern u8 D_01D158F0[];
@@ -41,7 +41,6 @@ void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void op_packet_add_ot_after_ppp(void *p, int a, int b, int c);
 void op_flash_path3(u32 rgba, int a, int b);
-void *func_001B4E58(int id);
 float MsGetChrBtlDir(int id);
 float MsGetChrGround(int id);
 int MsEffectMotionLevel(int id);
@@ -99,7 +98,7 @@ void func_01B00960(P48Ent *e, int chr)
 
     e->chr = chr;
     if (chr != 255) {
-        e->hnd = func_001B4E58(e->chr);
+        e->hnd = MsGetChrHandle(e->chr);
         v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
         e->a16 = v;
         e->a14 = v;

@@ -16,7 +16,7 @@ extern void *D_01B006A4;
 extern HeapCfg *D_01B006AC;
 extern HeapMgr D_01B006B0;
 extern int D_01B00764;
-extern void *D_01B00760;
+extern struct Chr *D_01B00760;
 
 extern void func_01B013D0(void *, void *, int);
 
@@ -50,6 +50,6 @@ int func_01B00AD0(int a0)
     func_01B013D0(D_01B00770, D_01B00658, 2);
     targets = MsGetTargetList(D_01B0069C, &target_count);
     D_01B00764 = *targets;
-    D_01B00760 = func_001B4E58(D_01B00764);
+    D_01B00760 = MsGetChrHandle(D_01B00764);
     return 1;
 }

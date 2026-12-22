@@ -70,7 +70,8 @@ extern u8 D_01D1C870[];
 void ChN_ReadSystemMGRPstart(s32, s32);
 void Ch_DataRead(s32);
 void Sg_AccSetClear(s32, s32, s32, s32);
-void *func_001B4E58(s32);
+struct Chr;
+struct Chr *MsGetChrHandle(s32);
 void MsGetChrScale(s32, void *);
 int MsGetChrDir(s32, float *);
 s32 MsGetChrBtlPos(int, float *);
@@ -170,7 +171,7 @@ s32 func_01B07860(void)
 
     call_func_01B10BA8_a(D_01B00E30, &D_01B00B30, D_01B008F0, &D_01B00E00, D_01B008C0, D_01B00890);
 
-    D_01B02400 = func_001B4E58(D_01B00740);
+    D_01B02400 = MsGetChrHandle(D_01B00740);
 
     call_func_01B0E1B0(&D_01B02440, &D_01B00B30);
     D_01B02440.v20_09645_01b07860.q = D_01B00BB0.q;
@@ -201,7 +202,7 @@ s32 func_01B07860(void)
     }
     call_func_01B10BA8(D_01B01D50, &D_01B00B30, D_01B008F0, &D_01B00E00, &D_01B01CC0, D_01B00890);
 
-    D_01B02640 = func_001B4E58(D_01B00750);
+    D_01B02640 = MsGetChrHandle(D_01B00750);
     call_func_01B0E1B0(&D_01B02680, &D_01B00B30);
     D_01B02680.v20_09645_01b07860.f[3] = 1.0f;
     D_01B02680.v20_09645_01b07860.w[0] = 0;

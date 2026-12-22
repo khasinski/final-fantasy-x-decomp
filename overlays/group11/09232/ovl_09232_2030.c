@@ -23,9 +23,9 @@ extern HeapCfg *D_01B00800;
 extern HeapMgr D_01B00808;
 extern int D_01B009C4;
 extern int D_01B00A40;
-extern void *D_01B00A44;
+extern struct Chr *D_01B00A44;
 extern int D_01B00A48;
-extern void *D_01B00A4C;
+extern struct Chr *D_01B00A4C;
 extern float D_01B00A70;
 extern float D_01B00A74;
 
@@ -69,10 +69,10 @@ int func_01B02030(int a0)
     Ch_DataRead(0x3015);
     ChN_ReadSystemMGRPstart(0x3015, 1);
     D_01B00A40 = MsGetEff2Chr(D_01B007F0);
-    D_01B00A44 = func_001B4E58(D_01B00A40);
+    D_01B00A44 = MsGetChrHandle(D_01B00A40);
     p = MsGetTargetList(D_01B007F0, &sp40);
     D_01B00A48 = *p;
-    D_01B00A4C = func_001B4E58(D_01B00A48);
+    D_01B00A4C = MsGetChrHandle(D_01B00A48);
     Ch_GetRootGlobalMatrix(D_01B00A4C, mat);
     sceVu0CopyVector(D_01B00A60, mat[2]);
     sceVu0Normalize(D_01B00A60, D_01B00A60);

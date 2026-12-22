@@ -144,9 +144,9 @@ s32 ovl_09633_1498(void)
     f98 = &D_01B00F98;
     id = func_01B03098(-1);
     f98->b15 = --id;
-    f98->arr44[id].p = func_001B4E58(id);
+    f98->arr44[id].p = MsGetChrHandle(id);
     f98->b16 = --id;
-    f98->arr44[id].p = func_001B4E58(id);
+    f98->arr44[id].p = MsGetChrHandle(id);
     f98->w04 = 3;
 
     mgr = &D_01B0A0E8;

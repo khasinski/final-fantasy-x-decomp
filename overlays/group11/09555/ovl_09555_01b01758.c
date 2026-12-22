@@ -138,9 +138,9 @@ s32 func_01B01758(void)
     d1258 = &D_01B01258;
     idx = func_01B03A10(-1);
     d1258->b15 = ++idx;
-    d1258->w44[idx].p = func_001B4E58(idx);
+    d1258->w44[idx].p = MsGetChrHandle(idx);
     d1258->b16 = ++idx;
-    d1258->w44[idx].p = func_001B4E58(idx);
+    d1258->w44[idx].p = MsGetChrHandle(idx);
     d1258->w4 = 3;
 
     mgr = &D_01B0AA60;
