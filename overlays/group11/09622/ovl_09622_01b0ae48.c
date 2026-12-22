@@ -16,7 +16,7 @@ loop:
     switch (s4->common.state) {
     case 0: {
         P6PairActor *chr = s4->common.actor;
-        func_001CE050((int)(chr->animation), 178);
+        func_001CE050(chr->animation, 178);
         s4->common.state += 1;
         break;
     }
@@ -27,7 +27,7 @@ loop:
             P6Node30 *s1 = &s4->common.scale;
             P6Obj150 *s3 = &s4->first;
             chr = s4->common.actor;
-            func_001CE050((int)(chr->animation), 179);
+            func_001CE050(chr->animation, 179);
 
             args[0] = s2;
             args[1] = D_01B00978;
@@ -129,7 +129,7 @@ loop:
         break;
     case 20: {
         P6PairActor *chr = s4->common.actor;
-        func_001CE050((int)(chr->animation), 180);
+        func_001CE050(chr->animation, 180);
         s4->common.side = 0;
         s4->common.state += 1;
         break;

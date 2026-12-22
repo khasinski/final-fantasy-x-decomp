@@ -6,7 +6,7 @@
 extern P6PairModes D_01B004E0[];
 extern void *D_01B181CC;
 
-extern void func_001CE2F0(void *, s32);
+extern void func_001CE2F0(s32, s32);
 
 void func_01B0B0C8(P6PairTask9693 *s0) {
     P6Messages6 args;
@@ -17,7 +17,7 @@ void func_01B0B0C8(P6PairTask9693 *s0) {
         switch (s4->common.state) {
         case 0: {
             P6PairActor *chr = s4->common.actor;
-            func_001CE050((int)(chr->animation), 178);
+            func_001CE050(chr->animation, 178);
             s4->common.state += 1;
             break;
         }
@@ -28,7 +28,7 @@ void func_01B0B0C8(P6PairTask9693 *s0) {
                 P6Node30 *s1 = &s4->common.scale;
                 P6Obj150 *s3 = &s4->first;
                 chr = s4->common.actor;
-                func_001CE050((int)(chr->animation), 179);
+                func_001CE050(chr->animation, 179);
 
                 args[0] = s2;
                 args[1] = D_01B00978;
@@ -127,7 +127,7 @@ void func_01B0B0C8(P6PairTask9693 *s0) {
             break;
         case 20: {
             P6PairActor *chr = s4->common.actor;
-            func_001CE050((int)(chr->animation), 180);
+            func_001CE050(chr->animation, 180);
             s4->common.side = 0;
             s4->common.state += 1;
             break;

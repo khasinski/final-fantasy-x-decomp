@@ -13,7 +13,7 @@ extern unsigned char D_01B00978[];
 extern unsigned char D_01B00998[];
 extern unsigned char D_01B18A40[];
 extern void *D_01B18A6C;
-extern void func_001CE2F0(void *, int);
+extern void func_001CE2F0(int, int);
 extern void func_01B0EBD8(void *);
 extern void func_01B0EF20(void *);
 extern void func_01B11D30(void *);

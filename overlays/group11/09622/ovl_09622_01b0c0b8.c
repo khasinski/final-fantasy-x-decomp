@@ -50,7 +50,7 @@ extern void func_01B15C80(void *);
 extern int func_001B5D38(s32, s32, float);
 extern void func_01B0CB60(void *);
 extern void func_01B0CDB8(void *);
-extern int func_001D3A70(void *);
+extern int func_001D3A70(s32);
 extern void func_01B0BF88(P6FadeModel *, P6PairActor *, P6Obj150 *, void *, s32);
 extern void func_01B0F138(void *);
 extern void func_01B0F030(void *);
@@ -226,9 +226,9 @@ loop:
     case 11:
         if (w->timer <= 0) {
             if (func_001D3A70(w->lead.animation) == 16) {
-                func_001CE050((int)w->lead.animation, 176);
+                func_001CE050(w->lead.animation, 176);
             } else {
-                func_001CE050((int)w->lead.animation, 184);
+                func_001CE050(w->lead.animation, 184);
             }
             func_01B0B880(&w->effects[0], &w->lead, &w->actors[0], 0, &w->origins[0]);
             func_01B0B880(&w->effects[1], &w->lead, &w->actors[1], 1, &w->origins[1]);

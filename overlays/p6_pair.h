@@ -6,7 +6,7 @@
 /* Animations 178 through 180 trigger two effects for each side. */
 typedef struct {
     u8 pad00[0x54];
-    void *animation;
+    s32 animation;
     s32 word58;
     u8 pad5C[0x44];
 } P6PairActor;
