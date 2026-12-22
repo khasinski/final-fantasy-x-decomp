@@ -147,7 +147,7 @@ void func_00173740(void *p);
 void func_00173650(void *p);
 void yiRenderEnable(int a0);
 void yiRenderDisable(int a0);
-void func_0014D3F0(int a0, int a1, int a2);
+void func_0014D3F0(int a0, int a1, void *a2);
 void *func_0013B0F8(int chr);
 
 #endif /* P7_OVERLAY_H */
