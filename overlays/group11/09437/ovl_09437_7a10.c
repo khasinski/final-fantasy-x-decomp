@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 extern ShapeDrawParams g_ovl_draw;
+extern void *op_shape_draw(void *, void *);
 
 
 #define SHARED_FN func_01B07A10
