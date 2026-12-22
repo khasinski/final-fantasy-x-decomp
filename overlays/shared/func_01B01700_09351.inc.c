@@ -16,5 +16,5 @@ void SHARED_FN(void)
         ang += 6.2831855f;
     }
     v2.f[1] = ang;
-    func_001B8670((int)SHARED_S4(-1), 1, v2.f[1]);
+    func_001B8670(SHARED_S4(-1), 1, v2.f[1]);
 }
