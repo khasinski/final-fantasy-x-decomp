@@ -4,7 +4,8 @@
 #include "externs.h"
 extern int D_01B006B8;
 extern void *D_01B00CB4;
-extern int D_01B00DA4;
+struct Chr;
+extern struct Chr *D_01B00DA4;
 extern float D_01B00DC0[2][4];
 
 extern void func_01B01850(void *, void *, float *, float *);
@@ -17,7 +18,7 @@ int func_01B01B08(void *pool)
     float pos[4];
     float dir[4];
 
-    func_00107428((struct Chr *)D_01B00DA4, 0, 0, (struct Vec4 *)pos);
+    func_00107428(D_01B00DA4, 0, 0, (struct Vec4 *)pos);
     dir[0] = D_01B00DC0[0][0] - D_01B00DC0[1][0];
     dir[1] = D_01B00DC0[0][1] - D_01B00DC0[1][1];
     dir[2] = D_01B00DC0[0][2] - D_01B00DC0[1][2];
