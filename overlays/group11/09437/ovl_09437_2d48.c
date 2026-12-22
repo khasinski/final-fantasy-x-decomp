@@ -62,7 +62,7 @@ extern u8 D_01B0A228[];
 extern Ovl09494Work_09437_2d48 *D_01B0A310;
 
 
-extern int func_01B03630(int);
+extern void *func_01B03630(int);
 extern void func_01B06578(void *, void *);
 
 void func_01B028B8(SubObj_09437_2d48 *o);
