@@ -61,71 +61,47 @@ void func_01B0A900(MsgA900 *a0)
     register ObjA900 *s5 __asm__("$21") = a0->obj; /* DEBT(REG): pin to match ee-gcc register allocation */
     u8 *base;
     u8 *p16E0;
-    u32 state;
-    u32 k21 = 21;
 
     base = s5->f1C;
 
     frame.base = base;
-    __asm__("" :  :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+    /* DEBT(ORDER): keep frame.base store before s5->state load and allow switch root 21 hoisting */
+    __asm__("" : "+m"(frame.base), "+r"(base), "+r"(s5));
     p16E0 = base + 0x16E0;
-    state = s5->state;
-    if (state == k21) {
-        goto case_21; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
-    if (state < 22) {
-        if (state == 10) {
-            goto case_10; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (state < 11) {
-            goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (state == 20) {
-            goto case_20; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
-    } else {
-        if (state == 30) {
-            goto case_30; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (state < 31) {
-            goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (state == 31) {
-            goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        if (state == 10000) {
-            goto case_10000; /* DEBT(GOTO): preserve ee-gcc CFG */
-        }
-        goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
-    }
+    switch (s5->state) {
+    case 0:
+        break;
 
-case_30:
-    s5->f30 = 0;
-    s5->state = 31;
-    goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 30:
+        s5->f30 = 0;
+        s5->state = 31;
+        break;
 
-case_10:
-    *(int *)(p16E0 + 0x20) -= 0x200;
-    *(int *)(p16E0 + 0x24) -= 0x200;
-    goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
+    case 31:
+        break;
 
-case_20:
-    {
-        void **a0_c20 = frame.u.m0;
+    case 10:
+        *(int *)(p16E0 + 0x20) -= 0x200;
+        *(int *)(p16E0 + 0x24) -= 0x200;
+        break;
 
-        *(float *)&frame.u.m0[2] = 0.5f;
-        b = frame.base;
+    case 20:
+        {
+            void **a0_c20 = frame.u.m0;
 
-        frame.u.m0[0] = b;
-        __asm__ volatile("" : "+r"(a0_c20)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        frame.u.m0[1] = 0;
-        func_01B0D5F8(a0_c20);
-    }
-    s5->f34 = 7;
-    s5->state++;
+            *(float *)&frame.u.m0[2] = 0.5f;
+            b = frame.base;
 
-case_21:
+            frame.u.m0[0] = b;
+            __asm__ volatile("" : "+r"(a0_c20)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
+            frame.u.m0[1] = 0;
+            func_01B0D5F8(a0_c20);
+        }
+        s5->f34 = 7;
+        s5->state++;
+        /* fallthrough */
+
+    case 21:
     {
         register u8 *walk __asm__("$6");
         int i;
@@ -255,13 +231,17 @@ case_21:
             s5->state++;
         }
     }
-    goto end_sw; /* DEBT(GOTO): preserve ee-gcc CFG */
+        break;
 
-case_10000:
-    frame.m2[0] = a0->f00;
-    func_01B1A390(frame.m2);
+    case 22:
+        break;
 
-end_sw:
+    case 10000:
+        frame.m2[0] = a0->f00;
+        func_01B1A390(frame.m2);
+        break;
+    }
+
     s5->f2C++;
     s5->f30++;
 }
