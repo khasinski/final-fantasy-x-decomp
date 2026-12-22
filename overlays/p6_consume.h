@@ -24,9 +24,9 @@ static inline void ConsumeRingSegments(EgoConsume *arg)
         } else {
             p->lengths[0] = p->lengths[1] - cnt;
             /* The original stores an offset without adding storage. */
-            p->segments[0] = (u8 *)(cnt * p->stride);
+            p->segments[0] = (u8 *)0 + cnt * p->stride;
             p->lengths[1] = 0;
-            p->segments[1] = (u8 *)((u32)p->segments[0] + p->lengths[0] * p->stride);
+            p->segments[1] = p->segments[0] + p->lengths[0] * p->stride;
         }
     }
 }
