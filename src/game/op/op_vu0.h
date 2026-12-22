@@ -427,10 +427,17 @@ static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const 
 }
 #endif
 
-/* Texture coordinates for a GS packet: *(pkt + 0xC0) = st + (1, 1), st being the pair of floats in the lower half of a
- * 128-bit variable. The third lane is q = 1. */
+/* Texture coordinates for a GS packet: q = (s, t, 1, 0) from st, the pair of floats that op_tex0_texel_to_stq returned.
+ * The original moves the whole register, in which that function left all four lanes. q is a u_long128. */
 #if VU0_ASM
-#define OP_STORE_ST_PLUS_ONE(pkt, st) \
+#define OP_STQ_RESULT(q, st) __asm__ volatile("por %0, $0, %1" : "=r"(q) : "r"(st))
+#else
+#define OP_STQ_RESULT(q, st) ((q) = (u_long128)0x3F800000 << 64 | (u64)(st))
+#endif
+
+/* *(pkt + 0xC0) = q + (1, 1, 0, 0) for such a q */
+#if VU0_ASM
+#define OP_STORE_ST_PLUS_ONE(pkt, q) \
     __asm__ volatile( \
         "lui       $2, 0x3f80\n\t" \
         "pextlw    $2, $2, $2\n\t" \
@@ -438,12 +445,12 @@ static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const 
         "qmtc2.ni  $2, $vf30\n\t" \
         "vadd.xyzw $vf31, $vf31, $vf30\n\t" \
         "sqc2      $vf31, 0xC0(%1)" \
-        : : "r"(st), "r"(pkt) : "$2", "memory")
+        : : "r"(q), "r"(pkt) : "$2", "memory")
 #else
-#define OP_STORE_ST_PLUS_ONE(pkt, st) \
+#define OP_STORE_ST_PLUS_ONE(pkt, q) \
     do { \
-        u_long128 _st = (st); \
-        vu0m_store((pkt) + 0xC0, vu0m_addv(vu0m_load(&_st), vu0m_vec(1.0f, 1.0f, 1.0f, 1.0f), 4)); \
+        u_long128 _stq = (q); \
+        vu0m_store((pkt) + 0xC0, vu0m_addv(vu0m_load(&_stq), vu0m_vec(1.0f, 1.0f, 0.0f, 0.0f), 4)); \
     } while (0)
 #endif
 

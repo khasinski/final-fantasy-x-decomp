@@ -431,7 +431,7 @@ u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a
         __asm__("" : : "r"(k10), "r"(k18), "r"(k28), "r"(k38), "r"(k48), "r"(k50), "r"(k58), "r"(k68), "r"(k78));
         *(u64 *)(pkt + 0x10) = k10;
         *(u64 *)(pkt + 0x18) = k18;
-        MMI_MOVE_Q(q, r);
+        OP_STQ_RESULT(q, r);
         *(u64 *)(pkt + 0x20) = r20;
         k88 = 6;
         *(u64 *)(pkt + 0x28) = k28;

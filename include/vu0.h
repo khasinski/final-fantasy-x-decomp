@@ -1581,13 +1581,6 @@ static inline void vu0_morph_weight(float t)
     do { u_long128 _q = vu0m_expand_u8x4(v); __builtin_memcpy((u8 *)(p) + (off), &_q, 16); } while (0)
 #endif
 
-/* q = the 64-bit value v, q being a 128-bit variable (the upper half is that of v's register, which nobody reads) */
-#if VU0_ASM
-#define MMI_MOVE_Q(q, v) __asm__ volatile("por %0, $0, %1" : "=r"(q) : "r"(v))
-#else
-#define MMI_MOVE_Q(q, v) ((q) = (v))
-#endif
-
 /* m = 4x4 unit matrix; a matrix with s, s, s, 1 on its diagonal; one with v.x, v.y, v.z, 1 */
 #if VU0_ASM
 #define MMI_UNIT_MATRIX(m) \
