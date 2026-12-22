@@ -1,34 +1,29 @@
-#include "common.h"
+#include "p6_node.h"
 #include "vu0.h"
 #include "ovl_resident.h"
 
-typedef struct Ovl09194Node87D0 Ovl09194Node87D0;
+typedef struct EgoLookAng EgoLookAng;
 typedef struct Ovl09194Ctx87D0 Ovl09194Ctx87D0;
 
-typedef struct {
-    u8 pad0[0x1C];
-    void (*update)(Ovl09194Ctx87D0 *);
-} Ovl09194Vtbl87D0;
-
-struct Ovl09194Node87D0 {
-    Ovl09194Vtbl87D0 *vtbl;     /* 0x00 */
+struct EgoLookAng {
+    EgoClass *klass;     /* 0x00 */
     u8 pad4[4];
-    Ovl09194Node87D0 *next;     /* 0x08 */
+    EgoLookAng *next;     /* 0x08 */
     u8 padC[4];
-    Ovl09194Node87D0 *child;    /* 0x10 */
+    EgoLookAng *child;    /* 0x10 */
     u8 *f14;                    /* 0x14 */
     u8 pad18[2];
     u8 tick;                    /* 0x1A */
     u8 pad1B[5];
     float vec20[4];             /* 0x20 */
-    Ovl09194Node87D0 *src0;     /* 0x30 */
-    Ovl09194Node87D0 *src1;     /* 0x34 */
+    EgoLookAng *src0;     /* 0x30 */
+    EgoLookAng *src1;     /* 0x34 */
     s32 ofs[3];                 /* 0x38..0x40 */
     float rate[3];              /* 0x44..0x4C */
 };
 
 struct Ovl09194Ctx87D0 {
-    Ovl09194Node87D0 *node;     /* 0x00 */
+    EgoLookAng *node;     /* 0x00 */
     u8 dirty;                   /* 0x04 */
     u8 tick;                    /* 0x05 */
     u8 pad6[10];
@@ -38,16 +33,16 @@ extern float fn_01b17470(float *v);
 extern float fn_01b16f08(float *v);
 
 void ovl_09194_01b087d0(Ovl09194Ctx87D0 *ctx) {
-    Ovl09194Node87D0 *node = ctx->node;
+    EgoLookAng *node = ctx->node;
 
     if (node->tick == ctx->tick) {
         ctx->dirty = 0;
     } else {
-        Ovl09194Node87D0 *child = node->child;
+        EgoLookAng *child = node->child;
         while (child != node) {
             ctx->node = child;
             child = child->next;
-            ctx->node->vtbl->update(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = node;
         node->tick = ctx->tick;
@@ -59,18 +54,18 @@ void ovl_09194_01b087d0(Ovl09194Ctx87D0 *ctx) {
         s32 ang[3];
         Ovl09194Ctx87D0 c0;
         Ovl09194Ctx87D0 c1;
-        Ovl09194Node87D0 *cur = ctx->node;
+        EgoLookAng *cur = ctx->node;
         s32 *dst = (s32 *)(cur->f14 + 0x20);
         float len;
         s32 i;
 
         c0.node = cur->src0;
         c0.tick = ctx->tick;
-        c0.node->vtbl->update(&c0);
+        c0.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c0);
 
         c1.node = cur->src1;
         c1.tick = ctx->tick;
-        c1.node->vtbl->update(&c1);
+        c1.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c1);
 
         func_002DD038(vec, cur->src0->vec20, cur->src1->vec20);
 

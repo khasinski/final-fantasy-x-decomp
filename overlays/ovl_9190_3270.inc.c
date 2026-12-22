@@ -1,19 +1,14 @@
-#include "common.h"
+#include "p6_node.h"
 
-typedef struct OvlNodeB OvlNodeB;
+typedef struct EgoThCst EgoThCst;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*update)(void *);
-} OvlVtable;
-
-struct OvlNodeB {
-    OvlVtable *vtable;
-    OvlNodeB *prev;
-    OvlNodeB *next;
-    OvlNodeB *tail;
-    OvlNodeB *head;
-    OvlNodeB *parent;
+struct EgoThCst {
+    EgoClass *klass;
+    EgoThCst *prev;
+    EgoThCst *next;
+    EgoThCst *tail;
+    EgoThCst *head;
+    EgoThCst *parent;
     u16 child_count;
     u8 flag1A;
     u8 flag1B;
@@ -21,15 +16,15 @@ struct OvlNodeB {
     float f20[4];
     u8 data30[0x10];
     void *p40;
-    OvlNodeB *p44;
-    OvlNodeB *p48;
-    OvlNodeB *p4C;
+    EgoThCst *p44;
+    EgoThCst *p48;
+    EgoThCst *p4C;
     void *p50;
     u8 flag54;
 };
 
 typedef struct {
-    OvlNodeB *node;
+    EgoThCst *node;
     u8 dirty;
     u8 seq;
     u16 pad06;
@@ -48,7 +43,7 @@ typedef struct {
 } DrawParams;
 
 typedef struct {
-    OvlNodeB *node;
+    EgoThCst *node;
     float *pos;
     float *dir;
     u32 pad0C;
@@ -72,16 +67,16 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
     Vec4A16 dir = { { OVL_9190_DIR_INIT } };
     DrawParams dp;
     float pair[2] = { 1.0f, 1.0833333730697632f };
-    OvlNodeB *self = ctx->node;
+    EgoThCst *self = ctx->node;
 
     if (self->flag1A == ctx->seq) {
         ctx->dirty = 0;
     } else {
-        OvlNodeB *child = self->head;
+        EgoThCst *child = self->head;
         while (child != self) {
             ctx->node = child;
             child = child->next;
-            ctx->node->vtable->update(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = self;
         self->flag1A = ctx->seq;
@@ -89,7 +84,7 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
     }
 
     if (ctx->dirty & 1) {
-        OvlNodeB *n = ctx->node;
+        EgoThCst *n = ctx->node;
         UpdateCtx sub0;
         UpdateCtx sub1;
         UpdateCtx sub2;
@@ -97,15 +92,15 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
 
         sub0.node = n->p44;
         sub0.seq = ctx->seq;
-        sub0.node->vtable->update(&sub0);
+        sub0.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub0);
 
         sub1.node = n->p48;
         sub1.seq = ctx->seq;
-        sub1.node->vtable->update(&sub1);
+        sub1.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub1);
 
         sub2.node = n->p4C;
         sub2.seq = ctx->seq;
-        sub2.node->vtable->update(&sub2);
+        sub2.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub2);
 
 #define OVL_9190_DO_ROT() \
         OVL_9190_ROT_FN(mat, n->p48->f20); \
@@ -121,7 +116,7 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
 
         if (n->flag54 & 1) {
             HelperArg *hp = &h;
-            OvlNodeB *p44;
+            EgoThCst *p44;
             float *pos;
             p44 = n->p44;
             h.node = n;

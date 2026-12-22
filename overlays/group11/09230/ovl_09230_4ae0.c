@@ -1,12 +1,12 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node4AE0 {
-    void *vt;
-    struct Node4AE0 *prev;
-    struct Node4AE0 *next;
-    struct Node4AE0 *tail;
-    struct Node4AE0 *head;
-    struct Node4AE0 *parent;
+typedef struct EgoGoTgt {
+    EgoClass *klass;
+    struct EgoGoTgt *prev;
+    struct EgoGoTgt *next;
+    struct EgoGoTgt *tail;
+    struct EgoGoTgt *head;
+    struct EgoGoTgt *parent;
     u16 count;
     u8 flag1A;
     u8 flag1B;
@@ -23,21 +23,21 @@ typedef struct Node4AE0 {
     int f5C;
     u8 f60;
     u8 f61;
-} Node4AE0;
+} EgoGoTgt;
 
 typedef struct Arg4AE0 {
-    Node4AE0 *node;
-    Node4AE0 *parent;
+    EgoGoTgt *node;
+    EgoGoTgt *parent;
     int f8;
     float fC;
     float f10;
 } Arg4AE0;
 
-extern u8 D_01B02128[];
+extern EgoClass D_01B02128; /* EgoGoTgt */
 
-static inline void init_node(Node4AE0 *n, Node4AE0 *p, void *vt)
+static inline void init_node(EgoGoTgt *n, EgoGoTgt *p, EgoClass *klass)
 {
-    n->vt = vt;
+    n->klass = klass;
     n->flag1A = 0xFF;
     n->head = n;
     n->tail = n;
@@ -59,10 +59,10 @@ static inline void init_node(Node4AE0 *n, Node4AE0 *p, void *vt)
 void func_01B04AE0(Arg4AE0 *a0)
 {
     Arg4AE0 *arg = a0;
-    Node4AE0 *n = arg->node;
-    Node4AE0 *p = arg->parent;
+    EgoGoTgt *n = arg->node;
+    EgoGoTgt *p = arg->parent;
 
-    n->vt = D_01B02128;
+    n->klass = &D_01B02128;
     n->flag1A = 0xFF;
     n->head = n;
     n->tail = n;

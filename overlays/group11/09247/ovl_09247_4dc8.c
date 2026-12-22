@@ -1,36 +1,36 @@
-#include "common.h"
+#include "ego.h"
 
-extern u8 D_01B02020[];
+extern EgoClass D_01B02020; /* EgoChrDraw */
 
-typedef struct Node4DC8 {
-    void *vtable;
-    struct Node4DC8 *next;
-    struct Node4DC8 *prev;
-    struct Node4DC8 *head;
-    struct Node4DC8 *tail;
-    struct Node4DC8 *parent;
+typedef struct EgoChrDraw {
+    EgoClass *klass;
+    struct EgoChrDraw *next;
+    struct EgoChrDraw *prev;
+    struct EgoChrDraw *head;
+    struct EgoChrDraw *tail;
+    struct EgoChrDraw *parent;
     u16 count;
     u8 f1A;
     u8 f1B;
     s32 f1C;
     s32 f20;
     s32 f24;
-} Node4DC8;
+} EgoChrDraw;
 
 typedef struct {
-    Node4DC8 *node;
-    Node4DC8 *parent;
+    EgoChrDraw *node;
+    EgoChrDraw *parent;
     s32 f8;
     s32 fC;
     s32 f10;
 } Arg4DC8_09247_4dc8;
 
 void func_01B04DC8(Arg4DC8_09247_4dc8 *arg) {
-    Node4DC8 *node = arg->node;
-    Node4DC8 *parent = arg->parent;
+    EgoChrDraw *node = arg->node;
+    EgoChrDraw *parent = arg->parent;
     s32 a, b, c;
 
-    node->vtable = D_01B02020;
+    node->klass = &D_01B02020;
     node->f1A = 0xFF;
     node->tail = node;
     node->head = node;

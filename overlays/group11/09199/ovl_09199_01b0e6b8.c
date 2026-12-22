@@ -1,11 +1,6 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 struct CtxE6B8;
-
-typedef struct {
-    u8 pad00[0x1C];
-    void (*update)(struct CtxE6B8 *);
-} VtblE6B8;
 
 typedef struct {
     u8 pad00[0x54];
@@ -23,13 +18,13 @@ typedef struct {
     float f28C;
 } ItemE6B8;
 
-typedef struct NodeE6B8 {
-    VtblE6B8 *vtbl;
-    struct NodeE6B8 *prev;
-    struct NodeE6B8 *next;
-    struct NodeE6B8 *tail;
-    struct NodeE6B8 *head;
-    struct NodeE6B8 *parent;
+typedef struct EgoTgtsView {
+    EgoClass *klass;
+    struct EgoTgtsView *prev;
+    struct EgoTgtsView *next;
+    struct EgoTgtsView *tail;
+    struct EgoTgtsView *head;
+    struct EgoTgtsView *parent;
     u16 child_count;
     u8 flag_1a;
     u8 flag_1b;
@@ -41,17 +36,17 @@ typedef struct NodeE6B8 {
     float gravity;
     u8 pad1718[0xC];
     u8 flags;
-} NodeE6B8;
+} EgoTgtsView;
 
 typedef struct CtxE6B8 {
-    NodeE6B8 *node;
+    EgoTgtsView *node;
     u8 dirty;
     u8 tick;
 } CtxE6B8;
 
 typedef struct {
-    NodeE6B8 *obj;
-    NodeE6B8 *parent;
+    EgoTgtsView *obj;
+    EgoTgtsView *parent;
 } ArgE968;
 
 extern void *g_sym_0904;
@@ -79,16 +74,16 @@ static inline void call_1ab0(void *a, void *b) {
 
 void ovl_09199_01b0e6b8(CtxE6B8 *a0) {
     float pos[4];
-    NodeE6B8 *s2 = a0->node;
+    EgoTgtsView *s2 = a0->node;
 
     if (s2->flag_1a == a0->tick) {
         a0->dirty = 0;
     } else {
-        NodeE6B8 *s0 = s2->head;
+        EgoTgtsView *s0 = s2->head;
         while (s0 != s2) {
             a0->node = s0;
             s0 = s0->next;
-            a0->node->vtbl->update(a0);
+            a0->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
         }
         a0->node = s2;
         s2->flag_1a = a0->tick;
@@ -96,7 +91,7 @@ void ovl_09199_01b0e6b8(CtxE6B8 *a0) {
     }
 
     if (a0->dirty & 1) {
-        NodeE6B8 *o = a0->node;
+        EgoTgtsView *o = a0->node;
         ItemE6B8 *it;
         s32 i;
         if (o->flags & 2) {
@@ -150,8 +145,8 @@ void ovl_09199_01b0e6b8(CtxE6B8 *a0) {
 }
 
 void ovl_09199_01b0e968(ArgE968 *a0) {
-    NodeE6B8 *v0 = a0->obj;
-    NodeE6B8 *a1 = a0->parent;
+    EgoTgtsView *v0 = a0->obj;
+    EgoTgtsView *a1 = a0->parent;
     a1->prev = v0;
     v0->child_count++;
     a1->next = v0->head;

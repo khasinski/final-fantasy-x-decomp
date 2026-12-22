@@ -1,3 +1,4 @@
+#include "ego.h"
 #include "p6_short_visit.h"
 #include "p6_overlay.h"
 
@@ -12,13 +13,13 @@ typedef struct {
     u8 pad2C[4];
     MotionVector_09230_3610 velocity;
     MotionVector_09230_3610 acceleration;
-} MotionNode_09230_3610;
+} EgoSpinVec;
 
 void func_01B03610(EgoShortVisit *arg)
 {
     EgoVisitShortChildren(arg);
     if (arg->done & 1) {
-        MotionNode_09230_3610 *o = (MotionNode_09230_3610 *)arg->cur;
+        EgoSpinVec *o = (EgoSpinVec *)arg->cur;
         o->velocity.x += o->acceleration.x;
         o->velocity.y += o->acceleration.y;
         o->velocity.z += o->acceleration.z;

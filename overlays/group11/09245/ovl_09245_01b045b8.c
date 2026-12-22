@@ -1,15 +1,15 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 #include "ovl_resident.h"
 typedef struct Msg45B8 Msg45B8;
-typedef struct Node45B8 Node45B8;
+typedef struct EgoShake EgoShake;
 
-struct Node45B8 {
-    void **vtable;  /* 0x00 */
+struct EgoShake {
+    EgoClass *klass;  /* 0x00 */
     u8 pad04[0x04]; /* 0x04 */
-    Node45B8 *next; /* 0x08 */
+    EgoShake *next; /* 0x08 */
     u8 pad0C[0x04]; /* 0x0C */
-    Node45B8 *first;/* 0x10 */
+    EgoShake *first;/* 0x10 */
     u8 pad14[0x06]; /* 0x14 */
     u8 tag;         /* 0x1A */
     u8 pad1B;       /* 0x1B */
@@ -22,7 +22,7 @@ struct Node45B8 {
 };
 
 struct Msg45B8 {
-    Node45B8 *node;
+    EgoShake *node;
     u8 flags;
     u8 tag;
 };
@@ -35,16 +35,16 @@ void func_01B045B8(Msg45B8 *a0)
 {
     void *m0;
     void *m1;
-    Node45B8 *node = a0->node;
+    EgoShake *node = a0->node;
 
     if (node->tag == a0->tag) {
         a0->flags = 0;
     } else {
-        Node45B8 *c = node->first;
+        EgoShake *c = node->first;
         while (c != node) {
             a0->node = c;
             c = c->next;
-            ((void (*)(Msg45B8 *))a0->node->vtable[7])(a0);
+            a0->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
         }
         a0->node = node;
         node->tag = a0->tag;

@@ -1,13 +1,8 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 
 typedef struct {
-    u8 pad0[0x1C];
-    void (*unk1C)(void *);
-} Unk8620Vtbl;
-
-typedef struct {
-    Unk8620Vtbl *vtbl;
+    EgoClass *klass;
     u8 pad04[0x9C];
     u8 unkA0[0x40];
 } Unk8620Inner;
@@ -46,6 +41,6 @@ void func_01B18620(register Unk8620Arg *arg0) {
     obj = arg0->unk00;
     sub.unk00 = obj->unk40;
     sub.unk05 = arg0->unk05;
-    sub.unk00->vtbl->unk1C(&sub);
+    sub.unk00->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
     func_002DCE08(obj->unk20, obj->unk40->unkA0, obj->unk30);
 }

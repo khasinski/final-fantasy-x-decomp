@@ -1,14 +1,14 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 
-typedef struct Node11AA0 Node11AA0;
-struct Node11AA0 {
-    void (**vtbl)(void *);    /* 0x00 */
-    Node11AA0 *prev;          /* 0x04 */
-    Node11AA0 *next;          /* 0x08 */
-    Node11AA0 *tail;          /* 0x0C */
-    Node11AA0 *head;          /* 0x10 */
-    Node11AA0 *parent;        /* 0x14 */
+typedef struct EgoThCst EgoThCst;
+struct EgoThCst {
+    EgoClass *klass;    /* 0x00 */
+    EgoThCst *prev;          /* 0x04 */
+    EgoThCst *next;          /* 0x08 */
+    EgoThCst *tail;          /* 0x0C */
+    EgoThCst *head;          /* 0x10 */
+    EgoThCst *parent;        /* 0x14 */
     u16 child_count;          /* 0x18 */
     u8 visit_id;              /* 0x1A */
     u8 pad1B[5];              /* 0x1B */
@@ -23,7 +23,7 @@ struct Node11AA0 {
 };
 
 typedef struct Visit11AA0 {
-    Node11AA0 *node;          /* 0x00 */
+    EgoThCst *node;          /* 0x00 */
     u8 visited;               /* 0x04 */
     u8 visit_id;              /* 0x05 */
 } Visit11AA0;
@@ -62,8 +62,8 @@ extern void func_00282358(void *, void *, float *, void *, void *, unsigned long
 
 static inline void iter_children(Visit11AA0 *it)
 {
-    Node11AA0 *root = it->node;
-    Node11AA0 *n;
+    EgoThCst *root = it->node;
+    EgoThCst *n;
 
     if (root->visit_id == it->visit_id) {
         it->visited = 0;
@@ -73,7 +73,7 @@ static inline void iter_children(Visit11AA0 *it)
     while (n != root) {
         it->node = n;
         n = n->next;
-        it->node->vtbl[7](it);
+        it->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)it);
     }
     it->node = root;
     root->visit_id = it->visit_id;
@@ -92,7 +92,7 @@ void func_01B11AA0(Visit11AA0 *ctx)
     iter_children(ctx);
 
     if (ctx->visited & 1) {
-        Node11AA0 *n = ctx->node;
+        EgoThCst *n = ctx->node;
         {
             Msg11AA0 *hp = &msg;
             if (n->flag54 & 1) {

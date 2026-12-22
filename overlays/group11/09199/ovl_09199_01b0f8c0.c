@@ -1,13 +1,8 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 
-typedef struct NodeF8C0 NodeF8C0;
+typedef struct EgoThCst EgoThCst;
 typedef struct CtxF8C0 CtxF8C0;
-
-typedef struct {
-    u8 pad00[0x1C];
-    void (*update)(CtxF8C0 *);
-} VtableF8C0;
 
 typedef struct {
     float v[4];
@@ -17,12 +12,12 @@ typedef struct {
     float v[2];
 } Vec2F_09199_01b0f8c0;
 
-struct NodeF8C0 {
-    VtableF8C0 *vtable;
+struct EgoThCst {
+    EgoClass *klass;
     u8 pad04[0x04];
-    NodeF8C0 *next;
+    EgoThCst *next;
     u8 pad0C[0x04];
-    NodeF8C0 *child;
+    EgoThCst *child;
     u8 pad14[0x06];
     u8 f1A;
     u8 pad1B[0x05];
@@ -37,7 +32,7 @@ struct NodeF8C0 {
 };
 
 struct CtxF8C0 {
-    NodeF8C0 *obj;
+    EgoThCst *obj;
     u8 f04;
     u8 f05;
 };
@@ -69,8 +64,8 @@ extern void func_00282358(void *, void *, float *, void *, void *, unsigned long
 
 static inline void iter_children(CtxF8C0 *a0)
 {
-    NodeF8C0 *s2 = a0->obj;
-    NodeF8C0 *s0;
+    EgoThCst *s2 = a0->obj;
+    EgoThCst *s0;
 
     if (s2->f1A == a0->f05) {
         a0->f04 = 0;
@@ -80,7 +75,7 @@ static inline void iter_children(CtxF8C0 *a0)
     while (s0 != s2) {
         a0->obj = s0;
         s0 = s0->next;
-        a0->obj->vtable->update(a0);
+        a0->obj->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
     }
     a0->obj = s2;
     s2->f1A = a0->f05;
@@ -99,7 +94,7 @@ void func_01B0F8C0(CtxF8C0 *a0)
     iter_children(a0);
 
     if (a0->f04 & 1) {
-        NodeF8C0 *s0 = a0->obj;
+        EgoThCst *s0 = a0->obj;
         {
             MsgF8C0 *p = &msg;
             if (s0->f54 & 1) {

@@ -1,48 +1,43 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 
-struct SNodeF810;
+struct EgoChrDraw;
 struct SNodeCtxF810;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*update)(struct SNodeCtxF810 *);
-} SNodeVtF810;
-
-typedef struct SNodeF810 {
-    SNodeVtF810 *vtbl;
-    struct SNodeF810 *prev;
-    struct SNodeF810 *next;
-    struct SNodeF810 *last;
-    struct SNodeF810 *first;
-    struct SNodeF810 *parent;
+typedef struct EgoChrDraw {
+    EgoClass *klass;
+    struct EgoChrDraw *prev;
+    struct EgoChrDraw *next;
+    struct EgoChrDraw *last;
+    struct EgoChrDraw *first;
+    struct EgoChrDraw *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
     void *p1C;
-} SNodeF810;
+} EgoChrDraw;
 
 typedef struct {
-    SNodeF810 *node;
-    SNodeF810 *parent;
+    EgoChrDraw *node;
+    EgoChrDraw *parent;
     void *p08;
 } ArgF810;
 
 typedef struct SNodeCtxF810 {
-    SNodeF810 *node;
+    EgoChrDraw *node;
     u8 b04;
     u8 b05;
     u8 pad06[2];
 } SNodeCtxF810;
 
-extern SNodeVtF810 g_vt_f810;
+extern EgoClass g_vt_f810; /* EgoChrDraw */
 
 void func_01B0F810(ArgF810 *a)
 {
-    SNodeF810 *n = a->node;
-    SNodeF810 *p = a->parent;
+    EgoChrDraw *n = a->node;
+    EgoChrDraw *p = a->parent;
 
-    n->vtbl = &g_vt_f810;
+    n->klass = &g_vt_f810;
     n->b1A = 0xFF;
     n->first = n;
     n->last = n;
@@ -68,17 +63,17 @@ void func_01B0F878(void)
 
 void func_01B0F880(SNodeCtxF810 *ctx)
 {
-    SNodeF810 *self = ctx->node;
+    EgoChrDraw *self = ctx->node;
     if (self->b1A == ctx->b05) {
         ctx->b04 = 0;
     } else {
-        SNodeF810 *it = self->first;
+        EgoChrDraw *it = self->first;
         while (it != self) {
             SNodeCtxF810 *arg;
             ctx->node = it;
             arg = ctx;
             it = it->next;
-            ctx->node->vtbl->update(arg);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg);
         }
         ctx->node = self;
         self->b1A = ctx->b05;

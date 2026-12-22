@@ -1,4 +1,4 @@
-    n->vtbl = vtbl;
+    n->klass = klass;
     n->b1A = 0xFF;
     n->tail = n;
     n->head = n;

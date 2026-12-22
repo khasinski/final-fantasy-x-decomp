@@ -1,14 +1,9 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 struct Ctx8540;
 
-typedef struct {
-    u8 pad0[0x1C];
-    void (*update)(struct Ctx8540 *);
-} Vtbl8540;
-
 typedef struct Node8540 {
-    Vtbl8540 *vtbl;
+    EgoClass *klass;
     struct Node8540 *prev;
     struct Node8540 *next;
     struct Node8540 *tail;
@@ -52,7 +47,7 @@ typedef struct {
     void *f0C;
 } Arg8540;
 
-extern Vtbl8540 g_vtbl_8540;
+extern EgoClass g_vtbl_8540; /* EgoLookAng */
 extern void fn_001a7840(void *, s32, void *);
 extern void fn_002dce08(void *, void *, void *);
 
@@ -67,7 +62,7 @@ void ovl_09194_01b08540(Ctx8540 *a0) {
         while (s0 != s2) {
             a0->node = s0;
             s0 = s0->next;
-            a0->node->vtbl->update(a0);
+            a0->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
         }
         a0->node = s2;
         s2->flag_1a = a0->tick;
@@ -82,7 +77,7 @@ void ovl_09194_01b08540(Ctx8540 *a0) {
             } else if (s0->f240 != 0) {
                 sub.node = s0->f240;
                 sub.tick = a0->tick;
-                sub.node->vtbl->update(&sub);
+                sub.node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
                 fn_001a7840(s0->f260, 0, s0->f240->f20);
             }
         } else {
@@ -156,7 +151,7 @@ void ovl_09194_01b08738(Arg8540 *a0) {
         n->f51 = 0;
         n->f34 = f0C;
         n->f38 = 0;
-        a0->obj->vtbl = &g_vtbl_8540;
+        a0->obj->klass = &g_vtbl_8540;
     }
 }
 

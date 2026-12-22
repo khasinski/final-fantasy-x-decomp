@@ -1,12 +1,12 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node3580 {
-    void *vt;
-    struct Node3580 *prev;
-    struct Node3580 *next;
-    struct Node3580 *tail;
-    struct Node3580 *head;
-    struct Node3580 *parent;
+typedef struct EgoSpinVec {
+    EgoClass *klass;
+    struct EgoSpinVec *prev;
+    struct EgoSpinVec *next;
+    struct EgoSpinVec *tail;
+    struct EgoSpinVec *head;
+    struct EgoSpinVec *parent;
     u16 count;
     u8 flag1A;
     u8 flag1B;
@@ -14,19 +14,19 @@ typedef struct Node3580 {
     int f20, f24, f28, f2C;
     int f30, f34, f38, f3C;
     int f40, f44;
-} Node3580;
+} EgoSpinVec;
 
 typedef struct Arg3580 {
-    Node3580 *node;
-    Node3580 *parent;
+    EgoSpinVec *node;
+    EgoSpinVec *parent;
 } Arg3580;
 
-extern u8 D_01B02098[];
+extern EgoClass D_01B02098; /* EgoSpinVec */
 
 void func_01B03580(Arg3580 *a0)
 {
-    Node3580 *n = a0->node;
-    Node3580 *p = a0->parent;
+    EgoSpinVec *n = a0->node;
+    EgoSpinVec *p = a0->parent;
 
     n->flag1A = 0xFF;
     n->head = n;
@@ -44,7 +44,7 @@ void func_01B03580(Arg3580 *a0)
         p->head = n;
         p->count += 1;
     }
-    a0->node->vt = D_01B02098;
+    a0->node->klass = &D_01B02098;
     n->f44 = 0;
     n->f40 = 0;
     n->f3C = 0;

@@ -1,7 +1,7 @@
-#include "common.h"
+#include "ego.h"
 
 typedef struct NodeB390 {
-    void *vtbl;
+    EgoClass *klass;
     struct NodeB390 *prev;
     struct NodeB390 *next;
     struct NodeB390 *tail;

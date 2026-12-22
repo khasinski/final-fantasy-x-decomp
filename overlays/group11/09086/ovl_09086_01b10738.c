@@ -1,16 +1,11 @@
-#include "common.h"
+#include "p6_node.h"
 #include "ovl_resident.h"
 
 typedef struct Msg10738 Msg10738;
 typedef struct Node10738 Node10738;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*fn1C)(Msg10738 *);
-} Vtable10738;
-
 struct Node10738 {
-    Vtable10738 *vtable;
+    EgoClass *klass;
     u8 pad04[0x1C];
     u8 v20[0x10];
     Node10738 *p30;
@@ -39,10 +34,10 @@ void func_01B10738(register Msg10738 *s0)
         n = s0->node;
         m.tag = s0->tag;
         m.node = n->p30;
-        m.node->vtable->fn1C(&m);
+        m.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m);
 
         m.node = n->p34;
-        m.node->vtable->fn1C(&m);
+        m.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m);
 
         func_002DD020(n->v20, (u8 *)n->p30 + 0x20, (u8 *)n->p34 + 0x20);
     }

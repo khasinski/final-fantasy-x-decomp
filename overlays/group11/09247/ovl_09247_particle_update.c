@@ -1,3 +1,4 @@
+#include "p6_short_visit.h"
 #include "particle_node.h"
 #include "vu0.h"
 
@@ -29,7 +30,7 @@ void func_01B04280(Update *ctx)
         while (child != o) {
             ctx->node = child;
             child = child->prev;
-            ctx->node->vt->update(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)ctx);
         }
         ctx->node = o;
         o->tick = ctx->tick;

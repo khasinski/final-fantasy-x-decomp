@@ -1,15 +1,11 @@
+#include "p6_node.h"
 #include "vu0.h"
 
 typedef float Vector[4];
 typedef struct Node_09230_target_motion Node_09230_target_motion;
 typedef struct Update_09230_target_motion Update_09230_target_motion;
-typedef struct {
-    void *unused[7];
-    void (*update)(Update_09230_target_motion *);
-} Methods_09230_target_motion;
-
 struct Node_09230_target_motion {
-    Methods_09230_target_motion *methods;
+    EgoClass *klass;
     Node_09230_target_motion *prev, *next, *tail, *head, *parent;
     u16 count;
     u8 stamp, flags;
@@ -32,7 +28,7 @@ typedef struct {
     int index;
     u8 mode;
     u8 finished;
-} Motion_09230_target_motion;
+} EgoGoTgt;
 
 typedef struct {
     Node_09230_target_motion *source;
@@ -87,7 +83,7 @@ void func_01B04B98(Update_09230_target_motion *ctx)
         while (child != self) {
             ctx->node = child;
             child = child->next;
-            ctx->node->methods->update(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = self;
         self->stamp = ctx->stamp;
@@ -95,10 +91,10 @@ void func_01B04B98(Update_09230_target_motion *ctx)
     }
 
     if (ctx->dirty & 1) {
-        Motion_09230_target_motion *m = (Motion_09230_target_motion *)ctx->node;
+        EgoGoTgt *m = (EgoGoTgt *)ctx->node;
         sub.node = m->source;
         sub.stamp = ctx->stamp;
-        sub.node->methods->update(&sub);
+        sub.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub);
         switch (m->mode) {
         case 0:
             args.basic.source = m->source;

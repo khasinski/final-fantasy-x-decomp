@@ -1,31 +1,31 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node_09196 {
-    void *vtbl;
-    struct Node_09196 *prev;
-    struct Node_09196 *next;
-    struct Node_09196 *head;
-    struct Node_09196 *tail;
-    struct Node_09196 *parent;
+typedef struct EgoDttTail {
+    EgoClass *klass;
+    struct EgoDttTail *prev;
+    struct EgoDttTail *next;
+    struct EgoDttTail *head;
+    struct EgoDttTail *tail;
+    struct EgoDttTail *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
     void *p1C;
-} Node_09196;
+} EgoDttTail;
 
 typedef struct {
-    Node_09196 *n;
-    Node_09196 *p;
+    EgoDttTail *n;
+    EgoDttTail *p;
     void *p1C;
 } ArgB6D8;
 
-extern u8 D_01B05D90[];
+extern EgoClass D_01B05D90; /* EgoDttTail */
 
 void func_01B0B6D8(ArgB6D8 *a)
 {
-    Node_09196 *n = a->n;
-    Node_09196 *p = a->p;
-    n->vtbl = D_01B05D90;
+    EgoDttTail *n = a->n;
+    EgoDttTail *p = a->p;
+    n->klass = &D_01B05D90;
     n->b1A = 0xFF;
     n->tail = n;
     n->head = n;
