@@ -105,11 +105,14 @@ def rodata_objs():
     return "\n".join(out)
 
 
+# C_RODATA has the original D_ labels: use the names that tools/apply_names.py gave them.
+APPLIED = {c[1]: c[2] for c in (l.rstrip("\n").split("\t") for l in open("config/names_applied.tsv")) if len(c) > 2}
+
 open("config/SCES_504.90.link.ld", "w").write(
     open("config/SCES_504.90.link.ld.in").read().replace("@TEXT_OBJS@", text_objs)
     .replace("@RODATA_OBJS@", rodata_objs())
     .replace("@LIT4_OBJS@", lit4_objs()) + "\n" + "\n".join(
-        f"{symbol} = {literal['address'] + offset:#x};"
+        f"{APPLIED.get(symbol, symbol)} = {literal['address'] + offset:#x};"
         for literal in C_RODATA.values() for symbol, offset in literal["symbols"].items()))
 
 # per-file compiler flag overrides: "<unit> <flags...>" (a few objects were built with other options)
