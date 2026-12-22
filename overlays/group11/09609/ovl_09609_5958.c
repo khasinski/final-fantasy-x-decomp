@@ -8,7 +8,7 @@ extern void func_01B069A8(void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern float func_01B0AF68(void *, void *);
+extern float vec3_distance(void *, void *);
 
 void func_01B05958(EffectScript *arg0) {
     EffectVec v0;
@@ -65,7 +65,7 @@ void func_01B05958(EffectScript *arg0) {
     }
 
     vec3_dir_to_pitch_yaw(&obj->angles, p260, p270);
-    obj->remaining = (s32)(func_01B0AF68(p260, p270) / 10.0f) + 1;
+    obj->remaining = (s32)(vec3_distance(p260, p270) / 10.0f) + 1;
     if (obj->remaining < 0) {
         obj->remaining = 1;
     }

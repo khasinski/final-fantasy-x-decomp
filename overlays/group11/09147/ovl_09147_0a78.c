@@ -6,7 +6,7 @@ extern float g_ovl_f2;
 extern void effect_task_run_group(int);
 extern void MsScreenOffset(float, float);
 
-int ovl_09147_0a78(void)
+int effect_run_camera_tasks(void)
 {
     g_ovl_f2 = 0.0f;
     g_ovl_f1 = 0.0f;

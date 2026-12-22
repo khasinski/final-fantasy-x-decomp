@@ -9,7 +9,7 @@ extern const P8MotCmd g_data_0618[];
 extern P8Motion g_data_6338;
 extern u8 g_data_6490[];
 extern void *g_ptr_6864;
-extern void g_fn_0a70(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_caster_face_target(int, int, int);
@@ -31,6 +31,6 @@ void ovl_09398_0e28(P8Task *t)
 
     r = effect_motion_seq_update(&g_data_6338);
     if (particle_mgr_update(g_data_6490, g_ptr_6864) == 1 && g_flag_6484 == 1 && r == 1) {
-        SetTaskCountdown(t, 3, g_fn_0a70);
+        SetTaskCountdown(t, 3, effect_task_terminate_after_delay);
     }
 }

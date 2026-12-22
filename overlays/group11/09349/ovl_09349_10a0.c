@@ -15,7 +15,7 @@ extern int g_ovl_69d8;
 extern u8 g_ovl_mgr[];
 extern void *g_ovl_ptr_7014;
 
-extern void fn_ovl_0b30(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_vibrate_stream_play(void *, int, int);
@@ -40,7 +40,7 @@ void ovl_09349_10a0(P8Task *task)
     r = effect_motion_seq_update(&g_ovl_6588);
     if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_7014) == 1 && (g_ovl_694c & 0x8000) && r == 1) {
         task->arg.value = 3;
-        task->top->fn = fn_ovl_0b30;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 

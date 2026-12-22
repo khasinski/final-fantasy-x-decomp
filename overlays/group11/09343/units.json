@@ -21,7 +21,7 @@
       "particle_mgr_init": "0x01B039A8",
       "particle_mgr_start": "0x01B03A80",
       "vec3_dir_to_pitch_yaw": "0x01B047B0",
-      "fn_ovl_4958": "0x01B04958",
+      "vec3_distance": "0x01B04958",
       "fn_ovl_4e08": "0x01B04E08",
       "fn_ovl_4f58": "0x01B04F58",
       "fn_ovl_5190": "0x01B05190",

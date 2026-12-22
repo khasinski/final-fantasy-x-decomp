@@ -16,7 +16,7 @@ extern ShapeDrawWork D_01B007A0;
 
 void effect_copy_screen_camera_mtx(float a[4][4], float b[4][4]);
 
-void func_01B054F0(EffectMotObj *obj, float mtx[4][4], int count)
+void shape_draw_object_list(EffectMotObj *obj, float mtx[4][4], int count)
 {
     float m[4][4] __attribute__((aligned(16)));
     float rot[4][4] __attribute__((aligned(16)));

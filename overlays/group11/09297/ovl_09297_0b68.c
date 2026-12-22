@@ -37,7 +37,7 @@ extern int particle_mgr_update(P8PppMgr *, void *);
 extern void effect_motion_seq_end(P8Motion *, int);
 extern void effect_target_set_visible_appear(int, int);
 extern void ovl_5330(void);
-extern void ovl_0b48(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
@@ -93,7 +93,7 @@ void ovl_09297_0cf8(P8Task *task)
         effect_motion_seq_end(&g_7440.motion, 1);
         effect_target_set_visible_appear(-1, 0);
         ovl_5330();
-        SetTaskCountdown(task, 3, ovl_0b48);
+        SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
 }
 

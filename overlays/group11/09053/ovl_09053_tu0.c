@@ -14,7 +14,7 @@ int func_01B00988(void);
 int func_01B009B0(int a);
 void func_01B009D8(void);
 void effect_targets_init_battle(void);
-void func_01B02E60(void *a, int b, int c);
+void effect_tex_clut_cue_range(void *a, int b, int c);
 void effect_clear_blur_and_offset(void);
 void effect_save_screen_color(void);
 void effect_restore_screen_color(void);
@@ -36,7 +36,7 @@ int func_01B007D8(int eff_id)
     op_vram_clear(0x3400, 0x800);
     res = D_01B0B670;
     op_oef2_set2(res);
-    func_01B02E60(res, 0, 1000);
+    effect_tex_clut_cue_range(res, 0, 1000);
     effect_sound_cue_range(res, 0, 1000);
     D_01B05B54 = 0;
     return 0;

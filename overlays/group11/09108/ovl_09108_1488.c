@@ -10,7 +10,7 @@ extern void func_01B017D8(void);
 extern void effect_apply_damage(int, int);
 extern void func_01B016B8(void);
 extern void func_01B01670(void);
-extern void func_01B004B0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09108_1488(P8Task *t)
 {
@@ -44,8 +44,8 @@ void ovl_09108_1488(P8Task *t)
     if (done == 1 && D_01B05484 >= 101) {
         if (D_01B0548C == 1) {
             func_01B01670();
-            func_01B02D30(0, 0);
+            effect_target_set_draw_en_effect(0, 0);
         }
-        SetTaskCountdown(t, 3, func_01B004B0);
+        SetTaskCountdown(t, 3, effect_task_terminate_after_delay);
     }
 }

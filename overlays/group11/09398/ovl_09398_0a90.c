@@ -36,7 +36,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
-extern float func_01B04DA0(P8Vec *, P8Vec *);
+extern float vec3_distance(P8Vec *, P8Vec *);
 extern void func_01B05900(P8CharacterPath *, int, P8Vec *, float, float, float, int);
 extern void func_01B05C28(void *, int);
 extern void func_01B061C0(P8SoundFollower *, void *, void *, int);
@@ -64,7 +64,7 @@ int ovl_09398_0a90(void)
     effect_target_get_pos(-1, &v0, 0);
     effect_target_get_btl_pos(-1, &v1);
     v1.v.y = v0.v.y;
-    s0 = (s32)(func_01B04DA0(&v0, &v1) / 5.0f);
+    s0 = (s32)(vec3_distance(&v0, &v1) / 5.0f);
     o6360 = &D_01B06360;
     func_01B05900(o6360, -1, &v1, 0.2f, 1.1f, 1.0f, s0);
     o6360->motion.done = 1;

@@ -31,7 +31,7 @@
       "effect_task_enqueue": "0x01B05360",
       "particle_mgr_init": "0x01B05420",
       "particle_mgr_update": "0x01B055D8",
-      "func_01B06880": "0x01B06880",
+      "shape_draw_work_reset": "0x01B06880",
       "func_01B08A88": "0x01B08A88",
       "func_01B08AA8": "0x01B08AA8",
       "func_01B08BA8": "0x01B08BA8",
@@ -51,7 +51,7 @@
       "D_01B00718": "0x01B00718",
       "D_01B09248": "0x01B09248",
       "effect_target_get_handle": "0x01B02A20",
-      "func_01B03D28": "0x01B03D28"
+      "effect_target_set_weight": "0x01B03D28"
     }
   },
   {
@@ -72,8 +72,8 @@
       "effect_get_map_center": "0x01B03F98",
       "effect_targets_pick_weighted_hits": "0x01B03FC8",
       "curve_blend_5pt": "0x01B06070",
-      "func_01B06410": "0x01B06410",
-      "func_01B068C0": "0x01B068C0",
+      "vec3_distance_xz": "0x01B06410",
+      "shape_player_init": "0x01B068C0",
       "func_01B08C40": "0x01B08C40"
     }
   },
@@ -200,7 +200,7 @@
       "effect_target_get_pos": "0x01B02BD8",
       "effect_target_get_model_id": "0x01B03050",
       "effect_get_map_center": "0x01B03F98",
-      "func_01B06410": "0x01B06410"
+      "vec3_distance_xz": "0x01B06410"
     }
   },
   {
@@ -266,7 +266,7 @@
       "effect_get_map_center": "0x01B03F98",
       "vec3_dir_to_pitch_yaw": "0x01B06228",
       "vec3_add_rotated_offset": "0x01B06330",
-      "func_01B06410": "0x01B06410",
+      "vec3_distance_xz": "0x01B06410",
       "angle_unwrap_signed": "0x01B06500"
     }
   },
@@ -286,7 +286,7 @@
       "effect_target_get_pos": "0x01B02BD8",
       "effect_motion_seq_init": "0x01B045C0",
       "vec3_add_rotated_offset": "0x01B06330",
-      "func_01B06410": "0x01B06410"
+      "vec3_distance_xz": "0x01B06410"
     }
   }
 ]

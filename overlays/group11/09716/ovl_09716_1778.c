@@ -9,7 +9,7 @@ struct Chr;
 extern u16 Ch_TextureGetNbClut(struct Chr *chr);
 extern u8 *Ch_ClutGetPtr(void *, int);
 extern void *Ch_TextureGetClutPtr(struct Chr *chr, int i, s32 *out);
-extern void func_01B03380(int, int);
+extern void effect_target_set_calc_norm(int, int);
 
 void func_01B01778(void)
 {
@@ -29,7 +29,7 @@ void func_01B01778(void)
     }
 
     Ch_ClutDispose(s2);
-    func_01B03380(-1, 0);
+    effect_target_set_calc_norm(-1, 0);
 }
 
 void func_01B01858(void)
@@ -41,5 +41,5 @@ void func_01B01858(void)
     op_mdc_all_make_delhide(D_01B07ED4, s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
-    func_01B03380(-1, 1);
+    effect_target_set_calc_norm(-1, 1);
 }

@@ -37,7 +37,7 @@ void func_01B01740(void)
 
     if (r3 == 1 && r1 == 1 && r2 == 1 && r0 == 1) {
         int i;
-        func_01B03468(-1, 0);
+        effect_target_set_calc_norm(-1, 0);
         for (i = 0; i < D_01B00510.count; i++) {
             effect_target_set_org_mtx(i, 0);
         }

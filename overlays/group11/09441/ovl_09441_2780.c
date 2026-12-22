@@ -93,7 +93,7 @@ void func_01B02780(void) {
             track->delay = rnd + 50;
             track->flags |= 3;
             track++;
-            func_01B04390(i, -1);
+            effect_target_set_shadow(i, -1);
         } else {
             object = &base->followers[i];
             if (D_01B093BC != 0) {

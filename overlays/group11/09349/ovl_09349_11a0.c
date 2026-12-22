@@ -12,7 +12,7 @@ typedef struct {
 extern u8 g_ovl_mgr[];
 
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void fn_ovl_53d8(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *fn_ovl_6078(void);
 
 void ovl_09349_11a0(Ovl09349Obj_11a0 *obj)
@@ -25,7 +25,7 @@ void ovl_09349_11a0(Ovl09349Obj_11a0 *obj)
         if (part == 0) {
             break;
         }
-        fn_ovl_53d8(&part->animation, *particle_mgr_get_shape_anim(g_ovl_mgr, 3));
+        shape_player_init(&part->animation, *particle_mgr_get_shape_anim(g_ovl_mgr, 3));
         MMI_COPY_VEC_A3(part, pos);
         part->pos[0] += op_random(4.0f);
         part->pos[1] += op_random(4.0f);

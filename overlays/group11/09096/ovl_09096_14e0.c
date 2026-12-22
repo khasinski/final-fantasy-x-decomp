@@ -11,7 +11,7 @@ extern void effect_apply_damage(int, int);
 extern void func_01B01778(void);
 extern int MsVoiceStatus(void);
 extern void func_01B01730(void);
-extern void func_01B004C8(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09096_14e0(P8Task *t)
 {
@@ -47,9 +47,9 @@ void ovl_09096_14e0(P8Task *t)
         if (D_01B0554C == 1 && MsVoiceStatus() == 0) {
             if (D_01B05550 == 1) {
                 func_01B01730();
-                func_01B02DF0(0, 0);
+                effect_target_set_draw_en_effect(0, 0);
             }
-            SetTaskCountdown(t, 3, func_01B004C8);
+            SetTaskCountdown(t, 3, effect_task_terminate_after_delay);
         }
     }
 }

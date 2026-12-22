@@ -20,7 +20,7 @@ void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
 void effect_targets_get_center_pos(void *a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
-float func_01B0AC98(void *a0, void *a1);
+float vec3_distance(void *a0, void *a1);
 void func_01B066E8(void);
 void *func_01B06578(void);
 float op_random(float f);
@@ -173,7 +173,7 @@ void func_01B05DC0(void)
         }
         vec3_add_rotated_offset(v2, sub->end, v3);
         vec3_dir_to_pitch_yaw(sub->rotation, sub->start, sub->end);
-        sub->remaining = (s32)(func_01B0AC98(sub->start, sub->end) / 10.0f);
+        sub->remaining = (s32)(vec3_distance(sub->start, sub->end) / 10.0f);
         if (sub->remaining < 0) {
             sub->remaining = 1;
         }

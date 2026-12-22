@@ -6,7 +6,7 @@ extern void *D_01B10300;
 
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
-extern void func_01B09E60(int, int);
+extern void effect_target_set_calc_norm(int, int);
 
 void func_01B060C8(void)
 {
@@ -16,5 +16,5 @@ void func_01B060C8(void)
     op_mdc_all_make_delhide(D_01B10300, h, 1, 0);
     Ch_TextureSetImageBase(h, -1, -1);
     Ch_TextureSetClutBase(h, -1, -1);
-    func_01B09E60(0, 1);
+    effect_target_set_calc_norm(0, 1);
 }

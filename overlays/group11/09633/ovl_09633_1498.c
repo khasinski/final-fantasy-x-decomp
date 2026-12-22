@@ -95,7 +95,7 @@ extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B096A8(void *, s32);
-extern void func_01B06F90(void);
+extern void shape_draw_work_reset(void);
 extern s32 func_01B091B8(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B077B8(void);
@@ -110,11 +110,11 @@ extern void effect_target_set_visible(s32, s32);
 extern void func_01B07640(s32);
 extern EffectCamera *func_01B07970(s32);
 extern void *effect_target_get_handle(s32);
-extern void func_01B04930(s32);
+extern void effect_chr_dispose_with_mgrp(s32);
 extern void effect_set_map_render(s32);
 extern void func_01B07780(void);
-extern void func_01B04880(s32);
-extern void *func_01B048F0(s32);
+extern void effect_chr_load_start(s32);
+extern void *effect_chr_alloc_with_mgrp(s32);
 extern void mtx_scale_xyz(void *, float);
 extern void effect_target_set_org_mtx_scale(s32, float);
 extern void func_01B09470(void *, s32, s32, float, float);
@@ -175,7 +175,7 @@ void ovl_09633_1638(P8Task *a0)
     Work9633 *w = D_01B0A270;
     s32 r;
 
-    func_01B06F90();
+    shape_draw_work_reset();
     D_01B011A4 = D_01B0A274;
     r = func_01B091B8(&D_01B0A130);
     func_01B091B8(&D_01B0A190);
@@ -275,18 +275,18 @@ void ovl_09633_19f0(void)
     Ch_Dispose(effect_target_get_handle(3));
     Ch_Dispose(effect_target_get_handle(4));
     Ch_Dispose(effect_target_get_handle(5));
-    func_01B04930(0x301A);
-    func_01B04930(0x301B);
-    func_01B04930(0x301C);
+    effect_chr_dispose_with_mgrp(0x301A);
+    effect_chr_dispose_with_mgrp(0x301B);
+    effect_chr_dispose_with_mgrp(0x301C);
     effect_set_map_render(1);
     func_01B07780();
 }
 
 void ovl_09633_1a58(void)
 {
-    func_01B04880(0x301A);
-    func_01B04880(0x301B);
-    func_01B04880(0x301C);
+    effect_chr_load_start(0x301A);
+    effect_chr_load_start(0x301B);
+    effect_chr_load_start(0x301C);
 }
 
 void ovl_09633_1a80(void)
@@ -295,17 +295,17 @@ void ovl_09633_1a80(void)
     ObjF98 *f98 = &D_01B00F98;
     void *p;
 
-    p = func_01B048F0(0x301A);
+    p = effect_chr_alloc_with_mgrp(0x301A);
     f98->pC4 = p;
     f98->b17 = 0x20;
     Ch_EnClip(p, 0);
 
-    p = func_01B048F0(0x301B);
+    p = effect_chr_alloc_with_mgrp(0x301B);
     f98->pC8 = p;
     f98->b18 = 0x21;
     Ch_EnClip(p, 0);
 
-    p = func_01B048F0(0x301C);
+    p = effect_chr_alloc_with_mgrp(0x301C);
     f98->pCC = p;
     f98->b19 = 0x22;
     Ch_EnClip(p, 0);

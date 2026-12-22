@@ -64,7 +64,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int particle_mgr_update(P8PppMgr *, void *);
 extern void vec3_add_rotated_offset(Vec4 *, Vec4 *, Vec4 *);
-extern void func_01B05470(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B05B20(int);
 extern void func_01B05C98(void);
 extern EffectCamera *func_01B05E50(int);
@@ -109,7 +109,7 @@ void ovl_09640_0ee0(P8Task *a0)
     Work09640_09640_0db0 *s1 = D_01B08940;
     int s0;
 
-    func_01B05470();
+    shape_draw_work_reset();
     D_01B00AA4 = D_01B08944;
     s0 = func_01B07698(&D_01B08840);
     func_01B07698(&D_01B088A0);

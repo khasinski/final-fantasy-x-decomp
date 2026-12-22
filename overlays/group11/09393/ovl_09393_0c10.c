@@ -29,8 +29,8 @@ extern u8 D_01B93700[];
 void func_01B00DB8(void *a0);
 void func_01B00EB8(void);
 void func_01B00F20(void);
-void func_01B03238(int id);
-int func_01B03268(int id);
+void effect_chr_load_start(int id);
+int effect_chr_load_poll(int id);
 void effect_set_map_color_mod(int a0);
 u8 *effect_task_alloc(void *fn);
 void effect_task_enqueue(void *p);
@@ -39,12 +39,12 @@ void func_01B074A0(EffectScript *, EffectScriptWord *);
 
 void func_01B00C10(void)
 {
-    func_01B03238(0x10AF);
+    effect_chr_load_start(0x10AF);
 }
 
 int func_01B00C18(void)
 {
-    return func_01B03268(0x10AF) == 1;
+    return effect_chr_load_poll(0x10AF) == 1;
 }
 
 int func_01B00C40(void)

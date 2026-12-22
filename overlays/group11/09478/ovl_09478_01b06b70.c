@@ -27,7 +27,7 @@ extern struct Oef2Hdr D_01B167A0;
 
 extern void func_01B06B60(float *out);
 extern AnimatedParticleSlot *func_01B0F728(void);
-extern void func_01B0CFB8(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
 extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, void *a3);
 extern void func_01B0F2A0(void *a0, s32 a1);
@@ -76,7 +76,7 @@ void ovl_09478_01b06b70(Emitter6B70 *em)
         if (p == 0) {
             break;
         }
-        func_01B0CFB8(&p->animation, op_oef2_a_get(&D_01B167A0, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&D_01B167A0, 9, 0));
         COPY_VEC(p->pos, base);
         p->pos[0] += op_random(2.0f);
         p->pos[2] += op_random(2.0f);

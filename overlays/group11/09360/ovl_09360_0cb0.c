@@ -19,7 +19,7 @@ extern EffectScriptWord D_01B00698[];
 extern const P8MotCmd D_01B00760[];
 extern int D_01B007B8[];
 extern u8 *D_01B009C4;
-extern void D_01B00C90(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern int D_01B08310;
 extern EffectScript D_01B08318;
 extern P8Motion D_01B08378;
@@ -45,7 +45,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B07D68(void *, int);
-extern void func_01B05650(void);
+extern void shape_draw_work_reset(void);
 extern int func_01B07878(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
@@ -136,7 +136,7 @@ void func_01B01008(P8Task *task)
 {
     Obj9360 *s0 = D_01B0839C;
 
-    func_01B05650();
+    shape_draw_work_reset();
     D_01B009C4 = D_01B08398;
     s0->w124 = func_01B07878(&D_01B08318);
     s0->w120 = effect_motion_seq_update(&D_01B08378);
@@ -148,6 +148,6 @@ void func_01B01068(P8Task *a0)
 
     if (particle_mgr_update(&D_01B083A0, D_01B08644) == 1 && s0->w120 == 1 && s0->w124 == 1) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B00C90;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }

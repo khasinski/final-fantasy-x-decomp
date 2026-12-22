@@ -82,7 +82,7 @@
     "functions": 1,
     "discovered_code_bytes": 148,
     "syms": {
-      "fn_ovl_09e0": "0x01B009E0",
+      "effect_task_terminate_after_delay": "0x01B009E0",
       "effect_motion_seq_update": "0x01B030C8",
       "particle_mgr_update": "0x01B04028",
       "g_ovl_6108": "0x01B06108",
@@ -104,7 +104,7 @@
     "discovered_code_bytes": 560,
     "syms": {
       "particle_mgr_get_shape_anim": "0x01B044D8",
-      "fn_ovl_5310": "0x01B05310",
+      "shape_player_init": "0x01B05310",
       "fn_ovl_5d30": "0x01B05D30",
       "func_001ACED8": "0x001ACED8",
       "func_002B3DB0": "0x002B3DB0",

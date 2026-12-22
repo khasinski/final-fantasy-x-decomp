@@ -49,7 +49,7 @@
       "effect_target_get_handle": "0x01B03790",
       "effect_copy_screen_camera_mtx": "0x01B05018",
       "effect_target_set_texture_base": "0x01B052D8",
-      "func_01B07630": "0x01B07630"
+      "shape_player_init": "0x01B07630"
     }
   },
   {
@@ -232,8 +232,8 @@
       "effect_target_bindeff_on": "0x01B044A0",
       "effect_target_set_visible": "0x01B04610",
       "effect_target_set_visible_appear": "0x01B046B0",
-      "func_01B049B0": "0x01B049B0",
-      "func_01B049E0": "0x01B049E0",
+      "effect_target_set_shadow": "0x01B049B0",
+      "effect_target_set_draw_en_effect": "0x01B049E0",
       "effect_target_set_transparent": "0x01B04B28",
       "effect_target_set_org_mtx": "0x01B04BB8",
       "effect_target_make_scale_rot_mtx": "0x01B05138",
@@ -245,7 +245,7 @@
       "effect_task_enqueue": "0x01B060D0",
       "particle_mgr_init": "0x01B06190",
       "particle_mgr_update": "0x01B06348",
-      "func_01B075F0": "0x01B075F0",
+      "shape_draw_work_reset": "0x01B075F0",
       "func_01B07CA0": "0x01B07CA0",
       "func_01B07DE0": "0x01B07DE0",
       "func_01B07E18": "0x01B07E18",

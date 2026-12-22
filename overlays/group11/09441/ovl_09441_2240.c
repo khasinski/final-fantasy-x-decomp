@@ -4,7 +4,7 @@
 
 
 extern float effect_target_get_ground_y(s32);
-extern float func_01B06B20(float *, void *);
+extern float vec3_distance(float *, void *);
 
 void func_01B02240(void) {
     float v0[4];
@@ -25,7 +25,7 @@ void func_01B02240(void) {
         p->position[1] = v0[1];
         dy = (op_random(5.0f) + 300.0f + (v0[1] - h)) / 499.0f;
         v0[1] = base->center[1];
-        p->startRadius = func_01B06B20(v0, base->center);
+        p->startRadius = vec3_distance(v0, base->center);
         p->endRadius = 80.0f;
         vec3_dir_to_pitch_yaw(v1, base->center, v0);
 
@@ -52,8 +52,8 @@ void func_01B02240(void) {
 
         if (effect_target_can_jump(i) == 1) {
             effect_target_set_org_mtx(i, p->matrix);
-            func_01B04390(i, 0);
-            func_01B04448(i, 0);
+            effect_target_set_shadow(i, 0);
+            effect_target_play_foot_se(i, 0);
         }
     }
 

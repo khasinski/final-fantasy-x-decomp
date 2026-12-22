@@ -36,7 +36,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern float func_01B05530(float *, float *);
+extern float vec3_distance(float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void func_01B060D8(void *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
@@ -84,7 +84,7 @@ int func_01B00950(void)
     for (i = 0; i < n; i++) {
         float d;
         effect_target_get_pos(i, v1, 0);
-        d = func_01B05530(v0, v1);
+        d = vec3_distance(v0, v1);
         if (maxDist < d) {
             maxDist = d;
         }

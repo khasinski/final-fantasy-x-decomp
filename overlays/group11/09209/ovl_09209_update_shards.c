@@ -4,7 +4,7 @@
 #define DRAW_SHARD func_01B015B0
 #define SET_TIMER effect_apply_damage
 #define GET_MATERIAL particle_mgr_get_shape_anim
-#define INIT_MATERIAL func_01B08A10
+#define INIT_MATERIAL shape_player_init
 #define ALLOC_PARTICLE func_01B0B288
 #define SHARD_WORK D_01B0BD58
 #define SHARD_RESOURCES D_01B123A0

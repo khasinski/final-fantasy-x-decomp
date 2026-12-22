@@ -107,7 +107,7 @@ void effect_task_free(void *);
 void effect_task_enqueue(P8Task *);
 void particle_mgr_init(void *, void *, void *, s32);
 s32 particle_mgr_update(void *, void *);
-void func_01B07908(void);
+void shape_draw_work_reset(void);
 void func_01B07FB8(s32);
 void func_01B08130(void);
 EffectCamera *func_01B082E8(s32);
@@ -166,7 +166,7 @@ void func_01B018F8(P8Task *a0)
     Ovl09555Work *w = D_01B0ABE8;
     s32 ret;
 
-    func_01B07908();
+    shape_draw_work_reset();
     D_01B01464 = D_01B0ABEC;
     ret = func_01B09B30(&D_01B0AAA8);
     func_01B09B30(&D_01B0AB08);

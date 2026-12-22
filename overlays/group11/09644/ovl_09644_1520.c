@@ -13,12 +13,12 @@ typedef struct {
 extern OvlA90 D_01B00A90;
 
 extern void effect_target_set_hide_effect(int, int);
-extern void *func_01B03408(int);
+extern void *effect_chr_alloc_with_mgrp(int);
 
 void ovl_09644_1520(void)
 {
     OvlA90 *s0 = &D_01B00A90;
-    void *v0 = func_01B03408(0x3016);
+    void *v0 = effect_chr_alloc_with_mgrp(0x3016);
 
     s0->pC4 = v0;
     s0->b16 = 0x20;

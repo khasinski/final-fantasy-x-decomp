@@ -7,7 +7,7 @@ extern char D_01B0B6F0[];
 
 void func_01B01768(int, const char *, int);
 float curve_blend_5pt(float, float, float, float, float, float);
-float func_01B01B00(float, float *, int, int);
+float float_table_sample_smooth(float, float *, int, int);
 
 void func_01B04338(CameraDepth *a0, float *a1);
 void func_01B043B8(CameraDepth *a0, float *a1);
@@ -37,7 +37,7 @@ void func_01B04338(CameraDepth *a0, float *a1) {
     float *p = a0->values;
     if (--a0->remaining != 0) {
         a0->phase += a0->step;
-        *a1 = func_01B01B00(a0->phase, p, a0->count, 1);
+        *a1 = float_table_sample_smooth(a0->phase, p, a0->count, 1);
     } else {
         a0->mode = 0;
         p += a0->count - 1;
@@ -56,7 +56,7 @@ void func_01B043B8(CameraDepth *a0, float *a1) {
         if (t >= (float)a0->count) {
             t = (float)a0->count - 1e-6;
         }
-        *a1 = func_01B01B00(t, p, a0->count, 1);
+        *a1 = float_table_sample_smooth(t, p, a0->count, 1);
     } else {
         a0->mode = 0;
         p += a0->count - 1;

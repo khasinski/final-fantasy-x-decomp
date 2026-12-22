@@ -7,7 +7,7 @@ extern char g_ovl_mgr[];
 extern void *g_ovl_ptr_5974;
 extern char g_ovl_res[];
 
-extern void fn_ovl_09c8(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_vibrate_stream_play(void *, int, int);
 extern int particle_mgr_update(void *, void *);
@@ -32,6 +32,6 @@ void ovl_09193_0d98(P8Task *t) {
     r1 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_5974);
     if (r1 == 1 && r0 == 1) {
         t->arg.value = 3;
-        t->top->fn = fn_ovl_09c8;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

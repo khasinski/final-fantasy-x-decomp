@@ -15,11 +15,11 @@ extern void D_01B02F58(P8Task *);
 
 extern void effect_target_get_pos(s32 a0, float *a1, s32 a2);
 extern float effect_target_get_ground_y(s32 a0);
-extern float func_01B099F0(float *a0, float *a1);
+extern float vec3_distance(float *a0, float *a1);
 extern void vec3_dir_to_pitch_yaw(float *dst, float *a1, float *a2);
 extern float effect_target_get_yaw(s32 a0);
 extern void effect_target_set_org_mtx(s32 a0, float (*m)[4]);
-extern void func_01B07318(s32 a0, s32 a1);
+extern void effect_target_play_foot_se(s32 a0, s32 a1);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_target_make_scale_rot_mtx(s32 a0, void *a1, float *a2);
@@ -51,7 +51,7 @@ void func_01B033B8(void)
         r = op_random(5.0f);
         v = (r + 130.0f + (v00[1] - h)) / 59.0f;
         v00[1] = g->ground[1];
-        dist = func_01B099F0(v00, g->ground);
+        dist = vec3_distance(v00, g->ground);
         if (dist > max_dist) {
             max_dist = dist;
         }
@@ -81,7 +81,7 @@ void func_01B033B8(void)
         e->mode = 1;
         e->finished = 0;
         effect_target_set_org_mtx(i, (float (*)[4])e->matrix);
-        func_01B07318(i, 0);
+        effect_target_play_foot_se(i, 0);
     }
 
     if (max_dist > 35.0f) {

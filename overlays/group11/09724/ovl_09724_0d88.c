@@ -5,7 +5,7 @@
 extern int g_ovl_52fc;
 extern u8 g_ovl_mgr[];
 
-extern void fn_ovl_09d0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern int particle_mgr_update(void *, void *);
 extern void fn_ovl_4758(void *);
 
@@ -26,6 +26,6 @@ void ovl_09724_0d88(P8Task *task)
     fn_ovl_4758(g_ovl_ptr_5310);
     if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_7964) == 1 && g_ovl_52fc <= 0) {
         task->arg.value = 3;
-        task->top->fn = fn_ovl_09d0;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

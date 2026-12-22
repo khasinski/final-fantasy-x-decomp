@@ -2,7 +2,7 @@
 
 /* F3 TU rank 16: target visibility / draw helpers. */
 
-void func_01B025F0(int visible)
+void effect_set_other_allies_visible(int visible)
 {
     u8 *list;
     int n;
@@ -22,14 +22,14 @@ void func_01B025F0(int visible)
     }
 }
 
-void func_01B026A8(int visible)
+void effect_set_opponents_visible(int visible)
 {
     u8 *list;
     int n;
     int i;
 
     if (effect_target_is_party(-1) == 0) {
-        func_01B02798(visible);
+        effect_set_party_visible(visible);
         return;
     }
     list = MsGetBattleList(11, &n);
@@ -38,7 +38,7 @@ void func_01B026A8(int visible)
     }
 }
 
-void func_01B02738(void)
+void effect_hide_opponents_if_allowed(void)
 {
     int v = MsGetBattleScene();
     int *p;
@@ -48,10 +48,10 @@ void func_01B02738(void)
             return;
         }
     }
-    func_01B026A8(0);
+    effect_set_opponents_visible(0);
 }
 
-void func_01B02798(int visible)
+void effect_set_party_visible(int visible)
 {
     u8 *list;
     int n;
@@ -63,17 +63,17 @@ void func_01B02798(int visible)
     }
 }
 
-int func_01B02810(int idx, int a1, int a2)
+int effect_target_set_model_hide(int idx, int a1, int a2)
 {
     return Ch_ModelSetHide(effect_target_get_handle(idx), a1, a2);
 }
 
-void func_01B02850(int idx, int a1)
+void effect_target_set_shadow(int idx, int a1)
 {
     MsSetChrShadow(effect_target_get_chr_id(idx), a1);
 }
 
-void func_01B02880(int idx, int a1)
+void effect_target_set_draw_en_effect(int idx, int a1)
 {
     void *h = effect_target_get_handle(idx);
 
@@ -85,17 +85,17 @@ void func_01B02880(int idx, int a1)
     }
 }
 
-int func_01B028D8(int idx, int a1)
+int effect_target_set_calc_norm(int idx, int a1)
 {
     return Ch_SetCalcNorm(effect_target_get_handle(idx), a1);
 }
 
-void func_01B02908(int idx, int a1)
+void effect_target_play_foot_se(int idx, int a1)
 {
     MsChrSEfoot(effect_target_get_chr_id(idx), a1);
 }
 
-void func_01B02938(int idx, int a1)
+void effect_target_set_weight(int idx, int a1)
 {
     MsSetBtlChrWeight(effect_target_get_chr_id(idx), a1);
 }

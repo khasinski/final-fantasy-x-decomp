@@ -12,8 +12,8 @@ extern void effect_target_set_move_flag(int, int);
 extern int effect_targets_pick_weighted_hits(u8 *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern float curve_blend_5pt(float, float, float, float, float, float);
-extern float func_01B06228(float *, float *);
-extern void func_01B06718(ShapePlayer *, ShapeAnimation *);
+extern float vec3_distance(float *, float *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08A98(void);
 
 int func_01B01C88(TargetMotion_09492 *sub)
@@ -21,7 +21,7 @@ int func_01B01C88(TargetMotion_09492 *sub)
     float pos[4];
 
     effect_target_get_pos(-1, pos, 0);
-    return func_01B06228(pos, sub->waypoint) < 30.0f;
+    return vec3_distance(pos, sub->waypoint) < 30.0f;
 }
 
 int func_01B01CE0(TargetMotion_09492 *sub)
@@ -29,7 +29,7 @@ int func_01B01CE0(TargetMotion_09492 *sub)
     float pos[4];
 
     effect_target_get_pos(-1, pos, 0);
-    return func_01B06228(pos, sub->destination) < 30.0f;
+    return vec3_distance(pos, sub->destination) < 30.0f;
 }
 
 void func_01B01D38(void)
@@ -57,7 +57,7 @@ void func_01B01DA8(float *pos)
     if (w->motion.limitRadius == 1) {
         float center[4];
         effect_get_map_center(center);
-        if (func_01B06268(center, pos) >= 98.0f) {
+        if (vec3_distance_xz(center, pos) >= 98.0f) {
             return;
         }
     }
@@ -99,7 +99,7 @@ void func_01B01ED0(void)
         if (p == 0) {
             break;
         }
-        func_01B06718(&p->animation, tex);
+        shape_player_init(&p->animation, tex);
         p->pos[0] = pos[0] + op_random(5.0f);
         p->pos[1] = pos[1];
         p->pos[2] = pos[2] + op_random(5.0f);

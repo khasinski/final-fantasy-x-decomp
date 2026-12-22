@@ -32,7 +32,7 @@ extern void func_01B01E38(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B07588(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B07DB0(void);
 extern int func_01B097B0(EffectScript *);
 
@@ -41,7 +41,7 @@ void func_01B01B98(void *a0)
     Ovl09650State *s = D_01B0A478;
     int r;
 
-    func_01B07588();
+    shape_draw_work_reset();
     D_01B00B74 = D_01B0A480;
     r = func_01B097B0(&D_01B0A398);
     func_01B097B0(&D_01B0A3F8);

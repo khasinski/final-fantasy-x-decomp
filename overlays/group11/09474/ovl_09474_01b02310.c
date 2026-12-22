@@ -50,7 +50,7 @@ extern struct Oef2Hdr D_01B0FA30;
 extern void func_01B016B0(float, int);
 extern void func_01B022D8(void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B07498(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B09D10(void);
 
 void func_01B02310(Ovl09474Obj *a0) {
@@ -68,7 +68,7 @@ void func_01B02310(Ovl09474Obj *a0) {
         return;
     }
     t = op_oef2_a_get(&D_01B0FA30, 9, 0);
-    func_01B07498(&p->animation, t);
+    shape_player_init(&p->animation, t);
     copy_vec(p->pos, a0->pos);
     p->velocity[0] = op_random(0.03f);
     p->velocity[1] = op_random(0.04f) + 0.1f;

@@ -118,13 +118,13 @@ extern void func_01B08818(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B08E48(void *, int);
-extern void func_01B06610(void);
+extern void shape_draw_work_reset(void);
 extern int func_01B08838(EffectScript *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void particle_mgr_free_all(void *);
 extern AnimatedParticleSlot *func_01B08EE0(void);
-extern void func_01B06650(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
@@ -175,7 +175,7 @@ void ovl_09717_1b60(P8Task *a0)
     Ovl09717Work *w;
 
     w = g_ovl_998c;
-    func_01B06610();
+    shape_draw_work_reset();
     g_ovl_1754 = g_ovl_9990;
     func_01B08838(&g_ovl_98d0);
     if (func_01B08838(&g_ovl_9930)) {
@@ -211,7 +211,7 @@ void ovl_09717_1c70(void)
 
     p = func_01B08EE0();
     if (p != 0) {
-        func_01B06650(&p->animation, op_oef2_a_get(&g_ovl_f140, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(&g_ovl_f140, 9, 0));
         effect_target_get_bone_pos(-1, 10, 0, p);
         p->pos[0] += op_random(2.0f);
         p->pos[2] += op_random(2.0f);

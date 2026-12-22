@@ -55,7 +55,7 @@
     "functions": 1,
     "discovered_code_bytes": 236,
     "syms": {
-      "fn_ovl_09d0": "0x01B009D0",
+      "effect_task_terminate_after_delay": "0x01B009D0",
       "particle_mgr_update": "0x01B03D50",
       "fn_ovl_4758": "0x01B04758",
       "g_ovl_52fc": "0x01B052FC",

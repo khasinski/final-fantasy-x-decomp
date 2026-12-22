@@ -1,20 +1,20 @@
 #include "effect_script.h"
 #include "p8_types.h"
 
-void func_01B06BD8(u32 a, u32 b, u32 c);
-void func_01B06BE8(void);
+void effect_tex_clut_cue_range(u32 a, u32 b, u32 c);
+void effect_tex_clut_cue_poll(void);
 void particle_mgr_free(u32 a, u32 b);
 void effect_target_set_visible(s32 a, u32 b);
 
 EffectScriptWord *func_01B0AB70(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B06BD8(pc[1].value, pc[2].half[0], pc[2].half[1]);
+    effect_tex_clut_cue_range(pc[1].value, pc[2].half[0], pc[2].half[1]);
     return pc + 3;
 }
 
 EffectScriptWord *func_01B0ABA8(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B06BE8();
+    effect_tex_clut_cue_poll();
     return pc + 1;
 }
 

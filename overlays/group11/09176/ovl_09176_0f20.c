@@ -49,7 +49,7 @@ void ovl_09176_0f20(BeamWork *work)
             if (part == 0) {
                 break;
             }
-            fn_ovl_5488(&part->animation, op_oef2_a_get(&g_ovl_res, 9, 0));
+            shape_player_init(&part->animation, op_oef2_a_get(&g_ovl_res, 9, 0));
             if ((i & 3) == 0) {
                 delay++;
             }

@@ -10,7 +10,7 @@ void effect_targets_init_battle(void);
 void effect_save_screen_color(void);
 void effect_task_pool_init(void);
 void effect_list_pool_init(void);
-void func_01B04E28(void *a0, int a1, int a2);
+void effect_tex_clut_cue_range(void *a0, int a1, int a2);
 void effect_sound_cue_range(void *a0, int a1, int a2);
 void effect_sound_stream_cue(void *a0, int a1, int a2);
 
@@ -23,7 +23,7 @@ int func_01B011B0(u32 a0)
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(D_01B0FA30);
-    func_01B04E28(D_01B0FA30, 0, 0x12);
+    effect_tex_clut_cue_range(D_01B0FA30, 0, 0x12);
     effect_sound_cue_range(D_01B0FA30, 0, 0x3E8);
     op_oef2_set2(D_01BDDF90);
     effect_sound_cue_range(D_01BDDF90, 0, 0x3E8);

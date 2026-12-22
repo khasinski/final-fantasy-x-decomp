@@ -29,7 +29,7 @@ extern int g_510[];
 
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 extern AnimatedParticleSlot *ovl_7308(void);
-extern void ovl_4f88(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, void *, void *);
 
 P8PObj *ovl_09732_0c90(int idx)
@@ -58,7 +58,7 @@ void ovl_09732_0d20(void)
     if (p == 0) {
         return;
     }
-    ovl_4f88(&p->animation, op_oef2_a_get(&g_res_data, 9, 0));
+    shape_player_init(&p->animation, op_oef2_a_get(&g_res_data, 9, 0));
     tmp[0] = op_random(2.0f) * 1000.0f;
     tmp[1] = op_random(1.0f) * 1000.0f;
     tmp[2] = op_random(1.0f) * 1000.0f;

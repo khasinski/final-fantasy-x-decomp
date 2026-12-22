@@ -24,6 +24,6 @@ extern void g_ovl_dat_4680(P8PObj *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern struct ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern AnimatedParticleSlot *fn_ovl_5e10(void);
-extern void fn_ovl_5488(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 #endif

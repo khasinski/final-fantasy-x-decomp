@@ -11,7 +11,7 @@ extern void func_01B069A8(float *);
 extern void func_01B069F0(void);
 extern void effect_target_get_pos(s32, float *, s32);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern float func_01B0AF68(float *, float *);
+extern float vec3_distance(float *, float *);
 
 void func_01B04790(void) {
     float pos[4];
@@ -29,7 +29,7 @@ void func_01B04790(void) {
         MMI_COPY_VEC_A3(item->start, pos);
         effect_target_get_pos(id, item->end, 4);
         vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
-        item->remaining = (s32)(func_01B0AF68(item->start, item->end) / 6.0f);
+        item->remaining = (s32)(vec3_distance(item->start, item->end) / 6.0f);
         if (item->remaining < 0) {
             item->remaining = 1;
         }

@@ -5,7 +5,7 @@
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
 void effect_task_free(P8Task *task);
 void vec3_dir_to_pitch_yaw(EffectVec *rot, EffectVec *from, EffectVec *to);
-void func_01B04F68(Flight *s, float m[4][4], int a2);
+void shape_draw_object_list(Flight *s, float m[4][4], int a2);
 void func_01B051A8(AnimatedTrail *p, float m[4][4], EffectVec *pos);
 
 void func_01B05AB8(P8Task *task);
@@ -67,7 +67,7 @@ void func_01B05AB8(P8Task *task)
             m[2][2] = 1.0f;
             m[1][1] = 1.0f;
             m[0][0] = 1.0f;
-            func_01B04F68(s, m, 1);
+            shape_draw_object_list(s, m, 1);
         }
     } else {
         MMI_COPY_VEC_A3(&s->pos, target);

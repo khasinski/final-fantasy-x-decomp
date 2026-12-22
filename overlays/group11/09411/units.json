@@ -326,7 +326,7 @@
     ],
     "syms": {
       "g_ovl_res": "0x01B0D740",
-      "fn_ovl_52d0": "0x01B052D0",
+      "shape_player_init": "0x01B052D0",
       "fn_ovl_7650": "0x01B07650"
     }
   }

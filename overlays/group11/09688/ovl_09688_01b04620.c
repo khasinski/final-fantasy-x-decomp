@@ -32,7 +32,7 @@ void func_01B04620(void *a0)
         copy_vec(ent->start, v00);
         effect_target_get_pos(target, ent->end, 4);
         vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
-        frames = (s32)(func_01B0AC98(ent->start, ent->end) / 6.0f);
+        frames = (s32)(vec3_distance(ent->start, ent->end) / 6.0f);
         ent->remaining = frames;
         if (frames < 0) {
             ent->remaining = 1;

@@ -5,7 +5,7 @@
 
 extern u8 D_01B00EE8[];
 
-extern void *func_01B0A378(int);
+extern void *effect_chr_alloc_with_mgrp(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void func_01B060C8(void);
 extern void effect_target_set_hide_effect(int, int);
@@ -17,7 +17,7 @@ void func_01B06800(void)
     u8 *s2 = s0 + 0xC20;
     void *r;
 
-    r = func_01B0A378(0x3018);
+    r = effect_chr_alloc_with_mgrp(0x3018);
     s1[0x14] = 0x20;
     *(void **)(s1 + 0xC4) = r;
     Ch_EnClip(r, 0);

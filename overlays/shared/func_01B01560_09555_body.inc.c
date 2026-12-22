@@ -5,7 +5,7 @@
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(D_01B10320);
-    func_01B052D8(D_01B10320, 0, 1000);
+    effect_tex_clut_cue_range(D_01B10320, 0, 1000);
     effect_sound_cue_range(D_01B10320, 0, 1000);
     op_oef2_set2(D_01BEC260);
     effect_sound_cue_range(D_01BEC260, 0, 1000);

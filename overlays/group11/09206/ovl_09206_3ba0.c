@@ -8,9 +8,9 @@ extern u8 D_01B0C828[];
 extern s32 effect_target_get_weapon_handle(s32, s32);
 extern void effect_target_set_effect_level(s32, s32);
 extern void effect_target_set_visible(s32, s32);
-extern void func_01B06420(s32);
+extern void effect_set_opponents_visible(s32);
 extern void effect_target_set_org_mtx(s32, s32);
-extern void func_01B06BA8(s32);
+extern void effect_chr_dispose_with_mgrp(s32);
 extern void effect_motion_seq_end(void *, s32);
 extern void func_01B099F8(void);
 
@@ -20,17 +20,17 @@ void func_01B03BA0(void)
 
     Ch_Dispose(effect_target_get_handle(1));
     Ch_Dispose(effect_target_get_handle(2));
-    func_01B06BA8(0x3011);
-    func_01B06BA8(0x3013);
+    effect_chr_dispose_with_mgrp(0x3011);
+    effect_chr_dispose_with_mgrp(0x3013);
     effect_target_set_org_mtx(0, 0);
     effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(D_01B0C808, 0);
     effect_motion_seq_end(D_01B0C828, 0);
     effect_target_set_visible(0, 1);
     effect_target_set_visible(-1, 1);
-    func_01B06650(-1, 0);
+    effect_target_set_calc_norm(-1, 0);
     effect_target_set_effect_level(-1, 1);
-    func_01B06420(1);
+    effect_set_opponents_visible(1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     Sg_Blur(0);

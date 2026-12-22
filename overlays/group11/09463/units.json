@@ -33,7 +33,7 @@
       "g_data_6450": "0x01B06450",
       "g_data_6638": "0x01B06638",
       "g_flags_6500": "0x01B06500",
-      "g_fn_0960": "0x01B00960",
+      "effect_task_terminate_after_delay": "0x01B00960",
       "g_ptr_67b4": "0x01B067B4",
       "g_timer_6630": "0x01B06630",
       "g_val_661c": "0x01B0661C"
@@ -60,7 +60,7 @@
       "func_002EFD78": "0x002EFD78",
       "effect_target_get_bone_pos": "0x01B018D0",
       "effect_task_free": "0x01B03A70",
-      "func_01B05118": "0x01B05118",
+      "shape_player_init": "0x01B05118",
       "func_01B05F38": "0x01B05F38"
     },
     "cflags": [
@@ -109,7 +109,7 @@
       "particle_mgr_start": "0x01B03D50",
       "vec3_dir_to_pitch_yaw": "0x01B04A80",
       "vec3_add_rotated_offset": "0x01B04B88",
-      "func_01B04C28": "0x01B04C28",
+      "vec3_distance": "0x01B04C28",
       "func_01B05788": "0x01B05788",
       "func_01B05AB0": "0x01B05AB0",
       "func_01B05C68": "0x01B05C68",

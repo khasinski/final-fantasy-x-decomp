@@ -58,7 +58,7 @@
       "vec3_add_rotated_offset": "0x01B05010",
       "particle_mgr_start": "0x01B041D8",
       "effect_target_set_gravity": "0x01B023B0",
-      "ovl_50f0": "0x01B050F0",
+      "vec3_distance_xz": "0x01B050F0",
       "ovl_fade": "0x01B07390",
       "curve_blend_5pt": "0x01B04D50",
       "bezier_eval_quad": "0x01B04CC0",

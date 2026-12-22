@@ -9,7 +9,7 @@ extern int g_ovl_cnt;
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
 extern void fn_ovl_1c80(int, int);
-extern void fn_ovl_next(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09296_0aa8(P8Task *t)
 {
@@ -18,6 +18,6 @@ void ovl_09296_0aa8(P8Task *t)
     if (b == 1 && a == 1) {
         fn_ovl_1c80(-1, 0);
         t->arg.value = 3;
-        t->top->fn = fn_ovl_next;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

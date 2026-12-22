@@ -44,7 +44,7 @@ void func_01B02160(void);
 void func_01B021A8(void);
 float effect_target_get_yaw(int a0);
 void effect_target_get_pos(int a0, float *a1, int a2);
-void func_01B03840(int a0, int a1);
+void effect_target_set_draw_en_effect(int a0, int a1);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void effect_set_map_color_mod(int a0);
 P8Task *effect_task_alloc(P8TaskFn);
@@ -115,7 +115,7 @@ int func_01B018A0(void)
     p->offset.v.z -= 7.0f;
 
     func_01B021A8();
-    func_01B03840(-1, 1);
+    effect_target_set_draw_en_effect(-1, 1);
     func_01B02160();
 
     D_01B08168 = 0;

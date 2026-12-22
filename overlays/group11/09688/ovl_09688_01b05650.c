@@ -62,7 +62,7 @@ void func_01B05650(EffectScript *a0)
     }
 
     vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
-    frames = (s32)(func_01B0AC98(ent->start, ent->end) / 10.0f) + 1;
+    frames = (s32)(vec3_distance(ent->start, ent->end) / 10.0f) + 1;
     ent->remaining = frames;
     if (frames < 0) {
         ent->remaining = 1;

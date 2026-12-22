@@ -8,7 +8,7 @@ extern MotionPath9295 g_73d0[];
 extern int g_88b4;
 extern u8 g_84d8[];
 extern u16 g_6dc0;
-extern void fn_0920(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int particle_mgr_update(void *, int);
 extern void effect_target_set_org_mtx(int, int);
@@ -40,7 +40,7 @@ void ovl_09295_0e50(P8Task *task)
             effect_target_set_visible(i, 0);
         }
         task->arg.value = 3;
-        task->top->fn = fn_0920;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 

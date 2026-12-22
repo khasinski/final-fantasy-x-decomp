@@ -28,7 +28,7 @@
       "effect_task_alloc": "0x01B03860",
       "effect_task_enqueue": "0x01B03A28",
       "ovl_7270": "0x01B07270",
-      "ovl_4f48": "0x01B04F48",
+      "shape_draw_work_reset": "0x01B04F48",
       "ovl_7170": "0x01B07170",
       "ovl_0c88": "0x01B00C88",
       "effect_task_free": "0x01B038E0",
@@ -55,7 +55,7 @@
       "g_510": "0x01B00510",
       "particle_mgr_start": "0x01B03BC0",
       "ovl_7308": "0x01B07308",
-      "ovl_4f88": "0x01B04F88",
+      "shape_player_init": "0x01B04F88",
       "effect_target_get_bone_pos": "0x01B01740"
     },
     "cflags": [

@@ -8,7 +8,7 @@ typedef struct {
 } Ovl09608Mgr;
 
 extern s32 D_01B00040[];
-extern void D_01B008B8(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B04568[];
 extern s32 D_01B045C8[];
 extern Ovl09608Mgr D_01B045D8;
@@ -36,6 +36,6 @@ void ovl_09608_0c60(P8Task *a0)
     if (particle_mgr_update(&D_01B045D8, D_01B04AE4) == 1 && r0 == 1 && r1 == 1 && r2 == 1 &&
         D_01B045C8[0] <= 0 && D_01B045C8[1] <= 0 && D_01B045C8[2] <= 0) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B008B8;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }

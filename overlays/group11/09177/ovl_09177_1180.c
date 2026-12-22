@@ -59,7 +59,7 @@ void ovl_09177_1180(P8Task *task)
             if (part == 0) {
                 break;
             }
-            fn_ovl_5488(&part->animation, op_oef2_a_get(&g_ovl_res, 9, 1));
+            shape_player_init(&part->animation, op_oef2_a_get(&g_ovl_res, 9, 1));
             sceVu0CopyVector(part->pos, pos);
             part->velocity[0] = (frnd() - 1.5f) * 0.5f;
             part->velocity[1] = (frnd() - 1.0f) * 0.4f;

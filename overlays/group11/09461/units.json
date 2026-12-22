@@ -46,7 +46,7 @@
       "particle_mgr_init": "0x01B04580",
       "particle_mgr_start": "0x01B04658",
       "vec3_dir_to_pitch_yaw": "0x01B05388",
-      "func_01B05530": "0x01B05530",
+      "vec3_distance": "0x01B05530",
       "func_01B060D8": "0x01B060D8"
     }
   },
@@ -60,7 +60,7 @@
     "functions": 1,
     "discovered_code_bytes": 160,
     "syms": {
-      "D_01B00930": "0x01B00930",
+      "effect_task_terminate_after_delay": "0x01B00930",
       "D_01B06328": "0x01B06328",
       "D_01B06D3C": "0x01B06D3C",
       "D_01B06D74": "0x01B06D74",
@@ -91,7 +91,7 @@
       "effect_target_get_yaw": "0x01B01C10",
       "effect_target_get_bone_pos": "0x01B021D8",
       "particle_mgr_get_shape_anim": "0x01B04BE8",
-      "func_1B05A20": "0x01B05A20"
+      "shape_player_init": "0x01B05A20"
     }
   },
   {

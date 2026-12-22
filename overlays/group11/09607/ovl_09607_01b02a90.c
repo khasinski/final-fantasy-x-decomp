@@ -10,7 +10,7 @@ float effect_target_get_ground_y(int a0);
 void effect_target_get_bone_pos(int a0, int a1, int a2, float *a3);
 void effect_task_free(P8Task *a0);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
-void func_01B086B8(ShapePlayer *, ShapeAnimation *);
+void shape_player_init(ShapePlayer *, ShapeAnimation *);
 AnimatedParticleSlot *func_01B0B1C8(void);
 
 static inline void copy_vec(void *dst, void *src)
@@ -35,7 +35,7 @@ void func_01B02A90(void)
         if (p == 0) {
             break;
         }
-        func_01B086B8(&p->animation, *particle_mgr_get_shape_anim(D_01B0BB70, 5));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BB70, 5));
         copy_vec(p->pos, w->origin);
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
@@ -96,7 +96,7 @@ void func_01B02CE0(P8Task *a0)
         if (p == 0) {
             break;
         }
-        func_01B086B8(&p->animation, *particle_mgr_get_shape_anim(D_01B0BB70, 9));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BB70, 9));
         copy_vec(p->pos, *vp);
         p->pos[0] += op_random(1.0f);
         p->pos[1] = y - 1.0f;

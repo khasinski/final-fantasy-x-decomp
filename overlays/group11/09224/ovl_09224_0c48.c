@@ -16,7 +16,7 @@ void ovl_09224_0c48(Flight *flight)
         if (p == 0) {
             break;
         }
-        func_01B04F48(&p->animation, *particle_mgr_get_shape_anim(&D_01B06078, 1));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&D_01B06078, 1));
         sceVu0CopyVector(&p->pos.x, &flight->pos);
         p->pos.x += op_random(1.0f);
         p->pos.y += op_random(1.0f);

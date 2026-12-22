@@ -10,7 +10,7 @@ extern EffectScript D_01B0BC78;
 extern EffectScript D_01B0BCD8;
 extern P8Motion D_01B0BD38;
 
-extern void func_01B089D0(void);
+extern void shape_draw_work_reset(void);
 extern int func_01B0ABF8(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B091F8(void);
@@ -22,7 +22,7 @@ void func_01B02090(void *a0)
     u8 *s1 = D_01B0BD58;
     int r;
 
-    func_01B089D0();
+    shape_draw_work_reset();
     D_01B01054 = D_01B0BD60;
     r = func_01B0ABF8(&D_01B0BC78);
     func_01B0ABF8(&D_01B0BCD8);

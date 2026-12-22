@@ -7,7 +7,7 @@
 extern u8 D_01B00040[];
 extern u8 D_01B00568[];
 extern u8 D_01B00580[];
-extern void D_01B009C0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern u8 effect_apply_damage_all[];
 extern ColorTrack D_01B05780;
 extern ParticleShake D_01B05820;
@@ -164,7 +164,7 @@ void ovl_09207_0e30(P8Task *a0)
     }
     if (particle_mgr_update(&D_01B05CC8, D_01B06304) == 1) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B009C0;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 

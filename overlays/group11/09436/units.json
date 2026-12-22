@@ -124,7 +124,7 @@
       "effect_target_get_pos": "0x01B02C28",
       "effect_target_get_width": "0x01B02F98",
       "vec3_add_rotated_offset": "0x01B06380",
-      "func_01B06420": "0x01B06420"
+      "vec3_distance": "0x01B06420"
     }
   },
   {
@@ -165,7 +165,7 @@
       "func_01B01150": "0x01B01150",
       "effect_motion_seq_update": "0x01B046C8",
       "effect_task_free": "0x01B05268",
-      "func_01B068D0": "0x01B068D0",
+      "shape_draw_work_reset": "0x01B068D0",
       "func_01B08AF8": "0x01B08AF8"
     }
   },
@@ -186,7 +186,7 @@
       "effect_targets_get_center_pos": "0x01B03270",
       "vec3_dir_to_pitch_yaw": "0x01B06278",
       "vec3_add_rotated_offset": "0x01B06380",
-      "func_01B06420": "0x01B06420"
+      "vec3_distance": "0x01B06420"
     }
   },
   {
@@ -203,7 +203,7 @@
       "D_01B09358": "0x01B09358",
       "effect_target_get_pos": "0x01B02C28",
       "vec3_dir_to_pitch_yaw": "0x01B06278",
-      "func_01B06420": "0x01B06420"
+      "vec3_distance": "0x01B06420"
     }
   },
   {
@@ -322,7 +322,7 @@
     "syms": {
       "D_01B09358": "0x01B09358",
       "effect_target_get_opt_pos": "0x01B03128",
-      "func_01B06420": "0x01B06420"
+      "vec3_distance": "0x01B06420"
     }
   },
   {

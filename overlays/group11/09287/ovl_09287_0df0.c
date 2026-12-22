@@ -10,7 +10,7 @@ extern u8 D_01B069F8[];
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
 extern ShapeParticle *func_01B05AB0(void);
 extern void **particle_mgr_get_shape_anim(void *, s32);
-extern void func_01B053A8(void *, void *);
+extern void shape_player_init(void *, void *);
 
 void ovl_09287_0df0(void)
 {
@@ -45,7 +45,7 @@ void ovl_09287_0df0(void)
         } else {
             MMI_COPY_VEC_A3(&v00, &v20);
         }
-        func_01B053A8(s0, *particle_mgr_get_shape_anim(D_01B069F8, 1));
+        shape_player_init(s0, *particle_mgr_get_shape_anim(D_01B069F8, 1));
         s0->position[0] = v00.x + op_random(5.0f);
         s0->position[1] = v00.y + op_random(5.0f);
         s0->position[2] = v00.z + op_random(5.0f);
@@ -75,7 +75,7 @@ void ovl_09287_0df0(void)
         } else {
             MMI_COPY_VEC_A3(&v00, &v20);
         }
-        func_01B053A8(s0, *particle_mgr_get_shape_anim(D_01B069F8, 0));
+        shape_player_init(s0, *particle_mgr_get_shape_anim(D_01B069F8, 0));
         s0->position[0] = v00.x + op_random(5.0f);
         s0->position[1] = v00.y + op_random(5.0f);
         s0->position[2] = v00.z + op_random(5.0f);

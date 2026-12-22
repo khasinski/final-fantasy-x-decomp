@@ -6,7 +6,7 @@ extern P8Motion D_01B08468;
 extern EffectScript D_01B08408;
 extern u8 D_01B085F8[];
 extern void *D_01B089D4;
-extern void D_01B00DB8(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
 extern s32 func_01B07AA8(EffectScript *);
@@ -18,6 +18,6 @@ void ovl_09314_12c8(P8Task *s2)
     s32 s1 = func_01B07AA8(&D_01B08408);
 
     if (particle_mgr_update(D_01B085F8, D_01B089D4) == 1 && s0 == 1 && s1 == 1) {
-        SetTaskCountdown(s2, 3, D_01B00DB8);
+        SetTaskCountdown(s2, 3, effect_task_terminate_after_delay);
     }
 }

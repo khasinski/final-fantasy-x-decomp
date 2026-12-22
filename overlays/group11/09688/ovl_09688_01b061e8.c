@@ -14,14 +14,14 @@ extern void func_01B06678(void);
 extern s32 effect_target_get_chr_id(s32);
 extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B0A730(void);
-extern void func_01B0B148(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B0D350(EffectScript *, EffectScriptWord *);
 extern s32 func_01B0D370(EffectScript *);
 
 void func_01B061E8(P8Task *arg0) {
     Scene9688 *work = D_01B0DCA8;
 
-    func_01B0B148();
+    shape_draw_work_reset();
     D_01B01214 = D_01B0DCB4;
 
     switch (work->state) {

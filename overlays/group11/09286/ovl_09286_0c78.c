@@ -23,7 +23,7 @@ extern void particle_mgr_free(void *, void *);
 extern int effect_task_free(void *);
 extern ShapeParticle *fn_ovl_5680(void);
 extern int *particle_mgr_get_shape_anim(void *, int);
-extern void fn_ovl_4f78(void *, int);
+extern void shape_player_init(void *, int);
 
 void ovl_09286_0c78(void *arg0)
 {
@@ -52,7 +52,7 @@ void ovl_09286_0c78(void *arg0)
             if (p == 0) {
                 break;
             }
-            fn_ovl_4f78(p, *particle_mgr_get_shape_anim(g_ovl_mgr, 0));
+            shape_player_init(p, *particle_mgr_get_shape_anim(g_ovl_mgr, 0));
             sceVu0CopyVector(&p->position[0], &ctx->trans.v.x);
             p->position[0] += op_random(1.0f);
             p->position[1] += op_random(1.0f);

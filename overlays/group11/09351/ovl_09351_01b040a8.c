@@ -17,7 +17,7 @@ extern void effect_task_free(P8Task *a0);
 extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, float *a3);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
-extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void func_01B040A8(void)
 {
@@ -114,7 +114,7 @@ void func_01B042A0(P8Task *a0)
         if (p == 0) {
             break;
         }
-        func_01B09EE0(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 2));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 2));
         COPY_VEC(p->pos, *pt);
         p->pos[0] += op_random(1.0f);
         p->pos[1] = floor_y - 1.0f;

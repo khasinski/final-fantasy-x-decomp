@@ -7,7 +7,7 @@ extern ParticleObjectConfig D_01B008F0;
 extern void D_01B01D38(P8Task *);
 
 extern void effect_target_get_pos(s32, float *, s32);
-extern float func_01B07890(float *, float *);
+extern float vec3_distance(float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern float effect_target_get_yaw(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -34,7 +34,7 @@ void func_01B02198(void) {
         op_random(5.0f);
         target->position[1] = op_random(5.0f) + -130.0f + position[1];
         position[1] = scene->ground[1];
-        dist = func_01B07890(position, scene->ground);
+        dist = vec3_distance(position, scene->ground);
         if (maxDistance < dist) {
             maxDistance = dist;
         }
@@ -73,7 +73,7 @@ void func_01B02198(void) {
         }
 
         target++;
-        func_01B051B8(i, 0);
+        effect_target_play_foot_se(i, 0);
     }
 
     if (35.0f < maxDistance) {

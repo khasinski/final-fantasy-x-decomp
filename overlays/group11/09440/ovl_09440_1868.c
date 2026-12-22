@@ -18,7 +18,7 @@ extern P8Motion D_01B0A2A0;
 extern u8 D_01B00658[];
 extern void effect_apply_damage_all(P8PObj *);
 
-void func_01B07538(void);
+void shape_draw_work_reset(void);
 int func_01B09760(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void effect_task_free(void *a0);
@@ -34,8 +34,8 @@ void *effect_target_get_weapon_handle(int a0, int a1);
 float Ch_GetDataScale(void *a0);
 void func_01B09860(void *a0, int a1);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
-float func_01B06D90(float f0, void *a0, int a1, int a2);
-float func_01B07088(void *a0, void *a1);
+float float_table_sample_smooth(float f0, void *a0, int a1, int a2);
+float vec3_distance(void *a0, void *a1);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 void func_01B077D8(void *a0, void *a1, void *a2);
 void particle_mgr_free(void *a0, void *a1);
@@ -47,7 +47,7 @@ void func_01B01868(void *a0)
     EffectWork *w = D_01B0A2C0;
     int r;
 
-    func_01B07538();
+    shape_draw_work_reset();
     D_01B00974 = D_01B0A2C8;
     r = func_01B09760(&D_01B0A240);
     if (Sg_GetPause() == 0) {
@@ -282,11 +282,11 @@ void func_01B01FF0(PathTask *arg)
     }
     if (path->spline.frames >= 0) {
         float t = curve_blend_5pt(6.0f, 2.0f, 1.5f, 4.0f, 0.0f, (float)path->spline.frames / 50.0f);
-        pos[0] = func_01B06D90(t, &path->startCopy[0], 7, 4);
-        pos[1] = func_01B06D90(t, &path->startCopy[1], 7, 4);
-        pos[2] = func_01B06D90(t, &path->startCopy[2], 7, 4);
+        pos[0] = float_table_sample_smooth(t, &path->startCopy[0], 7, 4);
+        pos[1] = float_table_sample_smooth(t, &path->startCopy[1], 7, 4);
+        pos[2] = float_table_sample_smooth(t, &path->startCopy[2], 7, 4);
         if (path->spline.mode == 2) {
-            if (func_01B07088(path->moving.trans.f, pos) > 0.0f) {
+            if (vec3_distance(path->moving.trans.f, pos) > 0.0f) {
                 vec3_dir_to_pitch_yaw(path->moving.rot.f, path->moving.trans.f, pos);
             }
         }

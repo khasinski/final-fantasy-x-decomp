@@ -8,7 +8,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_org_mtx(s32, void *);
-extern void func_01B05E98(s32, s32);
+extern void effect_target_set_calc_norm(s32, s32);
 extern void func_01B0AD78(ColorTrack *, s32);
 extern void func_01B0BAA0(Burst *, s32);
 
@@ -67,7 +67,7 @@ void func_01B04640(void) {
     MMI_COPY_VEC_A3(s3->poses[2].position.f, s3->poses[0].position.f);
     effect_target_make_scale_rot_mtx(2, s3->transforms[2].r, s3->poses[2].rotation.f);
     MMI_COPY_VEC_A3(s3->transforms[2].r[3].f, s3->poses[2].position.f);
-    func_01B05E98(2, 1);
+    effect_target_set_calc_norm(2, 1);
 
     {
         ColorTrack *v0 = &s3->flash;

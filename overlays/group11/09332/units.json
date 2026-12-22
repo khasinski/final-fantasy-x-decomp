@@ -77,9 +77,9 @@
     "functions": 1,
     "discovered_code_bytes": 616,
     "syms": {
-      "fn_ovl_0860": "0x01B00860",
+      "effect_task_terminate_after_delay": "0x01B00860",
       "effect_target_get_pos": "0x01B00FC0",
-      "fn_ovl_1fe8": "0x01B01FE8",
+      "effect_target_set_model_hide": "0x01B01FE8",
       "effect_motion_seq_update": "0x01B02A60",
       "effect_sound_seq_update": "0x01B030C0",
       "effect_vec_copy": "0x01B03260",
@@ -105,9 +105,9 @@
         "text_start": "0x01B00998",
         "text_end": "0x01B00C00",
         "syms": {
-          "fn_ovl_0860": "0x01B00860",
+          "effect_task_terminate_after_delay": "0x01B00860",
           "effect_target_get_pos": "0x01B00FC0",
-          "fn_ovl_1fe8": "0x01B01FE8",
+          "effect_target_set_model_hide": "0x01B01FE8",
           "effect_motion_seq_update": "0x01B02A60",
           "effect_sound_seq_update": "0x01B030C0",
           "effect_vec_copy": "0x01B03260",

@@ -5,7 +5,7 @@
 extern u32 D_00307F2C;
 
 extern AnimatedParticleSlot *func_01B0D678(void);
-extern void func_01B0B188(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void func_01B03C28(float *a0)
 {
@@ -13,7 +13,7 @@ void func_01B03C28(float *a0)
     AnimatedParticleSlot *p = func_01B0D678();
 
     if (p != 0) {
-        func_01B0B188(&p->animation, tex);
+        shape_player_init(&p->animation, tex);
         p->pos[0] = a0[0] + op_random(2.0f);
         p->pos[1] = a0[1];
         p->pos[2] = a0[2] + op_random(2.0f);
@@ -41,7 +41,7 @@ void func_01B03C28(float *a0)
             p = func_01B0D678();
             if (p != 0) {
                 tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 13);
-                func_01B0B188(&p->animation, tex);
+                shape_player_init(&p->animation, tex);
                 p->pos[0] = a0[0] + op_random(2.0f);
                 p->pos[1] = a0[1];
                 p->pos[2] = a0[2] + op_random(2.0f);
@@ -71,7 +71,7 @@ void func_01B03EA8(float *a0)
         p = func_01B0D678();
         if (p != 0) {
             tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 10);
-            func_01B0B188(&p->animation, tex);
+            shape_player_init(&p->animation, tex);
             p->pos[0] = a0[0] + op_random(2.0f);
             p->pos[1] = a0[1];
             p->pos[2] = a0[2] + op_random(2.0f);

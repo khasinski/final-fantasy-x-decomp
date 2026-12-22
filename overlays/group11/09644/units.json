@@ -10,7 +10,7 @@
     "functions": 1,
     "discovered_code_bytes": 8,
     "syms": {
-      "func_01B03398": "0x01B03398"
+      "effect_chr_load_start": "0x01B03398"
     },
     "container_layouts": [
       {
@@ -18,7 +18,7 @@
         "text_start": "0x01B01D60",
         "text_end": "0x01B01D68",
         "syms": {
-          "func_01B03398": "0x01B03FA8"
+          "effect_chr_load_start": "0x01B03FA8"
         }
       },
       {
@@ -26,7 +26,7 @@
         "text_start": "0x01B00FD0",
         "text_end": "0x01B00FD8",
         "syms": {
-          "func_01B03398": "0x01B03398"
+          "effect_chr_load_start": "0x01B03398"
         }
       }
     ]
@@ -47,7 +47,7 @@
       "D_01BDC740": "0x01BDC740",
       "func_01B00FD0": "0x01B00FD0",
       "effect_targets_init_battle": "0x01B01A40",
-      "func_01B03478": "0x01B03478",
+      "effect_tex_clut_cue_range": "0x01B03478",
       "effect_save_screen_color": "0x01B03BA8",
       "effect_sound_cue_range": "0x01B03D40",
       "effect_sound_stream_cue": "0x01B03D50",
@@ -120,7 +120,7 @@
     "functions": 1,
     "discovered_code_bytes": 36,
     "syms": {
-      "func_01B033C8": "0x01B033C8"
+      "effect_chr_load_poll": "0x01B033C8"
     }
   },
   {
@@ -143,7 +143,7 @@
       "func_01B01478": "0x01B01478",
       "effect_motion_seq_update": "0x01B038A0",
       "effect_task_free": "0x01B04440",
-      "func_01B05AA8": "0x01B05AA8",
+      "shape_draw_work_reset": "0x01B05AA8",
       "func_01B062D0": "0x01B062D0",
       "func_01B07CD0": "0x01B07CD0"
     }
@@ -194,9 +194,9 @@
       "D_01B08A50": "0x01B08A50",
       "effect_target_get_handle": "0x01B01C48",
       "effect_target_set_visible": "0x01B02AC8",
-      "func_01B02CC0": "0x01B02CC0",
+      "effect_set_opponents_visible": "0x01B02CC0",
       "effect_target_set_org_mtx": "0x01B03070",
-      "func_01B03448": "0x01B03448",
+      "effect_chr_dispose_with_mgrp": "0x01B03448",
       "effect_motion_seq_end": "0x01B03B40",
       "particle_mgr_free_all": "0x01B04BF0",
       "func_01B06298": "0x01B06298"
@@ -214,7 +214,7 @@
     "syms": {
       "D_01B00A90": "0x01B00A90",
       "effect_target_set_hide_effect": "0x01B02B38",
-      "func_01B03408": "0x01B03408"
+      "effect_chr_alloc_with_mgrp": "0x01B03408"
     }
   },
   {

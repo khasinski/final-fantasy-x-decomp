@@ -9,7 +9,7 @@ extern u8 *D_01B09358;
 extern Cnt1160 D_01B008F8;
 
 extern void effect_target_get_pos(s32, float *, s32);
-extern float func_01B06420(void *, float *);
+extern float vec3_distance(void *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 void func_01B01160(void) {
@@ -24,7 +24,7 @@ void func_01B01160(void) {
     for (i = 0; i < D_01B008F8.count; i++) {
         float d;
         effect_target_get_pos(i, v0, 0);
-        d = func_01B06420(s + 0xF70, v0);
+        d = vec3_distance(s + 0xF70, v0);
         if (d < best) {
             best = d;
             best_idx = i;

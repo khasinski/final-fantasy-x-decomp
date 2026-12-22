@@ -249,7 +249,7 @@
       "effect_target_get_pos": "0x01B01E70",
       "func_01B016C8": "0x01B016C8",
       "func_01B083A0": "0x01B083A0",
-      "func_01B05668": "0x01B05668",
+      "vec3_distance": "0x01B05668",
       "effect_target_is_flying": "0x01B027B0",
       "particle_apply_damage": "0x01B04D50",
       "particle_mgr_start": "0x01B04790",

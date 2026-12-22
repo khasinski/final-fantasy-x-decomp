@@ -9,7 +9,7 @@ typedef struct Ovl09053Wait {
 extern int D_01B05B50;
 void MsEffectTerminate(int id);
 
-void func_01B009B8(Ovl09053Wait *w)
+void effect_task_terminate_after_delay(Ovl09053Wait *w)
 {
     if (w->timer > 0) {
         w->timer--;

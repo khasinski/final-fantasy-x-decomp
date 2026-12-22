@@ -4,7 +4,7 @@
 #include "ovl_vec.h"
 #include "ovl_resident.h"
 float curve_blend_5pt(float a, float b, float c, float d, float e, float t);
-float func_01B08A60(float t, float *p, s32 n, int stride);
+float float_table_sample_smooth(float t, float *p, s32 n, int stride);
 void mtx_rot_zxy(void *m, float *rot);
 float angle_table_sample_smooth(float t, float *p, s32 n, int stride);
 
@@ -20,7 +20,7 @@ void func_01B0A3B0(EffectTrack *tr, float *dst)
         tr->pos += tr->step;
         rot[0] = angle_table_sample_smooth(tr->pos, &p->x, tr->count, 3);
         rot[1] = angle_table_sample_smooth(tr->pos, &p->y, tr->count, 3);
-        z = func_01B08A60(tr->pos, &p->z, tr->count, 3);
+        z = float_table_sample_smooth(tr->pos, &p->z, tr->count, 3);
     } else {
         tr->type = 0;
         p += tr->count - 1;
@@ -58,7 +58,7 @@ void func_01B0A4E0(EffectTrack *tr, float *dst)
         t = curve_blend_5pt(c[0], c[1], c[2], c[3], c[4], tr->pos);
         rot[0] = angle_table_sample_smooth(t, &p->x, tr->count, 3);
         rot[1] = angle_table_sample_smooth(t, &p->y, tr->count, 3);
-        z = func_01B08A60(t, &p->z, tr->count, 3);
+        z = float_table_sample_smooth(t, &p->z, tr->count, 3);
     } else {
         tr->type = 0;
         p += tr->count - 1;

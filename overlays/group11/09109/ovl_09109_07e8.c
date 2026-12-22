@@ -16,7 +16,7 @@ extern int g_5398;
 extern void effect_task_free(void);
 extern void effect_target_get_opt_pos(int, int, Vec4 *);
 extern AnimatedParticleSlot *fn_4b40(void);
-extern void fn_4438(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09109_07e8(void)
 {
@@ -49,7 +49,7 @@ void ovl_09109_07e8(void)
             if (s == 0) {
                 break;
             }
-            fn_4438(&s->animation, op_oef2_a_get(&g_b410, 9, 0));
+            shape_player_init(&s->animation, op_oef2_a_get(&g_b410, 9, 0));
             MMI_COPY_VEC_A3(&s->pos, &pos);
             s->pos[0] += op_random(1.0f);
             s->pos[2] += op_random(1.0f);

@@ -43,7 +43,7 @@ void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
-float func_01B054F0(float *a0, float *a1);
+float vec3_distance(float *a0, float *a1);
 void func_01B06098(void *a0, int a1, int a2, float a3, float a4);
 
 int func_01B00950(void)
@@ -81,7 +81,7 @@ int func_01B00950(void)
     n = D_01B0052C;
     for (; i < n; i++) {
         effect_target_get_pos(i, v10, 1);
-        d = func_01B054F0(v00, v10);
+        d = vec3_distance(v00, v10);
         if (max_dist < d) {
             max_dist = d;
         }

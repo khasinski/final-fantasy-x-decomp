@@ -17,7 +17,7 @@
       "g_data_6338": "0x01B06338",
       "g_data_6490": "0x01B06490",
       "g_flag_6484": "0x01B06484",
-      "g_fn_0a70": "0x01B00A70",
+      "effect_task_terminate_after_delay": "0x01B00A70",
       "g_ptr_6864": "0x01B06864",
       "g_timer_6480": "0x01B06480"
     },
@@ -65,7 +65,7 @@
       "particle_mgr_init": "0x01B03DF0",
       "particle_mgr_start": "0x01B03EC8",
       "vec3_dir_to_pitch_yaw": "0x01B04BF8",
-      "func_01B04DA0": "0x01B04DA0",
+      "vec3_distance": "0x01B04DA0",
       "func_01B05900": "0x01B05900",
       "func_01B05C28": "0x01B05C28",
       "func_01B061C0": "0x01B061C0"
@@ -87,7 +87,7 @@
       "D_01B06490": "0x01B06490",
       "effect_target_get_pos": "0x01B015A8",
       "particle_mgr_get_shape_anim": "0x01B04458",
-      "func_01B05290": "0x01B05290",
+      "shape_player_init": "0x01B05290",
       "func_01B05CC0": "0x01B05CC0"
     },
     "cflags": [

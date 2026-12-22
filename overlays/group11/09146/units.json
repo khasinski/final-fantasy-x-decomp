@@ -13,7 +13,7 @@
     "discovered_code_bytes": 144,
     "syms": {
       "effect_targets_init_battle": "0x01B00E90",
-      "fn_ovl_28c8": "0x01B028C8",
+      "effect_tex_clut_cue_range": "0x01B028C8",
       "effect_save_screen_color": "0x01B02FF8",
       "effect_sound_cue_range": "0x01B03190",
       "effect_sound_stream_cue": "0x01B031A0",
@@ -34,7 +34,7 @@
         "text_end": "0x01B009E0",
         "syms": {
           "effect_targets_init_battle": "0x01B00E90",
-          "fn_ovl_28c8": "0x01B028C8",
+          "effect_tex_clut_cue_range": "0x01B028C8",
           "effect_save_screen_color": "0x01B02FF8",
           "effect_sound_cue_range": "0x01B03190",
           "effect_sound_stream_cue": "0x01B031A0",
@@ -52,7 +52,7 @@
         "text_end": "0x01B00738",
         "syms": {
           "effect_targets_init_battle": "0x01B00EA0",
-          "fn_ovl_28c8": "0x01B028D8",
+          "effect_tex_clut_cue_range": "0x01B028D8",
           "effect_save_screen_color": "0x01B03008",
           "effect_sound_cue_range": "0x01B031A0",
           "effect_sound_stream_cue": "0x01B031B0",
@@ -70,7 +70,7 @@
         "text_end": "0x01B00B30",
         "syms": {
           "effect_targets_init_battle": "0x01B022B8",
-          "fn_ovl_28c8": "0x01B03CF0",
+          "effect_tex_clut_cue_range": "0x01B03CF0",
           "effect_save_screen_color": "0x01B04420",
           "effect_sound_cue_range": "0x01B045B8",
           "effect_sound_stream_cue": "0x01B045C8",
@@ -88,7 +88,7 @@
         "text_end": "0x01B009F8",
         "syms": {
           "effect_targets_init_battle": "0x01B01490",
-          "fn_ovl_28c8": "0x01B02EC8",
+          "effect_tex_clut_cue_range": "0x01B02EC8",
           "effect_save_screen_color": "0x01B035F8",
           "effect_sound_cue_range": "0x01B03790",
           "effect_sound_stream_cue": "0x01B037A0",

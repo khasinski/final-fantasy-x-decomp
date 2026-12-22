@@ -49,7 +49,7 @@ extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern int effect_target_set_gravity(int, int);
-extern float ovl_50f0(void *, void *);
+extern float vec3_distance_xz(void *, void *);
 extern void ovl_fade(void *, int, int, float, float);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float bezier_eval_quad(float, float, float, float);
@@ -108,7 +108,7 @@ void ovl_09434_0fb0(void)
 
     w->fca0 = effect_target_set_gravity(-1, 0);
     effect_target_get_pos(-1, tmp, 3);
-    d = ovl_50f0(tmp, w->posac0);
+    d = vec3_distance_xz(tmp, w->posac0);
     if (d > 100.0f) {
         if (d < 200.0f) {
             float t = (d - 100.0f) / 100.0f;

@@ -10,7 +10,7 @@
     "functions": 1,
     "discovered_code_bytes": 140,
     "syms": {
-      "D_01B00A30": "0x01B00910",
+      "effect_task_terminate_after_delay": "0x01B00910",
       "D_01B050E8": "0x01B056B8",
       "D_01B05F9C": "0x01B0606C",
       "D_01B05FA0": "0x01B06070",
@@ -27,7 +27,7 @@
         "text_start": "0x01B00B70",
         "text_end": "0x01B00BFC",
         "syms": {
-          "D_01B00A30": "0x01B00910",
+          "effect_task_terminate_after_delay": "0x01B00910",
           "D_01B050E8": "0x01B056B8",
           "D_01B05F9C": "0x01B0606C",
           "D_01B05FA0": "0x01B06070",
@@ -41,7 +41,7 @@
         "text_start": "0x01B00BB8",
         "text_end": "0x01B00C44",
         "syms": {
-          "D_01B00A30": "0x01B00890",
+          "effect_task_terminate_after_delay": "0x01B00890",
           "D_01B050E8": "0x01B05D28",
           "D_01B05F9C": "0x01B06074",
           "D_01B05FA0": "0x01B06078",

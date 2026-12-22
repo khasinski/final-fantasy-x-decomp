@@ -17,8 +17,8 @@ extern int particle_mgr_update(void *, void *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_vec_copy(void *, float *);
 extern int effect_sound_seq_update(void *);
-extern void fn_ovl_1fe8(int, int, int);
-extern void fn_ovl_0860(P8Task *);
+extern void effect_target_set_model_hide(int, int, int);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09332_0998(P8Task *t)
 {
@@ -65,11 +65,11 @@ void ovl_09332_0998(P8Task *t)
     effect_vec_copy(g_ovl_dat_4420, pos);
     r1 = effect_sound_seq_update(g_ovl_dat_4420);
     if (r0 == 1 && r1 == 1 && g_ovl_snd[0].done == 1 && g_ovl_snd[1].done == 1) {
-        fn_ovl_1fe8(0, 0, 1);
-        fn_ovl_1fe8(0, 1, 1);
-        fn_ovl_1fe8(0, 2, 1);
+        effect_target_set_model_hide(0, 0, 1);
+        effect_target_set_model_hide(0, 1, 1);
+        effect_target_set_model_hide(0, 2, 1);
         MsScreenOffset(0.0f, 0.0f);
         t->arg.value = 3;
-        t->top->fn = fn_ovl_0860;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

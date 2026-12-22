@@ -4457,7 +4457,7 @@
     "functions": 1,
     "discovered_code_bytes": 212,
     "syms": {
-      "fn_ovl_09c8": "0x01B009C8",
+      "effect_task_terminate_after_delay": "0x01B009C8",
       "effect_motion_seq_update": "0x01B02CD0",
       "effect_vibrate_stream_play": "0x01B034E0",
       "particle_mgr_update": "0x01B03C30",
@@ -4477,7 +4477,7 @@
         "text_start": "0x01B00D98",
         "text_end": "0x01B00E6C",
         "syms": {
-          "fn_ovl_09c8": "0x01B009C8",
+          "effect_task_terminate_after_delay": "0x01B009C8",
           "effect_motion_seq_update": "0x01B02CD0",
           "effect_vibrate_stream_play": "0x01B034E0",
           "particle_mgr_update": "0x01B03C30",

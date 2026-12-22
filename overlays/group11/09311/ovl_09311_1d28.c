@@ -2,7 +2,7 @@
 #include "task_transition.h"
 #include "externs.h"
 
-extern void D_01B00BC0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B06598;
 extern u8 D_01B06728[];
 
@@ -23,6 +23,6 @@ void ovl_09311_1d28(P8Task *task)
     a = effect_motion_seq_update(&D_01B06598);
     b = particle_mgr_update(D_01B06728, D_01B069D4);
     if (b == 1 && a == 1) {
-        SetTaskCountdown(task, 3, D_01B00BC0);
+        SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
 }

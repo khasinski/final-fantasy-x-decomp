@@ -12,7 +12,7 @@
       "D_01B00040": "0x01B00040",
       "D_01B00568": "0x01B00568",
       "D_01B00580": "0x01B00580",
-      "D_01B009C0": "0x01B009C0",
+      "effect_task_terminate_after_delay": "0x01B009C0",
       "effect_apply_damage_all": "0x01B04198",
       "D_01B05780": "0x01B05780",
       "D_01B05820": "0x01B05820",

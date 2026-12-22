@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 extern s32 D_00307F2C;
 
-extern void func_01B08760(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0AD18(void);
 
 void func_01B01638(float *arg0) {
@@ -14,7 +14,7 @@ void func_01B01638(float *arg0) {
     val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 0);
     p = func_01B0AD18();
     if (p != 0) {
-        func_01B08760(&p->animation, val);
+        shape_player_init(&p->animation, val);
         p->pos[0] = arg0[0] + op_random(2.0f);
         p->pos[1] = arg0[1];
         p->pos[2] = arg0[2] + op_random(2.0f);
@@ -39,7 +39,7 @@ void func_01B01638(float *arg0) {
             p = func_01B0AD18();
             if (p != 0) {
                 val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 10);
-                func_01B08760(&p->animation, val);
+                shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];
                 p->pos[2] = arg0[2] + op_random(2.0f);
@@ -68,7 +68,7 @@ void func_01B018B8(float *arg0) {
         p = func_01B0AD18();
         if (p != 0) {
             val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 14);
-            func_01B08760(&p->animation, val);
+            shape_player_init(&p->animation, val);
             p->pos[0] = arg0[0] + op_random(2.0f);
             p->pos[1] = arg0[1];
             p->pos[2] = arg0[2] + op_random(2.0f);
@@ -90,7 +90,7 @@ void func_01B018B8(float *arg0) {
             p = func_01B0AD18();
             if (p != 0) {
                 val = *particle_mgr_get_shape_anim(&D_01B0B2D0, 15);
-                func_01B08760(&p->animation, val);
+                shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];
                 p->pos[2] = arg0[2] + op_random(2.0f);

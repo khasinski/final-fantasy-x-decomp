@@ -55,7 +55,7 @@
     "functions": 1,
     "discovered_code_bytes": 168,
     "syms": {
-      "D_01B00BC0": "0x01B00BC0",
+      "effect_task_terminate_after_delay": "0x01B00BC0",
       "D_01B06598": "0x01B06598",
       "D_01B066D0": "0x01B066D0",
       "D_01B06728": "0x01B06728",

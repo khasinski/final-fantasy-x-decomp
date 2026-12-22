@@ -35,7 +35,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern float func_01B04C28(float *, float *);
+extern float vec3_distance(float *, float *);
 extern void func_01B05788(P8CharacterPath *, s32, float *, float, float, float, s32);
 extern void func_01B05AB0(void *, s32, s32);
 extern void func_01B05C68(void *, float, float, s32, s32);
@@ -74,7 +74,7 @@ s32 func_01B00980(void) {
         vec3[2] = effect_target_get_width(0);
         vec3_add_rotated_offset(vec2, pvec1, vec3);
 
-        n = (s32)(func_01B04C28(vec0, pvec1) / 3.0f);
+        n = (s32)(vec3_distance(vec0, pvec1) / 3.0f);
         particle_mgr_start(s6638, &D_01B06680, 0, n + 3, 0.07f, 2, effect_apply_damage_all);
         effect_target_get_pos(-1, &D_01B06680.trans.v.x, 3);
         D_01B06680.rot.v.y = effect_target_get_yaw(-1);

@@ -23,7 +23,7 @@ extern void *effect_target_get_handle(int);
 extern void effect_targets_get_center_pos(void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B05EF0(void *, void *);
+extern void vec3_distance(void *, void *);
 
 void ovl_09493_1120(void)
 {
@@ -45,7 +45,7 @@ void ovl_09493_1120(void)
     s.sp10[0] = 0.0f;
     vec3_add_rotated_offset(s.sp20, &s.sp00, s.sp10);
     s0->fFB0[1] = s0->f5710;
-    func_01B05EF0(s0->fF60, &s.sp00);
+    vec3_distance(s0->fF60, &s.sp00);
     {
         int n = 60;
         u_long128 *dst = &s0->vFA0;

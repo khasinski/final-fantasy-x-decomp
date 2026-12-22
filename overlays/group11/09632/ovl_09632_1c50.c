@@ -24,10 +24,10 @@ extern Ovl09632State_1c50 *D_01B096A0;
 extern int MsSetChrVisibleAppear(int, int);
 
 extern int effect_target_get_chr_id(int);
-extern void func_01B03818(int);
-extern void func_01B038D0(int);
+extern void effect_set_other_allies_visible(int);
+extern void effect_set_opponents_visible(int);
 extern void effect_target_set_org_mtx(int, void *);
-extern void func_01B04058(int);
+extern void effect_chr_dispose_with_mgrp(int);
 extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
 extern void func_01B06D68(int);
@@ -50,11 +50,11 @@ void func_01B01C50(void)
 void func_01B01CC0(void)
 {
     Ch_Dispose(effect_target_get_handle(1));
-    func_01B04058(0x3016);
+    effect_chr_dispose_with_mgrp(0x3016);
     effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(D_01B09660, 0);
-    func_01B03818(1);
-    func_01B038D0(1);
+    effect_set_other_allies_visible(1);
+    effect_set_opponents_visible(1);
     effect_target_set_visible(-1, 1);
     MsSetChrVisibleAppear(effect_target_get_chr_id(-1) + 1, 1);
     Sg_SetFocus(0, 0);

@@ -13,7 +13,7 @@ typedef struct {
 extern Work62B0_09249_0bd0 *D_01B062B0;
 extern u8 D_01B062C0[];
 extern void *D_01B06304;
-extern void D_01B00A10(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern s32 D_01B062A4;
 
 extern s32 particle_mgr_update(void *, void *);
@@ -24,7 +24,7 @@ void ovl_09249_0bd0(P8Task *s1)
     s32 r = particle_mgr_update(D_01B062C0, D_01B06304);
 
     if (r == 1 && s0->w558 == 1 && s0->w46C <= 0) {
-        SetTaskCountdown(s1, 3, D_01B00A10);
+        SetTaskCountdown(s1, 3, effect_task_terminate_after_delay);
     }
 }
 

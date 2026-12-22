@@ -13,7 +13,7 @@
     "functions": 1,
     "discovered_code_bytes": 44,
     "syms": {
-      "fn_ovl_4f38": "0x01B04F38",
+      "shape_draw_work_reset": "0x01B04F38",
       "g_ovl_ptr_0744": "0x01B00744",
       "g_ovl_ptr_5ab0": "0x01B05AB0"
     },
@@ -40,7 +40,7 @@
       "particle_mgr_free": "0x01B04020",
       "particle_mgr_get_shape_anim": "0x01B04140",
       "bezier_eval_quad": "0x01B04698",
-      "fn_ovl_4f78": "0x01B04F78",
+      "shape_player_init": "0x01B04F78",
       "fn_ovl_5680": "0x01B05680",
       "g_ovl_ctx": "0x01B05B00",
       "g_ovl_mgr": "0x01B05AB8",

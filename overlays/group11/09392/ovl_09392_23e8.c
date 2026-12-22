@@ -90,7 +90,7 @@ extern int func_01B08AD8(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B04268(int);
+extern void effect_set_party_visible(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void func_01B09408(void *);
@@ -180,7 +180,7 @@ void func_01B02610(void)
 {
     Obj9392 *s0 = D_01B09910;
 
-    func_01B04268(0);
+    effect_set_party_visible(0);
     s0->wD10 = 0;
     s0->fD14 = effect_target_get_yaw(-1);
     s0->wD18 = 0;
@@ -193,7 +193,7 @@ void func_01B02610(void)
 void func_01B02680(void)
 {
     func_01B09408(&D_01B09910->subD590);
-    func_01B04268(1);
+    effect_set_party_visible(1);
 }
 
 void func_01B026B0(void)

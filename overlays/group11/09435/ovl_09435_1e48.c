@@ -49,8 +49,8 @@ extern void effect_target_set_move_flag(int, int);
 extern void effect_get_map_center(Vec4_09435 *);
 extern int effect_targets_pick_weighted_hits(u8 *);
 extern float curve_blend_5pt(float, float, float, float, float, float);
-extern float func_01B06410(Vec4_09435 *, Vec4_09435 *);
-extern void func_01B068C0(ShapePlayer *, ShapeAnimation *);
+extern float vec3_distance_xz(Vec4_09435 *, Vec4_09435 *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08C40(void);
 
 int func_01B01E48(Sub9435 *sub)
@@ -58,7 +58,7 @@ int func_01B01E48(Sub9435 *sub)
     Vec4_09435 pos;
 
     effect_target_get_pos(-1, &pos, 0);
-    return func_01B06410(&pos, &sub->v770) < 30.0f;
+    return vec3_distance_xz(&pos, &sub->v770) < 30.0f;
 }
 
 int func_01B01EA0(Sub9435 *sub)
@@ -66,7 +66,7 @@ int func_01B01EA0(Sub9435 *sub)
     Vec4_09435 pos;
 
     effect_target_get_pos(-1, &pos, 0);
-    return func_01B06410(&pos, &sub->v750) < 30.0f;
+    return vec3_distance_xz(&pos, &sub->v750) < 30.0f;
 }
 
 void func_01B01EF8(void)
@@ -94,7 +94,7 @@ void func_01B01F68(Vec4_09435 *pos)
     if (sub->w978 == 1) {
         Vec4_09435 center;
         effect_get_map_center(&center);
-        if (func_01B06410(&center, pos) >= sub->f950 - 2.0f) {
+        if (vec3_distance_xz(&center, pos) >= sub->f950 - 2.0f) {
             return;
         }
     }
@@ -130,7 +130,7 @@ void func_01B02078(void)
         if (p == 0) {
             break;
         }
-        func_01B068C0(&p->animation, tex);
+        shape_player_init(&p->animation, tex);
         p->pos[0] = pos.v[0] + op_random(5.0f);
         p->pos[1] = pos.v[1];
         p->pos[2] = pos.v[2] + op_random(5.0f);

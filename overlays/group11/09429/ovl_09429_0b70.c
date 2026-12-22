@@ -56,7 +56,7 @@ extern void fn_5f48(void *, int);
 extern P8Task *fn_6148(AttachedParticle *, int);
 extern AttachedParticle *fn_61e0(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void fn_5538(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void fn_5ba8(BlurTrack *, int);
 extern void fn_5cb0(ParticleShake *, int);
 extern void fn_6020(void *);
@@ -151,7 +151,7 @@ int ovl_09429_0b70(void)
             if (n == 0) {
                 break;
             }
-            fn_5538(&n->animation, *particle_mgr_get_shape_anim(&g_mgr_68e0, 3));
+            shape_player_init(&n->animation, *particle_mgr_get_shape_anim(&g_mgr_68e0, 3));
             /* DEBT(FAKE): Keep s4 out of the loop constants across animation setup. */
             __asm__("" : : : "$20");
             n->target = cm1;

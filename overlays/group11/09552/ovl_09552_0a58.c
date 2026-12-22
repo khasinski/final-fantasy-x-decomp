@@ -11,7 +11,7 @@ extern u8 D_01B00040[];
 extern u8 D_01B005B8[];
 extern u8 D_01B005E0[];
 extern const P8MotCmd D_01B005F8[];
-extern void D_01B00A38(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void effect_apply_damage_all(P8PObj *);
 extern P8Motion D_01B059C8;
 extern P8CharacterPath D_01B059F0[];
@@ -204,7 +204,7 @@ void ovl_09552_0f30(P8Task *a0)
     if (particle_mgr_update(&D_01B05CB0, D_01B061B4) == 1 && r == 1 && D_01B05CA4 == 0 && (D_01B059F0[1].flags & P8_PATH_COMPLETE)) {
         effect_motion_seq_end(&D_01B059C8, 0);
         a0->arg.value = 3;
-        a0->top->fn = D_01B00A38;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 

@@ -14,7 +14,7 @@
       "func_01B016B0": "0x01B016B0",
       "func_01B022D8": "0x01B022D8",
       "particle_mgr_start": "0x01B060D0",
-      "func_01B07498": "0x01B07498",
+      "shape_player_init": "0x01B07498",
       "func_01B09D10": "0x01B09D10"
     },
     "text_end": "0x01B02708",
@@ -116,8 +116,8 @@
     "syms": {
       "D_01B00EA8": "0x01B00EA8",
       "effect_target_set_hide_effect": "0x01B044E8",
-      "func_01B04D48": "0x01B04D48",
-      "func_01B04DB8": "0x01B04DB8"
+      "effect_chr_load_start": "0x01B04D48",
+      "effect_chr_alloc_with_mgrp": "0x01B04DB8"
     }
   },
   {
@@ -182,7 +182,7 @@
       "D_01B0FA30": "0x01B0FA30",
       "D_01BDDF90": "0x01BDDF90",
       "effect_targets_init_battle": "0x01B033F0",
-      "func_01B04E28": "0x01B04E28",
+      "effect_tex_clut_cue_range": "0x01B04E28",
       "effect_save_screen_color": "0x01B05558",
       "effect_sound_cue_range": "0x01B056F0",
       "effect_sound_stream_cue": "0x01B05700",
@@ -220,9 +220,9 @@
       "D_01B0A420": "0x01B0A420",
       "effect_target_get_handle": "0x01B035F8",
       "effect_target_set_visible": "0x01B04478",
-      "func_01B04670": "0x01B04670",
+      "effect_set_opponents_visible": "0x01B04670",
       "effect_target_set_org_mtx": "0x01B04A20",
-      "func_01B04DF8": "0x01B04DF8",
+      "effect_chr_dispose_with_mgrp": "0x01B04DF8",
       "effect_motion_seq_end": "0x01B054F0",
       "particle_mgr_free_all": "0x01B065A0",
       "func_01B07C48": "0x01B07C48"
@@ -281,7 +281,7 @@
       "func_01B02160": "0x01B02160",
       "effect_motion_seq_update": "0x01B05250",
       "effect_task_free": "0x01B05DF0",
-      "func_01B07458": "0x01B07458",
+      "shape_draw_work_reset": "0x01B07458",
       "func_01B07C80": "0x01B07C80",
       "func_01B09680": "0x01B09680"
     }

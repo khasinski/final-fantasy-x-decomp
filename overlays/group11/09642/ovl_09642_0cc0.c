@@ -11,7 +11,7 @@ extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 extern void func_01B00F00(void);
-extern void func_01B03750(void *, int, int);
+extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 extern void effect_sound_stream_cue(void *, int, int);
 
@@ -25,7 +25,7 @@ int ovl_09642_0cc0(int a0)
     op_vram_clear(0x3400, 0x800);
     func_01B00F00();
     op_oef2_set2(g_ovl_e8a0);
-    func_01B03750(g_ovl_e8a0, 0, 1000);
+    effect_tex_clut_cue_range(g_ovl_e8a0, 0, 1000);
     effect_sound_cue_range(g_ovl_e8a0, 0, 1000);
     op_oef2_set2(g_ovl_1bc6ba0);
     effect_sound_cue_range(g_ovl_1bc6ba0, 0, 1000);

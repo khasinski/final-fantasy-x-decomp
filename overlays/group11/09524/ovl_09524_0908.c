@@ -60,7 +60,7 @@ extern void effect_task_enqueue(P8Task *);
 extern int ovl_6890(EffectScript *);
 extern int particle_mgr_update(void *, void *);
 extern void ovl_6b38(void *);
-extern void ovl_08e8(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
@@ -98,7 +98,7 @@ void ovl_09524_09d8(P8Task *task)
         ovl_6b38(&g_75d0);
         sub = task->top;
         task->arg.value = 3;
-        sub->fn = ovl_08e8;
+        sub->fn = effect_task_terminate_after_delay;
     }
 }
 

@@ -8,7 +8,7 @@
 #define GET_JOINT effect_target_get_bone_pos
 #define ROTATE_MATRIX mtx_rot_zxy
 #define ALLOC_SLOT func_01B09EB8
-#define PLAY_SHAPE func_01B074B0
+#define PLAY_SHAPE shape_player_init
 #define EMIT_JOINT func_01B02200
 #define ANIMATION_ID 9
 #include "../../emit_joint_slots.inc.c"

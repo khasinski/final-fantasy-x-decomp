@@ -17,7 +17,7 @@ extern EffectScript D_01B08FD8;
 extern P8Motion D_01B09038;
 extern u8 D_01B00428[];
 
-void func_01B063F0(void);
+void shape_draw_work_reset(void);
 int func_01B08618(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
@@ -28,11 +28,11 @@ void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void func_01B00A38(void);
 void *effect_target_get_handle(int a0);
 void effect_target_set_pos(int a0, void *a1);
-float func_01B05F80(void *a0, void *a1);
+float vec3_distance_xz(void *a0, void *a1);
 void func_01B08E20(SceneEffect *a0, void *a1, void *a2, int a3);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *a0, int a1);
 AnimatedParticleSlot *func_01B08920(void);
-void func_01B06430(ShapePlayer *, ShapeAnimation *);
+void shape_player_init(ShapePlayer *, ShapeAnimation *);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 
 void func_01B01828(void);
@@ -42,7 +42,7 @@ void func_01B01648(P8Task *a0)
     SceneWork_09438 *w = D_01B09058;
     int r;
 
-    func_01B063F0();
+    shape_draw_work_reset();
     D_01B00764 = D_01B09060;
     r = func_01B08618(&D_01B08FD8);
     if (Sg_GetPause() == 0) {
@@ -134,7 +134,7 @@ void func_01B018B8(EffectScript *command)
     ofs[3] = 1.0f;
     vec3_add_rotated_offset(rot, pos, ofs);
     effect_target_set_pos(-1, pos);
-    if (func_01B05F80(pos, w->target) < 30.0f) {
+    if (vec3_distance_xz(pos, w->target) < 30.0f) {
         float *dst = w->returnPoint;
         SceneEffect *effect;
         MMI_COPY_VEC_A3(dst, pos);
@@ -161,7 +161,7 @@ void func_01B019B8(void)
         if (slot == 0) {
             return;
         }
-        func_01B06430(&slot->animation, animation);
+        shape_player_init(&slot->animation, animation);
         slot->pos[0] = pos[0] + op_random(5.0f);
         slot->pos[1] = pos[1];
         slot->pos[2] = pos[2] + op_random(5.0f);
@@ -183,7 +183,7 @@ void func_01B019B8(void)
     animation = op_oef2_a_get(&D_01B0F660, 9, 0);
     slot = func_01B08920();
     if (slot != 0) {
-        func_01B06430(&slot->animation, animation);
+        shape_player_init(&slot->animation, animation);
         slot->pos[0] = pos[0] + op_random(5.0f);
         slot->pos[1] = pos[1];
         slot->pos[2] = pos[2] + op_random(5.0f);

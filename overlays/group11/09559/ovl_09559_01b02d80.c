@@ -37,7 +37,7 @@ void func_01B02928(SceneCamera *, int, Vec3 *, int, int);
 void func_01B02C00(SceneCamera *, float *, int, int);
 void func_01B02C80(SceneCamera *, float *, int, int);
 void effect_get_map_center(float *);
-float func_01B01DF8(float *, float *);
+float vec3_distance(float *, float *);
 
 void op_num(const char *, ...);
 double fptodp(float);
@@ -86,7 +86,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S29 effect_get_map_center
 #define SHARED_S30 D_01B0BAFC
 #define SHARED_S31 D_01B0B4E0
-#define SHARED_S32 func_01B01DF8
+#define SHARED_S32 vec3_distance
 #define SHARED_S33 D_01B0B630
 #define SHARED_S34 D_01B0B640
 #define SHARED_S35 D_01B0B650

@@ -14,7 +14,7 @@
       "func_01B00F30": "0x01B00F30",
       "func_01B014A0": "0x01B014A0",
       "effect_targets_init_battle": "0x01B01D18",
-      "func_01B03750": "0x01B03750",
+      "effect_tex_clut_cue_range": "0x01B03750",
       "effect_save_screen_color": "0x01B03E80",
       "effect_sound_cue_range": "0x01B04018",
       "effect_sound_stream_cue": "0x01B04028",
@@ -37,8 +37,8 @@
     "functions": 2,
     "discovered_code_bytes": 44,
     "syms": {
-      "func_01B03670": "0x01B03670",
-      "func_01B036A0": "0x01B036A0"
+      "effect_chr_load_start": "0x01B03670",
+      "effect_chr_load_poll": "0x01B036A0"
     }
   },
   {
@@ -123,10 +123,10 @@
       "effect_target_get_weapon_handle": "0x01B01F58",
       "effect_target_set_effect_level": "0x01B02D18",
       "effect_target_set_visible": "0x01B02DA0",
-      "func_01B02F98": "0x01B02F98",
-      "func_01B031C8": "0x01B031C8",
+      "effect_set_opponents_visible": "0x01B02F98",
+      "effect_target_set_calc_norm": "0x01B031C8",
       "effect_target_set_org_mtx": "0x01B03348",
-      "func_01B03720": "0x01B03720",
+      "effect_chr_dispose_with_mgrp": "0x01B03720",
       "effect_motion_seq_end": "0x01B03E18",
       "func_01B06570": "0x01B06570"
     }
@@ -142,7 +142,7 @@
     "discovered_code_bytes": 76,
     "syms": {
       "D_01B009B0": "0x01B009B0",
-      "func_01B036E0": "0x01B036E0"
+      "effect_chr_alloc_with_mgrp": "0x01B036E0"
     }
   },
   {
@@ -175,7 +175,7 @@
       "effect_target_get_bone_pos": "0x01B02578",
       "particle_mgr_get_shape_anim": "0x01B04F88",
       "vec3_add_rotated_offset": "0x01B05830",
-      "func_01B05DC0": "0x01B05DC0",
+      "shape_player_init": "0x01B05DC0",
       "func_01B08638": "0x01B08638"
     }
   },
@@ -267,7 +267,7 @@
       "D_01B0914C": "0x01B0914C",
       "effect_motion_seq_update": "0x01B03B78",
       "effect_task_free": "0x01B04718",
-      "func_01B05D80": "0x01B05D80",
+      "shape_draw_work_reset": "0x01B05D80",
       "func_01B065A8": "0x01B065A8",
       "func_01B07FA8": "0x01B07FA8"
     }
@@ -284,7 +284,7 @@
     "syms": {
       "D_01B08FE0": "0x01B08FE0",
       "D_01B09148": "0x01B09148",
-      "func_01B031C8": "0x01B031C8",
+      "effect_target_set_calc_norm": "0x01B031C8",
       "effect_target_set_org_mtx": "0x01B03348",
       "effect_target_make_scale_rot_mtx": "0x01B038C8",
       "particle_mgr_start": "0x01B049F8",

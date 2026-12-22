@@ -47,8 +47,8 @@ float effect_target_get_yaw(int a0);
 void func_01B01CA0(int a0, void *a1, int a2);
 void effect_target_set_hide_effect(int idx, int val);
 void effect_target_set_org_mtx(int idx, void *dst);
-void *func_01B032A8(int id);
-void func_01B032E8(int id);
+void *effect_chr_alloc_with_mgrp(int id);
+void effect_chr_dispose_with_mgrp(int id);
 int particle_mgr_update(void *a0, void *a1);
 
 void func_01B00EB8(void)
@@ -85,7 +85,7 @@ void func_01B00FB0(void)
     Ch_Dispose(effect_target_get_handle(0));
     Ch_Dispose(effect_target_get_handle(1));
     Ch_Dispose(effect_target_get_handle(2));
-    func_01B032E8(0x10AF);
+    effect_chr_dispose_with_mgrp(0x10AF);
 }
 
 void func_01B01020(void)
@@ -95,17 +95,17 @@ void func_01B01020(void)
     void *c;
     int i;
 
-    c = func_01B032A8(0x10AF);
+    c = effect_chr_alloc_with_mgrp(0x10AF);
     p->chrs[0] = c;
     p->ids[0] = 0x20;
     Ch_EnClip(c, 0);
 
-    c = func_01B032A8(0x10AF);
+    c = effect_chr_alloc_with_mgrp(0x10AF);
     p->chrs[1] = c;
     p->ids[1] = 0x21;
     Ch_EnClip(c, 0);
 
-    c = func_01B032A8(0x10AF);
+    c = effect_chr_alloc_with_mgrp(0x10AF);
     p->chrs[2] = c;
     p->ids[2] = 0x22;
     Ch_EnClip(c, 0);

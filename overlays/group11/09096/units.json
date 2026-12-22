@@ -108,7 +108,7 @@
       "func_01B016B0": "0x01B016B0",
       "effect_target_get_pos": "0x01B01D58",
       "func_01B016D0": "0x01B016D0",
-      "func_01B02DF0": "0x01B02DF0",
+      "effect_target_set_draw_en_effect": "0x01B02DF0",
       "func_01B05338": "0x01B05338",
       "effect_motion_seq_init": "0x01B03740",
       "effect_task_alloc": "0x01B04318",
@@ -141,8 +141,8 @@
       "effect_apply_damage": "0x01B030B8",
       "func_01B01778": "0x01B01778",
       "func_01B01730": "0x01B01730",
-      "func_01B02DF0": "0x01B02DF0",
-      "func_01B004C8": "0x01B004C8"
+      "effect_target_set_draw_en_effect": "0x01B02DF0",
+      "effect_task_terminate_after_delay": "0x01B004C8"
     },
     "cflags": [
       "-O2"

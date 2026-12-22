@@ -15,7 +15,7 @@ extern void effect_target_get_bone_pos(s32, s32, s32, float *);
 extern float effect_target_get_yaw(s32);
 extern ScaledImpactParticle *func_1B01440(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
-extern void func_1B05A20(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 static inline void *call_2b49a0(void *a0, s32 a1, s32 a2)
 {
@@ -100,7 +100,7 @@ void ovl_09461_0e18(void)
             p1->motion.acceleration[2] = 0.0f;
             p1->motion.acceleration[3] = 1.0f;
             p1->motion.colorHold = (float)d54;
-            func_1B05A20(&p1->motion.animation, data);
+            shape_player_init(&p1->motion.animation, data);
             p1->motion.startColor.rgba[2] = 0x60;
             p1->motion.startColor.rgba[3] = (func_002EFD78() % 0x41) + 0x20;
             p1->motion.endColor.rgba[3] = 0;
@@ -135,7 +135,7 @@ void ovl_09461_0e18(void)
             p2->motion.acceleration[2] = 0.0f;
             p2->motion.acceleration[3] = 1.0f;
             p2->motion.colorHold = (float)d54;
-            func_1B05A20(&p2->motion.animation, data);
+            shape_player_init(&p2->motion.animation, data);
             p2->motion.endColor.rgba[3] = 0;
             p2->colorDuration = 8;
             sc = (op_random_p(1.0f) + 1.0f) * 0.699999988079071f;
@@ -169,7 +169,7 @@ void ovl_09461_0e18(void)
         p3->motion.acceleration[2] = 0.0f;
         p3->motion.acceleration[3] = 1.0f;
         p3->motion.acceleration[1] = 0.20000000298023224f;
-        func_1B05A20(&p3->motion.animation, data);
+        shape_player_init(&p3->motion.animation, data);
         p3->colorDuration = 8;
         p3->motion.endColor.rgba[3] = 0;
         sc = (op_random_p(0.5f) + 1.0f) * 0.009999999776482582f;

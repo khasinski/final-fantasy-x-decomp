@@ -14,7 +14,7 @@
       "D_01B00620": "0x01B00620",
       "D_01B00628": "0x01B00628",
       "D_01B00670": "0x01B00670",
-      "D_01B00A48": "0x01B00A48",
+      "effect_task_terminate_after_delay": "0x01B00A48",
       "D_01B04F88": "0x01B04F88",
       "D_01B04FA8": "0x01B04FA8",
       "D_01B04FD0": "0x01B04FD0",
@@ -46,7 +46,7 @@
       "particle_mgr_init": "0x01B03B18",
       "particle_mgr_start": "0x01B03BF0",
       "particle_mgr_update": "0x01B03CD0",
-      "func_01B047D0": "0x01B047D0",
+      "float_table_sample_smooth": "0x01B047D0",
       "vec3_dir_to_pitch_yaw": "0x01B04920",
       "angle_table_sample_smooth": "0x01B04CF8"
     }

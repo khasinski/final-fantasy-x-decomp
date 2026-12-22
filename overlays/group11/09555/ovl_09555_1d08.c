@@ -97,9 +97,9 @@ extern void yiSetBackColor(void *);
 extern void *effect_target_get_handle(s32);
 extern void *effect_target_get_weapon_handle(s32, s32);
 extern void effect_target_set_org_mtx(s32, void *);
-extern void func_01B051F8(s32);
-extern void *func_01B05268(s32);
-extern void func_01B052A8(s32);
+extern void effect_chr_load_start(s32);
+extern void *effect_chr_alloc_with_mgrp(s32);
+extern void effect_chr_dispose_with_mgrp(s32);
 extern void effect_target_set_org_mtx_scale(s32, float);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_get_saved_back_color(s32 *);
@@ -108,7 +108,7 @@ extern void effect_task_free(void);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void mtx_scale_xyz(void *, float);
-extern void func_01B07948(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void func_01B07BA8(void *, void *, void *);
 extern void func_01B080F8(void);
 extern AnimatedParticleSlot *func_01B0A0B8(void);
@@ -124,18 +124,18 @@ void func_01B01D08(void)
     Ch_Dispose(effect_target_get_handle(3));
     Ch_Dispose(effect_target_get_handle(4));
     Ch_Dispose(effect_target_get_handle(5));
-    func_01B052A8(0x301A);
-    func_01B052A8(0x301B);
-    func_01B052A8(0x301C);
+    effect_chr_dispose_with_mgrp(0x301A);
+    effect_chr_dispose_with_mgrp(0x301B);
+    effect_chr_dispose_with_mgrp(0x301C);
     effect_set_map_render(1);
     func_01B080F8();
 }
 
 void func_01B01D70(void)
 {
-    func_01B051F8(0x301A);
-    func_01B051F8(0x301B);
-    func_01B051F8(0x301C);
+    effect_chr_load_start(0x301A);
+    effect_chr_load_start(0x301B);
+    effect_chr_load_start(0x301C);
 }
 
 void func_01B01D98(void)
@@ -144,17 +144,17 @@ void func_01B01D98(void)
     Obj1258 *d = &D_01B01258;
     void *p;
 
-    p = func_01B05268(0x301A);
+    p = effect_chr_alloc_with_mgrp(0x301A);
     d->pC4 = p;
     d->b17 = 0x20;
     Ch_EnClip(p, 0);
 
-    p = func_01B05268(0x301B);
+    p = effect_chr_alloc_with_mgrp(0x301B);
     d->pC8 = p;
     d->b18 = 0x21;
     Ch_EnClip(p, 0);
 
-    p = func_01B05268(0x301C);
+    p = effect_chr_alloc_with_mgrp(0x301C);
     d->pCC = p;
     d->b19 = 0x22;
     Ch_EnClip(p, 0);
@@ -529,7 +529,7 @@ void func_01B02B90(void)
             if (sp == 0) {
                 return;
             }
-            func_01B07948(&sp->animation, *particle_mgr_get_shape_anim(D_01B0AA60, 2));
+            shape_player_init(&sp->animation, *particle_mgr_get_shape_anim(D_01B0AA60, 2));
             copy_vec(sp->pos, pos);
             sp->pos[0] += op_random(1.0f);
             sp->pos[1] += op_random(1.0f);
@@ -552,7 +552,7 @@ void func_01B02B90(void)
                 if (sp == 0) {
                     return;
                 }
-                func_01B07948(&sp->animation, op_oef2_a_get(D_01B10320, 9, 0));
+                shape_player_init(&sp->animation, op_oef2_a_get(D_01B10320, 9, 0));
                 copy_vec(sp->pos, pos);
                 sp->pos[0] += op_random(1.0f);
                 sp->pos[1] += op_random(1.0f);

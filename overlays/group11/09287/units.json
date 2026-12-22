@@ -52,7 +52,7 @@
     "functions": 1,
     "discovered_code_bytes": 124,
     "syms": {
-      "D_01B00A20": "0x01B00A20",
+      "effect_task_terminate_after_delay": "0x01B00A20",
       "D_01B05FE8": "0x01B05FE8",
       "D_01B069F8": "0x01B069F8",
       "D_01B06DD4": "0x01B06DD4",
@@ -80,7 +80,7 @@
       "func_002EFD78": "0x002EFD78",
       "effect_target_get_bone_pos": "0x01B01B60",
       "particle_mgr_get_shape_anim": "0x01B04570",
-      "func_01B053A8": "0x01B053A8",
+      "shape_player_init": "0x01B053A8",
       "func_01B05AB0": "0x01B05AB0"
     },
     "cflags": [

@@ -31,7 +31,7 @@
       "effect_task_enqueue": "0x01B051B8",
       "particle_mgr_init": "0x01B05278",
       "particle_mgr_update": "0x01B05430",
-      "func_01B066D8": "0x01B066D8",
+      "shape_draw_work_reset": "0x01B066D8",
       "func_01B088E0": "0x01B088E0",
       "func_01B08900": "0x01B08900",
       "func_01B08A00": "0x01B08A00",
@@ -51,7 +51,7 @@
       "D_01B00678": "0x01B00678",
       "D_01B09098": "0x01B09098",
       "effect_target_get_handle": "0x01B02878",
-      "func_01B03B80": "0x01B03B80"
+      "effect_target_set_weight": "0x01B03B80"
     }
   },
   {
@@ -95,10 +95,10 @@
       "curve_blend_5pt": "0x01B05EC8",
       "vec3_dir_to_pitch_yaw": "0x01B06080",
       "vec3_add_rotated_offset": "0x01B06188",
-      "func_01B06228": "0x01B06228",
-      "func_01B06268": "0x01B06268",
+      "vec3_distance": "0x01B06228",
+      "vec3_distance_xz": "0x01B06268",
       "angle_unwrap_signed": "0x01B06358",
-      "func_01B06718": "0x01B06718",
+      "shape_player_init": "0x01B06718",
       "func_01B08A98": "0x01B08A98"
     }
   },
@@ -242,7 +242,7 @@
       "func_01B01610": "0x01B01610",
       "effect_target_get_pos": "0x01B02A30",
       "effect_motion_seq_init": "0x01B04418",
-      "func_01B06228": "0x01B06228"
+      "vec3_distance": "0x01B06228"
     }
   },
   {
@@ -310,7 +310,7 @@
       "effect_get_map_center": "0x01B03DF0",
       "vec3_dir_to_pitch_yaw": "0x01B06080",
       "vec3_add_rotated_offset": "0x01B06188",
-      "func_01B06268": "0x01B06268",
+      "vec3_distance_xz": "0x01B06268",
       "angle_unwrap_signed": "0x01B06358"
     }
   }

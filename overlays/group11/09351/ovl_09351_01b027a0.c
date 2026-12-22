@@ -14,7 +14,7 @@ extern float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4)
 extern void particle_mgr_free(void *a0, void *a1);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
-extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_task_free(P8Task *a0);
 
 void func_01B027A0(void)
@@ -61,7 +61,7 @@ void func_01B02860(P8Task *a0)
             if (p == 0) {
                 break;
             }
-            func_01B09EE0(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 0));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 0));
             COPY_VEC(p->pos, v00);
             p->pos[0] += op_random(8.0f);
             p->pos[1] += op_random(8.0f);

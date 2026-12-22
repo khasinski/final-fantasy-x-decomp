@@ -21,7 +21,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_0da0(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
-extern void ovl_0938(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09111_0b20(P8Task *task)
 {
@@ -55,6 +55,6 @@ void ovl_09111_0b20(P8Task *task)
     effect_motion_seq_update(&g_55e8);
     b = particle_mgr_update(&g_57e8, g_5bc4);
     if (b == 1 && g_57e0 == 1 && a == 1) {
-        SetTaskCountdown(task, 3, ovl_0938);
+        SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
 }

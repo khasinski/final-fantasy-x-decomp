@@ -44,7 +44,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern float bezier_eval_cubic(float, float, float, float, float);
 extern struct Chr *effect_target_get_handle(s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
-extern void func_01B02D40(s32);
+extern void effect_chr_dispose_with_mgrp(s32);
 extern void func_01B011B8(void);
 extern int effect_motion_seq_update(P8Motion *);
 
@@ -119,7 +119,7 @@ void ovl_09249_0c80(void)
         if (s4->w550 <= 0) {
             effect_motion_seq_end(&D_01B06290, 0);
             Ch_Dispose(effect_target_get_handle(1));
-            func_01B02D40(12308);
+            effect_chr_dispose_with_mgrp(12308);
             func_01B05A98(s4->sub440, 0.3f, 1.0f, 30, 10);
             s4->done = 1;
             s4->state = 4;

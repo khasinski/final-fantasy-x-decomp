@@ -38,13 +38,13 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B090F8(void *);
 extern void func_01B08B60(void *, int);
-extern void func_01B06320(void);
+extern void shape_draw_work_reset(void);
 extern int func_01B08548(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
-extern void func_01B03628(int);
+extern void effect_set_party_visible(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void func_01B092A0(void *);
@@ -93,7 +93,7 @@ void func_01B01710(P8Task *a0)
     int s0;
     int v1;
 
-    func_01B06320();
+    shape_draw_work_reset();
     D_01B009A4 = D_01B097B0;
     s0 = func_01B08548(&D_01B09728);
     v1 = effect_motion_seq_update(&D_01B09788);
@@ -117,7 +117,7 @@ void func_01B01818(void)
 {
     Obj9394 *s0 = D_01B097A8;
 
-    func_01B03628(0);
+    effect_set_party_visible(0);
     s0->w980 = 0;
     s0->f984 = effect_target_get_yaw(-1);
     s0->w988 = 0;
@@ -130,5 +130,5 @@ void func_01B01818(void)
 void func_01B01880(void)
 {
     func_01B092A0(D_01B097A8->subC30);
-    func_01B03628(1);
+    effect_set_party_visible(1);
 }

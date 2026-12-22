@@ -21,7 +21,7 @@ extern void func_01B0D8B0(void *, s32);
 
 void func_01B06380(void) {
     op_oef2_set2(&D_01C03DD0);
-    func_01B08C70(&D_01C03DD0, 0, 0x16);
+    effect_tex_clut_cue_range(&D_01C03DD0, 0, 0x16);
 }
 
 s32 func_01B063B8(void) {

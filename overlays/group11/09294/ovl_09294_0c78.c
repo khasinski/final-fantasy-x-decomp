@@ -13,13 +13,13 @@ extern P8CharacterPath g_6a40[];
 extern P8Motion g_6a18;
 extern int g_7f84;
 extern P8PppMgr g_7ba8;
-extern void fn_08e0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, int);
 extern ShapeParticle *func_01B05BC8(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
-extern void func_01B054C0(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09294_0c78(P8Task *task)
 {
@@ -38,7 +38,7 @@ void ovl_09294_0c78(P8Task *task)
     r0 = effect_motion_seq_update(&g_6a18);
     r1 = particle_mgr_update(&g_7ba8, g_7f84);
     if (r1 == 1 && ok == 1 && r0 == 1) {
-        SetTaskCountdown(task, 3, fn_08e0);
+        SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
 }
 
@@ -55,7 +55,7 @@ void ovl_09294_0da0(P8CharacterPath *arg)
         return;
     }
     MsGetChrPos(arg->characterId, pos);
-    func_01B054C0(&p->animation, *particle_mgr_get_shape_anim(&g_7ba8, 3));
+    shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&g_7ba8, 3));
     p->position[0] = pos[0];
     p->position[1] = pos[1] - 4.0f;
     p->position[2] = pos[2];

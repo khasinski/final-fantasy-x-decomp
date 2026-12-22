@@ -29,7 +29,7 @@ extern OvlTask9111 *effect_task_alloc(void (*)(void *));
 extern void effect_task_enqueue(OvlTask9111 *);
 extern void effect_task_free(void *);
 extern void effect_target_set_transparent(int, int, float);
-extern float ovl_4980(float, void *, int, int);
+extern float float_table_sample_smooth(float, void *, int, int);
 extern float angle_table_sample_smooth(float, void *, int, int);
 extern int effect_target_get_chr_id(int);
 extern void MsSetChrDirF(int, float);
@@ -99,9 +99,9 @@ void ovl_09111_0f40(void *task)
 
     t = g_57d0 + 0.1f;
     g_57d0 = t;
-    pos[0] = ovl_4980(t, &g_56d0[0][0], 6, 4);
+    pos[0] = float_table_sample_smooth(t, &g_56d0[0][0], 6, 4);
     pos[1] = g_56d0[0][1];
-    pos[2] = ovl_4980(t, &g_56d0[0][2], 6, 4);
+    pos[2] = float_table_sample_smooth(t, &g_56d0[0][2], 6, 4);
     pos[3] = 1.0f;
 
     ang = 4.712389f - angle_table_sample_smooth(t, &g_56d0[0][3], 6, 4);

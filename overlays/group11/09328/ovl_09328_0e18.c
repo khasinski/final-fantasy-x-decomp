@@ -8,7 +8,7 @@
 extern P8Motion D_01B064B8;
 extern P8PppMgr D_01B06528;
 extern void *D_01B0656C;
-extern void D_01B00880(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void particle_apply_damage(P8PObj *);
 
 extern int effect_motion_seq_update(P8Motion *);
@@ -33,7 +33,7 @@ void ovl_09328_0e18(P8Task *s2)
     r = particle_mgr_update(&D_01B06528, D_01B0656C);
     if (r == 1 && s1 == 1 && s0 == 1) {
         s2->arg.value = 3;
-        s2->top->fn = D_01B00880;
+        s2->top->fn = effect_task_terminate_after_delay;
     }
 }
 

@@ -35,7 +35,7 @@
       "func_01B021A8": "0x01B021A8",
       "effect_target_get_yaw": "0x01B02680",
       "effect_target_get_pos": "0x01B027A8",
-      "func_01B03840": "0x01B03840",
+      "effect_target_set_draw_en_effect": "0x01B03840",
       "effect_motion_seq_init": "0x01B04190",
       "effect_set_map_color_mod": "0x01B045D8",
       "effect_task_alloc": "0x01B04D68",

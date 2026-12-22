@@ -12,7 +12,7 @@ extern EffectScript D_01B0A488;
 extern EffectScript D_01B0A4E8;
 extern P8Motion D_01B0A548;
 
-extern void func_01B07038(void);
+extern void shape_draw_work_reset(void);
 extern s32 func_01B09260(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B02010(void);
@@ -22,7 +22,7 @@ void func_01B01D28(void *a0) {
     PartScene9612 *s = D_01B0A568;
     s32 r;
 
-    func_01B07038();
+    shape_draw_work_reset();
     D_01B01874 = D_01B0A56C;
     r = func_01B09260(&D_01B0A488);
     func_01B09260(&D_01B0A4E8);

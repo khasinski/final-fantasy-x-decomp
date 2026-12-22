@@ -9,7 +9,7 @@ extern void *D_01B00D8C;
 
 int MsEffectCameraGet(s32 a, u32 b, s32 c);
 int MsCameraResetMove(int camera, s32 idx);
-void func_01B06C28(void);
+void effect_pause_special_camera(void);
 void func_01B0A058(EffectCamera *s);
 P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_enqueue(P8Task *n);
@@ -28,7 +28,7 @@ void func_01B098B8(s32 a0)
     MsCameraResetMove(D_01B115A4, 1);
 
     if (D_01B00D8C == 0) {
-        func_01B06C28();
+        effect_pause_special_camera();
     }
 
     s = D_01B115B0;

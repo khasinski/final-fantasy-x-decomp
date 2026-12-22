@@ -22,7 +22,7 @@ extern P8PObj g_ovl_ctx[];
 extern void *g_ovl_ptr_64a0;
 extern void *g_ovl_ptr_64a4;
 
-extern void fn_ovl_0900(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void fn_ovl_0cc0(struct ScriptWork *, int);
 extern void fn_ovl_0d38(struct ScriptWork *, int);
 extern int effect_target_get_chr_id(int);
@@ -114,6 +114,6 @@ void ovl_09457_0c10(P8Task *task)
     fn_ovl_4578(g_ovl_ptr_5150);
     if (particle_mgr_update(&g_ovl_mgr, g_ovl_ptr_64a4) == 1 && r == 1 && g_ovl_513c <= 0) {
         task->arg.value = 3;
-        task->top->fn = fn_ovl_0900;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }

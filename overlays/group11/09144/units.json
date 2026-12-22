@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 120,
     "syms": {
-      "fn_ovl_0880": "0x01B00880",
+      "effect_task_terminate_after_delay": "0x01B00880",
       "particle_mgr_update": "0x01B03920",
       "g_ovl_cfade_flags": "0x01B047A0",
       "g_ovl_mgr": "0x01B047A8",
@@ -25,7 +25,7 @@
         "text_start": "0x01B00AE8",
         "text_end": "0x01B00B60",
         "syms": {
-          "fn_ovl_0880": "0x01B00880",
+          "effect_task_terminate_after_delay": "0x01B00880",
           "particle_mgr_update": "0x01B03920",
           "g_ovl_cfade_flags": "0x01B047A0",
           "g_ovl_mgr": "0x01B047A8",

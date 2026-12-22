@@ -1866,7 +1866,7 @@
       "D_01B0B718": "0x01B0B718",
       "func_01B01768": "0x01B01768",
       "curve_blend_5pt": "0x01B01A98",
-      "func_01B01B00": "0x01B01B00"
+      "float_table_sample_smooth": "0x01B01B00"
     },
     "container_layouts": [
       {
@@ -1879,7 +1879,7 @@
           "D_01B0B718": "0x01B0B718",
           "func_01B01768": "0x01B01768",
           "curve_blend_5pt": "0x01B01A98",
-          "func_01B01B00": "0x01B01B00"
+          "float_table_sample_smooth": "0x01B01B00"
         },
         "rodata_start": "0x01B0B718"
       },
@@ -1893,7 +1893,7 @@
           "D_01B0B718": "0x01B05EA8",
           "func_01B01768": "0x01B00CF8",
           "curve_blend_5pt": "0x01B01028",
-          "func_01B01B00": "0x01B01090"
+          "float_table_sample_smooth": "0x01B01090"
         },
         "rodata_start": "0x01B05EA8"
       },
@@ -1907,7 +1907,7 @@
           "D_01B0B718": "0x01B0B5F8",
           "func_01B01768": "0x01B01768",
           "curve_blend_5pt": "0x01B01A98",
-          "func_01B01B00": "0x01B01B00"
+          "float_table_sample_smooth": "0x01B01B00"
         },
         "rodata_start": "0x01B0B5F8"
       },
@@ -1921,7 +1921,7 @@
           "D_01B0B718": "0x01B0B058",
           "func_01B01768": "0x01B01510",
           "curve_blend_5pt": "0x01B01840",
-          "func_01B01B00": "0x01B018A8"
+          "float_table_sample_smooth": "0x01B018A8"
         },
         "rodata_start": "0x01B0B058"
       },
@@ -1935,7 +1935,7 @@
           "D_01B0B718": "0x01B0AF28",
           "func_01B01768": "0x01B01510",
           "curve_blend_5pt": "0x01B01840",
-          "func_01B01B00": "0x01B018A8"
+          "float_table_sample_smooth": "0x01B018A8"
         },
         "rodata_start": "0x01B0AF28"
       }
@@ -2220,7 +2220,7 @@
     "syms": {
       "D_01B0B6C0": "0x01B0B6C0",
       "curve_blend_5pt": "0x01B01A98",
-      "func_01B01B00": "0x01B01B00"
+      "float_table_sample_smooth": "0x01B01B00"
     },
     "container_layouts": [
       {
@@ -2230,7 +2230,7 @@
         "syms": {
           "D_01B0B6C0": "0x01B0B6C0",
           "curve_blend_5pt": "0x01B01A98",
-          "func_01B01B00": "0x01B01B00"
+          "float_table_sample_smooth": "0x01B01B00"
         },
         "rodata_start": "0x01B0B6C0"
       },
@@ -2241,7 +2241,7 @@
         "syms": {
           "D_01B0B6C0": "0x01B05E50",
           "curve_blend_5pt": "0x01B01028",
-          "func_01B01B00": "0x01B01090"
+          "float_table_sample_smooth": "0x01B01090"
         },
         "rodata_start": "0x01B05E50"
       },
@@ -2252,7 +2252,7 @@
         "syms": {
           "D_01B0B6C0": "0x01B0B5A0",
           "curve_blend_5pt": "0x01B01A98",
-          "func_01B01B00": "0x01B01B00"
+          "float_table_sample_smooth": "0x01B01B00"
         },
         "rodata_start": "0x01B0B5A0"
       },
@@ -2263,7 +2263,7 @@
         "syms": {
           "D_01B0B6C0": "0x01B0B000",
           "curve_blend_5pt": "0x01B01840",
-          "func_01B01B00": "0x01B018A8"
+          "float_table_sample_smooth": "0x01B018A8"
         },
         "rodata_start": "0x01B0B000"
       },
@@ -2274,7 +2274,7 @@
         "syms": {
           "D_01B0B6C0": "0x01B0AED0",
           "curve_blend_5pt": "0x01B01840",
-          "func_01B01B00": "0x01B018A8"
+          "float_table_sample_smooth": "0x01B018A8"
         },
         "rodata_start": "0x01B0AED0"
       }
@@ -3829,7 +3829,7 @@
       "func_01B02C00": "0x01B02C00",
       "func_01B02C80": "0x01B02C80",
       "effect_get_map_center": "0x01B02420",
-      "func_01B01DF8": "0x01B01DF8"
+      "vec3_distance": "0x01B01DF8"
     },
     "container_layouts": [
       {
@@ -3871,7 +3871,7 @@
           "func_01B02C00": "0x01B02C00",
           "func_01B02C80": "0x01B02C80",
           "effect_get_map_center": "0x01B02420",
-          "func_01B01DF8": "0x01B01DF8"
+          "vec3_distance": "0x01B01DF8"
         }
       },
       {
@@ -3913,7 +3913,7 @@
           "func_01B02C00": "0x01B02C00",
           "func_01B02C80": "0x01B02C80",
           "effect_get_map_center": "0x01B02420",
-          "func_01B01DF8": "0x01B01DF8"
+          "vec3_distance": "0x01B01DF8"
         }
       }
     ]

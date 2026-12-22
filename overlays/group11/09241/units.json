@@ -30,7 +30,7 @@
     "functions": 1,
     "discovered_code_bytes": 120,
     "syms": {
-      "fn_ovl_2378": "0x01B02378",
+      "effect_tex_clut_cue_range": "0x01B02378",
       "effect_save_screen_color": "0x01B02AA8",
       "effect_sound_cue_range": "0x01B02C40",
       "effect_task_pool_init": "0x01B03190",
@@ -49,7 +49,7 @@
         "text_start": "0x01B005C0",
         "text_end": "0x01B00638",
         "syms": {
-          "fn_ovl_2378": "0x01B02378",
+          "effect_tex_clut_cue_range": "0x01B02378",
           "effect_save_screen_color": "0x01B02AA8",
           "effect_sound_cue_range": "0x01B02C40",
           "effect_task_pool_init": "0x01B03190",
@@ -65,7 +65,7 @@
         "text_start": "0x01B00A70",
         "text_end": "0x01B00AE8",
         "syms": {
-          "fn_ovl_2378": "0x01B028E8",
+          "effect_tex_clut_cue_range": "0x01B028E8",
           "effect_save_screen_color": "0x01B03018",
           "effect_sound_cue_range": "0x01B031B0",
           "effect_task_pool_init": "0x01B03700",
@@ -81,7 +81,7 @@
         "text_start": "0x01B00968",
         "text_end": "0x01B009E0",
         "syms": {
-          "fn_ovl_2378": "0x01B03E38",
+          "effect_tex_clut_cue_range": "0x01B03E38",
           "effect_save_screen_color": "0x01B04568",
           "effect_sound_cue_range": "0x01B04700",
           "effect_task_pool_init": "0x01B04C50",
@@ -97,7 +97,7 @@
         "text_start": "0x01B009F0",
         "text_end": "0x01B00A68",
         "syms": {
-          "fn_ovl_2378": "0x01B03DE8",
+          "effect_tex_clut_cue_range": "0x01B03DE8",
           "effect_save_screen_color": "0x01B04518",
           "effect_sound_cue_range": "0x01B046B0",
           "effect_task_pool_init": "0x01B04C00",
@@ -113,7 +113,7 @@
         "text_start": "0x01B00AF0",
         "text_end": "0x01B00B68",
         "syms": {
-          "fn_ovl_2378": "0x01B02CE8",
+          "effect_tex_clut_cue_range": "0x01B02CE8",
           "effect_save_screen_color": "0x01B03418",
           "effect_sound_cue_range": "0x01B035B0",
           "effect_task_pool_init": "0x01B03B00",
@@ -129,7 +129,7 @@
         "text_start": "0x01B00AC0",
         "text_end": "0x01B00B38",
         "syms": {
-          "fn_ovl_2378": "0x01B03020",
+          "effect_tex_clut_cue_range": "0x01B03020",
           "effect_save_screen_color": "0x01B03750",
           "effect_sound_cue_range": "0x01B038E8",
           "effect_task_pool_init": "0x01B03E38",
@@ -145,7 +145,7 @@
         "text_start": "0x01B007A0",
         "text_end": "0x01B00818",
         "syms": {
-          "fn_ovl_2378": "0x01B02608",
+          "effect_tex_clut_cue_range": "0x01B02608",
           "effect_save_screen_color": "0x01B02D38",
           "effect_sound_cue_range": "0x01B02ED0",
           "effect_task_pool_init": "0x01B03420",
@@ -161,7 +161,7 @@
         "text_start": "0x01B00990",
         "text_end": "0x01B00A08",
         "syms": {
-          "fn_ovl_2378": "0x01B02A90",
+          "effect_tex_clut_cue_range": "0x01B02A90",
           "effect_save_screen_color": "0x01B031C0",
           "effect_sound_cue_range": "0x01B03358",
           "effect_task_pool_init": "0x01B038A8",
@@ -177,7 +177,7 @@
         "text_start": "0x01B00AE0",
         "text_end": "0x01B00B58",
         "syms": {
-          "fn_ovl_2378": "0x01B04D48",
+          "effect_tex_clut_cue_range": "0x01B04D48",
           "effect_save_screen_color": "0x01B05478",
           "effect_sound_cue_range": "0x01B05610",
           "effect_task_pool_init": "0x01B05B60",
@@ -193,7 +193,7 @@
         "text_start": "0x01B00910",
         "text_end": "0x01B00988",
         "syms": {
-          "fn_ovl_2378": "0x01B02C60",
+          "effect_tex_clut_cue_range": "0x01B02C60",
           "effect_save_screen_color": "0x01B03390",
           "effect_sound_cue_range": "0x01B03528",
           "effect_task_pool_init": "0x01B03A78",
@@ -209,7 +209,7 @@
         "text_start": "0x01B006A8",
         "text_end": "0x01B00720",
         "syms": {
-          "fn_ovl_2378": "0x01B02498",
+          "effect_tex_clut_cue_range": "0x01B02498",
           "effect_save_screen_color": "0x01B02BC8",
           "effect_sound_cue_range": "0x01B02D60",
           "effect_task_pool_init": "0x01B032B0",
@@ -225,7 +225,7 @@
         "text_start": "0x01B008B0",
         "text_end": "0x01B00928",
         "syms": {
-          "fn_ovl_2378": "0x01B02808",
+          "effect_tex_clut_cue_range": "0x01B02808",
           "effect_save_screen_color": "0x01B02F38",
           "effect_sound_cue_range": "0x01B030D0",
           "effect_task_pool_init": "0x01B03620",
@@ -241,7 +241,7 @@
         "text_start": "0x01B007E8",
         "text_end": "0x01B00860",
         "syms": {
-          "fn_ovl_2378": "0x01B025A8",
+          "effect_tex_clut_cue_range": "0x01B025A8",
           "effect_save_screen_color": "0x01B02CD8",
           "effect_sound_cue_range": "0x01B02E70",
           "effect_task_pool_init": "0x01B033C0",
@@ -257,7 +257,7 @@
         "text_start": "0x01B00A08",
         "text_end": "0x01B00A80",
         "syms": {
-          "fn_ovl_2378": "0x01B02A88",
+          "effect_tex_clut_cue_range": "0x01B02A88",
           "effect_save_screen_color": "0x01B031B8",
           "effect_sound_cue_range": "0x01B03350",
           "effect_task_pool_init": "0x01B038A0",
@@ -273,7 +273,7 @@
         "text_start": "0x01B008B8",
         "text_end": "0x01B00930",
         "syms": {
-          "fn_ovl_2378": "0x01B026B8",
+          "effect_tex_clut_cue_range": "0x01B026B8",
           "effect_save_screen_color": "0x01B02DE8",
           "effect_sound_cue_range": "0x01B02F80",
           "effect_task_pool_init": "0x01B034D0",
@@ -289,7 +289,7 @@
         "text_start": "0x01B00718",
         "text_end": "0x01B00790",
         "syms": {
-          "fn_ovl_2378": "0x01B026E8",
+          "effect_tex_clut_cue_range": "0x01B026E8",
           "effect_save_screen_color": "0x01B02E18",
           "effect_sound_cue_range": "0x01B02FB0",
           "effect_task_pool_init": "0x01B03500",
@@ -305,7 +305,7 @@
         "text_start": "0x01B00840",
         "text_end": "0x01B008B8",
         "syms": {
-          "fn_ovl_2378": "0x01B026A8",
+          "effect_tex_clut_cue_range": "0x01B026A8",
           "effect_save_screen_color": "0x01B02DD8",
           "effect_sound_cue_range": "0x01B02F70",
           "effect_task_pool_init": "0x01B034C0",
@@ -321,7 +321,7 @@
         "text_start": "0x01B00638",
         "text_end": "0x01B006B0",
         "syms": {
-          "fn_ovl_2378": "0x01B02700",
+          "effect_tex_clut_cue_range": "0x01B02700",
           "effect_save_screen_color": "0x01B02E30",
           "effect_sound_cue_range": "0x01B02FC8",
           "effect_task_pool_init": "0x01B03518",
@@ -337,7 +337,7 @@
         "text_start": "0x01B00900",
         "text_end": "0x01B00978",
         "syms": {
-          "fn_ovl_2378": "0x01B03908",
+          "effect_tex_clut_cue_range": "0x01B03908",
           "effect_save_screen_color": "0x01B04038",
           "effect_sound_cue_range": "0x01B041D0",
           "effect_task_pool_init": "0x01B04720",
@@ -353,7 +353,7 @@
         "text_start": "0x01B00890",
         "text_end": "0x01B00908",
         "syms": {
-          "fn_ovl_2378": "0x01B02918",
+          "effect_tex_clut_cue_range": "0x01B02918",
           "effect_save_screen_color": "0x01B03048",
           "effect_sound_cue_range": "0x01B031E0",
           "effect_task_pool_init": "0x01B03730",
@@ -369,7 +369,7 @@
         "text_start": "0x01B009E0",
         "text_end": "0x01B00A58",
         "syms": {
-          "fn_ovl_2378": "0x01B028E0",
+          "effect_tex_clut_cue_range": "0x01B028E0",
           "effect_save_screen_color": "0x01B03010",
           "effect_sound_cue_range": "0x01B031A8",
           "effect_task_pool_init": "0x01B036F8",
@@ -385,7 +385,7 @@
         "text_start": "0x01B00638",
         "text_end": "0x01B006B0",
         "syms": {
-          "fn_ovl_2378": "0x01B02700",
+          "effect_tex_clut_cue_range": "0x01B02700",
           "effect_save_screen_color": "0x01B02E30",
           "effect_sound_cue_range": "0x01B02FC8",
           "effect_task_pool_init": "0x01B03518",

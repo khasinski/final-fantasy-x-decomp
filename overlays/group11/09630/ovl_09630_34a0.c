@@ -12,7 +12,7 @@ extern P8Motion D_01B0C090;
 extern MeshEffect09630 *D_01B0C0B0;
 extern s32 D_01B0C0B4;
 
-extern void func_01B08A50(void);
+extern void shape_draw_work_reset(void);
 extern s32 func_01B0AC78(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 extern void func_01B09278(void);
@@ -24,7 +24,7 @@ void func_01B034A0(void *s2) {
     MeshEffect09630 *s1 = D_01B0C0B0;
     s32 s0;
 
-    func_01B08A50();
+    shape_draw_work_reset();
     D_01B00D54 = D_01B0C0B4;
     s0 = func_01B0AC78(&D_01B0BF90);
     func_01B0AC78(&D_01B0BFF0);

@@ -21,7 +21,7 @@ extern EffectScript D_01B07D18;
 extern EffectScript D_01B07D78;
 extern P8PppMgr D_01B07E88;
 extern void *D_01B08134;
-extern void D_01B00CC0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern BlurTrack D_01B07DF8;
 extern float D_01B07E84;
 extern P8PObj D_01B07ED0;
@@ -54,7 +54,7 @@ void ovl_09347_0f38(P8Task *s3)
         func_01B06708();
         effect_target_set_visible(-1, 0);
         s3->arg.value = 3;
-        s3->top->fn = D_01B00CC0;
+        s3->top->fn = effect_task_terminate_after_delay;
     }
 }
 

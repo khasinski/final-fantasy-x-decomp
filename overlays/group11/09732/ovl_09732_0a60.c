@@ -26,7 +26,7 @@ extern void ovl_7150(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void ovl_7270(void *, int);
-extern void ovl_4f48(void);
+extern void shape_draw_work_reset(void);
 extern int ovl_7170(EffectScript *);
 extern void ovl_0c88(void);
 extern void effect_task_free(void *);
@@ -71,7 +71,7 @@ void ovl_09732_0b90(P8Task *task)
 {
     OvlWork9732 *w = g_78bc;
 
-    ovl_4f48();
+    shape_draw_work_reset();
     g_794 = g_78c0;
     if (ovl_7170(&g_7860) == 1) {
         w->done = 1;

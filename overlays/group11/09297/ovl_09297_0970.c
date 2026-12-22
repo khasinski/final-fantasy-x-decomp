@@ -9,7 +9,7 @@ extern void effect_targets_init_battle(void);
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
-extern void ovl_2bc0(void *, int, int);
+extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 
 int ovl_09297_0970(int arg0)
@@ -21,7 +21,7 @@ int ovl_09297_0970(int arg0)
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(g_res_data);
-    ovl_2bc0(g_res_data, 0, 8);
+    effect_tex_clut_cue_range(g_res_data, 0, 8);
     effect_sound_cue_range(g_res_data, 0, 1000);
     g_7434 = 0;
     return 0;

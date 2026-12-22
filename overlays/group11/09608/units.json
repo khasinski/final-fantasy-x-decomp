@@ -52,7 +52,7 @@
     "discovered_code_bytes": 300,
     "syms": {
       "D_01B00040": "0x01B00040",
-      "D_01B008B8": "0x01B008B8",
+      "effect_task_terminate_after_delay": "0x01B008B8",
       "D_01B04568": "0x01B04568",
       "D_01B045C8": "0x01B045C8",
       "D_01B045D8": "0x01B045D8",

@@ -22,11 +22,11 @@ extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleMo
 extern void func_01B0C758(ParticleShake *, s32);
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
-extern void func_01B07000(s32);
+extern void effect_set_other_allies_visible(s32);
 
 extern void effect_targets_get_center_pos(void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
-extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 
 void ovl_09351_01b056f0(void)
@@ -104,7 +104,7 @@ void ovl_09351_01b056f0(void)
 
     effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(&D_01B0E808, 0);
-    func_01B07000(1);
+    effect_set_other_allies_visible(1);
 }
 
 void ovl_09351_01b05948(void)
@@ -132,7 +132,7 @@ void ovl_09351_01b05948(void)
             break;
         }
         tex = particle_mgr_get_shape_anim(D_01B0D6B8, 0);
-        func_01B09EE0(&p->animation, *tex);
+        shape_player_init(&p->animation, *tex);
         sceVu0UnitMatrix(mtx);
         sceVu0RotMatrixY(mtx, mtx, op_random(3.1415927f));
         r = op_random(100.0f);
@@ -165,7 +165,7 @@ void ovl_09351_01b05948(void)
             break;
         }
         tex = particle_mgr_get_shape_anim(D_01B0D6B8, 1);
-        func_01B09EE0(&p->animation, *tex);
+        shape_player_init(&p->animation, *tex);
         sceVu0UnitMatrix(mtx);
         sceVu0RotMatrixY(mtx, mtx, op_random(3.1415927f));
         r = op_random(100.0f);

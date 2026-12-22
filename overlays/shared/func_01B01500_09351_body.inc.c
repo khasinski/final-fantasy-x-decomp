@@ -6,7 +6,7 @@
     op_vram_clear(0x3400, 0x800);
     func_01B01700();
     op_oef2_set2(D_01B13FE0);
-    func_01B07870(D_01B13FE0, 0, 1000);
+    effect_tex_clut_cue_range(D_01B13FE0, 0, 1000);
     effect_sound_cue_range(D_01B13FE0, 0, 1000);
     op_oef2_set2(D_01BE9C10);
     effect_sound_cue_range(D_01BE9C10, 0, 1000);

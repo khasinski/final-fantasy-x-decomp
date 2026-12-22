@@ -23,7 +23,7 @@ extern u8 D_01B0A228[];
 
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
-extern void func_01B074D0(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B09C40(void);
 extern Ctx2D40_09494_2d40 *func_01B0A190(void);
 
@@ -55,7 +55,7 @@ void func_01B02D40(void)
         if (p == 0) {
             return;
         }
-        func_01B074D0(&p->animation, *particle_mgr_get_shape_anim(D_01B0A228, 7));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0A228, 7));
         copy_vec(p->pos, s0->vec1C00);
         p->pos[0] += op_random(4.0f);
         p->pos[1] += op_random(4.0f);

@@ -44,7 +44,7 @@ extern void effect_target_get_pos(int, float *, int);
 extern float effect_target_get_width(int);
 extern void effect_get_map_center(float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern float func_01B06410(float *, float *);
+extern float vec3_distance_xz(float *, float *);
 
 void func_01B01790(State9435_1790 *s1)
 {
@@ -161,7 +161,7 @@ void func_01B01790(State9435_1790 *s1)
             int w974 = s1->w974;
             int _c1 = 1;
             __asm__("" : "+r"(_c1) : "r"(w974)); /* DEBT(ORDER): loads w974 before li 1 for equality test */
-            if (w974 == _c1 && func_01B06410(pvec7, pvec2_0) > s1->f950) {
+            if (w974 == _c1 && vec3_distance_xz(pvec7, pvec2_0) > s1->f950) {
                 float f20;
                 COPY_VEC4(pvec2_0, pvec1);
                 {
@@ -177,7 +177,7 @@ void func_01B01790(State9435_1790 *s1)
                     vec6[3] = f20;
                     vec3_add_rotated_offset(pvec4, pvec2, vec6);
                 }
-                if (func_01B06410(pvec7, pvec2) > s1->f950) {
+                if (vec3_distance_xz(pvec7, pvec2) > s1->f950) {
                     float dist;
                     COPY_VEC4(pvec2_0, pvec1);
                     {
@@ -198,8 +198,8 @@ void func_01B01790(State9435_1790 *s1)
                         float *a0 = SP_OFF(0x70);
                         float r;
                         float rad;
-                        __asm__(""); /* DEBT(ORDER): keeps a1=pvec2_0 in func_01B06410 delay slot */
-                        r = func_01B06410(a0, pvec2_0);
+                        __asm__(""); /* DEBT(ORDER): keeps a1=pvec2_0 in vec3_distance_xz delay slot */
+                        r = vec3_distance_xz(a0, pvec2_0);
                         rad = s1->f950;
                         dist = r;
                         if (dist > rad) {
@@ -267,7 +267,7 @@ void func_01B01790(State9435_1790 *s1)
                 }
                 COPY_VEC4_B(p750, pvec2_0);
                 if (s1->w974 == 1) {
-                    float r = func_01B06410(pvec7, pvec2_0);
+                    float r = vec3_distance_xz(pvec7, pvec2_0);
                     float h100 = s1->f950;
                     float dist;
                     dist = r;

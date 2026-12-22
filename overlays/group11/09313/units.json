@@ -33,7 +33,7 @@
       "D_01B06170": "0x01B06170",
       "D_01B003B0": "0x01B003B0",
       "particle_apply_damage": "0x01B049F0",
-      "func_01B00788": "0x01B00788",
+      "effect_task_terminate_after_delay": "0x01B00788",
       "particle_mgr_init": "0x01B04358",
       "func_01B05800": "0x01B05800",
       "effect_set_map_color_mod": "0x01B03940",

@@ -15,7 +15,7 @@ extern List9435_09435_1030 D_01B00718;
 extern Work9435_09435_1030 *D_01B09248;
 
 extern void *effect_target_get_handle(int);
-extern void func_01B03D28(int, int);
+extern void effect_target_set_weight(int, int);
 
 void func_01B01038(int);
 
@@ -29,7 +29,7 @@ void func_01B01038(int a0)
     int i;
 
     for (i = 0; i < D_01B00718.count; i++) {
-        func_01B03D28(i, a0);
+        effect_target_set_weight(i, a0);
     }
 }
 

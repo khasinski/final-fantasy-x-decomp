@@ -50,7 +50,7 @@ void func_01B02460(P8Task *task) {
 
         if (p->frames == 0) {
             effect_target_set_org_mtx(i, 0);
-            func_01B04448(i, 1);
+            effect_target_play_foot_se(i, 1);
         }
 
         add_angle(&p->rotation[0], 0.31415927f);

@@ -15,7 +15,7 @@ extern u8 *D_01B0C88C;
 
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
-extern void func_01B09208(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B09A30(void);
 extern s32 func_01B0B430(EffectScript *);
 
@@ -24,7 +24,7 @@ void func_01B036F0(P8Task *a0)
     MeshEffect09206 *s1 = D_01B0C888;
     s32 s0;
 
-    func_01B09208();
+    shape_draw_work_reset();
     D_01B00F94 = D_01B0C88C;
     s0 = func_01B0B430(&D_01B0C748);
     func_01B0B430(&D_01B0C7A8);

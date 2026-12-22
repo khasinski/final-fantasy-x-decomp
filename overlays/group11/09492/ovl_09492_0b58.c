@@ -22,7 +22,7 @@ extern void effect_task_free(P8Task *);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int particle_mgr_update(P8PppMgr *, void *);
-extern void func_01B066D8(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B088E0(EffectScript *, EffectScriptWord *);
 extern int func_01B08900(EffectScript *);
 extern void func_01B08A00(void *, int);
@@ -62,7 +62,7 @@ void func_01B00C68(P8Task *a0)
     int r0;
     int r1;
 
-    func_01B066D8();
+    shape_draw_work_reset();
     D_01B00884 = D_01B0909C;
     r0 = func_01B08900(&D_01B09018);
     r1 = effect_motion_seq_update(&D_01B09078);

@@ -79,7 +79,7 @@
     "functions": 1,
     "discovered_code_bytes": 156,
     "syms": {
-      "D_01B00DB8": "0x01B00DB8",
+      "effect_task_terminate_after_delay": "0x01B00DB8",
       "D_01B08408": "0x01B08408",
       "D_01B08468": "0x01B08468",
       "D_01B085F8": "0x01B085F8",
@@ -107,7 +107,7 @@
       "effect_target_get_pos": "0x01B01BD8",
       "effect_task_free": "0x01B04218",
       "vec3_add_rotated_offset": "0x01B05330",
-      "func_01B058C0": "0x01B058C0",
+      "shape_player_init": "0x01B058C0",
       "func_01B07C40": "0x01B07C40"
     },
     "cflags": [
@@ -128,7 +128,7 @@
       "effect_target_get_pos": "0x01B01BD8",
       "effect_task_free": "0x01B04218",
       "vec3_add_rotated_offset": "0x01B05330",
-      "func_01B058C0": "0x01B058C0",
+      "shape_player_init": "0x01B058C0",
       "func_01B07C40": "0x01B07C40"
     },
     "cflags": [

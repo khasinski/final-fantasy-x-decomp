@@ -8,7 +8,7 @@ extern int g_ovl_cnt;
 
 extern int fn_ovl_3520(EffectScript *);
 extern int particle_mgr_update(void *, int);
-extern void fn_ovl_next(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09062_0e08(P8Task *t)
 {
@@ -16,6 +16,6 @@ void ovl_09062_0e08(P8Task *t)
     int b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);
     if (b == 1 && a == 1) {
         t->arg.value = 3;
-        t->top->fn = fn_ovl_next;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

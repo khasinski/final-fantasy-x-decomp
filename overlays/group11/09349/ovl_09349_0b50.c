@@ -68,7 +68,7 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_5a48(void *, int, float);
-extern float fn_4ee8(void *, void *);
+extern float vec3_distance(void *, void *);
 extern void fn_5da8(void *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -148,7 +148,7 @@ int ovl_09349_0b50(void)
     COPY_VEC(obj->pos, p10);
     obj->fC4 = v00[1];
 
-    t = (int)(fn_4ee8(p10, p20) / 10.0f) - 1;
+    t = (int)(vec3_distance(p10, p20) / 10.0f) - 1;
 
     obj = &g_objs_6a20[1];
     particle_mgr_start(mgr, obj, 1, 0.1f, t + 45, 0, effect_apply_damage_all);

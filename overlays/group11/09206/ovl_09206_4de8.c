@@ -20,7 +20,7 @@ extern Work1970 *D_01B0C870;
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B09248(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0BD58(void);
 
 void func_01B04DE8(void)
@@ -53,7 +53,7 @@ void func_01B04DE8(void)
             if (p == 0) {
                 break;
             }
-            func_01B09248(&p->animation, tex);
+            shape_player_init(&p->animation, tex);
             effect_target_get_bone_pos(2, func_002EFD78() % 0x65 + 3, 0, &v2);
             p->pos[0] = v2.x + op_random(5.0f);
             p->pos[1] = v2.y + op_random(5.0f);

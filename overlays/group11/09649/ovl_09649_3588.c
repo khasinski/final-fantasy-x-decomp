@@ -17,7 +17,7 @@ extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleMo
 extern void func_01B034F0(ParticleModel *);
 extern void func_01B0A1D8(void *, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
-extern void func_01B04EA0(s32);
+extern void effect_set_other_allies_visible(s32);
 
 void func_01B03588(void) {
     float v[4];
@@ -86,5 +86,5 @@ void func_01B03588(void) {
 
     effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(&D_01B0B1D8, 0);
-    func_01B04EA0(1);
+    effect_set_other_allies_visible(1);
 }

@@ -24,13 +24,13 @@ extern void func_01B03688(void);
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_effect_level(int, int);
 extern void effect_target_set_visible(int, int);
-extern void func_01B05BB0(int);
-extern void func_01B05C68(int);
-extern void func_01B05E98(int, int);
+extern void effect_set_other_allies_visible(int);
+extern void effect_set_opponents_visible(int);
+extern void effect_target_set_calc_norm(int, int);
 extern void effect_target_set_org_mtx(int, int);
-extern void func_01B06340(int);
-extern void *func_01B063B0(int);
-extern void func_01B063F0(int);
+extern void effect_chr_load_start(int);
+extern void *effect_chr_alloc_with_mgrp(int);
+extern void effect_chr_dispose_with_mgrp(int);
 extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
 extern void func_01B09100(int);
@@ -56,15 +56,15 @@ void func_01B03908(void)
 {
     Ch_Dispose(effect_target_get_handle(1));
     Ch_Dispose(effect_target_get_handle(2));
-    func_01B063F0(0x3011);
-    func_01B063F0(0x3013);
+    effect_chr_dispose_with_mgrp(0x3011);
+    effect_chr_dispose_with_mgrp(0x3013);
     effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(D_01B0C050, 0);
     effect_target_set_visible(-1, 1);
-    func_01B05E98(-1, 0);
+    effect_target_set_calc_norm(-1, 0);
     effect_target_set_effect_level(-1, 1);
-    func_01B05BB0(1);
-    func_01B05C68(1);
+    effect_set_other_allies_visible(1);
+    effect_set_opponents_visible(1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     Sg_Blur(0);
@@ -75,8 +75,8 @@ void func_01B03908(void)
 
 void func_01B039D8(void)
 {
-    func_01B06340(0x3011);
-    func_01B06340(0x3013);
+    effect_chr_load_start(0x3011);
+    effect_chr_load_start(0x3013);
 }
 
 void func_01B039F8(void)
@@ -84,12 +84,12 @@ void func_01B039F8(void)
     StateB48_09630_3890 *s = &D_01B00B48;
     void *h;
 
-    h = func_01B063B0(0x3011);
+    h = effect_chr_alloc_with_mgrp(0x3011);
     s->pC4 = h;
     s->b15 = 0x20;
     Ch_EnClip(h, 0);
 
-    h = func_01B063B0(0x3013);
+    h = effect_chr_alloc_with_mgrp(0x3013);
     s->pC8 = h;
     s->b16 = 0x21;
     Ch_EnClip(h, 0);

@@ -36,8 +36,8 @@ struct Chr;
 extern int effect_target_get_chr_id(int);
 extern void *effect_target_get_handle(int);
 extern void *effect_target_get_model_id(int);
-extern void func_01B02948(int, int);
-extern void *func_01B02EB8(void *);
+extern void effect_target_set_draw_en_effect(int, int);
+extern void *effect_chr_alloc_with_mgrp(void *);
 extern void effect_copy_screen_camera_mtx(float (*)[4], float (*)[4]);
 extern void effect_target_set_texture_base(int, int, int);
 
@@ -47,7 +47,7 @@ void ovl_09319_1200(void)
     void *s1;
     int s0;
 
-    s1 = func_01B02EB8(effect_target_get_model_id(0));
+    s1 = effect_chr_alloc_with_mgrp(effect_target_get_model_id(0));
     o->b15 = 32;
     o->w04 = 2;
     o->pC4 = s1;
@@ -65,7 +65,7 @@ void ovl_09319_1200(void)
     }
     Ch_SetMotionSpeed(s1, 0);
     Ch_EnClip(s1, 0);
-    func_01B02948(1, 1);
+    effect_target_set_draw_en_effect(1, 1);
     Ch_ClutCreate(s1);
     op_chara_hsv_make(s1, D_01B056F0);
 }

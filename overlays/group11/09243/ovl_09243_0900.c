@@ -20,7 +20,7 @@ typedef struct {
 extern u8 D_01B00040[];
 extern u8 D_01B004A0[];
 extern const P8MotCmd D_01B004B8[];
-extern void D_01B008E0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B05168;
 extern Ovl09243Ctx D_01B05190[];
@@ -104,6 +104,6 @@ void ovl_09243_0bd0(P8Task *a0)
     int r = effect_motion_seq_update(&D_01B05168);
     if (particle_mgr_update(&D_01B05700, D_01B05744) == 1 && r == 1 && (D_01B05520.flags & P8_PATH_COMPLETE)) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B008E0;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }

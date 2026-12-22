@@ -31,7 +31,7 @@ extern void func_01B02FF0(float *);
 extern void func_01B08C70(void *, float (*)[4], float *);
 extern AnimatedParticleSlot *func_01B0B288(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
-extern void func_01B08A10(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void func_01B08BF0(void *, void *, float *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -66,7 +66,7 @@ void ovl_09209_01b03008(P8Task *task)
         g->w62A0--;
         p = func_01B0B288();
         if (p != 0) {
-            func_01B08A10(&p->animation, *particle_mgr_get_shape_anim(D_01B0BC30, 1));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BC30, 1));
             COPY_VEC(p->pos, pos);
             p->pos[0] += op_random(1.0f);
             p->pos[1] += op_random(1.0f);

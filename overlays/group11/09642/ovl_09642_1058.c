@@ -19,7 +19,7 @@ extern void *D_01B0914C;
 
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
-extern void func_01B05D80(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B065A8(void);
 extern int func_01B07FA8(EffectScript *);
 
@@ -28,7 +28,7 @@ void func_01B01058(P8Task *a0)
     Scene9642 *w = D_01B09148;
     int r;
 
-    func_01B05D80();
+    shape_draw_work_reset();
     D_01B00BC4 = D_01B0914C;
     r = func_01B07FA8(&D_01B09028);
     func_01B07FA8(&D_01B09088);

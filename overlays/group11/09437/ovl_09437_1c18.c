@@ -13,7 +13,7 @@ extern P8Motion D_01B0A5D0;
 extern void func_01B01E58(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
-extern void func_01B07770(void);
+extern void shape_draw_work_reset(void);
 extern s32 func_01B09998(EffectScript *);
 
 void func_01B01C18(void *a0)
@@ -22,7 +22,7 @@ void func_01B01C18(void *a0)
     s32 s2;
     s32 s1;
 
-    func_01B07770();
+    shape_draw_work_reset();
     D_01B00CF4 = D_01B0A5F8;
     s2 = func_01B09998(&D_01B0A550);
     if (Sg_GetPause() != 0) {

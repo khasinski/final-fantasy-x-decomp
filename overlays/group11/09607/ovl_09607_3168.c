@@ -5,7 +5,7 @@
 #define GET_HEIGHT effect_target_get_ground_y
 #define SCALE_MATRIX mtx_scale_xyz
 #define ALLOC_SLOT func_01B0B1C8
-#define PLAY_SHAPE func_01B086B8
+#define PLAY_SHAPE shape_player_init
 #define END_TASK effect_task_free
 #define EMIT_SLOTS func_01B03168
 #define ANIMATION_ID 9

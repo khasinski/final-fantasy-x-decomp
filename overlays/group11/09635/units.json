@@ -12,8 +12,8 @@
       "D_01B00000": "0x01B00000",
       "D_01B07500": "0x01B07500",
       "D_01B07504": "0x01B07504",
-      "func_01B00A70": "0x01B00A70",
-      "func_01B00AC0": "0x01B00AC0",
+      "effect_run_camera_tasks": "0x01B00A70",
+      "effect_run_update_tasks": "0x01B00AC0",
       "func_01B00AF8": "0x01B00AF8",
       "func_01B00B20": "0x01B00B20"
     }

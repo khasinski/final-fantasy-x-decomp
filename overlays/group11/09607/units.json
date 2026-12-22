@@ -17,7 +17,7 @@
       "particle_mgr_free": "0x01B07760",
       "particle_mgr_get_shape_anim": "0x01B07880",
       "bezier_eval_cubic": "0x01B07E10",
-      "func_01B086B8": "0x01B086B8",
+      "shape_player_init": "0x01B086B8",
       "func_01B0B1C8": "0x01B0B1C8"
     },
     "container_layouts": [
@@ -34,7 +34,7 @@
           "particle_mgr_free": "0x01B07760",
           "particle_mgr_get_shape_anim": "0x01B07880",
           "bezier_eval_cubic": "0x01B07E10",
-          "func_01B086B8": "0x01B086B8",
+          "shape_player_init": "0x01B086B8",
           "func_01B0B1C8": "0x01B0B1C8"
         }
       }
@@ -91,7 +91,7 @@
       "effect_target_get_bone_pos": "0x01B04E70",
       "effect_task_free": "0x01B07010",
       "particle_mgr_get_shape_anim": "0x01B07880",
-      "func_01B086B8": "0x01B086B8",
+      "shape_player_init": "0x01B086B8",
       "func_01B0B1C8": "0x01B0B1C8"
     },
     "container_layouts": [
@@ -106,7 +106,7 @@
           "effect_target_get_bone_pos": "0x01B04E70",
           "effect_task_free": "0x01B07010",
           "particle_mgr_get_shape_anim": "0x01B07880",
-          "func_01B086B8": "0x01B086B8",
+          "shape_player_init": "0x01B086B8",
           "func_01B0B1C8": "0x01B0B1C8"
         }
       }
@@ -127,7 +127,7 @@
       "D_01B10320": "0x01B11350",
       "D_01BEC260": "0x01BC0E10",
       "effect_targets_init_battle": "0x01B04610",
-      "func_01B052D8": "0x01B06048",
+      "effect_tex_clut_cue_range": "0x01B06048",
       "effect_save_screen_color": "0x01B06778",
       "effect_sound_cue_range": "0x01B06910",
       "effect_task_pool_init": "0x01B06E60",
@@ -385,7 +385,7 @@
       "effect_target_get_chr_id": "0x01B04780",
       "effect_target_get_yaw": "0x01B048A8",
       "effect_target_get_pos": "0x01B049D0",
-      "func_01B057D8": "0x01B057D8",
+      "effect_set_other_allies_visible": "0x01B057D8",
       "effect_target_set_org_mtx": "0x01B05C40",
       "effect_motion_seq_end": "0x01B06710",
       "particle_mgr_start": "0x01B072F0",
@@ -409,7 +409,7 @@
       "D_01B0BBB8": "0x01B0BBB8",
       "D_01B0BC18": "0x01B0BC18",
       "D_01B0BC78": "0x01B0BC78",
-      "func_01B08678": "0x01B08678",
+      "shape_draw_work_reset": "0x01B08678",
       "func_01B0A8A0": "0x01B0A8A0",
       "effect_motion_seq_update": "0x01B06470",
       "func_01B08EA0": "0x01B08EA0",
@@ -434,7 +434,7 @@
       "effect_task_free": "0x01B07010",
       "particle_mgr_get_shape_anim": "0x01B07880",
       "mtx_scale_xyz": "0x01B082A0",
-      "func_01B086B8": "0x01B086B8",
+      "shape_player_init": "0x01B086B8",
       "func_01B0B1C8": "0x01B0B1C8"
     }
   },
@@ -646,7 +646,7 @@
       "D_01B0BB70": "0x01B0BB70",
       "D_01B0BC98": "0x01B0BC98",
       "particle_mgr_get_shape_anim": "0x01B07880",
-      "func_01B086B8": "0x01B086B8",
+      "shape_player_init": "0x01B086B8",
       "func_01B0B1C8": "0x01B0B1C8"
     }
   },
@@ -667,7 +667,7 @@
       "effect_target_get_bone_pos": "0x01B04E70",
       "particle_mgr_get_shape_anim": "0x01B07880",
       "mtx_rot_zxy": "0x01B08248",
-      "func_01B086B8": "0x01B086B8",
+      "shape_player_init": "0x01B086B8",
       "func_01B0B1C8": "0x01B0B1C8"
     }
   },

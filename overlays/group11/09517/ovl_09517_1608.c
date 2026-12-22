@@ -21,7 +21,7 @@ typedef struct {
 extern u8 D_01B83780[];
 extern u8 D_01B00040[];
 extern EffectScriptWord D_01B00608[];
-extern void D_01B00B58(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8PppMgr D_01B086E8;
 extern u8 *D_01B08728;
 extern u8 *D_01B0872C;
@@ -101,7 +101,7 @@ void func_01B017B0(P8Task *a0)
 
     if (particle_mgr_update(&D_01B086E8, D_01B0872C) == 1 && s0->w664 == 1) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B00B58;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 

@@ -132,7 +132,7 @@ int func_01B01278(void)
     }
 
     func_01B01D88();
-    func_01B03468(-1, 1);
+    effect_target_set_calc_norm(-1, 1);
     effect_sound_seq_init(D_01B07110, &D_01B0CBD0, D_01B004A0);
     effect_motion_seq_init(-1, &D_01B06C48, D_01B004B8);
 

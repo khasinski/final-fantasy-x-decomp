@@ -26,7 +26,7 @@ extern Vec4 D_01B005E0[];
 extern const P8MotCmd D_01B00620[];
 extern const P8MotCmd D_01B00628[];
 extern Obj670 D_01B00670;
-extern void D_01B00A48(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B04F88;
 extern P8Motion D_01B04FA8;
 extern Vec4 D_01B04FD0[];
@@ -59,7 +59,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern int particle_mgr_update(void *, void *);
-extern float func_01B047D0(float, float *, int, int);
+extern float float_table_sample_smooth(float, float *, int, int);
 extern void vec3_dir_to_pitch_yaw(Vec4 *, Vec4 *, Vec4 *);
 extern float angle_table_sample_smooth(float, float *, int, int);
 
@@ -117,7 +117,7 @@ void ovl_09479_0be0(P8Task *a0)
         effect_motion_seq_end(&D_01B04F88, 2);
         effect_motion_seq_end(&D_01B04FA8, 0);
         a0->arg.value = 3;
-        a0->top->fn = D_01B00A48;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 
@@ -181,9 +181,9 @@ void ovl_09479_0e10(P8Task *a0)
     }
     t = D_01B05010 + 0.1f;
     D_01B05010 = t;
-    pos[0] = func_01B047D0(t, &D_01B04FD0[0].x, 4, 4);
+    pos[0] = float_table_sample_smooth(t, &D_01B04FD0[0].x, 4, 4);
     pos[1] = D_01B04FD0[0].y;
-    pos[2] = func_01B047D0(t, &D_01B04FD0[0].z, 4, 4);
+    pos[2] = float_table_sample_smooth(t, &D_01B04FD0[0].z, 4, 4);
     pos[3] = 1.0f;
     effect_target_set_yaw(0, angle_table_sample_smooth(t, &D_01B04FD0[0].w, 4, 4));
     effect_target_set_pos(0, pos);

@@ -39,7 +39,7 @@ void func_01B02A28(SceneCamera *, float *, int, int);
 double fptodp(float);
 void effect_get_map_center(float *);
 void Cam_GetPos(int, int, float *, float *, float *);
-float func_01B01BA0(float *, float *);
+float vec3_distance(float *, float *);
 
 static inline void wrap_angle(float *p, float d)
 {
@@ -216,7 +216,7 @@ void func_01B02B28(void)
     Cam_GetPos(D_01B0B41C, 1, &v0[0], &v0[1], &v0[2]);
     v0[3] = 1.0f;
     v0[1] = 0.0f;
-    op_num(D_01B0AE20, (double)func_01B01BA0(v1, v0));
+    op_num(D_01B0AE20, (double)vec3_distance(v1, v0));
     for (i = 0; i <= D_01B0C0E0; i++) {
         Vec3 *p = &D_01B0B8E0[i];
         op_num(D_01B0AF70, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BEE0[i]);

@@ -9,7 +9,7 @@ extern u8 g_data_6638[];
 extern void *g_ptr_67b4;
 extern u16 g_flags_6500;
 extern int g_val_661c;
-extern void g_fn_0960(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 extern void effect_target_set_visible(int, int);
 extern void effect_target_set_shade_color(int, int, float, float, float);
@@ -28,6 +28,6 @@ void ovl_09463_0d58(P8Task *t)
     }
 
     if (particle_mgr_update(g_data_6638, g_ptr_67b4) == 1 && (g_flags_6500 & P8_PATH_COMPLETE) && g_val_661c <= 0) {
-        SetTaskCountdown(t, 3, g_fn_0960);
+        SetTaskCountdown(t, 3, effect_task_terminate_after_delay);
     }
 }

@@ -22,7 +22,7 @@ extern struct Oef2Hdr D_01B0DBB0;
 extern void effect_task_free(void *);
 extern AnimatedParticleSlot *func_01B07E00(void);
 extern void effect_target_get_pos(int, float *, int);
-extern void func_01B05690(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_set_shade_color(int, int, float, float, float);
 extern void effect_target_set_transparent(int, int, float);
 extern void effect_target_set_visible(int, int);
@@ -42,7 +42,7 @@ void func_01B010F0(Timer9360 *a0)
         if (s1 != 0) {
             ShapePlayer *s0 = &s1->animation;
             effect_target_get_pos(-1, pos, 3);
-            func_01B05690(s0, op_oef2_a_get(&D_01B0DBB0, 9, 0));
+            shape_player_init(s0, op_oef2_a_get(&D_01B0DBB0, 9, 0));
             s1->pos[0] = pos[0] + op_random(35.0f);
             s1->pos[1] = pos[1] - op_random_p(50.0f) - 8.0f;
             s1->pos[2] = pos[2] + op_random(35.0f);

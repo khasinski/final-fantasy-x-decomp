@@ -8,7 +8,7 @@ extern float effect_target_get_ground_y(s32);
 extern void effect_targets_get_center_pos(float *);
 extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern float func_01B08270(float *, float *);
+extern float vec3_distance(float *, float *);
 
 void func_01B03590(P8Task *arg0) {
     float pos[4];
@@ -107,7 +107,7 @@ void func_01B03758(void) {
 
         vec3_add_rotated_offset(v2, item->end, v3);
         vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
-        item->remaining = (s32)(func_01B08270(item->start, item->end) / 10.0f);
+        item->remaining = (s32)(vec3_distance(item->start, item->end) / 10.0f);
         if (item->remaining < 0) {
             item->remaining = 1;
         }

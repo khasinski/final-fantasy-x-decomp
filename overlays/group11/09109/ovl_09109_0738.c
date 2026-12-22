@@ -8,7 +8,7 @@ extern int g_539c;
 
 extern int effect_motion_seq_update(P8Motion *);
 extern int fn_4be0(void);
-extern void fn_0508(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09109_0738(P8Task *t)
 {
@@ -30,6 +30,6 @@ void ovl_09109_0738(P8Task *t)
     if (done == 1) {
         effect_target_set_motion_speed(0, -1);
         t->arg.value = 3;
-        t->top->fn = fn_0508;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

@@ -9,7 +9,7 @@ extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 extern void func_01B01298(void);
-extern void func_01B03F90(void *, s32, s32);
+extern void effect_tex_clut_cue_range(void *, s32, s32);
 extern void effect_sound_cue_range(void *, s32, s32);
 
 s32 ovl_09646_1080(s32 a0)
@@ -22,7 +22,7 @@ s32 ovl_09646_1080(s32 a0)
     op_vram_clear(0x3400, 0x800);
     func_01B01298();
     op_oef2_set2(D_01B0EFE0);
-    func_01B03F90(D_01B0EFE0, 0, 1000);
+    effect_tex_clut_cue_range(D_01B0EFE0, 0, 1000);
     effect_sound_cue_range(D_01B0EFE0, 0, 1000);
     op_oef2_set2(D_01BC3630);
     effect_sound_cue_range(D_01BC3630, 0, 1000);

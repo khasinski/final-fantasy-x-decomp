@@ -35,7 +35,7 @@ extern const P8MotCmd D_01B00650[];
 extern void effect_target_get_pos(int, void *, int);
 extern void func_01B01790(Sub1CD8 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern float func_01B06410(void *, void *);
+extern float vec3_distance_xz(void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B01CD8(Sub1CD8 *s)
@@ -55,7 +55,7 @@ void func_01B01CD8(Sub1CD8 *s)
     }
     effect_target_get_pos(-1, tmp, 0);
     {
-        float dist = func_01B06410(tmp, s->v750);
+        float dist = vec3_distance_xz(tmp, s->v750);
         void *p770 = s->v770;
         void *p760 = s->v760;
         frames = (int)(dist / 3.5f);

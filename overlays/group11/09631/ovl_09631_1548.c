@@ -44,7 +44,7 @@ u8 *effect_task_alloc(void *fn);
 void effect_task_enqueue(void *a0);
 void func_01B01698(void *a0);
 void func_01B01750(void);
-void func_01B075F0(void);
+void shape_draw_work_reset(void);
 int func_01B09818(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void func_01B019D8(void *a0);
@@ -64,8 +64,8 @@ void func_01B07CA0(int a0);
 EffectCamera *func_01B07FD0(int a0);
 void sceVu0UnitMatrix(void *a0);
 void sceVu0RotMatrixY(void *a0, void *a1, float a2);
-void func_01B049E0(int a0, int a1);
-void func_01B049B0(int a0, int a1);
+void effect_target_set_draw_en_effect(int a0, int a1);
+void effect_target_set_shadow(int a0, int a1);
 void effect_target_set_transparent(int a0, int a1, float a2);
 void func_01B07DE0(void);
 void effect_target_bindeff_on(int a0);
@@ -109,7 +109,7 @@ void func_01B01698(void *a0)
     u8 *s1 = D_01B0A1E0;
     int s0;
 
-    func_01B075F0();
+    shape_draw_work_reset();
     D_01B01244 = D_01B0A1E8;
     s0 = func_01B09818(&D_01B0A100);
     func_01B09818(&D_01B0A160);
@@ -189,8 +189,8 @@ void func_01B018D0(void)
 
 void func_01B01940(void)
 {
-    func_01B049E0(-1, 0);
-    func_01B049B0(-1, -1);
+    effect_target_set_draw_en_effect(-1, 0);
+    effect_target_set_shadow(-1, -1);
     effect_target_set_transparent(-1, 1, 1.0f);
     func_01B07DE0();
     op_et_tex_load_triger(1);

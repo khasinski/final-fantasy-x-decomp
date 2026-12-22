@@ -16,7 +16,7 @@
       "effect_save_screen_color": "0x01B032F0",
       "effect_task_pool_init": "0x01B039D8",
       "effect_list_pool_init": "0x01B04458",
-      "ovl_2bc0": "0x01B02BC0",
+      "effect_tex_clut_cue_range": "0x01B02BC0",
       "effect_sound_cue_range": "0x01B03488"
     },
     "cflags": [
@@ -62,7 +62,7 @@
       "effect_motion_seq_end": "0x01B03288",
       "effect_target_set_visible_appear": "0x01B022B0",
       "ovl_5330": "0x01B05330",
-      "ovl_0b48": "0x01B00B48",
+      "effect_task_terminate_after_delay": "0x01B00B48",
       "particle_mgr_start": "0x01B03E68",
       "effect_target_get_pos": "0x01B01548",
       "effect_target_get_yaw": "0x01B01420",

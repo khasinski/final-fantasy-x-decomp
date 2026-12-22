@@ -7,7 +7,7 @@
 #define GET_JOINT effect_target_get_bone_pos
 #define ROTATE_MATRIX mtx_rot_zxy
 #define ALLOC_SLOT func_01B0CD08
-#define PLAY_SHAPE func_01B09EE0
+#define PLAY_SHAPE shape_player_init
 #define EMIT_JOINT func_01B049F8
 #define ANIMATION_ID 2
 #define SCALE_MATRIX mtx_scale_xyz

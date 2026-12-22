@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 144,
     "syms": {
-      "D_01B00B30": "0x01B00B30",
+      "effect_task_terminate_after_delay": "0x01B00B30",
       "D_01B056C8": "0x01B056C8",
       "D_01B056EC": "0x01B056EC",
       "D_01B056F8": "0x01B056F8",
@@ -26,7 +26,7 @@
         "text_start": "0x01B00DF0",
         "text_end": "0x01B00E80",
         "syms": {
-          "D_01B00B30": "0x01B00B30",
+          "effect_task_terminate_after_delay": "0x01B00B30",
           "D_01B056C8": "0x01B056C8",
           "D_01B056EC": "0x01B056EC",
           "D_01B056F8": "0x01B056F8",
@@ -69,8 +69,8 @@
       "effect_target_get_chr_id": "0x01B01660",
       "effect_target_get_handle": "0x01B016F8",
       "effect_target_get_model_id": "0x01B01D28",
-      "func_01B02948": "0x01B02948",
-      "func_01B02EB8": "0x01B02EB8",
+      "effect_target_set_draw_en_effect": "0x01B02948",
+      "effect_chr_alloc_with_mgrp": "0x01B02EB8",
       "effect_copy_screen_camera_mtx": "0x01B02F80",
       "effect_target_set_texture_base": "0x01B03240"
     },
@@ -105,8 +105,8 @@
           "effect_target_get_chr_id": "0x01B01660",
           "effect_target_get_handle": "0x01B016F8",
           "effect_target_get_model_id": "0x01B01D28",
-          "func_01B02948": "0x01B02948",
-          "func_01B02EB8": "0x01B02EB8",
+          "effect_target_set_draw_en_effect": "0x01B02948",
+          "effect_chr_alloc_with_mgrp": "0x01B02EB8",
           "effect_copy_screen_camera_mtx": "0x01B02F80",
           "effect_target_set_texture_base": "0x01B03240"
         }

@@ -17,7 +17,7 @@ extern void func_01B06980(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern s32 particle_mgr_update(void *, void *);
 extern void func_01B0AA00(void);
-extern void func_01B0B418(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B0D620(EffectScript *, EffectScriptWord *);
 extern s32 func_01B0D640(EffectScript *);
 
@@ -26,7 +26,7 @@ void func_01B06720(void);
 void func_01B064F0(P8Task *arg0) {
     FlightScene *work = D_01B0DF78;
 
-    func_01B0B418();
+    shape_draw_work_reset();
     D_01B01254 = D_01B0DF84;
 
     switch (work->state) {

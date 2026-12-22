@@ -12,7 +12,7 @@ extern u8 *g_6924;
 extern BlurTrack *g_68d4;
 extern ParticleShake *g_68d8;
 extern int g_0688[];
-extern void fn_0b50(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(P8PppMgr *, u8 *);
@@ -33,7 +33,7 @@ void ovl_09429_1120(P8Task *task)
     r1 = particle_mgr_update(&g_68e0, g_6924);
     if (r1 == 1 && r0 == 1 && g_68d0 <= 0 && (g_68d8->flags & 0x8000) && (g_68d4->flags & 0x8000)) {
         task->arg.value = 3;
-        task->top->fn = fn_0b50;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 

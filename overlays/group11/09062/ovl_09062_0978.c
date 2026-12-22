@@ -25,7 +25,7 @@ extern s32 func_01B016A0(void);
 extern void effect_target_get_bone_pos(s32, s32, s32, void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern float func_01B05278(void *, void *);
+extern float vec3_distance(void *, void *);
 extern void sceVu0DivVectorXYZ(void *, void *, float);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern float effect_target_get_width(s32);
@@ -72,7 +72,7 @@ void ovl_09062_0978(P8Task *task)
     }
     effect_target_get_pos(0, &v10, 4);
     vec3_dir_to_pitch_yaw(&v20, &v00, &v10);
-    s0 = (s32)(func_01B05278(&v00, &v10) / 5.0f);
+    s0 = (s32)(vec3_distance(&v00, &v10) / 5.0f);
 
     if (s5 >= 6000) {
         s6 = 3;

@@ -168,7 +168,7 @@ void func_01B01610(TargetMotion_09492 *motion)
             int _c1 = 1;
             /* DEBT(ORDER): Load the radius limit flag before comparing it with one. */
             __asm__("" : "+r"(_c1) : "r"(limitRadius));
-            if (limitRadius == _c1 && func_01B06268(center, position) > ArenaRadius()) {
+            if (limitRadius == _c1 && vec3_distance_xz(center, position) > ArenaRadius()) {
                 float f20;
                 COPY_VEC4(position, target);
                 {
@@ -185,7 +185,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                     vectors.offset[3] = f20;
                 }
                 vec3_add_rotated_offset(rotation, approach, FRAME_VECTOR(offset));
-                if (func_01B06268(center, approach) > 100.0f) {
+                if (vec3_distance_xz(center, approach) > 100.0f) {
                     COPY_VEC4(position, target);
                     {
                         /* DEBT(REG): Pass the target in a0 before clearing the offset. */
@@ -207,7 +207,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                         float *a0 = FRAME_VECTOR(center);
                         /* DEBT(ORDER): Materialize the center before passing position. */
                         __asm__("" : "+r"(position) : "r"(a0));
-                        dist = func_01B06268(a0, position);
+                        dist = vec3_distance_xz(a0, position);
                     }
                     if (dist > 100.0f) {
                         func_01B00FA0(vectors.intersection, vectors.pivot, position);
@@ -270,7 +270,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                 COPY_VEC4_B(destination, position);
                 if (motion->limitRadius == 1) {
                     float h100 = 100.0f;
-                    dist = func_01B06268(center, position);
+                    dist = vec3_distance_xz(center, position);
                     {
                         float *a0;
                         float *a1;

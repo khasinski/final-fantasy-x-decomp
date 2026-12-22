@@ -5,7 +5,7 @@ extern void effect_set_map_color_mod(int);
 extern void effect_clear_blur_and_offset(void);
 extern int fn_ovl_0af0(void *);
 
-int ovl_09147_0998(void *a)
+int effect_teardown_screen_state(void *a)
 {
     effect_restore_screen_color(a);
     effect_set_map_color_mod(0);

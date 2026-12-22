@@ -52,7 +52,7 @@ extern s8 D_01B06320[];
 extern Spawner9313 D_01B06170;
 extern int D_01B003B0[];
 extern void particle_apply_damage(P8PObj *);
-extern void func_01B00788(P8Task *task);
+extern void effect_task_terminate_after_delay(P8Task *task);
 
 void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B05800(void *a0, float f0, float f1, int a1, int a2);
@@ -229,7 +229,7 @@ void func_01B00CF8(P8Task *a0)
             MsEffectEndMotion(effect_target_get_chr_id(i), 0);
         }
         a0->arg.value = 3;
-        a0->top->fn = func_01B00788;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 

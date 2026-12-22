@@ -9,7 +9,7 @@ extern P8Motion D_01B06358;
 extern P8Motion D_01B06378;
 extern BlurTrack D_01B08250;
 extern ParticleShake D_01B08270;
-extern void D_01B00A30(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 extern int effect_motion_seq_update(P8Motion *);
 extern s32 particle_mgr_update(void *, void *);
@@ -27,7 +27,7 @@ void ovl_09424_0d10(P8Task *a0)
         P8TaskFn p0a30;
         u16 t1 = o1->flags;
         u16 t2 = o2->flags;
-        p0a30 = D_01B00A30;
+        p0a30 = effect_task_terminate_after_delay;
         p08 = a0->top;
         *(u16 *)&o1->flags = t1 & ~1;
         *(u16 *)&o2->flags = t2 & ~4;

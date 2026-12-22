@@ -52,8 +52,8 @@ extern void effect_target_get_pos(int, void *, int);
 extern void func_01B098F8(void *);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
-extern void func_01B047C0(int, int);
-extern void func_01B04768(int, int);
+extern void effect_target_set_calc_norm(int, int);
+extern void effect_target_set_draw_en_effect(int, int);
 extern void Ch_ClutCreate(struct Chr *);
 struct T6_PackBuf;
 extern void op_chara_hsv_make(struct Chr *chr, struct T6_PackBuf *buf);
@@ -143,8 +143,8 @@ void func_01B02678(void)
 {
     func_01B098F8(D_01B09E00->sub1190);
     Ch_ClutDispose(effect_target_get_handle(-1));
-    func_01B047C0(-1, 0);
-    func_01B04768(-1, 0);
+    effect_target_set_calc_norm(-1, 0);
+    effect_target_set_draw_en_effect(-1, 0);
 }
 
 void func_01B026C0(void)
@@ -156,7 +156,7 @@ void func_01B026C0(void)
     op_mdc_all_make_delhide(D_01B09E04, s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
-    func_01B047C0(-1, 1);
+    effect_target_set_calc_norm(-1, 1);
 }
 
 void func_01B02748(void)

@@ -14,7 +14,7 @@
       "g_88b4": "0x01B088B4",
       "g_84d8": "0x01B084D8",
       "g_6dc0": "0x01B06DC0",
-      "fn_0920": "0x01B00920",
+      "effect_task_terminate_after_delay": "0x01B00920",
       "particle_mgr_update": "0x01B043C0",
       "effect_target_set_org_mtx": "0x01B02C30",
       "effect_target_set_visible": "0x01B02688",
@@ -40,7 +40,7 @@
       "func_002B3DB0": "0x002B3DB0",
       "func_002B3DF8": "0x002B3DF8",
       "vec3_add_rotated_offset": "0x01B05118",
-      "func_01B056A8": "0x01B056A8",
+      "shape_player_init": "0x01B056A8",
       "func_01B05DB0": "0x01B05DB0",
       "func_01B061F8": "0x01B061F8"
     },

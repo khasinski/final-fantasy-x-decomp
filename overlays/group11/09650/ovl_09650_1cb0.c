@@ -16,7 +16,7 @@ extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_effect_level(s32, s32);
 extern void *effect_targets_get_focus_pos(void *);
 extern float effect_target_get_ground_y(void *);
-extern void func_01B046E8(s32);
+extern void effect_set_other_allies_visible(s32);
 extern void func_01B01ED0(void);
 
 void func_01B01CB0(void) {
@@ -46,7 +46,7 @@ void func_01B01CB0(void) {
         *(float *)(s + 0x9F4) = effect_target_get_ground_y(p);
     }
     *(float *)(s + 0x6278) = v1[1];
-    func_01B046E8(0);
+    effect_set_other_allies_visible(0);
     func_01B01ED0();
     *(s32 *)(s + 0x6270) = 0;
     *(s32 *)(s + 0x6274) = 0;

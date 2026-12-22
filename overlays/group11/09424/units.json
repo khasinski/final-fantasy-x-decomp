@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 196,
     "syms": {
-      "D_01B00A30": "0x01B00A30",
+      "effect_task_terminate_after_delay": "0x01B00A30",
       "D_01B06358": "0x01B06358",
       "D_01B06378": "0x01B06378",
       "D_01B08250": "0x01B08250",
@@ -43,7 +43,7 @@
       "effect_target_get_bone_pos": "0x01B01C68",
       "effect_task_free": "0x01B03E08",
       "particle_mgr_start": "0x01B040E8",
-      "func_01B04FC0": "0x01B04FC0",
+      "vec3_distance": "0x01B04FC0",
       "func_01B05B20": "0x01B05B20"
     },
     "cflags": [

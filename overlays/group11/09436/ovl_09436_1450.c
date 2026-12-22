@@ -9,7 +9,7 @@ static inline void copy_vec(void *dst, void *src) {
 
 
 extern void effect_target_get_pos(s32, float *, s32);
-extern float func_01B06420(void *, float *);
+extern float vec3_distance(void *, float *);
 extern void effect_targets_get_center_pos(void *);
 extern float effect_target_get_ground_y(s32);
 extern void vec3_dir_to_pitch_yaw(void *, float *, void *);
@@ -41,7 +41,7 @@ void func_01B01450(void) {
 
     copy_vec(s + 0xFA0, v0);
     *(float *)(s + 0xFB4) = *(float *)(s + 0x54A0);
-    d = func_01B06420(s + 0xF90, v0);
+    d = vec3_distance(s + 0xF90, v0);
     n = (s32)(d * 0.5f);
     if (n < 35) {
         n = 35;

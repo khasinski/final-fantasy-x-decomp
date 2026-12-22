@@ -19,7 +19,7 @@ void effect_target_set_org_mtx(int a0, void *a1);
 float effect_target_get_yaw(int a0);
 void effect_target_get_pos(int a0, void *a1, int a2);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
-void func_01B037B0(int a0, int a1);
+void effect_target_set_shadow(int a0, int a1);
 void func_01B08718(ColorTrack *a0, int a1);
 void effect_target_get_btl_pos(int a0, void *a1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
@@ -83,7 +83,7 @@ void func_01B01F80(void)
         w->acc[2] = w->vel[2] * 0.015f;
         w->acc[3] = 0.0f;
         w->flightFrames = 0x41;
-        func_01B037B0(0, 0);
+        effect_target_set_shadow(0, 0);
         t = effect_task_alloc(D_01B01D98);
         t->group = 1;
         effect_task_enqueue(t);

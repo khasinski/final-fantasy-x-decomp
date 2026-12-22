@@ -6,7 +6,7 @@ typedef struct { char pad[0x40]; } OvlMgr_09288_0e18;
 extern OvlMgr_09288_0e18 g_ovl_mgr[];
 extern void *g_ovl_ptr_4978[];
 extern int particle_mgr_update(void *, void *);
-extern void fn_ovl_0c40(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09288_0e18(P8Task *t)
 {
@@ -15,6 +15,6 @@ void ovl_09288_0e18(P8Task *t)
 
     if (r0 == 1 && r1 == 1) {
         t->arg.value = 3;
-        t->top->fn = fn_ovl_0c40;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

@@ -6,8 +6,8 @@ extern int g_ovl_flag;
 extern int (*g_ovl_hdr[])(void);
 
 extern void fn_ovl_init(void);
-extern int fn_ovl_a(void);
-extern int fn_ovl_b(void);
+extern int effect_run_camera_tasks(void);
+extern int effect_run_update_tasks(void);
 
 int ovl_09147_09d8(void)
 {
@@ -23,7 +23,7 @@ int ovl_09147_09d8(void)
         return 0;
     }
     fn_ovl_init();
-    g_ovl_hdr[3] = fn_ovl_a;
-    g_ovl_hdr[4] = fn_ovl_b;
+    g_ovl_hdr[3] = effect_run_camera_tasks;
+    g_ovl_hdr[4] = effect_run_update_tasks;
     return 0;
 }

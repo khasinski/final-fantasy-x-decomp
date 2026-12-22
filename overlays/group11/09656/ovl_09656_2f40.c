@@ -18,7 +18,7 @@ extern void particle_apply_damage(void);
 extern s32 effect_target_get_chr_id(s32);
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_motion_seq_end(void *, s32);
-extern void func_01B045D0(s32);
+extern void effect_set_other_allies_visible(s32);
 
 void func_01B02F40(void) {
     float v[4];
@@ -53,5 +53,5 @@ void func_01B02F40(void) {
 
     effect_target_set_org_mtx(-1, 0);
     effect_motion_seq_end(D_01B0A968, 0);
-    func_01B045D0(1);
+    effect_set_other_allies_visible(1);
 }

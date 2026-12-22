@@ -2,6 +2,6 @@
 #define RESOURCES D_01B0A860
 #define ALLOC_SLOT func_01B09EB8
 #define GET_ANIMATION particle_mgr_get_shape_anim
-#define PLAY_SHAPE func_01B074B0
+#define PLAY_SHAPE shape_player_init
 #define EMIT_ORIGIN func_01B03138
 #include "../../emit_origin_slots.inc.c"

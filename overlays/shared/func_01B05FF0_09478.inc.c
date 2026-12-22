@@ -4,15 +4,15 @@ void SHARED_FN(void)
     int i;
 
     Ch_Dispose(effect_target_get_handle(0));
-    g_fn_7be8(0x3018);
+    effect_chr_dispose_with_mgrp(0x3018);
     for (i = 1; i < g_cnt_aa8[1]; i++) {
         effect_target_draw_flags_restore(i);
     }
     if (g_state_db20->cleanedUp == 0) {
-        g_fn_7460(1);
+        effect_set_opponents_visible(1);
         effect_target_set_org_mtx(-1, 0);
         effect_motion_seq_end(g_sym_dae0, 0);
-        g_fn_73a8(1);
+        effect_set_other_allies_visible(1);
         g_fn_af98();
     }
 }

@@ -8,7 +8,7 @@ extern u8 D_01B0D6B8[];
 
 extern AnimatedParticleSlot *func_01B0CD08(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
-extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 /* Tier-1 MMI quadword vector copy (matches Sony libvu0 inline copy). */
 static inline void copyVec128(float *dst, const float *src)
@@ -36,7 +36,7 @@ void func_01B03A78(ParticleModel *s2)
     v90[3] = 1.0f;
 
     for (i = 0; i < 8 && (p = func_01B0CD08()) != 0; i++) {
-        func_01B09EE0(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 0));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 0));
         copyVec128(p->pos, s2->position);
         p->pos[1] += op_random(100.0f);
         sceVu0RotMatrixY(m40, m00, op_random(3.1415927f));
@@ -64,7 +64,7 @@ void func_01B03A78(ParticleModel *s2)
 
     if (s2->frame < 0xB) {
         for (i = 0; i < 2 && (p = func_01B0CD08()) != 0; i++) {
-            func_01B09EE0(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 5));
+            shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 5));
             copyVec128(p->pos, s2->position);
             p->pos[1] += op_random(100.0f);
             sceVu0RotMatrixY(m40, m00, op_random(3.1415927f));

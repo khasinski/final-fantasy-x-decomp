@@ -12,7 +12,7 @@ extern u8 *D_01B0B200;
 extern void func_01B01CE0(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(P8Task *);
-extern void func_01B07D40(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B08568(void);
 extern s32 func_01B09F68(EffectScript *);
 
@@ -20,7 +20,7 @@ void func_01B01008(P8Task *a0)
 {
     ParticleScene9649 *s0 = D_01B0B1F8;
 
-    func_01B07D40();
+    shape_draw_work_reset();
     D_01B00B04 = D_01B0B204;
     D_01B0B200 = D_01B0B174;
     if (func_01B09F68(&D_01B0B178) == 0) {

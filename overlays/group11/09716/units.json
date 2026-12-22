@@ -120,7 +120,7 @@
     "syms": {
       "D_01B07ED4": "0x01B07ED4",
       "effect_target_get_handle": "0x01B020D8",
-      "func_01B03380": "0x01B03380"
+      "effect_target_set_calc_norm": "0x01B03380"
     }
   },
   {

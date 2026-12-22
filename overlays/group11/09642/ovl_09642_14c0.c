@@ -12,7 +12,7 @@ typedef struct {
 
 extern Obj9B0 D_01B009B0;
 
-extern void *func_01B036E0(int);
+extern void *effect_chr_alloc_with_mgrp(int);
 
 int func_01B014C0(void)
 {
@@ -20,7 +20,7 @@ int func_01B014C0(void)
     void *h;
     int r;
 
-    h = func_01B036E0(0x3013);
+    h = effect_chr_alloc_with_mgrp(0x3013);
     o->fC4 = h;
     o->f15 = 0x20;
     r = Ch_EnClip(h, 0);

@@ -9,7 +9,7 @@ extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
-extern void g_fn_73a8(s32);
+extern void effect_set_other_allies_visible(s32);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -47,7 +47,7 @@ void ovl_09654_01b04160(void)
     copy_vec(base->scene.transforms[0].r[3].f, position);
     base->scene.heading = v1[1];
 
-    g_fn_73a8(0);
+    effect_set_other_allies_visible(0);
 
     base->finished = 0;
     base->cleanedUp = 0;

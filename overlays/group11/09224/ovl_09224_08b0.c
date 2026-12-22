@@ -76,7 +76,7 @@ s32 ovl_09224_08b0(void)
         w->delay = 28;
         w->index = 0;
         tex = *particle_mgr_get_shape_anim(s4, 0);
-        func_01B04F48(&w->animation, tex);
+        shape_player_init(&w->animation, tex);
         w->flags = 1;
         w->color.packed = 0x80808080;
         w->scale = 0.05f;

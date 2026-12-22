@@ -77,7 +77,7 @@
       "fn_ovl_1c80": "0x01B01C80",
       "effect_motion_seq_update": "0x01B029B8",
       "particle_mgr_update": "0x01B03918",
-      "fn_ovl_next": "0x01B00950",
+      "effect_task_terminate_after_delay": "0x01B00950",
       "g_ovl_cnt": "0x01B044D4",
       "g_ovl_dat_a": "0x01B04338",
       "g_ovl_dat_b": "0x01B04358"
@@ -94,7 +94,7 @@
           "fn_ovl_1c80": "0x01B01C80",
           "effect_motion_seq_update": "0x01B029B8",
           "particle_mgr_update": "0x01B03918",
-          "fn_ovl_next": "0x01B00950",
+          "effect_task_terminate_after_delay": "0x01B00950",
           "g_ovl_cnt": "0x01B044D4",
           "g_ovl_dat_a": "0x01B04338",
           "g_ovl_dat_b": "0x01B04358"
@@ -108,7 +108,7 @@
           "fn_ovl_1c80": "0x01B01C58",
           "effect_motion_seq_update": "0x01B02A30",
           "particle_mgr_update": "0x01B03990",
-          "fn_ovl_next": "0x01B00970",
+          "effect_task_terminate_after_delay": "0x01B00970",
           "g_ovl_cnt": "0x01B050D4",
           "g_ovl_dat_a": "0x01B04DA8",
           "g_ovl_dat_b": "0x01B04E30"

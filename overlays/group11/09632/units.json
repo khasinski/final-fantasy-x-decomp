@@ -14,7 +14,7 @@
       "D_01B0EDE0": "0x01B0EDE0",
       "D_01BDD340": "0x01BDD340",
       "effect_targets_init_battle": "0x01B02650",
-      "func_01B04088": "0x01B04088",
+      "effect_tex_clut_cue_range": "0x01B04088",
       "effect_save_screen_color": "0x01B047B8",
       "effect_sound_cue_range": "0x01B04950",
       "effect_sound_stream_cue": "0x01B04960",
@@ -34,7 +34,7 @@
     "syms": {
       "D_01B00B60": "0x01B00B60",
       "effect_target_set_hide_effect": "0x01B03748",
-      "func_01B04018": "0x01B04018"
+      "effect_chr_alloc_with_mgrp": "0x01B04018"
     }
   },
   {
@@ -95,10 +95,10 @@
       "effect_target_get_chr_id": "0x01B027C0",
       "effect_target_get_handle": "0x01B02858",
       "effect_target_set_visible": "0x01B036D8",
-      "func_01B03818": "0x01B03818",
-      "func_01B038D0": "0x01B038D0",
+      "effect_set_other_allies_visible": "0x01B03818",
+      "effect_set_opponents_visible": "0x01B038D0",
       "effect_target_set_org_mtx": "0x01B03C80",
-      "func_01B04058": "0x01B04058",
+      "effect_chr_dispose_with_mgrp": "0x01B04058",
       "effect_motion_seq_end": "0x01B04750",
       "particle_mgr_free_all": "0x01B05800",
       "func_01B06D68": "0x01B06D68",
@@ -130,7 +130,7 @@
       "effect_motion_seq_update": "0x01B044B0",
       "effect_task_free": "0x01B05050",
       "particle_mgr_update": "0x01B05410",
-      "func_01B066B8": "0x01B066B8",
+      "shape_draw_work_reset": "0x01B066B8",
       "func_01B06EE0": "0x01B06EE0",
       "func_01B088E0": "0x01B088E0"
     }

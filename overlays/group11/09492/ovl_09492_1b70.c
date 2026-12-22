@@ -11,7 +11,7 @@ extern const P8MotCmd D_01B00590[];
 extern void effect_target_get_pos(int, void *, int);
 extern void func_01B01610(TargetMotion_09492 *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern float func_01B06228(void *, void *);
+extern float vec3_distance(void *, void *);
 
 void func_01B01B70(TargetMotion_09492 *s)
 {
@@ -28,7 +28,7 @@ void func_01B01B70(TargetMotion_09492 *s)
     }
     effect_target_get_pos(-1, tmp, 0);
     {
-        float dist = func_01B06228(tmp, s->destination);
+        float dist = vec3_distance(tmp, s->destination);
         void *p770 = s->waypoint;
         void *p760 = s->approach;
         frames = (int)(dist / 3.5f);

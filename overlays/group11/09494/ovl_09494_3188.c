@@ -50,7 +50,7 @@ extern u8 D_01B00790[];
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B09970(void *, s32, s32, float, float);
-extern float func_01B06CE8(void *, s32, s32, float);
+extern float float_table_sample_smooth(void *, s32, s32, float);
 extern float angle_table_sample_smooth(void *, s32, s32, float);
 
 void func_01B03188(void) {
@@ -77,7 +77,7 @@ void func_01B03260(void) {
         float a;
         w->w1F28--;
         t = (float)w->w1F28 / 60.0f;
-        t = func_01B06CE8(D_01B00768, 8, 1, t * 8.0f);
+        t = float_table_sample_smooth(D_01B00768, 8, 1, t * 8.0f);
         lerp_vec(&w->v1BA0, &w->v1C10, &w->v1C30, t);
         a = (float)w->w1F28 / 60.0f;
         a = angle_table_sample_smooth(D_01B00790, 12, 1, a * 12.0f);

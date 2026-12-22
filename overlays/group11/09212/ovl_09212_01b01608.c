@@ -84,8 +84,8 @@ void effect_target_get_pos(s32, void *, s32);
 void effect_target_bindeff_on(s32);
 void effect_target_set_visible(s32, s32);
 void effect_target_set_visible_appear(s32, s32);
-void func_01B04C00(s32, s32);
-void func_01B04C30(s32, s32);
+void effect_target_set_shadow(s32, s32);
+void effect_target_set_draw_en_effect(s32, s32);
 void effect_target_set_transparent(s32, s32, float);
 void effect_target_set_org_mtx(s32, void *);
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
@@ -97,7 +97,7 @@ void effect_task_free(void *);
 void effect_task_enqueue(P8Task *);
 void particle_mgr_init(void *, void *, void *, s32);
 s32 particle_mgr_update(void *, void *);
-void func_01B07840(void);
+void shape_draw_work_reset(void);
 void func_01B07EF0(s32);
 void func_01B08030(void);
 void func_01B08068(void);
@@ -148,7 +148,7 @@ void func_01B01748(P8Task *a0)
     Ovl09212Work_09212_01b01608 *w = D_01B0A8E8;
     s32 ret;
 
-    func_01B07840();
+    shape_draw_work_reset();
     D_01B01304 = D_01B0A8F0;
     ret = func_01B09A68(&D_01B0A7E8);
     func_01B09A68(&D_01B0A848);
@@ -230,8 +230,8 @@ void func_01B019E8(void)
 
 void func_01B01A58(void)
 {
-    func_01B04C30(-1, 0);
-    func_01B04C00(-1, -1);
+    effect_target_set_draw_en_effect(-1, 0);
+    effect_target_set_shadow(-1, -1);
     effect_target_set_transparent(-1, 1, 1.0f);
     func_01B08030();
     op_et_tex_load_triger(1);

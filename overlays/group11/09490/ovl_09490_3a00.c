@@ -15,14 +15,14 @@ extern u8 *D_01B0B314;
 extern EffectScript D_01B0B318;
 extern u8 *D_01B0B3A0;
 
-extern void func_01B01210(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void func_01B03D78(void);
 extern void func_01B03DD8(void);
 extern void func_01B064C0(void *);
 extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern s32 func_01B07440(P8PppMgr *, u8 *);
-extern void func_01B08720(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B0A9A0(EffectScript *, EffectScriptWord *);
 extern s32 func_01B0A9C0(EffectScript *);
 
@@ -31,7 +31,7 @@ void func_01B03C58(P8Task *task);
 
 void func_01B03A00(void) {
     op_oef2_set2(D_01BF1130);
-    func_01B060C8(D_01BF1130, 0, 11);
+    effect_tex_clut_cue_range(D_01BF1130, 0, 11);
 }
 
 s32 func_01B03A38(void) {
@@ -67,7 +67,7 @@ s32 func_01B03A38(void) {
 void func_01B03B50(P8Task *task) {
     TrailScene *work = D_01B0B398;
 
-    func_01B08720();
+    shape_draw_work_reset();
     D_01B00F34 = D_01B0B3A0;
 
     switch (work->sequenceState) {
@@ -98,7 +98,7 @@ void func_01B03C58(P8Task *task) {
     if (func_01B07440(&D_01B0B2D0, D_01B0B314) == 1) {
         if (work->sequenceDone == 1) {
             task->arg.value = 3;
-            task->top->fn = func_01B01210;
+            task->top->fn = effect_task_terminate_after_delay;
         }
     }
 }

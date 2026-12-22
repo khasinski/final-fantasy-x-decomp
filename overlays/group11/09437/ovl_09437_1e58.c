@@ -9,7 +9,7 @@ typedef struct {
 extern Work1E58 *D_01B0A5F0;
 extern void *effect_target_get_handle(int);
 extern void effect_target_set_org_mtx(int, int);
-extern void func_01B05060(int);
+extern void effect_chr_load_start(int);
 
 void func_01B01E58(void)
 {
@@ -25,8 +25,8 @@ void func_01B01E58(void)
 void func_01B01EC0(void)
 {
     Work1E58 *w = D_01B0A5F0;
-    func_01B05060(0x4029);
+    effect_chr_load_start(0x4029);
     if (w->w1F1C != -1) {
-        func_01B05060(w->w1F1C);
+        effect_chr_load_start(w->w1F1C);
     }
 }

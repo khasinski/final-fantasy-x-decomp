@@ -24,7 +24,7 @@ typedef struct {
 extern u8 D_01B00040[];
 extern const P8MotCmd D_01B007C0[];
 extern Cfg808 D_01B00808;
-extern void D_01B00BD8(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern s32 D_01B04AA0;
 extern P8Motion D_01B04AA8;
 extern P8Fade D_01B04AD0[];
@@ -127,6 +127,6 @@ void ovl_09520_0ed8(P8Task *a0)
     if (particle_mgr_update(&D_01B04B58, D_01B05064) == 1 && r == 1) {
         Ch_ClutDispose(effect_target_get_handle(-1));
         a0->arg.value = 3;
-        a0->top->fn = D_01B00BD8;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }

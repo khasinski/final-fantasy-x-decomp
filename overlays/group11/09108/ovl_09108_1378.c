@@ -35,7 +35,7 @@ int ovl_09108_1378(void)
     if (flag == 1) {
         effect_target_get_pos(0, D_01B05410, 0);
         func_01B01610();
-        func_01B02D30(0, 1);
+        effect_target_set_draw_en_effect(0, 1);
         D_01B00060[1] = D_01B05488;
         func_01B05278(&D_01B05420, D_01B0B510, D_01B00060, 1);
         D_01B05420.target = 0;

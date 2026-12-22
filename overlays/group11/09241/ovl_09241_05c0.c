@@ -8,7 +8,7 @@ extern unsigned char g_ovl_res[];
 extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
-extern void fn_ovl_2378(void *, int, int);
+extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 
 int ovl_09241_05c0(int arg)
@@ -19,7 +19,7 @@ int ovl_09241_05c0(int arg)
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(g_ovl_res);
-    fn_ovl_2378(g_ovl_res, 0, 1000);
+    effect_tex_clut_cue_range(g_ovl_res, 0, 1000);
     effect_sound_cue_range(g_ovl_res, 0, 1000);
     g_ovl_flag = 0;
     return 0;

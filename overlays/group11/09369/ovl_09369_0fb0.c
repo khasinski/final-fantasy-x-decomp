@@ -6,7 +6,7 @@ extern int g_ovl_t0;
 extern char g_ovl_mgr[];
 extern void *g_ovl_ptr_62d4;
 
-extern void fn_ovl_0b60(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern void effect_target_bindeff_off(int);
 extern void effect_target_set_visible(int, int);
 extern int effect_motion_seq_update(P8Motion *);
@@ -27,6 +27,6 @@ void ovl_09369_0fb0(P8Task *t) {
     r1 = effect_motion_seq_update(&g_ovl_dat_5628);
     if (r1 == 1 && r0 == 1) {
         t->arg.value = 3;
-        t->top->fn = fn_ovl_0b60;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

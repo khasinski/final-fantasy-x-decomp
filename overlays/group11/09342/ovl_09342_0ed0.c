@@ -4,7 +4,7 @@
 
 #include "ovl_resident.h"
 extern s32 D_01B0058C;
-extern void D_01B00970(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B055F8;
 extern TargetMotion_09342 D_01B05670[];
 extern u8 D_01B05970[];
@@ -40,7 +40,7 @@ void ovl_09342_0ed0(P8Task *a0)
         }
         if (i == n) {
             ovl_09342_10d0(0);
-            SetTaskCountdown(a0, 3, D_01B00970);
+            SetTaskCountdown(a0, 3, effect_task_terminate_after_delay);
         }
     }
 }

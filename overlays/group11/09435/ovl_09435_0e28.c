@@ -36,7 +36,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern int effect_target_get_model_id(int);
 extern void effect_get_map_center(void *);
-extern float func_01B06410(void *, void *);
+extern float vec3_distance_xz(void *, void *);
 extern void effect_targets_apply_int(int);
 
 void func_01B00E28(void)
@@ -105,7 +105,7 @@ void func_01B00E28(void)
 
     s0->f950 = radius;
     effect_get_map_center(tmp);
-    if (func_01B06410(tmp, s1->f260) > s0->f950) {
+    if (vec3_distance_xz(tmp, s1->f260) > s0->f950) {
         s0->f978 = 0;
     }
     s0->f97C = 0;

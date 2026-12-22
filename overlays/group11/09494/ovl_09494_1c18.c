@@ -44,11 +44,11 @@ extern void *effect_target_get_handle(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_target_set_org_mtx(int, void *);
-extern void func_01B04D80(int);
+extern void effect_chr_load_start(int);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B07490(void);
+extern void shape_draw_work_reset(void);
 extern int func_01B096B8(EffectScript *);
 
 void func_01B01DE8(void);
@@ -58,7 +58,7 @@ void func_01B01C18(void *a0)
     Ovl09494Work_09494 *w = D_01B0A310;
     int r;
 
-    func_01B07490();
+    shape_draw_work_reset();
     D_01B00CF4 = D_01B0A318;
     r = func_01B096B8(&D_01B0A270);
     if (Sg_GetPause() == 0) {
@@ -120,8 +120,8 @@ void func_01B01E50(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
 
-    func_01B04D80(0x4029);
+    effect_chr_load_start(0x4029);
     if (w->w1F1C != -1) {
-        func_01B04D80(w->w1F1C);
+        effect_chr_load_start(w->w1F1C);
     }
 }

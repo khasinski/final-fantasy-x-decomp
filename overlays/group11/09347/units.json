@@ -60,7 +60,7 @@
     "syms": {
       "D_01B006B0": "0x01B006B0",
       "D_01B006F0": "0x01B006F0",
-      "D_01B00CC0": "0x01B00CC0",
+      "effect_task_terminate_after_delay": "0x01B00CC0",
       "D_01B07D18": "0x01B07D18",
       "D_01B07D78": "0x01B07D78",
       "D_01B07DD8": "0x01B07DD8",

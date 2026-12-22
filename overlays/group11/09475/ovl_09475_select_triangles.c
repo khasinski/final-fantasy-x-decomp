@@ -3,7 +3,7 @@
 
 #include "triangle_selection.h"
 
-extern float func_01B071A0(float *, float *);
+extern float vec3_distance(float *, float *);
 extern void func_01B01938(float *, float *, float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
@@ -95,7 +95,7 @@ s32 func_01B01D80(Hit *out, float *reference, float *low, float *high, Vec *proj
                                 DIV_XYZ(center, divisor);
                             }
                             center[3] = 1.0f;
-                            if (radius < func_01B071A0(reference, center))
+                            if (radius < vec3_distance(reference, center))
                                 continue;
                             func_01B01938(direction_ptr, a, b, c);
                             MUL_XYZ(direction_ptr, 0x447A0000);

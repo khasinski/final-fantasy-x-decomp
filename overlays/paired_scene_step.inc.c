@@ -9,7 +9,7 @@ extern EffectScript g_sym_da80;
 extern u8 g_sym_dae0[];
 extern u8 g_sym_db00[];
 
-extern void g_fn_a7a8(void);
+extern void shape_draw_work_reset(void);
 extern int g_fn_c9d0(EffectScript *);
 extern void effect_motion_seq_update(void *);
 extern void g_fn_afd0(void);
@@ -21,7 +21,7 @@ void PAIRED_STEP(void *a0)
     SceneWork *st = g_state_db20;
     int r;
 
-    g_fn_a7a8();
+    shape_draw_work_reset();
     g_sym_0cb4 = g_sym_db2c;
     r = g_fn_c9d0(&g_sym_da20);
     g_fn_c9d0(&g_sym_da80);

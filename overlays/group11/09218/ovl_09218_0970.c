@@ -58,7 +58,7 @@ extern u8 D_01B00040[];
 extern u8 D_01B00518[];
 extern const P8MotCmd D_01B00530[];
 extern Cfg578_09218_0970 D_01B00578;
-extern void D_01B00950(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern u8 particle_apply_damage[];
 extern P8Motion D_01B048F8;
 extern OvlCtx_09218_0970 D_01B04920[];
@@ -156,7 +156,7 @@ void ovl_09218_0c00(P8Task *a0)
             effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 1);
         }
         a0->arg.value = 3;
-        a0->top->fn = D_01B00950;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 

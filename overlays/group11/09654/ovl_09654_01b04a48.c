@@ -4,7 +4,7 @@
 #include "externs.h"
 extern u8 g_sym_0aa8[];
 
-extern void *g_fn_7ba8(int);
+extern void *effect_chr_alloc_with_mgrp(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_target_set_hide_effect(int, int);
@@ -18,7 +18,7 @@ void func_01B04A48(void)
     u8 *dst;
     u8 *src;
 
-    h = g_fn_7ba8(0x3018);
+    h = effect_chr_alloc_with_mgrp(0x3018);
     sym[0x14] = 0x20;
     *(void **)(sym + 0xC4) = h;
     Ch_EnClip(h, 0);
