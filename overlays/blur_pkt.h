@@ -17,7 +17,7 @@ typedef struct BlurPktParams {
     unsigned long xyoff; /* 0x30 */
     float zoom;          /* 0x38 */
     u32 pad3C;           /* 0x3C */
-    u32 pkt;             /* 0x40 */
+    u8 *pkt;             /* 0x40 */
     u8 pad44[28];        /* 0x44 */
     u8 ctx;              /* 0x60 */
     u8 pad61[15];        /* 0x61 */

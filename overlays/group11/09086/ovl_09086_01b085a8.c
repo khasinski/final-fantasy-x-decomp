@@ -58,7 +58,7 @@ void ovl_09086_01b085a8(Ovl09086Ctx_09086_01b085a8 *arg0) {
         cur = arg0->cur;
         base = D_01B00048;
         p.frame = *(unsigned long *)(dbuf + ((dbIdx + cur->w24) & 1) * 40 + 16);
-        p.pkt = (u32)(base + 16);
+        p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
         p.ctx = 0;
         p.alpha = 68;
@@ -70,7 +70,7 @@ void ovl_09086_01b085a8(Ovl09086Ctx_09086_01b085a8 *arg0) {
         p.col[3] = cur->b1C;
         p.zoom = cur->f20;
         build_blur_pkt(&p);
-        func_002B2AD8(base, (p.pkt - (u32)base) >> 4, 4096, 0);
-        D_01B00048 = (u8 *)p.pkt;
+        func_002B2AD8(base, (u32)(p.pkt - base) >> 4, 4096, 0);
+        D_01B00048 = p.pkt;
     }
 }
