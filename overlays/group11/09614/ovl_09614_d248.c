@@ -325,7 +325,7 @@ void ovl_09614_d248(EffectControllerArg *arg)
 retry:
     switch (s->state) {
     case 0:
-        func_0014D3F0(7, 0, (s32)op_oef2_a_get(D_01B00960, 5, 0));
+        func_0014D3F0(7, 0, op_oef2_a_get(D_01B00960, 5, 0));
         {
             SceneTranslationInit *init;
             SceneTranslationInit *message = &m60.h.translation;
@@ -1109,7 +1109,7 @@ retry:
         break;
 
     case 90:
-        func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00960, 5, 0));
+        func_0014D3F0(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
         D_01B0ACA8.state = 900;
         s->state++;
         break;
