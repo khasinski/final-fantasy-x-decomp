@@ -22,7 +22,7 @@ typedef struct S38Th {
 } S38Th;
 
 struct OpD07A0Out;
-extern void func_002D07A0(int a0, s16 id, struct OpD07A0Out *out);
+extern void func_002D07A0(void *a0, s16 id, struct OpD07A0Out *out);
 extern void op_unit_m_scale(void *dst, float scale);
 extern void func_002DD610(void *m40, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8);
 extern void func_01B03A08(void *obj, S38Sub *sub, S38Sub *other, void *buf, s16 *pc, S38Th *th, void *local, void *m40);
@@ -39,7 +39,7 @@ s16 *func_01B038B0(S38Th *th, s16 *pc)
     if ((th->op & 0xF000) == 0x1000) {
         obj = th->obj300;
         other = opus_no_get(obj, sub, pc[1]);
-        func_002D07A0((int)res, pc[2], (struct OpD07A0Out *)buf);
+        func_002D07A0(res, pc[2], (struct OpD07A0Out *)buf);
         op_unit_m_scale(th, 0.0625f);
         local = opus_local_get(th, sub);
         func_002DD610(th->m40, 512.0f, 0.8f, 0.87285f, sub->f40 + 2048.0f, sub->f44 + 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
