@@ -48,7 +48,7 @@ s32 P1_MD_7938_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3, void *ar
 
     spr->u420 = arg4->u0C;
     spr->s424 = arg5;
-    spr->u430 = (u32)arg4->data30;
+    spr->u430.p = arg4->data30;
     vtx_buf = spr->vtx_buf;
     nrm_buf = spr->nrm_buf;
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
@@ -69,13 +69,13 @@ next_prim:
         }
         P1_MD_UNPACK_PRIM_COLOR(prim, spr);
         {
-            register s32 t0_tmp __asm__("$8") = (s32)D_003F3900;
+            register void *t0_tmp __asm__("$8") = D_003F3900;
             register s32 s3_tmp __asm__("$19") = req->uv_u;
             register s32 uv_v __asm__("$9") = req->uv_v;
             register s32 prev __asm__("$2");
             P1_MD_UV_SCROLL_AND_KICK_STATE(spr, (u32 *)t0_tmp, s3_tmp, uv_v);
             s3_tmp = prim->tri_cnt;
-            t0_tmp = (s32)D_006F2E60;
+            t0_tmp = D_006F2E60;
             prim++;
             prev = ((s32 *)t0_tmp)[1];
             ((s32 *)t0_tmp)[1] = prev + s3_tmp;

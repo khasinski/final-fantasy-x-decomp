@@ -130,7 +130,8 @@ typedef struct {
     u32 u420;                 /* 0x420 */
     s32 s424;                 /* 0x424 */
     u8 pad428[8];             /* 0x428 */
-    u32 u430;                 /* 0x430 */
+    /* DEBT(TYPE): alias-set-0 union keeps omd->prim_off load ordered after spr->u430 store. */
+    union { u8 *p; u32 u; } u430; /* 0x430 */
 } P1MdSprExt;
 
 typedef struct {
