@@ -393,7 +393,7 @@ void EgoChr_set_rot(register P5Args *a)
     r = 0;
 }
 
-void func_01B05C30(register P5Args *a)
+void EgoChr_start_motion_move(register P5Args *a)
 {
     EgoChr *c;
     P5Vec d;
@@ -415,7 +415,7 @@ void func_01B05C30(register P5Args *a)
     c->flags &= ~8;
 }
 
-void func_01B05DC8(register P5Args *a)
+void EgoChr_start_motion_move_delayed(register P5Args *a)
 {
     EgoChr *c;
     P5Vec d;
@@ -438,7 +438,7 @@ void func_01B05DC8(register P5Args *a)
     c->flags &= ~8;
 }
 
-void func_01B05F78(register P5Args *a)
+void EgoChr_set_transparent(register P5Args *a)
 {
     if (a->c->flags & 1) {
         Ch_SetHideEffect(a->c->chr, 0);
@@ -453,7 +453,7 @@ void func_01B05F78(register P5Args *a)
     }
 }
 
-void func_01B06058(register P5Args *a)
+void EgoChr_check_motion(register P5Args *a)
 {
     if (a->c->flags & 1) {
         a->a[0].i = Ch_GetWaitMotion(a->c->chr);
@@ -462,7 +462,7 @@ void func_01B06058(register P5Args *a)
     }
 }
 
-void func_01B060D8(register P5Args *a)
+void EgoChr_play_motion(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -480,7 +480,7 @@ void func_01B060D8(register P5Args *a)
     r = 0;
 }
 
-void func_01B061A8(register P5Args *a)
+void EgoChr_play_motion_loop(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -497,7 +497,7 @@ void func_01B061A8(register P5Args *a)
     r = 0;
 }
 
-void func_01B06268(register P5Args *a)
+void EgoChr_play_motion_then_loop(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -514,7 +514,7 @@ void func_01B06268(register P5Args *a)
     r = 0;
 }
 
-void func_01B06328(register P5Args *a)
+void EgoChr_get_top_pos(register P5Args *a)
 {
     int r;
 
@@ -524,7 +524,7 @@ void func_01B06328(register P5Args *a)
     r = 0;
 }
 
-void func_01B06390(register P5Args *a)
+void EgoChr_get_btl_pos(register P5Args *a)
 {
     int r;
 
@@ -534,7 +534,7 @@ void func_01B06390(register P5Args *a)
     r = 0;
 }
 
-void func_01B063F8(register P5Args *a)
+void EgoChr_get_ground_pos(register P5Args *a)
 {
     int r;
 
@@ -543,7 +543,7 @@ void func_01B063F8(register P5Args *a)
     r = 0;
 }
 
-void func_01B06478(register P5Args *a)
+void EgoChr_get_center_pos(register P5Args *a)
 {
     int r;
 
@@ -553,7 +553,7 @@ void func_01B06478(register P5Args *a)
     r = 0;
 }
 
-void func_01B064E0(register P5Args *a)
+void EgoChr_get_optpos17(register P5Args *a)
 {
     int r;
 
@@ -562,7 +562,7 @@ void func_01B064E0(register P5Args *a)
     r = 0;
 }
 
-void func_01B06548(register P5Args *a)
+void EgoChr_get_optpos17_grounded(register P5Args *a)
 {
     int r;
 
@@ -574,7 +574,7 @@ void func_01B06548(register P5Args *a)
     r = 0;
 }
 
-void func_01B065D8(register P5Args *a)
+void EgoChr_get_pos(register P5Args *a)
 {
     int r;
 
@@ -582,7 +582,7 @@ void func_01B065D8(register P5Args *a)
     r = 0;
 }
 
-void func_01B06638(register P5Args *a)
+void EgoChr_get_bone_pos(register P5Args *a)
 {
     int r;
 
@@ -590,7 +590,7 @@ void func_01B06638(register P5Args *a)
     r = 0;
 }
 
-void func_01B06690(register P5Args *a)
+void EgoChr_get_bottom_pos(register P5Args *a)
 {
     int r;
 
@@ -598,7 +598,7 @@ void func_01B06690(register P5Args *a)
     r = 0;
 }
 
-void func_01B066E0(register P5Args *a)
+void EgoChr_get_optpos(register P5Args *a)
 {
     int r;
 
@@ -606,7 +606,7 @@ void func_01B066E0(register P5Args *a)
     r = 0;
 }
 
-void func_01B06730(register P5Args *a)
+void EgoChr_get_bone_mtx(register P5Args *a)
 {
     int r;
 
@@ -614,7 +614,7 @@ void func_01B06730(register P5Args *a)
     r = 0;
 }
 
-void func_01B06780(register P5Args *a)
+void EgoChr_get_root_mtx(register P5Args *a)
 {
     int r;
 
@@ -622,7 +622,7 @@ void func_01B06780(register P5Args *a)
     r = 0;
 }
 
-void func_01B067D0(register CharacterNodeInit *a)
+void EgoChr_init(register CharacterNodeInit *a)
 {
     EgoChr *c;
     int r;
@@ -644,7 +644,7 @@ void func_01B067D0(register CharacterNodeInit *a)
     r = 0;
 }
 
-void func_01B068E0(register P5Args *a)
+void EgoChr_init_from_handle(register P5Args *a)
 {
     func_01B03A40(a);
     a->c->klass = &D_01B02650;
@@ -654,7 +654,7 @@ void func_01B068E0(register P5Args *a)
     a->c->flags |= 1;
 }
 
-void func_01B06970(register P5Args *a)
+void EgoChr_restore(register P5Args *a)
 {
     EgoChr *c;
     Chr *w;
@@ -689,7 +689,7 @@ void func_01B06970(register P5Args *a)
     r = 0;
 }
 
-void func_01B06B40(register P5Args *a)
+void EgoChr_visit(register P5Args *a)
 {
     P5Vec p;
     P5Vec q;

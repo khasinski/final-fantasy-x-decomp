@@ -25,25 +25,25 @@ void EgoChr_get_yaw16_to_pos(void *);
 void EgoChr_get_yaw16(void *);
 void EgoChr_face_pos(void *);
 void EgoChr_set_rot(void *);
-void func_01B05C30(void *);
-void func_01B05DC8(void *);
-void func_01B05F78(void *);
-void func_01B06058(void *);
-void func_01B060D8(void *);
-void func_01B061A8(void *);
-void func_01B06268(void *);
-void func_01B06328(void *);
-void func_01B06390(void *);
-void func_01B063F8(void *);
-void func_01B06478(void *);
-void func_01B064E0(void *);
-void func_01B06548(void *);
-void func_01B065D8(void *);
-void func_01B06638(void *);
-void func_01B06690(void *);
-void func_01B066E0(void *);
-void func_01B06730(void *);
-void func_01B06780(void *);
+void EgoChr_start_motion_move(void *);
+void EgoChr_start_motion_move_delayed(void *);
+void EgoChr_set_transparent(void *);
+void EgoChr_check_motion(void *);
+void EgoChr_play_motion(void *);
+void EgoChr_play_motion_loop(void *);
+void EgoChr_play_motion_then_loop(void *);
+void EgoChr_get_top_pos(void *);
+void EgoChr_get_btl_pos(void *);
+void EgoChr_get_ground_pos(void *);
+void EgoChr_get_center_pos(void *);
+void EgoChr_get_optpos17(void *);
+void EgoChr_get_optpos17_grounded(void *);
+void EgoChr_get_pos(void *);
+void EgoChr_get_bone_pos(void *);
+void EgoChr_get_bottom_pos(void *);
+void EgoChr_get_optpos(void *);
+void EgoChr_get_bone_mtx(void *);
+void EgoChr_get_root_mtx(void *);
 
 void func_01B03F08(void *arg)
 {
@@ -137,17 +137,17 @@ void func_01B042C0(void *arg)
 
 void func_01B042F8(void *arg)
 {
-    func_01B05F78(arg);
+    EgoChr_set_transparent(arg);
 }
 
 void func_01B04330(void *arg)
 {
-    func_01B06058(arg);
+    EgoChr_check_motion(arg);
 }
 
 void func_01B04368(void *arg)
 {
-    func_01B06638(arg);
+    EgoChr_get_bone_pos(arg);
 }
 
 void func_01B043A0(void *arg)
@@ -162,82 +162,82 @@ void func_01B043D8(void *arg)
 
 void func_01B04410(void *arg)
 {
-    func_01B060D8(arg);
+    EgoChr_play_motion(arg);
 }
 
 void func_01B04448(void *arg)
 {
-    func_01B061A8(arg);
+    EgoChr_play_motion_loop(arg);
 }
 
 void func_01B04480(void *arg)
 {
-    func_01B06268(arg);
+    EgoChr_play_motion_then_loop(arg);
 }
 
 void func_01B044B8(void *arg)
 {
-    func_01B065D8(arg);
+    EgoChr_get_pos(arg);
 }
 
 void func_01B044F0(void *arg)
 {
-    func_01B06690(arg);
+    EgoChr_get_bottom_pos(arg);
 }
 
 void func_01B04528(void *arg)
 {
-    func_01B066E0(arg);
+    EgoChr_get_optpos(arg);
 }
 
 void func_01B04560(void *arg)
 {
-    func_01B06478(arg);
+    EgoChr_get_center_pos(arg);
 }
 
 void func_01B04598(void *arg)
 {
-    func_01B064E0(arg);
+    EgoChr_get_optpos17(arg);
 }
 
 void func_01B045D0(void *arg)
 {
-    func_01B06548(arg);
+    EgoChr_get_optpos17_grounded(arg);
 }
 
 void func_01B04608(void *arg)
 {
-    func_01B06328(arg);
+    EgoChr_get_top_pos(arg);
 }
 
 void func_01B04640(void *arg)
 {
-    func_01B06390(arg);
+    EgoChr_get_btl_pos(arg);
 }
 
 void func_01B04678(void *arg)
 {
-    func_01B06730(arg);
+    EgoChr_get_bone_mtx(arg);
 }
 
 void func_01B046B0(void *arg)
 {
-    func_01B06780(arg);
+    EgoChr_get_root_mtx(arg);
 }
 
 void func_01B046E8(void *arg)
 {
-    func_01B063F8(arg);
+    EgoChr_get_ground_pos(arg);
 }
 
 void func_01B04720(void *arg)
 {
-    func_01B05C30(arg);
+    EgoChr_start_motion_move(arg);
 }
 
 void func_01B04758(void *arg)
 {
-    func_01B05DC8(arg);
+    EgoChr_start_motion_move_delayed(arg);
 }
 
 void func_01B04790(void *arg)

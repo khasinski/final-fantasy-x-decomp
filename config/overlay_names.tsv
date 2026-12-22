@@ -618,3 +618,26 @@ overlays/group11/09047/ovl_09047_chr.c	func_01B05960	EgoChr_get_yaw16_to_pos	Com
 overlays/group11/09047/ovl_09047_chr.c	func_01B05A38	EgoChr_get_yaw16	Reads character facing as 16-bit Ego yaw vector (0, yaw16, 0).
 overlays/group11/09047/ovl_09047_chr.c	func_01B05AF8	EgoChr_face_pos	Rotates character via MsSetChrRot to face target position a->a[0].v.
 overlays/group11/09047/ovl_09047_chr.c	func_01B05BB8	EgoChr_set_rot	Sets character facing angle in radians via MsSetChrRot(c->id, a->a[0].f).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05C30	EgoChr_start_motion_move	Starts motion via MsEffectSetMotion and sets linear move toward a->a[1].v stopping a->a[2].f short.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05DC8	EgoChr_start_motion_move_delayed	Starts motion and linear move toward a->a[1].v with initial frame delay c->h98 = a->a[3].h.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05F78	EgoChr_set_transparent	Shows character, starts transparency fade, and arms auto-hide timer i5C when target alpha == 0.0f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06058	EgoChr_check_motion	Checks whether character motion has finished via Ch_GetWaitMotion or MsEffectCheckMotion.
+overlays/group11/09047/ovl_09047_chr.c	func_01B060D8	EgoChr_play_motion	Starts a one-shot motion sequence via Ch_ResetMotion+Ch_SetSequence or MsEffectSetMotion (flags |= 0x100).
+overlays/group11/09047/ovl_09047_chr.c	func_01B061A8	EgoChr_play_motion_loop	Starts a looping motion sequence (i64 = a->a[0].i, flags |= 0x120).
+overlays/group11/09047/ovl_09047_chr.c	func_01B06268	EgoChr_play_motion_then_loop	Starts motion a->a[0].i and sets follow-up loop motion i64 = a->a[1].i (flags |= 0x120).
+overlays/group11/09047/ovl_09047_chr.c	func_01B06328	EgoChr_get_top_pos	Queries character top position via MsGetChrTopPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06390	EgoChr_get_btl_pos	Queries character battle home position via MsGetChrBtlPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B063F8	EgoChr_get_ground_pos	Queries Ch_GetPos with Y replaced by Ch_GetJimen ground height.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06478	EgoChr_get_center_pos	Queries character center position via MsGetChrCenterPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B064E0	EgoChr_get_optpos17	Queries Ch_OptposGet(c->chr, 17, out) with w = 1.0f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06548	EgoChr_get_optpos17_grounded	Queries Ch_OptposGet(c->chr, 17, out) and sets Y to Ch_GetJimen when a->a[1].i != 0.
+overlays/group11/09047/ovl_09047_chr.c	func_01B065D8	EgoChr_get_pos	Queries character world position via Ch_GetPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06638	EgoChr_get_bone_pos	Queries character bone/element position via Ch_ElemGetPos.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06690	EgoChr_get_bottom_pos	Queries character bottom optional position via Ch_OptposGetBottom.
+overlays/group11/09047/ovl_09047_chr.c	func_01B066E0	EgoChr_get_optpos	Queries character optional position index via Ch_OptposGet.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06730	EgoChr_get_bone_mtx	Queries character bone/element matrix via Ch_ElemGetMatrix.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06780	EgoChr_get_root_mtx	Queries character root global matrix via Ch_GetRootGlobalMatrix.
+overlays/group11/09047/ovl_09047_chr.c	func_01B067D0	EgoChr_init	Initializes EgoChr from character ID via AtelGetCharHandleFromBindPC or MsGetChrHandle and saves initial scale/rot.
+overlays/group11/09047/ovl_09047_chr.c	func_01B068E0	EgoChr_init_from_handle	Initializes EgoChr directly from a Chr* handle (klass = D_01B02650, flags |= 0x81).
+overlays/group11/09047/ovl_09047_chr.c	func_01B06970	EgoChr_restore	Restores saved character gravity, scale, rotation, org matrix, motion, and draw situation on cleanup.
+overlays/group11/09047/ovl_09047_chr.c	func_01B06B40	EgoChr_visit	EgoChr visit method: steps origin node, motion looping/idle return, delayed hide, linear move, exponential lerp, and bounce physics.
