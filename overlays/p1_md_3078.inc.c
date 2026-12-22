@@ -132,20 +132,25 @@ next_prim:
         }
 #endif
         {
-            register s32 s3_tmp __asm__("$19") = (s32)D_003F3900;
+            /* DEBT(TYPE): pinned $19/$8 hold both table pointers and s32 UV/tri_cnt values across asm blocks. */
+            typedef union { u32 *p; s32 i; } Reg3078S3;
+            typedef union { s32 *p; s32 i; } Reg3078T0;
+            register Reg3078S3 s3_tmp __asm__("$19");
             register s32 uv_u __asm__("$9") = req->uv_u;
-            register s32 t0_tmp __asm__("$8") = req->uv_v;
+            register Reg3078T0 t0_tmp __asm__("$8");
             register s32 prev __asm__("$2");
-            P1_MD_UV_SCROLL_AND_KICK_STATE(spr, (u32 *)s3_tmp, uv_u, t0_tmp);
-            s3_tmp = prim->tri_cnt;
-            t0_tmp = (s32)D_006F2E60;
+            s3_tmp.p = D_003F3900;
+            t0_tmp.i = req->uv_v;
+            P1_MD_UV_SCROLL_AND_KICK_STATE(spr, s3_tmp.p, uv_u, t0_tmp.i);
+            s3_tmp.i = prim->tri_cnt;
+            t0_tmp.p = D_006F2E60;
             prim++;
-            prev = ((s32 *)t0_tmp)[1];
-            ((s32 *)t0_tmp)[1] = prev + s3_tmp;
+            prev = t0_tmp.p[1];
+            t0_tmp.p[1] = prev + s3_tmp.i;
 #ifdef P1_MD_3078_UNPACK_PRIM_COLOR
-            P1_MD_DRAW_TRIS_3078(prim, s3_tmp, vtx_buf, nrm_buf, spr);
+            P1_MD_DRAW_TRIS_3078(prim, s3_tmp.i, vtx_buf, nrm_buf, spr);
 #else
-            P1_MD_DRAW_TRIS_2FE0(prim, s3_tmp, vtx_buf, nrm_buf, spr);
+            P1_MD_DRAW_TRIS_2FE0(prim, s3_tmp.i, vtx_buf, nrm_buf, spr);
 #endif
         }
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
