@@ -10,6 +10,7 @@ This repository builds the original PS2 executable. The code also stays readable
 | `tools/portcheck.py [--list] [--target T] [PATH]` | whether clang accepts each file for macOS arm64, Linux arm64 and x86-64, and Windows x86-64; `asm` counts files with EE assembly, inline or handwritten, `other` those with other errors; `--list` shows each place |
 | `tools/lp64check.py [--list] [PATH]` | conversions between pointers and 32-bit integers |
 | `tests/test_vu0_helpers.py` | the C versions of the VU0 helpers against the assembly |
+| `tests/test_handwritten.py` | the C versions of the handwritten functions against the original; needs `asm/` from `make split` |
 
 Both tools check syntax and types only. The sections below are about code that passes and still fails on a host.
 
@@ -62,9 +63,36 @@ buffer. A host renderer replaces these packets.
 
 **Calls that only work with the EE calling convention.** `movie_157798.c` calls `MsSetCameraMatrix` with six integers, but the first parameter is a `float`.
 
-**Handwritten assembly.** `INCLUDE_HASM` functions were assembly in the original. `portcheck.py --list` shows them as `asm function`; each needs a C version.
+**Handwritten assembly.** `INCLUDE_HASM` functions were assembly in the original. Those of `src/game` have a C version in the `#else` branch
+next to the include, or in a header `*_c.h` beside the file. `portcheck.py --list` shows a function without one as `asm function`.
+The task switch and the printf hook need the host, see below.
 
 **GNU nested functions**, which clang does not support: five in `ke_2803C0.c`, one each in `particle_28FDD8.c` and `ppp_289808.c`.
+
+## Host hooks
+
+`include/ffx/host_hooks.h` declares what a port has to supply for assembly that has no portable C version.
+
+**Tasks.** Loader and movie code runs in cooperative tasks: `task_create_asm` fills a slot, `task_run_asm` runs each task whose delay is over
+until it calls `task_wait(n)` or returns. The original saves all callee-saved and FPU registers with `$sp`, `$gp` and `$ra` in the slot,
+loads those of the other side, and jumps. `func_00171090` is the return address of a new task and frees its slot.
+In C the slots, delays and priorities work as before (`src/game/sa/sa_task_c.h`), and the host only switches:
+
+| Hook | Must do |
+|---|---|
+| `saHostTaskStart(task)` | create a suspended coroutine with the body `saTaskBody(task)`; replace one that the slot still has |
+| `saHostTaskResume(task)` | run it until it yields or its body returns |
+| `saHostTaskYield(task)` | called inside the task: go back to `saHostTaskResume`, return at the next resume |
+
+Fibers, `ucontext`, or threads that hand over to each other are enough. Only one task may run at a time. The 0x1000 bytes of stack
+in `SaTask` are for the EE; give a coroutine 256 KB or more, because `func_00171530`, which ran its callback on a larger stack
+(up to 0x10000 bytes), is a plain call in C.
+
+**printf.** `printf_hook_set` overwrites the first two instructions of the SDK's `printf` (`func_002EF240`) with a jump to the hook and
+moves the originals to `func_001715C0`. In C it sets `g_SaPrintfHook`. The port's `func_002EF240` has to forward to that function if it
+is set, and `saHostPrint(text)` prints without the hook.
+
+**VU1.** `func_00123C40` waits for VU1 and then writes FBRST. In C both registers are dummies (`ffx/vu0_dev.h`), so it does nothing.
 
 ## Suspected bugs in the original
 
@@ -79,3 +107,8 @@ The code keeps this behaviour because it matches the binary. A port can fix it.
 | `Sg_IdFixupAndSet` | stores the distance instead of the new address in `base`, so a second call would relocate the data wrongly |
 | `rcbgModelGetNormalsEnd` | returns the offset of the normals plus their size, without the address of the model |
 | record list in `to_1691C8.c` | `g_SaMenuCurRecordOffset` receives a list index minus an address in one path, and an address in another |
+| `opu_vran` | with flag 0x800 it never returns if y or z is not selected: two branches go back to themselves. The C version skips the component |
+| `opu_vran` | seeds the random generator from z instead of w, so the next command starts with the number that w got |
+| `opu_v_256` | the factors of vectors 0 and 1 are 0x100000, but the multiplication reads only the low halfword, which is 0 |
+| `SaMovPackDecodedToU8` | packs twice the size of a macroblock; the rest overwrites the first reference block |
+| `task_create_asm` | stops in an endless loop if no slot is free. The C version traps |

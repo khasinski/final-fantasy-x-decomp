@@ -23,6 +23,7 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `src/game/op/op_vu0.h`, `op_light_vu0.h` | Helpers of the effect runtime: colours, random numbers, GS words, character lighting |
 | `src/game/op/op_md_vu0.h`, `op_shape_vu0.h` | Model and shape drawers. The C versions of the model drawers are in `op_md_c.h`, one routine per way of sending the packets |
 | `src/game/op/op_md_scratch.h` | The scratchpad block of the drawers: the EE layout, and the same members with wide pointers |
+| `src/game/main/sg_c.h`, `op/op_rot_c.h`, `op/op_vector_c.h`, `sa/sa_movie_c.h`, `sa/sa_task_c.h`, `sqs/sa_lz_c.h` | C versions of functions that are handwritten assembly in the PS2 build |
 
 A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` and `Vu0Vec vu0_data_mem[256];` in one source file. SIMD code belongs in `vu0_math.h`.
 
