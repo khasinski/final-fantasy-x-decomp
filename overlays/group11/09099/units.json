@@ -29,7 +29,7 @@
       "vec3_add_rotated_offset": "0x01B04D08",
       "vec3_distance": "0x01B04DA8",
       "effect_get_caster_chr_id": "0x01B00D88",
-      "ovl_5258": "0x01B05258",
+      "effect_chr_path_start": "0x01B05258",
       "effect_motion_seq_init": "0x01B02F98",
       "effect_task_alloc": "0x01B03B70",
       "effect_task_enqueue": "0x01B03D38",

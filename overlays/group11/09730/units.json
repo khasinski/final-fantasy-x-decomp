@@ -378,7 +378,7 @@
       "D_01B032C0": "0x01B032C0",
       "D_01B032C4": "0x01B032C4",
       "func_01B03820": "0x01B03820",
-      "func_01B038D0": "0x01B038D0"
+      "particle_free_pobject_done": "0x01B038D0"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

@@ -266,7 +266,7 @@
       "effect_apply_damage_all_no_motion": "0x01B046A8",
       "simple_particle_pool_init": "0x01B05B30",
       "func_01B05F88": "0x01B05F88",
-      "func_01B06580": "0x01B06580",
+      "effect_chr_path_start": "0x01B06580",
       "effect_sound_follower_start": "0x01B068A8"
     },
     "cflags": [
@@ -309,7 +309,7 @@
     "syms": {
       "g_7100": "0x01B07100",
       "effect_target_get_btl_pos": "0x01B019B0",
-      "func_01B06580": "0x01B06580"
+      "effect_chr_path_start": "0x01B06580"
     }
   }
 ]

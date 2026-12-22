@@ -102,7 +102,7 @@
       "g_fn_a660": "0x01B09330",
       "g_data_a80": "0x01B00A80",
       "g_data_48": "0x01B00048",
-      "func_ovl_a568": "0x01B0A568"
+      "EgoThCst_add_bp": "0x01B0A568"
     }
   },
   {
@@ -140,7 +140,7 @@
       "EgoTgts_init": "0x01B0A908",
       "func_01B0EC58": "0x01B0EC58",
       "func_01B0F128": "0x01B0F128",
-      "func_01B0FB98": "0x01B0FB98",
+      "EgoBonePos_init": "0x01B0FB98",
       "EgoChrAng_init": "0x01B10700",
       "func_01B11668": "0x01B11668",
       "func_01B12F20": "0x01B12F20",

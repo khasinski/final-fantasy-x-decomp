@@ -1076,3 +1076,35 @@ overlays/group11/09609/ovl_09609_4a88.c	func_01B04A88	reels_status_hit_start_wit
 overlays/group11/09609/ovl_09609_5c10.c	func_01B05C10	reels_aurochs_se_fade_out	Fades out OEF2 sound entry 12 over 120 frames via op_oef2_se_fade_out
 overlays/group11/09609/ovl_09609_6980.c	func_01B06980	reels_scene_cleanup_unpause	Clears Sg_SetPause(0) and ends the Reels motion sequence
 overlays/group11/09609/ovl_09609_71e0.c	func_01B071E0	effect_caster_weapon_fade_in	Shows caster weapon and fades transparency to 1.0f over 10 frames via Ch_SetTransparent
+overlays/group11/09048/ovl_09048_o0_7d30.c	func_01B07D30	EgoChrPos2_init	Initializes EgoChrPos2 node (attaches via EgoNode_attach, sets v.w=1, chr, mode=1, bone=6, zero offset) across all 12 EgoChrPos2 containers
+overlays/group11/09048/ovl_09048_o0_7de8.c	func_01B07DE8	EgoChrPos2_visit	Visits EgoChrPos2 node, dispatches modes 0..6 to query target character/bone position and adds off_x/y/z
+overlays/group11/09386/ovl_09386_83e8.c	ovl_09386_83e8	EgoBonePos_init	Initializes EgoBonePos node (attaches via EgoNode_attach, sets f2c=1, stores chr/bone args, sets EgoBonePos vtable)
+overlays/group11/09386/ovl_09386_84c8.c	ovl_09386_84c8	EgoBonePos_visit	EgoBonePos::visit (docs/ego-methods.tsv): queries bone position via Ch_ElemGetPos and adds local offset
+overlays/group11/09114/ovl_09114_fd40.c	func_01B0FD40	EgoRing_pop	Consumes cnt entries from EgoRing circular buffer, advancing head byte offset and wrapping secondary segment count
+overlays/group11/09114/ovl_09114_01b0fc10.c	func_01B0FC10	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
+overlays/group11/09433/ovl_09433_3e28.c	func_01B03E28	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
+overlays/group11/09196/ovl_09196_01b0b008.c	func_01B0A8D8	EgoRing_reserve_full_wrap	Reserves slots in EgoRing circular buffer with P6_FULL_WRAP wraparound semantics via ReserveRing
+overlays/group11/09197/ovl_09197_a4f8.c	func_01B0A4F8	EgoRing_init	Attaches and initializes an EgoRing node with EgoRing class vtable via EgoAttachRing
+overlays/group11/09197/ovl_09197_a4f8.c	func_01B0A588	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
+overlays/group11/09197/ovl_09197_a928.c	func_01B0A928	EgoAncBld_reserve	EgoAncBld (EgoRing subclass) ring-buffer slot reservation via ReserveRing immediately preceding EgoAncBld::visit
+overlays/group11/09197/ovl_09197_a928.c	func_01B0AA58	EgoAncBld_pop	EgoAncBld (EgoRing subclass) ring-buffer consumption via ConsumeRingSegments immediately preceding EgoAncBld::visit
+overlays/group11/09114/ovl_09114_119a8.c	ovl_09114_119a8	EgoThCst_add_bp	Calls KeThCp_AddBp on EgoThCst thunderbolt control point (p+0x30) and node buffer (p+0x50); called by EgoThCst::visit
+overlays/group11/09522/ovl_09522_2a28.c	ovl_09522_2a28	ego_effect_tick_hooked	Same main Ego overlay per-frame tick as ego_effect_tick, plus timing hook call func_002B37A0() at entry
+overlays/group11/09354/ovl_09354_1ac8.c	func_01B01AC8	ego_effect_start_task_reset_frame	Same EgoTask init/push as ego_effect_start_task, plus clears frame counter w28=0 before state=0
+overlays/group11/09285/ovl_09285_0d98.c	ovl_09285_0d98	effect_get_caster_bone_pos_indexed	Queries caster (-1) bone world position using bone index looked up from g_ovl_tbl[idx]
+overlays/group11/09473/ovl_09473_0aa0.c	ovl_09473_0aa0	particle_free_pobject_done	Sets g_PppCurrentHeapMgr, frees PObject via _pppAllFreePObject, and returns 1
+overlays/group11/09473/ovl_09473_norm.c	func_01B01208	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length
+overlays/group11/09206/ovl_09206_2a40.c	ovl_09206_2a40	effect_gs_restore_test_zbuf	Submits a DMA2 GIF packet restoring GS TEST_1 (0x47) and ZBUF_1 (0x4E) registers from g_GsEnvInitPacket
+overlays/group11/09355/ovl_09355_4cf0.c	ovl_09355_4cf0	effect_chr_path_start	Initializes 5-point Bezier P8CharacterPath from current character position to destination and enqueues group-1 movement task
+overlays/group11/09355/ovl_09355_4cf0.c	ovl_09355_4e78	effect_chr_path_task	Task evaluating curve_blend_5pt to move character via MsSetChrPos while advancing P8Motion sequence until arrival and motion completion
+overlays/group11/09250/ovl_09250_more_pool0.c	func_01B01EF0	particle_anim_init	Initializes a ParticleAnimation instance from ShapeAnimation data via InitParticleAnimation
+overlays/group11/09395/ovl_09395_3d28.c	func_01B03D28	particle_anim_init	Initializes a ParticleAnimation instance from ShapeAnimation data via InitParticleAnimation
+overlays/group11/09532/ovl_09532_open_14a8.c	func_01B014A8	particle_anim_draw_zbias	Builds scaled/Z-rotated matrix and z-biased secondMatrix for ParticleAnimation, ticks frame timer, and draws via op_shape_draw
+overlays/group11/09395/ovl_09395_3db0.c	func_01B03DB0	particle_anim_draw_zbias	Builds scaled/Z-rotated matrix and z-biased secondMatrix for ParticleAnimation, ticks frame timer, and draws via op_shape_draw
+overlays/group11/09532/ovl_09532_open_1728.c	func_01B01728	particle_anim_step	Steps ParticleAnimation lifetime, interpolates alpha/RGB/scale according to flags bits 0..3, adds velocity to position, and returns alive flag
+overlays/group11/09097/ovl_09097_03f0.c	ovl_09097_03f0	effect_wait_ready_with_poll	Waits for cue idle and per-overlay readiness poll (fn_0590==1), triggers MsEffectReady(id, 0), waits for motion level, then runs init
+overlays/group11/09142/ovl_09142_screen_coordinates.c	func_01B03E50	vu0_ftoi4_xy	Converts float XY vector to 12.4 fixed-point via VU0 vftoi4.xy (VU0_ABM_FTOI4XY)
+overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44a8	vu0_env_tri_set_pkt_buf	Sets base and current packet buffer pointers for the VU0 env-map triangle renderer
+overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44c0	vu0_env_tri_set_rot	Sets X/Y environment-map rotation angles (Z/W cleared to 0) for the VU0 env-map triangle renderer
+overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44e0	vu0_env_tri_add_rot	Adds dx/dy deltas to the VU0 env-map rotation vector with [-pi, pi] wraparound
+overlays/group11/09128/ovl_09128_45b8.c	ovl_09128_45b8	vu0_env_tri_draw	VU0 two-pass textured/env-mapped triangle renderer transforming vertices/normals, clipping in VU0, and queuing packets via op_packet_add_ot_model

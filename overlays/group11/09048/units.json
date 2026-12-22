@@ -183,7 +183,7 @@
       "func_01B07DC0": "0x01B07DC0",
       "func_01B08068": "0x01B08068",
       "EgoNode_append_child": "0x01B07FD8",
-      "func_01B07DE8": "0x01B07DE8"
+      "EgoChrPos2_visit": "0x01B07DE8"
     },
     "cflags": [
       "-O0"

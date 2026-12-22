@@ -292,7 +292,7 @@
     "discovered_code_bytes": 144,
     "functions": 2,
     "syms": {
-      "func_01B03D28": "0x01B03D28"
+      "particle_anim_init": "0x01B03D28"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -310,7 +310,7 @@
     "discovered_code_bytes": 780,
     "functions": 5,
     "syms": {
-      "func_01B03DB0": "0x01B03DB0",
+      "particle_anim_draw_zbias": "0x01B03DB0",
       "func_01B03FA0": "0x01B03FA0",
       "func_01B04000": "0x01B04000",
       "func_01B04030": "0x01B04030"

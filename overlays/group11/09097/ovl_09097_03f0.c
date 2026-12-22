@@ -12,7 +12,7 @@ extern void fn_05d0(void);
 extern void effect_run_camera_tasks(void);
 extern void effect_run_update_tasks(void);
 
-int ovl_09097_03f0(void)
+int effect_wait_ready_with_poll(void)
 {
     if (op_et_cue_busy_check(1) != 0) {
         return 0;

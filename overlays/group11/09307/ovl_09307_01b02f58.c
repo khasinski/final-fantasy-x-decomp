@@ -97,7 +97,7 @@ extern u8 D_01B10570[];
 extern ObjPT *D_01B1059C;
 
 extern void func_01B0CAB8(void *);
-extern void func_01B08830(void *);
+extern void EgoBonePos_init(void *);
 extern void func_01B08DE0(void *);
 extern void func_01B0A2C8(void *);
 extern void func_01B05010(void *);
@@ -226,7 +226,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
             a0h = &packet[0];
             packet[3].i = kC;
             packet[1].ptr = pA78;
-            func_01B08830(a0h);
+            EgoBonePos_init(a0h);
         }
 
         packet[0].ptr = p1130;

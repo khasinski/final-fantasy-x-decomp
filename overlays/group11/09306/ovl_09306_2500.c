@@ -94,7 +94,7 @@ extern void func_01B04250(void *);
 extern void func_01B042C0(void *);
 extern void func_01B048A8(void *);
 extern void func_01B07648(void *);
-extern void func_01B07B18(void *);
+extern void EgoBonePos_init(void *);
 extern void func_01B08658(void *);
 extern void EgoChrAng_init(void *);
 extern void func_01B09B40(void *);
@@ -213,7 +213,7 @@ void func_01B02500(Arg2500 *a0)
             r2.i = 0xC;
             st.a.m0.m7b18.d = r2.i;
             st.a.m0.m7b18.b = D_01B00988;
-            func_01B07B18(&st.a.m0.m7b18);
+            EgoBonePos_init(&st.a.m0.m7b18);
         }
 
         st.a.m0.w[0] = s1040;

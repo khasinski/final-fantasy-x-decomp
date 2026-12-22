@@ -36,7 +36,7 @@
       "particle_mgr_update": "0x01B03A20",
       "vec3_dir_to_pitch_yaw": "0x01B04670",
       "vec3_add_rotated_offset": "0x01B04778",
-      "func_01B04CC8": "0x01B04CC8",
+      "effect_chr_path_start": "0x01B04CC8",
       "effect_sound_follower_start": "0x01B04FF0"
     },
     "cflags": [
@@ -75,7 +75,7 @@
           "particle_mgr_update": "0x01B03A20",
           "vec3_dir_to_pitch_yaw": "0x01B04670",
           "vec3_add_rotated_offset": "0x01B04778",
-          "func_01B04CC8": "0x01B04CC8",
+          "effect_chr_path_start": "0x01B04CC8",
           "effect_sound_follower_start": "0x01B04FF0"
         }
       }

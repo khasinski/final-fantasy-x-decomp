@@ -1,6 +1,6 @@
 #include "animated_particle.h"
 
-void *func_01B03DB0(ParticleAnimation *, ShapeDrawParams *, void *, float);
+void *particle_anim_draw_zbias(ParticleAnimation *, ShapeDrawParams *, void *, float);
 void func_01B03FA0(AnimatedParticle *, ShapeAnimation *);
 void func_01B04000(AnimatedParticle *);
 int func_01B04030(AnimatedParticle *);
@@ -39,7 +39,7 @@ void func_01B042B8(AnimatedParticlePool *p)
 #undef SHARED_S1
 
 #define SHARED_FN func_01B04460
-#define SHARED_S1 func_01B03DB0
+#define SHARED_S1 particle_anim_draw_zbias
 #include "shared/func_01B025F0_09250.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

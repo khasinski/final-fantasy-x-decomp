@@ -6,7 +6,7 @@
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern Oef2Hdr g_ovl_res;
 
-extern void fn_ovl_4740(OmdH *, float (*)[4], unsigned long, int, int);
+extern void vu0_env_tri_draw(OmdH *, float (*)[4], unsigned long, int, int);
 
 void ovl_09136_0d78(ScriptWork *work, int arg)
 {
@@ -15,7 +15,7 @@ void ovl_09136_0d78(ScriptWork *work, int arg)
     float (*matrix)[4] = work->m50;
     Oef2Texture *texture = oef2Texture(&g_ovl_res, 0);
 
-    fn_ovl_4740(resources[2].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
+    vu0_env_tri_draw(resources[2].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
 }
 
 void ovl_09136_0df0(ScriptWork *work, int arg)
@@ -25,5 +25,5 @@ void ovl_09136_0df0(ScriptWork *work, int arg)
     float (*matrix)[4] = work->m50;
     Oef2Texture *texture = oef2Texture(&g_ovl_res, 0);
 
-    fn_ovl_4740(resources[17].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
+    vu0_env_tri_draw(resources[17].shape, matrix, texture->header.tex0, color[3] >> 7, 1);
 }

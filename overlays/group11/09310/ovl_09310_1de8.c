@@ -10,7 +10,7 @@ extern void effect_get_light_color_mtx(float *);
 extern int effect_target_get_handle(int);
 extern void func_01B00920(void);
 extern void func_01B00AF0(int, void *, float *, float *, unsigned long, float, int, float);
-extern void func_01B00A00(void);
+extern void effect_gs_restore_test_zbuf(void);
 
 void func_01B01DE8(void)
 {
@@ -72,5 +72,5 @@ void func_01B01DE8(void)
 
     p = op_oef2_a_get(&D_01B0CBD0, 2, 3);
     func_01B00AF0(tmp, D_01B07154, m0, m3, *p, 0.0f, alpha, D_01B07158);
-    func_01B00A00();
+    effect_gs_restore_test_zbuf();
 }

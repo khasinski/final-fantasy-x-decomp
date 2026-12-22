@@ -2,13 +2,13 @@
 
 /* Battle-effect overlay 09713: byte-exact C helpers and callbacks. */
 
-void func_01B02890(ParticleAnimation *, ShapeAnimation *);
+void particle_anim_init(ParticleAnimation *, ShapeAnimation *);
 
 void func_01B02B08(AnimatedParticle *p, ShapeAnimation *a)
 {
     p->active = 1;
     p->remaining = 60;
-    func_01B02890(&p->anim, a);
+    particle_anim_init(&p->anim, a);
     ResetParticleMotion(p);
 }
 

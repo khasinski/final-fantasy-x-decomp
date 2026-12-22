@@ -57,7 +57,7 @@
     "syms": {
       "effect_task_terminate_after_delay": "0x01B009D0",
       "particle_mgr_update": "0x01B03D50",
-      "fn_ovl_4758": "0x01B04758",
+      "vu0_env_tri_set_pkt_buf": "0x01B04758",
       "g_ovl_52fc": "0x01B052FC",
       "g_ovl_ang": "0x01B05314",
       "g_ovl_mgr": "0x01B05318",
@@ -82,8 +82,8 @@
       "D_006A3924": "0x006A3924",
       "g_ovl_ang": "0x01B05314",
       "g_ovl_res": "0x01B0E5F0",
-      "fn_ovl_4770": "0x01B04770",
-      "fn_ovl_4868": "0x01B04868"
+      "vu0_env_tri_set_rot": "0x01B04770",
+      "vu0_env_tri_draw": "0x01B04868"
     },
     "cflags": [
       "-O2"
@@ -97,8 +97,8 @@
           "D_006A3924": "0x006A3924",
           "g_ovl_ang": "0x01B05314",
           "g_ovl_res": "0x01B0E5F0",
-          "fn_ovl_4770": "0x01B04770",
-          "fn_ovl_4868": "0x01B04868"
+          "vu0_env_tri_set_rot": "0x01B04770",
+          "vu0_env_tri_draw": "0x01B04868"
         }
       },
       {
@@ -109,8 +109,8 @@
           "D_006A3924": "0x006A3924",
           "g_ovl_ang": "0x01B05394",
           "g_ovl_res": "0x01B0E670",
-          "fn_ovl_4770": "0x01B047C8",
-          "fn_ovl_4868": "0x01B048C0"
+          "vu0_env_tri_set_rot": "0x01B047C8",
+          "vu0_env_tri_draw": "0x01B048C0"
         }
       }
     ]

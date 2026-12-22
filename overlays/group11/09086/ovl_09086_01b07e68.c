@@ -77,7 +77,7 @@ int func_01B0B790(void *);
 void func_01B0BAD8(void *);
 void func_01B0BB48(void *);
 void func_01B0F5A0(void *);
-void func_01B0FA70(void *);
+void EgoBonePos_init(void *);
 void func_01B10588(void *);
 void func_01B11310(void *);
 void func_01B12760(void *);
@@ -95,7 +95,7 @@ DEF_CALL2(func_01B0B330)
 DEF_CALL2(func_01B0B790)
 DEF_CALL2(func_01B0BAD8)
 DEF_CALL2(func_01B0F5A0)
-DEF_CALL4(func_01B0FA70)
+DEF_CALL4(EgoBonePos_init)
 DEF_CALL4(func_01B10588)
 DEF_CALL2(func_01B11310)
 DEF_CALL6(func_01B12760)
@@ -169,7 +169,7 @@ s32 ovl_09086_01b07e68(void)
     call_func_01B12760(&D_01B021A0, &D_01B00B20, D_01B008F0, &D_01B02140, &D_01B02170, &D_01B02110);
     D_01B021A0.b14C = 1;
 
-    call_func_01B0FA70(D_01B022F0, &D_01B00B20, D_01B02440.p58, (void *)0x6B);
+    call_EgoBonePos_init(D_01B022F0, &D_01B00B20, D_01B02440.p58, (void *)0x6B);
 
     call_func_01B11310(&D_01B01C70, &D_01B00B20);
     D_01B01C70.v20_09086_01b07e68.w[0] = D_01B02170.v20_09086_01b07e68.w[0];

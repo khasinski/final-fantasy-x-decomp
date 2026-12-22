@@ -24,7 +24,7 @@ extern float D_01B00810[16];
 extern float D_01B00850[16];
 extern float eff_sin_t[4096];
 
-extern void func_01B041C8(EgoReservation *arg);
+extern void EgoRing_reserve(EgoReservation *arg);
 extern void EgoNode_detach(EgoNode **arg);
 
 /* 05AB8 forwards this record to 07D88, which requests the joint origin from character->chr. */
@@ -155,7 +155,7 @@ void func_01B04380(EgoIter *arg)
             spawn.count = ((random >> 2) & 3) + 2;
             st->cooldown = (random & 3) + 1;
             spawn.ring = &st->ring;
-            func_01B041C8(&spawn);
+            EgoRing_reserve(&spawn);
             center = 0.99f;
             amplitude = 0.05f;
             {

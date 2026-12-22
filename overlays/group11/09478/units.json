@@ -427,7 +427,7 @@
       "func_01B05050": "0x01B05050",
       "func_01B04190": "0x01B04190",
       "func_01B04360": "0x01B04360",
-      "func_01B04270": "0x01B04270",
+      "effect_gs_restore_test_zbuf": "0x01B04270",
       "effect_target_make_scale_rot_mtx": "0x01B0A560",
       "effect_task_alloc": "0x01B0B330",
       "effect_task_enqueue": "0x01B0B4F8"

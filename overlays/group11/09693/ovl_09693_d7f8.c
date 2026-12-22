@@ -34,7 +34,7 @@ extern s32 D_01B00040;
 extern u8 D_01B00048[];
 extern u8 D_01B00920[];
 
-extern void func_01B0D670(void *);
+extern void EgoThCst_add_bp(void *);
 extern void KeThCp_Update(void *);
 extern void KeThCp_Draw(void *, void *, void *, void *, void *, unsigned long, unsigned long, void *);
 
@@ -83,7 +83,7 @@ void func_01B0D7F8(CtxD7F8 *s1) {
                 m80[0] = s0;
                 m80[1] = s0->p44 + 0x20;
                 *(volatile void **)&p[2] = vec40.f;
-                func_01B0D670(p);
+                EgoThCst_add_bp(p);
                 s0->b54 &= ~1;
             }
 

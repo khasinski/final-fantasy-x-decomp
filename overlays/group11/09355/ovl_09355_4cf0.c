@@ -11,14 +11,14 @@ extern void effect_task_free(P8Task *);
 extern void effect_task_enqueue(P8Task *);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 
-void ovl_09355_4e78(P8Task *a0);
+void effect_chr_path_task(P8Task *a0);
 
 static inline void copy_vec(P8Point *dst, P8Point *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12, float f13, float f14)
+void effect_chr_path_start(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12, float f13, float f14)
 {
     P8Point v00;
     P8Point v10;
@@ -56,13 +56,13 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
     a0->delay = 0;
     a0->flags = 0;
 
-    t = effect_task_alloc(ovl_09355_4e78);
+    t = effect_task_alloc(effect_chr_path_task);
     t->group = 1;
     t->arg.work = a0;
     effect_task_enqueue(t);
 }
 
-void ovl_09355_4e78(P8Task *a0)
+void effect_chr_path_task(P8Task *a0)
 {
     P8Point pos;
     P8CharacterPath *s0 = a0->arg.work;

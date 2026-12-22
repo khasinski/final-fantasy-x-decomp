@@ -32,7 +32,7 @@ extern void particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8POb
 extern int particle_mgr_update(void *, void *);
 extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
 extern void vec3_add_rotated_offset(P8Vec *, P8Vec *, P8Vec *);
-extern void func_01B04CF0(P8CharacterPath *, int, P8Point *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, int, P8Point *, int, float, float, float);
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
@@ -78,7 +78,7 @@ int ovl_09355_0948(void)
     ctx->trans.v.x = v10.v.x;
     ctx->trans.v.z = v10.v.z;
 
-    func_01B04CF0(&D_01B05420, -1, &v10.v, 30, 0.5f, 1.2f, 0.99f);
+    effect_chr_path_start(&D_01B05420, -1, &v10.v, 30, 0.5f, 1.2f, 0.99f);
     effect_motion_seq_init(-1, &D_01B05420.motion, D_01B00508);
 
     D_01B054E0.start[2] = 255;

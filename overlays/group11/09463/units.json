@@ -110,7 +110,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B04A80",
       "vec3_add_rotated_offset": "0x01B04B88",
       "vec3_distance": "0x01B04C28",
-      "func_01B05788": "0x01B05788",
+      "effect_chr_path_start": "0x01B05788",
       "effect_color_flash_start": "0x01B05AB0",
       "effect_screen_fade_gray_start": "0x01B05C68",
       "animated_particle_pool_init": "0x01B05EA0"

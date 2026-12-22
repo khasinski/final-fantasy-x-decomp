@@ -1,6 +1,6 @@
 #define UPDATE_SHARDS func_01B03BE8
 #define BEGIN_SHARDS func_01B01370
-#define END_SHARDS func_01B01498
+#define END_SHARDS effect_gs_restore_test_zbuf
 #define DRAW_SHARD func_01B015B0
 #define SET_TIMER effect_apply_damage
 #define GET_MATERIAL particle_mgr_get_shape_anim

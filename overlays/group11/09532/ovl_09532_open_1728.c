@@ -21,7 +21,7 @@ typedef struct {
 } PartObj_09532;
 
 
-int func_01B01728(PartObj_09532 *p)
+int particle_anim_step(PartObj_09532 *p)
 {
     if (!(p->flags & 1)) {
         if (--p->life <= 0) {

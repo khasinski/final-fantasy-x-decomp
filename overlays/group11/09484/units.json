@@ -61,7 +61,7 @@
       "effect_task_terminate_after_delay": "0x01B009E0",
       "effect_motion_seq_update": "0x01B02E48",
       "particle_mgr_update": "0x01B03DA8",
-      "fn_ovl_47b0": "0x01B047B0",
+      "vu0_env_tri_set_pkt_buf": "0x01B047B0",
       "g_ovl_52e8": "0x01B052E8",
       "g_ovl_537c": "0x01B0537C",
       "g_ovl_ang": "0x01B05394",

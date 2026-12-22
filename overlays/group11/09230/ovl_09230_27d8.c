@@ -122,7 +122,7 @@ extern void func_01B04AE0(Pkt27D8 *);
 extern void EgoTgts_init(Pkt27D8 *);
 extern void func_01B09188(Pkt27D8 *);
 extern void func_01B09658(Pkt27D8 *);
-extern void func_01B0A0C8(Pkt27D8 *);
+extern void EgoBonePos_init(Pkt27D8 *);
 extern void func_01B0A678(Pkt27D8 *);
 extern void func_01B0B330(Pkt27D8 *);
 extern void func_01B0B380(void **);
@@ -456,7 +456,7 @@ void func_01B027D8(Ctx27D8 *ctx)
             *((s32 *) (&p.w[3].i)) = v1_99;
             *((void **) (&p.w[0].p)) = p_1000;
             p.w[1].p = p_9d8;
-            func_01B0A0C8(a0r);
+            EgoBonePos_init(a0r);
           }
         }
         p.w[0].p = p_1050;

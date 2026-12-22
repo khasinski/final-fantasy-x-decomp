@@ -23,7 +23,7 @@ extern float g_630[];
 extern float g_648[];
 
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void ovl_6e68(P8CharacterPath *, int, void *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void effect_target_bindeff_off(int);
 extern void effect_camera_init(int);
@@ -65,7 +65,7 @@ int ovl_09297_0b68(void)
     pos[1] = 0.0f;
     pos[2] = 60.0f;
     pos[3] = 1.0f;
-    ovl_6e68(&g_7440, -1, pos, 28, 0.7f, 1.3f, 0.99f);
+    effect_chr_path_start(&g_7440, -1, pos, 28, 0.7f, 1.3f, 0.99f);
     effect_motion_seq_init(-1, &g_7440.motion, g_5e0);
     effect_target_bindeff_off(-1);
     effect_camera_init(1);

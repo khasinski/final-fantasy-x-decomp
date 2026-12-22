@@ -66,7 +66,7 @@
       "particle_mgr_start": "0x01B03EC8",
       "vec3_dir_to_pitch_yaw": "0x01B04BF8",
       "vec3_distance": "0x01B04DA0",
-      "func_01B05900": "0x01B05900",
+      "effect_chr_path_start": "0x01B05900",
       "animated_particle_pool_init": "0x01B05C28",
       "effect_sound_follower_start": "0x01B061C0"
     },

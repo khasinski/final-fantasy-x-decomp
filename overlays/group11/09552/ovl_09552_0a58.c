@@ -48,7 +48,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
 extern int particle_mgr_update(P8PppMgr *, void *);
 extern void vec3_add_rotated_offset(P8Point *, P8Point *, P8Point *);
-extern void func_01B05120(P8CharacterPath *, int, P8Point *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, int, P8Point *, int, float, float, float);
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
@@ -100,7 +100,7 @@ int ovl_09552_0a58(void)
     v20.z = effect_target_get_width(0) + 32.0f;
     vec3_add_rotated_offset(&v10, &v00, &v20);
 
-    func_01B05120(&D_01B059F0[0], -1, &v00, 27, 0.2f, 1.0f, 1.0f);
+    effect_chr_path_start(&D_01B059F0[0], -1, &v00, 27, 0.2f, 1.0f, 1.0f);
     D_01B05CA8 = 120;
     D_01B059F0[0].motion.done = 1;
     D_01B059F0[0].delay = 56;
@@ -191,7 +191,7 @@ void ovl_09552_0f30(P8Task *a0)
     if (D_01B05CA8 > 0) {
         if (--D_01B05CA8 == 0) {
             effect_target_get_btl_pos(-1, &v00);
-            func_01B05120(&D_01B059F0[1], -1, &v00, 19, 0.1f, 1.2f, 1.0f);
+            effect_chr_path_start(&D_01B059F0[1], -1, &v00, 19, 0.1f, 1.2f, 1.0f);
             D_01B059F0[1].motion.done = 1;
         }
     }

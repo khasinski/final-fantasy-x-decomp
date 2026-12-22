@@ -99,7 +99,7 @@
       "func_01B09818": "0x01B09818",
       "func_01B0C9E8": "0x01B0C9E8",
       "func_01B11270": "0x01B11270",
-      "func_01B11740": "0x01B11740",
+      "EgoBonePos_init": "0x01B11740",
       "func_01B12258": "0x01B12258",
       "func_01B13678": "0x01B13678",
       "func_01B14AC8": "0x01B14AC8",
@@ -159,7 +159,7 @@
           "func_01B09818": "0x01B09818",
           "func_01B0C9E8": "0x01B0C9E8",
           "func_01B11270": "0x01B11270",
-          "func_01B11740": "0x01B11740",
+          "EgoBonePos_init": "0x01B11740",
           "func_01B12258": "0x01B12258",
           "func_01B13678": "0x01B13678",
           "func_01B14AC8": "0x01B14AC8",
@@ -219,7 +219,7 @@
           "func_01B09818": "0x01B090E8",
           "func_01B0C9E8": "0x01B0C2C0",
           "func_01B11270": "0x01B10B48",
-          "func_01B11740": "0x01B11018",
+          "EgoBonePos_init": "0x01B11018",
           "func_01B12258": "0x01B11B30",
           "func_01B13678": "0x01B128B8",
           "func_01B14AC8": "0x01B13D08",
@@ -387,7 +387,7 @@
     "discovered_code_bytes": 228,
     "functions": 1,
     "syms": {
-      "g_fn_b390": "0x01B0B390"
+      "EgoRing_reserve_full_wrap": "0x01B0B390"
     }
   },
   {

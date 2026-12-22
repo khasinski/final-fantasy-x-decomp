@@ -15,7 +15,7 @@ typedef struct {
     u16 unk04;
 } UnkFD40Arg_09114_fd40;
 
-void func_01B0FD40(UnkFD40Arg_09114_fd40 *arg) {
+void EgoRing_pop(UnkFD40Arg_09114_fd40 *arg) {
     UnkFD40Inner_09114_fd40 *p = arg->unk00;
     s32 cnt = arg->unk04;
 

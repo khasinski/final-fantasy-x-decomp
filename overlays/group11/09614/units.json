@@ -46,7 +46,7 @@
       "EgoTaskTag_init": "0x01B1C508",
       "ego_targets_init_battle": "0x01B0B330",
       "g_fn_d1e8": "0x01B0D1E8",
-      "g_fn_eaf0": "0x01B0EAF0",
+      "ego_effect_start_task_reset_frame": "0x01B0EAF0",
       "g_ptr_004c": "0x01B0004C",
       "g_ptr_1b1e640": "0x01B1E640",
       "g_ptrs_09c0": "0x01B009C0",
@@ -186,7 +186,7 @@
       "D_01B00048": "0x01B00048",
       "D_01B00E80": "0x01B00E80",
       "D_01B00EC0": "0x01B00EC0",
-      "func_01B0F808": "0x01B0F808",
+      "EgoRing_reserve": "0x01B0F808",
       "EgoNode_detach": "0x01B0FFF8"
     }
   },

@@ -12,8 +12,8 @@
     "discovered_code_bytes": 136,
     "syms": {
       "particle_mgr_update": "0x01B03C28",
-      "fn_ovl_4630": "0x01B04630",
-      "fn_ovl_4668": "0x01B04668",
+      "vu0_env_tri_set_pkt_buf": "0x01B04630",
+      "vu0_env_tri_add_rot": "0x01B04668",
       "effect_task_terminate_after_delay": "0x01B009F0",
       "g_ovl_51dc": "0x01B051DC",
       "g_ovl_51f0": "0x01B051F0",
@@ -30,8 +30,8 @@
         "text_end": "0x01B00D78",
         "syms": {
           "particle_mgr_update": "0x01B03C28",
-          "fn_ovl_4630": "0x01B04630",
-          "fn_ovl_4668": "0x01B04668",
+          "vu0_env_tri_set_pkt_buf": "0x01B04630",
+          "vu0_env_tri_add_rot": "0x01B04668",
           "effect_task_terminate_after_delay": "0x01B009F0",
           "g_ovl_51dc": "0x01B051DC",
           "g_ovl_51f0": "0x01B051F0",
@@ -45,8 +45,8 @@
         "text_end": "0x01B00BF8",
         "syms": {
           "particle_mgr_update": "0x01B03A30",
-          "fn_ovl_4630": "0x01B04438",
-          "fn_ovl_4668": "0x01B04470",
+          "vu0_env_tri_set_pkt_buf": "0x01B04438",
+          "vu0_env_tri_add_rot": "0x01B04470",
           "effect_task_terminate_after_delay": "0x01B00990",
           "g_ovl_51dc": "0x01B04FDC",
           "g_ovl_51f0": "0x01B04FF0",
@@ -60,8 +60,8 @@
         "text_end": "0x01B00C90",
         "syms": {
           "particle_mgr_update": "0x01B03AC8",
-          "fn_ovl_4630": "0x01B044D0",
-          "fn_ovl_4668": "0x01B04508",
+          "vu0_env_tri_set_pkt_buf": "0x01B044D0",
+          "vu0_env_tri_add_rot": "0x01B04508",
           "effect_task_terminate_after_delay": "0x01B00970",
           "g_ovl_51dc": "0x01B0507C",
           "g_ovl_51f0": "0x01B05090",
@@ -81,7 +81,7 @@
     "functions": 2,
     "discovered_code_bytes": 232,
     "syms": {
-      "fn_ovl_4740": "0x01B04740",
+      "vu0_env_tri_draw": "0x01B04740",
       "g_ovl_res": "0x01B0BC30"
     },
     "cflags": [
@@ -112,7 +112,7 @@
       "particle_mgr_init": "0x01B03A70",
       "particle_mgr_start": "0x01B03B48",
       "effect_apply_damage_all": "0x01B040E8",
-      "fn_ovl_4648": "0x01B04648",
+      "vu0_env_tri_set_rot": "0x01B04648",
       "effect_screen_fade_gray_start": "0x01B04F18",
       "g_fade_5170": "0x01B05170",
       "g_hdr_40": "0x01B00040",

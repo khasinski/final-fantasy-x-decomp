@@ -61,7 +61,7 @@ extern int D_01B00040;
 extern u8 D_01B00048[];
 extern u8 D_01B00C80[];
 
-extern void func_01B0F738(void *);
+extern void EgoThCst_add_bp(void *);
 extern void KeThCp_Update(void *);
 extern void KeThCp_Draw(void *, void *, float *, void *, void *, unsigned long, unsigned long, void *);
 
@@ -106,7 +106,7 @@ void func_01B0F8C0(CtxF8C0 *a0)
                 __asm__("" : "+r"(p44)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                 msg.f04 = p44 + 0x20;
                 p->f08 = vec.v;
-                func_01B0F738(p);
+                EgoThCst_add_bp(p);
                 s0->f54 &= 0xFE;
             }
         }

@@ -35,7 +35,7 @@
     "functions": 1,
     "discovered_code_bytes": 528,
     "syms": {
-      "fn_ovl_0ea8": "0x01B00EA8",
+      "effect_get_caster_bone_pos_indexed": "0x01B00EA8",
       "effect_task_free": "0x01B038D0",
       "particle_mgr_free": "0x01B04020",
       "particle_mgr_get_shape_anim": "0x01B04140",

@@ -1,12 +1,12 @@
 #include "animated_particle.h"
 
-void func_01B1A3E8(ParticleAnimation *, ShapeAnimation *);
+void particle_anim_init(ParticleAnimation *, ShapeAnimation *);
 
 void func_01B1A660(AnimatedParticle *p, ShapeAnimation *a)
 {
     p->active = 1;
     p->remaining = 60;
-    func_01B1A3E8(&p->anim, a);
+    particle_anim_init(&p->anim, a);
     ResetParticleMotion(p);
 }
 

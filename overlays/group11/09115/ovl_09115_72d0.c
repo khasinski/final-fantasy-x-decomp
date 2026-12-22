@@ -8,7 +8,7 @@ extern float D_01B009B0[16];
 extern float D_01B009F0[16];
 extern float eff_sin_t[4096];
 
-extern void func_01B07118(EgoReservation *arg);
+extern void EgoRing_reserve(EgoReservation *arg);
 extern void EgoNode_detach(EgoAncBld **arg);
 
 void func_01B072D0(EgoIter *arg)
@@ -41,7 +41,7 @@ void func_01B072D0(EgoIter *arg)
             spawn.count = ((random >> 2) & 31) + 16;
             st->cooldown = (random & 3) + 1;
             spawn.ring = &st->ring;
-            func_01B07118(&spawn);
+            EgoRing_reserve(&spawn);
 
             center = 0.99f;
             scale = 0.1f;

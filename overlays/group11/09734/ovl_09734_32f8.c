@@ -11,7 +11,7 @@ extern float D_01B00BF0[3];
 extern void func_01B02FE8(void);
 extern void func_01B03028(void);
 extern void func_01B03048(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba);
-extern void func_01B032E0(s32 *dst, float *src);
+extern void vu0_ftoi4_xy(s32 *dst, float *src);
 extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 
 void func_01B032F8(void *mtx, float *p0, float *p1, u64 rgba)
@@ -41,7 +41,7 @@ void func_01B032F8(void *mtx, float *p0, float *p1, u64 rgba)
         if (w > z) {
             sceVu0DivVectorXYZ(proj, proj, w);
             if (sceVu0ClipScreen(proj) == 0) {
-                func_01B032E0(&vcur.x, proj);
+                vu0_ftoi4_xy(&vcur.x, proj);
                 vcur.f10 = proj[3];
                 vcur.clipped = 0;
             } else {
