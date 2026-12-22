@@ -4,7 +4,7 @@
 #include "externs.h"
 
 extern s32 D_01B00590[];
-extern s32 D_01B181CC;
+extern void *D_01B181CC;
 
 extern void func_01B12238(void *);
 extern float MsGetChrWidth(s32);
@@ -30,11 +30,19 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
     func_01B17060(args);
 
     ring = D_01B00978;
-    args[0] = origin;
-    args[1] = ring;
-    args[2] = (void *)lead->word58;
-    args[3] = (void *)0x11;
-    func_01B12238(args);
+    {
+        struct {
+            void *p0;
+            void *p1;
+            s32 w2;
+            s32 w3;
+        } *m = (void *)args;
+        m->p0 = origin;
+        m->p1 = ring;
+        m->w2 = lead->word58;
+        m->w3 = 0x11;
+        func_01B12238(m);
+    }
 
     args[0] = rotation;
     args[1] = ring;
@@ -68,14 +76,17 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
 
     effect->transform.order = 1;
     if (side != 0) {
-        void **p = args;
-        p[0] = effect->effect;
-        p[1] = D_01B00998;
-        p[2] = transform;
-        p[3] = (void *)D_01B181CC;
-        p[4] = D_01B181A0;
-        p[5] = (void *)D_01B00590[side];
-        func_01B15CA8(p);
+        struct {
+            void *p[5];
+            s32 mode;
+        } *part = (void *)args;
+        part->p[0] = effect->effect;
+        part->p[1] = D_01B00998;
+        part->p[2] = transform;
+        part->p[3] = D_01B181CC;
+        part->p[4] = D_01B181A0;
+        part->mode = D_01B00590[side];
+        func_01B15CA8(part);
     }
 
     {
