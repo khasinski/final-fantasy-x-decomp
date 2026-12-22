@@ -16,10 +16,10 @@ int func_01B017B8(Slot80 *p)
     float m[4][4];
 
     if (p - D_01B00840 == 0) {
-        func_01B01628(m, (void *)D_01B012C8, D_01B007B8, p->pose.scale[0]);
+        func_01B01628(m, D_01B012C8, D_01B007B8, p->pose.scale[0]);
         func_002DD0C0(&D_006A3930, m);
     } else {
-        func_01B01628(m, (void *)D_01B012C4, D_01B007BC, p->pose.scale[0]);
+        func_01B01628(m, D_01B012C4, D_01B007BC, p->pose.scale[0]);
         func_002DD0C0(&D_006A3930, m);
     }
     func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
