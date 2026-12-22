@@ -13,19 +13,19 @@ typedef struct {
 extern u8 D_01B0A228[];
 extern Ovl09494Work_09437 *D_01B0A310;
 
-extern void *func_01B03630(int);
-extern void func_01B037E8(int, void *, int);
-extern float func_01B03B58(int);
-extern void func_01B04A58(int, void *);
-extern void func_01B04FD8(int, void *, void *);
-extern int func_01B06108(void *, void *, int, int, int, int, float);
-extern void func_01B06F40(void *, void *, void *);
+extern void *effect_target_get_handle(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_width(int);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern int particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B09970(void *, int, int, float, float);
 
 void func_01B01F90(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
-    w->w1F14 = op_et_weapon_afterimage(func_01B03630(-1), 0, 0, 0, 0, 0, 0);
+    w->w1F14 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01FE0(void)
@@ -40,7 +40,7 @@ void func_01B02018(void)
     Ovl09494Work_09437 *w = D_01B0A310;
     Sub260 *s = &w->s260;
 
-    func_01B06108(D_01B0A228, s, 2, 0, 0, 0, 0.0149999997f);
+    particle_mgr_start(D_01B0A228, s, 2, 0, 0, 0, 0.0149999997f);
     copy_vec(&s->vD0, &w->v1C10);
     s->fC4 = w->f1F10;
     s->vD0.y -= 0.5f;
@@ -48,10 +48,10 @@ void func_01B02018(void)
     w->v1B90.y = w->f1F10;
     w->v1B90.z = 0.0f;
     w->v1B90.w = 0.0f;
-    func_01B04FD8(-1, w->f1B50, &w->v1B90);
+    effect_target_make_scale_rot_mtx(-1, w->f1B50, &w->v1B90);
     copy_vec(&w->v1B80, &w->v1C10);
     copy_vec(&w->v1BA0, &w->v1C10);
-    func_01B04A58(-1, w->f1B50);
+    effect_target_set_org_mtx(-1, w->f1B50);
     func_01B09970(w->f1DD0, 30, 0, 1.0f, 0.5f);
 }
 
@@ -66,8 +66,8 @@ void func_01B02120(void)
     rot.z = 0.0f;
     off.x = 0.0f;
     off.y = 0.0f;
-    off.z = func_01B03B58(0) + 35.0f;
-    func_01B037E8(0, &w->v1C20, 0);
-    func_01B06F40(&rot, &w->v1C20, &off);
+    off.z = effect_target_get_width(0) + 35.0f;
+    effect_target_get_pos(0, &w->v1C20, 0);
+    vec3_add_rotated_offset(&rot, &w->v1C20, &off);
     copy_vec(&w->v1BA0, &w->v1C20);
 }

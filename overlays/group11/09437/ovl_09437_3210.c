@@ -2,11 +2,11 @@
 
 #include "vector_ops.h"
 #include "externs.h"
-extern u8 D_01B06988[];
+extern u8 effect_apply_damage_all[];
 
 extern void func_01B02F78(void);
-extern void func_01B04790(s32, s32);
-extern s32 func_01B063E8(void *, void *, s32, s32, s32, void *, float);
+extern void effect_target_set_visible(s32, s32);
+extern s32 particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void func_01B09A98(void *, s32);
 
 static inline void lerp_vec(void *dst, float *a, float *b, float t) {
@@ -39,10 +39,10 @@ void func_01B03210(void)
         u8 *s0;
         u8 *f;
 
-        func_01B06858(D_01B0A508, s2 + 0x130);
-        idx = func_01B04408(0) == 0 ? 4 : 3;
+        particle_mgr_free(D_01B0A508, s2 + 0x130);
+        idx = effect_target_is_flying(0) == 0 ? 4 : 3;
         s0 = s2 + idx * 0x130;
-        func_01B063E8(D_01B0A508, s0, idx, 0, 0, D_01B06988, 0.02f);
+        particle_mgr_start(D_01B0A508, s0, idx, 0, 0, effect_apply_damage_all, 0.02f);
         copy_vec(s0 + 0xD0, s2 + 0x1C40);
         *(float *)(s0 + 0xC4) = *(float *)(s2 + 0x1F10);
 
@@ -59,7 +59,7 @@ void func_01B03210(void)
         f[0x98] = 0x48;
         f[0x99] = 0;
         func_01B09A98(f, 0x14);
-        func_01B04790(1, 0);
+        effect_target_set_visible(1, 0);
         *(s32 *)(s2 + 0x1F24) -= 1;
     }
 }

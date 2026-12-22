@@ -25,10 +25,10 @@ void func_01B02340(void)
 }
 
 extern u8 *D_01B0E830;
-extern void func_01B078C8(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 #define SHARED_FN func_01B023E0
-#define SHARED_S1 func_01B078C8
+#define SHARED_S1 effect_copy_screen_camera_mtx
 #define SHARED_S2 D_01B0E828
 #define SHARED_S3 D_01B0E830
 #include "shared/func_01B023E0_09351.inc.c"

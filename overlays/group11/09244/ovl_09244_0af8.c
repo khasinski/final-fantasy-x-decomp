@@ -10,13 +10,13 @@ extern P8Motion D_01B05128;
 extern P8CharacterPath D_01B05610[2];
 extern u8 D_01B057F8[];
 
-extern void func_01B00800(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
-int func_01B00D90(int);
+int effect_target_get_chr_id(int);
 s32 MsGetChrBtlPos(int, float *);
 void func_01B04C88(P8CharacterPath *, int, void *, int, float, float, float);
-int func_01B02A80(P8Motion *);
-int func_01B039E0(void *, void *);
+int effect_motion_seq_update(P8Motion *);
+int particle_mgr_update(void *, void *);
 
 void func_01B00AF8(P8Task *t)
 {
@@ -28,7 +28,7 @@ void func_01B00AF8(P8Task *t)
     if (D_01B057F0 == 0) {
         if (D_01B05610[0].flags & P8_PATH_COMPLETE) {
             P8CharacterPath *s = &D_01B05610[1];
-            MsGetChrBtlPos(func_01B00D90(-1), &v.x);
+            MsGetChrBtlPos(effect_target_get_chr_id(-1), &v.x);
             func_01B04C88(s, -1, &v, 0x18, 0.5f, 0.75f, 0.99f);
             s->motion.done = 1;
             s->delay = 0x28;
@@ -39,9 +39,9 @@ void func_01B00AF8(P8Task *t)
         done = flg != 0;
     }
 
-    r1 = func_01B02A80(&D_01B05128);
-    r2 = func_01B039E0(D_01B057F8, D_01B0583C);
+    r1 = effect_motion_seq_update(&D_01B05128);
+    r2 = particle_mgr_update(D_01B057F8, D_01B0583C);
     if (r2 == 1 && r1 == 1 && done == 1) {
-        SetTaskCountdown(t, 3, func_01B00800);
+        SetTaskCountdown(t, 3, effect_task_terminate_after_delay);
     }
 }

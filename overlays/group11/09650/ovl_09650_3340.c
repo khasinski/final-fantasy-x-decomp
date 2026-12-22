@@ -6,8 +6,8 @@ extern u8 *D_01B0A478;
 extern void func_01B02A08(P8Task *);
 extern void func_01B098B0(ColorTrack *, s32);
 extern void func_01B09A20(BlurTrack *, s32);
-extern P8Task *func_01B05EA0(P8TaskFn);
-extern void func_01B06068(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B03340(void) {
     u8 *base = D_01B0A478;
@@ -36,7 +36,7 @@ void func_01B03340(void) {
     func_01B09A20(arr, 0x5A);
 
     *(s32 *)(base + 0x6284) = 0xC;
-    h = func_01B05EA0(func_01B02A08);
+    h = effect_task_alloc(func_01B02A08);
     *(void **)(base + 0x6270) = h;
-    func_01B06068(h);
+    effect_task_enqueue(h);
 }

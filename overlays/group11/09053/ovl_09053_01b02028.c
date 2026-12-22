@@ -7,7 +7,7 @@ struct Chr;
 extern struct Chr *MsGetChrHandle(int);
 extern void Ch_GetPos(void *, float *, float *, float *);
 
-void func_01B02028(float *out)
+void effect_get_enemies_center_pos(float *out)
 {
     float pos[4];
     float sum[4];

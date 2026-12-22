@@ -53,13 +53,13 @@ extern u8 D_01B0A0E8[];
 extern Ovl09633Work *D_01B0A270;
 
 void func_01B01DE8(int a0, int a1, int a2);
-void func_01B04AA8(int a0, float a1);
-void func_01B04AD8(int a0, void *a1, void *a2);
-void func_01B05100(int *a0);
-void func_01B05C08(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
-void func_01B06078(void *a0, void *a1);
-void func_01B06A40(float *a0, float *a1, float *a2);
-void func_01B06BB8(void *a0, float a1);
+void effect_target_set_org_mtx_scale(int a0, float a1);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
+void effect_get_saved_back_color(int *a0);
+void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
+void particle_mgr_free(void *a0, void *a1);
+void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
+void mtx_scale_xyz(void *a0, float a1);
 void func_01B092B8(void *a0, int a1);
 void func_01B09470(void *a0, int a1, int a2, float a3, float a4);
 void func_01B09C40(void *a0, int a1);
@@ -74,7 +74,7 @@ void func_01B01E18(void)
     Ovl09633Work *w = D_01B0A270;
     Ovl09633Sub *s = &w->sub[11];
 
-    func_01B05C08(D_01B0A0E8, s, 0xB, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B0A0E8, s, 0xB, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->q1A00);
     s->pos[1] -= 5000.0f;
     s->fC4 = w->f2270;
@@ -95,12 +95,12 @@ void func_01B01ED8(void)
     Ovl09633Sub *s = &w->sub[10];
     int col[4];
 
-    func_01B06078(D_01B0A0E8, &w->sub[11]);
-    func_01B05C08(D_01B0A0E8, s, 0xA, 0, 0, 0, 0.01f);
+    particle_mgr_free(D_01B0A0E8, &w->sub[11]);
+    particle_mgr_start(D_01B0A0E8, s, 0xA, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->q1A00);
     s->pos[1] -= 100.0f;
     s->fC4 = w->f2270;
-    func_01B05100(col);
+    effect_get_saved_back_color(col);
     func_01B01DE8(col[0], col[1], col[2]);
     func_01B09470(w->b1BF0, 0x1E, 0, 0.0f, 0.34f);
 }
@@ -111,8 +111,8 @@ void func_01B01FB0(void)
     Ovl09633Sub *s = &w->sub[9];
     float ang;
 
-    func_01B06078(D_01B0A0E8, &w->sub[10]);
-    func_01B05C08(D_01B0A0E8, s, 9, 0, 0, 0, 0.008f);
+    particle_mgr_free(D_01B0A0E8, &w->sub[10]);
+    particle_mgr_start(D_01B0A0E8, s, 9, 0, 0, 0, 0.008f);
     copy_vec(s->pos, w->q1A00);
     ang = w->f2270 + 3.1415927f;
     if (ang > 3.1415927f) {
@@ -141,11 +141,11 @@ void func_01B020B8(void)
     ofs[3] = 1.0f;
 
     s = &w->sub[8];
-    func_01B05C08(D_01B0A0E8, s, 8, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0A0E8, s, 8, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->q1A00);
     ofs[0] = -16.5f;
     ofs[2] = -0.8f;
-    func_01B06A40(rot, s->pos, ofs);
+    vec3_add_rotated_offset(rot, s->pos, ofs);
     copy_vec(w->q1950, s->pos);
     ang = w->f2270 - 0.7853982f;
     if (ang > 3.1415927f) {
@@ -157,21 +157,21 @@ void func_01B020B8(void)
     s->pos[1] -= 0.5f;
 
     s = &w->sub[7];
-    func_01B05C08(D_01B0A0E8, s, 7, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0A0E8, s, 7, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->q1A00);
     ofs[0] = 0.0f;
     ofs[2] = 15.5f;
-    func_01B06A40(rot, s->pos, ofs);
+    vec3_add_rotated_offset(rot, s->pos, ofs);
     copy_vec(w->q1970, s->pos);
     s->fC4 = w->f2270;
     s->pos[1] -= 0.5f;
 
     s = &w->sub[6];
-    func_01B05C08(D_01B0A0E8, s, 6, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0A0E8, s, 6, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->q1A00);
     ofs[0] = 16.5f;
     ofs[2] = -0.8f;
-    func_01B06A40(rot, s->pos, ofs);
+    vec3_add_rotated_offset(rot, s->pos, ofs);
     copy_vec(w->q1990, s->pos);
     ang = w->f2270 + 0.7853982f;
     if (ang > 3.1415927f) {
@@ -193,16 +193,16 @@ void func_01B023A8(Ovl09633Arg *a0)
         a0->cnt--;
     }
     t = (float)a0->cnt / 20.0f;
-    func_01B04AD8(3, w->b1880[0], w->b19A0[0]);
+    effect_target_make_scale_rot_mtx(3, w->b1880[0], w->b19A0[0]);
     u = 1.0f - t;
-    func_01B06BB8(w->b1880[0], u * 2.2f + t * 0.0f);
-    func_01B04AA8(3, u * 2.2f + t * 0.0001f);
-    func_01B04AD8(4, w->b1880[1], w->b19A0[1]);
-    func_01B06BB8(w->b1880[1], u * 2.0f + t * 0.0f);
-    func_01B04AA8(4, u * 2.0f + t * 0.0001f);
-    func_01B04AD8(5, w->b1880[2], w->b19A0[2]);
-    func_01B06BB8(w->b1880[2], u * 2.0f + t * 0.0f);
-    func_01B04AA8(5, u * 2.0f + t * 0.0001f);
+    mtx_scale_xyz(w->b1880[0], u * 2.2f + t * 0.0f);
+    effect_target_set_org_mtx_scale(3, u * 2.2f + t * 0.0001f);
+    effect_target_make_scale_rot_mtx(4, w->b1880[1], w->b19A0[1]);
+    mtx_scale_xyz(w->b1880[1], u * 2.0f + t * 0.0f);
+    effect_target_set_org_mtx_scale(4, u * 2.0f + t * 0.0001f);
+    effect_target_make_scale_rot_mtx(5, w->b1880[2], w->b19A0[2]);
+    mtx_scale_xyz(w->b1880[2], u * 2.0f + t * 0.0f);
+    effect_target_set_org_mtx_scale(5, u * 2.0f + t * 0.0001f);
 }
 
 void func_01B024F8(void)
@@ -211,19 +211,19 @@ void func_01B024F8(void)
     Ovl09633Sub *s;
 
     s = &w->sub2[0];
-    func_01B05C08(D_01B0A0E8, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0A0E8, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->q1950);
     s->fC4 = w->f2270;
     s->pos[1] -= 0.5f;
 
     s = &w->sub2[1];
-    func_01B05C08(D_01B0A0E8, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0A0E8, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->q1970);
     s->fC4 = w->f2270;
     s->pos[1] -= 0.5f;
 
     s = &w->sub2[2];
-    func_01B05C08(D_01B0A0E8, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0A0E8, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->q1990);
     s->fC4 = w->f2270;
     s->pos[1] -= 0.5f;
@@ -236,13 +236,13 @@ void func_01B02630(void)
     ColorTrack *oa;
     ScreenProjection *ob;
 
-    func_01B06078(D_01B0A0E8, &w->sub[5]);
-    func_01B06078(D_01B0A0E8, &w->sub[8]);
-    func_01B06078(D_01B0A0E8, &w->sub[7]);
-    func_01B06078(D_01B0A0E8, &w->sub[6]);
+    particle_mgr_free(D_01B0A0E8, &w->sub[5]);
+    particle_mgr_free(D_01B0A0E8, &w->sub[8]);
+    particle_mgr_free(D_01B0A0E8, &w->sub[7]);
+    particle_mgr_free(D_01B0A0E8, &w->sub[6]);
 
     s = &w->sub[1];
-    func_01B05C08(D_01B0A0E8, s, 1, 6, 0, 0, 0.01f);
+    particle_mgr_start(D_01B0A0E8, s, 1, 6, 0, 0, 0.01f);
     copy_vec(s->pos, w->q1970);
     s->fC4 = w->f2270;
     s->pos[1] -= 12.0f;
@@ -285,7 +285,7 @@ void func_01B027B8(void)
     ScreenProjection *ob;
 
     s = &w->sub[2];
-    func_01B05C08(D_01B0A0E8, s, 2, 6, 0, 0, 0.012f);
+    particle_mgr_start(D_01B0A0E8, s, 2, 6, 0, 0, 0.012f);
     copy_vec(s->pos, w->q1950);
     s->fC4 = w->f2270;
     s->pos[1] -= 10.0f;
@@ -329,7 +329,7 @@ void func_01B02938(void)
     ScreenProjection *ob;
 
     s = &w->sub[3];
-    func_01B05C08(D_01B0A0E8, s, 3, 6, 0, 0, 0.008f);
+    particle_mgr_start(D_01B0A0E8, s, 3, 6, 0, 0, 0.008f);
     copy_vec(s->pos, w->q1990);
     s->fC4 = w->f2270;
     s->pos[1] -= 6.0f;
@@ -374,7 +374,7 @@ void func_01B02AB8(void)
     ColorTrack *oa;
 
     s = &w->sub[0];
-    func_01B05C08(D_01B0A0E8, s, 0, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B0A0E8, s, 0, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->q1A00);
     s->fC4 = w->f2270;
     s->pos[1] -= 0.5f;
@@ -403,17 +403,17 @@ void func_01B02AB8(void)
     copy_vec(w->q1950, w->q1A00);
     ofs[0] = -8.5f;
     ofs[2] = -0.8f;
-    func_01B06A40(rot, w->q1950, ofs);
+    vec3_add_rotated_offset(rot, w->q1950, ofs);
 
     copy_vec(w->q1970, w->q1A00);
     ofs[0] = 0.0f;
     ofs[2] = 13.0f;
-    func_01B06A40(rot, w->q1970, ofs);
+    vec3_add_rotated_offset(rot, w->q1970, ofs);
 
     copy_vec(w->q1990, w->q1A00);
     ofs[0] = 8.5f;
     ofs[2] = -0.8f;
-    func_01B06A40(rot, w->q1990, ofs);
+    vec3_add_rotated_offset(rot, w->q1990, ofs);
 }
 
 void func_01B02C48(void)
@@ -436,27 +436,27 @@ void func_01B02C48(void)
     copy_vec(w->q1A40[0], w->q1A00);
     ofs[0] = -16.5f;
     ofs[2] = -20.0f;
-    func_01B06A40(rot, w->q1A40[0], ofs);
+    vec3_add_rotated_offset(rot, w->q1A40[0], ofs);
 
     copy_vec(w->q1A10[1], w->q1970);
     copy_vec(w->q1A40[1], w->q1A00);
     ofs[0] = 0.0f;
     ofs[2] = -25.0f;
-    func_01B06A40(rot, w->q1A40[1], ofs);
+    vec3_add_rotated_offset(rot, w->q1A40[1], ofs);
 
     d = w->q1A10[2];
     copy_vec(d, w->q1990);
     copy_vec(w->q1A40[2], w->q1A00);
     ofs[0] = 16.5f;
     ofs[2] = -20.0f;
-    func_01B06A40(rot, w->q1A40[2], ofs);
+    vec3_add_rotated_offset(rot, w->q1A40[2], ofs);
 
     w->timer[0] = 0x43;
     w->timer[1] = 0x1C;
     w->timer[2] = 0x23;
 
     s = &w->sub2[3];
-    func_01B05C08(D_01B0A0E8, s, 0xD, 0x13, 0, 0, 0.015f);
+    particle_mgr_start(D_01B0A0E8, s, 0xD, 0x13, 0, 0, 0.015f);
     {
         q1A40 = w->q1A40;
         d = s->pos;
@@ -466,7 +466,7 @@ void func_01B02C48(void)
     s->pos[1] -= 0.5f;
 
     s = &w->sub2[4];
-    func_01B05C08(D_01B0A0E8, s, 0xD, 0x1B, 0, 0, 0.015f);
+    particle_mgr_start(D_01B0A0E8, s, 0xD, 0x1B, 0, 0, 0.015f);
     {
         d = s->pos;
         copy_vec(d, q1A40[1]);

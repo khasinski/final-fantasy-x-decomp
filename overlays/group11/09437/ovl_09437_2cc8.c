@@ -18,14 +18,14 @@ typedef struct {
 extern u8 D_01B0A508[];
 extern Work2CC8 *D_01B0A5F0;
 extern void func_01B02C90(void *);
-extern void func_01B063E8(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void func_01B02CC8(void)
 {
     Work2CC8 *w = D_01B0A5F0;
     Sub5F0 *s = &w->s5F0;
 
-    func_01B063E8(D_01B0A508, s, 5, 13, 0, 0, 0.00700000022f);
+    particle_mgr_start(D_01B0A508, s, 5, 13, 0, 0, 0.00700000022f);
     s->fC0 = 0.785398185f;
     s->p104 = (void *)func_01B02C90;
     s->fC4 = w->f1F10;

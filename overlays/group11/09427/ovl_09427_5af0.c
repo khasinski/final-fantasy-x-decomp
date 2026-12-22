@@ -12,14 +12,14 @@ typedef struct {
     int active;
 } FloatTrack;
 
-extern float fn_eval_curve(float *keys, int count, int stride, float t);
+extern float float_table_sample_smooth(float *keys, int count, int stride, float t);
 
 void ovl_09427_5af0(FloatTrack *tr, float *out)
 {
     float *keys = tr->keys;
     if (--tr->remain != 0) {
         tr->t += tr->dt;
-        *out = fn_eval_curve(keys, tr->count, 1, tr->t);
+        *out = float_table_sample_smooth(keys, tr->count, 1, tr->t);
     } else {
         tr->active = 0;
         keys += tr->count - 1;

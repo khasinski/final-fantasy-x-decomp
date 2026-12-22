@@ -4,18 +4,18 @@
 #include "ovl_resident.h"
 extern void *D_01B07ED4;
 
-extern void *func_01B020D8(int);
+extern void *effect_target_get_handle(int);
 struct Chr;
 extern u16 Ch_TextureGetNbClut(struct Chr *chr);
 extern u8 *Ch_ClutGetPtr(void *, int);
 extern void *Ch_TextureGetClutPtr(struct Chr *chr, int i, s32 *out);
-extern void func_01B03380(int, int);
+extern void effect_target_set_calc_norm(int, int);
 
 void func_01B01778(void)
 {
     int sz;
     int s0;
-    void *s2 = func_01B020D8(-1);
+    void *s2 = effect_target_get_handle(-1);
     int s3 = Ch_TextureGetNbClut(s2);
 
     for (s0 = 0; s0 < s3; s0++) {
@@ -29,17 +29,17 @@ void func_01B01778(void)
     }
 
     Ch_ClutDispose(s2);
-    func_01B03380(-1, 0);
+    effect_target_set_calc_norm(-1, 0);
 }
 
 void func_01B01858(void)
 {
-    void *s0 = func_01B020D8(-1);
+    void *s0 = effect_target_get_handle(-1);
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     op_mdc_all_make_delhide(D_01B07ED4, s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
-    func_01B03380(-1, 1);
+    effect_target_set_calc_norm(-1, 1);
 }

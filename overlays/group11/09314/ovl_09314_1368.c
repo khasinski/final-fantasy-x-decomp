@@ -38,20 +38,20 @@ void ovl_09314_1368(Task1368 *a0)
 
     p->w04--;
     if (p->w04 <= 0) {
-        func_01B04218(a0);
+        effect_task_free(a0);
         return;
     }
 
-    func_01B01BD8(p->w00, &v00, 1);
+    effect_target_get_pos(p->w00, &v00, 1);
     v10.x = 0.0f;
-    v10.y = func_01B01AB0(-1);
+    v10.y = effect_target_get_yaw(-1);
     v10.z = 0.0f;
     v10.w = 0.0f;
     v30.x = 0.0f;
     v30.y = 0.0f;
     v30.z = 2.0f;
     v30.w = 1.0f;
-    func_01B05330(&v10, &v00, &v30);
+    vec3_add_rotated_offset(&v10, &v00, &v30);
 
     v20.x = v20.y = v20.z = 0.0f;
     v20.w = 1.0f;
@@ -59,11 +59,11 @@ void ovl_09314_1368(Task1368 *a0)
     v30.y = 0.0f;
     v30.z = -0.2f;
     v30.w = 1.0f;
-    func_01B05330(&v10, &v20, &v30);
+    vec3_add_rotated_offset(&v10, &v20, &v30);
 
     s0 = func_01B07C40();
     if (s0 != 0) {
-        func_01B058C0(s0, op_oef2_a_get(&D_01B0E110, 9, 1));
+        shape_player_init(s0, op_oef2_a_get(&D_01B0E110, 9, 1));
         s0->pos.x = v00.x + op_random(3.0f);
         s0->pos.y = v00.y + op_random(6.0f);
         s0->pos.z = v00.z + op_random(3.0f);

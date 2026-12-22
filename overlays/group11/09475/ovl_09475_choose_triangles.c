@@ -2,12 +2,12 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B03EF8(int, void *);
-extern void func_01B039A8(int, void *, int);
-extern void func_01B06FF8(void *, void *, void *);
-extern void func_01B07100(void *, void *, void *);
+extern void effect_target_get_root_mtx(int, void *);
+extern void effect_target_get_pos(int, void *, int);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B01938(void *, void *, void *, void *);
-extern void func_01B046E0(int, int);
+extern void effect_target_set_hide_effect(int, int);
 
 /* Tier 1.5: dst = a - b over xyzw. */
 #define VEC_SUB(dst, a, b)                                                                         \
@@ -43,11 +43,11 @@ void ovl_09475_choose_triangles(void)
     int count, stride, i;
     int scale = 0x447A0000; /* 1000.0f as IEEE bits for VEC_SCALE */
 
-    func_01B03EF8(0, world);
+    effect_target_get_root_mtx(0, world);
     world[3][0] = world[3][1] = world[3][2] = 0.0f;
-    func_01B039A8(-1, origin, 1);
-    func_01B039A8(0, position, 4);
-    func_01B06FF8(angles, origin, position);
+    effect_target_get_pos(-1, origin, 1);
+    effect_target_get_pos(0, position, 4);
+    vec3_dir_to_pitch_yaw(angles, origin, position);
     sceVu0UnitMatrix(matrix);
     angle = -angles[1] + 3.1415927f;
     if (angle > 3.1415927f)
@@ -56,12 +56,12 @@ void ovl_09475_choose_triangles(void)
         angle += 6.2831855f;
     sceVu0RotMatrixY(matrix, matrix, angle);
     sceVu0MulMatrix(world, matrix, world);
-    func_01B039A8(0, origin, 0);
+    effect_target_get_pos(0, origin, 0);
     VEC_SUB(position, position, origin);
     sceVu0ApplyMatrix(position, matrix, position);
     count = func_01B02138(hits, world, position);
     if (count < 3) {
-        func_01B039A8(0, position, 5);
+        effect_target_get_pos(0, position, 5);
         item = work->selected;
         origin[0] = 5000.0f;
         origin[3] = 1.0f;
@@ -70,7 +70,7 @@ void ovl_09475_choose_triangles(void)
             copy_vec(work->a[i], position);
             origin[1] = op_random(4000.0f);
             origin[2] = op_random(4000.0f);
-            func_01B07100(angles, work->a[i], origin);
+            vec3_add_rotated_offset(angles, work->a[i], origin);
             copy_vec(work->b[i], work->a[i]);
             copy_vec(work->c[i], work->a[i]);
             copy_vec(item->rotation, angles);
@@ -85,12 +85,12 @@ void ovl_09475_choose_triangles(void)
             item->points[0] = &work->a[i];
             item->points[1] = &work->b[i];
             item->points[2] = &work->c[i];
-            func_01B046E0(part, 1);
+            effect_target_set_hide_effect(part, 1);
         }
         return;
     }
 
-    func_01B03EF8(0, world);
+    effect_target_get_root_mtx(0, world);
     origin[0] = 0.0f;
     origin[1] = 0.0f;
     origin[2] = 0.0f;
@@ -127,8 +127,8 @@ void ovl_09475_choose_triangles(void)
         sceVu0ApplyMatrix(c, matrix, item->points[2]);
         func_01B01938(position, a, b, c);
         VEC_SCALE(position, position, scale);
-        func_01B06FF8(item->direction, origin, position);
-        func_01B046E0(part, 1);
+        vec3_dir_to_pitch_yaw(item->direction, origin, position);
+        effect_target_set_hide_effect(part, 1);
         hit->vertices = 0;
     }
 }

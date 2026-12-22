@@ -11,21 +11,21 @@ extern u8 *D_01B094A8;
 extern u8 D_01B09360[];
 extern int D_01B00838[];
 
-void func_01B03090(int a0, int a1, int a2, void *a3);
+void effect_target_get_bone_pos(int a0, int a1, int a2, void *a3);
 void func_01B01908(void *a0, void *a1, void *a2);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
 void func_0029A878(void);
 void func_01B08BC0(void *a0, int a1);
-void **func_01B05AA0(void *a0, int a1);
+void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01898(ModelTrail *trail, TrailRes *resource);
-P8Task *func_01B051B0(P8TaskFn);
-void func_01B05378(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 void func_01B01598(void *a0, int a1);
 void func_01B016D0(void);
-void func_01B05980(void *a0, void *a1);
-void func_01B05510(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void func_01B043E0(int a0, void *a1, void *a2);
+void particle_mgr_free(void *a0, void *a1);
+void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
 void func_01B01D50(P8Task *task)
 {
@@ -40,7 +40,7 @@ void func_01B01D50(P8Task *task)
     trail = scene->set.trails;
     m[0][0] = m[1][1] = m[2][2] = 0.3f;
     for (i = 0; i < 4; i++) {
-        func_01B03090(-1, D_01B00838[i], 0, pos);
+        effect_target_get_bone_pos(-1, D_01B00838[i], 0, pos);
         if (scene->set.enabled == 0) {
             if (trail->startColor.rgba[3] >= 2) {
                 trail->startColor.rgba[3]--;
@@ -84,7 +84,7 @@ void func_01B01E50(void)
     *(int *)(v0 + 0x88) = 0;
     v0[0x99] = 0;
     func_01B08BC0(v0, 0x14);
-    s1 = *func_01B05AA0(D_01B09360, 8);
+    s1 = *particle_mgr_get_shape_anim(D_01B09360, 8);
     trail = ((FadeScene *)s3)->set.trails;
     for (i = 0; i < 4; i++) {
         func_01B01898(trail, s1);
@@ -95,8 +95,8 @@ void func_01B01E50(void)
     }
     ((FadeScene *)s3)->set.enabled = 1;
     if (((FadeScene *)s3)->set.updateTask == 0) {
-        P8Task *t = func_01B051B0(func_01B01D50);
-        func_01B05378(t);
+        P8Task *t = effect_task_alloc(func_01B01D50);
+        effect_task_enqueue(t);
         ((FadeScene *)s3)->set.updateTask = t;
     }
 }
@@ -130,15 +130,15 @@ void func_01B01FD8(P8Task *task)
 
 #define SHARED_FN func_01B01FF8
 #define SHARED_S1 D_01B094A8
-#define SHARED_S2 func_01B05AA0
+#define SHARED_S2 particle_mgr_get_shape_anim
 #define SHARED_S3 D_01B09360
 #define SHARED_S4 func_01B01898
-#define SHARED_S5 func_01B05980
-#define SHARED_S6 func_01B05510
-#define SHARED_S7 func_01B043E0
-#define SHARED_S8 func_01B051B0
+#define SHARED_S5 particle_mgr_free
+#define SHARED_S6 particle_mgr_start
+#define SHARED_S7 effect_target_make_scale_rot_mtx
+#define SHARED_S8 effect_task_alloc
 #define SHARED_S9 func_01B01FD8
-#define SHARED_S10 func_01B05378
+#define SHARED_S10 effect_task_enqueue
 #include "shared/func_01B02FA0_09212.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

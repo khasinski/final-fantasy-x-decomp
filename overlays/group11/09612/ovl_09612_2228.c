@@ -3,12 +3,12 @@
 
 extern u8 D_01B01030[];
 extern PartScene9612 *D_01B0A568;
-extern float func_01B06890(void *, int, int, float);
+extern float float_table_sample_smooth(void *, int, int, float);
 
 void func_01B02228(void)
 {
     PartScene9612 *s = D_01B0A568;
-    float d = func_01B06890(D_01B01030, 5, 1, s->phase);
+    float d = float_table_sample_smooth(D_01B01030, 5, 1, s->phase);
     float f3;
     /* DEBT(REG): Reuse f2 for the offset and phase increment. */
     register float f2 __asm__("$f2");

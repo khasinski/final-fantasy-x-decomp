@@ -7,7 +7,7 @@ extern BounceParticle *D_01B0CC60;
 extern s32 D_01B0CC68;
 extern ShapeDrawParams D_01B006D0;
 
-extern void func_01B02EA8(float (*m1)[4], float (*m2)[4]);
+extern void effect_copy_screen_camera_mtx(float (*m1)[4], float (*m2)[4]);
 extern void *op_shape_draw(void *a0, ShapeDrawParams *a1);
 
 static inline double my_fabs(double x)
@@ -40,7 +40,7 @@ void func_01B060A0(P8Task *task)
     s32 i;
 
     p = D_01B0CC60;
-    func_01B02EA8(m40, m80);
+    effect_copy_screen_camera_mtx(m40, m80);
     draw_ctx = &D_01B006D0;
     draw_ctx->matrix = mC0;
     draw_ctx->secondMatrix = 0;

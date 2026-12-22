@@ -16,11 +16,11 @@ extern void *D_01B072E4;
 extern void MsEffectTerminate(int);
 extern int func_01B01858(void);
 extern void func_01B01DE8(void);
-extern void func_01B035E8(int, int);
-extern int func_01B03E18(P8Motion *);
-extern int func_01B04478(void *);
-extern void func_01B04618(void *, float *);
-extern int func_01B04D78(void *, void *);
+extern void effect_target_set_org_mtx(int, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern int effect_sound_seq_update(void *);
+extern void effect_vec_copy(void *, float *);
+extern int particle_mgr_update(void *, void *);
 
 void func_01B01740(void)
 {
@@ -28,18 +28,18 @@ void func_01B01740(void)
     int r0, r1, r2, r3;
 
     func_01B01DE8();
-    func_01B02378(-1, pos, 0);
-    func_01B04618(D_01B07110, pos);
-    r0 = func_01B04478(D_01B07110);
+    effect_target_get_pos(-1, pos, 0);
+    effect_vec_copy(D_01B07110, pos);
+    r0 = effect_sound_seq_update(D_01B07110);
     r1 = func_01B01858();
-    r2 = func_01B03E18(&D_01B06C48);
-    r3 = func_01B04D78(D_01B07170, D_01B072E4);
+    r2 = effect_motion_seq_update(&D_01B06C48);
+    r3 = particle_mgr_update(D_01B07170, D_01B072E4);
 
     if (r3 == 1 && r1 == 1 && r2 == 1 && r0 == 1) {
         int i;
-        func_01B03468(-1, 0);
+        effect_target_set_calc_norm(-1, 0);
         for (i = 0; i < D_01B00510.count; i++) {
-            func_01B035E8(i, 0);
+            effect_target_set_org_mtx(i, 0);
         }
         MsEffectTerminate(D_01B06C40);
     }

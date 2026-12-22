@@ -7,9 +7,9 @@
 extern P8PppMgr D_01B07170;
 
 extern ShapeParticle *func_01B06768(void);
-extern void func_01B02818(int, int, float *, float *);
-extern ShapeAnimation **func_01B05228(P8PppMgr *, int);
-extern void func_01B06060(ShapePlayer *, ShapeAnimation *);
+extern void effect_target_get_bone_pos(int, int, float *, float *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void func_01B01B00(void)
 {
@@ -36,10 +36,10 @@ void func_01B01B00(void)
     {
         /* DEBT(REG): Keep b in $5 to pass joint 62 to the position helper. */
         register int b __asm__("$5") = 62;
-        func_01B02818(-1, b, v0, v1);
+        effect_target_get_bone_pos(-1, b, v0, v1);
     }
 
-    func_01B06060(&p->animation, *func_01B05228(&D_01B07170, 1));
+    shape_player_init(&p->animation, *particle_mgr_get_shape_anim(&D_01B07170, 1));
     p->position[0] = v1[0] + op_random(5.0f);
     p->position[1] = v1[1] + op_random(5.0f);
     p->position[2] = v1[2] + op_random(5.0f);
@@ -64,7 +64,7 @@ void func_01B01B00(void)
         void *cbd = &D_01B0CBD0;
         /* DEBT(ORDER): Form the resource address before loading the animation arguments. */
         __asm__("");
-        func_01B06060(&p->animation, op_oef2_a_get(cbd, 9, 0));
+        shape_player_init(&p->animation, op_oef2_a_get(cbd, 9, 0));
     }
     p->position[0] = v1[0] + op_random(5.0f);
     p->position[1] = v1[1] + op_random(5.0f);

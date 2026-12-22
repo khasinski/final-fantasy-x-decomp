@@ -4,7 +4,7 @@
 extern PartPointers D_01B00260;
 extern HeapMgr D_01B0BEB0;
 
-void func_01B00C58(OvlR6Obj *o)
+void opus_ovl_part_init_heap(OvlR6Obj *o)
 {
     HeapMgr *m = &D_01B0BEB0;
 
@@ -16,7 +16,7 @@ void func_01B00C58(OvlR6Obj *o)
     }
 }
 
-void func_01B00CC0(ScriptWork *work, void *context)
+void opus_ovl_part_bind_data(ScriptWork *work, void *context)
 {
     bindPartData(&D_01B00260, work, context);
 }

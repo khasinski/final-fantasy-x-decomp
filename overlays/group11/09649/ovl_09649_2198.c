@@ -6,12 +6,12 @@ extern ParticleScene9649 *D_01B0B1F8;
 extern ParticleObjectConfig D_01B008F0;
 extern void D_01B01D38(P8Task *);
 
-extern void func_01B04098(s32, float *, s32);
-extern float func_01B07890(float *, float *);
-extern void func_01B076E8(float *, float *, float *);
-extern float func_01B03F70(s32);
-extern P8Task *func_01B06658(P8TaskFn);
-extern void func_01B06820(P8Task *);
+extern void effect_target_get_pos(s32, float *, s32);
+extern float vec3_distance(float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
+extern float effect_target_get_yaw(s32);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B02198(void) {
     float position[4];
@@ -28,19 +28,19 @@ void func_01B02198(void) {
         float dist, angle, speed;
 
         target->motion.done = 1;
-        func_01B04098(i, position, 0);
-        func_01B044E8(i);
+        effect_target_get_pos(i, position, 0);
+        effect_target_get_ground_y(i);
         target->position[1] = position[1];
         op_random(5.0f);
         target->position[1] = op_random(5.0f) + -130.0f + position[1];
         position[1] = scene->ground[1];
-        dist = func_01B07890(position, scene->ground);
+        dist = vec3_distance(position, scene->ground);
         if (maxDistance < dist) {
             maxDistance = dist;
         }
         target->startRadius = dist;
         target->endRadius = dist;
-        func_01B076E8(angles, scene->ground, position);
+        vec3_dir_to_pitch_yaw(angles, scene->ground, position);
 
         angle = angles[1];
         speed = 0.034906585f;
@@ -57,7 +57,7 @@ void func_01B02198(void) {
         target->angularVelocity = speed;
 
         {
-            float yaw = func_01B03F70(i);
+            float yaw = effect_target_get_yaw(i);
             target->rotation[1] = yaw;
             target->rotation[2] = 0;
             target->rotation[3] = 0;
@@ -69,11 +69,11 @@ void func_01B02198(void) {
             target->slowRotation = 1;
             target->mode = 1;
             target->finished = 0;
-            func_01B05308(i, target->matrix);
+            effect_target_set_org_mtx(i, target->matrix);
         }
 
         target++;
-        func_01B051B8(i, 0);
+        effect_target_play_foot_se(i, 0);
     }
 
     if (35.0f < maxDistance) {
@@ -85,7 +85,7 @@ void func_01B02198(void) {
         }
     }
 
-    obj = func_01B06658(D_01B01D38);
-    func_01B06820(obj);
+    obj = effect_task_alloc(D_01B01D38);
+    effect_task_enqueue(obj);
     scene->targetTask = obj;
 }

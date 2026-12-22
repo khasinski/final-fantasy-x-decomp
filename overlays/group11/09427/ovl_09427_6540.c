@@ -2,25 +2,25 @@
 
 #include "effect_script.h"
 
-extern void fn_op_1aa8(int);
-extern void fn_op_1d38(int);
+extern void effect_target_bindeff_off(int);
+extern void effect_set_other_allies_visible(int);
 extern void *fn_get_obj(int);
 extern void fn_op_5098(void *, int, int, int, int, int);
 extern void fn_op_51c8(void *, int, int, int, int, int);
-extern void fn_op_2d80(int);
-extern void fn_op_31e0(int, int, int);
-extern void fn_op_1ee0(int);
-extern void fn_op_1e80(void);
+extern void effect_set_map_render(int);
+extern void effect_vibrate_stream_play(int, int, int);
+extern void effect_set_party_visible(int);
+extern void effect_hide_opponents_if_allowed(void);
 
 EffectScriptWord *ovl_09427_6540(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_1aa8(pc->signedHalf[1]);
+    effect_target_bindeff_off(pc->signedHalf[1]);
     return pc + 1;
 }
 
 EffectScriptWord *ovl_09427_6570(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_1d38(pc[1].number);
+    effect_set_other_allies_visible(pc[1].number);
     return pc + 2;
 }
 
@@ -38,7 +38,7 @@ EffectScriptWord *ovl_09427_65e8(EffectScript *ctx, EffectScriptWord *pc)
 
 EffectScriptWord *ovl_09427_6630(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_2d80(pc[1].number);
+    effect_set_map_render(pc[1].number);
     return pc + 2;
 }
 
@@ -52,19 +52,19 @@ EffectScriptWord *ovl_09427_6660(EffectScript *ctx, EffectScriptWord *pc)
 
 EffectScriptWord *ovl_09427_66a0(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_31e0(pc[1].number, pc->signedHalf[1], pc[2].number);
+    effect_vibrate_stream_play(pc[1].number, pc->signedHalf[1], pc[2].number);
     return pc + 3;
 }
 
 EffectScriptWord *ovl_09427_66d8(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_1ee0(pc[1].number);
+    effect_set_party_visible(pc[1].number);
     return pc + 2;
 }
 
 EffectScriptWord *ovl_09427_6708(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_1e80();
+    effect_hide_opponents_if_allowed();
     return pc + 1;
 }
 

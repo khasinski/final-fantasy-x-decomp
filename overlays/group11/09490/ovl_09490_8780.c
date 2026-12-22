@@ -11,7 +11,7 @@ typedef struct {
     u8 pad28[8];
 } ShapeInstance;
 
-extern void func_01B06120(float *, float *);
+extern void effect_copy_screen_camera_mtx(float *, float *);
 
 void func_01B08780(ShapeInstance *arg0, float *arg1, s32 arg2) {
     float mat0[16];
@@ -20,7 +20,7 @@ void func_01B08780(ShapeInstance *arg0, float *arg1, s32 arg2) {
     ShapeDrawParams *draw;
     s32 i;
 
-    func_01B06120(mat1, mat2);
+    effect_copy_screen_camera_mtx(mat1, mat2);
     draw = &D_01B00F20;
     draw->matrix = mat0;
     draw->secondMatrix = 0;

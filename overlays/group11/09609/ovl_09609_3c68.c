@@ -4,17 +4,17 @@
 #include "ovl_resident.h"
 extern s32 D_00307F2C;
 
-extern void func_01B0B458(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0D948(void);
 
 void func_01B03C68(float *arg0) {
     ShapeAnimation *val;
     AnimatedParticleSlot *p;
 
-    val = *func_01B0A4A8(&D_01B0DEB0, 0);
+    val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 0);
     p = func_01B0D948();
     if (p != 0) {
-        func_01B0B458(&p->animation, val);
+        shape_player_init(&p->animation, val);
         p->pos[0] = arg0[0] + op_random(2.0f);
         p->pos[1] = arg0[1];
         p->pos[2] = arg0[2] + op_random(2.0f);
@@ -38,8 +38,8 @@ void func_01B03C68(float *arg0) {
         if ((D_00307F2C & 7) == 0) {
             p = func_01B0D948();
             if (p != 0) {
-                val = *func_01B0A4A8(&D_01B0DEB0, 12);
-                func_01B0B458(&p->animation, val);
+                val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 12);
+                shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];
                 p->pos[2] = arg0[2] + op_random(2.0f);
@@ -67,8 +67,8 @@ void func_01B03EE8(float *arg0) {
     if ((D_00307F2C & 3) == 0) {
         p = func_01B0D948();
         if (p != 0) {
-            val = *func_01B0A4A8(&D_01B0DEB0, 16);
-            func_01B0B458(&p->animation, val);
+            val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 16);
+            shape_player_init(&p->animation, val);
             p->pos[0] = arg0[0] + op_random(2.0f);
             p->pos[1] = arg0[1];
             p->pos[2] = arg0[2] + op_random(2.0f);
@@ -89,8 +89,8 @@ void func_01B03EE8(float *arg0) {
 
             p = func_01B0D948();
             if (p != 0) {
-                val = *func_01B0A4A8(&D_01B0DEB0, 17);
-                func_01B0B458(&p->animation, val);
+                val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 17);
+                shape_player_init(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];
                 p->pos[2] = arg0[2] + op_random(2.0f);

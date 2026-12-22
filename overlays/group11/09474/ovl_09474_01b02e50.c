@@ -13,9 +13,9 @@ typedef struct {
 extern Ovl09474State_01b02e50 *D_01B0A480;
 
 extern void func_01B02C88(P8Task *);
-extern P8Task *func_01B05D70(P8TaskFn);
-extern void func_01B05DF0(void *);
-extern void func_01B05F38(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(void *);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B02E50(void) {
     Ovl09474State_01b02e50 *s = D_01B0A480;
@@ -29,15 +29,15 @@ void func_01B02E50(void) {
     s->vecC10[3][2] = 0.0f;
     s->vecC10[3][3] = 1.0f;
     s->fED8 = 100;
-    h = func_01B05D70(func_01B02C88);
-    func_01B05F38(h);
+    h = effect_task_alloc(func_01B02C88);
+    effect_task_enqueue(h);
     s->fEC4 = h;
 }
 
 void func_01B02EC8(void) {
     Ovl09474State_01b02e50 *s = D_01B0A480;
     if (s->fEC4 != 0) {
-        func_01B05DF0(s->fEC4);
+        effect_task_free(s->fEC4);
         s->fEC4 = 0;
     }
 }

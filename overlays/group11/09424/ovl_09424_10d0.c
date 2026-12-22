@@ -17,10 +17,10 @@ typedef struct {
 extern Hdr628 D_01B00628;
 extern Item81F0 D_01B081F0[];
 
-extern s32 func_01B01578(s32);
-extern void func_01B02B28(s32, s32);
+extern s32 effect_target_get_chr_id(s32);
+extern void effect_apply_damage(s32, s32);
 extern void func_01B01398(void *);
-extern void func_01B04E18(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 
 s32 ovl_09424_11a0(s32 a0);
 
@@ -39,7 +39,7 @@ void ovl_09424_10d0(void)
         } else if (s1->w04 > 0) {
             s1->w04--;
             if (s1->w04 == 0) {
-                func_01B02B28(func_01B01578(i), 0);
+                effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         }
     }
@@ -61,9 +61,9 @@ s32 ovl_09424_11a0(s32 a0)
     v50.w = 1.0f;
     sceVu0ApplyMatrix(&v50, m00, &v50);
     func_01B01350(&v40);
-    func_01B04E18(&v60, &v40, &v50);
-    func_01B017C8(a0, &v50, 0);
-    func_01B04E18(&v70, &v40, &v50);
+    vec3_dir_to_pitch_yaw(&v60, &v40, &v50);
+    effect_target_get_pos(a0, &v50, 0);
+    vec3_dir_to_pitch_yaw(&v70, &v40, &v50);
     d = (double)(v60.y - v70.y);
     if (d < 0.0) {
         d = 0.0 - d;

@@ -58,22 +58,22 @@ extern u8 fn_1070[];
 extern u8 fn_10a0[];
 extern u8 fn_1188[];
 extern u8 fn_11a0[];
-extern u8 fn_45b0[];
+extern u8 effect_apply_damage_all[];
 
-extern void fn_3f38(void *, void *, void *, int);
-extern float fn_1b40(int);
-extern void fn_16f0(int, void *, int);
-extern void fn_4d40(void *, void *, void *);
-extern void fn_4e48(void *, void *, void *);
-extern int fn_4010(void *, void *, int, float, int, int, void *);
-extern void fn_3798(void *, void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern float effect_target_get_ground_y(int);
+extern void effect_target_get_pos(int, void *, int);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
+extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_5a48(void *, int, float);
-extern float fn_4ee8(void *, void *);
+extern float vec3_distance(void *, void *);
 extern void fn_5da8(void *, float, float, int, int);
-extern void fn_3520(int);
-extern void fn_30d8(int, P8Motion *, const P8MotCmd *);
-extern u8 *fn_3cb0(void *);
-extern void fn_3e78(void *);
+extern void effect_set_map_color_mod(int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern u8 *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
 extern void fn_5fe0(void *, int);
 
 static inline void copy_vec(void *dst, void *src)
@@ -105,34 +105,34 @@ int ovl_09349_0b50(void)
     g_ptr_69d0 = heap + 0x140000;
     mgr = &g_mgr_69e0;
     mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    fn_3f38(mgr, g_hdr_40, g_ptr_7010, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, g_ptr_7010, 0x40000);
 
-    y = fn_1b40(0) - 10.0f;
+    y = effect_target_get_ground_y(0) - 10.0f;
     p10 = v10;
-    fn_16f0(-1, p10, 0);
+    effect_target_get_pos(-1, p10, 0);
     p20 = v20;
-    fn_16f0(0, p20, 4);
+    effect_target_get_pos(0, p20, 4);
     v20[1] -= 2.0f;
     if (v20[1] > y) {
         v20[1] = y;
     }
-    fn_4d40(v00, p10, p20);
+    vec3_dir_to_pitch_yaw(v00, p10, p20);
     v30[0] = 0.0f;
     v30[1] = -13.0f;
     v30[2] = -12.0f;
-    fn_4e48(v00, p10, v30);
+    vec3_add_rotated_offset(v00, p10, v30);
 
     obj = &g_objs_6a20[2];
-    fn_4010(mgr, obj, 2, 0.03f, 0, 0, 0);
-    fn_16f0(-1, obj->pos, 0);
+    particle_mgr_start(mgr, obj, 2, 0.03f, 0, 0, 0);
+    effect_target_get_pos(-1, obj->pos, 0);
     obj->fC4 = v00[1];
     obj->p104 = fn_1188;
 
     obj = (Ovl09349Obj *)&g_proj_65b0;
-    fn_4010(mgr, obj, 4, 0.1f, 24, 0, 0);
+    particle_mgr_start(mgr, obj, 4, 0.1f, 24, 0, 0);
     COPY_VEC(((OvlProj *)obj)->pos, p10);
     ((OvlProj *)obj)->fC4 = v00[1];
-    fn_3798(heap + 0x168000, &g_res_data, g_data_06a8);
+    effect_sound_seq_init(heap + 0x168000, &g_res_data, g_data_06a8);
     ((OvlProj *)obj)->p110 = heap + 0x168000;
     COPY_VEC(((OvlProj *)obj)->pos2, p20);
     ((OvlProj *)obj)->mgr = mgr;
@@ -143,15 +143,15 @@ int ovl_09349_0b50(void)
     fn_5a48(obj, 0, 10.0f);
 
     obj = &g_objs_6a20[3];
-    fn_4010(mgr, obj, 3, 0.08f, 45, 0, 0);
-    fn_16f0(-1, obj->pos, 0);
+    particle_mgr_start(mgr, obj, 3, 0.08f, 45, 0, 0);
+    effect_target_get_pos(-1, obj->pos, 0);
     COPY_VEC(obj->pos, p10);
     obj->fC4 = v00[1];
 
-    t = (int)(fn_4ee8(p10, p20) / 10.0f) - 1;
+    t = (int)(vec3_distance(p10, p20) / 10.0f) - 1;
 
     obj = &g_objs_6a20[1];
-    fn_4010(mgr, obj, 1, 0.1f, t + 45, 0, fn_45b0);
+    particle_mgr_start(mgr, obj, 1, 0.1f, t + 45, 0, effect_apply_damage_all);
     COPY_VEC(obj->pos, p20);
     obj->fE8 = -6.0f;
     ang = v00[1] + 3.1415927f;
@@ -161,11 +161,11 @@ int ovl_09349_0b50(void)
         ang += 6.2831855f;
     }
     obj->fC4 = ang;
-    fn_3798(heap + 0x168040, &g_res_data, g_data_06c0);
+    effect_sound_seq_init(heap + 0x168040, &g_res_data, g_data_06c0);
     obj->p110 = heap + 0x168040;
 
     obj = &g_objs_6a20[0];
-    fn_4010(mgr, obj, 0, 0.25f, t + 47, 0, 0);
+    particle_mgr_start(mgr, obj, 0, 0.25f, t + 47, 0, 0);
     COPY_VEC(obj->pos, p20);
     obj->fE8 = -6.0f;
     ang = v00[1] + 3.1415927f;
@@ -178,16 +178,16 @@ int ovl_09349_0b50(void)
 
     fn_5da8(g_fade_6950, 1.0f, 0.5f, 30, 0);
     fn_5da8(g_fade_6950 + 0x40, 0.5f, 1.0f, 16, t + 57);
-    fn_3520(1);
+    effect_set_map_color_mod(1);
     g_69d4 = 24;
     g_69d8 = t + 45;
-    fn_30d8(-1, &g_data_6588, g_data_06d8);
-    p = fn_3cb0(fn_1070);
+    effect_motion_seq_init(-1, &g_data_6588, g_data_06d8);
+    p = effect_task_alloc(fn_1070);
     p[0x18] = 1;
-    fn_3e78(p);
+    effect_task_enqueue(p);
     fn_5fe0(heap + 0x160000, 256);
-    p = fn_3cb0(fn_10a0);
+    p = effect_task_alloc(fn_10a0);
     p[0x18] = 2;
-    fn_3e78(p);
+    effect_task_enqueue(p);
     return 0;
 }

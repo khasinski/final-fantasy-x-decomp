@@ -26,7 +26,7 @@ extern Vec4 D_01B005E0[];
 extern const P8MotCmd D_01B00620[];
 extern const P8MotCmd D_01B00628[];
 extern Obj670 D_01B00670;
-extern void D_01B00A48(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B04F88;
 extern P8Motion D_01B04FA8;
 extern Vec4 D_01B04FD0[];
@@ -41,27 +41,27 @@ extern u8 *D_01B05194;
 extern u8 D_01B0A560[];
 extern u8 D_01B48380[];
 
-extern s32 func_01B01150(int, int);
-extern float func_01B011A8(int);
-extern void func_01B01260(int, float);
-extern void func_01B012D0(int, Vec4 *, int);
-extern void func_01B01400(int, float *);
-extern void func_01B01F98(int, int);
-extern void func_01B024B0(int, int, float);
-extern void func_01B02CB8(int, P8Motion *, const P8MotCmd *);
-extern void func_01B02D28(int, P8Motion *, const P8MotCmd *);
-extern int func_01B02D70(P8Motion *);
-extern void func_01B03010(P8Motion *, int);
-extern void func_01B03298(void *, int, int, int);
-extern P8Task *func_01B03890(P8TaskFn);
-extern void func_01B03910(void *);
-extern void func_01B03A58(P8Task *);
-extern void func_01B03B18(void *, void *, void *, int);
-extern void func_01B03BF0(void *, void *, int, int, float, int, void *);
-extern int func_01B03CD0(void *, void *);
-extern float func_01B047D0(float, float *, int, int);
-extern void func_01B04920(Vec4 *, Vec4 *, Vec4 *);
-extern float func_01B04CF8(float, float *, int, int);
+extern s32 effect_target_get_weapon_handle(int, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_set_yaw(int, float);
+extern void effect_target_get_pos(int, Vec4 *, int);
+extern void effect_target_set_pos(int, float *);
+extern void effect_target_set_visible(int, int);
+extern void effect_target_set_transparent(int, int, float);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_motion_seq_end(P8Motion *, int);
+extern void effect_se_play(void *, int, int, int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(void *);
+extern void effect_task_enqueue(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern int particle_mgr_update(void *, void *);
+extern float float_table_sample_smooth(float, float *, int, int);
+extern void vec3_dir_to_pitch_yaw(Vec4 *, Vec4 *, Vec4 *);
+extern float angle_table_sample_smooth(float, float *, int, int);
 
 void ovl_09479_0be0(P8Task *a0);
 void ovl_09479_0cb8(void);
@@ -77,25 +77,25 @@ int ovl_09479_0a68(void)
 
     D_01B05194 = p + 0x40000;
     D_01B05190 = p;
-    obj->wBC = func_01B01150(-1, 0);
+    obj->wBC = effect_target_get_weapon_handle(-1, 0);
     obj->b14 = 30;
     obj->w04 = 1;
 
     res = D_01B0A560;
     mgr = &D_01B05020;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B03B18(mgr, D_01B00040, D_01B05190, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05190, 0x40000);
     ctx = &D_01B05060;
-    func_01B03BF0(mgr, ctx, 0, 10, 0.8f, 0, 0);
-    func_01B012D0(-1, &ctx->pos, 0);
+    particle_mgr_start(mgr, ctx, 0, 10, 0.8f, 0, 0);
+    effect_target_get_pos(-1, &ctx->pos, 0);
     ctx->pos.y -= 0.5f;
-    ctx->fC4 = func_01B011A8(-1);
+    ctx->fC4 = effect_target_get_yaw(-1);
     ovl_09479_0cb8();
     D_01B05018 = 50;
     D_01B0501C = 0;
-    func_01B03298(res, 0, 64, 256);
-    func_01B02CB8(-1, &D_01B04F88, D_01B00620);
-    func_01B03A58(func_01B03890(ovl_09479_0be0));
+    effect_se_play(res, 0, 64, 256);
+    effect_motion_seq_init(-1, &D_01B04F88, D_01B00620);
+    effect_task_enqueue(effect_task_alloc(ovl_09479_0be0));
     return 0;
 }
 
@@ -108,16 +108,16 @@ void ovl_09479_0be0(P8Task *a0)
 {
     if (D_01B05018 > 0) {
         if (--D_01B05018 <= 0) {
-            func_01B01F98(-1, 0);
+            effect_target_set_visible(-1, 0);
         }
     }
-    func_01B02D70(&D_01B04F88);
-    func_01B02D70(&D_01B04FA8);
-    if (func_01B03CD0(&D_01B05020, D_01B05194) == 1 && D_01B0501C == 1) {
-        func_01B03010(&D_01B04F88, 2);
-        func_01B03010(&D_01B04FA8, 0);
+    effect_motion_seq_update(&D_01B04F88);
+    effect_motion_seq_update(&D_01B04FA8);
+    if (particle_mgr_update(&D_01B05020, D_01B05194) == 1 && D_01B0501C == 1) {
+        effect_motion_seq_end(&D_01B04F88, 2);
+        effect_motion_seq_end(&D_01B04FA8, 0);
         a0->arg.value = 3;
-        a0->top->fn = D_01B00A48;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 
@@ -133,13 +133,13 @@ void ovl_09479_0cb8(void)
     int i;
     P8Task *t;
 
-    func_01B012D0(0, &v40, 0);
+    effect_target_get_pos(0, &v40, 0);
     sceVu0UnitMatrix(mat);
-    sceVu0RotMatrixY(mat, mat, func_01B011A8(0));
+    sceVu0RotMatrixY(mat, mat, effect_target_get_yaw(0));
     copy_vec(&v50, &v40);
     dst = D_01B04FD0;
     copy_vec(dst, &v40);
-    dst->w = func_01B011A8(0);
+    dst->w = effect_target_get_yaw(0);
 
     src = D_01B005E0;
     for (i = 0; i < 3; i++) {
@@ -152,7 +152,7 @@ void ovl_09479_0cb8(void)
                          :
                          : "r"(&v40), "r"(&v70), "r"(dst)
                          : "memory");
-        func_01B04920(&v60, &v50, dst);
+        vec3_dir_to_pitch_yaw(&v60, &v50, dst);
         dst->w = v60.y;
         copy_vec(&v50, dst);
         src++;
@@ -160,10 +160,10 @@ void ovl_09479_0cb8(void)
 
     D_01B05014 = 40;
     *(s32 *)&D_01B05010 = 0;
-    func_01B02D28(0, &D_01B04FA8, D_01B00628);
-    t = func_01B03890(ovl_09479_0e10);
+    effect_motion_seq_init_sys(0, &D_01B04FA8, D_01B00628);
+    t = effect_task_alloc(ovl_09479_0e10);
     t->group = 1;
-    func_01B03A58(t);
+    effect_task_enqueue(t);
 }
 
 void ovl_09479_0e10(P8Task *a0)
@@ -173,18 +173,18 @@ void ovl_09479_0e10(P8Task *a0)
 
     if (--D_01B05014 == 0) {
         D_01B0501C = 1;
-        func_01B03910(a0);
+        effect_task_free(a0);
         return;
     }
     if (D_01B05014 == 10) {
-        func_01B024B0(0, 10, 0.0f);
+        effect_target_set_transparent(0, 10, 0.0f);
     }
     t = D_01B05010 + 0.1f;
     D_01B05010 = t;
-    pos[0] = func_01B047D0(t, &D_01B04FD0[0].x, 4, 4);
+    pos[0] = float_table_sample_smooth(t, &D_01B04FD0[0].x, 4, 4);
     pos[1] = D_01B04FD0[0].y;
-    pos[2] = func_01B047D0(t, &D_01B04FD0[0].z, 4, 4);
+    pos[2] = float_table_sample_smooth(t, &D_01B04FD0[0].z, 4, 4);
     pos[3] = 1.0f;
-    func_01B01260(0, func_01B04CF8(t, &D_01B04FD0[0].w, 4, 4));
-    func_01B01400(0, pos);
+    effect_target_set_yaw(0, angle_table_sample_smooth(t, &D_01B04FD0[0].w, 4, 4));
+    effect_target_set_pos(0, pos);
 }

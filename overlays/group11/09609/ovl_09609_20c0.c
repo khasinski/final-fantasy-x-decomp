@@ -30,7 +30,7 @@ void func_01B020C0(void) {
     s32 idx;
     s32 i;
 
-    func_01B073A8(-1);
+    effect_target_get_chr_id(-1);
     idx = MsGetChrReelKind(D_01B0DEA8);
     w->unk204 = 1;
     w->unk1F0 = D_01B00AE0[idx];

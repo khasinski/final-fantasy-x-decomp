@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 extern u8 *D_01B0A1E0;
 
-void func_01B05138(int a0, void *a1, void *a2);
+void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 
 void func_01B026A0(void)
 {
@@ -19,7 +19,7 @@ void func_01B026A0(void)
     *(float *)(s0 + 0xA98) -= *(float *)(s0 + 0xA88);
     *(float *)(s0 + 0xA50) = *(float *)(s0 + 0xA90) + op_random(0.1f);
     *(float *)(s0 + 0xA58) = *(float *)(s0 + 0xA98) + op_random(0.1f);
-    func_01B05138(-1, s1, s0 + 0xA40);
+    effect_target_make_scale_rot_mtx(-1, s1, s0 + 0xA40);
     p = (float *)(s0 + 0xA84);
     {
         float step = 0.062831856f;

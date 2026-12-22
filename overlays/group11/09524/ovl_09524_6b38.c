@@ -28,8 +28,8 @@ typedef struct {
 
 extern s32 Sg_LightSetDir(int, void *);
 extern void Sg_LightSetColor(int, void *);
-extern void ovl_36b0(LightTask *);
-extern float ovl_4998(float, float);
+extern void effect_task_free(LightTask *);
+extern float angle_unwrap_signed(float, float);
 
 void ovl_09524_6b38(LightMgr_09524 *mgr)
 {
@@ -41,7 +41,7 @@ void ovl_09524_6b38(LightMgr_09524 *mgr)
     }
     Sg_LightSetColor(i, mgr->orig_col[i]);
     if (mgr->task != 0) {
-        ovl_36b0(mgr->task);
+        effect_task_free(mgr->task);
         mgr->task = 0;
     }
 }
@@ -91,7 +91,7 @@ void ovl_09524_6c30(LightTask *task)
         }
         t = (float)d->timer / (float)d->duration;
         for (j = 0; j < 2; j++) {
-            float a = ovl_4998(d->start[j], d->end[j]) * (1.0f - t) + d->start[j] * t;
+            float a = angle_unwrap_signed(d->start[j], d->end[j]) * (1.0f - t) + d->start[j] * t;
             if (a > 3.1415927f) {
                 a -= 6.2831855f;
             } else if (a < -3.1415927f) {

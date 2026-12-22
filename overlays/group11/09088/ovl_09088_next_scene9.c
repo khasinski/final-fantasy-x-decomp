@@ -1,33 +1,33 @@
 #include "scene.h"
 
-void func_01B013E8(int, int);
+void effect_apply_damage(int, int);
 
-void *func_01B02570(SceneResource *r, int i)
+void *particle_mgr_get_resource(SceneResource *r, int i)
 {
     return &r->records[i];
 }
 
-int *func_01B02580(SceneResource *r, int i)
+int *particle_mgr_get_shape_anim(SceneResource *r, int i)
 {
     return &r->values[i];
 }
 
-void func_01B02590(void)
+void effect_apply_damage_all(void)
 {
-    func_01B013E8(-5, 0);
+    effect_apply_damage(-5, 0);
 }
 
-void func_01B025A0(void)
+void effect_apply_damage_all_no_motion(void)
 {
-    func_01B013E8(-5, 2);
+    effect_apply_damage(-5, 2);
 }
 
-void func_01B025B0(SceneParticle *p)
+void particle_apply_damage(SceneParticle *p)
 {
-    func_01B013E8(p->chr, 0);
+    effect_apply_damage(p->chr, 0);
 }
 
-void func_01B025C0(SceneParticle *p)
+void particle_apply_hit_motion_only(SceneParticle *p)
 {
-    func_01B013E8(p->chr, 8);
+    effect_apply_damage(p->chr, 8);
 }

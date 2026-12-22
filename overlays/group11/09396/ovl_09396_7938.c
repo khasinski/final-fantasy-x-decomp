@@ -4,10 +4,10 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-void func_01B01B68(int a0, void *a1, int a2);
-void func_01B02008(int a0, int a1, void *a2, void *a3);
+void effect_target_get_pos(int a0, void *a1, int a2);
+void effect_target_get_bone_pos(int a0, int a1, void *a2, void *a3);
 EffectCamera *func_01B05B40(int a0);
-void func_01B03238(void *a0, void *a1);
+void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void sceVu0RotTransPers(void *dst, void *m, void *v, int a3);
 
 void func_01B07938(ScreenProjection *a0)
@@ -23,15 +23,15 @@ void func_01B07938(ScreenProjection *a0)
     case 0:
         break;
     case 1:
-        func_01B01B68(a0->actor, pos, a0->target);
+        effect_target_get_pos(a0->actor, pos, a0->target);
         flag = 1;
         break;
     case 2:
-        func_01B02008(a0->actor, a0->target, 0, pos);
+        effect_target_get_bone_pos(a0->actor, a0->target, 0, pos);
         flag = 1;
         break;
     case 3:
-        func_01B02008(a0->actor, a0->target, a0->offset, pos);
+        effect_target_get_bone_pos(a0->actor, a0->target, a0->offset, pos);
         flag = 1;
         break;
     case 4: {
@@ -50,7 +50,7 @@ void func_01B07938(ScreenProjection *a0)
     }
 
     if (flag == 1) {
-        func_01B03238(m1, m2);
+        effect_copy_screen_camera_mtx(m1, m2);
         sceVu0MulMatrix(m0, m1, m2);
         sceVu0RotTransPers(scr, m0, pos, 0);
         a0->screenX = (scr[0] >> 4) - 0x700;

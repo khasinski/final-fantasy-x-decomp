@@ -24,13 +24,13 @@
       "g_ovl_ptr_652c": "0x01B0652C",
       "fn_ovl_0b98": "0x01B00B98",
       "fn_ovl_0bc8": "0x01B00BC8",
-      "fn_ovl_0c60": "0x01B00C60",
+      "effect_targets_find_chr_index": "0x01B00C60",
       "fn_ovl_1290": "0x01B01290",
-      "fn_ovl_3298": "0x01B03298",
-      "fn_ovl_36e0": "0x01B036E0",
-      "fn_ovl_3e70": "0x01B03E70",
-      "fn_ovl_4038": "0x01B04038",
-      "fn_ovl_40f8": "0x01B040F8",
+      "effect_motion_seq_init": "0x01B03298",
+      "effect_set_map_color_mod": "0x01B036E0",
+      "effect_task_alloc": "0x01B03E70",
+      "effect_task_enqueue": "0x01B04038",
+      "particle_mgr_init": "0x01B040F8",
       "fn_ovl_5c50": "0x01B05C50",
       "fn_ovl_5e88": "0x01B05E88"
     },
@@ -57,13 +57,13 @@
           "g_ovl_ptr_652c": "0x01B0652C",
           "fn_ovl_0b98": "0x01B00B98",
           "fn_ovl_0bc8": "0x01B00BC8",
-          "fn_ovl_0c60": "0x01B00C60",
+          "effect_targets_find_chr_index": "0x01B00C60",
           "fn_ovl_1290": "0x01B01290",
-          "fn_ovl_3298": "0x01B03298",
-          "fn_ovl_36e0": "0x01B036E0",
-          "fn_ovl_3e70": "0x01B03E70",
-          "fn_ovl_4038": "0x01B04038",
-          "fn_ovl_40f8": "0x01B040F8",
+          "effect_motion_seq_init": "0x01B03298",
+          "effect_set_map_color_mod": "0x01B036E0",
+          "effect_task_alloc": "0x01B03E70",
+          "effect_task_enqueue": "0x01B04038",
+          "particle_mgr_init": "0x01B040F8",
           "fn_ovl_5c50": "0x01B05C50",
           "fn_ovl_5e88": "0x01B05E88"
         }
@@ -87,13 +87,13 @@
           "g_ovl_ptr_652c": "0x01B0659C",
           "fn_ovl_0b98": "0x01B00C08",
           "fn_ovl_0bc8": "0x01B00C38",
-          "fn_ovl_0c60": "0x01B00CD0",
+          "effect_targets_find_chr_index": "0x01B00CD0",
           "fn_ovl_1290": "0x01B01300",
-          "fn_ovl_3298": "0x01B03308",
-          "fn_ovl_36e0": "0x01B03750",
-          "fn_ovl_3e70": "0x01B03EE0",
-          "fn_ovl_4038": "0x01B040A8",
-          "fn_ovl_40f8": "0x01B04168",
+          "effect_motion_seq_init": "0x01B03308",
+          "effect_set_map_color_mod": "0x01B03750",
+          "effect_task_alloc": "0x01B03EE0",
+          "effect_task_enqueue": "0x01B040A8",
+          "particle_mgr_init": "0x01B04168",
           "fn_ovl_5c50": "0x01B05CC0",
           "fn_ovl_5e88": "0x01B05EF8"
         }
@@ -115,9 +115,9 @@
       "g_ovl_64cc": "0x01B064CC",
       "g_ovl_mgr": "0x01B064E8",
       "g_ovl_ptr_652c": "0x01B0652C",
-      "fn_ovl_0940": "0x01B00940",
-      "fn_ovl_3350": "0x01B03350",
-      "fn_ovl_42b0": "0x01B042B0",
+      "effect_task_terminate_after_delay": "0x01B00940",
+      "effect_motion_seq_update": "0x01B03350",
+      "particle_mgr_update": "0x01B042B0",
       "fn_ovl_5fc0": "0x01B05FC0"
     },
     "cflags": [
@@ -133,9 +133,9 @@
           "g_ovl_64cc": "0x01B064CC",
           "g_ovl_mgr": "0x01B064E8",
           "g_ovl_ptr_652c": "0x01B0652C",
-          "fn_ovl_0940": "0x01B00940",
-          "fn_ovl_3350": "0x01B03350",
-          "fn_ovl_42b0": "0x01B042B0",
+          "effect_task_terminate_after_delay": "0x01B00940",
+          "effect_motion_seq_update": "0x01B03350",
+          "particle_mgr_update": "0x01B042B0",
           "fn_ovl_5fc0": "0x01B05FC0"
         }
       },
@@ -148,9 +148,9 @@
           "g_ovl_64cc": "0x01B0653C",
           "g_ovl_mgr": "0x01B06558",
           "g_ovl_ptr_652c": "0x01B0659C",
-          "fn_ovl_0940": "0x01B009B0",
-          "fn_ovl_3350": "0x01B033C0",
-          "fn_ovl_42b0": "0x01B04320",
+          "effect_task_terminate_after_delay": "0x01B009B0",
+          "effect_motion_seq_update": "0x01B033C0",
+          "particle_mgr_update": "0x01B04320",
           "fn_ovl_5fc0": "0x01B06030"
         }
       }
@@ -168,7 +168,7 @@
     "syms": {
       "g_ovl_6430": "0x01B06430",
       "func_001BB7F8": "0x001BB7F8",
-      "fn_ovl_1660": "0x01B01660"
+      "effect_target_get_chr_id": "0x01B01660"
     },
     "cflags": [
       "-O2"
@@ -186,7 +186,7 @@
     "discovered_code_bytes": 112,
     "syms": {
       "g_ovl_count": "0x01B00534",
-      "fn_ovl_1660": "0x01B01660"
+      "effect_target_get_chr_id": "0x01B01660"
     },
     "cflags": [
       "-O2"
@@ -198,7 +198,7 @@
         "text_end": "0x01B016F8",
         "syms": {
           "g_ovl_count": "0x01B00534",
-          "fn_ovl_1660": "0x01B01660"
+          "effect_target_get_chr_id": "0x01B01660"
         }
       },
       {
@@ -207,7 +207,7 @@
         "text_end": "0x01B01768",
         "syms": {
           "g_ovl_count": "0x01B005AC",
-          "fn_ovl_1660": "0x01B016D0"
+          "effect_target_get_chr_id": "0x01B016D0"
         }
       }
     ]

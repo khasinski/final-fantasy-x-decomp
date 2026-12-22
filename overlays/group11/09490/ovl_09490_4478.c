@@ -11,10 +11,10 @@ typedef float Mtx4[4][4];
 extern float Ch_GetScaleX(void *);
 extern float Ch_GetScaleY(void *);
 extern float Ch_GetScaleZ(void *);
-extern void func_01B082F0(Mtx4, void *);
-extern void func_01B06120(Mtx4, Mtx4);
-extern void func_01B062D0(Mtx4);
-extern void func_01B062A0(Mtx4);
+extern void mtx_rot_zxy(Mtx4, void *);
+extern void effect_copy_screen_camera_mtx(Mtx4, Mtx4);
+extern void effect_get_light_color_mtx(Mtx4);
+extern void effect_get_light_dir_mtx(Mtx4);
 
 void func_01B04478(float *angles, float *position, s32 alpha) {
     OverlayDraw draw;
@@ -62,14 +62,14 @@ void func_01B04478(float *angles, float *position, s32 alpha) {
     mtx0[1][1] *= Ch_GetScaleY(ch);
     mtx0[2][2] *= Ch_GetScaleZ(ch);
 
-    func_01B082F0(mtx0, angles);
+    mtx_rot_zxy(mtx0, angles);
     MMI_COPY_VEC_A3(mtx0[3], position);
 
-    func_01B06120(mtx2, mtx3);
+    effect_copy_screen_camera_mtx(mtx2, mtx3);
     sceVu0MulMatrix(mtx1, mtx3, mtx0);
     sceVu0MulMatrix(mtx1, mtx2, mtx1);
-    func_01B062D0(mtx4);
-    func_01B062A0(mtx5);
+    effect_get_light_color_mtx(mtx4);
+    effect_get_light_dir_mtx(mtx5);
 
     draw.matrix = mtx1;
     draw.lightColors = mtx4;

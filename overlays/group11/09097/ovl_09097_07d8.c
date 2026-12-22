@@ -7,19 +7,19 @@ extern int g_54c0;
 extern int g_54bc;
 extern u16 g_5448;
 
-extern int fn_29d0(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern int fn_4cf8(void);
 extern int fn_0b50(void);
 extern int MsVoiceStatus(void);
-extern void fn_1958(int, int);
-extern void fn_0520(P8Task *);
+extern void effect_target_set_motion_speed(int, int);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09097_07d8(P8Task *t)
 {
     int done1;
     int done2;
 
-    if (fn_29d0(&g_53f8) != 1) {
+    if (effect_motion_seq_update(&g_53f8) != 1) {
         return;
     }
     done1 = 0;
@@ -43,9 +43,9 @@ void ovl_09097_07d8(P8Task *t)
             }
         }
         if (done2 == 1) {
-            fn_1958(0, -1);
+            effect_target_set_motion_speed(0, -1);
             t->arg.value = 3;
-            t->top->fn = fn_0520;
+            t->top->fn = effect_task_terminate_after_delay;
         }
     }
 }

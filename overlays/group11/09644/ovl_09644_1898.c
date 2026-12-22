@@ -4,11 +4,11 @@
 
 extern Ovl09474Work_31e8 *D_01B08A90;
 
-extern void func_01B05558(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 #define SHARED_FN ovl_09644_1898
 #define SHARED_S1 D_01B08A90
-#define SHARED_S2 func_01B05558
+#define SHARED_S2 vec3_add_rotated_offset
 #include "shared/func_01B03248_09474.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

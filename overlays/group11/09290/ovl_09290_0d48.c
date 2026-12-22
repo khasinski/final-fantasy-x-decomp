@@ -48,8 +48,8 @@ extern void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
 extern void fn_ovl_0ee8(OvlPart_09290_0d48 *);
 extern OvlCtx_09290_0d48 *fn_ovl_1020(void);
-extern void fn_ovl_3a68(void *);
-extern float fn_ovl_4830(float, float, float, float);
+extern void effect_task_free(void *);
+extern float bezier_eval_quad(float, float, float, float);
 
 void ovl_09290_0d48(void *task)
 {
@@ -70,11 +70,11 @@ void ovl_09290_0d48(void *task)
         int i;
 
         ctx = &g_ovl_6240;
-        fn_ovl_3d48(g_ovl_mgr, ctx, 0.23f, 2, 0, 0, 0);
+        particle_mgr_start(g_ovl_mgr, ctx, 0.23f, 2, 0, 0, 0);
         sceVu0CopyVector(ctx->pos, arc->p0);
         ctx->w10C = &g_ovl_dat_0568;
         g_ovl_dat_0568.w24 = (void *)fn_ovl_0ee8;
-        fn_ovl_1428(0, tmp, 0);
+        effect_target_get_pos(0, tmp, 0);
         g_ovl_5140 = tmp[1];
         for (i = 0; i < 12; i++) {
             g_ovl_5f90[i] = 0;
@@ -84,11 +84,11 @@ void ovl_09290_0d48(void *task)
 
     ctx = &g_ovl_6110;
     sceVu0InterVectorXYZ(ctx->pos, arc->p0, arc->p1, arc->t);
-    ctx->pos[1] -= fn_ovl_4830(0.0f, 30.0f, 0.0f, arc->t);
+    ctx->pos[1] -= bezier_eval_quad(0.0f, 30.0f, 0.0f, arc->t);
     arc->t += 0.05f;
     if (arc->t >= 1.0f) {
         g_ovl_5f9c = 1;
-        fn_ovl_3a68(task);
+        effect_task_free(task);
     }
 }
 
@@ -115,7 +115,7 @@ void ovl_09290_0ee8(OvlPart_09290_0d48 *part)
     if (v[1] >= g_ovl_5140) {
         ctx = fn_ovl_1020();
         if (ctx != 0) {
-            fn_ovl_3d48(g_ovl_mgr, ctx, 0.3f, 3, 0, 0, 0);
+            particle_mgr_start(g_ovl_mgr, ctx, 0.3f, 3, 0, 0, 0);
             ctx->pos[0] = v[0];
             ctx->pos[1] = g_ovl_5140 - 2.0f;
             ctx->pos[2] = v[2];

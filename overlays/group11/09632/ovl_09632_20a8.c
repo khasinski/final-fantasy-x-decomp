@@ -48,14 +48,14 @@ extern s32 Ch_TextureSetClutBase(void *, int, int);
 extern void Ch_TextureLoadClut(void *, int);
 extern void yiSetBackColor(void *);
 
-extern void func_01B03C80(int, void *);
-extern void func_01B04200(int, void *, void *);
-extern void func_01B04828(void *);
-extern P8Task *func_01B04FD0(P8TaskFn);
-extern void func_01B05198(P8Task *);
-extern int func_01B05330(void *, void *, int, int, int, int, float);
-extern void func_01B057A0(void *, void *);
-extern void func_01B06168(float *, float *, float *);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern void effect_get_saved_back_color(void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
+extern int particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_free(void *, void *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void func_01B08CA0(void *, int, int, float, float);
 extern P8PObj *func_01B094C0(void);
 
@@ -66,12 +66,12 @@ void func_01B020A8(void)
     Ovl09632State_20a8 *s = D_01B096A0;
     P8PObj *m1 = &s->sub130;
 
-    func_01B05330(D_01B09558, m1, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B09558, m1, 1, 0, 0, 0, 0.01f);
     copy_vec(s->vecC10, m1->trans.f);
     m1->rot.v.y = s->fE08;
     m1->trans.f[1] -= 3000.0f;
 
-    func_01B05330(D_01B09558, &s->sub000, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(D_01B09558, &s->sub000, 0, 0, 0, 0, 0.02f);
     copy_vec(s->vecC10, s->sub000.trans.f);
     s->sub000.rot.v.y = s->fE08;
     s->sub000.trans.f[1] -= 3000.0f;
@@ -86,10 +86,10 @@ void func_01B02198(void)
     func_01B08CA0(d, 1, 0, 0.0f, 0.3f);
     d->f0C = 0.0f;
     d->f1C = 1.0f;
-    func_01B057A0(D_01B09558, &s->sub980);
+    particle_mgr_free(D_01B09558, &s->sub980);
     s->sub130.trans.f[1] = s->vecC10[1];
     s->sub000.trans.f[1] = s->vecC10[1];
-    func_01B04828(buf);
+    effect_get_saved_back_color(buf);
     yiSetBackColor(buf);
 }
 
@@ -107,7 +107,7 @@ void func_01B02230(P8Task *task)
     if (m == 0) {
         return;
     }
-    func_01B05330(D_01B09558, m, 1, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B09558, m, 1, 0, 0, 0, 0.01f);
     copy_vec(s->vecC10, m->trans.f);
     m->rot.v.y = s->fE08;
 
@@ -115,7 +115,7 @@ void func_01B02230(P8Task *task)
     if (m == 0) {
         return;
     }
-    func_01B05330(D_01B09558, m, 0, 0, 0, 0, 0.02f);
+    particle_mgr_start(D_01B09558, m, 0, 0, 0, 0, 0.02f);
     copy_vec(s->vecC10, m->trans.f);
     m->rot.v.y = s->fE08;
 }
@@ -126,9 +126,9 @@ void func_01B02320(void)
     P8Task *t;
 
     s->wE14 = 1;
-    t = func_01B04FD0(func_01B02230);
+    t = effect_task_alloc(func_01B02230);
     t->group = 1;
-    func_01B05198(t);
+    effect_task_enqueue(t);
     s->taskE00 = t;
 }
 
@@ -137,7 +137,7 @@ void func_01B02380(void)
     Ovl09632State_20a8 *s = D_01B096A0;
 
     if (s->taskE00 != 0) {
-        func_01B05050(s->taskE00);
+        effect_task_free(s->taskE00);
         s->taskE00 = 0;
     }
 }
@@ -146,17 +146,17 @@ void func_01B023C0(void)
 {
     Ovl09632State_20a8 *s = D_01B096A0;
 
-    func_01B03C80(1, s->subB10);
+    effect_target_set_org_mtx(1, s->subB10);
     copy_vec(s->vecBD0, s->vecBF0);
     copy_vec(s->vecBE0, s->vecC00);
-    func_01B04200(1, s->subB10, s->vecBF0);
+    effect_target_make_scale_rot_mtx(1, s->subB10, s->vecBF0);
     s->vecC00[1] -= 5.0f;
-    func_01B03748(1, 0);
+    effect_target_set_hide_effect(1, 0);
 }
 
 void func_01B02448(void)
 {
-    void *p = func_01B02858(1);
+    void *p = effect_target_get_handle(1);
 
     Ch_TextureSetImageBase(p, -1, 0x3540);
     Ch_TextureSetClutBase(p, -1, 0x3BD0);
@@ -178,5 +178,5 @@ void func_01B024A8(void)
     v1[1] = 0.0f;
     v1[2] = -10.0f;
     v1[3] = 1.0f;
-    func_01B06168(v0, s->vecBE0, v1);
+    vec3_add_rotated_offset(v0, s->vecBE0, v1);
 }

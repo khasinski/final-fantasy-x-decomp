@@ -16,17 +16,17 @@ extern int D_01B08D58;
 extern int D_01B08E1C;
 extern Ovl09493Work_0f90 *D_01B08E28;
 
-extern int func_01B024A8(int);
-extern float func_01B025D0(int);
-extern void func_01B026F8(int, void *, int);
+extern int effect_target_get_chr_id(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 
 void ovl_09493_0f90(void)
 {
     Ovl09493Work_0f90 *s0 = D_01B08E28;
 
-    func_01B026F8(-1, s0->fF70, 0);
-    s0->f5710 = func_01B025D0(-1);
-    s0->w572C = MsGetDamageLimit(D_01B08D58, func_01B024A8(0));
+    effect_target_get_pos(-1, s0->fF70, 0);
+    s0->f5710 = effect_target_get_yaw(-1);
+    s0->w572C = MsGetDamageLimit(D_01B08D58, effect_target_get_chr_id(0));
     s0->w5728 = -1;
     s0->w5730 = 0;
     D_01B08E1C = 1;

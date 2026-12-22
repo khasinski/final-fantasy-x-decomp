@@ -8,14 +8,14 @@ extern ShapeDrawWork D_01B007A0;
 extern u8 D_01B05B60[];
 extern void sceVu0InterVectorXYZ(void *, const void *, const void *, float);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
-extern float func_01B04BF0(float, float, float, float);
-extern float func_01B04C80(float, float, float, float, float, float);
-extern void func_01B04E38(float out[3], float from[3], float to[3]);
-extern void func_01B05060(Matrix transform, float rotation[3]);
-extern void func_01B02EB8(void *, void *);
+extern float bezier_eval_quad(float, float, float, float);
+extern float curve_blend_5pt(float, float, float, float, float, float);
+extern void vec3_dir_to_pitch_yaw(float out[3], float from[3], float to[3]);
+extern void mtx_rot_zxy(Matrix transform, float rotation[3]);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void func_01B05730(AnimatedTrail *, EffectVec *, EffectVec *);
-extern void func_01B03A88(void *, void *), func_01B03E28(void *);
-extern int func_01B038E8(void *);
+extern void effect_vec_copy(void *, void *), effect_task_free(void *);
+extern int effect_sound_seq_update(void *);
 
 static __inline__ void addPosition(float *out, float *left, float *right)
 {
@@ -41,18 +41,18 @@ void func_01B00F30(void *task)
     t = beam->timer ? (float)beam->timer / 20.0f : 0.0f;
     sceVu0InterVectorXYZ(center, beam->start, beam->end, t);
     seg = beam->segments;
-    center[1] -= func_01B04BF0(0, 30, 0, t);
+    center[1] -= bezier_eval_quad(0, 30, 0, t);
     next = (float)(beam->timer + 1) / 20.0f;
     sceVu0InterVectorXYZ(offset, beam->start, beam->end, next);
-    offset[1] -= func_01B04BF0(0, 30, 0, next);
-    func_01B04E38(direction, offset, center);
+    offset[1] -= bezier_eval_quad(0, 30, 0, next);
+    vec3_dir_to_pitch_yaw(direction, offset, center);
     sceVu0UnitMatrix(basis);
-    func_01B05060(basis, direction);
+    mtx_rot_zxy(basis, direction);
     offset[0] = 0;
-    offset[1] = func_01B04C80(0, 3, 8, 25, 0, t);
+    offset[1] = curve_blend_5pt(0, 3, 8, 25, 0, t);
     offset[2] = 0;
     offset[3] = 1;
-    func_01B02EB8(view, projection);
+    effect_copy_screen_camera_mtx(view, projection);
     sceVu0UnitMatrix(scale);
     scale[0][0] = scale[1][1] = scale[2][2] = 0.05f;
 
@@ -104,15 +104,15 @@ void func_01B00F30(void *task)
         /* DEBT(FAKE): Two extra uses of the Z-axis address around the sequence-state copy raise its allocation
          * priority above the hoisted Y-axis address, so the Z axis keeps $fp and the Y axis is spilled. */
         __asm__("" : : "r"(z_axis));
-        func_01B03A88(D_01B05B60, position);
+        effect_vec_copy(D_01B05B60, position);
         __asm__("" : : "m"(D_01B05B60[0]));
-        func_01B038E8(D_01B05B60);
+        effect_sound_seq_update(D_01B05B60);
     } else if (seg->trail.steps > 0) {
         for (i = 0; i < 4; i++, seg++) {
             seg->trail.steps /= 2;
             func_01B05730(&seg->trail, (EffectVec *)scale, (EffectVec *)seg->position);
         }
     } else {
-        func_01B03E28(task);
+        effect_task_free(task);
     }
 }

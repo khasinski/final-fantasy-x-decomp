@@ -2,7 +2,7 @@
 
 /* F3 TU rank 209. */
 
-void func_01B03618(int on)
+void effect_set_map_color_mod(int on)
 {
     if (on == 1) {
         yiRenderEnable(4);

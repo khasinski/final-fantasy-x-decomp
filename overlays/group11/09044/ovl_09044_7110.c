@@ -26,7 +26,7 @@ typedef struct S7110A0 {
 
 void op_mul_m(void *mat, void *a1, void *a2);
 float op_random(float f);
-void func_01B06CA8(void *a0, float *a1, float *a2);
+void opus_dissolve_sparks_emit(void *a0, float *a1, float *a2);
 
 /* INLINE_ASM: Load the 4x4 projection matrix into VU0 ($vf24-$vf27) and transform all mesh
  * vertices from vsrc into vbuf.
@@ -65,7 +65,7 @@ void func_01B06CA8(void *a0, float *a1, float *a2);
         : "r"(mat), "r"(mesh), "r"(vsrc), "r"(vbuf) \
         : "$7", "$8", "$9", "$10", "memory")
 
-void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf)[4], float f12)
+void opus_tri_fade_pool_collect(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf)[4], float f12)
 {
     u_long128 mat[4];
     float vec1[4];
@@ -165,7 +165,7 @@ void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf
                                         vec2[0] = 0.0f;
                                         vec2[2] = 0.0f;
                                         vec2[1] = r2;
-                                        func_01B06CA8(a2, vec1, vec2);
+                                        opus_dissolve_sparks_emit(a2, vec1, vec2);
                                     }
                                 }
                             }

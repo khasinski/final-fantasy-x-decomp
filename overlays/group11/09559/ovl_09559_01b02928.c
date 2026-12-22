@@ -2,7 +2,7 @@
 #include "scene_camera.h"
 
 CameraTrack *func_01B03AA8(SceneCamera *, int);
-float func_01B01F28(float, float);
+float angle_unwrap_signed(float, float);
 
 void func_01B02928(SceneCamera *a0, int a1, CameraPoint *a2, int a3, int a4) {
     CameraTrack *t = func_01B03AA8(a0, a1);
@@ -58,7 +58,7 @@ void func_01B02AE0(SceneCamera *a0, int a1, CameraPoint *a2, float *a3, int a4, 
 
 void func_01B02B98(SceneCamera *a0, float a1, float a2, int a3) {
     CameraRoll *s = &a0->rollTrack;
-    s->phase = func_01B01F28(a1, a2);
+    s->phase = angle_unwrap_signed(a1, a2);
     s->step = a1;
     s->end = a2;
     s->count = a3;

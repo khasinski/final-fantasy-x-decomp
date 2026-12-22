@@ -6,7 +6,7 @@
 extern u8 D_01B00598[];
 extern s32 D_01B093BC;
 
-extern void func_01B053D0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B08DB8(TargetTrack *, s32);
 
 void func_01B02780(void) {
@@ -18,13 +18,13 @@ void func_01B02780(void) {
     s32 i;
     P8Task *t;
 
-    func_01B05968(base->motionTask);
+    effect_task_free(base->motionTask);
     count = D_01B007C4;
 
     for (i = 0; i < count; i++, motion++) {
         s32 rnd;
         P8PObj *object;
-        func_01B03328(i, v, 3);
+        effect_target_get_pos(i, v, 3);
         motion->position[0] = v[0];
         motion->position[1] -= 200.0f;
         motion->position[2] = v[2];
@@ -34,7 +34,7 @@ void func_01B02780(void) {
         motion->scale[0] = 1.0f;
         motion->scale[1] = 1.0f;
         motion->scale[2] = 1.0f;
-        func_01B04B18(i, motion->matrix, motion->rotation);
+        effect_target_make_scale_rot_mtx(i, motion->matrix, motion->rotation);
 
         motion->matrix[3][0] = motion->position[0];
         motion->matrix[3][1] = motion->position[1];
@@ -54,29 +54,29 @@ void func_01B02780(void) {
         motion->frames = 30;
         motion->delay = rnd + 20;
 
-        if (func_01B03D00(i) == 1) {
+        if (effect_target_can_jump(i) == 1) {
             u8 *attachment;
             s32 flag;
             object = &base->impacts[i];
 
-            func_01B05C48(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, func_01B02750);
+            particle_mgr_start(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, func_01B02750);
             {
                 float *d = object->trans.f;
                 MMI_COPY_VEC_A3(d, v);
             }
             object->trans.v.y -= 1.0f;
             object->rot.v.y = base->targetYaw;
-            object->param.chr = func_01B030D8(i);
+            object->param.chr = effect_target_get_chr_id(i);
 
             attachment = base->attachments[i];
-            func_01B053D0(attachment, D_01B10250, D_01B00598);
+            effect_sound_seq_init(attachment, D_01B10250, D_01B00598);
             flag = D_01B093BC;
             object->attachment = attachment;
 
             if (flag != 0) {
                 float yaw;
                 object = &base->followers[i];
-                func_01B05C48(&D_01B092E0, object, 0.3f, 4, 20, 0, 0);
+                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 20, 0, 0);
                 yaw = base->targetYaw;
                 object->param.chr = i;
                 object->on_tick = func_01B02738;
@@ -93,23 +93,23 @@ void func_01B02780(void) {
             track->delay = rnd + 50;
             track->flags |= 3;
             track++;
-            func_01B04390(i, -1);
+            effect_target_set_shadow(i, -1);
         } else {
             object = &base->followers[i];
             if (D_01B093BC != 0) {
-                func_01B05C48(&D_01B092E0, object, 0.3f, 4, 0, 20, func_01B02750);
+                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 0, 20, func_01B02750);
             } else {
-                func_01B05C48(&D_01B092E0, object, 0.0f, 4, 0, 20, func_01B02750);
+                particle_mgr_start(&D_01B092E0, object, 0.0f, 4, 0, 20, func_01B02750);
             }
-            func_01B03328(i, object->trans.f, 4);
+            effect_target_get_pos(i, object->trans.f, 4);
             object->rot.v.y = base->targetYaw;
-            object->param.chr = func_01B030D8(i);
+            object->param.chr = effect_target_get_chr_id(i);
         }
     }
 
-    t = func_01B058E8(func_01B02460);
+    t = effect_task_alloc(func_01B02460);
     t->group = 1;
-    func_01B05AB0(t);
+    effect_task_enqueue(t);
     base->motionTask = t;
     func_01B09098(&base->effects[1], 20, 30, 0.5f, 1.0f);
 }

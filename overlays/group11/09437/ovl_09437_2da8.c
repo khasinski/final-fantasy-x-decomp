@@ -34,14 +34,14 @@ extern Work2DA8 *D_01B0A5F0;
 extern u8 D_01B0A508[];
 extern u8 D_01B02D88[];
 
-extern void func_01B06858(void *, void *);
-extern s32 func_01B04408(s32);
-extern void func_01B03AC8(s32, float *, s32);
-extern void func_01B07220(float *, float *, float *);
-extern void func_01B052B8(s32, void *, void *);
-extern void func_01B04D38(s32, void *);
-extern void func_01B063E8(void *, void *, float, s32, s32, s32, s32);
-extern void func_01B07118(float *, void *, void *);
+extern void particle_mgr_free(void *, void *);
+extern s32 effect_target_is_flying(s32);
+extern void effect_target_get_pos(s32, float *, s32);
+extern void vec3_add_rotated_offset(float *, float *, float *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern void effect_target_set_org_mtx(s32, void *);
+extern void particle_mgr_start(void *, void *, float, s32, s32, s32, s32);
+extern void vec3_dir_to_pitch_yaw(float *, void *, void *);
 
 static inline void copy_vec(float *dst, float *src)
 {
@@ -56,12 +56,12 @@ void func_01B02DA8(void)
     Work2DA8 *w = D_01B0A5F0;
     Sub130 *sub;
 
-    func_01B06858(D_01B0A508, w->f5F0);
-    if (func_01B04408(0) == 0) {
-        func_01B03AC8(0, sp0, 6);
+    particle_mgr_free(D_01B0A508, w->f5F0);
+    if (effect_target_is_flying(0) == 0) {
+        effect_target_get_pos(0, sp0, 6);
         sp0[1] -= 0.5f;
     } else {
-        func_01B03AC8(0, sp0, 4);
+        effect_target_get_pos(0, sp0, 4);
     }
 
     copy_vec(w->f1C40, sp0);
@@ -74,22 +74,22 @@ void func_01B02DA8(void)
     sp20[1] = -25.0f;
     sp20[2] = 80.0f;
     sp20[3] = 1.0f;
-    func_01B07220(sp10, sp0, sp20);
+    vec3_add_rotated_offset(sp10, sp0, sp20);
 
     copy_vec(w->f1C30, sp0);
     w->f1BF0[0] = 0.0f;
     w->f1BF0[1] = w->f1F10;
     w->f1BF0[2] = 0.0f;
     w->f1BF0[3] = 0.0f;
-    func_01B052B8(1, w->f1BB0, w->f1BF0);
+    effect_target_make_scale_rot_mtx(1, w->f1BB0, w->f1BF0);
 
     copy_vec(w->f1BE0, sp0);
     copy_vec(w->f1C00, sp0);
-    func_01B04D38(1, w->f1BB0);
+    effect_target_set_org_mtx(1, w->f1BB0);
 
     sub = &w->f130;
-    func_01B063E8(D_01B0A508, sub, 0.04f, 1, 0, 0, 0);
-    func_01B07118(sp10, w->f1C30, w->f1C40);
+    particle_mgr_start(D_01B0A508, sub, 0.04f, 1, 0, 0, 0);
+    vec3_dir_to_pitch_yaw(sp10, w->f1C30, w->f1C40);
 
     sub->rot[0] = sp10[0];
     sub->rot[1] = sp10[1];

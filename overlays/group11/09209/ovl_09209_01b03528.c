@@ -2,7 +2,7 @@
 #include "common.h"
 #include "externs.h"
 
-extern s32 func_01B07648(void *, void *, s32, s32, s32, s32, float);
+extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B0ACF8(void *, s32);
 extern void func_01B0B788(void *, s32);
 
@@ -20,16 +20,16 @@ void ovl_09209_01b03528(void)
     u8 *s2 = s0 + 0x9E0;
     u8 *s3;
 
-    func_01B07AB8(s1, s0 + 0x260);
+    particle_mgr_free(s1, s0 + 0x260);
     s3 = s0 + 0x390;
-    func_01B07648(s1, s3, 3, 0, 0, 0, 0.13f);
+    particle_mgr_start(s1, s3, 3, 0, 0, 0, 0.13f);
     copy_vec128(s0 + 0x460, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x6278);
     *(float *)(s3 + 0xD4) -= 15.0f;
     *(float *)(s3 + 0xE8) = -5.0f;
 
     s3 = s0 + 0x5F0;
-    func_01B07648(s1, s3, 5, 0, 0, 0, 0.08f);
+    particle_mgr_start(s1, s3, 5, 0, 0, 0, 0.08f);
     copy_vec128(s0 + 0x6C0, s2);
     {
         s32 idx = *(s32 *)(s0 + 0x62AC);

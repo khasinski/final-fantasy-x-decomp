@@ -19,18 +19,18 @@ extern u8 D_01B086E8[];
 extern Obj9517_2 *D_01B087B0;
 extern void func_01B01920(P8Task *);
 
-extern void func_01B04D10(void *, void *, int, int, int, int, float);
-extern void func_01B023F0(int, void *, int);
-extern float func_01B022C8(int);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void func_01B08368(void *, int, float *, int);
 extern void func_01B08338(void *, int, float *, int);
 extern void func_01B07EC8(void *, int, int, float, float);
-extern P8Task *func_01B049B0(P8TaskFn);
-extern void func_01B04B78(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B07D10(void *, int);
 extern void Sg_FadeOutW(int);
-extern void func_01B03750(int, int);
-extern void func_01B051E0(void *);
+extern void effect_apply_damage(int, int);
+extern void particle_mgr_free_all(void *);
 
 static inline void set_vec3(float *v, float x, float y, float z)
 {
@@ -53,10 +53,10 @@ void func_01B01E40(void)
     Obj9517_2 *s1 = D_01B087B0;
     void *s0 = s1->sub390;
 
-    func_01B04D10(D_01B086E8, s1, 0, 0, 0, 0, 0.15f);
+    particle_mgr_start(D_01B086E8, s1, 0, 0, 0, 0, 0.15f);
     zero = 0.0f;
-    func_01B023F0(-1, &s1->fD0, 0);
-    s1->fC4 = func_01B022C8(-1);
+    effect_target_get_pos(-1, &s1->fD0, 0);
+    s1->fC4 = effect_target_get_yaw(-1);
     s1->fE8 = -50.0f;
 
     v3[2] = zero;
@@ -80,7 +80,7 @@ void func_01B01E40(void)
     func_01B08368(s0, 2, v3, 100);
 
     func_01B07EC8(s1->sub310, 60, 0, 1.0f, 0.5f);
-    func_01B04B78(func_01B049B0(func_01B01920));
+    effect_task_enqueue(effect_task_alloc(func_01B01920));
 }
 
 void func_01B01FB0(void)
@@ -108,6 +108,6 @@ void func_01B02000(void)
 
 void func_01B02008(void)
 {
-    func_01B03750(-5, 0);
-    func_01B051E0(D_01B086E8);
+    effect_apply_damage(-5, 0);
+    particle_mgr_free_all(D_01B086E8);
 }

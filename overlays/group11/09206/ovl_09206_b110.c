@@ -5,7 +5,7 @@ EffectCamera *func_01B09BE8(int id);
 void func_01B0A070(EffectCamera *slot, int samples1, int samples0, float amplitude1, float amplitude0);
 void func_01B0A090(EffectCamera *slot);
 void Sg_SetFocus(u32 a, u32 b);
-void func_01B060B8(s32 a);
+void effect_target_bindeff_on(s32 a);
 
 EffectScriptWord *func_01B0B110(EffectScript *vm, EffectScriptWord *pc)
 {
@@ -30,6 +30,6 @@ EffectScriptWord *func_01B0B1C0(EffectScript *vm, EffectScriptWord *pc)
 
 EffectScriptWord *func_01B0B1F0(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B060B8(pc->signedHalf[1]);
+    effect_target_bindeff_on(pc->signedHalf[1]);
     return pc + 1;
 }

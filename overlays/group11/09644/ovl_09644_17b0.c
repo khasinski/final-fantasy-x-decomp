@@ -16,9 +16,9 @@ typedef struct {
 
 extern Ovl09644Work_17b0 *D_01B08A90;
 
-extern void func_01B02B38(int, int);
-extern void func_01B03070(int, void *);
-extern void func_01B035F0(int, void *, void *);
+extern void effect_target_set_hide_effect(int, int);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 
 void ovl_09644_17b0(void)
 {
@@ -26,7 +26,7 @@ void ovl_09644_17b0(void)
     void *s1 = s0->fB90;
     u_long128 *pCB0;
 
-    func_01B03070(2, s1);
+    effect_target_set_org_mtx(2, s1);
     pCB0 = &s0->vCB0;
     {
         u_long128 *src = &s0->vC70;
@@ -37,7 +37,7 @@ void ovl_09644_17b0(void)
         u_long128 *src = &s0->vC80;
         MMI_COPY_VEC_A3(dst, src);
     }
-    func_01B035F0(2, s1, pCB0);
+    effect_target_make_scale_rot_mtx(2, s1, pCB0);
     s0->fCC4 -= 5.0f;
-    func_01B02B38(2, 0);
+    effect_target_set_hide_effect(2, 0);
 }

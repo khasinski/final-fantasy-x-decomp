@@ -15,7 +15,7 @@ static inline void copy_vec(void *dst, void *src)
 extern int MsGetChrDir(s32, void *);
 extern ShapeParticle *func_01B05DB0(void);
 extern BounceParticle *func_01B061F8(void);
-extern void func_01B056A8(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09295_1130(P8CharacterPath *arg)
 {
@@ -51,8 +51,8 @@ void ovl_09295_1130(P8CharacterPath *arg)
         v20[1] = 0.0f;
         v20[2] = op_random(5.0f);
         copy_vec(v10, v00);
-        func_01B05118(v30, v10, v20);
-        func_01B056A8(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 0));
+        vec3_add_rotated_offset(v30, v10, v20);
+        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 0));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];
@@ -78,8 +78,8 @@ void ovl_09295_1130(P8CharacterPath *arg)
         v20[1] = 0.0f;
         v20[2] = op_random(5.0f) - 10.0f;
         copy_vec(v10, v00);
-        func_01B05118(v30, v10, v20);
-        func_01B056A8(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 1));
+        vec3_add_rotated_offset(v30, v10, v20);
+        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 1));
         p->pos.x = v10[0];
         p->update = 0;
         p->pos.y = v00[1] - 4.0f;
@@ -113,8 +113,8 @@ void ovl_09295_1130(P8CharacterPath *arg)
         v20[1] = 0.0f;
         v20[2] = op_random(5.0f) - 10.0f;
         copy_vec(v10, v00);
-        func_01B05118(v30, v10, v20);
-        func_01B056A8(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 2));
+        vec3_add_rotated_offset(v30, v10, v20);
+        shape_player_init(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 2));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];

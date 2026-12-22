@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern void func_01B03670(int);
-extern int func_01B036A0(int);
+extern void effect_chr_load_start(int);
+extern int effect_chr_load_poll(int);
 
 void func_01B00F00(void)
 {
-    func_01B03670(0x3013);
+    effect_chr_load_start(0x3013);
 }
 
 int func_01B00F08(void)
 {
-    return func_01B036A0(0x3013) == 1;
+    return effect_chr_load_poll(0x3013) == 1;
 }

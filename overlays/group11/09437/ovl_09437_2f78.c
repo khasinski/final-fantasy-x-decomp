@@ -21,9 +21,9 @@ typedef struct {
 extern Work2D40_09437_2f78 *D_01B0A310;
 extern u8 D_01B0A228[];
 
-extern void func_01B063E8(void *, void *, float, int, int, int, void *);
-extern ShapeAnimation **func_01B06978(void *, int);
-extern void func_01B077B0(ShapePlayer *, ShapeAnimation *);
+extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B09F20(void);
 extern Ctx2D40_09437_2f78 *func_01B0A470(void);
 
@@ -41,7 +41,7 @@ void func_01B02F78(void)
         Ctx2D40_09437_2f78 *s1 = func_01B0A470();
         if (s1 != 0) {
             float s = (op_random(0.2f) + 1.0f) * 0.02f;
-            func_01B063E8(D_01B0A228, s1, s, 11, 0, 0, 0);
+            particle_mgr_start(D_01B0A228, s1, s, 11, 0, 0, 0);
             copy_vec(s1->pos, s0->vec1C00);
             s1->rot[0] = s0->vec1C50[0];
             s1->rot[1] = s0->vec1C50[1];
@@ -55,7 +55,7 @@ void func_01B02F78(void)
         if (p == 0) {
             return;
         }
-        func_01B077B0(&p->animation, *func_01B06978(D_01B0A228, 7));
+        shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0A228, 7));
         copy_vec(p->pos, s0->vec1C00);
         p->pos[0] += op_random(4.0f);
         p->pos[1] += op_random(4.0f);

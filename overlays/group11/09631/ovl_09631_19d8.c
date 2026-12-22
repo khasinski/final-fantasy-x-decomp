@@ -1,9 +1,9 @@
 #define SCENE D_01B0A1E0
 #define MODEL D_01B0A1E4
-#define GET_CHARACTER func_01B03790
-#define SET_RANGE func_01B052D8
-#define GET_MATRICES func_01B05018
-#define INIT_RESOURCE func_01B07630
+#define GET_CHARACTER effect_target_get_handle
+#define SET_RANGE effect_target_set_texture_base
+#define GET_MATRICES effect_copy_screen_camera_mtx
+#define INIT_RESOURCE shape_player_init
 #define UPDATE_COLOR func_01B019D8
 #define BUILD_MODEL func_01B01A70
 #define DRAW_MODEL func_01B01AE0

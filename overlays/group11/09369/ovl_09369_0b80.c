@@ -31,11 +31,11 @@ extern unsigned char *g_ovl_ptr_62d4;
 extern unsigned char g_ovl_res[];
 
 extern void fn_ovl_0d18(void);
-extern void fn_ovl_10c8(int);
-extern void fn_ovl_3248(int);
-extern Ovl09369Task *fn_ovl_39d8(void (*)(void));
-extern void fn_ovl_3ba0(Ovl09369Task *);
-extern void fn_ovl_3c60(P8PppMgr *, void *, void *, int);
+extern void effect_targets_init_field(int);
+extern void effect_set_map_color_mod(int);
+extern Ovl09369Task *effect_task_alloc(void (*)(void));
+extern void effect_task_enqueue(Ovl09369Task *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void fn_ovl_5278(Ovl09369Fade *, float, float, int, int);
 
 int ovl_09369_0b80(void) {
@@ -49,11 +49,11 @@ int ovl_09369_0b80(void) {
     g_ovl_ptr_62d4 = p + 0x80000;
     g_ovl_cfg[0] = 20;
     g_ovl_cfg[1] = 0;
-    fn_ovl_10c8(g_ovl_5620);
+    effect_targets_init_field(g_ovl_5620);
 
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3c60(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x80000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x80000);
 
     f = g_ovl_fades;
     fn_ovl_5278(f, 1.0f, 0.5f, 64, 0);
@@ -79,10 +79,10 @@ int ovl_09369_0b80(void) {
     f->r1 = 128;
     f->w34 = 1;
 
-    fn_ovl_3248(1);
-    t = fn_ovl_39d8(fn_ovl_0d18);
+    effect_set_map_color_mod(1);
+    t = effect_task_alloc(fn_ovl_0d18);
     t->w14 = 64;
     t->b18 = 2;
-    fn_ovl_3ba0(t);
+    effect_task_enqueue(t);
     return 0;
 }

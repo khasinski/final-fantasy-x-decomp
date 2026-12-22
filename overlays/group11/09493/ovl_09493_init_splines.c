@@ -6,12 +6,12 @@
 #define INIT_SPLINES func_01B018F0
 #define WORK D_01B08E28
 #define RESOURCES D_01B08D60
-#define GET_RESOURCE func_01B055A8
-#define GET_ANGLES func_01B05D48
+#define GET_RESOURCE particle_mgr_get_shape_anim
+#define GET_ANGLES vec3_dir_to_pitch_yaw
 #define INIT_RENDER func_01B065C0
 #define UPDATE_SPLINES func_01B01608
-#define QUEUE_UPDATE func_01B04E80
-#define CREATE_UPDATE func_01B04CB8
+#define QUEUE_UPDATE effect_task_enqueue
+#define CREATE_UPDATE effect_task_alloc
 #define INIT_TRACK func_01B08B18
 #define OFFSET_VECTOR offset
 #define ROTATED_VECTOR rotated

@@ -19,14 +19,14 @@ extern int g_55fc;
 extern P8Motion g_55c8;
 extern const P8MotCmd g_508[];
 
-extern void ovl_3cc8(void *, void *, void *, int);
-extern float ovl_17f0(int);
-extern void ovl_4bd8(void *, void *, void *);
-extern float ovl_4c78(void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern float effect_target_get_width(int);
+extern void vec3_add_rotated_offset(void *, void *, void *);
+extern float vec3_distance(void *, void *);
 extern void ovl_5128(void *, int, void *, int, float, float, float);
-extern void ovl_2e68(int, P8Motion *, const P8MotCmd *);
-extern P8Task *ovl_3a40(P8TaskFn);
-extern void ovl_3c08(P8Task *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void ovl_0b20(P8Task *);
 
 int ovl_09111_0958(void)
@@ -44,18 +44,18 @@ int ovl_09111_0958(void)
     g_5bc4 = heap + 0x40000;
     g_5bc0 = heap;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
-    ovl_3cc8(mgr, g_hdr_40, g_5bc0, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, g_5bc0, 0x40000);
 
-    ovl_1480(-1, v0, 0);
-    ovl_1480(0, v1, 0);
-    ovl_4ad0(v2, v0, v1);
+    effect_target_get_pos(-1, v0, 0);
+    effect_target_get_pos(0, v1, 0);
+    vec3_dir_to_pitch_yaw(v2, v0, v1);
     v2[0] = 0.0f;
     v3[0] = 0.0f;
     v3[1] = 0.0f;
-    v3[2] = ovl_17f0(0) + 12.0f;
-    ovl_4bd8(v2, v1, v3);
+    v3[2] = effect_target_get_width(0) + 12.0f;
+    vec3_add_rotated_offset(v2, v1, v3);
 
-    dist = (int)(ovl_4c78(v0, v1) * 0.5f);
+    dist = (int)(vec3_distance(v0, v1) * 0.5f);
     {
         int idx = ovl_0d20();
         t = g_400[idx];
@@ -70,7 +70,7 @@ int ovl_09111_0958(void)
     }
     g_55fc = 1;
     g_57e0 = 0;
-    ovl_2e68(-1, &g_55c8, g_508);
-    ovl_3c08(ovl_3a40(ovl_0b20));
+    effect_motion_seq_init(-1, &g_55c8, g_508);
+    effect_task_enqueue(effect_task_alloc(ovl_0b20));
     return 0;
 }

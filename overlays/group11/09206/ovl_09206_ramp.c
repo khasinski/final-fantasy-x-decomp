@@ -5,7 +5,7 @@
 #define PI 3.1415927f
 #define TWO_PI 6.2831855f
 
-float func_01B08F88(float *tbl, int n, int stride, float x);
+float angle_table_sample_smooth(float *tbl, int n, int stride, float x);
 
 void func_01B0A670(EffectRamp *r, float *out)
 {
@@ -31,7 +31,7 @@ void func_01B0A728(EffectRamp *r, float *out)
 
     if (--r->left != 0) {
         r->a += r->b;
-        *out = func_01B08F88(tbl, r->len, 1, r->a);
+        *out = angle_table_sample_smooth(tbl, r->len, 1, r->a);
     } else {
         r->type = 0;
         tbl += r->len - 1;

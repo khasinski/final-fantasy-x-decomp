@@ -8,23 +8,23 @@
 #define V6_RT0_SLOTS D_01B0AA10
 #define V6_RT0_HEAP D_01B0CA10
 
-#define V6_RT0_FN_INIT func_01B009B8
-#define V6_RT0_FN_SHUTDOWN func_01B00AE0
+#define V6_RT0_FN_INIT opus_ovl_init
+#define V6_RT0_FN_SHUTDOWN opus_ovl_shutdown
 #define V6_RT0_FN_NOOP1 func_01B00B30
-#define V6_RT0_FN_STEP func_01B00B38
-#define V6_RT0_FN_DRAW func_01B00BE8
+#define V6_RT0_FN_STEP opus_ovl_run_before
+#define V6_RT0_FN_DRAW opus_ovl_run_after
 #define V6_RT0_FN_NOOP2 func_01B00CE8
-#define V6_RT0_FN_POST func_01B00CF0
-#define V6_RT0_FN_START func_01B00D58
-#define V6_RT0_FN_RUN func_01B00EF0
-#define V6_RT0_FN_PUSH func_01B00F90
-#define V6_RT0_FN_POP func_01B00FD0
-#define V6_RT0_FN_RESET func_01B01010
-#define V6_RT0_FN_STOP func_01B010D0
-#define V6_RT0_FN_UNLOAD func_01B01148
-#define V6_RT0_FN_INIT_HEAP func_01B011F0
-#define V6_RT0_FN_BIND func_01B01258
+#define V6_RT0_FN_POST opus_ovl_run_post
+#define V6_RT0_FN_START opus_ovl_part_start
+#define V6_RT0_FN_RUN opus_ovl_part_run
+#define V6_RT0_FN_PUSH opus_ovl_part_push_cfgs
+#define V6_RT0_FN_POP opus_ovl_part_pop_cfgs
+#define V6_RT0_FN_RESET opus_ovl_part_reset_all
+#define V6_RT0_FN_STOP opus_ovl_part_free
+#define V6_RT0_FN_UNLOAD opus_ovl_part_unload_oef2
+#define V6_RT0_FN_INIT_HEAP opus_ovl_part_init_heap
+#define V6_RT0_FN_BIND opus_ovl_part_bind_data
 #define V6_RT0_FN_NOOP3 func_01B01370
-#define V6_RT0_FN_FIND_CFG func_01B01378
+#define V6_RT0_FN_FIND_CFG opus_ovl_part_find_cfg
 
 #include "../../v6_runtime0.inc.c"

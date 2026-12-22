@@ -22,27 +22,27 @@ extern EffectScriptWord g_568[];
 extern float g_630[];
 extern float g_648[];
 
-extern void ovl_3d90(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void ovl_6e68(P8CharacterPath *, int, void *, int, float, float, float);
-extern void ovl_2f30(int, P8Motion *, const P8MotCmd *);
-extern void ovl_20c0(int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern void effect_target_bindeff_off(int);
 extern void ovl_51f0(int);
 extern void ovl_54d8(int);
 extern EffectCamera *ovl_5520(int);
 extern void ovl_6d48(EffectScript *, EffectScriptWord *);
-extern P8Task *ovl_3b08(P8TaskFn);
-extern void ovl_3cd0(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern int ovl_6d68(EffectScript *);
-extern int ovl_3f48(P8PppMgr *, void *);
-extern void ovl_3288(P8Motion *, int);
-extern void ovl_22b0(int, int);
+extern int particle_mgr_update(P8PppMgr *, void *);
+extern void effect_motion_seq_end(P8Motion *, int);
+extern void effect_target_set_visible_appear(int, int);
 extern void ovl_5330(void);
-extern void ovl_0b48(P8Task *);
-extern P8PObj *ovl_3e68(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void ovl_1548(int, void *, int);
-extern float ovl_1420(int);
-extern void ovl_2040(int, int);
-extern int ovl_1390(int);
+extern void effect_task_terminate_after_delay(P8Task *);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_set_gravity(int, int);
+extern int effect_target_get_handle(int);
 extern void Ch_EnMapID(int, int);
 extern void ovl_5638(EffectCamera *, int, float *, int, int);
 extern void ovl_7190(ParticleShake *, int);
@@ -59,15 +59,15 @@ int ovl_09297_0b68(void)
     g_7cf4 = heap + 0x40000;
     g_7cf0 = heap;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
-    ovl_3d90(mgr, g_hdr_40, g_7cf0, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, g_7cf0, 0x40000);
 
     pos[0] = -194.0f;
     pos[1] = 0.0f;
     pos[2] = 60.0f;
     pos[3] = 1.0f;
     ovl_6e68(&g_7440, -1, pos, 28, 0.7f, 1.3f, 0.99f);
-    ovl_2f30(-1, &g_7440.motion, g_5e0);
-    ovl_20c0(-1);
+    effect_motion_seq_init(-1, &g_7440.motion, g_5e0);
+    effect_target_bindeff_off(-1);
     ovl_51f0(1);
     ovl_54d8(0);
 
@@ -80,20 +80,20 @@ int ovl_09297_0b68(void)
     cam->ref0.z = 64.0f;
 
     ovl_6d48(&g_7530, g_568);
-    ovl_3cd0(ovl_3b08(ovl_09297_0cf8));
+    effect_task_enqueue(effect_task_alloc(ovl_09297_0cf8));
     return 0;
 }
 
 void ovl_09297_0cf8(P8Task *task)
 {
     int a = ovl_6d68(&g_7530);
-    int b = ovl_3f48(&g_7590, g_7cf4);
+    int b = particle_mgr_update(&g_7590, g_7cf4);
 
     if (b == 1 && a == 1) {
-        ovl_3288(&g_7440.motion, 1);
-        ovl_22b0(-1, 0);
+        effect_motion_seq_end(&g_7440.motion, 1);
+        effect_target_set_visible_appear(-1, 0);
         ovl_5330();
-        SetTaskCountdown(task, 3, ovl_0b48);
+        SetTaskCountdown(task, 3, effect_task_terminate_after_delay);
     }
 }
 
@@ -102,33 +102,33 @@ void ovl_09297_0d98(void)
     P8PObj *obj;
 
     obj = &g_objs[2];
-    ovl_3e68(&g_7590, obj, 2, 0, 0, 0, 0.48f);
-    ovl_1548(-1, obj->trans.f, 2);
-    obj->rot.v.y = ovl_1420(-1);
+    particle_mgr_start(&g_7590, obj, 2, 0, 0, 0, 0.48f);
+    effect_target_get_pos(-1, obj->trans.f, 2);
+    obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] -= 8.0f;
     obj->offset.v.x = -20.0f;
     obj->offset.v.z = 20.0f;
 
     obj = &g_objs[0];
-    ovl_3e68(&g_7590, obj, 0, 0x30, 0, 0, 0.8f);
-    ovl_1548(-1, obj->trans.f, 1);
-    obj->rot.v.y = ovl_1420(-1);
+    particle_mgr_start(&g_7590, obj, 0, 0x30, 0, 0, 0.8f);
+    effect_target_get_pos(-1, obj->trans.f, 1);
+    obj->rot.v.y = effect_target_get_yaw(-1);
     obj->trans.f[1] += 5.0f;
     obj->offset.v.z = 20.0f;
 
     obj = &g_objs[4];
-    ovl_3e68(&g_7590, obj, 4, 0x30, 0, 0, 0.6f);
-    ovl_1548(-1, obj->trans.f, 1);
-    obj->rot.v.y = ovl_1420(-1);
+    particle_mgr_start(&g_7590, obj, 4, 0x30, 0, 0, 0.6f);
+    effect_target_get_pos(-1, obj->trans.f, 1);
+    obj->rot.v.y = effect_target_get_yaw(-1);
 
     obj = &g_objs[1];
-    ovl_3e68(&g_7590, obj, 1, 0x64, 0, 0, 0.6f);
+    particle_mgr_start(&g_7590, obj, 1, 0x64, 0, 0, 0.6f);
     obj->trans.f[0] = -194.0f;
     obj->trans.f[1] = 50.0f;
     obj->trans.f[2] = 60.0f;
 
     obj = &g_objs[5];
-    ovl_3e68(&g_7590, obj, 5, 0x8A, 0, 0, 0.5f);
+    particle_mgr_start(&g_7590, obj, 5, 0x8A, 0, 0, 0.5f);
     obj->trans.f[0] = -224.0f;
     obj->trans.f[1] = 30.0f;
     obj->trans.f[2] = 60.0f;
@@ -157,8 +157,8 @@ void ovl_09297_0f98(void)
     s->remaining = 50;
     s->increment = 0.02f;
     s->progress = 0.0f;
-    ovl_2040(-1, 0);
-    Ch_EnMapID(ovl_1390(-1), 0);
+    effect_target_set_gravity(-1, 0);
+    Ch_EnMapID(effect_target_get_handle(-1), 0);
 }
 
 void ovl_09297_1078(void)

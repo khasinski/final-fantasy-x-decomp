@@ -5,7 +5,7 @@
 extern unsigned char g_mgr[];
 extern void *g_ptr1;
 extern unsigned char g_res_data[];
-extern void ovl_get_pos(int, void *, int);
-extern float ovl_get_scale(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 
 #endif /* OVL_09491_EXTERNS_H */

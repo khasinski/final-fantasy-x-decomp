@@ -10,9 +10,9 @@ typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 
 extern u8 g_ovl_dat_04c8[];
 
-extern float fn_ovl_1bf0(int);
-extern void fn_ovl_3848(void *, void *, void *);
-extern void fn_ovl_4df0(void *, void *, void *);
+extern float effect_target_get_ground_y(int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void fn_ovl_5668(AnimatedTrail *, ShapeAnimation *, float *);
 
 void ovl_09178_0cb0(BeamWork *work)
@@ -27,13 +27,13 @@ void ovl_09178_0cb0(BeamWork *work)
     float dz;
     float fy;
 
-    fn_ovl_17a0(work->target, p0, 5);
-    fn_ovl_17a0(-1, p1, 5);
-    fn_ovl_40c0(&g_ovl_mgr, &work->projectile, 0, 0, 16, g_ovl_dat_4680, 0.06f);
+    effect_target_get_pos(work->target, p0, 5);
+    effect_target_get_pos(-1, p1, 5);
+    particle_mgr_start(&g_ovl_mgr, &work->projectile, 0, 0, 16, g_ovl_dat_4680, 0.06f);
     MMI_COPY_VEC_A3(work->projectile.trans.f, p0);
-    work->projectile.rot.v.y = fn_ovl_1678(0);
-    work->projectile.param.chr = fn_ovl_1550(work->target);
-    fn_ovl_3848(work->attachment, &g_ovl_res, g_ovl_dat_04c8);
+    work->projectile.rot.v.y = effect_target_get_yaw(0);
+    work->projectile.param.chr = effect_target_get_chr_id(work->target);
+    effect_sound_seq_init(work->attachment, &g_ovl_res, g_ovl_dat_04c8);
     work->projectile.attachment = work->attachment;
 
     dx = (p1[0] - p0[0]) / 3.0f;
@@ -45,7 +45,7 @@ void ovl_09178_0cb0(BeamWork *work)
     off[1] = op_random_p(20.0f);
     off[2] = 0.0f;
     off[3] = 1.0f;
-    fn_ovl_4df0(rot, p0, p1);
+    vec3_dir_to_pitch_yaw(rot, p0, p1);
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, rot[1]);
     sceVu0ApplyMatrix(off, mat, off);
@@ -56,7 +56,7 @@ void ovl_09178_0cb0(BeamWork *work)
         vp[1] = p0[1] + dy + off[1];
         vp[2] = p0[2] + dz + off[2];
         vp[3] = 1.0f;
-        fy = fn_ovl_1bf0(work->target);
+        fy = effect_target_get_ground_y(work->target);
         if (vp[1] > fy) {
             vp[1] = fy - 1.0f;
         }
@@ -74,7 +74,7 @@ void ovl_09178_0cb0(BeamWork *work)
     work->flightFrames = 12;
     work->flightDelay = 16;
     {
-        struct ShapeAnimation *animation = *fn_ovl_4650(&g_ovl_mgr, 4);
+        struct ShapeAnimation *animation = *particle_mgr_get_shape_anim(&g_ovl_mgr, 4);
         fn_ovl_5668(&work->trail, animation, p0);
     }
     work->trail.startColor.rgba[3] = 64;

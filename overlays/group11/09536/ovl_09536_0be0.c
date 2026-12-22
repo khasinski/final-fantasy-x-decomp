@@ -10,17 +10,17 @@ extern void *g_ovl_ptr_5c04;
 extern int g_ovl_w489c;
 extern Ovl09536ColorFade_0be0 *g_ovl_cfade_p;
 
-extern int fn_ovl_2ae0(P8Motion *);
-extern int fn_ovl_3a40(void *, void *);
-extern void fn_ovl_0890(P8Task *);
+extern int effect_motion_seq_update(P8Motion *);
+extern int particle_mgr_update(void *, void *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09536_0be0(P8Task *t)
 {
-    int r0 = fn_ovl_2ae0(&g_ovl_dat_4808);
-    int r1 = fn_ovl_3a40(g_ovl_mgr, g_ovl_ptr_5c04);
+    int r0 = effect_motion_seq_update(&g_ovl_dat_4808);
+    int r1 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_5c04);
 
     if (r1 == 1 && r0 == 1 && g_ovl_w489c <= 0 && (g_ovl_cfade_p->flags & 0x8000)) {
         t->arg.value = 3;
-        t->top->fn = fn_ovl_0890;
+        t->top->fn = effect_task_terminate_after_delay;
     }
 }

@@ -76,7 +76,7 @@ int func_01B01858(void)
         sceVu0RotMatrixX(m0, m0, e->ang[0]);
         sceVu0RotMatrixY(m0, m0, e->ang[1]);
         sceVu0ApplyMatrix(tmp, m0, e->off);
-        func_01B03B68(i, e, e->rot);
+        effect_target_make_scale_rot_mtx(i, e, e->rot);
         e->pos[0] = e->base[0] + tmp[0];
         e->pos[1] = e->base[1] + tmp[1];
         e->pos[2] = e->base[2] + tmp[2];

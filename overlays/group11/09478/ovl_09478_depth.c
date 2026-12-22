@@ -4,9 +4,9 @@
 extern u8 *D_01B102F0;
 extern struct { int unused; int count; } D_01B00EE8;
 
-extern void func_01B08D70(int, float *, int);
-extern float func_01B090E0(int);
-extern void func_01B0C4C8(float *, void *, float *);
+extern void effect_target_get_pos(int, float *, int);
+extern float effect_target_get_width(int);
+extern void vec3_add_rotated_offset(float *, void *, float *);
 
 /* Difference of world positions, preserving the first input's fourth lane. */
 #define DIFFERENCE(dst, left, right) \
@@ -24,11 +24,11 @@ void func_01B08448(void)
     sceVu0UnitMatrix(matrix);
     sceVu0RotMatrixY(matrix, matrix, -*(float *)(state + 0x1B08));
     for (i = 1; i < D_01B00EE8.count; i++) {
-        func_01B08D70(i, world, 0);
+        effect_target_get_pos(i, world, 0);
         DIFFERENCE(relative, world, state + 0xCA0);
         relative[3] = 1.0f;
         sceVu0ApplyMatrix(relative, matrix, relative);
-        relative[2] += func_01B090E0(i);
+        relative[2] += effect_target_get_width(i);
         if (relative[2] > displacement[2]) {
             displacement[2] = relative[2];
         }
@@ -43,9 +43,9 @@ void func_01B08448(void)
     displacement[2] += 20.0f;
     displacement[3] = 1.0f;
     MMI_COPY_VEC_A3_SRC_FIRST(state + 0xCB0, state + 0xCA0);
-    func_01B0C4C8(rotation, (float *)(state + 0xCB0), displacement);
+    vec3_add_rotated_offset(rotation, (float *)(state + 0xCB0), displacement);
     displacement[2] = 100.0f;
     MMI_COPY_VEC_A3_SRC_FIRST(state + 0xC70, state + 0xCB0);
-    func_01B0C4C8(rotation, (float *)(state + 0xC70), displacement);
+    vec3_add_rotated_offset(rotation, (float *)(state + 0xC70), displacement);
     MMI_COPY_VEC_A3_SRC_FIRST(state + 0xC90, state + 0xC70);
 }

@@ -1,7 +1,7 @@
 #include "ffx/dma_channel.h"
 #include "p4_overlay.h"
 
-void func_01B0A008(u_long64 *tex0, int alpha)
+void opus_scanline_sprites_draw_split(u_long64 *tex0, int alpha)
 {
     u_long64 *pkt;
     P4Sprite *verts;

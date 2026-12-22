@@ -29,7 +29,7 @@ typedef struct {
 
 extern Ovl09631Work_09631_2c88 *D_01B0A1E0;
 
-extern void func_01B05138(s32, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B01AE0(void);
 
 void func_01B02C88(void) {
@@ -39,7 +39,7 @@ void func_01B02C88(void) {
     w->fA84 -= w->fA94;
     wrap_angle(&w->vA40.y, w->fA84);
 
-    func_01B05138(-1, w->f980, &w->vA40);
+    effect_target_make_scale_rot_mtx(-1, w->f980, &w->vA40);
     w->vA50.y += 15.0f;
 
     {

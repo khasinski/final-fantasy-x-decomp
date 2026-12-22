@@ -2,7 +2,7 @@
 #include "p8_types.h"
 #include "ovl_resident.h"
 
-extern void fn_ovl_37a0(P8Task *);
+extern void effect_task_free(P8Task *);
 
 void ovl_09343_4e50(P8Task *t) {
     BlurTrack *b = t->arg.work;
@@ -18,7 +18,7 @@ void ovl_09343_4e50(P8Task *t) {
         }
         if ((b->flags & 1) == 0) {
             b->flags |= 0x8000;
-            fn_ovl_37a0(t);
+            effect_task_free(t);
         }
     } else {
         b->remaining--;

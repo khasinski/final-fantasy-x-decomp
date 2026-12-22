@@ -5,7 +5,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern void func_01B061E8(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
 void func_01B02B80(void) {
     SceneWork_09441 *s = D_01B093A8;
@@ -13,17 +13,17 @@ void func_01B02B80(void) {
     ColorTrack *p;
     float c04;
 
-    func_01B060B8(&D_01B092E0, &s->objects[0]);
+    particle_mgr_free(&D_01B092E0, &s->objects[0]);
     c04 = 0.04f;
 
     obj = &s->objects[1];
-    func_01B05C48(&D_01B092E0, obj, c04, 1, 0, 0, 0);
+    particle_mgr_start(&D_01B092E0, obj, c04, 1, 0, 0, 0);
     copy_vec(s->objects[1].trans.f, s->center);
     obj->rot.v.y = s->targetYaw;
     *(obj->trans.f + 1) -= 0.5f;
 
     obj = &s->objects[3];
-    func_01B05C48(&D_01B092E0, obj, c04, 3, 0, 0, func_01B061E8);
+    particle_mgr_start(&D_01B092E0, obj, c04, 3, 0, 0, effect_apply_damage_all);
     copy_vec(s->objects[3].trans.f, s->center);
     obj->rot.v.y = s->targetYaw;
     *(obj->trans.f + 1) -= 0.5f;

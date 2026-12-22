@@ -9,11 +9,11 @@ extern void *D_01B0C890;
 extern void *D_01B0C894;
 
 void fn_01b09be8(s32);
-void fn_01b08dd8(void *, void *);
-void fn_01b06c30(void *, void *);
-void fn_01b06e10(void *);
+void mtx_rot_zxy(void *, void *);
+void effect_copy_screen_camera_mtx(void *, void *);
+void effect_get_light_color_mtx(void *);
 void fn_01b02960(void);
-void *fn_01b053a8(s32);
+void *effect_target_get_handle(s32);
 void fn_01b02b30(void *, void *, void *, void *, void *, void *, s32, s32, s32);
 void fn_01b02a40(void);
 
@@ -42,31 +42,31 @@ void ovl_09206_4078(P8Task *task) {
 
     fn_01b09be8(0);
     sceVu0UnitMatrix(m_110);
-    fn_01b08dd8(m_110, work->mesh.rotation.vectors.overlay);
-    fn_01b06c30(m_10, m_50);
+    mtx_rot_zxy(m_110, work->mesh.rotation.vectors.overlay);
+    effect_copy_screen_camera_mtx(m_10, m_50);
 
     advance_mesh_blend(work);
     finalWeight = work->blend.finalWeight;
     overlayWeight = work->blend.overlayWeight;
-    fn_01b06e10(m_D0);
+    effect_get_light_color_mtx(m_D0);
     fn_01b02960();
 
-    s7 = fn_01b053a8(-1);
+    s7 = effect_target_get_handle(-1);
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
     Ch_TextureLoadImage(s7, -1);
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
-    fn_01b08dd8(m_90, work->poses[1].rotation.f);
+    mtx_rot_zxy(m_90, work->poses[1].rotation.f);
     fn_01b02b30(s7, D_01B0C890, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
 
-    s7 = fn_01b053a8(1);
+    s7 = effect_target_get_handle(1);
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
     Ch_TextureLoadImage(s7, -1);
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
-    fn_01b08dd8(m_90, work->poses[2].rotation.f);
+    mtx_rot_zxy(m_90, work->poses[2].rotation.f);
     fn_01b02b30(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
     fn_01b02b30(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
     fn_01b02a40();

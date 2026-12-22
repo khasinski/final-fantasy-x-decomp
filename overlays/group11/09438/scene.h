@@ -28,8 +28,8 @@ extern SceneWork_09438 *D_01B09058;
 extern P8PppMgr D_01B08F90;
 extern u8 *D_01B08FD4;
 
-P8Task *func_01B04D08(P8TaskFn);
-void func_01B04ED0(P8Task *);
-void func_01B04D88(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
+void effect_task_free(P8Task *);
 
 #endif

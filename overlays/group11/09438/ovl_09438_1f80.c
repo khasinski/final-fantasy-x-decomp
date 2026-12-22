@@ -11,20 +11,20 @@ extern u8 D_01B00440[];
 extern int D_01B09070;
 extern void D_01B01D98(P8Task *);
 
-void func_01B05068(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void func_01B047F0(void *a0, void *a1, void *a2);
-void func_01B03AA8(int a0, int a1);
-void func_01B034B0(int a0, int a1);
-void func_01B039B8(int a0, void *a1);
-float func_01B02620(int a0);
-void func_01B02748(int a0, void *a1, int a2);
-void func_01B05EA0(void *a0, void *a1, void *a2);
-void func_01B037B0(int a0, int a1);
+void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+void effect_sound_seq_init(void *a0, void *a1, void *a2);
+void effect_apply_damage(int a0, int a1);
+void effect_target_set_visible_appear(int a0, int a1);
+void effect_target_set_org_mtx(int a0, void *a1);
+float effect_target_get_yaw(int a0);
+void effect_target_get_pos(int a0, void *a1, int a2);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
+void effect_target_set_shadow(int a0, int a1);
 void func_01B08718(ColorTrack *a0, int a1);
-void func_01B02920(int a0, void *a1);
-void func_01B049F8(void *a0, int a1, int a2);
-float func_01B05BE0(float f0, float f1, float f2, float f3, float f4, float f5);
-void func_01B02878(int a0, void *a1);
+void effect_target_get_btl_pos(int a0, void *a1);
+void effect_vibrate_stream_play(void *a0, int a1, int a2);
+float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
+void effect_target_set_pos(int a0, void *a1);
 
 void func_01B01F80(void)
 {
@@ -33,7 +33,7 @@ void func_01B01F80(void)
     u8 *attachment;
     ColorTrack *color;
 
-    func_01B05068(&D_01B08F90, &w->object, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(&D_01B08F90, &w->object, 0, 0, 0, 0, 0.35f);
     {
         float *dst = w->object.trans.f;
         float *src = w->target;
@@ -50,21 +50,21 @@ void func_01B01F80(void)
     }
     w->object.rot.f[1] = ang;
     attachment = w->attachment;
-    func_01B047F0(attachment, D_01B0F660, D_01B00440);
+    effect_sound_seq_init(attachment, D_01B0F660, D_01B00440);
     w->object.attachment = attachment;
-    func_01B03AA8(-5, 0);
+    effect_apply_damage(-5, 0);
     if (D_01B09070 == 1) {
         float rot[4];
         float ofs[4];
         P8Task *t;
 
-        func_01B034B0(0, 1);
-        func_01B039B8(0, w->matrix);
+        effect_target_set_visible_appear(0, 1);
+        effect_target_set_org_mtx(0, w->matrix);
         w->rot[0] = 0.0f;
-        w->rot[1] = func_01B02620(0);
+        w->rot[1] = effect_target_get_yaw(0);
         w->rot[2] = 0.0f;
         w->rot[3] = 0.0f;
-        func_01B02748(0, w->pos, 0);
+        effect_target_get_pos(0, w->pos, 0);
         w->vel[0] = 0.0f;
         w->vel[1] = -4.0f;
         w->vel[2] = 0.0f;
@@ -77,16 +77,16 @@ void func_01B01F80(void)
         ofs[1] = 0.0f;
         ofs[2] = -10.0f;
         ofs[3] = 1.0f;
-        func_01B05EA0(rot, w->vel, ofs);
+        vec3_add_rotated_offset(rot, w->vel, ofs);
         w->acc[0] = w->vel[0] * 0.015f;
         w->acc[1] = 0.1f;
         w->acc[2] = w->vel[2] * 0.015f;
         w->acc[3] = 0.0f;
         w->flightFrames = 0x41;
-        func_01B037B0(0, 0);
-        t = func_01B04D08(D_01B01D98);
+        effect_target_set_shadow(0, 0);
+        t = effect_task_alloc(D_01B01D98);
         t->group = 1;
-        func_01B04ED0(t);
+        effect_task_enqueue(t);
     }
     color = &w->color;
     color->blend = 0x48;
@@ -101,14 +101,14 @@ void func_01B01F80(void)
     color->delay = 0;
     color->fix = 0;
     func_01B08718(color, 0x14);
-    func_01B02920(-1, w->returnPoint);
+    effect_target_get_btl_pos(-1, w->returnPoint);
     {
         int flag = D_01B09070;
         w->moveFrames = 0xE;
         if (flag != 0) {
-            func_01B049F8(D_01B0F660, 1, 1);
+            effect_vibrate_stream_play(D_01B0F660, 1, 1);
         } else {
-            func_01B049F8(D_01B0F660, 1, 2);
+            effect_vibrate_stream_play(D_01B0F660, 1, 2);
         }
     }
 }
@@ -130,9 +130,9 @@ void func_01B02258(EffectScript *command)
     p0 = w->target;
     for (i = 0; i < 3; i++) {
         float d = p1[i] - p0[i];
-        pos[i] = p0[i] + func_01B05BE0(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
+        pos[i] = p0[i] + curve_blend_5pt(d, d * 1.05f, d * 0.5f, d * 0.1f, 0.0f, t);
     }
-    func_01B02878(-1, pos);
+    effect_target_set_pos(-1, pos);
     if (w->moveFrames <= 0) {
         command->state = EFFECT_SCRIPT_RUNNING;
     }

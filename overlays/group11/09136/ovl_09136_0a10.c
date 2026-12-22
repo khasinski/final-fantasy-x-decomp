@@ -23,20 +23,20 @@ extern P8Fade g_fade_5170[];
 extern void fn_ovl_0cf0(P8Task *);
 extern void fn_ovl_0d78(struct ScriptWork *, int);
 extern void fn_ovl_0df0(struct ScriptWork *, int);
-extern void fn_ovl_40e8(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-extern void fn_ovl_3a70(P8PppMgr *, void *, void *, int);
-extern float fn_ovl_1100(int);
-extern void fn_ovl_1228(int, P8Vec *, int);
-extern int fn_ovl_1b68(int);
-extern int fn_ovl_3b48(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void fn_ovl_32d0(void *, void *, void *);
-extern float fn_ovl_1678(int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, P8Vec *, int);
+extern int effect_target_is_flying(int);
+extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern float effect_target_get_ground_y(int);
 extern void fn_ovl_4648(float, float);
 extern void fn_ovl_4f18(P8Fade *, int, int, float, float);
-extern void fn_ovl_3058(int);
-extern P8Task *fn_ovl_37e8(P8TaskFn);
-extern void fn_ovl_39b0(P8Task *);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int ovl_09136_0a10(void)
 {
@@ -52,26 +52,26 @@ int ovl_09136_0a10(void)
     g_ptr_51f0 = s3 + 0xC0000;
     s2 = &g_work_51f8;
     s2->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    fn_ovl_3a70(s2, g_hdr_40, g_ptr_55d0, 0x40000);
-    f20 = fn_ovl_1100(-1);
-    fn_ovl_1228(0, &pos, 5);
+    particle_mgr_init(s2, g_hdr_40, g_ptr_55d0, 0x40000);
+    f20 = effect_target_get_yaw(-1);
+    effect_target_get_pos(0, &pos, 5);
 
-    if (fn_ovl_1b68(0) == 0) {
+    if (effect_target_is_flying(0) == 0) {
         u8 *s0;
 
         s1 = &g_obj_5240[1];
-        fn_ovl_3b48(s2, s1, 1, 0, 0x12, fn_ovl_40e8, 0.4f);
+        particle_mgr_start(s2, s1, 1, 0, 0x12, effect_apply_damage_all, 0.4f);
         copy_vec(&s1->trans, &pos);
         *(s1->rot.f + 1) = f20;
         s0 = s3 + 0x140000;
-        fn_ovl_32d0(s0, &g_res_data, g_tbl_5a0);
+        effect_sound_seq_init(s0, &g_res_data, g_tbl_5a0);
         s1->attachment = s0;
 
         s1 = &g_obj_5240[0];
-        fn_ovl_3b48(s2, s1, 0, 0x14, 0, 0, 0.3f);
+        particle_mgr_start(s2, s1, 0, 0x14, 0, 0, 0.3f);
         copy_vec(&s1->trans, &pos);
         {
-            float y = fn_ovl_1678(0) - 0.5f;
+            float y = effect_target_get_ground_y(0) - 0.5f;
             ScriptSlotCallback *tbl = g_tbl_450;
             *(s1->rot.f + 1) = f20;
             *(s1->trans.f + 1) = y;
@@ -83,11 +83,11 @@ int ovl_09136_0a10(void)
         u8 *s0;
 
         s1 = &g_obj_5240[2];
-        fn_ovl_3b48(s2, s1, 2, 0, 0x12, fn_ovl_40e8, 0.3f);
+        particle_mgr_start(s2, s1, 2, 0, 0x12, effect_apply_damage_all, 0.3f);
         copy_vec(&s1->trans, &pos);
         *(s1->rot.f + 1) = f20;
         s0 = s3 + 0x140000;
-        fn_ovl_32d0(s0, &g_res_data, g_tbl_5a0);
+        effect_sound_seq_init(s0, &g_res_data, g_tbl_5a0);
         {
             ScriptSlotCallback *tbl = g_tbl_4d8;
             s1->attachment = s0;
@@ -103,7 +103,7 @@ int ovl_09136_0a10(void)
     fade = &g_fade_5170[1];
     fn_ovl_4f18(fade, 0x10, 0x46, 0.33f, 1.0f);
     fade->start[2] = 0.45f;
-    fn_ovl_3058(1);
-    fn_ovl_39b0(fn_ovl_37e8(fn_ovl_0cf0));
+    effect_set_map_color_mod(1);
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0cf0));
     return 0;
 }

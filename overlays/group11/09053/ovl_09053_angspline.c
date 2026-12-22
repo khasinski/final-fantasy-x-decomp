@@ -5,7 +5,7 @@
 #define PI 3.1415927f
 #define TWO_PI 6.2831855f
 
-float func_01B05110(float a, float b)
+float angle_unwrap_signed(float a, float b)
 {
     if (a < 0.0f) {
         if (0.0f < b) {
@@ -21,7 +21,7 @@ float func_01B05110(float a, float b)
     return b;
 }
 
-float func_01B05198(float a, float b)
+float angle_unwrap_near(float a, float b)
 {
     if (b < a) {
         a -= b;
@@ -41,7 +41,7 @@ float func_01B05198(float a, float b)
     return a;
 }
 
-float func_01B05210(float *tbl, int n, int stride, float x)
+float angle_table_sample_smooth(float *tbl, int n, int stride, float x)
 {
     int i = x;
     float p0 = tbl[i * stride] + PI;
@@ -51,17 +51,17 @@ float func_01B05210(float *tbl, int n, int stride, float x)
     if (i == n - 1) {
         p1 = p0;
     } else {
-        p1 = func_01B05198(p0, tbl[(i + 1) * stride] + PI);
+        p1 = angle_unwrap_near(p0, tbl[(i + 1) * stride] + PI);
     }
     x -= i;
     if (x < 0.5f) {
         if (i != 0) {
             j = i - 1;
-            p0 += ((p1 + func_01B05198(p0, tbl[j * stride] + PI)) * 0.5f - p0) / (1.51f / (0.5f - x));
+            p0 += ((p1 + angle_unwrap_near(p0, tbl[j * stride] + PI)) * 0.5f - p0) / (1.51f / (0.5f - x));
         }
     } else {
         j = i >= n - 2 ? n - 1 : i + 2;
-        p1 += ((p0 + func_01B05198(p1, tbl[j * stride] + PI)) * 0.5f - p1) / (1.51f / (x - 0.499999f));
+        p1 += ((p0 + angle_unwrap_near(p1, tbl[j * stride] + PI)) * 0.5f - p1) / (1.51f / (x - 0.499999f));
     }
     {
         float d;

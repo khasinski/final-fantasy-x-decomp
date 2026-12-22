@@ -16,13 +16,13 @@ extern void func_01B00BA8(P8Task *);
 extern void func_01B00C28(P8Task *);
 extern void func_01B01248(P8PObj *);
 
-extern void func_01B04558(P8PppMgr *, void *, void *, int);
-extern void func_01B01D10(int, void *, int);
-extern float func_01B01BE8(int);
-extern void func_01B05360(float *, float *, float *);
-extern void func_01B03B40(int);
-extern void func_01B03CD8(void *, int, int, int);
-extern void func_01B036F8(int, P8Motion *, const P8MotCmd *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
+extern void effect_set_map_color_mod(int);
+extern void effect_se_play(void *, int, int, int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 
 int func_01B00960(void)
 {
@@ -43,17 +43,17 @@ int func_01B00960(void)
 
     manager = &D_01B06320;
     manager->cfg = P8ParticleConfig(&D_01B0BCC0, 0);
-    func_01B04558(manager, D_01B00040, D_01B066F0, 0x40000);
-    func_01B04630(manager, &D_01B06360, 0, 0x1E, 0, 0, 0.055f);
-    func_01B01D10(-1, D_01B06360.trans.f, 0);
-    D_01B06360.rot.v.y = func_01B01BE8(-1);
+    particle_mgr_init(manager, D_01B00040, D_01B066F0, 0x40000);
+    particle_mgr_start(manager, &D_01B06360, 0, 0x1E, 0, 0, 0.055f);
+    effect_target_get_pos(-1, D_01B06360.trans.f, 0);
+    D_01B06360.rot.v.y = effect_target_get_yaw(-1);
     D_01B06360.on_tick = func_01B01248;
 
     scene = D_01B06318;
-    func_01B01D10(-1, v0, 0);
+    effect_target_get_pos(-1, v0, 0);
     fade = scene->fades;
-    func_01B01D10(0, v1, 0);
-    func_01B05360(v2, v1, v0);
+    effect_target_get_pos(0, v1, 0);
+    vec3_dir_to_pitch_yaw(v2, v1, v0);
 
     scene->yaw = v2[1];
     scene->spawnDelay = 0x32;
@@ -63,20 +63,20 @@ int func_01B00960(void)
     func_01B060B0(fade, 0x3C, 0, 1.0f, 0.5f);
     fade->end[0] = 0.7f;
     fade->end[2] = 0.7f;
-    func_01B03B40(1);
-    func_01B03CD8(&D_01B0BCC0, 0, 0x40, 0x100);
-    func_01B036F8(-1, &D_01B062F8, D_01B004E0);
+    effect_set_map_color_mod(1);
+    effect_se_play(&D_01B0BCC0, 0, 0x40, 0x100);
+    effect_motion_seq_init(-1, &D_01B062F8, D_01B004E0);
 
-    proc = func_01B042D0(func_01B00B78);
+    proc = effect_task_alloc(func_01B00B78);
     proc->group = 1;
-    func_01B04498(proc);
+    effect_task_enqueue(proc);
 
-    proc = func_01B042D0(func_01B00C28);
-    func_01B04498(proc);
+    proc = effect_task_alloc(func_01B00C28);
+    effect_task_enqueue(proc);
 
-    proc = func_01B042D0(func_01B00BA8);
+    proc = effect_task_alloc(func_01B00BA8);
     proc->group = 2;
-    func_01B04498(proc);
+    effect_task_enqueue(proc);
 
     return 0;
 }

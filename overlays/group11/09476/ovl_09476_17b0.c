@@ -40,16 +40,16 @@ extern u8 D_01B00568[];
 extern Work638 D_01B00638;
 extern Work8868 *D_01B08868;
 
-extern void func_01B01E70(int, QVec *, int);
+extern void effect_target_get_pos(int, QVec *, int);
 extern void func_01B016C8(void);
 extern void func_01B083A0(void *, int, float);
-extern float func_01B05668(QVec *, QVec *);
-extern int func_01B027B0(int);
-extern void func_01B04D50(void);
-extern int func_01B04790(void *, void *, int, int, int, void *, float);
+extern float vec3_distance(QVec *, QVec *);
+extern int effect_target_is_flying(int);
+extern void particle_apply_damage(void);
+extern int particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B01778(P8PObj *);
-extern s32 func_01B01C20(int);
-extern void func_01B03F18(void *, void *, void *);
+extern s32 effect_target_get_chr_id(int);
+extern void effect_sound_seq_init(void *, void *, void *);
 
 static __inline__ void copy_q(void *dst, void *src)
 {
@@ -64,7 +64,7 @@ void func_01B017B0(void)
     Elem3A0 *e1 = w->arr10B0;
     int i;
 
-    func_01B01E70(-1, &v0, 3);
+    effect_target_get_pos(-1, &v0, 3);
     for (i = 0; i < D_01B00638.count; i++, e1++) {
         float minY;
         float dist;
@@ -74,7 +74,7 @@ void func_01B017B0(void)
         P8PObj *e2;
         void *mem;
 
-        func_01B01E70(i, &v1, 3);
+        effect_target_get_pos(i, &v1, 3);
         minY = v0.f[1] - 1.0f;
         v1.f[1] = v0.f[1];
         copy_q(&e1->vD0, &v0);
@@ -91,12 +91,12 @@ void func_01B017B0(void)
         e1->v360.f[2] += e1->v370.f[2] * 4.0f;
 
         e2 = &w->arr5F0[i];
-        dist = func_01B05668(&v0, &v1) + 10.0f;
-        if (func_01B027B0(i) == 0) {
+        dist = vec3_distance(&v0, &v1) + 10.0f;
+        if (effect_target_is_flying(i) == 0) {
             mode = 2;
             v1.f[1] -= 1.0f;
         } else {
-            func_01B01E70(i, &v1, 1);
+            effect_target_get_pos(i, &v1, 1);
             mode = 1;
             if (minY < v1.f[1]) {
                 v1.f[1] = minY;
@@ -104,9 +104,9 @@ void func_01B017B0(void)
         }
 
         rate = (op_random(0.3f) + 1.0f) * 0.036f;
-        func_01B04790(D_01B087A0, e2, mode, (int)(dist / 20.0f), 0, (void *)func_01B04D50, rate);
+        particle_mgr_start(D_01B087A0, e2, mode, (int)(dist / 20.0f), 0, (void *)particle_apply_damage, rate);
         e2->on_tick = func_01B01778;
-        e2->param.chr = func_01B01C20(i);
+        e2->param.chr = effect_target_get_chr_id(i);
         copy_q(&e2->trans, &v1);
 
         ang = e1->fC4 + 3.1415927f;
@@ -118,7 +118,7 @@ void func_01B017B0(void)
         e2->rot.v.y = ang;
 
         mem = (u8 *)w + 0x3180 + (i << 6);
-        func_01B03F18(mem, D_01B0EB10, D_01B00568);
+        effect_sound_seq_init(mem, D_01B0EB10, D_01B00568);
         e2->attachment = mem;
     }
 }

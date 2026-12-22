@@ -34,13 +34,13 @@ extern Work2BA0 *D_01B0A310;
 extern u8 D_01B0A228[];
 
 extern void func_01B02B80(void);
-extern void func_01B037E8(int, void *, int);
-extern void func_01B04A58(int, void *);
-extern void func_01B04FD8(int, void *, void *);
-extern void func_01B06108(void *, void *, float, int, int, int, void *);
-extern void func_01B06578(void *, void *);
-extern void func_01B06E38(void *, void *, void *);
-extern void func_01B06F40(void *, void *, void *);
+extern void effect_target_get_pos(int, void *, int);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern void particle_mgr_free(void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 static inline void copy_vec(float *dst, float *src)
 {
@@ -58,9 +58,9 @@ void func_01B02BA0(void)
     float *s4;
     Ctx2BA0 *ctx;
 
-    func_01B06578(s2, s0->unk5F0);
+    particle_mgr_free(s2, s0->unk5F0);
     s5 = s0->vec1C40;
-    func_01B037E8(0, v00, 4);
+    effect_target_get_pos(0, v00, 4);
     MMI_COPY_VEC_A3(s5, v00);
     v00[1] = s0->f1BA4;
     v10[0] = 0.0f;
@@ -72,19 +72,19 @@ void func_01B02BA0(void)
     v20[2] = 80.0f;
     v20[3] = 1.0f;
     s4 = s0->vec1C30;
-    func_01B06F40(v10, v00, v20);
+    vec3_add_rotated_offset(v10, v00, v20);
     MMI_COPY_VEC_A3(s4, v00);
     s0->vec1BF0[0] = 0.0f;
     s0->vec1BF0[1] = s0->f1F10;
     s0->vec1BF0[2] = 0.0f;
     s0->vec1BF0[3] = 0.0f;
-    func_01B04FD8(1, s0->unk1BB0, s0->vec1BF0);
+    effect_target_make_scale_rot_mtx(1, s0->unk1BB0, s0->vec1BF0);
     copy_vec(s0->vec1BE0, v00);
     copy_vec(s0->vec1C00, v00);
-    func_01B04A58(1, s0->unk1BB0);
+    effect_target_set_org_mtx(1, s0->unk1BB0);
     ctx = &s0->ctx130;
-    func_01B06108(s2, ctx, 0.04f, 1, 0, 0, 0);
-    func_01B06E38(v10, s4, s5);
+    particle_mgr_start(s2, ctx, 0.04f, 1, 0, 0, 0);
+    vec3_dir_to_pitch_yaw(v10, s4, s5);
     ctx->rot[0] = v10[0];
     ctx->p104 = (void *)func_01B02B80;
     ctx->rot[1] = v10[1];

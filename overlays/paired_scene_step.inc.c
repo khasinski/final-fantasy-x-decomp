@@ -9,19 +9,19 @@ extern EffectScript g_sym_da80;
 extern u8 g_sym_dae0[];
 extern u8 g_sym_db00[];
 
-extern void g_fn_a7a8(void);
+extern void shape_draw_work_reset(void);
 extern int g_fn_c9d0(EffectScript *);
-extern void g_fn_8040(void *);
+extern void effect_motion_seq_update(void *);
 extern void g_fn_afd0(void);
 extern void g_fn_42c0(void);
-extern void g_fn_8be0(void *);
+extern void effect_task_free(void *);
 
 void PAIRED_STEP(void *a0)
 {
     SceneWork *st = g_state_db20;
     int r;
 
-    g_fn_a7a8();
+    shape_draw_work_reset();
     g_sym_0cb4 = g_sym_db2c;
     r = g_fn_c9d0(&g_sym_da20);
     g_fn_c9d0(&g_sym_da80);
@@ -36,12 +36,12 @@ void PAIRED_STEP(void *a0)
             u_long128 *src = &st->scene.poses[1].position.q;
             MMI_COPY_VEC_A3(dst, src);
         }
-        g_fn_8040(g_sym_dae0);
-        g_fn_8040(g_sym_db00);
+        effect_motion_seq_update(g_sym_dae0);
+        effect_motion_seq_update(g_sym_db00);
         g_fn_afd0();
     } else {
         st->finished = 1;
         g_fn_42c0();
-        g_fn_8be0(a0);
+        effect_task_free(a0);
     }
 }

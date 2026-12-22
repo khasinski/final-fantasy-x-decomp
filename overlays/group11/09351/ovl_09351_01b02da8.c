@@ -10,7 +10,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void func_01B0C4E0(ColorTrack *, s32);
 extern void func_01B0C650(BlurTrack *, s32);
 extern void func_01B0C758(ParticleShake *, s32);
-extern int func_01B08B18(void *, ParticleModel *, s32, s32, s32, s32, float);
+extern int particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float);
 
 void func_01B02DA8(void)
 {
@@ -51,13 +51,13 @@ void func_01B02DA8(void)
     shake->flags |= 3;
 
     model = &D_01B0DE20[0];
-    func_01B08B18(D_01B0D6B8, model, 6, 0, 0, 0, 0.2f);
+    particle_mgr_start(D_01B0D6B8, model, 6, 0, 0, 0, 0.2f);
     COPY_VEC(model->position, ground);
     model->heading = scene->heading;
     model->position[1] -= 10.0f;
 
     model = &D_01B0DE20[6];
-    func_01B08B18(D_01B0D6B8, model, 12, 1, 0, 0, 0.11f);
+    particle_mgr_start(D_01B0D6B8, model, 12, 1, 0, 0, 0.11f);
     COPY_VEC(model->position, ground);
     model->heading = scene->heading;
     model->position[1] -= 1.0f;

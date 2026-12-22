@@ -2,9 +2,9 @@
 #define OVL_09178_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09178. */
-extern int fn_ovl_1550(int);
-extern float fn_ovl_1678(int);
-extern void fn_ovl_17a0(int, void *, int);
+extern int effect_target_get_chr_id(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 struct Oef2Hdr;
 extern struct Oef2Hdr g_ovl_res;
 

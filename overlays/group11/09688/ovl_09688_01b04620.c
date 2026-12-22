@@ -30,9 +30,9 @@ void func_01B04620(void *a0)
         P8Task *t;
 
         copy_vec(ent->start, v00);
-        func_01B07328(target, ent->end, 4);
-        func_01B0AAF0(ent->rotation, ent->start, ent->end);
-        frames = (s32)(func_01B0AC98(ent->start, ent->end) / 6.0f);
+        effect_target_get_pos(target, ent->end, 4);
+        vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
+        frames = (s32)(vec3_distance(ent->start, ent->end) / 6.0f);
         ent->remaining = frames;
         if (frames < 0) {
             ent->remaining = 1;
@@ -45,9 +45,9 @@ void func_01B04620(void *a0)
         copy_vec(ent->object.rot.f, ent->rotation);
         ent->index = i;
         ent->target = target;
-        t = func_01B098E8(D_01B04400);
+        t = effect_task_alloc(D_01B04400);
         t->arg.work = ent;
-        func_01B09AB0(t);
+        effect_task_enqueue(t);
     }
 
     subA->count = count;
@@ -69,7 +69,7 @@ void func_01B047F0(void)
 {
     Scene9688 *g = D_01B0DCA8;
     P8PObj *it = &g->items[16];
-    func_01B09C48(&D_01B0DBE0, it, 16, 0, 0, 0, 0.1f);
+    particle_mgr_start(&D_01B0DBE0, it, 16, 0, 0, 0, 0.1f);
     copy_vec(g->items[16].trans.f, g->origin);
     it->rot.v.y = g->heading;
 }

@@ -17,13 +17,13 @@ extern EffectScript D_01B0A4E8;
 extern PartScene9612 *D_01B0A568;
 extern u8 D_01C80100[];
 
-extern void func_01B05BD8(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01E90(void);
 extern void func_01B01FA0(void);
 extern void func_01B09240(EffectScript *, EffectScriptWord *);
-extern void func_01B051C0(s32);
-extern u8 *func_01B05950(void *);
-extern void func_01B05B18(void *);
+extern void effect_set_map_color_mod(s32);
+extern u8 *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
 extern void func_01B09980(void *, s32);
 extern void func_01B01D28(void);
 extern void func_01B01DD8(void);
@@ -40,15 +40,15 @@ s32 func_01B01B80(void) {
 
     t = (P8PppMgr *)D_01B0A3C0;
     t->cfg = P8ParticleConfig(D_01B0FC10, 0);
-    func_01B05BD8(t, D_01B00040, base, 0x50000);
+    particle_mgr_init(t, D_01B00040, base, 0x50000);
 
     t = (P8PppMgr *)D_01B0A408;
     t->cfg = P8ParticleConfig(D_01B0FC10, 1);
-    func_01B05BD8(t, D_01B00658, base + 0x50000, 0x10000);
+    particle_mgr_init(t, D_01B00658, base + 0x50000, 0x10000);
 
     t = (P8PppMgr *)D_01B0A448;
     t->cfg = P8ParticleConfig(D_01B0FC10, 2);
-    func_01B05BD8(t, D_01B00A90, base + 0x60000, 0x20000);
+    particle_mgr_init(t, D_01B00A90, base + 0x60000, 0x20000);
 
     func_01B01E90();
     func_01B01FA0();
@@ -56,17 +56,17 @@ s32 func_01B01B80(void) {
     func_01B09240(&D_01B0A488, D_01B01048);
     func_01B09240(&D_01B0A4E8, D_01B013F8);
 
-    func_01B051C0(1);
+    effect_set_map_color_mod(1);
 
-    p = func_01B05950((void *)func_01B01D28);
+    p = effect_task_alloc((void *)func_01B01D28);
     p[0x18] = 1;
-    func_01B05B18(p);
+    effect_task_enqueue(p);
 
     func_01B09980(base + 0x1A0000, 0x400);
 
-    p = func_01B05950((void *)func_01B01DD8);
+    p = effect_task_alloc((void *)func_01B01DD8);
     p[0x18] = 2;
-    func_01B05B18(p);
+    effect_task_enqueue(p);
 
     return 0;
 }

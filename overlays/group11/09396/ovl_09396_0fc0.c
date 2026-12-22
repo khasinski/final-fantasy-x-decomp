@@ -15,14 +15,14 @@ extern u8 *D_01B07B68;
 
 
 float func_01B00EF0(void);
-int func_01B04488(void *, void *, int, int, float, int, void *);
+int particle_mgr_start(void *, void *, int, int, float, int, void *);
 
 void func_01B00FC0(void)
 {
     Ovl09396Ctx *ctx = (Ovl09396Ctx *)(D_01B07B68 + 0x5F0);
     float sc = func_01B00EF0() * 0.008f;
 
-    func_01B04488(D_01B07AA0, ctx, 5, 0, sc, 0, 0);
+    particle_mgr_start(D_01B07AA0, ctx, 5, 0, sc, 0, 0);
     {
         int two = 2;
         ctx->b126 = two;

@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 typedef unsigned long u64;
 
-extern void func_01B05798(s32 *, s32 *);
+extern void effect_get_fog_params(s32 *, s32 *);
 
 void func_01B00E80(void) {
     s32 a[4];
@@ -14,7 +14,7 @@ void func_01B00E80(void) {
     Qword *p;
 
     func_002DA610(0, 0);
-    func_01B05798(a, b);
+    effect_get_fog_params(a, b);
     ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;

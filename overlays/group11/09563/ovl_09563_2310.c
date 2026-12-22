@@ -32,12 +32,12 @@ int func_01B01998(int);
 int func_01B01D90(void);
 void func_01B01D10(int);
 SceneCamera *func_01B01DA0(int);
-void func_01B011E0(float *, float *, float *);
+void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void func_01B01EB8(SceneCamera *, int, Vec3 *, int, int);
 void func_01B02190(SceneCamera *, float *, int, int);
 void func_01B02210(SceneCamera *, float *, int, int);
-void func_01B019B0(float *);
-float func_01B01388(float *, float *);
+void effect_get_map_center(float *);
+float vec3_distance(float *, float *);
 
 void op_num(const char *, ...);
 double fptodp(float);
@@ -65,7 +65,7 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S8 func_01B01DA0
 #define SHARED_S9 D_01B05CE0
 #define SHARED_S10 D_01B05CF0
-#define SHARED_S11 func_01B011E0
+#define SHARED_S11 vec3_dir_to_pitch_yaw
 #define SHARED_S12 D_01B05D00
 #define SHARED_S13 D_01B05D10
 #define SHARED_S14 D_01B05D28
@@ -83,10 +83,10 @@ static inline void wrap_add(float *p, float d)
 #define SHARED_S26 D_01B05D80
 #define SHARED_S27 D_01B05D90
 #define SHARED_S28 D_01B05DA0
-#define SHARED_S29 func_01B019B0
+#define SHARED_S29 effect_get_map_center
 #define SHARED_S30 D_01B07014
 #define SHARED_S31 D_01B05C68
-#define SHARED_S32 func_01B01388
+#define SHARED_S32 vec3_distance
 #define SHARED_S33 D_01B05DB8
 #define SHARED_S34 D_01B05DC8
 #define SHARED_S35 D_01B05DD8

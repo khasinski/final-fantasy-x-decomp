@@ -33,7 +33,7 @@ extern OvlObj_09382_0bf0 g_ovl_objs[];
 extern void sceVu0RotMatrix(float *, float *, OvlVec3_09382_0bf0 *);
 extern void sceVu0CopyVectorXYZ(float *, OvlVec3_09382_0bf0 *);
 extern OvlObj_09382_0bf0 *fn_ovl_4580(void);
-extern void fn_ovl_3a48(void *, OvlObj_09382_0bf0 *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, OvlObj_09382_0bf0 *, int, int, int, void *, float);
 
 void ovl_09382_0bf0(OvlPart_09382_0bf0 *part) {
     float mat[16];
@@ -58,7 +58,7 @@ void ovl_09382_0bf0(OvlPart_09382_0bf0 *part) {
     if (pos[1] >= g_ovl_floor_y) {
         OvlObj_09382_0bf0 *it = fn_ovl_4580();
         if (it != 0) {
-            fn_ovl_3a48(g_ovl_mgr, it, 2, 1, 0, 0, 0.01f);
+            particle_mgr_start(g_ovl_mgr, it, 2, 1, 0, 0, 0.01f);
             it->rot.y = op_random(6.2831854820251465f);
             it->pos.x = pos[0];
             it->pos.y = g_ovl_floor_y - 0.5f;

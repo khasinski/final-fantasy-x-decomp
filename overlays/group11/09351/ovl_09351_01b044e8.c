@@ -8,12 +8,12 @@ extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0D960[];
 extern ParticleScene9351 *D_01B0E828;
 
-extern void func_01B079E8(s32, void *, void *);
-extern int func_01B08B18(void *, void *, s32, s32, s32, s32, float);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B0C758(ParticleShake *, s32);
 extern void func_01B0D208(Burst *, s32);
-extern P8Task *func_01B087B8(P8TaskFn);
-extern void func_01B08980(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B044E8(void)
 {
@@ -37,11 +37,11 @@ void func_01B044E8(void)
     }
     *p = ang;
 
-    func_01B079E8(-1, s2->transform, s2->facing);
+    effect_target_make_scale_rot_mtx(-1, s2->transform, s2->facing);
     COPY_VEC(s2->transform[3], s2->rear);
 
     s0 = D_01B0D960;
-    func_01B08B18(D_01B0D6B8, s0, 2, 0x11, 0, 0, 0.12f);
+    particle_mgr_start(D_01B0D6B8, s0, 2, 0x11, 0, 0, 0.12f);
     COPY_VEC(s0->position, s2->rear);
     s0->pitch = s2->facing[0];
     s0->heading = s2->facing[1];
@@ -68,8 +68,8 @@ void func_01B044E8(void)
     SetImpactBurst(impact, 124);
     func_01B0D208(impact, 0x50);
 
-    t = func_01B087B8(D_01B042A0);
+    t = effect_task_alloc(D_01B042A0);
     t->arg.half[0] = 0xA;
     t->arg.half[1] = 0x2E;
-    func_01B08980(t);
+    effect_task_enqueue(t);
 }

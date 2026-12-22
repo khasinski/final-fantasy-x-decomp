@@ -2,7 +2,7 @@
 
 /* F3 TU rank 150. */
 
-void func_01B019C0(int idx, float *pos)
+void effect_target_get_btl_pos(int idx, float *pos)
 {
-    MsGetChrBtlPos(func_01B01598(idx), pos);
+    MsGetChrBtlPos(effect_target_get_chr_id(idx), pos);
 }

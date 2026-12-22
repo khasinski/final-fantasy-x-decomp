@@ -9,7 +9,7 @@ typedef union Qw3970 {
     u32 w[4];
 } Qw3970;
 
-extern void g_fn_ac28(void *, void *);
+extern void effect_get_fog_params(void *, void *);
 extern void func_002da610(s32, s32);
 extern void *func_002db6d8(s32);
 extern void func_002dba28(void *, void *);
@@ -21,7 +21,7 @@ void ovl_09478_01b03970(void)
     void *ch;
     Qw3970 *p;
 
-    g_fn_ac28(a, col);
+    effect_get_fog_params(a, col);
     func_002da610(0, 0);
     ch = func_002db6d8(2);
 

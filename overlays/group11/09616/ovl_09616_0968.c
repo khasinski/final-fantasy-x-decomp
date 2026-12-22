@@ -5,7 +5,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_3e68[];
+extern u8 particle_apply_damage[];
 extern u8 g_ovl_dat_0518[];
 extern OvlHdr g_ovl_hdr;
 extern void *g_ovl_ptr_4d70;
@@ -13,15 +13,15 @@ extern void *g_ovl_ptr_4d74;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 
-extern void fn_ovl_37d0(void *, void *, void *, int);
-extern void fn_ovl_38a8(void *, void *, int, int, float, int, void *);
-extern void fn_ovl_0f88(int, void *, int);
-extern float fn_ovl_0e60(int);
-extern int fn_ovl_0d38(int);
-extern int fn_ovl_1988(int);
-extern void fn_ovl_3030(void *, void *, void *);
-extern P8Task *fn_ovl_3548(P8TaskFn);
-extern void fn_ovl_3710(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern int effect_target_get_chr_id(int);
+extern int effect_target_is_party(int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0b38(P8Task *);
 extern void fn_ovl_0b90(P8PObj *);
 
@@ -35,24 +35,24 @@ int ovl_09616_0968(void)
     g_ovl_ptr_4d74 = p + 0x40000;
     g_ovl_ptr_4d70 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_37d0(mgr, g_ovl_dat_0040, g_ovl_ptr_4d70, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4d70, 0x40000);
     for (i = 0; i < g_ovl_hdr.count; i++) {
         P8PObj *ctx = &g_ovl_ctx[i];
         u8 *q;
-        fn_ovl_38a8(mgr, ctx, 0, delay, 0.1f, 20, g_ovl_dat_3e68);
-        fn_ovl_0f88(i, &ctx->trans.v.x, 0);
-        ctx->rot.v.y = fn_ovl_0e60(i);
+        particle_mgr_start(mgr, ctx, 0, delay, 0.1f, 20, particle_apply_damage);
+        effect_target_get_pos(i, &ctx->trans.v.x, 0);
+        ctx->rot.v.y = effect_target_get_yaw(i);
         ctx->offset.v.z = -6.0f;
         ctx->trans.v.y -= 13.0f;
-        ctx->param.chr = fn_ovl_0d38(i);
-        if (fn_ovl_1988(-1) == 1) {
+        ctx->param.chr = effect_target_get_chr_id(i);
+        if (effect_target_is_party(-1) == 1) {
             ctx->on_tick = fn_ovl_0b90;
         }
         q = p + ((i << 6) + 0x140000);
-        fn_ovl_3030(q, g_ovl_res, g_ovl_dat_0518);
+        effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0518);
         ctx->attachment = q;
         delay += 15;
     }
-    fn_ovl_3710(fn_ovl_3548(fn_ovl_0b38));
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0b38));
     return 0;
 }

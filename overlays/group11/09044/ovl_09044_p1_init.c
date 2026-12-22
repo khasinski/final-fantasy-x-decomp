@@ -12,7 +12,7 @@ typedef struct P1SlotList {
     P1Slot slot[1];
 } P1SlotList;
 
-void func_01B09498(P1SlotList *list, u32 n)
+void opus_orbit_particles_init(P1SlotList *list, u32 n)
 {
     P1Slot *s;
     u32 i;

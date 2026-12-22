@@ -4,12 +4,12 @@
 #include "externs.h"
 extern s32 D_01B0AA5C;
 
-extern void func_01B038A0(void);
-extern void func_01B05A08(void);
-extern void func_01B060F0(void);
-extern void func_01B06B70(void);
-extern void func_01B052D8(void *, s32, s32);
-extern void func_01B05BA0(void *, s32, s32);
+extern void effect_targets_init_battle(void);
+extern void effect_save_screen_color(void);
+extern void effect_task_pool_init(void);
+extern void effect_list_pool_init(void);
+extern void effect_tex_clut_cue_range(void *, s32, s32);
+extern void effect_sound_cue_range(void *, s32, s32);
 
 s32 func_01B01560(s32 a0)
 {

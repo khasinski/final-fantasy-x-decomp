@@ -2,8 +2,8 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B040E0(P8PppMgr *, P8PObj *);
-extern void func_01B03990(P8Task *);
+extern void particle_mgr_free(P8PppMgr *, P8PObj *);
+extern void effect_task_free(P8Task *);
 extern void func_01B05298(AnimatedTrail *, float *, float *);
 extern void fn_5938(P8Task *);
 
@@ -49,13 +49,13 @@ void ovl_09304_5778(P8Task *t)
             o->onHit(o);
         }
         if (!(o->flags & 2)) {
-            func_01B040E0(o->manager, &o->object);
+            particle_mgr_free(o->manager, &o->object);
         }
         if (o->flags & 1) {
             t->top->fn = fn_5938;
         } else {
             o->flags |= 0x8000;
-            func_01B03990(t);
+            effect_task_free(t);
             return;
         }
     }

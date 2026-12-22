@@ -4,7 +4,7 @@ extern s32 D_01B0DC24;
 extern int D_01B0DBD8;
 extern s32 D_01B0100C;
 
-extern s32 func_01B070D8(s32 a0);
+extern s32 effect_target_get_chr_id(s32 a0);
 extern void func_01B06710(void);
 extern void MsEffectTerminate(int);
 extern u8 *MsGetTargetListWakka(int a0, s32 *a1, s32 a2, s32 *a3);
@@ -13,7 +13,7 @@ void func_01B063A0(void)
 {
     Scene9688 *w = D_01B0DCA8;
 
-    if (func_01B09D28(&D_01B0DBE0, D_01B0DC24) == 1 && w->done == 1) {
+    if (particle_mgr_update(&D_01B0DBE0, D_01B0DC24) == 1 && w->done == 1) {
         func_01B06710();
         MsEffectTerminate(D_01B0DBD8);
     }
@@ -38,7 +38,7 @@ void func_01B06418(void)
             for (j = 0; j < sp00; j++) {
                 s32 k;
                 for (k = 0; k < max_idx; k++) {
-                    if (buf[j] == func_01B070D8(k)) {
+                    if (buf[j] == effect_target_get_chr_id(k)) {
                         slot->targets[j] = k;
                         break;
                     }

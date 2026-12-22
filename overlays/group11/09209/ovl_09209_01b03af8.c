@@ -19,7 +19,7 @@ extern u8 D_01B0BC30[];
 extern OvlState_09209_01b03af8 *D_01B0BD58;
 
 extern void func_01B02FF0(void *);
-extern void func_01B07648(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void func_01B03AF8(void)
 {
@@ -27,7 +27,7 @@ void func_01B03AF8(void)
     Sub720_09209_01b03af8 *m = &s->sub720;
     float ang;
 
-    func_01B07648(D_01B0BC30, m, 6, 0, 0, 0, 0.015f);
+    particle_mgr_start(D_01B0BC30, m, 6, 0, 0, 0, 0.015f);
     func_01B02FF0(m->vecD0);
     m->fC0 = 0.7853982f;
     ang = s->f6278 + 0.7853982f;

@@ -62,18 +62,18 @@ extern u8 D_01B0A228[];
 extern Ovl09494Work_09437_2d48 *D_01B0A310;
 
 
-extern void *func_01B03630(int);
-extern void func_01B06578(void *, void *);
+extern void *effect_target_get_handle(int);
+extern void particle_mgr_free(void *, void *);
 
 void func_01B028B8(SubObj_09437_2d48 *o);
 void func_01B02A88(SubObj_09437_2d48 *o);
 
 void func_01B02B40(void)
 {
-    Ch_BindToElem(func_01B03630(1), 0, 0);
+    Ch_BindToElem(effect_target_get_handle(1), 0, 0);
 }
 
 void func_01B02B68(void)
 {
-    func_01B06578(D_01B0A228, &D_01B0A310->s850);
+    particle_mgr_free(D_01B0A228, &D_01B0A310->s850);
 }

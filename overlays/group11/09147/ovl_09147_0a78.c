@@ -3,14 +3,14 @@
 extern float g_ovl_f1;
 extern float g_ovl_f2;
 
-extern void fn_ovl_3608(int);
+extern void effect_task_run_group(int);
 extern void MsScreenOffset(float, float);
 
-int ovl_09147_0a78(void)
+int effect_run_camera_tasks(void)
 {
     g_ovl_f2 = 0.0f;
     g_ovl_f1 = 0.0f;
-    fn_ovl_3608(1);
+    effect_task_run_group(1);
     MsScreenOffset(g_ovl_f1, g_ovl_f2);
     return 0;
 }

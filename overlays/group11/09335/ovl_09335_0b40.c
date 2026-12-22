@@ -8,7 +8,7 @@ extern HeapMgr D_01B0A8D0;
 
 extern int func_002EF240(char *fmt, ...);
 
-void func_01B00B40(void)
+void opus_ovl_run_post_unchecked(void)
 {
     OvlR6Obj *o = D_0054D5E8[1];
 
@@ -22,7 +22,7 @@ void func_01B00B40(void)
     }
 }
 
-#define SHARED_FN func_01B00BA0
+#define SHARED_FN opus_ovl_part_start
 #define SHARED_S1 D_01B0A8D0
 #define SHARED_S2 D_01B087D0
 #define SHARED_S3 func_002EF240
@@ -36,7 +36,7 @@ void func_01B00B40(void)
 #undef SHARED_S4
 #undef SHARED_S5
 
-#define SHARED_FN func_01B00D38
+#define SHARED_FN opus_ovl_part_run
 #define SHARED_S1 D_01B0A8D0
 #define SHARED_S2 D_01B087D0
 #include "shared/func_01B00958_09044.inc.c"

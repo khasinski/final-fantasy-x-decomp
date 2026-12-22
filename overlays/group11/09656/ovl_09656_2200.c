@@ -3,12 +3,12 @@
 #define PARTICLE_SCENE ParticleScene9607
 #define EFFECT D_01B0A988
 #define RESOURCES D_01B0A860
-#define GET_ANIMATION func_01B06678
-#define GET_HEIGHT func_01B03C18
-#define GET_JOINT func_01B03C68
-#define ROTATE_MATRIX func_01B07040
+#define GET_ANIMATION particle_mgr_get_shape_anim
+#define GET_HEIGHT effect_target_get_ground_y
+#define GET_JOINT effect_target_get_bone_pos
+#define ROTATE_MATRIX mtx_rot_zxy
 #define ALLOC_SLOT func_01B09EB8
-#define PLAY_SHAPE func_01B074B0
+#define PLAY_SHAPE shape_player_init
 #define EMIT_JOINT func_01B02200
 #define ANIMATION_ID 9
 #include "../../emit_joint_slots.inc.c"

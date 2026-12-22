@@ -5,13 +5,13 @@ extern P8PppMgr D_01B0A860[];
 extern void *D_01B0A8A4;
 extern ParticleScene9607 *D_01B0A988;
 
-int func_01B061C8(P8PppMgr *a0, void *a1);
+int particle_mgr_update(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
 void func_01B01250(P8Task *task)
 {
     ParticleScene9607 *scene = D_01B0A988;
 
-    if (func_01B061C8(D_01B0A860, D_01B0A8A4) == 1) {
+    if (particle_mgr_update(D_01B0A860, D_01B0A8A4) == 1) {
         if (scene->finished == 1) {
             MsEffectTerminate(D_01B0A858);
         }

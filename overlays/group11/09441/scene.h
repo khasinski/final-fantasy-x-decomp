@@ -35,22 +35,22 @@ extern SceneWork_09441 *D_01B093A8;
 extern P8PppMgr D_01B092E0;
 extern P8Targets D_01B007C0;
 
-P8Task *func_01B058E8(P8TaskFn);
-void func_01B05AB0(P8Task *);
-void func_01B05968(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
+void effect_task_free(P8Task *);
 void func_01B01850(P8Task *);
 void func_01B018E8(P8Task *);
 void func_01B01F40(P8Task *);
 void func_01B02460(P8Task *);
 void func_01B02738(P8PObj *);
 void func_01B02750(P8PObj *);
-s32 func_01B05C48(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
-void func_01B060B8(P8PppMgr *, P8PObj *);
+s32 particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
+void particle_mgr_free(P8PppMgr *, P8PObj *);
 
-void func_01B03328(int, float *, int);
-void func_01B04B18(int, float (*)[4], float *);
-void func_01B06978(float *, float *, float *);
-void func_01B06A80(float *, float *, float *);
+void effect_target_get_pos(int, float *, int);
+void effect_target_make_scale_rot_mtx(int, float (*)[4], float *);
+void vec3_dir_to_pitch_yaw(float *, float *, float *);
+void vec3_add_rotated_offset(float *, float *, float *);
 void func_01B09098(P8EffectTrack *, int, int, float, float);
 void func_01B08C48(ColorTrack *, int);
 

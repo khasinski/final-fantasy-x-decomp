@@ -8,15 +8,15 @@ typedef struct {
 } Ovl09608Mgr;
 
 extern s32 D_01B00040[];
-extern void D_01B008B8(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B04568[];
 extern s32 D_01B045C8[];
 extern Ovl09608Mgr D_01B045D8;
 extern u8 *D_01B04AE4;
 
-extern void func_01B01E18(int, int);
-extern int func_01B02BF0(P8Motion *);
-extern int func_01B03B50(void *, void *);
+extern void effect_target_set_visible(int, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09608_0c60(P8Task *a0)
 {
@@ -26,16 +26,16 @@ void ovl_09608_0c60(P8Task *a0)
     for (i = 0; i < 3; i++) {
         if (D_01B045C8[i] > 0) {
             if (--D_01B045C8[i] <= 0) {
-                func_01B01E18(D_01B00040[i], 0);
+                effect_target_set_visible(D_01B00040[i], 0);
             }
         }
     }
-    r0 = func_01B02BF0(&D_01B04568[0]);
-    r1 = func_01B02BF0(&D_01B04568[1]);
-    r2 = func_01B02BF0(&D_01B04568[2]);
-    if (func_01B03B50(&D_01B045D8, D_01B04AE4) == 1 && r0 == 1 && r1 == 1 && r2 == 1 &&
+    r0 = effect_motion_seq_update(&D_01B04568[0]);
+    r1 = effect_motion_seq_update(&D_01B04568[1]);
+    r2 = effect_motion_seq_update(&D_01B04568[2]);
+    if (particle_mgr_update(&D_01B045D8, D_01B04AE4) == 1 && r0 == 1 && r1 == 1 && r2 == 1 &&
         D_01B045C8[0] <= 0 && D_01B045C8[1] <= 0 && D_01B045C8[2] <= 0) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B008B8;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }

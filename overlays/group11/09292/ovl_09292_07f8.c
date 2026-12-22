@@ -14,14 +14,14 @@ extern P8Motion g_ovl_dat_4c28;
 extern const P8MotCmd g_ovl_dat_03b0[];
 extern void g_ovl_dat_09c8(P8Task *);
 
-extern void fn_ovl_3650(void *, void *, void *, int);
-extern void fn_ovl_3728(void *, void *, int, int, int, int, float);
-extern void fn_ovl_0e08(int, void *, int);
-extern float fn_ovl_0ce0(int);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 extern void fn_ovl_4ab0(void *, void *, void *, int);
-extern void fn_ovl_27f0(int, P8Motion *, const P8MotCmd *);
-extern P8Task *fn_ovl_33c8(P8TaskFn);
-extern void fn_ovl_3590(P8Task *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int ovl_09292_07f8(void) {
     u8 *base = g_ovl_buf;
@@ -33,7 +33,7 @@ int ovl_09292_07f8(void) {
     g_ovl_ptr_5154 = base + 0x40000;
     g_ovl_ptr_5150 = base;
     mgr->cfg = P8ParticleConfig(g_ovl_dat_a5f0, 0);
-    fn_ovl_3650(mgr, g_ovl_dat_0040, g_ovl_ptr_5150, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5150, 0x40000);
 
     delay = 10;
     {
@@ -41,9 +41,9 @@ int ovl_09292_07f8(void) {
         /* DEBT(CAST): Advance the translation pointer so EE GCC uses a -12 displacement for yaw. */
         u8 *pd0 = (u8 *)&it0->trans;
         for (i = 0; i < 3; i++) {
-            fn_ovl_3728(mgr, &it0[i], 0, delay, 0, 0, 0.4f);
-            fn_ovl_0e08(-1, pd0, 0);
-            *(float *)(pd0 - 12) = fn_ovl_0ce0(-1);
+            particle_mgr_start(mgr, &it0[i], 0, delay, 0, 0, 0.4f);
+            effect_target_get_pos(-1, pd0, 0);
+            *(float *)(pd0 - 12) = effect_target_get_yaw(-1);
             if (i == 0) {
                 delay += 30;
             } else {
@@ -53,15 +53,15 @@ int ovl_09292_07f8(void) {
         }
     }
 
-    fn_ovl_3728(mgr, &g_ovl_item3, 1, 95, 0, 0, 0.5f);
-    fn_ovl_0e08(-1, g_ovl_item3.trans.f, 0);
-    g_ovl_item3.rot.v.y = fn_ovl_0ce0(-1);
+    particle_mgr_start(mgr, &g_ovl_item3, 1, 95, 0, 0, 0.5f);
+    effect_target_get_pos(-1, g_ovl_item3.trans.f, 0);
+    g_ovl_item3.rot.v.y = effect_target_get_yaw(-1);
 
     p2 = (int *)(base + 0x140000);
     fn_ovl_4ab0(p2, g_ovl_dat_a5f0, g_ovl_dat_0388, 1);
     p2[21] = -1;
 
-    fn_ovl_27f0(-1, &g_ovl_dat_4c28, g_ovl_dat_03b0);
-    fn_ovl_3590(fn_ovl_33c8(g_ovl_dat_09c8));
+    effect_motion_seq_init(-1, &g_ovl_dat_4c28, g_ovl_dat_03b0);
+    effect_task_enqueue(effect_task_alloc(g_ovl_dat_09c8));
     return 0;
 }

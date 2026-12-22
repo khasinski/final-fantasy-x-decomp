@@ -1,6 +1,6 @@
 #include "p3_overlay.h"
 
-void func_01B07490(P3FadePool *pool)
+void opus_tri_fade_pool_update(P3FadePool *pool)
 {
     P3FadeEnt *e = pool->ent;
     int i;

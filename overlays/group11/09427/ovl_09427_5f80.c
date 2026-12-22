@@ -4,13 +4,13 @@
 
 #include "../../types/Cmd2_09427.h"
 
-extern void fn_op_1c68(int, int);
+extern void effect_target_set_hide_effect(int, int);
 extern void fn_op_1cc8(int);
-extern void fn_op_1df0(int);
+extern void effect_set_opponents_visible(int);
 
 void *ovl_09427_5f80(void *ctx, Cmd2_09427 *cmd)
 {
-    fn_op_1c68(cmd->a, cmd->b);
+    effect_target_set_hide_effect(cmd->a, cmd->b);
     return cmd + 1;
 }
 
@@ -22,6 +22,6 @@ void *ovl_09427_5fb0(void *ctx, Cmd2_09427 *cmd)
 
 void *ovl_09427_5fe0(void *ctx, Cmd2_09427 *cmd)
 {
-    fn_op_1df0(cmd->b);
+    effect_set_opponents_visible(cmd->b);
     return cmd + 1;
 }

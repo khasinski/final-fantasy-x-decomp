@@ -4,19 +4,16 @@
 
 #include "p8_overlay.h"
 
-extern void fn_ovl_2510(P8Mtx *, P8Mtx *);
-extern void fn_ovl_2f40(void *);
-extern void fn_ovl_30e0(void *, P8Vec *);
-extern void fn_ovl_3fa0(P8List *, P8PObj *);
-extern void fn_ovl_40d0(P8List *);
-extern P8PObj *fn_ovl_4130(P8List *);
+extern void effect_copy_screen_camera_mtx(P8Mtx *, P8Mtx *);
+extern void effect_sound_seq_update(void *);
+extern void effect_vec_copy(void *, P8Vec *);
 
 static __inline__ void copy_vec(P8Vec *dst, const P8Vec *src)
 {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
+int particle_mgr_update(P8PppMgr *manager, void *arg1)
 {
     P8Mtx m;
     P8Mtx unit;
@@ -31,10 +28,10 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
     if (arg1 != 0) {
         g_pppPacketPtr = arg1;
     }
-    fn_ovl_2510(&g_pppScreenMatrix, &g_pppCameraMatrix);
+    effect_copy_screen_camera_mtx(&g_pppScreenMatrix, &g_pppCameraMatrix);
     sceVu0UnitMatrix(&unit);
 
-    while ((node = fn_ovl_4130(list)) != 0) {
+    while ((node = effect_list_iter_get(list)) != 0) {
         if (node->flags & 0x8000) {
             if (!(node->flags & 1)) {
                 if (node->delay == 0) {
@@ -88,13 +85,13 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                         g_PppCurrentHeapMgr = manager;
                         _pppAllFreePObject(slot);
                         node->flags &= 0x7FFF;
-                        fn_ovl_3fa0(list, node);
+                        effect_list_remove(list, node);
                     } else if (node->partCallbacks != 0) {
                         pppCallObjectCallbacks(slot, node->partCallbacks, node);
                     }
                     if (node->attachment != 0) {
-                        fn_ovl_30e0(node->attachment, &m.r[3]);
-                        fn_ovl_2f40(node->attachment);
+                        effect_vec_copy(node->attachment, &m.r[3]);
+                        effect_sound_seq_update(node->attachment);
                     }
                     node->frame++;
                 } else {
@@ -103,8 +100,8 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
             }
             count++;
         }
-        if (node == fn_ovl_4130(list)) {
-            fn_ovl_40d0(list);
+        if (node == effect_list_iter_get(list)) {
+            effect_list_iter_next(list);
         }
     }
     return count == 0;

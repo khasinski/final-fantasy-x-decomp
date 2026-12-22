@@ -34,7 +34,7 @@ typedef struct {
 } Ovl09494Work_09494_23c0;
 
 extern Ovl09494Work_09494_23c0 *D_01B0A310;
-extern void func_01B04FD8(int, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 
 void func_01B023C0(void)
 {
@@ -55,6 +55,6 @@ void func_01B02470(void)
     Ovl09494Work_09494_23c0 *w = D_01B0A310;
 
     w->v1B90.x = 0.0f;
-    func_01B04FD8(-1, w->f1B50, &w->v1B90);
+    effect_target_make_scale_rot_mtx(-1, w->f1B50, &w->v1B90);
     copy_vec(&w->v1BA0, &w->v1C10);
 }

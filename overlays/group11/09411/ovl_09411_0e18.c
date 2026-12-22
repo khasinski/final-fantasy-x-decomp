@@ -15,7 +15,7 @@ void ovl_09411_0e18(void)
 {
     EffSlot_09411 *s = &g_slot_7b60;
 
-    func_01B03F08(g_mgr_7f50, s, 4, 0, 0, 0, 0.1f);
+    particle_mgr_start(g_mgr_7f50, s, 4, 0, 0, 0, 0.1f);
     s->posD0[0] = 0.0f;
     s->posD0[1] = 0.0f;
     s->posD0[2] = 0.0f;

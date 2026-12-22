@@ -10,19 +10,19 @@ typedef struct {
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_3d00[];
+extern u8 effect_apply_damage_all[];
 extern u8 g_ovl_dat_04c8[];
 extern void *g_ovl_ptr_43d0;
 extern void *g_ovl_ptr_43d4;
 extern P8PppMgr g_ovl_mgr;
 extern OvlCtx g_ovl_ctx;
 
-extern void fn_ovl_3688(void *, void *, void *, int);
-extern void fn_ovl_3760(void *, void *, int, int, int, void *, float);
-extern void fn_ovl_0e40(int, void *, int);
-extern void fn_ovl_2ee8(void *, void *, void *);
-extern P8Task *fn_ovl_3400(P8TaskFn);
-extern void fn_ovl_35c8(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void effect_target_get_pos(int, void *, int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0918(P8Task *);
 
 int OVL_9076_FUNC(void)
@@ -38,12 +38,12 @@ int OVL_9076_FUNC(void)
     mgr = &g_ovl_mgr;
     }
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3688(mgr, g_ovl_dat_0040, g_ovl_ptr_43d0, 0x40000);
-    fn_ovl_3760(mgr, &g_ovl_ctx, 0, 0, OVL_9076_ARG4, g_ovl_dat_3d00, OVL_9076_ARG6);
-    fn_ovl_0e40(0, g_ovl_ctx.bD0, 5);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_43d0, 0x40000);
+    particle_mgr_start(mgr, &g_ovl_ctx, 0, 0, OVL_9076_ARG4, effect_apply_damage_all, OVL_9076_ARG6);
+    effect_target_get_pos(0, g_ovl_ctx.bD0, 5);
     p += 0x140000;
-    fn_ovl_2ee8(p, g_ovl_res, g_ovl_dat_04c8);
+    effect_sound_seq_init(p, g_ovl_res, g_ovl_dat_04c8);
     g_ovl_ctx.w110 = p;
-    fn_ovl_35c8(fn_ovl_3400(fn_ovl_0918));
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0918));
     return 0;
 }

@@ -238,7 +238,7 @@ wait:
         : "r"(pt), "r"(buf), "r"(sin_tbl) \
         : "$2", "$3", "$10", "memory")
 
-void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
+void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
 {
     F7Buf *buf;
     /* DEBT(REG): Keep the packet byte length and DMA tag word in a2 across both flushes. */

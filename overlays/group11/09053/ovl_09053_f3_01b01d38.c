@@ -2,7 +2,7 @@
 
 /* F3 TU rank 153. */
 
-void func_01B01D38(int idx, void *m)
+void effect_target_get_root_mtx(int idx, void *m)
 {
-    Ch_GetRootGlobalMatrix(func_01B01630(idx), m);
+    Ch_GetRootGlobalMatrix(effect_target_get_handle(idx), m);
 }

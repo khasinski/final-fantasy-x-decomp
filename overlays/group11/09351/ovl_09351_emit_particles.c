@@ -8,7 +8,7 @@ extern ParticleModel D_01B0D700;
 extern struct {
     int unused, count;
 } D_01B011F0;
-extern void func_01B08B18(void *, ParticleModel *, int, int, int, int, float);
+extern void particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
 extern void func_01B04ED8(ParticleModel *);
 extern void func_01B0C4E0(ColorTrack *, int);
 extern void func_01B0D208(Burst *, int);
@@ -62,7 +62,7 @@ void func_01B04F20(void) {
     }
 
     model = &D_01B0D700;
-    func_01B08B18(D_01B0D6B8, model, 0, 0, 0, 0, 0.2f);
+    particle_mgr_start(D_01B0D6B8, model, 0, 0, 0, 0, 0.2f);
     {
         /* DEBT(REG): Keep callback/phase in $3, position in $2, tag in $4. */
         /* DEBT(TYPE): pinned $3 holds update callback pointer then s32 phase. */
@@ -101,7 +101,7 @@ void func_01B04F20(void) {
     func_01B0C4E0(second, 60);
 
     for (i = 0; i < D_01B011F0.count; i++) {
-        func_01B07588(i, 6);
+        effect_target_set_damage_motion(i, 6);
     }
     burst = &effect->burst;
     burst->color[0] = 128;

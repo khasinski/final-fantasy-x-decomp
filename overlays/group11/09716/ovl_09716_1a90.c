@@ -11,8 +11,8 @@ typedef struct {
 
 extern Obj1A90 *D_01B07ED0;
 extern void func_01B01920(P8Task *);
-extern P8Task *func_01B04850(P8TaskFn);
-extern void func_01B04A18(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B01A90(void)
 {
@@ -22,5 +22,5 @@ void func_01B01A90(void)
     v0->w5BC = 60;
     v0->w5C0 = 500;
     v0->w5C4 = 500;
-    func_01B04A18(func_01B04850(func_01B01920));
+    effect_task_enqueue(effect_task_alloc(func_01B01920));
 }

@@ -38,11 +38,11 @@ typedef struct {
 
 extern u8 D_01B012E8[];
 
-extern void func_01B040E8(void *, void *, s32, s32, s32, void *, float);
-extern float func_01B04FC0(void *, void *);
-extern float func_01B01C18(s32);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
+extern float vec3_distance(void *, void *);
+extern float effect_target_get_ground_y(s32);
 extern void func_01B05B20(void *, s32, float);
-extern void func_01B03E08(void *);
+extern void effect_task_free(void *);
 
 void ovl_09424_0dd8(TaskDD8 *a0)
 {
@@ -64,24 +64,24 @@ void ovl_09424_0dd8(TaskDD8 *a0)
 
     s2 = D_01B08300;
     s4 = s5;
-    func_01B040E8(s2, s4, 1, 0, 0, 0, 0.1f);
+    particle_mgr_start(s2, s4, 1, 0, 0, 0, 0.1f);
     pD0 = &s4->vecD0;
     func_01B01350(pD0);
     {
         Vec4 *p10 = &v10;
         MMI_COPY_VEC_A3(p10, pD0);
-        func_01B017C8(0, &v20, 0);
+        effect_target_get_pos(0, &v20, 0);
         v10.y = 0.0f;
         v20.y = 0.0f;
         p360 = &s4->vec360;
-        v00.x = func_01B04FC0(p10, &v20) * 1000.0f + 1000.0f;
+        v00.x = vec3_distance(p10, &v20) * 1000.0f + 1000.0f;
     }
     v00.x += op_random(500.0f);
     v00.y = 0.0f;
     v00.z = 0.0f;
     v00.w = 1.0f;
-    func_01B01C68(-1, 6, &v00, p360);
-    s4->vec360.y = func_01B01C18(-1) - 15.0f;
+    effect_target_get_bone_pos(-1, 6, &v00, p360);
+    s4->vec360.y = effect_target_get_ground_y(-1) - 15.0f;
     s4->vec360.y += op_random(2.0f);
     s4->vec360.w = 1.0f;
     s4->p380 = s2;
@@ -92,10 +92,10 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     func_01B05B20(s4, 1, 6.0f);
 
     s4 = (Work4E0 *)((u8 *)s4 + 0x3A0);
-    s0 = (s32)(func_01B04FC0(pD0, p360) / 6.0f);
+    s0 = (s32)(vec3_distance(pD0, p360) / 6.0f);
     {
         float rate = (op_random_p(0.25f) + 0.75f) * 0.1f;
-        func_01B040E8(s2, s4, 3, s0, 0, D_01B012E8, rate);
+        particle_mgr_start(s2, s4, 3, s0, 0, D_01B012E8, rate);
     }
     MMI_COPY_VEC_A3(&s4->vecD0, &s5->vec360);
 
@@ -115,5 +115,5 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     }
     s4->fC4 = ang;
 
-    func_01B03E08(a0);
+    effect_task_free(a0);
 }

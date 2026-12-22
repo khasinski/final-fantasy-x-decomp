@@ -35,25 +35,25 @@ extern u8 *D_01B09E04;
 extern u8 *D_01B09E08;
 extern u8 D_01B0F490[];
 
-extern void func_01B03380(int);
-extern void func_01B05F18(void *, void *, void *, int);
+extern void effect_targets_init_field(int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B09678(void *, int);
 extern void func_01B08ED0(EffectScript *, EffectScriptWord *);
-extern void func_01B05500(int);
-extern P8Task *func_01B05C90(P8TaskFn);
-extern void func_01B05E58(P8Task *);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B09750(void *);
 extern int func_01B08EF0(EffectScript *);
-extern int func_01B05170(P8Motion *);
-extern void func_01B05D10(void *);
-extern int func_01B060D0(void *, void *);
-extern float func_01B035A8(int);
-extern void func_01B036D0(int, void *, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_task_free(void *);
+extern int particle_mgr_update(void *, void *);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 extern void func_01B098F8(void *);
 struct Chr;
-extern struct Chr *func_01B03518(int);
-extern void func_01B047C0(int, int);
-extern void func_01B04768(int, int);
+extern struct Chr *effect_target_get_handle(int);
+extern void effect_target_set_calc_norm(int, int);
+extern void effect_target_set_draw_en_effect(int, int);
 extern void Ch_ClutCreate(struct Chr *);
 struct T6_PackBuf;
 extern void op_chara_hsv_make(struct Chr *chr, struct T6_PackBuf *buf);
@@ -78,27 +78,27 @@ int func_01B023C8(void)
     D_01B09E00 = (Obj9397 *)(base + 0x1C6800);
     D_01B00808[0] = 0x14;
     D_01B00808[1] = 0;
-    func_01B03380(D_01B09D30);
+    effect_targets_init_field(D_01B09D30);
 
     s0 = &D_01B09D38;
     s0->cfg = P8ParticleConfig(D_01B0F490, 0);
-    func_01B05F18(s0, D_01B00040, base, 0x40000);
+    particle_mgr_init(s0, D_01B00040, base, 0x40000);
     func_01B02618();
     func_01B026C0();
     func_01B02748();
     func_01B09678(base + 0x1C4000, 0x20);
     func_01B08ED0(&D_01B09D80, D_01B00718);
-    func_01B05500(1);
+    effect_set_map_color_mod(1);
 
-    task = func_01B05C90(func_01B02530);
+    task = effect_task_alloc(func_01B02530);
     task->group = 1;
-    func_01B05E58(task);
+    effect_task_enqueue(task);
 
     func_01B09750(D_01B09E00->sub1190);
 
-    task = func_01B05C90(func_01B025B0);
+    task = effect_task_alloc(func_01B025B0);
     task->group = 2;
-    func_01B05E58(task);
+    effect_task_enqueue(task);
 
     return 0;
 }
@@ -108,11 +108,11 @@ void func_01B02530(P8Task *a0)
     Obj9397 *s1 = D_01B09E00;
     int s0 = func_01B08EF0(&D_01B09D80);
 
-    func_01B05170(&D_01B09DE0);
+    effect_motion_seq_update(&D_01B09DE0);
     if (s0 == 1) {
         s1->w145C = 1;
         func_01B02678();
-        func_01B05D10(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -120,7 +120,7 @@ void func_01B025B0(P8Task *task)
 {
     Obj9397 *s0 = D_01B09E00;
 
-    if (func_01B060D0(&D_01B09D38, D_01B09D7C) == 1 && s0->w145C == 1) {
+    if (particle_mgr_update(&D_01B09D38, D_01B09D7C) == 1 && s0->w145C == 1) {
         MsEffectTerminate(D_01B09D30);
     }
 }
@@ -130,10 +130,10 @@ void func_01B02618(void)
     Obj9397 *s0 = D_01B09E00;
 
     s0->wE40 = 0;
-    s0->fE44 = func_01B035A8(-1);
+    s0->fE44 = effect_target_get_yaw(-1);
     s0->wE48 = 0;
     s0->wE4C = 0;
-    func_01B036D0(-1, &s0->qE50, 3);
+    effect_target_get_pos(-1, &s0->qE50, 3);
     s0->w1440 = 0;
     s0->w145C = 0;
     D_01B09DF4 = 1;
@@ -142,26 +142,26 @@ void func_01B02618(void)
 void func_01B02678(void)
 {
     func_01B098F8(D_01B09E00->sub1190);
-    Ch_ClutDispose(func_01B03518(-1));
-    func_01B047C0(-1, 0);
-    func_01B04768(-1, 0);
+    Ch_ClutDispose(effect_target_get_handle(-1));
+    effect_target_set_calc_norm(-1, 0);
+    effect_target_set_draw_en_effect(-1, 0);
 }
 
 void func_01B026C0(void)
 {
-    struct Chr *s0 = func_01B03518(-1);
+    struct Chr *s0 = effect_target_get_handle(-1);
 
     Ch_TextureSetImageBase(s0, -1, 0x3C00);
     Ch_TextureSetClutBase(s0, -1, 0x2EE0);
     op_mdc_all_make_delhide(D_01B09E04, s0, 1, 0);
     Ch_TextureSetImageBase(s0, -1, -1);
     Ch_TextureSetClutBase(s0, -1, -1);
-    func_01B047C0(-1, 1);
+    effect_target_set_calc_norm(-1, 1);
 }
 
 void func_01B02748(void)
 {
-    struct Chr *s0 = func_01B03518(-1);
+    struct Chr *s0 = effect_target_get_handle(-1);
 
     Ch_ClutCreate(s0);
     op_chara_hsv_make(s0, (struct T6_PackBuf *)D_01B09E08);

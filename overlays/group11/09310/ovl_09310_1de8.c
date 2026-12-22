@@ -4,10 +4,10 @@
 #include "externs.h"
 extern u8 *D_01B07154;
 
-extern void func_01B028C8(int, float *);
-extern void func_01B03BC8(int, float *);
-extern void func_01B03C28(float *);
-extern int func_01B021C0(int);
+extern void effect_target_get_root_mtx(int, float *);
+extern void effect_target_get_root_light_mtx(int, float *);
+extern void effect_get_light_color_mtx(float *);
+extern int effect_target_get_handle(int);
 extern void func_01B00920(void);
 extern void func_01B00AF0(int, void *, float *, float *, unsigned long, float, int, float);
 extern void func_01B00A00(void);
@@ -59,10 +59,10 @@ void func_01B01DE8(void)
     }
 
     sceVu0UnitMatrix(m3);
-    func_01B028C8(-1, m0);
-    func_01B03BC8(-1, m1);
-    func_01B03C28(m2);
-    tmp = func_01B021C0(-1);
+    effect_target_get_root_mtx(-1, m0);
+    effect_target_get_root_light_mtx(-1, m1);
+    effect_get_light_color_mtx(m2);
+    tmp = effect_target_get_handle(-1);
     func_01B00920();
 
     D_01B07158 += 0.02f;

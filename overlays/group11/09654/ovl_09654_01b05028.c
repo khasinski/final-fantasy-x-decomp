@@ -11,7 +11,7 @@ void func_01B05028(u8 *a0)
     u8 *p80 = a0 + 0x80;
     float s;
 
-    g_fn_7c70(m0, m1);
+    effect_copy_screen_camera_mtx(m0, m1);
     sceVu0InversMatrix(p80, m1);
     v[0] = 0.0f;
     v[1] = 0.0f;

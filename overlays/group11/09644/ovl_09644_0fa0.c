@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern void func_01B04310(int);
+extern void effect_task_run_group(int);
 
 int ovl_09644_0fa0(void)
 {
-    func_01B04310(0);
-    func_01B04310(2);
+    effect_task_run_group(0);
+    effect_task_run_group(2);
     return 0;
 }

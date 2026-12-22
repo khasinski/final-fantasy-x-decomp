@@ -15,8 +15,6 @@ extern float D_01B004F0[][4];
 extern float D_01B00520[][4];
 extern float D_01B00530[][4];
 
-extern void func_01B02A30(int, float *, int);
-
 void func_01B013C0(TargetMotion_09492 *s2)
 {
     float v0[4];
@@ -36,14 +34,14 @@ void func_01B013C0(TargetMotion_09492 *s2)
         p3 = D_01B00520[s2->alternate];
         p4 = D_01B00530[s2->alternate];
         v3[0] = 0.0f;
-        v3[1] = func_01B02908(0);
+        v3[1] = effect_target_get_yaw(0);
         v3[2] = 0.0f;
         v3[3] = 0.0f;
-        func_01B02A30(0, v4, 0);
-        func_01B06188(v3, v4, p3);
+        effect_target_get_pos(0, v4, 0);
+        vec3_add_rotated_offset(v3, v4, p3);
         p3 = v4;
-        func_01B02A30(0, v5, 0);
-        func_01B06188(v3, v5, p4);
+        effect_target_get_pos(0, v5, 0);
+        vec3_add_rotated_offset(v3, v5, p4);
         p4 = v5;
     }
 
@@ -60,7 +58,7 @@ void func_01B013C0(TargetMotion_09492 *s2)
         float *a2 = pv1;
         float *a1 = v0;
         v1[3] = one;
-        func_01B06080(v3, a1, a2);
+        vec3_dir_to_pitch_yaw(v3, a1, a2);
         v3[0] = 0.0f;
         {
             float *p760 = s2->approach;
@@ -76,7 +74,7 @@ void func_01B013C0(TargetMotion_09492 *s2)
     COPY_VEC4_BOTH(s2->destination, pv1);
 
     s2->initialRotation[0] = 0.0f;
-    s2->initialRotation[1] = func_01B02908(-1);
+    s2->initialRotation[1] = effect_target_get_yaw(-1);
     {
         float *p730 = s2->targetRotation;
         s2->initialRotation[2] = 0.0f;
@@ -84,9 +82,9 @@ void func_01B013C0(TargetMotion_09492 *s2)
         COPY_VEC4_BOTH(p730, v3);
     }
 
-    func_01B02A30(0, pv1, 0);
-    func_01B06080(v3, v0, pv1);
-    if (s2->targetRotation[1] <= func_01B06358(s2->targetRotation[1], v3[1])) {
+    effect_target_get_pos(0, pv1, 0);
+    vec3_dir_to_pitch_yaw(v3, v0, pv1);
+    if (s2->targetRotation[1] <= angle_unwrap_signed(s2->targetRotation[1], v3[1])) {
         s2->side = 0;
     } else {
         s2->side = 1;

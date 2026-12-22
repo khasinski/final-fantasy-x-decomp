@@ -7,10 +7,10 @@ typedef struct {
 
 extern u8 D_01B0EB10[];
 
-extern void func_01B04120(void *, int, int);
+extern void effect_vibrate_stream_play(void *, int, int);
 
 void ovl_09476_1778(Ovl09476Obj_1778 *obj)
 {
-    func_01B04120(D_01B0EB10, 2, 1);
+    effect_vibrate_stream_play(D_01B0EB10, 2, 1);
     obj->fn104 = 0;
 }

@@ -18,9 +18,9 @@ typedef struct Ovl09209E48_09209 {
 extern Ovl09209E48_09209 D_01B00E48;
 extern Ovl09209Work *D_01B0BD58;
 
-void func_01B05750(int a0, int a1);
-void func_01B05968(int a0, int a1);
-void func_01B05EA8(int a0, float f0, float f1, float f2, int a1);
+void effect_target_set_motion_speed(int a0, int a1);
+void effect_target_set_effect_level(int a0, int a1);
+void effect_target_set_shade_color(int a0, float f0, float f1, float f2, int a1);
 void func_01B09080(int a0);
 void func_01B091C0(void);
 EffectCamera *func_01B093B0(int a0);
@@ -47,10 +47,10 @@ void func_01B02428(void)
 {
     int i;
 
-    func_01B05968(-1, 1);
+    effect_target_set_effect_level(-1, 1);
     for (i = 0; i < D_01B00E48.count; i++) {
-        func_01B05EA8(i, 1.0f, 1.0f, 1.0f, 1);
-        func_01B05750(i, -1);
+        effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 1);
+        effect_target_set_motion_speed(i, -1);
     }
     func_01B091C0();
 }

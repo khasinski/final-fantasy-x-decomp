@@ -14,8 +14,8 @@ typedef struct {
 
 extern Cnt2258_09436_2258 D_01B008F8;
 
-extern void func_01B03E98(s32, s32);
-extern void func_01B03F88(s32, s32);
+extern void effect_target_set_org_mtx(s32, s32);
+extern void effect_apply_damage(s32, s32);
 
 typedef struct {
     float mat00[12];
@@ -90,8 +90,8 @@ void func_01B02258(void) {
                 copy_vec(it->vec70, it->vec30);
             }
             if (it->unkD0 == 0) {
-                func_01B03E98(i, 0);
-                func_01B03F88(func_01B029D8(i), 0);
+                effect_target_set_org_mtx(i, 0);
+                effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         }
     }

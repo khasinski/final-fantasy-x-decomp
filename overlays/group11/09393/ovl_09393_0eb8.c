@@ -42,20 +42,20 @@ void Ch_Dispose(void *v);
 int Ch_EnClip(void *chr, int enable);
 void MsEffectTerminate(int eff_id);
 
-void *func_01B01AE8(int idx);
-float func_01B01B78(int a0);
+void *effect_target_get_handle(int idx);
+float effect_target_get_yaw(int a0);
 void func_01B01CA0(int a0, void *a1, int a2);
-void func_01B029D8(int idx, int val);
-void func_01B02F10(int idx, void *dst);
-void *func_01B032A8(int id);
-void func_01B032E8(int id);
-int func_01B046A0(void *a0, void *a1);
+void effect_target_set_hide_effect(int idx, int val);
+void effect_target_set_org_mtx(int idx, void *dst);
+void *effect_chr_alloc_with_mgrp(int id);
+void effect_chr_dispose_with_mgrp(int id);
+int particle_mgr_update(void *a0, void *a1);
 
 void func_01B00EB8(void)
 {
     Work09393_09393_0eb8 *w = D_01B07C10;
 
-    if (func_01B046A0(D_01B07AE8, D_01B07B2C) == 1 && w->unk1C60 == 1) {
+    if (particle_mgr_update(D_01B07AE8, D_01B07B2C) == 1 && w->unk1C60 == 1) {
         MsEffectTerminate(D_01B07AE0);
     }
 }
@@ -66,7 +66,7 @@ void func_01B00F20(void)
     int i;
 
     w->unk1A10 = 0;
-    w->unk1A14 = func_01B01B78(-1);
+    w->unk1A14 = effect_target_get_yaw(-1);
     w->unk1A18 = 0;
     w->unk1A1C = 0;
     func_01B01CA0(-1, w->unk1A20, 3);
@@ -79,13 +79,13 @@ void func_01B00F20(void)
 
 void func_01B00FB0(void)
 {
-    func_01B029D8(0, 1);
-    func_01B029D8(1, 1);
-    func_01B029D8(2, 1);
-    Ch_Dispose(func_01B01AE8(0));
-    Ch_Dispose(func_01B01AE8(1));
-    Ch_Dispose(func_01B01AE8(2));
-    func_01B032E8(0x10AF);
+    effect_target_set_hide_effect(0, 1);
+    effect_target_set_hide_effect(1, 1);
+    effect_target_set_hide_effect(2, 1);
+    Ch_Dispose(effect_target_get_handle(0));
+    Ch_Dispose(effect_target_get_handle(1));
+    Ch_Dispose(effect_target_get_handle(2));
+    effect_chr_dispose_with_mgrp(0x10AF);
 }
 
 void func_01B01020(void)
@@ -95,23 +95,23 @@ void func_01B01020(void)
     void *c;
     int i;
 
-    c = func_01B032A8(0x10AF);
+    c = effect_chr_alloc_with_mgrp(0x10AF);
     p->chrs[0] = c;
     p->ids[0] = 0x20;
     Ch_EnClip(c, 0);
 
-    c = func_01B032A8(0x10AF);
+    c = effect_chr_alloc_with_mgrp(0x10AF);
     p->chrs[1] = c;
     p->ids[1] = 0x21;
     Ch_EnClip(c, 0);
 
-    c = func_01B032A8(0x10AF);
+    c = effect_chr_alloc_with_mgrp(0x10AF);
     p->chrs[2] = c;
     p->ids[2] = 0x22;
     Ch_EnClip(c, 0);
 
     for (i = 0; i < 3; i++) {
-        func_01B02F10(i, w->unk18F0[i]);
+        effect_target_set_org_mtx(i, w->unk18F0[i]);
         *(int *)&w->unk19B0[i][0] = 0;
         *(int *)&w->unk19B0[i][1] = 0;
         *(int *)&w->unk19B0[i][2] = 0;
@@ -120,6 +120,6 @@ void func_01B01020(void)
         *(int *)&w->unk19E0[i][1] = 0;
         *(int *)&w->unk19E0[i][2] = 0;
         *(float *)((u8 *)w + 0x19EC + i * 0x10) = 1.0f;
-        func_01B029D8(i, 1);
+        effect_target_set_hide_effect(i, 1);
     }
 }

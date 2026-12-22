@@ -13,7 +13,7 @@
     "functions": 1,
     "discovered_code_bytes": 44,
     "syms": {
-      "fn_ovl_4f38": "0x01B04F38",
+      "shape_draw_work_reset": "0x01B04F38",
       "g_ovl_ptr_0744": "0x01B00744",
       "g_ovl_ptr_5ab0": "0x01B05AB0"
     },
@@ -36,11 +36,11 @@
     "discovered_code_bytes": 528,
     "syms": {
       "fn_ovl_0ea8": "0x01B00EA8",
-      "fn_ovl_38d0": "0x01B038D0",
-      "fn_ovl_4020": "0x01B04020",
-      "fn_ovl_4140": "0x01B04140",
-      "fn_ovl_4698": "0x01B04698",
-      "fn_ovl_4f78": "0x01B04F78",
+      "effect_task_free": "0x01B038D0",
+      "particle_mgr_free": "0x01B04020",
+      "particle_mgr_get_shape_anim": "0x01B04140",
+      "bezier_eval_quad": "0x01B04698",
+      "shape_player_init": "0x01B04F78",
       "fn_ovl_5680": "0x01B05680",
       "g_ovl_ctx": "0x01B05B00",
       "g_ovl_mgr": "0x01B05AB8",
@@ -65,7 +65,7 @@
     "functions": 1,
     "discovered_code_bytes": 1036,
     "syms": {
-      "fn_ovl_2960": "0x01B02960",
+      "effect_copy_screen_camera_mtx": "0x01B02960",
       "g_ovl_draw": "0x01B00730"
     },
     "cflags": [
@@ -77,7 +77,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -86,7 +86,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -95,7 +95,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -104,7 +104,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -113,7 +113,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -122,7 +122,7 @@
         "text_start": "0x01B051E8",
         "text_end": "0x01B055F4",
         "syms": {
-          "fn_ovl_2960": "0x01B02970",
+          "effect_copy_screen_camera_mtx": "0x01B02970",
           "g_ovl_draw": "0x01B00780"
         }
       }
@@ -142,8 +142,8 @@
     "functions": 2,
     "discovered_code_bytes": 288,
     "syms": {
-      "fn_ovl_3850": "0x01B03850",
-      "fn_ovl_3a18": "0x01B03A18",
+      "effect_task_alloc": "0x01B03850",
+      "effect_task_enqueue": "0x01B03A18",
       "fn_ovl_5718": "0x01B05718",
       "g_part_buf": "0x01B0AA30",
       "g_part_cur": "0x01B0AA34",
@@ -186,16 +186,16 @@
       "fn_ovl_0bf8": "0x01B00BF8",
       "fn_ovl_0c78": "0x01B00C78",
       "fn_ovl_0e88": "0x01B00E88",
-      "fn_ovl_1168": "0x01B01168",
-      "fn_ovl_1290": "0x01B01290",
-      "fn_ovl_18d8": "0x01B018D8",
-      "fn_ovl_2c78": "0x01B02C78",
-      "fn_ovl_3338": "0x01B03338",
-      "fn_ovl_3850": "0x01B03850",
-      "fn_ovl_3a18": "0x01B03A18",
-      "fn_ovl_3ad8": "0x01B03AD8",
-      "fn_ovl_3bb0": "0x01B03BB0",
-      "fn_ovl_4150": "0x01B04150",
+      "effect_target_get_yaw": "0x01B01168",
+      "effect_target_get_pos": "0x01B01290",
+      "effect_targets_get_center_pos": "0x01B018D8",
+      "effect_motion_seq_init": "0x01B02C78",
+      "effect_sound_seq_init": "0x01B03338",
+      "effect_task_alloc": "0x01B03850",
+      "effect_task_enqueue": "0x01B03A18",
+      "particle_mgr_init": "0x01B03AD8",
+      "particle_mgr_start": "0x01B03BB0",
+      "effect_apply_damage_all": "0x01B04150",
       "fn_ovl_55e8": "0x01B055E8"
     },
     "cflags": [

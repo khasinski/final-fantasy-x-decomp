@@ -17,11 +17,11 @@ void ovl_09314_1578(P8Task *a0)
 
     a0->arg.value--;
     if (a0->arg.value <= 0) {
-        func_01B04218(a0);
+        effect_task_free(a0);
         return;
     }
 
-    func_01B01BD8(-1, &v00, 3);
+    effect_target_get_pos(-1, &v00, 3);
     v00.y -= 1.0f;
     v20.x = 0.0f;
     v20.z = 0.0f;
@@ -35,11 +35,11 @@ void ovl_09314_1578(P8Task *a0)
         if (s1 == 0) {
             return;
         }
-        func_01B058C0(s1, op_oef2_a_get(&D_01B0E110, 9, 0));
+        shape_player_init(s1, op_oef2_a_get(&D_01B0E110, 9, 0));
         MMI_COPY_VEC_A3(&s1->position, &v00);
         v20.y = op_random(6.2831855f);
         v10.z = op_random(10.0f) + 20.0f;
-        func_01B05330(&v20, &s1->position, &v10);
+        vec3_add_rotated_offset(&v20, &s1->position, &v10);
         s1->velocity[0] = 0.0f;
         s1->velocity[1] = 0.0f;
         s1->velocity[2] = 0.0f;

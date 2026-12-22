@@ -34,11 +34,11 @@ void func_01B04570(P8Task *task) {
         if (item->remaining == 0) {
             s32 mode;
             func_01B04478(item, p280, blk->mode);
-            func_01B0A388(&D_01B0DEB0, &item->moving);
+            particle_mgr_free(&D_01B0DEB0, &item->moving);
             mode = blk->mode;
             if (mode != 0) {
                 blk->completed++;
-                func_01B09C38(task);
+                effect_task_free(task);
                 return;
             }
             item->remaining--;
@@ -46,7 +46,7 @@ void func_01B04570(P8Task *task) {
     } else {
         if (sub->steps <= 0) {
             blk->completed++;
-            func_01B09C38(task);
+            effect_task_free(task);
             return;
         }
         sub->steps--;

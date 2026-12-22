@@ -38,5 +38,5 @@ void func_01B027E0(void)
     }
     lerp_vec(t0 + 0x1C00, (float *)(t0 + 0x1C30), (float *)(t0 + 0x1C40), t);
     wrap_angle((float *)(t0 + 0x1BF0), 0.9424779f);
-    func_01B052B8(1, t0 + 0x1BB0, t0 + 0x1BF0);
+    effect_target_make_scale_rot_mtx(1, t0 + 0x1BB0, t0 + 0x1BF0);
 }

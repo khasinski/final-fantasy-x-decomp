@@ -13,23 +13,23 @@ extern void D_01B00BA0(P8Task *);
 extern void D_01B00C80(P8Task *);
 extern void D_01B00BD0(P8Task *);
 
-extern void func_01B02C90(s32);
-extern s32 func_01B02CC0(s32);
-extern void func_01B03F40(void *, void *, void *, s32);
+extern void effect_chr_load_start(s32);
+extern s32 effect_chr_load_poll(s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B00C58(void);
-extern void func_01B03528(s32);
-extern P8Task *func_01B03CB8(P8TaskFn);
-extern void func_01B03E80(P8Task *);
+extern void effect_set_map_color_mod(s32);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B05CD0(void *, s32);
 
 void ovl_09249_0a30(void)
 {
-    func_01B02C90(12308);
+    effect_chr_load_start(12308);
 }
 
 s32 ovl_09249_0a38(void)
 {
-    return func_01B02CC0(12308) == 1;
+    return effect_chr_load_poll(12308) == 1;
 }
 
 s32 ovl_09249_0a60(void)
@@ -45,18 +45,18 @@ s32 ovl_09249_0a60(void)
     D_01B062B0 = s1 + 0x1A8000;
     s0 = &D_01B062C0;
     s0->cfg = P8ParticleConfig(D_01B0BA10, 0);
-    func_01B03F40(s0, D_01B00040, D_01B06300, 0x40000);
+    particle_mgr_init(s0, D_01B00040, D_01B06300, 0x40000);
     func_01B00C58();
-    func_01B03528(1);
-    n = func_01B03CB8(D_01B00BA0);
+    effect_set_map_color_mod(1);
+    n = effect_task_alloc(D_01B00BA0);
     n->group = 1;
-    func_01B03E80(n);
-    n = func_01B03CB8(D_01B00C80);
+    effect_task_enqueue(n);
+    n = effect_task_alloc(D_01B00C80);
     n->group = 1;
-    func_01B03E80(n);
+    effect_task_enqueue(n);
     func_01B05CD0(s1 + 0x1A0000, 256);
-    n = func_01B03CB8(D_01B00BD0);
+    n = effect_task_alloc(D_01B00BD0);
     n->group = 2;
-    func_01B03E80(n);
+    effect_task_enqueue(n);
     return 0;
 }

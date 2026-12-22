@@ -4,26 +4,26 @@
 #include "externs.h"
 extern u8 D_01B08A50[];
 
-extern void func_01B02CC0(int);
-extern void func_01B03070(int, int);
-extern void func_01B03448(int);
-extern void func_01B03B40(void *, int);
-extern void func_01B04BF0(void *);
+extern void effect_set_opponents_visible(int);
+extern void effect_target_set_org_mtx(int, int);
+extern void effect_chr_dispose_with_mgrp(int);
+extern void effect_motion_seq_end(void *, int);
+extern void particle_mgr_free_all(void *);
 extern void func_01B06298(void);
 
 void ovl_09644_1478(void)
 {
-    Ch_Dispose(func_01B01C48(2));
-    func_01B03448(0x3016);
-    func_01B03070(0, 0);
-    func_01B03070(-1, 0);
-    func_01B03070(1, 0);
-    func_01B03B40(D_01B08A50, 0);
-    func_01B02AC8(0, 1);
-    func_01B02CC0(1);
-    func_01B02AC8(-1, 1);
+    Ch_Dispose(effect_target_get_handle(2));
+    effect_chr_dispose_with_mgrp(0x3016);
+    effect_target_set_org_mtx(0, 0);
+    effect_target_set_org_mtx(-1, 0);
+    effect_target_set_org_mtx(1, 0);
+    effect_motion_seq_end(D_01B08A50, 0);
+    effect_target_set_visible(0, 1);
+    effect_set_opponents_visible(1);
+    effect_target_set_visible(-1, 1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     func_01B06298();
-    func_01B04BF0(D_01B08948);
+    particle_mgr_free_all(D_01B08948);
 }

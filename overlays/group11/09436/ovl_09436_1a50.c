@@ -8,9 +8,9 @@ static inline void copy_vec(void *dst, void *src) {
 
 extern u8 *D_01B09358;
 
-extern float func_01B060C0(float, float, float, float, float, float);
-extern float func_01B06550(float, float);
-extern void func_01B04418(s32, void *, void *);
+extern float curve_blend_5pt(float, float, float, float, float, float);
+extern float angle_unwrap_signed(float, float);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void func_01B01998(void);
 
 void func_01B01A50(EffectScript *a0) {
@@ -33,10 +33,10 @@ void func_01B01A50(EffectScript *a0) {
     p0 = (float *)(s + 0xF90);
     for (i = 0; i < 3; i++) {
         float diff = p1[i] - p0[i];
-        dst[i] = p0[i] + func_01B060C0(diff, diff * 1.01f, diff * 1.5f, diff, 0.0f, t);
+        dst[i] = p0[i] + curve_blend_5pt(diff, diff * 1.01f, diff * 1.5f, diff, 0.0f, t);
     }
 
-    ang = func_01B06550(*(float *)(s + 0xF54), *(float *)(s + 0xFB4)) * (1.0f - t) + *(float *)(s + 0xF54) * t;
+    ang = angle_unwrap_signed(*(float *)(s + 0xF54), *(float *)(s + 0xFB4)) * (1.0f - t) + *(float *)(s + 0xF54) * t;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
@@ -44,7 +44,7 @@ void func_01B01A50(EffectScript *a0) {
     }
     *(float *)(s + 0xF54) = ang;
 
-    func_01B04418(-1, s + 0xD10, s + 0xF50);
+    effect_target_make_scale_rot_mtx(-1, s + 0xD10, s + 0xF50);
 
     if (*(s32 *)(s + 0x54B4) == 10) {
         func_01B01998();

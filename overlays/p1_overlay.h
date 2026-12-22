@@ -40,7 +40,7 @@ typedef struct P1Sub {
 
 typedef struct P1Obj300 {
     u8 pad00[0x28];
-    u8 *model;          /* 0x28: model data (func_01B08988 layout) */
+    u8 *model;          /* 0x28: model data (opus_subdiv_mesh_size layout) */
     u8 pad2C[0x7C];
 } P1Obj300;
 
@@ -104,12 +104,12 @@ struct Chr;
 void Sg_FadeOutW(int v);
 
 /* overlay-internal (other p1 units) */
-void func_01B08330(P1Ring *ring, P1Sub *sub);
-void func_01B08430(void *work, P1Sub *sub, P1Th *th, int h212);
-int func_01B08988(struct P1Model *model);
-void func_01B08A10(void *work, u8 *model, P1Th *th);
-void func_01B08E08(void *work, P1Sub *sub, P1Sub *other, P1Th *th, void *m280, void *m2C0);
-void func_01B09498(struct P1SlotList *list, u32 n);
-void func_01B094D8(void *work, void *other_work, P1Sub *sub, P1Sub *other, P1Th *th, void *mC0, int h212);
+void opus_arc_emit(P1Ring *ring, P1Sub *sub);
+void opus_arcs_draw(void *work, P1Sub *sub, P1Th *th, int h212);
+int opus_subdiv_mesh_size(struct P1Model *model);
+void opus_subdiv_mesh_build(void *work, u8 *model, P1Th *th);
+void opus_subdiv_mesh_draw(void *work, P1Sub *sub, P1Sub *other, P1Th *th, void *m280, void *m2C0);
+void opus_orbit_particles_init(struct P1SlotList *list, u32 n);
+void opus_orbit_particles_draw(void *work, void *other_work, P1Sub *sub, P1Sub *other, P1Th *th, void *mC0, int h212);
 
 #endif

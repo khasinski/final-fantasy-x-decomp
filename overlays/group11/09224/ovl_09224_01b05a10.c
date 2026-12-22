@@ -3,9 +3,9 @@
 #include "vu0.h"
 
 void sceVu0SubVector(float dst[4], float a[4], float b[4]);
-void func_01B038A0(P8Task *task);
-void func_01B048B0(EffectVec *rot, EffectVec *from, EffectVec *to);
-void func_01B04F68(Flight *s, float m[4][4], int a2);
+void effect_task_free(P8Task *task);
+void vec3_dir_to_pitch_yaw(EffectVec *rot, EffectVec *from, EffectVec *to);
+void shape_draw_object_list(Flight *s, float m[4][4], int a2);
 void func_01B051A8(AnimatedTrail *p, float m[4][4], EffectVec *pos);
 
 void func_01B05AB8(P8Task *task);
@@ -21,15 +21,15 @@ void func_01B05A10(Flight *s, float speed)
     s->vel.y = 0.0f;
     s->vel.w = 0.0f;
     s->vel.z = -speed;
-    func_01B048B0(&rot, &s->pos, &s->target);
+    vec3_dir_to_pitch_yaw(&rot, &s->pos, &s->target);
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixX(m, m, rot.x);
     sceVu0RotMatrixY(m, m, rot.y);
     sceVu0ApplyMatrix((float *)&s->vel, m, (float *)&s->vel);
     s->speed = speed;
-    task = func_01B03820(func_01B05AB8);
+    task = effect_task_alloc(func_01B05AB8);
     task->arg.work = s;
-    func_01B039E8(task);
+    effect_task_enqueue(task);
 }
 
 void func_01B05AB8(P8Task *task)
@@ -67,7 +67,7 @@ void func_01B05AB8(P8Task *task)
             m[2][2] = 1.0f;
             m[1][1] = 1.0f;
             m[0][0] = 1.0f;
-            func_01B04F68(s, m, 1);
+            shape_draw_object_list(s, m, 1);
         }
     } else {
         MMI_COPY_VEC_A3(&s->pos, target);
@@ -78,7 +78,7 @@ void func_01B05AB8(P8Task *task)
             task->top->fn = func_01B05C90;
         } else {
             s->flags |= 0x8000;
-            func_01B038A0(task);
+            effect_task_free(task);
             return;
         }
     }
@@ -109,6 +109,6 @@ void func_01B05C90(P8Task *task)
         func_01B051A8(&s->trail, m, &s->target);
     } else {
         s->flags |= 0x8000;
-        func_01B038A0(task);
+        effect_task_free(task);
     }
 }

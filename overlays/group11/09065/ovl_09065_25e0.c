@@ -4,10 +4,10 @@
 #include "p4_overlay.h"
 #include "vu0.h"
 
-extern void func_01B02B18(void *shards, P4Thread *th);
-extern void func_01B02D98(P4Thread *th, P4Prm *prm, void *shards, float *v90, void *p328);
+extern void opus_screen_edge_init(void *shards, P4Thread *th);
+extern void opus_screen_edge_draw(P4Thread *th, P4Prm *prm, void *shards, float *v90, void *p328);
 
-u16 *func_01B025E0(P4Thread *th, u16 *pc)
+u16 *opus_cmd_screen_edge(P4Thread *th, u16 *pc)
 {
     P4Prm *prm;
 
@@ -19,13 +19,13 @@ u16 *func_01B025E0(P4Thread *th, u16 *pc)
         th->pos[0] = 0.0f;
         th->pos[1] = 0.0f;
         pc += 1;
-        func_01B02B18(prm->shards, th);
+        opus_screen_edge_init(prm->shards, th);
         break;
     case 0x1000:
         MMI_SQ_ZERO(0, th);
         th->pos[0] = 2048.0f;
         th->pos[1] = 2048.0f;
-        func_01B02D98(th, prm, prm->shards, (float *)((u8 *)prm + 0x90), *(void **)((u8 *)th + 0x328));
+        opus_screen_edge_draw(th, prm, prm->shards, (float *)((u8 *)prm + 0x90), *(void **)((u8 *)th + 0x328));
         pc += 1;
         break;
     }

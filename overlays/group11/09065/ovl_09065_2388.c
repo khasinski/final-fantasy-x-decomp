@@ -13,7 +13,7 @@ enum {
     SHARD_SCALE = 6
 };
 
-u16 *func_01B02388(P4Thread *th, u16 *pc)
+u16 *opus_cmd_bound_part(P4Thread *th, u16 *pc)
 {
     P4List *list;
     P4Prm *prm;

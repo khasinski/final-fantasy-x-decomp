@@ -41,8 +41,8 @@ extern u8 D_01B00040[];
 extern u8 D_01B00518[];
 extern const P8MotCmd D_01B00530[];
 extern Cfg578_09216_0970 D_01B00578;
-extern void D_01B00950(P8Task *);
-extern u8 D_01B04100[];
+extern void effect_task_terminate_after_delay(P8Task *);
+extern u8 particle_apply_damage[];
 extern P8Motion D_01B04638;
 extern OvlCtx_09216_0970 D_01B04660[];
 extern P8PppMgr D_01B05160;
@@ -54,17 +54,17 @@ extern u8 D_01B82100[];
 
 extern double sqrt(double);
 
-extern s32 func_01B00FD0(int);
-extern void func_01B01220(int, Vec4 *, int);
-extern void func_01B017E0(int, int, float (*)[4]);
-extern void func_01B02C08(int, P8Motion *, const P8MotCmd *);
-extern int func_01B02CC0(P8Motion *);
-extern void func_01B032C8(void *, void *, void *);
-extern P8Task *func_01B037E0(P8TaskFn);
-extern void func_01B039A8(P8Task *);
-extern void func_01B03A68(void *, void *, void *, int);
-extern PartObj_09216_0970 *func_01B03B40(void *, void *, float, int, int, int, void *);
-extern int func_01B03C20(void *, void *);
+extern s32 effect_target_get_chr_id(int);
+extern void effect_target_get_pos(int, Vec4 *, int);
+extern void effect_target_get_bone_mtx_unscaled(int, int, float (*)[4]);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern PartObj_09216_0970 *particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09216_0b98(P8Task *a0);
 void ovl_09216_0c18(void);
@@ -91,22 +91,22 @@ int ovl_09216_0970(void)
     D_01B05400 = p;
     D_01B05404 = p + 0x40000;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B03A68(mgr, D_01B00040, D_01B05400, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05400, 0x40000);
 
     ctx = &D_01B052D0;
-    obj = func_01B03B40(mgr, ctx, 0.14f, 1, 16, 0, 0);
-    func_01B01220(-1, &ctx->pos, 1);
+    obj = particle_mgr_start(mgr, ctx, 0.14f, 1, 16, 0, 0);
+    effect_target_get_pos(-1, &ctx->pos, 1);
     obj->f68 *= 1.9f;
     ctx->p104 = (void *)ovl_09216_0db8;
     p += 0x140000;
-    func_01B032C8(p, res, D_01B00518);
+    effect_sound_seq_init(p, res, D_01B00518);
     ctx->p110 = p;
 
-    func_01B01220(-1, &vec10, 3);
+    effect_target_get_pos(-1, &vec10, 3);
     {
         OvlCtx_09216_0970 *e = D_01B04660;
         for (i = 0; i < D_01B00578.w04; i++, e++) {
-            func_01B01220(i, &e->v130, 3);
+            effect_target_get_pos(i, &e->v130, 3);
             copy_vec(&e->v140, &vec10);
             sceVu0SubVector(&tmp, &vec10, &e->v130);
             e->f150 = (float)sqrt((double)(tmp.x * tmp.x + tmp.z * tmp.z));
@@ -114,18 +114,18 @@ int ovl_09216_0970(void)
         }
     }
 
-    func_01B02C08(-1, &D_01B04638, D_01B00530);
-    func_01B039A8(func_01B037E0(ovl_09216_0b98));
+    effect_motion_seq_init(-1, &D_01B04638, D_01B00530);
+    effect_task_enqueue(effect_task_alloc(ovl_09216_0b98));
     return 0;
 }
 
 void ovl_09216_0b98(P8Task *a0)
 {
-    int r = func_01B03C20(&D_01B05160, D_01B05404);
+    int r = particle_mgr_update(&D_01B05160, D_01B05404);
     ovl_09216_0c18();
-    if (func_01B02CC0(&D_01B04638) == 1 && r == 1) {
+    if (effect_motion_seq_update(&D_01B04638) == 1 && r == 1) {
         a0->arg.value = 3;
-        a0->top->fn = D_01B00950;
+        a0->top->fn = effect_task_terminate_after_delay;
     }
 }
 
@@ -155,9 +155,9 @@ void ovl_09216_0c18(void)
                 sceVu0AddVector(&tmp, &tmp, &e->v140);
                 sceVu0SubVector(&diff, &tmp, &e->v130);
                 if ((float)sqrt((double)(diff.x * diff.x + diff.z * diff.z)) < e->f150 * e->f150 * 0.0018f) {
-                    func_01B03B40(&D_01B05160, e, 0.1f, 0, 0, 0, D_01B04100);
-                    func_01B01220(i, &e->pos, 1);
-                    e->w120 = func_01B00FD0(i);
+                    particle_mgr_start(&D_01B05160, e, 0.1f, 0, 0, 0, particle_apply_damage);
+                    effect_target_get_pos(i, &e->pos, 1);
+                    e->w120 = effect_target_get_chr_id(i);
                     e->w154 = 1;
                 }
             }
@@ -176,7 +176,7 @@ void ovl_09216_0db8(OvlCtx_09216_0970 *a0)
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixX(mat, mat, 0.095993116f);
     mat[3][2] = -3.0f;
-    func_01B017E0(-1, 21, a0->mat80);
+    effect_target_get_bone_mtx_unscaled(-1, 21, a0->mat80);
     sceVu0MulMatrix(a0->mat80, a0->mat80, mat);
     {
         Vec4 *dst = &a0->pos;

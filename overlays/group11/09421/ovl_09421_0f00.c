@@ -22,9 +22,9 @@ typedef struct {
 
 extern u8 g_ovl_mgr[];
 
-extern void fn_ovl_3b58(Ovl09421TaskObj *);
-extern OvlTex *fn_ovl_43c8(void *, s32);
-extern void fn_ovl_4960(ShapePlayer *, ShapeAnimation *);
+extern void effect_task_free(Ovl09421TaskObj *);
+extern OvlTex *particle_mgr_get_shape_anim(void *, s32);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *fn_ovl_5068(void);
 
 void ovl_09421_0f00(Ovl09421TaskObj *task)
@@ -41,7 +41,7 @@ void ovl_09421_0f00(Ovl09421TaskObj *task)
     }
     ctx->w144--;
     if (ctx->w144 <= 0) {
-        fn_ovl_3b58(task);
+        effect_task_free(task);
         return;
     }
     pos2 = ctx->pos2;
@@ -52,7 +52,7 @@ void ovl_09421_0f00(Ovl09421TaskObj *task)
         register u8 *m __asm__("$21") = g_ovl_mgr;
     }
     for (; i < 1 && (p = fn_ovl_5068()) != 0; i++) {
-        fn_ovl_4960(&p->animation, fn_ovl_43c8(g_ovl_mgr, 0)->w00);
+        shape_player_init(&p->animation, particle_mgr_get_shape_anim(g_ovl_mgr, 0)->w00);
         MMI_COPY_VEC_A3(p->pos, pos2);
         p->pos[0] += op_random(20.0f);
         p->pos[1] += op_random(5.0f);

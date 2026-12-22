@@ -11,7 +11,7 @@ typedef struct {
     float attachment[4];
 } AttachmentEffect;
 
-extern void func_01B022B8(int, int, void *);
+extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 
 void func_01B01830(AttachmentEffect *effect)
 {
@@ -25,7 +25,7 @@ void func_01B01830(AttachmentEffect *effect)
     sceVu0UnitMatrix(rotation[0].vector);
     sceVu0RotMatrixX(rotation[0].vector, rotation[0].vector, 0.87266463f);
     sceVu0RotMatrixY(rotation[0].vector, rotation[0].vector, -1.5707964f);
-    func_01B022B8(-1, 16, transform);
+    effect_target_get_bone_mtx_unscaled(-1, 16, transform);
     sceVu0MulMatrix(transform, transform, rotation);
     saved = &origin;
     {

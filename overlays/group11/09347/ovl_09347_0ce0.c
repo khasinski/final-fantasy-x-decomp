@@ -47,18 +47,18 @@ extern void D_01B00F08(P8Task *);
 extern void D_01B00F38(P8Task *);
 extern s32 D_01B07E84;
 
-extern void func_01B01320(s32);
-extern void func_01B03EB8(void *, void *, void *, s32);
-extern void func_01B03F90(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B01670(s32, void *, s32);
-extern void func_01B03058(int, P8Motion *, const P8MotCmd *);
+extern void effect_targets_init_field(s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern void effect_target_get_pos(s32, void *, s32);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void func_01B064A8(EffectScript *, EffectScriptWord *);
 extern void func_01B065C8(s32);
 extern void func_01B068B0(s32);
 extern CamObj_09347_0ce0 *func_01B068F8(s32);
 extern void func_01B07BA0(P8SoundFollower *, void *, void *, s32);
-extern P8Task *func_01B03C30(P8TaskFn);
-extern void func_01B03DF8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B07640(void *, s32);
 
 s32 ovl_09347_0ce0(void)
@@ -75,19 +75,19 @@ s32 ovl_09347_0ce0(void)
     D_01B07E80 = s3 + 0x140000;
     D_01B007E8.w00 = 20;
     D_01B007E8.w04 = 0;
-    func_01B01320(D_01B07D10);
+    effect_targets_init_field(D_01B07D10);
 
     s2 = D_01B0D6B0;
     s1 = &D_01B07E88;
     s1->cfg = P8ParticleConfig(s2, 0);
-    func_01B03EB8(s1, D_01B00040, D_01B08130, 0x40000);
-    func_01B03F90(s1, &D_01B08000, 1, 0, 0, 0, 0.4f);
-    func_01B01670(-1, D_01B08000.vecD0, 1);
-    func_01B03058(-1, &D_01B07DD8, D_01B00790);
+    particle_mgr_init(s1, D_01B00040, D_01B08130, 0x40000);
+    particle_mgr_start(s1, &D_01B08000, 1, 0, 0, 0, 0.4f);
+    effect_target_get_pos(-1, D_01B08000.vecD0, 1);
+    effect_motion_seq_init(-1, &D_01B07DD8, D_01B00790);
     func_01B064A8(&D_01B07D18, D_01B00720);
     func_01B064A8(&D_01B07D78, D_01B00748);
     func_01B065C8(1);
-    func_01B01670(-1, &v, 1);
+    effect_target_get_pos(-1, &v, 1);
     func_01B068B0(0);
     cam = func_01B068F8(0);
     cam->f50 = -88.7f;
@@ -103,13 +103,13 @@ s32 ovl_09347_0ce0(void)
     }
     func_01B07BA0(&D_01B07E20, s2, D_01B00680, 1);
     D_01B07E20.target = -1;
-    n = func_01B03C30(D_01B00F08);
+    n = effect_task_alloc(D_01B00F08);
     n->group = 1;
-    func_01B03DF8(n);
+    effect_task_enqueue(n);
     func_01B07640(s3 + 0x160000, 512);
-    n = func_01B03C30(D_01B00F38);
+    n = effect_task_alloc(D_01B00F38);
     n->group = 2;
-    func_01B03DF8(n);
+    effect_task_enqueue(n);
     D_01B07E84 = 0;
     return 0;
 }

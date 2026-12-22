@@ -3,9 +3,9 @@
 extern void *D_01B04B50;
 extern s32 D_01B04B54;
 
-extern void *func_01B01258(s32);
+extern void *effect_target_get_handle(s32);
 extern void op_chara_hsv(void *, void *, s32, s32, s32, s32);
-extern void func_01B03A50(void *);
+extern void effect_task_free(void *);
 
 void ovl_09520_0f68(void *arg0)
 {
@@ -21,8 +21,8 @@ void ovl_09520_0f68(void *arg0)
     a2 = (t * 768) / d;
     a3 = (t * -96) / 120;
     t0 = (t * -52) / 120;
-    op_chara_hsv(func_01B01258(-1), D_01B04B50, a2, a3, t0, 0);
+    op_chara_hsv(effect_target_get_handle(-1), D_01B04B50, a2, a3, t0, 0);
     if (D_01B04B54 <= 0) {
-        func_01B03A50(arg0);
+        effect_task_free(arg0);
     }
 }

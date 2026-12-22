@@ -11,14 +11,14 @@ extern ParticleObjectConfig D_01B00B50;
 extern u8 D_01B0A860[];
 extern u8 D_01B0A968[];
 
-extern void func_01B037C8(s32, float *, s32);
-extern float func_01B036A0(s32);
-extern s32 func_01B060E8(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
-extern void func_01B066A8(void);
-extern s32 func_01B03578(s32);
-extern void func_01B04A38(s32, s32);
-extern void func_01B05508(void *, s32);
-extern void func_01B045D0(s32);
+extern void effect_target_get_pos(s32, float *, s32);
+extern float effect_target_get_yaw(s32);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern void particle_apply_damage(void);
+extern s32 effect_target_get_chr_id(s32);
+extern void effect_target_set_org_mtx(s32, s32);
+extern void effect_motion_seq_end(void *, s32);
+extern void effect_set_other_allies_visible(s32);
 
 void func_01B02F40(void) {
     float v[4];
@@ -30,28 +30,28 @@ void func_01B02F40(void) {
         s32 delay;
         s32 j;
 
-        func_01B037C8(i, v, 5);
-        heading = func_01B036A0(i);
+        effect_target_get_pos(i, v, 5);
+        heading = effect_target_get_yaw(i);
         delay = MsRnd() % 5;
 
         for (j = 0; j < 3; j++) {
             float spd = (op_random(0.2f) + 1.0f) * 0.2f;
-            func_01B060E8(D_01B0A860, obj, 9, delay, 0, 0, spd);
+            particle_mgr_start(D_01B0A860, obj, 9, delay, 0, 0, spd);
             copy_vec(obj->position, v);
             obj->scale[0] = op_random(20.0f);
             obj->scale[1] = op_random(20.0f);
             obj->scale[2] = op_random(10.0f);
             obj->heading = heading;
             if (j == 2) {
-                obj->onEvent = func_01B066A8;
-                obj->arg.value = func_01B03578(i);
+                obj->onEvent = particle_apply_damage;
+                obj->arg.value = effect_target_get_chr_id(i);
             }
             delay += (MsRnd() % 10) + 5;
             obj++;
         }
     }
 
-    func_01B04A38(-1, 0);
-    func_01B05508(D_01B0A968, 0);
-    func_01B045D0(1);
+    effect_target_set_org_mtx(-1, 0);
+    effect_motion_seq_end(D_01B0A968, 0);
+    effect_set_other_allies_visible(1);
 }

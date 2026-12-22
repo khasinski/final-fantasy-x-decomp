@@ -4,7 +4,7 @@
 
 #include "ovl_resident.h"
 extern s32 D_01B0058C;
-extern void D_01B00970(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern P8Motion D_01B055F8;
 extern TargetMotion_09342 D_01B05670[];
 extern u8 D_01B05970[];
@@ -12,21 +12,21 @@ extern u8 *D_01B05AE4;
 
 extern void *MsGetWeaponHandle(u32, int);
 
-extern void func_01B015A0(int, MotionVector *, int);
-extern void func_01B016D0(int, MotionVector *);
-extern s32 func_01B02098(int, int);
-extern void func_01B02900(s32, int);
-extern int func_01B03040(P8Motion *);
-extern void func_01B03BE0(P8Task *);
-extern int func_01B03FA0(void *, void *);
+extern void effect_target_get_pos(int, MotionVector *, int);
+extern void effect_target_set_pos(int, MotionVector *);
+extern s32 effect_target_set_gravity(int, int);
+extern void effect_apply_damage(s32, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_task_free(P8Task *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09342_10d0(int a0);
 void ovl_09342_1128(u8 *a0, int a1, int a2);
 
 void ovl_09342_0ed0(P8Task *a0)
 {
-    int r1 = func_01B03040(&D_01B055F8);
-    int r2 = func_01B03FA0(D_01B05970, D_01B05AE4);
+    int r1 = effect_motion_seq_update(&D_01B055F8);
+    int r2 = particle_mgr_update(D_01B05970, D_01B05AE4);
     int i;
     int n;
 
@@ -40,7 +40,7 @@ void ovl_09342_0ed0(P8Task *a0)
         }
         if (i == n) {
             ovl_09342_10d0(0);
-            SetTaskCountdown(a0, 3, D_01B00970);
+            SetTaskCountdown(a0, 3, effect_task_terminate_after_delay);
         }
     }
 }
@@ -54,14 +54,14 @@ void ovl_09342_0fb0(P8Task *a0)
         e->delay--;
         return;
     }
-    if (e->motion.done == 0 && func_01B03040(&e->motion) == 1) {
-        func_01B02900(e->motion.slot, 2);
+    if (e->motion.done == 0 && effect_motion_seq_update(&e->motion) == 1) {
+        effect_apply_damage(e->motion.slot, 2);
     }
     VU0_ADD_XYZ_INPLACE(&e->velocity, &e->acceleration);
 
-    func_01B015A0(e->target, &v00, 0);
+    effect_target_get_pos(e->target, &v00, 0);
     VU0_ADD_XYZ_INPLACE(&v00, &e->velocity);
-    func_01B016D0(e->target, &v00);
+    effect_target_set_pos(e->target, &v00);
 
     if (e->remaining > 0) {
         if (--e->remaining > 0) {
@@ -74,8 +74,8 @@ void ovl_09342_0fb0(P8Task *a0)
     e->acceleration.y = 0.0f;
     if (e->motion.done == 1) {
         e->done = 1;
-        func_01B02098(e->target, e->savedState);
-        func_01B03BE0(a0);
+        effect_target_set_gravity(e->target, e->savedState);
+        effect_task_free(a0);
     }
 }
 

@@ -23,17 +23,17 @@ extern const P8MotCmd g_508[];
 extern Sub5770 g_5770;
 extern u8 g_4f0[];
 
-extern void ovl_2e68(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void ovl_5450(void *, void *, void *, int);
-extern OvlTask9111 *ovl_3a40(void (*)(void *));
-extern void ovl_3c08(OvlTask9111 *);
-extern void ovl_3ac0(void *);
-extern void ovl_2660(int, int, float);
-extern float ovl_4980(float, void *, int, int);
-extern float ovl_4ea8(float, void *, int, int);
-extern int ovl_1230(int);
+extern OvlTask9111 *effect_task_alloc(void (*)(void *));
+extern void effect_task_enqueue(OvlTask9111 *);
+extern void effect_task_free(void *);
+extern void effect_target_set_transparent(int, int, float);
+extern float float_table_sample_smooth(float, void *, int, int);
+extern float angle_table_sample_smooth(float, void *, int, int);
+extern int effect_target_get_chr_id(int);
 extern void MsSetChrDirF(int, float);
-extern void ovl_15b0(int, void *);
+extern void effect_target_set_pos(int, void *);
 
 void ovl_09111_0f40(void *task);
 
@@ -49,35 +49,35 @@ void ovl_09111_0da0(void)
     int i;
     OvlTask9111 *t;
 
-    ovl_1480(-1, v60, 0);
-    ovl_1480(0, v40, 0);
-    ovl_4ad0(v70, v40, v60);
+    effect_target_get_pos(-1, v60, 0);
+    effect_target_get_pos(0, v40, 0);
+    vec3_dir_to_pitch_yaw(v70, v40, v60);
     sceVu0UnitMatrix(mat);
     sceVu0RotMatrixY(mat, mat, v70[1]);
 
     MMI_COPY_VEC_A3(v50, v40);
     dst = g_56d0[0];
     MMI_COPY_VEC_A3(dst, v40);
-    dst[3] = ovl_1358(0);
+    dst[3] = effect_target_get_yaw(0);
 
     for (i = 0; i < 5; i++) {
         dst += 4;
         sceVu0ApplyMatrix(v80, mat, g_4a0[i]);
         VU0_ADD_XYZ_SRC_FIRST(dst, v40, v80);
-        ovl_4ad0(v70, v50, dst);
+        vec3_dir_to_pitch_yaw(v70, v50, dst);
         dst[3] = v70[1];
         MMI_COPY_VEC_A3(v50, dst);
     }
 
     g_57dc = 60;
     g_57d0 = 0.0f;
-    ovl_2e68(0, &g_55e8, g_508);
+    effect_motion_seq_init(0, &g_55e8, g_508);
     ovl_5450(&g_5770, g_res_data, g_4f0, 1);
     g_5770.f54 = 0;
 
-    t = ovl_3a40(ovl_09111_0f40);
+    t = effect_task_alloc(ovl_09111_0f40);
     t->prio = 1;
-    ovl_3c08(t);
+    effect_task_enqueue(t);
 }
 
 void ovl_09111_0f40(void *task)
@@ -87,30 +87,30 @@ void ovl_09111_0f40(void *task)
     float ang;
 
     if (--g_57dc == 0) {
-        ovl_27e0(-5, 0);
+        effect_apply_damage(-5, 0);
         g_57e0 = 1;
-        ovl_3ac0(task);
+        effect_task_free(task);
         return;
     }
 
     if (g_57dc == 10) {
-        ovl_2660(0, 10, 0.0f);
+        effect_target_set_transparent(0, 10, 0.0f);
     }
 
     t = g_57d0 + 0.1f;
     g_57d0 = t;
-    pos[0] = ovl_4980(t, &g_56d0[0][0], 6, 4);
+    pos[0] = float_table_sample_smooth(t, &g_56d0[0][0], 6, 4);
     pos[1] = g_56d0[0][1];
-    pos[2] = ovl_4980(t, &g_56d0[0][2], 6, 4);
+    pos[2] = float_table_sample_smooth(t, &g_56d0[0][2], 6, 4);
     pos[3] = 1.0f;
 
-    ang = 4.712389f - ovl_4ea8(t, &g_56d0[0][3], 6, 4);
+    ang = 4.712389f - angle_table_sample_smooth(t, &g_56d0[0][3], 6, 4);
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
 
-    MsSetChrDirF(ovl_1230(0), ang);
-    ovl_15b0(0, pos);
+    MsSetChrDirF(effect_target_get_chr_id(0), ang);
+    effect_target_set_pos(0, pos);
 }

@@ -15,12 +15,12 @@ extern void func_01B03970(P8Task *arg0);
 extern void func_01B03A60(void);
 extern void func_01B03AF0(void *p, float m[4][4], void *a2, int a3);
 extern void func_01B07A08(int idx, int a1, float f);
-extern void *func_01B08B20(int idx);
-extern void *func_01B08BB8(int idx);
-extern void func_01B09798(int idx, int a1);
-extern void func_01B0A0D0(void *p, int a1);
-extern void func_01B0B3B0(P8Task *arg0);
-extern void func_01B0C5E8(float m[4][4], float *rot);
+extern void *effect_target_get_chr_id(int idx);
+extern void *effect_target_get_handle(int idx);
+extern void effect_target_set_motion_speed(int idx, int a1);
+extern void effect_apply_damage(void *p, int a1);
+extern void effect_task_free(P8Task *arg0);
+extern void mtx_rot_zxy(float m[4][4], float *rot);
 
 
 static inline void wrap_add(float *p, float d) {
@@ -61,8 +61,8 @@ void func_01B07CD8(P8Task *arg0) {
             if (item->delay > 0) {
                 item->delay--;
                 if (item->delay == 0) {
-                    func_01B09798(i, -1);
-                    func_01B0A0D0(func_01B08B20(i), 0);
+                    effect_target_set_motion_speed(i, -1);
+                    effect_apply_damage(effect_target_get_chr_id(i), 0);
                 }
             }
             continue;
@@ -71,7 +71,7 @@ void func_01B07CD8(P8Task *arg0) {
         if (item->delay > 0) {
             item->delay--;
             if (item->delay == 0) {
-                func_01B0A0D0(func_01B08B20(i), 0);
+                effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         } else {
             wrap_add(&item->rot[0], item->drot[0]);
@@ -85,10 +85,10 @@ void func_01B07CD8(P8Task *arg0) {
                     item->fadeFrames--;
                     if (item->fadeFrames == 0) {
                         for (i = 1; i < D_01B00EE8.w04; i++) {
-                            func_01B09798(i, -1);
+                            effect_target_set_motion_speed(i, -1);
                         }
                         work->scene.reflectionTask = 0;
-                        func_01B0B3B0(arg0);
+                        effect_task_free(arg0);
                         return;
                     }
                 }
@@ -103,14 +103,14 @@ void func_01B07CD8(P8Task *arg0) {
             func_01B07A08(i, item->alpha, item->height);
         }
 
-        tex = func_01B08BB8(i);
+        tex = effect_target_get_handle(i);
         Ch_TextureSetImageBase(tex, -1, 0x3C00);
         Ch_TextureSetClutBase(tex, -1, 0x2EE0);
         Ch_TextureLoadImage(tex, -1);
         Ch_TextureLoadClut(tex, -1);
 
         sceVu0UnitMatrix(m1);
-        func_01B0C5E8(m1, item->rot);
+        mtx_rot_zxy(m1, item->rot);
         sceVu0UnitMatrix(m0);
         m0[3][1] = item->planeY;
         sceVu0MulMatrix(m1, m0, m1);

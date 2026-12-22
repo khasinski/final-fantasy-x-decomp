@@ -13,10 +13,10 @@ typedef struct {
 extern int g_5394;
 extern int g_5398;
 
-extern void fn_3458(void);
-extern void fn_1318(int, int, Vec4 *);
+extern void effect_task_free(void);
+extern void effect_target_get_opt_pos(int, int, Vec4 *);
 extern AnimatedParticleSlot *fn_4b40(void);
-extern void fn_4438(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09109_07e8(void)
 {
@@ -25,12 +25,12 @@ void ovl_09109_07e8(void)
     int trigger;
 
     if (g_5328 & 0x8000) {
-        fn_3458();
+        effect_task_free();
         return;
     }
     g_5394++;
     if (g_5394 == g_5398) {
-        fn_1840(0, 0x200);
+        effect_target_set_motion_speed(0, 0x200);
     }
     trigger = 0;
     if (g_5394 == g_5398 + 10) {
@@ -43,13 +43,13 @@ void ovl_09109_07e8(void)
         trigger = 1;
     }
     if (trigger) {
-        fn_1318(0, 1, &pos);
+        effect_target_get_opt_pos(0, 1, &pos);
         for (i = 0; i < 4; i++) {
             AnimatedParticleSlot *s = fn_4b40();
             if (s == 0) {
                 break;
             }
-            fn_4438(&s->animation, op_oef2_a_get(&g_b410, 9, 0));
+            shape_player_init(&s->animation, op_oef2_a_get(&g_b410, 9, 0));
             MMI_COPY_VEC_A3(&s->pos, &pos);
             s->pos[0] += op_random(1.0f);
             s->pos[2] += op_random(1.0f);

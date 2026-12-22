@@ -35,17 +35,17 @@ extern u8 D_01B0DB50[];
 
 extern void func_01B012D8(P8PObj *);
 extern void func_01B01338(void);
-extern void func_01B04B80(void);
-extern void func_01B04B90(void);
+extern void particle_apply_damage(void);
+extern void particle_apply_hit_motion_only(void);
 
-void func_01B045C0(void *, void *, int, int, float, int, void *);
+void particle_mgr_start(void *, void *, int, int, float, int, void *);
 void func_01B01CA0(int, void *, int);
-extern void func_01B036F8(int, P8Motion *, const P8MotCmd *);
-void func_01B03490(int, void *, void *);
-void func_01B029D8(int, int);
-int func_01B01A50(int);
-void func_01B03D48(void *, void *, void *);
-void func_01B042E0(void *);
+extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
+void effect_target_make_scale_rot_mtx(int, void *, void *);
+void effect_target_set_hide_effect(int, int);
+int effect_target_get_chr_id(int);
+void effect_sound_seq_init(void *, void *, void *);
+void effect_task_free(void *);
 
 void func_01B01348(Task09393 *t)
 {
@@ -80,7 +80,7 @@ void func_01B01348(Task09393 *t)
         tgt = slot + 3;
         fp_tgt = tgt;
 
-        func_01B045C0(D_01B07AE8, ctx, 2, 2, 0.1f, 0, 0);
+        particle_mgr_start(D_01B07AE8, ctx, 2, 2, 0.1f, 0, 0);
         ctx->rot.v.y = w->unk1A14;
         ctx->on_tick = func_01B012D8;
         ctx->param.chr = chr;
@@ -98,7 +98,7 @@ void func_01B01348(Task09393 *t)
             vec[1] = a;
         }
 
-        func_01B036F8(chr, &D_01B07BB0[slot], D_01B006F8);
+        effect_motion_seq_init_sys(chr, &D_01B07BB0[slot], D_01B006F8);
         {
             float b = vec[1] + op_random(0.7853982f);
             if (b > 3.1415927f) {
@@ -108,19 +108,19 @@ void func_01B01348(Task09393 *t)
             }
             *(float *)((u8 *)w->unk19B0 + slot4 + 4) = b;
         }
-        func_01B03490(chr, w->unk18F0[slot], (u8 *)w->unk19B0 + slot4);
-        func_01B029D8(chr, 0);
+        effect_target_make_scale_rot_mtx(chr, w->unk18F0[slot], (u8 *)w->unk19B0 + slot4);
+        effect_target_set_hide_effect(chr, 0);
 
-        owner = func_01B01A50(tgt);
+        owner = effect_target_get_chr_id(tgt);
         if (idx < 3) {
             if (flip == 0) {
                 owner = fp_tgt;
                 cb = func_01B01338;
             } else {
-                cb = func_01B04B90;
+                cb = particle_apply_hit_motion_only;
             }
         } else {
-            cb = func_01B04B80;
+            cb = particle_apply_damage;
         }
 
         sc = (op_random(0.2f) + 1.0f) * 0.13f;
@@ -128,14 +128,14 @@ void func_01B01348(Task09393 *t)
             int off = idx * 304;
             ctx = (P8PObj *)((u8 *)w->ctxB + off);
         }
-        func_01B045C0(D_01B07AE8, ctx, 0, 6, sc, 0, cb);
+        particle_mgr_start(D_01B07AE8, ctx, 0, 6, sc, 0, cb);
         ctx->rot.v.y = w->unk1A14;
         func_01B01CA0(tgt, ctx->trans.f, 3);
         ctx->trans.f[1] -= 10.0f;
         ctx->param.chr = owner;
         buf = w->unk1AE0[idx];
-        func_01B03D48(buf, D_01B0DB50, D_01B005F8);
+        effect_sound_seq_init(buf, D_01B0DB50, D_01B005F8);
         ctx->attachment = buf;
-        func_01B042E0(t);
+        effect_task_free(t);
     }
 }

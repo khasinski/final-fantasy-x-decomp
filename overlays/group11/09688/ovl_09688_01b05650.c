@@ -12,7 +12,7 @@ static inline void copy_vec(void *dst, void *src)
 extern void D_01B05230(P8Task *);
 extern void D_01B05608(P8PObj *);
 
-extern void func_01B0ABF8(float *dst, float *a1, float *a2);
+extern void vec3_add_rotated_offset(float *dst, float *a1, float *a2);
 
 void func_01B05650(EffectScript *a0)
 {
@@ -49,29 +49,29 @@ void func_01B05650(EffectScript *a0)
     if (subC->mode == 0) {
         v20[0] = op_random(5.0f);
         v20[1] = op_random(2.0f) + -16.0f;
-        func_01B0ABF8(v10, v00, v20);
+        vec3_add_rotated_offset(v10, v00, v20);
     }
 
     COPY_VEC(ent->start, v00);
     target = g->cur_slot->targets[subC->next];
-    func_01B07328(target, ent->end, 4);
+    effect_target_get_pos(target, ent->end, 4);
     if (subC->mode == 0) {
         ent->end[0] += op_random(4.0f);
         ent->end[1] += op_random(4.0f);
         ent->end[2] += op_random(4.0f);
     }
 
-    func_01B0AAF0(ent->rotation, ent->start, ent->end);
-    frames = (s32)(func_01B0AC98(ent->start, ent->end) / 10.0f) + 1;
+    vec3_dir_to_pitch_yaw(ent->rotation, ent->start, ent->end);
+    frames = (s32)(vec3_distance(ent->start, ent->end) / 10.0f) + 1;
     ent->remaining = frames;
     if (frames < 0) {
         ent->remaining = 1;
     }
     ent->duration = ent->remaining;
     ent->target = target;
-    t = func_01B098E8(D_01B05230);
+    t = effect_task_alloc(D_01B05230);
     t->arg.work = ent;
-    func_01B09AB0(t);
+    effect_task_enqueue(t);
 
     subC->delay = (MsRnd() % 8) + 4;
     subC->next++;

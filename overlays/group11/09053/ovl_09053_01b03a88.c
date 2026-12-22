@@ -2,7 +2,7 @@
 #include "effect_vector_copy.h"
 #include "p7_overlay.h"
 
-void func_01B03A88(u_long128 *dst, u_long128 *src)
+void effect_vec_copy(u_long128 *dst, u_long128 *src)
 {
     copyEffectVector(dst, src);
 }

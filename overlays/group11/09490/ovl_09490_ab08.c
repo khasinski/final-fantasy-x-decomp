@@ -15,7 +15,7 @@ void func_01B0AB08(P8Task *task) {
 
     if (fade->remaining == 0) {
         if (fade->hold == 0) {
-            func_01B07080(task);
+            effect_task_free(task);
             return;
         }
         if (Sg_GetCurExecFrames() != 0) {

@@ -5,10 +5,10 @@
 
 extern u8 D_01B00EE8[];
 
-extern void *func_01B0A378(int);
-extern void func_01B09FE0(int, void *);
+extern void *effect_chr_alloc_with_mgrp(int);
+extern void effect_target_set_org_mtx(int, void *);
 extern void func_01B060C8(void);
-extern void func_01B09AA8(int, int);
+extern void effect_target_set_hide_effect(int, int);
 
 void func_01B06800(void)
 {
@@ -17,11 +17,11 @@ void func_01B06800(void)
     u8 *s2 = s0 + 0xC20;
     void *r;
 
-    r = func_01B0A378(0x3018);
+    r = effect_chr_alloc_with_mgrp(0x3018);
     s1[0x14] = 0x20;
     *(void **)(s1 + 0xC4) = r;
     Ch_EnClip(r, 0);
-    func_01B09FE0(0, s2);
+    effect_target_set_org_mtx(0, s2);
     {
         register u_long128 *dst __asm__("$6") = (u_long128 *)(s0 + 0xC80); /* DEBT(REG): pin to match ee-gcc register allocation */
         u_long128 *src = (u_long128 *)(s0 + 0xC60);
@@ -32,7 +32,7 @@ void func_01B06800(void)
         u_long128 *dst = (u_long128 *)(s0 + 0xC90);
         MMI_COPY_VEC_A3(dst, src);
     }
-    func_01B0A560(0, s2);
+    effect_target_make_scale_rot_mtx(0, s2);
     func_01B060C8();
-    func_01B09AA8(0, 1);
+    effect_target_set_hide_effect(0, 1);
 }

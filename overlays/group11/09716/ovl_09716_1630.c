@@ -22,28 +22,28 @@ extern int D_01B07EC4;
 extern Obj9716 *D_01B07ED0;
 
 extern int func_01B07AB0(EffectScript *);
-extern int func_01B03D30(P8Motion *);
-extern int func_01B04C90(void *, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern int particle_mgr_update(void *, int);
 extern void func_01B01778(void);
 extern void MsEffectTerminate(int);
-extern float func_01B02168(int);
-extern void func_01B02290(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
 
 void func_01B01630(void *a0)
 {
     Obj9716 *s1 = D_01B07ED0;
     int s0 = func_01B07AB0(&D_01B07E50);
-    func_01B03D30(&D_01B07EB0);
+    effect_motion_seq_update(&D_01B07EB0);
     if (s0 == 1) {
         s1->w5D0 = 1;
-        func_01B048D0(a0);
+        effect_task_free(a0);
     }
 }
 
 void func_01B016A8(void)
 {
     Obj9716 *s0 = D_01B07ED0;
-    if (func_01B04C90(D_01B07E08, D_01B07E4C) == 1 && s0->w5D0 == 1) {
+    if (particle_mgr_update(D_01B07E08, D_01B07E4C) == 1 && s0->w5D0 == 1) {
         func_01B01778();
         MsEffectTerminate(D_01B07E00);
     }
@@ -53,10 +53,10 @@ void func_01B01718(void)
 {
     Obj9716 *s0 = D_01B07ED0;
     s0->w260 = 0;
-    s0->f264 = func_01B02168(-1);
+    s0->f264 = effect_target_get_yaw(-1);
     s0->w268 = 0;
     s0->w26C = 0;
-    func_01B02290(-1, s0->sub270, 3);
+    effect_target_get_pos(-1, s0->sub270, 3);
     s0->w5B0 = 0;
     s0->w5D0 = 0;
     D_01B07EC4 = 1;
