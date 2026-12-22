@@ -20,13 +20,13 @@ struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0DBB0;
 
 extern void effect_task_free(void *);
-extern AnimatedParticleSlot *func_01B07E00(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void effect_target_get_pos(int, float *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_set_shade_color(int, int, float, float, float);
 extern void effect_target_set_transparent(int, int, float);
 extern void effect_target_set_visible(int, int);
-extern void func_01B07978(void *, int);
+extern void effect_color_flash_start(void *, int);
 
 void func_01B012B8(void);
 
@@ -38,7 +38,7 @@ void func_01B010F0(Timer9360 *a0)
         effect_task_free(a0);
     }
     if ((a0->w14 & 1) == 0) {
-        AnimatedParticleSlot *s1 = func_01B07E00();
+        AnimatedParticleSlot *s1 = animated_particle_pool_alloc();
         if (s1 != 0) {
             ShapePlayer *s0 = &s1->animation;
             effect_target_get_pos(-1, pos, 3);
@@ -83,7 +83,7 @@ void func_01B012C8(void)
 {
     ColorTrack *s0 = D_01B0839C;
 
-    func_01B07978(s0, 0x10);
+    effect_color_flash_start(s0, 0x10);
     s0->start[3] = 0x80;
     s0->start[2] = 0x80;
     s0->start[1] = 0x80;

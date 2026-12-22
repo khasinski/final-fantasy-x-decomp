@@ -56,7 +56,7 @@ extern void effect_task_enqueue(P8Task *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void func_01B08CA0(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern P8PObj *func_01B094C0(void);
 
 void func_01B02230(P8Task *);
@@ -83,7 +83,7 @@ void func_01B02198(void)
     Ovl09632State_20a8 *s = D_01B096A0;
     SubObjD80 *d = &s->subD80;
 
-    func_01B08CA0(d, 1, 0, 0.0f, 0.3f);
+    effect_screen_fade_gray_start(d, 1, 0, 0.0f, 0.3f);
     d->f0C = 0.0f;
     d->f1C = 1.0f;
     particle_mgr_free(D_01B09558, &s->sub980);

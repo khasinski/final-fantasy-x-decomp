@@ -10,7 +10,7 @@
     "discovered_code_bytes": 364,
     "syms": {
       "D_01B00040": "0x01B00040",
-      "D_01B00BA0": "0x01B00BA0",
+      "shape_draw_work_reset_packet": "0x01B00BA0",
       "D_01B00BD0": "0x01B00BD0",
       "D_01B00C80": "0x01B00C80",
       "D_01B062B0": "0x01B062B0",
@@ -28,7 +28,7 @@
       "effect_task_alloc": "0x01B03CB8",
       "effect_task_enqueue": "0x01B03E80",
       "particle_mgr_init": "0x01B03F40",
-      "func_01B05CD0": "0x01B05CD0"
+      "animated_particle_pool_init": "0x01B05CD0"
     },
     "cflags": [
       "-O2"
@@ -84,7 +84,7 @@
       "effect_sound_seq_init": "0x01B037A0",
       "particle_mgr_start": "0x01B04018",
       "bezier_eval_cubic": "0x01B04B38",
-      "func_01B05A98": "0x01B05A98"
+      "effect_screen_fade_gray_start": "0x01B05A98"
     },
     "cflags": [
       "-O2"
@@ -112,7 +112,7 @@
       "effect_target_make_scale_rot_mtx": "0x01B02EE8",
       "effect_motion_seq_init_sys": "0x01B03150",
       "shape_player_init": "0x01B053E0",
-      "func_01B05D68": "0x01B05D68"
+      "animated_particle_pool_alloc": "0x01B05D68"
     },
     "cflags": [
       "-O2"

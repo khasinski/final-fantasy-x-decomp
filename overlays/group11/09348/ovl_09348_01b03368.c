@@ -8,8 +8,8 @@ extern void Ch_Vu1SetClipmode(void *, int);
 extern void *effect_target_get_weapon_handle(int, int);
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B09960(BlurTrack *, int);
-extern void func_01B09A68(ParticleShake *, int);
-extern void func_01B09D48(void *, int, int, float, float);
+extern void effect_screen_shake_start(ParticleShake *, int);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void func_01B0A518(void *, int);
 
 void func_01B03368(void) {
@@ -55,7 +55,7 @@ void func_01B033C8(void) {
     func_01B09960(blur, 1);
 
     wave = &s->shakes[1];
-    func_01B09A68(wave, 25);
+    effect_screen_shake_start(wave, 25);
     wave->flags |= 3;
     wave->delay = 22;
     wave->curve[0][0] = 1.0f;
@@ -79,7 +79,7 @@ void func_01B033C8(void) {
     *(float *)(p + 0x100) = 0.0f;
     func_01B0A518(p, 48);
 
-    func_01B09D48(s->buf1630, 16, 180, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s->buf1630, 16, 180, 0.5f, 1.0f);
 }
 
 void func_01B03568(void) {

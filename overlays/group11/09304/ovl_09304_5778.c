@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 extern void particle_mgr_free(P8PppMgr *, P8PObj *);
 extern void effect_task_free(P8Task *);
-extern void func_01B05298(AnimatedTrail *, float *, float *);
+extern void animated_trail_draw(AnimatedTrail *, float *, float *);
 extern void fn_5938(P8Task *);
 
 static inline float vu0_vec3_len(float *v)
@@ -67,6 +67,6 @@ void ovl_09304_5778(P8Task *t)
         mat[10] = s;
         mat[5] = s;
         mat[0] = s;
-        func_01B05298(&o->trail, mat, o->object.trans.f);
+        animated_trail_draw(&o->trail, mat, o->object.trans.f);
     }
 }

@@ -190213,8 +190213,8 @@
     "syms": {
       "D_01B00040": "0x01B00040",
       "D_01B00540": "0x01B00540",
-      "D_01B00CB8": "0x01B00CB8",
-      "D_01B00CE8": "0x01B00CE8",
+      "shape_draw_work_reset_packet": "0x01B00CB8",
+      "effect_poll_particles_and_terminate": "0x01B00CE8",
       "D_01B00F30": "0x01B00F30",
       "particle_apply_damage": "0x01B046C8",
       "D_01B05B58": "0x01B05B58",
@@ -190255,7 +190255,7 @@
       "vec3_distance": "0x01B04FE0",
       "mtx_rot_zxy": "0x01B05060",
       "shape_player_init": "0x01B054D0",
-      "func_01B056B0": "0x01B056B0"
+      "animated_trail_init": "0x01B056B0"
     }
   },
   {
@@ -190279,7 +190279,7 @@
       "curve_blend_5pt": "0x01B04C80",
       "vec3_dir_to_pitch_yaw": "0x01B04E38",
       "mtx_rot_zxy": "0x01B05060",
-      "func_01B05730": "0x01B05730"
+      "animated_trail_draw": "0x01B05730"
     }
   }
 ]

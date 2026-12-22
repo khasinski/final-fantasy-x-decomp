@@ -48,7 +48,7 @@ extern void func_01B0B460(void *);
 extern void func_01B0ABF0(void *);
 extern void func_01B0ABB8(void *);
 extern void func_01B05ED8(void *);
-extern void func_01B06008(void *);
+extern void EgoBgVal_start_fade(void *);
 
 void func_01B01778(Ovl9141Eff *eff)
 {
@@ -153,5 +153,5 @@ void func_01B01778(Ovl9141Eff *eff)
     message.words[0] = &D_01B00C30;
     ((float *)message.words)[2] = 0.1f;
     message.words[1] = 0;
-    func_01B06008(message.words);
+    EgoBgVal_start_fade(message.words);
 }

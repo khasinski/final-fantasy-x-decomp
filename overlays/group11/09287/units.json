@@ -25,7 +25,7 @@
       "D_01B06DD4": "0x01B06DD4",
       "D_01B0C120": "0x01B0C120",
       "D_01B938C0": "0x01B938C0",
-      "func_01B00D40": "0x01B00D40",
+      "shape_draw_work_reset_packet": "0x01B00D40",
       "func_01B00D70": "0x01B00D70",
       "func_01B00DF0": "0x01B00DF0",
       "func_01B011D0": "0x01B011D0",
@@ -39,7 +39,7 @@
       "particle_mgr_start": "0x01B03FE0",
       "particle_apply_damage": "0x01B045A0",
       "func_01B05A18": "0x01B05A18",
-      "func_01B05E70": "0x01B05E70"
+      "effect_sound_follower_start": "0x01B05E70"
     }
   },
   {

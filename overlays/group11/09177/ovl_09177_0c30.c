@@ -13,7 +13,7 @@ extern u8 g_ovl_dat_04c8[];
 extern float effect_target_get_ground_y(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void fn_ovl_5668(AnimatedTrail *, ShapeAnimation *, float *);
+extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 
 void ovl_09177_0c30(BeamWork *work)
 {
@@ -75,7 +75,7 @@ void ovl_09177_0c30(BeamWork *work)
     work->flightDelay = 16;
     {
         struct ShapeAnimation *animation = *particle_mgr_get_shape_anim(&g_ovl_mgr, 8);
-        fn_ovl_5668(&work->trail, animation, p0);
+        animated_trail_init(&work->trail, animation, p0);
     }
     work->trail.startColor.rgba[3] = 64;
     work->trail.startColor.rgba[2] = 64;

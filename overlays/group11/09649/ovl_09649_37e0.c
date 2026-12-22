@@ -12,7 +12,7 @@ struct Oef2Hdr;
 extern struct Oef2Hdr D_01B10960;
 
 extern void effect_targets_get_center_pos(float *);
-extern AnimatedParticleSlot *func_01B0A788(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void func_01B037E0(void) {
@@ -30,7 +30,7 @@ void func_01B037E0(void) {
     v0[1] = 0.0f;
 
     for (i = 0; i < 3; i++) {
-        AnimatedParticleSlot *p = func_01B0A788();
+        AnimatedParticleSlot *p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }
@@ -62,7 +62,7 @@ void func_01B037E0(void) {
         p->scaleDuration = 98;
         p->life = 98;
 
-        p = func_01B0A788();
+        p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

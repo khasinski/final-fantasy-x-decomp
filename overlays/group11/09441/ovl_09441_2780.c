@@ -7,7 +7,7 @@ extern u8 D_01B00598[];
 extern s32 D_01B093BC;
 
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void func_01B08DB8(TargetTrack *, s32);
+extern void effect_screen_shake_start(TargetTrack *, s32);
 
 void func_01B02780(void) {
     float v[4];
@@ -83,7 +83,7 @@ void func_01B02780(void) {
                 object->rot.v.y = yaw;
             }
 
-            func_01B08DB8(track, 15);
+            effect_screen_shake_start(track, 15);
             track->start[0] = 2.0f;
             track->start[1] = 1.0f;
             track->start[2] = 0;
@@ -111,5 +111,5 @@ void func_01B02780(void) {
     t->group = 1;
     effect_task_enqueue(t);
     base->motionTask = t;
-    func_01B09098(&base->effects[1], 20, 30, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&base->effects[1], 20, 30, 0.5f, 1.0f);
 }

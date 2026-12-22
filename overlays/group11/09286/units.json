@@ -183,7 +183,7 @@
       "g_ovl_5d60": "0x01B05D60",
       "g_ovl_5d64": "0x01B05D64",
       "fn_ovl_0bc8": "0x01B00BC8",
-      "fn_ovl_0bf8": "0x01B00BF8",
+      "effect_script_particles_poll": "0x01B00BF8",
       "fn_ovl_0c78": "0x01B00C78",
       "fn_ovl_0e88": "0x01B00E88",
       "effect_target_get_yaw": "0x01B01168",

@@ -41,5 +41,5 @@ void func_01B04AE8(void)
 
     Sg_SetFocus(0, 0x8000);
     Sg_SetFocus(1, 0x10000);
-    g_fn_cc88(st + 0x17B0, 0x14, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(st + 0x17B0, 0x14, 0, 1.0f, 0.5f);
 }

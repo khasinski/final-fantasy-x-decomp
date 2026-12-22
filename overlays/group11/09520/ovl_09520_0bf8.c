@@ -54,7 +54,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B04860(P8Fade *, float, float, int, int);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 extern void func_01B00F68(P8Task *);
 void ovl_09520_0ed8(P8Task *a0);
@@ -110,8 +110,8 @@ int ovl_09520_0bf8(void)
     op_chara_hsv_make(chr, D_01B04B50);
 
     D_01B04B54 = 120;
-    func_01B04860(&D_01B04AD0[0], 1.0f, 0.5f, 60, 0);
-    func_01B04860(&D_01B04AD0[1], 0.5f, 1.0f, 30, 450);
+    effect_screen_fade_gray_start(&D_01B04AD0[0], 1.0f, 0.5f, 60, 0);
+    effect_screen_fade_gray_start(&D_01B04AD0[1], 0.5f, 1.0f, 30, 450);
     effect_set_map_color_mod(1);
     effect_target_bindeff_off(-1);
     effect_se_play(res, 0, 64, 256);

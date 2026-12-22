@@ -82,10 +82,10 @@ extern Light D_01B00CE0;
 extern ColorTransition D_01B00C80;
 extern void func_01B04B00(void *), func_01B06670(void *), func_01B0A0C8(void *), func_01B0A598(void *),
     func_01B06600(void *), func_01B05058(void *), func_01B0CB40(void *), func_01B0CB08(void *),
-    func_01B09410(void *), func_01B09540(void *), func_01B0B250(void *), func_01B0D3B0(void *),
+    func_01B09410(void *), EgoBgVal_start_fade(void *), func_01B0B250(void *), func_01B0D3B0(void *),
     func_01B05E90(void *), func_01B04DC8(void *), func_01B06280(void *), func_01B04FF8(void *),
-    func_01B04128(void *), func_01B04680(void *), func_01B04888(void *), func_01B048D8(void *),
-    func_01B09620(void *), func_01B04DB0(void *), EgoListItm_unlink(void *);
+    func_01B04128(void *), EgoFlash_init(void *), EgoFlash_start_fade(void *), EgoFlash_start_fade_and_detach(void *),
+    EgoBgVal_start_fade_with_threshold(void *), func_01B04DB0(void *), EgoListItm_unlink(void *);
 extern void func_01B02970(void *, Actor *);
 extern void func_01B02CB8(Child_09247_summon_scene *, float *, int, Actor **, int);
 extern void func_01B02720(void *, VectorNode_09247_summon_scene *, Rotation *);
@@ -104,7 +104,7 @@ DEF_CALL2(func_01B0A598)
 DEF_CALL2(func_01B06600)
 DEF_CALL2(func_01B05058)
 DEF_CALL2(func_01B09410)
-DEF_CALL2(func_01B04680)
+DEF_CALL2(EgoFlash_init)
 
 static __inline__ void start_group(Group_09247_summon_scene *group, void *parent, int actor, int mode)
 {
@@ -194,7 +194,7 @@ static __inline__ void fade_light(Light *light, int mode, float rate)
     m[0].p = light;
     m[1].i = mode;
     m[2].f = rate;
-    func_01B09540(m);
+    EgoBgVal_start_fade(m);
 }
 
 static __inline__ void restore_light(Light *light, int mode, float rate, float threshold)
@@ -204,7 +204,7 @@ static __inline__ void restore_light(Light *light, int mode, float rate, float t
     m[1].i = mode;
     m[2].f = rate;
     m[3].f = threshold;
-    func_01B09620(m);
+    EgoBgVal_start_fade_with_threshold(m);
 }
 
 static __inline__ void start_actor_group(void *node, void *parent, Actor *actor, Group_09247_summon_scene *group, int alpha)
@@ -246,7 +246,7 @@ static __inline__ void blend_color(ColorTransition *transition, float step, int 
     m[0].p = transition;
     m[1].f = step;
     m[2].i = repetitions;
-    func_01B04888(m);
+    EgoFlash_start_fade(m);
 }
 
 static __inline__ void fade_color(ColorTransition *transition, float step, int repetitions)
@@ -255,7 +255,7 @@ static __inline__ void fade_color(ColorTransition *transition, float step, int r
     m[0].p = transition;
     m[1].f = step;
     m[2].i = repetitions;
-    func_01B048D8(m);
+    EgoFlash_start_fade_and_detach(m);
 }
 
 static __inline__ void calc_center(float *dst)
@@ -440,7 +440,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         start_sound(sound, D_01B00C38, transform, D_01B00980, D_01B00848, 3);
         play_sound(sound, 0);
         op_oef2_tex_clut_cue_multi(D_01B00848, 17, 18, 2);
-        call_func_01B04680(flash, D_01B00C58);
+        call_EgoFlash_init(flash, D_01B00C58);
         flash->current.r = flash->current.g = flash->current.b = 0;
         flash->current.a = 128;
         flash->target.r = 140;

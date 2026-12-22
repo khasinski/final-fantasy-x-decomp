@@ -7,9 +7,9 @@ extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0DE20[];
 extern ParticleScene9351 *D_01B0E828;
 
-extern void func_01B0C4E0(ColorTrack *, s32);
+extern void effect_color_flash_start(ColorTrack *, s32);
 extern void func_01B0C650(BlurTrack *, s32);
-extern void func_01B0C758(ParticleShake *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 extern int particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float);
 
 void func_01B02DA8(void)
@@ -32,7 +32,7 @@ void func_01B02DA8(void)
     color->delay = 0;
     color->blend = 0x48;
     color->fix = 0;
-    func_01B0C4E0(color, 0x18);
+    effect_color_flash_start(color, 0x18);
 
     blur = &scene->phaseBlur;
     blur->start = 100;
@@ -41,7 +41,7 @@ void func_01B02DA8(void)
     blur->end = 0;
     func_01B0C650(blur, 100);
 
-    func_01B0C758(shake, 0x30);
+    effect_screen_shake_start(shake, 0x30);
     shake->curve[0][0] = 4.0f;
     shake->curve[0][1] = 2.0f;
     shake->curve[0][2] = 0;

@@ -47,11 +47,11 @@ extern void fn_ovl_3e50(void *);
 extern float MsGetChrWidth(int);
 extern void fn_ovl_ae30(void *);
 extern void fn_ovl_6e90(void *);
-extern void fn_ovl_6fc0(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void fn_ovl_a5c0(void *);
 extern void fn_ovl_a588(void *);
 extern void fn_ovl_2270(void *, void *);
-extern void fn_ovl_70a0(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoNode_detach(void *);
 extern void fn_ovl_2c50(void *);
 extern void fn_ovl_4298(void *);
@@ -205,7 +205,7 @@ void ovl_09522_23f0(OvlCtx2 *a0)
         *(volatile float *)(g_ovl_b80 + 0x38) = 0.5f;
         *(volatile float *)(g_ovl_b80 + 0x34) = 0.5f;
         a10.f.w1 = 0;
-        fn_ovl_6fc0(p);
+        EgoBgVal_start_fade(p);
 
         {
             void *v = *(void *volatile *)&g_ovl_758; /* DEBT(FAKE): volatile read steers load order */
@@ -249,7 +249,7 @@ void ovl_09522_23f0(OvlCtx2 *a0)
             *(float *)(v0 + 0x30) = 1.0f;
             *(float *)(v0 + 0x6C) = 1.0f;
             a10.f.w1 = 0;
-            fn_ovl_70a0(v1);
+            EgoBgVal_start_fade_with_threshold(v1);
         }
         s4->state = 10000;
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */

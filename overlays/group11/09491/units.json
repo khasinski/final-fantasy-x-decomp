@@ -109,7 +109,7 @@
       "effect_target_get_pos": "0x01B01648",
       "effect_target_get_yaw": "0x01B01520",
       "effect_target_get_chr_id": "0x01B013F8",
-      "ovl_init_750": "0x01B07358"
+      "effect_sound_follower_start": "0x01B07358"
     },
     "cflags": [
       "-O2"
@@ -136,12 +136,12 @@
       "effect_target_get_width": "0x01B019B8",
       "vec3_add_rotated_offset": "0x01B04DA0",
       "effect_target_get_handle": "0x01B01490",
-      "ovl_fade": "0x01B07120",
+      "effect_screen_fade_gray_start": "0x01B07120",
       "curve_blend_5pt": "0x01B04AE0",
       "effect_target_set_pos": "0x01B01778",
       "particle_mgr_start": "0x01B03F68",
       "effect_sound_seq_init": "0x01B036F0",
-      "ovl_6f68": "0x01B06F68"
+      "effect_color_flash_start": "0x01B06F68"
     },
     "cflags": [
       "-O2"

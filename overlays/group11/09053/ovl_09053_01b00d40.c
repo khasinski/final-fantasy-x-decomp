@@ -9,7 +9,7 @@ extern struct Oef2Hdr D_01B0B670;
 float vec3_distance(void *a0, void *a1);
 void mtx_rot_zxy(void *a0, void *a1);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
-void func_01B056B0(AnimatedTrail *, ShapeAnimation *, float *);
+void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 
 void func_01B00D40(float *a0, void *a1, void *a2)
 {
@@ -30,7 +30,7 @@ void func_01B00D40(float *a0, void *a1, void *a2)
         segment->color.rgba[2] = 0x80;
         segment->color.rgba[3] = 0x80;
         segment->scale = 0.2f;
-        func_01B056B0(trail, trailData, a0);
+        animated_trail_init(trail, trailData, a0);
         trail->startColor.rgba[0] = 0x96;
         trail->startColor.rgba[1] = 0x78;
         trail->startColor.rgba[2] = 0x50;

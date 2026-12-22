@@ -15,7 +15,7 @@ extern int g_5398;
 
 extern void effect_task_free(void);
 extern void effect_target_get_opt_pos(int, int, Vec4 *);
-extern AnimatedParticleSlot *fn_4b40(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09109_07e8(void)
@@ -45,7 +45,7 @@ void ovl_09109_07e8(void)
     if (trigger) {
         effect_target_get_opt_pos(0, 1, &pos);
         for (i = 0; i < 4; i++) {
-            AnimatedParticleSlot *s = fn_4b40();
+            AnimatedParticleSlot *s = animated_particle_pool_alloc();
             if (s == 0) {
                 break;
             }

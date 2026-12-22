@@ -20,7 +20,7 @@ typedef union Ovl09606Vec {
 extern u8 D_01B00040[];
 extern u8 D_01B00658[];
 extern const P8MotCmd D_01B006F0[];
-extern void D_01B01D98(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void D_01B01DC8(P8Task *);
 extern void D_01B01E88(P8Task *);
 extern u8 D_01B020B8[];
@@ -52,9 +52,9 @@ void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void func_01B06B00(void *a0, int a1);
-void func_01B06F58(void *a0, int a1);
-void func_01B07110(void *a0, int a1, int a2, float a3, float a4);
-void func_01B07348(P8SoundFollower *a0, void *a1, void *a2, int a3);
+void effect_color_flash_start(void *a0, int a1);
+void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
+void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);
 
 int func_01B018A0(void)
 {
@@ -121,7 +121,7 @@ int func_01B018A0(void)
     D_01B08168 = 0;
     D_01B0816C = 0;
 
-    func_01B07348(&D_01B08100, D_01B0D450, D_01B00658, 1);
+    effect_sound_follower_start(&D_01B08100, D_01B0D450, D_01B00658, 1);
     D_01B08100.target = -1;
 
     D_01B07FE0.start[2] = 0x40;
@@ -135,17 +135,17 @@ int func_01B018A0(void)
     D_01B07FE0.delay = 0;
     D_01B07FE0.blend = 0x48;
     D_01B07FE0.fix = 0;
-    func_01B06F58(&D_01B07FE0, 0x18);
+    effect_color_flash_start(&D_01B07FE0, 0x18);
 
-    func_01B07110(&D_01B08080[0], 0x5A, 0, 1.0f, 0.45f);
+    effect_screen_fade_gray_start(&D_01B08080[0], 0x5A, 0, 1.0f, 0.45f);
     D_01B08080[0].f14 = 0.5f;
-    func_01B07110(&D_01B08080[1], 0x5A, 0x15E, 0.45f, 1.0f);
+    effect_screen_fade_gray_start(&D_01B08080[1], 0x5A, 0x15E, 0.45f, 1.0f);
     D_01B08080[1].f04 = 0.5f;
 
     effect_set_map_color_mod(1);
     effect_motion_seq_init(-1, &D_01B074B8, D_01B006F0);
 
-    t = effect_task_alloc(D_01B01D98);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 

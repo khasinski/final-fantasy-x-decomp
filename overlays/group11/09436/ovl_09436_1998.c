@@ -14,5 +14,5 @@ void func_01B01998(void) {
     *(void (**)(void))(obj + 0x104) = func_01B018C8;
     effect_sound_seq_init(s + 0x5420, D_01B10360, D_01B00758);
     *(void **)(obj + 0x110) = s + 0x5420;
-    func_01B09048(s + 0x1160, 50, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s + 0x1160, 50, 0, 1.0f, 0.5f);
 }

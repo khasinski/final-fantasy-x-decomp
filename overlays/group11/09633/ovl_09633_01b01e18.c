@@ -60,8 +60,8 @@ void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, floa
 void particle_mgr_free(void *a0, void *a1);
 void vec3_add_rotated_offset(float *a0, float *a1, float *a2);
 void mtx_scale_xyz(void *a0, float a1);
-void func_01B092B8(void *a0, int a1);
-void func_01B09470(void *a0, int a1, int a2, float a3, float a4);
+void effect_color_flash_start(void *a0, int a1);
+void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
 void func_01B09C40(void *a0, int a1);
 
 static inline void copy_vec(void *dst, void *src)
@@ -102,7 +102,7 @@ void func_01B01ED8(void)
     s->fC4 = w->f2270;
     effect_get_saved_back_color(col);
     func_01B01DE8(col[0], col[1], col[2]);
-    func_01B09470(w->b1BF0, 0x1E, 0, 0.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1BF0, 0x1E, 0, 0.0f, 0.34f);
 }
 
 void func_01B01FB0(void)
@@ -259,7 +259,7 @@ void func_01B02630(void)
     oa->end[1] = 0;
     oa->end[0] = 0;
     oa->fix = 0;
-    func_01B092B8(oa, 0xA);
+    effect_color_flash_start(oa, 0xA);
 
     ob = &w->objB[0];
     ob->rgba[0] = 0x80;
@@ -274,7 +274,7 @@ void func_01B02630(void)
     ob->params[2] = 0;
     func_01B09C40(ob, 0x32);
 
-    func_01B09470(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
 }
 
 void func_01B027B8(void)
@@ -302,7 +302,7 @@ void func_01B027B8(void)
     oa->end[1] = 0;
     oa->end[0] = 0;
     oa->fix = 0;
-    func_01B092B8(oa, 0xA);
+    effect_color_flash_start(oa, 0xA);
 
     ob = &w->objB[1];
     ob->rgba[3] = 0x40;
@@ -317,8 +317,8 @@ void func_01B027B8(void)
     ob->params[2] = 0;
     func_01B09C40(ob, 0x32);
 
-    func_01B09470(w->b1BB0, 1, 0, 1.0f, 0.34f);
-    func_01B09470(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1BB0, 1, 0, 1.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
 }
 
 void func_01B02938(void)
@@ -346,7 +346,7 @@ void func_01B02938(void)
     oa->end[1] = 0;
     oa->end[0] = 0;
     oa->fix = 0;
-    func_01B092B8(oa, 0xA);
+    effect_color_flash_start(oa, 0xA);
 
     ob = &w->objB[2];
     ob->rgba[3] = 0x40;
@@ -361,8 +361,8 @@ void func_01B02938(void)
     ob->params[2] = 0;
     func_01B09C40(ob, 0x32);
 
-    func_01B09470(w->b1BB0, 1, 0, 1.0f, 0.34f);
-    func_01B09470(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1BB0, 1, 0, 1.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1BF0, 0x14, 0xA, 0.34f, 1.0f);
 }
 
 void func_01B02AB8(void)
@@ -391,7 +391,7 @@ void func_01B02AB8(void)
     oa->delay = 0;
     oa->blend = 0x48;
     oa->fix = 0;
-    func_01B092B8(oa, 0x2D);
+    effect_color_flash_start(oa, 0x2D);
 
     rot[0] = 0.0f;
     rot[1] = w->f2270;

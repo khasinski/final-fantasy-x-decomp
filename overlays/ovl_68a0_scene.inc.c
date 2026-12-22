@@ -149,8 +149,8 @@ extern void fn_01b0d070(void *);
 extern void fn_01b0d118(void *);
 extern void fn_01b0d818(void *);
 extern void fn_01b105b8(void *);
-extern void fn_01b106e8(void *);
-extern void fn_01b107c8(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void fn_01b11270(void *);
 extern void fn_01b13678(void *);
 extern void fn_01b13c30(void *);
@@ -285,7 +285,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f00 = &g_sym_28e0;
             msg.mf.f04 = 0;
             msg.mf.f08 = 0.02f;
-            fn_01b106e8(&msg);
+            EgoBgVal_start_fade(&msg);
 
             MsSetChrVisibleAppear(g_sym_0740, 1);
             MsSetChrVisible(g_sym_0740, 0);
@@ -356,7 +356,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f00 = &g_sym_28e0;
             msg.mf.f04 = 1;
             msg.mf.f08 = 0.02f;
-            fn_01b106e8(&msg);
+            EgoBgVal_start_fade(&msg);
             g_sym_0bd0.f170 = 0.2f;
             s7->f1C = 0.0f;
             MsCameraSetRoll(g_sym_0bd0.f174, 0.47123894f);
@@ -699,7 +699,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             msg.mf.f04 = 0;
             msg.mf.f08 = 0.01f;
             msg.mf.f0C = 1.0f;
-            fn_01b107c8(&msg);
+            EgoBgVal_start_fade_with_threshold(&msg);
             g_sym_0b2c++;
             break;
 

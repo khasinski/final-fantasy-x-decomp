@@ -23,7 +23,7 @@ extern void vec3_dir_to_pitch_yaw(float *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0d28(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern void fn_ovl_0da8(P8PObj *);
 
 int ovl_09220_0af8(void)
@@ -66,6 +66,6 @@ int ovl_09220_0af8(void)
     }
     g_ovl_ctx[1].rot.v.y = ang;
     effect_motion_seq_init(-1, &g_ovl_dat_4e38, g_ovl_dat_06a8);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0d28));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

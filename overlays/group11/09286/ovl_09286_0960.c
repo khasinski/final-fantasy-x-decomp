@@ -30,7 +30,7 @@ extern void *g_ovl_5d60;
 extern void *g_ovl_5d64;
 
 extern void fn_ovl_0bc8(P8Task *);
-extern void fn_ovl_0bf8(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern void fn_ovl_0c78(P8Task *);
 extern int fn_ovl_0e88(void);
 extern float effect_target_get_yaw(int);
@@ -98,7 +98,7 @@ int ovl_09286_0960(void)
 
     fn_ovl_55e8(p + 0x160000, 0x80);
 
-    t = effect_task_alloc(fn_ovl_0bf8);
+    t = effect_task_alloc(effect_script_particles_poll);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

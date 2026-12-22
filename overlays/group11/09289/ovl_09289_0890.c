@@ -32,7 +32,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern double sqrt(double);
-extern void fn_ovl_4c50(void *, void *, void *, int);
+extern void effect_sound_follower_start(void *, void *, void *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -66,7 +66,7 @@ int ovl_09289_0890(void) {
         g_ovl_arr_4e50[i] = (int)(d * 0.2f) + 34;
     }
 
-    fn_ovl_4c50(g_ovl_obj_4df0, g_ovl_res, g_ovl_dat_0428, 1);
+    effect_sound_follower_start(g_ovl_obj_4df0, g_ovl_res, g_ovl_dat_0428, 1);
     g_ovl_obj_4df0[21] = -1;
     effect_task_enqueue(effect_task_alloc(g_ovl_dat_0ac8));
     return 0;

@@ -17,7 +17,7 @@ extern u8 D_01B02068[];
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B055B8(void *);
-extern void func_01B03208(void *);
+extern void ego_effect_start_task(void *);
 
 static __inline__ void call_f608(void *a) { void *m[1]; m[0] = a; EgoTaskTag_init(m); }
 static __inline__ void call_55b8(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; func_01B055B8(m); }
@@ -40,6 +40,6 @@ int func_01B03260(void)
     op_oef2_tex_clut_cue_multi(D_01B005F0, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B005F0, 0, 1000, 2);
     op_oef2_stream_cue(op_oef2_a_get(D_01B005F0, 6, 2), 0, 2);
-    func_01B03208(D_01B02068);
+    ego_effect_start_task(D_01B02068);
     return 0;
 }

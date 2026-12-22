@@ -35,10 +35,10 @@ extern void func_01B077F8(void *);
 extern void func_01B0CAE0(void *);
 extern void func_01B07590(void *);
 extern void func_01B0A608(void *);
-extern void func_01B0A738(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_01B0E3D0(void *);
 extern void func_01B0E398(void *);
-extern void func_01B0A818(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B063C8(void *);
 extern void func_01B07A10(void *);
@@ -188,7 +188,7 @@ loop:
             fade->f38 = 0.5f;
             fade->f34 = 0.5f;
             a10.fade.context = 0;
-            func_01B0A738(p);
+            EgoBgVal_start_fade(p);
 
             {
                 void *v7a8 = D_01B007A8;
@@ -278,7 +278,7 @@ loop:
             fade->f30 = f1;
             fade->f6C = f1;
             a10.fade.context = 0;
-            func_01B0A818(pf);
+            EgoBgVal_start_fade_with_threshold(pf);
         }
         fp->state = 10000;
         goto loop; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */

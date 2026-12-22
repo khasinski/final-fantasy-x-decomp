@@ -15,7 +15,7 @@ void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B08D30(BlurTrack *a0, int a1);
-void func_01B08E38(ParticleShake *a0, int a1);
+void effect_screen_shake_start(ParticleShake *a0, int a1);
 void effect_set_map_draw_group2(int a0);
 
 #define SHARED_FN func_01B02638
@@ -26,7 +26,7 @@ void effect_set_map_draw_group2(int a0);
 #define SHARED_S5 effect_target_make_scale_rot_mtx
 #define SHARED_S6 particle_mgr_start
 #define SHARED_S7 func_01B08D30
-#define SHARED_S8 func_01B08E38
+#define SHARED_S8 effect_screen_shake_start
 #define SHARED_S9 effect_set_map_draw_group2
 #include "shared/func_01B035E0_09212.inc.c"
 #undef SHARED_FN

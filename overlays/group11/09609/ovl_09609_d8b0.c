@@ -24,7 +24,7 @@ extern int g_pool_cnt;
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void ovl_d9f8(P8Task *);
+extern void animated_particle_pool_update(P8Task *);
 
 void *ovl_09609_d8b0(PoolSlot_09609_d8b0 *buf, int count)
 {
@@ -38,7 +38,7 @@ void *ovl_09609_d8b0(PoolSlot_09609_d8b0 *buf, int count)
     g_pool_idx = 0;
     g_pool_max = count;
     g_pool_cnt = 0;
-    task = effect_task_alloc(ovl_d9f8);
+    task = effect_task_alloc(animated_particle_pool_update);
     effect_task_enqueue(task);
     return task;
 }

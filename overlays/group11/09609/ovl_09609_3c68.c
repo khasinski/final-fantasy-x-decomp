@@ -5,14 +5,14 @@
 extern s32 D_00307F2C;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B0D948(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void func_01B03C68(float *arg0) {
     ShapeAnimation *val;
     AnimatedParticleSlot *p;
 
     val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 0);
-    p = func_01B0D948();
+    p = animated_particle_pool_alloc();
     if (p != 0) {
         shape_player_init(&p->animation, val);
         p->pos[0] = arg0[0] + op_random(2.0f);
@@ -36,7 +36,7 @@ void func_01B03C68(float *arg0) {
         p->endColor.rgba[3] = 0x18;
 
         if ((D_00307F2C & 7) == 0) {
-            p = func_01B0D948();
+            p = animated_particle_pool_alloc();
             if (p != 0) {
                 val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 12);
                 shape_player_init(&p->animation, val);
@@ -65,7 +65,7 @@ void func_01B03EE8(float *arg0) {
     ShapeAnimation *val;
 
     if ((D_00307F2C & 3) == 0) {
-        p = func_01B0D948();
+        p = animated_particle_pool_alloc();
         if (p != 0) {
             val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 16);
             shape_player_init(&p->animation, val);
@@ -87,7 +87,7 @@ void func_01B03EE8(float *arg0) {
             p->life = 0x20;
             p->colorDuration = 0x20;
 
-            p = func_01B0D948();
+            p = animated_particle_pool_alloc();
             if (p != 0) {
                 val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 17);
                 shape_player_init(&p->animation, val);

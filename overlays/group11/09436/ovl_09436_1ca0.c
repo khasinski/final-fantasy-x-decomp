@@ -10,7 +10,7 @@ static inline void copy_vec(void *dst, void *src) {
 
 extern void mtx_scale_xyz(float *, float);
 extern float bezier_eval_cubic(float, float, float, float, float);
-extern void func_01B06B70(void *, float *, float *);
+extern void animated_trail_draw(void *, float *, float *);
 
 typedef struct {
     float p00[4];
@@ -47,7 +47,7 @@ void func_01B01CA0(void) {
             for (j = 0; j < 3; j++) {
                 vec[j] = bezier_eval_cubic(it->p30[j], it->p20[j], it->p10[j], it->p00[j], t);
             }
-            func_01B06B70(it->unk170, mat, vec);
+            animated_trail_draw(it->unk170, mat, vec);
             if (it->unk3A0 == 0) {
                 u8 *obj = it->unk40;
                 particle_mgr_start(D_01B09290, obj, 1, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
@@ -57,7 +57,7 @@ void func_01B01CA0(void) {
             }
         } else if (it->unk398 > 0) {
             it->unk398 /= 2;
-            func_01B06B70(it->unk170, mat, it->p30);
+            animated_trail_draw(it->unk170, mat, it->p30);
         }
     }
 }

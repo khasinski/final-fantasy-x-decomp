@@ -19,7 +19,7 @@ extern void *D_01B0E3C0;
 void ego_targets_init_battle(void);
 void EgoTaskTag_init(void *);
 void func_01B05118(void *);
-void func_01B03F20(void *);
+void ego_effect_start_task(void *);
 
 int func_01B03F78(void)
 {
@@ -52,6 +52,6 @@ int func_01B03F78(void)
     op_oef2_tex_clut_cue_multi(D_01B00668, 0, 0x3E8, 2);
     op_oef2_sound_cue_multi(D_01B00668, 0, 0x3E8, 2);
     op_oef2_stream_cue(op_oef2_a_get(D_01B00668, 6, 2), 0, 2);
-    func_01B03F20(D_01B02170);
+    ego_effect_start_task(D_01B02170);
     return 0;
 }

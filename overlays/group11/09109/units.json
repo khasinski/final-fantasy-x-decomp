@@ -868,7 +868,7 @@
       "effect_task_terminate_after_delay": "0x01B00508",
       "effect_target_set_motion_speed": "0x01B01840",
       "effect_motion_seq_update": "0x01B028B8",
-      "fn_4be0": "0x01B04BE0",
+      "animated_particle_pool_get_active_count": "0x01B04BE0",
       "g_52d8": "0x01B052D8",
       "g_5328": "0x01B05328",
       "g_539c": "0x01B0539C"
@@ -892,7 +892,7 @@
       "effect_target_set_motion_speed": "0x01B01840",
       "effect_task_free": "0x01B03458",
       "shape_player_init": "0x01B04438",
-      "fn_4b40": "0x01B04B40",
+      "animated_particle_pool_alloc": "0x01B04B40",
       "g_5328": "0x01B05328",
       "g_5394": "0x01B05394",
       "g_5398": "0x01B05398",
@@ -911,7 +911,7 @@
           "effect_target_set_motion_speed": "0x01B01840",
           "effect_task_free": "0x01B03458",
           "shape_player_init": "0x01B04438",
-          "fn_4b40": "0x01B04B40",
+          "animated_particle_pool_alloc": "0x01B04B40",
           "g_5328": "0x01B05328",
           "g_5394": "0x01B05394",
           "g_5398": "0x01B05398",
@@ -927,7 +927,7 @@
           "effect_target_set_motion_speed": "0x01B01958",
           "effect_task_free": "0x01B03570",
           "shape_player_init": "0x01B04550",
-          "fn_4b40": "0x01B04C58",
+          "animated_particle_pool_alloc": "0x01B04C58",
           "g_5328": "0x01B05448",
           "g_5394": "0x01B054B4",
           "g_5398": "0x01B054B8",
@@ -3409,16 +3409,16 @@
       "g_ovl_5394": "0x01B05394",
       "g_ovl_5398": "0x01B05398",
       "g_ovl_539c": "0x01B0539C",
-      "fn_ovl_0708": "0x01B00708",
+      "shape_draw_work_reset_packet": "0x01B00708",
       "fn_ovl_0738": "0x01B00738",
       "fn_ovl_07e8": "0x01B007E8",
       "fn_ovl_0a38": "0x01B00A38",
       "effect_motion_seq_init": "0x01B02800",
       "effect_task_alloc": "0x01B033D8",
       "effect_task_enqueue": "0x01B035A0",
-      "fn_ovl_4aa8": "0x01B04AA8",
+      "animated_particle_pool_init": "0x01B04AA8",
       "fn_ovl_5040": "0x01B05040",
-      "fn_ovl_5168": "0x01B05168"
+      "effect_sound_follower_start": "0x01B05168"
     }
   }
 ]

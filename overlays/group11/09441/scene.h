@@ -51,7 +51,7 @@ void effect_target_get_pos(int, float *, int);
 void effect_target_make_scale_rot_mtx(int, float (*)[4], float *);
 void vec3_dir_to_pitch_yaw(float *, float *, float *);
 void vec3_add_rotated_offset(float *, float *, float *);
-void func_01B09098(P8EffectTrack *, int, int, float, float);
-void func_01B08C48(ColorTrack *, int);
+void effect_screen_fade_gray_start(P8EffectTrack *, int, int, float, float);
+void effect_color_flash_start(ColorTrack *, int);
 
 #endif

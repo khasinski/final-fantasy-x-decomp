@@ -9,7 +9,7 @@ extern Scene9642 *D_01B09148;
 
 extern void effect_target_set_org_mtx(int, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B080A8(ColorTrack *, int);
+extern void effect_color_flash_start(ColorTrack *, int);
 extern void func_01B08B38(Burst *, int);
 
 void func_01B01590(void)
@@ -88,7 +88,7 @@ void func_01B01590(void)
         s9a0->end[3] = 0;
         s9a0->delay = 0;
         s9a0->fix = 0;
-        func_01B080A8(s9a0, 0x18);
+        effect_color_flash_start(s9a0, 0x18);
     }
 
     {

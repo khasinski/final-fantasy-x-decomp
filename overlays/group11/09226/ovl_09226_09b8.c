@@ -25,7 +25,7 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0b60(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 
 int ovl_09226_09b8(void)
 {
@@ -55,6 +55,6 @@ int ovl_09226_09b8(void)
     ctx->trans.v.y = pos[1] - 6.0f;
     obj->f68 *= 0.7f;
     effect_motion_seq_init(-1, &g_ovl_dat_4c58, g_ovl_dat_0568);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0b60));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

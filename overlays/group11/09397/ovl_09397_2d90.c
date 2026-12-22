@@ -68,7 +68,7 @@ extern Obj9397_D *D_01B09E00;
 extern void func_01B02D48(Slot9397_D *);
 
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void func_01B09160(ParticleShake *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 extern float bezier_eval_quad(float, float, float, float);
 extern void effect_target_get_root_mtx(int, void *);
 extern void effect_target_get_root_light_mtx(int, void *);
@@ -109,14 +109,14 @@ void func_01B02DA8(void)
     v0->end[0] = 0;
     v0->blend = 0x48;
     v0->fix = 0;
-    func_01B08FF0(v0, 60);
+    effect_color_flash_start(v0, 60);
 }
 
 void func_01B02E70(void)
 {
     ParticleShake *s0 = &D_01B09E00->sub10E0;
 
-    func_01B09160(s0, 85);
+    effect_screen_shake_start(s0, 85);
     s0->flags |= 3;
     s0->curve[0][0] = 0.2f;
     s0->curve[0][1] = 0.1f;
@@ -225,7 +225,7 @@ void func_01B031D0(void)
     func_01B099B8(s0, 1, s0->sub230, 30);
     func_01B099B8(s0, 2, s0->sub240, 30);
     func_01B099B8(s0, 3, s0->sub250, 30);
-    func_01B09440(&s1->sub1150, 30, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&s1->sub1150, 30, 0, 0.5f, 1.0f);
     s1->sub1150.f00 = 0.65f;
 }
 

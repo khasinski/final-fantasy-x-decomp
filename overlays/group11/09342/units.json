@@ -25,7 +25,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B04BF0",
       "vec3_add_rotated_offset": "0x01B04CF8",
       "fn_ovl_5248": "0x01B05248",
-      "fn_ovl_5350": "0x01B05350",
+      "effect_screen_shake_start": "0x01B05350",
       "g_ovl_55f8": "0x01B055F8",
       "g_ovl_5618": "0x01B05618",
       "g_ovl_5638": "0x01B05638",

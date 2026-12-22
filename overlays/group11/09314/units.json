@@ -12,7 +12,7 @@
       "D_01B00040": "0x01B00040",
       "D_01B00680": "0x01B00680",
       "D_01B00878": "0x01B00878",
-      "D_01B01298": "0x01B01298",
+      "shape_draw_work_reset_packet": "0x01B01298",
       "D_01B012C8": "0x01B012C8",
       "D_01B01720": "0x01B01720",
       "D_01B08400": "0x01B08400",
@@ -38,8 +38,8 @@
       "particle_mgr_init": "0x01B04420",
       "particle_mgr_start": "0x01B044F8",
       "func_01B07BA8": "0x01B07BA8",
-      "func_01B08000": "0x01B08000",
-      "func_01B081B8": "0x01B081B8"
+      "effect_color_flash_start": "0x01B08000",
+      "effect_screen_fade_gray_start": "0x01B081B8"
     },
     "cflags": [
       "-O2"

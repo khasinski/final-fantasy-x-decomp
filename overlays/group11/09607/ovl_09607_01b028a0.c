@@ -7,9 +7,9 @@ extern ParticleScene9607 *D_01B0BC98;
 
 void effect_target_set_damage_motion(int a0, int a1);
 extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
-void func_01B0A9A0(ColorTrack *a0, int a1);
+void effect_color_flash_start(ColorTrack *a0, int a1);
 void func_01B0AB10(BlurTrack *a0, int a1);
-void func_01B0AC18(ParticleShake *a0, int a1);
+void effect_screen_shake_start(ParticleShake *a0, int a1);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -37,7 +37,7 @@ void func_01B028A0(void)
     f->delay = 0;
     f->blend = 0x48;
     f->fix = 0;
-    func_01B0A9A0(f, 0x10);
+    effect_color_flash_start(f, 0x10);
 
     blur = &w->phaseBlur;
     blur->start = 0x64;
@@ -47,7 +47,7 @@ void func_01B028A0(void)
     func_01B0AB10(blur, 0x64);
 
     sh = &w->shakes[0];
-    func_01B0AC18(sh, 0x30);
+    effect_screen_shake_start(sh, 0x30);
     sh->flags |= 3;
     sh->curve[0][0] = 4.0f;
     sh->curve[0][1] = 2.0f;

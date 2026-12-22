@@ -27,7 +27,7 @@
       "effect_script_start": "0x01B07150",
       "effect_task_alloc": "0x01B03860",
       "effect_task_enqueue": "0x01B03A28",
-      "ovl_7270": "0x01B07270",
+      "animated_particle_pool_init": "0x01B07270",
       "shape_draw_work_reset": "0x01B04F48",
       "effect_script_run": "0x01B07170",
       "ovl_0c88": "0x01B00C88",
@@ -54,7 +54,7 @@
       "g_res_data": "0x01B0D040",
       "g_510": "0x01B00510",
       "particle_mgr_start": "0x01B03BC0",
-      "ovl_7308": "0x01B07308",
+      "animated_particle_pool_alloc": "0x01B07308",
       "shape_player_init": "0x01B04F88",
       "effect_target_get_bone_pos": "0x01B01740"
     },

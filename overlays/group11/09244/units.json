@@ -36,7 +36,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B04630",
       "vec3_add_rotated_offset": "0x01B04738",
       "func_01B04C88": "0x01B04C88",
-      "func_01B04FB0": "0x01B04FB0"
+      "effect_sound_follower_start": "0x01B04FB0"
     }
   },
   {

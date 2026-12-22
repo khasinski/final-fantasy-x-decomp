@@ -14,7 +14,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float vec3_distance(float *, float *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B08A98(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 int func_01B01C88(TargetMotion_09492 *sub)
 {
@@ -95,7 +95,7 @@ void func_01B01ED0(void)
     tex = *particle_mgr_get_shape_anim(&D_01B08FD0, 3);
     effect_target_get_pos(-1, pos, 0);
     for (i = 0; i < 1; i++) {
-        AnimatedParticleSlot *p = func_01B08A98();
+        AnimatedParticleSlot *p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

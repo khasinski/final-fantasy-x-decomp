@@ -73,8 +73,8 @@ extern u8 g_8e8[];
 
 extern void EgoTgts_init(void *);
 extern void func_01B08BB0(void *);
-extern void func_01B08CE0(void *);
-extern void func_01B08DC0(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B03CC8(void *, void *, float);
 extern void MsEffectEndMotion(int, int);
 extern void EgoListItm_unlink(void *);
@@ -118,7 +118,7 @@ void ovl_09455_4050(OvlTask_09455_4050 *task)
         args.b.p00 = g910;
         args.b.p04 = 0;
         args.b.f08 = 0.1f;
-        func_01B08CE0(&args);
+        EgoBgVal_start_fade(&args);
         st->state = 10;
         /* fallthrough */
     case 10:
@@ -168,7 +168,7 @@ void ovl_09455_4050(OvlTask_09455_4050 *task)
             args.b.p04 = 0;
             args.b.f08 = 0.05f;
             args.b.f0C = 1.0f;
-            func_01B08DC0(&args);
+            EgoBgVal_start_fade_with_threshold(&args);
             st->state = 10000;
         }
         break;

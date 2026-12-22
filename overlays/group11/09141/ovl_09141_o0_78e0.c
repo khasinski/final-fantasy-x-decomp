@@ -18,7 +18,7 @@ typedef struct {
 extern void func_01B07BC8(Ovl9141Arg78E0 *arg);
 extern void MsGetChrScale(u8 idx, float *v);
 
-void func_01B078E0(register Ovl9141Arg78E0 *arg)
+void EgoChrScl_visit(register Ovl9141Arg78E0 *arg)
 {
     func_01B07BC8(arg);
     if ((u8)(arg->flags & 1) == 0) {

@@ -55,8 +55,8 @@
       "func_01B0CA78": "0x01B0CA78",
       "func_01B0CAC8": "0x01B0CAC8",
       "func_01B0CB70": "0x01B0CB70",
-      "func_01B0CBA8": "0x01B0CBA8",
-      "func_01B0CC88": "0x01B0CC88",
+      "EgoBgVal_start_fade": "0x01B0CBA8",
+      "EgoBgVal_start_fade_with_threshold": "0x01B0CC88",
       "func_01B0D730": "0x01B0D730",
       "func_01B0DC00": "0x01B0DC00",
       "func_01B0E2A8": "0x01B0E2A8",
@@ -91,7 +91,7 @@
       "D_01B9CAE0": "0x01B9CAE0",
       "D_01C9CAE0": "0x01C9CAE0",
       "ego_targets_init_battle": "0x01B09180",
-      "func_01B09C70": "0x01B09C70",
+      "ego_group_effect_start": "0x01B09C70",
       "func_01B0BE58": "0x01B0BE58",
       "EgoTaskTag_init": "0x01B137C8"
     }

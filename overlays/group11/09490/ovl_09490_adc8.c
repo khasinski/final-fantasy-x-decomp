@@ -26,7 +26,7 @@ static inline void wrap_angle(float *a, float d) {
     *a = v;
 }
 
-void func_01B0ADC8(P8Task *task) {
+void animated_particle_pool_update_gated(P8Task *task) {
     Mat4 m0;
     Mat4 m1;
     Mat4 m2;

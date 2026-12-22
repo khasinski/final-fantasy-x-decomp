@@ -32,7 +32,7 @@ extern void effect_camera_roll_step(void *, void *);
 extern void effect_camera_depth_step(void *, void *);
 extern void effect_camera_shake_apply(void *);
 
-void func_01B09008(Unk9008 *arg0) {
+void effect_camera_update_gated(Unk9008 *arg0) {
     Vec4 v0;
     Vec4 v1;
 

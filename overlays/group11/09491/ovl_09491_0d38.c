@@ -37,7 +37,7 @@ extern void ovl_0ed0(void);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern int effect_target_get_chr_id(int);
-extern void ovl_init_750(void *, void *, void *, int);
+extern void effect_sound_follower_start(void *, void *, void *, int);
 
 void ovl_09491_0d38(void *task)
 {
@@ -69,7 +69,7 @@ void ovl_09491_0e28(void)
     effect_target_get_pos(-1, w->pos5f0, 0);
     w->f7f0 = effect_target_get_yaw(-1);
     w->f800 = MsGetDamageLimit(g_eff_handle, effect_target_get_chr_id(0));
-    ovl_init_750(sub, g_res_data, g_680, 1);
+    effect_sound_follower_start(sub, g_res_data, g_680, 1);
     sub->f54 = -1;
     w->f7fc = -1;
     w->done = 0;

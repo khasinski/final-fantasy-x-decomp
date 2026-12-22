@@ -14,7 +14,7 @@ extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 extern void g_fn_072f0(void *);
 extern void g_fn_0ef80(void *);
-extern void g_fn_0f0b0(void *);
+extern void EgoBgVal_start_fade(void *);
 
 void func_01B062B8(void)
 {
@@ -50,5 +50,5 @@ void func_01B062B8(void)
     msg[0] = g_sym_1220;
     msg[1] = 0;
     *(float *)&msg[2] = 1.0f;
-    g_fn_0f0b0(msg);
+    EgoBgVal_start_fade(msg);
 }

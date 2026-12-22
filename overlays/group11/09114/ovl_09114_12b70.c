@@ -1,9 +1,9 @@
 #include "../../color_transition.h"
 
-extern void fn_ovl_12b20(ColorTransitionMessage *);
+extern void EgoFlash_start_fade(ColorTransitionMessage *);
 
-void ovl_09114_12b70(ColorTransitionMessage *message)
+void EgoFlash_start_fade_and_detach(ColorTransitionMessage *message)
 {
-    fn_ovl_12b20(message);
+    EgoFlash_start_fade(message);
     message->transition->flags |= 1;
 }

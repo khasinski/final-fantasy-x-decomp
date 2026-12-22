@@ -244,7 +244,7 @@
       "effect_task_enqueue": "0x01B039E8",
       "vec3_dir_to_pitch_yaw": "0x01B048B0",
       "shape_draw_object_list": "0x01B04F68",
-      "func_01B051A8": "0x01B051A8"
+      "animated_trail_draw": "0x01B051A8"
     },
     "container_layouts": [
       {
@@ -257,7 +257,7 @@
           "effect_task_enqueue": "0x01B039E8",
           "vec3_dir_to_pitch_yaw": "0x01B048B0",
           "shape_draw_object_list": "0x01B04F68",
-          "func_01B051A8": "0x01B051A8"
+          "animated_trail_draw": "0x01B051A8"
         }
       },
       {
@@ -270,7 +270,7 @@
           "effect_task_enqueue": "0x01B03EF8",
           "vec3_dir_to_pitch_yaw": "0x01B04DC0",
           "shape_draw_object_list": "0x01B05478",
-          "func_01B051A8": "0x01B056B8"
+          "animated_trail_draw": "0x01B056B8"
         }
       },
       {
@@ -283,7 +283,7 @@
           "effect_task_enqueue": "0x01B03DF0",
           "vec3_dir_to_pitch_yaw": "0x01B04CB8",
           "shape_draw_object_list": "0x01B05370",
-          "func_01B051A8": "0x01B055B0"
+          "animated_trail_draw": "0x01B055B0"
         }
       },
       {
@@ -296,7 +296,7 @@
           "effect_task_enqueue": "0x01B03D70",
           "vec3_dir_to_pitch_yaw": "0x01B04C38",
           "shape_draw_object_list": "0x01B052F0",
-          "func_01B051A8": "0x01B05530"
+          "animated_trail_draw": "0x01B05530"
         }
       },
       {
@@ -309,7 +309,7 @@
           "effect_task_enqueue": "0x01B03DA0",
           "vec3_dir_to_pitch_yaw": "0x01B04C68",
           "shape_draw_object_list": "0x01B05320",
-          "func_01B051A8": "0x01B05560"
+          "animated_trail_draw": "0x01B05560"
         }
       }
     ]
@@ -327,7 +327,7 @@
       "D_01B00040": "0x01B00040",
       "D_01B003D8": "0x01B003D8",
       "D_01B00418": "0x01B00418",
-      "D_01B00B88": "0x01B00B88",
+      "shape_draw_work_reset_packet": "0x01B00B88",
       "D_01B00BB8": "0x01B00BB8",
       "D_01B00C48": "0x01B00C48",
       "D_01B00DA0": "0x01B00DA0",
@@ -354,7 +354,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B048B0",
       "vec3_add_rotated_offset": "0x01B049B8",
       "shape_player_init": "0x01B04F48",
-      "func_01B05128": "0x01B05128",
+      "animated_trail_init": "0x01B05128",
       "func_01B055B8": "0x01B055B8",
       "func_01B05A10": "0x01B05A10"
     },

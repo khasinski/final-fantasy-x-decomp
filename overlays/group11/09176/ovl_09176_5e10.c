@@ -6,7 +6,7 @@ extern AnimatedParticleSlot *g_pool;
 extern int g_idx;
 extern int g_count;
 
-AnimatedParticleSlot *ovl_09176_5e10(void)
+AnimatedParticleSlot *animated_particle_pool_alloc(void)
 {
     int i;
     int idx = g_idx;

@@ -59,7 +59,7 @@ extern OvlState_09209_01b03780 *D_01B0BD58;
 
 extern void effect_target_set_motion_speed(int, int);
 extern void effect_target_set_shade_color(int, float, float, float, int);
-extern void func_01B0AFB8(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void func_01B03780(void)
 {
@@ -78,7 +78,7 @@ void func_01B03808(void)
     for (i = 0; i < D_01B00E48.count; i++) {
         effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 0x3C);
     }
-    func_01B0AFB8(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
 }
 
 void func_01B038B8(Work38B8 *w)

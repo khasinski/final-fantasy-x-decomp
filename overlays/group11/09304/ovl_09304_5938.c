@@ -1,7 +1,7 @@
 #include "particle_projectile.h"
 #include "ovl_resident.h"
 
-extern void func_01B05298(AnimatedTrail *, float *, float *);
+extern void animated_trail_draw(AnimatedTrail *, float *, float *);
 extern void effect_task_free(P8Task *);
 
 void ovl_09304_5938(P8Task *t)
@@ -17,7 +17,7 @@ void ovl_09304_5938(P8Task *t)
         mat[10] = s;
         mat[5] = s;
         mat[0] = s;
-        func_01B05298(&o->trail, mat, o->target);
+        animated_trail_draw(&o->trail, mat, o->target);
     } else {
         o->flags |= 0x8000;
         effect_task_free(t);

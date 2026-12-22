@@ -18,7 +18,7 @@ extern u8 *D_01B067B4;
 extern u8 D_01B0C420[];
 extern u8 D_01B6A180[];
 
-extern void func_01B00D28(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00D58(P8Task *);
 extern void func_01B00E20(P8Task *);
 extern void func_01B01038(P8PObj *);
@@ -37,9 +37,9 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance(float *, float *);
 extern void func_01B05788(P8CharacterPath *, s32, float *, float, float, float, s32);
-extern void func_01B05AB0(void *, s32, s32);
-extern void func_01B05C68(void *, float, float, s32, s32);
-extern void func_01B05EA0(void *, s32);
+extern void effect_color_flash_start(void *, s32, s32);
+extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
+extern void animated_particle_pool_init(void *, s32);
 
 s32 func_01B00980(void) {
     float vec0[4];
@@ -123,23 +123,23 @@ s32 func_01B00980(void) {
         /* DEBT(ORDER): Keep s6510, s6510->end[0] live across this instruction boundary. */
         __asm__("" : "+r"(s6510) : "r"(c80), "r"(c80), "r"(c48));
         s6510->fix = 0;
-        func_01B05AB0(a0, 0x14, dur);
+        effect_color_flash_start(a0, 0x14, dur);
         D_01B06630 = s6510->delay;
     }
     t = 16;
     if (6 >= n) {
         t = 9;
     }
-    func_01B05C68(D_01B065B0, 1.0f, 0.5f, t, 0);
-    func_01B05C68(D_01B065B0 + 0x40, 0.5f, 1.0f, 16, t + n - 1);
+    effect_screen_fade_gray_start(D_01B065B0, 1.0f, 0.5f, t, 0);
+    effect_screen_fade_gray_start(D_01B065B0 + 0x40, 0.5f, 1.0f, 16, t + n - 1);
     effect_set_map_color_mod(1);
 
-    task = effect_task_alloc(func_01B00D28);
+    task = effect_task_alloc(shape_draw_work_reset_packet);
     task->group = 1;
     effect_task_enqueue(task);
 
     effect_task_enqueue(effect_task_alloc(func_01B00E20));
-    func_01B05EA0(base + 0x180000, 0x100);
+    animated_particle_pool_init(base + 0x180000, 0x100);
 
     task = effect_task_alloc(func_01B00D58);
     task->group = 2;

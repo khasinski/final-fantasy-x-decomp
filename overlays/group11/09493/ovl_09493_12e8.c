@@ -16,7 +16,7 @@ extern void D_01B01218(P8PObj *);
 extern Ovl09493Work_12e8 *D_01B08E28;
 
 extern void particle_mgr_start(void *, void *, int, int, float, int, int);
-extern void func_01B08B18(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void ovl_09493_12e8(void)
 {
@@ -28,5 +28,5 @@ void ovl_09493_12e8(void)
     s0->on_tick = D_01B01218;
     effect_sound_seq_init(s1->f5690, D_01B0F3A0, D_01B00760);
     s0->attachment = s1->f5690;
-    func_01B08B18(s1->f1190, 0x32, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s1->f1190, 0x32, 0, 1.0f, 0.5f);
 }

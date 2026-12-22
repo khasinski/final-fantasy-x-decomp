@@ -6,7 +6,7 @@ typedef __typeof__(((P8Vec *)0)->v) VecF;
 
 extern Scene9642 *D_01B09148;
 
-extern void func_01B08368(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void func_01B01B88(void)
 {
@@ -38,5 +38,5 @@ void func_01B01B88(void)
     copy_vec4_a3(&w->poses[2].rotation.v, &w->poses[0].rotation.v);
     copy_vec4_a3(&w->poses[2].position.v, &w->poses[0].position.v);
     effect_target_make_scale_rot_mtx(1, w->transforms[2].r, &w->poses[2].rotation.v);
-    func_01B08368(&w->fades[1], 0x1E, 0x55, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&w->fades[1], 0x1E, 0x55, 0.5f, 1.0f);
 }

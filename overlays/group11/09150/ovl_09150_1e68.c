@@ -60,8 +60,8 @@ extern VectorNode_09150_1e68 D_01B012B0[2];
 extern ComponentTransformNode D_01B008C0, D_01B01310;
 extern AnimationNode D_01B01460[3];
 extern void EgoTgts_init(void *), func_01B07E78(void *), func_01B0AFC0(void *), func_01B0AF88(void *),
-    func_01B071C0(void *), func_01B02B40(void *), func_01B0B830(void *), func_01B072F0(void *),
-    func_01B08348(void *), func_01B096D0(void *), func_01B02D98(void *), func_01B073D0(void *),
+    func_01B071C0(void *), EgoFlash_init(void *), func_01B0B830(void *), EgoBgVal_start_fade(void *),
+    func_01B08348(void *), func_01B096D0(void *), EgoFlash_start_fade_and_detach(void *), EgoBgVal_start_fade_with_threshold(void *),
     EgoListItm_unlink(void *);
 extern s8 MsEffectGetTargetFlag(u8 id);
 
@@ -71,7 +71,7 @@ extern s8 MsEffectGetTargetFlag(u8 id);
 DEF_CALL1(EgoListItm_unlink)
 DEF_CALL2(func_01B07E78)
 DEF_CALL2(func_01B071C0)
-DEF_CALL2(func_01B02B40)
+DEF_CALL2(EgoFlash_init)
 DEF_CALL3(func_01B08348)
 
 typedef union {
@@ -146,7 +146,7 @@ static __inline__ void fade_light(Fade_09150_1e68 *fade, int mode, float rate)
     m[0].p = fade;
     m[1].i = mode;
     m[2].f = rate;
-    func_01B072F0(m);
+    EgoBgVal_start_fade(m);
 }
 
 static __inline__ void restore_light(Fade_09150_1e68 *fade, int mode, float rate, float threshold)
@@ -156,7 +156,7 @@ static __inline__ void restore_light(Fade_09150_1e68 *fade, int mode, float rate
     m[1].i = mode;
     m[2].f = rate;
     m[3].f = threshold;
-    func_01B073D0(m);
+    EgoBgVal_start_fade_with_threshold(m);
 }
 
 static __inline__ void start_color(ColorTransition *transition, float step, int repetitions)
@@ -165,7 +165,7 @@ static __inline__ void start_color(ColorTransition *transition, float step, int 
     m[0].p = transition;
     m[1].f = step;
     m[2].i = repetitions;
-    func_01B02D98(m);
+    EgoFlash_start_fade_and_detach(m);
 }
 
 static __inline__ void calc_center(float *dst)
@@ -213,7 +213,7 @@ again:
         play_sound(&D_01B00B28[0], 0);
         call_func_01B071C0(&D_01B011B0, D_01B00B08);
         D_01B011B0.currentColor[0] = D_01B011B0.currentColor[1] = D_01B011B0.currentColor[2] = D_01B011B0.currentColor[3] = D_01B011B0.targetColor[0] = D_01B011B0.targetColor[1] = D_01B011B0.targetColor[2] = D_01B011B0.targetColor[3] = 1;
-        call_func_01B02B40(&D_01B01150, D_01B00B08);
+        call_EgoFlash_init(&D_01B01150, D_01B00B08);
         s->state = 10;
         /* fall through */
     case 10:

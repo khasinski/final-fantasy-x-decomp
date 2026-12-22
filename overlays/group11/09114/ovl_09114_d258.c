@@ -232,8 +232,8 @@ extern void func_01B121B0(void *);
 extern void func_01B121D0(BlurNodeInit *);
 extern void func_01B12258(void *);
 extern void func_01B12890(ColorAndScalarFade *);
-extern void func_01B12B20(ColorTransitionMessage *);
-extern void func_01B12B70(ColorTransitionMessage *);
+extern void EgoFlash_start_fade(ColorTransitionMessage *);
+extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B136B8(void *);
 extern void func_01B13728(void *);
 extern void func_01B137D0(void *);
@@ -249,8 +249,8 @@ extern void func_01B13FB0(CharacterNodeInit *);
 extern void func_01B14050(void *);
 extern void func_01B14158(void *);
 extern void func_01B16D50(ModelLightInit *);
-extern void func_01B16E80(LightFadeSetup *);
-extern void func_01B16F60(LightFadeWithThreshold *);
+extern void EgoBgVal_start_fade(LightFadeSetup *);
+extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 extern void func_01B17ED8(void *);
 extern void func_01B18468(SceneTranslationInit *);
 extern void func_01B197B8(ComponentTransformInit *);
@@ -417,7 +417,7 @@ retry:
         (&m60.light)->object = &D_01B04970;
         (&m->light)->rate = 0.02f;
         (&m60.light)->mode = 0;
-        func_01B16E80(&m->light);
+        EgoBgVal_start_fade(&m->light);
         s8->state++;
         break;
     }
@@ -646,7 +646,7 @@ retry:
             Msg60 *command = &m60;
             (&command->p)->p0 = p4a30;
             (&command->p)->p4 = &D_01B00FB0;
-            func_01B12918(command);
+            EgoFlash_init(command);
             {
                 float step;
                 r_f0 = 0.0f;
@@ -669,7 +669,7 @@ retry:
                 p4a30->target.g = r_f1_1;
                 p4a30->target.b = r_f1_1;
             }
-            func_01B12B20(&command->color);
+            EgoFlash_start_fade(&command->color);
             s8->stateFrames = 0;
             s8->state++;
         }
@@ -704,7 +704,7 @@ retry:
             p4a30->target.r = black;
             p4a30->target.b = black;
             m->color.repetitions = 1;
-            func_01B12B20(&m->color);
+            EgoFlash_start_fade(&m->color);
             r_f20 = 1.0f;
             m90 = &D_01B042B0;
             func_01B121B0(&m90);
@@ -1385,7 +1385,7 @@ retry:
                 p4a30->target.g = black;
                 p4a30->target.b = black;
             }
-            func_01B12B70(&command->color);
+            EgoFlash_start_fade_and_detach(&command->color);
             {
                 r_5.i = 3;
                 command->resource.parent = &D_01B00F70;
@@ -1653,7 +1653,7 @@ retry:
                 fade->fade.object = &D_01B04970;
                 fade->fade.rate = 0.05f;
                 fade->endThreshold = 1.0f;
-                func_01B16F60(fade);
+                EgoBgVal_start_fade_with_threshold(fade);
             }
             s8->state++;
         }

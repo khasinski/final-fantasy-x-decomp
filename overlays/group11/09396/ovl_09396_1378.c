@@ -71,7 +71,7 @@ int sceGsExecStoreImage(void *, void *);
 void particle_mgr_free(void *, void *);
 float effect_camera_get_depth_scale(void);
 RetCtx *particle_mgr_start(void *, void *, int, int, float, int, void *);
-void func_01B07488(void *, int);
+void effect_color_flash_start(void *, int);
 void func_01B075F8(void *, int);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
@@ -215,7 +215,7 @@ void func_01B01378(void)
     s9->delay = 0;
     s9->blend = 0x48;
     s9->fix = 0;
-    func_01B07488(s9, 12);
+    effect_color_flash_start(s9, 12);
 
     sa = &w->subAC0;
     sa->bF0 = 0x80;

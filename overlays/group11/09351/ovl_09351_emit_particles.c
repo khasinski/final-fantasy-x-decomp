@@ -10,7 +10,7 @@ extern struct {
 } D_01B011F0;
 extern void particle_mgr_start(void *, ParticleModel *, int, int, int, int, float);
 extern void func_01B04ED8(ParticleModel *);
-extern void func_01B0C4E0(ColorTrack *, int);
+extern void effect_color_flash_start(ColorTrack *, int);
 extern void func_01B0D208(Burst *, int);
 
 void func_01B04F20(void) {
@@ -88,7 +88,7 @@ void func_01B04F20(void) {
     first->blend = 72;
     first->fix = 0;
     first->delay = 29;
-    func_01B0C4E0(first, 10);
+    effect_color_flash_start(first, 10);
     first->hold = 4;
     second = &effect->colors[1];
     second->start[0] = second->start[1] = second->start[2] = 255;
@@ -98,7 +98,7 @@ void func_01B04F20(void) {
     second->blend = 72;
     second->fix = 0;
     second->delay = 43;
-    func_01B0C4E0(second, 60);
+    effect_color_flash_start(second, 60);
 
     for (i = 0; i < D_01B011F0.count; i++) {
         effect_target_set_damage_motion(i, 6);

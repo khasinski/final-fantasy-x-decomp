@@ -33,7 +33,7 @@ extern float effect_target_get_ground_y(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B05DD8(void *, s32, float);
-extern void func_01B00E08(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern void func_01B00E88(ParticleProjectile *);
 extern void func_01B00FE0(ParticleProjectile *);
 
@@ -159,5 +159,5 @@ void ovl_09062_0978(P8Task *task)
         coin++;
     }
 
-    task->top->fn = func_01B00E08;
+    task->top->fn = effect_script_particles_poll;
 }

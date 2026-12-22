@@ -3,7 +3,7 @@
 
 extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void vec3_add_rotated_offset(void *, void *, void *), effect_target_get_pos(int, void *, int);
-extern void func_01B07758(void *, void *, void *);
+extern void animated_trail_init(void *, void *, void *);
 extern PathTask *effect_task_alloc(void (*)(PathTask *));
 extern void effect_task_enqueue(PathTask *);
 
@@ -207,7 +207,7 @@ void func_01B02280(void)
         copyPathPoint(path->spline.endCopy[1], endpoint);
         currentMode = spline->mode;
         if (currentMode == expectedMode) {
-            func_01B07758(path->sprite, shape, pathBase);
+            animated_trail_init(path->sprite, shape, pathBase);
             record->scale = 0.5f;
             record->intensity = 64;
             record->color[0] = record->color[1] = record->color[2] = record->color[3] = 64;

@@ -79,7 +79,7 @@ typedef struct {
 extern EffectWork *D_01B0A2C0;
 extern P8PppMgr D_01B0A1F8;
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void func_01B09A18(P8EffectTrack *, float, float, int, int);
+void effect_screen_fade_gray_start(P8EffectTrack *, float, float, int, int);
 void func_01B01FF0(PathTask *);
 
 #endif

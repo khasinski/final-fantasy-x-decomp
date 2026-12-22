@@ -77,9 +77,9 @@ extern void func_01B11F68(BlurNodeInit *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
 extern void func_01B12628(ColorAndScalarFade *);
-extern void func_01B126B0(ColorTransitionInit *);
-extern void func_01B128A8(ColorTransitionMessage *);
-extern void func_01B128F8(ColorTransitionMessage *);
+extern void EgoFlash_init(ColorTransitionInit *);
+extern void EgoFlash_start_fade(ColorTransitionMessage *);
+extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 /* 13830 forwards to 15B00, which passes character->chr and the bone
  * to Ch_ElemGetPos with a null input and the supplied output vector. */
 typedef struct {
@@ -95,9 +95,9 @@ extern void func_01B13DD8(void *);
 extern int func_01B13EE0(void *);
 extern void func_01B16AD8(ModelLightInit *);
 
-extern void func_01B16C08(LightFadeSetup *);
+extern void EgoBgVal_start_fade(LightFadeSetup *);
 
-extern void func_01B16CE8(LightFadeWithThreshold *);
+extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 extern void func_01B17790(void *);
 
 extern void func_01B18FB0(EgoStdMatInit *);
@@ -389,7 +389,7 @@ dispatch:
             message->light.rate = 0.02f;
             command.light.object = lighting;
             command.light.mode = 0;
-            func_01B16C08(&message->light);
+            EgoBgVal_start_fade(&message->light);
         }
         {
             command.position.offset[0] = 0.0f;
@@ -738,7 +738,7 @@ dispatch:
             SceneCommand_09208 *message = &command;
             command.colorInit.transition = color;
             message->colorInit.parent = &D_01B00D30;
-            func_01B126B0(&message->colorInit);
+            EgoFlash_init(&message->colorInit);
             {
                 /* DEBT(REG): Keep the step in f2 while f0 and f1 hold the channel values. */
                 initWhiteFadeOut(color);
@@ -750,7 +750,7 @@ dispatch:
                 asm("" : "+m"(command.color.step) : : "$f20");
                 message->color.repetitions = 1;
             }
-            func_01B128A8(&message->color);
+            EgoFlash_start_fade(&message->color);
             command.slots[0].pointer = copiedPosition;
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
@@ -1065,7 +1065,7 @@ dispatch:
             command.color.transition = color;
             message->color.step = step;
             message->color.repetitions = 1;
-            func_01B128F8(&message->color);
+            EgoFlash_start_fade_and_detach(&message->color);
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
@@ -1144,7 +1144,7 @@ dispatch:
             command.color.transition = color;
             message->color.step = step;
             message->color.repetitions = 1;
-            func_01B128F8(&message->color);
+            EgoFlash_start_fade_and_detach(&message->color);
             MsSetDamage(D_01B00904, -5, 0);
             command.lightThreshold.fade.object = lighting;
             message->lightThreshold.fade.rate = 0.02f;
@@ -1157,7 +1157,7 @@ dispatch:
             lighting->color[0] = 1.0f;
             lighting->factors[3] = 1.0f;
             command.lightThreshold.fade.mode = 0;
-            func_01B16CE8(&message->lightThreshold);
+            EgoBgVal_start_fade_with_threshold(&message->lightThreshold);
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }

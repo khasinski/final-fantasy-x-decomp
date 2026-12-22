@@ -7,7 +7,7 @@ extern void EgoNode_visit(void *);
 extern void func_01B084B8(void *);
 extern void yiSetFogColor(int *);
 
-void func_01B07DF0(register EgoIter *it)
+void EgoBgVal_visit(register EgoIter *it)
 {
     ModelLight *obj;
     int col[4] __attribute__((aligned(16)));

@@ -8,7 +8,7 @@ static __inline__ void copy_vec(void *dst, void *src) {
 extern ParticleScene9607 *D_01B0A988;
 
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
-extern void func_01B09908(ParticleShake *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 extern void func_01B0A3B8(Burst *, int);
 
 void func_01B01DE0(void) {
@@ -30,7 +30,7 @@ void func_01B01DE0(void) {
     copy_vec(s->source, s->offsetPoint);
 
     s0 = &s->shakes[0];
-    func_01B09908(s0, 0x65);
+    effect_screen_shake_start(s0, 0x65);
     s0->curve[0][0] = 1.5f;
     s0->curve[0][1] = 0.0f;
     s0->curve[0][2] = 1.0f;

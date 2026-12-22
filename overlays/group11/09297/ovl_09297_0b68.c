@@ -45,7 +45,7 @@ extern void effect_target_set_gravity(int, int);
 extern int effect_target_get_handle(int);
 extern void Ch_EnMapID(int, int);
 extern void effect_camera_track_set_table(EffectCamera *, int, float *, int, int);
-extern void ovl_7190(ParticleShake *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 
 void ovl_09297_0cf8(P8Task *task);
 
@@ -185,7 +185,7 @@ void ovl_09297_1138(void)
 {
     ParticleShake *s = &g_7500;
 
-    ovl_7190(s, 0x30);
+    effect_screen_shake_start(s, 0x30);
     s->curve[0][0] = 0.0f;
     s->curve[0][1] = 2.0f;
     s->curve[0][2] = 0.0f;

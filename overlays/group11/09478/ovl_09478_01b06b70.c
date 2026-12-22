@@ -26,12 +26,12 @@ struct Oef2Hdr;
 extern struct Oef2Hdr D_01B167A0;
 
 extern void func_01B06B60(float *out);
-extern AnimatedParticleSlot *func_01B0F728(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
 extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, void *a3);
-extern void func_01B0F2A0(void *a0, s32 a1);
-extern void func_01B0F458(void *a0, s32 a1, s32 a2, float f12, float f13);
+extern void effect_color_flash_start(void *a0, s32 a1);
+extern void effect_screen_fade_gray_start(void *a0, s32 a1, s32 a2, float f12, float f13);
 
 extern void *effect_target_get_handle(s32 a0);
 extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
@@ -72,7 +72,7 @@ void ovl_09478_01b06b70(Emitter6B70 *em)
 
     i = 0;
     do {
-        AnimatedParticleSlot *p = func_01B0F728();
+        AnimatedParticleSlot *p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }
@@ -124,8 +124,8 @@ void ovl_09478_01b06d48(void)
     v0->delay = 0;
     v0->blend = 72;
     v0->fix = 0;
-    func_01B0F2A0(v0, 20);
-    func_01B0F458(g->scene.effects.screen.sub17F0, 30, 0, 0.7f, 0.5f);
+    effect_color_flash_start(v0, 20);
+    effect_screen_fade_gray_start(g->scene.effects.screen.sub17F0, 30, 0, 0.7f, 0.5f);
 }
 
 void ovl_09478_01b06e90(void)

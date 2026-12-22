@@ -28,7 +28,7 @@
       "particle_mgr_start": "0x01B04140",
       "particle_mgr_get_shape_anim": "0x01B046D0",
       "vec3_dir_to_pitch_yaw": "0x01B04E70",
-      "fn_ovl_5668": "0x01B056E8"
+      "animated_trail_init": "0x01B056E8"
     },
     "cflags": [
       "-O2"
@@ -56,7 +56,7 @@
           "particle_mgr_start": "0x01B04140",
           "particle_mgr_get_shape_anim": "0x01B046D0",
           "vec3_dir_to_pitch_yaw": "0x01B04E70",
-          "fn_ovl_5668": "0x01B056E8"
+          "animated_trail_init": "0x01B056E8"
         }
       },
       {
@@ -81,7 +81,7 @@
           "particle_mgr_start": "0x01B04180",
           "particle_mgr_get_shape_anim": "0x01B04710",
           "vec3_dir_to_pitch_yaw": "0x01B04EB0",
-          "fn_ovl_5668": "0x01B05728"
+          "animated_trail_init": "0x01B05728"
         }
       },
       {
@@ -106,7 +106,7 @@
           "particle_mgr_start": "0x01B04240",
           "particle_mgr_get_shape_anim": "0x01B047D0",
           "vec3_dir_to_pitch_yaw": "0x01B04F70",
-          "fn_ovl_5668": "0x01B057E8"
+          "animated_trail_init": "0x01B057E8"
         }
       }
     ]
@@ -134,7 +134,7 @@
       "effect_target_get_pos": "0x01B01820",
       "particle_mgr_start": "0x01B04140",
       "shape_player_init": "0x01B05508",
-      "fn_ovl_5e10": "0x01B05E90"
+      "animated_particle_pool_alloc": "0x01B05E90"
     },
     "cflags": [
       "-O2"
@@ -156,7 +156,7 @@
           "effect_target_get_pos": "0x01B01820",
           "particle_mgr_start": "0x01B04140",
           "shape_player_init": "0x01B05508",
-          "fn_ovl_5e10": "0x01B05E90"
+          "animated_particle_pool_alloc": "0x01B05E90"
         }
       },
       {
@@ -175,7 +175,7 @@
           "effect_target_get_pos": "0x01B01860",
           "particle_mgr_start": "0x01B04180",
           "shape_player_init": "0x01B05548",
-          "fn_ovl_5e10": "0x01B05ED0"
+          "animated_particle_pool_alloc": "0x01B05ED0"
         }
       },
       {
@@ -194,7 +194,7 @@
           "effect_target_get_pos": "0x01B01920",
           "particle_mgr_start": "0x01B04240",
           "shape_player_init": "0x01B05608",
-          "fn_ovl_5e10": "0x01B05F90"
+          "animated_particle_pool_alloc": "0x01B05F90"
         }
       }
     ]

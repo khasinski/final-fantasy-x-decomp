@@ -12,7 +12,7 @@ extern void fn_ovl_0c30(BeamWork *);
 extern void fn_ovl_0f20(BeamWork *);
 extern void effect_task_free(P8Task *);
 extern float bezier_eval_cubic(float, float, float, float, float);
-extern void fn_ovl_56e8(AnimatedTrail *, void *, void *);
+extern void animated_trail_draw(AnimatedTrail *, void *, void *);
 
 void ovl_09176_1180(P8Task *task)
 {
@@ -55,7 +55,7 @@ void ovl_09176_1180(P8Task *task)
             fn_ovl_0f20(work);
         }
         for (i = 0; i < 6; i++) {
-            AnimatedParticleSlot *part = fn_ovl_5e10();
+            AnimatedParticleSlot *part = animated_particle_pool_alloc();
             if (part == 0) {
                 break;
             }
@@ -80,5 +80,5 @@ void ovl_09176_1180(P8Task *task)
     mat[2][2] = 0.03f;
     mat[1][1] = 0.03f;
     mat[0][0] = 0.03f;
-    fn_ovl_56e8(&work->trail, mat, pos);
+    animated_trail_draw(&work->trail, mat, pos);
 }

@@ -4,7 +4,7 @@
 
 extern void effect_task_free(P8Task *);
 
-void ovl_09116_6110(P8Task *t)
+void effect_screen_fade_task(P8Task *t)
 {
     P8Fade *f = t->arg.work;
     float col[4];

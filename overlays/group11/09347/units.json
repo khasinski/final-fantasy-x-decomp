@@ -15,7 +15,7 @@
       "D_01B00748": "0x01B00748",
       "D_01B00790": "0x01B00790",
       "D_01B007E8": "0x01B007E8",
-      "D_01B00F08": "0x01B00F08",
+      "shape_draw_work_reset_packet": "0x01B00F08",
       "D_01B00F38": "0x01B00F38",
       "D_01B07D10": "0x01B07D10",
       "D_01B07D18": "0x01B07D18",
@@ -42,7 +42,7 @@
       "effect_camera_set_active": "0x01B068B0",
       "effect_camera_get_slot": "0x01B068F8",
       "func_01B07640": "0x01B07640",
-      "func_01B07BA0": "0x01B07BA0"
+      "effect_sound_follower_start": "0x01B07BA0"
     },
     "cflags": [
       "-O2"

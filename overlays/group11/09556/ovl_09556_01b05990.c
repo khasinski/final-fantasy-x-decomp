@@ -105,14 +105,14 @@ extern void func_01B0E1F0(void *m);
 extern s32 ego_chr_is_flying(s32 a0);
 extern float MsGetChrWidth(s32 a0);
 extern void func_01B0AAF8(void *m);
-extern void func_01B0AC28(void *m);
+extern void EgoBgVal_start_fade(void *m);
 extern void func_01B04068(void *a0, void *a1);
 extern void func_01B04300(void *a0, void *a1, s32 a2);
 extern void func_01B04BE0(void *a0, void *a1, s32 a2);
 extern void func_01B04E70(void *a0, void *a1);
 extern void func_01B05200(void *a0, void *a1, void *a2, s32 a3, s32 t0);
 extern void func_01B05708(void *a0, void *a1, void *a2, s32 a3);
-extern void func_01B0AD08(void *m);
+extern void EgoBgVal_start_fade_with_threshold(void *m);
 
 void ovl_09556_01b05990(Arg5990 *arg)
 {
@@ -327,7 +327,7 @@ retry:
         *(volatile float *)&D_01B00930.f38 = 0.5f;
         *(volatile float *)&D_01B00930.f34 = 0.5f;
         u.m1[1] = 0;
-        func_01B0AC28(p1);
+        EgoBgVal_start_fade(p1);
 
         {
             void *p500 = D_01B00500;
@@ -411,7 +411,7 @@ retry:
             obj->f30 = f1;
             obj->f6C = f1;
             u.m1[1] = 0;
-            func_01B0AD08(p1);
+            EgoBgVal_start_fade_with_threshold(p1);
             o->state = 10000;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
         }

@@ -4,7 +4,7 @@
 
 extern u8 *D_01B0BD58;
 extern void func_01B03BE8(void);
-extern void func_01B0ACF8(ColorTrack *, s32);
+extern void effect_color_flash_start(ColorTrack *, s32);
 extern void func_01B0AE68(BlurTrack *, s32);
 extern s32 effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(s32);
@@ -27,7 +27,7 @@ void ovl_09209_01b04520(void)
         p->delay = 0;
         p->blend = 0x48;
         p->fix = 0;
-        func_01B0ACF8(p, 0x18);
+        effect_color_flash_start(p, 0x18);
     }
     {
         BlurTrack *p = (BlurTrack *)(base + 0x5C9C);

@@ -31,7 +31,7 @@ extern void effect_set_map_color_mod(s32);
 extern void func_01B0A210(void *, s32);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
-extern void func_01B09C78(void *, s32);
+extern void animated_particle_pool_init(void *, s32);
 extern void func_01B01EC0(void);
 
 extern void func_01B01DB8(void);
@@ -74,7 +74,7 @@ s32 func_01B01C28(void) {
     p[0x18] = 1;
     effect_task_enqueue(p);
 
-    func_01B09C78(base + 0x1B0000, 0x400);
+    animated_particle_pool_init(base + 0x1B0000, 0x400);
 
     p = effect_task_alloc((void *)func_01B01EC0);
     p[0x18] = 2;

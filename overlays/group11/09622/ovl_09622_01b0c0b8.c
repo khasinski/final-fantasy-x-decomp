@@ -48,8 +48,8 @@ extern void func_01B0B1F0(EgoPair9622 *, EgoPairActor *, s32, EgoVec *);
 extern void func_01B15CB8(void *);
 extern void func_01B15C80(void *);
 extern int MsSetChrTransparent(s32, s32, float);
-extern void func_01B0CB60(void *);
-extern void func_01B0CDB8(void *);
+extern void EgoFlash_init(void *);
+extern void EgoFlash_start_fade_and_detach(void *);
 extern int MsGetMotionNum(s32);
 extern void func_01B0BF88(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 extern void func_01B0F138(void *);
@@ -207,14 +207,14 @@ loop:
             void **mp = m10;
             m10[0] = &w->color_09622_01b0c0b8;
             *(volatile void **)&mp[1] = D_01B00998;
-            func_01B0CB60(mp);
+            EgoFlash_init(mp);
             w->color_09622_01b0c0b8.rgba[0] = w->color_09622_01b0c0b8.rgba[1] = w->color_09622_01b0c0b8.rgba[2] = 255.0f;
             w->color_09622_01b0c0b8.rgba[3] = 64.0f;
             w->color_09622_01b0c0b8.secondary[3] = w->color_09622_01b0c0b8.secondary[0] = w->color_09622_01b0c0b8.secondary[1] = w->color_09622_01b0c0b8.secondary[2] = 0.0f;
             m10[0] = &w->color_09622_01b0c0b8;
             *(float *)&mp[1] = 0.05f;
             *(volatile void **)&mp[2] = (void *)1;
-            func_01B0CDB8(mp);
+            EgoFlash_start_fade_and_detach(mp);
             w->state = 10;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }

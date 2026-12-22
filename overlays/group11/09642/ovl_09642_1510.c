@@ -4,14 +4,14 @@
 extern Scene9642 *D_01B09148;
 
 extern void func_01B08218(BlurTrack *, int);
-extern void func_01B08368(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void func_01B01510(void)
 {
     u8 *p = (u8 *)D_01B09148;
     BlurTrack *blur;
 
-    func_01B08368((P8Fade *)(p + 0xB80), 1, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start((P8Fade *)(p + 0xB80), 1, 0, 1.0f, 0.5f);
     ClearBlurCallback(&((Scene9642 *)p)->blur);
     p += 0xAE0;
     blur = (BlurTrack *)p;

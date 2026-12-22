@@ -26,5 +26,5 @@ void func_01B02088(void)
     copy_vec(s0 + 0x1B80, s2);
     copy_vec(s0 + 0x1BA0, s2);
     effect_target_set_org_mtx(-1, s3);
-    func_01B09C50(s0 + 0x1DD0, 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s0 + 0x1DD0, 30, 0, 1.0f, 0.5f);
 }

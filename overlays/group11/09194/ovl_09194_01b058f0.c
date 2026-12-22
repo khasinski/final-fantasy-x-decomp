@@ -109,8 +109,8 @@ extern void func_01B08538(void *);
 extern void func_01B0BF88(void *);
 extern void func_01B0C420(void *);
 extern void func_01B0C6C0(void *);
-extern void func_01B0F7C0(void *);
-extern void func_01B0F8A0(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 
 void func_01B058F0(void **arg0)
 {
@@ -211,7 +211,7 @@ retry:
             fog->f34 = half;
             fog->f6C = half;
             u10.m.p4 = 0;
-            func_01B0F7C0(p);
+            EgoBgVal_start_fade(p);
         }
         {
             CamObj58F0 *cam = &D_01B00D10;
@@ -326,7 +326,7 @@ retry:
                 D_01B01220.f30 = 1.0f;
                 D_01B01220.f6C = 1.0f;
                 u10.m.p4 = 0;
-                func_01B0F8A0(p);
+                EgoBgVal_start_fade_with_threshold(p);
                 D_01B0157C = 0;
             }
             D_01B01550.b1C = (u8)(s32)((D_01B015A0 + D_01B0159C) * 120.0f);
@@ -465,7 +465,7 @@ retry:
                 p->f8 = 0.02f;
                 p->fC = 1.0f;
                 m20.p4 = (Msg58F0 *)0;
-                func_01B0F8A0(p);
+                EgoBgVal_start_fade_with_threshold(p);
                 D_01B0157C = 0;
             }
             D_01B01550.b1C = (u8)(s32)((D_01B015A0 + D_01B0159C) * 120.0f);

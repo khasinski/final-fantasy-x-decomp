@@ -3,7 +3,7 @@
 extern u8 *D_01B0A1E0;
 
 void Sg_SetFocus(int a0, int a1);
-void func_01B09918(void *a0, int a1);
+void effect_color_flash_start(void *a0, int a1);
 
 void func_01B02160(void)
 {
@@ -24,5 +24,5 @@ void func_01B02160(void)
     p[0x87] = 0;
     *(int *)(p + 0x88) = 0;
     p[0x99] = 0;
-    func_01B09918(p, 0x28);
+    effect_color_flash_start(p, 0x28);
 }

@@ -92,8 +92,8 @@
       "effect_task_enqueue": "0x01B04B78",
       "particle_mgr_start": "0x01B04D10",
       "particle_mgr_free_all": "0x01B051E0",
-      "func_01B07D10": "0x01B07D10",
-      "func_01B07EC8": "0x01B07EC8",
+      "effect_color_flash_start": "0x01B07D10",
+      "effect_screen_fade_gray_start": "0x01B07EC8",
       "func_01B08338": "0x01B08338",
       "func_01B08368": "0x01B08368"
     }

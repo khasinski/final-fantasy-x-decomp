@@ -3,9 +3,9 @@
 
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_cb(P8Task *);
+extern void effect_screen_fade_task(P8Task *);
 
-void ovl_09116_6098(P8Fade *f, float a, float b, int frames, int delay)
+void effect_screen_fade_gray_start(P8Fade *f, float a, float b, int frames, int delay)
 {
     P8Task *t;
     f->changeBackground = 0;
@@ -20,7 +20,7 @@ void ovl_09116_6098(P8Fade *f, float a, float b, int frames, int delay)
     f->delay = delay;
     f->duration = frames;
     f->remaining = frames;
-    t = effect_task_alloc(fn_ovl_cb);
+    t = effect_task_alloc(effect_screen_fade_task);
     t->arg.work = f;
     t->group = 1;
     effect_task_enqueue(t);

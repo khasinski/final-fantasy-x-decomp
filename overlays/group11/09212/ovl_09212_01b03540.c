@@ -12,7 +12,7 @@ void func_01B01AC8(void *a0, int a1);
 void effect_get_saved_back_color(void *a0);
 void effect_set_map_draw_group2(int a0);
 void effect_task_free(int a0);
-void func_01B0A0C0(void *a0, int a1, int a2, float a3, float a4);
+void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
 
 void func_01B03540(void)
 {
@@ -21,7 +21,7 @@ void func_01B03540(void)
 
     effect_get_saved_back_color(buf);
     func_01B01AC8(buf, 0x14);
-    func_01B0A0C0(w->bCE0, 0x14, 0, 0.0f, 1.0f);
+    effect_screen_fade_gray_start(w->bCE0, 0x14, 0, 0.0f, 1.0f);
     effect_set_map_draw_group2(0);
 }
 

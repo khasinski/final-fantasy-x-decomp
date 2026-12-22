@@ -7,7 +7,7 @@ extern u8 effect_apply_damage_all[];
 extern void func_01B02F78(void);
 extern void effect_target_set_visible(s32, s32);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern void func_01B09A98(void *, s32);
+extern void effect_color_flash_start(void *, s32);
 
 static inline void lerp_vec(void *dst, float *a, float *b, float t) {
     float v[4];
@@ -58,7 +58,7 @@ void func_01B03210(void)
         *(s32 *)(f + 0x88) = 0;
         f[0x98] = 0x48;
         f[0x99] = 0;
-        func_01B09A98(f, 0x14);
+        effect_color_flash_start(f, 0x14);
         effect_target_set_visible(1, 0);
         *(s32 *)(s2 + 0x1F24) -= 1;
     }

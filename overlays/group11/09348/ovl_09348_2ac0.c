@@ -6,7 +6,7 @@
 extern PartScene9348 *D_01B0AB88;
 extern u8 D_01B0AA48[];
 
-extern AnimatedParticleSlot *func_01B0A018(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
@@ -48,7 +48,7 @@ void func_01B02AC0(void) {
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 60; j++) {
-            p = func_01B0A018();
+            p = animated_particle_pool_alloc();
             if (p == 0) {
                 break;
             }

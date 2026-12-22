@@ -4,7 +4,7 @@
 
 extern u8 *D_01B0A478;
 extern void func_01B02A08(P8Task *);
-extern void func_01B098B0(ColorTrack *, s32);
+extern void effect_color_flash_start(ColorTrack *, s32);
 extern void func_01B09A20(BlurTrack *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -26,7 +26,7 @@ void func_01B03340(void) {
     p->delay = 0;
     p->blend = 0x48;
     p->fix = 0;
-    func_01B098B0(p, 0x18);
+    effect_color_flash_start(p, 0x18);
 
     arr = (BlurTrack *)(base + 0x5C9C);
     arr->onFinish = 0;

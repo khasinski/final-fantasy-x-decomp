@@ -11,9 +11,9 @@ extern u8 D_01B01008[];
 
 P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *, void *, void *);
-void fn_01b09748(void *, s32, float, float, s32);
+void effect_screen_fade_gray_start(void *, s32, float, float, s32);
 void fn_01b09360(BlurTrack *, s32);
-void fn_01b09468(ParticleShake *, s32);
+void effect_screen_shake_start(ParticleShake *, s32);
 
 void ovl_09612_2040(void) {
     PartScene9612 *s1 = D_01B0A568;
@@ -35,7 +35,7 @@ void ovl_09612_2040(void) {
     s4->rot.v.y = s1->f1800;
     s4->trans.f[1] -= 0.5f;
     s4->offset.v.x = -0.7f;
-    fn_01b09748(s1->buf15D0, 30, 1.0f, 0.5f, 0);
+    effect_screen_fade_gray_start(s1->buf15D0, 30, 1.0f, 0.5f, 0);
 
     v1 = &s1->blurs[0];
     v1->onFinish = 0;
@@ -52,7 +52,7 @@ void ovl_09612_2040(void) {
     fn_01b09360(v1, 76);
 
     s0 = &s1->shakes[0];
-    fn_01b09468(s0, 76);
+    effect_screen_shake_start(s0, 76);
     s0->curve[0][1] = s0->curve[0][0] = 1.0f;
     s0->delay = 102;
     s0->flags |= 3;

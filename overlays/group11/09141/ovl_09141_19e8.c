@@ -44,7 +44,7 @@ extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void func_01B02308(void *);
 extern void func_01B07060(void *);
-extern void func_01B08398(void *);
+extern void EgoChrAng_init(void *);
 extern void func_01B07708(void *);
 extern void func_01B09300(void *);
 extern void func_01B01778(void *);
@@ -93,7 +93,7 @@ int func_01B019E8(void)
 
     m0[0] = &D_01B00940;
     m0[1] = &D_01B008B8;
-    func_01B08398(m0);
+    EgoChrAng_init(m0);
 
     m0[0] = &D_01B00980;
     m0[1] = &D_01B008B8;

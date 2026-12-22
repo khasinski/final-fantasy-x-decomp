@@ -26,7 +26,7 @@ extern Work9555_09555 *D_01B0ABE8;
 
 extern void **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B02AE0(float *);
-extern void func_01B07B28(void *, void *, float *);
+extern void animated_trail_init(void *, void *, float *);
 extern void func_01B02B90(P8Task *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -40,7 +40,7 @@ void func_01B02EE8(void)
 
     p = *particle_mgr_get_shape_anim(D_01B0AA60, 10);
     func_01B02AE0(vec);
-    func_01B07B28(o, p, vec);
+    animated_trail_init(o, p, vec);
 
     o->w228 = 0x140;
     o->f220 = 0.15f;

@@ -46,7 +46,7 @@ extern int D_01B0A48C;
 extern void sceVu0CopyVectorXYZ(void *, void *);
 extern void func_01B02598(void *arg0, void *arg1);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B09780(void *, int);
+extern void effect_color_flash_start(void *, int);
 
 void func_01B027D8(void) {
     Ovl09474State_01b027d8 *s = D_01B0A480;
@@ -80,7 +80,7 @@ void func_01B02828(void) {
     p[0x85] = 0;
     p[0x86] = 0;
     p[0x99] = 0;
-    func_01B09780(p, 20);
+    effect_color_flash_start(p, 20);
 
     c[0] = 0;
     c[1] = 0;

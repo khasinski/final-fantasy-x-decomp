@@ -62,8 +62,8 @@
       "effect_task_alloc": "0x01B05C90",
       "effect_task_enqueue": "0x01B05E58",
       "particle_mgr_start": "0x01B05FF0",
-      "func_01B08FF0": "0x01B08FF0",
-      "func_01B09440": "0x01B09440",
+      "effect_color_flash_start": "0x01B08FF0",
+      "effect_screen_fade_gray_start": "0x01B09440",
       "func_01B096C8": "0x01B096C8",
       "func_01B09988": "0x01B09988",
       "func_01B099B8": "0x01B099B8"
@@ -130,9 +130,9 @@
       "particle_mgr_start": "0x01B05FF0",
       "particle_mgr_free": "0x01B06460",
       "bezier_eval_quad": "0x01B06AD8",
-      "func_01B08FF0": "0x01B08FF0",
-      "func_01B09160": "0x01B09160",
-      "func_01B09440": "0x01B09440",
+      "effect_color_flash_start": "0x01B08FF0",
+      "effect_screen_shake_start": "0x01B09160",
+      "effect_screen_fade_gray_start": "0x01B09440",
       "func_01B09988": "0x01B09988",
       "func_01B099B8": "0x01B099B8"
     }

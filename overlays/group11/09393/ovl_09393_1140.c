@@ -38,8 +38,8 @@ extern Work09393_09393_1140 *D_01B07C10;
 
 float op_random_p(float);
 void particle_mgr_start(void *, void *, int, int, float, int, void *);
-void func_01B075C0(ParticleShake *, int);
-void func_01B078A0(void *, int, int, float, float);
+void effect_screen_shake_start(ParticleShake *, int);
+void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void func_01B01140(void)
 {
@@ -66,7 +66,7 @@ void func_01B01140(void)
         ctx++;
     }
 
-    func_01B075C0(sub, 0x19);
+    effect_screen_shake_start(sub, 0x19);
     sub->curve[0][0] = 0.0f;
     sub->curve[0][2] = 0.0f;
     sub->curve[1][2] = 0.0f;
@@ -75,6 +75,6 @@ void func_01B01140(void)
     sub->curve[1][1] = 5.0f;
     sub->flags |= 3;
     sub->delay = 0xC;
-    func_01B078A0(sub2, 0x1E, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(sub2, 0x1E, 0, 1.0f, 0.5f);
     sub2->f14 = 0.65f;
 }

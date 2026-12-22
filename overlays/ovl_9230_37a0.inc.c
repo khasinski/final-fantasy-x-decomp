@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern float eff_sin_t[];
-extern void func_01B03DA8(void *, void *, void *);
+extern void ego_mtx_mul(void *, void *, void *);
 
 void ovl_09251_3868(register void *dst, register s32 *rot)
 {
@@ -52,7 +52,7 @@ void ovl_09251_3868(register void *dst, register s32 *rot)
 
     {
         void *p1 = m1;
-        func_01B03DA8(p1, p1, m0);
+        ego_mtx_mul(p1, p1, m0);
         __asm__("" : "+r"(p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     }
 
@@ -72,7 +72,7 @@ void ovl_09251_3868(register void *dst, register s32 *rot)
     m0[2][2] = c;
     m0[2][3] = 0.0f;
 
-    func_01B03DA8(dst, m0, m1);
+    ego_mtx_mul(dst, m0, m1);
 }
 
 void ovl_09251_3a08(register void *dst, register s32 *rot)
@@ -124,7 +124,7 @@ void ovl_09251_3a08(register void *dst, register s32 *rot)
 
     {
         void *p1 = m1;
-        func_01B03DA8(p1, p1, m0);
+        ego_mtx_mul(p1, p1, m0);
         __asm__("" : "+r"(p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     }
 
@@ -144,5 +144,5 @@ void ovl_09251_3a08(register void *dst, register s32 *rot)
     m0[2][2] = 1.0f;
     m0[2][3] = 0.0f;
 
-    func_01B03DA8(dst, m0, m1);
+    ego_mtx_mul(dst, m0, m1);
 }

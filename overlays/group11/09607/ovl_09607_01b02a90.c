@@ -11,7 +11,7 @@ void effect_target_get_bone_pos(int a0, int a1, int a2, float *a3);
 void effect_task_free(P8Task *a0);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
-AnimatedParticleSlot *func_01B0B1C8(void);
+AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -31,7 +31,7 @@ void func_01B02A90(void)
     v50[3] = 1.0f;
 
     for (i = 0; i < 8; i++) {
-        AnimatedParticleSlot *p = func_01B0B1C8();
+        AnimatedParticleSlot *p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }
@@ -92,7 +92,7 @@ void func_01B02CE0(P8Task *a0)
         if ((*vp)[1] < y) {
             continue;
         }
-        p = func_01B0B1C8();
+        p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

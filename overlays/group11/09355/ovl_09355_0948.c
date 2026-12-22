@@ -33,8 +33,8 @@ extern int particle_mgr_update(void *, void *);
 extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
 extern void vec3_add_rotated_offset(P8Vec *, P8Vec *, P8Vec *);
 extern void func_01B04CF0(P8CharacterPath *, int, P8Point *, int, float, float, float);
-extern void func_01B05018(void *, int);
-extern void func_01B051D0(P8Fade *, float, float, int, int);
+extern void effect_color_flash_start(void *, int);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void ovl_09355_0bf8(P8Task *a0);
 
@@ -92,11 +92,11 @@ int ovl_09355_0948(void)
     D_01B054E0.delay = 32;
     D_01B054E0.blend = 72;
     D_01B054E0.fix = 0;
-    func_01B05018(&D_01B054E0, 10);
+    effect_color_flash_start(&D_01B054E0, 10);
 
     D_01B05600 = D_01B054E0.delay;
-    func_01B051D0(&D_01B05580[0], 1.0f, 0.5f, 30, 0);
-    func_01B051D0(&D_01B05580[1], 0.5f, 1.0f, 16, 54);
+    effect_screen_fade_gray_start(&D_01B05580[0], 1.0f, 0.5f, 30, 0);
+    effect_screen_fade_gray_start(&D_01B05580[1], 0.5f, 1.0f, 16, 54);
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(ovl_09355_0bf8));
     return 0;

@@ -7,7 +7,7 @@ extern P8Motion g_52d8;
 extern int g_539c;
 
 extern int effect_motion_seq_update(P8Motion *);
-extern int fn_4be0(void);
+extern int animated_particle_pool_get_active_count(void);
 extern void effect_task_terminate_after_delay(P8Task *);
 
 void ovl_09109_0738(P8Task *t)
@@ -20,7 +20,7 @@ void ovl_09109_0738(P8Task *t)
     done = 0;
     if (g_539c == 1) {
         if (g_5328 & 0x8000) {
-            if (fn_4be0() == 0) {
+            if (animated_particle_pool_get_active_count() == 0) {
                 done = 1;
             }
         }

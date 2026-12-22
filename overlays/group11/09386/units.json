@@ -12,7 +12,7 @@
     "discovered_code_bytes": 276,
     "syms": {
       "fn_ovl_1cb0": "0x01B03450",
-      "fn_ovl_23e0": "0x01B03AA8",
+      "ego_effect_start_task": "0x01B03AA8",
       "fn_ovl_2ed8": "0x01B04348",
       "EgoTaskTag_init": "0x01B0CAB0",
       "fn_sys_2678e0": "0x002678E0",
@@ -43,7 +43,7 @@
         "text_end": "0x01B03C14",
         "syms": {
           "fn_ovl_1cb0": "0x01B03450",
-          "fn_ovl_23e0": "0x01B03AA8",
+          "ego_effect_start_task": "0x01B03AA8",
           "fn_ovl_2ed8": "0x01B04348",
           "EgoTaskTag_init": "0x01B0CAB0",
           "fn_sys_2678e0": "0x002678E0",
@@ -71,7 +71,7 @@
         "text_end": "0x01B05714",
         "syms": {
           "fn_ovl_1cb0": "0x01B03F38",
-          "fn_ovl_23e0": "0x01B055A8",
+          "ego_effect_start_task": "0x01B055A8",
           "fn_ovl_2ed8": "0x01B06168",
           "EgoTaskTag_init": "0x01B0E9B8",
           "fn_sys_2678e0": "0x002678E0",
@@ -99,7 +99,7 @@
         "text_end": "0x01B09044",
         "syms": {
           "fn_ovl_1cb0": "0x01B07600",
-          "fn_ovl_23e0": "0x01B08ED8",
+          "ego_effect_start_task": "0x01B08ED8",
           "fn_ovl_2ed8": "0x01B09A98",
           "EgoTaskTag_init": "0x01B11C50",
           "fn_sys_2678e0": "0x002678E0",

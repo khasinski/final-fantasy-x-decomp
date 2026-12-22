@@ -31,7 +31,7 @@ void func_01B05110(void)
     p[0x80] = 0;
     p[0x99] = 0;
     *(u32 *)(p + 0x88) = 4;
-    g_fn_cad0(p, 0x14);
+    effect_color_flash_start(p, 0x14);
     *(u32 *)(p + 0x94) = 1;
 
     p = st + 0x1530;
@@ -46,5 +46,5 @@ void func_01B05110(void)
     p[0x84] = 0;
     p[0x99] = 0;
     *(u32 *)(p + 0x88) = 0x19;
-    g_fn_cad0(p, 0x14);
+    effect_color_flash_start(p, 0x14);
 }

@@ -118,7 +118,7 @@ extern void EgoTgts_init(void *);
 extern void func_1B042B8(void *);
 extern void func_1B07058(void *);
 extern void func_1B03E90(void *);
-extern void func_1B07188(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_1B07D10(void *);
 extern void func_1B03DB0(void *);
 extern void func_1B08E98(void *);
@@ -127,7 +127,7 @@ extern void func_1B0A788(void *);
 extern void func_1B0A750(void *);
 extern void func_1B03C60(void *);
 extern void func_1B04130(void *);
-extern void func_1B07268(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_1B03D40(void *);
 extern void func_1B04460(void *);
 extern void func_1B04358(void *);
@@ -146,7 +146,7 @@ static inline void call_3e90(void *a0, void *a1) {
     Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; func_1B03E90(&c);
 }
 static inline void call_7188(void *a0, void *a1, float a2) {
-    Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; func_1B07188(&c);
+    Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; EgoBgVal_start_fade(&c);
 }
 static inline void call_7d10(void *a0, void *a1) {
     Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; func_1B07D10(&c);
@@ -275,7 +275,7 @@ static inline void call_4130(void *a0, void *a1) {
     Call2_09387_20b8 c; c.a0 = a0; c.a1 = a1; func_1B04130(&c);
 }
 static inline void call_7268(void *a0, void *a1, float a2, float a3) {
-    Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; func_1B07268(&c);
+    Call4F_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; c.a3 = a3; EgoBgVal_start_fade_with_threshold(&c);
 }
 static inline void call_3d40(void *a0, void *a1, u32 a2) {
     Call3_09387_20b8 c; c.a0 = a0; c.a1 = a1; c.a2 = a2; func_1B03D40(&c);

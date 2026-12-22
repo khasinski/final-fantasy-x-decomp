@@ -13,7 +13,7 @@ extern void func_01B02D50(void *);
 extern void EgoTask_init(void *);
 extern void EgoTaskTag_push_back(void *);
 
-void func_01B031D8(EgoEffInit *eff)
+void ego_effect_start_task(EgoEffInit *eff)
 {
     void *msg[3];
 

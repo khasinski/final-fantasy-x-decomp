@@ -36,7 +36,7 @@ extern void effect_set_map_color_mod(int);
 extern Ovl09369Task *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(Ovl09369Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
-extern void fn_ovl_5278(Ovl09369Fade *, float, float, int, int);
+extern void effect_screen_fade_gray_start(Ovl09369Fade *, float, float, int, int);
 
 int ovl_09369_0b80(void) {
     unsigned char *p;
@@ -56,7 +56,7 @@ int ovl_09369_0b80(void) {
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x80000);
 
     f = g_ovl_fades;
-    fn_ovl_5278(f, 1.0f, 0.5f, 64, 0);
+    effect_screen_fade_gray_start(f, 1.0f, 0.5f, 64, 0);
     f->a0 = 128;
     f->b0 = 128;
     f->g0 = 128;
@@ -68,7 +68,7 @@ int ovl_09369_0b80(void) {
     f->w34 = 1;
 
     f++;
-    fn_ovl_5278(f, 0.5f, 1.0f, 64, 300);
+    effect_screen_fade_gray_start(f, 0.5f, 1.0f, 64, 300);
     f->r0 = 144;
     f->a0 = 128;
     f->b0 = 128;

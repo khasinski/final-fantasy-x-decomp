@@ -162,7 +162,7 @@
       "func_01B06130": "0x01B06130",
       "func_01B067D8": "0x01B067D8",
       "func_01B07790": "0x01B07790",
-      "func_01B07D48": "0x01B07D48",
+      "EgoChrAng_init": "0x01B07D48",
       "func_01B08CB0": "0x01B08CB0",
       "EgoTaskTag_init": "0x01B0C110",
       "ego_vec_angle_xz": "0x01B0C600"

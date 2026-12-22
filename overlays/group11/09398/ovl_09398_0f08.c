@@ -12,7 +12,7 @@ extern u8 D_01B06490[];
 extern void effect_target_get_pos(int, Vec4 *, int);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B05CC0(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ovl_09398_0f08(P8CharacterPath *path)
 {
@@ -20,7 +20,7 @@ void ovl_09398_0f08(P8CharacterPath *path)
     AnimatedParticleSlot *p;
 
     effect_target_get_pos(-1, &v0, 0);
-    p = func_01B05CC0();
+    p = animated_particle_pool_alloc();
     if (p != 0) {
         shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B06490, 0));
         MMI_COPY_VEC_A3(&p->pos, &v0);
@@ -50,7 +50,7 @@ void ovl_09398_0f08(P8CharacterPath *path)
         p->endColor.rgba[1] = 250;
         p->endColor.rgba[2] = 250;
         p->endColor.rgba[3] = 0;
-        p = func_01B05CC0();
+        p = animated_particle_pool_alloc();
         if (p != 0) {
             shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B06490, 1));
             MMI_COPY_VEC_A3(&p->pos, &v0);

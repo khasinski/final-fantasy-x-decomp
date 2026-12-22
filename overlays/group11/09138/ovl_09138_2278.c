@@ -47,7 +47,7 @@ extern void func_01B0B788(void *);
 extern s32 ego_chr_is_flying(u32);
 extern void func_01B03A68(void *);
 extern void func_01B06AA8(void *);
-extern void func_01B06BD8(void *);
+extern void EgoBgVal_start_fade(void *);
 
 void ovl_09138_2278(Work9138_09138_2278 *w)
 {
@@ -208,6 +208,6 @@ void ovl_09138_2278(Work9138_09138_2278 *w)
         u.m6bd8.p0 = pf80;
         u.m6bd8.f2 = 0.1f;
         u.m6bd8.p1 = 0;
-        func_01B06BD8(&u.m6bd8);
+        EgoBgVal_start_fade(&u.m6bd8);
     }
 }

@@ -117,21 +117,21 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B08E48(void *, int);
+extern void animated_particle_pool_init(void *, int);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 extern void effect_task_free(void *);
 extern int particle_mgr_update(void *, void *);
 extern void particle_mgr_free_all(void *);
-extern AnimatedParticleSlot *func_01B08EE0(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
-extern void func_01B08938(void *, int);
-extern void func_01B08BB0(ParticleShake *, int);
+extern void effect_color_flash_start(void *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 extern void func_01B093E0(void *, int);
 extern void func_01B08AA8(BlurTrack *, int);
 
@@ -163,7 +163,7 @@ int ovl_09717_1a20(void)
     t = effect_task_alloc(ovl_09717_1b60);
     t->group = 1;
     effect_task_enqueue(t);
-    func_01B08E48(p + 0x220000, 0x200);
+    animated_particle_pool_init(p + 0x220000, 0x200);
     t = effect_task_alloc(ovl_09717_1be8);
     t->group = 2;
     effect_task_enqueue(t);
@@ -209,7 +209,7 @@ void ovl_09717_1c70(void)
 {
     AnimatedParticleSlot *p;
 
-    p = func_01B08EE0();
+    p = animated_particle_pool_alloc();
     if (p != 0) {
         shape_player_init(&p->animation, op_oef2_a_get(&g_ovl_f140, 9, 0));
         effect_target_get_bone_pos(-1, 10, 0, p);
@@ -293,7 +293,7 @@ void ovl_09717_1f20(void)
     fl->delay = 4;
     fl->blend = 0x48;
     fl->fix = 0;
-    func_01B08938(fl, 6);
+    effect_color_flash_start(fl, 6);
 
     fl = &w->flashes[1];
     fl->start[0] = fl->start[1] = fl->start[2] = 0xFF;
@@ -305,7 +305,7 @@ void ovl_09717_1f20(void)
     fl->delay = 10;
     fl->blend = 0x48;
     fl->fix = 0;
-    func_01B08938(fl, 15);
+    effect_color_flash_start(fl, 15);
 }
 
 void ovl_09717_1ff8(void)
@@ -322,7 +322,7 @@ void ovl_09717_1ff8(void)
     fl->delay = 0;
     fl->blend = 0x48;
     fl->fix = 0;
-    func_01B08938(fl, 45);
+    effect_color_flash_start(fl, 45);
 }
 
 void ovl_09717_2048(Ovl09717Obj *obj, int n)
@@ -466,7 +466,7 @@ void ovl_09717_23e0(OvlEvt *e)
     idx = e->w38;
     lt = &g_ovl_998c->lights[idx];
     t = &g_tbl_0d00[idx];
-    func_01B08BB0(lt, t->w18);
+    effect_screen_shake_start(lt, t->w18);
     lt->curve[0][0] = t->f00;
     lt->delay = t->w1C;
     lt->curve[0][1] = t->f04;

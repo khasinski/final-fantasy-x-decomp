@@ -64,7 +64,7 @@ extern void fn_ovl_b590(void *);
 extern void fn_ovl_ad20(void *);
 extern void fn_ovl_ace8(void *);
 extern void fn_ovl_6008(void *);
-extern void fn_ovl_6138(void *);
+extern void EgoBgVal_start_fade(void *);
 
 void ovl_09140_1818(Arg09140 *arg0)
 {
@@ -197,5 +197,5 @@ void ovl_09140_1818(Arg09140 *arg0)
     a.c6138.a = &D_01B00CD0;
     a.c6138.b = 0;
     a.c6138.c = 0.1f;
-    fn_ovl_6138(&a.c6138);
+    EgoBgVal_start_fade(&a.c6138);
 }

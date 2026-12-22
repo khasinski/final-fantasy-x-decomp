@@ -28,7 +28,7 @@ extern P8PppMgr g_ovl_mgr;
 extern void *g_ovl_ptr_6528;
 
 extern u8 *MsGetTargetRandomList2(int, int *);
-extern void fn_ovl_0b98(void);
+extern void shape_draw_work_reset_packet(void);
 extern void fn_ovl_0bc8(void);
 extern int effect_targets_find_chr_index(int);
 extern void fn_ovl_1290(void);
@@ -37,8 +37,8 @@ extern void effect_set_map_color_mod(int);
 extern OvlTaskObj_09391_0960 *effect_task_alloc(void *);
 extern void effect_task_enqueue(OvlTaskObj_09391_0960 *);
 extern void particle_mgr_init(void *, void *, void *, int);
-extern void fn_ovl_5c50(void *, float, float, int, int);
-extern void fn_ovl_5e88(void *, int);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
+extern void animated_particle_pool_init(void *, int);
 
 int ovl_09391_0960(void)
 {
@@ -76,13 +76,13 @@ int ovl_09391_0960(void)
         g_ovl_dat_04e0[0].arg = d;
         effect_motion_seq_init(-1, &g_ovl_6438, (d > 0) ? &g_ovl_dat_04e0[0] : &g_ovl_dat_04e0[1]);
     }
-    fn_ovl_5c50(g_ovl_6460, 1.0f, 0.5f, 8, 0);
-    fn_ovl_5c50(g_ovl_6460 + 0x40, 0.5f, 1.0f, 16, delay + 20);
+    effect_screen_fade_gray_start(g_ovl_6460, 1.0f, 0.5f, 8, 0);
+    effect_screen_fade_gray_start(g_ovl_6460 + 0x40, 0.5f, 1.0f, 16, delay + 20);
     effect_set_map_color_mod(1);
-    t = effect_task_alloc((void *)fn_ovl_0b98);
+    t = effect_task_alloc((void *)shape_draw_work_reset_packet);
     t->b18 = 1;
     effect_task_enqueue(t);
-    fn_ovl_5e88(p + 0x180000, 512);
+    animated_particle_pool_init(p + 0x180000, 512);
     t = effect_task_alloc((void *)fn_ovl_0bc8);
     t->b18 = 2;
     effect_task_enqueue(t);

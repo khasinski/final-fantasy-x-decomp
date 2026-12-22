@@ -7,7 +7,7 @@ extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void fn_ovl_2310(void *);
 extern void fn_ovl_7068(void *);
-extern void fn_ovl_83a0(void *);
+extern void EgoChrAng_init(void *);
 extern void fn_ovl_7710(void *);
 extern void fn_ovl_9308(void *);
 extern void fn_ovl_1778(void *);
@@ -51,7 +51,7 @@ int ovl_09135_19f0(void) {
 
     m0[0] = g_ovl_obj_940;
     m0[1] = g_ovl_obj_8b8;
-    fn_ovl_83a0(m0);
+    EgoChrAng_init(m0);
 
     m0[0] = g_ovl_obj_980;
     m0[1] = g_ovl_obj_8b8;

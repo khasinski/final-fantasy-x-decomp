@@ -11,8 +11,8 @@ extern P8PObj D_01B06360;
 extern u8 *D_01B066F0;
 extern u8 *D_01B066F4;
 
-extern void func_01B00B78(P8Task *);
-extern void func_01B00BA8(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern void func_01B00C28(P8Task *);
 extern void func_01B01248(P8PObj *);
 
@@ -60,21 +60,21 @@ int func_01B00960(void)
     scene->pending = 8;
     scene->finished = 0;
 
-    func_01B060B0(fade, 0x3C, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(fade, 0x3C, 0, 1.0f, 0.5f);
     fade->end[0] = 0.7f;
     fade->end[2] = 0.7f;
     effect_set_map_color_mod(1);
     effect_se_play(&D_01B0BCC0, 0, 0x40, 0x100);
     effect_motion_seq_init(-1, &D_01B062F8, D_01B004E0);
 
-    proc = effect_task_alloc(func_01B00B78);
+    proc = effect_task_alloc(shape_draw_work_reset_packet);
     proc->group = 1;
     effect_task_enqueue(proc);
 
     proc = effect_task_alloc(func_01B00C28);
     effect_task_enqueue(proc);
 
-    proc = effect_task_alloc(func_01B00BA8);
+    proc = effect_task_alloc(effect_script_particles_poll);
     proc->group = 2;
     effect_task_enqueue(proc);
 

@@ -12,7 +12,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 void effect_target_make_scale_rot_mtx(s32, void *, void *);
 void effect_target_set_org_mtx(s32, void *);
 void effect_target_set_calc_norm(s32, s32);
-void fn_01b0b530(ColorTrack *, s32);
+void effect_color_flash_start(ColorTrack *, s32);
 void fn_01b0c258(Burst *, s32);
 void Sg_SetFocus(s32, s32);
 
@@ -79,7 +79,7 @@ void ovl_09206_49a8(void) {
         v0->end[3] = 0;
         v0->delay = 0;
         v0->fix = 0;
-        fn_01b0b530(v0, 24);
+        effect_color_flash_start(v0, 24);
     }
 
     {

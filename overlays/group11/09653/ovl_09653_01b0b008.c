@@ -53,7 +53,7 @@ extern void EgoNode_detach(void *);
 extern void func_01B11078(void *);
 extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B13E88(ModelLightInit *);
-extern void func_01B13FB8(LightFadeSetup *);
+extern void EgoBgVal_start_fade(LightFadeSetup *);
 extern void func_01B14B40(VectorNodeInit *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(SceneTransformInit *);
@@ -178,7 +178,7 @@ static inline void start_light_fade(ModelLight *object, float rate) {
     /* DEBT(TYPE): Clear the mode through a float view so the store stays ordered before the rate store. */
     *(float *)&message.mode = 0.0f;
     message.rate = rate;
-    func_01B13FB8(&message);
+    EgoBgVal_start_fade(&message);
 }
 
 static inline void initialize_target_group(TargetGroup *group, void *parent, s32 sourceId, s32 groupArg, u8 flags, float heightOffset) {

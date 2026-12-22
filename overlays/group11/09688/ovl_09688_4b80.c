@@ -46,7 +46,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void func_01B06710(void);
 float bezier_eval_quad(float f0, float f1, float f2, float f3);
 void effect_target_get_opt_pos(s32 a0, s32 a1, void *a2);
-void func_01B0D470(ColorTrack *a0, s32 a1);
+void effect_color_flash_start(ColorTrack *a0, s32 a1);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 
 void func_01B04EE8(P8Task *task);
@@ -264,7 +264,7 @@ void func_01B05230(P8Task *task)
             p->end[3] = 0;
             p->delay = 0;
             p->fix = 0;
-            func_01B0D470(p, 20);
+            effect_color_flash_start(p, 20);
             next_t = sub->duration + 8;
             sub->duration = next_t;
             sub->remaining = next_t;

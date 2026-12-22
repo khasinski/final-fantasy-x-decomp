@@ -139,7 +139,7 @@
       "effect_target_get_handle": "0x01B020D8",
       "effect_task_free": "0x01B048D0",
       "particle_mgr_start": "0x01B04BB0",
-      "func_01B07BB0": "0x01B07BB0",
+      "effect_color_flash_start": "0x01B07BB0",
       "func_01B07D70": "0x01B07D70"
     }
   },

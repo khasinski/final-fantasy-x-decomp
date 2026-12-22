@@ -36,12 +36,12 @@ extern int MsSetChrFormation(s32, s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_get_btl_pos(s32, void *);
 extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
-extern void func_01B068A8(P8SoundFollower *, void *, void *, s32);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B05B30(void *, s32);
 extern P8Task *func_01B05F88(BounceParticle *, s32);
-extern void func_01B00C48(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00C78(P8Task *);
 extern void func_01B00DA0(P8CharacterPath *);
 extern void func_01B00EC8(P8CharacterPath *);
@@ -103,12 +103,12 @@ s32 ovl_09294_0900(void)
 
     {
         P8SoundFollower *o = &D_01B07B40;
-        func_01B068A8(o, D_01B0D2E0, D_01B00450, 1);
+        effect_sound_follower_start(o, D_01B0D2E0, D_01B00450, 1);
         o->target = -1;
     }
     effect_motion_seq_init(-1, &D_01B06A18, D_01B00478);
 
-    t = effect_task_alloc(func_01B00C48);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 

@@ -22,7 +22,7 @@ extern u8 g_heap2[];
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(PtrArg *);
 extern void fn_4ea8(Arg2i *);
-extern void fn_43b0(void *);
+extern void ego_effect_start_task(void *);
 
 int ovl_09662_4408(void)
 {
@@ -46,6 +46,6 @@ int ovl_09662_4408(void)
     pppInitEnv(&g_edb0, g_eddc, g_heap1, 0x100000);
     op_oef2_tex_clut_cue_multi(g_4d8, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_4d8, 0, 1000, 2);
-    fn_43b0(g_f10);
+    ego_effect_start_task(g_f10);
     return 0;
 }

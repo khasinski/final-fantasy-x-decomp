@@ -40,7 +40,7 @@ extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern float effect_target_get_yaw(int);
-extern void func_01B06418(void *, int);
+extern void effect_color_flash_start(void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -125,7 +125,7 @@ int func_01B01A48(void)
         D_01B06630.delay = cf0;
         D_01B06630.fix = 0;
     }
-    func_01B06418(&D_01B06630, 0x40);
+    effect_color_flash_start(&D_01B06630, 0x40);
 
     D_01B06710 = 0.085f;
     D_01B06714 = 0;

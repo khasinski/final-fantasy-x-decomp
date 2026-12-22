@@ -23,7 +23,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0918(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 
 int OVL_9076_FUNC(void)
 {
@@ -44,6 +44,6 @@ int OVL_9076_FUNC(void)
     p += 0x140000;
     effect_sound_seq_init(p, g_ovl_res, g_ovl_dat_04c8);
     g_ovl_ctx.w110 = p;
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0918));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

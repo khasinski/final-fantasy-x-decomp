@@ -89,9 +89,9 @@
       "effect_camera_get_slot": "0x01B06FA0",
       "effect_script_start": "0x01B087C8",
       "effect_script_run": "0x01B087E8",
-      "func_01B088E8": "0x01B088E8",
-      "func_01B08AA0": "0x01B08AA0",
-      "func_01B08CD8": "0x01B08CD8",
+      "effect_color_flash_start": "0x01B088E8",
+      "effect_screen_fade_gray_start": "0x01B08AA0",
+      "animated_particle_pool_init": "0x01B08CD8",
       "func_01B09270": "0x01B09270"
     }
   }

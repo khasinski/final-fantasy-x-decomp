@@ -13,7 +13,7 @@ typedef struct {
 
 extern void effect_copy_screen_camera_mtx(float *, float *);
 
-void func_01B08780(ShapeInstance *arg0, float *arg1, s32 arg2) {
+void shape_draw_object_list_gated(ShapeInstance *arg0, float *arg1, s32 arg2) {
     float mat0[16];
     float mat1[16];
     float mat2[16];

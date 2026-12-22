@@ -99,14 +99,14 @@ extern void *g_e8fc;
 
 extern void func_1B08D60(void *);
 extern void func_1B05FC0(void *);
-extern void func_1B08E90(void *);
+extern void EgoBgVal_start_fade(void *);
 extern void func_1B05B60(void *);
 extern void func_1B09A18(void *);
 extern void func_1B05E38(void *);
 extern void func_1B0ABA0(void *);
 extern void func_1B0C538(void *);
 extern void func_1B04110(void *);
-extern void func_1B08F70(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_1B05A80(void *);
 extern void func_1B06060(void *);
 extern void EgoListItm_unlink(void *);
@@ -135,7 +135,7 @@ static inline void call_8e90(void *a0, void *a1, float a2)
     c.a0 = a0;
     c.a1 = a1;
     c.a2 = a2;
-    func_1B08E90(&c);
+    EgoBgVal_start_fade(&c);
 }
 
 static inline void call_5b60(void *a0, void *a1)
@@ -226,7 +226,7 @@ static inline void call_8f70(void *a0, void *a1, float a2, float a3)
     c.a1 = a1;
     c.a2 = a2;
     c.a3 = a3;
-    func_1B08F70(&c);
+    EgoBgVal_start_fade_with_threshold(&c);
 }
 
 static inline u32 call_5a80(void *a0)

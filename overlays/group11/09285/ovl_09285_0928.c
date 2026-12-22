@@ -42,7 +42,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0c88(P8Task *);
-extern void fn_ovl_0c08(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 
 int ovl_09285_0928(void)
 {
@@ -102,6 +102,6 @@ int ovl_09285_0928(void)
     arc->t = 0.0f;
     effect_motion_seq_init(-1, &g_ovl_dat_4e38, g_ovl_dat_04e8);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0c88));
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0c08));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

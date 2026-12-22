@@ -11,7 +11,7 @@ extern u8 D_01B004A0[];
 extern u8 D_01B004B8[];
 extern const P8MotCmd D_01B004D0[];
 extern int D_01B0052C;
-extern void D_01B00CF8(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void D_01B00D28(P8Task *);
 extern void D_01B01830(P8PObj *);
 extern u8 particle_apply_damage[];
@@ -44,7 +44,7 @@ void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void vec3_dir_to_pitch_yaw(float *a0, float *a1, float *a2);
 float vec3_distance(float *a0, float *a1);
-void func_01B06098(void *a0, int a1, int a2, float a3, float a4);
+void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
 
 int func_01B00950(void)
 {
@@ -103,15 +103,15 @@ int func_01B00950(void)
         obj->attachment = base + (i * 0x40 + 0x18E040);
     }
 
-    func_01B06098(&D_01B06C90[0], 0x20, 0, 1.0f, 0.5f);
-    func_01B06098(&D_01B06C90[1], 0x20, 0x94, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&D_01B06C90[0], 0x20, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&D_01B06C90[1], 0x20, 0x94, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
     D_01B06D18 = 0x1D;
     D_01B06D1C = 0x59;
     D_01B06D20 = 0x1E;
     effect_motion_seq_init(-1, &D_01B062E8, D_01B004D0);
 
-    t = effect_task_alloc(D_01B00CF8);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 

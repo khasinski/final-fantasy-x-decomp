@@ -197,7 +197,7 @@
       "func_01B11078": "0x01B11078",
       "func_01B110E8": "0x01B110E8",
       "func_01B13E88": "0x01B13E88",
-      "func_01B13FB8": "0x01B13FB8",
+      "EgoBgVal_start_fade": "0x01B13FB8",
       "func_01B14B40": "0x01B14B40",
       "func_01B15010": "0x01B15010",
       "func_01B156A8": "0x01B156A8",
@@ -272,13 +272,13 @@
       "func_01B0F3A0": "0x01B0F3A0",
       "func_01B0F970": "0x01B0F970",
       "func_01B0F9D8": "0x01B0F9D8",
-      "func_01B0FA60": "0x01B0FA60",
-      "func_01B0FCA8": "0x01B0FCA8",
+      "EgoFlash_init": "0x01B0FA60",
+      "EgoFlash_start_fade_and_detach": "0x01B0FCA8",
       "func_01B10BE0": "0x01B10BE0",
       "func_01B110E8": "0x01B110E8",
       "func_01B11188": "0x01B11188",
       "func_01B11290": "0x01B11290",
-      "func_01B14098": "0x01B14098",
+      "EgoBgVal_start_fade_with_threshold": "0x01B14098",
       "func_01B14B40": "0x01B14B40",
       "func_01B15010": "0x01B15010",
       "func_01B16360": "0x01B16360",
@@ -573,7 +573,7 @@
     "discovered_code_bytes": 212,
     "functions": 3,
     "syms": {
-      "fn_01b0fc58": "0x01B0FC58"
+      "EgoFlash_start_fade": "0x01B0FC58"
     },
     "container_layouts": [
       {
@@ -581,7 +581,7 @@
         "text_start": "0x01B12B70",
         "text_end": "0x01B12C44",
         "syms": {
-          "fn_01b0fc58": "0x01B12B20"
+          "EgoFlash_start_fade": "0x01B12B20"
         }
       },
       {
@@ -589,7 +589,7 @@
         "text_start": "0x01B106E0",
         "text_end": "0x01B107B4",
         "syms": {
-          "fn_01b0fc58": "0x01B10690"
+          "EgoFlash_start_fade": "0x01B10690"
         }
       },
       {
@@ -597,7 +597,7 @@
         "text_start": "0x01B128F8",
         "text_end": "0x01B129CC",
         "syms": {
-          "fn_01b0fc58": "0x01B128A8"
+          "EgoFlash_start_fade": "0x01B128A8"
         }
       },
       {
@@ -605,7 +605,7 @@
         "text_start": "0x01B11B78",
         "text_end": "0x01B11C4C",
         "syms": {
-          "fn_01b0fc58": "0x01B11B28"
+          "EgoFlash_start_fade": "0x01B11B28"
         }
       },
       {
@@ -613,7 +613,7 @@
         "text_start": "0x01B0FCA8",
         "text_end": "0x01B0FD7C",
         "syms": {
-          "fn_01b0fc58": "0x01B0FC58"
+          "EgoFlash_start_fade": "0x01B0FC58"
         }
       },
       {
@@ -621,7 +621,7 @@
         "text_start": "0x01B0F9B0",
         "text_end": "0x01B0FA84",
         "syms": {
-          "fn_01b0fc58": "0x01B0F960"
+          "EgoFlash_start_fade": "0x01B0F960"
         }
       }
     ]

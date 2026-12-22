@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 412,
     "syms": {
-      "fn_ovl_0968": "0x01B00968",
+      "effect_poll_particles_and_terminate": "0x01B00968",
       "effect_target_get_chr_id": "0x01B00CD0",
       "effect_target_get_pos": "0x01B00F20",
       "effect_sound_seq_init": "0x01B02FC8",
@@ -37,7 +37,7 @@
         "text_start": "0x01B009C0",
         "text_end": "0x01B00B5C",
         "syms": {
-          "fn_ovl_0968": "0x01B00968",
+          "effect_poll_particles_and_terminate": "0x01B00968",
           "effect_target_get_chr_id": "0x01B00CD0",
           "effect_target_get_pos": "0x01B00F20",
           "effect_sound_seq_init": "0x01B02FC8",

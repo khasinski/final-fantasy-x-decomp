@@ -50,9 +50,9 @@
       "particle_mgr_update": "0x01B03E78",
       "vec3_add_rotated_offset": "0x01B04BD0",
       "func_01B05120": "0x01B05120",
-      "func_01B05448": "0x01B05448",
-      "func_01B055B8": "0x01B055B8",
-      "func_01B05850": "0x01B05850"
+      "effect_color_flash_start": "0x01B05448",
+      "effect_screen_shake_start": "0x01B055B8",
+      "effect_sound_follower_start": "0x01B05850"
     },
     "cflags": [
       "-O2"
@@ -104,9 +104,9 @@
           "particle_mgr_update": "0x01B03E78",
           "vec3_add_rotated_offset": "0x01B04BD0",
           "func_01B05120": "0x01B05120",
-          "func_01B05448": "0x01B05448",
-          "func_01B055B8": "0x01B055B8",
-          "func_01B05850": "0x01B05850"
+          "effect_color_flash_start": "0x01B05448",
+          "effect_screen_shake_start": "0x01B055B8",
+          "effect_sound_follower_start": "0x01B05850"
         }
       }
     ]

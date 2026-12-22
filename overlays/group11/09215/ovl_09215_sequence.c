@@ -50,7 +50,7 @@ extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void func_01B01038(Burst_09215 *);
 extern void particle_apply_damage(Effect_09215 *);
 extern void **particle_mgr_get_shape_anim(void *, int);
-extern void func_01B054F0(void *, void *, float *);
+extern void animated_trail_init(void *, void *, float *);
 extern void func_01B05980(Burst_09215 *, int, float);
 
 void ovl_09215_sequence(void)
@@ -118,7 +118,7 @@ void ovl_09215_sequence(void)
         burst->manager = D_01B09348;
         burst->w388 = 0;
         burst->index = index;
-        func_01B054F0(burst->particle, *particle_mgr_get_shape_anim(D_01B09348, 0), burst->effect.pos);
+        animated_trail_init(burst->particle, *particle_mgr_get_shape_anim(D_01B09348, 0), burst->effect.pos);
         burst->duration = 56;
         burst->sizeZ = 0.8f;
         burst->mode = 16;

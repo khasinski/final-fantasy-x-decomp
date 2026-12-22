@@ -20,7 +20,7 @@ typedef struct {
 extern void func_01B074F0(Ovl9141Arg7210 *arg);
 extern void MsGetChrCenterPos(u8 idx, float *v);
 
-void func_01B07210(register Ovl9141Arg7210 *arg)
+void EgoChrPos_visit(register Ovl9141Arg7210 *arg)
 {
     Ovl9141Data7210 *d;
 

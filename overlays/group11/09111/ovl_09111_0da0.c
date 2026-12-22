@@ -24,7 +24,7 @@ extern Sub5770 g_5770;
 extern u8 g_4f0[];
 
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void ovl_5450(void *, void *, void *, int);
+extern void effect_sound_follower_start(void *, void *, void *, int);
 extern OvlTask9111 *effect_task_alloc(void (*)(void *));
 extern void effect_task_enqueue(OvlTask9111 *);
 extern void effect_task_free(void *);
@@ -72,7 +72,7 @@ void ovl_09111_0da0(void)
     g_57dc = 60;
     g_57d0 = 0.0f;
     effect_motion_seq_init(0, &g_55e8, g_508);
-    ovl_5450(&g_5770, g_res_data, g_4f0, 1);
+    effect_sound_follower_start(&g_5770, g_res_data, g_4f0, 1);
     g_5770.f54 = 0;
 
     t = effect_task_alloc(ovl_09111_0f40);

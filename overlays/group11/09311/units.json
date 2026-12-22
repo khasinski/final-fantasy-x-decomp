@@ -42,7 +42,7 @@
       "effect_task_enqueue": "0x01B04EF8",
       "particle_mgr_init": "0x01B04FB8",
       "particle_mgr_start": "0x01B05090",
-      "func_01B06418": "0x01B06418"
+      "effect_color_flash_start": "0x01B06418"
     }
   },
   {

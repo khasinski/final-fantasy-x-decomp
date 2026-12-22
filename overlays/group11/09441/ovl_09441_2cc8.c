@@ -15,7 +15,7 @@ void func_01B02CC8(void) {
     p->start[0] = 0;
     p->delay = 0;
     p->fix = 0;
-    func_01B08C48(p, 0x1E);
+    effect_color_flash_start(p, 0x1E);
     p->hold = 1;
 
     p = &s->colors[2];
@@ -30,5 +30,5 @@ void func_01B02CC8(void) {
     p->end[0] = 0;
     p->fix = 0;
     p->delay = 0x1F;
-    func_01B08C48(p, 0x3C);
+    effect_color_flash_start(p, 0x3C);
 }

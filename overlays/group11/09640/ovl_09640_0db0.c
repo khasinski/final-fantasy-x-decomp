@@ -70,7 +70,7 @@ extern void effect_camera_update_all(void);
 extern EffectCamera *effect_camera_get_slot(int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern int effect_script_run(EffectScript *);
-extern void func_01B07DB8(void *, int);
+extern void animated_particle_pool_init(void *, int);
 
 void ovl_09640_0ee0(P8Task *a0);
 void ovl_09640_0fa0(P8Task *);
@@ -97,7 +97,7 @@ int ovl_09640_0db0(void)
     t = effect_task_alloc(ovl_09640_0ee0);
     t->group = 1;
     effect_task_enqueue(t);
-    func_01B07DB8(heap + 0x1A0000, 1024);
+    animated_particle_pool_init(heap + 0x1A0000, 1024);
     t = effect_task_alloc(ovl_09640_0fa0);
     t->group = 2;
     effect_task_enqueue(t);

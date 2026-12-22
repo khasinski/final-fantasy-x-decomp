@@ -46,7 +46,7 @@ extern void func_01B04078(void *);
 extern void func_01B06E18(void *);
 extern void func_01B072E8(void *);
 extern void func_01B07990(void *);
-extern void func_01B09438(void *);
+extern void EgoChrAng_init(void *);
 extern void func_01B0AB38(void *);
 extern void EgoTaskTag_init(void *);
 extern float ego_vec_angle_xz(float *);
@@ -114,7 +114,7 @@ int ovl_09464_2780(void)
 
     u.p[0] = D_01B00880;
     u.p[1] = D_01B007F8;
-    func_01B09438(&u);
+    EgoChrAng_init(&u);
 
     u.p[0] = D_01B008C0;
     u.p[1] = D_01B007F8;
@@ -147,7 +147,7 @@ int ovl_09464_2780(void)
 
     u.p[0] = D_01B00A90;
     u.p[1] = D_01B007F8;
-    func_01B09438(&u);
+    EgoChrAng_init(&u);
 
     u.p[0] = D_01B00AD0;
     u.p[1] = D_01B007F8;

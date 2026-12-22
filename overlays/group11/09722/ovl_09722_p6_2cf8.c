@@ -9,8 +9,8 @@ extern void *g_ovl_ptr_634;
 
 extern void EgoTgts_init(void *msg);
 extern void fn_ovl_78a0(void *msg);
-extern void fn_ovl_79d0(void *msg);
-extern void fn_ovl_7ab0(void *msg);
+extern void EgoBgVal_start_fade(void *msg);
+extern void EgoBgVal_start_fade_with_threshold(void *msg);
 extern void EgoListItm_unlink(void *msg);
 extern int fn_sys_1bb3f0(void *a0, void *a1, int *a2, int *a3, int *a4);
 extern float fn_sys_1aced8(void);
@@ -38,7 +38,7 @@ static __inline__ void call_79d0(void *a, void *b, float c) {
     m.a = a;
     m.b = b;
     m.c = c;
-    fn_ovl_79d0(&m);
+    EgoBgVal_start_fade(&m);
 }
 
 static __inline__ void call_7ab0(void *a, void *b, float c, float d) {
@@ -47,7 +47,7 @@ static __inline__ void call_7ab0(void *a, void *b, float c, float d) {
     m.b = b;
     m.c = c;
     m.d = d;
-    fn_ovl_7ab0(&m);
+    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 void ovl_09722_p6_2cf8(void **arg) {

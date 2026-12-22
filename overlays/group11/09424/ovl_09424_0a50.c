@@ -41,11 +41,11 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern int particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B061D8(void *, void *, void *, s32);
+extern void effect_sound_follower_start(void *, void *, void *, s32);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void *func_01B01330(void);
 extern void func_01B05E38(BlurTrack *, s32);
-extern void func_01B05F40(ParticleShake *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void func_01B00D10(P8Task *);
 extern void func_01B00DD8(P8Task *);
 extern void func_01B010D0(P8Task *);
@@ -95,7 +95,7 @@ s32 ovl_09424_0a50(void)
         p1f0->w8 = 0;
     }
 
-    func_01B061D8(D_01B082A0, D_01B0D9B0, D_01B00580, 0);
+    effect_sound_follower_start(D_01B082A0, D_01B0D9B0, D_01B00580, 0);
     effect_motion_seq_init(-1, &D_01B06358, D_01B005B0);
     effect_motion_seq_init(-1, &D_01B06378, D_01B005C8);
     D_01B06378.handle.chr = func_01B01330();
@@ -108,7 +108,7 @@ s32 ovl_09424_0a50(void)
     func_01B05E38(&D_01B08250, 1);
     D_01B08250.flags |= 1;
 
-    func_01B05F40(&D_01B08270, 1);
+    effect_screen_shake_start(&D_01B08270, 1);
     D_01B08270.curve[0][0] = 1.0f;
     D_01B08270.curve[0][1] = 1.0f;
     D_01B08270.curve[0][2] = 0.0f;

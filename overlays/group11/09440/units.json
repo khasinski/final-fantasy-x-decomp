@@ -62,10 +62,10 @@
       "vec3_dir_to_pitch_yaw": "0x01B06EE0",
       "vec3_distance": "0x01B07088",
       "shape_draw_work_reset": "0x01B07538",
-      "func_01B077D8": "0x01B077D8",
+      "animated_trail_draw": "0x01B077D8",
       "effect_script_run": "0x01B09760",
-      "func_01B09860": "0x01B09860",
-      "func_01B09A18": "0x01B09A18"
+      "effect_color_flash_start": "0x01B09860",
+      "effect_screen_fade_gray_start": "0x01B09A18"
     }
   },
   {
@@ -91,7 +91,7 @@
       "particle_mgr_start": "0x01B061B0",
       "particle_mgr_get_shape_anim": "0x01B06740",
       "vec3_add_rotated_offset": "0x01B06FE8",
-      "func_01B07758": "0x01B07758"
+      "animated_trail_init": "0x01B07758"
     }
   },
   {
@@ -117,7 +117,7 @@
       "particle_mgr_start": "0x01B061B0",
       "particle_mgr_get_shape_anim": "0x01B06740",
       "vec3_add_rotated_offset": "0x01B06FE8",
-      "func_01B07758": "0x01B07758"
+      "animated_trail_init": "0x01B07758"
     }
   },
   {
@@ -134,7 +134,7 @@
       "D_01B0A2D8": "0x01B0A2D8",
       "func_01B02280": "0x01B02280",
       "func_01B02D18": "0x01B02D18",
-      "func_01B09A18": "0x01B09A18"
+      "effect_screen_fade_gray_start": "0x01B09A18"
     }
   }
 ]

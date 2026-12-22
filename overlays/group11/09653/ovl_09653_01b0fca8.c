@@ -19,10 +19,10 @@ typedef struct {
     NodeFCA8 *child;
 } ArgFCA8;
 
-extern void fn_01b0fc58(ArgFCA8 *);
+extern void EgoFlash_start_fade(ArgFCA8 *);
 
 void ovl_09653_01b0fca8(ArgFCA8 *a0) {
-    fn_01b0fc58(a0);
+    EgoFlash_start_fade(a0);
     a0->obj->f5C |= 1;
 }
 

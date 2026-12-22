@@ -25,7 +25,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void ovl_7270(void *, int);
+extern void animated_particle_pool_init(void *, int);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 extern void ovl_0c88(void);
@@ -59,7 +59,7 @@ int ovl_09732_0a60(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    ovl_7270(p + 0x160000, 0x200);
+    animated_particle_pool_init(p + 0x160000, 0x200);
 
     task = effect_task_alloc(ovl_09732_0c10);
     task->group = 2;

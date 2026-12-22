@@ -76,10 +76,10 @@ void func_01B02920(void)
         s0->delay = D_01B006F8[i];
         s0->blend = 0x48;
         s0->fix = 0;
-        func_01B08FF0(s0, D_01B00708[i]);
+        effect_color_flash_start(s0, D_01B00708[i]);
     }
 
-    func_01B09440(s6, 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s6, 30, 0, 1.0f, 0.5f);
     s6->f10 = 0.65f;
 
     v3[0] = 0.0f;

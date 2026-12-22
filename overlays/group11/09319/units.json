@@ -147,7 +147,7 @@
       "effect_task_enqueue": "0x01B04038",
       "particle_mgr_init": "0x01B040F8",
       "particle_mgr_start": "0x01B041D0",
-      "func_01B05558": "0x01B05558"
+      "effect_sound_follower_start": "0x01B05558"
     },
     "cflags": [
       "-O2"

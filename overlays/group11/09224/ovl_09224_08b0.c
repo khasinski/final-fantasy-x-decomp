@@ -16,7 +16,7 @@ extern void D_01B00C48(Flight *);
 extern void D_01B00DA0(Flight *);
 extern P8Motion D_01B05D28;
 extern const P8MotCmd D_01B00418[];
-extern void D_01B00B88(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void D_01B00BB8(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -24,7 +24,7 @@ extern void effect_target_get_pos(s32, void *, s32);
 extern float effect_target_get_yaw(s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B05128(AnimatedTrail *, ShapeAnimation *, EffectVec *);
+extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void func_01B055B8(FlightParticle *, s32);
 
@@ -81,7 +81,7 @@ s32 ovl_09224_08b0(void)
         w->color.packed = 0x80808080;
         w->scale = 0.05f;
         w->trailScale = 0.05f;
-        func_01B05128(&w->trail, tex, pos);
+        animated_trail_init(&w->trail, tex, pos);
     }
     w->trail.steps = 64;
     w->trail.spacing = 0.8f;
@@ -91,7 +91,7 @@ s32 ovl_09224_08b0(void)
 
     D_01B06074 = 0;
     effect_motion_seq_init(-1, &D_01B05D28, D_01B00418);
-    n = effect_task_alloc(D_01B00B88);
+    n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
     func_01B055B8((FlightParticle *)(s6 + 0x160000), 128);

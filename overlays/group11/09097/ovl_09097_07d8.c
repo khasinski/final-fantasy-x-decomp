@@ -8,7 +8,7 @@ extern int g_54bc;
 extern u16 g_5448;
 
 extern int effect_motion_seq_update(P8Motion *);
-extern int fn_4cf8(void);
+extern int animated_particle_pool_get_active_count(void);
 extern int fn_0b50(void);
 extern int MsVoiceStatus(void);
 extern void effect_target_set_motion_speed(int, int);
@@ -25,7 +25,7 @@ void ovl_09097_07d8(P8Task *t)
     done1 = 0;
     if (g_54c0 == 1) {
         if (g_5448 & 0x8000) {
-            if (fn_4cf8() == 0) {
+            if (animated_particle_pool_get_active_count() == 0) {
                 done1 = 1;
             }
         }

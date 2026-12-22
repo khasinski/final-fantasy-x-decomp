@@ -215,7 +215,7 @@
       "effect_task_enqueue": "0x01B06130",
       "particle_mgr_init": "0x01B061F0",
       "effect_script_start": "0x01B09858",
-      "func_01B09978": "0x01B09978"
+      "animated_particle_pool_init": "0x01B09978"
     }
   },
   {

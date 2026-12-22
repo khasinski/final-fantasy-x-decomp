@@ -98,8 +98,8 @@ struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B094C8(void *, int, void *, int);
-extern void func_01B09028(void *, int, int, float, float);
-extern void func_01B08D48(ParticleShake *, int);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
+extern void effect_screen_shake_start(ParticleShake *, int);
 extern void func_01B00C50(void);
 extern void effect_target_get_root_mtx(int, void *);
 extern void func_01B00E20(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
@@ -109,7 +109,7 @@ extern int func_01B01AD0(void *, void *, void *, int);
 extern void func_01B01A20(void);
 extern void func_01B015A0(void *, void *);
 extern void pppFpIDdispOff(int);
-extern void func_01B08BD8(void *, int);
+extern void effect_color_flash_start(void *, int);
 extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void func_01B09498(void *, int, void *, int);
 extern void effect_target_set_effect_level(int, int);
@@ -222,7 +222,7 @@ void func_01B02730(void)
     v3[1] = zero;
     v3[0] = zero;
     func_01B094C8(&s0->subD590, 3, v3, 30);
-    func_01B09028(s0->subD510, 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s0->subD510, 30, 0, 1.0f, 0.5f);
 }
 
 void func_01B027F8(void)
@@ -238,7 +238,7 @@ void func_01B027F8(void)
     s2->fC4 = s1->fD14;
     s2->pos.v.y = tmp;
     s0 = &s1->subD4A8;
-    func_01B08D48(s0, 0x8C);
+    effect_screen_shake_start(s0, 0x8C);
     s0->curve[0][1] = 0.2f;
     s0->delay = 30;
     s0->curve[1][1] = 5.0f;
@@ -326,7 +326,7 @@ void func_01B02B10(void)
     v0->delay = 0;
     v0->blend = 0x48;
     v0->fix = 0;
-    func_01B08BD8(v0, 30);
+    effect_color_flash_start(v0, 30);
     s0->fD800 = 0.0f;
     s0->wD808 = 250;
     s0->wD804 = 250;
@@ -397,6 +397,6 @@ void func_01B02DA0(void)
     func_01B094C8(s0, 1, s0->sub230, 80);
     func_01B094C8(s0, 2, s0->sub240, 80);
     func_01B094C8(s0, 3, s0->sub250, 80);
-    func_01B09028(s2->subD550, 80, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s2->subD550, 80, 0, 0.5f, 1.0f);
     effect_target_set_effect_level(-1, 2);
 }

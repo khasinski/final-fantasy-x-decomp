@@ -10,8 +10,8 @@ extern u8 g_data_0040[];
 extern u8 g_data_0540[];
 extern s32 g_tbl_0558[];
 extern const P8MotCmd g_data_0588[];
-extern void g_data_0dc8(P8Task *);
-extern void g_data_0df8(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern P8Motion g_data_59d8;
 extern ParticleProjectile g_proj_5a00[];
 extern u8 *g_ptr_7250;
@@ -32,7 +32,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void vec3_add_rotated_offset(float *, float *, float *);
-extern void func_01B05218(AnimatedTrail *, ShapeAnimation *, float *);
+extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, float *);
 extern void func_01B056A8(void *, int, float);
 
 int func_01B00A00(void)
@@ -111,7 +111,7 @@ int func_01B00A00(void)
         proj->onMove = 0;
         proj->flags = 1;
 
-        func_01B05218(&proj->trail, *particle_mgr_get_shape_anim(mgr, 0), proj->object.trans.f);
+        animated_trail_init(&proj->trail, *particle_mgr_get_shape_anim(mgr, 0), proj->object.trans.f);
 
         proj->trail.spacing = 0.5f;
         proj->trail.startColor.rgba[0] = 0x20;
@@ -124,11 +124,11 @@ int func_01B00A00(void)
 
     effect_motion_seq_init(-1, &g_data_59d8, g_data_0588);
 
-    p = effect_task_alloc(g_data_0dc8);
+    p = effect_task_alloc(shape_draw_work_reset_packet);
     p->group = 1;
     effect_task_enqueue(p);
 
-    p = effect_task_alloc(g_data_0df8);
+    p = effect_task_alloc(effect_script_particles_poll);
     p->group = 2;
     effect_task_enqueue(p);
 

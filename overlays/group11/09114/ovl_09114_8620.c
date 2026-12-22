@@ -30,7 +30,7 @@ typedef struct {
 
 extern void func_01B188E8(Unk8620Arg *);
 
-void func_01B18620(register Unk8620Arg *arg0) {
+void EgoRtPos2_visit(register Unk8620Arg *arg0) {
     Unk8620Obj *obj;
     Unk8620SubArg sub;
 

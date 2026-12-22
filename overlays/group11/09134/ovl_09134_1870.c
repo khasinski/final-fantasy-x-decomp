@@ -2,7 +2,7 @@ typedef unsigned char u8;
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void fn_ovl_2110(void *);
-extern void fn_ovl_7420(void *);
+extern void EgoChrAng_init(void *);
 extern void fn_sys_2b4980(void *);
 extern void *fn_sys_2b49a0(void *, int, int);
 extern void fn_sys_2678e0(void *, void *);
@@ -42,7 +42,7 @@ int ovl_09134_1870(void) {
     fn_ovl_2110(m0);
     m0[0] = g_ovl_dat_950;
     m0[1] = g_ovl_dat_908;
-    fn_ovl_7420(m0);
+    EgoChrAng_init(m0);
     g_ovl_dat_950[52] = g_ovl_dat_540;
     fn_sys_2b4980(g_ovl_ptr_528);
     g_ovl_ptr_c8ac = fn_sys_2b49a0(g_ovl_ptr_528, 8, 0);

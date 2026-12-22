@@ -78,8 +78,8 @@ extern void func_01B0F318(BlurNodeInit *);
 extern void func_01B0F3A0(BlurNode **);
 extern void func_01B0F970(BlurNode **);
 extern void func_01B0F9D8(ColorAndScalarFade *);
-extern void func_01B0FA60(ColorTransitionInit *);
-extern void func_01B0FCA8(ColorTransitionMessage *);
+extern void EgoFlash_init(ColorTransitionInit *);
+extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 typedef struct {
     EgoChr *object;
     s32 bone;
@@ -90,7 +90,7 @@ extern void func_01B10BE0(BonePositionMessage_09653_01b0b938 *);
 extern void func_01B110E8(CharacterNodeInit *);
 extern void func_01B11188(void *);
 extern void func_01B11290(void *);
-extern void func_01B14098(LightFadeWithThreshold *);
+extern void EgoBgVal_start_fade_with_threshold(LightFadeWithThreshold *);
 extern void func_01B14B40(EgoAttachArg *);
 extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(ComponentTransformInit *);
@@ -454,7 +454,7 @@ retry:
             Msg50 *m = &m50;
             m->colorInit.transition = p6f40;
             m->colorInit.parent = (EgoNode *)&D_01B00D40;
-            func_01B0FA60(&m->colorInit);
+            EgoFlash_init(&m->colorInit);
             m->scaleInit.parent = (EgoNode *)D_01B00D00;
             p6f40->current.a = 128.0f;
             p6f40->current.r = p6f40->current.g = p6f40->current.b = 255.0f;
@@ -710,7 +710,7 @@ retry:
                 m50.color.transition = p6f40;
                 m->color.step = rf2;
                 m->color.repetitions = 1;
-                func_01B0FCA8(&m->color);
+                EgoFlash_start_fade_and_detach(&m->color);
                 s4->state++;
             }
             break;
@@ -780,7 +780,7 @@ retry:
                 m50.color.transition = p6f40;
                 m->color.step = rf2;
                 m->color.repetitions = 1;
-                func_01B0FCA8(&m->color);
+                EgoFlash_start_fade_and_detach(&m->color);
                 s4->state++;
             }
             break;
@@ -798,7 +798,7 @@ retry:
                 m->lightFade.fade.rate = 0.1f;
                 m->lightFade.endThreshold = 1.0f;
                 m50.lightFade.fade.mode = 0;
-                func_01B14098(&m->lightFade);
+                EgoBgVal_start_fade_with_threshold(&m->lightFade);
                 s4->state++;
             }
             break;

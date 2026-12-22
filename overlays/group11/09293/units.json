@@ -120,7 +120,7 @@
       "D_01B00658": "0x01B00658",
       "D_01B006F0": "0x01B006F0",
       "D_01B00738": "0x01B00738",
-      "D_01B01DB0": "0x01B01DB0",
+      "shape_draw_work_reset_packet": "0x01B01DB0",
       "D_01B01DE0": "0x01B01DE0",
       "D_01B01EA0": "0x01B01EA0",
       "D_01B020D0": "0x01B020D0",
@@ -153,9 +153,9 @@
       "particle_mgr_init": "0x01B05008",
       "particle_mgr_start": "0x01B050E0",
       "func_01B06B18": "0x01B06B18",
-      "func_01B06F70": "0x01B06F70",
-      "func_01B07128": "0x01B07128",
-      "func_01B07360": "0x01B07360"
+      "effect_color_flash_start": "0x01B06F70",
+      "effect_screen_fade_gray_start": "0x01B07128",
+      "effect_sound_follower_start": "0x01B07360"
     }
   },
   {

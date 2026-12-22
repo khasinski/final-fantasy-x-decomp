@@ -30,14 +30,14 @@ void func_01B00B08(void);
 void *effect_target_get_handle(int a0);
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
-void func_01B07A40(ColorTrack *a0, int a1);
+void effect_color_flash_start(ColorTrack *a0, int a1);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void func_01B07E90(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
+void effect_screen_fade_gray_start(P8EffectTrack *a0, int a1, int a2, float f0, float f1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 void effect_targets_pick_weighted_hits(u8 *buf);
 int effect_target_is_flying(int a0);
 int effect_target_get_chr_id(int a0);
-void func_01B07BB0(TargetTrack *a0, int a1);
+void effect_screen_shake_start(TargetTrack *a0, int a1);
 
 void func_01B01848(void);
 
@@ -127,14 +127,14 @@ void func_01B018A0(void)
     color->end[2] = 0x80;
     color->end[3] = 0;
     color->fix = 0;
-    func_01B07A40(color, 0x14);
+    effect_color_flash_start(color, 0x14);
     if (D_01B081B4 == 0) {
         effect_motion_seq_init(-1, &D_01B08180, D_01B00610);
     } else {
         P8EffectTrack *q;
         effect_motion_seq_init(-1, &D_01B08180, D_01B00600);
         q = &w->tracks[0];
-        func_01B07E90(q, 0x14, 8, 1.0f, 0.5f);
+        effect_screen_fade_gray_start(q, 0x14, 8, 1.0f, 0.5f);
         q->value10 = 0.6f;
     }
 }
@@ -187,13 +187,13 @@ void func_01B01A70(void)
         object->attachment = attachment;
         object++;
         if (D_01B081B4 != 0) {
-            func_01B07BB0(track, 0x1E);
+            effect_screen_shake_start(track, 0x1E);
             track->start[0] = 1.0f;
             track->start[1] = 0.5f;
             track->end[0] = 4.0f;
             track->end[1] = 2.0f;
         } else {
-            func_01B07BB0(track, 0x14);
+            effect_screen_shake_start(track, 0x14);
             track->start[0] = 0.5f;
             track->start[1] = 0.25f;
             track->end[0] = 2.0f;
@@ -207,7 +207,7 @@ void func_01B01A70(void)
         track++;
     }
     if (D_01B081B4 != 0) {
-        func_01B07E90(&w->tracks[1], 0x1E, 0x3C, 0.5f, 1.0f);
+        effect_screen_fade_gray_start(&w->tracks[1], 0x1E, 0x3C, 0.5f, 1.0f);
         w->tracks[1].value = 0.6f;
     }
 }

@@ -82,8 +82,8 @@ extern void func_01B029B8(void *);
 extern void func_01B029E8(void *);
 extern void func_01B02A28(void *);
 extern void func_01B02A40(void *);
-extern void func_01B03988(void *);
-extern void func_01B03BE0(void *);
+extern void EgoFlash_init(void *);
+extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B04798(void *);
 extern void func_01B04AE0(void *);
 extern void func_01B04BC0(void *);
@@ -198,7 +198,7 @@ again:
 
         msg.w[0].p = &D_01B00A00;
         msg.w[1].p = D_01B009D8;
-        func_01B03988(&msg);
+        EgoFlash_init(&msg);
 
         msg.w[0].p = pB00;
         msg.w[1].p = p9b8;
@@ -255,7 +255,7 @@ again:
             msg.w[0].p = pa00;
             msg.w[1].f = 0.05f;
             msg.w[2].u = 1;
-            func_01B03BE0(&msg);
+            EgoFlash_start_fade_and_detach(&msg);
         }
 
         obj->state++;

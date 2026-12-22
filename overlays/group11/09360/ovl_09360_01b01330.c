@@ -8,7 +8,7 @@ extern struct Oef2Hdr D_01B0DBB0;
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B07E00(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ovl_09360_01b01330(void)
 {
@@ -41,7 +41,7 @@ void ovl_09360_01b01330(void)
     for (i = 0; i < 28; ) {
         float sc;
         float f;
-        p = func_01B07E00();
+        p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

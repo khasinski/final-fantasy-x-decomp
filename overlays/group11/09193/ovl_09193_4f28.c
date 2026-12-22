@@ -9,7 +9,7 @@ extern void effect_targets_get_center_pos(float *);
 extern int effect_sound_seq_update(P8SoundSequence *);
 extern void effect_task_free(P8Task *);
 
-void ovl_09193_4f28(P8Task *t)
+void effect_sound_follower_task(P8Task *t)
 {
     P8SoundFollower *obj = t->arg.work;
     float rot[4];

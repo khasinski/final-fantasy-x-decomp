@@ -109,9 +109,9 @@ extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void mtx_scale_xyz(void *, float);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern void func_01B07BA8(void *, void *, void *);
+extern void animated_trail_draw(void *, void *, void *);
 extern void effect_camera_free(void);
-extern AnimatedParticleSlot *func_01B0A0B8(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void func_01B01FD0(void);
 void func_01B02298(s32 a0, s32 a1, s32 a2);
@@ -197,7 +197,7 @@ void func_01B01D98(void)
 
 void func_01B01FA0(void)
 {
-    func_01B09DE8(D_01B0ABE8->b1C10, 0x1E, 0, 1.0f, 1.2f);
+    effect_screen_fade_gray_start(D_01B0ABE8->b1C10, 0x1E, 0, 1.0f, 1.2f);
 }
 
 void func_01B01FD0(void)
@@ -253,7 +253,7 @@ void func_01B020F8(void)
     a->start[0] = 0;
     a->delay = 0;
     a->fix = 0;
-    func_01B09C30(a, 0x14);
+    effect_color_flash_start(a, 0x14);
     a->hold = 1;
 
     a = &w->objA[1];
@@ -268,7 +268,7 @@ void func_01B020F8(void)
     a->end[0] = 0;
     a->fix = 0;
     a->delay = 0x15;
-    func_01B09C30(a, 0x3C);
+    effect_color_flash_start(a, 0x3C);
 }
 
 void func_01B021C8(void)
@@ -287,7 +287,7 @@ void func_01B021C8(void)
     a->start[0] = 0;
     a->delay = 0;
     a->fix = 0;
-    func_01B09C30(a, 0x14);
+    effect_color_flash_start(a, 0x14);
     a->hold = 1;
 
     a = &w->objA[1];
@@ -302,7 +302,7 @@ void func_01B021C8(void)
     a->end[0] = 0;
     a->fix = 0;
     a->delay = 0x15;
-    func_01B09C30(a, 0x1E);
+    effect_color_flash_start(a, 0x1E);
 }
 
 void func_01B02298(s32 a0, s32 a1, s32 a2)
@@ -348,7 +348,7 @@ void func_01B02388(void)
     s->fC4 = w->f22F0;
     effect_get_saved_back_color(col);
     func_01B02298(col[0], col[1], col[2]);
-    func_01B09DE8(w->b1C50, 0x1E, 0, 0.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1C50, 0x1E, 0, 0.0f, 0.34f);
 }
 
 void func_01B02460(void)
@@ -521,11 +521,11 @@ void func_01B02B90(void)
     mat[1][1] = 0.04f;
     mat[0][0] = 0.04f;
     func_01B02AE0(pos);
-    func_01B07BA8(&w->trail, mat, pos);
+    animated_trail_draw(&w->trail, mat, pos);
     if (w->w22FC > 0) {
         w->w22FC--;
         for (i = 0; i < 2; i++) {
-            sp = func_01B0A0B8();
+            sp = animated_particle_pool_alloc();
             if (sp == 0) {
                 return;
             }
@@ -548,7 +548,7 @@ void func_01B02B90(void)
         }
         if (w->w22FC >= 9) {
             for (i = 0; i < 2; i++) {
-                sp = func_01B0A0B8();
+                sp = animated_particle_pool_alloc();
                 if (sp == 0) {
                     return;
                 }

@@ -145,8 +145,8 @@ extern void func_01B04DD0(void *);
 extern void func_01B04E70(void *);
 extern void func_01B04F78(void *);
 extern void func_01B07B70(void *);
-extern void func_01B07CA0(void *);
-extern void func_01B07D80(void *);
+extern void EgoBgVal_start_fade(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void func_01B08828(void *);
 extern void func_01B08CF8(void *);
 extern void func_01B099B0(void *);
@@ -257,7 +257,7 @@ static __inline__ void call_7ca0(void *a0, void *a1, float a2) {
     m.a0 = a0;
     m.a2 = a2;
     m.a1 = a1;
-    func_01B07CA0(&m);
+    EgoBgVal_start_fade(&m);
 }
 
 static __inline__ void call_4970(void *a0, int a1) {
@@ -365,7 +365,7 @@ static __inline__ void call_7d80(void *a0, void *a1, float a2, float a3) {
     m.a2 = a2;
     m.a3 = a3;
     m.a1 = a1;
-    func_01B07D80(&m);
+    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 static __inline__ int call_4890(void *a0) {

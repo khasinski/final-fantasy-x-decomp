@@ -34,7 +34,7 @@ typedef struct {
     P5Vec *out;
 } JointPosition;
 extern void func_01B05AB8(JointPosition *);
-extern void func_01B04BA8(float dst[][4], float left[][4], float right[][4]);
+extern void ego_mtx_mul(float dst[][4], float left[][4], float right[][4]);
 
 static inline void place(float *pos, float m[4][4], float *offset, P5Vec *origin)
 {
@@ -84,7 +84,7 @@ static inline void rotation_zyx(float m[4][4], u32 *angles)
     b[3][1] = 0;
     b[3][2] = 0;
     b[3][3] = 1;
-    func_01B04BA8(b, b, a);
+    ego_mtx_mul(b, b, a);
     sn = eff_sin_t[(angles[0] >> 4) & 4095];
     cs = eff_sin_t[((angles[0] + 16384) >> 4) & 4095];
     a[0][0] = 1;
@@ -99,7 +99,7 @@ static inline void rotation_zyx(float m[4][4], u32 *angles)
     a[2][1] = -sn;
     a[2][2] = cs;
     a[2][3] = 0;
-    func_01B04BA8(m, a, b);
+    ego_mtx_mul(m, a, b);
 }
 
 /* DEBT(FAKE): the unused result keeps the call from being a sibling call, which gcc 2.9 refuses to inline;

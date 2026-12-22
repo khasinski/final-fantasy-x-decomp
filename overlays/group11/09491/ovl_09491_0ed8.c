@@ -41,12 +41,12 @@ extern u8 effect_apply_damage_all[];
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void *effect_target_get_handle(int);
-extern void ovl_fade(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern void effect_target_set_pos(int, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void ovl_6f68(void *, int);
+extern void effect_color_flash_start(void *, int);
 
 void ovl_09491_0ed8(void)
 {
@@ -74,7 +74,7 @@ void ovl_09491_0ed8(void)
     w->f7f8 = 30;
     w->f7f4 = 30;
     w->f7fc = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
-    ovl_fade(w->sub6d0, 20, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(w->sub6d0, 20, 0, 1.0f, 0.5f);
 }
 
 void ovl_09491_0fd0(void)
@@ -128,8 +128,8 @@ void ovl_09491_10e8(void)
     p->delay = 0;
     p->blend = 0x48;
     p->fix = 0;
-    ovl_6f68(p, 20);
-    ovl_fade(w->sub710, 30, 35, 0.5f, 1.0f);
+    effect_color_flash_start(p, 20);
+    effect_screen_fade_gray_start(w->sub710, 30, 35, 0.5f, 1.0f);
 }
 
 void ovl_09491_1218(void)

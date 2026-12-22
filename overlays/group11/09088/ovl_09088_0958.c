@@ -7,7 +7,7 @@ extern u8 *D_01B02DB0;
 extern u8 *D_01B02DB4;
 extern u8 D_01B07A10[];
 extern u8 D_01B00040[];
-extern void D_01B00900(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 extern SceneParticle D_01B02C80;
 extern ParticleManager D_01B02C48;
 
@@ -24,6 +24,6 @@ int func_01B00958(void)
     particle_mgr_init(mgr, D_01B00040, D_01B02DB0, 0x40000);
     particle_mgr_start(mgr, &D_01B02C80, 0, 0, 0, 0, 0.06f);
     func_01B00CF0(0, D_01B02C80.translation, 1);
-    effect_task_enqueue(effect_task_alloc(D_01B00900));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

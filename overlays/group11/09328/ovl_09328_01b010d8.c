@@ -7,7 +7,7 @@ struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0B8E0;
 
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
-void func_01B05638(AnimatedTrail *, ShapeAnimation *, EffectVec *);
+void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 BounceParticle *func_01B05B50(void);
 void func_01B060C0(Flight *, float);
 
@@ -25,7 +25,7 @@ void func_01B010D8(Flight *s)
     s->scale = 0.07f;
     s->trailScale = 0.07f;
     res = op_oef2_a_get(&D_01B0B8E0, 9, 0);
-    func_01B05638(trail, res, &s->pos);
+    animated_trail_init(trail, res, &s->pos);
     s->trail.startColor.packed = 0x40808080;
     s->trail.endColor.packed = 0x00808080;
     s->trail.steps = 8;

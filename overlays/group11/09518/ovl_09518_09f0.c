@@ -25,8 +25,8 @@ extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern int effect_target_get_chr_id(int);
-extern void fn_ovl_4508(void *, int);
-extern void fn_ovl_46c0(P8Fade *, int, int, float, float);
+extern void effect_color_flash_start(void *, int);
+extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern int effect_target_get_motion_level(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -71,7 +71,7 @@ int ovl_09518_09f0(void)
         g_ovl_obj.delay = 60;
         g_ovl_obj.blend = 72;
         g_ovl_obj.fix = 0;
-        fn_ovl_4508(&g_ovl_obj, 40);
+        effect_color_flash_start(&g_ovl_obj, 40);
     } else {
         scale = 0.12f;
     }
@@ -85,8 +85,8 @@ int ovl_09518_09f0(void)
         ctx->attachment = q2;
     }
     fade = g_ovl_fade;
-    fn_ovl_46c0(&fade[0], 30, 0, 1.0f, 0.5f);
-    fn_ovl_46c0(&fade[1], 30, 80, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&fade[0], 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&fade[1], 30, 80, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
     {
         int idx = effect_target_get_motion_level(-1);

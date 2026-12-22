@@ -9,8 +9,8 @@ extern int D_01B05B54;
 
 void MsScreenOffset(float a, float b);
 
-int func_01B00938(void);
-int func_01B00988(void);
+int effect_run_camera_tasks(void);
+int effect_run_update_tasks(void);
 int func_01B009B0(int a);
 void func_01B009D8(void);
 void effect_targets_init_battle(void);
@@ -24,7 +24,7 @@ void effect_task_pool_init(void);
 void effect_task_run_group(int a);
 void effect_list_pool_init(void);
 
-int func_01B007D8(int eff_id)
+int effect_ovl_init(int eff_id)
 {
     void *res;
 
@@ -42,7 +42,7 @@ int func_01B007D8(int eff_id)
     return 0;
 }
 
-int func_01B00858(int a)
+int effect_teardown_screen_state(int a)
 {
     effect_restore_screen_color();
     effect_set_map_color_mod(0);
@@ -50,7 +50,7 @@ int func_01B00858(int a)
     return func_01B009B0(a);
 }
 
-int func_01B00898(void)
+int effect_wait_ready_and_start_cast_motion(void)
 {
     if (op_et_cue_busy_check(1) != 0) {
         return 0;
@@ -65,12 +65,12 @@ int func_01B00898(void)
         return 0;
     }
     func_01B009D8();
-    D_01B00000[3] = func_01B00938;
-    D_01B00000[4] = func_01B00988;
+    D_01B00000[3] = effect_run_camera_tasks;
+    D_01B00000[4] = effect_run_update_tasks;
     return 0;
 }
 
-int func_01B00938(void)
+int effect_run_camera_tasks(void)
 {
     D_01B00790 = 0.0f;
     D_01B0078C = 0.0f;
@@ -79,7 +79,7 @@ int func_01B00938(void)
     return 0;
 }
 
-int func_01B00988(void)
+int effect_run_update_tasks(void)
 {
     effect_task_run_group(0);
     effect_task_run_group(2);

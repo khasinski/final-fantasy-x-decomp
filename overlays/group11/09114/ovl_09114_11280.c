@@ -67,7 +67,7 @@ typedef struct Ovl09114Ctx1280_09114_11280 {
 } Ovl09114Ctx1280_09114_11280;
 
 
-extern void func_01B118E0(void *dst, void *m1, void *m2);
+extern void ego_mtx_mul(void *dst, void *m1, void *m2);
 extern void MsCameraSetRect(s32 cam, s32 idx, float *v);
 extern void MsCameraSetRoll(s32 cam, float v);
 extern void MsScreenOffsetID(int a, float x, float y);
@@ -118,7 +118,7 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
     m1[3][2] = 0.0f;
     m1[3][3] = 1.0f;
 
-    func_01B118E0(m1, m1, m0);
+    ego_mtx_mul(m1, m1, m0);
 
     s = eff_sin_t[(s32)(rot[1] & 0xFFFF) >> 4];
     c = eff_sin_t[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
@@ -138,7 +138,7 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
 
     {
         void *r_s1 = m0;
-        func_01B118E0(dst, r_s1, m1);
+        ego_mtx_mul(dst, r_s1, m1);
     }
 }
 

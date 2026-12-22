@@ -24,7 +24,7 @@ static inline void add_rot(float *r, float d)
     *r = v;
 }
 
-void func_01B04D08(void)
+void animated_particle_pool_update(void)
 {
     Mtx44 mtx0;
     Mtx44 mtx1;

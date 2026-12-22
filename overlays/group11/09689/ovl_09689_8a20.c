@@ -9,8 +9,8 @@ extern void Ch_EffectSetEffectLevel(void *, s32);
 extern void func_01B089A0(void *, void *);
 extern void func_01B087E0(void *, void *);
 extern void func_01B08250(void *, void *);
-extern void func_01B09230(void *);
-extern void func_01B09488(void *);
+extern void EgoFlash_init(void *);
+extern void EgoFlash_start_fade_and_detach(void *);
 extern void func_01B100E0(void *);
 extern void func_01B100A8(void *);
 extern void Sg_FadeOutW(s32);
@@ -105,7 +105,7 @@ retry:
 
             arg.p.a = s4;
             p->b = D_01B00A18;
-            func_01B09230(p);
+            EgoFlash_init(p);
 
             {
                 fz = 0.0f;
@@ -123,7 +123,7 @@ retry:
                     arg.pf.a = s4;
                     pf->b = f2;
                     pf->c = 1;
-                    func_01B09488(p);
+                    EgoFlash_start_fade_and_detach(p);
                 }
             }
 

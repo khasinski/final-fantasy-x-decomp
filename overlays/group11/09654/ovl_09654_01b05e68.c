@@ -38,8 +38,8 @@ void func_01B05ED8(void)
     }
     sub[0x87] = 0;
     sub[0x99] = 0;
-    g_fn_cad0(sub, 0x14);
-    g_fn_cc88(st + 0x1830, 0x1E, 0x6E, 0.5f, 1.0f);
+    effect_color_flash_start(sub, 0x14);
+    effect_screen_fade_gray_start(st + 0x1830, 0x1E, 0x6E, 0.5f, 1.0f);
 }
 
 void func_01B05F60(void)
@@ -58,7 +58,7 @@ void func_01B05F60(void)
     sub[0x80] = 0;
     sub[0x99] = 0;
     *(u32 *)(sub + 0x88) = 0x14;
-    g_fn_cad0(sub, 0x1E);
+    effect_color_flash_start(sub, 0x1E);
     *(u32 *)(sub + 0x94) = 1;
 
     sub = st + 0x1670;
@@ -73,7 +73,7 @@ void func_01B05F60(void)
     sub[0x84] = 0;
     sub[0x99] = 0;
     *(u32 *)(sub + 0x88) = 0x33;
-    g_fn_cad0(sub, 0x1E);
+    effect_color_flash_start(sub, 0x1E);
 
-    g_fn_cc88(st + 0x1830, 0x1E, 0x28, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(st + 0x1830, 0x1E, 0x28, 0.5f, 1.0f);
 }

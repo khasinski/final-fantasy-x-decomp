@@ -37,7 +37,7 @@ void func_01B1B820(TrackVal *a0, u32 a1);
 void ego_mtx_rot_xyz(float (*mtx)[4], void *vec);
 float Ch_GetDataScale(void *a0);
 
-void func_01B1B280(register OuterObj *a0)
+void EgoBoneMat_visit(register OuterObj *a0)
 {
     InnerObj *p = a0->p00;
     float mtx10[4][4];

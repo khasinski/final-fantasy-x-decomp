@@ -140,8 +140,8 @@
       "particle_mgr_init": "0x01B04010",
       "particle_mgr_start": "0x01B040E8",
       "func_01B05E38": "0x01B05E38",
-      "func_01B05F40": "0x01B05F40",
-      "func_01B061D8": "0x01B061D8"
+      "effect_screen_shake_start": "0x01B05F40",
+      "effect_sound_follower_start": "0x01B061D8"
     },
     "cflags": [
       "-O2"

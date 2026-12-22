@@ -6,7 +6,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B0AEE8(BlurTrack *, s32);
-extern void func_01B0AFF0(ParticleShake *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 
 void func_01B03AF8(void) {
     MeshEffect09630 *s0 = D_01B0C0B0;
@@ -27,7 +27,7 @@ void func_01B03AF8(void) {
     func_01B0AEE8(v1, 0x3C);
 
     p = &s0->shake;
-    func_01B0AFF0(p, 0x28);
+    effect_screen_shake_start(p, 0x28);
     p->curve[0][0] = 1.0f;
     p->curve[0][1] = 1.0f;
     p->curve[0][2] = 0.0f;

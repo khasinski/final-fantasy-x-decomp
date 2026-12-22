@@ -44,7 +44,7 @@ extern OvlCtx_09421_0950 g_ovl_6070;
 extern void *g_ovl_ptr_62d0;
 extern void *g_ovl_ptr_62d4;
 
-extern void fn_ovl_0c38(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void fn_ovl_0c68(P8Task *);
 extern void fn_ovl_0d00(void);
 extern void fn_ovl_0f00(P8Task *);
@@ -57,7 +57,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void fn_ovl_4fd0(void *, int);
+extern void animated_particle_pool_init(void *, int);
 
 int ovl_09421_0950(void)
 {
@@ -109,11 +109,11 @@ int ovl_09421_0950(void)
         effect_task_enqueue(t);
     }
 
-    t = effect_task_alloc(fn_ovl_0c38);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
     effect_motion_seq_init(-1, &g_ovl_5578, g_ovl_dat_04d0);
-    fn_ovl_4fd0(p + 0x180000, 512);
+    animated_particle_pool_init(p + 0x180000, 512);
     t = effect_task_alloc(fn_ovl_0c68);
     t->group = 2;
     effect_task_enqueue(t);

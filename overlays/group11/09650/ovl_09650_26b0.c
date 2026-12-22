@@ -31,7 +31,7 @@ extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void effect_target_set_motion_speed(int, int);
 extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B09B70(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void func_01B026B0(void)
 {
@@ -39,7 +39,7 @@ void func_01B026B0(void)
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    func_01B09B70(s->sub5D20, 0x14, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s->sub5D20, 0x14, 0, 1.0f, 0.5f);
 }
 
 void func_01B02708(void *a0)
@@ -64,7 +64,7 @@ void func_01B027A8(void)
     for (i = 0; i < D_01B00968.count; i++) {
         effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 0x3C);
     }
-    func_01B09B70(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s->sub5D60, 0x1E, 0x32, 0.5f, 1.0f);
 }
 
 void func_01B02858(void)

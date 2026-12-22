@@ -40,7 +40,7 @@ extern void *D_01B00780;
 extern u8 D_01B008B0[];
 
 extern void func_01B04428(void *, void *, float);
-extern void func_01B05B08(void *);
+extern void EgoFlash_start_fade(void *);
 extern void func_01B06A90(void *);
 extern void func_01B0CE10(void *);
 extern void func_01B0CE48(void *);
@@ -134,7 +134,7 @@ void func_01B045A8(Ctx45A8 *a0)
 
             u20.s20.p00 = sub30;
             q[1] = D_01B00B88;
-            func_01B05900(q);
+            EgoFlash_init(q);
 
             {
                 float c128 = 128.0f;
@@ -152,7 +152,7 @@ void func_01B045A8(Ctx45A8 *a0)
                 u20.s20.p00 = sub30;
                 ((float *)q)[1] = t;
                 ((s32 *)q)[2] = one;
-                func_01B05B08(q);
+                EgoFlash_start_fade(q);
 
                 {
                     void **p = (void **)&u20.s30.p00;
@@ -212,7 +212,7 @@ void func_01B045A8(Ctx45A8 *a0)
                 u20.s20.p00 = s->sub30;
                 ((float *)q)[1] = r_f3_1;
                 q[2] = (void *)1;
-                func_01B05B08(q);
+                EgoFlash_start_fade(q);
             }
 
             s->cnt20++;
@@ -253,7 +253,7 @@ void func_01B045A8(Ctx45A8 *a0)
                 u20.s20.p00 = s->sub30;
                 ((float *)q)[1] = r_f3_1;
                 q[2] = (void *)1;
-                func_01B05B58(q);
+                EgoFlash_start_fade_and_detach(q);
             }
 
             s->state18 = 10;

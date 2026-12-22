@@ -16,7 +16,7 @@ void func_01B01908(void *a0, void *a1, void *a2);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
 void func_0029A878(void);
-void func_01B08BC0(void *a0, int a1);
+void effect_color_flash_start(void *a0, int a1);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01898(ModelTrail *trail, TrailRes *resource);
 P8Task *effect_task_alloc(P8TaskFn);
@@ -83,7 +83,7 @@ void func_01B01E50(void)
     v0[0x87] = 0;
     *(int *)(v0 + 0x88) = 0;
     v0[0x99] = 0;
-    func_01B08BC0(v0, 0x14);
+    effect_color_flash_start(v0, 0x14);
     s1 = *particle_mgr_get_shape_anim(D_01B09360, 8);
     trail = ((FadeScene *)s3)->set.trails;
     for (i = 0; i < 4; i++) {

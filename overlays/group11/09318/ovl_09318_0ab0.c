@@ -22,11 +22,11 @@ extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void fn_ovl_45c0(void *, int);
+extern void effect_color_flash_start(void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0d18(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern void fn_ovl_0d98(P8PObj *);
 
 int ovl_09318_0ab0(void)
@@ -71,8 +71,8 @@ int ovl_09318_0ab0(void)
     g_ovl_obj.delay = 22;
     g_ovl_obj.blend = 72;
     g_ovl_obj.fix = 0;
-    fn_ovl_45c0(&g_ovl_obj, 16);
+    effect_color_flash_start(&g_ovl_obj, 16);
     effect_motion_seq_init(-1, &g_ovl_dat_4748, g_ovl_dat_0660);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0d18));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

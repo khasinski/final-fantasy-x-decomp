@@ -72,7 +72,7 @@ void ovl_09126_1918(Task9126_09126_1918 *a0)
             p[1] = 0;
             *(float *)&p[2] = 0.05f;
             *(float *)&p[3] = 1.0f;
-            func_01B066E0(p);
+            EgoBgVal_start_fade_with_threshold(p);
 
             p[4] = a0->w00;
             EgoListItm_unlink(&p[4]);

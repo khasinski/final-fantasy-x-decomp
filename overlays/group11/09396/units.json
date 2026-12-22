@@ -386,7 +386,7 @@
       "effect_task_enqueue": "0x01B042F0",
       "particle_mgr_start": "0x01B04488",
       "particle_mgr_free": "0x01B048F8",
-      "func_01B07488": "0x01B07488",
+      "effect_color_flash_start": "0x01B07488",
       "func_01B075F8": "0x01B075F8"
     }
   }

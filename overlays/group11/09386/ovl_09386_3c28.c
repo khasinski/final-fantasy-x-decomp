@@ -5,7 +5,7 @@ extern int fn_sys_294578(int);
 extern void fn_sys_1cdc58(void *, int);
 extern int fn_sys_1cdaf8(void *);
 
-int ovl_09386_3c28(void) {
+int ego_effect_wait_ready(void) {
     for (;;) {
         switch (g_ovl_state_44) {
         case 0:

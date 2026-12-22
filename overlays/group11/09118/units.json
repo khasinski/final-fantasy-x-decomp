@@ -13,7 +13,7 @@
       "D_01B00360": "0x01B00360",
       "D_01B003B0": "0x01B003B0",
       "D_01B004B4": "0x01B004B4",
-      "D_01B007B0": "0x01B007B0",
+      "effect_poll_particles_and_terminate": "0x01B007B0",
       "particle_apply_damage": "0x01B03C78",
       "D_01B041B8": "0x01B041B8",
       "D_01B04200": "0x01B04200",

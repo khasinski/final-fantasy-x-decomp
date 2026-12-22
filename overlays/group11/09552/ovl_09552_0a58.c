@@ -49,9 +49,9 @@ extern void particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8POb
 extern int particle_mgr_update(P8PppMgr *, void *);
 extern void vec3_add_rotated_offset(P8Point *, P8Point *, P8Point *);
 extern void func_01B05120(P8CharacterPath *, int, P8Point *, int, float, float, float);
-extern void func_01B05448(void *, int);
-extern void func_01B055B8(ParticleShake *, int);
-extern void func_01B05850(P8SoundFollower *, void *, void *, int);
+extern void effect_color_flash_start(void *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 void ovl_09552_0f30(P8Task *a0);
 void ovl_09552_1078(P8PObj *a0);
@@ -145,7 +145,7 @@ int ovl_09552_0a58(void)
 
     {
         u8 *res2 = D_01B0B9B0;
-        func_01B055B8(&D_01B05C10, 20);
+        effect_screen_shake_start(&D_01B05C10, 20);
         D_01B05C10.curve[0][0] = 1.0f;
         D_01B05C10.curve[0][1] = 0.5f;
         D_01B05C10.curve[1][0] = 3.0f;
@@ -166,9 +166,9 @@ int ovl_09552_0a58(void)
         D_01B05B70.end[0] = 0;
         D_01B05B70.blend = 72;
         D_01B05B70.fix = 0;
-        func_01B05448(&D_01B05B70, 20);
+        effect_color_flash_start(&D_01B05B70, 20);
 
-        func_01B05850(&D_01B05C40, res2, D_01B005B8, 1);
+        effect_sound_follower_start(&D_01B05C40, res2, D_01B005B8, 1);
         D_01B05C40.target = -1;
         D_01B05CA0 = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
         D_01B05CA4 = 83;

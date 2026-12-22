@@ -2,7 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 extern void fn_ovl_9c40(void *);
 extern int fn_sys_1c5e90(void *, int, int);
-extern void fn_ovl_5ef0(void *);
+extern void EgoBgVal_start_fade_with_threshold(void *);
 extern void EgoListItm_unlink(void *);
 extern u8 g_ovl_dat_990[];
 extern void *g_ovl_ptr_530;
@@ -44,7 +44,7 @@ void ovl_09134_1498(void **arg) {
             m.b = 0;
             m.c = 0.05f;
             m.d = 1.0f;
-            fn_ovl_5ef0(&m);
+            EgoBgVal_start_fade_with_threshold(&m);
             m_end = arg[0];
             EgoListItm_unlink(&m_end);
         }

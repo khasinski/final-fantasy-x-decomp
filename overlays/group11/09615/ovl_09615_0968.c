@@ -21,7 +21,7 @@ extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0b28(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 
 int ovl_09615_0968(void)
 {
@@ -48,6 +48,6 @@ int ovl_09615_0968(void)
         effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0518);
         ctx->attachment = q;
     }
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0b28));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

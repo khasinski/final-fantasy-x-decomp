@@ -46,7 +46,7 @@ typedef struct {
     float end;
 } FadeMsg_09468_01b01ca8;
 
-/* Fade target driven by func_01B071E8 (fade in) and func_01B072C8 (fade out). */
+/* Fade target driven by EgoBgVal_start_fade (fade in) and EgoBgVal_start_fade_with_threshold (fade out). */
 typedef struct {
     u8 pad00[0x20];
     float f20, f24, f28, f2C, f30, f34, f38, f3C;
@@ -68,7 +68,7 @@ extern u8 *MsGetBattleList(int, int *);
 extern int MsSetChrTransparent(int id, float f, int b);
 extern void EgoTgts_init(void *), func_01B07D70(void *), func_01B070B8(void *),
     func_01B0A7E8(void *), func_01B0A7B0(void *), func_01B08EF8(void *),
-    func_01B02AC8(void *), func_01B071E8(void *), func_01B072C8(void *), EgoListItm_unlink(void *);
+    func_01B02AC8(void *), EgoBgVal_start_fade(void *), EgoBgVal_start_fade_with_threshold(void *), EgoListItm_unlink(void *);
 
 #define DEF_CALL1(name) static __inline__ void call_##name(void *a) { void *m[1]; m[0] = a; name(m); }
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
@@ -109,7 +109,7 @@ static __inline__ void fade_in(FadeTarget_09468_01b01ca8 *fade, float rate, floa
     m.fade = fade;
     m.rate = rate;
     m.parent = 0;
-    func_01B071E8(&m);
+    EgoBgVal_start_fade(&m);
 }
 
 static __inline__ void fade_out(FadeTarget_09468_01b01ca8 *fade, float rate, float value)
@@ -126,7 +126,7 @@ static __inline__ void fade_out(FadeTarget_09468_01b01ca8 *fade, float rate, flo
     m.rate = rate;
     m.end = value;
     m.parent = 0;
-    func_01B072C8(&m);
+    EgoBgVal_start_fade_with_threshold(&m);
 }
 
 static __inline__ void calc_center(float *dst)

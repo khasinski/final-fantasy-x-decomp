@@ -15,7 +15,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0a88(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 
 int ovl_09427_09d8(void)
 {
@@ -28,7 +28,7 @@ int ovl_09427_09d8(void)
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6a40, 0x40000);
     effect_script_start(&g_ovl_script, g_ovl_dat_04c8);
-    task = effect_task_alloc(fn_ovl_0a88);
+    task = effect_task_alloc(effect_script_particles_poll);
     task->group = 2;
     effect_task_enqueue(task);
     return 0;

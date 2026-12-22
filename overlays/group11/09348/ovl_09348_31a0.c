@@ -6,7 +6,7 @@ extern void func_01B02A90(struct ScriptWork *, void *);
 extern void func_01B02AC0(void);
 extern void func_01B02D98(void);
 extern void func_01B09960(BlurTrack *, s32);
-extern void func_01B09A68(ParticleShake *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 
 void func_01B031A0(void) {
     PartScene9348 *base = D_01B0AB88;
@@ -54,6 +54,6 @@ void func_01B031A0(void) {
     blur->delay = 0;
     func_01B09960(blur, 0x50);
 
-    func_01B09A68(shake, 0x28);
+    effect_screen_shake_start(shake, 0x28);
     SetPartShake(shake);
 }

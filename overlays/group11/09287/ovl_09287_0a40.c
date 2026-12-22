@@ -39,12 +39,12 @@ extern s32 effect_target_get_chr_id(s32);
 extern void MsMoveSplineSet(s32);
 extern void MsMoveSplineRegist(s32, s32, s32, void *);
 extern void MsMoveSpline(s32, s32, s32, s32, float);
-extern void func_01B05E70(P8SoundFollower *, void *, void *, s32);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B05A18(void *, s32);
-extern void func_01B00D40(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00D70(P8Task *);
 extern void func_01B00DF0(P8Task *);
 extern void func_01B011D0(void);
@@ -91,7 +91,7 @@ s32 ovl_09287_0a40(void)
 
     {
         P8SoundFollower *o = &D_01B06990;
-        func_01B05E70(o, D_01B0C120, D_01B004C8, 1);
+        effect_sound_follower_start(o, D_01B0C120, D_01B004C8, 1);
         o->target = -1;
     }
     {
@@ -99,7 +99,7 @@ s32 ovl_09287_0a40(void)
         effect_motion_seq_init(-1, &D_01B05FE8, a2_4e0);
     }
 
-    t = effect_task_alloc(func_01B00D40);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 

@@ -18,7 +18,7 @@ typedef struct {
 
 extern void func_01B08668(Ovl9141Arg84E0 *arg);
 
-void func_01B084E0(register Ovl9141Arg84E0 *arg)
+void EgoIVec_init(register Ovl9141Arg84E0 *arg)
 {
     func_01B08668(arg);
     arg->p->w30 = 0;
