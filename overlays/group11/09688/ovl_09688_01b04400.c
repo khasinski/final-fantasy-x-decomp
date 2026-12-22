@@ -12,7 +12,7 @@ extern void reels_elem_hit_start_with_se(SceneMotion *a0, float *a1, s32 a2);
 extern void sceVu0UnitMatrix(float (*m)[4]);
 extern void seeded_trail_draw_zbias(SeededTrail *a0, float (*m)[4], float *v);
 
-void func_01B04400(P8Task *a0)
+void reels_elem_ball_flight_task_underwater(P8Task *a0)
 {
     float m00[4][4];
     float v40[4];
@@ -33,7 +33,7 @@ void func_01B04400(P8Task *a0)
         }
         v40[3] = 1.0f;
         reels_elem_spawn_particles(sub->mode, v40);
-        func_01B06CD8(ent->rotation, v40, 0x80);
+        blitz_weapon_draw_mdc_underwater(ent->rotation, v40, 0x80);
         COPY_VEC(ent->object.trans.f, v40);
         if (ent->remaining == 0) {
             s32 mode;

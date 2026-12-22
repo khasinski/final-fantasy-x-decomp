@@ -9,7 +9,7 @@ extern void effect_caster_weapon_show(void);
 extern void MsEffectTerminate(int);
 extern u8 *MsGetTargetListWakka(int a0, s32 *a1, s32 a2, s32 *a3);
 
-void func_01B063A0(void)
+void reels_overdrive_particles_task(void)
 {
     Scene9688 *w = D_01B0DCA8;
 
@@ -19,7 +19,7 @@ void func_01B063A0(void)
     }
 }
 
-void func_01B06418(void)
+void reels_overdrive_build_target_slots(void)
 {
     s32 sp00;
     s32 sp04;

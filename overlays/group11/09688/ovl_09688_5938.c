@@ -12,7 +12,7 @@ extern u8 D_01BFC030[];
 
 void func_01B06F08(P8PObj *);
 void effect_caster_weapon_get_pos(void *a0);
-void func_01B06CD8(void *a0, void *a1, s32 a2);
+void blitz_weapon_draw_mdc_underwater(void *a0, void *a1, s32 a2);
 void *effect_target_get_chr_id(u32 a0);
 void effect_apply_damage(void *a0, s32 a1);
 void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
@@ -25,12 +25,12 @@ void effect_caster_weapon_hide(void);
 void *effect_caster_weapon_get_handle(void);
 float op_random(float f);
 
-void func_01B05938(void)
+void reels_attack_aura_free(void)
 {
     particle_mgr_free(&D_01B0DBE0, &D_01B0DCA8->items[15]);
 }
 
-void func_01B05950(void)
+void reels_aurochs_charge_start(void)
 {
     Scene9688 *base = D_01B0DCA8;
     P8PppMgr *dbe0;
@@ -54,7 +54,7 @@ void func_01B05950(void)
     w->on_tick = func_01B06F08;
 }
 
-void func_01B05A30(void)
+void reels_aurochs_ground_aura_start_underwater(void)
 {
     Scene9688 *base = D_01B0DCA8;
     P8PObj *w = &base->items[16];
@@ -66,7 +66,7 @@ void func_01B05A30(void)
     w->trans.v.y += 5.0f;
 }
 
-void func_01B05AD0(void)
+void reels_aurochs_throw_flash_start(void)
 {
     Scene9688 *base = D_01B0DCA8;
     P8PObj *w = &base->items[2];
@@ -78,7 +78,7 @@ void func_01B05AD0(void)
     w->offset.v.y = 4.0f;
 }
 
-void func_01B05B60(P8Task *task)
+void reels_aurochs_ball_flight_task_underwater(P8Task *task)
 {
     float tmp[4];
     SceneMotion *sub = task->arg.work;
@@ -105,7 +105,7 @@ void func_01B05B60(P8Task *task)
     {
         float *rotation = sub->rotation;
         position = &sub->object.trans.q;
-        func_01B06CD8(rotation, tmp, 128);
+        blitz_weapon_draw_mdc_underwater(rotation, tmp, 128);
     }
     MMI_COPY_VEC_A3(position, tmp);
 
@@ -132,7 +132,7 @@ void func_01B05B60(P8Task *task)
     }
 }
 
-void func_01B05DC0(void)
+void reels_aurochs_throw_triple_underwater(void)
 {
     float v0[4];
     float v1[4];
@@ -188,7 +188,7 @@ void func_01B05DC0(void)
         }
         sub->target = i;
         {
-            P8Task *t = effect_task_alloc(func_01B05B60);
+            P8Task *t = effect_task_alloc(reels_aurochs_ball_flight_task_underwater);
             t->arg.work = sub;
             effect_task_enqueue(t);
         }
@@ -201,7 +201,7 @@ void func_01B05DC0(void)
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
-void func_01B06040(EffectScript *task)
+void reels_aurochs_wait_done(EffectScript *task)
 {
     FinalGroup *group = &D_01B0DCA8->subD;
 

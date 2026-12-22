@@ -23,7 +23,7 @@ extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
 extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
 extern void Ch_TextureLoadClut(void *a0, s32 a1);
 
-void func_01B06CD8(void *a0, float *a1, s32 a2)
+void blitz_weapon_draw_mdc_underwater(void *a0, float *a1, s32 a2)
 {
     OverlayDraw draw;
     float m70[4][4];

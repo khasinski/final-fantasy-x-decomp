@@ -33,7 +33,7 @@ void effect_target_get_pos(u32 a0, void *a1, s32 a2);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float vec3_distance(void *a0, void *a1);
 void reels_status_ball_aura_start(void *a0, s32 a1);
-void func_01B04A10(P8Task *);
+void reels_status_ball_flight_task_underwater(P8Task *);
 void effect_caster_weapon_hide(void);
 void *effect_caster_weapon_get_handle(void);
 s32 effect_target_get_chr_id(s32 a0);
@@ -41,7 +41,7 @@ s32 MsGetSaveChrWeaponModel(s32 a0);
 void particle_apply_damage(P8PObj *);
 void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
 void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
-void func_01B06CD8(void *a0, void *a1, s32 a2);
+void blitz_weapon_draw_mdc_underwater(void *a0, void *a1, s32 a2);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 void effect_caster_weapon_show(void);
 float bezier_eval_quad(float f0, float f1, float f2, float f3);
@@ -49,10 +49,10 @@ void effect_target_get_opt_pos(s32 a0, s32 a1, void *a2);
 void effect_color_flash_start(ColorTrack *a0, s32 a1);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 
-void func_01B04EE8(P8Task *task);
-void func_01B050A0(P8Task *task);
+void reels_attack_ball_drift_task_underwater(P8Task *task);
+void reels_attack_ball_return_task_underwater(P8Task *task);
 
-void func_01B04B80(void)
+void reels_status_throw_selected_targets(void)
 {
     float v0[4];
     Scene9688 *base = D_01B0DCA8;
@@ -78,7 +78,7 @@ void func_01B04B80(void)
         sub->index = i;
         sub->target = id;
         {
-            P8Task *t = effect_task_alloc(func_01B04A10);
+            P8Task *t = effect_task_alloc(reels_status_ball_flight_task_underwater);
             t->arg.work = sub;
             effect_task_enqueue(t);
         }
@@ -90,7 +90,7 @@ void func_01B04B80(void)
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
-void func_01B04D18(EffectScript *task)
+void reels_status_wait_done(EffectScript *task)
 {
     DirectGroup *group = &D_01B0DCA8->subB;
 
@@ -100,7 +100,7 @@ void func_01B04D18(EffectScript *task)
     }
 }
 
-void func_01B04D48(void)
+void reels_attack_aura_start(void)
 {
     Scene9688 *base = D_01B0DCA8;
     P8PObj *w = &base->items[15];
@@ -115,7 +115,7 @@ void func_01B04D48(void)
     }
 }
 
-void func_01B04DC8(SceneMotion *sub, float *ang)
+void reels_attack_hit_start_with_se(SceneMotion *sub, float *ang)
 {
     P8PObj *w = &sub->impact;
     s32 idx;
@@ -146,7 +146,7 @@ void func_01B04DC8(SceneMotion *sub, float *ang)
     effect_se_3d_play(D_01BFC030, id, &w->trans.q, 256);
 }
 
-void func_01B04EE8(P8Task *task)
+void reels_attack_ball_drift_task_underwater(P8Task *task)
 {
     float tmp[4];
     SceneMotion *sub = task->arg.work;
@@ -173,14 +173,14 @@ void func_01B04EE8(P8Task *task)
     if (sub->remaining < 20) {
         alpha = (sub->remaining * 128) / 20;
     }
-    func_01B06CD8(sub->rotation, sub->start, alpha);
+    blitz_weapon_draw_mdc_underwater(sub->rotation, sub->start, alpha);
     if (sub->remaining <= 0) {
         group->completed += 1;
         effect_task_free(task);
     }
 }
 
-void func_01B050A0(P8Task *task)
+void reels_attack_ball_return_task_underwater(P8Task *task)
 {
     float tmp[4];
     SceneMotion *sub = task->arg.work;
@@ -213,7 +213,7 @@ void func_01B050A0(P8Task *task)
         effect_target_get_opt_pos(-1, 5, tmp);
     }
     if (sub->remaining > 0) {
-        func_01B06CD8(sub->rotation, tmp, 128);
+        blitz_weapon_draw_mdc_underwater(sub->rotation, tmp, 128);
     }
     if (sub->remaining <= 0 && group->delay <= 0) {
         group->completed += 1;
@@ -221,7 +221,7 @@ void func_01B050A0(P8Task *task)
     }
 }
 
-void func_01B05230(P8Task *task)
+void reels_attack_ball_flight_task_underwater(P8Task *task)
 {
     float tmp[4];
     float v1[4];
@@ -246,10 +246,10 @@ void func_01B05230(P8Task *task)
         tmp[i] = sub->end[i] * omt + sub->start[i] * t;
     }
     tmp[3] = 1.0f;
-    func_01B06CD8(sub->rotation, tmp, 128);
+    blitz_weapon_draw_mdc_underwater(sub->rotation, tmp, 128);
 
     if (sub->remaining <= 0) {
-        func_01B04DC8(sub, sub->rotation);
+        reels_attack_hit_start_with_se(sub, sub->rotation);
         if (group->mode == 1) {
             ColorTrack *p = &base->flash;
             s32 next_t;
@@ -269,7 +269,7 @@ void func_01B05230(P8Task *task)
             sub->duration = next_t;
             sub->remaining = next_t;
             effect_target_get_opt_pos(-1, 11, sub->start);
-            task->top->fn = func_01B050A0;
+            task->top->fn = reels_attack_ball_return_task_underwater;
         } else {
             float *v2a0;
             float *v2b0;
@@ -338,12 +338,12 @@ void func_01B05230(P8Task *task)
             sub->spin[1] = -(op_random_p(0.1f) + 0.05f) * 3.1415927f;
             sub->spin[2] = 0.0f;
             sub->remaining = 40;
-            task->top->fn = func_01B04EE8;
+            task->top->fn = reels_attack_ball_drift_task_underwater;
         }
     }
 }
 
-void func_01B05598(void)
+void reels_attack_volley_init_selected(void)
 {
     Scene9688 *base = D_01B0DCA8;
     BurstGroup *group = &base->subC;

@@ -9,7 +9,7 @@ extern P8Motion D_01B0DC88;
 extern void *D_01B0DCB4;
 
 extern int MsRestartMagicCamera(s32);
-extern void func_01B06418(void);
+extern void reels_overdrive_build_target_slots(void);
 extern void reels_scene_cleanup_unpause(void);
 extern s32 effect_target_get_chr_id(s32);
 extern int effect_motion_seq_update(P8Motion *);
@@ -18,7 +18,7 @@ extern void shape_draw_work_reset(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_script_run(EffectScript *);
 
-void func_01B061E8(P8Task *arg0) {
+void reels_overdrive_script_task(P8Task *arg0) {
     Scene9688 *work = D_01B0DCA8;
 
     shape_draw_work_reset();
@@ -33,7 +33,7 @@ void func_01B061E8(P8Task *arg0) {
         effect_controller_poll_history();
         if (effect_script_run(&D_01B0DC28) == 1) {
             MsRestartMagicCamera(effect_target_get_chr_id(-1));
-            func_01B06418();
+            reels_overdrive_build_target_slots();
             work->state = 2;
         }
         break;

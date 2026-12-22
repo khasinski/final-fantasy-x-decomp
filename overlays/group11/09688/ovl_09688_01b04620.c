@@ -8,13 +8,13 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern void D_01B04400(P8Task *);
+extern void reels_elem_ball_flight_task_underwater(P8Task *);
 
 extern void reels_elem_fire_trail_init(SeededTrail *a0);
 extern void reels_elem_ball_aura_start(SceneMotion *a0, s32 a1);
 extern void effect_caster_weapon_hide(void);
 
-void func_01B04620(void *a0)
+void reels_elem_throw_selected_targets(void *a0)
 {
     float v00[4];
     Scene9688 *g = D_01B0DCA8;
@@ -45,7 +45,7 @@ void func_01B04620(void *a0)
         copy_vec(ent->object.rot.f, ent->rotation);
         ent->index = i;
         ent->target = target;
-        t = effect_task_alloc(D_01B04400);
+        t = effect_task_alloc(reels_elem_ball_flight_task_underwater);
         t->arg.work = ent;
         effect_task_enqueue(t);
     }
@@ -56,7 +56,7 @@ void func_01B04620(void *a0)
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
-void func_01B047C0(EffectScript *a0)
+void reels_elem_wait_done(EffectScript *a0)
 {
     TrailGroup *subA = &D_01B0DCA8->subA;
     if (subA->count == subA->completed) {
@@ -65,7 +65,7 @@ void func_01B047C0(EffectScript *a0)
     }
 }
 
-void func_01B047F0(void)
+void reels_status_aura_start(void)
 {
     Scene9688 *g = D_01B0DCA8;
     P8PObj *it = &g->items[16];
