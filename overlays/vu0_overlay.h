@@ -1805,7 +1805,7 @@ static inline void ovl_put_env_corner(int corner, void *p, const void *dir)
  *   OVL_COPY_VEC_NR(dst, src)              dst = src, .set noreorder
  *   OVL_COPY_VEC_2_NR(dst, src, dst2, src2)
  *                                          dst = src, dst2 = src2
- *   OVL_MUL_FTOI0(dst, a, b)               dst = a * b as integers
+ *   OVL_MUL_FTOI0_DST_FIRST(dst, a, b)     dst = a * b as integers
  *   OVL_SCALE_XYZ_INPLACE_V0_A1(v, s)      OVL_SCALE_XYZ_INPLACE; the PS2 compiler keeps $v0 and $a1 free
  *   OVL_FACE_NORMAL_VF6(dst, a, b, c)      dst.xyz = (b - a) x (c - a)
  *   OVL_SET_128(a, b, i)                   a = b = (128, 128, 128, 128), i = the same as integers
@@ -1822,7 +1822,7 @@ static inline void ovl_put_env_corner(int corner, void *p, const void *dir)
     __asm__ volatile( \
         ".set noreorder\n\tlqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%3)\n\tsqc2 $vf31, 0(%0)\n\tsqc2 $vf30, 0(%2)\n\t.set reorder\n\t" \
         : : "r"(dst), "r"(src), "r"(dst2), "r"(src2) : "memory")
-#define OVL_MUL_FTOI0(dst, a, b) \
+#define OVL_MUL_FTOI0_DST_FIRST(dst, a, b) \
     __asm__ volatile( \
         "lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvmul.xyzw $vf31, $vf31, $vf30\n\tvftoi0.xyzw $vf31, $vf31\n\tsqc2 $vf31, 0(%0)\n\t" \
         : : "r"(dst), "r"(a), "r"(b) : "memory")
@@ -1856,7 +1856,7 @@ static inline void ovl_set_128(void *a, void *b, void *i)
 }
 #define OVL_COPY_VEC_NR(dst, src) vu0m_copy(dst, src)
 #define OVL_COPY_VEC_2_NR(dst, src, dst2, src2) (vu0m_copy(dst, src), vu0m_copy(dst2, src2))
-#define OVL_MUL_FTOI0(dst, a, b) vu0m_store(dst, vu0m_ftoiv(vu0m_mulv(vu0m_load(a), vu0m_load(b), 4), 0, 4))
+#define OVL_MUL_FTOI0_DST_FIRST(dst, a, b) vu0m_store(dst, vu0m_ftoiv(vu0m_mulv(vu0m_load(a), vu0m_load(b), 4), 0, 4))
 #define OVL_SCALE_XYZ_INPLACE_V0_A1(v, s) OVL_SCALE_XYZ_INPLACE(v, s)
 #define OVL_FACE_NORMAL_VF6(dst, a, b, c) \
     vu0m_store3(dst, vu0m_crossv(vu0m_subv(vu0m_load(b), vu0m_load(a), 3), vu0m_subv(vu0m_load(c), vu0m_load(a), 3)))

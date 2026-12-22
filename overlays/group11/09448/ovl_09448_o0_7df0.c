@@ -37,7 +37,7 @@ void EgoBgVal_visit(register EgoIter *it)
     col[2] = (int)((float)obj->originalColor[2] * obj->currentColor[2]);
     col[3] = (int)((float)obj->originalColor[3] * obj->currentColor[3]);
     yiSetBackColor(col);
-    OVL_MUL_FTOI0(col, obj->currentAmbient, obj->originalAmbient);
+    OVL_MUL_FTOI0_DST_FIRST(col, obj->currentAmbient, obj->originalAmbient);
     yiSetFogColor(col);
     if ((obj->flags & 2) != 0) {
         if (obj->currentColor[0] < obj->darkThreshold &&

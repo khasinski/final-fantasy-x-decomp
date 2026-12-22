@@ -934,7 +934,7 @@ again:
                 float *pos_v0;
                 float f25;
                 r2_4_1.p = a.center.position;
-                OVL_VEC3_SCALE_SPLIT_PAIR(r2_4_1, sum, inverse);
+                OVL_VEC3_SCALE_SPLIT_PAIR(r2_4_1.p, sum, inverse);
                 r_5_1.p = r[SLOT_RESULT];
                 pos_v0 = r2_4_1.p;
                 /* DEBT(ORDER): Keep pos_v0 live at this point. */
