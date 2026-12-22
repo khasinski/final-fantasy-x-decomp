@@ -516,7 +516,7 @@ int opd_heap_seg_size_sum(u8 *p)
     return total;
 }
 
-void op_heap_display_set_heap(int a, int b) {
+void op_heap_display_set_heap(sptr a, int b) {
     if (g_OpDebugMode != 0) {
         func_206C3B8(b);
         func_206C440(a, b);

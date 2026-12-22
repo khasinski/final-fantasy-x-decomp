@@ -110,7 +110,7 @@ void rcbgModelCreateMesh(S2Vt *o, s32 n, float size)
     rcbgModelSetScale(o, sc);
 }
 
-void rcbgModelCreateFromOMD(S2Vt *model, int v) {
+void rcbgModelCreateFromOMD(S2Vt *model, sptr v) {
     model->data = (void *)v;
 }
 

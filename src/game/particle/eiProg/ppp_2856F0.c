@@ -537,7 +537,7 @@ void pppRefract_BuildPackets(Req6630 *req)
         if (hdr[1] != 0) {
             break;
         }
-        hdr = (u8 *)(count * 0x14 + (u32)tri);
+        hdr = (u8 *)(count * 0x14 + (uptr)tri);
         if (count > 0) {
             do {
                 u16 i0 = *(u16 *)(tri + 0xC);

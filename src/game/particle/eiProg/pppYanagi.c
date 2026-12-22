@@ -26,7 +26,7 @@ void prcPacketDataClose(ParticleGifPacket *packet) {
     packet->cursor->ul64[1] = 0;
     (++packet->cursor)->ul128 = 0x70000000;
     packet->cursor++;
-    diff = (s32)packet->cursor - (s32)packet->base;
+    diff = (sptr)packet->cursor - (sptr)packet->base;
     if (packet->capacityBytes < diff) {
         func_002EF240(g_PrcAssertFailedFmt, g_PrcAssertPacketSizeInRange, g_PrcSrcFileName, 0x34);
     }
@@ -627,8 +627,8 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
         for (i = 0; i < shape->vc; i++) {
             /* DEBT(CAST): EE GCC needs the byte offset first in both vertex address additions. */
             u32 offset = i * sizeof(*src);
-            s = (T6_LtPt *)(offset + (u32)src);
-            d = (T6_LtPt *)(offset + (u32)work->vertices);
+            s = (T6_LtPt *)(offset + (uptr)src);
+            d = (T6_LtPt *)(offset + (uptr)work->vertices);
             d->x = s->x;
             d->y = s->y;
             d->z = s->z;
@@ -1326,7 +1326,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
                          : "r"(r0), "r"(v0)
                          : "memory");
     }
-    rcbgPSimCreateFromOMD(sim, (int)mdl, v0[0]);
+    rcbgPSimCreateFromOMD(sim, (sptr)mdl, v0[0]);
     n = key->anchorCount;
     if (n >= 5) {
         n = 4;
@@ -1442,7 +1442,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     YanagiSimulationWork *w;
     OmdH *mdl;
     OpMdDrawReq *draw;
-    u32 packetAddress;
+    uptr packetAddress;
     T6_LtPt *points;
     void *normals;
 
@@ -1501,7 +1501,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
         draw->viewMatrix = 0;
     }
     draw->specular = 0;
-    packetAddress = *(u32 *)&g_pppPacketPtr; /* DEBT(CAST): read the packet address as an EE word to retain the original load order */
+    packetAddress = *(uptr *)&g_pppPacketPtr; /* DEBT(CAST): read the packet address as an integer to retain the original load order */
     normals = base->normals;
     points = base->pts;
     draw->packet = (u8 *)packetAddress;

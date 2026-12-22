@@ -490,7 +490,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             VU0_KE_COPY_XYZW(&wk.prev, &wk.next);
-            VU0_KE_COPY_XYZW(&wk.next, (Vec4 *)((idx << 4) + (u32)pts)); /* DEBT(CAST): index-first sum */
+            VU0_KE_COPY_XYZW(&wk.next, (Vec4 *)((idx << 4) + (uptr)pts)); /* DEBT(CAST): index-first sum */
             VU0_KE_SUB_XYZW(&wk.diff, &wk.next, &wk.prev);
             rest -= seg;
             seg = VU0_KE_LENGTH_XYZ(&wk.diff);

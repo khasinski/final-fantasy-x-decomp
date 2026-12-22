@@ -1076,7 +1076,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         s->count1 = bp->activeTail;
         s->src0 = (u8 *)bp + bp->activeHead * sizeof(KeThVtx) + 0x10;
         /* DEBT(CAST): index product first, then the base (operand order of the original sum) */
-        s->src1 = (u8 *)(bp->headIdx * 0x30 + (u32)((u8 *)bp + bp->activeTail * 0x30)) + 0x10;
+        s->src1 = (u8 *)(bp->headIdx * 0x30 + (uptr)((u8 *)bp + bp->activeTail * 0x30)) + 0x10;
         s->count0 = bp->activeHead;
     }
     st->tagAt = st->pkt;
@@ -3149,7 +3149,7 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
         return;
     }
     res = g_PppCurrentHeapMgr;
-    directionGroup = (T6_LtGrp *)(ev->directionGroup * sizeof(T6_LtGrp) + (u32)res->grp); /* DEBT(CAST): preserve the EE add operand order for the direction group */
+    directionGroup = (T6_LtGrp *)(ev->directionGroup * sizeof(T6_LtGrp) + (uptr)res->grp); /* DEBT(CAST): preserve the EE add operand order for the direction group */
     nextPoint = SLOT_WORK(u16, base, ctx, 0);
     directionPoints = res->res[directionGroup->res].pts;
     positionGroup = &res->grp[ev->positionGroup];
