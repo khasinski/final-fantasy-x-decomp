@@ -31,7 +31,7 @@ typedef struct {
 
 extern s32 g_sym_0040;
 extern void *g_sym_0668;
-extern void *g_sym_0680;
+extern int g_sym_0680;
 extern u8 g_sym_0800[];
 extern u8 g_sym_0830[];
 extern u8 g_sym_0a78[];
@@ -45,8 +45,9 @@ extern void *g_sym_7b84;
 extern void fn_01b12740(void *);
 extern void fn_01b14e70(void *);
 
-#define BASE30(s, i)  ((Obj5008 *)((u32)((i) * 0x30) + (u32)(s)))
-#define BASE150(s, i) ((Obj5008 *)((u32)((i) * 0x150) + (u32)(s)))
+#define BASE30(s, i)  ((Obj5008 *)((i) * sizeof(VecNode5008) + (u8 *)(s)))
+#define BASE150(s, i) ((Obj5008 *)((i) * sizeof(MtxNode5008) + (u8 *)(s)))
+/* DEBT(ORDER): pointer addition flips addu v0,v0,s6 to addu v0,s6,v0 at 0x22c/0x310. */
 #define BASE100(s, i) ((Obj5008 *)((u32)((i) << 8) + (u32)(s)))
 
 typedef union {

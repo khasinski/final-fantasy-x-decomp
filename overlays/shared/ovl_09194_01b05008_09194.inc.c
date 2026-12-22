@@ -18,7 +18,7 @@ void SHARED_FN(TaskCtx5008 *s7) {
         s6->f2C98 += (1.0f / 30.0f);
         if (s6->f2C98 >= s6->f2C9C) {
             if (s6->f2C94 >= 5) {
-                func_001C5E90((int)g_sym_0680, -5, 0);
+                func_001C5E90(g_sym_0680, -5, 0);
             }
             if (s6->f460[s6->f2C94][3] > 0.0f) {
                 Obj5008 *b30;
