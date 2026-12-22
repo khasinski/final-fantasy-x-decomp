@@ -2,7 +2,7 @@
 
 extern EgoClass g_vtable_21d0; /* EgdBlur2 */
 
-void func_01B121D0(BlurNodeInit *message)
+void EgdBlur2_init(BlurNodeInit *message)
 {
     EgoNode *node = &message->object->node;
     EgoNode *parent = message->parent;

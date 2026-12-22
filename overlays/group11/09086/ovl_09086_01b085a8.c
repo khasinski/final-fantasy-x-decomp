@@ -28,7 +28,7 @@ extern u8 *D_01B00048;
 void *Sg_GetDBuffDC(s32 *p);
 void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
 
-void ovl_09086_01b085a8(Ovl09086Ctx_09086_01b085a8 *arg0) {
+void EgdBlur_visit(Ovl09086Ctx_09086_01b085a8 *arg0) {
     BlurPktParams p;
     s32 dbIdx;
     EgdBlur *node;

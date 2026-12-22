@@ -44,7 +44,7 @@ extern int MsEffectCameraGet(int, int, int);
 extern void MsBattleSpecialCameraPause(int);
 extern int MsCameraResetMove(s32, int);
 
-void func_01B110D8(CameraRange *a)
+void EgoCam_start_depth_ramp(CameraRange *a)
 {
     u8 *obj = a->object;
     if (a->mode < 2) {
@@ -59,7 +59,7 @@ void func_01B110D8(CameraRange *a)
     }
 }
 
-void func_01B11120(CameraFlag *a)
+void EgoCam_set_flag(CameraFlag *a)
 {
     u8 *obj = a->object;
     if (a->set != 0) {
@@ -69,7 +69,7 @@ void func_01B11120(CameraFlag *a)
     }
 }
 
-int func_01B11168(CameraInit *a)
+int EgoCam_init(CameraInit *a)
 {
     EgoCam *n = a->object;
     EgoCam *p = a->parent;

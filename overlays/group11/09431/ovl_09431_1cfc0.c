@@ -35,7 +35,7 @@ void ovl_09431_1cfc0(u8 *obj, void *source, void *target)
     msg[1] = D_01B00B08;
     msg[2] = source;
     msg[3] = 0;
-    func_01B20BC8(msg);
+    EgoThTgt_init(msg);
     *(float *)(obj + 0x3360) = 100.0f;
     *(float *)(obj + 0x3364) = 1.0f;
     *(float *)(obj + 0x3368) = 5.0f;

@@ -21,12 +21,12 @@ typedef struct {
 
 extern void EgoFlash_start_fade(ArgFCA8 *);
 
-void ovl_09653_01b0fca8(ArgFCA8 *a0) {
+void EgoFlash_start_fade_and_detach(ArgFCA8 *a0) {
     EgoFlash_start_fade(a0);
     a0->obj->f5C |= 1;
 }
 
-void ovl_09653_01b0fce0(ArgFCA8 *a0) {
+void EgoNode_push_front(ArgFCA8 *a0) {
     NodeFCA8 *v0 = a0->obj;
     NodeFCA8 *a1 = a0->child;
     a1->prev = v0;
@@ -37,7 +37,7 @@ void ovl_09653_01b0fce0(ArgFCA8 *a0) {
     a1->parent = v0;
 }
 
-void ovl_09653_01b0fd18(ArgFCA8 *a0) {
+void EgoNode_detach(ArgFCA8 *a0) {
     NodeFCA8 *n = a0->obj;
     NodeFCA8 *p = n->parent;
     if (p != 0) {

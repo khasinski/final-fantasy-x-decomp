@@ -2,7 +2,7 @@
 
 #include "../../camera_commands.h"
 
-void func_01B10D28(CameraVectorCommand *command)
+void EgoCam_set_target(CameraVectorCommand *command)
 {
     u8 *state = (u8 *)command->object + 0x20;
     const float *vector = command->vector;
@@ -14,7 +14,7 @@ void func_01B10D28(CameraVectorCommand *command)
                      : "memory");
 }
 
-void func_01B10D48(CameraVectorCommand *command)
+void EgoCam_set_target_goal(CameraVectorCommand *command)
 {
     u8 *state = (u8 *)command->object + 0x20;
     const float *vector = command->vector;
@@ -25,7 +25,7 @@ void func_01B10D48(CameraVectorCommand *command)
                      : "memory");
 }
 
-void func_01B10D68(CameraVectorCommand *command)
+void EgoCam_set_eye(CameraVectorCommand *command)
 {
     u8 *state = (u8 *)command->object + 0x20;
     const float *vector = command->vector;

@@ -40,14 +40,14 @@ extern float D_01B1B6E8;
 extern void func_01B0A880(void *, void *);
 extern void func_01B0ACA8(void *, void *);
 extern void func_01B0D3C0(GroupPositionInit *);
-extern void func_01B0DFF0(CameraTarget *);
-extern void func_01B0E010(CameraTarget *);
-extern void func_01B0E090(CameraValue *);
-extern void func_01B0E0A8(CameraValue *);
-extern void func_01B0E250(CameraAngle *);
-extern void func_01B0E2E0(CameraPosition *);
-extern void func_01B0E430(CameraRange *);
-extern void func_01B0E4C0(CameraInit *);
+extern void EgoCam_set_eye_src(CameraTarget *);
+extern void EgoCam_set_target_src(CameraTarget *);
+extern void EgoCam_set_target_damp(CameraValue *);
+extern void EgoCam_set_eye_damp(CameraValue *);
+extern void EgoCam_set_roll(CameraAngle *);
+extern void EgoCam_set_screen_offset(CameraPosition *);
+extern void EgoCam_start_depth_ramp(CameraRange *);
+extern void EgoCam_init(CameraInit *);
 extern void func_01B0E5D0(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B11078(void *);
@@ -227,7 +227,7 @@ static inline void initialize_camera(void *object, void *parent, float distance)
     message.parent = parent;
     message.distance = distance;
     message.object = object;
-    func_01B0E4C0(&message);
+    EgoCam_init(&message);
 }
 
 static inline void set_camera_value_64(void *object, float value)
@@ -235,28 +235,28 @@ static inline void set_camera_value_64(void *object, float value)
     CameraValue message;
     message.object = object;
     message.value = value;
-    func_01B0E090(&message);
+    EgoCam_set_target_damp(&message);
 }
 
 static inline void setCameraSource30(CameraTargetState *camera, void *target) {
     SceneCommand_09653 message;
     message.camera.object = camera;
     message.camera.target = target;
-    func_01B0DFF0(&message.camera);
+    EgoCam_set_eye_src(&message.camera);
 }
 
 static inline void setCameraSource50(CameraTargetState *camera, void *target) {
     SceneCommand_09653 message;
     message.camera.object = camera;
     message.camera.target = target;
-    func_01B0E010(&message.camera);
+    EgoCam_set_target_src(&message.camera);
 }
 
 static inline void camera_position(void *object, float *position) {
     CameraPosition m;
     m.position = position;
     m.object = object;
-    func_01B0E2E0(&m);
+    EgoCam_set_screen_offset(&m);
 }
 
 static inline void camera_range(void *object, float distance, float rate, u32 mode) {
@@ -265,14 +265,14 @@ static inline void camera_range(void *object, float distance, float rate, u32 mo
     m.distance = distance;
     m.rate = rate;
     m.mode = mode;
-    func_01B0E430(&m);
+    EgoCam_start_depth_ramp(&m);
 }
 
 static inline void camera_angle(void *object, s32 angle) {
     CameraAngle m;
     m.object = object;
     m.angle = angle;
-    func_01B0E250(&m);
+    EgoCam_set_roll(&m);
 }
 
 static inline void set_camera_value_60(void *object, float value)
@@ -280,7 +280,7 @@ static inline void set_camera_value_60(void *object, float value)
     CameraValue message;
     message.object = object;
     message.value = value;
-    func_01B0E0A8(&message);
+    EgoCam_set_eye_damp(&message);
 }
 
 void func_01B0B008(ArgB008 *s0)

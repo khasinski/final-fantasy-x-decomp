@@ -48,7 +48,7 @@ static inline void update_children(SNodeCtx *ctx)
     }
 }
 
-void func_01B11D58(SNodeCtx *a0)
+void EgoThTgt_visit(SNodeCtx *a0)
 {
     SNodeCtx c0;
     SNodeCtx c1;

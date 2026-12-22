@@ -11,7 +11,7 @@ extern unsigned char D_01B00B28[];
 extern unsigned char D_01B2E0A8[];
 extern void *D_01B2E0D4;
 extern void func_01B1EC60(void *);
-extern void func_01B20BC8(void *);
+extern void EgoThTgt_init(void *);
 extern void func_01B20C38(void *);
 extern void func_01B20D88(void *);
 extern void func_01B224C0(void *);

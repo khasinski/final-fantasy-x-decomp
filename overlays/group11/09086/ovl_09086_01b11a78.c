@@ -15,7 +15,7 @@ typedef struct {
 
 extern void func_01B11C40(Msg11A78 *);
 
-void func_01B11A78(register Msg11A78 *s0)
+void EgoAddIVec_visit(register Msg11A78 *s0)
 {
     func_01B11C40(s0);
     if (!(s0->flags & 1)) {

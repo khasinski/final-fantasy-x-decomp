@@ -90,17 +90,17 @@ typedef struct {
 extern int MsGetChrModelID(int);
 extern void func_01B0C710(void *, void *);
 extern void func_01B10380(void *);
-extern void func_01B10C40(void *);
-extern void func_01B10C60(void *);
-extern void func_01B10CE0(void *);
-extern void func_01B10CF8(void *);
-extern void func_01B10EA0(void *);
-extern void func_01B10F30(void *);
-extern void func_01B11080(void *);
-extern void func_01B11110(void *);
+extern void EgoCam_set_eye_src(void *);
+extern void EgoCam_set_target_src(void *);
+extern void EgoCam_set_target_damp(void *);
+extern void EgoCam_set_eye_damp(void *);
+extern void EgoCam_set_roll(void *);
+extern void EgoCam_set_screen_offset(void *);
+extern void EgoCam_start_depth_ramp(void *);
+extern void EgoCam_init(void *);
 extern void func_01B11220(void *);
 extern void func_01B11820(void *);
-extern void func_01B11F68(void *);
+extern void EgdBlur2_init(void *);
 extern void func_01B11FF0(void *);
 extern void func_01B125C0(void *);
 extern void func_01B12628(void *);
@@ -201,27 +201,27 @@ static __inline__ void p6_17c60(void *a0, void *a1, void *a2) {
 static __inline__ void p6_11110(void *a0, void *a1, float a2) {
     struct { void *a0; void *a1; float a2; } m;
     m.a1 = a1; m.a2 = a2; m.a0 = a0;
-    func_01B11110(&m);
+    EgoCam_init(&m);
 }
 static __inline__ void p6_10ce0(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;
     m.a0 = a0; m.a1 = a1;
-    func_01B10CE0(&m);
+    EgoCam_set_target_damp(&m);
 }
 static __inline__ void p6_10c40(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;
     m.a0 = a0; m.a1 = a1;
-    func_01B10C40(&m);
+    EgoCam_set_eye_src(&m);
 }
 static __inline__ void p6_10c60(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;
     m.a0 = a0; m.a1 = a1;
-    func_01B10C60(&m);
+    EgoCam_set_target_src(&m);
 }
 static __inline__ void p6_11f68(void *a0, void *a1, void *a2, void *a3) {
     struct { void *a0; void *a1; void *a2; void *a3; } m;
     m.a0 = a0; m.a1 = a1; m.a2 = a2; m.a3 = a3;
-    func_01B11F68(&m);
+    EgdBlur2_init(&m);
 }
 static __inline__ void p6_12628(void *a0, void *a1, float a2, float a3) {
     struct { void *a0; void *a1; float a2; float a3; } m;
@@ -231,19 +231,19 @@ static __inline__ void p6_12628(void *a0, void *a1, float a2, float a3) {
 static __inline__ void p6_10f30(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;
     m.a1 = a1; m.a0 = a0;
-    func_01B10F30(&m);
+    EgoCam_set_screen_offset(&m);
 }
 static __inline__ void p6_10f30_a0(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;
     m.a0 = a0; m.a1 = a1;
-    func_01B10F30(&m);
+    EgoCam_set_screen_offset(&m);
 }
 static __inline__ void p6_10f30_105(void *a0, float *a1, Obj9560 *p9590) {
     struct { void *a0; void *a1; } m;
     __asm__("" : "=m"(m.a0), "+m"(a1[1]), "+m"(a1[2])); /* DEBT(ORDER): Hold m.a0 store until after vec[1..2] stores while letting p7100 high/low hoist to Cycle 28-29. */
     m.a0 = a0; m.a1 = a1;
     p9590->w20 = 0;
-    func_01B10F30(&m);
+    EgoCam_set_screen_offset(&m);
 }
 static __inline__ void p6_410_seq(void *a0, void *vec) {
     struct { void *a0; union { void *p; float f; s32 w; } a1; s32 a2; s32 a3; } m;
@@ -251,35 +251,35 @@ static __inline__ void p6_410_seq(void *a0, void *vec) {
     register void *t1 __asm__("$5") = vec; /* DEBT(REG): Keep vec in $a1 so lui a1 (p7100) forces sw a1, 4(s0) before p9590->w20 instead of swapping $a1/$v0. */
     ((void **)mp)[1] = t1;
     m.a0 = a0;
-    func_01B10F30(mp);
+    EgoCam_set_screen_offset(mp);
     m.a0 = a0;
     ((float *)mp)[1] = 786.0f;
     m.a2 = 0;
     m.a3 = 0;
-    func_01B11080(mp);
+    EgoCam_start_depth_ramp(mp);
     m.a0 = a0;
     m.a1.w = 0;
-    func_01B10EA0(mp);
+    EgoCam_set_roll(mp);
 }
 static __inline__ void p6_10ea0(void *a0, s32 a1) {
     struct { void *a0; s32 a1; } m;
     m.a0 = a0; m.a1 = a1;
-    func_01B10EA0(&m);
+    EgoCam_set_roll(&m);
 }
 static __inline__ void p6_11080(void *a0, float a1, s32 a2, s32 a3) {
     struct { void *a0; float a1; s32 a2; s32 a3; } m;
     m.a0 = a0; m.a1 = a1; m.a2 = a2; m.a3 = a3;
-    func_01B11080(&m);
+    EgoCam_start_depth_ramp(&m);
 }
 static __inline__ void p6_10cf8_f(void *a0, float a1) {
     struct { void *a0; float a1; } m;
     m.a0 = a0; m.a1 = a1;
-    func_01B10CF8(&m);
+    EgoCam_set_eye_damp(&m);
 }
 static __inline__ void p6_10cf8_p(void *a0, void *a1) {
     struct { void *a0; void *a1; } m;
     m.a0 = a0; m.a1 = a1;
-    func_01B10CF8(&m);
+    EgoCam_set_eye_damp(&m);
 }
 static __inline__ void p6_125c0(void *a0) { void *m = a0; func_01B125C0(&m); }
 static __inline__ void p6_11ff0(void *a0) { void *m = a0; func_01B11FF0(&m); }

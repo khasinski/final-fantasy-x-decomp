@@ -9,7 +9,7 @@ extern void *D_01B181CC;
 extern void func_01B12238(void *);
 extern float MsGetChrWidth(s32);
 extern void func_01B127C8(void *);
-extern void func_01B0D430(void *);
+extern void EgoThTgt_init(void *);
 extern void func_01B0D730(void *);
 
 void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, s32 side, EgoVec *anchor, EgoStdMat *parent) {
@@ -103,7 +103,7 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
         args[1] = ring;
         args[2] = attachment;
         args[3] = 0;
-        func_01B0D430(args);
+        EgoThTgt_init(args);
 
         effect->shared.offset.y = 1.0f;
         effect->shared.offset.x = 100.0f;

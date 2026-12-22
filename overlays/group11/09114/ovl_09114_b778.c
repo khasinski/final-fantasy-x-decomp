@@ -145,25 +145,25 @@ extern u8 *MsGetBattleList(s32, s32 *);
 
 extern void func_01B10838(void *);
 extern void func_01B10C80(void *);
-extern void func_01B10CE8(CameraTarget *);
-extern void func_01B10D08(CameraTarget *);
-extern void func_01B10D28(CameraVectorCommand *);
-extern void func_01B10D48(CameraVectorCommand *);
-extern void func_01B10D68(CameraVectorCommand *);
-extern void func_01B10D88(CameraValue *);
-extern void func_01B10DA0(CameraValue *);
-extern void func_01B10DB8(CameraAngularAxes *);
-extern void func_01B10F48(CameraAngle *);
-extern void func_01B10F88(CameraPosition *);
-extern void func_01B10FB8(CameraLinearAxes *);
-extern void func_01B11078(CameraVectorBlend *);
-extern void func_01B110D8(CameraRange *);
-extern void func_01B11120(CameraFlag *);
-extern void func_01B11168(CameraInit *);
+extern void EgoCam_set_eye_src(CameraTarget *);
+extern void EgoCam_set_target_src(CameraTarget *);
+extern void EgoCam_set_target(CameraVectorCommand *);
+extern void EgoCam_set_target_goal(CameraVectorCommand *);
+extern void EgoCam_set_eye(CameraVectorCommand *);
+extern void EgoCam_set_eye_damp(CameraValue *);
+extern void EgoCam_set_target_damp(CameraValue *);
+extern void EgoCam_start_orbit(CameraAngularAxes *);
+extern void EgoCam_set_roll(CameraAngle *);
+extern void EgoCam_set_screen_offset(CameraPosition *);
+extern void EgoCam_start_screen_offset(CameraLinearAxes *);
+extern void EgoCam_start_eye_ramp(CameraVectorBlend *);
+extern void EgoCam_start_depth_ramp(CameraRange *);
+extern void EgoCam_set_flag(CameraFlag *);
+extern void EgoCam_init(CameraInit *);
 extern void func_01B11278(void *);
-extern void func_01B11280(void *);
+extern void EgoCam_visit(void *);
 extern void func_01B11878(void *);
-extern void func_01B121D0(BlurNodeInit *);
+extern void EgdBlur2_init(BlurNodeInit *);
 extern void func_01B12890(ColorAndScalarFade *);
 extern void EgoFlash_start_fade_and_detach(ColorTransitionMessage *);
 extern void func_01B136B8(CharacterVectorOutput *);
@@ -340,17 +340,17 @@ void ovl_09114_b778(ArgB778 *update)
             message->parent = &D_01B00F90;
             message->distance = 700.0f;
             message->object = &D_01B043B0;
-            func_01B11168(message);
+            EgoCam_init(message);
         }
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             work.withVector.command.cameraValue.object = &D_01B043B0;
             work.withVector.command.cameraValue.value = 0.0f;
-            func_01B10DA0(message);
+            EgoCam_set_target_damp(message);
         }
         work.withVector.command.target.target = &D_01B04C80[2];
         work.withVector.command.target.object = &D_01B043B0;
-        func_01B10CE8(&work.withVector.command.target);
+        EgoCam_set_eye_src(&work.withVector.command.target);
         work.withVector.vector[1] = -16.0f;
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
@@ -360,7 +360,7 @@ void ovl_09114_b778(ArgB778 *update)
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = work.withVector.vector;
             message->object = &D_01B043B0;
-            func_01B10D28(message);
+            EgoCam_set_target(message);
         }
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
@@ -369,7 +369,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->object = &D_01B043B0;
             work.withVector.vector[1] = 0.0f;
             work.withVector.vector[2] = 0.0f;
-            func_01B10F88(message);
+            EgoCam_set_screen_offset(message);
         }
         if (MsGetBattleScene() != 0x02370000) {
             list = MsGetBattleList(0x10, &cntA4);
@@ -392,13 +392,13 @@ void ovl_09114_b778(ArgB778 *update)
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = vec40;
             work.withVector.command.vectorCommand.object = p43b0;
-            func_01B10D48(&work.withVector.command.vectorCommand);
+            EgoCam_set_target_goal(&work.withVector.command.vectorCommand);
         }
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             message->object = p43b0;
             message->value = 0.985f;
-            func_01B10DA0(message);
+            EgoCam_set_target_damp(message);
         }
         {
             SceneCommand *message = &work.withVector.command;
@@ -415,7 +415,7 @@ void ovl_09114_b778(ArgB778 *update)
             work.withVector.command.flags.p0 = &D_01B043B0;
             work.withVector.command.flags.b5 = flag;
         }
-        func_01B11280(&work.withVector.command);
+        EgoCam_visit(&work.withVector.command);
         controller->stateFrames = 0;
         controller->state++;
         break;
@@ -469,11 +469,11 @@ void ovl_09114_b778(ArgB778 *update)
                 CameraVectorCommand *message = &work.withVector.command.vectorCommand;
                 message->vector = vec40;
                 message->object = p43b0;
-                func_01B10D48(message);
+                EgoCam_set_target_goal(message);
             }
             work.withVector.command.cameraValue.value = 0.0f;
             work.withVector.command.cameraValue.object = p43b0;
-            func_01B10DA0(&work.withVector.command.cameraValue);
+            EgoCam_set_target_damp(&work.withVector.command.cameraValue);
             controller->state = 200;
         }
         break;
@@ -518,7 +518,7 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->translation[0] = 0.0f;
         p4d70->translation[2] = 120.0f;
         work.withVector.command.target.object = p43b0;
-        func_01B10D08(&work.withVector.command.target);
+        EgoCam_set_target_src(&work.withVector.command.target);
         {
             CameraAngularAxes *axes = &sceneCommand->angularAxes;
             axes->angles = vec60;
@@ -531,7 +531,7 @@ void ovl_09114_b778(ArgB778 *update)
             axes->object = p43b0;
             axes->rates = vec40;
             ((CameraAngularAxes *)&work.withVector.command)->mode = 0;
-            func_01B10DB8(axes);
+            EgoCam_start_orbit(axes);
         }
         vec40[0] = 160.0f;
         vec40[1] = 0.0f;
@@ -543,7 +543,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->values = vec40;
             message->rates = vec50;
             ((CameraLinearAxes *)&work.withVector.command)->mode = 0;
-            func_01B10FB8(message);
+            EgoCam_start_screen_offset(message);
         }
         controller->f1C = 3.0f;
         controller->state++;
@@ -575,7 +575,7 @@ void ovl_09114_b778(ArgB778 *update)
         sceneCommand->blur.parent = D_01B00FB0;
         sceneCommand->blur.position = &D_01B00CA0;
         sceneCommand->blur.transform = &D_01B00D30;
-        func_01B121D0(&sceneCommand->blur);
+        EgdBlur2_init(&sceneCommand->blur);
         p4330->fade.currentColor[2] = 128.0f;
         p4330->fade.currentColor[1] = 128.0f;
         p4330->fade.currentColor[0] = 128.0f;
@@ -611,7 +611,7 @@ void ovl_09114_b778(ArgB778 *update)
                 axes->rates = vec50;
                 axes->values = vec40;
                 ((CameraLinearAxes *)&work.withVector.command)->mode = 0;
-                func_01B10FB8(axes);
+                EgoCam_start_screen_offset(axes);
             }
             vec60[2] = 0x2000;
             vec40[2] = 0.025f;
@@ -629,11 +629,11 @@ void ovl_09114_b778(ArgB778 *update)
                 vec60[1] = 0;
                 vec40[1] = 0.0f;
                 message->object = p43b0;
-                func_01B10DB8(message);
+                EgoCam_start_orbit(message);
             }
             work.withVector.command.cameraValue.value = 0.0f;
             work.withVector.command.cameraValue.object = p43b0;
-            func_01B10DA0(&work.withVector.command.cameraValue);
+            EgoCam_set_target_damp(&work.withVector.command.cameraValue);
             controller->state++;
         }
         break;
@@ -695,14 +695,14 @@ void ovl_09114_b778(ArgB778 *update)
             D_01B04280.b1C = 0;
             message->object = p43b0;
             message->set = 1;
-            func_01B11120(message);
+            EgoCam_set_flag(message);
         }
         {
             CameraFlag *message = &work.withVector.command.flag;
             message->shift = 1;
             message->object = p43b0;
             work.withVector.command.flag.set = 0;
-            func_01B11120(message);
+            EgoCam_set_flag(message);
         }
         p43b0->flags = (s32)p43b0->flags & ~8;
         vec40[0] = 30.0f;
@@ -713,16 +713,16 @@ void ovl_09114_b778(ArgB778 *update)
         sceVu0AddVector(vec40, &D_01B04C80[0].node.v, vec40);
         work.withVector.command.vectorCommand.object = p43b0;
         sceneCommand->vectorCommand.vector = vec40;
-        func_01B10D48(&work.withVector.command.vectorCommand);
+        EgoCam_set_target_goal(&work.withVector.command.vectorCommand);
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
-        func_01B10DA0(&work.withVector.command.cameraValue);
+        EgoCam_set_target_damp(&work.withVector.command.cameraValue);
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = 0;
-        func_01B10D08(&work.withVector.command.target);
+        EgoCam_set_target_src(&work.withVector.command.target);
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = 0;
-        func_01B10CE8(&work.withVector.command.target);
+        EgoCam_set_eye_src(&work.withVector.command.target);
         vec40[0] = 0.0f;
         vec40[1] = 2.5f;
         vec40[2] = 0.0f;
@@ -731,7 +731,7 @@ void ovl_09114_b778(ArgB778 *update)
         sceVu0AddVector(vec40, &baseNode->node.v, vec40);
         work.withVector.command.vectorCommand.object = p43b0;
         sceneCommand->vectorCommand.vector = vec40;
-        func_01B10D68(&work.withVector.command.vectorCommand);
+        EgoCam_set_eye(&work.withVector.command.vectorCommand);
         vec40[0] = 60.0f;
         vec40[1] = -10.0f;
         vec40[2] = 0.0f;
@@ -739,7 +739,7 @@ void ovl_09114_b778(ArgB778 *update)
             CameraPosition *message = &work.withVector.command.cameraPosition;
             message->object = p43b0;
             message->position = vec40;
-            func_01B10F88(message);
+            EgoCam_set_screen_offset(message);
         }
         controller->state++;
         break;
@@ -759,13 +759,13 @@ void ovl_09114_b778(ArgB778 *update)
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             work.withVector.command.vectorCommand.object = p43b0;
             message->vector = vec40;
-            func_01B10D48(&work.withVector.command.vectorCommand);
+            EgoCam_set_target_goal(&work.withVector.command.vectorCommand);
         }
         {
             CameraValue *message = &work.withVector.command.cameraValue;
             message->object = p43b0;
             message->value = 0.95f;
-            func_01B10DA0(message);
+            EgoCam_set_target_damp(message);
         }
         {
             CameraRange *message = &work.withVector.command.range;
@@ -773,7 +773,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->distance = 400.0f;
             message->rate = 0.95f;
             work.withVector.command.range.mode = 0;
-            func_01B110D8(message);
+            EgoCam_start_depth_ramp(message);
         }
         controller->state++;
         break;
@@ -800,7 +800,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->vector = vec40;
             message->rate = 0.01f;
             message->object = p43b0;
-            func_01B11078(message);
+            EgoCam_start_eye_ramp(message);
         }
         p5060->vector[0] = 0.0f;
         p5b40->state = 3;
@@ -815,10 +815,10 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->translation[1] = 0.0f;
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
-        func_01B10DA0(&work.withVector.command.cameraValue);
+        EgoCam_set_target_damp(&work.withVector.command.cameraValue);
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = p4d70;
-        func_01B10D08(&work.withVector.command.target);
+        EgoCam_set_target_src(&work.withVector.command.target);
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
             message->position = vec40;
@@ -826,7 +826,7 @@ void ovl_09114_b778(ArgB778 *update)
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
             message->object = p43b0;
-            func_01B10F88(message);
+            EgoCam_set_screen_offset(message);
         }
         controller->f1C = -100.0f;
         controller->state++;
@@ -842,7 +842,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->object = p43b0;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
-            func_01B10F88(message);
+            EgoCam_set_screen_offset(message);
         }
         controller->f1C = (controller->f1C + 3.0f) - 1.0f;
         p4d70->translation[2] -= 0.45f;
@@ -855,27 +855,27 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.flag.shift = 0;
         work.withVector.command.flag.object = p43b0;
         sceneCommand->flag.set = 1;
-        func_01B11120(&work.withVector.command.flag);
+        EgoCam_set_flag(&work.withVector.command.flag);
         {
             CameraFlag *message = &work.withVector.command.flag;
             message->shift = 1;
             message->object = p43b0;
             work.withVector.command.flag.set = 0;
-            func_01B11120(message);
+            EgoCam_set_flag(message);
         }
         p43b0->flags = (s32)p43b0->flags & ~8;
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = 0;
-        func_01B10CE8(&work.withVector.command.target);
+        EgoCam_set_eye_src(&work.withVector.command.target);
         sceVu0ApplyMatrix(vec40, p5600->matrix, t18);
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
-        func_01B10D88(&work.withVector.command.cameraValue);
+        EgoCam_set_eye_damp(&work.withVector.command.cameraValue);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->object = p43b0;
             message->vector = vec40;
-            func_01B10D68(message);
+            EgoCam_set_eye(message);
         }
         sceVu0CopyVector(p5060->vector, t18);
         p51e0->angles[0] = 0;
@@ -889,11 +889,11 @@ void ovl_09114_b778(ArgB778 *update)
             CameraValue *message = &work.withVector.command.cameraValue;
             message->object = p43b0;
             work.withVector.command.cameraValue.value = 0.0f;
-            func_01B10DA0(message);
+            EgoCam_set_target_damp(message);
         }
         work.withVector.command.target.target = p4d70;
         work.withVector.command.target.object = p43b0;
-        func_01B10D08(&work.withVector.command.target);
+        EgoCam_set_target_src(&work.withVector.command.target);
         {
             CameraPosition *message = &work.withVector.command.cameraPosition;
             message->object = p43b0;
@@ -901,7 +901,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->position = vec40;
             vec40[1] = 0.0f;
             vec40[2] = 0.0f;
-            func_01B10F88(message);
+            EgoCam_set_screen_offset(message);
         }
         controller->f1C = 0.05f;
         controller->stateFrames = 0;
@@ -944,7 +944,7 @@ void ovl_09114_b778(ArgB778 *update)
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = vec40;
             message->object = p43b0;
-            func_01B10D68(message);
+            EgoCam_set_eye(message);
         }
         break;
     }
@@ -976,7 +976,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->object = p43b0;
             message->rate = 0.01f;
             message->vector = vec40;
-            func_01B11078(message);
+            EgoCam_start_eye_ramp(message);
         }
         p5060->vector[0] = -7.0f;
         p5060->vector[1] = -10.0f;
@@ -990,10 +990,10 @@ void ovl_09114_b778(ArgB778 *update)
         p4d70->translation[1] = 0.0f;
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
-        func_01B10DA0(&work.withVector.command.cameraValue);
+        EgoCam_set_target_damp(&work.withVector.command.cameraValue);
         work.withVector.command.target.target = p4d70;
         work.withVector.command.target.object = p43b0;
-        func_01B10D08(&work.withVector.command.target);
+        EgoCam_set_target_src(&work.withVector.command.target);
         {
             CameraLinearAxes *message = &work.withVector.command.linearAxes;
             message->values = vec40;
@@ -1004,7 +1004,7 @@ void ovl_09114_b778(ArgB778 *update)
             vec50[1] = 0.0f;
             message->object = p43b0;
             work.withVector.command.linearAxes.mode = 0;
-            func_01B10FB8(message);
+            EgoCam_start_screen_offset(message);
         }
         {
             CameraRange *message = &work.withVector.command.range;
@@ -1012,7 +1012,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->distance = 400.0f;
             work.withVector.command.range.rate = 0.0f;
             work.withVector.command.range.mode = 0;
-            func_01B110D8(message);
+            EgoCam_start_depth_ramp(message);
         }
         controller->stateFrames = 0;
         controller->state++;
@@ -1032,7 +1032,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->vector = vec40;
                 message->rate = 0.01f;
                 message->object = p43b0;
-                func_01B11078(message);
+                EgoCam_start_eye_ramp(message);
             }
             {
                 CameraRange *message = &work.withVector.command.range;
@@ -1050,13 +1050,13 @@ void ovl_09114_b778(ArgB778 *update)
                 message->object = p43b0;
                 work.withVector.command.range.rate = 0.0f;
                 work.withVector.command.range.mode = 0;
-                func_01B110D8(message);
+                EgoCam_start_depth_ramp(message);
             }
             {
                 CameraAngle *message = &work.withVector.command.cameraAngle;
                 message->object = p43b0;
                 message->angle = -0x800;
-                func_01B10F48(message);
+                EgoCam_set_roll(message);
             }
             p4330->fade.targetColor[3] = 80.0f;
             p4330->fade.targetScalar = 0.95f;
@@ -1092,7 +1092,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->object = p43b0;
                 message->vector = vec40;
                 message->rate = 1.0f;
-                func_01B11078(message);
+                EgoCam_start_eye_ramp(message);
             }
             controller->state++;
         }
@@ -1111,7 +1111,7 @@ void ovl_09114_b778(ArgB778 *update)
                 message->object = p43b0;
                 message->vector = vec40;
                 message->rate = 0.4f;
-                func_01B11078(message);
+                EgoCam_start_eye_ramp(message);
             }
             {
                 ColorAndScalarFade *message = &work.withVector.command.fade;

@@ -105,7 +105,7 @@ again:
                 msg[0] = (i * stride80 + (u8 *)obj) + 0x6C10;
                 msg[2] = tpos;
             }
-            func_01B20BC8(m);
+            EgoThTgt_init(m);
 
             __asm__("" : "+r"(stride80)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             p80 = i * stride80 + (u8 *)obj;
