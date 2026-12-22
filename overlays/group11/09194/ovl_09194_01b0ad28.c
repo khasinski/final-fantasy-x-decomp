@@ -1,10 +1,12 @@
 #include "ffx/model_work.h"
 #include "common.h"
 
+struct Chr;
+
 typedef struct SubAd28 {
     u8 pad0[0x54];
     void *f54;
-    s32 f58;
+    struct Chr *f58;
 } SubAd28;
 
 typedef struct NodeAd28 {
@@ -118,7 +120,7 @@ void ovl_09194_01b0ad28(ArgAd28 *a0) {
     case 0x1088:
     case 0x1089:
     case 0x108C:
-        op_mdc_all_make_delhide(n->f100, (struct Chr *)n->fF4->f58, 0, 0);
+        op_mdc_all_make_delhide(n->f100, n->fF4->f58, 0, 0);
         break;
     default:
         n->f100 = 0;
