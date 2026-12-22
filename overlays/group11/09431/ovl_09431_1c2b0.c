@@ -57,7 +57,8 @@ void ovl_09431_1c2b0(Event *ctx)
     int random;
     int useWeights;
     int side;
-    register u32 tmp_v0 __asm__("$2");
+    /* DEBT(TYPE): pinned $2 holds Resources* / u8* in case 0 and bitmask u32 in case 10000. */
+    register union { Resources *res; u8 *p; u32 u; } tmp_v0 __asm__("$2");
     int angle;
     int doubled;
     void *particle;
@@ -74,14 +75,14 @@ again:
 
         if (obj->wait > 0)
             break;
-        tmp_v0 = (u32)EFFECT_RESOURCES;
-        value = ((Resources *)tmp_v0)->handle;
+        tmp_v0.res = EFFECT_RESOURCES;
+        value = tmp_v0.res->handle;
         style = D_01B00B08;
-        tmp_v0 = (u32)D_01B008E0;
+        tmp_v0.p = D_01B008E0;
         type = D_01B00850;
         args = msg;
         args[1] = style;
-        args[2] = (u8 *)tmp_v0;
+        args[2] = tmp_v0.p;
         args[3] = type;
         control = obj->controller;
         msg[4] = value;
@@ -149,9 +150,9 @@ again:
         cursor = (u8 *)&obj->slots[0].state;
         for (i = 15; i >= 0; i--) {
             int word;
-            tmp_v0 = side & 0x2000;
+            tmp_v0.u = side & 0x2000;
             word = *(u32 *)cursor;
-            side = (int)tmp_v0 & word;
+            side = (int)tmp_v0.u & word;
             cursor += sizeof(obj->slots[0]);
         }
     }
