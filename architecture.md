@@ -8,13 +8,13 @@ Dobrym przykładem są kontenery `09117` i `09201`. W całym rozpoznanym przedzi
 
 W 116 overlayach zachowały się **2323 deskryptory z 75 różnymi nazwami typów**. Wszystkie 4414 wskaźników metod trafiają w początki funkcji rozpoznane przez narzędzia projektu. Dla każdej nazwy liczba metod i nazwa powiązanego typu są spójne między kontenerami.
 
-W `09047` [EgoClass](overlays/ego.h) opisuje 16-bajtową nazwę, liczbę metod pod `+0x10`, wskaźnik `base` pod `+0x14` i tablicę metod od `+0x18` na EE. Typy zachowują szerokość wskaźników platformy. [P6NodeVt](overlays/p6_node.h) pozostaje widokiem zgodności dla kodu poza tym przykładem.
+[EgoClass](overlays/ego.h) opisuje 16-bajtową nazwę, liczbę metod pod `+0x10`, wskaźnik `base` pod `+0x14` i tablicę metod od `+0x18` na EE. Typy zachowują szerokość wskaźników platformy. [EgoNode](overlays/p6_node.h) i `EgoListItm` mają na początku wskaźnik `klass`. Przy wywołaniu metody o sygnaturze decyduje rodzina obiektu.
 
-Dzięki temu można powiązać wywołania w C z nazwami zachowanymi na płycie.
+[Tabela klas, metod i funkcji C](docs/ego-methods.tsv) zawiera 247 powiązań dla wszystkich 4414 wskaźników. Kolumna `images` wskazuje obrazy korzystające z danej implementacji. Adres w `reference_address` dotyczy obrazu z `reference_image`. Nazwy klas pochodzą z danych gry, a nazwy metod opisują zaobserwowane zachowanie. `EgoBs` nie ma metod.
 
 - W `09047` [inicjalizator grupy](overlays/group11/09047/ovl_09047_p6_32c0.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/group11/09047/ovl_09047_p6_33d8.c).
 - W tym samym kontenerze [konstruktor zadania](overlays/group11/09047/ovl_09047_task2.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/group11/09047/ovl_09047_link.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/group11/09047/ovl_09047_task.c) sprawdza flagi zadania i wywołuje jego funkcję.
-- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115/ovl_09115_72d0.c). Nazwa typu pozwala połączyć tę funkcję z rodziną obiektów `EgoRing`.
+- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115/ovl_09115_72d0.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433/ovl_09433_attached_particles.c) odczytuje pozycję stawu postaci.
 
 ### Hipoteza o hierarchii typów
 
@@ -87,7 +87,7 @@ W `09237` kamera znajduje się za OEF2, a w `09047` przed nim. Użycie `+0x1C` j
 
 ## Proponowana kolejność rekonstrukcji
 
-1. **Ego.** Wprowadzić typ deskryptora i osobne sygnatury metod dla węzłów i zadań. Sprawdzić offsety EE oraz zgodność bajtową wszystkich 116 obrazów.
+1. **Ego.** Wszystkie 116 obrazów korzysta ze wspólnego opisu deskryptora. Węzły i zadania mają osobne sygnatury metod. Asercje układu obowiązują na EE.
 2. **Interfejs overlayów.** Rozdzielić wspólny nagłówek od rozszerzeń. Dodać do grafu wywołań adresy funkcji instalowane po starcie.
 3. **Opus.** Porównać programy `09117` i `09201`. Na tej parze sprawdzić, które różnice scen da się wyjaśnić samymi danymi.
 4. **Interpreter 53 operacji.** Opisać argumenty każdej operacji i zbudować deasembler. Sprawdzić go na obu wariantach pętli.

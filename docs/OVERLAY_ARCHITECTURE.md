@@ -118,9 +118,33 @@ queue is empty and the second root has no children.
 The first pointer of an Ego object identifies an [EgoClass](../overlays/ego.h).
 On EE the 16-byte name is followed by the method count at +0x10, a link
 at +0x14 and a variable-length array of method pointers at +0x18.
-Across 2,323 records, **75
-distinct names** each have a consistent link target by name and method
-count. All 4,414 method pointers land on mapped function starts.
+Across 2,323 records, **75 distinct names** each have a consistent link
+target by name and method count. All 4,414 method pointers land on mapped
+function starts.
+
+The [Ego method index](ego-methods.tsv) groups these pointers into 247
+distinct mappings from class and slot to C function and source file.
+Filter `images` by the five-digit image number to select a placement.
+`reference_address` is the EE target in `reference_image`. The same C
+function can have other addresses in the other images. `EgoBs` has no
+methods, so the index covers the other 74 names.
+
+To check a row, read the zero-based slot from the descriptor at
+`+0x18 + 4 * slot` in the reference image. Find the unit in the verifier
+manifest whose source and layout cover the target. Subtract that layout's
+`text_start` from the target and look up the resulting offset among the
+compiled object's text symbols with `mipsel-linux-gnu-nm -n`. The index
+records the immediate target, including forwarding functions and stubs.
+For overlapping matches it uses the source selected by the indexer.
+
+The class names come from the image. Method roles are descriptive.
+Slot zero stays class-specific. For node visits the [full packet](../overlays/p6_node.h)
+and [short packet](../overlays/p6_short_visit.h) share the current node,
+completion byte and mark at offsets 0, 4 and 5 on EE. They occupy 16 and
+8 bytes respectively. Scene-specific views can extend a common prefix.
+For example, the [09194 ring](../overlays/group11/09194/ovl_09194_01b07f40.c)
+places storage at +0x1C, while the [09114 ring](../overlays/p6_attach.h)
+places capacity and stride there and storage at +0x20.
 
 The links suggest a class hierarchy. `EgoCtrl` links to `EgoNode`, which
 links to `EgoBs2`. `EgoStdMat` links through `EgoMat` to `EgoCtrl`.
@@ -143,7 +167,14 @@ own +0x1C. Preserve this exception. No named base is established there.
   is only an `EgoListItm` and the loop skips it before dispatching `run`.
 * In 09115 the second method of `EgoAncBld` resolves to the
   [sprite emitter](../overlays/group11/09115/ovl_09115_72d0.c).
-  Its chain runs through `EgoRing` and `EgoTbl` to `EgoCtrl`.
+  Its chain runs through `EgoRing` and `EgoTbl` to `EgoCtrl`. Each of the five
+  images containing this class has a different visit target. In 09433
+  [the emitter](../overlays/group11/09433/ovl_09433_attached_particles.c)
+  follows a joint on an attached character.
+* In 09317 the [scene initializer](../overlays/group11/09317/ovl_09317_39e0.c)
+  sets the same object as the task and callback context, then enqueues
+  its link. The [callback](../overlays/group11/09317/ovl_09317_32e0.c)
+  reads state at +0x18 and passes the link to the shared unlink routine.
 
 These links provide names and structural evidence. They do not prove C++
 inheritance, runtime parent lookup or one universal method signature.
@@ -193,9 +224,7 @@ ever reaches that path requires a runtime trace. In 09237 camera data
 follows OEF2, while in 09047 it precedes it. Treating +0x1C as a universal
 start of resources loses earlier blocks.
 
-Start reconstruction with a typed Ego descriptor and branch-specific
-accessors for methods 1 and 2. Check EE offsets and reverify all 116 images.
-Next, expose the post-load callbacks and VM tables in the call graph. For
+The next step is to expose the post-load callbacks and VM tables in the call graph. For
 Opus, compare the entry programs of 09117 and 09201 before naming more
 scene functions. Keep the existing source placements until a reconstructed
 table can reproduce its original data bytes as well as the matched code.
