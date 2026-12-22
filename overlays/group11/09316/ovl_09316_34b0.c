@@ -14,16 +14,16 @@ struct Node34C8 {
     u16 child_cnt;       /* 0x18 */
     u8 flag1A;           /* 0x1A */
     u8 flag1B;           /* 0x1B */
-    int p1C;             /* 0x1C */
-    void *f20;           /* 0x20 */
+    void *p1C;           /* 0x1C */
+    int f20;             /* 0x20 */
     int flags;           /* 0x24 */
 };
 
 typedef struct CtorArg34C8 {
     Node34C8 *self;
     Node34C8 *parent;
-    int p1C;
-    void *f20;
+    void *p1C;
+    int f20;
 } CtorArg34C8;
 
 typedef struct UpdArg3540 {
@@ -101,11 +101,11 @@ void func_01B03540(UpdArg3540 *a0)
 
     if (a0->f4 & 1) {
         Node34C8 *o = a0->obj;
-        func_00103788((int)o->f20);
+        func_00103788(o->f20);
         if (o->flags & 1) {
-            m0 = (void *)o->p1C;
+            m0 = o->p1C;
             func_01B03448(&m0);
-            m1 = (void *)o->p1C;
+            m1 = o->p1C;
             func_01B03308(&m1);
             m2 = o;
             func_01B03668(&m2);
