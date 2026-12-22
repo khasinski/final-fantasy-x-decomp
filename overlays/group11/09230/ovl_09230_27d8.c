@@ -37,7 +37,7 @@ typedef struct
   u8 pad00[0x14C];
   u8 enabled;
   u8 pad14D[3];
-  s32 w150;
+  void *w150;
   s32 w154;
   u8 pad158[0x9C];
   s32 w1F4;
@@ -109,7 +109,7 @@ extern Inst27D8 D_01B01E40;
 extern Inst27D8 D_01B01F40;
 extern u8 D_01B106A0[];
 extern void *D_01B106CC;
-extern void func_00108290(s32);
+extern void func_00108290(void *);
 extern void func_001CE2F0(s32, s32);
 extern void func_01B03580(Pkt27D8 *);
 extern void func_01B03AE0(Pkt27D8 *);
@@ -138,11 +138,11 @@ void func_01B027D8(Ctx27D8 *ctx)
 {
     register void *r2_18_1 __asm__("$18");
     register u8 *p_1000 __asm__("$20");
-    register s32 r_2_1 __asm__("$2");
+    register sptr r_2_1 __asm__("$2");
     register u8 *v1_hi __asm__("$3");
-    register u32 r_a0 __asm__("$4");
-    register u32 r_a1 __asm__("$5");
-    register u32 r_a2 __asm__("$6");
+    register uptr r_a0 __asm__("$4");
+    register uptr r_a1 __asm__("$5");
+    register uptr r_a2 __asm__("$6");
     register void *r_s1 __asm__("$17");
     register void *r_s5 __asm__("$21");
   Pkt27D8 p;
@@ -278,7 +278,7 @@ void func_01B027D8(Ctx27D8 *ctx)
           p.w[5].i = r_2_1;
           v1_hi = D_01B009F8_11;
           p.w[1].p = v1_hi;
-          r_2_1 = (s32) D_01B018E0;
+          r_2_1 = (sptr) D_01B018E0;
           p.w[2].p = (void *) r_2_1;
           v1_hi = D_01B106A0_11;
           p.w[4].p = v1_hi;
@@ -327,7 +327,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       func_01B03580(&p);
       {
         s32 id = D_01B005F8;
-        s32 r;
+        void *r;
         asm("");
         p_1290->w30 = 0x1555;
         r = func_001B4E58(id);
@@ -335,7 +335,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p.w[1].p = p_9d8;
         p.w[2].p = p_11c0;
         p.w[4].p = D_01B00750;
-        *((volatile s32 *) (&p.w[5].i)) = r;
+        *((void * volatile *) (&p.w[5].p)) = r;
         p.w[3].p = p_1290;
         p.w[6].i = 0x63;
         p.w[7].i = 0;
@@ -366,11 +366,11 @@ void func_01B027D8(Ctx27D8 *ctx)
         func_01B0B330(&p);
       }
       {
-        r_a0 = (u32) &p;
-        r_2_1 = (s32) D_01B106CC;
+        r_a0 = (uptr) &p;
+        r_2_1 = (sptr) D_01B106CC;
         v1_hi = (u8 *) &D_01B01E40;
         p.w[2].p = p_1390;
-        p.w[3].i = r_2_1;
+        p.w[3].p = (void *) r_2_1;
         p.w[0].p = v1_hi;
         __asm__("");
         p.w[4].p = D_01B106A0;
@@ -382,10 +382,10 @@ void func_01B027D8(Ctx27D8 *ctx)
       }
       {
         u8 *s0_a18_loc = D_01B00A18;
-        v1_hi = (u8 *) D_01B005F0;
-        r_2_1 = (s32) D_01B018E0_b;
+        s32 v1_5f0 = D_01B005F0;
+        r_2_1 = (sptr) D_01B018E0_b;
         p.w[1].p = p_9d8;
-        p.w[4].p = v1_hi;
+        p.w[4].i = v1_5f0;
         {
           Pkt27D8 *a0r = &p;
           v1_hi = (u8 *) 2;
@@ -419,7 +419,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       {
         float f20_1;
         s32 id;
-        s32 r;
+        void *r;
         v1_hi = OVL_HI;
         p_ac0 = OVL_HI;
         asm("" : "+r"(p_ac0) : "r"(v1_hi));
@@ -450,7 +450,7 @@ void func_01B027D8(Ctx27D8 *ctx)
           p_9d8 = D_01B009D8;
           v1_99 = 0x63;
           asm("" :  : "r"(p_9d8)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-          *((s32 *) (&p.w[2].i)) = r;
+          *((void **) (&p.w[2].p)) = r;
           {
             Pkt27D8 *a0r = &p;
             *((s32 *) (&p.w[3].i)) = v1_99;
@@ -499,7 +499,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         {
           void *a3_cc = D_01B106CC;
           void *v1_9f8 = OVL_HI;
-          r_a1 = (u32) OVL_HI1;
+          r_a1 = (uptr) OVL_HI1;
           {
             u8 v0_1 = 1;
             asm("" : "+r"(v1_9f8), "+r"(r_a1) : "r"(a3_cc));
@@ -589,11 +589,11 @@ void func_01B027D8(Ctx27D8 *ctx)
       p_1160->v[1] = 0.0f;
       func_00108290(func_001B4E58(D_01B005F8));
       {
-        s32 r = func_001B4E58(D_01B005F8);
+        void *r = func_001B4E58(D_01B005F8);
         p.w[1].p = p_9d8;
         p.w[2].p = p_1160;
         p.w[4].p = D_01B00750;
-        p.w[5].i = r;
+        p.w[5].p = r;
         p.w[6].i = 0x63;
         p.w[0].p = p_1a30;
         p.w[3].p = p_1290;
@@ -601,9 +601,9 @@ void func_01B027D8(Ctx27D8 *ctx)
         func_01B04178(&p);
       }
       {
-        v1_hi = (u8 *) 1;
+        s32 one = 1;
         r_2_1 = -0xB6;
-        p_1a30->w1F4 = (s32) v1_hi;
+        p_1a30->w1F4 = one;
         r_a2 = 1;
         r_a0 = 0xAAAB;
         p_1290->w3C = r_2_1;
