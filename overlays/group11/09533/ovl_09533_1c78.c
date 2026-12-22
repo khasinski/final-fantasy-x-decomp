@@ -6,16 +6,16 @@
 extern HeapCfg *D_01B006C8;
 extern HeapMgr D_01B006D0;
 extern Slot80 D_01B00A80[];
-extern int D_01B00DB0;
-extern int D_01B00DB4;
+struct Chr;
+struct Vec4;
+extern struct Chr *D_01B00DB0;
+extern struct Chr *D_01B00DB4;
 extern int D_01B00E60;
 extern char D_01B037E8[];
 extern char D_01B03800[];
 
 
 extern int func_01B02BC0(char *, ...);
-struct Chr;
-struct Vec4;
 extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 int func_01B01C78(Slot80 *p)
@@ -40,9 +40,9 @@ int func_01B01D28(Slot80 *p)
 {
     if (D_006A3BC4 == 0) {
         if (p - D_01B00A80 == 0) {
-            func_00107428((struct Chr *)D_01B00DB0, 7, 0, (struct Vec4 *)&p->pose.position.x);
+            func_00107428(D_01B00DB0, 7, 0, (struct Vec4 *)&p->pose.position.x);
         } else {
-            func_00107428((struct Chr *)D_01B00DB4, 7, 0, (struct Vec4 *)&p->pose.position.x);
+            func_00107428(D_01B00DB4, 7, 0, (struct Vec4 *)&p->pose.position.x);
         }
     }
     func_002675B0(p);
