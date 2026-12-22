@@ -10,7 +10,7 @@ typedef struct {
     u8 b14;
     u8 b15;
     u8 pad16[0x2E];
-    u32 arr44[8];
+    void *arr44[8];
 } Obj04E0;
 
 
