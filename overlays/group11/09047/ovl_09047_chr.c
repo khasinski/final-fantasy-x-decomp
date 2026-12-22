@@ -15,10 +15,10 @@ float ego_dir_rad_to_yaw(float f);
 int ego_rad_to_angle16(float f);
 int ego_chr_get_yaw16(int id);
 
-void func_01B04A98(register P5Args *a)
+void EgoChr_cloth_reset(register P5Args *a)
 {
     EgoChr *c;
-    Chr *w; /* DEBT(PADDING): unused, keeps r at 8(s8) like func_01B04AE8 */
+    Chr *w; /* DEBT(PADDING): unused, keeps r at 8(s8) like EgoChr_calc_elements */
     int r;
 
     c = a->c;
@@ -26,7 +26,7 @@ void func_01B04A98(register P5Args *a)
     r = 0;
 }
 
-void func_01B04AE8(register P5Args *a)
+void EgoChr_calc_elements(register P5Args *a)
 {
     EgoChr *c;
     Chr *w;
@@ -47,7 +47,7 @@ void func_01B04AE8(register P5Args *a)
     r = 0;
 }
 
-void func_01B04BB0(register P5Args *a)
+void EgoChr_get_scale(register P5Args *a)
 {
     EgoChr *c;
 
@@ -62,7 +62,7 @@ void func_01B04BB0(register P5Args *a)
     a->a[0].fp[3] = Ch_GetDataScale(c->chr) * 0.001f;
 }
 
-void func_01B04CA0(register P5Args *a)
+void EgoChr_get_clamped_width(register P5Args *a)
 {
     EgoChr *c;
 
@@ -85,7 +85,7 @@ void func_01B04CA0(register P5Args *a)
     }
 }
 
-void func_01B04DE0(register P5Args *a)
+void EgoChr_set_gravity(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -99,7 +99,7 @@ void func_01B04DE0(register P5Args *a)
     r = 0;
 }
 
-void func_01B04E70(register P5Args *a)
+void EgoChr_set_clip(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -109,7 +109,7 @@ void func_01B04E70(register P5Args *a)
     r = 0;
 }
 
-void func_01B04EC8(register P5Args *a)
+void EgoChr_set_draw_situation(register P5Args *a)
 {
     EgoChr *c;
     Chr *w;
@@ -136,7 +136,7 @@ void func_01B04EC8(register P5Args *a)
     r = 0;
 }
 
-void func_01B04FF8(register P5Args *a)
+void EgoChr_set_draw_en_effect(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -146,7 +146,7 @@ void func_01B04FF8(register P5Args *a)
     r = 0;
 }
 
-void func_01B05058(register P5Args *a)
+void EgoChr_set_hide(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -160,7 +160,7 @@ void func_01B05058(register P5Args *a)
     r = 0;
 }
 
-void func_01B050F0(register P5Args *a)
+void EgoChr_set_shade_color(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -170,7 +170,7 @@ void func_01B050F0(register P5Args *a)
     r = 0;
 }
 
-void func_01B05150(register P5Args *a)
+void EgoChr_start_bounce(register P5Args *a)
 {
     EgoChr *c;
     P5Vec pos;
@@ -191,7 +191,7 @@ void func_01B05150(register P5Args *a)
     c->flags &= ~0x400;
 }
 
-void func_01B05250(register P5Args *a)
+void EgoChr_set_pos(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -204,7 +204,7 @@ void func_01B05250(register P5Args *a)
     r = 0;
 }
 
-void func_01B052C8(register P5Args *a)
+void EgoChr_set_org_mtx(register P5Args *a)
 {
     EgoChr *c;
 
@@ -214,7 +214,7 @@ void func_01B052C8(register P5Args *a)
     c->flags |= 0x10;
 }
 
-void func_01B05340(register P5Args *a)
+void EgoChr_clear_org_mtx(register P5Args *a)
 {
     EgoChr *c;
     int r;
@@ -229,7 +229,7 @@ void func_01B05340(register P5Args *a)
     r = 0;
 }
 
-void func_01B053E8(register P5Args *a)
+void EgoChr_start_return_lerp(register P5Args *a)
 {
     EgoChr *c;
 
@@ -242,7 +242,7 @@ void func_01B053E8(register P5Args *a)
     c->flags |= 8;
 }
 
-void func_01B05488(register P5Args *a)
+void EgoChr_start_lerp_to(register P5Args *a)
 {
     EgoChr *c;
 
@@ -256,7 +256,7 @@ void func_01B05488(register P5Args *a)
     c->flags |= 8;
 }
 
-void func_01B05538(register P5Args *a)
+void EgoChr_start_lerp_offset(register P5Args *a)
 {
     EgoChr *c;
 
@@ -271,7 +271,7 @@ void func_01B05538(register P5Args *a)
     c->flags |= 8;
 }
 
-void func_01B05600(register P5Args *a)
+void EgoChr_get_dist_to_chr(register P5Args *a)
 {
     EgoChr *c;
     P5Vec p;
@@ -287,7 +287,7 @@ void func_01B05600(register P5Args *a)
     a->a[0].f = ego_vec3_len(&p);
 }
 
-void func_01B056B8(register P5Args *a)
+void EgoChr_calc_arc_height_to_chr(register P5Args *a)
 {
     EgoChr *c;
     P5Vec p;
@@ -312,7 +312,7 @@ void func_01B056B8(register P5Args *a)
     a->a[0].f = sn - q.y;
 }
 
-void func_01B05818(register P5Args *a)
+void EgoChr_calc_arc_height_to_pos(register P5Args *a)
 {
     EgoChr *c;
     P5Vec p;
@@ -336,7 +336,7 @@ void func_01B05818(register P5Args *a)
     a->a[0].f = sn - q.y;
 }
 
-void func_01B05960(register P5Args *a)
+void EgoChr_get_yaw16_to_pos(register P5Args *a)
 {
     EgoChr *c;
     P5Vec p;
@@ -351,7 +351,7 @@ void func_01B05960(register P5Args *a)
     a->a[0].ip[1] = ego_rad_to_angle16(ego_dir_rad_to_yaw(ego_vec_angle_xz(&p)));
 }
 
-void func_01B05A38(register P5Args *a)
+void EgoChr_get_yaw16(register P5Args *a)
 {
     EgoChr *c;
 
@@ -364,7 +364,7 @@ void func_01B05A38(register P5Args *a)
     }
 }
 
-void func_01B05AF8(register P5Args *a)
+void EgoChr_face_pos(register P5Args *a)
 {
     EgoChr *c;
     P5Vec p;
@@ -380,7 +380,7 @@ void func_01B05AF8(register P5Args *a)
     r = 0;
 }
 
-void func_01B05BB8(register P5Args *a)
+void EgoChr_set_rot(register P5Args *a)
 {
     EgoChr *c;
     int r;

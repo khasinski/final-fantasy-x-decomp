@@ -594,3 +594,27 @@ overlays/group11/09047/ovl_09047_ray.c	func_01B0C0E8	ego_vec_angle_xz	Computes q
 overlays/group11/09047/ovl_09047_ray.c	func_01B0C390	ego_vec_angle_yw	Computes quadrant-aware atan2(v[3], v[1]) in radians (or 2*pi if both are zero).
 overlays/group11/09047/ovl_09047_ray.c	func_01B0C650	ego_vec_angle_wy	Computes quadrant-aware atan2(v[1], v[3]) in radians (or 2*pi if both are zero).
 overlays/group11/09047/ovl_09047_ray.c	func_01B0C910	ego_solve_arc_intercept	Solves quadratic orbit/arc intercept equation returning nearest/farthest distance *dist and -atan2(y, x) into *angle.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04A98	EgoChr_cloth_reset	Resets character cloth simulation via Ch_ClothReset2(c->chr).
+overlays/group11/09047/ovl_09047_chr.c	func_01B04AE8	EgoChr_calc_elements	Updates skeleton elements via Ch_CalcElement on the character and its two weapon handles.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04BB0	EgoChr_get_scale	Reads character XYZ scale and Ch_GetDataScale(c->chr) * 0.001f into output vec4.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04CA0	EgoChr_get_clamped_width	Writes (1, 1, 1, clamp(MsGetChrWidth(c->id), min, max)) into output vec4.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04DE0	EgoChr_set_gravity	Enables or disables character gravity via MsSetChrGravity and stores previous value in c->gravity.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04E70	EgoChr_set_clip	Sets character clipping enable flag via Ch_EnClip(c->chr, flag).
+overlays/group11/09047/ovl_09047_chr.c	func_01B04EC8	EgoChr_set_draw_situation	Sets Ch_DrawSetSituation on character and weapons, saving draw flags via op_et_draw_flags_save when non-zero.
+overlays/group11/09047/ovl_09047_chr.c	func_01B04FF8	EgoChr_set_draw_en_effect	Calls Ch_DrawEnEffect(c->chr, a->a[0].i == 0).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05058	EgoChr_set_hide	Hides or shows character via Ch_SetHideEffect or MsSetChrVisible(c->id, arg == 0).
+overlays/group11/09047/ovl_09047_chr.c	func_01B050F0	EgoChr_set_shade_color	Sets character shade color via Ch_SetShadeCol(c->chr, r, g, b, mode).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05150	EgoChr_start_bounce	Configures vertical bounce physics (velocity, gravity, restitution, drag, count), disables chr gravity, and sets flags |= 0x40.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05250	EgoChr_set_pos	Sets battle character position via MsSetChrPos(c->id, a->a[0].v).
+overlays/group11/09047/ovl_09047_chr.c	func_01B052C8	EgoChr_set_org_mtx	Attaches an origin transform matrix via Ch_SetOrgMatrix(c->chr, org->mtxA0) and sets flags |= 0x10.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05340	EgoChr_clear_org_mtx	Clears Ch_SetOrgMatrix(c->chr, 0), clears flags bit 0x10, and snaps position to c->org->posD0.
+overlays/group11/09047/ovl_09047_chr.c	func_01B053E8	EgoChr_start_return_lerp	Starts exponential position lerp back to saved pos20 at rate a->a[0].f (flags |= 8).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05488	EgoChr_start_lerp_to	Saves current position in pos20 and starts exponential lerp toward a->a[0].v at rate a->a[1].f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05538	EgoChr_start_lerp_offset	Saves current position in pos20 and starts exponential lerp toward pos20 + a->a[0].v at rate a->a[1].f.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05600	EgoChr_get_dist_to_chr	Computes 3D Euclidean distance between c->id and a->a[1].i via ego_vec3_len.
+overlays/group11/09047/ovl_09047_chr.c	func_01B056B8	EgoChr_calc_arc_height_to_chr	Computes launch elevation height (tan(ang)*dist/cos(ang) - dy) between c->id and target character a->a[1].i.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05818	EgoChr_calc_arc_height_to_pos	Computes launch elevation height (tan(ang)*dist/cos(ang) - dy) between c->id and target position a->a[1].v.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05960	EgoChr_get_yaw16_to_pos	Computes 16-bit Ego yaw vector (0, yaw16, 0) from c->id toward position a->a[1].v.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05A38	EgoChr_get_yaw16	Reads character facing as 16-bit Ego yaw vector (0, yaw16, 0).
+overlays/group11/09047/ovl_09047_chr.c	func_01B05AF8	EgoChr_face_pos	Rotates character via MsSetChrRot to face target position a->a[0].v.
+overlays/group11/09047/ovl_09047_chr.c	func_01B05BB8	EgoChr_set_rot	Sets character facing angle in radians via MsSetChrRot(c->id, a->a[0].f).

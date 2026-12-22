@@ -1,30 +1,30 @@
 #include "common.h"
 
 /* Scene-node forwarding methods, compiled with -O0. */
-void func_01B04A98(void *);
-void func_01B04AE8(void *);
-void func_01B04BB0(void *);
-void func_01B04CA0(void *);
-void func_01B04DE0(void *);
-void func_01B04E70(void *);
-void func_01B04EC8(void *);
-void func_01B04FF8(void *);
-void func_01B05058(void *);
-void func_01B050F0(void *);
-void func_01B05150(void *);
-void func_01B05250(void *);
-void func_01B052C8(void *);
-void func_01B05340(void *);
-void func_01B053E8(void *);
-void func_01B05488(void *);
-void func_01B05538(void *);
-void func_01B05600(void *);
-void func_01B056B8(void *);
-void func_01B05818(void *);
-void func_01B05960(void *);
-void func_01B05A38(void *);
-void func_01B05AF8(void *);
-void func_01B05BB8(void *);
+void EgoChr_cloth_reset(void *);
+void EgoChr_calc_elements(void *);
+void EgoChr_get_scale(void *);
+void EgoChr_get_clamped_width(void *);
+void EgoChr_set_gravity(void *);
+void EgoChr_set_clip(void *);
+void EgoChr_set_draw_situation(void *);
+void EgoChr_set_draw_en_effect(void *);
+void EgoChr_set_hide(void *);
+void EgoChr_set_shade_color(void *);
+void EgoChr_start_bounce(void *);
+void EgoChr_set_pos(void *);
+void EgoChr_set_org_mtx(void *);
+void EgoChr_clear_org_mtx(void *);
+void EgoChr_start_return_lerp(void *);
+void EgoChr_start_lerp_to(void *);
+void EgoChr_start_lerp_offset(void *);
+void EgoChr_get_dist_to_chr(void *);
+void EgoChr_calc_arc_height_to_chr(void *);
+void EgoChr_calc_arc_height_to_pos(void *);
+void EgoChr_get_yaw16_to_pos(void *);
+void EgoChr_get_yaw16(void *);
+void EgoChr_face_pos(void *);
+void EgoChr_set_rot(void *);
 void func_01B05C30(void *);
 void func_01B05DC8(void *);
 void func_01B05F78(void *);
@@ -47,92 +47,92 @@ void func_01B06780(void *);
 
 void func_01B03F08(void *arg)
 {
-    func_01B04A98(arg);
+    EgoChr_cloth_reset(arg);
 }
 
 void func_01B03F40(void *arg)
 {
-    func_01B04AE8(arg);
+    EgoChr_calc_elements(arg);
 }
 
 void func_01B03F78(void *arg)
 {
-    func_01B04BB0(arg);
+    EgoChr_get_scale(arg);
 }
 
 void func_01B03FB0(void *arg)
 {
-    func_01B04CA0(arg);
+    EgoChr_get_clamped_width(arg);
 }
 
 void func_01B03FE8(void *arg)
 {
-    func_01B04FF8(arg);
+    EgoChr_set_draw_en_effect(arg);
 }
 
 void func_01B04020(void *arg)
 {
-    func_01B04DE0(arg);
+    EgoChr_set_gravity(arg);
 }
 
 void func_01B04058(void *arg)
 {
-    func_01B04E70(arg);
+    EgoChr_set_clip(arg);
 }
 
 void func_01B04090(void *arg)
 {
-    func_01B04EC8(arg);
+    EgoChr_set_draw_situation(arg);
 }
 
 void func_01B040C8(void *arg)
 {
-    func_01B05058(arg);
+    EgoChr_set_hide(arg);
 }
 
 void func_01B04100(void *arg)
 {
-    func_01B050F0(arg);
+    EgoChr_set_shade_color(arg);
 }
 
 void func_01B04138(void *arg)
 {
-    func_01B05150(arg);
+    EgoChr_start_bounce(arg);
 }
 
 void func_01B04170(void *arg)
 {
-    func_01B052C8(arg);
+    EgoChr_set_org_mtx(arg);
 }
 
 void func_01B041A8(void *arg)
 {
-    func_01B053E8(arg);
+    EgoChr_start_return_lerp(arg);
 }
 
 void func_01B041E0(void *arg)
 {
-    func_01B05488(arg);
+    EgoChr_start_lerp_to(arg);
 }
 
 void func_01B04218(void *arg)
 {
-    func_01B05538(arg);
+    EgoChr_start_lerp_offset(arg);
 }
 
 void func_01B04250(void *arg)
 {
-    func_01B05600(arg);
+    EgoChr_get_dist_to_chr(arg);
 }
 
 void func_01B04288(void *arg)
 {
-    func_01B056B8(arg);
+    EgoChr_calc_arc_height_to_chr(arg);
 }
 
 void func_01B042C0(void *arg)
 {
-    func_01B05818(arg);
+    EgoChr_calc_arc_height_to_pos(arg);
 }
 
 void func_01B042F8(void *arg)
@@ -152,12 +152,12 @@ void func_01B04368(void *arg)
 
 void func_01B043A0(void *arg)
 {
-    func_01B05250(arg);
+    EgoChr_set_pos(arg);
 }
 
 void func_01B043D8(void *arg)
 {
-    func_01B05340(arg);
+    EgoChr_clear_org_mtx(arg);
 }
 
 void func_01B04410(void *arg)
@@ -242,20 +242,20 @@ void func_01B04758(void *arg)
 
 void func_01B04790(void *arg)
 {
-    func_01B05AF8(arg);
+    EgoChr_face_pos(arg);
 }
 
 void func_01B047C8(void *arg)
 {
-    func_01B05BB8(arg);
+    EgoChr_set_rot(arg);
 }
 
 void func_01B04800(void *arg)
 {
-    func_01B05A38(arg);
+    EgoChr_get_yaw16(arg);
 }
 
 void func_01B04838(void *arg)
 {
-    func_01B05960(arg);
+    EgoChr_get_yaw16_to_pos(arg);
 }
