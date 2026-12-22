@@ -19,7 +19,7 @@ extern void func_01B278C0(void *);
 extern void func_01B27968(void *);
 extern void func_01B2B3F0(void *);
 extern void func_01B2B428(void *);
-extern void *g_ptr_0730;
+extern int g_ptr_0730;
 extern void *g_ptr_2e0d4;
 extern unsigned char g_sym_0880[];
 extern unsigned char g_sym_08b0[];
