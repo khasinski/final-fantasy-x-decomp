@@ -147,7 +147,7 @@ void Sg_MemSetCurrentAddr(void *a)
     MemBlk *hdr = (MemBlk *)a - 1;
 
     if (a != 0) {
-        __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+        MIPS_STORE_RA_T7(&ra_save);
         Sg_MemSetRtAddr(ra_save);
         hdr->pc = g_SgMemRtAddr;
     }
@@ -1005,7 +1005,7 @@ void *user_aligned_malloc(s32 size, u32 align, s32 heap, u8 *name, s32 line)
     void *p;
     u32 rem;
 
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     Sg_MemSetRtAddr(ra_save);
     heap1 = heap + 1;
     p = Sg_MemGet(0, 0, heap1, size, (char *)name);
@@ -1033,7 +1033,7 @@ void *user_malloc(int size, int heap, const char *name, int line)
     s32 ra_save;
     void *p;
 
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(0, 0, heap + 1, size, buf);
@@ -1049,7 +1049,7 @@ void *user_mallocD(s32 size, s32 align, u8 *name, s32 line)
     if (!ffx_debugmode) {
         return 0;
     }
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     Sg_MemSetRtAddr(ra_save);
     p = Sg_MemGet(0, 1, align + 1, size, 0);
     Sg_MemSetStr(p, name, line);
@@ -1062,7 +1062,7 @@ void *user_mallocTail(s32 size, s32 heap, u8 *name, s32 line)
     s32 ra_save;
     void *p;
 
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&ra_save) : "$15", "memory");
+    MIPS_STORE_RA_T7(&ra_save);
     ((int (*)(s32))Sg_MemSetRtAddr)(ra_save); /* implicit-int cross-TU call in original file */
     func_002F0008(buf, g_SgMallocFileLineFmt, name != 0 ? (char *)name : g_SgMallocNoNameStr, line);
     p = Sg_MemGet(1, 0, heap + 1, size, buf);

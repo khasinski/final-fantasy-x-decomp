@@ -135,7 +135,7 @@ void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
         register void *t7 __asm__("$15");
         __asm__("" :  : "r"(rp));
         t7 = rp;
-        __asm__ volatile("sw $31, 0(%0)" : : "r"(t7) : "memory");
+        MIPS_STORE_RA(t7);
     }
     s_pc = (int)Sg_GetFuncName(pc);
     if (g_SgAssertCurFunc != 0) {

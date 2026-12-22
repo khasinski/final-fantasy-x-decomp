@@ -18,23 +18,12 @@ void sg_normalize(Vec4 *vectors, int count)
     Vec4 *end;
     if (count != 0) {
         count <<= 4;
-        __asm__ volatile("add %0, %1, %2" : "=r"(end) : "r"(count), "r"(vectors));
-        __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(vectors) : "memory");
+        end = mips_add_ptr(count, vectors);
+        vu0_normalize_begin(vectors);
         do {
-            __asm__ volatile("vmul.xyz $vf5, $vf4, $vf4\n"
-                             "vaddy.x  $vf5, $vf5, $vf5y\n"
-                             "vaddz.x  $vf5, $vf5, $vf5z\n"
-                             "vsqrt    Q, $vf5x");
+            vu0_normalize_length();
             vectors++;
-            __asm__ volatile("vwaitq");
-            __asm__ volatile("vaddq.x $vf5, $vf0, Q");
-            __asm__ volatile("vdiv Q, $vf0w, $vf5x");
-            __asm__ volatile("vsub.xyzw $vf6, $vf0, $vf0");
-            __asm__ volatile("vmove.xyzw $vf5, $vf4");
-            __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(vectors) : "memory");
-            __asm__ volatile("vwaitq");
-            __asm__ volatile("vmulq.xyz $vf6, $vf5, Q");
-            __asm__ volatile("sqc2 $vf6, -16(%0)" : : "r"(vectors) : "memory");
+            vu0_normalize_step(vectors);
         } while (vectors != end);
     }
 }
