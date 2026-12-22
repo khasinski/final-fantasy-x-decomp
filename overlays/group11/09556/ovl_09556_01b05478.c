@@ -31,7 +31,12 @@ typedef struct {
     Obj5478 *obj;       /* 0x04 */
 } Arg5478;
 
-extern void *g_ptr_0508;
+typedef struct {
+    void *p[5];
+    s32 w5;
+} Msg5478;
+
+extern int g_ptr_0508;
 extern u8 g_byte_0518;
 
 extern void func_01B0F910(void *m);
@@ -40,11 +45,11 @@ void ovl_09556_01b05478(Arg5478 *arg)
 {
     register void *r3 __asm__("$3");
     register void *r4 __asm__("$4");
-    register void *r5 __asm__("$5");
+    register s32 r5 __asm__("$5");
     register void *r6 __asm__("$6");
     Obj5478 *o = arg->obj;
     float col[4];           /* sp+0x00 (col[3] = sp+0x0C) */
-    void *m0[6];            /* sp+0x10 */
+    Msg5478 m0;             /* sp+0x10 */
     void *m1[1];            /* sp+0x30 */
     s32 st;
     s32 tmr;
@@ -76,27 +81,27 @@ retry:
     }
     tmr = o->timer;
     if (tmr <= 0) {
-        void **p0;
+        Msg5478 *p0;
         void *sub5c0;
         {
             void *p500 = g_ptr_0500;
             u8 *s06c0;
             r4 = g_sym_08e8;
             s06c0 = g_sym_06c0;
-            p0 = m0;
-            p0[1] = r4;
-            p0[2] = s06c0;
+            p0 = &m0;
+            p0->p[1] = r4;
+            p0->p[2] = s06c0;
             sub5c0 = o->sub5C0;
             r3 = o->sub2D0;
-            m0[4] = p500;
-            m0[3] = r3;
-            m0[0] = sub5c0;
-            p0[5] = (void *)st;
+            m0.p[4] = p500;
+            m0.p[3] = r3;
+            m0.p[0] = sub5c0;
+            p0->w5 = st;
             func_01B0F0A0(p0);
         }
 
-        m0[0] = sub5c0;
-        m0[1] = 0;
+        m0.p[0] = sub5c0;
+        m0.p[1] = 0;
         func_01B0F068(p0);
 
         if (o->w1C != 0) {
@@ -110,16 +115,16 @@ retry:
                 sub30 = o->sub30;
                 s0908 = g_sym_0908;
                 s1cb0 = g_sym_1cb0;
-                m0[0] = sub3c0;
-                m0[2] = sub30;
-                m0[3] = r6;
-                r5 = (void *)2;
+                m0.p[0] = sub3c0;
+                m0.p[2] = sub30;
+                m0.p[3] = r6;
+                r5 = 2;
                 {
-                    void **a0r = p0;
+                    Msg5478 *a0r = p0;
                     __asm__("" : "+r"(a0r));
-                    p0[5] = r5;
-                    p0[1] = s0908;
-                    p0[4] = s1cb0;
+                    p0->w5 = r5;
+                    p0->p[1] = s0908;
+                    p0->p[4] = s1cb0;
                     func_01B0F910(a0r);
                 }
             }
@@ -128,13 +133,13 @@ retry:
                 void *sub4c0 = o->sub4C0;
                 void *ptr = g_ptr_1cdc;
                 void *sub180 = o->sub180;
-                m0[0] = sub4c0;
-                p0[1] = s0908;
-                r5 = (void *)7;
-                m0[2] = sub180;
-                m0[3] = ptr;
-                p0[4] = s1cb0;
-                p0[5] = r5;
+                m0.p[0] = sub4c0;
+                p0->p[1] = s0908;
+                r5 = 7;
+                m0.p[2] = sub180;
+                m0.p[3] = ptr;
+                p0->p[4] = s1cb0;
+                p0->w5 = r5;
                 func_01B0F910(p0);
             }
 
@@ -155,19 +160,19 @@ retry:
                 r3 = g_sym_0908;
                 __asm__("");
                 sub3c0 = o->sub3C0;
-                m0[0] = sub3c0;
+                m0.p[0] = sub3c0;
                 s1cb0 = g_sym_1cb0;
                 r6 = o->sub30;
-                p0[1] = r3;
-                m0[2] = r6;
+                p0->p[1] = r3;
+                m0.p[2] = r6;
                 r4 = p0;
-                m0[3] = ptr;
-                p0[4] = s1cb0;
-                p0[5] = (void *)st;
+                m0.p[3] = ptr;
+                p0->p[4] = s1cb0;
+                p0->w5 = st;
                 func_01B0F910(r4);
             }
         }
-        func_001C5E90((int)g_ptr_0508, g_byte_0518, 0);
+        func_001C5E90(g_ptr_0508, g_byte_0518, 0);
         o->state++;
         tmr = o->timer;
     }
