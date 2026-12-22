@@ -49,8 +49,22 @@ typedef struct {
     s32 flag;
 } MsgBB18;
 
-extern u32 D_01B00578_b;
-extern u32 D_01B00578_c;
+typedef union {
+    void *p;
+    u8 *b;
+    u32 u;
+    float f;
+} Slot1B78;
+
+typedef struct {
+    void *w0;
+    void *w1;
+    u32 w2;
+    u8 b12;
+} InitMsg1B78;
+
+extern void *D_01B00578_b;
+extern void *D_01B00578_c;
 extern u8 D_01B00730[];
 extern u32 D_01B009F4;
 extern ColorObj1B78 D_01B00A00;
@@ -58,7 +72,7 @@ extern SubA60 D_01B00A60;
 extern u8 D_01B00BE0[3][0x150];
 extern u8 D_01B010D0[];
 extern u8 D_01B01240[];
-extern u32 D_01B0DEEC;
+extern ObjPT *D_01B0DEEC;
 
 extern void func_01B02580(void *);
 extern void func_01B02878(void *);
@@ -91,20 +105,18 @@ static __inline__ void call_cb70(void *p) { void *m = p; func_01B0CB70(&m); }
 
 void ovl_09341_1b78(OvlCtx1B78 *ctx)
 {
-    register u32 r_3_1 __asm__("$3"); /* DEBT(REG): keep $v1 for D_01B00578 base and D_01B00730 in case 0/20 */
-    register u32 r_2_1 __asm__("$2"); /* DEBT(REG): keep $v0 for D_01B00790 / D_01B009D8 across overlapping stores */
-    register u32 r_19 __asm__("$19"); /* DEBT(REG): keep $s3 for constant 1 in case 0 and D_01B009B8 in case 20 */
+    register u8 *r_3_1 __asm__("$3"); /* DEBT(REG): keep $v1 for D_01B00578 base and D_01B00730 in case 0/20 */
+    register u8 *r_2_1 __asm__("$2"); /* DEBT(REG): keep $v0 for D_01B00790 / D_01B009D8 across overlapping stores */
     union {
-        u32 w[12];
-        float f[12];
-        u8 b[48];
+        Slot1B78 w[12];
+        InitMsg1B78 init;
         struct {
-            u32 pad0[4];
-            u32 w1[7];
+            Slot1B78 pad0[4];
+            Slot1B78 w1[7];
         } s1;
         struct {
-            u32 pad0[8];
-            u32 w2[2];
+            Slot1B78 pad0[8];
+            Slot1B78 w2[2];
         } s2;
     } msg;
     OvlObj1B78 *obj = ctx->obj;
@@ -112,109 +124,109 @@ void ovl_09341_1b78(OvlCtx1B78 *ctx)
 again:
     switch (obj->state) {
     case 0: {
-        u32 *p1;
+        Slot1B78 *p1;
         SubA60 *pA60 = &D_01B00A60;
         u8 *p9b8 = D_01B009B8;
         register SubB00 *pB00 __asm__("$22"); /* DEBT(REG): keep D_01B00B00 in $s6 across case 0 setup */
         u8 *p1240;
         u8 *p1300;
         void *a0p;
-        r_19 = 1;
+        s32 one = 1;
         pB00 = (SubB00 *)0x01B00000;
         p1240 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(pB00), "+r"(p1240)); /* DEBT(ORDER): keep lui s6/s1 before lui s0 */
         p1300 = (u8 *)0x01B00000;
         p1240 += 0x1240;
-        pB00 = (SubB00 *)((u32)pB00 + 0xB00);
+        pB00 = (SubB00 *)((u8 *)pB00 + 0xB00);
         __asm__ volatile("" : "+r"(p1300), "+r"(pB00) : "r"(p1240)); /* DEBT(ORDER): keep addiu s1/s6 before addiu s0 */
         p1300 += 0x1300;
-        msg.w[2] = 0x14;
-        msg.w[0] = (u32)pA60;
+        msg.init.w2 = 0x14;
+        msg.init.w0 = pA60;
         a0p = &msg;
         __asm__ volatile("" : "+r"(a0p) :  : "$23"); /* DEBT(ORDER): keep move a0,sp before sw s5,4(sp) and prevent s7 reuse */
-        msg.w[1] = (u32)p9b8;
-        msg.b[12] = r_19;
+        msg.init.w1 = p9b8;
+        msg.init.b12 = one;
         func_01B05020(a0p);
 
-        pA60->w70 = r_19;
-        msg.w[0] = (u32)pA60;
-        msg.w[1] = 0;
+        pA60->w70 = one;
+        msg.w[0].p = pA60;
+        msg.w[1].u = 0;
         func_01B04798(&msg);
 
-        msg.w[0] = (u32)p1300;
-        msg.w[1] = (u32)p9b8;
-        msg.w[2] = (u32)pA60;
+        msg.w[0].p = p1300;
+        msg.w[1].p = p9b8;
+        msg.w[2].p = pA60;
         func_01B02580(&msg);
 
-        msg.w[0] = (u32)p1240;
-        msg.w[1] = (u32)D_01B009D8;
-        msg.w[2] = (u32)pA60;
-        msg.w[3] = (u32)p1300;
+        msg.w[0].p = p1240;
+        msg.w[1].p = D_01B009D8;
+        msg.w[2].p = pA60;
+        msg.w[3].p = p1300;
         func_01B02A40(&msg);
 
         p1 = msg.s1.w1;
-        msg.s1.w1[1] = D_01B009F4;
-        p1[2] = 0x000F0000;
-        p1[3] = 0x000BB800;
-        p1[6] = r_19;
-        msg.s1.w1[0] = (u32)p1240;
-        p1[4] = r_19;
-        msg.s1.w1[5] = 0;
+        msg.s1.w1[1].u = D_01B009F4;
+        p1[2].u = 0x000F0000;
+        p1[3].u = 0x000BB800;
+        p1[6].u = one;
+        msg.s1.w1[0].p = p1240;
+        p1[4].u = one;
+        msg.s1.w1[5].u = 0;
         func_01B028B0(p1);
 
         {
             s32 a1 = 2;
-            u32 ret;
+            void *ret;
             s32 k2;
-            r_3_1 = 0x01B00000;
+            r_3_1 = (u8 *)0x01B00000;
             __asm__ volatile("" : "+r"(a1)); /* DEBT(ORDER): schedule li a1,2 between lui v1 and lw a0,1400(v1) */
-            ret = (u32)func_002B49A0(*(u32 *)(r_3_1 + 0x578), a1, 6);
+            ret = func_002B49A0(*(void **)(r_3_1 + 0x578), a1, 6);
             k2 = 2;
             a0p = &msg;
             __asm__("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp before sw v1,4(sp) */
-            msg.w[1] = k2;
-            msg.w[2] = ret;
-            msg.w[0] = (u32)p1240;
+            msg.w[1].u = k2;
+            msg.w[2].p = ret;
+            msg.w[0].p = p1240;
             func_01B02960(a0p);
         }
 
-        msg.w[1] = (u32)func_002B49A0(D_01B00578_b, 3, 6);
-        msg.w[0] = (u32)p1240;
+        msg.w[1].p = func_002B49A0(D_01B00578_b, 3, 6);
+        msg.w[0].p = p1240;
         func_01B029B8(&msg);
 
         call_2a28(p1240);
 
-        msg.w[0] = (u32)&D_01B00A00;
-        msg.w[1] = (u32)D_01B009D8;
+        msg.w[0].p = &D_01B00A00;
+        msg.w[1].p = D_01B009D8;
         func_01B03988(&msg);
 
-        msg.w[0] = (u32)pB00;
-        msg.w[1] = (u32)p9b8;
-        msg.w[2] = (u32)pA60;
+        msg.w[0].p = pB00;
+        msg.w[1].p = p9b8;
+        msg.w[2].p = pA60;
         func_01B08290(&msg);
 
         {
-            u32 d578;
-            u32 h11d0;
-            msg.w[1] = (u32)p9b8;
+            void *d578;
+            u8 *h11d0;
+            msg.w[1].p = p9b8;
             d578 = D_01B00578_c;
             __asm__(""); /* DEBT(ORDER): keep lw v1,1400(v0) before lui s0/v0 */
-            h11d0 = 0x01B00000;
-            r_2_1 = 0x01B00000;
-            msg.w[3] = (u32)pB00;
+            h11d0 = (u8 *)0x01B00000;
+            r_2_1 = (u8 *)0x01B00000;
+            msg.w[3].p = pB00;
             __asm__ volatile("" : "+r"(h11d0), "+r"(r_2_1)); /* DEBT(ORDER): keep lui s0/v0 before addiu 1936/4560 */
             r_2_1 += 0x790;
-            msg.w[4] = d578;
-            msg.w[2] = r_2_1;
+            msg.w[4].p = d578;
+            msg.w[2].p = r_2_1;
             h11d0 += 0x11D0;
             pB00->b44 = 0;
             a0p = &msg;
-            msg.w[0] = h11d0;
-            msg.w[5] = 0;
+            msg.w[0].p = h11d0;
+            msg.w[5].u = 0;
             func_01B0B2A8(a0p);
 
-            msg.w[0] = h11d0;
-            msg.w[1] = 0;
+            msg.w[0].p = h11d0;
+            msg.w[1].u = 0;
             func_01B0B270(&msg);
         }
 
@@ -223,8 +235,8 @@ again:
     }
 
     case 10: {
-        msg.w[0] = (u32)&D_01B00A60;
-        msg.w[1] = 0x10751051;
+        msg.w[0].p = &D_01B00A60;
+        msg.w[1].u = 0x10751051;
         func_01B04BC0(&msg);
 
         {
@@ -240,9 +252,9 @@ again:
             pa00->f34 = fz;
             pa00->f30 = fz;
             pa00->f3C = f128;
-            msg.w[0] = (u32)pa00;
-            msg.f[1] = 0.05f;
-            msg.w[2] = 1;
+            msg.w[0].p = pa00;
+            msg.w[1].f = 0.05f;
+            msg.w[2].u = 1;
             func_01B03BE0(&msg);
         }
 
@@ -251,16 +263,16 @@ again:
     }
 
     case 11:
-        msg.w[0] = (u32)&D_01B00A60;
+        msg.w[0].p = &D_01B00A60;
         func_01B04AE0(&msg);
-        if (msg.w[1] != 0) {
+        if (msg.w[1].u != 0) {
             u32 v0 = 0x10750000;
-            u32 *a0p;
+            Slot1B78 *a0p;
             a0p = msg.s1.w1;
             v0 |= 0x1053;
-            msg.s1.w1[0] = (u32)&D_01B00A60;
+            msg.s1.w1[0].p = &D_01B00A60;
             __asm__(""); /* DEBT(ORDER): keep sw s0,16(sp) before jal delay-slot sw v0,4(a0) */
-            a0p[1] = v0;
+            a0p[1].u = v0;
             func_01B04BC0(a0p);
             obj->state = 20;
             obj->timer = 0;
@@ -269,10 +281,11 @@ again:
         break;
 
     case 20: {
-        u32 *p1;
+        Slot1B78 *p1;
         VecObj1B78 *p1210;
         register u8 *pS2 __asm__("$18"); /* DEBT(REG): keep D_01B00A60 / pBB0-2 in $s2 across case 20 */
         register VecObj1B78 *pBB0 __asm__("$17"); /* DEBT(REG): keep D_01B00BB0 in $s1 across case 20 */
+        register u8 *p9b8 __asm__("$19"); /* DEBT(REG): keep D_01B009B8 in $s3 across case 20 */
         u8 *pBE0;
         u8 *pE80;
         SubB00 *pB00;
@@ -282,111 +295,111 @@ again:
             break;
         }
         p1210 = (VecObj1B78 *)0x01B00000;
-        r_19 = 0x01B00000;
-        __asm__ volatile("" : "+r"(p1210), "+r"(r_19)); /* DEBT(ORDER): keep lui s5/s3 before addiu s5/s0/s3 */
-        p1210 = (VecObj1B78 *)((u32)p1210 + 0x1210);
+        p9b8 = (u8 *)0x01B00000;
+        __asm__ volatile("" : "+r"(p1210), "+r"(p9b8)); /* DEBT(ORDER): keep lui s5/s3 before addiu s5/s0/s3 */
+        p1210 = (VecObj1B78 *)((u8 *)p1210 + 0x1210);
         p1 = msg.s1.w1;
-        r_19 += 0x9B8;
-        msg.s1.w1[0] = (u32)p1210;
+        p9b8 += 0x9B8;
+        msg.s1.w1[0].p = p1210;
         pS2 = (u8 *)0x01B00000;
         pBB0 = (VecObj1B78 *)0x01B00000;
         pBE0 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(pS2), "+r"(pBB0), "+r"(pBE0)); /* DEBT(ORDER): keep lui s2/s1/s6 before lui s4 and addius */
         pB00 = (SubB00 *)0x01B00000;
-        pBB0 = (VecObj1B78 *)((u32)pBB0 + 0xBB0);
+        pBB0 = (VecObj1B78 *)((u8 *)pBB0 + 0xBB0);
         __asm__("" : "+r"(pB00), "+r"(p1), "+r"(pBB0)); /* DEBT(ORDER): keep addiu s1/s6 before addiu s2/s4 and p1 in s0 */
         pBE0 += 0xBE0;
         pS2 += 0xA60;
-        pB00 = (SubB00 *)((u32)pB00 + 0xB00);
+        pB00 = (SubB00 *)((u8 *)pB00 + 0xB00);
         __asm__(""); /* DEBT(ORDER): keep addiu s4 before sw s3,4(s0) */
-        p1[1] = r_19;
+        p1[1].p = p9b8;
         func_01B08D00(p1);
         __asm__(""); /* DEBT(ORDER): prevent addiu s7,s6,672 from hoisting before jal 8D00 */
 
         pE80 = pBE0 + 0x2A0;
         {
             float *pf20 = &p1210->f20;
-            msg.s1.w1[0] = (u32)pS2;
+            msg.s1.w1[0].p = pS2;
             __asm__(""); /* DEBT(ORDER): keep sw s2,16(sp) before sw v0,20(sp) */
-            msg.s1.w1[1] = (u32)pf20;
+            msg.s1.w1[1].p = pf20;
             func_01B04FB0(p1);
         }
 
         f1 = 1.0f;
         {
-            u32 h790 = 0x01B00000;
+            u8 *h790 = (u8 *)0x01B00000;
             __asm__("" : "+r"(h790)); /* DEBT(ORDER): schedule lui v0 before sw s4/s7 and addiu v0,1936 after */
-            msg.s1.w1[3] = (u32)pB00;
-            msg.s1.w1[0] = (u32)pE80;
+            msg.s1.w1[3].p = pB00;
+            msg.s1.w1[0].p = pE80;
             h790 += 0x790;
-            p1[2] = h790;
+            p1[2].p = h790;
             __asm__("" : : "m"(p1[2])); /* DEBT(ORDER): keep sw v0,8(s0) before sw s5,32(sp) and preserve p1 n_refs */
-            msg.s1.w1[4] = (u32)p1210;
-            r_3_1 = (u32)D_01B00730;
+            msg.s1.w1[4].p = p1210;
+            r_3_1 = D_01B00730;
             a0p = p1;
-            p1[5] = r_3_1;
+            p1[5].p = r_3_1;
             __asm__("" : : "m"(p1[5])); /* DEBT(ORDER): keep sw v1,20(s0) before sw s3,4(s0) and preserve p1 n_refs */
-            p1[1] = r_19;
+            p1[1].p = p9b8;
             func_01B099B8(a0p);
         }
 
         pS2 = (u8 *)(pBB0 - 2);
         __asm__ volatile("" : "+r"(pS2)); /* DEBT(ORDER): place addiu s2,s1,-96 in jal 99B8 delay slot */
-        msg.s1.w1[0] = (u32)pBB0;
-        p1[1] = r_19;
+        msg.s1.w1[0].p = pBB0;
+        p1[1].p = p9b8;
         func_01B07DC0(p1);
         pBB0->f20 = 0.0f;
         pBB0->f24 = -10.0f;
         pBB0->f28 = -10.0f;
         pBB0->f2C = f1;
 
-        msg.s1.w1[0] = (u32)pS2;
-        p1[1] = r_19;
+        msg.s1.w1[0].p = pS2;
+        p1[1].p = p9b8;
         func_01B07DC0(p1);
         {
             float f2 = 2.0f;
-            u32 h760;
-            h760 = 0x01B00000;
+            u8 *h760;
+            h760 = (u8 *)0x01B00000;
             ((VecObj1B78 *)pS2)->f28 = f1;
             __asm__ volatile("" : "+r"(h760)); /* DEBT(ORDER): schedule lui v0 before swc1 f20,40(s2) and addiu v0,1888 after */
             h760 += 0x760;
             ((VecObj1B78 *)pS2)->f2C = f2;
             a0p = p1;
-            p1[1] = r_19;
-            __asm__("" : : "m"(p1[1])); /* DEBT(ORDER): keep sw s3,4(s0) before sw s7,24(sp) and preserve p1 n_refs */
-            msg.s1.w1[2] = (u32)pE80;
-            msg.s1.w1[3] = (u32)pBB0;
-            p1[4] = h760;
-            msg.s1.w1[5] = (u32)pS2;
+            ((void **)p1)[1] = p9b8;
+            __asm__("" : : "m"(((void **)p1)[1])); /* DEBT(ORDER): keep sw s3,4(s0) before sw s7,24(sp) and preserve p1 n_refs */
+            ((void **)msg.s1.w1)[2] = pE80;
+            ((void **)msg.s1.w1)[3] = pBB0;
+            ((void **)p1)[4] = h760;
+            msg.s1.w1[5].p = pS2;
             ((VecObj1B78 *)pS2)->f24 = f1;
             ((VecObj1B78 *)pS2)->f20 = f1;
-            msg.s1.w1[0] = (u32)pBE0;
+            msg.s1.w1[0].p = pBE0;
             func_01B099B8(a0p);
         }
 
         {
-            u32 deec;
-            u32 h3;
-            u32 h4;
+            ObjPT *deec;
+            u8 *h3;
+            u8 *h4;
             deec = D_01B0DEEC;
-            r_2_1 = (u32)D_01B009D8;
-            h3 = 0x01B00000;
-            h4 = 0x01B10000;
+            r_2_1 = D_01B009D8;
+            h3 = (u8 *)0x01B00000;
+            h4 = (u8 *)0x01B10000;
             __asm__ volatile("" : "+r"(h3), "+r"(h4)); /* DEBT(ORDER): keep lui v1/a1 before addiu 4048/-8512 */
             h3 += 0xFD0;
             h4 -= 0x2140;
-            msg.s1.w1[0] = h3;
+            msg.s1.w1[0].p = h3;
             a0p = p1;
-            p1[1] = r_2_1;
-            msg.s1.w1[2] = (u32)pBE0;
-            msg.s1.w1[3] = deec;
-            p1[4] = h4;
-            msg.s1.w1[5] = 0;
+            p1[1].p = r_2_1;
+            msg.s1.w1[2].p = pBE0;
+            msg.s1.w1[3].p = deec;
+            p1[4].p = h4;
+            msg.s1.w1[5].u = 0;
             func_01B0BB18(a0p);
         }
 
         {
-            u32 h1240 = 0x01B00000;
+            u8 *h1240 = (u8 *)0x01B00000;
             float f100;
             float f200;
             float fm2000;
@@ -399,13 +412,13 @@ again:
             a0p = p1;
             fm4 = -4.0f;
             __asm__ volatile("" : "+r"(a0p) : "f"(fm4)); /* DEBT(ORDER): keep f2/f3/f1/f0 materialization order before stores */
-            msg.s1.w1[0] = h1240;
-            ((float *)p1)[1] = f100;
-            __asm__("" : : "m"(((float *)p1)[1])); /* DEBT(ORDER): keep swc1 f2,4(s0) before swc1 f3,8(s0) and preserve p1 n_refs */
-            ((float *)p1)[2] = f200;
-            ((float *)p1)[3] = fm2000;
-            __asm__("" : : "m"(((float *)p1)[3])); /* DEBT(ORDER): keep swc1 f1,12(s0) before delay-slot swc1 f0,16(s0) */
-            ((float *)p1)[4] = fm4;
+            msg.s1.w1[0].p = h1240;
+            p1[1].f = f100;
+            __asm__("" : : "m"(p1[1].f)); /* DEBT(ORDER): keep swc1 f2,4(s0) before swc1 f3,8(s0) and preserve p1 n_refs */
+            p1[2].f = f200;
+            p1[3].f = fm2000;
+            __asm__("" : : "m"(p1[3].f)); /* DEBT(ORDER): keep swc1 f1,12(s0) before delay-slot swc1 f0,16(s0) */
+            p1[4].f = fm4;
             func_01B02878(a0p);
         }
 
@@ -415,7 +428,7 @@ again:
     }
 
     case 21: {
-        u32 *p1;
+        Slot1B78 *p1;
         VecObj1B78 *pBB0;
         VecObj1B78 *pB80;
         u8 *p9b8;
@@ -430,24 +443,24 @@ again:
         __asm__("" : "+r"(pBB0)); /* DEBT(ORDER): keep lui s3 before lui s2 */
         p9b8 = (u8 *)0x01B00000;
         __asm__("" : "+r"(p9b8)); /* DEBT(ORDER): keep lui s2 before addiu s3/s0/s1/s2 */
-        pBB0 = (VecObj1B78 *)((u32)pBB0 + 0xBB0);
+        pBB0 = (VecObj1B78 *)((u8 *)pBB0 + 0xBB0);
         p1 = msg.s1.w1;
         pB80 = pBB0 - 1;
         p9b8 += 0x9B8;
-        msg.s1.w1[0] = (u32)pB80;
+        msg.s1.w1[0].p = pB80;
         __asm__(""); /* DEBT(ORDER): keep sw s1,16(sp) before lui s4/s5 */
         pD30 = D_01B00BE0[1];
         p10D0 = D_01B010D0;
         a0p = p1;
         __asm__ volatile("" : "+r"(p1)); /* DEBT(ORDER): keep p1 in s0 over pB80 (s1) and move a0,s0 before sw s2,4(s0) */
-        p1[1] = (u32)p9b8;
+        p1[1].p = p9b8;
         pE80 = pD30 + 0x150;
         func_01B07DC0(a0p);
         {
             float f1_21 = 1.0f;
-            u32 h760;
+            u8 *h760;
             float f325;
-            h760 = 0x01B00000;
+            h760 = (u8 *)0x01B00000;
             __asm__("" : "+r"(h760)); /* DEBT(ORDER): schedule lui v0 before f325 materialization and addiu 1888 after */
             f325 = 0.325f;
             h760 += 0x760;
@@ -455,14 +468,14 @@ again:
             a0p = p1;
             __asm__ volatile("" : "+r"(a0p) : "m"(pB80->f2C)); /* DEBT(ORDER): keep swc1 f0,40(s1) and move a0,s0 before swc1 f1,44(s1) */
             pB80->f2C = f325;
-            p1[1] = (u32)p9b8;
-            msg.s1.w1[2] = (u32)pE80;
-            msg.s1.w1[3] = (u32)pBB0;
-            p1[4] = h760;
-            msg.s1.w1[5] = (u32)pB80;
+            p1[1].p = p9b8;
+            msg.s1.w1[2].p = pE80;
+            msg.s1.w1[3].p = pBB0;
+            p1[4].p = h760;
+            msg.s1.w1[5].p = pB80;
             pB80->f24 = f1_21;
             pB80->f20 = f1_21;
-            msg.s1.w1[0] = (u32)pD30;
+            msg.s1.w1[0].p = pD30;
             func_01B099B8(a0p);
         }
 
@@ -471,15 +484,15 @@ again:
             ((MsgBB18 *)msg.s1.w1)->obj = (ObjET *)p10D0;
             m->p9d8 = D_01B009D8;
             ((MsgBB18 *)msg.s1.w1)->node = (ObjCT *)pD30;
-            ((MsgBB18 *)msg.s1.w1)->deec = (ObjPT *)D_01B0DEEC;
+            ((MsgBB18 *)msg.s1.w1)->deec = D_01B0DEEC;
             m->dec0 = D_01B0DEC0;
             m->flag = 1;
             func_01B0BB18(m);
         }
 
-        msg.s1.w1[0] = (u32)D_01B01240;
-        p1[1] = 0x78;
-        p1[2] = 0x10;
+        msg.s1.w1[0].p = D_01B01240;
+        p1[1].u = 0x78;
+        p1[2].u = 0x10;
         func_01B029E8(p1);
 
         obj->state++;
@@ -487,17 +500,17 @@ again:
     }
 
     case 22: {
-        u32 *p1 = msg.s1.w1;
-        msg.s1.w1[0] = (u32)&D_01B00A60;
+        Slot1B78 *p1 = msg.s1.w1;
+        msg.s1.w1[0].p = &D_01B00A60;
         func_01B04AE0(p1);
-        if (msg.s1.w1[1] != 0) {
+        if (msg.s1.w1[1].u != 0) {
             u32 v0 = 0x10750000;
-            u32 *a0p;
+            Slot1B78 *a0p;
             a0p = msg.s2.w2;
             v0 |= 0x1054;
-            msg.s2.w2[0] = (u32)&D_01B00A60;
+            msg.s2.w2[0].p = &D_01B00A60;
             __asm__(""); /* DEBT(ORDER): keep sw s0,32(sp) before jal delay-slot sw v0,4(a0) */
-            a0p[1] = v0;
+            a0p[1].u = v0;
             func_01B04BC0(a0p);
             obj->state++;
         }
