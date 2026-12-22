@@ -2,9 +2,9 @@
 
 /* F3 TU rank 61. */
 
-void func_01B01C88(int idx, int a1, int a2, float *out)
+void func_01B01C88(int idx, int a1, struct Vec4 *a2, float *out)
 {
-    func_00107428(func_01B01630(idx), a1, (struct Vec4 *)a2, (struct Vec4 *)out);
+    func_00107428(func_01B01630(idx), a1, a2, (struct Vec4 *)out);
     out[3] = 1.0f;
 }
 
