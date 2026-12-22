@@ -22,8 +22,8 @@ void func_01B02830(void) {
     src = &s->origin;
     MMI_COPY_VEC_A3(dst, src);
     hi = (u8 *)s + 0x8000;
-    *(w->rot.f + 1) = *(float *)(hi + (offsetof(TrailScene, yaw) - 0x8000));
-    *(s32 *)(hi + (offsetof(TrailScene, bounce.mode) - 0x8000)) = 0;
+    *(w->rot.f + 1) = *(float *)(hi + (((u8 *)&s->yaw - (u8 *)s) - 0x8000));
+    *(s32 *)(hi + (((u8 *)&s->bounce.mode - (u8 *)s) - 0x8000)) = 0;
 }
 
 void func_01B028B0(BounceFlight *arg0, float *arg1) {
