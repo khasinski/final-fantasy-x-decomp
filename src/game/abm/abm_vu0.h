@@ -3,6 +3,7 @@
 
 /* VU0/MMI helpers of the sphere grid drawing (abmap, ei_258140, ei_260A70). More of them, used by overlays as well, are in vu0.h. */
 
+#include "ffx/types.h"
 #include "vu0.h"
 
 /* ---- projection ---- */
