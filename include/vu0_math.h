@@ -415,4 +415,18 @@ static inline float vu0m_max(float a, float b) { return a > b ? a : b; }
 #define VU0M_SET_VEC(d, a) \
     ((d) = ({ Vu0Vec _a = (a); __typeof__(d) _d; __builtin_memcpy(&_d, &_a, sizeof(_d)); _d; }))
 
+/* ---- added with the conversion of src/game/op ---- */
+
+/* 4x4 matrix with x, y, z, 1 on its diagonal */
+static inline void vu0m_diagonal(void *m, float x, float y, float z)
+{
+    Vu0Vec row[4];
+
+    row[0] = vu0m_vec(x, 0.0f, 0.0f, 0.0f);
+    row[1] = vu0m_vec(0.0f, y, 0.0f, 0.0f);
+    row[2] = vu0m_vec(0.0f, 0.0f, z, 0.0f);
+    row[3] = vu0m_vec(0.0f, 0.0f, 0.0f, 1.0f);
+    __builtin_memcpy(m, row, sizeof(row));
+}
+
 #endif /* VU0_MATH_H */

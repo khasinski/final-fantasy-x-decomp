@@ -1535,21 +1535,10 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 }
 #endif
 
-/* C versions of the wrappers MIPS_ADDI and MIPS_ADDIU0 */
+/* C version of the wrapper MIPS_ADDIU0 */
 #if !VU0_ASM
-#undef MIPS_ADDI
 #undef MIPS_ADDIU0
-#define MIPS_ADDI(v, imm) ((v) += (imm))
 #define MIPS_ADDIU0(d, imm) ((d) = (imm))
-#endif
-
-/* MIPS_LD_CONST in two statements */
-#if VU0_ASM
-#define MIPS_LD_CONST_SPLIT(d, sym) \
-    __asm__ volatile(".set noat\nlui $1, %hi(" #sym ")\n.set at"); \
-    __asm__ volatile(".set noat\nld %0, %%lo(" #sym ")($1)\n.set at" : "=r"(d))
-#else
-#define MIPS_LD_CONST_SPLIT(d, sym) MIPS_LD_CONST(d, sym)
 #endif
 
 /* EE layout of a structure whose fields a helper names by their offset. The C versions use the fields. */
@@ -1584,5 +1573,288 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 #define MIPS_DMOVE(d, s) ((d) = (s))
 #define MIPS_DADDIU0(d, imm) ((d) = (imm))
 #endif
+
+/* ==== Added with the conversion of src/game/op ==== */
+
+/* C versions of single integer instructions: they have a plain C meaning and only stand in asm to keep their place */
+#if !VU0_ASM
+#undef MIPS_ADDI0
+#undef MIPS_ASM_ORI
+#define MIPS_ADDI0(d, imm) ((d) = (imm))
+#define MIPS_ASM_ORI(v, imm) ((v) |= (imm))
+/* The register number names a slot of vu0_regs */
+#undef MMI_ASM_LQ
+#undef MMI_ASM_LQ_IN2
+#undef MMI_ASM_SQ
+#define MMI_ASM_LQ(r, off, p) (vu0_regs.gpr[r] = vu0m_load((const u8 *)(p) + (off)))
+#define MMI_ASM_LQ_IN2(r, off, n, a, b) MMI_ASM_LQ(r, off, (n) ? (const u8 *)(b) : (const u8 *)(a))
+#define MMI_ASM_SQ(r, off, p) vu0m_store((u8 *)(p) + (off), vu0_regs.gpr[r])
+#endif
+
+/* MIPS_LD_CONST with one instruction per statement. The compiler counts statements when it decides what to move out of a
+ * loop, so the two are not interchangeable there. Two bare statements, so do not use it as the body of an if; a block or a do-while
+ * around them does not match in every file. */
+#if VU0_ASM
+#define MIPS_LD_CONST_SPLIT(d, sym) \
+    __asm__ volatile(".set noat\nlui $1, %hi(" #sym ")\n.set at"); \
+    __asm__ volatile(".set noat\nld %0, %%lo(" #sym ")($1)\n.set at" : "=r"(d))
+#else
+#define MIPS_LD_CONST_SPLIT(d, sym) MIPS_LD_CONST(d, sym)
+#endif
+
+/* Two written-out nops */
+#if VU0_ASM
+#define MIPS_NOP2() __asm__ volatile("nop\n\tsll $0, $0, 0")
+#else
+#define MIPS_NOP2() ((void)0)
+#endif
+
+/* Instruction set for the assembler: decides whether it pads a float compare before the branch that uses it */
+#if VU0_ASM
+#define MIPS_SET_ISA3() __asm__(".set mips3")
+#define MIPS_SET_ISA4() __asm__(".set mips4")
+#else
+#define MIPS_SET_ISA3() ((void)0)
+#define MIPS_SET_ISA4() ((void)0)
+#endif
+
+/* Stop with an address error: a store to address 0 */
+#if VU0_ASM
+#define MIPS_CRASH() __asm__ volatile("sw $0, 0x0($0)")
+#else
+#define MIPS_CRASH() __builtin_trap()
+#endif
+
+/* MIPS_STORE_RA_SPR(off): the scratchpad word at `off` = return address (through $v0).
+ * MIPS_STORE_RA_NOP(p): MIPS_STORE_RA followed by a written-out nop. */
+#if VU0_ASM
+#define MIPS_STORE_RA_SPR(off) \
+    __asm__ volatile("lui $2, 0x7000\n\tori $2, $2, " #off "\n\tsw $31, 0x0($2)" : : : "$2", "memory")
+#define MIPS_STORE_RA_NOP(p) __asm__ volatile("sw $31, 0x0(%0)\n\tnop" : : "r"(p))
+#else
+#define MIPS_STORE_RA_SPR(off) MIPS_STORE_RA((uptr)0x70000000 + (off))
+#define MIPS_STORE_RA_NOP(p) MIPS_STORE_RA((uptr)(p))
+#endif
+
+/* p[i] = GPR i as a word for a debug dump, p[0] = 0; p[1] ($at) is not stored. A port has no such registers. */
+#if VU0_ASM
+#define MIPS_DUMP_GPRS(p) \
+    __asm__ volatile("sw $0, 0x0(%0)\n\tsw $2, 0x8(%0)\n\tsw $3, 0xC(%0)\n\tsw $4, 0x10(%0)\n\tsw $5, 0x14(%0)\n\t" \
+                     "sw $6, 0x18(%0)\n\tsw $7, 0x1C(%0)\n\tsw $8, 0x20(%0)\n\tsw $9, 0x24(%0)\n\tsw $10, 0x28(%0)\n\t" \
+                     "sw $11, 0x2C(%0)\n\tsw $12, 0x30(%0)\n\tsw $13, 0x34(%0)\n\tsw $14, 0x38(%0)\n\tsw $15, 0x3C(%0)\n\t" \
+                     "sw $16, 0x40(%0)\n\tsw $17, 0x44(%0)\n\tsw $18, 0x48(%0)\n\tsw $19, 0x4C(%0)\n\tsw $20, 0x50(%0)\n\t" \
+                     "sw $21, 0x54(%0)\n\tsw $22, 0x58(%0)\n\tsw $23, 0x5C(%0)\n\tsw $24, 0x60(%0)\n\tsw $25, 0x64(%0)\n\t" \
+                     "sw $26, 0x68(%0)\n\tsw $27, 0x6C(%0)\n\tsw $28, 0x70(%0)\n\tsw $29, 0x74(%0)\n\tsw $30, 0x78(%0)\n\t" \
+                     "sw $31, 0x7C(%0)\n\tnop\n\tnop\n\tnop" \
+                     : : "r"(p) : "memory")
+#else
+#define MIPS_DUMP_GPRS(p) vu0m_zero(p, 0x80)
+#endif
+
+/* Clear 20 or 32 bytes, or one 0x100-byte record */
+#if VU0_ASM
+#define MMI_ZERO_20(p) __asm__ volatile("sq $0, 0(%0); sw $0, 0x10(%0)" : : "r"(p) : "memory")
+#define MMI_ZERO_32(p) __asm__ volatile("sq $0, 0(%0)\n\tsq $0, 0x10(%0)" : : "r"(p) : "memory")
+#define MMI_ZERO_256(p) \
+    __asm__ volatile("sq $0, 0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\t" \
+                     "sq $0, 0x40(%0)\n\tsq $0, 0x50(%0)\n\tsq $0, 0x60(%0)\n\tsq $0, 0x70(%0)\n\t" \
+                     "sq $0, 0x80(%0)\n\tsq $0, 0x90(%0)\n\tsq $0, 0xA0(%0)\n\tsq $0, 0xB0(%0)\n\t" \
+                     "sq $0, 0xC0(%0)\n\tsq $0, 0xD0(%0)\n\tsq $0, 0xE0(%0)\n\tsq $0, 0xF0(%0)" \
+                     : : "r"(p) : "memory")
+#else
+#define MMI_ZERO_20(p) vu0m_zero(p, 20)
+#define MMI_ZERO_32(p) vu0m_zero(p, 32)
+#define MMI_ZERO_256(p) vu0m_zero(p, 256)
+#endif
+
+/* The words of MMI_EXPAND_U8X4 stored at p + off; leaves v undefined */
+#if VU0_ASM
+#define MMI_EXPAND_U8X4_SQ(p, off, v) \
+    __asm__ volatile("pextlb %0, $0, %0\n\tpextlh %0, $0, %0\n\tsq %0, " #off "(%1)" : "+r"(v) : "r"(p) : "memory")
+#else
+#define MMI_EXPAND_U8X4_SQ(p, off, v) \
+    do { u_long128 _q = vu0m_expand_u8x4(v); __builtin_memcpy((u8 *)(p) + (off), &_q, 16); } while (0)
+#endif
+
+/* m = 4x4 unit matrix; a matrix with s, s, s, 1 on its diagonal; one with v.x, v.y, v.z, 1 */
+#if VU0_ASM
+#define MMI_UNIT_MATRIX(m) \
+    __asm__ volatile("lui $2, 0x3f80\n\tsq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\t" \
+                     "sw $2, 0x0(%0)\n\tsw $2, 0x14(%0)\n\tsw $2, 0x28(%0)\n\tsw $2, 0x3c(%0)" \
+                     : : "r"(m) : "$2", "memory")
+#define MMI_SCALE_MATRIX(m, s) \
+    __asm__ volatile("lui $2, 0x3f80\n\tsq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\t" \
+                     "swc1 %1, 0x0(%0)\n\tswc1 %1, 0x14(%0)\n\tswc1 %1, 0x28(%0)\n\tsw $2, 0x3c(%0)" \
+                     : : "r"(m), "f"(s) : "$2", "memory")
+#define MMI_SCALE_MATRIX_XYZ(m, v) \
+    __asm__ volatile("lui $2, 0x3f80\n\tlw $8, 0x0(%1)\n\tlw $9, 0x4(%1)\n\tlw $10, 0x8(%1)\n\t" \
+                     "sq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\t" \
+                     "sw $8, 0x0(%0)\n\tsw $9, 0x14(%0)\n\tsw $10, 0x28(%0)\n\tsw $2, 0x3c(%0)" \
+                     : : "r"(m), "r"(v) : "$2", "$8", "$9", "$10", "memory")
+#else
+#define MMI_UNIT_MATRIX(m) vu0m_diagonal(m, 1.0f, 1.0f, 1.0f)
+#define MMI_SCALE_MATRIX(m, s) vu0m_diagonal(m, s, s, s)
+#define MMI_SCALE_MATRIX_XYZ(m, v) \
+    vu0m_diagonal(m, ((const float *)(v))[0], ((const float *)(v))[1], ((const float *)(v))[2])
+#endif
+
+/* Start the VU0 random number generator from the low 23 bits of a word ($vf31) */
+#if VU0_ASM
+#define VU0_RAND_SEED(bits) __asm__ volatile("qmtc2.ni %0, $vf31\n\tvrinit R, $vf31x" : : "r"(bits))
+#else
+#define VU0_RAND_SEED(bits) (vu0_regs.r = (u32)(bits) & 0x7FFFFF)
+#endif
+
+/* dst = src with t.xyz added to its fourth row */
+static inline void vu0_translate_matrix(void *dst, const void *src, const void *t)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0x30(%1)\n\tlq $7, 0(%1)\n\tlq $8, 0x10(%1)\n\tlq $9, 0x20(%1)\n\t"
+                     "vadd.xyz $vf30, $vf30, $vf31\n\tsq $7, 0(%2)\n\tsq $8, 0x10(%2)\n\tsq $9, 0x20(%2)\n\t"
+                     "sqc2 $vf30, 0x30(%2)"
+                     : : "r"(t), "r"(src), "r"(dst) : "$7", "$8", "$9", "memory");
+#else
+    Vu0Vec row[4];
+
+    vu0m_load4(row, src);
+    row[3] = vu0m_addv(row[3], vu0m_load(t), 3);
+    __builtin_memcpy(dst, row, sizeof(row));
+#endif
+}
+
+/* dst = m * a for the upper three rows of both; the fourth row is that of a ($vf24-$vf30) */
+static inline void vu0_mul_matrix33(void *dst, const void *m, const void *a)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2 $vf28, 0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\t"
+                     "lqc2 $vf24, 0(%2)\n\tlqc2 $vf25, 0x10(%2)\n\tlqc2 $vf26, 0x20(%2)\n\tlqc2 $vf27, 0x30(%2)\n\t"
+                     "vmulax.xyzw ACC, $vf28, $vf24x\n\tvmadday.xyzw ACC, $vf29, $vf24y\n\tvmaddz.xyzw $vf24, $vf30, $vf24z\n\t"
+                     "vmulax.xyzw ACC, $vf28, $vf25x\n\tvmadday.xyzw ACC, $vf29, $vf25y\n\tvmaddz.xyzw $vf25, $vf30, $vf25z\n\t"
+                     "vmulax.xyzw ACC, $vf28, $vf26x\n\tvmadday.xyzw ACC, $vf29, $vf26y\n\tvmaddz.xyzw $vf26, $vf30, $vf26z\n\t"
+                     "sqc2 $vf24, 0(%0)\n\tsqc2 $vf25, 0x10(%0)\n\tsqc2 $vf26, 0x20(%0)\n\tsqc2 $vf27, 0x30(%0)"
+                     : : "r"(dst), "r"(m), "r"(a) : "memory");
+#else
+    Vu0Vec row[4], in[4];
+    int i;
+
+    vu0m_load4(row, m);
+    row[3] = vu0m_vec(0.0f, 0.0f, 0.0f, 0.0f);
+    vu0m_load4(in, a);
+    for (i = 0; i < 3; i++) {
+        in[i] = vu0m_xform(row, in[i].f[0], in[i].f[1], in[i].f[2], 0.0f);
+    }
+    __builtin_memcpy(dst, in, sizeof(in));
+#endif
+}
+
+/* dst = m[0] * v.x + m[1] * v.y + m[2] * v.z, all four lanes: vu0_apply_basis_vf4 on $vf26-$vf30 */
+static inline void vu0_apply_basis_vf26(void *dst, const void *m, const void *v)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2 $vf27, 0(%2)\n\tlqc2 $vf28, 0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\t"
+                     "vmulax.xyzw ACC, $vf28, $vf27x\n\tvmadday.xyzw ACC, $vf29, $vf27y\n\tvmaddz.xyzw $vf26, $vf30, $vf27z\n\t"
+                     "sqc2 $vf26, 0(%0)"
+                     : : "r"(dst), "r"(m), "r"(v) : "memory");
+#else
+    vu0_apply_basis_vf4(dst, m, v);
+#endif
+}
+
+/* p = m * (v.xyz, 1), dst = 28.4 fixed point of (p.xyz / p.w, p.w) ($vf26-$vf31) */
+static inline void vu0_project_point_ftoi4(void *dst, const void *m, const void *v)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2 $vf27, 0(%2)\n\tlqc2 $vf28, 0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\t"
+                     "lqc2 $vf31, 0x30(%1)\n\tvmulax.xyzw ACC, $vf28, $vf27x\n\tvmadday.xyzw ACC, $vf29, $vf27y\n\t"
+                     "vmaddaz.xyzw ACC, $vf30, $vf27z\n\tvmaddw.xyzw $vf26, $vf31, $vf0w\n\tvdiv Q, $vf0w, $vf26w\n\t"
+                     "vwaitq\n\tvmulq.xyz $vf26, $vf26, Q\n\tvftoi4.xyzw $vf27, $vf26\n\tsqc2 $vf27, 0(%0)"
+                     : : "r"(dst), "r"(m), "r"(v) : "memory");
+#else
+    Vu0Vec p;
+
+    vu0m_apply_point(&p, m, v);
+    vu0m_store(dst, vu0m_ftoiv(vu0m_scalev(p, vu0m_div(1.0f, p.f[3]), 3), 4, 4));
+#endif
+}
+
+/* dst[i].xyz = src[i].xyz / length, dst[i].w = src[i].w for the three axis rows of a matrix ($vf28, $vf31) */
+#if VU0_ASM
+#define VU0_NORMALIZE_ROW_INSNS(off) \
+    "lqc2 $vf31, " off "(%1)\n\tvmul.xyz $vf28, $vf31, $vf31\n\tvaddy.x $vf28, $vf28, $vf28y\n\t" \
+    "vaddz.x $vf28, $vf28, $vf28z\n\tvsqrt Q, $vf28x\n\tvwaitq\n\tvaddq.x $vf28, $vf0, Q\n\tvdiv Q, $vf0w, $vf28x\n\t" \
+    "vwaitq\n\tvmulq.xyz $vf31, $vf31, Q\n\tsqc2 $vf31, " off "(%0)\n\t"
+#endif
+static inline void vu0_normalize_basis(void *dst, const void *src)
+{
+#if VU0_ASM
+    __asm__ volatile(VU0_NORMALIZE_ROW_INSNS("0") VU0_NORMALIZE_ROW_INSNS("0x10") VU0_NORMALIZE_ROW_INSNS("0x20")
+                     : : "r"(dst), "r"(src) : "memory");
+#else
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        vu0m_store((Vu0Vec *)dst + i, vu0m_normalizev(vu0m_load((const Vu0Vec *)src + i)));
+    }
+#endif
+}
+
+/* dst.xyz = src.xyz * s with 12 bytes stored, and dst = src * s for four lanes ($vf30/$vf31) */
+static inline void vu0_scale_vec3_vf30(void *dst, const void *src, float s)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2 $vf30, 0(%1)\n\tmfc1 $3, %2\n\tqmtc2.ni $3, $vf31\n\tvmulx.xyz $vf30, $vf30, $vf31x\n\t"
+                     "qmfc2.ni $2, $vf30\n\tsd $2, 0(%0)\n\tpexew $2, $2\n\tsw $2, 8(%0)"
+                     : : "r"(dst), "r"(src), "f"(s) : "$2", "$3", "memory");
+#else
+    Vu0Vec v = vu0m_scalev(vu0m_load(src), s, 3);
+
+    __builtin_memcpy(dst, &v, 12);
+#endif
+}
+
+static inline void vu0_scale_xyzw_vf30(void *dst, const void *src, float s)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2 $vf30, 0(%1)\n\tmfc1 $3, %2\n\tqmtc2.ni $3, $vf31\n\tvmulx.xyzw $vf30, $vf30, $vf31x\n\t"
+                     "sqc2 $vf30, 0(%0)"
+                     : : "r"(dst), "r"(src), "f"(s) : "$3", "memory");
+#else
+    vu0m_scale(dst, src, s, 4);
+#endif
+}
+
+/* dst = (b.xyz - a.xyz, 1) ($vf30/$vf31) */
+static inline void vu0_direction(void *dst, const void *a, const void *b)
+{
+#if VU0_ASM
+    __asm__ volatile("lui $2, 0x3f80\n\tlqc2 $vf31, 0(%0)\n\tlqc2 $vf30, 0(%1)\n\tvsub.xyzw $vf31, $vf30, $vf31\n\t"
+                     "sqc2 $vf31, 0(%2)\n\tsw $2, 12(%2)"
+                     : : "r"(a), "r"(b), "r"(dst) : "$2", "memory");
+#else
+    Vu0Vec v = vu0m_subv(vu0m_load(b), vu0m_load(a), 3);
+
+    v.f[3] = 1.0f;
+    vu0m_store(dst, v);
+#endif
+}
+
+/* length of b.xyz - a.xyz: both vectors reach $vf30/$vf31 through GPRs (.word = vsqrt Q, $vf31x) */
+static inline float vu0_distance_xyz_gpr(const void *a, const void *b)
+{
+#if VU0_ASM
+    u_long128 p = *(const u_long128 *)a;
+    u_long128 q = *(const u_long128 *)b;
+    u32 bits;
+    float r;
+
+    __asm__ volatile("qmtc2.ni %2, $vf30\n\tqmtc2.ni %3, $vf31\n\tvsub.xyz $vf31, $vf31, $vf30\n\tvmul.xyz $vf31, $vf31, $vf31\n\t"
+                     "vaddy.x $vf31, $vf31, $vf31y\n\tvaddz.x $vf31, $vf31, $vf31z\n\t.word 0x4A1F03BD\n\tvwaitq\n\t"
+                     "vaddq.x $vf31, $vf0, Q\n\tqmfc2.ni %0, $vf31\n\tmtc1 %0, %1\n\tnop"
+                     : "=r"(bits), "=f"(r) : "r"(p), "r"(q));
+    return r;
+#else
+    return vu0m_sqrt(vu0m_dist2(a, b));
+#endif
+}
 
 #endif /* VU0_H */

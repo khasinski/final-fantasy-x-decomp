@@ -9,6 +9,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
+#include "op_vu0.h"
 
 void op_free(void *heap, void *p);
 
@@ -171,31 +172,14 @@ vu:
         __asm__ volatile("" : "+r"(pb));
         b = *pb;
         r2_2_1 = 0x3D800000;
-        __asm__ volatile("lqc2     $vf20, 0x0(%0)\n"
-                         "lqc2     $vf21, 0x10(%0)"
-                         :
-                         : "r"(a3)
-                         : "memory");
+        OPUS_MOTION_LOAD_POSITION(a3);
         b &= OPUS_SKIP_INTEGRATION;
-        __asm__ volatile("qmtc2.ni %0, $vf26" : : "r"(r2_2_1));
+        OPUS_MOTION_SET_SCALE(r2_2_1);
         if (b == 0) {
             t = (u16)th->updatesPaused;
-            __asm__ volatile("lqc2 $vf22, 0x20(%0)" : : "r"(a3) : "memory");
+            OPUS_MOTION_LOAD_VELOCITY(a3);
             if (t == 0) {
-                __asm__ volatile("lqc2     $vf23, 0x30(%0)\n"
-                                 "lqc2     $vf24, 0x40(%0)\n"
-                                 "lqc2     $vf25, 0x50(%0)\n"
-                                 "vadd.xyzw $vf22, $vf22, $vf24\n"
-                                 "vadd.xyzw $vf23, $vf23, $vf25\n"
-                                 "sqc2     $vf22, 0x20(%0)\n"
-                                 "sqc2     $vf23, 0x30(%0)\n"
-                                 "vadd.xyzw $vf20, $vf22, $vf20\n"
-                                 "vadd.xyzw $vf21, $vf23, $vf21\n"
-                                 "sqc2     $vf20, 0x0(%0)\n"
-                                 "sqc2     $vf21, 0x10(%0)"
-                                 :
-                                 : "r"(a3)
-                                 : "memory");
+                OPUS_MOTION_INTEGRATE(a3);
             }
         }
         /* DEBT(ORDER): keeps the compiler from pulling the next load into the delay slots of the branches above */
@@ -203,11 +187,7 @@ vu:
         c = sub->flags.mode;
         c &= OPUS_SKIP_POSITION_UPDATE;
         if (c == 0) {
-            __asm__ volatile("vmulx.xyzw $vf21, $vf21, $vf26x\n"
-                             "sqc2     $vf21, 0x60(%0)"
-                             :
-                             : "r"(a3)
-                             : "memory");
+            OPUS_MOTION_STORE_POS(a3);
             c = sub->updateSelector;
             /* DEBT(ORDER): Separate command decoding from the table lookup. */
             __asm__("" : "+r"(c));
@@ -607,12 +587,12 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
     switch (flags & 0xF000) {
     case 0x0000: {
         register u8 *ret __asm__("$2");
-        __asm__(".set mips3");
+        MIPS_SET_ISA3();
         if (a != b) {
             break;
         }
         ret = p + step;
-        __asm__(".set mips4");
+        MIPS_SET_ISA4();
         return (u16 *)ret;
     }
     case 0x1000:
@@ -622,11 +602,11 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
         __asm__("");
         return (u16 *)(p + step);
     case 0x2000:
-        __asm__(".set mips3");
+        MIPS_SET_ISA3();
         if (a <= b) {
             break;
         }
-        __asm__(".set mips4");
+        MIPS_SET_ISA4();
         return (u16 *)(p + step);
     case 0x3000:
         if (a < b) {
@@ -634,18 +614,18 @@ u16 *opu_float_cmp(ScriptThread *th, u16 *instruction)
         }
         return (u16 *)(p + step);
     case 0x4000:
-        __asm__(".set mips3");
+        MIPS_SET_ISA3();
         if (a >= b) {
             break;
         }
-        __asm__(".set mips4");
+        MIPS_SET_ISA4();
         return (u16 *)(p + step);
     case 0x5000:
-        __asm__(".set mips3");
+        MIPS_SET_ISA3();
         if (!(a > b)) {
             return (u16 *)(p + step);
         }
-        __asm__(".set mips4");
+        MIPS_SET_ISA4();
         break;
     }
     {
@@ -713,14 +693,14 @@ u16 *opu_gw_etc(ScriptThread *th, u16 *pc)
         __asm__(""); /* DEBT(ORDER): Read the current value and lower bound before the upper bound. */
         hi_i = (s16)pc[3];
         hi = (float)hi_i;
-        __asm__(".set mips3"); /* DEBT(ORDER): Keep the original MIPS III floating point comparisons. */
+        MIPS_SET_ISA3(); /* DEBT(ORDER): Keep the original MIPS III floating point comparisons. */
         if (cur < lo) {
             cur = lo;
         }
         if (cur > hi) {
             cur = hi;
         }
-        __asm__(".set mips4"); /* DEBT(ORDER): Restore the translation unit ISA after the clamp. */
+        MIPS_SET_ISA4(); /* DEBT(ORDER): Restore the translation unit ISA after the clamp. */
         *dp = cur;
         pc += 4;
         break;
@@ -741,25 +721,7 @@ void opus_osu_init_group(u16 i, u16 n) {
 
 /* DEBT(ORDER): direct sq stores avoid materializing a zero quadword in v0. */
 void opus_osu_init(ScriptSub *b) {
-    __asm__ volatile("sq       $0, 0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)\n"
-                     "sq       $0, 0x40(%0)\n"
-                     "sq       $0, 0x50(%0)\n"
-                     "sq       $0, 0x60(%0)\n"
-                     "sq       $0, 0x70(%0)\n"
-                     "sq       $0, 0x80(%0)\n"
-                     "sq       $0, 0x90(%0)\n"
-                     "sq       $0, 0xA0(%0)\n"
-                     "sq       $0, 0xB0(%0)\n"
-                     "sq       $0, 0xC0(%0)\n"
-                     "sq       $0, 0xD0(%0)\n"
-                     "sq       $0, 0xE0(%0)\n"
-                     "sq       $0, 0xF0(%0)"
-                     :
-                     : "r"(b)
-                     : "memory");
+    MMI_ZERO_256(b);
     b->data.draw.color.word = 0x80808080;
 }
 
@@ -1191,9 +1153,9 @@ float opus_cscale_get(int id, int live)
         a = T6_INTCALL(Ch_GetFixHeight, chr);
         b = _Ch_GetThickness(chr);
     }
-    __asm__(".set mips3");
+    MIPS_SET_ISA3();
     m = a < b ? b : a;
-    __asm__(".set mips4");
+    MIPS_SET_ISA4();
     return m / 18.0f;
 }
 

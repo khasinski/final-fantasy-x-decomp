@@ -20,12 +20,19 @@ a C version for other compilers. A port then replaces a few headers instead of e
 | `src/game/particle/ke_vu0.h` | The ribbon and the haze sprite of `ke_2803C0.c`, and the bodies of the `KeVu0*` functions |
 | `src/game/op/opp_vu0.h`, `opu/opu_vu0.h`, `src/game/abm/abm_vu0.h` | Trails, lights and script animations; script commands; sphere grid |
 | `src/game/op/opu/opu_mdc_break_vu0.h` | The breaking model |
-| `src/game/op/op_md_vu0.h`, `op_shape_vu0.h` | Model drawers, **no C version yet** |
+| `src/game/op/op_vu0.h`, `op_light_vu0.h` | Helpers of the effect runtime: colours, random numbers, GS words, character lighting |
+| `src/game/op/op_md_vu0.h`, `op_shape_vu0.h` | Model and shape drawers. The C versions of the model drawers are in `op_md_c.h`, one routine per way of sending the packets |
+| `src/game/op/op_md_scratch.h` | The scratchpad block of the drawers: the EE layout, and the same members with wide pointers |
 
 A port defines `Vu0Regs vu0_regs = VU0_REGS_INIT;` and `Vu0Vec vu0_data_mem[256];` in one source file. SIMD code belongs in `vu0_math.h`.
 
 `python3 -P tests/test_vu0_helpers.py` checks the C versions: it takes the assembly from the headers, runs it in a small
 interpreter on random data and compares the result with the compiled C. Add a line to `CASES` for each new helper.
+`tests/test_op_draw_vu0.py` does the same for the model and shape drawers, with loops, pointers and the DMA channels. The number
+of random models per drawer is 8, `SEEDS=60` runs more. Both tests ignore lanes that the assembly fills from left-over registers.
+The C drawers differ from the assembly in cases that the test does not cover: a `ONE8` packet of more than 0xF0000 bytes (the original
+continues without a GIF tag), and a shape packet with no shapes (the original draws one).
+A third case has not come up in the random data: a clipped polygon with no corner left, where the original goes on with stale data.
 
 ## Rules for a helper
 
@@ -92,10 +99,9 @@ to compile for a port, which marks it as not converted. `VU0_LQC2` and `VU0_SQC2
 Pilot, done: `src/game/chr` and `src/game/main`, except `ch_1074A8.c` (two loads relative to `$gp`).
 Also done: `src/game/particle`, `src/game/abm`, `src/game/op/opu` and `src/game/op/opp_*.c`.
 
+The resident effect code `src/game/op/op_*.c` and `opus_*.c` is done, with the model drawers.
 Also done: `rc`, `yi`, `sa`, `platform`, with helpers in `ffx/rc_vu0.h`, `ffx/yi_vu0.h`, `ffx/vu0_lib.h` and `ffx/vu0_dev.h`.
 
 1. `battle/`, `tk/`, `atel/`, `menu/`: short blocks, few per function.
-2. `op/` without the model drawers (`op_2B4FF8`, `op_2B33F8`, `opf_2B0FC0` already have local inline functions: move them to the header).
-3. `op_md_vu0.h`, `op_shape_vu0.h`: long hand-scheduled blocks with register state and clip flags.
-   Write the C from the comments and test it like `ppp_refract_vu0.h` or `ke_vu0.h`.
-4. `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.
+2. `op/opf_*.c`: `opf_2B0FC0` already has local inline functions, move them to a header.
+3. `overlays/`: mostly the same operations as in `src/game`. Use the shared helpers, starting with the headers that several overlays include.

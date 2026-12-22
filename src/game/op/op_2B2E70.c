@@ -8,6 +8,7 @@
 #include "ffx/particle_vector.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
+#include "op_vu0.h"
 
 
 void op_func_ot_free(u32 id, s32 bank)
@@ -51,30 +52,6 @@ void op_func_final_free(u32 id) {
     op_func_ot_free(id, OP_TIMED_BANK_3);
 }
 
-#define MAKE_XYZ2_7000(dst) do { \
-    u_long128 _q; \
-    __asm__ volatile("ori %0, $0, 0xFFFF\n\t" \
-                     "dsll %0, %0, 16\n\t" \
-                     "ori %0, %0, 0xFFFE\n\t" \
-                     "pcpyld %0, %0, $0\n\t" \
-                     "addiu %0, $0, 0x7000\n\t" \
-                     "dsll32 %0, %0, 0\n\t" \
-                     "ori %0, %0, 0x7000" : "=r"(_q)); \
-    (dst) = _q; \
-} while (0)
-
-#define MAKE_XYZ2_9000(dst) { \
-    u_long128 _q; \
-    __asm__ volatile("ori %0, $0, 0xFFFF\n\t" \
-                     "dsll %0, %0, 16\n\t" \
-                     "ori %0, %0, 0xFFFE\n\t" \
-                     "pcpyld %0, %0, $0\n\t" \
-                     "ori %0, $0, 0x9000\n\t" \
-                     "dsll32 %0, %0, 0\n\t" \
-                     "ori %0, %0, 0x9000" : "=r"(_q)); \
-    (dst) = _q; \
-}
-
 void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
 {
     u_long128 qcol;
@@ -88,13 +65,10 @@ void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
     p[0x20] = a2;
     p[0x24] = a3;
     *(u64 *)(p + 0x28) = 0x42ULL;
-    __asm__ volatile("pextlb   %0, $0, %1\n"
-                     "pextlh   %0, $0, %0"
-                     : "=r"(qcol)
-                     : "r"(col));
+    MMI_EXPAND_U8X4(qcol, col);
     *(u_long128 *)(p + 0x30) = qcol;
-    MAKE_XYZ2_7000(v0);
-    MAKE_XYZ2_9000(v1);
+    OP_XYZ2_FAR_7000(v0);
+    OP_XYZ2_FAR_9000(v1);
     *(u_long128 *)(p + 0x40) = v0;
     *(u_long128 *)(p + 0x50) = v1;
     ((void (*)(void *, s32, s32, s32))op_packet_add_ot_after_ppp)(p, 6, 0x17, 0);
@@ -120,11 +94,9 @@ void op_flash_path3(s32 col, s32 a1, s32 a2)
     *(u64 *)(p + 0x38) = 0x47ULL;
     p[0x20] = b1;
     p[0x24] = b2;
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(col) : "r"(col));
-    __asm__ volatile("pextlh %0, $0, %1" : "=r"(col) : "r"(col));
-    __asm__ volatile("sq %0, 0x40(%1)" : : "r"(col), "r"(p) : "memory");
-    MAKE_XYZ2_7000(v0);
-    MAKE_XYZ2_9000(v1);
+    MMI_EXPAND_U8X4_SQ(p, 0x40, col);
+    OP_XYZ2_FAR_7000(v0);
+    OP_XYZ2_FAR_9000(v1);
     *(u_long128 *)(p + 0x50) = v0;
     *(u_long128 *)(p + 0x60) = v1;
     *(u_long128 *)(p + 0x70) = gs->test.quad;
@@ -255,10 +227,7 @@ void op_frame_draw_acc_path3(int arg0)
     pkt.xyz1_z = 1;
     pkt.xyz1_f = 0;
     c = 0x80808080;
-    __asm__ volatile("pextlb   %0, $0, %1\n"
-                     "pextlh   %0, $0, %0"
-                     : "=r"(col)
-                     : "r"(c));
+    MMI_EXPAND_U8X4(col, c);
     pkt.rgbaq = col;
     pkt.gif2_hi = 0xEEEEEEEEEEULL;
     __asm__("");

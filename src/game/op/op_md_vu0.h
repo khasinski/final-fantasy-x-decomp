@@ -1,6 +1,16 @@
 #ifndef FFX_OP_MD_VU0_H
 #define FFX_OP_MD_VU0_H
 
+/* Model renderer blocks of op_2B6B50.c. The asm needs the EE layout of ModelRenderScratch; op_md_c.h has the same
+ * macros in C, working on its members. */
+#include "vu0.h"
+#include "op_md_scratch.h"
+#include "ffx/model_draw.h"
+
+#if !VU0_ASM
+#include "op_md_c.h"
+#else
+
 /* Draw loops exhaust the ee-gcc operand budget. Keep their remaining
  * scratch displacements in one table checked against the C layout. */
 #define OP_MD_STRING_INNER(x) #x
@@ -20,8 +30,6 @@
 #define OP_MD_OFFSET_vertices 0x394
 #define OP_MD_OFFSET_clip 0x398
 
-/* The scratch holds pointers, so the displacements describe the EE layout only. */
-#if defined(_R5900) || defined(__R5900__)
 typedef char ModelDrawOffsetCheck[
     (offsetof(ModelRenderScratch, orderingTable) == OP_MD_OFFSET_orderingTable &&
      offsetof(ModelRenderScratch, triangles) == OP_MD_OFFSET_triangles &&
@@ -36,7 +44,6 @@ typedef char ModelDrawOffsetCheck[
      offsetof(ModelRenderScratch, state.request.flags) == OP_MD_OFFSET_flags &&
      offsetof(ModelRenderScratch, vertices) == OP_MD_OFFSET_vertices &&
      offsetof(ModelRenderScratch, clip) == OP_MD_OFFSET_clip) ? 1 : -1];
-#endif
 
 /* The upper nibble of GIFtag byte 7 is NREG. Some paths include two
  * extra quadwords in the packet stride. */
@@ -180,6 +187,8 @@ typedef char OmdDrawRecordCheck[
         "sq $2, 0x0(%0)\n\t" \
         : : "r"(dst), "r"(src) \
         : "$2", "memory")
+/* Row 0..4 of the draw request */
+#define OP_MD_COPY_REQUEST(dst, src, row) OP_MD_COPY_QW(dst, src)
 
 /* Tier 1 (docs/ASM_POLICY.md section 4): one sqc2 instruction. */
 #define OP_MD_STORE_COLOR(base) \
@@ -9918,10 +9927,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -9930,8 +9939,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -10126,10 +10135,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -10138,8 +10147,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -10366,10 +10375,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -10378,8 +10387,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -10591,10 +10600,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -10603,8 +10612,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -10853,10 +10862,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -10865,8 +10874,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -11056,10 +11065,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -11068,8 +11077,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -11292,10 +11301,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -11304,8 +11313,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 5f\n\t" \
         "nop\n\t" \
@@ -11507,10 +11516,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -11519,8 +11528,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 5f\n\t" \
         "nop\n\t" \
@@ -11759,10 +11768,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -11771,8 +11780,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 5f\n\t" \
         "nop\n\t" \
@@ -12000,10 +12009,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -12012,8 +12021,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 5f\n\t" \
         "nop\n\t" \
@@ -12467,10 +12476,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -12479,8 +12488,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -12731,10 +12740,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -12743,8 +12752,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -13034,10 +13043,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -13046,8 +13055,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -13328,10 +13337,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -13340,8 +13349,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -13667,10 +13676,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -13679,8 +13688,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf19w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf19w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -13965,10 +13974,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -13977,8 +13986,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf19w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf19w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -14293,10 +14302,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -14305,8 +14314,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf19w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf19w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -14613,10 +14622,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -14625,8 +14634,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf19w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf19w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 4f\n\t" \
         "nop\n\t" \
@@ -14961,10 +14970,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -14973,8 +14982,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -15212,10 +15221,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -15224,8 +15233,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -15502,10 +15511,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -15514,8 +15523,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -15776,10 +15785,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -15788,8 +15797,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 6f\n\t" \
         "nop\n\t" \
@@ -16087,10 +16096,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -16099,8 +16108,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 7f\n\t" \
         "nop\n\t" \
@@ -16349,10 +16358,10 @@ typedef char OmdDrawRecordCheck[
         "vmax.xyz $vf5, $vf5, $vf3\n\t" \
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -16361,8 +16370,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 7f\n\t" \
         "nop\n\t" \
@@ -16650,10 +16659,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -16662,8 +16671,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 7f\n\t" \
         "nop\n\t" \
@@ -16939,10 +16948,10 @@ typedef char OmdDrawRecordCheck[
         "vmini.xyz $vf6, $vf1, $vf2\n\t" \
         "vmini.xyz $vf6, $vf6, $vf3\n\t" \
         "vmini.xyz $vf6, $vf6, $vf4\n\t" \
-        ".word 0x4B9C29FF # vclipw.xyz $vf5xyz, $vf28w\n\t" \
-        ".word 0x4B9C31FF # vclipw.xyz $vf6xyz, $vf28w\n\t" \
-        ".word 0x4B9D29FF # vclipw.xyz $vf5xyz, $vf29w\n\t" \
-        ".word 0x4B9D31FF # vclipw.xyz $vf6xyz, $vf29w\n\t" \
+        ".word 0x4B9C29FF # vclipw.xy $vf5xy, $vf28w\n\t" \
+        ".word 0x4B9C31FF # vclipw.xy $vf6xy, $vf28w\n\t" \
+        ".word 0x4B9D29FF # vclipw.xy $vf5xy, $vf29w\n\t" \
+        ".word 0x4B9D31FF # vclipw.xy $vf6xy, $vf29w\n\t" \
         "lui $2, 0x28\n\t" \
         "ori $2, $2, 0x514a\n\t" \
         "addiu $3, $0, 0x810\n\t" \
@@ -16951,8 +16960,8 @@ typedef char OmdDrawRecordCheck[
         "vnop\n\t" \
         "vnop\n\t" \
         "cfc2.ni $4, $vi18\n\t" \
-        ".word 0x4A5B29FF # vclipw.xyz $vf5xyz, $vf27w\n\t" \
-        ".word 0x4A5B31FF # vclipw.xyz $vf6xyz, $vf27w\n\t" \
+        ".word 0x4A5B29FF # vclipw.z $vf5z, $vf27w\n\t" \
+        ".word 0x4A5B31FF # vclipw.z $vf6z, $vf27w\n\t" \
         "and $4, $4, $2\n\t" \
         "bnez $4, 7f\n\t" \
         "nop\n\t" \
@@ -17200,5 +17209,7 @@ typedef char OmdDrawRecordCheck[
     }
 
 /* --- op_md_path3 (direct-GIF lit/unlit/env model renderer) --- */
+
+#endif /* VU0_ASM */
 
 #endif

@@ -1,0 +1,534 @@
+#ifndef FFX_OP_VU0_H
+#define FFX_OP_VU0_H
+
+/* VU0, MMI and hardware helpers of the effect code in src/game/op: the asm that matches the original and the same
+ * operation in C. The general ones are in vu0.h. */
+#include "vu0.h"
+#include "ffx/dma_channel.h"
+#include "ffx/op_trail.h"
+#include "ffx/varargs.h"
+
+/* INLINE_ASM: Start the GIF DMA channel in chain mode at the scratchpad packet buf + 0x100.
+ * Evidence: a dead `li $3, 4` (unused channel mask), impossible from C at -O2, and fixed registers in every copy. */
+#if VU0_ASM
+#define OP_GIF_DMA_KICK(buf) \
+    __asm__ volatile( \
+        "lui   $5, 0x8000\n\t" \
+        "ori   $5, $5, 0x100\n\t" \
+        "addu  $5, %0, $5\n\t" \
+        "lui   $2, 0x1000\n\t" \
+        "ori   $2, $2, 0x8000\n\t" \
+        "li    $3, 4\n\t" \
+        "li    $4, 0x105\n\t" \
+        "sw    $0, 0x2020($2)\n\t" \
+        "sw    $5, 0x2030($2)\n\t" \
+        "sw    $4, 0x2000($2)" \
+        : : "r"(buf) : "$2", "$3", "$4", "$5", "memory")
+#else
+#define OP_GIF_DMA_KICK(buf) \
+    (DMA_GIF_CHANNEL->qwc = 0, DMA_GIF_CHANNEL->tadr = DMA_SCRATCHPAD_ADDR((u8 *)(buf) + 0x100), \
+     DMA_GIF_CHANNEL->chcr.word = 0x105)
+#endif
+
+/* One step of filling four parallel tables with the quadword q: stores it at all four pointers and advances a and b;
+ * OP_FILL4_NEXT advances the other two. */
+#if VU0_ASM
+#define OP_FILL4_STORE(q, a, b, c, d) \
+    __asm__ volatile("sq %2, 0(%3)\n\tsq %2, 0(%4)\n\tsq %2, 0(%5)\n\tsq %2, 0(%6)\n\taddi %0, %0, 0x10\n\taddi %1, %1, 0x10" \
+                     : "+r"(a), "+r"(b) : "r"(q), "r"(a), "r"(b), "r"(c), "r"(d) : "memory")
+#define OP_FILL4_NEXT(c, d) __asm__ volatile("addi %0, %0, 0x10\n\taddi %1, %1, 0x10" : "+r"(c), "+r"(d))
+#else
+#define OP_FILL4_STORE(q, a, b, c, d) \
+    (*(u_long128 *)(a) = *(u_long128 *)(b) = *(u_long128 *)(c) = *(u_long128 *)(d) = (q), (a) += 0x10, (b) += 0x10)
+#define OP_FILL4_NEXT(c, d) ((c) += 0x10, (d) += 0x10)
+#endif
+
+/* ---- colours ---- */
+
+/* out = the four floats at base + off, limited to 0..255, as an RGBA word. tmp is an integer scratch variable. */
+#if VU0_ASM
+#define OP_CLAMP_RGBA(out, base, off, tmp) \
+    { \
+        VU0_LQC2(31, off, base); \
+        tmp = 0x437F0000U; \
+        __asm__ volatile( \
+            "ctc2.ni %1, $vi21\n\t" \
+            "vsub.xyzw $vf30, $vf0, $vf0\n\t" \
+            "vminii.xyzw $vf31, $vf31, I\n\t" \
+            "vmax.xyzw $vf31, $vf31, $vf30\n\t" \
+            "vftoi0.xyzw $vf31, $vf31\n\t" \
+            "qmfc2.ni %0, $vf31\n\t" \
+            "ppach %0, $0, %0\n\t" \
+            "ppacb %0, $0, %0" \
+            : "=r"(out) \
+            : "r"(tmp)); \
+    }
+#else
+#define OP_CLAMP_RGBA(out, base, off, tmp) ((out) = vu0m_pack_rgba((const u8 *)(base) + (off)))
+static inline u32 vu0m_pack_rgba(const void *color)
+{
+    Vu0Vec v = vu0m_ftoiv(vu0m_clampv(vu0m_load(color), 0.0f, 255.0f, 4), 0, 4);
+
+    return v.u[0] | v.u[1] << 8 | v.u[2] << 16 | v.u[3] << 24;
+}
+#endif
+
+/* dst[i] = byte i of rgba / 128 */
+static inline void op_rgba_to_shade(float *dst, int rgba)
+{
+#if VU0_ASM
+    __asm__ volatile("pextlb   $2, $0, %1\n\t"
+                     "pextlh   $2, $0, $2\n\t"
+                     "qmtc2.ni $2, $vf31\n\t"
+                     "vitof0.xyzw $vf31, $vf31\n\t"
+                     "sqc2     $vf31, 0(%0)\n\t"
+                     "lui      $2, 0x437f\n\t"
+                     "lui      $3, 0x3c00\n\t"
+                     "ctc2.ni  $2, $vi21\n\t"
+                     "qmtc2.ni $3, $vf29\n\t"
+                     "lqc2     $vf31, 0(%0)\n\t"
+                     "vmulx.xyzw $vf31, $vf31, $vf29x\n\t"
+                     "vsub.xyzw $vf30, $vf0, $vf0\n\t"
+                     "vminii.xyzw $vf31, $vf31, I\n\t"
+                     "vmax.xyzw $vf31, $vf31, $vf30\n\t"
+                     "sqc2     $vf31, 0(%0)"
+                     : : "r"(dst), "r"(rgba) : "$2", "$3", "memory");
+#else
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        dst[i] = (float)((u32)rgba >> (i * 8) & 0xFF) / 128.0f;
+    }
+#endif
+}
+
+/* dst.xyz = the two colour factors of a character multiplied, 1.0 for 0x80 * 0x80; dst.w = alpha byte of the first */
+static inline void op_status_shade(float *dst, const OpCharacterStatus *status)
+{
+#if VU0_ASM
+    __asm__ volatile("lw       $2, 0x10(%1)\n\t"
+                     "pextlb   $2, $0, $2\n\t"
+                     "pextlh   $2, $0, $2\n\t"
+                     "qmtc2.ni $2, $vf31\n\t"
+                     "vitof0.xyzw $vf31, $vf31\n\t"
+                     "lw       $3, 0x18(%1)\n\t"
+                     "pextlb   $3, $0, $3\n\t"
+                     "pextlh   $3, $0, $3\n\t"
+                     "qmtc2.ni $3, $vf30\n\t"
+                     "vitof0.xyzw $vf30, $vf30\n\t"
+                     "lui      $2, 0x3880\n\t"
+                     "qmtc2.ni $2, $vf29\n\t"
+                     "vmul.xyz $vf31, $vf30, $vf31\n\t"
+                     "vmulx.xyz $vf31, $vf31, $vf29x\n\t"
+                     "sqc2     $vf31, 0(%0)"
+                     : : "r"(dst), "r"(status) : "$2", "$3", "memory");
+#else
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        dst[i] = (float)(status->primaryRgba >> (i * 8) & 0xFF) * (float)(status->secondaryRgba >> (i * 8) & 0xFF) / 16384.0f;
+    }
+    dst[3] = (float)(status->primaryRgba >> 24);
+#endif
+}
+
+/* ---- light fade of opu_ffxlight ---- */
+
+/* light[0] = t->pos - src->pos, light[1] = (src->params[0].xyz * w / 32768, w) with w = src->params[0].w */
+static inline void op_light_from_slot(void *light, const ScriptSub *t, const ScriptSub *src)
+{
+#if VU0_ASM
+    __asm__ volatile("lqc2     $vf16, 0x90(%0)\n\t"
+                     "lqc2     $vf17, 0x90(%1)\n\t"
+                     "vsub.xyzw $vf31, $vf16, $vf17\n\t"
+                     "sqc2     $vf31, 0x0(%2)\n\t"
+                     "lui      $3, 0x3800\n\t"
+                     "qmtc2.ni $3, $vf12\n\t"
+                     "lqc2     $vf31, 0x30(%1)\n\t"
+                     "vmulw.xyz $vf31, $vf31, $vf31w\n\t"
+                     "vmulx.xyz $vf31, $vf31, $vf12x\n\t"
+                     "sqc2     $vf31, 0x10(%2)"
+                     : : "r"(t), "r"(src), "r"(light) : "$3", "memory");
+#else
+    Vu0Vec color = vu0m_load(&src->params[0]);
+
+    vu0m_sub(light, t->pos, src->pos, 4);
+    vu0m_store((Vu0Vec *)light + 1, vu0m_scalev(vu0m_scalev(color, color.f[3], 3), 1.0f / 32768.0f, 3));
+#endif
+}
+
+#if !VU0_ASM
+static inline Vu0Vec vu0m_blend_light(Vu0Vec v, Vu0Vec base)
+{
+    v = vu0m_scalev(vu0m_scalev(vu0m_subv(v, base, 4), vu0_regs.vf[13].f[0], 3), vu0_regs.vf[12].f[0], 3);
+    v = vu0m_addv(v, base, 3);
+    v.f[3] = 1.0f;
+    return v;
+}
+#endif
+
+/* light[0].xyz moves from base[0] towards light[0] by t * scale, w = 1. scale is given as float bits.
+ * op_light_blend_color then does the same for the colour light[1], limited to 0..limit; it uses the factors of the
+ * direction, which stay in $vf12/$vf13. */
+static inline void op_light_blend_direction(void *light, const void *base, float t, u32 scale)
+{
+#if VU0_ASM
+    __asm__ volatile("qmtc2.ni %0, $vf12\n\t"
+                     "mfc1     $3, %1\n\t"
+                     "qmtc2.ni $3, $vf13\n\t"
+                     "lqc2     $vf16, 0x0(%2)\n\t"
+                     "lqc2     $vf17, 0x0(%3)\n\t"
+                     "vsub.xyzw $vf31, $vf16, $vf17\n\t"
+                     "vmulx.xyz $vf31, $vf31, $vf13x\n\t"
+                     "vmulx.xyz $vf31, $vf31, $vf12x\n\t"
+                     "vadd.xyz $vf31, $vf31, $vf17\n\t"
+                     "vmove.w  $vf31, $vf0\n\t"
+                     "sqc2     $vf31, 0x0(%2)"
+                     : : "r"(scale), "f"(t), "r"(light), "r"(base) : "$3", "memory");
+#else
+    vu0_regs.vf[12].u[0] = scale;
+    vu0_regs.vf[13].f[0] = t;
+    vu0m_store(light, vu0m_blend_light(vu0m_load(light), vu0m_load(base)));
+#endif
+}
+
+static inline void op_light_blend_color(void *light, const void *base, u32 limit)
+{
+#if VU0_ASM
+    __asm__ volatile("ctc2.ni  %0, $vi21\n\t"
+                     "vsub.xyzw $vf30, $vf0, $vf0\n\t"
+                     "lqc2     $vf16, 0x10(%1)\n\t"
+                     "lqc2     $vf17, 0x10(%2)\n\t"
+                     "vsub.xyzw $vf31, $vf16, $vf17\n\t"
+                     "vmulx.xyz $vf31, $vf31, $vf13x\n\t"
+                     "vmulx.xyz $vf31, $vf31, $vf12x\n\t"
+                     "vadd.xyz $vf31, $vf31, $vf17\n\t"
+                     "vminii.xyzw $vf31, $vf31, I\n\t"
+                     "vmax.xyzw $vf31, $vf31, $vf30\n\t"
+                     "vmove.w  $vf31, $vf0\n\t"
+                     "sqc2     $vf31, 0x10(%1)"
+                     : : "r"(limit), "r"(light), "r"(base) : "memory");
+#else
+    Vu0Vec *color = (Vu0Vec *)light + 1;
+    Vu0Vec v = vu0m_blend_light(vu0m_load(color), vu0m_load((const Vu0Vec *)base + 1));
+
+    vu0m_store(color, vu0m_clampv(v, 0.0f, vu0m_float((s32)limit), 3));
+#endif
+}
+
+/* ---- command slots (opus_294CD8.c) ----
+ * p points at six vectors: position[2], velocity[2], acceleration[2] of a ScriptSub, followed by its pos.
+ * $vf20/$vf21 = position, $vf22/$vf23 = velocity, $vf26x = scale of the final position. */
+#if VU0_ASM
+#define OPUS_MOTION_LOAD_POSITION(p) __asm__ volatile("lqc2 $vf20, 0x0(%0)\n\tlqc2 $vf21, 0x10(%0)" : : "r"(p) : "memory")
+#define OPUS_MOTION_SET_SCALE(bits) __asm__ volatile("qmtc2.ni %0, $vf26" : : "r"(bits))
+#define OPUS_MOTION_LOAD_VELOCITY(p) __asm__ volatile("lqc2 $vf22, 0x20(%0)" : : "r"(p) : "memory")
+/* velocity += acceleration, position += velocity, both stored */
+#define OPUS_MOTION_INTEGRATE(p) \
+    __asm__ volatile("lqc2 $vf23, 0x30(%0)\n\tlqc2 $vf24, 0x40(%0)\n\tlqc2 $vf25, 0x50(%0)\n\t" \
+                     "vadd.xyzw $vf22, $vf22, $vf24\n\tvadd.xyzw $vf23, $vf23, $vf25\n\t" \
+                     "sqc2 $vf22, 0x20(%0)\n\tsqc2 $vf23, 0x30(%0)\n\t" \
+                     "vadd.xyzw $vf20, $vf22, $vf20\n\tvadd.xyzw $vf21, $vf23, $vf21\n\t" \
+                     "sqc2 $vf20, 0x0(%0)\n\tsqc2 $vf21, 0x10(%0)" \
+                     : : "r"(p) : "memory")
+/* pos = position[1] * scale */
+#define OPUS_MOTION_STORE_POS(p) \
+    __asm__ volatile("vmulx.xyzw $vf21, $vf21, $vf26x\n\tsqc2 $vf21, 0x60(%0)" : : "r"(p) : "memory")
+#else
+#define OPUS_MOTION_LOAD_POSITION(p) \
+    (vu0_regs.vf[20] = vu0m_load(p), vu0_regs.vf[21] = vu0m_load((const Vu0Vec *)(p) + 1))
+#define OPUS_MOTION_SET_SCALE(bits) (vu0_regs.vf[26].f[0] = VU0M_RAW(bits))
+#define OPUS_MOTION_LOAD_VELOCITY(p) (vu0_regs.vf[22] = vu0m_load((const Vu0Vec *)(p) + 2))
+static inline void OPUS_MOTION_INTEGRATE(void *p)
+{
+    Vu0Vec *v = p, *vf = vu0_regs.vf;
+
+    vf[22] = vu0m_addv(vf[22], vu0m_load(&v[4]), 4);
+    vf[23] = vu0m_addv(vu0m_load(&v[3]), vu0m_load(&v[5]), 4);
+    vf[20] = vu0m_addv(vf[22], vf[20], 4);
+    vf[21] = vu0m_addv(vf[23], vf[21], 4);
+    vu0m_store(&v[2], vf[22]);
+    vu0m_store(&v[3], vf[23]);
+    vu0m_store(&v[0], vf[20]);
+    vu0m_store(&v[1], vf[21]);
+}
+#define OPUS_MOTION_STORE_POS(p) \
+    vu0m_store((Vu0Vec *)(p) + 6, vu0_regs.vf[21] = vu0m_scalev(vu0_regs.vf[21], vu0_regs.vf[26].f[0], 4))
+#endif
+
+/* ---- random numbers (op_2B33F8.c) ----
+ * r = next number of the VU0 generator, in [1, 2). The value is r * 2 - 3 (signed, [-1, 1)) or r - 1 (unsigned, [0, 1)),
+ * times range. The generator restarts from the bits of r - 1.8872: 23 bits, the exponent does not matter. */
+#if VU0_ASM
+#define OP_RAND_SIGNED_INSNS(range) \
+    "lui      $3, 0x4000\n\t" \
+    "lui      $4, 0x4040\n\t" \
+    "lui      $5, 0x3ff1\n\t" \
+    "ori      $5, $5, 0x9120\n\t" \
+    "vrnext.xyzw $vf31, R\n\t" \
+    range \
+    "qmtc2.ni $3, $vf29\n\t" \
+    "qmtc2.ni $4, $vf28\n\t" \
+    "qmtc2.ni $5, $vf27\n\t" \
+    "vmul.x   $vf31, $vf31, $vf29\n\t" \
+    "vsubx.w  $vf25, $vf31, $vf27x\n\t" \
+    "vsub.x   $vf31, $vf31, $vf28\n\t"
+#define OP_RAND_UNSIGNED_INSNS(range) \
+    "lui      $3, 0x3f80\n\t" \
+    "lui      $5, 0x3ff1\n\t" \
+    "ori      $5, $5, 0x9120\n\t" \
+    "vrnext.xyzw $vf31, R\n\t" \
+    range \
+    "qmtc2.ni $3, $vf29\n\t" \
+    "qmtc2.ni $5, $vf27\n\t" \
+    "vsub.x   $vf31, $vf31, $vf29\n\t" \
+    "vsubx.w  $vf25, $vf31, $vf27x\n\t"
+#define OP_RAND_FLOAT_RESULT_INSNS \
+    "vmul.x   $vf31, $vf31, $vf30\n\t" \
+    "qmfc2.ni %0, $vf31\n\t" \
+    "mtc1     %0, %1\n\t" \
+    "vrinit   R, $vf25w"
+#define OP_RAND_INT_RESULT_INSNS \
+    "vmul.x   $vf30, $vf31, $vf30\n\t" \
+    "vftoi0.x $vf30, $vf30\n\t" \
+    "qmfc2.ni %0, $vf30\n\t" \
+    "vrinit   R, $vf25w"
+/* out = random value as a float, or as an int cut towards zero. bits is an integer scratch variable. */
+#define OP_RAND_FLOAT(out, bits, range) \
+    { \
+        union { float f; u32 u; } _range; \
+        _range.f = (range); \
+        __asm__ volatile(OP_RAND_SIGNED_INSNS("qmtc2.ni %0, $vf30\n\t") : : "r"(_range.u) : "$3", "$4", "$5"); \
+        __asm__ volatile(OP_RAND_FLOAT_RESULT_INSNS : "=r"(bits), "=f"(out)); \
+    }
+#define OP_RAND_FLOAT_POSITIVE(out, bits, range) \
+    { \
+        union { float f; u32 u; } _range; \
+        _range.f = (range); \
+        __asm__ volatile(OP_RAND_UNSIGNED_INSNS("qmtc2.ni %0, $vf30\n\t") : : "r"(_range.u) : "$3", "$5"); \
+        __asm__ volatile(OP_RAND_FLOAT_RESULT_INSNS : "=r"(bits), "=f"(out)); \
+    }
+#define OP_RAND_INT(out, range) \
+    __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_SIGNED_INSNS("vitof0.xyzw $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
+                     : "=r"(out) : "r"(range) : "$3", "$4", "$5")
+#define OP_RAND_INT_POSITIVE(out, range) \
+    __asm__ volatile("qmtc2.ni %1, $vf30\n\t" OP_RAND_UNSIGNED_INSNS("vitof0.x $vf30, $vf30\n\t") OP_RAND_INT_RESULT_INSNS \
+                     : "=r"(out) : "r"(range) : "$3", "$5")
+#else
+static inline float vu0m_op_rand(int signedRange)
+{
+    float r = vu0m_rand_next();
+
+    vu0_regs.r = (u32)vu0m_bits(r - vu0m_float(0x3FF19120)) & 0x7FFFFF;
+    return signedRange ? r * 2.0f - 3.0f : r - 1.0f;
+}
+#define OP_RAND_FLOAT(out, bits, range) ((bits) = 0, (out) = vu0m_op_rand(1) * (range))
+#define OP_RAND_FLOAT_POSITIVE(out, bits, range) ((bits) = 0, (out) = vu0m_op_rand(0) * (range))
+#define OP_RAND_INT(out, range) ((out) = vu0m_ftoi(vu0m_op_rand(1) * (float)(range)))
+#define OP_RAND_INT_POSITIVE(out, range) ((out) = vu0m_ftoi(vu0m_op_rand(0) * (float)(range)))
+#endif
+
+/* Running length along the points of a trail ring, kept in $vf28x: OP_FIFO_LENGTH_BEGIN clears it, OP_FIFO_LENGTH_ADD
+ * adds the distance between the points at the byte offsets from and to and stores the sum in the w of the latter. */
+#if VU0_ASM
+#define OP_FIFO_LENGTH_BEGIN() __asm__ volatile("vmove.xyzw $vf28, $vf0")
+#define OP_FIFO_LENGTH_ADD(points, from, to) \
+    __asm__ volatile( \
+        "add      $2, %0, %1\n\t" \
+        "add      $3, %0, %2\n\t" \
+        "lqc2     $vf31, 0($2)\n\t" \
+        "lqc2     $vf30, 0($3)\n\t" \
+        "vsub.xyz $vf31, $vf31, $vf30\n\t" \
+        "vmul.xyz $vf31, $vf31, $vf31\n\t" \
+        "vaddy.x  $vf31, $vf31, $vf31y\n\t" \
+        "vaddz.x  $vf31, $vf31, $vf31z\n\t" \
+        "vsqrt    Q, $vf31x\n\t" \
+        "vwaitq\n\t" \
+        "vaddq.x  $vf28, $vf28, Q\n\t" \
+        "qmfc2.ni $2, $vf28\n\t" \
+        "sw       $2, 12($3)" \
+        : : "r"(points), "r"(from), "r"(to) : "$2", "$3", "memory")
+#else
+#define OP_FIFO_LENGTH_BEGIN() (vu0_regs.vf[28].f[0] = 0.0f)
+#define OP_FIFO_LENGTH_ADD(points, from, to) \
+    (vu0_regs.vf[28].f[0] += vu0m_sqrt(vu0m_dist2((points) + (to), (points) + (from))), \
+     ((float *)((points) + (to)))[3] = vu0_regs.vf[28].f[0])
+#endif
+
+/* The body of op_num: hands its arguments on to the debug text function of the overlay, if debug text is on.
+ * The original passes the argument registers through untouched, which C cannot do. */
+#if VU0_ASM
+#define OP_NUM_FORWARD(state, fmt) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
+        "lb $2, 0x14(%0)\n\t" \
+        "bne $0, $2, 1f\n\t" \
+        " nop\n\t" \
+        "nop\n\t" \
+        "lb $2, 0x10(%0)\n\t" \
+        "beq $0, $2, 2f\n\t" \
+        " nop\n\t" \
+        "nop\n" \
+        "1:\n\t" \
+        "addiu $29, $29, -0x10\n\t" \
+        "sd $31, 0x0($29)\n\t" \
+        "jal func_20673A0\n\t" \
+        " nop\n\t" \
+        "nop\n\t" \
+        "ld $31, 0x0($29)\n\t" \
+        "addiu $29, $29, 0x10\n" \
+        "2:\n\t" \
+        ".set reorder" \
+        : : "r"(state) : "$2", "memory")
+#else
+extern void func_20673A0(const char *fmt, ...);
+#define OP_NUM_FORWARD(state, fmt) \
+    do { \
+        if ((state)->primary || (state)->mirror) { \
+            char _text[0x400]; \
+            va_list _ap; \
+            va_start(_ap, fmt); \
+            __builtin_vsnprintf(_text, sizeof(_text), fmt, _ap); \
+            va_end(_ap); \
+            func_20673A0("%s", _text); \
+        } \
+    } while (0)
+#endif
+
+/* ---- vectors (op_2B4FF8.c) ---- */
+
+/* d.xz = a.xz - b.xz, d.y and d.w are those of b. save keeps $vf30/$vf31 for OP_MIRROR_END. */
+#if VU0_ASM
+#define OP_MIRROR_BEGIN(d, a, b, save) \
+    __asm__ volatile("sqc2 $vf30, 0(%0)\n\tsqc2 $vf31, 0x10(%0)\n\tlqc2 $vf30, 0(%1)\n\tlqc2 $vf31, 0(%2)\n\t" \
+                     "vsub.xz $vf31, $vf30, $vf31\n\tsqc2 $vf31, 0(%3)" \
+                     : : "r"(save), "r"(a), "r"(b), "r"(d) : "memory")
+/* out.xz = a.xz + d.xz, out.y and out.w are those of a */
+#define OP_MIRROR_END(out, a, d, save) \
+    __asm__ volatile("lqc2 $vf30, 0(%0)\n\tlqc2 $vf31, 0(%1)\n\tvadd.xz $vf30, $vf30, $vf31\n\tsqc2 $vf30, 0(%2)\n\t" \
+                     "lqc2 $vf31, 0x10(%3)\n\tlqc2 $vf30, 0(%3)" \
+                     : : "r"(a), "r"(d), "r"(out), "r"(save) : "memory")
+#else
+static inline void OP_MIRROR_BEGIN(void *d, const void *a, const void *b, void *save)
+{
+    Vu0Vec from = vu0m_load(a), v = vu0m_load(b);
+
+    v.f[0] = from.f[0] - v.f[0];
+    v.f[2] = from.f[2] - v.f[2];
+    vu0m_store(d, v);
+}
+static inline void OP_MIRROR_END(void *out, const void *a, const void *d, const void *save)
+{
+    Vu0Vec v = vu0m_load(a), add = vu0m_load(d);
+
+    v.f[0] += add.f[0];
+    v.f[2] += add.f[2];
+    vu0m_store(out, v);
+}
+#endif
+
+/* Texture coordinates for a GS packet: q = (s, t, 1, 0) from st, the pair of floats that op_tex0_texel_to_stq returned.
+ * The original moves the whole register, in which that function left all four lanes. q is a u_long128. */
+#if VU0_ASM
+#define OP_STQ_RESULT(q, st) __asm__ volatile("por %0, $0, %1" : "=r"(q) : "r"(st))
+#else
+#define OP_STQ_RESULT(q, st) ((q) = (u_long128)0x3F800000 << 64 | (u64)(st))
+#endif
+
+/* *(pkt + 0xC0) = q + (1, 1, 0, 0) for such a q */
+#if VU0_ASM
+#define OP_STORE_ST_PLUS_ONE(pkt, q) \
+    __asm__ volatile( \
+        "lui       $2, 0x3f80\n\t" \
+        "pextlw    $2, $2, $2\n\t" \
+        "qmtc2.ni  %0, $vf31\n\t" \
+        "qmtc2.ni  $2, $vf30\n\t" \
+        "vadd.xyzw $vf31, $vf31, $vf30\n\t" \
+        "sqc2      $vf31, 0xC0(%1)" \
+        : : "r"(q), "r"(pkt) : "$2", "memory")
+#else
+#define OP_STORE_ST_PLUS_ONE(pkt, q) \
+    do { \
+        u_long128 _stq = (q); \
+        vu0m_store((pkt) + 0xC0, vu0m_addv(vu0m_load(&_stq), vu0m_vec(1.0f, 1.0f, 0.0f, 0.0f), 4)); \
+    } while (0)
+#endif
+
+/* ---- GS words ---- */
+
+/* q = an XYZ2 vertex (x, y, 0xFFFFFFFE, 0) for x = y = 0x7000 or 0x9000, q being a u_long128 */
+#if VU0_ASM
+#define OP_XYZ2_INSNS(load) \
+    "ori %0, $0, 0xFFFF\n\tdsll %0, %0, 16\n\tori %0, %0, 0xFFFE\n\tpcpyld %0, %0, $0\n\t" load "\n\tdsll32 %0, %0, 0\n\tori %0, %0, "
+#define OP_XYZ2_FAR_7000(q) __asm__ volatile(OP_XYZ2_INSNS("addiu %0, $0, 0x7000") "0x7000" : "=r"(q))
+#define OP_XYZ2_FAR_9000(q) __asm__ volatile(OP_XYZ2_INSNS("ori %0, $0, 0x9000") "0x9000" : "=r"(q))
+#else
+#define OP_XYZ2_FAR_7000(q) ((q) = U128(00000000FFFFFFFE, 0000700000007000))
+#define OP_XYZ2_FAR_9000(q) ((q) = U128(00000000FFFFFFFE, 0000900000009000))
+#endif
+
+/* texture and palette base address of a TEX0 value */
+#if VU0_ASM
+#define OP_TEX0_BASES(tbp, cbp, tex0) \
+    __asm__ volatile("andi %0,%2,0x3fff\n\tdsrl32 %1,%2,5\n\tandi %1,%1,0x3fff" : "=&r"(tbp), "=&r"(cbp) : "r"(tex0))
+#else
+#define OP_TEX0_BASES(tbp, cbp, tex0) ((tbp) = (int)((tex0) & 0x3FFF), (cbp) = (int)((tex0) >> 37 & 0x3FFF))
+#endif
+
+/* group->tex0 = the 64-bit value v, stored as two words. hi is a scratch variable. */
+#if VU0_ASM
+#define OP_STORE_TEX0(group, v, hi) \
+    __asm__ volatile("dsrl32 %0, %1, 0\n\tsw %1, 0x8(%2)\n\tsw %0, 0xC(%2)" : "=&r"(hi) : "r"(v), "r"(group) : "memory")
+#else
+#define OP_STORE_TEX0(group, v, hi) ((hi) = (u32)((v) >> 32), __builtin_memcpy(&(group)->tex0, &(v), 8))
+#endif
+
+/* INLINE_ASM: Transform k points at v by m and grow the box $vf16 (minimum) .. $vf17 (maximum) around them. v and k are
+ * changed. Evidence: `.set noreorder` with a trapping addi in the delay slot. */
+#if VU0_ASM
+#define OP_MD_BBOX_TRANSFORM_VERTS(m, v, k) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
+        "lqc2 $vf28, 0x0(%2)\n\t" \
+        "lqc2 $vf29, 0x10(%2)\n\t" \
+        "lqc2 $vf30, 0x20(%2)\n\t" \
+        "lqc2 $vf31, 0x30(%2)\n" \
+        "1:\n\t" \
+        "blez %1, 2f\n\t" \
+        "addi %1, %1, -1\n\t" \
+        "lqc2 $vf24, 0(%0)\n\t" \
+        "vmulax.xyzw ACC, $vf28, $vf24x\n\t" \
+        "vmadday.xyzw ACC, $vf29, $vf24y\n\t" \
+        "vmaddaz.xyzw ACC, $vf30, $vf24z\n\t" \
+        "vmaddw.xyzw $vf24, $vf31, $vf0w\n\t" \
+        "vmini.xyz $vf16, $vf16, $vf24\n\t" \
+        "vmax.xyz $vf17, $vf17, $vf24\n\t" \
+        "b 1b\n\t" \
+        "addiu %0, %0, 0x10\n\t" \
+        "nop\n" \
+        "2:\n\t" \
+        ".set reorder" \
+        : "+r"(v), "+r"(k) \
+        : "r"(m) \
+        : "memory")
+#else
+#define OP_MD_BBOX_TRANSFORM_VERTS(m, v, k) \
+    do { \
+        for (; (k) > 0; (k)--, (v)++) { \
+            vu0m_grow_box(m, v); \
+        } \
+    } while (0)
+static inline void vu0m_grow_box(const void *m, const void *v)
+{
+    Vu0Vec p, *min = &vu0_regs.vf[16], *max = &vu0_regs.vf[17];
+    int i;
+
+    vu0m_apply_point(&p, m, v);
+    for (i = 0; i < 3; i++) {
+        min->f[i] = p.f[i] < min->f[i] ? p.f[i] : min->f[i];
+        max->f[i] = p.f[i] > max->f[i] ? p.f[i] : max->f[i];
+    }
+}
+#endif
+
+#endif /* FFX_OP_VU0_H */

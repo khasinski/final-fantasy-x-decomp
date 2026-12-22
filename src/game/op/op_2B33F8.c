@@ -13,6 +13,7 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
 #include "ffx/platform_cd.h"
+#include "op_vu0.h"
 #undef op_spr_rev_alloc
 #undef op_spr_free
 #undef op_spr_rev_free
@@ -70,10 +71,8 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
             double k;
             float tt;
             d = func_002ED038((float)i++);
-            /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at (compare
-             * rcAngle2D in op_2B4FF8.c); one instruction per statement */
-            __asm__ volatile(".set noat\n\tlui $1, %%hi(D_00575B48)\n\t.set at" : : : "$1");
-            __asm__ volatile(".set noat\n\tld %0, %%lo(D_00575B48)($1)\n\t.set at" : "=r"(k));
+            /* DEBT(FAKE): the original loads the literal 0.02 from its constant pool through $at */
+            MIPS_LD_CONST_SPLIT(k, D_00575B48);
             e = func_002EBC70(d, k);
             tt = func_002EC440(func_002EBBB0(e, func_002ED038(ph)));
             {
@@ -289,7 +288,7 @@ void *op_spr_alloc(s32 a) {
         }
     }
     *(s32 *)0x70003FE0 = a;
-    __asm__ volatile("lui $2, 0x7000\n\tori $2, $2, 0x3ff0\n\tsw $31, 0x0($2)" : : : "$2", "memory");
+    MIPS_STORE_RA_SPR(0x3FF0);
     DebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
 }
@@ -323,7 +322,7 @@ void op_spr_free(s32 n) {
         }
     }
     *(s32 *)0x70003FE0 = n;
-    __asm__ volatile("lui $2, 0x7000\n\tori $2, $2, 0x3ff0\n\tsw $31, 0x0($2)" : : : "$2", "memory");
+    MIPS_STORE_RA_SPR(0x3FF0);
     DebugPrintf(g_OpSprFreeErrMsg);
     func_002EA328(1);
 }
@@ -339,7 +338,7 @@ void op_spr_rev_free(s32 n) {
             return;
         }
     }
-    __asm__ volatile("sw $31, 0x0(%0)\n\tnop" : : "r"(0x70003F00));
+    MIPS_STORE_RA_NOP(0x70003F00);
     DebugPrintf(g_OpSprRevFreeErrMsg);
     *(s32 *)0 = 0;
 }
@@ -414,93 +413,17 @@ int op_debug_file_size_get(const char *a)
     return size;
 }
 
-enum OpRandomScale { OP_RANDOM_UNIT, OP_RANDOM_FLOAT, OP_RANDOM_INT };
-
-static inline void advanceOpRandom(int signedRange, enum OpRandomScale scale, u32 scaleBits)
-{
-    if (signedRange) {
-        if (scale == OP_RANDOM_INT) {
-            __asm__ volatile(
-                "lui      $3, 0x4000\n"
-                "lui      $4, 0x4040\n"
-                "lui      $5, 0x3ff1\n"
-                "ori      $5, $5, 0x9120\n"
-                "vrnext.xyzw $vf31, R\n"
-                "vitof0.xyzw $vf30, $vf30\n"
-                "qmtc2.ni $3, $vf29\n"
-                "qmtc2.ni $4, $vf28\n"
-                "qmtc2.ni $5, $vf27\n"
-                "vmul.x   $vf31, $vf31, $vf29\n"
-                "vsubx.w  $vf25, $vf31, $vf27x\n"
-                "vsub.x   $vf31, $vf31, $vf28"
-                :
-                :
-                : "$3", "$4", "$5");
-        } else {
-            __asm__ volatile(
-                "lui      $3, 0x4000\n"
-                "lui      $4, 0x4040\n"
-                "lui      $5, 0x3ff1\n"
-                "ori      $5, $5, 0x9120\n"
-                "vrnext.xyzw $vf31, R\n"
-                "qmtc2.ni %0, $vf30\n"
-                "qmtc2.ni $3, $vf29\n"
-                "qmtc2.ni $4, $vf28\n"
-                "qmtc2.ni $5, $vf27\n"
-                "vmul.x   $vf31, $vf31, $vf29\n"
-                "vsubx.w  $vf25, $vf31, $vf27x\n"
-                "vsub.x   $vf31, $vf31, $vf28"
-                :
-                : "r"(scaleBits)
-                : "$3", "$4", "$5");
-        }
-    } else {
-        if (scale == OP_RANDOM_INT) {
-            __asm__ volatile(
-                "lui      $3, 0x3f80\n"
-                "lui      $5, 0x3ff1\n"
-                "ori      $5, $5, 0x9120\n"
-                "vrnext.xyzw $vf31, R\n"
-                "vitof0.x $vf30, $vf30\n"
-                "qmtc2.ni $3, $vf29\n"
-                "qmtc2.ni $5, $vf27\n"
-                "vsub.x   $vf31, $vf31, $vf29\n"
-                "vsubx.w  $vf25, $vf31, $vf27x"
-                :
-                :
-                : "$3", "$5");
-        } else {
-            __asm__ volatile(
-                "lui      $3, 0x3f80\n"
-                "lui      $5, 0x3ff1\n"
-                "ori      $5, $5, 0x9120\n"
-                "vrnext.xyzw $vf31, R\n"
-                "qmtc2.ni %0, $vf30\n"
-                "qmtc2.ni $3, $vf29\n"
-                "qmtc2.ni $5, $vf27\n"
-                "vsub.x   $vf31, $vf31, $vf29\n"
-                "vsubx.w  $vf25, $vf31, $vf27x"
-                :
-                : "r"(scaleBits)
-                : "$3", "$5");
-        }
-    }
-}
-
 static inline int opRandomInteger(int range, int signedRange)
 {
     register s32 input __asm__("$6") = range; /* DEBT(REG): input in $6 holds the integer range transferred to the VU before scaling. */
     register s64 result __asm__("$7"); /* DEBT(REG): result in $7 holds the vector-unit result before narrowing it to a scalar integer. */
     s32 integer;
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(input));
-    advanceOpRandom(signedRange, OP_RANDOM_INT, 0);
-    __asm__ volatile("vmul.x   $vf30, $vf31, $vf30\n"
-                     "vftoi0.x $vf30, $vf30\n"
-                     "qmfc2.ni %0, $vf30\n"
-                     "vrinit   R, $vf25w"
-                     : "=r"(result));
+
     if (signedRange) {
+        OP_RAND_INT(result, input);
         result = (s32)result;
+    } else {
+        OP_RAND_INT_POSITIVE(result, input);
     }
     __asm__("" : "=r"(integer) : "0"(result)); /* DEBT(FAKE): Narrow s64 result to s32 without re-sign-extending. */
     return integer;
@@ -520,14 +443,12 @@ static inline float scaledOpRandom(float range, int signedRange)
 {
     u32 bits;
     float result;
-    union { float f; u32 u; } _u;
-    _u.f = range;
-    advanceOpRandom(signedRange, OP_RANDOM_FLOAT, _u.u);
-    __asm__ volatile("vmul.x   $vf31, $vf31, $vf30\n"
-                     "qmfc2.ni %0, $vf31\n"
-                     "mtc1     %0, %1\n"
-                     "vrinit   R, $vf25w"
-                     : "=r"(bits), "=f"(result));
+
+    if (signedRange) {
+        OP_RAND_FLOAT(result, bits, range);
+    } else {
+        OP_RAND_FLOAT_POSITIVE(result, bits, range);
+    }
     return result;
 }
 
@@ -623,7 +544,7 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
         u32 index;
         u32 capacity;
         int remaining;
-        __asm__ volatile("vmove.xyzw $vf28, $vf0");
+        OP_FIFO_LENGTH_BEGIN();
         capacity = fifo->capacity;
         index = fifo->head;
         {
@@ -647,23 +568,7 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
                     offset = currentSlot * sizeof(OpFifoPoint);
                     __asm__("" :  : "r"(currentSlot)); /* DEBT(ORDER): Keep currentSlot live here before the update of currentOffset. */
                     previousOffset = previousSlot * sizeof(OpFifoPoint);
-                    __asm__ volatile(
-                        "add      $2, %0, %1\n\t"
-                        "add      $3, %0, %2\n\t"
-                        "lqc2     $vf31, 0($2)\n\t"
-                        "lqc2     $vf30, 0($3)\n\t"
-                        "vsub.xyz $vf31, $vf31, $vf30\n\t"
-                        "vmul.xyz $vf31, $vf31, $vf31\n\t"
-                        "vaddy.x  $vf31, $vf31, $vf31y\n\t"
-                        "vaddz.x  $vf31, $vf31, $vf31z\n\t"
-                        "vsqrt    Q, $vf31x\n\t"
-                        "vwaitq\n\t"
-                        "vaddq.x  $vf28, $vf28, Q\n\t"
-                        "qmfc2.ni $2, $vf28\n\t"
-                        "sw       $2, 12($3)"
-                        :
-                        : "r"(points), "r"(offset), "r"(previousOffset)
-                        : "$2", "$3", "memory");
+                    OP_FIFO_LENGTH_ADD(points, offset, previousOffset);
                     index = previousIndex;
                 } while (--remaining);
             }
@@ -702,27 +607,7 @@ void op_dump_words_32(const void *data, const char *label) {
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for assembler delay-slot control, hand-managed return address, hand-managed stack pointer. */
 void op_num(const char *fmt, ...)
 {
-    __asm__ volatile(
-        ".set noreorder\n\t"
-        "lb $2, 0x14(%0)\n\t"
-        "bne $0, $2, 1f\n\t"
-        " nop\n\t"
-        "nop\n\t"
-        "lb $2, 0x10(%0)\n\t"
-        "beq $0, $2, 2f\n\t"
-        " nop\n\t"
-        "nop\n"
-        "1:\n\t"
-        "addiu $29, $29, -0x10\n\t"
-        "sd $31, 0x0($29)\n\t"
-        "jal func_20673A0\n\t"
-        " nop\n\t"
-        "nop\n\t"
-        "ld $31, 0x0($29)\n\t"
-        "addiu $29, $29, 0x10\n"
-        "2:\n\t"
-        ".set reorder"
-        : : "r"(&g_OpRuntimeState) : "$2", "memory");
+    OP_NUM_FORWARD(&g_OpRuntimeState, fmt);
 }
 
 void func_002B4220(s32 a) {

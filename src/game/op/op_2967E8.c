@@ -14,6 +14,7 @@
 #include "ffx/op_sif_ext.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/sif_rpc.h"
+#include "op_vu0.h"
 #undef opus_osu_init
 #undef opu_code_name_print
 #undef opus_clip_off_all_in_battle
@@ -267,22 +268,11 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         long c;
         half = (uptr)q0;
         do {
-            __asm__ volatile("sq       %2, 0(%3)\n"
-                             "sq       %2, 0(%4)\n"
-                             "sq       %2, 0(%5)\n"
-                             "sq       %2, 0(%6)\n"
-                             "addi     %0, %0, 0x10\n"
-                             "addi     %1, %1, 0x10"
-                             : "+r"(half), "+r"(q1)
-                             : "r"(ones), "r"(half), "r"(q1), "r"(q2), "r"(q3)
-                             : "memory");
-            __asm__ volatile("addi     %0, %0, 0x10\n"
-                             "addi     %1, %1, 0x10"
-                             : "+r"(q2), "+r"(q3));
+            OP_FILL4_STORE(ones, half, q1, q2, q3);
+            OP_FILL4_NEXT(q2, q3);
             i++;
             c = i < (int)cnt;
-            __asm__ volatile("nop\n"
-                             "sll      $0, $0, 0");
+            MIPS_NOP2();
         } while (c);
     }
     {
@@ -1184,11 +1174,7 @@ void op_et_chr_reset(s32 i) {
     if (i <= OP_CHARACTER_COUNT) {
         status = &owu_chr_status[i];
         chr = status->chr;
-        __asm__ volatile("sq       $0, 0(%0)\n"
-                         "sq       $0, 0x10(%0)"
-                         :
-                         : "r"(status)
-                         : "memory");
+        MMI_ZERO_32(status);
         status->statusFlags = 0;
         status->mdcSlot[0] = 0xFF;
         status->previousFieldMode = 0;
@@ -2203,22 +2189,11 @@ int opus_end_all_sub(int a)
             long c;
             o = *(u8 **)(o + offsetof(IdList, lists[2]));
             do {
-                __asm__ volatile("sq       %2, 0(%3)\n"
-                                 "sq       %2, 0(%4)\n"
-                                 "sq       %2, 0(%5)\n"
-                                 "sq       %2, 0(%6)\n"
-                                 "addi     %0, %0, 0x10\n"
-                                 "addi     %1, %1, 0x10"
-                                 : "+r"(p0), "+r"(p1)
-                                 : "r"(ones), "r"(p0), "r"(p1), "r"(o), "r"(p3)
-                                 : "memory");
-                __asm__ volatile("addi     %0, %0, 0x10\n"
-                                 "addi     %1, %1, 0x10"
-                                 : "+r"(o), "+r"(p3));
+                OP_FILL4_STORE(ones, p0, p1, o, p3);
+                OP_FILL4_NEXT(o, p3);
                 i++;
                 c = i < n;
-                __asm__ volatile("nop\n"
-                                 "sll      $0, $0, 0");
+                MIPS_NOP2();
             } while (c);
         }
     }
@@ -2260,8 +2235,6 @@ found:
 extern char g_OpEtAstatusChangeFmt[];
 extern OpEffectStatus _astatus_owu_eff_status[] __asm__("owu_eff_status.NON_MATCHING");
 
-#define MMI_SQ_SW_ZERO(p) __asm__ volatile("sq $0, 0(%0); sw $0, 0x10(%0)" : : "r"(p) : "memory")
-
 void op_et_astatus_effect_change(Chr *key, int v)
 {
     int i = opus_get_chr_status_index(key, 0, 0);
@@ -2298,13 +2271,13 @@ void op_et_astatus_effect_change(Chr *key, int v)
         p = op_oef2_obj_a_get(g_OpusHandlePool.cur, 0, 0x40);
         if (!(bits & 8)) {
             if (!(sub->flags.events & 0xF)) {
-                MMI_SQ_SW_ZERO(sub);
+                MMI_ZERO_20(sub);
                 sub->tasks.pc[0] = (u16 *)((char *)p + *p);
             }
         } else {
             if (!(sub->flags.events & 8)) {
                 p++;
-                MMI_SQ_SW_ZERO(sub);
+                MMI_ZERO_20(sub);
                 sub->tasks.pc[0] = (u16 *)((char *)p + *p);
             }
         }
