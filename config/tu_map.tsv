@@ -97,10 +97,10 @@ tu_093	func_00152420	Native_504e_ChrLoad	0x152420	0x1530D4	~Ch	names:1/42 Ch_Dis
 tu_094	Native_5010_ChrLoadSystemMgrp	Native_5001_ChrLoadMotionGroup_Result	0x1530D8	0x1531C4	unk_1530D8	start[low: stab3/4 x2.1 slack1530d8-153ea0]	low
 tu_095	Native_506d_ChrSetRotX	Native_508e_ChrSetClothGravity	0x1531C8	0x153E9C	unk_1531C8	start[low: stab3/4 x0.7 slack1531c8-153ea0]	low
 tu_096	MsAtelCameraInit	MsBattleCameraFree	0x153EA0	0x1543DC	~Ms	names:7/8 MsAtelCameraInit..MsBattleCameraFree; start[low: stab4/4 x0.7 slack1531c8-153ea0]; pools bss:58fe10-58fe40	low
-tu_097	func_001543E0	Native_6036_CamRefSetDir	0x1543E0	0x155930	unk_1543E0	start[low: stab2/4 x6.5]	low
-tu_098	Native_6037_CamRefResetDir	Native_604d_CamEyeOrbit	0x155930	0x15619C	unk_155930	start[low: stab3/4 x3.2 slack155930-155e20]	low
-tu_099	Native_6065_CamSetPriority	Native_6089_ScreenShakeKind9	0x1561A0	0x1570A0	unk_1561A0	start[low: stab3/4 x2.5 slack1561a0-156998]	low
-tu_100	Native_605f_CamResetShake	func_00157710	0x1570A0	0x157798	~Ms	names:2/21 MsSplineInit..MsCameraGetID; start[low: stab4/4 x1.1 slack1570a0-157208]; pools bss:58f9e0-58f9f0	low
+tu_097	func_001543E0	Native_6036_refSetDirVector	0x1543E0	0x155930	unk_1543E0	start[low: stab2/4 x6.5]	low
+tu_098	Native_6037_refResetDirVector	Native_604d_camSetChrPolar2	0x155930	0x15619C	unk_155930	start[low: stab3/4 x3.2 slack155930-155e20]	low
+tu_099	Native_6065_camPriority	Native_6089_ScreenShakeKind9	0x1561A0	0x1570A0	unk_1561A0	start[low: stab3/4 x2.5 slack1561a0-156998]	low
+tu_100	Native_605f_refResetShake	Native_605b_camSetSpline2	0x1570A0	0x157798	~Ms	names:2/21 MsSplineInit..MsCameraGetID; start[low: stab4/4 x1.1 slack1570a0-157208]; pools bss:58f9e0-58f9f0	low
 tu_101	func_00157798	MovieIsActive	0x157798	0x15A560	~movie	names:4/66 movie_err..movie_run_check; start[medium: stab4/4 x0.0]; pools rodata:56b590-56b7f0,data:30d3e8-30d438,bss:58fe50-58fe70	low
 tu_102	func_0015A560	null_ac3_data_ten	0x15A560	0x15B340	~audio	names:5/16 audioInit..null_ac3_data_ten; start[low: stab2/4 x15.0 slack15a560-15a650]; pools data:30d5b8-30d5e0,bss:591e70-591e70	low
 tu_103	MovieGetCdModeTable	hdd_DiskChangedCached	0x15B340	0x15BBF4	movie_cd	file:movie_cd.c; start[low: stab2/4 x31.0]; pools rodata:56b800-56b810,data:30dce0-30dce8,bss:591e78-591ec4	low
@@ -213,10 +213,10 @@ tu_209	MsWeaponDispose	MsSetVoiceId	0x1E08F0	0x1E1F40	~Ms	names:34/44 MsWeaponDi
 tu_210	MsSEP3Dinit	MsSEP3DfadeOutAll	0x1E1F40	0x1E2360	~Ms	names:5/7 MsSEP3Dinit..MsSEP3DfadeOutAll; start[low: stab2/4 x18.4]; pools data:319422-319422,bss:662ff0-663000	low
 tu_211	MsCountChrActing	msResetHeadTarget	0x1E2360	0x1E4C2C	~Ms	names:27/33 MsLimitTypeProcess..msResetHeadTarget; start[medium: stab3/4 x16.1]; pools rodata:56f8d8-56f8e0,data:317336-320080	medium
 tu_212	MsEffectSetCameraBufFloat	MsEffectGetCameraBuf	0x1E4C30	0x1E4CD0	unk_1E4C30	start[medium: stab4/4 x14.6]; pools bss:663200-663240	medium
-tu_213	MsEffectChrMotionOut	Native_7016_ActorQueueMotion	0x1E4CD0	0x1E7AEC	~Ms	names:23/107 MsEffectChrMotionOut..MsEffectMagicMotion; start[medium: stab4/4 x14.6]; pools rodata:56f9b0-56fbb0,data:317304-31d278	low
-tu_214	Native_7039_ChrDeathTerminate	Native_70e4_GetDamageLimit	0x1E7AF0	0x1E9FFC	~Ms	names:4/66 ms_motion_trans..MsGetDirDivide; start[low: stab2/4 x17.5 slack1e7af0-1e7be0]; pools rodata:56fbe0-56fc80	low
-tu_215	Native_7080_ChrSetAltParts	Native_7051_WaitEffect7	0x1EA000	0x1EF4E8	unk_1EA000	str:"# DirCom %d %x %x : %d"; start[low: stab0/4 x19.9 slack1e9ee8-1ec1b8]; pools rodata:56fc98-56fde0,data:31731a-31eac9,bss:663280-6632a8	low
-tu_216	Native_70bc_ChrWaitEffect7	func_001EF900	0x1EF4E8	0x1EF90C	unk_1EF4E8	str:"atel_test_print!"; start[low: stab0/4 x0.7 slack1ef4e8-1ef910]; pools rodata:56fe48-56fe60	low
+tu_213	MsEffectChrMotionOut	Native_7016_btlTerminateMotion	0x1E4CD0	0x1E7AEC	~Ms	names:23/107 MsEffectChrMotionOut..MsEffectMagicMotion; start[medium: stab4/4 x14.6]; pools rodata:56f9b0-56fbb0,data:317304-31d278	low
+tu_214	Native_7039_btlTerminateDeath	Native_70e4_btlGetCalcResultLimit	0x1E7AF0	0x1E9FFC	~Ms	names:4/66 ms_motion_trans..MsGetDirDivide; start[low: stab2/4 x17.5 slack1e7af0-1e7be0]; pools rodata:56fbe0-56fc80	low
+tu_215	Native_7080_btlChangeAuron	Native_7051_btlWaitNormalEffect	0x1EA000	0x1EF4E8	unk_1EA000	str:"# DirCom %d %x %x : %d"; start[low: stab0/4 x19.9 slack1e9ee8-1ec1b8]; pools rodata:56fc98-56fde0,data:31731a-31eac9,bss:663280-6632a8	low
+tu_216	Native_70bc_btlWaitNomEff	func_001EF900	0x1EF4E8	0x1EF90C	unk_1EF4E8	str:"atel_test_print!"; start[low: stab0/4 x0.7 slack1ef4e8-1ef910]; pools rodata:56fe48-56fe60	low
 tu_217	TOInitScreen	TOMakePktXYOffset	0x1EF910	0x1F1EB8	~TODrawKick	names:16/38 TODrawKick..TOMakePktXYOffset; start[low: stab2/4 x0.0 slack1ef6b0-1ef910]; pools rodata:56fe78-56fe90,data:323638-32363a,bss:6632b0-6632d0	low
 tu_218	TOMkpPlainDrawRegs	TOMkpWindowFrameSheet3F00	0x1F1EB8	0x1F3280	~To	names:1/27 ToMakeBtlEasyEdgeFontChrName..ToMakeBtlEasyEdgeFontChrName; start[low: stab2/4 x1.4 slack1f1eb8-1f1f60]	low
 tu_219	TOBtlDrawWeaponAbilityWindow	TOAddPktMesFont1612	0x1F3280	0x1F4818	~TOBtlDrawWeaponAbilityWindow	names:4/39 TOBtlDrawWeaponAbilityWindow..TOAddPktBaseMesFontLClutTypeRGBA; start[low: stab2/4 x3.1 slack1f23e8-1f3280]	low

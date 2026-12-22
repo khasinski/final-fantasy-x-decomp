@@ -189,9 +189,9 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                     chr->params.statusTurns[j] = hit->statusTurns[j];
                 }
                 chr->params.statusFlags2 = hit->statusFlags2;
-                MsLimitStatusProcess(id, chr, hit->b6);
+                MsLimitStatusProcess(id, chr, hit->specialBuffs);
                 if (chr->params.statusTurns[BTL_REGEN] != 0 && old_regen == 0) {
-                    chr->params.f392 = 0;
+                    chr->params.regenCounter = 0;
                 }
                 chr->condition.bytes.stone = (chr->params.statusFlags >> 2) & 1;
                 if ((chr->params.statusFlags & 1) != old_dead) {
@@ -217,7 +217,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 ret |= 2;
                 slot->first++;
             }
-            if (chr->params.f39C != 0) {
+            if (chr->params.counterPending != 0) {
                 func_001C3758(sourceId, src_chr, id, chr);
             }
             if (!(flags & 2)) {
@@ -291,11 +291,11 @@ int MsResetChrPos(int id, BtlChr *c) {
     if (chr != 0) {
         int ok = 0;
         float pos[4];
-        if (c->fFF == 0xFF && c->fE6 == 0 && !(c->flags & 0x8000)) {
-            s8 s = c->f1CD;
-            c->f1CD = 1;
+        if (c->fFF == 0xFF && c->adjustPosFlag == 0 && !(c->flags & 0x8000)) {
+            s8 s = c->heightOn;
+            c->heightOn = 1;
             ok = MsCheckBtlPos(id, c, c->f34);
-            c->f1CD = s;
+            c->heightOn = s;
         }
         if (ok) {
             r = 1;
@@ -307,7 +307,7 @@ int MsResetChrPos(int id, BtlChr *c) {
 }
 
 void MsSetChrMovePos(int id, BtlChr *c) {
-    c->fE5 = 1;
+    c->avoidFlag = 1;
     func_001B6790(id, c->f80);
 }
 
@@ -317,16 +317,16 @@ void MsDamageSetMotion(int a, int kind, int arg)
 {
     int mot = -1;
     BtlChr *c = MsGetChr((u8)a);
-    int id = c->fE2;
+    int id = c->damageChr;
     int loop;
     int reset_pos;
 
     c = MsGetChr(id);
     MsEffectResetMotionDisable(c);
     msResetHeadTarget(c);
-    c->f1CE = c->f1CF;
+    c->sleepRecoverFlag = c->f1CF;
     c->f1CF = 0;
-    c->f10E = 0;
+    c->damageDirection = 0;
     if (c->fF6 != 0) {
         return;
     }
@@ -336,7 +336,7 @@ void MsDamageSetMotion(int a, int kind, int arg)
         switch (kind) {
         case 1:
             if (!(c->flags & 0x4000)) {
-                c->fF3 = 1;
+                c->hitTerminateFlag = 1;
                 c->fAAF = c->actionSourceId;
                 MsSetChrMovePos(id, c);
                 mot = 0xC;
@@ -344,53 +344,53 @@ void MsDamageSetMotion(int a, int kind, int arg)
             break;
         case 2:
         case 7:
-            if (c->fFE != 0) {
+            if (c->liveMotion != 0) {
                 reset_pos = 0;
             }
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0x10;
             break;
         case 3:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0xE;
             break;
         case 4:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0xF;
             break;
         case 12:
             reset_pos = 0;
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0x1B;
             break;
         case 5:
         case 8:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 9;
             break;
         case 6:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0x30;
             break;
         case 13:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 9;
-            c->f10E = 1;
+            c->damageDirection = 1;
             break;
         case 14:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 9;
-            c->f10E = -1;
+            c->damageDirection = -1;
             break;
         case 15:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0x30;
-            c->f10E = 1;
+            c->damageDirection = 1;
             break;
         case 16:
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0x30;
-            c->f10E = -1;
+            c->damageDirection = -1;
             break;
         case 11:
             mot = 0;
@@ -404,7 +404,7 @@ void MsDamageSetMotion(int a, int kind, int arg)
             break;
         }
 
-        if (c->params.f39A != 0 && (mot == 9 || mot == 0x30)) {
+        if (c->params.blockedHit != 0 && (mot == 9 || mot == 0x30)) {
             mot = 0x43;
         }
         if (mot >= 0) {
@@ -415,7 +415,7 @@ void MsDamageSetMotion(int a, int kind, int arg)
         }
         c->fDA = 0;
     } else {
-        c->fDC = 0;
+        c->directionChangeFlag = 0;
         c->fDA = 1;
         MsResetChrPos(id, c);
         if (c->actionSourceId == id) {
@@ -425,7 +425,7 @@ void MsDamageSetMotion(int a, int kind, int arg)
             MsAttachWeapon(id, 0);
         }
         MsSetMotion(id, 0x38, 1, 0, arg, 0, 0);
-        c->f1C8 = 0;
+        c->adjustPos = 0;
     }
 }
 
@@ -480,7 +480,7 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
     int mode = ((cb->params.statusFlags2 >> 8) & 1) ? 2 : (cb->params.currentHp <= 0);
 
     if (cb->f10 != 0 && mode != 0 && cb->condition.bytes.death == 0) {
-        cb->params.f3C0 = cb->params.f3C1 ? cb->params.f3C1 : (mode == 2);
+        cb->params.deathStatus = cb->params.deathCause ? cb->params.deathCause : (mode == 2);
         cb->params.deathMode = mode;
         cb->deathSourceId = a;
         ca->params.f39D = 0;
@@ -523,7 +523,7 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
             }
             MsCleanInputCue(b, 1);
             MsCleanCommandCue(b, 1);
-            if (cb->fB5 != 0) {
+            if (cb->deathPattern != 0) {
                 cb->participation.bytes.active = 0;
             }
             MsActionRequest(b, a, 4, 0, 1, 0);
@@ -571,7 +571,7 @@ int MsSetDeath(int id, int arg1) {
             } else {
                 if (0) {
                 L_type6:
-                    MsDeathEffectStart(id, c->fB5);
+                    MsDeathEffectStart(id, c->deathPattern);
                 }
                 MsDeathTerminate(id, c);
             }
@@ -585,7 +585,7 @@ int MsSetDeath(int id, int arg1) {
                     MsDeathEffectStart(id, 2);
                     MsSetMotion(id, 0x40, 1, 0, arg1, 0, 0);
                 } else {
-                    MsDeathEffectStart(id, c->fB5);
+                    MsDeathEffectStart(id, c->deathPattern);
                     MsSetMotion(id, 8, 1, 0, arg1, 0, 0);
                 }
             }
@@ -604,7 +604,7 @@ int MsCheckDeathMotion(int id, BtlChr *c) {
     if (c->fC1E & 4) {
         r = 0;
     }
-    if (c->fB9 != 0 && c->f1C8 != 0) {
+    if (c->deathReturn != 0 && c->adjustPos != 0) {
         r = 0;
     }
     if (MsCheckInputCueExe(id) || MsCheckCommandCueExe(id)) {
@@ -620,10 +620,10 @@ void MsSetDeathProcess(int id, BtlChr *c) {
     func_001B6790(id, pos);
     c->deathPositionY = pos[1];
     MsAtelRequestCamera(0, id, 0x3F, 0xFFFF, 0, 1, 0, 0);
-    c->f1CE = 0;
+    c->sleepRecoverFlag = 0;
     c->f1CF = 0;
     msSetChrBodyHit(c, 3, 0);
-    c->fDC = 0;
+    c->directionChangeFlag = 0;
 }
 
 void MsDeathTerminate(int a, BtlChr *c) {
@@ -636,7 +636,7 @@ void MsDeathTerminate(int a, BtlChr *c) {
 }
 
 void MsSetEternalRelife(BtlChr *c) {
-    if (c->f3B != 0) {
+    if (c->eternalRelife != 0) {
         c->params.statusFlags2 |= 0x200;
     }
 }
@@ -647,28 +647,28 @@ void MsRelife(int id, BtlChr *c, int full) {
     }
     MsSetEternalRelife(c);
     c->condition.bytes.death = 0;
-    c->fB5 = c->fB6;
+    c->deathPattern = c->fB6;
     c->condition.bytes.escaped = 0;
     c->condition.bytes.stone = 0;
     c->condition.bytes.fA8F = 0;
     c->captureOnDeath = 0;
     c->captureResult = 0;
     c->fAD7 = 0;
-    c->params.f3C0 = 0;
-    c->params.f3C1 = 0;
+    c->params.deathStatus = 0;
+    c->params.deathCause = 0;
     c->params.statusFlags &= ~1;
     D_003172F0.stoneStartedMask &= ~(1 << id);
     func_001B7518(&c->chr, c->f19C);
     MsSetEscapeFlag(id, c, 0);
     c->f109 = 0;
-    c->fDC = 1;
+    c->directionChangeFlag = 1;
     c->fB4 = 0;
-    c->fAAC = 0;
+    c->willDie = 0;
     c->overkillAchieved = 0;
-    c->params.f31C = c->params.f31D;
+    c->params.ctb = c->params.baseCtb;
     msSetChrBodyHit(c, 3, 1);
     if (full) {
-        c->fFE = 1;
+        c->liveMotion = 1;
         MsSetChrWeak(id, -1);
         MsResetAutoStatus(c);
         MsSetAutoStatus(c);
@@ -694,16 +694,16 @@ void MsSetEscapeFlagAll(int a) {
 }
 
 int MsLimitStatusProcess(int a, BtlChr *c, int b) {
-    int old_hp = c->params.f300 & 1;
-    int old_mp = (c->params.f300 >> 1) & 1;
+    int old_hp = c->params.specialBuffs & 1;
+    int old_mp = (c->params.specialBuffs >> 1) & 1;
     int force;
     int chg;
 
     if (b < 0) {
         force = 1;
-        b = c->params.f300;
+        b = c->params.specialBuffs;
     } else {
-        c->params.f300 = b;
+        c->params.specialBuffs = b;
         force = 0;
     }
     chg = 0;
@@ -782,7 +782,7 @@ void MsProvOff(int a) {
     for (i = 0; i < 31; i++) {
         c = MsGetChr(i);
         if ((c->params.statusFlags >> 10) & 1) {
-            if (c->params.f284 == a) {
+            if (c->params.provokerId == a) {
                 c->params.statusFlags &= ~0x400;
             }
         }
@@ -794,7 +794,7 @@ void MsThreatOff(int id, BtlChr *c) {
     BtlChr *d;
 
     if ((c->params.statusFlags >> 11) & 1) {
-        t = c->params.f286;
+        t = c->params.threatTargetId;
         if (t != 0xFF) {
             d = MsGetChr(t);
         } else {
@@ -808,7 +808,7 @@ void MsThreatOff(int id, BtlChr *c) {
 
 void MsThreatEndMotion(int id, BtlChr *c) {
     if (c->condition.bytes.death == 0 && ((c->params.statusFlags >> 2) & 1) == 0 && ((c->params.statusFlags2 >> 8) & 1) == 0 && MsCheckSetMotion(c, 0) != 0) {
-        c->fDC = 1;
+        c->directionChangeFlag = 1;
         MsSetMotion(id, 0, 1, 0, 1, 0, 0);
     }
 }
@@ -821,7 +821,7 @@ int MsThreatProcess(int id, BtlChr *c) {
     BtlChr *d;
 
     if ((c->params.statusFlags >> 11) & 1) {
-        t = c->params.f285;
+        t = c->params.threatenedBy;
         ret = 1;
         d = MsGetChr(t);
         MsGetChrBtlPos(id, pos1);
@@ -830,24 +830,24 @@ int MsThreatProcess(int id, BtlChr *c) {
         if (t != 0xFF) {
             MsGetChrBtlPos(t, pos2);
             MsVectorRect2Polar(pos1, pos2, &d->f1D4[2], 0, 0);
-            d->params.f286 = id;
+            d->params.threatTargetId = id;
             d->params.statusFlags |= 0x800;
             MsSetDirThetaMode(d);
         }
     } else {
-        t = c->params.f285;
+        t = c->params.threatenedBy;
         ret = 0;
         if (t == 0xFF) {
-            t = c->params.f286;
+            t = c->params.threatTargetId;
         }
         d = MsGetChr(t);
-        c->params.f285 = 0xFF;
-        c->params.f286 = 0xFF;
+        c->params.threatenedBy = 0xFF;
+        c->params.threatTargetId = 0xFF;
         MsSetDirThetaMode(c);
         MsThreatEndMotion(id, c);
         if (t != 0xFF) {
-            d->params.f285 = 0xFF;
-            d->params.f286 = 0xFF;
+            d->params.threatenedBy = 0xFF;
+            d->params.threatTargetId = 0xFF;
             d->params.statusFlags &= ~0x800;
             MsSetDirThetaMode(d);
             MsThreatEndMotion(t, d);
@@ -863,7 +863,7 @@ void MsSetPartyRelifeTime(void) {
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
             c->params.currentHp = 0;
-            c->params.f398 = c->params.f399 + 1;
+            c->params.recoveryBattles = c->params.recoveryDuration + 1;
         }
     }
 }
@@ -949,7 +949,7 @@ void MsSubCTB(int a, BtlChr *c, int n, int x, int y, int z) {
     if ((y & 4) != 0) {
         MsNumberRegist(a, 2, n, n, x, y, z);
     }
-    c->params.f31C = MsCheckRange(c->params.f31C + n, 0, 0xFF);
+    c->params.ctb = MsCheckRange(c->params.ctb + n, 0, 0xFF);
 }
 
 int MsCalcCostCTB(BattleCommand *e) {
@@ -973,7 +973,7 @@ int MsCalcCostCTB(BattleCommand *e) {
             u16 cmd = *cmd_p;
             if (cmd != 0xFF) {
                 BattleActionData *res;
-                if (c->params.f39E != 0) {
+                if (c->params.mimicPending != 0) {
                     cmd = 0x3028;
                 }
                 sp0.commandIds[0] = cmd;
@@ -998,8 +998,8 @@ int MsCalcCostCTB(BattleCommand *e) {
             }
         }
     }
-    if (t != 0 && t->b24 != 0) {
-        return t->b24;
+    if (t != 0 && t->ctbRank != 0) {
+        return t->ctbRank;
     }
     return 3;
 }
@@ -1036,9 +1036,9 @@ void MsCalcDamageCTB(BattleCommand *e, int *ctb, int arg2, u8 *p3, u8 *p4) {
                     int old_ctb;
                     BtlChr *cb = MsGetChr(j);
 
-                    cb->params.f3A4 = cb->params.currentHp;
-                    cb->params.f3A8 = cb->params.currentMp;
-                    cb->params.f3AC = cb->params.f31C;
+                    cb->params.hpBeforeDamage = cb->params.currentHp;
+                    cb->params.mpBeforeDamage = cb->params.currentMp;
+                    cb->params.ctbBeforeDamage = cb->params.ctb;
                     if (cmd->status.rate[23] != 0 || (ca->params.attackStatus.rate[23] != 0 && flg != 0)) {
                         int c2 = ca->params.attackStatus.turns[BTL_HASTE];
                         v_s7 = cmd->status.turns[BTL_HASTE];
@@ -1060,7 +1060,7 @@ void MsCalcDamageCTB(BattleCommand *e, int *ctb, int arg2, u8 *p3, u8 *p4) {
                         ctb[j] += (rom * mul) / 2;
                     }
                     if (cmd->status.rate[11] != 0 || (ca->params.attackStatus.rate[11] != 0 && flg != 0)) {
-                        ctb[j] = ca->params.f31C + MsGetNextCTB(ca, arg2, ca->params.statusTurns[BTL_HASTE], ca->params.statusTurns[BTL_SLOW]);
+                        ctb[j] = ca->params.ctb + MsGetNextCTB(ca, arg2, ca->params.statusTurns[BTL_HASTE], ca->params.statusTurns[BTL_SLOW]);
                         p3[j] = 0;
                         p4[j] = 0;
                     }
@@ -1072,7 +1072,7 @@ void MsCalcDamageCTB(BattleCommand *e, int *ctb, int arg2, u8 *p3, u8 *p4) {
                         }
                     }
                     if (v_s7 != 0) {
-                        if ((cmd->flags20 >> 5) & 1) {
+                        if ((cmd->attackFlags >> 5) & 1) {
                             if (p3[j] < 0xFF) {
                                 p3[j] = MsCheckRange(p3[j] - v_s7, 0, 0xFF);
                             } else {
@@ -1086,7 +1086,7 @@ void MsCalcDamageCTB(BattleCommand *e, int *ctb, int arg2, u8 *p3, u8 *p4) {
                         }
                     }
                     if (v_fp != 0) {
-                        if ((cmd->flags20 >> 5) & 1) {
+                        if ((cmd->attackFlags >> 5) & 1) {
                             if (p4[j] < 0xFF) {
                                 p4[j] = MsCheckRange(p4[j] - v_fp, 0, 0xFF);
                             } else {
@@ -1114,9 +1114,9 @@ int MsCalcMotionSpeed(BtlChr *c) {
         mul = MsGetChr(c->f14)->scaleMultiplier;
     } else if (c->condition.bytes.stone != 0) {
         mul = 0;
-    } else if (((c->params.statusFlags >> 11) & 1) && c->params.f286 == 0xFF) {
+    } else if (((c->params.statusFlags >> 11) & 1) && c->params.threatTargetId == 0xFF) {
         if (c->fF2 == 0) {
-            if (c->f1C8 == 0) {
+            if (c->adjustPos == 0) {
                 mul = 0;
             }
         }
@@ -1133,15 +1133,15 @@ int MsCalcMotionSpeed(BtlChr *c) {
     } else {
         spd = (c->fBC * mul) / 8;
     }
-    if (chr != 0 && spd != c->fC0 && c->f38 != 0) {
-        if (c->fC0 == 0 && spd != 0) {
+    if (chr != 0 && spd != c->motionSpeedNormal && c->f38 != 0) {
+        if (c->motionSpeedNormal == 0 && spd != 0) {
             Ch_TextureSetAnimTimer(chr, 1);
         }
-        if (c->fC0 != 0 && spd == 0) {
+        if (c->motionSpeedNormal != 0 && spd == 0) {
             Ch_TextureSetAnimTimer(chr, 0);
         }
         Ch_SetMotionSpeed(chr, spd);
-        c->fC0 = spd;
+        c->motionSpeedNormal = spd;
     }
     return spd;
 }
@@ -1305,7 +1305,7 @@ int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags) {
         MsAutoInsertAbility(a, a, d, 0x311F, 0x40);
         r = 0;
     } else {
-        c->params.f28A = 0;
+        c->params.autoLifeBoosted = 0;
     }
     return r;
 }

@@ -29,21 +29,21 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
             p->chr = 0;
         }
     }
-    if (p->f08 != 0 && (flags & 4) && p->f3E == 0) {
-        ChN_DisposeSystemMGRP(p->f08, p->f20);
-        p->f08 = 0;
+    if (p->motionGroupId != 0 && (flags & 4) && p->f3E == 0) {
+        ChN_DisposeSystemMGRP(p->motionGroupId, p->f20);
+        p->motionGroupId = 0;
         p->f38 = 0;
     }
-    if (p->f04 != 0 && (flags & 2) && p->f3E == 0) {
-        ChN_DataDispose(p->f04, 0);
-        p->f04 = 0;
+    if (p->modelId != 0 && (flags & 2) && p->f3E == 0) {
+        ChN_DataDispose(p->modelId, 0);
+        p->modelId = 0;
     }
     q = MsGetWeaponSpecial(kind, i);
     if (q != 0) {
         MsBtlChrInfoFree(q);
         *(s32 *)&q->chr = *(s32 *)&p->chr; /* DEBT(CAST): preserve the load of chr before f04. */
-        q->f04 = p->f04;
-        q->f08 = p->f08;
+        q->modelId = p->modelId;
+        q->motionGroupId = p->motionGroupId;
         q->f38 = p->f38;
     }
 }
@@ -91,7 +91,7 @@ void MsWeaponRead(int id, int slot, int item) {
                     c->file.buffer = 0;
                 }
             }
-            w->f04 = new_mdl;
+            w->modelId = new_mdl;
             func_001B1490(id, 1 << slot);
             if (slot == 0) {
                 MsBtlReadCueRegist(3, id, id, 0, 9);
@@ -222,7 +222,7 @@ void MsMemCheckFree(void) {
 
 void func_001E0FF0(u8 id, int v)
 {
-    MsGetChr(id)->f106 = v;
+    MsGetChr(id)->commandType = v;
 }
 
 int MsEffectSignal(int id, int a, int b) {
@@ -262,7 +262,7 @@ int MsEffectSignal(int id, int a, int b) {
 }
 
 void MsEffectSignalDamage(int id, BtlChr *c, int a) {
-    int t = c->f106;
+    int t = c->commandType;
     int fl;
     int x4;
     int has;
@@ -292,15 +292,15 @@ void MsEffectSignalDamage(int id, BtlChr *c, int a) {
                 break;
             }
             if (k != 0xFF && c->fAD9 != 0) {
-                if (c->fADA >= 0) {
-                    k = c->fADA;
+                if (c->soundHitCount >= 0) {
+                    k = c->soundHitCount;
                 }
                 if (k != 0xFF) {
                     MsChrSePlay(id, k);
                 }
             }
             if ((fl & 7) != 0 && c->fAD6 != 0) {
-                s = c->fACE;
+                s = c->effectHitCount;
                 if (s != 0) {
                     if (fl & 0x100) {
                         MsEtCriticalEffect(id, 0);
@@ -329,7 +329,7 @@ void MsEffectSignalHit(int id, BtlChr *c) {
     int r;
     int out[2];
 
-    switch (c->f106) {
+    switch (c->commandType) {
     case 1:
     case 4:
         k = Battle_FirstSelectedActor(id, -16, 0, 1);
@@ -337,7 +337,7 @@ void MsEffectSignalHit(int id, BtlChr *c) {
         t = MsGetDamageResult(id, k, 0, &out[0], &out[1]);
         if (out[1] != 0 && (t == 1 || t == 0x11)) {
             r = 0;
-            if (c->f10A != 0) {
+            if (c->nearMotion != 0) {
                 MsChrSePlay(id, 0x1F);
             } else {
                 MsChrSePlay(id, 3);
@@ -354,7 +354,7 @@ void MsEffectSignalHit(int id, BtlChr *c) {
 }
 
 void MsEffectSignalAvoid(int a, BtlChr *c) {
-    switch (c->f106) {
+    switch (c->commandType) {
     case 1:
     case 4:
         MsResetAvoidFlag(a, -5);
@@ -365,7 +365,7 @@ void MsEffectSignalAvoid(int a, BtlChr *c) {
 }
 
 void MsEffectSignalMotion(int id, BtlChr *c, int a) {
-    int t = c->f106;
+    int t = c->commandType;
     int x;
     int r;
     int v;

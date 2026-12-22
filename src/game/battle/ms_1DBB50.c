@@ -259,7 +259,7 @@ int MsMenuCheckChrLook(int id)
     if (g_BtlDebugLookAll == 0) {
         id &= 0xFF;
         c = MsGetChr(id);
-        if (MsGetRamChrMonster(id) == 0 || ((c->params.flags278 >> 3) & 1)) {
+        if (MsGetRamChrMonster(id) == 0 || ((c->params.specialFlags >> 3) & 1)) {
             return 0;
         }
     }
@@ -274,22 +274,22 @@ int MsMenuCheckChrLive(int arg)
 
 u8 MsMenuAbsElement(u8 id)
 {
-    return MsGetChr(id)->params.f29A;
+    return MsGetChr(id)->params.elementAbsorb;
 }
 
 u8 MsMenuInvElement(u8 id)
 {
-    return MsGetChr(id)->params.f29B;
+    return MsGetChr(id)->params.elementNull;
 }
 
 u8 MsMenuHalfElement(u8 id)
 {
-    return MsGetChr(id)->params.f29C;
+    return MsGetChr(id)->params.elementResist;
 }
 
 u8 MsMenuWeakElement(u8 id)
 {
-    return MsGetChr(id)->params.f29D;
+    return MsGetChr(id)->params.elementWeak;
 }
 
 int MsMenuBitStatus(int arg)
@@ -322,7 +322,7 @@ u8 *MsMenuDefCountStatus(int id)
 
 u16 MsMenuDefBitStatus2(int id)
 {
-    return MsGetChr((u8)id)->params.f31A;
+    return MsGetChr((u8)id)->params.extraStatusResist;
 }
 
 int MsCheckLeftWindow(int id)
@@ -416,7 +416,7 @@ int MsMenuGetChrSkipCommand(int id)
     if (D_003172F0.f52 != 0) {
         r = 0xFF;
     } else if (D_003172F0.f2130 != 0) {
-        r = MsGetChr(id)->params.f388;
+        r = MsGetChr(id)->params.skipCommand;
     }
     return r;
 }

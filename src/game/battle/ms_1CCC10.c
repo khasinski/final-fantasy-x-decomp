@@ -176,7 +176,7 @@ void MsEffectStart(void)
                 }
                 break;
             }
-            if (ok != 0 && c->f1C8 == 0 && (*(u32 *)&c->fF4 & 0xFFFF00) == 0) {
+            if (ok != 0 && c->adjustPos == 0 && (*(u32 *)&c->fF4 & 0xFFFF00) == 0) {
                 u8 k;
                 MsActionRequest(i, 0xFF, 7, 0, 2, 0);
                 MsSetVoiceCheck(i, 9, 1, 0, 0);
@@ -283,7 +283,7 @@ void MsEffectStart(void)
             if (MsEffectMotionDone(i, c) != 0) {
                 if (c->effectState == 7) {
                     c->effectState = 0;
-                    c->fC5 = 1;
+                    c->motionSpeedNormalStart = 1;
                 } else {
                     c->effectState = 9;
                 }
@@ -310,7 +310,7 @@ void MsEffectStart(void)
 int MsEffectMotionDone(int unused, BtlChr *c) {
     int r = 1;
     int id = c->fB0;
-    if (c->f1C8 != 0 || c->fF6 != 0) {
+    if (c->adjustPos != 0 || c->fF6 != 0) {
         r = 0;
     } else if (id == ms_motion_trans(c, 12) || id == ms_motion_trans(c, 13) || id == ms_motion_trans(c, 2)
         || id == ms_motion_trans(c, 3) || id == ms_motion_trans(c, 4) || id == ms_motion_trans(c, 5)) {
@@ -521,7 +521,7 @@ void MsEffectEnd(BtlChr *c, s32 target, s32 mode, s32 flag)
     id = c->f0C;
     MsPopBtlPos(c);
     command = c->presentation.motion[1];
-    c->fC5 = (u8) flag;
+    c->motionSpeedNormalStart = (u8) flag;
     if (mode == 1)
     {
         if (command != 0xFF)
@@ -579,14 +579,14 @@ void func_001CDD38(int arg) {
     if (effect.kind == 2) {
         BtlChr *c = MsGetChr(id);
         u8 k;
-        c->fC5 = 0;
+        c->motionSpeedNormalStart = 0;
         k = c->presentation.motion[1];
         MsEffectResetMotionDisable(c);
         if (k != 0xFF) {
-            u8 s = c->fDB;
-            c->fDB = 1;
+            u8 s = c->directionFixFlag;
+            c->directionFixFlag = 1;
             MsSetMotion(id, k, 1, 0, 1, 0, 0);
-            c->fDB = s;
+            c->directionFixFlag = s;
         }
     }
 }
@@ -690,12 +690,12 @@ int MsEffectSetMotion(int id, int b) {
     if (chr != 0 && c->f38 != 0 && c->condition.bytes.stone == 0) {
         int flag = b & 0x8000;
         b &= 0xFFFF7FFF;
-        c->f10F = 0;
+        c->weakMotion = 0;
         c->fB3 = 1;
         c->fF2 = 1;
-        c->f1CD = 0;
-        c->fCA = 0;
-        c->f108 = 0;
+        c->heightOn = 0;
+        c->attackReturnFlag = 0;
+        c->waitMotionFlag = 0;
         c->fE9 = 0;
         if (c->fC4 == 0) {
             MsEffectSetSpeed(id, c->fBC);
@@ -725,7 +725,7 @@ int MsEffectSetMotion(int id, int b) {
 int MsEffectCheckMotion(int arg) {
     u8 id = arg;
     BtlChr *c = MsGetChr(id);
-    if (c->chr == 0 || c->fC0 == 0) return -1;
+    if (c->chr == 0 || c->motionSpeedNormal == 0) return -1;
     if (Ch_GetWaitMotion(c->chr) != 0) {
         D_003172F0.effects.bytes.actorId = id;
         D_003172F0.effects.bytes.effectId = c->fB0;
@@ -737,7 +737,7 @@ int MsEffectCheckMotion(int arg) {
 int MsEffectCheckMotion2(int arg) {
     u8 id = arg;
     BtlChr *c = MsGetChr(id);
-    if (c->chr == 0 || c->fC0 == 0 || Ch_GetWaitMotion(c->chr) == 0 || c->fF4 != 0) return -1;
+    if (c->chr == 0 || c->motionSpeedNormal == 0 || Ch_GetWaitMotion(c->chr) == 0 || c->fF4 != 0) return -1;
     D_003172F0.effects.bytes.actorId = id;
     D_003172F0.effects.bytes.effectId = c->fB0;
     return 0;
@@ -770,13 +770,13 @@ void MsEffectEndMotion(int id, int a) {
         switch (a) {
         case 5:
             run = 1;
-            c->f10F = 3;
+            c->weakMotion = 3;
             break;
         case 4:
             if (MsGetRamChrSummon(ch) != 0) {
-                c->f10F = 1;
+                c->weakMotion = 1;
             } else {
-                c->f10F = 2;
+                c->weakMotion = 2;
             }
         case 0:
         case 3:
@@ -785,7 +785,7 @@ void MsEffectEndMotion(int id, int a) {
         case 1:
         case 6:
             c->f109 = a;
-            c->fDC = 0;
+            c->directionChangeFlag = 0;
             break;
         }
         c->f110 = 0;
@@ -842,7 +842,7 @@ void MsSetChrMoveFlagAll(int flag) {
     int i;
     for (i = 0; i < 0x1F; i++) {
         BtlChr *c = MsGetChr(i);
-        c->fD2 = flag;
+        c->moveFlag = flag;
         c->fC4 = 0;
         MsSetChrSpecular(i, 0.0f, 0x1E);
         if (flag != 0) {

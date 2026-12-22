@@ -59,6 +59,14 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
   the table and are not applied. Very short functions match by chance outside `sdk/`, so do not use it there.
 - `ico` / `syscall-number`: the kernel stubs `0x002F7FF0..0x002F8850`, named by the syscall number in the stub.
   The size sequence cannot order them, because all the stubs have the same size.
+- `ffxparser` / `native-table`: internal names of 414 script functions from
+  [Karifean/FFXDataParser](https://github.com/Karifean/FFXDataParser) (MIT licence, (c) 2026 Karifean), which took them from
+  FFX.exe. A name is tied to the function's id, and the id is a row of the ROM script tables, so no matching is involved.
+  Each name was compared with the C body (arguments, callees, effect) before it was applied. The same project lists the
+  internal names of the battle character properties (`stat_poison_per`, `ability_counter`, ...). The switches in
+  `src/game/battle/ms_1D48D0.c` show which field each property reads or writes; the comments in `BtlChr` and
+  `BattleChrParams` (`include/ffx/types_battle.h`) give the property name. Field names without a property were taken from
+  the code that uses them.
 - `ffxsym` / `agent-pc`: names from ffx-rust's `symbols/ffx.sym` (FFX.exe), matched function by function; the
   `notes` column has the FFX.exe address and the reason. Script-native handlers `Native_<id>_<Name>` were
   checked against the native tables in the ROM. Names that carry FFX.exe struct offsets

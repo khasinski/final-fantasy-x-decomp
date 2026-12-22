@@ -122,7 +122,7 @@ int Native_8009_FpBind(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int Native_800a_FpBindPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_800a_mpfpbindpos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float z = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);

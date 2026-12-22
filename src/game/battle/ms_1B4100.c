@@ -111,8 +111,8 @@ int MsChrDispose(int id, BtlChr *p, int flags) {
     if (p->f11 != 0 && p->f12 == 0) {
         r = 1;
         MsEffectWeaponFree(id);
-        m = p->f04;
-        a = p->f08;
+        m = p->modelId;
+        a = p->motionGroupId;
         b = p->f20;
         if (a != 0 && (flags & 4) && p->f3E == 0) {
             ChN_DisposeSystemMGRP(a, b);
@@ -147,10 +147,10 @@ void MsBtlChrFreeAll(void)
     for (i = 0; i < 0x5D; i++) {
         c = MsGetChr(i);
         flags = 0;
-        if (c->f22 != 0) {
+        if (c->modelDisposeFlag != 0) {
             flags |= 2;
         }
-        if (c->f21 != 0) {
+        if (c->motionDisposeFlag != 0) {
             flags |= 4;
         }
         c->f3E = 0;
@@ -191,10 +191,10 @@ void MsBtlChrFree(s32 id, s32 v)
 }
 
 void MsBtlChrInfoFree(BtlChr *chr) {
-    chr->f1C8 = 0;
+    chr->adjustPos = 0;
     chr->fF2 = 0;
     chr->directionFramesLeft = 0;
-    chr->fDC = 0;
+    chr->directionChangeFlag = 0;
     chr->fD5 = 0;
     chr->effectResource = 0;
 }
@@ -233,13 +233,13 @@ Chr *MsBtlChrRegist(int a, s32 model)
         c->f1A4 = Ch_GetThicknessBtl(chr);
     }
     if (c->f10D == 0) {
-        c->f1A8 = (MsGetChrHeight(id) * 13.0f) / 14.0f;
+        c->damageNumberPos = (MsGetChrHeight(id) * 13.0f) / 14.0f;
     }
     weight = c->f19C;
     if (c->condition.bytes.stone != 0) {
         weight = -1.0f;
     }
-    Ch_SetMotionSpeed(chr, c->fC0);
+    Ch_SetMotionSpeed(chr, c->motionSpeedNormal);
     Ch_SetThickness(chr, c->f1A4);
     Ch_SetWeight(chr, weight);
     Ch_SetDirF(chr, c->f1D4[c->f1D1]);
@@ -249,7 +249,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
     Ch_SetTransparent(chr, 1.0f, 0);
     Ch_EffectSetEffectLevel(chr, c->fAEC);
     MsSetNormalCalc(c);
-    MsSetMotBinAddress(c, c->f17B);
+    MsSetMotBinAddress(c, c->motionNumber);
     MsSetChrEngine(chr, c);
     if (c->effectResource == 0) {
         c->effectResource = Ch_EffectGetResidentPtr(chr);
@@ -257,16 +257,16 @@ Chr *MsBtlChrRegist(int a, s32 model)
     op_et_chrhd_bind_en();
     show = 1;
     {
-        int fd = c->fFD;
+        int fd = c->appearMotionFlag;
         if (fd & 1) {
-            c->fE3 |= 1;
+            c->appearInvisibleFlag |= 1;
             show = 0;
         }
         if (fd & 4) {
             show = 0;
         }
         if (created != 0 && (fd & 8)) {
-            c->fE3 |= 1;
+            c->appearInvisibleFlag |= 1;
             show = 0;
         }
     }
@@ -337,11 +337,11 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
     int model = MsGetSaveWeaponModel(chr->params.equipmentIds[slot]);
     Chr *hdl;
 
-    if (wep->f04 != model) {
-        wep->f04 = model;
+    if (wep->modelId != model) {
+        wep->modelId = model;
         if (wep->chr != 0) {
             Ch_Dispose(wep->chr);
-            ChN_DataDispose(wep->f04, 0);
+            ChN_DataDispose(wep->modelId, 0);
             wep->chr = 0;
         }
     }
@@ -393,10 +393,10 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
             sp->f2E[0] = f2E;
             sp->f32 = f32;
             sp->f34 = f34;
-            MsSetMotBinAddress(sp, sp->f17B);
+            MsSetMotBinAddress(sp, sp->motionNumber);
             Ch_SetBattleChrNum(hdl, sp_id);
             Ch_SetWeight(hdl, sp->f19C);
-            if (wep->f08 != 0) {
+            if (wep->motionGroupId != 0) {
                 sp->f38 = 1;
                 MsSetMotion(sp_id, 0x27, 0, 0, 1, 0, 0);
                 MsSetMotion(sp_id, 0, 0, 0, 1, 0, 0);
@@ -432,7 +432,7 @@ void MsSetChrEngine(Chr *chr, BtlChr *c)
     Ch_EnMapID(chr, c->f32);
     Ch_SetGravMode(chr, c->f34);
     Ch_SetCalcNorm(chr, c->f33);
-    ((void (*)(Chr *, int))func_0010C098)(chr, c->f23); /* DEBT(TYPE): funcs.h declares func_0010C098 (void) */
+    ((void (*)(Chr *, int))func_0010C098)(chr, c->fastModelFlag); /* DEBT(TYPE): funcs.h declares func_0010C098 (void) */
     Ch_EnClip(chr, 0);
     Ch_SetClipZ(chr, 5000.0f);
     msSetChrBodyHit(c, 2, 1);
@@ -442,7 +442,7 @@ void MsSetChrEngine(Chr *chr, BtlChr *c)
 s32 func_001B4E18(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->f04;
+        return MsGetChr(id)->modelId;
     }
     return 0;
 }
@@ -507,7 +507,7 @@ int MsAttachWeapon(int id, int i)
                 if (b != 0) {
                     MsGetChrStatInfo(5, 0xDB, -0xD, &out);
                     MsSetChrDirTarget(5, 1, 0, -1, out, 0);
-                    b->fE0 = 2;
+                    b->motionLevel = 2;
                 }
             }
         }
@@ -551,7 +551,7 @@ void MsHideArm(int id, int a) {
     Chr *p;
 
     if (id == 6) {
-        if (MsGetChr(6)->f04 == 7) {
+        if (MsGetChr(6)->modelId == 7) {
             p = MsGetChrHandle(6);
             if (p) {
                 Ch_ModelSetHide(p, 1, a);

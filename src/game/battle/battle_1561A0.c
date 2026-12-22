@@ -8,7 +8,7 @@
 #include "ffx/assert_funcs.h"
 #include "ffx/yi_map.h"
 
-int Native_6065_CamSetPriority(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6065_camPriority(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -17,7 +17,7 @@ int Native_6065_CamSetPriority(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_607d_CamBlur(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_607d_camBlur(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -26,7 +26,7 @@ int Native_607d_CamBlur(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_607e_CamSetDepthMaskMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_607e_camFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -35,7 +35,7 @@ int Native_607e_CamSetDepthMaskMode(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int func_001562C0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_607f_camSetFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     int v2;
@@ -46,12 +46,12 @@ int func_001562C0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_6080_BtlRandom(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6080_camRand(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return brnd((AtelPopStackInteger(a, ctx) & 1) | 0xE);
 }
 
-int Native_6087_CamReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6087_refReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -60,7 +60,7 @@ int Native_6087_CamReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_6088_CamReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6088_camReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -69,7 +69,7 @@ int Native_6088_CamReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int Native_604e_CamSetScreenVector(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604e_camScrSet(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -89,7 +89,7 @@ int Native_604e_CamSetScreenVector(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6075_ScreenSetCamNo(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6075_camScrSetCam(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -98,7 +98,7 @@ int Native_6075_ScreenSetCamNo(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_604f_CamSetScreenCamera(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604f_camScrOff(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -107,7 +107,7 @@ int Native_604f_CamSetScreenCamera(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6050_CamSetScreenVector2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6050_camDrawSet(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -124,7 +124,7 @@ int Native_6050_CamSetScreenVector2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6052_ScreenSetLink0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6052_camScrLink(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -133,7 +133,7 @@ int Native_6052_ScreenSetLink0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6051_ScreenSetLink1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6051_camDrawLink(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -142,7 +142,7 @@ int Native_6051_ScreenSetLink1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6053_ScreenMoveKind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6053_camScrMove(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -151,7 +151,7 @@ int Native_6053_ScreenMoveKind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6054_ScreenMoveKind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6054_camScrMoveCos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -160,7 +160,7 @@ int Native_6054_ScreenMoveKind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6055_ScreenMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6055_camScrMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -175,7 +175,7 @@ int Native_6055_ScreenMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6056_ScreenMoveSide1Kind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6056_camDrawMove(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -184,7 +184,7 @@ int Native_6056_ScreenMoveSide1Kind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6057_ScreenMoveSide1Kind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6057_camDrawMoveCos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -193,7 +193,7 @@ int Native_6057_ScreenMoveSide1Kind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6058_ScreenMoveAccSide1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6058_camDrawMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p1;
     int p2;
@@ -208,25 +208,25 @@ int Native_6058_ScreenMoveAccSide1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_6079_ScreenMoveReset(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6079_camScrResetMove(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsScreenMoveReset(AtelPopStackInteger(a, ctx), 0);
     return 0;
 }
 
-int Native_607a_ScreenMoveResetSide1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_607a_camDrawResetMove(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsScreenMoveReset(AtelPopStackInteger(a, ctx), 1);
     return 0;
 }
 
-void func_001569F8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_607c_camDrawWait(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     AtelGetBattleIdAdrs2(a);
     op->battleMessage.screen = AtelPopStackInteger(a, ctx);
 }
 
-int Native_607c_ScreenMoveWaitSide1_Poll(Actor *a, AtelOpState *op)
+int Native_607c_camDrawWait_Poll(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -236,13 +236,13 @@ int Native_607c_ScreenMoveWaitSide1_Poll(Actor *a, AtelOpState *op)
     return r;
 }
 
-void Native_607b_ScreenMoveWait(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_607b_camScrWait(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     AtelGetBattleIdAdrs2(a);
     op->battleMessage.screen = AtelPopStackInteger(a, ctx);
 }
 
-int Native_607b_ScreenMoveWait_Poll(Actor *a, AtelOpState *op)
+int Native_607b_camScrWait_Poll(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -264,82 +264,82 @@ int MsAtelCameraShake(Actor *a, AtelOpState *op, ScriptCtx *ctx, int d, int e)
     return h;
 }
 
-int Native_605c_CamShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605c_refSetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 1);
 }
 
-int Native_605d_CamShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605d_camSetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 1);
 }
 
-int Native_6066_CamFocusShakeKind2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6066_refSetShakeB(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 2);
 }
 
-int Native_6067_CamEyeShakeKind2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6067_camSetShakeB(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 2);
 }
 
-int Native_6069_CamFocusShakeKind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6069_refSetShake2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 3);
 }
 
-int Native_606a_CamEyeShakeKind3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606a_camSetShake2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 3);
 }
 
-int Native_606c_CamFocusShakeKind4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606c_refSetShake2B(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 4);
 }
 
-int Native_606d_CamEyeShakeKind4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606d_camSetShake2B(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 4);
 }
 
-int Native_606f_CamFocusShakeKind5(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606f_refSetShake3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 5);
 }
 
-int Native_6070_CamEyeShakeKind5(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6070_camSetShake3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 5);
 }
 
-int Native_6072_CamFocusShakeKind6(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6072_refSetShake3B(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 6);
 }
 
-int Native_6073_CamEyeShakeKind6(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6073_camSetShake3B(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 6);
 }
 
-int Native_6081_CamFocusShakeKind7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6081_refSetShake4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 7);
 }
 
-int Native_6082_CamEyeShakeKind7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6082_camSetShake4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 7);
 }
 
-int Native_6083_CamShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6083_refSetShake5(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 0, 8);
 }
 
-int Native_6084_CamShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6084_camSetShake5(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraShake(a, op, ctx, 1, 8);
 }
@@ -356,37 +356,37 @@ int MsAtelScreenShake(Actor *a, AtelOpState *op, ScriptCtx *ctx, int d)
     return 0;
 }
 
-int Native_605e_ScreenShakeKind1(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605e_camSetScreenShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelScreenShake(a, op, ctx, 1);
     return 0;
 }
 
-int Native_6068_ScreenShakeKind2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6068_camSetScreenShakeB(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelScreenShake(a, op, ctx, 2);
     return 0;
 }
 
-int Native_606b_ScreenShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606b_camSetScreenShake2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelScreenShake(a, op, ctx, 3);
     return 0;
 }
 
-int Native_606e_ScreenShakeKind4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_606e_camSetScreenShake2B(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelScreenShake(a, op, ctx, 4);
     return 0;
 }
 
-int Native_6071_ScreenShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6071_camSetScreenShake3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelScreenShake(a, op, ctx, 5);
     return 0;
 }
 
-int Native_6074_ScreenShakeKind6(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6074_camSetScreenShake3B(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsAtelScreenShake(a, op, ctx, 6);
     return 0;

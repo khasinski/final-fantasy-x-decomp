@@ -961,7 +961,7 @@ void MsBtlBridgeEvent2Btl(void)
                 if (pc >= 0) {
                     if (pc < 0x1C) {
                         BtlChr *c = MsGetChr(pc);
-                        int cid = c->f04;
+                        int cid = c->modelId;
                         if (c->f10 != 0 && c->chr == 0 && cid == char_id) {
                             chr_idx = pc;
                             found = c;
@@ -973,7 +973,7 @@ void MsBtlBridgeEvent2Btl(void)
                 int j;
                 for (j = 0; j < 0x1F; j++) {
                     BtlChr *c = MsGetChr(j);
-                    int cid = c->f04;
+                    int cid = c->modelId;
                     if (c->f10 != 0 && c->chr == 0 && cid == char_id) {
                         chr_idx = j;
                         found = c;
@@ -996,7 +996,7 @@ void MsBtlBridgeEvent2Btl(void)
                             target->fD = st;
                             ok = 1;
                             target->chr = attachment.character;
-                            target->f04 = wid;
+                            target->modelId = wid;
                         }
                         if (!ok) {
                             if (w == 0) {
@@ -1071,7 +1071,7 @@ void MsBtlBridgeBtl2Event(void) {
                     if (pc < 0x1C) {
                         BtlChr *tmp = MsGetChr(pc);
                         Chr *th = tmp->chr;
-                        int tid = tmp->f04;
+                        int tid = tmp->modelId;
                         if (th != 0 && tid == char_id) {
                             chr_idx = pc;
                             c = tmp;
@@ -1083,7 +1083,7 @@ void MsBtlBridgeBtl2Event(void) {
                 for (j = 0; j < 0x1F; j++) {
                     BtlChr *tmp = MsGetChr(j);
                     Chr *th = tmp->chr;
-                    int tid = tmp->f04;
+                    int tid = tmp->modelId;
                     if (th != 0 && tid == char_id) {
                         chr_idx = j;
                         c = tmp;
@@ -1106,17 +1106,17 @@ void MsBtlBridgeBtl2Event(void) {
                         hide = 0;
                     }
                 }
-                if (c->f1C != 0) {
+                if (c->visibleOutOn != 0) {
                     hide = 0;
                 }
-                if (c->f1B == 0) {
+                if (c->visibleOut == 0) {
                     hide = -1;
                 }
                 for (k = 0; k < 2; k++) {
                     if (AtelGetEventElemStatus(i, k) != 0) {
                         BtlChr *w = MsGetWeapon(chr_idx, k);
                         ActorAttachment attachment;
-                        int wid = w->f04;
+                        int wid = w->modelId;
                         int pos = w->fD;
                         attachment.character = w->chr;
                         if (attachment.character != 0 && wid != 0) {
@@ -1131,7 +1131,7 @@ void MsBtlBridgeBtl2Event(void) {
                                 Ch_SetHideEvent(attachment.character, 0);
                             }
                             w->chr = 0;
-                            w->f22 = 0;
+                            w->modelDisposeFlag = 0;
                         } else {
                             AtelSetEventElemHandleFromID(i, k, 0);
                             AtelSetEventElemPosFromID(i, k, 0);
@@ -1145,7 +1145,7 @@ void MsBtlBridgeBtl2Event(void) {
                 {
                     Chr *h = c->chr;
                     c->chr = 0;
-                    c->f22 = 0;
+                    c->modelDisposeFlag = 0;
                     if (hide != 0) {
                         link |= ATEL_LINK_RESTORE_HIDE;
                         Ch_SetHideEvent(h, 1);
@@ -1155,7 +1155,7 @@ void MsBtlBridgeBtl2Event(void) {
                     flag = 0;
                 }
                 if (link & 0x80) {
-                    c->f21 = 0;
+                    c->motionDisposeFlag = 0;
                 }
             }
             if (flag != 0) {

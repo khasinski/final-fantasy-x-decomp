@@ -35,7 +35,7 @@ int MsSetFirstCTB(int mode)
     min = -1;
     for (i = 0; i < 0x1F; i++) {
         c = MsGetChr(i);
-        c->params.f31D = MsGetRomCTBcount(c->params.agility) * 3;
+        c->params.baseCtb = MsGetRomCTBcount(c->params.agility) * 3;
     }
     for (i = 0; i < 0x12; i++) {
         c = MsGetChr(i);
@@ -44,17 +44,17 @@ int MsSetFirstCTB(int mode)
             v = 0;
             break;
         case 2:
-            v = c->params.f31D;
+            v = c->params.baseCtb;
             break;
         default:
             base = MsGetRomCTBbase(c->params.agility);
-            v = c->params.f31D - brnd(MsGetRndChr(i, 0)) % (base->initialVariance + 1);
+            v = c->params.baseCtb - brnd(MsGetRndChr(i, 0)) % (base->initialVariance + 1);
             break;
         }
-        c->params.f31C = MsAdjustCTB((int)c, !((c->params.abilityFlags[0] >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
+        c->params.ctb = MsAdjustCTB((int)c, !((c->params.abilityFlags[0] >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
         if (c->participation.bytes.active != 0) {
-            if (min < 0 || c->params.f31C < min) {
-                min = c->params.f31C;
+            if (min < 0 || c->params.ctb < min) {
+                min = c->params.ctb;
             }
         }
     }
@@ -62,28 +62,28 @@ int MsSetFirstCTB(int mode)
         c = ((BtlChr *(*)(int))MsGetMon)(i); /* DEBT(CAST): MsGetMon takes u8; the index is passed unmasked */
         switch (mode) {
         case 1:
-            v = c->params.f31D;
+            v = c->params.baseCtb;
             break;
         case 2:
             v = 0;
             break;
         default:
-            v = c->params.f31D * 100 / (100 - brnd(MsGetRndChr(i + 0x14, 0)) % 11);
+            v = c->params.baseCtb * 100 / (100 - brnd(MsGetRndChr(i + 0x14, 0)) % 11);
             v = v > -1 ? v : 0;
             break;
         }
         flags = c->params.abilityFlags[0]; /* DEBT(FAKE): permuter-found temp; matches the monster-loop register use. */
-        c->params.f31C = MsAdjustCTB((int)c, !((flags >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
+        c->params.ctb = MsAdjustCTB((int)c, !((flags >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
         if (c->participation.bytes.active != 0) {
-            if (min < 0 || c->params.f31C < min) {
-                min = c->params.f31C;
+            if (min < 0 || c->params.ctb < min) {
+                min = c->params.ctb;
             }
         }
     }
     for (i = 0; i < 0x1F; i++) {
         c = MsGetChr(i);
         if (c->participation.bytes.active != 0) {
-            c->params.f31C -= min;
+            c->params.ctb -= min;
         }
     }
     return min;
@@ -150,8 +150,8 @@ int MsSetChrWeak(int id, int mode) {
             }
         }
     }
-    c->params.f2FE = s;
-    c->params.f2FD = mode;
+    c->params.weakLevel = s;
+    c->params.weakState = mode;
     return mode;
 }
 

@@ -22,7 +22,7 @@ s32 MsGetChrBtlPos(s32 id, float *pos) {
         BtlChr *c = MsGetChr(id);
 
         MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos);
-        if ((c->params.statusTurns[BTL_SLEEP] == 0 && (c->condition.bytes.death == 0 || c->fAA7 != 0)) || c->f1CD != 0) {
+        if ((c->params.statusTurns[BTL_SLEEP] == 0 && (c->condition.bytes.death == 0 || c->fAA7 != 0)) || c->heightOn != 0) {
             pos[1] += c->f1F4;
         }
         if (c->params.f39D != 0) {
@@ -43,7 +43,7 @@ float MsGetChrBtlPosHeight(s32 id) {
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
 
-        if ((c->params.statusTurns[BTL_SLEEP] == 0 && (c->condition.bytes.death == 0 || c->fAA7 != 0)) || c->f1CD != 0) {
+        if ((c->params.statusTurns[BTL_SLEEP] == 0 && (c->condition.bytes.death == 0 || c->fAA7 != 0)) || c->heightOn != 0) {
             h = c->f1F4;
         }
     }
@@ -519,7 +519,7 @@ int msCheckSameTarget(int id, BtlChr *c, int mask) {
 
     if (mask == bit || mask == 0) {
         r = 0;
-    } else if ((mask & bit) && c->fB8 != 0) {
+    } else if ((mask & bit) && c->centerChrFlag != 0) {
         n = 0;
         for (i = 0; i < 31; i++) {
             if ((mask >> i) & 1) {
@@ -554,7 +554,7 @@ int func_001B84F8(int arg) {
     u8 id = arg;
     u16 r = 0;
     if (MsBtlChrNumCheck(id)) {
-        r = MsGetChr(id)->fC0;
+        r = MsGetChr(id)->motionSpeedNormal;
     }
     return r;
 }
@@ -566,7 +566,7 @@ int func_001B8548(int id) {
     id &= 0xFF;
     if (MsBtlChrNumCheck(id)) {
         c = MsGetChr(id);
-        if (c->fDE != 0 || c->condition.bytes.stone != 0) {
+        if (c->disableMoveFlag != 0 || c->condition.bytes.stone != 0) {
             r = 1;
         }
     }
@@ -576,21 +576,21 @@ int func_001B8548(int id) {
 int func_001B85B0(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->fDF;
+        return MsGetChr(id)->disableJumpFlag;
     }
     return 0;
 }
 
 int func_001B85F0(u8 id) {
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->fB5;
+        return MsGetChr(id)->deathPattern;
     }
     return -1;
 }
 
 s8 func_001B8630(u8 id) {
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->f1C8;
+        return MsGetChr(id)->adjustPos;
     }
     return 0;
 }
@@ -651,14 +651,14 @@ void MsCommandReturnChrStatusAll(s32 reset)
                     Ch_SetCalcNorm(model, chr->f33);
                     Ch_SetOrgMatrix(model, 0);
                 }
-                chr->params.f3D9 = 1;
+                chr->params.limitBarFlagCam = 1;
                 chr->fD1 = 0;
                 chr->fCF = 1;
-                chr->fE5 = 0;
-                chr->fD2 = 0;
+                chr->avoidFlag = 0;
+                chr->moveFlag = 0;
                 chr->fD4 = 0;
                 chr->fC4 = 0;
-                chr->fC5 = 0;
+                chr->motionSpeedNormalStart = 0;
                 MsSetChrSpecular(id, chr->f44, 0x1E);
                 msSetChrVisibleReq(id, 2, 1);
             }
@@ -679,7 +679,7 @@ int MsSetDirThetaMode(BtlChr *c)
     {
         state = 2;
     }
-    else if (c->params.f394 != 0xFF)
+    else if (c->params.guardedId != 0xFF)
     {
         state = 3;
     }
@@ -701,7 +701,7 @@ void MsChangeMonsterDir(void)
         chr = MsGetChr(i);
         if (chr->f10 != 0 && chr->condition.bytes.escaped == 0 && (chr->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) && chr->condition.bytes.death == 0 && chr->f1D2 == 0) {
             MsSetDirThetaMode(chr);
-            chr->fDC = 1;
+            chr->directionChangeFlag = 1;
             if (enabled != 0) {
                 chr->f1D4[1] = MsCalcChrDir(i, chr);
             }

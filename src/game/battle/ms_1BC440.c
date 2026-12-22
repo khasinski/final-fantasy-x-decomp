@@ -517,13 +517,13 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
             BtlChr *c;
             k = D_003172F0.activeParty[id];
             c = MsGetChr(k);
-            if (k != 0xFF && c->fA98 != 0 && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (k != 0xFF && c->hpListOn != 0 && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 res[n++] = k;
             }
         }
         for (id = 0; id < 0x12; id++) {
             BtlChr *c = MsGetChr(id);
-            if (c->fA98 != 0 && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
+            if (c->hpListOn != 0 && c->f10 != 0 && c->condition.bytes.escaped == 0 && (c->participation.packed & BATTLE_ACTIVE_OR_SCRIPT_MASK) != 0) {
                 int add = 1;
                 for (k = 0; k < n; k++) {
                     if (res[k] == id) {

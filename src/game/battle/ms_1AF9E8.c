@@ -160,7 +160,7 @@ void MsBtlReadManage(void)
             id = c->f0C;
             if (c->participation.bytes.active != 0) {
                 btlgetdata.present[id] = 1;
-                MsBtlReadCueRegist(0, id, id, c->f04, 1);
+                MsBtlReadCueRegist(0, id, id, c->modelId, 1);
             }
         }
         for (i = 0; i < 18; i++) {
@@ -187,8 +187,8 @@ void MsBtlReadManage(void)
             id = i + 20;
             c = MsGetChr(id);
             if (c->fE != 0xFFFF && ((s8 *)c)[0x24] != 0) {
-                s32 f04 = c->f04;
-                s32 f08 = c->f08;
+                s32 f04 = c->modelId;
+                s32 f08 = c->motionGroupId;
                 MsBtlReadCueRegist(0, id, id, f04, 0);
                 MsBtlReadCueRegist(2, id, id, f08, 3);
             }
@@ -211,7 +211,7 @@ void MsBtlReadManage(void)
             c = MsGetChr(i);
             id = c->f0C;
             if (c->participation.bytes.active != 0) {
-                MsBtlReadCueRegist(2, id, id, c->f08, 2);
+                MsBtlReadCueRegist(2, id, id, c->motionGroupId, 2);
             }
         }
         D_003172F0.battlePhase = 20;
@@ -445,7 +445,7 @@ void MsMonShuffleVariants(void) {
                         int idx = brnd(MsGetRndChr(j, 0)) % count;
                         int k;
                         count--;
-                        t->fE4 = arr[idx];
+                        t->appearCount = arr[idx];
                         for (k = idx; k < count; k++) {
                             arr[k] = arr[k + 1];
                         }
@@ -575,7 +575,7 @@ void MsBtlReadSceneFree(void) {
 }
 
 void MsBtlReadPlayerModelProcess(int id) {
-    MsBtlChrRegist(id, MsGetChr(id)->f04);
+    MsBtlChrRegist(id, MsGetChr(id)->modelId);
     MsStatusEffectCheck(id);
 }
 
@@ -590,9 +590,9 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     c->f38 = 1;
     c->specialWeaponMotionPending = 0;
     c->f40 = 1.0f;
-    c->params.f3BC = -1;
+    c->params.shownStatusColor = -1;
     MsEffectResetMotionDisable(c);
-    f04 = c->f04;
+    f04 = c->modelId;
     if (mode != 2) {
         MsBtlChrRegist(id, f04);
     }
@@ -607,12 +607,12 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     case 10:
         c->fB0 = 0xFF;
         mot = 0x39;
-        c->fC0 = 0xFFFF;
+        c->motionSpeedNormal = 0xFFFF;
         break;
     case 6:
-        c->fDC = 1;
+        c->directionChangeFlag = 1;
         c->fB0 = 0xFF;
-        c->fC0 = 0xFFFF;
+        c->motionSpeedNormal = 0xFFFF;
         mot = 0x32;
         MsGetChrEscapePos(id, pos);
         MsSetChrPosReset(id, pos);
@@ -628,57 +628,57 @@ void MsBtlReadPlayerProcess(int id, int mode) {
     if (mode != 8) {
         MsStatusEffectCheck(id);
     }
-    c->f10F = 0;
+    c->weakMotion = 0;
     MsSetChrWeak(id, -1);
     if (c->condition.bytes.stone != 0) {
-        c->f1C8 = 0;
+        c->adjustPos = 0;
         if (mode == 10) {
             MsSetChrVisibleAppear(id, 0);
         }
     } else {
-        c->f1C8 = MsCheckBtlPos(id, c, c->f34);
+        c->adjustPos = MsCheckBtlPos(id, c, c->f34);
         MsSetMotion(id, mot, 0, 0, 1, 0, 0);
     }
 }
 
 void MsBtlReadMonsterProcess(int id, int mode) {
     BtlChr *c = MsGetChr(id);
-    int f04 = c->f04;
-    if (c->fE != 0xFFFF && c->f24 != 0) {
+    int f04 = c->modelId;
+    if (c->fE != 0xFFFF && c->modelOn != 0) {
         int mot;
         c->f38 = 1;
         MsEffectResetMotionDisable(c);
-        if (c->fA97 != 0) {
-            switch (c->params.f282) {
+        if (c->ctbListOn != 0) {
+            switch (c->params.iconType) {
             case 0x14:
-                c->params.f283 = g_MsMonIconCount14;
+                c->params.iconNumber = g_MsMonIconCount14;
                 g_MsMonIconCount14++;
                 break;
             case 0x15:
-                c->params.f283 = g_MsMonIconCount15;
+                c->params.iconNumber = g_MsMonIconCount15;
                 g_MsMonIconCount15++;
                 break;
             case 0x16:
-                c->params.f283 = g_MsMonIconCount16;
+                c->params.iconNumber = g_MsMonIconCount16;
                 g_MsMonIconCount16++;
                 break;
             case 0x17:
-                c->params.f283 = 0;
+                c->params.iconNumber = 0;
                 break;
             default:
-                c->params.f283 = 1;
+                c->params.iconNumber = 1;
                 break;
             }
         }
         MsBtlChrRegist(id, f04);
         MsActionRequest(id, 0xFF, 5, 0, 2, 0);
         MsSetMotion(id, 0x27, 0, 0, 1, 0, 0);
-        if (c->fFD & 2) {
+        if (c->appearMotionFlag & 2) {
             c->fB0 = 0xFF;
-            c->fF3 = 1;
+            c->hitTerminateFlag = 1;
             mot = 0x31;
         } else {
-            MsSetChrTransparentVisible(id, 0.0f, 1.0f, 8, c->fE3);
+            MsSetChrTransparentVisible(id, 0.0f, 1.0f, 8, c->appearInvisibleFlag);
             mot = 0;
         }
         MsSetMotion(id, mot, 0, 0, 1, 0, 0);
@@ -691,7 +691,7 @@ int func_001B0FE8(void) {
     int i;
 
     for (i = 0; i < 31; i++) {
-        if (MsGetChr(i)->fF3 != 0) {
+        if (MsGetChr(i)->hitTerminateFlag != 0) {
             g->effects.bytes.actorId = i;
             g->effects.bytes.effectId = 0xD0;
             return -1;

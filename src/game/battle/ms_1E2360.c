@@ -137,10 +137,10 @@ int MsLimitUp(int a, BtlChr *c, int b) {
         } else if ((c->params.abilityFlags[1] >> 2) & 1) {
             b <<= MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0;
         }
-        if ((c->params.f300 >> 5) & 1) {
+        if ((c->params.specialBuffs >> 5) & 1) {
             b = (b * 3) / 2;
         }
-        b <<= (c->params.f300 >> 6) & 1;
+        b <<= (c->params.specialBuffs >> 6) & 1;
         if ((c->params.statusFlags2 >> 6) & 1) {
             b = 0;
         }
@@ -170,14 +170,14 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
     int dst_mon = MsGetRamChrMonster(dst_id);
     int i;
 
-    if (dst->params.f27B == 0x13 && dmg >= 0 && src_mon == 1 && dst_mon == 0) {
+    if (dst->params.overdriveMode == 0x13 && dmg >= 0 && src_mon == 1 && dst_mon == 0) {
         MsLimitUp(dst_id, dst, (u32)(dmg2 * 18) / dst->params.maxHp + 1);
     }
     if (dmg > 0) {
         if (src_mon == 1 && dst_mon == 0) {
             count++;
             MsLimitTypeExpGet(dst_id, 2, 0);
-            if (dst->params.f27B == 2) {
+            if (dst->params.overdriveMode == 2) {
                 MsLimitUp(dst_id, dst, (u32)(dmg * 30) / dst->params.maxHp + 1);
             }
             for (i = 0; i < 7; i++) {
@@ -185,7 +185,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
                 if (c->participation.bytes.active != 0 && i != dst_id) {
                     count++;
                     MsLimitTypeExpGet(i, 1, 0);
-                    if (c->params.f27B == 1) {
+                    if (c->params.overdriveMode == 1) {
                         MsLimitUp(i, c, (u32)(dmg * 20) / dst->params.maxHp + 1);
                     }
                 }
@@ -194,15 +194,15 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
             count++;
             if (flag != 0) {
                 MsLimitTypeExpGet(src_id, 0, 0);
-                if (src->params.f27B == 0) {
-                    int v = (dmg * 10) / src->params.f3B4 + 1;
+                if (src->params.overdriveMode == 0) {
+                    int v = (dmg * 10) / src->params.expectedDamage + 1;
                     if (v > 16) {
                         v = 16;
                     }
                     MsLimitUp(src_id, src, v);
                 }
-                if (src->params.f27B == 0x13) {
-                    MsLimitUp(src_id, src, ((dmg * 16) / src->params.f3B4) / 10 + 1);
+                if (src->params.overdriveMode == 0x13) {
+                    MsLimitUp(src_id, src, ((dmg * 16) / src->params.expectedDamage) / 10 + 1);
                 }
             }
         }
@@ -210,7 +210,7 @@ int MsLimitTypeDamageCheck(int src_id, BtlChr *src, int dst_id, BtlChr *dst, int
         if (src_mon == 0 && dst_mon == 0 && src_id != dst_id) {
             count++;
             MsLimitTypeExpGet(src_id, 3, 0);
-            if (src->params.f27B == 3) {
+            if (src->params.overdriveMode == 3) {
                 dmg = -dmg;
                 if (dmg > dst->params.maxHp - dst->params.currentHp) {
                     dmg = dst->params.maxHp - dst->params.currentHp;
@@ -231,21 +231,21 @@ int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr 
         if (a > 0) {
             count++;
             MsLimitTypeExpGet(target_id, 5, 1);
-            if (target->params.f27B == 5) {
+            if (target->params.overdriveMode == 5) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
         if (b & 1) {
             count++;
             MsLimitTypeExpGet(target_id, 6, 1);
-            if (target->params.f27B == 6) {
+            if (target->params.overdriveMode == 6) {
                 MsLimitUp(target_id, target, 0x10);
             }
         }
         if (b & 2) {
             count++;
             MsLimitTypeExpGet(target_id, 10, 1);
-            if (target->params.f27B == 10) {
+            if (target->params.overdriveMode == 10) {
                 MsLimitUp(target_id, target, 10);
             }
         }
@@ -253,7 +253,7 @@ int MsLimitTypeStatusCheck(int source_id, BtlChr *source, int target_id, BtlChr 
         if (a > 0) {
             count++;
             MsLimitTypeExpGet(source_id, 4, 0);
-            if (source->params.f27B == 4) {
+            if (source->params.overdriveMode == 4) {
                 MsLimitUp(source_id, source, 0x10);
             }
         }
@@ -284,7 +284,7 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
             {
                 count += 1;
                 MsLimitTypeExpGet(id, 7, 0);
-                if (chr->params.f27B == 7)
+                if (chr->params.overdriveMode == 7)
                 {
                     MsLimitUp(id, chr, 0x1E);
                 }
@@ -295,18 +295,18 @@ s32 MsLimitTypeDeathCheck(s32 source_id, BtlChr *source, s32 target_id, BtlChr *
     else if ((source_kind == 0) && (target_kind == 1))
     {
         MsLimitTypeExpGet(source_id, 8, 0);
-        if (source->params.f27B == 8)
+        if (source->params.overdriveMode == 8)
         {
             MsLimitUp(source_id, source, 0x14);
         }
         value = target->params.maxHp;
-        if (((source->params.f3B4 * 0x14) < value) || (value >= 0x2710))
+        if (((source->params.expectedDamage * 0x14) < value) || (value >= 0x2710))
         {
             MsLimitTypeExpGet(source_id, 9, 0);
         }
-        if (source->params.f27B == 9)
+        if (source->params.overdriveMode == 9)
         {
-            if ((u32) (source->params.f3B4 * 3) < (u32) target->params.maxHp)
+            if ((u32) (source->params.expectedDamage * 3) < (u32) target->params.maxHp)
             {
                 MsLimitUp(source_id, source, 0x14);
             }
@@ -324,13 +324,13 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
     if (id >= 0 && id < 7) {
         count = 1;
         MsLimitTypeExpGet(id, 0xD, 0);
-        if (c->params.f27B == 0xD) {
+        if (c->params.overdriveMode == 0xD) {
             MsLimitUp(id, c, 3);
         }
         if (MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0) {
             count = 2;
             MsLimitTypeExpGet(id, 0xF, 0);
-            if (c->params.f27B == 0xF) {
+            if (c->params.overdriveMode == 0xF) {
                 MsLimitUp(id, c, 5);
             }
         }
@@ -338,7 +338,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
         for (i = 0; i < 18; i++) {
             if (i != id) {
                 t = MsGetChr(i);
-                if (t->participation.bytes.active != 0 && t->fA96 != 0 && t->condition.bytes.death == 0 && t->condition.bytes.stone == 0) {
+                if (t->participation.bytes.active != 0 && t->actionOn != 0 && t->condition.bytes.death == 0 && t->condition.bytes.stone == 0) {
                     n++;
                 }
             }
@@ -346,7 +346,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
         if (n == 0) {
             count++;
             MsLimitTypeExpGet(id, 0x10, 0);
-            if (c->params.f27B == 0x10) {
+            if (c->params.overdriveMode == 0x10) {
                 MsLimitUp(id, c, 0x10);
             }
         }
@@ -354,7 +354,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
             c->params.statusTurns[BTL_SLEEP] != 0 || c->params.statusTurns[BTL_SILENCE] != 0 || c->params.statusTurns[BTL_DARKNESS] != 0 || c->params.statusTurns[BTL_SLOW] != 0 || ((c->params.statusFlags2 >> 14) & 1)) {
             count++;
             MsLimitTypeExpGet(id, 0xE, 0);
-            if (c->params.f27B == 0xE) {
+            if (c->params.overdriveMode == 0xE) {
                 MsLimitUp(id, c, 0x10);
             }
         }
@@ -365,7 +365,7 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
 int MsLimitTypeEscapeCheck(int a, BtlChr *c)
 {
     MsLimitTypeExpGet(a, 0xC, 0);
-    if (c->params.f27B == 0xC) {
+    if (c->params.overdriveMode == 0xC) {
         MsLimitUp(a, c, 0xA);
     }
     return 0;
@@ -386,7 +386,7 @@ s32 MsLimitTypeWinCheck(void)
         {
             count += 1;
             MsLimitTypeExpGet(i, 0xB, 0);
-            if (chr->params.f27B == 0xB)
+            if (chr->params.overdriveMode == 0xB)
             {
                 MsLimitUp(i, chr, 0x14);
             }
@@ -405,16 +405,16 @@ int MsLimitCommandProcess(int id, BtlChr *chr, BattleCommand *ent, int idx) {
         if (t != 0) {
             u8 v = t->overdriveCost;
             if (v != 0) {
-                chr->params.f38D = v;
+                chr->params.useOverdrive = v;
                 if (cmd == 0x3118) {
                     flag = 1;
                 }
             }
         }
     }
-    if (chr->params.f38F != 0) {
-        chr->params.f38F = 0;
-        chr->params.f38D = chr->params.maxOverdrive;
+    if (chr->params.useOverdriveAll != 0) {
+        chr->params.useOverdriveAll = 0;
+        chr->params.useOverdrive = chr->params.maxOverdrive;
     }
     D_003172F0.f2133 = flag;
     return 0;
@@ -425,15 +425,15 @@ void MsSummonLimitSave(BtlChr *c)
     if (g_BtlSummonLimit != 0) {
         c->params.savedOverdrive = c->params.overdrive;
         c->params.overdrive = c->params.maxOverdrive;
-        c->params.f27F = 1;
+        c->params.summonOverdriveSaved = 1;
     }
 }
 
 void MsSummonLimitLoad(BtlChr *c)
 {
-    if (c->params.f27F != 0) {
+    if (c->params.summonOverdriveSaved != 0) {
         c->params.overdrive = c->params.savedOverdrive;
-        c->params.f27F = 0;
+        c->params.summonOverdriveSaved = 0;
     }
 }
 
@@ -450,11 +450,11 @@ int MsEffectLimitStart(int a, int b) { /* b: unused; callers pass 0 */
     switch (id) {
     case 0:
         TOBtlInitTidusLimitWindow();
-        TOBtlOpenTidusLimitWindow(t->b58);
+        TOBtlOpenTidusLimitWindow(t->overdriveKind);
         break;
     case 2:
         TOBtlInitAuronLimitWindow();
-        TOBtlOpenAuronLimitWindow(t->b58);
+        TOBtlOpenAuronLimitWindow(t->overdriveKind);
         break;
     case 5:
         TOBtlInitLuluLimitWindow();
@@ -481,11 +481,11 @@ int MsEffectLimitCheck(int arg, BtlChr *c) {
     int sel = 0;
     int k = c->currentCommandId;
     BattleActionData *t = MsGetCommand(id, 0, -1, 0, &k);
-    switch (t->b58) {
+    switch (t->overdriveKind) {
     case 0x20:
     case 0x30:
     case 0x40:
-        sel = t->b58;
+        sel = t->overdriveKind;
         r = 0xC;
         break;
     case 0x25:
@@ -549,7 +549,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     cmd_id = chr->currentCommandId;
     drain_rec = 0;
     cmd = MsGetCommand(id, 0, -1, 0, &cmd_id);
-    kind = cmd->b58;
+    kind = cmd->overdriveKind;
 
     for (i = 0; i < 31; i++) {
         BtlChr *c = MsGetChr(i);
@@ -582,14 +582,14 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
         if (flag == 0) {
             sub_cmd_id = 0x30EC;
             sub_cmd = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
-            diff = cmd->b2B - sub_cmd->b2B;
+            diff = cmd->hitCount - sub_cmd->hitCount;
         }
         break;
     case 0x52:
         if (flag == 0) {
             sub_cmd_id = 0x310D;
             sub_cmd = MsGetCommand(id, 0, -1, 0, &sub_cmd_id);
-            diff = cmd->b2B - sub_cmd->b2B;
+            diff = cmd->hitCount - sub_cmd->hitCount;
         }
         break;
     case 0x25:
@@ -597,7 +597,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
         if (flag <= 0) {
             flag = 1;
         }
-        diff = sub_cmd->b2B - flag;
+        diff = sub_cmd->hitCount - flag;
         if (diff < 0) {
             diff = 0;
         }
@@ -808,7 +808,7 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
         arg.key = id;
         e->f4 = 4;
         c->readPending = 1;
-        c->params.f280 = 1;
+        c->params.usingOverdrive = 1;
         GetCD()->f10(0xD);
         GetCD()->f14(0x20);
         GetCD()->readFile(0x20, (void *)0x1EF0000, func_001E3DA8, &arg);
@@ -910,26 +910,26 @@ void MsCheckLimitUp(int a, BtlChr *c)
 {
     int k;
 
-    if (c->params.f3D4 != 0) {
-        k = c->params.f3D5 & 1;
-        c->params.overdrive = MsCheckRange(c->params.overdrive + c->params.f3E8[k], 0, c->params.maxOverdrive);
-        c->params.f3A1 = MsCheckRange(c->params.f3A1 + c->params.f3E6[k], 0, 0x64);
+    if (c->params.gainPending != 0) {
+        k = c->params.gainHit & 1;
+        c->params.overdrive = MsCheckRange(c->params.overdrive + c->params.overdriveGain[k], 0, c->params.maxOverdrive);
+        c->params.energy = MsCheckRange(c->params.energy + c->params.energyGain[k], 0, 0x64);
     }
 }
 
 void MsSetLimitParty(int id, BtlChr *c) {
     int i;
-    c->params.f31C = 0;
+    c->params.ctb = 0;
     for (i = 0; i < 7; i++) {
         u8 k = g_BtlParty[i];
         if (k != 0xFF && k != id) {
             BtlChr *t = MsGetChr(k);
             t->fA80 = c->fA80;
-            t->f111 = c->f111;
-            t->params.f280 = c->params.f280;
-            t->params.f38C = c->params.f38C;
-            t->params.f38D = c->params.f38D;
-            t->params.f31C = MsGetNextCTB(t, c->fAA8, t->params.statusTurns[BTL_HASTE], t->params.statusTurns[BTL_SLOW]);
+            t->magicLevel = c->magicLevel;
+            t->params.usingOverdrive = c->params.usingOverdrive;
+            t->params.useMp = c->params.useMp;
+            t->params.useOverdrive = c->params.useOverdrive;
+            t->params.ctb = MsGetNextCTB(t, c->fAA8, t->params.statusTurns[BTL_HASTE], t->params.statusTurns[BTL_SLOW]);
         }
     }
 }
@@ -1213,7 +1213,7 @@ int MsSetHeadTarget(int id, int mask) {
     int r = 0;
     if (g_BtlNoHeadTarget == 0) {
         BtlChr *c = MsGetChr(id);
-        if (c->chr != 0 && c->fF7 != 0) {
+        if (c->chr != 0 && c->neckTargetFlag != 0) {
             int t = id;
             int i;
             for (i = 0; i < 0x1F; i++) {

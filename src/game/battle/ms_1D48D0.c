@@ -28,10 +28,10 @@ void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
 
     func_001B6790(id, sp0);
     MsVectorRect2Polar(pos, 0, &a1, 0, 0);
-    saved = c->params.f394;
-    c->params.f394 = 0xFF;
+    saved = c->params.guardedId;
+    c->params.guardedId = 0xFF;
     MsGetChrBtlPos(id, sp10);
-    c->params.f394 = saved;
+    c->params.guardedId = saved;
     MsVectorRect2Polar(sp10, pos, &a2, 0, 0);
     a2 = MsNearRag(a1, a2);
     if (func_002EC198(func_002ED038(a2 - a1), 0) < 0) {
@@ -464,10 +464,10 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (MsGetRamChrMonster(i) != 0) sum++;
                 break;
             case 26:
-                if (c->f1C5 != 0) sum++;
+                if (c->flying != 0) sum++;
                 break;
             case 27:
-                if (g_BtlStatInvert1B == 0) { if ((s8)c->fAAC != 0) sum++; } else { if ((s8)c->fAAC == 0) sum++; }
+                if (g_BtlStatInvert1B == 0) { if ((s8)c->willDie != 0) sum++; } else { if ((s8)c->willDie == 0) sum++; }
                 break;
             case 9:
                 sum += c->params.strength; cnt++;
@@ -494,10 +494,10 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->params.accuracy; cnt++;
                 break;
             case 17:
-                sum += c->params.f27A; cnt++;
+                sum += c->params.poisonPercent; cnt++;
                 break;
             case 18:
-                sum += c->params.f27B; cnt++;
+                sum += c->params.overdriveMode; cnt++;
                 break;
             case 19:
                 sum += c->params.overdrive; cnt++;
@@ -512,25 +512,25 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->battlePosition.index; cnt++;
                 break;
             case 30:
-                sum += c->f1BF;
+                sum += c->distance;
                 break;
             case 31:
-                sum += (s8)c->f1C4; cnt++;
+                sum += (s8)c->group; cnt++;
                 break;
             case 32:
-                sum += c->params.flags278 & 1;
+                sum += c->params.specialFlags & 1;
                 break;
             case 33:
-                sum += (c->params.flags278 >> 1) & 1;
+                sum += (c->params.specialFlags >> 1) & 1;
                 break;
             case 34:
-                sum += (c->params.flags278 >> 2) & 1;
+                sum += (c->params.specialFlags >> 2) & 1;
                 break;
             case 35:
-                sum += (c->params.flags278 >> 3) & 1;
+                sum += (c->params.specialFlags >> 3) & 1;
                 break;
             case 36:
-                sum += (c->params.flags278 >> 4) & 1;
+                sum += (c->params.specialFlags >> 4) & 1;
                 break;
             case 37:
                 sum += (c->params.statusFlags >> 4) & 1;
@@ -644,121 +644,121 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.abilityFlags[2] >> 1) & 1;
                 break;
             case 79:
-                sum += c->fB5; cnt++;
+                sum += c->deathPattern; cnt++;
                 break;
             case 80:
-                sum += c->fA9D;
+                sum += c->eventChr;
                 break;
             case 81:
-                sum += c->fA96;
+                sum += c->actionOn;
                 break;
             case 82:
-                sum += c->fA99;
+                sum += c->cursorOn;
                 break;
             case 83:
-                sum += c->fA97;
+                sum += c->ctbListOn;
                 break;
             case 84:
-                sum += c->f16[0];
+                sum += c->visible[0];
                 break;
             case 85:
-                sum += c->savedPosition.formation;
+                sum += c->movePosition.formation;
                 break;
             case 86:
-                sum += c->savedPosition.index;
+                sum += c->movePosition.index;
                 break;
             case 87:
                 if (c->chr != 0) sum += Ch_EffectGetEffectLevel(c->chr);
                 break;
             case 88:
-                sum += c->f24;
+                sum += c->modelOn;
                 break;
             case 89:
-                sum += c->fE2;
+                sum += c->damageChr;
                 break;
             case 90:
                 sum += c->moveTargetId;
                 break;
             case 91:
-                sum += c->fE0;
+                sum += c->motionLevel;
                 break;
             case 93:
-                sum += c->fD2;
+                sum += c->moveFlag;
                 break;
             case 94:
-                sum += c->fFE;
+                sum += c->liveMotion;
                 break;
             case 95:
-                sum += c->f1C8;
+                sum += c->adjustPos;
                 break;
             case 96:
-                sum += c->f1CD;
+                sum += c->heightOn;
                 break;
             case 97:
-                sum += (s8)c->f1CE;
+                sum += (s8)c->sleepRecoverFlag;
                 break;
             case 98:
-                sum += c->params.f29A & 0x1;
+                sum += c->params.elementAbsorb & 0x1;
                 break;
             case 99:
-                sum += (c->params.f29A >> 1) & 1;
+                sum += (c->params.elementAbsorb >> 1) & 1;
                 break;
             case 100:
-                sum += (c->params.f29A >> 2) & 1;
+                sum += (c->params.elementAbsorb >> 2) & 1;
                 break;
             case 101:
-                sum += (c->params.f29A >> 3) & 1;
+                sum += (c->params.elementAbsorb >> 3) & 1;
                 break;
             case 102:
-                sum += (c->params.f29A >> 4) & 1;
+                sum += (c->params.elementAbsorb >> 4) & 1;
                 break;
             case 103:
-                sum += c->params.f29B & 0x1;
+                sum += c->params.elementNull & 0x1;
                 break;
             case 104:
-                sum += (c->params.f29B >> 1) & 1;
+                sum += (c->params.elementNull >> 1) & 1;
                 break;
             case 105:
-                sum += (c->params.f29B >> 2) & 1;
+                sum += (c->params.elementNull >> 2) & 1;
                 break;
             case 106:
-                sum += (c->params.f29B >> 3) & 1;
+                sum += (c->params.elementNull >> 3) & 1;
                 break;
             case 107:
-                sum += (c->params.f29B >> 4) & 1;
+                sum += (c->params.elementNull >> 4) & 1;
                 break;
             case 108:
-                sum += c->params.f29C & 0x1;
+                sum += c->params.elementResist & 0x1;
                 break;
             case 109:
-                sum += (c->params.f29C >> 1) & 1;
+                sum += (c->params.elementResist >> 1) & 1;
                 break;
             case 110:
-                sum += (c->params.f29C >> 2) & 1;
+                sum += (c->params.elementResist >> 2) & 1;
                 break;
             case 111:
-                sum += (c->params.f29C >> 3) & 1;
+                sum += (c->params.elementResist >> 3) & 1;
                 break;
             case 112:
-                sum += (c->params.f29C >> 4) & 1;
+                sum += (c->params.elementResist >> 4) & 1;
                 break;
             case 113:
-                sum += c->params.f29D & 0x1;
+                sum += c->params.elementWeak & 0x1;
                 break;
             case 114:
-                sum += (c->params.f29D >> 1) & 1;
+                sum += (c->params.elementWeak >> 1) & 1;
                 break;
             case 115:
-                sum += (c->params.f29D >> 2) & 1;
+                sum += (c->params.elementWeak >> 2) & 1;
                 break;
             case 116:
-                sum += (c->params.f29D >> 3) & 1;
+                sum += (c->params.elementWeak >> 3) & 1;
                 break;
             case 117:
-                sum += (c->params.f29D >> 4) & 1;
+                sum += (c->params.elementWeak >> 4) & 1;
                 break;
             case 118:
-                sum += c->fE6;
+                sum += c->adjustPosFlag;
                 break;
             case 119:
                 sum += c->hitReactionFlags & 0x1;
@@ -767,28 +767,28 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->hitReactionFlags & 0x2;
                 break;
             case 121:
-                sum += c->fAAB;
+                sum += c->stealCount;
                 break;
             case 122:
-                sum += c->f108;
+                sum += c->waitMotionFlag;
                 break;
             case 123:
-                sum += c->fCA;
+                sum += c->attackReturnFlag;
                 break;
             case 124:
-                sum += c->moveCount; cnt++;
+                sum += c->attackNormalFrame; cnt++;
                 break;
             case 125:
-                sum += c->fDE;
+                sum += c->disableMoveFlag;
                 break;
             case 126:
-                sum += c->fDF;
+                sum += c->disableJumpFlag;
                 break;
             case 127:
-                sum += c->f2D;
+                sum += c->bodyHitFlag;
                 break;
             case 128:
-                sum += c->fACC;
+                sum += c->effectVar;
                 break;
             case 129:
                 if (sub != 0) sum += sub->stealItems[0];
@@ -803,19 +803,19 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (sub != 0) sum += sub->stealQuantities[1];
                 break;
             case 133:
-                sum += (s8)c->f111;
+                sum += (s8)c->magicLevel;
                 break;
             case 134:
-                sum += c->fFD;
+                sum += c->appearMotionFlag;
                 break;
             case 135:
-                sum += c->fAB9;
+                sum += c->cursorElement;
                 break;
             case 136:
-                sum += c->params.f3D9;
+                sum += c->params.limitBarFlagCam;
                 break;
             case 137:
-                sum += c->params.f3D8;
+                sum += c->params.limitBarFlag;
                 break;
             case 138:
                 if (sub != 0) sum += sub->dropRates[0];
@@ -830,7 +830,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (sub != 0) sum += sub->stealRate;
                 break;
             case 142:
-                sum += c->fA92;
+                sum += c->existFlag;
                 break;
             case 143:
                 sum += c->params.statusFlags2 & 1;
@@ -887,46 +887,46 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->params.doomCount;
                 break;
             case 161:
-                sum += c->f10E;
+                sum += c->damageDirection;
                 break;
             case 162:
-                sum += c->fDC;
+                sum += c->directionChangeFlag;
                 break;
             case 163:
-                sum += c->fDD;
+                sum += c->directionChangeEffect;
                 break;
             case 164:
-                sum += c->fDB;
+                sum += c->directionFixFlag;
                 break;
             case 165:
-                sum += c->fF3;
+                sum += c->hitTerminateFlag;
                 break;
             case 166:
-                sum += c->f9F4;
+                sum += c->damageHp;
                 break;
             case 167:
-                sum += c->f9F8;
+                sum += c->damageMp;
                 break;
             case 168:
-                sum += c->f9FC;
+                sum += c->damageCtb;
                 break;
             case 169:
-                sum += c->fE3;
+                sum += c->appearInvisibleFlag;
                 break;
             case 170:
-                sum += c->fACE;
+                sum += c->effectHitCount;
                 break;
             case 171:
-                sum += c->fE5;
+                sum += c->avoidFlag;
                 break;
             case 172:
-                sum += c->fA93;
+                sum += c->blowExistFlag;
                 break;
             case 173:
                 sum += c->condition.bytes.escaped;
                 break;
             case 174:
-                sum += (s8)((u8)c->f16[1] ^ 1);
+                sum += (s8)((u8)c->visible[1] ^ 1);
                 break;
             case 175:
                 sum += c->params.statusResist[0];
@@ -1004,109 +1004,109 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->params.statusResist[24];
                 break;
             case 200:
-                sum += c->params.f31A & 1;
+                sum += c->params.extraStatusResist & 1;
                 break;
             case 201:
-                sum += (c->params.f31A >> 1) & 1;
+                sum += (c->params.extraStatusResist >> 1) & 1;
                 break;
             case 202:
-                sum += (c->params.f31A >> 2) & 1;
+                sum += (c->params.extraStatusResist >> 2) & 1;
                 break;
             case 203:
-                sum += (c->params.f31A >> 3) & 1;
+                sum += (c->params.extraStatusResist >> 3) & 1;
                 break;
             case 204:
-                sum += (c->params.f31A >> 4) & 1;
+                sum += (c->params.extraStatusResist >> 4) & 1;
                 break;
             case 205:
-                sum += (c->params.f31A >> 5) & 1;
+                sum += (c->params.extraStatusResist >> 5) & 1;
                 break;
             case 206:
-                sum += (c->params.f31A >> 6) & 1;
+                sum += (c->params.extraStatusResist >> 6) & 1;
                 break;
             case 207:
-                sum += (c->params.f31A >> 7) & 1;
+                sum += (c->params.extraStatusResist >> 7) & 1;
                 break;
             case 208:
-                sum += (c->params.f31A >> 9) & 1;
+                sum += (c->params.extraStatusResist >> 9) & 1;
                 break;
             case 209:
-                sum += (c->params.f31A >> 8) & 1;
+                sum += (c->params.extraStatusResist >> 8) & 1;
                 break;
             case 210:
-                sum += (c->params.f31A >> 10) & 1;
+                sum += (c->params.extraStatusResist >> 10) & 1;
                 break;
             case 211:
-                sum += (c->params.f31A >> 11) & 1;
+                sum += (c->params.extraStatusResist >> 11) & 1;
                 break;
             case 212:
-                sum += (c->params.f31A >> 12) & 1;
+                sum += (c->params.extraStatusResist >> 12) & 1;
                 break;
             case 213:
-                sum += (c->params.f31A >> 13) & 1;
+                sum += (c->params.extraStatusResist >> 13) & 1;
                 break;
             case 214:
-                sum += (c->params.f31A >> 14) & 1;
+                sum += (c->params.extraStatusResist >> 14) & 1;
                 break;
             case 215:
-                sum += c->fA98;
+                sum += c->hpListOn;
                 break;
             case 216:
-                sum += c->f16[3];
+                sum += c->visible[3];
                 break;
             case 217:
-                sum += (s8)c->f1B;
+                sum += (s8)c->visibleOut;
                 break;
             case 218:
-                { int v = c->f170; if (c->fC0 != 0) v = (v << 8) / c->fC0; sum += v; }
+                { int v = c->turnFrames; if (c->motionSpeedNormal != 0) v = (v << 8) / c->motionSpeedNormal; sum += v; }
                 break;
             case 219:
-                { int v = c->f172; if (c->fC0 != 0) v = (v << 8) / c->fC0; sum += v; }
+                { int v = c->returnTurnFrames; if (c->motionSpeedNormal != 0) v = (v << 8) / c->motionSpeedNormal; sum += v; }
                 break;
             case 220:
-                sum += c->fFB;
+                sum += c->winPose;
                 break;
             case 221:
                 sum += MsGetChrVigor(i);
                 break;
             case 222:
-                sum += c->f23;
+                sum += c->fastModelFlag;
                 break;
             case 223:
                 if (MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0) sum++;
                 break;
             case 224:
-                sum += c->f106;
+                sum += c->commandType;
                 break;
             case 225:
-                sum += c->fA9A;
+                sum += c->effectTargetFlag;
                 break;
             case 226:
-                sum += c->fAD0;
+                sum += c->magicEffectGround;
                 break;
             case 227:
-                sum += c->fAD1;
+                sum += c->magicEffectWater;
                 break;
             case 228:
-                sum += c->f178;
+                sum += c->idle2Probability;
                 break;
             case 229:
-                sum += c->fC8;
+                sum += c->attackMotionType;
                 break;
             case 230:
-                sum += c->f179;
+                sum += c->attackIncSpeed;
                 break;
             case 231:
-                sum += c->f17A;
+                sum += c->attackDecSpeed;
                 break;
             case 232:
-                sum += c->params.f31C;
+                sum += c->params.ctb;
                 break;
             case 233:
-                sum += c->fE4;
+                sum += c->appearCount;
                 break;
             case 234:
-                sum += c->f17B;
+                sum += c->motionNumber;
                 break;
             case 235:
                 sum += c->infoIndex;
@@ -1115,16 +1115,16 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->detailIndex;
                 break;
             case 237:
-                sum += c->f16[2];
+                sum += c->visible[2];
                 break;
             case 238:
-                sum += c->f21;
+                sum += c->motionDisposeFlag;
                 break;
             case 239:
-                sum += c->f22;
+                sum += c->modelDisposeFlag;
                 break;
             case 240:
-                sum += (c->params.flags278 >> 8) & 1;
+                sum += (c->params.specialFlags >> 8) & 1;
                 break;
             case 241:
                 sum += c->f26[0];
@@ -1139,13 +1139,13 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (MsCheckBtlPos(i, c, c->f34) != 0) sum++;
                 break;
             case 245:
-                sum += (s8)c->fFC;
+                sum += (s8)c->winSe;
                 break;
             case 246:
-                sum += c->params.f39B;
+                sum += c->params.attackCount;
                 break;
             case 247:
-                sum += c->f10A;
+                sum += c->nearMotion;
                 break;
             case 248:
                 if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0) sum++;
@@ -1154,16 +1154,16 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> 8) & 1) == 0 && ((c->params.statusFlags >> 9) & 1) == 0) sum++;
                 break;
             case 250:
-                sum += c->f10B;
+                sum += c->nearMotionSet;
                 break;
             case 251:
-                sum += c->fC0;
+                sum += c->motionSpeedNormal;
                 break;
             case 252:
-                sum += c->fC5;
+                sum += c->motionSpeedNormalStart;
                 break;
             case 253:
-                sum += c->f174;
+                sum += c->ownAttackNear;
                 break;
             case 254:
                 if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> 8) & 1) == 0 && ((c->params.statusFlags >> 9) & 1) == 0 && MsGetChrVigor(i) != 0) sum++;
@@ -1172,46 +1172,46 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += MsAutoCommandStatusCheck(c, 0, 0, 1);
                 break;
             case 256:
-                sum += c->params.f28B;
+                sum += c->params.provokeCommandFlag;
                 break;
             case 257:
-                sum += c->params.f284;
+                sum += c->params.provokerId;
                 break;
             case 258:
-                sum += c->params.f38E;
+                sum += c->params.useMp0;
                 break;
             case 259:
-                sum += c->params.f283;
+                sum += c->params.iconNumber;
                 break;
             case 260:
-                sum += c->fADA;
+                sum += c->soundHitCount;
                 break;
             case 261:
-                sum += (int)(c->f1A8 * 100.0f);
+                sum += (int)(c->damageNumberPos * 100.0f);
                 break;
             case 262:
-                sum += c->params.f391;
+                sum += c->params.summonerId;
                 break;
             case 263:
-                sum += (c->params.flags278 >> 7) & 1;
+                sum += (c->params.specialFlags >> 7) & 1;
                 break;
             case 264:
-                sum += (c->params.flags278 >> 6) & 1;
+                sum += (c->params.specialFlags >> 6) & 1;
                 break;
             case 265:
-                sum += (c->params.flags278 >> 5) & 1;
+                sum += (c->params.specialFlags >> 5) & 1;
                 break;
             case 266:
                 if (sub != 0) sum += sub->learnCommand;
                 break;
             case 267:
-                sum += (c->params.flags278 >> 9) & 1;
+                sum += (c->params.specialFlags >> 9) & 1;
                 break;
             case 268:
                 sum += c->params.overkillThreshold;
                 break;
             case 269:
-                sum += c->fC9;
+                sum += c->returnMotionType;
                 break;
             case 270:
                 sum += (int)MsGetChrCamWidth(i) * 100;
@@ -1229,19 +1229,19 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += g_BtlGilAmount;
                 break;
             case 275:
-                if (sub != 0 && sum < sub->b112) sum = sub->b112;
+                if (sub != 0 && sum < sub->zanmatoLevel) sum = sub->zanmatoLevel;
                 break;
             case 276:
                 sum += c->params.actionsTaken;
                 break;
             case 277:
-                sum += c->params.f3A0;
+                sum += c->params.consent;
                 break;
             case 278:
-                sum += c->savedMoveCount;
+                sum += c->attackNearFrame;
                 break;
             case 279:
-                sum += c->params.f3A1;
+                sum += c->params.energy;
                 break;
             case 280:
                 sum += c->params.overdrive; cnt++;
@@ -1274,13 +1274,13 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum++;
                 break;
             case 289:
-                sum += c->f10F;
+                sum += c->weakMotion;
                 break;
             case 290:
-                sum += (c->params.flags278 >> 10) & 1;
+                sum += (c->params.specialFlags >> 10) & 1;
                 break;
             case 291:
-                sum += c->moveCount2;
+                sum += c->attackMotionFrame;
                 break;
             case 292:
                 sum += Battle_ChrMoveFlags(c);
@@ -1289,16 +1289,16 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += Battle_ChrMoveFlags(c);
                 break;
             case 294:
-                sum += c->params.f3C0;
+                sum += c->params.deathStatus;
                 break;
             case 295:
                 sum += (s8)c->participation.bytes.scriptFlag295;
                 break;
             case 296:
-                sum += (int)(c->f1AC) * 100;
+                sum += (int)(c->limitBarPos) * 100;
                 break;
             case 297:
-                sum += c->fB8;
+                sum += c->centerChrFlag;
                 break;
             case 298:
                 if (msCheckSameTarget(i, c, c->fA80) == 0) sum++;
@@ -1337,13 +1337,13 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->params.statBonuses[7];
                 break;
             case 310:
-                sum += c->params.f38C;
+                sum += c->params.useMp;
                 break;
             case 311:
-                sum += c->params.f38D;
+                sum += c->params.useOverdrive;
                 break;
             case 312:
-                sum += c->params.f38F;
+                sum += c->params.useOverdriveAll;
                 break;
             case 313:
                 sum += c->params.doublecast;
@@ -1397,28 +1397,28 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (sub != 0) sum += sub->drops[1].quantities[3];
                 break;
             case 330:
-                sum += c->fB9;
+                sum += c->deathReturn;
                 break;
             case 332:
-                sum += c->f2D;
+                sum += c->bodyHitFlag;
                 break;
             case 333:
                 sum += MsGetSavePlyJoin(i);
                 break;
             case 334:
-                sum += c->f3B;
+                sum += c->eternalRelife;
                 break;
             case 335:
-                sum += c->fF7;
+                sum += c->neckTargetFlag;
                 break;
             case 336:
-                sum += c->f1C;
+                sum += c->visibleOutOn;
                 break;
             case 337:
-                sum += c->fA9B;
+                sum += c->regenDamageFlag;
                 break;
             case 338:
-                sum += c->f102;
+                sum += c->numberPrintElement;
                 break;
             case 339:
                 sum += c->f39;
@@ -1510,7 +1510,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 ((Bf2C6 *)&c->params.statusFlags)->b1 = val; eff = 1;
                 break;
             case 8:
-                c->params.f2FD = val;
+                c->params.weakState = val;
                 break;
             case 9:
                 c->params.strength = r1_255; MsSetChrImageDamageAttack(c);
@@ -1537,10 +1537,10 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.accuracy = r1_255;
                 break;
             case 17:
-                c->params.f27A = r0_255;
+                c->params.poisonPercent = r0_255;
                 break;
             case 18:
-                c->params.f27B = r1_100;
+                c->params.overdriveMode = r1_100;
                 break;
             case 19:
                 c->params.overdrive = r1_100;
@@ -1561,37 +1561,37 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 ((Bf250 *)&c->params.flags250)->b2 = val;
                 break;
             case 26:
-                c->f1C5 = bit;
+                c->flying = bit;
                 break;
             case 27:
-                c->fAAC = bit;
+                c->willDie = bit;
                 break;
             case 28:
-                c->battlePosition.formation = val; c->savedPosition.formation = val; c->returnPosition.formation = val;
+                c->battlePosition.formation = val; c->movePosition.formation = val; c->returnPosition.formation = val;
                 break;
             case 29:
-                c->battlePosition.index = val; c->savedPosition.index = val; c->returnPosition.index = val;
+                c->battlePosition.index = val; c->movePosition.index = val; c->returnPosition.index = val;
                 break;
             case 30:
-                c->f1BF = val;
+                c->distance = val;
                 break;
             case 31:
-                c->f1C4 = val & 7;
+                c->group = val & 7;
                 break;
             case 32:
-                c->params.flags278 = (c->params.flags278 & ~1) | bit;
+                c->params.specialFlags = (c->params.specialFlags & ~1) | bit;
                 break;
             case 33:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 1)) | (bit << 1);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 1)) | (bit << 1);
                 break;
             case 34:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 2)) | (bit << 2);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 2)) | (bit << 2);
                 break;
             case 35:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 3)) | (bit << 3);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 3)) | (bit << 3);
                 break;
             case 36:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 4)) | (bit << 4);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 4)) | (bit << 4);
                 break;
             case 37:
                 c->params.statusFlags = (c->params.statusFlags & ~(1 << 4)) | (bit << 4);
@@ -1648,7 +1648,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 eff = 1; c->params.statusTurns[BTL_NUL_ELEMENT_02] = val;
                 break;
             case 55:
-                { u8 prev = c->params.statusTurns[BTL_REGEN]; c->params.statusTurns[BTL_REGEN] = val; eff = 1; if (val != 0 && prev == 0) c->params.f392 = 0; }
+                { u8 prev = c->params.statusTurns[BTL_REGEN]; c->params.statusTurns[BTL_REGEN] = val; eff = 1; if (val != 0 && prev == 0) c->params.regenCounter = 0; }
                 break;
             case 56:
                 eff = 1; c->params.statusTurns[BTL_HASTE] = val;
@@ -1705,121 +1705,121 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.abilityFlags[2] = (c->params.abilityFlags[2] & ~(1 << 1)) | (bit << 1);
                 break;
             case 79:
-                c->fB5 = val; c->fB6 = val;
+                c->deathPattern = val; c->fB6 = val;
                 break;
             case 80:
-                c->fA9D = bit;
+                c->eventChr = bit;
                 break;
             case 81:
-                c->fA96 = bit;
+                c->actionOn = bit;
                 break;
             case 82:
-                c->fA99 = bit;
+                c->cursorOn = bit;
                 break;
             case 83:
-                c->fA97 = bit;
+                c->ctbListOn = bit;
                 break;
             case 84:
                 MsSetChrVisibleMain(i, bit);
                 break;
             case 85:
-                c->savedPosition.formation = val; c->returnPosition.formation = val;
+                c->movePosition.formation = val; c->returnPosition.formation = val;
                 break;
             case 86:
-                c->savedPosition.index = val; c->returnPosition.index = val;
+                c->movePosition.index = val; c->returnPosition.index = val;
                 break;
             case 87:
                 c->fAEC = val; if (chr != 0) Ch_EffectSetEffectLevel(chr, val);
                 break;
             case 88:
-                c->f24 = bit;
+                c->modelOn = bit;
                 break;
             case 89:
-                c->fE2 = Battle_FirstSelectedActor(i, val, 0, 1);
+                c->damageChr = Battle_FirstSelectedActor(i, val, 0, 1);
                 break;
             case 90:
                 c->moveTargetId = Battle_FirstSelectedActor(i, val, 0, 1);
                 break;
             case 91:
-                c->fE0 = val;
+                c->motionLevel = val;
                 break;
             case 93:
-                c->fD2 = bit;
+                c->moveFlag = bit;
                 break;
             case 94:
-                c->fFE = bit;
+                c->liveMotion = bit;
                 break;
             case 95:
-                c->f1C8 = bit;
+                c->adjustPos = bit;
                 break;
             case 96:
-                c->f1CD = bit;
+                c->heightOn = bit;
                 break;
             case 97:
-                c->f1CE = bit; c->f1CF = 0;
+                c->sleepRecoverFlag = bit; c->f1CF = 0;
                 break;
             case 98:
-                c->params.f29A = (c->params.f29A & ~1) | bit;
+                c->params.elementAbsorb = (c->params.elementAbsorb & ~1) | bit;
                 break;
             case 99:
-                c->params.f29A = (c->params.f29A & ~(1 << 1)) | (bit << 1);
+                c->params.elementAbsorb = (c->params.elementAbsorb & ~(1 << 1)) | (bit << 1);
                 break;
             case 100:
-                c->params.f29A = (c->params.f29A & ~(1 << 2)) | (bit << 2);
+                c->params.elementAbsorb = (c->params.elementAbsorb & ~(1 << 2)) | (bit << 2);
                 break;
             case 101:
-                c->params.f29A = (c->params.f29A & ~(1 << 3)) | (bit << 3);
+                c->params.elementAbsorb = (c->params.elementAbsorb & ~(1 << 3)) | (bit << 3);
                 break;
             case 102:
-                c->params.f29A = (c->params.f29A & ~(1 << 4)) | (bit << 4);
+                c->params.elementAbsorb = (c->params.elementAbsorb & ~(1 << 4)) | (bit << 4);
                 break;
             case 103:
-                c->params.f29B = (c->params.f29B & ~1) | bit;
+                c->params.elementNull = (c->params.elementNull & ~1) | bit;
                 break;
             case 104:
-                c->params.f29B = (c->params.f29B & ~(1 << 1)) | (bit << 1);
+                c->params.elementNull = (c->params.elementNull & ~(1 << 1)) | (bit << 1);
                 break;
             case 105:
-                c->params.f29B = (c->params.f29B & ~(1 << 2)) | (bit << 2);
+                c->params.elementNull = (c->params.elementNull & ~(1 << 2)) | (bit << 2);
                 break;
             case 106:
-                c->params.f29B = (c->params.f29B & ~(1 << 3)) | (bit << 3);
+                c->params.elementNull = (c->params.elementNull & ~(1 << 3)) | (bit << 3);
                 break;
             case 107:
-                c->params.f29B = (c->params.f29B & ~(1 << 4)) | (bit << 4);
+                c->params.elementNull = (c->params.elementNull & ~(1 << 4)) | (bit << 4);
                 break;
             case 108:
-                c->params.f29C = (c->params.f29C & ~1) | bit;
+                c->params.elementResist = (c->params.elementResist & ~1) | bit;
                 break;
             case 109:
-                c->params.f29C = (c->params.f29C & ~(1 << 1)) | (bit << 1);
+                c->params.elementResist = (c->params.elementResist & ~(1 << 1)) | (bit << 1);
                 break;
             case 110:
-                c->params.f29C = (c->params.f29C & ~(1 << 2)) | (bit << 2);
+                c->params.elementResist = (c->params.elementResist & ~(1 << 2)) | (bit << 2);
                 break;
             case 111:
-                c->params.f29C = (c->params.f29C & ~(1 << 3)) | (bit << 3);
+                c->params.elementResist = (c->params.elementResist & ~(1 << 3)) | (bit << 3);
                 break;
             case 112:
-                c->params.f29C = (c->params.f29C & ~(1 << 4)) | (bit << 4);
+                c->params.elementResist = (c->params.elementResist & ~(1 << 4)) | (bit << 4);
                 break;
             case 113:
-                c->params.f29D = (c->params.f29D & ~1) | bit;
+                c->params.elementWeak = (c->params.elementWeak & ~1) | bit;
                 break;
             case 114:
-                c->params.f29D = (c->params.f29D & ~(1 << 1)) | (bit << 1);
+                c->params.elementWeak = (c->params.elementWeak & ~(1 << 1)) | (bit << 1);
                 break;
             case 115:
-                c->params.f29D = (c->params.f29D & ~(1 << 2)) | (bit << 2);
+                c->params.elementWeak = (c->params.elementWeak & ~(1 << 2)) | (bit << 2);
                 break;
             case 116:
-                c->params.f29D = (c->params.f29D & ~(1 << 3)) | (bit << 3);
+                c->params.elementWeak = (c->params.elementWeak & ~(1 << 3)) | (bit << 3);
                 break;
             case 117:
-                c->params.f29D = (c->params.f29D & ~(1 << 4)) | (bit << 4);
+                c->params.elementWeak = (c->params.elementWeak & ~(1 << 4)) | (bit << 4);
                 break;
             case 118:
-                c->fE6 = bit;
+                c->adjustPosFlag = bit;
                 break;
             case 119:
                 if (bit != 0) c->hitReactionFlags |= 1; else c->hitReactionFlags &= ~1;
@@ -1828,28 +1828,28 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 if (bit != 0) c->hitReactionFlags |= 2; else c->hitReactionFlags &= ~2;
                 break;
             case 121:
-                c->fAAB = val;
+                c->stealCount = val;
                 break;
             case 122:
-                c->f108 = bit;
+                c->waitMotionFlag = bit;
                 break;
             case 123:
-                c->fCA = bit;
+                c->attackReturnFlag = bit;
                 break;
             case 124:
-                c->moveCount = val;
+                c->attackNormalFrame = val;
                 break;
             case 125:
-                c->fDE = bit;
+                c->disableMoveFlag = bit;
                 break;
             case 126:
-                c->fDF = bit;
+                c->disableJumpFlag = bit;
                 break;
             case 127:
                 msSetChrBodyHit(c, 0, bit);
                 break;
             case 128:
-                c->fACC = val;
+                c->effectVar = val;
                 break;
             case 129:
                 if (sub != 0) sub->stealItems[0] = val;
@@ -1864,19 +1864,19 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 if (sub != 0) sub->stealQuantities[1] = val;
                 break;
             case 133:
-                c->f111 = val;
+                c->magicLevel = val;
                 break;
             case 134:
-                c->fFD = val;
+                c->appearMotionFlag = val;
                 break;
             case 135:
-                c->fAB9 = val;
+                c->cursorElement = val;
                 break;
             case 136:
-                c->params.f3D9 = bit;
+                c->params.limitBarFlagCam = bit;
                 break;
             case 137:
-                c->params.f3D8 = bit;
+                c->params.limitBarFlag = bit;
                 break;
             case 138:
                 if (sub != 0) sub->dropRates[0] = val;
@@ -1891,7 +1891,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 if (sub != 0) sub->stealRate = val;
                 break;
             case 142:
-                c->fA92 = bit;
+                c->existFlag = bit;
                 break;
             case 143:
                 c->params.statusFlags2 = (c->params.statusFlags2 & ~1) | bit;
@@ -1948,40 +1948,40 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.doomCount = val;
                 break;
             case 161:
-                c->f10E = val;
+                c->damageDirection = val;
                 break;
             case 162:
-                c->fDC = val;
+                c->directionChangeFlag = val;
                 break;
             case 163:
-                c->fDD = val;
+                c->directionChangeEffect = val;
                 break;
             case 164:
-                c->fDB = val;
+                c->directionFixFlag = val;
                 break;
             case 165:
-                c->fF3 = val;
+                c->hitTerminateFlag = val;
                 break;
             case 166:
-                c->f9F4 = val;
+                c->damageHp = val;
                 break;
             case 167:
-                c->f9F8 = val;
+                c->damageMp = val;
                 break;
             case 168:
-                c->f9FC = val;
+                c->damageCtb = val;
                 break;
             case 169:
-                c->fE3 = val;
+                c->appearInvisibleFlag = val;
                 break;
             case 170:
-                c->fACE = val;
+                c->effectHitCount = val;
                 break;
             case 171:
-                c->fE5 = val;
+                c->avoidFlag = val;
                 break;
             case 172:
-                c->fA93 = bit;
+                c->blowExistFlag = bit;
                 break;
             case 173:
                 c->condition.bytes.escaped = bit;
@@ -2065,103 +2065,103 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->params.statusResist[24] = val;
                 break;
             case 200:
-                c->params.f31A = (c->params.f31A & ~1) | bit;
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~1) | bit;
                 break;
             case 201:
-                c->params.f31A = (c->params.f31A & ~(1 << 1)) | (bit << 1);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 1)) | (bit << 1);
                 break;
             case 202:
-                c->params.f31A = (c->params.f31A & ~(1 << 2)) | (bit << 2);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 2)) | (bit << 2);
                 break;
             case 203:
-                c->params.f31A = (c->params.f31A & ~(1 << 3)) | (bit << 3);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 3)) | (bit << 3);
                 break;
             case 204:
-                c->params.f31A = (c->params.f31A & ~(1 << 4)) | (bit << 4);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 4)) | (bit << 4);
                 break;
             case 205:
-                c->params.f31A = (c->params.f31A & ~(1 << 5)) | (bit << 5);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 5)) | (bit << 5);
                 break;
             case 206:
-                c->params.f31A = (c->params.f31A & ~(1 << 6)) | (bit << 6);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 6)) | (bit << 6);
                 break;
             case 207:
-                c->params.f31A = (c->params.f31A & ~(1 << 7)) | (bit << 7);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 7)) | (bit << 7);
                 break;
             case 208:
-                c->params.f31A = (c->params.f31A & ~(1 << 9)) | (bit << 9);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 9)) | (bit << 9);
                 break;
             case 209:
-                c->params.f31A = (c->params.f31A & ~(1 << 8)) | (bit << 8);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 8)) | (bit << 8);
                 break;
             case 210:
-                c->params.f31A = (c->params.f31A & ~(1 << 10)) | (bit << 10);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 10)) | (bit << 10);
                 break;
             case 211:
-                c->params.f31A = (c->params.f31A & ~(1 << 11)) | (bit << 11);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 11)) | (bit << 11);
                 break;
             case 212:
-                c->params.f31A = (c->params.f31A & ~(1 << 12)) | (bit << 12);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 12)) | (bit << 12);
                 break;
             case 213:
-                c->params.f31A = (c->params.f31A & ~(1 << 13)) | (bit << 13);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 13)) | (bit << 13);
                 break;
             case 214:
-                c->params.f31A = (c->params.f31A & ~(1 << 14)) | (bit << 14);
+                c->params.extraStatusResist = (c->params.extraStatusResist & ~(1 << 14)) | (bit << 14);
                 break;
             case 215:
-                c->fA98 = bit;
+                c->hpListOn = bit;
                 break;
             case 216:
                 MsSetChrVisibleCamera(i, bit);
                 break;
             case 217:
-                c->f1B = bit;
+                c->visibleOut = bit;
                 break;
             case 218:
-                c->f170 = val;
+                c->turnFrames = val;
                 break;
             case 219:
-                c->f172 = val;
+                c->returnTurnFrames = val;
                 break;
             case 220:
-                c->fFB = val;
+                c->winPose = val;
                 break;
             case 222:
-                c->f23 = bit;
+                c->fastModelFlag = bit;
                 break;
             case 224:
-                c->f106 = val;
+                c->commandType = val;
                 break;
             case 225:
-                c->fA9A = bit;
+                c->effectTargetFlag = bit;
                 break;
             case 226:
-                c->fAD0 = val;
+                c->magicEffectGround = val;
                 break;
             case 227:
-                c->fAD1 = val;
+                c->magicEffectWater = val;
                 break;
             case 228:
-                c->f178 = val;
+                c->idle2Probability = val;
                 break;
             case 229:
-                c->fC8 = val;
+                c->attackMotionType = val;
                 break;
             case 230:
-                c->f179 = val;
+                c->attackIncSpeed = val;
                 break;
             case 231:
-                c->f17A = val;
+                c->attackDecSpeed = val;
                 break;
             case 232:
-                c->params.f31C = val;
+                c->params.ctb = val;
                 break;
             case 233:
-                c->fE4 = val;
+                c->appearCount = val;
                 break;
             case 234:
-                c->f17B = val;
+                c->motionNumber = val;
                 break;
             case 235:
                 c->infoIndex = val;
@@ -2173,13 +2173,13 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 MsSetChrVisible(i, bit);
                 break;
             case 238:
-                c->f21 = bit;
+                c->motionDisposeFlag = bit;
                 break;
             case 239:
-                c->f22 = bit;
+                c->modelDisposeFlag = bit;
                 break;
             case 240:
-                ((Bf278 *)&c->params.flags278)->b8 = val;
+                ((Bf278 *)&c->params.specialFlags)->b8 = val;
                 break;
             case 241:
                 MsSetChrShadowMode(i, 0, val);
@@ -2188,67 +2188,67 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 if (bit != 0) { weak = 2; c->params.currentHp = 0; }
                 break;
             case 245:
-                c->fFC = val;
+                c->winSe = val;
                 break;
             case 246:
-                c->params.f39B = val;
+                c->params.attackCount = val;
                 break;
             case 247:
-                c->f10A = val;
+                c->nearMotion = val;
                 break;
             case 250:
-                c->f10B = val;
+                c->nearMotionSet = val;
                 break;
             case 251:
                 if (bit != 0) msMoveReset(c); else MsMotionSpeedSetNormal(c);
                 break;
             case 252:
-                c->fC5 = bit;
+                c->motionSpeedNormalStart = bit;
                 break;
             case 253:
-                c->f174 = bit;
+                c->ownAttackNear = bit;
                 break;
             case 256:
-                c->params.f28B = bit;
+                c->params.provokeCommandFlag = bit;
                 break;
             case 257:
-                c->params.f284 = val;
+                c->params.provokerId = val;
                 break;
             case 258:
-                c->params.f38E = bit;
+                c->params.useMp0 = bit;
                 break;
             case 259:
-                c->params.f283 = val;
+                c->params.iconNumber = val;
                 break;
             case 260:
-                c->fADA = val;
+                c->soundHitCount = val;
                 break;
             case 261:
-                c->f1A8 = (float)val / 100.0f; c->f10D = 1;
+                c->damageNumberPos = (float)val / 100.0f; c->f10D = 1;
                 break;
             case 262:
-                c->params.f391 = val;
+                c->params.summonerId = val;
                 break;
             case 263:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 7)) | (bit << 7);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 7)) | (bit << 7);
                 break;
             case 264:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 6)) | (bit << 6);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 6)) | (bit << 6);
                 break;
             case 265:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 5)) | (bit << 5);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 5)) | (bit << 5);
                 break;
             case 266:
                 if (sub != 0) sub->learnCommand = val;
                 break;
             case 267:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 9)) | (bit << 9);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 9)) | (bit << 9);
                 break;
             case 268:
                 c->params.overkillThreshold = val;
                 break;
             case 269:
-                c->fC9 = val;
+                c->returnMotionType = val;
                 break;
             case 270:
                 if (chr != 0) Ch_SetThicknessBtlCam(chr, ((float)val / 100.0f) / c->f68);
@@ -2266,31 +2266,31 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 g_BtlGilAmount = val;
                 break;
             case 275:
-                if (sub != 0) sub->b112 = val;
+                if (sub != 0) sub->zanmatoLevel = val;
                 break;
             case 276:
                 c->params.actionsTaken = val;
                 break;
             case 277:
-                c->params.f3A0 = val;
+                c->params.consent = val;
                 break;
             case 278:
-                c->savedMoveCount = val;
+                c->attackNearFrame = val;
                 break;
             case 279:
-                c->params.f3A1 = MsCheckRange(c->params.f3A1 + val, 0, 100);
+                c->params.energy = MsCheckRange(c->params.energy + val, 0, 100);
                 break;
             case 280:
                 c->params.overdrive = MsCheckRange(c->params.overdrive + val, 0, c->params.maxOverdrive);
                 break;
             case 289:
-                c->f10F = val;
+                c->weakMotion = val;
                 break;
             case 290:
-                c->params.flags278 = (c->params.flags278 & ~(1 << 10)) | (bit << 10);
+                c->params.specialFlags = (c->params.specialFlags & ~(1 << 10)) | (bit << 10);
                 break;
             case 291:
-                c->moveCount2 = val;
+                c->attackMotionFrame = val;
                 break;
             case 292:
                 c->flags &= ~val;
@@ -2299,16 +2299,16 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 c->flags |= val;
                 break;
             case 294:
-                c->params.f3C0 = val;
+                c->params.deathStatus = val;
                 break;
             case 295:
                 c->participation.bytes.scriptFlag295 = bit;
                 break;
             case 296:
-                c->f1AC = (float)val / 100.0f;
+                c->limitBarPos = (float)val / 100.0f;
                 break;
             case 297:
-                c->fB8 = bit;
+                c->centerChrFlag = bit;
                 break;
             case 299:
                 if (sub != 0) sub->ap[0] = val;
@@ -2344,13 +2344,13 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 recalc = 1; c->params.statBonuses[7] = val;
                 break;
             case 310:
-                c->params.f38C = val;
+                c->params.useMp = val;
                 break;
             case 311:
-                c->params.f38D = val;
+                c->params.useOverdrive = val;
                 break;
             case 312:
-                c->params.f38F = bit;
+                c->params.useOverdriveAll = bit;
                 break;
             case 313:
                 c->params.doublecast = bit;
@@ -2404,7 +2404,7 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 if (sub != 0) sub->drops[1].quantities[3] = val;
                 break;
             case 330:
-                c->fB9 = bit;
+                c->deathReturn = bit;
                 break;
             case 331:
                 if (bit != 0) { u8 v = c->fD5; val = v & 0x7F; if (val != 7 && val != 0x10 && !(v & 0x80)) MsMotionSpeedReset(c); }
@@ -2416,19 +2416,19 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 MsSetSavePlyJoin(i, bit);
                 break;
             case 334:
-                c->f3B = bit; MsSetEternalRelife(c);
+                c->eternalRelife = bit; MsSetEternalRelife(c);
                 break;
             case 335:
-                c->fF7 = bit;
+                c->neckTargetFlag = bit;
                 break;
             case 336:
-                c->f1C = bit;
+                c->visibleOutOn = bit;
                 break;
             case 337:
-                c->fA9B = bit;
+                c->regenDamageFlag = bit;
                 break;
             case 338:
-                c->f102 = val;
+                c->numberPrintElement = val;
                 break;
             case 339:
                 c->f39 = val;

@@ -132,7 +132,7 @@ s32 *func_00126D08(void)
     return &g_TkBuildDateStringB;
 }
 
-s32 Native_005f_WaitForever(void)
+s32 Native_005f_halt(void)
 {
     return 0;
 }

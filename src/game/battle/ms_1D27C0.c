@@ -22,7 +22,7 @@ int MsCheckStartEffect(int id, int mask) {
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
             BtlChr *c = MsGetChr(i);
-            if ((id != i && c->f1C8 != 0) || c->fF6 != 0) {
+            if ((id != i && c->adjustPos != 0) || c->fF6 != 0) {
                 D_003172F0.effects.bytes.actorId = id;
                 n++;
                 D_003172F0.effects.bytes.effectId = 0xFF;
@@ -510,11 +510,11 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
     result = 0;
     if (b >= 0)
     {
-        saved_state = (s32) chr->f1CD;
-        saved_flag = (s8) chr->f108;
+        saved_state = (s32) chr->heightOn;
+        saved_flag = (s8) chr->waitMotionFlag;
         chr->fBB = chr->fBA;
-        chr->f1CD = 0;
-        chr->f108 = 0;
+        chr->heightOn = 0;
+        chr->waitMotionFlag = 0;
         chr->fE9 = 0;
         if (chr->fD4 != 0)
         {
@@ -556,8 +556,8 @@ s32 MsSetMotion(s32 a, s32 b, s32 c, s32 d, s32 e, Actor *f, s32 *g)
         }
         if (status < 0)
         {
-            chr->f108 = (u8) saved_flag;
-            chr->f1CD = (s8) saved_state;
+            chr->waitMotionFlag = (u8) saved_flag;
+            chr->heightOn = (s8) saved_state;
             if (c != 0)
             {
                 chr->fAB2 = 0;
@@ -593,10 +593,10 @@ void MsSetMotionAttackWait(int id) {
 void MsTerminateMotion(BtlChr *c)
 {
     c->fF2 = 0;
-    c->fF3 = 0;
-    c->fFE = 0;
+    c->hitTerminateFlag = 0;
+    c->liveMotion = 0;
     c->fC4 = 0;
-    c->fC5 = 0;
+    c->motionSpeedNormalStart = 0;
     if (c->effectState == 2) {
         c->effectState = 3;
     }
@@ -703,7 +703,7 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         break;
     case 12:
         if ((1 << id) != c->fA80) {
-            g_BtlMoveFrame = c->moveCount + 1;
+            g_BtlMoveFrame = c->attackNormalFrame + 1;
             if ((s8)c->fD8 != 0) {
                 g_BtlMoveFrame -= c->f112;
             }
@@ -874,7 +874,7 @@ void MsMoveSpline(s32 a, s32 b, s32 c, float f, s32 d)
             chr->accelFrames = (u16)a;
             chr->fD7 = 0;
             chr->f112 = 0;
-            if (chr->fDB != 0)
+            if (chr->directionFixFlag != 0)
             {
                 value = 0.0f;
             }

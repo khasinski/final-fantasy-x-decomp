@@ -84,12 +84,12 @@ int MsParseCommand(BattleCommand *ent)
         c->fAD6 = flag48;
         c->fAD9 = flag48;
         c->currentCommandId = c16;
-        c->fADA = flag44;
+        c->soundHitCount = flag44;
     }
     c->params.actionsTaken = MsCheckRange(c->params.actionsTaken + 1, 1, 0xFF);
-    c->f10A = 0;
+    c->nearMotion = 0;
     c->deferEffectCamera = (cmd->targeting >> 14) & 1;
-    c->f111 = MsCommandKindMode(id, cmd);
+    c->magicLevel = MsCommandKindMode(id, cmd);
 
     if (idx == 0) {
         c->params.doublecast = MsCheckCommand3029(ent->actions[0].commandIds);
@@ -445,7 +445,7 @@ int MsParseCommand(BattleCommand *ent)
             if (MsCalcEscape(id, c) != 0) {
                 MsLimitTypeEscapeCheck(id, c);
                 mot = 0x11;
-                c->fDC = 0;
+                c->directionChangeFlag = 0;
                 req_mcam = 1;
                 mcam_a3 = 0x35;
                 c->f15C = MsGetEscapeDir(id);
@@ -513,7 +513,7 @@ int MsParseCommand(BattleCommand *ent)
     }
 
     c->fD3 = flag48;
-    c->f106 = f106;
+    c->commandType = f106;
     if (f106 == 2 && (c->f15 == 0 || c->condition.bytes.stone != 0)) {
         c->presentation.motion[0] = 0xFF;
         c->presentation.motion[1] = 0xFF;
@@ -530,7 +530,7 @@ int MsParseCommand(BattleCommand *ent)
     }
     c->fBA = fBA;
     if (mot >= 0) {
-        c->fC8 = 0;
+        c->attackMotionType = 0;
         MsResetChrPos(id, c);
         MsSetMotion(id, mot, 1, 1, 1, 0, 0);
     }
@@ -562,10 +562,10 @@ int MsCheckCommand3029(u16 *p) {
 }
 
 void MsCheckChrNear(int a, BtlChr *c) {
-    if (c->f10B != 0) {
-        c->f10A = c->f10B;
+    if (c->nearMotionSet != 0) {
+        c->nearMotion = c->nearMotionSet;
     } else {
-        c->f10A = MsCheckTargetsNear(a, c, c->fA80);
+        c->nearMotion = MsCheckTargetsNear(a, c, c->fA80);
     }
 }
 
@@ -587,13 +587,13 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
     int i;
 
     if (a != 0xFF && ca->f10 != 0) {
-        ca->returnPosition.formation = ca->savedPosition.formation;
-        ca->returnPosition.kind = ca->savedPosition.kind;
-        ca->returnPosition.index = ca->savedPosition.index;
+        ca->returnPosition.formation = ca->movePosition.formation;
+        ca->returnPosition.kind = ca->movePosition.kind;
+        ca->returnPosition.index = ca->movePosition.index;
         if (ca->condition.bytes.escaped == 0) {
             ca->participation.bytes.active = 0;
             ca->fAB8 = 1;
-            ca->fDC = 0;
+            ca->directionChangeFlag = 0;
             MsProvOff(a);
             MsThreatOff(a, ca);
             MsCleanInputCue(a, 1);
@@ -637,8 +637,8 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
     }
 
     if (b != 0xFF && cb->f10 != 0) {
-        s32 f04 = cb->f04;
-        s32 f08 = cb->f08;
+        s32 f04 = cb->modelId;
+        s32 f08 = cb->motionGroupId;
         int cue_type;
         if (cb->condition.bytes.escaped != 0) {
             cue_type = 10;
@@ -648,11 +648,11 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
                 cb->battlePosition.formation = ca->returnPosition.formation;
                 cb->battlePosition.kind = ca->returnPosition.kind;
                 cb->battlePosition.index = ca->returnPosition.index;
-                cb->f1BF = ca->f1BF;
+                cb->distance = ca->distance;
                 cb->f1D4[0] = ca->f1D4[0];
                 cb->f1D4[1] = ca->f1D4[1];
-                cb->fB8 = ca->fB8;
-                cb->params.f31C = 0;
+                cb->centerChrFlag = ca->centerChrFlag;
+                cb->params.ctb = 0;
             }
             MsPushBtlPos(cb);
             cb->fAB8 = 0;
@@ -661,7 +661,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
                 MsSummonLimitSave(cb);
                 cue_type = 8;
                 cb->f1E = 0;
-                cb->fFD = 4;
+                cb->appearMotionFlag = 4;
             } else {
                 btlgetdata.present[b] = 1;
                 if (mode < 0) {
@@ -682,7 +682,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
         MsBtlReadCueRegist(2, b, b, f08, cue_type);
         func_001B1490(b, 3);
         if (a != 0xFF && mode >= 0) {
-            cb->params.f3D6 = 1;
+            cb->params.commandInputActive = 1;
             MsInsertInputCue(b, 0, 1, 0, a, arg3);
         }
     }
@@ -708,14 +708,14 @@ void MsExchangeSummon(int a, int b) {
             MsExchangeChr(id, 0xFF, 0, 0);
         }
     }
-    MsGetChr(b)->params.f391 = a;
+    MsGetChr(b)->params.summonerId = a;
     if ((u32)(b - 15) < 3) {
         MsExchangeChr(a, b, 1, 0);
         i = 0;
         for (j = 15; j < 18; j++, i++) {
             g_BtlParty[i] = j;
             if (j != b) {
-                MsGetChr(j)->params.f391 = a;
+                MsGetChr(j)->params.summonerId = a;
                 MsExchangeChr(0xFF, j, 1, 0);
             }
         }
@@ -732,7 +732,7 @@ void MsEscapeAll(void) {
         u8 id = g_BtlParty[i];
         if (id != 0xFF) {
             BtlChr *c = MsGetChr(id);
-            c->fDC = 0;
+            c->directionChangeFlag = 0;
             if (c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
                 MsLimitTypeEscapeCheck(id, c);
                 c->battlePosition.kind += BTL_POS_ESCAPE_DELTA;
@@ -853,7 +853,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
         register int v16 __asm__("$3") = 0x16;
         cmd->action.motionType = v16;
         flag = 0x40;
-        if (c->fB9 == 0) {
+        if (c->deathReturn == 0) {
             flag = 0;
         }
         break;
@@ -1062,17 +1062,17 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
                 continue;
             }
             cnt++;
-            if (i == id && c->f174 != 0) {
+            if (i == id && c->ownAttackNear != 0) {
                 continue;
             }
             MsGetChrBtlPos(i, pos1);
             if ((double)(MsPointLen2D(pos0, pos1) - w0 - MsGetChrWidth(i)) < 12.0) {
                 u8 saved;
                 MsGetChrBtlPos(i, pos0);
-                saved = c->moveCount;
-                c->moveCount = c->savedMoveCount;
+                saved = c->attackNormalFrame;
+                c->attackNormalFrame = c->attackNearFrame;
                 MsGetMoveTargetPos(id, c, 0xC, pos1, 0);
-                c->moveCount = saved;
+                c->attackNormalFrame = saved;
                 if ((double)MsPointLen2D(pos0, pos1) < 0.2) {
                     ret = 1;
                 }
@@ -1117,7 +1117,7 @@ int MsGetMagicEffNum(int id, int cmd, BattleActionData *p) {
         idx = g_BtlUnderwater;
     }
     res = p->magicEffect[idx];
-    if (p->b58 == 0x24 || p->b58 == 0x34 || p->b58 == 0x44 || p->b58 == 0x54) {
+    if (p->overdriveKind == 0x24 || p->overdriveKind == 0x34 || p->overdriveKind == 0x44 || p->overdriveKind == 0x54) {
         int sp0[2];
         switch (FFXGetLang()) {
         case 2:

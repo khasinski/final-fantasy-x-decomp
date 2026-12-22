@@ -84,7 +84,7 @@ int MsGetChrStatZombie(int arg) {
 int func_001B6620(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return MsGetChr(id)->params.f2FD;
+        return MsGetChr(id)->params.weakState;
     }
     return 0;
 }
@@ -133,7 +133,7 @@ int MsGetChrTopPos(int a, float *v) {
     if (MsBtlChrNumCheck(id) != 0) {
         c = MsGetChr(id);
         func_001B66E0(c, v);
-        if (c->f1C5 != 0 || g_BtlUnderwater != 0) {
+        if (c->flying != 0 || g_BtlUnderwater != 0) {
             v[1] = v[1] - MsGetChrHeight(id) * 0.5f;
         } else {
             v[1] = v[1] - MsGetChrHeight(id);
@@ -149,7 +149,7 @@ int MsGetChrCenterPos(int a, float *v) {
     if (MsBtlChrNumCheck(id) != 0) {
         c = MsGetChr(id);
         func_001B66E0(c, v);
-        if (c->f1C5 == 0 && g_BtlUnderwater == 0) {
+        if (c->flying == 0 && g_BtlUnderwater == 0) {
             v[1] = v[1] - MsGetChrHeight(id) * 0.5f;
         }
         return -1;
@@ -166,7 +166,7 @@ int MsGetChrBottomPos(int id, float *pos) {
     }
     c = MsGetChr(id);
     func_001B66E0(c, pos);
-    if (c->f1C5 != 0 || g_BtlUnderwater != 0) {
+    if (c->flying != 0 || g_BtlUnderwater != 0) {
         pos[1] += MsGetChrHeight(id) * 0.5f;
     }
     return -1;
@@ -191,7 +191,7 @@ int func_001B69D0(int id, float *pos) {
             if (D_003172F0.f210D != 0 && c->condition.bytes.death == 2) {
                 pos[1] = c->deathPositionY;
             }
-            if (c->f1C5 != 0 || D_003172F0.f20FE != 0) {
+            if (c->flying != 0 || D_003172F0.f20FE != 0) {
                 pos[1] += MsGetChrHeight(id) * 0.5f;
             }
         }
@@ -365,13 +365,13 @@ int MsSetChrDirF(int arg, float v) {
 
 int MsGetChrMotionLevel(int arg) {
     u8 id = arg;
-    return MsGetChr(id)->fE0;
+    return MsGetChr(id)->motionLevel;
 }
 
 int MsSetChrMotionLevel(int arg, int v) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        MsGetChr(id)->fE0 = v;
+        MsGetChr(id)->motionLevel = v;
         return -1;
     }
     return 0;
@@ -393,11 +393,11 @@ int MsGetChrLimitBarFlag(int id) {
 
     id &= 0xFF;
     c = MsGetChr(id);
-    if (c->params.f3D8 != 0 && c->params.f3D9 != 0 && c->f15 != 0 && c->f40 != 0.0) {
+    if (c->params.limitBarFlag != 0 && c->params.limitBarFlagCam != 0 && c->f15 != 0 && c->f40 != 0.0) {
         float w;
         r = 1;
         func_001B6790(id, pos);
-        pos[1] = MsGetChrGround(id) - c->f1AC;
+        pos[1] = MsGetChrGround(id) - c->limitBarPos;
         MsMulMatrix(m, MsGetScreenMatrix(), MsGetCameraMatrix());
         w = MsRotTransPers(v50, m, pos, 1);
         func_001D8128(v50[0], v50[1], &x, &y);
@@ -420,7 +420,7 @@ int MsSetChrDirTarget(int id, int a, int b, int c, int d, int e) {
     id &= 0xFF;
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *chr = MsGetChr(id);
-        if (chr->fDB == 0) {
+        if (chr->directionFixFlag == 0) {
             chr->fEB = a;
             if (d + e + d <= 0) {
                 e = 1;

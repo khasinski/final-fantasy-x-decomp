@@ -112,7 +112,7 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
     } else {
         p = &((BattleFormationFull *)p)[formation].header;
     }
-    if (chr != 0 && out != 0 && chr->params.f394 != 0xFF) {
+    if (chr != 0 && out != 0 && chr->params.guardedId != 0xFF) {
         MMI_COPY_VEC_T0(out, chr->positionOverride);
         return 0;
     }
@@ -305,9 +305,9 @@ void MsPushBtlPosAll(void) {
 }
 
 void MsPushBtlPos(BtlChr *chr) {
-    chr->savedPosition.formation = chr->battlePosition.formation;
-    chr->savedPosition.kind = chr->battlePosition.kind;
-    chr->savedPosition.index = chr->battlePosition.index;
+    chr->movePosition.formation = chr->battlePosition.formation;
+    chr->movePosition.kind = chr->battlePosition.kind;
+    chr->movePosition.index = chr->battlePosition.index;
 }
 
 void MsPopBtlPosAll(void) {
@@ -318,9 +318,9 @@ void MsPopBtlPosAll(void) {
 }
 
 void MsPopBtlPos(BtlChr *chr) {
-    chr->battlePosition.formation = chr->savedPosition.formation;
-    chr->battlePosition.kind = chr->savedPosition.kind;
-    chr->battlePosition.index = chr->savedPosition.index;
+    chr->battlePosition.formation = chr->movePosition.formation;
+    chr->battlePosition.kind = chr->movePosition.kind;
+    chr->battlePosition.index = chr->movePosition.index;
 }
 
 void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out)
@@ -334,7 +334,7 @@ void MsGetSummonerPos(BtlChr *chr, int id, int mode, float *out)
     c = MsGetChr(id);
     MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, out);
     dir = c->f1D4[c->f1D1] - 0.7853981852531433f;
-    switch (c->f04) {
+    switch (c->modelId) {
     case 0x3001:
         if (mode != 0) {
             dir += 2.4434611797332764f;
@@ -446,7 +446,7 @@ void MsSetChrPosAfterSummon(int summoner, int unusedId, int unusedFlag)
         }
         chr = MsGetChr(id);
         msSetEndDir(chr);
-        switch (chr->f04) {
+        switch (chr->modelId) {
         case 0x3001:
         case 0x3002:
         case 0x3003:
@@ -460,7 +460,7 @@ void MsSetChrPosAfterSummon(int summoner, int unusedId, int unusedFlag)
             flag = 0;
             break;
         }
-        chr->f1C8 = 0;
+        chr->adjustPos = 0;
         chr->params.actionsTaken = 0;
         chr->directionFramesLeft = 0;
         chr->fD5 = 0;
@@ -480,7 +480,7 @@ void MsSetChrPosAfterSummon(int summoner, int unusedId, int unusedFlag)
     if (flag != 0) {
         MsSetMotion(summoner, 1, 1, 0, 1, 0, 0);
     } else {
-        chr->fDC = 1;
+        chr->directionChangeFlag = 1;
         MsGetChrBtlPos(summoner, pos);
         MsSetChrPosReset(summoner, pos);
         MsSetMotion(summoner, 0, 1, 0, 1, 0, 0);
