@@ -53,8 +53,8 @@ half and the argument in its high half. "Uses" counts the instructions in the
 233 scripts found, with every image counted separately.
 
 Targets are indices into the effect's target list, and -1 is the caster.
-Camera -1 is the active one. "Vector" selects the track: 0 follows `ref0`,
-anything else `ref1`.
+Camera -1 is the active one. "Vector" selects what a track animates: 0 is `ref1`,
+anything else `ref0`.
 
 | Op | Name | Words | Argument | Operands and effect | Uses |
 |---:|---|---:|---|---|---:|
@@ -87,7 +87,7 @@ anything else `ref1`.
 | 26 | `CAMERA_REF0` | 2 | camera | `float[3]`. Copied to `ref0` | 23 |
 | 27 | `CAMERA_ROLL` | 2 | camera | `float *`. Roll | 34 |
 | 28 | `CAMERA_TRACK3` | 5 | camera | Vector, keys, count, frames per key. Track type 3 | 264 |
-| 29 | `CAMERA_TRACK5` | 5 | camera | As 28, relative to `ref0`/`ref1`. Track type 5 | 54 |
+| 29 | `CAMERA_TRACK5` | 5 | camera | As 28, relative to the other vector. Track type 5 | 54 |
 | 30 | `CAMERA_ROLL_KEYS` | 4 | camera | Keys, count, frames per key. Animate the roll | 38 |
 | 31 | `CAMERA_DEPTH_KEYS` | 4 | camera | Keys, count, frames per key. Animate the screen depth | 17 |
 | 32 | `TARGET_SHADE` | 5 | target | Red, green, blue, last argument of `Ch_SetShadeCol` | 7 |
@@ -105,7 +105,7 @@ anything else `ref1`.
 | 44 | `TARGET_UNBIND_EFFECT` | 1 | target | `op_et_bindeff_off_signal` | 3 |
 | 45 | `OTHERS_VISIBLE` | 2 | - | Visible, for everyone in list 11 except the caster | 9 |
 | 46 | `CAMERA_TRACK4` | 6 | camera | Vector, keys, weights, count, frames per key. Track type 4 | 6 |
-| 47 | `CAMERA_TRACK6` | 6 | camera | As 46, relative to `ref0`/`ref1`. Track type 6 | 2 |
+| 47 | `CAMERA_TRACK6` | 6 | camera | As 46, relative to the other vector. Track type 6 | 2 |
 | 48 | `RENDER_ENABLE` | 2 | - | `yiRenderEnable` on 1, else `yiRenderDisable` | 14 |
 | 49 | `GOTO_IF_NATIVE` | 3 | - | Function, address. Jump if it returns 1 | 8 |
 | 50 | `VIBRATE` | 3 | entry of table 9 | OEF2, argument of `TkSetVibrateStream` | 107 |
