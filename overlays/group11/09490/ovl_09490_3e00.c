@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 struct Vec4;
+s32 func_00110718(struct Chr *a, s32 b);
 
 void func_01B03E00(float *arg0) {
     Ch_ElemGetPos(func_01B03CD8(), 0, 0, (struct Vec4 *)arg0);
@@ -9,9 +10,9 @@ void func_01B03E00(float *arg0) {
 }
 
 void func_01B03E48(void) {
-    func_00110718((s32)func_01B03CD8(), 1);
+    func_00110718(func_01B03CD8(), 1);
 }
 
 void func_01B03E70(void) {
-    func_00110718((s32)func_01B03CD8(), 0);
+    func_00110718(func_01B03CD8(), 0);
 }
