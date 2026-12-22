@@ -152,7 +152,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                 addr->d[0] = (hi << 32) | lo;
             }
             func_002DA610(0, 0);
-            sceDmaSend(channel, (void *)((u32)SETUP | 0x80000000));
+            sceDmaSend(channel, (void *)((uptr)SETUP | 0x80000000U));
             if (packet->type == 16) {
                 int limit = packet->count;
                 i = 0;
@@ -208,7 +208,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                             if (++count >= 20) {
                                 func_002DA610(0, 0);
                                 side ^= 1;
-                                sceDmaSend(channel, (void *)((u32)bank | 0x80000000));
+                                sceDmaSend(channel, (void *)((uptr)bank | 0x80000000U));
                                 out = !side ? base_bank : (Word *)0x70002100;
                                 out->q = 0;
                                 bank = out;
@@ -229,7 +229,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
                 side ^= 1;
                 out = !side ? base_bank : (Word *)0x70002100;
                 func_002DA610(0, 0);
-                sceDmaSend(channel, (void *)((u32)bank | 0x80000000));
+                sceDmaSend(channel, (void *)((uptr)bank | 0x80000000U));
                 out->q = 0;
                 bank = out;
                 out->w[0] = full_tag;
