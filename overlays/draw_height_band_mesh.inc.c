@@ -21,7 +21,7 @@ extern void PROJECT_POINTS(Matrix, Vec *, Vec *, int, Vec *, Matrix, float *);
 extern void CHARACTER_POSITION(int, Vec, int);
 extern float CHARACTER_HEIGHT(int);
 #define BASE ((Word *)0x70000000)
-static inline Word *bank(int n) { return (Word *)(n ? 0x70002100 : 0x70000100); }
+static inline Word *bank(int n) { return n ? (Word *)0x70002100 : (Word *)0x70000100; }
 /* DEBT(REG): retail addresses the TEX0/ALPHA header quadwords through a3. */
 #define ad(w, val, reg)                                                                                            \
     {                                                                                                              \
@@ -146,7 +146,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     /* Each bank holds 40 GIFtags with room for three ST/RGBAQ/XYZF vertices after each tag. */
     for (; i < 2; i = next) {
         next = i + 1;
-        out = (Word *)((i & 1) == 0 ? 0x70000100 : 0x70002100);
+        out = (i & 1) == 0 ? (Word *)0x70000100 : (Word *)0x70002100;
         out++;
         for (slot = 39; slot >= 0; slot--) {
             out->q = 0;
@@ -218,7 +218,8 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
             if (group->kind == 16)
                 for (j = 0; j < group->count; j++, face++) {
                     unsigned flags;
-                    /* Tier 1: load the three projected corners into vf22..vf24. */
+                    /* Tier 1: load the three projected corners into vf22..vf24.
+                     * DEBT(ORDER): projected[face->vertex[k]] flips addu operands due to sll canonicalization */
                     __asm__ volatile("lqc2 $vf22, 0(%0)\n\tlqc2 $vf23, 0(%1)\n\tlqc2 $vf24, 0(%2)"
                                      :
                                      : "r"(face->vertex[0] * 16 + (u32)projected), "r"(face->vertex[1] * 16 + (u32)projected),
