@@ -135,11 +135,11 @@ void func_01B00850(P51Part *o, int id,
 void func_01B00960(P51Part *o)
 {
     if (o->enabled != 0) {
-        pppSetMatrix(o);
+        pppSetMatrix((Slot80 *)o);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = &D_01B00F48;
-        if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
+        if (_pppRunPart((Slot80 *)o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->enabled = 0;
         }
     }

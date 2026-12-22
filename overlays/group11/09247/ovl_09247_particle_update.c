@@ -108,7 +108,7 @@ void func_01B04280(Update *ctx)
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_pppPacketPtr = D_01B00048;
     g_PppCurrentHeapMgr = o->mgr;
-    if (func_00267FA0(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = o->mgr;
         _pppAllFreePObject(pobj);
         msg[0] = o;

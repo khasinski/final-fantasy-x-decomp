@@ -68,7 +68,7 @@ s32 func_01B0B498(Slot80 *a0)
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
 
     SelectParticleHeap(&D_01B004F8);
-    if (func_00267FA0(a0, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(a0, PARTICLE_STEP_CALLBACKS) != 0) {
         SelectParticleHeap(&D_01B004F8);
         _pppAllFreePObject(a0);
         return 0;

@@ -21,7 +21,7 @@ struct PppPdt;
 void _pppStartPart(P8PObj *o, int a1, struct PppPdt *pdt, int a3);
 void _pppInitData(P8PppCfg *cfg, void *data);
 void pppInitEnv(P8PppMgr *mgr, P8PppCfg *cfg, void *buf, int size);
-int _pppRunPart(P8PObj *o, int stride);
+int _pppRunPart(struct PppMngFull *slot, int flags);
 void sceVu0ApplyMatrix(P8Vec *out, P8Mtx *m, P8Vec *v);
 void sceVu0MulMatrix(P8Mtx *dst, P8Mtx *a, P8Mtx *b);
 void sceVu0CopyMatrix(P8Mtx *dst, P8Mtx *src);

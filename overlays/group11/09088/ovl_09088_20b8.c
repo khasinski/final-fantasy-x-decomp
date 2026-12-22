@@ -97,7 +97,7 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
                     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
                     g_PppCurrentHeapMgr = mgr;
-                    if (func_00267FA0(slot, PARTICLE_STEP_CALLBACKS) == 1) {
+                    if (_pppRunPart(slot, PARTICLE_STEP_CALLBACKS) == 1) {
                         g_PppCurrentHeapMgr = mgr;
                         _pppAllFreePObject(slot);
                         e->flags &= 0x7FFF;

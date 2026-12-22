@@ -80,6 +80,6 @@ int func_01B015D8(void)
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00478;
-    func_00267FA0(&D_01B00530, PARTICLE_STEP_CALLBACKS);
+    _pppRunPart(&D_01B00530, PARTICLE_STEP_CALLBACKS);
     return 1;
 }

@@ -49,7 +49,7 @@ int func_01B01D28(Slot80 *p)
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B006D0;
-    return func_00267FA0(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int func_01B01E08(Slot80 *p)

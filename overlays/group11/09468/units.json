@@ -19,7 +19,6 @@
       "D_006A3BC4": "0x006A3BC4",
       "D_006A3BCC": "0x006A3BCC",
       "fn_ovl_2ce0": "0x01B02CE0",
-      "func_00267FA0": "0x00267FA0",
       "g_ovl_w_48": "0x01B00048"
     },
     "cflags": [
@@ -41,7 +40,6 @@
           "D_006A3BC4": "0x006A3BC4",
           "D_006A3BCC": "0x006A3BCC",
           "fn_ovl_2ce0": "0x01B02CE0",
-          "func_00267FA0": "0x00267FA0",
           "g_ovl_w_48": "0x01B00048"
         }
       }

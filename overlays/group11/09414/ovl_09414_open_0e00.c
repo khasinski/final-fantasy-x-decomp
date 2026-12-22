@@ -147,7 +147,7 @@ int func_01B01390(void)
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00478;
-    if (func_00267FA0(&D_01B004B0, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(&D_01B004B0, PARTICLE_STEP_CALLBACKS) != 0) {
         if (AtelGetEffectFlag(1) != 0) {
             return 0;
         }

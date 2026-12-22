@@ -126,7 +126,7 @@ void func_01B01A30(int idx, Slot80 *o)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00478;
-    func_00267FA0(o, PARTICLE_STEP_CALLBACKS);
+    _pppRunPart(o, PARTICLE_STEP_CALLBACKS);
 }
 
 void func_01B01B90(Slot80 *o)
@@ -210,7 +210,7 @@ void func_01B01D98(int idx, Slot80 *o, float alpha)
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     o->scale[3] = (s16)(alpha * 4096.0f);
     g_PppCurrentHeapMgr = &D_01B00478;
-    func_00267FA0(o, PARTICLE_STEP_CALLBACKS);
+    _pppRunPart(o, PARTICLE_STEP_CALLBACKS);
 }
 
 void func_01B01F40(Slot80 *o)

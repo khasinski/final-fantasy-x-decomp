@@ -93,7 +93,7 @@ void ovl_09468_2728(void *node, void *unused)
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_pppPacketPtr = g_ovl_w_48;
     g_PppCurrentHeapMgr = o->mgr;
-    if (func_00267FA0(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = o->mgr;
         _pppAllFreePObject(pobj);
         msg[0] = o;

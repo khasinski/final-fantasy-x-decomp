@@ -38,7 +38,7 @@ int func_01B01068(Slot80 *p)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00658;
-    if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00658;
         _pppAllFreePObject(p);
         g_PppCurrentHeapMgr = &D_01B00658;

@@ -105,7 +105,6 @@
       "func_002DD0B0": "0x002DD0B0",
       "func_01B00F50": "0x01B00F50",
       "func_002DCE38": "0x002DCE38",
-      "func_00267FA0": "0x00267FA0",
       "func_00267658": "0x00267658"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",

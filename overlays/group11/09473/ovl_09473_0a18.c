@@ -8,5 +8,5 @@ int ovl_09473_0a18(Slot80 *a0) {
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     SelectParticleHeap(&D_01B006B0);
-    return func_00267FA0(a0, PARTICLE_STEP_CALLBACKS) == 0;
+    return _pppRunPart(a0, PARTICLE_STEP_CALLBACKS) == 0;
 }

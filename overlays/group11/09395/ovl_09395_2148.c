@@ -65,7 +65,7 @@ s32 func_01B02148(Slot80 *s3)
         void *p9d8 = D_01B009D8;
         HeapMgr **p6a = &g_PppCurrentHeapMgr;
         *p6a = p9d8;
-        if (func_00267FA0(s3, PARTICLE_STEP_CALLBACKS) != 0) {
+        if (_pppRunPart(s3, PARTICLE_STEP_CALLBACKS) != 0) {
             *p6a = p9d8;
             _pppAllFreePObject(s3);
             idx = 0x1000;

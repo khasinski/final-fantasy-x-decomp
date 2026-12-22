@@ -23,5 +23,5 @@ int func_01B03820(Slot80 *p)
         HeapMgr *h = &D_01B007B8;
         g_PppCurrentHeapMgr = h;
     }
-    return func_00267FA0(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }

@@ -71,7 +71,7 @@ int func_01B19930(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    func_00267FA0(&D_01B00840, PARTICLE_STEP_CALLBACKS);
+    _pppRunPart(&D_01B00840, PARTICLE_STEP_CALLBACKS);
     return 1;
 }
 
@@ -115,7 +115,7 @@ int func_01B19B08(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    func_00267FA0(&D_01B00940, PARTICLE_STEP_CALLBACKS);
+    _pppRunPart(&D_01B00940, PARTICLE_STEP_CALLBACKS);
     return 1;
 }
 

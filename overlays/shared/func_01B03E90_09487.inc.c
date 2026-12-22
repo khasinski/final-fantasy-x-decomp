@@ -13,7 +13,7 @@ int SHARED_FN(Slot80 *p)
         HeapMgr *h = &D_01B007B8;
         g_PppCurrentHeapMgr = h;
     }
-    if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
         {
             HeapMgr *h = &D_01B007B8;
             g_PppCurrentHeapMgr = h;

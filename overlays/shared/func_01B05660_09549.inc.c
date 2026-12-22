@@ -12,6 +12,6 @@ int SHARED_FN(void)
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B004C0;
-    func_00267FA0(&SHARED_S1, PARTICLE_STEP_CALLBACKS);
+    _pppRunPart(&SHARED_S1, PARTICLE_STEP_CALLBACKS);
     return 1;
 }

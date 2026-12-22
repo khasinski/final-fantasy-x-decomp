@@ -138,7 +138,7 @@ int func_01B18C90(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    func_00267FA0(&D_01B00540, PARTICLE_STEP_CALLBACKS);
+    _pppRunPart(&D_01B00540, PARTICLE_STEP_CALLBACKS);
     return 1;
 }
 
@@ -181,7 +181,7 @@ int func_01B18EC0(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    if (func_00267FA0(&D_01B005C0, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(&D_01B005C0, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
         _pppAllFreePObject(&D_01B005C0);
         func_01B1A348(D_01B1AF88);
@@ -221,7 +221,7 @@ int func_01B190B0(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    if (func_00267FA0(&D_01B00640, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(&D_01B00640, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
         _pppAllFreePObject(&D_01B00640);
         func_01B1A348(D_01B1AFB0);
@@ -269,7 +269,7 @@ int func_01B19308(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    if (func_00267FA0(&D_01B00740, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(&D_01B00740, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
         _pppAllFreePObject(&D_01B00740);
         func_01B1A348(D_01B1AFE8);
@@ -310,7 +310,7 @@ int func_01B19500(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    if (func_00267FA0(&D_01B006C0, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(&D_01B006C0, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
         _pppAllFreePObject(&D_01B006C0);
         func_01B1A348(D_01B1B018);
@@ -351,7 +351,7 @@ int func_01B196E8(void)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
-    if (func_00267FA0(&D_01B007C0, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(&D_01B007C0, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
         _pppAllFreePObject(&D_01B007C0);
         func_01B1A348(D_01B1B048);

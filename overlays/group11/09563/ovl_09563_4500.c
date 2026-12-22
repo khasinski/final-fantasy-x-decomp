@@ -80,7 +80,7 @@ void func_01B04500(Obj4500 *a0) {
                 sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
                 sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
                 SelectParticleHeap(&D_01B06068);
-                if (func_00267FA0(sub, PARTICLE_STEP_CALLBACKS) != 0) {
+                if (_pppRunPart(sub, PARTICLE_STEP_CALLBACKS) != 0) {
                     sub->slotIndex = 0;
                 }
                 break;

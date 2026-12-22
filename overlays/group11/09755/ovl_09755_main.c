@@ -117,7 +117,7 @@ int func_01B00870(Slot80 *o)
         g_pppUpdatePaused = 1;
     }
     g_PppCurrentHeapMgr = &D_01B00408;
-    if (func_00267FA0(o, PARTICLE_STEP_CALLBACKS) != 0) {
+    if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00408;
         _pppAllFreePObject(o);
         g_PppCurrentHeapMgr = &D_01B00408;

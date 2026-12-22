@@ -105,7 +105,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
 
                     if (!(cur->flags & 0x4000)) {
                         g_PppCurrentHeapMgr = manager;
-                        ret = func_00267FA0(slot, PARTICLE_STEP_CALLBACKS);
+                        ret = _pppRunPart(slot, PARTICLE_STEP_CALLBACKS);
                     } else {
                         cur->flags &= ~0x4000;
                         ret = 1;

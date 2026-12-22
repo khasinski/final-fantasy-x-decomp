@@ -13,7 +13,7 @@
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix); \
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix); \
     SelectParticleHeap(&D_01B01BC0); \
-    if (func_00267FA0(&part, PARTICLE_STEP_CALLBACKS) != 0) { \
+    if (_pppRunPart(&part, PARTICLE_STEP_CALLBACKS) != 0) { \
         part.slotIndex = 0; \
     } \
 }

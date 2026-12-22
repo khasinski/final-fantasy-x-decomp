@@ -79,7 +79,7 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
                     if (!(node->flags & 0x4000)) {
                         g_PppCurrentHeapMgr = manager;
-                        ret = func_00267FA0(slot, PARTICLE_STEP_CALLBACKS);
+                        ret = _pppRunPart(slot, PARTICLE_STEP_CALLBACKS);
                     } else {
                         node->flags &= 0xBFFF;
                         ret = 1;

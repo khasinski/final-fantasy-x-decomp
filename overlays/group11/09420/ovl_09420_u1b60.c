@@ -53,5 +53,5 @@ int func_01B01C18(Slot80 *p)
         func_01B03858(D_01B044C0);
     }
     g_PppCurrentHeapMgr = &D_01B00880;
-    return func_00267FA0(p, PARTICLE_STEP_CALLBACKS) == 0;
+    return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }

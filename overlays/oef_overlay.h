@@ -61,7 +61,7 @@ struct HHead;
 void *pppMemAlloc(struct HHead *heap, struct HHead *sub, int size);
 struct PppMngFull;
 void pppSetMatrix(struct PppMngFull *slot);
-int _pppRunPart(void *slot, int flags);
+int _pppRunPart(struct PppMngFull *slot, int flags);
 void pppGetRotMatrixX(void *mtx, int angle);
 int op_oef2_sound_cue_multi(Oef2Hdr *res, u16 from, u16 to, int flags);
 int op_oef2_se_on(void *se, int vol, int pitch);

@@ -70,7 +70,7 @@ extern void MsEffectTerminate(int);
 s32 MsEffectSetMotion(s32, s32);
 void MsEffectEndMotion(s32, s32);
 s32 MsTestCheckMotion(s32);
-s32 func_00267FA0(Slot80 *, s32);
+int _pppRunPart(Slot80 *, int);
 void pppGetRotMatrixY(Mat4, s32);
 s32 op_oef2_se_on(s32, s32, s32);
 s32 op_et_cue_busy_check(s32);

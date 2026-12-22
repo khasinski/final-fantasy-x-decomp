@@ -41,7 +41,7 @@ s32 func_01B013D8(void)
             sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
             sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
             SelectParticleHeap(&D_01B01B60);
-            if (func_00267FA0(&D_01B01AE0, PARTICLE_STEP_CALLBACKS) != 0) {
+            if (_pppRunPart(&D_01B01AE0, PARTICLE_STEP_CALLBACKS) != 0) {
                 D_01B01AE0.slotIndex = 0;
             }
         }
@@ -54,7 +54,7 @@ s32 func_01B013D8(void)
             sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
             sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
             SelectParticleHeap(&D_01B01B60);
-            if (func_00267FA0(&D_01B01960, PARTICLE_STEP_CALLBACKS) != 0) {
+            if (_pppRunPart(&D_01B01960, PARTICLE_STEP_CALLBACKS) != 0) {
                 D_01B01960.slotIndex = 0;
             }
         }
@@ -67,7 +67,7 @@ s32 func_01B013D8(void)
             sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
             sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
             SelectParticleHeap(&D_01B01B60);
-            if (func_00267FA0(&D_01B01A60, PARTICLE_STEP_CALLBACKS) != 0) {
+            if (_pppRunPart(&D_01B01A60, PARTICLE_STEP_CALLBACKS) != 0) {
                 D_01B01A60.slotIndex = 0;
             }
         }
@@ -80,7 +80,7 @@ s32 func_01B013D8(void)
             sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
             sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
             SelectParticleHeap(&D_01B01B60);
-            if (func_00267FA0(&D_01B019E0, PARTICLE_STEP_CALLBACKS) != 0) {
+            if (_pppRunPart(&D_01B019E0, PARTICLE_STEP_CALLBACKS) != 0) {
                 D_01B019E0.slotIndex = 0;
             }
         }

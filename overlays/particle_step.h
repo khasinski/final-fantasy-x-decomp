@@ -4,9 +4,9 @@
 #include "ffx/particle_step.h"
 #include "ffx/types.h"
 
-/* Overlay relocation names for pppSetMatrix, _pppRunPart and _pppAllFreePObject. */
+/* Particle step runtime prototypes shared by overlays. */
 void pppSetMatrix(Slot80 *slot);
-int func_00267FA0(Slot80 *slot, int flags);
+int _pppRunPart(Slot80 *slot, int flags);
 void _pppAllFreePObject(Slot80 *slot);
 
 #endif

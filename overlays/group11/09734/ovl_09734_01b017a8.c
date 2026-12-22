@@ -9,9 +9,10 @@ extern float D_01B00A40[4];
 
 extern void func_01B02518(void *, float);
 extern void func_01B025A8(void *, void *);
-extern int _pppRunPart(void *, int);
+struct PppMngFull;
+extern int _pppRunPart(struct PppMngFull *, int);
 
-int func_01B017A8(void *a0)
+int func_01B017A8(struct PppMngFull *a0)
 {
     float m0[4][4];
     float m1[4][4];

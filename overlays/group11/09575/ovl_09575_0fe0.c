@@ -53,5 +53,5 @@ int func_01B00FE0(Slot80 *arg)
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     SelectParticleHeap(&D_01B00768);
-    return func_00267FA0(arg, PARTICLE_STEP_CALLBACKS) == 0;
+    return _pppRunPart(arg, PARTICLE_STEP_CALLBACKS) == 0;
 }
