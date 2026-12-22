@@ -2,6 +2,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
+struct Chr;
+
 typedef struct {
     u8 pad00[0x18];
     u32 state18;
@@ -16,7 +18,7 @@ typedef struct {
     u32 w22EC;
     u8 pad22F0[0x20];
     u8 sub2310[0x58];
-    int w2368;
+    struct Chr *w2368;
     u8 pad236C[0x14];
     int w2380;
     u8 pad2384[0x2C];
@@ -77,11 +79,10 @@ typedef struct {
     State4F20 *st;
 } Ctx4F20;
 
-extern int D_01B0FA7C;
+extern void *D_01B0FA7C;
 
-struct Chr;
 extern s32 func_00110B78(struct Chr *chr);
-extern void func_00110B80(int, int);
+extern void func_00110B80(struct Chr *, int);
 extern void func_01B042E8(void *, void *);
 extern void func_01B04D28(void *, void *);
 extern void func_01B04EA0(void *, void *);
@@ -201,7 +202,7 @@ retry:
             u00.s00.p04 = p2650;
             func_01B06898(&u00);
 
-            func_00110B80(st->w2368, func_00110B78((struct Chr *)st->w2368) & ~0x10);
+            func_00110B80(st->w2368, func_00110B78(st->w2368) & ~0x10);
             func_01B04EA0(st->sub22B0, p2310);
             func_01B04D28(st->sub20, p2310);
             func_01B042E8(st->sub22D4, p2650);
@@ -245,7 +246,7 @@ retry:
             u00.s00.p00 = st->sub2B40;
             u00.s00.p04 = D_01B00B88;
             u00.s00.p08 = p28f0;
-            u00.s00.p0C = (void *)D_01B0FA7C;
+            u00.s00.p0C = D_01B0FA7C;
             u00.s00.p10 = D_01B0FA50;
             u00.s00.p14 = (void *)2;
             func_01B0D6B8(&u00);
@@ -288,7 +289,7 @@ retry:
             u00.s00.p00 = st->sub2A40;
             u00.s00.p04 = D_01B00B88;
             u00.s00.p08 = p2500;
-            u00.s00.p0C = (void *)D_01B0FA7C;
+            u00.s00.p0C = D_01B0FA7C;
             u00.s00.p10 = D_01B0FA50;
             u00.s00.p14 = (void *)3;
             func_01B0D6B8(&u00);
@@ -338,7 +339,7 @@ retry:
             u00.s00.p00 = st->sub2C40;
             u00.s00.p04 = D_01B00B88;
             u00.s00.p08 = p27a0;
-            u00.s00.p0C = (void *)D_01B0FA7C;
+            u00.s00.p0C = D_01B0FA7C;
             u00.s00.p10 = D_01B0FA50;
             u00.s00.p14 = (void *)1;
             func_01B0D6B8(&u00);
