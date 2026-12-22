@@ -28,7 +28,7 @@ extern u8 D_01B0B310[];
 
 
 extern void func_01B01360(P8Vec *, int);
-extern int func_01B016F8(int);
+extern void *func_01B016F8(int);
 extern void func_01B018B0(int, P8Vec *, int);
 extern void func_01B030A0(int, P8Vec *, Work09319_09319 *);
 extern void func_01B03958(void *, void *, void *);
