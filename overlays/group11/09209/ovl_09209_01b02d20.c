@@ -11,9 +11,9 @@ typedef struct {
 extern Mgr2D20 *g_ptr_bd58;
 extern MdcHdr *g_val_bd5c;
 
-extern void func_01B066B8(s32 a0, s32 a1, s32 a2);
-extern s32 func_01B04B70(s32 a0);
 struct Chr;
+extern void func_01B066B8(s32 a0, s32 a1, s32 a2);
+extern struct Chr *func_01B04B70(s32 a0);
 extern void func_0010D4D8(struct Chr *chr, int v);
 extern void *func_001038F8(void);
 extern void func_01B063F8(float *a0, float *a1);
@@ -35,7 +35,7 @@ void ovl_09209_01b02d20(void)
     float mtx1B0[16];       /* sp+0x1B0 (432) */
     float vec1F0[4];        /* sp+0x1F0 (496) */
     Mgr2D20 *mgr = g_ptr_bd58;
-    s32 id;
+    struct Chr *id;
 
     if (mgr->w62A8 > 0) {
         mgr->w62A8--;
@@ -44,7 +44,7 @@ void ovl_09209_01b02d20(void)
     func_01B066B8(-1, 15360, 12000);
     id = func_01B04B70(-1);
     func_0010D4A0(id, -1);
-    func_0010D4D8((struct Chr *)id, -1);
+    func_0010D4D8(id, -1);
 
     draw.flags = 92;
     draw.packetStart = func_001038F8();
