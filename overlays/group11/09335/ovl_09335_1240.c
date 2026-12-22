@@ -8,6 +8,7 @@ extern u8 D_01BB0930[];
 
 extern void func_01B00818(void *);
 extern int func_01B011C0(void *);
+extern OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
 #define SHARED_FN func_01B01240
 #define SHARED_S1 D_01BB0930
