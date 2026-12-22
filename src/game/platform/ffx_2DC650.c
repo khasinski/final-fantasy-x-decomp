@@ -1,10 +1,10 @@
 /* tu_350 0x2dc580-0x2dce38: medium; ~FFXVu0ApplyMatrix (config/tu_map.tsv) */
 #include "common.h"
-#include "vu0.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
 #include "ffx/platform_libc_ext.h"
+#include "ffx/vu0_dev.h"
 
 int sceDevVu1Pause(void)
 {
@@ -14,8 +14,8 @@ int sceDevVu1Pause(void)
     case 4: {
         u32 v;
 
-        VU0_CFC2_NI(v, 28);
-        __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(v | 0x100));
+        VU0_GET_FBRST(v);
+        VU0_SET_FBRST(v | 0x100);
     }
     /* fallthrough */
     case 0:
