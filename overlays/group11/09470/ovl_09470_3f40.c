@@ -90,7 +90,8 @@ void func_01B03F40(void *ctxArg)
                     tri_loop_entry:
                         {
                             u8 *lim = spr->buf_end - 0x10;
-                            register u32 r3 __asm__("$3");
+                            /* DEBT(TYPE): pinned $3 holds buf_start-0x10 (u8 *) in flush branch and i2<<4 (u32) below. */
+                            register union { u8 *p; u32 u; } r3 __asm__("$3");
                             register u32 i0 __asm__("$17");
                             u32 i1;
                             u32 i2;
@@ -123,16 +124,16 @@ void func_01B03F40(void *ctxArg)
                                 while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
                                 }
                                 __asm__("" : "+r"(buf_start), "+r"(i0), "+r"(i1), "+r"(i2)); /* DEBT(ORDER): compute buf_start-0x10 after wait */
-                                r3 = (u32)(buf_start - 0x10);
+                                r3.p = buf_start - 0x10;
                                 __asm__("");
                                 {
-                                    u32 madr = 0x80000000U;
+                                    uptr madr = 0x80000000U;
                                     u32 qwc;
                                     u32 c256;
                                     *d_stat = c4;
-                                    madr = (u32)buf_start | madr;
-                                    qwc = (u32)((u32)cur - r3);
-                                    *d2_madr = madr;
+                                    madr = (uptr)buf_start | madr;
+                                    qwc = (u32)(cur - r3.p);
+                                    *d2_madr = (u32)madr;
                                     qwc >>= 4;
                                     c256 = 0x100;
                                     *d2_qwc = qwc;
@@ -164,8 +165,8 @@ void func_01B03F40(void *ctxArg)
                                 register u32 o1 __asm__("$4") = i1 << 4;
                                 vp0 = (ChrVtx *)(r6 + o0);
                                 vp1 = (ChrVtx *)(r6 + o1);
-                                r3 = i2 << 4;
-                                vp2 = (ChrVtx *)(r6 + r3);
+                                r3.u = i2 << 4;
+                                vp2 = (ChrVtx *)(r6 + r3.u);
                                 spr->st[0].u = u0;
                                 spr->st[0].v = v0;
                                 spr->st[1].u = u1;
@@ -221,7 +222,7 @@ flush_cur_live:
             {
                 u32 v_stat = 4;
                 volatile u32 *r_madr = (volatile u32 *)0x1000A010; /* volatile: DMA D2_MADR (GIF) (HW MMIO) */
-                u32 v_madr = (u32)buf_start | 0x80000000U;
+                u32 v_madr = (u32)((uptr)buf_start | 0x80000000U);
                 *((volatile u32 *)0x1000E010) = v_stat; /* volatile: DMA D_STAT (HW MMIO) */
                 *r_madr = v_madr;
             }
