@@ -5,7 +5,7 @@ typedef struct {
     EgoNode node;
     void *p1C;
     void *p20;
-    void *p24;
+    int p24;
     int flags;
 } Obj4DB0_09247_4e40;
 
@@ -40,7 +40,7 @@ void func_01B04E48(EgoShortVisit *a)
 
     if (a->done & 1) {
         Obj4DB0_09247_4e40 *obj = (Obj4DB0_09247_4e40 *)a->cur;
-        Ch_DrawMainSituation((int)obj->p24);
+        Ch_DrawMainSituation(obj->p24);
         if (obj->flags & 1) {
             void *t0 = obj->p1C;
             void *t1;
