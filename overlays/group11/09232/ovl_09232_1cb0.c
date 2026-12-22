@@ -2,25 +2,26 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern s32 D_01B006A8;
+struct Chr;
+extern struct Chr *D_01B006A8;
 extern s32 D_01B00AB4;
 extern float D_01B009E0[4];
 extern u8 D_01B00758[];
-extern s32 D_01B00A4C;
+extern void *D_01B00A4C;
 extern u8 D_01B00A80[];
 
-struct Chr;
-extern void func_00110550(s32, s32);
-extern void func_00110558(s32, s32);
-extern void func_00110810(s32, s32);
-extern void func_01B039E8(void *, void *, s32);
+extern struct Chr *Ch_Allocate(s32);
+extern void func_00110550(struct Chr *, s32);
+extern void func_00110558(struct Chr *, s32);
+extern void func_00110810(struct Chr *, s32);
+extern void func_01B039E8(void *, void *, struct Chr *);
 
 s32 func_01B01CB0(void)
 {
     D_01B00AB4 = 0;
     if (D_01B006A8 == 0) {
         func_00105050(0x3015, 1);
-        D_01B006A8 = (int)Ch_Allocate(0x3015);
+        D_01B006A8 = Ch_Allocate(0x3015);
         func_00110550(D_01B006A8, 1);
         func_00110558(D_01B006A8, 1);
         func_00110810(D_01B006A8, 0);
