@@ -49,7 +49,7 @@ int func_01B01090(int idx)
     float pos[4];
     int i;
 
-    func_00107428((struct Chr *)D_01B00588[idx], 0x39, 0, (struct Vec4 *)pos);
+    func_00107428(D_01B00588[idx], 0x39, 0, (struct Vec4 *)pos);
     for (i = 0; i < 5; i++) {
         func_01B00E68(&D_01B00C50, D_01B00C00, pos);
     }

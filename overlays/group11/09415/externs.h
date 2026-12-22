@@ -2,7 +2,8 @@
 #define OVL_09415_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09415. */
-extern int D_01B00588[];
+struct Chr;
+extern struct Chr *D_01B00588[];
 extern int D_01B00594;
 extern void *D_01B00598;
 extern void *D_01B005A0;
