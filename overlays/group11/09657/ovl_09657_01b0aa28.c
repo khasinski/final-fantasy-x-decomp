@@ -395,7 +395,7 @@ void func_01B0AA28(ControllerTask *a0)
                 ((EgoIVec *)r2_6_1)->v.z = 0;
                 first->translation[0] = 0.0f;
                 first->translation[1] = 0.0f;
-                p = func_001E4F58(arg0, arg1);
+                p = MsGetBattleList(arg0, arg1);
             }
         }
         for (i = 0; i < frame.count; p++, i++) {

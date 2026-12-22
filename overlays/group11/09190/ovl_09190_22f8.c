@@ -157,7 +157,7 @@ retry:
             func_01B07988(&sk.args);
 
             st->h74 = 0;
-            p = func_001E4F58(16, &sk.count);
+            p = MsGetBattleList(16, &sk.count);
             for (i = 0; i < sk.count; i++, p++) {
                 int n = node->w524;
                 for (j = 0; j < n; j++) {

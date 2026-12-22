@@ -2,7 +2,7 @@
 
 extern int D_01B093BC;
 
-u8 *func_001E4F58(int a0, int *a1);
+u8 *MsGetBattleList(int a0, int *a1);
 int func_01B030D8(int a0);
 void MsEffectChrMotionOut(int a0);
 void MsEffectChrMotionIn(int a0);
@@ -24,7 +24,7 @@ void func_01B02DC0(void)
     u8 id;
     int i;
 
-    list = func_001E4F58(9, &count);
+    list = MsGetBattleList(9, &count);
     id = func_01B030D8(-1);
     for (i = 0; i < count; i++) {
         u8 c = list[i];
@@ -41,7 +41,7 @@ void func_01B02E40(void)
     u8 id;
     int i;
 
-    list = func_001E4F58(9, &count);
+    list = MsGetBattleList(9, &count);
     id = func_01B030D8(-1);
     for (i = 0; i < count; i++) {
         u8 c = list[i];

@@ -84,9 +84,9 @@ void ovl_09342_10d0(int a0)
     s32 n;
     u8 *p;
 
-    p = func_001E4F58(9, &n);
+    p = MsGetBattleList(9, &n);
     ovl_09342_1128(p, n, a0);
-    p = func_001E4F58(11, &n);
+    p = MsGetBattleList(11, &n);
     ovl_09342_1128(p, n, a0);
 }
 

@@ -510,7 +510,7 @@ void func_01B0B828(ArgB828 *arg)
             call_pfii(func_01B0D6A8, p43B0, 400.0f, 0, 0);
 
             if (MsGetBattleScene() != 0x02370000) {
-                u8 *p = func_001E4F58(16, &count);
+                u8 *p = MsGetBattleList(16, &count);
                 s32 i;
                 for (i = 0; i < count; i++, p++) {
                     if (*p != D_01B00B90 && *p != D_01B00B84 && *p != 0xFF) {

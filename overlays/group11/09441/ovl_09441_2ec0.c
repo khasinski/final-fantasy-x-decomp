@@ -12,7 +12,7 @@ void func_01B02EC0(EffectScript *command) {
     s32 done = 1;
     s32 i;
 
-    list = func_001E4F58(9, &n);
+    list = MsGetBattleList(9, &n);
     self = func_01B030D8(-1);
     for (i = 0; i < n; i++) {
         u8 c = list[i];

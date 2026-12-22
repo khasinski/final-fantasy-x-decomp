@@ -187,7 +187,7 @@ loop:
         func_01B15C80(mp);
 
         w->id_count = 0;
-        p = func_001E4F58(0x10, &cnt70);
+        p = MsGetBattleList(0x10, &cnt70);
         for (k = 0; k < cnt70; k++, p++) {
             if (*p == 20 || *p == 21 || *p == 22) {
                 continue;

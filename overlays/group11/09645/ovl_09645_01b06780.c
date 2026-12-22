@@ -261,7 +261,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
                     break;
             }
             {
-                u8 *list = func_001E4F58(0xB, &count);
+                u8 *list = MsGetBattleList(0xB, &count);
                 s32 i;
                 for (i = 0; i < count; i++) {
                     MsSetChrVisible(*list++, 0);

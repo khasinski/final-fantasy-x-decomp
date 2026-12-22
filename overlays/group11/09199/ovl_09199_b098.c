@@ -247,7 +247,7 @@ void func_01B0B098(ArgB098 *s0)
             func_01B0E198(&m->targetInit);
         }
         func_01B0AD98(D_01B09BC8, p5440);
-        list = func_001E4F58(0x10, &cntA0);
+        list = MsGetBattleList(0x10, &cntA0);
         for (i = 0; i < cntA0; list++, i++) {
             s32 id = *list;
             if (id != D_01B00904) {

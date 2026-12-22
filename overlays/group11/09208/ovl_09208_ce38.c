@@ -333,7 +333,7 @@ void func_01B0CE38(EffectUpdate *update)
         p6_138d8(p8ea0, 0xB8);
         p6_10380(p7240, D_01B00D10, D_01B00904, 0, 0);
 
-        p = func_001E4F58(0x10, &count);
+        p = MsGetBattleList(0x10, &count);
         for (i = 0; i < count; p++, i++) {
             s32 id = *p;
             if (id != D_01B00904) {

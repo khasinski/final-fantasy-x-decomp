@@ -30,7 +30,7 @@ typedef struct CtorArg3200 {
 
 extern EgoClass D_01B01DA0; /* EgoChrs */
 
-u8 *func_001E4F58(int chr, int *out_cnt);
+u8 *MsGetBattleList(int chr, int *out_cnt);
 void func_01B04A38(void *m);
 void func_01B04BE0(void *m);
 void func_01B04AD8(void *m);
@@ -68,7 +68,7 @@ void func_01B03200(CtorArg3200 *a0)
     }
     s->unk528 = a0->unk08;
     s->chr = a0->chr;
-    list = func_001E4F58(a0->chr, &s->count);
+    list = MsGetBattleList(a0->chr, &s->count);
     for (i = 0; i < s->count; i++) {
         int idx = list[i];
         m.item = s->items[i];

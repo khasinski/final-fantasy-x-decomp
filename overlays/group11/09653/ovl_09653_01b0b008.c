@@ -430,7 +430,7 @@ void func_01B0B008(ArgB008 *s0)
         p71e0->translation[1] = 0.0f;
         {
             s32 cntA0;
-            list = func_001E4F58(0x10, &cntA0);
+            list = MsGetBattleList(0x10, &cntA0);
             for (i = 0; i < cntA0; list++, i++) {
                 s32 id = *list;
                 if (id != D_01B0090C) {

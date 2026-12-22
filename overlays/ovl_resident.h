@@ -99,7 +99,7 @@ extern void MsDamageSetMotion(int, int, int);
 extern int MsGetEff2Chr(int);
 extern int func_001CE1A8(int);
 extern void MsEffectSetCameraBuf(int, int);
-extern void *func_001E4F58(int, void *);
+extern unsigned char *MsGetBattleList(int, int *);
 extern unsigned char *MsGetTargetList(int, int *);
 extern void KeThResHd_Init(void *, unsigned char, unsigned char);
 extern int op_oef2_stream_cue(void *, int, int);
