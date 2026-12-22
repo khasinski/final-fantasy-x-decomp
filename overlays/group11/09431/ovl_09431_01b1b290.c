@@ -67,8 +67,7 @@ void func_01B1B290(PositionTrailTask *task)
         firstSample = index;
         /* A negative frame can select slots 4..6 in the adjacent position node
          * before the signed frame check. The copy still lies within the trail. */
-        sceVu0CopyVector((u8 *)trail + offsetof(PositionTrail, history) + index * sizeof(Vector),
-                      &trail->source->mA0[3]);
+        sceVu0CopyVector(trail->history[index], &trail->source->mA0[3]);
         trail->frame = (s32)((u32)trail->frame + 1u);
         if (trail->frame < 2)
             return;
