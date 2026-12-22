@@ -2,7 +2,7 @@
 #define OVL_09206_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09206. */
-extern int func_01B053A8(int);
+extern void *func_01B053A8(int);
 extern void func_01B06650(int, int);
 extern void func_01B082F0(void *, void *);
 extern void func_01B08CB8(void *, void *, void *);
