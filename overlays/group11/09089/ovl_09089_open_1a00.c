@@ -7,7 +7,7 @@
 extern int D_01B005D8;
 extern int D_01B005DC;
 extern int D_01B005E0;
-extern void *D_01B005EC;
+extern int D_01B005EC;
 
 
 int func_01B01A00(void)
