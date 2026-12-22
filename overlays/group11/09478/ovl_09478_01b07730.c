@@ -11,7 +11,7 @@ void ovl_09478_01b07730(void)
     Scene9478 *base = g_state_ptr;
     P8PObj *p1 = &base->scene.particles.objects[7];
     ScreenProjection *p2;
-    float s = g_fn_67d0() * 0.0018f;
+    float s = effect_camera_get_depth_scale() * 0.0018f;
 
     particle_mgr_start(g_sym_1a8, p1, 7, 0, 0, 0, s);
     p1->on_tick = g_sym_7680;

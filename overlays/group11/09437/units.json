@@ -1001,7 +1001,7 @@
     "discovered_code_bytes": 300,
     "syms": {
       "effect_copy_screen_camera_mtx": "0x01B05198",
-      "func_01B08600": "0x01B08600"
+      "effect_camera_get_depth_scale": "0x01B08600"
     }
   },
   {

@@ -4,8 +4,8 @@
 
 #include "ovl_resident.h"
 extern Scene9654 *g_state_db20;
-extern void g_fn_ae58(int);
-extern EffectCamera *g_fn_b188(int);
+extern void effect_camera_init(int);
+extern EffectCamera *effect_camera_get_slot(int);
 
 void func_01B04250(void)
 {
@@ -14,8 +14,8 @@ void func_01B04250(void)
     u8 *dst;
     float *src;
 
-    g_fn_ae58(0);
-    obj = g_fn_b188(0);
+    effect_camera_init(0);
+    obj = effect_camera_get_slot(0);
     obj->useTransform = 1;
     sceVu0UnitMatrix(obj);
     sceVu0RotMatrixY(obj, obj, st->scene.heading);

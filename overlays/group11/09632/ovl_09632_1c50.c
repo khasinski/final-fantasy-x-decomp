@@ -30,17 +30,17 @@ extern void effect_target_set_org_mtx(int, void *);
 extern void effect_chr_dispose_with_mgrp(int);
 extern void effect_motion_seq_end(void *, int);
 extern void particle_mgr_free_all(void *);
-extern void func_01B06D68(int);
-extern void func_01B06EA8(void);
-extern EffectCamera *func_01B07098(int);
+extern void effect_camera_init(int);
+extern void effect_camera_free(void);
+extern EffectCamera *effect_camera_get_slot(int);
 
 void func_01B01C50(void)
 {
     Ovl09632State_1c50 *s = D_01B096A0;
     EffectCamera *m;
 
-    func_01B06D68(0);
-    m = func_01B07098(0);
+    effect_camera_init(0);
+    m = effect_camera_get_slot(0);
     m->useTransform = 1;
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixY(m, m, s->fE08);
@@ -59,6 +59,6 @@ void func_01B01CC0(void)
     MsSetChrVisibleAppear(effect_target_get_chr_id(-1) + 1, 1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
-    func_01B06EA8();
+    effect_camera_free();
     particle_mgr_free_all(D_01B09558);
 }

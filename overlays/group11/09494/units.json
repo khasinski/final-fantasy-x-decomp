@@ -108,7 +108,7 @@
       "effect_copy_screen_camera_mtx": "0x01B04EB8",
       "particle_mgr_start": "0x01B06108",
       "particle_mgr_free": "0x01B06578",
-      "func_01B08320": "0x01B08320"
+      "effect_camera_get_depth_scale": "0x01B08320"
     }
   },
   {

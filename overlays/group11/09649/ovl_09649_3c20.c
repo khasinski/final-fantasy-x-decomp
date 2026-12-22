@@ -8,7 +8,7 @@ typedef struct {
 
 extern Work3C20 *D_01B0B1F8;
 extern void func_01B0A4B8(void *, int, int, float, float);
-extern void *func_01B08720(int);
+extern void *effect_camera_get_slot(int);
 extern void effect_targets_get_center_pos(void *);
 
 void func_01B03C20(void)
@@ -20,7 +20,7 @@ void func_01B03C48(void *dst)
 {
     float mtx[16];
     float vec[4];
-    sceVu0InversMatrix(mtx, func_01B08720(0));
+    sceVu0InversMatrix(mtx, effect_camera_get_slot(0));
     effect_targets_get_center_pos(vec);
     sceVu0ApplyMatrix(dst, mtx, vec);
 }

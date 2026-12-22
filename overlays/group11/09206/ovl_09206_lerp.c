@@ -2,12 +2,12 @@
 
 /* Interpolator setup (family F9, TU rank 42, file09206). */
 
-EffectTrack *func_01B0A0D0(EffectCamera *obj, int sel);
+EffectTrack *effect_camera_get_track(EffectCamera *obj, int sel);
 float angle_unwrap_signed(float a, float b);
 
-void func_01B09D00(EffectCamera *obj, int sel, float *src, int count, int n)
+void effect_camera_track_set_table(EffectCamera *obj, int sel, float *src, int count, int n)
 {
-    EffectTrack *t = func_01B0A0D0(obj, sel);
+    EffectTrack *t = effect_camera_get_track(obj, sel);
 
     t->src = src;
     t->count = count;
@@ -17,9 +17,9 @@ void func_01B09D00(EffectCamera *obj, int sel, float *src, int count, int n)
     t->step = 1.0f / n;
 }
 
-void func_01B09D78(EffectCamera *obj, int sel, float *src, float *arg, int count, int n)
+void effect_camera_track_set_table_eased(EffectCamera *obj, int sel, float *src, float *arg, int count, int n)
 {
-    EffectTrack *t = func_01B0A0D0(obj, sel);
+    EffectTrack *t = effect_camera_get_track(obj, sel);
 
     t->src = src;
     t->arg = arg;
@@ -30,9 +30,9 @@ void func_01B09D78(EffectCamera *obj, int sel, float *src, float *arg, int count
     t->step = 1.0f / t->total;
 }
 
-void func_01B09E00(EffectCamera *obj, int sel, float *src, int count, int n)
+void effect_camera_track_set_orbit(EffectCamera *obj, int sel, float *src, int count, int n)
 {
-    EffectTrack *t = func_01B0A0D0(obj, sel);
+    EffectTrack *t = effect_camera_get_track(obj, sel);
 
     if (sel == 0) {
         t->ref = &obj->ref0;
@@ -47,9 +47,9 @@ void func_01B09E00(EffectCamera *obj, int sel, float *src, int count, int n)
     t->step = 1.0f / n;
 }
 
-void func_01B09EA8(EffectCamera *obj, int sel, float *src, float *arg, int count, int n)
+void effect_camera_track_set_orbit_eased(EffectCamera *obj, int sel, float *src, float *arg, int count, int n)
 {
-    EffectTrack *t = func_01B0A0D0(obj, sel);
+    EffectTrack *t = effect_camera_get_track(obj, sel);
 
     if (sel == 0) {
         t->ref = &obj->ref0;
@@ -65,7 +65,7 @@ void func_01B09EA8(EffectCamera *obj, int sel, float *src, float *arg, int count
     t->step = 1.0f / t->total;
 }
 
-void func_01B09F60(EffectCamera *obj, int n, float from, float to)
+void effect_camera_roll_set_lerp(EffectCamera *obj, int n, float from, float to)
 {
     EffectRamp *r = &obj->ramp[0];
 
@@ -77,7 +77,7 @@ void func_01B09F60(EffectCamera *obj, int n, float from, float to)
     r->type = 1;
 }
 
-void func_01B09FC8(EffectCamera *obj, float *table, int count, int n)
+void effect_camera_roll_set_table(EffectCamera *obj, float *table, int count, int n)
 {
     EffectRamp *r = &obj->ramp[0];
 
@@ -89,7 +89,7 @@ void func_01B09FC8(EffectCamera *obj, float *table, int count, int n)
     r->b = 1.0f / n;
 }
 
-void func_01B0A010(EffectCamera *obj, float *table, int count, int n)
+void effect_camera_depth_set_table(EffectCamera *obj, float *table, int count, int n)
 {
     EffectRamp *r = &obj->ramp[1];
 
@@ -101,7 +101,7 @@ void func_01B0A010(EffectCamera *obj, float *table, int count, int n)
     r->b = 1.0f / n;
 }
 
-void func_01B0A058(EffectCamera *obj)
+void effect_camera_stop_tracks(EffectCamera *obj)
 {
     obj->track[0].type = 0;
     obj->track[1].type = 0;
@@ -109,7 +109,7 @@ void func_01B0A058(EffectCamera *obj)
     obj->ramp[1].type = 0;
 }
 
-void func_01B0A070(EffectCamera *obj, int a, int b, float x, float y)
+void effect_camera_shake_start(EffectCamera *obj, int a, int b, float x, float y)
 {
     EffectCameraShake *p = &obj->shake;
 
@@ -120,7 +120,7 @@ void func_01B0A070(EffectCamera *obj, int a, int b, float x, float y)
     obj->shakeMode = 1;
 }
 
-void func_01B0A090(EffectCamera *obj)
+void effect_camera_shake_stop(EffectCamera *obj)
 {
     obj->shakeMode = 0;
 }

@@ -108,9 +108,9 @@ void effect_task_enqueue(P8Task *);
 void particle_mgr_init(void *, void *, void *, s32);
 s32 particle_mgr_update(void *, void *);
 void shape_draw_work_reset(void);
-void func_01B07FB8(s32);
-void func_01B08130(void);
-EffectCamera *func_01B082E8(s32);
+void effect_camera_init(s32);
+void effect_camera_update_all(void);
+EffectCamera *effect_camera_get_slot(s32);
 void func_01B09B10(EffectScript *, EffectScriptWord *);
 s32 func_01B09B30(EffectScript *);
 void func_01B0A020(void *, s32);
@@ -182,7 +182,7 @@ void func_01B018F8(P8Task *a0)
         effect_motion_seq_update(&D_01B0AB88);
         effect_motion_seq_update(&D_01B0ABA8);
         effect_motion_seq_update(&D_01B0ABC8);
-        func_01B08130();
+        effect_camera_update_all();
     } else {
         w->w230C = 1;
         func_01B01D08();
@@ -255,8 +255,8 @@ void func_01B01C98(void)
     Ovl09555Work *w = D_01B0ABE8;
     EffectCamera *obj;
 
-    func_01B07FB8(0);
-    obj = func_01B082E8(0);
+    effect_camera_init(0);
+    obj = effect_camera_get_slot(0);
     obj->useTransform = 1;
     sceVu0UnitMatrix(obj);
     sceVu0RotMatrixY(obj, obj, w->f22F0);

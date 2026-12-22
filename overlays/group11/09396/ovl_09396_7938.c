@@ -6,7 +6,7 @@
 #include "ovl_resident.h"
 void effect_target_get_pos(int a0, void *a1, int a2);
 void effect_target_get_bone_pos(int a0, int a1, void *a2, void *a3);
-EffectCamera *func_01B05B40(int a0);
+EffectCamera *effect_camera_get_slot(int a0);
 void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void sceVu0RotTransPers(void *dst, void *m, void *v, int a3);
 
@@ -35,7 +35,7 @@ void func_01B07938(ScreenProjection *a0)
         flag = 1;
         break;
     case 4: {
-        EffectCamera *p = func_01B05B40(a0->target);
+        EffectCamera *p = effect_camera_get_slot(a0->target);
         if (p->useTransform == 0) {
             MMI_COPY_VEC_A3(pos, &p->ref0);
         } else {

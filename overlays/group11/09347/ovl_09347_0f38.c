@@ -31,7 +31,7 @@ extern u8 D_01B006F0[];
 extern int effect_motion_seq_update(P8Motion *);
 extern s32 func_01B064C8(EffectScript *);
 extern s32 particle_mgr_update(P8PppMgr *, void *);
-extern void func_01B06708(void);
+extern void effect_camera_free(void);
 extern void effect_target_set_visible(s32, s32);
 extern void effect_target_set_transparent(s32, s32, float);
 extern void effect_target_bindeff_off(s32);
@@ -39,9 +39,9 @@ extern void func_01B07A98(BlurTrack *, s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_set_pos(s32, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern CamObj_09347 *func_01B068F8(s32);
-extern void func_01B06A10(void *, s32, void *, s32, s32);
-extern void func_01B069A8(void *, s32, void *, void *, s32);
+extern CamObj_09347 *effect_camera_get_slot(s32);
+extern void effect_camera_track_set_table(void *, s32, void *, s32, s32);
+extern void effect_camera_track_set_vel(void *, s32, void *, void *, s32);
 
 void ovl_09347_0f38(P8Task *s3)
 {
@@ -51,7 +51,7 @@ void ovl_09347_0f38(P8Task *s3)
     s32 d = particle_mgr_update(&D_01B07E88, D_01B08134);
 
     if (d == 1 && a == 1 && b == 1 && c == 1) {
-        func_01B06708();
+        effect_camera_free();
         effect_target_set_visible(-1, 0);
         s3->arg.value = 3;
         s3->top->fn = effect_task_terminate_after_delay;
@@ -108,19 +108,19 @@ void ovl_09347_1100(void)
 
 void ovl_09347_1178(void)
 {
-    CamObj_09347 *cam = func_01B068F8(0);
-    func_01B06A10(cam, 0, D_01B006B0, 5, 24);
+    CamObj_09347 *cam = effect_camera_get_slot(0);
+    effect_camera_track_set_table(cam, 0, D_01B006B0, 5, 24);
 }
 
 void ovl_09347_11b0(void)
 {
-    CamObj_09347 *cam = func_01B068F8(0);
-    func_01B06A10(cam, 0, D_01B006F0, 4, 30);
+    CamObj_09347 *cam = effect_camera_get_slot(0);
+    effect_camera_track_set_table(cam, 0, D_01B006F0, 4, 30);
 }
 
 void ovl_09347_11e8(void)
 {
-    CamObj_09347 *cam = func_01B068F8(0);
+    CamObj_09347 *cam = effect_camera_get_slot(0);
 
     cam->f64 += 4.0f;
     cam->f50 = -0.0727f;
@@ -133,7 +133,7 @@ void ovl_09347_1248(void)
 {
     float a[4];
     float b[4];
-    CamObj_09347 *cam = func_01B068F8(0);
+    CamObj_09347 *cam = effect_camera_get_slot(0);
 
     a[0] = 0.0f;
     a[1] = -0.36f;
@@ -141,5 +141,5 @@ void ovl_09347_1248(void)
     b[0] = 0.0f;
     b[1] = 0.003f;
     b[2] = 0.0f;
-    func_01B069A8(cam, 1, a, b, 120);
+    effect_camera_track_set_vel(cam, 1, a, b, 120);
 }

@@ -12,7 +12,7 @@ extern u8 g_sym_db00[];
 extern void shape_draw_work_reset(void);
 extern int g_fn_c9d0(EffectScript *);
 extern void effect_motion_seq_update(void *);
-extern void g_fn_afd0(void);
+extern void effect_camera_update_all(void);
 extern void g_fn_42c0(void);
 extern void effect_task_free(void *);
 
@@ -38,7 +38,7 @@ void PAIRED_STEP(void *a0)
         }
         effect_motion_seq_update(g_sym_dae0);
         effect_motion_seq_update(g_sym_db00);
-        g_fn_afd0();
+        effect_camera_update_all();
     } else {
         st->finished = 1;
         g_fn_42c0();

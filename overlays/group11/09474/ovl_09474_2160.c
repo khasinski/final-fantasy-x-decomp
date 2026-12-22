@@ -11,7 +11,7 @@ void effect_target_set_org_mtx(int a0, int a1);
 void effect_motion_seq_end(void *a0, int a1);
 void effect_target_set_visible(int a0, int a1);
 void effect_set_opponents_visible(int a0);
-void func_01B07C48(void);
+void effect_camera_free(void);
 void particle_mgr_free_all(void *a0);
 void func_0029A890(void);
 
@@ -29,7 +29,7 @@ void func_01B02160(void)
     effect_target_set_visible(-1, 1);
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
-    func_01B07C48();
+    effect_camera_free();
     particle_mgr_free_all(D_01B0A2F8);
     func_0029A890();
 }

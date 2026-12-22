@@ -27,25 +27,25 @@ extern s32 D_01B10074;
 
 extern void MsCameraSetRect(s32, s32, void *);
 extern void MsCameraSetRoll(s32, float);
-extern void func_01B09670(void *, void *);
-extern void func_01B09BC8(void *, void *);
-extern void func_01B09D38(void *, void *);
-extern void func_01B09DE0(void *);
+extern void effect_camera_track_step(void *, void *);
+extern void effect_camera_roll_step(void *, void *);
+extern void effect_camera_depth_step(void *, void *);
+extern void effect_camera_shake_apply(void *);
 
 void func_01B09008(Unk9008 *arg0) {
     Vec4 v0;
     Vec4 v1;
 
     if (Sg_GetCurExecFrames() != 0) {
-        func_01B09670(arg0->unkB0, &arg0->unk60);
-        func_01B09670(arg0->unk70, &arg0->unk50);
-        func_01B09BC8(arg0->unkF0, &arg0->unk48);
-        func_01B09D38(arg0->unk10C, &arg0->unk13C);
+        effect_camera_track_step(arg0->unkB0, &arg0->unk60);
+        effect_camera_track_step(arg0->unk70, &arg0->unk50);
+        effect_camera_roll_step(arg0->unkF0, &arg0->unk48);
+        effect_camera_depth_step(arg0->unk10C, &arg0->unk13C);
         switch (arg0->unk144) {
         case 0:
             break;
         case 1:
-            func_01B09DE0(arg0);
+            effect_camera_shake_apply(arg0);
             break;
         }
     }

@@ -4,9 +4,9 @@
 
 extern void effect_target_bindeff_off(int);
 extern void effect_set_other_allies_visible(int);
-extern void *fn_get_obj(int);
-extern void fn_op_5098(void *, int, int, int, int, int);
-extern void fn_op_51c8(void *, int, int, int, int, int);
+extern void *effect_camera_get_slot(int);
+extern void effect_camera_track_set_table_eased(void *, int, int, int, int, int);
+extern void effect_camera_track_set_orbit_eased(void *, int, int, int, int, int);
 extern void effect_set_map_render(int);
 extern void effect_vibrate_stream_play(int, int, int);
 extern void effect_set_party_visible(int);
@@ -26,13 +26,13 @@ EffectScriptWord *ovl_09427_6570(EffectScript *ctx, EffectScriptWord *pc)
 
 EffectScriptWord *ovl_09427_65a0(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_5098(fn_get_obj(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
+    effect_camera_track_set_table_eased(effect_camera_get_slot(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
     return pc + 6;
 }
 
 EffectScriptWord *ovl_09427_65e8(EffectScript *ctx, EffectScriptWord *pc)
 {
-    fn_op_51c8(fn_get_obj(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
+    effect_camera_track_set_orbit_eased(effect_camera_get_slot(pc->cmd.arg), pc[1].number, pc[2].number, pc[3].number, pc[4].number, pc[5].number);
     return pc + 6;
 }
 

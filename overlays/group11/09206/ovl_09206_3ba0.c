@@ -12,7 +12,7 @@ extern void effect_set_opponents_visible(s32);
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_chr_dispose_with_mgrp(s32);
 extern void effect_motion_seq_end(void *, s32);
-extern void func_01B099F8(void);
+extern void effect_camera_free(void);
 
 void func_01B03BA0(void)
 {
@@ -38,5 +38,5 @@ void func_01B03BA0(void)
     if (v != 0) {
         Ch_SetHideEffect(v, 0);
     }
-    func_01B099F8();
+    effect_camera_free();
 }

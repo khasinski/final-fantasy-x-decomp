@@ -7,7 +7,7 @@
 
 void sceVu0InterVectorXYZ(float *dst, EffectVec *v1, EffectVec *v0, float t);
 
-void func_01B0A148(EffectTrack *s, float *dst)
+void effect_camera_track_step_lerp(EffectTrack *s, float *dst)
 {
     s->pos += s->step;
     if (s->pos < 1.0f) {
@@ -18,7 +18,7 @@ void func_01B0A148(EffectTrack *s, float *dst)
     }
 }
 
-void func_01B0A198(EffectTrack *s, float *dst)
+void effect_camera_track_step_vel(EffectTrack *s, float *dst)
 {
     __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(&s->from), "r"(&s->to) : "memory");
     __asm__ volatile("lqc2     $vf2, 0(%0)\n"

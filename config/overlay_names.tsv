@@ -641,3 +641,38 @@ overlays/group11/09047/ovl_09047_chr.c	func_01B067D0	EgoChr_init	Initializes Ego
 overlays/group11/09047/ovl_09047_chr.c	func_01B068E0	EgoChr_init_from_handle	Initializes EgoChr directly from a Chr* handle (klass = D_01B02650, flags |= 0x81).
 overlays/group11/09047/ovl_09047_chr.c	func_01B06970	EgoChr_restore	Restores saved character gravity, scale, rotation, org matrix, motion, and draw situation on cleanup.
 overlays/group11/09047/ovl_09047_chr.c	func_01B06B40	EgoChr_visit	EgoChr visit method: steps origin node, motion looping/idle return, delayed hide, linear move, exponential lerp, and bounce physics.
+overlays/group11/09206/ovl_09206_98b8.c	func_01B098B8	effect_camera_init	Acquires battle camera via MsEffectCameraGet(0,0,7), resets 3 EffectCamera slots, and optionally enqueues effect_camera_task_tick.
+overlays/group11/09206/ovl_09206_98b8.c	func_01B099F8	effect_camera_free	Frees the EffectCamera update P8Task if allocated and clears its global pointer.
+overlays/group11/09206/ovl_09206_98b8.c	func_01B09A30	effect_camera_update_all	Iterates all 3 EffectCamera slots calling effect_camera_update on each.
+overlays/group11/09206/ovl_09206_9a78.c	func_01B09A78	effect_camera_update	Steps track[0..1], roll/depth ramps, and optional shake on an EffectCamera; applies transform and pushes to MsCameraSet* when active.
+overlays/group11/09427/ovl_09427_4ec0.c	ovl_09427_4ec0	effect_camera_set_active	Switches active EffectCamera slot index, clearing previous slot active flag and setting new slot active=1.
+overlays/group11/09427/ovl_09427_4ec0.c	ovl_09427_4ef8	effect_camera_get_active	Returns the current active EffectCamera slot index.
+overlays/group11/09206/ovl_09206_slot.c	func_01B09BE8	effect_camera_get_slot	Returns pointer to EffectCamera slot i, or the currently active slot when i == -1.
+overlays/group11/09206/ovl_09206_9c10.c	func_01B09C10	effect_camera_track_set_lerp	Configures an EffectCamera track for mode 1 linear vector interpolation from a2 to a3 over t0 frames.
+overlays/group11/09206/ovl_09206_9c10.c	func_01B09C98	effect_camera_track_set_vel	Configures an EffectCamera track for mode 2 velocity+acceleration integration over t0 frames.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09D00	effect_camera_track_set_table	Configures an EffectCamera track for mode 3 smooth 3D keyframe table interpolation.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09D78	effect_camera_track_set_table_eased	Configures an EffectCamera track for mode 4 smooth 3D keyframe table with 5-weight Bernstein curve easing.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09E00	effect_camera_track_set_orbit	Configures an EffectCamera track for mode 5 spherical orbit (pitch, yaw, dist) relative to the opposite camera endpoint.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09EA8	effect_camera_track_set_orbit_eased	Configures an EffectCamera track for mode 6 spherical orbit relative to the opposite endpoint with 5-weight Bernstein easing.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09F60	effect_camera_roll_set_lerp	Configures EffectCamera ramp[0] (roll) for mode 1 unwrapped linear angle interpolation over n frames.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B09FC8	effect_camera_roll_set_table	Configures EffectCamera ramp[0] (roll) for mode 2 smooth angle table sampling.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A010	effect_camera_depth_set_table	Configures EffectCamera ramp[1] (screen depth) for mode 1 smooth float table sampling.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A058	effect_camera_stop_tracks	Clears type to 0 on both EffectTrack slots and both EffectRamp slots of an EffectCamera.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A070	effect_camera_shake_start	Stores shake amplitudes and sample counts on an EffectCamera and enables shakeMode=1.
+overlays/group11/09206/ovl_09206_lerp.c	func_01B0A090	effect_camera_shake_stop	Disables EffectCamera shake by clearing shakeMode to 0.
+overlays/group11/09206/ovl_09206_scale.c	func_01B0A098	effect_camera_get_depth_scale	Returns 1024.0f / MsCameraGetScrDpt() projection scale factor.
+overlays/group11/09427/ovl_09427_53f0.c	ovl_09427_53f0	effect_camera_get_track	Returns pointer to EffectCamera track[0] (+0x70) when sel==0 or track[1] (+0xB0) otherwise.
+overlays/group11/09427/ovl_09427_53f0.c	ovl_09427_5400	effect_camera_track_step	Dispatches EffectTrack stepping by mode 1..6 (lerp, vel, table, table_eased, orbit, orbit_eased).
+overlays/group11/09206/ovl_09206_a148.c	func_01B0A148	effect_camera_track_step_lerp	Steps EffectTrack mode 1 via sceVu0InterVectorXYZ and clamps to target endpoint on completion.
+overlays/group11/09206/ovl_09206_a148.c	func_01B0A198	effect_camera_track_step_vel	Steps EffectTrack mode 2 by adding acceleration into velocity and adding velocity into dst via VU0.
+overlays/group11/09206/ovl_09206_track3.c	func_01B0A1D8	effect_camera_track_step_table	Steps EffectTrack mode 3 by sampling a 3-float keyframe table with float_table_sample_smooth.
+overlays/group11/09206/ovl_09206_track.c	func_01B0A2B0	effect_camera_track_step_table_eased	Steps EffectTrack mode 4 by easing pos via curve_blend_5pt before sampling a 3-float keyframe table.
+overlays/group11/09206/ovl_09206_a3b0.c	func_01B0A3B0	effect_camera_track_step_orbit	Steps EffectTrack mode 5 by sampling (pitch, yaw, dist), rotating (0,0,dist) via mtx_rot_zxy, and adding tr->ref.
+overlays/group11/09206/ovl_09206_a3b0.c	func_01B0A4E0	effect_camera_track_step_orbit_eased	Steps EffectTrack mode 6 by easing pos via curve_blend_5pt before computing spherical orbit around tr->ref.
+overlays/group11/09206/ovl_09206_rampstep.c	func_01B0A638	effect_camera_roll_step	Dispatches EffectRamp (roll) mode 1 (lerp) and mode 2 (angle table).
+overlays/group11/09206/ovl_09206_ramp.c	func_01B0A670	effect_camera_roll_step_lerp	Steps roll EffectRamp mode 1 by linearly interpolating unwrapped angle and wrapping into [-PI, PI].
+overlays/group11/09206/ovl_09206_ramp.c	func_01B0A728	effect_camera_roll_step_table	Steps roll EffectRamp mode 2 by sampling an angle table with angle_table_sample_smooth.
+overlays/group11/09206/ovl_09206_ptstep.c	func_01B0A7A8	effect_camera_depth_step	Dispatches screen-depth EffectRamp mode 1 to effect_camera_depth_step_table.
+overlays/group11/09427/ovl_09427_5af0.c	ovl_09427_5af0	effect_camera_depth_step_table	Steps screen-depth EffectRamp mode 1 by sampling a float table with float_table_sample_smooth.
+overlays/group11/09206/ovl_09206_a850.c	func_01B0A850	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (via effect_camera_shake.inc.c).
+overlays/group11/09478/ovl_09478_01b0e5c0.c	ovl_09478_01b0e5c0	effect_camera_shake_apply	Applies summed op_random jitter offsets to EffectCamera ref1 and ref0 (same effect_camera_shake.inc.c body).

@@ -120,7 +120,7 @@ extern void func_01B08CD8(void *, s32);
 extern void shape_draw_work_reset(void);
 extern s32 func_01B087E8(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-extern void func_01B06DE8(void);
+extern void effect_camera_update_all(void);
 extern void effect_task_free(void *);
 extern s32 particle_mgr_update(void *, void *);
 extern void effect_target_get_pos(s32, void *, s32);
@@ -129,12 +129,12 @@ extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_visible_appear(s32, s32);
 extern void effect_target_set_visible(s32, s32);
-extern void func_01B06C70(s32);
-extern EffectCamera *func_01B06FA0(s32);
+extern void effect_camera_init(s32);
+extern EffectCamera *effect_camera_get_slot(s32);
 extern void *effect_target_get_handle(s32);
 extern void effect_chr_dispose_with_mgrp(s32);
 extern void effect_set_map_render(s32);
-extern void func_01B06DB0(void);
+extern void effect_camera_free(void);
 extern void *effect_chr_alloc_with_mgrp(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void mtx_scale_xyz(void *, float);
@@ -241,7 +241,7 @@ void ovl_09646_14c8(P8Task *a0)
         effect_motion_seq_update(&D_01B09840);
         effect_motion_seq_update(&D_01B09860);
         effect_motion_seq_update(&D_01B09880);
-        func_01B06DE8();
+        effect_camera_update_all();
     } else {
         w->w230C = 1;
         ovl_09646_18d8();
@@ -319,8 +319,8 @@ void ovl_09646_1868(void)
     Work9646 *w = D_01B098A0;
     EffectCamera *m;
 
-    func_01B06C70(0);
-    m = func_01B06FA0(0);
+    effect_camera_init(0);
+    m = effect_camera_get_slot(0);
     m->useTransform = 1;
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixY(m, m, w->f22F0);
@@ -336,7 +336,7 @@ void ovl_09646_18d8(void)
     effect_chr_dispose_with_mgrp(0x301B);
     effect_chr_dispose_with_mgrp(0x301C);
     effect_set_map_render(1);
-    func_01B06DB0();
+    effect_camera_free();
 }
 
 void ovl_09646_1940(void)

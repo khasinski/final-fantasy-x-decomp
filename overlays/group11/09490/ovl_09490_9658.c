@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_01B08FC0(void);
+extern void effect_camera_update_all(void);
 
 void func_01B09658(void) {
-    func_01B08FC0();
+    effect_camera_update_all();
 }

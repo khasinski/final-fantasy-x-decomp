@@ -12,7 +12,7 @@ void ovl_09478_01b06998(void)
     Scene9478 *base = g_state_ptr;
     P8PObj *p1 = &base->scene.particles.objects[8];
     ScreenProjection *p2;
-    float s = g_fn_67d0() * 0.0022f;
+    float s = effect_camera_get_depth_scale() * 0.0022f;
 
     particle_mgr_start(g_sym_1a8, p1, 8, 0, 0, 0, s);
     p1->mode = 2;

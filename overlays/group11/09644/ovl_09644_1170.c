@@ -35,7 +35,7 @@ extern Ovl09644Work *D_01B08A90;
 extern void func_01B01478(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern void shape_draw_work_reset(void);
-extern void func_01B062D0(void);
+extern void effect_camera_update_all(void);
 extern int func_01B07CD0(EffectScript *);
 
 void ovl_09644_1170(void *s2)
@@ -70,7 +70,7 @@ void ovl_09644_1170(void *s2)
         }
         effect_motion_seq_update(&D_01B08A50);
         effect_motion_seq_update(&D_01B08A70);
-        func_01B062D0();
+        effect_camera_update_all();
     } else {
         s1->wEDC = 1;
         func_01B01478();

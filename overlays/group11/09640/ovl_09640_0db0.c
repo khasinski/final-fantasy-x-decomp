@@ -65,9 +65,9 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int particle_mgr_update(P8PppMgr *, void *);
 extern void vec3_add_rotated_offset(Vec4 *, Vec4 *, Vec4 *);
 extern void shape_draw_work_reset(void);
-extern void func_01B05B20(int);
-extern void func_01B05C98(void);
-extern EffectCamera *func_01B05E50(int);
+extern void effect_camera_init(int);
+extern void effect_camera_update_all(void);
+extern EffectCamera *effect_camera_get_slot(int);
 extern void func_01B07678(EffectScript *, EffectScriptWord *);
 extern int func_01B07698(EffectScript *);
 extern void func_01B07DB8(void *, int);
@@ -117,7 +117,7 @@ void ovl_09640_0ee0(P8Task *a0)
         VEC_COPY(&s1->v400, &s1->v440);
         effect_motion_seq_update(&D_01B08900);
         effect_motion_seq_update(&D_01B08920);
-        func_01B05C98();
+        effect_camera_update_all();
     } else {
         s1->w74C = 1;
         func_01B011F0();
@@ -206,8 +206,8 @@ void ovl_09640_1180(void)
     Work09640_09640_0db0 *s1 = D_01B08940;
     EffectCamera *s0;
 
-    func_01B05B20(0);
-    s0 = func_01B05E50(0);
+    effect_camera_init(0);
+    s0 = effect_camera_get_slot(0);
     s0->useTransform = 1;
     sceVu0UnitMatrix(s0);
     sceVu0RotMatrixY(s0, s0, s1->f740);

@@ -103,8 +103,8 @@
     "discovered_code_bytes": 112,
     "syms": {
       "D_01B09148": "0x01B09148",
-      "func_01B06430": "0x01B06430",
-      "func_01B06760": "0x01B06760"
+      "effect_camera_init": "0x01B06430",
+      "effect_camera_get_slot": "0x01B06760"
     }
   },
   {
@@ -128,7 +128,7 @@
       "effect_target_set_org_mtx": "0x01B03348",
       "effect_chr_dispose_with_mgrp": "0x01B03720",
       "effect_motion_seq_end": "0x01B03E18",
-      "func_01B06570": "0x01B06570"
+      "effect_camera_free": "0x01B06570"
     }
   },
   {
@@ -268,7 +268,7 @@
       "effect_motion_seq_update": "0x01B03B78",
       "effect_task_free": "0x01B04718",
       "shape_draw_work_reset": "0x01B05D80",
-      "func_01B065A8": "0x01B065A8",
+      "effect_camera_update_all": "0x01B065A8",
       "func_01B07FA8": "0x01B07FA8"
     }
   },

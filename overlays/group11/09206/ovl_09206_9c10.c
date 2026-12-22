@@ -3,7 +3,7 @@
 
 EffectTrack *func_01B0A0D0(EffectCamera *a0, s32 a1);
 
-void func_01B09C10(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
+void effect_camera_track_set_lerp(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
 {
     EffectTrack *p = func_01B0A0D0(a0, a1);
 
@@ -16,7 +16,7 @@ void func_01B09C10(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
     p->step = 1.0f / (float)t0;
 }
 
-void func_01B09C98(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
+void effect_camera_track_set_vel(EffectCamera *a0, s32 a1, void *a2, void *a3, s32 t0)
 {
     EffectTrack *p = func_01B0A0D0(a0, a1);
     float z;

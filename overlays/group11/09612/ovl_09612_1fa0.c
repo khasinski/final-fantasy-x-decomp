@@ -12,16 +12,16 @@ static inline void copy_vec(void *src, void *dst)
 
 extern PartScene9612 *D_01B0A568;
 
-extern void func_01B076E8(int);
-extern EffectCamera *func_01B07A18(int);
+extern void effect_camera_init(int);
+extern EffectCamera *effect_camera_get_slot(int);
 
 void func_01B01FA0(void)
 {
     PartScene9612 *s = D_01B0A568;
     EffectCamera *p;
 
-    func_01B076E8(0);
-    p = func_01B07A18(0);
+    effect_camera_init(0);
+    p = effect_camera_get_slot(0);
     p->useTransform = 1;
     sceVu0UnitMatrix(p);
     sceVu0RotMatrixY(p, p, s->f1800);

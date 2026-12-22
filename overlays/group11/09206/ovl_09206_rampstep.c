@@ -2,19 +2,19 @@
 
 /* Ramp step dispatch (family F9, TU rank 260, file09206). */
 
-void func_01B0A670(EffectRamp *r, float *out);
-void func_01B0A728(EffectRamp *r, float *out);
+void effect_camera_roll_step_lerp(EffectRamp *r, float *out);
+void effect_camera_roll_step_table(EffectRamp *r, float *out);
 
-void func_01B0A638(EffectRamp *r, float *out)
+void effect_camera_roll_step(EffectRamp *r, float *out)
 {
     switch (r->type) {
     case 0:
         break;
     case 1:
-        func_01B0A670(r, out);
+        effect_camera_roll_step_lerp(r, out);
         break;
     case 2:
-        func_01B0A728(r, out);
+        effect_camera_roll_step_table(r, out);
         break;
     }
 }

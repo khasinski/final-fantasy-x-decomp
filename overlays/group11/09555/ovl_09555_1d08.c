@@ -110,7 +110,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void mtx_scale_xyz(void *, float);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void func_01B07BA8(void *, void *, void *);
-extern void func_01B080F8(void);
+extern void effect_camera_free(void);
 extern AnimatedParticleSlot *func_01B0A0B8(void);
 
 void func_01B01FD0(void);
@@ -128,7 +128,7 @@ void func_01B01D08(void)
     effect_chr_dispose_with_mgrp(0x301B);
     effect_chr_dispose_with_mgrp(0x301C);
     effect_set_map_render(1);
-    func_01B080F8();
+    effect_camera_free();
 }
 
 void func_01B01D70(void)

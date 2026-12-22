@@ -14,7 +14,7 @@ typedef struct {
 
 extern float float_table_sample_smooth(float *keys, int count, int stride, float t);
 
-void ovl_09427_5af0(FloatTrack *tr, float *out)
+void effect_camera_depth_step_table(FloatTrack *tr, float *out)
 {
     float *keys = tr->keys;
     if (--tr->remain != 0) {

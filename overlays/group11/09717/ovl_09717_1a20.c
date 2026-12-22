@@ -129,7 +129,7 @@ extern void effect_target_get_bone_pos(int, int, int, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern void effect_copy_screen_camera_mtx(void *, void *);
-extern float func_01B074A0(void);
+extern float effect_camera_get_depth_scale(void);
 extern void func_01B08938(void *, int);
 extern void func_01B08BB0(ParticleShake *, int);
 extern void func_01B093E0(void *, int);
@@ -267,7 +267,7 @@ void ovl_09717_1e70(Ovl09717Obj *obj)
     v[3] = 1.0f;
     sceVu0ApplyMatrix(obj->pos, obj->m80, v);
     obj->pos[3] = 1.0f;
-    f = func_01B074A0() * 0.01f;
+    f = effect_camera_get_depth_scale() * 0.01f;
     obj->f6C = f;
     obj->f68 = f;
     obj->f64 = f;

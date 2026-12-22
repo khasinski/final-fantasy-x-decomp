@@ -113,7 +113,7 @@
       "effect_copy_screen_camera_mtx": "0x01B02758",
       "particle_mgr_start": "0x01B039A8",
       "particle_mgr_free_all": "0x01B03E78",
-      "fn_ovl_5510": "0x01B05510",
+      "effect_camera_get_depth_scale": "0x01B05510",
       "g_ovl_ctx": "0x01B06A60",
       "g_ovl_mgr": "0x01B06A20",
       "g_ovl_w6a14": "0x01B06A14",

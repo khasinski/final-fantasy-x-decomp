@@ -29,7 +29,7 @@ void func_01B01D28(void *a0) {
     if (r == 0) {
         MMI_COPY_VEC_A3(s->vec14E0, s->vec1500);
         effect_motion_seq_update(&D_01B0A548);
-        func_01B07860();
+        effect_camera_update_all();
     } else {
         s->finished = 1;
         func_01B02010();

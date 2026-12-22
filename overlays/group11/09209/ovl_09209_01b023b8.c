@@ -21,9 +21,9 @@ extern Ovl09209Work *D_01B0BD58;
 void effect_target_set_motion_speed(int a0, int a1);
 void effect_target_set_effect_level(int a0, int a1);
 void effect_target_set_shade_color(int a0, float f0, float f1, float f2, int a1);
-void func_01B09080(int a0);
-void func_01B091C0(void);
-EffectCamera *func_01B093B0(int a0);
+void effect_camera_init(int a0);
+void effect_camera_free(void);
+EffectCamera *effect_camera_get_slot(int a0);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -35,8 +35,8 @@ void func_01B023B8(void)
     Ovl09209Work *w = D_01B0BD58;
     EffectCamera *obj;
 
-    func_01B09080(0);
-    obj = func_01B093B0(0);
+    effect_camera_init(0);
+    obj = effect_camera_get_slot(0);
     obj->useTransform = 1;
     sceVu0UnitMatrix(obj->transform.m);
     sceVu0RotMatrixY(obj->transform.m, obj->transform.m, w->f6278);
@@ -52,5 +52,5 @@ void func_01B02428(void)
         effect_target_set_shade_color(i, 1.0f, 1.0f, 1.0f, 1);
         effect_target_set_motion_speed(i, -1);
     }
-    func_01B091C0();
+    effect_camera_free();
 }

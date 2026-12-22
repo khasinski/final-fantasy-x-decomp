@@ -3,16 +3,16 @@
 #include "ovl_resident.h"
 #include "vu0.h"
 extern ParticleScene9351 *D_01B0E828;
-extern void func_01B0A550(int);
-extern ParticleMeshTransform *func_01B0A880(int);
+extern void effect_camera_init(int);
+extern ParticleMeshTransform *effect_camera_get_slot(int);
 
 void func_01B022D0(void)
 {
     ParticleScene9351 *scene = D_01B0E828;
     ParticleMeshTransform *obj;
 
-    func_01B0A550(0);
-    obj = func_01B0A880(0);
+    effect_camera_init(0);
+    obj = effect_camera_get_slot(0);
     obj->active = 1;
     sceVu0UnitMatrix(obj->matrix);
     sceVu0RotMatrixY(obj->matrix, obj->matrix, scene->heading);

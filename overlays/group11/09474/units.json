@@ -100,8 +100,8 @@
     "functions": 1,
     "syms": {
       "D_01B0A480": "0x01B0A480",
-      "func_01B07B08": "0x01B07B08",
-      "func_01B07E38": "0x01B07E38"
+      "effect_camera_init": "0x01B07B08",
+      "effect_camera_get_slot": "0x01B07E38"
     }
   },
   {
@@ -225,7 +225,7 @@
       "effect_chr_dispose_with_mgrp": "0x01B04DF8",
       "effect_motion_seq_end": "0x01B054F0",
       "particle_mgr_free_all": "0x01B065A0",
-      "func_01B07C48": "0x01B07C48"
+      "effect_camera_free": "0x01B07C48"
     }
   },
   {
@@ -282,7 +282,7 @@
       "effect_motion_seq_update": "0x01B05250",
       "effect_task_free": "0x01B05DF0",
       "shape_draw_work_reset": "0x01B07458",
-      "func_01B07C80": "0x01B07C80",
+      "effect_camera_update_all": "0x01B07C80",
       "func_01B09680": "0x01B09680"
     }
   },

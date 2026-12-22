@@ -1,7 +1,7 @@
 #include "effect_script.h"
 
 #define CAMERA_RANDOM fn_002b3db0
-#define CAMERA_SHAKE ovl_09478_01b0e5c0
+#define CAMERA_SHAKE effect_camera_shake_apply
 #include "effect_camera_shake.inc.c"
 
 EffectScriptWord *ovl_09478_01b0e6a0(EffectScript *a0, EffectScriptWord *a1) {

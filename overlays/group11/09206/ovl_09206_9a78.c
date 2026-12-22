@@ -4,28 +4,28 @@
 #include "ovl_resident.h"
 extern int D_01B115A4;
 
-void func_01B0A0E0(EffectTrack *a0, EffectVec *a1);
-void func_01B0A638(EffectRamp *a0, float *a1);
-void func_01B0A7A8(EffectRamp *a0, float *a1);
-void func_01B0A850(EffectCamera *a0);
+void effect_camera_track_step(EffectTrack *a0, EffectVec *a1);
+void effect_camera_roll_step(EffectRamp *a0, float *a1);
+void effect_camera_depth_step(EffectRamp *a0, float *a1);
+void effect_camera_shake_apply(EffectCamera *a0);
 void MsCameraSetRect(int cam, s32 a1, EffectVec *a2);
 void MsCameraSetRoll(int cam, float f0);
 
-void func_01B09A78(EffectCamera *a0)
+void effect_camera_update(EffectCamera *a0)
 {
     EffectVec v0;
     EffectVec v1;
 
-    func_01B0A0E0(&a0->track[1], &a0->ref0);
-    func_01B0A0E0(&a0->track[0], &a0->ref1);
-    func_01B0A638(&a0->ramp[0], &a0->roll);
-    func_01B0A7A8(&a0->ramp[1], &a0->screenDepth);
+    effect_camera_track_step(&a0->track[1], &a0->ref0);
+    effect_camera_track_step(&a0->track[0], &a0->ref1);
+    effect_camera_roll_step(&a0->ramp[0], &a0->roll);
+    effect_camera_depth_step(&a0->ramp[1], &a0->screenDepth);
 
     switch (a0->shakeMode) {
     case 0:
         break;
     case 1:
-        func_01B0A850(a0);
+        effect_camera_shake_apply(a0);
         break;
     }
 

@@ -15,7 +15,7 @@ extern s32 D_01B0C0B4;
 extern void shape_draw_work_reset(void);
 extern s32 func_01B0AC78(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
-extern void func_01B09278(void);
+extern void effect_camera_update_all(void);
 extern void func_01B0B2D0(P8Fade *, s32, s32, float, float);
 extern void func_01B03908(void);
 extern void effect_task_free(void *);
@@ -35,7 +35,7 @@ void func_01B034A0(void *s2) {
         effect_motion_seq_update(&D_01B0C050);
         effect_motion_seq_update(&D_01B0C070);
         effect_motion_seq_update(&D_01B0C090);
-        func_01B09278();
+        effect_camera_update_all();
     } else {
         func_01B0B2D0(&s1->fades[1], 1, 0, 0.5f, 1.0f);
         s1->finished = 1;

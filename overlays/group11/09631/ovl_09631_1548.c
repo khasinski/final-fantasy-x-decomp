@@ -48,7 +48,7 @@ void shape_draw_work_reset(void);
 int func_01B09818(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
 void func_01B019D8(void *a0);
-void func_01B07E18(void);
+void effect_camera_update_all(void);
 void func_01B01940(void);
 void effect_task_free(void *a0);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
@@ -60,14 +60,14 @@ void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 void effect_target_set_visible_appear(int a0, int a1);
 void effect_target_set_visible(int a0, int a1);
 void func_01B019A8(void *a0, int a1);
-void func_01B07CA0(int a0);
-EffectCamera *func_01B07FD0(int a0);
+void effect_camera_init(int a0);
+EffectCamera *effect_camera_get_slot(int a0);
 void sceVu0UnitMatrix(void *a0);
 void sceVu0RotMatrixY(void *a0, void *a1, float a2);
 void effect_target_set_draw_en_effect(int a0, int a1);
 void effect_target_set_shadow(int a0, int a1);
 void effect_target_set_transparent(int a0, int a1, float a2);
-void func_01B07DE0(void);
+void effect_camera_free(void);
 void effect_target_bindeff_on(int a0);
 void effect_set_map_render(int a0);
 
@@ -117,7 +117,7 @@ void func_01B01698(void *a0)
         copy_vec4(s1 + 0x9B0, s1 + 0xA50);
         effect_motion_seq_update(&D_01B0A1C0);
         func_01B019D8(s1 + 0xE40);
-        func_01B07E18();
+        effect_camera_update_all();
     } else {
         *(int *)(s1 + 0x3158) = 1;
         func_01B01940();
@@ -179,8 +179,8 @@ void func_01B018D0(void)
     u8 *s1 = D_01B0A1E0;
     EffectCamera *s0;
 
-    func_01B07CA0(0);
-    s0 = func_01B07FD0(0);
+    effect_camera_init(0);
+    s0 = effect_camera_get_slot(0);
     s0->useTransform = 1;
     sceVu0UnitMatrix(s0);
     sceVu0RotMatrixY(s0, s0, *(float *)(s1 + 0x3148));
@@ -192,7 +192,7 @@ void func_01B01940(void)
     effect_target_set_draw_en_effect(-1, 0);
     effect_target_set_shadow(-1, -1);
     effect_target_set_transparent(-1, 1, 1.0f);
-    func_01B07DE0();
+    effect_camera_free();
     op_et_tex_load_triger(1);
     MsPauseChrEffectAll(1);
     effect_target_bindeff_on(-1);
