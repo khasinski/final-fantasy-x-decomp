@@ -234,11 +234,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         float t = s2->v50[1];
         if (t >= 1.0f) {
         set_v30:
-            __asm__ volatile("lqc2     $vf31, 0x0(%0)\n"
-                             "sqc2     $vf31, 0x0(%1)"
-                             :
-                             : "r"(s2->v30), "r"(s2->v20)
-                             : "memory");
+            VU0_COPY_VEC_VF31(s2->v20, s2->v30);
         } else {
             float *v40 = s2->v40;
             float *v50;

@@ -3,6 +3,7 @@
 
 #include "p8_motion.h"
 #include "effect_script.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     P8PObj parts[6];
@@ -38,8 +39,8 @@ extern TargetScene *D_01B09098;
 
 static __inline__ void copy_vec4_a3(void *dst, void *src)
 {
-    __asm__ volatile("lq $7, 0(%0)" : : "r"(src) : "$7", "memory");
-    __asm__ volatile("sq $7, 0(%0)" : : "r"(dst) : "memory");
+    MMI_COPY_LQ_A3_SRC(src);
+    MMI_COPY_SQ_A3(dst);
 }
 
 #endif

@@ -1,6 +1,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 extern u8 *D_01B102F0;
 extern struct { int unused; int count; } D_01B00EE8;
 
@@ -10,9 +11,7 @@ extern void vec3_add_rotated_offset(float *, void *, float *);
 
 /* Difference of world positions, preserving the first input's fourth lane. */
 #define DIFFERENCE(dst, left, right) \
-    __asm__ volatile ("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\t" \
-        "vsub.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
-        : : "r"(dst), "r"(left), "r"(right) : "memory")
+    OVL_SUB_XYZ(dst, left, right)
 
 void func_01B08448(void)
 {

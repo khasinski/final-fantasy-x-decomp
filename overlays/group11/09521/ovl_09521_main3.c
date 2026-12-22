@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
+#include "vu0_overlay.h"
 typedef struct PPool_09521_main3 {
     u8 data[0x70];
 } PPool_09521_main3;
@@ -26,15 +27,15 @@ void func_01B1A008(void)
     int i;
 
     i = 1000000;
-    do { i--; __asm__ volatile("nop"); } while (i != 0);
+    do { i--; MIPS_NOP(); } while (i != 0);
     i = 1000000;
-    do { i--; __asm__ volatile("nop"); } while (i != 0);
+    do { i--; MIPS_NOP(); } while (i != 0);
     i = 1000000;
-    do { i--; __asm__ volatile("nop"); } while (i != 0);
+    do { i--; MIPS_NOP(); } while (i != 0);
     i = 1000000;
-    do { i--; __asm__ volatile("nop"); } while (i != 0);
+    do { i--; MIPS_NOP(); } while (i != 0);
     i = 1000000;
-    do { i--; __asm__ volatile("nop"); } while (i != 0);
+    do { i--; MIPS_NOP(); } while (i != 0);
 }
 
 int func_01B1A0D8(void)

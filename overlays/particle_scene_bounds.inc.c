@@ -1,5 +1,6 @@
 #include "model_particle_scene.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern ParticleScene9607 *EFFECT;
 extern struct YiMesh1854D8 *BOUNDS_BUFFER;
@@ -58,14 +59,7 @@ void BUILD_BOUNDS(void)
         float *dst;
         dst = m0[3];
         /* DEBT(ORDER): Materialize the translation address before transferring the scale. */
-        __asm__ volatile("mfc1     %0, %1\n"
-                         "lqc2     $vf1, 0(%2)\n"
-                         "qmtc2    %0, $vf2\n"
-                         "vmulx.xyz $vf1, $vf1, $vf2x\n"
-                         "sqc2     $vf1, 0(%3)"
-                         : "=&r"(bits)
-                         : "f"(sc), "r"(v0), "r"(dst)
-                         : "memory");
+        OVL_SCALE_XYZ_F(dst, v0, sc, bits);
     }
 
     sceVu0InversMatrix(&m1[0][0], &m0[0][0]);

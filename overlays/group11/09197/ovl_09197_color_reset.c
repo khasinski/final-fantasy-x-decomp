@@ -9,6 +9,9 @@ extern void yiRenderDisable(int);
 /* DEBT(REG): Keep the packed-color destination in $3 across the instrumentation hook to avoid a spill. */
 register int *packedColorDestination __asm__("$3");
 
+/* A file-scope register has to come before the first function. */
+#include "vu0_overlay.h"
+
 void func_01B0C3D8(void **command)
 {
     int packed[4] __attribute__((aligned(16)));
@@ -17,7 +20,7 @@ void func_01B0C3D8(void **command)
     packedColorDestination = packed;
     func_002B37A8();
     /* DEBT(FAKE): Handwritten template uses nop to control the emitted instructions. */
-    __asm__ volatile("nop");
+    MIPS_NOP();
     /* Broadcast 128.0f to all four channels before converting to integers. */
     __asm__ volatile(
         "qmtc2 %1, $vf28\n\t"

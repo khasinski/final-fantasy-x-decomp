@@ -314,7 +314,7 @@
 #else
 #define RC_VEC3_SUB(d, a, b) vu0m_sub(d, a, b, 3)
 #define RC_VEC3_ADD(d, a, b) vu0m_add(d, a, b, 3)
-#define RC_VEC3_SCALE(d, a, f) vu0m_scale(d, a, f, 3)
+#define RC_VEC3_SCALE(d, a, f) vu0m_scale(d, a, VU0M_RAW(f), 3)
 #define RC_VEC4_SCALE_VF31(a, f) (vu0_regs.vf[31] = vu0m_scalev(vu0m_load(a), f, 4))
 #define RC_VEC4_COPY(d, a) vu0m_copy(d, a)
 #define RC_VEC4_FTOI4(d, a) vu0m_store_ftoi(d, a, 4)

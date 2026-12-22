@@ -3,6 +3,7 @@
  */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 extern int D_01B005B8[];
 extern u8 D_01B005C0[0x38];
@@ -20,8 +21,7 @@ extern s32 g_RcefMainCaster;
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
 #define VEC3_SCALEF(d, a, kf, tmp) \
-    __asm__ volatile("mfc1 %0, %3\n\tlqc2 $vf31, 0(%2)\n\tqmtc2 %0, $vf30\n\tvmulx.xyz $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%1)" \
-                     : "=&r"(tmp) : "r"(d), "r"(a), "f"(kf) : "memory")
+    OVL_VEC3_SCALE_F(d, a, kf, tmp)
 
 int func_001BB930_x(int a, int b, u32 *o0, u32 *o1, u32 *o2, u32 *o3, u32 *o4, u32 *o5) __asm__("MsGetDamageStatus");
 void rcefPlaySe(int se_id);

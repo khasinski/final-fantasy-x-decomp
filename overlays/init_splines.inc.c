@@ -1,5 +1,6 @@
 /* Initialize the sixteen cubic splines used by the fading particle effect. */
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef float Vec[4];
 typedef float Matrix[16];
@@ -42,11 +43,7 @@ extern void INIT_TRACK(void *, int, int, float, float);
 
 /* Scale xyz in place, preserving the homogeneous component. */
 #define SCALE_XYZ(control, factor)                                                                 \
-    __asm__ volatile("lqc2 $vf1,0(%0)\n\tqmtc2 %1,$vf2\n\tvmulx.xyz "                              \
-                     "$vf1,$vf1,$vf2x\n\tsqc2 $vf1,0(%0)"                                          \
-                     :                                                                             \
-                     : "r"(control), "r"(factor)                                                   \
-                     : "memory")
+    OVL_SCALE_XYZ_INPLACE(control, factor)
 
 static inline void copy_vec(float *dst, float *src) {
     MMI_COPY_VEC_A3(dst, src);

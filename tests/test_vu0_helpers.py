@@ -65,6 +65,36 @@ CASES.update({
              "KE_BMP_TRI_NEXT(a0, a1, a2, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2); a0 &= 0xC0; STOP_IF(a0); "
              "KE_BMP_TRI_FINISH(a0, a1, a2); a0 = 0;"),
 })
+# overlays/vu0_overlay.h
+CASES.update({
+    "OVL_SUB_XYZ": call("OVL_SUB_XYZ", "ppp"),
+    "OVL_SUB_XYZ_SRC_FIRST": call("OVL_SUB_XYZ_SRC_FIRST", "ppp"),
+    "OVL_SUB_XYZ_FROM": call("OVL_SUB_XYZ_FROM", "pp"),
+    "OVL_ADD_XYZ_DST_SECOND": call("OVL_ADD_XYZ_DST_SECOND", "ppp"),
+    "OVL_ADD_XYZ_NR": call("OVL_ADD_XYZ_NR", "ppp"),
+    "OVL_SUB_XYZW": call("OVL_SUB_XYZW", "ppp"),
+    "OVL_SUB_XYZW_DST_SECOND": call("OVL_SUB_XYZW_DST_SECOND", "ppp"),
+    "OVL_VEC3_ADD": call("OVL_VEC3_ADD", "ppp"),
+    "OVL_VEC3_ADD_SRC_FIRST": call("OVL_VEC3_ADD_SRC_FIRST", "ppp"),
+    "OVL_COPY_XYZ": call("OVL_COPY_XYZ", "pp"),
+    "OVL_SCALE_XYZ_INPLACE": call("OVL_SCALE_XYZ_INPLACE", "pf"),
+    "OVL_SCALE_XYZW_SRC_FIRST": call("OVL_SCALE_XYZW_SRC_FIRST", "ppf"),
+    "OVL_VEC4_SCALE": call("OVL_VEC4_SCALE", "ppf"),
+    "OVL_SCALE_XYZ_F": ("Xppf", "OVL_SCALE_XYZ_F(a1, a2, a3, a0);"),
+    "OVL_SCALE_XYZ_V1": call("OVL_SCALE_XYZ_V1", "ppf"),
+    "OVL_SCALE_XYZ_A3": call("OVL_SCALE_XYZ_A3", "ppf"),
+    "OVL_VEC3_SCALE_F": ("Xppf", "OVL_VEC3_SCALE_F(a1, a2, a3, a0);"),
+    "OVL_VEC3_SCALE_INPLACE_F": ("Xpf", "OVL_VEC3_SCALE_INPLACE_F(a1, a2, a0);"),
+    "OVL_VEC3_SCALE_INPLACE_NR": call("OVL_VEC3_SCALE_INPLACE_NR", "pf"),
+    "OVL_VEC3_SCALE_L": call("OVL_VEC3_SCALE_L", "ppf"),
+    "OVL_SCALE_XYZ_VF9": ("Xpf", "OVL_SCALE_XYZ_VF9(a1, a2, a0);"),
+    "OVL_SCALE_ROW": call("OVL_SCALE_ROW", "pf"),
+    "OVL_DIV_XYZ": call("OVL_DIV_XYZ", "ppf"),
+    "OVL_DIV_XYZ_INPLACE": call("OVL_DIV_XYZ_INPLACE", "pf"),
+    "OVL_DIV_XYZ_F": ("Xppf", "OVL_DIV_XYZ_F(a1, a2, a3, a0);"),
+    "OVL_VEC3_SUB": call("OVL_VEC3_SUB", "ppp"),
+})
+# overlays end
 # helpers of the rc, yi and platform files
 CASES.update({n: call(n, k) for k, names in {
     "p": "libvu0_unit_matrix",
@@ -968,7 +998,7 @@ class Vu0Helpers(unittest.TestCase):
                '#include "ppp_refract_vu0.h"', '#include "ffx/rc_vu0.h"', '#include "ffx/yi_vu0.h"', '#include "ffx/vu0_dev.h"',
                '#include "ffx/vu0_lib.h"', '#include "game/op/opp_vu0.h"', '#include "game/abm/abm_vu0.h"',
                '#include "ffx/gs_env.h"', '#include "ffx/dma_channel.h"', '#include "game/op/opu/opu_vu0.h"',
-               '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"',
+               '#include "game/op/opu/opu_mdc_break_vu0.h"', '#include "game/particle/ke_vu0.h"', '#include "op_vu0.h"', '#include "vu0_overlay.h"',
                "typedef struct TexGroup { u64 tag, tex0; } TexGroup;", "#if VU0_ASM", "#define LOAD_WORD MIPS_ASM_LW",
                "#define STATUS(p) p", "#define SLOT(p) p", "#define T_SEL(a, c) a", "#define T_RAW(d, s) d = s",
                '#define T_LOAD(n, p) __asm__ volatile("lqc2 $vf" #n ", 0(%0)" : : "r"(p))',
@@ -998,7 +1028,7 @@ class Vu0Helpers(unittest.TestCase):
         c = os.path.join(cls.tmp, "t.c")
         open(c, "w").write("\n".join(src))
         flags = ["-std=gnu89", "-w", "-O1", "-ffp-contract=off", "-fsigned-char", "-I" + ROOT + "/include", "-I" + ROOT + "/src", "-I" + os.path.join(ROOT, PPP),
-                 "-I" + ROOT + "/src/game/op"]
+                 "-I" + ROOT + "/src/game/op", "-I" + ROOT + "/overlays"]
         lib = os.path.join(cls.tmp, "t.so")
         subprocess.run(["clang", *flags, "-shared", "-fPIC", c, "-o", lib], check=True)
         cls.lib = ctypes.CDLL(lib)

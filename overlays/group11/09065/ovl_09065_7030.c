@@ -36,11 +36,7 @@ void opus_dissolve_sparks_init(Ovl7030Pool *pool, u32 count)
     pool->cursor = 0;
     it = pool->items;
     for (i = 0; i < pool->count; i++, it++) {
-        __asm__ volatile("sq       $0, 0(%0)\n"
-                         "sq       $0, 16(%0)"
-                         :
-                         : "r"(it)
-                         : "memory");
+        MMI_ZERO_32(it);
         it->v.s.h0C = 32;
         it->col.rgba = 0x80008080;
         it->col.b[2] = op_irandom(64) + 64;

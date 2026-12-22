@@ -17,10 +17,7 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 /* Add the acceleration to xyz while preserving the original w component. */
 #define ADD_ACCELERATION(velocity, accel) \
-    __asm__ volatile ("lqc2 $vf1, 0(%0)\n\t" \
-                      "lqc2 $vf2, 0(%1)\n\t" \
-                      "vadd.xyz $vf1, $vf1, $vf2\n\t" \
-                      "sqc2 $vf1, 0(%0)" : : "r"(velocity), "r"(accel) : "memory")
+    VU0_ADD_XYZ_INPLACE(velocity, accel)
 
 void func_01B02848(Motion_09348 *motion, Model_09348 *model, int rotation[3])
 {

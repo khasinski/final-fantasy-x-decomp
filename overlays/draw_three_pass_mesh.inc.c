@@ -5,6 +5,7 @@
  * The including file defines DRAW_THREE_PASS_MESH, GET_VIEW, EFFECT, TEXTURES and MESH_EFFECT_TYPE. */
 #include "vu0.h"
 #include "three_pass_mesh_state.h"
+#include "vu0_overlay.h"
 
 typedef float Vec[4] __attribute__((aligned(16)));
 typedef Vec Matrix[4];
@@ -66,8 +67,7 @@ static inline void transform(Vec out, Matrix m, Vec in, int project)
 /* STQ: the texture coordinates divided by the clip w; returns the next quadword. */
 static inline Qword *stq(Qword *out, Vec st, float w)
 {
-    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tqmtc2 %2, $vf2\n\tvdiv Q,$vf0w,$vf2x\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q\n\tsqc2 $vf1, 0(%0)"
-                     : : "r"(out), "r"(st), "r"(w) : "memory");
+    OVL_DIV_XYZ(out, st, w);
     return out + 1;
 }
 

@@ -744,8 +744,8 @@ again:
         for (i = 0; i < D_01B007C0; i++) {
             if (MsEffectGetTargetFlag(D_01B007C8[i])) {
                 { register u8 *sp_r __asm__("$29"); MsGetChrBtlPos(D_01B007C8[i], (float *)(sp_r + 16)); }
-                OVL_VEC3_OP("vsub", p->center.position, p->center.position, p->center.origin);
-                { float *sm = a.center.sum; OVL_VEC3_OP("vadd", sm, sm, p->center.position); }
+                OVL_VEC3_SUB(p->center.position, p->center.position, p->center.origin);
+                { float *sm = a.center.sum; OVL_VEC3_ADD(sm, sm, p->center.position); }
                 count++;
             }
         }
@@ -755,7 +755,7 @@ again:
         { register float inv_v0 __asm__("$2") = inverse; VU0_QMTC2(30, inv_v0); }
         __asm__ volatile("vmulx.xyz $vf29, $vf31, $vf30x");
         __asm__ volatile("sqc2 $vf29, 0(%0)" : : "r"(p->center.position) : "memory");
-        { float *orig_p = p->center.origin; OVL_VEC3_OP("vadd", center, orig_p, p->center.position); }
+        { float *orig_p = p->center.origin; OVL_VEC3_ADD(center, orig_p, p->center.position); }
         center[3] = 1.0f;
         sceVu0SubVector(center, center, w->bodyTransform.matrix[3]);
         w->center[3] = 1.0f;

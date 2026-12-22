@@ -72,8 +72,8 @@ void func_01B100E8(CenterCommand *cmd)
                 buffers.query.target = entry->targets;
             }
             func_01B13A60(&frame->query);
-            OVL_VEC3_OP("vsub", buffers.position, buffers.position, buffers.origin);
-            OVL_VEC3_OP("vadd", buffers.sum, buffers.sum, buffers.position);
+            OVL_VEC3_SUB(buffers.position, buffers.position, buffers.origin);
+            OVL_VEC3_ADD(buffers.sum, buffers.sum, buffers.position);
         }
         inverseCount = 1.0f / group->count;
         __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(buffers.sum) : "memory");
@@ -82,7 +82,7 @@ void func_01B100E8(CenterCommand *cmd)
         __asm__ volatile("vmulx.xyz $vf29, $vf31, $vf30x");
         __asm__ volatile("sqc2 $vf29, 0(%0)" : : "r"(buffers.position) : "memory");
         result = command->result;
-        OVL_VEC3_OP("vadd", result, buffers.origin, buffers.position);
+        OVL_VEC3_ADD(result, buffers.origin, buffers.position);
     }
     result[3] = 1.0f;
 }

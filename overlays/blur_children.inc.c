@@ -221,10 +221,7 @@ void BLUR_DRAW(EgoIter *arg0) {
         float t = s2->fade.colorPhase;
         if (t >= 1.0f) {
         set_v30:
-            __asm__ volatile(
-                "lqc2 $vf31, 0x0(%0)\n\t"
-                "sqc2 $vf31, 0x0(%1)"
-                : : "r"(s2->fade.targetColor), "r"(s2->fade.currentColor) : "memory");
+            VU0_COPY_VEC_VF31(s2->fade.currentColor, s2->fade.targetColor);
         } else {
             __asm__ volatile(
                 "lqc2 $vf31, 0x0(%0)\n\t"

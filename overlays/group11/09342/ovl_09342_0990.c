@@ -7,6 +7,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
+#include "vu0_overlay.h"
 typedef struct {
     int pad00;
     int count;
@@ -182,14 +183,7 @@ void ovl_09342_0d50(void)
         float sc = 0.1f;
         dst = &m[12];
         /* DEBT(ORDER): Keep dst, sc live across this instruction boundary. */
-        __asm__ volatile("mfc1     %0, %1\n"
-                         "lqc2     $vf1, 0(%2)\n"
-                         "qmtc2    %0, $vf2\n"
-                         "vmulx.xyz $vf1, $vf1, $vf2x\n"
-                         "sqc2     $vf1, 0(%3)"
-                         : "=&r"(sv)
-                         : "f"(sc), "r"(pos), "r"(dst)
-                         : "memory");
+        OVL_SCALE_XYZ_F(dst, pos, sc, sv);
     }
 
     sceVu0InversMatrix(inv, m);

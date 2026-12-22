@@ -22,6 +22,6 @@ void animated_trail_init(AnimatedTrail *trail, ShapeAnimation *data, float *src)
         i++;
         cond = (i < 0x20);
         /* DEBT(FAKE): Explicit nop reproduces the original copy loop timing before the branch. */
-        __asm__ volatile("nop");
+        MIPS_NOP();
     } while (cond);
 }

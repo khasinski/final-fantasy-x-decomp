@@ -34,10 +34,7 @@ extern ShapeAnimation **GET_MATERIAL(void *, int);
 extern void INIT_MATERIAL(ShapePlayer *, ShapeAnimation *);
 static inline void add(float *d, const float *a, const float *b)
 {
-    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
-                     :
-                     : "r"(d), "r"(a), "r"(b)
-                     : "memory");
+    VU0_ADD_XYZ(d, a, b);
 }
 static inline float wrap(float f)
 {

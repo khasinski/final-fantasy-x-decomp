@@ -3,20 +3,18 @@
  */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
 #define VEC4_SCALE(d, a, ki) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tqmtc2.ni %2, $vf30\n\tvmulx.xyzw $vf31, $vf31, $vf30x\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(ki) : "memory")
+    OVL_VEC4_SCALE(d, a, ki)
 
 #define VEC4_SUB(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvsub.xyzw $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+    VU0_KE_SUB_XYZW(d, a, b)
 
 #define VEC4_ADD(d, a, b) \
-    __asm__ volatile("lqc2 $vf31, 0(%1)\n\tlqc2 $vf30, 0(%2)\n\tvadd.xyzw $vf31, $vf31, $vf30\n\tsqc2 $vf31, 0(%0)" \
-                     : : "r"(d), "r"(a), "r"(b) : "memory")
+    VU0_KE_ADD_XYZW(d, a, b)
 
 extern float D_01B01C50[4][4];
 extern float D_01B01C80[4];

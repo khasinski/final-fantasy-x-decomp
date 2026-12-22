@@ -1,4 +1,6 @@
 /* One function shared by containers 09563, 09711: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
+#include "vu0.h"
+
 void SHARED_FN(SceneCamera *s)
 {
     float eye[4] __attribute__((aligned(16)));

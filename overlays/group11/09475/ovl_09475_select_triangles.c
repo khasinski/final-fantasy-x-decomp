@@ -2,6 +2,7 @@
 #include "vu0.h"
 
 #include "triangle_selection.h"
+#include "vu0_overlay.h"
 
 extern float vec3_distance(float *, float *);
 extern void func_01B01938(float *, float *, float *, float *);
@@ -18,27 +19,15 @@ extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 /* Add xyz, retaining w from the first vector. */
 #define ADD_XYZ(out, a, b)                                                                         \
-    __asm__ volatile(                                                                              \
-        "lqc2 $vf1,0(%1)\n\tlqc2 $vf2,0(%2)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)"         \
-        :                                                                                          \
-        : "r"(out), "r"(a), "r"(b)                                                                 \
-        : "memory")
+    VU0_ADD_XYZ(out, a, b)
 
 /* Divide xyz by the scalar in the low word. */
 #define DIV_XYZ(p, k)                                                                              \
-    __asm__ volatile("lqc2 $vf1,0(%0)\n\tqmtc2 %1,$vf2\n\tvdiv "                                   \
-                     "Q,$vf0w,$vf2x\n\tvwaitq\n\tvmulq.xyz $vf1,$vf1,Q\n\tsqc2 $vf1,0(%0)"         \
-                     :                                                                             \
-                     : "r"(p), "r"(k)                                                              \
-                     : "memory")
+    OVL_DIV_XYZ_INPLACE(p, k)
 
 /* Multiply xyz by the scalar in the low word. */
 #define MUL_XYZ(p, k)                                                                              \
-    __asm__ volatile(                                                                              \
-        "lqc2 $vf1,0(%0)\n\tqmtc2 %1,$vf2\n\tvmulx.xyz $vf1,$vf1,$vf2x\n\tsqc2 $vf1,0(%0)"         \
-        :                                                                                          \
-        : "r"(p), "r"(k)                                                                           \
-        : "memory")
+    OVL_SCALE_XYZ_INPLACE(p, k)
 
 s32 func_01B01D80(Hit *out, float *reference, float *low, float *high, Vec *projected, float radius,
                   int trim_height, int filter_angles, int cull) {

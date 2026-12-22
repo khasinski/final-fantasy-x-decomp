@@ -1,6 +1,7 @@
 /* Scene update shared by overlays 09196 and 09577: the ribbon battle scene state machine. Each update
  * advances both clocks and the frame once. Sibling of overlays/group11/09086 func_01B06C38. */
 #include "common.h"
+#include "vu0_overlay.h"
 
 typedef struct {
     float f[4];
@@ -311,8 +312,7 @@ static __inline__ void call_stopEmitter(void *a)
 
 /* Tier 1.5: dst.xyz = src.xyz through vf1/vf2, dst.w kept. */
 #define VU0_RIBBON_COPY_XYZ(dst, src) \
-    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvmove.xyz $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" \
-        : : "r"(dst), "r"(src) : "memory")
+    OVL_COPY_XYZ(dst, src)
 
 void UPDATE_SCENE(Args *arg)
 {

@@ -4,6 +4,7 @@
 
 #include "ovl_resident.h"
 #include "p6_overlay.h"
+#include "vu0_overlay.h"
 extern HeapMgr *g_PppCurrentHeapMgr;
 extern float g_pppWorldMatrix[16];
 extern float g_pppWorldViewMatrix[16];
@@ -76,15 +77,7 @@ void ovl_09468_2728(void *node, void *unused)
         Ovl9468Owner *w50 = o->owner;
         float f = w50->f13C;
         int bits;
-        __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                         "lqc2     $vf29, 0(%1)\n"
-                         "mfc1     %0, %2\n"
-                         "qmtc2    %0, $vf30\n"
-                         "vmulx.xyz $vf29xyz, $vf31xyz, $vf30x\n"
-                         "sqc2     $vf29, 0(%1)"
-                         : "=&r"(bits)
-                         : "r"(scale), "f"(f)
-                         : "memory");
+        OVL_VEC3_SCALE_INPLACE_F(scale, f, bits);
         sceVu0MulVector(scale, scale, w50->vec130);
     }
     scale[3] = 1.0f;

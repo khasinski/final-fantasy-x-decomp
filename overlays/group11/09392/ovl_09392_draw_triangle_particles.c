@@ -54,8 +54,7 @@ static inline void add_angle(float *dst, float d) {
 }
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 static inline void add_xyz(float *d, float *a, float *b) {
-    __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1, 0(%0)"
-                     : : "r"(d), "r"(a), "r"(b) : "memory");
+    VU0_ADD_XYZ(d, a, b);
 }
 /* DEBT(REG): retail packs the vertex through a3..t2 in one block. */
 static inline void load_vertex(Vertex *v) {

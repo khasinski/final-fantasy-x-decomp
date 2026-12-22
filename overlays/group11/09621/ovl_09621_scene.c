@@ -533,9 +533,9 @@ again:
                     /* DEBT(FAKE): In this EE frame v starts at sp and a.v[0] follows
                      * at sp+16. The call computes its address independently of p. */
                     MsGetChrBtlPos(D_01B007C8[i], (float *)(stack + sizeof(Vec)));
-                    OVL_VEC3_OP("vsub", p->v[0], p->v[0], p->v[2]);
+                    OVL_VEC3_SUB(p->v[0], p->v[0], p->v[2]);
                     sum = a.v[1];
-                    OVL_VEC3_OP("vadd", sum, sum, p->v[0]);
+                    OVL_VEC3_ADD(sum, sum, p->v[0]);
                     count++;
                 }
                 limit = D_01B007C0;
@@ -552,7 +552,7 @@ again:
         VU0_OP("vmulx.xyz $vf29, $vf31, $vf30x");
         VU0_SQC2(29, 0, p->v[0]);
         dst = center;
-        OVL_VEC3_OP("vadd", dst, base, p->v[0]);
+        OVL_VEC3_ADD(dst, base, p->v[0]);
         dst[3] = 1.0f;
         sceVu0SubVector(w->target, v, start);
         w->position = 0.0f;

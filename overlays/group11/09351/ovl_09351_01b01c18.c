@@ -2,6 +2,7 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 extern ParticleScene9351 *D_01B0E828;
 extern struct YiMesh1854D8 *D_01B0E82C;
 extern void vec3_add_rotated_offset(float *, float *, float *);
@@ -56,14 +57,7 @@ void ovl_09351_01b01c18(void)
         float sc = 0.100000001f;
         dst = m0[3];
         /* DEBT(ORDER): Materialize the translation address before moving the scale into the VU. */
-        __asm__ volatile("mfc1     %0, %1\n"
-                         "lqc2     $vf1, 0(%2)\n"
-                         "qmtc2    %0, $vf2\n"
-                         "vmulx.xyz $vf1, $vf1, $vf2x\n"
-                         "sqc2     $vf1, 0(%3)"
-                         : "=&r"(bits)
-                         : "f"(sc), "r"(v0), "r"(dst)
-                         : "memory");
+        OVL_SCALE_XYZ_F(dst, v0, sc, bits);
     }
 
     sceVu0InversMatrix(&m1[0][0], &m0[0][0]);

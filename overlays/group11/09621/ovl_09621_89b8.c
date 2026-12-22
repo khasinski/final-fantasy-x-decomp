@@ -901,9 +901,9 @@ again:
                         float *pv1;
                         MsGetChrBtlPos(*ptr, a.center.position);
                         pv0 = a.center.position;
-                        OVL_VEC3_OP("vsub", pv0, pv0, origin);
+                        OVL_VEC3_SUB(pv0, pv0, origin);
                         pv1 = pv0;
-                        OVL_VEC3_OP("vadd", sum, sum, pv1);
+                        OVL_VEC3_ADD(sum, sum, pv1);
                         n++;
                     }
                 }
@@ -948,7 +948,7 @@ again:
                 pos_v0 = r2_4_1.p;
                 /* DEBT(ORDER): Keep pos_v0 live at this point. */
                 __asm__("" : "+r"(r_5_1), "+r"(pos_v0));
-                OVL_VEC3_OP("vadd", r_5_1.p, origin, pos_v0);
+                OVL_VEC3_ADD(r_5_1.p, origin, pos_v0);
                 f25 = 0.7f / 25.0f;
                 /* DEBT(ORDER): Keep memory accesses on their original side of register setup. */
                 __asm__("");

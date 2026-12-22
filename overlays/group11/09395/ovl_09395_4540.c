@@ -1,4 +1,5 @@
 #include "animated_particle.h"
+#include "vu0_overlay.h"
 
 void func_01B04540(AnimatedParticlePool *pool, float *matrix, float gravity, float drag)
 {
@@ -18,7 +19,7 @@ void func_01B04540(AnimatedParticlePool *pool, float *matrix, float gravity, flo
     zero = 0.0f;
 
     /* DEBT(FAKE): Reproduce the explicit nop before the drag comparison. */
-    __asm__ volatile("nop");
+    MIPS_NOP();
     if (drag != zero) {
         pool->drag_on = 1;
         pool->drag = drag;

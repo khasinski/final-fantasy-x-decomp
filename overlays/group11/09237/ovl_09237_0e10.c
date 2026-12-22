@@ -1,6 +1,7 @@
 /* Battle-effect overlay 09237: 0x01B00E10..0x01B010EC */
 #include "rcef_overlay.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 #define MIPS_MFC1_NV(v, f) __asm__("mfc1 %0, %1" : "=r"(v) : "f"(f))
 
@@ -35,14 +36,7 @@ void func_01B00E10(W3Task *t)
     g = D_01B013F4;
     i = t->frame[t->sp].count;
     g = g + e;
-    __asm__ volatile("mfc1     $7, %2\n"
-                     "lqc2     $vf31, 0(%0)\n"
-                     "qmtc2    $7, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(D_01B01400), "r"(tmp), "f"(g)
-                     : "$7", "memory");
+    OVL_SCALE_XYZ_A3(tmp, D_01B01400, g);
 
     if (i == 0) {
         o->acc[0] = tmp[0];
