@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern float D_01B00798;
-extern const int D_01B007FC;
+extern void * const D_01B007FC;
 extern HeapCfg *D_01B00800;
 extern HeapMgr D_01B00808;
 extern u8 D_01B009D0[];
