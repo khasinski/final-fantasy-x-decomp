@@ -111,23 +111,23 @@ extern u8 D_01B00690[];
 extern u8 D_01B008B8[];
 extern u8 D_01B008D8[];
 extern Ovl9361B00 D_01B00900;
-extern P6RotNode30 D_01B00E40;
-extern P6RotNode30 D_01B00E70;
-extern P6RotNode30 D_01B00EA0[2];
-extern P6RotNode30 D_01B00F00[3];
+extern EgoIVec D_01B00E40;
+extern EgoIVec D_01B00E70;
+extern EgoIVec D_01B00EA0[2];
+extern EgoIVec D_01B00F00[3];
 extern u8 D_01B00F90[];
-extern P6Node30 D_01B01030[2];
-extern P6Node30 D_01B01090[2][2];
-extern P6Node30 D_01B01150[3];
-extern P6Node30 D_01B011E0[3];
-extern P6Obj150 D_01B01270[4];
-extern P6Obj150 D_01B017B0[3];
+extern EgoVec D_01B01030[2];
+extern EgoVec D_01B01090[2][2];
+extern EgoVec D_01B01150[3];
+extern EgoVec D_01B011E0[3];
+extern EgoStdMat D_01B01270[4];
+extern EgoStdMat D_01B017B0[3];
 extern u8 D_01B01BA0[2][0x100];
 extern u8 D_01B01DA0[3][0x100];
 extern Ovl9361Fade D_01B020A0;
-extern P6SeObj D_01B02160;
-extern P6SeObj D_01B02198;
-extern P6SeObj D_01B021D0[2];
+extern EgoSe D_01B02160;
+extern EgoSe D_01B02198;
+extern EgoSe D_01B021D0[2];
 extern u8 D_01B0DEB0[];
 extern void *D_01B0DEDC;
 
@@ -394,10 +394,10 @@ void func_01B02908(void **arg)
 {
     Ovl9361Ctx *ctx = (Ovl9361Ctx *)arg[1];
     Ovl9361B00 *b00 = &D_01B00900;
-    P6RotNode30 *f00 = D_01B00F00;
-    P6Node30 *p1150 = D_01B01150;
-    P6Node30 *p11e0 = D_01B011E0;
-    P6Obj150 *o17b0 = D_01B017B0;
+    EgoIVec *f00 = D_01B00F00;
+    EgoVec *p1150 = D_01B01150;
+    EgoVec *p11e0 = D_01B011E0;
+    EgoStdMat *o17b0 = D_01B017B0;
     u8 (*p1da0)[0x100] = D_01B01DA0;
     float *mA0 = (float *)&D_01B01270[0].mA0[0];
     float v0[4];
@@ -427,7 +427,7 @@ top:
     }
 
     case 10: {
-        P6SeObj *se10;
+        EgoSe *se10;
         call_4970(D_01B00F90, 0xB2);
         se10 = &D_01B02160;
         call_8828_01(&D_01B01030[0], D_01B008B8);
@@ -461,11 +461,11 @@ top:
         }
         {
             u8 (*p1ba0)[0x100] = D_01B01BA0;
-            P6Obj150 *o1510 = &D_01B01270[2];
-            P6Node30 (*p1090)[2] = D_01B01090;
-            P6RotNode30 *r = D_01B00EA0;
+            EgoStdMat *o1510 = &D_01B01270[2];
+            EgoVec (*p1090)[2] = D_01B01090;
+            EgoIVec *r = D_01B00EA0;
             for (i = 0; i < 2; i++) {
-                P6SeObj *se;
+                EgoSe *se;
                 call_8828(&p1090[0][i], D_01B008B8);
                 p1090[0][i].v.x = 50.0f - (float)i * 100.0f;
                 p1090[0][i].v.y = -5.0f;
@@ -561,9 +561,9 @@ top:
         }
         {
             u8 *h = (u8 *)0x01B00000;
-            P6RotNode30 *p;
+            EgoIVec *p;
             __asm__("" : "+r"(h)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            p = (P6RotNode30 *)(h + 0x0E40);
+            p = (EgoIVec *)(h + 0x0E40);
             p->v.y -= 0x1000;
         }
         break;

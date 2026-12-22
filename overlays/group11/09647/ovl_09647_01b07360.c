@@ -1,11 +1,11 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
-typedef struct Ovl09647Node {
-    void **vtable;
+typedef struct EgdBlur {
+    EgoClass *klass;
     u32 unk04;
-    struct Ovl09647Node *next;
+    struct EgdBlur *next;
     u32 unk0C;
-    struct Ovl09647Node *head;
+    struct EgdBlur *head;
     u32 unk14;
     u16 unk18;
     u8 b1A;
@@ -13,10 +13,10 @@ typedef struct Ovl09647Node {
     u8 b1C;
     u8 pad1D[3];
     float f20;
-} Ovl09647Node;
+} EgdBlur;
 
 typedef struct Ovl09647Ctx {
-    Ovl09647Node *cur;
+    EgdBlur *cur;
     u8 b04;
     u8 b05;
 } Ovl09647Ctx;
@@ -138,7 +138,7 @@ static inline void build_blur_pkt(BlurPktParams_09647_01b07360 *p) {
 void func_01B07360(Ovl09647Ctx *arg0) {
     BlurPktParams_09647_01b07360 p;
     s32 dbIdx;
-    Ovl09647Node *s1;
+    EgdBlur *s1;
     u8 *dbuf;
     u8 *base;
 
@@ -146,11 +146,11 @@ void func_01B07360(Ovl09647Ctx *arg0) {
     if (s1->b1A == arg0->b05) {
         arg0->b04 = 0;
     } else {
-        Ovl09647Node *s0 = s1->head;
+        EgdBlur *s0 = s1->head;
         while (s0 != s1) {
             arg0->cur = s0;
             s0 = s0->next;
-            ((void (*)(Ovl09647Ctx *))arg0->cur->vtable[7])(arg0);
+            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
         }
         arg0->cur = s1;
         s1->b1A = arg0->b05;
@@ -158,7 +158,7 @@ void func_01B07360(Ovl09647Ctx *arg0) {
     }
 
     if (arg0->cur->b1C != 0) {
-        Ovl09647Node *cur;
+        EgdBlur *cur;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
         base = D_01B00048;
         p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);

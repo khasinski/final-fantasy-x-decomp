@@ -1,13 +1,13 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-typedef struct Ovl09086BNode {
-    void **vtable;              /* 0x00 */
+typedef struct EgdBlur2 {
+    EgoClass *klass;              /* 0x00 */
     u32 unk04;                  /* 0x04 */
-    struct Ovl09086BNode *next; /* 0x08 */
+    struct EgdBlur2 *next; /* 0x08 */
     u32 unk0C;                  /* 0x0C */
-    struct Ovl09086BNode *head; /* 0x10 */
+    struct EgdBlur2 *head; /* 0x10 */
     u32 unk14;                  /* 0x14 */
     u16 unk18;                  /* 0x18 */
     u8 b1A;                     /* 0x1A */
@@ -25,10 +25,10 @@ typedef struct Ovl09086BNode {
     u8 *p70;                    /* 0x70 */
     u8 *p74;                    /* 0x74 */
     u8 b78;                     /* 0x78 */
-} Ovl09086BNode;
+} EgdBlur2;
 
 typedef struct Ovl09086BCtx {
-    Ovl09086BNode *cur;
+    EgdBlur2 *cur;
     u8 b04;
     u8 b05;
 } Ovl09086BCtx;
@@ -66,17 +66,17 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
     s32 xyoff_i[4];             /* 0xA0 */
     s32 col[4];                 /* 0xB0 */
     s32 dbIdx;                  /* 0xC0 */
-    Ovl09086BNode *s2;
+    EgdBlur2 *s2;
 
     s2 = arg0->cur;
     if (s2->b1A == arg0->b05) {
         arg0->b04 = 0;
     } else {
-        Ovl09086BNode *s0 = s2->head;
+        EgdBlur2 *s0 = s2->head;
         while (s0 != s2) {
             arg0->cur = s0;
             s0 = s0->next;
-            ((void (*)(Ovl09086BCtx *))arg0->cur->vtable[7])(arg0);
+            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
         }
         arg0->cur = s2;
         s2->b1A = arg0->b05;
