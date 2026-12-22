@@ -4,22 +4,22 @@
 #include "p6_overlay.h"
 
 extern void *D_01B00048;
-extern P6Vec D_006A3930[4];
-extern P6Vec D_006A39B0[4];
-extern P6Vec D_006A3AB0[4];
-extern P6Vec D_006A3BB0;
+extern EgoFloat4 D_006A3930[4];
+extern EgoFloat4 D_006A39B0[4];
+extern EgoFloat4 D_006A3AB0[4];
+extern EgoFloat4 D_006A3BB0;
 extern void *D_006A3BCC;
 
-extern void func_01B096B0(P6Iter *it);
-extern void func_01B09888(P6Vec *dst, P6Vec *src, float s);
+extern void func_01B096B0(EgoIter *it);
+extern void func_01B09888(EgoFloat4 *dst, EgoFloat4 *src, float s);
 extern int func_01B098D0(HeapMgr *mgr, Slot80 *pobj, int flags);
-extern void func_01B09948(P6PartObj *o);
+extern void func_01B09948(EgoNdPart *o);
 
-void func_01B091B8(register P6Iter *it)
+void func_01B091B8(register EgoIter *it)
 {
-    P6PartObj *o = (P6PartObj *)it->cur;
+    EgoNdPart *o = (EgoNdPart *)it->cur;
     Slot80 *pobj = &o->particle;
-    P6Vec scl;
+    EgoFloat4 scl;
     int col[4];
     int dummy;
 

@@ -8,29 +8,29 @@ extern float D_01B009B0[16];
 extern float D_01B009F0[16];
 extern float eff_sin_t[4096];
 
-extern void func_01B07118(P6Reservation *arg);
-extern void func_01B07948(SpriteEmitter **arg);
+extern void func_01B07118(EgoReservation *arg);
+extern void func_01B07948(EgoAncBld **arg);
 
-void func_01B072D0(P6Iter *arg)
+void func_01B072D0(EgoIter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
-    P6Reservation spawn;
+    EgoReservation spawn;
     SpriteDraw spr;
     float sc[4];
     u8 padE0[32];
-    SpriteEmitter *kill_arg;
-    SpriteEmitter *st;
+    EgoAncBld *kill_arg;
+    EgoAncBld *st;
     s32 k;
     s32 i;
 
-    P6VisitChildren(arg);
+    EgoVisitChildren(arg);
 
     if (!(arg->done & 1)) {
         return;
     }
 
-    st = (SpriteEmitter *)arg->cur;
+    st = (EgoAncBld *)arg->cur;
     if (st->age < 0.15f) {
         float center;
         float scale;

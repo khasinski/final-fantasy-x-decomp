@@ -19,8 +19,8 @@ typedef struct {
     u8 pad00[0x18];
     u32 state;
     int timer;
-    P6Obj150 transform;
-    P6Node30 origin, scale;
+    EgoStdMat transform;
+    EgoVec origin, scale;
     u8 effect[0xE8];
     u32 flags;
     u8 pad2BC[0x14];
@@ -40,10 +40,10 @@ typedef struct {
     u8 pad00[0x18];
     u32 state;
     s32 timer;
-    P6Obj150 transform;
-    P6Obj150 *target;
+    EgoStdMat transform;
+    EgoStdMat *target;
     u8 pad174[12];
-    P6Node30 origin, scale;
+    EgoVec origin, scale;
     u8 effect[0xE8];
     u32 flags;
     u8 pad2CC[0x14];
@@ -55,7 +55,7 @@ typedef struct {
 } SecondaryTask;
 
 void func_01B04488(SecondaryTask *);
-void func_01B045A8(SecondaryEffect *, P6Obj150 *, void *, P6Node30 *, s32);
+void func_01B045A8(SecondaryEffect *, EgoStdMat *, void *, EgoVec *, s32);
 
 typedef struct EffectBatch {
     u8 pad00[0x18];
@@ -63,17 +63,17 @@ typedef struct EffectBatch {
     s32 timer;
     s32 count;
     u8 pad24[0x0C];
-    P6Obj150 transform;
-    P6Obj150 *source;
-    P6Obj150 *target;
+    EgoStdMat transform;
+    EgoStdMat *source;
+    EgoStdMat *target;
     u8 pad188[0x08];
-    P6Node30 origin;
-    P6Node30 scale;
+    EgoVec origin;
+    EgoVec scale;
     u8 effect[0xE8];
     u32 flags;
     u8 pad2DC[0x14];
     void *context;
-    P6Node30 *rotation;
+    EgoVec *rotation;
     u8 pad2F8[0x08];
     MeshEffect meshes[5];
     SecondaryEffect secondary[5];
@@ -83,9 +83,9 @@ typedef struct {
     u8 pad00[0x18];
     u32 state;
     s32 timer, count;
-    P6Obj150 *source, *target;
+    EgoStdMat *source, *target;
     void *context;
-    P6Node30 *rotation;
+    EgoVec *rotation;
     u8 pad34[12];
     EffectBatch batch[1];
 } Emitter;
@@ -99,8 +99,8 @@ typedef struct {
     u8 context[0x520];
     CharacterNode character;
     u8 pad5CC[0x44];
-    P6Node30 origin, scale, targetOrigin, targetScale, rotation;
-    P6Obj150 source, target;
+    EgoVec origin, scale, targetOrigin, targetScale, rotation;
+    EgoStdMat source, target;
     Animation animation;
     u8 pad9C4[12];
     AttachedEffect attached;
@@ -123,11 +123,11 @@ typedef void *EffectArgs[LINK_START + LINK_COUNT];
 
 void func_01B03D08(AnimationTask *);
 void func_01B03E30(Animation *, CharacterNode *);
-void func_01B04080(CharacterEffect *, CharacterNode *, P6Obj150 *, MdcHdr *, s32);
+void func_01B04080(CharacterEffect *, CharacterNode *, EgoStdMat *, MdcHdr *, s32);
 void func_01B04230(AttachedTask *);
-void func_01B04320(AttachedEffect *, P6Obj150 *);
+void func_01B04320(AttachedEffect *, EgoStdMat *);
 void func_01B04B18(BatchTask *);
-void func_01B04D48(EffectBatch *, P6Obj150 *, P6Obj150 *, void *, P6Node30 *);
-void func_01B05018(Emitter *, P6Obj150 *, P6Obj150 *, void *, P6Node30 *);
+void func_01B04D48(EffectBatch *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
+void func_01B05018(Emitter *, EgoStdMat *, EgoStdMat *, void *, EgoVec *);
 
 #endif

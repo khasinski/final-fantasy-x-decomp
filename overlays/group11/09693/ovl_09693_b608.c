@@ -8,7 +8,7 @@ extern u8 D_01B00998[];
 extern u8 D_01B181A0[];
 extern void *D_01B181CC;
 
-extern void func_01B0B4C8(P6DecayTask *);
+extern void func_01B0B4C8(EgoDecayTask *);
 extern void func_01B16C58(void *);
 extern void func_01B17060(void *);
 extern void func_01B0DA50(void *);

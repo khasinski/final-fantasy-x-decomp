@@ -1,20 +1,20 @@
 #include "directional_sprite_emitter.h"
 #include "ovl_resident.h"
 
-extern P6NodeVt g_vt_fef8;
+extern EgoClass g_vt_fef8; /* EgoAncBld */
 
-void func_01B0FEF8(DirectionalSpriteEmitterInit *init)
+void func_01B0FEF8(EgoAncBldDirectionalInit *init)
 {
-    P6NodeVt *vt = &g_vt_fef8;
-    DirectionalSpriteEmitter *emitter = init->object;
-    P6Node *parent = init->parent;
+    EgoClass *klass = &g_vt_fef8;
+    EgoAncBldDirectional *emitter = init->object;
+    EgoNode *parent = init->parent;
 
     init->capacity = sizeof(emitter->particles) / sizeof(emitter->particles[0]);
     init->storage = emitter->particles;
     init->stride = sizeof(emitter->particles[0]);
-    P6AttachNode(&emitter->ring.node, parent, vt);
+    EgoAttachNode(&emitter->ring.node, parent, klass);
     {
-        DirectionalSpriteEmitter *ringOwner = init->object;
+        EgoAncBldDirectional *ringOwner = init->object;
         u16 capacity = init->capacity;
         SpriteParticle *storage = init->storage;
         void *velocity;

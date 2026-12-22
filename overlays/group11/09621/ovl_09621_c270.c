@@ -1,17 +1,17 @@
-#include "common.h"
+#include "ego.h"
 #include "ovl_resident.h"
 
-extern u8 D_01B05170[];
+extern EgoClass D_01B05170; /* EgoCam */
 extern int func_001CEA70(s32, s32, s32);
 extern int func_001A9DB8(s32, s32);
 
-typedef struct Node_09621_c270 {
-    void *vtable;
-    struct Node_09621_c270 *prev;
-    struct Node_09621_c270 *next;
-    struct Node_09621_c270 *first_child;
-    struct Node_09621_c270 *last_child;
-    struct Node_09621_c270 *parent;
+typedef struct EgoCam {
+    EgoClass *klass;
+    struct EgoCam *prev;
+    struct EgoCam *next;
+    struct EgoCam *first_child;
+    struct EgoCam *last_child;
+    struct EgoCam *parent;
     u16 child_count;
     u8 flags1A;
     u8 flags1B;
@@ -36,23 +36,23 @@ typedef struct Node_09621_c270 {
     s32 s134;
     u8 pad138[3];
     u8 b13B;
-} Node_09621_c270;
+} EgoCam;
 
 typedef struct {
-    Node_09621_c270 *obj;
-    Node_09621_c270 *parent;
+    EgoCam *obj;
+    EgoCam *parent;
     float f8;
 } ArgC270;
 
 #define ZERO_VF0(p, off) __asm__ volatile("sqc2 $vf0, " #off "(%0)" : : "r"(p) : "memory")
 
 int func_01B0C270(ArgC270 *arg) {
-    Node_09621_c270 *s0 = arg->obj;
-    Node_09621_c270 *parent = arg->parent;
+    EgoCam *s0 = arg->obj;
+    EgoCam *parent = arg->parent;
     u8 *p;
     float f;
 
-    s0->vtable = D_01B05170;
+    s0->klass = &D_01B05170;
     s0->flags1A = 0xFF;
     s0->last_child = s0;
     s0->first_child = s0;

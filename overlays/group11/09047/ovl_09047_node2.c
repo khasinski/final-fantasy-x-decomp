@@ -1,16 +1,16 @@
 #include "p6_overlay.h"
 
-/* F2 TU rank 104: append a child to a P6Node. Compiled with -O0. */
+/* F2 TU rank 104: append a child to a EgoNode. Compiled with -O0. */
 
-typedef struct P6AddArg {
-    P6Node *parent;
-    P6Node *node;
-} P6AddArg;
+typedef struct EgoAddArg {
+    EgoNode *parent;
+    EgoNode *node;
+} EgoAddArg;
 
-void func_01B07CB8(register P6AddArg *a)
+void func_01B07CB8(register EgoAddArg *a)
 {
-    P6Node *parent = a->parent;
-    P6Node *node = a->node;
+    EgoNode *parent = a->parent;
+    EgoNode *node = a->node;
 
     node->next = parent;
     node->prev = parent->last;

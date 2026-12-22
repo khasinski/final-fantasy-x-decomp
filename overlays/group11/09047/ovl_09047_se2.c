@@ -1,33 +1,33 @@
 #include "ffx/oef2.h"
 #include "p6_overlay.h"
 
-/* F2 TU rank 75: P6SeObj start / constructor. Compiled with -O0. */
+/* F2 TU rank 75: EgoSe start / constructor. Compiled with -O0. */
 
-typedef struct P6SeStart {
-    P6SeObj *obj;
+typedef struct EgoSeStart {
+    EgoSe *obj;
     int delay;
-} P6SeStart;
+} EgoSeStart;
 
-typedef struct P6SeInit {
-    P6SeObj *obj;
+typedef struct EgoSeInit {
+    EgoSe *obj;
     int w04;
-    P6Obj150 *frame;        /* 0x08 */
-    P6Node30 *pos;          /* 0x0C */
+    EgoStdMat *frame;        /* 0x08 */
+    EgoVec *pos;          /* 0x0C */
     int res;                /* 0x10 */
     int idx;                /* 0x14 */
-} P6SeInit;
+} EgoSeInit;
 
-void func_01B0A550(P6SeInit *a);
+void func_01B0A550(EgoSeInit *a);
 
-void func_01B0A260(register P6SeStart *a)
+void func_01B0A260(register EgoSeStart *a)
 {
     a->obj->delay = a->delay;
     a->obj->flags |= 1;
 }
 
-void func_01B0A2A8(register P6SeInit *a)
+void func_01B0A2A8(register EgoSeInit *a)
 {
-    P6SeObj *obj = a->obj;
+    EgoSe *obj = a->obj;
 
     func_01B0A550(a);
     obj->se = op_oef2_a_get((struct Oef2Hdr *)a->res, 6, a->idx);

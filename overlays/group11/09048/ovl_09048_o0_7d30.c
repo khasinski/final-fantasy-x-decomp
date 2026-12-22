@@ -4,14 +4,14 @@
 #include "../../types/P6PosNode.h"
 
 typedef struct {
-    P6PosNode *obj;         /* 0x00 */
+    EgoPosNode *obj;         /* 0x00 */
     void *parent;           /* 0x04 */
     void *chr;              /* 0x08 */
-} P6PosInitArg;
+} EgoPosInitArg;
 
 extern void func_01B080A8(void *);
 
-void func_01B07D30(register P6PosInitArg *arg)
+void func_01B07D30(register EgoPosInitArg *arg)
 {
     func_01B080A8(arg);
     arg->obj->v.w = 1.0f;

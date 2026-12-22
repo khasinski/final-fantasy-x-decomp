@@ -1,6 +1,6 @@
 #include "../../particle_node_init.h"
 
-extern u8 g_vtable_d6f8[];
+extern EgoClass g_vtable_d6f8; /* EgoThCst */
 extern void func_00282478(void *);
 
 void ovl_09622_d6f8(ParticleNodeInit *args)
@@ -9,7 +9,7 @@ void ovl_09622_d6f8(ParticleNodeInit *args)
     ParticleNode *node = ap->node;
     ParticleNode *parent = ap->parent;
 
-    node->vtable = g_vtable_d6f8;
+    node->klass = &g_vtable_d6f8;
     node->flag1A = 0xFF;
     node->head = node;
     node->tail = node;

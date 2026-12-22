@@ -1,32 +1,32 @@
-#include "common.h"
+#include "ego.h"
 
-extern void *D_01B0ADC0[];
+extern EgoClass D_01B0ADC0; /* EgdBlur */
 
-typedef struct Node10060 {
-    void *vtable;
-    struct Node10060 *prev;
-    struct Node10060 *next;
-    struct Node10060 *tail;
-    struct Node10060 *head;
-    struct Node10060 *parent;
+typedef struct EgdBlur {
+    EgoClass *klass;
+    struct EgdBlur *prev;
+    struct EgdBlur *next;
+    struct EgdBlur *tail;
+    struct EgdBlur *head;
+    struct EgdBlur *parent;
     u16 child_count;
     u8 flag_1a;
     u8 flag_1b;
     u8 pad1C[8];
     int f24;
-} Node10060;
+} EgdBlur;
 
 typedef struct {
-    Node10060 *obj;
-    Node10060 *parent;
+    EgdBlur *obj;
+    EgdBlur *parent;
 } Arg10060;
 
 void func_01B10060(Arg10060 *a0)
 {
-    Node10060 *a1 = a0->obj;
-    Node10060 *a2 = a0->parent;
+    EgdBlur *a1 = a0->obj;
+    EgdBlur *a2 = a0->parent;
 
-    a1->vtable = D_01B0ADC0;
+    a1->klass = &D_01B0ADC0;
     a1->flag_1a = 0xFF;
     a1->head = a1;
     a1->tail = a1;

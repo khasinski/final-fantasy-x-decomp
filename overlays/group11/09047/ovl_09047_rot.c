@@ -258,11 +258,11 @@ void func_01B092E8(register float (*out)[4], register int *ang)
     m0[2][3] = 0.0f;
     func_01B09C30(out, m0, m1);
 }
-void func_01B09AB0(P6LinkArg *a);
+void func_01B09AB0(EgoStdMatInit *a);
 
-void func_01B09570(register P6LinkArg *a)
+void func_01B09570(register EgoStdMatInit *a)
 {
-    P6Obj150 *obj = a->obj;
+    EgoStdMat *obj = a->obj;
 
     func_01B09AB0(a);
     obj->n0 = a->n0;

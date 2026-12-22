@@ -1,13 +1,13 @@
-#include "common.h"
+#include "ego.h"
 #include "externs.h"
 
-typedef struct Node8390 {
-    void *vtbl;
-    struct Node8390 *prev;
-    struct Node8390 *next;
-    struct Node8390 *tail;
-    struct Node8390 *head;
-    struct Node8390 *parent;
+typedef struct EgoCamera {
+    EgoClass *klass;
+    struct EgoCamera *prev;
+    struct EgoCamera *next;
+    struct EgoCamera *tail;
+    struct EgoCamera *head;
+    struct EgoCamera *parent;
     u16 child_count;
     u8 flag_1a;
     u8 flag_1b;
@@ -37,14 +37,14 @@ typedef struct Node8390 {
     u8 pad244[0x1C];
     void *f260;
     u8 f264;
-} Node8390;
+} EgoCamera;
 
 typedef struct {
-    Node8390 *obj;
-    Node8390 *parent;
+    EgoCamera *obj;
+    EgoCamera *parent;
 } Arg8390;
 
-extern u8 g_vtbl_8390[];
+extern EgoClass g_vtbl_8390; /* EgoCamera */
 extern void fn_01b10348(void *);
 extern void fn_01b10eb0(void *);
 extern void fn_001d9f08(s32);
@@ -54,9 +54,9 @@ extern void fn_001a9db8(void *, s32);
 void ovl_09194_01b08390(Arg8390 *a0) {
     void *m0[4];
     void *m1[6];
-    Node8390 *n = a0->obj;
-    Node8390 *p = a0->parent;
-    Node8390 *s0;
+    EgoCamera *n = a0->obj;
+    EgoCamera *p = a0->parent;
+    EgoCamera *s0;
 
     n->flag_1a = 0xFF;
     n->head = n;
@@ -122,7 +122,7 @@ void ovl_09194_01b08390(Arg8390 *a0) {
     s0->f260 = fn_001cea70(1, 0, 7);
     fn_001a9db8(s0->f260, 0);
     fn_001a9db8(s0->f260, 1);
-    a0->obj->vtbl = g_vtbl_8390;
+    a0->obj->klass = &g_vtbl_8390;
 }
 
 void ovl_09194_01b08538(void) {

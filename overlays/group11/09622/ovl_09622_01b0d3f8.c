@@ -1,14 +1,14 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct OvlNodeD3F8 OvlNodeD3F8;
+typedef struct EgoThTgt EgoThTgt;
 
-struct OvlNodeD3F8 {
-    void *vtable;
-    OvlNodeD3F8 *prev;
-    OvlNodeD3F8 *next;
-    OvlNodeD3F8 *tail;
-    OvlNodeD3F8 *head;
-    OvlNodeD3F8 *parent;
+struct EgoThTgt {
+    EgoClass *klass;
+    EgoThTgt *prev;
+    EgoThTgt *next;
+    EgoThTgt *tail;
+    EgoThTgt *head;
+    EgoThTgt *parent;
     u16 child_count;
     u8 flag1A;
     u8 flag1B;
@@ -18,20 +18,20 @@ struct OvlNodeD3F8 {
 };
 
 typedef struct {
-    OvlNodeD3F8 *node;
-    OvlNodeD3F8 *parent;
+    EgoThTgt *node;
+    EgoThTgt *parent;
     void *p40;
     void *p44;
 } InitArgsD3F8;
 
-extern u8 g_vtable_d3f8[];
+extern EgoClass g_vtable_d3f8; /* EgoThTgt */
 
 void ovl_09622_d3f8(InitArgsD3F8 *args)
 {
-    OvlNodeD3F8 *node = args->node;
-    OvlNodeD3F8 *parent = args->parent;
+    EgoThTgt *node = args->node;
+    EgoThTgt *parent = args->parent;
 
-    node->vtable = g_vtable_d3f8;
+    node->klass = &g_vtable_d3f8;
     node->flag1A = 0xFF;
     node->head = node;
     node->tail = node;

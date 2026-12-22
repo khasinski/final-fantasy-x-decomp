@@ -2,8 +2,8 @@
 
 extern u8 D_01B00960[];
 
-void func_01B0AE48(P6PairTask9622 *);
-void func_01B0B278(P6DecayTask *);
+void func_01B0AE48(EgoPairTask9622 *);
+void func_01B0B278(EgoDecayTask *);
 void func_01B0DA98(void *);
 void func_01B0DBC0(void *);
 void func_01B11D80(void *);
@@ -16,7 +16,7 @@ void func_01B174D8(void *);
 void func_01B17580(void *);
 void func_01B178E0(void *);
 
-void func_01B0B1F0(P6Pair9622 *w, P6PairActor *chr, int idx, P6Node30 *origin)
+void func_01B0B1F0(EgoPair9622 *w, EgoPairActor *chr, int idx, EgoVec *origin)
 {
     void *m[3];
 

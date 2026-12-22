@@ -8,7 +8,7 @@ extern void *D_01B004D8;
 extern u8 D_01B00960[];
 extern u8 D_01B00998[];
 
-extern void func_01B0BDA8(P6FadeTask *);
+extern void func_01B0BDA8(EgoFadeTask *);
 extern void func_01B174D8(void *);
 extern void func_01B178E0(void *);
 extern void func_01B0D0D8(void *);

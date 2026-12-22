@@ -24,7 +24,7 @@ typedef struct {
     float f584;
     s32 w588;
     s32 state;
-    P5Chr *w590;
+    EgoChr *w590;
     u8 sub594[0x40];
 } Work9662_09662_3a00;
 

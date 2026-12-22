@@ -1,7 +1,7 @@
 #include "p6_overlay.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     void *p1C;
     void *p20;
     void *p24;

@@ -7,7 +7,7 @@
 #include "ffx/op_timed.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x84];
     float world[4][4];
 } TrailTransform;
@@ -41,9 +41,9 @@ typedef struct {
     u16 material;
 } TrailModel;
 typedef struct TrailEffect {
-    P6Node node;
+    EgoNode node;
     u32 unused1C;
-    P6Vec positions[64], velocities[64];
+    EgoFloat4 positions[64], velocities[64];
     SpriteFrameCursor animation[64];
     void *root;                 /* TrailTransform, accessed via trailWorldMatrix */
     TrailAttachment *trail;

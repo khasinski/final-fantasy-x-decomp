@@ -1,13 +1,13 @@
 #include "blur_node.h"
 
-extern P6NodeVt g_vtable_21d0;
+extern EgoClass g_vtable_21d0; /* EgdBlur2 */
 
 void func_01B121D0(BlurNodeInit *message)
 {
-    P6Node *node = &message->object->node;
-    P6Node *parent = message->parent;
+    EgoNode *node = &message->object->node;
+    EgoNode *parent = message->parent;
 
-    node->vt = &g_vtable_21d0;
+    node->klass = &g_vtable_21d0;
     node->mark = 0xff;
     node->last = node;
     node->first = node;

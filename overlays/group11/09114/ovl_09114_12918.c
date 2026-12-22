@@ -1,12 +1,12 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct Node_09114 {
-    void *vtbl;          /* 0 */
-    struct Node_09114 *prev;   /* 4 */
-    struct Node_09114 *next;   /* 8 */
-    struct Node_09114 *first;  /* 12 */
-    struct Node_09114 *last;   /* 16 */
-    struct Node_09114 *parent; /* 20 */
+#include "ego.h"
+
+typedef struct EgoFlash {
+    EgoClass *klass;          /* 0 */
+    struct EgoFlash *prev;   /* 4 */
+    struct EgoFlash *next;   /* 8 */
+    struct EgoFlash *first;  /* 12 */
+    struct EgoFlash *last;   /* 16 */
+    struct EgoFlash *parent; /* 20 */
     u16 nchild;          /* 24 */
     u8 f1a;              /* 26 */
     u8 f1b;              /* 27 */
@@ -16,12 +16,12 @@ typedef struct Node_09114 {
     int f58;             /* 88 */
     u16 f5c;             /* 92 */
     u16 f5e;             /* 94 */
-} Node_09114;
-extern u8 g_ovl_vtbl[];
-void ovl_09114_12918(Node_09114 **arg) {
-    Node_09114 *a0 = arg[0];
-    Node_09114 *a1 = arg[1];
-    a0->vtbl = g_ovl_vtbl;
+} EgoFlash;
+extern EgoClass g_ovl_vtbl; /* EgoFlash */
+void ovl_09114_12918(EgoFlash **arg) {
+    EgoFlash *a0 = arg[0];
+    EgoFlash *a1 = arg[1];
+    a0->klass = &g_ovl_vtbl;
     a0->f1a = 255;
     a0->last = a0;
     a0->first = a0;

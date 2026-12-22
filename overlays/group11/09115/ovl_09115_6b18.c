@@ -1,8 +1,8 @@
 #include "p6_attach.h"
 
-extern P6NodeVt D_01B08BF0;
+extern EgoClass D_01B08BF0; /* EgoTbl */
 
-void func_01B0A340(P6BufferInit *a)
+void func_01B0A340(EgoTblInit *a)
 {
-    P6AttachBuffer(a, &D_01B08BF0);
+    EgoAttachBuffer(a, &D_01B08BF0);
 }

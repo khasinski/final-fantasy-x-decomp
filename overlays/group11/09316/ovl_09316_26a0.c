@@ -1,5 +1,5 @@
 /* PAL 0x01B026A0, container 09316. Effect state dispatcher. */
-#include "common.h"
+#include "ego.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
@@ -16,7 +16,7 @@ typedef struct {
 } Obj0950;
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     u32 state;
     u8 pad1C[0x0C];
     s32 counter28;
@@ -25,11 +25,6 @@ typedef struct {
     u8 pad34[0x0C];
     u8 sub40[0x40];
 } State_09316_26a0;
-
-typedef struct {
-    void *vtable;
-    State_09316_26a0 *state;
-} Context_09316_26a0;
 
 typedef struct {
     void *node, *parent, *p8, *pC, *p10, *p14, *p18, *p1C, *p20, *p24, *p28, *p2C;
@@ -76,14 +71,14 @@ typedef union {
     u32 u;
 } Reg26A0;
 
-void ovl_09316_26a0(Context_09316_26a0 *arg0)
+void ovl_09316_26a0(EgoTaskCall *arg0)
 {
     register u8 *r_3_1 __asm__("$3");
     register Reg26A0 r_4_1 __asm__("$4");
     Args args;
     void *detach;
-    void *release;
-    State_09316_26a0 *st = arg0->state;
+    EgoListItm *release;
+    State_09316_26a0 *st = arg0->context;
     Obj0950 *p950 = &D_01B00950;
 
 again:
@@ -339,7 +334,7 @@ again:
             detach = D_01B00E80;
             func_01B034B0(&detach);
             func_001CE2F0(D_01B00530, 0);
-            release = arg0->vtable;
+            release = &arg0->task->link;
             func_01B0CDF0(&release);
         }
         break;

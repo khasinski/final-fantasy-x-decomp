@@ -1,6 +1,7 @@
 #ifndef OVL_09468_NODE_H
 #define OVL_09468_NODE_H
 
+#include "ego.h"
 #include "particle_node_config.h"
 #include "ffx/script_slot.h"
 
@@ -14,7 +15,7 @@ typedef struct {
 
 typedef struct Ovl9468Node Ovl9468Node;
 struct Ovl9468Node {
-    void *vtbl;             /* 0x00 */
+    EgoClass *klass;             /* 0x00 */
     Ovl9468Node *prev;      /* 0x04 */
     Ovl9468Node *next;      /* 0x08 */
     Ovl9468Node *tail;      /* 0x0C */

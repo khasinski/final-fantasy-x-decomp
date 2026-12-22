@@ -7,7 +7,7 @@ extern void func_01B08398(void *);
 extern void func_01B084B8(void *);
 extern void func_00173A38(int *);
 
-void func_01B07DF0(register P6Iter *it)
+void func_01B07DF0(register EgoIter *it)
 {
     ModelLight *obj;
     int col[4] __attribute__((aligned(16)));

@@ -72,10 +72,10 @@ extern void func_01B16EE0(SceneTranslationInit *);
 extern void func_01B18230(ComponentTransformInit *);
 
 extern s32 D_01B00B84;
-extern P6Node30 D_01B00CA0;
+extern EgoVec D_01B00CA0;
 extern SceneVectorNode D_01B00CD0;
 extern ComponentTransformNode D_01B00D30;
-extern P6Node D_01B00F90;
+extern EgoNode D_01B00F90;
 extern SceneVectorNode D_01B00FF0;
 extern SceneVectorNode D_01B01020;
 extern SceneRotationNode D_01B01050;
@@ -92,7 +92,7 @@ extern ComponentTransformNode D_01B05210[];
 
 typedef struct {
     SceneRotationNode *object;
-    P6Node *parent;
+    EgoNode *parent;
 } RotationNodeInit_09614_b6f8;
 
 typedef struct {

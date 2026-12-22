@@ -1,7 +1,7 @@
 #ifndef FFX_EFFECT_CHARACTER_H
 #define FFX_EFFECT_CHARACTER_H
 
-#include "common.h"
+#include "ego.h"
 
 typedef struct Chr Chr;
 
@@ -19,20 +19,15 @@ typedef struct P5Msg {
     u8 b5;
 } P5Msg;
 
-typedef struct P5OrgVt {
-    u8 pad00[0x1C];
-    void (*f1C)(P5Msg *m);
-} P5OrgVt;
-
 struct P5Org {
-    P5OrgVt *vt;
+    EgoClass *klass;
     u8 pad04[0x9C];
     u8 mtxA0[0x30];      /* 0xA0: passed to Ch_SetOrgMatrix */
     P5Vec posD0;         /* 0xD0: passed to MsSetChrPos */
 };
 
-typedef struct P5Chr {
-    void *p00;           /* 0x00: set to the overlay's D_01B02650 */
+typedef struct EgoChr {
+    EgoClass *klass;     /* EgoChr (09047 D_01B02650) */
     u8 pad04[0x1C];
     P5Vec pos20;         /* 0x20 */
     P5Vec pos30;         /* 0x30 */
@@ -58,7 +53,7 @@ typedef struct P5Chr {
     u16 flags;           /* 0x94: bit0 = attached to a Chr model instead of the Ms character */
     u16 h96;             /* 0x96 */
     u16 h98;             /* 0x98 */
-} P5Chr;
+} EgoChr;
 
 /* one script argument word */
 typedef union P5Val {
@@ -77,7 +72,7 @@ typedef union P5Val {
 
 /* DEBT(NAME): argument block of a character command */
 typedef struct P5Args {
-    P5Chr *c;
+    EgoChr *c;
     P5Val a[7];
 } P5Args;
 

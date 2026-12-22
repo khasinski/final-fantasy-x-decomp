@@ -4,13 +4,13 @@
 #include "p6_ring.h"
 
 typedef struct {
-    P6RingNode *ring;
+    EgoRing *ring;
     u16 count;
-} P6Consume;
+} EgoConsume;
 
-static inline void ConsumeRingSegments(P6Consume *arg)
+static inline void ConsumeRingSegments(EgoConsume *arg)
 {
-    P6RingNode *p = arg->ring;
+    EgoRing *p = arg->ring;
     s32 cnt = arg->count;
 
     if (cnt < p->lengths[0]) {

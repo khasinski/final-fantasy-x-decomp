@@ -1,6 +1,8 @@
 #ifndef FFX_TYPES_OP_H
 #define FFX_TYPES_OP_H
 
+#include "ffx/effect_overlay.h"
+
 /* ======== types from the 0x278000-0x2A0718 event-script VM support (w9) ======== */
 
 /* Fixed-size node pool with an intrusive free list; nodes follow a 0x10 byte header. */
@@ -225,6 +227,9 @@ extern OpusCommandHandler g_OpusCommandHandlerTable[];
 extern OpusUpdateHandler jtbl_00373518[];
 extern OpusDrawHandler g_OppDrawHandlerTable[];
 
+struct Oef2Hdr;
+struct PppMngFull;
+
 typedef struct OpusPoolCallbacks {
     void (*prepareParticle)(ScriptSub *);
     int (*startParticle)(ScriptSub *);
@@ -232,7 +237,7 @@ typedef struct OpusPoolCallbacks {
     void (*f4C)(int);
     int (*releaseParticles)(int);
     void (*releaseSub)(ScriptSub *);
-    u8 pad58[4];
+    void (*clearTable8Refs)(struct Oef2Hdr *); /* +0x58, see 09065 func_01B01008 */
     int (*f5C)(int);
     void (*initMemory)(struct OpusPool *);
 } OpusPoolCallbacks;
@@ -243,11 +248,27 @@ typedef struct OpusPoolCallbacks {
 typedef struct OpusCallbacks {
     BattleEffectOverlay effect;
     OpusPoolCallbacks pool;
-    u8 pad64[0x10];
+    union {
+        void (*stub)(void);
+        /* DEBT(TYPE): 09168 and 09169 use an overlay-local object here. */
+        void (*bindParticles)(void *, struct PppMngFull *, int, int);
+    } callback64;
+    u32 reserved68[3];
     OpTimedHandler timed;
     OpusDrawHandler *draw;         /* slot draw selector has bit 7 set */
     OpusCommandHandler *commands;  /* opcode has bit 8 set */
 } OpusCallbacks;
+
+#if defined(_R5900) || defined(__R5900__)
+typedef char OpusCallbacksLayout[
+    offsetof(OpusCallbacks, pool) == 0x40 &&
+    offsetof(OpusCallbacks, pool.clearTable8Refs) == 0x58 &&
+    offsetof(OpusCallbacks, callback64) == 0x64 &&
+    offsetof(OpusCallbacks, timed) == 0x74 &&
+    offsetof(OpusCallbacks, draw) == 0x78 &&
+    offsetof(OpusCallbacks, commands) == 0x7C &&
+    sizeof(OpusCallbacks) == 0x80 ? 1 : -1];
+#endif
 
 extern OpusCallbacks g_OpusCallbacks;
 

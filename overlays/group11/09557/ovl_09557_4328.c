@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ego.h"
 
 typedef struct {
     u8 pad00[0x1C];
@@ -26,13 +26,13 @@ typedef struct {
     int w20;
 } Arg4328_09557_4328;
 
-typedef struct Node_09557_4328 {
-    void *vtbl;
-    struct Node_09557_4328 *prev;
-    struct Node_09557_4328 *next;
-    struct Node_09557_4328 *head;
-    struct Node_09557_4328 *tail;
-    struct Node_09557_4328 *parent;
+typedef struct EgoShake {
+    EgoClass *klass;
+    struct EgoShake *prev;
+    struct EgoShake *next;
+    struct EgoShake *head;
+    struct EgoShake *tail;
+    struct EgoShake *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
@@ -40,14 +40,14 @@ typedef struct Node_09557_4328 {
     int w34;
     u8 pad38[0x08];
     u8 b40;
-} Node_09557_4328;
+} EgoShake;
 
 typedef struct {
-    Node_09557_4328 *n;
-    Node_09557_4328 *p;
+    EgoShake *n;
+    EgoShake *p;
 } Arg43A8_09557_4328;
 
-extern u8 D_01B02310[];
+extern EgoClass D_01B02310; /* EgoShake */
 
 
 void func_01B04328(Arg4328_09557_4328 *a)
@@ -67,15 +67,15 @@ void func_01B04328(Arg4328_09557_4328 *a)
     }
 }
 
-static inline void init_node(Node_09557_4328 *n, Node_09557_4328 *p, void *vtbl)
+static inline void init_node(EgoShake *n, EgoShake *p, EgoClass *klass)
 {
 #include "shared/init_node_09230_body.inc.c"
 }
 
 void func_01B043A8(Arg43A8_09557_4328 *a)
 {
-    Node_09557_4328 *n = a->n;
-    init_node(n, a->p, D_01B02310);
+    EgoShake *n = a->n;
+    init_node(n, a->p, &D_01B02310);
     n->b40 = 0;
     n->w34 = 0;
 }

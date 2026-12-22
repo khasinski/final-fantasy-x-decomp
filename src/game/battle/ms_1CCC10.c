@@ -334,50 +334,50 @@ void MsEffectProcess(int mode) {
     int i;
     BtlChr *c;
     BattleEffectOverlay *obj;
-    int one;
+    int drawPhase;
 
     switch (mode) {
-    case 0:
-        g_OpusCallbacks.effect.process0(0);
+    case EFFECT_BEFORE_CAMERA:
+        g_OpusCallbacks.effect.beforeCamera(0);
         break;
-    case 1:
-        g_OpusCallbacks.effect.process1(0);
+    case EFFECT_DRAW_PASS:
+        g_OpusCallbacks.effect.drawPass(0);
         break;
     }
     if (MsGetChrTop() != 0) {
         for (i = 0; i < 0x1F; i++) {
             c = MsGetChr(i);
             if ((u8)c->effectState == 4 || (u8)c->effectState == 5) {
-                one = 1;
+                drawPhase = EFFECT_DRAW_PASS;
                 obj = c->effectOverlay;
                 FlushCache(0);
-                if (mode != 0) {
-                    if (mode == one) {
+                if (mode != EFFECT_BEFORE_CAMERA) {
+                    if (mode == drawPhase) {
                         goto loop_c1; /* DEBT(GOTO): structured if/loop likely original */
                     }
                     continue;
                 }
-                obj->process0(0);
+                obj->beforeCamera(0);
                 continue;
             loop_c1:
-                obj->process1(0);
+                obj->drawPass(0);
             }
         }
     }
     if ((u8)D_00662618 == 4 || (u8)D_00662618 == 5) {
-        one = 1;
+        drawPhase = EFFECT_DRAW_PASS;
         obj = g_MsEventEffectOverlay;
         FlushCache(0);
-        if (mode != 0) {
-            if (mode == one) {
+        if (mode != EFFECT_BEFORE_CAMERA) {
+            if (mode == drawPhase) {
                 goto end_c1; /* DEBT(GOTO): structured if/loop likely original */
             }
             return;
         }
-        obj->process0(0);
+        obj->beforeCamera(0);
         return;
     end_c1:
-        obj->process1(0);
+        obj->drawPass(0);
     }
 }
 

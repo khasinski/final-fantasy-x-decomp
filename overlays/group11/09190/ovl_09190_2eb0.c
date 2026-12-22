@@ -1,15 +1,14 @@
+#include "ego.h"
 #include "ovl_resident.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
 
-typedef struct OvlNode_09190_2eb0 OvlNode_09190_2eb0;
-struct OvlNode_09190_2eb0 {
-    void *vtbl;
-    OvlNode_09190_2eb0 *p04;
-    OvlNode_09190_2eb0 *p08;
-    OvlNode_09190_2eb0 *p0C;
-    OvlNode_09190_2eb0 *p10;
-    OvlNode_09190_2eb0 *p14;
+typedef struct EgoTgtsView EgoTgtsView;
+struct EgoTgtsView {
+    EgoClass *klass;
+    EgoTgtsView *p04;
+    EgoTgtsView *p08;
+    EgoTgtsView *p0C;
+    EgoTgtsView *p10;
+    EgoTgtsView *p14;
     u16 h18;
     u8 b1A;
     u8 b1B;
@@ -24,8 +23,8 @@ struct OvlNode_09190_2eb0 {
 };
 
 typedef struct {
-    OvlNode_09190_2eb0 *p00;
-    OvlNode_09190_2eb0 *p04;
+    EgoTgtsView *p00;
+    EgoTgtsView *p04;
     int w08;
     int w0C;
     u8 b10;
@@ -38,7 +37,7 @@ typedef struct {
     u8 b0C;
 } Ovl4ab8Args;
 
-extern u8 D_01B01838[];
+extern EgoClass D_01B01838; /* EgoTgts */
 extern u8 *func_001E55F0(int, int *);
 extern void func_01B04AB8(Ovl4ab8Args *);
 
@@ -54,12 +53,12 @@ static __inline__ void call_4ab8(void *p00, void *p04, int w08, u8 b0C)
 
 void ovl_09190_2eb0(Ovl2eb0Args *args)
 {
-    OvlNode_09190_2eb0 *node = args->p00;
-    OvlNode_09190_2eb0 *parent = args->p04;
+    EgoTgtsView *node = args->p00;
+    EgoTgtsView *parent = args->p04;
     u8 *p;
     int i;
 
-    node->vtbl = D_01B01838;
+    node->klass = &D_01B01838;
     node->b1A = 0xFF;
     node->p10 = node;
     node->p0C = node;

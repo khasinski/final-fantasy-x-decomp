@@ -1,14 +1,14 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "vu0.h"
 #include "ovl_resident.h"
 
-typedef struct Node10518 {
-    void **vtbl;              /* 0x00 */
-    struct Node10518 *prev;   /* 0x04 */
-    struct Node10518 *next;   /* 0x08 */
-    struct Node10518 *tail;   /* 0x0C */
-    struct Node10518 *head;   /* 0x10 */
-    struct Node10518 *parent; /* 0x14 */
+typedef struct EgoFlash {
+    EgoClass *klass;              /* 0x00 */
+    struct EgoFlash *prev;   /* 0x04 */
+    struct EgoFlash *next;   /* 0x08 */
+    struct EgoFlash *tail;   /* 0x0C */
+    struct EgoFlash *head;   /* 0x10 */
+    struct EgoFlash *parent; /* 0x14 */
     u16 child_count;          /* 0x18 */
     u8 visit_id;              /* 0x1A */
     u8 pad1B[5];              /* 0x1B */
@@ -19,10 +19,10 @@ typedef struct Node10518 {
     s32 w58;                  /* 0x58 */
     u16 h5C;                  /* 0x5C */
     u8 b5E;                   /* 0x5E */
-} Node10518;
+} EgoFlash;
 
 typedef struct VisitCtx10518 {
-    Node10518 *node;          /* 0x00 */
+    EgoFlash *node;          /* 0x00 */
     u8 visited;               /* 0x04 */
     u8 visit_id;              /* 0x05 */
 } VisitCtx10518;
@@ -33,8 +33,8 @@ extern void g_fn_10750(void *msg);
 
 static inline void iter_children(VisitCtx10518 *it)
 {
-    Node10518 *root = it->node;
-    Node10518 *n;
+    EgoFlash *root = it->node;
+    EgoFlash *n;
 
     if (root->visit_id == it->visit_id) {
         it->visited = 0;
@@ -44,7 +44,7 @@ static inline void iter_children(VisitCtx10518 *it)
     while (n != root) {
         it->node = n;
         n = n->next;
-        ((void (*)(VisitCtx10518 *))it->node->vtbl[7])(it);
+        it->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)it);
     }
     it->node = root;
     root->visit_id = it->visit_id;
@@ -54,12 +54,12 @@ static inline void iter_children(VisitCtx10518 *it)
 void ovl_09199_01b10518(VisitCtx10518 *ctx)
 {
     s32 col[4];
-    Node10518 *msg[4];
+    EgoFlash *msg[4];
 
     iter_children(ctx);
 
     if (ctx->visited & 1) {
-        Node10518 *n = ctx->node;
+        EgoFlash *n = ctx->node;
         float *v20 = n->v20;
         if (n->w58 != 0) {
             __asm__ volatile("lqc2     $vf30, 0(%0)\n"

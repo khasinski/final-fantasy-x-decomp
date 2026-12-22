@@ -1,13 +1,8 @@
-#include "common.h"
+#include "p6_node.h"
 
 #include "ovl_resident.h"
-typedef struct Ovl09194Vtbl {
-    u8 pad00[0x1C];
-    void (*fn1C)(void *);
-} Ovl09194Vtbl;
-
 typedef struct Ovl09194Sub {
-    Ovl09194Vtbl *vtbl;
+    EgoClass *klass;
     u8 pad04[0x1C];
     union {
         struct {
@@ -82,25 +77,25 @@ void func_01B11C40(register Ovl09194Arg *arg)
         Ovl09194Call c;
         c.obj = node->f140;
         c.b5 = arg->b5;
-        c.obj->vtbl->fn1C(&c);
+        c.obj->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c);
     }
     {
         Ovl09194Call c;
         c.obj = node->f148;
         c.b5 = arg->b5;
-        c.obj->vtbl->fn1C(&c);
+        c.obj->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c);
     }
     {
         Ovl09194Call c;
         c.obj = node->f144;
         c.b5 = arg->b5;
-        c.obj->vtbl->fn1C(&c);
+        c.obj->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c);
     }
     if (node->v120.s.parent != 0) {
         Ovl09194Call c;
         c.obj = (Ovl09194Sub *)node->v120.s.parent;
         c.b5 = arg->b5;
-        c.obj->vtbl->fn1C(&c);
+        c.obj->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c);
     }
         D_01B04AF0[node->b14C](node->f60, &node->f148->v20);
         func_002DD068(vec, &node->f144->v20, node->f144->v20.s.w * 0.001f);

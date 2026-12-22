@@ -14,7 +14,7 @@ typedef struct {
     s32 w1C;                /* 0x01C */
     s32 timer;              /* 0x020 */
     u32 pad24;
-    P5Chr *p28;       /* 0x028 */
+    EgoChr *p28;       /* 0x028 */
     SubA340_P2C *p2C;       /* 0x02C */
     u8 pad30[0x660];
     u8 sub690[0x30];        /* 0x690 */

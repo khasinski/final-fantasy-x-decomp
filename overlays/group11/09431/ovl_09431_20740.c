@@ -1,17 +1,12 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 #include "ovl_resident.h"
-typedef struct {
-    u8 pad00[0x1C];
-    void (*fn1C)(void *);
-} VTable_09431_20740;
-
-typedef struct Node_09431_20740 {
-    VTable_09431_20740 *vtable;
+typedef struct EgoMovMat {
+    EgoClass *klass;
     u8 pad04[0x4];
-    struct Node_09431_20740 *next;
+    struct EgoMovMat *next;
     u8 pad0C[0x4];
-    struct Node_09431_20740 *child;
+    struct EgoMovMat *child;
     u8 pad14[0x6];
     u8 b1A;
     u8 pad1B[0x5];
@@ -24,41 +19,41 @@ typedef struct Node_09431_20740 {
     u8 padE0[0x50];
     float v130[3];
     float f13C;
-    struct Node_09431_20740 *p140;
-    struct Node_09431_20740 *p144;
+    struct EgoMovMat *p140;
+    struct EgoMovMat *p144;
     u8 pad148[0x8];
     float f150;
-    struct Node_09431_20740 *p154;
-} Node_09431_20740;
+    struct EgoMovMat *p154;
+} EgoMovMat;
 
 typedef struct {
-    Node_09431_20740 *node;
+    EgoMovMat *node;
     u8 flag4;
     u8 b05;
 } Traversal;
 
 extern void func_002DCFF8(void *, void *, void *, float);
 
-static inline void call_dep(Traversal *tmp, Node_09431_20740 *dep, u8 b05)
+static inline void call_dep(Traversal *tmp, EgoMovMat *dep, u8 b05)
 {
     tmp->b05 = b05;
     tmp->node = dep;
-    dep->vtable->fn1C(tmp);
+    dep->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)tmp);
 }
 
 void ovl_09431_20740(Traversal *ctx)
 {
     float v00[4];
-    Node_09431_20740 *n = ctx->node;
+    EgoMovMat *n = ctx->node;
 
     if (n->b1A == ctx->b05) {
         ctx->flag4 = 0;
     } else {
-        Node_09431_20740 *c = n->child;
+        EgoMovMat *c = n->child;
         while (c != n) {
             ctx->node = c;
             c = c->next;
-            ctx->node->vtable->fn1C(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)ctx);
         }
         ctx->node = n;
         n->b1A = ctx->b05;

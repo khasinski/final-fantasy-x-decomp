@@ -1,15 +1,11 @@
-#include "p6_overlay.h"
+#include "ego.h"
 
-/* F2 TU rank 117: unlink a P6Link from its ring. Compiled with -O0. */
+/* F2 TU rank 117: unlink an EgoListItm from its ring. Compiled with -O0. */
 
-typedef struct P6LinkArg1_09047_unlink {
-    P6Link *link;
-} P6LinkArg1_09047_unlink;
-
-void func_01B0B6A8(P6LinkArg1_09047_unlink *a)
+void func_01B0B6A8(EgoListItm **a)
 {
-    P6Link *link = a->link;
-    P6Link *next = link->next;
+    EgoListItm *link = *a;
+    EgoListItm *next = link->next;
 
     link->next->prev = link->prev;
     link->prev->next = link->next;

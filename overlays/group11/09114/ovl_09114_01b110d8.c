@@ -1,15 +1,16 @@
+#include "ego.h"
 #include "../../camera_commands.h"
 #include "vu0.h"
 #include "ovl_resident.h"
 
-typedef struct Node1168_09114_01b110d8 Node1168_09114_01b110d8;
-struct Node1168_09114_01b110d8 {
-    void *vtbl;
-    Node1168_09114_01b110d8 *prev;
-    Node1168_09114_01b110d8 *next;
-    Node1168_09114_01b110d8 *tail;
-    Node1168_09114_01b110d8 *head;
-    Node1168_09114_01b110d8 *parent;
+typedef struct EgoCam EgoCam;
+struct EgoCam {
+    EgoClass *klass;
+    EgoCam *prev;
+    EgoCam *next;
+    EgoCam *tail;
+    EgoCam *head;
+    EgoCam *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
@@ -38,7 +39,7 @@ struct Node1168_09114_01b110d8 {
     u8 b13B;
 };
 
-extern u8 g_vtable_1168[];
+extern EgoClass g_vtable_1168; /* EgoCam */
 extern int func_001CEA70(int, int, int);
 extern void func_001D9F08(int);
 extern int func_001A9DB8(s32, int);
@@ -70,12 +71,12 @@ void func_01B11120(CameraFlag *a)
 
 int func_01B11168(CameraInit *a)
 {
-    Node1168_09114_01b110d8 *n = a->object;
-    Node1168_09114_01b110d8 *p = a->parent;
+    EgoCam *n = a->object;
+    EgoCam *p = a->parent;
     u8 *v;
     float f;
 
-    n->vtbl = g_vtable_1168;
+    n->klass = &g_vtable_1168;
     n->b1A = 0xFF;
     n->head = n;
     n->tail = n;

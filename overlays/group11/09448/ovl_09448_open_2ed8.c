@@ -6,43 +6,43 @@
 extern void *D_01B006E0;
 extern int D_01B006E4;
 extern u8 D_01B00810[];
-extern P6RotNode30 D_01B00870;
-extern P6Obj150 D_01B008A0;
-extern P6Node D_01B00AC8;
-extern P6Node D_01B00AE8;
-extern P6ChrGroup D_01B00B10;
-extern P6GroupNodes D_01B01050;
-extern P6Obj150 D_01B01350[8];
-extern P6PartObj D_01B01DD0[8];
-extern P6MotionSlot D_01B025D0[8];
-extern P6FadeObj D_01B02790;
+extern EgoIVec D_01B00870;
+extern EgoStdMat D_01B008A0;
+extern EgoNode D_01B00AC8;
+extern EgoNode D_01B00AE8;
+extern EgoTgts D_01B00B10;
+extern EgoGroupNodes D_01B01050;
+extern EgoStdMat D_01B01350[8];
+extern EgoNdPart D_01B01DD0[8];
+extern EgoMotionSlot D_01B025D0[8];
+extern EgoFadeObj D_01B02790;
 extern struct HeapMgr D_01B0DCD0;
 extern void *D_01B0DCFC;
 
-extern void func_01B03640(P6ChrGroupArg *);
+extern void func_01B03640(EgoTgtsInit *);
 extern void func_01B04918(void *);
 extern void func_01B07990(void *);
 extern void func_01B07AC0(void *);
 extern void func_01B07BA0(void *);
 extern void func_01B08648(void *);
-extern void func_01B097D0(P6LinkArg *);
+extern void func_01B097D0(EgoStdMatInit *);
 extern void func_01B0B088(void *);
-extern void func_01B0B0C0(P6GroupMotion *);
-extern void func_01B0B930(P6PartArg *);
+extern void func_01B0B0C0(EgoGroupMotion *);
+extern void func_01B0B930(EgoPartArg *);
 extern void func_01B0C988(void *);
 
-void func_01B02ED8(P6GroupCallback *arg)
+void func_01B02ED8(EgoGroupCallback *arg)
 {
     union {
         void *p[6];
-        P6ChrGroupArg grp;
-        P6GroupFade fade;
-        P6LinkArg link;
-        P6PartArg part;
-        P6GroupMotion mot;
+        EgoTgtsInit grp;
+        EgoGroupFade fade;
+        EgoStdMatInit link;
+        EgoPartArg part;
+        EgoGroupMotion mot;
     } msg;
-    P6GroupEffect *eff = arg->effect;
-    P6FadeObj *fade = &D_01B02790;
+    EgoGroupEffect *eff = arg->effect;
+    EgoFadeObj *fade = &D_01B02790;
 
     eff->elapsed += 1.0f / 30.0f;
     eff->elapsed20 += 1.0f / 30.0f;
@@ -82,11 +82,11 @@ void func_01B02ED8(P6GroupCallback *arg)
     case 11:
         if (eff->frame > 15) {
             int i = eff->index;
-            P6ChrGroup *grp = &D_01B00B10;
-            P6Node30 *pos = &D_01B01050.pos[i];
-            P6Node30 *scl = &D_01B01050.scl[i];
-            P6Obj150 *xf = &D_01B01350[i];
-            P6PartObj *ppp = &D_01B01DD0[i];
+            EgoTgts *grp = &D_01B00B10;
+            EgoVec *pos = &D_01B01050.pos[i];
+            EgoVec *scl = &D_01B01050.scl[i];
+            EgoStdMat *xf = &D_01B01350[i];
+            EgoNdPart *ppp = &D_01B01DD0[i];
 
             msg.p[0] = pos;
             msg.p[1] = &D_01B00AC8;

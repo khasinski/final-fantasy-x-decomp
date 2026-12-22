@@ -1,14 +1,14 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct OvlNodeB OvlNodeB;
+typedef struct EgoThCst EgoThCst;
 
-struct OvlNodeB {
-    void *vtable;
-    OvlNodeB *prev;
-    OvlNodeB *next;
-    OvlNodeB *tail;
-    OvlNodeB *head;
-    OvlNodeB *parent;
+struct EgoThCst {
+    EgoClass *klass;
+    EgoThCst *prev;
+    EgoThCst *next;
+    EgoThCst *tail;
+    EgoThCst *head;
+    EgoThCst *parent;
     u16 child_count;
     u8 flag1A;
     u8 flag1B;
@@ -27,8 +27,8 @@ struct OvlNodeB {
 };
 
 typedef struct {
-    OvlNodeB *node;
-    OvlNodeB *parent;
+    EgoThCst *node;
+    EgoThCst *parent;
     void *p4C;
     void *p44;
     void *p50;
@@ -36,16 +36,16 @@ typedef struct {
     void *p48;
 } InitArgsB;
 
-extern u8 OVL_NODE_INIT_B_VTABLE[];
+extern EgoClass OVL_NODE_INIT_B_VTABLE; /* EgoThCst */
 extern void func_00282478(void *);
 
 void OVL_NODE_INIT_B_FUNC(InitArgsB *args)
 {
     InitArgsB *ap = args;
-    OvlNodeB *node = ap->node;
-    OvlNodeB *parent = ap->parent;
+    EgoThCst *node = ap->node;
+    EgoThCst *parent = ap->parent;
 
-    node->vtable = OVL_NODE_INIT_B_VTABLE;
+    node->klass = &OVL_NODE_INIT_B_VTABLE;
     node->flag1A = 0xFF;
     node->head = node;
     node->tail = node;

@@ -41,7 +41,7 @@ extern s32 D_01B00904;
 extern u8 D_01B00A20[];
 extern u8 D_01B00A50[];
 extern ComponentTransformNode D_01B00AB0;
-extern P6Node D_01B00CF0;
+extern EgoNode D_01B00CF0;
 extern ParticleNode D_01B00D30;
 struct Pool;
 extern struct Pool D_01B00D70;
@@ -57,15 +57,15 @@ extern ModelLight D_01B06D30;
 extern u8 D_01B06DF0[];
 extern BlurNode D_01B06E30;
 extern ColorTransition D_01B06F30;
-extern P5Chr D_01B06FF0;
-extern P5Chr D_01B07090;
+extern EgoChr D_01B06FF0;
+extern EgoChr D_01B07090;
 extern SceneTranslation D_01B07130[2];
-extern P6Node30 D_01B07270[9];
+extern EgoVec D_01B07270[9];
 /* DEBT(ORDER): Separate relocations for the state 22 initializer and
    the two joint W stores at D_01B07270 indices 1, 5 and 6 respectively. */
-extern P6Node30 D_01B072A0;
-extern P6Node30 D_01B07360;
-extern P6Node30 D_01B07390;
+extern EgoVec D_01B072A0;
+extern EgoVec D_01B07360;
+extern EgoVec D_01B07390;
 extern u8 D_01B07750[];
 extern ComponentTransformNode D_01B077B0[6];
 extern AnimationNode D_01B08CB0[6];
@@ -99,15 +99,15 @@ extern void func_01B10498(void *);
 extern void func_01B10690(ColorTransitionMessage *);
 extern void func_01B106E0(ColorTransitionMessage *);
 typedef struct {
-    P5Chr *object;
+    EgoChr *object;
     s32 bone;
     float *position;
 } BonePositionMessage_09199_c000;
 
 extern void func_01B11618(BonePositionMessage_09199_c000 *);
 extern void func_01B11B20(CharacterNodeInit *);
-extern void func_01B11BC0(P5Chr **);
-extern void func_01B11CC8(P5Chr **);
+extern void func_01B11BC0(EgoChr **);
+extern void func_01B11CC8(EgoChr **);
 extern void func_01B148C0(ModelLightInit *);
 extern void func_01B149F0(void *);
 
@@ -216,12 +216,12 @@ void func_01B0C000(ArgC000 *arg)
     LinkedEffectNode *mDC;
     LinkedEffectNode *mE0;
     LinkedEffectNode *mE4;
-    P5Chr *mE8;
-    P5Chr *mEC;
+    EgoChr *mE8;
+    EgoChr *mEC;
     SceneTaskLink *taskToUnlink;
-    P6Node30 *center = &D_01B07270[4];
-    P6Node30 *p73c0 = center + 3;
-    P6Node30 *p7270 = center - 4;
+    EgoVec *center = &D_01B07270[4];
+    EgoVec *p73c0 = center + 3;
+    EgoVec *p7270 = center - 4;
     ModelLight *p6d30 = &D_01B06D30;
     BlurNode *p6e30 = &D_01B06E30;
     ColorTransition *p6f30 = &D_01B06F30;
@@ -231,16 +231,16 @@ void func_01B0C000(ArgC000 *arg)
     u8 *rotationBase = sharedRotation;
     SceneCharacterTransform *p6bd0 = &D_01B06BD0;
     u8 *scaleNode = D_01B00A50;
-    P5Chr *p7090 = &D_01B07090;
+    EgoChr *p7090 = &D_01B07090;
     SceneTranslation *p7130 = &D_01B07130[0];
     SceneTranslation *p7180 = &D_01B07130[1];
     ParticleTracker *p5280 = &D_01B05280;
-    P6Node30 *p72a0 = center - 3;
-    P6Node30 *p72d0 = center - 2;
-    P6Node30 *p7300 = center - 1;
-    P6Node30 *p7360 = center + 1;
-    P6Node30 *p7390 = center + 2;
-    P6Node30 *p73f0 = center + 4;
+    EgoVec *p72a0 = center - 3;
+    EgoVec *p72d0 = center - 2;
+    EgoVec *p7300 = center - 1;
+    EgoVec *p7360 = center + 1;
+    EgoVec *p7390 = center + 2;
+    EgoVec *p73f0 = center + 4;
     ComponentTransformNode *p77b0 = &D_01B077B0[0];
     ComponentTransformNode *p7900 = &D_01B077B0[1];
     AnimationNode *p8cb0 = &D_01B08CB0[0];
@@ -252,7 +252,7 @@ void func_01B0C000(ArgC000 *arg)
     LinkedEffectNode *p51e0 = &D_01B051E0[0];
     LinkedEffectNode *p5230 = &D_01B051E0[1];
     ParticleTracker *p52c0 = &D_01B052C0;
-    P5Chr *p6ff0 = &D_01B06FF0;
+    EgoChr *p6ff0 = &D_01B06FF0;
     ComponentTransformNode *p7a50 = &D_01B077B0[2];
     ComponentTransformNode *p7e40 = &D_01B077B0[5];
     AnimationNode *p8eb0 = &D_01B08CB0[2];
@@ -288,7 +288,7 @@ retry:
             func_01B11B20(&m->character);
         }
         m50.lightInit.object = p6d30;
-        m->lightInit.parent = (struct P6Node *)&D_01B00D30;
+        m->lightInit.parent = (struct EgoNode *)&D_01B00D30;
         func_01B148C0(&m->lightInit);
         p6d30->factors[3] = 0.3f;
         p6d30->factors[2] = 0.3f;
@@ -416,7 +416,7 @@ retry:
                 *(volatile float *)&p7270->v.w = 0.08000000566244125f;
                 /* DEBT(ORDER): Use the typed ring parent at offset 4 and separate
                    transform stores to keep the parent after the Z and W writes. */
-                ((P6LinkArg *)m)->ringParent = &D_01B00CF0;
+                ((EgoStdMatInit *)m)->ringParent = &D_01B00CF0;
                 *(void *volatile *)&((ComponentTransformInit *)&m50)->position = p7130;
                 r2 = D_01B07750;
                 ((ComponentTransformInit *)&m50)->rotation = r2;
@@ -456,7 +456,7 @@ retry:
                 /* DEBT(ORDER): Keep r4 in a0 through the object store
                    so the position address is ready before the parent store. */
                 asm("" : "+m"(m50.transform.object) : "r"(r4));
-                ((P6Node30 *)r4)->v.w = 1.0f;
+                ((EgoVec *)r4)->v.w = 1.0f;
                 m->transform.parent = &D_01B00CF0;
                 m50.transform.position = p7390;
                 m50.transform.rotation = rotationBase;
@@ -480,13 +480,13 @@ retry:
             m50.bonePosition.position = &p7360->v.x;
             func_01B11618(&m->bonePosition);
             {
-                P6Node30 *pos = p7360;
+                EgoVec *pos = p7360;
                 r4 = &D_01B07360;
                 m50.transform.object = p7ba0;
                 m->transform.componentData = &D_01B00AB0;
                 /* DEBT(ORDER): Keep the W store separate from the position pointer store. */
-                *(volatile float *)&((P6Node30 *)r4)->v.w = 1.0f;
-                ((P6LinkArg *)m)->ringParent = &D_01B00CF0;
+                *(volatile float *)&((EgoVec *)r4)->v.w = 1.0f;
+                ((EgoStdMatInit *)m)->ringParent = &D_01B00CF0;
                 m50.transform.position = pos;
                 m50.transform.rotation = rotationBase;
                 m50.transform.scale = p73c0;
@@ -530,7 +530,7 @@ retry:
         break;
     case 22:
         if (s7->w2C >= 20) {
-            P6Node *parent = &D_01B00CF0;
+            EgoNode *parent = &D_01B00CF0;
             Msg50 *m = &m50;
             m50.p.p0 = &D_01B072A0;
             m->p.p4 = parent;
@@ -542,7 +542,7 @@ retry:
             p72a0->v.z = 1.0f;
             p72a0->v.w = 0.03f;
             /* DEBT(ORDER): As in state 11, store the ring parent after Z and W. */
-            ((P6LinkArg *)m)->ringParent = parent;
+            ((EgoStdMatInit *)m)->ringParent = parent;
             ((ComponentTransformInit *)&m50)->position = p7130;
             ((ComponentTransformInit *)&m50)->rotation = rotationBase;
             ((ComponentTransformInit *)&m50)->scale = p72a0;
@@ -677,7 +677,7 @@ retry:
         m50.transform.object = p7e40;
         m->transform.componentData = &D_01B00AB0;
         /* DEBT(ORDER): As in state 11, store the ring parent after Z and W. */
-        ((P6LinkArg *)m)->ringParent = &D_01B00CF0;
+        ((EgoStdMatInit *)m)->ringParent = &D_01B00CF0;
         ((ComponentTransformInit *)&m50)->position = p6df0;
         ((ComponentTransformInit *)&m50)->rotation = rotationBase;
         ((ComponentTransformInit *)&m50)->scale = p73f0;

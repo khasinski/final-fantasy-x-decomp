@@ -5,12 +5,12 @@
 #include "ovl_resident.h"
 typedef struct {
     ModelLight *obj;
-} P6FadeArg;
+} EgoFadeArg;
 
 extern void func_01B08500(void *);
 extern void func_00173A38(int *);
 
-void func_01B07D40(register P6FadeArg *arg)
+void func_01B07D40(register EgoFadeArg *arg)
 {
     float one[4] __attribute__((aligned(16)));
     int amb[4] __attribute__((aligned(16)));

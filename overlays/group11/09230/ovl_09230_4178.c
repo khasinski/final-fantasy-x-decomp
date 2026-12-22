@@ -1,13 +1,13 @@
-#include "common.h"
+#include "ego.h"
 
 #include "ovl_resident.h"
-typedef struct Node4178 {
-    void *vt;
-    struct Node4178 *prev;
-    struct Node4178 *next;
-    struct Node4178 *tail;
-    struct Node4178 *head;
-    struct Node4178 *parent;
+typedef struct EgoOvrMat {
+    EgoClass *klass;
+    struct EgoOvrMat *prev;
+    struct EgoOvrMat *next;
+    struct EgoOvrMat *tail;
+    struct EgoOvrMat *head;
+    struct EgoOvrMat *parent;
     u16 count;
     u8 flag1A;
     u8 flag1B;
@@ -32,11 +32,11 @@ typedef struct Node4178 {
     int f1F4;
     int f1F8;
     int f1FC;
-} Node4178;
+} EgoOvrMat;
 
 typedef struct Arg4178_09230 {
-    Node4178 *node;
-    Node4178 *parent;
+    EgoOvrMat *node;
+    EgoOvrMat *parent;
     int f8;
     int fC;
     int f10;
@@ -45,7 +45,7 @@ typedef struct Arg4178_09230 {
     int f1C;
 } Arg4178_09230;
 
-extern u8 D_01B020E0[];
+extern EgoClass D_01B020E0; /* EgoOvrMat */
 struct Chr;
 
 static inline float load_1e6(void)
@@ -58,10 +58,10 @@ static inline float load_1e6(void)
 void func_01B04178(Arg4178_09230 *a0)
 {
     Arg4178_09230 *arg = a0;
-    Node4178 *n = arg->node;
-    Node4178 *p = arg->parent;
+    EgoOvrMat *n = arg->node;
+    EgoOvrMat *p = arg->parent;
 
-    n->vt = D_01B020E0;
+    n->klass = &D_01B020E0;
     n->flag1A = 0xFF;
     n->head = n;
     n->tail = n;

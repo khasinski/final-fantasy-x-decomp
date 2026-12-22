@@ -3,29 +3,29 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern P6PairModes D_01B004E0[];
+extern EgoPairModes D_01B004E0[];
 
 extern void func_01B17580(void *);
 
-void func_01B0AE48(P6PairTask9622 *s0) {
-    P6Messages6 args;
+void func_01B0AE48(EgoPairTask9622 *s0) {
+    EgoMessages6 args;
     void *m30[1];
-    P6Pair9622 *s4 = s0->work;
+    EgoPair9622 *s4 = s0->work;
 
 loop:
     switch (s4->common.state) {
     case 0: {
-        P6PairActor *chr = s4->common.actor;
+        EgoPairActor *chr = s4->common.actor;
         func_001CE050(chr->animation, 178);
         s4->common.state += 1;
         break;
     }
     case 1: {
-        P6PairActor *chr = s4->common.actor;
+        EgoPairActor *chr = s4->common.actor;
         if (func_001CE1A8(chr->animation) != 0) {
-            P6Node30 *s2 = &s4->common.origin;
-            P6Node30 *s1 = &s4->common.scale;
-            P6Obj150 *s3 = &s4->first;
+            EgoVec *s2 = &s4->common.origin;
+            EgoVec *s1 = &s4->common.scale;
+            EgoStdMat *s3 = &s4->first;
             chr = s4->common.actor;
             func_001CE050(chr->animation, 179);
 
@@ -84,8 +84,8 @@ loop:
         }
         break;
     case 10: {
-        P6Node30 *s1 = &s4->common.secondScale;
-        P6Obj150 *s2 = &s4->second;
+        EgoVec *s1 = &s4->common.secondScale;
+        EgoStdMat *s2 = &s4->second;
         args[0] = s1;
         args[1] = D_01B00978;
         func_01B11D30(args);
@@ -128,14 +128,14 @@ loop:
         }
         break;
     case 20: {
-        P6PairActor *chr = s4->common.actor;
+        EgoPairActor *chr = s4->common.actor;
         func_001CE050(chr->animation, 180);
         s4->common.side = 0;
         s4->common.state += 1;
         break;
     }
     case 21: {
-        P6PairActor *chr = s4->common.actor;
+        EgoPairActor *chr = s4->common.actor;
         if (func_001CE1A8(chr->animation) != 0) {
             chr = s4->common.actor;
             func_001CE2F0(chr->animation, 0);

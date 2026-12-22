@@ -26,8 +26,8 @@ static inline void call_B790(void *a, void *b, void *c)
     func_01B0B790(&arg);
 }
 
-static inline void initDraw(CharacterDraw *draw, P6Node *parent, CharacterNode *source,
-                            P6Obj150 *transform, P6Node30 *light, void *resource)
+static inline void initDraw(CharacterDraw *draw, EgoNode *parent, CharacterNode *source,
+                            EgoStdMat *transform, EgoVec *light, void *resource)
 {
     CharacterInit arg;
     arg.transform = transform;
@@ -53,9 +53,9 @@ static inline void buildModel(CharacterDraw *draw, MdcHdr *buffer, s32 size)
     func_01B05C78(&arg);
 }
 
-void func_01B04080(CharacterEffect *s, CharacterNode *source, P6Obj150 *transform, MdcHdr *buffer, s32 size)
+void func_01B04080(CharacterEffect *s, CharacterNode *source, EgoStdMat *transform, MdcHdr *buffer, s32 size)
 {
-    P6Node30 *light = &s->light;
+    EgoVec *light = &s->light;
     CharacterDraw *draw = &s->draw;
     void *res;
 
@@ -63,13 +63,13 @@ void func_01B04080(CharacterEffect *s, CharacterNode *source, P6Obj150 *transfor
     call_FFF8(D_01B00B80, s);
     call_B790(light, D_01B00B98, transform);
     {
-        P6Node30 *scale = transform->n2;
+        EgoVec *scale = transform->n2;
         s->f110 = (1.0f / scale->v.w) * 0.0f;
         s->f114 = (1.0f / scale->v.w) * -4.5f;
         s->f118 = (1.0f / scale->v.w) * -3.2f;
     }
     res = func_002B49A0(D_01B007A8, 2, 0xD);
-    initDraw(draw, (P6Node *)D_01B00B98, source, transform, light, res);
+    initDraw(draw, (EgoNode *)D_01B00B98, source, transform, light, res);
     buildModel(draw, buffer, size);
     s->source = source;
     s->state = 0;

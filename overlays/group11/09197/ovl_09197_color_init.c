@@ -1,17 +1,18 @@
+#include "ego.h"
 #include "vu0.h"
 #include "p7_overlay.h"
 
 typedef struct {
-    void *descriptor;
+    EgoClass *klass;
     u8 pad04[0x1C];
     float startColor[4];
     float endColor[4];
     u8 pad40[0x18];
     int active;
-} ColorEffect_09197_color_init;
+} EgoBgAmb;
 
-extern u8 D_01B08CF0[];
-extern void func_01B0C720(ColorEffect_09197_color_init **);
+extern EgoClass D_01B08CF0; /* EgoBgAmb */
+extern void func_01B0C720(EgoBgAmb **);
 
 /* DEBT(REG): the original helper uses $2 to broadcast 128.0f
  * as the intensity to a float color and its packed integer counterpart. */
@@ -28,12 +29,12 @@ extern void func_01B0C720(ColorEffect_09197_color_init **);
         "sqc2 $vf28, 0(%2)" \
         : : "r"(start), "r"(end), "r"(packed) : "$2", "memory")
 
-void func_01B0C320(ColorEffect_09197_color_init **command)
+void func_01B0C320(EgoBgAmb **command)
 {
-    ColorEffect_09197_color_init *effect;
+    EgoBgAmb *effect;
     int packed[4] __attribute__((aligned(16)));
 
-    (*command)->descriptor = D_01B08CF0;
+    (*command)->klass = &D_01B08CF0;
     effect = *command;
     func_01B0C720(command);
     /* DEBT(FAKE): INIT_COLORS supplies the handwritten lui sequence at this use. */

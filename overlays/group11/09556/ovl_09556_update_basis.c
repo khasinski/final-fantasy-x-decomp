@@ -1,20 +1,15 @@
-#include "common.h"
+#include "p6_node.h"
 #include "vu0.h"
 
 #include "ovl_resident.h"
-typedef struct Node_09556_update_basis Node_09556_update_basis;
+typedef struct EgoMovMat EgoMovMat;
 typedef struct Update_09556_update_basis Update_09556_update_basis;
-typedef struct {
-    u8 pad0[0x1C];
-    void (*update)(Update_09556_update_basis *);
-} Vtable_09556_update_basis;
-
-struct Node_09556_update_basis {
-    Vtable_09556_update_basis *vt;
+struct EgoMovMat {
+    EgoClass *klass;
     u8 pad4[4];
-    Node_09556_update_basis *next;
+    EgoMovMat *next;
     u8 padC[4];
-    Node_09556_update_basis *child;
+    EgoMovMat *child;
     u8 pad14[6];
     u8 tick;
     u8 pad1B[5];
@@ -23,26 +18,26 @@ struct Node_09556_update_basis {
     float matrix[16];
     u8 padE0[0x50];
     float scale[4];
-    Node_09556_update_basis *start, *width;
+    EgoMovMat *start, *width;
     u8 pad148[8];
     float blend;
     int horizontal;
-    Node_09556_update_basis *end;
+    EgoMovMat *end;
 };
 struct Update_09556_update_basis {
-    Node_09556_update_basis *node;
+    EgoMovMat *node;
     u8 dirty, tick;
     u8 pad[10];
 };
 
 extern void func_002DCFF8(float *, float *, float *, float);
 
-static inline void update_child(Node_09556_update_basis *child, Update_09556_update_basis *ctx)
+static inline void update_child(EgoMovMat *child, Update_09556_update_basis *ctx)
 {
     Update_09556_update_basis msg;
     msg.node = child;
     msg.tick = ctx->tick;
-    child->vt->update(&msg);
+    child->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&msg);
 }
 
 static inline float horizontal_length(float *v)
@@ -64,15 +59,15 @@ static inline float horizontal_length(float *v)
 
 void func_01B06468(Update_09556_update_basis *ctx)
 {
-    Node_09556_update_basis *n = ctx->node;
+    EgoMovMat *n = ctx->node;
     if (n->tick == ctx->tick) {
         ctx->dirty = 0;
     } else {
-        Node_09556_update_basis *c = n->child;
+        EgoMovMat *c = n->child;
         while (c != n) {
             ctx->node = c;
             c = c->next;
-            ctx->node->vt->update(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = n;
         n->tick = ctx->tick;

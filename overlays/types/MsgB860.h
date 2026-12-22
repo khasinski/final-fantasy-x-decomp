@@ -1,13 +1,13 @@
 #ifndef OVL_TYPES_MSGB860_H
 #define OVL_TYPES_MSGB860_H
 
-#include "common.h"
+#include "ego.h"
 
 typedef struct MsgB860 MsgB860;
 typedef struct NodeB860 NodeB860;
 
 struct NodeB860 {
-    void **vtable;  /* 0x00 */
+    EgoClass *klass;  /* 0x00 */
     u8 pad04[0x04]; /* 0x04 */
     NodeB860 *next; /* 0x08 */
     u8 pad0C[0x04]; /* 0x0C */

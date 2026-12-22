@@ -1,37 +1,31 @@
-#include "p6_overlay.h"
+#include "ego.h"
 
-/* F2 TU rank 67: P6TaskObj check / constructor. Compiled with -O0. */
+/* F2 TU rank 67: EgoTask check / constructor. Compiled with -O0. */
 
-typedef struct P6TaskInit {
-    P6TaskObj *obj;
-    void (*func)();
-    int arg;
-} P6TaskInit;
+extern EgoClass D_01B02790; /* EgoTask */
 
-extern P6NodeVt D_01B02790;
-
-void func_01B0B818(P6TaskMsg *a)
+void func_01B0B818(EgoTaskMsg *a)
 {
     u32 flags;
-    P6TaskObj *self;
+    EgoListItm *self;
 
     flags = a->obj->flags;
     if (flags & 1) {
-        self = a->obj;
-        self->vt->fn[7](&self);
-        a->res = 1;
+        self = &a->obj->link;
+        self->klass->methods[EGO_LIST_UNLINK].unlink(&self);
+        a->removed = 1;
     } else {
-        a->res = 0;
+        a->removed = 0;
     }
 }
 
-void func_01B0B8A8(P6TaskInit *a)
+void func_01B0B8A8(EgoTaskInit *a)
 {
-    P6TaskObj *t;
+    EgoListItm *t;
 
-    a->obj->vt = &D_01B02790;
-    t = a->obj;
+    a->obj->link.klass = &D_01B02790;
+    t = &a->obj->link;
     t->next = t->prev = t;
     a->obj->func = a->func;
-    a->obj->arg = a->arg;
+    a->obj->context = a->context;
 }

@@ -1,22 +1,22 @@
 #include "model_node.h"
 #include "ovl_resident.h"
 
-extern u8 D_01B03670[];
+extern EgoClass D_01B03670; /* EgoChrOvr */
 
 void func_01B05E38(CharacterInit *arg)
 {
     CharacterMessage message;
     CharacterDraw *draw = arg->draw;
-    draw->node.vt = (P6NodeVt *)D_01B03670;
-    P6LinkChild(&draw->node, arg->parent);
+    draw->node.klass = &D_01B03670;
+    EgoLinkChild(&draw->node, arg->parent);
     func_002DD128(draw->matrix);
 
     {
         volatile CharacterDraw *ordered = draw; /* DEBT(FAKE): volatile pointer only steers field store order */
-        P6Node30 *light = arg->light;
+        EgoVec *light = arg->light;
         u32 col;
         void *resource;
-        P6Obj150 *transform;
+        EgoStdMat *transform;
         u8 baseLevel;
         float f84;
         u16 flags;

@@ -1,13 +1,13 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "blur_pkt.h"
 #include "ovl_resident.h"
 
-typedef struct Node4EB8 {
-    void **vtable;
+typedef struct EgdBlur {
+    EgoClass *klass;
     u32 unk04;
-    struct Node4EB8 *next;
+    struct EgdBlur *next;
     u32 unk0C;
-    struct Node4EB8 *head;
+    struct EgdBlur *head;
     u32 unk14;
     u16 unk18;
     u8 b1A;
@@ -20,10 +20,10 @@ typedef struct Node4EB8 {
     u8 b2A;
     u8 b2B;
     float f2C;
-} Node4EB8;
+} EgdBlur;
 
 typedef struct Ctx4EB8 {
-    Node4EB8 *cur;
+    EgdBlur *cur;
     u8 b04;
     u8 b05;
 } Ctx4EB8;
@@ -39,8 +39,8 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
     void *arg80;
     void *arg84;
     s32 dbIdx;
-    Node4EB8 *s2;
-    Node4EB8 *cur;
+    EgdBlur *s2;
+    EgdBlur *cur;
     float weight;
     float alpha;
     u8 *dbuf;
@@ -50,11 +50,11 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
     if (s2->b1A == arg0->b05) {
         arg0->b04 = 0;
     } else {
-        Node4EB8 *s0 = s2->head;
+        EgdBlur *s0 = s2->head;
         while (s0 != s2) {
             arg0->cur = s0;
             s0 = s0->next;
-            ((void (*)(Ctx4EB8 *))arg0->cur->vtable[7])(arg0);
+            arg0->cur->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)arg0);
         }
         arg0->cur = s2;
         s2->b1A = arg0->b05;

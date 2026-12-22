@@ -1,33 +1,28 @@
-#include "common.h"
+#include "p6_node.h"
 #include "vu0.h"
 
-typedef struct Node Node;
+typedef struct EgoMovMat EgoMovMat;
 typedef struct Msg Msg;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*update)(Msg *);
-} Vtable;
-
 struct Msg {
-    Node *node;
+    EgoMovMat *node;
     u8 dirty;
     u8 tick;
     u8 pad06[10];
 };
 
 typedef struct {
-    Vtable *vtable;
+    EgoClass *klass;
     u8 pad04[0x1C];
     float v20[4];
 } VecNode;
 
-struct Node {
-    Vtable *vtable;     /* 0x000 */
+struct EgoMovMat {
+    EgoClass *klass;     /* 0x000 */
     u8 pad04[0x04];
-    Node *next;         /* 0x008 */
+    EgoMovMat *next;         /* 0x008 */
     u8 pad0C[0x04];
-    Node *child;        /* 0x010 */
+    EgoMovMat *child;        /* 0x010 */
     u8 pad14[0x06];
     u8 tick;            /* 0x01A */
     u8 pad1B[0x05];
@@ -36,7 +31,7 @@ struct Node {
     float mA0[4][4];    /* 0x0A0 */
     float mE0[4][4];    /* 0x0E0 */
     u8 pad120[0x0C];
-    Node *parent;       /* 0x12C */
+    EgoMovMat *parent;       /* 0x12C */
     float v130[4];      /* 0x130 */
     u8 pad140[0x04];
     VecNode *scaleNode; /* 0x144 */
@@ -44,7 +39,7 @@ struct Node {
     u8 mode;            /* 0x14C */
     u8 reattach;        /* 0x14D */
     u8 pad14E[0x02];
-    Node *newParent;    /* 0x150 */
+    EgoMovMat *newParent;    /* 0x150 */
     u8 pad154[0x0C];
     float m160[4][4];   /* 0x160 */
     float v1A0[4];      /* 0x1A0 */
@@ -76,17 +71,17 @@ void OVL_9617_FUNC(Msg *msg)
     Msg m2;
     Msg m3;
     void *tailArg;
-    Node *node = msg->node;
-    Node *parent = node->parent;
+    EgoMovMat *node = msg->node;
+    EgoMovMat *parent = node->parent;
 
     if (node->tick == msg->tick) {
         msg->dirty = 0;
     } else {
-        Node *c = node->child;
+        EgoMovMat *c = node->child;
         while (c != node) {
             msg->node = c;
             c = c->next;
-            msg->node->vtable->update(msg);
+            msg->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)msg);
         }
         msg->node = node;
         node->tick = msg->tick;
@@ -98,23 +93,23 @@ void OVL_9617_FUNC(Msg *msg)
     }
 
     {
-        Node *n = (Node *)node->scaleNode;
+        EgoMovMat *n = (EgoMovMat *)node->scaleNode;
         m1.tick = msg->tick;
         m1.node = n;
-        n->vtable->update(&m1);
+        n->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m1);
     }
 
     {
-        Node *n = (Node *)node->rotNode;
+        EgoMovMat *n = (EgoMovMat *)node->rotNode;
         m2.tick = msg->tick;
         m2.node = n;
-        n->vtable->update(&m2);
+        n->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m2);
     }
 
     if (parent != 0) {
         m3.node = parent;
         m3.tick = msg->tick;
-        parent->vtable->update(&m3);
+        parent->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m3);
     }
 
     OVL_9617_ROT_TBL[node->mode](&mat0[0][0], node->rotNode->v20);
@@ -144,7 +139,7 @@ void OVL_9617_FUNC(Msg *msg)
             node->f1B4 = node->f1B8;
             m3.node = node->newParent;
             m3.tick = msg->tick;
-            m3.node->vtable->update(&m3);
+            m3.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m3);
 
             func_002DCF48(&mat0[0][0], &node->newParent->mA0[0][0]);
             {

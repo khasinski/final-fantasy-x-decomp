@@ -1,9 +1,9 @@
 #include "p6_overlay.h"
 
-extern P6NodeVt D_01B08BD0;
+extern EgoClass D_01B08BD0; /* EgoLookAng */
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x14];
     void *p30;
     void *p34;
@@ -18,7 +18,7 @@ typedef struct {
 
 typedef struct {
     ObjA000_09197_a000 *obj;
-    P6Node *parent;
+    EgoNode *parent;
     void *p08;
     void *p0C;
 } ArgA000_09197_a000;
@@ -26,7 +26,7 @@ typedef struct {
 void func_01B0A000(ArgA000_09197_a000 *a)
 {
     ObjA000_09197_a000 *o = a->obj;
-    P6Node *p = a->parent;
+    EgoNode *p = a->parent;
 
     o->node.mark = 0xFF;
     o->node.last = &o->node;
@@ -52,5 +52,5 @@ void func_01B0A000(ArgA000_09197_a000 *a)
     o->b50 = 0;
     o->b51 = 0;
     o->w38 = 0;
-    a->obj->node.vt = &D_01B08BD0;
+    a->obj->node.klass = &D_01B08BD0;
 }

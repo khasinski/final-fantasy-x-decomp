@@ -1,15 +1,15 @@
-/* Shared P6 -O2 helper: P6Node append child (hash 2c52c1, 52B). */
+/* Shared P6 -O2 helper: EgoNode append child (hash 2c52c1, 52B). */
 #include "p6_overlay.h"
 
 typedef struct {
-    P6Node *parent;
-    P6Node *node;
-} P6AppendArg;
+    EgoNode *parent;
+    EgoNode *node;
+} EgoAppendArg;
 
-void func_01B03468(P6AppendArg *arg)
+void func_01B03468(EgoAppendArg *arg)
 {
-    P6Node *p = arg->parent;
-    P6Node *n = arg->node;
+    EgoNode *p = arg->parent;
+    EgoNode *n = arg->node;
 
     n->next = p;
     p->count++;

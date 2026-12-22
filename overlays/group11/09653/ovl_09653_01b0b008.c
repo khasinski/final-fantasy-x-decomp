@@ -23,12 +23,12 @@ typedef struct {
 } ArgB008;
 
 extern ComponentTransformNode D_01B00AC0;
-extern P6Node D_01B00D60;
+extern EgoNode D_01B00D60;
 extern ParticleTracker D_01B052D0;
 extern CameraTargetState D_01B05310;
 extern TargetGroup D_01B05450;
 extern ModelLight D_01B06D40;
-extern P5Chr D_01B070A0;
+extern EgoChr D_01B070A0;
 extern SceneTranslation D_01B07190[3];
 extern SceneVectorNode D_01B07340[6];
 extern ComponentTransformNode D_01B080F0;
@@ -59,8 +59,8 @@ extern void func_01B15010(SceneTranslationInit *);
 extern void func_01B16360(SceneTransformInit *);
 
 typedef union {
-    struct { P5Chr *character; float *position; } query;
-    struct { SceneRotationNode *object; P6Node *parent; } rotation;
+    struct { EgoChr *character; float *position; } query;
+    struct { SceneRotationNode *object; EgoNode *parent; } rotation;
     CameraTarget camera;
 } SceneCommand_09653;
 
@@ -75,7 +75,7 @@ static inline void set_translation(SceneTranslation *node, float x, float y, flo
     node->translation[0] = x;
 }
 
-static inline void initCharacterNode(P5Chr *object, void *parent, u8 *base90c, u8 flags) {
+static inline void initCharacterNode(EgoChr *object, void *parent, u8 *base90c, u8 flags) {
     CharacterNodeInit m;
     CharacterNodeInit *mp = &m;
     s32 w8;
@@ -90,7 +90,7 @@ static inline void initCharacterNode(P5Chr *object, void *parent, u8 *base90c, u
     func_01B110E8(mp);
 }
 
-static inline void initVectorNode(SceneVectorNode *object, P6Node *parent) {
+static inline void initVectorNode(SceneVectorNode *object, EgoNode *parent) {
     VectorNodeInit m;
     /* DEBT(REG): The argument register is live before the message stores, so reload skips a0 for them. */
     register VectorNodeInit *ap __asm__("$4") = &m;
@@ -101,34 +101,34 @@ static inline void initVectorNode(SceneVectorNode *object, P6Node *parent) {
     func_01B14B40(ap);
 }
 
-static inline void queryInitialPosition(P5Chr *object, float *position) {
+static inline void queryInitialPosition(EgoChr *object, float *position) {
     SceneCommand_09653 message = {{object, position}};
     func_01B10F60(&message);
 }
 
-static inline void queryPosition(P5Chr *object, float *position) {
+static inline void queryPosition(EgoChr *object, float *position) {
     SceneCommand_09653 message;
     message.query.character = object;
     message.query.position = position;
     func_01B10F60(&message);
 }
 
-typedef struct { SceneRotationNode *object; P6Node *parent; } TypedRotationInit;
-static inline void initRotation(SceneRotationNode *object, P6Node *parent) {
+typedef struct { SceneRotationNode *object; EgoNode *parent; } TypedRotationInit;
+static inline void initRotation(SceneRotationNode *object, EgoNode *parent) {
     TypedRotationInit message;
     message.object = object;
     message.parent = parent;
     func_01B156A8((SceneCommand_09653 *)&message);
 }
-typedef struct { P5Chr *character; s32 *angles; } CharacterRotation;
-static inline void queryRotation(P5Chr *p0, s32 *p4) {
+typedef struct { EgoChr *character; s32 *angles; } CharacterRotation;
+static inline void queryRotation(EgoChr *p0, s32 *p4) {
     CharacterRotation message;
     message.character = p0;
     message.angles = p4;
     func_01B11078(&message);
 }
 
-static inline void initialize_transform(ComponentTransformNode *object, P6Node *parent, ComponentTransformNode *componentData,
+static inline void initialize_transform(ComponentTransformNode *object, EgoNode *parent, ComponentTransformNode *componentData,
                                         SceneVectorNode *position, SceneRotationNode *rotation, SceneVectorNode *scale)
 {
     SceneTransformInit command;
@@ -147,7 +147,7 @@ static inline void initialize_transform(ComponentTransformNode *object, P6Node *
     func_01B16360(&command);
 }
 
-static inline void initialize_transform2(ComponentTransformNode *object, P6Node *parent, ComponentTransformNode *componentData,
+static inline void initialize_transform2(ComponentTransformNode *object, EgoNode *parent, ComponentTransformNode *componentData,
                                         SceneVectorNode *position, SceneRotationNode *rotation, SceneVectorNode *scale)
 {
     SceneTransformInit command;
@@ -163,7 +163,7 @@ static inline void initialize_transform2(ComponentTransformNode *object, P6Node 
     func_01B16360(&command);
 }
 
-static inline void initModelLight(ModelLight *object, struct P6Node *parent) {
+static inline void initModelLight(ModelLight *object, struct EgoNode *parent) {
     ModelLightInit message;
     message.object = object;
     message.parent = parent;
@@ -196,7 +196,7 @@ static inline void initialize_target_group(TargetGroup *group, void *parent, s32
     func_01B0D728(command);
 }
 
-static inline void initGroupPosition(GroupPosition *object, P6Node *parent, TargetGroup *group) {
+static inline void initGroupPosition(GroupPosition *object, EgoNode *parent, TargetGroup *group) {
     GroupPositionInit message;
     message.object = object;
     message.parent = parent;
@@ -217,7 +217,7 @@ static inline void call_15010_a(void *object, void *source) {
     m.source = source;
     m.object = object;
     /* DEBT(ORDER): A parent store keeps the argument move in the call delay slot. */
-    *(P6Node *volatile *)&m.parent = (P6Node *)D_01B00D00;
+    *(EgoNode *volatile *)&m.parent = (EgoNode *)D_01B00D00;
     func_01B15010(&m);
 }
 
@@ -292,7 +292,7 @@ void func_01B0B008(ArgB008 *s0)
     SceneTranslation *p71e0;
     SceneVectorNode *p7430;
     u8 *p7430_b;
-    P5Chr *p70a0;
+    EgoChr *p70a0;
     SceneRotationNode *p7760;
     SceneRotationNode *p7790;
     ModelLight *p6d40;

@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ego.h"
 
 typedef struct {
     u8 pad00[0x94];
@@ -6,7 +6,7 @@ typedef struct {
 } Sub34;
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     int state;
     u8 pad1C[0x10];
     int timer;
@@ -18,11 +18,6 @@ typedef struct {
     u8 sub70[0x20];
     u8 sub90[1];
 } State3150;
-
-typedef struct {
-    void *w00;
-    State3150 *st;
-} Ctx3150;
 
 typedef struct {
     void *p0;
@@ -46,11 +41,11 @@ extern void func_01B097E8(void *);
 extern void func_01B068C0(void *);
 extern void func_01B0C260(void *);
 extern void func_01B0C228(void *);
-extern void func_01B0DB28(void *);
+extern void func_01B0DB28(EgoListItm **);
 
-void func_01B03150(Ctx3150 *a0)
+void func_01B03150(EgoTaskCall *call)
 {
-    State3150 *st = a0->st;
+    State3150 *st = call->context;
     union {
         void *w[2];
         MsgC228 c228;
@@ -59,7 +54,7 @@ void func_01B03150(Ctx3150 *a0)
             MsgC260 c260;
         } s;
     } u;
-    void *arg30;
+    EgoListItm *link;
 
     if (st->state == 0) {
         if (st->p34->h94 & 0x400) {
@@ -93,8 +88,8 @@ void func_01B03150(Ctx3150 *a0)
             u.c228.w1 = 0;
             func_01B0C228(&u.c228);
 
-            arg30 = a0->w00;
-            func_01B0DB28(&arg30);
+            link = &call->task->link;
+            func_01B0DB28(&link);
         }
     }
     st->timer++;

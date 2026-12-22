@@ -4,7 +4,7 @@
 #include "p6_node.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 *buf;
     s16 max;
     u16 stride;

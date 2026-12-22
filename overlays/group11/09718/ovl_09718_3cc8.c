@@ -42,7 +42,7 @@ extern u8 g_ovl_dat_edb0[];
 extern void *g_ovl_ptr_4d8;
 extern void *g_ovl_ptr_eddc;
 
-void ovl_09718_3cc8(Work9718 *w, P5Chr *target, float scale)
+void ovl_09718_3cc8(Work9718 *w, EgoChr *target, float scale)
 {
     void *p[10];
     u8 *sub220;

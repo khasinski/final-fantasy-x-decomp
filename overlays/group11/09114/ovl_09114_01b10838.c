@@ -1,31 +1,31 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node0838 {
-    void *vtbl;
-    struct Node0838 *prev;
-    struct Node0838 *next;
-    struct Node0838 *head;
-    struct Node0838 *tail;
-    struct Node0838 *parent;
+typedef struct EgdBlur {
+    EgoClass *klass;
+    struct EgdBlur *prev;
+    struct EgdBlur *next;
+    struct EgdBlur *head;
+    struct EgdBlur *tail;
+    struct EgdBlur *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
     u8 pad1C[0x08];
     int w24;
-} Node0838;
+} EgdBlur;
 
 typedef struct {
-    Node0838 *n;
-    Node0838 *p;
+    EgdBlur *n;
+    EgdBlur *p;
 } Arg0838;
 
-extern u8 g_vt_0838[];
+extern EgoClass g_vt_0838; /* EgdBlur */
 
 void func_01B10838(Arg0838 *a)
 {
-    Node0838 *n = a->n;
-    Node0838 *p = a->p;
-    n->vtbl = g_vt_0838;
+    EgdBlur *n = a->n;
+    EgdBlur *p = a->p;
+    n->klass = &g_vt_0838;
     n->b1A = 0xFF;
     n->tail = n;
     n->head = n;

@@ -9,7 +9,7 @@ typedef struct {
     u8 red, green, blue, alpha;
     u8 pad7C[0x1C];
     s32 offset0, offset1;
-} P6FadeDraw;
+} EgoFadeDraw;
 
 typedef struct {
     u8 pad00[0x18];
@@ -19,18 +19,18 @@ typedef struct {
     s32 accel0, accel1;
     void *target;
     u8 pad48[8];
-    P6FadeDraw draw;
-} P6FadeModel;
+    EgoFadeDraw draw;
+} EgoFadeModel;
 
 typedef struct {
     void *task;
-    P6FadeModel *work;
-} P6FadeTask;
+    EgoFadeModel *work;
+} EgoFadeTask;
 
 typedef struct {
     void *target;
     float x, y, z;
     s32 frames;
-} P6FadeScale;
+} EgoFadeScale;
 
 #endif

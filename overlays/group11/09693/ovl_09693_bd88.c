@@ -4,11 +4,11 @@ extern void func_01B0E858(void *);
 extern void func_01B0CEC8(void *);
 extern void func_01B16D00(void *);
 
-void func_01B0BD88(P6FadeTask *s1) {
-    P6FadeScale m;
+void func_01B0BD88(EgoFadeTask *s1) {
+    EgoFadeScale m;
     void *m0[1];
     void *m1[1];
-    P6FadeModel *s0 = s1->work;
+    EgoFadeModel *s0 = s1->work;
 
 loop:
     switch (s0->state) {

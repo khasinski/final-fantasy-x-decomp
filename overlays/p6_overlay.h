@@ -28,68 +28,76 @@ extern u8 D_006A3A70[];
 
 #include "p6_node.h"
 
-typedef struct P6IVec {
+typedef struct EgoInt4 {
     int x, y, z, w;
-} __attribute__((aligned(16))) P6IVec;
+} __attribute__((aligned(16))) EgoInt4;
 
 /* 0x30-byte transform component nodes, see func_01B02980 */
-typedef struct P6Node30 {
-    P6Node node;            /* 0x00 */
+typedef struct EgoVec {
+    EgoNode node;            /* 0x00 */
     u8 pad1C[4];
-    P6Vec v;                /* 0x20 position / scale (w = uniform scale factor) */
-} P6Node30;
+    EgoFloat4 v;                /* 0x20 position / scale (w = uniform scale factor) */
+} EgoVec;
 
-typedef struct P6RotNode30 {
-    P6Node node;            /* 0x00 */
+typedef struct EgoIVec {
+    EgoNode node;            /* 0x00 */
     u8 pad1C[4];
-    P6IVec v;               /* 0x20 rotation angles, 0x10000 = full turn */
-} P6RotNode30;
+    EgoInt4 v;               /* 0x20 rotation angles, 0x10000 = full turn */
+} EgoIVec;
 
-struct P6Obj150;
+struct EgoStdMat;
 
-/* 0x150-byte transform object (D_01B00690 in file09047) bound to three P6Node30 components */
-typedef struct P6Obj150 {
-    P6Node node;            /* 0x000 */
+/* 0x150-byte transform object (D_01B00690 in file09047) bound to three EgoVec components */
+typedef struct EgoStdMat {
+    EgoNode node;            /* 0x000 */
     u8 pad01C[4];
-    P6Vec m20[4];           /* 0x020 local matrix (rotation * scale, row 3 = position) */
-    P6Vec m60[4];           /* 0x060 local rotation matrix */
-    P6Vec mA0[4];           /* 0x0A0 world matrix */
-    P6Vec mE0[4];           /* 0x0E0 world rotation matrix */
+    EgoFloat4 m20[4];           /* 0x020 local matrix (rotation * scale, row 3 = position) */
+    EgoFloat4 m60[4];           /* 0x060 local rotation matrix */
+    EgoFloat4 mA0[4];           /* 0x0A0 world matrix */
+    EgoFloat4 mE0[4];           /* 0x0E0 world rotation matrix */
     union {
-        P6IVec rot;         /* 0x120 world rotation angles */
+        EgoInt4 rot;         /* 0x120 world rotation angles */
         struct {
             int pad[3];
-            struct P6Obj150 *parent; /* 0x12C (aliases rot.w) */
+            struct EgoStdMat *parent; /* 0x12C (aliases rot.w) */
         } p;
     } u120;
-    P6Vec scale;            /* 0x130 world scale */
-    P6Node30 *n0;           /* 0x140 position */
-    P6Node30 *n2;           /* 0x144 scale */
-    P6RotNode30 *n1;        /* 0x148 rotation */
+    EgoFloat4 scale;            /* 0x130 world scale */
+    EgoVec *n0;           /* 0x140 position */
+    EgoVec *n2;           /* 0x144 scale */
+    EgoIVec *n1;        /* 0x148 rotation */
     u8 order;               /* 0x14C rotation order, index into the euler-to-matrix table */
-} P6Obj150;
+} EgoStdMat;
 
-typedef struct P6LinkArg {
-    P6Obj150 *obj;
-    P6Node *ringParent;
-    struct P6Obj150 *parent;
-    P6Node30 *n0;
-    P6RotNode30 *n1;
-    P6Node30 *n2;
-} P6LinkArg;
+typedef struct EgoStdMatInit {
+    EgoStdMat *obj;
+    EgoNode *ringParent;
+    struct EgoStdMat *parent;
+    EgoVec *n0;
+    EgoIVec *n1;
+    EgoVec *n2;
+} EgoStdMatInit;
+
+#if defined(__R5900__)
+typedef char EgoTransformLayout[
+    sizeof(EgoVec) == 0x30 && sizeof(EgoIVec) == 0x30 &&
+    offsetof(EgoStdMat, n0) == 0x140 &&
+    offsetof(EgoStdMat, order) == 0x14C &&
+    sizeof(EgoStdMat) == 0x150 ? 1 : -1];
+#endif
 
 /* F2 particle (ppp) effect element */
-typedef struct P6PartRes {
+typedef struct EgoPartRes {
     HeapCfg config;
-    P6Vec scale[0];         /* 0x20, one initial scale per part */
-} P6PartRes;
+    EgoFloat4 scale[0];         /* 0x20, one initial scale per part */
+} EgoPartRes;
 
-typedef struct P6PartObj {
-    P6Node node;
-    P6Vec scale;            /* 0x20 */
-    P6Vec startColor;       /* 0x30 */
-    P6Vec targetColor;      /* 0x40 */
-    P6Obj150 *transform;    /* 0x50 */
+typedef struct EgoNdPart {
+    EgoNode node;
+    EgoFloat4 scale;            /* 0x20 */
+    EgoFloat4 startColor;       /* 0x30 */
+    EgoFloat4 targetColor;      /* 0x40 */
+    EgoStdMat *transform;    /* 0x50 */
     struct HeapMgr *heap;   /* 0x54 */
     u8 pad58[0x08];
     Slot80 particle;        /* 0x60 */
@@ -100,70 +108,37 @@ typedef struct P6PartObj {
     int delay;              /* 0xEC */
     u8 padF0[4];
     void *context;          /* 0xF4 */
-} P6PartObj;
+} EgoNdPart;
 
-typedef struct P6PartRef {
-    P6PartObj *obj;
-} P6PartRef;
+typedef struct EgoPartRef {
+    EgoNdPart *obj;
+} EgoPartRef;
 
-typedef struct P6PartArg {
-    P6PartObj *obj;
-    P6Node *parent;         /* 0x04 */
-    P6Obj150 *transform;    /* 0x08 */
-    P6PartRes *res;
+typedef struct EgoPartArg {
+    EgoNdPart *obj;
+    EgoNode *parent;         /* 0x04 */
+    EgoStdMat *transform;    /* 0x08 */
+    EgoPartRes *res;
     struct HeapMgr *heap;   /* 0x10 */
     int idx;
-} P6PartArg;
+} EgoPartArg;
 
 typedef struct {
-    P6PartObj *obj;
+    EgoNdPart *obj;
     int val;
-} P6PartControl;
-
-/* F2 task ring */
-typedef struct P6Link {
-    P6NodeVt *vt;           /* 0x00 */
-    struct P6Link *next;    /* 0x04 */
-    struct P6Link *prev;    /* 0x08 */
-} P6Link;
-
-typedef struct P6Task {
-    P6NodeVt *vt;           /* 0x00 */
-    P6Link ring;            /* 0x04 */
-    u32 flags;              /* 0x10 bit0: ring empty */
-} P6Task;
-
-typedef struct P6TaskArg {
-    P6Task *task;
-    P6Link *link;
-} P6TaskArg;
-
-/* F2 task object: a ring node with a callback */
-typedef struct P6TaskObj {
-    P6NodeVt *vt;           /* 0x00 */
-    struct P6TaskObj *next; /* 0x04 */
-    struct P6TaskObj *prev; /* 0x08 */
-    u32 flags;              /* 0x0C */
-    void (*func)();         /* 0x10 */
-    int arg;                /* 0x14 */
-} P6TaskObj;
-
-typedef struct P6TaskMsg {
-    P6TaskObj *obj;
-    int res;
-} P6TaskMsg;
+} EgoPartControl;
 
 /* F2 positional sound emitter */
-typedef struct P6SeObj {
-    P6Node node;            /* 0x00 */
-    P6Obj150 *frame;        /* 0x1C */
-    P6Node30 *pos;          /* 0x20 */
+typedef struct EgoSe {
+    EgoNode node;            /* 0x00 */
+    EgoStdMat *frame;        /* 0x1C */
+    EgoVec *pos;          /* 0x20 */
     struct PtrHolder8 *se;  /* 0x24 bank-six sound entry */
     int w28;                /* 0x28 */
     int flags;              /* 0x2C bit0: start pending, bit1: non-positional */
     int delay;              /* 0x30 */
     int vol;                /* 0x34 */
-} P6SeObj;
+} EgoSe;
 
 /* resident vector / matrix helpers */
 void func_002DCE08(void *dst, void *m, void *v);

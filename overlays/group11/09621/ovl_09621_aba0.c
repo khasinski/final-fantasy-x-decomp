@@ -1,17 +1,17 @@
 #include "p6_overlay.h"
 
-extern P6NodeVt D_01B050F0;
+extern EgoClass D_01B050F0; /* EgoBgValL */
 extern void yiGetBackColor(void *);
 extern void func_00173888(void *);
 extern void func_00173720(void *);
 extern void yiRenderEnable(int);
 
-void func_01B0ABA0(P6AttachArg *arg) {
+void func_01B0ABA0(EgoAttachArg *arg) {
     int color[4];
-    P6Node *obj = arg->node;
-    P6Node *parent = arg->parent;
+    EgoNode *obj = arg->node;
+    EgoNode *parent = arg->parent;
     char *base = (char *)obj;
-    obj->vt = &D_01B050F0;
+    obj->klass = &D_01B050F0;
     obj->mark = 0xff;
     obj->last = obj;
     obj->first = obj;

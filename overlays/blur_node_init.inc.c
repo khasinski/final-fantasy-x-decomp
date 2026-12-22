@@ -1,7 +1,7 @@
 #include "blur_node.h"
 #include "p6_attach.h"
 
-extern P6NodeVt BLUR_NODE_INIT_VT;
+extern EgoClass BLUR_NODE_INIT_VT;
 
 void BLUR_NODE_INIT_FUNC(BlurNodeInit *a)
 {
@@ -11,7 +11,7 @@ void BLUR_NODE_INIT_FUNC(BlurNodeInit *a)
     ComponentTransformNode *transform;
     BlurPositionNode *position;
 
-    P6AttachNode(&ap->object->node, ap->parent, &BLUR_NODE_INIT_VT);
+    EgoAttachNode(&ap->object->node, ap->parent, &BLUR_NODE_INIT_VT);
     o = ap->object;
     two = BLUR_NODE_INIT_FLAG;
     transform = ap->transform;

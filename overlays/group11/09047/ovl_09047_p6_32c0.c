@@ -2,17 +2,17 @@
 #include "p6_character_group.h"
 #include "ovl_resident.h"
 
-extern P6NodeVt D_01B025B0;
-extern void func_01B04870(P6ChrSlotArg *);
+extern EgoClass D_01B025B0; /* EgoTgts */
+extern void func_01B04870(EgoChrSlotArg *);
 
-void func_01B032C0(P6ChrGroupArg *arg)
+void func_01B032C0(EgoTgtsInit *arg)
 {
-    P6ChrSlotArg msg;
-    P6ChrGroup *group = arg->group;
-    P6Node *parent = arg->parent;
+    EgoChrSlotArg msg;
+    EgoTgts *group = arg->group;
+    EgoNode *parent = arg->parent;
     int i;
 
-    group->node.vt = &D_01B025B0;
+    group->node.klass = &D_01B025B0;
     group->node.mark = 255;
     group->node.first = group->node.last = &group->node;
     group->node.parent = parent;

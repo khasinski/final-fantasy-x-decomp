@@ -7,8 +7,8 @@ extern u8 D_01B007C8;
 
 extern float func_001B6410(u32);
 
-void func_01B045A8(SecondaryEffect *s6, P6Obj150 *s8, void *s7, P6Node30 *a3, s32 last) {
-    P6Vec offset;
+void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32 last) {
+    EgoFloat4 offset;
     EffectArgs args;
     float f24;
 

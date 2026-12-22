@@ -6,21 +6,21 @@ typedef struct {
 } Effect_09306;
 
 typedef struct {
-    P6Node *node;
-    P6Node *parent;
+    EgoNode *node;
+    EgoNode *parent;
     void *data;
     int index;
     u8 active;
 } NodeMessage;
 
 extern void *D_01B005A4;
-extern P6Node D_01B00970, D_01B00988, D_01B009D0;
+extern EgoNode D_01B00970, D_01B00988, D_01B009D0;
 extern void func_01B01F48(void *);
 extern void func_01B03238(NodeMessage *);
 extern void func_01B0EA00(void **);
 extern void func_01B0EE08(void **);
 
-static __inline__ void set_parent(NodeMessage *msg, P6Node *parent)
+static __inline__ void set_parent(NodeMessage *msg, EgoNode *parent)
 {
     msg->parent = parent;
 }
@@ -45,7 +45,7 @@ void func_01B02470(Effect_09306 *effect)
     {
         register void *data __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
         register int active __asm__("$5"); /* DEBT(REG): pin to match ee-gcc register allocation */
-        P6Node *node;
+        EgoNode *node;
 
         data = D_01B005A4;
         set_parent(&message, &D_01B00988);

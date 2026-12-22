@@ -7,27 +7,27 @@
  * because verify_overlays.py links .text only and discards .rodata, so the jump-table
  * reference cannot be relocated. This unit starts at the second function. */
 
-typedef struct P6NodeArg {
+typedef struct EgoNodeArg {
     void *node;
     int flag;
-} P6NodeArg;
+} EgoNodeArg;
 
 extern int D_01B004E0;
 extern int D_01B004E4;
 extern float D_01B004E8;
 extern u8 D_01B004F0[];
 extern float D_01B00500[][4];
-extern P6Node30 D_01B00600;
-extern P6Node30 D_01B00630;
-extern P6RotNode30 D_01B00660;
-extern P6Obj150 D_01B00690;
+extern EgoVec D_01B00600;
+extern EgoVec D_01B00630;
+extern EgoIVec D_01B00660;
+extern EgoStdMat D_01B00690;
 extern u8 D_01B007E0[];
 extern u8 D_01B00820[];
 extern u8 D_01B00860[];
 
-void func_01B07610(P6NodeArg *arg);
-void func_01B07AE0(P6NodeArg *arg);
-void func_01B08798(P6LinkArg *arg);
+void func_01B07610(EgoNodeArg *arg);
+void func_01B07AE0(EgoNodeArg *arg);
+void func_01B08798(EgoStdMatInit *arg);
 
 void func_01B028F8(void)
 {
@@ -43,9 +43,9 @@ void func_01B028F8(void)
 
 void func_01B02980(void)
 {
-    P6NodeArg arg;
-    P6LinkArg link;
-    P6LinkArg *lp; /* DEBT(FAKE): fields 0x0C..0x14 are stored through a separate pointer register */
+    EgoNodeArg arg;
+    EgoStdMatInit link;
+    EgoStdMatInit *lp; /* DEBT(FAKE): fields 0x0C..0x14 are stored through a separate pointer register */
 
     arg.node = &D_01B00600;
     arg.flag = 0;

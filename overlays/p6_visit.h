@@ -3,27 +3,27 @@
 
 #include "p6_node.h"
 
-typedef void (*P6VisitCallback)(P6Iter *);
+typedef void (*EgoVisitCallback)(EgoIter *);
 
-static inline void P6VisitNode(P6Iter *visit)
+static inline void EgoVisitNode(EgoIter *visit)
 {
-    P6VisitCallback update = visit->cur->vt->fn[7];
+    EgoVisitCallback update = visit->cur->klass->methods[EGO_NODE_VISIT].visit;
     update(visit);
 }
 
-static inline void P6VisitChildren(P6Iter *visit)
+static inline void EgoVisitChildren(EgoIter *visit)
 {
-    P6Node *node = visit->cur;
+    EgoNode *node = visit->cur;
 
     if (node->mark == visit->mark) {
         visit->done = 0;
     } else {
-        P6Node *child = node->last;
+        EgoNode *child = node->last;
         while (child != node) {
             /* Save the link before the callback can detach this child. */
             visit->cur = child;
             child = child->prev;
-            P6VisitNode(visit);
+            EgoVisitNode(visit);
         }
         visit->cur = node;
         node->mark = visit->mark;

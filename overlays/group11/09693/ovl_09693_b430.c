@@ -1,9 +1,9 @@
 #include "p6_pair.h"
 #include "externs.h"
 
-extern void func_01B0B0C8(P6PairTask9693 *);
+extern void func_01B0B0C8(EgoPairTask9693 *);
 
-int func_01B0B430(P6Pair9693 *w, P6PairActor *actor, int side, P6Node30 *origin, P6Obj150 *parent)
+int func_01B0B430(EgoPair9693 *w, EgoPairActor *actor, int side, EgoVec *origin, EgoStdMat *parent)
 {
     void *m[3];
     m[0] = w;

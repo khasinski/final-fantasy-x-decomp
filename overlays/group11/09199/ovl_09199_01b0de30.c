@@ -1,23 +1,23 @@
 #include "p6_overlay.h"
 
-extern P6NodeVt g_vt_de30;
+extern EgoClass g_vt_de30; /* EgoGrpPos */
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x14];
     void *p30;
 } ObjDE30;
 
 typedef struct {
     ObjDE30 *obj;
-    P6Node *parent;
+    EgoNode *parent;
     void *p08;
 } ArgDE30;
 
 void func_01B0DE30(ArgDE30 *a)
 {
     ObjDE30 *o = a->obj;
-    P6Node *p = a->parent;
+    EgoNode *p = a->parent;
 
     o->node.mark = 0xFF;
     o->node.last = &o->node;
@@ -36,5 +36,5 @@ void func_01B0DE30(ArgDE30 *a)
         p->count++;
     }
     a->obj->p30 = a->p08;
-    a->obj->node.vt = &g_vt_de30;
+    a->obj->node.klass = &g_vt_de30;
 }

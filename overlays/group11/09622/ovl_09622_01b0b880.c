@@ -11,17 +11,17 @@ extern void func_01B0D6F8(void *);
 extern void func_01B12200(void *);
 extern void func_01B14E08(void *);
 
-void func_01B0B880(PairedEffect *s0, P6PairActor *a1, P6PairActor *a2, s32 fp, P6Node30 *t0) {
-    P6Messages5 args;
-    P6Node30 *firstScale = &s0->scale[0];
-    P6RotNode30 *firstRotation = &s0->rotation[0];
-    P6Obj150 *root = &s0->root;
+void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp, EgoVec *t0) {
+    EgoMessages5 args;
+    EgoVec *firstScale = &s0->scale[0];
+    EgoIVec *firstRotation = &s0->rotation[0];
+    EgoStdMat *root = &s0->root;
     PairOrigin *firstOrigin;
-    P6Obj150 *firstTransform;
+    EgoStdMat *firstTransform;
     PairOrigin *secondOrigin;
-    P6RotNode30 *secondRotation;
-    P6Node30 *secondScale;
-    P6Obj150 *secondTransform;
+    EgoIVec *secondRotation;
+    EgoVec *secondScale;
+    EgoStdMat *secondTransform;
     PairOrigin *sharedOrigin;
     u8 *firstBuffer;
     u8 *secondBuffer;

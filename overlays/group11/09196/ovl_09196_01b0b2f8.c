@@ -1,12 +1,12 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct RingNode_09196_01b0b2f8 {
-    void *vtbl;
-    struct RingNode_09196_01b0b2f8 *prev;
-    struct RingNode_09196_01b0b2f8 *next;
-    struct RingNode_09196_01b0b2f8 *head;
-    struct RingNode_09196_01b0b2f8 *tail;
-    struct RingNode_09196_01b0b2f8 *parent;
+typedef struct EgoVecStk {
+    EgoClass *klass;
+    struct EgoVecStk *prev;
+    struct EgoVecStk *next;
+    struct EgoVecStk *head;
+    struct EgoVecStk *tail;
+    struct EgoVecStk *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
@@ -22,11 +22,11 @@ typedef struct RingNode_09196_01b0b2f8 {
     u16 readIdx;    /* 0x34 */
     u16 pad36;
     void *p38;      /* 0x38 */
-} RingNode_09196_01b0b2f8;
+} EgoVecStk;
 
 typedef struct ArgB2F8 {
-    RingNode_09196_01b0b2f8 *n;
-    RingNode_09196_01b0b2f8 *p;
+    EgoVecStk *n;
+    EgoVecStk *p;
     u8 *data;
     u16 cap;
     u16 elemSize;
@@ -34,7 +34,7 @@ typedef struct ArgB2F8 {
 } ArgB2F8;
 
 typedef struct ArgB390_09196_01b0b2f8 {
-    RingNode_09196_01b0b2f8 *buf;  /* 0x00 */
+    EgoVecStk *buf;  /* 0x00 */
     u16 req;        /* 0x04 */
     u16 cnt1;       /* 0x06 */
     u16 cnt2;       /* 0x08 */
@@ -43,13 +43,13 @@ typedef struct ArgB390_09196_01b0b2f8 {
     u8 *ptr2;       /* 0x10 */
 } ArgB390_09196_01b0b2f8;
 
-extern u8 D_01B05D70[];
+extern EgoClass D_01B05D70; /* EgoVecStk */
 
 void func_01B0B2F8(ArgB2F8 *a)
 {
-    RingNode_09196_01b0b2f8 *n = a->n;
-    RingNode_09196_01b0b2f8 *p = a->p;
-    n->vtbl = D_01B05D70;
+    EgoVecStk *n = a->n;
+    EgoVecStk *p = a->p;
+    n->klass = &D_01B05D70;
     n->b1A = 0xFF;
     n->tail = n;
     n->head = n;

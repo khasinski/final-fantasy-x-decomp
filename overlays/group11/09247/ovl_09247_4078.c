@@ -3,7 +3,7 @@
 #include "particle_node_config.h"
 #include "ovl_resident.h"
 
-extern Vtable D_01B01FC0;
+extern EgoClass D_01B01FC0; /* EgoNdPartL */
 
 typedef struct {
     EffectNode *node;
@@ -51,7 +51,7 @@ void func_01B04128(Arg4128 *arg) {
     /* DEBT(ORDER): keep alpha and the callback fields ahead of the RGB stores. */
     volatile EffectNode *ordered = node;
 
-    node->vt = &D_01B01FC0;
+    node->klass = &D_01B01FC0;
     node->tick = 0xFF;
     node->tail = node;
     node->child = node;

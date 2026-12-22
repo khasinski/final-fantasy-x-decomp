@@ -1,17 +1,13 @@
-#include "p6_overlay.h"
+#include "ego.h"
 
-/* F2 TU rank 146: P6Link constructor. Compiled with -O0. */
+/* F2 TU rank 146: EgoListItm constructor. Compiled with -O0. */
 
-typedef struct P6LinkArg1_09047_linkinit {
-    P6Link *link;
-} P6LinkArg1_09047_linkinit;
+extern EgoClass D_01B02748; /* EgoListItm or EgoTaskItm, depending on placement. */
 
-extern P6NodeVt D_01B02748;
-
-void func_01B0B628(P6LinkArg1_09047_linkinit *a)
+void func_01B0B628(EgoListItm **a)
 {
-    P6Link *link = a->link;
+    EgoListItm *link = *a;
 
     link->next = link->prev = link;
-    a->link->vt = &D_01B02748;
+    (*a)->klass = &D_01B02748;
 }

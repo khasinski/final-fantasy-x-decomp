@@ -1,29 +1,25 @@
+#include "p6_node.h"
 #include "ffx/types.h"
 #include "sprite_animation.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct Node200D8 Node200D8;
+typedef struct EgoLzr EgoLzr;
 
 typedef struct {
-    Node200D8 *node;
+    EgoLzr *node;
     u8 flags;
     u8 mark;
     u8 pad06[10];
 } Visit_09431_01b200d8;
 
-typedef struct {
-    void *unused[7];
-    void (*visit)(Visit_09431_01b200d8 *);
-} NodeVtable;
-
-struct Node200D8 {
-    NodeVtable *vt;
-    Node200D8 *next;
-    Node200D8 *prev;
-    Node200D8 *first;
-    Node200D8 *last;
-    Node200D8 *parent;
+struct EgoLzr {
+    EgoClass *klass;
+    EgoLzr *next;
+    EgoLzr *prev;
+    EgoLzr *first;
+    EgoLzr *last;
+    EgoLzr *parent;
     u16 childCount;
     u8 mark;
     u8 flags;
@@ -51,7 +47,7 @@ extern float D_01B00A30[16];
 extern float D_01B00A70[16];
 
 extern void func_01B1F340(Visit_09431_01b200d8 *);
-extern void func_01B1F7D8(Node200D8 *, int);
+extern void func_01B1F7D8(EgoLzr *, int);
 extern void func_01B1F758(SampleRequest_09431_01b200d8 *);
 
 static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
@@ -66,16 +62,16 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
     Vec4 dir;
     SpriteDraw sprite;
     Visit_09431_01b200d8 visit;
-    Node200D8 *n = ctx->node;
+    EgoLzr *n = ctx->node;
 
     if (n->mark == ctx->mark) {
         ctx->flags = 0;
     } else {
-        Node200D8 *c = n->last;
+        EgoLzr *c = n->last;
         while (c != n) {
             ctx->node = c;
             c = c->prev;
-            ctx->node->vt->visit(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = n;
         n->mark = ctx->mark;
@@ -83,14 +79,14 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
     }
 
     if (ctx->flags & 1) {
-        Node200D8 *node = ctx->node;
+        EgoLzr *node = ctx->node;
         int prev;
         int limit;
         int i;
         int step_flag;
         SpriteFrameCursor *anim;
 
-        visit.node = (Node200D8 *)node->source;
+        visit.node = (EgoLzr *)node->source;
         visit.mark = ctx->mark;
         func_01B1F340(&visit);
         func_01B1F7D8(node, 0);
@@ -106,9 +102,9 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
             limit = node->count - step_flag;
             anim = &node->anim[step_flag];
             for (i = 0; i < limit; i++) {
-                Node200D8 *p;
+                EgoLzr *p;
                 float r = func_001ACED8();
-                p = (Node200D8 *)((u8 *)node + ((prev + i) << 4));
+                p = (EgoLzr *)((u8 *)node + ((prev + i) << 4));
                 p->pos[0].x = r * 6.0f + -9.0f;
                 p->pos[0].y = func_001ACED8() * 6.0f + -12.0f;
                 p->pos[0].z = func_001ACED8() * 6.0f + -9.0f;
@@ -152,14 +148,14 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
             if (anim->frame < sheet->packetCount) {
                 ShapeFrame *entry;
                 Vec4 *sample;
-                Node200D8 *p;
+                EgoLzr *p;
                 float scale;
                 if (i + 1 == req.count) {
                     func_002DD038(&dir, &req.samples[i] - 1, &req.samples[i]);
                 } else {
                     func_002DD038(&dir, &req.samples[i], &req.samples[i] + 1);
                 }
-                p = (Node200D8 *)((u8 *)node + (i << 4));
+                p = (EgoLzr *)((u8 *)node + (i << 4));
                 func_002DCEC8(&dir, &dir);
                 func_002DD068(&dir, &dir, 4.0f);
                 p->pos[0].x += dir.x;

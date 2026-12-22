@@ -12,6 +12,6 @@ typedef struct {
     void *chr;              /* 0x3C */
     int bone;               /* 0x40 */
     u8 mode;                /* 0x44 */
-} P6PosNode;
+} EgoPosNode;
 
 #endif

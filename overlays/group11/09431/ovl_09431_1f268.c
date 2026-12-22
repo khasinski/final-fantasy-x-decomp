@@ -1,7 +1,7 @@
 #include "p6_overlay.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     void *buffer;
     u16 capacity, stride, index, count, cursor;
     u8 pad2A[0x3C - 0x2A];
@@ -17,15 +17,15 @@ typedef struct {
 
 typedef struct {
     RingNode_09431 *obj;
-    P6Node *parent;
+    EgoNode *parent;
     void *buffer;
     u16 capacity, stride;
     void *source;
 } RingInit;
 
-extern P6NodeVt D_01B199E0;
+extern EgoClass D_01B199E0; /* EgoLzrMv */
 
-static inline void link_node(P6Node *n, P6Node *parent)
+static inline void link_node(EgoNode *n, EgoNode *parent)
 {
     n->mark = 0xFF;
     n->last = n;
@@ -62,7 +62,7 @@ void ovl_09431_1f268(RingInit *message)
         ring->count = 0;
         ring->buffer = msg->buffer;
         ring->index = 0;
-        ring->node.vt = &D_01B199E0;
+        ring->node.klass = &D_01B199E0;
         n->f3C = unit;
         n->v50[0] = 0.0f;
         n->v50[1] = 0.0f;

@@ -1,10 +1,10 @@
 #include "p6_overlay.h"
 #include "p6_attach.h"
 
-extern P6NodeVt g_vt_7960;
+extern EgoClass g_vt_7960; /* EgoRing */
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     void *p1C;
     u16 h20;
     u16 h22;
@@ -15,7 +15,7 @@ typedef struct {
 
 typedef struct {
     Obj7960 *obj;
-    P6Node *parent;
+    EgoNode *parent;
     void *p08;
     u16 h0C;
     u16 h0E;
@@ -24,7 +24,7 @@ typedef struct {
 void func_01B07960(Arg7960 *a)
 {
     u16 h0E;
-    P6AttachNode(&a->obj->node, a->parent, &g_vt_7960);
+    EgoAttachNode(&a->obj->node, a->parent, &g_vt_7960);
     a->obj->h20 = a->h0C;
     a->obj->p1C = a->p08;
     h0E = a->h0E;

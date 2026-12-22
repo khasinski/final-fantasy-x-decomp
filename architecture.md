@@ -8,26 +8,17 @@ Dobrym przykładem są kontenery `09117` i `09201`. W całym rozpoznanym przedzi
 
 W 116 overlayach zachowały się **2323 deskryptory z 75 różnymi nazwami typów**. Wszystkie 4414 wskaźników metod trafiają w początki funkcji rozpoznane przez narzędzia projektu. Dla każdej nazwy liczba metod i nazwa powiązanego typu są spójne między kontenerami.
 
-Obecny [P6NodeVt](overlays/p6_node.h) opisuje tablicę 16 wskaźników funkcji. W oryginalnych danych pierwsze 24 bajty zajmują metadane. Poniższy szkic przedstawia układ rekordu na 32-bitowym EE. Pola adresowe pozostają liczbami, dopóki nie ustalimy sygnatur metod.
+[EgoClass](overlays/ego.h) opisuje 16-bajtową nazwę, liczbę metod pod `+0x10`, wskaźnik `base` pod `+0x14` i tablicę metod od `+0x18` na EE. Typy zachowują szerokość wskaźników platformy. [EgoNode](overlays/p6_node.h) i `EgoListItm` mają na początku wskaźnik `klass`. Przy wywołaniu metody o sygnaturze decyduje rodzina obiektu.
 
-```c
-typedef struct EgoClass {
-    char name[16];       /* +0x00 */
-    u32 methodCount;     /* +0x10 */
-    u32 link;            /* +0x14 */
-    u32 methods[];       /* +0x18 */
-} EgoClass;
-```
+[Tabela klas, metod i funkcji C](docs/ego-methods.tsv) zawiera 247 powiązań dla wszystkich 4414 wskaźników. Kolumna `images` wskazuje obrazy korzystające z danej implementacji. Adres w `reference_address` dotyczy obrazu z `reference_image`. Nazwy klas pochodzą z danych gry, a nazwy metod opisują zaobserwowane zachowanie. `EgoBs` nie ma metod.
 
-Dzięki temu można powiązać wywołania w C z nazwami zachowanymi na płycie.
-
-- W `09047` [inicjalizator grupy](overlays/group11/09047/ovl_09047_p6_32c0.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego `fn[7]` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/group11/09047/ovl_09047_p6_33d8.c).
-- W tym samym kontenerze [konstruktor zadania](overlays/group11/09047/ovl_09047_task2.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/group11/09047/ovl_09047_link.c) wywołuje `fn[8]`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/group11/09047/ovl_09047_task.c) sprawdza flagi zadania i wywołuje jego funkcję.
-- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115/ovl_09115_72d0.c). Nazwa typu pozwala połączyć tę funkcję z rodziną obiektów `EgoRing`.
+- W `09047` [inicjalizator grupy](overlays/group11/09047/ovl_09047_p6_32c0.c) zapisuje adres `0x01B025B0`, czyli deskryptor `EgoTgts`. Jego metoda `visit` to `methods[1]` pod offsetem `+0x1C`. Ta metoda [przechodzi listę dzieci od końca](overlays/group11/09047/ovl_09047_p6_33d8.c).
+- W tym samym kontenerze [konstruktor zadania](overlays/group11/09047/ovl_09047_task2.c) zapisuje adres `0x01B02790`, czyli `EgoTask`. [Pętla zadań](overlays/group11/09047/ovl_09047_link.c) wywołuje `run`, czyli `methods[2]` pod offsetem `+0x20`. [Implementacja](overlays/group11/09047/ovl_09047_task.c) sprawdza flagi zadania i wywołuje jego funkcję.
+- W `09115` druga metoda `EgoAncBld` prowadzi do [emitera sprite’ów](overlays/group11/09115/ovl_09115_72d0.c). Każdy z pięciu obrazów z tą klasą ma inną implementację wizyty. W `09433` [emiter](overlays/group11/09433/ovl_09433_attached_particles.c) odczytuje pozycję stawu postaci.
 
 ### Hipoteza o hierarchii typów
 
-Pole `link` zwykle wskazuje kolejny nazwany deskryptor. Jeśli interpretować je jako odsyłacz do typu bazowego, otrzymujemy między innymi poniższe łańcuchy. Strzałka prowadzi od typu wyspecjalizowanego do prawdopodobnego typu bazowego.
+Pole nazwane roboczo `base` zwykle wskazuje kolejny nazwany deskryptor. Jeśli interpretować je jako odsyłacz do typu bazowego, otrzymujemy między innymi poniższe łańcuchy. Strzałka prowadzi od typu wyspecjalizowanego do prawdopodobnego typu bazowego.
 
 - `EgoChr` → `EgoCtrl` → `EgoNode` → `EgoBs2`
 - `EgoCamMat` → `EgoStdMat` → `EgoMat` → `EgoCtrl`
@@ -42,7 +33,7 @@ Pole `link` zwykle wskazuje kolejny nazwany deskryptor. Jeśli interpretować je
 
 Dla efektu postaci typu 2 kod startowy działa w stanie 4. `MsEffectReady` przełącza stan na 5, `MsEffectTerminate` oczekuje stanu 5 i ustawia 6, a `MsEffectFree` wywołuje `release`. Zdarzenia typu `0x80` mają osobny stan. W obu przypadkach [MsEffectProcess](src/game/battle/ms_1CCC10.c) najpierw uruchamia rezydentny Opus, a następnie aktywne efekty.
 
-[Główna pętla gry](src/game/main/sg_11A538.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/types_battle.h). Faza 0 (`+0x0C`) poprzedza obsługę kamery. Faza 1 (`+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/group11/09114/ovl_09114_01b0f678.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
+[Główna pętla gry](src/game/main/sg_11A538.c) wywołuje dwie fazy z [nagłówka overlayu](include/ffx/effect_overlay.h). Faza 0 (`beforeCamera`, `+0x0C`) poprzedza obsługę kamery. Faza 1 (`drawPass`, `+0x10`) przypada na przebieg rysowania przed `op_ot_draw`. Nazwy faz powinny opisywać moment wywołania. Przykładowo [09114](overlays/group11/09114/ovl_09114_01b0f678.c) aktualizuje scenę w fazie 0, a w fazie 1 pozostawia pustą funkcję.
 
 ## Sześć profili overlayów
 
@@ -64,13 +55,15 @@ Operacja 0 czeka, 5 wywołuje podprogram, 6 wraca, 8 czeka na funkcję zwrotną,
 
 [OpusCallbacks](include/ffx/types_op.h) rozszerza wspólny nagłówek o rozmiarze `0x40`. [Interpreter](src/game/op/opus_294CD8.c) używa bitu 8 instrukcji do wyboru tablicy poleceń pod `+0x7C`. [Pętla rysowania](src/game/op/opp_2AC750.c) używa bitu 7 selektora do wyboru tablicy pod `+0x78`.
 
-We wszystkich 131 obrazach pod `+0x58` jest wskaźnik funkcji, choć obecny typ rezydenta opisuje to pole jako wypełnienie. Pod `+0x64` zwykle znajduje się adres ośmiobajtowej funkcji. W `09168` i `09169` prowadzi on do [wiązania danych cząstek](overlays/group11/09168/ovl_09168_1298.c).
+We wszystkich 131 obrazach pod `+0x58` jest wskaźnik funkcji. W [09065](overlays/group11/09065/ovl_09065_tu0.c) usuwa ona odwołania do zasobów z tabeli 8 OEF2. Pod `+0x64` zwykle znajduje się adres ośmiobajtowej funkcji. W `09168` i `09169` prowadzi on do [wiązania danych cząstek](overlays/group11/09168/ovl_09168_1298.c).
 
 Porównanie uporządkowanych sekwencji `hash_res` daje osiem grup. Największa obejmuje 117 obrazów. Normalizacja maskuje adresy wewnętrzne, więc może ukryć zmianę celu wywołania. Dla pary `09117` i `09201` identyczność kodu potwierdza dodatkowo bezpośrednie porównanie bajtów.
 
 ### 116 — obiekty Ego
 
 Te obrazy zawierają opisane wyżej nazwane deskryptory. W opcjonalnej części nagłówka pola od `+0x20` do `+0x38` są puste, a `+0x3C` zawiera adres funkcji. Najlepszym punktem wejścia do rekonstrukcji jest `09047`, gdzie można prześledzić zarówno węzły sceny, jak i zadania.
+
+W `09047` mamy 17 deskryptorów i 32 wpisy metod. [Obie fazy](overlays/group11/09125/ovl_09125_open_1678.c) korzystają ze stanu pod `0x01B00044`. Funkcja `beforeCamera` pod `0x01B030C8` sprawdza gotowość zasobów i ruchu. Od stanu 4 funkcja `drawPass` pod `0x01B031A8` uruchamia kolejkę zadań, odwiedza transformację i dwa korzenie sceny. Zgłasza koniec efektu, kiedy kolejka jest pusta, a drugi korzeń nie ma dzieci.
 
 ### 50 — dwa dodatkowe wpisy
 
@@ -94,7 +87,7 @@ W `09237` kamera znajduje się za OEF2, a w `09047` przed nim. Użycie `+0x1C` j
 
 ## Proponowana kolejność rekonstrukcji
 
-1. **Ego.** Wprowadzić typ deskryptora i osobne sygnatury metod dla węzłów i zadań. Sprawdzić offsety EE oraz zgodność bajtową wszystkich 116 obrazów.
+1. **Ego.** Wszystkie 116 obrazów korzysta ze wspólnego opisu deskryptora. Węzły i zadania mają osobne sygnatury metod. Asercje układu obowiązują na EE.
 2. **Interfejs overlayów.** Rozdzielić wspólny nagłówek od rozszerzeń. Dodać do grafu wywołań adresy funkcji instalowane po starcie.
 3. **Opus.** Porównać programy `09117` i `09201`. Na tej parze sprawdzić, które różnice scen da się wyjaśnić samymi danymi.
 4. **Interpreter 53 operacji.** Opisać argumenty każdej operacji i zbudować deasembler. Sprawdzić go na obu wariantach pętli.

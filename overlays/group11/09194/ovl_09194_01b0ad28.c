@@ -1,5 +1,5 @@
 #include "ffx/model_work.h"
-#include "common.h"
+#include "ego.h"
 
 typedef struct SubAd28 {
     u8 pad0[0x54];
@@ -7,13 +7,13 @@ typedef struct SubAd28 {
     s32 f58;
 } SubAd28;
 
-typedef struct NodeAd28 {
-    void *vtbl;
-    struct NodeAd28 *prev;
-    struct NodeAd28 *next;
-    struct NodeAd28 *tail;
-    struct NodeAd28 *head;
-    struct NodeAd28 *parent;
+typedef struct EgoLzrMv {
+    EgoClass *klass;
+    struct EgoLzrMv *prev;
+    struct EgoLzrMv *next;
+    struct EgoLzrMv *tail;
+    struct EgoLzrMv *head;
+    struct EgoLzrMv *parent;
     u16 child_count;
     u8 flag_1a;
     u8 flag_1b;
@@ -34,11 +34,11 @@ typedef struct NodeAd28 {
     u32 fF8;
     u32 padFC;
     void *f100;
-} NodeAd28;
+} EgoLzrMv;
 
 typedef struct {
-    NodeAd28 *obj;
-    NodeAd28 *parent;
+    EgoLzrMv *obj;
+    EgoLzrMv *parent;
     void *f08;
     u16 f0C;
     u16 f0E;
@@ -48,14 +48,14 @@ typedef struct {
     void *f1C;
 } ArgAd28;
 
-extern u8 g_vtbl_ad28[];
+extern EgoClass g_vtbl_ad28; /* EgoLzrMv */
 extern u32 func_001B4E18(void *);
 struct Chr;
 
 void ovl_09194_01b0ad28(ArgAd28 *a0) {
-    NodeAd28 *n = a0->obj;
-    NodeAd28 *p = a0->parent;
-    NodeAd28 *cur;
+    EgoLzrMv *n = a0->obj;
+    EgoLzrMv *p = a0->parent;
+    EgoLzrMv *cur;
     u32 id;
 
     n->flag_1a = 0xFF;
@@ -78,7 +78,7 @@ void ovl_09194_01b0ad28(ArgAd28 *a0) {
     {
         u16 c = a0->f0C;
         u16 one = 1;
-        NodeAd28 *v0 = a0->obj;
+        EgoLzrMv *v0 = a0->obj;
         register void *v1 __asm__("$3") = a0->f10; /* DEBT(REG): pin to match ee-gcc register allocation */
         v0->f20 = c;
         {
@@ -125,5 +125,5 @@ void ovl_09194_01b0ad28(ArgAd28 *a0) {
         break;
     }
 
-    a0->obj->vtbl = g_vtbl_ad28;
+    a0->obj->klass = &g_vtbl_ad28;
 }

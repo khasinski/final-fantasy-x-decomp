@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 /* The stack slot is reused for transform visits, matrix lookup and ring queries. */
 typedef union {
-    P6Iter visit;
+    EgoIter visit;
     struct {
         TrailCharacter *character;
         float *matrix;
@@ -21,7 +21,7 @@ extern TrailModelTrace func_01B0A998;
 extern void func_01B0B430(TrailReservation *);
 extern void func_01B0B508(TrailQuery *);
 extern void func_01B0C730(void *);
-extern void func_01B127C8(P6Iter *);
+extern void func_01B127C8(EgoIter *);
 
 typedef struct {
     u8 pad00[0x40];
@@ -53,7 +53,7 @@ static inline void fadeTrail(TrailQuery *query)
     s32 span, j;
     for (span = 0; span < 2; span++) {
         for (j = 0; j < query->count[span]; j++) {
-            P6Vec *point = (P6Vec *)((u32)j * sizeof(P6Vec) + (u32)query->points[span]);
+            EgoFloat4 *point = (EgoFloat4 *)((u32)j * sizeof(EgoFloat4) + (u32)query->points[span]);
             if (point->w <= 0.98f) {
                 float opacity = point->w - 0.03f;
                 point->w = opacity;
@@ -65,11 +65,11 @@ static inline void fadeTrail(TrailQuery *query)
     }
 }
 
-void func_01B0AE80(P6Iter *visit)
+void func_01B0AE80(EgoIter *visit)
 {
     TrailUpdateFrame frame;
 
-    P6VisitChildren(visit);
+    EgoVisitChildren(visit);
 
     {
         TrailUpdateFrame *tf = trail_frame(&frame);
@@ -86,7 +86,7 @@ void func_01B0AE80(P6Iter *visit)
             {
                 u8 stamp = visit->mark;
                 TrailMessage *msg = &trail_frame(&frame)->message;
-                P6Node *node;
+                EgoNode *node;
                 /* DEBT(ORDER): Prepare the visit message before reloading the tip. */
                 __asm__("" : "+r"(trail) : "r"(msg));
                 node = &trail->tip->node;

@@ -1,8 +1,8 @@
-#include "common.h"
+#include "ego.h"
 
 #include "ovl_resident.h"
 typedef struct Node_09230 {
-    void *vtbl;
+    EgoClass *klass;
     struct Node_09230 *prev;
     struct Node_09230 *next;
     struct Node_09230 *head;
@@ -44,11 +44,9 @@ typedef struct {
     int w08;
 } Arg4148;
 
-
-
 struct Chr;
 
-static inline void init_node(Node_09230 *n, Node_09230 *p, void *vtbl)
+static inline void init_node(Node_09230 *n, Node_09230 *p, EgoClass *klass)
 {
 #include "shared/init_node_09230_body.inc.c"
 }

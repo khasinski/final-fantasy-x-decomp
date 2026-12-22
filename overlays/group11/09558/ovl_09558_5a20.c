@@ -5,10 +5,10 @@
 extern u8 *func_002B7B20(MeshData *, OpMdDrawReq *);
 
 
-void func_01B05A20(P6Iter *visit) {
+void func_01B05A20(EgoIter *visit) {
     float mat[16];
     NodeDrawRequest pkt;
-    P6VisitChildren(visit);
+    EgoVisitChildren(visit);
     if (visit->done & 1) {
         MeshDraw *draw = (MeshDraw *)visit->cur;
         MeshData *mesh = draw->mesh;

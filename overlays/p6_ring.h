@@ -5,16 +5,16 @@
 
 /* A reservation can split at the end of storage. */
 typedef struct {
-    P6RingNode *ring;
+    EgoRing *ring;
     u16 count;
     u16 lengths[2];
     u16 pad0A;
     u8 *segments[2];
-} P6Reservation;
+} EgoReservation;
 
 typedef struct {
-    P6RingNode ring;
-    P6Node *source;
-} P6SourceRing;
+    EgoRing ring;
+    EgoNode *source;
+} EgoSourceRing;
 
 #endif

@@ -5,7 +5,7 @@
 typedef struct {
     u8 pad00[0x18];
     u32 state;
-    P5Chr *p1C;
+    EgoChr *p1C;
     u8 pad20[0x08];
     float f28;
     float f2C;

@@ -2,9 +2,9 @@
 #include "p6_overlay.h"
 
 extern int D_01B00040;
-extern void func_01B02050(P6Iter *it);
+extern void func_01B02050(EgoIter *it);
 
-void func_01B01E20(P6Iter *it)
+void func_01B01E20(EgoIter *it)
 {
     if (it->cur->b1B != 0 && D_01B00040 != 0) {
         return;

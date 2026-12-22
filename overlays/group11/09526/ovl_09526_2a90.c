@@ -1,14 +1,13 @@
+#include "ego.h"
 #include "ovl_resident.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
 
-typedef struct Ovl09526Node {
-    void *vtbl;
-    struct Ovl09526Node *next;
-    struct Ovl09526Node *prev;
-    struct Ovl09526Node *head;
-    struct Ovl09526Node *tail;
-    struct Ovl09526Node *parent;
+typedef struct EgoMovMat {
+    EgoClass *klass;
+    struct EgoMovMat *next;
+    struct EgoMovMat *prev;
+    struct EgoMovMat *head;
+    struct EgoMovMat *tail;
+    struct EgoMovMat *parent;
     u16 count;
     u8 b1A;
     u8 b1B;
@@ -34,11 +33,11 @@ typedef struct Ovl09526Node {
     u8 pad14D[0x03];
     float f150;
     void *p154;
-} Ovl09526Node;
+} EgoMovMat;
 
 typedef struct {
-    Ovl09526Node *node;
-    Ovl09526Node *parent;
+    EgoMovMat *node;
+    EgoMovMat *parent;
     void *p08;
     void *p0C;
     void *p10;
@@ -47,12 +46,12 @@ typedef struct {
 extern u8 g_data_0830[];
 extern u8 g_data_0840[];
 extern u8 g_data_0870[];
-extern u8 g_vtbl_19b0[];
+extern EgoClass g_vtbl_19b0; /* EgoMovMat */
 
 void ovl_09526_2a90(OvlInitArgs *args)
 {
-    Ovl09526Node *n;
-    Ovl09526Node *p;
+    EgoMovMat *n;
+    EgoMovMat *p;
 
     n = args->node;
     p = args->parent;
@@ -96,5 +95,5 @@ void ovl_09526_2a90(OvlInitArgs *args)
     func_002DD0C0(n->mE0, n->m60);
     func_002DD0C0(n->m20, n->m60);
     func_002DD0B0(n->v130, g_data_0830);
-    args->node->vtbl = g_vtbl_19b0;
+    args->node->klass = &g_vtbl_19b0;
 }

@@ -5,9 +5,9 @@
 
 /* Attach a transform to the scene and copy three matrices and scale. */
 typedef struct {
-    P6Obj150 *target;
-    P6Node *parent;
-    P6Obj150 *source;
+    EgoStdMat *target;
+    EgoNode *parent;
+    EgoStdMat *source;
 } TransformCopy;
 
 void func_01B03BA8(TransformCopy *args);

@@ -11,7 +11,7 @@ extern u8 D_01B06BF0[];
 extern u8 D_01B071A0[];
 extern u8 D_01B08100[];
 typedef struct {
-    P6Node30 position;
+    EgoVec position;
     u8 pad30[4];
     float f34;
     u32 flags;
@@ -21,8 +21,8 @@ extern MotionNode_09657 D_01B052D0;
 extern u8 D_01B05310[];
 extern SceneTranslation D_01B071F0[2];
 extern u8 D_01B07350[];
-extern P6Node30 D_01B07440;
-extern P6RotNode30 D_01B077A0;
+extern EgoVec D_01B07440;
+extern EgoIVec D_01B077A0;
 extern u8 D_01B07FB0[];
 
 extern u8 D_01B07350_b[];
@@ -88,8 +88,8 @@ void func_01B0AA28(ControllerTask *a0)
         void *m4;
     } frame;
     SceneTranslation *first = &D_01B071F0[0];
-    P5Chr *actor = &D_01B070B0;
-    P6Node30 *position = &D_01B07440;
+    EgoChr *actor = &D_01B070B0;
+    EgoVec *position = &D_01B07440;
     ModelLight *light = &D_01B06D50;
     u8 *camera = D_01B05310;
     MotionNode_09657 *motion = &D_01B052D0;
@@ -148,7 +148,7 @@ void func_01B0AA28(ControllerTask *a0)
 
             {
                 /* Position vector of D_01B07350 relative to the cached node address. */
-                P6Vec *v0 = (P6Vec *)((u32)position - 0xD0);
+                EgoFloat4 *v0 = (EgoFloat4 *)((u8 *)position - 0xD0);
                 frame.u.m0.p[0] = actor;
                 __asm__(""); /* DEBT(ORDER): orders sw s3,112(sp) before move a0,s0 */
                 r2_4_1 = (u8 *)m;
@@ -161,7 +161,7 @@ void func_01B0AA28(ControllerTask *a0)
                 r2_5_1 = D_01B07350_b;
                 r2_6_1 = D_01B07770_b;
                 __asm__("" :  : "r"(r2_6_1)); /* DEBT(ORDER): keeps D_01B07770_b load live in a2 before f20 store */
-                ((P6Node30 *)r2_5_1)->v.w = f20;
+                ((EgoVec *)r2_5_1)->v.w = f20;
                 frame.u.m0.p[0] = r2_6_1;
                 m->p[1] = c_r2;
                 func_01B153B0(m);
@@ -285,11 +285,11 @@ void func_01B0AA28(ControllerTask *a0)
                 r2_5_1 = (u8 *)0x01B10000;
                 __asm__("" : "+r"(r2_5_1) : "r"(tv0)); /* DEBT(ORDER): splits D_01B08100 lui/addiu around m->p[5] and v.y stores */
                 m->p[5] = c_r3;
-                ((P6RotNode30 *)r2_3_1)->v.y = tv0;
+                ((EgoIVec *)r2_3_1)->v.y = tv0;
                 r2_5_1 -= 0x7F00;
-                ((P6RotNode30 *)r2_3_1)->v.x = 0;
+                ((EgoIVec *)r2_3_1)->v.x = 0;
                 r2_6_1 = D_01B07FB0;
-                ((P6RotNode30 *)r2_3_1)->v.z = 0;
+                ((EgoIVec *)r2_3_1)->v.z = 0;
                 frame.u.m0.p[0] = r2_5_1;
                 arg0 = m;
                 m->p[1] = c_r2;
@@ -373,7 +373,7 @@ void func_01B0AA28(ControllerTask *a0)
                 second->translation[2] = r2_f0_1;
                 f3 = -2.0453100204467773f;
                 tv1 = -0x3000;
-                ((P6Obj150 *)r2_6_1)->order = 0;
+                ((EgoStdMat *)r2_6_1)->order = 0;
                 tv0 = 0x1000;
                 f1 = -35.29838562011719f;
                 __asm__("" :  : "r"(r2_6_1), "r"(tv0), "f"(f1)); /* DEBT(ORDER): keeps r2_6_1/tv0/f1 live before D_01B07FB0_b load */
@@ -390,9 +390,9 @@ void func_01B0AA28(ControllerTask *a0)
                 first->translation[2] = f21;
                 r2_6_1 = D_01B077A0_c;
                 arg0 = 16;
-                ((P6RotNode30 *)r2_6_1)->v.x = tv1;
-                ((P6RotNode30 *)r2_6_1)->v.y = tv0;
-                ((P6RotNode30 *)r2_6_1)->v.z = 0;
+                ((EgoIVec *)r2_6_1)->v.x = tv1;
+                ((EgoIVec *)r2_6_1)->v.y = tv0;
+                ((EgoIVec *)r2_6_1)->v.z = 0;
                 first->translation[0] = 0.0f;
                 first->translation[1] = 0.0f;
                 p = func_001E4F58(arg0, arg1);
@@ -440,9 +440,9 @@ void func_01B0AA28(ControllerTask *a0)
         {
             r2_2_1 = -0x3000;
             r2_4_1 = &D_01B077A0;
-            ((P6RotNode30 *)r2_4_1)->v.x = r2_2_1;
-            ((P6RotNode30 *)r2_4_1)->v.y = 0x1000;
-            ((P6RotNode30 *)r2_4_1)->v.z = 0;
+            ((EgoIVec *)r2_4_1)->v.x = r2_2_1;
+            ((EgoIVec *)r2_4_1)->v.y = 0x1000;
+            ((EgoIVec *)r2_4_1)->v.z = 0;
         }
         id = func_001AF358();
         if (id == 0x024B0005 || id == 0x024F000A) {
@@ -563,15 +563,15 @@ void func_01B0AA28(ControllerTask *a0)
                 r2_3_1 = (u8 *)&D_01B077A0;
                 __asm__(""); /* DEBT(ORDER): orders D_01B077A0 load before first->source store */
                 first->source = (ComponentTransformNode *)r2_4_1;
-                ((P6RotNode30 *)r2_3_1)->v.z = 0;
+                ((EgoIVec *)r2_3_1)->v.z = 0;
                 __asm__(""); /* DEBT(ORDER): separates first->source/v.z stores from second->translation stores */
                 second->translation[2] = r2_f0_1;
                 second->source = (ComponentTransformNode *)r2_4_1;
                 second->translation[1] = 0.0f;
                 second->translation[0] = f50;
-                ((P6RotNode30 *)r2_3_1)->v.x = 0;
+                ((EgoIVec *)r2_3_1)->v.x = 0;
                 __asm__(""); /* DEBT(ORDER): orders v.x=0 before v.y=0 in sched2 */
-                ((P6RotNode30 *)r2_3_1)->v.y = 0;
+                ((EgoIVec *)r2_3_1)->v.y = 0;
             }
         }
 

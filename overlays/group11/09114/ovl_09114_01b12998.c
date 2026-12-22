@@ -1,15 +1,15 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "vu0.h"
 #include "ovl_resident.h"
 
-typedef struct Node12998 Node12998;
-struct Node12998 {
-    void (**vtbl)(void *);    /* 0x00 */
-    Node12998 *prev;          /* 0x04 */
-    Node12998 *next;          /* 0x08 */
-    Node12998 *tail;          /* 0x0C */
-    Node12998 *head;          /* 0x10 */
-    Node12998 *parent;        /* 0x14 */
+typedef struct EgoFlash EgoFlash;
+struct EgoFlash {
+    EgoClass *klass;    /* 0x00 */
+    EgoFlash *prev;          /* 0x04 */
+    EgoFlash *next;          /* 0x08 */
+    EgoFlash *tail;          /* 0x0C */
+    EgoFlash *head;          /* 0x10 */
+    EgoFlash *parent;        /* 0x14 */
     u16 child_count;          /* 0x18 */
     u8 visit_id;              /* 0x1A */
     u8 pad1B[5];              /* 0x1B */
@@ -23,7 +23,7 @@ struct Node12998 {
 };
 
 typedef struct Visit12998 {
-    Node12998 *node;          /* 0x00 */
+    EgoFlash *node;          /* 0x00 */
     u8 visited;               /* 0x04 */
     u8 visit_id;              /* 0x05 */
 } Visit12998;
@@ -34,8 +34,8 @@ extern void g_fn_12be0(void *);
 
 static inline void iter_children(Visit12998 *it)
 {
-    Node12998 *root = it->node;
-    Node12998 *n;
+    EgoFlash *root = it->node;
+    EgoFlash *n;
 
     if (root->visit_id == it->visit_id) {
         it->visited = 0;
@@ -45,7 +45,7 @@ static inline void iter_children(Visit12998 *it)
     while (n != root) {
         it->node = n;
         n = n->next;
-        it->node->vtbl[7](it);
+        it->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)it);
     }
     it->node = root;
     root->visit_id = it->visit_id;
@@ -60,7 +60,7 @@ void ovl_09114_01b12998(Visit12998 *ctx)
     iter_children(ctx);
 
     if (ctx->visited & 1) {
-        Node12998 *n = ctx->node;
+        EgoFlash *n = ctx->node;
         if (n->count != 0) {
             float *c = n->col;
             float *s = n->step;

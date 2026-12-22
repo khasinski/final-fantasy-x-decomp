@@ -1,14 +1,14 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct OvlNodeA_09217_a318 OvlNodeA_09217_a318;
+typedef struct EgoThTgt EgoThTgt;
 
-struct OvlNodeA_09217_a318 {
-    void *vtable;
-    OvlNodeA_09217_a318 *prev;
-    OvlNodeA_09217_a318 *next;
-    OvlNodeA_09217_a318 *tail;
-    OvlNodeA_09217_a318 *head;
-    OvlNodeA_09217_a318 *parent;
+struct EgoThTgt {
+    EgoClass *klass;
+    EgoThTgt *prev;
+    EgoThTgt *next;
+    EgoThTgt *tail;
+    EgoThTgt *head;
+    EgoThTgt *parent;
     u16 child_count;
     u8 flag1A;
     u8 flag1B;
@@ -16,26 +16,26 @@ struct OvlNodeA_09217_a318 {
     float f20[4];
     u8 pad30[0x0C];
     void *p3C;
-    OvlNodeA_09217_a318 *p40;
-    OvlNodeA_09217_a318 *p44;
+    EgoThTgt *p40;
+    EgoThTgt *p44;
 };
 
 typedef struct {
-    OvlNodeA_09217_a318 *node;
-    OvlNodeA_09217_a318 *parent;
-    OvlNodeA_09217_a318 *p40;
-    OvlNodeA_09217_a318 *p44;
+    EgoThTgt *node;
+    EgoThTgt *parent;
+    EgoThTgt *p40;
+    EgoThTgt *p44;
 } InitArgsA;
 
-extern u8 g_vtable_a318[];
+extern EgoClass g_vtable_a318; /* EgoThTgt */
 
 void ovl_09217_a318(InitArgsA *args)
 {
-    OvlNodeA_09217_a318 *node = args->node;
-    OvlNodeA_09217_a318 *parent = args->parent;
-    OvlNodeA_09217_a318 *p44;
+    EgoThTgt *node = args->node;
+    EgoThTgt *parent = args->parent;
+    EgoThTgt *p44;
 
-    node->vtable = g_vtable_a318;
+    node->klass = &g_vtable_a318;
     node->flag1A = 0xFF;
     node->head = node;
     node->tail = node;
@@ -55,8 +55,8 @@ void ovl_09217_a318(InitArgsA *args)
     }
 
     {
-        OvlNodeA_09217_a318 *p40 = args->p40;
-        OvlNodeA_09217_a318 *p44r = args->p44;
+        EgoThTgt *p40 = args->p40;
+        EgoThTgt *p44r = args->p44;
         node->p44 = p44r;
         node->p40 = p40;
         if (p44r != 0) {

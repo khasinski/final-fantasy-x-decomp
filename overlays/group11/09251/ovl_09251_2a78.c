@@ -3,20 +3,20 @@
 
 #include "ovl_resident.h"
 typedef struct GravityEffect {
-    P6TaskObj task;
+    EgoTask task;
     u32 state; /* 0x18 */
     u8 pad1C[0x10];
     s32 timer; /* 0x2C */
 } GravityEffect;
 
 typedef struct GravityTask {
-    P6TaskObj *task;
+    EgoTask *task;
     GravityEffect *effect;
 } GravityTask;
 
 typedef struct Msg3E58 {
     struct Sub0AD0 *pool;
-    P6Node *parent;
+    EgoNode *parent;
     void *source;
     s32 w0C;
     u8 b10;
@@ -25,7 +25,7 @@ typedef struct Msg3E58 {
 
 typedef struct Msg5408 {
     void *node;
-    P6Node *parent;
+    EgoNode *parent;
     s32 actor;
     u8 flags;
     u8 pad0D[3];
@@ -68,7 +68,7 @@ typedef struct Sub10A0 {
 struct Chr;
 
 typedef struct {
-    P6Obj150 transform;
+    EgoStdMat transform;
     struct Chr *character;
     s32 w154;
     u8 pad158[8];
@@ -79,28 +79,28 @@ extern void *D_01B0057C;
 extern s32 D_01B00580;
 extern s32 D_01B00580_b;
 extern u8 D_01B00730[];
-extern P6Node D_01B00958;
-extern P6Node D_01B00978;
+extern EgoNode D_01B00958;
+extern EgoNode D_01B00978;
 extern Sub09A0 D_01B009A0;
 extern Sub0A60 D_01B00A60[2];
 extern Sub0AD0 D_01B00AD0;
-extern P6RotNode30 D_01B01010;
-extern P6RotNode30 D_01B01070;
+extern EgoIVec D_01B01010;
+extern EgoIVec D_01B01070;
 extern Sub10A0 D_01B010A0;
 extern Sub10E0 D_01B010E0;
 extern u8 D_01B01130[];
-extern P6Node30 D_01B011D0;
-extern P6Node30 D_01B01200[3];
-extern P6Obj150 D_01B01320;
-extern P6Obj150 D_01B015C0;
-extern P6Obj150 D_01B015C0_b;
-extern P6Obj150 D_01B01710;
+extern EgoVec D_01B011D0;
+extern EgoVec D_01B01200[3];
+extern EgoStdMat D_01B01320;
+extern EgoStdMat D_01B015C0;
+extern EgoStdMat D_01B015C0_b;
+extern EgoStdMat D_01B01710;
 extern u8 D_01B01860[];
 extern CharacterTransform D_01B019B0[2];
 extern CharacterTransform D_01B01B10;
 extern CharacterTransform D_01B01B10_d;
 extern u8 D_01B01C70[];
-extern P6PartObj D_01B01D70[4];
+extern EgoNdPart D_01B01D70[4];
 extern u8 D_01B02170[];
 extern struct HeapMgr D_01B10630;
 extern void *D_01B1065C;
@@ -149,13 +149,13 @@ void func_01B02A78(GravityTask *a0)
         Msg3E58 m3e58;
         Msg5408 m5408;
         TransformCopy copy;
-        P6PartArg part;
+        EgoPartArg part;
         struct {
             CharacterTransform *target;
-            P6Node *parent;
-            P6Node30 *position;
-            P6RotNode30 *rotation;
-            P6Node30 *scale;
+            EgoNode *parent;
+            EgoVec *position;
+            EgoIVec *rotation;
+            EgoVec *scale;
         } bind;
     } msg;       /* sp+0x00 */
     GravityEffect *fp = a0->effect;
@@ -164,7 +164,7 @@ retry:
     switch (fp->state) {
     case 0: {
         Sub0AD0 *s0 = &D_01B00AD0;
-        P6Node *s3 = &D_01B00958;
+        EgoNode *s3 = &D_01B00958;
         Sub10E0 *s2 = &D_01B010E0;
         s32 s5 = 1;
 
@@ -237,11 +237,11 @@ retry:
     case 20: {
         u32 hs2 = 0x01B00000;
         Sub0A60 *pv0 = &D_01B00A60[0];
-        P6Node30 *s0;
-        P6RotNode30 *s3;
+        EgoVec *s0;
+        EgoIVec *s3;
         CharacterTransform *s2;
-        P6Node30 *s4;
-        P6Node30 *s5;
+        EgoVec *s4;
+        EgoVec *s5;
         float f1_20;
         float fm2000;
         __asm__ volatile("" : "+r"(hs2)); /* DEBT(ORDER): keep lui s2,0x1b0 at case 20 entry ahead of s0/s3 bases */
@@ -258,7 +258,7 @@ retry:
         f1_20 = 1.0f;
         hs1 = (u32)&D_01B00958;
         msg.w[0] = s3;
-        msg.w[1] = (P6Node *)hs1;
+        msg.w[1] = (EgoNode *)hs1;
         s5 = &s0[2];
         func_01B09DA0(&msg);
 
@@ -268,7 +268,7 @@ retry:
         s3->v.z = 0;
 
         msg.w[0] = s0;
-        msg.w[1] = (P6Node *)hs1;
+        msg.w[1] = (EgoNode *)hs1;
         func_01B08E60(&msg);
 
         s0->v.x = f1_20;
@@ -277,7 +277,7 @@ retry:
         s0->v.w = 0.1f;
 
         msg.w[0] = s4;
-        msg.w[1] = (P6Node *)hs1;
+        msg.w[1] = (EgoNode *)hs1;
         func_01B08E60(&msg);
 
         {
@@ -290,7 +290,7 @@ retry:
             s4->v.y = 0.0f;
             s4->v.w = f1_20;
             msg.bind.target = s2;
-            msg.bind.parent = (P6Node *)hs1;
+            msg.bind.parent = (EgoNode *)hs1;
             msg.bind.rotation = s3;
             msg.bind.scale = s0;
             func_01B0CB78(a0p);
@@ -305,7 +305,7 @@ retry:
         s2->w154 = 0x16;
 
         msg.w[0] = s5;
-        msg.w[1] = (P6Node *)hs1;
+        msg.w[1] = (EgoNode *)hs1;
         func_01B08E60(&msg);
 
         {
@@ -316,7 +316,7 @@ retry:
             s5->v.z = fm1200;
             a0p = &msg;
             s5->v.w = f1_20;
-            msg.bind.parent = (P6Node *)hs1;
+            msg.bind.parent = (EgoNode *)hs1;
             msg.bind.position = s5;
             __asm__ volatile("" : "+r"(a0p) : "r"(s4)); /* DEBT(ORDER): extend s4 live range and keep move a0,sp ahead of bind.rotation/scale stores */
             msg.bind.rotation = s3;
@@ -362,14 +362,14 @@ retry:
 
     case 21:
         if (fp->timer >= 3) {
-            P6PartObj *s0;
+            EgoNdPart *s0;
             void *v0_0;
-            P6Node *s4;
+            EgoNode *s4;
             struct HeapMgr *s5;
-            P6PartObj *s6;
-            P6Obj150 *s2;
+            EgoNdPart *s6;
+            EgoStdMat *s2;
             CharacterTransform *s7;
-            P6Node *s3;
+            EgoNode *s3;
 
             {
                 void *a0p;
@@ -421,12 +421,12 @@ retry:
 
             {
                 void *v0;
-                P6PartObj *a1;
+                EgoNdPart *a1;
                 void *a0p;
                 r_5_1 = 0x01B00000;
                 v0 = D_01B1065C;
                 __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep lui a1,0x1b0 paired with D_01B1065C load before addiu 0x1E70 */
-                a1 = (P6PartObj *)(r_5_1 + 0x1E70);
+                a1 = (EgoNdPart *)(r_5_1 + 0x1E70);
                 a0p = &msg;
                 __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp and sw a1,0(sp) ahead of sw v0,12(sp) */
                 msg.part.obj = a1;
@@ -439,7 +439,7 @@ retry:
             }
 
             {
-                P6Obj150 *p1860 = (P6Obj150 *)D_01B01860;
+                EgoStdMat *p1860 = (EgoStdMat *)D_01B01860;
                 TransformCopy *a0p = &msg.copy;
                 msg.copy.parent = s3;
                 __asm__("" : "+r"(a0p) : "m"(msg.copy.parent)); /* DEBT(ORDER): keep sw v0,0(sp) in jal func_01B03BA8 delay slot */
@@ -449,12 +449,12 @@ retry:
             }
 
             {
-                P6Obj150 *p1860;
+                EgoStdMat *p1860;
                 void *a0p;
                 r_2_1 = D_01B1065C;
                 r_5_1 = 0x01B00000;
                 __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01860 across func_01B03BA8 */
-                p1860 = (P6Obj150 *)(r_5_1 + 0x1860);
+                p1860 = (EgoStdMat *)(r_5_1 + 0x1860);
                 a0p = &msg;
                 __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp ahead of msg.part.obj store */
                 msg.part.obj = s0;
@@ -477,11 +477,11 @@ retry:
         __asm__("" :  : "r"(hv1_1)); /* DEBT(ORDER): keep lui v1,0x1b0 for D_01B00580 before MsEffectCheckMotion */
         if (MsEffectCheckMotion(*(s32 *)(hv1_1 + 0x0580)) != 0) {
             CharacterTransform *s4;
-            P6RotNode30 *s1;
-            P6Node30 *s0;
-            P6Obj150 *s5;
-            P6Node30 *s3;
-            P6Node *s2;
+            EgoIVec *s1;
+            EgoVec *s0;
+            EgoStdMat *s5;
+            EgoVec *s3;
+            EgoNode *s2;
             float f21;
             float f20;
 
@@ -502,11 +502,11 @@ retry:
                 hs5 = 0x01B00000;
                 __asm__ volatile("" : "+r"(hs4), "+r"(hs1), "+r"(r_16_1), "+r"(hs5)); /* DEBT(ORDER): pair lui s4/s1/s0/s5 with p9a0 float stores ahead of addiu offsets */
                 p9a0->f64 = f0;
-                s0 = (P6Node30 *)(r_16_1 + 0x1290);
+                s0 = (EgoVec *)(r_16_1 + 0x1290);
                 p9a0->f60 = f0;
-                s1 = (P6RotNode30 *)(hs1 + 0x1040);
+                s1 = (EgoIVec *)(hs1 + 0x1040);
                 p9a0->f38 = f0;
-                s5 = (P6Obj150 *)(hs5 + 0x1470);
+                s5 = (EgoStdMat *)(hs5 + 0x1470);
                 __asm__ volatile("" : "+r"(s0) : "r"(s1), "r"(s5)); /* DEBT(ORDER): keep addiu s0/s1/s5 ahead of p9a0->f34 and addiu s4 */
                 p9a0->f34 = f0;
                 s4 = (CharacterTransform *)(hs4 + 0x19B0);
@@ -563,7 +563,7 @@ retry:
             }
 
             {
-                P6Node *s0b;
+                EgoNode *s0b;
                 struct HeapMgr *s1b;
                 {
                     u32 hs0;
@@ -573,12 +573,12 @@ retry:
                     hs0 = 0x01B00000;
                     __asm__ volatile("" : "+r"(hs0)); /* DEBT(ORDER): keep s0/s1 base setup ahead of D_01B1065C load and prevent GCSE hoisting of constant 1 */
                     v0 = *(void **)(r_5_1 + 0x065C);
-                    s0b = (P6Node *)(hs0 + 0x0978);
+                    s0b = (EgoNode *)(hs0 + 0x0978);
                     s1b = &D_01B10630;
                     hv1_1 = (u32)D_01B02170;
                     r_5_1 = 1;
                     __asm__(""); /* DEBT(ORDER): keep li a1,1 ahead of msg.part.obj store */
-                    msg.part.obj = (P6PartObj *)hv1_1;
+                    msg.part.obj = (EgoNdPart *)hv1_1;
                     __asm__(""); /* DEBT(ORDER): keep sw v1,0(sp) ahead of sw s5,8(sp) */
                     msg.part.transform = s5;
                     a0p = &msg;
@@ -592,9 +592,9 @@ retry:
                 {
                     u32 hv0 = 0x01B00000;
                     void *a0p = &msg;
-                    P6RotNode30 *p1070;
+                    EgoIVec *p1070;
                     __asm__ volatile("" : "+r"(hv0), "+r"(a0p)); /* DEBT(ORDER): prevent CSE from hoisting D_01B01070 into s0 across func_01B09DA0 */
-                    p1070 = (P6RotNode30 *)(hv0 + 0x1070);
+                    p1070 = (EgoIVec *)(hv0 + 0x1070);
                     msg.w[1] = s2;
                     msg.w[0] = p1070;
                     func_01B09DA0(a0p);
@@ -607,13 +607,13 @@ retry:
                     v0_m3000 = -0xBB8;
                     r_5_1 = 0x01B00000;
                     __asm__("" : "+r"(r_5_1) : "r"(hv1_1), "r"(v0_m3000)); /* DEBT(ORDER): keep lui a1,0x1b0 and li v0,-3000 ahead of D_01B01070 stores */
-                    ((P6RotNode30 *)hv1_1)->v.x = 0;
+                    ((EgoIVec *)hv1_1)->v.x = 0;
                     r_5_1 += 0x12C0;
                     __asm__(""); /* DEBT(ORDER): keep addiu a1,a1,4800 between v.x and v.z stores */
-                    ((P6RotNode30 *)hv1_1)->v.z = v0_m3000;
+                    ((EgoIVec *)hv1_1)->v.z = v0_m3000;
                     a0p = &msg;
-                    ((P6RotNode30 *)hv1_1)->v.y = 0;
-                    msg.w[0] = (P6Node30 *)r_5_1;
+                    ((EgoIVec *)hv1_1)->v.y = 0;
+                    msg.w[0] = (EgoVec *)r_5_1;
                     __asm__ volatile("" : "+r"(a0p)); /* DEBT(ORDER): keep sw s2,4(sp) in jal func_01B08E60 delay slot */
                     msg.w[1] = s2;
                     func_01B08E60(a0p);
@@ -623,20 +623,20 @@ retry:
                     float f1 = 1.5f;
                     u32 hv0 = 0x01B00000;
                     float f0 = -1.0f;
-                    P6Node30 *p12c0;
+                    EgoVec *p12c0;
                     u32 hv1;
                     CharacterTransform *p1b10;
-                    P6RotNode30 *p1070;
+                    EgoIVec *p1070;
                     void *a0p;
                     __asm__ volatile("" : "+r"(hv0) : "f"(f0)); /* DEBT(ORDER): keep 1.5f/$f1, lui v0, -1.0f/$f0 ordered ahead of D_01B012C0 addiu */
-                    p12c0 = (P6Node30 *)(hv0 + 0x12C0);
+                    p12c0 = (EgoVec *)(hv0 + 0x12C0);
                     hv1 = 0x01B00000;
                     r_5_1 = 0x01B00000;
                     __asm__ volatile("" : "+r"(hv1), "+r"(r_5_1)); /* DEBT(ORDER): prevent CSE from merging D_01B01B10/D_01B01070 bases with earlier uses */
                     p12c0->v.x = f1;
                     p1b10 = (CharacterTransform *)(hv1 + 0x1B10);
                     p12c0->v.y = f0;
-                    p1070 = (P6RotNode30 *)(r_5_1 + 0x1070);
+                    p1070 = (EgoIVec *)(r_5_1 + 0x1070);
                     p12c0->v.w = f20;
                     a0p = &msg;
                     msg.w[3] = p12c0;
@@ -654,14 +654,14 @@ retry:
 
                 {
                     u32 hv1 = 0x01B10000;
-                    P6PartObj *a1;
-                    P6Obj150 *p15c0;
+                    EgoNdPart *a1;
+                    EgoStdMat *p15c0;
                     s32 one;
                     void *a0p;
                     r_5_1 = 0x01B00000;
                     __asm__ volatile("" : "+r"(r_5_1)); /* DEBT(ORDER): keep lui a1,0x1b0 for D_01B02270 paired with D_01B1065C load */
                     r_2_1 = *(void **)(hv1 + 0x065C);
-                    a1 = (P6PartObj *)(r_5_1 + 0x2270);
+                    a1 = (EgoNdPart *)(r_5_1 + 0x2270);
                     msg.part.obj = a1;
                     p15c0 = &D_01B015C0_b;
                     one = 1;
@@ -686,11 +686,11 @@ retry:
     case 23:
         if (fp->timer >= 4) {
             Sub10A0 *s2 = &D_01B010A0;
-            P6Node *s1 = &D_01B00958;
-            P6Obj150 *s4 = &D_01B01320;
+            EgoNode *s1 = &D_01B00958;
+            EgoStdMat *s4 = &D_01B01320;
             Sub10E0 *s3 = &D_01B010E0;
-            P6Node30 *s0 = &D_01B011D0;
-            P6PartObj *s5 = (P6PartObj *)D_01B01C70;
+            EgoVec *s0 = &D_01B011D0;
+            EgoNdPart *s5 = (EgoNdPart *)D_01B01C70;
 
             msg.w[0] = s2;
             msg.w[1] = s1;
@@ -723,7 +723,7 @@ retry:
 
             {
                 void *a3 = D_01B1065C;
-                P6Node *p978 = &D_01B00978;
+                EgoNode *p978 = &D_01B00978;
                 struct HeapMgr *p630 = &D_01B10630;
                 s4->order = 1;
                 msg.part.obj = s5;

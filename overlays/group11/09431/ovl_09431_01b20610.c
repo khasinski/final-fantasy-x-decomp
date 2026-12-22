@@ -1,14 +1,14 @@
-#include "common.h"
+#include "ego.h"
 
 #include "ovl_resident.h"
 #include "externs.h"
-typedef struct Node20610 {
-    void **vtbl;              /* 0x000 */
-    struct Node20610 *prev;   /* 0x004 */
-    struct Node20610 *next;   /* 0x008 */
-    struct Node20610 *tail;   /* 0x00C */
-    struct Node20610 *head;   /* 0x010 */
-    struct Node20610 *parent; /* 0x014 */
+typedef struct EgoMovMat {
+    EgoClass *klass;              /* 0x000 */
+    struct EgoMovMat *prev;   /* 0x004 */
+    struct EgoMovMat *next;   /* 0x008 */
+    struct EgoMovMat *tail;   /* 0x00C */
+    struct EgoMovMat *head;   /* 0x010 */
+    struct EgoMovMat *parent; /* 0x014 */
     u16 child_count;          /* 0x018 */
     u8 visit_id;              /* 0x01A */
     u8 b1B;                   /* 0x01B */
@@ -20,25 +20,25 @@ typedef struct Node20610 {
     float v120[3];            /* 0x120 */
     void *p12C;               /* 0x12C */
     float v130[4];            /* 0x130 */
-    struct Node20610 *p140;   /* 0x140 */
+    struct EgoMovMat *p140;   /* 0x140 */
     void *p144;               /* 0x144 */
     void *p148;               /* 0x148 */
     u8 b14C;                  /* 0x14C */
     u8 pad14D[3];             /* 0x14D */
     float f150;               /* 0x150 */
-    struct Node20610 *p154;   /* 0x154 */
-} Node20610;
+    struct EgoMovMat *p154;   /* 0x154 */
+} EgoMovMat;
 
 typedef struct InitMsg20610 {
-    Node20610 *node;
-    Node20610 *parent;
-    Node20610 *p08;
-    Node20610 *p0C;
+    EgoMovMat *node;
+    EgoMovMat *parent;
+    EgoMovMat *p08;
+    EgoMovMat *p0C;
 } InitMsg20610;
 
-extern void *g_vtbl_9a20[];
+extern EgoClass g_vtbl_9a20; /* EgoMovMat */
 
-static inline void link_node(Node20610 *n, Node20610 *parent)
+static inline void link_node(EgoMovMat *n, EgoMovMat *parent)
 {
     n->visit_id = 0xFF;
     n->head = n;
@@ -60,7 +60,7 @@ static inline void link_node(Node20610 *n, Node20610 *parent)
 
 void ovl_09431_01b20610(InitMsg20610 *msg)
 {
-    Node20610 *n = msg->node;
+    EgoMovMat *n = msg->node;
 
     link_node(n, msg->parent);
     n->p144 = g_sym_0880;
@@ -81,7 +81,7 @@ void ovl_09431_01b20610(InitMsg20610 *msg)
     func_002DD0C0(n->mE0, n->m60);
     func_002DD0C0(n->m20, n->m60);
     func_002DD0B0(n->v130, g_sym_0880 + 0x20);
-    msg->node->vtbl = g_vtbl_9a20;
+    msg->node->klass = &g_vtbl_9a20;
 }
 
 void ovl_09431_01b20738(void)

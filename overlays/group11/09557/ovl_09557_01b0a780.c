@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 typedef struct ObjA780 {
-    P6Node node;        /* 0x00 */
+    EgoNode node;        /* 0x00 */
     u8 pad1C[4];
     float v[4];         /* 0x20 */
     float f30;          /* 0x30 */
@@ -10,11 +10,11 @@ typedef struct ObjA780 {
     float f38;          /* 0x38 */
 } ObjA780;
 
-extern void func_01B0AB78(P6Iter *);
+extern void func_01B0AB78(EgoIter *);
 extern void func_01B0ABB8(void *, void *, float);
 extern void func_01B0AC00(void *, void *, void *);
 
-void func_01B0A780(register P6Iter *s0)
+void func_01B0A780(register EgoIter *s0)
 {
     float v[4];
     float w[4];

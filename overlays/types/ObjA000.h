@@ -4,7 +4,7 @@
 /* Uses the fixed-width types from common.h; included where the type was defined. */
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[0x14];
     void *p30;
     void *p34;

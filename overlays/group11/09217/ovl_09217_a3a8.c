@@ -1,21 +1,16 @@
 /* Shared 09217/09190 scene node update A (264 B; 09217 @ 0x01B0A3A8). */
 
-#include "common.h"
+#include "p6_node.h"
 
-typedef struct OvlNodeA_09217_a3a8 OvlNodeA_09217_a3a8;
+typedef struct EgoThTgt EgoThTgt;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*update)(void *);
-} OvlVtable;
-
-struct OvlNodeA_09217_a3a8 {
-    OvlVtable *vtable;
-    OvlNodeA_09217_a3a8 *prev;
-    OvlNodeA_09217_a3a8 *next;
-    OvlNodeA_09217_a3a8 *tail;
-    OvlNodeA_09217_a3a8 *head;
-    OvlNodeA_09217_a3a8 *parent;
+struct EgoThTgt {
+    EgoClass *klass;
+    EgoThTgt *prev;
+    EgoThTgt *next;
+    EgoThTgt *tail;
+    EgoThTgt *head;
+    EgoThTgt *parent;
     u16 child_count;
     u8 flag1A;
     u8 flag1B;
@@ -26,12 +21,12 @@ struct OvlNodeA_09217_a3a8 {
     float f2C;
     u8 pad30[0x0C];
     void *p3C;
-    OvlNodeA_09217_a3a8 *p40;
-    OvlNodeA_09217_a3a8 *p44;
+    EgoThTgt *p40;
+    EgoThTgt *p44;
 };
 
 typedef struct {
-    OvlNodeA_09217_a3a8 *node;
+    EgoThTgt *node;
     u8 dirty;
     u8 seq;
     u16 pad06;
@@ -40,16 +35,16 @@ typedef struct {
 
 void ovl_09217_a3a8(UpdateCtx *ctx)
 {
-    OvlNodeA_09217_a3a8 *self = ctx->node;
+    EgoThTgt *self = ctx->node;
 
     if (self->flag1A == ctx->seq) {
         ctx->dirty = 0;
     } else {
-        OvlNodeA_09217_a3a8 *child = self->head;
+        EgoThTgt *child = self->head;
         while (child != self) {
             ctx->node = child;
             child = child->next;
-            ctx->node->vtable->update(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = self;
         self->flag1A = ctx->seq;
@@ -57,18 +52,18 @@ void ovl_09217_a3a8(UpdateCtx *ctx)
     }
 
     if (ctx->dirty & 1) {
-        OvlNodeA_09217_a3a8 *n = ctx->node;
+        EgoThTgt *n = ctx->node;
         UpdateCtx sub0;
         UpdateCtx sub1;
 
         sub0.node = n->p40;
         sub0.seq = ctx->seq;
-        sub0.node->vtable->update(&sub0);
+        sub0.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub0);
 
         if (n->p3C != 0) {
             sub1.node = n->p44;
             sub1.seq = ctx->seq;
-            sub1.node->vtable->update(&sub1);
+            sub1.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub1);
         }
 
         n->f20 = n->p40->f20;

@@ -39,7 +39,7 @@ an effect number through adjacent entries of `g_BtlEffectFiles`. A disc index
 such as 09047, a logical effect number and a live effect key are different
 identities. The character and event loaders both target `0x01B00000`, also
 the [upper boundary of the normal heap](../src/game/main/mem.c).
-They share the same [entry prefix](../include/ffx/types_battle.h).
+They share the same [entry prefix](../include/ffx/effect_overlay.h).
 
 For a character effect (kind 2), start runs in state 4. `MsEffectReady`
 moves 4 to 5 and `MsEffectTerminate` expects 5 before moving to 6.
@@ -47,8 +47,8 @@ moves 4 to 5 and `MsEffectTerminate` expects 5 before moving to 6.
 separate state. Both paths participate in `MsEffectProcess`, which calls
 the resident Opus entry first, then active character and event entries.
 
-[The main loop](../src/game/main/sg_11A538.c) calls phase 0 (+0x0C) before
-camera processing and phase 1 (+0x10) in the drawing pass before
+[The main loop](../src/game/main/sg_11A538.c) calls `beforeCamera` (phase 0, +0x0C) before
+camera processing and `drawPass` (phase 1, +0x10) before
 `op_ot_draw`. Zero execution steps still have fallback calls, subject to
 the surrounding gates. A phase name describes **when** a callback runs.
 Its work can include waiting for resources, updating tasks or drawing.
@@ -94,8 +94,9 @@ prefix. The [resident interpreter](../src/game/op/opus_294CD8.c) uses
 bit 8 to select the command table at +0x7C. The [draw loop](../src/game/op/opp_2AC750.c)
 uses bit 7 to select +0x78. The index reports the span up to the draw table
 and the first three draw words. The actual opcode bounds remain unknown.
-The word at +0x58 is a function pointer in all 131 images despite the
-resident type calling it padding. +0x64 points to an eight-byte stub
+The +0x58 entry is populated in all 131 images. In [09065](../overlays/group11/09065/ovl_09065_tu0.c),
+`func_01B01008` clears cached references to resources from OEF2 table 8.
+The +0x64 entry points to an eight-byte stub
 except in 09168 and 09169, where it points to a
 [particle binding routine](../overlays/group11/09168/ovl_09168_1298.c).
 A pointer alone does not establish a live caller.
@@ -108,12 +109,42 @@ in seven loaders. It supplies additional resource data to the same header.
 
 ### 116 Ego object systems
 
-The [current P6NodeVt view](../overlays/p6_node.h) treats the object’s
-first pointer as an array of 16 functions. The pointed-to records actually
-begin with a 16-byte name field, a count at +0x10, a link at +0x14 and
-that many method pointers starting at +0x18. Across 2,323 records, **75
-distinct names** each have a consistent link target by name and method
-count. All 4,414 method pointers land on mapped function starts.
+In 09047 the two [phase bodies](../overlays/group11/09125/ovl_09125_open_1678.c)
+link at `0x01B030C8` and `0x01B031A8`. The first polls readiness and advances
+the state at `0x01B00044`. At state 4 the second runs the task queue and
+visits the transform and both scene roots. It signals completion when the
+queue is empty and the second root has no children.
+
+The first pointer of an Ego object identifies an [EgoClass](../overlays/ego.h).
+On EE the 16-byte name is followed by the method count at +0x10, a link
+at +0x14 and a variable-length array of method pointers at +0x18.
+Across 2,323 records, **75 distinct names** each have a consistent link
+target by name and method count. All 4,414 method pointers land on mapped
+function starts.
+
+The [Ego method index](ego-methods.tsv) groups these pointers into 247
+distinct mappings from class and slot to C function and source file.
+Filter `images` by the five-digit image number to select a placement.
+`reference_address` is the EE target in `reference_image`. The same C
+function can have other addresses in the other images. `EgoBs` has no
+methods, so the index covers the other 74 names.
+
+To check a row, read the zero-based slot from the descriptor at
+`+0x18 + 4 * slot` in the reference image. Find the unit in the verifier
+manifest whose source and layout cover the target. Subtract that layout's
+`text_start` from the target and look up the resulting offset among the
+compiled object's text symbols with `mipsel-linux-gnu-nm -n`. The index
+records the immediate target, including forwarding functions and stubs.
+For overlapping matches it uses the source selected by the indexer.
+
+The class names come from the image. Method roles are descriptive.
+Slot zero stays class-specific. For node visits the [full packet](../overlays/p6_node.h)
+and [short packet](../overlays/p6_short_visit.h) share the current node,
+completion byte and mark at offsets 0, 4 and 5 on EE. They occupy 16 and
+8 bytes respectively. Scene-specific views can extend a common prefix.
+For example, the [09194 ring](../overlays/group11/09194/ovl_09194_01b07f40.c)
+places storage at +0x1C, while the [09114 ring](../overlays/p6_attach.h)
+places capacity and stride there and storage at +0x20.
 
 The links suggest a class hierarchy. `EgoCtrl` links to `EgoNode`, which
 links to `EgoBs2`. `EgoStdMat` links through `EgoMat` to `EgoCtrl`.
@@ -124,15 +155,26 @@ own +0x1C. Preserve this exception. No named base is established there.
 * In 09047 the [group initializer](../overlays/group11/09047/ovl_09047_p6_32c0.c)
   installs `0x01B025B0`, named `EgoTgts`. Its second method at +0x1C is
   [the child walker](../overlays/group11/09047/ovl_09047_p6_33d8.c).
-  Thus `fn[7]` is method 1 with zero-based indexing.
+  The visit packet carries the current node, completion flag and visit mark.
 * [The task constructor](../overlays/group11/09047/ovl_09047_task2.c)
   installs `EgoTask` at `0x01B02790`. [The ring walker](../overlays/group11/09047/ovl_09047_link.c)
-  calls `fn[8]`, method 2, which resolves to
+  calls method 2 (`run`, +0x20), which resolves to
   [the task callback check](../overlays/group11/09047/ovl_09047_task.c).
-  Method 1 has a different role on this branch.
+  On this branch method 1 (`unlink`, +0x1C) takes the address of a list
+  link. In 09047 it resolves to [0x01B0B950](../overlays/group11/09047/ovl_09047_unlink.c).
+  The queue itself has a separate `EgoTaskTag` descriptor at `0x01B027D8`.
+  Its method 1 is the ring walker at `0x01B0BD50`. The embedded sentinel
+  is only an `EgoListItm` and the loop skips it before dispatching `run`.
 * In 09115 the second method of `EgoAncBld` resolves to the
   [sprite emitter](../overlays/group11/09115/ovl_09115_72d0.c).
-  Its chain runs through `EgoRing` and `EgoTbl` to `EgoCtrl`.
+  Its chain runs through `EgoRing` and `EgoTbl` to `EgoCtrl`. Each of the five
+  images containing this class has a different visit target. In 09433
+  [the emitter](../overlays/group11/09433/ovl_09433_attached_particles.c)
+  follows a joint on an attached character.
+* In 09317 the [scene initializer](../overlays/group11/09317/ovl_09317_39e0.c)
+  sets the same object as the task and callback context, then enqueues
+  its link. The [callback](../overlays/group11/09317/ovl_09317_32e0.c)
+  reads state at +0x18 and passes the link to the shared unlink routine.
 
 These links provide names and structural evidence. They do not prove C++
 inheritance, runtime parent lookup or one universal method signature.
@@ -182,9 +224,7 @@ ever reaches that path requires a runtime trace. In 09237 camera data
 follows OEF2, while in 09047 it precedes it. Treating +0x1C as a universal
 start of resources loses earlier blocks.
 
-Start reconstruction with a typed Ego descriptor and branch-specific
-accessors for methods 1 and 2. Check EE offsets and reverify all 116 images.
-Next, expose the post-load callbacks and VM tables in the call graph. For
+The next step is to expose the post-load callbacks and VM tables in the call graph. For
 Opus, compare the entry programs of 09117 and 09201 before naming more
 scene functions. Keep the existing source placements until a reconstructed
 table can reproduce its original data bytes as well as the matched code.

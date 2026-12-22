@@ -1,12 +1,12 @@
 #ifndef FFX_PARTICLE_NODE_INIT_H
 #define FFX_PARTICLE_NODE_INIT_H
 
-#include "common.h"
+#include "ego.h"
 
 typedef struct ParticleNode ParticleNode;
 
 struct ParticleNode {
-    void *vtable;
+    EgoClass *klass;
     ParticleNode *prev;
     ParticleNode *next;
     ParticleNode *tail;

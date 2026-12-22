@@ -1,10 +1,7 @@
-/* Unmatched work in progress. ee-gcc2.9-991111-01 -O2. Original 1792 B, compiled 1848 B.
- * Recovered the state machine and argument blocks. Stack layout and scheduling need further comparison.
- */
-#include "common.h"
+#include "ego.h"
 #include "ovl_resident.h"
 typedef struct {
-    char pad00[0x18];
+    EgoTask task;
     u32 state;
     char pad1C[0xC];
     int counter28;
@@ -12,10 +9,6 @@ typedef struct {
     int count;
     u8 **nodes;
 } State_09317_32e0;
-typedef struct {
-    void *vtable;
-    State_09317_32e0 *state;
-} Context;
 typedef struct Args Args;
 extern int D_01B005D0;
 extern unsigned char D_01B009A8[];
@@ -43,19 +36,20 @@ void func_01B097E8(Args *);
 void func_01B09CB8(Args *);
 void func_01B0A970(Args *);
 void func_01B0CAD0(Args *);
-void func_01B0DB28(Args *);
-void func_01B032E0(Context *context);
+void func_01B0DB28(EgoListItm **);
+void func_01B032E0(EgoTaskCall *call);
 
 extern u8 D_01B00F20[];
 
 typedef union {
+    EgoListItm *link;
     void *p;
     int i;
     float f;
     u8 byte[4];
 } FrameSlot32E0;
 
-void func_01B032E0(Context *context) {
+void func_01B032E0(EgoTaskCall *call) {
     register void *a3 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 a2 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
     register u8 *r_5_1 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
@@ -74,7 +68,7 @@ void func_01B032E0(Context *context) {
     u8 *p1E00;
     u8 *node;
 
-    state = context->state;
+    state = call->context;
 loop_1:
     switch (state->state) {
     case 0x0:
@@ -445,8 +439,8 @@ loop_1:
         func_01B06BF0((Args *)&frame[25]);
         frame[26].p = D_01B01140;
         func_01B06AE8((Args *)&frame[26]);
-        frame[27].p = context->vtable;
-        func_01B0DB28((Args *)&frame[27]);
+        frame[27].link = &call->task->link;
+        func_01B0DB28(&frame[27].link);
         break;
     }
     state->counter2C++;

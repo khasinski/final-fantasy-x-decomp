@@ -1,18 +1,18 @@
 #include "script.h"
 
 typedef struct {
-    P6TaskObj *task;
+    EgoTask *task;
     void (*callback)(OrbitTask *);
     OrbitWork *work;
 } StartOrbit;
 
 typedef struct {
-    P6Task *queue;
-    P6TaskObj *task;
+    EgoTaskTag *queue;
+    EgoTask *task;
 } QueueOrbit;
 
-extern P6Task D_01B00A70;
-extern P6Node D_01B00A88;
+extern EgoTaskTag D_01B00A70;
+extern EgoNode D_01B00A88;
 
 void func_01B12748(StartOrbit *);
 void func_01B12B50(QueueOrbit *);

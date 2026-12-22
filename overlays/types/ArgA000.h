@@ -5,7 +5,7 @@
 
 typedef struct {
     ObjA000 *obj;
-    P6Node *parent;
+    EgoNode *parent;
     void *p08;
     void *p0C;
 } ArgA000;

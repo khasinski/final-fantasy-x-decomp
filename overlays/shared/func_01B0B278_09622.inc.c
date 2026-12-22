@@ -1,7 +1,7 @@
 /* One function shared by containers 09622, 09693: the includer defines SHARED_FN and declares the types and externs. */
-void SHARED_FN(P6DecayTask *arg)
+void SHARED_FN(EgoDecayTask *arg)
 {
-    P6DecayEffect *w = arg->work;
+    EgoDecayEffect *w = arg->work;
 
 loop:
     switch (w->state) {

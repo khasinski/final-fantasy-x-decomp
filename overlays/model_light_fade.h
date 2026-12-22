@@ -22,7 +22,7 @@ typedef struct {
 
 typedef struct {
     ModelLight *object;
-    struct P6Node *parent;
+    struct EgoNode *parent;
 } ModelLightInit;
 
 typedef struct {

@@ -1,11 +1,11 @@
-#include "p6_overlay.h"
+#include "ego.h"
 
-/* F2 TU rank 118: insert a P6Link at the end of a task ring. Compiled with -O0. */
+/* F2 TU rank 118: insert an EgoListItm at the end of a task ring. Compiled with -O0. */
 
-void func_01B0BB38(P6TaskArg *a)
+void func_01B0BB38(EgoTaskArg *a)
 {
-    P6Link *ring = &a->task->ring;
-    P6Link *link = a->link;
+    EgoListItm *ring = &a->task->ring;
+    EgoListItm *link = a->link;
 
     link->prev = ring->prev;
     link->next = ring;

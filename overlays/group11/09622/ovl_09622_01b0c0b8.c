@@ -19,18 +19,18 @@ typedef struct WorkC0B8 {
     u8 pad1C[4];
     s32 timer;          /* 0x0020 */
     u8 pad24[0x0C];
-    P6PairActor lead, actors[2];
-    P6Node30 origins[2], position, scale;
-    P6RotNode30 rotation;
-    P6Obj150 transform;
+    EgoPairActor lead, actors[2];
+    EgoVec origins[2], position, scale;
+    EgoIVec rotation;
+    EgoStdMat transform;
     struct {
         u8 pad00[0x20];
         float rgba[4], secondary[4];
         u8 pad40[0x20];
     } color_09622_01b0c0b8;
-    P6Pair9622 sequences[2];
+    EgoPair9622 sequences[2];
     PairedEffect effects[2];
-    P6FadeModel fade;
+    EgoFadeModel fade;
     u8 pad9BA0[0x10];
     u16 ids[32];        /* 0x9BB0 */
     u16 id_count;       /* 0x9BF0 */
@@ -44,14 +44,14 @@ extern u8 D_01B18A70[];
 
 extern void func_01B0EF90(void *);
 extern void func_01B0E698(void *);
-extern void func_01B0B1F0(P6Pair9622 *, P6PairActor *, s32, P6Node30 *);
+extern void func_01B0B1F0(EgoPair9622 *, EgoPairActor *, s32, EgoVec *);
 extern void func_01B15CB8(void *);
 extern void func_01B15C80(void *);
 extern int func_001B5D38(s32, s32, float);
 extern void func_01B0CB60(void *);
 extern void func_01B0CDB8(void *);
 extern int func_001D3A70(s32);
-extern void func_01B0BF88(P6FadeModel *, P6PairActor *, P6Obj150 *, void *, s32);
+extern void func_01B0BF88(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 extern void func_01B0F138(void *);
 extern void func_01B0F030(void *);
 extern void func_01B17580(void *);
@@ -91,7 +91,7 @@ loop:
         Arr3 a1 = D_01B18A20;
         Arr3 a2 = D_01B18A30;
         void *ptrs[3] = { &w->lead, &w->actors[0], &w->actors[1] };
-        P6Messages6 args;
+        EgoMessages6 args;
         s32 cnt70;
         s32 i, j;
         u8 *p;

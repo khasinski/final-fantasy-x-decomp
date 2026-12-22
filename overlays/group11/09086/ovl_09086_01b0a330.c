@@ -1,16 +1,12 @@
+#include "p6_node.h"
 #include "p9_overlay.h"
 #include "vu0.h"
 
-struct Ovl09086Cam;
+struct EgoCamMat;
 struct Ovl09086Ctx_09086;
 
-typedef struct Ovl09086Vtbl {
-    u8 pad0[0x1C];
-    void (*update)(struct Ovl09086Ctx_09086 *);
-} Ovl09086Vtbl;
-
 typedef struct Ovl09086VecNode {
-    Ovl09086Vtbl *vtbl;
+    EgoClass *klass;
     u8 pad4[0x1C];
     union {
         float f[4];
@@ -20,17 +16,17 @@ typedef struct Ovl09086VecNode {
 } Ovl09086VecNode;
 
 typedef struct Ovl09086MtxNode {
-    Ovl09086Vtbl *vtbl;
+    EgoClass *klass;
     u8 pad4[0x9C];
     float mtxA0[4][4];
 } Ovl09086MtxNode;
 
-typedef struct Ovl09086Cam {
-    Ovl09086Vtbl *vtbl;         /* 0x00 */
+typedef struct EgoCamMat {
+    EgoClass *klass;         /* 0x00 */
     u8 pad4[4];
-    struct Ovl09086Cam *next;   /* 0x08 */
+    struct EgoCamMat *next;   /* 0x08 */
     u8 padC[4];
-    struct Ovl09086Cam *child;  /* 0x10 */
+    struct EgoCamMat *child;  /* 0x10 */
     u8 pad14[6];
     u8 tick;                    /* 0x1A */
     u8 pad1B[5];
@@ -39,7 +35,7 @@ typedef struct Ovl09086Cam {
     float mtxA0[4][4];          /* 0xA0 */
     float mtxE0[4][4];          /* 0xE0 */
     int unk120[3];              /* 0x120 */
-    struct Ovl09086Cam *parent; /* 0x12C */
+    struct EgoCamMat *parent; /* 0x12C */
     float unk130[4];            /* 0x130 */
     Ovl09086VecNode *unk140;    /* 0x140 */
     Ovl09086VecNode *unk144;    /* 0x144 */
@@ -55,7 +51,7 @@ typedef struct Ovl09086Cam {
     void *unk174;               /* 0x174 */
     float unk178;               /* 0x178 */
     u8 unk17C;                  /* 0x17C */
-} Ovl09086Cam;
+} EgoCamMat;
 
 typedef struct Ovl09086Ctx_09086 {
     void *node;
@@ -77,22 +73,22 @@ static inline void call_update(Ovl09086Ctx_09086 *sub, void *node, u8 tick)
 {
     sub->tick = tick;
     sub->node = node;
-    ((Ovl09086Cam *)node)->vtbl->update(sub);
+    ((EgoCamMat *)node)->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)sub);
 }
 
 static inline void update_base(Ovl09086Ctx_09086 *ctx)
 {
-    Ovl09086Cam *node = (Ovl09086Cam *)ctx->node;
-    Ovl09086Cam *parent = node->parent;
+    EgoCamMat *node = (EgoCamMat *)ctx->node;
+    EgoCamMat *parent = node->parent;
 
     if (node->tick == ctx->tick) {
         ctx->dirty = 0;
     } else {
-        Ovl09086Cam *child = node->child;
+        EgoCamMat *child = node->child;
         while (child != node) {
             ctx->node = child;
             child = child->next;
-            ((Ovl09086Cam *)ctx->node)->vtbl->update(ctx);
+            ((EgoCamMat *)ctx->node)->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = node;
         node->tick = ctx->tick;
@@ -152,19 +148,19 @@ void func_01B0A330(Ovl09086Ctx_09086 *ctx)
     if (ctx->dirty & 1) {
         Ovl09086Ctx_09086 sub20;
         Ovl09086Ctx_09086 sub30;
-        Ovl09086Cam *n = (Ovl09086Cam *)ctx->node;
+        EgoCamMat *n = (EgoCamMat *)ctx->node;
 
         sub20.tick = ctx->tick;
         sub20.node = n->unk168;
-        n->unk168->vtbl->update(&sub20);
+        n->unk168->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub20);
         sub20.node = n->unk16C;
-        n->unk16C->vtbl->update(&sub20);
+        n->unk16C->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub20);
 
         sub30.tick = ctx->tick;
         sub30.node = n->unk160;
-        n->unk160->vtbl->update(&sub30);
+        n->unk160->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub30);
         sub30.node = n->unk164;
-        n->unk164->vtbl->update(&sub30);
+        n->unk164->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub30);
 
         func_002DCE08(v10, n->unk164->mtxA0, n->unk16C->vec20.f);
         func_001A7840(n->unk174, 1, v10);

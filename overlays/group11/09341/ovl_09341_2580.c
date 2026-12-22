@@ -1,13 +1,13 @@
-#include "common.h"
+#include "ego.h"
 
-typedef struct Node_09341_2580 Node_09341_2580;
-struct Node_09341_2580 {
-    void *vtable;
-    Node_09341_2580 *prev;
-    Node_09341_2580 *next;
-    Node_09341_2580 *tail;
-    Node_09341_2580 *head;
-    Node_09341_2580 *parent;
+typedef struct EgoChrMat2 EgoChrMat2;
+struct EgoChrMat2 {
+    EgoClass *klass;
+    EgoChrMat2 *prev;
+    EgoChrMat2 *next;
+    EgoChrMat2 *tail;
+    EgoChrMat2 *head;
+    EgoChrMat2 *parent;
     u16 h18;
     u8 b1A;
     u8 b1B;
@@ -23,18 +23,18 @@ struct Node_09341_2580 {
 };
 
 typedef struct {
-    Node_09341_2580 *obj;
-    Node_09341_2580 *parent;
+    EgoChrMat2 *obj;
+    EgoChrMat2 *parent;
     void *p08;
 } Arg2580;
 
 extern u32 D_01B00790;
-extern u32 D_01B01490;
+extern EgoClass D_01B01490; /* EgoChrMat2 */
 
 void ovl_09341_2580(Arg2580 *a)
 {
-    Node_09341_2580 *a2 = a->obj;
-    Node_09341_2580 *v1 = a->parent;
+    EgoChrMat2 *a2 = a->obj;
+    EgoChrMat2 *v1 = a->parent;
 
     a2->b1A = 0xFF;
     a2->head = a2;
@@ -55,11 +55,12 @@ void ovl_09341_2580(Arg2580 *a)
     {
         void *p08 = a->p08;
         u32 *r790 = &D_01B00790;
-        u32 *r1490 = &D_01B01490;
+        EgoClass *r1490 = &D_01B01490;
         a2->b14C = 0;
         __asm__("" : "+r"(r1490)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         a2->p12C = r790;
-        a->obj->vtable = r1490;
+        /* DEBT(ORDER): A direct assignment lets EE GCC reorder the p12C and p150 stores. */
+        __builtin_memcpy(&a->obj->klass, &r1490, sizeof(r1490));
         a2->w140 = 0;
         a2->w148 = 0;
         a2->w144 = 0.0f;

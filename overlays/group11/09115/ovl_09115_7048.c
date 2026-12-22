@@ -1,22 +1,22 @@
 #include "sprite_emitter.h"
 #include "ovl_resident.h"
 
-extern P6NodeVt D_01B04FA8;
+extern EgoClass D_01B04FA8; /* EgoAncBld */
 
-void func_01B07048(SpriteEmitterInit *a0)
+void func_01B07048(EgoAncBldInit *a0)
 {
-    P6NodeVt *vt = &D_01B04FA8;
-    SpriteEmitter *n = a0->node;
-    P6Node *p = a0->parent;
+    EgoClass *klass = &D_01B04FA8;
+    EgoAncBld *n = a0->node;
+    EgoNode *p = a0->parent;
 
     a0->capacity = sizeof(n->particles) / sizeof(n->particles[0]);
     a0->storage = n->particles;
     a0->stride = sizeof(n->particles[0]);
 
-    P6AttachNode(&n->ring.node, p, vt);
+    EgoAttachNode(&n->ring.node, p, klass);
 
     {
-        SpriteEmitter *m = a0->node;
+        EgoAncBld *m = a0->node;
         void *direction = a0->direction;
         m->ring.capacity = a0->capacity;
         m->ring.storage = (u8 *)a0->storage;

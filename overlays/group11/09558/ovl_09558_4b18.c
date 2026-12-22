@@ -66,9 +66,9 @@ loop:
                 }
             }
             if (v != 0) {
-                P6Obj150 *s0 = &s3->transform;
-                P6Node30 *s1 = &s3->origin;
-                P6Node30 *s2 = &s3->scale;
+                EgoStdMat *s0 = &s3->transform;
+                EgoVec *s1 = &s3->origin;
+                EgoVec *s2 = &s3->scale;
                 m10[0] = s0;
                 func_01B0CBD8(m10);
                 m14[0] = s0;

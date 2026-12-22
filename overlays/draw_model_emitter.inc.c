@@ -25,22 +25,22 @@ extern int D_01B00040;
 extern void *D_01B00048;
 extern u32 D_00303550;
 extern void (*ROTATIONS[])(void *, u32 *);
-extern void VISIT_ATTACHMENT(P6Iter *), VISIT_TRAIL(P6Iter *);
+extern void VISIT_ATTACHMENT(EgoIter *), VISIT_TRAIL(EgoIter *);
 extern void QUERY_TRAIL(TrailQuery *), UPDATE_EMITTER(TrailEffect *, int);
 extern u32 func_001ACEA0(void);
 extern float func_001ACED8(void);
 extern void *op1_md_draw(TrailModel *, ModelDraw *);
 
-static inline void visit_attachment(P6Node *node, u8 mark)
+static inline void visit_attachment(EgoNode *node, u8 mark)
 {
-    P6Iter visit;
+    EgoIter visit;
     visit.cur = node;
     visit.mark = mark;
     VISIT_ATTACHMENT(&visit);
 }
-static inline void visit_trail(P6Node *node, u8 mark)
+static inline void visit_trail(EgoNode *node, u8 mark)
 {
-    P6Iter visit;
+    EgoIter visit;
     visit.cur = node;
     visit.mark = mark;
     VISIT_TRAIL(&visit);
@@ -54,33 +54,33 @@ static inline void random_rotation(Matrix m)
     ROTATIONS[0](m, angles);
 }
 
-static inline void draw_emitter(P6Iter *it)
+static inline void draw_emitter(EgoIter *it)
 {
     TrailEffect *e;
     TrailQuery query;
-    P6Vec unusedQ[3];
+    EgoFloat4 unusedQ[3];
     Matrix world;
-    P6Vec unusedW[6];
-    P6Vec position, tip;
-    P6Vec unusedT;
+    EgoFloat4 unusedW[6];
+    EgoFloat4 position, tip;
+    EgoFloat4 unusedT;
     ModelDraw modelDraw;
     TrailAttachment *trail;
     ShapeAnimation *animation;
     float opacity;
     int i, j, count;
-    P6Vec *p, *v;
+    EgoFloat4 *p, *v;
     SpriteFrameCursor *state;
 
     e = (TrailEffect *)it->cur;
     opacity = e->stripOpacity;
-    visit_attachment((P6Node *)e->root, it->mark);
-    visit_trail((P6Node *)e->trail, it->mark);
-    visit_attachment((P6Node *)e->tip, it->mark);
+    visit_attachment((EgoNode *)e->root, it->mark);
+    visit_trail((EgoNode *)e->trail, it->mark);
+    visit_attachment((EgoNode *)e->tip, it->mark);
     e = (TrailEffect *)it->cur;
     trail = e->trail;
     query.ring = &trail->ring;
     QUERY_TRAIL(&query);
-    func_002DD0B0(&position, (P6Vec *)query.points[1] + query.count[1] - 1);
+    func_002DD0B0(&position, (EgoFloat4 *)query.points[1] + query.count[1] - 1);
     position.w = 1.0f;
     func_002DD0B0(&tip, e->tip->world[3]);
     func_002DCE38(world, D_01B00A00, trailWorldMatrix(e));
@@ -203,9 +203,9 @@ static inline void draw_emitter(P6Iter *it)
 }
 }
 
-void MODEL_EMITTER_DRAW(P6Iter *it)
+void MODEL_EMITTER_DRAW(EgoIter *it)
 {
-    P6Node *parent = it->cur, *child;
+    EgoNode *parent = it->cur, *child;
 
     if (parent->mark == it->mark)
         it->done = 0;
@@ -213,7 +213,7 @@ void MODEL_EMITTER_DRAW(P6Iter *it)
         for (child = parent->last; child != parent;) {
             it->cur = child;
             child = child->prev;
-            it->cur->vt->fn[7](it);
+            it->cur->klass->methods[EGO_NODE_VISIT].visit(it);
         }
         it->cur = parent;
         parent->mark = it->mark;

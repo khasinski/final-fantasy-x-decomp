@@ -1,11 +1,6 @@
-#include "common.h"
+#include "p6_short_visit.h"
 
 struct Ctx108E0;
-
-typedef struct {
-    u8 pad00[0x1C];
-    void (*update)(struct Ctx108E0 *);
-} Vtbl108E0;
 
 typedef struct {
     u8 pad00[0x54];
@@ -23,13 +18,13 @@ typedef struct {
     float f28C;
 } Item108E0;
 
-typedef struct Node108E0 {
-    Vtbl108E0 *vtbl;
-    struct Node108E0 *prev;
-    struct Node108E0 *next;
-    struct Node108E0 *tail;
-    struct Node108E0 *head;
-    struct Node108E0 *parent;
+typedef struct EgoTgtsView {
+    EgoClass *klass;
+    struct EgoTgtsView *prev;
+    struct EgoTgtsView *next;
+    struct EgoTgtsView *tail;
+    struct EgoTgtsView *head;
+    struct EgoTgtsView *parent;
     u16 child_count;
     u8 flag_1a;
     u8 flag_1b;
@@ -41,17 +36,17 @@ typedef struct Node108E0 {
     float gravity;
     u8 pad1728[0xC];
     u8 flags;
-} Node108E0;
+} EgoTgtsView;
 
 typedef struct Ctx108E0 {
-    Node108E0 *node;
+    EgoTgtsView *node;
     u8 dirty;
     u8 tick;
 } Ctx108E0;
 
 typedef struct {
-    Node108E0 *obj;
-    Node108E0 *parent;
+    EgoTgtsView *obj;
+    EgoTgtsView *parent;
 } Arg10B80;
 
 extern void *g_sym_0904;
@@ -79,16 +74,16 @@ static inline void call_3cc8(void *a, void *b) {
 
 void ovl_09208_01b108e0(Ctx108E0 *a0) {
     float pos[4];
-    Node108E0 *s2 = a0->node;
+    EgoTgtsView *s2 = a0->node;
 
     if (s2->flag_1a == a0->tick) {
         a0->dirty = 0;
     } else {
-        Node108E0 *s0 = s2->head;
+        EgoTgtsView *s0 = s2->head;
         while (s0 != s2) {
             a0->node = s0;
             s0 = s0->next;
-            a0->node->vtbl->update(a0);
+            a0->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
         }
         a0->node = s2;
         s2->flag_1a = a0->tick;
@@ -96,7 +91,7 @@ void ovl_09208_01b108e0(Ctx108E0 *a0) {
     }
 
     if (a0->dirty & 1) {
-        Node108E0 *o = a0->node;
+        EgoTgtsView *o = a0->node;
         Item108E0 *it;
         s32 i;
         if (o->flags & 2) {
@@ -150,8 +145,8 @@ void ovl_09208_01b108e0(Ctx108E0 *a0) {
 }
 
 void ovl_09208_01b10b80(Arg10B80 *a0) {
-    Node108E0 *v0 = a0->obj;
-    Node108E0 *a1 = a0->parent;
+    EgoTgtsView *v0 = a0->obj;
+    EgoTgtsView *a1 = a0->parent;
     a1->prev = v0;
     v0->child_count++;
     a1->next = v0->head;

@@ -1,18 +1,18 @@
 /* Shared P6 -O2 helper: 64-slot character group node init (hash 00bd78, 272B). */
 #include "p6_character_group.h"
 
-extern P6NodeVt D_01B0EBF0;
-extern void func_01B10E90(P6ChrSlotArg *);
+extern EgoClass D_01B0EBF0; /* EgoTgts */
+extern void func_01B10E90(EgoChrSlotArg *);
 extern u8 *func_001E5728(int, int *, int);
 
-void func_01B0F8E0(P6ChrGroupArg64 *arg)
+void func_01B0F8E0(EgoTgtsInit64 *arg)
 {
-    P6ChrSlotArg msg;
-    P6ChrGroup64 *group = arg->group;
-    P6Node *parent = arg->parent;
+    EgoChrSlotArg msg;
+    EgoTgts64 *group = arg->group;
+    EgoNode *parent = arg->parent;
     int i;
 
-    group->node.vt = &D_01B0EBF0;
+    group->node.klass = &D_01B0EBF0;
     group->node.mark = 255;
     group->node.first = group->node.last = &group->node;
     group->node.parent = parent;

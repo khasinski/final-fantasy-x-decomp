@@ -1,14 +1,9 @@
-#include "common.h"
+#include "p6_node.h"
 
 typedef struct Ctx8B Ctx8B;
 
-typedef struct {
-    void *pad[7];
-    void (*fn1C)(Ctx8B *);
-} Vtbl8B;
-
 typedef struct Node8B {
-    Vtbl8B *vtbl;
+    EgoClass *klass;
     u8 pad04[0x1C];
     float v20[3];
     u8 pad2C[0x04];
@@ -39,7 +34,7 @@ void func_01B08B98(register Ctx8B *ctx)
     c = n->child;
     sub.flag05 = ctx->flag05;
     sub.node = n->child;
-    sub.node->vtbl->fn1C(&sub);
+    sub.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub);
     n->v20[0] = c->v20[0] + n->v30[0];
     n->v20[1] = c->v20[1] + n->v30[1];
     n->v20[2] = c->v20[2] + n->v30[2];

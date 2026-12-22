@@ -4,27 +4,27 @@
 typedef struct MeshData20968 MeshData20968;
 
 typedef struct {
-    P6Node node;
-    P6Obj150 *transform;
+    EgoNode node;
+    EgoStdMat *transform;
     MeshData20968 *mesh;
     u32 color;
 } Node20968;
 
 typedef struct {
     Node20968 *node;
-    P6Node *parent;
-    P6Obj150 *transform;
+    EgoNode *parent;
+    EgoStdMat *transform;
     MeshData20968 *mesh;
 } Arg20968;
 
-extern P6NodeVt D_01B19A40;
+extern EgoClass D_01B19A40; /* EgoOmd */
 
 void func_01B20968(Arg20968 *arg)
 {
     Node20968 *node = arg->node;
-    P6LinkChild(&node->node, arg->parent);
+    EgoLinkChild(&node->node, arg->parent);
     node->transform = arg->transform;
     node->mesh = arg->mesh;
     node->color = 0x80808080;
-    arg->node->node.vt = &D_01B19A40;
+    arg->node->node.klass = &D_01B19A40;
 }

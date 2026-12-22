@@ -1,18 +1,18 @@
-typedef unsigned char u8;
+#include "ego.h"
 
 typedef struct {
-    u8 pad00[0x18];
+    EgoTask task;
     unsigned int state;
     u8 pad1C[0x20];
     int timer;
 } Ovl9316Ctx;
 
-extern void func_01B0CDF0(void *);
+extern void func_01B0CDF0(EgoListItm **);
 
-void ovl_09316_2438(void **arg)
+void ovl_09316_2438(EgoTaskCall *arg)
 {
-    Ovl9316Ctx *ctx = (Ovl9316Ctx *)arg[1];
-    void *m_end;
+    Ovl9316Ctx *ctx = (Ovl9316Ctx *)arg->context;
+    EgoListItm *m_end;
 
 top:
     switch (ctx->state) {
@@ -27,7 +27,7 @@ top:
         ctx->state = 10000;
         goto top; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 10000:
-        m_end = arg[0];
+        m_end = &arg->task->link;
         func_01B0CDF0(&m_end);
         break;
     }

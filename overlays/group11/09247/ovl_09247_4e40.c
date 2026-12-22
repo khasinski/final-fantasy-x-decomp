@@ -1,19 +1,13 @@
-#include "p6_overlay.h"
+#include "p6_short_visit.h"
 #include "ovl_resident.h"
 
 typedef struct {
-    P6Node node;
+    EgoNode node;
     void *p1C;
     void *p20;
     void *p24;
     int flags;
 } Obj4DB0_09247_4e40;
-
-typedef struct {
-    P6Node *obj;
-    u8 flag;
-    u8 mark;
-} Arg4E48_09247_4e40;
 
 extern void func_01B04C08(void **);
 extern void func_01B04D48(void **);
@@ -26,26 +20,26 @@ void func_01B04E40(void **a)
     (void)a;
 }
 
-void func_01B04E48(Arg4E48_09247_4e40 *a)
+void func_01B04E48(EgoShortVisit *a)
 {
-    P6Node *o = a->obj;
+    EgoNode *o = a->cur;
 
     if (o->mark == a->mark) {
-        a->flag = 0;
+        a->done = 0;
     } else {
-        P6Node *c = o->last;
+        EgoNode *c = o->last;
         while (c != o) {
-            a->obj = c;
+            a->cur = c;
             c = c->prev;
-            ((void (**)(Arg4E48_09247_4e40 *))a->obj->vt)[7](a);
+            EgoVisitShortNode(a->cur, a);
         }
-        a->obj = o;
+        a->cur = o;
         o->mark = a->mark;
-        a->flag = 1;
+        a->done = 1;
     }
 
-    if (a->flag & 1) {
-        Obj4DB0_09247_4e40 *obj = (Obj4DB0_09247_4e40 *)a->obj;
+    if (a->done & 1) {
+        Obj4DB0_09247_4e40 *obj = (Obj4DB0_09247_4e40 *)a->cur;
         func_00103788((int)obj->p24);
         if (obj->flags & 1) {
             void *t0 = obj->p1C;

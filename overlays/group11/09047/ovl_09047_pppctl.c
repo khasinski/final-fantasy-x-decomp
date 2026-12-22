@@ -1,23 +1,23 @@
 #include "p6_overlay.h"
 
-/* F2 TU rank 54: P6PartObj control messages. Compiled with -O0. */
+/* F2 TU rank 54: EgoNdPart control messages. Compiled with -O0. */
 
-typedef struct P6PartColArg {
-    P6PartObj *obj;
-    P6Vec *v;               /* 0x04 */
+typedef struct EgoPartColArg {
+    EgoNdPart *obj;
+    EgoFloat4 *v;               /* 0x04 */
     u16 time;               /* 0x08 */
-} P6PartColArg;
+} EgoPartColArg;
 
-void func_01B0AB00(register P6PartControl *a)
+void func_01B0AB00(register EgoPartControl *a)
 {
-    P6PartObj *obj = a->obj;
+    EgoNdPart *obj = a->obj;
 
     obj->delay = a->val;
 }
 
-void func_01B0AB38(register P6PartControl *a)
+void func_01B0AB38(register EgoPartControl *a)
 {
-    P6PartObj *obj = a->obj;
+    EgoNdPart *obj = a->obj;
 
     if (a->val) {
         obj->flags &= ~2;
@@ -26,9 +26,9 @@ void func_01B0AB38(register P6PartControl *a)
     }
 }
 
-void func_01B0ABA8(register P6PartColArg *a)
+void func_01B0ABA8(register EgoPartColArg *a)
 {
-    P6PartObj *obj = a->obj;
+    EgoNdPart *obj = a->obj;
     float k = 1.0f / 4096.0f;
 
     obj->startColor.x = obj->particle.scale[0] * k;

@@ -1,6 +1,7 @@
 #ifndef FFX_09247_PARTICLE_NODE_H
 #define FFX_09247_PARTICLE_NODE_H
 
+#include "ego.h"
 #include "particle_step.h"
 #include "ffx/script_slot.h"
 
@@ -14,10 +15,8 @@ typedef struct {
 
 typedef struct EffectNode EffectNode;
 typedef struct { EffectNode *node; u8 dirty, tick; } Update;
-typedef struct { u8 pad[0x1C]; void (*update)(Update *); } Vtable;
-
 struct EffectNode {
-    Vtable *vt;
+    EgoClass *klass;
     EffectNode *next;               /* 0x04 */
     EffectNode *prev;
     EffectNode *child;              /* 0x0C */

@@ -8,38 +8,38 @@ extern float D_01B009F0[16];
 extern float D_01B00A30[16];
 extern float eff_sin_t[4096];
 
-extern void func_01B0A928(P6Reservation *arg);
-extern void func_01B0B1A0(AnchorEmitter **arg);
+extern void func_01B0A928(EgoReservation *arg);
+extern void func_01B0B1A0(EgoAncBldAnchor **arg);
 
-void func_01B0AAE0(P6Iter *arg)
+void func_01B0AAE0(EgoIter *arg)
 {
     float mat[4][4];
     float mtx[4][4];
-    P6Reservation spawn;
+    EgoReservation spawn;
     SpriteDraw spr;
-    P6Iter a1;
-    P6Iter a2;
+    EgoIter a1;
+    EgoIter a2;
     float dir[4];
     float sc[4];
-    AnchorEmitter *kill_arg;
-    AnchorEmitter *st;
+    EgoAncBldAnchor *kill_arg;
+    EgoAncBldAnchor *st;
     s32 k;
     s32 i;
 
-    P6VisitChildren(arg);
+    EgoVisitChildren(arg);
 
     if (!(arg->done & 1)) {
         return;
     }
 
-    st = (AnchorEmitter *)arg->cur;
+    st = (EgoAncBldAnchor *)arg->cur;
     a1.cur = &st->origin->node;
     a1.mark = arg->mark;
-    P6VisitNode(&a1);
+    EgoVisitNode(&a1);
 
     a2.cur = &st->transform->node;
     a2.mark = arg->mark;
-    P6VisitNode(&a2);
+    EgoVisitNode(&a2);
 
     if (st->age < 0.4f) {
         spawn.count = ((s32)func_001ACEA0() >> 2 & 3) + 2;

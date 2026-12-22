@@ -4,12 +4,12 @@
  * with -O0. The TU's next function func_01B0CBD0 (sqrtf through VU0 vsqrt, inline asm in the
  * original; TU rank 172) is not part of this unit. */
 
-typedef struct P6Ray {
-    P6Vec org;              /* 0x00 */
-    P6Vec dir;              /* 0x10 */
+typedef struct EgoRay {
+    EgoFloat4 org;              /* 0x00 */
+    EgoFloat4 dir;              /* 0x10 */
     float radius;           /* 0x20 */
     float t;                /* 0x24 out: nearest hit distance */
-} P6Ray;
+} EgoRay;
 
 float func_01B0CBD0(float x);               /* sqrtf (VU0) */
 double func_002E76D0(double x);             /* atan */
@@ -17,7 +17,7 @@ double func_002E8C28(double y, double x);   /* atan2 */
 void func_002DD038(void *dst, void *a, void *b);
 float func_01B0C0E8(float *v);
 
-int func_01B0BE70(P6Ray *ray)
+int func_01B0BE70(EgoRay *ray)
 {
     float a;
     float b;
@@ -45,9 +45,9 @@ int func_01B0BE70(P6Ray *ray)
     return 1;
 }
 
-float func_01B0C080(P6Vec *a, P6Vec *b)
+float func_01B0C080(EgoFloat4 *a, EgoFloat4 *b)
 {
-    P6Vec d;
+    EgoFloat4 d;
 
     func_002DD038(&d, a, b);
     return func_01B0C0E8(&d.x);

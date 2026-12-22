@@ -34,8 +34,8 @@ extern float BLUR_CAMERA[4][4];
 extern void *Sg_GetDBuffDC(s32 *p);
 extern void func_002B2A80(void *pkt, u32 qwc, s32 pri, s32 flag);
 
-void BLUR_DRAW(P6Iter *arg0) {
-    P6Iter children[2];
+void BLUR_DRAW(EgoIter *arg0) {
+    EgoIter children[2];
     float mat[4][4];            /* 0x20 */
     BlurParams3D p;             /* 0x60 */
     float proj[4];              /* 0xB0 */
@@ -44,15 +44,15 @@ void BLUR_DRAW(P6Iter *arg0) {
     s32 dbIdx;                  /* 0xE0 */
     BlurNode *s2;
     {
-        P6Node *parent = arg0->cur;
+        EgoNode *parent = arg0->cur;
         if (parent->mark == arg0->mark) {
             arg0->done = 0;
         } else {
-            P6Node *s0 = parent->last;
+            EgoNode *s0 = parent->last;
             while (s0 != parent) {
                 arg0->cur = s0;
                 s0 = s0->prev;
-                ((void (*)(P6Iter *))arg0->cur->vt->fn[7])(arg0);
+                arg0->cur->klass->methods[EGO_NODE_VISIT].visit(arg0);
             }
             arg0->cur = parent;
             parent->mark = arg0->mark;
@@ -67,10 +67,10 @@ void BLUR_DRAW(P6Iter *arg0) {
     s2 = (BlurNode *)arg0->cur;
     children[0].cur = &s2->position->node;
     children[0].mark = arg0->mark;
-    ((void (*)(P6Iter *))children[0].cur->vt->fn[7])(&children[0]);
-    children[1].cur = (P6Node *)s2->transform;
+    children[0].cur->klass->methods[EGO_NODE_VISIT].visit(&children[0]);
+    children[1].cur = (EgoNode *)s2->transform;
     children[1].mark = arg0->mark;
-    ((void (*)(P6Iter *))children[1].cur->vt->fn[7])(&children[1]);
+    children[1].cur->klass->methods[EGO_NODE_VISIT].visit(&children[1]);
     if (BLUR_VISIBLE(s2)) {
         u8 *dbuf;
         u8 *base;

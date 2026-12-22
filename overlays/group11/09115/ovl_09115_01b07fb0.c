@@ -1,14 +1,14 @@
 #include "script.h"
 
-extern P6NodeVt D_01B05008;
+extern EgoClass D_01B05008; /* EgoCirPos */
 
 void func_01B07FB0(AttachFollower *a0)
 {
     OrbitFollower *follower = a0->node;
-    P6Node *n = &follower->node;
-    P6Node *p = a0->parent;
+    EgoNode *n = &follower->node;
+    EgoNode *p = a0->parent;
 
-    n->vt = &D_01B05008;
+    n->klass = &D_01B05008;
     n->mark = 0xFF;
     n->last = n;
     n->first = n;

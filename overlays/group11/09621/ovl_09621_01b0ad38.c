@@ -1,21 +1,16 @@
-#include "common.h"
+#include "p6_short_visit.h"
 #include "vu0.h"
 #include "p7_overlay.h"
 
-struct Ovl9621Node;
+struct EgoBgValL;
 struct Ovl9621Ctx;
 
-typedef struct {
-    u8 pad00[0x1C];
-    void (*fn1C)(struct Ovl9621Ctx *);
-} Ovl9621Vtbl;
-
-typedef struct Ovl9621Node {
-    Ovl9621Vtbl *vtbl;      /* 0x00 */
+typedef struct EgoBgValL {
+    EgoClass *klass;      /* 0x00 */
     u8 pad04[4];
-    struct Ovl9621Node *next; /* 0x08 */
+    struct EgoBgValL *next; /* 0x08 */
     u8 pad0C[4];
-    struct Ovl9621Node *head; /* 0x10 */
+    struct EgoBgValL *head; /* 0x10 */
     u8 pad14[6];
     u8 b1A;                 /* 0x1A */
     u8 pad1B[5];
@@ -36,10 +31,10 @@ typedef struct Ovl9621Node {
     float fE0;              /* 0xE0 */
     float fE4;              /* 0xE4 */
     u32 flags;              /* 0xE8 */
-} Ovl9621Node;
+} EgoBgValL;
 
 typedef struct Ovl9621Ctx {
-    Ovl9621Node *node;      /* 0x00 */
+    EgoBgValL *node;      /* 0x00 */
     u8 b04;                 /* 0x04 */
     u8 b05;                 /* 0x05 */
 } Ovl9621Ctx;
@@ -50,16 +45,16 @@ extern void func_01B0ACB0(void *a0);
 void func_01B0AD38(Ovl9621Ctx *ctx) {
     int tmp[4];
     void *p10;
-    Ovl9621Node *node = ctx->node;
+    EgoBgValL *node = ctx->node;
 
     if (node->b1A == ctx->b05) {
         ctx->b04 = 0;
     } else {
-        Ovl9621Node *cur = node->head;
+        EgoBgValL *cur = node->head;
         while (cur != node) {
             ctx->node = cur;
             cur = cur->next;
-            ctx->node->vtbl->fn1C(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)ctx);
         }
         ctx->node = node;
         node->b1A = ctx->b05;
@@ -67,7 +62,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
     }
 
     if (ctx->b04 & 1) {
-        Ovl9621Node *n = ctx->node;
+        EgoBgValL *n = ctx->node;
         float *v20;
         float *v50;
 

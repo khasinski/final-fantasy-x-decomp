@@ -28,15 +28,15 @@ void func_01B07CE0(OrbitCommand *command)
     ORBIT_POINT(command->point, basis->origin, basis->axisX, basis->axisY, weights);
 }
 
-extern P6NodeVt D_01B04FE8;
+extern EgoClass D_01B04FE8; /* EgoCirLine */
 
 void func_01B07D70(OrbitInitCommand *command)
 {
     float params[4] __attribute__((aligned(16)));
     OrbitNode *node = command->node;
-    P6Node *parent = command->parent;
+    EgoNode *parent = command->parent;
 
-    node->node.vt = &D_01B04FE8;
+    node->node.klass = &D_01B04FE8;
     node->node.mark = 0xFF;
     node->node.last = &node->node;
     node->node.first = &node->node;

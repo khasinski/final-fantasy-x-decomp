@@ -1,18 +1,13 @@
 /* PAL 0x01B042E8: motion node update. */
-#include "common.h"
+#include "p6_node.h"
 
 #include "ovl_resident.h"
 typedef float Vector[4];
 typedef Vector Matrix[4];
 typedef struct Node_09230_42e8 Node_09230_42e8;
 typedef struct Update_09230_42e8 Update_09230_42e8;
-typedef struct {
-    void *unused[7];
-    void (*update)(Update_09230_42e8 *);
-} Methods_09230_42e8;
-
 struct Node_09230_42e8 {
-    Methods_09230_42e8 *methods;
+    EgoClass *klass;
     Node_09230_42e8 *prev, *next, *tail, *head, *parent;
     u16 count;
     u8 stamp, flags;
@@ -40,7 +35,7 @@ typedef struct {
     float from, delta, value;
     struct Chr *actor;
     int element, relative, channel, animating, elapsed, duration;
-} Motion_09230_42e8;
+} EgoOvrMat;
 
 extern void (*D_01B022C8[])(Matrix, Vector);
 extern void func_00110C30(struct Chr *chr, s32 i, float v);
@@ -66,7 +61,7 @@ void func_01B042E8(Update_09230_42e8 *ctx)
         while (child != self) {
             ctx->node = child;
             child = child->next;
-            ctx->node->methods->update(ctx);
+            ctx->node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)ctx);
         }
         ctx->node = self;
         self->stamp = ctx->stamp;
@@ -74,16 +69,16 @@ void func_01B042E8(Update_09230_42e8 *ctx)
     }
 
     if (ctx->dirty & 1) {
-        Motion_09230_42e8 *m = (Motion_09230_42e8 *)ctx->node;
+        EgoOvrMat *m = (EgoOvrMat *)ctx->node;
         pos.node = m->position;
         pos.stamp = ctx->stamp;
-        pos.node->methods->update(&pos);
+        pos.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&pos);
         rotation.node = m->rotation;
         rotation.stamp = ctx->stamp;
-        rotation.node->methods->update(&rotation);
+        rotation.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&rotation);
         scaling.node = m->scaling;
         scaling.stamp = ctx->stamp;
-        scaling.node->methods->update(&scaling);
+        scaling.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&scaling);
         if (m->animating) {
             int elapsed = m->elapsed;
             m->elapsed = elapsed + 1;

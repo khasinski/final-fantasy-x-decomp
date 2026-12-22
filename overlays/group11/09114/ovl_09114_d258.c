@@ -103,12 +103,12 @@ typedef struct {
 /* Component constructor arguments for the P6 transform hierarchy. */
 typedef struct {
     ComponentTransformNode *object;
-    P6Node *parent;
+    EgoNode *parent;
     ComponentTransformNode *componentData;
-    P6Node30 *position;
-    P6RotNode30 *rotation;
-    P6Node30 *scale;
-} P6TransformCommand;
+    EgoVec *position;
+    EgoIVec *rotation;
+    EgoVec *scale;
+} EgoTransformCommand;
 
 /* DEBT(ORDER): Taking the address of a command member preserves the EE
  * store order when filling overlapping records in the same workspace. */
@@ -116,7 +116,7 @@ typedef union {
     TransformNodeInit joint;
     SceneTranslationInit translation;
     ComponentTransformInit component;
-    P6TransformCommand transform;
+    EgoTransformCommand transform;
     Msg_component70 component70;
     P5Args character;
     CharacterNodeInit characterInit;
@@ -125,7 +125,7 @@ typedef union {
     ResourceNodeInit resource;
     ResourceCountdown countdown;
     Msg_pwp pwp;
-    DirectionalSpriteEmitterInit emitter;
+    EgoAncBldDirectionalInit emitter;
     Msg_w w;
     Msg_wp wp;
     ColorTransitionMessage color;
@@ -153,9 +153,9 @@ extern u8 D_01B00CC0[];
 extern u8 D_01B00CD0[];
 extern u8 D_01B00D00[];
 extern ComponentTransformNode D_01B00D30;
-extern P6Node D_01B00F70;
-extern P6Node D_01B00FB0;
-extern P6Node30 D_01B00FF0;
+extern EgoNode D_01B00F70;
+extern EgoNode D_01B00FB0;
+extern EgoVec D_01B00FF0;
 extern u8 D_01B011D0[];
 extern BlurNode D_01B042B0;
 extern u8 D_01B044F0[];
@@ -191,22 +191,22 @@ extern PositionTransition D_01B04650;
 extern JointAttachment D_01B046B0[2];
 extern ModelLight D_01B04970;
 extern ColorTransition D_01B04A30;
-extern P5Chr D_01B04AF0;
-extern P5Chr D_01B04B90;
+extern EgoChr D_01B04AF0;
+extern EgoChr D_01B04B90;
 extern SceneTranslation D_01B04C30;
 extern SceneTranslation D_01B04C80[4];
-extern P6Node30 D_01B04DC0[18];
-extern P6RotNode30 D_01B05120[];
-extern P6RotNode30 D_01B05150;
-extern P6RotNode30 D_01B05180;
-extern P6RotNode30 D_01B051B0;
+extern EgoVec D_01B04DC0[18];
+extern EgoIVec D_01B05120[];
+extern EgoIVec D_01B05150;
+extern EgoIVec D_01B05180;
+extern EgoIVec D_01B051B0;
 extern ComponentTransformNode D_01B05210[12];
 extern AnimationNode D_01B065D0;
 extern AnimationNode D_01B069D0;
 extern ComponentTransformNode D_01B058A0;
 extern ComponentTransformNode D_01B059F0;
 extern AnimationNode D_01B061D0[9];
-extern DirectionalSpriteEmitter D_01B06AD0;
+extern EgoAncBldDirectional D_01B06AD0;
 extern ResourceNode D_01B0AB50[6];
 
 extern SceneControllerState D_01B0ACA8; /* Updated by func_01B0B778. */
@@ -222,7 +222,7 @@ extern int func_002D0570(s32);
 extern void func_01B0F810(void *);
 extern void func_01B0F878(void *);
 extern void func_01B0F960(void *);
-extern void func_01B0FEF8(DirectionalSpriteEmitterInit *);
+extern void func_01B0FEF8(EgoAncBldDirectionalInit *);
 extern void func_01B119D8(void *);
 extern void func_01B11A98(void *);
 extern void func_01B11C78(void *);
@@ -267,12 +267,12 @@ extern void func_01B1C8E8(void *);
 extern ComponentTransformNode D_01B05210_c62[] __asm__("D_01B05210");
 extern ComponentTransformNode D_01B05210_g05[] __asm__("D_01B05210");
 /* DEBT(FAKE): Separate aliases for D_01B05120 in case 52 so ee-gcc rematerializes all three loads. */
-extern P6RotNode30 D_01B05120_c52y __asm__("D_01B05120");
-extern P6RotNode30 D_01B05120_c52z __asm__("D_01B05120");
+extern EgoIVec D_01B05120_c52y __asm__("D_01B05120");
+extern EgoIVec D_01B05120_c52z __asm__("D_01B05120");
 
-extern P6RotNode30 D_01B05150_c52 __asm__("D_01B05150");
-extern P6Node30 D_01B04DC0_c52[] __asm__("D_01B04DC0");
-extern P6RotNode30 D_01B05150_c52b __asm__("D_01B05150");
+extern EgoIVec D_01B05150_c52 __asm__("D_01B05150");
+extern EgoVec D_01B04DC0_c52[] __asm__("D_01B04DC0");
+extern EgoIVec D_01B05150_c52b __asm__("D_01B05150");
 extern u8 D_01B00CA0_c93[] __asm__("D_01B00CA0");
 
 #define p5210 (&D_01B05210[0])
@@ -322,11 +322,11 @@ void ovl_09114_d258(ArgD258 *update)
     void *mE8;
     void *mEC;
     void *mF0;
-    P6Node30 *p4f70;
+    EgoVec *p4f70;
     AnimationNode *p62d0;
-    P6Node30 *p5090;
-    P6Node30 *p50c0;
-    P6Node30 *p50f0;
+    EgoVec *p5090;
+    EgoVec *p50c0;
+    EgoVec *p50f0;
     ColorTransition *p4a30;
     ComponentTransformNode *p5f30;
     AnimationNode *slot7;
@@ -334,11 +334,11 @@ void ovl_09114_d258(ArgD258 *update)
     ObjD258 *s8;
     ComponentTransformNode *p5600;
     u8 *p44f0;
-    P5Chr *p4af0;
-    P5Chr *p4b90;
+    EgoChr *p4af0;
+    EgoChr *p4b90;
     SceneTranslation *p4cd0;
-    P6RotNode30 *p5120;
-    P6RotNode30 *p51b0;
+    EgoIVec *p5120;
+    EgoIVec *p51b0;
     ComponentTransformNode *p5360;
     u8 *p0ca0_93;
 
@@ -426,16 +426,16 @@ retry:
 
     case 12:
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
-            P6Node30 *pos = &D_01B04DC0[9];
+            EgoVec *pos = &D_01B04DC0[9];
             Msg60 *m;
             Msg60 *m2;
-            P6Node *f70;
+            EgoNode *f70;
             ComponentTransformNode *xf4;
             SceneTranslation *c80;
-            P6RotNode30 *rot;
-            P6Node30 *t23;
-            P6Node30 *t20;
-            P6Node30 *t17;
+            EgoIVec *rot;
+            EgoVec *t23;
+            EgoVec *t20;
+            EgoVec *t17;
             AnimationNode *particle;
             ComponentTransformNode *xf;
             func_001CE050(D_01B00B90, 0xD9);
@@ -463,7 +463,7 @@ retry:
                 t20 = pos - 9;
                 t17 = pos - 8;
             }
-            *(P6RotNode30**)&m60.m70.p0 = rot;
+            *(EgoIVec**)&m60.m70.p0 = rot;
             (&m->p)->p4 = f70;
             func_01B18B00(m);
             rot->v.y = 0;
@@ -473,7 +473,7 @@ retry:
             m->p.p4 = f70;
             func_01B17A08(m);
             {
-                P6Node30 *scale = t23;
+                EgoVec *scale = t23;
 
                 m60.component70.message.rotation = rot;
                 m60.component70.message.scale = scale;
@@ -526,8 +526,8 @@ retry:
             t20->v.z += vec40[2];
             func_01B17A08(m2);
             xf = &D_01B05210[0];
-            ((P6TransformCommand *)&m60.transform)->object = xf;
-            ((P6TransformCommand *)&m60.transform)->scale = t17;
+            ((EgoTransformCommand *)&m60.transform)->object = xf;
+            ((EgoTransformCommand *)&m60.transform)->scale = t17;
             t17->v.x = 1.0f;
             t17->v.w = 0.175f;
             (&m2->transform)->parent = f70;
@@ -553,10 +553,10 @@ retry:
     case 30:
         if (s8->stateFrames >= 80) {
             Msg60 *m = &m60;
-            P6Node30 *pos = &D_01B04DC0[2];
+            EgoVec *pos = &D_01B04DC0[2];
             ComponentTransformNode *xf = &D_01B05210[1];
             AnimationNode *particle = &D_01B061D0[1];
-            P6Node30 *scale;
+            EgoVec *scale;
             ResourceNode *effect;
             m60.p.p0 = pos;
             D_01B0ACA8.state = 160;
@@ -573,9 +573,9 @@ retry:
             func_01B17A08(m);
             {
                 ComponentTransformNode *data = &D_01B00D30;
-                P6RotNode30 *angles = p5120;
-                ((P6TransformCommand *)&m60.transform)->object = xf;
-                ((P6TransformCommand *)&m60.transform)->scale = scale;
+                EgoIVec *angles = p5120;
+                ((EgoTransformCommand *)&m60.transform)->object = xf;
+                ((EgoTransformCommand *)&m60.transform)->scale = scale;
                 scale->v.z = 1.0f;
                 scale->v.w = 0.35f;
                 (&m->transform)->componentData = data;
@@ -768,8 +768,8 @@ retry:
             {
                 AnimationNode *particle = &D_01B061D0[0];
                 ComponentTransformNode *transform = p5210;
-                P6Node30 *target = (P6Node30 *)D_01B04610;
-                P6Node30 *scale = &D_01B04DC0[1];
+                EgoVec *target = (EgoVec *)D_01B04610;
+                EgoVec *scale = &D_01B04DC0[1];
                 m60.pwp.p8 = (struct Chr *)MsGetWeaponHandle(D_01B00B90, 0);
                 m->pwp.p4 = r_21_p;
                 m->pwp.wC = 14;
@@ -822,19 +822,19 @@ retry:
         if (s8->stateFrames >= 33) {
             Msg60 *m;
             u8 *pos4610 = D_01B04610;
-            P6RotNode30 *rot;
+            EgoIVec *rot;
             AnimationNode *particle;
-            P6Node *f70;
+            EgoNode *f70;
             /* DEBT(REG): Retain the second scale in s7 through the first transform setup. */
-            register P6Node30 *scale2 asm("$23");
+            register EgoVec *scale2 asm("$23");
             ComponentTransformNode *d30;
             AnimationNode *trail;
             u8 *eb50;
             ComponentTransformNode *xf6;
             ComponentTransformNode *baseNode;
-            P6Node30 *position;
-            P6RotNode30 *rot2;
-            P6Node30 *scale3;
+            EgoVec *position;
+            EgoIVec *rot2;
+            EgoVec *scale3;
             ComponentTransformNode *transform;
             float f1;
             float f06;
@@ -847,8 +847,8 @@ retry:
             rot2 = &D_01B05150;
             scale3 = &D_01B04DC0[7];
             transform = &D_01B058A0;
-            func_002DD0B0(&((P6Node30 *)r_18_p)->v, pos4610 + 0x20);
-            r_19_p = (P6Node30 *)r_18_p + 4;
+            func_002DD0B0(&((EgoVec *)r_18_p)->v, pos4610 + 0x20);
+            r_19_p = (EgoVec *)r_18_p + 4;
             f1 = 1.0f;
             f70 = &D_01B00F70;
             m = &m60;
@@ -863,15 +863,15 @@ retry:
                 /* DEBT(ORDER): Prepare the vector argument after the scale factor. */
                 asm("" : "+r"(arg7a) : "f"(f06));
                 m->p.p4 = f70;
-                scale2 = (P6Node30 *)r_18_p + 11;
+                scale2 = (EgoVec *)r_18_p + 11;
                 func_01B17A08(arg7a);
             }
-            *(float *)&((P6Node30 *)r_19_p)->v.x = f1;
+            *(float *)&((EgoVec *)r_19_p)->v.x = f1;
             /* DEBT(ORDER): Form the second scale address after storing the first X component. */
             asm("" : "+r"(scale2));
-            *(float *)&((P6Node30 *)r_19_p)->v.y = f1;
-            *(float *)&((P6Node30 *)r_19_p)->v.z = f1;
-            *(float *)&((P6Node30 *)r_19_p)->v.w = f06;
+            *(float *)&((EgoVec *)r_19_p)->v.y = f1;
+            *(float *)&((EgoVec *)r_19_p)->v.z = f1;
+            *(float *)&((EgoVec *)r_19_p)->v.w = f06;
             (&m60.p)->p0 = rot;
             m->p.p4 = f70;
             func_01B18B00(m);
@@ -885,8 +885,8 @@ retry:
                 asm("" : "+r"(r_3));
                 /* DEBT(ORDER): Form the Z address before the Y load. */
                 asm("" : "+r"(r_4));
-                y = *(volatile s32 *)&((P6RotNode30 *)r_3)->v.y;
-                z = ((P6RotNode30 *)r_4)->v.z;
+                y = *(volatile s32 *)&((EgoIVec *)r_3)->v.y;
+                z = ((EgoIVec *)r_4)->v.z;
                 r_4 = *(volatile s32 *)&p5120->v.x;
                 m60.component.object = r_20_p;
                 *(volatile s32 *)&rot->v.x = r_4;
@@ -954,7 +954,7 @@ retry:
             func_01B11F30(m);
             func_002DD0B0(((PositionTransition *)r_21_p)->position, p5210->matrix[3]);
             {
-                P6Node *parent = &D_01B00FB0;
+                EgoNode *parent = &D_01B00FB0;
 
                 baseNode->position = r_21_p;
                 /* DEBT(ORDER): Store the transition step before setting the fade object. */
@@ -965,24 +965,24 @@ retry:
             }
             func_01B0F810(m);
             {
-                P6Node30 *trailPosition = position;
+                EgoVec *trailPosition = position;
                 m60.p.p0 = trailPosition;
             }
             m->p.p4 = f70;
             func_01B17A08(m);
             {
                 float five = 5.0f;
-                P6RotNode30 *angle;
+                EgoIVec *angle;
                 Msg60 *arg981;
                 r_3 = (s32)position;
                 /* DEBT(ORDER): Keep the offset and position live while reserving v0 for rotation setup. */
                 asm("" : "+r"(r_3) : "f"(five) : "$2");
-                *(volatile float *)&((P6Node30 *)r_3)->v.x = 0.0f;
+                *(volatile float *)&((EgoVec *)r_3)->v.x = 0.0f;
                 angle = &D_01B05150_c52;
-                *(volatile float *)&((P6Node30 *)r_3)->v.z = five;
+                *(volatile float *)&((EgoVec *)r_3)->v.z = five;
                 arg981 = m;
-                *(volatile float *)&((P6Node30 *)r_3)->v.y = 0.0f;
-                *(volatile float *)&((P6Node30 *)r_3)->v.w = f1;
+                *(volatile float *)&((EgoVec *)r_3)->v.y = 0.0f;
+                *(volatile float *)&((EgoVec *)r_3)->v.w = f1;
                 *(void**)&m60.p.p0 = angle;
                 m->p.p4 = f70;
                 func_01B18B00(arg981);
@@ -992,19 +992,19 @@ retry:
                 r_2 = 0x4000;
                 r_4 = (s32)m;
 
-                ((P6RotNode30 *)r_6)->v.x = r_2;
+                ((EgoIVec *)r_6)->v.x = r_2;
                 /* DEBT(ORDER): Block v1 before the Y zero store so v0 forms the scale address in place. */
-                asm("" : "+m"(((P6RotNode30 *)r_6)->v.y) : "r"(r_4) : "$3");
-                *(volatile s32 *)&((P6RotNode30 *)r_6)->v.y = 0;
-                ((P6RotNode30 *)r_6)->v.z = 0;
+                asm("" : "+m"(((EgoIVec *)r_6)->v.y) : "r"(r_4) : "$3");
+                *(volatile s32 *)&((EgoIVec *)r_6)->v.y = 0;
+                ((EgoIVec *)r_6)->v.z = 0;
                 r_2 = (s32)&D_01B04DC0_c52[7];
-                *(P6Node30 *volatile *)&m60.p.p0 = (P6Node30 *)r_2;
+                *(EgoVec *volatile *)&m60.p.p0 = (EgoVec *)r_2;
                 m->p.p4 = f70;
                 func_01B17A08((void *)r_4);
             }
             {
                 ComponentTransformNode *source;
-                P6Node30 *trailScale;
+                EgoVec *trailScale;
 
                 source = p5360;
                 trailScale = scale3;
@@ -1069,7 +1069,7 @@ retry:
                 link->values[2] = 2.0f;
                 func_00282060(pool, 2, 0x80);
                 {
-                    P6Node *fb0_52 = &D_01B00FB0;
+                    EgoNode *fb0_52 = &D_01B00FB0;
                     u8 *p4610_52 = pos4610;
                     /* DEBT(ORDER): Keep the parent and position ready while preparing the attachment. */
                     asm("" : "+r"(fb0_52), "+r"(p4610_52) : : "$3", "$4", "$5");
@@ -1095,7 +1095,7 @@ retry:
             Msg60 *command;
             ComponentTransformNode *xf = p5360;
             AnimationNode *particle = &D_01B061D0[0];
-            P6Node *f70;
+            EgoNode *f70;
             SceneTranslation *c30;
             PositionLinkOwner *owner = &D_01B04510;
 
@@ -1136,7 +1136,7 @@ retry:
             {
                 /* DEBT(REG): Stage the parent in a0 to leave the link calculation in the
                  * call delay slot. Retail still uses s5 directly for this store. */
-                P6Node *parent = f70;
+                EgoNode *parent = f70;
                 (&command->translation)->parent = parent;
             }
             r_19_p = &D_01B04570[1];
@@ -1150,13 +1150,13 @@ retry:
             m60.p.pC = r_20_p;
             func_01B11CE0(command);
             {
-                P6RotNode30 *rotation = p5120;
-                P6Node30 *sc;
+                EgoIVec *rotation = p5120;
+                EgoVec *sc;
                 int flag;
                 ((PositionLink *)r_19_p)->values[0] = 120.0f;
                 ((PositionLink *)r_19_p)->values[1] = r_f20;
                 ((PositionLink *)r_19_p)->values[2] = 60.0f;
-                sc = (P6Node30 *)xf->scale;
+                sc = (EgoVec *)xf->scale;
                 sc->v.w = 0.126f;
                 owner->position = r_19_p;
                 flag = D_01B00964;
@@ -1270,7 +1270,7 @@ retry:
     case 73:
         s8->zStep *= 0.95f;
         {
-            P6Node30 *p73 = &D_01B04DC0[9];
+            EgoVec *p73 = &D_01B04DC0[9];
             p73->v.z -= s8->zStep;
         }
         if (s8->stateFrames >= 116) {
@@ -1344,9 +1344,9 @@ retry:
         if (s8->stateFrames >= 12) {
             SceneTranslation *c80 = &D_01B04C80[0];
             Msg60 *command = &m60;
-            DirectionalSpriteEmitter *emitter;
+            EgoAncBldDirectional *emitter;
             ResourceNode *effect;
-            P6Node *owner = &D_01B00FB0;
+            EgoNode *owner = &D_01B00FB0;
             command->emitter.parent = owner;
             r_5 = (s32)p5600->matrix[2];
             r_3 = (s32)&c80->node.v;
@@ -1413,7 +1413,7 @@ retry:
 
     case 104: {
         int beforeTransition;
-        P6Node30 *position = &D_01B04DC0[9];
+        EgoVec *position = &D_01B04DC0[9];
         float step = s8->yStep;
         int frames = s8->stateFrames;
         float z = position->v.z;
@@ -1482,7 +1482,7 @@ retry:
         mC4 = p4af0;
         func_01B13648(&mC4);
         {
-            P6Node30 *position = &D_01B04DC0[9];
+            EgoVec *position = &D_01B04DC0[9];
             position->v.x = -10.0f;
             position->v.z = -60.0f;
             p51b0->v.x = 0;
@@ -1501,7 +1501,7 @@ retry:
             ComponentTransformNode *componentData;
             s32 i;
             s32 *jointIds;
-            P6Node30 *scale = &D_01B04DC0[8];
+            EgoVec *scale = &D_01B04DC0[8];
             Msg60 *initial = &m60;
             m60.p.p0 = scale;
             initial->p.p4 = &D_01B00F70;
@@ -1515,7 +1515,7 @@ retry:
             scale->v.x = 1.0f;
             for (i = 0; i < 2; i++) {
                 Msg60 *command = &m60;
-                P6Node30 *position = &D_01B04DC0[12 + i];
+                EgoVec *position = &D_01B04DC0[12 + i];
                 ComponentTransformNode *transform = &D_01B05210[8 + i];
                 m60.p.p0 = position;
                 command->p.p4 = &D_01B00F70;
@@ -1599,8 +1599,8 @@ retry:
             r_f1_1 = 0.122499995f;
 
             p4cd0->translation[1] = height;
-            ((P6Node30 *)r_2)->v.w = r_f1_1;
-            ((P6Node30 *)r_2)->v.z = 1.0f;
+            ((EgoVec *)r_2)->v.w = r_f1_1;
+            ((EgoVec *)r_2)->v.z = 1.0f;
             m60.particle.object = (AnimationNode *)r_6;
             message->parent = &D_01B00FB0;
             m60.particle.resource = programs;
@@ -1610,8 +1610,8 @@ retry:
             asm("" : "+m"(message->index));
             /* DEBT(ORDER): Store the position before the X size in the animation setup. */
             ((volatile ComponentTransformNode *)r_18_p)->position = p4cd0;
-            ((P6Node30 *)r_2)->v.y = 1.0f;
-            *(volatile float *)&((P6Node30 *)r_2)->v.x = 1.0f;
+            ((EgoVec *)r_2)->v.y = 1.0f;
+            *(volatile float *)&((EgoVec *)r_2)->v.x = 1.0f;
             m60.particle.transform = r_18_p;
             func_01B1C790(message);
             {

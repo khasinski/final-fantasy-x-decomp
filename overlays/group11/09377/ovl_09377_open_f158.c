@@ -13,39 +13,39 @@ typedef struct {
 extern void *D_01B00488;
 extern int D_01B0048C;
 extern u8 D_01B005B0[];
-extern P6RotNode30 D_01B00610;
-extern P6Obj150 D_01B00640;
-extern P6Node D_01B00868;
-extern P6Node D_01B00888;
-extern P6ChrGroup64 D_01B008B0;
-extern P6GroupNodes64 D_01B030F0;
-extern P6Obj150 D_01B048F0[64];
-extern P6PartObj D_01B09CF0[64];
-extern P6MotionSlot D_01B0DCF0[64];
+extern EgoIVec D_01B00610;
+extern EgoStdMat D_01B00640;
+extern EgoNode D_01B00868;
+extern EgoNode D_01B00888;
+extern EgoTgts64 D_01B008B0;
+extern EgoGroupNodes64 D_01B030F0;
+extern EgoStdMat D_01B048F0[64];
+extern EgoNdPart D_01B09CF0[64];
+extern EgoMotionSlot D_01B0DCF0[64];
 extern struct HeapMgr D_01B192B0;
 extern void *D_01B192DC;
 
 extern int func_01B0EE08(int);
-extern void func_01B0F8D8(P6ChrGroupArg64 *);
+extern void func_01B0F8D8(EgoTgtsInit64 *);
 extern void func_01B10BE8(void *);
 extern void func_01B13C28(void *);
-extern void func_01B14DB0(P6LinkArg *);
+extern void func_01B14DB0(EgoStdMatInit *);
 extern void func_01B16668(void *);
-extern void func_01B166A0(P6GroupMotion64 *);
-extern void func_01B16F10(P6PartArg *);
+extern void func_01B166A0(EgoGroupMotion64 *);
+extern void func_01B16F10(EgoPartArg *);
 extern void func_01B17F68(void *);
 
-void func_01B0F158(P6GroupCallback *arg)
+void func_01B0F158(EgoGroupCallback *arg)
 {
     union {
         void *p[6];
-        P6ChrGroupArg64 grp;
+        EgoTgtsInit64 grp;
         ArgPos pos;
-        P6LinkArg link;
-        P6PartArg part;
-        P6GroupMotion64 mot;
+        EgoStdMatInit link;
+        EgoPartArg part;
+        EgoGroupMotion64 mot;
     } msg;
-    P6GroupEffect *eff = arg->effect;
+    EgoGroupEffect *eff = arg->effect;
 
     eff->elapsed += 1.0f / 30.0f;
     eff->elapsed20 += 1.0f / 30.0f;
@@ -69,11 +69,11 @@ void func_01B0F158(P6GroupCallback *arg)
     case 11:
         if (eff->frame > 25) {
             int i = eff->index;
-            P6Obj150 *xf = &D_01B048F0[i];
-            P6Node30 *pos = &D_01B030F0.pos[i];
-            P6Node30 *scl = &D_01B030F0.scl[i];
-            P6PartObj *ppp = &D_01B09CF0[i];
-            P6ChrGroup64 *grp = &D_01B008B0;
+            EgoStdMat *xf = &D_01B048F0[i];
+            EgoVec *pos = &D_01B030F0.pos[i];
+            EgoVec *scl = &D_01B030F0.scl[i];
+            EgoNdPart *ppp = &D_01B09CF0[i];
+            EgoTgts64 *grp = &D_01B008B0;
 
             msg.p[0] = pos;
             msg.p[1] = &D_01B00868;
@@ -144,7 +144,7 @@ void func_01B0F158(P6GroupCallback *arg)
         break;
     case 12:
         if (eff->frame > 20) {
-            P6ChrGroup64 *grp = &D_01B008B0;
+            EgoTgts64 *grp = &D_01B008B0;
             func_001C5E90(D_01B0048C, P6_GROUP_SLOT(grp, eff->index)->character.id, 0);
             {
                 int next = eff->index + 1;

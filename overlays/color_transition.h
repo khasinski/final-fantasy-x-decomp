@@ -10,7 +10,7 @@ typedef struct {
 /* Initialization computes target - current. The updater adds delta * step to
  * current and packs the four channels into a single RGBA word. */
 typedef struct {
-    P6Node node;
+    EgoNode node;
     u8 pad1C[4];
     EffectColor current;
     EffectColor target;
@@ -25,7 +25,7 @@ typedef struct {
 
 typedef struct {
     ColorTransition *transition;
-    struct P6Node *parent;
+    struct EgoNode *parent;
 } ColorTransitionInit;
 
 typedef struct {

@@ -1,4 +1,4 @@
-/* Shared P6 -O0 helper: P6Node detach (256B, -O0). */
+/* Shared P6 -O0 helper: EgoNode detach (256B, -O0). */
 #include "p6_overlay.h"
 
 #define SHARED_FN func_01B02170

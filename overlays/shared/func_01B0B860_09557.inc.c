@@ -1,3 +1,5 @@
+#include "p6_short_visit.h"
+
 /* One function shared by containers 09557, 09621: the includer defines SHARED_FN and declares the types and externs. */
 void SHARED_FN(MsgB860 *a0)
 {
@@ -12,7 +14,7 @@ void SHARED_FN(MsgB860 *a0)
         while (c != node) {
             a0->node = c;
             c = c->next;
-            ((void (*)(MsgB860 *))a0->node->vtable[7])(a0);
+            a0->node->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)a0);
         }
         a0->node = node;
         node->tag = a0->tag;

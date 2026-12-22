@@ -4,20 +4,15 @@
 #include "p6_overlay.h"
 #include "ovl_resident.h"
 
-typedef struct {
-    u8 pad00[0x10];
-    u32 flags;          /* 0x10 */
-} TaskRoot;
-
 extern int D_01B00044;
 extern void *D_01B00048;
 extern void *D_01B0004C;
 extern int D_01B00464;
 extern u8 D_01B00620[];
-extern TaskRoot D_01B00830;
+extern EgoTaskTag D_01B00830;
 extern u8 D_01B00844;
-extern P6Node D_01B00848;
-extern P6Node D_01B00868;
+extern EgoNode D_01B00848;
+extern EgoNode D_01B00868;
 extern u8 D_01B0B000[];
 
 extern void *D_006A3924;
@@ -25,7 +20,7 @@ extern void *D_006A3924;
 extern void func_01B011E8(void);
 extern void func_01B01E20(void *);
 extern void func_01B06B88(void *);
-extern void func_01B0A0B8(void *);
+extern void func_01B0A0B8(EgoTaskTag **);
 
 extern int func_001CDAF8(int);
 extern void func_001CDC58(int, int);
@@ -68,17 +63,17 @@ int func_01B01678(void)
 
 int func_01B01758(void)
 {
-    P6Iter it;
-    void *root_msg[1];
+    EgoIter it;
+    EgoTaskTag *root;
 
     if (D_01B00044 >= 4) {
         D_006A3924 = D_01B0B000;
         D_01B00048 = D_01B0004C;
         func_01B011E8();
         D_01B00844++;
-        root_msg[0] = &D_01B00830;
-        func_01B0A0B8(root_msg);
-        it.cur = (P6Node *)D_01B00620;
+        root = &D_01B00830;
+        func_01B0A0B8(&root);
+        it.cur = (EgoNode *)D_01B00620;
         it.mark = D_01B00844;
         func_01B06B88(&it);
         it.cur = &D_01B00848;
