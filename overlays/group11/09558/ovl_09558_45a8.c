@@ -88,7 +88,7 @@ void func_01B045A8(SecondaryEffect *s6, P6Obj150 *s8, void *s7, P6Node30 *a3, s3
     }
 
     func_001C5E90((int)D_01B007BC, D_01B007C8, 0);
-    func_0014D3F0(7, 1, (int)func_002B49A0(D_01B007A8, 5, 0));
+    func_0014D3F0(7, 1, func_002B49A0(D_01B007A8, 5, 0));
 
     s6->target = s8;
     s6->state = 0;
