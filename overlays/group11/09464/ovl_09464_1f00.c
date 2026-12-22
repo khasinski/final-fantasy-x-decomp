@@ -14,7 +14,7 @@ typedef struct {
     u32 w28;
 } Data880_09464_1f00;
 
-extern s32 D_01B00410;
+extern void *D_01B00410;
 extern u8 D_01B00540[];
 extern Data880_09464_1f00 D_01B00880;
 extern u_long128 D_01B00A80;
@@ -112,11 +112,11 @@ void ovl_09464_1f00(EffectContext *ctx)
                 func_01B0D3C0(p);
             }
 
-            func_0014D3F0(7, 1, (int)func_002B49A0(D_01B00410, 5, 0));
+            func_0014D3F0(7, 1, func_002B49A0(D_01B00410, 5, 0));
 
             {
                 /* DEBT(REG): Keep the resource handle across the velocity reversal. */
-                register s32 d410 __asm__("$6") = D_01B00410;
+                register void *d410 __asm__("$6") = D_01B00410;
                 u8 *b20 = D_01B00B20;
                 u8 *d540 = D_01B00540;
                 /* DEBT(REG): Load the mode before filling the descriptor arguments. */
@@ -128,7 +128,7 @@ void ovl_09464_1f00(EffectContext *ctx)
                 p[1] = d7f8;
                 p[2] = b20;
                 p[3] = d540;
-                u.m30[4] = (void *)d410;
+                u.m30[4] = d410;
                 p[5] = (void *)one;
                 u.m30[0] = e50;
                 func_01B0CB50(p);
