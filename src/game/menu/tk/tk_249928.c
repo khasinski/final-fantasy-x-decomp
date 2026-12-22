@@ -16,7 +16,7 @@
 #undef TOMkpValueFontMClutRight
 int SndSepPlaySimple(u32 id);
 int TOMkpValueFontMClutRight(int a, int b, int c, int d);
-int func_00241FB0(int a); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
+int TkMenuSetDrawShadeRatioStep(int a); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
 int TkMenuGetCurrentPlayer(void);
 
 typedef struct {
@@ -370,7 +370,7 @@ again:
         }
         break;
     case 27:
-        MENU_CALL_AND_SET_STATE(func_00241FB0(0xA), state, 0x1C);
+        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, 0x1C);
         break;
     case 28:
         if (TkMenuGetDrawShadeRatio() >= 0x80) {
@@ -383,11 +383,11 @@ again:
         if (g_TkMenuMainCmdDone != 0) {
             TkMenuMainFreeWindowGroup(0);
             TkMenuMainFreeWindowGroup(3);
-            MENU_CALL_AND_SET_STATE(func_00241FB0(-0xA), state, 0x1E);
+            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, 0x1E);
         }
         break;
     case 31:
-        MENU_CALL_AND_SET_STATE(func_00241FB0(0xA), state, 0x20);
+        MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(0xA), state, 0x20);
         break;
     case 32:
         if (TkMenuGetDrawShadeRatio() >= 0x80) {
@@ -400,7 +400,7 @@ again:
         if (g_TkMenuMainCmdDone != 0) {
             TkMenuMainFreeWindowGroup(0);
             TkMenuMainFreeWindowGroup(3);
-            MENU_CALL_AND_SET_STATE(func_00241FB0(-0xA), state, 0x22);
+            MENU_CALL_AND_SET_STATE(TkMenuSetDrawShadeRatioStep(-0xA), state, 0x22);
         }
         break;
     case 30:
@@ -442,14 +442,14 @@ extern char g_TkMenuMainSeqPosTimeStr[];
 extern char g_TkMenuMainSeqPosGilShape[];
 extern char g_TkMenuMainSeqPosGilShape2[];
 int Math_ExpEaseLookupReverse(int a);
-int func_00242870(void);
+int TkMenuGetInPartyCount(void);
 int MenuPlayer_DamageClass2(int ply);
 void TOMkpBaseMesFont(void *a, int b, int c, int d);
 int TkMenuGetHP(int ply);
 int TkMenuGetMaxHP(int ply);
 int TkMenuGetMP(int ply);
 int TkMenuGetMaxMP(int ply);
-int func_00242468(int ply);
+int TkMenuGetSP(int ply);
 int TkMenuGetFrameCount(void);
 int TkMenuGetGil(void);
 void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2);
@@ -479,7 +479,7 @@ void TkMenuDrawMain(void)
             int ply = TkMenuGetPlayerFromIndex2(i);
             s16 py = g_TkMenuMainBaseY + i * g_TkMenuMainRowStep;
 
-            if (i < func_00242870()) {
+            if (i < TkMenuGetInPartyCount()) {
                 TODrawBoxXYWHC2(dx + base_x + g_TkMn2MainPlatePos.x, py + g_TkMn2MainPlatePos.y,
                               g_TkMn2MainPlateRect[2], g_TkMn2MainPlateRect[3], g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
             }
@@ -496,7 +496,7 @@ void TkMenuDrawMain(void)
             TOMkpFont3d80StringColour(buf, dx + base_x + g_TOChrPlateMpX, py + g_TOChrPlateMpY, 0x25);
             TOMkpShapeXY(0x3D, dx + base_x + g_TOChrPlateApBaseX, py + g_TOChrPlateApBaseY);
             {
-                int val = func_00242468(ply);
+                int val = TkMenuGetSP(ply);
                 int t1 = dx + g_TOChrPlateSLvValueDX;
                 TOMkpValueFontMClutRight(val,
                               t1 + (g_TOChrPlateApBaseX + base_x),
@@ -546,7 +546,7 @@ void TkMenuDrawMain(void)
 void TkMenuOptionEnter(void)
 {
     TkMenuDrawShadeRatioDiff(0);
-    func_00241FB0(0);
+    TkMenuSetDrawShadeRatioStep(0);
     TkMenuSetHelpMessage(TkMenuMainHelp(TkMenuMainGetOptionMenu(0)));
     g_TkMenuMainFade = 0;
     TkMenuSetScreenX2Flag(0);
@@ -869,7 +869,7 @@ void TkMenuAppearMainCmdWindow(int flag, int mode)
     TkMenuMainRegistWindow(t);
 }
 
-void func_0024B620(int a, s32 *b, s32 *c, s32 *d, s32 *e) {
+void TkMenuFaceSlideUpdateNop(int a, s32 *b, s32 *c, s32 *d, s32 *e) {
 }
 
 void func_0024B628(void) {
@@ -938,13 +938,13 @@ void TOMenuEndScreenX2(Task *t) {
 }
 
 void TkMenuAbmExit(void) {
-    func_002653D8();
+    eiAbmExitNop();
     D_00326438 = 0;
 }
 
-void func_0024B7E0(void) { eiAbmTerm(); }
+void TkMenuAbmTerm(void) { eiAbmTerm(); }
 
-void func_0024B7E8(void) { abmap_init_ppp(); }
+void TkMenuAbmInit(void) { abmap_init_ppp(); }
 
 void TOMenuTermAbilityMap2(void) {
     TkMenuSetScreenX2Flag(0);

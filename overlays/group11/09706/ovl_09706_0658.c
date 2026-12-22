@@ -28,7 +28,7 @@ void func_01B00658(void *arg0, void *arg1) {
     op_oef2_tex_clut_cue_trans(0x2000);
     op_oef2_tex_clut_ovl_trans(0x2000);
     op_oef2_tex_clut_ovl_clear(0x2000);
-    func_002B2730(0);
+    op_zbuf_fill(0);
     g_pppPacketPtr = D_01B00408;
     func_01B01440(D_01B00538);
     sceGsSetDefLoadImage(D_01B01730, 0x2E00, 4, 0, 0, 0, 0x100, 0x100);

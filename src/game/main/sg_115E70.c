@@ -43,22 +43,22 @@ s32 func_00115F28(void)
     return D_003038E0;
 }
 
-void func_00115F38(int v)
+void Sg_SetPlayerCameraFollowBit0(int v)
 {
     g_SgPlayerCameraFollowFlags = (g_SgPlayerCameraFollowFlags & ~1) | (v != 0);
 }
 
-s32 func_00115F60(void)
+s32 Sg_GetPlayerCameraFollowBit0(void)
 {
     return g_SgPlayerCameraFollowFlags & 0x1;
 }
 
-void func_00115F70(int v)
+void Sg_SetPlayerCameraFollowBit1(int v)
 {
     g_SgPlayerCameraFollowFlags = (g_SgPlayerCameraFollowFlags & ~2) | (v ? 2 : 0);
 }
 
-s32 func_00115F98(void)
+s32 Sg_GetPlayerCameraFollowBit1(void)
 {
     return ((u8)g_SgPlayerCameraFollowFlags >> 1) & 1;
 }

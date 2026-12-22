@@ -150,7 +150,7 @@ void rcbgTrxPairSetNo(W3ImgPair *o, int v) {
     rcbgTrxSetNo(&o->palette, v);
 }
 
-int func_0019A5F0(W3ImgPair *o)
+int rcbgTrxPairGetCnt(W3ImgPair *o)
 {
     return rcbgTrxGetCnt(&o->image);
 }

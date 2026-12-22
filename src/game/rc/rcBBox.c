@@ -225,13 +225,13 @@ void func_0018FB10(void) {
 void func_0018FB18(void) {
 }
 
-void func_0018FB20(char *name) {
+void rcBBoxDumpFileOpen(char *name) {
     if (g_RcBBoxDumpFile == 0) {
         g_RcBBoxDumpFile = func_002ED670(name, g_RcFopenModeWriteText);
     }
 }
 
-void func_0018FB60(void) {
+void rcBBoxDumpFileClose(void) {
     if (g_RcBBoxDumpFile != 0) {
         func_002ED128(g_RcBBoxDumpFile);
         g_RcBBoxDumpFile = 0;

@@ -81,7 +81,7 @@ int MsGetChrStatZombie(int arg) {
     return 0;
 }
 
-int func_001B6620(int arg) {
+int MsGetChrStatWeak(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->params.weakState;

@@ -53,7 +53,7 @@ extern char g_TkMenuTutoMaskFmt[];
 int TkCdReadSync(int a);
 int MsGetSaveConfigEnglish(void);
 void TkMenuRefreshPartyList(void);
-void func_00242668(void);
+void TkMenuUpdateAllPara(void);
 void TkMsSetSaveParamAll(void);
 void TOMenuAtelReq(int a, int b, int c);
 int TkMn2SetMainFrameRatioDiff(int a);
@@ -102,7 +102,7 @@ void TkMenuCtrlTuto(Task *o)
             MsSetSaveConfigEnglish(cfg);
             MenuTuto_RestoreNames();
             TkMenuRefreshPartyList();
-            func_00242668();
+            TkMenuUpdateAllPara();
             TkMsSetSaveParamAll();
             *st = 5;
         }
@@ -140,24 +140,24 @@ void TkMenuCtrlTuto(Task *o)
         TkMenuSetDummyControlerFlag(0);
         *(AlignedSaveData *)&g_SaveData = *(AlignedSaveData *)g_MenuTutoSaveBackupPtr; /* DEBT(CAST): preserve aligned doubleword restore transfers. */
         TkMenuRefreshPartyList();
-        func_00242668();
+        TkMenuUpdateAllPara();
         TkMsSetSaveParamAll();
         TkMenuMainRemoveMenu(0x16);
         break;
     }
 }
 
-void func_0023CB90(void) {
+void MenuTuto_DrawNop(void) {
 }
 
-void func_0023CB98(Task *o) { o->control.step = 0; }
+void MenuTuto_ResetStep(Task *o) { o->control.step = 0; }
 
 void MenuTuto_SetChoice(int a, int b) {
     D_00323954 = 1;
     g_TkMenuTutoIndex = b;
 }
 
-void func_0023CBB8(void) {
+void MenuTuto_SleepNop(void) {
 }
 
 void MenuTuto_ClearChosen(void) {

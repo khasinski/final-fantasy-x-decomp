@@ -204,7 +204,7 @@ void func_01B0E198(TargetGroupInit *args)
     sum.x = 0.0f;
 #ifdef TARGET_GROUP_SPECIAL_CENTER
     for (i = 0; i < group->count; i++) {
-        if (func_001B4E18(group->targets[i].character.id) == 0x1084) {
+        if (MsGetChrModelID(group->targets[i].character.id) == 0x1084) {
             get_center(&group->targets[i].character, &group->center.v);
             group->center.v.w = 1.0f;
             sceVu0CopyVector(&group->special_position, &group->center.v);

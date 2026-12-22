@@ -7,7 +7,7 @@
 #include "ffx/funcs.h"
 
 /* DEBT(NAME): menu list view; the byte index selects a one-based halfword entry. */
-int func_002249B8(SaveEquipment *equipment);
+int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment);
 
 #ifndef SYS_TBL
 #define SYS_TBL ((SysEntry *)0x1D57300)
@@ -45,7 +45,7 @@ typedef struct Flag4 { u8 on; u8 b1; u8 b2; u8 pad3; } Flag4; /* g_TkMenuNameEnt
 extern Flag4 g_TkMenuNameEntryChars[];
 extern Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck check, u8 **labels, u8 **help, s32 count, s32 width, s32 mode);
 /* DEBT(TYPE): the shop sign-extends the result of this call. The definition returns int. */
-long func_00266DE8(int shop, int price);
+long NkzGetItemSellPrice(int shop, int price);
 
 extern Task g_TkMenuMainWindows[32];
 extern char g_TkMenuDebugStateFmt[];

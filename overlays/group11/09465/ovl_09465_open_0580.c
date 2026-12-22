@@ -15,7 +15,7 @@ extern int D_01B01C00[16];
 extern void func_01B007E8(W3Task *);
 
 extern float rcefTargetGetDist(int);
-extern float func_001A2A28(void);
+extern float rcefTargetGetOriginAngle(void);
 extern float rcefTargetGetHeight(int);
 extern void rcefGetChrElemPos(int, int, float *, float *);
 extern void rcefGetChrPosOptY0(int, int, float *);
@@ -36,7 +36,7 @@ void func_01B00580(W3Task *t)
     max_ang = 0.0f;
     D_01B01AF4 = D_00313CB0.target_count;
     D_01B01ADC = max_ang;
-    base_ang = func_001A2A28();
+    base_ang = rcefTargetGetOriginAngle();
     v0[0] = max_ang;
     v0[1] = max_ang;
     v0[2] = max_ang;
@@ -64,5 +64,5 @@ void func_01B00580(W3Task *t)
     D_01B01AEC = 0;
     func_002EF0D0(D_01B01C00, 0, 0x40);
     rcefTaskSetSeq(t, func_01B007E8);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

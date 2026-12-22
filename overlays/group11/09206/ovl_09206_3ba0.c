@@ -36,7 +36,7 @@ void func_01B03BA0(void)
     Sg_Blur(0);
     v = func_01B053E0(0, 1);
     if (v != 0) {
-        func_00110718(v, 0);
+        Ch_SetHideEffect(v, 0);
     }
     func_01B099F8();
 }

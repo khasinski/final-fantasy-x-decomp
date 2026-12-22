@@ -27,8 +27,8 @@ void TOInitMovieMessage(int x, int y)
     if ((MsGetSaveMenu()->options.flags >> 9) & 1) {
         g_TOMovieMessageEnable = 1;
         if (Sg_GetDispMode()) {
-            g_TOMovieMsgWorkBase = func_00160C20();
-            g_TOMovieMsgWorkSize = func_00160C30();
+            g_TOMovieMsgWorkBase = MovieGetMsgWorkBase();
+            g_TOMovieMsgWorkSize = MovieGetMsgWorkSize();
             g_TOMovieMsgImageBuf = (void *)g_TOMovieMsgWorkBase;
             g_TOMovieMsgImageBufSize = 0x20000;
             g_TOMovieMsgPktBufSize = 0x40000;
@@ -136,7 +136,7 @@ int TOMovieMessageEnd(void)
     }
 }
 
-void func_0020D530(void)
+void TODebugClearPrintFlag(void)
 {
     g_TODebugPrintFlag = 0;
 }

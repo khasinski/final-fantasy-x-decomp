@@ -13,7 +13,7 @@ s8 func_0011A428(void)
 
 void Sg_SetUserName(const char *s)
 {
-    D_00307F08 = (s32)func_0011D640(s); /* DEBT(TYPE): D_00307F08 holds a char * */
+    D_00307F08 = (s32)Sg_StrDupD(s); /* DEBT(TYPE): D_00307F08 holds a char * */
 }
 
 s8 Sg_GetViewerMode(void)

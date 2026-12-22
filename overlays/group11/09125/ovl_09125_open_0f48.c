@@ -5,7 +5,7 @@
 
 int func_01B00F48(int chr_id)
 {
-    switch (func_001B4E18(chr_id)) {
+    switch (MsGetChrModelID(chr_id)) {
     case 0x1071:
     case 0x1081:
     case 0x1083:

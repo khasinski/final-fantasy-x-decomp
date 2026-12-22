@@ -60,9 +60,9 @@ void func_01B07730(S7730Obj *a0, void *a1, s32 a2, void *a3, void *a4)
     a0->sD0 = 0;
     a0->sD4 = 0;
     a0->sD8 = 0;
-    a0->sE0 = (func_001ACEA0() & 0x7FF) - 1024;
-    a0->sE4 = (func_001ACEA0() & 0x7FF) - 1024;
-    a0->sE8 = (func_001ACEA0() & 0x7FF) - 1024;
+    a0->sE0 = (MsRnd() & 0x7FF) - 1024;
+    a0->sE4 = (MsRnd() & 0x7FF) - 1024;
+    a0->sE8 = (MsRnd() & 0x7FF) - 1024;
     a0->p30 = a4;
     a0->s1C = a2;
     a0->p2C = a1;

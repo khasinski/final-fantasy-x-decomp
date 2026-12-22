@@ -1,7 +1,7 @@
 /* tu_284 0x260a70-0x265f78: low; ~ei (config/tu_map.tsv) */
 #define AbmapEnterItemMenu _hdr_AbmapEnterItemMenu
 #define sceVu0InterVectorXYZ _hdr_sceVu0InterVectorXYZ
-#define func_001BE7B8 _hdr_func_001BE7B8
+#define MsGetSaveSP _hdr_MsGetSaveSP
 #define op_loop_end_ffx _hdr_op_loop_end_ffx
 #include "common.h"
 #include "ffx/menu_sound.h"
@@ -14,7 +14,7 @@
 #include "ffx/particle_tables.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_vector.h"
-#undef func_001BE7B8
+#undef MsGetSaveSP
 #undef sceVu0InterVectorXYZ
 #undef AbmapEnterItemMenu
 #undef op_loop_end_ffx
@@ -25,7 +25,7 @@ AbmGridPoint *AbmapSetChrMarker(int i);
 
 void AbmapEnterItemMenu(void);
 void sceVu0InterVectorXYZ(float *dst, float *src1, float *src2, float t);
-int func_001BE7B8(int id);
+int MsGetSaveSP(int id);
 void AbmapCalcMoveCosts(u16 id, u16 n, int bit);
 void abmap_select_nodes_by_cost(int n, u8 mode);
 
@@ -336,35 +336,35 @@ void AbmapShowNodeMessage(int ch, int idx)
     lpamng->notice.secondText = 0;
     lpamng->notice.firstText = 0;
     lpamng->notice.amount = ent->amount;
-    lpamng->notice.text = func_00256FA0(0x21);
+    lpamng->notice.text = abmap_get_main_mes(0x21);
     lpamng->notice.firstText = TOGetSaveChrName(ch);
     lpamng->notice.kind = 0;
     if (f & 1) {
-        lpamng->notice.secondText = func_00257010(7);
+        lpamng->notice.secondText = abmap_get_status_mes(7);
     } else if (f & 2) {
-        lpamng->notice.secondText = func_00257010(8);
+        lpamng->notice.secondText = abmap_get_status_mes(8);
     } else if (f & 4) {
-        lpamng->notice.secondText = func_00257010(9);
+        lpamng->notice.secondText = abmap_get_status_mes(9);
     } else if (f & 8) {
-        lpamng->notice.secondText = func_00257010(10);
+        lpamng->notice.secondText = abmap_get_status_mes(10);
     } else if (f & 0x10) {
-        lpamng->notice.secondText = func_00257010(11);
+        lpamng->notice.secondText = abmap_get_status_mes(11);
     } else if (f & 0x20) {
-        lpamng->notice.secondText = func_00257010(12);
+        lpamng->notice.secondText = abmap_get_status_mes(12);
     } else if (f & 0x40) {
-        lpamng->notice.secondText = func_00257010(13);
+        lpamng->notice.secondText = abmap_get_status_mes(13);
     } else if (f & 0x80) {
-        lpamng->notice.secondText = func_00257010(14);
+        lpamng->notice.secondText = abmap_get_status_mes(14);
     } else if (f & 0x100) {
-        lpamng->notice.secondText = func_00257010(0);
+        lpamng->notice.secondText = abmap_get_status_mes(0);
         lpamng->notice.amount *= 50;
     } else if (f & 0x200) {
-        lpamng->notice.secondText = func_00257010(1);
+        lpamng->notice.secondText = abmap_get_status_mes(1);
         lpamng->notice.amount *= 5;
     } else if (ent->commandId != 0) {
         PlayerCommandData *cmd = MsGetRomPlyCommand(ent->commandId, &pos);
-        lpamng->notice.text = func_00256FA0(0x20);
-        lpamng->notice.secondText = func_00256F58(pos, cmd->action.name.parts);
+        lpamng->notice.text = abmap_get_main_mes(0x20);
+        lpamng->notice.secondText = abmap_get_text_by_hiragana(pos, cmd->action.name.parts);
         lpamng->notice.kind = 1;
     }
 }
@@ -511,9 +511,9 @@ void AbmapShowChangeMessage(int a, int b)
     p1 = abmap_get_node_param(a, &out1);
     lpamng->notice.framesLeft = 0x78;
     lpamng->notice.amount = 0;
-    lpamng->notice.text = func_00256FA0(0x22);
-    lpamng->notice.firstText = func_00256F58(out0, p0->name.parts);
-    lpamng->notice.secondText = func_00256F58(out1, p1->name.parts);
+    lpamng->notice.text = abmap_get_main_mes(0x22);
+    lpamng->notice.firstText = abmap_get_text_by_hiragana(out0, p0->name.parts);
+    lpamng->notice.secondText = abmap_get_text_by_hiragana(out1, p1->name.parts);
     lpamng->notice.kind = 2;
 }
 
@@ -809,9 +809,9 @@ void AbmapInitChoosingMoveTarget(void)
     h0 = lpamng->points[lpamng->currentPlayer].nodeIndex;
     lpamng->active.update = abmap_state_choosing_move_target;
     lpamng->active.draw = abmap_help_hook_move_target;
-    AbmapCalcMoveCosts(h0, func_001BE7B8(lpamng->currentPlayer), lpamng->currentPlayer);
+    AbmapCalcMoveCosts(h0, MsGetSaveSP(lpamng->currentPlayer), lpamng->currentPlayer);
     AbmapMaskNodeFlags(0xFC);
-    abmap_select_nodes_by_cost((u16)func_001BE7B8(lpamng->currentPlayer), 3);
+    abmap_select_nodes_by_cost((u16)MsGetSaveSP(lpamng->currentPlayer), 3);
     lpamng->moveCost = lpamng->pulseFrame = lpamng->fadeFrame = 0;
     AbmapTransitionToHoming(h0, 0.25f);
     lpamng->f11573 = 1;
@@ -1408,7 +1408,7 @@ void abmap_state_cursor_mode(void)
     }
 }
 
-void func_00264108(void)
+void AbmapCallActiveUpdate(void)
 {
     if (lpamng->active.update != 0) {
         lpamng->active.update();
@@ -1426,7 +1426,7 @@ void AbmapMarkEmptyMenus(void)
         sub->disabled = 0;
         switch (i) {
         case 0:
-            if (func_001BE7B8(lpamng->currentPlayer) == 0) {
+            if (MsGetSaveSP(lpamng->currentPlayer) == 0) {
                 sub->disabled = 1;
             }
             break;
@@ -1552,7 +1552,7 @@ void AbmapPadEntryDrawHelp_e(AbmMenuWindow *menu, AbmMenuEntry *entry, int index
 
 void AbmapPadCommandShowHelp(AbmMenuWindow *menu, AbmMenuEntry *entry, int index)
 {
-    abmap_draw_notice(func_00256FD8(entry->arg.word));
+    abmap_draw_notice(abmap_get_main_help(entry->arg.word));
 }
 
 void AbmapPadEntryDrawItem(AbmMenuWindow *menu, AbmMenuEntry *entry, s32 index, s32 x, s32 y) {
@@ -1570,7 +1570,7 @@ void AbmapPadEntryDrawItem(AbmMenuWindow *menu, AbmMenuEntry *entry, s32 index, 
     abmap_draw_value_right(count, (x + (s16)menu->bounds.width) - 0x11, y, 0);
 }
 
-void func_002646E0(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
+void AbmapPadEntryDrawLabel(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
     if (entry->disabled != 0) {
         abmap_draw_mes_font_clut(entry->label.text, x, y, 1);
@@ -1585,7 +1585,7 @@ void AbmapPadSphereShowHelp(AbmMenuWindow *menu, AbmMenuEntry *entry, int index)
     AbmSphereParam *tbl = abmap_get_item_sphere_param(entry->arg.itemId, &arg);
 
     if (tbl != 0) {
-        abmap_draw_notice(func_00256F58(arg, tbl->name.parts));
+        abmap_draw_notice(abmap_get_text_by_hiragana(arg, tbl->name.parts));
     }
 }
 
@@ -1686,7 +1686,7 @@ void InitLpamng(void)
 {
     abmap_menu_init((AbmMenuState *)0x1E6A998);
     lpamng = (GlobalWork *)0x1E6D0A0;
-    func_00256408((void *)0x1E6D0A0, 0, 0x4BD8);
+    abmap_fill_words((void *)0x1E6D0A0, 0, 0x4BD8);
     sceVu0ViewScreenMatrix(lpamng->m11390, 512.0f, 1.0f, 1.0833334f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
     sceVu0ViewScreenMatrix(lpamng->m11450, 512.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
     sceVu0UnitMatrix(lpamng->transform.matrix);
@@ -1758,8 +1758,8 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(7, 0xA, 0x118, 2, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
     }
-    addMenuPrim(7, func_00256FA0(0x1F), 0x1F);
-    addMenuPrim(7, func_00256FA0(0x1E), 0x1E);
+    addMenuPrim(7, abmap_get_main_mes(0x1F), 0x1F);
+    addMenuPrim(7, abmap_get_main_mes(0x1E), 0x1E);
     abmap_menu_setup_window(8, 0xA, 0x118, 0xC, 4, 1, 1, 0, AbmapPadEntryDrawItem, AbmapPadSphereShowHelp);
     AbmapRefreshItems();
     if (g_AbmapCjkText != 0) {
@@ -1767,18 +1767,18 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(6, 0x1A, 0x18C, 9, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
     }
-    addMenuPrim(6, func_00256FA0(0x23), 0x23);
+    addMenuPrim(6, abmap_get_main_mes(0x23), 0x23);
     abmap_menu_setup_window(1, 0x1A, 0x13C, 0x1D, 5, 2, 0, 0x20, AbmapPadEntryDrawStat, 0);
-    addMenuPrim(1, func_00257010(0), 0);
-    addMenuPrim(1, func_00257010(1), 1);
-    addMenuPrim(1, func_00257010(7), 2);
-    addMenuPrim(1, func_00257010(0xB), 3);
-    addMenuPrim(1, func_00257010(8), 4);
-    addMenuPrim(1, func_00257010(0xC), 5);
-    addMenuPrim(1, func_00257010(9), 6);
-    addMenuPrim(1, func_00257010(0xD), 7);
-    addMenuPrim(1, func_00257010(0xA), 8);
-    addMenuPrim(1, func_00257010(0xE), 9);
+    addMenuPrim(1, abmap_get_status_mes(0), 0);
+    addMenuPrim(1, abmap_get_status_mes(1), 1);
+    addMenuPrim(1, abmap_get_status_mes(7), 2);
+    addMenuPrim(1, abmap_get_status_mes(0xB), 3);
+    addMenuPrim(1, abmap_get_status_mes(8), 4);
+    addMenuPrim(1, abmap_get_status_mes(0xC), 5);
+    addMenuPrim(1, abmap_get_status_mes(9), 6);
+    addMenuPrim(1, abmap_get_status_mes(0xD), 7);
+    addMenuPrim(1, abmap_get_status_mes(0xA), 8);
+    addMenuPrim(1, abmap_get_status_mes(0xE), 9);
     if (FFXGetLang() == 0) {
         abmap_menu_setup_window(3, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
     } else {
@@ -1802,29 +1802,29 @@ void eiAbmStart(void)
     abmap_menu_setup_window(5, 0x1A, 0x13C, 0x1D, 5, 4, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
     AbmapFillCommandMenu(5, 0x44);
     if (g_AbmapCjkText != 0) {
-        abmap_menu_setup_window(9, 0x1E, 0x118, 0xD, 1, 1, 0, 4, func_002646E0, 0);
+        abmap_menu_setup_window(9, 0x1E, 0x118, 0xD, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
     } else {
-        abmap_menu_setup_window(9, 0x1E, 0x118, 8, 1, 1, 0, 4, func_002646E0, 0);
+        abmap_menu_setup_window(9, 0x1E, 0x118, 8, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
     }
-    addMenuPrim(9, func_00256FA0(0x2B), 0x2B);
+    addMenuPrim(9, abmap_get_main_mes(0x2B), 0x2B);
     if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
-        abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xA, 1, 1, 0, 2, func_002646E0, 0);
+        abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xA, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     } else if (g_AbmapCjkText != 0) {
-        abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xB, 1, 1, 0, 2, func_002646E0, 0);
+        abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xB, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     } else {
-        abmap_menu_setup_window(0xA, 0x1E, 0x118, 7, 1, 1, 0, 2, func_002646E0, 0);
+        abmap_menu_setup_window(0xA, 0x1E, 0x118, 7, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     }
-    addMenuPrim(0xA, func_00256FA0(0x2E), 0x2E);
+    addMenuPrim(0xA, abmap_get_main_mes(0x2E), 0x2E);
     if (g_AbmapCjkText != 0) {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     } else {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     }
-    addMenuPrim(0xB, func_00256FA0(0x2C), 0x2C);
-    addMenuPrim(0xB, func_00256FA0(0x2D), 0x2D);
+    addMenuPrim(0xB, abmap_get_main_mes(0x2C), 0x2C);
+    addMenuPrim(0xB, abmap_get_main_mes(0x2D), 0x2D);
 }
 
-void func_002653D8(void) {
+void eiAbmExitNop(void) {
 }
 
 extern void AbmapCtrlTilt(void);
@@ -1881,7 +1881,7 @@ void eiAbmCalc(void)
             AbmapCtrlTilt();
         }
         if (g_AbmapMenuState->activeSlot < 0) {
-            func_00264108();
+            AbmapCallActiveUpdate();
         } else {
             if (g_AbmapMenuState->activeSlot == 7) {
                 AbmapTryChangePlayer();
@@ -1999,7 +1999,7 @@ void eiAbmDraw(void)
         op_gs1_transfer();
         op_oef2_tex_clut_cue_loop();
         op_oef2_tex_clut_ovl_trans(0xFFFFFFFF);
-        func_002B2730(0);
+        op_zbuf_fill(0);
         op_flash_path3(0x01000000, 0x88, 0);
         eiAbmDrawImmediate();
         op_ot_draw();
@@ -2008,7 +2008,7 @@ void eiAbmDraw(void)
     }
 }
 
-void func_00265B50(void) {
+void eiAbmFrameNop(void) {
 }
 
 extern u16 g_AbmapStartPositionType0[];
@@ -2115,12 +2115,12 @@ void eiAbmLoad(void) {
     eiAbmSetLang();
 }
 
-int func_00265ED0(void)
+int AbmapIsRunning(void)
 {
     return g_AbmapRunning;
 }
 
-int func_00265EE0(void)
+int AbmapGetDummyCtrlPulsePolls(void)
 {
     return 2;
 }
@@ -2132,7 +2132,7 @@ void AbmapQuitMenu(void)
     g_AbmapRunning = 0;
 }
 
-void *func_00265F18(void) {
+void *AbmapGetBuildDateStr(void) {
     return g_AbmapBuildDateStr;
 }
 

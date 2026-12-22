@@ -75,5 +75,5 @@ void func_01B00648(W3Task *t)
     VEC3_ADD(D_01B01970[3], D_01B01970[3], mat[3]);
 
     rcefTaskSetSeq(t, func_01B00A20);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

@@ -27,7 +27,7 @@ void rcbgPSimInit(void *p) {
     o->id = 0x20004;
     o->destroy = rcbgPSimDelete;
     o->update = rcbgPSimProc;
-    o->draw = func_00198730;
+    o->draw = rcbgPSimDraw;
 }
 
 void rcbgPSimFini(void *p) {
@@ -199,7 +199,7 @@ void rcbgPSimCreateFromOMD(R2ObjA8 *o, int n, float f) {
     rcbgPSimCreate(o, t);
 }
 
-void func_00198318(void *a) {
+void rcbgPSimClearOMD(void *a) {
     Q3Link *n = a;
 
     if (n->link14 != 0) {
@@ -307,7 +307,7 @@ void rcbgPSimProc(R2ObjA8 *o) {
     }
 }
 
-void func_00198730(R2ObjA8 *o) {
+void rcbgPSimDraw(R2ObjA8 *o) {
     if (o->model->draw != 0) {
         o->model->draw(o->model);
     }

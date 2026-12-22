@@ -29,7 +29,7 @@ float Ch_GetRot(Chr *chr);
 void Ch_SetRot(Chr *chr, float v);
 void Ch_ResetMotion(Chr *chr);
 s32 Ch_EnClip(Chr *chr, s32 v);
-s32 func_00110718(Chr *a, s32 b);
+s32 Ch_SetHideEffect(Chr *a, s32 b);
 void Ch_SetScale(Chr *chr, s32 mask, float x, float y, float z);
 float Ch_GetScaleX(Chr *chr);
 float Ch_GetScaleY(Chr *chr);

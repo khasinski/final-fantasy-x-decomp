@@ -7,7 +7,7 @@
 #include "ffx/menu_track.h"
 #include "ffx/menu_layout.h"
 
-void *func_00208448(void)
+void *TOGetChangeMacroTablePtr(void)
 {
     return g_TOChangeMacroTablePtr;
 }
@@ -557,7 +557,7 @@ int _TODrawWindowHelp(MenuSlot *w)
     return 0;
 }
 
-void *func_00209450(void)
+void *TOWinGetBuildDateString(void)
 {
     return &g_TOWinBuildDateString;
 }

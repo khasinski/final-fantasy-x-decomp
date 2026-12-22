@@ -72,12 +72,12 @@ int *rcbgAnimeGetCurrent(Q3Tab *t) {
     return &t->tab[t->idx];
 }
 
-void func_001910A0(void) {
-    func_001921A8();
+void rcbgDebugInitStub(void) {
+    rcbgDebugInitStub_Inner();
 }
 
-void func_001910A8(void) {
-    func_001921B0();
+void rcbgDebugFiniStub(void) {
+    rcbgDebugFiniStub_Inner();
 }
 
 void rcbgFpSaveSub(void)
@@ -95,7 +95,7 @@ void rcbgFpLoadSub(void) {
     W3Pair *temp_4;
 
     rcPrint(g_RcbgFpLoadStartMsg);
-    func_002F0008(sp, g_RcbgFpDataPathFmt, func_0013A278());
+    func_002F0008(sp, g_RcbgFpDataPathFmt, AtelGetNowEventJumpMapNo());
     temp_4 = g_pMainWork->buf10;
     if (temp_4 != 0) {
         rcdtChunkDelete(temp_4);
@@ -164,7 +164,7 @@ void rcbgDrawGuidePoints(R2Pkt *pkt, void *item);
 void func_00191BF0(void *unused0, void *unused1);
 void rcbgDebugDrawLayerTex(int a);
 void RcuiDrawScreenRect(void *unused0, void *unused1);
-void func_001921B8(void);
+void rcbgDebugDrawBeginStub(void);
 void rcbgSetReg(u64 *regs);
 void rcbgRestoreReg(void);
 
@@ -174,7 +174,7 @@ void rcReloadMapObjects(void)
     char buf[0x10];
     W3Pair *chunk;
 
-    if (func_2025BF0(func_0013A278(), buf) != 0) {
+    if (func_2025BF0(AtelGetNowEventJumpMapNo(), buf) != 0) {
         func_002F0008(sp, g_RcbgMapObjDataPathFmt, buf[0], buf[1], buf[2], buf[3], buf);
         if (g_pMainWork->buf14 != 0) {
             rcPrint(g_RcbgDebugAssertFmt, g_RcbgAssertChunkGuideNull, g_RcbgDebugSrcFileName, 0x93);
@@ -201,7 +201,7 @@ void rcbgDebugDraw(void)
     if (R2_DBGWORK_FULL == 0) {
         return;
     }
-    func_001921B8();
+    rcbgDebugDrawBeginStub();
     if (R2_DBGWORK_FULL->w3C != 0) {
         op_func_before_ot_set(rcbgDrawGuidePackets, 0, 0, 1);
     }
@@ -660,15 +660,15 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     rcPacketDataDraw(&pkt);
 }
 
-void func_001921A8(void)
+void rcbgDebugInitStub_Inner(void)
 {
 }
 
-void func_001921B0(void)
+void rcbgDebugFiniStub_Inner(void)
 {
 }
 
-void func_001921B8(void) {
+void rcbgDebugDrawBeginStub(void) {
 }
 
 void func_001921C0(void) {
@@ -963,7 +963,7 @@ void rcbgLayerFini(W3Voice *v) {
         v->palette.img = 0;
     }
     rcbgLayerAnimeFini(&v->sub90);
-    func_00198880(&v->palette);
+    rcbgPalFini(&v->palette);
 }
 
 void rcbgLayerProc(W3Voice *v)

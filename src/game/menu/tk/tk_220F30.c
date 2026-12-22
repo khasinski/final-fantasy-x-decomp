@@ -71,7 +71,7 @@ void TOBtlEndSetFlagMark(int a0, int a1)
 
 int BtlEnd_GetSP(int id)
 {
-    return func_001BE7B8(id);
+    return MsGetSaveSP(id);
 }
 
 s32 BtlEnd_GetApLeft(s32 i)
@@ -96,7 +96,7 @@ int BtlEnd_GetNextAP(int a)
 
 s32 BtlEnd_GetSaveNextAP(int id)
 {
-    return func_001BE5C0(id);
+    return MsGetSaveNextAP(id);
 }
 
 s32 BtlEnd_GetGil(void)
@@ -119,7 +119,7 @@ u32 BtlEnd_ApStep(int a)
     return r;
 }
 
-s32 func_00221228(void)
+s32 BtlEnd_GetDataGil(void)
 {
     return g_BtlGetDataGil;
 }
@@ -283,8 +283,8 @@ void TOMenuFieldMusic(void)
 {
     int cur;
 
-    if (func_00147DD0() == 0) {
-        if (func_00147E00() != 0) {
+    if (AtelGetKeepPlayStatusNoStopFanfare() == 0) {
+        if (AtelGetKeepPlayStatusRecover() != 0) {
             if (AtelGetMusicNumber() >= 0) {
                 cur = AtelGetMusicNumber();
                 if (cur != SndGetNowPlayMusic()) {
@@ -326,12 +326,12 @@ extern u32 g_BtlGetDataCounts;
 extern char g_TkBtlEndSeqScene4[];
 extern char g_TkBtlEndSeqScene5[];
 extern char g_TkBtlEndSeqScene6[];
-void func_0020D530(void);
+void TODebugClearPrintFlag(void);
 int AtelGetKeepPlayStatusFanfare(void);
 int TkSndReportStatus(void);
 int SndSyncMusicStandby(int a);
 s8 AtelCheckMenuOtakaraFlag(void);
-int func_00147E38(void);
+int AtelGetKeepPlayStatusFadeIn(void);
 void Sg_FadeIn(int a);
 
 void TkBtlEndCtrl(void)
@@ -387,7 +387,7 @@ void TkBtlEndCtrl(void)
     }
 
     if (trg == 0x100) {
-        func_0020D530();
+        TODebugClearPrintFlag();
     }
 
     st = g_TkBtlEndState;
@@ -933,7 +933,7 @@ again:
     case 8:
         if (g_BtlEndFadeMain == 0) {
             g_TkBtlEndFinished = 1;
-            if (func_00147E38() != 0) {
+            if (AtelGetKeepPlayStatusFadeIn() != 0) {
                 Sg_FadeIn(0xF);
             }
         }
@@ -1005,7 +1005,7 @@ void BtlEnd_DrawChrSpRow(Rec0E *r, int x)
     TkMenuDrawBaseMesClutNonEmpty((char *)TOGetSaveChrName(r->h6), px, py, (s8)r->pad8[0]);
     px = x2;
     py = r->h0 + 6;
-    TkMenuDrawValueFontSRight(func_001BE7B8(r->h6), px, py, 0);
+    TkMenuDrawValueFontSRight(MsGetSaveSP(r->h6), px, py, 0);
 }
 
 void BtlEnd_DrawChrApValues(s16 *rec, int y)
@@ -1018,7 +1018,7 @@ void BtlEnd_DrawChrApValues(s16 *rec, int y)
     TkMenuDrawValueFontSRight(BtlEnd_GetApLeft(rec[3]), py, px, 0);
     py = y + 0x14A;
     px = rec[0] + 6;
-    TkMenuDrawValueFontSRight(abs(MsGetNextAP(rec[3]) - func_001BE5C0(rec[3])), py, px, 0);
+    TkMenuDrawValueFontSRight(abs(MsGetNextAP(rec[3]) - MsGetSaveNextAP(rec[3])), py, px, 0);
 }
 
 void TkBtlEndDrawEntry(int i)
@@ -1061,12 +1061,12 @@ void TkBtlEndDrawEntry(int i)
     TOMkpValueFont3d80(BtlEnd_GetApLeft(r->h6), s3 + 0x10C, r->h0 + 0xC, 0x25);
     TOMkpShapeXYWHC2(0xE7, 0, r->h0, 0x200, 0, 0x80808080, 0x80808080);
     TOMkpShapeXY(0x107, s2 + g_TOChrPlateApBaseX + 0x68, r->h0 + g_TOChrPlateApBaseY);
-    TOMkpValueFontMClutRight(func_00242468(r->h6), s2 + g_TOChrPlateApBaseX + g_TOChrPlateSLvValueDX, r->h0 + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
+    TOMkpValueFontMClutRight(TkMenuGetSP(r->h6), s2 + g_TOChrPlateApBaseX + g_TOChrPlateSLvValueDX, r->h0 + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
     if (BtlEnd_GetSP(r->h6) >= 99) {
         TOMkpFont3d80StringColour(g_TkBtlEndMaxSLvApStr, s2 + g_TOChrPlateApBaseX + 0x59, r->h0 + g_TOChrPlateApBaseY - 13, 0x25);
     } else {
         s0 = MsGetNextAP(r->h6);
-        TOMkpValueFont3d80(s0 - func_001BE5C0(r->h6), s2 + g_TOChrPlateApBaseX + 0x8B, r->h0 + g_TOChrPlateApBaseY - 13, 0x25);
+        TOMkpValueFont3d80(s0 - MsGetSaveNextAP(r->h6), s2 + g_TOChrPlateApBaseX + 0x8B, r->h0 + g_TOChrPlateApBaseY - 13, 0x25);
     }
     if (r->b0A > 0) {
         a = 15 - r->b0A;
@@ -1082,7 +1082,7 @@ void TkBtlEndDrawEntry(int i)
     TOMenuDrawKickTmp();
 }
 
-void func_00222D20(int a)
+void BtlEnd_DrawThreePartBarW480(int a)
 {
     TkMenuDrawThreePartBarH14(0x10, a, 0x1E0);
 }
@@ -1477,7 +1477,7 @@ void TkBtlEndDraw(void)
     if (g_BtlEndFadeMain != 0x1000) {
         u32 col = (0x1000 - g_BtlEndFadeMain) / 32;
         col <<= 24;
-        if (func_00147E50() != 0) {
+        if (AtelGetKeepPlayStatusWhiteInOut() != 0) {
             col |= 0xFFFFFF;
         }
         TkMenuDrawRect(0, 0, 0x200, 0x1A0, col, col);
@@ -1486,7 +1486,7 @@ void TkBtlEndDraw(void)
     TkMenuDrawKick();
     TkMenuDrawKick();
     if (g_TkBtlEndFinished != 0) {
-        func_00220728(0x10000);
+        TOMenuToggleOpenParamHigh(0x10000);
         BtlEnd_TakeSpoils();
         MsBtlGetInit();
         TkMenuMainRemoveMenu(0x11);
@@ -1508,7 +1508,7 @@ int BtlEnd_InParty(int v) {
 
 int TkMenuGetPlayerDamegedColor(int id) { return MenuPlayer_DamageClass(id); }
 
-int func_00223E48(int a0, int a1) {
+int BtlEnd_RowPosPitch20(int a0, int a1) {
     return ((140 - a1 * 20) >> 1) + (a0 * 20 + 46);
 }
 
@@ -1570,7 +1570,7 @@ void BtlEnd_InitState(int a)
 
 void BtlEnd_InitGilStep(void)
 {
-    g_BtlEndGilLeft = func_00221228();
+    g_BtlEndGilLeft = BtlEnd_GetDataGil();
     g_TkBtlEndGilStep = (g_BtlEndGilLeft / 189) | 1;
     if (g_TkBtlEndGilStep % 5 == 0) {
         g_TkBtlEndGilStep += 2;

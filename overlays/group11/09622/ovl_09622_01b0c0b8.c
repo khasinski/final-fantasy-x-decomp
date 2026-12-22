@@ -99,7 +99,7 @@ loop:
 
         for (i = 0; i < 3; i++) {
             for (j = 0; j < 3; j++) {
-                if (func_001B4E18(a1.v[j]) == a2.v[i]) {
+                if (MsGetChrModelID(a1.v[j]) == a2.v[i]) {
                     void **mp0 = args;
                     args[0] = ptrs[i];
                     mp0[1] = D_01B00978;

@@ -29,7 +29,7 @@ int TkMenuMainGetCmdSlide(void);
 int abs(int x);
 void MenuWShop_DrawSellList();
 void MenuWShop_InitCursor(Task *t);
-s32 func_002249A8(void);
+s32 TkMn2GetListCount(void);
 s32 TkMn2GetListMax(void);
 void MenuIShop_DrawSellWindow();
 void MenuSummon_StatusWindowDraw();
@@ -37,7 +37,7 @@ void MenuSummon_GrowWindowDraw();
 void MenuSummon_GrowWindowCtrl();
 void MenuItem_DrawGearList();
 SaveEquipment *MenuWShop_GetRecord(int a);
-void func_00231780(int a0);
+void MenuKaizou_BuildItemList(int a0);
 void DrawGearCustomizationMenu();
 void TkMn2DrawSheetCellPlate(int x, int y, int k);
 void TkMn2DrawValueMR(int a, int b, int c, int d);
@@ -48,7 +48,7 @@ void MenuWeapon_BuildKindList(int a, int b);
 Task *TkMenuMainAllocWindow(void);
 void TkMenuMainRegistWindow(Task *o);
 int MenuShop_WeaponSellPrice(SaveEquipment *w);
-void func_0022A728(int a, int b, int c, int mode);
+void MenuStatus_DrawSummonPlate(int a, int b, int c, int mode);
 void TkMenuDrawRect(int x, int y, int w, int h, u32 c0, u32 c1);
 extern int g_TkMenuListIsItemFlag, g_TkMenuItemCursorMode;
 extern char g_MenuItemSeqScene0[];
@@ -97,7 +97,7 @@ void TkMn2DrawChrStatusPlate(int x, int y, int k);
 void DrawLimitPageOverDrive(int x, int y, int k);
 
 /* entries of the g_TkMenuMainMenus process table (TkMenuMainRegistMenu registers, TkMenuMainActiveMenu / TkMenuMainSleepMenu /
- * TkMenuMainRemoveMenu switch state, TkMenuCloseAll / TkMenuDrawAll run the update / draw passes) */
+ * TkMenuMainRemoveMenu switch state, TkMenuUpdateAll / TkMenuDrawAll run the update / draw passes) */
 typedef struct V5Proc {
     /* 0x00 */ int (*update)();
     /* 0x04 */ int (*draw)();

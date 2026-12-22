@@ -21,13 +21,13 @@ struct W3Sub {
 };
 
 struct S2Vt *Guide_MeshObject(struct W3Sub *sub);
-int func_00197CB8(void);
+int rcbgGuideGetFlags(void);
 int rcbgGuideGetTarget(void);
 
 /* ======== 0x1785xx: VIF packet builders ======== */
 typedef struct V2Blk40 { u64 d[8]; } V2Blk40; /* 64-byte block copied into a packet */
 
-/* argument of func_00178608 (DEBT(NAME): guess from use) */
+/* argument of yiTexSwap_copyClut (DEBT(NAME): guess from use) */
 typedef struct V2Cmd {
     u8 pad00[0x10];
     int addr;   /* 0x10 */
@@ -80,7 +80,7 @@ struct R2Obj1A44;
 void rcfxParticleSetTime(struct R2Obj1A44 *o, float f);
 float rcbgModelGetScale(void *p);
 struct R2ObjA8;
-void func_00198730(struct R2ObjA8 *o);
+void rcbgPSimDraw(struct R2ObjA8 *o);
 void rcbgPSimGetPos(struct R2ObjA8 *o, int which, void *dst);
 
 /* ======== 0x19A8xx: matrices ======== */
@@ -117,7 +117,7 @@ void rcbgPalShift(RcPaletteAnimation *n);
     }
 
 void rcbgSceneDraw(W3Pool *p);
-void func_001994E0(W3Pool *p);
+void rcbgSceneDrawLayerChadist(W3Pool *p);
 
 void rcbgSceneFini(W3Pool *p);
 #ifndef FFX_V1_H
@@ -139,7 +139,7 @@ void sceVu0FTOI4Vector(void *out, void *in);
 void rcbgTrxSetRegsAlloc(void *o, short a, short b, short c, short d, short e, short f, short g, int x);
 void rcbgPalAlloc(RcPaletteAnimation *b, int n);
 
-u8 *func_00193C80(W3Voice *v);
+u8 *rcbgLayerGetPalData(W3Voice *v);
 
 void rcbgFPm173Proc(V2Obj7C *o);
 void rcbgFPm173ProcJect(V2Obj7C *o);
@@ -148,16 +148,16 @@ void rcbgFPm173ProcState2(V2Obj7C *o);
 void rcbgFPm173ProcKieru(V2Obj7C *o);
 
 
-/* 4-byte value returned in a register (big-endian reader func_0019DF10) */
+/* 4-byte value returned in a register (big-endian reader rcdtParseGetIntBEAsLong) */
 typedef union V2Word { u32 u; float f; u8 b[4]; } V2Word;
 
 #ifdef FFX_S2_H
+void rcefObjFini(RcefObj *o);
 void rcefObjProc(RcefObj *o);
-void func_001A0C70(RcefObj *o);
 #endif
 #if defined(FFX_R2_H) && defined(FFX_Q3_H) && defined(FFX_S2_H)
 /* ======== 0x1A0Bxx ======== */
-void func_001A0B38(void *p);
+void rcefObjDelete(void *p);
 #endif
 
 /* ======== 0x1A2400: GS draw block (DEBT(NAME): guesses) ======== */

@@ -7,15 +7,15 @@
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
 
-void func_00234910(void) {
+void MenuNameEntry_DrawEmptyPacket(void) {
     TkMenuDrawKick();
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-void func_00234948(void) {
+void MenuNameEntry_RegistNop(void) {
 }
 
 void TkMenuOpenNameEntry(int a, int b)
@@ -35,10 +35,10 @@ void TkMenuOpenNameEntry(int a, int b)
     TkMn2SeqStartScene(g_TkMenuNameEntrySeqScene22);
 }
 
-void func_00234A00(void) {
+void MenuNameEntry_StopScenes(void) {
     TkMn2SeqStopScene(&g_TkMenuNameEntrySeqScene0);
     TkMn2SeqStopScene(&g_TkMenuNameEntrySeqScene22);
 }
 
-void func_00234A28(void) {
+void MenuNameEntry_RemoveNop(void) {
 }

@@ -210,7 +210,7 @@ void pppScaleLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_00279368(ScriptWork *p) {
+void pppDrawMatrixLoop(ScriptWork *p) {
     sceVu0MulMatrix(p->m50, &g_pppWorldScreenMatrix, p->m10);
 }
 
@@ -331,7 +331,7 @@ void pppDrawMdlCameraLoopInit(const TextureMotionKey *s, TextureMotionWork *d)
         h = Yn_FpTrxTexGet(s->animId);
         if (h != 0) {
             Yn_FpTrxTexSetAddr(h, omdTextureGroup(shape)->texture.tex0.reg);
-            d->animation.count = d->animation.frame = func_0019D010(h);
+            d->animation.count = d->animation.frame = Yn_FpTrxTexGetCnt(h);
         }
     }
 }

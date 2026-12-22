@@ -409,7 +409,7 @@ void func_01B0AA28(ControllerTask *a0)
                         goto next_i; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 }
-                switch (func_001B4E18(id)) {
+                switch (MsGetChrModelID(id)) {
                 case 4202:
                 case 4344:
                 case 4346:

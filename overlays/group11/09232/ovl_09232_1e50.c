@@ -29,6 +29,6 @@ int func_01B01F58(void)
 int func_01B02000(void)
 {
     Ch_SetCalcNorm(D_01B006A8, 0);
-    func_0010D720();
+    Sg_PLightDispose();
     return 1;
 }

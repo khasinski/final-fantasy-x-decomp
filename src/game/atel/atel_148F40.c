@@ -944,7 +944,7 @@ void TkSetControlerActuatorMode(void)
 {
     SaveMenu *p = MsGetSaveMenu();
 
-    func_002D2768(0, 0, (p->options.flags >> 4) & 1);
+    TkSetControlerPadActuatorMode(0, 0, (p->options.flags >> 4) & 1);
 }
 
 void TkRefreshSoundMode(void)
@@ -1071,7 +1071,7 @@ void AtelSetSphereMonitor(u16 v)
     TkGetSaveEventAddress()->sphereMonitor = v;
 }
 
-u16 func_0014AF20(void)
+u16 AtelGetSphereMonitor(void)
 {
     return TkGetSaveEventAddress()->sphereMonitor;
 }

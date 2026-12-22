@@ -7,7 +7,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-void func_001787E8(SgDBuffDc *a, int b) {
+void yiSetGsPrintDbuff(SgDBuffDc *a, int b) {
     g_YiGsPrintDbuff = a;
     D_0030E9E4 = b;
 }

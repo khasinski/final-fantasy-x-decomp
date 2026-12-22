@@ -28,7 +28,7 @@ extern int D_01B0CA58;
 extern void *D_01B1D37C;
 extern u8 D_01D985C0[];
 
-void func_002B2730(int);
+void op_zbuf_fill(int);
 void func_01B06CB8(void);
 void func_01B044C8(void *);
 void Ch_DrawMainSituation(int);
@@ -50,7 +50,7 @@ int func_01B0A548(void)
     MsCopyCameraMatrix(g_pppCameraMatrix);
     SelectParticleHeap(&D_01B0C8F0);
     if (D_01B0C070.slotIndex != 0) {
-        func_002B2730(0);
+        op_zbuf_fill(0);
         func_01B06CB8();
     }
     g_pppPacketPtr = D_01D985C0;

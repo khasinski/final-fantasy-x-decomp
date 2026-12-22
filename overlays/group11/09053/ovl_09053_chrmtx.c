@@ -6,7 +6,7 @@ void *func_01B01630(int id);
 void func_01B02F08(int id, P8Mtx *m);
 void *func_01B03AD0(int slot);
 
-P8Mtx *func_00106470(void);
+P8Mtx *Sg_GetLightDirMatrix(void);
 struct Chr;
 void *Ch_GetRootLightMatrix(struct Chr *chr, void *src);
 void Sg_LightGetColor(int i, P8Vec *v);
@@ -29,7 +29,7 @@ void func_01B03038(int id, void *v)
 
 void func_01B03068(P8Mtx *dst)
 {
-    sceVu0CopyMatrix(dst, func_00106470());
+    sceVu0CopyMatrix(dst, Sg_GetLightDirMatrix());
 }
 
 void func_01B03098(P8Mtx *out)

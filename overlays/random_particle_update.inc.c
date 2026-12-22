@@ -22,7 +22,7 @@ typedef struct {
 extern Particle PARTICLES[];
 extern int PARTICLE_INDEX;
 extern u8 MODEL_DATA[];
-extern u32 func_001ACEA0(void);
+extern u32 MsRnd(void);
 
 /* Normalize the model direction, then vary its speed and vertical component
  * with two successive values from the VU random generator. */
@@ -71,7 +71,7 @@ again:
         params[2] = 10.0f;
         params[3] = 3.0f;
         RANDOM_VELOCITY(p->velocity, model->direction, params);
-        random = func_001ACEA0();
+        random = MsRnd();
         shift = (u32)random >> 30;
         p->spin[0] = ((random & 1023) << shift) << 2;
         p->spin[1] = (((random >> 10) & 1023) << shift) << 2;

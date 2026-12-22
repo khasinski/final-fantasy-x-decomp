@@ -185,7 +185,7 @@ int Native_4023_PLightAllocate(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 }
 
 int Native_4024_PLightDispose(void) {
-    func_0010D720();
+    Sg_PLightDispose();
     return 0;
 }
 

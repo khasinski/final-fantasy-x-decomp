@@ -33,7 +33,7 @@ s8 MsGetAnimaChainOff(void) {
     return g_BtlAnimaChainOff;
 }
 
-void func_001CE970(void) {
+void MsEffectCameraClearHandles(void) {
     int i;
     for (i = 7; i >= 0; i--) {
         D_003172F0.f195C[i] = 0;
@@ -450,7 +450,7 @@ int MsPauseChrEffectAll(int a) {
     return sum;
 }
 
-void func_001CF8A0(Chr *key) {
+void MsEtBindEff2(Chr *key) {
     op_et_bindeff2(key);
 }
 

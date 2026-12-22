@@ -70,7 +70,7 @@ extern AtelOperation g_AtelOperationsEmpty[];
 
 void Ch_WorkRestore(Chr *dst, Chr *src);
 void AtelClearSepGroupMask(void);
-void *func_00265F18(void);
+void *AbmapGetBuildDateStr(void);
 extern char g_AtelForceDisableHideFmt[];
 extern s32 g_AtelPartyMask;
 

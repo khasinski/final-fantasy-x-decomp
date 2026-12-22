@@ -87,7 +87,7 @@ typedef struct {
     int count;
 } Table7240;
 
-extern int func_001B4E18(int);
+extern int MsGetChrModelID(int);
 extern void func_01B0C710(void *, void *);
 extern void func_01B10380(void *);
 extern void func_01B10C40(void *);
@@ -343,7 +343,7 @@ void func_01B0CE38(EffectUpdate *update)
                         goto next_i; /* goto: search hit: continue outer loop from inner scan */
                     }
                 }
-                switch (func_001B4E18(id)) {
+                switch (MsGetChrModelID(id)) {
                 case 0x106A:
                 case 0x10F8:
                 case 0x10FA:

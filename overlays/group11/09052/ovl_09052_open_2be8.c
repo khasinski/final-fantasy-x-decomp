@@ -87,7 +87,7 @@ void func_01B02BE8(EgoGroupCallback *arg)
             msg.rot.f0C = 18.0f;
             func_01B04138(&msg);
 
-            switch (func_001B4E18(P6_GROUP_SLOT(grp, eff->index)->character.id)) {
+            switch (MsGetChrModelID(P6_GROUP_SLOT(grp, eff->index)->character.id)) {
             case 0x3003:
                 pos->v.y -= 3.0f;
                 scl->v.w *= 0.0098f;

@@ -20,7 +20,7 @@ s32 TkMn2GetDrawUsedMax(void)
     return g_TkMn2DrawUsedMax;
 }
 
-int func_00224950(int a0, int a1) { return ((a0 << 1) * (a1 + 2)) / 4; }
+int Menu_RowSlideOffset(int a0, int a1) { return ((a0 << 1) * (a1 + 2)) / 4; }
 
 int Menu_Scale32(int a0, int a1) { return a0 + a0 * a1 / 32; }
 
@@ -29,12 +29,12 @@ s32 TkMn2GetListMax(void)
     return g_TkMn2ListMax;
 }
 
-s32 func_002249A8(void)
+s32 TkMn2GetListCount(void)
 {
     return g_TkMn2ListCount;
 }
 
-int func_002249B8(SaveEquipment *equipment)
+int TkMn2IsLastAbilitySlotFree(SaveEquipment *equipment)
 {
     u16 value = equipment->abilities[equipment->slots - 1];
     int result = 0;
@@ -406,7 +406,7 @@ void TkMn2BuildItemList(int mode, int arg1)
                     if (st == 0xB && have < g->amount) {
                         st = 0xE;
                     }
-                    if (func_002249B8(equipment) == 0) {
+                    if (TkMn2IsLastAbilitySlotFree(equipment) == 0) {
                         st = 0x10;
                     }
                     p->h0 = ab;
@@ -666,7 +666,7 @@ void TkMn2DrawInitPacket(void)
     g_TkMn2DrawBase = g_TkMn2DrawCursor;
 }
 
-void func_002259B8(void)
+void TkMn2DrawEndTag(void)
 {
     CmdRec *p = g_TkMn2DrawCursor;
 
@@ -703,7 +703,7 @@ void TkMn2DrawKickPacketBody(int a)
     if (a != 0) {
         TkMn2DrawScissorClear();
     }
-    func_002259B8();
+    TkMn2DrawEndTag();
     TkVU1SyncPath_thunk();
     if ((u32)g_TkMn2DrawCursor < 0x2000000) {
         TkMn2SendDmaVif1((int)g_TkMn2DrawBase);
@@ -715,7 +715,7 @@ void TkMn2DrawKickPacketBody(int a)
 
 void TkMn2DrawKickPacket(void) { TkMn2DrawKickPacketBody(1); }
 
-void func_00225B00(void) {
+void TkMn2DrawKickSyncPacket(void) {
     TkMn2DrawKickPacketBody(1);
     TkVU1SyncPath_thunk();
 }
@@ -825,7 +825,7 @@ void TkMn2DrawScreenStrip(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00225E70(int a0) {
+void TkMn2TransFaceTex(int a0) {
     if (a0 != 0) {
         TOMenuTransFaceSmnTex();
     } else {

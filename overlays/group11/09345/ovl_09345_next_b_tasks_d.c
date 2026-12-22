@@ -8,7 +8,7 @@ void func_01B01608(W3Task *t)
 {
     rcefPlaySe(1);
     rcefTaskSetSeq(t,func_01B01008);
-    rcefTaskCallSeq(t,func_001A20D8);
+    rcefTaskCallSeq(t,rcefTaskWaitParEndSeq);
 }
 
 void func_01B01650(W3Task *t)
@@ -19,7 +19,7 @@ void func_01B01650(W3Task *t)
     o->scale[3]=0;
     rcefMainKickPar(&D_00313CB0,o,0,2);
     rcefTaskSetSeq(t,func_01B01008);
-    rcefTaskCallSeq(t,func_001A20D8);
+    rcefTaskCallSeq(t,rcefTaskWaitParEndSeq);
 }
 
 void func_01B016C8(W3Task *t)

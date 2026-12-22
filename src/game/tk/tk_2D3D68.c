@@ -61,9 +61,9 @@ s32 TkGetSyncVCounter(void) {
     return g_TkSyncVCounter;
 }
 
-void func_002D3E40(void) {
+void TkSyncVCallback(void) {
     g_TkGsCsrLatest = (s32)GS_CSR;
-    func_002D2010();
+    TkSignalSyncVSemaIfWaiting();
     TkUpdateScanControler();
 }
 
@@ -136,12 +136,12 @@ s32 TkSyncV(s32 a)
     s0 = g_TkSyncVCounter;
 
     while (s0 < s1) {
-        WaitSema(func_002D2050());
+        WaitSema(TkGetSyncVSema());
         s0 = g_TkSyncVCounter;
     }
     s1 = s0;
     do {
-        WaitSema(func_002D2050());
+        WaitSema(TkGetSyncVSema());
         s0 = g_TkSyncVCounter;
     } while (s1 == s0);
     s0--;
@@ -176,7 +176,7 @@ void TkInitSyncV(void) {
     g_TkTotalSyncVCounter = 0;
     g_TkSyncVActive = 0;
     g_TkSyncVDICount = 0;
-    TkSetSyncVCallback(0, func_002D3E40);
+    TkSetSyncVCallback(0, TkSyncVCallback);
     TkSetSoundSyncVFlag();
     TkSetSoundSyncVFlag2();
     TkSetSoundSyncVFlag3();

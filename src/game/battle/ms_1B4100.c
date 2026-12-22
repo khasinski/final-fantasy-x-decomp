@@ -410,7 +410,7 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
         chr->f175 = f175;
         if (f175 == 0 || chr->weaponVisible == 0) {
             Ch_SetHideBattle(hdl, 1);
-            func_00110718(hdl, 1);
+            Ch_SetHideEffect(hdl, 1);
         } else if (created != 0) {
             Ch_SetTransparent(hdl, 0.0f, 0);
             Ch_SetTransparent(hdl, 1.0f, 8);
@@ -432,14 +432,14 @@ void MsSetChrEngine(Chr *chr, BtlChr *c)
     Ch_EnMapID(chr, c->f32);
     Ch_SetGravMode(chr, c->f34);
     Ch_SetCalcNorm(chr, c->f33);
-    ((void (*)(Chr *, int))func_0010C098)(chr, c->fastModelFlag); /* DEBT(TYPE): funcs.h declares func_0010C098 (void) */
+    ((void (*)(Chr *, int))Ch_EngineSetFast)(chr, c->fastModelFlag); /* DEBT(TYPE): funcs.h declares Ch_EngineSetFast (void) */
     Ch_EnClip(chr, 0);
     Ch_SetClipZ(chr, 5000.0f);
     msSetChrBodyHit(c, 2, 1);
     msSetChrShadowReq(c, 2, -1);
 }
 
-s32 func_001B4E18(int arg) {
+s32 MsGetChrModelID(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->modelId;
@@ -571,7 +571,7 @@ int MsGetChrInBattle(u8 id) {
     return 0;
 }
 
-s8 func_001B5258(int arg) {
+s8 MsGetChrFormation(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->battlePosition.formation;

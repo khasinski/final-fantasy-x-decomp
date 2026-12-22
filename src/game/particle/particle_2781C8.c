@@ -11,10 +11,10 @@
 /* DEBT(TYPE): The original caller promotes size to double in a GPR. The callee reads f12. */
 extern void _part_PLightSetAttenuation(int, double) __asm__("Sg_PLightSetAttenuation");
 
-void func_002781C8(void) {
+void pppFpPointLightCon(void) {
 }
 
-void func_002781D0(void) {
+void pppFpPointLightCon2(void) {
 }
 
 void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
@@ -50,10 +50,10 @@ void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     g_pppFpPointLightNext++;
 }
 
-void func_002782F8(void) {
+void pppFpPointLightModelCon(void) {
 }
 
-void func_00278300(void) {
+void pppFpPointLightModelCon2(void) {
 }
 
 void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
@@ -105,10 +105,10 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_00278528(void) {
+void pppFpPointLightModelSclCon(void) {
 }
 
-void func_00278530(void) {
+void pppFpPointLightModelSclCon2(void) {
 }
 
 void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
@@ -161,10 +161,10 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     }
 }
 
-void func_00278778(void) {
+void pppFpPointLightVsfCon(void) {
 }
 
-void func_00278780(void) {
+void pppFpPointLightVsfCon2(void) {
 }
 
 void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
@@ -220,10 +220,10 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
     }
 }
 
-void func_002789D0(void) {
+void pppFpPointLightVsfSclCon(void) {
 }
 
-void func_002789D8(void) {
+void pppFpPointLightVsfSclCon2(void) {
 }
 
 void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)

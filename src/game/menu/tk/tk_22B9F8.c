@@ -120,14 +120,14 @@ void MenuWeapon_DrawList(Task *t)
     TkMn2DrawScissorClear();
     MenuWeapon_DrawListCursor(t, g_TkMenuEquipListPos[0] + 0xC, g_TkMenuEquipListPos[1] + 1);
     TkMn2DrawVertBar(g_TkMenuEquipScrollBarRect[0], g_TkMenuEquipScrollBarRect[1], g_TkMenuEquipScrollBarRect[2], g_TkMenuEquipScrollBarRect[3], t->firstRow, t->extent, (u16)t->itemCount);
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_0022BF08(Task *window) { return 1; }
+int MenuEquip_WeaponWindowCanClose(Task *window) { return 1; }
 
-void MenuEquip_WindowIdle(Task *o) { o->state = 0; }
+void MenuEquip_WeaponWindowInit(Task *o) { o->state = 0; }
 
-int func_0022BF18(Task *window, int index, int action) { return 1; }
+int MenuEquip_WeaponSelectionCheck(Task *window, int index, int action) { return 1; }
 
 void MenuEquip_OpenWeaponWindow(int a, int b)
 {
@@ -139,9 +139,9 @@ void MenuEquip_OpenWeaponWindow(int a, int b)
     t->requiredSelections = 1;
     t->update = TkMenuCtrlSelFileWindow;
     t->draw = MenuWeapon_DrawList;
-    t->canClose = func_0022BF08;
-    t->control.check = func_0022BF18;
-    t->onRegister = MenuEquip_WindowIdle;
+    t->canClose = MenuEquip_WeaponWindowCanClose;
+    t->control.check = MenuEquip_WeaponSelectionCheck;
+    t->onRegister = MenuEquip_WeaponWindowInit;
     t->itemCount = g_TkMenuWeaponKindCount;
     t->selection = 0;
     t->firstRow = 0;
@@ -211,7 +211,7 @@ again:
         g_TkMn2ArmsRefreshIndex++;
         if (g_TkMn2ArmsRefreshIndex < total) {
             Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
-            int id = func_0013B068(w);
+            int id = AtelGetBoundPcId(w);
             register int ok __asm__("$5") = 0; /* DEBT(REG): keep the eligibility flag in a1 and actor ID in a0. */
             if (w->bindingType == ATEL_BIND_CHARACTER && w->character != 0) {
                 ok = (u32)id < 7;
@@ -234,7 +234,7 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 3: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
-        int id = func_0013B068(w);
+        int id = AtelGetBoundPcId(w);
         if (w->attachmentMask & 1) {
             if (g_TkMenuEquipCharWeaponIds[id] != TkMenuGetWeapon(id)) {
                 if (w->attachments.bindings.parts.characters[0] != 0) {
@@ -275,7 +275,7 @@ again:
     }
     case 6: {
         Actor *w = AtelGetBasicWork(g_TkMn2ArmsRefreshIndex);
-        int id = func_0013B068(w);
+        int id = AtelGetBoundPcId(w);
         if (w->attachmentMask & 2) {
             if (g_TkMenuEquipCharArmorIds[id] != TkMenuGetArmor(id)) {
                 if (w->attachments.bindings.parts.characters[1] != 0) {
@@ -338,7 +338,7 @@ void TkMenuRestartSubCmdWindow2(void);
 u8 *TkMenuMainHelp(int);
 void TkMenuSetHelpMessage(u8 *);
 int TkMenuGetPlayerListMax(void);
-int func_002429D0(void);
+int TkMenuGetPlayerSwitchEnabled(void);
 void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 void TkMenuSetHP(int, int);
@@ -439,7 +439,7 @@ again:
         if (TkMenuGetPlayerListMax() < 2) {
             break;
         }
-        if (func_002429D0() == 0) {
+        if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
         if ((padRep & 4) && pad0 == 4) {
@@ -635,7 +635,7 @@ void MenuEquip_Draw(void)
     TkMn2DrawSheetCellPlate(g_TkMenuEquipFrameRectB[0], g_TkMenuEquipFrameRectB[1], 7);
     CALL_TkMenuEquip_DrawCursor_INT();
     MenuEquip_DrawWeaponAbilities();
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
 void TkMenuEquipInitScene(void) { TkMenuEquipLoadLayout(); }
@@ -675,5 +675,5 @@ void TkMenuEquipStopScenes(void)
     TkMn2SeqStopScene(g_TkMenuEquipSeqScene20);
 }
 
-void func_0022CE68(void) {
+void MenuEquip_RemoveNop(void) {
 }

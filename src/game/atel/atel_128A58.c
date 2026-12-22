@@ -117,7 +117,7 @@ int Native_0042_SetPartyIndex(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (v == 0) {
         z = 1;
     }
-    func_001454C8(a, z);
+    AtelSetActorUcEnable(a, z);
     Atel_UcRestore();
     if (v < 0 || v >= 8) {
         s = 0xF;
@@ -172,7 +172,7 @@ int Native_0045_PadRepeat(void) {
     return TkGetControlerBind(0, 0, AtelGetControlerRept());
 }
 
-int func_00129058(void) {
+int Native_024f_PadRepeat2(void) {
     return TkGetControlerBind(0, 0, AtelGetPadRept2());
 }
 
@@ -194,7 +194,7 @@ int Native_0049_PadRepeatRaw(void)
     return AtelGetControlerRept();
 }
 
-int func_00129128(void)
+int Native_0250_PadRepeat2Raw(void)
 {
     return AtelGetPadRept2();
 }
@@ -223,7 +223,7 @@ s32 Native_004f_PadIsRepeat(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return (TkGetControlerBind(0, 0, AtelGetControlerRept()) >> bit) & 1;
 }
 
-s32 func_00129218(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0251_PadIsRepeat2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
@@ -258,7 +258,7 @@ s32 Native_0053_PadIsRepeatRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return (AtelGetControlerRept() >> bit) & 1;
 }
 
-s32 func_00129360(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0252_PadIsRepeat2Raw(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     s32 bit = AtelPopStackInteger(a, ctx);
 
@@ -465,21 +465,21 @@ int Native_005e_ControlDisable(void) {
     return 0;
 }
 
-int func_00129B38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int r = func_001454C8(a, AtelPopStackInteger(a, ctx));
+int Native_0060_SetOwnUserControl(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    int r = AtelSetActorUcEnable(a, AtelPopStackInteger(a, ctx));
 
     Atel_UcRestore();
     return r;
 }
 
-int func_00129B78(Actor *a) {
-    func_001454C8(a, 1);
+int Native_0031_EnableOwnUserControl(Actor *a) {
+    AtelSetActorUcEnable(a, 1);
     Atel_UcRestore();
     return 1;
 }
 
-int func_00129BA0(Actor *a) {
-    func_001454C8(a, 0);
+int Native_0032_DisableOwnUserControl(Actor *a) {
+    AtelSetActorUcEnable(a, 0);
     Atel_UcRestore();
     return 0;
 }
@@ -518,7 +518,7 @@ int Native_0064_MsgSetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     e->message = Msg_Text(src);
     e->alternateMessage = Msg_Text1(src);
-    e->options = AtelGetMessageOptions(src, func_00138240());
+    e->options = AtelGetMessageOptions(src, TkGetSaveConfigEnglish());
     return 0;
 }
 
@@ -549,12 +549,12 @@ int Native_007b_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
     char *v;
 
-    if (func_00138240()) {
+    if (TkGetSaveConfigEnglish()) {
         v = Msg_Text1(id);
     } else {
         v = Msg_Text(id);
     }
-    return func_00205DE0(v);
+    return TOGetMessageSizePackedStub(v);
 }
 
 int Native_0065_MsgSetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

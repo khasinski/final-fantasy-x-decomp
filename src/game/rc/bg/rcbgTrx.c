@@ -6,7 +6,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-u8 *func_00199E00(W3Pool *p, int idx, int *w, int *h)
+u8 *rcbgSceneGetLayerPixelsStub(W3Pool *p, int idx, int *w, int *h)
 {
     return 0;
 }
@@ -31,8 +31,8 @@ int rcbgSceneGetLayerAlpha(W3Pool *p, int idx, int x, int y)
     if (dx < 0 || dy < 0 || dx >= w || dy >= h) {
         return 0;
     }
-    pix = func_00199E00(p, idx, &size[0], &size[1]);
-    pal = func_00193C80(v);
+    pix = rcbgSceneGetLayerPixelsStub(p, idx, &size[0], &size[1]);
+    pal = rcbgLayerGetPalData(v);
     return pal[pix[dx + v->i24 + (dy + v->i28) * size[0]] * 4 + 3];
 }
 

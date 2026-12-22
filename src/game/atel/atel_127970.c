@@ -39,22 +39,22 @@ float Native_001e_FloatDropTop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_000d_GetLastEventJumpId(void) {
-    return func_0013A1B8();
+    return AtelGetLastEventJumpId();
 }
 
 int Native_000e_GetLastEventJumpIndex(void) {
-    return func_0013A218();
+    return AtelGetLastEventJumpIndex();
 }
 
 int Native_000f_GetNowEventJumpId(void) {
-    return func_0013A238();
+    return AtelGetNowEventJumpId();
 }
 
 int Native_0010_GetNowEventJumpIndex(void) {
-    return func_0013A258();
+    return AtelGetNowEventJumpIndex();
 }
 
-float func_00127B38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00b1_MoveSetArcStartSpeedY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
 
     return s->f18 = AtelPopStackFloat(a, ctx);

@@ -37,7 +37,7 @@ typedef struct {
 } InitArgsB;
 
 extern EgoClass OVL_NODE_INIT_B_VTABLE; /* EgoThCst */
-extern void func_00282478(void *);
+extern void KeThCp_Init(void *);
 
 void OVL_NODE_INIT_B_FUNC(InitArgsB *args)
 {
@@ -85,7 +85,7 @@ void OVL_NODE_INIT_B_FUNC(InitArgsB *args)
         node->f28 = one;
         node->f24 = one;
         node->f20 = one;
-        func_00282478(d30);
+        KeThCp_Init(d30);
         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     }
 }

@@ -43,7 +43,7 @@ void AtelSetEventMode(int v)
 int AtelGetEventMode(void)
 {
     if (g_AtelEventMode == 0xFF) {
-        return func_002D98A0();
+        return FFXGetDefaultEventMode();
     }
     return g_AtelEventMode;
 }
@@ -340,7 +340,7 @@ void func_0014E198(void) {
 void func_0014E1A0(void) {
 }
 
-void func_0014E1A8(void) {
+void Atel_EventFrameHookStub(void) {
 }
 
 void AtelClearPauseFlag(void)
@@ -440,10 +440,10 @@ void Atel_CheckPause(void)
         ok = 0;
         g_AtelPauseDelay = 12;
     }
-    if (ok != 0 && g_AtelPauseFlag == 0 && func_00124488() == 0 && get_hdd_err() != 0) {
+    if (ok != 0 && g_AtelPauseFlag == 0 && TkGetHddErrorFlag() == 0 && get_hdd_err() != 0) {
         hdd = 1;
         g_AtelPauseFlag = 1;
-        func_00124478(1);
+        TkSetHddErrorFlag(1);
     }
     if (TkGetTGS() != 0) {
         ok = 0;
@@ -491,13 +491,13 @@ void AtelExecSoftWareReset(void)
     if ((((u32)gs->f210.w >> 4) & 1) == 0) {
         ok = 0;
     }
-    if (func_0013A238() == 0x15C) {
+    if (AtelGetNowEventJumpId() == 0x15C) {
         ok = 0;
     }
-    if (func_0013A238() == 0x15D) {
+    if (AtelGetNowEventJumpId() == 0x15D) {
         ok = 0;
     }
-    if (func_0013A238() == 0x17) {
+    if (AtelGetNowEventJumpId() == 0x17) {
         ok = 0;
     }
     if ((((u32)gs->f210.w >> 6) & 1) == 0) {
@@ -534,7 +534,7 @@ void Atel_EventFrame(void)
     AtelUpdateBattleStatus();
     Atel_StepSprites();
     Atel_StepSprites();
-    func_0014E1A8();
+    Atel_EventFrameHookStub();
     AtelExecVibrate(1);
     Atel_CheckPause();
     AtelExecSoftWareReset();
@@ -686,7 +686,7 @@ extern void AtelMapLoad(int);
 extern void AtelEventSetupGuideMap(void);
 extern char *AtelGetBinHdrExpandSoundEvent(ScrBlobQ *p);
 extern void AtelEventPlayMusic(ScrBlobQ *script);
-extern void func_00138A48(void);
+extern void AtelAllClearEffectFlags2(void);
 
 void AtelEventSetUp(int id)
 {
@@ -839,7 +839,7 @@ void AtelEventSetUp(int id)
     AtelPs2DebugString(g_AtelSetupMsgSetEventSnd);
     SndEventSetSoundEvent((void *)AtelGetBinHdrExpandSoundEvent(s3));
     AtelPs2DebugString(g_AtelSetupMsgSetEventSndDone);
-    func_002D6C08();
+    SndResetFootStatus();
     AtelPs2DebugString(g_AtelSetupMsgKickBg);
     AtelEventKickBGSep(s3, 1);
     AtelPs2DebugString(g_AtelSetupMsgKickBgDone);
@@ -855,7 +855,7 @@ void AtelEventSetUp(int id)
     TkSyncV(0);
     AtelPs2DebugString(g_AtelSetupMsgKickIop2Done);
     AtelAllClearEffectFlag();
-    func_00138A48();
+    AtelAllClearEffectFlags2();
     AtelPs2DebugString(g_AtelSetupMsgRegistVolume);
     AtelSetVagStreamVolume(0x7F);
     AtelSetVoicePan(0x3F);
@@ -906,7 +906,7 @@ void AtelEventRemove(void) {
         AtelEventRemoveSep(1);
         AtelClearCtrlSepHeader(0);
         func_002D7C28(-2);
-        func_00145148(0);
+        AtelClearCtrlWorkActive(0);
     }
     AtelEventRemoveGuideMap();
     AtelFreeActorBuffer(0);
@@ -962,7 +962,7 @@ char *AtelGetSummonNameforFinalBattleSelector(int id)
         s = (char *)TkMn2GetCommandName(0x30FF);
     } else {
         s = MsGetSaveChrName(id);
-        if (func_00138240() == 0) {
+        if (TkGetSaveConfigEnglish() == 0) {
             Atel_NameFromLang1((u8 *)s, (u8 *)g_AtelSummonNameBuf);
             s = g_AtelSummonNameBuf;
         }

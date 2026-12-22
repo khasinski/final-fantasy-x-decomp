@@ -33,7 +33,7 @@ void AtelResetForSoftReset(void);
 void AtelResetForGameOver(void);
 void Atel_SetRunInBattle(void);
 void AtelEventRegistFootInfo(ScrBlobQ *p);
-void func_00147C38(s32 a, s32 b);
+void AtelRegistBattleEndEffect(s32 a, s32 b);
 void Atel_BattleEndMapStart(int a);
 void AtelRegistBattleEndDone(int a);
 void func_00135E28(int a);

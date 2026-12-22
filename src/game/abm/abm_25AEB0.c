@@ -19,7 +19,7 @@
 void abmap_menu_init(AbmMenuState *menus)
 {
     g_AbmapMenuState = menus;
-    func_00256408(menus, 0, sizeof(*menus) / sizeof(int));
+    abmap_fill_words(menus, 0, sizeof(*menus) / sizeof(int));
     g_AbmapMenuState->activeSlot = -1;
 }
 
@@ -329,7 +329,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-        func_00257048(sc, 0x40);
+        abmap_packet_add_gs_reg(sc, 0x40);
         curY += (w->scrollProgress >> 3) - 20;
         for (i = 0; i < (s16)w->rows + 1; i++, curY += 20, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
@@ -338,7 +338,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         if (w->scrollProgress >= 0x8C) {
             w->scrollMode = ABM_SCROLL_IDLE;
         }
-        func_00257048(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
+        abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
         break;
     }
     case ABM_SCROLL_ROW_DOWN: {
@@ -347,7 +347,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-        func_00257048(sc, 0x40);
+        abmap_packet_add_gs_reg(sc, 0x40);
         curY -= (w->scrollProgress >> 3);
         for (i = 0; i < (s16)w->rows + 1; i++, curY += 20, idx++, sub++) {
             w->drawEntry(w, sub, idx, baseX, curY);
@@ -356,7 +356,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
         if (w->scrollProgress >= 0x8C) {
             w->scrollMode = ABM_SCROLL_IDLE;
         }
-        func_00257048(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
+        abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
         break;
     }
     case ABM_SCROLL_PAGE_UP: {
@@ -372,7 +372,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)(w->bounds.y + dy) << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-            func_00257048(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, 0x40);
             for (i = 0; i < total; i++, idx++, sub++) {
                 w->drawEntry(w, sub, idx, baseX, curY);
                 curY += 20;
@@ -382,7 +382,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-            func_00257048(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, 0x40);
         }
         idx = top;
         sub = &w->entries[idx];
@@ -391,7 +391,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             w->drawEntry(w, sub, idx, baseX, curY);
             curY += 20;
         }
-        func_00257048(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
+        abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
         break;
     }
     case ABM_SCROLL_PAGE_DOWN: {
@@ -407,7 +407,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + dy - 1) << 48);
 
-            func_00257048(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, 0x40);
             for (i = 0; i < total; i++, idx++, sub++) {
                 w->drawEntry(w, sub, idx, baseX, curY);
                 curY += 20;
@@ -417,7 +417,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             u64 sc = (u64)x | ((u64)(x + w->bounds.width - 1) << 16)
                    | ((u64)w->bounds.y << 32) | ((u64)(w->bounds.y + w->bounds.height - 1) << 48);
 
-            func_00257048(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, 0x40);
         }
         idx = top;
         sub = &w->entries[idx];
@@ -426,7 +426,7 @@ void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
             w->drawEntry(w, sub, idx, baseX, curY);
             curY += 20;
         }
-        func_00257048(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
+        abmap_packet_add_gs_reg(g_GsEnvInitPacket.scissor.ad.data, GS_REG_SCISSOR_1);
         break;
     }
     }
@@ -561,7 +561,7 @@ void AbmapSetHelpMessage(void) {
     u8 *out;
     AbmNodeParam *t = abmap_get_node_param(lpamng->ents[lpamng->points[7].nodeIndex].parameterId, &out);
 
-    abmap_draw_notice(func_00256F58(out, t->help.parts));
+    abmap_draw_notice(abmap_get_text_by_hiragana(out, t->help.parts));
 }
 
 void abmap_help_hook_item_target(void)
@@ -2792,7 +2792,7 @@ void AbmapDrawChrFace(int x, int y)
     int off;
     u8 *p;
 
-    func_00257048(0x44, 0x42);
+    abmap_packet_add_gs_reg(0x44, 0x42);
     mode = lpamng->portraitSlideMode;
     if (mode == 1) {
         off = (lpamng->portraitSlideStep * 0x5B) / 4 - 0x50;
@@ -2806,14 +2806,14 @@ void AbmapDrawChrFace(int x, int y)
             int x1 = (x + 0x5C < 0x200) ? (x + 0x5C) : 0x1FF;
             u64 sc = (u64)x0 | ((u64)x1 << 16) | ((u64)y << 32) | ((u64)(y + 0x61) << 48);
 
-            func_00257048(sc, 0x40);
+            abmap_packet_add_gs_reg(sc, 0x40);
             p = g_pppPacketPtr;
             g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
             op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
             p = g_pppPacketPtr;
             g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->f11569);
             op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
-            func_00257048(g_GsEnvScissorEntry, 0x40);
+            abmap_packet_add_gs_reg(g_GsEnvScissorEntry, 0x40);
             return;
         }
     } else if (mode == 2) {
@@ -2862,7 +2862,7 @@ void AbmapDrawChrPanel(void)
             int hw = w / 2 + 0x50;
             abmap_draw_mes_font_default(name, x - hw, 0x3B);
         }
-        abmap_draw_value_right(func_001BE7B8(lpamng->currentPlayer) - lpamng->moveCost, pos - 0x16, 0xC6, 0);
+        abmap_draw_value_right(MsGetSaveSP(lpamng->currentPlayer) - lpamng->moveCost, pos - 0x16, 0xC6, 0);
     }
     if (pos < 0xA0) {
         u8 *name;
@@ -2879,7 +2879,7 @@ void AbmapDrawChrPanel(void)
             int hw = w / 2 - 0x52;
             abmap_draw_mes_font_default(name, x - hw, 0x3B);
         }
-        abmap_draw_value_right(func_001BE7B8(lpamng->currentPlayer) - lpamng->moveCost, pos + 0x1E9, 0xC6, 0);
+        abmap_draw_value_right(MsGetSaveSP(lpamng->currentPlayer) - lpamng->moveCost, pos + 0x1E9, 0xC6, 0);
     }
 }
 

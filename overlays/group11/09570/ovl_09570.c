@@ -33,14 +33,14 @@ void func_01B00580(W3Task *t)
 {
     D_01B00DE0 = 0;
     rcefTaskSetSeq(t, func_01B005C0);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
 void func_01B005C0(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B00608);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B00608(W3Task *t)
@@ -48,7 +48,7 @@ void func_01B00608(W3Task *t)
     int caster = D_00313CB0.caster;
 
     rcefSetChrDirTarget2(caster, D_00313CB0.targets[0], 2, 4);
-    func_001A2B80(caster, 186);
+    rcefSetMotion(caster, 186);
     rcefTaskSetSeq(t, func_01B00678);
     rcefTaskWait(t, 35);
 }
@@ -81,7 +81,7 @@ void func_01B00768(W3Task *t)
     int caster = D_00313CB0.caster;
 
     rcefSetChrDirTarget2(caster, D_00313CB0.targets[D_01B00DE0], 4, 8);
-    func_001A2B80(caster, 187);
+    rcefSetMotion(caster, 187);
     rcefTaskSetSeq(t, func_01B007E8);
     rcefTaskWait(t, 30);
 }
@@ -111,7 +111,7 @@ void func_01B008C0(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
-    func_001A2B80(caster, 188);
+    rcefSetMotion(caster, 188);
     rcefTaskSetSeq(t, func_01B00930);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -119,7 +119,7 @@ void func_01B008C0(W3Task *t)
 
 void func_01B00930(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B00960);
 }
 
@@ -142,7 +142,7 @@ void func_01B00970(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.2f;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(t, func_01B00960);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B00A20(W3Task *t)
@@ -203,7 +203,7 @@ void func_01B00C20(W3Task *t)
     rcefSetDamage(D_00313CB0.targets[t->frame[t->sp].count], 0);
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B00960);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int func_01B00CA8(int eff_id)

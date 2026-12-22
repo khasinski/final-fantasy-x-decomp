@@ -18,7 +18,7 @@
 int MsBtlReadWeapon(void);
 int MsBtlReadMonster(void);
 void Mon_LoadAll(void);
-void func_001B1598(void);
+void MsBtlReadCueDone(void);
 
 s8 func_001AF9E8(int flag) {
     s8 old = D_003172F0.f30;
@@ -26,7 +26,7 @@ s8 func_001AF9E8(int flag) {
     return old;
 }
 
-int func_001AFA00(void) {
+int MsGetAsiaMode(void) {
     return FFXGetAsiaMode();
 }
 
@@ -307,7 +307,7 @@ int MsBtlReadSetScene(void) {
         AtelEventRemoveForBattle(D_003172F0.f1984);
         Sg_SetPlayer(0);
         Sg_IdSetEffectTableIndex(1);
-        if (func_0013A278() != D_003172F0.f1984) {
+        if (AtelGetNowEventJumpMapNo() != D_003172F0.f1984) {
             next = 8;
         } else {
             next = 10;
@@ -464,7 +464,7 @@ void MsCDreadWeaponDone(CdReadRequest *req) {
         MsBtlReadWeapon();
         break;
     case 2:
-        func_001B1598();
+        MsBtlReadCueDone();
         break;
     }
 }
@@ -904,7 +904,7 @@ void MsBtlReadCueRegistChrWeapon(int id, int mask)
     }
 }
 
-void func_001B1598(void) {
+void MsBtlReadCueDone(void) {
     if (D_003172F0.f1751 != 0) {
         D_003172F0.ent[D_003172F0.f1750].fA = 2;
     }

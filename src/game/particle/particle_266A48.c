@@ -376,7 +376,7 @@ int NkzAeonGainLuck(int a, int b)
     return n;
 }
 
-int func_00266DC8(int a, int b)
+int NkzGetWeaponSellPrice(int a, int b)
 {
     int n = b / 4;
 
@@ -386,7 +386,7 @@ int func_00266DC8(int a, int b)
     return n;
 }
 
-int func_00266DE8(int a, int b)
+int NkzGetItemSellPrice(int a, int b)
 {
     int n = b / 4;
 

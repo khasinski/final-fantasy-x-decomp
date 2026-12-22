@@ -46,7 +46,7 @@ u8 *TOSkipWords(u8 *s, int n)
     return s;
 }
 
-void *func_002040E8(void)
+void *TOMessageGetBuildDateString(void)
 {
     return &g_TOMessageBuildDateString;
 }
@@ -328,7 +328,7 @@ u8 *TOGetPageEndAddress(u8 *s)
     return s;
 }
 
-void func_00204C60(int i)
+void TOSetNewPageMessage(int i)
 {
     MenuCmd *m = D_00668740[i];
 
@@ -821,7 +821,7 @@ int TOGetMessageStatus(int i)
     return D_00668740[i]->sub;
 }
 
-void func_00205D98(s32 i, s16 v)
+void TOSetMessageStatus(s32 i, s16 v)
 {
     D_00668740[i]->sub = v;
 }
@@ -834,7 +834,7 @@ int TOGetTableKind(int i)
 void func_00205DD8(void) {
 }
 
-int func_00205DE0(const char *text)
+int TOGetMessageSizePackedStub(const char *text)
 {
     return 0x640064;
 }
@@ -851,7 +851,7 @@ int TOGetTextWidthInterMode(u8 *s)
     return total;
 }
 
-int func_00205E40(int font, u8 *text)
+int TOGetMessageSizePackedFont(int font, u8 *text)
 {
     s16 size[2];
 
@@ -879,7 +879,7 @@ int TOGetMessageSizePacked(u8 *text)
     return (size[1] << 16) | size[0];
 }
 
-int func_00205F18(int font, u8 *text)
+int TOGetMessageSizePackedFont2(int font, u8 *text)
 {
     s16 size[2];
 
@@ -1355,7 +1355,7 @@ s32 MacroDic_Section(int a, int b)
     return (g_TOMacroDic[b]->w - 19)[a];
 }
 
-s32 func_00206ED8(int i)
+s32 MacroDic_SaveDicSection(int i)
 {
     return g_TOMacroDic[i]->w[11];
 }

@@ -99,7 +99,7 @@ s32 TOGetAlbhedFlg(void)
     return g_TOAlbhedFlg;
 }
 
-void *func_002023D0(void)
+void *TOMesTextGetBuildDateString(void)
 {
     return &g_TOMesTextBuildDateString;
 }
@@ -338,12 +338,12 @@ void TOInitMessageCallBack(MenuCmd *m)
     }
 }
 
-int func_00202940(MenuCmd *window)
+int _TONopMessage(MenuCmd *window)
 {
     return 0;
 }
 
-int func_00202948(MenuCmd *win)
+int _TOShiftUpMessageRestart(MenuCmd *win)
 {
     win->box.y0 -= 12;
     win->state = 1;
@@ -398,7 +398,7 @@ s32 TOTextScrollStepLang(MenuCmd *arg0) {
         if (*arg0->text == 0) {
             arg0->sub = 3;
         }
-        arg0->fn[5] = func_00202AD8;
+        arg0->fn[5] = _TOWaitMessageWaitNormal;
         arg0->fn[7] = TOTextScrollStepLang;
     }
     TOTextScrollTick(arg0);
@@ -406,23 +406,23 @@ s32 TOTextScrollStepLang(MenuCmd *arg0) {
     return 0;
 }
 
-s32 func_00202AD8(MenuCmd *m)
+s32 _TOWaitMessageWaitNormal(MenuCmd *m)
 {
-    m->fn[8] = func_00202AD8;
+    m->fn[8] = _TOWaitMessageWaitNormal;
     if (m->w12 == 1) {
-        func_00204C60(m->id);
+        TOSetNewPageMessage(m->id);
     }
     return 0;
 }
 
-s32 func_00202B18(MenuCmd *m)
+s32 _TOCloseMessageWaitNormal(MenuCmd *m)
 {
     m->state = 4;
-    m->fn[9] = func_00202B18;
+    m->fn[9] = _TOCloseMessageWaitNormal;
     return 0;
 }
 
-int func_00202B38(MenuCmd *win)
+int _TOClearMessageWaitNormal(MenuCmd *win)
 {
     win->w00 = 0;
     win->state = 0;
@@ -575,7 +575,7 @@ int _TOOpenMessageNoWaitNormal(MenuCmd *m)
 {
     m->state = 2;
     m->x90 = m->x98;
-    m->fn[5] = func_00202940;
+    m->fn[5] = _TONopMessage;
     m->fn[7] = TOTextScrollStepLang;
     return 0;
 }
@@ -671,7 +671,7 @@ s32 TOTextScrollStep(MenuCmd *m)
         if (*m->text == 0) {
             m->sub = 3;
         }
-        m->fn[5] = func_00202AD8;
+        m->fn[5] = _TOWaitMessageWaitNormal;
         m->fn[7] = TOTextScrollStep;
     }
     TOTextScrollTick(m);
@@ -785,9 +785,9 @@ int _TODrawMessageWaitNamesp(MenuCmd *win)
     return 0;
 }
 
-s32 func_002037F0(MenuCmd *m)
+s32 _TOCloseMessageWaitNamesp(MenuCmd *m)
 {
-    m->fn[9] = func_00202B18;
+    m->fn[9] = _TOCloseMessageWaitNormal;
     m->color.c[3] -= 0x10;
     m->state = 4;
     return 0;

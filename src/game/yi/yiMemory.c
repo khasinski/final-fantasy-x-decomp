@@ -41,6 +41,6 @@ void yiFree(void *h) {
     user_free(h, 0xC);
 }
 
-int func_0017DC78(s32 a, s32 b) {
-    return func_0011D718(a, b);
+int yiRealloc(s32 a, s32 b) {
+    return Sg_MemReallocTmp(a, b);
 }

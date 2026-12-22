@@ -44,15 +44,15 @@ void func_01B00490(W3Task *t)
 {
     D_01B011B0 = 0;
     rcefTaskSetSeq(t, func_01B004D8);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
     rcefReverseList();
 }
 
 void func_01B004D8(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B00588);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B00520(W3Task *t)
@@ -66,7 +66,7 @@ void func_01B00588(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
-    func_001A2B80(caster, 0xC0);
+    rcefSetMotion(caster, 0xC0);
     rcefTaskSetSeq(t, func_01B005F8);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -74,7 +74,7 @@ void func_01B00588(W3Task *t)
 
 void func_01B005F8(W3Task *t)
 {
-    func_001A2B80(g_RcefMainCaster, 0xC1);
+    rcefSetMotion(g_RcefMainCaster, 0xC1);
     rcefTaskSetSeqCont(t, func_01B00638);
 }
 
@@ -98,7 +98,7 @@ void func_01B006B0(W3Task *t)
         rcefTaskSetSeq(t, func_01B00638);
         rcefTaskWait(t, delay);
     } else {
-        func_001A2B80(caster, 0xC2);
+        rcefSetMotion(caster, 0xC2);
         rcefSetChrDirTarget(caster, 2, 4);
         rcefTaskSetSeq(t, func_01B00790);
         rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
@@ -108,7 +108,7 @@ void func_01B006B0(W3Task *t)
 
 void func_01B00790(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B007C0);
 }
 
@@ -137,7 +137,7 @@ void func_01B007D0(W3Task *t)
     o->scale[2] = 0.55f;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(t, func_01B007C0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B00898(W3Task *t)
@@ -336,7 +336,7 @@ void func_01B00F90(W3Task *t)
     o->scale[2] = 0.3f;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
     rcefTaskSetSeq(t, func_01B007C0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int func_01B01078(int eff_id)

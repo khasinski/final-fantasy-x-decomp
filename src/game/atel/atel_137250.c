@@ -68,7 +68,7 @@ int Native_c02a_OutputEncountStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     if (TkIsDebug() != 0) {
-        CALL_func_00124618(v);
+        CALL_TkSetOutputEncount(v);
         if (TkIsDebug() != 0) {
             if (v != 0) {
                 func_2059B48();
@@ -134,7 +134,7 @@ int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_c037_ChangeMacroText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
-    u16 *t = func_00208448();
+    u16 *t = TOGetChangeMacroTablePtr();
     int i = v * 2;
 
     if (AtelGetSaveConfigHiragana() != 0) {
@@ -204,7 +204,7 @@ int Native_c03f_SetSoundMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return m;
 }
 
-int func_001379A8(void) {
+int Native_c040_GetSoundMode(void) {
     return SndGetSoundMode();
 }
 

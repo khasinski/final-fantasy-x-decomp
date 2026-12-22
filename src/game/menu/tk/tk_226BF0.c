@@ -120,7 +120,7 @@ void TkMn2DrawCommonPlateR(FlagRec *a)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226FC0(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->x08, r->x0C); }
+void TkMn2DrawRectPlate(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2], r->rect[3], r->x08, r->x0C); }
 
 void TkMn2DrawCommonWindow(FlagRec *a)
 {

@@ -8,7 +8,7 @@
 #include "ffx/chr_gs_packet.h"
 
 int Native_00b2_SgEnableTkAnti(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0011FD00(AtelPopStackInteger(a, ctx) != 0);
+    return Sg_SetTkAntiEnable(AtelPopStackInteger(a, ctx) != 0);
 }
 
 int Native_00b3_SetTkAntiX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -60,9 +60,9 @@ int Native_00b8_GetTkAntiB(void) {
 }
 
 int Native_00b9_SgTkAntiEnabled(void) {
-    int v = func_0011FD00(0);
+    int v = Sg_SetTkAntiEnable(0);
 
-    func_0011FD00(v);
+    Sg_SetTkAntiEnable(v);
     return v;
 }
 

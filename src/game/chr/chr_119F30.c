@@ -73,8 +73,8 @@ extern s32 g_SgSymCount;
 extern Rec16_119F30 *g_SgSymTable;
 extern char *g_SgSymStrings;
 
-void *func_0011D598(s32);
-void func_0011D5E8(void *h);
+void *SgMalloc(s32);
+void SgFree(void *h);
 void func_002EF340(void *, s32, s32, int (*)(R0Sort *, R0Sort *));
 
 void Sg_LoadElfSymbols(char *filename)
@@ -93,8 +93,8 @@ void Sg_LoadElfSymbols(char *filename)
     eh = &ehdr;
     func_002EF240(g_SgAnalyzeElfFmt, filename);
     Sg_PcReadL(filename, eh, 0, sizeof(Elf32Ehdr_119F30));
-    phdr = func_0011D598(eh->e_phentsize * eh->e_phnum);
-    shdr = func_0011D598(eh->e_shentsize * eh->e_shnum);
+    phdr = SgMalloc(eh->e_phentsize * eh->e_phnum);
+    shdr = SgMalloc(eh->e_shentsize * eh->e_shnum);
     Sg_PcReadL(filename, phdr, eh->e_phoff, eh->e_phentsize * eh->e_phnum);
     Sg_PcReadL(filename, shdr, eh->e_shoff, eh->e_shentsize * eh->e_shnum);
 
@@ -170,8 +170,8 @@ void Sg_LoadElfSymbols(char *filename)
         }
     }
 
-    func_0011D5E8(shdr);
-    func_0011D5E8(phdr);
+    SgFree(shdr);
+    SgFree(phdr);
 }
 
 char *Sg_GetFuncName(u32 a)

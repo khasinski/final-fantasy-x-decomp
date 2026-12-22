@@ -55,7 +55,7 @@ int func_01B007A0(void)
     func_01B010B8(D_01B022D0, D_01B00490);
     Ch_SetCalcNorm(D_01B00494, 0);
     Ch_PLightSetEnable(D_01B00494, 0);
-    func_0010D720();
+    Sg_PLightDispose();
     return 1;
 }
 

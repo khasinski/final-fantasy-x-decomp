@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 
 extern s32 func_01B030D8(s32);
-extern s32 func_001E4E08(unsigned char);
+extern s32 MsEffectChrMotionSync(unsigned char);
 
 void func_01B02EC0(EffectScript *command) {
     s32 n;
@@ -16,7 +16,7 @@ void func_01B02EC0(EffectScript *command) {
     self = func_01B030D8(-1);
     for (i = 0; i < n; i++) {
         u8 c = list[i];
-        if (c != self && func_001E4E08(c) != 0) {
+        if (c != self && MsEffectChrMotionSync(c) != 0) {
             done = 0;
         }
     }

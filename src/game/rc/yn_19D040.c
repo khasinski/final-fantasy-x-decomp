@@ -6,7 +6,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-int func_0019D040(int a)
+int Yn_PSimGetHandle_Inner(int a)
 {
     return rcbgFpGetWork(a + 0x5B, 6, 2)->w00;
 }
@@ -18,7 +18,7 @@ int func_0019D068(void)
 
 int Yn_PSimGetHandle(int a)
 {
-    return func_0019D040(a);
+    return Yn_PSimGetHandle_Inner(a);
 }
 
 void Yn_PSimSetPos(void *p, int a, float *v)
@@ -108,7 +108,7 @@ void Yn_SeaSetUvSpd(float x, float y)
     }
 }
 
-float *func_0019D230(void)
+float *Yn_SeaGetUvSpd(void)
 {
     W3Obj *obj;
 

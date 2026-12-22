@@ -48,7 +48,7 @@ void func_01B10250(Arg0250 *a0)
     it = s2->items;
     for (i = 0; i < s2->count; i++, it++) {
         void *m[4];
-        int r = func_001ACEA0();
+        int r = MsRnd();
         float f;
 
         m[0] = it;

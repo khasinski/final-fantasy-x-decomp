@@ -177,7 +177,7 @@ int Native_5022_ChrSetMotionSeqLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r1 == 0) {
         return 0;
     }
-    func_00105750(r1, r2);
+    Ch_MotionSetSeqLevel(r1, r2);
     return 0;
 }
 

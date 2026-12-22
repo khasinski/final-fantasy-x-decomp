@@ -4,7 +4,7 @@
 #include "ffx/atel_chr_cmd.h"
 #include "ffx/atel_actor_table.h"
 
-char *func_001365D0(void) {
+char *AtelGetBuildDateStringB(void) {
     return g_AtelBuildDateStringB;
 }
 
@@ -80,7 +80,7 @@ int Native_c005_CaptureEnableKariOn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_00136850(void) {
+int Native_c006_CaptureEnableKariOff(void) {
     if (TkIsDebug()) {
         Sg_CaptureEnable_KariOff();
     }
@@ -331,9 +331,9 @@ void Native_c024_BtlEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     AtelPopStackInteger(a, ctx);
     v = AtelPopStackInteger(a, ctx);
-    AtelEventSetUpForBattle(func_0013A278());
-    AtelEventRemoveForBattle(func_0013A278());
-    AtelBattleEndCallback(1, v, func_0013A278(), 0);
+    AtelEventSetUpForBattle(AtelGetNowEventJumpMapNo());
+    AtelEventRemoveForBattle(AtelGetNowEventJumpMapNo());
+    AtelBattleEndCallback(1, v, AtelGetNowEventJumpMapNo(), 0);
 }
 
 int Native_c024_BtlEnd_Poll(void) {

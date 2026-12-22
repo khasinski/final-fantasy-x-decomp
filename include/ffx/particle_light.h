@@ -22,7 +22,7 @@ extern s16 g_TkMenuAbilityCursorRow[];
 extern s16 g_TkMenuAbilityCursorColumn[];
 extern s16 g_TkMenuAbilityTopRow[];
 int TkMenuGetPlayerListMax(void);
-int func_002429D0(void);
+int TkMenuGetPlayerSwitchEnabled(void);
 void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 int MenuAbility_RefreshList(int idx);
@@ -46,7 +46,7 @@ void TkMenuItemCloseWindow(void);
 #define GS_REG_SCISSOR_1 0x40
 #endif
 void abmap_draw_window_frame(int x0, int y0, int x1, int y1);
-void func_00257048(s64 val, s64 reg);
+void abmap_packet_add_gs_reg(s64 val, s64 reg);
 void AbmapDrawScrollBar(s16 x, s16 y, s16 h, int pos, int count, int view);
 void AbmapDrawPadArrow(AbmMenuWindow *w, int top, int ofs);
 
@@ -83,7 +83,7 @@ void MsCameraGetPosNow(int i, float *out);
 void MsEffectCameraSet(float *a, float *b, float x, float y);
 void MsEffectCameraReset(void);
 void opus_camera_limit(OpusPool *pool);
-int func_001A6828(int h);
+int MsCameraIsCurrentID(int h);
 
 /* ---- abmap_state_cursor_mode ---- */
 typedef int (*EntFilterFn)(WorkEnt *);
@@ -102,7 +102,7 @@ extern char g_AbmapMenuPrimOverErrMsg[];
 
 /* ---- pppSRandFV ---- */
 float pppSRandFV_Draw(u8 range);
-float func_0026FA88(float a, float b);
+float pppSRandFV_ScaleDelta(float a, float b);
 
 /* ---- KeVecAddRandom ---- */
 float op_random(float range);
@@ -150,31 +150,31 @@ void pppScaleLoopRestart(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v
 
 /* ---- pppSRandUpFV ---- */
 float pppSRandUpFV_Draw(u8 range);
-float func_0026FBF8(float a, float b);
+float pppSRandUpFV_ScaleDelta(float a, float b);
 
 /* ---- pppSRandDownFV ---- */
 float pppSRandDownFV_Draw(u8 range);
-float func_0026FD70(float a, float b);
+float pppSRandDownFV_Scale(float a, float b);
 
 /* ---- pppSRandCV ---- */
 float pppSRandCV_Draw(u8 range);
-s8 func_0026FEE8(s8 a, float s);
+s8 pppSRandCV_ScaleMinusSelf(s8 a, float s);
 
 /* ---- pppSRandDownCV ---- */
 float pppSRandDownCV_Draw(u8 range);
-s8 func_00270220(s8 a, float s);
+s8 pppSRandDownCV_Scale(s8 a, float s);
 
 /* ---- pppSRandHCV ---- */
 float pppSRandHCV_Draw(u8 range);
-s8 func_002703C0(s16 a, float s);
+s8 pppSRandHCV_ScaleMinusSelf(s16 a, float s);
 
 /* ---- pppSRandUpHCV ---- */
 float pppSRandUpHCV_Draw(u8 range);
-s8 func_00270558(s16 a, float s);
+s8 pppSRandUpHCV_Scale(s16 a, float s);
 
 /* ---- pppSRandDownHCV ---- */
 float pppSRandDownHCV_Draw(u8 range);
-s8 func_002706F8(s16 a, float s);
+s8 pppSRandDownHCV_Scale(s16 a, float s);
 
 /* ---- ppp_mdl_rev_random_flags ---- */
 /* DEBT(ORDER): an explicit five-bit shift preserves the table load
@@ -339,7 +339,7 @@ typedef struct ParticleShapeKey {
 
 /* ---- pppSRandUpCV ---- */
 float pppSRandUpCV_Draw(u8 range);
-s8 func_00270080(s8 a, float s);
+s8 pppSRandUpCV_Scale(s8 a, float s);
 
 void pppPartCall10(T6_ColMgr *grp);
 void pppPartCall14(T6_ColMgr *grp);

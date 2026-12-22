@@ -23,7 +23,7 @@ void func_01B074D0(Ctx74D0 *a0) {
 
     switch (*(u32 *)(s + 0x20)) {
         case 0:
-            *(s32 *)(s + 0x18) = (func_001ACEA0() % 20) + 40;
+            *(s32 *)(s + 0x18) = (MsRnd() % 20) + 40;
             (*(u32 *)(s + 0x20))++;
             /* fallthrough */
         case 1:

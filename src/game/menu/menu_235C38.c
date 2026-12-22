@@ -134,7 +134,7 @@ void TkMenuDrawAskYesNoWindow(Task *o)
     TkMenuDrawScissorClear();
 }
 
-int func_00235F48(Task *window) { return 1; }
+int TkMenuAskYesNoWindowCanClose(Task *window) { return 1; }
 
 void TkMenuDrawAskYesNoWindow();
 Task *TkMenuOpenAskYesNoWindowMain(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
@@ -144,7 +144,7 @@ Task *TkMenuOpenAskYesNoWindowMain(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     g_TkMenuAskYesNoWindow = temp_2;
     temp_2->update = TkMenuCtrlAskYesNoWindow;
     temp_2->draw = TkMenuDrawAskYesNoWindow;
-    temp_2->canClose = func_00235F48;
+    temp_2->canClose = TkMenuAskYesNoWindowCanClose;
     temp_2->onRegister = 0;
     temp_2->control.step = 0;
     temp_2->itemCount = 2;

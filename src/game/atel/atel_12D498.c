@@ -48,7 +48,7 @@ int Native_00e9_SetHyoukaMenuEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_0012D660(void) {
+int Native_00ea_GetHyoukaMenuEnable(void) {
     return AtelGetCurCtrlWork()->flags.b.b12;
 }
 
@@ -77,7 +77,7 @@ int Native_00ed_GetBoundPcId(Actor *a) {
     return a->boundPcId;
 }
 
-int func_0012D718(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00ee_WorkerIsUserControlled(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return AtelGetBasicWork(AtelPopStackInteger(a, ctx))->flags34.b.b5;
 }
 

@@ -47,7 +47,7 @@ void MsEffectChrMotionIn(u8 id)
     }
 }
 
-int func_001E4E08(u8 id) {
+int MsEffectChrMotionSync(u8 id) {
     return MsGetChr(id)->fF2 != 0;
 }
 
@@ -69,7 +69,7 @@ int MsEffectChrGetLoveLoveMax(void) {
     return best_id;
 }
 
-int func_001E4F20(int *out)
+int MsGetEffectMemory(int *out)
 {
     if (out != 0) {
         *out = D_003172F0.ent[0].w4;
@@ -77,7 +77,7 @@ int func_001E4F20(int *out)
     return (s32)D_003172F0.ent[0].handle;
 }
 
-int func_001E4F40(int unused)
+int MsGetBtlGilAmount(int unused)
 {
     return g_BtlGilAmount;
 }
@@ -588,7 +588,7 @@ void MsStoneMove(int a, BtlChr *c)
     MsSetMotion(a, 0x4F, 1, 0, 1, 0, 0);
 }
 
-int func_001E6148(int *p)
+int MsGetNativePollResult(int *p)
 {
     if (*p != 0) {
         return 1;
@@ -831,7 +831,7 @@ int Native_703c_btlOff(Actor *a, int *out, ScriptCtx *ctx) {
 }
 
 int Native_703c_btlOff_Poll(int a, int *b) {
-    return func_001E6148(b);
+    return MsGetNativePollResult(b);
 }
 
 int Native_7097_btlOff2(Actor *a, int *out, ScriptCtx *ctx) {
@@ -848,7 +848,7 @@ int Native_7097_btlOff2(Actor *a, int *out, ScriptCtx *ctx) {
 }
 
 int Native_7097_btlOff2_Poll(int a, int *b) {
-    return func_001E6148(b);
+    return MsGetNativePollResult(b);
 }
 
 int Native_703d_btlOn(void)
@@ -929,7 +929,7 @@ int Native_703f_camReq(Actor *a, int *out, ScriptCtx *ctx) {
 }
 
 int Native_703f_camReq_Poll(int a, int *b) {
-    return func_001E6148(b);
+    return MsGetNativePollResult(b);
 }
 
 int Clamp0To6(int v) {
@@ -1092,12 +1092,12 @@ int Native_7056_btlSetSpecialBattle(Actor *ctx, AtelOpState *unused, ScriptCtx *
 }
 
 int Native_7070_btlStatusOn(void) {
-    func_002156C0(1);
+    TOBtlSetStatusWinDisp(1);
     return 0;
 }
 
 int Native_7071_btlStatusOff(void) {
-    func_002156C0(0);
+    TOBtlSetStatusWinDisp(0);
     return 0;
 }
 

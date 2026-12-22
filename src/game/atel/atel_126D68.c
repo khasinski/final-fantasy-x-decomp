@@ -278,24 +278,14 @@ Chr *Native_0009_ChrGetHandle(Actor *a)
     return AtelGetCharHandle(a);
 }
 
-typedef union ChrContactWord {
-    float value;
-    u8 bytes[4];
-    u16 halves[2];
-} ChrContactWord;
-
-u8 func_001275E0(Chr *chr)
+u8 Native_000a_GetBindingType(Actor *a)
 {
-    ChrContactWord z;
-    z.value = chr->triangle[1][2];
-    return z.bytes[2];
+    return a->bindingType;
 }
 
-u16 func_001275E8(Chr *chr)
+u16 Native_000b_GetBindingId(Actor *a)
 {
-    ChrContactWord z;
-    z.value = chr->triangle[1][2];
-    return z.halves[0];
+    return a->bindingId;
 }
 
 int Native_0076_GetOwnWorkerType(Actor *a)

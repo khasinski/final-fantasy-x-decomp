@@ -612,7 +612,7 @@ void Ch_AnimCopy2(Chr *chr)
     }
 }
 
-s8 func_00112EE8(void)
+s8 Ch_SysGetKeepSpeed(void)
 {
     return Sg_GetKeepFps();
 }

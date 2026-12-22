@@ -2,7 +2,7 @@
 #include "externs.h"
 
 /* F14 (docs/overlay-families.tsv): effect target-list setup, linked into 116 containers.
- * The TU starts with func_01B02898 (a switch on func_001B4E18(id) - 4209 with a 28-entry
+ * The TU starts with func_01B02898 (a switch on MsGetChrModelID(id) - 4209 with a 28-entry
  * .rodata jump table at D_01B0CC20, else MsGetChrFly(id) != 0); it is left out of this unit
  * because verify_overlays.py links .text only and discards .rodata, so the jump-table
  * reference cannot be relocated. This unit starts at the second function. */

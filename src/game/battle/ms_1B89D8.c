@@ -474,7 +474,7 @@ void MsSetCommandUse(int id, int cmd, int on)
     }
 }
 
-int func_001B97B0(s16 *bits, int n) {
+int MsCheckIdBit(s16 *bits, int n) {
     int mask;
     n &= 0xFFF;
     mask = 1 << (n & 15);

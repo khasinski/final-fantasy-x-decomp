@@ -22,7 +22,7 @@ void TOBtlSetTargetCallback(BattleMenuWindow *o)
 {
     o->open = TOOpenBtlWinTarget;
     o->update = TOWaitBtlWinTarget;
-    o->close = func_00212EF8;
+    o->close = TOCloseBtlWinTarget;
     o->initialize = 0;
     o->render = TODrawWaitBtlWinTarget;
 }
@@ -91,9 +91,9 @@ void TOBtlSetCallback(BattleMenuWindow *o)
         break;
     case 10:
         o->initialize = TOInitBtlWinChange;
-        o->open = func_002142E8;
+        o->open = TOOpenBtlWinChange;
         o->update = TOWaitBtlWinChange;
-        o->close = func_00214310;
+        o->close = TOCloseBtlWinChange;
         o->render = TODrawWaitBtlWinChange;
         break;
     case 20:
@@ -132,10 +132,10 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o);
 void _TOBtlAddCursorQueue(int a, s16 x, s16 y) __asm__("TOBtlAddCursorQueue");
 void _TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1) __asm__("TODrawBoxXYWHC2");
 void _TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int top) __asm__("TOMkpScrollBar");
-void _func_00207F60(int a, int b, int c, u8 d) __asm__("func_00207F60");
+void _TODrawPlainTextStyle(int a, int b, int c, u8 d) __asm__("TODrawPlainTextStyle");
 void _TOMkpBaseMesFontPlain(void *a, int b, int c) __asm__("TOMkpBaseMesFontPlain");
 void _TOMkpValueFontLClutRightType(int a, int b, int c, int d, int e) __asm__("TOMkpValueFontLClutRightType");
-void _func_001F3068(int x, int y, int icon) __asm__("func_001F3068");
+void _TOMkpMenuIcon(int x, int y, int icon) __asm__("TOMkpMenuIcon");
 void _TOMkpMesValueType(int digits, int val, int x, int y, int color) __asm__("TOMkpMesValueType");
 void _TOMkpBaseMesFont(void *text, int x, int y, int color) __asm__("TOMkpBaseMesFont");
 void _MsSetUseItem(int a) __asm__("MsSetUseItem");
@@ -371,7 +371,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *o)
         _TOGetMessageWH(-1, text2, &w, &h, 0, 0);
         x = o->area[0] + (o->colWidth - w) / 2 + (i % o->cols) * (o->colWidth + 16);
         y = o->area[1] + ((i - o->top) / o->cols) * 20;
-        _func_00207F60((int)text2, x, y, color);
+        _TODrawPlainTextStyle((int)text2, x, y, color);
         if (i == o->cursor) {
             curX = x;
         }
@@ -479,7 +479,7 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
             _w_g_TOBtlTargetSelectedMask = bit;
             g_TOBtlPendingCommand.actions[0].targets = bit;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            func_00215360(_h_g_TOBtlActiveChrIdx);
+            TOClearBtlActiveChr(_h_g_TOBtlActiveChrIdx);
             _TOBtlCloseHelpWin();
             _TOSeqInitAllScene(2);
             _h_g_TOBtlActiveChrIdx = 0xFF;
@@ -648,7 +648,7 @@ void _TOBtlGetRightPad(BattleMenuWindow *o)
             _w_g_TOBtlTargetSelectedMask = bit;
             g_TOBtlPendingCommand.actions[0].targets = bit;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            func_00215360(_h_g_TOBtlActiveChrIdx);
+            TOClearBtlActiveChr(_h_g_TOBtlActiveChrIdx);
             _TOBtlCloseHelpWin();
             _TOSeqInitAllScene(2);
             _h_g_TOBtlActiveChrIdx = 0xFF;
@@ -854,7 +854,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o)
 
             switch (f >> 8) {
             case 1:
-                _func_001F3068(x, y, com->icon);
+                _TOMkpMenuIcon(x, y, com->icon);
                 x += 20;
                 break;
             case 2:
@@ -889,9 +889,9 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o)
                 break;
             case 7:
                 w = MsGetSaveWeapon(o->items[i], &text.address);
-                _func_001F3068(x, y, w->owner * 2 + w->kind + 1);
+                _TOMkpMenuIcon(x, y, w->owner * 2 + w->kind + 1);
                 if (w->owner == w->equippedBy) {
-                    _func_001F3068(x, y, 0x31);
+                    _TOMkpMenuIcon(x, y, 0x31);
                 }
                 x += 20;
                 break;

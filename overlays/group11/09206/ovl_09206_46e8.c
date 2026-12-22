@@ -45,7 +45,7 @@ void func_01B046E8(void)
     s1->mesh.rotation.vectors.overlay[1] = 0.62831855f;
     Sg_SetFocus(0, 0x50000);
     Sg_SetFocus(1, 0x50000);
-    if (func_001ACEA0() & 1) {
+    if (MsRnd() & 1) {
         copy_vec(v1, s3);
         v1[1] = wrap_val(v1[1] - 1.0995574f);
         func_01B06D50(-1, s1->transforms[1].r, v1);

@@ -27,7 +27,7 @@ int TOWaitBtlWinTarget(BattleMenuWindow *work)
     return 0;
 }
 
-int func_00212EF8(BattleMenuWindow *window)
+int TOCloseBtlWinTarget(BattleMenuWindow *window)
 {
     return 1;
 }
@@ -523,12 +523,12 @@ int TOInitBtlWinChange(BattleMenuWindow *o)
 int TOBtlCloseComWinChange(BattleMenuWindow *o)
 {
     TOSeqInitScene(2);
-    o->render = func_00214428;
-    o->f7C = func_00214310;
+    o->render = TODrawCloseBtlWinChangeNop;
+    o->f7C = TOCloseBtlWinChange;
     return 0;
 }
 
-int func_002142E8(BattleMenuWindow *window)
+int TOOpenBtlWinChange(BattleMenuWindow *window)
 {
     return 1;
 }
@@ -539,7 +539,7 @@ int TOWaitBtlWinChange(BattleMenuWindow *work)
     return 1;
 }
 
-int func_00214310(BattleMenuWindow *window)
+int TOCloseBtlWinChange(BattleMenuWindow *window)
 {
     return 1;
 }
@@ -561,7 +561,7 @@ int TODrawWaitBtlWinChange(BattleMenuWindow *o)
     return 0;
 }
 
-int func_00214428(BattleMenuWindow *window)
+int TODrawCloseBtlWinChangeNop(BattleMenuWindow *window)
 {
     return 0;
 }

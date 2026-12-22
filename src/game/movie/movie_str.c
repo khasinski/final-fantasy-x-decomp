@@ -197,7 +197,7 @@ void MovieViewer_AllocBuffers(void)
     }
 }
 
-void func_0015CAE0(void) {
+void MovieViewer_PlayLoopTask(void) {
     func_00171530(D_0030DDF0 + 0x80, 0x10000, MovieViewer_PlayLoop, 0);
 }
 
@@ -253,10 +253,10 @@ extern MovieMainWork *_movm_D_0030DDF0 __asm__("D_0030DDF0");
 extern char g_MovieAssertEndAdrsMagic[];
 extern char _movm_g_MovieAssertEndAdrsMagic[] __asm__("g_MovieAssertEndAdrsMagic");
 void MovieSetDolbyFromSaveOption(void);
-void func_00159640(int);
+void MovieSetDispMode(int);
 void MovieViewer_Start(int, int);
-void func_002D5F58(int);
-int func_002D64E0(int);
+void SndSetStraightStreamDigitalMode(int);
+int SndReportStandbyStatus(int);
 void null_ac3_data_ten(int frames, S58FE54 *s0);
 void MovieViewer_ClutUpload(void);
 void rcuiSceneInit(void);
@@ -302,8 +302,8 @@ void MovieViewer_PlayLoop(void)
         while (_movm_D_0030DDF0->a10100[_movm_D_0030DDF0->w50708] != 0) {
             _movm_D_0030DDF0->w50708++;
         }
-        func_002D5F58(_movm_D_0030DDF0->w50714 == 0);
-        while (func_002D64E0(0) != 0) {
+        SndSetStraightStreamDigitalMode(_movm_D_0030DDF0->w50714 == 0);
+        while (SndReportStandbyStatus(0) != 0) {
             movie_wait();
         }
         if (({ s32 _x = _movm_D_0030DDF0->w50714;  _x; }) != 0) {
@@ -342,7 +342,7 @@ void MovieViewer_PlayLoop(void)
         if (_movm_D_0030DDF0->w5051C == 0x200 && _movm_D_0030DDF0->w50520 == 0x1A0 && (_movm_D_0030DDF0->w505C0 & 0x10000) == 0) {
             _movm_D_0030DDF0->b50760 = _movm_D_0030DDF0->b5075F = 6;
         }
-        func_00159640(_movm_D_0030DDF0->b5075F);
+        MovieSetDispMode(_movm_D_0030DDF0->b5075F);
         ((void (*)(int, int))Sg_SetDispMode)(_movm_D_0030DDF0->b5075F, 0);
         if (_movm_D_0030DDF0->b5075F != 0) {
             _movm_D_0030DDF0->w50754 = 5;
@@ -510,7 +510,7 @@ void MovieViewer_PlayLoop(void)
         movie_err(_movm_g_MovieAssertEndAdrsMagic, (char *)g_MovieStrSrcFileName, 0x2DF);
     }
     ((void (*)(int, int))Sg_SetDispMode)(0, 0);
-    func_00159640(0);
+    MovieSetDispMode(0);
     MovieEndMessageAndCamera();
     __asm__("" : : : "$17", "$18");
     _movm_D_0030DDF0->w505C0 |= 0x8000;
@@ -530,9 +530,9 @@ void MovieFrameWait(int a) {
 
 void func_206C630(int fd);
 int CdOpenCheck_sub(int a);
-void func_002D5F58(int a);
+void SndSetStraightStreamDigitalMode(int a);
 void TkSndUpdate2(void);
-int func_002D64E0(int a);
+int SndReportStandbyStatus(int a);
 
 void mpegstrendsub(S58FE54 *s, int a)
 {
@@ -574,12 +574,12 @@ void mpegstrendsub(S58FE54 *s, int a)
         s->w50544 = -1;
     }
     if (s->w50714 != 0) {
-        func_002D5F58(1);
+        SndSetStraightStreamDigitalMode(1);
         while (1) {
             if (a == 0) {
                 TkSndUpdate2();
             }
-            if (func_002D64E0(0) == 0) {
+            if (SndReportStandbyStatus(0) == 0) {
                 break;
             }
             MovieFrameWait(a);
@@ -643,7 +643,7 @@ void MovieViewer_PictureSetup(void)
     if (_mov2_D_0030DDF0->b5075F != _mov2_D_0030DDF0->b50760) {
         _mov2_D_0030DDF0->b50760 = _mov2_D_0030DDF0->b5075F;
         ((void (*)(int, int))Sg_SetDispMode)(_mov2_D_0030DDF0->b5075F, 0); /* DEBT(TYPE): movie calls clear a1 */
-        func_00159640(_mov2_D_0030DDF0->b5075F);
+        MovieSetDispMode(_mov2_D_0030DDF0->b5075F);
         TOMovieMessageEnd();
         TOInitMovieMessage(_mov2_D_0030DDF0->w5051C, _mov2_D_0030DDF0->w50520);
         MovieViewer_AllocBuffers();
@@ -767,13 +767,13 @@ void print_sound_debug_info(void)
     int *p = (int *)(D_0030DDF0 + 0x50730);
 
     func_002F0008(buf, g_MovieDbgFmtEe, p[0], p[1]);
-    func_001609A8(0x20, 0x66, buf);
+    MovieDebug_PrintStub(0x20, 0x66, buf);
     func_002F0008(buf, g_MovieDbgFmtIop, p[3], p[2]);
-    func_001609A8(0x20, 0x76, buf);
+    MovieDebug_PrintStub(0x20, 0x76, buf);
     func_002F0008(buf, g_MovieDbgFmtPcm, p[4]);
-    func_001609A8(0x20, 0x86, buf);
+    MovieDebug_PrintStub(0x20, 0x86, buf);
     func_002F0008(buf, g_MovieDbgFmtVol, p[5]);
-    func_001609A8(0x20, 0x96, buf);
+    MovieDebug_PrintStub(0x20, 0x96, buf);
 }
 
 void movie_csc(void)
@@ -783,10 +783,10 @@ void movie_csc(void)
     int v;
 
     func_002F0008(buf, g_MovieDbgFmtFrame, *(int *)(p + 0x50528), *(int *)(p + 0x50708));
-    func_001609A8(0x20, 0x20, buf);
-    v = ((int (*)(int))func_0011AC68)(0);
+    MovieDebug_PrintStub(0x20, 0x20, buf);
+    v = ((int (*)(int))Sg_GetFukaTotal)(0);
     func_002F0008(buf, g_MovieDbgFmtFuka, v);
-    func_001609A8(0x20, 0x36, buf);
+    MovieDebug_PrintStub(0x20, 0x36, buf);
 }
 
 void MovieViewer_FrameOut(void);
@@ -802,7 +802,7 @@ void MovieViewer_FrameOutWithMessage(void)
         }
     }
     *(volatile int *)0x10002010 = 0x40000000; /* volatile: IPU_CTRL (HW MMIO) */
-    func_00157808();
+    MovieSetFrameOutFlag();
     func_00171530(g_MovieDecodeWork->decoderStack, sizeof(g_MovieDecodeWork->decoderStack), MovieViewer_FrameOut, 0);
     if (TODebugGetPadPrintFlag() != 0) {
         movie_csc();
@@ -1831,11 +1831,11 @@ void MovieMemReadAndDecodeTask(MovieWork *work)
     MovieMemDecodeLoop(work, work->buffer);
 }
 
-void func_0015FCA8(MovieWork *work) {
+void MovieMemDecodeTask(MovieWork *work) {
     MovieMemDecodeLoop(work, work->buffer);
 }
 
-void func_0015FCB8(int a)
+void IpuToDmaStartChain(int a)
 {
     *(volatile int *)0x1000B430 = a; /* volatile: DMA D4_TADR (toIPU) (HW MMIO) */
     *(volatile int *)0x1000B420 = 0; /* volatile: DMA D4_QWC (toIPU) (HW MMIO) */
@@ -1900,7 +1900,7 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
         sceIpuSync(0, 0);
         *(volatile u32 *)0x10002000 = 0; /* volatile: IPU_CMD (HW MMIO) */
         sceIpuSync(0, 0);
-        func_0015FCB8((int)arg->inputTags);
+        IpuToDmaStartChain((int)arg->inputTags);
         *(u32 *)0x10002010 = ipu_ctrl | 0x1200000;
         frame = 0;
         if (p->frames != 0) {
@@ -1958,7 +1958,7 @@ void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr)
     }
 }
 
-void func_001600B8(void) {
+void MovieInitIpuAndHardware(void) {
     func_002DA610(0, 0);
     sceIpuInit();
     movieHardWareInit();
@@ -2004,7 +2004,7 @@ void chr_movie_decode_loop(ChrMovieBuf *arg)
         sceIpuSync(0, 0);
         *(volatile u32 *)0x10002000 = 0; /* volatile: IPU_CMD (HW MMIO) */
         sceIpuSync(0, 0);
-        func_0015FCB8((int)arg->state.inputTags);
+        IpuToDmaStartChain((int)arg->state.inputTags);
         *(u32 *)0x10002010 = ipu_ctrl | 0x1200000;
         frame = 0;
         if (p->frames != 0) {

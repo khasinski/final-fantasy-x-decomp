@@ -28,12 +28,12 @@ void *Sg_GetSpadPtr(void)
     return (void *)(g_SgMfifoSide ? 0x70002000 : 0x70000000);
 }
 
-void *func_0010DEE0(void)
+void *Sg_GetSpadPtrOther(void)
 {
     return (void *)(g_SgMfifoSide ? 0x70000000 : 0x70002000);
 }
 
-void *func_0010DF00(void)
+void *Sg_GetSpadPtr_thunk(void)
 {
     return Sg_GetSpadPtr();
 }
@@ -55,7 +55,7 @@ void Sg_MFIFOReset(void)
     Sg_MFIFOInitState(0x800000);
 }
 
-s32 func_0010DFF8(s32 a)
+s32 Sg_GetSpadQwc(s32 a)
 {
     return (a - (g_SgMfifoSide ? 0x70002000 : 0x70000000)) >> 4;
 }
@@ -123,12 +123,12 @@ void *SendSpadToMFIFO(void *addr)
     }
 }
 
-void *func_0010E260(void)
+void *Sg_MFIFOGetSpadPtr(void)
 {
     return Sg_GetSpadPtr();
 }
 
-void *func_0010E280(void *addr)
+void *Sg_MFIFOSendOrGetSpadPtr(void *addr)
 {
     if (addr) {
         return SendSpadToMFIFO(addr);
@@ -238,11 +238,11 @@ void Ch_EffectPacketCreateMain(ChrEnt *arg)
         if (prev[2] != sub->texture) {
             prev[2] = sub->texture;
             prev_mode = -1;
-            func_00113938(sub->texture);
+            Ch_EffectPacketStoreTEX(sub->texture);
         }
         if (prev[0] != sub->flags) {
             prev[0] = sub->flags;
-            func_00113968(sub->flags);
+            Ch_EffectPacketStoreTexAttr(sub->flags);
             cur_mode = (sub->flags >> 2) & 1;
         }
         if (prev_mode != cur_mode) {

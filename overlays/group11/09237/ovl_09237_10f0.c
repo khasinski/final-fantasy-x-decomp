@@ -25,7 +25,7 @@ void func_01B011A0(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
-    func_001A2B80(caster, 0x7A);
+    rcefSetMotion(caster, 0x7A);
     rcefTaskSetSeq(t, func_01B01210);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;

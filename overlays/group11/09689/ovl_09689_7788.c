@@ -102,7 +102,7 @@ loop:
                 pa->frame = 0;
                 p = (u8 *)st + idx * 16;
                 r = frnd() - 0.99f;
-                *(s16 *)(fbase + off4) = func_001ACEA0();
+                *(s16 *)(fbase + off4) = MsRnd();
                 vec[0] = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
                 vec[1] = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
                 vec[2] = 0.0f;

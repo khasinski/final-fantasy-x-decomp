@@ -36,7 +36,7 @@ extern s32 D_003038E8;
 extern char g_SgMemCheckMcbAssertName[], g_SgMemMcbBrokenFmt[];
 void yiAssert(int a, char *b, char *c, ...); /* DEBT(TYPE): some callers pass a 4th argument, some do not */
 void AtelSetEffectState(int v);
-typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by func_0010B978 */
+typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by Ch_EffectPacketAddRefTag */
 
 int SG_AddMotionGroup(int a, int b, int c, int d);
 void Cache_Entry_NotYet(int a, int b, int c);
@@ -103,7 +103,7 @@ void Pad_PortClose(int a, int b);
 void TkTermThreads(void);
 void func_2064640(void);
 s32 scePadEnd(void);
-void func_00124D70(int a);
+void TkChangeOwnPriority(int a);
 
 
 

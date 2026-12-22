@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_fx_slot.h"
 
-void func_00110CD8(Handle *h) {
+void Cache_DumpEntryStub(Handle *h) {
 }
 
 void Cache_Dump(void)
@@ -14,7 +14,7 @@ void Cache_Dump(void)
     int i;
 
     for (i = 0; i < 100; i++) {
-        func_00110CD8(g_CacheHandleList[i]);
+        Cache_DumpEntryStub(g_CacheHandleList[i]);
     }
 }
 
@@ -420,7 +420,7 @@ s32 Cache_SweepBG(s32 flag)
         old = h->payload;
         h->payload = Sg_MemCache_SlideNextFree(old);
         if (old != h->payload) {
-            func_00110CD8(h);
+            Cache_DumpEntryStub(h);
             if (h->b4 == 1) {
                 Ch_MoveChrBlk(h->payload, old);
             } else if (h->b4 == 2) {
@@ -435,7 +435,7 @@ s32 Cache_SweepBG(s32 flag)
         free_ptr = Sg_MemCache_SerchFree(h->payload);
         if (free_ptr != 0) {
             old = h->payload;
-            func_00110CD8(h);
+            Cache_DumpEntryStub(h);
             h->payload = Sg_MemCache_MoveToFree(free_ptr, h->payload);
             if (h->b4 == 1) {
                 Ch_MoveChrBlk(h->payload, old);

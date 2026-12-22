@@ -108,7 +108,7 @@ again:
         if (obj->slots[i].state != 0x2000)
             break;
         side = i & 1;
-        random = func_001ACEA0();
+        random = MsRnd();
         useWeights = obj->pending > 0;
         if (useWeights) {
             probability = frnd() - 0.99f;
@@ -141,7 +141,7 @@ again:
                 obj->probs[i] = (float)obj->weights[i] / obj->pending;
             }
         }
-        obj->wait = func_001ACEA0() % 8 + 4;
+        obj->wait = MsRnd() % 8 + 4;
         break;
     case 10000: {
         u8 *cursor;

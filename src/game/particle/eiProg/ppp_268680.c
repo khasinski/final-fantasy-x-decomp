@@ -1168,7 +1168,7 @@ void pppFpPointLightProc(void)
                 buf[i].light = Sg_PLightGetLight(i);
                 buf[i].atten = (float)((s32 (*)(s32))Sg_PLightGetAttenuation)(i);
             }
-            func_0010D720();
+            Sg_PLightDispose();
         }
         Sg_PLightAllocate(g_pppFpPointLightNext);
         g_pppFpPointLightMax = g_pppFpPointLightNext;
@@ -1194,7 +1194,7 @@ void pppFpPointLightProc(void)
 void pppFpPointLightDispose(void)
 {
     if (g_pppFpPointLightMax > 0) {
-        func_0010D720();
+        Sg_PLightDispose();
         g_pppFpPointLightMax = 0;
     }
 }

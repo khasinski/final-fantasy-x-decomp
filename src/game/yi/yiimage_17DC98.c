@@ -87,7 +87,7 @@ u32 yiImage_AllocVram(s32 size, s32 fmt)
     return 0xFFFFFFFF;
 }
 
-s32 func_0017DF50(void) {
+s32 yiVramIsRegion1PartlyUsed(void) {
     /* DEBT(REG): Keep the default and conditional return values in v0. */
     register s32 var_2 __asm__("$2");
 
@@ -367,11 +367,11 @@ int yiIsPow2(int mask) {
     return 1;
 }
 
-int func_0017EAF8(int a) {
+int yiImage_SizeToRegionMask(int a) {
     return a - 1;
 }
 
-int func_0017EB00(int a) {
+int yiImage_WidthToTbw(int a) {
     int v = a / 64;
 
     if (v <= 0) {
@@ -388,7 +388,7 @@ void yiImage_BuildTexRegs(Sys597F00 *s, YiImage *img)
     } else {
         img->tex0 = (u64)img->bp | ((u64)img->tbw << 14) | ((u64)img->psm << 20) | ((u64)yiLog2Ceil16(s->res[img->res].w) << 26) | ((u64)yiLog2Ceil16(s->res[img->res].h) << 30) | (1ULL << 34) | ((u64)img->cbp << 37) | (3ULL << 61);
     }
-    img->regionRepeat = 0xFULL | ((u64)func_0017EAF8(img->w) << 4) | ((u64)(u32)img->x << 14) | ((u64)func_0017EAF8(img->h) << 24) | ((u64)(u32)img->y << 34);
+    img->regionRepeat = 0xFULL | ((u64)yiImage_SizeToRegionMask(img->w) << 4) | ((u64)(u32)img->x << 14) | ((u64)yiImage_SizeToRegionMask(img->h) << 24) | ((u64)(u32)img->y << 34);
     img->regionClamp = 0xAULL | ((u64)(u32)img->x << 4) | ((u64)(u32)(img->x + img->w - 1) << 14) | ((u64)(u32)img->y << 24) | ((u64)(u32)(img->y + img->h - 1) << 34);
 }
 

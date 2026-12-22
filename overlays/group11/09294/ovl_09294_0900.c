@@ -31,7 +31,7 @@ extern void func_01B01E20(void *);
 extern P8PObj *func_01B040F8(void *, void *, s32, s32, s32, void *, float);
 extern float func_01B016B0(s32);
 extern void func_01B06580(P8CharacterPath *, s32, float *, s32, float, float, float);
-extern signed char func_001B5258(s32);
+extern signed char MsGetChrFormation(s32);
 extern int MsSetChrFormation(s32, s32);
 extern void func_01B017D8(s32, void *, s32);
 extern void func_01B019B0(s32, void *);
@@ -85,7 +85,7 @@ s32 ovl_09294_0900(void)
     c++;
 
     for (i = 0; i < 18; i++) {
-        MsSetChrFormation(i, func_001B5258(i) - 1);
+        MsSetChrFormation(i, MsGetChrFormation(i) - 1);
     }
 
     e = D_01B071C0;

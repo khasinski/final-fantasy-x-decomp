@@ -7,21 +7,21 @@ void AtelDebugPrintLightColor(const char *s, float *v);
 void AtelDebugPrintLightDir(const char *s, float *v);
 void func_0013ABD0(int v);
 void func_00146B38(void);
-void func_0014B8B0(void);
-void func_0014D7A8(int a, int b); /* DEBT(TYPE): empty stub, callers pass 2 args */
+void AtelOperationEmpty(void);
+void AtelPs2DebugStringStub(int a, int b); /* DEBT(TYPE): empty stub, callers pass 2 args */
 void func_0014D9E8(void);
 void func_0014E180(void);
 void func_0014E188(void);
 void func_0014E190(void);
 void func_0014E198(void);
 void func_0014E1A0(void);
-void func_0014E1A8(void);
+void Atel_EventFrameHookStub(void);
 void func_0014E6F8(void);
 void func_0014F3E0(void);
 void func_00157938(void);
 void func_00157940(void);
 void func_00158500(void);
-void func_00165B00(void);
+void printf_cut_nop(void);
 void func_001660B8(void);
 void func_00173688(void);
 void func_00176360(void);
@@ -31,7 +31,7 @@ void func_002D0F50(void);
 int hdd_ReadModuleFiles(void);
 void hdd_ModeToString(int v);
 void hdd_rmode_set(int i, int v);
-void func_001921B0(void);
+void rcbgDebugFiniStub_Inner(void);
 void rcbgInit(void);
 
 
@@ -63,7 +63,7 @@ int sceLseek(int a, int b, int c);
 
 u8 *rcbgTrxGetEntryData(W3Img *o, int n);
 
-void func_00159650(void);
+void MovieClearFlagBit16(void);
 
 void MovieViewer_PlayLoop(void);
 
@@ -81,15 +81,15 @@ void rcbgFini(void);
 
 void rcbgProc(void);
 
-void func_00194780(void);
+void rcbgDraw(void);
 
-void func_001947B0(void);
+void rcbgDrawLayerChadist(void);
 
-void func_001921A8(void);
+void rcbgDebugInitStub_Inner(void);
 
 void yiRender_term(void *p);
 
-s32 func_0011D718(s32 a, s32 b);
+s32 Sg_MemReallocTmp(s32 a, s32 b);
 
 /* allocator taking (size, kind, source-file string, line) */
 void *TkMalloc(s32 size);
@@ -116,7 +116,7 @@ void movieHardWareInit(void);
 
 void yiResetObj(void);
 
-void func_001720A0(void);
+void yiResetTex(void);
 
 void Sg_MapSetPtr(struct GuideSrc *map);
 

@@ -14,7 +14,7 @@ void Sg_MemSetRtAddr(s32 a);
 
 #define MEM_DEBUG_NAME_TABLE ((char (*)[0x20])0x05FB0000)
 
-void func_0011BA20(void)
+void Sg_MemClearStrAll(void)
 {
     s32 i;
     u8 *p;
@@ -207,7 +207,7 @@ void Sg_MemSetup(void)
     {
         Sg_MemInit(0, 0xA00000, 0x01B00000);
         Sg_MemInit(1, 0x03000000, 0x05D00000);
-        func_0011BA20();
+        Sg_MemClearStrAll();
     }
     else
     {
@@ -894,7 +894,7 @@ void Sg_MemSetType(void *payload, int subKind)
     h->info = (h->info & 0x7FFFFFF) | ((u32)subKind << 27);
 }
 
-void func_0011CFE0(void *p, s32 v)
+void Sg_MemSetHeapTag(void *p, s32 v)
 {
     R0Blk *h = (R0Blk *)p - 1;
 
@@ -1070,7 +1070,7 @@ void *user_mallocTail(s32 size, s32 heap, u8 *name, s32 line)
     return p;
 }
 
-s32 func_0011D568(s32 a, s32 b, s32 c)
+s32 user_realloc(s32 a, s32 b, s32 c)
 {
     return Sg_MemRealloc(0, c, a, b);
 }

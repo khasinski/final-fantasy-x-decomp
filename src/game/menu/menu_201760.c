@@ -196,7 +196,7 @@ CmdRec *TOAddPktWindowEntryBar(int i, CmdRec *list)
         }
         g_TOWindowEntries[i].h8 = g_TOWindowEntries[i].h6 * RatioSquared(g_TOWindowEntries[i].hA, g_TOWindowEntries[i].hC);
         list = TOAddPktShapeXY(list, 0xE2, g_TOWindowEntries[i].h2 - 5, g_TOWindowEntries[i].h4);
-        list = func_001FE1C8(list, 0xE3, g_TOWindowEntries[i].h2 + 11, g_TOWindowEntries[i].h4, g_TOWindowEntries[i].h8 - 11, 0, 0x80808080, 0x80808080);
+        list = TOAddPktShapeXYWHC2(list, 0xE3, g_TOWindowEntries[i].h2 + 11, g_TOWindowEntries[i].h4, g_TOWindowEntries[i].h8 - 11, 0, 0x80808080, 0x80808080);
         list = TOAddPktShapeXY(list, 0xE4, g_TOWindowEntries[i].h2 + g_TOWindowEntries[i].h8, g_TOWindowEntries[i].h4);
     }
     return list;

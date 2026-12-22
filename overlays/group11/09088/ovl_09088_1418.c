@@ -27,7 +27,7 @@ s32 ovl_09088_1418(s8 *out)
                     pool[n++] = j;
                 }
             }
-            pick = pool[func_001ACEA0() % n];
+            pick = pool[MsRnd() % n];
             out[i] = pick;
             cnt[pick]--;
         }

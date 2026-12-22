@@ -50,12 +50,12 @@ void TkMenuCtrlHdd(Task *t)
 void func_00251068(void) {
 }
 
-void func_00251070(void)
+void MenuHdd_DrawNop(void)
 {
     func_00251068();
 }
 
-void func_00251078(void) {
+void MenuHdd_RegistNop(void) {
 }
 
 int func_00251080(void)
@@ -68,10 +68,10 @@ void MenuHdd_WindowReset(int *p)
     p[7] = 0;
 }
 
-void func_00251090(void) {
+void MenuHdd_SleepNop(void) {
 }
 
-void func_00251098(void) {
+void MenuHdd_RemoveNop(void) {
 }
 
 /* Save checksum: CRC-16/CCITT (poly 0x1021, init 0xFFFF, inverted result) over SaveData with its checksum

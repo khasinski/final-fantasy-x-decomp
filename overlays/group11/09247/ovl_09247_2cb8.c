@@ -97,7 +97,7 @@ void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
         obj->w0D0 = 0;
         obj->w0D4 = a2 - 16384;
         {
-            int r = func_001ACEA0() & 0x400;
+            int r = MsRnd() & 0x400;
             Param6_09247 *q;
             register u8 *pA10 __asm__("$5") = (u8 *)0x01B00000; /* DEBT(REG): pin to match ee-gcc register allocation */
             register u8 *p9B0 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */

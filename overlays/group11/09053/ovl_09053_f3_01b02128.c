@@ -22,7 +22,7 @@ int func_01B02198(int idx)
 
 int func_01B021C0(int idx)
 {
-    return func_001B85B0(func_01B01598(idx)) == 0;
+    return MsCheckChrDisableJump(func_01B01598(idx)) == 0;
 }
 
 int func_01B021E8(int idx)

@@ -3816,8 +3816,6 @@ D_00693E3C	g_TkMenuNameEntryHelp	ffxsym	agent-pc	high	pc@0x186a274 help message 
 D_00693E40	g_TkMenuNameEntryWindow	ps2	agent-descr	high	pc@0x186a278 name entry window pointer
 D_00693E48	g_TkMenuNameEntryChars	ps2	agent-review	high	typed name characters: TypeKey appends, DeleteKey removes, MenuNameEntry_Commit writes them to MsGetSaveChrName; nothing to do with items
 D_00693EC8	g_TkMenuNameEntryFacePos	ps2	agent-descr	high	face slide pos in MenuItem_DrawTargetFace
-D_00693ED0	g_TkMenuNameEntryTargetNamePos	ps2	agent-descr	high	offset for target names / cell cursor
-D_00693ED4	g_TkMenuNameEntryTargetNameStepY	ps2	agent-descr	high	row y step
 D_00693ED8	g_TkMenuNameEntryKeyUseCellRect	ps2	agent-descr	high	rect w,h of key-use cells
 D_00693EE0	g_TkMenuNameEntryKeyUsePosA	ps2	agent-descr	high	offset in DrawKeyUseCells
 D_00693EE4	g_TkMenuNameEntryKeyUseColor	ps2	agent-descr	high	colour for key-use cell rect
@@ -3828,7 +3826,6 @@ D_00693EF8	g_TkMenuNameEntryKeyBlockPos0	ps2	agent-descr	high	key block origin 0
 D_00693F00	g_TkMenuNameEntryKeyBlockPos1	ps2	agent-descr	high	key block origin 1 (col/5)
 D_00693F08	g_TkMenuNameEntryKeyBlockPos2	ps2	agent-descr	high	key block origin 2 (col/5)
 D_00693F10	g_TkMenuNameEntryAcePos	ps2	agent-review	high	loaded from pos_ace by MenuNameEntry_LoadLayout, not read
-D_00693F18	g_TkMenuNameEntryTargetPlate	ps2	agent-descr	high	plate in DrawTargetNames/CellCursor
 D_00693F30	g_TkMenuNameEntryFramePlate	ps2	agent-descr	high	box in MenuNameEntry_Draw
 D_00693F48	g_TkMenuNameEntryKeyUsePlate	ps2	agent-descr	high	box in DrawKeyUseCells
 D_00693F60	g_TkMenuConfigEnglish	ps2	agent-descr	high	pc@0x186a43c cached config-english at open; PC 0x186a43c
@@ -4342,3 +4339,6 @@ D_007950C0	g_FioRcvIntrArg	ps2	agent-review	high	context argument registered wit
 D_00795100	g_FioCallbacks	ps2	agent-descr	high	FioCallback
 D_00795140	g_LoadFileBuf	ps2	agent-descr	high	U5LfBuf used by loadfile
 D_00308940	g_MathExpEaseTable	ps2	agent-review	high	corrected from g_MathSinLookupTable after reading the code
+D_00693ED0	g_TkMenuNameEntrySideNamePos	ps2	agent-review	high	side column of the name entry screen (pages, finish, delete, default)
+D_00693ED4	g_TkMenuNameEntrySideNameStepY	ps2	agent-review	high	side column of the name entry screen (pages, finish, delete, default)
+D_00693F18	g_TkMenuNameEntrySidePlate	ps2	agent-review	high	side column of the name entry screen (pages, finish, delete, default)

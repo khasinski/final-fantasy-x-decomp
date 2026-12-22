@@ -9,7 +9,7 @@ void func_01B00D28(W3Task *t)
 {
     int caster=D_00313CB0.caster;
     rcefSetChrDirTarget2(caster,D_00313CB0.targets[D_00313CB0.target_count-1],2,2);
-    func_001A2B80(caster,0xb1);
+    rcefSetMotion(caster,0xb1);
     rcefTaskSetSeq(t,func_01B00DA8);
     rcefTaskWait(t,12);
 }

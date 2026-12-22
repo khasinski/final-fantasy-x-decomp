@@ -44,7 +44,7 @@ typedef union Oef2TextureCopy {
 } Oef2TextureCopy;
 
 void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out);
-void func_002A4318(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out);
+void op_oef2_tex0_get_thunk(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out);
 
 typedef struct Oef2Clut {
     u16 address;

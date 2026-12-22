@@ -132,8 +132,8 @@ void AbmapRectTweenIn(AbmMenuWindow *w); /* window resize callback */
 
 Task *TkMenuMainAllocWindow(void);
 int TkMn2ArmsRefreshArms(s32 *p);
-void MenuItem_DrawTargetNames(Task *a);
-int MenuItem_IsUsable2(Task *window, int a1, int action);
+void MenuNameEntry_DrawSideNames(Task *a);
+int MenuNameEntry_SideSelectionCheck(Task *window, int a1, int action);
 void MenuWShop_SubWindow4Draw(Task *window);
 extern char g_TkMenuKaizouModelQueueName[];
 extern u8 g_TkMenuKaizouSeqScene0[];
@@ -141,9 +141,9 @@ extern u8 g_TkMenuKaizouSeqScene21[];
 extern u8 g_TkMenuKaizouSeqScene23[];
 extern int g_TkMenuNameEntryInSide;
 extern int g_TkMenuNameEntrySideCursor;
-extern int g_TkMenuNameEntryTargetNameStepY;
-extern FlagRec g_TkMenuNameEntryTargetPlate;
-extern Pt16s g_TkMenuNameEntryTargetNamePos;
+extern int g_TkMenuNameEntrySideNameStepY;
+extern FlagRec g_TkMenuNameEntrySidePlate;
+extern Pt16s g_TkMenuNameEntrySideNamePos;
 extern s32 g_TkMenuConfigRows; /* Word count; MenuConfig_CursorPrev reads its low byte. */
 extern Pt16s g_TkMn2WShopPanelPos;
 extern FlagRec g_TkMn2IShopBuySellPlate;
@@ -158,8 +158,8 @@ extern u8 g_TkMenuPlayerList[];
 extern int g_TkMenuPartyBits;
 
 extern u8 *g_TkMenuPacketPtr;
-u8 *func_001F85A8();
-u8 *func_001F91D8();
+u8 *TOAdpCursorFlip();
+u8 *TOAdpBlackBarXYWDefault();
 u8 *MenuDraw_CurvedBox();
 
 extern u8 g_MenuItemSeqScene9[];

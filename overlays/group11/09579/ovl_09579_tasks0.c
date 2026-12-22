@@ -12,14 +12,14 @@ void func_01B00A68(W3Task *t);
 
 void func_01B007C0(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B00808);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B00808(W3Task *t)
 {
-    func_001A2B80(g_RcefMainCaster, 192);
+    rcefSetMotion(g_RcefMainCaster, 192);
     rcefTaskSetSeq(t, func_01B00850);
     rcefTaskWait(t, 19);
 }

@@ -62,7 +62,7 @@ INCLUDE_HASM("game/main/sg_1238B0", func_00123C00);
 void func_00123C40(int value);
 INCLUDE_HASM("game/main/sg_1238B0", func_00123C40);
 
-int func_00123C60(void)
+int Sg_Vu0GetFbrst(void)
 {
     int status;
 
@@ -70,7 +70,7 @@ int func_00123C60(void)
     return status;
 }
 
-void func_00123C6C(void)
+void Sg_Break(void)
 {
     BREAK();
 }

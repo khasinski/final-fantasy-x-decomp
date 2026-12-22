@@ -8,14 +8,14 @@
 #include "ffx/status_history.h"
 #include "ffx/particle_work_ext.h"
 
-int func_00265F78(int i)
+int NkzGetTidusLimitCursorSpeed(int i)
 {
     IntTab4 tab = g_NkzTidusLimitCursorSpeedTable;
 
     return tab.v[i];
 }
 
-int func_00265FB8(int i)
+int NkzGetTidusLimitTargetWidth(int i)
 {
     IntTab4 tab = g_NkzTidusLimitTargetWidthTable;
 

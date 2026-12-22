@@ -16,7 +16,7 @@ void TkBusyWait(s32 n) {
     }
 }
 
-s32 func_002D1DA0(void) {
+s32 TkGetBusyWaitCounter(void) {
     return g_TkBusyWaitCounter;
 }
 
@@ -30,7 +30,7 @@ void TkPowerOffThread(void *arg)
 
     while (1) {
         WaitSema((s32)arg);
-        if (func_002D92B8() & 0x800) {
+        if (TkGetIopModLoadedMask() & 0x800) {
             sceDevctl(g_TkPowerOffPfsDeviceName, 0x5003, 0, 0, 0, 0);
         }
         while (sceDevctl(g_TkPowerOffHddDeviceName, 0x4806, 0, 0, 0, 0) < 0) {
@@ -68,7 +68,7 @@ void TkInitPowerOffThread(void)
     th.stack = g_TkPowerOffThreadStack;
     th.initPriority = 1;
     StartThread(CreateThread(&th), (void *)sid);
-    if (func_002D92B8() & 0x400) {
+    if (TkGetIopModLoadedMask() & 0x400) {
         sceCdPOffCallback(D_002D1E68, sid);
     }
 }
@@ -85,7 +85,7 @@ void TkSetThreadFunc(s32 mode, void (*v)(void)) {
     }
 }
 
-void (*func_002D1F88(s32 mode))(void) {
+void (*TkGetThreadFunc(s32 mode))(void) {
     mode = W10_CLAMP_IDX(mode);
     return g_TkThreadFuncs[mode];
 }
@@ -109,11 +109,11 @@ void TkWaitSemaBGThread(void) {
     WaitSema(g_TkBGThreadSemas[0]);
 }
 
-void func_002D2000(void) {
+void TkISignalSyncVSema(void) {
     iSignalSema(g_TkSyncVSema);
 }
 
-void func_002D2010(void) {
+void TkSignalSyncVSemaIfWaiting(void) {
     SemaParam st;
 
     ReferSemaStatus(g_TkSyncVSema, &st);
@@ -122,7 +122,7 @@ void func_002D2010(void) {
     }
 }
 
-s32 func_002D2050(void) {
+s32 TkGetSyncVSema(void) {
     return g_TkSyncVSema;
 }
 
@@ -198,7 +198,7 @@ void TkInitBGThread(void)
     }
 }
 
-void func_002D2330(void) {
+void TkInitSyncVSema(void) {
     g_TkSyncVSemaParam.maxCount = 0x10000;
     g_TkSyncVSemaParam.initCount = 0;
     g_TkSyncVSemaParam.option = 0;
@@ -237,7 +237,7 @@ void TkInitThreads(void)
         StartThread(g_TkThreadIds[i], th);
     }
     TkInitBGThread();
-    func_002D2330();
+    TkInitSyncVSema();
     TkSyncVEI();
     TkSetVsyncHandler(VsyncHandler);
 }

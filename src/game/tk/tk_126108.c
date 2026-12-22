@@ -5,7 +5,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-s32 *func_00126108(void)
+s32 *TkGetBuildDateStringA(void)
 {
     return &g_TkBuildDateStringA;
 }

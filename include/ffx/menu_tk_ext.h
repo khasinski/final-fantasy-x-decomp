@@ -102,7 +102,7 @@ extern u16 g_TkMenuTargetMask;
 extern u8 g_TkMenuItemTargetCursorMemo[];
 
 int TkMenuGetCurrentSummon(void);
-int func_002429D0(void);
+int TkMenuGetPlayerSwitchEnabled(void);
 void TkMenuFlushSummonCommand(int a);
 extern char g_TkMenuSummonSeqScene24[];
 
@@ -123,7 +123,7 @@ extern s32 g_TkMenuEquipCharWeaponIds[];
 extern s32 g_TkMenuEquipCharArmorIds[];
 
 int Ch_DataReadSync(int v);
-int func_0013B068(Actor *a);
+int AtelGetBoundPcId(Actor *a);
 int ChN_DataDispose(int, int);
 int Ch_DataRead(int);
 

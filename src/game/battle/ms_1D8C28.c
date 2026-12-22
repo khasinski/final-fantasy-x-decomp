@@ -865,7 +865,7 @@ void MsSpCameraProcess(float *at, float *eye, V2Vec4 *up) {
     }
 }
 
-void func_001DAF08(BtlChr *c)
+void MsSetSleepRecoverFlag(BtlChr *c)
 {
     if (c->params.statusTurns[BTL_SLEEP] != 0) {
         c->sleepRecoverFlag = 1;

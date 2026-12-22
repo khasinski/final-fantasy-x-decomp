@@ -202,7 +202,7 @@ void func_01B01FA0(void)
 
 void func_01B01FD0(void)
 {
-    func_002B2730(0);
+    op_zbuf_fill(0);
 }
 
 void func_01B01FD8(void)

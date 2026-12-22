@@ -314,7 +314,7 @@ int MsAtelRequestExe(int controller, int source, int tag, int flags, Actor *call
         if (found != 0 && req_val >= 0) {
             int mode = flags & 3;
             if (caller != 0) {
-                int c0 = func_00145630(caller);
+                int c0 = AtelGetActorController(caller);
                 int c1 = AtelGetActorId(caller);
                 if (controller == c0) {
                     int id = ent->actor + off;

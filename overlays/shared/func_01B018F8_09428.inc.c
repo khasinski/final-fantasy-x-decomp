@@ -12,5 +12,5 @@ void SHARED_FN(W3Task *t)
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(t, SHARED_S1);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }

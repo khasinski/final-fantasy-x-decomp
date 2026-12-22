@@ -8,7 +8,7 @@ extern void *func_01B020D8(int);
 struct Chr;
 extern u16 Ch_TextureGetNbClut(struct Chr *chr);
 extern u8 *Ch_ClutGetPtr(void *, int);
-extern void *func_001175D8(struct Chr *chr, int i, s32 *out);
+extern void *Ch_TextureGetClutPtr(struct Chr *chr, int i, s32 *out);
 extern void func_01B03380(int, int);
 
 void func_01B01778(void)
@@ -20,7 +20,7 @@ void func_01B01778(void)
 
     for (s0 = 0; s0 < s3; s0++) {
         u8 *s1 = Ch_ClutGetPtr(s2, s0);
-        u8 *t0 = func_001175D8(s2, s0, &sz);
+        u8 *t0 = Ch_TextureGetClutPtr(s2, s0, &sz);
         int a2;
 
         for (a2 = 0; a2 < sz; a2 += 16) {

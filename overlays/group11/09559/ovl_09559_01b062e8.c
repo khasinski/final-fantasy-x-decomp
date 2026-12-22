@@ -48,7 +48,7 @@ void func_01B062E8(ChrMin_09559_01b062e8 *c, int a1, int n, float scale)
         p->s4a = 0;
         p->s48 = 0;
         p->f34 = scale * r;
-        p->s40 = func_001ACEA0();
+        p->s40 = MsRnd();
         r = frnd() - 1.0f;
         Ch_ElemGetPos(c->hnd, (int)(r * (float)nbones), 0, (struct Vec4 *)p);
         p->pos[3] = 1.0f;

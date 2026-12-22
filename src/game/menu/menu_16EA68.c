@@ -5,53 +5,53 @@
 #include "ffx/tex_anim.h"
 #include "ffx/yi_map.h"
 
-int func_0016EA68(int chr) {
+int KernelSaveCommand_3113(int chr) {
     return MsGetSaveCommand(chr, 0x3113);
 }
 
-int func_0016EA88(int chr) {
+int KernelSaveCommand_3114(int chr) {
     return MsGetSaveCommand(chr, 0x3114);
 }
 
-int func_0016EAA8(int chr) {
+int KernelSaveCommand_3115(int chr) {
     return MsGetSaveCommand(chr, 0x3115);
 }
 
-int func_0016EAC8(int chr) {
+int KernelSaveCommand_3116(int chr) {
     return MsGetSaveCommand(chr, 0x3116);
 }
 
-int func_0016EAE8(int chr) {
+int KernelSaveCommand_3117(int chr) {
     return MsGetSaveCommand(chr, 0x3117);
 }
 
-int func_0016EB08(int chr) {
+int KernelSaveCommand_3118(int chr) {
     return MsGetSaveCommand(chr, 0x3118);
 }
 
-int func_0016EB28(int chr) {
+int KernelSaveCommand_3119(int chr) {
     return MsGetSaveCommand(chr, 0x3119);
 }
 
-int func_0016EB48(int chr) {
+int KernelSaveCommand_311a(int chr) {
     return MsGetSaveCommand(chr, 0x311A);
 }
 
-int func_0016EB68(int chr) {
+int KernelSaveCommand_311b(int chr) {
     return MsGetSaveCommand(chr, 0x311B);
 }
 
-int func_0016EB88(int chr) {
+int KernelSaveCommand_311c(int chr) {
     return MsGetSaveCommand(chr, 0x311C);
 }
 
 /* Character-record accessors: ChrRec1D8 byte getters and text-name getters (Kernel_GetAbilityName(ChrRec1D8.hB2[k])). */
 
-int func_0016EBA8(int chr) {
+int KernelSaveCommand_311d(int chr) {
     return MsGetSaveCommand(chr, 0x311D);
 }
 
-int func_0016EBC8(int chr) {
+int KernelSaveCommand_311e(int chr) {
     return MsGetSaveCommand(chr, 0x311E);
 }
 

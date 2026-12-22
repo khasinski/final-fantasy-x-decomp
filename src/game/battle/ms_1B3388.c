@@ -244,7 +244,7 @@ void MsSelectRandomFormation(int arg0)
     if (last < 0) {
         last = idx;
     }
-    idx = first + func_001ACEA0() % (last - first);
+    idx = first + MsRnd() % (last - first);
     D_003172F0.selectedFormation = idx + 1;
     MsCopyPointsOffset(D_003172F0.sceneBanks[0].data, D_003172F0.sceneBanks[1].data, idx);
 }
@@ -289,11 +289,11 @@ void MsSelectRandomFormation3(void) {
     MsSelectRandomFormation(3);
     p = g_MsBtlFormationTable;
     if (p->scalarCount > 0) {
-        r = func_001ACEA0() % p->scalarCount;
+        r = MsRnd() % p->scalarCount;
     }
 }
 
-s8 func_001B3AD0(void) {
+s8 MsBtlGetFormationCount(void) {
     return g_MsBtlFormationTable->formationCount;
 }
 

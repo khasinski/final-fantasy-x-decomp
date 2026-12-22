@@ -165,14 +165,14 @@ retry:
             if (o->w1C != 0) {
                 for (i = 0; i < o->p2C->count; i++) {
                     u8 *e = (u8 *)o->p2C + i * 0xA0;
-                    MsDamageSetMotion(*(s32 *)(e + 0x74), g_tbl_06a0[func_001ACEA0() & 1], 1);
+                    MsDamageSetMotion(*(s32 *)(e + 0x74), g_tbl_06a0[MsRnd() & 1], 1);
                     {
                         u8 *p = (u8 *)o->p2C + i * 0xA0;
                         MsSetDamage(g_ptr_0730, *(s32 *)(p + 0x74), 6);
                     }
                 }
             } else {
-                MsDamageSetMotion(o->p28->id, g_tbl_06a0[func_001ACEA0() & 1], 1);
+                MsDamageSetMotion(o->p28->id, g_tbl_06a0[MsRnd() & 1], 1);
             }
             o->state = 0x1000;
         }

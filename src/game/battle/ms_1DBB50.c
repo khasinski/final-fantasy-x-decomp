@@ -439,12 +439,12 @@ void MsMenuCloseTitleWindow(int keep) {
     TOBtlCloseSignWindow();
 }
 
-void func_001DC768(u8 v)
+void MsSetBtlSetCommandFlag(u8 v)
 {
     g_BtlSetCommandFlag = v;
 }
 
-u8 *func_001DC778(int a, int b)
+u8 *MsMenuGetMenu1Text(int a, int b)
 {
     return MsMenuGetText(1, a, b);
 }

@@ -64,12 +64,12 @@ u16 AtelGetPlaceId(void)
     return r->location.area;
 }
 
-s32 func_00206ED8(int i);
+s32 MacroDic_SaveDicSection(int i);
 
 u8 *AtelGetSaveDicName(int idx, int b)
 {
     int lang = AtelGetSaveConfigHiragana() != 0;
-    u16 *p = (void *)func_00206ED8(b);
+    u16 *p = (void *)MacroDic_SaveDicSection(b);
     u8 *tbl = (u8 *)p;
 
     if (idx >= (*p >> 2)) {

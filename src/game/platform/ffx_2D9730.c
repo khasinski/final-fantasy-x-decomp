@@ -89,7 +89,7 @@ void FFXSetAsiaMode(int v)
     g_FFXAsiaMode = v;
 }
 
-int func_002D98A0(void)
+int FFXGetDefaultEventMode(void)
 {
     return 1;
 }

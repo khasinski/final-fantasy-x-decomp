@@ -9,7 +9,7 @@
 void func_002D9188(void) {
 }
 
-void func_002D9190(char *unusedFmt, char *unusedName, int unusedLen) {
+void TkDebugTagPrintNop(char *unusedFmt, char *unusedName, int unusedLen) {
 }
 
 typedef struct { s8 a; s8 b; } S2Bytes_2D9208;
@@ -51,7 +51,7 @@ int TkParseLast2Digits(const char *s)
     return ones + tens * 10;
 }
 
-int func_002D92B8(void)
+int TkGetIopModLoadedMask(void)
 {
     return g_TkIopModLoadedMask;
 }

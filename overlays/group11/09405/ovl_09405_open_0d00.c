@@ -84,7 +84,7 @@ void func_01B00DC0(W3Task *t)
 {
     rcefObjClearMode((RcefObj *)t);
     rcefTaskSetSeq(t, func_01B00CF0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B00E00(W3Task *t)
@@ -107,7 +107,7 @@ void func_01B00E00(W3Task *t)
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B00CF0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B00EC8(W3Task *t)
@@ -130,7 +130,7 @@ void func_01B00EC8(W3Task *t)
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B00CF0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B00F90(W3Task *t)
@@ -153,7 +153,7 @@ void func_01B00F90(W3Task *t)
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B00CF0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B01060(W3Task *t)
@@ -175,7 +175,7 @@ void func_01B01060(W3Task *t)
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
     rcefTaskSetSeq(t, func_01B00CF0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B01118(W3Task *t)
@@ -194,7 +194,7 @@ void func_01B01118(W3Task *t)
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 3);
     rcefTaskSetSeq(t, func_01B00CF0);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B011C8(W3Task *t)
@@ -253,7 +253,7 @@ void func_01B012E8(W3Task *t)
         }
     } else {
         if (D_01B01D10 == 10) {
-            func_001A2B80(target, 73);
+            rcefSetMotion(target, 73);
             rcefWeaponSetHide(target, 0);
         }
         Ch_ElemGetMatrix(chr, 281, m0);
@@ -294,7 +294,7 @@ void func_01B012E8(W3Task *t)
         D_01B01D10 = 0;
         D_01B01CF0[1] += 2.0f;
         D_01B01CF0[2] *= 2.5f;
-        func_001A2B80(target, 72);
+        rcefSetMotion(target, 72);
         rcefTaskSetSeqCont(t, func_01B016C8);
     }
 }
@@ -343,7 +343,7 @@ void func_01B018D0(W3Task *t)
 
     MsSetChrPos_thunk(target, D_01B01C80);
     rcefResetChrBaseMatrix(target);
-    func_001A2B80(target, 74);
+    rcefSetMotion(target, 74);
     rcefTaskSetSeq(t, func_01B01930);
 }
 

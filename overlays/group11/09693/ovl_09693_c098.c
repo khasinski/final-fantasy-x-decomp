@@ -133,7 +133,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
       void **mp2;
       EgoVec *leadScale;
       {
-        s32 r_10ad = func_001B4E18(D_01B0059C);
+        s32 r_10ad = MsGetChrModelID(D_01B0059C);
         /* DEBT(REG): Reserve a1 during actor selection. */
         if (r_10ad == 0x10AD)
         {
@@ -271,7 +271,7 @@ void func_01B0C098(OvlCtxC098 *ctx)
       for (; i < st.count; i++, p++)
       {
         {
-          s32 r_res = func_001B4E18(*p);
+          s32 r_res = MsGetChrModelID(*p);
           r_5_1 = st.target_id;
           if (r_res == r_5_1)
           {

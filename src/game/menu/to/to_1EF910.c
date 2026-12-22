@@ -199,13 +199,13 @@ void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1)
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
-    func_001FB648(c0);
+    TOGsDirectRGBA2(c0);
     TOGsXYZ2Offset(x, y);
-    func_001FB648(c1);
+    TOGsDirectRGBA2(c1);
     TOGsXYZ2Offset(x + w, y);
-    func_001FB648(c0);
+    TOGsDirectRGBA2(c0);
     TOGsXYZ2Offset(x, y + h);
-    func_001FB648(c1);
+    TOGsDirectRGBA2(c1);
     TOGsXYZ2Offset(x + w, y + h);
     TOCtrlPkt();
 }
@@ -217,13 +217,13 @@ void TODrawBoxXY2C2(int x0, int y0, int x1, int y1, u32 c0, u32 c1)
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
-    func_001FB648(c0);
+    TOGsDirectRGBA2(c0);
     TOGsXYZ2Offset(x0, y0);
-    func_001FB648(c1);
+    TOGsDirectRGBA2(c1);
     TOGsXYZ2Offset(x1, y0);
-    func_001FB648(c0);
+    TOGsDirectRGBA2(c0);
     TOGsXYZ2Offset(x0, y1);
-    func_001FB648(c1);
+    TOGsDirectRGBA2(c1);
     TOGsXYZ2Offset(x1, y1);
     TOCtrlPkt();
 }
@@ -246,15 +246,15 @@ void TODrawBoxXYWHC2FW(int x, int y, int w, int h, u32 c0, u32 c1, int maxw)
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEST(1, 7, 0, 0, 0, 0, 0, 0);
-    func_001FB648(c0);
+    TOGsDirectRGBA2(c0);
     TOGsXYZ2Offset(x, y);
     cm = (r | 0x80000000U);
     cm |= (b << 16) | (g << 8);
-    func_001FB648(cm);
+    TOGsDirectRGBA2(cm);
     TOGsXYZ2Offset(x + w, y);
-    func_001FB648(c0);
+    TOGsDirectRGBA2(c0);
     TOGsXYZ2Offset(x, y + h);
-    func_001FB648(cm);
+    TOGsDirectRGBA2(cm);
     TOGsXYZ2Offset(x + w, y + h);
     TOCtrlPkt();
 }

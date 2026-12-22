@@ -52,7 +52,7 @@ void *TOAdpCursorFlipRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 
     return g_TOPktCursor;
 }
 
-void *func_001F85A8(void *list, int a, int b, int c)
+void *TOAdpCursorFlip(void *list, int a, int b, int c)
 {
     return TOAdpCursorFlipRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
@@ -87,7 +87,7 @@ void *TOAdpBarCaps(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
     return g_TOPktCursor;
 }
 
-void *func_001F87D8(void *list, int a, int b, int c)
+void *TOAdpBarCapsDefault(void *list, int a, int b, int c)
 {
     return TOAdpBarCaps(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
@@ -293,7 +293,7 @@ void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int d)
     return g_TOPktCursor;
 }
 
-void *func_001F91D8(void *list, int a, int b, int c)
+void *TOAdpBlackBarXYWDefault(void *list, int a, int b, int c)
 {
     return TOAdpBlackBarXYW(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
@@ -317,7 +317,7 @@ void *TOAdpBlackBarXYW(void *list, int x, int y, int w, int r, int g, int b, u8 
     return g_TOPktCursor;
 }
 
-void *func_001F9350(void *list, int a, int b, int c)
+void *TOAdpThreePartBarH18(void *list, int a, int b, int c)
 {
     return TOAdpThreePartBarH18RGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
@@ -403,7 +403,7 @@ void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, 
     return g_TOPktCursor;
 }
 
-void *func_001F9938(void *list, int a, int b, int c)
+void *TOAdpBtlIcon(void *list, int a, int b, int c)
 {
     return TOAdpBtlIconRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
@@ -465,7 +465,7 @@ void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 }
 #undef g_TOPktCursor
 
-void *func_001F9D50(void *list, int a, int b, int c)
+void *TOAdpButtonIcon(void *list, int a, int b, int c)
 {
     return TOAdpButtonIconRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
@@ -523,7 +523,7 @@ void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col,
 #undef g_TOPktCursor
 
 
-void func_001FA0B0(int a, int b)
+void TOMkpIconSpriteTriple(int a, int b)
 {
     g_TOPktCursor = TOAdpIconSpriteTriple(g_TOPktCursor, a, b);
     TOCtrlPkt();

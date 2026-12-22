@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern int func_00110718(s32, s32);
+extern int Ch_SetHideEffect(s32, s32);
 extern void func_01B02A60(void);
 extern void *func_01B03910(s32);
 extern void func_01B063E8(void *, void *, s32, s32, s32, s32, float);
@@ -26,5 +26,5 @@ void func_01B02B90(void)
     *(void (**)(void))(s0 + 0x104) = func_01B02A60;
     s0[0x126] = 2;
     *(s32 *)(s0 + 0x120) = 6;
-    func_00110718(func_01B03948(-1, 0), 1);
+    Ch_SetHideEffect(func_01B03948(-1, 0), 1);
 }

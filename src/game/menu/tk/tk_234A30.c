@@ -266,7 +266,7 @@ void MenuConfig_GetHdd(MenuConfigItem *o) {
     } else {
         o->selection = 1;
     }
-    if (func_00167D50() == 3) {
+    if (hdd_install_error_get() == 3) {
         o->enabled = 0;
     } else {
         int r = get_hdd_inst_info();
@@ -431,7 +431,7 @@ void TkMenuCtrlConfig(Task *t)
     }
 }
 
-void func_00235710(int a, int b, int c) { TkMn2DrawHandCursor(a, b, c); }
+void MenuConfig_DrawCursor(int a, int b, int c) { TkMn2DrawHandCursor(a, b, c); }
 
 void MenuConfig_DrawOptionRow(int x, int y, int idx)
 {
@@ -452,7 +452,7 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
     sy = box.rect[1] + g_TkMenuConfigOptionPos[1];
     TkMn2DrawMesL(sx, sy, TkMenuConfigMes(cfg->title), 0);
     if (idx == (s8)g_TkMenuConfigCursor) {
-        func_00235710(sx, sy, 0);
+        MenuConfig_DrawCursor(sx, sy, 0);
     }
     box.rect[0] += g_TkMenuConfigRowPos[0];
     box.rect[1] += g_TkMenuConfigRowPos[1];
@@ -500,7 +500,7 @@ void MenuConfig_Draw(int a0) {
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
     MenuConfig_DrawRows(a0);
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
 void MenuConfig_SelectRowList(void) {
@@ -539,10 +539,10 @@ void MenuConfig_Open(Task *task) {
 }
 
 
-void func_00235C08(void) {
+void MenuConfig_StopScenes(void) {
     TkMn2SeqStopScene(&g_TkMenuConfigSeqScene4);
     TkMn2SeqStopScene(&g_TkMenuConfigSeqScene17);
 }
 
-void func_00235C30(void) {
+void MenuConfig_RemoveNop(void) {
 }

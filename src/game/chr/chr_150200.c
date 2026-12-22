@@ -22,12 +22,12 @@ int Native_402f_PLightGetLight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_4030_SetCameraFollow(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00115F70(AtelPopStackInteger(a, ctx));
+    Sg_SetPlayerCameraFollowBit1(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
 int Native_4031_GetCameraFollow(void) {
-    return func_00115F98();
+    return Sg_GetPlayerCameraFollowBit1();
 }
 
 int Native_4032_PLightSetAttenuation(Actor *a, AtelOpState *op, ScriptCtx *ctx)

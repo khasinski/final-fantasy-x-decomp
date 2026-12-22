@@ -31,7 +31,7 @@ void ovl_09468_2728(void *node, void *unused)
         }
         return;
     }
-    func_002B2730(0);
+    op_zbuf_fill(0);
     if (g_pppUpdatePaused == 0) {
         u32 flags = o->flags;
         if (flags & 1) {

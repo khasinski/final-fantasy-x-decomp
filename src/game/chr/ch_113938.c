@@ -6,7 +6,7 @@
 #include "ffx/chr_gs_packet.h"
 #include "ffx/chr_motion_names.h"
 
-void func_00113938(s16 v)
+void Ch_EffectPacketStoreTEX(s16 v)
 {
     g_EffectPacketTexIdx = v;
 }
@@ -21,7 +21,7 @@ void Ch_EffectPacketStorePRG(s16 v)
     g_EffectPacketPrg = v;
 }
 
-void func_00113968(s16 v)
+void Ch_EffectPacketStoreTexAttr(s16 v)
 {
     Ch_EffectTexAttr = v;
 }

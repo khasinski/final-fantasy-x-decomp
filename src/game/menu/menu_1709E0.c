@@ -37,7 +37,7 @@ void KernelPlaySfx(int h) {
     SndSepPlaySimple(h | 0x80000000);
 }
 
-void func_00170A88(void) {
+void SaMenuSetFuncNop(void) {
 }
 
 void hdd_DrawBarSprite(void)

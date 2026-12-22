@@ -100,7 +100,7 @@ int Native_500b_ChrSetGroundHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_500a_ChrSetHitHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_500a_ChrSetHiju(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);

@@ -246,7 +246,7 @@ again:
                     for (i = 0; i < list->count; i++) {
                         actor = &list->actors[i];
                         effects = D_01B006A0;
-                        bits = func_001ACEA0();
+                        bits = MsRnd();
                         MsDamageSetMotion(actor->handle, effects[bits & 1], 1);
                         list = obj->actors;
                     }

@@ -241,7 +241,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
                         audioStop(s);
                     }
                     MovieViewer_FrameOutWithMessage();
-                    func_00160BA8();
+                    MovieDebug_SyncWaitMsgStub();
                 }
                 cnt++;
             }

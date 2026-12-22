@@ -19,7 +19,7 @@ int TkMenuGetWeapon(int idx);
 void Menu_DrawWeaponAbilities(int x, int y, void *w);
 void TkMn2DrawScissorWipeY(int a, int b, int c, int d);
 
-void func_0024B828(void)
+void MenuItem_LoadTargetIconPos(void)
 {
     TkMn2SeqGetPos(g_TkMenuTargetSeqPosLinmLine, g_TkMenuTargetIconPosA);
     TkMn2SeqGetPos(g_TkMenuTargetSeqPosRinmLine, g_TkMenuTargetIconPosB);
@@ -167,7 +167,7 @@ int Menu_FindFlagged(SysEntry *tbl, int i, int end) {
 void MenuItem_PackGear(void) {
     SysEntry *table = (SysEntry *)0x1d57300;
     int next = 0;
-    int count = func_002249A8();
+    int count = TkMn2GetListCount();
     int i;
     for (i = 0; i < count; i++) {
         if (table[i].b2 == 0) {
@@ -188,7 +188,7 @@ void MenuItem_CountGearByOwner(void) {
     SysEntry *e = (SysEntry *)0x1d57300;
     int i;
     int j;
-    int count = func_002249A8();
+    int count = TkMn2GetListCount();
 
     for (i = 0; i < 7; i++) {
         for (j = 1; j >= 0; j--) {
@@ -222,7 +222,7 @@ int MenuItem_SortGearByOwner(void)
     u8 owner[0x400];
     s32 buf;
     SysEntry *table = (SysEntry *)0x1D57300;
-    int count = func_002249A8();
+    int count = TkMn2GetListCount();
     int i;
     int j;
     int pos = 0;
@@ -257,7 +257,7 @@ int MenuItem_SortGearByKind(void)
     u8 kind[0x400];
     s32 buf;
     SysEntry *table = (SysEntry *)0x1D57300;
-    int count = func_002249A8();
+    int count = TkMn2GetListCount();
     int i;
     int j;
     int pos;
@@ -425,10 +425,10 @@ void MenuItem_DrawGearList(Task *o)
         MenuItem_DrawGearCursor(o, 0, 0);
     }
     TkMn2DrawVertBar(g_TkMn2WShopScrollBarRect[0], g_TkMn2WShopScrollBarRect[1], g_TkMn2WShopScrollBarRect[2], g_TkMn2WShopScrollBarRect[3], o->firstRow, o->extent, (u16)o->itemCount);
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_0024C7D0(Task *window) { return 1; }
+int MenuItem_GearWindowCanClose(Task *window) { return 1; }
 
 void MenuItem_OpenGearWindow(void)
 {
@@ -443,10 +443,10 @@ void MenuItem_OpenGearWindow(void)
     t->targetRow = 0;
     t->update = MenuItem_GearWindowCtrl;
     t->draw = MenuItem_DrawGearList;
-    t->canClose = func_0024C7D0;
+    t->canClose = MenuItem_GearWindowCanClose;
     t->layer = one;
     t->requiredSelections = 2;
-    t->itemCount = func_002249A8();
+    t->itemCount = TkMn2GetListCount();
     t->selectionStep = -1;
     t->extent = 9;
     g_TkMenuItemGearWindow = t;
@@ -609,7 +609,7 @@ int TOAmapGetItemType(int idx)
     return e->h0;
 }
 
-int func_0024CBF0(int idx)
+int TOAmapGetItemNum(int idx)
 {
     SysEntry *e = SYS_TBL;
 
@@ -1034,7 +1034,7 @@ int MenuAbility_CommandTargetMask(int id)
     return ret;
 }
 
-void func_0024DA50(Task *window) {
+void MenuItem_TargetWindowRegisterNop(Task *window) {
 }
 
 void MenuItem_TargetWindowCtrl(Task *o)
@@ -1300,12 +1300,12 @@ void MenuItem_TargetWindowDraw(Task *t)
     TkVU1SyncPath();
 }
 
-int func_0024E1B0(Task *window)
+int MenuItem_TargetWindowCanClose(Task *window)
 {
     return 1;
 }
 
-int func_0024E1B8(Task *window, int index, int action)
+int MenuItem_TargetWindowCheck(Task *window, int index, int action)
 {
     return 1;
 }
@@ -1335,13 +1335,13 @@ void MenuItem_OpenTargetWindow(s32 a, s32 b, s32 c)
         }
     }
     MENU_RAW(t)->words[1] = b;
-    t->onRegister = func_0024DA50;
+    t->onRegister = MenuItem_TargetWindowRegisterNop;
     t->update = MenuItem_TargetWindowCtrl;
     MENU_RAW(t)->words[2] = c;
     MENU_RAW(t)->words[0] = a;
     t->draw = MenuItem_TargetWindowDraw;
-    t->canClose = func_0024E1B0;
-    t->control.check = func_0024E1B8;
+    t->canClose = MenuItem_TargetWindowCanClose;
+    t->control.check = MenuItem_TargetWindowCheck;
     t->layer = 2;
     t->openStep = 0x155;
     t->selection = g_TkMenuItemTargetCursorMemo[a];
@@ -1695,7 +1695,7 @@ void func_0024EC70(Task *obj)
     func_0024EC48(obj);
 }
 
-int func_0024EC78(Task *window, int idx, int action)
+int MenuAbility_EntryUsable(Task *window, int idx, int action)
 {
     SysEntry *e = SYS_TBL;
 
@@ -1879,15 +1879,15 @@ void MenuItem_ListWindowDraw(Task *t) {
     if (MENU_GRID(t)->count != 0) {
         MenuItem_DrawListCursor(t, 0x1E, baseY);
     }
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_0024F3E0(Task *window)
+int MenuItem_ListWindowCanClose(Task *window)
 {
     return 1;
 }
 
-int func_0024F3E8(Task *window, int idx, int action)
+int MenuItem_EntryUsable(Task *window, int idx, int action)
 {
     SysEntry *e = SYS_TBL;
 
@@ -1961,7 +1961,7 @@ loop:
         g_TkMenuItemCursorMode = 0;
         TkMenuItemClearWindow();
         g_TkMenuItemListWindow->requiredSelections = 1;
-        g_TkMenuItemListWindow->control.check = func_0024F3E8;
+        g_TkMenuItemListWindow->control.check = MenuItem_EntryUsable;
         TkMenuItemRefresh(0);
         func_0024ECE0();
         *state = 3;
@@ -2402,14 +2402,14 @@ loop:
     }
 }
 
-void func_00250040(void)
+void MenuItem_StepStatusPlateTick(void)
 {
     g_MenuAbilityStatusPlateTick++;
 }
 
 void MenuItem_InitScreenLayout(void) {
     TkMenuSetScreenX2Flag(1);
-    func_0024B828();
+    MenuItem_LoadTargetIconPos();
     TOSeqGetRect(1, g_MenuItemSeqRectIScroll, &g_TkMenuItemListRect[0], &g_TkMenuItemListRect[1], &g_TkMenuItemListRect[2], &g_TkMenuItemListRect[3]);
 }
 
@@ -2419,7 +2419,7 @@ Task *MenuItem_OpenListWindow(s32 a)
 
     t->update = MenuItem_ListWindowCtrl;
     t->draw = MenuItem_ListWindowDraw;
-    t->canClose = func_0024F3E0;
+    t->canClose = MenuItem_ListWindowCanClose;
     t->layer = 1;
     t->owner = 0;
     t->selection = 0;
@@ -2450,7 +2450,7 @@ Task *MenuItem_OpenListWindow(s32 a)
         t->group = 0;
         break;
     case 2:
-        t->control.check = func_0024EC78;
+        t->control.check = MenuAbility_EntryUsable;
         t->group = 3;
         t->extent = 9;
         t->x = 0x1D;
@@ -2499,7 +2499,7 @@ void MenuItem_Open(Task *t)
     b[1] = TkMenuItemHelp(1);
     b[2] = TkMenuItemHelp(9);
     b[3] = TkMenuItemHelp(2);
-    func_002375F8(MenuItem_IsUsable, a, b, 4, 2);
+    TkMenuOpenSubCmdWindowStdWidth(MenuItem_IsUsable, a, b, 4, 2);
     MenuSubCmd_CenterOpen();
     TkMenuSetSubCmdWindowCursor(0);
     func_0024ECE0();
@@ -2542,7 +2542,7 @@ void TkMenuCtrlAbility(Task *o)
     pad = TOMenuGetControlPad();
     rep = TOMenuGetControlPadRep();
     TOMenuGetControlPadTrg();
-    func_0024B620(0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
+    TkMenuFaceSlideUpdateNop(0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
     st = *state;
 loop:
     switch (st) {
@@ -2571,7 +2571,7 @@ loop:
         if (TkMenuGetPlayerListMax() < 2) {
             break;
         }
-        if (func_002429D0() == 0) {
+        if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
         if ((rep & 4) && pad == 4) {
@@ -2789,5 +2789,5 @@ void TkMenuCloseItemWindows(void) {
     TOSeqStopScene(1, g_MenuAbilitySeqScene10);
 }
 
-void func_00250CF8(void) {
+void MenuAbility_RemoveNop(void) {
 }

@@ -30,7 +30,7 @@ extern char g_OpDvdDebugPrintFmt[]; /* printf format of op_dvd_debug_print/op_dv
 
 
 void TkMenuDrawInitString(void);
-void func_00245598(void);
+void TkMenuDrawEndTag(void);
 void TkMenuSendDmaVif1(u8 *buf);
 
 /* GS privileged registers of read circuit 2 */
@@ -41,7 +41,7 @@ void TkMenuSendDmaVif1(u8 *buf);
 #define GS_DISPFB1  (*(volatile unsigned long *)0x12000070) /* volatile: GS DISPFB1 (HW MMIO) */
 #define GS_DISPLAY1 (*(volatile unsigned long *)0x12000080) /* volatile: GS DISPLAY1 (HW MMIO) */
 
-/* initializers of local 4-word tables (func_00265F78, func_00265FB8) */
+/* initializers of local 4-word tables (NkzGetTidusLimitCursorSpeed, NkzGetTidusLimitTargetWidth) */
 typedef struct IntTab4 { int v[4]; } IntTab4;
 extern IntTab4 g_NkzTidusLimitCursorSpeedTable;
 extern IntTab4 g_NkzTidusLimitTargetWidthTable;
@@ -154,7 +154,7 @@ typedef struct YanagiFieldWork {
 } YanagiFieldWork;
 
 int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w);
-void func_00275320(void *buf);
+void pppDrawRainGetCameraPos(void *buf);
 void pppDrawRainRespawnDrop(YanagiStreak *m, YanagiFieldKey *key, float *pos, int a);
 void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);
 void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx);

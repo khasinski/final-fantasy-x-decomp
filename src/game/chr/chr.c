@@ -1428,14 +1428,14 @@ void Ch_InitAll(void)
 
 void Ch_DrawMainSituation(int mode)
 {
-    func_0010C780(mode);
+    Ch_SysDrawSetSituation(mode);
     Sg_MFIFOReset();
     Ch_DrawMain();
     Sg_MFIFOEnd();
     Sg_MFIFOSync();
-    func_0010C780(0);
+    Ch_SysDrawSetSituation(0);
     op_gs1_transfer();
-    if (func_0010BE28()) {
+    if (Ch_TextureGetFixedUploaded()) {
         op_gs1_transfer_flush();
     }
 }
@@ -1541,7 +1541,7 @@ void Sg_EventjumpDispose(void)
     Ch_DisposeAll();
     Ch_BlkDisposeAll();
     Ch_DisposeAllMGRP();
-    func_0010D720();
+    Sg_PLightDispose();
 }
 
 /* DEBT(TYPE): The original call passes 1000000 in a0. The callee reads f12. */
@@ -1566,16 +1566,16 @@ void Sg_EventjumpInit(s32 n)
     Sg_SetMapAlphaFast(1);
     Sg_SetMovieGomiAvoid(0);
     Sg_PlayerSetDirFix(0, 0);
-    func_0010C780(0);
+    Ch_SysDrawSetSituation(0);
     _chr_Sg_SetSuimen(1000000);
     Sg_SetWaterLimit(1000000.0f);
     _chr_Light_Set(0, 0x53, 0x53, 0x53, 0x82, 0x4C);
     _chr_Light_Set(1, 0x37, 0x37, 0x37, 0x136, 0xE);
     _chr_Light_Set(2, 0x12, 0x12, 0xD, 0x82, 0x11C);
     _chr_Light_Set(3, 0x50, 0x5A, 0x69, 0, 0);
-    func_00115F70(1);
+    Sg_SetPlayerCameraFollowBit1(1);
     Sg_GlobalInitWind();
-    func_0010C130(1);
+    Ch_DrawSetShadowSemi(1);
     Ch_DrawSetShadowColor(0, 0, 0);
     Ch_DrawSetShadowDir(0xE1, 0x2D);
     Sg_IdEventInitAll();

@@ -6,7 +6,7 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-OpMdDrawReq *func_00198860(R2ObjA8 *sim) {
+OpMdDrawReq *rcbgPSimGetDrawRequest(R2ObjA8 *sim) {
     return &sim->model->drawState.request;
 }
 
@@ -15,7 +15,7 @@ void rcbgPalInit(RcPaletteAnimation *p)
     func_002EF0D0(p, 0, sizeof(*p));
 }
 
-void func_00198880(RcPaletteAnimation *p)
+void rcbgPalFini(RcPaletteAnimation *p)
 {
 }
 

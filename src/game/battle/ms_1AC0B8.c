@@ -745,18 +745,18 @@ void MsRandMize(s32 arg0)
     /* DEBT(ORDER): independent seed updates retain original scheduling. */
     g_MsRndSeed = (seed * 0x420C56D7) + 0x2E0A;
     g_MsRndSeedClock = (seed * 0x599E67E6) + 0x301D;
-    func_001ACEA0();
+    MsRnd();
     output = g_MsRandState;
     do
     {
         remaining -= 1;
-        *output = func_001ACEA0();
+        *output = MsRnd();
         output += 1;
     } while (remaining >= 0);
 }
 
 /* random number generator: LCG with multiplier 0x5D588B65 on the seed g_MsRndSeed */
-int func_001ACEA0(void) {
+int MsRnd(void) {
     s32 seed = g_MsRndSeed * 0x5D588B65 + 0x3C35;
     g_MsRndSeed = (seed >> 16) + (seed << 16);
     return g_MsRndSeed & 0x7FFFFFFF;
@@ -765,7 +765,7 @@ int func_001ACEA0(void) {
 float frnd(void) {
     union { u32 u; float f; } v;
 
-    v.u = (func_001ACEA0() & 0x7FFFFF) | 0x3F800000;
+    v.u = (MsRnd() & 0x7FFFFF) | 0x3F800000;
     return v.f;
 }
 
@@ -787,6 +787,6 @@ int brnd(int i) {
     return g_MsRandState[i] & 0x7FFFFFFF;
 }
 
-u8 *func_001ACFC8(void) {
+u8 *MsGetVectorBuildDateString(void) {
     return g_MsVectorBuildDateString;
 }

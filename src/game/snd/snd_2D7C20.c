@@ -73,7 +73,7 @@ void SndSepTransSepOnly(void *a, int b)
 void SndStandbySepWave(void)
 {
     D_0078BA1C = 1;
-    func_00251DC8();
+    SqsWaveQueueLoad();
 }
 
 void SndStandbyBattleWaveBlock(SqsBankHdr *bank, int size)
@@ -124,7 +124,7 @@ void SndSortCommonWave(void *p)
     if (p == 0) {
         p = g_SndDefaultCommonWaveList;
     }
-    func_00251D10((int)p); /* DEBT(CAST): the RPC argument slots of SqsIopCommandAppend are plain ints */
+    SqsWaveSlotFreeAll((int)p); /* DEBT(CAST): the RPC argument slots of SqsIopCommandAppend are plain ints */
 }
 
 void SndSetWaveData(s16 *arg0)

@@ -127,7 +127,7 @@ s32 Native_101d_SetVarSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-s32 *func_00126D08(void)
+s32 *TkGetBuildDateStringB(void)
 {
     return &g_TkBuildDateStringB;
 }

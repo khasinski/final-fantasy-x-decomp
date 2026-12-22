@@ -140,7 +140,7 @@ void SndClearFootStatus(void) {
     g_SndEventMask.cur = 0;
 }
 
-void func_002D6C08(void) {
+void SndResetFootStatus(void) {
     g_SndFoot3dMask.cur = 0;
     g_SndFootMask.cur = 0xFFFFFFFF;
     g_SndKinuMask.cur = 0xFFFFFFFF;

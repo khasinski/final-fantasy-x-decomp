@@ -93,7 +93,7 @@ u8 MsGetChrEffectLevel(u8 id) {
     return 0;
 }
 
-u8 func_001B5560(int arg) {
+u8 MsGetChrEffectVariable(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->effectVar;
@@ -210,13 +210,13 @@ int msSetChrVisibleReq(int id, int idx, int v) {
     if (chr != 0) {
         if (vis != 0) {
             Ch_SetHideBattle(chr, 0);
-            func_00110718(chr, 0);
+            Ch_SetHideEffect(chr, 0);
             Ch_EnMapID(chr, c->f32);
             Ch_SetCalcNorm(chr, c->f33);
             msSetChrShadowReq(c, 1, -1);
         } else {
             Ch_SetHideBattle(chr, 1);
-            func_00110718(chr, 1);
+            Ch_SetHideEffect(chr, 1);
             Ch_EnMapID(chr, 0);
             Ch_SetCalcNorm(chr, 0);
             msSetChrShadowReq(c, 1, 0);
@@ -245,13 +245,13 @@ after_chr:
             if (wchr != 0) {
                 if (vis != 0) {
                     Ch_SetHideBattle(wchr, 0);
-                    func_00110718(wchr, 0);
+                    Ch_SetHideEffect(wchr, 0);
                     Ch_EnMapID(wchr, s->f32);
                     Ch_SetCalcNorm(wchr, s->f33);
                     msSetChrShadowReq(s, 1, -1);
                 } else {
                     Ch_SetHideBattle(wchr, 1);
-                    func_00110718(wchr, 1);
+                    Ch_SetHideEffect(wchr, 1);
                     Ch_EnMapID(wchr, 0);
                     Ch_SetCalcNorm(wchr, 0);
                     msSetChrShadowReq(s, 1, 0);
@@ -279,7 +279,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
     chr = c->chr;
     if (chr != 0) {
         Ch_SetHideBattle(chr, 0);
-        func_00110718(chr, 0);
+        Ch_SetHideEffect(chr, 0);
         if (vis == 0) {
             c->visibleOut = 0;
             Ch_SetHideEvent(chr, 1);
@@ -292,7 +292,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
             chr = s->chr;
             if (chr != 0) {
                 Ch_SetHideBattle(chr, 0);
-                func_00110718(chr, 0);
+                Ch_SetHideEffect(chr, 0);
                 if (vis == 0) {
                     Ch_SetHideEvent(chr, 1);
                 }
@@ -450,7 +450,7 @@ void MsClearBodyHitBits(int mask) {
     }
 }
 
-int func_001B6160(u8 id, int b) {
+int MsSetChrBodyHitById(u8 id, int b) {
     return msSetChrBodyHit(MsGetChr(id), 2, b);
 }
 

@@ -378,7 +378,7 @@ void KeLnsAttach_Draw(ParticleAttachDraw *arg, int flags)
     }
 }
 
-void func_0027FF00(AttachWork *o) {
+void KeLnsAttach_Init(AttachWork *o) {
     o->anim = 0;
     o->lens = (void *)&g_KeLensDummy;
 }
@@ -445,7 +445,7 @@ void KeLnsAttach_SetShp(AttachWork *w, ShapeAnimation **p) {
     KeLnsShpPlay_Reset(&w->cursor, p);
 }
 
-void func_00280168(AttachWork *o) {
+void KeLnsStretch_Init(AttachWork *o) {
     o->anim = 0;
     o->lens = (void *)&g_KeLensDummy;
 }
@@ -525,7 +525,7 @@ void KeLnsScale_Draw(ParticleTimedDraw *arg, int flags)
     KeLnsShpPlay_Draw(&pl);
 }
 
-void func_002803A8(AttachWork *o) {
+void KeLnsScale_Init(AttachWork *o) {
     o->anim = 0;
     o->lens = (void *)&g_KeLensDummy;
 }

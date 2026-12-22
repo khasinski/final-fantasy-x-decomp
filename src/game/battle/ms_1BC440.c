@@ -914,11 +914,11 @@ int MsPayGIL(int cost) {
     return r;
 }
 
-s32 func_001BE5A0(u8 id) {
+s32 MsGetSaveAP(u8 id) {
     return g_SaveData.slot[id].ap;
 }
 
-s32 func_001BE5C0(int id) {
+s32 MsGetSaveNextAP(int id) {
     return g_SaveData.slot[(u8)id].nextAp;
 }
 
@@ -950,7 +950,7 @@ u32 MsSaveAddAP(int a, int b) {
     return next;
 }
 
-int func_001BE7B8(int id) {
+int MsGetSaveSP(int id) {
     return g_SaveData.slot[(u8)id].sphereLevels;
 }
 

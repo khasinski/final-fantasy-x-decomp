@@ -196,7 +196,7 @@ extern s32 g_TOPktBuffKickLimit;
 s32 TOGetWordCount(s32 id, u8 *text);
 int TOGetWordCountLimit(int id, u8 *text, int limit);
 s32 TOTextScrollStepLang(MenuCmd *win);
-s32 func_00202B18();
+s32 _TOCloseMessageWaitNormal();
 
 void *TOAdpSetEnvScreenScissor(void *list);
 
@@ -206,9 +206,9 @@ void *TOAdpIconSpriteTriple(void *list, int a, int b);
 
 void *TOAddPktMenuIcon(void *list, int a, int b, u8 c);
 
-void *func_001F9938(void *list, int a, int b, int c);
+void *TOAdpBtlIcon(void *list, int a, int b, int c);
 
-void *func_001F9D50(void *list, int a, int b, int c);
+void *TOAdpButtonIcon(void *list, int a, int b, int c);
 
 void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 
@@ -411,7 +411,7 @@ extern Task *g_TkMenuStatusPageWindowTasks[];
 
 extern s32 g_TkMenuSummonGrowState;
 
-void func_00204C60(int id);
+void TOSetNewPageMessage(int id);
 
 typedef struct Ent32 {
     s16 h0;

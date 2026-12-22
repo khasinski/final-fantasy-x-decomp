@@ -23,7 +23,7 @@ void rcfxSpringInit(RcfxSpring *o) {
     o->base.w8 = 0;
     o->base.id = 0x30005;
     o->base.destroy = rcfxSpringDelete;
-    o->base.reset = func_001A4BD0;
+    o->base.reset = rcfxSpringResetStub;
     o->base.apply = rcfxSpringCalc;
     o->base.wC = 0;
     o->base.priority = 0;
@@ -51,7 +51,7 @@ void rcfxSpringSetCnt(RcfxSpring *o, s32 n) {
     o->rest = _rcRealloc(o->rest, n * sizeof(*o->rest), g_RcfxSpringSrcName, 0x38);
 }
 
-void func_001A4BD0(RcfxForce *base, R2Obj1A44 *particles)
+void rcfxSpringResetStub(RcfxForce *base, R2Obj1A44 *particles)
 {
 }
 

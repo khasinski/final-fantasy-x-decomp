@@ -402,7 +402,7 @@ s32 MsCameraFindTopSlot(s32 id) {
     return best;
 }
 
-u32 func_001A6660(u32 a) {
+u32 MsCameraIDClearPriorityHi(u32 a) {
     u32 hi = (a >> 16) & 0xF;
     a &= 0xFF00FFFF;
     return a | (hi << 16);
@@ -457,7 +457,7 @@ int MsCameraGetNum(int a) {
     return r;
 }
 
-int func_001A6828(int a) {
+int MsCameraIsCurrentID(int a) {
     return MsCameraGetID(a) == a ? -1 : 0;
 }
 
@@ -514,7 +514,7 @@ int MsCameraFree(int id)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (func_001A6660(g_MsCameras[id & 0xFF].slot[i].id) == func_001A6660(id)) {
+        if (MsCameraIDClearPriorityHi(g_MsCameras[id & 0xFF].slot[i].id) == MsCameraIDClearPriorityHi(id)) {
             g_MsCameras[id & 0xFF].slot[i].id = 0;
             n++;
             g_MsCameras[id & 0xFF].slot[i].disabled = 0;
@@ -1612,7 +1612,7 @@ void MsCameraSetMoveDivide(int id, int which, float a, float b, float c, float d
     }
 }
 
-void func_001A9918(int i, float x, float y, float z) {
+void MsCameraSetShakeOffsetNow(int i, float x, float y, float z) {
     MsCameraTrack *r = &ms_camera_now->rec[i & 1];
 
     r->v90[0] = x;
@@ -1622,7 +1622,7 @@ void func_001A9918(int i, float x, float y, float z) {
 
 void MsCameraSetShakeOffset(int a, int i, float x, float y, float z) {
     if (MsCameraGetID(a) == a) {
-        func_001A9918(i, x, y, z);
+        MsCameraSetShakeOffsetNow(i, x, y, z);
     }
 }
 

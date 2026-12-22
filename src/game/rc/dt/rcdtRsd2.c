@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
 
-void func_0019D688(W3Reader *p)
+void rcdtParseDelete(W3Reader *p)
 {
     rcdtParseFini(p);
     _rcFree(p);
@@ -196,7 +196,7 @@ float rcdtParseGetFloat(W3Reader *r)
     return f;
 }
 
-float func_0019DC30(W3Reader *r)
+float rcdtParsePeekTextFloat(W3Reader *r)
 {
     return (float)atof(r->cur);
 }
@@ -229,7 +229,7 @@ int rcdtParseGetInt(W3Reader *r)
     return v;
 }
 
-int func_0019DD18(W3Reader *r)
+int rcdtParsePeekTextInt(W3Reader *r)
 {
     return func_002ED098(r->cur);
 }
@@ -300,7 +300,7 @@ float rcdtParseGetFloatBE(W3Reader *r) {
     return w.f;
 }
 
-s64 func_0019DF10(W3Reader *r) {
+s64 rcdtParseGetIntBEAsLong(W3Reader *r) {
     u32 w;
 
     w = *(u32 *)r->cur;
@@ -309,7 +309,7 @@ s64 func_0019DF10(W3Reader *r) {
     return *(s64 *)&w;
 }
 
-u32 rcdtParseGetLongBE(W3Reader *r) {
+u32 rcdtParseGetIntBE(W3Reader *r) {
     u32 temp_16 = *(u32 *)r->cur;
     rcdtParseAdvance(r, 4);
     return (temp_16 << 0x18) | ((temp_16 >> 0x18) | (((temp_16 >> 8) & 0xFF00) | ((temp_16 & 0xFF00) << 8)));
@@ -407,7 +407,7 @@ void rcdtRsd2Fini(RsdData *d) {
     }
 }
 
-int func_0019E248(RsdData *d, char *file) {
+int rcdtRsdLoad(RsdData *d, char *file) {
     RsdKeys keys;
     char dir[0x100];
     char path[0x100];
@@ -477,7 +477,7 @@ int func_0019E248(RsdData *d, char *file) {
         }
     }
     if (rd != 0) {
-        func_0019D688(rd);
+        rcdtParseDelete(rd);
     }
     if (blk != 0) {
         rcdtChunkDelete(blk);
@@ -546,7 +546,7 @@ void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
         p++;
     }
     if (rd != 0) {
-        func_0019D688(rd);
+        rcdtParseDelete(rd);
     }
     if (blk != 0) {
         rcdtChunkDelete(blk);
@@ -668,7 +668,7 @@ void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
         p++;
     }
     if (rd != 0) {
-        func_0019D688(rd);
+        rcdtParseDelete(rd);
     }
     if (blk != 0) {
         rcdtChunkDelete(blk);
@@ -733,7 +733,7 @@ void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file) {
         p++;
     }
     if (rd != 0) {
-        func_0019D688(rd);
+        rcdtParseDelete(rd);
     }
     if (blk != 0) {
         rcdtChunkDelete(blk);

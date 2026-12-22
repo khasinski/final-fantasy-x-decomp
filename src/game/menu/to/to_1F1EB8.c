@@ -303,11 +303,11 @@ void TOMkpValueFontSRight(int a, int b, int c, int d)
 
 void TOMkpButtonIconCode(u8 *s, int b, int c)
 {
-    g_TOPktCursor = func_001F9D50(g_TOPktCursor, s[1] - 0x34, b, c);
+    g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1] - 0x34, b, c);
     TOCtrlPkt();
 }
 
-void func_001F3068(int a, int b, int cArg)
+void TOMkpMenuIcon(int a, int b, int cArg)
 {
     u8 c = cArg;
     g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, a, b, c);
@@ -316,7 +316,7 @@ void func_001F3068(int a, int b, int cArg)
 
 void TOMakePktBtlIcon(int a, int b, int c)
 {
-    g_TOPktCursor = func_001F9938(g_TOPktCursor, a, b, c);
+    g_TOPktCursor = TOAdpBtlIcon(g_TOPktCursor, a, b, c);
     TOCtrlPkt();
 }
 
@@ -334,7 +334,7 @@ void TOMakePktBtlDamageNumRGBA(int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 
 void TOMkpButtonIcon(int a, int b, int c)
 {
-    g_TOPktCursor = func_001F9D50(g_TOPktCursor, a, b, c);
+    g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, a, b, c);
     TOCtrlPkt();
 }
 

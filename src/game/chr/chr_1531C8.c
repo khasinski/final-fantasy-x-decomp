@@ -283,7 +283,7 @@ int Native_507f_ChrSetModelAlpha(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_5080_ChrSetHiju(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5080_ChrSetHitHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float r1;
     Chr *r2;
@@ -293,7 +293,7 @@ int Native_5080_ChrSetHiju(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (r2 == 0) {
         return 0;
     }
-    func_00110C48(r2, r1);
+    Ch_SetHitHeight(r2, r1);
     return 0;
 }
 

@@ -65,7 +65,7 @@ extern u8 D_01B02078[];
 extern u8 D_01B020E8[];
 
 void MsSetChrShadow(u8, s32);
-int func_001B85B0(s32);
+int MsCheckChrDisableJump(s32);
 int MsSetDamage(int a, int v, int z);
 
 void func_01B02C90(void *, void *, void *);
@@ -470,7 +470,7 @@ retry:
             Ovl09245VecObj *p1350 = &D_01B01320.b;
             Ovl09245VecObj *p1090 = &D_01B01090;
             u8 *p1120 = D_01B01120;
-            if (func_001B85B0(ctx->p1C->w54) == 0) {
+            if (MsCheckChrDisableJump(ctx->p1C->w54) == 0) {
                 void **cmd = st.s10.u10.p;
                 u8 *pA48 = D_01B00A48;
                 st.s10.u10.p[0] = p1320;

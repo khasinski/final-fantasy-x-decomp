@@ -31,7 +31,7 @@ int MsGetCommandMP(int owner, BattleActionData *ent); /* as in t4.h */
 void TOMkpValueFontLClutRightType(int a, int text, int x, int y, int c);
 
 struct MenuCmd;
-s32 func_00202AD8(struct MenuCmd *m);
+s32 _TOWaitMessageWaitNormal(struct MenuCmd *m);
 void TOTextScrollTick(struct MenuCmd *m);
 
 int AtelGetHyoukaMenuEnable(void);
@@ -110,8 +110,8 @@ extern char g_TOFmtFixed2[]; /* number format string */
 extern s32 g_TOSeqWindowColor0; /* window colours */
 extern s32 g_TOSeqWindowColor1;
 
-int func_00160C20(void);
-int func_00160C30(void);
+int MovieGetMsgWorkBase(void);
+int MovieGetMsgWorkSize(void);
 void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f); /* as defined in c_20B6A8.c */
 /* GS frame-buffer setup (c_20C700) */
 extern s32 g_TOMovieMsgWorkBase;
@@ -133,7 +133,7 @@ extern V4Rect4 g_TOBtlElementLampOffShapeIds;
 
 extern char g_MsSePlayDebugFmt[];
 
-void *func_001FE1C8(void *list, int b, int c, int d, int e, int f, u32 g, u32 h); /* as defined in c_1FDD78.c */
+void *TOAddPktShapeXYWHC2(void *list, int b, int c, int d, int e, int f, u32 g, u32 h); /* as defined in c_1FDD78.c */
 
 void TOFuncPadMessageInputValue(int id);
 

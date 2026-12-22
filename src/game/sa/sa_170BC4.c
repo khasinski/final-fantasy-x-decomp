@@ -95,7 +95,7 @@ void SaExpandFieldsTwoSources(u64 dst, u64 first, u64 groups, u64 second)
 void task_init_asm(void);
 INCLUDE_HASM("game/sa/sa_170BC4", task_init_asm);
 
-void func_00170FF8(void *task)
+void task_slot_free(void *task)
 {
     MMI_SQ_ZERO(0xB0, task);
 }

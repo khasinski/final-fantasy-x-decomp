@@ -14,8 +14,8 @@ void rcbgTrxPairSetNo_thunk(W3ImgPair *p, int v) {
     rcbgTrxPairSetNo(p, v);
 }
 
-int func_0019D010(W3ImgPair *o) {
-    return func_0019A5F0(o);
+int Yn_FpTrxTexGetCnt(W3ImgPair *o) {
+    return rcbgTrxPairGetCnt(o);
 }
 
 void Yn_FpTrxTexSetAddr(W3ImgPair *o, V2Tex0 tex) {

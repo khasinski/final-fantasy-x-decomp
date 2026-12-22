@@ -379,7 +379,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         if (--s->remaining == 0)
             s->state = 20;
         else
-            s->delay = func_001ACEA0() % 5 + 5;
+            s->delay = MsRnd() % 5 + 5;
         break;
     case 20:
         call_func_01B0A598(&D_01B01340, D_01B00C38);

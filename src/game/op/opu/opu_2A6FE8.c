@@ -1927,7 +1927,7 @@ typedef struct EncSurface {
 } EncSurface;
 
 void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
-void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
+void op_zbuf_fill(s32);void op_ota_encount1_draw(void *arg0, void *slot)
 {
     EncWork *w = (EncWork *)arg0;
     Oef2TextureCopy buf;
@@ -1983,7 +1983,7 @@ void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
     op_m_copy(scaleMatrix, w->scale);
     op_mul_m(projected, w->local, scaleMatrix);
     op_mul_m(projected, w->projection, projected);
-    func_002B2730(0);
+    op_zbuf_fill(0);
     op1_md_draw(&surface->model, request);
     op_spr_free(0x400);
 }
@@ -3190,7 +3190,7 @@ u16 *opu_file(ScriptThread *th, u16 *p)
                     DebugPrintf(g_OpuFileClutCountFmt, cnt);
                 }
                 for (i = 0; i < cnt; i++) {
-                    ptr = func_001175D8(chr, i, &nb);
+                    ptr = Ch_TextureGetClutPtr(chr, i, &nb);
                     DebugPrintf(g_OpuFileClutWriteFmt, i, nb);
                     func_002F0008(path, g_OpuFileClutPathFmt, chrno, i);
                     fd = sceOpen(path, 0x602);
@@ -3218,7 +3218,7 @@ typedef struct MimicPart {
 typedef struct OpuMimicWork {
     OpCharacterStatus *srcEntry;
     OpCharacterStatus *dstEntry;
-    void *mdcBuf;                 /* EE address returned by func_001E4F20 */
+    void *mdcBuf;                 /* EE address returned by MsGetEffectMemory */
     s16 maxParts;
     u16 numParts;
     u8 paused;
@@ -3285,7 +3285,7 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
         if (op_mdc_size_get_main((int)chr, 2, 1, 0) == 0) {
             return (u16 *)(p + 3);
         }
-        buf = (void *)func_001E4F20(0);
+        buf = (void *)MsGetEffectMemory(0);
         if (buf == 0) {
             if (g_OpDebugMode == 0) {
                 DebugPrintf(g_OpuMdcMakeMallocErrMsg);

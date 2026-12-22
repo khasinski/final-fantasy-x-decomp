@@ -15,46 +15,46 @@ int dvd_cd_modulesize_file(void) {
     if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
-            return func_00171E90();
+            return dvd_cd_modulesize_file_lang2();
         case 3:
-            return func_00171D28();
+            return dvd_cd_modulesize_file_lang3();
         case 4:
-            return func_00171D70();
+            return dvd_cd_modulesize_file_lang4();
         case 5:
-            return func_00171ED8();
+            return dvd_cd_modulesize_file_lang5();
         case 6:
-            return func_00171E00();
+            return dvd_cd_modulesize_file_lang6();
         case 0:
         default:
-            return func_00171DB8();
+            return dvd_cd_modulesize_file_lang0();
         case 1:
-            return func_00171E48();
+            return dvd_cd_modulesize_file_english();
         }
     }
-    return func_00171E48();
+    return dvd_cd_modulesize_file_english();
 }
 
 int dvd_cd_sizetbl_file(void) {
     if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
-            return func_00171E50();
+            return dvd_cd_sizetbl_file_lang2();
         case 3:
-            return func_00171CE8();
+            return dvd_cd_sizetbl_file_lang3();
         case 4:
-            return func_00171D30();
+            return dvd_cd_sizetbl_file_lang4();
         case 5:
-            return func_00171E98();
+            return dvd_cd_sizetbl_file_lang5();
         case 6:
-            return func_00171DC0();
+            return dvd_cd_sizetbl_file_lang6();
         case 0:
         default:
-            return func_00171D78();
+            return dvd_cd_sizetbl_file_lang0();
         case 1:
-            return func_00171E08();
+            return dvd_cd_sizetbl_file_english();
         }
     }
-    return func_00171E08();
+    return dvd_cd_sizetbl_file_english();
 }
 
 int dvd_cd_id_sector(void) {
@@ -228,11 +228,11 @@ void Cd_AllocHddInstallTable(void) {
     func_002EF0D0(g_CdHddInstallTable, 0, 512 * sizeof(HddInstallEntry));
 }
 
-void func_00162D38(void) {
+void CdAssertPcFileTblSet(void) {
     movie_err(g_CdAssertDvdModeOnlyPcFileTblSet, g_CdSrcFileName, 0x20C);
 }
 
-void func_00162D50(void) {
+void CdAssertPcLoad(void) {
     movie_err(g_CdAssertDvdModeOnlyPcLoad, g_CdSrcFileName, 0x211);
 }
 
@@ -412,7 +412,7 @@ int CdReadDirect(int a0, int a1, int a2, void *a3)
     return sceCdRead(a0, s0, (void *)a2, a3);
 }
 
-int func_001632B0(void) {
+int read_err_disp_check(void) {
     if (g_CdReadErrDisp != 0) {
         return TODebugGetPadPrintFlag();
     }
@@ -653,7 +653,7 @@ int hdd_mount_flg_get(void);
 void read_chgname_init(void);
 void pc_fat_index_filename_set(void);
 void hdd_install_init(int a);
-void func_00165398(int v);
+void CdSetReadModeSpindle(int v);
 void CdSetReadFuncs(int a);
 u8 *pc_module_sizetbl_set(void);
 s32 pc_sizetbl_set(void);
@@ -1161,11 +1161,11 @@ int CdReadSync(int mode)
     }
 }
 
-void *func_00164A30(void) {
+void *CDfileName_CD(void) {
     return g_CdMediaNameDvdFile;
 }
 
-void func_00164A40(void)
+void cd_read_thread_loop(void)
 {
     for (;;) {
         D_0078E498.f68();
@@ -1178,7 +1178,7 @@ void func_00164A70(int vArg) {
     D_0030DE41 = v;
 }
 
-void func_00164A80(int v) {
+void CdSetInitStandbyFlag(int v) {
     D_0030DE44 = v;
 }
 
@@ -1202,7 +1202,7 @@ void CdEnvInit(int mode)
     vt->fatBytes = dvd_cd_fat_size();
     vt->w48 = dvd_cd_fid_size();
     vt->w4C = dvd_cd_fat_data_size();
-    func_00165398(0);
+    CdSetReadModeSpindle(0);
     Sg_MemSetAlign(0x40);
     g_CdReadBuffer = (s32)user_malloc(0x1800, 10, (char *)g_CdSrcFileName, 0x6C9);
     hdd_head_reset();
@@ -1385,7 +1385,7 @@ void CdEnvInit(int mode)
     D_0078E498.request_index = -1;
     D_0078E498.reading = 0;
     D_0078E498.resetQueue();
-    g_CdTaskGroup->call.start(func_00164A40, 1, 0);
+    g_CdTaskGroup->call.start(cd_read_thread_loop, 1, 0);
     hdd_mount_flg_get();
 }
 
@@ -1408,7 +1408,7 @@ void cd_read_q_clear(int id)
     }
 }
 
-void func_00165398(int v)
+void CdSetReadModeSpindle(int v)
 {
     switch (v) {
     case 0:
@@ -1499,10 +1499,10 @@ void CdSetReadFuncs(int a)
         PcReadFunc_set();
     } else {
         D_0078E498.f14 = CDfileSize_CD;
-        D_0078E498.fileName.dvd = func_00164A30;
+        D_0078E498.fileName.dvd = CDfileName_CD;
         D_0078E498.f68 = cd_read_thread;
-        D_0078E498.loadFile.dvd = func_00162D50;
-        D_0078E498.setFileTable.dvd = func_00162D38;
+        D_0078E498.loadFile.dvd = CdAssertPcLoad;
+        D_0078E498.setFileTable.dvd = CdAssertPcFileTblSet;
         D_0078E498.f04 = cd_module_file_sector_rel;
         D_0078E498.readSectors = CDfileReadSector_CD;
         D_0078E498.f88 = cd_QueueModuleRead;
@@ -1515,7 +1515,7 @@ void CdSetReadFuncs(int a)
     D_0078E498.resetQueue = Cd_ResetChannels;
     D_0078E498.setMode = CdSetReadFuncs;
     D_0078E498.f10 = CdSetModule;
-    D_0078E498.f7C = func_00165398;
+    D_0078E498.f7C = CdSetReadModeSpindle;
     D_0078E498.f84 = cd_SetBlockFlag;
     D_0078E498.f80 = cd_channel_state;
     D_0078E498.groupSectorOf = cd_module_file_sector;
@@ -1625,7 +1625,7 @@ void printf2(char *fmt, va_list ap)
     case 3: {
         int len = func_002F0840(slot);
         if (len != 0) {
-            func_002D9190(g_PrintfDebugTag, slot, len);
+            TkDebugTagPrintNop(g_PrintfDebugTag, slot, len);
         }
         break;
     }
@@ -1664,11 +1664,11 @@ void printf_init_over(int on)
     g_PrintfOutputMode = on;
 }
 
-void func_00165B00(void) {
+void printf_cut_nop(void) {
 }
 
 void printf_cut(void) {
-    printf_hook_set(func_00165B00);
+    printf_hook_set(printf_cut_nop);
     FlushCache(0);
     FlushCache(2);
 }

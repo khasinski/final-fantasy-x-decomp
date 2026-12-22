@@ -25,7 +25,7 @@ void TOBtlInitSimpleHelpMes(int i)
     g_TOBtlSimpleHelpMes[i].height = 0;
 }
 
-void func_00216FD8(int a) {
+void TOBtlCtrlSimpleHelpMesNop(int a) {
 }
 
 void TOBtlDrawSimpleHelpMes(int i)

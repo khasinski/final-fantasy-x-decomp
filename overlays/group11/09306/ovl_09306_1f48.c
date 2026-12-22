@@ -324,15 +324,15 @@ void func_01B01F48(Arg1F48 *a0)
             }
 
             {
-                s32 v0 = one - (func_001ACEA0() & 2);
+                s32 v0 = one - (MsRnd() & 2);
                 s1->w3C = v0 << 16;
             }
             {
-                s32 v0 = one - (func_001ACEA0() & 2);
+                s32 v0 = one - (MsRnd() & 2);
                 s1->w40 = -(v0 << 15);
             }
             {
-                s32 r = func_001ACEA0() & 2;
+                s32 r = MsRnd() & 2;
                 s7->p148 = s1;
                 {
                     void *v0;

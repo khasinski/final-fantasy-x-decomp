@@ -89,7 +89,7 @@ float Ch_GetScaleX(struct Chr *);
 float Ch_GetScaleY(struct Chr *);
 float Ch_GetScaleZ(struct Chr *);
 float Ch_GetDataScale(struct Chr *chr);
-int func_001B4E18(s32);
+int MsGetChrModelID(s32);
 struct Chr *func_001B4E58(s32);
 int MsGetChrPos(s32, float *);
 int MsGetChrDir(s32, float *);
@@ -235,7 +235,7 @@ s32 func_01B06F20(void)
     ofs[1] = D_01B00688;
     ofs[3] = 0.0f;
 
-    switch (D_01B011E4 = func_001B4E18(D_01B00690[0])) {
+    switch (D_01B011E4 = MsGetChrModelID(D_01B00690[0])) {
     case 0x1088:
         D_01B011E0 = 1;
         ofs[0] = dir[0] * 300.0f;

@@ -86,7 +86,7 @@ void Sg_MapInitAll(void)
 
     if (ffx_debugmode == 0)
     {
-        func_0011AAB8(1);
+        Sg_SetResource9(1);
         return;
     }
     value0 = Sg_RegGetPtr(5);
@@ -119,7 +119,7 @@ void Sg_MapInitAll(void)
     {
         func_002F072C(g_SgMapName2, (s8 *) value5);
     }
-    func_0011AAB8(1 - Sg_RegGetValue(9));
+    Sg_SetResource9(1 - Sg_RegGetValue(9));
 }
 
 void Sg_MapSaveNamesToReg(void)
@@ -258,7 +258,7 @@ int Sg_IdProject(Quad *out, void *a1, void *a2)
     return 0;
 }
 
-void func_00123010(void)
+void Sg_IdToggleColorBySurface(void)
 {
     g_SgIdColorBySurface = (g_SgIdColorBySurface + 1) & 1;
 }

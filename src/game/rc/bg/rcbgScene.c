@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/rc_bg_ext.h"
 
-void func_00198F10(void)
+void rcbgPreProc(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -20,7 +20,7 @@ void func_00198F10(void)
     rcbgSceneProc(pool);
 }
 
-void func_00198F38(void)
+void rcbgPreDraw(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -33,7 +33,7 @@ void func_00198F38(void)
     rcbgSceneDraw(pool);
 }
 
-void func_00198F60(void)
+void rcbgPreDrawLayerChadist(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -43,7 +43,7 @@ void func_00198F60(void)
     } else {
         pool = 0;
     }
-    func_001994E0(pool);
+    rcbgSceneDrawLayerChadist(pool);
 }
 
 void rcbgPreSetSceneNo(int i)
@@ -189,7 +189,7 @@ void rcbgSceneProc(W3Pool *p) {
     rcbgSceneProcLayer(p);
 }
 
-void func_001994E0(W3Pool *p) {
+void rcbgSceneDrawLayerChadist(W3Pool *p) {
     rcbgSceneSetChadist(p);
     rcbgSceneDrawLayerSorted(p, 0, 1);
 }
@@ -219,10 +219,10 @@ void rcbgSceneProcLayer(W3Pool *p) {
 
 void rcbgSceneDrawLayer(W3Pool *p) {
     rcbgSceneDrawLayerSorted(p, 0, 0);
-    op_func_after_ot3d_set(func_00199620, p, 0, 1);
+    op_func_after_ot3d_set(rcbgSceneDrawLayerAfterOt3d, p, 0, 1);
 }
 
-void func_00199620(void *pool, void *unused) {
+void rcbgSceneDrawLayerAfterOt3d(void *pool, void *unused) {
     rcbgSceneDrawLayerSorted(pool, 1, 0);
 }
 

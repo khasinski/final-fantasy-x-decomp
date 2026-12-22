@@ -56,9 +56,9 @@ void func_01B045B8(Msg45B8 *a0)
         if (node->flags & 1) {
             if (node->f2C-- != 0.0f) {
                 float r = frnd() - 0.99f;
-                int s1 = 1 - (func_001ACEA0() & 2);
+                int s1 = 1 - (MsRnd() & 2);
                 float x = (node->f1C + node->f20 * r) * (float)s1;
-                int s2i = 1 - (func_001ACEA0() & 2);
+                int s2i = 1 - (MsRnd() & 2);
                 float y = (node->f24 + node->f28 * r) * (float)s2i;
                 MsScreenOffset(x, y);
             } else {

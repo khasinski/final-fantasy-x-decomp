@@ -9,7 +9,7 @@ float fabsf(float);
 #include "ffx/op_packed_resource.h"
 #include "ffx/sif_rpc.h"
 
-void func_002D41A8(s32 unused, u16 b, s32 c) {
+void TkSetSyncH(s32 unused, u16 b, s32 c) {
     g_TkSyncHTable[c] = b;
     D_0078B138[c] = -1;
 }
@@ -100,7 +100,7 @@ float CIatan2(float y, float x) {
     return func_002E94A0(y, x);
 }
 
-float func_002D4430(float value)
+float CIatan(float value)
 {
     return CIatan2(value, 1.0f);
 }

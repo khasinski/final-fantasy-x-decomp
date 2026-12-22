@@ -894,10 +894,10 @@ u16 *opu_rgba(ScriptThread *th, u16 *instruction)
 }
 
 void yiSetRenderParam(s32);
-void func_001750E8(float, float, float, float);
-void func_00175110(float, float, float, float, float, float);
+void yiSetPaletteHsv(float, float, float, float);
+void yiSetPaletteMulAdd(float, float, float, float, float, float);
 void YiRenderStatus_clearBit8(void);
-void func_00175148(const float *mul, const float *add);
+void yiApplyPaletteMulAdd(const float *mul, const float *add);
 void opus_map_rgba_free(void);
 void opus_map_back_color_restore(void);
 void opus_map_back_color_set(const float *rgba);
@@ -930,7 +930,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         return pc + 1;
     case 0x4000:
         yiSetRenderParam(4);
-        func_001750E8(
+        yiSetPaletteHsv(
             sub->params[1].xyz[0] * (1.0f / 4096.0f),
             sub->params[1].xyz[1] * (1.0f / 4096.0f),
             sub->params[1].xyz[2] * (1.0f / 4096.0f),
@@ -951,7 +951,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         return pc + 1;
     case 0x9000:
         yiSetRenderParam(8);
-        func_00175110(
+        yiSetPaletteMulAdd(
             sub->params[1].xyz[0] * (1.0f / 256.0f),
             sub->params[1].xyz[1] * (1.0f / 256.0f),
             sub->params[1].xyz[2] * (1.0f / 256.0f),
@@ -970,7 +970,7 @@ u16 *opu_rgba_map(ScriptThread *th, u16 *pc)
         p[1] = sub->params[0].xyz[1] * (1.0f / 16.0f);
         p[2] = sub->params[0].xyz[2] * (1.0f / 16.0f);
         p[3] = 1.0f;
-        func_00175148(c, p);
+        yiApplyPaletteMulAdd(c, p);
         YiRenderStatus_clearBit8();
         return pc + 1;
     }

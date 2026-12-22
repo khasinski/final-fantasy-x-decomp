@@ -247,12 +247,12 @@ int AtelGetPartyWorker(int v) {
     return r;
 }
 
-int func_0013B068(Actor *a) {
+int AtelGetBoundPcId(Actor *a) {
     return a->boundPcId;
 }
 
 int AtelGetBindPCFromID(int id) {
-    return func_0013B068(AtelGetBasicWork(id));
+    return AtelGetBoundPcId(AtelGetBasicWork(id));
 }
 
 int AtelGetHideStatus(Actor *a) {
@@ -339,7 +339,7 @@ int AtelGetBgNumber(ScrBlobQ *bin) {
     return bin->backgroundCount;
 }
 
-int func_0013B298(ScrBlobQ *bin) {
+int AtelGetBgNumber_thunk(ScrBlobQ *bin) {
     return AtelGetBgNumber(bin);
 }
 

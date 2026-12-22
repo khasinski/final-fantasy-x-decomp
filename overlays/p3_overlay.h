@@ -190,7 +190,7 @@ void *opus_local_get(P3Thread *th, ScriptSub *sub);
 void opus_rt_m_chara(void *dst, int id, float scale, float *v, float *pos, int live);
 P3PartList *opps_mdc_init(P3Req *req, P3Thread *th, void *obj300, ScriptSub *sub, int a4);
 void opps_mdc_point4_init(P3Req *req, P3Thread *th, void *obj300, ScriptSub *sub, s16 *pc);
-void func_002A4318(int res, s16 id, void *out);
+void op_oef2_tex0_get_thunk(int res, s16 id, void *out);
 int op1_mdc_ref_nolight(P3PartList *mdc, P3Req *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
 /* F1-internal */

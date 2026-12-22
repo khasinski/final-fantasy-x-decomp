@@ -56,7 +56,7 @@ void yiResetObj(void)
     }
 }
 
-void func_001720A0(void) {
+void yiResetTex(void) {
     func_002DA610(0, 0);
     yiRender_resettex(&g_YiRenderWork);
     yiClearLoadedObjTexIds(1);
@@ -64,7 +64,7 @@ void func_001720A0(void) {
 
 void yiReset(void) {
     yiResetObj();
-    func_001720A0();
+    yiResetTex();
     Sg_MapSetPtr(0);
 }
 
@@ -463,7 +463,7 @@ int yiTexReadNB(int id, int n)
 
     vt = GetCD();
     func_002DA610(0, 0);
-    func_001720A0();
+    yiResetTex();
     yiClearLoadedObjTexIds(0);
     if (id != g_YiLoadedTexGroup || file != g_YiLoadedTexFile) {
         vt->f10(id);
@@ -543,7 +543,7 @@ void yiGui_setfogparam(void) {
     func_202F848(5, 5, 0xA0, 0x60, 0xE, yiGui_setfogparam_proc);
 }
 
-int func_001730F0(void) {
+int yiGetLoadedMapIndex(void) {
     return g_YiRenderWork.w67F48;
 }
 
@@ -554,32 +554,32 @@ int yiScreff_entryIfEnabled(void) {
     return 0;
 }
 
-void func_00173150(void)
+void yiScreff_enable(void)
 {
     yiRenderEnable(0x1000000);
     g_YiRenderWork.w67F40 = 0;
     g_YiRenderWork.wC0E10 = 0;
 }
 
-void func_00173190(void) {
+void yiScreff_disable(void) {
     yiRenderDisable(0x1000000);
     g_YiRenderWork.w67F40 = 0;
 }
 
-void func_001731C0(int a, float x, float y, float z) {
+void yiScreff_setWave(int a, float x, float y, float z) {
     g_YiRenderWork.fC0DF8 = x;
     g_YiRenderWork.fC0DFC = y;
     g_YiRenderWork.fC0E00 = z;
     g_YiRenderWork.wC0E08 = a;
 }
 
-void func_001731E8(int a, int b, int c) {
+void yiScreff_setColor(int a, int b, int c) {
     g_YiRenderWork.bC0E0C = a;
     g_YiRenderWork.bC0E0D = b;
     g_YiRenderWork.bC0E0E = c;
 }
 
-void func_00173208(int a, float x, float y) {
+void yiScreff_setFadeLine(int a, float x, float y) {
     u32 fl = g_YiRenderWork.wC0DE0;
 
     g_YiRenderWork.fC0DE4 = x;
@@ -590,7 +590,7 @@ void func_00173208(int a, float x, float y) {
     }
 }
 
-void func_00173240(void) {
+void yiScreff_initParam(void) {
     yiRender_initfog(&g_YiRenderWork);
 }
 
@@ -704,7 +704,7 @@ void yiSetBackColor(const int *rgba) {
 void func_00173688(void) {
 }
 
-int func_00173690(void) {
+int yiGetMapFlags(void) {
     if (g_YiRenderWork.mapFile == 0) {
         return -1;
     }

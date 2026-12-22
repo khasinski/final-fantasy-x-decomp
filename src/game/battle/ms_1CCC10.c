@@ -46,7 +46,7 @@ void MsEffectWeaponFree(int id) {
     }
 }
 
-void func_001CCD10(CdReadRequest *req) {
+void MsEffectReadDone(CdReadRequest *req) {
     MsGetChr(req->user.character.id)->readPending = 0;
     g_BtlEffectOverlayBusy = 0;
 }
@@ -113,7 +113,7 @@ int MsEffectRead(int chr_id, int eff_id)
                 *(volatile s8 *)&chr->readPending = 1;
                 req.key = chr_id;
                 op_ovl_effect_init();
-                GetCD()->readFile(idx, (void *)0x01B00000, func_001CCD10, &req);
+                GetCD()->readFile(idx, (void *)0x01B00000, MsEffectReadDone, &req);
             }
         }
     } else {
@@ -861,7 +861,7 @@ void MsEventEffectInit(void) {
     g_MsEventEffectId = 0;
 }
 
-void func_001CE5F0(CdReadRequest *req) {
+void MsEventEffectReadDone(CdReadRequest *req) {
     if (g_MsEventEffectOverlay != 0 && D_00662618 == 1) {
         D_00662618 = 3;
     }
@@ -880,7 +880,7 @@ int MsEventEffectRead(int a) {
             D_00662618 = 1;
             g_MsEventEffectOverlay = addr;
             op_ovl_effect_init();
-            GetCD()->readFile(a, (void *)0x1B00000, func_001CE5F0, 0);
+            GetCD()->readFile(a, (void *)0x1B00000, MsEventEffectReadDone, 0);
         }
     } else {
         MsBattleError(g_MsEffectReadErrMsg);

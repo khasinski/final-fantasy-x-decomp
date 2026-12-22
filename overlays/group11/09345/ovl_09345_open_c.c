@@ -39,7 +39,7 @@ void func_01B01018(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 3);
     rcefTaskSetSeq(t, func_01B01008);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B010D0(W3Task *t)
@@ -58,7 +58,7 @@ void func_01B010D0(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 3);
     rcefTaskSetSeq(t, func_01B01008);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B01170(W3Task *t)
@@ -90,7 +90,7 @@ void func_01B011D0(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 4);
     rcefTaskSetSeq(t, func_01B01008);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B01288(W3Task *t)
@@ -109,7 +109,7 @@ void func_01B01288(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(c, o, 0, 4);
     rcefTaskSetSeq(t, func_01B01008);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B01328(W3Task *t)

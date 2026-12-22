@@ -146,7 +146,7 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
         TOMesToSjis(AtelGetSaveDicName(area, MsGetSaveConfigEnglish()), buf);
         func_002F032C(dst, buf);
     } else {
-        u8 *tbl = (u8 *)func_00206ED8(MsGetSaveConfigEnglish());
+        u8 *tbl = (u8 *)MacroDic_SaveDicSection(MsGetSaveConfigEnglish());
         TOMesToSjis(tbl + *(u16 *)(tbl + area * 4 + 2), buf);
         func_002F032C(dst, buf);
     }
@@ -259,7 +259,7 @@ void MenuSave_BuildIconSys(int arg0, int arg1, int arg2)
     func_002F072C(sys->icon3, buf);
 }
 
-void func_0023D748(Task *window) {
+void TkMenuCtrlSaveChoiceNop(Task *window) {
 }
 
 extern s32 g_TkMenuSaveChoiceRow;
@@ -351,7 +351,7 @@ void TkMenuInitSaveChoice(Task *o)
     TOSeqStopScene(1, g_MenuSaveSeqScene34);
 }
 
-int func_0023DA88(Task *window) { return 1; }
+int TkMenuSaveChoiceCanClose(Task *window) { return 1; }
 
 Task *TkMenuSaveLoad_OpenChoice(int v) {
     Task *t = TkMenuMainAllocWindow();
@@ -359,15 +359,15 @@ Task *TkMenuSaveLoad_OpenChoice(int v) {
     g_TkMenuSaveChoiceWindow = t;
     MENU_RAW(t)->words[0] = v;
     t->onRegister = TkMenuInitSaveChoice;
-    t->update = func_0023D748;
+    t->update = TkMenuCtrlSaveChoiceNop;
     t->draw = TkMenuDrawSaveChoice;
-    t->canClose = func_0023DA88;
+    t->canClose = TkMenuSaveChoiceCanClose;
     t->layer = 1;
     TkMenuMainRegistWindow(t);
     return t;
 }
 
-void TOCloseHelpWindow(void) {
+void TkMenuSaveLoad_CloseChoice(void) {
     if (g_TkMenuSaveChoiceWindow) {
         g_TkMenuSaveChoiceWindow->closeRequested = 1;
         g_TkMenuSaveChoiceWindow = 0;
@@ -391,7 +391,7 @@ int TOSaveSlotShown(Task *window, int i, int action) {
     return ret;
 }
 
-void func_0023DB90(Task *window) {
+void TkMenuSaveLoad_SubWindowDrawNop(Task *window) {
 }
 
 Task *TkMenuSaveLoad_OpenWindow(void) {
@@ -402,13 +402,13 @@ Task *TkMenuSaveLoad_OpenWindow(void) {
     t->update = 0;
     t->canClose = 0;
     t->control.step = 0;
-    t->draw = func_0023DB90;
+    t->draw = TkMenuSaveLoad_SubWindowDrawNop;
     t->layer = 4;
     TkMenuMainRegistWindow(t);
     return t;
 }
 
-void func_0023DBF8(void) {
+void TkMenuSaveLoad_CloseSubWindow(void) {
     if (g_TkMenuSaveLoadSubWindow) {
         g_TkMenuSaveLoadSubWindow->closeRequested = 1;
         g_TkMenuSaveLoadSubWindow = 0;
@@ -786,9 +786,9 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
     }
 }
 
-void func_0023E660(Task *o, int a1, int a2) { func_00246210(a1, a2 + (o->selection - o->firstRow) * 15, 0x1B8); }
+void TkMenuDrawSelectedRowBarCaps(Task *o, int a1, int a2) { TkMenuDrawBarCaps_thunk(a1, a2 + (o->selection - o->firstRow) * 15, 0x1B8); }
 
-void func_0023E688(Task *o, int a1, int a2) { TkMenuDrawSp30(a1, a2 + (o->selection - o->firstRow) * 15, 0x80); }
+void TkMenuDrawSelectedRowSp30(Task *o, int a1, int a2) { TkMenuDrawSp30(a1, a2 + (o->selection - o->firstRow) * 15, 0x80); }
 
 void TOMenuTransSmallFacePlyTex(void);
 void TOMkpFaceSprite(int id, int x, int y);
@@ -856,9 +856,9 @@ void MenuSaveLoad_DrawSlotList(Task *o)
     TkVU1SyncPath();
 }
 
-void func_0023E928(Task *o) { o->state = 0; }
+void MenuSaveLoad_WindowInit(Task *o) { o->state = 0; }
 
-int func_0023E930(Task *window) { return 1; }
+int MenuSaveLoad_WindowCanClose(Task *window) { return 1; }
 
 Task *MenuSaveLoad_OpenWindow(s32 arg0)
 {
@@ -871,10 +871,10 @@ Task *MenuSaveLoad_OpenWindow(s32 arg0)
         TkMenuSetHelpMessage(TkMenuSaveMes(0x201F));
     }
     MENU_RAW(t)->words[0] = arg0;
-    t->onRegister = func_0023E928;
+    t->onRegister = MenuSaveLoad_WindowInit;
     t->update = TkMenuCtrlSelFileWindow;
     t->draw = MenuSaveLoad_DrawSlotList;
-    t->canClose = func_0023E930;
+    t->canClose = MenuSaveLoad_WindowCanClose;
     t->control.check = TOSaveSlotShown;
     t->itemCount = 0x63;
     t->selection = 0;
@@ -1301,7 +1301,7 @@ loop:
             }
         } else if (trg & 0x40) {
             PLAY_SE(0x80000004);
-            TOCloseHelpWindow();
+            TkMenuSaveLoad_CloseChoice();
             if (g_TkMenuLoadMode != 0 && g_TkMenuSaveLoadDoneFlag == 0) {
                 st = 0xB;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1393,7 +1393,7 @@ loop:
         *p_d0 = MenuSubCmd_OpenC(TkMenuSaveMes(0x2010), 0, 0);
         TkMenuSetHelpRatioDiff2(0x200);
         MenuSaveLoad_Reset(g_TkMenuSaveChoiceRow);
-        TOCloseHelpWindow();
+        TkMenuSaveLoad_CloseChoice();
         TkMenuSetHelpMessage(TkMenuSaveMes(0x2011));
         *state = 0x14;
         break;
@@ -1401,7 +1401,7 @@ loop:
     case 0x11:
         TkMenuSetHelpRatioDiff2(0x200);
         MenuSaveLoad_Reset(g_TkMenuSaveChoiceRow);
-        TOCloseHelpWindow();
+        TkMenuSaveLoad_CloseChoice();
         TkMenuSaveLoadCloseWindow();
         TOSeqStopScene(1, g_MenuSaveSeqScene3);
         TOSeqStopScene(1, g_MenuSaveSeqScene33);
@@ -2513,7 +2513,7 @@ loop:
         TOSeqStopScene(1, g_MenuSaveSeqScene3);
         TOSeqStopScene(1, g_MenuSaveSeqScene33);
         TOSeqStopScene(1, g_MenuSaveSeqScene34);
-        func_00242668();
+        TkMenuUpdateAllPara();
         *state = 0x69;
         break;
     }
@@ -2598,14 +2598,14 @@ loop:
 }
 
 
-void func_00241240(void) {
+void MenuSaveLoad_DrawNop(void) {
 }
 
-void func_00241248(void) {
+void TkMenuSetSaveRequiredKB(void) {
     g_TkMenuSaveRequiredKB = TkCdSizeKBCached();
 }
 
-void func_00241270(void) {
+void MenuSave_RegistNop(void) {
 }
 
 void TOLoadMenuOpen(Task *t)
@@ -2648,16 +2648,16 @@ void TOSaveMenuOpen(Task *t)
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
 
-void func_00241390(void) {
+void MenuSaveLoad_SleepNop(void) {
 }
 
-void func_00241398(void) { TkMcSetDebugLock(0); }
+void MenuSaveLoad_ClearDebugLock(void) { TkMcSetDebugLock(0); }
 
-void func_002413A0(int a0) { TkMcSetLoadFilePos(a0, -1); }
+void TkMenuClearLoadFilePos(int a0) { TkMcSetLoadFilePos(a0, -1); }
 
-void func_002413A8(void) {
-    func_002413A0(0);
-    func_002413A0(1);
+void TkMenuClearLoadFilePosAll(void) {
+    TkMenuClearLoadFilePos(0);
+    TkMenuClearLoadFilePos(1);
 }
 
 void func_002413C8(void) {

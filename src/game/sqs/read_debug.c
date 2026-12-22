@@ -56,7 +56,7 @@ void clear_read_chgname(int i)
     g_ReadChgNameReplacements[i] = 0;
 }
 
-s32 *func_00254B90(void)
+s32 *PcGetFileNameTable(void)
 {
     return GetCD()->fileNames;
 }
@@ -66,7 +66,7 @@ extern char *Sg_GetUserName2(void);
 
 int PcFileName(int idx)
 {
-    s32 *tbl = func_00254B90();
+    s32 *tbl = PcGetFileNameTable();
     char *src = 0;
 
     if (tbl != 0 && idx < tbl[0]) {
@@ -130,7 +130,7 @@ int CDfileName_PC(int a)
     return PcFileName(vt->groupBase + a);
 }
 
-int func_00254EB8(int i, int a)
+int pc_module_file_name(int i, int a)
 {
     return PcFileName(g_CdModuleFileTable[i] + a);
 }
@@ -157,7 +157,7 @@ s32 CDfileSize_PC(s32 id) {
         size = CDfileSize_CD(id);
     } else {
         idx = cd->groupBase + id;
-        if (func_00254B90() != 0) {
+        if (PcGetFileNameTable() != 0) {
             name = PcFileName(idx);
             if (name != 0) {
                 fd = sceOpen((const char *)name, 1);
@@ -173,7 +173,7 @@ s32 CDfileSize_PC(s32 id) {
     return size;
 }
 
-int func_00254FD0(int a)
+int pc_module_file_sector_rel(int a)
 {
     return cd_file_sector(g_CdModuleFileBase + a);
 }
@@ -485,17 +485,17 @@ s32 pc_sizetbl_set(void)
     return pc_ReadWholeFile(g_CdIdxModuleSizeFileName, 0);
 }
 
-int func_00255960(int sector, u8 *dst, int size, CdCompletion callback, const CdReadArgs *args)
+int CDfileReadSector_PC(int sector, u8 *dst, int size, CdCompletion callback, const CdReadArgs *args)
 {
     return CDfileReadSector_CD(sector, dst, size, callback, args);
 }
 
-int func_00255980(int group, int index)
+int PcQueueModuleReadStub(int group, int index)
 {
     return -1;
 }
 
-int func_00255988(int sector)
+int PcQueueSectorStub(int sector)
 {
     return -1;
 }
@@ -507,8 +507,8 @@ void PcReadFunc_set(void)
     T6_VT->loadFile.pc = pc_ReadWholeFile;
     T6_VT->f68 = sa_HddExFileRead;
     T6_VT->setFileTable.pc = PcFileTblSet;
-    T6_VT->readSectors = func_00255960;
-    T6_VT->f88 = func_00255980;
-    T6_VT->f8C = func_00255988;
-    T6_VT->f04 = func_00254FD0;
+    T6_VT->readSectors = CDfileReadSector_PC;
+    T6_VT->f88 = PcQueueModuleReadStub;
+    T6_VT->f8C = PcQueueSectorStub;
+    T6_VT->f04 = pc_module_file_sector_rel;
 }

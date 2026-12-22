@@ -112,7 +112,7 @@ s32 Native_010d_ImportantSetIndexed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-s32 func_0012E080(void)
+s32 Native_010e_GetAlbhedFlg(void)
 {
     return TOGetAlbhedFlg();
 }
@@ -133,7 +133,7 @@ int Native_010f_MsgSetNumberInput(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 s32 Native_0110_MsgGetInputValue(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_00207A80(AtelPopStackInteger(a, ctx));
+    return TOGetMessageInputValue(AtelPopStackInteger(a, ctx));
 }
 
 s32 Native_0111_PartyPushMembers(void)
@@ -252,7 +252,7 @@ int Native_011a_LoadEventTexList(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     size = AtelPopStackInteger(a, ctx);
     buffer = AtelPopStackInteger(a, ctx);
     texture = (int)AtelGetRealVarAdrs(a, texture); /* DEBT(CAST): reuse the operand register until the buffer is resolved */
-    func_0014C7F8(AtelGetRealVarAdrs(a, buffer), size, (struct OpTim2 *)texture);
+    AtelSetupShape(AtelGetRealVarAdrs(a, buffer), size, (struct OpTim2 *)texture);
     return 1;
 }
 

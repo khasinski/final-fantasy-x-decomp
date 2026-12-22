@@ -98,7 +98,7 @@ int Native_c050_MovieStop(void) {
 int Native_c051_SetTgs(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    func_001244A8(on);
+    TkSetTGS(on);
     return on;
 }
 

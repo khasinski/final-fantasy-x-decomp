@@ -11,8 +11,8 @@ typedef struct PartySlot {
     s32 baseHp;
     s32 baseMp;
     u8 baseStats[8]; /* same order as stats[] */
-    s32 ap; /* total AP earned (MsGetSaveAP) */
-    s32 nextAp; /* AP toward the next sphere level (MsGetSaveNextAP) */
+    s32 ap; /* total AP earned */
+    s32 nextAp; /* AP toward the next sphere level */
     s32 hp;
     s32 mp;
     s32 maxHp;
@@ -25,7 +25,7 @@ typedef struct PartySlot {
     u8 overdriveMode; /* TkMn2GetOverDriveId */
     u8 overdrive;
     u8 overdriveMax;
-    u8 sphereLevels; /* unspent S.Lv, 0..99 (TkMenuSetSP) */
+    u8 sphereLevels; /* unspent S.Lv, 0..99 */
     u8 sphereLevelsUsed;
     u8 recoveryBattles; /* KO countdown: HP/MP refill when it reaches 0 after a battle */
     u16 commandBits[6]; /* 0x3000..0x305F */
@@ -249,7 +249,7 @@ typedef struct SaveData {
     /* 0xD8 */ AtelMovieRequest movie;
     /* 0xE4 */ AtelBattleEndStatus battleEnd;
     /* 0xE8 */ u16 dispatchAllBattleEndSignals;
-    /* 0xEA */ u16 sphereMonitor; /* AtelGetSphereMonitor (port name, medium) */
+    /* 0xEA */ u16 sphereMonitor;
     /* 0xEC */ char textEC[32];
     /* 0x10C */ s32 words10C[0x38];
     /* 0x1EC */ AtelSaveVars eventVars;

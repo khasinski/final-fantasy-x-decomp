@@ -787,7 +787,7 @@ extern void op_md_white_vectors(void *, void *, void *);
 extern void op_md_vertex_point4_s16(void *, void *, void *);
 extern void op_md_vertex_point4_float(void *, void *, void *);
 extern void op_unit_m(void *);
-extern int func_002B3778(void); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
+extern int op_gif_dma_wait(void); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
 extern OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr);
 extern void op_md_ref_uv_make(void *omd, void *req, void *spr, void *envBuf, int param, int w, int h);
 void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
@@ -3407,7 +3407,7 @@ u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaReg
         }
     }
 
-    func_002B3778();
+    op_gif_dma_wait();
     sceDmaSend(g_OpDmaGif, (void *)((u32)spr + (0x80000000U + offsetof(ModelGsScratch, setup))));
 
     prim = (OmdPrimH *)((u8 *)omd + omd->pa);
@@ -3498,9 +3498,9 @@ next_prim:
 
     g_OpDrawStats.drawnTriangles += MODEL_RENDER(spr)->triangles;
     g_OpDrawStats.drawnQuads += MODEL_RENDER(spr)->quads;
-    func_002B3778();
+    op_gif_dma_wait();
     sceDmaSend(g_OpDmaGif, (void *)((u32)spr + (0x80000000U + offsetof(ModelGsScratch, restore))));
-    func_002B3778();
+    op_gif_dma_wait();
     tmp3 = g_OpScratchStackIdx;
     g_OpScratchStackIdx = tmp3 - 1;
     return MODEL_RENDER(spr)->state.request.packet;
@@ -3679,9 +3679,9 @@ void *op_shape_draw(OpShapePacket *shapeArg, ShapeDrawParams *draw)
             qwc = (s32)(pkt - (u8 *)hdr) / 16;
             if (flags & 4) {
                 hdr->dma = qwc + 0x6FFFFFFF;
-                func_002B3778();
+                op_gif_dma_wait();
                 sceDmaSend(g_OpDmaGif, DMA_SCRATCHPAD_CHAIN(hdr));
-                func_002B3778();
+                op_gif_dma_wait();
                 op_spr_free(0x1800);
                 return draw->packet;
             }

@@ -23,7 +23,7 @@ s32 Ch_SetHideEvent(Chr *a, s32 b)
     return Chr_SetHideFlags(a, b, 1);
 }
 
-s32 func_00110718(Chr *a, s32 b)
+s32 Ch_SetHideEffect(Chr *a, s32 b)
 {
     return Chr_SetHideFlags(a, b, 2);
 }

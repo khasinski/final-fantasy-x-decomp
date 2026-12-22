@@ -154,7 +154,7 @@ s32 Sg_IdFindTriangle(float *pos)
     return best;
 }
 
-float func_001212E0(float x, float y, float z)
+float Sg_IdFindTriangleXYZOverScale(float x, float y, float z)
 {
     float v[3];
 
@@ -192,7 +192,7 @@ again:
     }
 }
 
-void func_00121418(float v)
+void Sg_IdSetMaxStepHeight(float v)
 {
     g_SgIdMaxStepHeight = v;
 }

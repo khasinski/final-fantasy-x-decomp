@@ -192,7 +192,7 @@ void Ch_ModelSetAlpha(Chr *chr, s32 i, float v)
     chr->ents[i].f14 = v;
 }
 
-void func_00110C48(Chr *chr, float v)
+void Ch_SetHitHeight(Chr *chr, float v)
 {
     chr->f528 = v;
 }

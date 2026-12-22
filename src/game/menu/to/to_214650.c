@@ -85,8 +85,8 @@ void TOControlBtlWindow(void)
 
     TOSeqCtrl(2);
     TOBtlLoadTargetLists();
-    func_00216FD8(0);
-    func_00216FD8(1);
+    TOBtlCtrlSimpleHelpMesNop(0);
+    TOBtlCtrlSimpleHelpMesNop(1);
     TOBtlCtrlStatusWin();
     TOBtlCtrlEnemyLimit();
     TOBtlCtrlLibraWindow();
@@ -375,7 +375,7 @@ int TOBtlSetPrevAction(void)
     return 1;
 }
 
-void func_00215360(int unused)
+void TOClearBtlActiveChr(int unused)
 {
     g_TOBtlActiveChrMask = 0;
     func_002EF0D0(D_00690678, 0, 0x20);
@@ -452,7 +452,7 @@ void TOBtlFinishCommand(void)
         TOBtlMemoryCursorPos();
     }
     TOBtlCloseHelpWin();
-    func_00215360(g_TOBtlActiveChrIdx);
+    TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
     TOSeqInitAllScene(2);
     g_TOBtlActiveChrIdx = 0xFF;
 }
@@ -474,7 +474,7 @@ void func_002156B0(s16 v)
     D_003249A8 = v;
 }
 
-void func_002156C0(s8 v)
+void TOBtlSetStatusWinDisp(s8 v)
 {
     D_003249AA = v;
 }
@@ -634,7 +634,7 @@ void TOBtlSetTarget(int i, int a, int b)
 void TOBtlSetWindowItems(BattleMenuWindow *o, int b)
 {
     o->items = TOGetSaveWindow(o->owner, b, &o->count);
-    o->draw = func_0021BDC0;
+    o->draw = TOBtlPadScrollNop;
 }
 
 void TOBtlScanCommandWH(BattleMenuWindow *o)
@@ -734,7 +734,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
     if (g_TOBtlActiveChrMask == 0) {
         return;
     }
-    if (wk->draw != func_0021BDC0) {
+    if (wk->draw != TOBtlPadScrollNop) {
         return;
     }
 
@@ -748,7 +748,7 @@ void _TOBtlGetMainPad(BattleMenuWindow *wk)
             g_TOBtlTargetSelectedMask = 1 << wk->owner;
             g_TOBtlPendingCommand.actions[0].targets = 1 << wk->owner;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            func_00215360(g_TOBtlActiveChrIdx);
+            TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
             TOBtlCloseHelpWin();
             TOSeqInitAllScene(2);
             g_TOBtlActiveChrIdx = 0xFF;
@@ -883,7 +883,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
     if (g_TOBtlActiveChrMask == 0) {
         return;
     }
-    if (wk->draw != func_0021BDC0) {
+    if (wk->draw != TOBtlPadScrollNop) {
         return;
     }
 
@@ -898,7 +898,7 @@ void _TOBtlGetStdPad(BattleMenuWindow *wk)
             g_TOBtlTargetSelectedMask = 1 << wk->owner;
             g_TOBtlPendingCommand.actions[0].targets = 1 << wk->owner;
             MsSetBtlCommand(&g_TOBtlPendingCommand, 0, 0);
-            func_00215360(g_TOBtlActiveChrIdx);
+            TOClearBtlActiveChr(g_TOBtlActiveChrIdx);
             TOBtlCloseHelpWin();
             TOSeqInitAllScene(2);
             g_TOBtlActiveChrIdx = 0xFF;
@@ -1057,7 +1057,7 @@ void _TOGetPadStatusPrepare(BattleMenuWindow *wk)
     if (g_TOBtlActiveChrMask == 0) {
         return;
     }
-    if (wk->draw != func_0021BDC0) {
+    if (wk->draw != TOBtlPadScrollNop) {
         return;
     }
 

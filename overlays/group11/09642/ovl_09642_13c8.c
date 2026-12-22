@@ -32,7 +32,7 @@ void func_01B013C8(void)
     Sg_Blur(0);
     p = func_01B01F58(0, 1);
     if (p != 0) {
-        func_00110718(p, 0);
+        Ch_SetHideEffect(p, 0);
     }
     func_01B06570();
 }

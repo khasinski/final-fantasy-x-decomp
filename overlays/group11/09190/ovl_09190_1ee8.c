@@ -74,9 +74,9 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                 sp00[1] = pa98;
                 func_01B090B0(sp00);
 
-                *(int *)(s030 + 0x20) = (u16)func_001ACEA0();
-                *(int *)(s030 + 0x24) = (u16)func_001ACEA0();
-                *(int *)(s030 + 0x28) = (u16)func_001ACEA0();
+                *(int *)(s030 + 0x20) = (u16)MsRnd();
+                *(int *)(s030 + 0x24) = (u16)MsRnd();
+                *(int *)(s030 + 0x28) = (u16)MsRnd();
 
                 sp00[0] = sF70;
                 sp00[1] = pa98;
@@ -168,7 +168,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                         MsEffectEndMotion(D_01B006C8, 0);
                         MsSetDamage(D_01B006B8, D_01B006C8, 0);
                     } else {
-                        MsDamageSetMotion(D_01B006C8, D_01B006A8[func_001ACEA0() & 3], 1);
+                        MsDamageSetMotion(D_01B006C8, D_01B006A8[MsRnd() & 3], 1);
                     }
                     st->state = 10000;
                 }

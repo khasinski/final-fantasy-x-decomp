@@ -29,7 +29,7 @@ extern int g_OpGlobalPacketBufPtr;
 
 int TkGetControlerHist(s32 a, s32 b, s32 c);
 void op_pad_set(int a, int b, u16 c);
-void func_002B2298(void);
+void op_random_seed(void);
 void opu_debug_check(void);
 void func_2058390(void);
 
@@ -226,7 +226,7 @@ void op_loop_ffx_after(void)
     op_gs1_init_thunk(&local, dc & 1);
     op_pad_set(0, 0, TkGetControlerHist(0, 0, 0) & 0xFFFF);
     op_pad_set(1, 0, TkGetControlerHist(1, 0, 0) & 0xFFFF);
-    func_002B2298();
+    op_random_seed();
     g_OpEffectPacketCursor = g_OpEffectPacketBufPtr;
     g_OpGlobalPacketCursor = g_OpGlobalPacketBufPtr;
     if (g_OpRuntimeState.mirror != 0) {
@@ -1121,6 +1121,6 @@ void op_oef2_se_fade_out(Oef2SoundCue *h, int a)
     }
 }
 
-u8 func_00294CC8(void) {
+u8 op_battle_stream_on_get(void) {
     return g_OpBattleStreamOn;
 }

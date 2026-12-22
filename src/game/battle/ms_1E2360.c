@@ -792,7 +792,7 @@ int MsMenuLimitSet(int id, BtlChr *chr, int flag, int unused)
     return cnt;
 }
 
-void func_001E3DA8(CdReadRequest *req)
+void MsRikkuLimitReadDone(CdReadRequest *req)
 {
     MsGetChr(req->user.character.id)->readPending = 0;
 }
@@ -811,7 +811,7 @@ int MsCheckRikkuLimit(int id, BtlChr *c, BattleCommand *e) {
         c->params.usingOverdrive = 1;
         GetCD()->f10(0xD);
         GetCD()->f14(0x20);
-        GetCD()->readFile(0x20, (void *)0x1EF0000, func_001E3DA8, &arg);
+        GetCD()->readFile(0x20, (void *)0x1EF0000, MsRikkuLimitReadDone, &arg);
     }
     return r;
 }

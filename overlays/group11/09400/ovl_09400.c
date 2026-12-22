@@ -35,21 +35,21 @@ void func_01B00418(W3Task *t)
 {
     D_01B00D68 = 0;
     rcefTaskSetSeq(t, func_01B00458);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
 void func_01B00458(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B004A0);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B004A0(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
-    func_001A2B80(caster, 178);
+    rcefSetMotion(caster, 178);
     rcefTaskSetSeq(t, func_01B00510);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -57,7 +57,7 @@ void func_01B004A0(W3Task *t)
 
 void func_01B00510(W3Task *t)
 {
-    func_001A2B80(D_00313CB0.caster, 179);
+    rcefSetMotion(D_00313CB0.caster, 179);
     rcefMainCreateTask(&D_00313CB0, func_01B00B18);
     rcefPlaySe(0);
     rcefTaskSetSeqCont(t, func_01B00570);
@@ -76,7 +76,7 @@ void func_01B00600(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
-    func_001A2B80(caster, 180);
+    rcefSetMotion(caster, 180);
     rcefTaskSetSeq(t, func_01B00670);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -84,7 +84,7 @@ void func_01B00600(W3Task *t)
 
 void func_01B00670(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B006A0);
 }
 
@@ -193,7 +193,7 @@ void func_01B00968(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = z;
     rcefObjAnimeStart(&D_00313CB0, o, 0);
     rcefTaskSetSeq(t, func_01B006A0);
-    rcefTaskCallSeq(t, func_001A2110);
+    rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
 
 void func_01B00B18(W3Task *t)

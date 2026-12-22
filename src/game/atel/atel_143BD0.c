@@ -813,11 +813,11 @@ void AtelSetUpCtrlWork(int i) {
         w->afterExec = Atel_WorkerFrame;
     }
     if (w->allowSignal == 0) {
-        w->allowSignal = func_001406E8;
+        w->allowSignal = AtelAllowSignalDefault;
     }
 }
 
-void func_00145148(int id)
+void AtelClearCtrlWorkActive(int id)
 {
     EvGameState *r;
 
@@ -907,7 +907,7 @@ void Atel_UcRestore(void)
     D_0058E3D8->flags.init.b1 = f;
 }
 
-int func_001454C8(Actor *a, int on)
+int AtelSetActorUcEnable(Actor *a, int on)
 {
     if (on) {
         a->flags34.bits.b9 = 1;
@@ -917,7 +917,7 @@ int func_001454C8(Actor *a, int on)
     return a->flags34.bits.b9;
 }
 
-int func_001454F8(Actor *a, int on)
+int AtelSetActorUcEnableCtrlChar(Actor *a, int on)
 {
     if (on) {
         a->flags34.bits.b19 = 1;
@@ -966,11 +966,11 @@ int AtelGetActorId(Actor *a) {
     return a->id;
 }
 
-int func_00145630(Actor *a) {
+int AtelGetActorController(Actor *a) {
     return a->config.half.hi & 0xF;
 }
 
-int func_00145640(Actor *a) {
+int AtelGetActorBin(Actor *a) {
     return (a->config.raw >> 20) & 0xF;
 }
 
@@ -990,12 +990,12 @@ void AtelSetCtrlChar(int v)
         }
     }
     if (D_0058E3D8->controlledActorId != 0xFFFF) {
-        func_001454F8(AtelGetBasicWork(D_0058E3D8->controlledActorId), 0);
+        AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(D_0058E3D8->controlledActorId), 0);
         Atel_UcRestore();
     }
     if (v >= 0 && v != 0xFFFF) {
         Event_SetPlayer(v);
-        func_001454F8(AtelGetBasicWork(v), 1);
+        AtelSetActorUcEnableCtrlChar(AtelGetBasicWork(v), 1);
         D_0058E3D8->flags.u |= 0x20;
     } else {
         D_0058E3D8->flags.w &= ~0x20;

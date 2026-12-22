@@ -148,15 +148,15 @@ void AtelBindEff2OffSome(Actor *a, int mode) {
     }
 }
 
-void func_00138A48(void) {
+void AtelAllClearEffectFlags2(void) {
     g_AtelEffectFlags2 = 0;
 }
 
-void func_00138A58(int bit) {
+void AtelSetEffectFlags2Bit(int bit) {
     g_AtelEffectFlags2 |= 1 << bit;
 }
 
-void func_00138A78(int bit) {
+void AtelClearEffectFlags2Bit(int bit) {
     g_AtelEffectFlags2 &= ~(1 << bit);
 }
 
@@ -247,7 +247,7 @@ void AtelSetMenuExecStatus(int v) {
     g_AtelMenuExecStatus = v;
 }
 
-float func_00138C88(void) {
+float AtelGetPolarMoveSpeedScale(void) {
     return 1.0f;
 }
 
@@ -466,7 +466,7 @@ typedef struct AtelKeyTable {
     AtelKeyEntry entries[1];
 } AtelKeyTable;
 
-int func_00139298(AtelKeyTable *t, int key, int key2) {
+int AtelGetMotionRequestResult(AtelKeyTable *t, int key, int key2) {
     if (key == g_AtelMotionRequestKeyA && key == g_AtelMotionRequestKeyB) {
         return g_AtelMotionRequestResult;
     }
@@ -500,7 +500,7 @@ void AtelScanExtraKeyTable(int unused, int key, int key2) {
             tbl = AtelGetBinHdrExtraKeyTable(D_0058E3D8->script);
         }
         if (tbl != 0) {
-            i = func_00139298(tbl, key, key2);
+            i = AtelGetMotionRequestResult(tbl, key, key2);
             n = tbl->count;
             while (i >= 0) {
                 j = i + 1;
@@ -553,7 +553,7 @@ void AtelEventRemoveGuideMap(void) {
 
     if (D_0058E3D8->flags.w & 0x8000) {
         D_0058E3D8->flags.w &= ~0x8000;
-        func_0019CD00();
+        Yn_GuideMapRemoveStub();
     }
     AtelSetCurrentCtrl(v);
 }
@@ -563,7 +563,7 @@ void AtelSetGuideMapFlag(void) {
 
     if ((D_0058E3D8->flags.w & 0x8000) == 0) {
         D_0058E3D8->flags.w |= 0x8000;
-        func_0019CCF8();
+        Yn_GuideMapSetupStub();
     }
     AtelSetCurrentCtrl(v);
 }
@@ -602,7 +602,7 @@ void Atel_AddLoveParam(int id, int b) {
         if (MsGetSaveChrMan(id) == 1) {
             add = D_0058E3D8->h6;
         }
-        v = func_0013A238();
+        v = AtelGetNowEventJumpId();
         bit = v % 32;
         i = v / 32;
         if (i < 20) {
@@ -898,7 +898,7 @@ int AtelGetMapIndex(ScrBlobQ *p, int i) {
         if (s->localizedMapsOffset != 0) {
             int lang = FFXGetLang();
 
-            if (func_00138240() != 0) {
+            if (TkGetSaveConfigEnglish() != 0) {
                 lang = 1;
             }
             if (lang >= 16) {
@@ -970,44 +970,44 @@ void AtelSetEventJump2(int a, int b, int c) {
     }
 }
 
-void func_0013A1B0(int a, int b) {
+void AtelSetEventJumpNoFade(int a, int b) {
     AtelSetEventJump2(a, b, 0);
 }
 
-int func_0013A1B8(void) {
+int AtelGetLastEventJumpId(void) {
     return TkGetLastEventJumpId();
 }
 
-int func_0013A1D8(void) {
+int AtelGetLastEventJumpMapNo(void) {
     return TkGetLastEventJumpMapNo();
 }
 
-int func_0013A1F8(void) {
+int AtelGetLastEventJumpMapIdNo(void) {
     return TkGetLastEventJumpMapIdNo();
 }
 
-int func_0013A218(void) {
+int AtelGetLastEventJumpIndex(void) {
     return TkGetLastEventJumpIndex();
 }
 
-int func_0013A238(void) {
+int AtelGetNowEventJumpId(void) {
     return TkGetNowEventJumpId();
 }
 
-int func_0013A258(void) {
+int AtelGetNowEventJumpIndex(void) {
     return TkGetNowEventJumpIndex();
 }
 
-int func_0013A278(void) {
+int AtelGetNowEventJumpMapNo(void) {
     return TkGetNowEventJumpMapNo();
 }
 
-int func_0013A298(void) {
-    return func_00124C88();
+int AtelGetNowEventJumpMapIdNo(void) {
+    return TkGetNowEventJumpMapIdNo();
 }
 
-void func_0013A2B8(int a) {
-    TkSetEventJumpMapNo(a, func_00124C88());
+void AtelSetEventJumpMapNoKeepMapIdNo(int a) {
+    TkSetEventJumpMapNo(a, TkGetNowEventJumpMapIdNo());
 }
 
 CamInfo *AtelGetBinHdrCamInfo(ScrBlobQ *p, int k) {
@@ -1016,7 +1016,7 @@ CamInfo *AtelGetBinHdrCamInfo(ScrBlobQ *p, int k) {
     CamInfo *r;
 
     if (k < 0) {
-        k = func_0013A258();
+        k = AtelGetNowEventJumpIndex();
     }
     k = k * (int)sizeof(CamInfo);
     if (base != 0) {

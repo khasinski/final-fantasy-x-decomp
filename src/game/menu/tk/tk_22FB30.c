@@ -14,8 +14,8 @@ char *AtelGetSummonNameforFinalBattleSelector(int id);
 void TkMenuDrawMenuCommand(int id, int x, int y, int f);
 u16 TkMn2StringWidth(u8 *text);
 void MenuLimit_WindowDraw(Task *t);
-int func_00230820(Task *window);
-void MenuLimit_WindowIdle(Task *o);
+int MenuLimit_WindowCanClose(Task *window);
+void MenuLimit_WindowInit(Task *o);
 extern u16 g_TkMenuLimitScrolls[32];
 extern u16 g_TkMenuLimitCursors[32];
 
@@ -429,7 +429,7 @@ void MenuLimit_WindowDraw(Task *t)
     TkVU1SyncPath_thunk();
     V5_TkMn2DrawInitPacket_void();
     if (t->data.learn.active != 0) {
-        func_00226FC0(&g_TkMenuLimitWindowPlate);
+        TkMn2DrawRectPlate(&g_TkMenuLimitWindowPlate);
         scratch.text = TkMn2GetCommandName(e->id);
         w = TkMn2StringWidth(scratch.text);
         TkMn2DrawMesL(g_TkMenuLimitWindowPlate.rect[0] + (g_TkMenuLimitWindowPlate.rect[2] - w) / 2, g_TkMenuLimitWindowPlate.rect[1] + 4, scratch.text, 0);
@@ -437,14 +437,14 @@ void MenuLimit_WindowDraw(Task *t)
         TkMn2DrawSheetCellPlate(g_TkMenuLimitFrameRect[0], g_TkMenuLimitFrameRect[1], 0);
     }
     MenuSelList_DrawList(t, k);
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_00230820(Task *window) { return 1; }
+int MenuLimit_WindowCanClose(Task *window) { return 1; }
 
 int func_00230828(void) { return -1; }
 
-void MenuLimit_WindowIdle(Task *o) { o->state = 0; }
+void MenuLimit_WindowInit(Task *o) { o->state = 0; }
 
 void TkMenuLimitClearWindow(void)
 {
@@ -505,12 +505,12 @@ void MenuLimit_OpenWindow(int player)
         task->data.learn.active = active;
         task->update = MenuLimit_ModeWindowCtrl;
         task->draw = MenuLimit_WindowDraw;
-        task->canClose = func_00230820;
+        task->canClose = MenuLimit_WindowCanClose;
         task->layer = 1;
         task->owner = kind;
         task->requiredSelections = 1;
         task->selectionStep = -1;
-        task->onRegister = MenuLimit_WindowIdle;
+        task->onRegister = MenuLimit_WindowInit;
     }
     windowId = TkMn2GetListMax();
     task->playSound = active;
@@ -539,11 +539,11 @@ void MenuLimit_OpenModeWindow(int a)
     t->data.learn.active = 0;
     t->update = MenuLimit_ModeWindowCtrl;
     t->draw = MenuLimit_WindowDraw;
-    t->canClose = func_00230820;
+    t->canClose = MenuLimit_WindowCanClose;
     t->owner = two;
     t->requiredSelections = 1;
     t->selectionStep = -1;
-    t->onRegister = MenuLimit_WindowIdle;
+    t->onRegister = MenuLimit_WindowInit;
     t->itemCount = TkMn2GetListMax();
     t->group = 3;
     t->extent = 7;
@@ -564,7 +564,7 @@ int func_002EF240(const char *, ...);
 int TkMn2GetOverDriveType(int);
 void TkMn2SetOverDriveId(int, int);
 int TkMenuGetPlayerListMax(void);
-int func_002429D0(void);
+int TkMenuGetPlayerSwitchEnabled(void);
 void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 void TkMenuMainSleepMenu(int);
@@ -678,7 +678,7 @@ loop:
         if (TkMenuGetPlayerListMax() < 2) {
             break;
         }
-        if (func_002429D0() == 0) {
+        if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
         if ((s5 & 4) && s6 == 4) {
@@ -734,7 +734,7 @@ loop:
         if (TkMenuGetPlayerListMax() < 2) {
             break;
         }
-        if (func_002429D0() == 0) {
+        if (TkMenuGetPlayerSwitchEnabled() == 0) {
             break;
         }
         if ((s5 & 4) && s6 == 4) {
@@ -795,7 +795,7 @@ void MenuLimit_Draw(void)
     V5_TkMn2DrawInitPacket_void();
     TkMn2DrawChrStatusPlate(g_TkMenuLimitIconPos[0], g_TkMenuLimitIconPos[1], k);
     DrawLimitPageOverDrive(g_TkMenuLimitPageRect[0], g_TkMenuLimitPageRect[1], k);
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
 void MenuLimit_InitScene(void) { MenuLimit_LoadLayout(); }
@@ -866,7 +866,7 @@ void MenuLimit_Open(s32 *a0, s32 a1)
     arr0[1] = TOMenuGetStatusMes(3);
     arr1[0] = TOMenuGetStatusHelp(2);
     arr1[1] = TOMenuGetStatusHelp(3);
-    func_002375F8(0, arr0, arr1, 2, 0);
+    TkMenuOpenSubCmdWindowStdWidth(0, arr0, arr1, 2, 0);
     MenuSubCmd_CenterOpen();
     MenuLimit_OpenWindow(TkMenuGetCurrentPlayer());
     TkMenuSetSubCmdWindowCursor(0);
@@ -883,5 +883,5 @@ void MenuLimit_CloseAll(void)
     TkMn2SeqStartScene(g_TkMenuLimitSeqScene14);
 }
 
-void func_002315E0(void) {
+void MenuLimit_RemoveNop(void) {
 }

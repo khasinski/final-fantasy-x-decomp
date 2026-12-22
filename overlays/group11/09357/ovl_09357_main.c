@@ -37,15 +37,15 @@ void func_01B00F10(RcefObj *o);
 
 void func_01B00768(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B007B0);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B007B0(W3Task *t)
 {
     int caster = D_00313CB0.caster;
-    func_001A2B80(caster, 0xB2);
+    rcefSetMotion(caster, 0xB2);
     rcefMainCreateTask(&D_00313CB0, func_01B008A8);
     rcefMainCreateTask(&D_00313CB0, func_01B00B38);
     rcefMainCreateTask(&D_00313CB0, func_01B00DA0);
@@ -56,9 +56,9 @@ void func_01B007B0(W3Task *t)
 
 void func_01B00858(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B00898);
-    rcefTaskCallSeq(t, func_001A2348);
+    rcefTaskCallSeq(t, rcefTaskWaitSoundCueSeq);
 }
 
 void func_01B00898(W3Task *t)
@@ -108,7 +108,7 @@ void func_01B009C8(RcefObj *o)
     if (c >= 60) {
         D_01B01128 = 0;
         rcefTaskSetSeq(&o->task, func_01B00A80);
-        rcefTaskCallSeq(&o->task, func_001A20D8);
+        rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
     }
 }
 
@@ -122,7 +122,7 @@ void func_01B00A80(RcefObj *o)
     o->rot[3] = 0;
     if (D_01B01128 >= 60) {
         rcefTaskSetSeq(&o->task, func_01B00898);
-        rcefTaskCallSeq(&o->task, func_001A20D8);
+        rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
     }
 }
 
@@ -165,7 +165,7 @@ void func_01B00C30(RcefObj *o)
     if (c >= 60) {
         D_01B0112C = 0;
         rcefTaskSetSeq(&o->task, func_01B00CE8);
-        rcefTaskCallSeq(&o->task, func_001A20D8);
+        rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
     }
 }
 
@@ -179,7 +179,7 @@ void func_01B00CE8(RcefObj *o)
     o->rot[3] = 0;
     if (D_01B0112C >= 60) {
         rcefTaskSetSeq(&o->task, func_01B00898);
-        rcefTaskCallSeq(&o->task, func_001A20D8);
+        rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
     }
 }
 
@@ -210,7 +210,7 @@ void func_01B00EA8(W3Task *t)
     W3Task *child = RcefStartTask(&D_00313CB0, func_01B00F10);
     child->frame[child->sp].count = D_01B01110;
     rcefTaskSetSeq(t, func_01B00898);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B00F10(RcefObj *o)
@@ -226,7 +226,7 @@ void func_01B00F10(RcefObj *o)
     rcefSetDamage(tgt, 0);
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(&o->task, func_01B00898);
-    rcefTaskCallSeq(&o->task, func_001A20D8);
+    rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
 }
 
 int func_01B00FD0(int eff_id)

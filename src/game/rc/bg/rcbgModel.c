@@ -24,7 +24,7 @@ void rcbgModelInit(void *p) {
 
     o->id = 0x20001;
     o->destroy = rcbgModelDelete;
-    o->update = func_00195750;
+    o->update = rcbgModelProcStub;
     o->draw = rcbgModelDraw;
     o->flags = 0;
     o->data = 0;

@@ -20,7 +20,7 @@ extern P8PppMgr D_01B06420[];
 extern u8 D_01B0C2B0[];
 
 extern s32 func_01B016F8(s32);
-extern s32 func_001E4F40(s32);
+extern s32 MsGetBtlGilAmount(s32);
 extern s32 func_01B01568(void);
 extern void func_01B01DE8(s32, s32, s32, void *);
 extern void func_01B01948(s32, void *, s32);
@@ -58,7 +58,7 @@ void ovl_09063_0978(P8Task *task)
         return;
     }
 
-    s5 = func_001E4F40(func_01B016F8(-1));
+    s5 = MsGetBtlGilAmount(func_01B016F8(-1));
     if (s5 < 0) {
         s5 = 1;
     }

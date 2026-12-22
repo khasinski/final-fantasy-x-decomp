@@ -5,11 +5,11 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-int func_00138220(void) {
-    return func_001AFA00();
+int TkGetAsiaMode(void) {
+    return MsGetAsiaMode();
 }
 
-int func_00138240(void) {
+int TkGetSaveConfigEnglish(void) {
     return MsGetSaveConfigEnglish();
 }
 

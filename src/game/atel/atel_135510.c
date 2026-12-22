@@ -22,10 +22,10 @@ int Native_023e_SepLock(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_001355A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_023f_SetShapeEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_0014C828(v);
+    AtelSetShapeEnable(v);
     return v;
 }
 
@@ -60,8 +60,8 @@ int Native_0242_GetHddStatus(void) {
     return get_hdd_inst_info();
 }
 
-int func_00135700(void) {
-    return func_00167D50();
+int Native_0243_GetHddInstallError(void) {
+    return hdd_install_error_get();
 }
 
 int Native_0244_ChrFieldModeUpdate(void) {
@@ -69,27 +69,27 @@ int Native_0244_ChrFieldModeUpdate(void) {
     return 1;
 }
 
-int func_00135740(void) {
+int Native_0245_EtBindDefaultSetBit11(void) {
     EtBindDefault_setBit11();
     return 1;
 }
 
-int func_00135760(void) {
+int Native_0246_EtBindDefaultClearBit13(void) {
     EtBindDefault_clearBit13();
     return 1;
 }
 
-int func_00135780(void) {
+int Native_0247_EtBindDefaultSetBit13(void) {
     EtBindDefault_setBit13();
     return 1;
 }
 
-int func_001357A0(void) {
+int Native_0248_EtBindDefaultClearBit12(void) {
     EtBindDefault_clearBit12();
     return 1;
 }
 
-int func_001357C0(void) {
+int Native_0249_EtBindDefaultSetBit12(void) {
     EtBindDefault_setBit12();
     return 1;
 }
@@ -120,7 +120,7 @@ int Native_024b_ChrSetHideEvent(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return x;
 }
 
-int func_001358F0(Actor *a) {
+int Native_024c_ForceDisableHide(Actor *a) {
     a->flags38.raw |= 0x1000;
     return 1;
 }
@@ -161,10 +161,10 @@ int Native_0257_MsgWinClearField28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 void Native_0258_SetEnglishMode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
-    if (on != func_00138240()) {
+    if (on != TkGetSaveConfigEnglish()) {
         op->args.v0 = 0;
         MsSetSaveConfigEnglish(on);
-        TOSwapInternationalEnvInit(func_00138240());
+        TOSwapInternationalEnvInit(TkGetSaveConfigEnglish());
     } else {
         op->args.v0 = -1;
     }
@@ -192,5 +192,5 @@ float Native_0259_SetScale(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_025a_GetAsiaMode(void) {
-    return func_00138220();
+    return TkGetAsiaMode();
 }

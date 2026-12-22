@@ -19,7 +19,7 @@ u8 *Native_013f_MacroDicText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int k = AtelPopStackInteger(a, ctx) * 2;
     int id = AtelPopStackInteger(a, ctx);
-    u16 *t = (u16 *)MacroDic_Section(id, func_00138240());
+    u16 *t = (u16 *)MacroDic_Section(id, TkGetSaveConfigEnglish());
 
     if (AtelGetSaveConfigHiragana()) {
         k++;
@@ -52,7 +52,7 @@ int Native_0140_MsgBuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     dst = AtelGetRealVarAdrs(a, dst_var);
     arrVar.integer = AtelGetRealVarAdrs(a, arrVar.id);
     dst[0] = 0;
-    tab = (u16 *)MacroDic_Section(id, func_00138240());
+    tab = (u16 *)MacroDic_Section(id, TkGetSaveConfigEnglish());
     func_002F032C(dst, g_AtelChoiceTextPrefixCode);
     for (i = 0; i < count; i++) {
         int k = *arrVar.integer++ * 2;
@@ -599,7 +599,7 @@ int Native_016f_BackupEventJump(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     r->resume.entry = v;
-    r->resume.eventId = func_0013A238();
+    r->resume.eventId = AtelGetNowEventJumpId();
     TkBackupEventJump(r);
     return v;
 }
@@ -821,17 +821,17 @@ int Native_0189_SetMapIdPage_Poll(void) {
     return 1;
 }
 
-int func_001312D8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_018a_SetEffectFlags2Bit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00138A58(v);
+    AtelSetEffectFlags2Bit(v);
     return v;
 }
 
-int func_00131310(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_018b_ClearEffectFlags2Bit(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00138A78(v);
+    AtelClearEffectFlags2Bit(v);
     return v;
 }
 
@@ -901,7 +901,7 @@ int Native_0194_SetAlternatePortrait(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
     return v;
 }
 
-int func_00131630(void) {
+int Native_0195_WaitEffectStateZero_Poll(void) {
     return AtelGetEffectState() ? 0 : 5;
 }
 
@@ -982,7 +982,7 @@ int Native_019b_AttachChrOwnDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Native_019a_AttachChrDobj(a, op, ctx);
 }
 
-int func_00131A08(void) {
+int Native_019c_GetSubTitleIfVoiceOn(void) {
     SaveMenu *menu = MsGetSaveMenu();
     int r = 0;
 
@@ -1227,7 +1227,7 @@ int Native_01b9_EquipUnmarkFirst(void) {
 }
 
 int Native_01bb_GetMusicPlayState(void) {
-    return func_002D5E48(0);
+    return SndMusicPlayStatus(0);
 }
 
 int Native_01bc_SetForcePlaceId(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -1244,7 +1244,7 @@ int Native_01be_GetWaterBattleEffect(void) {
     return AtelGetWaterBattleEffect();
 }
 
-int func_00132378(void) {
+int Native_01bf_SetNotAuronPatchFlag(void) {
     AtelSetNotAuronPatchFlag();
     return 1;
 }
@@ -1690,15 +1690,15 @@ int Native_01c5_AlBhedDictionary_Result(Actor *a, AtelOpState *op)
     return r;
 }
 
-int func_00132D70(void) {
-    return func_00124530();
+int Native_01c6_TakeFirstCallFlag(void) {
+    return TkTakeFirstCallFlag();
 }
 
 int Native_01c7_GetCdSizeKb(void) {
     return TkCdSizeKBCached();
 }
 
-int func_00132DB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_01cb_SetKeepBattlePos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
     t->flags38.raw |= 4;
@@ -1707,7 +1707,7 @@ int func_00132DB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_01ca_SetOwnKeepBattlePos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
-    return func_00132DB0(a, op, ctx);
+    return Native_01cb_SetKeepBattlePos(a, op, ctx);
 }
 
 int Native_01cc_GetNowPlayMusic(void) {
@@ -1793,7 +1793,7 @@ int Native_020a_BindEffWaterOff(Actor *a) {
     return 1;
 }
 
-int func_001330B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_01df_SetKeepBattleMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
     if (t->bindingType == ATEL_BIND_CHARACTER) {
@@ -1804,7 +1804,7 @@ int func_001330B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_01d0_SetOwnKeepBattleMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
-    return func_001330B8(a, op, ctx);
+    return Native_01df_SetKeepBattleMotion(a, op, ctx);
 }
 
 void Native_01d1_WaitFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -1829,7 +1829,7 @@ int Native_01d2_MsgTextMatchesSave(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     char *s;
     int r;
 
-    if (func_00138240()) {
+    if (TkGetSaveConfigEnglish()) {
         s = Msg_Text1(v);
     } else {
         s = Msg_TextAlt(v);
@@ -2039,15 +2039,15 @@ int func_00133A10(Actor *actor, void *op, ScriptCtx *ctx)
     return 1;
 }
 
-u8 *func_00133A50(int x) {
+u8 *AtelGetSaveMes(int x) {
     return MsMenuGetText(3, x, MsGetSaveConfigHiragana());
 }
 
 int Native_01d9_SetChr6Name(void) {
     char buf[256];
-    char *s = (char *)func_00133A50(0x202C);
+    char *s = (char *)AtelGetSaveMes(0x202C);
 
-    if (func_00138240() == 0) {
+    if (TkGetSaveConfigEnglish() == 0) {
         Atel_NameToLang1((u8 *)s, buf);
         s = buf;
     }
@@ -2077,12 +2077,12 @@ int Native_01e1_ChrGetEffectLevel(Actor *a) {
 }
 
 void Native_01e2_EnableHamonEffect(void) {
-    func_00173150();
+    yiScreff_enable();
     __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
 }
 
 void Native_01e3_DisableHamonEffect(void) {
-    func_00173190();
+    yiScreff_disable();
     __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
 }
 
@@ -2095,12 +2095,12 @@ void Native_01e4_SetHamonWave(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float fz = z;
 
     __asm__("" : "+f"(fz) : "f"(fy)); /* DEBT(ORDER): prepare y and z before id. */
-    func_001731C0(id, x, fy, fz);
+    yiScreff_setWave(id, x, fy, fz);
     __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
 }
 
-int Native_021e_RenderInitFog(void) {
-    func_00173240();
+int Native_021e_InitHamonParam(void) {
+    yiScreff_initParam();
     return 1;
 }
 
@@ -2109,7 +2109,7 @@ void Native_01e5_SetHamonColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_001731E8(z, y, x);
+    yiScreff_setColor(z, y, x);
     __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
 }
 
@@ -2118,7 +2118,7 @@ int Native_01e6_SetHamonFadeLine(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f1 = AtelPopStackFloat(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
 
-    func_00173208(id, f1, f0);
+    yiScreff_setFadeLine(id, f1, f0);
     return id;
 }
 
@@ -2248,7 +2248,7 @@ void Native_0232_PulseDummyCtrlPending(Actor *a, AtelOpState *op, ScriptCtx *ctx
     int v = AtelPopStackInteger(a, ctx);
     int m = 1 << v;
 
-    op->args.v1 = func_00265EE0();
+    op->args.v1 = AbmapGetDummyCtrlPulsePolls();
     op->args.v0 = m;
 }
 
@@ -2280,11 +2280,11 @@ int Native_01f9_PartyRemoveClearBit4(Actor *a, AtelOpState *op, ScriptCtx *ctx) 
     return 1;
 }
 
-int func_001342C0(void) {
+int Native_01fb_GetMenuHelpExtMode(void) {
     return TOMenuHelpGetExtMode();
 }
 
-int func_001342E0(void) {
+int Native_01fa_GetMenuHelpExtArg(void) {
     return TOMenuHelpGetExtArg();
 }
 
@@ -2393,10 +2393,10 @@ int Native_020c_SetKeepBattlePosParty(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     AtelGetBasicWork(id)->flags38.raw |= 0x100;
     AtelPushStackInteger(a, ctx, id);
-    return func_00132DB0(a, op, ctx);
+    return Native_01cb_SetKeepBattlePos(a, op, ctx);
 }
 
-int func_001347F0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_020b_SetOwnKeepBattlePosParty(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     a->flags38.raw |= 0x100;
     return Native_01ca_SetOwnKeepBattlePos(a, op, ctx);
 }
@@ -2409,14 +2409,14 @@ int Native_020d_SetSphereMonitor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_020e_GetSphereMonitor(void) {
-    return func_0014AF20();
+    return AtelGetSphereMonitor();
 }
 
 int Native_020f_SetForceBattleMap(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v;
 
     AtelSetForceBattleMapId(AtelPopStackInteger(a, ctx));
-    v = Atel_GetBattleMapId(func_0013A278());
+    v = Atel_GetBattleMapId(AtelGetNowEventJumpMapNo());
     Enc_ResetAll(v);
     return v;
 }
@@ -2608,17 +2608,17 @@ int Native_0226_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_00135018(Actor *a) {
+int Native_0229_SetBattleEndElem0Off(Actor *a) {
     a->flags38.raw |= 0x200;
     return 1;
 }
 
-int func_00135030(Actor *a) {
+int Native_022a_SetBattleEndElem1Off(Actor *a) {
     a->flags38.raw |= 0x400;
     return 1;
 }
 
-void func_00135048(Actor *a, AtelOpState *op) {
+void Native_022b_WaitAbilityMapStart(Actor *a, AtelOpState *op) {
     op->args.v0 = 0;
     op->args.v1 = 10;
 }
@@ -2640,7 +2640,7 @@ s32 Native_022b_WaitAbilityMapStart_Poll(s32 arg0, AtelOpState *arg1) {
         }
         break;
     case 1:
-        var_3 = (func_00265ED0() == 0) ? 0 : 5;
+        var_3 = (AbmapIsRunning() == 0) ? 0 : 5;
         break;
     }
     arg1->args.v0 = var_17;
@@ -2675,12 +2675,12 @@ int Native_022e_SetMcfpInWater(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_00135240(Actor *a) {
+int Native_0230_SetOwnKeepBattleResHide(Actor *a) {
     a->flags38.raw |= 0x800;
     return 1;
 }
 
-int Native_0231_WorkerSetFlag38Bit11(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0231_SetKeepBattleResHide(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelGetBasicWork(AtelPopStackInteger(a, ctx))->flags38.raw |= 0x800;
     return 1;
 }
@@ -2697,14 +2697,14 @@ int Native_0234_FlushAlbhedDic(void) {
     return 1;
 }
 
-int func_001352E8(void) {
+int Native_0235_GetAlbhedDicBits(void) {
     return AtelGetAlbhedDicBits();
 }
 
 char *Native_0236_MsgGetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    if (func_00138240()) {
+    if (TkGetSaveConfigEnglish()) {
         return Msg_Text1(v);
     }
     return Msg_Text(v);

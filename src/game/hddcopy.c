@@ -59,7 +59,7 @@ int sceGsExecLoadImage(void *buf, void *src);
 void TkyiAssert(const char *msg)
 {
     if (g_HddInstallBusy == 0) {
-        func_00125558(msg);
+        TkPrintMsgStub(msg);
     }
 }
 
@@ -180,7 +180,7 @@ char *get_hdd_name(int a) {
     return g_HddNameBuf;
 }
 
-int func_00166258(int i, int unused)
+int hdd_module_file_sector_rel(int i, int unused)
 {
     return cd_module_file_sector(i) - (int)D_00597490[i].q00;
 }
@@ -210,15 +210,15 @@ void hdd_ModeToString(int v)
     *p = 0;
 }
 
-void func_00166358(u16 *p) {
+void hdd_StatModeToString(u16 *p) {
     hdd_ModeToString(*p);
 }
 
-void func_00166360(int a) {
+void hdd_PathModeToString(int a) {
     u16 buf[0x20];
 
     if (sceGetstat((u8 *)a, buf) >= 0) {
-        func_00166358(buf);
+        hdd_StatModeToString(buf);
     }
 }
 
@@ -1070,7 +1070,7 @@ void hdd_install_init(int unused)
     D_005661F4 = g_HddInstallSavedHddMode;
 }
 
-int func_00167D50(void) {
+int hdd_install_error_get(void) {
     return g_HddInstallError;
 }
 
@@ -1080,7 +1080,7 @@ void hdd_install_end(void) {
     read_thread_init();
 }
 
-int func_00167D88(void) {
+int hdd_InstallError(void) {
     return g_HddInstallError;
 }
 

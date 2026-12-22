@@ -554,7 +554,7 @@ int MsChrRelifeByMask(Actor *a0, int mask, int a2)
             if (chr != 0) {
                 Ch_SetShadeCol(chr, 1.0f, 1.0f, 1.0f, 0);
                 Ch_SetTransparent(chr, 1.0f, 0);
-                func_00110718(chr, 0);
+                Ch_SetHideEffect(chr, 0);
                 if (a2 != 0) {
                     func_002EF240(g_MsChrStatusResetFmt, chr);
                     op_chr_status_reset_exception_wrap(chr);
@@ -579,7 +579,7 @@ int Native_7050_btlResetParam(Actor *a, int *out, ScriptCtx *ctx) {
 }
 
 int Native_7050_btlResetParam_Poll(int a, int *b) {
-    return func_001E6148(b);
+    return MsGetNativePollResult(b);
 }
 
 int Native_706a_btlCheckTargetOwn(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
@@ -1424,7 +1424,7 @@ void Native_706e_btlReqVoice(Actor *a, int *out, ScriptCtx *ctx)
 }
 
 int Native_706e_btlReqVoice_Poll(int unused, int *p) {
-    return func_001E6148(p);
+    return MsGetNativePollResult(p);
 }
 
 int Native_707c_btlWaitSound(Actor *a) {

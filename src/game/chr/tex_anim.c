@@ -91,7 +91,7 @@ void ChrMovie_MainIfActive(void)
     }
 }
 
-void func_001609A8(s32 x, s32 y, char *str) {
+void MovieDebug_PrintStub(s32 x, s32 y, char *str) {
 }
 
 void MovieDebug_ExpandFontChar(u8 *out, int ch);
@@ -136,10 +136,10 @@ void MovieDebug_DrawString(s32 x, s32 y, u8 *str, s32 a3, s32 a4)
     }
 }
 
-void func_00160BA8(void)
+void MovieDebug_SyncWaitMsgStub(void)
 {
     if (TODebugGetPadPrintFlag()) {
-        func_001609A8(0x20, 0x4C, g_MovieSyncWaitMsg);
+        MovieDebug_PrintStub(0x20, 0x4C, g_MovieSyncWaitMsg);
     }
 }
 
@@ -150,11 +150,11 @@ int tex_anim_dlg(int a) {
     return 0;
 }
 
-int func_00160C20(void) {
+int MovieGetMsgWorkBase(void) {
     return 0x1FA0040;
 }
 
-int func_00160C30(void) {
+int MovieGetMsgWorkSize(void) {
     return 0x60000;
 }
 

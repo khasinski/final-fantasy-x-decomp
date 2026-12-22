@@ -172,7 +172,7 @@ void TkMenuCtrlStatus(Task *t)
         } else if (trg & 0x40) {
             SndSepPlaySimple(0x80000004);
             *st = 0x11;
-        } else if (TkMenuGetPlayerListMax() >= 2 && func_002429D0() != 0) {
+        } else if (TkMenuGetPlayerListMax() >= 2 && TkMenuGetPlayerSwitchEnabled() != 0) {
             if ((rep & 4) && pad == 4) {
                 SndSepPlaySimple(0x80000004);
                 TkMenuSetPrevPlayer();
@@ -464,9 +464,9 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
 
     if (chr < 8) {
         MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageOverDriveNamePlate, 0);
-        func_00226FC0(&box);
+        TkMn2DrawRectPlate(&box);
         MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageTypePlate, 0);
-        func_00226FC0(&box);
+        TkMn2DrawRectPlate(&box);
         MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageGaugePlate, 0);
         TkMn2DrawCommonPlateL(&box);
         TkMn2DrawShapeXY(g_TkMn2LimitPageTypePlate.rect[0] + g_TkMn2LimitPageIconPos[0] + dx,
@@ -521,7 +521,7 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
 
     r = _fr_g_TkMn2StatusWeaponMes2Plate;
     r.rect[0] += x;
-    func_00226FC0(&r);
+    TkMn2DrawRectPlate(&r);
 
     r = g_TkMn2StatusEquipPlateShifted;
     r.rect[0] += x;
@@ -533,7 +533,7 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
 
     r = _fr_g_TkMn2StatusWeaponMes2PlateShifted;
     r.rect[0] += x;
-    func_00226FC0(&r);
+    TkMn2DrawRectPlate(&r);
 
     r = g_TkMn2StatusEquipPlate2;
     r.rect[0] += x;
@@ -603,7 +603,7 @@ void MenuSummon_DrawCommandRow(int x, int y, int idx)
     r3.rect[1] += dy;
     TkMn2DrawCommonWindow(&r0);
     TkMn2DrawCommonPlateL(&r1);
-    func_00226FC0(&r2);
+    TkMn2DrawRectPlate(&r2);
     TkMn2DrawCommonPlateR(&r3);
     TkMn2DrawShapeXY(r2.rect[0] + 0x58, r2.rect[1], 0xD7);
     TkMn2DrawMesL(r1.rect[0] + _s16_g_TkMn2StatusWeaponMesTextOfs[0], r1.rect[1] + _s16_g_TkMn2StatusWeaponMesTextOfs[1],
@@ -637,7 +637,7 @@ void MenuSummon_DrawCommandRows(int unused, int a)
     }
 }
 
-void func_0022A728(int a, int b, int c, int mode)
+void MenuStatus_DrawSummonPlate(int a, int b, int c, int mode)
 {
     switch (mode) {
     case 0:
@@ -661,7 +661,7 @@ void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int 
     switch (mode) {
     case 0:
         chr = TkMenuGetCurrentPlayer();
-        ((int (*)(int))func_00225E70)(0); /* DEBT(TYPE): header declares void, compiled as returning int */
+        ((int (*)(int))TkMn2TransFaceTex)(0); /* DEBT(TYPE): header declares void, compiled as returning int */
         MenuPlayer_DrawFaceSlide(x + g_TkMn2StatusFaceSlidePos[0], y + g_TkMn2StatusFaceSlidePos[1], *p4, *p5, *p6);
         break;
     case 3:
@@ -669,7 +669,7 @@ void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int 
         break;
     case 1:
         chr = TkMenuGetCurrentSummon();
-        ((int (*)(int))func_00225E70)(1);
+        ((int (*)(int))TkMn2TransFaceTex)(1);
         MenuSummon_DrawFaceSlide(x + g_TkMn2FaceSlideOfs[0], y + g_TkMn2FaceSlideOfs[1], *p4, *p5, *p6);
         break;
     }
@@ -722,7 +722,7 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
             sx = g_TkMn2StatusRightStatPos[0];
             sy = g_TkMn2StatusRightStatPos[1];
         }
-        TkMn2DrawStatusPlate(sx, y + sy + func_00224950(off, i % 4), g_TkMenuWeaponAbilityIconOfs[0], g_TkMenuWeaponAbilityIconOfs[1], chr, a, b);
+        TkMn2DrawStatusPlate(sx, y + sy + Menu_RowSlideOffset(off, i % 4), g_TkMenuWeaponAbilityIconOfs[0], g_TkMenuWeaponAbilityIconOfs[1], chr, a, b);
         i++;
         sy += g_TkMn2StatusStatPlateStepY;
         TkMn2DrawKickSyncPacket2();
@@ -734,10 +734,10 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
         TkMn2DrawShapeXY(g_TkMn2StatusCommonPlate.rect[0] + g_TkMn2StatusIconOfs[0], y + g_TkMn2StatusCommonPlate.rect[1] + g_TkMn2StatusIconOfs[1], 0xF3);
         TkMn2DrawMesL(g_TkMn2StatusCommonPlate.rect[0] + g_TkMn2StatusLabelOfs[0], y + g_TkMn2StatusCommonPlate.rect[1] + g_TkMn2StatusLabelOfs[1], TOMenuGetStatusMes(0x1A), 0);
     }
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-void func_0022ABC8(void) {
+void MenuStatus_DrawNop(void) {
 }
 
 void TkMenuStatusClearWindowSlots(void)
@@ -779,10 +779,10 @@ void TkMenuStatusCloseAllWindows(void)
     TkMn2SeqStopScene(g_TkMn2StatusSeqScene12);
 }
 
-void func_0022ACE8(void) {
+void MenuStatus_RemoveNop(void) {
 }
 
-void func_0022ACF0(Task *o) { TkMenuWindowStepFade(o); }
+void MenuStatus_MainWindowCtrl(Task *o) { TkMenuWindowStepFade(o); }
 
 void MenuStatus_DrawMainWindow(Task *t)
 {
@@ -795,18 +795,18 @@ void MenuStatus_DrawMainWindow(Task *t)
     MenuStatus_DrawPage(0, 0, v, 0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, t->openRatio);
     TkMn2MainStatusPlayerStatus(0, 0, v, t->openRatio);
     TkMn2DrawStatusBG(TkMn2GetStatusBG(), 0);
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_0022ADA8(Task *window) { return 1; }
+int MenuStatus_MainWindowCanClose(Task *window) { return 1; }
 
 Task * MenuStatus_OpenMainWindow(void)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    t->update = func_0022ACF0;
+    t->update = MenuStatus_MainWindowCtrl;
     t->draw = MenuStatus_DrawMainWindow;
-    t->canClose = func_0022ADA8;
+    t->canClose = MenuStatus_MainWindowCanClose;
     t->layer = 0x2;
     t->group = 0x3;
     t->openStep = 0x155;
@@ -1073,7 +1073,7 @@ void MenuStatus_WindowDraw(Task *t)
     for (i = 0; i < count; i++) {
         id = cmds[i];
         row = i / 2;
-        y = step * row + baseY + func_00224950(dy, row);
+        y = step * row + baseY + Menu_RowSlideOffset(dy, row);
         if (i & 1) {
             x = g_TkMn2StatusWindowRightPos[0] + Menu_Scale32(dx, row);
         } else {
@@ -1096,7 +1096,7 @@ void MenuStatus_WindowDraw(Task *t)
     TkMn2DrawKickSyncPacket2();
 }
 
-void func_0022B878(Task *window) {
+void MenuStatus_PageWindowInitNop(Task *window) {
 }
 
 int TkMenuWindowFadedOut(Task *o) { return o->openRatio == 0; }
@@ -1128,7 +1128,7 @@ Task *TkMenuOpenStatusPageWindow(int a, int idx, int c, int d)
     }
     t = TkMenuMainAllocWindow();
     g_TkMenuStatusPageWindowTasks[idx] = t;
-    cb = func_0022B878;
+    cb = MenuStatus_PageWindowInitNop;
     MENU_PAGE(t)->kind = c;
     MENU_PAGE(t)->sub = d;
     prio = idx + 3;

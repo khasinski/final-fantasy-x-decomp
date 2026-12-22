@@ -8,17 +8,17 @@
 #include "ffx/menu_to_ext.h"
 #include "ffx/chr_gs_packet.h"
 
-void *func_0011D598(s32 a)
+void *SgMalloc(s32 a)
 {
     return user_malloc(a, 6, g_SgMemSrcPath, 0x6D);
 }
 
-char *func_0011D5C0(s32 size)
+char *SgMallocD(s32 size)
 {
     return user_mallocD(size, 6, g_SgMemSrcPath, 0x71);
 }
 
-void func_0011D5E8(void *h)
+void SgFree(void *h)
 {
     user_free(h, 6);
 }
@@ -33,9 +33,9 @@ s32 SgRealloc(s32 a, s32 b)
     return Sg_MemRealloc(0, 6, a, b);
 }
 
-char *func_0011D640(const char *s)
+char *Sg_StrDupD(const char *s)
 {
-    return func_002F072C(func_0011D5C0(func_002F0840(s) + 1), s);
+    return func_002F072C(SgMallocD(func_002F0840(s) + 1), s);
 }
 
 void Sg_MemSetRtAddr(s32 a);
@@ -47,7 +47,7 @@ void *Sg_MemGetTmp(s32 size)
     return Sg_MemGet(0, 0, 0xE, size, 0);
 }
 
-void func_0011D6C8(void *a)
+void Sg_MemFreeTmp(void *a)
 {
     Sg_MemFree(a, 0xE);
 }
@@ -57,12 +57,12 @@ char *Sg_StrDup(const char *s)
     return func_002F072C(user_malloc(func_002F0840(s) + 1, 0xD, g_SgMemSrcPath, 0x99), s);
 }
 
-s32 func_0011D718(s32 a, s32 b)
+s32 Sg_MemReallocTmp(s32 a, s32 b)
 {
     return Sg_MemRealloc(0, 0xD, a, b);
 }
 
-GsDmaPkt *func_0011D740(void)
+GsDmaPkt *Sg_GsGetPacket(void)
 {
     return g_SgGsPacket;
 }

@@ -79,7 +79,7 @@ void dumpMatrix(char *name, float *m)
                   m[12], m[13], m[14], m[15]);
 }
 
-int *func_002563D0(int *dst, int *src, int n)
+int *abmap_copy_words(int *dst, int *src, int n)
 {
     while (n--) {
         *dst++ = *src++;
@@ -87,7 +87,7 @@ int *func_002563D0(int *dst, int *src, int n)
     return dst;
 }
 
-int *func_00256408(void *dst_, int val, int n)
+int *abmap_fill_words(void *dst_, int val, int n)
 {
     int *dst = dst_;
 
@@ -97,7 +97,7 @@ int *func_00256408(void *dst_, int val, int n)
     return dst;
 }
 
-int func_00256440(char *s)
+int abmap_strlen(char *s)
 {
     int n = 0;
 
@@ -398,27 +398,27 @@ AbmSphereParam *abmap_get_sphere_param(int a, u8 **out)
     return MsGetExcelData(a, g_AbmapSphereParams, out);
 }
 
-u8 *func_00256F58(u8 *base, BattleTextOffset *tbl)
+u8 *abmap_get_text_by_hiragana(u8 *base, BattleTextOffset *tbl)
 {
     return base + tbl[MsGetSaveConfigHiragana() & 1].offset;
 }
 
-u8 *func_00256FA0(int a)
+u8 *abmap_get_main_mes(int a)
 {
     return MsMenuGetText(9, a, MsGetSaveConfigHiragana() & 1);
 }
 
-u8 *func_00256FD8(int a)
+u8 *abmap_get_main_help(int a)
 {
     return MsMenuGetHelp(9, a, MsGetSaveConfigHiragana() & 1);
 }
 
-u8 *func_00257010(int a)
+u8 *abmap_get_status_mes(int a)
 {
     return MsMenuGetText(0xB, a, MsGetSaveConfigHiragana() & 1);
 }
 
-void func_00257048(s64 a, s64 b) {
+void abmap_packet_add_gs_reg(s64 a, s64 b) {
     s64 *p = (s64 *)g_pppPacketPtr;
 
     g_pppPacketPtr = (u8 *)(p + 6);

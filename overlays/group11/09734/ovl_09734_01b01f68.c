@@ -6,6 +6,6 @@ extern int D_01B006A8;
 int func_01B01F68(void)
 {
     Ch_SetCalcNorm(D_01B006A8, 0);
-    func_0010D720();
+    Sg_PLightDispose();
     return 1;
 }

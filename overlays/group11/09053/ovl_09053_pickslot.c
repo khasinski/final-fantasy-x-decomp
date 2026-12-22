@@ -2,7 +2,7 @@
 
 extern P8Dmg D_01B006A4[]; /* == D_01B005A0.dmg */
 
-int func_001ACEA0(void);
+int MsRnd(void);
 
 /* Fill out[0..total) with target slots, each slot drawn at random weighted by its
  * remaining damage amount. */
@@ -26,7 +26,7 @@ int func_01B02BD8(s8 *out)
                     pool[n++] = j;
                 }
             }
-            slot = pool[func_001ACEA0() % n];
+            slot = pool[MsRnd() % n];
             out[i] = slot;
             weight[slot]--;
         }

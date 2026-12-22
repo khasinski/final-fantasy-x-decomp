@@ -88,7 +88,7 @@ extern u8 D_01B01750[];
 extern u8 D_01B01788[];
 extern u8 D_01B0E2B0[];
 
-extern int func_001B4E18(int);
+extern int MsGetChrModelID(int);
 extern int MsSetChrTransparent(int, int, float);
 extern int MsSetChrShadow(int, int);
 extern void func_01B022A0(void *);
@@ -255,7 +255,7 @@ retry:
                 *(float *)(p1150 + 0x20) = 1.0f;
                 *(float *)(p1150 + 0x24) = 1.0f;
                 *(float *)(p1150 + 0x28) = 1.0f;
-                m = func_001B4E18(c);
+                m = MsGetChrModelID(c);
                 switch (m) {
                 case 4232:
                 case 4233:
@@ -336,7 +336,7 @@ retry:
             st->state = 50;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        st->w28 = (func_001ACEA0() & 3) + 2;
+        st->w28 = (MsRnd() & 3) + 2;
         break;
     case 50:
         st->frame = 0;

@@ -73,7 +73,7 @@ void func_01B024B0(int idx, int visible)
 
 void func_01B02520(int idx, int a1)
 {
-    func_00110718(func_01B01630(idx), a1);
+    Ch_SetHideEffect(func_01B01630(idx), a1);
 }
 
 void func_01B02550(int idx, int a1)

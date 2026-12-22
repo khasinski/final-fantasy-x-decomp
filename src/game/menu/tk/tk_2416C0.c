@@ -188,7 +188,7 @@ u64 *MenuDraw_Line(u64 *p, int x, int y, int w, u32 c0, u32 c1)
     return p + 8;
 }
 
-void *func_00241F60(void) {
+void *TkMenuGetBuildDateStringA(void) {
     return g_TkMenuBuildDateStringA;
 }
 
@@ -208,7 +208,7 @@ void TkMenuDrawShadeRatioDiff(int v) {
     g_TkMenuDrawShadeRatio = v;
 }
 
-void func_00241FB0(int v) {
+void TkMenuSetDrawShadeRatioStep(int v) {
     g_TkMenuDrawShadeRatioStep = v;
 }
 

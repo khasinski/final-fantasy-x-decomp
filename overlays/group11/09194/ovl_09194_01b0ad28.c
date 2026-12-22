@@ -51,7 +51,7 @@ typedef struct {
 } ArgAd28;
 
 extern EgoClass g_vtbl_ad28; /* EgoLzrMv */
-extern u32 func_001B4E18(void *);
+extern u32 MsGetChrModelID(void *);
 struct Chr;
 
 void ovl_09194_01b0ad28(ArgAd28 *a0) {
@@ -108,7 +108,7 @@ void ovl_09194_01b0ad28(ArgAd28 *a0) {
                 n->fE4 = v1;
                 n->fF2 = one;
                 n->fF4 = a2;
-                id = func_001B4E18(arg0);
+                id = MsGetChrModelID(arg0);
             }
         }
     }

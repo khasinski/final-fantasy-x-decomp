@@ -106,7 +106,7 @@ void func_01B01790(State9435_1790 *s1)
                 }
             }
         } else if (s1->w954 == 0) {
-            int r = func_001ACEA0() & 1;
+            int r = MsRnd() & 1;
             if (r == 0) {
                 s1->w950 = 1;
             } else {
@@ -114,7 +114,7 @@ void func_01B01790(State9435_1790 *s1)
             }
         }
     } else if (s1->w954 == 0) {
-        if ((func_001ACEA0() & 1) == 0) {
+        if ((MsRnd() & 1) == 0) {
             s1->w950 = 1;
         } else {
             s1->w950 = 0;

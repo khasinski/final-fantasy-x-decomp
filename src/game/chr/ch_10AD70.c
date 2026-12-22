@@ -76,7 +76,7 @@ s8 Ch_SysSetSwitch7d8(s32 v)
     return old;
 }
 
-void func_0010AEC8(void)
+void Ch_SysToggleSwitch7d8(void)
 {
     D_00303690 = ((u8)D_00303690 + 1) & 1; /* DEBT(TYPE): read as unsigned here, signed elsewhere */
 }
@@ -452,7 +452,7 @@ u16 Ch_GetNbElem(Chr *chr)
     return chr->hdr->h0A;
 }
 
-s32 *func_0010B958(void)
+s32 *Ch_PacketGetLocalLightMatrixPtr(void)
 {
     return &g_ChrPacketLocalLightMatrix;
 }
@@ -463,7 +463,7 @@ void func_0010B968(s32 v)
     D_003036A0 = v;
 }
 
-R0Pkt *func_0010B978(int unused, R0Pkt *p)
+R0Pkt *Ch_EffectPacketAddRefTag(int unused, R0Pkt *p)
 {
     p->w0 = 0x30000008;
     p->w4 = (u32)Ch_EffectPacketGetBuffer(); /* DEBT(TYPE): getter returns s32 * */
@@ -671,7 +671,7 @@ Pkt16 *Ch_TextureUploadDynamic(Chr *chr, Pkt16 *pkt)
     return pkt;
 }
 
-s8 func_0010BE28(void)
+s8 Ch_TextureGetFixedUploaded(void)
 {
     return g_ChrTexFixedUploaded;
 }
@@ -749,7 +749,7 @@ s8 Ch_GetEnableClothSystem(void)
     return EnableClothSystem;
 }
 
-void func_0010C098(void) {
+void Ch_EngineSetFast(void) {
 }
 
 void Ch_DrawSetParaEdit(s8 v)
@@ -797,7 +797,7 @@ void Ch_DrawSetShadowMode(u8 v)
     g_ChrShadowMode = v;
 }
 
-void func_0010C130(u8 v)
+void Ch_DrawSetShadowSemi(u8 v)
 {
     g_ChrShadowSemi = v;
 }
@@ -838,12 +838,12 @@ void Ch_DrawGetShadowDir(s32 *a, s32 *b)
     }
 }
 
-void func_0010C1D8(Chr *chr, s32 v)
+void Ch_SetShadowDirH(Chr *chr, s32 v)
 {
     chr->w6E4 = v;
 }
 
-s32 func_0010C1E0(Chr *chr)
+s32 Ch_GetShadowDirH(Chr *chr)
 {
     return chr->w6E4;
 }
@@ -884,7 +884,7 @@ s32 Ch_PacketSetShadowTexture(s32);
 s32 Ch_PacketSetFSpecular(s32);
 void Ch_PacketSetSpecular(s8);
 void Ch_PacketSetSpecSize(float);
-void func_0010EB00(float);
+void Ch_PacketSetSpecCoefficient(float);
 void Ch_PacketSetSpecColor(s32, s32, s32, s32);
 void Ch_PacketSetName(s32);
 void Ch_EffectSetAlpha(float);
@@ -945,7 +945,7 @@ void Ch_DrawSetPacketParams(Chr *chr)
             Ch_PacketSetSpecular(0);
         } else {
             Ch_PacketSetSpecSize(chr->param->f58);
-            func_0010EB00(chr->param->f5C);
+            Ch_PacketSetSpecCoefficient(chr->param->f5C);
             Ch_PacketSetSpecColor(
                 (s32)((float)chr->param->b60 * f),
                 (s32)((float)chr->param->b61 * f),
@@ -1026,7 +1026,7 @@ s32 Ch_CompareDrawOrder(Chr **a, Chr **b)
     return (*a)->w6E0 - (*b)->w6E0;
 }
 
-void func_0010C780(int v)
+void Ch_SysDrawSetSituation(int v)
 {
     g_ChrDrawSituation = v;
 }
@@ -1297,7 +1297,7 @@ void Ch_DrawMain(void)
     }
 
     for (; p != 0; p = p->drawNext) {
-        pkt = func_0010B978((s32)p, Sg_GetSpadPtr());
+        pkt = Ch_EffectPacketAddRefTag((s32)p, Sg_GetSpadPtr());
         pkt = Ch_TextureUploadDynamic(p, (Pkt16 *)pkt);
         if ((s32)((u64)p->flags.raw >> 39) & 1) {
             pkt = Ch_TextureUploadFixed(p, (Pkt16 *)pkt);
@@ -1307,7 +1307,7 @@ void Ch_DrawMain(void)
         ((void (*)(Chr *, void *))Ch_DrawSetPacketParams)(p, pkt);
     }
 
-    if (func_0010EB38() == 0) {
+    if (Ch_IsShadowDrawDeferred() == 0) {
         Ch_DrawShadow(1);
     }
 

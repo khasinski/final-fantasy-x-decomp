@@ -12,11 +12,11 @@ int Native_8026_SceneWaveC0Start(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     n1 = AtelPopStackInteger(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
     n0 = AtelPopStackInteger(a, ctx);
-    func_0019C630(n0, f0, n1, n2, n3);
+    Yn_SceneWaveC0Start(n0, f0, n1, n2, n3);
     return 1;
 }
 
-int func_0018DC60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8027_SceneWaveC0Stop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Yn_SceneWaveC0Stop();
     return 1;
 }
@@ -47,12 +47,12 @@ int Native_802b_SceneWaveDCStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DD80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_802c_BgLayerDrawOn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     YnMapChain_setBit0();
     return 1;
 }
 
-int func_0018DDA0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_802d_BgLayerDrawOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     YnMapChain_clearBit0();
     return 1;
 }

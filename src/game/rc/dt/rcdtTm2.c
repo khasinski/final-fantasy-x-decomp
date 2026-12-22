@@ -82,7 +82,7 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
         rcdtTm2ClutAlphaToPs2(t->clut);
     }
     if (rd != 0) {
-        func_0019D688(rd);
+        rcdtParseDelete(rd);
     }
     if (blk != 0) {
         rcdtChunkDelete(blk);

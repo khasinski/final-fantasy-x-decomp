@@ -410,7 +410,7 @@ void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, void *h_arg_p, float s
 
 void op_gs1_transfer(void);
 void yiDrawAcc_SendClearPacket(u64, u64, int, int);
-void func_001786F8(int a);
+void yiSendTexPacket(int a);
 void yiSendClutPacket(int a);
 void yiPolyTexMapXZ(void *, float *, float *, void *, float, u64, u64);
 
@@ -500,7 +500,7 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     op_gs1_transfer();
     func_002DA610(0, 0);
     yiDrawAcc_SendClearPacket(a5, scissor, w, h);
-    func_001786F8((int)a0);
+    yiSendTexPacket((int)a0);
     yiSendClutPacket((int)a0);
     op_md_draw_map_test((OmdH *)a1, mat, Sg_PacketGetPtr());
     func_002DA610(0, 0);

@@ -90,7 +90,7 @@ void TOMenuDrawYesNoWindow(Task *t)
     TkVU1SyncPath();
 }
 
-int func_00236558(Task *window) { return 1; }
+int TOMenuYesNoWindowCanClose(Task *window) { return 1; }
 
 Task *MenuSubCmd_OpenMain(u8 *text, u8 *a, u8 *b, int c)
 {
@@ -101,7 +101,7 @@ Task *MenuSubCmd_OpenMain(u8 *text, u8 *a, u8 *b, int c)
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
-    t->canClose = func_00236558;
+    t->canClose = TOMenuYesNoWindowCanClose;
     t->itemCount = 2;
     t->selection = 1;
     t->requiredSelections = 1;
@@ -131,7 +131,7 @@ Task *MenuSubCmd_OpenMainA(u8 *text, u8 *a, u8 *b, int c)
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
-    t->canClose = func_00236558;
+    t->canClose = TOMenuYesNoWindowCanClose;
     t->itemCount = 2;
     t->selection = 1;
     t->extent = 2;
@@ -160,7 +160,7 @@ Task *MenuSubCmd_OpenMainB(u8 *text, u8 *a, u8 *b, int c)
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
-    t->canClose = func_00236558;
+    t->canClose = TOMenuYesNoWindowCanClose;
     t->itemCount = 2;
     t->selection = 1;
     t->requiredSelections = 1;
@@ -190,7 +190,7 @@ Task *MenuSubCmd_OpenMainC(u8 *text, u8 *a, u8 *b, int c)
     t->control.step = 0;
     t->update = TOMenuCtrlYesNoWindow;
     t->draw = TOMenuDrawYesNoWindow;
-    t->canClose = func_00236558;
+    t->canClose = TOMenuYesNoWindowCanClose;
     t->itemCount = 2;
     t->selection = 1;
     t->requiredSelections = 1;
@@ -336,7 +336,7 @@ again:
                 if (TkMenuGetPlayerListMax() < 2) {
                     return;
                 }
-                if (func_002429D0() == 0) {
+                if (TkMenuGetPlayerSwitchEnabled() == 0) {
                     break;
                 }
                 if ((b & 4) && a == 4) {
@@ -352,7 +352,7 @@ again:
                 if (TkMenuGetSummonListMax() < 2) {
                     return;
                 }
-                if (func_002429D0() == 0) {
+                if (TkMenuGetPlayerSwitchEnabled() == 0) {
                     break;
                 }
                 if ((b & 4) && a == 4) {
@@ -521,7 +521,7 @@ void MenuSubCmd_DrawItems(Task *o)
     TkVU1SyncPath();
 }
 
-void func_00237398(Task *window) {
+void MenuSubCmd_WindowInitNop(Task *window) {
 }
 
 int MenuSubCmd_SetBrush(Task *o) {
@@ -540,7 +540,7 @@ Task *TkMenuOpenSubCmdWindowMain(MenuSelectionCheck cb, u8 **labels, u8 **help, 
 
     total = 0;
     o = TkMenuMainAllocWindow();
-    o->onRegister = func_00237398;
+    o->onRegister = MenuSubCmd_WindowInitNop;
     o->update = MenuSubCmd_FlipWindowCtrl;
     o->draw = MenuSubCmd_DrawRow;
     o->canClose = MenuSubCmd_SetBrush;
@@ -604,7 +604,7 @@ reg:
     return o;
 }
 
-void func_002375F8(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
+void TkMenuOpenSubCmdWindowStdWidth(MenuSelectionCheck a, u8 **b, u8 **c, int d, int e)
 {
     g_TkMenuSubCmdWindow0 = TkMenuOpenSubCmdWindowMain(a, b, c, d, 0x17D, e);
     g_TkMenuSubCmdWindow0->x = 0x11;

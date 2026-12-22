@@ -171,11 +171,11 @@ int Native_8011_MapPartSetOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018D720(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8012_MapPartGetOffsetX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartGet0C(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D748(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8013_MapPartGetOffsetY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartGet10(AtelPopStackInteger(a, ctx));
 }
 
@@ -189,6 +189,6 @@ int Native_8014_MapPartSetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018D7D0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8015_MapPartGetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartGet14(AtelPopStackInteger(a, ctx));
 }

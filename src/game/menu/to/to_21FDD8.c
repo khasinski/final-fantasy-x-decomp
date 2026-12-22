@@ -248,7 +248,7 @@ int TOMenuGetControlPadAnalogHist(int a, int b, int c, int d)
     return TkGetControlerAnalogHist(a, b, c, d);
 }
 
-void func_002204E0(void)
+void TODrawMenuEnvOnly(void)
 {
     char buf[0x230]; /* DEBT(PADDING): unused local keeps the original frame size */
 
@@ -285,13 +285,13 @@ void TODrawMenuBack(void)
     func_002DA610(0, 0);
 }
 
-void func_00220608(void) {
+void TODrawMenuMode6Nop(void) {
 }
 
-void func_00220610(void) {
+void TODrawMenuMode2Nop(void) {
 }
 
-void func_00220618(int a)
+void TODrawMenuResetOnZero(int a)
 {
     if (a == 0) {
         D_00692C3C = 0;
@@ -321,12 +321,12 @@ void TOMenuAtelReq(int a, int b, int c)
     AtelSetCurrentCtrl(h);
 }
 
-s32 func_00220718(void)
+s32 TOMenuGetOpenParam(void)
 {
     return g_TOMenuOpenParam;
 }
 
-void func_00220728(s32 v)
+void TOMenuToggleOpenParamHigh(s32 v)
 {
     g_TOMenuOpenParam = (v ^ g_TOMenuOpenParam) & 0xFFFF0000;
 }

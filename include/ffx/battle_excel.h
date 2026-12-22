@@ -35,7 +35,7 @@ extern s32 g_BtlReelEntries[];
 extern u16 g_BtlRandFixed;
 extern float g_MsBtlCenterScale;
 
-void func_002156C0(s8);
+void TOBtlSetStatusWinDisp(s8);
 void MsRegMotionDispose(void);
 int MsGetVoiceEventFlag(void);
 

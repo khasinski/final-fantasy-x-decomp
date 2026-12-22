@@ -1396,7 +1396,7 @@ int DmgCalc_Defend(BtlChr *c, BattleActionData *a, u32 *flags, BtlDamageEntry *b
     return dmg;
 }
 
-int func_001C3D78(BattleActionData *a, BtlDamageEntry *b, int dmg) {
+int DmgCalc_Boost(BattleActionData *a, BtlDamageEntry *b, int dmg) {
     if ((a->attackFlags & 3) != 1 && ((b->statusFlags2 >> BTL_ST2_BOOST) & 1) != 0) {
         dmg /= 5;
     }

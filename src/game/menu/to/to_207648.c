@@ -131,15 +131,15 @@ void TOSetMessageChoice(int id, int count, int x, int y, int width)
     }
 }
 
-int func_00207A80(int i)
+int TOGetMessageInputValue(int i)
 {
     return g_TOMsgSelects[i]->value;
 }
 
-void func_00207AA0(int id)
+void TOFuncPadMessageNewPage(int id)
 {
     if (g_TOMenuPadTrigger & 0x20) {
-        func_00204C60(id);
+        TOSetNewPageMessage(id);
     }
 }
 
@@ -240,7 +240,7 @@ int TOIsMessageStatus3Pressed(int a)
     return 0;
 }
 
-int func_00207F20(void)
+int TOGetMessage7DecidedCursor(void)
 {
     if (TOGetTableKind(7) == 2) {
         return g_TOMsgSelectBufA7Cursor;

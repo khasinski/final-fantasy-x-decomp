@@ -25,7 +25,7 @@ void SndPlay(s32 a, s32 b, s32 c, s32 d) {
     }
 }
 
-void func_002D70D0(int a, int b) {
+void SndSeStop(int a, int b) {
     SqsSeStop(a, b);
 }
 
@@ -185,7 +185,7 @@ typedef struct {
 extern s8 D_005661F4;
 extern char g_SndStreamEmptyFileName[];
 extern char *get_hdd_name(int a);
-extern int func_00166258(int a, int b);
+extern int hdd_module_file_sector_rel(int a, int b);
 
 void SndStandbyStreamMain(u32 id, int a1, int a2) {
     char buf[0x10];
@@ -220,7 +220,7 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
         }
         if (D_005661F4 != 0 && flag != 0) {
             name = get_hdd_name(a1);
-            off = func_00166258(a1, sp10) + (v & 0xFFFF);
+            off = hdd_module_file_sector_rel(a1, sp10) + (v & 0xFFFF);
         }
         iVoiceStandby((int)name, r, off);
     }
@@ -239,22 +239,22 @@ void SndStandbyStream(s32 v)
     g_SndStandbyVoiceFlag = 1;
 }
 
-void func_002D76A8(void)
+void SndStartStraightStream(void)
 {
     SqsStraightStreamingStart();
 }
 
-void func_002D76B0(void)
+void SndStopStraightStream(void)
 {
     SqsStraightStreamingStop();
 }
 
-void func_002D76B8(int a, int b, int c, int d)
+void SndDataSendStraightStream(int a, int b, int c, int d)
 {
     SqsStraightStreamingDataSend(a, b, c, d);
 }
 
-int func_002D76C0(void)
+int SndStraightStreamNextHalf(void)
 {
     return SqsStraightStreamingNextHalf();
 }
@@ -264,7 +264,7 @@ void SndSetStraightStreamVolumeDirect(int a)
     SqsStraightStreamingVolumeDirect(a);
 }
 
-void func_002D76E8(int a, int b)
+void SndSetStraightStreamVolumeTranslate(int a, int b)
 {
     SqsStraightStreamingVolumeTranslate(a, b);
 }
@@ -391,5 +391,5 @@ void SndSepPanTranslate(int handle, int a, int b)
 
 void SndSepStop(int handle)
 {
-    func_002D70D0(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle));
+    SndSeStop(SndSep_IsValidHandle(handle), SndSep_HandleIndex(handle));
 }

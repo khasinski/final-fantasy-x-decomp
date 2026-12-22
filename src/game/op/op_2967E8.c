@@ -445,7 +445,7 @@ void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a)
                 opus_free_eff_status(e->key);
             }
         }
-        func_00299EE0(o, a);
+        opus_free_resource(o, a);
         for (p = o->slots.lists[0]; (idx = *p) >= 0; p++) {
             if (opusSlotAt(o, idx)->resourceIndex == eff) {
                 opus_prog_off(o, idx);
@@ -511,13 +511,13 @@ void opu_et_unit_free_by_id(int a) {
     opu_unit_free_by_id(D_0054D5E8[0], a);
 }
 
-void func_00297530(struct Oef2Hdr *a) {
+void opu_et_oef2_start(struct Oef2Hdr *a) {
     op_oef2_set2(a);
     opu_et_unit(a, 0, 0, -1);
 }
 
 void op_et_oef2_start(struct Oef2Hdr *a) {
-    func_00297530(a);
+    opu_et_oef2_start(a);
 }
 
 void op_et_oef2_free(struct Oef2Hdr *a) {
@@ -532,7 +532,7 @@ void op_et_ffx_init(struct Oef2Hdr *a) {
         v = hw->encounter.header;
     }
     g_OpusHandlePool.encounter = v;
-    func_00297530(v);
+    opu_et_oef2_start(v);
 }
 
 void op_et_encount_effect_free(struct Oef2Hdr *unusedEncounter) {
@@ -553,7 +553,7 @@ void op_et_battle_init(struct Oef2Hdr *h)
         h = pad->battle.header;
     }
     g_OpusHandlePool.cur = h;
-    func_00297530(h);
+    opu_et_oef2_start(h);
 }
 
 void op_et_battle_free(void) {
@@ -688,7 +688,7 @@ int op_et_monster_add(struct Oef2Hdr *h)
     for (i = 0; i < 8; i++) {
         if (g_OpusHandlePool.resources[i] == 0) {
             g_OpusHandlePool.resources[i] = h;
-            func_00297530(h);
+            opu_et_oef2_start(h);
             return 1;
         }
     }
@@ -710,7 +710,7 @@ void op_et_weapon_init(struct Oef2Hdr *h, int f)
             g_OpusHandlePool.weaponSequence[i] = 0;
             g_OpusHandlePool.weaponLevel[i] = 0;
             g_OpusHandlePool.flags[i] = f;
-            func_00297530(h);
+            opu_et_oef2_start(h);
             return;
         }
     }
@@ -1830,7 +1830,7 @@ void func_00299AF8(void) {
     D_00703FF0.h20 = (D_00703FF0.h20 & 0xC3FF) | 0x800;
 }
 
-void func_00299B18(void) {
+void EtBindDefault_setBits10to13(void) {
     D_00703FF0.h20 |= 0x3C00;
 }
 
@@ -1861,7 +1861,7 @@ void EtBindDefault_setBit13(void) {
 
 int op_et_bindeff2_ripple_check(Chr *key)
 {
-    int v = func_001730F0();
+    int v = yiGetLoadedMapIndex();
     int i;
     OpCharacterStatus *e;
 
@@ -1976,7 +1976,7 @@ u8 opus_get_resource_index(OpusPool *o, struct Oef2Hdr *key, int add)
     return 0xFF;
 }
 
-void func_00299EE0(OpusPool *pool, struct Oef2Hdr *key) {
+void opus_free_resource(OpusPool *pool, struct Oef2Hdr *key) {
     OpusResource *p = pool->resources;
     int i;
 

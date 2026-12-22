@@ -204,10 +204,10 @@ void op_view_screen_set(void)
     sceVu0ViewScreenMatrix(g_OpViewScreenMatrix, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
-void func_002B3778(void)
+void op_gif_dma_wait(void)
 {
     if (GIF_CHCR & 0x100) {
-        func_002B3778();
+        op_gif_dma_wait();
     }
 }
 
@@ -357,7 +357,7 @@ s32 op_spr_check(s32 arg0) {
     return 0;
 }
 
-void func_002B3B48(const char *path, void *buffer)
+void op_file_read_forced(const char *path, void *buffer)
 {
     s8 saved;
     saved = g_OpRuntimeState.mode15;

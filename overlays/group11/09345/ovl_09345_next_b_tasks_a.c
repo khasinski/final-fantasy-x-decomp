@@ -11,14 +11,14 @@ void func_01B00BA8(W3Task *t);
 void func_01B01170(W3Task *t);
 void func_01B00A20(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t,func_01B00AB0);
-    rcefTaskCallSeq(t,func_001A2098);
+    rcefTaskCallSeq(t,rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B00A68(W3Task *t)
 {
-    func_001A2B80(g_RcefMainCaster,0x79);
+    rcefSetMotion(g_RcefMainCaster,0x79);
     rcefTaskSetSeq(t,func_01B00AB0);
     rcefTaskWait(t,30);
 }
@@ -38,7 +38,7 @@ void func_01B00B08(W3Task *t)
 
 void func_01B00B40(W3Task *t)
 {
-    func_001A2B80(D_00313CB0.caster,0xb0);
+    rcefSetMotion(D_00313CB0.caster,0xb0);
     rcefMainCreateTask(&D_00313CB0,func_01B01170);
     rcefTaskSetSeq(t,func_01B00BA8);
     rcefTaskWait(t,3);

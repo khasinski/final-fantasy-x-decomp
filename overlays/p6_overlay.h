@@ -10,7 +10,7 @@
 #include "ffx/script_slot.h"
 
 /* resident (SCES_504.90) */
-int func_001B4E18(int id);
+int MsGetChrModelID(int id);
 int MsGetChrFly(int id);
 int MsGetEff2Chr(int id);
 u8 *MsGetTargetList(int id, int *n);

@@ -54,7 +54,7 @@ extern s32 g_SgCameraFrameCount;
 extern float g_SgCameraDistance;
 extern float g_SgCameraDistanceTarget;
 
-s32 func_00207A80(s32 v);
+s32 TOGetMessageInputValue(s32 v);
 s32 Math_AngleTo15Bits(float v);
 s32 Math_AngleTo12Bits(float v);
 float Math_AngleFrom15Bits(int a);
@@ -144,7 +144,7 @@ void Atel_SetSpriteFlag(s32 a, s32 b);
 void SndMusicMuteSet(s32 a, s32 b);
 void Ch_BlkDispose(ChrParam *r);
 void AtelDrawNoTrans(void);
-void func_00125028(void);
+void TkInitPadAndEventJump(void);
 extern s32 D_00580E00;
 extern s32 g_SgMemAlignMask;
 extern s32 g_ChrShadowDirAngle;

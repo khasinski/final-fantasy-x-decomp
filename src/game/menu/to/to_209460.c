@@ -520,7 +520,7 @@ void TOSetExeMessageWindowArea(int a)
             D_0068F0A8[i] = &g_TOMessageWindowBufB[i];
         }
     }
-    func_0020A7A8(a);
+    TOStoreExeMessageWindowArea(a);
     TOSetExeWindowArea(a);
     TOSetExeMessageArea(a);
 }
@@ -540,12 +540,12 @@ s32 TOGetInternationalBaseDicType(void) {
     return var_3;
 }
 
-s32 func_0020A798(void)
+s32 TOGetExeMessageWindowArea(void)
 {
     return g_TOExeMessageWindowArea;
 }
 
-void func_0020A7A8(s32 v)
+void TOStoreExeMessageWindowArea(s32 v)
 {
     g_TOExeMessageWindowArea = v;
 }
@@ -564,7 +564,7 @@ void TOInitSceneMessageWindow(void)
     }
 }
 
-void func_0020A818(void) {
+void TOTermNop(void) {
 }
 
 void TOInitMessageWindow(int i)
@@ -578,7 +578,7 @@ void TOInitMessageWindow(int i)
     R4PT(i)->p10->id = i;
     R4PT(i)->p14->id = i;
     D_0068F0A8[i]->w04 = -1;
-    R4PT(i)->p14->handlePad = func_00207AA0;
+    R4PT(i)->p14->handlePad = TOFuncPadMessageNewPage;
 }
 
 int TOOpenMessageWindow(int w)
@@ -1238,7 +1238,7 @@ s32 TOSwapInternationalEnvExecNonBlock(void)
     return g_TOSwapEnvDone;
 }
 
-s32 func_0020BED0(void)
+s32 TOGetSwapEnvExecFlag(void)
 {
     return g_TOSwapEnvExecFlag;
 }

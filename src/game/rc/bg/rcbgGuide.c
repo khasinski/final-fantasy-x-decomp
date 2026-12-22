@@ -127,7 +127,7 @@ float rcbgModelGetScale(void *p) {
     return o->matC0[0] / 10.0f;
 }
 
-void func_001956A8(void *p, u64 v) {
+void rcbgModelResetTex0(void *p, u64 v) {
     S2Vt *o = p;
 
     op_md_tex0_reset(o->data, v);
@@ -158,7 +158,7 @@ void rcbgModelSetAlpha(S2Vt *model, s32 alpha) {
     }
 }
 
-void func_00195750(S2Vt *model)
+void rcbgModelProcStub(S2Vt *model)
 {
 }
 
@@ -225,7 +225,7 @@ u8 *rcbgModelGetPrim(S2Vt *o, int n) {
     return (u8 *)(rcbgModelGetPrimHeader(o, n) + 1);
 }
 
-u8 *func_00195910(S2Vt *o) {
+u8 *rcbgModelGetNormalsEnd(S2Vt *o) {
     RcModelHdr *s = o->data;
     int size = s->normalCount * 6;
 
@@ -453,7 +453,7 @@ extern GuideTbl5 g_RcbgGuideWalkFogMapIds;
 void rcbgGuideSetWalkFog(GuideMap *g) {
     GuideTbl5 tbl = g_RcbgGuideWalkFogMapIds;
     int idx = -1;
-    int id = func_0013A278();
+    int id = AtelGetNowEventJumpMapNo();
     int i;
     S2Vt *m;
 
@@ -1183,7 +1183,7 @@ void rcbgGuideClearFlags(struct W3Sub *sub, int a) {
     g_GuideFlags &= ~a;
 }
 
-int func_00197C70(struct W3Sub *sub) {
+int Guide_HasMeshObject(struct W3Sub *sub) {
     return Guide_MeshObject(sub) != 0;
 }
 
@@ -1204,7 +1204,7 @@ float rcbgGuideGetLimit(struct W3Sub *sub) {
     return sub->f6C;
 }
 
-int func_00197CB8(void) {
+int rcbgGuideGetFlags(void) {
     return g_GuideFlags;
 }
 

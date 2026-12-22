@@ -73,7 +73,7 @@ void func_01B05650(EffectScript *a0)
     t->arg.work = ent;
     func_01B09AB0(t);
 
-    subC->delay = (func_001ACEA0() % 8) + 4;
+    subC->delay = (MsRnd() % 8) + 4;
     subC->next++;
     if (subC->next >= subC->count) {
         P8PObj *it = &g->items[15];

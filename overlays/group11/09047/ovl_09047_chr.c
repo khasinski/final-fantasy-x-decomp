@@ -153,7 +153,7 @@ void func_01B05058(register P5Args *a)
 
     c = a->c;
     if (c->flags & 1) {
-        func_00110718(c->chr, a->a[0].i);
+        Ch_SetHideEffect(c->chr, a->a[0].i);
     } else {
         MsSetChrVisible(c->id, a->a[0].i == 0);
     }
@@ -441,7 +441,7 @@ void func_01B05DC8(register P5Args *a)
 void func_01B05F78(register P5Args *a)
 {
     if (a->c->flags & 1) {
-        func_00110718(a->c->chr, 0);
+        Ch_SetHideEffect(a->c->chr, 0);
         Ch_SetTransparent(a->c->chr, a->a[0].f, a->a[1].i);
     } else {
         MsSetChrVisible(a->c->id, 1);
@@ -736,7 +736,7 @@ motion_done: /* DEBT(GOTO): unreferenced label; at -O0 it emits the nop at +0x1B
         if (!(c->flags & 1)) {
             MsSetChrVisible(c->id, 0);
         } else {
-            func_00110718(c->chr, 1);
+            Ch_SetHideEffect(c->chr, 1);
         }
     }
     c->i5C--;

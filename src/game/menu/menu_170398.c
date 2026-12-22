@@ -5,119 +5,119 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-char *func_00170398(int i) {
+char *KernelSlotAbilityName_158(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[83]);
 }
 
-char *func_001703C8(int i) {
+char *KernelSlotAbilityName_15a(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[84]);
 }
 
-char *func_001703F8(int i) {
+char *KernelSlotAbilityName_15c(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[85]);
 }
 
-char *func_00170428(int i) {
+char *KernelSlotAbilityName_15e(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[86]);
 }
 
-char *func_00170458(int i) {
+char *KernelSlotAbilityName_160(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[87]);
 }
 
-char *func_00170488(int i) {
+char *KernelSlotAbilityName_162(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[88]);
 }
 
-char *func_001704B8(int i) {
+char *KernelSlotAbilityName_164(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[89]);
 }
 
-char *func_001704E8(int i) {
+char *KernelSlotAbilityName_166(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[90]);
 }
 
-char *func_00170518(int i) {
+char *KernelSlotAbilityName_168(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[91]);
 }
 
-char *func_00170548(int i) {
+char *KernelSlotAbilityName_16a(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[92]);
 }
 
-char *func_00170578(int i) {
+char *KernelSlotAbilityName_16c(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[93]);
 }
 
-char *func_001705A8(int i) {
+char *KernelSlotAbilityName_16e(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[94]);
 }
 
-char *func_001705D8(int i) {
+char *KernelSlotAbilityName_170(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[95]);
 }
 
-char *func_00170608(int i) {
+char *KernelSlotAbilityName_172(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[96]);
 }
 
-char *func_00170638(int i) {
+char *KernelSlotAbilityName_174(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[97]);
 }
 
-char *func_00170668(int i) {
+char *KernelSlotAbilityName_176(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[98]);
 }
 
-char *func_00170698(int i) {
+char *KernelSlotAbilityName_178(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[99]);
 }
 
-char *func_001706C8(int i) {
+char *KernelSlotAbilityName_17a(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[100]);
 }
 
-char *func_001706F8(int i) {
+char *KernelSlotAbilityName_17c(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[101]);
 }
 
-char *func_00170728(int i) {
+char *KernelSlotAbilityName_17e(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[102]);
 }
 
-char *func_00170758(int i) {
+char *KernelSlotAbilityName_180(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[103]);
 }
 
-char *func_00170788(int i) {
+char *KernelSlotAbilityName_182(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[104]);
 }
 
-char *func_001707B8(int i) {
+char *KernelSlotAbilityName_184(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[105]);
 }
 
-char *func_001707E8(int i) {
+char *KernelSlotAbilityName_186(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[106]);
 }
 
-char *func_00170818(int i) {
+char *KernelSlotAbilityName_188(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[107]);
 }
 
-char *func_00170848(int i) {
+char *KernelSlotAbilityName_18a(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[108]);
 }
 
-char *func_00170878(int i) {
+char *KernelSlotAbilityName_18c(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[109]);
 }
 
-char *func_001708A8(int i) {
+char *KernelSlotAbilityName_18e(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[110]);
 }
 
-char *func_001708D8(int i) {
+char *KernelSlotAbilityName_190(int i) {
     return Kernel_GetAbilityName(g_KernelSlotRecords[i].hB2[111]);
 }
 

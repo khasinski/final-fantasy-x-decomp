@@ -19,7 +19,7 @@ s32 Sg_PLightFreeAll(void)
     Ch_MemMoveSetTrigger();
 }
 
-void func_0010D720(void)
+void Sg_PLightDispose(void)
 {
     Sg_PLightFreeAll();
 }
@@ -30,7 +30,7 @@ void Sg_PLightAllocate(s32 n)
 {
     s32 i;
 
-    func_0010D720();
+    Sg_PLightDispose();
     g_SgPLightList = user_malloc(n * sizeof(SgPointLight), 6, g_SgPLightSrcFileName, 0x56F);
     g_SgPLightCount = n;
     for (i = 0; i < n; i++) {

@@ -64,7 +64,7 @@ void Ch_PacketSetSpecSize(float v)
     g_ChrPacketSpecSize = v;
 }
 
-void func_0010EB00(float v)
+void Ch_PacketSetSpecCoefficient(float v)
 {
     g_ChrPacketSpecCoefficient = v;
 }
@@ -77,7 +77,7 @@ void Ch_PacketSetSpecColor(int a, int b, int c, int d)
     g_ChrPacketSpecColorA = d;
 }
 
-s32 func_0010EB38(void)
+s32 Ch_IsShadowDrawDeferred(void)
 {
     return (yiGetRenderStatus() >> 14) & 1;
 }
@@ -104,7 +104,7 @@ s32 *Ch_EffectPacketGetBuffer(void)
     return &g_ChrEffectPacket;
 }
 
-void func_0010EBC0(void)
+void Ch_EffectToggleTexLinear(void)
 {
     g_ChrEffectTexLinear = (g_ChrEffectTexLinear + 1) & 1;
 }
@@ -745,7 +745,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
     if (g_ChrPacketFSpecular != 0) {
         g_ChrPacketSpecular = 1;
     }
-    pkt = func_0010DF00();
+    pkt = Sg_GetSpadPtr_thunk();
     pkt->d[1] = 0;
     pkt->d[0] = 0x10000025;
     pkt++;

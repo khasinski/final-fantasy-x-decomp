@@ -654,7 +654,7 @@ void TOBtlCtrlLimitTimer(void)
             g_TOBtlLimitTimer.remaining = 0.0f;
             g_TOBtlLimitTimer.displayed = 0.0f;
         } else {
-            r = func_001ACEA0() % 10;
+            r = MsRnd() % 10;
             g_TOBtlLimitTimer.displayed = (float)((int)(g_TOBtlLimitTimer.remaining * 10.0f) * 10 + r) / 100.0f;
         }
     }
@@ -1027,9 +1027,9 @@ void TOBtlOpenTidusLimitWindow(int kind)
         break;
     }
     TOBtlSetLimitTimerDuration(NkzGetTidusLimitTime(sel));
-    g_TOBtlTidusLimitWin.h10 = func_00265F78(sel);
+    g_TOBtlTidusLimitWin.h10 = NkzGetTidusLimitCursorSpeed(sel);
     g_TOBtlTidusLimitWin.hE = g_TOBtlTidusLimitWin.h2;
-    g_TOBtlTidusLimitWin.hC = func_00265FB8(sel);
+    g_TOBtlTidusLimitWin.hC = NkzGetTidusLimitTargetWidth(sel);
     g_TOBtlTidusLimitWin.h8 = g_TOBtlTidusLimitWin.h2 + g_TOBtlTidusLimitWin.h6 / 2 - g_TOBtlTidusLimitWin.hC / 2;
     g_TOBtlTidusLimitWin.hA = g_TOBtlTidusLimitWin.h2 + g_TOBtlTidusLimitWin.h6 / 2 + g_TOBtlTidusLimitWin.hC / 2;
     g_TOBtlTidusLimitWin.state = 1;
@@ -1282,7 +1282,7 @@ void TOBtlDrawWakkaLimitWindow(void)
     }
 }
 
-void func_0021BDC0(BattleMenuWindow *wk) {
+void TOBtlPadScrollNop(BattleMenuWindow *wk) {
 }
 
 void TOBtlPadScrollUp(BattleMenuWindow *o)
@@ -1290,7 +1290,7 @@ void TOBtlPadScrollUp(BattleMenuWindow *o)
     R4Rgb3 t = D_00571140;
 
     o->h3C -= TOGetLineFeedHeight();
-    o->draw = func_0021BDC0;
+    o->draw = TOBtlPadScrollNop;
 }
 
 void TOBtlPadScrollDown(BattleMenuWindow *o)
@@ -1301,7 +1301,7 @@ void TOBtlPadScrollDown(BattleMenuWindow *o)
         g_TOBtlPadScrollStart = o->h3C;
     }
     o->h3C += TOGetLineFeedHeight();
-    o->draw = func_0021BDC0;
+    o->draw = TOBtlPadScrollNop;
 }
 
 void TODrawCommandValue(int owner, int id, int kind, int x, int y, int c)

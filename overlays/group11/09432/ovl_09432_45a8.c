@@ -257,7 +257,7 @@ void func_01B045A8(Ctx45A8 *a0)
             }
 
             s->state18 = 10;
-            s->timer1C = func_001ACEA0() % 8 + 8;
+            s->timer1C = MsRnd() % 8 + 8;
         }
         break;
 
@@ -277,7 +277,7 @@ void func_01B045A8(Ctx45A8 *a0)
                 func_01B04428(&s->sub[idx], v00, frnd() - 0.99f);
 
                 s->cnt20++;
-                s->timer1C = func_001ACEA0() % 8 + 1;
+                s->timer1C = MsRnd() % 8 + 1;
             }
         }
         break;

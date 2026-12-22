@@ -67,7 +67,7 @@ again:
         }
         break;
     case 10:
-        remaining = (func_001ACEA0() & 3) + 5;
+        remaining = (MsRnd() & 3) + 5;
         i = st->batch.count;
         end = i + remaining;
         if (end <= 96) {
@@ -85,7 +85,7 @@ again:
                     u16 *timer = (u16 *)(timer_base + i * 4);
                     clear_frame(&st->batch.frames[i]);
                     jitter = frnd() - 0.99f;
-                    *timer = func_001ACEA0();
+                    *timer = MsRnd();
                     SPRITE_VELOCITY(slot)[0] = offset[0] * jitter * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
                     SPRITE_VELOCITY(slot)[1] = offset[1] * jitter * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
                     SPRITE_VELOCITY(slot)[2] = offset[2] * jitter * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;

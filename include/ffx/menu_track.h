@@ -31,8 +31,8 @@ float NkzGetAuronLimitTime(int i);
 float NkzGetTidusLimitTime(int i);
 float NkzGetLuluLimitTime(int i);
 void NkzSetLuluLimitTbl(int kind);
-int func_00265F78(int i);
-int func_00265FB8(int i);
+int NkzGetTidusLimitCursorSpeed(int i);
+int NkzGetTidusLimitTargetWidth(int i);
 extern char g_TOBtlTidusLimitSeqDum202[];
 extern char g_TOBtlTidusLimitSeqDum2021[];
 extern char g_TOBtlTidusLimitSeqDum203[];
@@ -44,7 +44,7 @@ void TOBtlScanCommandWH(BattleMenuWindow *list);
 
 extern int g_TOBtlWinFrameColor0;
 extern int g_TOBtlWinFrameColor1;
-void func_001F3068(int x, int y, int icon);
+void TOMkpMenuIcon(int x, int y, int icon);
 void TOMkpMesValueType(int digits, int value, int x, int y, int dim);
 void TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int page);
 int MsGetCommandMP(int owner, BattleActionData *ent);
@@ -152,9 +152,9 @@ int TOWaitBtlWinSummon(BattleMenuWindow *window);
 int TOCloseBtlWinSummon(BattleMenuWindow *window);
 int TODrawWaitBtlWinSummon(BattleMenuWindow *window);
 int TOInitBtlWinChange(BattleMenuWindow *window);
-int func_002142E8(BattleMenuWindow *window);
+int TOOpenBtlWinChange(BattleMenuWindow *window);
 int TOWaitBtlWinChange(BattleMenuWindow *window);
-int func_00214310(BattleMenuWindow *window);
+int TOCloseBtlWinChange(BattleMenuWindow *window);
 int TODrawWaitBtlWinChange(BattleMenuWindow *window);
 int TOOpenBtlWinPrepare(BattleMenuWindow *window);
 int TOWaitBtlWinPrepare(BattleMenuWindow *window);
@@ -166,7 +166,7 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *window);
 int TOOpenBtlLimitBreak(BattleMenuWindow *window);
 
 
-void func_00207F60(int text, int x, int y, u8 dim);
+void TODrawPlainTextStyle(int text, int x, int y, u8 dim);
 void TOBtlAddCursorQueue(int a, s16 x, s16 y);
 
 void TOMkpButtonIcon(int c, int x, int y);

@@ -27,7 +27,7 @@ extern u32 g_SgPacketPtr;
 extern void (*ROTATIONS[])(void *, u32 *);
 extern void VISIT_ATTACHMENT(EgoIter *), VISIT_TRAIL(EgoIter *);
 extern void QUERY_TRAIL(TrailQuery *), UPDATE_EMITTER(TrailEffect *, int);
-extern u32 func_001ACEA0(void);
+extern u32 MsRnd(void);
 extern float frnd(void);
 extern void *op1_md_draw(TrailModel *, ModelDraw *);
 
@@ -49,8 +49,8 @@ static inline void visit_trail(EgoNode *node, u8 mark)
 static inline void random_rotation(Matrix m)
 {
     u32 angles[4];
-    angles[0] = func_001ACEA0();
-    angles[1] = func_001ACEA0();
+    angles[0] = MsRnd();
+    angles[1] = MsRnd();
     ROTATIONS[0](m, angles);
 }
 
@@ -132,7 +132,7 @@ static inline void draw_emitter(EgoIter *it)
     if (!D_01B00040)
         e->cooldown--;
     if (e->cooldown <= 0) {
-        count = (func_001ACEA0() & 3) + 1;
+        count = (MsRnd() & 3) + 1;
         for (j = 0; j < count; j++) {
             i = e->cursor & 63;
             /* DEBT(REG): the empty asm adds a use/set of i so global alloc ranks it above v and keeps i in s1. */

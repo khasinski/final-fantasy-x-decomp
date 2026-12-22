@@ -8,7 +8,7 @@
 #include "ffx/particle_prog_ext.h"
 #include "ffx/particle_tables.h"
 
-s8 func_00270220(s8 a, float s) {
+s8 pppSRandDownCV_Scale(s8 a, float s) {
     return a * s;
 }
 
@@ -42,15 +42,15 @@ void pppSRandDownCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
             } else {
                 dst = g_KeLensDummy.bytes;
             }
-            dst[0] += func_00270220(k->delta[0], v[0]);
-            dst[1] += func_00270220(k->delta[1], v[1]);
-            dst[2] += func_00270220(k->delta[2], v[2]);
-            dst[3] += func_00270220(k->delta[3], v[3]);
+            dst[0] += pppSRandDownCV_Scale(k->delta[0], v[0]);
+            dst[1] += pppSRandDownCV_Scale(k->delta[1], v[1]);
+            dst[2] += pppSRandDownCV_Scale(k->delta[2], v[2]);
+            dst[3] += pppSRandDownCV_Scale(k->delta[3], v[3]);
         }
     }
 }
 
-s8 func_002703C0(s16 a, float s) {
+s8 pppSRandHCV_ScaleMinusSelf(s16 a, float s) {
     return a * s - a;
 }
 
@@ -85,15 +85,15 @@ void pppSRandHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             } else {
                 dst = g_KeLensDummy.halves;
             }
-            dst[0] += func_002703C0(k->delta[0], v[0]);
-            dst[1] += func_002703C0(k->delta[1], v[1]);
-            dst[2] += func_002703C0(k->delta[2], v[2]);
-            dst[3] += func_002703C0(k->delta[3], v[3]);
+            dst[0] += pppSRandHCV_ScaleMinusSelf(k->delta[0], v[0]);
+            dst[1] += pppSRandHCV_ScaleMinusSelf(k->delta[1], v[1]);
+            dst[2] += pppSRandHCV_ScaleMinusSelf(k->delta[2], v[2]);
+            dst[3] += pppSRandHCV_ScaleMinusSelf(k->delta[3], v[3]);
         }
     }
 }
 
-s8 func_00270558(s16 a, float s) {
+s8 pppSRandUpHCV_Scale(s16 a, float s) {
     return a * s;
 }
 
@@ -126,15 +126,15 @@ void pppSRandUpHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             } else {
                 dst = g_KeLensDummy.halves;
             }
-            dst[0] += func_00270558(k->delta[0], v[0]);
-            dst[1] += func_00270558(k->delta[1], v[1]);
-            dst[2] += func_00270558(k->delta[2], v[2]);
-            dst[3] += func_00270558(k->delta[3], v[3]);
+            dst[0] += pppSRandUpHCV_Scale(k->delta[0], v[0]);
+            dst[1] += pppSRandUpHCV_Scale(k->delta[1], v[1]);
+            dst[2] += pppSRandUpHCV_Scale(k->delta[2], v[2]);
+            dst[3] += pppSRandUpHCV_Scale(k->delta[3], v[3]);
         }
     }
 }
 
-s8 func_002706F8(s16 a, float s) {
+s8 pppSRandDownHCV_Scale(s16 a, float s) {
     return a * s;
 }
 
@@ -168,10 +168,10 @@ void pppSRandDownHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
             } else {
                 dst = g_KeLensDummy.halves;
             }
-            dst[0] += func_002706F8(k->delta[0], v[0]);
-            dst[1] += func_002706F8(k->delta[1], v[1]);
-            dst[2] += func_002706F8(k->delta[2], v[2]);
-            dst[3] += func_002706F8(k->delta[3], v[3]);
+            dst[0] += pppSRandDownHCV_Scale(k->delta[0], v[0]);
+            dst[1] += pppSRandDownHCV_Scale(k->delta[1], v[1]);
+            dst[2] += pppSRandDownHCV_Scale(k->delta[2], v[2]);
+            dst[3] += pppSRandDownHCV_Scale(k->delta[3], v[3]);
         }
     }
 }

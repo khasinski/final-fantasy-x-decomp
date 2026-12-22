@@ -26,7 +26,7 @@ void rcbgInit(void) {
     sceVu0UnitMatrix(D_00313910);
     sceVu0UnitMatrix(g_RcbgClipWorldMatrix);
     if (FFXIsDebug() && FFXIsPC()) {
-        func_001910A0();
+        rcbgDebugInitStub();
     }
 }
 
@@ -36,7 +36,7 @@ void rcbgFini(void) {
             rcbgPreFini();
         }
         if (FFXIsDebug() && FFXIsPC()) {
-            func_001910A8();
+            rcbgDebugFiniStub();
         }
         if (g_pMainWork->sub != 0) {
             rcbgGuideDelete(g_pMainWork->sub);
@@ -69,22 +69,22 @@ void rcbgProc(void) {
         rcbgPreAddFpObjects();
     }
     if (g_pMainWork != 0 && g_pMainWork->core != 0) {
-        func_00198F10();
+        rcbgPreProc();
     }
     if (FFXIsDebug() && FFXIsPC()) {
         rcbgDebugDraw();
     }
 }
 
-void func_00194780(void) {
+void rcbgDraw(void) {
     if (g_pMainWork != 0 && g_pMainWork->core != 0) {
-        func_00198F38();
+        rcbgPreDraw();
     }
 }
 
-void func_001947B0(void) {
+void rcbgDrawLayerChadist(void) {
     if (g_pMainWork != 0 && g_pMainWork->core != 0) {
-        func_00198F60();
+        rcbgPreDrawLayerChadist();
     }
 }
 
@@ -130,7 +130,7 @@ int rcbgPreGetMapNo(void) {
             break;
         }
     } else {
-        v = func_0013A278();
+        v = AtelGetNowEventJumpMapNo();
     }
     return v;
 }
@@ -216,7 +216,7 @@ W3Item *Yn_SceneFindObject(int a, int b) {
     return ret;
 }
 
-void func_00194BE8(void *a) {
+void rcbgDelObject(void *a) {
     rcbgSceneDelObject(G2_GetPool(), a);
 }
 

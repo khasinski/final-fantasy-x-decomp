@@ -151,7 +151,7 @@ void func_01B04380(EgoIter *arg)
 
             if (--st->cooldown != (u32)-1)
                 goto draw; /* DEBT(GOTO): preserve ee-gcc CFG */
-            random = func_001ACEA0();
+            random = MsRnd();
             spawn.count = ((random >> 2) & 3) + 2;
             st->cooldown = (random & 3) + 1;
             spawn.ring = &st->ring;
@@ -182,7 +182,7 @@ void func_01B04380(EgoIter *arg)
                     p->anim.frame = 0;
                     p->anim.timer = 0;
                     r = frnd() - center;
-                    rnd = func_001ACEA0();
+                    rnd = MsRnd();
                     p->anim.timer = rnd;
                     p->animationIndex = ((rnd & 3) == 0);
                     if (p->animationIndex) {
@@ -200,8 +200,8 @@ void func_01B04380(EgoIter *arg)
                     p->growth = 0.0f;
                     p->active = 1;
                     p->vy = (frnd() - center) * 0.5f;
-                    angles[1] = func_001ACEA0();
-                    angles[2] = func_001ACEA0() & 0x7fff;
+                    angles[1] = MsRnd();
+                    angles[2] = MsRnd() & 0x7fff;
 
                     rotation_zyx(mat, angles);
                     offset[0] = 10.0f;

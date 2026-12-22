@@ -50,14 +50,14 @@ void func_01B009D8(W3Task *t)
         r->frame[r->sp].count = i;
     }
     rcefTaskSetSeq(t, func_01B00AC0);
-    rcefTaskCallSeq(t, func_001A21E0);
+    rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
 void func_01B00AC0(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B00B00);
-    rcefTaskCallSeq(t, func_001A2348);
+    rcefTaskCallSeq(t, rcefTaskWaitSoundCueSeq);
 }
 
 void func_01B00B00(W3Task *t)
@@ -81,7 +81,7 @@ void func_01B00B10(W3Task *t)
     o->scale[2] = 0.5f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B00B00);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 #define SHARED_FN func_01B00BB8

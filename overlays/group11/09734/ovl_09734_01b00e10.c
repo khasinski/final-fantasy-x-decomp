@@ -5,7 +5,7 @@ struct Chr;
 
 float func_01B00E10(int a0)
 {
-    int id = func_001B4E18(a0);
+    int id = MsGetChrModelID(a0);
     struct Chr *h = MsGetChrHandle(a0);
 
     switch (id) {

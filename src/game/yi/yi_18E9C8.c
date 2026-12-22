@@ -72,7 +72,7 @@ int Native_8061_RenderSetParam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018EC80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8062_RenderParamOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     YiRenderStatus_clearBit8();
     return 1;
 }
@@ -84,7 +84,7 @@ int Native_8063_SetFieldVec4(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     f2 = AtelPopStackFloat(a, ctx);
     f1 = AtelPopStackFloat(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
-    func_001750E8(f0, f1, f2, f3);
+    yiSetPaletteHsv(f0, f1, f2, f3);
     return 1;
 }
 
@@ -97,7 +97,7 @@ int Native_8064_SetFieldVec6(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     f2 = AtelPopStackFloat(a, ctx);
     f1 = AtelPopStackFloat(a, ctx);
     f0 = AtelPopStackFloat(a, ctx);
-    func_00175110(f0, f1, f2, f3, f4, f5);
+    yiSetPaletteMulAdd(f0, f1, f2, f3, f4, f5);
     return 1;
 }
 
@@ -106,7 +106,7 @@ int Native_8065_CheckDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_8066_FpStopStatus(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0026A9A8(AtelPopStackInteger(a, ctx));
+    pppSetUpdatePaused(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
@@ -133,7 +133,7 @@ int Native_8069_FpSetStickDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018EF70(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_0019BBA0(AtelPopStackInteger(a, ctx));
+int Native_806a_BgSetChadistEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    Yn_SetChadistEnable(AtelPopStackInteger(a, ctx));
     return 1;
 }

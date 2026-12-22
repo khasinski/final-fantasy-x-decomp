@@ -19,14 +19,14 @@ void func_01B00778(W3Task *t);
 void func_01B00530(W3Task *t)
 {
     rcefTaskSetSeq(t, func_01B00568);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
 void func_01B00568(W3Task *t)
 {
-    func_001A2B58(1);
+    rcefEffectReady(1);
     rcefTaskSetSeq(t, func_01B005B0);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B005B0(W3Task *t)
@@ -47,12 +47,12 @@ void func_01B00650(W3Task *t)
 {
     MsSetDamage(D_00313CB0.eff_id, D_00313CB0.targets[0], 0);
     rcefTaskSetSeq(t, func_01B006A8);
-    rcefTaskCallSeq(t, func_001A21E0);
+    rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
 void func_01B006A8(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B006D8);
 }
 
@@ -71,7 +71,7 @@ void func_01B006E8(W3Task *t)
     rcefPlaySe(0);
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(t, func_01B006D8);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 void func_01B00778(W3Task *t)
@@ -83,7 +83,7 @@ void func_01B00778(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B006D8);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int func_01B00800(int eff_id)

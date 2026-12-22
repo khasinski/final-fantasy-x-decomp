@@ -37,17 +37,17 @@ void Yn_FieldProc(void) {
 
 void Yn_DrawScene(void) {
     if (g_pMainWork != 0) {
-        func_00194780();
+        rcbgDraw();
     }
 }
 
 void Yn_SetChadist(void) {
     if (g_pMainWork != 0) {
-        func_001947B0();
+        rcbgDrawLayerChadist();
     }
 }
 
-void func_0019BBA0(int v)
+void Yn_SetChadistEnable(int v)
 {
     W3Core *core;
     W3Pool *pool;
@@ -376,7 +376,7 @@ void Yn_PreBgSetScrOffset(float a, float b) {
     }
 }
 
-float func_0019C5C0(void)
+float Yn_PreBgGetScrOffsetX(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -408,7 +408,7 @@ float Yn_PreBgGetScrOffsetY(void)
     return f;
 }
 
-void func_0019C630(int a, float f, int b, int c, int d)
+void Yn_SceneWaveC0Start(int a, float f, int b, int c, int d)
 {
     W3Core *core;
     W3Pool *pool;
@@ -674,14 +674,14 @@ float Yn_MapPartGetPosY(int idx)
     return ret;
 }
 
-void func_0019CCF8(void) {
+void Yn_GuideMapSetupStub(void) {
 }
 
-void func_0019CD00(void)
+void Yn_GuideMapRemoveStub(void)
 {
 }
 
-void func_0019CD08(void)
+void Yn_GuideMapProc(void)
 {
     if (g_pMainWork != 0 && g_pMainWork->sub != 0) {
         rcbgGuideUpdate(g_pMainWork->sub);

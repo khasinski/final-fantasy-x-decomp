@@ -105,11 +105,11 @@ case_0:
         u.p7.f18 = 0;
         func_01B04FF8(&u.p7);
 
-        rnd = func_001ACEA0();
+        rnd = MsRnd();
         for (i = 0; i < *(s32 *)(s + 0x4A8); i++) {
             if ((rnd >> i) & 1) {
                 u8 *tgt = (*(u8 ***)(s + 0x480))[i];
-                s32 r2 = func_001ACEA0();
+                s32 r2 = MsRnd();
                 MsDamageSetMotion(*(s32 *)(tgt + 0x54), D_01B00850[r2 & 1], 1);
             }
         }

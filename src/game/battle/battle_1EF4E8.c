@@ -122,7 +122,7 @@ int Native_9000_DebugPrint(void)
     return 0;
 }
 
-void *func_001EF900(void)
+void *MsNativeGetBuildDateString(void)
 {
     return &g_MsNativeBuildDateString;
 }

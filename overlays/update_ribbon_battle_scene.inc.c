@@ -182,7 +182,7 @@ extern s32 waitMotion(s32) __asm__("Ch_GetWaitMotion");
 extern void *getResource(void *, s32, s32) __asm__("op_oef2_a_get");
 extern void setResource(s32, s32, void *) __asm__("TkSetVibrateStream");
 extern float randFloat(void) __asm__("frnd");
-extern u32 randInt(void) __asm__("func_001ACEA0");
+extern u32 randInt(void) __asm__("MsRnd");
 extern s32 visible(s32, s32) __asm__("MsSetChrVisible");
 extern void setMatrix(s32, void *) __asm__("Ch_SetOrgMatrix");
 extern void dispose(s32) __asm__("Ch_Dispose");
@@ -192,7 +192,7 @@ extern s32 cue(void *, s32, s32) __asm__("op_oef2_stream_cue");
 extern void loadActor(s32, s32) __asm__("ChN_ReadSystemMGRP");
 extern void actorOption(s32, s32) __asm__("Ch_SetShadowMode");
 extern void actorOption2(s32, s32) __asm__("Ch_EnClip");
-extern void actorOption3(s32, s32) __asm__("func_00110718");
+extern void actorOption3(s32, s32) __asm__("Ch_SetHideEffect");
 extern s32 spawnActor(s32) __asm__("Ch_Allocate");
 extern u8 *listCharacters(s32, s32 *) __asm__("MsGetBattleList");
 

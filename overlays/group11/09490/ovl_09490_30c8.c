@@ -74,7 +74,7 @@ void func_01B030C8(EffectScript *arg0) {
     task->arg.work = obj;
     func_01B071C8(task);
 
-    sub->delay = (func_001ACEA0() % 8) + 4;
+    sub->delay = (MsRnd() % 8) + 4;
     sub->next++;
     if (sub->next >= sub->count) {
         P8PObj *w = &s->objects[16];

@@ -28,14 +28,14 @@ void func_01B00580(W3Task *t)
     Ch_ModelSetHide(chr, 1, 0);
     D_01B00CC0 = 0;
     rcefTaskSetSeq(t, func_01B00608);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
 void func_01B00608(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B00650);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B00650(W3Task *t)
@@ -72,7 +72,7 @@ void func_01B00698(W3Task *t)
         } else {
             Ch_ModelSetHide(chr, 1, 1);
             rcefTaskSetSeq(t, func_01B00838);
-            rcefTaskCallSeq(t, func_001A21E0);
+            rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
         }
     }
     D_01B00CC0 = D_01B00CC0 + 1;
@@ -126,7 +126,7 @@ void func_01B00858(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(t, func_01B00848);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 /* target flash: bind to the caster's chr, tint, kick a spark */
@@ -151,7 +151,7 @@ void func_01B00A20(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
     rcefTaskSetSeq(&o->task, func_01B00848);
-    rcefTaskCallSeq(&o->task, func_001A20D8);
+    rcefTaskCallSeq(&o->task, rcefTaskWaitParEndSeq);
 }
 
 /* second flash on the same target (bigger, tinted red) */
@@ -159,7 +159,7 @@ void func_01B00AE8(W3Task *t)
 {
     int caster = D_00313CB0.caster;
 
-    func_001A2B80(caster, 194);
+    rcefSetMotion(caster, 194);
     rcefTaskSetSeq(t, func_01B00B58);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -169,7 +169,7 @@ void func_01B00B58(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A2B68();
+    rcefResetCasterMotion();
     o->task.flags |= 4;
 }
 

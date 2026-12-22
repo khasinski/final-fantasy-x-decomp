@@ -1,11 +1,11 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern s32 func_001B4E18(s32);
+extern s32 MsGetChrModelID(s32);
 extern float Ch_GetThicknessBtl(void *);
 
 float func_01B00E40(s32 a0) {
-    s32 id = func_001B4E18(a0);
+    s32 id = MsGetChrModelID(a0);
     void *p = func_001B4E58(a0);
     float ret;
 

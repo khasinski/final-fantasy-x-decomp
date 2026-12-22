@@ -46,7 +46,7 @@ void func_01B043D8(Arg43D8 *a0) {
                     D_01B004DC = tmp;
                 }
             } else {
-                MsDamageSetMotion(D_01B004F8, D_01B004E0[func_001ACEA0() & 1], 1);
+                MsDamageSetMotion(D_01B004F8, D_01B004E0[MsRnd() & 1], 1);
             }
             if (D_01B00E14 == 0) {
                 u8 *s2 = s4 + 0x320;

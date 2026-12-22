@@ -9,7 +9,7 @@
 #undef SndClearMusicMute
 #undef SndSeqIopCommandSendMain
 
-s32 func_002D5B90(void) {
+s32 SndGetStreamDVDSectorCount(void) {
     return g_SndStreamDVDSectorCount;
 }
 
@@ -32,7 +32,7 @@ s32 SndCalcVoiceWait(void)
     return (s32)v;
 }
 
-char *func_002D5C70(void) {
+char *SndGetStreamFileNameTimed(void) {
     if (g_SndStreamFileNameTimer > 0) {
         g_SndStreamFileNameTimer--;
     } else {
@@ -42,7 +42,7 @@ char *func_002D5C70(void) {
     return g_SndStreamFileName;
 }
 
-char *func_002D5CA0(void) {
+char *SndGetCurStreamFileName(void) {
     return g_SndCurStreamFileName;
 }
 
@@ -103,15 +103,15 @@ s32 SndSqsShoutStreamingPlayState(void) {
     return g_SndShoutStreamState.cur | g_SndShoutStreamState.pend;
 }
 
-s32 func_002D5E48(int v) {
+s32 SndMusicPlayStatus(int v) {
     return iMusicPlayStatus(v);
 }
 
-s32 func_002D5E68(int v) {
+s32 SndSqsSePlayStatus(int v) {
     return SqsSePlayStatus(v);
 }
 
-s32 func_002D5E88(void) {
+s32 SndGetDataSendingFlag(void) {
     return g_SndDataSendingFlag;
 }
 
@@ -142,7 +142,7 @@ s32 SndSqsVagStreamingPlayState(void) {
     return g_SndVagStreamState.cur | g_SndVagStreamState.pend;
 }
 
-void func_002D5F58(int a) {
+void SndSetStraightStreamDigitalMode(int a) {
     SqsStraightStreamingDigitalModeSet(a);
     g_SndStandbyState.pend |= 1;
     D_0078BA1C |= g_SndStandbyState.pend;
@@ -359,7 +359,7 @@ s32 SndIsReadShoutVoiceStatus(void) {
     return g_SndShoutStreamBusy;
 }
 
-s32 func_002D64E0(int unused) {
+s32 SndReportStandbyStatus(int unused) {
     s32 v = ((int (*)(void))SqsReportStandbyStatus)(); /* DEBT(TYPE): called without the wait argument */
 
     D_0078BA1C |= v;

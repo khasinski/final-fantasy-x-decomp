@@ -745,7 +745,7 @@ u16 *opu_clut_load(ScriptThread *o, u16 *instruction)
         u8 *s = (u8 *)op_oef2_a_get(src, 9, p[2]);
         int i;
 
-        x = func_001175D8(chr, p[1], &n);
+        x = Ch_TextureGetClutPtr(chr, p[1], &n);
         for (i = 0; i < n; i += 16) {
             *(u_long128 *)(x + i) = *(u_long128 *)(s + i);
         }
@@ -877,21 +877,21 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         p += 2;
         break;
     case 0x2000:
-        func_002A3B38();
+        op_frame_clear();
         p += 1;
         break;
     case 0x3000:
-        func_002B2730(0);
+        op_zbuf_fill(0);
         opus_ffxfocus_off();
         p += 1;
         break;
     case 0x6000:
         /* DEBT(CAST): The direct entry takes only arg0 and ignores the extra EE argument register. */
-        op_func_final_set((OpTimedHandler)func_002B2730, 0, 0, 1);
+        op_func_final_set((OpTimedHandler)op_zbuf_fill, 0, 0, 1);
         p += 1;
         break;
     case 0x7000:
-        func_002B2730((int)*OPUS_FLOAT_AT(t, p[1]) << 8);
+        op_zbuf_fill((int)*OPUS_FLOAT_AT(t, p[1]) << 8);
         p += 2;
         break;
     case 0x4000:
@@ -1121,8 +1121,8 @@ void opus_frame_grab_path3(ScriptThread *p, u8 *t, int flag)
 }
 
 
-void func_002A3B38(void) {
-    func_002B2748(0, 0);
+void op_frame_clear(void) {
+    op_frame_fill_rgb(0, 0);
 }
 
 s32 op_chara_hsv_size_get(Chr *a) {
@@ -1369,7 +1369,7 @@ OpHsv *op_hsv_to_rgba(void *rgba, OpHsv *src, long n, int hue_deg, int saturatio
     return src;
 }
 
-void func_002A4318(Oef2Hdr *a, s16 b, Oef2TextureCopy *out) {
+void op_oef2_tex0_get_thunk(Oef2Hdr *a, s16 b, Oef2TextureCopy *out) {
     op_oef2_tex0_get(a, b, out);
 }
 

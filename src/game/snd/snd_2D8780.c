@@ -8,7 +8,7 @@
 void SndSpuMemorySortSwitch(int a)
 {
     g_SndSpuMemorySortSwitch = a;
-    func_00251B08(a);
+    SqsSpuMemorySortSwitch(a);
 }
 
 u8 SndGetSpuMemorySortSwitch(void)
@@ -44,22 +44,22 @@ int SndSqsIopSoundErrorStatus(void)
 
 void func_002D8870(int a, int b)
 {
-    func_00251BA8(a, b);
+    SqsSoundMuteSet(a, b);
 }
 
-int func_002D8878(void)
+int SndGetBattleWaveSendFlags(void)
 {
-    return func_00251A38();
+    return SqsGetBattleWaveSendFlags();
 }
 
-int func_002D8898(void)
+int SndGetBattleWaveSendBlockedFlags(void)
 {
-    return func_00251A48();
+    return SqsGetBattleWaveSendBlockedFlags();
 }
 
 int SndIopEioErrorStatus(void)
 {
-    if (func_00251A48() < 0) {
+    if (SqsGetBattleWaveSendBlockedFlags() < 0) {
         return 1;
     }
     return 0;

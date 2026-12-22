@@ -70,18 +70,18 @@ void TkMenuCtrlWorldMap(Task *o)
     }
 }
 
-void func_002245E0(void) {
+void MenuWorldMap_DrawNop(void) {
 }
 
-void func_002245E8(void) {
+void MenuWorldMap_RegistNop(void) {
 }
 
-void func_002245F0(Task *o) { o->control.step = 0; }
+void MenuWorldMap_ResetStep(Task *o) { o->control.step = 0; }
 
-void func_002245F8(void) {
+void MenuWorldMap_SleepNop(void) {
 }
 
-void func_00224600(void) {
+void MenuWorldMap_RemoveNop(void) {
 }
 
 Task * TOMenuOpenWorldMapWindow(void)
@@ -95,7 +95,7 @@ Task * TOMenuOpenWorldMapWindow(void)
         *step = 0;
     }
     MENU_MAP(t)->alpha = 0;
-    t->onRegister = func_002246B8;
+    t->onRegister = MenuWorldMap_WindowInitNop;
     t->update = Menu_FadeStep;
     t->draw = TOMenuDrawWorldMapWindow;
     t->layer = 0x7;
@@ -115,7 +115,7 @@ void MenuWorldMap_CloseWindow(void)
     }
 }
 
-void func_002246B8(Task *window) {
+void MenuWorldMap_WindowInitNop(Task *window) {
 }
 
 void Menu_FadeStep(Task *o) {

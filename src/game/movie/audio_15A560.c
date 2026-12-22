@@ -47,7 +47,7 @@ void MovieDebug_ExpandFontChar(u8 *out, int ch)
     }
 }
 
-void func_0015A628(void) {
+void HddMenuCallEnterFunc(void) {
     g_HddMenuEnterFunc();
 }
 
@@ -101,7 +101,7 @@ void AudioStartStream(S58FE54 *s)
 void SndDataSendStraightStream_sub(int a, int b, int c, int d, S58FE54 *s)
 {
     FlushCache(0);
-    func_002D76B8(a, b, c, d);
+    SndDataSendStraightStream(a, b, c, d);
     if (s->w5072C + 1 != d) {
         s->b5076F++;
     }

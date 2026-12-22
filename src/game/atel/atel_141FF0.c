@@ -241,7 +241,7 @@ int AtelRegistSignal2WithoutSameLevel(AtelSignalRequest *r) {
     return AtelRegistSignalMain(r, -1);
 }
 
-int func_001425E0(int a, int b, int c, int d, int e) {
+int AtelRegistSignalWithoutSameLevel(int a, int b, int c, int d, int e) {
     AtelSignalRequest r;
 
     r.sender = a;
@@ -645,7 +645,7 @@ int AtelGetMapWaterFlag(void) {
     if (MsBattleCheck_thunk() != 0) {
         return 0;
     }
-    v = func_00173690();
+    v = yiGetMapFlags();
     if (v >= 0) {
         r->x29 = v & 1;
     }
@@ -709,7 +709,7 @@ void AtelUpdateBattleStatus(void)
             MsWalkAbilityProcess(dist);
         }
         if (MsBattleCheck_thunk() == 0 && !(D_0058E3D8->flags.w & 0x3000000) && SndIsReadStatus_thunk() == 0 && cd->f8(1) == 0 && enc != 0) {
-            int a = Atel_GetBattleMapId(func_0013A278());
+            int a = Atel_GetBattleMapId(AtelGetNowEventJumpMapNo());
             int b = AtelGetBattleSceneGroup();
             MsBattleEncountExe(a, b, enc_dist);
         }

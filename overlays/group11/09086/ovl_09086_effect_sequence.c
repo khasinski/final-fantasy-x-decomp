@@ -336,7 +336,7 @@ again:
 
     case 20:
         if (w->index < 4 && w->timer >= 0.17f) {
-            u32 r = func_001ACEA0();
+            u32 r = MsRnd();
 
             call_func_01B0F5A0(&w->a090[w->index], D_01B00B20);
             sceVu0CopyVector(&w->a090[w->index].v20, D_01B02090);

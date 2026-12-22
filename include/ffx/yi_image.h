@@ -118,7 +118,7 @@ void rcbgSceneDelObjects(W3Pool *p, int id);
 void rcbgSceneProc(W3Pool *p);
 void rcbgSceneProcLayer(W3Pool *p);
 void rcbgSceneDrawLayer(W3Pool *p);
-void func_00199620(void *pool, void *unused);
+void rcbgSceneDrawLayerAfterOt3d(void *pool, void *unused);
 void rcbgSceneDrawLayerSorted(W3Pool *p, int a, int b);
 void rcbgSceneSetChadist(W3Pool *p);
 void rcbgSceneWaveC0Update(W3Pool *p);
@@ -127,13 +127,13 @@ void rcbgLayerProc(W3Voice *v);
 extern char g_RcbgSceneSrcFileName[];
 void *_rcCalloc(int n, int size, const char *file, int line); /* allocator taking the caller's file/line */
 void *rcbgGuideNew(void);
-void func_001910A0(void);
-void func_001910A8(void);
+void rcbgDebugInitStub(void);
+void rcbgDebugFiniStub(void);
 void rcbgDebugDraw(void);
 void rcbgPreFini(void);
-void func_00198F10(void);
-void func_00198F38(void);
-void func_00198F60(void);
+void rcbgPreProc(void);
+void rcbgPreDraw(void);
+void rcbgPreDrawLayerChadist(void);
 void rcbgGuideDelete(void *p);
 void Yn_BattleCaptureNum(void);
 void rcbgPreAddFpObjects(void);
@@ -151,7 +151,7 @@ typedef struct RsdPrim {
 } RsdPrim;
 
 typedef struct RsdUV RsdUV;
-/* RSD model description loaded by func_0019E248 (string "rcdtRsd2.c") */
+/* RSD model description loaded by rcdtRsdLoad (string "rcdtRsd2.c") */
 typedef struct RsdData {
     int nvtx;
     Vec4 *vtx;
@@ -278,15 +278,15 @@ void yiSetFogParam(float x, float y, float z);
 void yiSetFogColor(int *v);
 int yiCheckDObj(int v);
 void yiSetRenderParam(int v);
-void func_001750E8(float a, float b, float c, float d);
-void func_00175110(float a, float b, float c, float d, float e, float f);
+void yiSetPaletteHsv(float a, float b, float c, float d);
+void yiSetPaletteMulAdd(float a, float b, float c, float d, float e, float f);
 void Native_MapSpriteWaitEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-void func_0019BBA0(int v);
+void Yn_SetChadistEnable(int v);
 int Yn_MapPartAnimeGetCount(int idx);
 void Yn_PreBgSetScrOffset(float a, float b);
-float func_0019C5C0(void);
+float Yn_PreBgGetScrOffsetX(void);
 float Yn_PreBgGetScrOffsetY(void);
-void func_0019C630(int idx, float f, int a, int b, int c);
+void Yn_SceneWaveC0Start(int idx, float f, int a, int b, int c);
 void Yn_SceneWaveC0Stop(void);
 void Yn_PreBgSetScrBank(float f);
 float Yn_PreBgGetScrBank(void);
@@ -324,7 +324,7 @@ void rcPacketDataDraw(R2Pkt *pkt);
 int rcLog2(int n);
 R2Qw *rcbgRestoreRegPacket(R2Qw *p);
 void rcbgPalInit(RcPaletteAnimation *p);
-void func_00198880(RcPaletteAnimation *p);
+void rcbgPalFini(RcPaletteAnimation *p);
 void *Sg_MemGetTmp(s32 size);
 extern char g_RcbgMapIdPathFmt[];
 /* debug work area; its pointer is kept at the fixed address 0x02000088 (devkit memory above the 32 MB of retail RAM) */

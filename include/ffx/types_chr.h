@@ -411,7 +411,7 @@ struct Chr {
     float f78;
     u8 pad7C[0x4];
     float normal[4];
-    float triangle[3][4]; /* ATEL also reads bytes 0xA8 and 0xAA of the second vertex. */
+    float triangle[3][4];
     float fC0;
     float fC4;
     float fC8;

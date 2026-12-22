@@ -209,7 +209,7 @@ int TOStrWidth10(const char *s)
     return func_002F0840(s) * 10;
 }
 
-int func_0020E878(const char *s)
+int TOStrWidth10_2(const char *s)
 {
     return func_002F0840(s) * 10;
 }

@@ -120,7 +120,7 @@ extern R4Ptrs g_TOMessageWindowBufB[8];
 extern MenuSlot g_TOWindowBufA[8];
 extern MenuSlot g_TOWindowBufB[8];
 void TOGetPadStatus(void);
-void func_0020A7A8(int a);
+void TOStoreExeMessageWindowArea(int a);
 void TOSetExeWindowArea(int a);
 void TOSetExeMessageArea(int a);
 
@@ -155,7 +155,7 @@ extern s16 g_TOMesBoxW;
 extern s16 g_TOMesBoxH;
 extern s32 g_TOMesBoxColor0;
 extern s32 g_TOMesBoxColor1;
-void func_002259B8(void);
+void TkMn2DrawEndTag(void);
 extern char g_TkMn2PacketOverMsg[];
 
 /* DEBT(TYPE): TkMn2DrawInitPacket returns int, but MenuStatus_DrawMainWindow was compiled against a void prototype */
@@ -221,6 +221,6 @@ void TOBtlDrawActiveChrCursor(int character);
 void TOBtlDrawCtbWindow(int x, int y);
 void TOBtlDrawCursorQueue(void);
 void TkMn2DrawMenuItem(int id, int x, int y, int dim);
-void func_00215360(int unused);
+void TOClearBtlActiveChr(int unused);
 
 #endif /* FFX_U3_H */

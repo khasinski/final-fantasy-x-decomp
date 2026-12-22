@@ -158,9 +158,9 @@ void func_01B027F8(Task_09307_01b027f8 *task)
                 S32(obj10E0, 0x34) = y;
                 S32(obj10E0, 0x38) = z;
             }
-            S32(obj10E0, 0x3C) = (s32)((1 - (func_001ACEA0() & 2)) * 0x40000);
-            S32(obj10E0, 0x40) = (s32) - ((1 - (func_001ACEA0() & 2)) * 0x20000);
-            randomStep = (1 - (func_001ACEA0() & 2)) * 0x10000;
+            S32(obj10E0, 0x3C) = (s32)((1 - (MsRnd() & 2)) * 0x40000);
+            S32(obj10E0, 0x40) = (s32) - ((1 - (MsRnd() & 2)) * 0x20000);
+            randomStep = (1 - (MsRnd() & 2)) * 0x10000;
             {
                 void *event = D_01B00694;
                 int num = 16;

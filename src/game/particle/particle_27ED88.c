@@ -22,10 +22,10 @@ void pppDrawFilterCon(ScriptWork *base, T6_PrEnt *ctx) {
     w->key = 0;
 }
 
-void func_0027EDB0(void) {
+void pppDrawFilterCon2(void) {
 }
 
-void func_0027EDB8(void) {
+void pppDrawFilterDes(void) {
 }
 
 void pppDrawFilterDraw(ScriptWork *base, U4WrapKey *k, T6_PrEnt *ctx)
@@ -156,11 +156,11 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     pkt.ptr = q;
     prcPacketDataClose(&pkt);
     g_pppPacketPtr = (u8 *)(++pkt.ptr);
-    op_func_final_set(func_0027F178, pkt.base, 0, 1);
+    op_func_final_set(pppDrawFilterPacketFinalDraw, pkt.base, 0, 1);
 }
 
 
-void func_0027F178(void *packet, void *unused) {
+void pppDrawFilterPacketFinalDraw(void *packet, void *unused) {
     prcPacketDataDrawPtr(packet);
 }
 

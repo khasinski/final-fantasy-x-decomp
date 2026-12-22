@@ -442,7 +442,7 @@ void func_01B0B008(ArgB008 *s0)
                             goto next_chr; /* DEBT(GOTO): preserve ee-gcc CFG */
                         }
                     }
-                    switch (func_001B4E18(id)) {
+                    switch (MsGetChrModelID(id)) {
                     case 0x106A:
                     case 0x10F8:
                     case 0x10FA:

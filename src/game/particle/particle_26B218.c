@@ -319,7 +319,7 @@ void pppPointMorphStep(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
 }
 
 
-void func_0026BD48(ScriptWork *base, T6_PrEnt *ctx)
+void pppPointMorphReset(ScriptWork *base, T6_PrEnt *ctx)
 {
     R6Vec3 *w = SLOT_WORK(R6Vec3, base, ctx, 0);
 

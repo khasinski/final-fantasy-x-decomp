@@ -7,7 +7,7 @@
  */
 #include "rcef_overlay.h"
 
-extern void func_001A2B78(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
+extern void rcefSetMove(int chr_id, int a1, int a2, int a3, int t0, int t1, float f12, float f13, float f14, float f15, float f16);
 extern int D_01B004F0[];
 extern u8 D_01B004F8[8];
 extern u8 D_01B00F40[8];
@@ -36,14 +36,14 @@ void func_01B00530(W3Task *t)
 {
     D_01B00F30 = D_01B00F34 = 8;
     rcefTaskSetSeq(t, func_01B00580);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
 void func_01B00580(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B005C8);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B005C8(W3Task *t)
@@ -52,8 +52,8 @@ void func_01B005C8(W3Task *t)
     int caster = D_00313CB0.caster;
 
     rcefPlaySe(0);
-    func_001A2B78(caster, 2, 0, 32, 32, 32, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    func_001A2B80(caster, 178);
+    rcefSetMove(caster, 2, 0, 32, 32, 32, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    rcefSetMotion(caster, 178);
     rcefMainCreateTask(&D_00313CB0, func_01B00A70);
     rcefTaskSetSeq(t, func_01B00670);
     rcefTaskWait(t, 4);
@@ -79,7 +79,7 @@ void func_01B006E8(W3Task *t)
     int caster = D_00313CB0.caster;
     W3Task *task = t;
 
-    func_001A2B80(caster, 179);
+    rcefSetMotion(caster, 179);
     rcefMainCreateTask(&D_00313CB0, func_01B00950);
     rcefScreenShakeStart(4, 30, 10, 4, 3.1415927f);
     rcefBlurStart(2, 64, 30);
@@ -95,8 +95,8 @@ void func_01B007B0(W3Task *t)
     RcefObj *o = (RcefObj *)t;
     int caster = D_00313CB0.caster;
 
-    func_001A2B78(caster, 1, 0, 24, 32, 32, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    func_001A2B80(caster, 180);
+    rcefSetMove(caster, 1, 0, 24, 32, 32, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    rcefSetMotion(caster, 180);
     D_01B00F34 = 1;
     D_01B00F30 = 1;
     rcefTaskSetSeq(t, func_01B00860);
@@ -110,7 +110,7 @@ void func_01B00860(W3Task *t)
     RcefObj *o = (RcefObj *)t;
     int caster = D_00313CB0.caster;
 
-    func_001A2B80(caster, 181);
+    rcefSetMotion(caster, 181);
     D_01B00F30 = D_01B00F34 = 3;
     rcefMainCreateTask(&D_00313CB0, func_01B00A70);
     rcefTaskSetSeq(t, func_01B00900);
@@ -120,9 +120,9 @@ void func_01B00860(W3Task *t)
 
 void func_01B00900(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B00940);
-    rcefTaskCallSeq(t, func_001A21E0);
+    rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
 void func_01B00940(W3Task *t)
@@ -144,7 +144,7 @@ void func_01B00950(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(t, func_01B00940);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 /* ring step tick: kick spark batches while steps remain */
@@ -245,7 +245,7 @@ void func_01B00D50(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B00940);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int func_01B00DF8(int eff_id)

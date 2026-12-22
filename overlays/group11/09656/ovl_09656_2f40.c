@@ -32,7 +32,7 @@ void func_01B02F40(void) {
 
         func_01B037C8(i, v, 5);
         heading = func_01B036A0(i);
-        delay = func_001ACEA0() % 5;
+        delay = MsRnd() % 5;
 
         for (j = 0; j < 3; j++) {
             float spd = (op_random(0.2f) + 1.0f) * 0.2f;
@@ -46,7 +46,7 @@ void func_01B02F40(void) {
                 obj->onEvent = func_01B066A8;
                 obj->arg.value = func_01B03578(i);
             }
-            delay += (func_001ACEA0() % 10) + 5;
+            delay += (MsRnd() % 10) + 5;
             obj++;
         }
     }

@@ -142,7 +142,7 @@ void Ch_TextureSetRegs(const ChrTextureLink *src, ChrTextureInfo *dst)
     dst->tex0.bits.CLD = 1;
 }
 
-ChrTextureUpload *func_00117330(void)
+ChrTextureUpload *Ch_TextureGetClutUploads(void)
 {
     return g_ChrTexClutUploads;
 }
@@ -152,7 +152,7 @@ s32 func_00117340(void)
     return D_0057F6BC;
 }
 
-ChrTextureUpload *func_00117350(void)
+ChrTextureUpload *Ch_TextureGetImageUploads(void)
 {
     return g_ChrTexImageUploads;
 }
@@ -250,7 +250,7 @@ void *Ch_TextureGetImagePtr(Chr *chr, s32 i, s32 *width, s32 *height)
     return (void *)e->data;
 }
 
-void *func_001175D8(Chr *chr, int i, s32 *out)
+void *Ch_TextureGetClutPtr(Chr *chr, int i, s32 *out)
 {
     ChrParamSub *sub = chr->param->sub14;
     ChrPaletteSource *p;

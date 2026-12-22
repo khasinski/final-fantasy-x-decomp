@@ -23,28 +23,28 @@ struct Oef2Hdr;
 void *op_oef2_a_get(struct Oef2Hdr *base, int b, int c);
 extern s32 g_RcefMainCaster;
 
-void func_001A21E0(W3Task *t)
+void rcefTaskWaitOnlyTaskSeq(W3Task *t)
 {
     if (g_RcefTaskSched.head.next == t && g_RcefTaskSched.tail.prev == g_RcefTaskSched.head.next) {
         rcefTaskRetSeqCont(t);
     }
 }
 
-void func_001A2210(W3Task *t)
+void rcefTaskWaitColorSeq(W3Task *t)
 {
     if (g_RcefMainColorActive == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
-void func_001A2230(W3Task *t)
+void rcefTaskWaitShakeSeq(W3Task *t)
 {
     if (g_RcefMainShakeActive == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
-void func_001A2250(W3Task *t)
+void rcefTaskWaitBlurSeq(W3Task *t)
 {
     if (g_RcefMainBlurActive == 0) {
         rcefTaskRetSeqCont(t);
@@ -73,7 +73,7 @@ void rcefTaskWaitEffectFlagSeq(W3Task *t)
     }
 }
 
-void func_001A2348(W3Task *t)
+void rcefTaskWaitSoundCueSeq(W3Task *t)
 {
     if (op_oef2_sound_cue_check(0x800) == 0) {
         rcefTaskRetSeqCont(t);
@@ -122,8 +122,8 @@ void rcefChrInit(void *arg0)
     sub->color.channel[1] = 0x80;
     sub->color.channel[0] = 0x80;
     sub->matrix = obj->m80;
-    sub->lightColors = (Vec4 *)func_00106460();
-    sub->lightPositions = (Vec4 *)func_00106470();
+    sub->lightColors = (Vec4 *)Sg_GetLightColorMatrix();
+    sub->lightPositions = (Vec4 *)Sg_GetLightDirMatrix();
     sub->localMatrix = obj->mC0;
     sub->lightLevel = 0x80;
     sub->baseLevel = 0x80;
@@ -330,7 +330,7 @@ float rcefTargetGetDist(s32 arg0) {
     return base[arg0].distance;
 }
 
-float func_001A2A28(void)
+float rcefTargetGetOriginAngle(void)
 {
     return g_RcefTargetOriginAngle;
 }
@@ -384,20 +384,20 @@ Chr *rcuiMotionProc(int a0)
     return ret;
 }
 
-void func_001A2B58(s32 arg0) {
+void rcefEffectReady(s32 arg0) {
     MsEffectReady(D_00313CB0.eff_id, arg0 != 0);
 }
 
-void func_001A2B68(void) {
+void rcefResetCasterMotion(void) {
     MsEffectEndMotion(g_RcefMainCaster, 0);
 }
 
-void func_001A2B78(int id, int mode, int target, int frames, int d0, int d1,
+void rcefSetMove(int id, int mode, int target, int frames, int d0, int d1,
                    float speed, float offset, float scale, float z, float accel) {
     MsSetMove(id, mode, target, speed, frames, d0, d1, offset, scale, z, accel);
 }
 
-void func_001A2B80(int id, int b) {
+void rcefSetMotion(int id, int b) {
     MsEffectSetMotion(id, b);
 }
 
@@ -449,11 +449,11 @@ void rcefSetChrDirTarget(s32 arg0, s32 arg1, s32 arg2) {
     MsSetChrDirTarget(arg0, 1, 0, 0, arg1, arg2);
 }
 
-void func_001A2CB8(Chr *arg0) {
+void rcefBindEffDrawOn(Chr *arg0) {
     op_et_bindeff_draw_on(arg0);
 }
 
-void func_001A2CC0(Chr *arg0) {
+void rcefBindEffDrawOff(Chr *arg0) {
     op_et_bindeff_draw_off(arg0);
 }
 
@@ -623,7 +623,7 @@ float rcefGetChrWidth(int a)
     return Ch_GetThickness(rcefGetChrHandle(a)) * 10.0f;
 }
 
-float func_001A3170(int a)
+float rcefGetChrWidthBtl(int a)
 {
     return Ch_GetThicknessBtl(rcefGetChrHandle(a)) * 10.0f;
 }
@@ -698,7 +698,7 @@ void rcefWeaponSetHide(s32 arg0, s32 arg1) {
 
     temp_2 = MsGetWeaponHandle(arg0, 0);
     if (temp_2 != 0) {
-        func_00110718(temp_2, arg1 == 0);
+        Ch_SetHideEffect(temp_2, arg1 == 0);
     }
 }
 
@@ -707,7 +707,7 @@ void rcefWeapon2SetHide(s32 arg0, s32 arg1) {
 
     temp_2 = MsGetWeaponHandle(arg0, 1);
     if (temp_2 != 0) {
-        func_00110718(temp_2, arg1 == 0);
+        Ch_SetHideEffect(temp_2, arg1 == 0);
     }
 }
 
@@ -774,7 +774,7 @@ void rcefColorFade(u8 r0, u8 g0, u8 b0, u8 a0, u8 r1, u8 g1, u8 b1, u8 a1, int f
     rcefWorkSet(&D_00313CB0, &c0, &c1, frames);
 }
 
-void func_001A37F0(void) {
+void rcefColorSwap(void) {
     rcefWorkSwap(&D_00313CB0);
 }
 

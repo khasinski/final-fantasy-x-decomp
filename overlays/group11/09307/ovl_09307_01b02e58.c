@@ -24,7 +24,7 @@ extern u8 D_01B00A60[];
 extern u8 D_01B00A78[];
 extern Ovl09307Table D_01B00AC0;
 
-unsigned char func_001B5560(s32);
+unsigned char MsGetChrEffectVariable(s32);
 void func_01B027F8(void *);
 void func_01B04010(void *);
 void func_01B0F188(void *);
@@ -78,7 +78,7 @@ void func_01B02E58(Ovl09307Work *a0)
     call_01B0F590(D_01B00A60, a0);
     call_01B04010(tbl, D_01B00A78, D_01B00698, 0, 1);
 
-    key = func_001B5560(D_01B0069C);
+    key = MsGetChrEffectVariable(D_01B0069C);
     n = tbl->count;
     for (i = 0; i < n; i++) {
         if (tbl->entries[i].key == key) {

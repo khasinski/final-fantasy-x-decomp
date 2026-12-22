@@ -573,7 +573,7 @@ int MsCheckChrDisableMove(int id) {
     return r;
 }
 
-int func_001B85B0(int arg) {
+int MsCheckChrDisableJump(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->disableJumpFlag;
@@ -581,14 +581,14 @@ int func_001B85B0(int arg) {
     return 0;
 }
 
-int func_001B85F0(u8 id) {
+int MsGetDeathPattern(u8 id) {
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->deathPattern;
     }
     return -1;
 }
 
-s8 func_001B8630(u8 id) {
+s8 MsGetChrAdjustPos(u8 id) {
     if (MsBtlChrNumCheck(id)) {
         return MsGetChr(id)->adjustPos;
     }
@@ -608,7 +608,7 @@ int MsSetChrTargetDir(int id, int on, float f) {
     return -1;
 }
 
-void func_001B86D8(int on) {
+void MsSetChrTargetDirFlagAll(int on) {
     int v = on & 1;
     int i;
     for (i = 0; i < 31; i++) {
@@ -619,7 +619,7 @@ void func_001B86D8(int on) {
 void func_001B8720(void) {
 }
 
-void func_001B8728(void) {
+void MsClearChrMotionSignalAll(void) {
     int i;
     for (i = 0; i < 31; i++) {
         MsGetChr(i)->f5C = 0;

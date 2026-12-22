@@ -18,21 +18,21 @@ void func_01B00530(W3Task *t)
     W3Task *task = t;
 
     rcefTaskSetSeq(task, func_01B00568);
-    rcefTaskCallSeq(task, func_001A2058);
+    rcefTaskCallSeq(task, rcefTaskWaitCueIdleSeq);
 }
 
 void func_01B00568(W3Task *t)
 {
     W3Task *task = t;
 
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(task, func_01B005B0);
-    rcefTaskCallSeq(task, func_001A2098);
+    rcefTaskCallSeq(task, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B005B0(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B005E0);
 }
 

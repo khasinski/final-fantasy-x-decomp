@@ -7,7 +7,7 @@
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_fx_ext.h"
 
-u8 *func_00193C80(W3Voice *v) {
+u8 *rcbgLayerGetPalData(W3Voice *v) {
     if (v->palette.img != 0) {
         return rcbgTrxGetEntryData(v->palette.img, 0);
     }

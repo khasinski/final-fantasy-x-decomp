@@ -604,7 +604,7 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
     anim = Yn_FpTrxTexGet(key->texture);
     if (anim != 0) {
         Yn_FpTrxTexSetAddr(anim, omdTextureGroup(shape)->texture.tex0.reg);
-        work->animation.count = work->animation.frame = func_0019D010(anim);
+        work->animation.count = work->animation.frame = Yn_FpTrxTexGetCnt(anim);
     }
     if (key->wave.amplitude.x == f0 && key->wave.amplitude.y == f0 && key->wave.amplitude.z == f0) {
         work->deform = 0;
@@ -880,7 +880,7 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     anim = Yn_FpTrxTexGet(k->texture);
     if (anim != 0) {
         Yn_FpTrxTexSetAddr(anim, omdTextureGroup(mdl)->texture.tex0.reg);
-        w->animation.count = w->animation.frame = func_0019D010(anim);
+        w->animation.count = w->animation.frame = Yn_FpTrxTexGetCnt(anim);
     }
     w->waves = 0;
     if (k->waveXZ.amplitude.x != 0.0f || k->waveXZ.amplitude.y != 0.0f || k->waveXZ.amplitude.z != 0.0f) {
@@ -1382,7 +1382,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
         *(u32 *)&v2.w = 0;
         rcbgPSimAddWind(w->simulation, &v1, &v2, key->windInterval);
     }
-    drawFlags = &func_00198860(w->simulation)->flags;
+    drawFlags = &rcbgPSimGetDrawRequest(w->simulation)->flags;
     *drawFlags = 4;
     if (key->b74 != 0) {
         *drawFlags = 0x14;
@@ -1422,7 +1422,7 @@ void pppDrawMdlPSimDes(ScriptWork *base, T6_PrEnt *ctx) {
     YanagiSimulationWork *w = SLOT_WORK(YanagiSimulationWork, base, ctx, 2);
 
     if (w->simulation != 0) {
-        func_00198318(w->simulation);
+        rcbgPSimClearOMD(w->simulation);
         rcbgPSimDelete(w->simulation);
         w->simulation = 0;
     }
@@ -1475,7 +1475,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
         w->u.offset = (float)func_002E8D40((double)w->u.offset, 32768.0);
         w->v.offset = (float)func_002E8D40((double)w->v.offset, 32768.0);
     }
-    draw = func_00198860(w->simulation);
+    draw = rcbgPSimGetDrawRequest(w->simulation);
     MMI_MUL_COLOR(draw->color.channel, SLOT_WORK(u8, base, ctx, 0), ppvMng->scale);
     if (draw->color.channel[3] == 0) {
         return;
@@ -1575,7 +1575,7 @@ int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w)
     YanagiStreak *m;
     u32 i;
 
-    func_00275320(buf);
+    pppDrawRainGetCameraPos(buf);
     m = pppMemAlloc(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, key->count * sizeof(*m));
     w->particles = m;
     if (m == 0) {
@@ -1627,7 +1627,7 @@ void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     float r;
 
     p = SLOT_WORK(YanagiFieldWork, base, ctx, 1)->particles;
-    func_00275320(center);
+    pppDrawRainGetCameraPos(center);
     r = k->radius;
     minv[0] = center[0] - r;
     minv[1] = center[1] - r;
@@ -1777,7 +1777,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
 }
 
 
-void func_00275320(void *buf) {
+void pppDrawRainGetCameraPos(void *buf) {
     struct {
         char pad[0x30];
         u_long128 v;
@@ -1788,7 +1788,7 @@ void func_00275320(void *buf) {
 }
 
 /* This property keeps the first event until the object slot is reset. */
-void func_00275360(PropertyEvent *event, PropertyEvent **slot)
+void pppDrawSpriteInit(PropertyEvent *event, PropertyEvent **slot)
 {
     *slot = event;
 }
@@ -1806,7 +1806,7 @@ void pppDrawSprite(ScriptWork *base, PropertyEvent *ev, T6_PrEnt *ctx)
     PropertyEvent **w = SLOT_WORK(PropertyEvent *, base, ctx, 1);
 
     if (*w == 0) {
-        func_00275360(ev, w);
+        pppDrawSpriteInit(ev, w);
         __asm__(""); /* DEBT(ORDER): keep the callback from becoming a tail jump. */
     }
 }
@@ -1861,7 +1861,7 @@ void pppDrawMdlCameraTex(YanagiMotionKey *k, YanagiMotion *w) {
         anim = Yn_FpTrxTexGet(k->animId);
         if (anim != 0) {
             Yn_FpTrxTexSetAddr(anim, omdTextureGroup(shape)->texture.tex0.reg);
-            w->animation.count = w->animation.frame = func_0019D010(anim);
+            w->animation.count = w->animation.frame = Yn_FpTrxTexGetCnt(anim);
         }
         w->useUvStep = 0;
     }

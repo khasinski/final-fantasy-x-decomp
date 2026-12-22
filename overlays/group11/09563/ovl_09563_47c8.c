@@ -11,7 +11,7 @@ void func_01B047C8(void)
     int n = op_get_chrhd_all_list(buf);
     int i;
     for (i = 0; i < n; i++) {
-        func_00110718(buf[i], 1);
+        Ch_SetHideEffect(buf[i], 1);
     }
 }
 
@@ -21,6 +21,6 @@ void func_01B04820(void)
     int n = op_get_chrhd_all_list(buf);
     int i;
     for (i = 0; i < n; i++) {
-        func_00110718(buf[i], 0);
+        Ch_SetHideEffect(buf[i], 0);
     }
 }

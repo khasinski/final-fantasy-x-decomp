@@ -90,7 +90,7 @@ int TODVDFileGetSize(int a)
     return D_0078E498.f14(a);
 }
 
-void *func_0020D048(void)
+void *TOMeswinGetBuildDateString(void)
 {
     return &g_TOMeswinBuildDateString;
 }

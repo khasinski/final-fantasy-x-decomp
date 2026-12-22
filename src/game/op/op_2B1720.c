@@ -230,5 +230,5 @@ void op_part_free(ScriptSub *sub)
     }
 }
 
-void func_002B1E00(void) {
+void opus_callback_nop(void) {
 }

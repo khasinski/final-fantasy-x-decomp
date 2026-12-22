@@ -2,7 +2,7 @@
 extern int g_RcefMainCaster;
 extern W3Task *D_01B01CD0;
 void rcefTaskWaitMoveSeq(W3Task *);
-void func_001A2B78(int, int, int, int, int, int, float, float, float, float, float);
+void rcefSetMove(int, int, int, int, int, int, float, float, float, float, float);
 void func_01B00848(W3Task *);
 void func_01B00890(W3Task *);
 void func_01B00900(W3Task *);
@@ -24,7 +24,7 @@ void func_01B01060(W3Task *);
 
 void func_01B00848(W3Task *t)
 {
- func_001A2B80(g_RcefMainCaster,176);
+ rcefSetMotion(g_RcefMainCaster,176);
  rcefTaskSetSeq(t,func_01B00890);
  rcefTaskWait(t,25);
 }
@@ -46,7 +46,7 @@ void func_01B00900(W3Task *t)
 void func_01B00968(W3Task *t)
 {
  int caster=D_00313CB0.caster;
- func_001A2B80(caster,177);
+ rcefSetMotion(caster,177);
  rcefMainCreateTask(&D_00313CB0,func_01B00E00);
  rcefMainCreateTask(&D_00313CB0,func_01B00EC8);
  rcefMainCreateTask(&D_00313CB0,func_01B00F90);
@@ -57,7 +57,7 @@ void func_01B00968(W3Task *t)
 void func_01B00A10(W3Task *t)
 {
  int caster=D_00313CB0.caster;
- func_001A2B80(caster,177);
+ rcefSetMotion(caster,177);
  rcefMainCreateTask(&D_00313CB0,func_01B00E00);
  rcefMainCreateTask(&D_00313CB0,func_01B00EC8);
  rcefMainCreateTask(&D_00313CB0,func_01B00F90);
@@ -67,7 +67,7 @@ void func_01B00A10(W3Task *t)
 }
 void func_01B00AB8(W3Task *t)
 {
- func_001A2B80(g_RcefMainCaster,178);
+ rcefSetMotion(g_RcefMainCaster,178);
  rcefTaskSetSeq(t,func_01B00B00);
  rcefTaskWait(t,22);
 }
@@ -83,14 +83,14 @@ void func_01B00B00(W3Task *t)
 }
 void func_01B00BA8(W3Task *t)
 {
- func_001A2B80(g_RcefMainCaster,16);
+ rcefSetMotion(g_RcefMainCaster,16);
  rcefTaskSetSeq(t,func_01B00BE8);
 }
 void func_01B00BE8(W3Task *t)
 {
  int caster=g_RcefMainCaster;
- func_001A2B68();
- func_001A2B78(caster, 1, 0, 30, 32, 32, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+ rcefResetCasterMotion();
+ rcefSetMove(caster, 1, 0, 30, 32, 32, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
  rcefTaskSetSeq(t,func_01B00C80);
  rcefTaskCallSeq(t,rcefTaskWaitMoveSeq);
  t->frame[t->sp].count=caster;
@@ -98,7 +98,7 @@ void func_01B00BE8(W3Task *t)
 void func_01B00C80(W3Task *t)
 {
  rcefTaskSetSeq(t,func_01B00CB8);
- rcefTaskCallSeq(t,func_001A21E0);
+ rcefTaskCallSeq(t,rcefTaskWaitOnlyTaskSeq);
 }
 void func_01B00CB8(W3Task *t)
 {

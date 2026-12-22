@@ -36,14 +36,14 @@ void yiSetRenderParam(int v)
     g_YiRenderWork.paletteMode = v;
 }
 
-void func_001750E8(float a, float b, float c, float d) {
+void yiSetPaletteHsv(float a, float b, float c, float d) {
     g_YiRenderWork.palette.hsv[0] = a;
     g_YiRenderWork.palette.hsv[1] = b;
     g_YiRenderWork.palette.hsv[2] = c;
     g_YiRenderWork.palette.hsv[3] = d;
 }
 
-void func_00175110(float a, float b, float c, float d, float e, float f) {
+void yiSetPaletteMulAdd(float a, float b, float c, float d, float e, float f) {
     g_YiRenderWork.palette.mul[0] = a;
     g_YiRenderWork.palette.mul[1] = b;
     g_YiRenderWork.palette.mul[2] = c;
@@ -56,7 +56,7 @@ void YiRenderStatus_clearBit8(void) {
     yiRenderDisable(256);
 }
 
-void func_00175148(const float *mul, const float *add) {
+void yiApplyPaletteMulAdd(const float *mul, const float *add) {
     yiPalette_ApplyMulAddAll(&g_YiRenderWork, mul, add);
 }
 
@@ -118,7 +118,7 @@ int yiRender_sendTagsToMFIFO(YiRenderBCB *s)
     SYNC();
     SYNC_P();
     i = 0;
-    dst = func_0010E260();
+    dst = Sg_MFIFOGetSpadPtr();
     src = s->pBCB30;
     while (i < s->wBCB3C) {
         n = s->wBCB3C - i;
@@ -129,7 +129,7 @@ int yiRender_sendTagsToMFIFO(YiRenderBCB *s)
         for (j = 0; j < n; j++) {
             *dst++ = *src++;
         }
-        dst = func_0010E280(dst);
+        dst = Sg_MFIFOSendOrGetSpadPtr(dst);
     }
 }
 
@@ -839,7 +839,7 @@ void _r778_yiRender_setfrustum(float, float) __asm__("yiRender_setfrustum");
 /* seen as returning int here, like yiRender_sendTagsToMFIFO: after a call whose int result is unused the allocator
  * starts the next temporaries in $v1, as the original does */
 s32 yiPalette_Update(void *);
-void _r778_func_00178608(void *, void *) __asm__("func_00178608");
+void _r778_yiTexSwap_copyClut(void *, void *) __asm__("yiTexSwap_copyClut");
 void _r778_yiRender_addZbufTest2(void *) __asm__("yiRender_addZbufTest2");
 void _r778_yiRender_addUnpackBlock(void *, u32, void *, u32) __asm__("yiRender_addUnpackBlock");
 void _r778_setupGS(void *) __asm__("yiRender_setupparamGS");
@@ -1055,7 +1055,7 @@ void yiRender_draw(void *p, int v)
                 if (s->blk[i].flags & 1) {
                     r778_ref(s, (void *)s->blk[i].cmd[s->blk[i].idx].addr, s->blk[i].cmd[s->blk[i].idx].qwc);
                     s->blk[i].flags ^= 1;
-                    _r778_func_00178608(s, &s->blk[i].cmd[s->blk[i].idx]);
+                    _r778_yiTexSwap_copyClut(s, &s->blk[i].cmd[s->blk[i].idx]);
                 }
             }
         }
@@ -1556,7 +1556,7 @@ void yiPkUnpackMatrix(V2Blk40 *src, R2Qw *p, int addr) {
     *(V2Blk40 *)p = *src; /* DEBT(CAST) */
 }
 
-void func_00178608(S2Ctx *ctx, V2Cmd *c) {
+void yiTexSwap_copyClut(S2Ctx *ctx, V2Cmd *c) {
     switch (c->kind) {
     case 0x10:
         yiClutAlloc_copy16((struct R2Sys460 *)ctx, (struct R2Quad *)c->addr, c->h1A, c->h16);

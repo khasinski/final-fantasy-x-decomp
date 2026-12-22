@@ -363,19 +363,19 @@ float Native_0083_GetEntranceYaw(Actor *a) {
 }
 
 int Native_0086_GetEventJumpMap(void) {
-    return func_0013A278();
+    return AtelGetNowEventJumpMapNo();
 }
 
 int Native_0087_GetNowEventJumpId(void) {
-    return func_0013A238();
+    return AtelGetNowEventJumpId();
 }
 
 int Native_0088_GetLastEventJumpMapNo(void) {
-    return func_0013A1D8();
+    return AtelGetLastEventJumpMapNo();
 }
 
 int Native_0089_GetLastEventJumpId(void) {
-    return func_0013A1B8();
+    return AtelGetLastEventJumpId();
 }
 
 int Native_008a_GetMapCameraId(void) {

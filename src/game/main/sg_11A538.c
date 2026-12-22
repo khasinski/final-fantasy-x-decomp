@@ -248,7 +248,7 @@ s8 Sg_EnableGetDrawMenu(void)
 void func_0011AA80(void) {
 }
 
-s8 func_0011AA88(void)
+s8 Sg_GetMainScreenIndex(void)
 {
     return g_SgMainScreenIndex;
 }
@@ -263,22 +263,22 @@ s8 Sg_GetMapAlphaFast(void)
     return g_SgMapAlphaFast;
 }
 
-void func_0011AAB8(s32 v)
+void Sg_SetResource9(s32 v)
 {
     g_SgResource9 = v & 0x1;
 }
 
-s8 func_0011AAC8(void)
+s8 Sg_GetResource9(void)
 {
     return g_SgResource9;
 }
 
-void func_0011AAD8(s8 v)
+void Sg_SetEnableChDrawMain(s8 v)
 {
     g_SgEnableChDrawMain = v;
 }
 
-s8 func_0011AAE8(void)
+s8 Sg_GetEnableChDrawMain(void)
 {
     return g_SgEnableChDrawMain;
 }
@@ -286,7 +286,7 @@ s8 func_0011AAE8(void)
 s32 Sg_ToggleResource9(void)
 {
     g_SgResource9 = ((u8)g_SgResource9 + 1) & 1; /* DEBT(TYPE): read unsigned here, signed below */
-    func_00104518(g_SgResource9);
+    Sg_RegStoreResource9(g_SgResource9);
     return 1 - g_SgResource9;
 }
 
@@ -313,7 +313,7 @@ void Sg_EffectRoutineEnable(s8 v)
     g_SgEffectRoutineEnable = v;
 }
 
-void func_0011AB90(void)
+void Sg_ToggleEffectMatrix(void)
 {
     g_SgEffectMatrix = (g_SgEffectMatrix + 1) & 1;
 }
@@ -334,7 +334,7 @@ void Counters_Snapshot(void)
     g_SgCountersSnapshot = g_SgCounters;
 }
 
-s32 func_0011AC68(void)
+s32 Sg_GetFukaTotal(void)
 {
     return g_SgCountersSnapshot.counters[0];
 }
@@ -345,7 +345,7 @@ void Sg_ClearCounters(void)
     T0_COUNT = 0;
 }
 
-s32 func_0011ACB0(void)
+s32 Sg_GetVif1IntrTime(void)
 {
     return g_SgVif1IntrTime;
 }
@@ -355,7 +355,7 @@ s32 Sg_GetFuka(int i)
     return g_SgCountersSnapshot.counters[i];
 }
 
-void func_0011ACD8(void)
+void Sg_StoreVif1IntrTime(void)
 {
     g_SgVif1IntrTime = g_SgCounters.counters[0] + *(volatile s32 *)0x10000800; /* volatile: EE T1_COUNT (HW MMIO) */
 }
@@ -384,12 +384,12 @@ s8 Sg_GetKeepFps(void)
     return g_SgKeepFps;
 }
 
-float func_0011AD70(void)
+float Sg_GetFrameStepScale(void)
 {
     return g_SgFrameStepScale;
 }
 
-s32 func_0011AD80(void)
+s32 Sg_GetFrameStepFixed(void)
 {
     return D_00307F38;
 }
@@ -419,7 +419,7 @@ void Sg_MapInitAll();
 void TkInit();
 void MovieSysInit();
 void MsScreenInit(s32, s32);
-void func_00293148();
+void pppOtListInit();
 void op_loop_ffx_before();
 s32 SsInitIopSound(int unused);
 void sceGsResetGraph(s32, s32, s32, s32);
@@ -480,14 +480,14 @@ s32 Sg_MainInit(void) {
     Sg_IdInitAll();
     Sg_PlayerInitAll();
     MsBattleInit();
-    func_00293148();
+    pppOtListInit();
     op_init_ffx();
     op_loop_ffx_before();
     op_loop_ffx_after();
     MsEffectInit();
     Ch_ChrMemHeapSet();
     Sg_SetExecSpecialSpeed(6);
-    func_0011FD00(1);
+    Sg_SetTkAntiEnable(1);
     Sg_EnableDrawMap(1);
     Sg_EnableDrawChr(1);
     Sg_EnableCalcMap(1);
@@ -499,8 +499,8 @@ s32 Sg_MainInit(void) {
     Sg_EffectRoutineEnable(1);
     Sg_EnableTkAnti(1);
     ((void (*)(int))func_0011AA80)(0); /* DEBT(TYPE): the empty setter is called with a value */
-    func_0011AAB8(1);
-    func_0011AAD8(1);
+    Sg_SetResource9(1);
+    Sg_SetEnableChDrawMain(1);
     Sg_GuiSetTextureAnim(1);
     Sg_SetPause(0);
     Sg_MenuSetReserve(-1);
@@ -726,7 +726,7 @@ void Sg_MainLoop(void)
                         Counters_Flush(3);
                         if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
                             Yn_DrawScene();
-                            if (func_0010EB38() != 0) {
+                            if (Ch_IsShadowDrawDeferred() != 0) {
                                 Ch_DrawShadow(0);
                             }
                             Counters_Flush(4);
@@ -783,7 +783,7 @@ void Sg_MainLoop(void)
     sceGsSwapDBuffDc(&g_SgDBuffDc, D_00307F2C);
     Sg_SetTkAntiXYB(0, 1, 0x80);
     Sg_SetDispTkAnti(&g_SgDBuffDc.disp[D_00307F2C & 1]);
-    if (func_001577F8() != 0) {
+    if (MovieGetFrameOutFlag() != 0) {
         TOSetEnvMovieMessage();
     }
 }

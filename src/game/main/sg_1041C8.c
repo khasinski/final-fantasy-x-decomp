@@ -99,7 +99,7 @@ void Sg_RegUpdate(void)
     }
 }
 
-void func_00104518(int a)
+void Sg_RegStoreResource9(int a)
 {
     Sg_RegSetValue(9, 1 - a);
 }

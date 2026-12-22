@@ -254,7 +254,7 @@ int rcbgChrHandleIndex(Chr *chr)
 }
 
 
-void func_001A02D8(void) {
+void rcefMainColorUpdate(void) {
     rcefColorUpdate(&D_00313CB0);
 }
 
@@ -545,9 +545,9 @@ void rcefBlurUpdate(void *p)
 /* overlay-resident (0x2000000+) helpers */
 void func_201E1B0(int a, int b, int c, int d);
 void func_201E210(int a, int b);
-void func_001A0AB0(void) {
-    func_001A2058(0);
-    func_001A2098(0);
+void rcefDummyLinkRefs(void) {
+    rcefTaskWaitCueIdleSeq(0);
+    rcefTaskWaitMotionLevelSeq(0);
     func_201E1B0(0, 0, 0, 0);
     func_201E210(0, 0);
     rcefChrAlloc();
@@ -561,9 +561,9 @@ void *rcefObjNew(void)
     return p;
 }
 
-void func_001A0B38(void *p)
+void rcefObjDelete(void *p)
 {
-    rcefObjProc(p);
+    rcefObjFini(p);
     pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, p);
 }
 
@@ -575,8 +575,8 @@ void rcefObjInit(void *p)
     rcefTaskInit(&o->task);
     o->scale[3] = 0;
     o->particleScale[3] = 0;
-    o->task.fnCleanup = rcefObjProc;
-    o->task.fnExit = func_001A0C70;
+    o->task.fnCleanup = rcefObjFini;
+    o->task.fnExit = rcefObjProc;
     o->scale[2] = o->scale[1] = o->scale[0] = 1.0f;
     o->particleScale[2] = o->particleScale[1] = o->particleScale[0] = 1.0f;
     o->rgba[2] = o->rgba[1] = o->rgba[0] = 1.0f;
@@ -589,18 +589,18 @@ void rcefObjInit(void *p)
     rcefModelInit(&o->draw);
 }
 
-void rcefObjProc(RcefObj *o) {
-    func_001A14C8(&o->particle);
-    func_001A1778(&o->animation);
-    func_001A1A00(&o->draw);
-    func_001A1C40(&o->task);
+void rcefObjFini(RcefObj *o) {
+    rcefParFini(&o->particle);
+    rcefAnimeFini(&o->animation);
+    rcefModelFini(&o->draw);
+    rcefTaskFini(&o->task);
 }
 
 void func_001A0C60(RcefObj *o) {
     o->flagsBC = 1;
 }
 
-void func_001A0C70(RcefObj *o) {
+void rcefObjProc(RcefObj *o) {
     rcefObjCalcLocalMatrix(o);
     rcefObjCalcWorldMatrix(o);
     rcefParProc(&o->particle);
@@ -937,7 +937,7 @@ void rcefParInit(RcefPar *o) {
     o->wAC = 0;
 }
 
-void func_001A14C8(void *b) {
+void rcefParFini(void *b) {
 }
 
 void rcefParSetup(RcefPar *o, FpPdtTbl *tbl, int n, void *a, void *b, void *c) {
@@ -1019,7 +1019,7 @@ void rcefAnimeInit(RcefAnimation *o) {
     o->step = 0x200;
 }
 
-void func_001A1778(void *b) {
+void rcefAnimeFini(void *b) {
 }
 
 void rcefAnimeStart(RcefAnimation *r, void *mdl, void *mtx, void *col) {
@@ -1103,7 +1103,7 @@ void rcefModelInit(RcefDrawObj *b) {
     func_002EF0D0(b, 0, sizeof(*b));
 }
 
-void func_001A1A00(void *b)
+void rcefModelFini(void *b)
 {
 }
 
@@ -1177,11 +1177,11 @@ void rcefTaskInit(W3Task *t)
 {
     func_002EF0D0(t, 0, sizeof(W3Task));
     t->flags |= 1;
-    t->fnCleanup = func_001A1C40;
+    t->fnCleanup = rcefTaskFini;
     t->prio = 0x8000;
 }
 
-void func_001A1C40(W3Task *t)
+void rcefTaskFini(W3Task *t)
 {
 }
 
@@ -1323,28 +1323,28 @@ int rcefTaskCtrlIsEnd(W3Sched *s)
     return s->head.next == &s->tail;
 }
 
-void func_001A2058(W3Task *t)
+void rcefTaskWaitCueIdleSeq(W3Task *t)
 {
     if (op_et_cue_busy_check(D_00313CB0.eff_id) == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
-void func_001A2098(W3Task *t)
+void rcefTaskWaitMotionLevelSeq(W3Task *t)
 {
     if (MsEffectMotionLevel(D_00313CB0.eff_id) != 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
-void func_001A20D8(W3Task *t)
+void rcefTaskWaitParEndSeq(W3Task *t)
 {
     if (rcefObjIsParEnd(t) != 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
-void func_001A2110(W3Task *t)
+void rcefTaskWaitAnimeEndSeq(W3Task *t)
 {
     if (rcefObjIsAnimeEnd(t) != 0) {
         rcefTaskRetSeqCont(t);

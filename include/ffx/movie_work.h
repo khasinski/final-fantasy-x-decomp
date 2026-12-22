@@ -27,10 +27,10 @@ struct S58FE54;
 extern char g_SaTaskSrcFileName[]; /* "sa_task.c" */
 
 /* ---- misc ---- */
-void func_001609A8(s32 x, s32 y, char *str); /* debug text print, stubbed out */
+void MovieDebug_PrintStub(s32 x, s32 y, char *str); /* debug text print, stubbed out */
 
 /* c_1402F8 */
-float func_00138C88(void);
+float AtelGetPolarMoveSpeedScale(void);
 void Math_PolarToVector(float *out, float a, float b, float c);
 /* DEBT(NAME): record written by the script opcode handler Script_OpReqSw */
 typedef struct OpRes1406 {
@@ -78,7 +78,7 @@ typedef struct Arg68 { u32 w[0x1A]; } Arg68;
 extern const u8 g_YiAsciiFont8x16[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
 void MovieClearFlags(int v);
 void SndSetStraightStreamVolumeDirect(int a);
-void func_002D76B8(int a, int b, int c, int d);
+void SndDataSendStraightStream(int a, int b, int c, int d);
 
 /* c_15ACC0 */
 extern s8 g_MovieCdReadPending;

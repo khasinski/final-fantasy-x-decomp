@@ -58,14 +58,14 @@ void func_01B004B8(W3Task *t)
     D_01B014C0 = 0;
     rcefPlayStream(2, 0);
     rcefTaskSetSeq(t, func_01B00508);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }
 
 void func_01B00508(W3Task *t)
 {
-    func_001A2B58(0);
+    rcefEffectReady(0);
     rcefTaskSetSeq(t, func_01B00550);
-    rcefTaskCallSeq(t, func_001A2098);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionLevelSeq);
 }
 
 void func_01B00550(W3Task *t)
@@ -77,7 +77,7 @@ void func_01B00550(W3Task *t)
 
 void func_01B005A0(W3Task *t)
 {
-    func_001A2B80(g_RcefMainCaster, 0xB9);
+    rcefSetMotion(g_RcefMainCaster, 0xB9);
     rcefTaskSetSeq(t, func_01B005E0);
 }
 
@@ -160,14 +160,14 @@ void func_01B00A70(W3Task *t)
         r->frame[r->sp].count = i;
     }
     rcefTaskSetSeq(t, func_01B00B58);
-    rcefTaskCallSeq(t, func_001A21E0);
+    rcefTaskCallSeq(t, rcefTaskWaitOnlyTaskSeq);
 }
 
 void func_01B00B58(W3Task *t)
 {
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B00B98);
-    rcefTaskCallSeq(t, func_001A2348);
+    rcefTaskCallSeq(t, rcefTaskWaitSoundCueSeq);
 }
 
 void func_01B00B98(W3Task *t)
@@ -191,7 +191,7 @@ void func_01B00BA8(W3Task *t)
     o->scale[2] = 0.5f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
     rcefTaskSetSeq(t, func_01B00B98);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 #define SHARED_FN func_01B00C50
@@ -301,7 +301,7 @@ void func_01B01228(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
-    func_001A2B80(caster, 0xB8);
+    rcefSetMotion(caster, 0xB8);
     rcefTaskSetSeq(t, func_01B01298);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -309,7 +309,7 @@ void func_01B01228(W3Task *t)
 
 void func_01B01298(W3Task *t)
 {
-    func_001A2B80(g_RcefMainCaster, 0xB9);
+    rcefSetMotion(g_RcefMainCaster, 0xB9);
     t->flags |= 4;
 }
 
@@ -317,7 +317,7 @@ void func_01B012D8(W3Task *t)
 {
     int caster = g_RcefMainCaster;
 
-    func_001A2B80(caster, 0xBA);
+    rcefSetMotion(caster, 0xBA);
     rcefTaskSetSeq(t, func_01B01348);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;

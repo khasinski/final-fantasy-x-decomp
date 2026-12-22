@@ -13,7 +13,7 @@ void TODrawPlainTextDefault(u8 *name, int x, int y)
     TODrawPlainText(name, x, y, 0, 0x80);
 }
 
-void func_00207F60(int a, int b, int c, u8 d)
+void TODrawPlainTextStyle(int a, int b, int c, u8 d)
 {
     TODrawPlainText((u8 *)a, b, c, d, 0x80);
 }
@@ -103,7 +103,7 @@ void TODrawMacroMessageText(s32 a0, u8 *s, int x, int y, int b13)
             if (*s == 0x10 && (u32)(s[1] - 0x50) < 8) {
                 TODrawMacroExpansion(a0, s, p);
             } else if (*s == 0x0B) {
-                func_001FABF0(s[1], p->box.x0, p->box.y0);
+                TOMakePktButtonIconBox(s[1], p->box.x0, p->box.y0);
                 p->box.x0 += TOGetButtonIconWidth(s[1]);
             }
             break;

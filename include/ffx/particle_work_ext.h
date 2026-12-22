@@ -7,7 +7,7 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-/* DEBT(NAME): script work area at slot[0] reset by pppKeThCon/func_00283B60 */
+/* DEBT(NAME): script work area at slot[0] reset by pppKeThCon/pppKeThCon2 */
 typedef struct V6Sub {
     u8 pad0[0xC];
     int wC;

@@ -331,7 +331,7 @@ u8 *opp_anmm_fin_en_bone5(ScriptThread *arg0, OpusPool *r, u8 *pc, AnimWork *w)
     parent_f = (float)((parent <= -1) ? 0 : parent);
     w->finishArgs[0] = (float)count;
     w->finishArgs[1] = parent_f;
-    func_002B2298();
+    op_random_seed();
     w->finishArgs[2] = op_random_p(1.0f);
     w->finishMode = 4;
     return pc + sizeof(*p);

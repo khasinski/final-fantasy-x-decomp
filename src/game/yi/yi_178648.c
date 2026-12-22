@@ -23,7 +23,7 @@ void yiSendGifDma(s32 a, s32 b) {
     func_002DA610(0, 0);
 }
 
-void func_001786F8(int a) {
+void yiSendTexPacket(int a) {
     yiSendGifDma(a + 0x27640, 0x4007);
     yiSendTexFlush(a);
 }

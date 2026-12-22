@@ -142,7 +142,7 @@ void AtelExecDrawShape(void) {
     }
 }
 
-void func_0014C7F8(u64 *buffer, s32 size, struct OpTim2 *texture)
+void AtelSetupShape(u64 *buffer, s32 size, struct OpTim2 *texture)
 {
     g_AtelShapeBuffer = buffer;
     g_AtelShapeBufferLimit = (s32)buffer + size - 0xA0;
@@ -150,7 +150,7 @@ void func_0014C7F8(u64 *buffer, s32 size, struct OpTim2 *texture)
     D_0058F7F4 = 1;
 }
 
-void func_0014C828(s32 v)
+void AtelSetShapeEnable(s32 v)
 {
     D_0058F7F4 = v;
 }
@@ -308,10 +308,10 @@ void AtelClearShape(void)
         e->blue = 0x80;
         e->animation = 0;
     }
-    func_0014C7F8(0, 0, 0);
+    AtelSetupShape(0, 0, 0);
 }
 
-void func_0014CB88(void)
+void AtelClearShape_thunk(void)
 {
     AtelClearShape();
 }

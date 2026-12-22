@@ -47,12 +47,12 @@ u32 TOMenuGetHelpWorkSize(void)
     return TO_BUF_WORK_SIZE;
 }
 
-u32 func_00220810(void)
+u32 TOMenuGetPacketBuffTmpAdrs(void)
 {
     return TO_BUF_PKT_TMP_ADDR;
 }
 
-u32 func_00220818(void)
+u32 TOMenuGetPacketBuffTmpSize(void)
 {
     return TO_BUF_PKT_TMP_SIZE;
 }
@@ -62,7 +62,7 @@ u32 TOMenuGetAbilitymapWorkAdrs(void)
     return TO_BUF_TK_MENU_ADDR;
 }
 
-u32 func_00220828(void)
+u32 TOMenuGetAbilitymapWorkSize(void)
 {
     return TO_BUF_TK_MENU_SIZE;
 }
@@ -77,32 +77,32 @@ u32 TOMenuGetPacketBuffSize(void)
     return TO_BUF_CMD_REC_SIZE;
 }
 
-u32 func_00220840(void)
+u32 TOMenuGetFacePlyTexAdrs(void)
 {
     return TO_BUF_SUB0_ADDR;
 }
 
-u32 func_00220848(void)
+u32 TOMenuGetFacePlyTexSize(void)
 {
     return TO_BUF_SUB0_SIZE;
 }
 
-u32 func_00220850(void)
+u32 TOMenuGetFacePlyTexCbp(void)
 {
     return TO_VRAM_TBP0;
 }
 
-u32 func_00220858(void)
+u32 TOMenuGetFaceSmnTexAdrs(void)
 {
     return TO_BUF_SUB1_ADDR;
 }
 
-u32 func_00220860(void)
+u32 TOMenuGetFaceSmnTexSize(void)
 {
     return TO_BUF_SUB1_SIZE;
 }
 
-u32 func_00220868(void)
+u32 TOMenuGetFaceSmnTexCbp(void)
 {
     return TO_VRAM_TBP1;
 }

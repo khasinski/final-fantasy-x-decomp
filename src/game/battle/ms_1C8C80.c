@@ -153,7 +153,7 @@ void MsBattleProcess(void)
             SndSetReverbPlaySwitch(0);
             Sg_SetKeepFps(D_003172F0.savedKeepFps);
             TOAllClearMessageWindow();
-            func_0013A278();
+            AtelGetNowEventJumpMapNo();
             MsBtlGetTerm();
             if (D_003172F0.f4A == 0) {
                 MsSetSaveData();
@@ -1120,7 +1120,7 @@ int MsCommandCueProcess(void)
                         far_cnt = 0;
                         msResetHeadTarget(c);
                         MsCheckInputCuePos(id);
-                        func_001B8728();
+                        MsClearChrMotionSignalAll();
                         if (c->params.statusTurns[BTL_SLEEP] == 0) {
                             if (MsCheckSummon(id, c, kind, e) != 0) {
                                 if (e->actionCount == 0) {
@@ -1296,7 +1296,7 @@ int MsSetTargetsMotion(int id, BattleCommand *e, int idx, int *out_far)
     return ret;
 }
 
-void func_001CB798(int a) {
+void MsSetMouseCamera(int a) {
 }
 
 s8 MsGetActiveCursorFlag(int id) {

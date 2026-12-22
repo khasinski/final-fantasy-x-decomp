@@ -745,7 +745,7 @@ void pppNeiChrPointLightCon(void) {
 void pppNeiChrPointLightDes(void) {
 }
 
-void func_00293148(void) {
+void pppOtListInit(void) {
     pppCallbackListInit(&g_pppOtList);
 }
 

@@ -132,7 +132,7 @@ void func_01B01628(void *arg0, void *arg1)
     if (AtelGetEffectFlag(9) == 0) {
         return;
     }
-    func_002B2730(0);
+    op_zbuf_fill(0);
     if (AtelGetEffectFlag(10) != 0) {
         func_01B016A0();
         func_01B01778(0);

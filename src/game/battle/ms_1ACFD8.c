@@ -231,7 +231,7 @@ void MsBattleInit(void)
     }
 
     i = 0;
-    while (func_001AF948(i) != 0) {
+    while (MsBattlePreloadMenuText(i) != 0) {
         i++;
         GetCD()->f8(0);
     }
@@ -525,8 +525,8 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     MsSEPtransInit();
     MsSEP3Dinit();
     ResetEncountExe(0);
-    func_001E1528();
-    func_001CE970();
+    MsMessageCueInit();
+    MsEffectCameraClearHandles();
     MsCameraPriorityMask(D_003172F0.f54);
     MsInitMimic();
     MsComBufInit();
@@ -692,7 +692,7 @@ s8 MsBattleGetStatus(void) {
     return g_BtlStatus;
 }
 
-s8 func_001AE520(void) {
+s8 MsBattleIsStartReady(void) {
     return g_BtlStartReady;
 }
 
@@ -1039,7 +1039,7 @@ void MsBtlBridgeBtl2Event(void) {
             Ch_ClutEnable(handle, 0);
             Ch_ClutDispose(handle);
             Ch_SetHideBattle(handle, 0);
-            func_00110718(handle, 0);
+            Ch_SetHideEffect(handle, 0);
         }
     }
     MsHideArm(6, 0);
@@ -1195,7 +1195,7 @@ u8 *MsBattleGetFontAddress(void) {
     return 0;
 }
 
-u8 func_001AF348(void) {
+u8 MsBattleIsStartedByScript(void) {
     return g_BtlStartedByScript;
 }
 
@@ -1264,7 +1264,7 @@ int MsBattleReadDataNB(int reset) {
                 }
                 break;
             case 3:
-                if (func_001AF948(g_MsBattleReadStep)) {
+                if (MsBattlePreloadMenuText(g_MsBattleReadStep)) {
                     g_MsBattleReadStep++;
                 } else {
                     g_MsBattleReadStep = 0;
@@ -1359,7 +1359,7 @@ int Kernel_LoadTables(int which) {
     return r;
 }
 
-int func_001AF948(int idx) {
+int MsBattlePreloadMenuText(int idx) {
     s8 v = g_MsMenuTextPreloadIds[idx];
     int r = 0;
     if (v >= 0) {

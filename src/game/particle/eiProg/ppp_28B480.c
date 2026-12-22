@@ -90,7 +90,7 @@ void KeLnsAttach_Step(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ct
 }
 
 void KeLnsAttach_Con(ScriptWork *base, T6_PrEnt *ctx) {
-    func_0027FF00(SLOT_WORK(AttachWork, base, ctx, 0));
+    KeLnsAttach_Init(SLOT_WORK(AttachWork, base, ctx, 0));
 }
 
 void KeLnsLine_Msg(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx) {
@@ -175,7 +175,7 @@ void KeLnsStretch_Step(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ct
 }
 
 void KeLnsStretch_Con(ScriptWork *base, T6_PrEnt *ctx) {
-    func_00280168(SLOT_WORK(AttachWork, base, ctx, 0));
+    KeLnsStretch_Init(SLOT_WORK(AttachWork, base, ctx, 0));
 }
 
 void KeLnsScale_Msg(ScriptWork *base, ScriptMsg *msg, T6_PrEnt *ctx) {
@@ -217,7 +217,7 @@ void KeLnsScale_Step(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
 }
 
 void KeLnsScale_Con(ScriptWork *base, T6_PrEnt *ctx) {
-    func_002803A8(SLOT_WORK(AttachWork, base, ctx, 0));
+    KeLnsScale_Init(SLOT_WORK(AttachWork, base, ctx, 0));
 }
 
 void pppKeLnsLpTDraw(ScriptWork *base, ParticleLensSampleMessage *msg, T6_PrEnt *ctx)
@@ -418,7 +418,7 @@ void KeLnsAttachOt_Draw(void *context, int index, int frame) {
 void KeLnsAttachOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleAttachEmitter *w = SLOT_WORK(ParticleAttachEmitter, base, ctx, 0);
 
-    func_0027FF00(&w->work);
+    KeLnsAttach_Init(&w->work);
     pppCallbackListAdd(&g_pppOtList, &w->node, KeLnsAttachOt_Draw, w);
 }
 
@@ -504,7 +504,7 @@ void KeLnsStretchOt_Draw(void *context, int index, int frame)
 void KeLnsStretchOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleTimedEmitter *w = SLOT_WORK(ParticleTimedEmitter, base, ctx, 0);
 
-    func_00280168(&w->draw.work);
+    KeLnsStretch_Init(&w->draw.work);
     pppCallbackListAdd(&g_pppOtList, &w->draw.node, KeLnsStretchOt_Draw, w);
 }
 
@@ -548,7 +548,7 @@ void KeLnsScaleOt_Draw(void *context, int index, int frame)
 void KeLnsScaleOt_Con(ScriptWork *base, T6_PrEnt *ctx) {
     ParticleAxisEmitter *w = SLOT_WORK(ParticleAxisEmitter, base, ctx, 0);
 
-    func_002803A8(&w->draw.work);
+    KeLnsScale_Init(&w->draw.work);
     pppCallbackListAdd(&g_pppOtList, &w->draw.node, KeLnsScaleOt_Draw, w);
 }
 

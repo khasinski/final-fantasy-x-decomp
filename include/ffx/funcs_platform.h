@@ -4,7 +4,7 @@
 /* ---- functions of the w11 chunks, 0x2D76C0-0x2FFDB8 ---- */
 char *func_002F032C(char *dst, const char *src);
 /* Prototypes below match the C definitions in src/ where those exist; the few INCLUDE_ASM ones are libm/syscall stubs annotated per line. */
-int func_002D76C0(void);
+int SndStraightStreamNextHalf(void);
 void SndStartBattleStream(int a, int b, int c);
 void SndStopStream(void);
 void SndStopBattleStream(void);
@@ -53,8 +53,8 @@ void SndSpuMemorySortSwitch(int a);
 u8 SndGetSpuMemorySortSwitch(void);
 int SndSqsIopSoundSystemStatus(void);
 int SndSqsReportIopSoundStatus(int i);
-int func_002D8878(void);
-int func_002D8898(void);
+int SndGetBattleWaveSendFlags(void);
+int SndGetBattleWaveSendBlockedFlags(void);
 void TkMcSetDebugLock(int v);
 int TkMcGetDebugLock(void);
 void TkMcSetLoadFilePos(int i, int v);
@@ -74,9 +74,9 @@ void TkMcSetExecPort(int v);
 int TkMcGetExecPort(void);
 void TkMcResetPorts(void);
 void func_002D9188(void);
-void func_002D9190(char *unusedFmt, char *unusedName, int unusedLen);
+void TkDebugTagPrintNop(char *unusedFmt, char *unusedName, int unusedLen);
 int TkParseLast2Digits(const char *s);
-int func_002D92B8(void);
+int TkGetIopModLoadedMask(void);
 int FFXGetHddEnable(void);
 int TkCopyIopModuleArgs(char *dst, const char *src);
 int TkIsDebug(void);

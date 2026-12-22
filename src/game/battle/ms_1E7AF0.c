@@ -758,7 +758,7 @@ void Native_704b_btlReqMotion(Actor *a, int *out, ScriptCtx *ctx) {
 }
 
 int Native_704b_btlReqMotion_Poll(int a, int *b) {
-    return func_001E6148(b);
+    return MsGetNativePollResult(b);
 }
 
 void Native_7075_btlReqWeaponMotion(Actor *a, int *out, ScriptCtx *ctx) {
@@ -790,7 +790,7 @@ void Native_7075_btlReqWeaponMotion(Actor *a, int *out, ScriptCtx *ctx) {
 }
 
 int Native_7075_btlReqWeaponMotion_Poll(int a, int *b) {
-    return func_001E6148(b);
+    return MsGetNativePollResult(b);
 }
 
 int MsAnyChrMotion(int mask)

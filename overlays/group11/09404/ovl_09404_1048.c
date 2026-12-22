@@ -8,7 +8,7 @@ extern RcefObj *D_01B01370;
 extern s32 D_01B01374;
 extern u8 D_01B01380[];
 
-void func_001A2110(W3Task *t);
+void rcefTaskWaitAnimeEndSeq(W3Task *t);
 
 extern void func_01B00738(W3Task *t);
 extern void func_01B00BE8(W3Task *t);
@@ -48,7 +48,7 @@ void func_01B01080(W3Task *t)
     o->flagsBC |= 0x4000;
     rcefObjAnimeStart(&D_00313CB0, o, 0);
     rcefTaskSetSeq(t, func_01B00BE8);
-    rcefTaskCallSeq(t, func_001A2110);
+    rcefTaskCallSeq(t, rcefTaskWaitAnimeEndSeq);
 }
 
 void func_01B011B0(W3Task *t)
@@ -63,7 +63,7 @@ void func_01B011B0(W3Task *t)
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
     rcefTaskSetSeq(t, func_01B00BE8);
-    rcefTaskCallSeq(t, func_001A20D8);
+    rcefTaskCallSeq(t, rcefTaskWaitParEndSeq);
 }
 
 int func_01B01238(int eff_id)

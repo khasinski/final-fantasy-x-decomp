@@ -22,7 +22,7 @@ void TkRefreshHDD(void)
     u8 *cfg = (u8 *)TkGetFFXCofingAdrs();
     s32 flag = (menu->options.flags >> 13) & 1;
 
-    if (func_00167D50() == 3 || get_hdd_inst_info() != one) {
+    if (hdd_install_error_get() == 3 || get_hdd_inst_info() != one) {
         flag = 0;
     }
     cfg[0xE] = flag;
@@ -89,7 +89,7 @@ float AtelGetActorFloatConstant(Actor *a, int i)
     return ((float *)((u8 *)a->blob + a->hdr->floatConstantsOffset))[i];
 }
 
-int func_0014B468(u8 a)
+int AtelGetCommandSize(u8 a)
 {
     if (AtelCommandHasOperand(a)) {
         return 3;
@@ -169,7 +169,7 @@ int AtelEventSystemRequestDirectMain(int sender, int receiver, int event, int mo
     if (level != 0xFF && entry != 0xFFFF && ((actor->systemEventMask >> event) & 1)) {
         switch (mode) {
         case ATEL_REQUIRE_FREE_LEVEL:
-            result = func_001425E0(sender, receiver, 0, level, entry);
+            result = AtelRegistSignalWithoutSameLevel(sender, receiver, 0, level, entry);
             break;
         case ATEL_REQUIRE_FREE_ENTRY:
             result = AtelRegistSignalWithoutSameTag(sender, receiver, 0, level, entry);
@@ -233,10 +233,10 @@ int AtelEventSystemRequestByChar(Chr *chr, int event)
     return result;
 }
 
-void func_0014B8B0(void) {
+void AtelOperationEmpty(void) {
 }
 
-int func_0014B8B8(void)
+int AtelOperationEmpty_Poll(void)
 {
     return 0;
 }
@@ -450,7 +450,7 @@ void AtelCharDispose(void)
 
 void AtelCtrlRemove(int a)
 {
-    func_00145148(a);
+    AtelClearCtrlWorkActive(a);
 }
 
 char *AtelGetActorLocalVarAdrs(Actor *actor, u32 off)

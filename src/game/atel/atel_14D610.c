@@ -59,17 +59,17 @@ void Atel_NameFromLang1(u8 *src, u8 *dst)
     }
 }
 
-void func_0014D7A8(int a, int b) {
+void AtelPs2DebugStringStub(int a, int b) {
 }
 
 void AtelPs2DebugString(const char *a)
 {
-    func_0014D7A8((int)a, 0);
+    AtelPs2DebugStringStub((int)a, 0);
 }
 
 void AtelPs2DebugString2(char *a)
 {
-    func_0014D7A8((int)a, 0x12);
+    AtelPs2DebugStringStub((int)a, 0x12);
 }
 
 s32 AtelGetExpandFTCAdrs(void)

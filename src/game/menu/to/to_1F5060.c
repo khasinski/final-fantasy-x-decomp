@@ -724,7 +724,7 @@ void *TOAddPktMesFontLRGBA(void *list, u8 *s, int x, int y, int style, int r, in
                 }
             }
             if (*s == 11) {
-                *(void *volatile *)&g_TOPktCursor = func_001F9D50(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
+                *(void *volatile *)&g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
                 it->box.x0 += 0x16;
             }
             break;
@@ -792,7 +792,7 @@ void *TOAddPktMesFontLKeyRGBA(void *list, int a1, u8 *s, int x, int y, int style
                     it->f13 = (it->f13 & 0xF) | ((s[1] & 0xF0) - 0x40);
                 }
             } else if (*s == 11) {
-                g_TOPktCursor = func_001F9D50(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
+                g_TOPktCursor = TOAdpButtonIcon(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
                 it->box.x0 += 0x16;
             }
             break;

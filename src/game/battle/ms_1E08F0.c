@@ -220,7 +220,7 @@ void MsMemCheckFree(void) {
     }
 }
 
-void func_001E0FF0(u8 id, int v)
+void MsSetChrCommandType(u8 id, int v)
 {
     MsGetChr(id)->commandType = v;
 }
@@ -406,7 +406,7 @@ void MsEffectSignalMotion(int id, BtlChr *c, int a) {
     }
 }
 
-void func_001E1528(void)
+void MsMessageCueInit(void)
 {
     D_003172F0.messages.drawResult = 0;
     D_003172F0.messages.count = 0;

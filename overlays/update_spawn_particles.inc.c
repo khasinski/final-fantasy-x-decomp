@@ -7,7 +7,7 @@ extern float D_01B00E80[16];
 extern float D_01B00EC0[16];
 extern float eff_sin_t[4096];
 
-extern int func_001ACEA0(void);
+extern int MsRnd(void);
 extern float frnd(void);
 extern void SPAWN_BATCH(EgoReservation *arg);
 extern void RELEASE_PARTICLES(EgoAncBldDirectional **arg);
@@ -38,7 +38,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
 
     st = (EgoAncBldDirectional *)arg->cur;
     if (st->age < 0.5f) {
-        spawn.count = (func_001ACEA0() & 31) + 16;
+        spawn.count = (MsRnd() & 31) + 16;
         spawn.ring = &st->ring;
         SPAWN_BATCH(&spawn);
 
@@ -53,7 +53,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
                 p->anim.frame = 0;
                 p->anim.timer = 0;
                 r = frnd() - 0.99f;
-                rnd = func_001ACEA0();
+                rnd = MsRnd();
                 p->anim.timer = rnd;
                 p->animationIndex = ((rnd & 3) == 0);
                 p->rot = p->anim.timer;

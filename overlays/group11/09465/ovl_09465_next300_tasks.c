@@ -8,7 +8,7 @@ void func_01B00A98(W3Task *t);
 
 void func_01B009A0(W3Task *t)
 {
-    func_001A2B80(g_RcefMainCaster, 193);
+    rcefSetMotion(g_RcefMainCaster, 193);
     rcefTaskSetSeq(t, func_01B009E8);
     rcefTaskWait(t, 90);
 }
@@ -16,7 +16,7 @@ void func_01B009A0(W3Task *t)
 void func_01B009E8(W3Task *t)
 {
     int caster = g_RcefMainCaster;
-    func_001A2B80(caster, 194);
+    rcefSetMotion(caster, 194);
     rcefTaskSetSeq(t, func_01B00A58);
     rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
@@ -25,7 +25,7 @@ void func_01B009E8(W3Task *t)
 void func_01B00A58(W3Task *t)
 {
     D_01B01AEC = 1;
-    func_001A2B68();
+    rcefResetCasterMotion();
     rcefTaskSetSeq(t, func_01B00A98);
 }
 

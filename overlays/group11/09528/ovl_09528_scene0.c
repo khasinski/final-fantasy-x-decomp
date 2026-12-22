@@ -113,7 +113,7 @@ int func_01B00810(Slot80 *p)
 int func_01B009E0(Slot80 *p)
 {
     func_01B01020(D_01B013B8, D_01B005E4);
-    func_0010D720();
+    Sg_PLightDispose();
     g_PppCurrentHeapMgr = &D_01B004B0;
     _pppAllFreePObject(p);
     return 1;
@@ -156,7 +156,7 @@ int func_01B00AE8(Slot80 *p)
 int func_01B00BD8(Slot80 *p)
 {
     func_01B01020(D_01B013E8, D_01B005E4);
-    func_0010D720();
+    Sg_PLightDispose();
     g_PppCurrentHeapMgr = &D_01B004B0;
     _pppAllFreePObject(p);
     return 1;

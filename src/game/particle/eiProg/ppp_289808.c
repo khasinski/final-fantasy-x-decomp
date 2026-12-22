@@ -541,7 +541,7 @@ void func_0028B110(char *base, T6_PrEnt *ctx) {
     w->b6 = 0;
 }
 
-void func_0028B140(void) {
+void KeHaze_Step(void) {
 }
 
 typedef union HazeOffsetWork {

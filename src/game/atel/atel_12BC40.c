@@ -18,14 +18,14 @@ int Native_00a9_Random16(void) {
     return brnd(2) & 0xFFFF;
 }
 
-int func_0012BCB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00a7_WorkerDisable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
     t->flags34.b.b1 = 0;
     return 0;
 }
 
-int func_0012BCF0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00a8_WorkerEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Actor *t = AtelGetBasicWork(AtelPopStackInteger(a, ctx));
 
     t->flags34.b.b1 = 1;

@@ -208,7 +208,7 @@ void Ch_RegMotionEntryCache(void *h)
 {
     Sg_MemSetStr(h, g_ChrPcBattleIdlingLabel, -1);
     Sg_MemSetType(h, 3);
-    func_0011CFE0(h, 6);
+    Sg_MemSetHeapTag(h, 6);
     Cache_Entry(2, 0x903E7, h);
     Cache_Use(2, 0x903E7);
     Cache_Lock(2, 0x903E7);
@@ -265,12 +265,12 @@ void ChN_AddEventMgrp(int a, int b)
 
 void Ch_ReadEventMgrpAsync(int a)
 {
-    Ch_RomReadEventMGRP(AtelEventGetMotionIndex(func_0013A238(), a), a);
+    Ch_RomReadEventMGRP(AtelEventGetMotionIndex(AtelGetNowEventJumpId(), a), a);
 }
 
 int Ch_ReadEventMgrp(int a)
 {
-    return Ch_RomReadEventMGRPsync(AtelEventGetMotionIndex(func_0013A238(), a));
+    return Ch_RomReadEventMGRPsync(AtelEventGetMotionIndex(AtelGetNowEventJumpId(), a));
 }
 
 void Chr_LoadMotionGroup(int v)
@@ -566,7 +566,7 @@ s32 Chr_PlayMotionMarks(Chr *chr, s32 seq, s32 unused, s32 id, s32 idx1, s32 idx
     return 0;
 }
 
-s32 func_00105750(Chr *chr, int v)
+s32 Ch_MotionSetSeqLevel(Chr *chr, int v)
 {
     chr->vm.b2B = v;
     return 0;

@@ -229,13 +229,13 @@ void TOTransTextureMenu(void)
     } else {
         TOTransImageHL(g_TOFonts[type].pixels, 0x3C00, 0x14, 0, 0, g_TOFonts[type].width, g_TOFonts[type].height);
     }
-    if (func_0016C318() != 0) {
+    if (SaMenuGetFtcBuf() != 0) {
         TOTransImageHL(g_TOFonts[3].pixels, 0x3D00, 0x14, 0, 0, g_TOFonts[3].width, g_TOFonts[3].height);
     }
     TOTransImageHL(g_TOTextureImage, 0x3D80, 0x14, 0, 0, 0x80, 0x100);
     TOTransImageHL(g_TOIconTexAdrs, 0x3DC0, 0x14, 0, 0, 0x100, 0x80);
     TOTransImageHL(g_TOStrTexAdrs, 0x3F00, 0x14, 0, 0, 0x200, 0x80);
-    if (func_0020BED0() == 0) {
+    if (TOGetSwapEnvExecFlag() == 0) {
         TOTransImageHL(g_TOMenuTexAdrs, 0x3E00, 0x13, 0, 0, 0x100, 0x100);
         TOTransImageHL(g_TOClutPackAdrs, 0x2EA0, 0, 0, 0, 0x40, 0x40);
     }

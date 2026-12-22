@@ -7,7 +7,7 @@
 #include "ffx/tex_anim.h"
 #include "ffx/globals.h"
 
-int func_001691C8(void) {
+int get_hdd_inst_info_thunk(void) {
     return get_hdd_inst_info();
 }
 
@@ -1785,7 +1785,7 @@ void sa_menu_start(u32 arg0)
     }
 }
 
-int func_0016C318(void) {
+int SaMenuGetFtcBuf(void) {
     return g_SaMenuFtcBuf;
 }
 
@@ -2039,25 +2039,25 @@ int MsGetSaveBattleCount_thunk(void) {
     return MsGetSaveBattleCount();
 }
 
-int func_0016CB38(int id) {
+int KernelPlayerBattles(int id) {
     return MsGetSavePlayerPtr_thunk(id)->battles;
 }
 
-int func_0016CB58(int id) {
+int KernelPlayerKnockouts(int id) {
     return MsGetSavePlayerPtr_thunk(id)->knockouts;
 }
 
-int func_0016CB78(int id) {
+int KernelPlayerKills(int id) {
     return MsGetSavePlayerPtr_thunk(id)->kills;
 }
 
 /* Character-record accessors: MsGetSaveCommand(chr, id) flag tests (ids 0x30xx) and ChrRec1D8 field getters (g_KernelSlotRecords[i]). */
 
-int func_0016CB98(int a) {
+int MsGetSaveItemNum_thunk(int a) {
     return MsGetSaveItemNum(a);
 }
 
-int func_0016CBB8(int i) {
+int MsImportantGet_thunk(int i) {
     return MsImportantGet(i);
 }
 
@@ -2078,10 +2078,10 @@ int AtelGetScenarioFlag_thunk(void) {
 }
 
 int AtelGetSphereMonitor_thunk(void) {
-    return func_0014AF20();
+    return AtelGetSphereMonitor();
 }
 
-int func_0016CCB8(int i) {
+int MsGetMonsterCapture_thunk(int i) {
     return MsGetMonsterCapture(i);
 }
 
@@ -2118,6 +2118,6 @@ int PadButtonBit6(void) {
     return 0;
 }
 
-int func_0016CD88(void) {
+int SaMenuGetCurRecordFlag(void) {
     return g_SaMenuCurRecordFlag;
 }

@@ -61,10 +61,10 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
         func_01B1F268(args);
     }
 
-    bits = func_001ACEA0();
-    *(int *)(obj + 0x720) = (sign - (bits & 2)) * ((func_001ACEA0() & 0x1000) + 0x1800);
+    bits = MsRnd();
+    *(int *)(obj + 0x720) = (sign - (bits & 2)) * ((MsRnd() & 0x1000) + 0x1800);
     {
-        int y = (sign - ((bits >> 1) & 2)) * ((func_001ACEA0() & 0x1000) + 0x1800);
+        int y = (sign - ((bits >> 1) & 2)) * ((MsRnd() & 0x1000) + 0x1800);
         void *resource;
         void *handle = D_01B00640;
 

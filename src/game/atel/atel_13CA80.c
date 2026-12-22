@@ -223,7 +223,7 @@ enum AtelVarKind AtelGetVarType(Actor *s, int i) {
     return AtelGetVarInfoAdrs(s, i) >> ATEL_VAR_KIND_SHIFT;
 }
 
-int func_0013D0B8(Actor *s, int i) {
+int AtelGetVarDescCount_thunk(Actor *s, int i) {
     return AtelGetVarDescCount(s, i);
 }
 
@@ -549,7 +549,7 @@ void Atel_CalcSpline(float *out, ScriptSpline *path, float f) {
     TkMtCalcSpline(out, path->points, path->count, f);
 }
 
-void func_0013D960(float *out, ScriptSpline *path, float f) {
+void Atel_CalcSplineTangent(float *out, ScriptSpline *path, float f) {
     if (f < 0.0f) {
         f = 0.0f;
     }
@@ -559,7 +559,7 @@ void func_0013D960(float *out, ScriptSpline *path, float f) {
     TkMtCalcSplineTangent(out, path->points, path->count, f);
 }
 
-void func_0013D998(float *out, ScriptSpline *path, float f) {
+void Atel_CalcSpline3Tangent(float *out, ScriptSpline *path, float f) {
     if (f < 0.0f) {
         f = 0.0f;
     }
@@ -1764,7 +1764,7 @@ void Atel_ApplyPolarMove(Actor *a, ActorBind *op)
         st = AtelGetPosWorkAdrs(a);
         speed = st->speed;
         if (a->bindingType != ATEL_BIND_GROUP && a->bindingType != ATEL_BIND_DOBJ) {
-            speed *= func_00138C88();
+            speed *= AtelGetPolarMoveSpeedScale();
         } else {
             speed /= 10.0f;
         }
@@ -1859,7 +1859,7 @@ void Atel_WorkerFrame(Actor *a, ActorBind *op)
     }
 }
 
-int func_001406E8(void) {
+int AtelAllowSignalDefault(void) {
     return 1;
 }
 
@@ -1891,7 +1891,7 @@ int Script_OpReqSw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunn
             break;
         case 0x37:
         default:
-            res = func_001425E0(a->id, y, 1, z, x);
+            res = AtelRegistSignalWithoutSameLevel(a->id, y, 1, z, x);
             break;
         }
     } else {
@@ -1937,7 +1937,7 @@ int Script_OpReqEw(u8 op, Actor *a, OpRes1406 *r, ScriptCtx *ctx, int unusedRunn
             break;
         case 0x38:
         default:
-            res = func_001425E0(a->id, y, 2, z, x);
+            res = AtelRegistSignalWithoutSameLevel(a->id, y, 2, z, x);
             break;
         }
     } else {
@@ -1983,7 +1983,7 @@ void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
             break;
         case 0x36:
         default:
-            res = func_001425E0(a->id, y, 0, z, x);
+            res = AtelRegistSignalWithoutSameLevel(a->id, y, 0, z, x);
             break;
         }
     } else {
@@ -2631,7 +2631,7 @@ check_wait:
         int z = AtelPopStackInteger(a, ctx);
         res = AtelGetPartyWorker(y);
         if (x != 0 && res >= 0) {
-            res = func_001425E0(a->id, res, 0, z, x);
+            res = AtelRegistSignalWithoutSameLevel(a->id, res, 0, z, x);
         } else {
             res = 0;
         }
@@ -2653,7 +2653,7 @@ check_wait:
         z = AtelPopStackInteger(a, ctx);
         id = AtelGetPartyWorker(b);
         if (x != 0 && id >= 0) {
-            r = func_001425E0(a->id, id, 1, z, x);
+            r = AtelRegistSignalWithoutSameLevel(a->id, id, 1, z, x);
         } else {
             r = 0;
         }
@@ -2685,7 +2685,7 @@ check_wait:
         z = AtelPopStackInteger(a, ctx);
         id = AtelGetPartyWorker(b);
         if (x != 0 && id >= 0) {
-            r = func_001425E0(a->id, id, 2, z, x);
+            r = AtelRegistSignalWithoutSameLevel(a->id, id, 2, z, x);
         } else {
             r = 0;
         }

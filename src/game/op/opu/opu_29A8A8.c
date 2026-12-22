@@ -178,7 +178,7 @@ void opu_debug_check(void)
 do_reload:
             func_206C380();
             flag = 1;
-            func_0029B808(obj0);
+            opus_ffxfocus_free_thunk(obj0);
             func_2069D88();
             op_oef2_tex_clut_ovl_clear(0xFFFFFFFFU);
             if (hw->h40 & OP_TEST_EXTRA) {
@@ -499,7 +499,7 @@ void opd_camera_change(int a) {
         MsCameraSetRoll(g_OpRuntimeState.cameraHandle, 0.0f);
         MsCameraSetScrDpt(g_OpRuntimeState.cameraHandle, 1024.0f);
         MsBattleSpecialCameraPause(1);
-        func_001CB798(0);
+        MsSetMouseCamera(0);
         if (hw->b6 != 0) {
             Sg_EnableDrawMenu(0);
         } else {
@@ -512,18 +512,18 @@ void opd_camera_change(int a) {
         }
     } else {
         MsCameraFree(g_OpRuntimeCameraHandle);
-        func_001CB798(1);
+        MsSetMouseCamera(1);
         Sg_EnableDrawMenu(1);
         Sg_EnableDrawGui(1);
         MsBattleSpecialCameraPause(0);
     }
 }
 
-void func_0029B7D8(void) {
+void opu_et_release_particles(void) {
     D_0054D5E8[0]->callbacks->pool.releaseParticles(0);
 }
 
-void func_0029B808(OpusPool *unusedPool) {
+void opus_ffxfocus_free_thunk(OpusPool *unusedPool) {
     opus_ffxfocus_free();
 }
 
@@ -596,7 +596,7 @@ extern u8 g_OpOvlEffect;
 int op_irandom_p(int a);
 int MsEffectGetLastMagicNum(void);
 int MsCheckChrDisableMove(int id);
-int func_001730F0(void);
+int yiGetLoadedMapIndex(void);
 int MsBattleGetNum(void);
 float Sg_GetSuimen(void);
 
@@ -652,7 +652,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x4000:
-        if (th->inBattle != 0 && func_001B85B0(sub->characterId) != 0) {
+        if (th->inBattle != 0 && MsCheckChrDisableJump(sub->characterId) != 0) {
             ofs = (s16)pc[1];
             goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
@@ -660,7 +660,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x5000:
-        v = func_001730F0();
+        v = yiGetLoadedMapIndex();
     cmp_u32:
         target = pc[1] + ((u32)pc[2] << 16);
         if (!(th->flags & 0x800)) {
@@ -709,7 +709,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x9000:
-        v = func_001B8630(sub->characterId);
+        v = MsGetChrAdjustPos(sub->characterId);
         if (th->flags & 0x800) {
             if (v == 0) {
                 pc += 2;
@@ -1197,16 +1197,16 @@ u16 *opu_en_on(ScriptThread *th, u16 *pc)
                 MsSetChrVisibleAppear(sub->characterId, on);
             }
         } else {
-            func_00110718(owu_chr_hd[sub->characterId], on);
+            Ch_SetHideEffect(owu_chr_hd[sub->characterId], on);
         }
         pc += 1;
         break;
     case 0x2000:
-        func_00110718(owu_chr_hd[eff->sources[0]], 0);
+        Ch_SetHideEffect(owu_chr_hd[eff->sources[0]], 0);
         pc += 1;
         break;
     case 0x3000:
-        func_00110718(owu_chr_hd[eff->sources[0]], 1);
+        Ch_SetHideEffect(owu_chr_hd[eff->sources[0]], 1);
         pc += 1;
         break;
     case 0x4000:
@@ -1223,7 +1223,7 @@ u16 *opu_en_on(ScriptThread *th, u16 *pc)
             on = (on != 0);
             for (i = 0; i < 0x20; i++) {
                 if (owu_chr_hd[i] != 0) {
-                    func_00110718(owu_chr_hd[i], on);
+                    Ch_SetHideEffect(owu_chr_hd[i], on);
                 }
             }
         }
@@ -1286,7 +1286,7 @@ void opus_camera_limit(OpusPool *pool);
 void MsScreenOffset(float a, float b);
 void MsEffectCameraSet(float *a, float *b, float c, float d);
 void MsEffectCameraReset(void);
-int func_001A6828(int cam);
+int MsCameraIsCurrentID(int cam);
 
 u16 *opu_camera(ScriptThread *arg0, u16 *pc)
 {
@@ -1311,7 +1311,7 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
         MsCameraSetScrDpt(cam, sub->params[0].w + 1024.0f);
         break;
     case 1:
-        func_001CB798(0);
+        MsSetMouseCamera(0);
         MsBattleSpecialCameraPause(1);
         th->pool.camera = MsEffectCameraGet(3, 0, 7);
         MsCameraResetMove(th->pool.camera, 0);
@@ -1319,7 +1319,7 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
         break;
     case 2:
         if (g_OpDebugMode != 0) {
-            func_001CB798(1);
+            MsSetMouseCamera(1);
         }
         if (cam != 0) {
             MsBattleSpecialCameraPause(0);
@@ -1376,7 +1376,7 @@ u16 *opu_camera(ScriptThread *arg0, u16 *pc)
         th->pool.camera = 0;
         break;
     case 12:
-        if (cam != 0 && func_001A6828(cam) != 0) {
+        if (cam != 0 && MsCameraIsCurrentID(cam) != 0) {
             return opusJumpAt(pc, 1);
         }
         break;

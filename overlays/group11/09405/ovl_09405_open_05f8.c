@@ -17,9 +17,9 @@ void func_01B005F8(W3Task *t)
 
     D_01B01D1C = MsGetColorStatus(target);
     D_01B01CD0 = 0;
-    D_01B01D14 = (func_001B4E18(caster) == 0x1041);
+    D_01B01D14 = (MsGetChrModelID(caster) == 0x1041);
     D_01B01D18 = MsGetDamageStatus(D_00313CB0.eff_id, target, 0, 0, 0, 0, 0, 0);
     rcefPlayStream(2, 0);
     rcefTaskSetSeq(t, func_01B006D0);
-    rcefTaskCallSeq(t, func_001A2058);
+    rcefTaskCallSeq(t, rcefTaskWaitCueIdleSeq);
 }

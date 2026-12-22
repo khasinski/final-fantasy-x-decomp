@@ -193,7 +193,7 @@ RcfxSpring *rcfxSpringNew(void);
 void rcfxSpringInit(RcfxSpring *o);
 void rcfxSpringFini(RcfxSpring *o);
 void rcfxSpringSetCnt(RcfxSpring *o, s32 n);
-void func_001A4BD0(RcfxForce *base, R2Obj1A44 *particles);
+void rcfxSpringResetStub(RcfxForce *base, R2Obj1A44 *particles);
 void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles);
 RcfxGravity *rcfxGravityNew(void);
 void rcfxGravityInit(RcfxGravity *o);
@@ -219,11 +219,11 @@ void rcfxWindCalc(RcfxForce *force, R2Obj1A44 *particles);
 
 typedef struct R2Vt2 { u32 id; void *p4; void *p8; void *pC; } R2Vt2; /* DEBT(NAME): guess, object head: id and two code pointers */
 void *rcbgFPm097New(void);
-void rcbgFPm097Proc010(void *p);
+void rcbgFPm097Fini(void *p);
 void *rcbgFPm173New(void);
-void func_0019B4F0(void *p);
+void rcbgFPm173Fini(void *p);
 void *rcbgFPm565New(void);
-void rcbgFPm565Proc010(void *p);
+void rcbgFPm565Fini(void *p);
 typedef struct RcfxNail {
     RcfxForce base;
     s32 count;
@@ -263,7 +263,7 @@ extern int g_GuideSize;
 extern int g_GuidePosX;
 extern int g_GuidePosY;
 void rcbgGuideSetFlag8(struct W3Sub *sub, int a);
-int func_00197C70(struct W3Sub *sub);
+int Guide_HasMeshObject(struct W3Sub *sub);
 
 R2Obj1A44 *rcfxParticleNew(void);
 void rcfxParticleSetCnt(R2Obj1A44 *o, int n);

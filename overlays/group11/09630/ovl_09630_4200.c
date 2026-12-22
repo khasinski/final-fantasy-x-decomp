@@ -70,7 +70,7 @@ void func_01B04380(void) {
     Sg_SetFocus(0, 0x50000);
     Sg_SetFocus(1, 0x50000);
 
-    if (func_001ACEA0() & 1) {
+    if (MsRnd() & 1) {
         float ang1;
         float ang2;
         MMI_COPY_VEC_A3(sp10, s1->poses[0].rotation.f);

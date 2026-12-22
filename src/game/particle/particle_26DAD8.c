@@ -521,7 +521,7 @@ void pppRandDownInt(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
     }
 }
 
-float func_0026EA78(float a, float b) {
+float pppRandFV_ScaleDelta(float a, float b) {
     return a * b - a;
 }
 
@@ -552,13 +552,13 @@ void pppRandFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
         } else {
             dst = g_KeLensDummy.vector;
         }
-        dst[0] += func_0026EA78(k->delta[0], *v);
-        dst[1] += func_0026EA78(k->delta[1], *v);
-        dst[2] += func_0026EA78(k->delta[2], *v);
+        dst[0] += pppRandFV_ScaleDelta(k->delta[0], *v);
+        dst[1] += pppRandFV_ScaleDelta(k->delta[1], *v);
+        dst[2] += pppRandFV_ScaleDelta(k->delta[2], *v);
     }
 }
 
-float func_0026EBB8(float a, float b) {
+float pppRandUpFV_ScaleDelta(float a, float b) {
     return a * b;
 }
 
@@ -587,13 +587,13 @@ void pppRandUpFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
         } else {
             dst = g_KeLensDummy.vector;
         }
-        dst[0] += func_0026EBB8(k->delta[0], *v);
-        dst[1] += func_0026EBB8(k->delta[1], *v);
-        dst[2] += func_0026EBB8(k->delta[2], *v);
+        dst[0] += pppRandUpFV_ScaleDelta(k->delta[0], *v);
+        dst[1] += pppRandUpFV_ScaleDelta(k->delta[1], *v);
+        dst[2] += pppRandUpFV_ScaleDelta(k->delta[2], *v);
     }
 }
 
-float func_0026ED00(float a, float b) {
+float pppRandDownFV_ScaleDelta(float a, float b) {
     return a * b;
 }
 
@@ -623,13 +623,13 @@ void pppRandDownFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
         } else {
             dst = g_KeLensDummy.vector;
         }
-        dst[0] += func_0026ED00(k->delta[0], *v);
-        dst[1] += func_0026ED00(k->delta[1], *v);
-        dst[2] += func_0026ED00(k->delta[2], *v);
+        dst[0] += pppRandDownFV_ScaleDelta(k->delta[0], *v);
+        dst[1] += pppRandDownFV_ScaleDelta(k->delta[1], *v);
+        dst[2] += pppRandDownFV_ScaleDelta(k->delta[2], *v);
     }
 }
 
-int func_0026EE48(int a, float s) {
+int pppRandIV_ScaleDelta(int a, float s) {
     return a * s - a;
 }
 
@@ -654,13 +654,13 @@ void pppRandIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
         } else {
             dst = g_KeLensDummy.signedVector;
         }
-        dst[0] += func_0026EE48(k->delta[0], *v);
-        dst[1] += func_0026EE48(k->delta[1], *v);
-        dst[2] += func_0026EE48(k->delta[2], *v);
+        dst[0] += pppRandIV_ScaleDelta(k->delta[0], *v);
+        dst[1] += pppRandIV_ScaleDelta(k->delta[1], *v);
+        dst[2] += pppRandIV_ScaleDelta(k->delta[2], *v);
     }
 }
 
-int func_0026EF88(int a, float s) {
+int pppRandUpIV_ScaleDelta(int a, float s) {
     return a * s;
 }
 
@@ -683,13 +683,13 @@ void pppRandUpIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
         } else {
             dst = g_KeLensDummy.signedVector;
         }
-        dst[0] += func_0026EF88(k->delta[0], *v);
-        dst[1] += func_0026EF88(k->delta[1], *v);
-        dst[2] += func_0026EF88(k->delta[2], *v);
+        dst[0] += pppRandUpIV_ScaleDelta(k->delta[0], *v);
+        dst[1] += pppRandUpIV_ScaleDelta(k->delta[1], *v);
+        dst[2] += pppRandUpIV_ScaleDelta(k->delta[2], *v);
     }
 }
 
-int func_0026F0D0(int a, float s) {
+int pppRandDownIV_ScaleDelta(int a, float s) {
     return a * s;
 }
 
@@ -713,8 +713,8 @@ void pppRandDownIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
         } else {
             dst = g_KeLensDummy.signedVector;
         }
-        dst[0] += func_0026F0D0(k->delta[0], *v);
-        dst[1] += func_0026F0D0(k->delta[1], *v);
-        dst[2] += func_0026F0D0(k->delta[2], *v);
+        dst[0] += pppRandDownIV_ScaleDelta(k->delta[0], *v);
+        dst[1] += pppRandDownIV_ScaleDelta(k->delta[1], *v);
+        dst[2] += pppRandDownIV_ScaleDelta(k->delta[2], *v);
     }
 }

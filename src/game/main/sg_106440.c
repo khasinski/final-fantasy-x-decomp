@@ -15,12 +15,12 @@ s32 *Sg_LightGetNormalMatrixPtr(void)
     return &g_SgLightDirMatrix;
 }
 
-s32 *func_00106460(void)
+s32 *Sg_GetLightColorMatrix(void)
 {
     return &g_SgLightColorMatrix;
 }
 
-s32 *func_00106470(void)
+s32 *Sg_GetLightDirMatrix(void)
 {
     return &g_SgLightDirMatrix;
 }

@@ -13,11 +13,11 @@ int Native_8016_MapPartSetTexPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018D870(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8017_MapPartGetTexPosX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartGet24(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D898(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8018_MapPartGetTexPosY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartGet28(AtelPopStackInteger(a, ctx));
 }
 
@@ -90,8 +90,8 @@ int Native_8023_BgSetScrOffset(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018DB70(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return func_0019C5C0();
+float Native_8024_BgGetScrOffsetX(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    return Yn_PreBgGetScrOffsetX();
 }
 
 float Native_8025_BgGetScrOffsetY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

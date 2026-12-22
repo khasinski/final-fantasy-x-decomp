@@ -105,7 +105,7 @@ void func_01B01610(TargetMotion_09492 *motion)
                 }
             }
         } else if (motion->next == 0) {
-            int r = func_001ACEA0() & 1;
+            int r = MsRnd() & 1;
             if (r == 0) {
                 motion->side = 1;
             } else {
@@ -113,7 +113,7 @@ void func_01B01610(TargetMotion_09492 *motion)
             }
         }
     } else if (motion->next == 0) {
-        if ((func_001ACEA0() & 1) == 0) {
+        if ((MsRnd() & 1) == 0) {
             motion->side = 1;
         } else {
             motion->side = 0;

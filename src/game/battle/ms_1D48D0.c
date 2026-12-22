@@ -446,7 +446,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (MsGetChrStatZombie(i) == 1) sum++;
                 break;
             case 8:
-                sum += func_001B6620(i); cnt++;
+                sum += MsGetChrStatWeak(i); cnt++;
                 break;
             case 21:
                 if (c->participation.bytes.active != 0) sum++;

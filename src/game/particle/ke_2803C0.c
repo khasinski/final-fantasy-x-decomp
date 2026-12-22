@@ -88,7 +88,7 @@ struct KeThBP {
     KeThVtx v[1];               /* 0x40 */
 };
 
-void func_002803C0(KeThVtx *vertex, int flags) {
+void KeThVtx_DetachChildren(KeThVtx *vertex, int flags) {
     KeThBP *n;
 
     flags |= 8;
@@ -1306,7 +1306,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
     head = o->headIdx;
     v = base + head;
     for (i = adv; i > 0; i--) {
-        func_002803C0(v, s0);
+        KeThVtx_DetachChildren(v, s0);
         if (++head == size) {
             head = 0;
             v = base;
@@ -1366,7 +1366,7 @@ void KeThBP_Update(KeThBPUpdateArg *a)
                     } else {
                         v++;
                     }
-                    func_002803C0(v, fl & 0x20);
+                    KeThVtx_DetachChildren(v, fl & 0x20);
                 }
                 if (fl & 0x80) {
                     fl |= 0x20;
@@ -1557,11 +1557,11 @@ void KeThBP_Quit(KeThBP *o)
     int i;
 
     for (i = o->activeHead; i > 0; i--, p++) {
-        func_002803C0(p, f);
+        KeThVtx_DetachChildren(p, f);
     }
     p = &o->v[o->headIdx];
     for (i = o->activeTail; i > 0; i--, p++) {
-        func_002803C0(p, f);
+        KeThVtx_DetachChildren(p, f);
     }
     if (o->link.pprev != 0) {
         if (o->link.next != 0) {
@@ -1732,7 +1732,7 @@ void KeThCp_Draw(KeThCp *cp, void *a1, void *a2, void *a3, u8 **pbuf, u64 a5, u6
     }
 }
 
-void func_00282478(Pair *p) {
+void KeThCp_Init(Pair *p) {
     p->ptr = 0;
     p->flag = 0;
 }
@@ -2757,7 +2757,7 @@ void pppKeThCon(ScriptWork *base, T6_PrEnt *ctx)
     V6Wk *w = SLOT_WORK(V6Wk, base, ctx, 0);
     V6Sub *s = &w->s;
 
-    func_00282478(&w->p);
+    KeThCp_Init(&w->p);
     w->d70 = 0;
     w->d78 = 0;
     w->d80 = 0;
@@ -2768,7 +2768,7 @@ void pppKeThCon(ScriptWork *base, T6_PrEnt *ctx)
     s->w2C = 0;
 }
 
-void func_00283B60(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeThCon2(ScriptWork *base, T6_PrEnt *ctx)
 {
     V6Wk *w = SLOT_WORK(V6Wk, base, ctx, 0);
     V6Sub *s = &w->s;
@@ -2783,7 +2783,7 @@ void func_00283B60(ScriptWork *base, T6_PrEnt *ctx)
     s->w2C = 0;
 }
 
-void func_00283B98(void) {
+void pppKeThDes(void) {
 }
 
 typedef struct Ke3BA0Key {
@@ -2827,7 +2827,7 @@ void pppKeThPathCon(ScriptWork *base, T6_PrEnt *ctx) {
     w->wC = 0;
 }
 
-void func_00283C70(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeThPathLeaveRadiusCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     WkfCw1C *w = SLOT_WORK(WkfCw1C, base, ctx, 0);
 

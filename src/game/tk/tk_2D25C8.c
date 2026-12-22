@@ -66,7 +66,7 @@ W10PadEnt *Pad_GetFrame(s32 a, s32 b, s32 c) {
     return &p->ring[(p->head + c) & 3];
 }
 
-void func_002D2768(s32 a, s32 b, s32 v) {
+void TkSetControlerPadActuatorMode(s32 a, s32 b, s32 v) {
     W10Pad *p = &g_TkControlerPads[a][b];
 
     p->active = v;

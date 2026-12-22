@@ -6,7 +6,7 @@
 #include "ffx/assert_funcs.h"
 #include "ffx/movie_work.h"
 
-int func_00171CE8(void) {
+int dvd_cd_sizetbl_file_lang3(void) {
     return 15;
 }
 
@@ -38,11 +38,11 @@ int dvd_cd_fat_data_size_lang3(void) {
     return 2;
 }
 
-int func_00171D28(void) {
+int dvd_cd_modulesize_file_lang3(void) {
     return 16;
 }
 
-int func_00171D30(void) {
+int dvd_cd_sizetbl_file_lang4(void) {
     return 15;
 }
 
@@ -74,11 +74,11 @@ int dvd_cd_fat_data_size_lang4(void) {
     return 2;
 }
 
-int func_00171D70(void) {
+int dvd_cd_modulesize_file_lang4(void) {
     return 16;
 }
 
-int func_00171D78(void) {
+int dvd_cd_sizetbl_file_lang0(void) {
     return 15;
 }
 
@@ -110,11 +110,11 @@ int dvd_cd_fat_data_size_lang0(void) {
     return 2;
 }
 
-int func_00171DB8(void) {
+int dvd_cd_modulesize_file_lang0(void) {
     return 16;
 }
 
-int func_00171DC0(void) {
+int dvd_cd_sizetbl_file_lang6(void) {
     return 15;
 }
 
@@ -146,11 +146,11 @@ int dvd_cd_fat_data_size_lang6(void) {
     return 2;
 }
 
-int func_00171E00(void) {
+int dvd_cd_modulesize_file_lang6(void) {
     return 16;
 }
 
-int func_00171E08(void) {
+int dvd_cd_sizetbl_file_english(void) {
     return 15;
 }
 
@@ -182,11 +182,11 @@ int dvd_cd_fat_data_size_english(void) {
     return 2;
 }
 
-int func_00171E48(void) {
+int dvd_cd_modulesize_file_english(void) {
     return 16;
 }
 
-int func_00171E50(void) {
+int dvd_cd_sizetbl_file_lang2(void) {
     return 15;
 }
 
@@ -218,11 +218,11 @@ int dvd_cd_fat_data_size_lang2(void) {
     return 2;
 }
 
-int func_00171E90(void) {
+int dvd_cd_modulesize_file_lang2(void) {
     return 16;
 }
 
-int func_00171E98(void) {
+int dvd_cd_sizetbl_file_lang5(void) {
     return 15;
 }
 
@@ -254,7 +254,7 @@ int dvd_cd_fat_data_size_lang5(void) {
     return 2;
 }
 
-int func_00171ED8(void) {
+int dvd_cd_modulesize_file_lang5(void) {
     return 16;
 }
 

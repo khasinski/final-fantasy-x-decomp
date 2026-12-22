@@ -52,82 +52,82 @@ int KernelSaveCommand_30b7(int chr) {
     return MsGetSaveCommand(chr, 0x30B7);
 }
 
-int func_0016E1F8(int chr) {
+int KernelSaveCommand_30b8(int chr) {
     return MsGetSaveCommand(chr, 0x30B8);
 }
 
-int func_0016E218(int chr) {
+int KernelSaveCommand_30b9(int chr) {
     return MsGetSaveCommand(chr, 0x30B9);
 }
 
-int func_0016E238(int chr) {
+int KernelSaveCommand_30ba(int chr) {
     return MsGetSaveCommand(chr, 0x30BA);
 }
 
-int func_0016E258(int chr) {
+int KernelSaveCommand_30bb(int chr) {
     return MsGetSaveCommand(chr, 0x30BB);
 }
 
-int func_0016E278(int chr) {
+int KernelSaveCommand_30bc(int chr) {
     return MsGetSaveCommand(chr, 0x30BC);
 }
 
-int func_0016E298(int chr) {
+int KernelSaveCommand_30bd(int chr) {
     return MsGetSaveCommand(chr, 0x30BD);
 }
 
-int func_0016E2B8(int chr) {
+int KernelSaveCommand_30be(int chr) {
     return MsGetSaveCommand(chr, 0x30BE);
 }
 
-int func_0016E2D8(int chr) {
+int KernelSaveCommand_30bf(int chr) {
     return MsGetSaveCommand(chr, 0x30BF);
 }
 
-int func_0016E2F8(int chr) {
+int KernelSaveCommand_30c0(int chr) {
     return MsGetSaveCommand(chr, 0x30C0);
 }
 
-int func_0016E318(int chr) {
+int KernelSaveCommand_30c1(int chr) {
     return MsGetSaveCommand(chr, 0x30C1);
 }
 
-int func_0016E338(int chr) {
+int KernelSaveCommand_30c2(int chr) {
     return MsGetSaveCommand(chr, 0x30C2);
 }
 
-int func_0016E358(int chr) {
+int KernelSaveCommand_30c3(int chr) {
     return MsGetSaveCommand(chr, 0x30C3);
 }
 
-int func_0016E378(int chr) {
+int KernelSaveCommand_30c4(int chr) {
     return MsGetSaveCommand(chr, 0x30C4);
 }
 
-int func_0016E398(int chr) {
+int KernelSaveCommand_30c5(int chr) {
     return MsGetSaveCommand(chr, 0x30C5);
 }
 
-int func_0016E3B8(int chr) {
+int KernelSaveCommand_30c6(int chr) {
     return MsGetSaveCommand(chr, 0x30C6);
 }
 
-int func_0016E3D8(int chr) {
+int KernelSaveCommand_30c7(int chr) {
     return MsGetSaveCommand(chr, 0x30C7);
 }
 
-int func_0016E3F8(int chr) {
+int KernelSaveCommand_30c8(int chr) {
     return MsGetSaveCommand(chr, 0x30C8);
 }
 
-int func_0016E418(int chr) {
+int KernelSaveCommand_30c9(int chr) {
     return MsGetSaveCommand(chr, 0x30C9);
 }
 
-int func_0016E438(int chr) {
+int KernelSaveCommand_30ca(int chr) {
     return MsGetSaveCommand(chr, 0x30CA);
 }
 
-int func_0016E458(int chr) {
+int KernelSaveCommand_30cb(int chr) {
     return MsGetSaveCommand(chr, 0x30CB);
 }

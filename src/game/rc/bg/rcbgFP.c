@@ -212,8 +212,8 @@ void *rcbgFPm097New(void) {
     return p;
 }
 
-void func_0019ACF8(void *p) {
-    rcbgFPm097Proc010(p);
+void rcbgFPm097Delete(void *p) {
+    rcbgFPm097Fini(p);
     _rcFree(p);
 }
 
@@ -221,11 +221,11 @@ void rcbgFPm097Init(R2Vt2 *o) {
     func_002EF0D0(o, 0, 0x40);
     o->id = 0x20008;
     o->p4 = (u8 *)rcbgFPm097New + 0x40; /* DEBT(CAST) */
-    o->p8 = (u8 *)rcbgFPm097Proc010 + 8; /* DEBT(CAST) */
+    o->p8 = (u8 *)rcbgFPm097Fini + 8; /* DEBT(CAST) */
     o->pC = 0;
 }
 
-void rcbgFPm097Proc010(void *p)
+void rcbgFPm097Fini(void *p)
 {
 }
 
@@ -440,8 +440,8 @@ void *rcbgFPm173New(void) {
     return p;
 }
 
-void func_0019B3F8(void *p) {
-    func_0019B4F0(p);
+void rcbgFPm173Delete(void *p) {
+    rcbgFPm173Fini(p);
     _rcFree(p);
 }
 
@@ -461,11 +461,11 @@ void rcbgFPm173Init(R2Vt2 *o) {
     func_002EF0D0(o, 0, 0x28);
     o->id = 0x20008;
     o->p4 = (u8 *)rcbgFPm173New + 0x40; /* DEBT(CAST) */
-    o->p8 = (u8 *)func_0019B4F0 + 8; /* DEBT(CAST) */
+    o->p8 = (u8 *)rcbgFPm173Fini + 8; /* DEBT(CAST) */
     o->pC = 0;
 }
 
-void func_0019B4F0(void *p)
+void rcbgFPm173Fini(void *p)
 {
 }
 
@@ -583,8 +583,8 @@ void *rcbgFPm565New(void) {
     return p;
 }
 
-void func_0019B8C8(void *p) {
-    rcbgFPm565Proc010(p);
+void rcbgFPm565Delete(void *p) {
+    rcbgFPm565Fini(p);
     _rcFree(p);
 }
 
@@ -592,11 +592,11 @@ void rcbgFPm565Init(R2Vt2 *o) {
     func_002EF0D0(o, 0, 0x10);
     o->id = 0x20008;
     o->p4 = (u8 *)rcbgFPm565New + 0x40; /* DEBT(CAST) */
-    o->p8 = (u8 *)rcbgFPm565Proc010 + 8; /* DEBT(CAST) */
+    o->p8 = (u8 *)rcbgFPm565Fini + 8; /* DEBT(CAST) */
     o->pC = 0;
 }
 
-void rcbgFPm565Proc010(void *p)
+void rcbgFPm565Fini(void *p)
 {
 }
 

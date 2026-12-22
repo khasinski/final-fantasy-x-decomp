@@ -42,7 +42,7 @@ void func_01B0AAE0(EgoIter *arg)
     EgoVisitNode(&a2);
 
     if (st->age < 0.4f) {
-        spawn.count = ((s32)func_001ACEA0() >> 2 & 3) + 2;
+        spawn.count = ((s32)MsRnd() >> 2 & 3) + 2;
         spawn.ring = &st->ring;
         func_01B0A928(&spawn);
 
@@ -57,7 +57,7 @@ void func_01B0AAE0(EgoIter *arg)
                 p->anim.frame = 0;
                 p->anim.timer = 0;
                 r = frnd() - 0.99f;
-                rnd = func_001ACEA0();
+                rnd = MsRnd();
                 p->anim.timer = rnd;
                 p->animationIndex = ((rnd & 3) == 0);
                 if (p->animationIndex != 0) {

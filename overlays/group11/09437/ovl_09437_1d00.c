@@ -17,7 +17,7 @@ void func_01B01D00(void)
         r = 0;
     }
     if (r == 1 && *(s32 *)(s0 + 0x1F30) == 1) {
-        func_00110718(func_01B03948(-1, 0), 0);
+        Ch_SetHideEffect(func_01B03948(-1, 0), 0);
         func_0029A860();
         MsEffectTerminate(D_01B0A500);
     }

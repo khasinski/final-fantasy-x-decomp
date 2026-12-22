@@ -28,7 +28,7 @@ void Sg_ToggleEnableTkAnti(void)
     g_SgTkAntiEnable = ((u8)g_SgTkAntiEnable + 1) & 1;
 }
 
-s8 func_0011FD00(s32 v)
+s8 Sg_SetTkAntiEnable(s32 v)
 {
     s8 old = g_SgTkAntiEnable;
 
@@ -109,7 +109,7 @@ void Sg_SjisToEucStr(s32 a0, s32 a1)
     *d = 0;
 }
 
-void func_0011FEC8(s32 a, s32 b)
+void Sg_SjisToEucStr_thunk(s32 a, s32 b)
 {
     Sg_SjisToEucStr(a, b);
 }
@@ -145,12 +145,12 @@ void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
     }
     s_ra = (int)Sg_GetFuncName((int)ra);
     func_002F0008(buf1, g_SgAssertConsoleFmt, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
-    func_0011FEC8((s32)buf1, (s32)buf2);
+    Sg_SjisToEucStr_thunk((s32)buf1, (s32)buf2);
     if (flag != 0) {
         Ch_FunctionHistoryDump();
         ((int (*)(int))Sg_MemDump)(0);
         func_002F0008(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
-        func_0011FEC8((s32)buf1, (s32)buf2);
+        Sg_SjisToEucStr_thunk((s32)buf1, (s32)buf2);
         func_002F0008(buf1, g_SgAssertTitleFmt, s_ra, msg);
         yiAssert(flag == 2, buf1, buf2);
     }

@@ -193,7 +193,7 @@ int TkSetLegendAbility(int id, int sel)
 
 void *TOMenuGetAbilitymapWorkAdrs_thunk(void) { return (void *)TOMenuGetAbilitymapWorkAdrs(); }
 
-int func_00228200(void) { return func_00220828(); }
+int TOMenuGetAbilitymapWorkSize_thunk(void) { return TOMenuGetAbilitymapWorkSize(); }
 
 void *TkMn2GetExcelData(int id, ExcelTable *table) {
     u8 *text;

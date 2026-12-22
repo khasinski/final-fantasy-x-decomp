@@ -201,7 +201,7 @@ int SqsDataSendingCompleted(int a)
     return r;
 }
 
-void (*func_002518B0(void (*a0)(int), int a1))(int)
+void (*SqsSetStandbyEndFunc(void (*a0)(int), int a1))(int)
 {
     void (*old)(int) = g_SqsStandbyEndFunc;
 
@@ -252,12 +252,12 @@ int SqsReportIopSoundStatus(int i)
     return D_0069BF80[i];
 }
 
-int func_00251A38(void)
+int SqsGetBattleWaveSendFlags(void)
 {
     return g_SqsBattleWaveSendFlags;
 }
 
-int func_00251A48(void)
+int SqsGetBattleWaveSendBlockedFlags(void)
 {
     return g_SqsBattleWaveSendBlockedFlags;
 }
@@ -267,12 +267,12 @@ void SqsAllVoiceTerminate(void)
     SqsIopCommandAppend(0x0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251A80(int a)
+void SqsSetCdSpindleCtrl(int a)
 {
     SqsIopCommandAppend(0x1, a & 1, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251AA8(int a)
+void SqsSetSpdifCopyProhibit(int a)
 {
     SqsIopCommandAppend(0x2, a, 0, 0, 0, 0, 0, 0);
 }
@@ -285,27 +285,27 @@ void SqsSetPlayMode(int a)
     SqsIopCommandAppend(3, v, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251B08(int a)
+void SqsSpuMemorySortSwitch(int a)
 {
     SqsIopCommandAppend(0x5, a, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251B30(int a)
+void SqsSetSeAllTrackAlloc(int a)
 {
     SqsIopCommandAppend(0x6, a, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251B58(int a)
+void SqsSetReverbEnable(int a)
 {
     SqsIopCommandAppend(0x7, a, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251B80(int a)
+void SqsSetMusicKeyScaleSwitch(int a)
 {
     SqsIopCommandAppend(0x8, a, 0, 0, 0, 0, 0, 0);
 }
 
-void func_00251BA8(int a, int b)
+void SqsSoundMuteSet(int a, int b)
 {
     SqsIopCommandAppend(0x9, a, b, 0, 0, 0, 0, 0);
 }
@@ -324,7 +324,7 @@ void SqsSetReverb(int a, int b, int c, int d, int e)
     SqsIopCommandSend();
 }
 
-void func_00251C60(int a, int b)
+void SqsSetReverbDepth(int a, int b)
 {
     if (b > 0) {
         /* DEBT(ORDER): separate steps keep gcc from folding this to (b << 8) | 0xFF */
@@ -342,13 +342,13 @@ void SqsSetReverbPlaySwitch(int a)
     SqsIopCommandAppend(0xC, a, 0, 0, 0, 0, 0, 0);
 }
 
-int func_00251CC8(int a)
+int SqsWaveFree(int a)
 {
     SqsIopCommandAppend(0xD, a, 0, 0, 0, 0, 0, 0);
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00251D10(int a)
+int SqsWaveSlotFreeAll(int a)
 {
     SqsIopCommandAppend(0xE, a, 0, 0, 0, 0, 0, 0);
     return *g_SqsRpcRecvBuf;
@@ -363,7 +363,7 @@ int SqsWaveSlotLoad(int a, int b)
     return *g_SqsRpcRecvBuf;
 }
 
-void func_00251DC8(void)
+void SqsWaveQueueLoad(void)
 {
     SqsReportStandby();
     SqsIopCommandAppend(0x10, 0, 0, 0, 0, 0, 0, 0);
@@ -598,7 +598,7 @@ void SqsSeBlockDataSend(SqsSeBlockHeader *data)
     }
 }
 
-int func_00252650(int a)
+int SqsSeBlockDataRead(int a)
 {
     *g_SqsRpcSendBuf = a;
     Sqs_CallRpc(0xB, 1);
@@ -840,7 +840,7 @@ void SqsAdpcmArrange(u8 *src, s16 *dst)
     } while (dst < start + 0x3200);
 }
 
-void func_00252EF0(int a, int b) {
+void SqsStraightStreamingDigitalFramePack(int a, int b) {
     g_SqsRpcSendBuf[0] = a;
     g_SqsRpcSendBuf[1] = b;
     Sqs_CallRpc(0x11, 0);
@@ -859,7 +859,7 @@ void SqsStraightStreamingStop(void)
     g_SqsStraightStreamActive = 0;
 }
 
-void func_00252F80(void)
+void SqsStraightStreamingStopKeepPos(void)
 {
     SqsIopCommandAppend(0x33, 1, 0, 0, 0, 0, 0, 0);
 }
@@ -1038,7 +1038,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
     }
     SqsSifDmaState(0, 1);
     if (a1 != 0) {
-        func_00252EF0(mode, a3);
+        SqsStraightStreamingDigitalFramePack(mode, a3);
     }
     if (a0 != 0) {
         if (g_SqsDebugFlags & 2) {
@@ -1167,17 +1167,17 @@ int SqsSetProjectBase(const char *a)
     return *g_SqsRpcRecvBuf;
 }
 
-int *func_00253900(void)
+int *SqsGetIopBuildDate(void)
 {
     Sqs_CallRpc(3, 1);
     return g_SqsRpcRecvBuf;
 }
 
-void func_00253928(char *buf) {
+void SqsGetBuildDate(char *buf) {
     func_002F0008(buf, g_SqsBuildDateFmt, g_SqsBuildDateStr);
 }
 
-void func_00253940(int bit, int set)
+void SqsSetDebugFlag(int bit, int set)
 {
     if (set) {
         g_SqsDebugFlags |= 1 << bit;
@@ -1201,7 +1201,7 @@ int SqsSpuCaptureRead(int *out)
     return *out;
 }
 
-int func_00253A60(int a)
+int SqsWaveGetSpuAddr(int a)
 {
     *g_SqsRpcSendBuf = a;
     Sqs_CallRpc(0x19, 1);
@@ -1238,13 +1238,13 @@ int SqsSpuVoiceSetParam(int a, int b, int c, int d, int e, int f, int g, int h, 
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00253B58(void)
+int SqsSpuVoiceKeyOffAll(void)
 {
     Sqs_CallRpc(0x1C, 1);
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00253B88(int a, int b)
+int SqsSpuVoiceSetDryWet(int a, int b)
 {
     g_SqsRpcSendBuf[0] = a;
     g_SqsRpcSendBuf[1] = b;
@@ -1252,20 +1252,20 @@ int func_00253B88(int a, int b)
     return *g_SqsRpcRecvBuf;
 }
 
-int *func_00253BC8(int a)
+int *SqsGetSeTrackCmdCounts(int a)
 {
     *g_SqsRpcSendBuf = a;
     Sqs_CallRpc(0x1F, 1);
     return g_SqsRpcRecvBuf;
 }
 
-int func_00253C00(void)
+int SqsClearSeTrackCmdCounts(void)
 {
     Sqs_CallRpc(0x20, 1);
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00253C30(void)
+int SqsSeTrackElapsedTime(void)
 {
     Sqs_CallRpc(0x21, 1);
     return *g_SqsRpcRecvBuf;
@@ -1308,34 +1308,34 @@ int SqsIopSoundInfoRequest(int a)
     return *g_SqsRpcRecvBuf;
 }
 
-int *func_00253DB0(void)
+int *SqsGetSpuMemoryMap(void)
 {
     Sqs_CallRpc(0x16, 1);
     return g_SqsRpcRecvBuf;
 }
 
-int *func_00253DD8(void)
+int *SqsGetIopMemoryMap(void)
 {
     Sqs_CallRpc(0x17, 1);
     return g_SqsRpcRecvBuf;
 }
 
-void func_00253E00(void)
+void SqsPrintSeSeparateInfo(void)
 {
     Sqs_CallRpc(0x23, 0);
 }
 
-void func_00253E10(void)
+void SqsPrintWaveInfo(void)
 {
     Sqs_CallRpc(0x24, 0);
 }
 
-void func_00253E20(void)
+void SqsPrintMusicInfo(void)
 {
     Sqs_CallRpc(0x25, 0);
 }
 
-void func_00253E30(void)
+void SqsPrintSePlayInfo(void)
 {
     Sqs_CallRpc(0x26, 0);
 }

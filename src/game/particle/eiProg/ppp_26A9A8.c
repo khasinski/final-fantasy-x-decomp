@@ -8,7 +8,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/particle_light.h"
 
-void func_0026A9A8(int a0)
+void pppSetUpdatePaused(int a0)
 {
     g_pppUpdatePaused = a0;
 }

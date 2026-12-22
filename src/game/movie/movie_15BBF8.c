@@ -328,7 +328,7 @@ void GsPackTag(u64 *p, u32 a, u32 b, u32 c)
     *p = ((u64)a << 32) | ((u64)b << 28) | c;
 }
 
-void func_0015C588(int *p, int v) {
+void GsSetDmaCntTag(int *p, int v) {
     p[0] = v | 0x10000000;
     p[1] = 0;
     p[2] = 0;

@@ -126,7 +126,7 @@ again:
         if (obj->slots[i].state != 0x2000)
             break;
         side = i & 1;
-        rnd = func_001ACEA0();
+        rnd = MsRnd();
         if (obj->flag28 != 0 && obj->remaining < 21) {
             strength = 1.5f;
             target = obj->targets->count / 2;
@@ -155,7 +155,7 @@ again:
             obj->state = 10000;
             goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
-        obj->wait = func_001ACEA0() % 6 + 2;
+        obj->wait = MsRnd() % 6 + 2;
         break;
     case 10000: {
         register u8 *cursor __asm__("$4"); /* DEBT(REG): pin to match ee-gcc register allocation */

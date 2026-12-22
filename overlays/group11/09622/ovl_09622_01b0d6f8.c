@@ -1,7 +1,7 @@
 #include "../../particle_node_init.h"
 
 extern EgoClass g_vtable_d6f8; /* EgoThCst */
-extern void func_00282478(void *);
+extern void KeThCp_Init(void *);
 
 void ovl_09622_d6f8(ParticleNodeInit *args)
 {
@@ -56,7 +56,7 @@ void ovl_09622_d6f8(ParticleNodeInit *args)
                 }
             }
         }
-        func_00282478(d30);
+        KeThCp_Init(d30);
         __asm__(""); /* DEBT(ORDER): keep the normal call and shared epilogue. */
     }
 }

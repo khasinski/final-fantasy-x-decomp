@@ -1,5 +1,5 @@
 /* tu_258 0x232c88-0x234910: low; ~Tk (config/tu_map.tsv) */
-#define func_00225E70 _hdr_func_00225E70
+#define TkMn2TransFaceTex _hdr_TkMn2TransFaceTex
 #include "common.h"
 #include "ffx/menu_aeon.h"
 #include "ffx/menu_tk_ui_ext.h"
@@ -7,7 +7,7 @@
 #include "ffx/menu_tk_ext.h"
 #include "ffx/particle_tables.h"
 #include "ffx/tk_sprite.h"
-#undef func_00225E70
+#undef TkMn2TransFaceTex
 
 extern U4Id4 g_TkMenuNameEntryNoCharInfoJp;
 extern U4Id4 g_TkMenuNameEntryNoCharInfoIntl;
@@ -54,15 +54,15 @@ Pt16 *MenuNameEntry_CursorTable(void)
 
 void MenuNameEntry_LoadLayout(void)
 {
-    TkMn2GetCommonPlate(&g_TkMenuNameEntryTargetPlate, g_TkMenuNameEntrySeqRectFchplt, g_TkMenuNameEntrySeqColFchplt, g_TkMenuNameEntrySeqColFchplt, 0xDA, 0xDB);
+    TkMn2GetCommonPlate(&g_TkMenuNameEntrySidePlate, g_TkMenuNameEntrySeqRectFchplt, g_TkMenuNameEntrySeqColFchplt, g_TkMenuNameEntrySeqColFchplt, 0xDA, 0xDB);
     TkMn2GetCommonPlate(&g_TkMenuNameEntryFramePlate, g_TkMenuNameEntrySeqRectNmfwnd, g_TkMenuNameEntrySeqColNmfwnd0, g_TkMenuNameEntrySeqColNmfwnd1, 0, 0);
     TkMn2GetCommonPlate(&g_TkMenuNameEntryKeyUsePlate, g_TkMenuNameEntrySeqRectNmnplt, g_TkMenuNameEntrySeqColNmnplt, g_TkMenuNameEntrySeqColNmnplt, 0, 0);
-    g_TkMenuNameEntryTargetNameStepY = V5_TkMn2SeqGetNum_int(g_TkMenuNameEntrySeqNumFchplt);
+    g_TkMenuNameEntrySideNameStepY = V5_TkMn2SeqGetNum_int(g_TkMenuNameEntrySeqNumFchplt);
     g_TkMenuNameEntryKeyColWidth = V5_TkMn2SeqGetNum_int(g_TkMenuNameEntrySeqNumName1);
     g_TkMenuNameEntryKeyRowHeight = V5_TkMn2SeqGetNum_int(g_TkMenuNameEntrySeqNumName2);
     g_TkMenuNameEntryKeyUseColor = TkMn2SeqGetColor(g_TkMenuNameEntrySeqColNmline);
     TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosNface, g_TkMenuNameEntryFacePos);
-    TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosFchfont, &g_TkMenuNameEntryTargetNamePos);
+    TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosFchfont, &g_TkMenuNameEntrySideNamePos);
     TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosNmline, g_TkMenuNameEntryKeyUsePosA);
     TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosName, g_TkMenuNameEntryKeyUsePosB);
     TkMn2SeqGetPos(g_TkMenuNameEntrySeqPosKanaa, g_TkMenuNameEntryKeyBlockPos0);
@@ -133,10 +133,10 @@ void MenuNameEntry_LoadDefaultName(int i)
     }
 }
 
-void func_00233198(Task *window) {
+void MenuNameEntry_CharWindowInitNop(Task *window) {
 }
 
-void func_002331A0(Task *window) {
+void MenuNameEntry_CharWindowCtrlNop(Task *window) {
 }
 
 void MenuNameEntry_DrawTargetFace(Task *window)
@@ -148,26 +148,26 @@ void MenuNameEntry_DrawTargetFace(Task *window)
     TkMn2DrawStatusBG(TkMn2GetStatusBG(), 4);
     if (g_TkMenuNameEntryChrId >= 0) {
         if (g_TkMenuNameEntryChrId < 8) {
-            func_00225E70(0);
+            TkMn2TransFaceTex(0);
             MenuPlayer_DrawFaceSlide(g_TkMenuNameEntryFacePos[0], g_TkMenuNameEntryFacePos[1], g_TkMenuFaceSlideRatio, g_TkMenuFaceSlideFromPos, g_TkMenuFaceSlideToPos);
         } else {
-            func_00225E70(1);
+            TkMn2TransFaceTex(1);
             MenuNameEntry_DrawSummonFaceSlide(g_TkMenuNameEntryFacePos[0], g_TkMenuNameEntryFacePos[1], g_TkMenuFaceSlideRatio, g_TkMenuFaceSlideFromPos, g_TkMenuFaceSlideToPos);
         }
     }
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_00233278(Task *window) { return 1; }
+int MenuNameEntry_CharWindowCanClose(Task *window) { return 1; }
 
 Task *MenuNameEntry_OpenCharWindow(int a)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    t->onRegister = func_00233198;
-    t->update = func_002331A0;
+    t->onRegister = MenuNameEntry_CharWindowInitNop;
+    t->update = MenuNameEntry_CharWindowCtrlNop;
     t->draw = MenuNameEntry_DrawTargetFace;
-    t->canClose = func_00233278;
+    t->canClose = MenuNameEntry_CharWindowCanClose;
     t->layer = 3;
     MENU_RAW(t)->words[0] = a;
     TkMenuMainRegistWindow(t);
@@ -178,17 +178,17 @@ Task *MenuNameEntry_OpenCharWindow(int a)
     return t;
 }
 
-void func_00233318(Task *window) {
+void MenuNameEntry_SideWindowInitNop(Task *window) {
 }
 
-void func_00233320(Task *window) {
+void MenuNameEntry_SideWindowCtrlNop(Task *window) {
 }
 
-void MenuItem_DrawCellCursor(Task *a, int x, int y) {
+void MenuNameEntry_DrawSideCursor(Task *a, int x, int y) {
     if (g_TkMenuNameEntryInSide == 1) {
-        x += g_TkMenuNameEntryTargetPlate.rect[0];
-        y += g_TkMenuNameEntryTargetPlate.rect[1];
-        TkMn2DrawHandCursor(x + g_TkMenuNameEntryTargetNamePos.x, y + g_TkMenuNameEntryTargetNamePos.y + g_TkMenuNameEntrySideCursor * g_TkMenuNameEntryTargetNameStepY, 0);
+        x += g_TkMenuNameEntrySidePlate.rect[0];
+        y += g_TkMenuNameEntrySidePlate.rect[1];
+        TkMn2DrawHandCursor(x + g_TkMenuNameEntrySideNamePos.x, y + g_TkMenuNameEntrySideNamePos.y + g_TkMenuNameEntrySideCursor * g_TkMenuNameEntrySideNameStepY, 0);
     }
 }
 
@@ -199,7 +199,7 @@ extern u8 *g_TkMenuNameEntryHelp;
 
 void TkMn2DrawCommonPlateL(void *);
 
-void MenuItem_DrawTargetNames(Task *a)
+void MenuNameEntry_DrawSideNames(Task *a)
 {
     FlagRec box;
     int x;
@@ -210,9 +210,9 @@ void MenuItem_DrawTargetNames(Task *a)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     ((void (*)(void))TkMn2DrawInitPacket)();
-    x = g_TkMenuNameEntryTargetPlate.rect[0];
-    y = g_TkMenuNameEntryTargetPlate.rect[1];
-    box = g_TkMenuNameEntryTargetPlate;
+    x = g_TkMenuNameEntrySidePlate.rect[0];
+    y = g_TkMenuNameEntrySidePlate.rect[1];
+    box = g_TkMenuNameEntrySidePlate;
     p = MenuNameEntry_CursorTable();
     while ((u16)p->x != 0) {
         int tx;
@@ -226,8 +226,8 @@ void MenuItem_DrawTargetNames(Task *a)
         box.rect[1] = y;
         TkMn2DrawCommonPlateL(&box);
         {
-            Pt16s *off = &g_TkMenuNameEntryTargetNamePos;
-            tx = x + g_TkMenuNameEntryTargetNamePos.x;
+            Pt16s *off = &g_TkMenuNameEntrySideNamePos;
+            tx = x + g_TkMenuNameEntrySideNamePos.x;
             ty = y + (s16)off->y;
             msg = TOMenuGetNameMes((u16)p->x);
         }
@@ -236,16 +236,16 @@ void MenuItem_DrawTargetNames(Task *a)
         if ((u16)p->y == g_TkMenuNameEntryLastSide) {
             TkMn2DrawEntryBar(0, tx, ty, w);
         }
-        y += g_TkMenuNameEntryTargetNameStepY;
+        y += g_TkMenuNameEntrySideNameStepY;
         p++;
     }
-    MenuItem_DrawCellCursor(a, 0, 0);
-    func_00225B00();
+    MenuNameEntry_DrawSideCursor(a, 0, 0);
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_00233518(Task *window) { return 1; }
+int MenuNameEntry_SideWindowCanClose(Task *window) { return 1; }
 
-int MenuItem_IsUsable2(Task *window, int a1, int action)
+int MenuNameEntry_SideSelectionCheck(Task *window, int a1, int action)
 {
     if (a1 == 4) {
         return g_TkMenuNameEntryChars[0].on != 0;
@@ -261,17 +261,17 @@ int MenuItem_IsUsable2(Task *window, int a1, int action)
 Task *MenuNameEntry_RegistWindow(void) {
     Task *t = TkMenuMainAllocWindow();
 
-    t->onRegister = func_00233318;
-    t->update = func_00233320;
-    t->draw = MenuItem_DrawTargetNames;
-    t->canClose = func_00233518;
-    t->control.check = MenuItem_IsUsable2;
+    t->onRegister = MenuNameEntry_SideWindowInitNop;
+    t->update = MenuNameEntry_SideWindowCtrlNop;
+    t->draw = MenuNameEntry_DrawSideNames;
+    t->canClose = MenuNameEntry_SideWindowCanClose;
+    t->control.check = MenuNameEntry_SideSelectionCheck;
     t->layer = 3;
     TkMenuMainRegistWindow(t);
     return t;
 }
 
-void func_002335D8(Task *window) {
+void MenuNameEntry_WindowInitNop(Task *window) {
 }
 
 /* zero-terminated id lists (three u16 per entry) */
@@ -824,10 +824,10 @@ void MenuNameEntry_Draw(Task *a)
     MenuNameEntry_DrawTypedName(a);
     MenuNameEntry_DrawKeys(a);
     MenuNameEntry_DrawKeyCursor(a, 0, 0);
-    func_00225B00();
+    TkMn2DrawKickSyncPacket();
 }
 
-int func_002346D0(Task *window) { return 1; }
+int MenuNameEntry_WindowCanClose(Task *window) { return 1; }
 
 extern char g_TkMenuNameEntryEmptyName[];
 int TkMn2GetMenuMode(void);
@@ -854,10 +854,10 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
     t = TkMenuMainAllocWindow();
     t->data.status.mode = a0;
     t->data.status.color = a1;
-    t->onRegister = func_002335D8;
+    t->onRegister = MenuNameEntry_WindowInitNop;
     t->update = MenuNameEntry_WindowCtrl;
     t->draw = MenuNameEntry_Draw;
-    t->canClose = func_002346D0;
+    t->canClose = MenuNameEntry_WindowCanClose;
     t->layer = 4;
     TkMenuMainRegistWindow(t);
     g_TkMenuNameEntryChrId = a1;

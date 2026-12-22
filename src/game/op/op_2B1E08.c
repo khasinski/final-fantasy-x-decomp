@@ -175,7 +175,7 @@ void op_gs1_transfer(void)
     func_002DA610(0, 0);
 }
 
-void func_002B2298(void)
+void op_random_seed(void)
 {
     register int seed __asm__("$3") = func_002EFD78();
 
@@ -449,12 +449,12 @@ void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
 }
 
 
-void func_002B2730(s32 a) {
+void op_zbuf_fill(s32 a) {
     op_vram_fill_rgb(0x2100, 0xD00, a, 0x31);
 }
 
 
-void func_002B2748(s32 a, s32 b)
+void op_frame_fill_rgb(s32 a, s32 b)
 {
     s32 v = g_GsEnvFrameEntry & 0x1FF;
 
@@ -491,14 +491,14 @@ void op_texflush(void)
 }
 
 /* DEBT(TYPE): called as int functions (no prototype in the original), their prototypes return void */
-int _m2c_op_ot_draw_func_002B2D50() __asm__("func_002B2D50");
-int _m2c_op_ot_draw_func_002B2D48() __asm__("func_002B2D48");
+int _m2c_op_ot_draw_op_func_final_run() __asm__("op_func_final_run");
+int _m2c_op_ot_draw_op_func_before_wot_run() __asm__("op_func_before_wot_run");
 void op_ot_draw(void) {
     s32 temp_18;
 
     D_003F3828 = 0;
     D_003F3824 = 0;
-    func_002B2D38();
+    op_func_before_ot_run();
     temp_18 = *(volatile s32 *)0x10000000 & 0xFFFF; /* volatile: EE T0_COUNT (HW MMIO) */
     op_et_tex_load();
     op_tex_pool_load();
@@ -507,14 +507,14 @@ void op_ot_draw(void) {
     sceDmaSend(g_OpDmaGif, g_OpOtBucketMain);
     func_002DA610(0, 0);
     pppCallbackListRun(&g_pppOtList);
-    func_002B2D40();
+    op_func_after_ot3d_run();
     func_002DA610(0, 0);
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketAfterPpp);
     if (D_00703FF0.b[7] != 0) {
         op_wot_chain_init();
     }
-    _m2c_op_ot_draw_func_002B2D48();
+    _m2c_op_ot_draw_op_func_before_wot_run();
     if (D_00703FF0.b[7] != 0) {
         func_002DA610(0, 0);
         FlushCache(0);
@@ -524,7 +524,7 @@ void op_ot_draw(void) {
     FlushCache(0);
     sceDmaSend(g_OpDmaGif, g_OpOtBucketLast);
     func_002DA610(0, 0);
-    _m2c_op_ot_draw_func_002B2D50();
+    _m2c_op_ot_draw_op_func_final_run();
     g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
@@ -725,19 +725,19 @@ void op_func_ot(s32 bank) {
     } while (i < OP_TIMED_BANK_SIZE);
 }
 
-void func_002B2D38(void) {
+void op_func_before_ot_run(void) {
     op_func_ot(OP_TIMED_BANK_0);
 }
 
-void func_002B2D40(void) {
+void op_func_after_ot3d_run(void) {
     op_func_ot(OP_TIMED_BANK_1);
 }
 
-void func_002B2D48(void) {
+void op_func_before_wot_run(void) {
     op_func_ot(OP_TIMED_BANK_2);
 }
 
-void func_002B2D50(void) {
+void op_func_final_run(void) {
     op_func_ot(OP_TIMED_BANK_3);
 }
 
