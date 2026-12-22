@@ -9,7 +9,7 @@ typedef struct {
 typedef struct {
     MotionEntry *entries;
     void *unk04;
-    void *unk08;
+    int unk08;
     void *unk0C;
     s32 idx;
     s32 done;
@@ -22,7 +22,7 @@ extern signed char Ch_GetWaitMotion(void *);
 extern void Ch_MotionSetNextHokan(void *, s32);
 extern void Ch_ResetMotion(void *);
 extern int Ch_SetSequence(void *, s32);
-extern void Ch_SetSysMotion(int chr_i, int grp, int idx);
+extern void Ch_SetSysMotion(void *chr, int grp, int idx);
 extern s32 Ch_GetSeqFrame(void *);
 extern void func_01B05528(void *);
 extern void func_01B06768(MotionCtrl *, s32);
@@ -43,7 +43,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
     if (ctrl->timer == 0) {
         ctrl->unk1A++;
         if (ctrl->mode == 0) {
-            ready = MsEffectCheckMotion((int)ctrl->unk08);
+            ready = MsEffectCheckMotion(ctrl->unk08);
         } else {
             s32 ok = 1;
             if (Ch_GetWaitMotion(ctrl->unk0C) != 0) {
@@ -76,7 +76,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
             default:
                 switch (ctrl->mode) {
                 case 0:
-                    frames = func_001CE050((int)ctrl->unk08, entry->cmd);
+                    frames = func_001CE050(ctrl->unk08, entry->cmd);
                     break;
                 case 1:
                     Ch_ResetMotion(ctrl->unk0C);
@@ -85,7 +85,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
                     break;
                 case 2:
                     Ch_ResetMotion(ctrl->unk0C);
-                    Ch_SetSysMotion((int)ctrl->unk0C, 1, entry->cmd);
+                    Ch_SetSysMotion(ctrl->unk0C, 1, entry->cmd);
                     frames = Ch_GetSeqFrame(ctrl->unk0C);
                     break;
                 default:
@@ -121,7 +121,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
             if (frames <= 0) {
                 s32 mode = ctrl->mode;
                 if (mode == 0) {
-                    frames = func_001CE050((int)ctrl->unk08, 0x10);
+                    frames = func_001CE050(ctrl->unk08, 0x10);
                     if (frames <= mode) {
                         frames = 1;
                     }
