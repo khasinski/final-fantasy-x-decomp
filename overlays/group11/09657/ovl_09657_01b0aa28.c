@@ -148,7 +148,7 @@ void func_01B0AA28(ControllerTask *a0)
 
             {
                 /* Position vector of D_01B07350 relative to the cached node address. */
-                EgoFloat4 *v0 = (EgoFloat4 *)((u32)position - 0xD0);
+                EgoFloat4 *v0 = (EgoFloat4 *)((u8 *)position - 0xD0);
                 frame.u.m0.p[0] = actor;
                 __asm__(""); /* DEBT(ORDER): orders sw s3,112(sp) before move a0,s0 */
                 r2_4_1 = (u8 *)m;
