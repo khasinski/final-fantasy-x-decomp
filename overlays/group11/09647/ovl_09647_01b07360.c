@@ -35,7 +35,7 @@ typedef struct BlurPktParams_09647_01b07360 {
     unsigned long xyoff; /* 0x30 */
     float zoom;          /* 0x38 */
     u32 pad3C;           /* 0x3C */
-    u32 pkt;             /* 0x40 */
+    u8 *pkt;             /* 0x40 */
     u8 pad44[28];        /* 0x44 */
     u8 ctx;              /* 0x60 */
     u8 pad61[15];        /* 0x61 */
@@ -162,7 +162,7 @@ void func_01B07360(Ovl09647Ctx *arg0) {
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
         base = D_01B00048;
         p.frame = *(unsigned long *)(dbuf + (dbIdx & 1) * 40 + 16);
-        p.pkt = (u32)(base + 16);
+        p.pkt = base + 16;
         p.xyoff = *(unsigned long *)(dbuf + 128);
         p.ctx = 0;
         p.alpha = 68;
@@ -175,7 +175,7 @@ void func_01B07360(Ovl09647Ctx *arg0) {
         p.col[3] = cur->b1C;
         p.zoom = cur->f20;
         build_blur_pkt(&p);
-        func_002B2A80(base, (p.pkt - (u32)base) >> 4, 0, 0);
-        D_01B00048 = (u8 *)p.pkt;
+        func_002B2A80(base, (u32)(p.pkt - base) >> 4, 0, 0);
+        D_01B00048 = p.pkt;
     }
 }
