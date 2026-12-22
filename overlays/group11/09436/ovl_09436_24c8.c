@@ -157,6 +157,6 @@ void func_01B024C8(void) {
     func_01B053B0(task);
     func_01B09048(s + 0x11E0, 30, 50, 0.5f, 1.0f);
     *(float *)(s + 0x11E0) = 0.6f;
-    func_00297CE8((struct Chr *)(*(s32 *)(s + 0x54BC)));
+    func_00297CE8(*(s32 *)(s + 0x54BC));
     *(s32 *)(s + 0x54BC) = -1;
 }
