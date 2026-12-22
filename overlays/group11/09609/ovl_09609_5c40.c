@@ -3,11 +3,11 @@
 
 extern void func_01B071D8(P8PObj *);
 
-void func_01B05C40(void) {
+void reels_attack_aura_free(void) {
     particle_mgr_free(&D_01B0DEB0, &D_01B0DF78->objects[13]);
 }
 
-void func_01B05C58(void) {
+void reels_aurochs_charge_start(void) {
     P8PppMgr *d;
     FlightScene *s = D_01B0DF78;
     P8PObj *w = &s->objects[5];
@@ -24,7 +24,7 @@ void func_01B05C58(void) {
     w->on_tick = func_01B071D8;
 }
 
-void func_01B05D38(void) {
+void reels_aurochs_ground_aura_start(void) {
     FlightScene *s = D_01B0DF78;
     P8PObj *w = &s->objects[16];
 

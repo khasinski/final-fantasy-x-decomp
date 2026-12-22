@@ -14,7 +14,7 @@ extern u8 D_01C03DD0;
 extern u8 D_01C50C80[];
 
 extern void blitz_weapon_build_mdc(void);
-extern void func_01B06920(void);
+extern void reels_overdrive_state_reset(void);
 extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern void func_01B0D8B0(void *, s32);
@@ -39,7 +39,7 @@ s32 reels_overdrive_scene_init(void) {
     st->cfg = P8ParticleConfig(&D_01B17DF0, 0);
     particle_mgr_init(st, &D_01B00040, base, 0x40000);
     blitz_weapon_build_mdc();
-    func_01B06920();
+    reels_overdrive_state_reset();
     effect_set_map_color_mod(1);
     effect_sound_cue_range(&D_01C03DD0, 2, 0x16);
     task = effect_task_alloc(D_01B064F0);

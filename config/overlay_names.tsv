@@ -1249,3 +1249,29 @@ overlays/group11/09127/ovl_09127_19e8.c	func_01B019E8	ego_effect_init_with_strea
 overlays/group11/09286/ovl_09286_0960.c	ovl_09286_0960	thrown_item_arc_spark_scene_init	Initializes thrown item arc scene with an additional 0x80-slot simple_particle_pool for trailing sparks
 overlays/group11/09286/ovl_09286_0bc8.c	ovl_09286_0bc8	shape_draw_work_reset_packet	Identical body to shape_draw_work_reset_packet: calls shape_draw_work_reset() and resets packet write pointer
 overlays/group11/09286/ovl_09286_0c78.c	ovl_09286_0c78	thrown_item_arc_spark_task	Task animating thrown item along quadratic Bezier arc while spawning 4 spark particles per frame from simple_particle_pool_alloc
+overlays/group11/09609/ovl_09609_3908.c	func_01B03908	reels_elem_charge_start	Starts Element Reels weapon-charge particle from D_01B00B38[kind] (plus extra object 10 for ice mode 2) and stores group.source
+overlays/group11/09609/ovl_09609_01b043b0.c	func_01B043B0	reels_elem_throw_flash_start_free_all	Unconditionally frees group.source for all modes and starts Element Reels throw-flash particle D_01B00B48[mode] at caster weapon
+overlays/group11/09609/ovl_09609_01b04570.c	func_01B04570	reels_elem_ball_flight_task_with_se	Ungated Element Reels ball flight task calling reels_elem_hit_start_with_se and unconditionally freeing item->moving on arrival
+overlays/group11/09609/ovl_09609_01b04790.c	func_01B04790	reels_elem_throw_selected_targets	Launches Element Reels flight tasks to reel-selected work->current->targets[0..n-1] and fades weapon transparent
+overlays/group11/09609/ovl_09609_01b04960.c	func_01B04960	reels_status_aura_start	Starts Status Reels ground aura particle object 16 at caster origin with scene yaw
+overlays/group11/09609/ovl_09609_01b04b80.c	func_01B04B80	reels_status_ball_flight_task_with_se	Ungated Status Reels ball flight task calling reels_status_hit_start_with_se on arrival
+overlays/group11/09609/ovl_09609_01b04cf0.c	func_01B04CF0	reels_status_throw_selected_targets	Launches Status Reels flight tasks to reel-selected work->current->targets[0..n-1], frees volley.source, and fades weapon transparent
+overlays/group11/09609/ovl_09609_4eb8.c	func_01B04EB8	reels_attack_aura_start	Starts Attack Reels aura particle object 13 at caster origin with scene yaw and clears bounce.mode=0
+overlays/group11/09609/ovl_09609_4eb8.c	func_01B04F38	reels_attack_hit_start_with_se	Variant of reels_attack_hit_start that also plays mode-dependent 3D SE and controller vibration
+overlays/group11/09609/ovl_09609_4eb8.c	func_01B05058	reels_attack_ball_rebound_task_ungated	Ungated variant of reels_attack_ball_rebound_task simulating gravity, floor bounce, spin, and fadeout
+overlays/group11/09609/ovl_09609_4eb8.c	func_01B053A0	reels_attack_ball_return_task	Task arcing blitzball back to caster hand along quadratic Bezier, triggering catch motion at remaining==8 and showing weapon at 0
+overlays/group11/09609/ovl_09609_4eb8.c	func_01B05530	reels_attack_ball_flight_task_with_return	Attack Reels ball flight task switching to reels_attack_ball_return_task in single mode (mode==1) or rebound task otherwise
+overlays/group11/09609/ovl_09609_58a0.c	func_01B058A0	reels_attack_volley_init_selected	Initializes BounceGroup volley count from reel-selected work->current->count and hides caster weapon in single mode
+overlays/group11/09609/ovl_09609_5958.c	func_01B05958	reels_attack_throw_step_selected	EffectScript callback launching Attack Reels balls at reel-selected s->current->targets[sub->next] and fading aura object 13 when done
+overlays/group11/09609/ovl_09609_5c40.c	func_01B05C40	reels_attack_aura_free	Frees Attack Reels aura particle object 13 via particle_mgr_free
+overlays/group11/09609/ovl_09609_5c40.c	func_01B05C58	reels_aurochs_charge_start	Starts Aurochs Reels origin particle object 5 and weapon-tracking charge object 33
+overlays/group11/09609/ovl_09609_5c40.c	func_01B05D38	reels_aurochs_ground_aura_start	Starts Aurochs Reels ground aura object 16 at caster origin with offset.z=-17.0f
+overlays/group11/09609/ovl_09609_5e50.c	func_01B05E50	reels_aurochs_ball_flight_task_with_se	Aurochs Reels ball flight task applying damage to s->current->targets[] plus vibration and 3D SE on center-ball impact
+overlays/group11/09609/ovl_09609_5e50.c	func_01B060C0	reels_aurochs_throw_triple_fade	Launches 3 Aurochs Reels balls, frees charge object 33, hides caster weapon, and fades weapon transparent
+overlays/group11/09609/ovl_09609_64f0.c	func_01B064F0	reels_overdrive_script_task	Group-1 task driving slot-selection EffectScript with controller polling, building target slots, and running each result attack script
+overlays/group11/09609/ovl_09609_64f0.c	func_01B066A8	reels_overdrive_particles_task	Group-2 task running particle_mgr_update and restoring weapon + calling MsEffectTerminate once script and particles finish
+overlays/group11/09609/ovl_09609_64f0.c	func_01B06720	reels_overdrive_build_target_slots	Queries MsGetTargetListWakka across 4 reel slots and maps character IDs into FlightScene slot target indices
+overlays/group11/09609/ovl_09609_6920.c	func_01B06920	reels_overdrive_state_reset	Captures caster origin/yaw, resets FlightScene state/counters, and invokes slot cleanup hook
+overlays/group11/09609/ovl_09688_4870.c	func_01B04870	reels_status_charge_start	Starts underwater Status Reels weapon-charge particle from D_01B00C78[idx] tracking caster weapon and stores subB.source
+overlays/group11/09609/ovl_09688_6618.c	func_01B06618	reels_overdrive_state_reset	Captures caster origin/heading, resets underwater Scene9688 state/counters, and invokes slot cleanup hook
+overlays/group11/09609/ovl_09688_6f48.c	func_01B06F48	reels_attack_set_single_mode	Sets underwater Scene9688 subC.mode = 1 for single-ball Attack Reels mode

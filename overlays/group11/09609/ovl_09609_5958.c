@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B05530(P8Task *);
+extern void reels_attack_ball_flight_task_with_return(P8Task *);
 extern void particle_fade_out_60f_tick(P8PObj *);
 extern void effect_caster_weapon_get_pos(void *);
 extern void effect_target_get_pos(s32, void *, s32);
@@ -10,7 +10,7 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float vec3_distance(void *, void *);
 
-void func_01B05958(EffectScript *arg0) {
+void reels_attack_throw_step_selected(EffectScript *arg0) {
     EffectVec v0;
     EffectVec v1;
     EffectVec v2;
@@ -72,7 +72,7 @@ void func_01B05958(EffectScript *arg0) {
     obj->duration = obj->remaining;
     obj->target = idx;
 
-    task = effect_task_alloc(func_01B05530);
+    task = effect_task_alloc(reels_attack_ball_flight_task_with_return);
     task->arg.work = obj;
     effect_task_enqueue(task);
 

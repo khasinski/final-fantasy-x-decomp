@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "vu0.h"
 
-void func_01B04960(void) {
+void reels_status_aura_start(void) {
     FlightScene *work = D_01B0DF78;
     P8PObj *sub = &work->objects[16];
     float *dst;

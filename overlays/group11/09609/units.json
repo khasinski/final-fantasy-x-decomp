@@ -3474,7 +3474,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B0ADC0",
       "vec3_add_rotated_offset": "0x01B0AEC8",
       "vec3_distance": "0x01B0AF68",
-      "func_01B05530": "0x01B05530",
+      "reels_attack_ball_flight_task_with_return": "0x01B05530",
       "particle_fade_out_60f_tick": "0x01B05910"
     },
     "container_layouts": [
@@ -3491,7 +3491,7 @@
           "vec3_dir_to_pitch_yaw": "0x01B0ADC0",
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
-          "func_01B05530": "0x01B05530",
+          "reels_attack_ball_flight_task_with_return": "0x01B05530",
           "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
@@ -3508,7 +3508,7 @@
           "vec3_dir_to_pitch_yaw": "0x01B0ADC0",
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
-          "func_01B05530": "0x01B05530",
+          "reels_attack_ball_flight_task_with_return": "0x01B05530",
           "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
@@ -3525,7 +3525,7 @@
           "vec3_dir_to_pitch_yaw": "0x01B0ADC0",
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
-          "func_01B05530": "0x01B05530",
+          "reels_attack_ball_flight_task_with_return": "0x01B05530",
           "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
@@ -3542,7 +3542,7 @@
           "vec3_dir_to_pitch_yaw": "0x01B0ADC0",
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
-          "func_01B05530": "0x01B05530",
+          "reels_attack_ball_flight_task_with_return": "0x01B05530",
           "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
@@ -3559,7 +3559,7 @@
           "vec3_dir_to_pitch_yaw": "0x01B0ADC0",
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
-          "func_01B05530": "0x01B05530",
+          "reels_attack_ball_flight_task_with_return": "0x01B05530",
           "particle_fade_out_60f_tick": "0x01B05910"
         }
       }
@@ -3681,7 +3681,7 @@
       "D_01C03DD0": "0x01C03DD0",
       "D_01C50C80": "0x01C50C80",
       "blitz_weapon_build_mdc": "0x01B068A0",
-      "func_01B06920": "0x01B06920",
+      "reels_overdrive_state_reset": "0x01B06920",
       "effect_tex_clut_cue_range": "0x01B08C70",
       "effect_set_map_color_mod": "0x01B09428",
       "effect_sound_cue_range": "0x01B09538",
@@ -3710,7 +3710,7 @@
           "D_01C03DD0": "0x01C03DD0",
           "D_01C50C80": "0x01C50C80",
           "blitz_weapon_build_mdc": "0x01B068A0",
-          "func_01B06920": "0x01B06920",
+          "reels_overdrive_state_reset": "0x01B06920",
           "effect_tex_clut_cue_range": "0x01B08C70",
           "effect_set_map_color_mod": "0x01B09428",
           "effect_sound_cue_range": "0x01B09538",
@@ -3739,7 +3739,7 @@
           "D_01C03DD0": "0x01BFC030",
           "D_01C50C80": "0x01C48F00",
           "blitz_weapon_build_mdc": "0x01B06598",
-          "func_01B06920": "0x01B06618",
+          "reels_overdrive_state_reset": "0x01B06618",
           "effect_tex_clut_cue_range": "0x01B089A0",
           "effect_set_map_color_mod": "0x01B09158",
           "effect_sound_cue_range": "0x01B09268",
@@ -3768,7 +3768,7 @@
           "D_01C03DD0": "0x01C03DD0",
           "D_01C50C80": "0x01C50C80",
           "blitz_weapon_build_mdc": "0x01B068A0",
-          "func_01B06920": "0x01B06920",
+          "reels_overdrive_state_reset": "0x01B06920",
           "effect_tex_clut_cue_range": "0x01B08C70",
           "effect_set_map_color_mod": "0x01B09428",
           "effect_sound_cue_range": "0x01B09538",
@@ -3797,7 +3797,7 @@
           "D_01C03DD0": "0x01BFC030",
           "D_01C50C80": "0x01C48F00",
           "blitz_weapon_build_mdc": "0x01B06598",
-          "func_01B06920": "0x01B06618",
+          "reels_overdrive_state_reset": "0x01B06618",
           "effect_tex_clut_cue_range": "0x01B089A0",
           "effect_set_map_color_mod": "0x01B09158",
           "effect_sound_cue_range": "0x01B09268",
@@ -3826,7 +3826,7 @@
           "D_01C03DD0": "0x01C03DD0",
           "D_01C50C80": "0x01C50C80",
           "blitz_weapon_build_mdc": "0x01B068A0",
-          "func_01B06920": "0x01B06920",
+          "reels_overdrive_state_reset": "0x01B06920",
           "effect_tex_clut_cue_range": "0x01B08C70",
           "effect_set_map_color_mod": "0x01B09428",
           "effect_sound_cue_range": "0x01B09538",
@@ -3855,7 +3855,7 @@
           "D_01C03DD0": "0x01BFC030",
           "D_01C50C80": "0x01C48F00",
           "blitz_weapon_build_mdc": "0x01B06598",
-          "func_01B06920": "0x01B06618",
+          "reels_overdrive_state_reset": "0x01B06618",
           "effect_tex_clut_cue_range": "0x01B089A0",
           "effect_set_map_color_mod": "0x01B09158",
           "effect_sound_cue_range": "0x01B09268",
@@ -3884,7 +3884,7 @@
           "D_01C03DD0": "0x01C03DD0",
           "D_01C50C80": "0x01C50C80",
           "blitz_weapon_build_mdc": "0x01B068A0",
-          "func_01B06920": "0x01B06920",
+          "reels_overdrive_state_reset": "0x01B06920",
           "effect_tex_clut_cue_range": "0x01B08C70",
           "effect_set_map_color_mod": "0x01B09428",
           "effect_sound_cue_range": "0x01B09538",
@@ -3913,7 +3913,7 @@
           "D_01C03DD0": "0x01BFC030",
           "D_01C50C80": "0x01C48F00",
           "blitz_weapon_build_mdc": "0x01B06598",
-          "func_01B06920": "0x01B06618",
+          "reels_overdrive_state_reset": "0x01B06618",
           "effect_tex_clut_cue_range": "0x01B089A0",
           "effect_set_map_color_mod": "0x01B09158",
           "effect_sound_cue_range": "0x01B09268",
@@ -3942,7 +3942,7 @@
           "D_01C03DD0": "0x01C03DD0",
           "D_01C50C80": "0x01C50C80",
           "blitz_weapon_build_mdc": "0x01B068A0",
-          "func_01B06920": "0x01B06920",
+          "reels_overdrive_state_reset": "0x01B06920",
           "effect_tex_clut_cue_range": "0x01B08C70",
           "effect_set_map_color_mod": "0x01B09428",
           "effect_sound_cue_range": "0x01B09538",
@@ -3971,7 +3971,7 @@
           "D_01C03DD0": "0x01BFC030",
           "D_01C50C80": "0x01C48F00",
           "blitz_weapon_build_mdc": "0x01B06598",
-          "func_01B06920": "0x01B06618",
+          "reels_overdrive_state_reset": "0x01B06618",
           "effect_tex_clut_cue_range": "0x01B089A0",
           "effect_set_map_color_mod": "0x01B09158",
           "effect_sound_cue_range": "0x01B09268",
@@ -4099,7 +4099,7 @@
     "functions": 1,
     "syms": {
       "D_01B00014": "0x01B00014",
-      "D_01B04570": "0x01B04570",
+      "reels_elem_ball_flight_task_with_se": "0x01B04570",
       "D_01B0DF78": "0x01B0DF78",
       "reels_elem_fire_trail_init": "0x01B042D8",
       "reels_elem_ball_aura_start": "0x01B04750",
@@ -4119,7 +4119,7 @@
         "text_end": "0x01B0492C",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04570": "0x01B04570",
+          "reels_elem_ball_flight_task_with_se": "0x01B04570",
           "D_01B0DF78": "0x01B0DF78",
           "reels_elem_fire_trail_init": "0x01B042D8",
           "reels_elem_ball_aura_start": "0x01B04750",
@@ -4139,7 +4139,7 @@
         "text_end": "0x01B0492C",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04570": "0x01B04570",
+          "reels_elem_ball_flight_task_with_se": "0x01B04570",
           "D_01B0DF78": "0x01B0DF78",
           "reels_elem_fire_trail_init": "0x01B042D8",
           "reels_elem_ball_aura_start": "0x01B04750",
@@ -4159,7 +4159,7 @@
         "text_end": "0x01B0492C",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04570": "0x01B04570",
+          "reels_elem_ball_flight_task_with_se": "0x01B04570",
           "D_01B0DF78": "0x01B0DF78",
           "reels_elem_fire_trail_init": "0x01B042D8",
           "reels_elem_ball_aura_start": "0x01B04750",
@@ -4179,7 +4179,7 @@
         "text_end": "0x01B0492C",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04570": "0x01B04570",
+          "reels_elem_ball_flight_task_with_se": "0x01B04570",
           "D_01B0DF78": "0x01B0DF78",
           "reels_elem_fire_trail_init": "0x01B042D8",
           "reels_elem_ball_aura_start": "0x01B04750",
@@ -4199,7 +4199,7 @@
         "text_end": "0x01B0492C",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04570": "0x01B04570",
+          "reels_elem_ball_flight_task_with_se": "0x01B04570",
           "D_01B0DF78": "0x01B0DF78",
           "reels_elem_fire_trail_init": "0x01B042D8",
           "reels_elem_ball_aura_start": "0x01B04750",
@@ -4230,7 +4230,7 @@
     "functions": 1,
     "syms": {
       "D_01B00014": "0x01B00014",
-      "D_01B04B80": "0x01B04B80",
+      "reels_status_ball_flight_task_with_se": "0x01B04B80",
       "D_01B0DEB0": "0x01B0DEB0",
       "D_01B0DF78": "0x01B0DF78",
       "reels_status_ball_aura_start": "0x01B04CB0",
@@ -4251,7 +4251,7 @@
         "text_end": "0x01B04E84",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04B80": "0x01B04B80",
+          "reels_status_ball_flight_task_with_se": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
           "reels_status_ball_aura_start": "0x01B04CB0",
@@ -4272,7 +4272,7 @@
         "text_end": "0x01B04E84",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04B80": "0x01B04B80",
+          "reels_status_ball_flight_task_with_se": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
           "reels_status_ball_aura_start": "0x01B04CB0",
@@ -4293,7 +4293,7 @@
         "text_end": "0x01B04E84",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04B80": "0x01B04B80",
+          "reels_status_ball_flight_task_with_se": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
           "reels_status_ball_aura_start": "0x01B04CB0",
@@ -4314,7 +4314,7 @@
         "text_end": "0x01B04E84",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04B80": "0x01B04B80",
+          "reels_status_ball_flight_task_with_se": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
           "reels_status_ball_aura_start": "0x01B04CB0",
@@ -4335,7 +4335,7 @@
         "text_end": "0x01B04E84",
         "syms": {
           "D_01B00014": "0x01B00014",
-          "D_01B04B80": "0x01B04B80",
+          "reels_status_ball_flight_task_with_se": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
           "reels_status_ball_aura_start": "0x01B04CB0",

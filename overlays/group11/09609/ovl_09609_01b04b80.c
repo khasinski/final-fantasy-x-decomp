@@ -4,7 +4,7 @@
 extern void reels_status_hit_start_with_se(TrailFlight *, float *, s32);
 extern void blitz_weapon_draw_mdc(float *, float *, s32);
 
-void func_01B04B80(P8Task *task) {
+void reels_status_ball_flight_task_with_se(P8Task *task) {
     float pos[4];
     TrailFlight *item = task->arg.work;
     TrailVolley *blk = &D_01B0DF78->volley;

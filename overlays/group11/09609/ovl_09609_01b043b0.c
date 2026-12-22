@@ -4,7 +4,7 @@ extern s32 D_01B00B48[];
 
 extern void effect_caster_weapon_get_pos(float *);
 
-void func_01B043B0(void) {
+void reels_elem_throw_flash_start_free_all(void) {
     FlightScene *work = D_01B0DF78;
     TrailGroup *blk = &work->group;
     s32 id;

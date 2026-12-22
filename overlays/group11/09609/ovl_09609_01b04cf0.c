@@ -2,7 +2,7 @@
 #include "ffx/chr_shade.h"
 #include "vu0.h"
 
-extern void D_01B04B80(P8Task *);
+extern void reels_status_ball_flight_task_with_se(P8Task *);
 
 extern void reels_status_ball_aura_start(TrailFlight *, s32);
 extern struct Chr *effect_caster_weapon_get_handle(void);
@@ -12,7 +12,7 @@ extern void effect_target_get_pos(s32, float *, s32);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern float vec3_distance(float *, float *);
 
-void func_01B04CF0(void) {
+void reels_status_throw_selected_targets(void) {
     float pos[4];
     FlightScene *work = D_01B0DF78;
     TrailVolley *blk = &work->volley;
@@ -37,7 +37,7 @@ void func_01B04CF0(void) {
         MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
         item->unk51C = i;
         item->target = id;
-        task = effect_task_alloc(&D_01B04B80);
+        task = effect_task_alloc(&reels_status_ball_flight_task_with_se);
         task->arg.work = item;
         effect_task_enqueue(task);
     }

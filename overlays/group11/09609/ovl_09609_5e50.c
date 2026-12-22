@@ -16,7 +16,7 @@ extern void effect_apply_damage(s32, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float vec3_distance(void *, void *);
 
-void func_01B05E50(P8Task *arg0) {
+void reels_aurochs_ball_flight_task_with_se(P8Task *arg0) {
     EffectVec pos;
     BounceFlight *obj;
     FlightScene *s;
@@ -70,7 +70,7 @@ void func_01B05E50(P8Task *arg0) {
     }
 }
 
-void func_01B060C0(void) {
+void reels_aurochs_throw_triple_fade(void) {
     EffectVec v0;
     EffectVec v1;
     EffectVec v2;
@@ -139,7 +139,7 @@ void func_01B060C0(void) {
             MMI_COPY_VEC_A3(c0, &obj->angles);
         }
         obj->target = i;
-        task = effect_task_alloc(func_01B05E50);
+        task = effect_task_alloc(reels_aurochs_ball_flight_task_with_se);
         task->arg.work = obj;
         effect_task_enqueue(task);
     }
