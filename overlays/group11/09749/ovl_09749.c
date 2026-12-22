@@ -62,7 +62,6 @@ void op_packet_add_ot_after_ppp(void *p, int a, int b, int c);
 float MsGetChrBtlDir(int id);
 float MsGetChrGround(int id);
 int MsEffectMotionLevel(int id);
-void func_001CDC58(int id, int v);
 void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
@@ -363,7 +362,7 @@ int func_01B01198(void)
     }
     if (D_01B00544 == 0) {
         D_01B00544 = 1;
-        func_001CDC58(D_01B01BB0, 0);
+        MsEffectReady(D_01B01BB0, 0);
     }
     if (D_01B00548 == 0) {
         if (MsEffectMotionLevel(D_01B01BB0) > 0) {

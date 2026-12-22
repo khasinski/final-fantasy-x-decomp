@@ -42,7 +42,6 @@ void func_01B03130(void *);
 int func_01B03288(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-void func_001CDC58(int, int);
 void func_001CDDD8(int);
 
 int func_01B02B80(int a0)
@@ -92,7 +91,7 @@ int func_01B02CF8(void)
     }
     if (D_01B00ADC == 0) {
         D_01B00ADC = 1;
-        func_001CDC58(D_01B00AEC, 0);
+        MsEffectReady(D_01B00AEC, 0);
     }
     if (D_01B00AE0 == 0) {
         if (MsEffectMotionLevel(D_01B00AEC) > 0) {

@@ -11,7 +11,6 @@ extern u8 g_sym_0a98[];
 extern u8 g_sym_0ad8[];
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void func_001CDC58(int, int);
 extern void g_fn_6b70(void *);
 extern void g_fn_bb38(void *);
 
@@ -45,7 +44,7 @@ loop:
         if (op_oef2_sound_cue_check(2) != 0) {
             return 0;
         }
-        func_001CDC58(g_sym_067c, 0);
+        MsEffectReady(g_sym_067c, 0);
         g_state_0044 = 4;
         break;
     }

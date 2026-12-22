@@ -21,7 +21,6 @@ void *MsGetWeaponHandle(int id, int n);
 float MsGetChrHeight(int id);
 int MsSetChrVisible(int id, int v);
 int MsEffectMotionLevel(int id);
-void func_001CDC58(int id, int v);
 void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int MsEffectSetMotion(int h, int v);

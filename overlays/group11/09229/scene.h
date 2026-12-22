@@ -65,7 +65,7 @@ void MsScreenOffset(float, float);
 void MsCopyScreenMatrix(void *);
 s32 MsSetDamage(s32, s32, s32);
 s32 MsEffectMotionLevel(s32);
-void func_001CDC58(s32, s32);
+void MsEffectReady(int, int);
 void func_001CDDD8(s32);
 s32 MsEffectSetMotion(s32, s32);
 void MsEffectEndMotion(s32, s32);

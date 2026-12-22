@@ -6,8 +6,6 @@ extern int D_01B00044;
 extern int D_01B007B8;
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void func_001CDC58(int, int);
-
 typedef struct {
     void *node;
     u8 flags;
@@ -38,7 +36,7 @@ int func_01B09DB8(void)
             if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
-            func_001CDC58(D_01B007B8, 0);
+            MsEffectReady(D_01B007B8, 0);
             D_01B00044 = 4;
             break;
         }

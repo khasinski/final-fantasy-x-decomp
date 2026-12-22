@@ -31,7 +31,6 @@ extern u8 D_01B2FE50[];
 void func_01B02288(void);
 int func_01B03748(char *, ...);
 void func_01B03800(void *, void *, int);
-void func_001CDC58(int, int);
 void func_001CDDD8(int);
 
 int func_01B02FD8(int a0)

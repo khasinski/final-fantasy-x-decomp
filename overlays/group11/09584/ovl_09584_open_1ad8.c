@@ -48,7 +48,6 @@ void func_01B02558(void *);
 int func_01B026B0(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-void func_001CDC58(int, int);
 void func_001CDDD8(int);
 
 int func_01B01AD8(int a0)

@@ -12,7 +12,7 @@ extern s32 g_state_0044;
 extern void *g_sym_0048;
 extern void *g_sym_004c;
 extern u8 g_tick_0738;
-extern void *g_sym_073c;
+extern s32 g_sym_073c;
 extern u8 g_sym_0b00[];
 extern u8 g_sym_0b50[];
 extern u8 g_sym_0b90[];
@@ -20,7 +20,6 @@ extern u8 g_sym_96f0[];
 extern void *g_PppCurrentHeapMgr;
 
 extern s32 op_oef2_tex_clut_cue_check(s32);
-extern void func_001CDC58(void *, s32);
 extern void fn_01b187a8(void *);
 extern void fn_01b0ca60(Ctx9FA8 *);
 
@@ -46,7 +45,7 @@ s32 ovl_09196_01b09fa8(void) {
             if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
-            func_001CDC58(g_sym_073c, 0);
+            MsEffectReady(g_sym_073c, 0);
             g_state_0044 = 4;
             break;
         }

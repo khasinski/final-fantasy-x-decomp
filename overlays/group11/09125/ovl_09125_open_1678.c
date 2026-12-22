@@ -22,7 +22,6 @@ extern void func_01B01E20(void *);
 extern void func_01B06B88(void *);
 extern void func_01B0A0B8(EgoTaskTag **);
 
-extern void func_001CDC58(int, int);
 extern void func_001CDDD8(int);
 extern int op_oef2_tex_clut_cue_check(int);
 
@@ -46,7 +45,7 @@ int func_01B01678(void)
             if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
-            func_001CDC58(D_01B00464, 1);
+            MsEffectReady(D_01B00464, 1);
             D_01B00044++;
             break;
         case 3:

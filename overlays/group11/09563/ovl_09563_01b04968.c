@@ -42,7 +42,6 @@ extern u8 D_01D87790;
 
 extern void yiGetBackColor(void *);
 extern void yiSetBackColor(void *);
-extern void func_001CDC58(int, int);
 extern void func_001CDDD8(int);
 extern int MsEffectCameraGet(int, int, int);
 extern void func_00267530(void *);
@@ -114,7 +113,7 @@ int func_01B04AC0(void) {
     }
     if (D_01B009A8 == 0) {
         D_01B009A8 = 1;
-        func_001CDC58(D_01B06060, 0);
+        MsEffectReady(D_01B06060, 0);
     }
     if (D_01B009AC == 0) {
         if (MsEffectMotionLevel(D_01B06060) <= 0) {

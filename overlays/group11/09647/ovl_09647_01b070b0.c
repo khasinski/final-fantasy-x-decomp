@@ -7,8 +7,6 @@ extern void *D_01B00048;
 extern u8 D_01B00A98[];
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void func_001CDC58(int, int);
-
 int func_01B070B0(void)
 {
     CtxTick ctx;
@@ -32,7 +30,7 @@ int func_01B070B0(void)
             if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
-            func_001CDC58(D_01B00678, 0);
+            MsEffectReady(D_01B00678, 0);
             D_01B00044 = 4;
             break;
         }

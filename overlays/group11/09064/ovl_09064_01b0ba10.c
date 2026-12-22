@@ -19,7 +19,6 @@ extern float D_01B0A7A0;
 extern float D_01B0A7A4;
 extern float D_01B0E8E0;
 
-extern void func_001CDC58(s32 a0, s32 a1);
 extern void MsGetChrCenterPos(s32 a0, void *a1);
 extern float Ch_GetThicknessBtlCam(struct Chr *chr);
 extern void func_01B0ACA0(s32 a0);
@@ -47,7 +46,7 @@ s32 ovl_09064_01b0ba10(void)
 
     if (D_01B00400 == 0) {
         D_01B00400 = 1;
-        func_001CDC58(D_01B0045C, 1);
+        MsEffectReady(D_01B0045C, 1);
     }
 
     if (D_01B00404 == 0) {

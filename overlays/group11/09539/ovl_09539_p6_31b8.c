@@ -8,8 +8,6 @@ extern int D_01B00044;
 extern int D_01B00568;
 
 extern int op_oef2_tex_clut_cue_check(int);
-extern void func_001CDC58(int, int);
-
 int func_01B031B8(void)
 {
     for (;;) {
@@ -28,7 +26,7 @@ int func_01B031B8(void)
             return 0;
         case 2:
             if (op_oef2_sound_cue_check(2) == 0) {
-                func_001CDC58(D_01B00568, 0);
+                MsEffectReady(D_01B00568, 0);
                 D_01B00044 = 4;
             }
             return 0;
