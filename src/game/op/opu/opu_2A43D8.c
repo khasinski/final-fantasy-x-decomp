@@ -65,7 +65,7 @@ u16 *opu_world(ScriptThread *o, u16 *p)
 }
 
 void op_vector_m(void *dst, void *a, void *b);
-void sceVu0CameraMatrix(s32 arg0, float *arg1, void *arg2, s32 *arg3);
+void sceVu0CameraMatrix(void *arg0, float *arg1, void *arg2, s32 *arg3);
 extern float g_OpuLocalEtcUpVec[];
 
 u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
@@ -112,7 +112,7 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
     if ((s16)s2->flags & 0x8000) {
         op_mul_m(s3->data.localMatrix, s2->localMatrix, s0);
     } else if (s2->flags & 0x200) {
-        sceVu0CameraMatrix((s32)(s3->data.localMatrix), (float *)(s3->pos), s2, (s32 *)g_OpuLocalEtcUpVec);
+        sceVu0CameraMatrix(s3->data.localMatrix, (float *)(s3->pos), s2, (s32 *)g_OpuLocalEtcUpVec);
     } else {
         op_m_copy(s3->data.localMatrix, s0);
     }
@@ -546,7 +546,7 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
         }
         r = th->pool.callbacks->pool.runParticle(th->sub);
         if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
-            g_OpGlobalPacketCursor = (int)g_pppPacketPtr;
+            g_OpGlobalPacketCursor = (sptr)g_pppPacketPtr;
         } else {
             th->pool.packetCursor = g_pppPacketPtr;
         }
@@ -909,7 +909,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             }
             {
                 int sh = ang << 2;
-                f = *(float *)((u32)sh + (u32)sin_tbl);
+                f = *(float *)(sh + (uptr)sin_tbl);
             }
         }
         th->result.vectors[0].z = (f * sub->params[1].xyz[0] * 0.0625f) / 0.001f;
@@ -1002,7 +1002,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-int op_mdc_size_get(int a, int b, int c);
+int op_mdc_size_get(Chr *chr, int b, int c);
 void *op_malloc(void *, int);
 int opus_get_chr_status_index(Chr *, int, int);
 
@@ -1032,7 +1032,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             idx = (s16)pc[2];
             Ch_TextureSetImageBase(chr, -1, 0x3C00);
             Ch_TextureSetClutBase(chr, -1, 0x2EE0);
-            size = op_mdc_size_get((int)chr, idx, 1);
+            size = op_mdc_size_get(chr, idx, 1);
             if (size == 0) {
                 return pc + 3;
             }
@@ -1048,7 +1048,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             {
                 OpCharacterStatus *entry = &owu_chr_status[st];
                 if ((th->flags & 0x400) == 0) {
-                    if ((u32)sub <= 0x1AFFFFFU) {
+                    if ((uptr)sub <= 0x1AFFFFFU) {
                         entry->mdcSlot[0] = id;
                     } else {
                         entry->mdcSlot[1] = id;
@@ -1288,7 +1288,7 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
             th->yieldTicks = 1;
             return pc;
         found:
-            work = (MdcBreakWork *)(MDC_BREAK_BASE + i * MDC_BREAK_STRIDE);
+            work = (MdcBreakWork *)(uptr)(MDC_BREAK_BASE + i * MDC_BREAK_STRIDE);
             pool->breakSlots |= bit;
             Ch_TextureSetImageBase(chr, -1, 0x3C00);
             center = th->m40;

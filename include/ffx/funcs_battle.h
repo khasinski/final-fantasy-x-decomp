@@ -447,7 +447,7 @@ void MsCheckLimitUp(int a, BtlChr *c);
 int MsRestartMagicCamera(int id);
 int MsCountSlotsOf(u8 *p, int v);
 void MsEffectChrMotionOut(u8 id);
-int MsGetEffectMemory(int *out);
+sptr MsGetEffectMemory(int *out);
 int MsGetBtlGilAmount(int unused);
 void func_001E4F50(void);
 u8 *MsGetTargetRandomList2(int id, int *out);

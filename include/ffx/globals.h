@@ -582,7 +582,7 @@ extern s16 g_TOBtlChangePrimShapeOfsY;
 extern s16 g_TOBtlCtbWindowX;
 extern s16 g_TOBtlCtbWindowY;
 extern s16 g_TkMn2IShopRowWidth;
-extern int g_OpGlobalPacketCursor;
+extern sptr g_OpGlobalPacketCursor;
 extern char g_SgEmptyStr[];
 extern s32 g_HddResourceSize;
 

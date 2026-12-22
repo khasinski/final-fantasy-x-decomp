@@ -53,7 +53,7 @@ extern s8 g_OpScratchStackIdx;
 extern s8 g_OpSprTailTop;
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
 
-int op_mdc_size_get_main(int a, int b, int c, int d);
+int op_mdc_size_get_main(Chr *chr, int b, int c, int d);
 void ops_init_draw_work(void);
 void ops_init_spr(void);
 
@@ -194,7 +194,7 @@ void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b);
 void opp_dbg_draw_texture(ScriptThread *o, OpusPool *b);
 void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *b);
 void opp_dbg_draw_line(ScriptThread *o, OpusPool *b);
-void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress);
+void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress);
 extern u8 g_OpViewScreenMatrix[];
 
 /* Seven halfword operands following the transfer opcode and address. */
