@@ -253,7 +253,7 @@ s32 op_md_packet_size_check(OmdH *model, u8 *packet, int count) {
 
 void op_md_vn_index_sub(MdcTriangle *triangle, MdcVertexNormals *work);
 
-s32 op_md_vn_index(OmdH *model, MdcNormalIndex *out, MdcVertexNormals *work)
+sptr op_md_vn_index(OmdH *model, MdcNormalIndex *out, MdcVertexNormals *work)
 {
     int i;
     MdcTriangleGroup *group;

@@ -30,7 +30,7 @@ void opp_dbg(ScriptThread *o, OpusPool *b)
         opp_dbg_draw_line(o, b);
         break;
     case 5:
-        opp_dbg_draw_line_circle(o, (int)b);
+        opp_dbg_draw_line_circle(o, (sptr)b);
         break;
     }
 }
@@ -298,7 +298,7 @@ extern u32 g_OpFrameCounter;
 void op_point_mirror_rot_y(void *, void *, void *, float);
 s32 op_point_get_line_circle(void *, void *, float, float, float, float, float, float, float);
 
-void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
+void opp_dbg_draw_line_circle(ScriptThread *o, sptr poolAddress)
 {
 #define pool ((OpusPool *)poolAddress) /* DEBT(CAST): preserve the cursor store before loading the line endpoints */
     ScriptSub *t = o->sub;
@@ -317,7 +317,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
     register int i __asm__("$17"); /* DEBT(REG): reuse s1 for both marker counters */
     int n;
     register int col __asm__("$23"); /* DEBT(REG): keep the circle colour in s7 across rotation calls */
-    register s32 r4 __asm__("$4"); /* DEBT(REG): reuse a0 for rotated point address and blend mode */
+    register sptr r4 __asm__("$4"); /* DEBT(REG): reuse a0 for rotated point address and blend mode */
 
     targets[0].endpoint = opus_no_get(pool, t, pA8[1]);
     {
@@ -379,7 +379,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
         u64 k2;
         float sc;
         float step;
-        r4 = (s32)o->scratch.matrix[1];
+        r4 = (sptr)o->scratch.matrix[1];
         targets[2].scratch = (u8 *)r4;
         k = 0x4003400000008040ULL;
         *(u64 *)(s0 + 0x10) = k;
@@ -660,22 +660,22 @@ void *opps_md_init_notc(OpMdDrawReq *d, ScriptThread *arg1, OpusPool *p2, Script
     void *pC0 = p1->mC0;
     void *p40 = p1->m40;
     void *p80 = p1->m80;
-    register u32 v0 __asm__("$2"); /* DEBT(REG): alternate colour and packet loads through v0 */
+    register uptr v0 __asm__("$2"); /* DEBT(REG): alternate colour and packet loads through v0 */
     register u32 v1 __asm__("$3"); /* DEBT(REG): pair draw flags and ID loads in v1 */
 
     v0 = p3->data.draw.color.word;
     d->specular = 0;
     d->color.packed = v0;
     *(u64 *)&d->uv.packed = 0;
-    v0 = (u32)p2->slots.workBuffer;
+    v0 = (uptr)p2->slots.workBuffer;
     v1 = p3->data.draw.flags;
     *(volatile u8 *)&d->lightLevel = c80;
     *(volatile u8 *)&d->baseLevel = c80;
-    *(u32 *)&d->workBuffer = v0;
+    *(uptr *)&d->workBuffer = v0;
     *(u32 *)&d->flags = v1;
-    v0 = (u32)p2->packetCursor;
+    v0 = (uptr)p2->packetCursor;
     v1 = *(u16 *)&p3->data.draw.mode.drawId;
-    *(u32 *)&d->packet = v0;
+    *(uptr *)&d->packet = v0;
     d->drawId = v1;
     d->lightPositions = (Vec4 *)p40;
     d->localMatrix = p80;
@@ -991,12 +991,12 @@ void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *
     ScriptThread *r_a1;
     void *pC0;
     void *p40;
-    register u32 v1 __asm__("$3"); /* DEBT(REG): reuse v1 for colour and draw ID */
+    register uptr v1 __asm__("$3"); /* DEBT(REG): reuse v1 for colour and draw ID */
     void *p80;
     u32 alpha;
     u32 flg;
     u32 params;
-    u32 pkt;
+    uptr pkt;
     Chr *hd;
 
     c808080 = 0x808080;
@@ -1015,15 +1015,15 @@ void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *
     flg = a3->data.draw.flags;
     a0->textureOffsets.packed = 0;
     a0->flags = flg;
-    v1 = (u32)a2->slots.workBuffer;
+    v1 = (uptr)a2->slots.workBuffer;
     params = a3->data.draw.params.word;
     *(volatile u8 *)&a0->lightLevel = c80;
     a0->baseLevel = c80;
     a0->workBuffer = (void *)v1;
     v1 = a3->data.draw.mode.drawId;
-    pkt = (u32)a2->packetCursor;
+    pkt = (uptr)a2->packetCursor;
     a0->x40 = params;
-    *(volatile u32 *)&a0->packet = pkt;
+    *(volatile uptr *)&a0->packet = pkt;
     a0->drawId = v1;
     a0->lightPositions = (Vec4 *)p40;
     a0->localMatrix = p80;
@@ -1057,9 +1057,9 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     int r_a4;
     int neg1;
     u32 flg;
-    u32 wb;
+    uptr wb;
     u32 params;
-    u32 pkt;
+    uptr pkt;
     u32 did;
 
     c808080 = 0x808080;
@@ -1080,7 +1080,7 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
     flg = r_a3->data.draw.flags;
     a0->textureOffsets.packed = 0;
     a0->flags = flg;
-    wb = (u32)r_a2->slots.workBuffer;
+    wb = (uptr)r_a2->slots.workBuffer;
     params = r_a3->data.draw.params.word;
     {
         volatile OpMdDrawReq *draw = a0; /* DEBT(FAKE): forces reloads of the request */
@@ -1089,7 +1089,7 @@ void *opps_mdc_init_notc(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, Script
         draw->baseLevel = c80;
     }
     a0->x40 = params;
-    pkt = (u32)r_a2->packetCursor;
+    pkt = (uptr)r_a2->packetCursor;
     did = r_a3->data.draw.mode.drawId;
     a0->packet = (u8 *)pkt;
     a0->drawId = did;

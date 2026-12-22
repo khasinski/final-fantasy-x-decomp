@@ -96,7 +96,7 @@ extern s32 g_pppFpPdtActiveFlag;
 extern u8 g_pppFpHeapBuf[];
 extern char g_pppFpHeapAllocName[];
 extern char g_pppFpPacketAllocName[];
-void pppFpInitHeapDisplay(int);
+void pppFpInitHeapDisplay(HeapMgr *heap);
 void sceVu0UnitMatrix(void *);
 
 void pppSetFpPdt(FpPdtTbl *pdt)
@@ -117,7 +117,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
     }
 
     g_pppFpHeapUsed = g_pppFpHeapMaxUse = 0;
-    pppFpInitHeapDisplay((int)&g_pppFpHeapMgr);
+    pppFpInitHeapDisplay(&g_pppFpHeapMgr);
     g_pppFpPdtActiveFlag = 0;
 
     for (i = 0; i < g_pppFpPdt->header.count; i++) {
@@ -164,10 +164,10 @@ void pppSetFpPdt(FpPdtTbl *pdt)
     }
 }
 
-void pppFpInitHeapDisplay(int a)
+void pppFpInitHeapDisplay(HeapMgr *heap)
 {
     op_heap_display_set(0x601);
-    op_heap_display_set_heap(a, 0x8603);
+    op_heap_display_set_heap((sptr)heap, 0x8603);
     g_pppFpHeapDisplayFlag = 1;
 }
 
@@ -573,7 +573,7 @@ void pppFpLoop(void)
                 _pppAllFreePObject(s80);
                 g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
                 ent = &g_pppFpPdt->ents[i];
-                _pppStartPart(s80, 0x1000, g_pppFpPdt->header.parts[ent->partIndex], 1);
+                _pppStartPart(s80, 0x1000, DISC_PTR(PppPdt, DISC_PTR(DISC_WORD(PppPdt), g_pppFpPdt->header.parts)[ent->partIndex]), 1);
                 if (stopAfterStart) {
                     s80->stopMode = PPP_STOP_REQUESTED;
                 }
@@ -583,7 +583,7 @@ void pppFpLoop(void)
     }
     pppFpPointLightProc();
     dbg = FFXIsDebug();
-    used = (s32)g_pppPacketPtr - (s32)g_pppFpPacketBuf;
+    used = (sptr)g_pppPacketPtr - (sptr)g_pppFpPacketBuf;
     if (dbg != 0 && used > g_pppFpPacketSize) {
         func_002EF240(g_pppFpLoopPacketErrFmt, used / 1024);
         BREAK();

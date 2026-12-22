@@ -50,7 +50,7 @@ enum {
 /* The high address bit selects the second interpreter pass. */
 typedef union OpusTaskPCs {
     u16 *pc[OPUS_TASK_COUNT];
-    int tagged[OPUS_TASK_COUNT];
+    sptr tagged[OPUS_TASK_COUNT];
     u_long128 packed;
 } OpusTaskPCs;
 

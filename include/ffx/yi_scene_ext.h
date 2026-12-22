@@ -102,7 +102,7 @@ int Yi_OpenHostFile(char *name);
 int Yi_FileSeek(int a, int b, int c);
 void Yi_FileClose(int a);
 void *rcbgModelNew(void);
-void rcbgModelCreateFromOMD(struct S2Vt *model, int v);
+void rcbgModelCreateFromOMD(struct S2Vt *model, sptr v);
 void rcbgModelSetScale(void *p, float v);
 typedef struct R2OwnerBC { u8 pad0[0xBC]; void *fBC; } R2OwnerBC;
 

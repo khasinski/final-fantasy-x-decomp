@@ -163,7 +163,7 @@ u16 *opu_task(ScriptThread *th, u16 *pc)
         }
     } else {
 found:
-        sub->tasks.tagged[i] = (int)opusJumpAt(pc, 1) | flag;
+        sub->tasks.tagged[i] = (sptr)opusJumpAt(pc, 1) | flag;
         sub->waitTicks[i] = 0;
     }
     return pc + 2;
@@ -292,19 +292,19 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
             int off = redirect->jump;
             register ScriptSub *base __asm__("$2") = (ScriptSub *)((u8 *)first + sh); /* DEBT(REG): Keep the target slot base in v0 for both task fields. */
             register u8 *bp __asm__("$6"); /* DEBT(REG): Keep the per-task byte address in a2 until the final store. */
-            u32 old;
+            uptr old;
             int one;
-            u32 nv;
+            uptr nv;
             s = task & (OPUS_TASK_COUNT - 1);
             v1_ptr = &base->tasks.tagged[s];
             __asm__(""); /* DEBT(ORDER): Compute the command address before the counter address. */
             bp = (u8 *)base + s;
             __asm__ volatile("" : "+r"(v1_ptr) : "r"(bp)); /* DEBT(ORDER): Keep both task addresses and the branch operands live before the load. */
-            old = *(int *)v1_ptr;
+            old = *(sptr *)v1_ptr;
             one = 1;
             nv = old & mask;
-            nv = (u32)pc + nv + off;
-            *(int *)v1_ptr = nv;
+            nv = (uptr)pc + nv + off;
+            *(sptr *)v1_ptr = nv;
             bp[offsetof(ScriptSub, waitTicks)] = one;
         }
         pc += 4;
@@ -513,7 +513,7 @@ u16 *ope_anm(ScriptThread *th, u16 *pc)
     }
     opus_draw_on(&th->pool.slots, th->slotIndex);
     sub->data.draw.playback.anim.current = a->frames;
-    sub->data.draw.playback.anim.packet = (OpShapePacket *)(a->frames[0].offset + (s32)a);
+    sub->data.draw.playback.anim.packet = (OpShapePacket *)(a->frames[0].offset + (sptr)a);
     sub->data.draw.playback.anim.index = 0xFFFF;
     sub->data.draw.playback.anim.delay = 0x200;
     sub->data.draw.playback.anim.tick = 0x200;
@@ -781,7 +781,7 @@ u16 *ope_anmm(ScriptThread *th, u16 *pc)
                     /* SQ aligns down to clear the final quadword, including subIndex. */
                     MMI_SQ_ZERO(0x4C, entry);
                     {
-                        register u32 d __asm__("$3") = ((u32)orig_sub - (u32)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
+                        register u32 d __asm__("$3") = ((uptr)orig_sub - (uptr)th->pool.slots.subs) / sizeof(ScriptSub); /* DEBT(REG): Compute the source slot in v1 before storing its low half. */
                         entry->subIndex = d;
                     }
                     __asm__(""); /* DEBT(ORDER): Commit the slot index before loading the motion vectors. */

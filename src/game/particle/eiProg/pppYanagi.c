@@ -26,7 +26,7 @@ void prcPacketDataClose(ParticleGifPacket *packet) {
     packet->cursor->ul64[1] = 0;
     (++packet->cursor)->ul128 = 0x70000000;
     packet->cursor++;
-    diff = (s32)packet->cursor - (s32)packet->base;
+    diff = (sptr)packet->cursor - (sptr)packet->base;
     if (packet->capacityBytes < diff) {
         func_002EF240(g_PrcAssertFailedFmt, g_PrcAssertPacketSizeInRange, g_PrcSrcFileName, 0x34);
     }
@@ -385,7 +385,7 @@ void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *
     float m170[4][4] __attribute__((aligned(16)));
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     Particle *part;
@@ -411,7 +411,7 @@ void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -495,7 +495,7 @@ void pppDrawShapeFieldRender(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx, T6_PSysW *
 
 void pppDrawShapeFieldStep(PtEmitter *e, PtOwner *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;
@@ -583,7 +583,7 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
     u8 interval;
 
     (void)pad;
-    shape = g_PppCurrentHeapMgr->res[key->model].shape;
+    shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[key->model].shape);
     f0 = 0.0f;
     work->phase.z = f0;
     work->phase.y = f0;
@@ -627,8 +627,8 @@ int pppDrawMdlSeaDrawSetup(YanagiWaveKey *key, YanagiWaveWork *work)
         for (i = 0; i < shape->vc; i++) {
             /* DEBT(CAST): EE GCC needs the byte offset first in both vertex address additions. */
             u32 offset = i * sizeof(*src);
-            s = (T6_LtPt *)(offset + (u32)src);
-            d = (T6_LtPt *)(offset + (u32)work->vertices);
+            s = (T6_LtPt *)(offset + (uptr)src);
+            d = (T6_LtPt *)(offset + (uptr)work->vertices);
             d->x = s->x;
             d->y = s->y;
             d->z = s->z;
@@ -683,7 +683,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (w->key == 0) {
         if (pppDrawMdlSeaDrawSetup(k, w) == 0) {
             return;
@@ -739,7 +739,7 @@ void pppDrawMdlSeaDraw(ScriptWork *base, YanagiWaveKey *k, T6_PrEnt *ctx)
     if (draw.color.channel[3] == 0) {
         return;
     }
-    mdl2 = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl2 = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     draw.flags = 4;
     if (k->flag10 != 0) {
         draw.flags |= 0x10;
@@ -836,7 +836,7 @@ int pppDrawMdlInfDrawSetup(YanagiGridKey *k, YanagiGridWork *w)
     if (id == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[id].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[id].shape);
     if (mdl == 0) {
         return;
     }
@@ -942,7 +942,7 @@ void pppDrawMdlInfDes(ScriptWork *base, T6_PrEnt *ctx)
 
     if (w->vertices != 0) {
         src = w->vertices;
-        shape = g_PppCurrentHeapMgr->res[w->key->model].shape;
+        shape = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[w->key->model].shape);
         dst = omdVertices(shape);
         for (i = 0; i < shape->vc; i++) {
             dst[i].x = src[i].x;
@@ -1015,7 +1015,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (mdl == 0) {
         return;
     }
@@ -1305,7 +1305,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     if (id == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[id].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[id].shape);
     if (mdl == 0) {
         return;
     }
@@ -1326,7 +1326,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
                          : "r"(r0), "r"(v0)
                          : "memory");
     }
-    rcbgPSimCreateFromOMD(sim, (int)mdl, v0[0]);
+    rcbgPSimCreateFromOMD(sim, (sptr)mdl, v0[0]);
     n = key->anchorCount;
     if (n >= 5) {
         n = 4;
@@ -1356,7 +1356,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
             return 0;
         }
         for (j = 0; j < grp->n; j++) {
-            buf[j] = grp->idx[j];
+            buf[j] = DISC_PTR(u16, grp->idx)[j];
         }
         rcbgPSimAddNail(w->simulation, i, buf, grp->n);
         pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, buf);
@@ -1442,7 +1442,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     YanagiSimulationWork *w;
     OmdH *mdl;
     OpMdDrawReq *draw;
-    u32 packetAddress;
+    uptr packetAddress;
     T6_LtPt *points;
     void *normals;
 
@@ -1450,7 +1450,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (mdl == 0) {
         return;
     }
@@ -1501,7 +1501,7 @@ void pppDrawMdlPSimDraw(ScriptWork *base, SimulationEvent *k, T6_PrEnt *ctx)
         draw->viewMatrix = 0;
     }
     draw->specular = 0;
-    packetAddress = *(u32 *)&g_pppPacketPtr; /* DEBT(CAST): read the packet address as an EE word to retain the original load order */
+    packetAddress = *(uptr *)&g_pppPacketPtr; /* DEBT(CAST): read the packet address as an integer to retain the original load order */
     normals = base->normals;
     points = base->pts;
     draw->packet = (u8 *)packetAddress;
@@ -1838,7 +1838,7 @@ void pppDrawMdlCameraTex(YanagiMotionKey *k, YanagiMotion *w) {
     u32 delay;
 
     if (k->model != 0xFFFF) {
-        shape = (k->model + g_PppCurrentHeapMgr->res)->shape;
+        shape = DISC_PTR(OmdH, (k->model + g_PppCurrentHeapMgr->res)->shape);
         if (shape == 0) {
             return;
         }
@@ -1933,7 +1933,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     if (k->model == 0xFFFF) {
         return;
     }
-    mdl = g_PppCurrentHeapMgr->res[k->model].shape;
+    mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[k->model].shape);
     if (mdl == 0) {
         return;
     }
@@ -2218,7 +2218,7 @@ void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_
     float m170[4][4] __attribute__((aligned(16)));
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     Particle *part;
@@ -2244,7 +2244,7 @@ void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -2328,7 +2328,7 @@ void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_
 
 void pppDrawShapeFieldCameraStep(PtEmitterB *e, PtOwnerB *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;

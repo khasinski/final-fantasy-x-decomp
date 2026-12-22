@@ -21,7 +21,7 @@ typedef struct R2ObjA8 {
 R2ObjA8 *rcbgPSimNew(void);
 void rcbgPSimDelete(R2ObjA8 *sim);
 void rcbgPSimCreate(R2ObjA8 *sim, struct S2Vt *model);
-void rcbgPSimCreateFromOMD(R2ObjA8 *sim, int model, float scale);
+void rcbgPSimCreateFromOMD(R2ObjA8 *sim, sptr model, float scale);
 void rcbgPSimAddNail(R2ObjA8 *sim, int which, s32 *indices, int count);
 void rcbgPSimAddDamp(R2ObjA8 *sim, float damping);
 void rcbgPSimAddGravity(R2ObjA8 *sim, float *gravity);

@@ -82,7 +82,7 @@ typedef struct MdcNormalIndex {
 } MdcNormalIndex;
 
 s32 op_md_size_get(void *model);
-s32 op_md_vn_index(OmdH *model, MdcNormalIndex *out, MdcVertexNormals *work);
+sptr op_md_vn_index(OmdH *model, MdcNormalIndex *out, MdcVertexNormals *work);
 
 typedef struct MdcBreakParams {
     u16 completionFlags;

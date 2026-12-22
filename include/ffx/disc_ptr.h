@@ -24,4 +24,13 @@
 #define DISC_MOVE(type, word, offset) ((word) += (offset))
 #endif
 
+/* Type of a word that the original declares as a pointer. A u32 there changes the alias analysis of the EE compiler,
+ * and with it the order of loads and stores. Read the word with DISC_PTR and write it with DISC_STORE. */
+#if defined(_R5900) || defined(__R5900__)
+#define DISC_WORD(type) type *
+#else
+#define DISC_WORD(type) u32
+#endif
+#define DISC_STORE(word, pointer) ((word) = (__typeof__(word))DISC_ADDR(pointer))
+
 #endif

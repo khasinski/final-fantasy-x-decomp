@@ -349,7 +349,7 @@ void sceVu0ClampVector(void *dst, const void *src, float lower, float upper)
                      : "$8", "$9", "memory");
 }
 
-void sceVu0CameraMatrix(s32 arg0, float *arg1, void *arg2, s32 *arg3) {
+void sceVu0CameraMatrix(void *arg0, float *arg1, void *arg2, s32 *arg3) {
     u8 sp[0x10];
     u8 sp10[0x10];
     u8 sp20[0x20];

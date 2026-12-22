@@ -399,7 +399,7 @@ void pppRefract_BuildPackets(Req6630 *req);
 
 void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     T6_ColMgr *mgr = ppvMng;
-    int *slot = ctx->slot;
+    int *slot = PROPERTY_SLOTS(ctx);
     void *w2 = (char *)base + (slot[2] + 0xA0);
     Wk6630 *s0 = (Wk6630 *)((char *)base + (slot[0] + 0xA0));
     s16 *t1;
@@ -438,7 +438,7 @@ void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     req.x30 = col;
     req.x34 = col;
     req.x18 = g_pppPacketPtr;
-    req.x1C = g_PppCurrentHeapMgr->res[msg->idx].shape;
+    req.x1C = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[msg->idx].shape);
     req.x20 = s0->f0 * mgr->pose.scale[0];
     req.x24 = msg->b15;
     req.x44 = base->pts;
@@ -537,7 +537,7 @@ void pppRefract_BuildPackets(Req6630 *req)
         if (hdr[1] != 0) {
             break;
         }
-        hdr = (u8 *)(count * 0x14 + (u32)tri);
+        hdr = (u8 *)(count * 0x14 + (uptr)tri);
         if (count > 0) {
             do {
                 u16 i0 = *(u16 *)(tri + 0xC);
@@ -726,9 +726,9 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
             return;
         }
         buf = op_spr_alloc(0x50);
-        q = g_PppCurrentHeapMgr->res[arg->shape].shape;
+        q = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->shape].shape);
         vtx = omdVertices(q);
-        q = g_PppCurrentHeapMgr->res[arg->tri].shape;
+        q = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->tri].shape);
         p = omdPrimitives(q);
         do {
             ent = (OmdGT3 *)(p + 1);
@@ -841,8 +841,8 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
     sceVu0SubVector((Vec4 *)v, (Vec4 *)m[3], (Vec4 *)dst);
     sceVu0Normalize(v, v);
     req.proj = base->m50;
-    req.mdl = g_PppCurrentHeapMgr->res[arg->shape].shape;
-    req.mdl2 = g_PppCurrentHeapMgr->res[arg->tri].shape;
+    req.mdl = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->shape].shape);
+    req.mdl2 = DISC_PTR(OmdH, g_PppCurrentHeapMgr->res[arg->tri].shape);
     req.mtx = m;
     req.col = col;
     req.v1C = col;

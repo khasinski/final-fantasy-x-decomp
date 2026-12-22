@@ -168,7 +168,7 @@ typedef struct HeapMgr {
     HHead main;
     HHead sub;
     struct T6_LtRes *res;
-    ShapeAnimation **tbl;
+    DISC_WORD(ShapeAnimation) *tbl;
     struct T6_LtGrp *grp;
 } HeapMgr;
 
@@ -225,7 +225,7 @@ typedef struct ParticleLensUpdate {
 
 typedef struct {
     ParticleLensWork *lens;
-    ShapeAnimation **anim;
+    DISC_WORD(ShapeAnimation) *anim;
     u8 count;
     u8 flags;
     s16 spacing;
@@ -237,7 +237,7 @@ typedef struct {
 
 typedef struct AttachWork {
     ParticleLensWork *lens;
-    ShapeAnimation **anim;
+    DISC_WORD(ShapeAnimation) *anim;
     ParticleFrameCursor cursor;
     u16 hC;
     u8 bE;

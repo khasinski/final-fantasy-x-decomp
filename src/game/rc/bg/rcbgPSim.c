@@ -191,7 +191,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
     rcfxParticleResetForce(o->particles);
 }
 
-void rcbgPSimCreateFromOMD(R2ObjA8 *o, int n, float f) {
+void rcbgPSimCreateFromOMD(R2ObjA8 *o, sptr n, float f) {
     S2Vt *t = rcbgModelNew();
 
     rcbgModelCreateFromOMD(t, n);

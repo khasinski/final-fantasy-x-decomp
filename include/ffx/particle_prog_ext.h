@@ -10,12 +10,15 @@
 void KeMdl_Draw(ScriptWork *base, s32 modelIndex, ParticleColor16 *color, s32 paletteOffset, s32 uOffset,
                    s32 vOffset, u8 flags, ParticleModelMatrix *secondMatrix, u16 *scale, u32 specular);
 
+/* Byte offsets of the work areas of one property. */
+#define PROPERTY_SLOTS(ctx) DISC_PTR(s32, (ctx)->slot)
+
 /* DEBT(CAST): work-area element types unknown, accessed at base + slot offset + literal */
 #define SLOT_WORK(type, base, ctx, i) \
-    ((type *)((char *)(base) + ((ctx)->slot[i] + (int)sizeof(ScriptWork))))
+    ((type *)((char *)(base) + (PROPERTY_SLOTS(ctx)[i] + (int)sizeof(ScriptWork))))
 
 #define SLOT_FIELD(type, base, ctx, i, ofs) \
-    (*(type *)((ctx)->slot[i] + (base) + (ofs)))
+    (*(type *)(PROPERTY_SLOTS(ctx)[i] + (base) + (ofs)))
 
 
 typedef struct IdTable {

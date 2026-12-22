@@ -60,7 +60,7 @@ static inline void particleScaleRow(Vec4 *dst, Vec4 *src, float f)
 static inline Vec4 *particleTrailPoint(Vec4 *points, int index)
 {
     /* DEBT(CAST): EE adds the scaled index before the ring base. */
-    return (Vec4 *)(index * sizeof(Vec4) + (u32)points);
+    return (Vec4 *)(index * sizeof(Vec4) + (uptr)points);
 }
 
 static inline void particleTrailAdvanceFrame(ParticleTrail *w, const u16 *rate,

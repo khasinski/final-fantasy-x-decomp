@@ -1,6 +1,8 @@
 #ifndef FFX_TYPES_ABM_H
 #define FFX_TYPES_ABM_H
 
+#include "ffx/disc_ptr.h"
+
 /* ======== types from the 0x24DCD0-0x276C38 (w8) ======== */
 
 /* The sentinel holds the count and frame in place of the callback context. */
@@ -425,15 +427,15 @@ typedef struct T6_PrOps {
 } T6_PrOps;
 
 struct T6_PrEnt {
-    T6_PrOps *ops;
+    DISC_WORD(T6_PrOps) ops;   /* an index in the file */
     u16 eventSize;
     u8 pad6[2];
-    PropertyEvent *initialEvent;
-    s32 *slot;                 /* byte offsets into ScriptWork.data */
+    DISC_WORD(PropertyEvent) initialEvent;
+    DISC_WORD(s32) slot;               /* byte offsets into ScriptWork.data */
 };
 
 struct T6_PrDef {
-    T6_PrDef *next;
+    DISC_WORD(T6_PrDef) next;
     u8 pad4[8];
     s32 skipAfterFrame : 1;
     s32 startTime;
@@ -487,9 +489,9 @@ typedef struct T6_LtRes {
     u8 pad4[8];
     s32 tex0Lo;
     s32 tex0Hi;
-    T6_LtPt *pts;
-    void *data18;
-    OmdH *shape;
+    DISC_WORD(T6_LtPt) pts;
+    DISC_WORD(void) data18;
+    DISC_WORD(OmdH) shape;
 } T6_LtRes;
 
 typedef struct FpPdtTbl {

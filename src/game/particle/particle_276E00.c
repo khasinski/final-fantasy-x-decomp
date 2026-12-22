@@ -172,7 +172,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
     float m1B0[4][4] __attribute__((aligned(16)));
     float m1F0[4][4] __attribute__((aligned(16)));
     float pos[4];
-    ShapeAnimation **entry;
+    DISC_WORD(ShapeAnimation) *entry;
     OpShapePacket *shape;
     ShapeAnimation *data;
     Particle *part;
@@ -198,7 +198,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
         shapeWork.draw.secondMatrix = 0;
     }
     shapeWork.draw.field18 = 0;
-    data = *entry;
+    data = DISC_PTR(ShapeAnimation, *entry);
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
@@ -286,7 +286,7 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
 
 void pppShapeCameraDisPosStep(PtEmitterB *e, PtOwnerB *o)
 {
-    ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
+    ShapeAnimation *anim = DISC_PTR(ShapeAnimation, g_PppCurrentHeapMgr->tbl[e->id]);
     Particle *p = o->parts;
     ShapeFrame *k;
     int i;
