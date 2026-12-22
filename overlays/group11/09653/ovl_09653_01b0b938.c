@@ -558,7 +558,7 @@ retry:
             s4->state = 51;
             /* fallthrough */
         case 51: {
-            func_0014D3F0(7, 1, (s32)op_oef2_a_get(D_01B00848, 5, 0));
+            func_0014D3F0(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
             p7280->v.x = 1.0f;
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
