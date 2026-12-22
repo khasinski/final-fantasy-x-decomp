@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 extern u8 D_01B00AF0[], D_01B00B08[], D_01B00850[], D_01B00B28[];
-extern int D_01B00640;
+extern void *D_01B00640;
 extern void func_01B1BA30(void *);
 extern void func_01B2CC48(void *);
 extern void func_01B2D050(void *);
