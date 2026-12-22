@@ -274,32 +274,15 @@ void pppFpSetRotMatrix(Slot80 *slot, int order) {
     f0 = slot->pose.scale[0];
     __asm__(""); /* DEBT(ORDER): load scale before computing the row address */
     m = g_pppWorldMatrix;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%2)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%2)"
-                     : "=&r"(v3)
-                     : "f"(f0), "r"(m)
-                     : "memory");
+    VU0_SCALE_XYZ_VF9(m, f0, v3);
 
     p1 = &m->basis[1];
     f0 = slot->pose.scale[1];
-    __asm__ volatile("qmtc2.ni %0, $vf9" : : "r"(f0));
-    __asm__ volatile("lqc2 $vf10, 0(%0)" : : "r"(p1) : "memory");
-    __asm__ volatile("vmulx.xyz $vf10, $vf10, $vf9x");
-    __asm__ volatile("sqc2 $vf10, 0(%0)" : : "r"(p1) : "memory");
+    VU0_SCALE_XYZ_BITS_INPLACE(p1, f0);
 
     f0 = slot->pose.scale[2];
     p2 = &m->basis[2];
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "qmtc2.ni %0, $vf9\n"
-                     "lqc2     $vf10, 0(%2)\n"
-                     "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                     "sqc2     $vf10, 0(%2)"
-                     : "=&r"(v3)
-                     : "f"(f0), "r"(p2)
-                     : "memory");
+    VU0_SCALE_XYZ_VF9(p2, f0, v3);
 
     {
         register float f1 __asm__("$f1") = slot->pose.position.x; /* DEBT(REG): copy x and z through f1 */
@@ -388,48 +371,15 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
             sceVu0CopyMatrix(gm, attachment->mtx);
             ((s32 (*)(void *, void *, void *))sceVu0MulMatrix)(gm, m, gm);
             out = tmp;
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "vmul.xyz $vf10, $vf10, $vf10\n"
-                             "vmove.xyz $vf9, $vf10\n"
-                             "vaddx.y  $vf9, $vf9, $vf9x\n"
-                             "vaddy.z  $vf9, $vf9, $vf9y\n"
-                             "vsqrt    Q, $vf9z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf10, $vf0, Q\n"
-                             "sqc2     $vf10, 0(%1)"
-                             :
-                             : "r"(gm), "r"(out)
-                             : "memory");
+            vu0_length_xyz_to(out, gm);
             v = tmp[0];
             s80->pose.scale[0] = v;
 
             r1 = gm + 0x10;
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "vmul.xyz $vf10, $vf10, $vf10\n"
-                             "vmove.xyz $vf9, $vf10\n"
-                             "vaddx.y  $vf9, $vf9, $vf9x\n"
-                             "vaddy.z  $vf9, $vf9, $vf9y\n"
-                             "vsqrt    Q, $vf9z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf10, $vf0, Q\n"
-                             "sqc2     $vf10, 0(%1)"
-                             :
-                             : "r"(r1), "r"(out)
-                             : "memory");
+            VU0_LENGTH_XYZ_TO(out, r1);
             gm += 0x20;
             s80->pose.scale[1] = v;
-            __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                             "vmul.xyz $vf10, $vf10, $vf10\n"
-                             "vmove.xyz $vf9, $vf10\n"
-                             "vaddx.y  $vf9, $vf9, $vf9x\n"
-                             "vaddy.z  $vf9, $vf9, $vf9y\n"
-                             "vsqrt    Q, $vf9z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf10, $vf0, Q\n"
-                             "sqc2     $vf10, 0(%1)"
-                             :
-                             : "r"(gm), "r"(out)
-                             : "memory");
+            vu0_length_xyz_to(out, gm);
             s80->pose.scale[2] = v;
         } else {
             u8 *gm = (u8 *)g_pppWorldMatrix;
@@ -468,18 +418,7 @@ void pppFpInfPrint(void)
     ((s32 (*)(void *, void *, void *))sceVu0SubVector)(&diff, &ply_pos, &cam_pos);
     {
         Vec4 *out = &len_vec;
-        __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                         "vmul.xyz $vf10, $vf10, $vf10\n"
-                         "vmove.xyz $vf9, $vf10\n"
-                         "vaddx.y  $vf9, $vf9, $vf9x\n"
-                         "vaddy.z  $vf9, $vf9, $vf9y\n"
-                         "vsqrt    Q, $vf9z\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf10, $vf0, Q\n"
-                         "sqc2     $vf10, 0(%1)"
-                         :
-                         : "r"(&diff), "r"(out)
-                         : "memory");
+        vu0_length_xyz_to(out, &diff);
     }
     dist = len_vec.x;
     op_num_xy_set(2, 2);

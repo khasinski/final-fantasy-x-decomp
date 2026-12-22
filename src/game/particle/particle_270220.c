@@ -208,18 +208,12 @@ void pppEiWindFun(ScriptWork *base, ConeForceKey *k, T6_PrEnt *ctx)
     }
     if (k->frameTime == base->frameTime) {
         float r2, r;
-        int bits;
 
         w->force.direction = k->direction;
         w->force.radius = k->radius;
         w->force.spread = k->spread;
         r2 = w->force.radius * w->force.radius + w->force.spread * w->force.spread;
-        __asm__ volatile("qmtc2.ni %0, $vf2" : : "r"(r2));
-        __asm__ volatile("vsqrt Q, $vf2x");
-        __asm__ volatile("vwaitq");
-        __asm__ volatile("vaddq.x $vf2, $vf0, Q");
-        __asm__ volatile("qmfc2.ni %0, $vf2" : "=r"(bits));
-        __asm__ volatile("mtc1 %1, %0" : "=f"(r) : "r"(bits) : "memory");
+        r = vu0_sqrt_vf2(r2);
         w->force.minDot = w->force.radius / r;
         if (g_pppUpdatePaused == 0) {
             w->force.strength += k->strength;
@@ -260,23 +254,7 @@ void pppEiWfacc(ScriptWork *base, ConeForceEvent *param, T6_PrEnt *ctx)
     vec[0] = p0[0] - origin[0];
     vec[1] = p0[1] - origin[1];
     vec[2] = p0[2] - origin[2];
-    __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                     "vadd.xyz $vf8, $vf0, $vf10\n"
-                     "vmul.xyz $vf10, $vf10, $vf10\n"
-                     "vmove.xyz $vf9, $vf10\n"
-                     "vaddx.y  $vf9, $vf9, $vf9x\n"
-                     "vaddy.z  $vf9, $vf9, $vf9y\n"
-                     "vsqrt    Q, $vf9z\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf10, $vf0, Q\n"
-                     "qmfc2.ni %0, $vf10\n"
-                     "vdiv     Q, $vf0w, $vf10x\n"
-                     "vwaitq\n"
-                     "vmulq.xyz $vf9, $vf8, Q\n"
-                     "sqc2     $vf9, 0(%1)"
-                     : "=&r"(dist)
-                     : "r"(vec)
-                     : "memory");
+    dist = vu0_normalize_xyz_vf8(vec);
     if (dist < cone->radius) {
         dot = sceVu0InnerProduct(&cone->direction.vector, vec);
         if (dot > cone->minDot) {

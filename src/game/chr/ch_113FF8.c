@@ -23,52 +23,6 @@ typedef struct ClothVec4 {
 
 float sqrtf(float x);
 
-static __inline__ void vu0_add(void *dst, void *a, void *b)
-{
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0(%1)\n"
-        "lqc2       $vf5, 0x0(%2)\n"
-        "vadd.xyz   $vf6, $vf4, $vf5\n"
-        "sqc2       $vf6, 0x0(%0)\n"
-        : : "r"(dst), "r"(a), "r"(b));
-}
-
-static __inline__ void vu0_sub(void *dst, void *a, void *b)
-{
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0(%1)\n"
-        "lqc2       $vf5, 0x0(%2)\n"
-        "vsub.xyz   $vf6, $vf4, $vf5\n"
-        "sqc2       $vf6, 0x0(%0)\n"
-        : : "r"(dst), "r"(a), "r"(b));
-}
-
-static __inline__ float vu0_dot(void *a, void *b)
-{
-    float ret;
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0(%1)\n"
-        "lqc2       $vf5, 0x0(%2)\n"
-        "vmul.xyz   $vf5, $vf4, $vf5\n"
-        "vaddy.x    $vf5, $vf5, $vf5y\n"
-        "vaddz.x    $vf5, $vf5, $vf5z\n"
-        "qmfc2.ni   $2, $vf5\n"
-        "mtc1       $2, %0\n"
-        : "=f"(ret) : "r"(a), "r"(b) : "$2");
-    return ret;
-}
-
-static __inline__ void vu0_scale(void *dst, void *src, float s)
-{
-    __asm__ volatile(
-        "lqc2       $vf4, 0x0(%1)\n"
-        "mfc1       $8, %2\n"
-        "qmtc2.ni   $8, $vf5\n"
-        "vmulx.xyz  $vf6, $vf4, $vf5x\n"
-        "sqc2       $vf6, 0x0(%0)\n"
-        : : "r"(dst), "r"(src), "f"(s) : "$8");
-}
-
 void Sg_ClothRodMaxPin(ClothSpring *c, int n, ClothVec4 *verts)
 {
     ClothVec4 *sp = (ClothVec4 *)0x70000000;
@@ -78,12 +32,12 @@ void Sg_ClothRodMaxPin(ClothSpring *c, int n, ClothVec4 *verts)
         ClothVec4 *v1 = &verts[c->h2];
         float d2;
 
-        vu0_sub(sp, v1, v0);
-        d2 = vu0_dot(sp, sp);
+        vu0_sub_xyz_vf4(sp, v1, v0);
+        d2 = vu0_dot_xyz_vf4(sp, sp);
         if (d2 > c->f8) {
             float d = sqrtf(d2);
-            vu0_scale(sp, sp, c->f4 / d);
-            vu0_add(v1, v0, sp);
+            vu0_scale_xyz_vf4(sp, sp, c->f4 / d);
+            vu0_add_xyz_vf4(v1, v0, sp);
         }
     }
 }
@@ -97,13 +51,13 @@ void Sg_ClothRodMax(ClothSpring *c, int n, ClothVec4 *verts)
         ClothVec4 *v1 = &verts[c->h2];
         float d2;
 
-        vu0_sub(sp, v1, v0);
-        d2 = vu0_dot(sp, sp);
+        vu0_sub_xyz_vf4(sp, v1, v0);
+        d2 = vu0_dot_xyz_vf4(sp, sp);
         if (d2 > c->f8) {
             float d = sqrtf(d2);
-            vu0_scale(sp, sp, ((d - c->f4) / d) * 0.5f);
-            vu0_add(v0, v0, sp);
-            vu0_sub(v1, v1, sp);
+            vu0_scale_xyz_vf4(sp, sp, ((d - c->f4) / d) * 0.5f);
+            vu0_add_xyz_vf4(v0, v0, sp);
+            vu0_sub_xyz_vf4(v1, v1, sp);
         }
     }
 }
@@ -117,12 +71,12 @@ void Sg_ClothRodMinPin(ClothSpring *c, int n, ClothVec4 *verts)
         ClothVec4 *v1 = &verts[c->h2];
         float d2;
 
-        vu0_sub(sp, v1, v0);
-        d2 = vu0_dot(sp, sp);
+        vu0_sub_xyz_vf4(sp, v1, v0);
+        d2 = vu0_dot_xyz_vf4(sp, sp);
         if (d2 < c->f8) {
             float d = sqrtf(d2);
-            vu0_scale(sp, sp, c->f4 / d);
-            vu0_add(v1, v0, sp);
+            vu0_scale_xyz_vf4(sp, sp, c->f4 / d);
+            vu0_add_xyz_vf4(v1, v0, sp);
         }
     }
 }
@@ -136,13 +90,13 @@ void Sg_ClothRodMin(ClothSpring *c, int n, ClothVec4 *verts)
         ClothVec4 *v1 = &verts[c->h2];
         float d2;
 
-        vu0_sub(sp, v1, v0);
-        d2 = vu0_dot(sp, sp);
+        vu0_sub_xyz_vf4(sp, v1, v0);
+        d2 = vu0_dot_xyz_vf4(sp, sp);
         if (d2 < c->f8) {
             float d = sqrtf(d2);
-            vu0_scale(sp, sp, ((d - c->f4) / d) * 0.5f);
-            vu0_add(v0, v0, sp);
-            vu0_sub(v1, v1, sp);
+            vu0_scale_xyz_vf4(sp, sp, ((d - c->f4) / d) * 0.5f);
+            vu0_add_xyz_vf4(v0, v0, sp);
+            vu0_sub_xyz_vf4(v1, v1, sp);
         }
     }
 }
@@ -157,11 +111,11 @@ void Sg_ClothRodFixPin(ClothSpring *c, int n, ClothVec4 *verts)
         float d2;
         float d;
 
-        vu0_sub(sp, v1, v0);
-        d2 = vu0_dot(sp, sp);
+        vu0_sub_xyz_vf4(sp, v1, v0);
+        d2 = vu0_dot_xyz_vf4(sp, sp);
         d = sqrtf(d2);
-        vu0_scale(sp, sp, c->f4 / d);
-        vu0_add(v1, v0, sp);
+        vu0_scale_xyz_vf4(sp, sp, c->f4 / d);
+        vu0_add_xyz_vf4(v1, v0, sp);
     }
 }
 
@@ -175,12 +129,12 @@ void Sg_ClothRodFix(ClothSpring *c, int n, ClothVec4 *verts)
         float d2;
         float d;
 
-        vu0_sub(sp, v1, v0);
-        d2 = vu0_dot(sp, sp);
+        vu0_sub_xyz_vf4(sp, v1, v0);
+        d2 = vu0_dot_xyz_vf4(sp, sp);
         d = sqrtf(d2);
-        vu0_scale(sp, sp, ((d - c->f4) / d) * 0.5f);
-        vu0_add(v0, v0, sp);
-        vu0_sub(v1, v1, sp);
+        vu0_scale_xyz_vf4(sp, sp, ((d - c->f4) / d) * 0.5f);
+        vu0_add_xyz_vf4(v0, v0, sp);
+        vu0_sub_xyz_vf4(v1, v1, sp);
     }
 }
 
@@ -346,17 +300,7 @@ void Ch_WindGet(Chr *chr, float *x, float *y, float *z)
 
 void Sg_MatrixApplyVec3(Vec4 *dst, const Vec4 *basis, const Vec4 *direction)
 {
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0(%1)\n"
-                     "vmulax.xyzw ACC, $vf4, $vf7x\n"
-                     "vmadday.xyzw ACC, $vf5, $vf7y\n"
-                     "vmaddz.xyzw $vf8, $vf6, $vf7z\n"
-                     "sqc2     $vf8, 0(%2)"
-                     :
-                     : "r"(basis), "r"(direction), "r"(dst)
-                     : "memory");
+    vu0_apply_basis_vf4(dst, basis, direction);
 }
 
 void Ch_ClothSetFast(Chr *c) {
@@ -531,9 +475,9 @@ s32 Sg_ClothStep(Chr *chr)
     f27 = CF(0x820, float);
     wp = &v100;
     f25 = CF(0x824, float);
-    vu0_sub(wp, &CF(0x690, float), &CF(0x6A0, float));
+    vu0_sub_xyz_vf4(wp, &CF(0x690, float), &CF(0x6A0, float));
     f23 = CF(0x14, float) - CF(0x24, float);
-    dist = sqrtf(vu0_dot(wp, wp));
+    dist = sqrtf(vu0_dot_xyz_vf4(wp, wp));
     f28 = 0.0f;
     if (MsBattleCheck() != 0) {
         chr->u828.flags2 &= ~(1UL << 34);
@@ -602,7 +546,7 @@ s32 Sg_ClothStep(Chr *chr)
                 v150.x = work->f20 - m1[12];
                 v150.y = work->f24 - m1[13];
                 v150.z = work->f28 - m1[14];
-                len = vu0_dot(&v150, &v150);
+                len = vu0_dot_xyz_vf4(&v150, &v150);
                 len = sqrtf(len);
                 if (f24 < len) {
                     soft = 0;
@@ -748,8 +692,8 @@ s32 Sg_ClothStep(Chr *chr)
                         cw = (ClothVec4 *)(CF(0x324, u8 *) + ci * 0x60);
 
                         if (col->h8 == 0) {
-                            vu0_sub(spr, v, cw);
-                            len = vu0_dot(spr, spr);
+                            vu0_sub_xyz_vf4(spr, v, cw);
+                            len = vu0_dot_xyz_vf4(spr, spr);
                             if (len < col->f4) {
                                 len = sqrtf(len);
                                 spr->x /= len;
@@ -767,25 +711,25 @@ s32 Sg_ClothStep(Chr *chr)
                             float d;
                             float e;
 
-                            vu0_sub(&v1D0, v, cw);
-                            d = vu0_dot(&v1D0, cw + 1);
-                            vu0_scale(spr, cw + 1, d);
-                            vu0_sub(spr, &v1D0, spr);
-                            e = vu0_dot(spr, spr);
+                            vu0_sub_xyz_vf4(&v1D0, v, cw);
+                            d = vu0_dot_xyz_vf4(&v1D0, cw + 1);
+                            vu0_scale_xyz_vf4(spr, cw + 1, d);
+                            vu0_sub_xyz_vf4(spr, &v1D0, spr);
+                            e = vu0_dot_xyz_vf4(spr, spr);
                             d = d * col->fC;
                             len = e + d * d;
                             if (len < col->f4) {
                                 len = col->f0 / sqrtf(len);
-                                vu0_scale(spr, &v1D0, len);
-                                vu0_add(v, cw, spr);
+                                vu0_scale_xyz_vf4(spr, &v1D0, len);
+                                vu0_add_xyz_vf4(v, cw, spr);
                             }
                         } else if (col->h8 == 1) {
-                            vu0_sub(spr, v, cw);
-                            len = vu0_dot(spr, cw + 1);
+                            vu0_sub_xyz_vf4(spr, v, cw);
+                            len = vu0_dot_xyz_vf4(spr, cw + 1);
                             if (len < 0.0f) {
                                 len = len * 1.2f;
-                                vu0_scale(spr, cw + 1, len);
-                                vu0_sub(v, v, spr);
+                                vu0_scale_xyz_vf4(spr, cw + 1, len);
+                                vu0_sub_xyz_vf4(v, v, spr);
                             }
                         }
                     }
@@ -849,38 +793,17 @@ s32 Sg_ClothStep(Chr *chr)
 
 void Sg_VecAdd(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0(%1)\n"
-                     "vadd.xyz $vf6, $vf4, $vf5\n"
-                     "sqc2     $vf6, 0(%2)"
-                     :
-                     : "r"(a), "r"(b), "r"(dst)
-                     : "memory");
+    vu0_add_xyz_vf4(dst, a, b);
 }
 
 void Sg_VecSub(Vec4 *dst, const Vec4 *a, const Vec4 *b)
 {
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0(%1)\n"
-                     "vsub.xyz $vf6, $vf4, $vf5\n"
-                     "sqc2     $vf6, 0(%2)"
-                     :
-                     : "r"(a), "r"(b), "r"(dst)
-                     : "memory");
+    vu0_sub_xyz_vf4(dst, a, b);
 }
 
 float Sg_VecDot(const Vec4 *a, const Vec4 *b)
 {
-    u32 bits;
-    float dot;
-    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(a) : "memory");
-    __asm__ volatile("lqc2 $vf5, 0(%0)" : : "r"(b) : "memory");
-    __asm__ volatile("vmul.xyz $vf5, $vf4, $vf5");
-    __asm__ volatile("vaddy.x $vf5, $vf5, $vf5y");
-    __asm__ volatile("vaddz.x $vf5, $vf5, $vf5z");
-    __asm__ volatile("qmfc2.ni %0, $vf5" : "=r"(bits));
-    __asm__ volatile("mtc1 %1, %0" : "=f"(dot) : "r"(bits));
-    return dot;
+    return vu0_dot_xyz_vf4(a, b);
 }
 
 void Sg_VecScale(Vec4 *dst, const Vec4 *src, float scale)

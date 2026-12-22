@@ -1428,7 +1428,7 @@ void Ch_FunctionHistoryPush(s32 *a0)
         register void *t7 __asm__("$15"); /* DEBT(REG): Pass the return-address slot in t7 to MIPS_STORE_RA. */
         __asm__(""); /* DEBT(ORDER): prevent move t7,sp hoisting into prologue */
         t7 = &ra_save;
-        __asm__ volatile("sw $31, 0(%0)" : : "r"(t7) : "memory");
+        MIPS_STORE_RA(t7);
     }
     func_002F0C10((u8 *)&g_ChrFunctionHistory[g_ChrFunctionHistoryIdx], DISC_PTR(void, a0[1]), 7);
     g_ChrFunctionHistory[g_ChrFunctionHistoryIdx].ra = ra_save;

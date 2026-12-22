@@ -96,7 +96,7 @@ void *SendSpadToMFIFO(void *addr)
             }
             (*(volatile s32 *)&g_SgMfifoFullWaits)++; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
         } while (bytes >= free_bytes);
-        __asm__ volatile("sync.l; sync.p");
+        SYNC_DMA();
         *(volatile u32 *)0x1000D000 = 0x100; /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
         g_SgMfifoSide = 0;
         return (void *)0x70000000;
@@ -123,7 +123,7 @@ void *SendSpadToMFIFO(void *addr)
             }
             (*(volatile s32 *)&g_SgMfifoFullWaits)++; /* volatile: VIF1/fromSPR ring-buffer wait spin counter */
         } while (bytes >= free_bytes);
-        __asm__ volatile("sync.l; sync.p");
+        SYNC_DMA();
         *(volatile u32 *)0x1000D000 = 0x100; /* volatile: DMA D8_CHCR (fromSPR) (HW MMIO) */
         g_SgMfifoSide = 1;
         return (void *)0x70002000;

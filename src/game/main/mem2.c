@@ -42,7 +42,7 @@ void Sg_MemSetRtAddr(s32 a);
 
 void *Sg_MemGetTmp(s32 size)
 {
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&g_SgMemGetTmpRtAddr) : "$15", "memory");
+    MIPS_STORE_RA_T7(&g_SgMemGetTmpRtAddr);
     Sg_MemSetRtAddr(g_SgMemGetTmpRtAddr);
     return Sg_MemGet(0, 0, 0xE, size, 0);
 }

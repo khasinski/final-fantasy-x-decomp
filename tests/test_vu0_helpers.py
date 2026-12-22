@@ -1,0 +1,649 @@
+#!/usr/bin/env python3
+"""Compare the C version of every VU0/MMI helper with its assembly (python3 -P tests/test_vu0_helpers.py).
+
+The assembly is not rewritten here: it is taken from the headers as the PS2 build sees them (clang -E -D_R5900) and run by the
+small interpreter below on random data. The C version is compiled with clang and gets the same data. A register lane
+that the assembly never set is unknown; what it stores from there is not compared. Values may differ in the last bits."""
+import ctypes, math, os, random, re, shutil, struct, subprocess, tempfile, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PPP = "src/game/particle/eiProg/"
+SIZE = 0x400  # bytes behind each pointer argument
+BASE = 0x10000
+
+# name: (argument kinds, C statements). Kinds: p = floats, h = s16, i = small ints, b = bytes, m = mixed (set up by FIXUP),
+# f = float value, F = float out, I = int out; the arguments are called a0, a1, ... in order.
+def call(name, kinds):
+    return kinds, "%s(%s);" % (name, ", ".join("a%d" % i for i in range(len(kinds))))
+
+CASES = {n: call(n, k) for k, names in {
+    "p": "VU0_STORE_UNIT_W VU0_STORE_UNIT_W_NOP MMI_ZERO_MAT4 MMI_SD_ZERO_NOP",
+    "pp": """MMI_COPY_VEC_A3 MMI_COPY_VEC_A3_SRC_FIRST MMI_COPY_VEC_T0 VU0_KE_COPY_XYZW VU0_COPY_VEC_VF31 RC_VEC4_COPY RC_VEC4_FTOI4
+             VU0_FTOI4_VF31 vu0_ftoi0_vf31 VU0_ABM_FTOI4XY VU0_ADD_XYZ_INPLACE VU0_ADD_XYZ_VF31_INPLACE VU0_SUB_XYZ_VF31_INPLACE
+             VU0_ADD_XYZW_VF10_INPLACE VU0_KE_FTOI0_SB4 vu0_length_xyz_to VU0_LENGTH_XYZ_TO_V0 VU0_SCALE_BASIS_VF9_INPLACE""",
+    "ppp": """VU0_MUL_MATRIX VU0_ABM_MUL_MATRIX VU0_ABM_MUL_MATRIX_SRC_FIRST VU0_ABM_APPLY_POINT VU0_ABM_APPLY_POINT_SRC_FIRST
+              VU0_KE_APPLY_MATRIX RC_VEC3_SUB RC_VEC3_ADD VU0_KE_SUB_XYZW VU0_KE_ADD_XYZW VU0_ADD_XYZ VU0_ADD_XYZ_SRC_FIRST
+              VU0_ADD_XYZW_VF10 vu0_add_xyz_vf4 vu0_sub_xyz_vf4 vu0_apply_basis_vf4 vu0_mul_xyz_vf10 VU0_MUL_ADD_XYZ_VF10
+              vu0_scale_basis_vf9 vu0_ribbon_basis""",
+    "pppp": "VU0_LERP3_256",
+    "ppf": """VU0_SCALE_XYZ RC_VEC3_SCALE VU0_KE_SCALE_XYZ VU0_KE_SCALE_XYZW VU0_SCALE_XYZ_VF1 VU0_SCALE_XYZ_VF31
+              vu0_scale_xyz_vf4""",
+    "pf": "VU0_ABM_PERSP_DIV VU0_SCALE_XYZW_VF1_INPLACE VU0_DIV_XYZ_INPLACE VU0_SCALE_XYZ_BITS_INPLACE vu0_scale_xyz_vf31",
+    "pppff": "VU0_WEIGHTED_BLEND_XYZ", "phh": "MMI_MUL_COLOR mmi_add_s16x4 VU0_ABM_PACK_XY_OFS", "pii": "mmi_add_s32x4",
+    "ph": "VU0_ABM_PACK_XYZ1 VU0_ABM_PACK_XY_FIX12", "Fp": "VU0_LENGTH_XYZ_A3", "Fpp": "VU0_ABM_DIST2 VU0_DISTANCE_XYZ_VF9",
+    "Ff": "VU0_SQRT VU0_ABM_SQRT", "If": "VU0_FTOI0 VU0_ABM_FTOI0", "F": "VU0_RAND_UNIT",
+}.items() for n in names.split()}
+CASES.update({
+    "VU0_KE_LENGTH_XYZ": ("Fp", "a0 = VU0_KE_LENGTH_XYZ(a1);"),
+    "vu0_dot_xyz_vf4": ("Fpp", "a0 = vu0_dot_xyz_vf4(a1, a2);"),
+    "vu0_sqrt_vf2": ("Ff", "a0 = vu0_sqrt_vf2(a1);"),
+    "vu0_normalize_xyz_vf8": ("Fp", "a0 = vu0_normalize_xyz_vf8(a1);"),
+    "VU0_FTOI0_INPLACE": ("If", "VU0M_COPY(a0, a1); VU0_FTOI0_INPLACE(a0);"),
+    "VU0_SCALE_XYZ_VF9": ("Ipf", "VU0_SCALE_XYZ_VF9(a1, a2, a0); a0 = 0;"),
+    "VU0_FTOI0_CLAMP255_SB": ("pp", "VU0_FTOI0_CLAMP255_SB(a0, 5, a1, 8);"),
+    "VU0_FTOI0_SHL16_SW": ("pp", "VU0_FTOI0_SHL16_SW(a0, 4, a1, 8);"),
+    "MMI_ABM_COLOR_SCALE": ("Ibh", "u_long128 k; MMI_LQV(k, 0, a2); MMI_ABM_COLOR_SCALE(a0, a1, k);"),
+    "MMI_ABM_LERP_COLOR": ("Iffh", "u_long128 k; MMI_LQV(k, 0, a3); VU0M_COPY(a0, a1); MMI_ABM_LERP_COLOR(a0, a2, k);"),
+    "RC_VEC4_SCALE_VF31": ("ppf", "RC_VEC4_SCALE_VF31(a1, a2); VU0_SQC2(31, 0, a0);"),
+    "VU0_ABM_XFORM_XY4": ("php", "VU0_LQC2(28, 0, a2); VU0_LQC2(29, 16, a2); VU0_LQC2(30, 32, a2); VU0_LQC2(31, 48, a2); "
+                          "VU0_ABM_XFORM_XY4(a0, a1);"),
+    "VU0_MORPH_S16_POINT": ("hhhf", "vu0_morph_weight(a3); VU0_MORPH_S16_POINT(a0, a1, a2); VU0_MORPH_S16_POINT(a0, a1, a2);"),
+    "VU0_LOAD_VF1_I": ("ppp", "VU0_LOAD_VF1_I(a1, a2); VU0_SQC2(1, 0, a0);"),
+    "clip": ("Ippp", "a0 = 0x3F; vu0_clip_begin(a1); VU0_CLIP_NEXT(a2, a0); VU0_CLIP_NEXT(a2, a0);"),
+    "clip one": ("Ipp", "a0 = 0x3F; vu0_clip_begin(a1); VU0_CLIP_NEXT(a2, a0);"),
+    "normalize array": ("p", "vu0_normalize_begin(a0); vu0_normalize_length(); vu0_normalize_step(mips_add_ptr(16, a0)); "
+                        "vu0_normalize_length(); vu0_normalize_step(mips_add_ptr(32, a0));"),
+    "cull": ("pppppp", "VU0_LOAD_MATRIX_ROWS(a5); YIR_CULL_XFORM(a0, a1, a2, a3, a4); YIR_VF5_LENGTH(a0);"),
+    "tail": ("ppppppp", "VU0_TAIL_SETUP(a0, a1, a2); VU0_TAIL_LOAD_RING(a3, a4, a5, a6); VU0_LQC2(2, 0, a2); VU0_LQC2(3, 16, a2); "
+             "VU0_LQC2(4, 32, a2); VU0_TAIL_AXES_POS(a3); VU0_TAIL_ROLL_AXES(a4); VU0_TAIL_PROJECT(); VU0_TAIL_STORE(a0); "
+             "VU0_TAIL_SEG_LENGTH(a1); VU0_TAIL_LERP(a2); VU0_SQC2(29, 0, a3); VU0_TAIL_NEXT(a5); VU0_TAIL_STORE(a6);"),
+    "gradient": ("Im", "pppBuildTextureGradient(a1); VU0_GET_MAC_FLAGS(a0); a0 &= 0x40; pppStoreTextureNormal(a1);"),
+    "gradient reversed": ("m", "pppBuildTextureGradient(a0); pppReverseTextureGradient(); pppStoreTextureNormal(a0);"),
+    "bump": ("Immpppp", "KeBmpReq r; r.mtx = a3; r.proj = a4; r.col = a5; r.v1C = a5; r.light = a6; keBmpSetup(a2, &r); "
+             "keBmpLoadTextureTags(a2); KE_BMP_TRI_BEGIN(a0, a1, a2, a3); a0 &= 0xC0; STOP_IF(a0); "
+             "KE_BMP_TRI_NEXT(a0, a1, a2, KE_BMP_EMIT0, KE_BMP_LIGHT1, 1); a0 &= 0xC0; STOP_IF(a0); "
+             "KE_BMP_TRI_NEXT(a0, a1, a2, KE_BMP_EMIT1, KE_BMP_LIGHT2, 2); a0 &= 0xC0; STOP_IF(a0); "
+             "KE_BMP_TRI_FINISH(a0, a1, a2); a0 = 0;"),
+})
+for mode in range(8):
+    CASES["refract %d" % mode] = ("Impmpmpp", "PPP_REFRACT_INIT_VU0(a4, a2, a3, a1, a6, a7); PPP_REFRACT_DRAW_TRI(a1, a5, %d, %d, %d, a7, a0); "
+                                  "a0 &= 0xC0;" % (mode & 1, mode >> 1 & 1, mode >> 2))
+
+
+# (pointer argument, offset) of lanes that the asm fills from left-over registers and nobody reads
+IGNORE = {"tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}}
+
+
+def put(buf, off, fmt, *v):
+    struct.pack_into("<" + fmt, buf, off, *v)
+
+
+def fix_projection(m):
+    put(m, 0, "16f", 900, 0, 0, 0, 0, 900, 0, 0, 2048, 2048, 1, 1, 0, 0, 500, 0)
+
+
+def fix_view(m):
+    put(m, 0, "16f", .8, .1, .2, 0, -.1, .9, .1, 0, -.2, 0, .9, 0, 5, -7, 300, 1)
+
+
+def fixup(name, mem, rng):
+    """Data for the helpers that only make sense with integers and matrices in the right places."""
+    ints = lambda n, k: [rng.randint(-k, k) for _ in range(n)]
+    if name.startswith("gradient"):
+        put(mem[-1], 32, "12i", *ints(12, 500))
+    elif name == "bump":
+        fix_projection(mem[3]), fix_view(mem[2])
+        # projection includes the view translation: put it in the z row's place
+        put(mem[3], 48, "4f", 2048 * 300, 2048 * 300, 500, 300)
+        put(mem[1], 0xB0, "12i", *ints(12, 90))
+        put(mem[1], 0x120, "12i", *ints(12, 4096))
+        put(mem[1], 0x150, "4f", *[rng.uniform(-1, 1) for _ in range(4)])
+        put(mem[1], 0x160, "12i", *ints(12, 4096))
+    elif name.startswith("refract"):
+        fix_projection(mem[3]), fix_view(mem[1])
+        put(mem[0], 0x60, "12i", *ints(12, 90))
+        put(mem[0], 0xC0, "4i", *ints(4, 4000))
+
+
+# ---- the interpreter: a 128-bit register is a list of four u32, None where the value is unknown ----
+U32 = 0xFFFFFFFF
+f2b = lambda f: struct.unpack("<I", struct.pack("<f", f))[0]
+b2f = lambda b: struct.unpack("<f", struct.pack("<I", b))[0]
+s32 = lambda b: b - (1 << 32) if b >> 31 else b
+FMAX = b2f(0x7F7FFFFF)
+
+
+def fround(x):
+    if abs(x) > FMAX or x != x:
+        return f2b(math.copysign(FMAX, x))
+    return f2b(x)
+
+
+def lift(fn):
+    return lambda *a: None if None in a else fn(*a)
+
+
+add, sub, mul = (lift(lambda a, b, op=op: fround(op(b2f(a), b2f(b)))) for op in
+                 (lambda a, b: a + b, lambda a, b: a - b, lambda a, b: a * b))
+vmax, vmin = (lift(lambda a, b, op=op: f2b(op(b2f(a), b2f(b)))) for op in (max, min))
+sqrt = lift(lambda a: fround(math.sqrt(abs(b2f(a)))))
+
+
+@lift
+def div(a, b):
+    a, b = b2f(a), b2f(b)
+    return fround(a / b) if b else f2b(math.copysign(FMAX, math.copysign(1, a) * math.copysign(1, b)))
+
+
+def split(regs, n):
+    """lanes as n-bit pieces"""
+    return [None if r is None else r >> s & (1 << n) - 1 for r in regs for s in range(0, 32, n)]
+
+
+def join(parts, n):
+    k = 32 // n
+    return [None if None in parts[i:i + k] else sum(p << n * j for j, p in enumerate(parts[i:i + k])) for i in range(0, len(parts), k)]
+
+
+class Stop(Exception):
+    pass
+
+
+class Machine:
+    def __init__(self, mem):
+        self.mem = mem                       # bytearrays, argument i at BASE * (i + 1)
+        self.unknown = [set() for _ in mem]  # byte offsets that were stored from unknown lanes
+        self.vf = [[None] * 4 for _ in range(32)]
+        self.vf[0] = [0, 0, 0, f2b(1.0)]
+        self.acc, self.gpr = [None] * 4, {0: [0] * 4}
+        self.q = self.i = None
+        self.status = self.mac = self.clip = 0
+        self.r = 0
+
+    def at(self, addr, size):
+        n, off = divmod(addr, BASE)
+        assert 0 < n <= len(self.mem) and off + size <= SIZE, hex(addr)
+        return n - 1, off
+
+    def load(self, addr, n):
+        i, off = self.at(addr, n * 4)
+        return [None if any(o in self.unknown[i] for o in range(o4, o4 + 4)) else struct.unpack_from("<I", self.mem[i], o4)[0]
+                for o4 in range(off, off + n * 4, 4)]
+
+    def store(self, addr, lanes):
+        self.store_bytes(addr, split(lanes, 8))
+
+    def store_bytes(self, addr, data):
+        i, off = self.at(addr, len(data))
+        for o, b in enumerate(data, off):
+            if b is None:
+                self.unknown[i].add(o)
+            else:
+                self.mem[i][o] = b
+                self.unknown[i].discard(o)
+
+    def run(self, text, ops):
+        """ops: list of register lists (inputs and outputs alike), changed in place"""
+        text = re.sub(r"\.rept 5\n(.*?)\.endr", r"\1", text, flags=re.S)
+        lines = [l.split("#")[0].strip() for l in re.split(r"\n|;", text)]
+        lines = [l for l in lines if l and not re.match(r"\.set|\.p2align", l)]
+        labels = {}
+        code = []
+        for l in lines:
+            if re.fullmatch(r"\w+:", l):
+                labels.setdefault(l[:-1], []).append(len(code))
+            else:
+                code.append(l)
+        pc, jump = 0, None
+        while pc < len(code):
+            target = self.step(code[pc], ops)
+            pc += 1
+            if jump is not None:
+                pc, jump = jump, None
+            elif target:
+                assert target[-1] == "f"
+                jump = min(p for p in labels[target[:-1]] if p >= pc)
+
+    def step(self, line, ops):
+        op, _, rest = line.partition(" ")
+        args = [a.strip() for a in rest.split(",")] if rest.strip() else []
+        if op[0] == "v":
+            return self.vu(op, args)
+        if op == ".word":
+            word = int(args[0], 16)
+            assert word & ~(31 << 16) == 0x4A0003BD, line   # vsqrt Q, $vfNx
+            self.q = sqrt(self.vf[word >> 16 & 31][0])
+            return None
+
+        def reg(a):
+            if a[0] == "%":
+                return ops[int(a[1:])]
+            return self.gpr.setdefault(int(a[1:]), [None] * 4)
+
+        def put_reg(a, v):
+            if a != "$0":
+                reg(a)[:] = v
+
+        def addr(a):
+            off, base = re.fullmatch(r"(.*)\((.*)\)", a).groups()
+            off = ops[int(off[1:])][0] if off[:1] == "%" else eval(off or "0")
+            return s32(reg(base)[0]) + s32(off & U32)
+        word = lambda v: [v & U32, None, None, None]
+        val = lambda a: reg(a)[0]
+        op = op.replace(".ni", "")
+        if op == "lqc2":
+            self.vf[int(args[0][3:])] = self.load(addr(args[1]), 4)
+        elif op == "sqc2":
+            self.store(addr(args[1]), self.vf[int(args[0][3:])])
+        elif op == "qmtc2":
+            self.vf[int(args[1][3:])] = list(reg(args[0]))
+        elif op == "qmfc2":
+            put_reg(args[0], self.vf[int(args[1][3:])])
+        elif op == "ctc2":
+            if args[1] == "$vi21":
+                self.i = val(args[0])
+            else:
+                assert args == ["$0", "$vi16"], line
+                self.status = 0
+        elif op == "cfc2":
+            put_reg(args[0], word({"$vi16": self.status, "$vi17": self.mac, "$vi18": self.clip}[args[1]]))
+        elif op in ("mfc1", "move"):
+            put_reg(args[0], reg(args[1]))
+        elif op == "mtc1":
+            put_reg(args[1], reg(args[0]))
+        elif op == "lui":
+            put_reg(args[0], word(int(args[1], 0) << 16))
+        elif op == "lq":
+            put_reg(args[0], self.load(addr(args[1]), 4))
+        elif op == "ld":
+            put_reg(args[0], self.load(addr(args[1]), 2) + [None] * 2)
+        elif op == "lw":
+            put_reg(args[0], word(self.load(addr(args[1]), 1)[0]))
+        elif op == "lh":
+            i, off = self.at(addr(args[1]), 2)
+            put_reg(args[0], word(struct.unpack_from("<h", self.mem[i], off)[0]))
+        elif op in ("sq", "sd", "sw"):
+            self.store(addr(args[1]), reg(args[0])[:{"sq": 4, "sd": 2, "sw": 1}[op]])
+        elif op in ("sh", "sb"):
+            self.store_bytes(addr(args[1]), split(reg(args[0]), 8)[:1 + (op == "sh")])
+        elif op in ("addi", "addiu", "andi"):
+            n = int(args[2], 0)
+            put_reg(args[0], word(val(args[1]) & n if op == "andi" else val(args[1]) + n))
+        elif op in ("add", "and"):
+            a, b = val(args[1]), val(args[2])
+            put_reg(args[0], word(a & b if op == "and" else a + b))
+        elif op == "dsll":
+            put_reg(args[0], word(val(args[1]) << int(args[2])))
+        elif op in ("beqz", "bnez"):
+            return args[1] if (val(args[0]) == 0) == (op == "beqz") else None
+        elif op == "j":
+            return args[0]
+        elif op in ("nop", "mtsab"):
+            assert op == "nop" or args == ["$0", "4"]
+        elif op == "qfsrv":
+            assert args[1] == args[2]
+            put_reg(args[0], reg(args[1])[1:] + reg(args[1])[:1])
+        elif op == "prot3w":
+            a = reg(args[1])
+            put_reg(args[0], [a[1], a[2], a[0], a[3]])
+        elif op[:4] == "pext":
+            n = {"b": 8, "h": 16, "w": 32}[op[5]]
+            hi, lo = split(reg(args[1]), n), split(reg(args[2]), n)
+            k = len(lo) // 2 if op[4] == "u" else 0
+            put_reg(args[0], join([x for p in list(zip(lo, hi))[k:k + len(lo) // 2] for x in p], n))
+        elif op in ("ppacb", "ppach"):
+            n = 8 if op == "ppacb" else 16
+            put_reg(args[0], join(split(reg(args[2]), n)[::2] + split(reg(args[1]), n)[::2], n))
+        elif op == "pmulth":
+            h = lambda a: [x if x is None else x - ((x & 0x8000) << 1) for x in split(reg(a), 16)[::2]]
+            put_reg(args[0], [lift(lambda x, y: x * y & U32)(x, y) for x, y in zip(h(args[1]), h(args[2]))])
+        elif op == "psrlw":
+            put_reg(args[0], [lift(lambda x: x >> int(args[2]))(x) for x in reg(args[1])])
+        elif op in ("paddw", "paddh"):
+            n = 32 if op == "paddw" else 16
+            put_reg(args[0], join([lift(lambda x, y: x + y & (1 << n) - 1)(x, y)
+                                   for x, y in zip(split(reg(args[1]), n), split(reg(args[2]), n))], n))
+        elif op in ("paddsw", "psubsw"):
+            sat = lambda v: max(-1 << 31, min((1 << 31) - 1, v)) & U32
+            g = -1 if op == "psubsw" else 1
+            put_reg(args[0], [lift(lambda x, y: sat(s32(x) + g * s32(y)))(x, y) for x, y in zip(reg(args[1]), reg(args[2]))])
+        else:
+            raise AssertionError("unknown instruction: " + line)
+        return None
+
+    def flags(self, lanes, res):
+        self.mac = 0
+        for k in lanes:
+            if res[k] is None:
+                continue
+            f = b2f(res[k])
+            self.mac |= (f == 0) << 3 - k | (f < 0) << 7 - k
+        self.status |= 0x40 * bool(self.mac & 0xF) | 0x80 * bool(self.mac & 0xF0)
+
+    def vu(self, op, args):
+        op, _, dest = op.partition(".")
+        lanes = ["xyzw".index(c) for c in dest]
+        if op in ("vnop", "vwaitq"):
+            return
+
+        def src(a):
+            """a full register, or one lane of it four times"""
+            if a in ("Q", "I"):
+                return [self.q if a == "Q" else self.i] * 4
+            n, lane = re.fullmatch(r"\$vf(\d+)([xyzw]*)", a).groups()
+            r = self.vf[int(n)]
+            return [r["xyzw".index(lane)]] * 4 if len(lane) == 1 else list(r)
+
+        def write(a, res, flags=False):
+            if flags:
+                self.flags(lanes, res)
+            dst = self.acc if a == "ACC" else self.vf[int(re.match(r"\$vf(\d+)", a)[1])]
+            if dst is not self.vf[0]:
+                for k in lanes:
+                    dst[k] = res[k]
+        if op in ("vdiv", "vsqrt"):
+            self.q = div(src(args[1])[0], src(args[2])[0]) if op == "vdiv" else sqrt(src(args[1])[0])
+        elif op == "vmove":
+            write(args[0], src(args[1]))
+        elif op == "vmr32":
+            a = src(args[1])
+            write(args[0], a[1:] + a[:1])
+        elif op == "vabs":
+            write(args[0], [lift(lambda x: x & 0x7FFFFFFF)(x) for x in src(args[1])])
+        elif op.startswith("vftoi"):
+            k = 1 << int(op[5:])
+            sat = lambda v: max(-1 << 31, min((1 << 31) - 1, v)) & U32
+            write(args[0], [lift(lambda x: sat(int(b2f(x) * k)) if 0 < (x >> 23 & 255) < 255 else sat((-1 if x >> 31 else 1) << 40) if x >> 23 & 255 else 0)(x) for x in src(args[1])])
+        elif op.startswith("vitof"):
+            write(args[0], [lift(lambda x: fround(s32(x) / (1 << int(op[5:]))))(x) for x in src(args[1])])
+        elif op == "vopmula":
+            a, b = src(args[1]), src(args[2])
+            write("ACC", [mul(a[(k + 1) % 3], b[(k + 2) % 3]) for k in range(3)] + [None])
+        elif op == "vopmsub":
+            a, b = src(args[1]), src(args[2])
+            write(args[0], [sub(self.acc[k], mul(a[(k + 1) % 3], b[(k + 2) % 3])) for k in range(3)] + [None])
+        elif op == "vclipw":
+            w = abs(b2f(src(args[1])[0]))
+            new = 0
+            for k in range(3):
+                f = b2f(src(args[0])[k])
+                new |= (f > w) << 2 * k | (f < -w) << 2 * k + 1
+            self.clip = (self.clip << 6 | new) & 0xFFFFFF
+        elif op == "vrxor":
+            self.r = (self.r ^ src(args[1])[0]) & 0x7FFFFF
+        elif op == "vrnext":
+            self.r = (self.r << 1 ^ (self.r >> 4 & 1) ^ (self.r >> 22 & 1)) & 0x7FFFFF
+            write(args[0], [self.r | 0x3F800000] * 4)
+        else:
+            m = re.fullmatch(r"v(add|sub|mul|madd|msub|max|mini)(a?)([xyzwqi]?)", op)
+            if m is None or op in ("vmaxa",):
+                raise AssertionError("unknown instruction: v" + op)
+            a, b = src(args[1]), src(args[2])
+            if m[3] in ("x", "y", "z", "w") and len(args[2].split("vf")[-1].strip("0123456789")) != 1:
+                b = [b["xyzw".index(m[3])]] * 4
+            two = {"add": add, "sub": sub, "mul": mul, "max": vmax, "mini": vmin}
+            if m[1] in two:
+                res = [two[m[1]](x, y) for x, y in zip(a, b)]
+            else:
+                res = [(add if m[1] == "madd" else sub)(c, mul(x, y)) for c, x, y in zip(self.acc, a, b)]
+            assert (args[0] == "ACC") == bool(m[2])
+            write(args[0], res, m[1] not in ("max", "mini"))
+
+
+# ---- C text ----
+def closing(t, i):
+    depth = 0
+    while True:
+        if t[i] == '"':
+            i += 1
+            while t[i] != '"':
+                i += 2 if t[i] == "\\" else 1
+        elif t[i] in "([{":
+            depth += 1
+        elif t[i] in ")]}":
+            depth -= 1
+            if not depth:
+                return i
+        i += 1
+
+
+def split_top(t, sep):
+    out, last, i = [], 0, 0
+    while i < len(t):
+        if t[i] == '"' or t[i] in "([{":
+            if t[i] == '"':
+                i += 1
+                while t[i] != '"':
+                    i += 2 if t[i] == "\\" else 1
+            else:
+                i = closing(t, i)
+        elif t[i] == sep:
+            out.append(t[last:i])
+            last = i + 1
+        i += 1
+    return out + [t[last:]]
+
+
+def bare(e):
+    """An operand without its casts and parentheses"""
+    e = e.strip()
+    while True:
+        new = re.sub(r"^\(\s*(?:const |unsigned )*(?:\w+)\s*\**\s*\)\s*(?=[\w(&])", "", e)
+        if new[:1] == "(" and closing(new, 0) == len(new) - 1:
+            new = new[1:-1].strip()
+        if new == e:
+            return e
+        e = new
+
+
+class Program:
+    """Runs the asm statements of a preprocessed function on a Machine. Only knows the C the helpers use."""
+    def __init__(self, text):
+        self.text = text
+        self.funcs = {}
+        for m in re.finditer(r"^(?:static inline )?[\w ]+?[ *](\w+)\(([^()]*)\)\s*\{", text, re.M):
+            end = closing(text, m.end() - 1)
+            params = [re.findall(r"\w+", p)[-1] for p in m[2].split(",") if p.strip() not in ("", "void")]
+            self.funcs[m[1]] = params, text[m.end():end]
+
+    def value(self, e, env):
+        e = bare(e)
+        if e in env:
+            return env[e]
+        m = re.fullmatch(r"&?\s*(\w+)\s*->\s*(\w+)", e)
+        if m and m[1] in env:
+            return env[m[1]][m[2]]
+        m = re.search(r"\(\(KeBmpWork \*\)0\)->(\w+)\[(\d)\]", e)
+        if m:
+            return [{"pos": 0xB0, "col": 0xE0, "nrm": 0x160}[m[1]] + 16 * int(m[2]), 0, None, None]
+        if re.fullmatch(r"-?(0x)?[0-9A-Fa-f]+", e):
+            return [int(e, 0) & U32, 0, None, None]
+        m = re.fullmatch(r"(\w+)\s*\+\s*(\w+)", e)
+        if m:
+            return [self.value(m[1], env)[0] + self.value(m[2], env)[0], 0, None, None]
+        return None
+
+    def run(self, name, args, machine):
+        params, body = self.funcs[name]
+        env = dict(zip(params, args))
+        return self.block(body, env, machine)
+
+    def block(self, body, env, machine):
+        i, last = 0, None
+        pat = re.compile(r"__asm__ volatile\s*\(|STOP_IF\((\w+)\)|return (\w+);|(\w+) = (\w+);|(\w+) (?:&= |= \w+ & )(\w+);|(\w+)\s*\(|"
+                         r"\br\.(\w+) = (\w+);|(\w+) = \(\{|(_\w+);\s*\}\)|(\w+) = (\w+)->(\w+);|VU0M_COPY")
+        while True:
+            m = pat.search(body, i)
+            if not m:
+                return last
+            i = m.end()
+            if m[0].startswith("__asm__"):
+                end = closing(body, i - 1)
+                self.asm(body[i:end], env, machine)
+                i = end
+            elif m[1]:
+                if env[m[1]][0]:
+                    raise Stop
+            elif m[2]:
+                return env.get(m[2])
+            elif m[3]:
+                v = self.value(m[4], env)
+                env.setdefault(m[3], [None] * 4)[:] = v
+            elif m[5]:
+                env[m[5]][0] &= int(m[6], 0)
+            elif m[8]:
+                env.setdefault("r", {})[m[8]] = env[m[9]]
+            elif m[10]:                     # x = ({ ...; _value; })
+                target = m[10]
+            elif m[11]:
+                env[target][:] = env[m[11]]
+            elif m[12]:
+                env[m[12]] = list(env[m[13]][m[14]])
+            elif m[7] in self.funcs or m[7] == "VU0M_COPY":
+                end = closing(body, i - 1)
+                a = [x.strip() for x in split_top(body[i:end], ",")]
+                if m[7] == "VU0M_COPY":
+                    env[a[0]][:] = env[a[1]]
+                else:
+                    vals = []
+                    for x in a:
+                        n = re.match(r"(\w+)\(", x)
+                        vals.append(self.block(x + ";", env, machine) if n and n[1] in self.funcs else
+                                    env["r"] if x == "&r" else self.value(x, env))
+                    vals = [list(v) if isinstance(v, list) else v for v in vals]
+                    last = self.run(m[7], vals, machine)
+                    out = re.search(r"(\w+) = $", body[:m.start()])
+                    if out:
+                        env[out[1]][:] = last
+                i = end + 1
+
+    def asm(self, text, env, machine):
+        parts = split_top(text, ":")
+        template = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', parts[0]))
+        template = template.replace("\\n", "\n").replace("\\t", " ").replace("%%", "%")
+        ops, outs = [], []
+        for k, part in enumerate(parts[1:3]):
+            for o in split_top(part, ","):
+                m = re.match(r'\s*"([^"]*)"\s*\(', o)
+                if not m:
+                    continue
+                e = bare(o[m.end() - 1:].strip())
+                if k == 0 and "m" not in m[1]:
+                    if "+" not in m[1]:
+                        env[e] = env.get(e) or [None] * 4
+                    ops.append(env[e])
+                    outs.append(e)
+                    continue
+                v = self.value(e, env)
+                if m[1].isdigit():      # same register as an output
+                    ops[int(m[1])][:] = v
+                    v = ops[int(m[1])]
+                assert v is not None or "m" in m[1], "operand " + o
+                # a pointer that the block advances although it is only listed as an input is shared, others are copies
+                ops.append(v if v is None or m[1].isdigit() or re.search(r"addi %%%d, %%%d," % (len(ops), len(ops)), template) else list(v))
+        machine.run(template, ops)
+
+
+def same(a, b):
+    if a == b or (a | b) == 1 << 31:    # 0 and -0
+        return True
+    if 0 < (a >> 23 & 255) < 255 and 0 < (b >> 23 & 255) < 255:
+        x, y = b2f(a), b2f(b)
+        return abs(x - y) <= 2e-4 * max(abs(x), abs(y), 1.0)
+    if (a | b) & 0x7F800000 == 0 or a >> 31 or b >> 31 or not (0 < (a >> 23 & 255) < 255 and 0 < (b >> 23 & 255) < 255):
+        if min(a & 0x7FFFFFFF, b & 0x7FFFFFFF) == 0 and max(abs(b2f(a)), abs(b2f(b))) <= 2e-4 and (a | b) & 0x7F800000:
+            return True                 # 0 against a tiny float
+        return abs(s32(a) - s32(b)) <= 2 + 2e-5 * abs(s32(a))
+    return False
+
+
+@unittest.skipUnless(shutil.which("clang"), "needs clang")
+class Vu0Helpers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        src = ['#include "common.h"', '#include "vu0.h"', '#include "ffx/particle_prog_ext.h"', '#include "ppp_bmp_vu0.h"',
+               '#include "ppp_refract_vu0.h"', "#if VU0_ASM", "#else", "Vu0Regs vu0_regs = VU0_REGS_INIT;",
+               "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", "#endif"]
+        for n, (kinds, body) in enumerate(CASES.values()):
+            params = ", ".join({"f": "float a%d", "F": "float *o%d", "I": "int *o%d"}.get(k, "u8 *a%d") % i for i, k in enumerate(kinds))
+            out = [(k, i) for i, k in enumerate(kinds) if k in "FI"]
+            head = "".join("%s a%d = 0;" % ("float" if k == "F" else "int", i) for k, i in out)
+            tail = "".join("*o%d = a%d;" % (i, i) for k, i in out)
+            src.append("#if VU0_ASM\nvoid t%d(%s) { %s }\n#else\nvoid t%d(%s) { %s %s\n goto stop; stop: %s; }\n#endif"
+                       % (n, ", ".join("int a%d" % i for i in range(len(kinds))), body, n, params, head, body, tail))
+        c = os.path.join(cls.tmp, "t.c")
+        open(c, "w").write("\n".join(src))
+        flags = ["-std=gnu89", "-w", "-O1", "-ffp-contract=off", "-fsigned-char", "-I" + ROOT + "/include", "-I" + os.path.join(ROOT, PPP)]
+        lib = os.path.join(cls.tmp, "t.so")
+        subprocess.run(["clang", *flags, "-shared", "-fPIC", c, "-o", lib], check=True)
+        cls.lib = ctypes.CDLL(lib)
+        cls.asm = Program(subprocess.run(["clang", *flags, "-E", "-P", "-D_R5900", c], check=True, capture_output=True, text=True).stdout)
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def check_case(self, n, name, kinds, seed):
+        rng = random.Random(seed)
+        gen = {"p": lambda: struct.pack("<256f", *[rng.uniform(-50, 50) for _ in range(256)]),
+               "h": lambda: struct.pack("<512h", *[rng.randint(-3000, 3000) for _ in range(512)]),
+               "i": lambda: struct.pack("<256i", *[rng.randint(-2**31, 2**31 - 1) for _ in range(256)]),
+               "b": lambda: bytes(rng.randrange(256) for _ in range(SIZE))}
+        gen["m"] = gen["p"]
+        mem = [bytearray(gen[k]()) for k in kinds if k not in "fFI"]
+        if seed == 0:                                   # zero vectors: division by zero, square root of zero
+            for m in mem:
+                m[:16] = bytes(16)
+        fixup(name, mem, rng)
+        c_mem = [ctypes.create_string_buffer(bytes(m), SIZE) for m in mem]
+        machine = Machine(mem)
+        regs, c_args, outs, k = [], [], [], 0
+        for kind in kinds:
+            if kind == "f":
+                f = b2f(f2b(rng.uniform(-100, 100)))
+                regs.append([f2b(f), None, None, None])
+                c_args.append(ctypes.c_float(f))
+            elif kind in "FI":
+                regs.append([0, 0, None, None])
+                o = (ctypes.c_float if kind == "F" else ctypes.c_int)()
+                outs.append((regs[-1], o))
+                c_args.append(ctypes.byref(o))
+            else:
+                regs.append([BASE * (k + 1), 0, None, None])
+                c_args.append(ctypes.cast(c_mem[k], ctypes.c_void_p))
+                k += 1
+        try:
+            self.asm.run("t%d" % n, regs, machine)
+        except Stop:
+            pass
+        ctypes.memset(ctypes.addressof(ctypes.c_char.in_dll(self.lib, "vu0_regs")) + 16, 0, 0x3F0)
+        ctypes.memset(ctypes.addressof(ctypes.c_char.in_dll(self.lib, "vu0_regs")) + 0x400, 0, 16)
+        getattr(self.lib, "t%d" % n)(*c_args)
+        for want, got in outs:
+            got = struct.unpack("<I", bytes(got))[0]
+            self.assertTrue(same(want[0], got), "%s seed %d: result %#x, asm %#x" % (name, seed, got, want[0]))
+        known = 0
+        for j, m in enumerate(mem):
+            for off in range(0, SIZE, 4):
+                if (j, off) in IGNORE.get(name, ()) or any(o in machine.unknown[j] for o in range(off, off + 4)):
+                    continue
+                known += 1
+                want, got = struct.unpack_from("<I", m, off)[0], struct.unpack_from("<I", c_mem[j].raw, off)[0]
+                self.assertTrue(same(want, got), "%s seed %d: pointer %d + %#x: C %#x (%g), asm %#x (%g)"
+                                % (name, seed, j, off, got, b2f(got), want, b2f(want)))
+        return outs
+
+    def test_helpers(self):
+        drawn = dict.fromkeys(("bump", "refract 0", "refract 1", "refract 3", "refract 4"), 0)
+        for n, (name, (kinds, _)) in enumerate(CASES.items()):
+            with self.subTest(name):
+                for seed in range(12):
+                    outs = self.check_case(n, name, kinds, seed)
+                    if name in drawn:
+                        drawn[name] += outs[0][0][0] == 0
+        self.assertNotIn(0, drawn.values(), "nothing was on screen: %s" % drawn)
+
+
+if __name__ == "__main__":
+    unittest.main()

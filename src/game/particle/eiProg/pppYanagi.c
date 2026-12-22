@@ -76,34 +76,12 @@ void ScreenProjection(struct W3Whole *arg0) {
 int prcClipVertex(char *m, char *v, int n) {
     int f;
 
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    vu0_clip_begin(m);
     f = 0x3F;
 loop:
-    __asm__ volatile("lqc2     $vf8, 0(%0)\n"
-                     "addi     %0, %0, 0x10\n"
-                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
-                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
-                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-                     "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
-                     "vclipw.xyz $vf9, $vf9w\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "cfc2.ni  $3, $vi18\n"
-                     "and      %1, %1, $3"
-                     : "+r"(v), "+r"(f)
-                     :
-                     : "$3", "memory");
+    VU0_CLIP_NEXT(v, f);
     if (f != 0) {
-        __asm__ volatile("addi %0, %0, -1" : "+r"(n));
+        MIPS_ADDI(n, -1);
         if (n > 0) {
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -965,16 +943,6 @@ void pppDrawMdlInfDes(ScriptWork *base, T6_PrEnt *ctx)
     g_pppDrawMdlInfActive = 0;
 }
 
-/* Tier 1.5: tmp->x = length of src.xyz.
- * DEBT(REG): the block names $2 as clobbered scratch (the original inline helper evidently did); without it the
- * surrounding integer allocation differs. */
-#define YANAGI_VEC_LENGTH(tmp, src) \
-    __asm__ volatile( \
-        "lqc2 $vf10, 0(%1)\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvmove.xyz $vf9, $vf10\n\t" \
-        "vaddx.y $vf9, $vf9, $vf9x\n\tvaddy.z $vf9, $vf9, $vf9y\n\tvsqrt Q, $vf9z\n\tvwaitq\n\t" \
-        "vaddq.x $vf10, $vf0, Q\n\tsqc2 $vf10, 0(%0)" \
-        : : "r"(tmp), "r"(src) : "$2", "memory")
-
 extern void op_rt_m_yxz(void *, void *, void *, void *);
 
 void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
@@ -1149,12 +1117,12 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
     rot[2] = w->rotation.z * 651.89862060546875f;
     rot[3] = 0.0f;
     VU0_STORE_UNIT_W(trans);
-    YANAGI_VEC_LENGTH(tmp, base->m10);
+    VU0_LENGTH_XYZ_TO_V0(tmp, base->m10);
     len = tmp[0];
     scale[0] = len;
-    YANAGI_VEC_LENGTH(tmp, &base->m10[1]);
+    VU0_LENGTH_XYZ_TO_V0(tmp, &base->m10[1]);
     scale[1] = len;
-    YANAGI_VEC_LENGTH(tmp, &base->m10[2]);
+    VU0_LENGTH_XYZ_TO_V0(tmp, &base->m10[2]);
     scale[2] = len;
     scale[3] = 1.0f;
     stepx = w->width * len;
@@ -1214,7 +1182,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
         for (ix = -nx; ix <= nx; ix++) {
             pos[2] = (float)i * stepz;
             pos[0] = (float)ix * stepx;
-            YANAGI_VEC_LENGTH(tmp, pos);
+            VU0_LENGTH_XYZ_TO_V0(tmp, pos);
             if (tmp[0] <= k->radius) {
                 if (i == 0 && ix == 0 && k->includeCenter == 0) {
                     continue;
@@ -1313,18 +1281,7 @@ s32 pppDrawMdlPSimInit(ScriptWork *base, SimulationEvent *key, YanagiSimulationW
     w->simulation = sim;
     {
         register void *r0 __asm__("$3") = base->m10; /* DEBT(REG): feed the first basis vector to VU0 through v1 */
-        __asm__ volatile("lqc2     $vf10, 0(%0)\n"
-                         "vmul.xyz $vf10, $vf10, $vf10\n"
-                         "vmove.xyz $vf9, $vf10\n"
-                         "vaddx.y  $vf9, $vf9, $vf9x\n"
-                         "vaddy.z  $vf9, $vf9, $vf9y\n"
-                         "vsqrt    Q, $vf9z\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf10, $vf0, Q\n"
-                         "sqc2     $vf10, 0(%1)"
-                         :
-                         : "r"(r0), "r"(v0)
-                         : "memory");
+        VU0_LENGTH_XYZ_TO(v0, r0);
     }
     rcbgPSimCreateFromOMD(sim, (sptr)mdl, v0[0]);
     n = key->anchorCount;
@@ -1559,14 +1516,7 @@ void pppDrawRainRespawnDrop(YanagiStreak *m, YanagiFieldKey *key, float *pos, in
     VU0_COPY_VEC_VF31(p2, p1);
     sceVu0Normalize(p2, p2);
     f = -(key->length + op_random(key->lengthVariation));
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     : "=&r"(v)
-                     : "f"(f), "r"(p2)
-                     : "memory");
+    vu0_scale_xyz_vf31(p2, f);
 }
 
 int pppDrawRainAlloc(YanagiFieldKey *key, YanagiFieldWork *w)
@@ -1637,20 +1587,8 @@ void pppDrawRainStep(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
     maxv[2] = center[2] + r;
     for (i = 0; i < k->count; i++, p++) {
         float *v1 = p->vel;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(p->pos), "r"(v1)
-                         : "memory");
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%2)"
-                         :
-                         : "r"(p->pos), "r"(p->ofs), "r"(tmp)
-                         : "memory");
+        VU0_KE_ADD_XYZW(p->pos, p->pos, v1);
+        VU0_KE_ADD_XYZW(tmp, p->pos, p->ofs);
         if (p->pos[0] < minv[0] && tmp[0] < minv[0]) {
             pppDrawRainRespawnDrop(p, k, center, 2);
         }
@@ -1712,13 +1650,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
         float *ofs;
         VU0_COPY_VEC_VF31(v0, p->pos);
         ofs = p->ofs;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%2)"
-                         :
-                         : "r"(p->pos), "r"(ofs), "r"(v1)
-                         : "memory");
+        VU0_KE_ADD_XYZW(v1, p->pos, ofs);
         if (prcClipVertex((char *)&m1, (char *)v0, 2) == 0) {
             sceVu0ApplyMatrix(v0, &m2, v0);
             sceVu0DivVectorXYZ(v0, v0, v0[3]);
@@ -1737,12 +1669,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                 q++;
                 VU0_FTOI4_VF31(p4, v0);
                 p0 = iv0;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "vftoi0.xyzw $vf31, $vf31\n"
-                                 "sqc2     $vf31, 0(%1)"
-                                 :
-                                 : "r"(v0), "r"(p0)
-                                 : "memory");
+                vu0_ftoi0_vf31(p0, v0);
                 q->ui32[0] = iv4[0];
                 q->ui32[1] = iv4[1];
                 q->ui32[2] = iv0[2];
@@ -1753,15 +1680,8 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                 q->ui32[2] = (s32)col[2];
                 q->ui32[3] = 0;
                 q++;
-                __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                                 "vftoi4.xyzw $vf31, $vf31\n"
-                                 "sqc2     $vf31, 0(%1)\n"
-                                 "lqc2     $vf31, 0(%0)\n"
-                                 "vftoi0.xyzw $vf31, $vf31\n"
-                                 "sqc2     $vf31, 0(%2)"
-                                 :
-                                 : "r"(v1), "r"(p4), "r"(p0)
-                                 : "memory");
+                VU0_FTOI4_VF31(p4, v1);
+                vu0_ftoi0_vf31(p0, v1);
                 q->ui32[0] = iv4[0];
                 q->ui32[1] = iv4[1];
                 q->ui32[2] = iv0[2];
@@ -1883,34 +1803,6 @@ void pppDrawMdlCameraDes(void) {
 }
 
 
-#define MUL_COL_275500(dst_p, src_p, mng_p) \
-    __asm__ volatile("ld       $8, 0(%0)\n\t" \
-                     "ld       $9, 0(%1)\n\t" \
-                     "pextlh   $8, $0, $8\n\t" \
-                     "pextlh   $9, $0, $9\n\t" \
-                     "pmulth   $8, $8, $9\n\t" \
-                     "psrlw    $8, $8, 19\n\t" \
-                     "ppach    $8, $0, $8\n\t" \
-                     "ppacb    $8, $0, $8\n\t" \
-                     "sw       $8, 0(%2)" \
-                     : \
-                     : "r"(src_p), "r"(mng_p), "r"(dst_p) \
-                     : "$8", "$9", "memory")
-
-#define VU0_LEN_275500(src, tmp) \
-    __asm__ volatile("lqc2     $vf10, 0(%0)\n\t" \
-                     "vmul.xyz $vf10, $vf10, $vf10\n\t" \
-                     "vmove.xyz $vf9, $vf10\n\t" \
-                     "vaddx.y  $vf9, $vf9, $vf9x\n\t" \
-                     "vaddy.z  $vf9, $vf9, $vf9y\n\t" \
-                     "vsqrt    Q, $vf9z\n\t" \
-                     "vwaitq\n\t" \
-                     "vaddq.x  $vf10, $vf0, Q\n\t" \
-                     "sqc2     $vf10, 0(%1)" \
-                     : \
-                     : "r"(src), "r"(tmp) \
-                     : "memory")
-
 void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
 {
     register Vec4 *b20 __asm__("$3"); /* DEBT(REG): stage the second and third basis rows in v1 */
@@ -1978,17 +1870,17 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     VU0_STORE_UNIT_W(trans);
     b10 = base->m10;
     tmp_p = tmp;
-    VU0_LEN_275500(b10, tmp_p);
+    VU0_LENGTH_XYZ_TO(tmp_p, b10);
     len = tmp[0];
     {
         b20 = &base->m10[1];
         scale[0] = len;
-        VU0_LEN_275500(b20, tmp_p);
+        VU0_LENGTH_XYZ_TO(tmp_p, b20);
     }
     scale[1] = len;
     {
         b20 = &base->m10[2];
-        VU0_LEN_275500(b20, tmp_p);
+        VU0_LENGTH_XYZ_TO(tmp_p, b20);
     }
     {
         float one = 1.0f;
@@ -1996,7 +1888,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
         scale[3] = one;
     }
     sceVu0UnitMatrix(matA);
-    MUL_COL_275500(draw.color.channel, SLOT_WORK(s16, base, ctx, 0), ppvMng->scale);
+    MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(s16, base, ctx, 0), ppvMng->scale);
     if (draw.color.channel[3] == 0) {
         return;
     }

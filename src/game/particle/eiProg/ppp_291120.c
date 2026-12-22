@@ -569,19 +569,7 @@ void pppNeiPointLightAdd(ScriptWork *base, const ScriptWorkRef *param, float *ou
     pos.vec.x = p->x;
     pos.vec.y = p->y;
     pos.vec.z = p->z;
-    __asm__ volatile("lqc2     $vf9, 0(%1)\n"
-                     "lqc2     $vf10, 0(%2)\n"
-                     "vsub.xyz $vf10, $vf10, $vf9\n"
-                     "vmul.xyz $vf10, $vf10, $vf10\n"
-                     "vaddy.x  $vf10, $vf10, $vf10y\n"
-                     "vaddz.x  $vf10, $vf10, $vf10z\n"
-                     "vsqrt    Q, $vf10x\n"
-                     "vwaitq\n"
-                     "vaddq.x  $vf10, $vf0, Q\n"
-                     "qmfc2.ni %0, $vf10"
-                     : "=r"(dist)
-                     : "r"(&pos), "r"(objectPosition)
-                     : "memory");
+    VU0_DISTANCE_XYZ_VF9(dist, &pos, objectPosition);
     r = src->radius.value;
     if (r < dist) {
         dist = (r / dist) * (1.0 / 64.0);

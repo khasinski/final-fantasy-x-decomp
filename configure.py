@@ -148,7 +148,7 @@ for gap_s in LIT4_GAPS:
 for c in sorted(glob.glob("src/**/*.c", recursive=True)):
     o = f"build/{c}.o"
     stem = os.path.relpath(c, "src")[:-2]          # unit name, the key of config/cflags.txt
-    deps = ["include/ee_labels.inc", "include/asm_include.h", "include/common.h"] + glob.glob("include/ffx/*.h")
+    deps = ["include/ee_labels.inc"] + glob.glob("include/*.h") + glob.glob("include/ffx/*.h")
     deps += glob.glob(os.path.join(os.path.dirname(c), "*.h"))
     # A split chunk may retain INCLUDE_ASM bodies in its original folder.
     folders = set(re.findall(r'INCLUDE_(?:ASM|RODATA)\("([^\"]+)"', open(c).read()))

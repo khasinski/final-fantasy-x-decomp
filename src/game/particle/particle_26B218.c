@@ -311,7 +311,7 @@ void pppPointMorphStep(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
         dst = p;
     }
     out = dst;
-    __asm__ volatile("qmtc2.ni %0, $vf6" : : "r"(t));
+    vu0_morph_weight(t);
     while (n-- != 0) {
         VU0_MORPH_S16_POINT(out, a, b);
     }
