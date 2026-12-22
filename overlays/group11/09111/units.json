@@ -211,7 +211,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B04AD0",
       "effect_target_get_yaw": "0x01B01358",
       "effect_motion_seq_init": "0x01B02E68",
-      "ovl_5450": "0x01B05450",
+      "effect_sound_follower_start": "0x01B05450",
       "effect_task_alloc": "0x01B03A40",
       "effect_task_enqueue": "0x01B03C08",
       "effect_apply_damage": "0x01B027E0",

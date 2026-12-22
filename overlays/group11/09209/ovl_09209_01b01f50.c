@@ -26,7 +26,7 @@ extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(void *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void func_01B0B1F0(void *, int);
+extern void animated_particle_pool_init(void *, int);
 
 int func_01B01F50(void)
 {
@@ -51,7 +51,7 @@ int func_01B01F50(void)
     p = effect_task_alloc(func_01B02090);
     p[0x18] = 1;
     effect_task_enqueue(p);
-    func_01B0B1F0(s1 + 0x220000, 0x200);
+    animated_particle_pool_init(s1 + 0x220000, 0x200);
     p = effect_task_alloc(func_01B02140);
     p[0x18] = 2;
     effect_task_enqueue(p);

@@ -8,7 +8,7 @@ static __inline__ void copy_vec(void *dst, void *src) {
 extern ParticleScene9649 *D_01B0B1F8;
 
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
-extern void func_01B0A1D8(void *, int);
+extern void effect_screen_shake_start(void *, int);
 extern void func_01B0AC88(void *, int);
 
 static __inline__ void add_angle(float *p, float d) {
@@ -34,7 +34,7 @@ void func_01B02468(void) {
     copy_vec(s->transform[3], s->rear);
 
     shake = &s->shakes[0];
-    func_01B0A1D8(shake, 0x65);
+    effect_screen_shake_start(shake, 0x65);
     shake->curve[0][0] = 1.5f;
     shake->curve[0][1] = 0.0f;
     shake->curve[0][2] = 1.0f;

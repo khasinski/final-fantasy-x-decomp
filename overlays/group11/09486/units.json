@@ -1641,7 +1641,7 @@
       "effect_task_enqueue": "0x01B03A48",
       "particle_mgr_init": "0x01B03B08",
       "particle_mgr_start": "0x01B03BE0",
-      "func_01B04710": "0x01B04710"
+      "effect_screen_fade_gray_start": "0x01B04710"
     },
     "cflags": [
       "-O2"

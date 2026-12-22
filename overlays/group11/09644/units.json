@@ -228,8 +228,8 @@
     "discovered_code_bytes": 164,
     "syms": {
       "D_01B08A90": "0x01B08A90",
-      "func_01B07DD0": "0x01B07DD0",
-      "func_01B08090": "0x01B08090"
+      "effect_color_flash_start": "0x01B07DD0",
+      "effect_screen_fade_gray_start": "0x01B08090"
     }
   },
   {
@@ -336,7 +336,7 @@
       "func_01B08860": "0x01B08860",
       "effect_task_alloc": "0x01B043C0",
       "effect_task_enqueue": "0x01B04588",
-      "func_01B082C8": "0x01B082C8",
+      "animated_particle_pool_init": "0x01B082C8",
       "func_01B01170": "0x01B01170",
       "func_01B01260": "0x01B01260"
     }

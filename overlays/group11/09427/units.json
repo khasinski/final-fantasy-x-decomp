@@ -7849,7 +7849,7 @@
     "functions": 1,
     "discovered_code_bytes": 176,
     "syms": {
-      "fn_ovl_0a88": "0x01B00A88",
+      "effect_script_particles_poll": "0x01B00A88",
       "effect_task_alloc": "0x01B034F0",
       "effect_task_enqueue": "0x01B036B8",
       "particle_mgr_init": "0x01B03778",

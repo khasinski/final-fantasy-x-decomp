@@ -55,7 +55,7 @@
       "effect_camera_get_slot": "0x01B082E8",
       "effect_script_start": "0x01B09B10",
       "effect_script_run": "0x01B09B30",
-      "func_01B0A020": "0x01B0A020"
+      "animated_particle_pool_init": "0x01B0A020"
     },
     "container_layouts": [
       {
@@ -108,7 +108,7 @@
           "effect_camera_get_slot": "0x01B082E8",
           "effect_script_start": "0x01B09B10",
           "effect_script_run": "0x01B09B30",
-          "func_01B0A020": "0x01B0A020"
+          "animated_particle_pool_init": "0x01B0A020"
         }
       },
       {
@@ -161,7 +161,7 @@
           "effect_camera_get_slot": "0x01B06FA0",
           "effect_script_start": "0x01B087C8",
           "effect_script_run": "0x01B087E8",
-          "func_01B0A020": "0x01B08CD8"
+          "animated_particle_pool_init": "0x01B08CD8"
         }
       }
     ]
@@ -221,12 +221,12 @@
       "vec3_add_rotated_offset": "0x01B073B8",
       "mtx_scale_xyz": "0x01B07530",
       "shape_player_init": "0x01B07948",
-      "func_01B07B28": "0x01B07B28",
-      "func_01B07BA8": "0x01B07BA8",
+      "animated_trail_init": "0x01B07B28",
+      "animated_trail_draw": "0x01B07BA8",
       "effect_camera_free": "0x01B080F8",
-      "func_01B09C30": "0x01B09C30",
-      "func_01B09DE8": "0x01B09DE8",
-      "func_01B0A0B8": "0x01B0A0B8"
+      "effect_color_flash_start": "0x01B09C30",
+      "effect_screen_fade_gray_start": "0x01B09DE8",
+      "animated_particle_pool_alloc": "0x01B0A0B8"
     }
   },
   {
@@ -245,8 +245,8 @@
       "particle_mgr_start": "0x01B06580",
       "particle_mgr_free": "0x01B069F0",
       "vec3_add_rotated_offset": "0x01B073B8",
-      "func_01B09C30": "0x01B09C30",
-      "func_01B09DE8": "0x01B09DE8",
+      "effect_color_flash_start": "0x01B09C30",
+      "effect_screen_fade_gray_start": "0x01B09DE8",
       "func_01B0A5B8": "0x01B0A5B8"
     }
   },
@@ -267,7 +267,7 @@
       "effect_task_alloc": "0x01B06220",
       "effect_task_enqueue": "0x01B063E8",
       "particle_mgr_get_shape_anim": "0x01B06B10",
-      "func_01B07B28": "0x01B07B28"
+      "animated_trail_init": "0x01B07B28"
     }
   }
 ]

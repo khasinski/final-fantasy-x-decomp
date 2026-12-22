@@ -51,7 +51,7 @@ extern void func_01B016B0(float, int);
 extern void func_01B022D8(void *);
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B09D10(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void func_01B02310(Ovl09474Obj *a0) {
     AnimatedParticleSlot *p;
@@ -63,7 +63,7 @@ void func_01B02310(Ovl09474Obj *a0) {
         return;
     }
     func_01B022D8(a0->pos);
-    p = func_01B09D10();
+    p = animated_particle_pool_alloc();
     if (p == 0) {
         return;
     }

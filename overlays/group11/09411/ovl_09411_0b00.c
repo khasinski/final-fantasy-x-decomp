@@ -18,8 +18,8 @@ extern u8 g_buf_d740[];
 extern u8 g_data_0040[];
 extern EffectScript g_data_7ef0;
 extern EffectScriptWord g_data_0590[];
-extern void g_fn_0c18(P8Task *);
-extern void g_fn_0c48(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 
 extern void effect_targets_init_field(int);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -45,11 +45,11 @@ int ovl_09411_0b00(void)
         particle_mgr_init(mgr, g_data_0040, g_ptr_7f90, 0x40000);
     }
     effect_script_start(&g_data_7ef0, g_data_0590);
-    t = effect_task_alloc(g_fn_0c18);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
     func_01B075B8(p + 0x160000, 0x100);
-    t = effect_task_alloc(g_fn_0c48);
+    t = effect_task_alloc(effect_script_particles_poll);
     t->group = 2;
     effect_task_enqueue(t);
     return 0;

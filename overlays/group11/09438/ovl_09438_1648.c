@@ -29,9 +29,9 @@ void func_01B00A38(void);
 void *effect_target_get_handle(int a0);
 void effect_target_set_pos(int a0, void *a1);
 float vec3_distance_xz(void *a0, void *a1);
-void func_01B08E20(SceneEffect *a0, void *a1, void *a2, int a3);
+void effect_sound_follower_start(SceneEffect *a0, void *a1, void *a2, int a3);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *a0, int a1);
-AnimatedParticleSlot *func_01B08920(void);
+AnimatedParticleSlot *animated_particle_pool_alloc(void);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 
@@ -140,7 +140,7 @@ void func_01B018B8(EffectScript *command)
         MMI_COPY_VEC_A3(dst, pos);
         w->moveFrames = 0x15;
         effect = &w->effect;
-        func_01B08E20(effect, &D_01B0F660, D_01B00428, 1);
+        effect_sound_follower_start(effect, &D_01B0F660, D_01B00428, 1);
         effect->word54 = -1;
         command->state = EFFECT_SCRIPT_RUNNING;
     }
@@ -157,7 +157,7 @@ void func_01B019B8(void)
     pos[1] -= 2.0f;
     animation = *particle_mgr_get_shape_anim(&D_01B08F90, 4);
     for (i = 0; i < 2; i++) {
-        slot = func_01B08920();
+        slot = animated_particle_pool_alloc();
         if (slot == 0) {
             return;
         }
@@ -181,7 +181,7 @@ void func_01B019B8(void)
         slot->endColor.rgba[3] = 0;
     }
     animation = op_oef2_a_get(&D_01B0F660, 9, 0);
-    slot = func_01B08920();
+    slot = animated_particle_pool_alloc();
     if (slot != 0) {
         shape_player_init(&slot->animation, animation);
         slot->pos[0] = pos[0] + op_random(5.0f);

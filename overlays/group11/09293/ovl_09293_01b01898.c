@@ -22,7 +22,7 @@ extern u8 D_01B00040[];
 extern u8 D_01B00658[];
 extern const P8MotCmd D_01B006F0[];
 extern int D_01B00738[];
-extern void D_01B01DB0(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void D_01B01DE0(P8Task *);
 extern void D_01B01EA0(P8Task *);
 extern u8 D_01B020D0[];
@@ -53,9 +53,9 @@ void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void func_01B06B18(void *a0, int a1);
-void func_01B06F70(void *a0, int a1);
-void func_01B07128(void *a0, int a1, int a2, float a3, float a4);
-void func_01B07360(P8SoundFollower *a0, void *a1, void *a2, int a3);
+void effect_color_flash_start(void *a0, int a1);
+void effect_screen_fade_gray_start(void *a0, int a1, int a2, float a3, float a4);
+void effect_sound_follower_start(P8SoundFollower *a0, void *a1, void *a2, int a3);
 
 int func_01B01898(void)
 {
@@ -126,7 +126,7 @@ int func_01B01898(void)
     D_01B08188 = 0;
     D_01B0818C = 0;
 
-    func_01B07360(&D_01B08120, &D_01B0D520, D_01B00658, 1);
+    effect_sound_follower_start(&D_01B08120, &D_01B0D520, D_01B00658, 1);
     D_01B08120.target = -1;
 
     D_01B08000.start[2] = 0x40;
@@ -140,17 +140,17 @@ int func_01B01898(void)
     D_01B08000.delay = 0;
     D_01B08000.blend = 0x48;
     D_01B08000.fix = 0;
-    func_01B06F70(&D_01B08000, 0x18);
+    effect_color_flash_start(&D_01B08000, 0x18);
 
-    func_01B07128(&D_01B080A0[0], 0x5A, 0, 1.0f, 0.45f);
+    effect_screen_fade_gray_start(&D_01B080A0[0], 0x5A, 0, 1.0f, 0.45f);
     D_01B080A0[0].f14 = 0.5f;
-    func_01B07128(&D_01B080A0[1], 0x5A, 0x15E, 0.45f, 1.0f);
+    effect_screen_fade_gray_start(&D_01B080A0[1], 0x5A, 0x15E, 0.45f, 1.0f);
     D_01B080A0[1].f04 = 0.5f;
 
     effect_set_map_color_mod(1);
     effect_motion_seq_init(-1, &D_01B074D8, D_01B006F0);
 
-    t = effect_task_alloc(D_01B01DB0);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 

@@ -29,7 +29,7 @@ extern u8 D_01B08D60[];
 
 extern void mtx_scale_xyz(float *, float);
 extern float bezier_eval_cubic(float, float, float, float, float);
-extern void func_01B06640(void *, float *, float *);
+extern void animated_trail_draw(void *, float *, float *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 typedef struct {
@@ -73,7 +73,7 @@ void func_01B01608(void) {
             for (j = 0; j < 3; j++) {
                 vec[j] = bezier_eval_cubic(endpoint[j], it->p20[j], it->p10[j], it->p00[j], t);
             }
-            func_01B06640(it->render, mat, vec);
+            animated_trail_draw(it->render, mat, vec);
             if (it->remaining == 0) {
                 u8 *obj = it->object;
                 particle_mgr_start(D_01B08D60, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
@@ -104,7 +104,7 @@ void func_01B01608(void) {
                 register float *velocity __asm__("$3") = it->p50;
                 ADVANCE_POSITION(pos, velocity);
             }
-            func_01B06640(it->render, mat, pos);
+            animated_trail_draw(it->render, mat, pos);
         }
     }
 }

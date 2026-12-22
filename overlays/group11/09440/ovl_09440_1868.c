@@ -32,12 +32,12 @@ void effect_se_play(void *a0, int a1, int a2, int a3);
 void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void *effect_target_get_weapon_handle(int a0, int a1);
 float Ch_GetDataScale(void *a0);
-void func_01B09860(void *a0, int a1);
+void effect_color_flash_start(void *a0, int a1);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
 float float_table_sample_smooth(float f0, void *a0, int a1, int a2);
 float vec3_distance(void *a0, void *a1);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
-void func_01B077D8(void *a0, void *a1, void *a2);
+void animated_trail_draw(void *a0, void *a1, void *a2);
 void particle_mgr_free(void *a0, void *a1);
 
 void func_01B019D8(void);
@@ -214,7 +214,7 @@ void func_01B01D90(void)
 
     if (D_01B0A2D8 != 0) {
         idx = 8;
-        func_01B09A18(&w->tracks[0], 1.0f, 0.7f, 0x28, 0);
+        effect_screen_fade_gray_start(&w->tracks[0], 1.0f, 0.7f, 0x28, 0);
     } else {
         idx = 7;
     }
@@ -259,10 +259,10 @@ void func_01B01E60(void)
     *(int *)(v0 + 0x88) = 0;
     v0[0x98] = 0x48;
     v0[0x99] = 0;
-    func_01B09860(v0, 0x14);
+    effect_color_flash_start(v0, 0x14);
     if (D_01B0A2D8 != 0) {
         P8EffectTrack *track = &w->tracks[1];
-        func_01B09A18(track, 0.7f, 0.6f, 0x28, 0);
+        effect_screen_fade_gray_start(track, 0.7f, 0.6f, 0x28, 0);
         track->value10 = 0.7f;
     }
 }
@@ -302,7 +302,7 @@ void func_01B01FF0(PathTask *arg)
     if (path->spline.mode == 2) {
         sceVu0UnitMatrix(m);
         m[0][0] = m[1][1] = m[2][2] = 0.1f;
-        func_01B077D8(path->sprite, m, pos);
+        animated_trail_draw(path->sprite, m, pos);
     }
     if (path->spline.frames == 0) {
         int effectId;

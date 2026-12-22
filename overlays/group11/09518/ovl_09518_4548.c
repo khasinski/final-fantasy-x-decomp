@@ -6,7 +6,7 @@
 extern void effect_task_free(void);
 extern void *op_flash_ot(u8 *p, unsigned int col, u8 a2, u8 a3);
 
-void ovl_09518_4548(P8Task *t)
+void effect_color_flash_task(P8Task *t)
 {
     ColorTrack *obj = t->arg.work;
     u8 c[4];

@@ -13,7 +13,7 @@ extern u8 D_01B0B780[];
 
 extern int func_01B016B0(void);
 extern void func_01B016D0(void);
-extern void func_01B05338(P8SoundFollower *, void *, int *, int);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -39,7 +39,7 @@ int ovl_09096_13b0(void)
         func_01B016D0();
         effect_target_set_draw_en_effect(0, 1);
         D_01B00060[1] = D_01B05548;
-        func_01B05338(&D_01B054E0, D_01B0B5D0, D_01B00060, 1);
+        effect_sound_follower_start(&D_01B054E0, D_01B0B5D0, D_01B00060, 1);
         D_01B054E0.target = 0;
     } else {
         D_01B05548 = val + 0xF;

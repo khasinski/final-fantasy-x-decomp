@@ -17,8 +17,8 @@ extern u8 D_01B00770[];
 extern u8 D_01B00788[];
 extern Cnt24C8 D_01B008F8;
 
-extern void func_01B08BF8(void *, s32);
-extern void func_01B08D68(ParticleShake *, s32);
+extern void effect_color_flash_start(void *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void effect_target_get_root_mtx(s32, void *);
 extern void effect_target_set_org_mtx(s32, void *);
 extern s32 effect_target_can_jump(s32);
@@ -95,10 +95,10 @@ void func_01B024C8(void) {
     *(s32 *)(p + 0x88) = 0;
     p[0x98] = 0x48;
     p[0x99] = 0;
-    func_01B08BF8(p, 0x14);
+    effect_color_flash_start(p, 0x14);
 
     s1 = (ParticleShake *)(s + 0x1130);
-    func_01B08D68(s1, 50);
+    effect_screen_shake_start(s1, 50);
     s1->flags |= 3;
     s1->curve[0][1] = 0.2f;
     s1->curve[1][0] = 3.0f;
@@ -155,7 +155,7 @@ void func_01B024C8(void) {
     task = effect_task_alloc((void *)func_01B02258);
     task[0x18] = 1;
     effect_task_enqueue(task);
-    func_01B09048(s + 0x11E0, 30, 50, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s + 0x11E0, 30, 50, 0.5f, 1.0f);
     *(float *)(s + 0x11E0) = 0.6f;
     op_et_weapon_afterimage_fade(*(s32 *)(s + 0x54BC));
     *(s32 *)(s + 0x54BC) = -1;

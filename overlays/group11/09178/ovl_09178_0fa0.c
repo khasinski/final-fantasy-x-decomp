@@ -45,7 +45,7 @@ void ovl_09178_0fa0(BeamWork *work)
     i = 0;
     if (count != 0) {
         do {
-            AnimatedParticleSlot *part = fn_ovl_5e10();
+            AnimatedParticleSlot *part = animated_particle_pool_alloc();
             if (part == 0) {
                 break;
             }

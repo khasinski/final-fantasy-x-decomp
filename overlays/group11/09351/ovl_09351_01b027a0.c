@@ -12,7 +12,7 @@ extern void D_01B02788(ParticleModel *);
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
 extern void particle_mgr_free(void *a0, void *a1);
-extern AnimatedParticleSlot *func_01B0CD08(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_task_free(P8Task *a0);
@@ -57,7 +57,7 @@ void func_01B02860(P8Task *a0)
         }
 
         for (j = 0; j < 4; j++) {
-            AnimatedParticleSlot *p = func_01B0CD08();
+            AnimatedParticleSlot *p = animated_particle_pool_alloc();
             if (p == 0) {
                 break;
             }

@@ -7,13 +7,13 @@ extern u32 D_00307F2C;
 extern Oef2Hdr D_01B10AB0;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B0AD18(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void func_01B013E0(float *pos) {
     AnimatedParticleSlot *p;
     ShapeAnimation *tex;
 
-    p = func_01B0AD18();
+    p = animated_particle_pool_alloc();
     if (p == 0) {
         return;
     }
@@ -38,7 +38,7 @@ void func_01B013E0(float *pos) {
     p->colorDuration = 0x20;
 
     if ((D_00307F2C & 3) == 0) {
-        p = func_01B0AD18();
+        p = animated_particle_pool_alloc();
         if (p != 0) {
             tex = *particle_mgr_get_shape_anim(&D_01B0B2D0, 8);
             shape_player_init(&p->animation, tex);

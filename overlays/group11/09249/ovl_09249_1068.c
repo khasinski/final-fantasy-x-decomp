@@ -35,7 +35,7 @@ extern float effect_target_get_yaw(s32);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_motion_seq_init_sys(int, P8Motion *, const P8MotCmd *);
-extern AnimatedParticleSlot *func_01B05D68(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09249_1068(void)
@@ -75,7 +75,7 @@ void ovl_09249_1068(void)
 void ovl_09249_11b8(void)
 {
     Work62B0_09249_1068 *s1 = D_01B062B0;
-    AnimatedParticleSlot *s0 = func_01B05D68();
+    AnimatedParticleSlot *s0 = animated_particle_pool_alloc();
 
     if (s0 != 0) {
         shape_player_init(&s0->animation, op_oef2_a_get(&D_01B0BA10, 9, 0));

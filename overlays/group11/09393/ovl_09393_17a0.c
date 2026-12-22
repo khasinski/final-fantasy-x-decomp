@@ -23,7 +23,7 @@ extern Work09393_09393_17a0 *D_01B07C10;
 
 float op_random_p(float a0);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, float f0, int t0, void *t1);
-void func_01B078A0(void *a0, int a1, int a2, float f0, float f1);
+void effect_screen_fade_gray_start(void *a0, int a1, int a2, float f0, float f1);
 
 void func_01B017A0(void)
 {
@@ -46,6 +46,6 @@ void func_01B017A0(void)
         p += 0x130;
     }
 
-    func_01B078A0(q, 0x1E, 0x28, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(q, 0x1E, 0x28, 0.5f, 1.0f);
     *(float *)(q + 4) = 0.65f;
 }

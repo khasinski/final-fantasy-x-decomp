@@ -15,7 +15,7 @@
       "D_01B00400": "0x01B00400",
       "D_01B00428": "0x01B00428",
       "D_01B00480": "0x01B00480",
-      "D_01B00AB8": "0x01B00AB8",
+      "effect_script_particles_poll": "0x01B00AB8",
       "effect_apply_damage_all": "0x01B03DB8",
       "D_01B04BB8": "0x01B04BB8",
       "D_01B04BE0": "0x01B04BE0",

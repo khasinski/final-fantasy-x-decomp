@@ -38,7 +38,7 @@ extern u8 D_01B00530[];
 extern P8Motion D_01B06290;
 
 extern void func_01B01068(void);
-extern void func_01B05A98(void *, float, float, s32, s32);
+extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float bezier_eval_cubic(float, float, float, float, float);
@@ -59,7 +59,7 @@ void ovl_09249_0c80(void)
             P8PObj *obj;
 
             func_01B01068();
-            func_01B05A98(s4->sub400, 1.0f, 0.3f, 30, 0);
+            effect_screen_fade_gray_start(s4->sub400, 1.0f, 0.3f, 30, 0);
             obj = &s4->objs[2];
             particle_mgr_start(D_01B062C0, obj, 2, 0, 0, 0, 0.035f);
             MMI_COPY_VEC_A3(&obj->trans, &s4->vec3F0);
@@ -120,7 +120,7 @@ void ovl_09249_0c80(void)
             effect_motion_seq_end(&D_01B06290, 0);
             Ch_Dispose(effect_target_get_handle(1));
             effect_chr_dispose_with_mgrp(12308);
-            func_01B05A98(s4->sub440, 0.3f, 1.0f, 30, 10);
+            effect_screen_fade_gray_start(s4->sub440, 0.3f, 1.0f, 30, 10);
             s4->done = 1;
             s4->state = 4;
         }

@@ -5,7 +5,7 @@ extern MeshEffect09206 *D_01B0C888;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern void func_01B0BA88(P8Fade *, s32, s32, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, s32, s32, float, float);
 
 static inline void wrap_angle(float *p, float d) {
     float a = *p + d;
@@ -41,5 +41,5 @@ void func_01B05008(void)
     copy_vec(s2->poses[3].rotation.f, s0);
     copy_vec(s2->poses[3].position.f, s1);
     effect_target_make_scale_rot_mtx(2, s2->transforms[3].r, s2->poses[3].rotation.f);
-    func_01B0BA88(&s2->fades[1], 30, 0x55, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&s2->fades[1], 30, 0x55, 0.5f, 1.0f);
 }

@@ -29,16 +29,16 @@ extern int g_ovl_5394;
 extern int g_ovl_5398;
 extern int g_ovl_539c;
 
-extern void fn_ovl_0708(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void fn_ovl_0738(P8Task *);
 extern void fn_ovl_07e8(P8Task *);
 extern int fn_ovl_0a38(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void *fn_ovl_4aa8(void *, int);
+extern void *animated_particle_pool_init(void *, int);
 extern void fn_ovl_5040(OvlParam_09109_0578 *);
-extern void fn_ovl_5168(P8SoundFollower *, void *, int *, int);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
 
 int ovl_09109_0578(void)
 {
@@ -75,13 +75,13 @@ int ovl_09109_0578(void)
         dat = g_ovl_dat_0088;
     }
     dat[1] = g_ovl_5398;
-    fn_ovl_5168(&g_ovl_5330, g_ovl_res, dat, 1);
+    effect_sound_follower_start(&g_ovl_5330, g_ovl_res, dat, 1);
     g_ovl_5330.target = 0;
     effect_motion_seq_init(-1, &g_ovl_52d8, g_ovl_dat_00b0);
-    t = effect_task_alloc(fn_ovl_0708);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
-    fn_ovl_4aa8(p + 0x20000, 0x80);
+    animated_particle_pool_init(p + 0x20000, 0x80);
     switch (flag) {
     case 1:
         effect_task_enqueue(effect_task_alloc(fn_ovl_07e8));

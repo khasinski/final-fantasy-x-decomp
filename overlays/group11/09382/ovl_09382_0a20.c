@@ -12,7 +12,7 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_objs[];
 extern unsigned char g_ovl_dat_9fc0[];
 
-extern void fn_ovl_09c8(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 extern void fn_ovl_0bf0(struct ScriptWork *, void *);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, P8Vec *, int);
@@ -57,7 +57,7 @@ int ovl_09382_0a20(void) {
 
     g_ovl_floor_y = effect_target_get_ground_y(0);
     fn_ovl_4530(p + 0x100000, 32);
-    t = effect_task_alloc(fn_ovl_09c8);
+    t = effect_task_alloc(effect_poll_particles_and_terminate);
     effect_task_enqueue(t);
     return 0;
 }

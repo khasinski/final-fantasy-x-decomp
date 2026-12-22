@@ -10,7 +10,7 @@ extern int fn_ovl_3520(EffectScript *);
 extern int particle_mgr_update(void *, int);
 extern void effect_task_terminate_after_delay(P8Task *);
 
-void ovl_09062_0e08(P8Task *t)
+void effect_script_particles_poll(P8Task *t)
 {
     int a = fn_ovl_3520(&g_ovl_dat_a);
     int b = particle_mgr_update(g_ovl_dat_b, g_ovl_cnt);

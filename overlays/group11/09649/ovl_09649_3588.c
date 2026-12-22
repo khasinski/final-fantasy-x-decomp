@@ -15,7 +15,7 @@ extern void effect_target_get_pos(s32, float *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
 extern void func_01B034F0(ParticleModel *);
-extern void func_01B0A1D8(void *, s32);
+extern void effect_screen_shake_start(void *, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
 extern void effect_set_other_allies_visible(s32);
 
@@ -70,7 +70,7 @@ void func_01B03588(void) {
         model->position[1] -= 2.0f;
         target++;
 
-        func_01B0A1D8(shake, 10);
+        effect_screen_shake_start(shake, 10);
         model++;
         shake->curve[0][0] = 2.0f;
         shake->curve[0][1] = 1.0f;

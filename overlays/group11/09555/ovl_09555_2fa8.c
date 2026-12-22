@@ -84,7 +84,7 @@ void func_01B02FA8(void)
     a->end[1] = 0;
     a->end[0] = 0;
     a->fix = 0;
-    func_01B09C30(a, 10);
+    effect_color_flash_start(a, 10);
 
     b = &w->objB[0];
     b->rgba[0] = 0x80;
@@ -99,7 +99,7 @@ void func_01B02FA8(void)
     b->params[2] = 0;
     func_01B0A5B8(b, 50);
 
-    func_01B09DE8(w->b1C50, 20, 10, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
 void func_01B03130(void)
@@ -126,7 +126,7 @@ void func_01B03130(void)
     a->end[1] = 0;
     a->end[0] = 0;
     a->fix = 0;
-    func_01B09C30(a, 10);
+    effect_color_flash_start(a, 10);
 
     b = &w->objB[1];
     b->rgba[0] = 0x80;
@@ -141,8 +141,8 @@ void func_01B03130(void)
     b->params[2] = 0;
     func_01B0A5B8(b, 50);
 
-    func_01B09DE8(w->b1C10, 1, 0, 1.0f, 0.34f);
-    func_01B09DE8(w->b1C50, 20, 10, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
 void func_01B032B0(void)
@@ -169,7 +169,7 @@ void func_01B032B0(void)
     a->end[1] = 0;
     a->end[0] = 0;
     a->fix = 0;
-    func_01B09C30(a, 10);
+    effect_color_flash_start(a, 10);
 
     b = &w->objB[2];
     b->rgba[0] = 0x80;
@@ -184,8 +184,8 @@ void func_01B032B0(void)
     b->params[2] = 0;
     func_01B0A5B8(b, 50);
 
-    func_01B09DE8(w->b1C10, 1, 0, 1.0f, 0.34f);
-    func_01B09DE8(w->b1C50, 20, 10, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
 void func_01B03430(void)
@@ -212,7 +212,7 @@ void func_01B03430(void)
     a->delay = 0;
     a->blend = 0x48;
     a->fix = 0;
-    func_01B09C30(a, 0x2D);
+    effect_color_flash_start(a, 0x2D);
 
     v00[0] = 0.0f;
     v00[1] = w->f22F0;

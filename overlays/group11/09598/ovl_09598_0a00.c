@@ -20,7 +20,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_09a8(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 extern void fn_ovl_0c28(P8PObj *);
 
 int ovl_09598_0a00(void)
@@ -62,6 +62,6 @@ int ovl_09598_0a00(void)
         ctx->attachment = q2;
     }
     effect_set_map_color_mod(1);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_09a8));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

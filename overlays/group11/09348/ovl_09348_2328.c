@@ -30,9 +30,9 @@ extern void D_01B022B8(P8PObj *);
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void func_01B09D48(void *, float, float, int, int);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void func_01B09960(BlurTrack *, int);
-extern void func_01B09A68(ParticleShake *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 
 void func_01B02328(void)
 {
@@ -93,7 +93,7 @@ void func_01B02328(void)
     sub1->trans.f[1] = base_y - half;
     opacity = -0.7f;
     sub1->offset.v.x = opacity;
-    func_01B09D48(s->buf1630, 1.0f, half, 0x1E, 0);
+    effect_screen_fade_gray_start(s->buf1630, 1.0f, half, 0x1E, 0);
 
     firstBlur = &s->blurs[0];
     firstBlur->start = 0x50;
@@ -110,7 +110,7 @@ void func_01B02328(void)
     func_01B09960(secondBlur, 0x4C);
 
     p15C8 = &s->shakes[0];
-    func_01B09A68(p15C8, 0x4C);
+    effect_screen_shake_start(p15C8, 0x4C);
     p15C8->curve[0][0] = 1.0f;
     p15C8->curve[0][1] = 1.0f;
     p15C8->curve[0][2] = 0.0f;

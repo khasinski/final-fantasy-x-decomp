@@ -74,7 +74,7 @@
       "effect_camera_get_slot": "0x01B05E50",
       "effect_script_start": "0x01B07678",
       "effect_script_run": "0x01B07698",
-      "func_01B07DB8": "0x01B07DB8"
+      "animated_particle_pool_init": "0x01B07DB8"
     },
     "cflags": [
       "-O2"
@@ -94,8 +94,8 @@
       "D_01B08940": "0x01B08940",
       "particle_mgr_start": "0x01B040E8",
       "func_01B07798": "0x01B07798",
-      "func_01B078A0": "0x01B078A0",
-      "func_01B07B80": "0x01B07B80",
+      "effect_screen_shake_start": "0x01B078A0",
+      "effect_screen_fade_gray_start": "0x01B07B80",
       "func_01B08350": "0x01B08350"
     },
     "cflags": [

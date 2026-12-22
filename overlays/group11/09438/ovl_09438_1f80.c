@@ -20,7 +20,7 @@ float effect_target_get_yaw(int a0);
 void effect_target_get_pos(int a0, void *a1, int a2);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void effect_target_set_shadow(int a0, int a1);
-void func_01B08718(ColorTrack *a0, int a1);
+void effect_color_flash_start(ColorTrack *a0, int a1);
 void effect_target_get_btl_pos(int a0, void *a1);
 void effect_vibrate_stream_play(void *a0, int a1, int a2);
 float curve_blend_5pt(float f0, float f1, float f2, float f3, float f4, float f5);
@@ -100,7 +100,7 @@ void func_01B01F80(void)
     color->end[3] = 0;
     color->delay = 0;
     color->fix = 0;
-    func_01B08718(color, 0x14);
+    effect_color_flash_start(color, 0x14);
     effect_target_get_btl_pos(-1, w->returnPoint);
     {
         int flag = D_01B09070;

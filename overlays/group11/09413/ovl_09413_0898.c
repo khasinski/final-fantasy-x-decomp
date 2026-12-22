@@ -20,7 +20,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_task_alloc(void *);
 extern void effect_task_enqueue(s32);
-extern void fn_ovl_0960(void);
+extern void effect_script_particles_poll(void);
 
 s32 ovl_09413_0898(void)
 {
@@ -36,6 +36,6 @@ s32 ovl_09413_0898(void)
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6930, 0x40000);
     effect_script_start(&g_ovl_6890, g_ovl_dat_0388);
-    effect_task_enqueue(effect_task_alloc((void *)fn_ovl_0960));
+    effect_task_enqueue(effect_task_alloc((void *)effect_script_particles_poll));
     return 0;
 }

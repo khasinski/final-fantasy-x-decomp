@@ -18,7 +18,7 @@ extern float effect_target_get_yaw(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0968(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 
 int ovl_09409_09c0(void)
 {
@@ -37,6 +37,6 @@ int ovl_09409_09c0(void)
     p += 0x100000;
     effect_sound_seq_init(p, g_ovl_res, g_ovl_dat_0518);
     g_ovl_ctx.attachment = p;
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0968));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

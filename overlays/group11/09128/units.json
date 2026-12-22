@@ -676,7 +676,7 @@
       "particle_mgr_start": "0x01B039C0",
       "effect_apply_damage_all": "0x01B03F60",
       "fn_ovl_44c0": "0x01B044C0",
-      "fn_ovl_4d90": "0x01B04D90",
+      "effect_screen_fade_gray_start": "0x01B04D90",
       "g_fade_4fe0": "0x01B04FE0",
       "g_hdr_40": "0x01B00040",
       "g_heap_base": "0x01B8DE40",

@@ -94,7 +94,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B096A8(void *, s32);
+extern void animated_particle_pool_init(void *, s32);
 extern void shape_draw_work_reset(void);
 extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -117,8 +117,8 @@ extern void effect_chr_load_start(s32);
 extern void *effect_chr_alloc_with_mgrp(s32);
 extern void mtx_scale_xyz(void *, float);
 extern void effect_target_set_org_mtx_scale(s32, float);
-extern void func_01B09470(void *, s32, s32, float, float);
-extern void func_01B092B8(void *, s32);
+extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
+extern void effect_color_flash_start(void *, s32);
 
 void ovl_09633_1638(P8Task *a0);
 void ovl_09633_1760(P8Task *);
@@ -162,7 +162,7 @@ s32 ovl_09633_1498(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    func_01B096A8(p + 0x180000, 0x400);
+    animated_particle_pool_init(p + 0x180000, 0x400);
 
     t = effect_task_alloc(ovl_09633_1760);
     t->group = 2;
@@ -345,7 +345,7 @@ void ovl_09633_1c88(void)
     Work9633 *w = D_01B0A270;
     ColorTrack *a;
 
-    func_01B09470(w->b1BB0, 1, 0, 1.0f, 1.2f);
+    effect_screen_fade_gray_start(w->b1BB0, 1, 0, 1.0f, 1.2f);
     a = &w->objA[0];
     a->start[2] = 0xFF;
     a->start[1] = 0xFF;
@@ -358,7 +358,7 @@ void ovl_09633_1c88(void)
     a->delay = 0;
     a->blend = 0x48;
     a->fix = 0;
-    func_01B092B8(a, 0x4B);
+    effect_color_flash_start(a, 0x4B);
 }
 
 void ovl_09633_1d18(void)
@@ -377,7 +377,7 @@ void ovl_09633_1d18(void)
     a->start[0] = 0;
     a->delay = 0;
     a->fix = 0;
-    func_01B092B8(a, 0x14);
+    effect_color_flash_start(a, 0x14);
     a->hold = 1;
 
     a = &w->objA[1];
@@ -392,7 +392,7 @@ void ovl_09633_1d18(void)
     a->end[0] = 0;
     a->fix = 0;
     a->delay = 0x15;
-    func_01B092B8(a, 0x1E);
+    effect_color_flash_start(a, 0x1E);
 }
 
 void ovl_09633_1de8(s32 a0, s32 a1, s32 a2)

@@ -113,7 +113,7 @@ void effect_camera_update_all(void);
 EffectCamera *effect_camera_get_slot(s32);
 void effect_script_start(EffectScript *, EffectScriptWord *);
 s32 effect_script_run(EffectScript *);
-void func_01B0A020(void *, s32);
+void animated_particle_pool_init(void *, s32);
 
 void func_01B018F8(P8Task *a0);
 void func_01B01A30(P8Task *);
@@ -154,7 +154,7 @@ s32 func_01B01758(void)
     t = effect_task_alloc(func_01B018F8);
     t->group = 1;
     effect_task_enqueue(t);
-    func_01B0A020(base + 0x180000, 0x400);
+    animated_particle_pool_init(base + 0x180000, 0x400);
     t = effect_task_alloc(func_01B01A30);
     t->group = 2;
     effect_task_enqueue(t);

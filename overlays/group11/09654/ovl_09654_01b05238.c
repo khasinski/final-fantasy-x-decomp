@@ -10,7 +10,7 @@ typedef struct {
 struct Oef2Hdr;
 extern struct Oef2Hdr g_sym_67a0;
 extern void effect_target_get_pos(int, void *, int);
-extern AnimatedParticleSlot *g_fn_f728(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 
@@ -23,7 +23,7 @@ void func_01B05238(int a0, int a1, float f12)
     pos.y = f12;
     i = 0;
     do {
-        AnimatedParticleSlot *p = g_fn_f728();
+        AnimatedParticleSlot *p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }
@@ -49,7 +49,7 @@ void func_01B05238(int a0, int a1, float f12)
             p->colorDuration = 0;
             p->life = 0x20;
 
-            p = g_fn_f728();
+            p = animated_particle_pool_alloc();
             if (p == 0) {
                 break;
             }

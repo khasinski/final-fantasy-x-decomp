@@ -19,7 +19,7 @@ extern P8Motion D_01B0E808;
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
-extern void func_01B0C758(ParticleShake *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void effect_target_set_org_mtx(s32, s32);
 extern void effect_motion_seq_end(P8Motion *, s32);
 extern void effect_set_other_allies_visible(s32);
@@ -27,7 +27,7 @@ extern void effect_set_other_allies_visible(s32);
 extern void effect_targets_get_center_pos(void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B0CD08(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ovl_09351_01b056f0(void)
 {
@@ -85,7 +85,7 @@ void ovl_09351_01b056f0(void)
         }
         model->position[1] -= 2.0f;
         model->arg.value = i;
-        func_01B0C758(shake, 10);
+        effect_screen_shake_start(shake, 10);
 
         shake->curve[0][0] = 2.0f;
         shake->curve[0][1] = 1.0f;
@@ -127,7 +127,7 @@ void ovl_09351_01b05948(void)
         ShapeAnimation **tex;
         float r;
 
-        p = func_01B0CD08();
+        p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }
@@ -160,7 +160,7 @@ void ovl_09351_01b05948(void)
         p->colorDuration = 0;
         p->delay = 0;
 
-        p = func_01B0CD08();
+        p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

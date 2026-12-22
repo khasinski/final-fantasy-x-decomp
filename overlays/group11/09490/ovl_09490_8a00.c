@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
-void func_01B08A00(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos) {
+void animated_trail_draw_gated(AnimatedTrail *tr, EffectVec *basis, EffectVec *curPos) {
     EffectVec mat0[4];
     EffectVec mat1[4];
     EffectVec mat2[4];

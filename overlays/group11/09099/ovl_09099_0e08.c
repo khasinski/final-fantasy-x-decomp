@@ -29,7 +29,7 @@ extern u8 g_550[];
 extern int effect_target_get_model_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void ovl_5580(void *, void *, void *, int);
+extern void effect_sound_follower_start(void *, void *, void *, int);
 extern OvlTask9099 *effect_task_alloc(void (*)(void *));
 extern void effect_task_enqueue(OvlTask9099 *);
 extern void effect_apply_damage(int, int);
@@ -95,7 +95,7 @@ void ovl_09099_0e08(void)
     g_5900 = 0.0f;
     g_590c = 60;
     effect_motion_seq_init(0, &g_5718, g_568);
-    ovl_5580(&g_58a0, g_res_data, g_550, 1);
+    effect_sound_follower_start(&g_58a0, g_res_data, g_550, 1);
     g_58a0.f54 = 0;
 
     t = effect_task_alloc(ovl_09099_1060);

@@ -14,7 +14,7 @@
     "syms": {
       "D_01B0B8E0": "0x01B0B8E0",
       "shape_player_init": "0x01B05458",
-      "func_01B05638": "0x01B05638",
+      "animated_trail_init": "0x01B05638",
       "func_01B05B50": "0x01B05B50",
       "func_01B060C0": "0x01B060C0"
     },
@@ -26,7 +26,7 @@
         "syms": {
           "D_01B0B8E0": "0x01B0B8E0",
           "shape_player_init": "0x01B05458",
-          "func_01B05638": "0x01B05638",
+          "animated_trail_init": "0x01B05638",
           "func_01B05B50": "0x01B05B50",
           "func_01B060C0": "0x01B060C0"
         }
@@ -38,7 +38,7 @@
         "syms": {
           "D_01B0B8E0": "0x01B0C690",
           "shape_player_init": "0x01B05350",
-          "func_01B05638": "0x01B05530",
+          "animated_trail_init": "0x01B05530",
           "func_01B05B50": "0x01B05A48",
           "func_01B060C0": "0x01B05FB8"
         }
@@ -50,7 +50,7 @@
         "syms": {
           "D_01B0B8E0": "0x01B0C660",
           "shape_player_init": "0x01B052D0",
-          "func_01B05638": "0x01B054B0",
+          "animated_trail_init": "0x01B054B0",
           "func_01B05B50": "0x01B059C8",
           "func_01B060C0": "0x01B05F38"
         }
@@ -62,7 +62,7 @@
         "syms": {
           "D_01B0B8E0": "0x01B0C6A0",
           "shape_player_init": "0x01B05300",
-          "func_01B05638": "0x01B054E0",
+          "animated_trail_init": "0x01B054E0",
           "func_01B05B50": "0x01B059F8",
           "func_01B060C0": "0x01B05F68"
         }
@@ -129,7 +129,7 @@
       "func_002DD128": "0x002DD128",
       "func_002DD318": "0x002DD318",
       "func_002EFD78": "0x002EFD78",
-      "func_01B00DE8": "0x01B00DE8",
+      "shape_draw_work_reset_packet": "0x01B00DE8",
       "func_01B00E18": "0x01B00E18",
       "func_01B00ED8": "0x01B00ED8",
       "func_01B01040": "0x01B01040",

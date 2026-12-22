@@ -35,7 +35,7 @@ typedef struct {
 extern Obj9394_2 *D_01B097A8;
 extern void func_01B01928(P8Task *);
 
-extern void func_01B08648(ParticleShake *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 extern void func_01B09330(void *, int, float *, int);
 extern void func_01B09360(void *, int, float *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -56,9 +56,9 @@ void func_01B01AA0(void)
     s1->trans.v.y -= 0.5f;
     s3 = &s0->subB18[0];
     s2 = &s0->subC30;
-    func_01B08928(s0->subBB0, 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s0->subBB0, 30, 0, 1.0f, 0.5f);
 
-    func_01B08648(s3, 150);
+    effect_screen_shake_start(s3, 150);
     s3->curve[0][0] = 0.0f;
     s3->curve[0][1] = 0.2f;
     s3->curve[0][2] = 0.0f;
@@ -68,7 +68,7 @@ void func_01B01AA0(void)
     s3->flags |= 3;
 
     s3 = &s0->subB18[1];
-    func_01B08648(s3, 100);
+    effect_screen_shake_start(s3, 100);
     s3->curve[0][0] = 0.0f;
     s3->curve[0][1] = 0.2f;
     s3->curve[0][2] = 0.0f;
@@ -79,7 +79,7 @@ void func_01B01AA0(void)
     s3->delay = 150;
 
     s3 = &s0->subB18[2];
-    func_01B08648(s3, 40);
+    effect_screen_shake_start(s3, 40);
     s3->curve[0][0] = 0.0f;
     s3->curve[0][1] = 0.2f;
     s3->curve[0][2] = 0.0f;

@@ -37,7 +37,7 @@ extern u8 *D_01B072E0;
 extern u8 *D_01B072E4;
 extern u8 D_01B7A3C0[];
 
-extern void func_01B01710(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B01740(P8Task *);
 extern void func_01B01B00(P8Task *);
 extern void func_01B01D88(void);
@@ -136,7 +136,7 @@ int func_01B01278(void)
     effect_sound_seq_init(D_01B07110, &D_01B0CBD0, D_01B004A0);
     effect_motion_seq_init(-1, &D_01B06C48, D_01B004B8);
 
-    t = effect_task_alloc(func_01B01710);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 

@@ -84,9 +84,9 @@ extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(u8 *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern void func_01B086C8(Ovl09493Fade *, s32);
-extern void func_01B08838(Ovl09493Sub1130 *, s32);
-extern void func_01B08B18(float *, s32, s32, float, float);
+extern void effect_color_flash_start(Ovl09493Fade *, s32);
+extern void effect_screen_shake_start(Ovl09493Sub1130 *, s32);
+extern void effect_screen_fade_gray_start(float *, s32, s32, float, float);
 
 void func_01B01F20(void) {
     float mat0[16];
@@ -132,10 +132,10 @@ void func_01B01F20(void) {
     fade->dur = 0;
     fade->unk98 = 0x48;
     fade->unk99 = 0;
-    func_01B086C8(fade, 20);
+    effect_color_flash_start(fade, 20);
 
     sub1130 = &work->sub1130;
-    func_01B08838(sub1130, 50);
+    effect_screen_shake_start(sub1130, 50);
     sub1130->unk08 = 0.2f;
     sub1130->unk10 = 3.0f;
     sub1130->unk14 = 1.5f;
@@ -209,7 +209,7 @@ void func_01B01F20(void) {
     p = effect_task_alloc(D_01B01C90);
     p[0x18] = 1;
     effect_task_enqueue(p);
-    func_01B08B18(&work->unk1210, 30, 50, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(&work->unk1210, 30, 50, 0.5f, 1.0f);
     work->unk1210 = 0.6f;
     op_et_weapon_afterimage_fade(work->unk5728);
     work->unk5728 = -1;

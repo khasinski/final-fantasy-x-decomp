@@ -38,7 +38,7 @@ extern ObjA310_09494_2fd8 *D_01B0A310;
 extern void func_01B02D40(void);
 extern void particle_mgr_free(void *, void *);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
-extern void func_01B097B8(ColorTrack *, int);
+extern void effect_color_flash_start(ColorTrack *, int);
 extern void effect_target_set_visible(int, int);
 
 void func_01B02FD8(void)
@@ -94,7 +94,7 @@ void func_01B02FD8(void)
             p->delay = 0;
             p->blend = 0x48;
             p->fix = 0;
-            func_01B097B8(p, 0x14);
+            effect_color_flash_start(p, 0x14);
         }
         effect_target_set_visible(1, 0);
         s2->w1F20--;

@@ -26,7 +26,7 @@
       "particle_mgr_start": "0x01B040E0",
       "particle_mgr_get_shape_anim": "0x01B04670",
       "vec3_dir_to_pitch_yaw": "0x01B04E10",
-      "fn_ovl_5668": "0x01B05688"
+      "animated_trail_init": "0x01B05688"
     },
     "cflags": [
       "-O2"
@@ -53,7 +53,7 @@
       "effect_target_get_pos": "0x01B017C0",
       "particle_mgr_start": "0x01B040E0",
       "shape_player_init": "0x01B054A8",
-      "fn_ovl_5e10": "0x01B05E30"
+      "animated_particle_pool_alloc": "0x01B05E30"
     },
     "cflags": [
       "-O2"
@@ -79,8 +79,8 @@
       "effect_task_free": "0x01B03E00",
       "bezier_eval_cubic": "0x01B04C00",
       "shape_player_init": "0x01B054A8",
-      "fn_ovl_56e8": "0x01B05708",
-      "fn_ovl_5e10": "0x01B05E30"
+      "animated_trail_draw": "0x01B05708",
+      "animated_particle_pool_alloc": "0x01B05E30"
     },
     "cflags": [
       "-O2"
@@ -100,8 +100,8 @@
           "effect_task_free": "0x01B03E00",
           "bezier_eval_cubic": "0x01B04C00",
           "shape_player_init": "0x01B054A8",
-          "fn_ovl_56e8": "0x01B05708",
-          "fn_ovl_5e10": "0x01B05E30"
+          "animated_trail_draw": "0x01B05708",
+          "animated_particle_pool_alloc": "0x01B05E30"
         }
       },
       {
@@ -118,8 +118,8 @@
           "effect_task_free": "0x01B03EA0",
           "bezier_eval_cubic": "0x01B04CA0",
           "shape_player_init": "0x01B05548",
-          "fn_ovl_56e8": "0x01B057A8",
-          "fn_ovl_5e10": "0x01B05ED0"
+          "animated_trail_draw": "0x01B057A8",
+          "animated_particle_pool_alloc": "0x01B05ED0"
         }
       }
     ]

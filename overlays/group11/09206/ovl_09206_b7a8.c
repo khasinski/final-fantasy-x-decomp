@@ -10,9 +10,9 @@ void effect_task_free(P8Task *t);
 float bezier_eval_quad(float a0, float a1, float a2, float a3);
 float op_random(float a0);
 
-void func_01B0B818(P8Task *t);
+void effect_screen_shake_task(P8Task *t);
 
-void func_01B0B7A8(ParticleShake *a0, s32 a1)
+void effect_screen_shake_start(ParticleShake *a0, s32 a1)
 {
     float step = 1.0f / (float)a1;
     P8Task *t;
@@ -23,7 +23,7 @@ void func_01B0B7A8(ParticleShake *a0, s32 a1)
     a0->flags = 0;
     a0->remaining = a1;
     a0->increment = step;
-    t = effect_task_alloc(func_01B0B818);
+    t = effect_task_alloc(effect_screen_shake_task);
     t->arg.work = a0;
     t->group = 1;
     effect_task_enqueue(t);
@@ -31,7 +31,7 @@ void func_01B0B7A8(ParticleShake *a0, s32 a1)
 
 double fabs(double x);
 
-void func_01B0B818(P8Task *t)
+void effect_screen_shake_task(P8Task *t)
 {
     ParticleShake *s0 = t->arg.work;
     float f20;

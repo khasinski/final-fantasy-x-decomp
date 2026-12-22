@@ -124,7 +124,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
             f10 = 1.0f;
             /* DEBT(ORDER): Load the fade endpoint before attaching the script. */
             s0->attachment = b1f00;
-            func_01B060B0(&w->fades[1], 16, 60, f05, f10);
+            effect_screen_fade_gray_start(&w->fades[1], 16, 60, f05, f10);
         }
         w->finished = 1;
         w->fades[1].start[0] = 0.7f;

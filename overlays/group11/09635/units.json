@@ -29,7 +29,7 @@
     "discovered_code_bytes": 88,
     "syms": {
       "D_01B07630": "0x01B07630",
-      "func_01B072C0": "0x01B072C0"
+      "effect_screen_fade_gray_start": "0x01B072C0"
     }
   },
   {
@@ -43,7 +43,7 @@
     "discovered_code_bytes": 88,
     "syms": {
       "D_01B07630": "0x01B07630",
-      "func_01B072C0": "0x01B072C0"
+      "effect_screen_fade_gray_start": "0x01B072C0"
     }
   },
   {

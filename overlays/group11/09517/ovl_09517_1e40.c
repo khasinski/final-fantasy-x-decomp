@@ -24,10 +24,10 @@ extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
 extern void func_01B08368(void *, int, float *, int);
 extern void func_01B08338(void *, int, float *, int);
-extern void func_01B07EC8(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B07D10(void *, int);
+extern void effect_color_flash_start(void *, int);
 extern void Sg_FadeOutW(int);
 extern void effect_apply_damage(int, int);
 extern void particle_mgr_free_all(void *);
@@ -79,7 +79,7 @@ void func_01B01E40(void)
     v3[2] = 1.3f;
     func_01B08368(s0, 2, v3, 100);
 
-    func_01B07EC8(s1->sub310, 60, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s1->sub310, 60, 0, 1.0f, 0.5f);
     effect_task_enqueue(effect_task_alloc(func_01B01920));
 }
 
@@ -98,7 +98,7 @@ void func_01B01FB0(void)
     v0->delay = 0;
     v0->blend = 0x48;
     v0->fix = 0;
-    func_01B07D10(v0, 0x14);
+    effect_color_flash_start(v0, 0x14);
 }
 
 void func_01B02000(void)

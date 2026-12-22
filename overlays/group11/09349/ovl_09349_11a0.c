@@ -13,7 +13,7 @@ extern u8 g_ovl_mgr[];
 
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *fn_ovl_6078(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ovl_09349_11a0(Ovl09349Obj_11a0 *obj)
 {
@@ -21,7 +21,7 @@ void ovl_09349_11a0(Ovl09349Obj_11a0 *obj)
     int i;
 
     for (i = 0; i < 4; i++) {
-        AnimatedParticleSlot *part = fn_ovl_6078();
+        AnimatedParticleSlot *part = animated_particle_pool_alloc();
         if (part == 0) {
             break;
         }

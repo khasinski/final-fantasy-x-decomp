@@ -56,7 +56,7 @@ s32 func_01B03A38(void) {
     task->group = 1;
     effect_task_enqueue(task);
 
-    func_01B0AC80((AnimatedParticleSlot *)(base + 0x1C8000), 0x200);
+    animated_particle_pool_init((AnimatedParticleSlot *)(base + 0x1C8000), 0x200);
 
     task = effect_task_alloc(func_01B03C58);
     task->group = 2;

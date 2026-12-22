@@ -5,11 +5,11 @@
 
 extern Ovl09436Work *D_01B09358;
 
-extern void func_01B08BF8(void *, int);
+extern void effect_color_flash_start(void *, int);
 
 #define SHARED_FN func_01B01C48
 #define SHARED_S1 D_01B09358
-#define SHARED_S2 func_01B08BF8
+#define SHARED_S2 effect_color_flash_start
 #include "shared/func_01B01C48_09436.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

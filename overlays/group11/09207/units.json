@@ -39,10 +39,10 @@
       "particle_mgr_init": "0x01B03B20",
       "particle_mgr_start": "0x01B03BF8",
       "particle_mgr_update": "0x01B03CD8",
-      "func_01B04F80": "0x01B04F80",
-      "func_01B050F0": "0x01B050F0",
-      "func_01B053D0": "0x01B053D0",
-      "func_01B05608": "0x01B05608"
+      "effect_color_flash_start": "0x01B04F80",
+      "effect_screen_shake_start": "0x01B050F0",
+      "effect_screen_fade_gray_start": "0x01B053D0",
+      "effect_sound_follower_start": "0x01B05608"
     },
     "cflags": [
       "-O2"

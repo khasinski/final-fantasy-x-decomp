@@ -37,7 +37,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B04670",
       "vec3_add_rotated_offset": "0x01B04778",
       "func_01B04CC8": "0x01B04CC8",
-      "func_01B04FF0": "0x01B04FF0"
+      "effect_sound_follower_start": "0x01B04FF0"
     },
     "cflags": [
       "-O2"
@@ -76,7 +76,7 @@
           "vec3_dir_to_pitch_yaw": "0x01B04670",
           "vec3_add_rotated_offset": "0x01B04778",
           "func_01B04CC8": "0x01B04CC8",
-          "func_01B04FF0": "0x01B04FF0"
+          "effect_sound_follower_start": "0x01B04FF0"
         }
       }
     ]

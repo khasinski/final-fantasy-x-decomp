@@ -8,7 +8,7 @@ extern ParticleScene9351 *D_01B0E828;
 
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void effect_camera_free(void);
-extern void func_01B0CA38(ParticleTransition *, int, int, float, float);
+extern void effect_screen_fade_gray_start(ParticleTransition *, int, int, float, float);
 
 void func_01B025E0(void)
 {
@@ -19,7 +19,7 @@ void func_01B025E8(void)
 {
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    func_01B0CA38(&D_01B0E828->transitions[0], 30, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&D_01B0E828->transitions[0], 30, 0, 1.0f, 0.5f);
 }
 
 void func_01B02638(void)

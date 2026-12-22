@@ -34,8 +34,8 @@
       "shape_draw_work_reset": "0x01B06880",
       "effect_script_start": "0x01B08A88",
       "effect_script_run": "0x01B08AA8",
-      "func_01B08BA8": "0x01B08BA8",
-      "func_01B08CE0": "0x01B08CE0"
+      "animated_particle_pool_init": "0x01B08BA8",
+      "animated_particle_pool_get_active_count": "0x01B08CE0"
     }
   },
   {
@@ -74,7 +74,7 @@
       "curve_blend_5pt": "0x01B06070",
       "vec3_distance_xz": "0x01B06410",
       "shape_player_init": "0x01B068C0",
-      "func_01B08C40": "0x01B08C40"
+      "animated_particle_pool_alloc": "0x01B08C40"
     }
   },
   {

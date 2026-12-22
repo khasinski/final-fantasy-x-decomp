@@ -60,5 +60,5 @@ void func_01B021E0(void)
     func_01B09360(s0, 1, s1->subE60, 30);
     func_01B09360(s0, 2, s1->subE70, 30);
     func_01B09360(s0, 3, s1->subE80, 30);
-    func_01B08928(s1->subBF0, 30, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s1->subBF0, 30, 0, 0.5f, 1.0f);
 }

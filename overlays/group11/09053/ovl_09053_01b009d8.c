@@ -5,8 +5,8 @@
 
 extern u8 D_01B00040[];
 extern u8 D_01B00540[];
-extern void D_01B00CB8(P8Task *);
-extern void D_01B00CE8(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 extern void D_01B00F30(P8Task *);
 extern u8 particle_apply_damage[];
 extern u8 *D_01B05BA0;
@@ -83,14 +83,14 @@ int func_01B009D8(void)
     vec3_add_rotated_offset(v00, v30, v10);
     func_01B00D40(v20, v30, v00);
 
-    t = effect_task_alloc(D_01B00CB8);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
 
     t = effect_task_alloc(D_01B00F30);
     effect_task_enqueue(t);
 
-    t = effect_task_alloc(D_01B00CE8);
+    t = effect_task_alloc(effect_poll_particles_and_terminate);
     t->group = 2;
     effect_task_enqueue(t);
 

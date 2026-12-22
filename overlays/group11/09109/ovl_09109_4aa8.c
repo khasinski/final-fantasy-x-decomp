@@ -26,7 +26,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void ovl_73b8(P8Task *);
 
-void *ovl_09732_7270(PoolSlot_09109_4aa8 *buf, int count)
+void *animated_particle_pool_init(PoolSlot_09109_4aa8 *buf, int count)
 {
     int i;
     P8Task *task;

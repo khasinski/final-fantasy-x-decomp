@@ -17,6 +17,6 @@ extern int effect_target_is_flying(int);
 extern void effect_target_set_org_mtx(int, void *);
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void particle_mgr_free(void *, void *);
-extern void func_01B09C50(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 #endif /* OVL_09437_EXTERNS_H */

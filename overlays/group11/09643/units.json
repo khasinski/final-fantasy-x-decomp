@@ -64,7 +64,7 @@
       "particle_mgr_start": "0x01B05510",
       "particle_mgr_free": "0x01B05980",
       "particle_mgr_get_shape_anim": "0x01B05AA0",
-      "func_01B08BC0": "0x01B08BC0"
+      "effect_color_flash_start": "0x01B08BC0"
     }
   },
   {
@@ -85,7 +85,7 @@
       "particle_mgr_free": "0x01B05980",
       "vec3_add_rotated_offset": "0x01B06348",
       "func_01B08D30": "0x01B08D30",
-      "func_01B08E38": "0x01B08E38"
+      "effect_screen_shake_start": "0x01B08E38"
     }
   }
 ]

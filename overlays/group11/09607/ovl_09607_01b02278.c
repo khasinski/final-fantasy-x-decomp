@@ -14,7 +14,7 @@ void particle_mgr_free(void *a0, void *a1);
 ShapeAnimation **particle_mgr_get_shape_anim(void *a0, int a1);
 float bezier_eval_cubic(float a0, float a1, float a2, float a3, float a4);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
-AnimatedParticleSlot *func_01B0B1C8(void);
+AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -65,7 +65,7 @@ void func_01B02338(P8Task *task)
         }
 
         for (j = 0; j < 4; j++) {
-            AnimatedParticleSlot *p = func_01B0B1C8();
+            AnimatedParticleSlot *p = animated_particle_pool_alloc();
             if (p == 0) {
                 break;
             }

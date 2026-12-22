@@ -39,8 +39,8 @@ extern u8 D_01B004E0[];
 extern Work2A0_09329_0970 D_01B06540[];
 extern P8Motion D_01B07330;
 extern const P8MotCmd D_01B004F8[];
-extern void D_01B00D40(P8Task *);
-extern void D_01B00D70(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern u8 D_01B071E0[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -143,11 +143,11 @@ s32 ovl_09329_0970(void)
     }
 
     effect_motion_seq_init(-1, &D_01B07330, D_01B004F8);
-    n = effect_task_alloc(D_01B00D40);
+    n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
     func_01B059C0(D_01B071E0, 3);
-    n = effect_task_alloc(D_01B00D70);
+    n = effect_task_alloc(effect_script_particles_poll);
     n->group = 2;
     effect_task_enqueue(n);
     return 0;

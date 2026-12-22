@@ -23,7 +23,7 @@
       "particle_mgr_start": "0x01B039E8",
       "particle_apply_damage": "0x01B03FA8",
       "fn_ovl_44e8": "0x01B044E8",
-      "fn_ovl_4db8": "0x01B04DB8",
+      "effect_screen_fade_gray_start": "0x01B04DB8",
       "g_fade_5010": "0x01B05010",
       "g_hdr_40": "0x01B00040",
       "g_heap_base": "0x01B92E80",

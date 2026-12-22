@@ -11,7 +11,7 @@ extern void effect_target_get_bone_pos(int, int, int, void *);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B08638(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void func_01B01970(void)
 {
@@ -39,7 +39,7 @@ void func_01B01970(void)
         ptr = particle_mgr_get_shape_anim(&D_01B08FE0, 3);
         tex = *ptr;
         for (i = 0; i < 2; i++) {
-            AnimatedParticleSlot *p = func_01B08638();
+            AnimatedParticleSlot *p = animated_particle_pool_alloc();
             if (p == 0) {
                 break;
             }

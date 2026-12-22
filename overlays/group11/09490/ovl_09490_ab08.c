@@ -3,7 +3,7 @@
 
 extern void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3);
 
-void func_01B0AB08(P8Task *task) {
+void effect_color_flash_task_gated(P8Task *task) {
     TrailFlash *fade = task->arg.work;
 
     if (fade->delay > 0) {

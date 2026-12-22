@@ -27,7 +27,7 @@ extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern void fn_ovl_44e8(float, float);
-extern void fn_ovl_4db8(P8Fade *, float, float, int, int);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -71,9 +71,9 @@ int ovl_09725_0990(void)
     }
 
     fn_ovl_44e8(0.0f, 0.0f);
-    fn_ovl_4db8(g_fade_5010, 1.0f, 0.33f, 8, 0);
+    effect_screen_fade_gray_start(g_fade_5010, 1.0f, 0.33f, 8, 0);
     g_fade_5010[0].end[2] = 0.45f;
-    fn_ovl_4db8(&g_fade_5010[1], 0.33f, 1.0f, 0x10, delay + 0x14);
+    effect_screen_fade_gray_start(&g_fade_5010[1], 0.33f, 1.0f, 0x10, delay + 0x14);
     g_fade_5010[1].start[2] = 0.45f;
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0c08));

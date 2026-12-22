@@ -4,13 +4,13 @@
 #include "ovl_resident.h"
 extern u32 D_00307F2C;
 
-extern AnimatedParticleSlot *func_01B0D678(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void func_01B03C28(float *a0)
 {
     ShapeAnimation *tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 1);
-    AnimatedParticleSlot *p = func_01B0D678();
+    AnimatedParticleSlot *p = animated_particle_pool_alloc();
 
     if (p != 0) {
         shape_player_init(&p->animation, tex);
@@ -38,7 +38,7 @@ void func_01B03C28(float *a0)
         p->life = -1;
 
         if ((D_00307F2C & 7) == 0) {
-            p = func_01B0D678();
+            p = animated_particle_pool_alloc();
             if (p != 0) {
                 tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 13);
                 shape_player_init(&p->animation, tex);
@@ -68,7 +68,7 @@ void func_01B03EA8(float *a0)
     ShapeAnimation *tex;
 
     if ((D_00307F2C & 3) == 0) {
-        p = func_01B0D678();
+        p = animated_particle_pool_alloc();
         if (p != 0) {
             tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 10);
             shape_player_init(&p->animation, tex);

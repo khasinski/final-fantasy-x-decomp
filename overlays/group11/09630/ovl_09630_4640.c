@@ -9,7 +9,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern void effect_target_set_org_mtx(s32, void *);
 extern void effect_target_set_calc_norm(s32, s32);
-extern void func_01B0AD78(ColorTrack *, s32);
+extern void effect_color_flash_start(ColorTrack *, s32);
 extern void func_01B0BAA0(Burst *, s32);
 
 static inline void copy_vec(void *dst, void *src) {
@@ -82,7 +82,7 @@ void func_01B04640(void) {
         v0->delay = 0;
         v0->blend = 0x48;
         v0->fix = 0;
-        func_01B0AD78(v0, 0x18);
+        effect_color_flash_start(v0, 0x18);
     }
 
     {

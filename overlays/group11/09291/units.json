@@ -93,7 +93,7 @@
       "effect_task_enqueue": "0x01B037D8",
       "particle_mgr_init": "0x01B03898",
       "particle_mgr_start": "0x01B03970",
-      "func_01B04CF8": "0x01B04CF8",
+      "effect_sound_follower_start": "0x01B04CF8",
       "sqrt": "0x002E9290"
     },
     "cflags": [
@@ -132,7 +132,7 @@
           "effect_task_enqueue": "0x01B037D8",
           "particle_mgr_init": "0x01B03898",
           "particle_mgr_start": "0x01B03970",
-          "func_01B04CF8": "0x01B04CF8",
+          "effect_sound_follower_start": "0x01B04CF8",
           "sqrt": "0x002E9290"
         }
       },
@@ -168,7 +168,7 @@
           "effect_task_enqueue": "0x01B037D8",
           "particle_mgr_init": "0x01B03898",
           "particle_mgr_start": "0x01B03970",
-          "func_01B04CF8": "0x01B04CF8",
+          "effect_sound_follower_start": "0x01B04CF8",
           "sqrt": "0x002E9290"
         }
       }

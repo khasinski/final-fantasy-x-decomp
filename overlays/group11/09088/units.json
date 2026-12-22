@@ -598,7 +598,7 @@
     "discovered_code_bytes": 212,
     "syms": {
       "D_01B00040": "0x01B00040",
-      "D_01B00900": "0x01B00900",
+      "effect_poll_particles_and_terminate": "0x01B00900",
       "D_01B02C48": "0x01B02C48",
       "D_01B02C80": "0x01B02C80",
       "D_01B02DB0": "0x01B02DB0",

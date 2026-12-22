@@ -36,7 +36,7 @@
       "effect_task_enqueue": "0x01B038F8",
       "particle_mgr_init": "0x01B039B8",
       "particle_mgr_start": "0x01B03A90",
-      "fn_ovl_45c0": "0x01B045C0"
+      "effect_screen_fade_gray_start": "0x01B045C0"
     }
   }
 ]

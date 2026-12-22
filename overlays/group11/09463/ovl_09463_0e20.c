@@ -8,7 +8,7 @@ extern Oef2Hdr D_01B0C420;
 extern void effect_target_get_bone_pos(int, int, int, AnimatedParticleSlot *);
 extern void effect_task_free(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B05F38(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ovl_09463_0e20(void)
 {
@@ -22,7 +22,7 @@ void ovl_09463_0e20(void)
     }
     i = 0;
     do {
-        AnimatedParticleSlot *p = func_01B05F38();
+        AnimatedParticleSlot *p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

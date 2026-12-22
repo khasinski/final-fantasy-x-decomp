@@ -243,7 +243,7 @@ void func_01B02CD0(P8Task *arg0) {
             flash->endColor.rgba[3] = 0;
             flash->delay = 0;
             flash->drawArgs[1] = 0;
-            func_01B0AAC8(flash, 0x14);
+            effect_color_flash_start(flash, 0x14);
         }
 
         arg0->top->fn = func_01B02970;

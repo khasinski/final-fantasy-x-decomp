@@ -22,7 +22,7 @@ extern int effect_target_is_party(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0b38(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 extern void fn_ovl_0b90(P8PObj *);
 
 int ovl_09616_0968(void)
@@ -53,6 +53,6 @@ int ovl_09616_0968(void)
         ctx->attachment = q;
         delay += 15;
     }
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0b38));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

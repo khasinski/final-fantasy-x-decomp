@@ -7,13 +7,13 @@ struct Oef2Hdr;
 extern struct Oef2Hdr D_01B17DF0;
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B0D948(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void func_01B03A10(float *pos) {
     AnimatedParticleSlot *p;
     ShapeAnimation *tex;
 
-    p = func_01B0D948();
+    p = animated_particle_pool_alloc();
     if (p == 0) {
         return;
     }
@@ -38,7 +38,7 @@ void func_01B03A10(float *pos) {
     p->colorDuration = 32;
 
     if ((D_00307F2C & 3) == 0) {
-        p = func_01B0D948();
+        p = animated_particle_pool_alloc();
         if (p == 0) {
             return;
         }

@@ -12,7 +12,7 @@ extern P8PppMgr g_ovl_mgr;
 extern void *g_ovl_ptr_9388;
 extern void *g_ovl_ptr_938c;
 
-extern void fn_ovl_0b28(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void fn_ovl_0b58(P8Task *);
 extern void fn_ovl_0fa0(P8Task *);
 extern void effect_targets_sort_list(int, int);
@@ -39,7 +39,7 @@ int ovl_09215_0a00(void)
     g_ovl_6108.index = 0;
     g_ovl_6108.delay = 0;
     g_ovl_6108.phase = 0;
-    t = effect_task_alloc(fn_ovl_0b28);
+    t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0b58));

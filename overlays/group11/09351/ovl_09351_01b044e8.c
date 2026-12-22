@@ -10,7 +10,7 @@ extern ParticleScene9351 *D_01B0E828;
 
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B0C758(ParticleShake *, s32);
+extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void func_01B0D208(Burst *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -50,7 +50,7 @@ void func_01B044E8(void)
     s0->scale[2] = 30.0f;
 
     s1 = &s2->shakes[0];
-    func_01B0C758(s1, 0x10);
+    effect_screen_shake_start(s1, 0x10);
     s1->flags |= 3;
     s1->curve[0][1] = 1.0f;
     s1->curve[1][1] = 1.0f;
@@ -61,7 +61,7 @@ void func_01B044E8(void)
     s1->delay = 0xF;
 
     s1 = &s2->shakes[1];
-    func_01B0C758(s1, 0x65);
+    effect_screen_shake_start(s1, 0x65);
     SetImpactShake(s1);
 
     impact = &s2->impact;

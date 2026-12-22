@@ -7,7 +7,7 @@ extern Ovl09145Task *effect_task_alloc(void *);
 extern void effect_task_enqueue(Ovl09145Task *);
 extern void fn_ovl_4548(void);
 
-void ovl_09518_4508(Ovl09518Obj *obj, int val)
+void effect_color_flash_start(Ovl09518Obj *obj, int val)
 {
     Ovl09145Task *t;
 

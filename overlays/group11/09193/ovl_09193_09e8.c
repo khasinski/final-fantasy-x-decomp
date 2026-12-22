@@ -28,7 +28,7 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
-extern void fn_ovl_4ed8(P8SoundFollower *, void *, void *, int);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 int ovl_09193_09e8(void) {
     P8Vec ang;
@@ -57,7 +57,7 @@ int ovl_09193_09e8(void) {
     obj->offset.v.z = -8.0f;
 
     cam = &g_ovl_cam;
-    fn_ovl_4ed8(cam, g_ovl_res, g_ovl_dat_0568, 1);
+    effect_sound_follower_start(cam, g_ovl_res, g_ovl_dat_0568, 1);
     cam->target = -1;
 
     obj--;

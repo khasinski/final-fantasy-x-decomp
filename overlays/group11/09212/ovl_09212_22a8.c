@@ -4,7 +4,7 @@
 extern u8 *D_01B0A8E8;
 
 void Sg_SetFocus(int a0, int a1);
-void func_01B09B68(void *a0, int a1);
+void effect_color_flash_start(void *a0, int a1);
 void func_01B0A2F8(void *a0, int a1, int a2);
 
 void func_01B022A8(void)
@@ -27,7 +27,7 @@ void func_01B022A8(void)
     a2[0x98] = 0x48;
     *(int *)(a2 + 0x88) = 0x5A;
     a2[0x99] = 0;
-    func_01B09B68(a2, 0x14);
+    effect_color_flash_start(a2, 0x14);
     a2 = s0 + 0xBA0;
     a2[0x80] = 0xFF;
     a2[0x81] = 0xFF;
@@ -40,7 +40,7 @@ void func_01B022A8(void)
     a2[0x98] = 0x48;
     *(int *)(a2 + 0x88) = 0x6E;
     a2[0x99] = 0;
-    func_01B09B68(a2, 0x28);
+    effect_color_flash_start(a2, 0x28);
     {
         ScreenProjection *p = (ScreenProjection *)(s0 + 0xD80);
         p->rgba[0] = 0x80;

@@ -40,5 +40,5 @@ void func_01B02B80(void) {
     p->delay = 0;
     p->blend = 0x48;
     p->fix = 0;
-    func_01B08C48(p, 0x1E);
+    effect_color_flash_start(p, 0x1E);
 }

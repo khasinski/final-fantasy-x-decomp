@@ -28,7 +28,7 @@ extern struct Oef2Hdr g_res_data;
 extern int g_510[];
 
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
-extern AnimatedParticleSlot *ovl_7308(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_target_get_bone_pos(int, int, void *, void *);
 
@@ -53,7 +53,7 @@ void ovl_09732_0d18(OvlArg9732 *arg)
 void ovl_09732_0d20(void)
 {
     float tmp[4];
-    AnimatedParticleSlot *p = ovl_7308();
+    AnimatedParticleSlot *p = animated_particle_pool_alloc();
 
     if (p == 0) {
         return;

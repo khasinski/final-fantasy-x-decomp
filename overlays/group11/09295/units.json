@@ -77,7 +77,7 @@
       "D_01B90BC0": "0x01B90BC0",
       "func_002B3DB0": "0x002B3DB0",
       "func_002B3DF8": "0x002B3DF8",
-      "func_01B00E20": "0x01B00E20",
+      "shape_draw_work_reset_packet": "0x01B00E20",
       "func_01B00E50": "0x01B00E50",
       "func_01B00F88": "0x01B00F88",
       "func_01B01130": "0x01B01130",
@@ -97,7 +97,7 @@
       "func_01B06170": "0x01B06170",
       "func_01B06768": "0x01B06768",
       "func_01B06A90": "0x01B06A90",
-      "func_01B06B98": "0x01B06B98"
+      "effect_sound_follower_start": "0x01B06B98"
     },
     "cflags": [
       "-O2"

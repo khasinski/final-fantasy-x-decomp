@@ -2,11 +2,11 @@
 #include "ovl_resident.h"
 
 extern ParticleScene9649 *D_01B0B1F8;
-extern void func_01B0A4B8(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void func_01B01CE8(void)
 {
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    func_01B0A4B8(D_01B0B1F8->effect, 20, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(D_01B0B1F8->effect, 20, 0, 1.0f, 0.5f);
 }

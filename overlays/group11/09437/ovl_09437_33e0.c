@@ -43,7 +43,7 @@ extern Ovl09437Work *D_01B0A5F0;
 extern u8 D_01B0A508[];
 
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern void func_01B09C50(void *, s32, s32, float, float);
+extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 
 void func_01B033E0(void) {
     Ovl09437Work *w = D_01B0A5F0;
@@ -54,7 +54,7 @@ void func_01B033E0(void) {
     particle_mgr_start(D_01B0A508, o, 9, 96, 0, 0, 0.016f);
     copy_vec(&o->pos, &w->v1C10);
     o->rot[1] = w->f1F10;
-    func_01B09C50(w->f1E10, 30, 60, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(w->f1E10, 30, 60, 0.5f, 1.0f);
 }
 
 void func_01B03488(void) {

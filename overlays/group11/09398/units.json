@@ -39,7 +39,7 @@
       "D_01B005E0": "0x01B005E0",
       "D_01B005F8": "0x01B005F8",
       "D_01B00610": "0x01B00610",
-      "D_01B00DF8": "0x01B00DF8",
+      "shape_draw_work_reset_packet": "0x01B00DF8",
       "D_01B00E28": "0x01B00E28",
       "D_01B00F08": "0x01B00F08",
       "effect_apply_damage_all": "0x01B04468",
@@ -67,8 +67,8 @@
       "vec3_dir_to_pitch_yaw": "0x01B04BF8",
       "vec3_distance": "0x01B04DA0",
       "func_01B05900": "0x01B05900",
-      "func_01B05C28": "0x01B05C28",
-      "func_01B061C0": "0x01B061C0"
+      "animated_particle_pool_init": "0x01B05C28",
+      "effect_sound_follower_start": "0x01B061C0"
     },
     "cflags": [
       "-O2"
@@ -88,7 +88,7 @@
       "effect_target_get_pos": "0x01B015A8",
       "particle_mgr_get_shape_anim": "0x01B04458",
       "shape_player_init": "0x01B05290",
-      "func_01B05CC0": "0x01B05CC0"
+      "animated_particle_pool_alloc": "0x01B05CC0"
     },
     "cflags": [
       "-O2"

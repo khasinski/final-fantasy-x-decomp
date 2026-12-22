@@ -15,7 +15,7 @@ extern void func_01B0C1C8(ParticleImpactModel *a0, s32 a1, float f0);
 extern void particle_mgr_free(void *a0, void *a1);
 extern void effect_task_free(P8Task *a0);
 extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, float *a3);
-extern AnimatedParticleSlot *func_01B0CD08(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
@@ -110,7 +110,7 @@ void func_01B042A0(P8Task *a0)
         if ((*pt)[1] < floor_y) {
             continue;
         }
-        p = func_01B0CD08();
+        p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

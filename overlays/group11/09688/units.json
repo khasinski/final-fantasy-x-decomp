@@ -43,7 +43,7 @@
       "func_01B06710": "0x01B06710",
       "bezier_eval_quad": "0x01B0A8A8",
       "effect_target_get_opt_pos": "0x01B07828",
-      "func_01B0D470": "0x01B0D470",
+      "effect_color_flash_start": "0x01B0D470",
       "vec3_add_rotated_offset": "0x01B0ABF8"
     }
   },
@@ -125,7 +125,7 @@
       "D_01B10000": "0x01B10000",
       "particle_mgr_get_shape_anim": "0x01B0A1D8",
       "shape_player_init": "0x01B0B188",
-      "func_01B0D678": "0x01B0D678",
+      "animated_particle_pool_alloc": "0x01B0D678",
       "D_00307F2C": "0x00307F2C"
     },
     "container_layouts": [
@@ -138,7 +138,7 @@
           "D_01B10000": "0x01B10000",
           "particle_mgr_get_shape_anim": "0x01B0A1D8",
           "shape_player_init": "0x01B0B188",
-          "func_01B0D678": "0x01B0D678",
+          "animated_particle_pool_alloc": "0x01B0D678",
           "D_00307F2C": "0x00307F2C"
         }
       },
@@ -151,7 +151,7 @@
           "D_01B10000": "0x01B10000",
           "particle_mgr_get_shape_anim": "0x01B0A1D8",
           "shape_player_init": "0x01B0B188",
-          "func_01B0D678": "0x01B0D678",
+          "animated_particle_pool_alloc": "0x01B0D678",
           "D_00307F2C": "0x00307F2C"
         }
       },
@@ -164,7 +164,7 @@
           "D_01B10000": "0x01B10000",
           "particle_mgr_get_shape_anim": "0x01B0A1D8",
           "shape_player_init": "0x01B0B188",
-          "func_01B0D678": "0x01B0D678",
+          "animated_particle_pool_alloc": "0x01B0D678",
           "D_00307F2C": "0x00307F2C"
         }
       },
@@ -177,7 +177,7 @@
           "D_01B10000": "0x01B10000",
           "particle_mgr_get_shape_anim": "0x01B0A1D8",
           "shape_player_init": "0x01B0B188",
-          "func_01B0D678": "0x01B0D678",
+          "animated_particle_pool_alloc": "0x01B0D678",
           "D_00307F2C": "0x00307F2C"
         }
       },
@@ -190,7 +190,7 @@
           "D_01B10000": "0x01B10000",
           "particle_mgr_get_shape_anim": "0x01B0A1D8",
           "shape_player_init": "0x01B0B188",
-          "func_01B0D678": "0x01B0D678",
+          "animated_particle_pool_alloc": "0x01B0D678",
           "D_00307F2C": "0x00307F2C"
         }
       }

@@ -12,7 +12,7 @@ extern void effect_list_pool_init(void);
 extern void effect_tex_clut_cue_range(void *, int, int);
 extern void effect_sound_cue_range(void *, int, int);
 
-int ovl_09486_0920(int arg)
+int effect_ovl_init(int arg)
 {
     g_ovl_arg = arg;
     effect_targets_init_battle();

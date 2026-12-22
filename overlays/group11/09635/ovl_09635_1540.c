@@ -5,12 +5,12 @@
 
 extern u8 *D_01B07630;
 
-void func_01B072C0(void *a0, int a1, int a2, float f0, float f1);
+void effect_screen_fade_gray_start(void *a0, int a1, int a2, float f0, float f1);
 
 void func_01B01540(void)
 {
     u8 *p = D_01B07630 + 0x1A60;
 
-    func_01B072C0(p, 0x1E, 0, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(p, 0x1E, 0, 0.5f, 1.0f);
     *(float *)(p + 4) = 0.65f;
 }

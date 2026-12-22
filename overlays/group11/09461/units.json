@@ -31,7 +31,7 @@
       "D_01B07024": "0x01B07024",
       "D_01B0D3E0": "0x01B0D3E0",
       "D_01B7EE80": "0x01B7EE80",
-      "func_01B00D48": "0x01B00D48",
+      "shape_draw_work_reset_packet": "0x01B00D48",
       "func_01B00D78": "0x01B00D78",
       "func_01B013A8": "0x01B013A8",
       "func_01B01928": "0x01B01928",
@@ -47,7 +47,7 @@
       "particle_mgr_start": "0x01B04658",
       "vec3_dir_to_pitch_yaw": "0x01B05388",
       "vec3_distance": "0x01B05530",
-      "func_01B060D8": "0x01B060D8"
+      "effect_screen_fade_gray_start": "0x01B060D8"
     }
   },
   {

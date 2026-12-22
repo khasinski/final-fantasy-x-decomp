@@ -22,7 +22,7 @@
       "g_ovl_mgr": "0x01B063D8",
       "g_ovl_ptr_6418": "0x01B06418",
       "g_ovl_ptr_641c": "0x01B0641C",
-      "fn_ovl_0b28": "0x01B00B28",
+      "shape_draw_work_reset_packet": "0x01B00B28",
       "fn_ovl_0b58": "0x01B00B58",
       "fn_ovl_1180": "0x01B01180",
       "effect_target_get_chr_id": "0x01B01550",
@@ -30,8 +30,8 @@
       "effect_task_alloc": "0x01B03D60",
       "effect_task_enqueue": "0x01B03F28",
       "particle_mgr_init": "0x01B03FE8",
-      "fn_ovl_5b40": "0x01B05B40",
-      "fn_ovl_5d78": "0x01B05D78"
+      "effect_screen_fade_gray_start": "0x01B05B40",
+      "animated_particle_pool_init": "0x01B05D78"
     },
     "cflags": [
       "-O2"
@@ -52,7 +52,7 @@
           "g_ovl_mgr": "0x01B063D8",
           "g_ovl_ptr_6418": "0x01B06418",
           "g_ovl_ptr_641c": "0x01B0641C",
-          "fn_ovl_0b28": "0x01B00B28",
+          "shape_draw_work_reset_packet": "0x01B00B28",
           "fn_ovl_0b58": "0x01B00B58",
           "fn_ovl_1180": "0x01B01180",
           "effect_target_get_chr_id": "0x01B01550",
@@ -60,8 +60,8 @@
           "effect_task_alloc": "0x01B03D60",
           "effect_task_enqueue": "0x01B03F28",
           "particle_mgr_init": "0x01B03FE8",
-          "fn_ovl_5b40": "0x01B05B40",
-          "fn_ovl_5d78": "0x01B05D78"
+          "effect_screen_fade_gray_start": "0x01B05B40",
+          "animated_particle_pool_init": "0x01B05D78"
         }
       },
       {
@@ -79,7 +79,7 @@
           "g_ovl_mgr": "0x01B06458",
           "g_ovl_ptr_6418": "0x01B06498",
           "g_ovl_ptr_641c": "0x01B0649C",
-          "fn_ovl_0b28": "0x01B00BA8",
+          "shape_draw_work_reset_packet": "0x01B00BA8",
           "fn_ovl_0b58": "0x01B00BD8",
           "fn_ovl_1180": "0x01B01200",
           "effect_target_get_chr_id": "0x01B015D0",
@@ -87,8 +87,8 @@
           "effect_task_alloc": "0x01B03DE0",
           "effect_task_enqueue": "0x01B03FA8",
           "particle_mgr_init": "0x01B04068",
-          "fn_ovl_5b40": "0x01B05BC0",
-          "fn_ovl_5d78": "0x01B05DF8"
+          "effect_screen_fade_gray_start": "0x01B05BC0",
+          "animated_particle_pool_init": "0x01B05DF8"
         }
       },
       {
@@ -106,7 +106,7 @@
           "g_ovl_mgr": "0x01B063F8",
           "g_ovl_ptr_6418": "0x01B06438",
           "g_ovl_ptr_641c": "0x01B0643C",
-          "fn_ovl_0b28": "0x01B00B28",
+          "shape_draw_work_reset_packet": "0x01B00B28",
           "fn_ovl_0b58": "0x01B00B58",
           "fn_ovl_1180": "0x01B01180",
           "effect_target_get_chr_id": "0x01B01570",
@@ -114,8 +114,8 @@
           "effect_task_alloc": "0x01B03D80",
           "effect_task_enqueue": "0x01B03F48",
           "particle_mgr_init": "0x01B04008",
-          "fn_ovl_5b40": "0x01B05B60",
-          "fn_ovl_5d78": "0x01B05D98"
+          "effect_screen_fade_gray_start": "0x01B05B60",
+          "animated_particle_pool_init": "0x01B05D98"
         }
       },
       {
@@ -133,7 +133,7 @@
           "g_ovl_mgr": "0x01B06498",
           "g_ovl_ptr_6418": "0x01B064D8",
           "g_ovl_ptr_641c": "0x01B064DC",
-          "fn_ovl_0b28": "0x01B00BC8",
+          "shape_draw_work_reset_packet": "0x01B00BC8",
           "fn_ovl_0b58": "0x01B00BF8",
           "fn_ovl_1180": "0x01B01220",
           "effect_target_get_chr_id": "0x01B01610",
@@ -141,8 +141,8 @@
           "effect_task_alloc": "0x01B03E20",
           "effect_task_enqueue": "0x01B03FE8",
           "particle_mgr_init": "0x01B040A8",
-          "fn_ovl_5b40": "0x01B05C00",
-          "fn_ovl_5d78": "0x01B05E38"
+          "effect_screen_fade_gray_start": "0x01B05C00",
+          "animated_particle_pool_init": "0x01B05E38"
         }
       }
     ]
@@ -167,7 +167,7 @@
       "g_ovl_06fc": "0x01B006FC",
       "effect_task_terminate_after_delay": "0x01B00928",
       "particle_mgr_update": "0x01B041A0",
-      "fn_ovl_5eb0": "0x01B05EB0"
+      "animated_particle_pool_get_active_count": "0x01B05EB0"
     },
     "cflags": [
       "-O2"
@@ -185,7 +185,7 @@
           "g_ovl_06fc": "0x01B006FC",
           "effect_task_terminate_after_delay": "0x01B00928",
           "particle_mgr_update": "0x01B041A0",
-          "fn_ovl_5eb0": "0x01B05EB0"
+          "animated_particle_pool_get_active_count": "0x01B05EB0"
         }
       },
       {
@@ -200,7 +200,7 @@
           "g_ovl_06fc": "0x01B00774",
           "effect_task_terminate_after_delay": "0x01B009A8",
           "particle_mgr_update": "0x01B04220",
-          "fn_ovl_5eb0": "0x01B05F30"
+          "animated_particle_pool_get_active_count": "0x01B05F30"
         }
       },
       {
@@ -215,7 +215,7 @@
           "g_ovl_06fc": "0x01B006FC",
           "effect_task_terminate_after_delay": "0x01B00928",
           "particle_mgr_update": "0x01B041C0",
-          "fn_ovl_5eb0": "0x01B05ED0"
+          "animated_particle_pool_get_active_count": "0x01B05ED0"
         }
       },
       {
@@ -230,7 +230,7 @@
           "g_ovl_06fc": "0x01B0079C",
           "effect_task_terminate_after_delay": "0x01B009C8",
           "particle_mgr_update": "0x01B04260",
-          "fn_ovl_5eb0": "0x01B05F70"
+          "animated_particle_pool_get_active_count": "0x01B05F70"
         }
       }
     ]
@@ -263,7 +263,7 @@
       "particle_mgr_start": "0x01B040C0",
       "particle_mgr_get_shape_anim": "0x01B04650",
       "vec3_dir_to_pitch_yaw": "0x01B04DF0",
-      "fn_ovl_5668": "0x01B05668"
+      "animated_trail_init": "0x01B05668"
     },
     "cflags": [
       "-O2"
@@ -291,7 +291,7 @@
           "particle_mgr_start": "0x01B040C0",
           "particle_mgr_get_shape_anim": "0x01B04650",
           "vec3_dir_to_pitch_yaw": "0x01B04DF0",
-          "fn_ovl_5668": "0x01B05668"
+          "animated_trail_init": "0x01B05668"
         }
       },
       {
@@ -316,7 +316,7 @@
           "particle_mgr_start": "0x01B041D0",
           "particle_mgr_get_shape_anim": "0x01B04760",
           "vec3_dir_to_pitch_yaw": "0x01B04F00",
-          "fn_ovl_5668": "0x01B05778"
+          "animated_trail_init": "0x01B05778"
         }
       }
     ]
@@ -343,7 +343,7 @@
       "effect_target_get_pos": "0x01B017A0",
       "particle_mgr_start": "0x01B040C0",
       "shape_player_init": "0x01B05488",
-      "fn_ovl_5e10": "0x01B05E10"
+      "animated_particle_pool_alloc": "0x01B05E10"
     },
     "cflags": [
       "-O2"
@@ -365,7 +365,7 @@
           "effect_target_get_pos": "0x01B017A0",
           "particle_mgr_start": "0x01B040C0",
           "shape_player_init": "0x01B05488",
-          "fn_ovl_5e10": "0x01B05E10"
+          "animated_particle_pool_alloc": "0x01B05E10"
         }
       },
       {
@@ -384,7 +384,7 @@
           "effect_target_get_pos": "0x01B018B0",
           "particle_mgr_start": "0x01B041D0",
           "shape_player_init": "0x01B05598",
-          "fn_ovl_5e10": "0x01B05F20"
+          "animated_particle_pool_alloc": "0x01B05F20"
         }
       }
     ]
@@ -411,8 +411,8 @@
       "effect_task_free": "0x01B03DE0",
       "bezier_eval_cubic": "0x01B04BE0",
       "shape_player_init": "0x01B05488",
-      "fn_ovl_56e8": "0x01B056E8",
-      "fn_ovl_5e10": "0x01B05E10"
+      "animated_trail_draw": "0x01B056E8",
+      "animated_particle_pool_alloc": "0x01B05E10"
     },
     "cflags": [
       "-O2"
@@ -432,8 +432,8 @@
           "effect_task_free": "0x01B03DE0",
           "bezier_eval_cubic": "0x01B04BE0",
           "shape_player_init": "0x01B05488",
-          "fn_ovl_56e8": "0x01B056E8",
-          "fn_ovl_5e10": "0x01B05E10"
+          "animated_trail_draw": "0x01B056E8",
+          "animated_particle_pool_alloc": "0x01B05E10"
         }
       },
       {
@@ -450,8 +450,8 @@
           "effect_task_free": "0x01B03E60",
           "bezier_eval_cubic": "0x01B04C60",
           "shape_player_init": "0x01B05508",
-          "fn_ovl_56e8": "0x01B05768",
-          "fn_ovl_5e10": "0x01B05E90"
+          "animated_trail_draw": "0x01B05768",
+          "animated_particle_pool_alloc": "0x01B05E90"
         }
       },
       {
@@ -468,8 +468,8 @@
           "effect_task_free": "0x01B03EF0",
           "bezier_eval_cubic": "0x01B04CF0",
           "shape_player_init": "0x01B05598",
-          "fn_ovl_56e8": "0x01B057F8",
-          "fn_ovl_5e10": "0x01B05F20"
+          "animated_trail_draw": "0x01B057F8",
+          "animated_particle_pool_alloc": "0x01B05F20"
         }
       },
       {
@@ -486,8 +486,8 @@
           "effect_task_free": "0x01B03F60",
           "bezier_eval_cubic": "0x01B04D60",
           "shape_player_init": "0x01B05608",
-          "fn_ovl_56e8": "0x01B05868",
-          "fn_ovl_5e10": "0x01B05F90"
+          "animated_trail_draw": "0x01B05868",
+          "animated_particle_pool_alloc": "0x01B05F90"
         }
       }
     ]

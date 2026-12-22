@@ -18,7 +18,7 @@ extern void effect_target_get_opt_pos(s32, s32, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float bezier_eval_quad(float, float, float, float);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern void func_01B0D740(void *, s32);
+extern void effect_color_flash_start(void *, s32);
 
 void func_01B04EB8(void) {
     FlightScene *s = D_01B0DF78;
@@ -270,7 +270,7 @@ void func_01B05530(P8Task *arg0) {
             sub2->endColor.rgba[3] = 0;
             sub2->delay = 0;
             sub2->drawArgs[1] = 0;
-            func_01B0D740(sub2, 0x14);
+            effect_color_flash_start(sub2, 0x14);
             obj->remaining = obj->duration = obj->duration + 8;
             effect_target_get_opt_pos(-1, 0xB, v260);
             arg0->top->fn = func_01B053A0;

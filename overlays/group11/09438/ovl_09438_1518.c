@@ -16,7 +16,7 @@ extern void func_01B01760(void);
 extern void effect_set_map_color_mod(int);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void func_01B08888(void *, int);
+extern void animated_particle_pool_init(void *, int);
 
 int ovl_09438_1518(void)
 {
@@ -38,7 +38,7 @@ int ovl_09438_1518(void)
     t = effect_task_alloc(D_01B01648);
     t->group = 1;
     effect_task_enqueue(t);
-    func_01B08888(p + 0x1E8000, 0x200);
+    animated_particle_pool_init(p + 0x1E8000, 0x200);
     t = effect_task_alloc(D_01B016F0);
     t->group = 2;
     effect_task_enqueue(t);

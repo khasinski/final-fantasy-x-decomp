@@ -40,7 +40,7 @@ extern const P8MotCmd g_06e0[];
 extern P8Motion g_68a8;
 extern BlurTrack *g_68d4;
 extern ParticleShake *g_68d8;
-extern u8 fn_10f0[];
+extern u8 shape_draw_work_reset_packet[];
 extern u8 fn_1120[];
 extern u8 fn_11d8[];
 extern void fn_1400(P8PObj *);
@@ -58,9 +58,9 @@ extern AttachedParticle *fn_61e0(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void fn_5ba8(BlurTrack *, int);
-extern void fn_5cb0(ParticleShake *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 extern void fn_6020(void *);
-extern void fn_6738(void *, void *, void *, int);
+extern void effect_sound_follower_start(void *, void *, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
@@ -186,7 +186,7 @@ int ovl_09429_0b70(void)
     g_68d4 = s0;
 
     s1 = (ParticleShake *)(heap + 0x1686BC);
-    fn_5cb0(s1, 76);
+    effect_screen_shake_start(s1, 76);
     s1->delay = 144;
     s1->curve[0][0] = 1.0f;
     s1->curve[0][1] = 1.0f;
@@ -212,12 +212,12 @@ int ovl_09429_0b70(void)
     fn_6020(a1);
 
     p = heap + 0x169520;
-    fn_6738(p, &g_res_data, g_0630, 1);
+    effect_sound_follower_start(p, &g_res_data, g_0630, 1);
     *(int *)(p + 0x54) = -1;
-    fn_6738(p + 0x60, &g_res_data, g_0658, 2);
+    effect_sound_follower_start(p + 0x60, &g_res_data, g_0658, 2);
 
     effect_motion_seq_init(-1, &g_68a8, g_06e0);
-    q = effect_task_alloc(fn_10f0);
+    q = effect_task_alloc(shape_draw_work_reset_packet);
     q[0x18] = 1;
     effect_task_enqueue(q);
     effect_task_enqueue(effect_task_alloc(fn_11d8));

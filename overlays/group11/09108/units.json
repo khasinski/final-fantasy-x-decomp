@@ -67,7 +67,7 @@
       "effect_target_get_pos": "0x01B01C98",
       "func_01B01610": "0x01B01610",
       "effect_target_set_draw_en_effect": "0x01B02D30",
-      "func_01B05278": "0x01B05278",
+      "effect_sound_follower_start": "0x01B05278",
       "effect_motion_seq_init": "0x01B03680",
       "effect_task_alloc": "0x01B04258",
       "effect_task_enqueue": "0x01B04420",

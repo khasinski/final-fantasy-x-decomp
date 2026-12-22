@@ -39,7 +39,7 @@ extern P8PObj g_ovl_5f40;
 extern void *g_ovl_ptr_6070;
 extern void *g_ovl_ptr_6074;
 
-extern void fn_ovl_0d20(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern int effect_target_get_chr_id(int);
 extern float effect_target_get_yaw(int);
 extern void effect_target_get_pos(int, void *, int);
@@ -53,8 +53,8 @@ extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern float vec3_distance(void *, void *);
 extern void fn_ovl_4e08(BlurTrack *, int);
-extern void fn_ovl_4f58(void *, float, float, int, int);
-extern void fn_ovl_5190(P8SoundFollower *, void *, void *, int);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 int ovl_09343_0988(void)
 {
@@ -99,11 +99,11 @@ int ovl_09343_0988(void)
     }
 
     l = g_ovl_5cf0;
-    fn_ovl_4f58(l, 1.0f, 0.5f, 30, 0);
+    effect_screen_fade_gray_start(l, 1.0f, 0.5f, 30, 0);
     l->f10 = 0.65f;
     l->f14 = 0.65f;
     l++;
-    fn_ovl_4f58(l, 0.5f, 1.0f, 16, 110);
+    effect_screen_fade_gray_start(l, 0.5f, 1.0f, 16, 110);
     l->f00 = 0.65f;
     l->f04 = 0.65f;
 
@@ -122,9 +122,9 @@ int ovl_09343_0988(void)
     f->delay = 110;
     fn_ovl_4e08(f, 16);
 
-    fn_ovl_5190(&g_ovl_5d70, g_ovl_res, g_ovl_dat_04f0, 1);
+    effect_sound_follower_start(&g_ovl_5d70, g_ovl_res, g_ovl_dat_04f0, 1);
     g_ovl_5d70.target = -1;
     effect_motion_seq_init(-1, &g_ovl_5308, g_ovl_dat_0538);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0d20));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

@@ -51,7 +51,7 @@ extern int effect_targets_pick_weighted_hits(u8 *);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float vec3_distance_xz(Vec4_09435 *, Vec4_09435 *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *func_01B08C40(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 int func_01B01E48(Sub9435 *sub)
 {
@@ -126,7 +126,7 @@ void func_01B02078(void)
     effect_target_get_pos(-1, &pos, 3);
     pos.v[1] -= 2.0f;
     for (i = 0; i < 1; i++) {
-        AnimatedParticleSlot *p = func_01B08C40();
+        AnimatedParticleSlot *p = animated_particle_pool_alloc();
         if (p == 0) {
             break;
         }

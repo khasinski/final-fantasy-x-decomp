@@ -35,10 +35,10 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
 extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern int particle_mgr_update(void *, void *);
-extern void func_01B04F80(void *, int);
-extern void func_01B050F0(ParticleShake *, int);
-extern void func_01B053D0(P8Fade *, float, float, int, int);
-extern void func_01B05608(P8SoundFollower *, void *, void *, int);
+extern void effect_color_flash_start(void *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 void ovl_09207_0e30(P8Task *a0);
 void ovl_09207_0eb0(P8PObj *a0);
@@ -120,7 +120,7 @@ int ovl_09207_09e0(void)
     }
 
     D_01B05CC4 = 14;
-    func_01B050F0(&D_01B05820, 12);
+    effect_screen_shake_start(&D_01B05820, 12);
     D_01B05820.curve[0][0] = 1.0f;
     D_01B05820.curve[0][1] = 1.0f;
     D_01B05820.curve[0][2] = 0.0f;
@@ -130,8 +130,8 @@ int ovl_09207_09e0(void)
     D_01B05820.delay = 16;
     D_01B05820.flags |= 3;
 
-    func_01B053D0(&D_01B05850[0], 1.0f, 0.5f, 8, 0);
-    func_01B053D0(&D_01B05850[1], 0.5f, 1.0f, 16, 55);
+    effect_screen_fade_gray_start(&D_01B05850[0], 1.0f, 0.5f, 8, 0);
+    effect_screen_fade_gray_start(&D_01B05850[1], 0.5f, 1.0f, 16, 55);
     effect_set_map_color_mod(1);
 
     D_01B05780.start[2] = 128;
@@ -145,9 +145,9 @@ int ovl_09207_09e0(void)
     D_01B05780.delay = 16;
     D_01B05780.blend = 72;
     D_01B05780.fix = 0;
-    func_01B04F80(&D_01B05780, 32);
+    effect_color_flash_start(&D_01B05780, 32);
 
-    func_01B05608(&D_01B058D0, D_01B0C030, D_01B00568, 1);
+    effect_sound_follower_start(&D_01B058D0, D_01B0C030, D_01B00568, 1);
     D_01B058D0.target = 0;
     t = effect_task_alloc(ovl_09207_0e30);
     t->group = 2;

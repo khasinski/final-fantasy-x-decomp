@@ -43,7 +43,7 @@ extern EffectScript D_01B07D78;
 extern EffectScriptWord D_01B00748[];
 extern P8SoundFollower D_01B07E20;
 extern u8 D_01B00680[];
-extern void D_01B00F08(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void D_01B00F38(P8Task *);
 extern s32 D_01B07E84;
 
@@ -56,7 +56,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_camera_init(s32);
 extern void effect_camera_set_active(s32);
 extern CamObj_09347_0ce0 *effect_camera_get_slot(s32);
-extern void func_01B07BA0(P8SoundFollower *, void *, void *, s32);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B07640(void *, s32);
@@ -101,9 +101,9 @@ s32 ovl_09347_0ce0(void)
         cam->f64 = y;
         cam->f68 = z;
     }
-    func_01B07BA0(&D_01B07E20, s2, D_01B00680, 1);
+    effect_sound_follower_start(&D_01B07E20, s2, D_01B00680, 1);
     D_01B07E20.target = -1;
-    n = effect_task_alloc(D_01B00F08);
+    n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
     func_01B07640(s3 + 0x160000, 512);

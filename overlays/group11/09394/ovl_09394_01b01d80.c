@@ -13,7 +13,7 @@ extern s32 D_01B006A8[5];
 extern u8 D_01B096E0[];
 
 extern void effect_target_get_bone_pos(s32, s32, s32, float *);
-extern AnimatedParticleSlot *func_01B08BF8(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
@@ -37,7 +37,7 @@ void ovl_09394_01b01d80(void)
     for (i = 0; i < 5; i++) {
         effect_target_get_bone_pos(-1, D_01B006A8[i], 0, pos);
         for (j = 0; j < count; j++) {
-            AnimatedParticleSlot *p = func_01B08BF8();
+            AnimatedParticleSlot *p = animated_particle_pool_alloc();
             if (p == 0) {
                 return;
             }
@@ -60,7 +60,7 @@ void ovl_09394_01b01d80(void)
             p->colorDuration = 0;
             p->endColor.rgba[3] = alpha;
 
-            p = func_01B08BF8();
+            p = animated_particle_pool_alloc();
             if (p == 0) {
                 return;
             }

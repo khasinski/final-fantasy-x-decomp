@@ -25,8 +25,8 @@ extern int particle_mgr_update(P8PppMgr *, void *);
 extern void shape_draw_work_reset(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern int effect_script_run(EffectScript *);
-extern void func_01B08A00(void *, int);
-extern int func_01B08B38(void);
+extern void animated_particle_pool_init(void *, int);
+extern int animated_particle_pool_get_active_count(void);
 
 void func_01B00C68(P8Task *);
 void func_01B00D08(P8Task *);
@@ -49,7 +49,7 @@ int func_01B00B58(void)
     t = effect_task_alloc(func_01B00C68);
     t->group = 1;
     effect_task_enqueue(t);
-    func_01B08A00(base + 0x180000, 0x200);
+    animated_particle_pool_init(base + 0x180000, 0x200);
     t = effect_task_alloc(func_01B00D08);
     t->group = 2;
     effect_task_enqueue(t);
@@ -78,7 +78,7 @@ void func_01B00D08(P8Task *task)
     TargetScene *w = D_01B09098;
     int r = particle_mgr_update(&D_01B08FD0, D_01B09014);
 
-    if (r == 1 && func_01B08B38() == 0 && w->done == 1) {
+    if (r == 1 && animated_particle_pool_get_active_count() == 0 && w->done == 1) {
         MsEffectTerminate(D_01B08FC8);
     }
 }

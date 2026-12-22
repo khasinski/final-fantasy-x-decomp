@@ -22,7 +22,7 @@ extern Entry4B4 D_01B004B4[];
 extern P8PObj D_01B04200[];
 extern u8 particle_apply_damage[];
 extern u8 D_01B00360[];
-extern void D_01B007B0(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
@@ -64,6 +64,6 @@ s32 ovl_09118_0808(void)
         }
     }
 
-    effect_task_enqueue(effect_task_alloc(D_01B007B0));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

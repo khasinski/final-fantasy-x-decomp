@@ -29,7 +29,7 @@
       "bezier_eval_quad": "0x01B06D50",
       "effect_get_saved_back_color": "0x01B05760",
       "func_01B019A8": "0x01B019A8",
-      "func_01B09E70": "0x01B09E70",
+      "effect_screen_fade_gray_start": "0x01B09E70",
       "effect_set_map_draw_group2": "0x01B057B8",
       "effect_task_free": "0x01B05F88"
     }
@@ -149,7 +149,7 @@
       "particle_mgr_start": "0x01B06268",
       "particle_mgr_free": "0x01B066D8",
       "func_01B09A88": "0x01B09A88",
-      "func_01B09B90": "0x01B09B90"
+      "effect_screen_shake_start": "0x01B09B90"
     }
   },
   {
@@ -194,7 +194,7 @@
     "functions": 1,
     "syms": {
       "D_01B0A1E0": "0x01B0A1E0",
-      "func_01B09918": "0x01B09918"
+      "effect_color_flash_start": "0x01B09918"
     }
   },
   {

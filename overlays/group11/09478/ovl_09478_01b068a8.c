@@ -3,7 +3,7 @@
 
 extern u8 *D_01B102F0;
 
-extern void func_01B0F458(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void func_01B068A8(void)
 {
@@ -11,5 +11,5 @@ void func_01B068A8(void)
 
     Sg_SetFocus(0, 0x8000);
     Sg_SetFocus(1, 0x10000);
-    func_01B0F458(s0 + 0x17B0, 0x1E, 0, 1.0f, 0.7f);
+    effect_screen_fade_gray_start(s0 + 0x17B0, 0x1E, 0, 1.0f, 0.7f);
 }

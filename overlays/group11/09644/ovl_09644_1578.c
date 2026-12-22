@@ -11,8 +11,8 @@ typedef struct {
 
 extern Ovl09644Work_1578 *D_01B08A90;
 
-extern void func_01B07DD0(void *, int);
-extern void func_01B08090(void *, int, int, float, float);
+extern void effect_color_flash_start(void *, int);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void ovl_09644_1578(void)
 {
@@ -21,7 +21,7 @@ void ovl_09644_1578(void)
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    func_01B08090(w->fE40, 1, 0, 1.0f, 0.3f);
+    effect_screen_fade_gray_start(w->fE40, 1, 0, 1.0f, 0.3f);
     s0 = &w->ce0;
     s0->start[3] = 0x80;
     s0->start[2] = 0xFF;
@@ -34,5 +34,5 @@ void ovl_09644_1578(void)
     s0->delay = 0;
     s0->blend = 0x44;
     s0->fix = 0;
-    func_01B07DD0(s0, 0x14);
+    effect_color_flash_start(s0, 0x14);
 }

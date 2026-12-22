@@ -33,7 +33,7 @@ extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, flo
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float effect_target_get_ground_y(int);
 extern void fn_ovl_4648(float, float);
-extern void fn_ovl_4f18(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -98,10 +98,10 @@ int ovl_09136_0a10(void)
     }
 
     fade = &g_fade_5170[0];
-    fn_ovl_4f18(fade, 8, 0, 1.0f, 0.33f);
+    effect_screen_fade_gray_start(fade, 8, 0, 1.0f, 0.33f);
     fade->end[2] = 0.45f;
     fade = &g_fade_5170[1];
-    fn_ovl_4f18(fade, 0x10, 0x46, 0.33f, 1.0f);
+    effect_screen_fade_gray_start(fade, 0x10, 0x46, 0.33f, 1.0f);
     fade->start[2] = 0.45f;
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0cf0));

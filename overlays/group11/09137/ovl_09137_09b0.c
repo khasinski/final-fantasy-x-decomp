@@ -22,7 +22,7 @@ extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, fl
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_4450(float, float);
-extern void fn_ovl_4d20(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -53,9 +53,9 @@ int ovl_09137_09b0(void)
         s1->slotCallbacks = tbl;
         fn_ovl_4450(0.0f, 0.0f);
     }
-    fn_ovl_4d20(g_fade_4f70, 8, 0, 1.0f, 0.33f);
+    effect_screen_fade_gray_start(g_fade_4f70, 8, 0, 1.0f, 0.33f);
     g_fade_4f70[0].end[2] = 0.45f;
-    fn_ovl_4d20(&g_fade_4f70[1], 0x10, 0x46, 0.33f, 1.0f);
+    effect_screen_fade_gray_start(&g_fade_4f70[1], 0x10, 0x46, 0.33f, 1.0f);
     g_fade_4f70[1].start[2] = 0.45f;
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0b70));

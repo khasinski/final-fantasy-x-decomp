@@ -10,13 +10,13 @@ extern void *g_ovl_ptr_652c;
 extern void effect_task_terminate_after_delay(P8Task *);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
-extern int fn_ovl_5fc0(void);
+extern int animated_particle_pool_get_active_count(void);
 
 void ovl_09391_0bc8(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_ovl_6438);
 
-    if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_652c) == 1 && r == 1 && g_ovl_64cc <= 0 && fn_ovl_5fc0() == 0) {
+    if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_652c) == 1 && r == 1 && g_ovl_64cc <= 0 && animated_particle_pool_get_active_count() == 0) {
         task->arg.value = 3;
         task->top->fn = effect_task_terminate_after_delay;
     }

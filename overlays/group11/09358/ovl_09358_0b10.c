@@ -23,7 +23,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_0d78(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern void fn_ovl_0df8(P8PObj *);
 
 int ovl_09358_0b10(void)
@@ -70,6 +70,6 @@ int ovl_09358_0b10(void)
         ctx->on_tick = fn_ovl_0df8;
     }
     effect_motion_seq_init(-1, &g_ovl_dat_45f8, g_ovl_dat_06d0);
-    effect_task_enqueue(effect_task_alloc(fn_ovl_0d78));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

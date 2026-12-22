@@ -49,7 +49,7 @@ extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void fn_ovl_5248(BlurTrack *, int);
-extern void fn_ovl_5350(ParticleShake *, int);
+extern void effect_screen_shake_start(ParticleShake *, int);
 
 void ovl_09342_0d50(void);
 
@@ -129,7 +129,7 @@ int ovl_09342_0990(void)
     }
 
     shk = &g_ovl_5638;
-    fn_ovl_5350(shk, 32);
+    effect_screen_shake_start(shk, 32);
     shk->curve[0][0] = 4.0f;
     shk->curve[0][1] = 2.0f;
     shk->curve[1][0] = 4.0f;

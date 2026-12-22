@@ -7,7 +7,7 @@ typedef struct Cfg3C0 {
 
 extern u8 D_01B00040[];
 extern Cfg3C0 D_01B003C0;
-extern void D_01B007B0(P8Task *);
+extern void effect_poll_particles_and_terminate(P8Task *);
 extern u8 D_01B00930[];
 extern s32 D_01B04110;
 extern P8PppMgr D_01B04118;
@@ -48,6 +48,6 @@ s32 func_01B00808(void)
     ctx->trans.f[1] -= 0.5f;
     effect_target_set_visible(-1, 0);
 
-    effect_task_enqueue(effect_task_alloc(D_01B007B0));
+    effect_task_enqueue(effect_task_alloc(effect_poll_particles_and_terminate));
     return 0;
 }

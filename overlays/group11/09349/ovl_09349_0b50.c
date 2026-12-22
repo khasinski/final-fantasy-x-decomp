@@ -54,7 +54,7 @@ extern u8 g_hdr_40[];
 extern u8 g_data_06a8[];
 extern u8 g_data_06c0[];
 extern const P8MotCmd g_data_06d8[];
-extern u8 fn_1070[];
+extern u8 shape_draw_work_reset_packet[];
 extern u8 fn_10a0[];
 extern u8 fn_1188[];
 extern u8 fn_11a0[];
@@ -69,12 +69,12 @@ extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_5a48(void *, int, float);
 extern float vec3_distance(void *, void *);
-extern void fn_5da8(void *, float, float, int, int);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
-extern void fn_5fe0(void *, int);
+extern void animated_particle_pool_init(void *, int);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -176,16 +176,16 @@ int ovl_09349_0b50(void)
     }
     obj->fC4 = ang;
 
-    fn_5da8(g_fade_6950, 1.0f, 0.5f, 30, 0);
-    fn_5da8(g_fade_6950 + 0x40, 0.5f, 1.0f, 16, t + 57);
+    effect_screen_fade_gray_start(g_fade_6950, 1.0f, 0.5f, 30, 0);
+    effect_screen_fade_gray_start(g_fade_6950 + 0x40, 0.5f, 1.0f, 16, t + 57);
     effect_set_map_color_mod(1);
     g_69d4 = 24;
     g_69d8 = t + 45;
     effect_motion_seq_init(-1, &g_data_6588, g_data_06d8);
-    p = effect_task_alloc(fn_1070);
+    p = effect_task_alloc(shape_draw_work_reset_packet);
     p[0x18] = 1;
     effect_task_enqueue(p);
-    fn_5fe0(heap + 0x160000, 256);
+    animated_particle_pool_init(heap + 0x160000, 256);
     p = effect_task_alloc(fn_10a0);
     p[0x18] = 2;
     effect_task_enqueue(p);

@@ -22,7 +22,7 @@ extern u8 D_01B0AF10[];
 extern u8 D_01B00040[];
 extern u8 D_01B00400[];
 extern const P8MotCmd D_01B00428[];
-extern void D_01B00AB8(P8Task *);
+extern void effect_script_particles_poll(P8Task *);
 extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B04BB8;
 extern Ovl9233Info D_01B00480;
@@ -78,6 +78,6 @@ int func_01B00888(void)
     }
 
     effect_motion_seq_init(-1, &D_01B04BB8, D_01B00428);
-    effect_task_enqueue(effect_task_alloc(D_01B00AB8));
+    effect_task_enqueue(effect_task_alloc(effect_script_particles_poll));
     return 0;
 }

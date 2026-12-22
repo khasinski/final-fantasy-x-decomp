@@ -25,7 +25,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
-extern void func_01B0C850(void *, s32);
+extern void animated_particle_pool_init(void *, s32);
 
 s32 func_01B017D8(void)
 {
@@ -50,7 +50,7 @@ s32 func_01B017D8(void)
     p = effect_task_alloc(func_01B01908);
     p->group = 1;
     effect_task_enqueue(p);
-    func_01B0C850(s1 + 0x1F0000, 0x200);
+    animated_particle_pool_init(s1 + 0x1F0000, 0x200);
     p = effect_task_alloc(func_01B019B8);
     p->group = 2;
     effect_task_enqueue(p);

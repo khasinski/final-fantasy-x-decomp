@@ -37,14 +37,14 @@ extern float effect_target_get_yaw(int);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void func_01B07B30(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern void effect_se_play(void *, int, int, int);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B07D68(void *, int);
+extern void animated_particle_pool_init(void *, int);
 extern void shape_draw_work_reset(void);
 extern int effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -107,8 +107,8 @@ int func_01B00CB0(void)
 
     obj = (Obj9360 *)(s4 + 0x180000);
     D_01B0839C = obj;
-    func_01B07B30(obj->subA0, 0x40, 0, 1.0f, 0.5f);
-    func_01B07B30(obj->subE0, 0x34, 0x1C7, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(obj->subA0, 0x40, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(obj->subE0, 0x34, 0x1C7, 0.5f, 1.0f);
     effect_set_map_color_mod(1);
     effect_se_play(D_01B0DBB0, 0, 0x40, 0x100);
     effect_se_play(D_01B0DBB0, 1, 0x40, 0x100);
@@ -119,7 +119,7 @@ int func_01B00CB0(void)
     task->group = 1;
     effect_task_enqueue(task);
 
-    func_01B07D68(s4 + 0x170000, 0x200);
+    animated_particle_pool_init(s4 + 0x170000, 0x200);
 
     task = effect_task_alloc(func_01B010F0);
     task->arg.value = 0xA0;

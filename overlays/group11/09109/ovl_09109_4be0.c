@@ -2,7 +2,7 @@
 
 extern int g_pool_cnt;
 
-int ovl_09109_4be0(void)
+int animated_particle_pool_get_active_count(void)
 {
     return g_pool_cnt;
 }

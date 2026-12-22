@@ -38,14 +38,14 @@ extern int effect_target_get_chr_id(int);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float vec3_distance(float *, float *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
-extern void func_01B060D8(void *, float, float, int, int);
+extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern P8Task *func_01B013A8(ScaledImpactParticle *, int);
 extern void func_01B01928(P8PObj *);
-extern void func_01B00D48(P8Task *);
+extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00D78(P8Task *);
 
 int func_01B00950(void)
@@ -110,14 +110,14 @@ int func_01B00950(void)
         }
     }
 
-    func_01B060D8(&D_01B06CD0[0], 1.0f, 0.5f, 0x20, 0);
-    func_01B060D8(&D_01B06CD0[1], 0.5f, 1.0f, 0x20, t + 0x75);
+    effect_screen_fade_gray_start(&D_01B06CD0[0], 1.0f, 0.5f, 0x20, 0);
+    effect_screen_fade_gray_start(&D_01B06CD0[1], 0.5f, 1.0f, 0x20, t + 0x75);
     effect_set_map_color_mod(1);
     D_01B06D58 = 0x1D;
     D_01B06D5C = 0x59;
     effect_motion_seq_init(-1, &D_01B06328, D_01B004D0);
 
-    task = effect_task_alloc(func_01B00D48);
+    task = effect_task_alloc(shape_draw_work_reset_packet);
     task->group = 1;
     effect_task_enqueue(task);
 

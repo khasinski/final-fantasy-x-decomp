@@ -38,7 +38,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void fn_ovl_5098(P8Fade *, float, float, int, int);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 static inline void copy_vec(float *dst, float *src)
 {
@@ -114,10 +114,10 @@ int ovl_09484_0a00(void)
 
     g_ovl_ang = 0.0f;
     fade = g_ovl_5310;
-    fn_ovl_5098(fade, 1.0f, 0.33f, 8, 0);
+    effect_screen_fade_gray_start(fade, 1.0f, 0.33f, 8, 0);
     fade->end[2] = 0.45f;
     fade++;
-    fn_ovl_5098(fade, 0.33f, 1.0f, 16, delay + 40);
+    effect_screen_fade_gray_start(fade, 0.33f, 1.0f, 16, delay + 40);
     fade->start[2] = 0.45f;
 
     effect_set_map_color_mod(1);

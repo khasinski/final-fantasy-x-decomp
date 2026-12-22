@@ -210,7 +210,7 @@
       "D_01B07AE8": "0x01B07AE8",
       "D_01B07C10": "0x01B07C10",
       "particle_mgr_start": "0x01B045C0",
-      "func_01B078A0": "0x01B078A0"
+      "effect_screen_fade_gray_start": "0x01B078A0"
     }
   },
   {
@@ -272,8 +272,8 @@
       "D_01B07AE8": "0x01B07AE8",
       "D_01B07C10": "0x01B07C10",
       "particle_mgr_start": "0x01B045C0",
-      "func_01B075C0": "0x01B075C0",
-      "func_01B078A0": "0x01B078A0"
+      "effect_screen_shake_start": "0x01B075C0",
+      "effect_screen_fade_gray_start": "0x01B078A0"
     }
   },
   {

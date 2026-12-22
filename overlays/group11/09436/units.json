@@ -36,7 +36,7 @@
     "functions": 1,
     "syms": {
       "D_01B09358": "0x01B09358",
-      "func_01B08BF8": "0x01B08BF8"
+      "effect_color_flash_start": "0x01B08BF8"
     }
   },
   {
@@ -144,7 +144,7 @@
       "func_01B018C8": "0x01B018C8",
       "effect_sound_seq_init": "0x01B04CD0",
       "particle_mgr_start": "0x01B05548",
-      "func_01B09048": "0x01B09048"
+      "effect_screen_fade_gray_start": "0x01B09048"
     }
   },
   {
@@ -221,7 +221,7 @@
       "particle_mgr_start": "0x01B05548",
       "bezier_eval_cubic": "0x01B06068",
       "mtx_scale_xyz": "0x01B064F8",
-      "func_01B06B70": "0x01B06B70"
+      "animated_trail_draw": "0x01B06B70"
     }
   },
   {
@@ -250,9 +250,9 @@
       "effect_task_alloc": "0x01B051E8",
       "effect_task_enqueue": "0x01B053B0",
       "particle_mgr_start": "0x01B05548",
-      "func_01B08BF8": "0x01B08BF8",
-      "func_01B08D68": "0x01B08D68",
-      "func_01B09048": "0x01B09048"
+      "effect_color_flash_start": "0x01B08BF8",
+      "effect_screen_shake_start": "0x01B08D68",
+      "effect_screen_fade_gray_start": "0x01B09048"
     }
   },
   {
@@ -370,8 +370,8 @@
       "effect_task_enqueue": "0x01B053B0",
       "particle_mgr_get_shape_anim": "0x01B05AD8",
       "vec3_dir_to_pitch_yaw": "0x01B06278",
-      "func_01B06AF0": "0x01B06AF0",
-      "func_01B09048": "0x01B09048"
+      "animated_trail_init": "0x01B06AF0",
+      "effect_screen_fade_gray_start": "0x01B09048"
     },
     "cflags": [
       "-O2"

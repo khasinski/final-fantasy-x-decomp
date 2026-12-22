@@ -31,7 +31,7 @@ extern u8 D_01B09558[];
 extern Ovl09632State_1fa8 *D_01B096A0;
 
 extern void particle_mgr_start(void *, void *, int, int, int, int, float);
-extern void func_01B089E0(void *, int);
+extern void effect_color_flash_start(void *, int);
 extern void yiSetBackColor(int *);
 
 void func_01B01FA8(void)
@@ -60,7 +60,7 @@ void func_01B01FA8(void)
     c20->end[1] = 0;
     c20->end[2] = 0;
     c20->fix = 0;
-    func_01B089E0(c20, 20);
+    effect_color_flash_start(c20, 20);
 
     arr[0] = 0;
     arr[3] = 128;

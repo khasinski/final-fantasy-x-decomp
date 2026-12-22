@@ -5,7 +5,7 @@
 
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void ovl_09176_5668(AnimatedTrail *trail, ShapeAnimation *data, float *src)
+void animated_trail_init(AnimatedTrail *trail, ShapeAnimation *data, float *src)
 {
     int i;
     int cond;

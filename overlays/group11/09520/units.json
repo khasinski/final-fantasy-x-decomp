@@ -44,7 +44,7 @@
       "particle_mgr_init": "0x01B03C58",
       "particle_mgr_start": "0x01B03D30",
       "particle_mgr_update": "0x01B03E10",
-      "func_01B04860": "0x01B04860"
+      "effect_screen_fade_gray_start": "0x01B04860"
     },
     "cflags": [
       "-O2"

@@ -28,11 +28,11 @@ extern u8 D_01B0BC30[];
 
 extern void effect_task_free(void);
 extern void func_01B02FF0(float *);
-extern void func_01B08C70(void *, float (*)[4], float *);
-extern AnimatedParticleSlot *func_01B0B288(void);
+extern void animated_trail_draw(void *, float (*)[4], float *);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern void func_01B08BF0(void *, void *, float *);
+extern void animated_trail_init(void *, void *, float *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -59,12 +59,12 @@ void ovl_09209_01b03008(P8Task *task)
     mtx[1][1] = 0.03f;
     mtx[0][0] = 0.03f;
     func_01B02FF0(pos);
-    func_01B08C70(&g->sub6040, mtx, pos);
+    animated_trail_draw(&g->sub6040, mtx, pos);
 
     if (g->w62A0 > 0) {
         AnimatedParticleSlot *p;
         g->w62A0--;
-        p = func_01B0B288();
+        p = animated_particle_pool_alloc();
         if (p != 0) {
             shape_player_init(&p->animation, *particle_mgr_get_shape_anim(D_01B0BC30, 1));
             COPY_VEC(p->pos, pos);
@@ -95,7 +95,7 @@ void ovl_09209_01b031f8(void)
 
     tex = *particle_mgr_get_shape_anim(D_01B0BC30, 2);
     func_01B02FF0(pos);
-    func_01B08BF0(s0, tex, pos);
+    animated_trail_init(s0, tex, pos);
     s0->b213 = 64;
     s0->b212 = 64;
     s0->b211 = 64;

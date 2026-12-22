@@ -49,7 +49,7 @@ void func_01B03528(void)
             copy_vec(s0 + 0xD0, s0 + 0x1C10);
             *(float *)(s0 + 0xC4) = *(float *)(s0 + 0x1F10);
             *(float *)(s0 + 0xD4) -= 0.5f;
-            func_01B09C50(s0 + 0x1E10, 30, 0, 0.5f, 1.0f);
+            effect_screen_fade_gray_start(s0 + 0x1E10, 30, 0, 0.5f, 1.0f);
         }
     }
 }

@@ -34,7 +34,7 @@ extern float effect_target_get_yaw(s32);
 extern int particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void func_01B04710(P8Fade *, float, float, s32, s32);
+extern void effect_screen_fade_gray_start(P8Fade *, float, float, s32, s32);
 extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -112,8 +112,8 @@ s32 ovl_09486_0b18(void)
     effect_motion_seq_init(-1, &D_01B04958, (d > 0) ? &D_01B006D0[0] : &D_01B006D0[1]);
 
     fade = D_01B04980;
-    func_01B04710(&fade[0], 1.0f, 1.5f, 8, 0);
-    func_01B04710(&fade[1], 1.5f, 1.0f, 16, delay + 5);
+    effect_screen_fade_gray_start(&fade[0], 1.0f, 1.5f, 8, 0);
+    effect_screen_fade_gray_start(&fade[1], 1.5f, 1.0f, 16, delay + 5);
     effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(D_01B00E70));
     return 0;

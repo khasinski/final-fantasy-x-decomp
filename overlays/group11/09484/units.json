@@ -25,7 +25,7 @@
       "effect_task_enqueue": "0x01B03B30",
       "particle_mgr_init": "0x01B03BF0",
       "particle_mgr_start": "0x01B03CC8",
-      "fn_ovl_5098": "0x01B05098",
+      "effect_screen_fade_gray_start": "0x01B05098",
       "g_ovl_52e8": "0x01B052E8",
       "g_ovl_5310": "0x01B05310",
       "g_ovl_53e0": "0x01B053E0",

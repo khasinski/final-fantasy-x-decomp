@@ -37,7 +37,7 @@ extern void effect_camera_init(int);
 extern void effect_camera_free(void);
 extern EffectCamera *effect_camera_get_slot(int);
 extern void func_01B0AEE8(BlurTrack *, int);
-extern void func_01B0B2D0(P8Fade *, int, int, float, float);
+extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void func_01B03890(void)
 {
@@ -103,7 +103,7 @@ void func_01B03A70(void)
     MeshEffect09630 *w = D_01B0C0B0;
     BlurTrack *p;
 
-    func_01B0B2D0(&w->fades[0], 0x1E, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&w->fades[0], 0x1E, 0, 1.0f, 0.5f);
     p = &w->blur;
     p->start = 0x64;
     p->onFinish = 0;

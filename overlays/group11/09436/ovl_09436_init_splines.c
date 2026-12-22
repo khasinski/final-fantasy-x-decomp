@@ -7,11 +7,11 @@
 #define RESOURCES D_01B09290
 #define GET_RESOURCE particle_mgr_get_shape_anim
 #define GET_ANGLES vec3_dir_to_pitch_yaw
-#define INIT_RENDER func_01B06AF0
+#define INIT_RENDER animated_trail_init
 #define UPDATE_SPLINES func_01B01CA0
 #define QUEUE_UPDATE effect_task_enqueue
 #define CREATE_UPDATE effect_task_alloc
-#define INIT_TRACK func_01B09048
+#define INIT_TRACK effect_screen_fade_gray_start
 #define OFFSET_VECTOR offsetPtr
 #define ROTATED_VECTOR rotatedPtr
 #define COLOR_COMPONENT color

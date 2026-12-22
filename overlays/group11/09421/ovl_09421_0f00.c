@@ -25,7 +25,7 @@ extern u8 g_ovl_mgr[];
 extern void effect_task_free(Ovl09421TaskObj *);
 extern OvlTex *particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern AnimatedParticleSlot *fn_ovl_5068(void);
+extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
 void ovl_09421_0f00(Ovl09421TaskObj *task)
 {
@@ -51,7 +51,7 @@ void ovl_09421_0f00(Ovl09421TaskObj *task)
         /* DEBT(REG): Keep m in $21 across manager lookups. */
         register u8 *m __asm__("$21") = g_ovl_mgr;
     }
-    for (; i < 1 && (p = fn_ovl_5068()) != 0; i++) {
+    for (; i < 1 && (p = animated_particle_pool_alloc()) != 0; i++) {
         shape_player_init(&p->animation, particle_mgr_get_shape_anim(g_ovl_mgr, 0)->w00);
         MMI_COPY_VEC_A3(p->pos, pos2);
         p->pos[0] += op_random(20.0f);

@@ -37,7 +37,7 @@ extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 struct Chr;
 extern struct Chr *effect_target_get_handle(int);
 extern void op_chara_hsv(struct Chr *, void *, int, int, int, int);
-extern void func_01B07BB0(void *, int);
+extern void effect_color_flash_start(void *, int);
 struct Chr;
 extern void Ch_TextureSetAnimTimer(struct Chr *chr, int value);
 
@@ -137,6 +137,6 @@ void func_01B01E18(void)
     v0->delay = 0;
     v0->blend = 0x48;
     v0->fix = 0;
-    func_01B07BB0(v0, 0x1E);
+    effect_color_flash_start(v0, 0x1E);
     Ch_TextureSetAnimTimer(effect_target_get_handle(-1), 0);
 }

@@ -58,7 +58,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, ObjEff *, int, float, int, int, void *);
-extern void func_01B05558(P8SoundFollower *, void *, void *, int);
+extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
 int ovl_09319_0b50(void)
 {
@@ -119,7 +119,7 @@ int ovl_09319_0b50(void)
     func_01B01318();
     {
         P8SoundFollower *sub = &w->subA0;
-        func_01B05558(sub, &D_01B0B310, D_01B006A8, 1);
+        effect_sound_follower_start(sub, &D_01B0B310, D_01B006A8, 1);
         sub->target = -1;
     }
     effect_motion_seq_init(-1, &D_01B056C8, D_01B00700);

@@ -3,7 +3,7 @@
 #define DESTINATION_OFFSET 0xC00
 #define EFFECT_STATE D_01B096A0
 #define APPLY_OFFSET vec3_add_rotated_offset
-#define SET_EMITTER func_01B089E0
+#define SET_EMITTER effect_color_flash_start
 #define SET_TIMER func_01B08B50
 #define INIT_EMITTER func_01B02510
 #include "emitter_init.inc.c"

@@ -34,7 +34,7 @@ extern void effect_set_map_color_mod(int);
 extern void func_01B08860(void *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B082C8(void *, int);
+extern void animated_particle_pool_init(void *, int);
 extern void func_01B01170(P8Task *);
 extern void func_01B01260(P8Task *);
 
@@ -69,7 +69,7 @@ int func_01B01000(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    func_01B082C8(base + 0x1B0000, 0x400);
+    animated_particle_pool_init(base + 0x1B0000, 0x400);
 
     t = effect_task_alloc(func_01B01260);
     t->group = 2;

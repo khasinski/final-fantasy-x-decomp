@@ -20,14 +20,14 @@ extern Ovl09474State_01b02bd8 *D_01B0A480;
 extern void yiSetBackColor(void *);
 extern void effect_get_saved_back_color(void *);
 extern void particle_mgr_free(void *, void *);
-extern void func_01B09A40(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 
 void func_01B02BD8(void) {
     int c[4];
     Ovl09474State_01b02bd8 *s = D_01B0A480;
     u8 *p = s->bufE40;
 
-    func_01B09A40(p, 75, 0, 0.0f, 0.3f);
+    effect_screen_fade_gray_start(p, 75, 0, 0.0f, 0.3f);
     *(float *)(p + 0x0C) = 0.0f;
     *(float *)(p + 0x1C) = 1.0f;
     particle_mgr_free(&D_01B0A2F8, &s->obj[8]);

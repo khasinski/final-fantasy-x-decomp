@@ -50,12 +50,12 @@ extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern int effect_target_set_gravity(int, int);
 extern float vec3_distance_xz(void *, void *);
-extern void ovl_fade(void *, int, int, float, float);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 extern float bezier_eval_quad(float, float, float, float);
 extern void effect_target_set_pos(int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void ovl_71d8(void *, int);
+extern void effect_color_flash_start(void *, int);
 
 void ovl_09434_0ed8(void)
 {
@@ -120,7 +120,7 @@ void ovl_09434_0fb0(void)
         w->fc90 = 0.0f;
     }
 
-    ovl_fade(w->subb70, 20, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(w->subb70, 20, 0, 1.0f, 0.5f);
 }
 
 void ovl_09434_11c8(void)
@@ -179,9 +179,9 @@ void ovl_09434_1360(void)
     p->delay = 0;
     p->blend = 0x48;
     p->fix = 0;
-    ovl_71d8(p, 20);
+    effect_color_flash_start(p, 20);
     effect_target_set_gravity(-1, w->fca0);
-    ovl_fade(w->subbb0, 30, 35, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(w->subbb0, 30, 35, 0.5f, 1.0f);
 }
 
 void ovl_09434_14c0(void)

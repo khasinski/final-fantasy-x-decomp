@@ -55,10 +55,10 @@ extern void particle_apply_damage(P8PObj *);
 extern void effect_task_terminate_after_delay(P8Task *task);
 
 void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
-void func_01B05800(void *a0, float f0, float f1, int a1, int a2);
+void effect_screen_fade_gray_start(void *a0, float f0, float f1, int a1, int a2);
 void effect_set_map_color_mod(int a0);
 void func_01B05A38(void *a0, int a1);
-void func_01B05B10(void *a0, void *a1, void *a2, int a3);
+void effect_sound_follower_start(void *a0, void *a1, void *a2, int a3);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 P8Task *effect_task_alloc(P8TaskFn fn);
 void effect_task_enqueue(P8Task *t);
@@ -99,15 +99,15 @@ int func_01B007A8(void)
     D_01B06378 = base;
     s0->cfg = P8ParticleConfig(&D_01B0B6E0, 0);
     particle_mgr_init(s0, D_01B00040, D_01B06378, 0x40000);
-    func_01B05800(D_01B06240, 1.0f, 0.75f, 0x10, 0);
-    func_01B05800(D_01B06240 + 0x40, 0.75f, 1.0f, 0x10, 0xBD);
+    effect_screen_fade_gray_start(D_01B06240, 1.0f, 0.75f, 0x10, 0);
+    effect_screen_fade_gray_start(D_01B06240 + 0x40, 0.75f, 1.0f, 0x10, 0xBD);
     effect_set_map_color_mod(1);
     func_01B00988();
     for (i = 0x7F; i >= 0; i--) {
         D_01B06328[i].active = 0;
     }
     func_01B05A38(base + 0x160000, 0x40);
-    func_01B05B10(D_01B062C0, &D_01B0B6E0, D_01B00338, 1);
+    effect_sound_follower_start(D_01B062C0, &D_01B0B6E0, D_01B00338, 1);
     *(int *)(D_01B062C0 + 0x54) = -1;
     effect_motion_seq_init(-1, &D_01B05C88, D_01B00350);
     t = effect_task_alloc(func_01B00A28);

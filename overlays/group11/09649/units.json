@@ -76,7 +76,7 @@
     "discovered_code_bytes": 80,
     "syms": {
       "D_01B0B1F8": "0x01B0B1F8",
-      "func_01B0A4B8": "0x01B0A4B8"
+      "effect_screen_fade_gray_start": "0x01B0A4B8"
     }
   },
   {
@@ -106,7 +106,7 @@
     "discovered_code_bytes": 128,
     "syms": {
       "D_01B0B1F8": "0x01B0B1F8",
-      "func_01B0A4B8": "0x01B0A4B8",
+      "effect_screen_fade_gray_start": "0x01B0A4B8",
       "effect_camera_get_slot": "0x01B08720",
       "effect_targets_get_center_pos": "0x01B046E0"
     }
@@ -259,7 +259,7 @@
       "effect_task_enqueue": "0x01B06820",
       "particle_mgr_init": "0x01B068E0",
       "effect_script_start": "0x01B09F48",
-      "func_01B0A6F0": "0x01B0A6F0"
+      "animated_particle_pool_init": "0x01B0A6F0"
     }
   },
   {
@@ -333,7 +333,7 @@
       "particle_mgr_get_shape_anim": "0x01B06F48",
       "effect_target_get_ground_y": "0x01B044E8",
       "mtx_scale_xyz": "0x01B07968",
-      "func_01B0A788": "0x01B0A788",
+      "animated_particle_pool_alloc": "0x01B0A788",
       "shape_player_init": "0x01B07D80",
       "effect_task_free": "0x01B066D8"
     }
@@ -354,7 +354,7 @@
       "effect_target_get_ground_y": "0x01B044E8",
       "effect_target_get_bone_pos": "0x01B04538",
       "mtx_rot_zxy": "0x01B07910",
-      "func_01B0A788": "0x01B0A788",
+      "animated_particle_pool_alloc": "0x01B0A788",
       "shape_player_init": "0x01B07D80"
     }
   },
@@ -421,7 +421,7 @@
       "effect_target_make_scale_rot_mtx": "0x01B05888",
       "effect_motion_seq_end": "0x01B05DD8",
       "particle_mgr_start": "0x01B069B8",
-      "func_01B0A1D8": "0x01B0A1D8"
+      "effect_screen_shake_start": "0x01B0A1D8"
     }
   },
   {
@@ -438,7 +438,7 @@
       "D_01B10960": "0x01B10960",
       "effect_targets_get_center_pos": "0x01B046E0",
       "shape_player_init": "0x01B07D80",
-      "func_01B0A788": "0x01B0A788"
+      "animated_particle_pool_alloc": "0x01B0A788"
     }
   },
   {
@@ -453,7 +453,7 @@
     "syms": {
       "D_01B0B1F8": "0x01B0B1F8",
       "effect_target_make_scale_rot_mtx": "0x01B05888",
-      "func_01B0A1D8": "0x01B0A1D8",
+      "effect_screen_shake_start": "0x01B0A1D8",
       "func_01B0AC88": "0x01B0AC88"
     }
   },
@@ -562,7 +562,7 @@
       "func_01B02D70": "0x01B02D70",
       "effect_target_set_damage_motion": "0x01B05428",
       "particle_mgr_start": "0x01B069B8",
-      "func_01B0A068": "0x01B0A068",
+      "effect_color_flash_start": "0x01B0A068",
       "func_01B0AC88": "0x01B0AC88"
     },
     "cflags": [

@@ -63,5 +63,5 @@ void func_01B01C80(void)
     s0->objects[0].on_tick = func_01B01BE0;
     s0->objects[0].rot.v.y = s0->targetYaw;
     s0->objects[0].trans.v.y -= 0.5f;
-    func_01B09098(&s0->effects[0], 0x28, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(&s0->effects[0], 0x28, 0, 1.0f, 0.5f);
 }

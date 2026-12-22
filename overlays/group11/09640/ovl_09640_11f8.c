@@ -45,8 +45,8 @@ extern Work09640_09640 *D_01B08940;
 extern void Sg_SetFocus(int, int);
 extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void func_01B07798(BlurTrack *, int);
-extern void func_01B078A0(ParticleShake *, int);
-extern void func_01B07B80(void *, int, int, float, float);
+extern void effect_screen_shake_start(ParticleShake *, int);
+extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void func_01B08350(void *, int);
 
 void ovl_09640_11f8(void)
@@ -55,7 +55,7 @@ void ovl_09640_11f8(void)
 
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    func_01B07B80(s0->sub510, 20, 0, 1.0f, 0.5f);
+    effect_screen_fade_gray_start(s0->sub510, 20, 0, 1.0f, 0.5f);
 }
 
 void ovl_09640_1250(void)
@@ -96,7 +96,7 @@ void ovl_09640_1250(void)
         s1->v3C0.y = y - f9;
         func_01B07798(a48c, 1);
     }
-    func_01B078A0(s0, 25);
+    effect_screen_shake_start(s0, 25);
     s0->flags |= 3;
     s0->delay = 22;
     s0->curve[0][0] = 1.0f;
@@ -118,7 +118,7 @@ void ovl_09640_1250(void)
     v0->params[0] = 0;
     v0->params[2] = 0;
     func_01B08350(v0, 48);
-    func_01B07B80(s1->sub550, 16, 180, 0.5f, 1.0f);
+    effect_screen_fade_gray_start(s1->sub550, 16, 180, 0.5f, 1.0f);
 }
 
 void ovl_09640_13f0(void)

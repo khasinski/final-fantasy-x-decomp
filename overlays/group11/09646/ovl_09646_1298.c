@@ -116,7 +116,7 @@ extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B08CD8(void *, s32);
+extern void animated_particle_pool_init(void *, s32);
 extern void shape_draw_work_reset(void);
 extern s32 effect_script_run(EffectScript *);
 extern int effect_motion_seq_update(P8Motion *);
@@ -139,10 +139,10 @@ extern void *effect_chr_alloc_with_mgrp(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void mtx_scale_xyz(void *, float);
 extern void effect_target_set_org_mtx_scale(s32, float);
-extern void func_01B08AA0(void *, s32, s32, float, float);
+extern void effect_screen_fade_gray_start(void *, s32, s32, float, float);
 extern void particle_mgr_free(void *, void *);
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B088E8(void *, s32);
+extern void effect_color_flash_start(void *, s32);
 extern void func_01B09270(void *, s32);
 
 void ovl_09646_14c8(P8Task *a0);
@@ -212,7 +212,7 @@ s32 ovl_09646_1328(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    func_01B08CD8(p + 0x180000, 0x400);
+    animated_particle_pool_init(p + 0x180000, 0x400);
 
     t = effect_task_alloc(ovl_09646_1600);
     t->group = 2;
@@ -425,7 +425,7 @@ void ovl_09646_1c00(void)
     Work9646 *w = D_01B098A0;
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x20000);
-    func_01B08AA0(w->b1C10, 1, 0, 1.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
 }
 
 void ovl_09646_1c60(void)
@@ -459,7 +459,7 @@ void ovl_09646_1c60(void)
     a->end[1] = 0;
     a->end[0] = 0;
     a->fix = 0;
-    func_01B088E8(a, 10);
+    effect_color_flash_start(a, 10);
 
     b = &w->objB[0];
     b->rgba[0] = 0x80;
@@ -474,7 +474,7 @@ void ovl_09646_1c60(void)
     b->params[2] = 0;
     func_01B09270(b, 50);
 
-    func_01B08AA0(w->b1C50, 20, 10, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
 void ovl_09646_1de8(void)
@@ -501,7 +501,7 @@ void ovl_09646_1de8(void)
     a->end[1] = 0;
     a->end[0] = 0;
     a->fix = 0;
-    func_01B088E8(a, 10);
+    effect_color_flash_start(a, 10);
 
     b = &w->objB[1];
     b->rgba[0] = 0x80;
@@ -516,8 +516,8 @@ void ovl_09646_1de8(void)
     b->params[2] = 0;
     func_01B09270(b, 50);
 
-    func_01B08AA0(w->b1C10, 1, 0, 1.0f, 0.34f);
-    func_01B08AA0(w->b1C50, 20, 10, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
 void ovl_09646_1f68(void)
@@ -544,7 +544,7 @@ void ovl_09646_1f68(void)
     a->end[1] = 0;
     a->end[0] = 0;
     a->fix = 0;
-    func_01B088E8(a, 10);
+    effect_color_flash_start(a, 10);
 
     b = &w->objB[2];
     b->rgba[0] = 0x80;
@@ -559,8 +559,8 @@ void ovl_09646_1f68(void)
     b->params[2] = 0;
     func_01B09270(b, 50);
 
-    func_01B08AA0(w->b1C10, 1, 0, 1.0f, 0.34f);
-    func_01B08AA0(w->b1C50, 20, 10, 0.34f, 1.0f);
+    effect_screen_fade_gray_start(w->b1C10, 1, 0, 1.0f, 0.34f);
+    effect_screen_fade_gray_start(w->b1C50, 20, 10, 0.34f, 1.0f);
 }
 
 void ovl_09646_20e8(void)
@@ -587,7 +587,7 @@ void ovl_09646_20e8(void)
     a->delay = 0;
     a->blend = 0x48;
     a->fix = 0;
-    func_01B088E8(a, 0x2D);
+    effect_color_flash_start(a, 0x2D);
 
     v00[0] = 0.0f;
     v00[1] = w->f22F0;
