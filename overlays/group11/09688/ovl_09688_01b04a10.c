@@ -8,7 +8,7 @@ static inline void copy_vec(void *dst, void *src)
 #define COPY_VEC(dst, src) copy_vec((dst), (src))
 
 extern void func_01B06CD8(float *a0, float *a1, s32 a2);
-extern void func_01B04918(SceneMotion *a0, float *a1, s32 a2);
+extern void reels_status_hit_start_with_se(SceneMotion *a0, float *a1, s32 a2);
 
 void func_01B04A10(P8Task *a0)
 {
@@ -32,7 +32,7 @@ void func_01B04A10(P8Task *a0)
     COPY_VEC(ent->object.trans.f, v00);
     if (ent->remaining <= 0) {
         s32 cnt;
-        func_01B04918(ent, ent->rotation, subB->mode);
+        reels_status_hit_start_with_se(ent, ent->rotation, subB->mode);
         particle_mgr_free(&D_01B0DBE0, &ent->object);
         cnt = subB->completed;
         subB->completed = cnt + 1;

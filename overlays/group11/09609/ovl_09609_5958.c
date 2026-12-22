@@ -3,7 +3,7 @@
 
 #include "ovl_resident.h"
 extern void func_01B05530(P8Task *);
-extern void func_01B05910(P8PObj *);
+extern void particle_fade_out_60f_tick(P8PObj *);
 extern void effect_caster_weapon_get_pos(void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
@@ -80,7 +80,7 @@ void func_01B05958(EffectScript *arg0) {
     sub->next++;
     if (sub->next >= sub->count) {
         P8PObj *w = &s->objects[13];
-        w->on_tick = func_01B05910;
+        w->on_tick = particle_fade_out_60f_tick;
         w->param.countdown = 0x3C;
         arg0->state = EFFECT_SCRIPT_RUNNING;
     }

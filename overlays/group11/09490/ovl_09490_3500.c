@@ -1,6 +1,6 @@
 #include "trail_scene.h"
 
-void func_01B03500(void) {
+void reels_aurochs_throw_flash_start(void) {
     TrailScene *work = D_01B0B398;
     P8PObj *sub = &work->objects[2];
 

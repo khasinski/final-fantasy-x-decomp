@@ -10,7 +10,7 @@ extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance(float *, float *);
 
-void func_01B03590(P8Task *arg0) {
+void reels_aurochs_ball_flight_task(P8Task *arg0) {
     float pos[4];
     TrailFlight *item = arg0->arg.work;
     TrailScene *work = D_01B0B398;
@@ -55,7 +55,7 @@ void func_01B03590(P8Task *arg0) {
     }
 }
 
-void func_01B03758(void) {
+void reels_aurochs_throw_triple(void) {
     float v0[4];
     float v1[4];
     float v2[4];
@@ -121,7 +121,7 @@ void func_01B03758(void) {
             MMI_COPY_VEC_A3(c0, item->angles);
         }
         item->target = i;
-        task = effect_task_alloc(func_01B03590);
+        task = effect_task_alloc(reels_aurochs_ball_flight_task);
         task->arg.work = item;
         effect_task_enqueue(task);
     }

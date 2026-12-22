@@ -4,7 +4,7 @@
 extern struct Chr *effect_caster_weapon_get_handle(void);
 extern void effect_caster_weapon_show(void);
 
-void func_01B071E0(void) {
+void effect_caster_weapon_fade_in(void) {
     effect_caster_weapon_show();
     Ch_SetTransparent(effect_caster_weapon_get_handle(), 1.0f, 10);
 }

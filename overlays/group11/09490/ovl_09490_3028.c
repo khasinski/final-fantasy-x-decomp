@@ -1,6 +1,6 @@
 #include "trail_scene.h"
 
-void func_01B03028(void) {
+void reels_attack_volley_init(void) {
     TrailScene *work = D_01B0B398;
     BounceGroup *blk = &work->bounce;
     s32 cnt = 12;
@@ -15,7 +15,7 @@ void func_01B03028(void) {
     blk->completed = 0;
 }
 
-void func_01B03080(P8PObj *elem) {
+void particle_fade_out_60f_tick(P8PObj *elem) {
     s32 t = elem->param.countdown - 1;
     s32 val;
 

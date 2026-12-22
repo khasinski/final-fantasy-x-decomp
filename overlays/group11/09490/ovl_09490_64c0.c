@@ -24,11 +24,11 @@ extern void Ch_ResetMotion(void *);
 extern int Ch_SetSequence(void *, s32);
 extern void Ch_SetSysMotion(void *chr, int grp, int idx);
 extern s32 Ch_GetSeqFrame(void *);
-extern void func_01B05528(void *);
+extern void effect_target_cloth_reset_with_norm(void *);
 extern void effect_motion_seq_set_speed(MotionCtrl *, s32);
 extern void effect_motion_seq_end(MotionCtrl *, s32);
 
-s32 func_01B064C0(MotionCtrl *ctrl) {
+s32 effect_motion_seq_update_gated(MotionCtrl *ctrl) {
     MotionEntry *entry;
     s32 frames;
     s32 ready;
@@ -68,7 +68,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
                 Ch_MotionSetNextHokan(ctrl->unk0C, 0);
                 continue;
             case -4:
-                func_01B05528(ctrl->unk04);
+                effect_target_cloth_reset_with_norm(ctrl->unk04);
                 continue;
             case -1:
                 frames = 1;

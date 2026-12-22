@@ -1,6 +1,6 @@
 #include "trail_scene.h"
 
-void func_01B03348(EffectScript *arg0) {
+void reels_attack_wait_done(EffectScript *arg0) {
     BounceGroup *p = &D_01B0B398->bounce;
 
     if (p->count == p->completed) {

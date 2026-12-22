@@ -10,7 +10,7 @@ extern void *D_01B0DCB4;
 
 extern int MsRestartMagicCamera(s32);
 extern void func_01B06418(void);
-extern void func_01B06678(void);
+extern void reels_scene_cleanup_unpause(void);
 extern s32 effect_target_get_chr_id(s32);
 extern int effect_motion_seq_update(P8Motion *);
 extern void effect_controller_poll_history(void);
@@ -48,7 +48,7 @@ void func_01B061E8(P8Task *arg0) {
         if (effect_script_run(&D_01B0DC28) == 1) {
             if (work->slot_idx >= work->num_slots) {
                 work->done = 1;
-                func_01B06678();
+                reels_scene_cleanup_unpause();
                 effect_task_free(arg0);
             } else {
                 work->state = 2;

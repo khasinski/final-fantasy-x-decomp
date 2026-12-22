@@ -32,7 +32,7 @@ void effect_caster_weapon_get_pos(void *a0);
 void effect_target_get_pos(u32 a0, void *a1, s32 a2);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float vec3_distance(void *a0, void *a1);
-void func_01B04B40(void *a0, s32 a1);
+void reels_status_ball_aura_start(void *a0, s32 a1);
 void func_01B04A10(P8Task *);
 void effect_caster_weapon_hide(void);
 void *effect_caster_weapon_get_handle(void);
@@ -73,7 +73,7 @@ void func_01B04B80(void)
             sub->remaining = 1;
         }
         sub->duration = sub->remaining;
-        func_01B04B40(sub, group->mode);
+        reels_status_ball_aura_start(sub, group->mode);
         copy_vec(&sub->object.rot.q, sub->rotation);
         sub->index = i;
         sub->target = id;

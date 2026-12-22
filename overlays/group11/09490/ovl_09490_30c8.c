@@ -2,13 +2,13 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B02CD0(P8Task *);
-extern void func_01B03080(P8PObj *);
+extern void reels_attack_ball_flight_task(P8Task *);
+extern void particle_fade_out_60f_tick(P8PObj *);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float vec3_distance(void *, void *);
 
-void func_01B030C8(EffectScript *arg0) {
+void reels_attack_throw_step(EffectScript *arg0) {
     P8Vec v0;
     EffectVec v1;
     EffectVec v2;
@@ -70,7 +70,7 @@ void func_01B030C8(EffectScript *arg0) {
     obj->duration = obj->remaining;
     obj->target = 0;
 
-    task = effect_task_alloc(func_01B02CD0);
+    task = effect_task_alloc(reels_attack_ball_flight_task);
     task->arg.work = obj;
     effect_task_enqueue(task);
 
@@ -78,7 +78,7 @@ void func_01B030C8(EffectScript *arg0) {
     sub->next++;
     if (sub->next >= sub->count) {
         P8PObj *w = &s->objects[16];
-        w->on_tick = func_01B03080;
+        w->on_tick = particle_fade_out_60f_tick;
         w->param.countdown = 0x3C;
         arg0->state = EFFECT_SCRIPT_RUNNING;
     }

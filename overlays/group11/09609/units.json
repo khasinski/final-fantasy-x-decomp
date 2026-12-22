@@ -1973,7 +1973,7 @@
       "D_01B0DF78": "0x01B0DF78",
       "D_01B0DF84": "0x01B0DF84",
       "D_01B16CB0": "0x01B16CB0",
-      "func_01B06980": "0x01B06980",
+      "reels_scene_cleanup_unpause": "0x01B06980",
       "effect_caster_weapon_show": "0x01B06A18",
       "effect_target_get_chr_id": "0x01B073A8",
       "effect_motion_seq_update": "0x01B09098",
@@ -2002,7 +2002,7 @@
           "D_01B0DF78": "0x01B0DF78",
           "D_01B0DF84": "0x01B0DF84",
           "D_01B16CB0": "0x01B16CB0",
-          "func_01B06980": "0x01B06980",
+          "reels_scene_cleanup_unpause": "0x01B06980",
           "effect_caster_weapon_show": "0x01B06A18",
           "effect_target_get_chr_id": "0x01B073A8",
           "effect_motion_seq_update": "0x01B09098",
@@ -2031,7 +2031,7 @@
           "D_01B0DF78": "0x01B0DF78",
           "D_01B0DF84": "0x01B0DF84",
           "D_01B16CB0": "0x01B16CB0",
-          "func_01B06980": "0x01B06980",
+          "reels_scene_cleanup_unpause": "0x01B06980",
           "effect_caster_weapon_show": "0x01B06A18",
           "effect_target_get_chr_id": "0x01B073A8",
           "effect_motion_seq_update": "0x01B09098",
@@ -2060,7 +2060,7 @@
           "D_01B0DF78": "0x01B0DF78",
           "D_01B0DF84": "0x01B0DF84",
           "D_01B16CB0": "0x01B16CB0",
-          "func_01B06980": "0x01B06980",
+          "reels_scene_cleanup_unpause": "0x01B06980",
           "effect_caster_weapon_show": "0x01B06A18",
           "effect_target_get_chr_id": "0x01B073A8",
           "effect_motion_seq_update": "0x01B09098",
@@ -2089,7 +2089,7 @@
           "D_01B0DF78": "0x01B0DF78",
           "D_01B0DF84": "0x01B0DF84",
           "D_01B16CB0": "0x01B16CB0",
-          "func_01B06980": "0x01B06980",
+          "reels_scene_cleanup_unpause": "0x01B06980",
           "effect_caster_weapon_show": "0x01B06A18",
           "effect_target_get_chr_id": "0x01B073A8",
           "effect_motion_seq_update": "0x01B09098",
@@ -2118,7 +2118,7 @@
           "D_01B0DF78": "0x01B0DF78",
           "D_01B0DF84": "0x01B0DF84",
           "D_01B16CB0": "0x01B16CB0",
-          "func_01B06980": "0x01B06980",
+          "reels_scene_cleanup_unpause": "0x01B06980",
           "effect_caster_weapon_show": "0x01B06A18",
           "effect_target_get_chr_id": "0x01B073A8",
           "effect_motion_seq_update": "0x01B09098",
@@ -3475,7 +3475,7 @@
       "vec3_add_rotated_offset": "0x01B0AEC8",
       "vec3_distance": "0x01B0AF68",
       "func_01B05530": "0x01B05530",
-      "func_01B05910": "0x01B05910"
+      "particle_fade_out_60f_tick": "0x01B05910"
     },
     "container_layouts": [
       {
@@ -3492,7 +3492,7 @@
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
           "func_01B05530": "0x01B05530",
-          "func_01B05910": "0x01B05910"
+          "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
       {
@@ -3509,7 +3509,7 @@
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
           "func_01B05530": "0x01B05530",
-          "func_01B05910": "0x01B05910"
+          "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
       {
@@ -3526,7 +3526,7 @@
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
           "func_01B05530": "0x01B05530",
-          "func_01B05910": "0x01B05910"
+          "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
       {
@@ -3543,7 +3543,7 @@
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
           "func_01B05530": "0x01B05530",
-          "func_01B05910": "0x01B05910"
+          "particle_fade_out_60f_tick": "0x01B05910"
         }
       },
       {
@@ -3560,7 +3560,7 @@
           "vec3_add_rotated_offset": "0x01B0AEC8",
           "vec3_distance": "0x01B0AF68",
           "func_01B05530": "0x01B05530",
-          "func_01B05910": "0x01B05910"
+          "particle_fade_out_60f_tick": "0x01B05910"
         }
       }
     ]
@@ -4233,7 +4233,7 @@
       "D_01B04B80": "0x01B04B80",
       "D_01B0DEB0": "0x01B0DEB0",
       "D_01B0DF78": "0x01B0DF78",
-      "func_01B04CB0": "0x01B04CB0",
+      "reels_status_ball_aura_start": "0x01B04CB0",
       "effect_caster_weapon_get_handle": "0x01B06880",
       "effect_caster_weapon_get_pos": "0x01B069A8",
       "effect_caster_weapon_hide": "0x01B069F0",
@@ -4254,7 +4254,7 @@
           "D_01B04B80": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04CB0": "0x01B04CB0",
+          "reels_status_ball_aura_start": "0x01B04CB0",
           "effect_caster_weapon_get_handle": "0x01B06880",
           "effect_caster_weapon_get_pos": "0x01B069A8",
           "effect_caster_weapon_hide": "0x01B069F0",
@@ -4275,7 +4275,7 @@
           "D_01B04B80": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04CB0": "0x01B04CB0",
+          "reels_status_ball_aura_start": "0x01B04CB0",
           "effect_caster_weapon_get_handle": "0x01B06880",
           "effect_caster_weapon_get_pos": "0x01B069A8",
           "effect_caster_weapon_hide": "0x01B069F0",
@@ -4296,7 +4296,7 @@
           "D_01B04B80": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04CB0": "0x01B04CB0",
+          "reels_status_ball_aura_start": "0x01B04CB0",
           "effect_caster_weapon_get_handle": "0x01B06880",
           "effect_caster_weapon_get_pos": "0x01B069A8",
           "effect_caster_weapon_hide": "0x01B069F0",
@@ -4317,7 +4317,7 @@
           "D_01B04B80": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04CB0": "0x01B04CB0",
+          "reels_status_ball_aura_start": "0x01B04CB0",
           "effect_caster_weapon_get_handle": "0x01B06880",
           "effect_caster_weapon_get_pos": "0x01B069A8",
           "effect_caster_weapon_hide": "0x01B069F0",
@@ -4338,7 +4338,7 @@
           "D_01B04B80": "0x01B04B80",
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04CB0": "0x01B04CB0",
+          "reels_status_ball_aura_start": "0x01B04CB0",
           "effect_caster_weapon_get_handle": "0x01B06880",
           "effect_caster_weapon_get_pos": "0x01B069A8",
           "effect_caster_weapon_hide": "0x01B069F0",
@@ -4469,7 +4469,7 @@
     "syms": {
       "D_01B0DEB0": "0x01B0DEB0",
       "D_01B0DF78": "0x01B0DF78",
-      "func_01B04A88": "0x01B04A88",
+      "reels_status_hit_start_with_se": "0x01B04A88",
       "blitz_weapon_draw_mdc": "0x01B06FA8",
       "effect_task_free": "0x01B09C38",
       "particle_mgr_free": "0x01B0A388"
@@ -4482,7 +4482,7 @@
         "syms": {
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04A88": "0x01B04A88",
+          "reels_status_hit_start_with_se": "0x01B04A88",
           "blitz_weapon_draw_mdc": "0x01B06FA8",
           "effect_task_free": "0x01B09C38",
           "particle_mgr_free": "0x01B0A388"
@@ -4495,7 +4495,7 @@
         "syms": {
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04A88": "0x01B04A88",
+          "reels_status_hit_start_with_se": "0x01B04A88",
           "blitz_weapon_draw_mdc": "0x01B06FA8",
           "effect_task_free": "0x01B09C38",
           "particle_mgr_free": "0x01B0A388"
@@ -4508,7 +4508,7 @@
         "syms": {
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04A88": "0x01B04A88",
+          "reels_status_hit_start_with_se": "0x01B04A88",
           "blitz_weapon_draw_mdc": "0x01B06FA8",
           "effect_task_free": "0x01B09C38",
           "particle_mgr_free": "0x01B0A388"
@@ -4521,7 +4521,7 @@
         "syms": {
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04A88": "0x01B04A88",
+          "reels_status_hit_start_with_se": "0x01B04A88",
           "blitz_weapon_draw_mdc": "0x01B06FA8",
           "effect_task_free": "0x01B09C38",
           "particle_mgr_free": "0x01B0A388"
@@ -4534,7 +4534,7 @@
         "syms": {
           "D_01B0DEB0": "0x01B0DEB0",
           "D_01B0DF78": "0x01B0DF78",
-          "func_01B04A88": "0x01B04A88",
+          "reels_status_hit_start_with_se": "0x01B04A88",
           "blitz_weapon_draw_mdc": "0x01B06FA8",
           "effect_task_free": "0x01B09C38",
           "particle_mgr_free": "0x01B0A388"

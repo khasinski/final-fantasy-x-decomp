@@ -4,7 +4,7 @@
 
 extern void D_01B04B80(P8Task *);
 
-extern void func_01B04CB0(TrailFlight *, s32);
+extern void reels_status_ball_aura_start(TrailFlight *, s32);
 extern struct Chr *effect_caster_weapon_get_handle(void);
 extern void effect_caster_weapon_get_pos(float *);
 extern void effect_caster_weapon_hide(void);
@@ -33,7 +33,7 @@ void func_01B04CF0(void) {
             item->remaining = 1;
         }
         item->duration = item->remaining;
-        func_01B04CB0(item, blk->mode);
+        reels_status_ball_aura_start(item, blk->mode);
         MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
         item->unk51C = i;
         item->target = id;

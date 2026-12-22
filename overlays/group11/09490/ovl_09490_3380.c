@@ -1,11 +1,11 @@
 #include "trail_scene.h"
 #include "vu0.h"
 
-void func_01B03380(void) {
+void reels_attack_aura_free(void) {
     particle_mgr_free(&D_01B0B2D0, &D_01B0B398->objects[16]);
 }
 
-void func_01B03398(void) {
+void reels_aurochs_charge_start(void) {
     P8PppMgr *d;
     TrailScene *s = D_01B0B398;
     P8PObj *w = &s->objects[6];
@@ -22,7 +22,7 @@ void func_01B03398(void) {
     w->on_tick = func_01B046A8;
 }
 
-void func_01B03478(void) {
+void reels_aurochs_ground_aura_start(void) {
     TrailScene *s = D_01B0B398;
     P8PObj *w = &s->objects[17];
 

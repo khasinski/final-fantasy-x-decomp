@@ -1040,3 +1040,39 @@ overlays/group11/09490/ovl_09490_2468.c	func_01B02510	reels_status_ball_flight_t
 overlays/group11/09490/ovl_09490_2658.c	func_01B02658	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00A60/D_01B00A70
 overlays/group11/09490/ovl_09490_2698.c	func_01B02698	reels_status_throw_all_targets	Launches Status Reels flight tasks to each battle target 0..count-1, frees volley.source, and hides caster weapon
 overlays/group11/09490/ovl_09490_2800.c	func_01B02800	reels_status_wait_done	EffectScript wait callback resuming script once volley.completed == volley.count
+overlays/group11/09490/ovl_09490_2830.c	func_01B02830	reels_attack_aura_start	Starts Attack Reels aura particle object 16 at caster origin with scene yaw and clears bounce.mode to 0
+overlays/group11/09490/ovl_09490_2830.c	func_01B028B0	reels_attack_hit_start	Selects Attack Reels impact effect by caster weapon model (MsGetSaveChrWeaponModel - 0x4029) and starts particle_apply_damage
+overlays/group11/09490/ovl_09490_2830.c	func_01B02970	reels_attack_ball_rebound_task	Task simulating gravity, floor bounce, spin, and 20-frame alpha fade of Attack Reels blitzball after impact
+overlays/group11/09490/ovl_09490_2830.c	func_01B02CD0	reels_attack_ball_flight_task	Task flying Attack Reels / Power Shot blitzball to target, triggering hit, white flash in single mode, and switching to rebound task
+overlays/group11/09490/ovl_09490_3028.c	func_01B03028	reels_attack_volley_init	Initializes BounceGroup volley count (12 for Attack Reels, 1 + weapon hide when mode != 0 for Power Shot) and resets counters
+overlays/group11/09490/ovl_09490_3028.c	func_01B03080	particle_fade_out_60f_tick	P8PObj on_tick callback fading channels[0..3] linearly over 60 frames ((t << 12) / 60) and clearing on_tick at 0
+overlays/group11/09609/ovl_09609_5910.c	func_01B05910	particle_fade_out_60f_tick	P8PObj on_tick callback fading channels[0..3] linearly over 60 frames ((t << 12) / 60) and clearing on_tick at 0
+overlays/group11/09490/ovl_09490_30c8.c	func_01B030C8	reels_attack_throw_step	EffectScript callback launching Attack Reels / Power Shot balls at random 4..11 frame intervals and fading aura object 16 when done
+overlays/group11/09490/ovl_09490_3348.c	func_01B03348	reels_attack_wait_done	EffectScript wait callback resuming script once bounce.completed == bounce.count
+overlays/group11/09490/ovl_09490_46b8.c	func_01B046B8	reels_attack_set_single_mode	Sets bounce.mode = 1 for single-ball Power Shot mode
+overlays/group11/09490/ovl_09490_3380.c	func_01B03380	reels_attack_aura_free	Frees Attack Reels aura particle object 16 via particle_mgr_free
+overlays/group11/09490/ovl_09490_3380.c	func_01B03398	reels_aurochs_charge_start	Starts Aurochs Reels origin particle object 6 and weapon-tracking charge object 34
+overlays/group11/09490/ovl_09490_3380.c	func_01B03478	reels_aurochs_ground_aura_start	Starts Aurochs Reels ground aura object 17 at caster origin with offset.z = -17.0f
+overlays/group11/09490/ovl_09490_3500.c	func_01B03500	reels_aurochs_throw_flash_start	Starts Aurochs Reels throw-flash particle object 2 at caster weapon position with slight X tilt and offset.y = 4.0f
+overlays/group11/09490/ovl_09490_3590.c	func_01B03590	reels_aurochs_ball_flight_task	Task flying one of the 3 Aurochs Reels balls, drawing MDC and spawning group-damage blast (id 0x1A) for center or blast 4 for side balls
+overlays/group11/09490/ovl_09490_3590.c	func_01B03758	reels_aurochs_throw_triple	Launches 3 Aurochs Reels balls (center, right +40, left -40), frees charge object 34, and hides caster weapon
+overlays/group11/09490/ovl_09490_39c8.c	func_01B039C8	reels_aurochs_wait_done	EffectScript wait callback resuming script once burst.completed == burst.count
+overlays/group11/09490/ovl_09490_1030.c	func_01B01030	reels_ovl_init	09490-family overlay entrypoint initializing targets, screen color, pools, VRAM, extra OEF2 textures, and sound
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03A00	reels_cue_extra_tex	Sets secondary OEF2 archive D_01BF1130 and cues textures 0..11
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03A38	reels_scene_init	Initializes Reels TrailScene work buffers, particle manager, weapon MDC, animated particle pool, and enqueues script and particle tasks
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03B50	reels_scene_script_task	Group-1 task driving EffectScript (effect_script_run_gated) and motion sequence, running cleanup on completion
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03C58	reels_scene_particles_task	Group-2 task running particle_mgr_update_gated and switching to effect_task_terminate_after_delay(3) once script and particles finish
+overlays/group11/09490/ovl_09490_3d78.c	func_01B03D78	reels_scene_state_reset	Captures caster origin/yaw and resets TrailScene sequence state, index, and done flags
+overlays/group11/09490/ovl_09490_3d78.c	func_01B03DD8	reels_scene_cleanup	Ends Reels motion sequence and restores caster weapon visibility
+overlays/group11/09490/ovl_09490_46d8.c	func_01B046D8	effect_targets_init_battle_no_arg	Initializes compact battle target table (no saved arg field) from MsGetEff2Chr, MsGetTargetList, and effect_targets_fill_damage_info
+overlays/group11/09490/ovl_09490_46d8.c	func_01B04740	effect_targets_init_field_no_arg	Initializes compact field target table (no arg parameter) by resolving character handles for ids[0..count)
+overlays/group11/09490/ovl_09490_4df8.c	func_01B04DF8	effect_target_get_thickness	Unconditionally returns Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h) for target handle
+overlays/group11/09490/ovl_09490_5528.c	func_01B05528	effect_target_cloth_reset_with_norm	Calls Ch_ClothReset (Ch_ReserveCalcNorm2 + Ch_ClothReset2) on target character handle
+overlays/group11/09490/ovl_09490_64c0.c	func_01B064C0	effect_motion_seq_update_gated	Gated twin of effect_motion_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
+overlays/group11/09490/ovl_09490_6b30.c	func_01B06B30	effect_sound_seq_update_gated	Gated twin of effect_sound_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
+overlays/group11/09490/ovl_09490_7440.c	func_01B07440	particle_mgr_update_gated	Gated twin of particle_mgr_update that gates g_pppUpdatePaused, callbacks, attachments, frame, and delay on Sg_GetCurExecFrames() != 0
+overlays/group11/09609/ovl_09609_4cb0.c	func_01B04CB0	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00CE0/D_01B00CF0
+overlays/group11/09609/ovl_09609_4a88.c	func_01B04A88	reels_status_hit_start_with_se	Variant of reels_status_hit_start that also triggers 3D SE (effect_se_3d_play) and controller vibration
+overlays/group11/09609/ovl_09609_5c10.c	func_01B05C10	reels_aurochs_se_fade_out	Fades out OEF2 sound entry 12 over 120 frames via op_oef2_se_fade_out
+overlays/group11/09609/ovl_09609_6980.c	func_01B06980	reels_scene_cleanup_unpause	Clears Sg_SetPause(0) and ends the Reels motion sequence
+overlays/group11/09609/ovl_09609_71e0.c	func_01B071E0	effect_caster_weapon_fade_in	Shows caster weapon and fades transparency to 1.0f over 10 frames via Ch_SetTransparent
