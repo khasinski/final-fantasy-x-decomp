@@ -227,6 +227,31 @@ CASES.update({
     "OVL_SCALE_XYZ_INPLACE_V0_A1": call("OVL_SCALE_XYZ_INPLACE_V0_A1", "pf"),
     "OVL_FACE_NORMAL_VF6": call("OVL_FACE_NORMAL_VF6", "pppp"),
     "OVL_SET_128": call("OVL_SET_128", "ppp"),
+    "OVL_SCALE_MATRIX": call("OVL_SCALE_MATRIX", "pf"),
+    "OVL_ZERO_2": ("p", "OVL_ZERO_2(a0, 0x20, 0x30);"),
+    "OVL_LOAD_MATRICES": ("pptp", "OVL_LOAD_MATRICES_LIMITS(a1, a2, a3, a2 + 0x1200); VU0_SQC2(20, 80, a0); OVL_LOAD_MATRICES(a1, a2, a3); VU0_SQC2(12, 0, a0); "
+                          "VU0_SQC2(15, 16, a0); VU0_SQC2(16, 32, a0); VU0_SQC2(19, 48, a0); VU0_SQC2(21, 64, a0);"),
+    "OVL_LOAD_ROWS4_2": ("pp", "OVL_LOAD_ROWS4_2(28, 29, 30, 31, 192, 24, 25, 26, 27, 128, a1, a1 + 192, a1 + 128); VU0_SQC2(29, 0, a0); VU0_SQC2(31, 16, a0); "
+                         "VU0_SQC2(24, 32, a0); VU0_SQC2(26, 48, a0); VU0_SQC2(27, 64, a0);"),
+    "OVL_REPEAT_2": ("p", "OVL_REPEAT_2(a0, 0x80, 0x90);"),
+    "OVL_LOAD_2_OFF": ("pp", "OVL_LOAD_2_OFF(8, 0x40, 9, 0x50, a1); VU0_SQC2(8, 0, a0); VU0_SQC2(9, 16, a0);"),
+    "ovl corner distances": ("tpptti", "VU0_LQC2(21, 0, a1); T_SEL(OVL_CORNER_DISTANCES_YZ(a1, a0), ovl_corner_distances_yz(a1 + 0x40, a0 + 0x1280));"),
+    "ovl faded triangle": ("tpptti", "int pkt; OVL_LOAD_ROWS4(16, 17, 18, 19, a2); T_SEL(OVL_PUT_FADED_TRIANGLE(pkt, a1, a0), "
+                           "(vu0m_copy(a3, a0 + 0x1100), ovl_put_faded_triangle(a3 + 16, a1, a0 + 0x1120), T_U(a0, 0x1048) = T_U(a0, 0x1044)));"),
+    "ovl orbit point": ("tpptti", "int pkt; OVL_LOAD_ROWS4(16, 17, 18, 19, a2); T_SEL(OVL_PUT_ORBIT_POINT(pkt, a1, a0, a4), "
+                        "(vu0m_copy(a3, a0 + 0x1100), ovl_put_orbit_point(a3 + 16, a1 + 0x20, T_F(a1, 0x10), T_F(a1, 8), T_H(a1, 0x1C), a1[2], a4), "
+                        "T_U(a0, 0x1048) = T_U(a0, 0x1044)));"),
+    "ovl transform mesh": ("ppph", "T_SEL(OVL_TRANSFORM_MESH(a1, a3, a2, a0), ovl_transform_mesh(a1, a2, a0, T_H(a3, 0x12)));"),
+    "ovl fade by height": ("tpptti", "T_SEL(OVL_FADE_BY_HEIGHT(a5, a1, a0), (ovl_fade_by_height(a2, a4, a3, T_H(a5, 0x12), T_F(a0, 0x414), T_F(a0, 0x420)), "
+                           "T_U(a1, 0x44) = T_U(a1, 0x20)));"),
+    "OVL_SPLIT_TRIANGLE_6": ("tppphpp", "OVL_LOAD_2_OFF(8, 0, 9, 16, a6); VU0_LQC2(10, 32, a6); VU0_LQC2(11, 48, a6); OVL_SPLIT_TRIANGLE_6(a1, a2, a3, a4, a0, a5);"),
+    "ovl arc": ("tpptti", "int n; n = T_SEL(0, 0); OVL_LOAD_ROWS4(16, 17, 18, 19, a2); T_SEL(OVL_PUT_ARC(a1, a0, a4, n), ovl_test_arc(a0, a1, a3, a4));"),
+    "OVL_FAN_SETUP": ("pppp", "T_SEL(OVL_FAN_SETUP(a2, a1, a0), ovl_fan_setup(a2, a1, a0 + 72, a0 + 48, a0 + 80)); "
+                      "T_SEL(OVL_FAN_PROJECT(a0), ovl_fan_project(a0)); T_SEL(OVL_PUT_FAN(a0, a3, a3 + 0x300), ovl_put_fan(a0 + 16, a3, a3 + 0x300));"),
+    "OVL_FAN_PROJECT": ("pppX", "T_SEL(OVL_FAN_SETUP(a2, a1, a0), ovl_fan_setup(a2, a1, a0 + 72, a0 + 48, a0 + 80)); "
+                        "T_SEL(OVL_FAN_PROJECT(a0), ovl_fan_project(a0)); OVL_GET_STATUS(a3); OVL_AND(a3, 0x80);"),
+    "ovl trace triangle": ("pppppp", "OVL_LOAD_RAY(a3 + 0x40, a3 + 0x50, a5); T_SEL(OVL_TRACE_TRIANGLE(a0, a1, a2, a3, a4), "
+                           "ovl_trace_triangle(a0, a1, a2, (float *)(a3 + 208), (s32 *)(a3 + 212), (s8)a3[219], a4));"),
 })
 # overlays end
 # helpers of the rc, yi and platform files
@@ -429,6 +454,24 @@ KE_RIBBON = """static void t_ke_ribbon(u8 *state, u8 *end, KeQw *tags, u8 *point
     s.pkt = (KeQw *)end_packet; s.clip = T_U(end, 0x38); KE_STRIP_END(&s, tags);
 }"""
 
+OVL_ARC = """
+/* OVL_PUT_ARC with the members of the 32-bit structs; the packet at buf->cur is p */
+static void ovl_test_arc(u8 *b, u8 *a, u8 *p, const float *sine)
+{
+    static struct { struct { u8 *p; } cur, last; s32 alpha, alpha_step, angle_step, segments; Vu0Vec point_tag, strip_tag; } buf;
+    static struct { float vector[4]; s16 phase; u32 color; } arc;
+    int count = 0;
+
+    buf.cur.p = p;
+    buf.alpha = T_U(b, 0x1000), buf.alpha_step = T_U(b, 0x1004), buf.angle_step = T_U(b, 0x1010), buf.segments = T_U(b, 0x1014);
+    buf.point_tag = vu0m_load(b + 0x1100), buf.strip_tag = vu0m_load(b + 0x1110);
+    __builtin_memcpy(arc.vector, a, 16), arc.phase = T_H(a, 16), arc.color = T_U(a, 24);
+    OVL_PUT_ARC(&arc, &buf, sine, count);
+    T_U(b, 0x1000) = buf.alpha;
+    T_U(b, 0x1048) = T_U(b, 0x1044);
+    T_U(b, 0x1044) += buf.cur.p - p;
+}"""
+
 # (pointer argument, offset) of lanes that the asm fills from left-over or scratch registers and nobody reads
 IGNORE = {"tail": {(1, 12)}, "bump": {(1, 0x110), (1, 0x11C)}, "KE_LENGTH_XYZ_TO": {(0, 4), (0, 8), (0, 12)},
           "OPU_LOAD_TEX0": {(0, 8), (0, 12)}, "OPU_LENGTH_XYZ": {(0, 0x14), (0, 0x18), (0, 0x1C)},
@@ -454,6 +497,43 @@ def fix_view(m):
 def fixup(name, mem, rng):
     """Data for the helpers that only make sense with integers and matrices in the right places."""
     ints = lambda n, k: [rng.randint(-k, k) for _ in range(n)]
+    if name in ("ovl faded triangle", "ovl orbit point", "ovl arc", "ovl fade by height", "OVL_SPLIT_TRIANGLE_6"):
+        fix_projection(mem[-1 if name == "OVL_SPLIT_TRIANGLE_6" else 2])
+        if name == "OVL_SPLIT_TRIANGLE_6":
+            return
+        put(mem[0], 0x1044, "I", BASE * 4)
+        if name == "ovl orbit point":
+            put(mem[1], 0x1C, "h", rng.randint(-9000, 9000))
+        elif name == "ovl arc":
+            put(mem[1], 16, "h", rng.randint(-9000, 9000))
+            put(mem[0], 0x1000, "2i", rng.randint(0, 128), rng.randint(-40, 0))
+            put(mem[0], 0x1010, "2i", rng.randint(-300, 300), rng.choice((0, 1, 2, 5)))
+        elif name == "ovl fade by height":
+            fix_view(mem[2])
+            put(mem[0], 0x400, "2I", BASE * 4, BASE * 4)
+            put(mem[0], 0x394, "I", BASE)
+            put(mem[0], 0x414, "f", rng.uniform(-20, 20)), put(mem[0], 0x420, "f", rng.uniform(-.1, .1))
+            put(mem[1], 0x2C, "I", BASE * 3), put(mem[1], 0x38, "I", BASE * 5)
+            put(mem[5], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name == "ovl transform mesh":
+        put(mem[3], 0x12, "h", rng.choice((0, 1, 7)))
+        return
+    if name in ("OVL_FAN_SETUP", "OVL_FAN_PROJECT"):
+        p, projection, view = mem[:3]
+        fix_projection(projection)
+        put(p, 0, "4f", rng.uniform(-900, 900), rng.uniform(-900, 900), rng.uniform(-100, 900), 1)
+        put(p, 16, "4f", *[rng.uniform(0, 255) for _ in range(4)])
+        put(p, 72, "6f", 512, 256, 1791.5, 1839.5, 90, 90)
+        put(view, 0, "8f", *[rng.uniform(1, 4) for _ in range(8)])
+        return
+    if name == "ovl trace triangle":
+        a, b, c, trace = mem[:4]
+        for v, xy in ((a, (-40, -40)), (b, (40, -40)), (c, (0, 50))):
+            put(v, 0, "4f", *xy, rng.uniform(-5, 5), 1)
+        put(trace, 0x40, "8f", 1, 2, 90, 0, rng.uniform(-30, 30), rng.uniform(-30, 30), 40, 1)
+        put(trace, 208, "fi3xb", rng.uniform(-1, 1), 0, rng.randrange(2))
+        return
     if name == "mdc break":
         packet, bounds = BASE * 5, mem[3]
         fix_projection_wide(mem[1], 0x40)
@@ -794,14 +874,26 @@ class Machine:
         elif op == "dsrl":
             put_reg(args[0], word(val(args[1]) >> int(args[2])))    # of small positive numbers
         elif op == "psraw":
-            put_reg(args[0], [lift(lambda x: s32(x) >> int(args[2]) & U32)(x) for x in reg(args[1])])
+            put_reg(args[0], [lift(lambda x: s32(x) >> int(args[2], 0) & U32)(x) for x in reg(args[1])])
+        elif op == "psllw":
+            put_reg(args[0], [lift(lambda x: x << int(args[2], 0) & U32)(x) for x in reg(args[1])])
+        elif op == "ppacw":
+            put_reg(args[0], reg(args[2])[::2] + reg(args[1])[::2])
+        elif op == "lhu":
+            put_reg(args[0], word(int.from_bytes(bytes(split(self.load(addr(args[1]) & ~3, 1), 8)), "little") >> 8 * (addr(args[1]) & 2) & 0xFFFF))
+        elif op == "beq":
+            return args[2] if val(args[0]) == val(args[1]) else None
+        elif op == "bgez":
+            return args[1] if s32(val(args[0])) >= 0 else None
+        elif op in ("add.s", "mul.s"):
+            put_reg(args[0], [(add if op == "add.s" else mul)(val(args[1]), val(args[2])), None, None, None])
         elif op in ("blez", "bgtz"):
             return args[1] if (s32(val(args[0])) > 0) == (op == "bgtz") else None
         elif op == "lb":
             i, off = self.at(addr(args[1]), 1)
             put_reg(args[0], word(struct.unpack_from("<b", self.mem[i], off)[0]))
         elif op == "dsll32":
-            put_reg(args[0], long(val(args[1]) << 32 + int(args[2])))
+            put_reg(args[0], long(val(args[1]) << 32 + int(args[2]))[:2] + reg(args[0])[2:])
         elif op == "dsra32":
             put_reg(args[0], long(s32(reg(args[1])[1]) >> int(args[2])))
         elif op == "dsrl32":
@@ -1154,7 +1246,7 @@ class Vu0Helpers(unittest.TestCase):
                "#define T_LOAD(n, p) (vu0_regs.vf[n] = vu0m_load(p))", "#define T_STORE3(n, p) vu0m_store3(p, vu0_regs.vf[n])",
                "#define T_GET(d, p, o) ((d) = T_U(p, o))",
                "#define T_STOREQ(q, p) __builtin_memcpy(p, &(q), 16)",
-               "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", KE_RIBBON, "#endif"]
+               "#define VU0M_COPY(d, s) __builtin_memcpy(&(d), &(s), 4)", "#define STOP_IF(x) if (x) goto stop", OVL_ARC, KE_RIBBON, "#endif"]
         for n, (kinds, body) in enumerate(CASES.values()):
             params = ", ".join({"f": "float a%d", "F": "float *o%d", "I": "int *o%d", "X": "int *o%d", "u": "u32 a%d", "n": "int a%d", "c": "int a%d"}.get(k, "u8 *a%d") % i for i, k in enumerate(kinds))
             out = [(k, i) for i, k in enumerate(kinds) if k in "FIX"]

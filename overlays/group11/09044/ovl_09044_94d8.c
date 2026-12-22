@@ -1,6 +1,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 #include "ovl_globals.h"
 
 typedef unsigned long u_long64;
@@ -146,98 +147,6 @@ wait:
     }
 }
 
-/* INLINE_ASM: Kick a scratchpad DMA chain on GIF channel (D2) using a preloaded 0x80000000 mask.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): retains the unused `li $3, 4` immediate alongside
- * the D2_CHCR setup and uses fixed scratch registers ($2-$5) so bank-index/vertex-count stay live in $6-$9.
- * Consumes: tag (scratchpad address of DMA tag), kseg (0x80000000 mask). */
-#define D2_KICK_KSEG(tag, kseg) \
-    __asm__ volatile( \
-        "subu   $5, %0, %1\n\t" \
-        "lui    $2, 0x1000\n\t" \
-        "ori    $2, $2, 0x8000\n\t" \
-        "li     $3, 4\n\t" \
-        "li     $4, 0x105\n\t" \
-        "sw     $0, 0x2020($2)\n\t" \
-        "sw     $5, 0x2030($2)\n\t" \
-        "sw     $4, 0x2000($2)" \
-        : \
-        : "r"(tag), "r"(kseg) \
-        : "$2", "$3", "$4", "$5")
-
-/* INLINE_ASM: Kick a scratchpad DMA chain on GIF channel (D2).
- * Evidence (docs/ASM_POLICY.md §6 rule 2): retains the unused `li $3, 4` immediate alongside
- * the D2_CHCR setup and uses fixed scratch registers ($2-$5) so total_verts stays live in $9.
- * Consumes: tag (scratchpad address of DMA tag). */
-#define D2_KICK(tag) \
-    __asm__ volatile( \
-        "lui    $5, 0x8000\n\t" \
-        "subu   $5, %0, $5\n\t" \
-        "lui    $2, 0x1000\n\t" \
-        "ori    $2, $2, 0x8000\n\t" \
-        "li     $3, 4\n\t" \
-        "li     $4, 0x105\n\t" \
-        "sw     $0, 0x2020($2)\n\t" \
-        "sw     $5, 0x2030($2)\n\t" \
-        "sw     $4, 0x2000($2)" \
-        : \
-        : "r"(tag) \
-        : "$2", "$3", "$4", "$5")
-
-/* INLINE_ASM: Emit a GIF tag + projected particle vertex (RGBAQ/XYZ2) into buf->pkt_cur.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions, MMI ppacw/pextlb/pextlh,
- * 64-bit dsll/dsll32 packing, trapping `add` table-offset arithmetic, and fixed scratch registers
- * ($2, $3, $10).
- * Consumes: pt (F7Particle *), buf (F7Buf *), sin_tbl (eff_sin_t).
- * Produces: updated buf->last_giftag, GIF tag + RGBAQ/XYZ2 packet at old buf->pkt_cur,
- *           and pkt pointing to the written vertex payload (old pkt_cur + 0x10). */
-#define EMIT_PARTICLE_VERT(pkt, pt, buf, sin_tbl) \
-    __asm__ volatile( \
-        "lw       %0, 0x1044(%2)\n\t" \
-        "sw       %0, 0x1048(%2)\n\t" \
-        "lh       $10, 0x1c(%1)\n\t" \
-        "lq       $2, 0x1100(%2)\n\t" \
-        "sq       $2, 0(%0)\n\t" \
-        "addiu    %0, %0, 0x10\n\t" \
-        "dsll     $2, $10, 2\n\t" \
-        "andi     $2, $2, 0x3ffc\n\t" \
-        "addiu    $3, $2, 0x1000\n\t" \
-        "andi     $3, $3, 0x3ffc\n\t" \
-        "add      $2, $2, %3\n\t" \
-        "add      $3, $3, %3\n\t" \
-        "lw       $2, 0($2)\n\t" \
-        "lw       $3, 0($3)\n\t" \
-        "ppacw    $3, $3, $2\n\t" \
-        "dsll32   $3, $3, 0\n\t" \
-        "qmtc2    $3, $vf30\n\t" \
-        "lw       $3, 0x8(%1)\n\t" \
-        "qmtc2    $3, $vf31\n\t" \
-        "lw       $3, 0x10(%1)\n\t" \
-        "qmtc2    $3, $vf28\n\t" \
-        "vmulx.yz $vf31yz, $vf30yz, $vf31x\n\t" \
-        "vmove.x  $vf31x, $vf28x\n\t" \
-        "lqc2     $vf29, 0x20(%1)\n\t" \
-        "vadd.xyz $vf31xyz, $vf31xyz, $vf29xyz\n\t" \
-        "vmulax.xyzw ACC, $vf16, $vf31x\n\t" \
-        "vmadday.xyzw ACC, $vf17, $vf31y\n\t" \
-        "vmaddaz.xyzw ACC, $vf18, $vf31z\n\t" \
-        "vmaddw.xyzw $vf31, $vf19, $vf0w\n\t" \
-        "vdiv     Q, $vf0w, $vf31w\n\t" \
-        "vwaitq\n\t" \
-        "vmulq.xyz $vf31xyz, $vf31xyz, Q\n\t" \
-        "vftoi4.xyz $vf31xyz, $vf31xyz\n\t" \
-        "sqc2     $vf31, 0x10(%0)\n\t" \
-        "sw       $0, 0x1c(%0)\n\t" \
-        "lui      $2, 0x8080\n\t" \
-        "ori      $2, $2, 0x8080\n\t" \
-        "pextlb   $2, $0, $2\n\t" \
-        "pextlh   $2, $0, $2\n\t" \
-        "sq       $2, 0(%0)\n\t" \
-        "lb       $2, 0x2(%1)\n\t" \
-        "sb       $2, 0xc(%0)" \
-        : "=&r"(pkt) \
-        : "r"(pt), "r"(buf), "r"(sin_tbl) \
-        : "$2", "$3", "$10", "memory")
-
 void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg, void *mtx1_arg, void *mtx2_arg, s32 flag)
 {
     F7Buf *buf;
@@ -273,18 +182,7 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
         buf->tag0.u64.lo = 0x2024400000000001ULL;
         buf->tag0.u64.hi = 0x41ULL;
 
-        __asm__ volatile("lqc2     $vf12, 0x00(%0)\n\t"
-                         "lqc2     $vf13, 0x10(%0)\n\t"
-                         "lqc2     $vf14, 0x20(%0)\n\t"
-                         "lqc2     $vf15, 0x30(%0)\n\t"
-                         "lqc2     $vf16, 0x00(%1)\n\t"
-                         "lqc2     $vf17, 0x10(%1)\n\t"
-                         "lqc2     $vf18, 0x20(%1)\n\t"
-                         "lqc2     $vf19, 0x30(%1)\n\t"
-                         "lqc2     $vf21, 0x00(%2)"
-                         :
-                         : "r"(mtx1_arg), "r"(mtx2_arg), "r"(v90p)
-                         : "memory");
+        OVL_LOAD_MATRICES(mtx1_arg, mtx2_arg, v90p);
     }
 
     if (flag == 0) {
@@ -319,11 +217,7 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
         }
     }
 
-    __asm__ volatile("sq       $0, 0x1020(%0)\n\t"
-                     "sq       $0, 0x1030(%0)"
-                     :
-                     : "r"(buf)
-                     : "memory");
+    OVL_ZERO_2(buf, 0x1020, 0x1030);
 
     i = 0;
     buf->pkt_start.p = (u8 *)&buf->pkt.setup.gif_lo;
@@ -334,7 +228,7 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
     if (pool->count != 0) {
         do {
             if (pt->h00 != 0) {
-                /* DEBT(REG): Keep the packet cursor in t1 across EMIT_PARTICLE_VERT. */
+                /* DEBT(REG): Keep the packet cursor in t1 across OVL_PUT_ORBIT_POINT. */
                 register u8 *pkt __asm__("$9");
 
                 if (flag == 0) {
@@ -350,7 +244,7 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
                     }
                 }
 
-                EMIT_PARTICLE_VERT(pkt, pt, buf, eff_sin_t);
+                OVL_PUT_ORBIT_POINT(pkt, pt, buf, eff_sin_t);
                 pkt += 0x20;
                 nvert++;
                 buf->pkt_cur.p = pkt;
@@ -373,7 +267,7 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
                         diff = (diff / 16) + 0x70000000;
                         *(u32 *)start = diff;
                         d2_wait();
-                        D2_KICK_KSEG(start, 0x80000000U);
+                        OVL_GIF_DMA_KICK_AT(start, 0x80000000U);
                         idx = (buf->buf_idx + 1) & 1;
                         buf->total_verts += nvert;
                         buf->buf_idx = idx;
@@ -406,7 +300,7 @@ void opus_orbit_particles_draw(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Nod
         diff = (diff / 16) + 0x70000000;
         *(u32 *)start = diff;
         d2_wait();
-        D2_KICK(start);
+        OVL_GIF_DMA_KICK(start);
         buf->total_verts += nvert;
     }
     {

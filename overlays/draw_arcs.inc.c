@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ffx/dma_channel.h"
 #include "vu0.h"
+#include "vu0_overlay.h"
 
 typedef unsigned long u_long64;
 
@@ -13,25 +14,6 @@ wait:
         goto wait; /* DEBT(GOTO): DMA polling loop; while loop likely original */
     }
 }
-
-/* INLINE_ASM: Kick a scratchpad DMA chain on GIF channel (D2).
- * Evidence (docs/ASM_POLICY.md §6 rule 2): retains the unused `li $3, 4`
- * immediate alongside the D2_CHCR setup and uses fixed scratch registers ($2-$5).
- * Consumes: tag (scratchpad address of the DMA chain tag). */
-#define D2_KICK(tag) \
-    __asm__ volatile( \
-        "lui    $5, 0x8000\n\t" \
-        "subu   $5, %0, $5\n\t" \
-        "lui    $2, 0x1000\n\t" \
-        "ori    $2, $2, 0x8000\n\t" \
-        "li     $3, 4\n\t" \
-        "li     $4, 0x105\n\t" \
-        "sw     $0, 0x2020($2)\n\t" \
-        "sw     $5, 0x2030($2)\n\t" \
-        "sw     $4, 0x2000($2)" \
-        : \
-        : "r"(tag) \
-        : "$2", "$3", "$4", "$5")
 
 typedef struct {
     float vector[4];
@@ -73,124 +55,6 @@ extern void *op_spr_alloc(s32 size);
 extern void op_spr_free(s32 size);
 extern u32 func_002DA610(s32, s32);
 
-/* INLINE_ASM: Hand-scheduled VU0/MMI arc vertex emission (line-strip loop or single point).
- * Evidence (docs/ASM_POLICY.md §6 rule 2): trapping `add` instructions for sine-table
- * indexing, angle stepping, and alpha stepping, plus explicit `.set noreorder` nop
- * branch delay slots on bgez/bnez/b (none emitted by ee-gcc 2.9).
- * Consumes arc, buf, sine table, and vertex_count; updates buf->last, buf->cur,
- * buf->alpha, and vertex_count while writing the GIF packet and projected vertices. */
-#define DRAW_ARC_VERTICES_BODY(sin_reg) \
-    ".set noreorder\n\t" \
-    "lw       $9, 4164(%2)\n\t" \
-    "sw       $9, 4168(%2)\n\t" \
-    "lw       $8, 4116(%2)\n\t" \
-    "beq      $8, $0, 3f\n\t" \
-    "lh       $10, 16(%1)\n\t" \
-    "lq       $2, 4368(%2)\n\t" \
-    "sq       $2, 0($9)\n\t" \
-    "sb       $8, 0($9)\n\t" \
-    "addiu    $9, $9, 16\n\t" \
-    "lqc2     $vf28, 0(%1)\n\t" \
-    "lw       $7, 4112(%2)\n" \
-    "1:\n\t" \
-    "dsll     $2, $10, 2\n\t" \
-    "andi     $2, $2, 0x3ffc\n\t" \
-    "addiu    $3, $2, 4096\n\t" \
-    "andi     $3, $3, 0x3ffc\n\t" \
-    "add      $2, $2, " sin_reg "\n\t" \
-    "add      $3, $3, " sin_reg "\n\t" \
-    "lw       $2, 0($2)\n\t" \
-    "lw       $3, 0($3)\n\t" \
-    "ppacw    $3, $3, $2\n\t" \
-    "qmtc2    $3, $vf30\n\t" \
-    "vmove.xyzw $vf31, $vf28\n\t" \
-    "vmul.xz  $vf31, $vf30, $vf31\n\t" \
-    "vmulw.xz $vf31, $vf31, $vf31w\n\t" \
-    "vmulax.xyzw ACC, $vf16, $vf31x\n\t" \
-    "vmadday.xyzw ACC, $vf17, $vf31y\n\t" \
-    "vmaddaz.xyzw ACC, $vf18, $vf31z\n\t" \
-    "vmaddw.xyzw $vf31, $vf19, $vf0w\n\t" \
-    "vdiv     Q, $vf0w, $vf31w\n\t" \
-    "vwaitq\n\t" \
-    "vmulq.xyz $vf31, $vf31, Q\n\t" \
-    "vftoi4.xyz $vf31, $vf31\n\t" \
-    "sqc2     $vf31, 16($9)\n\t" \
-    "sw       $0, 28($9)\n\t" \
-    "lw       $2, 24(%1)\n\t" \
-    "pextlb   $2, $0, $2\n\t" \
-    "pextlh   $2, $0, $2\n\t" \
-    "sq       $2, 0($9)\n\t" \
-    "lb       $2, 4096(%2)\n\t" \
-    "sb       $2, 12($9)\n\t" \
-    "addiu    $9, $9, 32\n\t" \
-    "addiu    %0, %0, 1\n\t" \
-    "add      $10, $10, $7\n\t" \
-    "lw       $2, 4096(%2)\n\t" \
-    "lw       $3, 4100(%2)\n\t" \
-    "add      $2, $2, $3\n\t" \
-    "bgez     $2, 2f\n\t" \
-    "nop\n\t" \
-    "move     $2, $0\n" \
-    "2:\n\t" \
-    "sw       $2, 4096(%2)\n\t" \
-    "addiu    $8, $8, -1\n\t" \
-    "bne      $8, $0, 1b\n\t" \
-    "nop\n\t" \
-    "b        4f\n\t" \
-    "nop\n" \
-    "3:\n\t" \
-    "lqc2     $vf31, 0(%1)\n\t" \
-    "dsll     $2, $10, 2\n\t" \
-    "andi     $2, $2, 0x3ffc\n\t" \
-    "addiu    $3, $2, 4096\n\t" \
-    "andi     $3, $3, 0x3ffc\n\t" \
-    "add      $2, $2, " sin_reg "\n\t" \
-    "add      $3, $3, " sin_reg "\n\t" \
-    "lw       $2, 0($2)\n\t" \
-    "lw       $3, 0($3)\n\t" \
-    "ppacw    $3, $3, $2\n\t" \
-    "qmtc2    $3, $vf30\n\t" \
-    "vmul.xz  $vf31, $vf30, $vf31\n\t" \
-    "vmulw.xz $vf31, $vf31, $vf31w\n\t" \
-    "lq       $2, 4352(%2)\n\t" \
-    "sq       $2, 0($9)\n\t" \
-    "addiu    $9, $9, 16\n\t" \
-    "vmulax.xyzw ACC, $vf16, $vf31x\n\t" \
-    "vmadday.xyzw ACC, $vf17, $vf31y\n\t" \
-    "vmaddaz.xyzw ACC, $vf18, $vf31z\n\t" \
-    "vmaddw.xyzw $vf31, $vf19, $vf0w\n\t" \
-    "vdiv     Q, $vf0w, $vf31w\n\t" \
-    "vwaitq\n\t" \
-    "vmulq.xyz $vf31, $vf31, Q\n\t" \
-    "vftoi4.xyz $vf31, $vf31\n\t" \
-    "sqc2     $vf31, 16($9)\n\t" \
-    "sw       $0, 28($9)\n\t" \
-    "lw       $2, 24(%1)\n\t" \
-    "pextlb   $2, $0, $2\n\t" \
-    "pextlh   $2, $0, $2\n\t" \
-    "sq       $2, 0($9)\n\t" \
-    "lb       $2, 4096(%2)\n\t" \
-    "sb       $2, 12($9)\n\t" \
-    "addiu    $9, $9, 32\n\t" \
-    "addiu    %0, %0, 1\n" \
-    "4:\n\t" \
-    "sw       $9, 4164(%2)\n\t" \
-    ".set reorder"
-
-#define DRAW_ARC_VERTICES(arc_ptr, buf_ptr, sin_tbl, vcount) \
-    __asm__ volatile( \
-        DRAW_ARC_VERTICES_BODY("%3") \
-        : "+r"(vcount) \
-        : "r"(arc_ptr), "r"(buf_ptr), "r"(sin_tbl) \
-        : "$2", "$3", "$7", "$8", "$9", "$10", "memory")
-
-#define DRAW_ARC_VERTICES_A0(arc_ptr, buf_ptr, vcount) \
-    __asm__ volatile( \
-        DRAW_ARC_VERTICES_BODY("$4") \
-        : "+r"(vcount) \
-        : "r"(arc_ptr), "r"(buf_ptr) \
-        : "$2", "$3", "$7", "$8", "$9", "$10", "memory")
-
 /* Finalize the GIF packet and submit its DMA chain. Full buffers alternate between scratch pages. */
 #define FLUSH_ARCS(swap_buffers) { \
     p = buf->last.p; \
@@ -202,7 +66,7 @@ extern u32 func_002DA610(s32, s32);
     diff = (diff / 16) + 0x70000000; \
     *(u32 *)p = diff; \
     d2_wait(); \
-    D2_KICK(p); \
+    OVL_GIF_DMA_KICK(p); \
     if (swap_buffers) { \
         diff = buf->diff; \
         buf->total_vertices += vertex_count; \
@@ -222,13 +86,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     Arc *arc;
     u8 *p;
     s32 diff;
-    __asm__ volatile("lqc2     $vf16, 0(%0)\n"
-                     "lqc2     $vf17, 16(%0)\n"
-                     "lqc2     $vf18, 32(%0)\n"
-                     "lqc2     $vf19, 48(%0)"
-                     :
-                     : "r"(matrix)
-                     : "memory");
+    OVL_LOAD_ROWS4(16, 17, 18, 19, matrix);
     *(u_long64 *)buf->data = 0x70000002;
     *(u_long64 *)(buf->data + 8) = 0;
     *(u_long64 *)(buf->data + 16) = 0x1000000000008001UL;
@@ -244,11 +102,7 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
     ((u_long64 *)p)[1] = 0x41;
     ((u_long64 *)p)[2] = 0x2025400000000001UL;
     ((u_long64 *)p)[3] = 0x41;
-    __asm__ volatile("sq       $0, 0x1020(%0)\n"
-                     "sq       $0, 0x1030(%0)"
-                     :
-                     : "r"(buf)
-                     : "memory");
+    OVL_ZERO_2(buf, 0x1020, 0x1030);
     buf->cur.p = buf->start.p = buf->data + 16;
     arc = list->arcs;
     vertex_count = 0;
@@ -284,16 +138,11 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
         }
 #ifdef ARC_MARKERS
         /* The empty retail timing marker preserves the sine table in $a0. */
-        __asm__ volatile(".set noreorder\n\t"
-                         "lui      $4, %%hi(eff_sin_t)\n\t"
-                         "addiu    $4, $4, %%lo(eff_sin_t)\n\t"
-                         "nop\n\t"
-                         ".set reorder"
-                         : : : "$4");
+        OVL_ADDRESS_A0(eff_sin_t);
         func_002B37A0();
-        DRAW_ARC_VERTICES_A0(arc, buf, vertex_count);
+        OVL_PUT_ARC_SINE_A0(arc, buf, eff_sin_t, vertex_count);
 #else
-        DRAW_ARC_VERTICES(arc, buf, eff_sin_t, vertex_count);
+        OVL_PUT_ARC(arc, buf, eff_sin_t, vertex_count);
 #endif
 #ifdef ARC_MARKERS
         {

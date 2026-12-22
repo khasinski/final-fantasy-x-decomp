@@ -1869,4 +1869,1242 @@ static inline void ovl_set_128(void *a, void *b, void *i)
 #define OVL_NO_DELAY_SLOT() ((void)0)
 #endif
 
+/* ---- effect meshes, points and arcs of 09044, the point fan and the model trace ----
+ *   OVL_SCALE_MATRIX(m, s)                 m = scale by the float s in all three directions
+ *   OVL_ZERO_2(p, off, off2)               clears the quadwords at p + off and p + off2
+ *   OVL_LOAD_ROWS4_2(r0, r1, r2, r3, off, s0, s1, s2, s3, off2, p, m, m2)
+ *                                          loads the matrices m = p + off and m2 = p + off2
+ *   OVL_REPEAT_2(p, off, off2)            copies the first two quadwords of p to p + off and p + off2
+ *   OVL_GIF_DMA_KICK(tag)                  starts the GIF DMA chain at the scratchpad address tag. Needs ffx/dma_channel.h.
+ *   OVL_GIF_DMA_KICK_AT(tag, scratchpad)   the same, scratchpad is the DMA address bit 0x80000000
+ *   OVL_LOAD_MATRICES(world, projection, point)
+ *                                          $vf12.. = world, $vf16.. = projection, $vf21 = point
+ *   OVL_LOAD_MATRICES_LIMITS(world, projection, point, limits)
+ *                                          and $vf20 = limits, which lies 0x1200 bytes behind projection
+ *   OVL_LOAD_2_OFF(r0, off0, r1, off1, p)  loads p + off0 and p + off1
+ *   OVL_CORNER_DISTANCES_YZ(tri, buf)      buf->d0, d1, d2 = distance of the corners tri->v0, v1, v2 from the point $vf21 in the yz plane
+ *   OVL_PUT_FADED_TRIANGLE(pkt, tri, buf)  writes the GIF tag, state and three projected corners of tri at buf->pkt_cur, which
+ *                                          becomes buf->last_giftag; pkt = behind the tag
+ *   OVL_PUT_ORBIT_POINT(pkt, pt, buf, sine)
+ *                                          the same for one point that circles around pt->v20
+ *   OVL_TRANSFORM_MESH(m, mesh, src, dst)  dst[i] = m * src[i] for the mesh->vtx_cnt points of the mesh
+ *   OVL_FADE_BY_HEIGHT(mesh, part, state)  transforms the points of the mesh and writes their fade: 1 below state->center, less
+ *                                          above it, and the fog with its peak at the centre
+ *   OVL_SPLIT_TRIANGLE_6(p0, p1, p2, face, dst, tex0)
+ *                                          transforms a triangle and writes the six around its centre (128 bytes each)
+ *   OVL_PUT_ARC(arc, buf, sine, count)     writes an arc at buf->cur as a line strip, or as a point if it has no segments
+ *   OVL_PUT_ARC_SINE_A0(arc, buf, sine, count)
+ *                                          the PS2 code expects the sine table in $a0: OVL_ADDRESS_A0(sine)
+ *   OVL_FAN_SETUP(view, proj, p)           scales the spokes of a fan of eight triangles
+ *   OVL_FAN_PROJECT(p)                     projects its centre p->position; bit 0x80 of OVL_GET_STATUS = not on the screen
+ *   OVL_PUT_FAN(p, fan, depth)             writes the colour, the centre and the eight corners; depth = the projected centre
+ *   OVL_CLEAR(v), OVL_AND(v, mask)         v = 0 and v &= mask as instructions of their own
+ *   OVL_LOAD_RAY(direction, origin, m)     the ray for OVL_TRACE_TRIANGLE, m takes it from the mesh to the world
+ *   OVL_TRACE_TRIANGLE(v0, v1, v2, trace, out)
+ *                                          if the ray meets the triangle nearer (trace->select_minimum) or farther than before:
+ *                                          trace->selected_parameter = place on the ray, trace->hit = 1, out = point in the world */
+#if VU0_ASM
+#define OVL_SCALE_MATRIX(m, s) \
+    __asm__ volatile( \
+        "lui      $2, 0x3f80\n" \
+        "sq       $0, 0x00(%0)\n" \
+        "sq       $0, 0x10(%0)\n" \
+        "sq       $0, 0x20(%0)\n" \
+        "sq       $0, 0x30(%0)\n" \
+        "sw       %1, 0x00(%0)\n" \
+        "sw       %1, 0x14(%0)\n" \
+        "sw       %1, 0x28(%0)\n" \
+        "sw       $2, 0x3c(%0)" \
+        : \
+        : "r"(m), "r"(s) \
+        : "$2", "memory")
+#define OVL_ZERO_2(p, off, off2) \
+    __asm__ volatile("sq $0, " #off "(%0)\n\tsq $0, " #off2 "(%0)" : : "r"(p) : "memory")
+#define OVL_LOAD_ROWS4_2(r0, r1, r2, r3, off, s0, s1, s2, s3, off2, p, m, m2) \
+    __asm__ volatile( \
+        "lqc2 $vf" #r0 ", " #off "(%0)\n\tlqc2 $vf" #r1 ", " #off "+16(%0)\n\tlqc2 $vf" #r2 ", " #off "+32(%0)\n\t" \
+        "lqc2 $vf" #r3 ", " #off "+48(%0)\n\tlqc2 $vf" #s0 ", " #off2 "(%0)\n\tlqc2 $vf" #s1 ", " #off2 "+16(%0)\n\t" \
+        "lqc2 $vf" #s2 ", " #off2 "+32(%0)\n\tlqc2 $vf" #s3 ", " #off2 "+48(%0)" \
+        : : "r"(p) : "memory")
+#define OVL_REPEAT_2(p, off, off2) \
+    __asm__ volatile("lq $2, 0(%0)\n\tsq $2, " #off "(%0)\n\tlq $2, 0x10(%0)\n\tsq $2, " #off2 "(%0)" : : "r"(p) : "$2", "memory")
+#define OVL_GIF_DMA_KICK(tag) \
+    __asm__ volatile( \
+        "lui    $5, 0x8000\n\t" \
+        "subu   $5, %0, $5\n\t" \
+        "lui    $2, 0x1000\n\t" \
+        "ori    $2, $2, 0x8000\n\t" \
+        "li     $3, 4\n\t" \
+        "li     $4, 0x105\n\t" \
+        "sw     $0, 0x2020($2)\n\t" \
+        "sw     $5, 0x2030($2)\n\t" \
+        "sw     $4, 0x2000($2)" \
+        : \
+        : "r"(tag) \
+        : "$2", "$3", "$4", "$5")
+#define OVL_GIF_DMA_KICK_AT(tag, scratchpad) \
+    __asm__ volatile( \
+        "subu   $5, %0, %1\n\t" \
+        "lui    $2, 0x1000\n\t" \
+        "ori    $2, $2, 0x8000\n\t" \
+        "li     $3, 4\n\t" \
+        "li     $4, 0x105\n\t" \
+        "sw     $0, 0x2020($2)\n\t" \
+        "sw     $5, 0x2030($2)\n\t" \
+        "sw     $4, 0x2000($2)" \
+        : \
+        : "r"(tag), "r"(scratchpad) \
+        : "$2", "$3", "$4", "$5")
+#define OVL_LOAD_MATRICES_LIMITS(world, projection, point, limits) \
+    __asm__ volatile( \
+        "lqc2     $vf12, 0x00(%0)\n" \
+        "lqc2     $vf13, 0x10(%0)\n" \
+        "lqc2     $vf14, 0x20(%0)\n" \
+        "lqc2     $vf15, 0x30(%0)\n" \
+        "lqc2     $vf16, 0x00(%1)\n" \
+        "lqc2     $vf17, 0x10(%1)\n" \
+        "lqc2     $vf18, 0x20(%1)\n" \
+        "lqc2     $vf19, 0x30(%1)\n" \
+        "lqc2     $vf20, 0x1200(%1)\n" \
+        "lqc2     $vf21, 0x00(%2)" \
+        : \
+        : "r"(world), "r"(projection), "r"(point) \
+        : "memory")
+#define OVL_LOAD_MATRICES(world, projection, point) \
+    __asm__ volatile( \
+        "lqc2     $vf12, 0x00(%0)\n\t" \
+        "lqc2     $vf13, 0x10(%0)\n\t" \
+        "lqc2     $vf14, 0x20(%0)\n\t" \
+        "lqc2     $vf15, 0x30(%0)\n\t" \
+        "lqc2     $vf16, 0x00(%1)\n\t" \
+        "lqc2     $vf17, 0x10(%1)\n\t" \
+        "lqc2     $vf18, 0x20(%1)\n\t" \
+        "lqc2     $vf19, 0x30(%1)\n\t" \
+        "lqc2     $vf21, 0x00(%2)" \
+        : \
+        : "r"(world), "r"(projection), "r"(point) \
+        : "memory")
+#define OVL_CORNER_DISTANCES_YZ(tri, buf) \
+    __asm__ volatile( \
+        "move     $4, $0\n" \
+        "lqc2     $vf24, 0x40(%0)\n" \
+        "vsub.xyz $vf24xyz, $vf24xyz, $vf21xyz\n" \
+        "vmul.xyz $vf24xyz, $vf24xyz, $vf24xyz\n" \
+        "vaddy.z  $vf24z, $vf24z, $vf24y\n" \
+        "vsqrt    Q, $vf24z\n" \
+        "vwaitq\n" \
+        "vaddq.x  $vf24x, $vf0x, Q\n" \
+        "sqc2     $vf24, 0x1280(%1)\n" \
+        "lqc2     $vf25, 0x50(%0)\n" \
+        "vsub.xyz $vf25xyz, $vf25xyz, $vf21xyz\n" \
+        "vmul.xyz $vf25xyz, $vf25xyz, $vf25xyz\n" \
+        "vaddy.z  $vf25z, $vf25z, $vf25y\n" \
+        "vsqrt    Q, $vf25z\n" \
+        "vwaitq\n" \
+        "vaddq.x  $vf25x, $vf0x, Q\n" \
+        "sqc2     $vf25, 0x1290(%1)\n" \
+        "lqc2     $vf26, 0x60(%0)\n" \
+        "vsub.xyz $vf26xyz, $vf26xyz, $vf21xyz\n" \
+        "vmul.xyz $vf26xyz, $vf26xyz, $vf26xyz\n" \
+        "vaddy.z  $vf26z, $vf26z, $vf26y\n" \
+        "vsqrt    Q, $vf26z\n" \
+        "vwaitq\n" \
+        "vaddq.x  $vf26x, $vf0x, Q\n" \
+        "sqc2     $vf26, 0x12A0(%1)" \
+        : \
+        : "r"(tri), "r"(buf) \
+        : "$4", "memory")
+#define OVL_PUT_FADED_TRIANGLE(pkt, tri, buf) \
+    __asm__ volatile( \
+        "lw       %0, 0x1044(%2)\n" \
+        "sw       %0, 0x1048(%2)\n" \
+        "lq       $2, 0x1100(%2)\n" \
+        "sq       $2, 0(%0)\n" \
+        "addiu    %0, %0, 0x10\n" \
+        "lqc2     $vf24, 0x40(%1)\n" \
+        "lqc2     $vf25, 0x50(%1)\n" \
+        "lqc2     $vf26, 0x60(%1)\n" \
+        "vmulax.xyzw ACC, $vf16, $vf24x\n" \
+        "vmadday.xyzw ACC, $vf17, $vf24y\n" \
+        "vmaddaz.xyzw ACC, $vf18, $vf24z\n" \
+        "vmaddw.xyzw $vf24, $vf19, $vf0w\n" \
+        "vdiv     Q, $vf0w, $vf24w\n" \
+        "vwaitq\n" \
+        "vmulq.xyz $vf24xyz, $vf24xyz, Q\n" \
+        "vmulq.w  $vf24w, $vf0w, Q\n" \
+        "vmulax.xyzw ACC, $vf16, $vf25x\n" \
+        "vmadday.xyzw ACC, $vf17, $vf25y\n" \
+        "vmaddaz.xyzw ACC, $vf18, $vf25z\n" \
+        "vmaddw.xyzw $vf25, $vf19, $vf0w\n" \
+        "vdiv     Q, $vf0w, $vf25w\n" \
+        "vwaitq\n" \
+        "vmulq.xyz $vf25xyz, $vf25xyz, Q\n" \
+        "vmulq.w  $vf25w, $vf0w, Q\n" \
+        "vmulax.xyzw ACC, $vf16, $vf26x\n" \
+        "vmadday.xyzw ACC, $vf17, $vf26y\n" \
+        "vmaddaz.xyzw ACC, $vf18, $vf26z\n" \
+        "vmaddw.xyzw $vf26, $vf19, $vf0w\n" \
+        "vdiv     Q, $vf0w, $vf26w\n" \
+        "vwaitq\n" \
+        "vmulq.xyz $vf26xyz, $vf26xyz, Q\n" \
+        "vmulq.w  $vf26w, $vf0w, Q\n" \
+        "vftoi4.xyz $vf24xyz, $vf24xyz\n" \
+        "vftoi4.xyz $vf25xyz, $vf25xyz\n" \
+        "vftoi4.xyz $vf26xyz, $vf26xyz\n" \
+        "sqc2     $vf24, 0x40(%0)\n" \
+        "sqc2     $vf25, 0x70(%0)\n" \
+        "sqc2     $vf26, 0xA0(%0)\n" \
+        "sw       $0, 0x4C(%0)\n" \
+        "sw       $0, 0x7C(%0)\n" \
+        "sw       $0, 0xAC(%0)\n" \
+        "lqc2     $vf28, 0x10(%1)\n" \
+        "lqc2     $vf29, 0x20(%1)\n" \
+        "lqc2     $vf30, 0x30(%1)\n" \
+        "vmulw.xyz $vf28xyz, $vf28xyz, $vf24w\n" \
+        "vmulw.xyz $vf29xyz, $vf29xyz, $vf25w\n" \
+        "vmulw.xyz $vf30xyz, $vf30xyz, $vf26w\n" \
+        "sqc2     $vf28, 0x20(%0)\n" \
+        "sqc2     $vf29, 0x50(%0)\n" \
+        "sqc2     $vf30, 0x80(%0)\n" \
+        "ld       $2, 0(%1)\n" \
+        "sd       $2, 0(%0)\n" \
+        "li       $2, 6\n" \
+        "sd       $2, 8(%0)\n" \
+        "lq       $3, 0x1120(%2)\n" \
+        "sq       $3, 0x10(%0)\n" \
+        "lui      $2, 0x8080\n" \
+        "ori      $2, $2, 0x8080\n" \
+        "pextlb   $2, $0, $2\n" \
+        "pextlh   $2, $0, $2\n" \
+        "sq       $2, 0x30(%0)\n" \
+        "sq       $2, 0x60(%0)\n" \
+        "sq       $2, 0x90(%0)\n" \
+        "lb       $2, 0x1C(%1)\n" \
+        "lb       $3, 0x2C(%1)\n" \
+        "lb       $4, 0x3C(%1)\n" \
+        "sb       $2, 0x3C(%0)\n" \
+        "sb       $3, 0x6C(%0)\n" \
+        "sb       $4, 0x9C(%0)" \
+        : "=&r"(pkt) \
+        : "r"(tri), "r"(buf) \
+        : "$2", "$3", "$4", "memory")
+#define OVL_PUT_ORBIT_POINT(pkt, pt, buf, sine) \
+    __asm__ volatile( \
+        "lw       %0, 0x1044(%2)\n\t" \
+        "sw       %0, 0x1048(%2)\n\t" \
+        "lh       $10, 0x1c(%1)\n\t" \
+        "lq       $2, 0x1100(%2)\n\t" \
+        "sq       $2, 0(%0)\n\t" \
+        "addiu    %0, %0, 0x10\n\t" \
+        "dsll     $2, $10, 2\n\t" \
+        "andi     $2, $2, 0x3ffc\n\t" \
+        "addiu    $3, $2, 0x1000\n\t" \
+        "andi     $3, $3, 0x3ffc\n\t" \
+        "add      $2, $2, %3\n\t" \
+        "add      $3, $3, %3\n\t" \
+        "lw       $2, 0($2)\n\t" \
+        "lw       $3, 0($3)\n\t" \
+        "ppacw    $3, $3, $2\n\t" \
+        "dsll32   $3, $3, 0\n\t" \
+        "qmtc2    $3, $vf30\n\t" \
+        "lw       $3, 0x8(%1)\n\t" \
+        "qmtc2    $3, $vf31\n\t" \
+        "lw       $3, 0x10(%1)\n\t" \
+        "qmtc2    $3, $vf28\n\t" \
+        "vmulx.yz $vf31yz, $vf30yz, $vf31x\n\t" \
+        "vmove.x  $vf31x, $vf28x\n\t" \
+        "lqc2     $vf29, 0x20(%1)\n\t" \
+        "vadd.xyz $vf31xyz, $vf31xyz, $vf29xyz\n\t" \
+        "vmulax.xyzw ACC, $vf16, $vf31x\n\t" \
+        "vmadday.xyzw ACC, $vf17, $vf31y\n\t" \
+        "vmaddaz.xyzw ACC, $vf18, $vf31z\n\t" \
+        "vmaddw.xyzw $vf31, $vf19, $vf0w\n\t" \
+        "vdiv     Q, $vf0w, $vf31w\n\t" \
+        "vwaitq\n\t" \
+        "vmulq.xyz $vf31xyz, $vf31xyz, Q\n\t" \
+        "vftoi4.xyz $vf31xyz, $vf31xyz\n\t" \
+        "sqc2     $vf31, 0x10(%0)\n\t" \
+        "sw       $0, 0x1c(%0)\n\t" \
+        "lui      $2, 0x8080\n\t" \
+        "ori      $2, $2, 0x8080\n\t" \
+        "pextlb   $2, $0, $2\n\t" \
+        "pextlh   $2, $0, $2\n\t" \
+        "sq       $2, 0(%0)\n\t" \
+        "lb       $2, 0x2(%1)\n\t" \
+        "sb       $2, 0xc(%0)" \
+        : "=&r"(pkt) \
+        : "r"(pt), "r"(buf), "r"(sine) \
+        : "$2", "$3", "$10", "memory")
+#define OVL_TRANSFORM_MESH(m, mesh, src, dst) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
+        "vmove.xyzw $vf28, $vf0\n\t" \
+        "lui      $9, 0xffff\n\t" \
+        "dsrl32   $9, $9, 0\n\t" \
+        "lqc2     $vf24, 0x0(%0)\n\t" \
+        "lqc2     $vf25, 0x10(%0)\n\t" \
+        "lqc2     $vf26, 0x20(%0)\n\t" \
+        "lqc2     $vf27, 0x30(%0)\n\t" \
+        "lhu      $10, 0x12(%1)\n\t" \
+        "daddu    $8, %2, $0\n\t" \
+        "daddu    $7, %3, $0\n" \
+        "1:\n\t" \
+        "lqc2     $vf28, 0x0($8)\n\t" \
+        "vmulax.xyzw ACC, $vf24, $vf28x\n\t" \
+        "vmadday.xyzw ACC, $vf25, $vf28y\n\t" \
+        "vmaddaz.xyzw ACC, $vf26, $vf28z\n\t" \
+        "vmaddw.xyzw $vf31, $vf27, $vf0w\n\t" \
+        "addiu    $10, $10, -1\n\t" \
+        "addiu    $8, $8, 0x10\n\t" \
+        "sqc2     $vf31, 0x0($7)\n\t" \
+        "bgtz     $10, 1b\n\t" \
+        "addiu    $7, $7, 0x10\n\t" \
+        ".set reorder" \
+        : \
+        : "r"(m), "r"(mesh), "r"(src), "r"(dst) \
+        : "$7", "$8", "$9", "$10", "memory")
+#define OVL_FADE_BY_HEIGHT(mesh, part, state) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
+        "lui      $13, 0x7000\n\t" \
+        "ori      $13, $13, 0x3f00\n\t" \
+        "lw       $11, 0x400(%2)\n\t" \
+        "lw       $12, 0x404(%2)\n\t" \
+        "vmove.xyzw $vf28, $vf0\n\t" \
+        "lui      $9, 0xffff\n\t" \
+        "dsrl32   $9, $9, 0\n\t" \
+        "lw       $2, 0x2c(%1)\n\t" \
+        "lqc2     $vf24, 0x0($2)\n\t" \
+        "lqc2     $vf25, 0x10($2)\n\t" \
+        "lqc2     $vf26, 0x20($2)\n\t" \
+        "lqc2     $vf27, 0x30($2)\n\t" \
+        "lhu      $10, 0x12(%0)\n\t" \
+        "lwu      $8, 0x38(%1)\n\t" \
+        "lwu      $7, 0x394(%2)\n\t" \
+        "lwc1     $f12, 0x414(%2)\n\t" \
+        "lwc1     $f13, 0x420(%2)\n\t" \
+        "lwc1     $f14, 0x428(%2)\n\t" \
+        "mtc1     $0, $f0\n\t" \
+        "lui      $2, 0x3f80\n\t" \
+        "mtc1     $2, $f1\n\t" \
+        "lui      $2, 0x4380\n\t" \
+        "mtc1     $2, $f2\n\t" \
+        "lw       $2, 0x20(%1)\n\t" \
+        "sw       $2, 0x44(%1)\n\t" \
+        "blez     $10, 9f\n\t" \
+        "nop\n" \
+        "0:\n\t" \
+        "lqc2     $vf28, 0x0($8)\n\t" \
+        "vmulax.xyzw ACC, $vf24, $vf28x\n\t" \
+        "vmadday.xyzw ACC, $vf25, $vf28y\n\t" \
+        "vmaddaz.xyzw ACC, $vf26, $vf28z\n\t" \
+        "vmaddw.xyzw $vf31, $vf27, $vf0w\n\t" \
+        "qmfc2    $2, $vf31\n\t" \
+        "dsra32   $2, $2, 0\n\t" \
+        "mtc1     $2, $f15\n\t" \
+        "c.le.s   $f15, $f12\n\t" \
+        "bc1f     2f\n\t" \
+        "nop\n\t" \
+        "sub.s    $f15, $f15, $f12\n\t" \
+        "mul.s    $f15, $f15, $f13\n\t" \
+        "add.s    $f15, $f1, $f15\n\t" \
+        "c.le.s   $f15, $f0\n\t" \
+        "bc1f     1f\n\t" \
+        "nop\n\t" \
+        "mtc1     $0, $f15\n" \
+        "1:\n\t" \
+        "mul.s    $f16, $f15, $f2\n\t" \
+        "b        4f\n\t" \
+        "nop\n" \
+        "2:\n\t" \
+        "sub.s    $f15, $f12, $f15\n\t" \
+        "mul.s    $f15, $f15, $f13\n\t" \
+        "add.s    $f15, $f1, $f15\n\t" \
+        "c.le.s   $f15, $f0\n\t" \
+        "bc1f     3f\n\t" \
+        "nop\n\t" \
+        "mtc1     $0, $f15\n" \
+        "3:\n\t" \
+        "mul.s    $f16, $f15, $f2\n\t" \
+        "add.s    $f15, $f0, $f1\n" \
+        "4:\n\t" \
+        "swc1     $f15, 0x0($11)\n\t" \
+        "swc1     $f16, 0x4($11)\n\t" \
+        "addi     $10, $10, -1\n\t" \
+        "addiu    $8, $8, 0x10\n\t" \
+        "addiu    $11, $11, 0x10\n\t" \
+        "bgtz     $10, 0b\n\t" \
+        "nop\n" \
+        "9:\n\t" \
+        ".set reorder" \
+        : \
+        : "r"(mesh), "r"(part), "r"(state) \
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", \
+          "$f0", "$f1", "$f2", "$f12", "$f13", "$f14", "$f15", "$f16", "memory")
+#define OVL_LOAD_2_OFF(r0, off0, r1, off1, p) \
+    __asm__ volatile("lqc2 $vf" #r0 ", " #off0 "(%0)\n\tlqc2 $vf" #r1 ", " #off1 "(%0)" : : "r"(p) : "memory")
+#define OVL_SPLIT_TRIANGLE_6(p0, p1, p2, face, dst, tex0) \
+    __asm__ volatile( \
+        "lqc2     $vf16, 0(%1)\n" \
+        "lqc2     $vf17, 0(%2)\n" \
+        "lqc2     $vf18, 0(%0)\n" \
+        "vmulax.xyzw ACC, $vf8, $vf16x\n" \
+        "vmadday.xyzw ACC, $vf9, $vf16y\n" \
+        "vmaddaz.xyzw ACC, $vf10, $vf16z\n" \
+        "vmaddw.xyzw $vf16, $vf11, $vf0w\n" \
+        "vmulax.xyzw ACC, $vf8, $vf17x\n" \
+        "vmadday.xyzw ACC, $vf9, $vf17y\n" \
+        "vmaddaz.xyzw ACC, $vf10, $vf17z\n" \
+        "vmaddw.xyzw $vf17, $vf11, $vf0w\n" \
+        "vmulax.xyzw ACC, $vf8, $vf18x\n" \
+        "vmadday.xyzw ACC, $vf9, $vf18y\n" \
+        "vmaddaz.xyzw ACC, $vf10, $vf18z\n" \
+        "vmaddw.xyzw $vf18, $vf11, $vf0w\n" \
+        "lui      $2, 0x3f00\n" \
+        "qmtc2    $2, $vf14\n" \
+        "lui      $2, 0x3eaa\n" \
+        "ori      $2, $2, 0xaaab\n" \
+        "qmtc2    $2, $vf15\n" \
+        "vadd.xyz $vf19xyz, $vf16xyz, $vf17xyz\n" \
+        "vadd.xyz $vf19xyz, $vf19xyz, $vf18xyz\n" \
+        "vmulx.xyz $vf19xyz, $vf19xyz, $vf15x\n" \
+        "vadd.xyz $vf20xyz, $vf16xyz, $vf17xyz\n" \
+        "vmulx.xyz $vf20xyz, $vf20xyz, $vf14x\n" \
+        "vadd.xyz $vf21xyz, $vf17xyz, $vf18xyz\n" \
+        "vmulx.xyz $vf21xyz, $vf21xyz, $vf14x\n" \
+        "vadd.xyz $vf22xyz, $vf18xyz, $vf16xyz\n" \
+        "vmulx.xyz $vf22xyz, $vf22xyz, $vf14x\n" \
+        "lw       $2, 8(%3)\n" \
+        "lw       $3, 12(%3)\n" \
+        "lw       $4, 16(%3)\n" \
+        "pextlh   $2, $0, $2\n" \
+        "pextlh   $3, $0, $3\n" \
+        "pextlh   $4, $0, $4\n" \
+        "psllw    $2, $2, 0x10\n" \
+        "psllw    $3, $3, 0x10\n" \
+        "psllw    $4, $4, 0x10\n" \
+        "psraw    $2, $2, 0x10\n" \
+        "psraw    $3, $3, 0x10\n" \
+        "psraw    $4, $4, 0x10\n" \
+        "li       %0, 0x1000\n" \
+        "pcpyld   $2, %0, $2\n" \
+        "pcpyld   $3, %0, $3\n" \
+        "pcpyld   $4, %0, $4\n" \
+        "qmtc2    $2, $vf24\n" \
+        "qmtc2    $3, $vf25\n" \
+        "qmtc2    $4, $vf26\n" \
+        "vitof12.xyz $vf24xyz, $vf24xyz\n" \
+        "vitof12.xyz $vf25xyz, $vf25xyz\n" \
+        "vitof12.xyz $vf26xyz, $vf26xyz\n" \
+        "vmove.zw $vf27zw, $vf24zw\n" \
+        "vmove.zw $vf28zw, $vf24zw\n" \
+        "vmove.zw $vf29zw, $vf24zw\n" \
+        "vmove.zw $vf30zw, $vf24zw\n" \
+        "vadd.xy  $vf27xy, $vf24xy, $vf25xy\n" \
+        "vadd.xy  $vf27xy, $vf27xy, $vf26xy\n" \
+        "vmulx.xy $vf27xy, $vf27xy, $vf15x\n" \
+        "vadd.xy  $vf28xy, $vf24xy, $vf25xy\n" \
+        "vmulx.xy $vf28xy, $vf28xy, $vf14x\n" \
+        "vadd.xy  $vf29xy, $vf25xy, $vf26xy\n" \
+        "vmulx.xy $vf29xy, $vf29xy, $vf14x\n" \
+        "vadd.xy  $vf30xy, $vf26xy, $vf24xy\n" \
+        "vmulx.xy $vf30xy, $vf30xy, $vf14x\n" \
+        "ld       $3, 0(%5)\n" \
+        "move     $2, %4\n" \
+        "sqc2     $vf19, 0x40($2)\n" \
+        "sqc2     $vf16, 0x50($2)\n" \
+        "sqc2     $vf20, 0x60($2)\n" \
+        "sqc2     $vf27, 0x10($2)\n" \
+        "sqc2     $vf24, 0x20($2)\n" \
+        "sqc2     $vf28, 0x30($2)\n" \
+        "vadd.xyz $vf31xyz, $vf19xyz, $vf16xyz\n" \
+        "vadd.xyz $vf31xyz, $vf31xyz, $vf20xyz\n" \
+        "vmulx.xyz $vf31xyz, $vf31xyz, $vf15x\n" \
+        "sqc2     $vf31, 0x70($2)\n" \
+        "sd       $3, 0($2)\n" \
+        "sw       $0, 8($2)\n" \
+        "addiu    $2, $2, 0x80\n" \
+        "sqc2     $vf19, 0x40($2)\n" \
+        "sqc2     $vf20, 0x50($2)\n" \
+        "sqc2     $vf17, 0x60($2)\n" \
+        "sqc2     $vf27, 0x10($2)\n" \
+        "sqc2     $vf28, 0x20($2)\n" \
+        "sqc2     $vf25, 0x30($2)\n" \
+        "vadd.xyz $vf31xyz, $vf19xyz, $vf20xyz\n" \
+        "vadd.xyz $vf31xyz, $vf31xyz, $vf17xyz\n" \
+        "vmulx.xyz $vf31xyz, $vf31xyz, $vf15x\n" \
+        "sqc2     $vf31, 0x70($2)\n" \
+        "sd       $3, 0($2)\n" \
+        "sw       $0, 8($2)\n" \
+        "addiu    $2, $2, 0x80\n" \
+        "sqc2     $vf19, 0x40($2)\n" \
+        "sqc2     $vf17, 0x50($2)\n" \
+        "sqc2     $vf21, 0x60($2)\n" \
+        "sqc2     $vf27, 0x10($2)\n" \
+        "sqc2     $vf25, 0x20($2)\n" \
+        "sqc2     $vf29, 0x30($2)\n" \
+        "vadd.xyz $vf31xyz, $vf19xyz, $vf17xyz\n" \
+        "vadd.xyz $vf31xyz, $vf31xyz, $vf21xyz\n" \
+        "vmulx.xyz $vf31xyz, $vf31xyz, $vf15x\n" \
+        "sqc2     $vf31, 0x70($2)\n" \
+        "sd       $3, 0($2)\n" \
+        "sw       $0, 8($2)\n" \
+        "addiu    $2, $2, 0x80\n" \
+        "sqc2     $vf19, 0x40($2)\n" \
+        "sqc2     $vf21, 0x50($2)\n" \
+        "sqc2     $vf18, 0x60($2)\n" \
+        "sqc2     $vf27, 0x10($2)\n" \
+        "sqc2     $vf29, 0x20($2)\n" \
+        "sqc2     $vf26, 0x30($2)\n" \
+        "vadd.xyz $vf31xyz, $vf19xyz, $vf21xyz\n" \
+        "vadd.xyz $vf31xyz, $vf31xyz, $vf18xyz\n" \
+        "vmulx.xyz $vf31xyz, $vf31xyz, $vf15x\n" \
+        "sqc2     $vf31, 0x70($2)\n" \
+        "sd       $3, 0($2)\n" \
+        "sw       $0, 8($2)\n" \
+        "addiu    $2, $2, 0x80\n" \
+        "sqc2     $vf19, 0x40($2)\n" \
+        "sqc2     $vf18, 0x50($2)\n" \
+        "sqc2     $vf22, 0x60($2)\n" \
+        "sqc2     $vf27, 0x10($2)\n" \
+        "sqc2     $vf26, 0x20($2)\n" \
+        "sqc2     $vf30, 0x30($2)\n" \
+        "vadd.xyz $vf31xyz, $vf19xyz, $vf18xyz\n" \
+        "vadd.xyz $vf31xyz, $vf31xyz, $vf22xyz\n" \
+        "vmulx.xyz $vf31xyz, $vf31xyz, $vf15x\n" \
+        "sqc2     $vf31, 0x70($2)\n" \
+        "sd       $3, 0($2)\n" \
+        "sw       $0, 8($2)\n" \
+        "addiu    $2, $2, 0x80\n" \
+        "sqc2     $vf19, 0x40($2)\n" \
+        "sqc2     $vf22, 0x50($2)\n" \
+        "sqc2     $vf16, 0x60($2)\n" \
+        "sqc2     $vf27, 0x10($2)\n" \
+        "sqc2     $vf30, 0x20($2)\n" \
+        "sqc2     $vf24, 0x30($2)\n" \
+        "vadd.xyz $vf31xyz, $vf19xyz, $vf22xyz\n" \
+        "vadd.xyz $vf31xyz, $vf31xyz, $vf16xyz\n" \
+        "vmulx.xyz $vf31xyz, $vf31xyz, $vf15x\n" \
+        "sqc2     $vf31, 0x70($2)\n" \
+        "sd       $3, 0($2)\n" \
+        "sw       $0, 8($2)" \
+        : "+r"(p2) \
+        : "r"(p0), "r"(p1), "r"(face), "r"(dst), "r"(tex0) \
+        : "$2", "$3", "$4")
+#define OVL_ASM_PUT_ARC(sine) \
+    ".set noreorder\n\t" \
+    "lw       $9, 4164(%2)\n\t" \
+    "sw       $9, 4168(%2)\n\t" \
+    "lw       $8, 4116(%2)\n\t" \
+    "beq      $8, $0, 3f\n\t" \
+    "lh       $10, 16(%1)\n\t" \
+    "lq       $2, 4368(%2)\n\t" \
+    "sq       $2, 0($9)\n\t" \
+    "sb       $8, 0($9)\n\t" \
+    "addiu    $9, $9, 16\n\t" \
+    "lqc2     $vf28, 0(%1)\n\t" \
+    "lw       $7, 4112(%2)\n" \
+    "1:\n\t" \
+    "dsll     $2, $10, 2\n\t" \
+    "andi     $2, $2, 0x3ffc\n\t" \
+    "addiu    $3, $2, 4096\n\t" \
+    "andi     $3, $3, 0x3ffc\n\t" \
+    "add      $2, $2, " sine "\n\t" \
+    "add      $3, $3, " sine "\n\t" \
+    "lw       $2, 0($2)\n\t" \
+    "lw       $3, 0($3)\n\t" \
+    "ppacw    $3, $3, $2\n\t" \
+    "qmtc2    $3, $vf30\n\t" \
+    "vmove.xyzw $vf31, $vf28\n\t" \
+    "vmul.xz  $vf31, $vf30, $vf31\n\t" \
+    "vmulw.xz $vf31, $vf31, $vf31w\n\t" \
+    "vmulax.xyzw ACC, $vf16, $vf31x\n\t" \
+    "vmadday.xyzw ACC, $vf17, $vf31y\n\t" \
+    "vmaddaz.xyzw ACC, $vf18, $vf31z\n\t" \
+    "vmaddw.xyzw $vf31, $vf19, $vf0w\n\t" \
+    "vdiv     Q, $vf0w, $vf31w\n\t" \
+    "vwaitq\n\t" \
+    "vmulq.xyz $vf31, $vf31, Q\n\t" \
+    "vftoi4.xyz $vf31, $vf31\n\t" \
+    "sqc2     $vf31, 16($9)\n\t" \
+    "sw       $0, 28($9)\n\t" \
+    "lw       $2, 24(%1)\n\t" \
+    "pextlb   $2, $0, $2\n\t" \
+    "pextlh   $2, $0, $2\n\t" \
+    "sq       $2, 0($9)\n\t" \
+    "lb       $2, 4096(%2)\n\t" \
+    "sb       $2, 12($9)\n\t" \
+    "addiu    $9, $9, 32\n\t" \
+    "addiu    %0, %0, 1\n\t" \
+    "add      $10, $10, $7\n\t" \
+    "lw       $2, 4096(%2)\n\t" \
+    "lw       $3, 4100(%2)\n\t" \
+    "add      $2, $2, $3\n\t" \
+    "bgez     $2, 2f\n\t" \
+    "nop\n\t" \
+    "move     $2, $0\n" \
+    "2:\n\t" \
+    "sw       $2, 4096(%2)\n\t" \
+    "addiu    $8, $8, -1\n\t" \
+    "bne      $8, $0, 1b\n\t" \
+    "nop\n\t" \
+    "b        4f\n\t" \
+    "nop\n" \
+    "3:\n\t" \
+    "lqc2     $vf31, 0(%1)\n\t" \
+    "dsll     $2, $10, 2\n\t" \
+    "andi     $2, $2, 0x3ffc\n\t" \
+    "addiu    $3, $2, 4096\n\t" \
+    "andi     $3, $3, 0x3ffc\n\t" \
+    "add      $2, $2, " sine "\n\t" \
+    "add      $3, $3, " sine "\n\t" \
+    "lw       $2, 0($2)\n\t" \
+    "lw       $3, 0($3)\n\t" \
+    "ppacw    $3, $3, $2\n\t" \
+    "qmtc2    $3, $vf30\n\t" \
+    "vmul.xz  $vf31, $vf30, $vf31\n\t" \
+    "vmulw.xz $vf31, $vf31, $vf31w\n\t" \
+    "lq       $2, 4352(%2)\n\t" \
+    "sq       $2, 0($9)\n\t" \
+    "addiu    $9, $9, 16\n\t" \
+    "vmulax.xyzw ACC, $vf16, $vf31x\n\t" \
+    "vmadday.xyzw ACC, $vf17, $vf31y\n\t" \
+    "vmaddaz.xyzw ACC, $vf18, $vf31z\n\t" \
+    "vmaddw.xyzw $vf31, $vf19, $vf0w\n\t" \
+    "vdiv     Q, $vf0w, $vf31w\n\t" \
+    "vwaitq\n\t" \
+    "vmulq.xyz $vf31, $vf31, Q\n\t" \
+    "vftoi4.xyz $vf31, $vf31\n\t" \
+    "sqc2     $vf31, 16($9)\n\t" \
+    "sw       $0, 28($9)\n\t" \
+    "lw       $2, 24(%1)\n\t" \
+    "pextlb   $2, $0, $2\n\t" \
+    "pextlh   $2, $0, $2\n\t" \
+    "sq       $2, 0($9)\n\t" \
+    "lb       $2, 4096(%2)\n\t" \
+    "sb       $2, 12($9)\n\t" \
+    "addiu    $9, $9, 32\n\t" \
+    "addiu    %0, %0, 1\n" \
+    "4:\n\t" \
+    "sw       $9, 4164(%2)\n\t" \
+    ".set reorder"
+#define OVL_PUT_ARC(arc, buf, sine, count) \
+    __asm__ volatile( \
+        OVL_ASM_PUT_ARC("%3") \
+        : "+r"(count) \
+        : "r"(arc), "r"(buf), "r"(sine) \
+        : "$2", "$3", "$7", "$8", "$9", "$10", "memory")
+#define OVL_PUT_ARC_SINE_A0(arc, buf, sine, count) \
+    __asm__ volatile( \
+        OVL_ASM_PUT_ARC("$4") \
+        : "+r"(count) \
+        : "r"(arc), "r"(buf) \
+        : "$2", "$3", "$7", "$8", "$9", "$10", "memory")
+#define OVL_ADDRESS_A0(sym) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
+        "lui      $4, %%hi(" #sym ")\n\t" \
+        "addiu    $4, $4, %%lo(" #sym ")\n\t" \
+        "nop\n\t" \
+        ".set reorder" \
+        : : : "$4")
+#define OVL_FAN_SETUP(view, proj, p) \
+    __asm__ volatile( \
+        "lqc2 $vf2, 0(%1)\n\t" \
+        "lqc2 $vf31, 16(%1)\n\t" \
+        "vadd.y $vf2, $vf0, $vf31\n\t" \
+        "lqc2 $vf24, 64(%2)\n\t" \
+        "vdiv Q, $vf0w, $vf24z\n\t" \
+        "lqc2 $vf4, 0(%0)\n\t" \
+        "lqc2 $vf5, 16(%0)\n\t" \
+        "lqc2 $vf6, 32(%0)\n\t" \
+        "lqc2 $vf7, 48(%0)\n\t" \
+        "lqc2 $vf11, 80(%2)\n\t" \
+        "vwaitq\n\t" \
+        "vaddq.x $vf24, $vf0, Q\n\t" \
+        "vdiv Q, $vf0w, $vf24w\n\t" \
+        "vmove.x $vf15, $vf0\n\t" \
+        "vaddw.y $vf15, $vf0, $vf11w\n\t" \
+        "vaddz.x $vf17, $vf0, $vf11z\n\t" \
+        "vmove.y $vf17, $vf0\n\t" \
+        "li $2, 0x3f3504f33f3504f3\n\t" \
+        "qmtc2 $2, $vf16\n\t" \
+        "vaddq.y $vf24, $vf0, Q\n\t" \
+        "vmul.xy $vf16, $vf16, $vf2\n\t" \
+        "lqc2 $vf1, 48(%2)\n\t" \
+        "vmul.xy $vf1, $vf2, $vf1\n\t" \
+        "vmulz.xy $vf18, $vf2, $vf1z\n\t" \
+        "vmulz.xy $vf19, $vf16, $vf1z\n\t" \
+        "vmul.x $vf16, $vf16, $vf17\n\t" \
+        "vmul.y $vf16, $vf16, $vf15\n\t" \
+        "vmul.y $vf15, $vf15, $vf2\n\t" \
+        "vmul.x $vf17, $vf17, $vf2\n\t" \
+        "li $2, 0x45800000\n\t" \
+        "qmtc2 $2, $vf28\n\t" \
+        "vaddx.y $vf28, $vf0, $vf28x\n\t" \
+        "vaddw.z $vf26, $vf0, $vf0w\n\t" \
+        : : "r"(proj), "r"(view), "r"(p) : "$2", "memory")
+#define OVL_FAN_PROJECT(p) \
+    __asm__ volatile( \
+        "lqc2 $vf8, 0(%0)\n\t" \
+        "vmulax.xyzw ACC, $vf4, $vf8x\n\t" \
+        "vmadday.xyzw ACC, $vf5, $vf8y\n\t" \
+        "vmaddaz.xyzw ACC, $vf6, $vf8z\n\t" \
+        "vmaddw.xyzw $vf12, $vf7, $vf8w\n\t" \
+        "vdiv Q, $vf0w, $vf12w\n\t" \
+        "vwaitq\n\t" \
+        "vmulq.xyz $vf12, $vf12, Q\n\t" \
+        "vmulq.y $vf15, $vf15, Q\n\t" \
+        "vmulq.xy $vf16, $vf16, Q\n\t" \
+        "vmulq.x $vf17, $vf17, Q\n\t" \
+        "vmove.zw $vf10, $vf12\n\t" \
+        "vsub.x $vf10, $vf12, $vf17\n\t" \
+        "vsub.y $vf10, $vf12, $vf15\n\t" \
+        "vadd.x $vf13, $vf17, $vf17\n\t" \
+        "vadd.y $vf13, $vf15, $vf15\n\t" \
+        "vsub.xy $vf13, $vf28, $vf13\n\t" \
+        "ctc2 $0, $vi16\n\t" \
+        "vsub.xyw $vf0, $vf10, $vf0\n\t" \
+        "vsub.xy $vf0, $vf13, $vf10\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        : : "r"(p) : "memory")
+#define OVL_PUT_FAN(p, fan, depth) \
+    __asm__ volatile( \
+        "vmulq.xy $vf22, $vf18, Q\n\t" \
+        "vmulq.xy $vf23, $vf19, Q\n\t" \
+        "vmulq.xy $vf31, $vf1, Q\n\t" \
+        "vadd.xy $vf11, $vf11, $vf31\n\t" \
+        "lqc2 $vf31, 16(%0)\n\t" \
+        "vftoi0.xyzw $vf31, $vf31\n\t" \
+        "sqc2 $vf31, 16(%1)\n\t" \
+        "vsub.w $vf31, $vf0, $vf0\n\t" \
+        "sqc2 $vf31, 64(%1)\n\t" \
+        "sqc2 $vf31, 112(%1)\n\t" \
+        "sqc2 $vf31, 160(%1)\n\t" \
+        "sqc2 $vf31, 208(%1)\n\t" \
+        "sqc2 $vf31, 256(%1)\n\t" \
+        "sqc2 $vf31, 304(%1)\n\t" \
+        "sqc2 $vf31, 352(%1)\n\t" \
+        "sqc2 $vf31, 400(%1)\n\t" \
+        "sqc2 $vf31, 448(%1)\n\t" \
+        "vftoi4.xyzw $vf30, $vf12\n\t" \
+        "sqc2 $vf30, 48(%1)\n\t" \
+        "vsub.xy $vf30, $vf12, $vf11\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 32(%1)\n\t" \
+        "vadd.xy $vf10, $vf12, $vf15\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 96(%1)\n\t" \
+        "sqc2 $vf30, 480(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.y $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 80(%1)\n\t" \
+        "sqc2 $vf26, 464(%1)\n\t" \
+        "vadd.xy $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 144(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.xy $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 128(%1)\n\t" \
+        "vadd.xy $vf10, $vf12, $vf17\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 192(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.x $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 176(%1)\n\t" \
+        "vadd.x $vf10, $vf12, $vf16\n\t" \
+        "vsub.y $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 240(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vadd.x $vf30, $vf30, $vf23\n\t" \
+        "vsub.y $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 224(%1)\n\t" \
+        "vsub.xy $vf10, $vf12, $vf15\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 288(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.y $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 272(%1)\n\t" \
+        "vsub.xy $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 336(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.xy $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 320(%1)\n\t" \
+        "vsub.xy $vf10, $vf12, $vf17\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 384(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.x $vf30, $vf30, $vf22\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 368(%1)\n\t" \
+        "vsub.x $vf10, $vf12, $vf16\n\t" \
+        "vadd.y $vf10, $vf12, $vf16\n\t" \
+        "vftoi4.xyzw $vf30, $vf10\n\t" \
+        "sqc2 $vf30, 432(%1)\n\t" \
+        "vsub.xy $vf30, $vf10, $vf11\n\t" \
+        "vsub.x $vf30, $vf30, $vf23\n\t" \
+        "vadd.y $vf30, $vf30, $vf23\n\t" \
+        "vmul.xy $vf26, $vf30, $vf24\n\t" \
+        "sqc2 $vf26, 416(%1)\n\t" \
+        "sqc2 $vf12, 0(%2)\n\t" \
+        : : "r"(p), "r"(fan), "r"(depth) : "memory")
+#define OVL_GET_STATUS(flags) __asm__ volatile("cfc2 %0, $vi16" : "=r"(flags))
+#define OVL_CLEAR(v) __asm__ volatile("add %0, $0, $0" : "=r"(v) : "0"(v))
+#define OVL_AND(v, mask) __asm__ volatile("andi %0, %0, " #mask : "+r"(v))
+#define OVL_TRACE_TRIANGLE(v0, v1, v2, trace, out) \
+    __asm__ volatile( \
+        ".set noreorder\n\t" \
+        "lqc2     $vf3, 0(%0)\n\t" \
+        "lqc2     $vf4, 0(%1)\n\t" \
+        "lqc2     $vf5, 0(%2)\n\t" \
+        "vsub.xyz $vf31, $vf4, $vf3\n\t" \
+        "vsub.xyz $vf30, $vf5, $vf4\n\t" \
+        "vopmula.xyz ACC, $vf31, $vf30\n\t" \
+        "vopmsub.xyz $vf6, $vf30, $vf31\n\t" \
+        "vmul.xyz $vf29, $vf6, $vf1\n\t" \
+        "vaddy.x  $vf29, $vf29, $vf29y\n\t" \
+        "vaddz.x  $vf29, $vf29, $vf29z\n\t" \
+        "vmul.xyz $vf28, $vf6, $vf3\n\t" \
+        "vaddy.x  $vf28, $vf28, $vf28y\n\t" \
+        "vaddz.x  $vf7, $vf28, $vf28z\n\t" \
+        "vmul.xyz $vf28, $vf6, $vf2\n\t" \
+        "vaddy.x  $vf28, $vf28, $vf28y\n\t" \
+        "vaddz.x  $vf28, $vf28, $vf28z\n\t" \
+        "vsub.x   $vf28, $vf28, $vf7\n\t" \
+        "vdiv     Q, $vf28x, $vf29x\n\t" \
+        "vsub.xyz $vf29, $vf3, $vf5\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vmulq.xyz $vf28, $vf1, Q\n\t" \
+        "vsub.xyz $vf8, $vf2, $vf28\n\t" \
+        "vsub.xyz $vf28, $vf8, $vf4\n\t" \
+        "vopmula.xyz ACC, $vf31, $vf28\n\t" \
+        "vopmsub.xyz $vf28, $vf28, $vf31\n\t" \
+        "vmul.xyz $vf28, $vf6, $vf28\n\t" \
+        "vaddy.x  $vf28, $vf28, $vf28y\n\t" \
+        "vaddz.x  $vf28, $vf28, $vf28z\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "cfc2     $2, $vi17\n\t" \
+        "andi     $2, $2, 0x80\n\t" \
+        "bne      $2, $0, 3f\n\t" \
+        "vsub.xyz $vf28, $vf8, $vf5\n\t" \
+        "vopmula.xyz ACC, $vf30, $vf28\n\t" \
+        "vopmsub.xyz $vf28, $vf28, $vf30\n\t" \
+        "vmul.xyz $vf28, $vf6, $vf28\n\t" \
+        "vaddy.x  $vf28, $vf28, $vf28y\n\t" \
+        "vaddz.x  $vf28, $vf28, $vf28z\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "cfc2     $2, $vi17\n\t" \
+        "andi     $2, $2, 0x80\n\t" \
+        "bne      $2, $0, 3f\n\t" \
+        "vsub.xyz $vf28, $vf8, $vf3\n\t" \
+        "vopmula.xyz ACC, $vf29, $vf28\n\t" \
+        "vopmsub.xyz $vf28, $vf28, $vf29\n\t" \
+        "vmul.xyz $vf28, $vf6, $vf28\n\t" \
+        "vaddy.x  $vf28, $vf28, $vf28y\n\t" \
+        "vaddz.x  $vf28, $vf28, $vf28z\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "cfc2     $2, $vi17\n\t" \
+        "andi     $2, $2, 0x80\n\t" \
+        "bne      $2, $0, 3f\n\t" \
+        "lb       $3, 219(%3)\n\t" \
+        "lqc2     $vf31, 208(%3)\n\t" \
+        "vsubq.x  $vf30, $vf31, Q\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "vnop\n\t" \
+        "cfc2     $2, $vi17\n\t" \
+        "andi     $2, $2, 0x80\n\t" \
+        "bne      $3, $0, 1f\n\t" \
+        "nop\n\t" \
+        "beq      $2, $0, 3f\n\t" \
+        "nop\n\t" \
+        "j        2f\n\t" \
+        "nop\n" \
+        "1:\n\t" \
+        "bne      $2, $0, 3f\n\t" \
+        "nop\n" \
+        "2:\n\t" \
+        "vaddq.x  $vf31, $vf0, Q\n\t" \
+        "sqc2     $vf31, 208(%3)\n\t" \
+        "addi     $2, $0, 1\n\t" \
+        "sw       $2, 212(%3)\n\t" \
+        "vmulax.xyzw ACC, $vf9, $vf8x\n\t" \
+        "vmadday.xyzw ACC, $vf10, $vf8y\n\t" \
+        "vmaddaz.xyzw ACC, $vf11, $vf8z\n\t" \
+        "vmaddw.xyzw $vf31, $vf12, $vf0w\n\t" \
+        "sqc2     $vf31, 0(%4)\n" \
+        "3:\n\t" \
+        ".set reorder" \
+        : \
+        : "r"(v0), "r"(v1), "r"(v2), "r"(trace), "r"(out) \
+        : "$2", "$3", "memory")
+#define OVL_LOAD_RAY(direction, origin, m) \
+    __asm__ volatile( \
+        "lqc2     $vf1, 0(%0)\n" \
+        "lqc2     $vf2, 0(%1)\n" \
+        "lqc2     $vf9, 0(%2)\n" \
+        "lqc2     $vf10, 16(%2)\n" \
+        "lqc2     $vf11, 32(%2)\n" \
+        "lqc2     $vf12, 48(%2)" \
+        : \
+        : "r"(direction), "r"(origin), "r"(m) \
+        : "memory")
+#else
+/* v * the matrix in $vf16.., divided by w; w = 1/w */
+static inline Vu0Vec ovl_screen_point(Vu0Vec v)
+{
+    v.f[3] = 1.0f;
+    return ovl_perspective(ovl_xform(16, v));
+}
+
+/* the vertex position as the GS wants it, w = 0 */
+static inline void ovl_put_screen_point(void *p, Vu0Vec screen)
+{
+    screen = vu0m_ftoiv(screen, 4, 3);
+    screen.i[3] = 0;
+    vu0m_store(p, screen);
+}
+
+/* the bytes of rgb as words, and an alpha of its own */
+static inline void ovl_put_rgb_alpha(void *p, u32 rgb, int alpha)
+{
+    Vu0Vec v;
+
+    v.i[0] = rgb & 0xFF;
+    v.i[1] = rgb >> 8 & 0xFF;
+    v.i[2] = rgb >> 16 & 0xFF;
+    v.i[3] = alpha & 0xFF;
+    vu0m_store(p, v);
+}
+
+static inline void ovl_corner_distances_yz(const void *corners, void *distances)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        Vu0Vec d = vu0m_subv(vu0m_load((const u8 *)corners + 16 * i), vu0_regs.vf[21], 3);
+
+        d = vu0m_mulv(d, d, 3);
+        d.f[2] += d.f[1];
+        d.f[0] = vu0m_sqrt(d.f[2]);
+        vu0m_store((u8 *)distances + 16 * i, d);
+    }
+}
+
+/* tri: TEX0, then from 0x10 three texture coordinates with an alpha byte in w, then three positions */
+static inline void ovl_put_faded_triangle(u8 *p, const u8 *tri, const void *test)
+{
+    static const u32 reg[2] = { 6, 0 };
+    int i;
+
+    __builtin_memcpy(p, tri, 8);
+    __builtin_memcpy(p + 8, reg, 8);
+    vu0m_copy(p + 16, test);
+    for (i = 0; i < 3; i++) {
+        const u8 *st = tri + 16 + 16 * i;
+        Vu0Vec screen = ovl_screen_point(vu0m_load(tri + 64 + 16 * i));
+
+        p += 32;
+        vu0m_store(p, vu0m_scalev(vu0m_load(st), screen.f[3], 3));
+        ovl_put_rgb_alpha(p + 16, 0x808080, st[12]);
+        ovl_put_screen_point(p + 32, screen);
+        p += 16;
+    }
+}
+
+static inline void ovl_put_orbit_point(u8 *p, const void *center, float x, float radius, int angle, int alpha, const float *sine)
+{
+    Vu0Vec v = vu0m_load(center);
+
+    v.f[0] = x + v.f[0];
+    v.f[1] = sine[angle & 0xFFF] * radius + v.f[1];
+    v.f[2] = sine[(angle + 1024) & 0xFFF] * radius + v.f[2];
+    ovl_put_rgb_alpha(p, 0x808080, alpha);
+    ovl_put_screen_point(p + 16, ovl_screen_point(v));
+}
+
+static inline void ovl_transform_mesh(const void *m, const void *src, void *dst, int n)
+{
+    int i = 0;
+
+    do {
+        vu0m_apply_point((u8 *)dst + 16 * i, m, (const u8 *)src + 16 * i);
+    } while (++i < n);
+}
+
+static inline void ovl_fade_by_height(const void *m, const void *src, void *out, int n, float center, float slope)
+{
+    int i;
+
+    for (i = 0; i < n; i++) {
+        float *fade = (float *)((u8 *)out + 16 * i);
+        Vu0Vec v;
+        float f;
+
+        vu0m_apply_point(&v, m, (const u8 *)src + 16 * i);
+        f = 1.0f + (v.f[1] <= center ? v.f[1] - center : center - v.f[1]) * slope;
+        if (f <= 0.0f) {
+            f = 0.0f;
+        }
+        fade[0] = v.f[1] <= center ? f : 1.0f;
+        fade[1] = f * 256.0f;
+    }
+}
+
+static inline Vu0Vec ovl_mean_3(Vu0Vec a, Vu0Vec b, Vu0Vec c, int n)
+{
+    return vu0m_scalev(vu0m_addv(vu0m_addv(a, b, n), c, n), 1.0f / 3.0f, n);
+}
+
+static inline void ovl_split_triangle_6(const void *p0, const void *p1, const void *p2, const u8 *face, u8 *dst, const void *tex0)
+{
+    Vu0Vec point[7], uv[7]; /* around the triangle: corner, middle of the side, corner, ..., the first corner again */
+    Vu0Vec center, center_uv;
+    const void *corner[3];
+    int i;
+
+    corner[0] = p0;
+    corner[1] = p1;
+    corner[2] = p2;
+    for (i = 0; i < 3; i++) {
+        s16 texel[2];
+
+        point[2 * i] = vu0m_load(corner[i]);
+        point[2 * i].f[3] = 1.0f;
+        point[2 * i] = ovl_xform(8, point[2 * i]);
+        __builtin_memcpy(texel, face + 8 + 4 * i, sizeof(texel));
+        uv[2 * i] = vu0m_vec(texel[0] / 4096.0f, texel[1] / 4096.0f, 1.0f, 0.0f);
+    }
+    point[6] = point[0];
+    uv[6] = uv[0];
+    for (i = 1; i < 6; i += 2) {
+        point[i] = vu0m_scalev(vu0m_addv(point[i - 1], point[i + 1], 3), 0.5f, 3);
+        uv[i] = vu0m_scalev(vu0m_addv(uv[i - 1], uv[i + 1], 2), 0.5f, 2);
+    }
+    center = ovl_mean_3(point[0], point[2], point[4], 3);
+    center_uv = ovl_mean_3(uv[0], uv[2], uv[4], 2);
+    for (i = 0; i < 6; i++, dst += 128) {
+        __builtin_memcpy(dst, tex0, 8);
+        __builtin_memset(dst + 8, 0, 4);
+        vu0m_store(dst + 0x10, center_uv);
+        vu0m_store(dst + 0x20, uv[i]);
+        vu0m_store(dst + 0x30, uv[i + 1]);
+        vu0m_store(dst + 0x40, center);
+        vu0m_store(dst + 0x50, point[i]);
+        vu0m_store(dst + 0x60, point[i + 1]);
+        vu0m_store(dst + 0x70, ovl_mean_3(center, point[i], point[i + 1], 3));
+    }
+}
+
+/* vector: the axes x and z and the height y, w is the radius */
+static inline u8 *ovl_put_arc_point(u8 *p, const void *vector, const float *sine, int phase, u32 color, int alpha)
+{
+    Vu0Vec v = vu0m_load(vector);
+
+    v.f[0] = sine[phase & 0xFFF] * v.f[0] * v.f[3];
+    v.f[2] = sine[(phase + 1024) & 0xFFF] * v.f[2] * v.f[3];
+    ovl_put_rgb_alpha(p, color, alpha);
+    ovl_put_screen_point(p + 16, ovl_screen_point(v));
+    return p + 32;
+}
+
+#define OVL_SCALE_MATRIX(m, s) vu0m_diagonal(m, VU0M_RAW(s), VU0M_RAW(s), VU0M_RAW(s))
+#define OVL_ZERO_2(p, off, off2) (MMI_SQ_ZERO(off, p), MMI_SQ_ZERO(off2, p))
+#define OVL_LOAD_ROWS4_2(r0, r1, r2, r3, off, s0, s1, s2, s3, off2, p, m, m2) \
+    (OVL_LOAD_ROWS4(r0, r1, r2, r3, m), OVL_LOAD_ROWS4(s0, s1, s2, s3, m2))
+#define OVL_REPEAT_2(p, off, off2) (vu0m_copy((u8 *)(p) + (off), p), vu0m_copy((u8 *)(p) + (off2), (const u8 *)(p) + 16))
+#define OVL_GIF_DMA_KICK(tag) \
+    (DMA_GIF_CHANNEL->qwc = 0, DMA_GIF_CHANNEL->tadr = DMA_SCRATCHPAD_ADDR(tag), DMA_GIF_CHANNEL->chcr.word = 0x105)
+#define OVL_GIF_DMA_KICK_AT(tag, scratchpad) OVL_GIF_DMA_KICK(tag)
+#define OVL_LOAD_MATRICES(world, projection, point) \
+    (OVL_LOAD_ROWS4(12, 13, 14, 15, world), OVL_LOAD_ROWS4(16, 17, 18, 19, projection), VU0_LQC2(21, 0, point))
+#define OVL_LOAD_MATRICES_LIMITS(world, projection, point, limits) \
+    (OVL_LOAD_MATRICES(world, projection, point), VU0_LQC2(20, 0, limits))
+#define OVL_LOAD_2_OFF(r0, off0, r1, off1, p) (VU0_LQC2(r0, off0, p), VU0_LQC2(r1, off1, p))
+#define OVL_CORNER_DISTANCES_YZ(tri, buf) ovl_corner_distances_yz(&(tri)->v0, (buf)->d0)
+#define OVL_PUT_FADED_TRIANGLE(pkt, tri, buf) \
+    ((buf)->last_giftag = (buf)->pkt_cur, vu0m_copy((buf)->pkt_cur.p, &(buf)->tags.tag0), (pkt).p = (buf)->pkt_cur.p + 16, \
+     ovl_put_faded_triangle((pkt).p, (const u8 *)(tri), &(buf)->tags.tag2))
+#define OVL_PUT_ORBIT_POINT(pkt, pt, buf, sine) \
+    ((buf)->last_giftag = (buf)->pkt_cur, vu0m_copy((buf)->pkt_cur.p, &(buf)->tag0), (pkt) = (buf)->pkt_cur.p + 16, \
+     ovl_put_orbit_point(pkt, &(pt)->v20, (pt)->f10, (pt)->f08, (pt)->h1C, (pt)->b02, sine))
+#define OVL_TRANSFORM_MESH(m, mesh, src, dst) ovl_transform_mesh(m, src, dst, (mesh)->vtx_cnt)
+#define OVL_FADE_BY_HEIGHT(mesh, part, state) \
+    ((part)->activeSource = (part)->source, \
+     ovl_fade_by_height((part)->matrix, (part)->vertices, (state)->output, (mesh)->vertexCount, (state)->center, (state)->slope))
+#define OVL_SPLIT_TRIANGLE_6(p0, p1, p2, face, dst, tex0) ovl_split_triangle_6(p0, p1, p2, face, dst, tex0)
+#define OVL_PUT_ARC(arc, buf, sine, count) \
+    do { \
+        u8 *_p = (buf)->cur.p; \
+        int _phase = (arc)->phase, _n = (buf)->segments; \
+        (buf)->last.p = _p; \
+        vu0m_copy(_p, _n ? &(buf)->strip_tag : &(buf)->point_tag); \
+        if (_n) { \
+            *_p = _n; \
+        } \
+        _p += 16; \
+        do { \
+            _p = ovl_put_arc_point(_p, (arc)->vector, sine, _phase, (arc)->color, (buf)->alpha); \
+            (count)++; \
+            if (_n) { \
+                _phase += (buf)->angle_step; \
+                (buf)->alpha += (buf)->alpha_step; \
+                if ((buf)->alpha < 0) { \
+                    (buf)->alpha = 0; \
+                } \
+                _n--; \
+            } \
+        } while (_n); \
+        (buf)->cur.p = _p; \
+    } while (0)
+#define OVL_PUT_ARC_SINE_A0(arc, buf, sine, count) OVL_PUT_ARC(arc, buf, sine, count)
+#define OVL_ADDRESS_A0(sym) ((void)0)
+
+/* $vf15.y, $vf16.xy, $vf17.x: the spokes down, diagonal and right; $vf18, $vf19: how far the texture is moved along them;
+ * $vf1, $vf11: the same at the centre and the middle of the screen; $vf24: 1 / size of the texture; $vf28: size of the GS screen */
+static inline void ovl_fan_setup(const void *view, const void *proj, const void *size, const void *offset, const void *center)
+{
+    Vu0Vec *vf = vu0_regs.vf;
+    Vu0Vec scale = vu0m_load(view), diagonal, move = vu0m_load(offset);
+
+    scale.f[1] = vu0m_load((const u8 *)view + 16).f[1];
+    vu0m_load4(&vf[4], proj);
+    vf[24] = vu0m_vec(vu0m_div(1.0f, ((const float *)size)[0]), vu0m_div(1.0f, ((const float *)size)[1]), 0.0f, 0.0f);
+    vf[11] = vu0m_load(center);
+    diagonal = vu0m_scalev(scale, 0.70710677f, 2);
+    vf[1] = vu0m_mulv(scale, move, 2);
+    vf[1].f[2] = move.f[2];
+    vf[18] = vu0m_scalev(scale, move.f[2], 2);
+    vf[19] = vu0m_scalev(diagonal, move.f[2], 2);
+    vf[15] = vu0m_vec(0.0f, vf[11].f[3] * scale.f[1], 0.0f, 0.0f);
+    vf[16] = vu0m_vec(diagonal.f[0] * vf[11].f[2], diagonal.f[1] * vf[11].f[3], 0.0f, 0.0f);
+    vf[17] = vu0m_vec(vf[11].f[2] * scale.f[0], 0.0f, 0.0f, 0.0f);
+    vf[28] = vu0m_vec(4096.0f, 4096.0f, 0.0f, 0.0f);
+}
+
+static inline void ovl_fan_project(const void *position)
+{
+    Vu0Vec *vf = vu0_regs.vf;
+    Vu0Vec p = ovl_xform(4, vu0m_load(position));
+    float q = vu0m_div(1.0f, p.f[3]), left, top;
+
+    vu0_regs.q = q;
+    vf[12] = vu0m_scalev(p, q, 3);
+    vf[15].f[1] *= q;
+    vf[16] = vu0m_scalev(vf[16], q, 2);
+    vf[17].f[0] *= q;
+    left = vf[12].f[0] - vf[17].f[0];
+    top = vf[12].f[1] - vf[15].f[1];
+    vu0_regs.status = left < 0.0f || top < 0.0f || p.f[3] < 1.0f
+        || vf[28].f[0] - (vf[17].f[0] + vf[17].f[0]) < left || vf[28].f[1] - (vf[15].f[1] + vf[15].f[1]) < top ? 0x80 : 0;
+}
+
+/* one vertex of the fan: texture coordinates at p, position behind them */
+static inline void ovl_put_fan_corner(u8 *p, Vu0Vec spoke, Vu0Vec move)
+{
+    Vu0Vec *vf = vu0_regs.vf;
+    Vu0Vec v = vu0m_addv(vf[12], spoke, 2);
+    Vu0Vec st = vu0m_mulv(vu0m_addv(vu0m_subv(v, vf[11], 2), move, 2), vf[24], 2);
+
+    st.f[2] = 1.0f;
+    st.f[3] = 0.0f;
+    vu0m_store(p, st);
+    vu0m_store(p + 16, vu0m_ftoiv(v, 4, 4));
+}
+
+static inline void ovl_put_fan(const void *color, u8 *fan, void *depth)
+{
+    static const s8 side[9][2] = {
+        { 0, 1 }, { 1, 1 }, { 1, 0 }, { 1, -1 }, { 0, -1 }, { -1, -1 }, { -1, 0 }, { -1, 1 }, { 0, 1 },
+    };
+    Vu0Vec *vf = vu0_regs.vf;
+    Vu0Vec straight = vu0m_scalev(vf[18], vu0_regs.q, 2), diagonal = vu0m_scalev(vf[19], vu0_regs.q, 2);
+    Vu0Vec rgba = vu0m_ftoiv(vu0m_load(color), 0, 4), none = ovl_zero();
+    int i;
+
+    vf[11] = vu0m_addv(vf[11], vu0m_scalev(vf[1], vu0_regs.q, 2), 2);
+    vu0m_store(fan + 16, rgba);
+    ovl_put_fan_corner(fan + 32, none, none);
+    rgba.i[3] = 0;
+    for (i = 0; i < 9; i++) {
+        int x = side[i][0], y = side[i][1];
+        Vu0Vec spoke = x && y ? vf[16] : vu0m_vec(vf[17].f[0], vf[15].f[1], 0.0f, 0.0f);
+        Vu0Vec move = x && y ? diagonal : straight;
+        Vu0Vec sign = vu0m_vec(x, y, 0.0f, 0.0f);
+
+        fan += 48;
+        vu0m_store(fan + 16, rgba);
+        ovl_put_fan_corner(fan + 32, vu0m_mulv(spoke, sign, 2), vu0m_mulv(move, sign, 2));
+    }
+    vu0m_store(depth, vf[12]);
+}
+
+#define OVL_FAN_SETUP(view, proj, p) ovl_fan_setup(view, proj, (p)->dimensions, &(p)->offset, (p)->center)
+#define OVL_FAN_PROJECT(p) ovl_fan_project(&(p)->position)
+#define OVL_PUT_FAN(p, fan, depth) ovl_put_fan(&(p)->color, fan, depth)
+#define OVL_GET_STATUS(flags) ((flags) = vu0_regs.status)
+#define OVL_CLEAR(v) ((v) = 0)
+#define OVL_AND(v, mask) ((v) &= (mask))
+
+/* the hit point is on the inner side of the edge that starts at corner */
+static inline int ovl_inside_edge(Vu0Vec normal, Vu0Vec edge, Vu0Vec corner, Vu0Vec point)
+{
+    return !(vu0m_dot3v(normal, vu0m_crossv(edge, vu0m_subv(point, corner, 3))) < 0.0f);
+}
+
+static inline void ovl_trace_triangle(const void *v0, const void *v1, const void *v2, float *best, s32 *hit, int nearest, void *out)
+{
+    Vu0Vec a = vu0m_load(v0), b = vu0m_load(v1), c = vu0m_load(v2), direction = vu0_regs.vf[1], origin = vu0_regs.vf[2];
+    Vu0Vec ab = vu0m_subv(b, a, 3), bc = vu0m_subv(c, b, 3), ca = vu0m_subv(a, c, 3);
+    Vu0Vec normal = vu0m_crossv(ab, bc), point;
+    float t = vu0m_div(vu0m_dot3v(normal, origin) - vu0m_dot3v(normal, a), vu0m_dot3v(normal, direction));
+
+    point = vu0m_subv(origin, vu0m_scalev(direction, t, 3), 3);
+    if (!ovl_inside_edge(normal, ab, b, point) || !ovl_inside_edge(normal, bc, c, point) || !ovl_inside_edge(normal, ca, a, point)
+        || (*best - t < 0.0f) == (nearest != 0)) {
+        return;
+    }
+    *best = t;
+    *hit = 1;
+    point.f[3] = 1.0f;
+    vu0m_store(out, ovl_xform(9, point));
+}
+
+#define OVL_LOAD_RAY(direction, origin, m) \
+    (VU0_LQC2(1, 0, direction), VU0_LQC2(2, 0, origin), OVL_LOAD_ROWS4(9, 10, 11, 12, m))
+#define OVL_TRACE_TRIANGLE(v0, v1, v2, trace, out) \
+    ovl_trace_triangle(v0, v1, v2, &(trace)->selected_parameter, &(trace)->hit, (trace)->select_minimum, out)
+#endif
+
 #endif /* FFX_VU0_OVERLAY_H */

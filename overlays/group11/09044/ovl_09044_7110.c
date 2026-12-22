@@ -29,43 +29,6 @@ void op_mul_m(void *mat, void *a1, void *a2);
 float op_random(float f);
 void opus_dissolve_sparks_emit(void *a0, float *a1, float *a2);
 
-/* INLINE_ASM: Load the 4x4 projection matrix into VU0 ($vf24-$vf27) and transform all mesh
- * vertices from vsrc into vbuf.
- * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions; unused 32-bit mask
- * load ($9=0xffffffff) from the shared transform-macro template; .set noreorder delay-slot
- * advance (`bgtz $10, 1b; addiu $7, $7, 0x10`); and fixed scratch registers ($7-$10) carried
- * through the vertex transform loop.
- * Consumes: mat (u_long128[4]), mesh (S7110Mesh *), vsrc (u8 *), vbuf (float (*)[4]).
- * Produces: transformed vertices written to vbuf[0..mesh->vtx_cnt-1]. */
-#define TRANSFORM_MESH_VERTS_7110(mat, mesh, vsrc, vbuf) \
-    __asm__ volatile( \
-        ".set noreorder\n\t" \
-        "vmove.xyzw $vf28, $vf0\n\t" \
-        "lui      $9, 0xffff\n\t" \
-        "dsrl32   $9, $9, 0\n\t" \
-        "lqc2     $vf24, 0x0(%0)\n\t" \
-        "lqc2     $vf25, 0x10(%0)\n\t" \
-        "lqc2     $vf26, 0x20(%0)\n\t" \
-        "lqc2     $vf27, 0x30(%0)\n\t" \
-        "lhu      $10, 0x12(%1)\n\t" \
-        "daddu    $8, %2, $0\n\t" \
-        "daddu    $7, %3, $0\n" \
-        "1:\n\t" \
-        "lqc2     $vf28, 0x0($8)\n\t" \
-        "vmulax.xyzw ACC, $vf24, $vf28x\n\t" \
-        "vmadday.xyzw ACC, $vf25, $vf28y\n\t" \
-        "vmaddaz.xyzw ACC, $vf26, $vf28z\n\t" \
-        "vmaddw.xyzw $vf31, $vf27, $vf0w\n\t" \
-        "addiu    $10, $10, -1\n\t" \
-        "addiu    $8, $8, 0x10\n\t" \
-        "sqc2     $vf31, 0x0($7)\n\t" \
-        "bgtz     $10, 1b\n\t" \
-        "addiu    $7, $7, 0x10\n\t" \
-        ".set reorder" \
-        : \
-        : "r"(mat), "r"(mesh), "r"(vsrc), "r"(vbuf) \
-        : "$7", "$8", "$9", "$10", "memory")
-
 void opus_tri_fade_pool_collect(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf)[4], float f12)
 {
     u_long128 mat[4];
@@ -90,7 +53,7 @@ void opus_tri_fade_pool_collect(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3,
                 register float (*vb)[4] __asm__("$6") = vbuf;
                 /* DEBT(FAKE): preserve dead scratchpad base load 0x70003F00. */
                 __asm__("" : : "r"(spr));
-                TRANSFORM_MESH_VERTS_7110(mat, mesh, vsrc, vb);
+                OVL_TRANSFORM_MESH(mat, mesh, vsrc, vb);
             }
             {
                 /* DEBT(REG): keep mesh->u04 offset in a2 for group address calculation. */

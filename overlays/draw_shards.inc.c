@@ -1,6 +1,7 @@
 /* Shard effect draw: advance every shard, rebuild its matrix, then emit one textured GS triangle per live shard
  * into the depth-sorted DMA bucket table.  Byte-identical in 129 battle-effect containers. */
 #include "p4_overlay.h"
+#include "vu0_overlay.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/menu_to_ext.h"
 
@@ -55,6 +56,7 @@ extern void op_rt_m(void *dst, void *src, void *rotation, void *translation);
 extern void op_mul_m(void *, void *, void *);
 extern void op_rot_m(void *dst, void *src, void *rotation);
 
+#if VU0_ASM
 /* ACC-based 4x4 transform of one row: dst = a*src.x + b*src.y + c*src.z + d*w.w */
 #define SHARD_APPLY(dst, src, a, b, c, d, w)                                                                 \
     "vmulax.xyzw ACC, $vf" #a ", $vf" #src "x\n\t"                                                           \
@@ -255,6 +257,57 @@ extern void op_rot_m(void *dst, void *src, void *rotation);
         : "+r"(p), "+r"(out)                                                                                 \
         : "r"(s)                                                                                             \
         : "$2", "$3", "$4", "$5", "$6", "$10", "$11", "$12", "$13", "$14", "memory")
+#else
+static inline void drawShards(const P4Shard *p, Scratch *s)
+{
+    ShardPacket *out = s->packet.p;
+    int left, i;
+
+    s->drawn = 0;
+    for (left = s->count; left > 0; left--, p++) {
+        OpChain10 *bucket;
+        s32 depth = 0;
+
+        if (p->life <= 0) {
+            continue;
+        }
+        /* shard to screen: thread world * effect local * shard */
+        vu0m_apply_point(&vu0_regs.vf[23], &vu0_regs.vf[24], p->mtx[3]);
+        vu0_regs.vf[23] = ovl_xform(28, vu0_regs.vf[23]);
+        for (i = 0; i < 3; i++) {
+            vu0_regs.vf[20 + i] = ovl_xform(28, vu0m_load(p->mtx[i]));
+        }
+        vu0m_copy(&out->header.dma, s->setup.dma);
+        vu0m_copy(&out->header.gif, s->setup.gif);
+        vu0m_copy(&out->header.tex0, s->setup.tex0);
+        vu0m_copy(&out->header.alpha, s->setup.alpha);
+        vu0m_copy(&out->header.clamp, s->setup.clamp);
+        for (i = 0; i < 3; i++) {
+            Vu0Vec v = vu0m_load(p->rel[i]), st, color = vu0m_itofv(vu0m_unpack_u8x4(p->col[i]), 0, 4);
+
+            v.f[3] = 1.0f;
+            v = ovl_xform(20, v);
+            v = vu0m_scalev(v, vu0m_div(1.0f, v.f[3]), 4);
+            /* the original scales by w after the division, which is 1 */
+            st = vu0m_scalev(vu0m_vec((p->uv[i] & 0xFFFF) / 4096.0f, (p->uv[i] >> 16) / 4096.0f, 1.0f, 0.0f), v.f[3], 3);
+            color.f[3] *= p->life / 4096.0f;
+            vu0m_store(&out->vertex[i].stq, st);
+            vu0m_store(&out->vertex[i].rgbaq, vu0m_ftoiv(color, 0, 4));
+            ovl_put_screen_point(&out->vertex[i].xyzf2, v);
+            depth += out->vertex[i].xyzf2.w[2];
+        }
+        depth /= 0x9000;
+        bucket = s->buckets.p + (depth < 0 ? 0 : depth > 4095 ? 4095 : depth);
+        bucket->last->next = (void *)out;
+        bucket->last = (void *)out;
+        out->header.dma.chain.next = bucket + 1;
+        out++;
+        s->drawn++;
+    }
+    s->packet.p = out;
+}
+#define DRAW_SHARDS_EMIT_PACKETS(p, out, s) drawShards(p, s)
+#endif
 
 void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
 {
@@ -361,18 +414,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
     count = set->count;
     s->drawn = 0;
     s->count = count;
-    __asm__ volatile(
-        "lqc2 $vf28, 192(%0)\n\t"
-        "lqc2 $vf29, 208(%0)\n\t"
-        "lqc2 $vf30, 224(%0)\n\t"
-        "lqc2 $vf31, 240(%0)\n\t"
-        "lqc2 $vf24, 128(%0)\n\t"
-        "lqc2 $vf25, 144(%0)\n\t"
-        "lqc2 $vf26, 160(%0)\n\t"
-        "lqc2 $vf27, 176(%0)"
-        :
-        : "r"(thread)
-        : "memory");
+    OVL_LOAD_ROWS4_2(28, 29, 30, 31, 192, 24, 25, 26, 27, 128, thread, thread->world, thread->local);
     DRAW_SHARDS_EMIT_PACKETS(p, out, s);
     g_OpDrawStats[1] += (u32)count;
     g_OpDrawStats[4] += (u32)s->drawn;
