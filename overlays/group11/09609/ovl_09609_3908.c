@@ -4,7 +4,7 @@ extern s32 D_01B00B38[];
 extern void effect_caster_weapon_sync_pobj_mtx(P8PObj *);
 extern void D_01B071D8(P8PObj *);
 
-void func_01B03908(EffectScript *arg0) {
+void reels_elem_charge_start(EffectScript *arg0) {
     FlightScene *work = D_01B0DF78;
     TrailGroup *blk = &work->group;
     s32 kind = arg0->reg[0].number;

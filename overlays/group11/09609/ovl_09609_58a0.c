@@ -2,7 +2,7 @@
 
 extern void effect_caster_weapon_hide(void);
 
-void func_01B058A0(void) {
+void reels_attack_volley_init_selected(void) {
     FlightScene *work = D_01B0DF78;
     BounceGroup *blk = &work->bounce;
     s32 cnt;

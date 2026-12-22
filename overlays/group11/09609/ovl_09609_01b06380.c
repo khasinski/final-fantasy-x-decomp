@@ -4,8 +4,8 @@
 #include "externs.h"
 
 extern u8 D_01B00040;
-extern void D_01B064F0(P8Task *);
-extern void D_01B066A8(P8Task *);
+extern void reels_overdrive_script_task(P8Task *);
+extern void reels_overdrive_particles_task(P8Task *);
 extern s32 D_01B0DEF0;
 extern void *D_01B0DF7C;
 extern void *D_01B0DF80;
@@ -14,7 +14,7 @@ extern u8 D_01C03DD0;
 extern u8 D_01C50C80[];
 
 extern void blitz_weapon_build_mdc(void);
-extern void func_01B06920(void);
+extern void reels_overdrive_state_reset(void);
 extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern void func_01B0D8B0(void *, s32);
@@ -39,14 +39,14 @@ s32 reels_overdrive_scene_init(void) {
     st->cfg = P8ParticleConfig(&D_01B17DF0, 0);
     particle_mgr_init(st, &D_01B00040, base, 0x40000);
     blitz_weapon_build_mdc();
-    func_01B06920();
+    reels_overdrive_state_reset();
     effect_set_map_color_mod(1);
     effect_sound_cue_range(&D_01C03DD0, 2, 0x16);
-    task = effect_task_alloc(D_01B064F0);
+    task = effect_task_alloc(reels_overdrive_script_task);
     task->group = 1;
     effect_task_enqueue(task);
     func_01B0D8B0(base + 0x1C8000, 0x200);
-    task = effect_task_alloc(D_01B066A8);
+    task = effect_task_alloc(reels_overdrive_particles_task);
     task->group = 2;
     effect_task_enqueue(task);
     return 0;

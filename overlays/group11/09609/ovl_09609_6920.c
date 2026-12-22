@@ -6,7 +6,7 @@ extern void func_01B020B0(void);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 
-void func_01B06920(void) {
+void reels_overdrive_state_reset(void) {
     FlightScene *work = D_01B0DF78;
     float f;
 

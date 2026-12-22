@@ -20,7 +20,7 @@ extern float bezier_eval_quad(float, float, float, float);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void effect_color_flash_start(void *, s32);
 
-void func_01B04EB8(void) {
+void reels_attack_aura_start(void) {
     FlightScene *s = D_01B0DF78;
     P8PObj *w = &s->objects[13];
     P8Vec *dst;
@@ -36,7 +36,7 @@ void func_01B04EB8(void) {
     w->rot.v.y = *(float *)(hi + (((u8 *)&s->yaw - (u8 *)s) - 0x8000));
 }
 
-void func_01B04F38(BounceFlight *arg0, float *arg1) {
+void reels_attack_hit_start_with_se(BounceFlight *arg0, float *arg1) {
     P8PObj *w;
     s32 idx;
     s32 se;
@@ -59,7 +59,7 @@ void func_01B04F38(BounceFlight *arg0, float *arg1) {
     effect_se_3d_play(D_01C03DD0, se, &w->trans, 0x100);
 }
 
-void func_01B05058(P8Task *arg0) {
+void reels_attack_ball_rebound_task_ungated(P8Task *arg0) {
     float t;
     EffectVec prev;
     BounceFlight *obj;
@@ -168,7 +168,7 @@ void func_01B05058(P8Task *arg0) {
     }
 }
 
-void func_01B053A0(P8Task *arg0) {
+void reels_attack_ball_return_task(P8Task *arg0) {
     EffectVec pos;
     BounceFlight *obj;
     BounceGroup *sub;
@@ -217,7 +217,7 @@ void func_01B053A0(P8Task *arg0) {
     }
 }
 
-void func_01B05530(P8Task *arg0) {
+void reels_attack_ball_flight_task_with_return(P8Task *arg0) {
     EffectVec pos;
     EffectVec rot;
     EffectVec zero;
@@ -255,7 +255,7 @@ void func_01B05530(P8Task *arg0) {
     blitz_weapon_draw_mdc(v280, &pos, 0x80);
 
     if (obj->remaining <= 0) {
-        func_01B04F38(obj, &v280->x);
+        reels_attack_hit_start_with_se(obj, &v280->x);
 
         if (sub->mode == 1) {
             TrailFlash *sub2 = &s->flash;
@@ -273,7 +273,7 @@ void func_01B05530(P8Task *arg0) {
             effect_color_flash_start(sub2, 0x14);
             obj->remaining = obj->duration = obj->duration + 8;
             effect_target_get_opt_pos(-1, 0xB, v260);
-            arg0->top->fn = func_01B053A0;
+            arg0->top->fn = reels_attack_ball_return_task;
         } else {
             float len;
 
@@ -312,7 +312,7 @@ void func_01B05530(P8Task *arg0) {
             obj->angularVelocity.y = -(op_random_p(0.1f) + 0.05f) * 3.1415927f;
             obj->angularVelocity.z = 0.0f;
             obj->remaining = 0x28;
-            arg0->top->fn = func_01B05058;
+            arg0->top->fn = reels_attack_ball_rebound_task_ungated;
         }
     }
 }

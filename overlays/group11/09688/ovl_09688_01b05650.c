@@ -9,12 +9,12 @@ static inline void copy_vec(void *dst, void *src)
 }
 #define COPY_VEC(dst, src) copy_vec((dst), (src))
 
-extern void D_01B05230(P8Task *);
+extern void reels_attack_ball_flight_task_underwater(P8Task *);
 extern void particle_fade_out_60f_tick(P8PObj *);
 
 extern void vec3_add_rotated_offset(float *dst, float *a1, float *a2);
 
-void func_01B05650(EffectScript *a0)
+void reels_attack_throw_step_selected(EffectScript *a0)
 {
     float v00[4];
     float v10[4];
@@ -69,7 +69,7 @@ void func_01B05650(EffectScript *a0)
     }
     ent->duration = ent->remaining;
     ent->target = target;
-    t = effect_task_alloc(D_01B05230);
+    t = effect_task_alloc(reels_attack_ball_flight_task_underwater);
     t->arg.work = ent;
     effect_task_enqueue(t);
 
@@ -83,7 +83,7 @@ void func_01B05650(EffectScript *a0)
     }
 }
 
-void func_01B058D0(EffectScript *a0)
+void reels_attack_wait_done(EffectScript *a0)
 {
     BurstGroup *subC = &D_01B0DCA8->subC;
     if (subC->count == subC->completed) {

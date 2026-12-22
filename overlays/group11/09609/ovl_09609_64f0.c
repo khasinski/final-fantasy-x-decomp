@@ -21,9 +21,9 @@ extern void shape_draw_work_reset(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_script_run(EffectScript *);
 
-void func_01B06720(void);
+void reels_overdrive_build_target_slots(void);
 
-void func_01B064F0(P8Task *arg0) {
+void reels_overdrive_script_task(P8Task *arg0) {
     FlightScene *work = D_01B0DF78;
 
     shape_draw_work_reset();
@@ -38,7 +38,7 @@ void func_01B064F0(P8Task *arg0) {
         effect_controller_poll_history();
         if (effect_script_run(&D_01B0DEF8) == 1) {
             MsRestartMagicCamera(effect_target_get_chr_id(-1));
-            func_01B06720();
+            reels_overdrive_build_target_slots();
             work->state = 2;
         }
         break;
@@ -65,7 +65,7 @@ void func_01B064F0(P8Task *arg0) {
     effect_motion_seq_update(&D_01B0DF58);
 }
 
-void func_01B066A8(void) {
+void reels_overdrive_particles_task(void) {
     FlightScene *work = D_01B0DF78;
 
     if (particle_mgr_update(&D_01B0DEB0, D_01B0DEF4) == 1) {
@@ -76,7 +76,7 @@ void func_01B066A8(void) {
     }
 }
 
-void func_01B06720(void) {
+void reels_overdrive_build_target_slots(void) {
     s32 cnt;
     s32 id;
     FlightScene *work = D_01B0DF78;

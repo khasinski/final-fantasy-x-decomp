@@ -6,7 +6,7 @@ extern void func_01B02070(void);
 extern float effect_target_get_yaw(s32);
 extern void effect_target_get_pos(s32, float *, s32);
 
-void func_01B06618(void) {
+void reels_overdrive_state_reset(void) {
     Scene9688 *work = D_01B0DCA8;
     float f;
 
