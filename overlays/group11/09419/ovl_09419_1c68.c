@@ -19,7 +19,8 @@ typedef struct {
 extern float D_01B00738[];
 extern u8 D_01B00FA0;
 extern void *D_01B00FD0;
-extern int D_01B01054;
+struct Chr;
+extern struct Chr *D_01B01054;
 extern int D_01B01060;
 extern int D_01B01170;
 extern char D_01B04078[];
@@ -37,7 +38,7 @@ int func_01B01C68(PtPool_09419_1c68 *pool)
     int i;
     PtObj_09419_1c68 *obj;
 
-    Ch_ElemGetPos((struct Chr *)D_01B01054, 1, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos(D_01B01054, 1, 0, (struct Vec4 *)pos);
     if (D_01B01060 < 0x50) {
         for (i = 0; i < 12; i++) {
             func_01B01658(pool, D_01B00FD0, pos);
