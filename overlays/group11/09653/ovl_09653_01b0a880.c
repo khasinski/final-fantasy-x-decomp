@@ -7,20 +7,23 @@ extern void g_fn_10c88(void *);
 
 void func_01B0A880(u8 *a0, int a1)
 {
-    void *msg[4];
+    union {
+        void *p[4];
+        int i[4];
+    } msg;
 
-    msg[0] = a0;
-    msg[1] = g_sym_a638;
-    msg[2] = a0;
-    g_fn_1a2e8(msg);
+    msg.p[0] = a0;
+    msg.p[1] = g_sym_a638;
+    msg.p[2] = a0;
+    g_fn_1a2e8(msg.p);
 
-    msg[0] = g_sym_0ce8;
-    msg[1] = a0;
-    g_fn_1a6f0(msg);
+    msg.p[0] = g_sym_0ce8;
+    msg.p[1] = a0;
+    g_fn_1a6f0(msg.p);
 
-    msg[0] = (void *)a1;
-    msg[1] = (void *)188;
-    g_fn_10c88(msg);
+    msg.i[0] = a1;
+    msg.i[1] = 188;
+    g_fn_10c88(msg.i);
 
     *(int *)(a0 + 0x1C) = a1;
     *(int *)(a0 + 0x2C) = 0;
