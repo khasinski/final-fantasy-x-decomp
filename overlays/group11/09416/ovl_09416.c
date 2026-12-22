@@ -46,7 +46,7 @@ extern u8 D_006A3970[];
 extern u8 D_006A39B0[];
 extern u8 D_006A3A70[];
 extern u8 D_006A3AB0[];
-extern int D_006A3BCC;
+extern void *D_006A3BCC;
 
 int func_01B00DE8(char *fmt, ...);
 void func_01B00E18(char *fmt, ...);
@@ -188,7 +188,7 @@ int func_01B00C38(void)
     D_006A3924 = &D_01B004A0;
     func_001AACA0(D_006A3A70);
     func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)D_01B00490;
+    D_006A3BCC = D_01B00490;
     if (func_0014AA50(0) != 0) {
         func_01B00E80(0x20, 0x1A);
         func_01B00E40(D_01B011B8, D_01B005E0.frame);
