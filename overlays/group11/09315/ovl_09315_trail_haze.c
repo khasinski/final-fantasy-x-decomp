@@ -160,7 +160,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
             func_002830A0(&haze);
             if (func_002832F0(&haze)) {
                 u8 *packet = draw->packet;
-                func_002B2AD8(packet, ((u32)haze.packet - (u32)packet) >> 4, haze.depth / 0x3000, 0);
+                func_002B2AD8(packet, (u32)(haze.packet - packet) >> 4, haze.depth / 0x3000, 0);
                 draw->packet = haze.packet;
             }
         }
