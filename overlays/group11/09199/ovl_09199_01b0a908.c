@@ -215,7 +215,7 @@ case_21:
                 u.m0[1] = 0;
                 func_01B194C8(u.m0);
 
-                func_0014D3F0(7, 2, (int)op_oef2_a_get(D_01B00848, 5, 0));
+                func_0014D3F0(7, 2, op_oef2_a_get(D_01B00848, 5, 0));
 
                 fp->f34 &= ~(one << i);
             }
