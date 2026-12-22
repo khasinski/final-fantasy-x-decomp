@@ -13,7 +13,7 @@ typedef struct EgoSeInit {
     int w04;
     EgoStdMat *frame;        /* 0x08 */
     EgoVec *pos;          /* 0x0C */
-    int res;                /* 0x10 */
+    struct Oef2Hdr *res;    /* 0x10 */
     int idx;                /* 0x14 */
 } EgoSeInit;
 
@@ -30,7 +30,7 @@ void func_01B0A2A8(register EgoSeInit *a)
     EgoSe *obj = a->obj;
 
     func_01B0A550(a);
-    obj->se = op_oef2_a_get((struct Oef2Hdr *)a->res, 6, a->idx);
+    obj->se = op_oef2_a_get(a->res, 6, a->idx);
     obj->frame = a->frame;
     obj->pos = a->pos;
     obj->vol = 64;
