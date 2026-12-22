@@ -76,7 +76,7 @@ typedef struct MsgD968 {
 
 #define FIELD(base, type, off) (*(type *)((u8 *)(base) + (off)))
 
-extern s32 D_01B00690;
+extern ObjPT *D_01B00690;
 extern s32 D_01B0069C;
 extern u8 D_01B007E0[];
 extern u8 D_01B007F0[];
@@ -94,7 +94,7 @@ extern u8 D_01B01E10[];
 extern u8 D_01B02010[2][0x38];
 extern u8 D_01B02080[];
 extern u8 D_01B10570[];
-extern s32 D_01B1059C;
+extern ObjPT *D_01B1059C;
 
 extern void func_01B0CAB8(void *);
 extern void func_01B08830(void *);
@@ -116,25 +116,31 @@ extern void MsEffectEndMotion(s32, s32);
 static __inline__ void call_8ed8(void *obj) { void *m = obj; func_01B08ED8(&m); }
 static __inline__ void call_f230(void *obj) { void *m = obj; func_01B0F230(&m); }
 
+typedef union {
+    u8 *p;
+    s32 i;
+    u32 u;
+} Reg2F58; /* DEBT(TYPE): unpinned split shifts $v0/$v1 parity in case 0 and case 10 */
+
 void func_01B02F58(Task_09307_01b02f58 *task)
 {
-    register s32 hv1b __asm__("$3"); /* DEBT(REG): keep D_01B01000/D_01B01360/0xC/0x01B00000 in $v1 to match retail v0/v1 parity in case 0 and case 10 */
-    register u32 r2 __asm__("$2"); /* DEBT(REG): keep D_01B0069C, D_01B01000 base, and state=10 in $v0 to match retail v0/v1 parity */
+    register Reg2F58 hv1b __asm__("$3"); /* DEBT(REG): keep D_01B01000/D_01B01360/0xC/0x01B00000 in $v1 to match retail v0/v1 parity in case 0 and case 10 */
+    register Reg2F58 r2 __asm__("$2"); /* DEBT(REG): keep D_01B0069C, D_01B01000 base, and state=10 in $v0 to match retail v0/v1 parity */
     Word packet[20];
     Work_09307_01b02f58 *work = task->work;
     Word *p4;
 
     switch (work->state) {
     case 0: {
-        u32 hv1 = 0x01B00000;
+        u8 *hv1 = (u8 *)0x01B00000;
         u8 *pA78;
-        u32 h18;
-        register u32 h20 __asm__("$20"); /* DEBT(REG): pin D_01B010A0 high half to $s4 to prevent local-alloc swap with $s3/$s5 */
-        register u32 h19 __asm__("$19"); /* DEBT(REG): pin D_01B01320 high half to $s3 to prevent local-alloc swap with $s4 */
-        register u32 h22 __asm__("$22"); /* DEBT(REG): pin D_01B01130 high half to $s6 to prevent local-alloc swap with p1400 ($s5) */
-        u32 hv0;
-        u32 v0_1000;
-        u32 h16;
+        u8 *h18;
+        register u8 *h20 __asm__("$20"); /* DEBT(REG): pin D_01B010A0 high half to $s4 to prevent local-alloc swap with $s3/$s5 */
+        register u8 *h19 __asm__("$19"); /* DEBT(REG): pin D_01B01320 high half to $s3 to prevent local-alloc swap with $s4 */
+        register u8 *h22 __asm__("$22"); /* DEBT(REG): pin D_01B01130 high half to $s6 to prevent local-alloc swap with p1400 ($s5) */
+        u8 *hv0;
+        u8 *v0_1000;
+        u8 *h16;
         Vec30 *p1490;
         u8 *p1170;
         u8 *p10a0;
@@ -145,28 +151,28 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         float f20;
         float scale;
         __asm__ volatile("" : "+r"(hv1)); /* DEBT(ORDER): split D_01B0069C hi/lo so lui v1 precedes lui s1 in case 0 entry */
-        r2 = *(s32 *)(hv1 + 0x69C);
+        r2.i = *(s32 *)(hv1 + 0x69C);
         pA78 = D_01B00A78;
-        h18 = 0x01B00000;
-        h22 = 0x01B00000;
+        h18 = (u8 *)0x01B00000;
+        h22 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(h18), "+r"(h22)); /* DEBT(ORDER): schedule lui s2/s6 before sw v0,8(sp) */
-        packet[2].i = r2;
-        h20 = 0x01B00000;
-        hv0 = 0x01B00000;
-        h19 = 0x01B00000;
+        packet[2].i = r2.i;
+        h20 = (u8 *)0x01B00000;
+        hv0 = (u8 *)0x01B00000;
+        h19 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(h20), "+r"(hv0), "+r"(h19)); /* DEBT(ORDER): schedule lui s4/v0/s3 before addiu v0,4096 */
         v0_1000 = hv0 + 0x1000;
-        h16 = 0x01B00000;
+        h16 = (u8 *)0x01B00000;
         __asm__ volatile("" : "+r"(h16)); /* DEBT(ORDER): keep lui s0 after addiu v0,4096 */
         p1490 = (Vec30 *)(h16 + 0x1490);
-        p1170 = (u8 *)(h18 + 0x1170);
-        p10a0 = (u8 *)(h20 + 0x10A0);
-        p1130 = (u8 *)(h22 + 0x1130);
-        p1320 = (u8 *)(h19 + 0x1320);
+        p1170 = h18 + 0x1170;
+        p10a0 = h20 + 0x10A0;
+        p1130 = h22 + 0x1130;
+        p1320 = h19 + 0x1320;
         __asm__("" : "+r"(p1490)); /* DEBT(ORDER): keep addiu s0,5264 before addiu s2/s4/s6/s3 */
         a0 = &packet[0];
         __asm__ volatile("" : "+r"(a0)); /* DEBT(ORDER): place move a0,sp before sw v0,0(sp) and addiu s5,s0,-144 */
-        packet[0].ptr = (void *)v0_1000;
+        packet[0].ptr = v0_1000;
         p1400 = p1490 - 3;
         packet[1].ptr = pA78;
         packet[3].b[0] = 0;
@@ -187,11 +193,11 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         {
             Word *a0c = &packet[0];
             void *v0c;
-            hv1b = (s32)D_01B01000;
+            hv1b.p = D_01B01000;
             __asm__("" : "+r"(hv1b)); /* DEBT(ORDER): prevent +0x58 offset folding into lw 4184(v1) */
-            v0c = FIELD(hv1b, void *, 0x58);
-            hv1b = 0xC;
-            FIELD(p1170, s32, 0x154) = hv1b;
+            v0c = FIELD(hv1b.p, void *, 0x58);
+            hv1b.i = 0xC;
+            FIELD(p1170, s32, 0x154) = hv1b.i;
             FIELD(p1170, void *, 0x150) = v0c;
             packet[0].ptr = p1490;
             packet[1].ptr = pA78;
@@ -247,21 +253,21 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         packet[1].ptr = pA78;
         func_01B08360(&packet[0]);
 
-        r2 = 0x01B00000;
+        r2.p = (u8 *)0x01B00000;
         *(s32 *)&p1400->f20 = 0;
         __asm__("" : "+r"(r2)); /* DEBT(ORDER): split D_01B01000 hi/lo around sw zero,32(s5) and prevent +0x58 fold */
-        r2 += 0x1000;
+        r2.p += 0x1000;
         __asm__("" : : "r"(r2)); /* DEBT(ORDER): keep addiu v0,4096 before sw zero,36(s5) */
         *(s32 *)&p1400->f24 = 0;
-        scale = func_00110AF0(FIELD(r2, void *, 0x58));
+        scale = func_00110AF0(FIELD(r2.p, void *, 0x58));
 
         {
             float q = -15.0f / scale;
             p1400->f2C = f20;
             {
                 Word *a0g;
-                hv1b = (s32)D_01B01360;
-                packet[0].ptr = (void *)hv1b;
+                hv1b.p = D_01B01360;
+                packet[0].ptr = hv1b.p;
                 packet[1].ptr = pA78;
                 a0g = &packet[0];
                 packet[2].ptr = p1400;
@@ -273,8 +279,8 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         }
 
         func_01B02E58(D_01B02080);
-        r2 = 10;
-        work->state = r2;
+        r2.u = 10;
+        work->state = r2.u;
         goto case10_body; /* DEBT(GOTO): skip redundant address setup on fallthrough to case 10 */
     }
     case 10:
@@ -283,9 +289,9 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         Word *p8;
 
         {
-            hv1b = 0x01B00000;
+            hv1b.p = (u8 *)0x01B00000;
             __asm__("" : "+r"(hv1b)); /* DEBT(ORDER): keep lui v1,0x1b0 before li a1,186 and prevent GCSE hoisting of D_01B00690 */
-            func_001CE050(*(s32 *)(hv1b + 0x69C), 0xBA);
+            func_001CE050(*(s32 *)(hv1b.p + 0x69C), 0xBA);
         }
         p8 = &packet[8];
         p8[0].ptr = D_01B00AC0;
@@ -295,15 +301,15 @@ void func_01B02F58(Task_09307_01b02f58 *task)
 
         {
             Word *a0;
-            u32 p1000;
-            hv1b = 0x01B00000;
+            u8 *p1000;
+            hv1b.p = (u8 *)0x01B00000;
             a0 = &packet[0];
             __asm__ volatile("" : "+r"(hv1b), "+r"(a0)); /* DEBT(ORDER): keep move a0,sp between lui v1 and addiu v0,v1,4096 before sw s7,8(sp) */
-            p1000 = hv1b + 0x1000;
+            p1000 = hv1b.p + 0x1000;
             packet[2].ptr = p4;
-            hv1b = -0x71C;
-            packet[0].ptr = (void *)p1000;
-            packet[3].i = hv1b;
+            hv1b.i = -0x71C;
+            packet[0].ptr = p1000;
+            packet[3].i = hv1b.i;
             func_01B05010(a0);
         }
 
@@ -368,20 +374,20 @@ void func_01B02F58(Task_09307_01b02f58 *task)
                 ((MsgE1D8 *)&packet[8])->obj = (ObjET *)p1C10;
                 m->a98 = D_01B00A98;
                 ((MsgE1D8 *)&packet[8])->node = (ObjCT *)p1580;
-                ((MsgE1D8 *)&packet[8])->p3 = (ObjPT *)D_01B1059C;
+                ((MsgE1D8 *)&packet[8])->p3 = D_01B1059C;
                 m->p570 = D_01B10570;
                 m->flag = 3;
                 func_01B0E1D8(m);
             }
 
             {
-                s32 d690 = D_01B00690;
+                ObjPT *d690 = D_01B00690;
                 u8 *p2010 = D_01B02010[0];
                 u8 *p07C0 = D_01B007C0;
                 u8 *p2048 = p2010 + 0x38;
 
                 packet[8].ptr = p2010;
-                packet[12].i = d690;
+                packet[12].ptr = d690;
                 p8[1].ptr = p0A78;
                 packet[10].ptr = p1580;
                 p8[3].ptr = p07C0;
@@ -394,12 +400,12 @@ void func_01B02F58(Task_09307_01b02f58 *task)
 
                 {
                     MsgD968 *m = (MsgD968 *)p8;
-                    s32 d690b = D_01B00690;
+                    ObjPT *d690b = D_01B00690;
                     ((MsgD968 *)&packet[8])->obj = (ObjET *)p2048;
                     m->a78 = p0A78;
                     ((MsgD968 *)&packet[8])->node = (ObjCT *)p1580;
                     m->p07C0 = (ObjDT *)p07C0;
-                    ((MsgD968 *)&packet[8])->d690 = (ObjPT *)d690b;
+                    ((MsgD968 *)&packet[8])->d690 = d690b;
                     m->flag = 1;
                     func_01B0D968(m);
                 }
@@ -454,7 +460,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
                 ((MsgE1D8 *)&packet[8])->obj = (ObjET *)p1D10;
                 m->a98 = D_01B00A98;
                 ((MsgE1D8 *)&packet[8])->node = (ObjCT *)p1820;
-                ((MsgE1D8 *)&packet[8])->p3 = (ObjPT *)D_01B1059C;
+                ((MsgE1D8 *)&packet[8])->p3 = D_01B1059C;
                 m->p570 = D_01B10570;
                 ((MsgE1D8 *)&packet[8])->flag = 0;
                 func_01B0E1D8(m);
@@ -501,7 +507,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
                 ((MsgE1D8 *)&packet[8])->obj = (ObjET *)p1E10;
                 m->a98 = D_01B00A98;
                 ((MsgE1D8 *)&packet[8])->node = (ObjCT *)p1970;
-                ((MsgE1D8 *)&packet[8])->p3 = (ObjPT *)D_01B1059C;
+                ((MsgE1D8 *)&packet[8])->p3 = D_01B1059C;
                 m->p570 = D_01B10570;
                 m->flag = 1;
                 func_01B0E1D8(m);
