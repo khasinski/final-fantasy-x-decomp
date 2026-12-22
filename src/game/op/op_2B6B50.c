@@ -11,6 +11,7 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/platform_cd.h"
 #include "op_vu0.h"
+#include "op_md_scratch.h"
 
 extern s32 D_004F4140[];
 
@@ -822,78 +823,6 @@ typedef struct {
 #define MODEL_COMPACT(spr) ((ModelCompactDraw *)(spr))
 #define MODEL_EXTRA(spr) ((ModelExtraDraw *)(spr))
 
-typedef struct {
-    u64 control, registers;
-} ModelGifTag;
-
-typedef union {
-    float values[16];
-    u_long128 row[4];
-} ModelScratchMatrix;
-
-/* Shared with the OP_MD_DRAW VU blocks. The counters occupy a single
- * quadword cleared before dispatch. The following GIF tag is read with lq. */
-typedef struct {
-    u8 reserved[0x180];
-    u8 *orderingTable;
-    u8 pad184[0x5C];
-    s32 triangles, quads;
-    u8 pad1E8[8];
-    ModelGifTag primitiveTag;
-    ModelScratchMatrix clipMatrix;
-    ModelScratchMatrix modelMatrix;
-    ModelGifTag clipTag;
-    ModelGifTag *activeTag;
-    u8 pad294[0x2C];
-    u16 packetBytes, packetQwords;
-    u8 pad2C4[0x0C];
-    /* The one8 path clears the three pointers together with sq. */
-    u8 *dmaStart;
-    u8 *primitiveStart;
-    u8 *bucket;
-    u8 pad2DC[4];
-    ModelGifTag adTag;
-    u8 pad2F0[0x10];
-    /* Only the first five quadwords of the request are copied. The VU
-     * loops reuse the tail for normalized color, UV scroll and specular. */
-    union {
-        OpMdDrawReq request;
-        struct {
-            u8 requestPrefix[0x50];
-            Vec4 color;
-            s32 uvScroll[4];
-            Vec4 specular;
-        } shading;
-    } state;
-    u8 pad380[0x10];
-    u8 *normals; /* the clipping path uses this slot for screen coordinates */
-    u8 *vertices;
-    u8 *clip;
-    u8 *fog;
-    u8 pad3A0[0x30];
-    /* VU0 draw loops borrow the full 128-bit EE registers in reverse slot order. */
-    u_long128 savedS2, savedS1, savedS0;
-} ModelRenderScratch;
-
-/* The draw macros use consecutive quadword displacements from each base. */
-typedef char ModelRenderSlotCheck[
-    (offsetof(ModelRenderScratch, state.shading.uvScroll) == offsetof(ModelRenderScratch, state.shading.color) + 16 &&
-     offsetof(ModelRenderScratch, state.shading.specular) == offsetof(ModelRenderScratch, state.shading.color) + 32 &&
-     offsetof(ModelRenderScratch, savedS1) == offsetof(ModelRenderScratch, savedS2) + 16 &&
-     offsetof(ModelRenderScratch, savedS0) == offsetof(ModelRenderScratch, savedS2) + 32) ? 1 : -1];
-
-/* Extended flat triangles omit the three vertex color words. */
-typedef struct {
-    u16 v[3], pad;
-    u32 uv[3];
-    u16 n[3], pad1A;
-} OmdFlatTriangle;
-
-typedef struct {
-    OmdG3 face;
-    u8 reserved14[12];
-} OmdTriangle20;
-
 #include "op_md_vu0.h"
 
 #define MODEL_RENDER(spr) ((ModelRenderScratch *)(spr))
@@ -976,13 +905,13 @@ u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = nextSpr;
     }
 
-    OP_MD_COPY_QW(reqBuf, reqPtr);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30);
+    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
     {
         u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
     }
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
@@ -1344,13 +1273,13 @@ u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
         ((u8 **)r5)[spIdx] = (u8 *)r3;
     }
 
-    OP_MD_COPY_QW(reqBuf, reqPtr);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30);
+    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
     {
         u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
     }
     reqPtr = (u8 *)reqBuf;
     __asm__("" : "+r"(reqBuf)); /* DEBT(ORDER): keep reqBuf in $s6 for 0x34/0x38 accesses */
@@ -1938,13 +1867,13 @@ u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *reqArg)
         ((u8 **)r5)[spIdx] = nextSpr;
     }
 
-    OP_MD_COPY_QW(reqBuf, reqPtr);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30);
+    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
     {
         r5 = reqPtr + 0x40;
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, (u8 *)r5);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, (u8 *)r5, 4);
     }
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
@@ -2134,13 +2063,13 @@ u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
 
     {
         u8 *reqPtr = (u8 *)reqArg;
-        OP_MD_COPY_QW(reqBuf, reqPtr);
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10);
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20);
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30);
+        OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
         {
             u8 *src4 = reqPtr + 0x40;
-            OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
+            OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
         }
     }
     MMI_SQ_ZERO(0x1E0, spr2);
@@ -2491,13 +2420,13 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = nextSpr;
     }
 
-    OP_MD_COPY_QW(reqBuf, reqPtr);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30);
+    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
     {
         u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
     }
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
@@ -2762,13 +2691,13 @@ u8 *op_md_one8_fog(OmdH *omd, OpMdDrawReq *reqArg)
         spTab[spIdx] = (u8 *)st3;
     }
 
-    OP_MD_COPY_QW(reqBuf, reqPtr);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30);
+    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
     {
         u8 *src4 = reqPtr + 0x40;
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, src4);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, src4, 4);
     }
     reqPtr = (u8 *)reqBuf;
     MMI_SQ_ZERO(0x1E0, spr2);
@@ -2985,13 +2914,13 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
         ((u8 **)r5)[spIdx] = (u8 *)r3;
     }
 
-    OP_MD_COPY_QW(reqBuf, reqPtr);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20);
-    OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30);
+    OP_MD_COPY_REQUEST(reqBuf, reqPtr, 0);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.uv, reqPtr + 0x10, 1);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.matrix, reqPtr + 0x20, 2);
+    OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.viewMatrix, reqPtr + 0x30, 3);
     {
         r5 = reqPtr + 0x40;
-        OP_MD_COPY_QW(&MODEL_RENDER(spr)->state.request.x40, (u8 *)r5);
+        OP_MD_COPY_REQUEST(&MODEL_RENDER(spr)->state.request.x40, (u8 *)r5, 4);
     }
     reqPtr = (u8 *)reqBuf;
 
