@@ -149,7 +149,7 @@ static __inline__ void start_effect(SceneAnimationInit *f, SceneAnimationInit *e
     (node).value[1] = 1.0f; \
     (node).value[2] = 1.0f; \
     (node).value[3] = (factor); \
-    asm("" : "=m"((message).scale) : "f"(factor)); \
+    __asm__("" : "=m"((message).scale) : "f"(factor)); \
 }
 
 void func_01B07890(Task_09621_scene *task)
@@ -171,7 +171,7 @@ again:
         Args *p;
         ComponentTransformInit *q;
         /* DEBT(REG): Keep the X angle in a2 while the transform message is filled. */
-        register int x asm("$6");
+        register int x __asm__("$6");
         int y;
         int z;
 
@@ -180,11 +180,11 @@ again:
         p = &a;
         /* DEBT(FAKE): The dummy output keeps both node addresses live before
          * the object store. The assignment below overwrites it immediately. */
-        asm("" : "=m"(a.attach.init.object) : "r"(&w->tracking), "r"(&w->positionNode));
+        __asm__("" : "=m"(a.attach.init.object) : "r"(&w->tracking), "r"(&w->positionNode));
         /* DEBT(ORDER): Store the position node before the tracking source. */
         *(void *volatile *)&a.attach.init.object = &w->positionNode;
         /* DEBT(ORDER): Require the parent address before storing the source. */
-        asm("" : : "r"(D_01B00BB0));
+        __asm__("" : : "r"(D_01B00BB0));
         a.attach.init.source = &w->tracking;
         p->attach.init.parent = D_01B00BB0;
         func_01B11028(p);
@@ -200,7 +200,7 @@ again:
         q = &a.attach.command;
         {
             /* DEBT(REG): Build the transform address in a0 before passing the message. */
-            register void *node asm("$4");
+            register void *node __asm__("$4");
             node = &w->transforms[0];
             a.attach.command.object = node;
             a.attach.command.position = &w->positionNode;
@@ -288,11 +288,11 @@ again:
         {
             Args *rampArgs;
             /* DEBT(ORDER): Form the actor address before storing the initial ramp value. */
-            asm("" : : "r"(&w->actor));
+            __asm__("" : : "r"(&w->actor));
             p->ramp.value = 1.0f;
             rampArgs = p;
             /* DEBT(ORDER): Finish the object store before copying the argument pointer. */
-            asm("");
+            __asm__("");
             a.ramp.object = &w->actor;
             p->ramp.duration = 10;
             func_01B0D840(rampArgs);
@@ -465,31 +465,31 @@ again:
     case 10: {
         Args *p;
         /* DEBT(REG): Reuse s0 for the tracking node once p holds the message. */
-        register TrackingTransform *tracking asm("$16");
+        register TrackingTransform *tracking __asm__("$16");
         /* DEBT(REG): Use the EE stack pointer to address the actor scratch vector. */
-        register u8 *stack asm("$29");
+        register u8 *stack __asm__("$29");
         /* DEBT(REG): Use s7 for the reference vector in the final center calculation. */
-        register float *base asm("$23");
+        register float *base __asm__("$23");
         /* DEBT(REG): Accumulate the accepted actor count in s4 across calls. */
-        register int count asm("$20");
+        register int count __asm__("$20");
         int i;
         float *start;
         float *center;
         /* DEBT(REG): Reload the center pointer in v0 for the final VU0 store. */
-        register float *dst asm("$2");
+        register float *dst __asm__("$2");
         float *sum;
         float inverse;
         int limit;
 
         /* DEBT(REG): The message starts in s0 before its copy to s3. */
-        register Args *initial asm("$16");
+        register Args *initial __asm__("$16");
 
         initial = &a;
         /* DEBT(ORDER): Materialize the stack address before s0 is reused. */
-        asm("" : : "r"(initial));
+        __asm__("" : : "r"(initial));
         p = initial;
         /* DEBT(ORDER): Materialize both the message and parent addresses before the stores. */
-        asm("" :  : "r"(D_01B00970));
+        __asm__("" :  : "r"(D_01B00970));
         tracking = &w->tracking;
         p->reparent.parent = D_01B00970;
         a.reparent.object = tracking;
@@ -597,10 +597,10 @@ again:
             /* DEBT(ORDER): Keep the target load between the two horizontal scale stores. */
             volatile PulseArgs_09621_scene *ordered = &p->pulse;
             /* DEBT(REG): Reuse f0 for duration after storing the final horizontal scale. */
-            register float duration asm("$f0");
+            register float duration __asm__("$f0");
             void *target;
             /* DEBT(FAKE): The dummy output schedules all five constants before the first store. */
-            asm("" : "=m"(p->pulse.finalX)
+            __asm__("" : "=m"(p->pulse.finalX)
                 : "f"(finalX), "f"(initialX), "f"(initialY), "f"(finalY), "f"(initialGain));
             ordered->finalX = finalX;
             target = *(void *volatile *)&w->pulseTarget;
@@ -609,10 +609,10 @@ again:
             ordered->finalY = finalY;
             ordered->initialGain = initialGain;
             /* DEBT(ORDER): Delay the reload of f0 until the initial gain is stored. */
-            asm("" : "+m"(p->pulse.initialGain) : : "$f0");
+            __asm__("" : "+m"(p->pulse.initialGain) : : "$f0");
             duration = 20.0f;
             /* DEBT(FAKE): Keep the duration load ahead of clearing the final gain. */
-            asm("" : "=m"(a.pulse.finalGain));
+            __asm__("" : "=m"(a.pulse.finalGain));
             *(volatile float *)&a.pulse.finalGain = 0.0f;
             *(void *volatile *)&a.pulse.target = target;
             p->pulse.duration = duration;

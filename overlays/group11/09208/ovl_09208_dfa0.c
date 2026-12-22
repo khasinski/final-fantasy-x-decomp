@@ -198,7 +198,7 @@ static inline void prepareParticleRestart(EgoPartArg *command, EgoPartArg *messa
     EgoPartRes *resource = programs;
     struct HeapMgr *data = table;
     /* DEBT(REG): Use v1 for the parent while a0 holds the particle node. */
-    register EgoNode *parent asm("$3") = owner;
+    register EgoNode *parent __asm__("$3") = owner;
     command->obj = object;
     message->parent = parent;
     command->transform = transform;
@@ -356,7 +356,7 @@ dispatch:
         SceneCommand_09208 *message;
         float *effectVector;
         /* DEBT(REG): Keep the actor position in s5 and the effect vector in s6 across light setup. */
-        register float *position asm("$21");
+        register float *position __asm__("$21");
         if (MsGetSummonerNum(D_01B00904) == 0xFF) {
             message = &command;
             message->character.parent = &D_01B00CF0;
@@ -487,7 +487,7 @@ dispatch:
             message->resource.parent = r17;
             arg = &message->resource;
             /* DEBT(ORDER): Prepare the argument before storing the header pointer. */
-            asm("" : "+r"(r17), "+r"(arg));
+            __asm__("" : "+r"(r17), "+r"(arg));
             command.resource.resource = resource;
             command.resource.object = &D_01B0B8C0[0];
             command.resource.target = center;
@@ -520,8 +520,8 @@ dispatch:
             {
                 /* DEBT(ORDER): Local aliases make GCC reload both array bases
                    after node initialization instead of sharing the earlier high half. */
-                extern EgoVec scales[4] asm("D_01B09080");
-                extern SceneTranslation translations[2] asm("D_01B08F40");
+                extern EgoVec scales[4] __asm__("D_01B09080");
+                extern SceneTranslation translations[2] __asm__("D_01B08F40");
                 EgoVec *scale = &scales[0];
                 EgoStdMatInit *link = &command.component;
                 r2.p = &D_01B00AB0;
@@ -541,7 +541,7 @@ dispatch:
             func_01B1BF88(&message->particle);
             /* DEBT(FAKE): The index is dead after the call. A dummy output prevents
                GCC from merging the program 5 and program 8 call sequences. */
-            asm("" : "+m"(command.particle.idx));
+            __asm__("" : "+m"(command.particle.idx));
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
@@ -640,14 +640,14 @@ dispatch:
                 EgoNode *parent;
                 void *heap;
                 /* DEBT(FAKE): Artificial v1 clobber makes GCC use a0 for the table address. */
-                asm("" : : : "$3");
+                __asm__("" : : : "$3");
                 r6 = D_01B1E36C;
                 parent = &D_01B00D30;
                 message->particle.parent = parent;
                 command.particle.res = r6;
                 heap = &D_01B1E340;
                 /* DEBT(ORDER): Finish forming the heap address before storing program 8. */
-                asm("" : : "r"(heap));
+                __asm__("" : : "r"(heap));
                 message->particle.heap = heap;
                 r5 = 8;
                 message->particle.idx = r5;
@@ -747,7 +747,7 @@ dispatch:
                 command.color.transition = color;
                 message->color.step = step;
                 /* DEBT(ORDER): Load the unit scale into f20 after the fade call. */
-                asm("" : "+m"(command.color.step) : : "$f20");
+                __asm__("" : "+m"(command.color.step) : : "$f20");
                 message->color.repetitions = 1;
             }
             EgoFlash_start_fade(&message->color);
@@ -893,7 +893,7 @@ dispatch:
     case 0x33: {
         TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
         /* DEBT(FAKE): Reserve s1 for the later resource node so the header base stays in s2. */
-        asm volatile("" ::: "$17");
+        __asm__ volatile("" ::: "$17");
         D_01B0BC50.state = 0x19A;
         scaleNode0->v.w = 0.0385f;
         scaleNode0->v.x = 1.0f;
@@ -915,12 +915,12 @@ dispatch:
                 *(void *volatile *)&message->parent = &D_01B00CF0;
                 source = &D_01B00AB0;
                 /* DEBT(ORDER): Prepare the source before reusing v0 for the target. */
-                asm("" : "+r"(source));
+                __asm__("" : "+r"(source));
                 message->source = source;
                 command.resource.target = translation0;
                 /* DEBT(FAKE): End the dummy a0 range and delay the header store until the
                  * target is written. The next assignment supplies the actual header. */
-                asm("" : "+m"(command.resource.target), "=m"(command.resource.resource) : "r"(r4), "r"(index));
+                __asm__("" : "+m"(command.resource.target), "=m"(command.resource.resource) : "r"(r4), "r"(index));
                 command.resource.resource = resource;
                 message->index = index;
                 {
@@ -966,12 +966,12 @@ dispatch:
                 r5 = 5;
                 r17 = &D_01B0B8C0[4];
                 /* DEBT(FAKE): Create a dummy a0 live range across address calculations. */
-                asm("" : "=r"(r4));
+                __asm__("" : "=r"(r4));
                 *(void *volatile *)&message->parent = &D_01B00CF0;
                 *(void *volatile *)&message->source = &D_01B00AB0;
                 command.resource.target = positionEffect0;
                 /* DEBT(FAKE): End the dummy range with the index ready at the target store. */
-                asm("" : "+m"(command.resource.target) : "r"(r4), "r"(r5));
+                __asm__("" : "+m"(command.resource.target) : "r"(r4), "r"(r5));
                 command.resource.resource = resource;
                 message->index = r5;
                 ((ResourceNodeInit *)&command)->object = r17;

@@ -267,7 +267,7 @@ static __inline__ void calc_center(float *dst)
     s32 n;
     /* DEBT(REG): retail keeps the hit position address in s0 for the whole scan; without the pin the
        inlined array address and this pointer get separate registers joined by a copy. */
-    register float *p asm("$16");
+    register float *p __asm__("$16");
 
     n = 0;
     sceVu0CopyVector(origin, D_01B009A0);

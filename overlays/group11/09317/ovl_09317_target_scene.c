@@ -285,7 +285,7 @@ static __inline__ void calc_center(float *dst)
     s32 n;
     /* DEBT(REG): retail keeps the hit position address in s4 for the whole scan; without the pin the
        inlined array address and this pointer get separate registers joined by a copy. */
-    register float *p asm("$20");
+    register float *p __asm__("$20");
 
     /* i is mentioned first so that it is numbered, and allocated, ahead of n. */
     n = i = 0;

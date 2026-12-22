@@ -169,7 +169,7 @@ static inline void setup_animation(Msg50 *msg, Msg50 *m, AnimationNode *node,
 {
     int selected = program;
     /* DEBT(REG): Keep the loaded animation programs in a2 while filling the message. */
-    register AnimationPrograms *resource asm("$6") = D_01B1C15C;
+    register AnimationPrograms *resource __asm__("$6") = D_01B1C15C;
     u8 *data = D_01B1C130;
     msg->animation.object = node;
     m->animation.parent = &D_01B00D30;
@@ -229,7 +229,7 @@ void func_01B0C000(ArgC000 *arg)
     ColorTransition *p6f30 = &D_01B06F30;
     /* DEBT(ORDER): Give states 12, 13, 22 and 40 a separate reference to the same
        rotation array so GCC reloads it after the position address. */
-    extern u8 sharedRotation[] asm("D_01B07750");
+    extern u8 sharedRotation[] __asm__("D_01B07750");
     u8 *rotationBase = sharedRotation;
     SceneCharacterTransform *p6bd0 = &D_01B06BD0;
     u8 *scaleNode = D_01B00A50;
@@ -314,7 +314,7 @@ retry:
             ((TransformNodeInit *)r2)->scale = scaleNode;
             /* DEBT(ORDER): Keep the command in v0 through the scale store
                before preparing the position and rotation addresses. */
-            asm("" : "+r"(r2));
+            __asm__("" : "+r"(r2));
             position = D_01B00A20;
             ((TransformNodeInit *)r2)->position = position;
             ((TransformNodeInit *)r2)->parent = &D_01B00CF0;
@@ -454,10 +454,10 @@ retry:
                 m50.transform.object = p7cf0;
                 m->transform.componentData = &D_01B00AB0;
                 /* DEBT(ORDER): Keep the W store after component data while using a separate position pointer. */
-                asm("" : "+r"(r4) : "m"(m50.transform.componentData));
+                __asm__("" : "+r"(r4) : "m"(m50.transform.componentData));
                 /* DEBT(ORDER): Keep r4 in a0 through the object store
                    so the position address is ready before the parent store. */
-                asm("" : "+m"(m50.transform.object) : "r"(r4));
+                __asm__("" : "+m"(m50.transform.object) : "r"(r4));
                 ((EgoVec *)r4)->v.w = 1.0f;
                 m->transform.parent = &D_01B00CF0;
                 m50.transform.position = p7390;
@@ -497,7 +497,7 @@ retry:
             {
                 void *parent;
                 /* DEBT(FAKE): Artificial v1 clobber selects a0 for the table address. */
-                asm("" : : : "$3");
+                __asm__("" : : : "$3");
                 r6 = D_01B1C15C;
                 parent = &D_01B00D30;
                 m->animation.parent = parent;
@@ -511,7 +511,7 @@ retry:
                 r3.p = &D_01B08CB0[3];
                 r5.p = &D_01B077B0[3];
                 /* DEBT(ORDER): Form both addresses before the final two stores. */
-                asm("" : "+r"(r3.p), "+r"(r5.p));
+                __asm__("" : "+r"(r3.p), "+r"(r5.p));
                 m50.animation.object = r3.p;
                 m50.animation.transform = r5.p;
             }
@@ -591,7 +591,7 @@ retry:
                 m50.color.transition = p6f30;
                 m->color.step = step;
                 /* DEBT(ORDER): Delay the unit scale load until after the fade call. */
-                asm("" : "+m"(m50.color.step) : : "$f20");
+                __asm__("" : "+m"(m50.color.step) : : "$f20");
                 m->color.repetitions = 1;
             }
             EgoFlash_start_fade(&m->color);
@@ -756,12 +756,12 @@ retry:
                 *(void *volatile *)&message->parent = &D_01B00CF0;
                 source = &D_01B00AB0;
                 /* DEBT(ORDER): Prepare the source before reusing v0 for the target. */
-                asm("" : "+r"(source));
+                __asm__("" : "+r"(source));
                 message->source = source;
                 m50.resource.target = p7130;
                 /* DEBT(ORDER): Keep the header live until the target is stored so its
                    store separates the two halves of the node address. */
-                asm("" : "+r"(resource) : "r"(r4), "r"(r5.i), "m"(m50.resource.target));
+                __asm__("" : "+r"(resource) : "r"(r4), "r"(r5.i), "m"(m50.resource.target));
                 m50.resource.resource = resource;
                 message->index = r5.i;
                 {
@@ -806,12 +806,12 @@ retry:
                 r5.i = 5;
                 r17 = &D_01B09AB0[4];
                 /* DEBT(FAKE): Create a dummy a0 live range across address calculations. */
-                asm("" : "=r"(r4));
+                __asm__("" : "=r"(r4));
                 *(void *volatile *)&message->parent = &D_01B00CF0;
                 *(void *volatile *)&message->source = &D_01B00AB0;
                 m50.resource.target = p5280;
                 /* DEBT(FAKE): End the dummy range with the index ready at the target store. */
-                asm("" : "+m"(m50.resource.target) : "r"(r4), "r"(r5.i));
+                __asm__("" : "+m"(m50.resource.target) : "r"(r4), "r"(r5.i));
                 m50.resource.resource = resource;
                 message->index = r5.i;
                 message->object = r17;
@@ -993,10 +993,10 @@ retry:
         ((Msg50 *)r3.p)->lightFade.endThreshold = 1.0f;
         *(u32 *)&D_01B09DC0.state = 10000;
         /* DEBT(ORDER): Keep the message pointer live across the first shutdown signal. */
-        asm("" : "+r"(r3.p) : "m"(D_01B09DC0.state));
+        __asm__("" : "+r"(r3.p) : "m"(D_01B09DC0.state));
         call = r3.p;
         /* DEBT(ORDER): Keep the argument move between the stores to factors[3] and factors[2]. */
-        asm("" : "+r"(call));
+        __asm__("" : "+r"(call));
         p6d30->factors[2] = 1.0f;
         p6d30->factors[1] = 1.0f;
         p6d30->factors[0] = 1.0f;

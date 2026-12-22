@@ -45,10 +45,10 @@ static inline void build_strip(Strip *s) {
     Strip *sv = s;
     u8 *p;
     /* DEBT(REG): Keep the first colour destination in a1 through the scale calculation. */
-    register u32 *c0p asm("$5");
+    register u32 *c0p __asm__("$5");
     u32 *c1p;
     /* DEBT(REG): Hold the final colour destination in v1 across the VU conversions. */
-    register u32 *c2p asm("$3");
+    register u32 *c2p __asm__("$3");
     TrailHeader *header;
     EgoFloat4 *vertices;
     TrailPrim *primitive;
@@ -56,7 +56,7 @@ static inline void build_strip(Strip *s) {
     float t, step = 1.0f;
     int row, index;
     /* DEBT(REG): Load the 255.0f bit pattern in v0 for the transfer to vf31. */
-    register u32 scale asm("$2");
+    register u32 scale __asm__("$2");
     u32 c0, c1, c2;
 
     p = s->backing;

@@ -216,7 +216,7 @@ void ovl_09114_b778(ArgB778 *update)
     case 150: {
         EgoChr *p4af0 = &D_01B04AF0;
         /* DEBT(REG): Retain the position buffer in s4 across the scene lookup. */
-        register float *characterPosition asm("$20");
+        register float *characterPosition __asm__("$20");
         SceneCommand *first = &work.first;
         SceneVectorNode *translation = p5060 - 9;
         SceneRotationNode *rotationNode = p51e0 - 4;
