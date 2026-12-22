@@ -4,7 +4,7 @@
 extern float D_01B007AC;
 extern HeapCfg *D_01B00800;
 extern HeapMgr D_01B00808;
-extern int D_01B00A4C;
+extern void *D_01B00A4C;
 
 
 int func_01B015B0(Slot80 *a0)
