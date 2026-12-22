@@ -13,9 +13,7 @@ typedef struct {
 extern u8 D_01B0A228[];
 extern Ovl09494Work_09437 *D_01B0A310;
 
-struct Chr;
-
-extern int func_01B03630(int);
+extern void *func_01B03630(int);
 extern void func_01B037E8(int, void *, int);
 extern float func_01B03B58(int);
 extern void func_01B04A58(int, void *);
@@ -33,7 +31,7 @@ void func_01B01F90(void)
 void func_01B01FE0(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
-    func_00297CE8((struct Chr *)w->w1F14);
+    func_00297CE8(w->w1F14);
     w->w1F14 = -1;
 }
 
