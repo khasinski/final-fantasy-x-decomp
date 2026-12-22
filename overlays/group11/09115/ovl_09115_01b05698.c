@@ -162,13 +162,13 @@ static __inline__ void p6_e7c0_c10b(void *a0, void *a1, void *a2, void *a3, void
     func_01B0E7C0(mp);
 }
 
-static __inline__ void p6_11798(void *a0, void *a1, void *a2, s32 a3, void *a4, s32 a5)
+static __inline__ void p6_11798(void *a0, void *a1, void *a2, void *a3, void *a4, s32 a5)
 {
     struct {
         void *a0;
         void *a1;
         void *a2;
-        s32 a3;
+        void *a3;
         void *a4;
         s32 a5;
     } msg;
@@ -181,18 +181,18 @@ static __inline__ void p6_11798(void *a0, void *a1, void *a2, s32 a3, void *a4, 
     func_01B11798(&msg);
 }
 
-static __inline__ void p6_11798_c0a(void *a1, void *a2, s32 a3, void *a4, s32 a5)
+static __inline__ void p6_11798_c0a(void *a1, void *a2, void *a3, void *a4, s32 a5)
 {
     struct {
         void *a0;
         void *a1;
         void *a2;
-        s32 a3;
+        void *a3;
         void *a4;
         s32 a5;
     } msg;
     /* DEBT(REG): keep D_01B13B5C in $2 (v0) instead of $3 (v1) during case 0 stream 0 setup. */
-    register s32 r2 __asm__("$2") = a3;
+    register void *r2 __asm__("$2") = a3;
     void *p42f0;
     /* DEBT(REG): keep &msg in $4 (a0) so obj->order = 0 schedules after lui v0, %hi(D_01B042F0). */
     register void *mp __asm__("$4");
@@ -211,18 +211,18 @@ static __inline__ void p6_11798_c0a(void *a1, void *a2, s32 a3, void *a4, s32 a5
     func_01B11798(mp);
 }
 
-static __inline__ void p6_11798_c0b(void *a0, void *a1, void *a2, s32 a3, void *a4, s32 a5)
+static __inline__ void p6_11798_c0b(void *a0, void *a1, void *a2, void *a3, void *a4, s32 a5)
 {
     struct {
         void *a0;
         void *a1;
         void *a2;
-        s32 a3;
+        void *a3;
         void *a4;
         s32 a5;
     } msg;
     /* DEBT(REG): keep D_01B13B5C in $2 (v0) instead of swapping $2/$3 with &D_01B046F0[0]. */
-    register s32 r2 __asm__("$2") = a3;
+    register void *r2 __asm__("$2") = a3;
     void *mp;
     /* DEBT(ORDER): keep $4 free for &msg and hold a0/a2/a5 live across r2 load. */
     __asm__("" : "+r"(r2) : "r"(a0), "r"(a2), "r"(a5) : "$4");
@@ -473,7 +473,7 @@ again:
                     func_01B0E7C0(p);
                 }
                 {
-                    s32 d3b5c = D_01B13B5C;
+                    void *d3b5c = D_01B13B5C;
                     void *paa8 = D_01B00AA8;
                     /* DEBT(REG): keep D_01B13B30 in $5 (a1) instead of $8 (t0) across 11798 setup. */
                     register void *p3b30 __asm__("$5");
@@ -488,7 +488,7 @@ again:
                     p3fa0->order = one;
                     p[1].p = paa8;
                     two = 2;
-                    msg[3] = (void *)d3b5c;
+                    msg[3] = d3b5c;
                     p[4].p = p3b30;
                     p[5].i = two;
                     msg[0] = p4af0;

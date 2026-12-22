@@ -241,7 +241,7 @@ again:
         scratch.words[0].p = p40f0;
         scratch.words[1].p = &D_01B00AA8;
         scratch.words[2].p = p3280;
-        scratch.words[3].i = D_01B13B5C;
+        scratch.words[3].p = D_01B13B5C;
         scratch.words[4].p = D_01B13B30;
         scratch.words[5].i = 6;
         func_01B11798(scratch.words);
@@ -320,7 +320,7 @@ again:
                     scratch.words[4].p = p41f0;
                     p[1].p = &D_01B00AA8;
                     scratch.words[6].p = p33d0;
-                    scratch.words[7].i = D_01B13B5C;
+                    scratch.words[7].p = D_01B13B5C;
                     p[4].p = D_01B13B30;
                     scratch.words[9].i = 0;
                     func_01B11798(p);
