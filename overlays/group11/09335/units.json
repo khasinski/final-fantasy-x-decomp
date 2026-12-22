@@ -86,8 +86,8 @@
     "discovered_code_bytes": 364,
     "functions": 1,
     "syms": {
-      "func_01B07EE0": "0x01B07EE0",
-      "func_01B07FE0": "0x01B07FE0"
+      "opus_arc_emit": "0x01B07EE0",
+      "opus_arcs_draw_hooked": "0x01B07FE0"
     }
   },
   {
@@ -100,7 +100,7 @@
     "discovered_code_bytes": 784,
     "functions": 1,
     "syms": {
-      "func_01B05E50": "0x01B05E50"
+      "opus_md_draw_band_nofog": "0x01B05E50"
     }
   },
   {
@@ -143,7 +143,7 @@
     "functions": 1,
     "discovered_code_bytes": 2256,
     "syms": {
-      "func_01B02DB0": "0x01B02DB0"
+      "opus_md_vertex_y_fade": "0x01B02DB0"
     },
     "container_layouts": [
       {
@@ -151,7 +151,7 @@
         "text_start": "0x01B02FE0",
         "text_end": "0x01B038B0",
         "syms": {
-          "func_01B02DB0": "0x01B02DB0"
+          "opus_md_vertex_y_fade": "0x01B02DB0"
         }
       }
     ]

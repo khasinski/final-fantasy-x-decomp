@@ -164,7 +164,7 @@ wait:
         : "r"(tag) \
         : "$2", "$3", "$4", "$5")
 
-void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
+void opus_subdiv_mesh_draw(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg, void *mtx1_arg, void *mtx2_arg)
 {
     F4bSub *sub = sub_arg;
     void *mtx1 = mtx1_arg;

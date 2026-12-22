@@ -501,3 +501,30 @@ overlays/group11/09044/ovl_09044_pool6fd0.c	func_01B06FD0	opus_tri_fade_pool_siz
 overlays/group11/09044/ovl_09044_pool6fd0.c	func_01B07018	opus_tri_fade_pool_init	Initializes P3FadePool entries and triangle map to -1 and computes model bounds via op_md_list_bounds.
 overlays/group11/09044/ovl_09044_7110.c	func_01B07110	opus_tri_fade_pool_collect	Transforms mesh vertices in VU0, claims triangles whose centroid Y <= threshold into P3FadePool, and spawns 8 sparks per claimed triangle.
 overlays/group11/09044/ovl_09044_pool7490.c	func_01B07490	opus_tri_fade_pool_update	Ages active P3FadePool triangles over 32 frames of linear alpha decay, then marks each finished triangle dissolved (-2).
+overlays/group11/09044/ovl_09044_p1_cmd.c	func_01B07F28	opus_cmd_arcs_and_shatter	Opus script opcode managing arc ring (0x0000-0x2000), 6-way character model subdivision/draw (0x4000-0x5000), orbit particles (0x6000-0x7000), and Sg_FadeOutW (0x8000).
+overlays/group11/09335/ovl_09335_7d70.c	func_01B07D70	opus_cmd_arcs	Opus script opcode managing only the arc ring cases (0x0000 alloc, 0x1000 draw, 0x2000 emit) without model shatter or orbit particles.
+overlays/group11/09044/ovl_09044_p1_ring.c	func_01B08330	opus_arc_emit	Appends one arc entry (position, scale, sweep, lifetime, color, fade_in=8) into a P1Ring ring buffer.
+overlays/group11/09044/ovl_09044_draw_arcs.c	func_01B08430	opus_arcs_draw	Renders active arcs as line-strip/point GIF DMA packets via VU0 (draw_arcs.inc.c without ARC_MARKERS).
+overlays/group11/09335/ovl_09335_draw_arcs.c	func_01B07FE0	opus_arcs_draw_hooked	Renders active arcs via draw_arcs.inc.c with ARC_MARKERS timing hooks (func_002B37A0/A8/B0) enabled.
+overlays/group11/09044/ovl_09044_p1_size.c	func_01B08988	opus_subdiv_mesh_size	Computes buffer byte size for 6-way subdivided model triangles (sum of h->count * 768 + 64).
+overlays/group11/09044/ovl_09044_8a10.c	func_01B08A10	opus_subdiv_mesh_build	Transforms every model triangle in VU0, splits each into 6 sub-triangles (centroid + 3 edge midpoints, 768B/tri), and computes model bounds.
+overlays/group11/09044/ovl_09044_8e08.c	func_01B08E08	opus_subdiv_mesh_draw	Computes per-vertex radial YZ distance alpha across subdivided triangles (flagging edge-band tris b09=1) and draws via double-buffered GIF DMA.
+overlays/group11/09044/ovl_09044_p1_init.c	func_01B09498	opus_orbit_particles_init	Initializes a P1SlotList ring buffer of n orbiting particle slots with active=0.
+overlays/group11/09044/ovl_09044_94d8.c	func_01B094D8	opus_orbit_particles_draw	Spawns orbiting point particles from b09!=0 edge-band triangles, advances angle/radius/alpha, and submits GIF DMA batches.
+overlays/group11/09044/ovl_09044_p1_bbox.c	func_01B02F68	opus_md_list_bounds	Overlay copy of resident op_md_list_bounds: transforms every vertex of an MdcHdr in VU0 and computes [min, max] AABB.
+overlays/group11/09044/ovl_09044_vertex_fade.c	func_01B02E48	opus_md_vertex_y_fade	Transforms OMD vertices in VU0 and computes per-vertex planar Y-fade weights (weight, weight * 256.0f).
+overlays/group11/09044/ovl_09044_2c28.c	func_01B02C28	opus_cmd_md_y_fade	Opus script opcode computing model AABB (0x0000) and rendering model parts with planar Y-fade (0x1000).
+overlays/group11/09044/ovl_09044_4478.c	func_01B04478	opus_cmd_md_ref	Opus script opcode rendering model parts with reflection-mapped UVs (0x1000 via opus_md_draw_ref_fog, 0x2000 via op1_mdc_ref_nolight).
+overlays/group11/09044/ovl_09044_5c48.c	func_01B05C48	opus_cmd_md_band_spawn	Opus script opcode rendering model parts with band-highlight fog shader (0x1000) and spawning a sub-object at the selected hit vertex (0x2000).
+overlays/group11/09335/ovl_09335_5b40.c	func_01B05B40	opus_cmd_md_band_spawn_nofog	Same band-highlight vertex-spawn opcode as opus_cmd_md_band_spawn, but invokes the 4-argument no-fog shader without extra matrix m3/m4.
+overlays/group11/09044/ovl_09044_p1_3078.c	func_01B03078	opus_md_draw_y_fade	Renders an OMD part with planar Y-fade weights and 4-point lights + fog (p1_md_3078.inc.c, VTX_SHIFT=5, UNPACK_PRIM_COLOR).
+overlays/group11/09335/ovl_09335_p1_2fe0.c	func_01B02FE0	opus_md_draw_y_fade_vtx16	Renders an OMD part with planar Y-fade weights using 16-byte vertex stride without primitive color unpack (p1_md_3078.inc.c, VTX_SHIFT=4).
+overlays/group11/09044/ovl_09044_p1_4818.c	func_01B04818	opus_md_draw_ref_fog	Renders an OMD part with reflection UVs (op_md_ref_uv_make) and 4-point lights + fog (p1_md_4818.inc.c, VTX_SHIFT=5, INIT_BUFS).
+overlays/group11/09335/ovl_09335_p1_4750.c	func_01B04750	opus_md_draw_ref_fog_vtx16	Renders an OMD part with reflection UVs and fog using 16-byte vertex stride (p1_md_4818.inc.c, VTX_SHIFT=4).
+overlays/group11/09044/ovl_09044_p1_4fd0.c	func_01B04FD0	opus_md_draw_ref_nofog	Renders an OMD part with reflection UVs without fog (p1_md_4fd0.inc.c, VTX_SHIFT=5, UNPACK_PRIM_COLOR).
+overlays/group11/09335/ovl_09335_p1_4ee0.c	func_01B04EE0	opus_md_draw_ref_nofog_vtx16	Renders an OMD part with reflection UVs without fog using 16-byte vertex stride (p1_md_4fd0.inc.c, VTX_SHIFT=4).
+overlays/group11/09044/ovl_09044_p1_5f98.c	func_01B05F98	opus_md_draw_band_fog	Renders an OMD part with 4-light shading and band-highlight fog, returning a hit vertex index (p1_md_5f98.inc.c, VTX_SHIFT=5, HAS_FOG).
+overlays/group11/09335/ovl_09335_p1_5e50.c	func_01B05E50	opus_md_draw_band_nofog	Renders an OMD part with 4-light shading and band highlight without fog (p1_md_5f98.inc.c, VTX_SHIFT=4, range44).
+overlays/group11/09044/ovl_09044_p1_7518.c	func_01B07518	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
+overlays/group11/09065/ovl_09065_p1_7938.c	func_01B07938	opus_md_draw_tri_dissolve_fog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha with fog (p1_md_7938.inc.c, VTX_SHIFT=5, HAS_FOG).
+overlays/group11/09335/ovl_09335_p1_73a8.c	func_01B073A8	opus_md_draw_tri_dissolve_nofog	Renders an OMD part skipping dissolved triangles and applying P3FadePool alpha without fog (p1_md_7938.inc.c, VTX_SHIFT=4).

@@ -1,9 +1,9 @@
 #include "p1_overlay.h"
 
-extern void func_01B07EE0(P1Ring *ring, P1Sub *sub);
-extern void func_01B07FE0(void *work, P1Sub *sub, P1Th *th, int h212);
+extern void opus_arc_emit(P1Ring *ring, P1Sub *sub);
+extern void opus_arcs_draw_hooked(void *work, P1Sub *sub, P1Th *th, int h212);
 
-s16 *func_01B07D70(P1Th *th, s16 *pc)
+s16 *opus_cmd_arcs(P1Th *th, s16 *pc)
 {
     P1Sub *sub = th->sub;
     int n;
@@ -26,11 +26,11 @@ s16 *func_01B07D70(P1Th *th, s16 *pc)
         op_trans_m(th->m40, th->m40, sub->rot);
         op_mul_m(th->m00, opus_local_get(th, sub), th->m40);
         op_mul_m(th->m00, th->m2C0, th->m00);
-        func_01B07FE0(sub->work, sub, th, th->h212);
+        opus_arcs_draw_hooked(sub->work, sub, th, th->h212);
         break;
     case 0x2000:
         if (th->h212 == 0) {
-            func_01B07EE0(opus_no_get(&th->obj300, sub, pc[1])->work, sub);
+            opus_arc_emit(opus_no_get(&th->obj300, sub, pc[1])->work, sub);
         }
         pc += 2;
         break;

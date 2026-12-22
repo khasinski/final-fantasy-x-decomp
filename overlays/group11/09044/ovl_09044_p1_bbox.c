@@ -9,7 +9,7 @@
 void op_mul_m(void *dst, void *a, void *b);
 
 /* Transforms every vertex of every mesh of model and grows the box [min, max] (xyz) around them. */
-void func_01B02F68(MdcHdr *model, void *view, float *min, float *max)
+void opus_md_list_bounds(MdcHdr *model, void *view, float *min, float *max)
 {
     float m[4][4];
     register OmdH *mesh __asm__("$16"); /* DEBT(REG): hold the OMD base while resolving the vertex table. */
