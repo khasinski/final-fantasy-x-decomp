@@ -29,18 +29,18 @@ typedef struct Visit11AA0 {
 } Visit11AA0;
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
+    u8 *a;
+    u8 *b;
+    void *c;
+    void *d;
+    u8 *e;
+    float *f;
 } Params11AA0;
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
+    void *a;
+    u8 *b;
+    float *c;
 } Msg11AA0;
 
 typedef struct {
@@ -97,10 +97,10 @@ void func_01B11AA0(Visit11AA0 *ctx)
             Msg11AA0 *hp = &msg;
             if (n->flag54 & 1) {
                 u8 *p44 = n->p44;
-                msg.a = (u32)n;
+                msg.a = n;
                 __asm__("" : "+r"(p44)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                msg.b = (u32)(p44 + 0x20);
-                hp->c = (u32)vec.v;
+                msg.b = p44 + 0x20;
+                hp->c = vec.v;
                 fn_ovl_119a8(hp);
                 n->flag54 &= 0xFE;
             }
@@ -109,13 +109,19 @@ void func_01B11AA0(Visit11AA0 *ctx)
             register u8 *sp_p __asm__("$29"); /* DEBT(REG): pin to match ee-gcc allocation */
             func_002DCEC8((float *)(sp_p + 0x40), n->p48 + 0xA0);
         }
-        vec.v[3] = 1.0f;
-        params.b = (u32)(n->p4C + 0x20);
-        params.d = (u32)n->p50;
-        params.c = (u32)n->p40;
-        params.e = (u32)(n->p44 + 0x20);
-        params.f = (u32)vec.v;
-        params.a = (u32)n->data30;
+        {
+            u8 *p4C = n->p4C;
+            void *p50 = n->p50;
+            void *p40 = n->p40;
+            u8 *p44 = n->p44;
+            vec.v[3] = 1.0f;
+            params.b = p4C + 0x20;
+            params.d = p50;
+            params.c = p40;
+            params.e = p44 + 0x20;
+            params.f = vec.v;
+            params.a = n->data30;
+        }
         KeThCp_Update(&params);
         func_00282358(n->data30, g_sym_0f00, scale.v, n->p40, g_sym_0048, 0x48, 0x51801UL, n->f20);
     }
