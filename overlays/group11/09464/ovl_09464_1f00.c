@@ -28,6 +28,10 @@ void ovl_09464_1f00(EffectContext *ctx)
     union {
         void *m30[6];
         struct {
+            void *p[5];
+            s32 mode;
+        } m30_mode;
+        struct {
             u32 pad[4];
             void *m40[6];
         } s40;
@@ -129,7 +133,7 @@ void ovl_09464_1f00(EffectContext *ctx)
                 p[2] = b20;
                 p[3] = d540;
                 u.m30[4] = d410;
-                p[5] = (void *)one;
+                u.m30_mode.mode = one;
                 u.m30[0] = e50;
                 func_01B0CB50(p);
 
