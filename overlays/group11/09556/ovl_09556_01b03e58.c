@@ -4,7 +4,7 @@
 
 typedef struct {
     u8 pad00[0x54];
-    void *p54;          /* 0x54 */
+    s32 p54;            /* 0x54 */
 } Sub3E58;
 
 typedef struct {
@@ -24,7 +24,7 @@ typedef struct {
 } Arg3E58;
 
 
-extern void func_001CE2F0(void *a0, s32 a1);
+extern void func_001CE2F0(s32 a0, s32 a1);
 extern void func_01B0B7B0(void *m);
 
 void ovl_09556_01b03e58(Arg3E58 *arg)
@@ -39,17 +39,17 @@ void ovl_09556_01b03e58(Arg3E58 *arg)
     (void)pad0;
     switch (o->state) {
     case 0:
-        func_001CE050((int)sub->p54, 0xB8);
+        func_001CE050(sub->p54, 0xB8);
         o->state++;
         break;
     case 1:
         if (func_001CE1A8(sub->p54) != 0) {
-            func_001CE050((int)sub->p54, 0xB9);
+            func_001CE050(sub->p54, 0xB9);
             o->state++;
         }
         break;
     case 10000:
-        func_001CE050((int)sub->p54, 0xBA);
+        func_001CE050(sub->p54, 0xBA);
         o->timer = 0x40;
         o->state++;
         break;
