@@ -3,7 +3,7 @@
 double func_002E9290(double x);
 void op_unit_m_scale(void *m, float s);
 struct OpMdDrawReq;
-int op1_md_draw(int a, struct OpMdDrawReq *req);
+int op1_md_draw(void *a, struct OpMdDrawReq *req);
 
 typedef struct DomeMdHdr {
     u32 flags;
@@ -167,5 +167,5 @@ void func_01B05870(P1Th *th, P1Sub *sub)
     func_002B56D8(th->m80, opus_local_get(th, sub), th->m80);
     func_002B56D8(th->mC0, th->m2C0, th->m80);
     req->w34 = ((DomeObj300 *)obj300)->w54;
-    ((DomeObj300 *)obj300)->w54 = op1_md_draw((int)md, (struct OpMdDrawReq *)req);
+    ((DomeObj300 *)obj300)->w54 = op1_md_draw(md, (struct OpMdDrawReq *)req);
 }
