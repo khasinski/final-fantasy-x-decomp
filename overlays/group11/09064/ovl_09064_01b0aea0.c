@@ -4,8 +4,8 @@
 
 extern int D_01B0A9E0;
 extern int D_01B00468;
-extern int D_01B00470[];
-extern int D_01B00338[];
+extern void *D_01B00470[];
+extern void *D_01B00338[];
 extern int D_01B0A7B8;
 
 extern void func_01B0C268(int, float);
