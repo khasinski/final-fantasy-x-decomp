@@ -7,19 +7,9 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-/* <stdarg.h> of the EE toolchain (not shipped with the compiler copy used here) */
+#include "ffx/varargs.h"
 #ifndef va_start
-#if defined(_R5900) || defined(__R5900__)
-typedef char *va_list;
-#define va_start(ap, last) \
-    ((ap) = ((va_list)__builtin_next_arg(last) \
-             - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0)))
-#define va_end(ap) ((void)0)
-#else
-typedef __builtin_va_list va_list;
-#define va_start(ap, last) __builtin_va_start(ap, last)
-#define va_end(ap) __builtin_va_end(ap)
-#endif
+#define va_start(ap, last) VA_START_SLOTS(ap, last, __builtin_args_info(2) < 8 ? 8 - __builtin_args_info(2) : 0)
 #endif
 
 /* ---- c_165320 ---- */

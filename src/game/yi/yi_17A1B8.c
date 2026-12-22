@@ -5,7 +5,6 @@
 #include "ffx/menu_caption.h"
 #include "ffx/yi_snd_req.h"
 
-int vprintf(const char *fmt, void *ap);
 char *func_002F0458(char *s, int c);
 char *func_002F0DD0(char *s, int c);
 
@@ -133,7 +132,7 @@ void yiDrawCaptureThumbnail(void)
 
 int yiPrintf(const char *fmt, ...)
 {
-    char *ap;
+    va_list ap;
 
     R4_VA_START(ap, fmt);
     return vprintf(fmt, ap);

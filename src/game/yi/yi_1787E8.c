@@ -287,13 +287,12 @@ extern const YiColor g_YiColorTransGreen;
 extern const YiColor g_YiColorTransRed;
 extern const YiColor g_YiColorTransBlue;
 
-extern int func_002F46B0(char *buf, const char *fmt, char *ap);
+extern int func_002F46B0(char *buf, const char *fmt, va_list ap);
 extern void sceGsResetPath(void);
 extern int scePadRead(int port, int slot, u8 *buf);
 extern void func_002EA328(int status) __attribute__((noreturn));
 
-#define YI_VA_START(ap, last) \
-    ((ap) = (char *)__builtin_next_arg(last) - 40)
+#define YI_VA_START(ap, last) VA_START_SLOTS(ap, last, 5)
 
 #define YI_GS_RGBAQ(r, g, b, a, q) \
     ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
@@ -351,7 +350,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   s32 dbuf;
   int x0;
   int y0;
-  char *ap;
+  va_list ap;
   int i;
   int cx;
   int cy;

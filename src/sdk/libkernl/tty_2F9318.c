@@ -664,7 +664,7 @@ int func_002F9EE0(const char *fmt, void *ap_arg)
 
 int kprintf(const char *fmt, ...)
 {
-    void *ap;
+    va_list ap;
 
     R7_VA_START(ap, fmt, 7);
     return func_002F9EE0(fmt, ap);
@@ -672,7 +672,7 @@ int kprintf(const char *fmt, ...)
 
 int scePrintf(const char *fmt, ...)
 {
-    void *ap;
+    va_list ap;
     void *old;
     int ret;
 

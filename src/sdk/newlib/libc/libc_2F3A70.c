@@ -617,7 +617,7 @@ char *func_002F4578(char *tab, char *fmt)
     }
 }
 
-int vprintf(const char *fmt, void *ap)
+int vprintf(const char *fmt, va_list ap)
 {
     return func_002F2250(g_LibcImpurePtr->_stdout, fmt, ap);
 }

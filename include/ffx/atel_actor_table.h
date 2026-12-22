@@ -24,19 +24,9 @@ extern char g_AtelStrEffect[];
 int Atel_BattleMusicStep(s32 *st);
 int Sg_IdFindTriangle(float *v);
 int func_002EF240(const char *fmt, ...);
-/* <stdarg.h> as ee-gcc's va-mips.h defines it for the EE EABI: the unnamed GPR arguments are saved
- * as 8-byte slots just below the incoming argument pointer. */
-#ifndef va_start
-#if defined(_R5900) || defined(__R5900__)
-typedef char *va_list;
-#define va_start(ap, last) \
-    ((ap) = (char *)__builtin_next_arg(last) - (__builtin_args_info(0) >= 8 ? 0 : (8 - __builtin_args_info(0)) * 8))
-#define va_end(ap)
-#else
-typedef __builtin_va_list va_list;
-#define va_start(ap, last) __builtin_va_start(ap, last)
-#define va_end(ap) __builtin_va_end(ap)
-#endif
+#include "ffx/varargs.h"
+#ifndef va_start /* as in va-mips.h of the period compiler */
+#define va_start(ap, last) VA_START_SLOTS(ap, last, __builtin_args_info(0) >= 8 ? 0 : 8 - __builtin_args_info(0))
 #endif
 int func_002F46B0(char *buf, char *fmt, va_list ap);
 /* EE timer 0 counter (hardware register) */

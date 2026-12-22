@@ -1,6 +1,8 @@
 #ifndef FFX_FUNCS_PLATFORM_H
 #define FFX_FUNCS_PLATFORM_H
 
+#include "ffx/varargs.h"
+
 /* ---- functions of the w11 chunks, 0x2D76C0-0x2FFDB8 ---- */
 char *func_002F032C(char *dst, const char *src);
 /* Prototypes below match the C definitions in src/ where those exist; the few INCLUDE_ASM ones are libm/syscall stubs annotated per line. */
@@ -144,7 +146,7 @@ int lflush(W11File *fp);
 int func_002F0258(void *cookie);
 float strtodf(const char *s, char **end);
 int _system_r(W11Reent *ptr, int fd);
-int vprintf(const char *fmt, void *ap);
+int vprintf(const char *fmt, va_list ap);
 void func_002F5CB8(W11Reent *ptr); /* __env_lock */
 void func_002F5CC0(W11Reent *ptr); /* __env_unlock */
 W11Bigint *_i2b(W11Reent *r, int i);
