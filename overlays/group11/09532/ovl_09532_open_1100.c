@@ -4,7 +4,7 @@
 extern int D_01B004E0;
 extern int D_01B004E4;
 extern int D_01B004E8;
-extern void *D_01B004EC;
+extern int D_01B004EC;
 extern int D_01B00504;
 extern void *D_01B00510;
 extern void *D_01B00514;

@@ -22,7 +22,7 @@ extern void func_01B01CA0(void *, void *, int);
 struct Chr;
 extern struct Chr *func_0013B150(int id);
 
-int func_01B00F78(void *a0)
+int func_01B00F78(int a0)
 {
     int i;
 
