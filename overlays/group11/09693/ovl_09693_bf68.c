@@ -1,3 +1,4 @@
+#include "ffx/oef2.h"
 #include "paired_effect.h"
 #include "p6_messages.h"
 
@@ -18,8 +19,8 @@ extern void func_01B0CF18(void *);
 #define SHARED_S3 func_01B17060
 #define SHARED_S4 func_01B0D110
 #define SHARED_S5 func_01B0CF18
-#include "shared/func_01B0BF88_09622.inc.c"
 #include "ovl_resident.h"
+#include "shared/func_01B0BF88_09622.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1
 #undef SHARED_S2
