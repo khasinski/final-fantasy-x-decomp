@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern u32 D_01B00528;
+extern void *D_01B00528;
 extern u8 D_01B00680[];
 extern u8 D_01B00904;
 
