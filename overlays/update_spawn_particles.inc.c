@@ -107,7 +107,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
 
     for (k = 0; k < 2; k++) {
         SpriteParticle *p = SpriteSegment(st->ring.segments[k]);
-        for (i = 0; i < (s32)*(u16 *)((u32)counts + (k << 1)); i++, p++) {
+        for (i = 0; i < (s32)*(u16 *)((u8 *)counts + (k << 1)); i++, p++) {
             if (p->active && p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
