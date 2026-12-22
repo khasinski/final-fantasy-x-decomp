@@ -23,7 +23,6 @@ int func_01B09760(EffectScript *);
 extern int func_01B05330(P8Motion *);
 void func_01B05ED0(void *a0);
 int func_01B06290(void *a0, void *a1);
-void func_001CDDD8(int a0);
 void func_01B03890(int a0, void *a1, int a2);
 float func_01B03768(int a0);
 void func_01B00C58(void);
@@ -72,7 +71,7 @@ void func_01B01910(void)
         r = 0;
     }
     if (r == 1 && w->ready == 1) {
-        func_001CDDD8(D_01B0A1F0);
+        MsEffectTerminate(D_01B0A1F0);
     }
 }
 

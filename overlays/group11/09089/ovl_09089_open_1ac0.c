@@ -13,8 +13,6 @@ extern char D_01B02C30[];
 extern int func_01B020A0(const char *, int);
 extern int func_01B02208(void *);
 extern int func_01B02360(void *);
-extern void func_001CDDD8(void *);
-
 int func_01B01AC0(void)
 {
     if (D_01B005E0 == 0) {
@@ -41,7 +39,7 @@ int func_01B01AC0(void)
         func_01B02360(D_01B00B28);
         func_01B02360(D_01B00C38);
         func_01B020A0(D_01B02C30, D_01B008B0);
-        func_001CDDD8(D_01B005EC);
+        MsEffectTerminate(D_01B005EC);
         return 1;
     }
     D_01B008B0++;

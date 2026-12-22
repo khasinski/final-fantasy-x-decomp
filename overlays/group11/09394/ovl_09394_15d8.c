@@ -43,7 +43,7 @@ extern int func_01B08548(EffectScript *);
 extern int func_01B04118(P8Motion *);
 extern void func_01B04CB8(void *);
 extern int func_01B05078(void *, void *);
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern void func_01B03628(int);
 extern float func_01B02550(int);
 extern void func_01B02678(int, void *, int);
@@ -109,7 +109,7 @@ void func_01B017B0(P8Task *task)
     Obj9394 *s0 = D_01B097A8;
 
     if (func_01B05078(&D_01B096E0, D_01B09724) == 1 && s0->wEBC == 1) {
-        func_001CDDD8(D_01B096D8);
+        MsEffectTerminate(D_01B096D8);
     }
 }
 

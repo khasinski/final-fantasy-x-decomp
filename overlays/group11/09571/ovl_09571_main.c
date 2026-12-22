@@ -44,8 +44,6 @@ extern void func_01B010C8(void *);
 struct Chr;
 extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern void *AtelGetCharHandleFromBindPC2(int);
-extern void func_001CDDD8(int);
-
 void func_01B00898(void)
 {
     int i;
@@ -151,7 +149,7 @@ int func_01B00CA8(void)
     if (AtelGetEffectFlag(1) != 0) {
         func_01B010C8(D_01B006C8);
         func_01B00E20(D_01B011D8);
-        func_001CDDD8(D_01B005F4);
+        MsEffectTerminate(D_01B005F4);
         return 1;
     }
     D_01B005F8++;

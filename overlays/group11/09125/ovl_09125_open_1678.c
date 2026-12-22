@@ -22,7 +22,6 @@ extern void func_01B01E20(void *);
 extern void func_01B06B88(void *);
 extern void func_01B0A0B8(EgoTaskTag **);
 
-extern void func_001CDDD8(int);
 extern int op_oef2_tex_clut_cue_check(int);
 
 int func_01B01678(void)
@@ -81,7 +80,7 @@ int func_01B01758(void)
         it.mark = D_01B00844;
         func_01B01E20(&it);
         if ((D_01B00830.flags & 1) != 0 && D_01B00868.count == 0) {
-            func_001CDDD8(D_01B00464);
+            MsEffectTerminate(D_01B00464);
             return 0;
         }
     }

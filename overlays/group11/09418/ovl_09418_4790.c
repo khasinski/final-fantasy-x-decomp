@@ -42,8 +42,7 @@ void func_01B0A738(void *);
 void func_01B04F60(void *);
 int func_01B02F08(void *, void *, void *);
 void func_01B03830(void);
-void func_001CDDD8(u32);
-
+extern void MsEffectTerminate(int);
 int func_01B04790(void)
 {
     struct {
@@ -96,7 +95,7 @@ int func_01B04790(void)
         if (*(u16 *)(D_01B00B78 + 0x18) != 0) {
             return 0;
         }
-        func_001CDDD8(D_01B00780);
+        MsEffectTerminate(D_01B00780);
     }
     return 0;
 }

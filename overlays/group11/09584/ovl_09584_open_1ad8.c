@@ -48,8 +48,6 @@ void func_01B02558(void *);
 int func_01B026B0(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-void func_001CDDD8(int);
-
 int func_01B01AD8(int a0)
 {
     u8 *mem;
@@ -140,7 +138,7 @@ int func_01B01DE8(void)
         func_01B026B0(D_01B00EB0);
         func_01B026B0(D_01B00FC0);
         func_01B023F0(D_01B02908, D_01B00D60);
-        func_001CDDD8(D_01B00914);
+        MsEffectTerminate(D_01B00914);
         return 1;
     }
     D_01B00D60++;

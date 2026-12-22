@@ -5,7 +5,7 @@ extern u32 D_01B09288;
 extern u32 D_01B0934C;
 
 int func_01B05628(void *a0, void *a1);
-void func_001CDDD8(u32 a0);
+extern void MsEffectTerminate(int);
 int func_01B029D8(int a0);
 int MsGetDamageLimit(u32 a0, int a1);
 void func_01B03F38(int a0, int a1, int a2);
@@ -16,7 +16,7 @@ void func_01B01078(void)
 
     if (func_01B05628(D_01B09290, D_01B092D4) == 1) {
         if (*(int *)(s0 + 0x54C8) == 1) {
-            func_001CDDD8(D_01B09288);
+            MsEffectTerminate(D_01B09288);
         }
     }
 }

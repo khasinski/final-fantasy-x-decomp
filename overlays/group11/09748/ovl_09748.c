@@ -44,7 +44,6 @@ void op_flash_path3(u32 rgba, int a, int b);
 float MsGetChrBtlDir(int id);
 float MsGetChrGround(int id);
 int MsEffectMotionLevel(int id);
-void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
@@ -293,7 +292,7 @@ int func_01B010B0(void)
         for (i = 2; i >= 0; i--, e++) {
             MsEffectEndMotion(e->chr, 0);
         }
-        func_001CDDD8(D_01B01280);
+        MsEffectTerminate(D_01B01280);
     }
     D_01D013C0++;
     return 0;

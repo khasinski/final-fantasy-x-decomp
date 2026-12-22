@@ -27,7 +27,7 @@ extern P8Motion D_01B0A458;
 extern Ovl09650State *D_01B0A478;
 extern void *D_01B0A480;
 
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern void func_01B01E38(void);
 extern int func_01B05380(P8Motion *);
 extern void func_01B05F20(void *);
@@ -61,6 +61,6 @@ void func_01B01C48(void)
     Ovl09650State *s = D_01B0A478;
 
     if (func_01B062E0(D_01B0A350, D_01B0A394) == 1 && s->w628C == 1) {
-        func_001CDDD8(D_01B0A348);
+        MsEffectTerminate(D_01B0A348);
     }
 }

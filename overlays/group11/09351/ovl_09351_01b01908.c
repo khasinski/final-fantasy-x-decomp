@@ -12,7 +12,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void *D_01B0E830;
 extern void *D_01B0E834;
 
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern void func_01B025E0(void);
 extern int func_01B07C98(P8Motion *);
 extern void func_01B08838(P8Task *);
@@ -43,6 +43,6 @@ void func_01B019B8(P8Task *task)
     ParticleScene9351 *s = D_01B0E828;
 
     if (func_01B08BF8(D_01B0D6B8, D_01B0E830) == 1 && s->acknowledged == 1) {
-        func_001CDDD8(D_01B0D6B0);
+        MsEffectTerminate(D_01B0D6B0);
     }
 }

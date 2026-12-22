@@ -7,7 +7,7 @@ extern u8 D_01B00540;
 extern u8 D_01B00618;
 extern void *D_01B00660;
 extern void *D_01B00664;
-extern void *D_01B00668;
+extern int D_01B00668;
 extern void *D_01B0066C;
 extern HeapCfg *D_01B00670;
 extern HeapMgr D_01B00678;
@@ -27,7 +27,7 @@ extern void func_01B024E8(void *, void *, int);
 struct Chr;
 extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
-int func_01B01C50(void *a0)
+int func_01B01C50(int a0)
 {
     func_01B02430(D_01B028D0);
     D_01B00660 = &D_01B57AC0;

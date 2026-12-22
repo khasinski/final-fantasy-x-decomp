@@ -93,7 +93,7 @@ s32 func_01B013D8(void)
     if (D_01D023C0 >= 0x11E && MsTestCheckMotion(D_01D023C8) != 0) {
         MsEffectEndMotion(D_01D023C4, 0);
         MsEffectEndMotion(D_01D023C8, 4);
-        func_001CDDD8(D_01B01940);
+        MsEffectTerminate(D_01B01940);
     }
 
     D_01D023C0++;

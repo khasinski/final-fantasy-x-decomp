@@ -22,7 +22,7 @@ extern void *D_01B0924C;
 extern u8 D_01B0ED00[];
 extern u8 D_01B6F700[];
 
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern void func_01B00E28(void);
 extern void func_01B01030(void);
 extern int func_01B04678(P8Motion *);
@@ -89,6 +89,6 @@ void func_01B00DA8(P8Task *task)
     int r = func_01B055D8(&D_01B09180, D_01B091C4);
 
     if (r == 1 && func_01B08CE0() == 0 && w->wD38 == 1) {
-        func_001CDDD8(D_01B09178);
+        MsEffectTerminate(D_01B09178);
     }
 }

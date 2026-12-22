@@ -9,15 +9,13 @@
 extern void *g_PppCurrentHeapMgr;
 extern void *g_pppPacketPtr;
 extern void *D_01B003CC;
-extern void *D_01B003D0;
+extern int D_01B003D0;
 extern u8 D_01B003E0[];
 extern char D_01B02338[];
 
 extern int func_01B010B8(const char *, int);
 extern int func_01B01210(void *);
 extern int func_01B01368(void *);
-extern void func_001CDDD8(void *);
-
 int func_01B00BA0(void)
 {
     if (D_01B003C4 == 0) {
@@ -33,7 +31,7 @@ int func_01B00BA0(void)
     if (AtelGetEffectFlag(1) != 0) {
         func_01B01368(D_01B004B0);
         func_01B010B8(D_01B02338, D_01B00490);
-        func_001CDDD8(D_01B003D0);
+        MsEffectTerminate(D_01B003D0);
         return 1;
     }
     D_01B00490++;

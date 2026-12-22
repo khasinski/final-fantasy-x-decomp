@@ -25,7 +25,7 @@ extern int func_01B07AB0(EffectScript *);
 extern int func_01B03D30(P8Motion *);
 extern int func_01B04C90(void *, int);
 extern void func_01B01778(void);
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern float func_01B02168(int);
 extern void func_01B02290(int, void *, int);
 
@@ -45,7 +45,7 @@ void func_01B016A8(void)
     Obj9716 *s0 = D_01B07ED0;
     if (func_01B04C90(D_01B07E08, D_01B07E4C) == 1 && s0->w5D0 == 1) {
         func_01B01778();
-        func_001CDDD8(D_01B07E00);
+        MsEffectTerminate(D_01B07E00);
     }
 }
 

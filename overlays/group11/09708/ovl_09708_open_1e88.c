@@ -14,8 +14,6 @@ extern void *g_pppPacketPtr;
 extern int func_01B02430(char *, ...);
 extern void func_01B02598(void *);
 extern int func_01B026F0(void *);
-extern void func_001CDDD8(void *);
-
 int func_01B01E88(void)
 {
     if (D_01B0065C == 0) {
@@ -35,7 +33,7 @@ int func_01B01E88(void)
         func_01B026F0(&D_01B00C40);
         func_01B026F0(&D_01B00D50);
         func_01B02430(D_01B028F8, D_01B00C30);
-        func_001CDDD8(D_01B00668);
+        MsEffectTerminate(D_01B00668);
         return 1;
     }
     D_01B00C30++;

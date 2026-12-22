@@ -17,14 +17,13 @@ extern u8 g_sym_0f58[];
 extern u8 g_sym_0f70[];
 extern u8 g_sym_0fb0[];
 extern s32 D_01B00F50;
-extern void *D_01B00B80;
+extern int D_01B00B80;
 
 extern void func_01B0B538(void);
 extern void func_01B14D30(void *msg);
 extern void func_01B190D8(void *msg);
 extern void func_01B0EC78(void *msg);
-extern void func_001CDDD8(void *a0);
-
+extern void MsEffectTerminate(int);
 s32 ovl_09641_01b0d198(void)
 {
     MsgD198 m0;
@@ -59,7 +58,7 @@ s32 ovl_09641_01b0d198(void)
         s32 v = *(s32 *)(g_sym_0f58 + 16) & 1;
         if (v & D_01B00F50) {
             if (*(u16 *)(g_sym_0fb0 + 24) == 0) {
-                func_001CDDD8(D_01B00B80);
+                MsEffectTerminate(D_01B00B80);
             }
         }
     }

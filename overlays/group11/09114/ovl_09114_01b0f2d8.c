@@ -18,13 +18,12 @@ extern u8 D_01B00F70[];
 extern NodeTick_09114_01b0f2d8 D_01B00FB0;
 extern u32 D_01B00F50;
 extern u32 D_01B1FBD8;
-extern void *D_01B00B80;
+extern int D_01B00B80;
 
 extern void func_01B0B488(void);
 extern void func_01B1DBE8(void *);
 extern void func_01B131F8(void *);
-extern void func_001CDDD8(void *);
-
+extern void MsEffectTerminate(int);
 void func_01B0F2D8(void *arg0, void *arg1)
 {
     CtxTick ctx;
@@ -55,7 +54,7 @@ void func_01B0F2D8(void *arg0, void *arg1)
     if (D_01B00F58.f10 & D_01B00F50) {
         if (D_01B00FB0.f18 == 0) {
             op_func_before_wot_free(D_01B1FBD8);
-            func_001CDDD8(D_01B00B80);
+            MsEffectTerminate(D_01B00B80);
         }
     }
 }

@@ -130,7 +130,6 @@ float MsGetChrBtlDir(int id);
 float MsGetChrHeight(int id);
 float MsGetChrWidth(int id);
 int MsEffectMotionLevel(int id);
-void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
@@ -653,7 +652,7 @@ skip:
         Ch_SetOrgMatrix(D_01E023E0.hnd, 0);
         func_001B57F0_v(D_01E023E0.chr, 0);
         MsEffectEndMotion(D_01E023E0.chr, 0);
-        func_001CDDD8(D_01B01B00);
+        MsEffectTerminate(D_01B01B00);
     }
     if (g_pppUpdatePaused != 0) {
         return 0;

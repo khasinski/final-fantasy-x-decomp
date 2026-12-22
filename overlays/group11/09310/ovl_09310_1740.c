@@ -13,7 +13,7 @@ extern P8Motion D_01B06C48;
 extern u8 D_01B07170[];
 extern void *D_01B072E4;
 
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern int func_01B01858(void);
 extern void func_01B01DE8(void);
 extern void func_01B035E8(int, int);
@@ -41,6 +41,6 @@ void func_01B01740(void)
         for (i = 0; i < D_01B00510.count; i++) {
             func_01B035E8(i, 0);
         }
-        func_001CDDD8(D_01B06C40);
+        MsEffectTerminate(D_01B06C40);
     }
 }

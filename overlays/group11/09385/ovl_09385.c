@@ -49,8 +49,6 @@ struct Vec4;
 int func_00107428_i(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out) __asm__("Ch_ElemGetPos");
 void Ch_GetPos(void *chr, float *x, float *y, float *z);
 void pppGetRotMatrixY(float *mtx, int angle);
-void func_001CDDD8(int eff_id);
-
 #define ROW_SCALE(row, f, ki) \
     __asm__ volatile("mfc1 %0, %2\n\tqmtc2 %0, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%1)" \
                      : "=&r"(ki) : "r"(row), "f"(f) : "memory")
@@ -264,7 +262,7 @@ int func_01B00A80(void)
         }
     }
     if (D_01B01584 == 50) {
-        func_001CDDD8(D_01B01230);
+        MsEffectTerminate(D_01B01230);
     }
     if (g_pppUpdatePaused == 0) {
         D_01B0156C++;

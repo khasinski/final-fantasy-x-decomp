@@ -7,7 +7,7 @@ extern int D_53C;
 extern void *D_544;
 extern void *D_548;
 extern void *D_54C;
-extern void *D_554;
+extern int D_554;
 extern u8 D_560;
 extern int D_850;
 extern u8 D_878;
@@ -17,8 +17,6 @@ extern void *g_pppPacketPtr;
 extern int func_DBG(char *, ...);
 extern void func_2820(void *);
 extern int func_2978(void *);
-extern void func_001CDDD8(void *);
-
 int func_01B02248(void)
 {
     if (D_53C == 0) {
@@ -35,7 +33,7 @@ int func_01B02248(void)
     if (AtelGetEffectFlag(1) != 0) {
         func_2978(&D_878);
         func_DBG(D_STR, D_850);
-        func_001CDDD8(D_554);
+        MsEffectTerminate(D_554);
         return 1;
     }
     D_850++;

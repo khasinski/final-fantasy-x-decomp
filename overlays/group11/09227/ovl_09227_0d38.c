@@ -20,7 +20,6 @@ void *MsGetWeaponHandle(int id, int n);
 float MsGetChrHeight(int id);
 int MsSetChrVisible(int id, int v);
 int MsEffectMotionLevel(int id);
-void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int MsEffectSetMotion(int h, int v);
 int op_oef2_se_on(void *h, int a, int b);
@@ -148,7 +147,7 @@ int func_01B00D38(void)
         Ch_SetShadowMode(D_01D01410, D_01D0141C);
         MsEffectEndMotion(D_01D01404, 0);
         MsEffectEndMotion(D_01D01408, 0);
-        func_001CDDD8(D_01B012C0);
+        MsEffectTerminate(D_01B012C0);
     }
     D_01D01400++;
     return 0;

@@ -140,7 +140,7 @@ s32 func_01B010A0(void) {
 
     if (D_01D01C00 == 0xDE) {
         MsEffectEndMotion(D_01D01C04, 0);
-        func_001CDDD8(D_01B01A30);
+        MsEffectTerminate(D_01B01A30);
     }
     D_01D01C00++;
     return 0;

@@ -41,7 +41,6 @@ extern u8 D_01D87790;
 
 extern void yiGetBackColor(void *);
 extern void yiSetBackColor(void *);
-extern void func_001CDDD8(int);
 extern int MsEffectCameraGet(int, int, int);
 struct PppMngFull;
 extern void _pppAllFreePObject(struct PppMngFull *);
@@ -282,7 +281,7 @@ int func_01B04AC0(void) {
             yiRenderEnable(4);
             yiRenderEnable(16);
             yiSetBackColor(&D_01B06FF0);
-            func_001CDDD8(D_01B06060);
+            MsEffectTerminate(D_01B06060);
         }
     }
 

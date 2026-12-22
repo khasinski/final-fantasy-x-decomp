@@ -4,7 +4,7 @@
 /* Shared extern declarations for overlay container 09708. */
 struct Chr;
 extern void *D_01B00664;
-extern void *D_01B00668;
+extern int D_01B00668;
 extern int D_01B00C30;
 extern struct Chr *D_01B00C34;
 extern struct Chr *D_01B00C38;

@@ -45,7 +45,6 @@ extern void func_01B01288(void *, void *, int);
 extern void func_01B01308(void *);
 extern int func_01B01460(void *);
 
-extern void func_001CDDD8(int);
 extern void op_oef2_tex_clut_cue_trans(int);
 extern int TkGetControlerHist(int, int, int);
 extern int sceGsSetDefLoadImage(void *, short, short, short, short, short, short, short);
@@ -202,7 +201,7 @@ int func_01B00BF0(void)
         op_func_before_wot_free(D_01B003FC);
         op_wot_triger(0);
         func_01B01460(&D_01B00518);
-        func_001CDDD8(D_01B003F8);
+        MsEffectTerminate(D_01B003F8);
         return 1;
     }
     D_01B004C0++;

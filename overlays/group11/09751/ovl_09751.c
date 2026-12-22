@@ -51,7 +51,6 @@ void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
 float MsGetChrBtlDir(int id);
 int MsEffectMotionLevel(int id);
-void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
@@ -281,7 +280,7 @@ int func_01B00D80(void)
         Ch_ModelSetHide(D_01D01788.hnd, 0, 1);
         Ch_ModelSetHide(D_01D01788.hnd, 3, 0);
         MsEffectEndMotion(D_01D01788.chr, 0);
-        func_001CDDD8(D_01B00F40);
+        MsEffectTerminate(D_01B00F40);
     }
     if (g_pppUpdatePaused != 0) {
         return 0;

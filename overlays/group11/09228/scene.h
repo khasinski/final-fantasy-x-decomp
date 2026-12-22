@@ -69,7 +69,7 @@ int MsGetChrPos(s32, SceneVector);
 int MsSetDamage(s32, s32, s32);
 s32 MsEffectMotionLevel(s32);
 void MsEffectReady(int, int);
-void func_001CDDD8(s32);
+extern void MsEffectTerminate(int);
 int MsEffectSetMotion(s32, s32);
 void MsEffectEndMotion(s32, s32);
 s32 MsTestCheckMotion(s32);

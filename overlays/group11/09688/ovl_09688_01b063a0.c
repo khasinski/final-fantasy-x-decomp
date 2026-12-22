@@ -1,13 +1,13 @@
 #include "scene.h"
 
 extern s32 D_01B0DC24;
-extern void *D_01B0DBD8;
+extern int D_01B0DBD8;
 extern s32 D_01B0100C;
 
 extern s32 func_01B070D8(s32 a0);
 extern void func_01B06710(void);
-extern void func_001CDDD8(void *a0);
-extern u8 *MsGetTargetListWakka(void *a0, s32 *a1, s32 a2, s32 *a3);
+extern void MsEffectTerminate(int);
+extern u8 *MsGetTargetListWakka(int a0, s32 *a1, s32 a2, s32 *a3);
 
 void func_01B063A0(void)
 {
@@ -15,7 +15,7 @@ void func_01B063A0(void)
 
     if (func_01B09D28(&D_01B0DBE0, D_01B0DC24) == 1 && w->done == 1) {
         func_01B06710();
-        func_001CDDD8(D_01B0DBD8);
+        MsEffectTerminate(D_01B0DBD8);
     }
 }
 

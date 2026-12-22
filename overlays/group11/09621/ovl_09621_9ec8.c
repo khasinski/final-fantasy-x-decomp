@@ -3,11 +3,10 @@
 
 extern void func_01B05758(void);
 extern void func_01B12B98(void *);
-extern void func_001CDDD8(void *);
-
+extern void MsEffectTerminate(int);
 extern s32 D_01B00044;
 extern void *D_01B00048;
-extern void *D_01B007B8;
+extern int D_01B007B8;
 extern u32 D_01B00BA8;
 extern void *g_PppCurrentHeapMgr;
 
@@ -49,7 +48,7 @@ s32 func_01B09EC8(void) {
         u32 flag = *(u32 *)(D_01B00B80 + 0x10) & 1;
         if (flag & D_01B00BA8) {
             if (*(u16 *)(D_01B00BF0 + 0x18) == 0) {
-                func_001CDDD8(D_01B007B8);
+                MsEffectTerminate(D_01B007B8);
             }
         }
     }

@@ -21,7 +21,6 @@ extern void *g_pppPacketPtr;
 extern int func_01B063F0(char *, ...);
 extern void func_01B06DD8(void *);
 extern int func_01B06F30(void *);
-extern void func_001CDDD8(int);
 extern void op_oef2_tex_clut_cue_trans(int);
 
 #define SHARED_FN func_01B05D48
@@ -58,7 +57,7 @@ int func_01B05E00(void)
         op_oef2_tex_clut_cue_multi(D_01B004B8, 0, 1000, 0x2000);
         op_oef2_tex_clut_cue_trans(0x2000);
         func_01B063F0(D_01B070B0, D_01B051A4);
-        func_001CDDD8(D_01B004B4);
+        MsEffectTerminate(D_01B004B4);
         return 1;
     }
     D_01B051A4++;

@@ -18,7 +18,6 @@ extern float g_pppScreenMatrix[4][4];
 
 extern s32 func_01B0CBB8(void *);
 extern void func_01B0ACA0(s32);
-extern void func_001CDDD8(s32);
 extern int op_oef2_se_on(void *, s32, s32);
 
 s32 ovl_09064_01b0bcf0(void)
@@ -34,7 +33,7 @@ s32 ovl_09064_01b0bcf0(void)
 
     if (D_01B00340 == 0) {
         MsSetDamage(D_01B0045C, -5, 0);
-        func_001CDDD8(D_01B0045C);
+        MsEffectTerminate(D_01B0045C);
         return 1;
     }
 
@@ -58,7 +57,7 @@ s32 ovl_09064_01b0bcf0(void)
         }
 
         func_01B0ACA0(1);
-        func_001CDDD8(D_01B0045C);
+        MsEffectTerminate(D_01B0045C);
         return 1;
     }
 

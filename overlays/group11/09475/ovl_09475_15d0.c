@@ -12,7 +12,7 @@ extern P8Motion D_01B0A028;
 extern P8Motion D_01B0A048;
 extern void *D_01B0A06C;
 
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern void func_01B01768(void);
 extern int func_01B05448(P8Motion *);
 extern int func_01B063A8(void *, void *);
@@ -42,6 +42,6 @@ void func_01B01698(SceneTask *task)
     TriangleScene *s = D_01B0A068;
 
     if (func_01B063A8(D_01B09F20, D_01B09F64) == 1 && s->ready == 1) {
-        func_001CDDD8(D_01B09F18);
+        MsEffectTerminate(D_01B09F18);
     }
 }

@@ -6,13 +6,13 @@ extern EffectScriptWord D_01B00B10;
 extern EffectScriptWord *D_01B00F58[];
 extern s32 D_01B0104C;
 extern void *D_01B01254;
-extern void *D_01B0DEA8;
+extern int D_01B0DEA8;
 extern EffectScript D_01B0DEF8;
 extern P8Motion D_01B0DF58;
 
-extern void func_001CDDD8(void *);
+extern void MsEffectTerminate(int);
 extern int MsRestartMagicCamera(s32);
-extern u8 *MsGetTargetListWakka(void *, s32 *, s32, s32 *);
+extern u8 *MsGetTargetListWakka(int, s32 *, s32, s32 *);
 extern void func_01B06980(void);
 extern int func_01B09098(P8Motion *);
 extern s32 func_01B09FF8(void *, void *);
@@ -71,7 +71,7 @@ void func_01B066A8(void) {
     if (func_01B09FF8(&D_01B0DEB0, D_01B0DEF4) == 1) {
         if (work->done == 1) {
             func_01B06A18();
-            func_001CDDD8(D_01B0DEA8);
+            MsEffectTerminate(D_01B0DEA8);
         }
     }
 }

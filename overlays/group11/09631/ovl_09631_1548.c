@@ -52,7 +52,7 @@ void func_01B07E18(void);
 void func_01B01940(void);
 void func_01B05F88(void *a0);
 int func_01B06348(P8PppMgr *a0, void *a1);
-void func_001CDDD8(u32 a0);
+extern void MsEffectTerminate(int);
 void func_01B03948(int a0, void *a1, int a2);
 float func_01B03820(int a0);
 void func_01B04BB8(int a0, void *a1);
@@ -131,7 +131,7 @@ void func_01B01750(void)
 
     if (func_01B06348(&D_01B0A0B8, D_01B0A0FC) == 1) {
         if (*(int *)(s0 + 0x3158) == 1) {
-            func_001CDDD8(D_01B0A0B0);
+            MsEffectTerminate(D_01B0A0B0);
         }
     }
 }

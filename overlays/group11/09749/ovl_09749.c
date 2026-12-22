@@ -62,7 +62,6 @@ void op_packet_add_ot_after_ppp(void *p, int a, int b, int c);
 float MsGetChrBtlDir(int id);
 float MsGetChrGround(int id);
 int MsEffectMotionLevel(int id);
-void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
@@ -519,7 +518,7 @@ int func_01B01770(void)
             MsEffectEndMotion(e->chr, 0);
         }
         yiRenderDisable(4);
-        func_001CDDD8(D_01B01BB0);
+        MsEffectTerminate(D_01B01BB0);
     }
     func_01B00AB8(D_01B01BC4, 0, 1, 100, 20, 96);
     if (g_pppUpdatePaused == 0) {

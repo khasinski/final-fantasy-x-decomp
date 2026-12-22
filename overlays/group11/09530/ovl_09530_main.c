@@ -50,8 +50,6 @@ int func_01B01948(void *);
 struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr *AtelGetCharHandleFromBindPC(int id);
-void func_001CDDD8(int);
-
 int func_01B00BB8(void)
 {
     return 1;
@@ -275,7 +273,7 @@ int func_01B014E8(void)
         func_01B01948(D_01B00958);
         func_01B01948(D_01B00A68);
         func_01B016A0(D_01B01AA8, D_01B00954);
-        func_001CDDD8(D_01B0048C);
+        MsEffectTerminate(D_01B0048C);
         return 1;
     }
     D_01B00954++;

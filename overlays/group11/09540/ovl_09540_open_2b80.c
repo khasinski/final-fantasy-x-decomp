@@ -42,8 +42,6 @@ void func_01B03130(void *);
 int func_01B03288(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
-void func_001CDDD8(int);
-
 int func_01B02B80(int a0)
 {
     HeapCfg *cfg;
@@ -127,7 +125,7 @@ int func_01B02DA0(void)
         func_01B03288(D_01B01FC8);
         func_01B03288(D_01B020D8);
         func_01B02FE0(D_01B03490, D_01B01EB4);
-        func_001CDDD8(D_01B00AEC);
+        MsEffectTerminate(D_01B00AEC);
         return 1;
     }
     D_01B01EB4++;

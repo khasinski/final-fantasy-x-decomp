@@ -31,8 +31,6 @@ extern u8 D_01B2FE50[];
 void func_01B02288(void);
 int func_01B03748(char *, ...);
 void func_01B03800(void *, void *, int);
-void func_001CDDD8(int);
-
 int func_01B02FD8(int a0)
 {
     int arg0 = a0;
@@ -92,7 +90,7 @@ int func_01B031E8(void)
     func_01B02288();
     if (AtelGetEffectFlag(0x1C) != 0) {
         func_01B03748(D_01B03C50, D_01B012A0);
-        func_001CDDD8(D_01B0105C);
+        MsEffectTerminate(D_01B0105C);
         return 1;
     }
     D_01B012A0++;

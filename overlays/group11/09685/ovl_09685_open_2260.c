@@ -25,8 +25,6 @@ extern char D_01B04530[];
 extern int func_01B02910(const char *, ...);
 extern int func_01B032F8(void *);
 extern int func_01B03450(void *);
-extern void func_001CDDD8(int);
-
 #define SHARED_FN func_01B02260
 #define SHARED_S1 D_01B0044C
 #define SHARED_S2 D_01B00450
@@ -56,7 +54,7 @@ int func_01B02318(void)
         op_wot_triger(0);
         func_01B02910(D_01B04508);
         func_01B02910(D_01B04530, D_01B00E70);
-        func_001CDDD8(D_01B0046C);
+        MsEffectTerminate(D_01B0046C);
         return 1;
     }
     if (AtelGetEffectFlag(0xB) != 0) {
@@ -68,7 +66,7 @@ int func_01B02318(void)
         op_func_before_wot_free((u32)D_01B00E74);
         op_wot_triger(0);
         func_01B02910(D_01B04530, D_01B00E70);
-        func_001CDDD8(D_01B0046C);
+        MsEffectTerminate(D_01B0046C);
         return 1;
     }
     D_01B00E70++;

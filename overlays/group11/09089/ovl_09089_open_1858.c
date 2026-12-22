@@ -12,7 +12,7 @@ extern u8 D_01B00580[];
 extern u8 D_01B00598[];
 extern u8 *D_01B005E4;
 extern u8 *D_01B005E8;
-extern void *D_01B005EC;
+extern int D_01B005EC;
 extern void *D_01B005F0;
 extern HeapCfg *D_01B005F4;
 extern HeapMgr D_01B005F8;
@@ -32,7 +32,7 @@ extern void func_01B020D0(const char *);
 extern void func_01B02158(void *, void *, int);
 extern void *AtelGetCharHandleFromBindPC2(int);
 
-int func_01B01858(void *arg)
+int func_01B01858(int arg)
 {
     HeapCfg *c;
 

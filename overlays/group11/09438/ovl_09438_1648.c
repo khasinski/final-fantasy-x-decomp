@@ -21,7 +21,6 @@ void func_01B063F0(void);
 int func_01B08618(EffectScript *);
 extern int func_01B041E8(P8Motion *);
 int func_01B05148(P8PppMgr *a0, void *a1);
-void func_001CDDD8(int a0);
 void func_01B02748(int a0, void *a1, int a2);
 float func_01B02620(int a0);
 float func_01B02AB8(int a0);
@@ -67,7 +66,7 @@ void func_01B016F0(P8Task *task)
         r = 0;
     }
     if (r == 1 && w->ready == 1) {
-        func_001CDDD8(D_01B08F88);
+        MsEffectTerminate(D_01B08F88);
     }
 }
 

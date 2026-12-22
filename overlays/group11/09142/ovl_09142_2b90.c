@@ -6,7 +6,7 @@
 extern void *g_pppPacketPtr;
 extern s32 D_01B00848;
 extern void *D_01B00850;
-extern void *D_01B0085C;
+extern int D_01B0085C;
 extern struct PtrHolder8 *D_01B00864;
 extern u8 D_01B00878[];
 extern s32 D_01B00AB0;
@@ -16,8 +16,6 @@ extern s32 D_01B00D58[];
 
 extern s32 func_01B03380(void *);
 extern void func_01B034E0(void *);
-extern void func_001CDDD8(void *);
-
 s32 func_01B02B90(void) {
     s32 ret;
 
@@ -46,7 +44,7 @@ s32 func_01B02B90(void) {
         } else {
             func_01B034E0(D_01B00D58);
         }
-        func_001CDDD8(D_01B0085C);
+        MsEffectTerminate(D_01B0085C);
         return 1;
     }
     if (D_01B00AB4 != 0) {

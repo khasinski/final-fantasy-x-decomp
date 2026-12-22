@@ -19,8 +19,7 @@ extern void fn_ovl_6888(EffectScript *, EffectScriptWord *);
 extern P8Task *fn_ovl_3648(P8TaskFn);
 extern void fn_ovl_3810(P8Task *);
 extern int fn_ovl_68a8(EffectScript *);
-extern void func_001CDDD8(int);
-
+extern void MsEffectTerminate(int);
 void ovl_09715_08d0(P8Task *);
 
 int ovl_09715_0808(void)
@@ -45,7 +44,7 @@ int ovl_09715_0808(void)
 void ovl_09715_08d0(P8Task *task)
 {
     if (fn_ovl_68a8(&g_ovl_script) == 1) {
-        func_001CDDD8(g_ovl_arg0);
+        MsEffectTerminate(g_ovl_arg0);
     }
 }
 

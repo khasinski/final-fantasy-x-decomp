@@ -7,7 +7,7 @@ extern u8 D_01B0A408[];
 extern u8 D_01B0A448[];
 extern PartScene9612 *D_01B0A568;
 
-extern void func_001CDDD8(int);
+extern void MsEffectTerminate(int);
 extern int func_01B05D90(void *, void *);
 
 void func_01B01DD8(void)
@@ -19,6 +19,6 @@ void func_01B01DD8(void)
     r1 = func_01B05D90(D_01B0A408, 0);
     r2 = func_01B05D90(D_01B0A448, 0);
     if (r0 == 1 && r1 == 1 && r2 == 1 && s->finished == 1) {
-        func_001CDDD8(D_01B0A3B8);
+        MsEffectTerminate(D_01B0A3B8);
     }
 }

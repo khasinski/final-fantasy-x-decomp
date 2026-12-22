@@ -8,14 +8,12 @@ extern s32 D_01B0099C;
 extern void *D_01B009A4;
 extern void *D_01B009B0;
 extern void *D_01B009B4;
-extern void *D_01B009BC;
+extern int D_01B009BC;
 extern u8 D_01B009D8[];
 extern s32 D_01B00F50;
 extern u8 D_01B011F8[];
 
 extern s32 func_01B04688(void *);
-extern void func_001CDDD8(void *);
-
 s32 func_01B03660(void) {
     if (D_01B0099C == 0) {
         return 0;
@@ -30,7 +28,7 @@ s32 func_01B03660(void) {
     g_pppPacketPtr = D_01B009A4;
     D_01B009B4 = D_01B009B0;
     if (func_01B04688(D_01B011F8) == 0) {
-        func_001CDDD8(D_01B009BC);
+        MsEffectTerminate(D_01B009BC);
         return 1;
     }
     D_01B00F50++;
