@@ -152,7 +152,7 @@ int func_01B00870(void)
         }
     } else if (D_01D00D80 == 85) {
         op_oef2_se_on(D_01B00CC0, 64, 256);
-        func_00110718((s32)D_01D00D8C, 1);
+        func_00110718(D_01D00D8C, 1);
         func_001C5E90(D_01B00CC4, -5, 0);
     }
     return 0;

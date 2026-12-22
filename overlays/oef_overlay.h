@@ -33,7 +33,7 @@ struct Vec4;
 void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 void Ch_OptposGet(void *chr, int optpos, float *dst);
 int Ch_EnBodyHit(void *chr, int enable);
-s32 func_00110718(s32 a, s32 b);
+s32 func_00110718(void *a, s32 b);
 void Ch_SetMotionSpeed(void *chr, int speed);
 int Sg_GetCurExecFrames(void);
 void Ch_ClutDispose(void *chr);
