@@ -7,7 +7,7 @@ extern u32 D_00307F2C;
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
-void func_01B03C28(float *a0)
+void reels_elem_spawn_ice_particles(float *a0)
 {
     ShapeAnimation *tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 1);
     AnimatedParticleSlot *p = animated_particle_pool_alloc();
@@ -62,7 +62,7 @@ void func_01B03C28(float *a0)
     }
 }
 
-void func_01B03EA8(float *a0)
+void reels_elem_spawn_water_particles(float *a0)
 {
     AnimatedParticleSlot *p;
     ShapeAnimation *tex;

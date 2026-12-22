@@ -7,7 +7,7 @@ void func_01B03028(void) {
 
     if (blk->mode != 0) {
         cnt = 1;
-        func_01B03E48();
+        effect_caster_weapon_hide();
     }
     blk->count = cnt;
     blk->delay = 0;

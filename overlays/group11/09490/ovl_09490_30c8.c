@@ -32,7 +32,7 @@ void func_01B030C8(EffectScript *arg0) {
     if (sub->mode == 0) {
         MMI_COPY_VEC_A3(&v0, &s->origin);
     } else {
-        func_01B03E00(v0.f);
+        effect_caster_weapon_get_pos(v0.f);
     }
 
     v1.x = 0.0f;

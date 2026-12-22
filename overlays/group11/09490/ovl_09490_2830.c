@@ -142,7 +142,7 @@ void func_01B02970(P8Task *arg0) {
     if (obj->remaining < 20) {
         alpha = (obj->remaining * 0x80) / 20;
     }
-    func_01B04478(&obj->angles.x, &pos->x, alpha);
+    blitz_weapon_draw_mdc(&obj->angles.x, &pos->x, alpha);
 
     if (obj->remaining <= 0) {
         sub->completed++;
@@ -185,7 +185,7 @@ void func_01B02CD0(P8Task *arg0) {
     }
     pos.w = 1.0f;
 
-    func_01B04478(&anglesPtr->x, &pos.x, 0x80);
+    blitz_weapon_draw_mdc(&anglesPtr->x, &pos.x, 0x80);
 
     if (obj->remaining <= 0) {
         float len;

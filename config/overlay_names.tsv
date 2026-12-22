@@ -997,3 +997,46 @@ overlays/group11/09224/ovl_09224_01b056e8.c	func_01B056E8	simple_particle_pool_u
 overlays/group11/09609/ovl_09609_aa00.c	func_01B0AA00	effect_controller_poll_history	OR-accumulates controller hist/rept/trig inputs across TkGetLastSyncVCounter() frames for ports 0 and 1
 overlays/group11/09382/ovl_09382_4530.c	ovl_09382_4530	particle_obj_pool_init	Initializes 0x140-byte P8PObj pool array, clearing used flags and resetting cursor/max
 overlays/group11/09382/ovl_09382_4580.c	ovl_09382_4580	particle_obj_pool_alloc	Allocates next unused or completed (flags & 0x8000 == 0) 0x140-byte P8PObj pool slot
+overlays/group11/09490/ovl_09490_3cd8.c	func_01B03CD8	effect_caster_weapon_get_handle	Returns effect_target_get_weapon_handle(-1, 0) for the caster primary weapon
+overlays/group11/09490/ovl_09490_3cd8.c	func_01B03CF8	blitz_weapon_build_mdc	Temporarily redirects caster weapon texture/CLUT bases to 0x3C00/0x2EE0 and builds MDC geometry into D_01B0B39C via op_mdc_all_make_delhide
+overlays/group11/09490/ovl_09490_3e00.c	func_01B03E00	effect_caster_weapon_get_pos	Reads element 0 world position of caster weapon via Ch_ElemGetPos and sets w=1.0f
+overlays/group11/09490/ovl_09490_3e00.c	func_01B03E48	effect_caster_weapon_hide	Hides caster weapon model via Ch_SetHideEffect(handle, 1)
+overlays/group11/09490/ovl_09490_3e00.c	func_01B03E70	effect_caster_weapon_show	Restores caster weapon model visibility via Ch_SetHideEffect(handle, 0)
+overlays/group11/09490/ovl_09490_4478.c	func_01B04478	blitz_weapon_draw_mdc	Builds scaled ZXY transform for caster weapon and submits cached MDC D_01B0B39C with requested alpha via op1_mdc_draw
+overlays/group11/09609/ovl_09609_3860.c	func_01B03860	effect_caster_weapon_sync_pobj_mtx	Copies caster weapon element 0 matrix scaled by 1000/Ch_GetDataScale into P8PObj basis and syncs weapon world position into trans
+overlays/group11/09609/ovl_09609_6ac0.c	func_01B06AC0	seeded_trail_draw	Records SeededTrail sample, advances ShapePlayerTick, and draws randomized billboard trail segments via op_shape_draw
+overlays/group11/09688/ovl_09688_01b067b8.c	func_01B067B8	seeded_trail_draw_zbias	Variant of seeded_trail_draw that also computes a z-biased (-3.0f) secondMatrix for op_shape_draw
+overlays/group11/09490/ovl_09490_3f18.c	func_01B03F18	seeded_trail_draw_zbias_gated	Variant of seeded_trail_draw_zbias that gates head advance and animation stepping on Sg_GetCurExecFrames() != 0
+overlays/group11/09315/ovl_09315_trail_haze.c	func_01B01318	seeded_trail_draw_haze	Variant of seeded_trail_draw that also emits screen-space distortion haze packets via KeHaze_InitDrawRegs/KeHaze_MkGifPk
+overlays/group11/09490/ovl_09490_1b58.c	func_01B01B58	reels_elem_spawn_particles	Dispatches Element Reels particle spawning by element mode (0=fire, 2=ice, 3=water)
+overlays/group11/09490/ovl_09490_13e0.c	func_01B013E0	reels_elem_spawn_fire_particles	Spawns Element Reels fire/ember particles (OEF2 shape 9 plus every 4th frame anim 8) from animated_particle_pool_alloc
+overlays/group11/09609/ovl_09609_3a10.c	func_01B03A10	reels_elem_spawn_fire_particles	Spawns Element Reels fire/ember particles (OEF2 shape 9 plus every 4th frame anim 6) from animated_particle_pool_alloc
+overlays/group11/09490/ovl_09490_1638.c	func_01B01638	reels_elem_spawn_ice_particles	Spawns Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 10) from animated_particle_pool_alloc
+overlays/group11/09609/ovl_09609_3c68.c	func_01B03C68	reels_elem_spawn_ice_particles	Spawns Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 12) from animated_particle_pool_alloc
+overlays/group11/09688/ovl_09688_01b03c28.c	func_01B03C28	reels_elem_spawn_ice_particles	Spawns underwater Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 13) from animated_particle_pool_alloc
+overlays/group11/09490/ovl_09490_1638.c	func_01B018B8	reels_elem_spawn_water_particles	Every 4th frame spawns Element Reels water droplet (anim 14) and splash (anim 15) particles from animated_particle_pool_alloc
+overlays/group11/09609/ovl_09609_3c68.c	func_01B03EE8	reels_elem_spawn_water_particles	Every 4th frame spawns Element Reels water droplet (anim 16) and splash (anim 17) particles from animated_particle_pool_alloc
+overlays/group11/09688/ovl_09688_01b03c28.c	func_01B03EA8	reels_elem_spawn_water_particles	Every 4th frame spawns underwater Element Reels rising water bubble particles (anim 10) from animated_particle_pool_alloc
+overlays/group11/09490/ovl_09490_12d8.c	func_01B012D8	reels_elem_charge_start	Starts Element Reels weapon-charge particle from D_01B00928[kind] (plus extra object 11 for ice mode 2) and stores group.source
+overlays/group11/09490/ovl_09490_1bb0.c	func_01B01BB0	reels_elem_charge_trail_task_gated	Gated (Sg_GetCurExecFrames) task tracking caster weapon for 0x71 frames during Element Reels charge, spawning particles and drawing fire SeededTrail
+overlays/group11/09609/ovl_09609_01b041e0.c	func_01B041E0	reels_elem_charge_trail_task	Task tracking caster weapon for 0x71 frames during Element Reels charge, spawning element particles and drawing fire SeededTrail
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B04070	reels_elem_charge_trail_task	Task tracking caster weapon for 0x71 frames during underwater Element Reels charge, spawning element particles and drawing z-biased fire SeededTrail
+overlays/group11/09490/ovl_09490_1bb0.c	func_01B01CE8	reels_elem_fire_trail_init	Initializes fire Element Reels SeededTrail with shape anim 9, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
+overlays/group11/09609/ovl_09609_01b041e0.c	func_01B042D8	reels_elem_fire_trail_init	Initializes fire Element Reels SeededTrail with shape anim 10, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B04168	reels_elem_fire_trail_init	Initializes underwater fire Element Reels SeededTrail with shape anim 11, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
+overlays/group11/09490/ovl_09490_1d50.c	func_01B01D50	reels_elem_charge_trail_start	Initializes fire SeededTrail for mode 0 and enqueues Element Reels charge trail task for modes != 1
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B041D0	reels_elem_charge_trail_start	Initializes underwater fire SeededTrail for mode 0 and enqueues reels_elem_charge_trail_task for modes != 1
+overlays/group11/09490/ovl_09490_1dc0.c	func_01B01DC0	reels_elem_throw_flash_start	Frees group.source for non-fire modes and starts Element Reels throw-flash particle D_01B00938[mode] at caster weapon position
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B04240	reels_elem_throw_flash_start_free_all	Unconditionally frees group.source for all modes and starts underwater Element Reels throw-flash particle D_01B00B20[mode] at caster weapon position
+overlays/group11/09490/ovl_09490_1dc0.c	func_01B01E90	reels_elem_hit_start	Starts Element Reels impact particle D_01B00948[idx] at target end position with particle_apply_damage callback
+overlays/group11/09490/ovl_09490_1f38.c	func_01B01F38	reels_elem_ball_flight_task	Task flying Element Reels blitzball from start to end, drawing MDC, spawning element particles/trail, and triggering impact on arrival
+overlays/group11/09490/ovl_09490_2170.c	func_01B02170	reels_elem_ball_aura_start	Starts Element Reels flying-ball aura particle on item->moving from tables D_01B00958/D_01B00968
+overlays/group11/09490/ovl_09490_21b0.c	func_01B021B0	reels_elem_throw_all_targets	Launches Element Reels flight tasks from caster weapon to each battle target 0..count-1 and hides caster weapon
+overlays/group11/09490/ovl_09490_2310.c	func_01B02310	reels_elem_wait_done	EffectScript wait callback resuming script once group.completed == group.count
+overlays/group11/09490/ovl_09490_2340.c	func_01B02340	reels_status_aura_start	Starts Status Reels ground aura particle object 17 at caster origin with scene yaw
+overlays/group11/09490/ovl_09490_23c0.c	func_01B023C0	reels_status_charge_start	Starts Status Reels weapon-charge particle from D_01B00A30[id] tracking caster weapon and stores volley.source
+overlays/group11/09490/ovl_09490_2468.c	func_01B02468	reels_status_hit_start	Starts Status Reels impact particle D_01B00A40[idx] at target end position with particle_apply_damage callback
+overlays/group11/09490/ovl_09490_2468.c	func_01B02510	reels_status_ball_flight_task	Task flying Status Reels blitzball from start to end, drawing MDC, and triggering impact and freeing moving aura on arrival
+overlays/group11/09490/ovl_09490_2658.c	func_01B02658	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00A60/D_01B00A70
+overlays/group11/09490/ovl_09490_2698.c	func_01B02698	reels_status_throw_all_targets	Launches Status Reels flight tasks to each battle target 0..count-1, frees volley.source, and hides caster weapon
+overlays/group11/09490/ovl_09490_2800.c	func_01B02800	reels_status_wait_done	EffectScript wait callback resuming script once volley.completed == volley.count

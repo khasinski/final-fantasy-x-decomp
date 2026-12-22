@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 extern void func_01B05530(P8Task *);
 extern void func_01B05910(P8PObj *);
-extern void func_01B069A8(void *);
+extern void effect_caster_weapon_get_pos(void *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
@@ -33,7 +33,7 @@ void func_01B05958(EffectScript *arg0) {
     if (sub->mode == 0) {
         MMI_COPY_VEC_A3(&v0, &s->origin);
     } else {
-        func_01B069A8(&v0);
+        effect_caster_weapon_get_pos(&v0);
     }
 
     v1.x = 0.0f;

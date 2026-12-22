@@ -4,15 +4,15 @@
 struct Vec4;
 s32 Ch_SetHideEffect(struct Chr *a, s32 b);
 
-void func_01B03E00(float *arg0) {
-    Ch_ElemGetPos(func_01B03CD8(), 0, 0, (struct Vec4 *)arg0);
+void effect_caster_weapon_get_pos(float *arg0) {
+    Ch_ElemGetPos(effect_caster_weapon_get_handle(), 0, 0, (struct Vec4 *)arg0);
     arg0[3] = 1.0f;
 }
 
-void func_01B03E48(void) {
-    Ch_SetHideEffect(func_01B03CD8(), 1);
+void effect_caster_weapon_hide(void) {
+    Ch_SetHideEffect(effect_caster_weapon_get_handle(), 1);
 }
 
-void func_01B03E70(void) {
-    Ch_SetHideEffect(func_01B03CD8(), 0);
+void effect_caster_weapon_show(void) {
+    Ch_SetHideEffect(effect_caster_weapon_get_handle(), 0);
 }

@@ -8,7 +8,7 @@ extern ShapeDrawParams D_01B01200;
 extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
-void func_01B067B8(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
+void seeded_trail_draw_zbias(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
     EffectVec mat0[4];
     EffectVec mat1[4];
     EffectVec mat2[4];

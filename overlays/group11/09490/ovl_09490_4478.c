@@ -16,7 +16,7 @@ extern void effect_copy_screen_camera_mtx(Mtx4, Mtx4);
 extern void effect_get_light_color_mtx(Mtx4);
 extern void effect_get_light_dir_mtx(Mtx4);
 
-void func_01B04478(float *angles, float *position, s32 alpha) {
+void blitz_weapon_draw_mdc(float *angles, float *position, s32 alpha) {
     OverlayDraw draw;
     Mtx4 mtx0;
     Mtx4 mtx1;
@@ -54,7 +54,7 @@ void func_01B04478(float *angles, float *position, s32 alpha) {
     draw.clear48 = 0.0f;
     draw.lightLevel = 0;
 
-    ch = func_01B03CD8();
+    ch = effect_caster_weapon_get_handle();
     sceVu0UnitMatrix(mtx0);
     s = Ch_GetDataScale(ch) * 0.001f;
     mtx0[0][0] = mtx0[1][1] = mtx0[2][2] = s;

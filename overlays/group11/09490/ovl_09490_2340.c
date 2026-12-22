@@ -1,7 +1,7 @@
 #include "trail_scene.h"
 #include "vu0.h"
 
-void func_01B02340(void) {
+void reels_status_aura_start(void) {
     TrailScene *s = D_01B0B398;
     P8PObj *w = &s->objects[17];
     /* DEBT(REG): use v1 for the high scene offset after the copy. */

@@ -27,7 +27,7 @@ extern void KeHaze_InitDrawRegs(Haze *);
 extern int KeHaze_MkGifPk(Haze *);
 extern void op_packet_add_ot_model(void *, u32, s32, int);
 
-void func_01B01318(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
+void seeded_trail_draw_haze(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
     EffectVec *interp;
     Haze haze;
     EffectVec mat0[4];

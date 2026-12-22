@@ -30,7 +30,7 @@ void func_01B03590(P8Task *arg0) {
     }
     pos[3] = 1.0f;
 
-    func_01B04478(item->angles, pos, 0x80);
+    blitz_weapon_draw_mdc(item->angles, pos, 0x80);
     MMI_COPY_VEC_A3(item->moving.trans.f, pos);
 
     if (item->remaining <= 0) {
@@ -66,7 +66,7 @@ void func_01B03758(void) {
     TrailFlight *item;
     s32 i;
 
-    func_01B03E00(v0);
+    effect_caster_weapon_get_pos(v0);
     v2[0] = 0.0f;
     v2[1] = work->yaw;
     v2[2] = 0.0f;
@@ -129,5 +129,5 @@ void func_01B03758(void) {
     blk->completed = 0;
     blk->count = 3;
     particle_mgr_free(&D_01B0B2D0, source);
-    func_01B03E48();
+    effect_caster_weapon_hide();
 }

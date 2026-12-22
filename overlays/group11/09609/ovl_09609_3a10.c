@@ -9,7 +9,7 @@ extern struct Oef2Hdr D_01B17DF0;
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *animated_particle_pool_alloc(void);
 
-void func_01B03A10(float *pos) {
+void reels_elem_spawn_fire_particles(float *pos) {
     AnimatedParticleSlot *p;
     ShapeAnimation *tex;
 

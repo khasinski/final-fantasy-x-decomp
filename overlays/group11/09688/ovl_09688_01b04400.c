@@ -10,7 +10,7 @@ static inline void copy_vec(void *dst, void *src)
 
 extern void func_01B04308(SceneMotion *a0, float *a1, s32 a2);
 extern void sceVu0UnitMatrix(float (*m)[4]);
-extern void func_01B067B8(SeededTrail *a0, float (*m)[4], float *v);
+extern void seeded_trail_draw_zbias(SeededTrail *a0, float (*m)[4], float *v);
 
 void func_01B04400(P8Task *a0)
 {
@@ -32,7 +32,7 @@ void func_01B04400(P8Task *a0)
             v40[i] = ent->end[i] * omt + ent->start[i] * t;
         }
         v40[3] = 1.0f;
-        func_01B04018(sub->mode, v40);
+        reels_elem_spawn_particles(sub->mode, v40);
         func_01B06CD8(ent->rotation, v40, 0x80);
         COPY_VEC(ent->object.trans.f, v40);
         if (ent->remaining == 0) {
@@ -63,6 +63,6 @@ void func_01B04400(P8Task *a0)
         m00[2][2] = 0.2f;
         m00[1][1] = 0.2f;
         m00[0][0] = 0.2f;
-        func_01B067B8(trail, m00, v40);
+        seeded_trail_draw_zbias(trail, m00, v40);
     }
 }

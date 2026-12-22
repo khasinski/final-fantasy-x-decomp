@@ -7,9 +7,9 @@
 extern u8 D_01B17DF0[];
 extern u8 D_01C03DD0[];
 
-extern void *func_01B06880(void);
-extern void func_01B069A8(void *);
-extern void func_01B06FA8(void *, void *, s32);
+extern void *effect_caster_weapon_get_handle(void);
+extern void effect_caster_weapon_get_pos(void *);
+extern void blitz_weapon_draw_mdc(void *, void *, s32);
 extern float effect_target_get_ground_y(s32);
 extern void effect_targets_get_center_pos(void *);
 extern void effect_apply_damage(s32, s32);
@@ -42,7 +42,7 @@ void func_01B05E50(P8Task *arg0) {
     }
     pos.w = 1.0f;
 
-    func_01B06FA8(&obj->angles, &pos, 0x80);
+    blitz_weapon_draw_mdc(&obj->angles, &pos, 0x80);
     MMI_COPY_VEC_A3(&obj->moving.trans.v, &pos);
 
     if (obj->remaining <= 0) {
@@ -85,7 +85,7 @@ void func_01B060C0(void) {
     s = D_01B0DF78;
     sub = &s->burst;
     p2730 = &s->objects[33];
-    func_01B069A8(&v0);
+    effect_caster_weapon_get_pos(&v0);
     v2.x = 0.0f;
     v2.y = s->yaw;
     v2.z = 0.0f;
@@ -147,6 +147,6 @@ void func_01B060C0(void) {
     sub->completed = 0;
     sub->count = 3;
     particle_mgr_free(&D_01B0DEB0, p2730);
-    func_01B069F0();
-    Ch_SetTransparent(func_01B06880(), 0.0f, 1);
+    effect_caster_weapon_hide();
+    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }

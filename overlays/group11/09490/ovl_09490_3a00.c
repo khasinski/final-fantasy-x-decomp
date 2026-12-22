@@ -48,7 +48,7 @@ s32 func_01B03A38(void) {
     st = &D_01B0B2D0;
     st->cfg = op_oef2_a_get(&D_01B10AB0, 8, 0);
     particle_mgr_init(st, D_01B00040, base, 0x40000);
-    func_01B03CF8();
+    blitz_weapon_build_mdc();
     func_01B03D78();
     effect_set_map_color_mod(1);
 

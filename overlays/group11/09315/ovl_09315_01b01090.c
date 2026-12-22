@@ -3,7 +3,7 @@
 
 extern float bezier_eval_cubic(float, float, float, float, float);
 extern void sceVu0UnitMatrix(float (*)[4]);
-extern void func_01B01318(SeededTrail *, float (*)[4], float *);
+extern void seeded_trail_draw_haze(SeededTrail *, float (*)[4], float *);
 
 void func_01B01090(P8Task *task)
 {
@@ -62,5 +62,5 @@ void func_01B01090(P8Task *task)
         }
     }
 
-    func_01B01318(sub, mtx, pos);
+    seeded_trail_draw_haze(sub, mtx, pos);
 }

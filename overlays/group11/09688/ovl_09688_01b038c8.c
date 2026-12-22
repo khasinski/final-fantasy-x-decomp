@@ -2,7 +2,7 @@
 
 extern s32 D_01B00B10[];
 extern void D_01B06F08(P8PObj *);
-extern void D_01B03820(P8PObj *);
+extern void effect_caster_weapon_sync_pobj_mtx(P8PObj *);
 
 void func_01B038C8(EffectScript *a0)
 {
@@ -24,7 +24,7 @@ void func_01B038C8(EffectScript *a0)
             it = &g->items[9];
             particle_mgr_start(&D_01B0DBE0, it, 9, 0x14, 0, 0, 0.06f);
             it->mode = m;
-            it->on_tick = D_01B03820;
+            it->on_tick = effect_caster_weapon_sync_pobj_mtx;
         }
         sub->source = it;
     }

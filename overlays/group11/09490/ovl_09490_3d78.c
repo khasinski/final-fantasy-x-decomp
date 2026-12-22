@@ -19,5 +19,5 @@ void func_01B03D78(void) {
 
 void func_01B03DD8(void) {
     effect_motion_seq_end(D_01B0B378, 0);
-    func_01B03E70();
+    effect_caster_weapon_show();
 }

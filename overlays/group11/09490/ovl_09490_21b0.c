@@ -2,19 +2,19 @@
 #include "vu0.h"
 
 extern s32 D_01B00D2C;
-extern void D_01B01F38(P8Task *);
+extern void reels_elem_ball_flight_task(P8Task *);
 
 extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
 extern float vec3_distance(float *, float *);
 
-void func_01B021B0(void) {
+void reels_elem_throw_all_targets(void) {
     float pos[4];
     TrailGroup *blk = &D_01B0B398->group;
     TrailFlight *item = blk->items;
     s32 count = D_01B00D2C;
     s32 i;
 
-    func_01B03E00(pos);
+    effect_caster_weapon_get_pos(pos);
 
     for (i = 0; i < count; i++, item++) {
         P8Task *task;
@@ -29,19 +29,19 @@ void func_01B021B0(void) {
         {
             s32 kind = blk->mode;
             if (kind == 0) {
-                func_01B01CE8(&item->trail);
+                reels_elem_fire_trail_init(&item->trail);
             } else {
-                func_01B02170(item, kind);
+                reels_elem_ball_aura_start(item, kind);
                 MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
             }
         }
         item->target = i;
-        task = effect_task_alloc(D_01B01F38);
+        task = effect_task_alloc(reels_elem_ball_flight_task);
         task->arg.work = item;
         effect_task_enqueue(task);
     }
 
     blk->count = count;
     blk->completed = 0;
-    func_01B03E48();
+    effect_caster_weapon_hide();
 }

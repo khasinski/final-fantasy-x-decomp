@@ -4,11 +4,11 @@
 
 extern void D_01B04570(P8Task *);
 
-extern void func_01B042D8(SeededTrail *);
-extern void func_01B04750(TrailFlight *, s32);
-extern struct Chr *func_01B06880(void);
-extern void func_01B069A8(float *);
-extern void func_01B069F0(void);
+extern void reels_elem_fire_trail_init(SeededTrail *);
+extern void reels_elem_ball_aura_start(TrailFlight *, s32);
+extern struct Chr *effect_caster_weapon_get_handle(void);
+extern void effect_caster_weapon_get_pos(float *);
+extern void effect_caster_weapon_hide(void);
 extern void effect_target_get_pos(s32, float *, s32);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern float vec3_distance(float *, float *);
@@ -21,7 +21,7 @@ void func_01B04790(void) {
     s32 n = work->current->count;
     s32 i;
 
-    func_01B069A8(pos);
+    effect_caster_weapon_get_pos(pos);
     for (i = 0; i < n; i++, item++) {
         u8 id = work->current->targets[i];
         P8Task *task;
@@ -35,9 +35,9 @@ void func_01B04790(void) {
         }
         item->duration = item->remaining;
         if (blk->mode == 0) {
-            func_01B042D8(&item->trail);
+            reels_elem_fire_trail_init(&item->trail);
         }
-        func_01B04750(item, blk->mode);
+        reels_elem_ball_aura_start(item, blk->mode);
         MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
         item->unk51C = i;
         item->target = id;
@@ -47,6 +47,6 @@ void func_01B04790(void) {
     }
     blk->count = n;
     blk->completed = 0;
-    func_01B069F0();
-    Ch_SetTransparent(func_01B06880(), 0.0f, 1);
+    effect_caster_weapon_hide();
+    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }

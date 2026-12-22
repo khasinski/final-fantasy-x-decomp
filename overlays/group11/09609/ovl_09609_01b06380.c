@@ -13,7 +13,7 @@ extern u8 D_01B17DF0;
 extern u8 D_01C03DD0;
 extern u8 D_01C50C80[];
 
-extern void func_01B068A0(void);
+extern void blitz_weapon_build_mdc(void);
 extern void func_01B06920(void);
 extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
@@ -38,7 +38,7 @@ s32 func_01B063B8(void) {
     st = &D_01B0DEB0;
     st->cfg = P8ParticleConfig(&D_01B17DF0, 0);
     particle_mgr_init(st, &D_01B00040, base, 0x40000);
-    func_01B068A0();
+    blitz_weapon_build_mdc();
     func_01B06920();
     effect_set_map_color_mod(1);
     effect_sound_cue_range(&D_01C03DD0, 2, 0x16);

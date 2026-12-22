@@ -5,7 +5,7 @@ extern int D_01B0DBD8;
 extern s32 D_01B0100C;
 
 extern s32 effect_target_get_chr_id(s32 a0);
-extern void func_01B06710(void);
+extern void effect_caster_weapon_show(void);
 extern void MsEffectTerminate(int);
 extern u8 *MsGetTargetListWakka(int a0, s32 *a1, s32 a2, s32 *a3);
 
@@ -14,7 +14,7 @@ void func_01B063A0(void)
     Scene9688 *w = D_01B0DCA8;
 
     if (particle_mgr_update(&D_01B0DBE0, D_01B0DC24) == 1 && w->done == 1) {
-        func_01B06710();
+        effect_caster_weapon_show();
         MsEffectTerminate(D_01B0DBD8);
     }
 }

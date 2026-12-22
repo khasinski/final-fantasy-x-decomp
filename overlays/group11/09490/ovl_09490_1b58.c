@@ -1,17 +1,17 @@
 #include "trail_scene.h"
 
-void func_01B01B58(s32 mode, float *position) {
+void reels_elem_spawn_particles(s32 mode, float *position) {
     switch (mode) {
     case 0:
-        func_01B013E0(position);
+        reels_elem_spawn_fire_particles(position);
         break;
     case 1:
         break;
     case 2:
-        func_01B01638(position);
+        reels_elem_spawn_ice_particles(position);
         break;
     case 3:
-        func_01B018B8(position);
+        reels_elem_spawn_water_particles(position);
         break;
     }
 }

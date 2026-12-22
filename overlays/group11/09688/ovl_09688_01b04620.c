@@ -10,9 +10,9 @@ static inline void copy_vec(void *dst, void *src)
 
 extern void D_01B04400(P8Task *);
 
-extern void func_01B04168(SeededTrail *a0);
-extern void func_01B045E0(SceneMotion *a0, s32 a1);
-extern void func_01B066E8(void);
+extern void reels_elem_fire_trail_init(SeededTrail *a0);
+extern void reels_elem_ball_aura_start(SceneMotion *a0, s32 a1);
+extern void effect_caster_weapon_hide(void);
 
 void func_01B04620(void *a0)
 {
@@ -23,7 +23,7 @@ void func_01B04620(void *a0)
     s32 count = g->cur_slot->count;
     s32 i;
 
-    func_01B066A0(v00);
+    effect_caster_weapon_get_pos(v00);
     for (i = 0; i < count; i++, ent++) {
         s32 target = g->cur_slot->targets[i];
         s32 frames;
@@ -39,9 +39,9 @@ void func_01B04620(void *a0)
         }
         ent->duration = ent->remaining;
         if (subA->mode == 0) {
-            func_01B04168(&ent->trail);
+            reels_elem_fire_trail_init(&ent->trail);
         }
-        func_01B045E0(ent, subA->mode);
+        reels_elem_ball_aura_start(ent, subA->mode);
         copy_vec(ent->object.rot.f, ent->rotation);
         ent->index = i;
         ent->target = target;
@@ -52,8 +52,8 @@ void func_01B04620(void *a0)
 
     subA->count = count;
     subA->completed = 0;
-    func_01B066E8();
-    Ch_SetTransparent(func_01B06578(), 0.0f, 1);
+    effect_caster_weapon_hide();
+    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
 void func_01B047C0(EffectScript *a0)

@@ -4,7 +4,7 @@
 extern s32 D_01B00938[];
 extern s32 D_01B00948[];
 
-void func_01B01DC0(void) {
+void reels_elem_throw_flash_start(void) {
     TrailScene *work = D_01B0B398;
     TrailGroup *sub = &work->group;
     P8PObj *elem;
@@ -16,13 +16,13 @@ void func_01B01DC0(void) {
     idx = D_01B00938[sub->mode];
     elem = &work->objects[idx];
     particle_mgr_start(&D_01B0B2D0, elem, idx, 0, 0, 0, 0.2f);
-    func_01B03E00(elem->trans.f);
+    effect_caster_weapon_get_pos(elem->trans.f);
     *(elem->rot.f + 1) = work->yaw;
     elem->offset.v.y = 3.0f;
     elem->offset.v.z = -3.0f;
 }
 
-void func_01B01E90(TrailFlight *obj, float *vec, s32 idx) {
+void reels_elem_hit_start(TrailFlight *obj, float *vec, s32 idx) {
     P8PObj *elem = &obj->impact;
 
     particle_mgr_start(&D_01B0B2D0, elem, D_01B00948[idx], 0, 0, particle_apply_damage, 0.2f);

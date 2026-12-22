@@ -13,7 +13,7 @@ extern u8 D_01B17DF0[];
 extern u8 D_01C03DD0[];
 
 extern s32 MsGetSaveChrWeaponModel(s32);
-extern void func_01B06FA8(void *, void *, s32);
+extern void blitz_weapon_draw_mdc(void *, void *, s32);
 extern void effect_target_get_opt_pos(s32, s32, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern float bezier_eval_quad(float, float, float, float);
@@ -160,7 +160,7 @@ void func_01B05058(P8Task *arg0) {
     if (obj->remaining < 20) {
         alpha = (obj->remaining * 0x80) / 20;
     }
-    func_01B06FA8(&obj->angles, pos, alpha);
+    blitz_weapon_draw_mdc(&obj->angles, pos, alpha);
 
     if (obj->remaining <= 0) {
         sub->completed++;
@@ -185,7 +185,7 @@ void func_01B053A0(P8Task *arg0) {
             sub->delay = 0x1F;
         }
         if (obj->remaining == 0) {
-            func_01B06A18();
+            effect_caster_weapon_show();
         }
     }
 
@@ -208,7 +208,7 @@ void func_01B053A0(P8Task *arg0) {
     }
 
     if (obj->remaining > 0) {
-        func_01B06FA8(&obj->angles, &pos, 0x80);
+        blitz_weapon_draw_mdc(&obj->angles, &pos, 0x80);
     }
 
     if (obj->remaining <= 0 && sub->delay <= 0) {
@@ -252,7 +252,7 @@ void func_01B05530(P8Task *arg0) {
     }
     pos.w = 1.0f;
 
-    func_01B06FA8(v280, &pos, 0x80);
+    blitz_weapon_draw_mdc(v280, &pos, 0x80);
 
     if (obj->remaining <= 0) {
         func_01B04F38(obj, &v280->x);

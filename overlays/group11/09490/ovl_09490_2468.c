@@ -11,7 +11,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B02468(TrailFlight *item, float *rot, s32 idx) {
+void reels_status_hit_start(TrailFlight *item, float *rot, s32 idx) {
     P8PObj *sub = &item->impact;
 
     particle_mgr_start(&D_01B0B2D0, sub, D_01B00A40[idx], 0, 0, &particle_apply_damage, D_01B00A50[idx]);
@@ -21,7 +21,7 @@ void func_01B02468(TrailFlight *item, float *rot, s32 idx) {
     sub->param.chr = effect_target_get_chr_id(item->target);
 }
 
-void func_01B02510(P8Task *arg0) {
+void reels_status_ball_flight_task(P8Task *arg0) {
     float pos[4];
     TrailFlight *item = arg0->arg.work;
     TrailVolley *blk = &D_01B0B398->volley;
@@ -40,11 +40,11 @@ void func_01B02510(P8Task *arg0) {
     }
     pos[3] = 1.0f;
 
-    func_01B04478(item->angles, pos, 0x80);
+    blitz_weapon_draw_mdc(item->angles, pos, 0x80);
     MMI_COPY_VEC_A3_SRC_FIRST(item->moving.trans.f, pos);
 
     if (item->remaining <= 0) {
-        func_01B02468(item, item->angles, blk->mode);
+        reels_status_hit_start(item, item->angles, blk->mode);
         particle_mgr_free(&D_01B0B2D0, &item->moving);
         blk->completed++;
         effect_task_free(arg0);

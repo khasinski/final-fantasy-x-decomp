@@ -34,7 +34,7 @@ void func_01B05650(EffectScript *a0)
     if (subC->mode == 0) {
         COPY_VEC(v00, g->origin);
     } else {
-        func_01B066A0(v00);
+        effect_caster_weapon_get_pos(v00);
     }
 
     ent = &subC->entries[subC->next];

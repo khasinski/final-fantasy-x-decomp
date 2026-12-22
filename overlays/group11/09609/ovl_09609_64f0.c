@@ -70,7 +70,7 @@ void func_01B066A8(void) {
 
     if (particle_mgr_update(&D_01B0DEB0, D_01B0DEF4) == 1) {
         if (work->done == 1) {
-            func_01B06A18();
+            effect_caster_weapon_show();
             MsEffectTerminate(D_01B0DEA8);
         }
     }
