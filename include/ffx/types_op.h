@@ -544,15 +544,12 @@ typedef struct PtrHolder8 {
     u8 type;
     u8 pad01[7];
     union {
-        struct SepHeader *sep;
-        void *stream;
         s32 offset; /* Before relocation, distance from SEP data to its bank. */
-        u32 address;
+        u32 address; /* SepHeader or stream data */
     } data;
     union {
-        struct SqsBankHdr *bank;
         s32 encoded; /* Negative values except INT_MIN reference another cue by low byte. */
-        u32 address;
+        u32 address; /* SqsBankHdr */
     } bankRef;
 } Oef2SoundCue;
 

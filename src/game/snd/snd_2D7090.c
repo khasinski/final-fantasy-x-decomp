@@ -269,7 +269,7 @@ void SndSetStraightStreamVolumeTranslate(int a, int b)
     SqsStraightStreamingVolumeTranslate(a, b);
 }
 
-void SndStandbyBattleStream(int a, int b)
+void SndStandbyBattleStream(sptr a, sptr b)
 {
     SqsBattleStreamingDataSend(a, b);
 }
