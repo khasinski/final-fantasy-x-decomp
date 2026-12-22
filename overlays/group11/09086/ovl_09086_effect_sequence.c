@@ -263,7 +263,7 @@ again:
         if (w->frames < 25) {
             break;
         }
-        func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00734, 5, 0));
+        func_0014D3F0(7, 1, op_oef2_a_get(D_01B00734, 5, 0));
         w->state++;
         break;
 
