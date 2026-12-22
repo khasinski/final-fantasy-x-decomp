@@ -197,7 +197,7 @@ void ovl_09552_0f30(P8Task *a0)
     }
     if (D_01B05CA4 > 0) {
         if (--D_01B05CA4 == 0) {
-            func_00297CE8((struct Chr *)D_01B05CA0);
+            func_00297CE8(D_01B05CA0);
         }
     }
     r = func_01B02F18(&D_01B059C8);
