@@ -324,7 +324,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             msg.p[1] = 0;
             fn_01b14740(&msg);
 
-            func_0014D3F0(7, 2, (int)func_002B49A0(g_sym_0734, 5, 0));
+            func_0014D3F0(7, 2, func_002B49A0(g_sym_0734, 5, 0));
 
             msg30 = s5->f390;
             fn_01b08980(&msg30);
