@@ -139,7 +139,7 @@ int yiPrintf(const char *fmt, ...)
 }
 
 /* Padding before the embedded font bitmap. */
-__asm__(".text\n.space 0xC0");
+TEXT_PADDING(0xC0);
 
 /* 8x8 ASCII bitmap font (64 glyphs x 8 bytes, embedded in .text). */
 const u8 g_YiAsciiFont8x8[0x200] TEXT_SECTION __attribute__((aligned(8))) = {
