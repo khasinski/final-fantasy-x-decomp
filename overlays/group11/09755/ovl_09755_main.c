@@ -28,7 +28,7 @@ extern u8 *D_01B003E8;
 extern u8 *D_01B003EC;
 extern u8 *D_01B003F0;
 extern void *D_01B003F4;
-extern void *D_01B003F8;
+extern int D_01B003F8;
 extern int D_01B003FC;
 extern HeapCfg *D_01B00404;
 extern HeapMgr D_01B00408;
@@ -45,7 +45,7 @@ extern void func_01B01288(void *, void *, int);
 extern void func_01B01308(void *);
 extern int func_01B01460(void *);
 
-extern void func_001CDDD8(void *);
+extern void func_001CDDD8(int);
 extern void func_002D05F0(int);
 extern int func_002D28E8(int, int, int);
 extern int func_002DA928(void *, short, short, short, short, short, short, short);
@@ -134,7 +134,7 @@ int func_01B009D8(Slot80 *o)
     return 1;
 }
 
-int func_01B00A08(void *arg)
+int func_01B00A08(int arg)
 {
     HeapCfg *c;
 
