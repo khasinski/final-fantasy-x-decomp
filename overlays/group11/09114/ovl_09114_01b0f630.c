@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void *D_01B00B84;
+extern s32 D_01B00B84;
 
 int func_01B0F630(void)
 {
