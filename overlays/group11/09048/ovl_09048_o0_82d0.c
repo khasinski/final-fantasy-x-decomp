@@ -4,10 +4,14 @@ extern void func_01B04648(void *);
 
 void func_01B082D0(register void *a0, register int a1, register void *a2)
 {
-    void *msg[3];
+    struct {
+        void *a0;
+        int a1;
+        void *a2;
+    } msg;
 
-    msg[0] = a0;
-    msg[1] = (void *)a1;
-    msg[2] = a2;
-    func_01B04648(msg);
+    msg.a0 = a0;
+    msg.a1 = a1;
+    msg.a2 = a2;
+    func_01B04648(&msg);
 }
