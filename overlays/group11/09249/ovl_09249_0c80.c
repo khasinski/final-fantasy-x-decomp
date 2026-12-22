@@ -40,7 +40,7 @@ extern P8Motion D_01B06290;
 extern void func_01B01068(void);
 extern void func_01B05A98(void *, float, float, s32, s32);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
-extern void func_01B037A0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern float func_01B04B38(float, float, float, float, float);
 extern struct Chr *func_01B01540(s32);
 extern void func_01B03438(P8Motion *, s32);
@@ -65,7 +65,7 @@ void ovl_09249_0c80(void)
             MMI_COPY_VEC_A3(&obj->trans, &s4->vec3F0);
             obj->rot.v.y = s4->f3D4;
             obj->trans.v.y -= 70.0f;
-            func_01B037A0(s4->sub480, &D_01B0BA10, D_01B00518);
+            effect_sound_seq_init(s4->sub480, &D_01B0BA10, D_01B00518);
             obj->attachment = s4->sub480;
 
             particle_mgr_start(D_01B062C0, &s4->objs[0], 0, 125, 0, 0, 0.03f);
@@ -73,7 +73,7 @@ void ovl_09249_0c80(void)
             s4->objs[0].rot.v.y = s4->f3D4;
             s4->objs[0].offset.v.z = -3.0f;
             s4->objs[0].trans.v.y -= 1.5f;
-            func_01B037A0(s4->sub500, &D_01B0BA10, D_01B00548);
+            effect_sound_seq_init(s4->sub500, &D_01B0BA10, D_01B00548);
             s4->objs[0].attachment = s4->sub500;
 
             obj = &s4->objs[1];
@@ -81,7 +81,7 @@ void ovl_09249_0c80(void)
             func_01B016F8(0, &obj->trans, 0);
             obj->rot.v.y = s4->f3D4;
             obj->trans.v.y -= 1.0f;
-            func_01B037A0(s4->sub4C0, &D_01B0BA10, D_01B00530);
+            effect_sound_seq_init(s4->sub4C0, &D_01B0BA10, D_01B00530);
             obj->attachment = s4->sub4C0;
 
             s4->w544 = 80;

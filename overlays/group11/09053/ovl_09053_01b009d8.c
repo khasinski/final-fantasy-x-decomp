@@ -20,7 +20,7 @@ extern u8 D_01B5BE40[];
 void func_01B00D40(void *a0, void *a1, void *a2);
 int func_01B01598(int a0);
 void func_01B017E8(int a0, float *a1, int a2);
-void func_01B03890(void *a0, void *a1, void *a2);
+void effect_sound_seq_init(void *a0, void *a1, void *a2);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
 void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
@@ -78,7 +78,7 @@ int func_01B009D8(void)
     p->rot.v.y = v00[1];
     p->param.chr = func_01B01598(-1);
 
-    func_01B03890(D_01B05B60, D_01B0B670, D_01B00540);
+    effect_sound_seq_init(D_01B05B60, D_01B0B670, D_01B00540);
     v10[2] = 3.0f;
     func_01B04F40(v00, v30, v10);
     func_01B00D40(v20, v30, v00);

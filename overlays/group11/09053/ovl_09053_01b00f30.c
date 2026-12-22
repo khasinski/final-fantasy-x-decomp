@@ -12,10 +12,10 @@ extern float func_01B04BF0(float, float, float, float);
 extern float func_01B04C80(float, float, float, float, float, float);
 extern void func_01B04E38(float out[3], float from[3], float to[3]);
 extern void func_01B05060(Matrix transform, float rotation[3]);
-extern void func_01B02EB8(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void func_01B05730(AnimatedTrail *, EffectVec *, EffectVec *);
-extern void func_01B03A88(void *, void *), effect_task_free(void *);
-extern int func_01B038E8(void *);
+extern void effect_vec_copy(void *, void *), effect_task_free(void *);
+extern int effect_sound_seq_update(void *);
 
 static __inline__ void addPosition(float *out, float *left, float *right)
 {
@@ -52,7 +52,7 @@ void func_01B00F30(void *task)
     offset[1] = func_01B04C80(0, 3, 8, 25, 0, t);
     offset[2] = 0;
     offset[3] = 1;
-    func_01B02EB8(view, projection);
+    effect_copy_screen_camera_mtx(view, projection);
     sceVu0UnitMatrix(scale);
     scale[0][0] = scale[1][1] = scale[2][2] = 0.05f;
 
@@ -104,9 +104,9 @@ void func_01B00F30(void *task)
         /* DEBT(FAKE): Two extra uses of the Z-axis address around the sequence-state copy raise its allocation
          * priority above the hoisted Y-axis address, so the Z axis keeps $fp and the Y axis is spilled. */
         __asm__("" : : "r"(z_axis));
-        func_01B03A88(D_01B05B60, position);
+        effect_vec_copy(D_01B05B60, position);
         __asm__("" : : "m"(D_01B05B60[0]));
-        func_01B038E8(D_01B05B60);
+        effect_sound_seq_update(D_01B05B60);
     } else if (seg->trail.steps > 0) {
         for (i = 0; i < 4; i++, seg++) {
             seg->trail.steps /= 2;

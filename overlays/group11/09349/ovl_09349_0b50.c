@@ -66,11 +66,11 @@ extern void fn_16f0(int, void *, int);
 extern void fn_4d40(void *, void *, void *);
 extern void fn_4e48(void *, void *, void *);
 extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
-extern void fn_3798(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_5a48(void *, int, float);
 extern float fn_4ee8(void *, void *);
 extern void fn_5da8(void *, float, float, int, int);
-extern void fn_3520(int);
+extern void effect_set_map_color_mod(int);
 extern void fn_30d8(int, P8Motion *, const P8MotCmd *);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
@@ -132,7 +132,7 @@ int ovl_09349_0b50(void)
     particle_mgr_start(mgr, obj, 4, 0.1f, 24, 0, 0);
     COPY_VEC(((OvlProj *)obj)->pos, p10);
     ((OvlProj *)obj)->fC4 = v00[1];
-    fn_3798(heap + 0x168000, &g_res_data, g_data_06a8);
+    effect_sound_seq_init(heap + 0x168000, &g_res_data, g_data_06a8);
     ((OvlProj *)obj)->p110 = heap + 0x168000;
     COPY_VEC(((OvlProj *)obj)->pos2, p20);
     ((OvlProj *)obj)->mgr = mgr;
@@ -161,7 +161,7 @@ int ovl_09349_0b50(void)
         ang += 6.2831855f;
     }
     obj->fC4 = ang;
-    fn_3798(heap + 0x168040, &g_res_data, g_data_06c0);
+    effect_sound_seq_init(heap + 0x168040, &g_res_data, g_data_06c0);
     obj->p110 = heap + 0x168040;
 
     obj = &g_objs_6a20[0];
@@ -178,7 +178,7 @@ int ovl_09349_0b50(void)
 
     fn_5da8(g_fade_6950, 1.0f, 0.5f, 30, 0);
     fn_5da8(g_fade_6950 + 0x40, 0.5f, 1.0f, 16, t + 57);
-    fn_3520(1);
+    effect_set_map_color_mod(1);
     g_69d4 = 24;
     g_69d8 = t + 45;
     fn_30d8(-1, &g_data_6588, g_data_06d8);

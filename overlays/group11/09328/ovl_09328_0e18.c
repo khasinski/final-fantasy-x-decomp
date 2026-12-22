@@ -12,8 +12,8 @@ extern void D_01B00880(P8Task *);
 extern void particle_apply_damage(P8PObj *);
 
 extern int func_01B03210(P8Motion *);
-extern void func_01B03A10(void *, void *);
-extern s32 func_01B03870(void *);
+extern void effect_vec_copy(void *, void *);
+extern s32 effect_sound_seq_update(void *);
 extern s32 particle_mgr_update(void *, void *);
 extern P8PObj *func_01B06418(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -28,8 +28,8 @@ void ovl_09328_0e18(P8Task *s2)
     s32 r;
 
     func_01B01770(-1, &v, 0);
-    func_01B03A10(D_01B064E0, &v);
-    s0 = func_01B03870(D_01B064E0);
+    effect_vec_copy(D_01B064E0, &v);
+    s0 = effect_sound_seq_update(D_01B064E0);
     r = particle_mgr_update(&D_01B06528, D_01B0656C);
     if (r == 1 && s1 == 1 && s0 == 1) {
         s2->arg.value = 3;

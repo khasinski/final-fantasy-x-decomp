@@ -3,7 +3,7 @@
 #include "mdc_draw.h"
 #include "ovl_resident.h"
 
-extern void func_01B05078(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void func_01B05258(void *);
 extern void func_01B05228(void *);
 
@@ -45,7 +45,7 @@ void func_01B02AF8(Matrix model)
     draw.clear44 = 0.0f;
     draw.clear48 = 0.0f;
     draw.lightLevel = 0;
-    func_01B05078(mat1, mat2);
+    effect_copy_screen_camera_mtx(mat1, mat2);
     sceVu0MulMatrix(mat0, mat2, model);
     sceVu0MulMatrix(mat0, mat1, mat0);
     func_01B05258(mat3);

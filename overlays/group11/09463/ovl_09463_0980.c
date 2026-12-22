@@ -27,8 +27,8 @@ extern void func_01B01430(s32, float *, s32);
 extern float func_01B017A0(s32);
 extern void func_01B025B0(s32, s32, float, float, float);
 extern void func_01B02E18(s32, P8Motion *, const P8MotCmd *);
-extern void func_01B03260(s32);
-extern void func_01B034D8(void *, void *, void *);
+extern void effect_set_map_color_mod(s32);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -82,7 +82,7 @@ s32 func_01B00980(void) {
         D_01B06680.on_tick = func_01B01038;
 
         p = base + 0x188000;
-        func_01B034D8(p, D_01B0C420, D_01B004F0);
+        effect_sound_seq_init(p, D_01B0C420, D_01B004F0);
         D_01B06680.attachment = p;
         D_01B06680.trans.v.x = vec1[0];
         D_01B06680.trans.v.z = vec1[2];
@@ -132,7 +132,7 @@ s32 func_01B00980(void) {
     }
     func_01B05C68(D_01B065B0, 1.0f, 0.5f, t, 0);
     func_01B05C68(D_01B065B0 + 0x40, 0.5f, 1.0f, 16, t + n - 1);
-    func_01B03260(1);
+    effect_set_map_color_mod(1);
 
     task = effect_task_alloc(func_01B00D28);
     task->group = 1;

@@ -55,7 +55,7 @@ extern Ovl09633Work *D_01B0A270;
 void func_01B01DE8(int a0, int a1, int a2);
 void func_01B04AA8(int a0, float a1);
 void func_01B04AD8(int a0, void *a1, void *a2);
-void func_01B05100(int *a0);
+void effect_get_saved_back_color(int *a0);
 void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, int a5, float a6);
 void particle_mgr_free(void *a0, void *a1);
 void func_01B06A40(float *a0, float *a1, float *a2);
@@ -100,7 +100,7 @@ void func_01B01ED8(void)
     copy_vec(s->pos, w->q1A00);
     s->pos[1] -= 100.0f;
     s->fC4 = w->f2270;
-    func_01B05100(col);
+    effect_get_saved_back_color(col);
     func_01B01DE8(col[0], col[1], col[2]);
     func_01B09470(w->b1BF0, 0x1E, 0, 0.0f, 0.34f);
 }

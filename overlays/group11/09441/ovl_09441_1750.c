@@ -14,7 +14,7 @@ extern u8 D_01C01380[];
 void particle_mgr_init(void *, void *, void *, int);
 void func_01B01958(void);
 void func_01B08B28(EffectScript *, EffectScriptWord *);
-void func_01B05158(int);
+void effect_set_map_color_mod(int);
 
 #define SHARED_FN func_01B01750
 #define SHARED_S1 D_01C01380
@@ -29,7 +29,7 @@ void func_01B05158(int);
 #define SHARED_S10 func_01B08B28
 #define SHARED_S11 D_01B09328
 #define SHARED_S12 D_01B005B0
-#define SHARED_S13 func_01B05158
+#define SHARED_S13 effect_set_map_color_mod
 #define SHARED_S14 effect_task_alloc
 #define SHARED_S15 func_01B01850
 #define SHARED_S16 effect_task_enqueue

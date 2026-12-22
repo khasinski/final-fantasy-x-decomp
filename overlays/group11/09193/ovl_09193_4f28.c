@@ -4,9 +4,9 @@
 extern void fn_ovl_1230(int, float *, int);
 extern float fn_ovl_1108(int);
 extern void fn_ovl_4988(float *, float *, P8SoundFollower *);
-extern void fn_ovl_34d0(void *, float *);
+extern void effect_vec_copy(void *, float *);
 extern void fn_ovl_1878(float *);
-extern int fn_ovl_3330(P8SoundSequence *);
+extern int effect_sound_seq_update(P8SoundSequence *);
 extern void effect_task_free(P8Task *);
 
 void ovl_09193_4f28(P8Task *t)
@@ -26,14 +26,14 @@ void ovl_09193_4f28(P8Task *t)
             rot[2] = 0.0f;
             fn_ovl_4988(rot, pos, obj);
         }
-        fn_ovl_34d0(&obj->sound, pos);
+        effect_vec_copy(&obj->sound, pos);
         break;
     case 2:
         fn_ovl_1878(pos);
-        fn_ovl_34d0(&obj->sound, pos);
+        effect_vec_copy(&obj->sound, pos);
         break;
     }
-    if (fn_ovl_3330(&obj->sound) == 1 && (obj->sound.flags & 0x4000)) {
+    if (effect_sound_seq_update(&obj->sound) == 1 && (obj->sound.flags & 0x4000)) {
         obj->flags |= 0x8000;
         effect_task_free(t);
     }

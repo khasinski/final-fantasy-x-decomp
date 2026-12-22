@@ -14,7 +14,7 @@ extern void *sceDmaGetChan(int);
 extern void sceDmaSend(void *, void *);
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B167A0;
-extern void func_01B0A440(Matrix, Matrix);
+extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void func_01B04320(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
@@ -202,7 +202,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     info = 0;
     sceVu0UnitMatrix(view);
     cnt = 0;
-    func_01B0A440(screen, camera);
+    effect_copy_screen_camera_mtx(screen, camera);
     v[0] = 1.0f;
     v[1] = 1.0f;
     v[2] = 1.0f;

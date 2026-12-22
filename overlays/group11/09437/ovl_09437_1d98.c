@@ -9,7 +9,7 @@ extern int MsGetChrModelID(s32);
 extern void func_01B00FD0(void);
 extern float func_01B039A0(s32);
 extern void func_01B03AC8(s32, void *, s32);
-extern void func_01B05A18(void *, s32, s32);
+extern void effect_sound_stream_cue(void *, s32, s32);
 
 void func_01B01D98(void)
 {
@@ -25,7 +25,7 @@ void func_01B01D98(void)
         *(s32 *)(s1 + 0x1F1C) = MsGetChrModelID(s0);
         v = D_01B00748[s0];
         *(s32 *)(s1 + 0x1F20) = v;
-        func_01B05A18(D_01B12470, v, 0);
+        effect_sound_stream_cue(D_01B12470, v, 0);
     } else {
         *(s32 *)(s1 + 0x1F1C) = -1;
     }

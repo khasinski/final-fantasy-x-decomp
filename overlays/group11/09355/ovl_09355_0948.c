@@ -23,8 +23,8 @@ extern float func_01B00F20(int);
 extern void func_01B01048(int, P8Vec *, int);
 extern void func_01B01D10(int, int);
 extern void func_01B02A30(int, P8Motion *, const P8MotCmd *);
-extern void func_01B02E78(int);
-extern void func_01B030F0(void *, void *, void *);
+extern void effect_set_map_color_mod(int);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -62,7 +62,7 @@ int ovl_09355_0948(void)
     ctx->trans.v.y -= 20.0f;
 
     p += 0x140000;
-    func_01B030F0(p, res, D_01B004F0);
+    effect_sound_seq_init(p, res, D_01B004F0);
     ctx->attachment = p;
 
     func_01B01048(-1, &v00, 0);
@@ -97,7 +97,7 @@ int ovl_09355_0948(void)
     D_01B05600 = D_01B054E0.delay;
     func_01B051D0(&D_01B05580[0], 1.0f, 0.5f, 30, 0);
     func_01B051D0(&D_01B05580[1], 0.5f, 1.0f, 16, 54);
-    func_01B02E78(1);
+    effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(ovl_09355_0bf8));
     return 0;
 }

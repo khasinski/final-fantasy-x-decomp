@@ -35,7 +35,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01050(s32, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 extern s32 func_01B00E00(s32);
-extern void func_01B030F8(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B04CF8(P8SoundFollower *, void *, void *, s32);
 extern void func_01B02A38(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -81,7 +81,7 @@ s32 ovl_09291_08d0(void)
             ctx->trans.f[2] += op_random(5.0f);
             ctx->param.chr = func_01B00E00(i);
             sub = &D_01B06450[i][j];
-            func_01B030F8(sub, D_01B0BEC0, D_01B00468);
+            effect_sound_seq_init(sub, D_01B0BEC0, D_01B00468);
             ctx->attachment = sub;
             delay += 8 + (func_002EFD78() % 4);
         }

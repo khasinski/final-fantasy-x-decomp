@@ -14,7 +14,7 @@ void func_01B01D10(s32, Vec4, s32);
 float func_01B02160(s32);
 void func_01B05360(Vec4, Vec4, Vec4);
 void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
-void func_01B03DB8(void *, void *, void *);
+void effect_sound_seq_init(void *, void *, void *);
 
 void ovl_09315_01b00c28(P8Task *arg0) {
     float mat[16];
@@ -117,7 +117,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
         }
         s0->trans.f[1] -= 3.0f;
         s0->rot.v.y = w->yaw;
-        func_01B03DB8(b1f00, &D_01B0BCC0, D_01B004C8);
+        effect_sound_seq_init(b1f00, &D_01B0BCC0, D_01B004C8);
         {
             float f05 = 0.5f;
             float f10;

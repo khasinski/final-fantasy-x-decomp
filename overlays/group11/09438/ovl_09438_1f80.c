@@ -12,7 +12,7 @@ extern int D_01B09070;
 extern void D_01B01D98(P8Task *);
 
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-void func_01B047F0(void *a0, void *a1, void *a2);
+void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void effect_apply_damage(int a0, int a1);
 void func_01B034B0(int a0, int a1);
 void func_01B039B8(int a0, void *a1);
@@ -22,7 +22,7 @@ void func_01B05EA0(void *a0, void *a1, void *a2);
 void func_01B037B0(int a0, int a1);
 void func_01B08718(ColorTrack *a0, int a1);
 void func_01B02920(int a0, void *a1);
-void func_01B049F8(void *a0, int a1, int a2);
+void effect_vibrate_stream_play(void *a0, int a1, int a2);
 float func_01B05BE0(float f0, float f1, float f2, float f3, float f4, float f5);
 void func_01B02878(int a0, void *a1);
 
@@ -50,7 +50,7 @@ void func_01B01F80(void)
     }
     w->object.rot.f[1] = ang;
     attachment = w->attachment;
-    func_01B047F0(attachment, D_01B0F660, D_01B00440);
+    effect_sound_seq_init(attachment, D_01B0F660, D_01B00440);
     w->object.attachment = attachment;
     effect_apply_damage(-5, 0);
     if (D_01B09070 == 1) {
@@ -106,9 +106,9 @@ void func_01B01F80(void)
         int flag = D_01B09070;
         w->moveFrames = 0xE;
         if (flag != 0) {
-            func_01B049F8(D_01B0F660, 1, 1);
+            effect_vibrate_stream_play(D_01B0F660, 1, 1);
         } else {
-            func_01B049F8(D_01B0F660, 1, 2);
+            effect_vibrate_stream_play(D_01B0F660, 1, 2);
         }
     }
 }

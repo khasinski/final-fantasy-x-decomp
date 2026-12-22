@@ -61,7 +61,7 @@ extern float TOBtlGetLimitTimerNowTime(void);
 extern void TOBtlStartWakkaSuccessAnm(void);
 extern s32 TOBtlGetWakkaSuccessAnmStatus(void);
 extern void func_01B02168(SlotMgr *);
-extern void func_01B095C0(void *, s32, s32, s32);
+extern void effect_se_play(void *, s32, s32, s32);
 extern s32 func_01B0AB60(s32);
 extern float func_01B0AC08(float, float, float, float, float, float);
 
@@ -106,7 +106,7 @@ s32 func_01B02280(ReelGroup *grp) {
                     s32 pad = func_01B0AB60(0);
                     float rem = TOBtlGetLimitTimerNowTime();
                     if ((pad & 0x20) || rem == 0.0f) {
-                        func_01B095C0(D_01C03DD0, 0, 0x40, 0x100);
+                        effect_se_play(D_01C03DD0, 0, 0x40, 0x100);
                         trig = 1;
                         r->state = 3;
                     }
@@ -207,7 +207,7 @@ s32 func_01B02550(SlotMgr *mgr) {
             TOBtlStopLimitTimer();
             grp->unk78 = TOBtlGetLimitTimerNowTime();
             if (func_01B024D0(grp) == 1) {
-                func_01B095C0(D_01C03DD0, 1, 0x40, 0x100);
+                effect_se_play(D_01C03DD0, 1, 0x40, 0x100);
                 TOBtlStartWakkaSuccessAnm();
                 grp->unk60 = 1;
             } else {

@@ -44,7 +44,7 @@ extern void func_01B036F8(int, P8Motion *, const P8MotCmd *);
 void func_01B03490(int, void *, void *);
 void func_01B029D8(int, int);
 int func_01B01A50(int);
-void func_01B03D48(void *, void *, void *);
+void effect_sound_seq_init(void *, void *, void *);
 void effect_task_free(void *);
 
 void func_01B01348(Task09393 *t)
@@ -134,7 +134,7 @@ void func_01B01348(Task09393 *t)
         ctx->trans.f[1] -= 10.0f;
         ctx->param.chr = owner;
         buf = w->unk1AE0[idx];
-        func_01B03D48(buf, D_01B0DB50, D_01B005F8);
+        effect_sound_seq_init(buf, D_01B0DB50, D_01B005F8);
         ctx->attachment = buf;
         effect_task_free(t);
     }

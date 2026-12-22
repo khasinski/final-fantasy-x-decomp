@@ -80,7 +80,7 @@ void func_01B024C8(void) {
     *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
     copy_vec(obj + 0xD0, s + 0xFC0);
     *(float *)(obj + 0xD4) -= 0.5f;
-    func_01B04CD0(s + 0x5460, D_01B10360, tbl);
+    effect_sound_seq_init(s + 0x5460, D_01B10360, tbl);
     *(void **)(obj + 0x110) = s + 0x5460;
 
     p = s + 0x1090;

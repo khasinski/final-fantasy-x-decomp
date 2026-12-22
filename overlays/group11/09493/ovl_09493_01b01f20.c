@@ -117,7 +117,7 @@ void func_01B01F20(void) {
     MMI_COPY_VEC_A3(obj->trans.f, work->vecFC0);
     obj->trans.f[1] -= 0.5f;
 
-    func_01B047A0(work->unk56D0, D_01B0F3A0, tbl);
+    effect_sound_seq_init(work->unk56D0, D_01B0F3A0, tbl);
     obj->attachment = work->unk56D0;
 
     fade = &work->fade;

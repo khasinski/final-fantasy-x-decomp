@@ -17,7 +17,7 @@ extern u8 g_460[];
 extern void ovl_2e68(int, P8Motion *, const P8MotCmd *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void ovl_0d68(P8PObj *);
-extern void ovl_3528(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_0da0(void);
 extern int ovl_2f20(P8Motion *);
 extern int particle_mgr_update(void *, void *);
@@ -36,7 +36,7 @@ void ovl_09111_0b20(P8Task *task)
             particle_mgr_start(&g_57e8, &g_5830, 0, idx, 0, 0, 0.02f);
             g_5830.rot.v.y = ovl_1358(-1);
             g_5830.on_tick = ovl_0d68;
-            ovl_3528(g_5730, g_res_data, g_460);
+            effect_sound_seq_init(g_5730, g_res_data, g_460);
             g_5830.attachment = g_5730;
             g_57d8 = g_440[ovl_0d20()] + idx;
         }

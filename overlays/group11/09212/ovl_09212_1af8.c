@@ -2,7 +2,7 @@
 #define MODEL D_01B0A8EC
 #define GET_CHARACTER func_01B039E0
 #define SET_RANGE func_01B05528
-#define GET_MATRICES func_01B05268
+#define GET_MATRICES effect_copy_screen_camera_mtx
 #define INIT_RESOURCE func_01B07880
 #define UPDATE_COLOR func_01B01AF8
 #define BUILD_MODEL func_01B01B90

@@ -16,10 +16,10 @@ extern void *g_pppPacketPtr;
 
 extern void _pppStartPart(Slot80 *, s32, PppPdt *, s32);
 extern void particle_obj_init(void *, s32, s32, s32);
-extern void func_01B017F8(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, void *);
 extern void sceVu0CopyVectorXYZ(void *, void *);
-extern s32 func_01B01B20(SoundSequence *);
+extern s32 effect_sound_seq_update_2d(SoundSequence *);
 
 SceneParticle *particle_mgr_start(ParticleManager *mgr, SceneParticle *obj, s32 idx, s32 a3, s32 t0, s32 t1, float scale)
 {
@@ -50,7 +50,7 @@ s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *a1)
     if (a1 != 0) {
         g_pppPacketPtr = a1;
     }
-    func_01B017F8(g_pppScreenMatrix, g_pppCameraMatrix);
+    effect_copy_screen_camera_mtx(g_pppScreenMatrix, g_pppCameraMatrix);
     m40p = m40;
     sceVu0UnitMatrix(m40p);
 
@@ -106,7 +106,7 @@ s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *a1)
                         pppCallObjectCallbacks(slot, e->partCallbacks, 0);
                     }
                     if (e->sound != 0) {
-                        if (func_01B01B20(e->sound) == 1) {
+                        if (effect_sound_seq_update_2d(e->sound) == 1) {
                             e->sound = 0;
                         }
                     }

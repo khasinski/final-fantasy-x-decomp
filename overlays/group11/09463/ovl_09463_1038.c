@@ -8,10 +8,10 @@ typedef struct {
 } EffSlot_09463;
 
 extern u8 g_c420[];
-extern void func_01B036E0(void *, int, int);
+extern void effect_vibrate_stream_play(void *, int, int);
 
 void ovl_09463_1038(EffSlot_09463 *o)
 {
-    func_01B036E0(g_c420, 1, 0);
+    effect_vibrate_stream_play(g_c420, 1, 0);
     o->p104 = 0;
 }

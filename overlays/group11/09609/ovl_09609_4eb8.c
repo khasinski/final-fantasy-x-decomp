@@ -51,12 +51,12 @@ void func_01B04F38(BounceFlight *arg0, float *arg1) {
 
     if (D_01B0DF78->bounce.mode == 0) {
         se = 0xD;
-        func_01B098A8(D_01B17DF0, 1, 0);
+        effect_vibrate_stream_play(D_01B17DF0, 1, 0);
     } else {
         se = 0xB;
-        func_01B098A8(D_01B17DF0, 1, 1);
+        effect_vibrate_stream_play(D_01B17DF0, 1, 1);
     }
-    func_01B09608(D_01C03DD0, se, &w->trans, 0x100);
+    effect_se_3d_play(D_01C03DD0, se, &w->trans, 0x100);
 }
 
 void func_01B05058(P8Task *arg0) {

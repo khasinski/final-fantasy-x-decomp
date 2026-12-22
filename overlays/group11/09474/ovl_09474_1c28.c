@@ -27,7 +27,7 @@ extern void func_01B01F28(void);
 extern void func_01B01F98(void);
 extern void func_01B020F0(void);
 extern void func_01B09660(EffectScript *, EffectScriptWord *);
-extern void func_01B055E0(s32);
+extern void effect_set_map_color_mod(s32);
 extern void func_01B0A210(void *, s32);
 extern u8 *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
@@ -65,7 +65,7 @@ s32 func_01B01C28(void) {
 
     func_01B09660(&D_01B0A340, D_01B00810);
     func_01B09660(&D_01B0A3A0, D_01B00B28);
-    func_01B055E0(1);
+    effect_set_map_color_mod(1);
 
     D_01B0A48C = -1;
     func_01B0A210(base + 0x1D0000, 0x10);

@@ -29,7 +29,7 @@ void ovl_09304_0e78(ParticleProjectile *o)
     }
     *(s->rot.f + 1) = ang;
     if (o->index == 0) {
-        func_01B033F8(g_buf_7210, g_buf_c960, g_data_0570);
+        effect_sound_seq_init(g_buf_7210, g_buf_c960, g_data_0570);
         s->attachment = g_buf_7210;
     }
 }

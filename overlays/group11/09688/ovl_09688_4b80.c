@@ -39,8 +39,8 @@ void *func_01B06578(void);
 s32 func_01B070D8(s32 a0);
 s32 MsGetSaveChrWeaponModel(s32 a0);
 void particle_apply_damage(P8PObj *);
-void func_01B095D8(void *a0, s32 a1, s32 a2);
-void func_01B09338(void *a0, s32 a1, void *a2, s32 a3);
+void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
+void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
 extern void func_01B08D10(int, P8Motion *, const P8MotCmd *);
 void func_01B06710(void);
@@ -137,13 +137,13 @@ void func_01B04DC8(SceneMotion *sub, float *ang)
         flag = base->subC.mode;
         if (flag == 0) {
             id = 13;
-            func_01B095D8(D_01B17B30, 1, 0);
+            effect_vibrate_stream_play(D_01B17B30, 1, 0);
         } else {
             id = 11;
-            func_01B095D8(D_01B17B30, 1, 1);
+            effect_vibrate_stream_play(D_01B17B30, 1, 1);
         }
     }
-    func_01B09338(D_01BFC030, id, &w->trans.q, 256);
+    effect_se_3d_play(D_01BFC030, id, &w->trans.q, 256);
 }
 
 void func_01B04EE8(P8Task *task)

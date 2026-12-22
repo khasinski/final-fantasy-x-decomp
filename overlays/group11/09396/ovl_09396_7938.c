@@ -7,7 +7,7 @@
 void func_01B01B68(int a0, void *a1, int a2);
 void func_01B02008(int a0, int a1, void *a2, void *a3);
 EffectCamera *func_01B05B40(int a0);
-void func_01B03238(void *a0, void *a1);
+void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void sceVu0RotTransPers(void *dst, void *m, void *v, int a3);
 
 void func_01B07938(ScreenProjection *a0)
@@ -50,7 +50,7 @@ void func_01B07938(ScreenProjection *a0)
     }
 
     if (flag == 1) {
-        func_01B03238(m1, m2);
+        effect_copy_screen_camera_mtx(m1, m2);
         sceVu0MulMatrix(m0, m1, m2);
         sceVu0RotTransPers(scr, m0, pos, 0);
         a0->screenX = (scr[0] >> 4) - 0x700;

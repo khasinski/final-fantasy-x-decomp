@@ -20,7 +20,7 @@ extern void func_01B01008(void);
 extern void func_01B010B8(void);
 extern void func_01B01120(void);
 extern void func_01B019D0(void);
-extern void func_01B05EC8(s32);
+extern void effect_set_map_color_mod(s32);
 extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(void *);
 extern void particle_mgr_init(void *, void *, void *, s32);
@@ -45,7 +45,7 @@ s32 func_01B00ED8(void)
     particle_mgr_init(s0, D_01B00040, s1, 0x40000);
     func_01B01120();
     func_01B019D0();
-    func_01B05EC8(1);
+    effect_set_map_color_mod(1);
     func_01B09F48(&D_01B0B178, D_01B006B8);
     p = effect_task_alloc(func_01B01008);
     p[0x18] = 1;

@@ -40,7 +40,7 @@ extern void func_01B02500(Sub2590 *);
 extern void func_01B02B68(int, float);
 extern void func_01B02BD8(int, void *, int);
 extern void func_01B04918(void *, int);
-extern void func_01B04BE8(void *, int, void *, int);
+extern void effect_se_3d_play(void *, int, void *, int);
 
 void func_01B02590(EffectScript *a0)
 {
@@ -75,7 +75,7 @@ void func_01B02590(EffectScript *a0)
                 }
             } else if (s->f960 == 0x17) {
                 func_01B02BD8(-1, pos, 0);
-                func_01B04BE8(D_01B0ED00, 0, pos, 0x100);
+                effect_se_3d_play(D_01B0ED00, 0, pos, 0x100);
                 copy_vec4_a3(s->v740, s->v730);
                 s->f968 = 10;
             }

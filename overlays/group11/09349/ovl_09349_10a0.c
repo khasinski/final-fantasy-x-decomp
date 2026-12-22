@@ -18,7 +18,7 @@ extern void *g_ovl_ptr_7014;
 extern void fn_ovl_0b30(P8Task *);
 extern void fn_ovl_1b90(int, int, int, void *);
 extern int fn_ovl_3190(P8Motion *);
-extern void fn_ovl_39a0(void *, int, int);
+extern void effect_vibrate_stream_play(void *, int, int);
 extern int particle_mgr_update(void *, void *);
 
 void ovl_09349_10a0(P8Task *task)
@@ -28,13 +28,13 @@ void ovl_09349_10a0(P8Task *task)
     if (g_ovl_69d4 > 0) {
         g_ovl_69d4--;
         if (g_ovl_69d4 == 0) {
-            fn_ovl_39a0(g_ovl_res, 0, 0);
+            effect_vibrate_stream_play(g_ovl_res, 0, 0);
         }
     }
     if (g_ovl_69d8 > 0) {
         g_ovl_69d8--;
         if (g_ovl_69d8 == 0) {
-            fn_ovl_39a0(g_ovl_res, 0, 1);
+            effect_vibrate_stream_play(g_ovl_res, 0, 1);
         }
     }
     r = fn_ovl_3190(&g_ovl_6588);

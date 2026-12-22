@@ -765,7 +765,7 @@
     "syms": {
       "D_01B0A5F0": "0x01B0A5F0",
       "D_01B12470": "0x01B12470",
-      "func_01B05A90": "0x01B05A90"
+      "effect_se_play": "0x01B05A90"
     }
   },
   {
@@ -837,7 +837,7 @@
       "func_01B01C18": "0x01B01C18",
       "func_01B01D00": "0x01B01D00",
       "func_01B01D98": "0x01B01D98",
-      "func_01B058F8": "0x01B058F8",
+      "effect_set_map_color_mod": "0x01B058F8",
       "effect_task_alloc": "0x01B06088",
       "effect_task_enqueue": "0x01B06250",
       "particle_mgr_init": "0x01B06310",
@@ -905,7 +905,7 @@
       "func_01B00FD0": "0x01B00FD0",
       "func_01B039A0": "0x01B039A0",
       "func_01B03AC8": "0x01B03AC8",
-      "func_01B05A18": "0x01B05A18"
+      "effect_sound_stream_cue": "0x01B05A18"
     }
   },
   {
@@ -1000,7 +1000,7 @@
     "functions": 1,
     "discovered_code_bytes": 300,
     "syms": {
-      "func_01B05198": "0x01B05198",
+      "effect_copy_screen_camera_mtx": "0x01B05198",
       "func_01B08600": "0x01B08600"
     }
   },
@@ -1127,7 +1127,7 @@
     "discovered_code_bytes": 1036,
     "syms": {
       "g_ovl_draw": "0x01B00CE0",
-      "fn_ovl_2960": "0x01B05198"
+      "effect_copy_screen_camera_mtx": "0x01B05198"
     }
   },
   {

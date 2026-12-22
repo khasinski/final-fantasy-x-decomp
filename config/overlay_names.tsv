@@ -84,3 +84,27 @@ overlays/group11/09098/ovl_09098_3f18.c	ovl_09098_3f58	particle_apply_damage_no_
 overlays/group11/09478/ovl_09478_01b0bb60.c	ovl_09478_01b0bc70	particle_apply_damage_no_motion	Particle callback tail-calling effect_apply_damage(a0->f120, 2) to apply damage without hit motion (09478 copy).
 overlays/group11/09478/ovl_09478_01b0b280.c	ovl_09478_01b0b280	effect_task_run_group	Iterates active task list invoking t->self->fn(t) for tasks matching prio/group and returns executed count (09478 copy).
 overlays/group11/09478/ovl_09478_01b0b280.c	ovl_09478_01b0b330	effect_task_alloc	Unlinks one task node from circular free ring, clears fields, assigns fn and self=n, and decrements free count (09478 copy).
+overlays/group11/09053/ovl_09053_f3_01b02eb8.c	func_01B02EB8	effect_copy_screen_camera_mtx	Copies current battle screen and camera matrices via MsCopyScreenMatrix and MsCopyCameraMatrix.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03568	effect_clear_blur_and_offset	Disables screen blur via Sg_Blur(0) and resets screen offset via MsScreenOffset(0, 0).
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B03590	effect_save_screen_color	Saves current yi color scale, integer color offset, and background color into static vectors.
+overlays/group11/09053/ovl_09053_f3_01b03520.c	func_01B035C8	effect_restore_screen_color	Restores saved yi color scale, color offset, and background color from static vectors.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A68	effect_save_screen_color_no_bg	Saves current yi color scale and integer color offset without saving background color.
+overlays/group11/09088/ovl_09088_next_scene6.c	func_01B01A90	effect_restore_screen_color_no_bg	Restores saved yi color scale and color offset without restoring background color.
+overlays/group11/09053/ovl_09053_01b03600.c	func_01B03600	effect_get_saved_back_color	Copies the 16-byte saved background color vector D_01B05F00 to out.
+overlays/group11/09053/ovl_09053_f3_01b03618.c	func_01B03618	effect_set_map_color_mod	Toggles yi render flag 4 (map color scale/offset modulation) via yiRenderEnable(4)/yiRenderDisable(4).
+overlays/group11/09053/ovl_09053_snd.c	func_01B03638	effect_set_map_render	Toggles yi render flag 1 (map/field rendering) via yiRenderEnable(1)/yiRenderDisable(1).
+overlays/group11/09053/ovl_09053_snd.c	func_01B03658	effect_set_map_draw_group2	Sets or clears draw mask bit 2 (0x4) via yiGetDrawMask/yiSetDrawMask.
+overlays/group11/09053/ovl_09053_snd.c	func_01B036A0	effect_get_fog_params	Queries yiGetFogParam and yiGetFogColor and computes linear fog scale/offset coefficients into out[0..3].
+overlays/group11/09053/ovl_09053_snd.c	func_01B03728	effect_sound_cue_range	Cues sound bank entries [from..to] on channel 1 via op_oef2_sound_cue_multi.
+overlays/group11/09053/ovl_09053_snd.c	func_01B03738	effect_sound_stream_cue	Cues stream resource idx from OEF2 group 6 via op_oef2_stream_cue.
+overlays/group11/09053/ovl_09053_snd.c	func_01B03770	effect_sound_cue_poll	Checks op_oef2_sound_cue_check(1), triggers op_oef2_sound_cue_trans(1) returning 0 while pending, or 1 when ready.
+overlays/group11/09053/ovl_09053_snd.c	func_01B037B0	effect_se_play	Plays a 2D sound effect from OEF2 group 6 at idx via op_oef2_se_on.
+overlays/group11/09053/ovl_09053_snd.c	func_01B037F8	effect_se_3d_play	Starts a positional 3D sound effect from OEF2 group 6 at idx via op_oef2_se_3d_on.
+overlays/group11/09053/ovl_09053_snd.c	func_01B03840	effect_se_3d_move	Updates positional 3D sound effect from OEF2 group 6 at idx via op_oef2_se_3d_move and returns 1 when finished.
+overlays/group11/09088/ovl_09088_next_scene7.c	func_01B01AD8	effect_se_play_simple	Plays a 2D SE from OEF2 group 6 via SndSepPlaySimple(op_oef2_sep_number_get(...)).
+overlays/group11/09053/ovl_09053_snd.c	func_01B03890	effect_sound_seq_init	Initializes a P8SoundSequence's active 3D SE list, resource, command table, pc, wait, and flags.
+overlays/group11/09088/ovl_09088_next_scene7.c	func_01B01B08	effect_sound_seq_init_2d	Initializes a 2D SoundSequence's resource, command table, index, wait, and flags without a 3D SE list.
+overlays/group11/09053/ovl_09053_01b038e8.c	func_01B038E8	effect_sound_seq_update	Updates active 3D sound effects and executes timed 2D/3D SE commands in a P8SoundSequence.
+overlays/group11/09088/ovl_09088_1b20.c	ovl_09088_1b20	effect_sound_seq_update_2d	Steps timed 2D sound commands in a SoundSequence via effect_se_play_simple without 3D SE tracking.
+overlays/group11/09053/ovl_09053_01b03a88.c	func_01B03A88	effect_vec_copy	Copies a 16-byte vector quadword from src to dst via copyEffectVector.
+overlays/group11/09053/ovl_09053_f3_01b03a98.c	func_01B03A98	effect_vibrate_stream_play	Starts a controller vibration stream from OEF2 group 9 at index a1 via TkSetVibrateStream(7, a2, ...).

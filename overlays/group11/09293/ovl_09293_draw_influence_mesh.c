@@ -1,6 +1,6 @@
 #define DRAW_INFLUENCE_MESH func_01B00CF8
-#define DEPTH_PARAMS func_01B04678
-#define PROJECT_MATRICES func_01B03E90
+#define DEPTH_PARAMS effect_get_fog_params
+#define PROJECT_MATRICES effect_copy_screen_camera_mtx
 #define LIGHT_MATRIX func_01B04040
 #define PROJECT_POINTS func_01B00C58
 #define COMPUTE_ALPHA func_01B00B58

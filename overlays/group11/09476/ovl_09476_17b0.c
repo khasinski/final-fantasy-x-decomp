@@ -49,7 +49,7 @@ extern void particle_apply_damage(void);
 extern int particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B01778(P8PObj *);
 extern s32 func_01B01C20(int);
-extern void func_01B03F18(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 
 static __inline__ void copy_q(void *dst, void *src)
 {
@@ -118,7 +118,7 @@ void func_01B017B0(void)
         e2->rot.v.y = ang;
 
         mem = (u8 *)w + 0x3180 + (i << 6);
-        func_01B03F18(mem, D_01B0EB10, D_01B00568);
+        effect_sound_seq_init(mem, D_01B0EB10, D_01B00568);
         e2->attachment = mem;
     }
 }

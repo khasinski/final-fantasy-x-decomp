@@ -36,7 +36,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void func_01B00EF8(int, void *, int);
 extern float func_01B00DD0(int);
-extern void func_01B02FA0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B04548(void *, void *, void *);
 extern void func_01B028E0(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -65,7 +65,7 @@ int func_01B00888(void)
     ctx->fD0[1] -= 3.0f;
     ctx->fE0[2] -= 5.0f;
     q = p + 0x140000;
-    func_01B02FA0(q, res, D_01B00400);
+    effect_sound_seq_init(q, res, D_01B00400);
     ctx->f110 = q;
     func_01B00EF8(-1, v1, 1);
 

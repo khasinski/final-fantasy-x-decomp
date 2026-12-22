@@ -21,20 +21,20 @@ void func_01B03528(P8Motion *m, int motion)
     m->done = 1;
 }
 
-void func_01B03568(void)
+void effect_clear_blur_and_offset(void)
 {
     Sg_Blur(0);
     MsScreenOffset(0.0f, 0.0f);
 }
 
-void func_01B03590(void)
+void effect_save_screen_color(void)
 {
     yiGetColorScale(&D_01B05EE0);
     yiGetColorOffsetInt(&D_01B05EF0);
     yiGetBackColor(&D_01B05F00);
 }
 
-void func_01B035C8(void)
+void effect_restore_screen_color(void)
 {
     yiSetColorScale(&D_01B05EE0);
     yiSetColorOffset(&D_01B05EF0);

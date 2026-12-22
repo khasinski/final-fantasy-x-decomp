@@ -19,13 +19,13 @@ void func_01B01A38(MotionSequence *t, int mode)
     t->finished = 1;
 }
 
-void func_01B01A68(void)
+void effect_save_screen_color_no_bg(void)
 {
     yiGetColorScale(D_01B02DC0);
     yiGetColorOffsetInt(D_01B02DD0);
 }
 
-void func_01B01A90(void)
+void effect_restore_screen_color_no_bg(void)
 {
     yiSetColorScale(D_01B02DC0);
     yiSetColorOffset(D_01B02DD0);

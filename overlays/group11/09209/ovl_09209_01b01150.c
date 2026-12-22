@@ -6,29 +6,29 @@ extern int D_01B0BC2C;
 extern u8 D_01BEEE00[]; /* 0x01BEEEF0 */
 
 extern void func_01B04968(void);
-extern void func_01B06AD0(void);
+extern void effect_save_screen_color(void);
 extern void effect_task_pool_init(void);
 extern void effect_list_pool_init(void);
 extern void func_01B063A0(void *, int, int);
-extern void func_01B06C68(void *, int, int);
-extern void func_01B06C78(void *, int, int);
+extern void effect_sound_cue_range(void *, int, int);
+extern void effect_sound_stream_cue(void *, int, int);
 
 int func_01B01150(int a0)
 {
     D_01B0BC28 = a0;
     func_01B04968();
-    func_01B06AD0();
+    effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     op_oef2_set2(D_01B123A0);
     func_01B063A0(D_01B123A0, 0, 0x3E8);
-    func_01B06C68(D_01B123A0, 0, 0x3E8);
+    effect_sound_cue_range(D_01B123A0, 0, 0x3E8);
     op_oef2_set2(D_01BEEE00);
-    func_01B06C68(D_01BEEE00, 0, 0x3E8);
+    effect_sound_cue_range(D_01BEEE00, 0, 0x3E8);
     op_oef2_set2(D_01BEEE00);
-    func_01B06C78(D_01BEEE00, 3, 0);
-    func_01B06C78(D_01BEEE00, 4, 1);
+    effect_sound_stream_cue(D_01BEEE00, 3, 0);
+    effect_sound_stream_cue(D_01BEEE00, 4, 1);
     D_01B0BC2C = 0;
     return 0;
 }

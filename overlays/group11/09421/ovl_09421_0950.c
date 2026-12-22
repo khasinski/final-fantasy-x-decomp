@@ -52,7 +52,7 @@ extern int fn_ovl_12c8(int);
 extern float fn_ovl_13f0(int);
 extern void fn_ovl_1518(int, void *, int);
 extern void fn_ovl_2f00(int, P8Motion *, const P8MotCmd *);
-extern void fn_ovl_35c0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -83,7 +83,7 @@ int ovl_09421_0950(void)
     g_ovl_6070.w104 = (void *)fn_ovl_0d00;
     {
         u8 *sub = p + 0x190000;
-        fn_ovl_35c0(sub, res, g_ovl_dat_04a0);
+        effect_sound_seq_init(sub, res, g_ovl_dat_04a0);
         g_ovl_6070.w110 = sub;
     }
 
@@ -98,7 +98,7 @@ int ovl_09421_0950(void)
         ctx->fC4 = fn_ovl_13f0(i);
         ctx->w120 = fn_ovl_12c8(i);
         sub = p + ((i << 6) + 0x190040);
-        fn_ovl_35c0(sub, g_ovl_res, g_ovl_dat_04b8);
+        effect_sound_seq_init(sub, g_ovl_res, g_ovl_dat_04b8);
         ctx->w110 = sub;
         MMI_COPY_VEC_A3(ctx->pos2, pos);
         ctx->pos2[1] -= 50.0f;

@@ -5483,9 +5483,9 @@
     "discovered_code_bytes": 288,
     "syms": {
       "fn_op_1fc8": "0x01B01FC8",
-      "fn_op_2ef8": "0x01B02EF8",
-      "fn_op_2e80": "0x01B02E80",
-      "fn_op_2eb8": "0x01B02EB8",
+      "effect_se_play": "0x01B02EF8",
+      "effect_sound_stream_cue": "0x01B02E80",
+      "effect_sound_cue_poll": "0x01B02EB8",
       "fn_op_1f98": "0x01B01F98"
     },
     "cflags": [
@@ -5498,9 +5498,9 @@
         "text_end": "0x01B0B110",
         "syms": {
           "fn_op_1fc8": "0x01B065F8",
-          "fn_op_2ef8": "0x01B07528",
-          "fn_op_2e80": "0x01B074B0",
-          "fn_op_2eb8": "0x01B074E8",
+          "effect_se_play": "0x01B07528",
+          "effect_sound_stream_cue": "0x01B074B0",
+          "effect_sound_cue_poll": "0x01B074E8",
           "fn_op_1f98": "0x01B065C8"
         }
       },
@@ -5510,9 +5510,9 @@
         "text_end": "0x01B0A8D8",
         "syms": {
           "fn_op_1fc8": "0x01B05DC0",
-          "fn_op_2ef8": "0x01B06CF0",
-          "fn_op_2e80": "0x01B06C78",
-          "fn_op_2eb8": "0x01B06CB0",
+          "effect_se_play": "0x01B06CF0",
+          "effect_sound_stream_cue": "0x01B06C78",
+          "effect_sound_cue_poll": "0x01B06CB0",
           "fn_op_1f98": "0x01B05D90"
         }
       },
@@ -5522,9 +5522,9 @@
         "text_end": "0x01B09748",
         "syms": {
           "fn_op_1fc8": "0x01B04C30",
-          "fn_op_2ef8": "0x01B05B60",
-          "fn_op_2e80": "0x01B05AE8",
-          "fn_op_2eb8": "0x01B05B20",
+          "effect_se_play": "0x01B05B60",
+          "effect_sound_stream_cue": "0x01B05AE8",
+          "effect_sound_cue_poll": "0x01B05B20",
           "fn_op_1f98": "0x01B04C00"
         }
       },
@@ -5534,9 +5534,9 @@
         "text_end": "0x01B06A48",
         "syms": {
           "fn_op_1fc8": "0x01B025E0",
-          "fn_op_2ef8": "0x01B03510",
-          "fn_op_2e80": "0x01B03498",
-          "fn_op_2eb8": "0x01B034D0",
+          "effect_se_play": "0x01B03510",
+          "effect_sound_stream_cue": "0x01B03498",
+          "effect_sound_cue_poll": "0x01B034D0",
           "fn_op_1f98": "0x01B025B0"
         }
       },
@@ -5546,9 +5546,9 @@
         "text_end": "0x01B07788",
         "syms": {
           "fn_op_1fc8": "0x01B02C70",
-          "fn_op_2ef8": "0x01B03BA0",
-          "fn_op_2e80": "0x01B03B28",
-          "fn_op_2eb8": "0x01B03B60",
+          "effect_se_play": "0x01B03BA0",
+          "effect_sound_stream_cue": "0x01B03B28",
+          "effect_sound_cue_poll": "0x01B03B60",
           "fn_op_1f98": "0x01B02C40"
         }
       },
@@ -5558,9 +5558,9 @@
         "text_end": "0x01B061A8",
         "syms": {
           "fn_op_1fc8": "0x01B02708",
-          "fn_op_2ef8": "0x01B03638",
-          "fn_op_2e80": "0x01B035C0",
-          "fn_op_2eb8": "0x01B035F8",
+          "effect_se_play": "0x01B03638",
+          "effect_sound_stream_cue": "0x01B035C0",
+          "effect_sound_cue_poll": "0x01B035F8",
           "fn_op_1f98": "0x01B026D8"
         }
       },
@@ -5570,9 +5570,9 @@
         "text_end": "0x01B09540",
         "syms": {
           "fn_op_1fc8": "0x01B04A28",
-          "fn_op_2ef8": "0x01B05958",
-          "fn_op_2e80": "0x01B058E0",
-          "fn_op_2eb8": "0x01B05918",
+          "effect_se_play": "0x01B05958",
+          "effect_sound_stream_cue": "0x01B058E0",
+          "effect_sound_cue_poll": "0x01B05918",
           "fn_op_1f98": "0x01B049F8"
         }
       },
@@ -5582,9 +5582,9 @@
         "text_end": "0x01B0BDA8",
         "syms": {
           "fn_op_1fc8": "0x01B07290",
-          "fn_op_2ef8": "0x01B081C0",
-          "fn_op_2e80": "0x01B08148",
-          "fn_op_2eb8": "0x01B08180",
+          "effect_se_play": "0x01B081C0",
+          "effect_sound_stream_cue": "0x01B08148",
+          "effect_sound_cue_poll": "0x01B08180",
           "fn_op_1f98": "0x01B07260"
         }
       },
@@ -5594,9 +5594,9 @@
         "text_end": "0x01B07558",
         "syms": {
           "fn_op_1fc8": "0x01B02A40",
-          "fn_op_2ef8": "0x01B03970",
-          "fn_op_2e80": "0x01B038F8",
-          "fn_op_2eb8": "0x01B03930",
+          "effect_se_play": "0x01B03970",
+          "effect_sound_stream_cue": "0x01B038F8",
+          "effect_sound_cue_poll": "0x01B03930",
           "fn_op_1f98": "0x01B02A10"
         }
       },
@@ -5606,9 +5606,9 @@
         "text_end": "0x01B087B8",
         "syms": {
           "fn_op_1fc8": "0x01B04350",
-          "fn_op_2ef8": "0x01B05280",
-          "fn_op_2e80": "0x01B05208",
-          "fn_op_2eb8": "0x01B05240",
+          "effect_se_play": "0x01B05280",
+          "effect_sound_stream_cue": "0x01B05208",
+          "effect_sound_cue_poll": "0x01B05240",
           "fn_op_1f98": "0x01B04320"
         }
       },
@@ -5618,9 +5618,9 @@
         "text_end": "0x01B071A0",
         "syms": {
           "fn_op_1fc8": "0x01B02D38",
-          "fn_op_2ef8": "0x01B03C68",
-          "fn_op_2e80": "0x01B03BF0",
-          "fn_op_2eb8": "0x01B03C28",
+          "effect_se_play": "0x01B03C68",
+          "effect_sound_stream_cue": "0x01B03BF0",
+          "effect_sound_cue_poll": "0x01B03C28",
           "fn_op_1f98": "0x01B02D08"
         }
       },
@@ -5630,9 +5630,9 @@
         "text_end": "0x01B08228",
         "syms": {
           "fn_op_1fc8": "0x01B03710",
-          "fn_op_2ef8": "0x01B04640",
-          "fn_op_2e80": "0x01B045C8",
-          "fn_op_2eb8": "0x01B04600",
+          "effect_se_play": "0x01B04640",
+          "effect_sound_stream_cue": "0x01B045C8",
+          "effect_sound_cue_poll": "0x01B04600",
           "fn_op_1f98": "0x01B036E0"
         }
       },
@@ -5642,9 +5642,9 @@
         "text_end": "0x01B07068",
         "syms": {
           "fn_op_1fc8": "0x01B02C00",
-          "fn_op_2ef8": "0x01B03B30",
-          "fn_op_2e80": "0x01B03AB8",
-          "fn_op_2eb8": "0x01B03AF0",
+          "effect_se_play": "0x01B03B30",
+          "effect_sound_stream_cue": "0x01B03AB8",
+          "effect_sound_cue_poll": "0x01B03AF0",
           "fn_op_1f98": "0x01B02BD0"
         }
       },
@@ -5654,9 +5654,9 @@
         "text_end": "0x01B08BD0",
         "syms": {
           "fn_op_1fc8": "0x01B04768",
-          "fn_op_2ef8": "0x01B05698",
-          "fn_op_2e80": "0x01B05620",
-          "fn_op_2eb8": "0x01B05658",
+          "effect_se_play": "0x01B05698",
+          "effect_sound_stream_cue": "0x01B05620",
+          "effect_sound_cue_poll": "0x01B05658",
           "fn_op_1f98": "0x01B04738"
         }
       },
@@ -5666,9 +5666,9 @@
         "text_end": "0x01B07198",
         "syms": {
           "fn_op_1fc8": "0x01B02680",
-          "fn_op_2ef8": "0x01B035B0",
-          "fn_op_2e80": "0x01B03538",
-          "fn_op_2eb8": "0x01B03570",
+          "effect_se_play": "0x01B035B0",
+          "effect_sound_stream_cue": "0x01B03538",
+          "effect_sound_cue_poll": "0x01B03570",
           "fn_op_1f98": "0x01B02650"
         }
       },
@@ -5678,9 +5678,9 @@
         "text_end": "0x01B06320",
         "syms": {
           "fn_op_1fc8": "0x01B01EB8",
-          "fn_op_2ef8": "0x01B02DE8",
-          "fn_op_2e80": "0x01B02D70",
-          "fn_op_2eb8": "0x01B02DA8",
+          "effect_se_play": "0x01B02DE8",
+          "effect_sound_stream_cue": "0x01B02D70",
+          "effect_sound_cue_poll": "0x01B02DA8",
           "fn_op_1f98": "0x01B01E88"
         }
       },
@@ -5690,9 +5690,9 @@
         "text_end": "0x01B06430",
         "syms": {
           "fn_op_1fc8": "0x01B01FC8",
-          "fn_op_2ef8": "0x01B02EF8",
-          "fn_op_2e80": "0x01B02E80",
-          "fn_op_2eb8": "0x01B02EB8",
+          "effect_se_play": "0x01B02EF8",
+          "effect_sound_stream_cue": "0x01B02E80",
+          "effect_sound_cue_poll": "0x01B02EB8",
           "fn_op_1f98": "0x01B01F98"
         }
       },
@@ -5702,9 +5702,9 @@
         "text_end": "0x01B06DB8",
         "syms": {
           "fn_op_1fc8": "0x01B02950",
-          "fn_op_2ef8": "0x01B03880",
-          "fn_op_2e80": "0x01B03808",
-          "fn_op_2eb8": "0x01B03840",
+          "effect_se_play": "0x01B03880",
+          "effect_sound_stream_cue": "0x01B03808",
+          "effect_sound_cue_poll": "0x01B03840",
           "fn_op_1f98": "0x01B02920"
         }
       },
@@ -5714,9 +5714,9 @@
         "text_end": "0x01B08788",
         "syms": {
           "fn_op_1fc8": "0x01B03C70",
-          "fn_op_2ef8": "0x01B04BA0",
-          "fn_op_2e80": "0x01B04B28",
-          "fn_op_2eb8": "0x01B04B60",
+          "effect_se_play": "0x01B04BA0",
+          "effect_sound_stream_cue": "0x01B04B28",
+          "effect_sound_cue_poll": "0x01B04B60",
           "fn_op_1f98": "0x01B03C40"
         }
       },
@@ -5726,9 +5726,9 @@
         "text_end": "0x01B087D8",
         "syms": {
           "fn_op_1fc8": "0x01B03CC0",
-          "fn_op_2ef8": "0x01B04BF0",
-          "fn_op_2e80": "0x01B04B78",
-          "fn_op_2eb8": "0x01B04BB0",
+          "effect_se_play": "0x01B04BF0",
+          "effect_sound_stream_cue": "0x01B04B78",
+          "effect_sound_cue_poll": "0x01B04BB0",
           "fn_op_1f98": "0x01B03C90"
         }
       },
@@ -5738,9 +5738,9 @@
         "text_end": "0x01B09678",
         "syms": {
           "fn_op_1fc8": "0x01B04B60",
-          "fn_op_2ef8": "0x01B05A90",
-          "fn_op_2e80": "0x01B05A18",
-          "fn_op_2eb8": "0x01B05A50",
+          "effect_se_play": "0x01B05A90",
+          "effect_sound_stream_cue": "0x01B05A18",
+          "effect_sound_cue_poll": "0x01B05A50",
           "fn_op_1f98": "0x01B04B30"
         }
       },
@@ -5750,9 +5750,9 @@
         "text_end": "0x01B082F8",
         "syms": {
           "fn_op_1fc8": "0x01B037E0",
-          "fn_op_2ef8": "0x01B04710",
-          "fn_op_2e80": "0x01B04698",
-          "fn_op_2eb8": "0x01B046D0",
+          "effect_se_play": "0x01B04710",
+          "effect_sound_stream_cue": "0x01B04698",
+          "effect_sound_cue_poll": "0x01B046D0",
           "fn_op_1f98": "0x01B037B0"
         }
       },
@@ -5762,9 +5762,9 @@
         "text_end": "0x01B07620",
         "syms": {
           "fn_op_1fc8": "0x01B031B8",
-          "fn_op_2ef8": "0x01B040E8",
-          "fn_op_2e80": "0x01B04070",
-          "fn_op_2eb8": "0x01B040A8",
+          "effect_se_play": "0x01B040E8",
+          "effect_sound_stream_cue": "0x01B04070",
+          "effect_sound_cue_poll": "0x01B040A8",
           "fn_op_1f98": "0x01B03188"
         }
       },
@@ -5774,9 +5774,9 @@
         "text_end": "0x01B09440",
         "syms": {
           "fn_op_1fc8": "0x01B04928",
-          "fn_op_2ef8": "0x01B05858",
-          "fn_op_2e80": "0x01B057E0",
-          "fn_op_2eb8": "0x01B05818",
+          "effect_se_play": "0x01B05858",
+          "effect_sound_stream_cue": "0x01B057E0",
+          "effect_sound_cue_poll": "0x01B05818",
           "fn_op_1f98": "0x01B048F8"
         }
       },
@@ -5786,9 +5786,9 @@
         "text_end": "0x01B08828",
         "syms": {
           "fn_op_1fc8": "0x01B043C0",
-          "fn_op_2ef8": "0x01B052F0",
-          "fn_op_2e80": "0x01B05278",
-          "fn_op_2eb8": "0x01B052B0",
+          "effect_se_play": "0x01B052F0",
+          "effect_sound_stream_cue": "0x01B05278",
+          "effect_sound_cue_poll": "0x01B052B0",
           "fn_op_1f98": "0x01B04390"
         }
       },
@@ -5798,9 +5798,9 @@
         "text_end": "0x01B09360",
         "syms": {
           "fn_op_1fc8": "0x01B04848",
-          "fn_op_2ef8": "0x01B05778",
-          "fn_op_2e80": "0x01B05700",
-          "fn_op_2eb8": "0x01B05738",
+          "effect_se_play": "0x01B05778",
+          "effect_sound_stream_cue": "0x01B05700",
+          "effect_sound_cue_poll": "0x01B05738",
           "fn_op_1f98": "0x01B04818"
         }
       },
@@ -5810,9 +5810,9 @@
         "text_end": "0x01B09558",
         "syms": {
           "fn_op_1fc8": "0x01B04A40",
-          "fn_op_2ef8": "0x01B05970",
-          "fn_op_2e80": "0x01B058F8",
-          "fn_op_2eb8": "0x01B05930",
+          "effect_se_play": "0x01B05970",
+          "effect_sound_stream_cue": "0x01B058F8",
+          "effect_sound_cue_poll": "0x01B05930",
           "fn_op_1f98": "0x01B04A10"
         }
       },
@@ -5822,9 +5822,9 @@
         "text_end": "0x01B07F80",
         "syms": {
           "fn_op_1fc8": "0x01B02F08",
-          "fn_op_2ef8": "0x01B03E38",
-          "fn_op_2e80": "0x01B03DC0",
-          "fn_op_2eb8": "0x01B03DF8",
+          "effect_se_play": "0x01B03E38",
+          "effect_sound_stream_cue": "0x01B03DC0",
+          "effect_sound_cue_poll": "0x01B03DF8",
           "fn_op_1f98": "0x01B02ED8"
         }
       },
@@ -5834,9 +5834,9 @@
         "text_end": "0x01B0EE80",
         "syms": {
           "fn_op_1fc8": "0x01B09E08",
-          "fn_op_2ef8": "0x01B0AD38",
-          "fn_op_2e80": "0x01B0ACC0",
-          "fn_op_2eb8": "0x01B0ACF8",
+          "effect_se_play": "0x01B0AD38",
+          "effect_sound_stream_cue": "0x01B0ACC0",
+          "effect_sound_cue_poll": "0x01B0ACF8",
           "fn_op_1f98": "0x01B09DD8"
         }
       },
@@ -5846,9 +5846,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -5858,9 +5858,9 @@
         "text_end": "0x01B06B48",
         "syms": {
           "fn_op_1fc8": "0x01B026E0",
-          "fn_op_2ef8": "0x01B03610",
-          "fn_op_2e80": "0x01B03598",
-          "fn_op_2eb8": "0x01B035D0",
+          "effect_se_play": "0x01B03610",
+          "effect_sound_stream_cue": "0x01B03598",
+          "effect_sound_cue_poll": "0x01B035D0",
           "fn_op_1f98": "0x01B026B0"
         }
       },
@@ -5870,9 +5870,9 @@
         "text_end": "0x01B085E0",
         "syms": {
           "fn_op_1fc8": "0x01B03AC8",
-          "fn_op_2ef8": "0x01B049F8",
-          "fn_op_2e80": "0x01B04980",
-          "fn_op_2eb8": "0x01B049B8",
+          "effect_se_play": "0x01B049F8",
+          "effect_sound_stream_cue": "0x01B04980",
+          "effect_sound_cue_poll": "0x01B049B8",
           "fn_op_1f98": "0x01B03A98"
         }
       },
@@ -5882,9 +5882,9 @@
         "text_end": "0x01B082A8",
         "syms": {
           "fn_op_1fc8": "0x01B03790",
-          "fn_op_2ef8": "0x01B046C0",
-          "fn_op_2e80": "0x01B04648",
-          "fn_op_2eb8": "0x01B04680",
+          "effect_se_play": "0x01B046C0",
+          "effect_sound_stream_cue": "0x01B04648",
+          "effect_sound_cue_poll": "0x01B04680",
           "fn_op_1f98": "0x01B03760"
         }
       },
@@ -5894,9 +5894,9 @@
         "text_end": "0x01B09398",
         "syms": {
           "fn_op_1fc8": "0x01B04880",
-          "fn_op_2ef8": "0x01B057B0",
-          "fn_op_2e80": "0x01B05738",
-          "fn_op_2eb8": "0x01B05770",
+          "effect_se_play": "0x01B057B0",
+          "effect_sound_stream_cue": "0x01B05738",
+          "effect_sound_cue_poll": "0x01B05770",
           "fn_op_1f98": "0x01B04850"
         }
       },
@@ -5906,9 +5906,9 @@
         "text_end": "0x01B078F0",
         "syms": {
           "fn_op_1fc8": "0x01B03488",
-          "fn_op_2ef8": "0x01B043B8",
-          "fn_op_2e80": "0x01B04340",
-          "fn_op_2eb8": "0x01B04378",
+          "effect_se_play": "0x01B043B8",
+          "effect_sound_stream_cue": "0x01B04340",
+          "effect_sound_cue_poll": "0x01B04378",
           "fn_op_1f98": "0x01B03458"
         }
       },
@@ -5918,9 +5918,9 @@
         "text_end": "0x01B06540",
         "syms": {
           "fn_op_1fc8": "0x01B020D8",
-          "fn_op_2ef8": "0x01B03008",
-          "fn_op_2e80": "0x01B02F90",
-          "fn_op_2eb8": "0x01B02FC8",
+          "effect_se_play": "0x01B03008",
+          "effect_sound_stream_cue": "0x01B02F90",
+          "effect_sound_cue_poll": "0x01B02FC8",
           "fn_op_1f98": "0x01B020A8"
         }
       },
@@ -5930,9 +5930,9 @@
         "text_end": "0x01B06570",
         "syms": {
           "fn_op_1fc8": "0x01B02108",
-          "fn_op_2ef8": "0x01B03038",
-          "fn_op_2e80": "0x01B02FC0",
-          "fn_op_2eb8": "0x01B02FF8",
+          "effect_se_play": "0x01B03038",
+          "effect_sound_stream_cue": "0x01B02FC0",
+          "effect_sound_cue_poll": "0x01B02FF8",
           "fn_op_1f98": "0x01B020D8"
         }
       },
@@ -5942,9 +5942,9 @@
         "text_end": "0x01B09810",
         "syms": {
           "fn_op_1fc8": "0x01B04CF8",
-          "fn_op_2ef8": "0x01B05C28",
-          "fn_op_2e80": "0x01B05BB0",
-          "fn_op_2eb8": "0x01B05BE8",
+          "effect_se_play": "0x01B05C28",
+          "effect_sound_stream_cue": "0x01B05BB0",
+          "effect_sound_cue_poll": "0x01B05BE8",
           "fn_op_1f98": "0x01B04CC8"
         }
       },
@@ -5954,9 +5954,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -5966,9 +5966,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -5978,9 +5978,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -5990,9 +5990,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -6002,9 +6002,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -6014,9 +6014,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -6026,9 +6026,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -6038,9 +6038,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -6050,9 +6050,9 @@
         "text_end": "0x01B0A6A0",
         "syms": {
           "fn_op_1fc8": "0x01B05AE8",
-          "fn_op_2ef8": "0x01B069F8",
-          "fn_op_2e80": "0x01B06980",
-          "fn_op_2eb8": "0x01B069B8",
+          "effect_se_play": "0x01B069F8",
+          "effect_sound_stream_cue": "0x01B06980",
+          "effect_sound_cue_poll": "0x01B069B8",
           "fn_op_1f98": "0x01B05AB8"
         }
       },
@@ -6062,9 +6062,9 @@
         "text_end": "0x01B0A580",
         "syms": {
           "fn_op_1fc8": "0x01B05A68",
-          "fn_op_2ef8": "0x01B06998",
-          "fn_op_2e80": "0x01B06920",
-          "fn_op_2eb8": "0x01B06958",
+          "effect_se_play": "0x01B06998",
+          "effect_sound_stream_cue": "0x01B06920",
+          "effect_sound_cue_poll": "0x01B06958",
           "fn_op_1f98": "0x01B05A38"
         }
       },
@@ -6074,9 +6074,9 @@
         "text_end": "0x01B0D320",
         "syms": {
           "fn_op_1fc8": "0x01B08690",
-          "fn_op_2ef8": "0x01B095C0",
-          "fn_op_2e80": "0x01B09548",
-          "fn_op_2eb8": "0x01B09580",
+          "effect_se_play": "0x01B095C0",
+          "effect_sound_stream_cue": "0x01B09548",
+          "effect_sound_cue_poll": "0x01B09580",
           "fn_op_1f98": "0x01B08660"
         }
       },
@@ -6086,9 +6086,9 @@
         "text_end": "0x01B08F40",
         "syms": {
           "fn_op_1fc8": "0x01B04428",
-          "fn_op_2ef8": "0x01B05358",
-          "fn_op_2e80": "0x01B052E0",
-          "fn_op_2eb8": "0x01B05318",
+          "effect_se_play": "0x01B05358",
+          "effect_sound_stream_cue": "0x01B052E0",
+          "effect_sound_cue_poll": "0x01B05318",
           "fn_op_1f98": "0x01B043F8"
         }
       },
@@ -6098,9 +6098,9 @@
         "text_end": "0x01B0A958",
         "syms": {
           "fn_op_1fc8": "0x01B05E40",
-          "fn_op_2ef8": "0x01B06D70",
-          "fn_op_2e80": "0x01B06CF8",
-          "fn_op_2eb8": "0x01B06D30",
+          "effect_se_play": "0x01B06D70",
+          "effect_sound_stream_cue": "0x01B06CF8",
+          "effect_sound_cue_poll": "0x01B06D30",
           "fn_op_1f98": "0x01B05E10"
         }
       },
@@ -6110,9 +6110,9 @@
         "text_end": "0x01B094F8",
         "syms": {
           "fn_op_1fc8": "0x01B049E0",
-          "fn_op_2ef8": "0x01B05910",
-          "fn_op_2e80": "0x01B05898",
-          "fn_op_2eb8": "0x01B058D0",
+          "effect_se_play": "0x01B05910",
+          "effect_sound_stream_cue": "0x01B05898",
+          "effect_sound_cue_poll": "0x01B058D0",
           "fn_op_1f98": "0x01B049B0"
         }
       },
@@ -6122,9 +6122,9 @@
         "text_end": "0x01B085C0",
         "syms": {
           "fn_op_1fc8": "0x01B03AA8",
-          "fn_op_2ef8": "0x01B049D8",
-          "fn_op_2e80": "0x01B04960",
-          "fn_op_2eb8": "0x01B04998",
+          "effect_se_play": "0x01B049D8",
+          "effect_sound_stream_cue": "0x01B04960",
+          "effect_sound_cue_poll": "0x01B04998",
           "fn_op_1f98": "0x01B03A78"
         }
       },
@@ -6134,9 +6134,9 @@
         "text_end": "0x01B08E98",
         "syms": {
           "fn_op_1fc8": "0x01B04380",
-          "fn_op_2ef8": "0x01B052B0",
-          "fn_op_2e80": "0x01B05238",
-          "fn_op_2eb8": "0x01B05270",
+          "effect_se_play": "0x01B052B0",
+          "effect_sound_stream_cue": "0x01B05238",
+          "effect_sound_cue_poll": "0x01B05270",
           "fn_op_1f98": "0x01B04350"
         }
       },
@@ -6146,9 +6146,9 @@
         "text_end": "0x01B06E58",
         "syms": {
           "fn_op_1fc8": "0x01B029F0",
-          "fn_op_2ef8": "0x01B03920",
-          "fn_op_2e80": "0x01B038A8",
-          "fn_op_2eb8": "0x01B038E0",
+          "effect_se_play": "0x01B03920",
+          "effect_sound_stream_cue": "0x01B038A8",
+          "effect_sound_cue_poll": "0x01B038E0",
           "fn_op_1f98": "0x01B029C0"
         }
       },
@@ -6158,9 +6158,9 @@
         "text_end": "0x01B07378",
         "syms": {
           "fn_op_1fc8": "0x01B02860",
-          "fn_op_2ef8": "0x01B03790",
-          "fn_op_2e80": "0x01B03718",
-          "fn_op_2eb8": "0x01B03750",
+          "effect_se_play": "0x01B03790",
+          "effect_sound_stream_cue": "0x01B03718",
+          "effect_sound_cue_poll": "0x01B03750",
           "fn_op_1f98": "0x01B02830"
         }
       },
@@ -6170,9 +6170,9 @@
         "text_end": "0x01B07C88",
         "syms": {
           "fn_op_1fc8": "0x01B03170",
-          "fn_op_2ef8": "0x01B040A0",
-          "fn_op_2e80": "0x01B04028",
-          "fn_op_2eb8": "0x01B04060",
+          "effect_se_play": "0x01B040A0",
+          "effect_sound_stream_cue": "0x01B04028",
+          "effect_sound_cue_poll": "0x01B04060",
           "fn_op_1f98": "0x01B03140"
         }
       },
@@ -6182,9 +6182,9 @@
         "text_end": "0x01B087A0",
         "syms": {
           "fn_op_1fc8": "0x01B03C88",
-          "fn_op_2ef8": "0x01B04BB8",
-          "fn_op_2e80": "0x01B04B40",
-          "fn_op_2eb8": "0x01B04B78",
+          "effect_se_play": "0x01B04BB8",
+          "effect_sound_stream_cue": "0x01B04B40",
+          "effect_sound_cue_poll": "0x01B04B78",
           "fn_op_1f98": "0x01B03C58"
         }
       },
@@ -6194,9 +6194,9 @@
         "text_end": "0x01B079B0",
         "syms": {
           "fn_op_1fc8": "0x01B02E98",
-          "fn_op_2ef8": "0x01B03DC8",
-          "fn_op_2e80": "0x01B03D50",
-          "fn_op_2eb8": "0x01B03D88",
+          "effect_se_play": "0x01B03DC8",
+          "effect_sound_stream_cue": "0x01B03D50",
+          "effect_sound_cue_poll": "0x01B03D88",
           "fn_op_1f98": "0x01B02E68"
         }
       },
@@ -6206,9 +6206,9 @@
         "text_end": "0x01B084C8",
         "syms": {
           "fn_op_1fc8": "0x01B039B0",
-          "fn_op_2ef8": "0x01B048E0",
-          "fn_op_2e80": "0x01B04868",
-          "fn_op_2eb8": "0x01B048A0",
+          "effect_se_play": "0x01B048E0",
+          "effect_sound_stream_cue": "0x01B04868",
+          "effect_sound_cue_poll": "0x01B048A0",
           "fn_op_1f98": "0x01B03980"
         }
       },
@@ -6218,9 +6218,9 @@
         "text_end": "0x01B09C48",
         "syms": {
           "fn_op_1fc8": "0x01B05130",
-          "fn_op_2ef8": "0x01B06060",
-          "fn_op_2e80": "0x01B05FE8",
-          "fn_op_2eb8": "0x01B06020",
+          "effect_se_play": "0x01B06060",
+          "effect_sound_stream_cue": "0x01B05FE8",
+          "effect_sound_cue_poll": "0x01B06020",
           "fn_op_1f98": "0x01B05100"
         }
       },
@@ -6230,9 +6230,9 @@
         "text_end": "0x01B09490",
         "syms": {
           "fn_op_1fc8": "0x01B04978",
-          "fn_op_2ef8": "0x01B058A8",
-          "fn_op_2e80": "0x01B05830",
-          "fn_op_2eb8": "0x01B05868",
+          "effect_se_play": "0x01B058A8",
+          "effect_sound_stream_cue": "0x01B05830",
+          "effect_sound_cue_poll": "0x01B05868",
           "fn_op_1f98": "0x01B04948"
         }
       },
@@ -6242,9 +6242,9 @@
         "text_end": "0x01B0C6B0",
         "syms": {
           "fn_op_1fc8": "0x01B07638",
-          "fn_op_2ef8": "0x01B08568",
-          "fn_op_2e80": "0x01B084F0",
-          "fn_op_2eb8": "0x01B08528",
+          "effect_se_play": "0x01B08568",
+          "effect_sound_stream_cue": "0x01B084F0",
+          "effect_sound_cue_poll": "0x01B08528",
           "fn_op_1f98": "0x01B07608"
         }
       },
@@ -6254,9 +6254,9 @@
         "text_end": "0x01B09378",
         "syms": {
           "fn_op_1fc8": "0x01B04860",
-          "fn_op_2ef8": "0x01B05790",
-          "fn_op_2e80": "0x01B05718",
-          "fn_op_2eb8": "0x01B05750",
+          "effect_se_play": "0x01B05790",
+          "effect_sound_stream_cue": "0x01B05718",
+          "effect_sound_cue_poll": "0x01B05750",
           "fn_op_1f98": "0x01B04830"
         }
       },
@@ -6266,9 +6266,9 @@
         "text_end": "0x01B06530",
         "syms": {
           "fn_op_1fc8": "0x01B020C8",
-          "fn_op_2ef8": "0x01B02FF8",
-          "fn_op_2e80": "0x01B02F80",
-          "fn_op_2eb8": "0x01B02FB8",
+          "effect_se_play": "0x01B02FF8",
+          "effect_sound_stream_cue": "0x01B02F80",
+          "effect_sound_cue_poll": "0x01B02FB8",
           "fn_op_1f98": "0x01B02098"
         }
       },
@@ -6278,9 +6278,9 @@
         "text_end": "0x01B0D050",
         "syms": {
           "fn_op_1fc8": "0x01B083C0",
-          "fn_op_2ef8": "0x01B092F0",
-          "fn_op_2e80": "0x01B09278",
-          "fn_op_2eb8": "0x01B092B0",
+          "effect_se_play": "0x01B092F0",
+          "effect_sound_stream_cue": "0x01B09278",
+          "effect_sound_cue_poll": "0x01B092B0",
           "fn_op_1f98": "0x01B08390"
         }
       },
@@ -6290,9 +6290,9 @@
         "text_end": "0x01B06588",
         "syms": {
           "fn_op_1fc8": "0x01B02120",
-          "fn_op_2ef8": "0x01B03050",
-          "fn_op_2e80": "0x01B02FD8",
-          "fn_op_2eb8": "0x01B03010",
+          "effect_se_play": "0x01B03050",
+          "effect_sound_stream_cue": "0x01B02FD8",
+          "effect_sound_cue_poll": "0x01B03010",
           "fn_op_1f98": "0x01B020F0"
         }
       },
@@ -6302,9 +6302,9 @@
         "text_end": "0x01B07790",
         "syms": {
           "fn_op_1fc8": "0x01B03328",
-          "fn_op_2ef8": "0x01B04258",
-          "fn_op_2e80": "0x01B041E0",
-          "fn_op_2eb8": "0x01B04218",
+          "effect_se_play": "0x01B04258",
+          "effect_sound_stream_cue": "0x01B041E0",
+          "effect_sound_cue_poll": "0x01B04218",
           "fn_op_1f98": "0x01B032F8"
         }
       },
@@ -6314,9 +6314,9 @@
         "text_end": "0x01B08518",
         "syms": {
           "fn_op_1fc8": "0x01B03A00",
-          "fn_op_2ef8": "0x01B04930",
-          "fn_op_2e80": "0x01B048B8",
-          "fn_op_2eb8": "0x01B048F0",
+          "effect_se_play": "0x01B04930",
+          "effect_sound_stream_cue": "0x01B048B8",
+          "effect_sound_cue_poll": "0x01B048F0",
           "fn_op_1f98": "0x01B039D0"
         }
       },
@@ -6326,9 +6326,9 @@
         "text_end": "0x01B06E50",
         "syms": {
           "fn_op_1fc8": "0x01B02338",
-          "fn_op_2ef8": "0x01B03268",
-          "fn_op_2e80": "0x01B031F0",
-          "fn_op_2eb8": "0x01B03228",
+          "effect_se_play": "0x01B03268",
+          "effect_sound_stream_cue": "0x01B031F0",
+          "effect_sound_cue_poll": "0x01B03228",
           "fn_op_1f98": "0x01B02308"
         }
       },
@@ -6338,9 +6338,9 @@
         "text_end": "0x01B06768",
         "syms": {
           "fn_op_1fc8": "0x01B02300",
-          "fn_op_2ef8": "0x01B03230",
-          "fn_op_2e80": "0x01B031B8",
-          "fn_op_2eb8": "0x01B031F0",
+          "effect_se_play": "0x01B03230",
+          "effect_sound_stream_cue": "0x01B031B8",
+          "effect_sound_cue_poll": "0x01B031F0",
           "fn_op_1f98": "0x01B022D0"
         }
       },
@@ -6350,9 +6350,9 @@
         "text_end": "0x01B0D320",
         "syms": {
           "fn_op_1fc8": "0x01B08690",
-          "fn_op_2ef8": "0x01B095C0",
-          "fn_op_2e80": "0x01B09548",
-          "fn_op_2eb8": "0x01B09580",
+          "effect_se_play": "0x01B095C0",
+          "effect_sound_stream_cue": "0x01B09548",
+          "effect_sound_cue_poll": "0x01B09580",
           "fn_op_1f98": "0x01B08660"
         }
       },
@@ -6362,9 +6362,9 @@
         "text_end": "0x01B0D050",
         "syms": {
           "fn_op_1fc8": "0x01B083C0",
-          "fn_op_2ef8": "0x01B092F0",
-          "fn_op_2e80": "0x01B09278",
-          "fn_op_2eb8": "0x01B092B0",
+          "effect_se_play": "0x01B092F0",
+          "effect_sound_stream_cue": "0x01B09278",
+          "effect_sound_cue_poll": "0x01B092B0",
           "fn_op_1f98": "0x01B08390"
         }
       },
@@ -6374,9 +6374,9 @@
         "text_end": "0x01B0D320",
         "syms": {
           "fn_op_1fc8": "0x01B08690",
-          "fn_op_2ef8": "0x01B095C0",
-          "fn_op_2e80": "0x01B09548",
-          "fn_op_2eb8": "0x01B09580",
+          "effect_se_play": "0x01B095C0",
+          "effect_sound_stream_cue": "0x01B09548",
+          "effect_sound_cue_poll": "0x01B09580",
           "fn_op_1f98": "0x01B08660"
         }
       },
@@ -6386,9 +6386,9 @@
         "text_end": "0x01B0D050",
         "syms": {
           "fn_op_1fc8": "0x01B083C0",
-          "fn_op_2ef8": "0x01B092F0",
-          "fn_op_2e80": "0x01B09278",
-          "fn_op_2eb8": "0x01B092B0",
+          "effect_se_play": "0x01B092F0",
+          "effect_sound_stream_cue": "0x01B09278",
+          "effect_sound_cue_poll": "0x01B092B0",
           "fn_op_1f98": "0x01B08390"
         }
       },
@@ -6398,9 +6398,9 @@
         "text_end": "0x01B0D320",
         "syms": {
           "fn_op_1fc8": "0x01B08690",
-          "fn_op_2ef8": "0x01B095C0",
-          "fn_op_2e80": "0x01B09548",
-          "fn_op_2eb8": "0x01B09580",
+          "effect_se_play": "0x01B095C0",
+          "effect_sound_stream_cue": "0x01B09548",
+          "effect_sound_cue_poll": "0x01B09580",
           "fn_op_1f98": "0x01B08660"
         }
       },
@@ -6410,9 +6410,9 @@
         "text_end": "0x01B0D050",
         "syms": {
           "fn_op_1fc8": "0x01B083C0",
-          "fn_op_2ef8": "0x01B092F0",
-          "fn_op_2e80": "0x01B09278",
-          "fn_op_2eb8": "0x01B092B0",
+          "effect_se_play": "0x01B092F0",
+          "effect_sound_stream_cue": "0x01B09278",
+          "effect_sound_cue_poll": "0x01B092B0",
           "fn_op_1f98": "0x01B08390"
         }
       },
@@ -6422,9 +6422,9 @@
         "text_end": "0x01B0D320",
         "syms": {
           "fn_op_1fc8": "0x01B08690",
-          "fn_op_2ef8": "0x01B095C0",
-          "fn_op_2e80": "0x01B09548",
-          "fn_op_2eb8": "0x01B09580",
+          "effect_se_play": "0x01B095C0",
+          "effect_sound_stream_cue": "0x01B09548",
+          "effect_sound_cue_poll": "0x01B09580",
           "fn_op_1f98": "0x01B08660"
         }
       },
@@ -6434,9 +6434,9 @@
         "text_end": "0x01B0D050",
         "syms": {
           "fn_op_1fc8": "0x01B083C0",
-          "fn_op_2ef8": "0x01B092F0",
-          "fn_op_2e80": "0x01B09278",
-          "fn_op_2eb8": "0x01B092B0",
+          "effect_se_play": "0x01B092F0",
+          "effect_sound_stream_cue": "0x01B09278",
+          "effect_sound_cue_poll": "0x01B092B0",
           "fn_op_1f98": "0x01B08390"
         }
       },
@@ -6446,9 +6446,9 @@
         "text_end": "0x01B06588",
         "syms": {
           "fn_op_1fc8": "0x01B02120",
-          "fn_op_2ef8": "0x01B03050",
-          "fn_op_2e80": "0x01B02FD8",
-          "fn_op_2eb8": "0x01B03010",
+          "effect_se_play": "0x01B03050",
+          "effect_sound_stream_cue": "0x01B02FD8",
+          "effect_sound_cue_poll": "0x01B03010",
           "fn_op_1f98": "0x01B020F0"
         }
       }
@@ -6548,8 +6548,8 @@
       "fn_get_obj": "0x01B04F08",
       "fn_op_5098": "0x01B05098",
       "fn_op_51c8": "0x01B051C8",
-      "fn_op_2d80": "0x01B02D80",
-      "fn_op_31e0": "0x01B031E0",
+      "effect_set_map_render": "0x01B02D80",
+      "effect_vibrate_stream_play": "0x01B031E0",
       "fn_op_1ee0": "0x01B01EE0",
       "fn_op_1e80": "0x01B01E80"
     },
@@ -6567,8 +6567,8 @@
           "fn_get_obj": "0x01B09BE8",
           "fn_op_5098": "0x01B09D78",
           "fn_op_51c8": "0x01B09EA8",
-          "fn_op_2d80": "0x01B073B0",
-          "fn_op_31e0": "0x01B07810",
+          "effect_set_map_render": "0x01B073B0",
+          "effect_vibrate_stream_play": "0x01B07810",
           "fn_op_1ee0": "0x01B06510",
           "fn_op_1e80": "0x01B064B0"
         }
@@ -6583,8 +6583,8 @@
           "fn_get_obj": "0x01B093B0",
           "fn_op_5098": "0x01B09540",
           "fn_op_51c8": "0x01B09670",
-          "fn_op_2d80": "0x01B06B78",
-          "fn_op_31e0": "0x01B06FD8",
+          "effect_set_map_render": "0x01B06B78",
+          "effect_vibrate_stream_play": "0x01B06FD8",
           "fn_op_1ee0": "0x01B05CD8",
           "fn_op_1e80": "0x01B05C78"
         }
@@ -6599,8 +6599,8 @@
           "fn_get_obj": "0x01B08220",
           "fn_op_5098": "0x01B083B0",
           "fn_op_51c8": "0x01B084E0",
-          "fn_op_2d80": "0x01B059E8",
-          "fn_op_31e0": "0x01B05E48",
+          "effect_set_map_render": "0x01B059E8",
+          "effect_vibrate_stream_play": "0x01B05E48",
           "fn_op_1ee0": "0x01B04B48",
           "fn_op_1e80": "0x01B04AE8"
         }
@@ -6615,8 +6615,8 @@
           "fn_get_obj": "0x01B05520",
           "fn_op_5098": "0x01B056B0",
           "fn_op_51c8": "0x01B057E0",
-          "fn_op_2d80": "0x01B03398",
-          "fn_op_31e0": "0x01B037F8",
+          "effect_set_map_render": "0x01B03398",
+          "effect_vibrate_stream_play": "0x01B037F8",
           "fn_op_1ee0": "0x01B024F8",
           "fn_op_1e80": "0x01B02498"
         }
@@ -6631,8 +6631,8 @@
           "fn_get_obj": "0x01B06260",
           "fn_op_5098": "0x01B063F0",
           "fn_op_51c8": "0x01B06520",
-          "fn_op_2d80": "0x01B03A28",
-          "fn_op_31e0": "0x01B03E88",
+          "effect_set_map_render": "0x01B03A28",
+          "effect_vibrate_stream_play": "0x01B03E88",
           "fn_op_1ee0": "0x01B02B88",
           "fn_op_1e80": "0x01B02B28"
         }
@@ -6647,8 +6647,8 @@
           "fn_get_obj": "0x01B068F8",
           "fn_op_5098": "0x01B06A88",
           "fn_op_51c8": "0x01B06BB8",
-          "fn_op_2d80": "0x01B034C0",
-          "fn_op_31e0": "0x01B03920",
+          "effect_set_map_render": "0x01B034C0",
+          "effect_vibrate_stream_play": "0x01B03920",
           "fn_op_1ee0": "0x01B02620",
           "fn_op_1e80": "0x01B025C0"
         }
@@ -6663,8 +6663,8 @@
           "fn_get_obj": "0x01B08018",
           "fn_op_5098": "0x01B081A8",
           "fn_op_51c8": "0x01B082D8",
-          "fn_op_2d80": "0x01B057E0",
-          "fn_op_31e0": "0x01B05C40",
+          "effect_set_map_render": "0x01B057E0",
+          "effect_vibrate_stream_play": "0x01B05C40",
           "fn_op_1ee0": "0x01B04940",
           "fn_op_1e80": "0x01B048E0"
         }
@@ -6679,8 +6679,8 @@
           "fn_get_obj": "0x01B0A880",
           "fn_op_5098": "0x01B0AA10",
           "fn_op_51c8": "0x01B0AB40",
-          "fn_op_2d80": "0x01B08048",
-          "fn_op_31e0": "0x01B084A8",
+          "effect_set_map_render": "0x01B08048",
+          "effect_vibrate_stream_play": "0x01B084A8",
           "fn_op_1ee0": "0x01B071A8",
           "fn_op_1e80": "0x01B07148"
         }
@@ -6695,8 +6695,8 @@
           "fn_get_obj": "0x01B06030",
           "fn_op_5098": "0x01B061C0",
           "fn_op_51c8": "0x01B062F0",
-          "fn_op_2d80": "0x01B037F8",
-          "fn_op_31e0": "0x01B03C58",
+          "effect_set_map_render": "0x01B037F8",
+          "effect_vibrate_stream_play": "0x01B03C58",
           "fn_op_1ee0": "0x01B02958",
           "fn_op_1e80": "0x01B028F8"
         }
@@ -6711,8 +6711,8 @@
           "fn_get_obj": "0x01B07290",
           "fn_op_5098": "0x01B07420",
           "fn_op_51c8": "0x01B07550",
-          "fn_op_2d80": "0x01B05108",
-          "fn_op_31e0": "0x01B05568",
+          "effect_set_map_render": "0x01B05108",
+          "effect_vibrate_stream_play": "0x01B05568",
           "fn_op_1ee0": "0x01B04268",
           "fn_op_1e80": "0x01B04208"
         }
@@ -6727,8 +6727,8 @@
           "fn_get_obj": "0x01B05C78",
           "fn_op_5098": "0x01B05E08",
           "fn_op_51c8": "0x01B05F38",
-          "fn_op_2d80": "0x01B03AF0",
-          "fn_op_31e0": "0x01B03F50",
+          "effect_set_map_render": "0x01B03AF0",
+          "effect_vibrate_stream_play": "0x01B03F50",
           "fn_op_1ee0": "0x01B02C50",
           "fn_op_1e80": "0x01B02BF0"
         }
@@ -6743,8 +6743,8 @@
           "fn_get_obj": "0x01B06D00",
           "fn_op_5098": "0x01B06E90",
           "fn_op_51c8": "0x01B06FC0",
-          "fn_op_2d80": "0x01B044C8",
-          "fn_op_31e0": "0x01B04928",
+          "effect_set_map_render": "0x01B044C8",
+          "effect_vibrate_stream_play": "0x01B04928",
           "fn_op_1ee0": "0x01B03628",
           "fn_op_1e80": "0x01B035C8"
         }
@@ -6759,8 +6759,8 @@
           "fn_get_obj": "0x01B05B40",
           "fn_op_5098": "0x01B05CD0",
           "fn_op_51c8": "0x01B05E00",
-          "fn_op_2d80": "0x01B039B8",
-          "fn_op_31e0": "0x01B03E18",
+          "effect_set_map_render": "0x01B039B8",
+          "effect_vibrate_stream_play": "0x01B03E18",
           "fn_op_1ee0": "0x01B02B18",
           "fn_op_1e80": "0x01B02AB8"
         }
@@ -6775,8 +6775,8 @@
           "fn_get_obj": "0x01B076A8",
           "fn_op_5098": "0x01B07838",
           "fn_op_51c8": "0x01B07968",
-          "fn_op_2d80": "0x01B05520",
-          "fn_op_31e0": "0x01B05980",
+          "effect_set_map_render": "0x01B05520",
+          "effect_vibrate_stream_play": "0x01B05980",
           "fn_op_1ee0": "0x01B04680",
           "fn_op_1e80": "0x01B04620"
         }
@@ -6791,8 +6791,8 @@
           "fn_get_obj": "0x01B05C70",
           "fn_op_5098": "0x01B05E00",
           "fn_op_51c8": "0x01B05F30",
-          "fn_op_2d80": "0x01B03438",
-          "fn_op_31e0": "0x01B03898",
+          "effect_set_map_render": "0x01B03438",
+          "effect_vibrate_stream_play": "0x01B03898",
           "fn_op_1ee0": "0x01B02598",
           "fn_op_1e80": "0x01B02538"
         }
@@ -6807,8 +6807,8 @@
           "fn_get_obj": "0x01B04DF8",
           "fn_op_5098": "0x01B04F88",
           "fn_op_51c8": "0x01B050B8",
-          "fn_op_2d80": "0x01B02C70",
-          "fn_op_31e0": "0x01B030D0",
+          "effect_set_map_render": "0x01B02C70",
+          "effect_vibrate_stream_play": "0x01B030D0",
           "fn_op_1ee0": "0x01B01DD0",
           "fn_op_1e80": "0x01B01D70"
         }
@@ -6823,8 +6823,8 @@
           "fn_get_obj": "0x01B04F08",
           "fn_op_5098": "0x01B05098",
           "fn_op_51c8": "0x01B051C8",
-          "fn_op_2d80": "0x01B02D80",
-          "fn_op_31e0": "0x01B031E0",
+          "effect_set_map_render": "0x01B02D80",
+          "effect_vibrate_stream_play": "0x01B031E0",
           "fn_op_1ee0": "0x01B01EE0",
           "fn_op_1e80": "0x01B01E80"
         }
@@ -6839,8 +6839,8 @@
           "fn_get_obj": "0x01B05890",
           "fn_op_5098": "0x01B05A20",
           "fn_op_51c8": "0x01B05B50",
-          "fn_op_2d80": "0x01B03708",
-          "fn_op_31e0": "0x01B03B68",
+          "effect_set_map_render": "0x01B03708",
+          "effect_vibrate_stream_play": "0x01B03B68",
           "fn_op_1ee0": "0x01B02868",
           "fn_op_1e80": "0x01B02808"
         }
@@ -6855,8 +6855,8 @@
           "fn_get_obj": "0x01B07260",
           "fn_op_5098": "0x01B073F0",
           "fn_op_51c8": "0x01B07520",
-          "fn_op_2d80": "0x01B04A28",
-          "fn_op_31e0": "0x01B04E88",
+          "effect_set_map_render": "0x01B04A28",
+          "effect_vibrate_stream_play": "0x01B04E88",
           "fn_op_1ee0": "0x01B03B88",
           "fn_op_1e80": "0x01B03B28"
         }
@@ -6871,8 +6871,8 @@
           "fn_get_obj": "0x01B072B0",
           "fn_op_5098": "0x01B07440",
           "fn_op_51c8": "0x01B07570",
-          "fn_op_2d80": "0x01B04A78",
-          "fn_op_31e0": "0x01B04ED8",
+          "effect_set_map_render": "0x01B04A78",
+          "effect_vibrate_stream_play": "0x01B04ED8",
           "fn_op_1ee0": "0x01B03BD8",
           "fn_op_1e80": "0x01B03B78"
         }
@@ -6887,8 +6887,8 @@
           "fn_get_obj": "0x01B08150",
           "fn_op_5098": "0x01B082E0",
           "fn_op_51c8": "0x01B08410",
-          "fn_op_2d80": "0x01B05918",
-          "fn_op_31e0": "0x01B05D78",
+          "effect_set_map_render": "0x01B05918",
+          "effect_vibrate_stream_play": "0x01B05D78",
           "fn_op_1ee0": "0x01B04A78",
           "fn_op_1e80": "0x01B04A18"
         }
@@ -6903,8 +6903,8 @@
           "fn_get_obj": "0x01B06DD0",
           "fn_op_5098": "0x01B06F60",
           "fn_op_51c8": "0x01B07090",
-          "fn_op_2d80": "0x01B04598",
-          "fn_op_31e0": "0x01B049F8",
+          "effect_set_map_render": "0x01B04598",
+          "effect_vibrate_stream_play": "0x01B049F8",
           "fn_op_1ee0": "0x01B036F8",
           "fn_op_1e80": "0x01B03698"
         }
@@ -6919,8 +6919,8 @@
           "fn_get_obj": "0x01B060F8",
           "fn_op_5098": "0x01B06288",
           "fn_op_51c8": "0x01B063B8",
-          "fn_op_2d80": "0x01B03F70",
-          "fn_op_31e0": "0x01B043D0",
+          "effect_set_map_render": "0x01B03F70",
+          "effect_vibrate_stream_play": "0x01B043D0",
           "fn_op_1ee0": "0x01B030D0",
           "fn_op_1e80": "0x01B03070"
         }
@@ -6935,8 +6935,8 @@
           "fn_get_obj": "0x01B07F18",
           "fn_op_5098": "0x01B080A8",
           "fn_op_51c8": "0x01B081D8",
-          "fn_op_2d80": "0x01B056E0",
-          "fn_op_31e0": "0x01B05B40",
+          "effect_set_map_render": "0x01B056E0",
+          "effect_vibrate_stream_play": "0x01B05B40",
           "fn_op_1ee0": "0x01B04840",
           "fn_op_1e80": "0x01B047E0"
         }
@@ -6951,8 +6951,8 @@
           "fn_get_obj": "0x01B07300",
           "fn_op_5098": "0x01B07490",
           "fn_op_51c8": "0x01B075C0",
-          "fn_op_2d80": "0x01B05178",
-          "fn_op_31e0": "0x01B055D8",
+          "effect_set_map_render": "0x01B05178",
+          "effect_vibrate_stream_play": "0x01B055D8",
           "fn_op_1ee0": "0x01B042D8",
           "fn_op_1e80": "0x01B04278"
         }
@@ -6967,8 +6967,8 @@
           "fn_get_obj": "0x01B07E38",
           "fn_op_5098": "0x01B07FC8",
           "fn_op_51c8": "0x01B080F8",
-          "fn_op_2d80": "0x01B05600",
-          "fn_op_31e0": "0x01B05A60",
+          "effect_set_map_render": "0x01B05600",
+          "effect_vibrate_stream_play": "0x01B05A60",
           "fn_op_1ee0": "0x01B04760",
           "fn_op_1e80": "0x01B04700"
         }
@@ -6983,8 +6983,8 @@
           "fn_get_obj": "0x01B08030",
           "fn_op_5098": "0x01B081C0",
           "fn_op_51c8": "0x01B082F0",
-          "fn_op_2d80": "0x01B057F8",
-          "fn_op_31e0": "0x01B05C58",
+          "effect_set_map_render": "0x01B057F8",
+          "effect_vibrate_stream_play": "0x01B05C58",
           "fn_op_1ee0": "0x01B04958",
           "fn_op_1e80": "0x01B048F8"
         }
@@ -6999,8 +6999,8 @@
           "fn_get_obj": "0x01B06A58",
           "fn_op_5098": "0x01B06BE8",
           "fn_op_51c8": "0x01B06D18",
-          "fn_op_2d80": "0x01B03CC0",
-          "fn_op_31e0": "0x01B04120",
+          "effect_set_map_render": "0x01B03CC0",
+          "effect_vibrate_stream_play": "0x01B04120",
           "fn_op_1ee0": "0x01B02E20",
           "fn_op_1e80": "0x01B02DC0"
         }
@@ -7015,8 +7015,8 @@
           "fn_get_obj": "0x01B0D958",
           "fn_op_5098": "0x01B0DAE8",
           "fn_op_51c8": "0x01B0DC18",
-          "fn_op_2d80": "0x01B0ABC0",
-          "fn_op_31e0": "0x01B0B020",
+          "effect_set_map_render": "0x01B0ABC0",
+          "effect_vibrate_stream_play": "0x01B0B020",
           "fn_op_1ee0": "0x01B09D20",
           "fn_op_1e80": "0x01B09CC0"
         }
@@ -7031,8 +7031,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7047,8 +7047,8 @@
           "fn_get_obj": "0x01B05620",
           "fn_op_5098": "0x01B057B0",
           "fn_op_51c8": "0x01B058E0",
-          "fn_op_2d80": "0x01B03498",
-          "fn_op_31e0": "0x01B038F8",
+          "effect_set_map_render": "0x01B03498",
+          "effect_vibrate_stream_play": "0x01B038F8",
           "fn_op_1ee0": "0x01B025F8",
           "fn_op_1e80": "0x01B02598"
         }
@@ -7063,8 +7063,8 @@
           "fn_get_obj": "0x01B070B8",
           "fn_op_5098": "0x01B07248",
           "fn_op_51c8": "0x01B07378",
-          "fn_op_2d80": "0x01B04880",
-          "fn_op_31e0": "0x01B04CE0",
+          "effect_set_map_render": "0x01B04880",
+          "effect_vibrate_stream_play": "0x01B04CE0",
           "fn_op_1ee0": "0x01B039E0",
           "fn_op_1e80": "0x01B03980"
         }
@@ -7079,8 +7079,8 @@
           "fn_get_obj": "0x01B06D80",
           "fn_op_5098": "0x01B06F10",
           "fn_op_51c8": "0x01B07040",
-          "fn_op_2d80": "0x01B04548",
-          "fn_op_31e0": "0x01B049A8",
+          "effect_set_map_render": "0x01B04548",
+          "effect_vibrate_stream_play": "0x01B049A8",
           "fn_op_1ee0": "0x01B036A8",
           "fn_op_1e80": "0x01B03648"
         }
@@ -7095,8 +7095,8 @@
           "fn_get_obj": "0x01B07E70",
           "fn_op_5098": "0x01B08000",
           "fn_op_51c8": "0x01B08130",
-          "fn_op_2d80": "0x01B05638",
-          "fn_op_31e0": "0x01B05A98",
+          "effect_set_map_render": "0x01B05638",
+          "effect_vibrate_stream_play": "0x01B05A98",
           "fn_op_1ee0": "0x01B04798",
           "fn_op_1e80": "0x01B04738"
         }
@@ -7111,8 +7111,8 @@
           "fn_get_obj": "0x01B063C8",
           "fn_op_5098": "0x01B06558",
           "fn_op_51c8": "0x01B06688",
-          "fn_op_2d80": "0x01B04240",
-          "fn_op_31e0": "0x01B046A0",
+          "effect_set_map_render": "0x01B04240",
+          "effect_vibrate_stream_play": "0x01B046A0",
           "fn_op_1ee0": "0x01B033A0",
           "fn_op_1e80": "0x01B03340"
         }
@@ -7127,8 +7127,8 @@
           "fn_get_obj": "0x01B05018",
           "fn_op_5098": "0x01B051A8",
           "fn_op_51c8": "0x01B052D8",
-          "fn_op_2d80": "0x01B02E90",
-          "fn_op_31e0": "0x01B032F0",
+          "effect_set_map_render": "0x01B02E90",
+          "effect_vibrate_stream_play": "0x01B032F0",
           "fn_op_1ee0": "0x01B01FF0",
           "fn_op_1e80": "0x01B01F90"
         }
@@ -7143,8 +7143,8 @@
           "fn_get_obj": "0x01B05048",
           "fn_op_5098": "0x01B051D8",
           "fn_op_51c8": "0x01B05308",
-          "fn_op_2d80": "0x01B02EC0",
-          "fn_op_31e0": "0x01B03320",
+          "effect_set_map_render": "0x01B02EC0",
+          "effect_vibrate_stream_play": "0x01B03320",
           "fn_op_1ee0": "0x01B02020",
           "fn_op_1e80": "0x01B01FC0"
         }
@@ -7159,8 +7159,8 @@
           "fn_get_obj": "0x01B082E8",
           "fn_op_5098": "0x01B08478",
           "fn_op_51c8": "0x01B085A8",
-          "fn_op_2d80": "0x01B05AB0",
-          "fn_op_31e0": "0x01B05F10",
+          "effect_set_map_render": "0x01B05AB0",
+          "effect_vibrate_stream_play": "0x01B05F10",
           "fn_op_1ee0": "0x01B04C10",
           "fn_op_1e80": "0x01B04BB0"
         }
@@ -7175,8 +7175,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7191,8 +7191,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7207,8 +7207,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7223,8 +7223,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7239,8 +7239,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7255,8 +7255,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7271,8 +7271,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7287,8 +7287,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7303,8 +7303,8 @@
           "fn_get_obj": "0x01B09178",
           "fn_op_5098": "0x01B09308",
           "fn_op_51c8": "0x01B09438",
-          "fn_op_2d80": "0x01B06880",
-          "fn_op_31e0": "0x01B06CF0",
+          "effect_set_map_render": "0x01B06880",
+          "effect_vibrate_stream_play": "0x01B06CF0",
           "fn_op_1ee0": "0x01B05A00",
           "fn_op_1e80": "0x01B059A0"
         }
@@ -7319,8 +7319,8 @@
           "fn_get_obj": "0x01B09058",
           "fn_op_5098": "0x01B091E8",
           "fn_op_51c8": "0x01B09318",
-          "fn_op_2d80": "0x01B06820",
-          "fn_op_31e0": "0x01B06C80",
+          "effect_set_map_render": "0x01B06820",
+          "effect_vibrate_stream_play": "0x01B06C80",
           "fn_op_1ee0": "0x01B05980",
           "fn_op_1e80": "0x01B05920"
         }
@@ -7335,8 +7335,8 @@
           "fn_get_obj": "0x01B0BDF8",
           "fn_op_5098": "0x01B0BF88",
           "fn_op_51c8": "0x01B0C0B8",
-          "fn_op_2d80": "0x01B09448",
-          "fn_op_31e0": "0x01B098A8",
+          "effect_set_map_render": "0x01B09448",
+          "effect_vibrate_stream_play": "0x01B098A8",
           "fn_op_1ee0": "0x01B085A8",
           "fn_op_1e80": "0x01B08548"
         }
@@ -7351,8 +7351,8 @@
           "fn_get_obj": "0x01B07A18",
           "fn_op_5098": "0x01B07BA8",
           "fn_op_51c8": "0x01B07CD8",
-          "fn_op_2d80": "0x01B051E0",
-          "fn_op_31e0": "0x01B05640",
+          "effect_set_map_render": "0x01B051E0",
+          "effect_vibrate_stream_play": "0x01B05640",
           "fn_op_1ee0": "0x01B04340",
           "fn_op_1e80": "0x01B042E0"
         }
@@ -7367,8 +7367,8 @@
           "fn_get_obj": "0x01B09430",
           "fn_op_5098": "0x01B095C0",
           "fn_op_51c8": "0x01B096F0",
-          "fn_op_2d80": "0x01B06BF8",
-          "fn_op_31e0": "0x01B07058",
+          "effect_set_map_render": "0x01B06BF8",
+          "effect_vibrate_stream_play": "0x01B07058",
           "fn_op_1ee0": "0x01B05D58",
           "fn_op_1e80": "0x01B05CF8"
         }
@@ -7383,8 +7383,8 @@
           "fn_get_obj": "0x01B07FD0",
           "fn_op_5098": "0x01B08160",
           "fn_op_51c8": "0x01B08290",
-          "fn_op_2d80": "0x01B05798",
-          "fn_op_31e0": "0x01B05BF8",
+          "effect_set_map_render": "0x01B05798",
+          "effect_vibrate_stream_play": "0x01B05BF8",
           "fn_op_1ee0": "0x01B048F8",
           "fn_op_1e80": "0x01B04898"
         }
@@ -7399,8 +7399,8 @@
           "fn_get_obj": "0x01B07098",
           "fn_op_5098": "0x01B07228",
           "fn_op_51c8": "0x01B07358",
-          "fn_op_2d80": "0x01B04860",
-          "fn_op_31e0": "0x01B04CC0",
+          "effect_set_map_render": "0x01B04860",
+          "effect_vibrate_stream_play": "0x01B04CC0",
           "fn_op_1ee0": "0x01B039C0",
           "fn_op_1e80": "0x01B03960"
         }
@@ -7415,8 +7415,8 @@
           "fn_get_obj": "0x01B07970",
           "fn_op_5098": "0x01B07B00",
           "fn_op_51c8": "0x01B07C30",
-          "fn_op_2d80": "0x01B05138",
-          "fn_op_31e0": "0x01B05598",
+          "effect_set_map_render": "0x01B05138",
+          "effect_vibrate_stream_play": "0x01B05598",
           "fn_op_1ee0": "0x01B04298",
           "fn_op_1e80": "0x01B04238"
         }
@@ -7431,8 +7431,8 @@
           "fn_get_obj": "0x01B05930",
           "fn_op_5098": "0x01B05AC0",
           "fn_op_51c8": "0x01B05BF0",
-          "fn_op_2d80": "0x01B037A8",
-          "fn_op_31e0": "0x01B03C08",
+          "effect_set_map_render": "0x01B037A8",
+          "effect_vibrate_stream_play": "0x01B03C08",
           "fn_op_1ee0": "0x01B02908",
           "fn_op_1e80": "0x01B028A8"
         }
@@ -7447,8 +7447,8 @@
           "fn_get_obj": "0x01B05E50",
           "fn_op_5098": "0x01B05FE0",
           "fn_op_51c8": "0x01B06110",
-          "fn_op_2d80": "0x01B03618",
-          "fn_op_31e0": "0x01B03A78",
+          "effect_set_map_render": "0x01B03618",
+          "effect_vibrate_stream_play": "0x01B03A78",
           "fn_op_1ee0": "0x01B02778",
           "fn_op_1e80": "0x01B02718"
         }
@@ -7463,8 +7463,8 @@
           "fn_get_obj": "0x01B06760",
           "fn_op_5098": "0x01B068F0",
           "fn_op_51c8": "0x01B06A20",
-          "fn_op_2d80": "0x01B03F28",
-          "fn_op_31e0": "0x01B04388",
+          "effect_set_map_render": "0x01B03F28",
+          "effect_vibrate_stream_play": "0x01B04388",
           "fn_op_1ee0": "0x01B03088",
           "fn_op_1e80": "0x01B03028"
         }
@@ -7479,8 +7479,8 @@
           "fn_get_obj": "0x01B07278",
           "fn_op_5098": "0x01B07408",
           "fn_op_51c8": "0x01B07538",
-          "fn_op_2d80": "0x01B04A40",
-          "fn_op_31e0": "0x01B04EA0",
+          "effect_set_map_render": "0x01B04A40",
+          "effect_vibrate_stream_play": "0x01B04EA0",
           "fn_op_1ee0": "0x01B03BA0",
           "fn_op_1e80": "0x01B03B40"
         }
@@ -7495,8 +7495,8 @@
           "fn_get_obj": "0x01B06488",
           "fn_op_5098": "0x01B06618",
           "fn_op_51c8": "0x01B06748",
-          "fn_op_2d80": "0x01B03C50",
-          "fn_op_31e0": "0x01B040B0",
+          "effect_set_map_render": "0x01B03C50",
+          "effect_vibrate_stream_play": "0x01B040B0",
           "fn_op_1ee0": "0x01B02DB0",
           "fn_op_1e80": "0x01B02D50"
         }
@@ -7511,8 +7511,8 @@
           "fn_get_obj": "0x01B06FA0",
           "fn_op_5098": "0x01B07130",
           "fn_op_51c8": "0x01B07260",
-          "fn_op_2d80": "0x01B04768",
-          "fn_op_31e0": "0x01B04BC8",
+          "effect_set_map_render": "0x01B04768",
+          "effect_vibrate_stream_play": "0x01B04BC8",
           "fn_op_1ee0": "0x01B038C8",
           "fn_op_1e80": "0x01B03868"
         }
@@ -7527,8 +7527,8 @@
           "fn_get_obj": "0x01B08720",
           "fn_op_5098": "0x01B088B0",
           "fn_op_51c8": "0x01B089E0",
-          "fn_op_2d80": "0x01B05EE8",
-          "fn_op_31e0": "0x01B06348",
+          "effect_set_map_render": "0x01B05EE8",
+          "effect_vibrate_stream_play": "0x01B06348",
           "fn_op_1ee0": "0x01B05048",
           "fn_op_1e80": "0x01B04FE8"
         }
@@ -7543,8 +7543,8 @@
           "fn_get_obj": "0x01B07F68",
           "fn_op_5098": "0x01B080F8",
           "fn_op_51c8": "0x01B08228",
-          "fn_op_2d80": "0x01B05730",
-          "fn_op_31e0": "0x01B05B90",
+          "effect_set_map_render": "0x01B05730",
+          "effect_vibrate_stream_play": "0x01B05B90",
           "fn_op_1ee0": "0x01B04890",
           "fn_op_1e80": "0x01B04830"
         }
@@ -7559,8 +7559,8 @@
           "fn_get_obj": "0x01B0B188",
           "fn_op_5098": "0x01B0B318",
           "fn_op_51c8": "0x01B0B448",
-          "fn_op_2d80": "0x01B083F0",
-          "fn_op_31e0": "0x01B08850",
+          "effect_set_map_render": "0x01B083F0",
+          "effect_vibrate_stream_play": "0x01B08850",
           "fn_op_1ee0": "0x01B07550",
           "fn_op_1e80": "0x01B074F0"
         }
@@ -7575,8 +7575,8 @@
           "fn_get_obj": "0x01B07E50",
           "fn_op_5098": "0x01B07FE0",
           "fn_op_51c8": "0x01B08110",
-          "fn_op_2d80": "0x01B05618",
-          "fn_op_31e0": "0x01B05A78",
+          "effect_set_map_render": "0x01B05618",
+          "effect_vibrate_stream_play": "0x01B05A78",
           "fn_op_1ee0": "0x01B04778",
           "fn_op_1e80": "0x01B04718"
         }
@@ -7591,8 +7591,8 @@
           "fn_get_obj": "0x01B05008",
           "fn_op_5098": "0x01B05198",
           "fn_op_51c8": "0x01B052C8",
-          "fn_op_2d80": "0x01B02E80",
-          "fn_op_31e0": "0x01B032E0",
+          "effect_set_map_render": "0x01B02E80",
+          "effect_vibrate_stream_play": "0x01B032E0",
           "fn_op_1ee0": "0x01B01FE0",
           "fn_op_1e80": "0x01B01F80"
         }
@@ -7607,8 +7607,8 @@
           "fn_get_obj": "0x01B0BB28",
           "fn_op_5098": "0x01B0BCB8",
           "fn_op_51c8": "0x01B0BDE8",
-          "fn_op_2d80": "0x01B09178",
-          "fn_op_31e0": "0x01B095D8",
+          "effect_set_map_render": "0x01B09178",
+          "effect_vibrate_stream_play": "0x01B095D8",
           "fn_op_1ee0": "0x01B082D8",
           "fn_op_1e80": "0x01B08278"
         }
@@ -7623,8 +7623,8 @@
           "fn_get_obj": "0x01B05060",
           "fn_op_5098": "0x01B051F0",
           "fn_op_51c8": "0x01B05320",
-          "fn_op_2d80": "0x01B02ED8",
-          "fn_op_31e0": "0x01B03338",
+          "effect_set_map_render": "0x01B02ED8",
+          "effect_vibrate_stream_play": "0x01B03338",
           "fn_op_1ee0": "0x01B02038",
           "fn_op_1e80": "0x01B01FD8"
         }
@@ -7639,8 +7639,8 @@
           "fn_get_obj": "0x01B06268",
           "fn_op_5098": "0x01B063F8",
           "fn_op_51c8": "0x01B06528",
-          "fn_op_2d80": "0x01B040E0",
-          "fn_op_31e0": "0x01B04540",
+          "effect_set_map_render": "0x01B040E0",
+          "effect_vibrate_stream_play": "0x01B04540",
           "fn_op_1ee0": "0x01B03240",
           "fn_op_1e80": "0x01B031E0"
         }
@@ -7655,8 +7655,8 @@
           "fn_get_obj": "0x01B06FF0",
           "fn_op_5098": "0x01B07180",
           "fn_op_51c8": "0x01B072B0",
-          "fn_op_2d80": "0x01B047B8",
-          "fn_op_31e0": "0x01B04C18",
+          "effect_set_map_render": "0x01B047B8",
+          "effect_vibrate_stream_play": "0x01B04C18",
           "fn_op_1ee0": "0x01B03918",
           "fn_op_1e80": "0x01B038B8"
         }
@@ -7671,8 +7671,8 @@
           "fn_get_obj": "0x01B05928",
           "fn_op_5098": "0x01B05AB8",
           "fn_op_51c8": "0x01B05BE8",
-          "fn_op_2d80": "0x01B030F0",
-          "fn_op_31e0": "0x01B03550",
+          "effect_set_map_render": "0x01B030F0",
+          "effect_vibrate_stream_play": "0x01B03550",
           "fn_op_1ee0": "0x01B02250",
           "fn_op_1e80": "0x01B021F0"
         }
@@ -7687,8 +7687,8 @@
           "fn_get_obj": "0x01B05240",
           "fn_op_5098": "0x01B053D0",
           "fn_op_51c8": "0x01B05500",
-          "fn_op_2d80": "0x01B030B8",
-          "fn_op_31e0": "0x01B03518",
+          "effect_set_map_render": "0x01B030B8",
+          "effect_vibrate_stream_play": "0x01B03518",
           "fn_op_1ee0": "0x01B02218",
           "fn_op_1e80": "0x01B021B8"
         }
@@ -7703,8 +7703,8 @@
           "fn_get_obj": "0x01B0BDF8",
           "fn_op_5098": "0x01B0BF88",
           "fn_op_51c8": "0x01B0C0B8",
-          "fn_op_2d80": "0x01B09448",
-          "fn_op_31e0": "0x01B098A8",
+          "effect_set_map_render": "0x01B09448",
+          "effect_vibrate_stream_play": "0x01B098A8",
           "fn_op_1ee0": "0x01B085A8",
           "fn_op_1e80": "0x01B08548"
         }
@@ -7719,8 +7719,8 @@
           "fn_get_obj": "0x01B0BB28",
           "fn_op_5098": "0x01B0BCB8",
           "fn_op_51c8": "0x01B0BDE8",
-          "fn_op_2d80": "0x01B09178",
-          "fn_op_31e0": "0x01B095D8",
+          "effect_set_map_render": "0x01B09178",
+          "effect_vibrate_stream_play": "0x01B095D8",
           "fn_op_1ee0": "0x01B082D8",
           "fn_op_1e80": "0x01B08278"
         }
@@ -7735,8 +7735,8 @@
           "fn_get_obj": "0x01B0BDF8",
           "fn_op_5098": "0x01B0BF88",
           "fn_op_51c8": "0x01B0C0B8",
-          "fn_op_2d80": "0x01B09448",
-          "fn_op_31e0": "0x01B098A8",
+          "effect_set_map_render": "0x01B09448",
+          "effect_vibrate_stream_play": "0x01B098A8",
           "fn_op_1ee0": "0x01B085A8",
           "fn_op_1e80": "0x01B08548"
         }
@@ -7751,8 +7751,8 @@
           "fn_get_obj": "0x01B0BB28",
           "fn_op_5098": "0x01B0BCB8",
           "fn_op_51c8": "0x01B0BDE8",
-          "fn_op_2d80": "0x01B09178",
-          "fn_op_31e0": "0x01B095D8",
+          "effect_set_map_render": "0x01B09178",
+          "effect_vibrate_stream_play": "0x01B095D8",
           "fn_op_1ee0": "0x01B082D8",
           "fn_op_1e80": "0x01B08278"
         }
@@ -7767,8 +7767,8 @@
           "fn_get_obj": "0x01B0BDF8",
           "fn_op_5098": "0x01B0BF88",
           "fn_op_51c8": "0x01B0C0B8",
-          "fn_op_2d80": "0x01B09448",
-          "fn_op_31e0": "0x01B098A8",
+          "effect_set_map_render": "0x01B09448",
+          "effect_vibrate_stream_play": "0x01B098A8",
           "fn_op_1ee0": "0x01B085A8",
           "fn_op_1e80": "0x01B08548"
         }
@@ -7783,8 +7783,8 @@
           "fn_get_obj": "0x01B0BB28",
           "fn_op_5098": "0x01B0BCB8",
           "fn_op_51c8": "0x01B0BDE8",
-          "fn_op_2d80": "0x01B09178",
-          "fn_op_31e0": "0x01B095D8",
+          "effect_set_map_render": "0x01B09178",
+          "effect_vibrate_stream_play": "0x01B095D8",
           "fn_op_1ee0": "0x01B082D8",
           "fn_op_1e80": "0x01B08278"
         }
@@ -7799,8 +7799,8 @@
           "fn_get_obj": "0x01B0BDF8",
           "fn_op_5098": "0x01B0BF88",
           "fn_op_51c8": "0x01B0C0B8",
-          "fn_op_2d80": "0x01B09448",
-          "fn_op_31e0": "0x01B098A8",
+          "effect_set_map_render": "0x01B09448",
+          "effect_vibrate_stream_play": "0x01B098A8",
           "fn_op_1ee0": "0x01B085A8",
           "fn_op_1e80": "0x01B08548"
         }
@@ -7815,8 +7815,8 @@
           "fn_get_obj": "0x01B0BB28",
           "fn_op_5098": "0x01B0BCB8",
           "fn_op_51c8": "0x01B0BDE8",
-          "fn_op_2d80": "0x01B09178",
-          "fn_op_31e0": "0x01B095D8",
+          "effect_set_map_render": "0x01B09178",
+          "effect_vibrate_stream_play": "0x01B095D8",
           "fn_op_1ee0": "0x01B082D8",
           "fn_op_1e80": "0x01B08278"
         }
@@ -7831,8 +7831,8 @@
           "fn_get_obj": "0x01B05060",
           "fn_op_5098": "0x01B051F0",
           "fn_op_51c8": "0x01B05320",
-          "fn_op_2d80": "0x01B02ED8",
-          "fn_op_31e0": "0x01B03338",
+          "effect_set_map_render": "0x01B02ED8",
+          "effect_vibrate_stream_play": "0x01B03338",
           "fn_op_1ee0": "0x01B02038",
           "fn_op_1e80": "0x01B01FD8"
         }

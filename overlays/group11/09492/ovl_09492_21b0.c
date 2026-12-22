@@ -16,8 +16,8 @@ extern u8 g_buf_ea20[];
 extern void func_ovl_1610(TargetMotion_09492 *);
 extern int func_ovl_27e0(int);
 extern void func_ovl_4418(int, P8Motion *, const P8MotCmd *);
-extern void func_ovl_4ad8(void *, void *, void *);
-extern void func_ovl_4ce0(void *, int, int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void effect_vibrate_stream_play(void *, int, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 
 static __inline__ void copy_vec4(void *dst, void *src)
@@ -60,9 +60,9 @@ void func_01B021B0(TargetMotion_09492 *s)
     p->rot.v.y = s->initialRotation[1];
     p->param.chr = func_ovl_27e0(s->targets[idx]);
     sub = s->attachments[idx];
-    func_ovl_4ad8(sub, g_buf_ea20, g_data_540);
+    effect_sound_seq_init(sub, g_buf_ea20, g_data_540);
     p->attachment = sub;
-    func_ovl_4ce0(g_buf_ea20, 1, 0);
+    effect_vibrate_stream_play(g_buf_ea20, 1, 0);
     func_ovl_2a30(-1, s->start, 0);
     copy_vec4(s->end, s->pivot);
     s->duration = 0x24;

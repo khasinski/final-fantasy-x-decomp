@@ -15,8 +15,8 @@ void func_01B066A0(void *a0);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
 void *func_01B070D8(u32 a0);
 void effect_apply_damage(void *a0, s32 a1);
-void func_01B095D8(void *a0, s32 a1, s32 a2);
-void func_01B09338(void *a0, s32 a1, void *a2, s32 a3);
+void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
+void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
 void func_01B07970(void *a0);
 void func_01B0ABF8(void *a0, void *a1, void *a2);
 void func_01B0AAF0(void *a0, void *a1, void *a2);
@@ -115,8 +115,8 @@ void func_01B05B60(P8Task *task)
             for (i = 0; i < base->cur_slot->count; i++) {
                 effect_apply_damage(func_01B070D8(base->cur_slot->targets[i]), 0);
             }
-            func_01B095D8(D_01B17B30, 1, 2);
-            func_01B09338(D_01BFC030, 18, sub->end, 256);
+            effect_vibrate_stream_play(D_01B17B30, 1, 2);
+            effect_se_3d_play(D_01BFC030, 18, sub->end, 256);
         }
         w = &sub->impact;
         particle_mgr_start(&D_01B0DBE0, w, 4, 0, 0, 0, 0.4f);

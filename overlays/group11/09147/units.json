@@ -194,9 +194,9 @@
     "discovered_code_bytes": 60,
     "syms": {
       "fn_ovl_0af0": "0x01B00AF0",
-      "fn_ovl_2e78": "0x01B02E78",
-      "fn_ovl_2ed8": "0x01B02ED8",
-      "fn_ovl_2f28": "0x01B02F28"
+      "effect_clear_blur_and_offset": "0x01B02E78",
+      "effect_restore_screen_color": "0x01B02ED8",
+      "effect_set_map_color_mod": "0x01B02F28"
     },
     "cflags": [
       "-O2"
@@ -208,9 +208,9 @@
         "text_end": "0x01B006F4",
         "syms": {
           "fn_ovl_0af0": "0x01B00808",
-          "fn_ovl_2e78": "0x01B03800",
-          "fn_ovl_2ed8": "0x01B03860",
-          "fn_ovl_2f28": "0x01B038B0"
+          "effect_clear_blur_and_offset": "0x01B03800",
+          "effect_restore_screen_color": "0x01B03860",
+          "effect_set_map_color_mod": "0x01B038B0"
         }
       },
       {
@@ -219,9 +219,9 @@
         "text_end": "0x01B006F4",
         "syms": {
           "fn_ovl_0af0": "0x01B00808",
-          "fn_ovl_2e78": "0x01B036C8",
-          "fn_ovl_2ed8": "0x01B03728",
-          "fn_ovl_2f28": "0x01B03778"
+          "effect_clear_blur_and_offset": "0x01B036C8",
+          "effect_restore_screen_color": "0x01B03728",
+          "effect_set_map_color_mod": "0x01B03778"
         }
       },
       {
@@ -230,9 +230,9 @@
         "text_end": "0x01B00394",
         "syms": {
           "fn_ovl_0af0": "0x01B004C0",
-          "fn_ovl_2e78": "0x01B03AD8",
-          "fn_ovl_2ed8": "0x01B03B38",
-          "fn_ovl_2f28": "0x01B03B88"
+          "effect_clear_blur_and_offset": "0x01B03AD8",
+          "effect_restore_screen_color": "0x01B03B38",
+          "effect_set_map_color_mod": "0x01B03B88"
         }
       },
       {
@@ -241,9 +241,9 @@
         "text_end": "0x01B003EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00518",
-          "fn_ovl_2e78": "0x01B02CB0",
-          "fn_ovl_2ed8": "0x01B02D10",
-          "fn_ovl_2f28": "0x01B02D60"
+          "effect_clear_blur_and_offset": "0x01B02CB0",
+          "effect_restore_screen_color": "0x01B02D10",
+          "effect_set_map_color_mod": "0x01B02D60"
         }
       },
       {
@@ -252,9 +252,9 @@
         "text_end": "0x01B0087C",
         "syms": {
           "fn_ovl_0af0": "0x01B00990",
-          "fn_ovl_2e78": "0x01B03330",
-          "fn_ovl_2ed8": "0x01B03390",
-          "fn_ovl_2f28": "0x01B033E0"
+          "effect_clear_blur_and_offset": "0x01B03330",
+          "effect_restore_screen_color": "0x01B03390",
+          "effect_set_map_color_mod": "0x01B033E0"
         }
       },
       {
@@ -263,9 +263,9 @@
         "text_end": "0x01B00394",
         "syms": {
           "fn_ovl_0af0": "0x01B004A8",
-          "fn_ovl_2e78": "0x01B03A18",
-          "fn_ovl_2ed8": "0x01B03A78",
-          "fn_ovl_2f28": "0x01B03AC8"
+          "effect_clear_blur_and_offset": "0x01B03A18",
+          "effect_restore_screen_color": "0x01B03A78",
+          "effect_set_map_color_mod": "0x01B03AC8"
         }
       },
       {
@@ -274,9 +274,9 @@
         "text_end": "0x01B003EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00500",
-          "fn_ovl_2e78": "0x01B02B98",
-          "fn_ovl_2ed8": "0x01B02BF8",
-          "fn_ovl_2f28": "0x01B02C48"
+          "effect_clear_blur_and_offset": "0x01B02B98",
+          "effect_restore_screen_color": "0x01B02BF8",
+          "effect_set_map_color_mod": "0x01B02C48"
         }
       },
       {
@@ -285,9 +285,9 @@
         "text_end": "0x01B0081C",
         "syms": {
           "fn_ovl_0af0": "0x01B00930",
-          "fn_ovl_2e78": "0x01B03200",
-          "fn_ovl_2ed8": "0x01B03260",
-          "fn_ovl_2f28": "0x01B032B0"
+          "effect_clear_blur_and_offset": "0x01B03200",
+          "effect_restore_screen_color": "0x01B03260",
+          "effect_set_map_color_mod": "0x01B032B0"
         }
       },
       {
@@ -296,9 +296,9 @@
         "text_end": "0x01B00814",
         "syms": {
           "fn_ovl_0af0": "0x01B00928",
-          "fn_ovl_2e78": "0x01B03A78",
-          "fn_ovl_2ed8": "0x01B03AD8",
-          "fn_ovl_2f28": "0x01B03B28"
+          "effect_clear_blur_and_offset": "0x01B03A78",
+          "effect_restore_screen_color": "0x01B03AD8",
+          "effect_set_map_color_mod": "0x01B03B28"
         }
       },
       {
@@ -307,9 +307,9 @@
         "text_end": "0x01B007EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00908",
-          "fn_ovl_2e78": "0x01B02E20",
-          "fn_ovl_2ed8": "0x01B02E80",
-          "fn_ovl_2f28": "0x01B02ED0"
+          "effect_clear_blur_and_offset": "0x01B02E20",
+          "effect_restore_screen_color": "0x01B02E80",
+          "effect_set_map_color_mod": "0x01B02ED0"
         }
       },
       {
@@ -318,9 +318,9 @@
         "text_end": "0x01B007AC",
         "syms": {
           "fn_ovl_0af0": "0x01B008C8",
-          "fn_ovl_2e78": "0x01B02CE0",
-          "fn_ovl_2ed8": "0x01B02D40",
-          "fn_ovl_2f28": "0x01B02D90"
+          "effect_clear_blur_and_offset": "0x01B02CE0",
+          "effect_restore_screen_color": "0x01B02D40",
+          "effect_set_map_color_mod": "0x01B02D90"
         }
       },
       {
@@ -329,9 +329,9 @@
         "text_end": "0x01B008CC",
         "syms": {
           "fn_ovl_0af0": "0x01B009E8",
-          "fn_ovl_2e78": "0x01B02FA8",
-          "fn_ovl_2ed8": "0x01B03008",
-          "fn_ovl_2f28": "0x01B03058"
+          "effect_clear_blur_and_offset": "0x01B02FA8",
+          "effect_restore_screen_color": "0x01B03008",
+          "effect_set_map_color_mod": "0x01B03058"
         }
       },
       {
@@ -340,9 +340,9 @@
         "text_end": "0x01B0086C",
         "syms": {
           "fn_ovl_0af0": "0x01B00988",
-          "fn_ovl_2e78": "0x01B02DB0",
-          "fn_ovl_2ed8": "0x01B02E10",
-          "fn_ovl_2f28": "0x01B02E60"
+          "effect_clear_blur_and_offset": "0x01B02DB0",
+          "effect_restore_screen_color": "0x01B02E10",
+          "effect_set_map_color_mod": "0x01B02E60"
         }
       },
       {
@@ -351,9 +351,9 @@
         "text_end": "0x01B00A1C",
         "syms": {
           "fn_ovl_0af0": "0x01B00B38",
-          "fn_ovl_2e78": "0x01B02FD0",
-          "fn_ovl_2ed8": "0x01B03030",
-          "fn_ovl_2f28": "0x01B03080"
+          "effect_clear_blur_and_offset": "0x01B02FD0",
+          "effect_restore_screen_color": "0x01B03030",
+          "effect_set_map_color_mod": "0x01B03080"
         }
       },
       {
@@ -362,9 +362,9 @@
         "text_end": "0x01B009D4",
         "syms": {
           "fn_ovl_0af0": "0x01B00AF0",
-          "fn_ovl_2e78": "0x01B02E78",
-          "fn_ovl_2ed8": "0x01B02ED8",
-          "fn_ovl_2f28": "0x01B02F28"
+          "effect_clear_blur_and_offset": "0x01B02E78",
+          "effect_restore_screen_color": "0x01B02ED8",
+          "effect_set_map_color_mod": "0x01B02F28"
         }
       },
       {
@@ -373,9 +373,9 @@
         "text_end": "0x01B008CC",
         "syms": {
           "fn_ovl_0af0": "0x01B009E8",
-          "fn_ovl_2e78": "0x01B02E08",
-          "fn_ovl_2ed8": "0x01B02E68",
-          "fn_ovl_2f28": "0x01B02EB8"
+          "effect_clear_blur_and_offset": "0x01B02E08",
+          "effect_restore_screen_color": "0x01B02E68",
+          "effect_set_map_color_mod": "0x01B02EB8"
         }
       },
       {
@@ -384,9 +384,9 @@
         "text_end": "0x01B0090C",
         "syms": {
           "fn_ovl_0af0": "0x01B00A28",
-          "fn_ovl_2e78": "0x01B02D78",
-          "fn_ovl_2ed8": "0x01B02DD8",
-          "fn_ovl_2f28": "0x01B02E28"
+          "effect_clear_blur_and_offset": "0x01B02D78",
+          "effect_restore_screen_color": "0x01B02DD8",
+          "effect_set_map_color_mod": "0x01B02E28"
         }
       },
       {
@@ -395,9 +395,9 @@
         "text_end": "0x01B008AC",
         "syms": {
           "fn_ovl_0af0": "0x01B009C8",
-          "fn_ovl_2e78": "0x01B02E28",
-          "fn_ovl_2ed8": "0x01B02E88",
-          "fn_ovl_2f28": "0x01B02ED8"
+          "effect_clear_blur_and_offset": "0x01B02E28",
+          "effect_restore_screen_color": "0x01B02E88",
+          "effect_set_map_color_mod": "0x01B02ED8"
         }
       },
       {
@@ -406,9 +406,9 @@
         "text_end": "0x01B00884",
         "syms": {
           "fn_ovl_0af0": "0x01B009A0",
-          "fn_ovl_2e78": "0x01B02E00",
-          "fn_ovl_2ed8": "0x01B02E60",
-          "fn_ovl_2f28": "0x01B02EB0"
+          "effect_clear_blur_and_offset": "0x01B02E00",
+          "effect_restore_screen_color": "0x01B02E60",
+          "effect_set_map_color_mod": "0x01B02EB0"
         }
       },
       {
@@ -417,9 +417,9 @@
         "text_end": "0x01B00834",
         "syms": {
           "fn_ovl_0af0": "0x01B00950",
-          "fn_ovl_2e78": "0x01B02DC8",
-          "fn_ovl_2ed8": "0x01B02E28",
-          "fn_ovl_2f28": "0x01B02E78"
+          "effect_clear_blur_and_offset": "0x01B02DC8",
+          "effect_restore_screen_color": "0x01B02E28",
+          "effect_set_map_color_mod": "0x01B02E78"
         }
       },
       {
@@ -428,9 +428,9 @@
         "text_end": "0x01B006CC",
         "syms": {
           "fn_ovl_0af0": "0x01B007E8",
-          "fn_ovl_2e78": "0x01B02BE8",
-          "fn_ovl_2ed8": "0x01B02C48",
-          "fn_ovl_2f28": "0x01B02C98"
+          "effect_clear_blur_and_offset": "0x01B02BE8",
+          "effect_restore_screen_color": "0x01B02C48",
+          "effect_set_map_color_mod": "0x01B02C98"
         }
       },
       {
@@ -439,9 +439,9 @@
         "text_end": "0x01B00744",
         "syms": {
           "fn_ovl_0af0": "0x01B00860",
-          "fn_ovl_2e78": "0x01B02C58",
-          "fn_ovl_2ed8": "0x01B02CB8",
-          "fn_ovl_2f28": "0x01B02D08"
+          "effect_clear_blur_and_offset": "0x01B02C58",
+          "effect_restore_screen_color": "0x01B02CB8",
+          "effect_set_map_color_mod": "0x01B02D08"
         }
       },
       {
@@ -450,9 +450,9 @@
         "text_end": "0x01B008AC",
         "syms": {
           "fn_ovl_0af0": "0x01B009C0",
-          "fn_ovl_2e78": "0x01B02FB0",
-          "fn_ovl_2ed8": "0x01B03010",
-          "fn_ovl_2f28": "0x01B03060"
+          "effect_clear_blur_and_offset": "0x01B02FB0",
+          "effect_restore_screen_color": "0x01B03010",
+          "effect_set_map_color_mod": "0x01B03060"
         }
       },
       {
@@ -461,9 +461,9 @@
         "text_end": "0x01B01194",
         "syms": {
           "fn_ovl_0af0": "0x01B03C90",
-          "fn_ovl_2e78": "0x01B072E0",
-          "fn_ovl_2ed8": "0x01B07340",
-          "fn_ovl_2f28": "0x01B07390"
+          "effect_clear_blur_and_offset": "0x01B072E0",
+          "effect_restore_screen_color": "0x01B07340",
+          "effect_set_map_color_mod": "0x01B07390"
         }
       },
       {
@@ -472,9 +472,9 @@
         "text_end": "0x01B0089C",
         "syms": {
           "fn_ovl_0af0": "0x01B009B8",
-          "fn_ovl_2e78": "0x01B03058",
-          "fn_ovl_2ed8": "0x01B030B8",
-          "fn_ovl_2f28": "0x01B03108"
+          "effect_clear_blur_and_offset": "0x01B03058",
+          "effect_restore_screen_color": "0x01B030B8",
+          "effect_set_map_color_mod": "0x01B03108"
         }
       },
       {
@@ -483,9 +483,9 @@
         "text_end": "0x01B01254",
         "syms": {
           "fn_ovl_0af0": "0x01B01368",
-          "fn_ovl_2e78": "0x01B06AA8",
-          "fn_ovl_2ed8": "0x01B06B08",
-          "fn_ovl_2f28": "0x01B06B58"
+          "effect_clear_blur_and_offset": "0x01B06AA8",
+          "effect_restore_screen_color": "0x01B06B08",
+          "effect_set_map_color_mod": "0x01B06B58"
         }
       },
       {
@@ -494,9 +494,9 @@
         "text_end": "0x01B007BC",
         "syms": {
           "fn_ovl_0af0": "0x01B008D0",
-          "fn_ovl_2e78": "0x01B02C28",
-          "fn_ovl_2ed8": "0x01B02C88",
-          "fn_ovl_2f28": "0x01B02CD8"
+          "effect_clear_blur_and_offset": "0x01B02C28",
+          "effect_restore_screen_color": "0x01B02C88",
+          "effect_set_map_color_mod": "0x01B02CD8"
         }
       },
       {
@@ -505,9 +505,9 @@
         "text_end": "0x01B014EC",
         "syms": {
           "fn_ovl_0af0": "0x01B01600",
-          "fn_ovl_2e78": "0x01B05918",
-          "fn_ovl_2ed8": "0x01B05978",
-          "fn_ovl_2f28": "0x01B059C8"
+          "effect_clear_blur_and_offset": "0x01B05918",
+          "effect_restore_screen_color": "0x01B05978",
+          "effect_set_map_color_mod": "0x01B059C8"
         }
       },
       {
@@ -516,9 +516,9 @@
         "text_end": "0x01B008C4",
         "syms": {
           "fn_ovl_0af0": "0x01B009D8",
-          "fn_ovl_2e78": "0x01B033A8",
-          "fn_ovl_2ed8": "0x01B03408",
-          "fn_ovl_2f28": "0x01B03458"
+          "effect_clear_blur_and_offset": "0x01B033A8",
+          "effect_restore_screen_color": "0x01B03408",
+          "effect_set_map_color_mod": "0x01B03458"
         }
       },
       {
@@ -527,9 +527,9 @@
         "text_end": "0x01B00834",
         "syms": {
           "fn_ovl_0af0": "0x01B00948",
-          "fn_ovl_2e78": "0x01B02FA0",
-          "fn_ovl_2ed8": "0x01B03000",
-          "fn_ovl_2f28": "0x01B03050"
+          "effect_clear_blur_and_offset": "0x01B02FA0",
+          "effect_restore_screen_color": "0x01B03000",
+          "effect_set_map_color_mod": "0x01B03050"
         }
       },
       {
@@ -538,9 +538,9 @@
         "text_end": "0x01B00834",
         "syms": {
           "fn_ovl_0af0": "0x01B00948",
-          "fn_ovl_2e78": "0x01B03260",
-          "fn_ovl_2ed8": "0x01B032C0",
-          "fn_ovl_2f28": "0x01B03310"
+          "effect_clear_blur_and_offset": "0x01B03260",
+          "effect_restore_screen_color": "0x01B032C0",
+          "effect_set_map_color_mod": "0x01B03310"
         }
       },
       {
@@ -549,9 +549,9 @@
         "text_end": "0x01B009BC",
         "syms": {
           "fn_ovl_0af0": "0x01B00AD0",
-          "fn_ovl_2e78": "0x01B02F00",
-          "fn_ovl_2ed8": "0x01B02F60",
-          "fn_ovl_2f28": "0x01B02FB0"
+          "effect_clear_blur_and_offset": "0x01B02F00",
+          "effect_restore_screen_color": "0x01B02F60",
+          "effect_set_map_color_mod": "0x01B02FB0"
         }
       },
       {
@@ -560,9 +560,9 @@
         "text_end": "0x01B0083C",
         "syms": {
           "fn_ovl_0af0": "0x01B00950",
-          "fn_ovl_2e78": "0x01B02DC8",
-          "fn_ovl_2ed8": "0x01B02E28",
-          "fn_ovl_2f28": "0x01B02E78"
+          "effect_clear_blur_and_offset": "0x01B02DC8",
+          "effect_restore_screen_color": "0x01B02E28",
+          "effect_set_map_color_mod": "0x01B02E78"
         }
       },
       {
@@ -571,9 +571,9 @@
         "text_end": "0x01B00774",
         "syms": {
           "fn_ovl_0af0": "0x01B00888",
-          "fn_ovl_2e78": "0x01B02FE0",
-          "fn_ovl_2ed8": "0x01B03040",
-          "fn_ovl_2f28": "0x01B03090"
+          "effect_clear_blur_and_offset": "0x01B02FE0",
+          "effect_restore_screen_color": "0x01B03040",
+          "effect_set_map_color_mod": "0x01B03090"
         }
       },
       {
@@ -582,9 +582,9 @@
         "text_end": "0x01B0087C",
         "syms": {
           "fn_ovl_0af0": "0x01B00990",
-          "fn_ovl_2e78": "0x01B02D20",
-          "fn_ovl_2ed8": "0x01B02D80",
-          "fn_ovl_2f28": "0x01B02DD0"
+          "effect_clear_blur_and_offset": "0x01B02D20",
+          "effect_restore_screen_color": "0x01B02D80",
+          "effect_set_map_color_mod": "0x01B02DD0"
         }
       },
       {
@@ -593,9 +593,9 @@
         "text_end": "0x01B0074C",
         "syms": {
           "fn_ovl_0af0": "0x01B00860",
-          "fn_ovl_2e78": "0x01B02C78",
-          "fn_ovl_2ed8": "0x01B02CD8",
-          "fn_ovl_2f28": "0x01B02D28"
+          "effect_clear_blur_and_offset": "0x01B02C78",
+          "effect_restore_screen_color": "0x01B02CD8",
+          "effect_set_map_color_mod": "0x01B02D28"
         }
       },
       {
@@ -604,9 +604,9 @@
         "text_end": "0x01B00674",
         "syms": {
           "fn_ovl_0af0": "0x01B00788",
-          "fn_ovl_2e78": "0x01B02A80",
-          "fn_ovl_2ed8": "0x01B02AE0",
-          "fn_ovl_2f28": "0x01B02B30"
+          "effect_clear_blur_and_offset": "0x01B02A80",
+          "effect_restore_screen_color": "0x01B02AE0",
+          "effect_set_map_color_mod": "0x01B02B30"
         }
       },
       {
@@ -615,9 +615,9 @@
         "text_end": "0x01B007C4",
         "syms": {
           "fn_ovl_0af0": "0x01B008D8",
-          "fn_ovl_2e78": "0x01B02DA0",
-          "fn_ovl_2ed8": "0x01B02E00",
-          "fn_ovl_2f28": "0x01B02E50"
+          "effect_clear_blur_and_offset": "0x01B02DA0",
+          "effect_restore_screen_color": "0x01B02E00",
+          "effect_set_map_color_mod": "0x01B02E50"
         }
       },
       {
@@ -626,9 +626,9 @@
         "text_end": "0x01B006E4",
         "syms": {
           "fn_ovl_0af0": "0x01B007F8",
-          "fn_ovl_2e78": "0x01B02D60",
-          "fn_ovl_2ed8": "0x01B02DC0",
-          "fn_ovl_2f28": "0x01B02E10"
+          "effect_clear_blur_and_offset": "0x01B02D60",
+          "effect_restore_screen_color": "0x01B02DC0",
+          "effect_set_map_color_mod": "0x01B02E10"
         }
       },
       {
@@ -637,9 +637,9 @@
         "text_end": "0x01B008DC",
         "syms": {
           "fn_ovl_0af0": "0x01B00A08",
-          "fn_ovl_2e78": "0x01B03478",
-          "fn_ovl_2ed8": "0x01B034D8",
-          "fn_ovl_2f28": "0x01B03528"
+          "effect_clear_blur_and_offset": "0x01B03478",
+          "effect_restore_screen_color": "0x01B034D8",
+          "effect_set_map_color_mod": "0x01B03528"
         }
       },
       {
@@ -648,9 +648,9 @@
         "text_end": "0x01B007EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00900",
-          "fn_ovl_2e78": "0x01B02F00",
-          "fn_ovl_2ed8": "0x01B02F60",
-          "fn_ovl_2f28": "0x01B02FB0"
+          "effect_clear_blur_and_offset": "0x01B02F00",
+          "effect_restore_screen_color": "0x01B02F60",
+          "effect_set_map_color_mod": "0x01B02FB0"
         }
       },
       {
@@ -659,9 +659,9 @@
         "text_end": "0x01B00824",
         "syms": {
           "fn_ovl_0af0": "0x01B00938",
-          "fn_ovl_2e78": "0x01B03010",
-          "fn_ovl_2ed8": "0x01B03070",
-          "fn_ovl_2f28": "0x01B030C0"
+          "effect_clear_blur_and_offset": "0x01B03010",
+          "effect_restore_screen_color": "0x01B03070",
+          "effect_set_map_color_mod": "0x01B030C0"
         }
       },
       {
@@ -670,9 +670,9 @@
         "text_end": "0x01B00904",
         "syms": {
           "fn_ovl_0af0": "0x01B00A18",
-          "fn_ovl_2e78": "0x01B03440",
-          "fn_ovl_2ed8": "0x01B034A0",
-          "fn_ovl_2f28": "0x01B034F0"
+          "effect_clear_blur_and_offset": "0x01B03440",
+          "effect_restore_screen_color": "0x01B034A0",
+          "effect_set_map_color_mod": "0x01B034F0"
         }
       },
       {
@@ -681,9 +681,9 @@
         "text_end": "0x01B00B24",
         "syms": {
           "fn_ovl_0af0": "0x01B00C38",
-          "fn_ovl_2e78": "0x01B02FF0",
-          "fn_ovl_2ed8": "0x01B03050",
-          "fn_ovl_2f28": "0x01B030A0"
+          "effect_clear_blur_and_offset": "0x01B02FF0",
+          "effect_restore_screen_color": "0x01B03050",
+          "effect_set_map_color_mod": "0x01B030A0"
         }
       },
       {
@@ -692,9 +692,9 @@
         "text_end": "0x01B00754",
         "syms": {
           "fn_ovl_0af0": "0x01B00868",
-          "fn_ovl_2e78": "0x01B02D28",
-          "fn_ovl_2ed8": "0x01B02D88",
-          "fn_ovl_2f28": "0x01B02DD8"
+          "effect_clear_blur_and_offset": "0x01B02D28",
+          "effect_restore_screen_color": "0x01B02D88",
+          "effect_set_map_color_mod": "0x01B02DD8"
         }
       },
       {
@@ -703,9 +703,9 @@
         "text_end": "0x01B00914",
         "syms": {
           "fn_ovl_0af0": "0x01B00A28",
-          "fn_ovl_2e78": "0x01B031A8",
-          "fn_ovl_2ed8": "0x01B03208",
-          "fn_ovl_2f28": "0x01B03258"
+          "effect_clear_blur_and_offset": "0x01B031A8",
+          "effect_restore_screen_color": "0x01B03208",
+          "effect_set_map_color_mod": "0x01B03258"
         }
       },
       {
@@ -714,9 +714,9 @@
         "text_end": "0x01B00794",
         "syms": {
           "fn_ovl_0af0": "0x01B008A8",
-          "fn_ovl_2e78": "0x01B02DD0",
-          "fn_ovl_2ed8": "0x01B02E30",
-          "fn_ovl_2f28": "0x01B02E80"
+          "effect_clear_blur_and_offset": "0x01B02DD0",
+          "effect_restore_screen_color": "0x01B02E30",
+          "effect_set_map_color_mod": "0x01B02E80"
         }
       },
       {
@@ -725,9 +725,9 @@
         "text_end": "0x01B006BC",
         "syms": {
           "fn_ovl_0af0": "0x01B007D0",
-          "fn_ovl_2e78": "0x01B02B88",
-          "fn_ovl_2ed8": "0x01B02BE8",
-          "fn_ovl_2f28": "0x01B02C38"
+          "effect_clear_blur_and_offset": "0x01B02B88",
+          "effect_restore_screen_color": "0x01B02BE8",
+          "effect_set_map_color_mod": "0x01B02C38"
         }
       },
       {
@@ -736,9 +736,9 @@
         "text_end": "0x01B00A1C",
         "syms": {
           "fn_ovl_0af0": "0x01B00B30",
-          "fn_ovl_2e78": "0x01B04540",
-          "fn_ovl_2ed8": "0x01B045A0",
-          "fn_ovl_2f28": "0x01B045F0"
+          "effect_clear_blur_and_offset": "0x01B04540",
+          "effect_restore_screen_color": "0x01B045A0",
+          "effect_set_map_color_mod": "0x01B045F0"
         }
       },
       {
@@ -747,9 +747,9 @@
         "text_end": "0x01B007C4",
         "syms": {
           "fn_ovl_0af0": "0x01B008D8",
-          "fn_ovl_2e78": "0x01B03558",
-          "fn_ovl_2ed8": "0x01B035B8",
-          "fn_ovl_2f28": "0x01B03608"
+          "effect_clear_blur_and_offset": "0x01B03558",
+          "effect_restore_screen_color": "0x01B035B8",
+          "effect_set_map_color_mod": "0x01B03608"
         }
       },
       {
@@ -758,9 +758,9 @@
         "text_end": "0x01B00804",
         "syms": {
           "fn_ovl_0af0": "0x01B00918",
-          "fn_ovl_2e78": "0x01B03740",
-          "fn_ovl_2ed8": "0x01B037A0",
-          "fn_ovl_2f28": "0x01B037F0"
+          "effect_clear_blur_and_offset": "0x01B03740",
+          "effect_restore_screen_color": "0x01B037A0",
+          "effect_set_map_color_mod": "0x01B037F0"
         }
       },
       {
@@ -769,9 +769,9 @@
         "text_end": "0x01B00834",
         "syms": {
           "fn_ovl_0af0": "0x01B00948",
-          "fn_ovl_2e78": "0x01B02C98",
-          "fn_ovl_2ed8": "0x01B02CF8",
-          "fn_ovl_2f28": "0x01B02D48"
+          "effect_clear_blur_and_offset": "0x01B02C98",
+          "effect_restore_screen_color": "0x01B02CF8",
+          "effect_set_map_color_mod": "0x01B02D48"
         }
       },
       {
@@ -780,9 +780,9 @@
         "text_end": "0x01B00A2C",
         "syms": {
           "fn_ovl_0af0": "0x01B00B40",
-          "fn_ovl_2e78": "0x01B032C8",
-          "fn_ovl_2ed8": "0x01B03328",
-          "fn_ovl_2f28": "0x01B03378"
+          "effect_clear_blur_and_offset": "0x01B032C8",
+          "effect_restore_screen_color": "0x01B03328",
+          "effect_set_map_color_mod": "0x01B03378"
         }
       },
       {
@@ -791,9 +791,9 @@
         "text_end": "0x01B008C4",
         "syms": {
           "fn_ovl_0af0": "0x01B009D8",
-          "fn_ovl_2e78": "0x01B030D0",
-          "fn_ovl_2ed8": "0x01B03130",
-          "fn_ovl_2f28": "0x01B03180"
+          "effect_clear_blur_and_offset": "0x01B030D0",
+          "effect_restore_screen_color": "0x01B03130",
+          "effect_set_map_color_mod": "0x01B03180"
         }
       },
       {
@@ -802,9 +802,9 @@
         "text_end": "0x01B00804",
         "syms": {
           "fn_ovl_0af0": "0x01B00918",
-          "fn_ovl_2e78": "0x01B040F8",
-          "fn_ovl_2ed8": "0x01B04158",
-          "fn_ovl_2f28": "0x01B041A8"
+          "effect_clear_blur_and_offset": "0x01B040F8",
+          "effect_restore_screen_color": "0x01B04158",
+          "effect_set_map_color_mod": "0x01B041A8"
         }
       },
       {
@@ -813,9 +813,9 @@
         "text_end": "0x01B00AA4",
         "syms": {
           "fn_ovl_0af0": "0x01B00BB8",
-          "fn_ovl_2e78": "0x01B044F0",
-          "fn_ovl_2ed8": "0x01B04550",
-          "fn_ovl_2f28": "0x01B045A0"
+          "effect_clear_blur_and_offset": "0x01B044F0",
+          "effect_restore_screen_color": "0x01B04550",
+          "effect_set_map_color_mod": "0x01B045A0"
         }
       },
       {
@@ -824,9 +824,9 @@
         "text_end": "0x01B0066C",
         "syms": {
           "fn_ovl_0af0": "0x01B00780",
-          "fn_ovl_2e78": "0x01B03890",
-          "fn_ovl_2ed8": "0x01B038F0",
-          "fn_ovl_2f28": "0x01B03940"
+          "effect_clear_blur_and_offset": "0x01B03890",
+          "effect_restore_screen_color": "0x01B038F0",
+          "effect_set_map_color_mod": "0x01B03940"
         }
       },
       {
@@ -835,9 +835,9 @@
         "text_end": "0x01B00C9C",
         "syms": {
           "fn_ovl_0af0": "0x01B00DB0",
-          "fn_ovl_2e78": "0x01B03958",
-          "fn_ovl_2ed8": "0x01B039B8",
-          "fn_ovl_2f28": "0x01B03A08"
+          "effect_clear_blur_and_offset": "0x01B03958",
+          "effect_restore_screen_color": "0x01B039B8",
+          "effect_set_map_color_mod": "0x01B03A08"
         }
       },
       {
@@ -846,9 +846,9 @@
         "text_end": "0x01B00824",
         "syms": {
           "fn_ovl_0af0": "0x01B00938",
-          "fn_ovl_2e78": "0x01B03A90",
-          "fn_ovl_2ed8": "0x01B03AF0",
-          "fn_ovl_2f28": "0x01B03B40"
+          "effect_clear_blur_and_offset": "0x01B03A90",
+          "effect_restore_screen_color": "0x01B03AF0",
+          "effect_set_map_color_mod": "0x01B03B40"
         }
       },
       {
@@ -857,9 +857,9 @@
         "text_end": "0x01B00974",
         "syms": {
           "fn_ovl_0af0": "0x01B00A88",
-          "fn_ovl_2e78": "0x01B02F38",
-          "fn_ovl_2ed8": "0x01B02F98",
-          "fn_ovl_2f28": "0x01B02FE8"
+          "effect_clear_blur_and_offset": "0x01B02F38",
+          "effect_restore_screen_color": "0x01B02F98",
+          "effect_set_map_color_mod": "0x01B02FE8"
         }
       },
       {
@@ -868,9 +868,9 @@
         "text_end": "0x01B00A14",
         "syms": {
           "fn_ovl_0af0": "0x01B00B28",
-          "fn_ovl_2e78": "0x01B03630",
-          "fn_ovl_2ed8": "0x01B03690",
-          "fn_ovl_2f28": "0x01B036E0"
+          "effect_clear_blur_and_offset": "0x01B03630",
+          "effect_restore_screen_color": "0x01B03690",
+          "effect_set_map_color_mod": "0x01B036E0"
         }
       },
       {
@@ -879,9 +879,9 @@
         "text_end": "0x01B007F4",
         "syms": {
           "fn_ovl_0af0": "0x01B00908",
-          "fn_ovl_2e78": "0x01B03780",
-          "fn_ovl_2ed8": "0x01B037E0",
-          "fn_ovl_2f28": "0x01B03830"
+          "effect_clear_blur_and_offset": "0x01B03780",
+          "effect_restore_screen_color": "0x01B037E0",
+          "effect_set_map_color_mod": "0x01B03830"
         }
       },
       {
@@ -890,9 +890,9 @@
         "text_end": "0x01B00764",
         "syms": {
           "fn_ovl_0af0": "0x01B00878",
-          "fn_ovl_2e78": "0x01B034F0",
-          "fn_ovl_2ed8": "0x01B03550",
-          "fn_ovl_2f28": "0x01B035A0"
+          "effect_clear_blur_and_offset": "0x01B034F0",
+          "effect_restore_screen_color": "0x01B03550",
+          "effect_set_map_color_mod": "0x01B035A0"
         }
       },
       {
@@ -901,9 +901,9 @@
         "text_end": "0x01B00834",
         "syms": {
           "fn_ovl_0af0": "0x01B00948",
-          "fn_ovl_2e78": "0x01B033E8",
-          "fn_ovl_2ed8": "0x01B03448",
-          "fn_ovl_2f28": "0x01B03498"
+          "effect_clear_blur_and_offset": "0x01B033E8",
+          "effect_restore_screen_color": "0x01B03448",
+          "effect_set_map_color_mod": "0x01B03498"
         }
       },
       {
@@ -912,9 +912,9 @@
         "text_end": "0x01B007B4",
         "syms": {
           "fn_ovl_0af0": "0x01B008C8",
-          "fn_ovl_2e78": "0x01B03368",
-          "fn_ovl_2ed8": "0x01B033C8",
-          "fn_ovl_2f28": "0x01B03418"
+          "effect_clear_blur_and_offset": "0x01B03368",
+          "effect_restore_screen_color": "0x01B033C8",
+          "effect_set_map_color_mod": "0x01B03418"
         }
       },
       {
@@ -923,9 +923,9 @@
         "text_end": "0x01B007E4",
         "syms": {
           "fn_ovl_0af0": "0x01B008F8",
-          "fn_ovl_2e78": "0x01B03398",
-          "fn_ovl_2ed8": "0x01B033F8",
-          "fn_ovl_2f28": "0x01B03448"
+          "effect_clear_blur_and_offset": "0x01B03398",
+          "effect_restore_screen_color": "0x01B033F8",
+          "effect_set_map_color_mod": "0x01B03448"
         }
       },
       {
@@ -934,9 +934,9 @@
         "text_end": "0x01B00744",
         "syms": {
           "fn_ovl_0af0": "0x01B00858",
-          "fn_ovl_2e78": "0x01B02D40",
-          "fn_ovl_2ed8": "0x01B02DA0",
-          "fn_ovl_2f28": "0x01B02DF0"
+          "effect_clear_blur_and_offset": "0x01B02D40",
+          "effect_restore_screen_color": "0x01B02DA0",
+          "effect_set_map_color_mod": "0x01B02DF0"
         }
       },
       {
@@ -945,9 +945,9 @@
         "text_end": "0x01B00854",
         "syms": {
           "fn_ovl_0af0": "0x01B00968",
-          "fn_ovl_2e78": "0x01B03320",
-          "fn_ovl_2ed8": "0x01B03380",
-          "fn_ovl_2f28": "0x01B033D0"
+          "effect_clear_blur_and_offset": "0x01B03320",
+          "effect_restore_screen_color": "0x01B03380",
+          "effect_set_map_color_mod": "0x01B033D0"
         }
       },
       {
@@ -956,9 +956,9 @@
         "text_end": "0x01B0084C",
         "syms": {
           "fn_ovl_0af0": "0x01B00960",
-          "fn_ovl_2e78": "0x01B02EE0",
-          "fn_ovl_2ed8": "0x01B02F40",
-          "fn_ovl_2f28": "0x01B02F90"
+          "effect_clear_blur_and_offset": "0x01B02EE0",
+          "effect_restore_screen_color": "0x01B02F40",
+          "effect_set_map_color_mod": "0x01B02F90"
         }
       },
       {
@@ -967,9 +967,9 @@
         "text_end": "0x01B00BA4",
         "syms": {
           "fn_ovl_0af0": "0x01B00CB8",
-          "fn_ovl_2e78": "0x01B033F0",
-          "fn_ovl_2ed8": "0x01B03450",
-          "fn_ovl_2f28": "0x01B034A0"
+          "effect_clear_blur_and_offset": "0x01B033F0",
+          "effect_restore_screen_color": "0x01B03450",
+          "effect_set_map_color_mod": "0x01B034A0"
         }
       },
       {
@@ -978,9 +978,9 @@
         "text_end": "0x01B01C64",
         "syms": {
           "fn_ovl_0af0": "0x01B01D78",
-          "fn_ovl_2e78": "0x01B05710",
-          "fn_ovl_2ed8": "0x01B05770",
-          "fn_ovl_2f28": "0x01B057C0"
+          "effect_clear_blur_and_offset": "0x01B05710",
+          "effect_restore_screen_color": "0x01B05770",
+          "effect_set_map_color_mod": "0x01B057C0"
         }
       },
       {
@@ -989,9 +989,9 @@
         "text_end": "0x01B00A14",
         "syms": {
           "fn_ovl_0af0": "0x01B00B28",
-          "fn_ovl_2e78": "0x01B03470",
-          "fn_ovl_2ed8": "0x01B034D0",
-          "fn_ovl_2f28": "0x01B03520"
+          "effect_clear_blur_and_offset": "0x01B03470",
+          "effect_restore_screen_color": "0x01B034D0",
+          "effect_set_map_color_mod": "0x01B03520"
         }
       },
       {
@@ -1000,9 +1000,9 @@
         "text_end": "0x01B015E4",
         "syms": {
           "fn_ovl_0af0": "0x01B016F8",
-          "fn_ovl_2e78": "0x01B07F78",
-          "fn_ovl_2ed8": "0x01B07FD8",
-          "fn_ovl_2f28": "0x01B08028"
+          "effect_clear_blur_and_offset": "0x01B07F78",
+          "effect_restore_screen_color": "0x01B07FD8",
+          "effect_set_map_color_mod": "0x01B08028"
         }
       },
       {
@@ -1011,9 +1011,9 @@
         "text_end": "0x01B007E4",
         "syms": {
           "fn_ovl_0af0": "0x01B008F8",
-          "fn_ovl_2e78": "0x01B02C50",
-          "fn_ovl_2ed8": "0x01B02CB0",
-          "fn_ovl_2f28": "0x01B02D00"
+          "effect_clear_blur_and_offset": "0x01B02C50",
+          "effect_restore_screen_color": "0x01B02CB0",
+          "effect_set_map_color_mod": "0x01B02D00"
         }
       },
       {
@@ -1022,9 +1022,9 @@
         "text_end": "0x01B0080C",
         "syms": {
           "fn_ovl_0af0": "0x01B00920",
-          "fn_ovl_2e78": "0x01B02DC8",
-          "fn_ovl_2ed8": "0x01B02E28",
-          "fn_ovl_2f28": "0x01B02E78"
+          "effect_clear_blur_and_offset": "0x01B02DC8",
+          "effect_restore_screen_color": "0x01B02E28",
+          "effect_set_map_color_mod": "0x01B02E78"
         }
       },
       {
@@ -1033,9 +1033,9 @@
         "text_end": "0x01B009D4",
         "syms": {
           "fn_ovl_0af0": "0x01B00AE8",
-          "fn_ovl_2e78": "0x01B02F60",
-          "fn_ovl_2ed8": "0x01B02FC0",
-          "fn_ovl_2f28": "0x01B03010"
+          "effect_clear_blur_and_offset": "0x01B02F60",
+          "effect_restore_screen_color": "0x01B02FC0",
+          "effect_set_map_color_mod": "0x01B03010"
         }
       },
       {
@@ -1044,9 +1044,9 @@
         "text_end": "0x01B00B74",
         "syms": {
           "fn_ovl_0af0": "0x01B00C88",
-          "fn_ovl_2e78": "0x01B03728",
-          "fn_ovl_2ed8": "0x01B03788",
-          "fn_ovl_2f28": "0x01B037D8"
+          "effect_clear_blur_and_offset": "0x01B03728",
+          "effect_restore_screen_color": "0x01B03788",
+          "effect_set_map_color_mod": "0x01B037D8"
         }
       },
       {
@@ -1055,9 +1055,9 @@
         "text_end": "0x01B00854",
         "syms": {
           "fn_ovl_0af0": "0x01B00968",
-          "fn_ovl_2e78": "0x01B02D10",
-          "fn_ovl_2ed8": "0x01B02D70",
-          "fn_ovl_2f28": "0x01B02DC0"
+          "effect_clear_blur_and_offset": "0x01B02D10",
+          "effect_restore_screen_color": "0x01B02D70",
+          "effect_set_map_color_mod": "0x01B02DC0"
         }
       },
       {
@@ -1066,9 +1066,9 @@
         "text_end": "0x01B00A44",
         "syms": {
           "fn_ovl_0af0": "0x01B00B58",
-          "fn_ovl_2e78": "0x01B03198",
-          "fn_ovl_2ed8": "0x01B031F8",
-          "fn_ovl_2f28": "0x01B03248"
+          "effect_clear_blur_and_offset": "0x01B03198",
+          "effect_restore_screen_color": "0x01B031F8",
+          "effect_set_map_color_mod": "0x01B03248"
         }
       },
       {
@@ -1077,9 +1077,9 @@
         "text_end": "0x01B00824",
         "syms": {
           "fn_ovl_0af0": "0x01B00938",
-          "fn_ovl_2e78": "0x01B03630",
-          "fn_ovl_2ed8": "0x01B03690",
-          "fn_ovl_2f28": "0x01B036E0"
+          "effect_clear_blur_and_offset": "0x01B03630",
+          "effect_restore_screen_color": "0x01B03690",
+          "effect_set_map_color_mod": "0x01B036E0"
         }
       },
       {
@@ -1088,9 +1088,9 @@
         "text_end": "0x01B00B34",
         "syms": {
           "fn_ovl_0af0": "0x01B00C48",
-          "fn_ovl_2e78": "0x01B05038",
-          "fn_ovl_2ed8": "0x01B05098",
-          "fn_ovl_2f28": "0x01B050E8"
+          "effect_clear_blur_and_offset": "0x01B05038",
+          "effect_restore_screen_color": "0x01B05098",
+          "effect_set_map_color_mod": "0x01B050E8"
         }
       },
       {
@@ -1099,9 +1099,9 @@
         "text_end": "0x01B00ADC",
         "syms": {
           "fn_ovl_0af0": "0x01B00C08",
-          "fn_ovl_2e78": "0x01B03A20",
-          "fn_ovl_2ed8": "0x01B03A80",
-          "fn_ovl_2f28": "0x01B03AD0"
+          "effect_clear_blur_and_offset": "0x01B03A20",
+          "effect_restore_screen_color": "0x01B03A80",
+          "effect_set_map_color_mod": "0x01B03AD0"
         }
       },
       {
@@ -1110,9 +1110,9 @@
         "text_end": "0x01B00B6C",
         "syms": {
           "fn_ovl_0af0": "0x01B00C80",
-          "fn_ovl_2e78": "0x01B043F8",
-          "fn_ovl_2ed8": "0x01B04458",
-          "fn_ovl_2f28": "0x01B044A8"
+          "effect_clear_blur_and_offset": "0x01B043F8",
+          "effect_restore_screen_color": "0x01B04458",
+          "effect_set_map_color_mod": "0x01B044A8"
         }
       },
       {
@@ -1121,9 +1121,9 @@
         "text_end": "0x01B00A34",
         "syms": {
           "fn_ovl_0af0": "0x01B00B48",
-          "fn_ovl_2e78": "0x01B038E8",
-          "fn_ovl_2ed8": "0x01B03948",
-          "fn_ovl_2f28": "0x01B03998"
+          "effect_clear_blur_and_offset": "0x01B038E8",
+          "effect_restore_screen_color": "0x01B03948",
+          "effect_set_map_color_mod": "0x01B03998"
         }
       },
       {
@@ -1132,9 +1132,9 @@
         "text_end": "0x01B00B94",
         "syms": {
           "fn_ovl_0af0": "0x01B00CA8",
-          "fn_ovl_2e78": "0x01B05450",
-          "fn_ovl_2ed8": "0x01B054B0",
-          "fn_ovl_2f28": "0x01B05500"
+          "effect_clear_blur_and_offset": "0x01B05450",
+          "effect_restore_screen_color": "0x01B054B0",
+          "effect_set_map_color_mod": "0x01B05500"
         }
       },
       {
@@ -1143,9 +1143,9 @@
         "text_end": "0x01B00954",
         "syms": {
           "fn_ovl_0af0": "0x01B00A68",
-          "fn_ovl_2e78": "0x01B03328",
-          "fn_ovl_2ed8": "0x01B03388",
-          "fn_ovl_2f28": "0x01B033D8"
+          "effect_clear_blur_and_offset": "0x01B03328",
+          "effect_restore_screen_color": "0x01B03388",
+          "effect_set_map_color_mod": "0x01B033D8"
         }
       },
       {
@@ -1154,9 +1154,9 @@
         "text_end": "0x01B009C4",
         "syms": {
           "fn_ovl_0af0": "0x01B00AD8",
-          "fn_ovl_2e78": "0x01B03368",
-          "fn_ovl_2ed8": "0x01B033C8",
-          "fn_ovl_2f28": "0x01B03418"
+          "effect_clear_blur_and_offset": "0x01B03368",
+          "effect_restore_screen_color": "0x01B033C8",
+          "effect_set_map_color_mod": "0x01B03418"
         }
       },
       {
@@ -1165,9 +1165,9 @@
         "text_end": "0x01B0075C",
         "syms": {
           "fn_ovl_0af0": "0x01B00870",
-          "fn_ovl_2e78": "0x01B02BA0",
-          "fn_ovl_2ed8": "0x01B02C00",
-          "fn_ovl_2f28": "0x01B02C50"
+          "effect_clear_blur_and_offset": "0x01B02BA0",
+          "effect_restore_screen_color": "0x01B02C00",
+          "effect_set_map_color_mod": "0x01B02C50"
         }
       },
       {
@@ -1176,9 +1176,9 @@
         "text_end": "0x01B00814",
         "syms": {
           "fn_ovl_0af0": "0x01B00928",
-          "fn_ovl_2e78": "0x01B03298",
-          "fn_ovl_2ed8": "0x01B032F8",
-          "fn_ovl_2f28": "0x01B03348"
+          "effect_clear_blur_and_offset": "0x01B03298",
+          "effect_restore_screen_color": "0x01B032F8",
+          "effect_set_map_color_mod": "0x01B03348"
         }
       },
       {
@@ -1187,9 +1187,9 @@
         "text_end": "0x01B00914",
         "syms": {
           "fn_ovl_0af0": "0x01B00A28",
-          "fn_ovl_2e78": "0x01B03548",
-          "fn_ovl_2ed8": "0x01B035A8",
-          "fn_ovl_2f28": "0x01B035F8"
+          "effect_clear_blur_and_offset": "0x01B03548",
+          "effect_restore_screen_color": "0x01B035A8",
+          "effect_set_map_color_mod": "0x01B035F8"
         }
       },
       {
@@ -1198,9 +1198,9 @@
         "text_end": "0x01B00964",
         "syms": {
           "fn_ovl_0af0": "0x01B00A78",
-          "fn_ovl_2e78": "0x01B02F10",
-          "fn_ovl_2ed8": "0x01B02F70",
-          "fn_ovl_2f28": "0x01B02FC0"
+          "effect_clear_blur_and_offset": "0x01B02F10",
+          "effect_restore_screen_color": "0x01B02F70",
+          "effect_set_map_color_mod": "0x01B02FC0"
         }
       },
       {
@@ -1209,9 +1209,9 @@
         "text_end": "0x01B0089C",
         "syms": {
           "fn_ovl_0af0": "0x01B009B0",
-          "fn_ovl_2e78": "0x01B02CB0",
-          "fn_ovl_2ed8": "0x01B02D10",
-          "fn_ovl_2f28": "0x01B02D60"
+          "effect_clear_blur_and_offset": "0x01B02CB0",
+          "effect_restore_screen_color": "0x01B02D10",
+          "effect_set_map_color_mod": "0x01B02D60"
         }
       },
       {
@@ -1220,9 +1220,9 @@
         "text_end": "0x01B00A34",
         "syms": {
           "fn_ovl_0af0": "0x01B00B48",
-          "fn_ovl_2e78": "0x01B035D0",
-          "fn_ovl_2ed8": "0x01B03630",
-          "fn_ovl_2f28": "0x01B03680"
+          "effect_clear_blur_and_offset": "0x01B035D0",
+          "effect_restore_screen_color": "0x01B03630",
+          "effect_set_map_color_mod": "0x01B03680"
         }
       },
       {
@@ -1231,9 +1231,9 @@
         "text_end": "0x01B00B2C",
         "syms": {
           "fn_ovl_0af0": "0x01B00C40",
-          "fn_ovl_2e78": "0x01B03638",
-          "fn_ovl_2ed8": "0x01B03698",
-          "fn_ovl_2f28": "0x01B036E8"
+          "effect_clear_blur_and_offset": "0x01B03638",
+          "effect_restore_screen_color": "0x01B03698",
+          "effect_set_map_color_mod": "0x01B036E8"
         }
       },
       {
@@ -1242,9 +1242,9 @@
         "text_end": "0x01B00ADC",
         "syms": {
           "fn_ovl_0af0": "0x01B00BF0",
-          "fn_ovl_2e78": "0x01B04958",
-          "fn_ovl_2ed8": "0x01B049B8",
-          "fn_ovl_2f28": "0x01B04A08"
+          "effect_clear_blur_and_offset": "0x01B04958",
+          "effect_restore_screen_color": "0x01B049B8",
+          "effect_set_map_color_mod": "0x01B04A08"
         }
       },
       {
@@ -1253,9 +1253,9 @@
         "text_end": "0x01B00CC4",
         "syms": {
           "fn_ovl_0af0": "0x01B00DD8",
-          "fn_ovl_2e78": "0x01B049A8",
-          "fn_ovl_2ed8": "0x01B04A08",
-          "fn_ovl_2f28": "0x01B04A58"
+          "effect_clear_blur_and_offset": "0x01B049A8",
+          "effect_restore_screen_color": "0x01B04A08",
+          "effect_set_map_color_mod": "0x01B04A58"
         }
       },
       {
@@ -1264,9 +1264,9 @@
         "text_end": "0x01B00EB4",
         "syms": {
           "fn_ovl_0af0": "0x01B00FC8",
-          "fn_ovl_2e78": "0x01B05848",
-          "fn_ovl_2ed8": "0x01B058A8",
-          "fn_ovl_2f28": "0x01B058F8"
+          "effect_clear_blur_and_offset": "0x01B05848",
+          "effect_restore_screen_color": "0x01B058A8",
+          "effect_set_map_color_mod": "0x01B058F8"
         }
       },
       {
@@ -1275,9 +1275,9 @@
         "text_end": "0x01B0091C",
         "syms": {
           "fn_ovl_0af0": "0x01B00A30",
-          "fn_ovl_2e78": "0x01B044C8",
-          "fn_ovl_2ed8": "0x01B04528",
-          "fn_ovl_2f28": "0x01B04578"
+          "effect_clear_blur_and_offset": "0x01B044C8",
+          "effect_restore_screen_color": "0x01B04528",
+          "effect_set_map_color_mod": "0x01B04578"
         }
       },
       {
@@ -1286,9 +1286,9 @@
         "text_end": "0x01B009EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00B00",
-          "fn_ovl_2e78": "0x01B03EA0",
-          "fn_ovl_2ed8": "0x01B03F00",
-          "fn_ovl_2f28": "0x01B03F50"
+          "effect_clear_blur_and_offset": "0x01B03EA0",
+          "effect_restore_screen_color": "0x01B03F00",
+          "effect_set_map_color_mod": "0x01B03F50"
         }
       },
       {
@@ -1297,9 +1297,9 @@
         "text_end": "0x01B00B3C",
         "syms": {
           "fn_ovl_0af0": "0x01B00C50",
-          "fn_ovl_2e78": "0x01B05610",
-          "fn_ovl_2ed8": "0x01B05670",
-          "fn_ovl_2f28": "0x01B056C0"
+          "effect_clear_blur_and_offset": "0x01B05610",
+          "effect_restore_screen_color": "0x01B05670",
+          "effect_set_map_color_mod": "0x01B056C0"
         }
       },
       {
@@ -1308,9 +1308,9 @@
         "text_end": "0x01B00B54",
         "syms": {
           "fn_ovl_0af0": "0x01B00C68",
-          "fn_ovl_2e78": "0x01B050A8",
-          "fn_ovl_2ed8": "0x01B05108",
-          "fn_ovl_2f28": "0x01B05158"
+          "effect_clear_blur_and_offset": "0x01B050A8",
+          "effect_restore_screen_color": "0x01B05108",
+          "effect_set_map_color_mod": "0x01B05158"
         }
       },
       {
@@ -1319,9 +1319,9 @@
         "text_end": "0x01B007E4",
         "syms": {
           "fn_ovl_0af0": "0x01B008F8",
-          "fn_ovl_2e78": "0x01B02EF0",
-          "fn_ovl_2ed8": "0x01B02F50",
-          "fn_ovl_2f28": "0x01B02FA0"
+          "effect_clear_blur_and_offset": "0x01B02EF0",
+          "effect_restore_screen_color": "0x01B02F50",
+          "effect_set_map_color_mod": "0x01B02FA0"
         }
       },
       {
@@ -1330,9 +1330,9 @@
         "text_end": "0x01B00814",
         "syms": {
           "fn_ovl_0af0": "0x01B00928",
-          "fn_ovl_2e78": "0x01B03AB8",
-          "fn_ovl_2ed8": "0x01B03B18",
-          "fn_ovl_2f28": "0x01B03B68"
+          "effect_clear_blur_and_offset": "0x01B03AB8",
+          "effect_restore_screen_color": "0x01B03B18",
+          "effect_set_map_color_mod": "0x01B03B68"
         }
       },
       {
@@ -1341,9 +1341,9 @@
         "text_end": "0x01B00844",
         "syms": {
           "fn_ovl_0af0": "0x01B00958",
-          "fn_ovl_2e78": "0x01B031B0",
-          "fn_ovl_2ed8": "0x01B03210",
-          "fn_ovl_2f28": "0x01B03260"
+          "effect_clear_blur_and_offset": "0x01B031B0",
+          "effect_restore_screen_color": "0x01B03210",
+          "effect_set_map_color_mod": "0x01B03260"
         }
       },
       {
@@ -1352,9 +1352,9 @@
         "text_end": "0x01B012B4",
         "syms": {
           "fn_ovl_0af0": "0x01B013C8",
-          "fn_ovl_2e78": "0x01B05530",
-          "fn_ovl_2ed8": "0x01B05590",
-          "fn_ovl_2f28": "0x01B055E0"
+          "effect_clear_blur_and_offset": "0x01B05530",
+          "effect_restore_screen_color": "0x01B05590",
+          "effect_set_map_color_mod": "0x01B055E0"
         }
       },
       {
@@ -1363,9 +1363,9 @@
         "text_end": "0x01B009F4",
         "syms": {
           "fn_ovl_0af0": "0x01B00B20",
-          "fn_ovl_2e78": "0x01B05728",
-          "fn_ovl_2ed8": "0x01B05788",
-          "fn_ovl_2f28": "0x01B057D8"
+          "effect_clear_blur_and_offset": "0x01B05728",
+          "effect_restore_screen_color": "0x01B05788",
+          "effect_set_map_color_mod": "0x01B057D8"
         }
       },
       {
@@ -1374,9 +1374,9 @@
         "text_end": "0x01B009FC",
         "syms": {
           "fn_ovl_0af0": "0x01B00B10",
-          "fn_ovl_2e78": "0x01B03BF0",
-          "fn_ovl_2ed8": "0x01B03C50",
-          "fn_ovl_2f28": "0x01B03CA0"
+          "effect_clear_blur_and_offset": "0x01B03BF0",
+          "effect_restore_screen_color": "0x01B03C50",
+          "effect_set_map_color_mod": "0x01B03CA0"
         }
       },
       {
@@ -1385,9 +1385,9 @@
         "text_end": "0x01B012B4",
         "syms": {
           "fn_ovl_0af0": "0x01B013E0",
-          "fn_ovl_2e78": "0x01B0AAF0",
-          "fn_ovl_2ed8": "0x01B0AB50",
-          "fn_ovl_2f28": "0x01B0ABA0"
+          "effect_clear_blur_and_offset": "0x01B0AAF0",
+          "effect_restore_screen_color": "0x01B0AB50",
+          "effect_set_map_color_mod": "0x01B0ABA0"
         }
       },
       {
@@ -1396,9 +1396,9 @@
         "text_end": "0x01B0092C",
         "syms": {
           "fn_ovl_0af0": "0x01B00A40",
-          "fn_ovl_2e78": "0x01B03050",
-          "fn_ovl_2ed8": "0x01B030B0",
-          "fn_ovl_2f28": "0x01B03100"
+          "effect_clear_blur_and_offset": "0x01B03050",
+          "effect_restore_screen_color": "0x01B030B0",
+          "effect_set_map_color_mod": "0x01B03100"
         }
       },
       {
@@ -1407,9 +1407,9 @@
         "text_end": "0x01B008C4",
         "syms": {
           "fn_ovl_0af0": "0x01B009D8",
-          "fn_ovl_2e78": "0x01B03128",
-          "fn_ovl_2ed8": "0x01B03188",
-          "fn_ovl_2f28": "0x01B031D8"
+          "effect_clear_blur_and_offset": "0x01B03128",
+          "effect_restore_screen_color": "0x01B03188",
+          "effect_set_map_color_mod": "0x01B031D8"
         }
       },
       {
@@ -1418,9 +1418,9 @@
         "text_end": "0x01B009DC",
         "syms": {
           "fn_ovl_0af0": "0x01B00AF0",
-          "fn_ovl_2e78": "0x01B03040",
-          "fn_ovl_2ed8": "0x01B030A0",
-          "fn_ovl_2f28": "0x01B030F0"
+          "effect_clear_blur_and_offset": "0x01B03040",
+          "effect_restore_screen_color": "0x01B030A0",
+          "effect_set_map_color_mod": "0x01B030F0"
         }
       },
       {
@@ -1429,9 +1429,9 @@
         "text_end": "0x01B008C4",
         "syms": {
           "fn_ovl_0af0": "0x01B009D8",
-          "fn_ovl_2e78": "0x01B02EF0",
-          "fn_ovl_2ed8": "0x01B02F50",
-          "fn_ovl_2f28": "0x01B02FA0"
+          "effect_clear_blur_and_offset": "0x01B02EF0",
+          "effect_restore_screen_color": "0x01B02F50",
+          "effect_set_map_color_mod": "0x01B02FA0"
         }
       },
       {
@@ -1440,9 +1440,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1451,9 +1451,9 @@
         "text_end": "0x01B00B2C",
         "syms": {
           "fn_ovl_0af0": "0x01B00C40",
-          "fn_ovl_2e78": "0x01B033C8",
-          "fn_ovl_2ed8": "0x01B03428",
-          "fn_ovl_2f28": "0x01B03478"
+          "effect_clear_blur_and_offset": "0x01B033C8",
+          "effect_restore_screen_color": "0x01B03428",
+          "effect_set_map_color_mod": "0x01B03478"
         }
       },
       {
@@ -1462,9 +1462,9 @@
         "text_end": "0x01B00A3C",
         "syms": {
           "fn_ovl_0af0": "0x01B00B50",
-          "fn_ovl_2e78": "0x01B047B0",
-          "fn_ovl_2ed8": "0x01B04810",
-          "fn_ovl_2f28": "0x01B04860"
+          "effect_clear_blur_and_offset": "0x01B047B0",
+          "effect_restore_screen_color": "0x01B04810",
+          "effect_set_map_color_mod": "0x01B04860"
         }
       },
       {
@@ -1473,9 +1473,9 @@
         "text_end": "0x01B00C4C",
         "syms": {
           "fn_ovl_0af0": "0x01B00D60",
-          "fn_ovl_2e78": "0x01B04478",
-          "fn_ovl_2ed8": "0x01B044D8",
-          "fn_ovl_2f28": "0x01B04528"
+          "effect_clear_blur_and_offset": "0x01B04478",
+          "effect_restore_screen_color": "0x01B044D8",
+          "effect_set_map_color_mod": "0x01B04528"
         }
       },
       {
@@ -1484,9 +1484,9 @@
         "text_end": "0x01B00EB4",
         "syms": {
           "fn_ovl_0af0": "0x01B00FC8",
-          "fn_ovl_2e78": "0x01B05568",
-          "fn_ovl_2ed8": "0x01B055C8",
-          "fn_ovl_2f28": "0x01B05618"
+          "effect_clear_blur_and_offset": "0x01B05568",
+          "effect_restore_screen_color": "0x01B055C8",
+          "effect_set_map_color_mod": "0x01B05618"
         }
       },
       {
@@ -1495,9 +1495,9 @@
         "text_end": "0x01B008FC",
         "syms": {
           "fn_ovl_0af0": "0x01B00A10",
-          "fn_ovl_2e78": "0x01B02DD0",
-          "fn_ovl_2ed8": "0x01B02E30",
-          "fn_ovl_2f28": "0x01B02E80"
+          "effect_clear_blur_and_offset": "0x01B02DD0",
+          "effect_restore_screen_color": "0x01B02E30",
+          "effect_set_map_color_mod": "0x01B02E80"
         }
       },
       {
@@ -1506,9 +1506,9 @@
         "text_end": "0x01B0067C",
         "syms": {
           "fn_ovl_0af0": "0x01B00790",
-          "fn_ovl_2e78": "0x01B02B28",
-          "fn_ovl_2ed8": "0x01B02B88",
-          "fn_ovl_2f28": "0x01B02BD8"
+          "effect_clear_blur_and_offset": "0x01B02B28",
+          "effect_restore_screen_color": "0x01B02B88",
+          "effect_set_map_color_mod": "0x01B02BD8"
         }
       },
       {
@@ -1517,9 +1517,9 @@
         "text_end": "0x01B00A3C",
         "syms": {
           "fn_ovl_0af0": "0x01B00B50",
-          "fn_ovl_2e78": "0x01B04170",
-          "fn_ovl_2ed8": "0x01B041D0",
-          "fn_ovl_2f28": "0x01B04220"
+          "effect_clear_blur_and_offset": "0x01B04170",
+          "effect_restore_screen_color": "0x01B041D0",
+          "effect_set_map_color_mod": "0x01B04220"
         }
       },
       {
@@ -1528,9 +1528,9 @@
         "text_end": "0x01B008B4",
         "syms": {
           "fn_ovl_0af0": "0x01B009C8",
-          "fn_ovl_2e78": "0x01B02E80",
-          "fn_ovl_2ed8": "0x01B02EE0",
-          "fn_ovl_2f28": "0x01B02F30"
+          "effect_clear_blur_and_offset": "0x01B02E80",
+          "effect_restore_screen_color": "0x01B02EE0",
+          "effect_set_map_color_mod": "0x01B02F30"
         }
       },
       {
@@ -1539,9 +1539,9 @@
         "text_end": "0x01B008E4",
         "syms": {
           "fn_ovl_0af0": "0x01B009F8",
-          "fn_ovl_2e78": "0x01B02D80",
-          "fn_ovl_2ed8": "0x01B02DE0",
-          "fn_ovl_2f28": "0x01B02E30"
+          "effect_clear_blur_and_offset": "0x01B02D80",
+          "effect_restore_screen_color": "0x01B02DE0",
+          "effect_set_map_color_mod": "0x01B02E30"
         }
       },
       {
@@ -1550,9 +1550,9 @@
         "text_end": "0x01B00ABC",
         "syms": {
           "fn_ovl_0af0": "0x01B00BD0",
-          "fn_ovl_2e78": "0x01B03190",
-          "fn_ovl_2ed8": "0x01B031F0",
-          "fn_ovl_2f28": "0x01B03240"
+          "effect_clear_blur_and_offset": "0x01B03190",
+          "effect_restore_screen_color": "0x01B031F0",
+          "effect_set_map_color_mod": "0x01B03240"
         }
       },
       {
@@ -1561,9 +1561,9 @@
         "text_end": "0x01B0096C",
         "syms": {
           "fn_ovl_0af0": "0x01B00A80",
-          "fn_ovl_2e78": "0x01B02DC0",
-          "fn_ovl_2ed8": "0x01B02E20",
-          "fn_ovl_2f28": "0x01B02E70"
+          "effect_clear_blur_and_offset": "0x01B02DC0",
+          "effect_restore_screen_color": "0x01B02E20",
+          "effect_set_map_color_mod": "0x01B02E70"
         }
       },
       {
@@ -1572,9 +1572,9 @@
         "text_end": "0x01B007CC",
         "syms": {
           "fn_ovl_0af0": "0x01B008E0",
-          "fn_ovl_2e78": "0x01B02DF0",
-          "fn_ovl_2ed8": "0x01B02E50",
-          "fn_ovl_2f28": "0x01B02EA0"
+          "effect_clear_blur_and_offset": "0x01B02DF0",
+          "effect_restore_screen_color": "0x01B02E50",
+          "effect_set_map_color_mod": "0x01B02EA0"
         }
       },
       {
@@ -1583,9 +1583,9 @@
         "text_end": "0x01B00894",
         "syms": {
           "fn_ovl_0af0": "0x01B009A8",
-          "fn_ovl_2e78": "0x01B036A0",
-          "fn_ovl_2ed8": "0x01B03700",
-          "fn_ovl_2f28": "0x01B03750"
+          "effect_clear_blur_and_offset": "0x01B036A0",
+          "effect_restore_screen_color": "0x01B03700",
+          "effect_set_map_color_mod": "0x01B03750"
         }
       },
       {
@@ -1594,9 +1594,9 @@
         "text_end": "0x01B00774",
         "syms": {
           "fn_ovl_0af0": "0x01B00888",
-          "fn_ovl_2e78": "0x01B02DC0",
-          "fn_ovl_2ed8": "0x01B02E20",
-          "fn_ovl_2f28": "0x01B02E70"
+          "effect_clear_blur_and_offset": "0x01B02DC0",
+          "effect_restore_screen_color": "0x01B02E20",
+          "effect_set_map_color_mod": "0x01B02E70"
         }
       },
       {
@@ -1605,9 +1605,9 @@
         "text_end": "0x01B00684",
         "syms": {
           "fn_ovl_0af0": "0x01B00798",
-          "fn_ovl_2e78": "0x01B02B58",
-          "fn_ovl_2ed8": "0x01B02BB8",
-          "fn_ovl_2f28": "0x01B02C08"
+          "effect_clear_blur_and_offset": "0x01B02B58",
+          "effect_restore_screen_color": "0x01B02BB8",
+          "effect_set_map_color_mod": "0x01B02C08"
         }
       },
       {
@@ -1616,9 +1616,9 @@
         "text_end": "0x01B0091C",
         "syms": {
           "fn_ovl_0af0": "0x01B00A30",
-          "fn_ovl_2e78": "0x01B031F8",
-          "fn_ovl_2ed8": "0x01B03258",
-          "fn_ovl_2f28": "0x01B032A8"
+          "effect_clear_blur_and_offset": "0x01B031F8",
+          "effect_restore_screen_color": "0x01B03258",
+          "effect_set_map_color_mod": "0x01B032A8"
         }
       },
       {
@@ -1627,9 +1627,9 @@
         "text_end": "0x01B0163C",
         "syms": {
           "fn_ovl_0af0": "0x01B01750",
-          "fn_ovl_2e78": "0x01B059E0",
-          "fn_ovl_2ed8": "0x01B05A40",
-          "fn_ovl_2f28": "0x01B05A90"
+          "effect_clear_blur_and_offset": "0x01B059E0",
+          "effect_restore_screen_color": "0x01B05A40",
+          "effect_set_map_color_mod": "0x01B05A90"
         }
       },
       {
@@ -1638,9 +1638,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1649,9 +1649,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1660,9 +1660,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1671,9 +1671,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1682,9 +1682,9 @@
         "text_end": "0x01B008FC",
         "syms": {
           "fn_ovl_0af0": "0x01B00A10",
-          "fn_ovl_2e78": "0x01B02DD0",
-          "fn_ovl_2ed8": "0x01B02E30",
-          "fn_ovl_2f28": "0x01B02E80"
+          "effect_clear_blur_and_offset": "0x01B02DD0",
+          "effect_restore_screen_color": "0x01B02E30",
+          "effect_set_map_color_mod": "0x01B02E80"
         }
       },
       {
@@ -1693,9 +1693,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1704,9 +1704,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1715,9 +1715,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1726,9 +1726,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1737,9 +1737,9 @@
         "text_end": "0x01B010F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01208",
-          "fn_ovl_2e78": "0x01B067B0",
-          "fn_ovl_2ed8": "0x01B06810",
-          "fn_ovl_2f28": "0x01B06860"
+          "effect_clear_blur_and_offset": "0x01B067B0",
+          "effect_restore_screen_color": "0x01B06810",
+          "effect_set_map_color_mod": "0x01B06860"
         }
       },
       {
@@ -1748,9 +1748,9 @@
         "text_end": "0x01B00A24",
         "syms": {
           "fn_ovl_0af0": "0x01B00B38",
-          "fn_ovl_2e78": "0x01B04528",
-          "fn_ovl_2ed8": "0x01B04588",
-          "fn_ovl_2f28": "0x01B045D8"
+          "effect_clear_blur_and_offset": "0x01B04528",
+          "effect_restore_screen_color": "0x01B04588",
+          "effect_set_map_color_mod": "0x01B045D8"
         }
       },
       {
@@ -1759,9 +1759,9 @@
         "text_end": "0x01B0127C",
         "syms": {
           "fn_ovl_0af0": "0x01B01390",
-          "fn_ovl_2e78": "0x01B06750",
-          "fn_ovl_2ed8": "0x01B067B0",
-          "fn_ovl_2f28": "0x01B06800"
+          "effect_clear_blur_and_offset": "0x01B06750",
+          "effect_restore_screen_color": "0x01B067B0",
+          "effect_set_map_color_mod": "0x01B06800"
         }
       },
       {
@@ -1770,9 +1770,9 @@
         "text_end": "0x01B0079C",
         "syms": {
           "fn_ovl_0af0": "0x01B008B0",
-          "fn_ovl_2e78": "0x01B02ED0",
-          "fn_ovl_2ed8": "0x01B02F30",
-          "fn_ovl_2f28": "0x01B02F80"
+          "effect_clear_blur_and_offset": "0x01B02ED0",
+          "effect_restore_screen_color": "0x01B02F30",
+          "effect_set_map_color_mod": "0x01B02F80"
         }
       },
       {
@@ -1781,9 +1781,9 @@
         "text_end": "0x01B01434",
         "syms": {
           "fn_ovl_0af0": "0x01B01548",
-          "fn_ovl_2e78": "0x01B09378",
-          "fn_ovl_2ed8": "0x01B093D8",
-          "fn_ovl_2f28": "0x01B09428"
+          "effect_clear_blur_and_offset": "0x01B09378",
+          "effect_restore_screen_color": "0x01B093D8",
+          "effect_set_map_color_mod": "0x01B09428"
         }
       },
       {
@@ -1792,9 +1792,9 @@
         "text_end": "0x01B01A64",
         "syms": {
           "fn_ovl_0af0": "0x01B01B78",
-          "fn_ovl_2e78": "0x01B05110",
-          "fn_ovl_2ed8": "0x01B05170",
-          "fn_ovl_2f28": "0x01B051C0"
+          "effect_clear_blur_and_offset": "0x01B05110",
+          "effect_restore_screen_color": "0x01B05170",
+          "effect_set_map_color_mod": "0x01B051C0"
         }
       },
       {
@@ -1803,9 +1803,9 @@
         "text_end": "0x01B00F44",
         "syms": {
           "fn_ovl_0af0": "0x01B01058",
-          "fn_ovl_2e78": "0x01B06B28",
-          "fn_ovl_2ed8": "0x01B06B88",
-          "fn_ovl_2f28": "0x01B06BD8"
+          "effect_clear_blur_and_offset": "0x01B06B28",
+          "effect_restore_screen_color": "0x01B06B88",
+          "effect_set_map_color_mod": "0x01B06BD8"
         }
       },
       {
@@ -1814,9 +1814,9 @@
         "text_end": "0x01B0142C",
         "syms": {
           "fn_ovl_0af0": "0x01B01540",
-          "fn_ovl_2e78": "0x01B056C8",
-          "fn_ovl_2ed8": "0x01B05728",
-          "fn_ovl_2f28": "0x01B05778"
+          "effect_clear_blur_and_offset": "0x01B056C8",
+          "effect_restore_screen_color": "0x01B05728",
+          "effect_set_map_color_mod": "0x01B05778"
         }
       },
       {
@@ -1825,9 +1825,9 @@
         "text_end": "0x01B00F64",
         "syms": {
           "fn_ovl_0af0": "0x01B01078",
-          "fn_ovl_2e78": "0x01B04790",
-          "fn_ovl_2ed8": "0x01B047F0",
-          "fn_ovl_2f28": "0x01B04840"
+          "effect_clear_blur_and_offset": "0x01B04790",
+          "effect_restore_screen_color": "0x01B047F0",
+          "effect_set_map_color_mod": "0x01B04840"
         }
       },
       {
@@ -1836,9 +1836,9 @@
         "text_end": "0x01B0137C",
         "syms": {
           "fn_ovl_0af0": "0x01B01490",
-          "fn_ovl_2e78": "0x01B05068",
-          "fn_ovl_2ed8": "0x01B050C8",
-          "fn_ovl_2f28": "0x01B05118"
+          "effect_clear_blur_and_offset": "0x01B05068",
+          "effect_restore_screen_color": "0x01B050C8",
+          "effect_set_map_color_mod": "0x01B05118"
         }
       },
       {
@@ -1847,9 +1847,9 @@
         "text_end": "0x01B009BC",
         "syms": {
           "fn_ovl_0af0": "0x01B00AE8",
-          "fn_ovl_2e78": "0x01B036D8",
-          "fn_ovl_2ed8": "0x01B03738",
-          "fn_ovl_2f28": "0x01B03788"
+          "effect_clear_blur_and_offset": "0x01B036D8",
+          "effect_restore_screen_color": "0x01B03738",
+          "effect_set_map_color_mod": "0x01B03788"
         }
       },
       {
@@ -1858,9 +1858,9 @@
         "text_end": "0x01B00C94",
         "syms": {
           "fn_ovl_0af0": "0x01B00DA8",
-          "fn_ovl_2e78": "0x01B03548",
-          "fn_ovl_2ed8": "0x01B035A8",
-          "fn_ovl_2f28": "0x01B035F8"
+          "effect_clear_blur_and_offset": "0x01B03548",
+          "effect_restore_screen_color": "0x01B035A8",
+          "effect_set_map_color_mod": "0x01B035F8"
         }
       },
       {
@@ -1869,9 +1869,9 @@
         "text_end": "0x01B00DCC",
         "syms": {
           "fn_ovl_0af0": "0x01B014A0",
-          "fn_ovl_2e78": "0x01B03E58",
-          "fn_ovl_2ed8": "0x01B03EB8",
-          "fn_ovl_2f28": "0x01B03F08"
+          "effect_clear_blur_and_offset": "0x01B03E58",
+          "effect_restore_screen_color": "0x01B03EB8",
+          "effect_set_map_color_mod": "0x01B03F08"
         }
       },
       {
@@ -1880,9 +1880,9 @@
         "text_end": "0x01B00FBC",
         "syms": {
           "fn_ovl_0af0": "0x01B010D0",
-          "fn_ovl_2e78": "0x01B04970",
-          "fn_ovl_2ed8": "0x01B049D0",
-          "fn_ovl_2f28": "0x01B04A20"
+          "effect_clear_blur_and_offset": "0x01B04970",
+          "effect_restore_screen_color": "0x01B049D0",
+          "effect_set_map_color_mod": "0x01B04A20"
         }
       },
       {
@@ -1891,9 +1891,9 @@
         "text_end": "0x01B00E9C",
         "syms": {
           "fn_ovl_0af0": "0x01B00FC8",
-          "fn_ovl_2e78": "0x01B03B80",
-          "fn_ovl_2ed8": "0x01B03BE0",
-          "fn_ovl_2f28": "0x01B03C30"
+          "effect_clear_blur_and_offset": "0x01B03B80",
+          "effect_restore_screen_color": "0x01B03BE0",
+          "effect_set_map_color_mod": "0x01B03C30"
         }
       },
       {
@@ -1902,9 +1902,9 @@
         "text_end": "0x01B01164",
         "syms": {
           "fn_ovl_0af0": "0x01B01290",
-          "fn_ovl_2e78": "0x01B04698",
-          "fn_ovl_2ed8": "0x01B046F8",
-          "fn_ovl_2f28": "0x01B04748"
+          "effect_clear_blur_and_offset": "0x01B04698",
+          "effect_restore_screen_color": "0x01B046F8",
+          "effect_set_map_color_mod": "0x01B04748"
         }
       },
       {
@@ -1913,9 +1913,9 @@
         "text_end": "0x01B00CE4",
         "syms": {
           "fn_ovl_0af0": "0x01B00DF8",
-          "fn_ovl_2e78": "0x01B05E18",
-          "fn_ovl_2ed8": "0x01B05E78",
-          "fn_ovl_2f28": "0x01B05EC8"
+          "effect_clear_blur_and_offset": "0x01B05E18",
+          "effect_restore_screen_color": "0x01B05E78",
+          "effect_set_map_color_mod": "0x01B05EC8"
         }
       },
       {
@@ -1924,9 +1924,9 @@
         "text_end": "0x01B00D64",
         "syms": {
           "fn_ovl_0af0": "0x01B00E78",
-          "fn_ovl_2e78": "0x01B05660",
-          "fn_ovl_2ed8": "0x01B056C0",
-          "fn_ovl_2f28": "0x01B05710"
+          "effect_clear_blur_and_offset": "0x01B05660",
+          "effect_restore_screen_color": "0x01B056C0",
+          "effect_set_map_color_mod": "0x01B05710"
         }
       },
       {
@@ -1935,9 +1935,9 @@
         "text_end": "0x01B00E74",
         "syms": {
           "fn_ovl_0af0": "0x01B00FA0",
-          "fn_ovl_2e78": "0x01B08320",
-          "fn_ovl_2ed8": "0x01B08380",
-          "fn_ovl_2f28": "0x01B083D0"
+          "effect_clear_blur_and_offset": "0x01B08320",
+          "effect_restore_screen_color": "0x01B08380",
+          "effect_set_map_color_mod": "0x01B083D0"
         }
       },
       {
@@ -1946,9 +1946,9 @@
         "text_end": "0x01B00F3C",
         "syms": {
           "fn_ovl_0af0": "0x01B01050",
-          "fn_ovl_2e78": "0x01B05548",
-          "fn_ovl_2ed8": "0x01B055A8",
-          "fn_ovl_2f28": "0x01B055F8"
+          "effect_clear_blur_and_offset": "0x01B05548",
+          "effect_restore_screen_color": "0x01B055A8",
+          "effect_set_map_color_mod": "0x01B055F8"
         }
       },
       {
@@ -1957,9 +1957,9 @@
         "text_end": "0x01B008F4",
         "syms": {
           "fn_ovl_0af0": "0x01B00A08",
-          "fn_ovl_2e78": "0x01B02DB0",
-          "fn_ovl_2ed8": "0x01B02E10",
-          "fn_ovl_2f28": "0x01B02E60"
+          "effect_clear_blur_and_offset": "0x01B02DB0",
+          "effect_restore_screen_color": "0x01B02E10",
+          "effect_set_map_color_mod": "0x01B02E60"
         }
       },
       {
@@ -1968,9 +1968,9 @@
         "text_end": "0x01B013F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01508",
-          "fn_ovl_2e78": "0x01B090A8",
-          "fn_ovl_2ed8": "0x01B09108",
-          "fn_ovl_2f28": "0x01B09158"
+          "effect_clear_blur_and_offset": "0x01B090A8",
+          "effect_restore_screen_color": "0x01B09108",
+          "effect_set_map_color_mod": "0x01B09158"
         }
       },
       {
@@ -1979,9 +1979,9 @@
         "text_end": "0x01B007EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00900",
-          "fn_ovl_2e78": "0x01B02F00",
-          "fn_ovl_2ed8": "0x01B02F60",
-          "fn_ovl_2f28": "0x01B02FB0"
+          "effect_clear_blur_and_offset": "0x01B02F00",
+          "effect_restore_screen_color": "0x01B02F60",
+          "effect_set_map_color_mod": "0x01B02FB0"
         }
       },
       {
@@ -1990,9 +1990,9 @@
         "text_end": "0x01B00824",
         "syms": {
           "fn_ovl_0af0": "0x01B00938",
-          "fn_ovl_2e78": "0x01B03010",
-          "fn_ovl_2ed8": "0x01B03070",
-          "fn_ovl_2f28": "0x01B030C0"
+          "effect_clear_blur_and_offset": "0x01B03010",
+          "effect_restore_screen_color": "0x01B03070",
+          "effect_set_map_color_mod": "0x01B030C0"
         }
       },
       {
@@ -2001,9 +2001,9 @@
         "text_end": "0x01B007EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00900",
-          "fn_ovl_2e78": "0x01B02F00",
-          "fn_ovl_2ed8": "0x01B02F60",
-          "fn_ovl_2f28": "0x01B02FB0"
+          "effect_clear_blur_and_offset": "0x01B02F00",
+          "effect_restore_screen_color": "0x01B02F60",
+          "effect_set_map_color_mod": "0x01B02FB0"
         }
       },
       {
@@ -2012,9 +2012,9 @@
         "text_end": "0x01B007EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00900",
-          "fn_ovl_2e78": "0x01B02F00",
-          "fn_ovl_2ed8": "0x01B02F60",
-          "fn_ovl_2f28": "0x01B02FB0"
+          "effect_clear_blur_and_offset": "0x01B02F00",
+          "effect_restore_screen_color": "0x01B02F60",
+          "effect_set_map_color_mod": "0x01B02FB0"
         }
       },
       {
@@ -2023,9 +2023,9 @@
         "text_end": "0x01B00824",
         "syms": {
           "fn_ovl_0af0": "0x01B00938",
-          "fn_ovl_2e78": "0x01B03010",
-          "fn_ovl_2ed8": "0x01B03070",
-          "fn_ovl_2f28": "0x01B030C0"
+          "effect_clear_blur_and_offset": "0x01B03010",
+          "effect_restore_screen_color": "0x01B03070",
+          "effect_set_map_color_mod": "0x01B030C0"
         }
       },
       {
@@ -2034,9 +2034,9 @@
         "text_end": "0x01B00824",
         "syms": {
           "fn_ovl_0af0": "0x01B00938",
-          "fn_ovl_2e78": "0x01B03010",
-          "fn_ovl_2ed8": "0x01B03070",
-          "fn_ovl_2f28": "0x01B030C0"
+          "effect_clear_blur_and_offset": "0x01B03010",
+          "effect_restore_screen_color": "0x01B03070",
+          "effect_set_map_color_mod": "0x01B030C0"
         }
       },
       {
@@ -2045,9 +2045,9 @@
         "text_end": "0x01B007EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00900",
-          "fn_ovl_2e78": "0x01B02F00",
-          "fn_ovl_2ed8": "0x01B02F60",
-          "fn_ovl_2f28": "0x01B02FB0"
+          "effect_clear_blur_and_offset": "0x01B02F00",
+          "effect_restore_screen_color": "0x01B02F60",
+          "effect_set_map_color_mod": "0x01B02FB0"
         }
       },
       {
@@ -2056,9 +2056,9 @@
         "text_end": "0x01B00824",
         "syms": {
           "fn_ovl_0af0": "0x01B00938",
-          "fn_ovl_2e78": "0x01B03010",
-          "fn_ovl_2ed8": "0x01B03070",
-          "fn_ovl_2f28": "0x01B030C0"
+          "effect_clear_blur_and_offset": "0x01B03010",
+          "effect_restore_screen_color": "0x01B03070",
+          "effect_set_map_color_mod": "0x01B030C0"
         }
       },
       {
@@ -2067,9 +2067,9 @@
         "text_end": "0x01B00794",
         "syms": {
           "fn_ovl_0af0": "0x01B008A8",
-          "fn_ovl_2e78": "0x01B02DD0",
-          "fn_ovl_2ed8": "0x01B02E30",
-          "fn_ovl_2f28": "0x01B02E80"
+          "effect_clear_blur_and_offset": "0x01B02DD0",
+          "effect_restore_screen_color": "0x01B02E30",
+          "effect_set_map_color_mod": "0x01B02E80"
         }
       },
       {
@@ -2078,9 +2078,9 @@
         "text_end": "0x01B006BC",
         "syms": {
           "fn_ovl_0af0": "0x01B007D0",
-          "fn_ovl_2e78": "0x01B02B88",
-          "fn_ovl_2ed8": "0x01B02BE8",
-          "fn_ovl_2f28": "0x01B02C38"
+          "effect_clear_blur_and_offset": "0x01B02B88",
+          "effect_restore_screen_color": "0x01B02BE8",
+          "effect_set_map_color_mod": "0x01B02C38"
         }
       },
       {
@@ -2089,9 +2089,9 @@
         "text_end": "0x01B006EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00800",
-          "fn_ovl_2e78": "0x01B02E08",
-          "fn_ovl_2ed8": "0x01B02E68",
-          "fn_ovl_2f28": "0x01B02EB8"
+          "effect_clear_blur_and_offset": "0x01B02E08",
+          "effect_restore_screen_color": "0x01B02E68",
+          "effect_set_map_color_mod": "0x01B02EB8"
         }
       },
       {
@@ -2100,9 +2100,9 @@
         "text_end": "0x01B009B4",
         "syms": {
           "fn_ovl_0af0": "0x01B00AC8",
-          "fn_ovl_2e78": "0x01B04010",
-          "fn_ovl_2ed8": "0x01B04070",
-          "fn_ovl_2f28": "0x01B040C0"
+          "effect_clear_blur_and_offset": "0x01B04010",
+          "effect_restore_screen_color": "0x01B04070",
+          "effect_set_map_color_mod": "0x01B040C0"
         }
       },
       {
@@ -2111,9 +2111,9 @@
         "text_end": "0x01B01904",
         "syms": {
           "fn_ovl_0af0": "0x01B01A18",
-          "fn_ovl_2e78": "0x01B046E8",
-          "fn_ovl_2ed8": "0x01B04748",
-          "fn_ovl_2f28": "0x01B04798"
+          "effect_clear_blur_and_offset": "0x01B046E8",
+          "effect_restore_screen_color": "0x01B04748",
+          "effect_set_map_color_mod": "0x01B04798"
         }
       },
       {
@@ -2122,9 +2122,9 @@
         "text_end": "0x01B00944",
         "syms": {
           "fn_ovl_0af0": "0x01B00A58",
-          "fn_ovl_2e78": "0x01B03020",
-          "fn_ovl_2ed8": "0x01B03080",
-          "fn_ovl_2f28": "0x01B030D0"
+          "effect_clear_blur_and_offset": "0x01B03020",
+          "effect_restore_screen_color": "0x01B03080",
+          "effect_set_map_color_mod": "0x01B030D0"
         }
       },
       {
@@ -2133,9 +2133,9 @@
         "text_end": "0x01B00A94",
         "syms": {
           "fn_ovl_0af0": "0x01B00BA8",
-          "fn_ovl_2e78": "0x01B02FE8",
-          "fn_ovl_2ed8": "0x01B03048",
-          "fn_ovl_2f28": "0x01B03098"
+          "effect_clear_blur_and_offset": "0x01B02FE8",
+          "effect_restore_screen_color": "0x01B03048",
+          "effect_set_map_color_mod": "0x01B03098"
         }
       },
       {
@@ -2144,9 +2144,9 @@
         "text_end": "0x01B01434",
         "syms": {
           "fn_ovl_0af0": "0x01B01548",
-          "fn_ovl_2e78": "0x01B09378",
-          "fn_ovl_2ed8": "0x01B093D8",
-          "fn_ovl_2f28": "0x01B09428"
+          "effect_clear_blur_and_offset": "0x01B09378",
+          "effect_restore_screen_color": "0x01B093D8",
+          "effect_set_map_color_mod": "0x01B09428"
         }
       },
       {
@@ -2155,9 +2155,9 @@
         "text_end": "0x01B013F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01508",
-          "fn_ovl_2e78": "0x01B090A8",
-          "fn_ovl_2ed8": "0x01B09108",
-          "fn_ovl_2f28": "0x01B09158"
+          "effect_clear_blur_and_offset": "0x01B090A8",
+          "effect_restore_screen_color": "0x01B09108",
+          "effect_set_map_color_mod": "0x01B09158"
         }
       },
       {
@@ -2166,9 +2166,9 @@
         "text_end": "0x01B01434",
         "syms": {
           "fn_ovl_0af0": "0x01B01548",
-          "fn_ovl_2e78": "0x01B09378",
-          "fn_ovl_2ed8": "0x01B093D8",
-          "fn_ovl_2f28": "0x01B09428"
+          "effect_clear_blur_and_offset": "0x01B09378",
+          "effect_restore_screen_color": "0x01B093D8",
+          "effect_set_map_color_mod": "0x01B09428"
         }
       },
       {
@@ -2177,9 +2177,9 @@
         "text_end": "0x01B013F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01508",
-          "fn_ovl_2e78": "0x01B090A8",
-          "fn_ovl_2ed8": "0x01B09108",
-          "fn_ovl_2f28": "0x01B09158"
+          "effect_clear_blur_and_offset": "0x01B090A8",
+          "effect_restore_screen_color": "0x01B09108",
+          "effect_set_map_color_mod": "0x01B09158"
         }
       },
       {
@@ -2188,9 +2188,9 @@
         "text_end": "0x01B01434",
         "syms": {
           "fn_ovl_0af0": "0x01B01548",
-          "fn_ovl_2e78": "0x01B09378",
-          "fn_ovl_2ed8": "0x01B093D8",
-          "fn_ovl_2f28": "0x01B09428"
+          "effect_clear_blur_and_offset": "0x01B09378",
+          "effect_restore_screen_color": "0x01B093D8",
+          "effect_set_map_color_mod": "0x01B09428"
         }
       },
       {
@@ -2199,9 +2199,9 @@
         "text_end": "0x01B013F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01508",
-          "fn_ovl_2e78": "0x01B090A8",
-          "fn_ovl_2ed8": "0x01B09108",
-          "fn_ovl_2f28": "0x01B09158"
+          "effect_clear_blur_and_offset": "0x01B090A8",
+          "effect_restore_screen_color": "0x01B09108",
+          "effect_set_map_color_mod": "0x01B09158"
         }
       },
       {
@@ -2210,9 +2210,9 @@
         "text_end": "0x01B01434",
         "syms": {
           "fn_ovl_0af0": "0x01B01548",
-          "fn_ovl_2e78": "0x01B09378",
-          "fn_ovl_2ed8": "0x01B093D8",
-          "fn_ovl_2f28": "0x01B09428"
+          "effect_clear_blur_and_offset": "0x01B09378",
+          "effect_restore_screen_color": "0x01B093D8",
+          "effect_set_map_color_mod": "0x01B09428"
         }
       },
       {
@@ -2221,9 +2221,9 @@
         "text_end": "0x01B013F4",
         "syms": {
           "fn_ovl_0af0": "0x01B01508",
-          "fn_ovl_2e78": "0x01B090A8",
-          "fn_ovl_2ed8": "0x01B09108",
-          "fn_ovl_2f28": "0x01B09158"
+          "effect_clear_blur_and_offset": "0x01B090A8",
+          "effect_restore_screen_color": "0x01B09108",
+          "effect_set_map_color_mod": "0x01B09158"
         }
       },
       {
@@ -2232,9 +2232,9 @@
         "text_end": "0x01B006EC",
         "syms": {
           "fn_ovl_0af0": "0x01B00800",
-          "fn_ovl_2e78": "0x01B02E08",
-          "fn_ovl_2ed8": "0x01B02E68",
-          "fn_ovl_2f28": "0x01B02EB8"
+          "effect_clear_blur_and_offset": "0x01B02E08",
+          "effect_restore_screen_color": "0x01B02E68",
+          "effect_set_map_color_mod": "0x01B02EB8"
         }
       }
     ]
@@ -6205,8 +6205,8 @@
     "syms": {
       "fn_ovl_0b18": "0x01B00B18",
       "fn_ovl_1740": "0x01B01740",
-      "fn_ovl_2f28": "0x01B02F28",
-      "fn_ovl_31a0": "0x01B031A0",
+      "effect_set_map_color_mod": "0x01B02F28",
+      "effect_sound_seq_init": "0x01B031A0",
       "effect_task_alloc": "0x01B036B8",
       "effect_task_enqueue": "0x01B03880",
       "particle_mgr_init": "0x01B03940",
@@ -6234,8 +6234,8 @@
         "syms": {
           "fn_ovl_0b18": "0x01B00B18",
           "fn_ovl_1740": "0x01B01740",
-          "fn_ovl_2f28": "0x01B02F28",
-          "fn_ovl_31a0": "0x01B031A0",
+          "effect_set_map_color_mod": "0x01B02F28",
+          "effect_sound_seq_init": "0x01B031A0",
           "effect_task_alloc": "0x01B036B8",
           "effect_task_enqueue": "0x01B03880",
           "particle_mgr_init": "0x01B03940",

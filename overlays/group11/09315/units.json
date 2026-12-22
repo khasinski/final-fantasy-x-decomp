@@ -233,8 +233,8 @@
       "func_01B01BE8": "0x01B01BE8",
       "func_01B05360": "0x01B05360",
       "func_01B060B0": "0x01B060B0",
-      "func_01B03B40": "0x01B03B40",
-      "func_01B03CD8": "0x01B03CD8",
+      "effect_set_map_color_mod": "0x01B03B40",
+      "effect_se_play": "0x01B03CD8",
       "func_01B036F8": "0x01B036F8",
       "effect_task_alloc": "0x01B042D0",
       "effect_task_enqueue": "0x01B04498"
@@ -292,7 +292,7 @@
       "func_01B01298": "0x01B01298",
       "func_01B01D10": "0x01B01D10",
       "func_01B02160": "0x01B02160",
-      "func_01B03DB8": "0x01B03DB8",
+      "effect_sound_seq_init": "0x01B03DB8",
       "effect_task_alloc": "0x01B042D0",
       "effect_task_free": "0x01B04350",
       "effect_task_enqueue": "0x01B04498",
@@ -312,7 +312,7 @@
     "functions": 1,
     "syms": {
       "D_01B00730": "0x01B00730",
-      "func_01B033E0": "0x01B033E0"
+      "effect_copy_screen_camera_mtx": "0x01B033E0"
     }
   }
 ]

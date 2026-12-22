@@ -16,7 +16,7 @@ extern float Ch_GetScaleX(void *a0);
 extern float Ch_GetScaleY(void *a0);
 extern float Ch_GetScaleZ(void *a0);
 extern void func_01B0AD18(float (*m)[4], void *a1);
-extern void func_01B089F8(float (*m1)[4], float (*m2)[4]);
+extern void effect_copy_screen_camera_mtx(float (*m1)[4], float (*m2)[4]);
 extern void func_01B08BD8(float (*m)[4]);
 extern void func_01B08BA8(float (*m)[4]);
 extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
@@ -73,7 +73,7 @@ void func_01B06CD8(void *a0, float *a1, s32 a2)
     m70[2][2] *= Ch_GetScaleZ(chr);
     func_01B0AD18(m70, a0);
     copy_vec(m70[3], a1);
-    func_01B089F8(mF0, m130);
+    effect_copy_screen_camera_mtx(mF0, m130);
     sceVu0MulMatrix(mB0, m130, m70);
     sceVu0MulMatrix(mB0, mF0, mB0);
     func_01B08BD8(m170);

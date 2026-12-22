@@ -68,7 +68,7 @@ extern void *func_01B03630(int);
 extern void func_01B03918(int, void *);
 extern void func_01B03CE8(int, int, void *);
 extern void func_01B04A58(int, void *);
-extern void func_01B04EB8(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern float func_01B08320(void);
@@ -112,7 +112,7 @@ void func_01B028B8(SubObj_09494_2790 *o)
     Vec4 off;
     float s;
 
-    func_01B04EB8(m0, m1);
+    effect_copy_screen_camera_mtx(m0, m1);
     sceVu0InversMatrix(o->m80, m1);
     off.x = 0.0f;
     off.y = 0.0f;

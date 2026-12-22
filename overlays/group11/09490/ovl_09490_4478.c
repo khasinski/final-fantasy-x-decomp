@@ -12,7 +12,7 @@ extern float Ch_GetScaleX(void *);
 extern float Ch_GetScaleY(void *);
 extern float Ch_GetScaleZ(void *);
 extern void func_01B082F0(Mtx4, void *);
-extern void func_01B06120(Mtx4, Mtx4);
+extern void effect_copy_screen_camera_mtx(Mtx4, Mtx4);
 extern void func_01B062D0(Mtx4);
 extern void func_01B062A0(Mtx4);
 
@@ -65,7 +65,7 @@ void func_01B04478(float *angles, float *position, s32 alpha) {
     func_01B082F0(mtx0, angles);
     MMI_COPY_VEC_A3(mtx0[3], position);
 
-    func_01B06120(mtx2, mtx3);
+    effect_copy_screen_camera_mtx(mtx2, mtx3);
     sceVu0MulMatrix(mtx1, mtx3, mtx0);
     sceVu0MulMatrix(mtx1, mtx2, mtx1);
     func_01B062D0(mtx4);

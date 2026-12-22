@@ -8,7 +8,7 @@ extern FlightParticle *D_01B0AFF0;
 extern int D_01B0AFF8;
 extern int D_01B0AFFC;
 
-void func_01B02930(float m1[4][4], float m2[4][4]);
+void effect_copy_screen_camera_mtx(float m1[4][4], float m2[4][4]);
 void sceVu0CopyMatrix(float dst[4][4], float src[4][4]);
 
 void func_01B056E8(void)
@@ -25,7 +25,7 @@ void func_01B056E8(void)
 
     item = D_01B0AFF0;
     active = 0;
-    func_01B02930(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     ctx = &D_01B00670;
     ctx->matrix = m3;
     sceVu0UnitMatrix(m0);

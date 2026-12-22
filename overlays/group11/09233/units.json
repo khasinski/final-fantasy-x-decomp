@@ -26,7 +26,7 @@
       "func_01B00DD0": "0x01B00DD0",
       "func_01B00EF8": "0x01B00EF8",
       "func_01B028E0": "0x01B028E0",
-      "func_01B02FA0": "0x01B02FA0",
+      "effect_sound_seq_init": "0x01B02FA0",
       "effect_task_alloc": "0x01B034B8",
       "effect_task_enqueue": "0x01B03680",
       "particle_mgr_init": "0x01B03740",

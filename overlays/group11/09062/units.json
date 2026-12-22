@@ -2808,7 +2808,7 @@
       "g_data_03a0": "0x01B003A0",
       "effect_apply_damage_all": "0x01B04940",
       "particle_mgr_start": "0x01B043A0",
-      "func_01B03B28": "0x01B03B28",
+      "effect_sound_seq_init": "0x01B03B28",
       "func_01B01ED0": "0x01B01ED0"
     }
   },
@@ -2859,7 +2859,7 @@
       "func_01B01DF0": "0x01B01DF0",
       "func_01B01ED0": "0x01B01ED0",
       "func_01B01F20": "0x01B01F20",
-      "func_01B03B28": "0x01B03B28",
+      "effect_sound_seq_init": "0x01B03B28",
       "particle_mgr_start": "0x01B043A0",
       "func_01B050D0": "0x01B050D0",
       "func_01B051D8": "0x01B051D8",

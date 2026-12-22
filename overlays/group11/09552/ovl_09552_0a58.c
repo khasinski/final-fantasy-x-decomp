@@ -40,8 +40,8 @@ extern int func_01B01E78(int);
 extern void func_01B02E60(int, P8Motion *, const P8MotCmd *);
 extern int func_01B02F18(P8Motion *);
 extern void func_01B031B8(P8Motion *, int);
-extern void func_01B03520(void *, void *, void *);
-extern void func_01B03728(void *, int, int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void effect_vibrate_stream_play(void *, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -116,7 +116,7 @@ int ovl_09552_0a58(void)
         ctx->trans.v.y -= 0.5f;
         ctx->offset.v.z = -35.0f;
         buf = p + 0x140000;
-        func_01B03520(buf, res, D_01B005E0);
+        effect_sound_seq_init(buf, res, D_01B005E0);
         ctx->attachment = buf;
         delay = 83;
     } else {
@@ -131,7 +131,7 @@ int ovl_09552_0a58(void)
         ctx->trans.v.z = v00.z;
         ctx->offset.v.z = -35.0f;
         buf = p + 0x140000;
-        func_01B03520(buf, res, D_01B005E0);
+        effect_sound_seq_init(buf, res, D_01B005E0);
         ctx->attachment = buf;
 
         ctx = &D_01B05CF0[2];
@@ -173,7 +173,7 @@ int ovl_09552_0a58(void)
         D_01B05CA0 = op_et_weapon_afterimage(func_01B012C0(-1), 0, 0, 0, 0, 0, 0);
         D_01B05CA4 = 83;
         if (func_01B01E78(-1) == 1) {
-            func_01B03728(res2, 0, 0);
+            effect_vibrate_stream_play(res2, 0, 0);
         }
     }
     func_01B02E60(-1, &D_01B059C8, D_01B005F8);

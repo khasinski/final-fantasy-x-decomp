@@ -68,7 +68,7 @@ int func_01B00A00(void)
     g_slot_73d0.trans.f[1] -= 10.0f;
 
     base += 0x160000;
-    func_01B033F8(base, g_buf_c960, g_data_0540);
+    effect_sound_seq_init(base, g_buf_c960, g_data_0540);
     g_slot_73d0.attachment = base;
 
     v50 = vec50;

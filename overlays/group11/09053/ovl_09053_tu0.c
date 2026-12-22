@@ -15,11 +15,11 @@ int func_01B009B0(int a);
 void func_01B009D8(void);
 void func_01B01428(void);
 void func_01B02E60(void *a, int b, int c);
-void func_01B03568(void);
-void func_01B03590(void);
-void func_01B035C8(void);
-void func_01B03618(int a);
-void func_01B03728(void *a, int b, int c);
+void effect_clear_blur_and_offset(void);
+void effect_save_screen_color(void);
+void effect_restore_screen_color(void);
+void effect_set_map_color_mod(int a);
+void effect_sound_cue_range(void *a, int b, int c);
 void effect_task_pool_init(void);
 void effect_task_run_group(int a);
 void effect_list_pool_init(void);
@@ -30,23 +30,23 @@ int func_01B007D8(int eff_id)
 
     D_01B05B50 = eff_id;
     func_01B01428();
-    func_01B03590();
+    effect_save_screen_color();
     effect_task_pool_init();
     effect_list_pool_init();
     op_vram_clear(0x3400, 0x800);
     res = D_01B0B670;
     op_oef2_set2(res);
     func_01B02E60(res, 0, 1000);
-    func_01B03728(res, 0, 1000);
+    effect_sound_cue_range(res, 0, 1000);
     D_01B05B54 = 0;
     return 0;
 }
 
 int func_01B00858(int a)
 {
-    func_01B035C8();
-    func_01B03618(0);
-    func_01B03568();
+    effect_restore_screen_color();
+    effect_set_map_color_mod(0);
+    effect_clear_blur_and_offset();
     return func_01B009B0(a);
 }
 

@@ -25,8 +25,8 @@ extern void fn_ovl_1170(int, void *, int);
 extern int fn_ovl_15e8(int);
 extern int fn_ovl_2560(s8 *);
 extern void fn_ovl_2b58(int, P8Motion *, const P8MotCmd *);
-extern void fn_ovl_2fa0(int);
-extern void fn_ovl_3218(P8SoundSequence *, void *, P8SeqCmd *);
+extern void effect_set_map_color_mod(int);
+extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -76,7 +76,7 @@ int ovl_09488_0a00(void)
         ctx->trans.f[1] -= 0.5f;
         ctx->param.chr = fn_ovl_0f20(id);
         hit = (P8HitSound *)(p + 0x140000) + i;
-        fn_ovl_3218(&hit->sound, g_ovl_res, g_ovl_dat_0590);
+        effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_0590);
         ctx->attachment = &hit->sound;
     }
 
@@ -89,7 +89,7 @@ int ovl_09488_0a00(void)
     fn_ovl_45c0(fade + 1, 0.33f, 1.0f, 16, delay + 30);
     fade[1].start[0] = 0.45f;
 
-    fn_ovl_2fa0(1);
+    effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0d20));
     return 0;
 }

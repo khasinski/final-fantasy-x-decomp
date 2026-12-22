@@ -15,7 +15,7 @@ extern MdcHdr *D_01B0A488;
 
 extern void func_01B05140(s32, s32, s32);
 extern void *func_01B035F8(s32);
-extern void func_01B04E80(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void func_01B02C88(void) {
     OverlayDraw draw;
@@ -66,7 +66,7 @@ void func_01B02C88(void) {
         draw.lightLevel = (ctx->fadeFrames * 64) / 100;
     }
 
-    func_01B04E80(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     sceVu0MulMatrix(m0, m2, mat_ptr);
     sceVu0MulMatrix(m0, m1, m0);
 

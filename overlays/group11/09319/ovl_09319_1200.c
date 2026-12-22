@@ -38,7 +38,7 @@ extern void *func_01B016F8(int);
 extern void *func_01B01D28(int);
 extern void func_01B02948(int, int);
 extern void *func_01B02EB8(void *);
-extern void func_01B02F80(float (*)[4], float (*)[4]);
+extern void effect_copy_screen_camera_mtx(float (*)[4], float (*)[4]);
 extern void func_01B03240(int, int, int);
 
 void ovl_09319_1200(void)
@@ -118,7 +118,7 @@ void ovl_09319_1360(float (*a0)[4], u8 a1)
     draw.baseLevel = 0;
     draw.lightLevel = 0;
 
-    func_01B02F80(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     sceVu0MulMatrix(m0, m2, a0);
     sceVu0MulMatrix(m0, m1, m0);
     sceVu0UnitMatrix(m4);

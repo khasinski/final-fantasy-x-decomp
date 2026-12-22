@@ -17,7 +17,7 @@ extern void fn_ovl_0bf0(struct ScriptWork *, void *);
 extern float fn_ovl_1000(int);
 extern void fn_ovl_1128(int, P8Vec *, int);
 extern float fn_ovl_1578(int);
-extern void fn_ovl_31d0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -44,7 +44,7 @@ int ovl_09382_0a20(void) {
     *(obj->rot.f + 1) = fn_ovl_1000(0);
     obj->trans.f[1] += 6.0f;
     slot = p + 0x102800;
-    fn_ovl_31d0(slot, g_ovl_dat_9fc0, g_ovl_dat_0578);
+    effect_sound_seq_init(slot, g_ovl_dat_9fc0, g_ovl_dat_0578);
     obj->attachment = slot;
 
     obj--;

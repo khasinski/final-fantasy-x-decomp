@@ -63,7 +63,7 @@
       "ovl_bezier": "0x01B04D50",
       "ovl_bezier3": "0x01B04CC0",
       "ovl_set_pos": "0x01B019E8",
-      "ovl_init_c50": "0x01B03960",
+      "effect_sound_seq_init": "0x01B03960",
       "ovl_71d8": "0x01B071D8"
     },
     "cflags": [

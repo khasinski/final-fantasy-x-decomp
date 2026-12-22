@@ -35,7 +35,7 @@ extern int fn_ovl_0d78(void);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_1180(int, void *, int);
 extern float fn_ovl_1058(int);
-extern void fn_ovl_3228(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern int fn_ovl_15f8(int);
 extern void fn_ovl_17c8(float *);
 extern void fn_ovl_2b68(int, P8Motion *, const P8MotCmd *);
@@ -74,7 +74,7 @@ int ovl_09285_0928(void)
     fn_ovl_1180(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = fn_ovl_1058(-1);
     q = p + 0x140000;
-    fn_ovl_3228(q, res, g_ovl_dat_04b0);
+    effect_sound_seq_init(q, res, g_ovl_dat_04b0);
     ctx->attachment = q;
     for (i = 0; i < g_ovl_hdr.count; i++) {
         if (fn_ovl_15f8(i) == 4198) {
@@ -94,7 +94,7 @@ int ovl_09285_0928(void)
     ctx->trans.v.y -= 2.0f;
     ctx->trans.v.z = pos[2];
     q2 = p + 0x140040;
-    fn_ovl_3228(q2, g_ovl_res, g_ovl_dat_0498);
+    effect_sound_seq_init(q2, g_ovl_res, g_ovl_dat_0498);
     ctx->attachment = q2;
     MMI_COPY_VEC_A3(&arc->src, pos_p);
     arc->delay = delay;

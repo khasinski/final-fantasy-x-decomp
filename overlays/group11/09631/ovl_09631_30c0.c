@@ -57,10 +57,10 @@ extern Ovl09631Work_09631 *D_01B0A1E0;
 
 extern void func_01B05138(s32, void *, void *);
 extern float func_01B06D50(float, float, float, float);
-extern void func_01B05760(void *);
+extern void effect_get_saved_back_color(void *);
 extern void func_01B019A8(void *, s32);
 extern void func_01B09E70(void *, s32, s32, float, float);
-extern void func_01B057B8(s32);
+extern void effect_set_map_draw_group2(s32);
 extern void effect_task_free(void *);
 
 void func_01B030C0(void) {
@@ -114,10 +114,10 @@ void func_01B03330(void) {
     u8 buf[16];
     Ovl09631Work_09631 *w = D_01B0A1E0;
 
-    func_01B05760(buf);
+    effect_get_saved_back_color(buf);
     func_01B019A8(buf, 20);
     func_01B09E70(w->fC80, 20, 0, 0.0f, 1.0f);
-    func_01B057B8(0);
+    effect_set_map_draw_group2(0);
 }
 
 void func_01B03390(void) {

@@ -17,7 +17,7 @@ extern void func_01B02C90(s32);
 extern s32 func_01B02CC0(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B00C58(void);
-extern void func_01B03528(s32);
+extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B05CD0(void *, s32);
@@ -47,7 +47,7 @@ s32 ovl_09249_0a60(void)
     s0->cfg = P8ParticleConfig(D_01B0BA10, 0);
     particle_mgr_init(s0, D_01B00040, D_01B06300, 0x40000);
     func_01B00C58();
-    func_01B03528(1);
+    effect_set_map_color_mod(1);
     n = effect_task_alloc(D_01B00BA0);
     n->group = 1;
     effect_task_enqueue(n);

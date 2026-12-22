@@ -48,7 +48,7 @@ extern float func_01B01540(s32);
 extern void func_01B01668(s32, void *, s32);
 extern void func_01B04DC0(void *, void *, void *);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B03710(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B00FD0(void *);
 extern void func_01B00F60(void *);
 extern void func_01B00DF0(void *);
@@ -101,7 +101,7 @@ s32 ovl_09329_0970(void)
         s4->trans.v.y += D_01B004C8[r];
     }
     mem += 0x160000;
-    func_01B03710(mem, res, D_01B004E0);
+    effect_sound_seq_init(mem, res, D_01B004E0);
     s4->attachment = mem;
 
     {

@@ -13,7 +13,7 @@ extern void func_01B02358(TargetMotion_09492 *);
 extern void func_01B029C0(int, float);
 extern void func_01B02A30(int, void *, int);
 extern void func_01B04770(P8Motion *, int);
-extern void func_01B04A40(void *, int, void *, int);
+extern void effect_se_3d_play(void *, int, void *, int);
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
@@ -53,7 +53,7 @@ void func_01B023E8(EffectScript *a0)
                 }
             } else if (s->remaining == 0x17) {
                 func_01B02A30(-1, pos, 0);
-                func_01B04A40(D_01B0EA20, 2, pos, 0x100);
+                effect_se_3d_play(D_01B0EA20, 2, pos, 0x100);
                 copy_vec4(s->turnRotation, s->targetRotation);
                 s->turnFrames = 10;
             }

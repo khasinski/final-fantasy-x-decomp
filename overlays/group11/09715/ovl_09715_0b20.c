@@ -28,7 +28,7 @@ typedef struct {
 
 extern Ovl09715Ctx g_ovl_ctx;
 
-extern void fn_ovl_2758(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float fn_ovl_5510(void);
 extern void Sg_FadeInW(int);
 extern int particle_mgr_start(void *, void *, int, int, float, int, int);
@@ -42,7 +42,7 @@ void ovl_09715_0b20(Ovl09715Ctx *ctx)
     Vec4 v;
     float s;
 
-    fn_ovl_2758(mat0, mat1);
+    effect_copy_screen_camera_mtx(mat0, mat1);
     sceVu0InversMatrix(ctx->mat80, mat1);
     v.x = 0.0f;
     v.y = 0.0f;

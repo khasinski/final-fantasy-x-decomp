@@ -13,11 +13,11 @@
       "g_7434": "0x01B07434",
       "g_res_data": "0x01B0D460",
       "ovl_1188": "0x01B01188",
-      "ovl_32f0": "0x01B032F0",
+      "effect_save_screen_color": "0x01B032F0",
       "effect_task_pool_init": "0x01B039D8",
       "effect_list_pool_init": "0x01B04458",
       "ovl_2bc0": "0x01B02BC0",
-      "ovl_3488": "0x01B03488"
+      "effect_sound_cue_range": "0x01B03488"
     },
     "cflags": [
       "-O2"

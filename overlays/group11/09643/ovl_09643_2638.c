@@ -16,7 +16,7 @@ void func_01B043E0(int a0, void *a1, void *a2);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B08D30(BlurTrack *a0, int a1);
 void func_01B08E38(ParticleShake *a0, int a1);
-void func_01B04A60(int a0);
+void effect_set_map_draw_group2(int a0);
 
 #define SHARED_FN func_01B02638
 #define SHARED_S1 D_01B094A8
@@ -27,7 +27,7 @@ void func_01B04A60(int a0);
 #define SHARED_S6 particle_mgr_start
 #define SHARED_S7 func_01B08D30
 #define SHARED_S8 func_01B08E38
-#define SHARED_S9 func_01B04A60
+#define SHARED_S9 effect_set_map_draw_group2
 #include "shared/func_01B035E0_09212.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

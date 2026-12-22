@@ -43,10 +43,10 @@ extern void D_01B012C8(P8Task *);
 extern void func_01B01940(s32, s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
-extern void func_01B03C80(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B08000(void *, s32);
 extern void func_01B081B8(void *, s32, s32, float, float);
-extern void func_01B03A08(s32);
+extern void effect_set_map_color_mod(s32);
 extern void func_01B035C0(int, P8Motion *, const P8MotCmd *);
 extern void func_01B01140(void);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -84,7 +84,7 @@ s32 ovl_09314_0dd8(void)
         s6->e8 -= 32.0f;
         s3 = D_01B01720;
         s6->fn104 = s3;
-        func_01B03C80(s4 + 0x16C000, s2, D_01B00680);
+        effect_sound_seq_init(s4 + 0x16C000, s2, D_01B00680);
         s6->p110 = s4 + 0x16C000;
         s6++;
 
@@ -119,7 +119,7 @@ s32 ovl_09314_0dd8(void)
     s0 = D_01B08530;
     func_01B081B8(s0, 32, 32, 1.0f, 0.5f);
     func_01B081B8(s0 + 0x40, 16, 220, 0.5f, 1.0f);
-    func_01B03A08(1);
+    effect_set_map_color_mod(1);
     func_01B02EE8(0, 2, 12);
     func_01B035C0(-1, &D_01B08468, D_01B00878);
     func_01B01140();

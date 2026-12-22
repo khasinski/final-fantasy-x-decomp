@@ -59,7 +59,7 @@
       "func_01B015A8": "0x01B015A8",
       "func_01B01780": "0x01B01780",
       "func_01B02F90": "0x01B02F90",
-      "func_01B03650": "0x01B03650",
+      "effect_sound_seq_init": "0x01B03650",
       "effect_task_alloc": "0x01B03B68",
       "effect_task_enqueue": "0x01B03D30",
       "particle_mgr_init": "0x01B03DF0",

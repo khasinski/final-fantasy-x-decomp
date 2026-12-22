@@ -36,7 +36,7 @@
       "func_01B00788": "0x01B00788",
       "particle_mgr_init": "0x01B04358",
       "func_01B05800": "0x01B05800",
-      "func_01B03940": "0x01B03940",
+      "effect_set_map_color_mod": "0x01B03940",
       "func_01B05A38": "0x01B05A38",
       "func_01B05B10": "0x01B05B10",
       "func_01B034F8": "0x01B034F8",
@@ -49,7 +49,7 @@
       "func_01B02F00": "0x01B02F00",
       "particle_mgr_update": "0x01B04510",
       "func_01B018C0": "0x01B018C0",
-      "func_01B031E0": "0x01B031E0",
+      "effect_copy_screen_camera_mtx": "0x01B031E0",
       "effect_task_free": "0x01B04150",
       "func_01B05268": "0x01B05268",
       "func_01B05A88": "0x01B05A88"

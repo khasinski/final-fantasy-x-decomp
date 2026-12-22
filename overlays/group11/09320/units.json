@@ -115,7 +115,7 @@
       "particle_mgr_start": "0x01B04320",
       "func_01B01A00": "0x01B01A00",
       "func_01B018D8": "0x01B018D8",
-      "func_01B03AA8": "0x01B03AA8",
+      "effect_sound_seq_init": "0x01B03AA8",
       "func_01B05050": "0x01B05050",
       "func_01B033E8": "0x01B033E8",
       "effect_task_alloc": "0x01B03FC0",

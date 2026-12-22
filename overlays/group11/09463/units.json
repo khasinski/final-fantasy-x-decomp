@@ -9,7 +9,7 @@
     "functions": 1,
     "discovered_code_bytes": 56,
     "syms": {
-      "func_01B036E0": "0x01B036E0",
+      "effect_vibrate_stream_play": "0x01B036E0",
       "g_c420": "0x01B0C420"
     },
     "cflags": [
@@ -101,8 +101,8 @@
       "func_01B017A0": "0x01B017A0",
       "func_01B025B0": "0x01B025B0",
       "func_01B02E18": "0x01B02E18",
-      "func_01B03260": "0x01B03260",
-      "func_01B034D8": "0x01B034D8",
+      "effect_set_map_color_mod": "0x01B03260",
+      "effect_sound_seq_init": "0x01B034D8",
       "effect_task_alloc": "0x01B039F0",
       "effect_task_enqueue": "0x01B03BB8",
       "particle_mgr_init": "0x01B03C78",

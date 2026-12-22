@@ -25,7 +25,7 @@
       "func_01B018A0": "0x01B018A0",
       "func_01B03E90": "0x01B03E90",
       "func_01B04130": "0x01B04130",
-      "func_01B04220": "0x01B04220",
+      "effect_set_map_color_mod": "0x01B04220",
       "effect_task_alloc": "0x01B049B0",
       "effect_task_free": "0x01B04A30",
       "effect_task_enqueue": "0x01B04B78",
@@ -149,7 +149,7 @@
     "discovered_code_bytes": 2248,
     "syms": {
       "func_01B00CF0": "0x01B00CF0",
-      "func_01B03AC0": "0x01B03AC0"
+      "effect_copy_screen_camera_mtx": "0x01B03AC0"
     }
   }
 ]

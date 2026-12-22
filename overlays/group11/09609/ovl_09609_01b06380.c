@@ -15,7 +15,7 @@ extern u8 D_01C50C80[];
 
 extern void func_01B068A0(void);
 extern void func_01B06920(void);
-extern void func_01B09428(s32);
+extern void effect_set_map_color_mod(s32);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern void func_01B0D8B0(void *, s32);
 
@@ -40,8 +40,8 @@ s32 func_01B063B8(void) {
     particle_mgr_init(st, &D_01B00040, base, 0x40000);
     func_01B068A0();
     func_01B06920();
-    func_01B09428(1);
-    func_01B09538(&D_01C03DD0, 2, 0x16);
+    effect_set_map_color_mod(1);
+    effect_sound_cue_range(&D_01C03DD0, 2, 0x16);
     task = effect_task_alloc(D_01B064F0);
     task->group = 1;
     effect_task_enqueue(task);

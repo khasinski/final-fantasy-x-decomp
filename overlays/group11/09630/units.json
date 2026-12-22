@@ -82,7 +82,7 @@
       "func_01B03868": "0x01B03628",
       "func_01B03928": "0x01B036E8",
       "func_01B03B28": "0x01B03890",
-      "func_01B07390": "0x01B06BD8",
+      "effect_set_map_color_mod": "0x01B06BD8",
       "effect_task_alloc": "0x01B07368",
       "effect_task_enqueue": "0x01B07530",
       "particle_mgr_init": "0x01B075F0",
@@ -154,9 +154,9 @@
       "D_01BCD340": "0x01BCD340",
       "func_01B049E8": "0x01B049E8",
       "func_01B06420": "0x01B06420",
-      "func_01B06B50": "0x01B06B50",
-      "func_01B06CE8": "0x01B06CE8",
-      "func_01B06CF8": "0x01B06CF8",
+      "effect_save_screen_color": "0x01B06B50",
+      "effect_sound_cue_range": "0x01B06CE8",
+      "effect_sound_stream_cue": "0x01B06CF8",
       "effect_task_pool_init": "0x01B07238",
       "effect_list_pool_init": "0x01B07CB8",
       "func_01B00E50": "0x01B00E50"
@@ -263,7 +263,7 @@
       "D_01B11810": "0x01B11810",
       "func_01B01840": "0x01B01840",
       "func_01B02538": "0x01B02538",
-      "func_01B06478": "0x01B06478",
+      "effect_copy_screen_camera_mtx": "0x01B06478",
       "func_01B06598": "0x01B06598",
       "effect_task_alloc": "0x01B07368",
       "effect_task_enqueue": "0x01B07530",
@@ -367,7 +367,7 @@
       "func_01B027F0": "0x01B027F0",
       "func_01B028E0": "0x01B028E0",
       "func_01B04BF0": "0x01B04BF0",
-      "func_01B06478": "0x01B06478",
+      "effect_copy_screen_camera_mtx": "0x01B06478",
       "func_01B06658": "0x01B06658",
       "func_01B08620": "0x01B08620",
       "func_01B09430": "0x01B09430"
@@ -384,7 +384,7 @@
     "discovered_code_bytes": 2668,
     "syms": {
       "D_01B11810": "0x01B11810",
-      "func_01B06478": "0x01B06478",
+      "effect_copy_screen_camera_mtx": "0x01B06478",
       "func_01B06628": "0x01B06628",
       "func_01B028A0": "0x01B028A0"
     },
@@ -395,7 +395,7 @@
         "text_end": "0x01B0334C",
         "syms": {
           "D_01B11810": "0x01B11810",
-          "func_01B06478": "0x01B06478",
+          "effect_copy_screen_camera_mtx": "0x01B06478",
           "func_01B06628": "0x01B06628",
           "func_01B028A0": "0x01B028A0"
         }

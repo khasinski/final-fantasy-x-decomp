@@ -9,7 +9,7 @@ extern ImpactParticle *D_01B06D28;
 extern s32 D_01B06D30;
 extern s32 D_01B06D34;
 
-void func_01B033C8(float *, float *);
+void effect_copy_screen_camera_mtx(float *, float *);
 void *op_shape_draw(void *, ShapeDrawParams *);
 
 void ovl_09116_01b01440(P8Task *task) {
@@ -24,7 +24,7 @@ void ovl_09116_01b01440(P8Task *task) {
     s32 active = 0;
 
     e = D_01B06D28;
-    func_01B033C8(mat40, mat80);
+    effect_copy_screen_camera_mtx(mat40, mat80);
     draw = &D_01B00720;
     draw->matrix = matC0;
     draw->secondMatrix = mat100;

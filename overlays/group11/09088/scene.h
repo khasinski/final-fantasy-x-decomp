@@ -81,8 +81,8 @@ extern int D_01B02C40, D_01B02C44;
 
 int func_01B00890(void);
 int func_01B008D8(int);
-void func_01B01A68(void);
-void func_01B01A90(void);
+void effect_save_screen_color_no_bg(void);
+void effect_restore_screen_color_no_bg(void);
 void effect_list_pool_init(void);
 int func_01B008B0(void);
 int func_01B00958(void);
@@ -93,7 +93,7 @@ struct Chr *func_01B01BF0(int id);
 void func_01B00CF0(int index, float *out, int mode);
 void func_01B01A08(MotionSequence *seq, int speed);
 void func_01B01A38(MotionSequence *seq, int mode);
-void func_01B01AD8(void *resource, int index);
+void effect_se_play_simple(void *resource, int index);
 
 struct HeapCfg;
 

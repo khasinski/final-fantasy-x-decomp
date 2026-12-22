@@ -65,7 +65,7 @@
     "functions": 1,
     "discovered_code_bytes": 1036,
     "syms": {
-      "fn_ovl_2960": "0x01B02960",
+      "effect_copy_screen_camera_mtx": "0x01B02960",
       "g_ovl_draw": "0x01B00730"
     },
     "cflags": [
@@ -77,7 +77,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -86,7 +86,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -95,7 +95,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -104,7 +104,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -113,7 +113,7 @@
         "text_start": "0x01B051D8",
         "text_end": "0x01B055E4",
         "syms": {
-          "fn_ovl_2960": "0x01B02960",
+          "effect_copy_screen_camera_mtx": "0x01B02960",
           "g_ovl_draw": "0x01B00730"
         }
       },
@@ -122,7 +122,7 @@
         "text_start": "0x01B051E8",
         "text_end": "0x01B055F4",
         "syms": {
-          "fn_ovl_2960": "0x01B02970",
+          "effect_copy_screen_camera_mtx": "0x01B02970",
           "g_ovl_draw": "0x01B00780"
         }
       }
@@ -190,7 +190,7 @@
       "fn_ovl_1290": "0x01B01290",
       "fn_ovl_18d8": "0x01B018D8",
       "fn_ovl_2c78": "0x01B02C78",
-      "fn_ovl_3338": "0x01B03338",
+      "effect_sound_seq_init": "0x01B03338",
       "effect_task_alloc": "0x01B03850",
       "effect_task_enqueue": "0x01B03A18",
       "particle_mgr_init": "0x01B03AD8",

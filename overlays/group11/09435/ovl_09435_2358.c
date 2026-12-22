@@ -42,8 +42,8 @@ extern void func_01B01790(Sub2358 *);
 extern int func_01B02988(int);
 extern void func_01B02BD8(int, void *, int);
 extern void func_01B045C0(int, P8Motion *, const P8MotCmd *);
-extern void func_01B04C80(void *, void *, void *);
-extern void func_01B04E88(void *, int, int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void effect_vibrate_stream_play(void *, int, int);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 
 void func_01B02358(Sub2358 *s)
@@ -81,9 +81,9 @@ void func_01B02358(Sub2358 *s)
     p->rot.v.y = s->v720[1];
     p->param.chr = func_01B02988(s->b984[idx]);
     sub = s->sub7D0[idx];
-    func_01B04C80(sub, D_01B0ED00, D_01B00610);
+    effect_sound_seq_init(sub, D_01B0ED00, D_01B00610);
     p->attachment = sub;
-    func_01B04E88(D_01B0ED00, 1, 0);
+    effect_vibrate_stream_play(D_01B0ED00, 1, 0);
     func_01B02BD8(-1, s->v7B0, 0);
     copy_vec4_a3(s->v7C0, s->v7A0);
     s->f964 = 0x24;

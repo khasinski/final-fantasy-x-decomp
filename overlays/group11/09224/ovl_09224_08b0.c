@@ -54,7 +54,7 @@ s32 ovl_09224_08b0(void)
     func_01B01260(-1, &s0->trans.f, 0);
     s0->rot.v.y = func_01B01138(-1);
     s0->trans.v.y -= 8.0f;
-    func_01B03308(D_01B05FF0, s2, D_01B003D8);
+    effect_sound_seq_init(D_01B05FF0, s2, D_01B003D8);
     s0->attachment = D_01B05FF0;
 
     func_01B01260(0, &v10, 1);

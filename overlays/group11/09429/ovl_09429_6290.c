@@ -6,7 +6,7 @@
 extern AttachedParticle *g_b5fc;
 extern ShapeDrawParams g_0930;
 
-extern void func_01B02F20(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void func_01B01CF0(int, int, float *, float *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
@@ -25,7 +25,7 @@ void ovl_09429_6290(P8Task *task)
 
     p = g_b5fc;
     count = 0;
-    func_01B02F20(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     ctx = &g_0930;
     ctx->matrix = m3;
     sceVu0UnitMatrix(m0);

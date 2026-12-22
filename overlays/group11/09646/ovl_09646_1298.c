@@ -113,7 +113,7 @@ extern s32 func_01B03EE0(s32);
 extern s32 func_01B026C8(s32);
 extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B087C8(EffectScript *, EffectScriptWord *);
-extern void func_01B04748(s32);
+extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B08CD8(void *, s32);
@@ -133,7 +133,7 @@ extern void func_01B06C70(s32);
 extern EffectCamera *func_01B06FA0(s32);
 extern void *func_01B02760(s32);
 extern void func_01B03F60(s32);
-extern void func_01B04768(s32);
+extern void effect_set_map_render(s32);
 extern void func_01B06DB0(void);
 extern void *func_01B03F20(s32);
 extern void func_01B06070(void *, void *, void *);
@@ -206,7 +206,7 @@ s32 ovl_09646_1328(void)
     ovl_09646_1868();
     func_01B087C8(&D_01B09760, D_01B007D0);
     func_01B087C8(&D_01B097C0, D_01B00AE8);
-    func_01B04748(1);
+    effect_set_map_color_mod(1);
 
     t = effect_task_alloc(ovl_09646_14c8);
     t->group = 1;
@@ -335,7 +335,7 @@ void ovl_09646_18d8(void)
     func_01B03F60(0x301A);
     func_01B03F60(0x301B);
     func_01B03F60(0x301C);
-    func_01B04768(1);
+    effect_set_map_render(1);
     func_01B06DB0();
 }
 

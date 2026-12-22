@@ -4,9 +4,9 @@
 
 #include "p8_overlay.h"
 
-extern void fn_ovl_2510(P8Mtx *, P8Mtx *);
-extern void fn_ovl_2f40(void *);
-extern void fn_ovl_30e0(void *, P8Vec *);
+extern void effect_copy_screen_camera_mtx(P8Mtx *, P8Mtx *);
+extern void effect_sound_seq_update(void *);
+extern void effect_vec_copy(void *, P8Vec *);
 
 static __inline__ void copy_vec(P8Vec *dst, const P8Vec *src)
 {
@@ -28,7 +28,7 @@ int particle_mgr_update(P8PppMgr *manager, void *arg1)
     if (arg1 != 0) {
         g_pppPacketPtr = arg1;
     }
-    fn_ovl_2510(&g_pppScreenMatrix, &g_pppCameraMatrix);
+    effect_copy_screen_camera_mtx(&g_pppScreenMatrix, &g_pppCameraMatrix);
     sceVu0UnitMatrix(&unit);
 
     while ((node = effect_list_iter_get(list)) != 0) {
@@ -90,8 +90,8 @@ int particle_mgr_update(P8PppMgr *manager, void *arg1)
                         pppCallObjectCallbacks(slot, node->partCallbacks, node);
                     }
                     if (node->attachment != 0) {
-                        fn_ovl_30e0(node->attachment, &m.r[3]);
-                        fn_ovl_2f40(node->attachment);
+                        effect_vec_copy(node->attachment, &m.r[3]);
+                        effect_sound_seq_update(node->attachment);
                     }
                     node->frame++;
                 } else {

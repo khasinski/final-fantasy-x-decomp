@@ -24,7 +24,7 @@
       "func_01B00C58": "0x01B00C58",
       "func_01B02C90": "0x01B02C90",
       "func_01B02CC0": "0x01B02CC0",
-      "func_01B03528": "0x01B03528",
+      "effect_set_map_color_mod": "0x01B03528",
       "effect_task_alloc": "0x01B03CB8",
       "effect_task_enqueue": "0x01B03E80",
       "particle_mgr_init": "0x01B03F40",
@@ -81,7 +81,7 @@
       "func_01B02D40": "0x01B02D40",
       "func_01B03198": "0x01B03198",
       "func_01B03438": "0x01B03438",
-      "func_01B037A0": "0x01B037A0",
+      "effect_sound_seq_init": "0x01B037A0",
       "particle_mgr_start": "0x01B04018",
       "func_01B04B38": "0x01B04B38",
       "func_01B05A98": "0x01B05A98"

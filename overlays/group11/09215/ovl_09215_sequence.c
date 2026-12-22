@@ -44,7 +44,7 @@ extern void particle_mgr_start(void *, void *, int, int, int, void (*)(Effect_09
 extern void func_01B01628(int, float *, int);
 extern float func_01B01500(int);
 extern int func_01B013D8(int);
-extern void func_01B036D0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B04C78(float *, float *, float *);
 extern void func_01B04D80(float *, float *, float *);
 extern void func_01B01038(Burst_09215 *);
@@ -102,7 +102,7 @@ void ovl_09215_sequence(void)
         func_01B01628(-1, burst->effect.pos, 2);
         func_01B01628(index, burst->target, 1);
         model = D_01B09140[index];
-        func_01B036D0(model, D_01B0EBC0, D_01B00568);
+        effect_sound_seq_init(model, D_01B0EBC0, D_01B00568);
         burst->effect.model = model;
         func_01B04C78(&burst->effect.angle, burst->effect.pos, burst->target);
         burst->effect.angle = 0.0f;

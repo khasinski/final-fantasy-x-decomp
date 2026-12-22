@@ -15,9 +15,9 @@ extern u8 *g_pppPacketPtr;
 
 extern void sceVu0RotMatrix(float *, float *, float *);
 extern void sceVu0CopyVectorXYZ(float *, float *);
-extern void func_01B06120(float *, float *);
+extern void effect_copy_screen_camera_mtx(float *, float *);
 extern void func_01B06B30(P8SoundSequence *);
-extern void func_01B06CE0(P8SoundSequence *, float *);
+extern void effect_vec_copy(P8SoundSequence *, float *);
 extern void effect_list_remove(P8List *, P8PObj *);
 extern void effect_list_iter_next(P8List *);
 extern P8PObj *effect_list_iter_get(P8List *);
@@ -45,7 +45,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
         g_pppPacketPtr = packet;
     }
 
-    func_01B06120(&g_pppScreenMatrix[0][0], &g_pppCameraMatrix[0][0]);
+    effect_copy_screen_camera_mtx(&g_pppScreenMatrix[0][0], &g_pppCameraMatrix[0][0]);
     id_p = &id_mat[0][0];
     sceVu0UnitMatrix(id_p);
 
@@ -122,7 +122,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
 
                     if (Sg_GetCurExecFrames() != 0) {
                         if (cur->attachment != 0) {
-                            func_01B06CE0(cur->attachment, mat[3]);
+                            effect_vec_copy(cur->attachment, mat[3]);
                             func_01B06B30(cur->attachment);
                         }
                         cur->frame++;

@@ -21,7 +21,7 @@ extern u8 g_data_03a0[];
 extern void effect_apply_damage_all(P8PObj *);
 
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B039F0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void particle_mgr_free(void *, void *);
 
 void ovl_09063_0fe8(ParticleProjectile *obj)
@@ -53,7 +53,7 @@ void ovl_09063_0fe8(ParticleProjectile *obj)
     }
     *(sub->rot.f + 1) = ang;
     if (obj->index == 0) {
-        func_01B039F0(g_ovl_63e0, g_res_c2b0, g_data_03a0);
+        effect_sound_seq_init(g_ovl_63e0, g_res_c2b0, g_data_03a0);
         sub->attachment = g_ovl_63e0;
     }
 

@@ -37,7 +37,7 @@ void func_01B017B8(void);
 void func_01B01A70(void);
 void func_01B018D0(void);
 void func_01B097F8(EffectScript *, EffectScriptWord *);
-void func_01B05778(int a0);
+void effect_set_map_color_mod(int a0);
 void op_et_tex_load_triger(int a0);
 int MsPauseChrEffectAll(int a0);
 u8 *effect_task_alloc(void *fn);
@@ -69,7 +69,7 @@ void func_01B049B0(int a0, int a1);
 void func_01B04B28(int a0, int a1, float a2);
 void func_01B07DE0(void);
 void func_01B044A0(int a0);
-void func_01B05798(int a0);
+void effect_set_map_render(int a0);
 
 int func_01B01548(void)
 {
@@ -92,7 +92,7 @@ int func_01B01548(void)
     func_01B018D0();
     func_01B097F8(&D_01B0A100, D_01B00848);
     func_01B097F8(&D_01B0A160, D_01B00C88);
-    func_01B05778(1);
+    effect_set_map_color_mod(1);
     op_et_tex_load_triger(0);
     MsPauseChrEffectAll(0);
     p = effect_task_alloc(func_01B01698);
@@ -196,7 +196,7 @@ void func_01B01940(void)
     op_et_tex_load_triger(1);
     MsPauseChrEffectAll(1);
     func_01B044A0(-1);
-    func_01B05798(1);
+    effect_set_map_render(1);
 }
 
 void func_01B019A8(void *a0, int a1)

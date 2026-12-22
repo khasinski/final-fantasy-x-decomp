@@ -102,8 +102,8 @@ extern void *func_01B05268(s32);
 extern void func_01B052A8(s32);
 extern void func_01B05420(s32, float);
 extern void func_01B05450(s32, void *, void *);
-extern void func_01B05A78(s32 *);
-extern void func_01B05AB0(s32);
+extern void effect_get_saved_back_color(s32 *);
+extern void effect_set_map_render(s32);
 extern void effect_task_free(void);
 extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
@@ -127,7 +127,7 @@ void func_01B01D08(void)
     func_01B052A8(0x301A);
     func_01B052A8(0x301B);
     func_01B052A8(0x301C);
-    func_01B05AB0(1);
+    effect_set_map_render(1);
     func_01B080F8();
 }
 
@@ -346,7 +346,7 @@ void func_01B02388(void)
     copy_vec(s->pos, w->v1A60);
     s->pos[1] -= 100.0f;
     s->fC4 = w->f22F0;
-    func_01B05A78(col);
+    effect_get_saved_back_color(col);
     func_01B02298(col[0], col[1], col[2]);
     func_01B09DE8(w->b1C50, 0x1E, 0, 0.0f, 0.34f);
 }

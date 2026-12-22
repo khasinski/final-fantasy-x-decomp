@@ -59,7 +59,7 @@ extern void func_01B01220(int, Vec4 *, int);
 extern void func_01B017E0(int, int, float (*)[4]);
 extern void func_01B02C08(int, P8Motion *, const P8MotCmd *);
 extern int func_01B02CC0(P8Motion *);
-extern void func_01B032C8(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -99,7 +99,7 @@ int ovl_09216_0970(void)
     obj->f68 *= 1.9f;
     ctx->p104 = (void *)ovl_09216_0db8;
     p += 0x140000;
-    func_01B032C8(p, res, D_01B00518);
+    effect_sound_seq_init(p, res, D_01B00518);
     ctx->p110 = p;
 
     func_01B01220(-1, &vec10, 3);

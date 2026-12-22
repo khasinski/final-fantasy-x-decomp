@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 extern ShapeDrawParams D_01B00730;
 
-extern void func_01B033E0(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 typedef struct {
@@ -49,7 +49,7 @@ void func_01B01318(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
     int dbIndex;
     u32 texture;
     float scale;
-    func_01B033E0(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     Sg_GetDBuffDC(&dbIndex);
     texture = (dbIndex & 1) ? 0xD00 : 0;
     haze.color.x = 136.0f;

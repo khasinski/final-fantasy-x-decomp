@@ -31,7 +31,7 @@ extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn,
 extern float func_01B01DF0(s32);
 extern float func_01B01ED0(s32);
 extern void func_01B051D8(void *, void *, void *);
-extern void func_01B03B28(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B05DD8(void *, s32, float);
 extern void func_01B00E08(P8Task *);
 extern void func_01B00E88(ParticleProjectile *);
@@ -144,7 +144,7 @@ void ovl_09062_0978(P8Task *task)
         coin->flight.flags = 2;
         coin->flight.index = s3;
         if (s3 == 0) {
-            func_01B03B28(D_01B064C0, D_01B0C3F0, D_01B00388);
+            effect_sound_seq_init(D_01B064C0, D_01B0C3F0, D_01B00388);
             coin->flight.object.attachment = D_01B064C0;
         } else {
             d += op_random(1.0f);

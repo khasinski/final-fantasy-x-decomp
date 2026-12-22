@@ -35,11 +35,11 @@ extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void func_01B01D38(int, void *, int);
 extern float func_01B01C10(int);
 extern int func_01B01AE8(int);
-extern void func_01B03DE0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern float func_01B05530(float *, float *);
 extern void func_01B05388(float *, float *, float *);
 extern void func_01B060D8(void *, float, float, int, int);
-extern void func_01B03B68(int);
+extern void effect_set_map_color_mod(int);
 extern void func_01B03720(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -75,7 +75,7 @@ int func_01B00950(void)
     ctx->rot.v.y = func_01B01C10(-1);
     ctx->offset.v.z = -0.5f;
     ctx->on_tick = func_01B01928;
-    func_01B03DE0(heap + 0x1F0000, D_01B0D3E0, D_01B004A0);
+    effect_sound_seq_init(heap + 0x1F0000, D_01B0D3E0, D_01B004A0);
     ctx->attachment = heap + 0x1F0000;
 
     func_01B01D38(-1, v0, 0);
@@ -105,14 +105,14 @@ int func_01B00950(void)
             ctx->param.chr = func_01B01AE8(i);
             func_01B05388(v2, ctx->trans.f, v0);
             ctx->rot.v.y = v2[1];
-            func_01B03DE0(heap + 0x1F0040 + (i << 6), D_01B0D3E0, D_01B004B8);
+            effect_sound_seq_init(heap + 0x1F0040 + (i << 6), D_01B0D3E0, D_01B004B8);
             ctx->attachment = heap + 0x1F0040 + (i << 6);
         }
     }
 
     func_01B060D8(&D_01B06CD0[0], 1.0f, 0.5f, 0x20, 0);
     func_01B060D8(&D_01B06CD0[1], 0.5f, 1.0f, 0x20, t + 0x75);
-    func_01B03B68(1);
+    effect_set_map_color_mod(1);
     D_01B06D58 = 0x1D;
     D_01B06D5C = 0x59;
     func_01B03720(-1, &D_01B06328, D_01B004D0);

@@ -56,7 +56,7 @@ extern void func_01B00788(P8Task *task);
 
 void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B05800(void *a0, float f0, float f1, int a1, int a2);
-void func_01B03940(int a0);
+void effect_set_map_color_mod(int a0);
 void func_01B05A38(void *a0, int a1);
 void func_01B05B10(void *a0, void *a1, void *a2, int a3);
 extern void func_01B034F8(int, P8Motion *, const P8MotCmd *);
@@ -71,7 +71,7 @@ void func_01B02F00(void *a0);
 int particle_mgr_update(P8PppMgr *a0, void *a1);
 int func_01B018C0(int a0);
 void MsEffectEndMotion(int a0, int a1);
-void func_01B031E0(void *a0, void *a1);
+void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void effect_task_free(P8Task *a0);
 void func_01B05268(void *a0, void *a1, void *a2);
 P8PObj *func_01B05A88(void);
@@ -101,7 +101,7 @@ int func_01B007A8(void)
     particle_mgr_init(s0, D_01B00040, D_01B06378, 0x40000);
     func_01B05800(D_01B06240, 1.0f, 0.75f, 0x10, 0);
     func_01B05800(D_01B06240 + 0x40, 0.75f, 1.0f, 0x10, 0xBD);
-    func_01B03940(1);
+    effect_set_map_color_mod(1);
     func_01B00988();
     for (i = 0x7F; i >= 0; i--) {
         D_01B06328[i].active = 0;
@@ -241,7 +241,7 @@ void func_01B00DD0(void *a0, u8 a1)
     OmdH *h = op_oef2_a_get(&D_01B0B6E0, 4, 0);
     OpMdDrawReq *p;
 
-    func_01B031E0(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     sceVu0MulMatrix(m0, m2, a0);
     sceVu0MulMatrix(m0, m1, m0);
     p = mdcRequest(&D_01B061D0);

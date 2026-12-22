@@ -32,10 +32,10 @@ extern float func_01B01710(s32);
 extern void func_01B012C0(s32, P8Vec *, s32);
 extern float func_01B01198(s32);
 extern int particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
-extern void func_01B03368(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B02CA8(int, P8Motion *, const P8MotCmd *);
 extern void func_01B04710(P8Fade *, float, float, s32, s32);
-extern void func_01B030F0(s32);
+extern void effect_set_map_color_mod(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -92,7 +92,7 @@ s32 ovl_09486_0b18(void)
         ctx->rot.v.y = ang;
         off = (i << 6) + 0x140000;
         q = p + off;
-        func_01B03368(q, D_01B0DCB0, D_01B006A8);
+        effect_sound_seq_init(q, D_01B0DCB0, D_01B006A8);
         ctx->attachment = q;
         ctx++;
 
@@ -114,7 +114,7 @@ s32 ovl_09486_0b18(void)
     fade = D_01B04980;
     func_01B04710(&fade[0], 1.0f, 1.5f, 8, 0);
     func_01B04710(&fade[1], 1.5f, 1.0f, 16, delay + 5);
-    func_01B030F0(1);
+    effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(D_01B00E70));
     return 0;
 }

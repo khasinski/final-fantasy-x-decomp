@@ -36,7 +36,7 @@ extern u64 g_GsEnvInitPacket[];
 extern void *sceDmaGetChan(s32);
 extern void sceDmaSend(void *, void *);
 extern void func_01B00BE0(float *, float *, int, float *, float *);
-extern void func_01B03E40(float *, float *);
+extern void effect_copy_screen_camera_mtx(float *, float *);
 extern float func_01B05B78(float, float, float, float);
 extern double fabs(double);
 
@@ -299,7 +299,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
 
     ch = sceDmaGetChan(2);
     cnt = 0;
-    func_01B03E40(m00, m40);
+    effect_copy_screen_camera_mtx(m00, m40);
     info = 0;
     st[2] = 1.0f;
     st[3] = 0.0f;

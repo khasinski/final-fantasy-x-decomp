@@ -20,8 +20,8 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void func_01B01D10(int, void *, int);
 extern float func_01B01BE8(int);
 extern void func_01B05360(float *, float *, float *);
-extern void func_01B03B40(int);
-extern void func_01B03CD8(void *, int, int, int);
+extern void effect_set_map_color_mod(int);
+extern void effect_se_play(void *, int, int, int);
 extern void func_01B036F8(int, P8Motion *, const P8MotCmd *);
 
 int func_01B00960(void)
@@ -63,8 +63,8 @@ int func_01B00960(void)
     func_01B060B0(fade, 0x3C, 0, 1.0f, 0.5f);
     fade->end[0] = 0.7f;
     fade->end[2] = 0.7f;
-    func_01B03B40(1);
-    func_01B03CD8(&D_01B0BCC0, 0, 0x40, 0x100);
+    effect_set_map_color_mod(1);
+    effect_se_play(&D_01B0BCC0, 0, 0x40, 0x100);
     func_01B036F8(-1, &D_01B062F8, D_01B004E0);
 
     proc = effect_task_alloc(func_01B00B78);

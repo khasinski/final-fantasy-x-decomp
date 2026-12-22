@@ -35,9 +35,9 @@ typedef struct {
 } Cmd3H;
 
 extern void fn_op_1fc8(int, int);
-extern void fn_op_2ef8(int, int, int, int);
-extern void fn_op_2e80(int, int, int);
-extern void fn_op_2eb8(void);
+extern void effect_se_play(int, int, int, int);
+extern void effect_sound_stream_cue(int, int, int);
+extern void effect_sound_cue_poll(void);
 extern void fn_op_1f98(int, int);
 
 void *ovl_09427_6308(void *ctx, Cmd2_09427_6308 *cmd)
@@ -48,19 +48,19 @@ void *ovl_09427_6308(void *ctx, Cmd2_09427_6308 *cmd)
 
 void *ovl_09427_6338(void *ctx, Cmd3H *cmd)
 {
-    fn_op_2ef8(cmd->b, cmd->a, cmd->c, cmd->d);
+    effect_se_play(cmd->b, cmd->a, cmd->c, cmd->d);
     return cmd + 1;
 }
 
 void *ovl_09427_6370(void *ctx, Cmd3_09427_6308 *cmd)
 {
-    fn_op_2e80(cmd->b, cmd->a, cmd->c);
+    effect_sound_stream_cue(cmd->b, cmd->a, cmd->c);
     return cmd + 1;
 }
 
 void *ovl_09427_63a8(void *ctx, Cmd1 *cmd)
 {
-    fn_op_2eb8();
+    effect_sound_cue_poll();
     return cmd + 1;
 }
 

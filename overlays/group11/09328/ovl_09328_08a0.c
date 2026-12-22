@@ -31,7 +31,7 @@ extern P8PObj *func_01B06418(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B010D8(Flight *);
 extern int func_01B02B60(s8 *);
-extern void func_01B03818(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B03158(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -150,7 +150,7 @@ s32 ovl_09328_08a0(void)
         s3 += 2 + func_002EFD78() % 3;
     }
 
-    func_01B03818(D_01B064E0, D_01B0B8E0, D_01B003F0);
+    effect_sound_seq_init(D_01B064E0, D_01B0B8E0, D_01B003F0);
     func_01B03158(-1, &D_01B064B8, D_01B00420);
     t = effect_task_alloc(func_01B00DE8);
     t->group = 1;

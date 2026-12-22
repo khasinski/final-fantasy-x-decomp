@@ -29,7 +29,7 @@ extern u8 D_01B01028[];
 extern void D_01B022B8(P8PObj *);
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B05A38(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B09D48(void *, float, float, int, int);
 extern void func_01B09960(BlurTrack *, int);
 extern void func_01B09A68(ParticleShake *, int);
@@ -86,7 +86,7 @@ void func_01B02328(void)
     particle_mgr_start(D_01B0A9C0, sub1, 1, 0x66, 0, 0, 0.035f);
     copy_middle_position(sub1->trans.f, s->vec1580);
 
-    func_01B05A38(s->buf1800, D_01C00590, D_01B01028);
+    effect_sound_seq_init(s->buf1800, D_01C00590, D_01B01028);
     half = 0.5f;
     sub1->rot.v.y = s->f1840;
     sub1->attachment = s->buf1800;

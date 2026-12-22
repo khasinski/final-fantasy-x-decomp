@@ -54,7 +54,7 @@ extern void ovl_fade(void *, int, int, float, float);
 extern float ovl_bezier(float, float, float, float, float, float);
 extern float ovl_bezier3(float, float, float, float);
 extern void ovl_set_pos(int, void *);
-extern void ovl_init_c50(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_71d8(void *, int);
 
 void ovl_09434_0ed8(void)
@@ -169,7 +169,7 @@ void ovl_09434_1360(void)
     } else {
         obj->posd0[1] -= 0.5f;
     }
-    ovl_init_c50(w->subc50, g_res_data, tbl);
+    effect_sound_seq_init(w->subc50, g_res_data, tbl);
     obj->f110 = w->subc50;
 
     p = &w->subad0;

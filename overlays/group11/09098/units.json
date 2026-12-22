@@ -496,7 +496,7 @@
     "syms": {
       "fn_ovl_0ad0": "0x01B00AD0",
       "fn_ovl_1058": "0x01B01058",
-      "fn_ovl_3100": "0x01B03100",
+      "effect_sound_seq_init": "0x01B03100",
       "effect_task_alloc": "0x01B03618",
       "effect_task_enqueue": "0x01B037E0",
       "particle_mgr_init": "0x01B038A0",
@@ -521,7 +521,7 @@
         "syms": {
           "fn_ovl_0ad0": "0x01B00AD0",
           "fn_ovl_1058": "0x01B01058",
-          "fn_ovl_3100": "0x01B03100",
+          "effect_sound_seq_init": "0x01B03100",
           "effect_task_alloc": "0x01B03618",
           "effect_task_enqueue": "0x01B037E0",
           "particle_mgr_init": "0x01B038A0",

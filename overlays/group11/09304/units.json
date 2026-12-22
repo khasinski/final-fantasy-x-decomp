@@ -13,7 +13,7 @@
       "func_01B01228": "0x01B01228",
       "func_01B01350": "0x01B01350",
       "func_01B02D38": "0x01B02D38",
-      "func_01B033F8": "0x01B033F8",
+      "effect_sound_seq_init": "0x01B033F8",
       "effect_task_alloc": "0x01B03910",
       "effect_task_enqueue": "0x01B03AD8",
       "particle_mgr_init": "0x01B03B98",
@@ -54,7 +54,7 @@
     "functions": 1,
     "discovered_code_bytes": 280,
     "syms": {
-      "func_01B033F8": "0x01B033F8",
+      "effect_sound_seq_init": "0x01B033F8",
       "particle_mgr_start": "0x01B03C70",
       "g_buf_7210": "0x01B07210",
       "g_buf_c960": "0x01B0C960",

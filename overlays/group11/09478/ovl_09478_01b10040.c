@@ -5,7 +5,7 @@
 extern void func_01B08D70(void *a0, float *a1, s32 a2);
 extern void func_01B09210(void *a0, s32 a1, void *a2, float *a3);
 extern u8 *func_01B0D958(s32 a0);
-extern void func_01B0A440(float (*a0)[4], float (*a1)[4]);
+extern void effect_copy_screen_camera_mtx(float (*a0)[4], float (*a1)[4]);
 extern void sceVu0RotTransPers(s32 *dst, float (*mat)[4], float *src, s32 a3);
 
 void ovl_09478_01b10040(u8 *a0)
@@ -48,7 +48,7 @@ void ovl_09478_01b10040(u8 *a0)
     }
 
     if (flag == 1) {
-        func_01B0A440(m1, m2);
+        effect_copy_screen_camera_mtx(m1, m2);
         sceVu0MulMatrix(m0, m1, m2);
         sceVu0RotTransPers(out, m0, vC0, 0);
         *(s32 *)(a0 + 276) = (out[0] >> 4) - 1792;

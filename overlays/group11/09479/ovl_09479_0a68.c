@@ -52,7 +52,7 @@ extern void func_01B02CB8(int, P8Motion *, const P8MotCmd *);
 extern void func_01B02D28(int, P8Motion *, const P8MotCmd *);
 extern int func_01B02D70(P8Motion *);
 extern void func_01B03010(P8Motion *, int);
-extern void func_01B03298(void *, int, int, int);
+extern void effect_se_play(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
@@ -93,7 +93,7 @@ int ovl_09479_0a68(void)
     ovl_09479_0cb8();
     D_01B05018 = 50;
     D_01B0501C = 0;
-    func_01B03298(res, 0, 64, 256);
+    effect_se_play(res, 0, 64, 256);
     func_01B02CB8(-1, &D_01B04F88, D_01B00620);
     effect_task_enqueue(effect_task_alloc(ovl_09479_0be0));
     return 0;

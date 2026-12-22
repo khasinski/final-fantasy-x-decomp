@@ -50,7 +50,7 @@ extern void yiSetBackColor(void *);
 
 extern void func_01B03C80(int, void *);
 extern void func_01B04200(int, void *, void *);
-extern void func_01B04828(void *);
+extern void effect_get_saved_back_color(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
@@ -89,7 +89,7 @@ void func_01B02198(void)
     particle_mgr_free(D_01B09558, &s->sub980);
     s->sub130.trans.f[1] = s->vecC10[1];
     s->sub000.trans.f[1] = s->vecC10[1];
-    func_01B04828(buf);
+    effect_get_saved_back_color(buf);
     yiSetBackColor(buf);
 }
 

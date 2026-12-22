@@ -27,9 +27,9 @@ void func_01B03890(int a0, void *a1, int a2);
 float func_01B03768(int a0);
 void func_01B00C58(void);
 void *func_01B036D8(int a0);
-void func_01B05B40(void *a0, int a1, int a2);
-void func_01B05858(void *a0, int a1, int a2, int a3);
-void func_01B05938(void *a0, void *a1, void *a2);
+void effect_vibrate_stream_play(void *a0, int a1, int a2);
+void effect_se_play(void *a0, int a1, int a2, int a3);
+void effect_sound_seq_init(void *a0, void *a1, void *a2);
 void *func_01B03710(int a0, int a1);
 float Ch_GetDataScale(void *a0);
 void func_01B09860(void *a0, int a1);
@@ -112,13 +112,13 @@ void func_01B01A68(void)
     int a1;
 
     if (D_01B0A2D8 != 0) {
-        func_01B05B40(D_01B10910, 0, 1);
+        effect_vibrate_stream_play(D_01B10910, 0, 1);
         a1 = 3;
     } else {
-        func_01B05B40(D_01B10910, 0, 2);
+        effect_vibrate_stream_play(D_01B10910, 0, 2);
         a1 = 1;
     }
-    func_01B05858(D_01B10910, a1, 0x40, 0x100);
+    effect_se_play(D_01B10910, a1, 0x40, 0x100);
 }
 
 void func_01B01AD0(void)
@@ -130,7 +130,7 @@ void func_01B01AD0(void)
     } else {
         a1 = 2;
     }
-    func_01B05858(D_01B10910, a1, 0x40, 0x100);
+    effect_se_play(D_01B10910, a1, 0x40, 0x100);
 }
 
 void func_01B01AF8(void)
@@ -160,7 +160,7 @@ void func_01B01AF8(void)
         }
         s1->rot.f[1] = ang;
         s0 = w->attachment;
-        func_01B05938(s0, D_01B10910, D_01B00658);
+        effect_sound_seq_init(s0, D_01B10910, D_01B00658);
         s1->attachment = s0;
     }
 }

@@ -18,7 +18,7 @@ extern u8 D_01B0A2F8;
 extern Ovl09474State_01b02bd8 *D_01B0A480;
 
 extern void yiSetBackColor(void *);
-extern void func_01B055C8(void *);
+extern void effect_get_saved_back_color(void *);
 extern void particle_mgr_free(void *, void *);
 extern void func_01B09A40(void *, int, int, float, float);
 
@@ -34,6 +34,6 @@ void func_01B02BD8(void) {
     s->obj[1].pos[1] = s->vecCD0[1];
     s->obj[0].pos[1] = s->vecCD0[1];
     s->obj[7].pos[1] += 3000.0f;
-    func_01B055C8(c);
+    effect_get_saved_back_color(c);
     yiSetBackColor(c);
 }

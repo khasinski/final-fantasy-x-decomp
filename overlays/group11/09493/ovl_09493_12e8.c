@@ -26,7 +26,7 @@ void ovl_09493_12e8(void)
     particle_mgr_start(D_01B08D60, s0, 4, 0, 0.09f, 0, 0);
     s0->rot.v.y = s1->f5710;
     s0->on_tick = D_01B01218;
-    func_01B047A0(s1->f5690, D_01B0F3A0, D_01B00760);
+    effect_sound_seq_init(s1->f5690, D_01B0F3A0, D_01B00760);
     s0->attachment = s1->f5690;
     func_01B08B18(s1->f1190, 0x32, 0, 1.0f, 0.5f);
 }

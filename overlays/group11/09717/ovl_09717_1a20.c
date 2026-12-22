@@ -128,7 +128,7 @@ extern void func_01B06650(ShapePlayer *, ShapeAnimation *);
 extern void func_01B02E08(int, int, int, void *);
 extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
-extern void func_01B04038(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float func_01B074A0(void);
 extern void func_01B08938(void *, int);
 extern void func_01B08BB0(ParticleShake *, int);
@@ -259,7 +259,7 @@ void ovl_09717_1e70(Ovl09717Obj *obj)
     float v[4];
     float f;
 
-    func_01B04038(m0, m1);
+    effect_copy_screen_camera_mtx(m0, m1);
     sceVu0InversMatrix(obj->m80, m1);
     v[0] = 0.0f;
     v[1] = 0.0f;

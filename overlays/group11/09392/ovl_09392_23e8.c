@@ -82,7 +82,7 @@ extern struct Oef2Hdr D_01B0F3B0;
 
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B08AB8(EffectScript *, EffectScriptWord *);
-extern void func_01B050E8(int);
+extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B09260(void *);
@@ -139,7 +139,7 @@ int func_01B023E8(void)
     func_01B02610();
     func_01B026B0();
     func_01B08AB8(&D_01B09890, D_01B006D8);
-    func_01B050E8(1);
+    effect_set_map_color_mod(1);
 
     task = effect_task_alloc(func_01B02508);
     task->group = 1;

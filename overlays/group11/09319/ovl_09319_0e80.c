@@ -31,7 +31,7 @@ extern void func_01B01360(P8Vec *, int);
 extern void *func_01B016F8(int);
 extern void func_01B018B0(int, P8Vec *, int);
 extern void func_01B030A0(int, P8Vec *, Work09319_09319 *);
-extern void func_01B03958(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_task_free(void *);
 extern int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
@@ -67,7 +67,7 @@ void ovl_09319_0e80(void *task)
             particle_mgr_start(D_01B056F8, eff, 0, 0.18f, 95, 0, effect_apply_damage_all);
             func_01B018B0(0, &eff->trans, 1);
             *(eff->rot.f + 1) = func_01B01788(0);
-            func_01B03958(w->sub60, D_01B0B310, D_01B006C0);
+            effect_sound_seq_init(w->sub60, D_01B0B310, D_01B006C0);
             eff->attachment = w->sub60;
             w->w10C = 90;
             w->w108 = 2;

@@ -28,7 +28,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 extern void func_01B00D98(s32, void *, s32);
 extern s32 func_01B00B48(s32);
-extern void func_01B02E40(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -57,7 +57,7 @@ s32 ovl_09118_0808(void)
             delay += 15;
             func_01B00D98(i, ctx->trans.f, 5);
             ctx->param.chr = func_01B00B48(i);
-            func_01B02E40(p5, D_01B0B120, D_01B00360);
+            effect_sound_seq_init(p5, D_01B0B120, D_01B00360);
             ctx->attachment = p5;
             ctx++;
             p5 += 64;

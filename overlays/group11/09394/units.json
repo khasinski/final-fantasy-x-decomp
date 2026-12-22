@@ -29,7 +29,7 @@
       "func_01B02678": "0x01B02678",
       "func_01B03628": "0x01B03628",
       "func_01B04118": "0x01B04118",
-      "func_01B044A8": "0x01B044A8",
+      "effect_set_map_color_mod": "0x01B044A8",
       "effect_task_alloc": "0x01B04C38",
       "effect_task_free": "0x01B04CB8",
       "effect_task_enqueue": "0x01B04E00",

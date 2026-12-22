@@ -27,9 +27,9 @@ extern float func_01B011B0(int);
 extern void func_01B012D8(int, P8Vec *, int);
 extern int func_01B01750(int);
 extern int func_01B01C18(int);
-extern void func_01B03108(int);
-extern void func_01B03380(void *, void *, void *);
-extern void func_01B03588(void *, int, int);
+extern void effect_set_map_color_mod(int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void effect_vibrate_stream_play(void *, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -90,7 +90,7 @@ int ovl_09207_09e0(void)
     ctx->trans.v.y -= 14.0f;
     {
         u8 *buf = p + 0x140000;
-        func_01B03380(buf, D_01B0C030, D_01B00580);
+        effect_sound_seq_init(buf, D_01B0C030, D_01B00580);
         ctx->attachment = buf;
     }
 
@@ -132,7 +132,7 @@ int ovl_09207_09e0(void)
 
     func_01B053D0(&D_01B05850[0], 1.0f, 0.5f, 8, 0);
     func_01B053D0(&D_01B05850[1], 0.5f, 1.0f, 16, 55);
-    func_01B03108(1);
+    effect_set_map_color_mod(1);
 
     D_01B05780.start[2] = 128;
     D_01B05780.start[1] = 128;
@@ -159,7 +159,7 @@ void ovl_09207_0e30(P8Task *a0)
 {
     if (D_01B05CC4 > 0) {
         if (--D_01B05CC4 == 0) {
-            func_01B03588(D_01B0C030, 0, 0);
+            effect_vibrate_stream_play(D_01B0C030, 0, 0);
         }
     }
     if (particle_mgr_update(&D_01B05CC8, D_01B06304) == 1) {

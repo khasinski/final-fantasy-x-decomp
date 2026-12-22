@@ -20,7 +20,7 @@ void func_01B04478(TrailFlight *item, float *rot, s32 idx) {
     *(sub->rot.f + 1) = rot[1];
     sub->param.chr = func_01B073A8(item->target);
     if (item->unk51C == 0) {
-        func_01B09608(&D_01C03DD0, D_01B00B68[idx], dst, 0x100);
+        effect_se_3d_play(&D_01C03DD0, D_01B00B68[idx], dst, 0x100);
     }
-    func_01B098A8(&D_01B17DF0, 1, 1);
+    effect_vibrate_stream_play(&D_01B17DF0, 1, 1);
 }

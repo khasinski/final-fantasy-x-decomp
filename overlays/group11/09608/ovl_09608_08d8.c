@@ -39,7 +39,7 @@ extern void func_01B01150(s32, float *, int);
 extern s32 func_01B01B50(s32);
 extern void func_01B02330(s32, int, float);
 extern void func_01B02B38(int, P8Motion *, const P8MotCmd *);
-extern void func_01B03118(void *, int, int, int);
+extern void effect_se_play(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -124,7 +124,7 @@ int func_01B008D8(void)
 
     /* DEBT(REG): Keep who live across the loop so it does not coalesce with s in s0. */
     __asm__("" : : "r"(who));
-    func_01B03118(g_buf_a130, 0, 0x40, 0x100);
+    effect_se_play(g_buf_a130, 0, 0x40, 0x100);
     effect_task_enqueue(effect_task_alloc(g_data_0c60));
     return 0;
 }

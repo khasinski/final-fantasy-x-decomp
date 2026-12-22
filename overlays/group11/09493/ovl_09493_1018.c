@@ -42,7 +42,7 @@ void ovl_09493_1018(void)
         s1->rot.v.y = s0->f5710;
         s1->trans.v.y = y;
     }
-    func_01B047A0(s0->f5650, D_01B0F3A0, D_01B00748);
+    effect_sound_seq_init(s0->f5650, D_01B0F3A0, D_01B00748);
     s1->attachment = s0->f5650;
     s0->fF50[0] = 0.0f;
     s0->fF50[2] = 0.0f;

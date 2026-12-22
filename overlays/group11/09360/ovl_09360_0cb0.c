@@ -36,10 +36,10 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern float func_01B01880(int);
 extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void func_01B019A8(int, void *, int);
-extern void func_01B03A50(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B07B30(void *, int, int, float, float);
-extern void func_01B037D8(int);
-extern void func_01B03970(void *, int, int, int);
+extern void effect_set_map_color_mod(int);
+extern void effect_se_play(void *, int, int, int);
 extern void func_01B07858(EffectScript *, EffectScriptWord *);
 extern void func_01B03390(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -85,7 +85,7 @@ int func_01B00CB0(void)
     s3->trans.v.y -= 0.5f;
     s3->rot.v.y = fs0;
     p1 = s4 + 0x180130;
-    func_01B03A50(p1, D_01B0DBB0, D_01B00658);
+    effect_sound_seq_init(p1, D_01B0DBB0, D_01B00658);
     s3->attachment = p1;
 
     s3 = &D_01B083E0[0];
@@ -102,16 +102,16 @@ int func_01B00CB0(void)
     }
     s3->trans.v.y -= 5.0f;
     p2 = s4 + 0x180170;
-    func_01B03A50(p2, D_01B0DBB0, D_01B00670);
+    effect_sound_seq_init(p2, D_01B0DBB0, D_01B00670);
     s3->attachment = p2;
 
     obj = (Obj9360 *)(s4 + 0x180000);
     D_01B0839C = obj;
     func_01B07B30(obj->subA0, 0x40, 0, 1.0f, 0.5f);
     func_01B07B30(obj->subE0, 0x34, 0x1C7, 0.5f, 1.0f);
-    func_01B037D8(1);
-    func_01B03970(D_01B0DBB0, 0, 0x40, 0x100);
-    func_01B03970(D_01B0DBB0, 1, 0x40, 0x100);
+    effect_set_map_color_mod(1);
+    effect_se_play(D_01B0DBB0, 0, 0x40, 0x100);
+    effect_se_play(D_01B0DBB0, 1, 0x40, 0x100);
     func_01B07858(&D_01B08318, D_01B00698);
     func_01B03390(-1, &D_01B08378, D_01B00760);
 

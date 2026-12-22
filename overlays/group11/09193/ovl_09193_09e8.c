@@ -22,7 +22,7 @@ extern void sceVu0InterVectorXYZ(P8Vec *, P8Vec *, P8Vec *, float);
 extern void fn_ovl_0d98(P8Task *);
 extern void fn_ovl_1230(int, P8Vec *, int);
 extern void fn_ovl_2c18(int, P8Motion *, const P8MotCmd *);
-extern void fn_ovl_32d8(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
@@ -75,7 +75,7 @@ int ovl_09193_09e8(void) {
     obj->rot.v.y = ang.v.y;
     obj->offset.v.z = -10.0f;
     slot = p + 0x180040;
-    fn_ovl_32d8(slot, g_ovl_res, g_ovl_dat_0590);
+    effect_sound_seq_init(slot, g_ovl_res, g_ovl_dat_0590);
     obj->attachment = slot;
 
     obj = &g_ovl_objs[0];

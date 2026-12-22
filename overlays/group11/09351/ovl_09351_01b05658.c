@@ -6,7 +6,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void effect_apply_damage(void *, int);
 extern void func_01B07468(int, int);
 extern void func_01B07318(int, int);
-extern void func_01B08208(void *, int, void *, int);
+extern void effect_se_3d_play(void *, int, void *, int);
 
 void func_01B05658(ParticleModel *model)
 {
@@ -17,6 +17,6 @@ void func_01B05658(ParticleModel *model)
     func_01B07468(index, 0);
     func_01B07588(index, 6);
     func_01B07318(index, 1);
-    func_01B08208(D_01BE9C10, 3, target->position, 0x100);
+    effect_se_3d_play(D_01BE9C10, 3, target->position, 0x100);
     target->finished = 1;
 }

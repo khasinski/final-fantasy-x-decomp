@@ -6,7 +6,7 @@ extern int g_cnt_ee8[2];
 extern void *g_fn_13e8(void *, void *, void *, void *, void *, void *, void *, void *, void *);
 extern float g_fn_4a18(void);
 extern void g_fn_6aa0(int, int, void *);
-extern void g_fn_7c70(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *g_fn_8bb8(int);
 extern void effect_task_free(void *);
 extern float g_fn_8c48(int);

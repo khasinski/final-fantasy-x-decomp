@@ -2913,8 +2913,8 @@
       "func_01B01AA8": "0x01B01AA8",
       "func_01B01CF8": "0x01B01CF8",
       "func_01B036E0": "0x01B036E0",
-      "func_01B03B28": "0x01B03B28",
-      "func_01B03DA0": "0x01B03DA0",
+      "effect_set_map_color_mod": "0x01B03B28",
+      "effect_sound_seq_init": "0x01B03DA0",
       "effect_task_alloc": "0x01B042B8",
       "effect_task_enqueue": "0x01B04480",
       "particle_mgr_init": "0x01B04540",
@@ -2993,7 +2993,7 @@
       "D_01B06D28": "0x01B06D28",
       "D_01B06D30": "0x01B06D30",
       "D_01B06D34": "0x01B06D34",
-      "func_01B033C8": "0x01B033C8"
+      "effect_copy_screen_camera_mtx": "0x01B033C8"
     }
   },
   {

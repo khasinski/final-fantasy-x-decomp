@@ -13,7 +13,7 @@ extern P8PObj g_ovl_ctx[];
 extern void particle_mgr_init(void *, void *, void *, int);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_1058(int, void *, int);
-extern void fn_ovl_3100(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0ad0(P8Task *);
@@ -34,7 +34,7 @@ int ovl_09098_0b28(void)
     fn_ovl_1058(-1, &ctx->trans.v.x, 0);
     ctx->trans.v.y -= 12.0f;
     p += 0x160000;
-    fn_ovl_3100(p, res, g_ovl_dat_0680);
+    effect_sound_seq_init(p, res, g_ovl_dat_0680);
     ctx->attachment = p;
     ctx++;
     particle_mgr_start(mgr, ctx, 1, 20, 0.05f, 0, 0);

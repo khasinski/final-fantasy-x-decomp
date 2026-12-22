@@ -7,7 +7,7 @@ extern P8PppMgr D_01B0BF48;
 extern MeshEffect09630 *D_01B0C0B0;
 
 extern void func_01B02538(void);
-extern void func_01B06478(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, float *);
 extern void func_01B01840(void *, void *, void *, s32, s32, s32);
 extern void particle_mgr_free(void *, void *);
@@ -32,7 +32,7 @@ void func_01B04200(P8Task *task) {
     *p = ang;
     func_01B02538();
 
-    func_01B06478(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     sceVu0UnitMatrix(m0);
     m0[10] = 0.002f;
     m0[5] = 0.002f;

@@ -6,7 +6,7 @@
 extern u8 D_01B00598[];
 extern s32 D_01B093BC;
 
-extern void func_01B053D0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void func_01B08DB8(TargetTrack *, s32);
 
 void func_01B02780(void) {
@@ -69,7 +69,7 @@ void func_01B02780(void) {
             object->param.chr = func_01B030D8(i);
 
             attachment = base->attachments[i];
-            func_01B053D0(attachment, D_01B10250, D_01B00598);
+            effect_sound_seq_init(attachment, D_01B10250, D_01B00598);
             flag = D_01B093BC;
             object->attachment = attachment;
 

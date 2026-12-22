@@ -22,7 +22,7 @@
       "fn_ovl_1678": "0x01B01698",
       "fn_ovl_17a0": "0x01B017C0",
       "fn_ovl_1bf0": "0x01B01C10",
-      "fn_ovl_3848": "0x01B03868",
+      "effect_sound_seq_init": "0x01B03868",
       "particle_mgr_start": "0x01B040E0",
       "particle_mgr_get_shape_anim": "0x01B04670",
       "fn_ovl_4df0": "0x01B04E10",

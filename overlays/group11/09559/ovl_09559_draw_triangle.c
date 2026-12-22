@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 extern int D_01B000E0;
 extern float D_01B000F0[3][4], D_01B00120;
-extern void func_01B02450(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern u8 *func_01B02810(int);
 extern int sceVu0ClipScreen3(void *, void *, void *);
 
@@ -40,7 +40,7 @@ void func_01B03800(void) {
         return;
     func_002DA610(0, 0);
     channel = sceDmaGetChan(2);
-    func_01B02450(projection, view);
+    effect_copy_screen_camera_mtx(projection, view);
     actor = func_01B02810(-1);
     p = (Qword *)0x70000000;
     p->q = 0;

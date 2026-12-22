@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern void g_fn_7c70(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void func_01B04B40(u8 *a0)
 {
@@ -10,7 +10,7 @@ void func_01B04B40(u8 *a0)
     float v[4];
     u8 *p80 = a0 + 0x80;
 
-    g_fn_7c70(m0, m1);
+    effect_copy_screen_camera_mtx(m0, m1);
     sceVu0InversMatrix(p80, m1);
     v[0] = 0.0f;
     v[1] = 0.0f;

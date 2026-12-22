@@ -7,7 +7,7 @@ extern u8 D_01B004F0[];
 
 extern void func_01B046E0(s32, s32);
 extern void func_01B03EF8(s32, float (*)[4]);
-extern void func_01B05A50(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_apply_damage(s32, s32);
 
 void func_01B03200(void) {
@@ -76,7 +76,7 @@ void func_01B03200(void) {
         actor->selectionIndex = i;
         actor->update = func_01B03110;
         if (i == 0) {
-            func_01B05A50(attachment, &D_01B0FCB0, D_01B004F0);
+            effect_sound_seq_init(attachment, &D_01B0FCB0, D_01B004F0);
             actor->attachment = attachment;
         }
         delay = func_002EFD78() % 5;

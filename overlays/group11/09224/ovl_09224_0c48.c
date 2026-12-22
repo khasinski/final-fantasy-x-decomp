@@ -50,7 +50,7 @@ void ovl_09224_0da0(Flight *flight)
         ang += 6.2831855f;
     }
     s1->rot.v.y = ang;
-    func_01B03308(D_01B06030, D_01B0B910, D_01B00400);
+    effect_sound_seq_init(D_01B06030, D_01B0B910, D_01B00400);
     s1->attachment = D_01B06030;
     D_01B06074 = 1;
 }

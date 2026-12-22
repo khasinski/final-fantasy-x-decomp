@@ -15,7 +15,7 @@
       "func_01B01B50": "0x01B01B50",
       "func_01B02330": "0x01B02330",
       "func_01B02B38": "0x01B02B38",
-      "func_01B03118": "0x01B03118",
+      "effect_se_play": "0x01B03118",
       "effect_task_alloc": "0x01B03710",
       "effect_task_enqueue": "0x01B038D8",
       "particle_mgr_init": "0x01B03998",

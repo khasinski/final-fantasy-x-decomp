@@ -10,7 +10,7 @@ extern void *D_01B0C0BC;
 
 void func_01B09430(s32);
 void func_01B08620(void *, void *);
-void func_01B06478(void *, void *);
+void effect_copy_screen_camera_mtx(void *, void *);
 void func_01B06658(void *);
 void func_01B02710(void);
 void *func_01B04BF0(s32);
@@ -43,7 +43,7 @@ void ovl_09630_01b03d10(void) {
     func_01B09430(0);
     sceVu0UnitMatrix(m_110);
     func_01B08620(m_110, work->mesh.rotation.vectors.overlay);
-    func_01B06478(m_10, m_50);
+    effect_copy_screen_camera_mtx(m_10, m_50);
 
     advance_mesh_blend(work);
     finalWeight = work->blend.finalWeight;

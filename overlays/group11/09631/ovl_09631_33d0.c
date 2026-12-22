@@ -11,7 +11,7 @@ void func_01B05138(int a0, void *a1, void *a2);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B09A88(BlurTrack *a0, int a1);
 void func_01B09B90(ParticleShake *a0, int a1);
-void func_01B057B8(int a0);
+void effect_set_map_draw_group2(int a0);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -60,5 +60,5 @@ void func_01B033D0(void)
     q->curve[0][2] = 0.0f;
     q->curve[1][2] = 0.0f;
     q->flags |= 3;
-    func_01B057B8(1);
+    effect_set_map_draw_group2(1);
 }

@@ -101,7 +101,7 @@ void func_01B049C8(s32, s32);
 void func_01B04ED0(s32, void *);
 void func_01B05450(s32, void *, void *);
 extern int func_01B05700(P8Motion *);
-void func_01B05A90(s32);
+void effect_set_map_color_mod(s32);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_free(void *);
 void effect_task_enqueue(P8Task *);
@@ -150,7 +150,7 @@ s32 func_01B01758(void)
     func_01B01C98();
     func_01B09B10(&D_01B0AAA8, D_01B007D0);
     func_01B09B10(&D_01B0AB08, D_01B00D80);
-    func_01B05A90(1);
+    effect_set_map_color_mod(1);
     t = effect_task_alloc(func_01B018F8);
     t->group = 1;
     effect_task_enqueue(t);

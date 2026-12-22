@@ -33,7 +33,7 @@ extern void fn_ovl_0bc8(void);
 extern int fn_ovl_0c60(int);
 extern void fn_ovl_1290(void);
 extern void fn_ovl_3298(int, P8Motion *, const P8MotCmd *);
-extern void fn_ovl_36e0(int);
+extern void effect_set_map_color_mod(int);
 extern OvlTaskObj_09391_0960 *effect_task_alloc(void *);
 extern void effect_task_enqueue(OvlTaskObj_09391_0960 *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -78,7 +78,7 @@ int ovl_09391_0960(void)
     }
     fn_ovl_5c50(g_ovl_6460, 1.0f, 0.5f, 8, 0);
     fn_ovl_5c50(g_ovl_6460 + 0x40, 0.5f, 1.0f, 16, delay + 20);
-    fn_ovl_36e0(1);
+    effect_set_map_color_mod(1);
     t = effect_task_alloc((void *)fn_ovl_0b98);
     t->b18 = 1;
     effect_task_enqueue(t);

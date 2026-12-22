@@ -15,8 +15,8 @@ extern void fn_ovl_0fc0(int, void *, int);
 extern void MsScreenOffset(float, float);
 extern int particle_mgr_update(void *, void *);
 extern int fn_ovl_2a60(P8Motion *);
-extern void fn_ovl_3260(void *, float *);
-extern int fn_ovl_30c0(void *);
+extern void effect_vec_copy(void *, float *);
+extern int effect_sound_seq_update(void *);
 extern void fn_ovl_1fe8(int, int, int);
 extern void fn_ovl_0860(P8Task *);
 
@@ -62,8 +62,8 @@ void ovl_09332_0998(P8Task *t)
         fn_ovl_2a60(&g_ovl_snd[i]);
     }
     fn_ovl_0fc0(-1, pos, 0);
-    fn_ovl_3260(g_ovl_dat_4420, pos);
-    r1 = fn_ovl_30c0(g_ovl_dat_4420);
+    effect_vec_copy(g_ovl_dat_4420, pos);
+    r1 = effect_sound_seq_update(g_ovl_dat_4420);
     if (r0 == 1 && r1 == 1 && g_ovl_snd[0].done == 1 && g_ovl_snd[1].done == 1) {
         fn_ovl_1fe8(0, 0, 1);
         fn_ovl_1fe8(0, 1, 1);

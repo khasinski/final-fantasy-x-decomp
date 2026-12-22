@@ -26,7 +26,7 @@ extern void MsEffectTerminate(int);
 extern void func_01B00E28(void);
 extern void func_01B01030(void);
 extern int func_01B04678(P8Motion *);
-extern void func_01B04A08(int);
+extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
@@ -55,7 +55,7 @@ int func_01B00BF8(void)
     particle_mgr_init(ctx, D_01B00040, base, 0x40000);
     func_01B00E28();
     func_01B08A88(&D_01B091C8, D_01B00628);
-    func_01B04A08(1);
+    effect_set_map_color_mod(1);
     t = effect_task_alloc(func_01B00D08);
     t->group = 1;
     effect_task_enqueue(t);

@@ -45,7 +45,7 @@ extern void ovl_fade(void *, int, int, float, float);
 extern float ovl_bezier(float, float, float, float, float, float);
 extern void ovl_set_pos(int, void *);
 extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
-extern void ovl_init_7b0(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_6f68(void *, int);
 
 void ovl_09491_0ed8(void)
@@ -118,7 +118,7 @@ void ovl_09491_10e8(void)
     particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
     ovl_get_pos(0, obj->posd0, 4);
     obj->fc4 = w->f7f0;
-    ovl_init_7b0(w->sub7b0, g_res_data, tbl);
+    effect_sound_seq_init(w->sub7b0, g_res_data, tbl);
     obj->f110 = w->sub7b0;
 
     p = &w->sub630;

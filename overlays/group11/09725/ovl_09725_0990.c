@@ -25,10 +25,10 @@ extern float fn_ovl_0fa0(int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_10c8(int, void *, int);
 extern int fn_ovl_0e78(int);
-extern void fn_ovl_3170(P8SoundSequence *, void *, P8SeqCmd *);
+extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
 extern void fn_ovl_44e8(float, float);
 extern void fn_ovl_4db8(P8Fade *, float, float, int, int);
-extern void fn_ovl_2ef8(int);
+extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -64,7 +64,7 @@ int ovl_09725_0990(void)
         obj->rot.v.y = heading;
         obj->param.chr = fn_ovl_0e78(slot);
         hit = (P8HitSound *)(heap + 0x200000) + i;
-        fn_ovl_3170(&hit->sound, &g_res_data, g_tbl_540);
+        effect_sound_seq_init(&hit->sound, &g_res_data, g_tbl_540);
         obj->attachment = &hit->sound;
         obj->slotCallbacks = g_tbl_478;
         obj++;
@@ -75,7 +75,7 @@ int ovl_09725_0990(void)
     g_fade_5010[0].end[2] = 0.45f;
     fn_ovl_4db8(&g_fade_5010[1], 0.33f, 1.0f, 0x10, delay + 0x14);
     g_fade_5010[1].start[2] = 0.45f;
-    fn_ovl_2ef8(1);
+    effect_set_map_color_mod(1);
     effect_task_enqueue(effect_task_alloc(fn_ovl_0c08));
     return 0;
 }

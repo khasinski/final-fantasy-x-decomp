@@ -10,7 +10,7 @@ static __inline__ TrailPoint4 *trailPosition(ModelTrail *trail, int index)
 
 extern ShapeDrawParams D_01B012F0;
 
-extern void func_01B05268(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void func_01B01E38(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
@@ -32,7 +32,7 @@ void func_01B01E38(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
     float segLen;
     TrailFrame *fr;
 
-    func_01B05268(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     fr = &tr->res->frames[tr->frame];
     if (tr->active != 0) {
         tr->timer -= 512;

@@ -90,8 +90,8 @@ void func_01B04D78(s32, s32, float);
 void func_01B04E08(s32, void *);
 void func_01B05388(s32, void *, void *);
 extern int func_01B05638(P8Motion *);
-void func_01B059C8(s32);
-void func_01B059E8(s32);
+void effect_set_map_color_mod(s32);
+void effect_set_map_render(s32);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_free(void *);
 void effect_task_enqueue(P8Task *);
@@ -133,7 +133,7 @@ s32 func_01B01608(void)
     func_01B019E8();
     func_01B09A48(&D_01B0A7E8, D_01B00848);
     func_01B09A48(&D_01B0A848, D_01B00CF0);
-    func_01B059C8(1);
+    effect_set_map_color_mod(1);
     t = effect_task_alloc(func_01B01748);
     t->group = 1;
     effect_task_enqueue(t);
@@ -238,7 +238,7 @@ void func_01B01A58(void)
     MsPauseChrEffectAll(1);
     func_0029A890();
     func_01B046F0(-1);
-    func_01B059E8(1);
+    effect_set_map_render(1);
 }
 
 void func_01B01AC8(void *a0, s32 a1)

@@ -53,8 +53,8 @@ void func_01B05E50(P8Task *arg0) {
             for (i = 0; i < s->current->count; i++) {
                 effect_apply_damage(func_01B073A8(s->current->targets[i]), 0);
             }
-            func_01B098A8(D_01B17DF0, 1, 2);
-            func_01B09608(D_01C03DD0, 0x12, p270, 0x100);
+            effect_vibrate_stream_play(D_01B17DF0, 1, 2);
+            effect_se_3d_play(D_01C03DD0, 0x12, p270, 0x100);
         } else {
             type = 4;
         }

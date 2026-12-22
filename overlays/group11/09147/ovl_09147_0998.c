@@ -1,14 +1,14 @@
 /* Shared 09147-family task teardown helper (60 B). */
 
-extern void fn_ovl_2ed8(void *);
-extern void fn_ovl_2f28(int);
-extern void fn_ovl_2e78(void);
+extern void effect_restore_screen_color(void *);
+extern void effect_set_map_color_mod(int);
+extern void effect_clear_blur_and_offset(void);
 extern int fn_ovl_0af0(void *);
 
 int ovl_09147_0998(void *a)
 {
-    fn_ovl_2ed8(a);
-    fn_ovl_2f28(0);
-    fn_ovl_2e78();
+    effect_restore_screen_color(a);
+    effect_set_map_color_mod(0);
+    effect_clear_blur_and_offset();
     return fn_ovl_0af0(a);
 }

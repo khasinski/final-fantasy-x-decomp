@@ -11,7 +11,7 @@ typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 extern u8 g_ovl_dat_04c8[];
 
 extern float fn_ovl_1bf0(int);
-extern void fn_ovl_3848(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_4df0(void *, void *, void *);
 extern void fn_ovl_5668(AnimatedTrail *, ShapeAnimation *, float *);
 
@@ -33,7 +33,7 @@ void ovl_09176_0c30(BeamWork *work)
     MMI_COPY_VEC_A3(work->projectile.trans.f, p0);
     work->projectile.rot.v.y = fn_ovl_1678(0);
     work->projectile.param.chr = fn_ovl_1550(work->target);
-    fn_ovl_3848(work->attachment, &g_ovl_res, g_ovl_dat_04c8);
+    effect_sound_seq_init(work->attachment, &g_ovl_res, g_ovl_dat_04c8);
     work->projectile.attachment = work->attachment;
 
     dx = (p1[0] - p0[0]) / 3.0f;

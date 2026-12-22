@@ -14,7 +14,7 @@
       "fn_ovl_1300": "0x01B01300",
       "fn_ovl_1428": "0x01B01428",
       "fn_ovl_2e10": "0x01B02E10",
-      "fn_ovl_34d0": "0x01B034D0",
+      "effect_sound_seq_init": "0x01B034D0",
       "effect_task_alloc": "0x01B039E8",
       "effect_task_enqueue": "0x01B03BB0",
       "particle_mgr_init": "0x01B03C70",

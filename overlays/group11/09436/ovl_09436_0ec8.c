@@ -15,7 +15,7 @@ extern u8 D_01B10360[];
 extern u8 D_01BD9FC0[];
 
 extern void func_01B010E0(void);
-extern void func_01B04A58(int);
+extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(void *, void *, void *, int);
@@ -34,7 +34,7 @@ extern void func_01B08AD8(EffectScript *, EffectScriptWord *);
 #define SHARED_S10 func_01B08AD8
 #define SHARED_S11 D_01B092D8
 #define SHARED_S12 D_01B007A0
-#define SHARED_S13 func_01B04A58
+#define SHARED_S13 effect_set_map_color_mod
 #define SHARED_S14 effect_task_alloc
 #define SHARED_S15 D_01B00FC8
 #define SHARED_S16 effect_task_enqueue

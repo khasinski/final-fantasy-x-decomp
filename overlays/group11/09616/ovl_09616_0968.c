@@ -19,7 +19,7 @@ extern void fn_ovl_0f88(int, void *, int);
 extern float fn_ovl_0e60(int);
 extern int fn_ovl_0d38(int);
 extern int fn_ovl_1988(int);
-extern void fn_ovl_3030(void *, void *, void *);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void fn_ovl_0b38(P8Task *);
@@ -49,7 +49,7 @@ int ovl_09616_0968(void)
             ctx->on_tick = fn_ovl_0b90;
         }
         q = p + ((i << 6) + 0x140000);
-        fn_ovl_3030(q, g_ovl_res, g_ovl_dat_0518);
+        effect_sound_seq_init(q, g_ovl_res, g_ovl_dat_0518);
         ctx->attachment = q;
         delay += 15;
     }
