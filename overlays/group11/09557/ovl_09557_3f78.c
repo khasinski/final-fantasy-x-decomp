@@ -25,7 +25,7 @@ typedef struct {
     u8 b1B;
 } NodeA28;
 
-extern int D_01B0004C;
+extern void *D_01B0004C;
 extern u8 D_01B00050[];
 extern struct Oef2Hdr *D_01B00640;
 extern u8 D_01B00A10[];
@@ -71,7 +71,7 @@ int func_01B03FD8(void)
     void *p;
 
     func_01B02860();
-    D_01B0004C = (int)D_01CADF80;
+    D_01B0004C = D_01CADF80;
     p = D_01B00A10;
     func_01B0F498(&p);
     m.p0 = &D_01B00A28;
