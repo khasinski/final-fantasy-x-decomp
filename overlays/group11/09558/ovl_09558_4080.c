@@ -68,7 +68,7 @@ void func_01B04080(CharacterEffect *s, CharacterNode *source, EgoStdMat *transfo
         s->f114 = (1.0f / scale->v.w) * -4.5f;
         s->f118 = (1.0f / scale->v.w) * -3.2f;
     }
-    res = func_002B49A0(D_01B007A8, 2, 0xD);
+    res = op_oef2_a_get(D_01B007A8, 2, 0xD);
     initDraw(draw, (EgoNode *)D_01B00B98, source, transform, light, res);
     buildModel(draw, buffer, size);
     s->source = source;

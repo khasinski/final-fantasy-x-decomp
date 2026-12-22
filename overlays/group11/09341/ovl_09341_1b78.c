@@ -180,7 +180,7 @@ again:
             s32 k2;
             r_3_1 = (u8 *)0x01B00000;
             __asm__ volatile("" : "+r"(a1)); /* DEBT(ORDER): schedule li a1,2 between lui v1 and lw a0,1400(v1) */
-            ret = func_002B49A0(*(void **)(r_3_1 + 0x578), a1, 6);
+            ret = op_oef2_a_get(*(void **)(r_3_1 + 0x578), a1, 6);
             k2 = 2;
             a0p = &msg;
             __asm__("" : "+r"(a0p)); /* DEBT(ORDER): keep move a0,sp before sw v1,4(sp) */
@@ -190,7 +190,7 @@ again:
             func_01B02960(a0p);
         }
 
-        msg.w[1].p = func_002B49A0(D_01B00578_b, 3, 6);
+        msg.w[1].p = op_oef2_a_get(D_01B00578_b, 3, 6);
         msg.w[0].p = p1240;
         func_01B029B8(&msg);
 

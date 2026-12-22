@@ -82,7 +82,7 @@ SpawnParticle_09420_u24d0 *func_01B024D0(void *a0, void *a1, float *a2)
 int func_01B026D8(void)
 {
     func_01B03858(D_01B04590);
-    D_01B01164 = (u8 *)func_002B49A0(D_01B00874, 4, 0);
+    D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
     func_01B03DE8(&D_01B011E0, D_01B0116C, 100);
     func_01B040D0(&D_01B011E0, 0, 0.0f, 0.0f);
     return 1;
@@ -125,7 +125,7 @@ int func_01B02758(PPool_09420 *pool)
 int func_01B02978(void)
 {
     func_01B03858(D_01B045B0);
-    D_01B01164 = (u8 *)func_002B49A0(D_01B00874, 4, 0);
+    D_01B01164 = (u8 *)op_oef2_a_get(D_01B00874, 4, 0);
     func_01B03DE8(&D_01B01170, D_01B01168, 100);
     func_01B040D0(&D_01B01170, 0, 0.0f, 0.0f);
     return 1;

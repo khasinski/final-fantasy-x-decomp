@@ -309,8 +309,8 @@ top:
             break;
         }
         call_4110(&g_930, g_29a0, 0, 0, 0, g_908);
-        g_930.p54 = func_002B49A0(g_500, 9, 0);
-        g_930.p58 = func_002B49A0(g_500, 9, 0);
+        g_930.p54 = op_oef2_a_get(g_500, 9, 0);
+        g_930.p58 = op_oef2_a_get(g_500, 9, 0);
         s->phase++;
         s->timer = 0;
         break;

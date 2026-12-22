@@ -14,7 +14,7 @@ void func_01B01AC0(void)
     void *s0;
     void *a1;
 
-    D_01B00E90 = func_002B49A0(D_01B009C0, 4, 0);
+    D_01B00E90 = op_oef2_a_get(D_01B009C0, 4, 0);
     func_002EF0D0(D_01B00EA0, 0, 0x30);
     *(s16 *)(D_01B00EA0 + 2) = 0x80;
     s0 = D_01B00EE0;

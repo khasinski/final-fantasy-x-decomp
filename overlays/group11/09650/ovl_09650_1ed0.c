@@ -30,7 +30,7 @@ void ovl_09650_1ed0(void)
     float ang;
     u8 *s0;
 
-    s2 = (u8 *)func_002B49A0(D_01B0FB90, 4, 0);
+    s2 = (u8 *)op_oef2_a_get(&D_01B0FB90, 4, 0);
     min_z = 50000.0f;
     max_z = -50000.0f;
     s1 = s2 + *(s32 *)(s2 + 4);

@@ -3,7 +3,8 @@
 
 #include "ovl_resident.h"
 extern u32 D_00307F2C;
-extern u8 D_01B17DF0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B17DF0;
 
 extern void func_01B0B458(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0D948(void);
@@ -17,7 +18,7 @@ void func_01B03A10(float *pos) {
         return;
     }
 
-    tex = func_002B49A0(D_01B17DF0, 9, 0);
+    tex = op_oef2_a_get(&D_01B17DF0, 9, 0);
     func_01B0B458(&p->animation, tex);
     p->pos[0] = pos[0] + op_random(2.0f);
     p->pos[1] = pos[1];

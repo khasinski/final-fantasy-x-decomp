@@ -34,7 +34,7 @@ extern void op_oef2_set2(char *);
 extern int op_oef2_tex_clut_cue_multi(void *, u16, u16, int);
 struct Oef2Hdr;
 extern int op_oef2_sound_cue_multi(struct Oef2Hdr *, u16, u16, int);
-extern void *op_oef2_a_get(void *, int, int);
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern int Ch_DataRead(int);

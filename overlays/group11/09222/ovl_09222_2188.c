@@ -260,7 +260,7 @@ void func_01B02188(u8 *s1)
         a1v = 4;
         *(float *)(s1 + 0x534) = f0;
         a2v = 0;
-        res = func_002B49A0(a0p, a1v, a2v);
+        res = op_oef2_a_get(a0p, a1v, a2v);
     }
 
     {

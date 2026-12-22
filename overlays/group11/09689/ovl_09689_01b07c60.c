@@ -57,7 +57,7 @@ void func_01B07C60(OvlEmitter *a0, void *a1) {
     func_01B11D08(&arg);
 
     a0->flagE7C = 0;
-    a0->pE50 = func_002B49A0(D_01B00618, 9, 0);
+    a0->pE50 = op_oef2_a_get(D_01B00618, 9, 0);
     a0->pE80 = a1;
     a0->stateE6C = 0;
 }

@@ -40,7 +40,7 @@ void func_01B063B8(TaskArg63B8 *s2) {
     *(float *)(s4 + 0x18) += 1.0f / 30.0f;
     switch (*(u8 *)(s4 + 0x1C)) {
     case 0: {
-        void *tex = func_002B49A0(D_01B00668, 5, 0);
+        void *tex = op_oef2_a_get(D_01B00668, 5, 0);
         TkSetVibrateStream(7, 1, tex);
         *(float *)(s4 + 0x18) = 0.0f;
         *(u8 *)(s4 + 0x1C) = 1;

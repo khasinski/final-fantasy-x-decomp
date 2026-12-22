@@ -188,7 +188,7 @@ int ovl_09464_2780(void)
     pppInitEnv(&D_01B0F778, D_01B0F7A4, D_01B73C20, 0x100000);
     op_oef2_tex_clut_cue_multi(scene->resource, 0, 1000, 2);
     op_oef2_sound_cue_multi(scene->resource, 0, 1000, 2);
-    op_oef2_stream_cue(func_002B49A0(scene->resource, 6, 2), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(scene->resource, 6, 2), 0, 2);
     func_01B01EF8();
     func_01B025C0();
     func_01B02720();

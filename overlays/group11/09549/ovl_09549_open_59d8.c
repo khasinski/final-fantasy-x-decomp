@@ -37,7 +37,7 @@ extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 void func_01B059D8(void)
 {
     func_01B063F0(D_01B07068);
-    D_01B005F0 = func_002B49A0(D_01B004B8, 4, 0);
+    D_01B005F0 = op_oef2_a_get(D_01B004B8, 4, 0);
     func_002EF0D0(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;
@@ -80,7 +80,7 @@ int func_01B05B60(void *a0)
     if (D_01B051A0 == 0) {
         func_01B06420(D_01B07088);
     }
-    D_01B005F0 = func_002B49A0(D_01B004B8, 4, 0);
+    D_01B005F0 = op_oef2_a_get(D_01B004B8, 4, 0);
     func_002EF0D0(&D_01B00600, 0, 0x30);
     D_01B00600.draw.flags = 0x80;
     D_01B00600.draw.color.word = 0x80808080;

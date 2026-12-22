@@ -140,7 +140,7 @@ void func_01B018B8(EffectScript *command)
         MMI_COPY_VEC_A3(dst, pos);
         w->moveFrames = 0x15;
         effect = &w->effect;
-        func_01B08E20(effect, D_01B0F660, D_01B00428, 1);
+        func_01B08E20(effect, &D_01B0F660, D_01B00428, 1);
         effect->word54 = -1;
         command->state = EFFECT_SCRIPT_RUNNING;
     }
@@ -180,7 +180,7 @@ void func_01B019B8(void)
         slot->colorFrame = -0x10;
         slot->endColor.rgba[3] = 0;
     }
-    animation = func_002B49A0(D_01B0F660, 9, 0);
+    animation = op_oef2_a_get(&D_01B0F660, 9, 0);
     slot = func_01B08920();
     if (slot != 0) {
         func_01B06430(&slot->animation, animation);

@@ -19,8 +19,9 @@ typedef union {
 
 extern void *Sg_PacketGetPtr(void);
 extern void func_002DA610(int, int);
-extern u64 *op_oef2_a_get(void *, int, int);
-extern char TEXTURE_TABLE[];
+struct Oef2Hdr;
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
+extern struct Oef2Hdr TEXTURE_TABLE;
 extern void GET_PROJECTION_MATRICES(Matrix, Matrix);
 extern void LIGHT_MATRIX(Matrix);
 extern void PROJECT_VERTICES(Vec *, Vec *, int);
@@ -162,7 +163,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(secondAlpha << 7) / (int)color[2];
-    tex = *op_oef2_a_get(TEXTURE_TABLE, 2, 14);
+    tex = *(u64 *)op_oef2_a_get(&TEXTURE_TABLE, 2, 14);
 
     /* Prefill both scratchpad banks with 20 triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ). */
     for (; j < 2; j = next) {

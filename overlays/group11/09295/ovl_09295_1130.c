@@ -52,7 +52,7 @@ void ovl_09295_1130(P8CharacterPath *arg)
         v20[2] = op_random(5.0f);
         copy_vec(v10, v00);
         func_01B05118(v30, v10, v20);
-        func_01B056A8(&p->animation, func_002B49A0(D_01B0DC20, 9, 0));
+        func_01B056A8(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 0));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];
@@ -79,7 +79,7 @@ void ovl_09295_1130(P8CharacterPath *arg)
         v20[2] = op_random(5.0f) - 10.0f;
         copy_vec(v10, v00);
         func_01B05118(v30, v10, v20);
-        func_01B056A8(&p->animation, func_002B49A0(D_01B0DC20, 9, 1));
+        func_01B056A8(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 1));
         p->pos.x = v10[0];
         p->update = 0;
         p->pos.y = v00[1] - 4.0f;
@@ -114,7 +114,7 @@ void ovl_09295_1130(P8CharacterPath *arg)
         v20[2] = op_random(5.0f) - 10.0f;
         copy_vec(v10, v00);
         func_01B05118(v30, v10, v20);
-        func_01B056A8(&p->animation, func_002B49A0(D_01B0DC20, 9, 2));
+        func_01B056A8(&p->animation, op_oef2_a_get(&D_01B0DC20, 9, 2));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];

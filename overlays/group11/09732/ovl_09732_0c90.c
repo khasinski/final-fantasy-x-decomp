@@ -23,7 +23,8 @@ typedef struct {
 extern P8PObj *g_78bc;
 extern SpawnTbl9732 g_4f0[];
 extern u8 g_7818[];
-extern u8 g_res_data[];
+struct Oef2Hdr;
+extern struct Oef2Hdr g_res_data;
 extern int g_510[];
 
 extern int ovl_3bc0(void *, void *, int, int, float, int, int);
@@ -57,7 +58,7 @@ void ovl_09732_0d20(void)
     if (p == 0) {
         return;
     }
-    ovl_4f88(&p->animation, func_002B49A0(g_res_data, 9, 0));
+    ovl_4f88(&p->animation, op_oef2_a_get(&g_res_data, 9, 0));
     tmp[0] = op_random(2.0f) * 1000.0f;
     tmp[1] = op_random(1.0f) * 1000.0f;
     tmp[2] = op_random(1.0f) * 1000.0f;

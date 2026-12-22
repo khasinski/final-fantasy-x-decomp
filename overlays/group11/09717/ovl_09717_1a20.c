@@ -155,7 +155,7 @@ int ovl_09717_1a20(void)
     g_ovl_1540[1] = 0;
     func_01B02618(g_ovl_9880);
     mgr = &g_ovl_9888;
-    mgr->cfg = P8ParticleConfig(g_ovl_f140, 0);
+    mgr->cfg = P8ParticleConfig(&g_ovl_f140, 0);
     func_01B051B0(mgr, g_data_0040, g_ovl_98c8, 0x100000);
     ovl_09717_1c50();
     func_01B08818(&g_ovl_98d0, g_data_0f40);
@@ -211,7 +211,7 @@ void ovl_09717_1c70(void)
 
     p = func_01B08EE0();
     if (p != 0) {
-        func_01B06650(&p->animation, func_002B49A0(g_ovl_f140, 9, 0));
+        func_01B06650(&p->animation, op_oef2_a_get(&g_ovl_f140, 9, 0));
         func_01B02E08(-1, 10, 0, p);
         p->pos[0] += op_random(2.0f);
         p->pos[2] += op_random(2.0f);

@@ -80,7 +80,6 @@
     "discovered_code_bytes": 272,
     "syms": {
       "D_006A3924": "0x006A3924",
-      "func_002B49A0": "0x002B49A0",
       "g_ovl_ang": "0x01B05314",
       "g_ovl_res": "0x01B0E5F0",
       "fn_ovl_4770": "0x01B04770",
@@ -96,7 +95,6 @@
         "text_end": "0x01B00F8C",
         "syms": {
           "D_006A3924": "0x006A3924",
-          "func_002B49A0": "0x002B49A0",
           "g_ovl_ang": "0x01B05314",
           "g_ovl_res": "0x01B0E5F0",
           "fn_ovl_4770": "0x01B04770",
@@ -109,7 +107,6 @@
         "text_end": "0x01B00FE4",
         "syms": {
           "D_006A3924": "0x006A3924",
-          "func_002B49A0": "0x002B49A0",
           "g_ovl_ang": "0x01B05394",
           "g_ovl_res": "0x01B0E670",
           "fn_ovl_4770": "0x01B047C8",

@@ -37,7 +37,8 @@ typedef struct {
 } Work9435_09435_1e48;
 
 extern Work9435_09435_1e48 *D_01B09248;
-extern u8 D_01B0ED00[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0ED00;
 
 extern void MsSetAllBodyHit(int);
 extern void MsSetChrMoveFlagAll(int);
@@ -121,7 +122,7 @@ void func_01B02078(void)
     ShapeAnimation *tex;
     int i;
 
-    tex = func_002B49A0(D_01B0ED00, 9, 0);
+    tex = op_oef2_a_get(&D_01B0ED00, 9, 0);
     func_01B02BD8(-1, &pos, 3);
     pos.v[1] -= 2.0f;
     for (i = 0; i < 1; i++) {

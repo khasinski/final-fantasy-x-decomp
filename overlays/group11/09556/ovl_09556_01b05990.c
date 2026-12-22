@@ -156,7 +156,7 @@ retry:
         /* DEBT(REG): Keep s660 in $19 to keep the adjacent packet address live across calls. */
         register u8 *s660 __asm__("$19");
         {
-            struct AtelRumbleBank *r = func_002B49A0(D_01B00500, 5, 0);
+            struct AtelRumbleBank *r = op_oef2_a_get(D_01B00500, 5, 0);
             sub640 = o->sub640;
             v660 = o->v660;
             TkSetVibrateStream(7, 0, r);

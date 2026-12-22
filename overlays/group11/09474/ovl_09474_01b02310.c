@@ -44,7 +44,8 @@ typedef struct {
 extern u8 D_01B0A2F8;
 extern Ovl09474State *D_01B0A480;
 extern int D_01B0A48C;
-extern u8 D_01B0FA30;
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0FA30;
 
 extern void func_01B016B0(float, int);
 extern void func_01B022D8(void *);
@@ -66,7 +67,7 @@ void func_01B02310(Ovl09474Obj *a0) {
     if (p == 0) {
         return;
     }
-    t = func_002B49A0(&D_01B0FA30, 9, 0);
+    t = op_oef2_a_get(&D_01B0FA30, 9, 0);
     func_01B07498(&p->animation, t);
     copy_vec(p->pos, a0->pos);
     p->velocity[0] = op_random(0.03f);

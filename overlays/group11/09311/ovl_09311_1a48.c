@@ -53,7 +53,7 @@ int func_01B01A48(void)
 {
     u_long128 vec;
     u8 *p = D_01B9D100;
-    u8 *res;
+    struct Oef2Hdr *res;
     P8PppMgr *mgr;
     P8PObj *ctx;
     float (*trans)[4];
@@ -67,7 +67,7 @@ int func_01B01A48(void)
     D_01B007F0.w04 = 0;
     func_01B02420(D_01B06590);
 
-    res = D_01B0BD20;
+    res = &D_01B0BD20;
     mgr = &D_01B06728;
     mgr->cfg = P8ParticleConfig(res, 0);
     func_01B04FB8(mgr, D_01B00040, D_01B069D0, 0x40000);

@@ -497,7 +497,7 @@ static inline void do_case(int which, FadeObj_09641_c300 *p4330) {
     register void *s4p __asm__("$20");
 
     f21 = 5.0f;
-    v0p = func_002B49A0(D_01B00960, 5, 0);
+    v0p = op_oef2_a_get(D_01B00960, 5, 0);
     f20 = 1.0f;
 
     s4 = &D_01B051B0;

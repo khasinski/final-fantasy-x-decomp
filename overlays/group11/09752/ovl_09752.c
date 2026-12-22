@@ -120,7 +120,7 @@ extern int D_01E023CC;
 extern int D_01E023D0;
 extern P52Ent D_01E023E0;
 extern HeapCfg D_01E024A0;
-extern u8 D_01E13880[];
+extern struct Oef2Hdr D_01E13880;
 
 void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
@@ -135,7 +135,6 @@ int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
 int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
 int op_oef2_se_on(void *h, int a, int b);
-void *func_002B49A0(void *res, int a, int b);
 void op_oef2_set2(void *res);
 int Sg_GetCurExecFrames(void);
 struct Chr;
@@ -227,8 +226,8 @@ void func_01B008C0(void *res)
     op_oef2_set2(res);
     op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
-    *p0 = func_002B49A0(res, 6, 0);
-    *p1 = func_002B49A0(res, 6, 1);
+    *p0 = op_oef2_a_get(res, 6, 0);
+    *p1 = op_oef2_a_get(res, 6, 1);
 }
 
 int MsSetChrVisible(int id, int b);
@@ -416,7 +415,7 @@ int func_01B01020(int eff_id)
     D_01E023C4 = MsGetEff2Chr(eff_id);
     func_01B00970(&D_01E023E0, D_01E023C4);
     D_01E023C0 = D_01E023C8 = 0;
-    func_01B008C0(D_01E13880);
+    func_01B008C0(&D_01E13880);
     _pppInitData(&D_01E024A0, D_01B00040);
     pppInitEnv(&D_01B01B10, &D_01E024A0, D_01B01B40, 0x200000);
     return 0;
@@ -595,7 +594,7 @@ int func_01B01650(void)
     if (D_01E023C0 < 0x191) {
         func_01B00D78(D_01E023E0.p80, &c, D_01E023E0.p84);
     }
-    s2 = func_002B49A0(D_01E13880, 2, 0);
+    s2 = op_oef2_a_get(&D_01E13880, 2, 0);
     pppGetRotMatrixX(mr, D_01E023C0 << 10);
     c.f18.w = 0x80000080;
     if (D_01E023C0 >= 0xF) {

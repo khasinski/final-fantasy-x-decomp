@@ -174,7 +174,7 @@ void func_01B09308(Arg9308 *arg)
 
     switch (ctx->state) {
     case 0:
-        TkSetVibrateStream(7, 0, func_002B49A0(D_01B006E0, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B006E0, 5, 0));
 
         sc.c2.p00 = &D_01B00EE0;
         sc.c2.p04 = D_01B00AC8;
@@ -342,8 +342,8 @@ void func_01B09308(Arg9308 *arg)
         sc.emitter.transform = &D_01B01180.anchor;
         func_01B0A870(&sc.emitter);
 
-        D_01B012E0.anims[0] = func_002B49A0(D_01B006E0, 9, 0);
-        D_01B012E0.anims[1] = func_002B49A0(D_01B006E0, 9, 1);
+        D_01B012E0.anims[0] = op_oef2_a_get(D_01B006E0, 9, 0);
+        D_01B012E0.anims[1] = op_oef2_a_get(D_01B006E0, 9, 1);
         D_01B012E0.direction[0] = 0.0f;
         D_01B012E0.direction[1] = -1.0f;
         D_01B012E0.direction[2] = -1.0f;
@@ -426,7 +426,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c6.p14 = (void *)1;
         func_01B124C8(&sc.c6);
 
-        TkSetVibrateStream(7, 1, func_002B49A0(D_01B006E0, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B006E0, 5, 0));
 
         sc.c6.p00 = D_01B08B30;
         sc.c6.p04 = D_01B00AC8;

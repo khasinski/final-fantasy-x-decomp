@@ -22,7 +22,8 @@ typedef struct Res300 {
 extern Scene9478 *D_01B102F0;
 extern Res300 *D_01B10300;
 extern u8 D_01B101A8[];
-extern u8 D_01B167A0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B167A0;
 
 extern void func_01B06B60(float *out);
 extern AnimatedParticleSlot *func_01B0F728(void);
@@ -75,7 +76,7 @@ void ovl_09478_01b06b70(Emitter6B70 *em)
         if (p == 0) {
             break;
         }
-        func_01B0CFB8(&p->animation, func_002B49A0(D_01B167A0, 9, 0));
+        func_01B0CFB8(&p->animation, op_oef2_a_get(&D_01B167A0, 9, 0));
         COPY_VEC(p->pos, base);
         p->pos[0] += op_random(2.0f);
         p->pos[2] += op_random(2.0f);
@@ -208,7 +209,7 @@ void ovl_09478_01b06e90(void)
 
     {
         Res300 *res2 = D_01B10300;
-        tex = (u64 *)func_002B49A0(D_01B167A0, 2, 11);
+        tex = (u64 *)op_oef2_a_get(&D_01B167A0, 2, 11);
         func_01B04360(s8, res2->sub30, m00, m40, m80, mC0, *tex, 96, 80.0f);
     }
     func_01B04270();

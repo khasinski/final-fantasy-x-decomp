@@ -70,7 +70,7 @@ void func_01B01DE8(void)
         D_01B07158 -= 1.0f;
     }
 
-    p = func_002B49A0(D_01B0CBD0, 2, 3);
+    p = op_oef2_a_get(&D_01B0CBD0, 2, 3);
     func_01B00AF0(tmp, D_01B07154, m0, m3, *p, 0.0f, alpha, D_01B07158);
     func_01B00A00();
 }

@@ -12,8 +12,8 @@ typedef Vec Matrix[4];
 
 extern void *sceDmaGetChan(int);
 extern void sceDmaSend(void *, void *);
-extern u64 *op_oef2_a_get(void *, int, int);
-extern char D_01B167A0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B167A0;
 extern void func_01B0A440(Matrix, Matrix);
 extern void func_01B04320(Vec *, Vec *, int);
 
@@ -165,7 +165,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     color[1] = 128;
     color[2] = 128;
     color[3] = (int)(alpha << 7) / (int)color[2];
-    tex = *op_oef2_a_get(D_01B167A0, 2, 5);
+    tex = *(u64 *)op_oef2_a_get(&D_01B167A0, 2, 5);
 
     /* Prefill both scratchpad banks with 20 two-pass triangle packets. */
     for (; bank < 2; bank = next) {

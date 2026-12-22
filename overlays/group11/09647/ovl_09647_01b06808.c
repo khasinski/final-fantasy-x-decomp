@@ -290,7 +290,7 @@ s32 func_01B06808(void)
     D_01B00FE0[1] = 0.0f;
 
     op_oef2_set2(D_01B00668);
-    D_01B17B84 = func_002B49A0(D_01B00668, 8, 0);
+    D_01B17B84 = op_oef2_a_get(D_01B00668, 8, 0);
 
     _pppInitData(D_01B17B84, D_01B00050);
 
@@ -300,7 +300,7 @@ s32 func_01B06808(void)
 
     op_oef2_sound_cue_multi(D_01B00668, 0, 1000, 2);
 
-    op_oef2_stream_cue(func_002B49A0(D_01B00668, 6, 4), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(D_01B00668, 6, 4), 0, 2);
 
     func_01B066E0(D_01B015C0);
 

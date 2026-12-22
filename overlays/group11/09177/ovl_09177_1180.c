@@ -5,7 +5,8 @@
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 
-extern u8 g_ovl_res[];
+struct Oef2Hdr;
+extern struct Oef2Hdr g_ovl_res;
 
 extern void fn_ovl_0c30(BeamWork *);
 extern void fn_ovl_0f20(BeamWork *);
@@ -58,7 +59,7 @@ void ovl_09177_1180(P8Task *task)
             if (part == 0) {
                 break;
             }
-            fn_ovl_5488(&part->animation, func_002B49A0(g_ovl_res, 9, 1));
+            fn_ovl_5488(&part->animation, op_oef2_a_get(&g_ovl_res, 9, 1));
             sceVu0CopyVector(part->pos, pos);
             part->velocity[0] = (frnd() - 1.5f) * 0.5f;
             part->velocity[1] = (frnd() - 1.0f) * 0.4f;

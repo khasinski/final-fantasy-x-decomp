@@ -31,7 +31,7 @@ s32 func_01B01490(void) {
     D_01B0A068 = (TriangleScene *)(base + 0x210000);
 
     t = (P8PppMgr *)D_01B09F20;
-    t->cfg = P8ParticleConfig(D_01B0FCB0, 0);
+    t->cfg = P8ParticleConfig(&D_01B0FCB0, 0);
     func_01B061F0(t, D_01B00040, base, 0x40000);
 
     func_01B01700();

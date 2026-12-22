@@ -70,7 +70,7 @@ void ovl_09431_1d528(u8 *obj, void *source, void *target)
 
         *(int *)(obj + 0x724) = y;
         *(int *)(obj + 0x728) = 0;
-        resource = func_002B49A0(handle, 9, 1);
+        resource = op_oef2_a_get(handle, 9, 1);
         msg.arg[0] = obj + 0x750;
         msg.arg[1] = D_01B00B28;
         msg.arg[3] = resource;

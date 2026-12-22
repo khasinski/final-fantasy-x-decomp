@@ -83,7 +83,7 @@ int func_01B01278(void)
     D_01B07154 = base + 0x160000;
 
     w7170 = &D_01B07170;
-    w7170->cfg = P8ParticleConfig(D_01B0CBD0, 0);
+    w7170->cfg = P8ParticleConfig(&D_01B0CBD0, 0);
     func_01B04BC0(w7170, D_01B00040, D_01B072E0, 0x40000);
     w = &D_01B071B0;
     func_01B04C98(w7170, w, 0, 0x76, 0x25, func_01B05238, 0.2f);
@@ -133,7 +133,7 @@ int func_01B01278(void)
 
     func_01B01D88();
     func_01B03468(-1, 1);
-    func_01B04420(D_01B07110, D_01B0CBD0, D_01B004A0);
+    func_01B04420(D_01B07110, &D_01B0CBD0, D_01B004A0);
     func_01B03D60(-1, &D_01B06C48, D_01B004B8);
 
     t = func_01B04938(func_01B01710);

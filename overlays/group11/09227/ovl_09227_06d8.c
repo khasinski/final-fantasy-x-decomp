@@ -21,7 +21,6 @@ extern HeapCfg D_01D01550;
 extern u8 D_01D15500[];
 
 void op_oef2_set2(void *res);
-void *func_002B49A0(void *res, int a, int b);
 void *MsGetWeaponHandle(int id, int n);
 float MsGetChrHeight(int id);
 int MsSetChrVisible(int id, int v);

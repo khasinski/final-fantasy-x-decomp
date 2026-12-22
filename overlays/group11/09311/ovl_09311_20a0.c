@@ -75,7 +75,7 @@ void ovl_09311_20a0(void *arg0, void *arg1)
     m3[3][0] = 0.0f;
     m3[3][1] = 0.0f;
     m3[3][2] = 0.0f;
-    res = func_002B49A0(D_01B0BD20, 4, 0);
+    res = op_oef2_a_get(&D_01B0BD20, 4, 0);
     func_01B00C48(res, m0, m3, D_01B0671C, 1);
     func_01B00C48(res, m0, m3, D_01B0671C / 2, 0);
     func_01B02308();

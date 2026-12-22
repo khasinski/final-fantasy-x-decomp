@@ -54,7 +54,7 @@ void func_01B04998(MeshEffect *effect, EgoStdMat *parent, EgoVec *origin) {
     }
 
     {
-        MeshData *mesh = func_002B49A0(D_01B007A8, 4, 0);
+        MeshData *mesh = op_oef2_a_get(D_01B007A8, 4, 0);
         arg.mesh.draw = &effect->draw;
         arg.mesh.parent = (EgoNode *)D_01B00BB8;
         arg.mesh.transform = transform;

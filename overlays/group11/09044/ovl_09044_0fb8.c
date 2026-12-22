@@ -133,7 +133,7 @@ void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
         b1e.u = node->b1E;
         b1e.u <<= 2;
         b1e.p = (u8 *)ctx + b1e.u;
-        res = func_002B49A0(*(void **)(b1e.p + 0x60), 4, sub->h02);
+        res = op_oef2_a_get(*(void **)(b1e.p + 0x60), 4, sub->h02);
     }
     {
         u8 *m40;

@@ -93,7 +93,7 @@ void ovl_09556_01b04be0(Obj4BE0 *o, Arg4BE0 *a1, s32 a2)
     func_01B0C938(p1);
 
     o->p30 = a1;
-    o->animation = func_002B49A0(g_val_0500, 9, 0);
+    o->animation = op_oef2_a_get(g_val_0500, 9, 0);
     o->state = 0;
     o->timer = (1 - a2) * 15;
 }

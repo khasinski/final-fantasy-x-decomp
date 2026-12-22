@@ -76,7 +76,7 @@ void func_01B03200(void) {
         actor->selectionIndex = i;
         actor->update = func_01B03110;
         if (i == 0) {
-            func_01B05A50(attachment, D_01B0FCB0, D_01B004F0);
+            func_01B05A50(attachment, &D_01B0FCB0, D_01B004F0);
             actor->attachment = attachment;
         }
         delay = func_002EFD78() % 5;

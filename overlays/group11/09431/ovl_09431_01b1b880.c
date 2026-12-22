@@ -66,6 +66,6 @@ void func_01B1B880(PositionTrail *trail, EgoStdMat *source)
     func_01B2BC98(m);
 
     trail->source = source;
-    trail->animation = func_002B49A0(D_01B00640, 9, 0);
+    trail->animation = op_oef2_a_get(D_01B00640, 9, 0);
     trail->state = 0;
 }

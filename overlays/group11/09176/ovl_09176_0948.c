@@ -49,7 +49,7 @@ int ovl_09176_0948(void)
     g_ovl_ptr_641c = p + 0x40000;
     g_ovl_ptr_63d0 = p + 0x140000;
     mgr = &g_ovl_mgr;
-    mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
+    mgr->cfg = P8ParticleConfig(&g_ovl_res, 0);
     fn_ovl_3fe8(mgr, g_ovl_dat_0040, g_ovl_ptr_6418, 0x40000);
     {
         int *info = g_ovl_6328;

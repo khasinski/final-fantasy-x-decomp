@@ -5,6 +5,7 @@
 extern float g_ovl_ang;
 extern void *g_ovl_ptr_5310;
 extern void *g_ovl_ptr_7964;
-extern unsigned char g_ovl_res[];
+struct Oef2Hdr;
+extern struct Oef2Hdr g_ovl_res;
 
 #endif /* OVL_09724_EXTERNS_H */

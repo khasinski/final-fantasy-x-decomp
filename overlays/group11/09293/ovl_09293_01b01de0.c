@@ -95,7 +95,7 @@ void func_01B01EA0(Ovl09293Sub *a0)
     }
     p = func_01B06BB0();
     if (p != 0) {
-        func_01B064A8(p, func_002B49A0(D_01B0D520, 9, 0));
+        func_01B064A8(p, op_oef2_a_get(&D_01B0D520, 9, 0));
         pos[0] = 1200.0f;
         pos[1] = 0.0f;
         pos[2] = 0.0f;
@@ -118,7 +118,7 @@ void func_01B01EA0(Ovl09293Sub *a0)
                     break;
                 }
                 i++;
-                func_01B064A8(p, func_002B49A0(D_01B0D520, 9, 1));
+                func_01B064A8(p, op_oef2_a_get(&D_01B0D520, 9, 1));
                 pos[0] = 1200.0f;
                 pos[1] = op_random(500.0f);
                 pos[2] = op_random(500.0f);

@@ -3,7 +3,8 @@
 
 #include "ovl_resident.h"
 extern float D_01B00558[];
-extern u8 D_01B0B670[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0B670;
 
 float func_01B04FE0(void *a0, void *a1);
 void func_01B05060(void *a0, void *a1);
@@ -14,8 +15,8 @@ void func_01B00D40(float *a0, void *a1, void *a2)
 {
     Beam *beam = D_01B05B58;
     BeamSegment *segment;
-    ShapeAnimation *segmentData = func_002B49A0(D_01B0B670, 9, 0);
-    ShapeAnimation *trailData = func_002B49A0(D_01B0B670, 9, 1);
+    ShapeAnimation *segmentData = op_oef2_a_get(&D_01B0B670, 9, 0);
+    ShapeAnimation *trailData = op_oef2_a_get(&D_01B0B670, 9, 1);
     int i;
 
     segment = beam->segments;

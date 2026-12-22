@@ -14,7 +14,7 @@ void func_01B01700(float f20)
 {
     void *s1;
 
-    s1 = func_002B49A0(D_01B00860, 2, 3);
+    s1 = op_oef2_a_get(D_01B00860, 2, 3);
     sceVu0UnitMatrix(D_01B04680);
     sceVu0UnitMatrix(D_01B046C0);
     D_01B04680[0][0] = 0.0010000001f;

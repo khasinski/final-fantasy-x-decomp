@@ -87,8 +87,8 @@ void func_01B00C20(void *a0, void *a1, float *a2)
 int func_01B00E98(void)
 {
     func_01B01E48(D_01B02A60);
-    D_01B00794 = func_002B49A0(D_01B00558, 4, 1);
-    D_01B00790 = func_002B49A0(D_01B00558, 4, 0);
+    D_01B00794 = op_oef2_a_get(D_01B00558, 4, 1);
+    D_01B00790 = op_oef2_a_get(D_01B00558, 4, 0);
     func_002EF0D0(&D_01B007A0, 0, 0x30);
     D_01B007A0.draw.color.word = 0x80808080;
     D_01B007A0.draw.flags = 0x80;

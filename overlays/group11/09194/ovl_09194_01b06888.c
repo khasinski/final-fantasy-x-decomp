@@ -55,12 +55,12 @@ void func_01B06888(TaskArg6888 *s2)
         void *tex;
         if (D_01B011E0 == 1) {
             if (D_01B011E4 == 0x1071) {
-                TkSetVibrateStream(7, 0, func_002B49A0(D_01B00668, 5, 1));
+                TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00668, 5, 1));
             } else {
-                TkSetVibrateStream(7, 0, func_002B49A0(D_01B00668, 5, 2));
+                TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00668, 5, 2));
             }
         } else {
-            TkSetVibrateStream(7, 0, func_002B49A0(D_01B00668, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00668, 5, 0));
         }
         *(float *)(s5 + 0x18) = 0.0f;
         *(u8 *)(s5 + 0x1C) = 1;

@@ -3,7 +3,8 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern u8 D_01B0B8E0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0B8E0;
 
 void func_01B05458(ShapePlayer *, ShapeAnimation *);
 void func_01B05638(AnimatedTrail *, ShapeAnimation *, EffectVec *);
@@ -17,13 +18,13 @@ void func_01B010D8(Flight *s)
     ShapeAnimation *res;
     AnimatedTrail *trail = &s->trail;
 
-    res = func_002B49A0(D_01B0B8E0, 9, 0);
+    res = op_oef2_a_get(&D_01B0B8E0, 9, 0);
     func_01B05458(&s->animation, res);
     s->color.packed = 0x80808080;
     s->flags = 1;
     s->scale = 0.07f;
     s->trailScale = 0.07f;
-    res = func_002B49A0(D_01B0B8E0, 9, 0);
+    res = op_oef2_a_get(&D_01B0B8E0, 9, 0);
     func_01B05638(trail, res, &s->pos);
     s->trail.startColor.packed = 0x40808080;
     s->trail.endColor.packed = 0x00808080;
@@ -39,7 +40,7 @@ void func_01B011C0(Flight *s)
 
     p = func_01B05B50();
     if (p != 0) {
-        func_01B05458(&p->animation, func_002B49A0(D_01B0B8E0, 9, 0));
+        func_01B05458(&p->animation, op_oef2_a_get(&D_01B0B8E0, 9, 0));
         MMI_COPY_VEC_A3(&p->pos, &s->target);
         if (p->pos.y >= -0.5f) {
             p->pos.y = -0.5f;

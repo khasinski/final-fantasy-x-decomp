@@ -22,8 +22,8 @@ int func_01B01718(void)
     void **p60 = &D_01B00A60;
     void **p64 = &D_01B00A64;
     func_01B027D8(D_01B049F8);
-    *p60 = func_002B49A0(D_01B0089C, 4, 0);
-    *p64 = func_002B49A0(D_01B0089C, 4, 1);
+    *p60 = op_oef2_a_get(D_01B0089C, 4, 0);
+    *p64 = op_oef2_a_get(D_01B0089C, 4, 1);
     func_002EF0D0(&D_01B00A70, 0, 0x30);
     {
         u32 col = 0x80808080;

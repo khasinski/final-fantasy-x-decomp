@@ -78,7 +78,7 @@ extern P8Motion D_01B098F0;
 extern int D_01B09904;
 extern Obj9392 *D_01B09910;
 extern u8 *D_01B09914;
-extern u8 D_01B0F3B0[];
+extern struct Oef2Hdr D_01B0F3B0;
 
 extern void func_01B05B00(void *, void *, void *, int);
 extern void func_01B08AB8(EffectScript *, EffectScriptWord *);
@@ -134,7 +134,7 @@ int func_01B023E8(void)
     D_01B09914 = base + 0x140000;
     D_01B09910 = (Obj9392 *)(base + 0x190000);
     s0 = &D_01B09848;
-    s0->cfg = P8ParticleConfig(D_01B0F3B0, 0);
+    s0->cfg = P8ParticleConfig(&D_01B0F3B0, 0);
     func_01B05B00(s0, D_01B00040, base, 0x40000);
     func_01B02610();
     func_01B026B0();
@@ -272,7 +272,7 @@ void func_01B028E0(P8Task *a0)
 
     func_01B00C50();
     s2 = func_01B03100(-1);
-    s1 = ((Oef2Texture *)func_002B49A0(D_01B0F3B0, 2, 6))->header.tex0;
+    s1 = ((Oef2Texture *)op_oef2_a_get(&D_01B0F3B0, 2, 6))->header.tex0;
     sceVu0UnitMatrix(mat2);
     func_01B03808(-1, mat1);
     func_01B00E20(s2, D_01B09914, mat1, mat2, s1, 0.0f, s4, s3->fD800);
@@ -293,7 +293,7 @@ void func_01B02A18(P8Task *a0)
     P8CopyTaskVector(mat[3], &s0->qD20);
     mat[3][1] -= 1.5f;
     func_01B01908();
-    p = func_002B49A0(D_01B0F3B0, 4, 0);
+    p = op_oef2_a_get(&D_01B0F3B0, 4, 0);
     r = func_01B01AD0(p, s0->subD30, mat, 0x80);
     func_01B01A20();
     if (r == 0) {
@@ -305,7 +305,7 @@ void func_01B02AD0(void)
 {
     Obj9392 *s0 = D_01B09910;
 
-    func_01B015A0(func_002B49A0(D_01B0F3B0, 4, 0), s0->subD30);
+    func_01B015A0(op_oef2_a_get(&D_01B0F3B0, 4, 0), s0->subD30);
 }
 
 void func_01B02B10(void)

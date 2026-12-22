@@ -46,7 +46,7 @@ loop:
             p->w14 = 1;
             func_01B0E198(p);
             MsSetDamage(D_01B00648, D_01B00658, 0);
-            TkSetVibrateStream(7, 2, func_002B49A0(D_01B00640, 5, 0));
+            TkSetVibrateStream(7, 2, op_oef2_a_get(D_01B00640, 5, 0));
             *(s32 *)(s0 + 0x18) += 1;
         }
         break;

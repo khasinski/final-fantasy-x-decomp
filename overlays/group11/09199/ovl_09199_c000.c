@@ -398,7 +398,7 @@ retry:
     }
     case 10:
         if (s7->w2C >= 15) {
-            TkSetVibrateStream(7, 0, func_002B49A0(D_01B00848, 5, 0));
+            TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00848, 5, 0));
             s7->state++;
         }
         break;
@@ -722,7 +722,7 @@ retry:
         s7->state = 51;
         /* fallthrough */
     case 51: {
-        TkSetVibrateStream(7, 1, func_002B49A0(D_01B00848, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
         /* DEBT(FAKE): Reserve s1 for resource setup so the header base stays in s2. */
         {
             void **stop;

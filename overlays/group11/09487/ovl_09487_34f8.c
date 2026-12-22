@@ -34,7 +34,7 @@ void func_01B034F8(float f0) {
     Mat4 m3;
     void *res;
 
-    res = func_002B49A0(D_01B007C4, 2, 5);
+    res = op_oef2_a_get(D_01B007C4, 2, 5);
     sceVu0UnitMatrix(m1);
     sceVu0UnitMatrix(m2);
     m1[0][0] = 0.0010000001f;

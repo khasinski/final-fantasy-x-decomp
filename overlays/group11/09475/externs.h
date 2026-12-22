@@ -3,7 +3,8 @@
 
 /* Shared extern declarations for overlay container 09475. */
 extern unsigned char D_01B09F20[];
-extern unsigned char D_01B0FCB0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0FCB0;
 extern float func_01B03880(int);
 extern void func_01B062C8(void *, void *, int, int, int, void *, float);
 

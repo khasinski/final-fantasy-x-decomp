@@ -59,7 +59,7 @@ int func_01B01090(int idx)
 int func_01B01110(void)
 {
     func_01B01CA8(D_01B028E0, D_01B00594);
-    D_01B00C00 = func_002B49A0(D_01B00598, 4, 0);
+    D_01B00C00 = op_oef2_a_get(D_01B00598, 4, 0);
     func_01B02238(&D_01B00C50, D_01B00C40, 1000);
     func_01B02520(&D_01B00C50, 0, 0.0250000004f, 0.0f);
     return 1;

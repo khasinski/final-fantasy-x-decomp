@@ -111,7 +111,7 @@ int func_01B019E8(void)
     pppInitEnv(&D_01B0D800, D_01B0D82C, D_01BBD370, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B004D8, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B004D8, 0, 1000, 2);
-    op_oef2_stream_cue(func_002B49A0(D_01B004D8, 6, 1), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(D_01B004D8, 6, 1), 0, 2);
     func_01B01778(D_01B00CF0);
     return 0;
 }

@@ -16,7 +16,8 @@ typedef struct {
 } Part1270_9360;
 
 extern ColorTrack *D_01B0839C;
-extern u8 D_01B0DBB0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0DBB0;
 
 extern void func_01B03FE8(void *);
 extern AnimatedParticleSlot *func_01B07E00(void);
@@ -41,7 +42,7 @@ void func_01B010F0(Timer9360 *a0)
         if (s1 != 0) {
             ShapePlayer *s0 = &s1->animation;
             func_01B019A8(-1, pos, 3);
-            func_01B05690(s0, func_002B49A0(D_01B0DBB0, 9, 0));
+            func_01B05690(s0, op_oef2_a_get(&D_01B0DBB0, 9, 0));
             s1->pos[0] = pos[0] + op_random(35.0f);
             s1->pos[1] = pos[1] - op_random_p(50.0f) - 8.0f;
             s1->pos[2] = pos[2] + op_random(35.0f);

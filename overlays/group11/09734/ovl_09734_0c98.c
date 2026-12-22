@@ -39,7 +39,7 @@ void ovl_09734_0c98(float arg0) {
     void *s3;
     s32 s2;
 
-    s3 = func_002B49A0(D_01B007F4, 2, 3);
+    s3 = op_oef2_a_get(D_01B007F4, 2, 3);
     sceVu0UnitMatrix(mat0);
     sceVu0UnitMatrix(mat1);
     mat0[0][0] = 0.00100000005f;

@@ -46,7 +46,7 @@ void ovl_09724_0e78(OvlCbObj *a0)
     p50 = a0->s50;
     sub = &a0->sub110;
     gfx = g_PppCurrentHeapMgr->p20;
-    p = (long *)func_002B49A0(g_ovl_res, 2, 0);
+    p = (long *)op_oef2_a_get(&g_ovl_res, 2, 0);
     fn_ovl_4868(gfx->w5C, p50, *p, (short)sub->h06 >> 7, 1);
 }
 
@@ -61,6 +61,6 @@ void ovl_09724_0f08(OvlCbObj *a0)
     p50 = a0->s50;
     sub = &a0->sub130;
     gfx = g_PppCurrentHeapMgr->p20;
-    p = (long *)func_002B49A0(g_ovl_res, 2, 0);
+    p = (long *)op_oef2_a_get(&g_ovl_res, 2, 0);
     fn_ovl_4868(gfx->w23C, p50, *p, (short)sub->h06 >> 7, 1);
 }

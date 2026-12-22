@@ -34,7 +34,7 @@ void func_01B02720(u8 *a0, u8 *a1, void *a2) {
     u8 *p_50 = a0 + 0x50;
     Param1 *pp1;
 
-    tex = func_002B49A0(D_01B00848, 2, 5);
+    tex = op_oef2_a_get(D_01B00848, 2, 5);
 
     pp1 = &p1;
     p1.f0 = p_50;

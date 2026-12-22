@@ -53,7 +53,7 @@ extern int op_oef2_sound_cue_multi(struct Oef2Hdr *, unsigned short, unsigned sh
 extern int op_et_cue_busy_check(int);
 extern void op_vram_clear(int, int);
 extern void op_oef2_set2(void *);
-extern void *func_002B49A0(void *, int, int);
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern int op_oef2_tex_clut_cue_multi(void *, unsigned short, unsigned short, int);
 extern int func_002DA610(int, int);
 

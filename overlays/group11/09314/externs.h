@@ -2,7 +2,8 @@
 #define OVL_09314_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09314. */
-extern unsigned char D_01B0E110[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0E110;
 extern float func_01B01AB0(int);
 extern void func_01B01BD8(int, void *, int);
 extern void func_01B02EE8(int, int, int);

@@ -16,7 +16,7 @@ void func_01B01410(float f20)
     void *s1;
     u8 alpha;
 
-    s1 = func_002B49A0(D_01B009C0, 2, 5);
+    s1 = op_oef2_a_get(D_01B009C0, 2, 5);
     sceVu0UnitMatrix(mat0);
     sceVu0UnitMatrix(mat1);
     mat0[0][0] = 0.0010000001f;

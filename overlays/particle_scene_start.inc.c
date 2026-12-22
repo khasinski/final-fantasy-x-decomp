@@ -13,7 +13,8 @@ typedef struct {
 } ParticleSceneArena;
 
 extern ParticleSceneArena D_01BC7140;
-extern u8 D_01B100E0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B100E0;
 extern u8 D_01B00040[];
 extern EffectScriptWord D_01B00810[];
 extern EffectScriptWord D_01B009B0[];
@@ -27,7 +28,7 @@ extern struct YiMesh1854D8 *D_01B0A98C;
 extern u8 *D_01B0A990;
 
 void op_oef2_set2(void *a0);
-P8PppCfg *func_002B49A0(void *a0, int a1, int a2);
+void *op_oef2_a_get(struct Oef2Hdr *a0, int a1, int a2);
 void func_01B06010(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B012B8(void);
 void func_01B01A90(void);
@@ -53,7 +54,7 @@ int func_01B01058(void)
     D_01B0A98C = (struct YiMesh1854D8 *)arena->meshBuffer;
     D_01B0A988 = &arena->scene;
     manager = D_01B0A860;
-    manager->cfg = func_002B49A0(D_01B100E0, 8, 0);
+    manager->cfg = op_oef2_a_get(&D_01B100E0, 8, 0);
     func_01B06010(manager, D_01B00040, arena->heap, sizeof(arena->heap));
     func_01B012B8();
     func_01B01A90();

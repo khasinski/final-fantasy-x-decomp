@@ -56,7 +56,7 @@ extern void func_01B07BA8(void *, s32);
 s32 ovl_09314_0dd8(void)
 {
     u8 *s4 = D_01BF8B80;
-    u8 *s2;
+    struct Oef2Hdr *s2;
     P8PppMgr *s1;
     Obj130_09314 *s6;
     u8 *s0;
@@ -68,7 +68,7 @@ s32 ovl_09314_0dd8(void)
     D_01B085F0 = s4 + 0x140000;
     func_01B01940(D_01B08400, 0);
 
-    s2 = D_01B0E110;
+    s2 = &D_01B0E110;
     s1 = &D_01B085F8;
     s1->cfg = P8ParticleConfig(s2, 0);
     func_01B04420(s1, D_01B00040, D_01B089D0, 0x40000);

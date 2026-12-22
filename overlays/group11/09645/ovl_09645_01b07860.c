@@ -146,8 +146,8 @@ s32 func_01B07860(void)
     pppInitEnv(&D_01B150A0, D_01B150CC, D_01C1C870, 0x100000);
     op_oef2_tex_clut_cue_multi(D_01B00730, 0, 0xB, 2);
     op_oef2_sound_cue_multi(D_01B00734, 0, 0x3E8, 2);
-    op_oef2_stream_cue(func_002B49A0(D_01B00734, 6, 1), 0, 2);
-    op_oef2_stream_cue(func_002B49A0(D_01B00734, 6, 2), 1, 2);
+    op_oef2_stream_cue(op_oef2_a_get(D_01B00734, 6, 1), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(D_01B00734, 6, 2), 1, 2);
 
     call_func_01B14008(D_01B00B00);
     call_func_01B14008(D_01B00B18);

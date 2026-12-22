@@ -552,7 +552,7 @@ void func_01B02B90(void)
                 if (sp == 0) {
                     return;
                 }
-                func_01B07948(&sp->animation, func_002B49A0(D_01B10320, 9, 0));
+                func_01B07948(&sp->animation, op_oef2_a_get(D_01B10320, 9, 0));
                 copy_vec(sp->pos, pos);
                 sp->pos[0] += op_random(1.0f);
                 sp->pos[1] += op_random(1.0f);

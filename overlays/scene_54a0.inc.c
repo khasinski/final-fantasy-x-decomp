@@ -51,7 +51,8 @@ extern u8 D_01B011B0[];
 extern u8 D_01B01380[];
 extern u8 D_01B00FD0[];
 extern void *D_01B00A40;
-extern s32 D_01B00668;
+struct Oef2Hdr;
+extern struct Oef2Hdr *D_01B00668;
 extern s32 D_01B011E0;
 
 extern void func_01B15FB8(void *);
@@ -62,7 +63,7 @@ extern void func_01B12030(void *);
 extern void func_01B0A618(void *);
 extern void func_01B09968(void *);
 extern void sceVu0CopyVector(void *, void *);
-extern void *func_002B49A0(s32, s32, s32);
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern s32 MsRnd(void);
 
 void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
@@ -193,7 +194,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
     sceVu0CopyVector(D_01B011B0 + 0x20, D_01B00FD0);
 
     {
-        s32 d668 = D_01B00668;
+        struct Oef2Hdr *d668 = D_01B00668;
         s32 cond = D_01B011E0;
         s32 fl;
         __asm__("" : "+r"(cond) : "r"(d668)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -202,9 +203,9 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
             fl = 0;
         }
         sp.flag = fl;
-        r9 = func_002B49A0(d668, 9, 0);
+        r9 = op_oef2_a_get(d668, 9, 0);
     }
-    r4 = func_002B49A0(D_01B00668, 4, 0);
+    r4 = op_oef2_a_get(D_01B00668, 4, 0);
     {
         void *v1_540;
         s32 v0_fl;

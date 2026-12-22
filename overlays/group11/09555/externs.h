@@ -4,7 +4,8 @@
 /* Shared extern declarations for overlay container 09555. */
 extern int D_01B0AA58;
 extern unsigned char D_01B0AA60[];
-extern unsigned char D_01B10320[];
+#include "ffx/oef2.h"
+extern Oef2Hdr D_01B10320[];
 extern unsigned char D_01BEC260[];
 extern void func_01B069F0(void *, void *);
 extern void func_01B073B8(void *, void *, void *);

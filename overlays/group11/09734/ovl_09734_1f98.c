@@ -34,7 +34,7 @@ extern void func_01B02938(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
-    *dst = func_002B49A0(res, 6, idx);
+    *dst = op_oef2_a_get(res, 6, idx);
 }
 
 int func_01B01F98(int a0)

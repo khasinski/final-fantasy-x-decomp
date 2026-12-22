@@ -102,7 +102,7 @@ void ovl_09431_1bfd0(u8 *obj, void *position, void *orientation, int angle, int 
         func_01B28CC0(q);
     }
 
-    resource = func_002B49A0(D_01B00640, 4, 0);
+    resource = op_oef2_a_get(D_01B00640, 4, 0);
     msg[0] = obj + 0x520;
     p[1] = D_01B00B28;
     msg[2] = matrix;

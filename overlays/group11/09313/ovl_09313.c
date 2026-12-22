@@ -37,7 +37,8 @@ extern u8 *D_01B0632C;
 extern u8 *D_01B06330;
 extern Particle9313 *D_01B06328;
 extern P8PppMgr D_01B06338;
-extern u8 D_01B0B6E0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0B6E0;
 extern u8 D_01B00040[];
 extern u8 D_01B06240[];
 extern u8 D_01B062C0[];
@@ -96,7 +97,7 @@ int func_01B007A8(void)
     D_01B0632C = base + 0x140000;
     D_01B06328 = (Particle9313 *)(base + 0x165000);
     D_01B06378 = base;
-    s0->cfg = P8ParticleConfig(D_01B0B6E0, 0);
+    s0->cfg = P8ParticleConfig(&D_01B0B6E0, 0);
     func_01B04358(s0, D_01B00040, D_01B06378, 0x40000);
     func_01B05800(D_01B06240, 1.0f, 0.75f, 0x10, 0);
     func_01B05800(D_01B06240 + 0x40, 0.75f, 1.0f, 0x10, 0xBD);
@@ -106,7 +107,7 @@ int func_01B007A8(void)
         D_01B06328[i].active = 0;
     }
     func_01B05A38(base + 0x160000, 0x40);
-    func_01B05B10(D_01B062C0, D_01B0B6E0, D_01B00338, 1);
+    func_01B05B10(D_01B062C0, &D_01B0B6E0, D_01B00338, 1);
     *(int *)(D_01B062C0 + 0x54) = -1;
     func_01B034F8(-1, &D_01B05C88, D_01B00350);
     t = func_01B040D0(func_01B00A28);
@@ -237,7 +238,7 @@ void func_01B00DD0(void *a0, u8 a1)
     float m0[16];
     float m1[16];
     float m2[16];
-    OmdH *h = func_002B49A0(D_01B0B6E0, 4, 0);
+    OmdH *h = op_oef2_a_get(&D_01B0B6E0, 4, 0);
     OpMdDrawReq *p;
 
     func_01B031E0(m1, m2);

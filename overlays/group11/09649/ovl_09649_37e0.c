@@ -8,7 +8,8 @@ static inline void copy_vec(void *dst, void *src) {
 }
 
 extern ParticleScene9649 *D_01B0B1F8;
-extern u8 D_01B10960[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B10960;
 
 extern void func_01B046E0(float *);
 extern AnimatedParticleSlot *func_01B0A788(void);
@@ -34,7 +35,7 @@ void func_01B037E0(void) {
             break;
         }
         {
-            ShapeAnimation *animation = func_002B49A0(D_01B10960, 9, 1);
+            ShapeAnimation *animation = op_oef2_a_get(&D_01B10960, 9, 1);
             func_01B07D80(&p->animation, animation);
         }
         sceVu0UnitMatrix(mat);
@@ -66,7 +67,7 @@ void func_01B037E0(void) {
             break;
         }
         {
-            ShapeAnimation *animation = func_002B49A0(D_01B10960, 9, 0);
+            ShapeAnimation *animation = op_oef2_a_get(&D_01B10960, 9, 0);
             func_01B07D80(&p->animation, animation);
         }
         sceVu0UnitMatrix(mat);

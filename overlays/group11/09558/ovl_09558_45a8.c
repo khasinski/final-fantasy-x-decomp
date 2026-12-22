@@ -88,7 +88,7 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
     }
 
     MsSetDamage(D_01B007BC, D_01B007C8, 0);
-    TkSetVibrateStream(7, 1, func_002B49A0(D_01B007A8, 5, 0));
+    TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B007A8, 5, 0));
 
     s6->target = s8;
     s6->state = 0;

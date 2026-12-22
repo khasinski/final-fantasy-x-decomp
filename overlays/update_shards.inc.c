@@ -18,9 +18,11 @@ typedef struct {
 } Work;
 typedef float Matrix[4][4];
 extern Work *SHARD_WORK;
-extern u8 SHARD_RESOURCES[], PARTICLE_MATERIALS[];
+struct Oef2Hdr;
+extern struct Oef2Hdr SHARD_RESOURCES;
+extern u8 PARTICLE_MATERIALS[];
 extern void SET_TIMER(int, int), BEGIN_SHARDS(void), END_SHARDS(void);
-extern void *func_002B49A0(void *, int, int);
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void sceVu0UnitMatrix(Matrix), sceVu0RotMatrixZ(Matrix, Matrix, float), sceVu0RotMatrixX(Matrix, Matrix, float),
     sceVu0RotMatrixY(Matrix, Matrix, float);
 struct OmdH;
@@ -85,8 +87,8 @@ void UPDATE_SHARDS(void)
     if (w->countdown > 0 && --w->countdown == 0)
         SET_TIMER(-5, 0);
     BEGIN_SHARDS();
-    tag0 = *(u64 *)func_002B49A0(SHARD_RESOURCES, 2, 7);
-    tag1 = *(u64 *)func_002B49A0(SHARD_RESOURCES, 2, 6);
+    tag0 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, 2, 7);
+    tag1 = *(u64 *)op_oef2_a_get(&SHARD_RESOURCES, 2, 6);
     sceVu0UnitMatrix(identity);
     world[3][3] = 1.f;
     s = w->shards;
@@ -137,16 +139,16 @@ void UPDATE_SHARDS(void)
         switch (s->material) {
         case 0:
         default:
-            mesh = func_002B49A0(SHARD_RESOURCES, 4, 1);
-            pass = func_002B49A0(SHARD_RESOURCES, 4, 1);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 1);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 1);
             break;
         case 1:
-            mesh = func_002B49A0(SHARD_RESOURCES, 4, 2);
-            pass = func_002B49A0(SHARD_RESOURCES, 4, 3);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 2);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 3);
             break;
         case 2:
-            mesh = func_002B49A0(SHARD_RESOURCES, 4, 4);
-            pass = func_002B49A0(SHARD_RESOURCES, 4, 5);
+            mesh = op_oef2_a_get(&SHARD_RESOURCES, 4, 4);
+            pass = op_oef2_a_get(&SHARD_RESOURCES, 4, 5);
             break;
         }
         wrapUV(&s->uv[0], s->uvStep[0], 2.f);

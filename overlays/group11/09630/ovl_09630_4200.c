@@ -43,7 +43,7 @@ void func_01B04200(P8Task *task) {
     sceVu0MulMatrix(m0, m1, m0);
 
     for (i = 0; i < 20; i++) {
-        void *q = func_002B49A0(D_01B11810, 4, i);
+        void *q = op_oef2_a_get(&D_01B11810, 4, i);
         func_01B01840(q, m0, D_01B0C0B0->mesh.uv[i], 0x50, 0x80, 0x20);
     }
 }

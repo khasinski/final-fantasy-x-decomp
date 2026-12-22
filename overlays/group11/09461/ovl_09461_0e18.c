@@ -19,7 +19,7 @@ extern void func_1B05A20(ShapePlayer *, ShapeAnimation *);
 
 static inline void *call_2b49a0(void *a0, s32 a1, s32 a2)
 {
-    return func_002B49A0(a0, a1, a2);
+    return op_oef2_a_get(a0, a1, a2);
 }
 
 static inline void copy_vec(void *dst, void *src)

@@ -76,7 +76,7 @@ int func_01B01898(void)
     func_01B02470(D_01B074D0);
 
     mgr = &D_01B08190;
-    mgr->cfg = P8ParticleConfig(D_01B0D520, 0);
+    mgr->cfg = P8ParticleConfig(&D_01B0D520, 0);
     func_01B05008(mgr, D_01B00040, D_01B081D0, 0x40000);
 
     func_01B027C0(-1, v00, 0);
@@ -126,7 +126,7 @@ int func_01B01898(void)
     D_01B08188 = 0;
     D_01B0818C = 0;
 
-    func_01B07360(&D_01B08120, D_01B0D520, D_01B00658, 1);
+    func_01B07360(&D_01B08120, &D_01B0D520, D_01B00658, 1);
     D_01B08120.target = -1;
 
     D_01B08000.start[2] = 0x40;

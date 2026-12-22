@@ -15,7 +15,8 @@ typedef struct {
 extern SceneResources D_01B00628;
 
 extern int Ch_EnClip(s32, s32);
-extern u64 *func_002B49A0(void *, s32, s32);
+struct Oef2Hdr;
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void sceVu0MulMatrix(float (*)[4], float (*)[4], float (*)[4]);
 extern void sceVu0UnitMatrix(float (*)[4]);
 extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
@@ -52,7 +53,7 @@ void func_01B02850(SceneTask *task) {
 
     func_01B00B28();
     p = func_01B037F0(1);
-    val = *func_002B49A0(D_01B0FCB0, 2, 5);
+    val = *(u64 *)op_oef2_a_get(&D_01B0FCB0, 2, 5);
     add_angle(&work->angle, 0.062831856f);
 
     sceVu0UnitMatrix(mat);

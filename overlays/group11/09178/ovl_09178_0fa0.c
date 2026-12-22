@@ -49,7 +49,7 @@ void ovl_09178_0fa0(BeamWork *work)
             if (part == 0) {
                 break;
             }
-            fn_ovl_5488(&part->animation, func_002B49A0(g_ovl_res, 9, 0));
+            fn_ovl_5488(&part->animation, op_oef2_a_get(&g_ovl_res, 9, 0));
             if ((i & 3) == 0) {
                 delay++;
             }

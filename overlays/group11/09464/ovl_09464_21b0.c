@@ -152,7 +152,7 @@ void func_01B021B0(Work09464 *work)
         __asm__ volatile("" : "+r"(a2v));
         a0p = *(void **)(r_5 + 0x0410);
         a1v = 5;
-        TkSetVibrateStream(7, 0, func_002B49A0(a0p, a1v, a2v));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(a0p, a1v, a2v));
     }
 
     {
@@ -273,7 +273,7 @@ void func_01B021B0(Work09464 *work)
         float f0 = 0.5f;
         work->motion.factors[0] = f0;
         work->motion.factors[1] = f0;
-        res = func_002B49A0(D_01B00410, 4, 0);
+        res = op_oef2_a_get(D_01B00410, 4, 0);
     }
 
     {

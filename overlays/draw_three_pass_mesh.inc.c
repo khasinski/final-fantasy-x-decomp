@@ -41,9 +41,10 @@ extern void *GET_VIEW(int);
 extern void sceVu0CopyMatrix(Matrix, void *);
 extern void sceVu0MulMatrix(Matrix, Matrix, Matrix);
 extern int sceVu0ClipScreen3(Vec, Vec, Vec);
-extern unsigned long *op_oef2_a_get(void *, int, int);
+struct Oef2Hdr;
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern MESH_EFFECT_TYPE *EFFECT;
-extern u8 TEXTURES[];
+extern struct Oef2Hdr TEXTURES;
 extern unsigned long g_GsEnvInitPacket[];
 
 /* out = m * in, optionally divided by its w. */
@@ -235,7 +236,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                 reflection->d[0] = 0x8000000048UL;
                 reflection->d[1] = 66;
                 reflection++;
-                reflection->d[0] = *op_oef2_a_get(TEXTURES, 2, 14);
+                reflection->d[0] = *(unsigned long *)op_oef2_a_get(&TEXTURES, 2, 14);
                 reflection++;
                 VERTEX(0)
                 VERTEX(1)

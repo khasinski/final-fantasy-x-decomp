@@ -112,7 +112,7 @@ void ovl_09464_1f00(EffectContext *ctx)
                 func_01B0D3C0(p);
             }
 
-            TkSetVibrateStream(7, 1, func_002B49A0(D_01B00410, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00410, 5, 0));
 
             {
                 /* DEBT(REG): Keep the resource handle across the velocity reversal. */

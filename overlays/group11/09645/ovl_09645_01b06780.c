@@ -154,7 +154,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
     switch (g_sym_0b2c) {
         case 60:
             MsEffectSetSpeed(g_sym_0740, 0x100);
-            TkSetVibrateStream(7, 2, func_002B49A0(g_sym_0734, 5, 0));
+            TkSetVibrateStream(7, 2, op_oef2_a_get(g_sym_0734, 5, 0));
             MsSetChrVisibleAppear(g_sym_0740, 1);
             MsSetChrVisible(g_sym_0740, 0);
             MsSetChrShadow(g_sym_0740, 0);

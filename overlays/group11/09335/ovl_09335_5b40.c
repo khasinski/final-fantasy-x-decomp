@@ -128,7 +128,7 @@ u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
                 u8 *data;
                 u8 *vert;
 
-                list = func_002B49A0(p0, 4, *(s16 *)(cmd + 4));
+                list = op_oef2_a_get(p0, 4, *(s16 *)(cmd + 4));
                 idx = sub->hAA;
                 ent = list->entries;
                 ent += idx;

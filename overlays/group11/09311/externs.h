@@ -6,7 +6,8 @@ extern unsigned char D_01B066D0[];
 extern float D_01B06710;
 extern int D_01B0671C;
 extern void *D_01B069D4;
-extern unsigned char D_01B0BD20[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0BD20;
 extern void func_01B02770(int, void *, int);
 extern void func_01B039E0(int, void *);
 

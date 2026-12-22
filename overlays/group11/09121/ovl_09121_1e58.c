@@ -46,7 +46,7 @@ int ovl_09121_1e58(void) {
     pppInitEnv(&g_ovl_mgr, g_ovl_res, g_ovl_buf, 0x200000);
     op_oef2_tex_clut_cue_multi(g_ovl_p370, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_ovl_p370, 0, 1000, 2);
-    op_oef2_stream_cue(func_002B49A0(g_ovl_p370, 6, 1), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(g_ovl_p370, 6, 1), 0, 2);
     fn_ovl_1ce8(g_ovl_eff);
     return 0;
 }

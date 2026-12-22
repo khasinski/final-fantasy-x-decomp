@@ -12,7 +12,8 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_SQ_A3(dst);
 }
 
-extern u8 D_01B0D2E0[];
+struct Oef2Hdr;
+extern struct Oef2Hdr D_01B0D2E0;
 
 extern int MsGetChrDir(s32, void *);
 extern ShapeParticle *func_01B05BC8(void);
@@ -56,7 +57,7 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
         v20[2] = op_random(5.0f);
         copy_vec(v10, v00);
         func_01B04F30(v30, v10, v20);
-        func_01B054C0(&p->animation, func_002B49A0(D_01B0D2E0, 9, 0));
+        func_01B054C0(&p->animation, op_oef2_a_get(&D_01B0D2E0, 9, 0));
         p->position[0] = v10[0];
         p->position[1] = v00[1] - 4.0f;
         p->position[2] = v10[2];
@@ -95,7 +96,7 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
             copy_vec(v10, v00);
             func_01B04F30(v30, v10, v20);
             i++;
-            func_01B054C0(&p->animation, func_002B49A0(D_01B0D2E0, 9, 1));
+            func_01B054C0(&p->animation, op_oef2_a_get(&D_01B0D2E0, 9, 1));
             p->pos.x = v10[0];
             p->update = 0;
             p->pos.y = v00[1] - 4.0f;
@@ -138,7 +139,7 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
                 copy_vec(v10, v00);
                 func_01B04F30(v30, v10, v20);
                 i++;
-                func_01B054C0(&p->animation, func_002B49A0(D_01B0D2E0, 9, 2));
+                func_01B054C0(&p->animation, op_oef2_a_get(&D_01B0D2E0, 9, 2));
                 {
                     float x10 = v10[0];
                     float f4 = 4.0f;

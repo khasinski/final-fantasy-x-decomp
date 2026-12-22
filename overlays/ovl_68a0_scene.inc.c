@@ -169,7 +169,8 @@ extern int MsEffectSetMotion(s32, s32);
 extern float frnd(void);
 extern void MsScreenOffset(float, float);
 extern void MsScreenOffsetID(s32, float, float);
-extern void *func_002B49A0(void *, s32, s32);
+struct Oef2Hdr;
+extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
 extern void TkSetVibrateStream(int a, int b, void *c);
 extern s32 MsGetBattleScene(void);
 
@@ -534,7 +535,7 @@ void OVL_68A0_FUNC(Arg68A0 *arg0) {
             break;
 
         case 60:
-            TkSetVibrateStream(7, 2, func_002B49A0(g_sym_0734, 5, 0));
+            TkSetVibrateStream(7, 2, op_oef2_a_get(g_sym_0734, 5, 0));
             g_sym_0b2c++;
         case 61:
             msg.p[0] = s7->f30;

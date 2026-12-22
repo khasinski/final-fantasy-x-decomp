@@ -49,7 +49,7 @@ void ovl_09109_07e8(void)
             if (s == 0) {
                 break;
             }
-            fn_4438(&s->animation, func_002B49A0(g_b410, 9, 0));
+            fn_4438(&s->animation, op_oef2_a_get(&g_b410, 9, 0));
             MMI_COPY_VEC_A3(&s->pos, &pos);
             s->pos[0] += op_random(1.0f);
             s->pos[2] += op_random(1.0f);

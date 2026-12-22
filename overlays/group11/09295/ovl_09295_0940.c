@@ -65,7 +65,7 @@ s32 ovl_09295_0940(void)
     D_01B088B4 = p + 0x40000;
     D_01B084D0 = p + 0x140000;
     mgr = &D_01B084D8;
-    mgr->cfg = P8ParticleConfig(D_01B0DC20, 0);
+    mgr->cfg = P8ParticleConfig(&D_01B0DC20, 0);
     func_01B04208(mgr, D_01B00040, D_01B088B0, 0x40000);
 
     func_01B02008(v00);
@@ -132,7 +132,7 @@ s32 ovl_09295_0940(void)
 
     {
         P8SoundFollower *o = &D_01B08470;
-        func_01B06B98(o, D_01B0DC20, D_01B00450, 1);
+        func_01B06B98(o, &D_01B0DC20, D_01B00450, 1);
         o->target = -1;
     }
 

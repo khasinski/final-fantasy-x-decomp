@@ -65,7 +65,7 @@ void ovl_09249_0c80(void)
             MMI_COPY_VEC_A3(&obj->trans, &s4->vec3F0);
             obj->rot.v.y = s4->f3D4;
             obj->trans.v.y -= 70.0f;
-            func_01B037A0(s4->sub480, D_01B0BA10, D_01B00518);
+            func_01B037A0(s4->sub480, &D_01B0BA10, D_01B00518);
             obj->attachment = s4->sub480;
 
             func_01B04018(D_01B062C0, &s4->objs[0], 0, 125, 0, 0, 0.03f);
@@ -73,7 +73,7 @@ void ovl_09249_0c80(void)
             s4->objs[0].rot.v.y = s4->f3D4;
             s4->objs[0].offset.v.z = -3.0f;
             s4->objs[0].trans.v.y -= 1.5f;
-            func_01B037A0(s4->sub500, D_01B0BA10, D_01B00548);
+            func_01B037A0(s4->sub500, &D_01B0BA10, D_01B00548);
             s4->objs[0].attachment = s4->sub500;
 
             obj = &s4->objs[1];
@@ -81,7 +81,7 @@ void ovl_09249_0c80(void)
             func_01B016F8(0, &obj->trans, 0);
             obj->rot.v.y = s4->f3D4;
             obj->trans.v.y -= 1.0f;
-            func_01B037A0(s4->sub4C0, D_01B0BA10, D_01B00530);
+            func_01B037A0(s4->sub4C0, &D_01B0BA10, D_01B00530);
             obj->attachment = s4->sub4C0;
 
             s4->w544 = 80;

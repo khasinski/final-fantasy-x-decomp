@@ -76,9 +76,9 @@ void func_01B00FC8(void)
     for (i = 0; i < 2; i++) {
         ShapeDrawWork *sp;
         if (i == 0) {
-            tex = func_002B49A0(D_01B0045C, 4, 0);
+            tex = op_oef2_a_get(D_01B0045C, 4, 0);
         } else if (i == 1) {
-            tex = func_002B49A0(D_01B0045C, 4, 1);
+            tex = op_oef2_a_get(D_01B0045C, 4, 1);
         }
         D_01B00A60[i] = tex;
         sp = &D_01B00A70[i];

@@ -96,7 +96,7 @@ int func_01B01460(void)
     if (D_01B00E78 == 0) {
         func_01B02940(D_01B043C0);
     }
-    D_01B00DB0 = func_002B49A0(D_01B00470, 4, 0);
+    D_01B00DB0 = op_oef2_a_get(D_01B00470, 4, 0);
     func_002EF0D0(&D_01B00DC0, 0, 0x30);
     D_01B00DC0.h02 = 0x80;
     D_01B00DC0.w04 = 0x80808080;

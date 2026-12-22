@@ -35,7 +35,7 @@ extern void func_01B02A80(void *, void *, int);
 
 static __inline__ void load_se(void **dst, void *res, int idx)
 {
-    *dst = func_002B49A0(res, 6, idx);
+    *dst = op_oef2_a_get(res, 6, idx);
 }
 
 static __inline__ void init_resources(int id, u8 **block1, u8 **block2,
@@ -61,7 +61,7 @@ int func_01B02030(int a0)
     op_oef2_tex_clut_cue_multi(D_01B007F4, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(D_01B007F4, 0, 1000, 0x2000);
     load_se(&D_01B007F8, D_01B007F4, 0);
-    D_01B007FC = func_002B49A0(D_01B007F4, 5, 0);
+    D_01B007FC = op_oef2_a_get(D_01B007F4, 5, 0);
     D_01B00800 = P8ParticleConfig(D_01B007F4, 0);
     _pppInitData(D_01B00800, D_01B00040);
     pppInitEnv(&D_01B00808, D_01B00800, D_01B007E0, 0x80000);

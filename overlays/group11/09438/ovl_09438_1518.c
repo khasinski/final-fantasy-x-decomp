@@ -30,7 +30,7 @@ int ovl_09438_1518(void)
     D_01B09060 = p + 0x140000;
     D_01B0905C = p + 0x180000;
     D_01B09058 = (SceneWork_09438 *)(p + 0x1F8000);
-    mgr->cfg = P8ParticleConfig(D_01B0F660, 0);
+    mgr->cfg = P8ParticleConfig(&D_01B0F660, 0);
     func_01B04F90(mgr, D_01B00040, D_01B08FD0, 0x40000);
     func_01B01760();
     func_01B085F8(&D_01B08FD8, D_01B00458);

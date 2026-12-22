@@ -46,7 +46,7 @@ void func_01B009B8(void *a0, void *a1, float *a2)
 int func_01B00B48(void)
 {
     func_01B01380(D_01B01F80);
-    D_01B008F0 = func_002B49A0(D_01B00508, 4, 0);
+    D_01B008F0 = op_oef2_a_get(D_01B00508, 4, 0);
     func_002EF0D0(&D_01B00900, 0, 0x30);
     D_01B00900.draw.color.word = 0x80808080;
     D_01B00900.draw.flags = 0x80;

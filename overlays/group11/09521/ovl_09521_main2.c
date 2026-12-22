@@ -105,7 +105,7 @@ int func_01B19CD0(int a0)
     if (D_01B181E4 == 0) {
         func_01B1A378(D_01B1B0F8);
     }
-    D_01B009C0 = func_002B49A0(D_01B00508, 4, 0);
+    D_01B009C0 = op_oef2_a_get(D_01B00508, 4, 0);
     func_002EF0D0(&D_01B009D0, 0, 0x30);
     D_01B009D0.u.s.h02 = 0x80;
     D_01B009D0.u.s.w04 = 0x80808080;
