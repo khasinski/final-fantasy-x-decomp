@@ -6,7 +6,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 
-int Yn_PSimGetHandle_Inner(int a)
+sptr Yn_PSimGetHandle_Inner(int a)
 {
     return rcbgFpGetWork(a + 0x5B, 6, 2)->w00;
 }
@@ -16,7 +16,7 @@ int func_0019D068(void)
     return 1;
 }
 
-int Yn_PSimGetHandle(int a)
+sptr Yn_PSimGetHandle(int a)
 {
     return Yn_PSimGetHandle_Inner(a);
 }

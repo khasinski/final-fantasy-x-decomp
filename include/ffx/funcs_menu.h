@@ -299,8 +299,10 @@ int TOSetMessageType(int i, int v);
 u8 *TOGetFontWidth(u8 *s, int flags, int *width, int mode); /* DEBT(NAME): measures one glyph/cell, returns next char */ /* DEBT(TYPE): asm reads (int a, int b, int c, int d, int e); C callers c_205228.c:6,c_205228.c:12,... pass 4 */
 int TOSetMessageAuto(int w, u8 *primary, u8 *alternate);
 /* measures string: width and height out. DEBT(TYPE): all args guessed */
-int _TOGetMessageWH(int font, u8 *text, s16 *w, s16 *h, int style, int flags);
+u8 *_TOGetMessageWH(int font, u8 *text, s16 *w, s16 *h, int style, int flags);
 int TOBtlSetMacroCommandType(int a, int b, int c);
+u16 *MacroDic_SaveDicSection(int i);
+u16 *MacroDic_Section(int a, int b);
 void TOBtlSetMacroCommandValue(int a, int b, MenuMacroValue c);
 int TOCloseWindow(int i);
 int TOSetWindowKind(int i, int b);

@@ -59,25 +59,25 @@ void Atel_NameFromLang1(u8 *src, u8 *dst)
     }
 }
 
-void AtelPs2DebugStringStub(int a, int b) {
+void AtelPs2DebugStringStub(const char *text, int b) {
 }
 
 void AtelPs2DebugString(const char *a)
 {
-    AtelPs2DebugStringStub((int)a, 0);
+    AtelPs2DebugStringStub(a, 0);
 }
 
 void AtelPs2DebugString2(char *a)
 {
-    AtelPs2DebugStringStub((int)a, 0x12);
+    AtelPs2DebugStringStub(a, 0x12);
 }
 
-s32 AtelGetExpandFTCAdrs(void)
+sptr AtelGetExpandFTCAdrs(void)
 {
     return g_AtelExpandFTCAdrs;
 }
 
-void AtelRegistExpandFTCAdrs(s32 v)
+void AtelRegistExpandFTCAdrs(sptr v)
 {
     g_AtelExpandFTCAdrs = v;
 }

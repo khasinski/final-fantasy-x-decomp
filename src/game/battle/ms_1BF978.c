@@ -186,7 +186,7 @@ u16 *MsGetSaveItemUse(void) {
     return g_SaveItemUse;
 }
 
-SaveEquipment *MsGetSaveWeapon(int id, s32 *name_out) {
+SaveEquipment *MsGetSaveWeapon(int id, u8 **name_out) {
     SaveEquipment *p;
     int raw;
     if (id == 0xFF) {
@@ -215,7 +215,7 @@ SaveEquipment *MsGetSaveWeapon(int id, s32 *name_out) {
         break;
     }
     if (name_out != 0) {
-        *name_out = (s32)MsGetSaveWeaponName(raw);
+        *name_out = MsGetSaveWeaponName(raw);
     }
     return p;
 }

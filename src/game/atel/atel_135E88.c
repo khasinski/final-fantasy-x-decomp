@@ -253,7 +253,7 @@ void AtelExecSound(void)
         next++;
         Snd3dFootRequest(entry, 0, 0x100);
         entry = next;
-    } while ((s32) next < (s32) (g_AtelSnd3dWork + ATEL_SOUND_SLOTS));
+    } while ((sptr)next < (sptr)(g_AtelSnd3dWork + ATEL_SOUND_SLOTS));
 }
 
 Snd3dWork *AtelGetSnd3dWork(s32 id) {

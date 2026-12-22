@@ -486,8 +486,9 @@ enum {
     ATEL_STACK_LIMIT = ATEL_STACK_SLOTS - 1
 };
 
+/* Scripts also keep addresses on the stack, so an integer slot is as wide as a pointer. */
 typedef union AtelStackValue {
-    int integer;
+    sptr integer;
     float real;
 } AtelStackValue;
 
@@ -795,7 +796,7 @@ typedef char *(*AtelVarResolver)(Actor *actor, u32 offset);
 typedef void (*AtelInvoke)(Actor *, AtelOpState *, ScriptCtx *);
 typedef int (*AtelPoll)(Actor *, AtelOpState *);
 typedef float (*AtelFloatResult)(Actor *, AtelOpState *, ScriptCtx *);
-typedef int (*AtelIntResult)(Actor *, AtelOpState *, ScriptCtx *);
+typedef sptr (*AtelIntResult)(Actor *, AtelOpState *, ScriptCtx *);
 
 typedef struct AtelOperation {
     AtelInvoke invoke;
@@ -841,7 +842,8 @@ typedef struct CamInfo {
 } CamInfo;
 
 typedef struct Pair32 {
-    s32 w0, w4;
+    sptr w0; /* address of a script variable or 0 */
+    s32 w4;
 } Pair32;
 
 typedef void (*AtelExecHook)(Actor *, ActorBind *);

@@ -116,8 +116,8 @@ int Native_c053_DropFour(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int Native_c054_MemAlloc(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return (s32)TkMalloc(AtelPopStackInteger(a, ctx));
+sptr Native_c054_MemAlloc(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    return (sptr)TkMalloc(AtelPopStackInteger(a, ctx));
 }
 
 int Native_c055_MemFree(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -135,7 +135,7 @@ int Native_c057_CopyToSaveRam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_c056_CdRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
+    sptr x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
@@ -144,10 +144,10 @@ int Native_c056_CdRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int Native_c058_GetVarAddress(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+sptr Native_c058_GetVarAddress(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    return (int)AtelGetRealVarAdrs(a, v);
+    return (sptr)AtelGetRealVarAdrs(a, v);
 }
 
 int Native_c059_SetCmdMenuPanel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {

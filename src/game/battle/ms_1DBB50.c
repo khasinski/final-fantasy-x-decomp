@@ -375,7 +375,7 @@ void *MsGetMenuChrInfo(int id, int kind)
                 break;
             }
             if (idx != 0xFF && tbl != 0) {
-                result = tbl + *(u16 *)(((idx * 2 + hira) << 2) + (u32)tbl);
+                result = tbl + *(u16 *)(((idx * 2 + hira) << 2) + (uptr)tbl);
             }
         }
         if (result != 0) {

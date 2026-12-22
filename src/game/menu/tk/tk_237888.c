@@ -713,7 +713,7 @@ void MenuWShop_SellConfirmCtrl(Task *o)
         case 2:
             MsGetSaveWeapon(MENU_SHOP(o)->inventoryIndex, &buf);
             func_002F072C(g_TkMenuWShopSellNameBuf, (char *)buf);
-            TkMn2SetMacroParam(0, 0, g_TkMenuWShopSellNameBuf);
+            TkMn2SetMacroParam(0, 0, (sptr)g_TkMenuWShopSellNameBuf);
             a = TkMenuMainMes(0x29);
             b = TkMenuMainMes(0x1C);
             TkMenuOpenSubCmdWindow(a, b, TkMenuMainMes(0x1D));

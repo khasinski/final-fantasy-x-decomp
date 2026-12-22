@@ -26,10 +26,10 @@ KeyItemData *MsImportantPtr(int a, u8 **pos) {
     return MsGetExcelData(a & 0xFFF, g_KernelImportant, pos);
 }
 
-int MsImportantName(int a) {
+u8 *MsImportantName(int a) {
     u8 *pos;
     KeyItemData *t = MsGetExcelData(a & 0xFFF, g_KernelImportant, &pos);
-    return (s32)pos + t->name.parts[MsGetSaveConfigHiragana()].offset;
+    return pos + t->name.parts[MsGetSaveConfigHiragana()].offset;
 }
 
 int MsImportantGet(int i) {

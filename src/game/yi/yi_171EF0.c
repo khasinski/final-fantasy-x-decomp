@@ -1089,7 +1089,7 @@ u32 yiGetDObjStatus(u32 i) {
     return g_YiRenderWork.ent[i].h80;
 }
 
-void yiAttachChrDObj(int a, int b, int c) {
+void yiAttachChrDObj(int a, sptr b, int c) {
     yiKeyFrame_attachChrDObj(&g_YiRenderWork, a, b, c);
 }
 

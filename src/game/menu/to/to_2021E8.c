@@ -622,7 +622,7 @@ int _TOFirstInitMessageNamesp(MenuCmd *win)
     win->h3E = 0;
     p = win->messageStart;
     while (*p != 0) {
-        p = (u8 *)_TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
         if (win->creditName == 1) {
             if (w > 0) {
                 w += TOGetChangeMacroWidth(0, D_00323910, win->h1A);
@@ -633,7 +633,7 @@ int _TOFirstInitMessageNamesp(MenuCmd *win)
             h = 0;
             w0 = 0;
         }
-        p = (u8 *)_TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 1);
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 1);
         if (win->w < w0 + w) {
             win->w = w0 + w;
         }
@@ -924,7 +924,7 @@ int _TOSetNewPageMessageNamesp(MenuCmd *win)
         win->totalWords += TOGetWordCountLimit(win->id, D_00323910, 0);
     }
     if (win->creditName == 1) {
-        p = (u8 *)_TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
         if (w > 0) {
             w += TOGetChangeMacroWidth(win->id, D_00323910, win->h1A);
         }
@@ -933,7 +933,7 @@ int _TOSetNewPageMessageNamesp(MenuCmd *win)
         win->h3C += w;
         win->x90 = win->totalWords;
     } else {
-        p = (u8 *)_TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
+        p = _TOGetMessageWH(win->id, p, &w, &h, win->h1A, win->h10 | 3);
         _TOGetMessageWH(win->id, p, &win->h3C, &win->h3E, win->h1A, win->h10 | 1);
         win->x90 = win->totalWords;
     }

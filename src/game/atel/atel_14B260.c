@@ -259,7 +259,7 @@ void AtelCallNativeWithResult(u32 opcode, Actor *a, AtelOpState *operand, Script
 {
     AtelFloatResult floatResult;
     AtelIntResult intResult;
-    int result;
+    sptr result;
 
     floatResult = AtelGetOperation(opcode)->floatResult;
     if (floatResult != 0) {

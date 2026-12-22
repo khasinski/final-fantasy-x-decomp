@@ -822,7 +822,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
         int v1_mask = 1 << target;
         int v0_cmd;
         int a0_cmd;
-        int a1_zero;
+        u8 **a1_zero;
         /* DEBT(ORDER): compute the target mask before loading command IDs. */
         __asm__("");
         a0_cmd = 0x3100;
@@ -837,7 +837,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
         flag = 0;
         e.actionIndex = 0;
         e.actions[0].commandIds[1] = 0;
-        cmd = MsGetRomPlyCommand(a0_cmd, (void *)a1_zero);
+        cmd = MsGetRomPlyCommand(a0_cmd, a1_zero);
     }
     cmd->action.flags = (cmd->action.flags & ~0x40000000U) | ((val_b & 1) << 30);
     cmd->action.flags = (cmd->action.flags & ~0x08000000U) | 0x08000000U;

@@ -610,7 +610,7 @@ void MsBattleSpecial(void)
     float tr[4];
     float mat[16];
     float ang;
-    int handle;
+    sptr handle;
     Chr *ch;
     int n;
     int i;

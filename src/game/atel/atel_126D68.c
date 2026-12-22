@@ -293,9 +293,9 @@ int Native_0076_GetOwnWorkerType(Actor *a)
     return AtelGetActorType(a->id);
 }
 
-s32 Native_000c_SgSetPlayer(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+sptr Native_000c_SgSetPlayer(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
-    s32 v = AtelPopStackInteger(a, ctx);
+    sptr v = AtelPopStackInteger(a, ctx);
 
     Sg_SetPlayer((Chr *)v);
     return v;

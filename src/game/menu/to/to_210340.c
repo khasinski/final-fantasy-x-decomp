@@ -888,7 +888,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o)
                 x += digits * 12;
                 break;
             case 7:
-                w = MsGetSaveWeapon(o->items[i], &text.address);
+                w = MsGetSaveWeapon(o->items[i], &text.bytes);
                 _TOMkpMenuIcon(x, y, w->owner * 2 + w->kind + 1);
                 if (w->owner == w->equippedBy) {
                     _TOMkpMenuIcon(x, y, 0x31);

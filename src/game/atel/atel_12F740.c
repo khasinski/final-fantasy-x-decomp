@@ -19,7 +19,7 @@ u8 *Native_013f_MacroDicText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int k = AtelPopStackInteger(a, ctx) * 2;
     int id = AtelPopStackInteger(a, ctx);
-    u16 *t = (u16 *)MacroDic_Section(id, TkGetSaveConfigEnglish());
+    u16 *t = MacroDic_Section(id, TkGetSaveConfigEnglish());
 
     if (AtelGetSaveConfigHiragana()) {
         k++;
@@ -52,7 +52,7 @@ int Native_0140_MsgBuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     dst = AtelGetRealVarAdrs(a, dst_var);
     arrVar.integer = AtelGetRealVarAdrs(a, arrVar.id);
     dst[0] = 0;
-    tab = (u16 *)MacroDic_Section(id, TkGetSaveConfigEnglish());
+    tab = MacroDic_Section(id, TkGetSaveConfigEnglish());
     func_002F032C(dst, g_AtelChoiceTextPrefixCode);
     for (i = 0; i < count; i++) {
         int k = *arrVar.integer++ * 2;
@@ -414,14 +414,14 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
         MsSaveItemUse(btlgetdata.itemIds[0], btlgetdata.quantities[0]);
     }
     if (btlgetdata.hasKeyItem != 0) {
-        reward.name.address = (s32)MsImportantName(btlgetdata.keyItemId);
+        reward.name.bytes = MsImportantName(btlgetdata.keyItemId);
         text = TkBtlEndGetText(0x4017);
         TkMsImportantSet(btlgetdata.keyItemId);
     }
     if (btlgetdata.equipmentCount != 0) {
         wpn = btlgetdata.equipmentIds[0];
         text = TkBtlEndGetText(0x4016);
-        if (MsAddEquipment(MsGetSaveWeapon(wpn, &reward.name.address)) != 0) {
+        if (MsAddEquipment(MsGetSaveWeapon(wpn, &reward.name.bytes)) != 0) {
             reward.equipmentFull = 0;
         } else {
             reward.equipmentFull = 1;
@@ -432,7 +432,7 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
         text = TkBtlEndGetText(0x401A);
         MsPayGIL(-btlgetdata.gil);
     }
-    TOSetMacroCommandNumber(win, 0, reward.name.address);
+    TOSetMacroCommandNumber(win, 0, (sptr)reward.name.bytes);
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0x100);
     AtelPushStackInteger(a, ctx, 0xD0);
@@ -443,7 +443,7 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     Native_0066_MsgSetStyle(a, st, ctx);
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0);
-    AtelPushStackInteger(a, ctx, (s32)text);
+    AtelPushStackInteger(a, ctx, (sptr)text);
     Native_015a_MsgSetTextRaw(a, st, ctx);
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0);
@@ -967,7 +967,7 @@ int Native_019a_AttachChrDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int z = AtelPopStackInteger(a, ctx);
 
     if (a->character != 0) {
-        yiAttachChrDObj(z, (int)a->character, x);
+        yiAttachChrDObj(z, (sptr)a->character, x);
     }
     return 1;
 }
@@ -2314,8 +2314,8 @@ void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     ev->flags.w |= 0x4000000;
     TOSetMacroCommandBaseType(win, 0, 0);
     TOSetMacroCommandBaseType(win, 1, 0);
-    TOSetMacroCommandNumber(win, 0, TOGetSaveChrName(chr));
-    TOSetMacroCommandNumber(win, 1, TkMn2GetCommandName(cmd));
+    TOSetMacroCommandNumber(win, 0, (sptr)TOGetSaveChrName(chr));
+    TOSetMacroCommandNumber(win, 1, (sptr)TkMn2GetCommandName(cmd));
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0x100);
     AtelPushStackInteger(a, ctx, 0xD0);
@@ -2326,7 +2326,7 @@ void Native_0216_LearnCommandMsg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     Native_0066_MsgSetStyle(a, op, ctx);
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0);
-    AtelPushStackInteger(a, ctx, (s32)mes);
+    AtelPushStackInteger(a, ctx, (sptr)mes);
     Native_015a_MsgSetTextRaw(a, op, ctx);
     AtelPushStackInteger(a, ctx, win);
     AtelPushStackInteger(a, ctx, 0);

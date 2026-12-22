@@ -32,7 +32,7 @@ extern s32 g_AtelAlbhedDicBits;
 extern s32 D_0058F7F4;
 extern u8 g_TkVibrateOff;
 extern s8 D_0058F933;
-extern s32 g_AtelExpandFTCAdrs;
+extern sptr g_AtelExpandFTCAdrs;
 extern float g_AtelHalfTurnAngle;
 extern u8 g_AtelEventMode;
 extern s32 g_AtelMusicNumber;
@@ -140,7 +140,7 @@ extern s32 g_AtelBattleEndMovieId;
 extern s32 g_AtelBattleEndMovieArg;
 extern char g_AtelStrBattleEndMovie[];
 extern u64 *g_AtelShapeBuffer;
-extern volatile u32 g_AtelShapeBufferLimit; /* DEBT(FAKE): no interrupt user; volatile only steers the reload */
+extern volatile uptr g_AtelShapeBufferLimit; /* DEBT(FAKE): no interrupt user; volatile only steers the reload */
 extern struct OpTim2 *g_AtelShapeTexture;
 
 int Atel_BattleEndMovieStep(s32 *state);
@@ -305,8 +305,8 @@ int TkGetVibrateOn(int i);
 void TkSetVibrateOff(u8 v);
 void AtelPs2DebugString(const char *a);
 void AtelPs2DebugString2(char *a);
-s32 AtelGetExpandFTCAdrs(void);
-void AtelRegistExpandFTCAdrs(s32 v);
+sptr AtelGetExpandFTCAdrs(void);
+void AtelRegistExpandFTCAdrs(sptr v);
 float AtelGetHalfTurnAngle(void);
 void AtelSetHalfTurnAngle(float v);
 void AtelSetMapIdPage(int v);

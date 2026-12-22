@@ -269,8 +269,8 @@ loop:
         } else {
             mes = TOMenuGetSummonMes(0x1F);
         }
-        TkMn2SetMacroParam(0, 0, g_TkMenuKaizouNameBufA);
-        TkMn2SetMacroParam(2, 0, g_TkMenuKaizouNameBufB);
+        TkMn2SetMacroParam(0, 0, (sptr)g_TkMenuKaizouNameBufA);
+        TkMn2SetMacroParam(2, 0, (sptr)g_TkMenuKaizouNameBufB);
         TkMenuOpenSubCmdWindow(mes, 0, 0);
         TOMenuGetYesNoWindow()->layer = 4;
         *state = 0xA;

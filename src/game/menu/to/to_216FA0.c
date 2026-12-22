@@ -78,7 +78,7 @@ void TOBtlCloseSignWindow(void)
 int TOBtlDrawStdChrNameMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)TOGetSaveChrName(a));
     TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(b, 0));
     return 7;
 }
@@ -86,9 +86,9 @@ int TOBtlDrawStdChrNameMessageWindow(int a, int b)
 int TOBtlDrawGetLimitTypeMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)TOGetSaveChrName(a));
     TOBtlSetMacroCommandType(7, 1, 0);
-    TOBtlSetMacroCommandValue(7, 1, MsMenuGetText(1, b + 0x1033, 0));
+    TOBtlSetMacroCommandValue(7, 1, (sptr)MsMenuGetText(1, b + 0x1033, 0));
     TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(0x300F, 0));
     return 7;
 }
@@ -151,7 +151,7 @@ int TOBtlDrawFirstStrikeEnemyMessageWindow(void)
 int TOBtlDrawCaptureMonsterMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, MsGetRamChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)MsGetRamChrName(a));
     TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(b, 0));
     return 7;
 }
@@ -163,7 +163,7 @@ int TOBtlDrawLearningMessageWindow(int a, int b)
     int ofs;
 
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)TOGetSaveChrName(a));
     t = MsGetComData(b, &base);
     ofs = (int)base + t->name.parts[0].offset;
     TOBtlSetMacroCommandType(7, 1, 0);

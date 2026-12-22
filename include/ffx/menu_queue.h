@@ -13,7 +13,7 @@ typedef struct MenuMacroArg {
     s8 baseType;
     s8 type;
     u8 pad02[2];
-    s32 value;
+    sptr value; /* number, or the address of the text for type 0 */
 } MenuMacroArg;
 extern MenuMacroArg *D_0066AB00[][32];
 

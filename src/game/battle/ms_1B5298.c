@@ -450,11 +450,11 @@ void MsClearBodyHitBits(int mask) {
     }
 }
 
-int MsSetChrBodyHitById(u8 id, int b) {
+Chr *MsSetChrBodyHitById(u8 id, int b) {
     return msSetChrBodyHit(MsGetChr(id), 2, b);
 }
 
-int msSetChrBodyHit(BtlChr *c, int i, int v)
+Chr *msSetChrBodyHit(BtlChr *c, int i, int v)
 {
     Chr *chr = c->chr;
     int k;
@@ -474,7 +474,7 @@ int msSetChrBodyHit(BtlChr *c, int i, int v)
     if (chr != 0) {
         Ch_EnBodyHit(chr, all);
     }
-    return (int)chr;
+    return chr;
 }
 
 int MsSetChrShadow(int a, int b) {
@@ -506,7 +506,7 @@ int MsSetChrShadowMode(int id, int i, int v)
     return 0;
 }
 
-int msSetChrShadowReq(BtlChr *c, int i, int v)
+Chr *msSetChrShadowReq(BtlChr *c, int i, int v)
 {
     Chr *chr = c->chr;
     int k;
@@ -531,5 +531,5 @@ int msSetChrShadowReq(BtlChr *c, int i, int v)
     if (chr != 0) {
         Ch_SetShadowMode(chr, mode);
     }
-    return (int)chr;
+    return chr;
 }

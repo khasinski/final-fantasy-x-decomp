@@ -58,7 +58,7 @@ s32 MsEffectFileNumber(s32 a, s32 b) {
         u16 *entry;
         u16 start;
         b++;
-        entry = (u16 *)((u32)a * sizeof(*entry) + (u32)g_BtlEffectFiles);
+        entry = (u16 *)((u32)a * sizeof(*entry) + (uptr)g_BtlEffectFiles);
         start = entry[0];
         if (b < entry[1] - start) {
             result = start + b;

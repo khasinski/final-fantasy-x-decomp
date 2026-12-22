@@ -1000,7 +1000,7 @@ again:
             u8 *m2;
             Task *yn;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-            TkMn2SetMacroParam(1, 0, TOMenuGetStatusMes(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(D_00325900[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
             if ((g_TkMenuSummonGrowUsableMask >> idx) & 1) {
                 m0 = TkMenuSummonMes(0xE);
@@ -1052,7 +1052,7 @@ again:
             BattleUpgrade *p = MenuSummon_GrowEntry(idx);
             Task *yn;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-            TkMn2SetMacroParam(1, 0, TOMenuGetStatusMes(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(D_00325900[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
             TkMenuOpenSubCmdWindow(TkMenuSummonMes(0xF), 0, 0);
             yn = TOMenuGetYesNoWindow();

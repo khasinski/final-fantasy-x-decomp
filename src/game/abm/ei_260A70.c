@@ -1511,7 +1511,7 @@ void ATTR_REG_PREC_S3 AbmapFillCommandMenu(int slot, int group)
             u16 id;
             MsGetRomPlyCommand(entry->id, &pos);
             id = entry->id;
-            addMenuPrim(slot, (int)id, id - 0x3000);
+            addMenuPrim(slot, id, id - 0x3000);
         }
     }
 }
@@ -1544,9 +1544,9 @@ void AbmapPadEntryDrawHelp_e(AbmMenuWindow *menu, AbmMenuEntry *entry, int index
 {
     x += 0xE;
     if (entry->disabled != 0) {
-        abmap_draw_mes_font_clut(entry->label.text, x, y, 1);
+        abmap_draw_mes_font_clut((u8 *)entry->label, x, y, 1);
     } else {
-        abmap_draw_mes_font_default(entry->label.text, x, y);
+        abmap_draw_mes_font_default((u8 *)entry->label, x, y);
     }
 }
 
@@ -1573,9 +1573,9 @@ void AbmapPadEntryDrawItem(AbmMenuWindow *menu, AbmMenuEntry *entry, s32 index, 
 void AbmapPadEntryDrawLabel(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
     if (entry->disabled != 0) {
-        abmap_draw_mes_font_clut(entry->label.text, x, y, 1);
+        abmap_draw_mes_font_clut((u8 *)entry->label, x, y, 1);
     } else {
-        abmap_draw_mes_font_default(entry->label.text, x, y);
+        abmap_draw_mes_font_default((u8 *)entry->label, x, y);
     }
 }
 
@@ -1591,7 +1591,7 @@ void AbmapPadSphereShowHelp(AbmMenuWindow *menu, AbmMenuEntry *entry, int index)
 
 void AbmapPadEntryDrawText(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
-    abmap_draw_mes_font_rgba(entry->label.text, x + 4, y - 4, 0, 0x80, 0x80, 0x80, lpamng->f11569);
+    abmap_draw_mes_font_rgba((u8 *)entry->label, x + 4, y - 4, 0, 0x80, 0x80, 0x80, lpamng->f11569);
 }
 
 #ifndef ATTR_REG_PREC_S3
@@ -1605,7 +1605,7 @@ void ATTR_REG_PREC_S3 AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *e
 
     player = MsGetSavePlayerPtr(lpamng->currentPlayer);
     y = rowY - 4;
-    abmap_draw_mes_font_default(entry->label.text, x, y);
+    abmap_draw_mes_font_default((u8 *)entry->label, x, y);
     /* Slot 1 registers exactly ten stat rows with indices 0 through 9. */
     stat = entry->arg.word;
     switch (stat) {
@@ -1650,7 +1650,7 @@ void ATTR_REG_PREC_S3 AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *e
 void AbmapPadEntryDrawCommandIcon(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
     if (entry->disabled == 0) {
-        abmap_draw_command_icon_name(entry->label.commandId, x - 0x1C, y - 4, 0);
+        abmap_draw_command_icon_name(entry->label, x - 0x1C, y - 4, 0);
     }
 }
 
@@ -1660,9 +1660,9 @@ void AbmapPadEntryDrawCommandIconCol4(AbmMenuWindow *menu, AbmMenuEntry *entry, 
         x -= 0x1C;
         if ((index & 3) == 3) {
             x -= 0x14;
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         } else {
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         }
     }
 }
@@ -1673,9 +1673,9 @@ void AbmapPadEntryDrawCommandIconCol3(AbmMenuWindow *menu, AbmMenuEntry *entry, 
         x -= 0x1C;
         if ((index & 3) >= 2) {
             x += 0x10;
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         } else {
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         }
     }
 }
@@ -1758,8 +1758,8 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(7, 0xA, 0x118, 2, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
     }
-    addMenuPrim(7, abmap_get_main_mes(0x1F), 0x1F);
-    addMenuPrim(7, abmap_get_main_mes(0x1E), 0x1E);
+    addMenuPrim(7, (sptr)abmap_get_main_mes(0x1F), 0x1F);
+    addMenuPrim(7, (sptr)abmap_get_main_mes(0x1E), 0x1E);
     abmap_menu_setup_window(8, 0xA, 0x118, 0xC, 4, 1, 1, 0, AbmapPadEntryDrawItem, AbmapPadSphereShowHelp);
     AbmapRefreshItems();
     if (g_AbmapCjkText != 0) {
@@ -1767,18 +1767,18 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(6, 0x1A, 0x18C, 9, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
     }
-    addMenuPrim(6, abmap_get_main_mes(0x23), 0x23);
+    addMenuPrim(6, (sptr)abmap_get_main_mes(0x23), 0x23);
     abmap_menu_setup_window(1, 0x1A, 0x13C, 0x1D, 5, 2, 0, 0x20, AbmapPadEntryDrawStat, 0);
-    addMenuPrim(1, abmap_get_status_mes(0), 0);
-    addMenuPrim(1, abmap_get_status_mes(1), 1);
-    addMenuPrim(1, abmap_get_status_mes(7), 2);
-    addMenuPrim(1, abmap_get_status_mes(0xB), 3);
-    addMenuPrim(1, abmap_get_status_mes(8), 4);
-    addMenuPrim(1, abmap_get_status_mes(0xC), 5);
-    addMenuPrim(1, abmap_get_status_mes(9), 6);
-    addMenuPrim(1, abmap_get_status_mes(0xD), 7);
-    addMenuPrim(1, abmap_get_status_mes(0xA), 8);
-    addMenuPrim(1, abmap_get_status_mes(0xE), 9);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0), 0);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(1), 1);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(7), 2);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xB), 3);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(8), 4);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xC), 5);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(9), 6);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xD), 7);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xA), 8);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xE), 9);
     if (FFXGetLang() == 0) {
         abmap_menu_setup_window(3, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
     } else {
@@ -1806,7 +1806,7 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(9, 0x1E, 0x118, 8, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
     }
-    addMenuPrim(9, abmap_get_main_mes(0x2B), 0x2B);
+    addMenuPrim(9, (sptr)abmap_get_main_mes(0x2B), 0x2B);
     if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xA, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     } else if (g_AbmapCjkText != 0) {
@@ -1814,14 +1814,14 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 7, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     }
-    addMenuPrim(0xA, abmap_get_main_mes(0x2E), 0x2E);
+    addMenuPrim(0xA, (sptr)abmap_get_main_mes(0x2E), 0x2E);
     if (g_AbmapCjkText != 0) {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     } else {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     }
-    addMenuPrim(0xB, abmap_get_main_mes(0x2C), 0x2C);
-    addMenuPrim(0xB, abmap_get_main_mes(0x2D), 0x2D);
+    addMenuPrim(0xB, (sptr)abmap_get_main_mes(0x2C), 0x2C);
+    addMenuPrim(0xB, (sptr)abmap_get_main_mes(0x2D), 0x2D);
 }
 
 void eiAbmExitNop(void) {

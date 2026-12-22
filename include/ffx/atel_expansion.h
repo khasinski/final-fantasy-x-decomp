@@ -35,7 +35,7 @@ void SndMusicPitchTranslate(int a, int b, int c);
 
 int yiAttachAnimDObj(int a, int b, int c);
 int yiDisposeAnimDObj(int a, int b);
-void yiAttachChrDObj(int a, int b, int c);
+void yiAttachChrDObj(int a, sptr b, int c);
 void yiSetMIMeParamDObj(int a, Vec4 *v);
 
 int Atel_CtrlRunning(int v);
@@ -430,7 +430,7 @@ int AtelFetchCommand(Actor *s, ActorBind *e);
 int Script_TopTwoInts(Actor *a, ScriptCtx *k);
 int AtelReportError(Actor *a, int b);
 
-int AtelFetchStackInteger(Actor *a, ScriptCtx *ctx);
+sptr AtelFetchStackInteger(Actor *a, ScriptCtx *ctx);
 
 void AtelSetPC(int id, int slot, int off);
 void AtelJumpToTarget(Actor *s, ActorBind *e, int i);

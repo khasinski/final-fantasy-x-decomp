@@ -473,23 +473,23 @@ void abmap_draw_notice(u8 *fallback) {
         switch (kind) {
         case 0:
             TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, lpamng->notice.firstText);
+            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
             TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, lpamng->notice.secondText);
+            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
             TOMenuSetMacroCommandType(7, 2, 1);
             TOMenuSetMacroCommandValue(7, 2, lpamng->notice.amount);
             break;
         case 1:
             TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, lpamng->notice.firstText);
+            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
             TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, lpamng->notice.secondText);
+            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
             break;
         case 2:
             TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, lpamng->notice.firstText);
+            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
             TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, lpamng->notice.secondText);
+            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
             break;
         }
         text = lpamng->notice.text;

@@ -97,8 +97,6 @@ void TODrawFontString(u8 *s, s16 x, s16 y);
 void TOBtlHideSimpleHelpMes(int i);
 void TOBtlCloseSimpleHelpMes(void);
 void TOBtlCloseSignWindow(void);
-s32 MacroDic_SaveDicSection(int i);
-s32 MacroDic_Section(int a, int b);
 void TOFuncPadMessageNewPage(int id);
 u8 *TOGetAbilityName(int a);
 int TODVDFileReadPoll(void);

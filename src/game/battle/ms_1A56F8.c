@@ -1820,7 +1820,7 @@ ScriptSpline *MsCameraGetSplineAddress(int side)
 {
     int screen = ms_screen_now->fC1;
     u8 *data = (u8 *)&g_MsCameras[screen];
-    int area;
+    sptr area;
 
     side &= 1;
     area = MsCameraFindTopSlot(screen);
@@ -1829,12 +1829,12 @@ ScriptSpline *MsCameraGetSplineAddress(int side)
     side += offsetof(MsCameraState, rec);
     data += side;
     area *= sizeof(MsCameraArea);
-    area += (u32)data;
+    area += (uptr)data;
     return ((MsCameraArea *)(area + offsetof(MsCameraTrack, area)))->obj;
 }
 
 /* DEBT(CAST) */
-void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e) {
+void MsSetCameraMatrix(float f, s32 a, sptr b, sptr c, sptr d, sptr e) {
     s32 temp_4;
 
     temp_4 = a & 1;

@@ -470,7 +470,7 @@ void MsDeathTerminate(int a, BtlChr *c);
 void MsProvOff(int a);
 void MsThreatOff(int id, BtlChr *c);
 int MsAutoRelifeProcess(int a, BtlChr *c, int d, u32 flags);
-int MsAutoPhenixProcess(int id, int b, int c);
+int MsAutoPhenixProcess(int id, BtlChr *b, int c);
 int MsSetDeath(int id, int arg1);
 
 int MsDamageCheckDeath(int a, int b, int c, int d) {
@@ -532,7 +532,7 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
             }
             if (mode == 1) {
                 if (MsAutoRelifeProcess(b, cb, a, d6) != 0) {
-                    MsAutoPhenixProcess(b, (int)cb, a);
+                    MsAutoPhenixProcess(b, cb, a);
                 }
             }
             MsLimitTypeDeathCheck(a, ca, b, cb);
@@ -1271,7 +1271,7 @@ int MsAutoCureProcess(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5,
     return item;
 }
 
-int MsAutoPhenixProcess(int id, int b, int c) {
+int MsAutoPhenixProcess(int id, BtlChr *b, int c) {
     int r = 0;
     int i;
     int end;

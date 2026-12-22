@@ -140,7 +140,7 @@ int Script_TopTwoInts(Actor *a, ScriptCtx *k)
     return 0;
 }
 
-void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, int v) {
+void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr v) {
     int n = ctx->argc;
 
     if (n >= ATEL_STACK_LIMIT) {
@@ -152,9 +152,9 @@ void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, int v) {
     ctx->argc = n;
 }
 
-int AtelPopStackInteger(Actor *a, ScriptCtx *ctx) {
+sptr AtelPopStackInteger(Actor *a, ScriptCtx *ctx) {
     int n = ctx->argc;
-    int r;
+    sptr r;
 
     if (n <= 0) {
         AtelReportError(a, 2);
@@ -170,9 +170,9 @@ int AtelPopStackInteger(Actor *a, ScriptCtx *ctx) {
     return r;
 }
 
-int AtelFetchStackInteger(Actor *a, ScriptCtx *ctx) {
+sptr AtelFetchStackInteger(Actor *a, ScriptCtx *ctx) {
     int n = ctx->argc;
-    int r;
+    sptr r;
 
     if (n <= 0) {
         AtelReportError(a, 2);
@@ -188,7 +188,7 @@ int AtelFetchStackInteger(Actor *a, ScriptCtx *ctx) {
 }
 
 float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
-    register int a2 __asm__("$6") = (int)ctx; /* DEBT(REG): keep the stack in a2 until the underflow branch, then reuse for pos */
+    register sptr a2 __asm__("$6") = (sptr)ctx; /* DEBT(REG): keep the stack in a2 until the underflow branch, then reuse for pos */
     int n = ((ScriptCtx *)a2)->argc;
     float r;
 

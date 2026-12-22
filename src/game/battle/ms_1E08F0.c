@@ -206,7 +206,7 @@ void MsMemCheckSum(int n) {
     int sz = n - g_BtlMemCheck - 0x10;
     if (sz > 0) {
         /* DEBT(TYPE): storing the address as a word preserves the original allocation sequence. */
-        g_BtlMemCheckBuf = (s32)user_malloc(sz / 64 * 64, 5, g_MsMemReserveLabel, -1);
+        g_BtlMemCheckBuf = (sptr)user_malloc(sz / 64 * 64, 5, g_MsMemReserveLabel, -1);
     }
     if (n < g_BtlMemCheck) {
         MsBattleError(g_MsMemOverErrMsg);
@@ -660,8 +660,8 @@ int MsMotBinFrame(int arg0, BtlChr *chr, int key, int val)
             loop_mid:
                 mid = s >> 1;
                 {
-                    register u32 off __asm__("$3") = (u32)mid * 4;
-                    ent = (u16 *)(off + (u32)tbl);
+                    register uptr off __asm__("$3") = (u32)mid * 4;
+                    ent = (u16 *)(off + (uptr)tbl);
                 }
                 if (ent[0] == key) {
                     found = ent;

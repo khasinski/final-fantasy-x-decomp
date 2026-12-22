@@ -26,7 +26,7 @@ int TkBtlEndCheckLegendWeapon(void)
     }
     if (n == 1) {
         TOSetMacroCommandBaseType(7, 0, 0);
-        TOSetMacroCommandNumber(7, 0, text);
+        TOSetMacroCommandNumber(7, 0, (sptr)text);
         TOApplyMacroCommandBaseType(7);
         g_BtlEndLegendText = TkBtlEndGetText(0x401B);
     } else {

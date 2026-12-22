@@ -8,7 +8,7 @@ void AtelDebugPrintLightDir(const char *s, float *v);
 void func_0013ABD0(int v);
 void func_00146B38(void);
 void AtelOperationEmpty(void);
-void AtelPs2DebugStringStub(int a, int b); /* DEBT(TYPE): empty stub, callers pass 2 args */
+void AtelPs2DebugStringStub(const char *text, int b);
 void func_0014D9E8(void);
 void func_0014E180(void);
 void func_0014E188(void);
@@ -75,7 +75,7 @@ void func_202F848(int a, int b, int c, int d, int e, int (*fn)(void *, int, int)
 
 int yiGui_setfogparam_proc(void *win, int msg, int param);
 
-int yiKeyFrame_attachChrDObj(void *p, int a, int b, int c);
+int yiKeyFrame_attachChrDObj(void *p, int a, sptr b, int c);
 
 void rcbgFini(void);
 

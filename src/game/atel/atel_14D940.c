@@ -670,9 +670,9 @@ extern void MsBattleInitAtEvent(int);
 extern int TOFTCTransfer(char *);
 extern int func_20590E8(int, int);
 extern void func_2058FE8(int, int);
-extern int func_2058D28(int, int);
+extern char *func_2058D28(int, int);
 extern int func_2058D48(int, int);
-extern int func_2058D08(int, int);
+extern void *func_2058D08(int, int);
 extern void TkMemUnlock(int);
 extern void TkMemLock(int);
 extern int func_2058CF0(int);
@@ -763,7 +763,7 @@ void AtelEventSetUp(int id)
     if (header->transferOffset != 0) {
         char *p10 = ev + header->transferOffset;
         AtelPs2DebugString(g_AtelSetupMsgRegistFtc);
-        AtelRegistExpandFTCAdrs((int)p10);
+        AtelRegistExpandFTCAdrs((sptr)p10);
         TOFTCTransfer(p10);
         AtelPs2DebugString(g_AtelSetupMsgRegistFtcDone);
     } else {
@@ -776,16 +776,16 @@ void AtelEventSetUp(int id)
             func_2058FE8(0, id);
         }
         for (i = 0; i < 8; i++) {
-            int b = func_2058D28(0, i);
+            char *b = func_2058D28(0, i);
             int c = func_2058D48(0, i);
-            int a;
+            void *a;
             if (c == 0) {
                 break;
             }
             TkMemUnlock(func_2058D08(0, i));
             a = func_2058D08(0, i);
-            dbg.entries[i].buffer = (void *)a;
-            dbg.entries[i].source = (char *)b;
+            dbg.entries[i].buffer = a;
+            dbg.entries[i].source = b;
             dbg.entries[i].size = c;
         }
         dbg.count = i;

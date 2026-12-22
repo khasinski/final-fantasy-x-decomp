@@ -8,6 +8,7 @@
 #include "ffx/menu_layout.h"
 #include "ffx/menu_popup.h"
 #include "ffx/globals.h"
+#include "ffx/disc_ptr.h"
 extern u8 g_TOGlyphInfo[];
 #undef D_003238D0
 
@@ -647,7 +648,7 @@ int TOSwapRenewMessage(MenuCmd *m)
             m->totalWords += TOGetWordCountLimit(m->id, D_00323910, 0);
         }
         if (m->creditName == 1) {
-            p = (u8 *)_TOGetMessageWH(m->id, p, &w, &h, m->h1A, m->h10 | 3);
+            p = _TOGetMessageWH(m->id, p, &w, &h, m->h1A, m->h10 | 3);
             if (w > 0) {
                 w += TOGetChangeMacroWidth(m->id, D_00323910, m->h1A);
             }
@@ -656,7 +657,7 @@ int TOSwapRenewMessage(MenuCmd *m)
             m->h3C += w;
             m->x90 = m->totalWords;
         } else {
-            p = (u8 *)_TOGetMessageWH(m->id, p, &w, &h, m->h1A, m->h10 | 3);
+            p = _TOGetMessageWH(m->id, p, &w, &h, m->h1A, m->h10 | 3);
             _TOGetMessageWH(m->id, p, &m->h3C, &m->h3E, m->h1A, m->h10 | 1);
         }
         TOSetRectDirect(&m->box.x0, (s16)(m->x + (m->w - m->h3C) / 2), (s16)(m->y + (m->h - m->h3E) / 2), m->h3C, m->h3E);
@@ -901,7 +902,7 @@ s32 TOConvAlbhedWord(u8 *s, u8 *buf);
 void TOSetMessageChoice(int a, int b, int c, int d, int e);
 s32 _TOIntToMes(int a, u8 *b, int c, int d) __asm__("TOIntToMes");
 
-int _TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
+u8 *_TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
 {
     u8 buf[0x10];
     u8 numBuf[0x20];
@@ -1017,7 +1018,7 @@ int _TOGetMessageWH(int id, u8 *s, s16 *outW, s16 *outH, int a4, int a5)
     } while (running != 0);
     *outW = maxW;
     *outH = maxH - lineSp;
-    return (int)s;
+    return s;
 }
 
 void _TOScanSelecterWH(int id, u8 *s, int a2, int a3)
@@ -1151,7 +1152,7 @@ void TOSetMacroCommandBaseType(int r, int c, int v)
 
 void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v)
 {
-    D_0066AB00[r][c]->value = v.number;
+    D_0066AB00[r][c]->value = v;
 }
 
 int TOBtlSetMacroCommandType(int r, int c, int v)
@@ -1162,7 +1163,7 @@ int TOBtlSetMacroCommandType(int r, int c, int v)
 
 void TOBtlSetMacroCommandValue(int r, int c, MenuMacroValue v)
 {
-    D_0066AB00[r][c]->value = v.number;
+    D_0066AB00[r][c]->value = v;
 }
 
 void TOMenuSetMacroCommandType(int r, int c, int v)
@@ -1172,10 +1173,10 @@ void TOMenuSetMacroCommandType(int r, int c, int v)
 
 void TOMenuSetMacroCommandValue(int r, int c, MenuMacroValue v)
 {
-    D_0066AB00[r][c]->value = v.number;
+    D_0066AB00[r][c]->value = v;
 }
 
-int TOGetMacroCommandValue(int r, int c)
+sptr TOGetMacroCommandValue(int r, int c)
 {
     return D_0066AB00[r][c]->value;
 }
@@ -1189,7 +1190,7 @@ void MacroDic_Load(void)
     g_TOMacroDic[0] = g_TOMacroDicFile;
     for (i = 0; i < 16; i++) {
         if (((s32 *)g_TOMacroDicFile)[i] > 0) {
-            g_TOMacroDic[0]->w[i] = (s32)g_TOMacroDicFile + ((s32 *)g_TOMacroDicFile)[i];
+            g_TOMacroDic[0]->w[i] = DISC_ADDR(g_TOMacroDicFile) + ((s32 *)g_TOMacroDicFile)[i];
         } else {
             g_TOMacroDic[0]->w[i] = 0;
         }
@@ -1200,7 +1201,7 @@ void MacroDic_Load(void)
         g_TOMacroDic[1] = (void *)p;
         for (i = 0; i < 16; i++) {
             if (((s32 *)g_TOMacroDicFile)[i] > 0) {
-                ((s32 *)g_TOMacroDic[1])[i] = (s32)g_TOMacroDicFile + ((s32 *)g_TOMacroDicFile)[i];
+                ((s32 *)g_TOMacroDic[1])[i] = DISC_ADDR(g_TOMacroDicFile) + ((s32 *)g_TOMacroDicFile)[i];
             } else {
                 ((s32 *)g_TOMacroDic[1])[i] = 0;
             }
@@ -1278,7 +1279,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
                     break;
                 }
                 if (b->hasKeyItem > 0) {
-                    ret = (u8 *)MsImportantName(b->keyItemId);
+                    ret = MsImportantName(b->keyItemId);
                     break;
                 }
                 if (b->equipmentCount > 0) {
@@ -1327,12 +1328,12 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     case 0x20:
     case 0x21:
     case 0x22:
-        tbl = (u8 *)(g_TOMacroDic[MsGetSaveConfigEnglish()]->w - 19)[s[0]];
+        tbl = DISC_PTR(u8, (g_TOMacroDic[MsGetSaveConfigEnglish()]->w - 19)[s[0]]);
         off = *(u16 *)(tbl + idx * 4 + D_00668740[id]->h20 * 2);
         ret = tbl + off;
         break;
     case 0x23:
-        ret = (u8 *)MsImportantName(idx);
+        ret = MsImportantName(idx);
         break;
     case 0x10:
         if ((u8)(s[1] - 0x50) < 8) {
@@ -1349,15 +1350,15 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     return ret;
 }
 
-s32 MacroDic_Section(int a, int b)
+u16 *MacroDic_Section(int a, int b)
 {
     /* ids start at 19 */
-    return (g_TOMacroDic[b]->w - 19)[a];
+    return DISC_PTR(u16, (g_TOMacroDic[b]->w - 19)[a]);
 }
 
-s32 MacroDic_SaveDicSection(int i)
+u16 *MacroDic_SaveDicSection(int i)
 {
-    return g_TOMacroDic[i]->w[11];
+    return DISC_PTR(u16, g_TOMacroDic[i]->w[11]);
 }
 
 int TOGetChangeMacroWordCount(int a, u8 *b)

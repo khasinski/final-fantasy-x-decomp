@@ -121,8 +121,8 @@ int Native_c034_EnableSetTexture(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int Native_c035_GetBindPcChr(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return (int)AtelGetCharHandleFromBindPC(AtelPopStackInteger(a, ctx)); /* DEBT(CAST): returns Chr * as the opcode result */
+sptr Native_c035_GetBindPcChr(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    return (sptr)AtelGetCharHandleFromBindPC(AtelPopStackInteger(a, ctx)); /* DEBT(CAST): returns Chr * as the opcode result */
 }
 
 int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -132,7 +132,7 @@ int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int Native_c037_ChangeMacroText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+sptr Native_c037_ChangeMacroText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     u16 *t = TOGetChangeMacroTablePtr();
     int i = v * 2;
@@ -140,16 +140,16 @@ int Native_c037_ChangeMacroText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     if (AtelGetSaveConfigHiragana() != 0) {
         i++;
     }
-    return (int)t + t[i];
+    return (sptr)t + t[i];
 }
 
 int Native_c038_CdCallPair(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int x = AtelPopStackInteger(a, ctx);
+    sptr x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
     SysVt *vt;
 
-    x = (int)AtelGetRealVarAdrs(a, x);
+    x = (sptr)AtelGetRealVarAdrs(a, x);
     vt = GetCD();
     vt->f10(z);
     vt->readFile(y, (void *)x, 0, 0);

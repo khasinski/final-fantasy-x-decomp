@@ -18,17 +18,11 @@ typedef struct ListNode {
     } u;
 } ListNode;
 
-/* Macro type 0 stores text. Numeric types carry a value or lookup key. */
-typedef union {
-    s32 number;
-    void *text;
-} MenuMacroValue __attribute__((transparent_union));
+/* Macro type 0 stores the address of a text. Numeric types carry a value or lookup key. */
+typedef sptr MenuMacroValue;
 
-/* A row draws either a localized label or a battle command. */
-typedef union {
-    int commandId;
-    u8 *text;
-} AbmRowLabel __attribute__((transparent_union));
+/* A row draws either a localized label (address of the text) or a battle command (its ID). */
+typedef sptr AbmRowLabel;
 
 /* Slot 8 uses the low halfword of arg for the item ID. */
 typedef struct AbmMenuEntry {

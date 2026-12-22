@@ -121,7 +121,7 @@ void rcbgSceneDrawLayerChadist(W3Pool *p);
 
 void rcbgSceneFini(W3Pool *p);
 #ifndef FFX_V1_H
-void MsSetCameraMatrix(float f, int a, int b, int c, int d, int e);
+void MsSetCameraMatrix(float f, int a, sptr b, sptr c, sptr d, sptr e);
 #endif
 
 void rcbgSceneAddObject(W3Pool *p, W3Item *o);
@@ -218,7 +218,7 @@ extern char g_YiDumpVu1CodeFmt[];
 void Ch_SetSpecularAlpha(Chr *chr, float f, int b);
 int MsSetChrTransparent(int id, float f, int b);
 
-int msSetChrShadowReq(BtlChr *c, int i, int v);
+Chr *msSetChrShadowReq(BtlChr *c, int i, int v);
 
 int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags);
 

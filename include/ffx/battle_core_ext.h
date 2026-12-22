@@ -4,7 +4,7 @@
 #include "ffx/battle_excel.h"
 
 extern PlayerCommandData g_MsPlayerCommandData;
-int MsImportantName(int a);
+u8 *MsImportantName(int a);
 void MsSetDamageMotion(int id, int v, int z);
 int MsSetChrEffect8();
 void MsEffectSignalHit(int id, BtlChr *c);

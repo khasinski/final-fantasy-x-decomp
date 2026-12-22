@@ -130,7 +130,7 @@ void AtelExecDrawShape(void) {
                 mode = e->drawMode;
             }
             shapeWork.draw.packet = ptr;
-            if (g_AtelShapeBufferLimit > (u32)ptr + op_shape_packet_size(shape)) {
+            if (g_AtelShapeBufferLimit > (uptr)ptr + op_shape_packet_size(shape)) {
                 ptr = op_shape_draw(shape, &shapeWork.draw);
             } else {
                 break;
@@ -145,7 +145,7 @@ void AtelExecDrawShape(void) {
 void AtelSetupShape(u64 *buffer, s32 size, struct OpTim2 *texture)
 {
     g_AtelShapeBuffer = buffer;
-    g_AtelShapeBufferLimit = (s32)buffer + size - 0xA0;
+    g_AtelShapeBufferLimit = (sptr)buffer + size - 0xA0;
     g_AtelShapeTexture = texture;
     D_0058F7F4 = 1;
 }

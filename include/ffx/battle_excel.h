@@ -18,7 +18,7 @@ extern s32 g_WeaponNameTableSize;
 extern ExcelTable *g_WeaponNameTable; /* weapon-name text table (MsWeaponNameRead) */
 extern s32 g_SepTransCount;
 extern s32 g_BtlMemCheck;
-extern s32 g_BtlMemCheckBuf;
+extern sptr g_BtlMemCheckBuf;
 extern void *g_BtlRegMotion;
 extern struct Q4Node *g_Sep3dList;
 extern u8 g_MsSEP3DNodeTable[];
