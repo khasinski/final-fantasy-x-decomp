@@ -11,7 +11,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/rc_bg_ext.h"
 #include "ffx/menu_to_ext.h"
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 #undef rcbgGuideAxisMarkerUnit
 #undef rcbgFpSaveSub
 
@@ -413,31 +413,13 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
     u8 *w = (u8 *)R2_DBGWORK_FULL;
     float fmod;
 
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "qmtc2.ni %2, $vf30\n"
-                     "vmulx.xyzw $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%1)"
-                     :
-                     : "r"(g_RcbgGuideAxisColors), "r"(v1), "r"(s)
-                     : "memory");
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors, s);
     rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsX, 3, v1, a1);
 
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "qmtc2.ni %1, $vf30\n"
-                     "vmulx.xyzw $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     :
-                     : "r"(g_RcbgGuideAxisColors + 0x10), "r"(s), "r"(v1)
-                     : "memory");
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors + 0x10, s);
     rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsY, 3, v1, a1);
 
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "qmtc2.ni %1, $vf30\n"
-                     "vmulx.xyzw $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     :
-                     : "r"(g_RcbgGuideAxisColors + 0x30), "r"(s), "r"(v1)
-                     : "memory");
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors + 0x30, s);
     rcbgGuidePackPoints(a0, g_RcbgGuideAxisPointsZ, 3, v1, a1);
 
     rcCalcPersMatrix(a1, a1);
@@ -446,13 +428,7 @@ void rcbgGuideAxisMarker(R2Pkt *a0, void *a1, int a2)
     sceVu0DivVectorXYZ(v0, v0, v0[3]);
 
     fmod = (float)(*(s32 *)(w + 0x58) % 8);
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "qmtc2.ni %1, $vf30\n"
-                     "vmulx.xyzw $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     :
-                     : "r"(g_RcbgGuideAxisColors + 0x60), "r"(s), "r"(v1)
-                     : "memory");
+    RC_VEC4_SCALE(v1, g_RcbgGuideAxisColors + 0x60, s);
     rcPacketCircle(a0, v1, v0[0], v0[1], fmod);
 }
 
@@ -823,24 +799,14 @@ void rcCalcPersMatrix(void *a, void *b) {
     sceVu0MulMatrix(a, g_ScreenMatrix, a);
 }
 
-/* scale the xyz of one 16-byte matrix row by the x of $vf30 */
-#define RCBG_SCALE_ROW(row, s) \
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"          \
-                     "qmtc2.ni %1, $vf30\n"             \
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n" \
-                     "sqc2     $vf31, 0(%0)"            \
-                     :                                  \
-                     : "r"(row), "r"(s)                 \
-                     : "memory")
-
 void rcbgScaleMatrix100(float *matrix)
 {
     u32 scale = 0x42C80000; /* 100.0f */
 
-    RCBG_SCALE_ROW(matrix, scale);
-    RCBG_SCALE_ROW(matrix + 4, scale);
-    RCBG_SCALE_ROW(matrix + 8, scale);
-    __asm__ volatile("nop"); /* DEBT(ORDER): delay slot of jr $ra */
+    RC_VEC3_SCALE_INPLACE(matrix, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 4, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 8, scale);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
 }
 
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw) {

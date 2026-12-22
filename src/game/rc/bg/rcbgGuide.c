@@ -9,7 +9,7 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 
 void rcbgModelSetTestReg(int a);
 
@@ -96,12 +96,7 @@ void rcbgModelCreateMesh(S2Vt *o, s32 n, float size)
             float *fvp = fv;
             fv[0] = (size * (float)x / (float)n - half) * inv;
             fv[2] = -((size * (float)y / (float)n - half) * inv);
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "vftoi0.xyzw $vf31, $vf31\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(fvp), "r"(iv)
-                             : "memory");
+            vu0_ftoi0_vf31(iv, fvp);
             vtx[0] = iv[0];
             vtx[1] = iv[1];
             vtx[2] = iv[2];
@@ -184,14 +179,7 @@ void rcbgModelDraw(S2Vt *o)
         float sc = rcbgModelGetScale(o);
         v0p = v[0];
         inv = 1.0f / sc;
-        __asm__ volatile("mfc1     %0, %1\n"
-                         "lqc2     $vf31, 0(%2)\n"
-                         "qmtc2.ni %0, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%3)"
-                         : "=&r"(ki)
-                         : "f"(inv), "r"(p90), "r"(v0p)
-                         : "memory");
+        RC_VEC3_SCALE_F(v0p, p90, inv, ki);
         v1p = v[1];
         pA0 = &o->v90.v[4];
         VU0_SCALE_XYZ_VF31(v1p, pA0, ki);
@@ -255,16 +243,8 @@ void rcbgModelFToS0(void *dst, Vec4 *src, int n, float scale)
 
     inv = 1.0f / scale;
     for (i = 0; i < n; i++) {
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%2)\n"
-                         "lqc2     $vf31, 0(%2)\n"
-                         "vftoi0.xyzw $vf31, $vf31\n"
-                         "sqc2     $vf31, 0(%3)"
-                         :
-                         : "r"(src), "r"(inv), "r"(fv), "r"(iv)
-                         : "memory");
+        VU0_SCALE_XYZ_VF31(fv, src, inv);
+        vu0_ftoi0_vf31(iv, fv);
         ((s16 *)dst)[0] = iv[0];
         ((s16 *)dst)[1] = iv[1];
         ((s16 *)dst)[2] = iv[2];
@@ -283,13 +263,8 @@ void rcbgModelDump(float *dst, s16 *src, int n, float scale)
         iv[0] = src[0];
         iv[1] = src[1];
         iv[2] = src[2];
-        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(iv) : "memory");
-        __asm__ volatile("vitof0.xyzw $vf31, $vf31");
-        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(&fv) : "memory");
-        __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(&fv) : "memory");
-        __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(scale));
-        __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-        __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(dst) : "memory");
+        RC_VEC4_ITOF0(&fv, iv);
+        VU0_SCALE_XYZ_VF31(dst, &fv, scale);
         src += 3;
         dst += 4;
     }
@@ -748,7 +723,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
                 tgt[1] = 0.0f;
                 tgt[3] = 1.0f;
                 RC_VEC4_SCALE_VF31(tgt, 1.0f / zoom);
-                __asm__ volatile(".set noreorder\n\tsqc2 $vf31, 0(%0)\n\t.set reorder" : : "r"(tgt) : "memory");
+                VU0_SQC2_NR(31, 0, tgt);
                 break;
             }
         }

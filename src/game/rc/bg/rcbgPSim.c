@@ -46,7 +46,7 @@ void rcbgPSimFini(void *p) {
     }
 }
 
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 
 typedef struct {
     u8 b[8];
@@ -168,13 +168,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
             Vec4 *pb = &pos[b];
             dst->a = a;
             dst->b = b;
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "lqc2     $vf30, 0(%1)\n"
-                             "vsub.xyz $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0(%2)"
-                             :
-                             : "r"(pa), "r"(pb), "r"(&diff)
-                             : "memory");
+            RC_VEC3_SUB_SRC_FIRST(&diff, pa, pb);
             *sp_len = rcVec3fLength(&diff);
             dst++;
             sp_len++;
@@ -212,17 +206,16 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
 {
     RcfxNail *nail;
     float center[4];
-    uptr pos;
+    Vec4 *pos;
     int i;
     float inv;
     int kinv;
 
     nail = rcfxNailNew();
-    pos = (uptr)arg0->particles->positions;
+    pos = arg0->particles->positions;
     center[0] = center[1] = center[2] = center[3] = 0.0f;
     for (i = 0; i < count; i++) {
-        uptr p = (indices[i] << 4) + pos;
-        VU0_ADD_XYZ_VF31_INPLACE(center, p);
+        rc_vec3_add_to(center, &pos[indices[i]]);
     }
     inv = 1.0f / (float)count;
     RC_VEC3_SCALE(center, center, inv);
@@ -231,12 +224,8 @@ void rcbgPSimAddNail(R2ObjA8 *arg0, int which, s32 *indices, int count)
     {
         Vec4 *dst = nail->local;
         for (i = 0; i < count; i++) {
-            uptr p = (indices[i] << 4) + pos;
-            float *c = center;
-            VU0_SUB_XYZ_VF31_INPLACE(p, c);
-            {
-                VU0_COPY_VEC_VF31(&dst[i], ((indices[i] << 4) + pos));
-            }
+            rc_vec3_sub_from(&pos[indices[i]], center);
+            rc_vec4_copy(&dst[i], &pos[indices[i]]);
         }
     }
     func_002EEF1C(nail->indices, indices, count * 4);
