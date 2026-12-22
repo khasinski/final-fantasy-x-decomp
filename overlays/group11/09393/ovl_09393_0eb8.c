@@ -38,7 +38,7 @@ extern int D_01B07BA4;
 extern Sub20 D_01B07BB0[3];
 extern Work09393_09393_0eb8 *D_01B07C10;
 
-void Ch_Dispose(s32 v);
+void Ch_Dispose(void *v);
 int Ch_EnClip(void *chr, int enable);
 void MsEffectTerminate(int eff_id);
 
@@ -82,9 +82,9 @@ void func_01B00FB0(void)
     func_01B029D8(0, 1);
     func_01B029D8(1, 1);
     func_01B029D8(2, 1);
-    Ch_Dispose((s32)func_01B01AE8(0));
-    Ch_Dispose((s32)func_01B01AE8(1));
-    Ch_Dispose((s32)func_01B01AE8(2));
+    Ch_Dispose(func_01B01AE8(0));
+    Ch_Dispose(func_01B01AE8(1));
+    Ch_Dispose(func_01B01AE8(2));
     func_01B032E8(0x10AF);
 }
 
