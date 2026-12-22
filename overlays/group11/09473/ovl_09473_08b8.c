@@ -1,5 +1,6 @@
 #include "particle_runtime.h"
-extern void *D_01B006A4;
+#include "ffx/oef2_sound.h"
+extern Oef2SoundCue *D_01B006A4;
 extern HeapCfg *D_01B006AC;
 extern HeapMgr D_01B006B0;
 extern void *D_01B00760;
@@ -8,7 +9,6 @@ extern int abs(int);
 extern void func_00108910(void *, int, float *);
 extern void *func_00107378(void *, float (*)[4]);
 extern void sceVu0CopyVector(float *, float *);
-extern void func_00294968(void *, float *, int);
 
 int ovl_09473_08b8(Slot80 *a0) {
     float mat[4][4];
@@ -50,7 +50,7 @@ int ovl_09473_08b8(Slot80 *a0) {
         ordered->pose.angles[1] = 0;
         ordered->pose.angles[2] = 0;
         ordered->pose.angles[3] = one;
-        func_00294968(D_01B006A4, pa1, 0x100);
+        op_oef2_se_3d_on(D_01B006A4, pa1, 0x100);
     }
     return 1;
 }

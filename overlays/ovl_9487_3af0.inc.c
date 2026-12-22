@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/oef2_sound.h"
 
 typedef struct {
     int w00;
@@ -6,16 +7,15 @@ typedef struct {
     int w08;
     u8 pad0C[0x14];
     u8 s20[0x40];
-    u8 s60[0x40];
+    float s60[16];
 } Elem3AF0;
 
 extern int OVL_9487_D0;
-extern void *OVL_9487_D1;
+extern Oef2SoundCue *OVL_9487_D1;
 extern int OVL_9487_D2;
 extern int OVL_9487_D3;
 extern int OVL_9487_D4;
 
-extern void func_00294968(void *, void *, int);
 extern void OVL_9487_FN0(void *);
 extern int MsSetDamage(int a, int v, int z);
 extern void OVL_9487_FN1(void *);
@@ -28,7 +28,7 @@ int OVL_9487_FUNC(Elem3AF0 *a0)
     for (i = 0; i < OVL_9487_D4; i++, p++) {
         if (p->w08 != 0) {
             if (p->w08 == 35) {
-                func_00294968(OVL_9487_D1, p->s60, 256);
+                op_oef2_se_3d_on(OVL_9487_D1, p->s60, 256);
             }
             OVL_9487_FN0(p->s20);
             if (--p->w08 == 20) {

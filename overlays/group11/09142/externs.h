@@ -4,7 +4,7 @@
 /* Shared extern declarations for overlay container 09142. */
 extern void *g_PppCurrentHeapMgr;
 extern void *D_01B00860;
-extern unsigned char D_01B00AC0[];
+extern float D_01B00AC0[4];
 extern unsigned char D_01B00AF0[];
 extern unsigned char D_01B00E68[];
 extern unsigned char D_01B00E78[];

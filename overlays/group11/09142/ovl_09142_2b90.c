@@ -7,7 +7,7 @@ extern void *g_pppPacketPtr;
 extern s32 D_01B00848;
 extern void *D_01B00850;
 extern void *D_01B0085C;
-extern void *D_01B00864;
+extern struct PtrHolder8 *D_01B00864;
 extern u8 D_01B00878[];
 extern s32 D_01B00AB0;
 extern s32 D_01B00AB4;
@@ -51,11 +51,11 @@ s32 func_01B02B90(void) {
     }
     if (D_01B00AB4 != 0) {
         if (D_01B00C48[0] == 5) {
-            func_00294968(D_01B00864, D_01B00AC0, 0x100);
+            op_oef2_se_3d_on(D_01B00864, D_01B00AC0, 0x100);
         }
     } else {
         if (D_01B00D58[0] == 5) {
-            func_00294968(D_01B00864, D_01B00AC0, 0x100);
+            op_oef2_se_3d_on(D_01B00864, D_01B00AC0, 0x100);
         }
     }
     D_01B00AB0++;

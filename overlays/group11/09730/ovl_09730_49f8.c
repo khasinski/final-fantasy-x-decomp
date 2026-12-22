@@ -6,10 +6,10 @@ extern int D_01B00788;
 extern int D_01B0078C;
 extern int D_01B00794;
 extern int D_01B007A0;
-extern void *D_01B007A8;
+extern struct PtrHolder8 *D_01B007A8;
 extern u8 D_01B007B8;
 extern int D_01B009F0;
-extern u8 D_01B00A00;
+extern float D_01B00A00[4];
 extern int D_01B032C8;
 
 extern void *g_PppCurrentHeapMgr;

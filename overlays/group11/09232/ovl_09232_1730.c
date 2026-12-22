@@ -5,7 +5,7 @@
 extern float D_01B00798;
 extern float D_01B007A0;
 extern float D_01B007A4;
-extern void *D_01B007F8;
+extern Oef2SoundCue *D_01B007F8;
 extern HeapCfg *D_01B00800;
 extern HeapMgr D_01B00808;
 extern float D_01B009D0[4];
@@ -29,6 +29,6 @@ s32 func_01B01730(Slot80 *s0) {
     s0->pose.angles[1] = 0;
     sceVu0CopyVector(pos, D_01B009D0);
     pos[1] = D_01B009D0[1] + D_01B007A4 * D_01B00798;
-    func_00294968(D_01B007F8, pos, 0x100);
+    op_oef2_se_3d_on(D_01B007F8, pos, 0x100);
     return 1;
 }

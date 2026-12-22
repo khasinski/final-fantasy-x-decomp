@@ -6,12 +6,12 @@ extern struct Chr *D_01B00658;
 extern const s32 D_01B0082C;
 extern s32 D_01B00830;
 extern float D_01B00834;
-extern void *D_01B00868;
-extern void *D_01B00870;
+extern Oef2SoundCue *D_01B00868;
+extern Oef2SoundCue *D_01B00870;
 extern HeapCfg *D_01B00874;
 extern HeapMgr D_01B00878;
 extern s32 D_01B00AB4;
-extern u8 D_01B00AC0[];
+extern float D_01B00AC0[4];
 extern const s32 D_01B00B34;
 extern u8 D_01B00BB0[];
 
@@ -77,9 +77,9 @@ s32 func_01B01DF0(Slot80 *a0)
     m0[12] = m0[13] = m0[14] = 0.0f;
     sceVu0TransMatrix(D_01B00BB0, m0, v80);
     if (D_01B00AB4 != 0) {
-        func_00294968(D_01B00868, D_01B00AC0, 0x100);
+        op_oef2_se_3d_on(D_01B00868, D_01B00AC0, 0x100);
     } else {
-        func_00294968(D_01B00870, D_01B00AC0, 0x100);
+        op_oef2_se_3d_on(D_01B00870, D_01B00AC0, 0x100);
     }
     return 1;
 }

@@ -17,7 +17,7 @@ int SHARED_FN(void)
         return 1;
     }
     if (SHARED_S5 == 5) {
-        func_00294968(SHARED_S7, &SHARED_S8, 0x100);
+        op_oef2_se_3d_on(SHARED_S7, SHARED_S8, 0x100);
     }
     SHARED_S9++;
     return 1;

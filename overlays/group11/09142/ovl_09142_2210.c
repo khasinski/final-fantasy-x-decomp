@@ -6,10 +6,10 @@
 
 extern void *D_01B00658;
 extern float D_01B0083C;
-extern void *D_01B0086C;
+extern Oef2SoundCue *D_01B0086C;
 extern HeapMgr D_01B00878;
 extern Slot80 D_01B00930[];
-extern u8 D_01B00AC0[];
+extern float D_01B00AC0[4];
 extern s32 D_01B00B84;
 
 extern void Ch_ElemGetPos(void *, s32, void *, void *);
@@ -29,7 +29,7 @@ s32 func_01B02210(Slot80 *s1) {
     }
     if (idx == 1) {
         if (D_01B00B84 == 0x80) {
-            func_00294968(D_01B0086C, D_01B00AC0, 0x100);
+            op_oef2_se_3d_on(D_01B0086C, D_01B00AC0, 0x100);
         }
         D_01B00B84 -= 12;
         D_01B00B84 = D_01B00B84 < 0 ? 0 : (D_01B00B84 > 0x80 ? 0x80 : D_01B00B84);
