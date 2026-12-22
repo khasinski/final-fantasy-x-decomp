@@ -14,10 +14,10 @@ extern void MsEffectTerminate(int);
 extern int MsRestartMagicCamera(s32);
 extern u8 *MsGetTargetListWakka(int, s32 *, s32, s32 *);
 extern void func_01B06980(void);
-extern int func_01B09098(P8Motion *);
-extern s32 func_01B09FF8(void *, void *);
+extern int effect_motion_seq_update(P8Motion *);
+extern s32 particle_mgr_update(void *, void *);
 extern void func_01B0AA00(void);
-extern void func_01B0B418(void);
+extern void shape_draw_work_reset(void);
 extern void func_01B0D620(EffectScript *, EffectScriptWord *);
 extern s32 func_01B0D640(EffectScript *);
 
@@ -26,7 +26,7 @@ void func_01B06720(void);
 void func_01B064F0(P8Task *arg0) {
     FlightScene *work = D_01B0DF78;
 
-    func_01B0B418();
+    shape_draw_work_reset();
     D_01B01254 = D_01B0DF84;
 
     switch (work->state) {
@@ -37,7 +37,7 @@ void func_01B064F0(P8Task *arg0) {
     case 1:
         func_01B0AA00();
         if (func_01B0D640(&D_01B0DEF8) == 1) {
-            MsRestartMagicCamera(func_01B073A8(-1));
+            MsRestartMagicCamera(effect_target_get_chr_id(-1));
             func_01B06720();
             work->state = 2;
         }
@@ -54,7 +54,7 @@ void func_01B064F0(P8Task *arg0) {
             if (work->next >= work->count) {
                 work->done = 1;
                 func_01B06980();
-                func_01B09C38(arg0);
+                effect_task_free(arg0);
             } else {
                 work->state = 2;
             }
@@ -62,13 +62,13 @@ void func_01B064F0(P8Task *arg0) {
         break;
     }
 
-    func_01B09098(&D_01B0DF58);
+    effect_motion_seq_update(&D_01B0DF58);
 }
 
 void func_01B066A8(void) {
     FlightScene *work = D_01B0DF78;
 
-    if (func_01B09FF8(&D_01B0DEB0, D_01B0DEF4) == 1) {
+    if (particle_mgr_update(&D_01B0DEB0, D_01B0DEF4) == 1) {
         if (work->done == 1) {
             func_01B06A18();
             MsEffectTerminate(D_01B0DEA8);
@@ -94,7 +94,7 @@ void func_01B06720(void) {
             for (j = 0; j < cnt; j++) {
                 s32 k;
                 for (k = 0; k < n; k++) {
-                    if (arr[j] == func_01B073A8(k)) {
+                    if (arr[j] == effect_target_get_chr_id(k)) {
                         slot->targets[j] = k;
                         break;
                     }

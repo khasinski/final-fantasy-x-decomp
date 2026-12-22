@@ -12,8 +12,8 @@
       "D_01B00000": "0x01B00000",
       "D_01B07500": "0x01B07500",
       "D_01B07504": "0x01B07504",
-      "func_01B00A70": "0x01B00A70",
-      "func_01B00AC0": "0x01B00AC0",
+      "effect_run_camera_tasks": "0x01B00A70",
+      "effect_run_update_tasks": "0x01B00AC0",
       "func_01B00AF8": "0x01B00AF8",
       "func_01B00B20": "0x01B00B20"
     }
@@ -57,9 +57,9 @@
     "functions": 6,
     "discovered_code_bytes": 408,
     "syms": {
-      "func_01B017A0": "0x01B017A0",
-      "func_01B018B8": "0x01B018B8",
-      "func_01B01C80": "0x01B01C80"
+      "effect_target_get_handle": "0x01B017A0",
+      "effect_target_set_rot": "0x01B018B8",
+      "effect_target_get_height": "0x01B01C80"
     }
   }
 ]

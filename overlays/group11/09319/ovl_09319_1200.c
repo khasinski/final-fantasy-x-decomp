@@ -33,13 +33,13 @@ extern void op_chara_hsv_make(void *, void *);
 extern void op_chara_hsv(void *, void *, int, int, int, int);
 struct Chr;
 
-extern int func_01B01660(int);
-extern void *func_01B016F8(int);
-extern void *func_01B01D28(int);
-extern void func_01B02948(int, int);
-extern void *func_01B02EB8(void *);
-extern void func_01B02F80(float (*)[4], float (*)[4]);
-extern void func_01B03240(int, int, int);
+extern int effect_target_get_chr_id(int);
+extern void *effect_target_get_handle(int);
+extern void *effect_target_get_model_id(int);
+extern void effect_target_set_draw_en_effect(int, int);
+extern void *effect_chr_alloc_with_mgrp(void *);
+extern void effect_copy_screen_camera_mtx(float (*)[4], float (*)[4]);
+extern void effect_target_set_texture_base(int, int, int);
 
 void ovl_09319_1200(void)
 {
@@ -47,12 +47,12 @@ void ovl_09319_1200(void)
     void *s1;
     int s0;
 
-    s1 = func_01B02EB8(func_01B01D28(0));
+    s1 = effect_chr_alloc_with_mgrp(effect_target_get_model_id(0));
     o->b15 = 32;
     o->w04 = 2;
     o->pC4 = s1;
-    s0 = func_01B01660(0);
-    func_01B03240(1, 15360, 12000);
+    s0 = effect_target_get_chr_id(0);
+    effect_target_set_texture_base(1, 15360, 12000);
     if (s0 == 13) {
         Ch_ModelSetHide(s1, 1, 1);
     }
@@ -65,7 +65,7 @@ void ovl_09319_1200(void)
     }
     Ch_SetMotionSpeed(s1, 0);
     Ch_EnClip(s1, 0);
-    func_01B02948(1, 1);
+    effect_target_set_draw_en_effect(1, 1);
     Ch_ClutCreate(s1);
     op_chara_hsv_make(s1, D_01B056F0);
 }
@@ -73,7 +73,7 @@ void ovl_09319_1200(void)
 void ovl_09319_1318(void)
 {
     State9319_09319 *s0 = D_01B056EC;
-    s0->f104 = D_01B006D8[func_01B01660(0) - 8];
+    s0->f104 = D_01B006D8[effect_target_get_chr_id(0) - 8];
 }
 
 void ovl_09319_1360(float (*a0)[4], u8 a1)
@@ -86,8 +86,8 @@ void ovl_09319_1360(float (*a0)[4], u8 a1)
     float m4[4][4];
     void *s0;
 
-    op_chara_hsv(func_01B016F8(1), D_01B056F0, 0, -128, -32, 0);
-    s0 = func_01B016F8(1);
+    op_chara_hsv(effect_target_get_handle(1), D_01B056F0, 0, -128, -32, 0);
+    s0 = effect_target_get_handle(1);
     Ch_TextureLoadImage(s0, -1);
     Ch_TextureLoadClut(s0, -1);
 
@@ -118,7 +118,7 @@ void ovl_09319_1360(float (*a0)[4], u8 a1)
     draw.baseLevel = 0;
     draw.lightLevel = 0;
 
-    func_01B02F80(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     sceVu0MulMatrix(m0, m2, a0);
     sceVu0MulMatrix(m0, m1, m0);
     sceVu0UnitMatrix(m4);

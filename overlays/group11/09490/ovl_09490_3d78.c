@@ -3,14 +3,14 @@
 extern u8 D_01B0B378[];
 extern s32 D_01B0B38C;
 
-extern float func_01B04960(s32);
-extern void func_01B06770(void *, s32);
+extern float effect_target_get_yaw(s32);
+extern void effect_motion_seq_end(void *, s32);
 
 void func_01B03D78(void) {
     TrailScene *s = D_01B0B398;
 
-    func_01B04A88(-1, s->origin.f, 0);
-    s->yaw = func_01B04960(-1);
+    effect_target_get_pos(-1, s->origin.f, 0);
+    s->yaw = effect_target_get_yaw(-1);
     s->sequenceState = 0;
     s->sequenceIndex = 0;
     s->sequenceDone = 0;
@@ -18,6 +18,6 @@ void func_01B03D78(void) {
 }
 
 void func_01B03DD8(void) {
-    func_01B06770(D_01B0B378, 0);
+    effect_motion_seq_end(D_01B0B378, 0);
     func_01B03E70();
 }

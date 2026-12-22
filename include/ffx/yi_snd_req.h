@@ -218,7 +218,7 @@ extern char g_YiDumpVu1CodeFmt[];
 void Ch_SetSpecularAlpha(Chr *chr, float f, int b);
 int MsSetChrTransparent(int id, float f, int b);
 
-int msSetChrShadowReq(BtlChr *c, int i, int v);
+Chr *msSetChrShadowReq(BtlChr *c, int i, int v);
 
 int MsSetChrTransparentVisible(int id, float f1, float f2, int a, int flags);
 

@@ -69,12 +69,12 @@ int MsEffectChrGetLoveLoveMax(void) {
     return best_id;
 }
 
-sptr MsGetEffectMemory(int *out)
+void *MsGetEffectMemory(int *out)
 {
     if (out != 0) {
         *out = D_003172F0.ent[0].w4;
     }
-    return (sptr)D_003172F0.ent[0].handle;
+    return D_003172F0.ent[0].handle;
 }
 
 int MsGetBtlGilAmount(int unused)

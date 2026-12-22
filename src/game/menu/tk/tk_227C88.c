@@ -92,7 +92,7 @@ extern char g_TkLegendWeaponNotFoundFmt[];
 SaveEquipment *TkFindLegendWeapon(int id)
 {
     s32 count;
-    s32 idx;
+    u8 *idx;
     u16 *list;
     SaveEquipment *w;
 
@@ -264,7 +264,7 @@ void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int un
         0x25);
 }
 
-void TkMn2WeaponBuySellWindow(int x, int y, int item, int price, int gil)
+void TkMn2WeaponBuySellWindow(int x, int y, sptr item, int price, int gil)
 {
     FlagRec plate;
     s32 pt0;
@@ -287,7 +287,7 @@ void TkMn2WeaponBuySellWindow(int x, int y, int item, int price, int gil)
     py = y + g_TkMn2WShopBuySellItemPlate.rect[1] - g_TkMn2WShopBuySellPlate.rect[1] + g_TkMn2WShopBuySellWeaponOfs[1];
     TkMn2DrawShapeByKind(px, py, 8);
     TkMn2DrawShapeXY(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
-    TkMn2DrawMenuWeapon2(item, px, py, 0);
+    TkMn2DrawMenuWeapon2((SaveEquipment *)item, px, py, 0);
 
     px = x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0];
     py = y + g_TkMn2WShopBuySellGilPlateRect[1] - g_TkMn2WShopBuySellPlate.rect[1];

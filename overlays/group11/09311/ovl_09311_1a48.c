@@ -36,15 +36,15 @@ extern P8PppMgr D_01B06728;
 extern P8PObj D_01B06770[];
 extern void *D_01B069D0;
 
-extern void func_01B02420(int);
-extern void func_01B04FB8(void *, void *, void *, int);
-extern void func_01B05090(void *, void *, int, float, int, int, void *);
-extern float func_01B02648(int);
+extern void effect_targets_init_field(int);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
+extern float effect_target_get_yaw(int);
 extern void func_01B06418(void *, int);
-extern void func_01B04818(void *, void *, void *);
-extern void func_01B04158(int, P8Motion *, const P8MotCmd *);
-extern P8Task *func_01B04D30(P8TaskFn);
-extern void func_01B04EF8(P8Task *);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 extern void func_01B01D20(P8Task *);
 extern void func_01B01D28(P8Task *);
 extern void func_01B020A0(void *arg0, void *arg1);
@@ -65,39 +65,39 @@ int func_01B01A48(void)
     D_01B069D4 = p + 0x40000;
     D_01B007F0.w00 = 0x14;
     D_01B007F0.w04 = 0;
-    func_01B02420(D_01B06590);
+    effect_targets_init_field(D_01B06590);
 
     res = &D_01B0BD20;
     mgr = &D_01B06728;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B04FB8(mgr, D_01B00040, D_01B069D0, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B069D0, 0x40000);
 
     ctx = D_01B06770;
     trans = &ctx->trans.f;
-    func_01B05090(mgr, ctx, 0, 0.55f, 0, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 0.55f, 0, 0, 0);
     d0 = *trans;
-    func_01B02770(-1, d0, 0);
-    ctx->rot.v.y = func_01B02648(-1);
+    effect_target_get_pos(-1, d0, 0);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     ctx->trans.f[1] += 35.0f;
     MMI_COPY_VEC_A3(&vec, d0);
 
     ctx++;
-    func_01B05090(mgr, ctx, 1, 0.7f, 0xF0, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 0.7f, 0xF0, 0, 0);
     d0 = ctx->trans.f;
     {
         float *a1 = d0;
-        func_01B02770(-1, a1, 0);
+        effect_target_get_pos(-1, a1, 0);
     }
-    ctx->rot.v.y = func_01B02648(-1);
+    ctx->rot.v.y = effect_target_get_yaw(-1);
     MMI_COPY_VEC_A3(d0, &vec);
 
     w = &D_01B065C0;
-    func_01B039E0(-1, w);
+    effect_target_set_org_mtx(-1, w);
     w->f40[0] = 0.0f;
     w->f40[1] = ctx->rot.v.y;
     w->f40[2] = 0.0f;
     w->f40[3] = 0.0f;
-    func_01B02770(-1, w->f50, 0);
+    effect_target_get_pos(-1, w->f50, 0);
     {
         float f64 = 1.0f;
         int w6c = 0x70;
@@ -132,16 +132,16 @@ int func_01B01A48(void)
     D_01B06718 = 0;
     D_01B0671C = 0;
     D_01B06720 = op_func_after_ot3d_set(func_01B020A0, 0, 0, 0);
-    func_01B04818(D_01B066D0, res, D_01B00770);
-    func_01B04158(-1, &D_01B06598, D_01B007A0);
+    effect_sound_seq_init(D_01B066D0, res, D_01B00770);
+    effect_motion_seq_init(-1, &D_01B06598, D_01B007A0);
 
-    t = func_01B04D30(func_01B01D20);
+    t = effect_task_alloc(func_01B01D20);
     t->group = 1;
-    func_01B04EF8(t);
+    effect_task_enqueue(t);
 
-    t = func_01B04D30(func_01B01D28);
+    t = effect_task_alloc(func_01B01D28);
     t->group = 2;
-    func_01B04EF8(t);
+    effect_task_enqueue(t);
 
     return 0;
 }

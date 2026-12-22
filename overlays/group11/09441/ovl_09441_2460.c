@@ -49,8 +49,8 @@ void func_01B02460(P8Task *task) {
         add_angle(&p->angle, p->angularVelocity);
 
         if (p->frames == 0) {
-            func_01B04598(i, 0);
-            func_01B04448(i, 1);
+            effect_target_set_org_mtx(i, 0);
+            effect_target_play_foot_se(i, 1);
         }
 
         add_angle(&p->rotation[0], 0.31415927f);
@@ -60,7 +60,7 @@ void func_01B02460(P8Task *task) {
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, p->angle);
         sceVu0ApplyMatrix(v1, mat, v0);
-        func_01B04B18(i, p->matrix, p->rotation);
+        effect_target_make_scale_rot_mtx(i, p->matrix, p->rotation);
         sceVu0ScaleVectorXYZ(p->matrix[0], p->matrix[0], p->scale[0]);
         sceVu0ScaleVectorXYZ(p->matrix[1], p->matrix[1], p->scale[1]);
         sceVu0ScaleVectorXYZ(p->matrix[2], p->matrix[2], p->scale[2]);

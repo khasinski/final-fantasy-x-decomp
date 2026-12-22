@@ -319,7 +319,7 @@ int Native_009b_TriggerSetLineVec(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float *p1;
 
     p1 = AtelGetRealVarAdrs(a, i1);
-    p2 = AtelGetRealVarAdrs(a, (int)p2);
+    p2 = AtelGetRealVarAdrs(a, (u32)(uptr)p2);
     AtelPushStackFloat(a, ctx, *p1++);
     AtelPushStackFloat(a, ctx, *p1++);
     AtelPushStackFloat(a, ctx, *p1);
@@ -523,12 +523,12 @@ int Native_0064_MsgSetText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_0141_MsgSetTextVar(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int p = AtelPopStackInteger(a, ctx);
+    sptr p = AtelPopStackInteger(a, ctx);
     int q = AtelPopStackInteger(a, ctx);
     int r = AtelPopStackInteger(a, ctx);
     AtelMessageWindow *e;
 
-    p = (int)AtelGetRealVarAdrs(a, p);
+    p = (sptr)AtelGetRealVarAdrs(a, p);
     e = AtelGetMesWinWork(r);
     e->alternateMessage = e->message = (char *)p;
     e->options = q;
@@ -536,7 +536,7 @@ int Native_0141_MsgSetTextVar(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_015a_MsgSetTextRaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    int p = AtelPopStackInteger(a, ctx);
+    sptr p = AtelPopStackInteger(a, ctx);
     int q = AtelPopStackInteger(a, ctx);
     AtelMessageWindow *e = AtelGetMesWinWork(AtelPopStackInteger(a, ctx));
 

@@ -6,7 +6,7 @@ int MsRnd(void);
 
 /* Fill out[0..total) with target slots, each slot drawn at random weighted by its
  * remaining damage amount. */
-int func_01B02BD8(s8 *out)
+int effect_targets_pick_weighted_hits(s8 *out)
 {
     int weight[8];
     s8 pool[256];

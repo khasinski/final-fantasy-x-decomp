@@ -19,13 +19,13 @@ extern ColorTrack *D_01B0839C;
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0DBB0;
 
-extern void func_01B03FE8(void *);
+extern void effect_task_free(void *);
 extern AnimatedParticleSlot *func_01B07E00(void);
-extern void func_01B019A8(int, float *, int);
-extern void func_01B05690(ShapePlayer *, ShapeAnimation *);
-extern void func_01B02B28(int, int, float, float, float);
-extern void func_01B02B88(int, int, float);
-extern void func_01B02670(int, int);
+extern void effect_target_get_pos(int, float *, int);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
+extern void effect_target_set_shade_color(int, int, float, float, float);
+extern void effect_target_set_transparent(int, int, float);
+extern void effect_target_set_visible(int, int);
 extern void func_01B07978(void *, int);
 
 void func_01B012B8(void);
@@ -35,14 +35,14 @@ void func_01B010F0(Timer9360 *a0)
     float pos[4];
 
     if (--a0->w14 <= 0) {
-        func_01B03FE8(a0);
+        effect_task_free(a0);
     }
     if ((a0->w14 & 1) == 0) {
         AnimatedParticleSlot *s1 = func_01B07E00();
         if (s1 != 0) {
             ShapePlayer *s0 = &s1->animation;
-            func_01B019A8(-1, pos, 3);
-            func_01B05690(s0, op_oef2_a_get(&D_01B0DBB0, 9, 0));
+            effect_target_get_pos(-1, pos, 3);
+            shape_player_init(s0, op_oef2_a_get(&D_01B0DBB0, 9, 0));
             s1->pos[0] = pos[0] + op_random(35.0f);
             s1->pos[1] = pos[1] - op_random_p(50.0f) - 8.0f;
             s1->pos[2] = pos[2] + op_random(35.0f);
@@ -64,19 +64,19 @@ void func_01B010F0(Timer9360 *a0)
 
 void func_01B01250(void)
 {
-    func_01B02B28(-1, 0x10, 2.0f, 2.0f, 2.0f);
+    effect_target_set_shade_color(-1, 0x10, 2.0f, 2.0f, 2.0f);
 }
 
 void func_01B01270(Part1270_9360 *a0)
 {
-    func_01B02B88(-1, 0x1E, 0.0f);
+    effect_target_set_transparent(-1, 0x1E, 0.0f);
     a0->w11C = 0x5A;
     a0->p100 = func_01B012B8;
 }
 
 void func_01B012B8(void)
 {
-    func_01B02670(-1, 0);
+    effect_target_set_visible(-1, 0);
 }
 
 void func_01B012C8(void)

@@ -22,10 +22,10 @@ extern WorkA480 *D_01B0A480;
 extern u8 D_01B0A2F8[];
 
 extern EffObj_09474_2f08 *func_01B0A260(void);
-extern void func_01B060D0(void *, EffObj_09474_2f08 *, int, int, int, int, float);
-extern P8Task *func_01B05D70(P8TaskFn);
-extern void func_01B05DF0(void *);
-extern void func_01B05F38(P8Task *);
+extern void particle_mgr_start(void *, EffObj_09474_2f08 *, int, int, int, int, float);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(void *);
+extern void effect_task_enqueue(P8Task *);
 
 #define SHARED_FN copy_q
 #include "shared/copy_q_09474.inc.c"
@@ -43,13 +43,13 @@ void func_01B02F08(P8Task *task)
 
     e = func_01B0A260();
     if (e != 0) {
-        func_01B060D0(D_01B0A2F8, e, 1, 0, 0, 0, 0.01f);
+        particle_mgr_start(D_01B0A2F8, e, 1, 0, 0, 0, 0.01f);
         copy_q(&e->vD0, &w->vCD0);
         e->fC4 = w->fEC8;
 
         e = func_01B0A260();
         if (e != 0) {
-            func_01B060D0(D_01B0A2F8, e, 0, 0, 0, 0, 0.02f);
+            particle_mgr_start(D_01B0A2F8, e, 0, 0, 0, 0, 0.02f);
             copy_q(&e->vD0, &w->vCD0);
             e->fC4 = w->fEC8;
         }
@@ -62,9 +62,9 @@ void func_01B02FF8(void)
     P8Task *s0;
 
     s2->wED4 = 1;
-    s0 = func_01B05D70(func_01B02F08);
+    s0 = effect_task_alloc(func_01B02F08);
     s0->group = 1;
-    func_01B05F38(s0);
+    effect_task_enqueue(s0);
     s2->pEC0 = s0;
 }
 
@@ -73,7 +73,7 @@ void func_01B03058(void)
     WorkA480 *s0 = D_01B0A480;
 
     if (s0->pEC0 != 0) {
-        func_01B05DF0(s0->pEC0);
+        effect_task_free(s0->pEC0);
         s0->pEC0 = 0;
     }
 }

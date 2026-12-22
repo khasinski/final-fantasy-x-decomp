@@ -813,7 +813,7 @@ int yiGui_setfogparam_proc(void *win, int msg, int param)
     return 0;
 }
 
-__asm__(".text\n.space 0xAC");
+TEXT_PADDING(0xAC);
 /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, embedded in .text). */
 const u8 g_YiAsciiFont8x16[0x660] TEXT_SECTION __attribute__((aligned(8))) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /*   */

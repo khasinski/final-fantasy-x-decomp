@@ -817,16 +817,13 @@ int MsAtelCamRegist(BattleEffectScript *o) {
 }
 
 void MsAtelCamInit(void) {
-    MsAtelRegistry *registry;
-    s32 v0 = 0x660000;
-    register s32 a1 __asm__("$5") = 0x660000; /* DEBT(REG): address the camera active byte through a1. */
-    register s32 v1 __asm__("$3") = 0x660000; /* DEBT(REG): use v1 for the camera script pointer store. */
+    MsAtelRegistry *registry = g_MsAtelRegistry;
+    s8 *active = &g_MsAtelCamActive;
+    ScrBlobQ **script = &g_MsAtelCamScript;
 
-    __asm__("" : "+r"(v0)); /* DEBT(ORDER): issue three independent high-half loads before the registry adjustment. */
-    registry = (MsAtelRegistry *)(v0 - 120); /* DEBT(CAST): address of g_MsAtelRegistry. */
-    __asm__("" :  : "r"(registry)); /* DEBT(ORDER): finish the registry adjustment before clearing the active byte. */
-    *(u8 *)(a1 + 6416) = 0;
-    *(ScrBlobQ **)(v1 + 6420) = 0;
+    __asm__("" : : "r"(registry)); /* DEBT(ORDER): form the three addresses before the first store. */
+    *script = 0;
+    *active = 0;
     g_MsAtelCamRequestTable = 0;
     registry[2].count = 0;
     registry[2].actorWork = 0;

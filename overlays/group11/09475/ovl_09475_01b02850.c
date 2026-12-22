@@ -25,11 +25,11 @@ extern void func_01B00C00(void);
 extern void func_01B00CE8(struct Chr *, MdcHdr *, Matrix, float (*)[4], u64, s32);
 extern void func_01B017C8(void);
 extern void func_01B022E0(void);
-extern void *func_01B037F0(s32);
-extern void func_01B03EF8(s32, void *);
-extern void func_01B046E0(s32, s32);
-extern void func_01B04C18(s32, void *);
-extern s32 func_01B04FB0(s32);
+extern void *effect_target_get_handle(s32);
+extern void effect_target_get_root_mtx(s32, void *);
+extern void effect_target_set_hide_effect(s32, s32);
+extern void effect_target_set_org_mtx(s32, void *);
+extern s32 effect_chr_alloc_with_mgrp(s32);
 extern void func_01B05078(float (*)[4], float (*)[4]);
 extern void func_01B05228(float (*)[4]);
 extern void func_01B05258(float (*)[4]);
@@ -52,12 +52,12 @@ void func_01B02850(SceneTask *task) {
     float ang;
 
     func_01B00B28();
-    p = func_01B037F0(1);
+    p = effect_target_get_handle(1);
     val = *(u64 *)op_oef2_a_get(&D_01B0FCB0, 2, 5);
     add_angle(&work->angle, 0.062831856f);
 
     sceVu0UnitMatrix(mat);
-    ang = func_01B03880(-1) + 3.1415927f + work->angle;
+    ang = effect_target_get_yaw(-1) + 3.1415927f + work->angle;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
@@ -73,22 +73,22 @@ void func_01B029D0(void) {
     TriangleScene *work;
     s32 id;
 
-    id = func_01B04FB0(0x3019);
+    id = effect_chr_alloc_with_mgrp(0x3019);
     tbl->ids[0] = id;
     tbl->slots[0] = 0x20;
     Ch_EnClip(id, 0);
 
-    id = func_01B04FB0(0x301F);
+    id = effect_chr_alloc_with_mgrp(0x301F);
     tbl->ids[1] = id;
     tbl->slots[1] = 0x21;
     Ch_EnClip(id, 0);
 
-    id = func_01B04FB0(0x301F);
+    id = effect_chr_alloc_with_mgrp(0x301F);
     tbl->ids[2] = id;
     tbl->slots[2] = 0x22;
     Ch_EnClip(id, 0);
 
-    id = func_01B04FB0(0x301F);
+    id = effect_chr_alloc_with_mgrp(0x301F);
     tbl->ids[3] = id;
     tbl->slots[3] = 0x23;
     Ch_EnClip(id, 0);
@@ -98,12 +98,12 @@ void func_01B029D0(void) {
         tbl->unk04 = five;
     }
     work = D_01B0A068;
-    func_01B04C18(1, work->model);
-    func_01B03EF8(-1, work->model);
+    effect_target_set_org_mtx(1, work->model);
+    effect_target_get_root_mtx(-1, work->model);
     func_01B017C8();
     func_01B022E0();
-    func_01B046E0(1, 1);
+    effect_target_set_hide_effect(1, 1);
     work->angle = 0.0f;
-    work->modelTask = func_01B05F68(func_01B02850);
-    func_01B06130(work->modelTask);
+    work->modelTask = effect_task_alloc(func_01B02850);
+    effect_task_enqueue(work->modelTask);
 }

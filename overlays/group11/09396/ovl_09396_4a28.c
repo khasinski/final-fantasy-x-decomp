@@ -3,9 +3,9 @@
  */
 #include "common.h"
 
-void func_01B02EC8(int, int);
+void effect_apply_damage(int, int);
 
 void func_01B04A28(void)
 {
-    func_01B02EC8(-5, 0);
+    effect_apply_damage(-5, 0);
 }

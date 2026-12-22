@@ -19,12 +19,12 @@ extern Cnt24C8 D_01B008F8;
 
 extern void func_01B08BF8(void *, s32);
 extern void func_01B08D68(ParticleShake *, s32);
-extern void func_01B03178(s32, void *);
-extern void func_01B03E98(s32, void *);
-extern s32 func_01B03600(s32);
-extern float func_01B02F50(s32);
-extern u8 *func_01B051E8(void *);
-extern void func_01B053B0(void *);
+extern void effect_target_get_root_mtx(s32, void *);
+extern void effect_target_set_org_mtx(s32, void *);
+extern s32 effect_target_can_jump(s32);
+extern float effect_target_get_height(s32);
+extern u8 *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
 extern void func_01B02258(void);
 struct Chr;
 
@@ -76,11 +76,11 @@ void func_01B024C8(void) {
     }
 
     obj = s + idx * 0x130;
-    func_01B05548(D_01B09290, obj, idx, 0, 0, 0, 0.3f);
+    particle_mgr_start(D_01B09290, obj, idx, 0, 0, 0, 0.3f);
     *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
     copy_vec(obj + 0xD0, s + 0xFC0);
     *(float *)(obj + 0xD4) -= 0.5f;
-    func_01B04CD0(s + 0x5460, D_01B10360, tbl);
+    effect_sound_seq_init(s + 0x5460, D_01B10360, tbl);
     *(void **)(obj + 0x110) = s + 0x5460;
 
     p = s + 0x1090;
@@ -113,15 +113,15 @@ void func_01B024C8(void) {
         float half_neg;
         s32 st;
 
-        func_01B03178(i, it->mat40);
+        effect_target_get_root_mtx(i, it->mat40);
         copy_vec(it->unkA0, it->vec70);
-        func_01B03E98(i, it->mat40);
+        effect_target_set_org_mtx(i, it->mat40);
 
         dur = func_002EFD78() % 6 + 45;
         it->unkD4 = dur;
         it->unkD0 = dur;
         half_neg = (float)dur * -0.5f;
-        st = func_01B03600(i);
+        st = effect_target_can_jump(i);
         it->unkDC = st;
         if (st == 1) {
             float r1;
@@ -140,8 +140,8 @@ void func_01B024C8(void) {
             }
             it->unk94 = op_random(0.31415927f);
             it->unk98 = op_random(1.5707964f);
-            r1 = func_01B02F98(i);
-            r2 = func_01B02F50(i);
+            r1 = effect_target_get_width(i);
+            r2 = effect_target_get_height(i);
             if (r1 <= 13.0f && r2 <= 26.0f) {
                 it->unkD8 = 1;
             } else {
@@ -152,9 +152,9 @@ void func_01B024C8(void) {
         }
     }
 
-    task = func_01B051E8((void *)func_01B02258);
+    task = effect_task_alloc((void *)func_01B02258);
     task[0x18] = 1;
-    func_01B053B0(task);
+    effect_task_enqueue(task);
     func_01B09048(s + 0x11E0, 30, 50, 0.5f, 1.0f);
     *(float *)(s + 0x11E0) = 0.6f;
     op_et_weapon_afterimage_fade(*(s32 *)(s + 0x54BC));

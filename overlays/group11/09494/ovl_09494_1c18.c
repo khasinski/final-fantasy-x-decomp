@@ -40,15 +40,15 @@ extern Ovl09494Work_09494 *D_01B0A310;
 extern void *D_01B0A318;
 
 extern void func_01B00FD0(void);
-extern void *func_01B03630(int);
-extern float func_01B036C0(int);
-extern void func_01B037E8(int, void *, int);
-extern void func_01B04A58(int, void *);
-extern void func_01B04D80(int);
-extern int func_01B05288(P8Motion *);
-extern void func_01B05E28(void *);
-extern int func_01B061E8(void *, void *);
-extern void func_01B07490(void);
+extern void *effect_target_get_handle(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_chr_load_start(int);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_task_free(void *);
+extern int particle_mgr_update(void *, void *);
+extern void shape_draw_work_reset(void);
 extern int func_01B096B8(EffectScript *);
 
 void func_01B01DE8(void);
@@ -58,19 +58,19 @@ void func_01B01C18(void *a0)
     Ovl09494Work_09494 *w = D_01B0A310;
     int r;
 
-    func_01B07490();
+    shape_draw_work_reset();
     D_01B00CF4 = D_01B0A318;
     r = func_01B096B8(&D_01B0A270);
     if (Sg_GetPause() == 0) {
-        int r1 = func_01B05288(&D_01B0A2D0);
-        func_01B05288(&D_01B0A2F0);
+        int r1 = effect_motion_seq_update(&D_01B0A2D0);
+        effect_motion_seq_update(&D_01B0A2F0);
         if (r == 0 || r1 == 0) {
             copy_vec(&w->v1B80, &w->v1BA0);
             copy_vec(&w->v1BE0, &w->v1C00);
         } else {
             w->w1F2C = 1;
             func_01B01DE8();
-            func_01B05E28(a0);
+            effect_task_free(a0);
         }
     }
 }
@@ -81,12 +81,12 @@ void func_01B01D00(void)
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B061E8(D_01B0A228, D_01B0A26C);
+        r = particle_mgr_update(D_01B0A228, D_01B0A26C);
     } else {
         r = 0;
     }
     if (r == 1 && w->w1F2C == 1) {
-        func_01B04A58(-1, 0);
+        effect_target_set_org_mtx(-1, 0);
         MsEffectTerminate(D_01B0A220);
     }
 }
@@ -95,8 +95,8 @@ void func_01B01D80(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
 
-    func_01B037E8(-1, &w->v1C10, 0);
-    w->f1F10 = func_01B036C0(-1);
+    effect_target_get_pos(-1, &w->v1C10, 0);
+    w->f1F10 = effect_target_get_yaw(-1);
     w->w1F2C = 0;
     w->w1F1C = -1;
     w->w1F14 = -1;
@@ -110,9 +110,9 @@ void func_01B01DE8(void)
     Ovl09494Work_09494 *w = D_01B0A310;
 
     Sg_SetPause(0);
-    Ch_Dispose(func_01B03630(1));
+    Ch_Dispose(effect_target_get_handle(1));
     if (w->w1F1C != -1) {
-        Ch_Dispose(func_01B03630(2));
+        Ch_Dispose(effect_target_get_handle(2));
     }
 }
 
@@ -120,8 +120,8 @@ void func_01B01E50(void)
 {
     Ovl09494Work_09494 *w = D_01B0A310;
 
-    func_01B04D80(0x4029);
+    effect_chr_load_start(0x4029);
     if (w->w1F1C != -1) {
-        func_01B04D80(w->w1F1C);
+        effect_chr_load_start(w->w1F1C);
     }
 }

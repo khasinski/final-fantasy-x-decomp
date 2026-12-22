@@ -4,7 +4,7 @@
 extern u32 D_01B092D8;
 extern void *D_01B09324;
 
-int func_01B05D28(void *a0, void *a1);
+int particle_mgr_update(void *a0, void *a1);
 
 void func_01B018E8(P8Task *task)
 {
@@ -12,7 +12,7 @@ void func_01B018E8(P8Task *task)
     int v1;
 
     if (Sg_GetPause() == 0) {
-        v1 = func_01B05D28(&D_01B092E0, D_01B09324);
+        v1 = particle_mgr_update(&D_01B092E0, D_01B09324);
     } else {
         v1 = 0;
     }

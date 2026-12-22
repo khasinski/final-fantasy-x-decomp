@@ -55,13 +55,13 @@ typedef struct {
 
 extern Ovl09631Work_09631 *D_01B0A1E0;
 
-extern void func_01B05138(s32, void *, void *);
-extern float func_01B06D50(float, float, float, float);
-extern void func_01B05760(void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern float bezier_eval_quad(float, float, float, float);
+extern void effect_get_saved_back_color(void *);
 extern void func_01B019A8(void *, s32);
 extern void func_01B09E70(void *, s32, s32, float, float);
-extern void func_01B057B8(s32);
-extern void func_01B05F88(void *);
+extern void effect_set_map_draw_group2(s32);
+extern void effect_task_free(void *);
 
 void func_01B030C0(void) {
     Ovl09631Work_09631 *w = D_01B0A1E0;
@@ -73,7 +73,7 @@ void func_01B030C0(void) {
 
     wrap_angle(&w->vA40.y, 0.031415928f);
 
-    func_01B05138(-1, w->f980, &w->vA40);
+    effect_target_make_scale_rot_mtx(-1, w->f980, &w->vA40);
 
     {
         Ovl09631Obj *sub = &w->obj[6];
@@ -101,7 +101,7 @@ void func_01B030C0(void) {
 
     t = (float)w->w314C / 40.0f;
     w->vA00.y = (w->vA50.y - 100.0f) * (1.0f - t) + (w->vA50.y + 100.0f) * t;
-    val = func_01B06D50(0.0f, 1.0f, 0.0f, t);
+    val = bezier_eval_quad(0.0f, 1.0f, 0.0f, t);
     w->v9C0.z = val;
     w->v9C0.y = val;
     w->v9C0.x = val;
@@ -114,17 +114,17 @@ void func_01B03330(void) {
     u8 buf[16];
     Ovl09631Work_09631 *w = D_01B0A1E0;
 
-    func_01B05760(buf);
+    effect_get_saved_back_color(buf);
     func_01B019A8(buf, 20);
     func_01B09E70(w->fC80, 20, 0, 0.0f, 1.0f);
-    func_01B057B8(0);
+    effect_set_map_draw_group2(0);
 }
 
 void func_01B03390(void) {
     Ovl09631Work_09631 *w = D_01B0A1E0;
 
     if (w->p3144 != 0) {
-        func_01B05F88(w->p3144);
+        effect_task_free(w->p3144);
         w->p3144 = 0;
     }
 }

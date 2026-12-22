@@ -9,7 +9,7 @@ void func_01B00BA8(int a, int b)
     p->order = MsGetTargetSortList(a, &p->count, b);
 }
 
-int func_01B00BE0(int i)
+int effect_target_get_chr_id(int i)
 {
     int result;
     if (i == -1) {
@@ -20,7 +20,7 @@ int func_01B00BE0(int i)
     return result;
 }
 
-struct Chr *func_01B00C08(int i)
+struct Chr *effect_target_get_handle(int i)
 {
     SceneTargets *p = &D_01B00620;
     if (i == -1) {

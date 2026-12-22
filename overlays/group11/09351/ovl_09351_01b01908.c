@@ -14,10 +14,10 @@ extern void *D_01B0E834;
 
 extern void MsEffectTerminate(int);
 extern void func_01B025E0(void);
-extern int func_01B07C98(P8Motion *);
-extern void func_01B08838(P8Task *);
-extern int func_01B08BF8(void *, void *);
-extern void func_01B09EA0(void);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_task_free(P8Task *);
+extern int particle_mgr_update(void *, void *);
+extern void shape_draw_work_reset(void);
 extern void func_01B0A6C8(void);
 extern int func_01B0C0C8(EffectScript *);
 
@@ -25,16 +25,16 @@ void func_01B01908(P8Task *a0)
 {
     ParticleScene9351 *s = D_01B0E828;
 
-    func_01B09EA0();
+    shape_draw_work_reset();
     D_01B01404 = D_01B0E834;
     D_01B0E830 = D_01B0E7A4;
     if (func_01B0C0C8(&D_01B0E7A8) == 0) {
-        func_01B07C98(&D_01B0E808);
+        effect_motion_seq_update(&D_01B0E808);
         func_01B0A6C8();
     } else if (s->finished == 1) {
         s->acknowledged = 1;
         func_01B025E0();
-        func_01B08838(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -42,7 +42,7 @@ void func_01B019B8(P8Task *task)
 {
     ParticleScene9351 *s = D_01B0E828;
 
-    if (func_01B08BF8(D_01B0D6B8, D_01B0E830) == 1 && s->acknowledged == 1) {
+    if (particle_mgr_update(D_01B0D6B8, D_01B0E830) == 1 && s->acknowledged == 1) {
         MsEffectTerminate(D_01B0D6B0);
     }
 }

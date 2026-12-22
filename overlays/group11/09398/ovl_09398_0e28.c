@@ -9,12 +9,12 @@ extern const P8MotCmd g_data_0618[];
 extern P8Motion g_data_6338;
 extern u8 g_data_6490[];
 extern void *g_ptr_6864;
-extern void g_fn_0a70(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 
-extern void func_01B02F90(int, P8Motion *, const P8MotCmd *);
-extern void func_01B028B8(int, int, int);
-extern int func_01B03048(P8Motion *);
-extern int func_01B03FA8(void *, void *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern void effect_caster_face_target(int, int, int);
+extern int effect_motion_seq_update(P8Motion *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09398_0e28(P8Task *t)
 {
@@ -23,14 +23,14 @@ void ovl_09398_0e28(P8Task *t)
     if (g_timer_6480 > 0) {
         g_timer_6480--;
         if (g_timer_6480 == 0) {
-            func_01B02F90(-1, &g_data_6338, g_data_0618);
-            func_01B028B8(0, 10, 20);
+            effect_motion_seq_init(-1, &g_data_6338, g_data_0618);
+            effect_caster_face_target(0, 10, 20);
             g_flag_6484 = 1;
         }
     }
 
-    r = func_01B03048(&g_data_6338);
-    if (func_01B03FA8(g_data_6490, g_ptr_6864) == 1 && g_flag_6484 == 1 && r == 1) {
-        SetTaskCountdown(t, 3, g_fn_0a70);
+    r = effect_motion_seq_update(&g_data_6338);
+    if (particle_mgr_update(g_data_6490, g_ptr_6864) == 1 && g_flag_6484 == 1 && r == 1) {
+        SetTaskCountdown(t, 3, effect_task_terminate_after_delay);
     }
 }

@@ -1,6 +1,6 @@
 #include "scene.h"
 
-s32 ovl_09088_1b20(SoundSequence *seq)
+s32 effect_sound_seq_update_2d(SoundSequence *seq)
 {
     s32 running;
 
@@ -19,7 +19,7 @@ s32 ovl_09088_1b20(SoundSequence *seq)
         c = &seq->commands[index];
         switch (c->op) {
         default:
-            func_01B01AD8(seq->resource, c->arg);
+            effect_se_play_simple(seq->resource, c->arg);
             break;
         case 2: /* Stop on this command. */
             running = 0;

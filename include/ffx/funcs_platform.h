@@ -184,8 +184,8 @@ int sceChdir(const char *a);
 int sceUmount(const char *a);
 int sceSifLoadModuleBuffer(int a, int b, int c);
 int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d);
-int sceSifLoadModule(int a, int b, int c);
-int sceSifLoadStartModule(int a, int b, int c, int *d);
+int sceSifLoadModule(const char *path, int arglen, const char *args);
+int sceSifLoadStartModule(const char *path, int arglen, const char *args, int *res);
 int sceSifLoadElfPart(const char *a, const char *b, int c);
 /* Callees below are partly INCLUDE_ASM. For those, argument count, void/int return and pointer-vs-int were read from the disassembly; widths stay `int` (narrowing parameters to u8/u16 changes caller codegen, tested). Prototypes that still disagree with the asm carry their own DEBT(TYPE). */
 int TkCheckPlayVoice(void);
@@ -232,7 +232,7 @@ int kputchar(int c);
 void _sceFsSemInit(void);
 int _sceCallCode(const char *a, int b);
 int _sceSifLoadModuleBuffer(int a, int b, int c, int *d);
-int _sceSifLoadModule(int a, int b, int c, int *d, int e);
+int _sceSifLoadModule(const char *path, int arglen, const char *args, int *res, int rpc);
 int _sceSifLoadElfPart(const char *a, const char *b, int c, int d);
 
 #endif /* FFX_FUNCS_PLATFORM_H */

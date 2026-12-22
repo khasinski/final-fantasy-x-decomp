@@ -4,11 +4,11 @@
 #include "ovl_resident.h"
 extern s32 D_01B00B20[];
 extern float D_01B00B38[];
-extern void D_01B07978(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 
 extern s32 MsGetSaveChrWeaponModel(s32);
-extern void func_01B080C8(void *, void *, void *);
-extern void func_01B081D0(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B02830(void) {
     TrailScene *s = D_01B0B398;
@@ -17,7 +17,7 @@ void func_01B02830(void) {
     P8Vec *src;
     u8 *hi;
 
-    func_01B07360(&D_01B0B2D0, w, 0x10, 0, 0, 0, 0.5f);
+    particle_mgr_start(&D_01B0B2D0, w, 0x10, 0, 0, 0, 0.5f);
     dst = &w->trans;
     src = &s->origin;
     MMI_COPY_VEC_A3(dst, src);
@@ -30,13 +30,13 @@ void func_01B028B0(BounceFlight *arg0, float *arg1) {
     P8PObj *w;
     s32 idx;
 
-    idx = MsGetSaveChrWeaponModel(func_01B04838(-1)) - 0x4029;
+    idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
     w = &arg0->impact;
-    func_01B07360(&D_01B0B2D0, w, D_01B00B20[idx], 0, 0, D_01B07978, D_01B00B38[idx]);
+    particle_mgr_start(&D_01B0B2D0, w, D_01B00B20[idx], 0, 0, particle_apply_damage, D_01B00B38[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
     *w->rot.f = arg1[0];
     *(w->rot.f + 1) = arg1[1];
-    w->param.chr = func_01B04838(arg0->target);
+    w->param.chr = effect_target_get_chr_id(arg0->target);
 }
 
 void func_01B02970(P8Task *arg0) {
@@ -146,7 +146,7 @@ void func_01B02970(P8Task *arg0) {
 
     if (obj->remaining <= 0) {
         sub->completed++;
-        func_01B07080(arg0);
+        effect_task_free(arg0);
     }
 }
 
@@ -210,15 +210,15 @@ void func_01B02CD0(P8Task *arg0) {
             pos.z = -pz;
         }
         pos.w = 1.0f;
-        func_01B081D0(anglesPtr, &obj->velocity, &pos);
-        func_01B080C8(&rot, &zero, &pos);
+        vec3_add_rotated_offset(anglesPtr, &obj->velocity, &pos);
+        vec3_dir_to_pitch_yaw(&rot, &zero, &pos);
 
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = -0.7f;
         pos.w = 1.0f;
         MMI_COPY_VEC_A3(&obj->direction, &zero);
-        func_01B081D0(&rot, &obj->direction, &pos);
+        vec3_add_rotated_offset(&rot, &obj->direction, &pos);
 
         MMI_COPY_VEC_A3(v270, &obj->velocity);
 

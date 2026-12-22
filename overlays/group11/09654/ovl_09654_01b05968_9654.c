@@ -5,8 +5,8 @@
 extern Scene9654 *g_state_2f0;
 extern void g_sym_7cd8(P8Task *);
 
-extern P8Task *g_fn_b330(P8TaskFn);
-extern void g_fn_b4f8(P8Task *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 void func_01B05968(void)
 {
@@ -28,11 +28,11 @@ void func_01B05968(void)
     s6 = g_sym_2f8;
     it = st->scene.effects.items;
     sceVu0UnitMatrix(m10);
-    g_fn_8d70(-1, v110, 0);
+    effect_target_get_pos(-1, v110, 0);
 
     for (i = 1; i < g_cnt_ee8[1]; i++, it++) {
         int mode;
-        g_fn_9798(i, 0);
+        effect_target_set_motion_speed(i, 0);
         mode = st->mode;
         it->mode = mode;
         if (mode == 1) {
@@ -41,10 +41,10 @@ void func_01B05968(void)
             float ang;
             float r;
 
-            sceVu0RotMatrixY(p_m50, m10, g_fn_8c48(i));
+            sceVu0RotMatrixY(p_m50, m10, effect_target_get_yaw(i));
             sceVu0CopyMatrix(mD0, p_m50);
-            g_fn_8d70(i, v120, 0);
-            g_fn_c3c0(v130, v110, v120);
+            effect_target_get_pos(i, v120, 0);
+            vec3_dir_to_pitch_yaw(v130, v110, v120);
             ang = -v130[1] + 3.1415927f;
             p_m90 = m90;
             if (ang > 3.1415927f) {
@@ -55,9 +55,9 @@ void func_01B05968(void)
             sceVu0RotMatrixY(p_m90, m10, ang);
             sceVu0MulMatrix(p_m50, p_m90, p_m50);
             it->pA8 = p140;
-            s6 = g_fn_13e8(g_fn_8bb8(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
-            g_fn_92c0(i, it);
-            g_fn_92c0(i, it->m1);
+            s6 = g_fn_13e8(effect_target_get_handle(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
+            effect_target_get_root_mtx(i, it);
+            effect_target_get_root_mtx(i, it->m1);
             v120[0] = 0.0f;
             v120[1] = it->height;
             v120[2] = 0.0f;
@@ -76,14 +76,14 @@ void func_01B05968(void)
             it->alpha = 0x80;
             it->speed = r;
             it->deceleration = r * 0.02f;
-            g_fn_9ad8(i, 0);
-            g_fn_9948(i);
+            effect_target_set_visible_appear(i, 0);
+            effect_target_draw_flags_save(i);
         } else {
-            g_fn_9a38(i, 1);
+            effect_target_set_visible(i, 1);
         }
         it->delay = 0x37;
     }
 
-    st->scene.reflectionTask = g_fn_b330(g_sym_7cd8);
-    g_fn_b4f8(st->scene.reflectionTask);
+    st->scene.reflectionTask = effect_task_alloc(g_sym_7cd8);
+    effect_task_enqueue(st->scene.reflectionTask);
 }

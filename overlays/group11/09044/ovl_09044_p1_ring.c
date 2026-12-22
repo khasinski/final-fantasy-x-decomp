@@ -1,6 +1,6 @@
 #include "p1_overlay.h"
 
-void func_01B08330(P1Ring *ring, P1Sub *src)
+void opus_arc_emit(P1Ring *ring, P1Sub *src)
 {
     P1RingEnt *e;
 

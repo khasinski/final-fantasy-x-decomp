@@ -68,13 +68,13 @@ struct SgDBuffDc *Sg_GetDBuffDC(int *);
 int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
 void FlushCache(int);
 int sceGsExecStoreImage(void *, void *);
-void func_01B048F8(void *, void *);
+void particle_mgr_free(void *, void *);
 float func_01B00EF0(void);
-RetCtx *func_01B04488(void *, void *, int, int, float, int, void *);
+RetCtx *particle_mgr_start(void *, void *, int, int, float, int, void *);
 void func_01B07488(void *, int);
 void func_01B075F8(void *, int);
-P8Task *func_01B04128(P8TaskFn);
-void func_01B042F0(P8Task *);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 
 void func_01B01378(void)
 {
@@ -174,31 +174,31 @@ void func_01B01378(void)
         int keep_v0 = func_002DA610(0, 0);
         w = D_01B07B68;
         mgr = D_01B07AA0;
-        func_01B048F8(mgr, &w->ctx5);
+        particle_mgr_free(mgr, &w->ctx5);
     }
 
     sc = func_01B00EF0() * 0.000157f;
     ctx = &w->ctx4;
-    r = func_01B04488(mgr, ctx, 4, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 4, 0, sc, 0, 0);
     sc2 = sc * 0.9285714f;
     ctx->b126 = 2;
     ctx->p104 = func_01B01030;
     r->f64 = sc2;
 
     ctx = &w->ctx3;
-    r = func_01B04488(mgr, ctx, 3, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 3, 0, sc, 0, 0);
     ctx->b126 = 2;
     r->f64 = sc2;
     ctx->p104 = func_01B00FB0;
 
     ctx = &w->ctx2;
-    r = func_01B04488(mgr, ctx, 2, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 2, 0, sc, 0, 0);
     ctx->b126 = 2;
     ctx->p104 = func_01B00FB0;
     r->f64 = sc2;
 
     ctx = &w->ctx1;
-    r = func_01B04488(mgr, ctx, 1, 0, sc, 0, 0);
+    r = particle_mgr_start(mgr, ctx, 1, 0, sc, 0, 0);
     ctx->b126 = 2;
     r->f64 = sc2;
     ctx->p104 = func_01B00FB0;
@@ -233,5 +233,5 @@ void func_01B01378(void)
 
     w->wC04 = 0xC;
     w->wC08 = 0x1E;
-    func_01B042F0(func_01B04128(func_01B01110));
+    effect_task_enqueue(effect_task_alloc(func_01B01110));
 }

@@ -8,7 +8,7 @@ void AtelDebugPrintLightDir(const char *s, float *v);
 void func_0013ABD0(int v);
 void func_00146B38(void);
 void AtelOperationEmpty(void);
-void AtelPs2DebugStringStub(int a, int b); /* DEBT(TYPE): empty stub, callers pass 2 args */
+void AtelPs2DebugStringStub(const char *text, int b);
 void func_0014D9E8(void);
 void func_0014E180(void);
 void func_0014E188(void);

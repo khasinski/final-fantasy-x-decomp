@@ -2,7 +2,7 @@
 
 /* F3 TU rank 141. */
 
-int func_01B022E0(int idx, int a1)
+int effect_target_set_gravity(int idx, int a1)
 {
-    return MsSetChrGravity(func_01B01598(idx), a1);
+    return MsSetChrGravity(effect_target_get_chr_id(idx), a1);
 }

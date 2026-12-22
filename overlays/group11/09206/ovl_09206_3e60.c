@@ -8,7 +8,7 @@ static inline void copy_vec(void *dst, void *src) {
 extern P8PppMgr D_01B0C700;
 extern MeshEffect09206 *D_01B0C888;
 
-extern P8PObj *func_01B07E80(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B0B6A0(BlurTrack *, s32);
 extern void func_01B0B7A8(ParticleShake *, s32);
 
@@ -18,7 +18,7 @@ void func_01B03E60(void) {
     BlurTrack *p1;
     ParticleShake *p2;
 
-    func_01B07E80(&D_01B0C700, obj, 3, 0, 0, 0, 0.12f);
+    particle_mgr_start(&D_01B0C700, obj, 3, 0, 0, 0, 0.12f);
     copy_vec(obj->trans.f, s->emissionPosition.f);
     *(obj->rot.f + 1) = s->heading;
     obj->trans.v.y -= 1.0f;

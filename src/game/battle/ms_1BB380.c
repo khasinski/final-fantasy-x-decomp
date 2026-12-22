@@ -348,7 +348,7 @@ void *MsGetComData(int id, u8 **base) {
         break;
     case 10:
         if (base != 0) {
-            *base = (u8 *)MsImportantName(id);
+            *base = MsImportantName(id);
         }
         break;
     }

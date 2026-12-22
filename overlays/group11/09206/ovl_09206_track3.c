@@ -3,7 +3,7 @@
 /* Linear angle-triple track step (family F9, TU rank 69 third function; its two neighbours use
  * VU0 / lq-a3 inline asm and stay out). */
 
-float func_01B08A60(float x, float *tbl, int n, int stride);
+float float_table_sample_smooth(float x, float *tbl, int n, int stride);
 
 void func_01B0A1D8(EffectTrack *t, float out[3])
 {
@@ -11,9 +11,9 @@ void func_01B0A1D8(EffectTrack *t, float out[3])
 
     if (--t->total != 0) {
         t->pos += t->step;
-        out[0] = func_01B08A60(t->pos, src, t->count, 3);
-        out[1] = func_01B08A60(t->pos, src + 1, t->count, 3);
-        out[2] = func_01B08A60(t->pos, src + 2, t->count, 3);
+        out[0] = float_table_sample_smooth(t->pos, src, t->count, 3);
+        out[1] = float_table_sample_smooth(t->pos, src + 1, t->count, 3);
+        out[2] = float_table_sample_smooth(t->pos, src + 2, t->count, 3);
     } else {
         t->type = 0;
         src += t->count * 3 - 3;

@@ -4,12 +4,12 @@
 #include "vu0.h"
 extern int MsSetChrPos(int, P8Point *);
 
-extern int func_01B00DF8(int);
-extern int func_01B02AE8(P8Motion *);
-extern P8Task *func_01B03608(P8TaskFn);
-extern void func_01B03688(P8Task *);
-extern void func_01B037D0(P8Task *);
-extern float func_01B044E0(float, float, float, float, float, float);
+extern int effect_target_get_chr_id(int);
+extern int effect_motion_seq_update(P8Motion *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(P8Task *);
+extern void effect_task_enqueue(P8Task *);
+extern float curve_blend_5pt(float, float, float, float, float, float);
 
 void ovl_09355_4e78(P8Task *a0);
 
@@ -26,7 +26,7 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
     int i;
     P8Task *t;
 
-    id = func_01B00DF8(a1);
+    id = effect_target_get_chr_id(a1);
     MsGetChrPos(id, (float *)&v00);
     copy_vec(&a0->origin, &v00);
     copy_vec(&a0->destination, a2);
@@ -56,10 +56,10 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
     a0->delay = 0;
     a0->flags = 0;
 
-    t = func_01B03608(ovl_09355_4e78);
+    t = effect_task_alloc(ovl_09355_4e78);
     t->group = 1;
     t->arg.work = a0;
-    func_01B037D0(t);
+    effect_task_enqueue(t);
 }
 
 void ovl_09355_4e78(P8Task *a0)
@@ -70,7 +70,7 @@ void ovl_09355_4e78(P8Task *a0)
 
     if (s0->delay > 0) {
         if (s0->flags & P8_PATH_RUN_SEQUENCE_DURING_DELAY) {
-            func_01B02AE8(&s0->motion);
+            effect_motion_seq_update(&s0->motion);
         }
         s0->delay--;
         return;
@@ -79,9 +79,9 @@ void ovl_09355_4e78(P8Task *a0)
     if (s0->remaining > 0 && --s0->remaining > 0) {
         float t = s0->progress + s0->increment;
         s0->progress = t;
-        pos.x = func_01B044E0(s0->control[0].x, s0->control[1].x, s0->control[2].x, s0->control[3].x, s0->control[4].x, t);
-        pos.y = func_01B044E0(s0->control[0].y, s0->control[1].y, s0->control[2].y, s0->control[3].y, s0->control[4].y, t);
-        pos.z = func_01B044E0(s0->control[0].z, s0->control[1].z, s0->control[2].z, s0->control[3].z, s0->control[4].z, t);
+        pos.x = curve_blend_5pt(s0->control[0].x, s0->control[1].x, s0->control[2].x, s0->control[3].x, s0->control[4].x, t);
+        pos.y = curve_blend_5pt(s0->control[0].y, s0->control[1].y, s0->control[2].y, s0->control[3].y, s0->control[4].y, t);
+        pos.z = curve_blend_5pt(s0->control[0].z, s0->control[1].z, s0->control[2].z, s0->control[3].z, s0->control[4].z, t);
         sceVu0AddVector(&pos, &s0->origin, &pos);
     } else {
         copy_vec(&pos, &s0->destination);
@@ -101,9 +101,9 @@ void ovl_09355_4e78(P8Task *a0)
         }
     }
 
-    r = func_01B02AE8(&s0->motion);
+    r = effect_motion_seq_update(&s0->motion);
     if (s0->remaining <= 0 && r == 1) {
         s0->flags |= P8_PATH_COMPLETE;
-        func_01B03688(a0);
+        effect_task_free(a0);
     }
 }

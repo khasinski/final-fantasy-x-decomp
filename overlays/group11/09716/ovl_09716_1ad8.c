@@ -33,9 +33,9 @@ extern Obj9716_2 *D_01B07ED0;
 extern void *D_01B07ED8;
 
 extern Part9716 *func_01B07D70(void);
-extern void func_01B04BB0(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 struct Chr;
-extern struct Chr *func_01B020D8(int);
+extern struct Chr *effect_target_get_handle(int);
 extern void op_chara_hsv(struct Chr *, void *, int, int, int, int);
 extern void func_01B07BB0(void *, int);
 struct Chr;
@@ -62,7 +62,7 @@ void func_01B01AD8(Timer9716 *a0)
         p = func_01B07D70();
         if (p != 0) {
             float f = op_random(0.2f);
-            func_01B04BB0(D_01B07E08, p, 1, 0, 0, 0, (f + 1.0f) * 0.3f);
+            particle_mgr_start(D_01B07E08, p, 1, 0, 0, 0, (f + 1.0f) * 0.3f);
             copy_vec(&p->qD0, &s1->q270);
             p->fC4 = s1->f264;
             p->fE0 = op_random(30.0f) + 30.0f;
@@ -83,7 +83,7 @@ void func_01B01C00(Timer9716 *a0)
         p = func_01B07D70();
         if (p != 0) {
             float f = op_random(0.2f);
-            func_01B04BB0(D_01B07E08, p, 0, 0, 0, 0, (f + 1.0f) * 0.3f);
+            particle_mgr_start(D_01B07E08, p, 0, 0, 0, 0, (f + 1.0f) * 0.3f);
             copy_vec(&p->qD0, &s1->q270);
             p->fC4 = s1->f264;
             p->fE0 = op_random(30.0f) + 30.0f;
@@ -116,9 +116,9 @@ void func_01B01D28(void *a0)
         s1 = lerp_int(-40, t, 80);
     }
 
-    op_chara_hsv(func_01B020D8(-1), D_01B07ED8, s0, s2, s1, 0);
+    op_chara_hsv(effect_target_get_handle(-1), D_01B07ED8, s0, s2, s1, 0);
     if (s3->w5C8 <= 0) {
-        func_01B048D0(a0);
+        effect_task_free(a0);
     }
 }
 
@@ -138,5 +138,5 @@ void func_01B01E18(void)
     v0->blend = 0x48;
     v0->fix = 0;
     func_01B07BB0(v0, 0x1E);
-    Ch_TextureSetAnimTimer(func_01B020D8(-1), 0);
+    Ch_TextureSetAnimTimer(effect_target_get_handle(-1), 0);
 }

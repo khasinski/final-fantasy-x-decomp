@@ -16,12 +16,12 @@ extern u8 g_hdr_40[];
 extern EffectScript g_seq;
 extern EffectScriptWord g_seq_tbl[];
 
-extern void ovl_init_mgr(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void ovl_setup(void);
 extern void ovl_init_seq(EffectScript *, EffectScriptWord *);
-extern void ovl_set_mode(int);
-extern Ovl09491Task *ovl_alloc_task(void (*)(void));
-extern void ovl_add_task(Ovl09491Task *);
+extern void effect_set_map_color_mod(int);
+extern Ovl09491Task *effect_task_alloc(void (*)(void));
+extern void effect_task_enqueue(Ovl09491Task *);
 extern void ovl_task1(void);
 extern void ovl_task2(void);
 
@@ -35,18 +35,18 @@ int ovl_09491_0c48(void)
     g_work = heap + 0x140000;
     g_flag0 = 0;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
-    ovl_init_mgr(mgr, g_hdr_40, heap, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, heap, 0x40000);
     ovl_setup();
     ovl_init_seq(&g_seq, g_seq_tbl);
-    ovl_set_mode(1);
+    effect_set_map_color_mod(1);
 
-    t = ovl_alloc_task(ovl_task1);
+    t = effect_task_alloc(ovl_task1);
     t->prio = 1;
-    ovl_add_task(t);
+    effect_task_enqueue(t);
 
-    t = ovl_alloc_task(ovl_task2);
+    t = effect_task_alloc(ovl_task2);
     t->prio = 2;
-    ovl_add_task(t);
+    effect_task_enqueue(t);
 
     return 0;
 }

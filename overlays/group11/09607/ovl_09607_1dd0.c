@@ -19,10 +19,10 @@ void func_01B01E40(void)
 {
     InitParticleDraw(&D_01B0BC98->draw);
 }
-extern void func_01B060A0(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 #define SHARED_FN func_01B01EE0
-#define SHARED_S1 func_01B060A0
+#define SHARED_S1 effect_copy_screen_camera_mtx
 #define SHARED_S2 D_01B0BC98
 #include "shared/func_01B01EE0_09607.inc.c"
 #undef SHARED_FN

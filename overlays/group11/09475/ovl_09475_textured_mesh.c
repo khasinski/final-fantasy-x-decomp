@@ -11,7 +11,7 @@ typedef Vec Matrix[4];
 
 #include "../../textured_mesh_geometry.h"
 
-extern void func_01B05078(Matrix, Matrix);
+extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void func_01B00CA8(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
@@ -138,7 +138,7 @@ void func_01B00CE8(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix textur
         }
     }
 
-    func_01B05078(screen, camera);
+    effect_copy_screen_camera_mtx(screen, camera);
     info = 0;
     bias[0] = 1.0f;
     bias[1] = 1.0f;

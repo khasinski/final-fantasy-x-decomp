@@ -3,12 +3,16 @@
 #include "common.h"
 #include "ffx/opus_operand.h"
 #include "ffx/model_draw.h"
-#include "vu0.h"
+#include "opu_vu0.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
 #include "ffx/particle_light.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/globals.h"
+
+VU0_CHECK_OFFSET(ScriptSub, params[1], 0x40);
+VU0_CHECK_OFFSET(ScriptSub, pos, 0x90);
+VU0_CHECK_OFFSET(ScriptThread, mC0, 0xC0);
 
 void op_unit_m_scale2(void *m, void *n);
 void op_rt_m_6(void *m, void *n, void *a, void *b, int c);
@@ -80,13 +84,7 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
     {
         u32 one = 0x3F800000;
         __asm__("" : "+r"(one) : "r"(a0)); /* DEBT(ORDER): materialize 1.0f after opus_no_get return */
-        __asm__ volatile("lqc2     $vf31, 0x90(%0)\n"
-                         "lqc2     $vf30, 0x90(%1)\n"
-                         "vsub.xyzw $vf31, $vf30, $vf31\n"
-                         "sqc2     $vf31, 0(%2)"
-                         :
-                         : "r"(s1), "r"(a0), "r"(s2)
-                         : "memory");
+        OPU_POS_DELTA(s2, s1, a0);
         s2->result.bits[3] = one;
         __asm__(""); /* DEBT(ORDER): Keep memory accesses on their original side of the update of flag. */
     }
@@ -101,11 +99,7 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
         {
             u32 one = 0x3F800000;
             __asm__("" : "+r"(one), "+r"(s0)); /* DEBT(ORDER): materialize 1.0f and keep s0 base before VU0 block */
-            __asm__ volatile("lqc2     $vf31, 0x90(%0)\n"
-                             "sqc2     $vf31, 0x30(%1)"
-                             :
-                             : "r"(s3), "r"(s0)
-                             : "memory");
+            OPU_SET_TRANSLATION(s0, s3);
             *(u32 *)((u8 *)s0 + 0x3C) = one;
         }
     }
@@ -275,16 +269,7 @@ static inline u64 opuReadTex0(const s16 *words)
 {
     register u64 value __asm__("$16"); /* DEBT(REG): value in $16 holds the packed texture descriptor reconstructed from its fields. */
 
-    __asm__ volatile("lh       $2, 0(%1)\n\t"
-                     "lh       $3, 4(%1)\n\t"
-                     "pextlh   %0, $3, $2\n\t"
-                     "lh       $2, 2(%1)\n\t"
-                     "lh       $3, 6(%1)\n\t"
-                     "pextlh   $2, $3, $2\n\t"
-                     "pextlh   %0, $2, %0"
-                     : "=&r"(value)
-                     : "r"(words)
-                     : "$2", "$3", "memory");
+    OPU_LOAD_TEX0(value, words);
     return value;
 }
 
@@ -512,12 +497,7 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
             if (sub->data.particle.flags & 1) {
                 f[1] = -f[1];
             }
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "vftoi0.xyzw $vf31, $vf31\n"
-                             "sqc2     $vf31, 0(%1)"
-                             :
-                             : "r"(th), "r"(base)
-                             : "memory");
+            vu0_ftoi0_vf31(base, th);
         }
         sceVu0ScaleVector(p->pose.scale, e, sub->data.particle.scale * sub->params[0].w * 0.00390625f);
         pppSetMatrix_p(p);
@@ -897,9 +877,9 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         ang &= 0xFFF;
         {
             float *sin_tbl;
-            __asm__ volatile("lui %0, %%hi(eff_sin_t)" : "=r"(sin_tbl)); /* DEBT(FAKE): split eff_sin_t load around mode |= 4 */
+            MIPS_HI_V(sin_tbl, eff_sin_t); /* DEBT(FAKE): split eff_sin_t load around mode |= 4 */
             b |= OPUS_SKIP_POSITION_UPDATE;
-            __asm__ volatile("addiu %0, %0, %%lo(eff_sin_t)" : "+r"(sin_tbl)); /* DEBT(FAKE): complete eff_sin_t address */
+            MIPS_LO_V(sin_tbl, eff_sin_t); /* DEBT(FAKE): complete eff_sin_t address */
             sub->flags.mode = b;
             f = sin_tbl[ang];
             th->result.vectors[0].x = (f * sub->params[1].xyz[0] * 0.0625f) / 0.001f;
@@ -962,25 +942,8 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             op_mul_m(th->mC0[0], th, th->m40[3]);
             op_mul_m(th->mC0[1], th, th->m80[3]);
             {
-                /* INLINE_ASM: Lerp weapon bone positions th->mC0[0..1] by f and scale by 16.0f into sub->pos.
-                 * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions (lqc2/qmtc2.ni/vsub/vmulx/vadd/sqc2).
-                 * Consumes: th (mC0[0..1] at +0xC0/+0xD0), f (lerp factor), sub (output at +0x40).
-                 * Clobbers: $3 (explicitly written by lui $3, 0x4180), memory. */
                 u32 fraction;
-                __asm__ volatile("lqc2 $vf24, 0xC0(%1)\n\t"
-                                 "lqc2 $vf25, 0xD0(%1)\n\t"
-                                 "mfc1 %0, %2\n\t"
-                                 "qmtc2.ni %0, $vf26\n\t"
-                                 "lui $3, 0x4180\n\t"
-                                 "qmtc2.ni $3, $vf27\n\t"
-                                 "vsub.xyz $vf31, $vf25, $vf24\n\t"
-                                 "vmulx.xyz $vf31, $vf31, $vf26x\n\t"
-                                 "vadd.xyz $vf31, $vf31, $vf24\n\t"
-                                 "vmulx.xyz $vf31, $vf31, $vf27x\n\t"
-                                 "sqc2 $vf31, 0x40(%3)"
-                                 : "=&r"(fraction)
-                                 : "r"(th), "f"(f), "r"(sub)
-                                 : "$3", "memory");
+                OPU_LERP_BONES(sub, th, f, fraction);
             }
         }
         pc += 4;
@@ -1226,28 +1189,7 @@ u16 *opu_matrix_bone(ScriptThread *s2, u16 *s3)
     op_xyz_scale((float *)mC0, (float *)((u8 *)s4 + 0x90), 999.99993896484375f);
     op_rt_m(m80, m80, (u8 *)s4 + 0x30, mC0);
     op_mul_m(s2, s2, m80);
-    __asm__ volatile(
-        "move $2, %0\n\t"
-        "addiu $3, $0, 3\n"
-        "1:\n\t"
-        "lqc2 $vf31, 0($2)\n\t"
-        "vmul.xyz $vf30, $vf31, $vf31\n\t"
-        "vaddy.x $vf30, $vf30, $vf30y\n\t"
-        "vaddz.x $vf30, $vf30, $vf30z\n\t"
-        "vsqrt Q, $vf30x\n\t"
-        "vwaitq\n\t"
-        "vaddq.x $vf30, $vf0, Q\n\t"
-        "vdiv Q, $vf0w, $vf30x\n\t"
-        "vwaitq\n\t"
-        "vmulq.xyz $vf29, $vf31, Q\n\t"
-        "sqc2 $vf29, 0($2)\n\t"
-        ".set noreorder\n\t"
-        "addi $3, $3, -1\n\t"
-        "bnez $3, 1b\n\t"
-        "addiu $2, $2, 16\n\t"
-        "nop\n\t"
-        ".set reorder"
-        : : "r"(s2) : "$2", "$3", "memory");
+    OPU_NORMALIZE_BASIS(s2);
     s3 += 2;
     op_mul_m((u8 *)s4 + 0xC0, (u8 *)s2 + 0x280, s2);
     return s3;

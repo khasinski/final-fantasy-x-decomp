@@ -1,4 +1,4 @@
-#define DRAW_ARCS func_01B08430
+#define DRAW_ARCS opus_arcs_draw
 #define ARC_REG "$11"
 #define ARC_INDEX_REG "$13"
 #define VERTEX_COUNT_REG "$12"

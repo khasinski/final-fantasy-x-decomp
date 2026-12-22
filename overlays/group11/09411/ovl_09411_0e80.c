@@ -15,17 +15,17 @@ typedef struct {
 
 extern EffSlot_09411_0e80 g_slot_7a30;
 
-extern void func_01B015E8(int, void *, int);
-extern float func_01B014C0(int);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
 
 void ovl_09411_0e80(void)
 {
     EffSlot_09411_0e80 *s = &g_slot_7a30;
 
-    func_01B03F08(g_mgr_7f50, s, 0, 0, 0, 0, 0.1f);
-    func_01B015E8(-1, s->posD0, 3);
+    particle_mgr_start(g_mgr_7f50, s, 0, 0, 0, 0, 0.1f);
+    effect_target_get_pos(-1, s->posD0, 3);
     s->posD0[1] -= 0.5f;
-    s->fC4 = func_01B014C0(-1);
+    s->fC4 = effect_target_get_yaw(-1);
     s->fE0 = -5.0f;
     s->fE8 = -5.0f;
 }

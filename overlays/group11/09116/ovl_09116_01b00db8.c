@@ -11,9 +11,9 @@ extern u8 D_01B06D38[];
 extern Oef2Hdr D_01B0C730;
 
 extern ImpactParticle *func_01B013B8(void);
-extern void func_01B022B8(s32, s32, float *);
-extern ShapeAnimation **func_01B04BA8(void *, s32);
-extern void func_01B059E0(ShapePlayer *, ShapeAnimation *);
+extern void effect_target_get_bone_mtx_unscaled(s32, s32, float *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 static __inline__ float wrap_rad_9116(float a) {
     if (a > 3.1415927f) {
@@ -75,7 +75,7 @@ void func_01B00DB8(void) {
         sceVu0RotMatrixY(mat0, mat0, wrap_rad_9116(ry));
     }
 
-    func_01B022B8(-1, 16, mat1);
+    effect_target_get_bone_mtx_unscaled(-1, 16, mat1);
     sceVu0MulMatrix(mat1, mat1, mat0);
 
     off[0] = 0.0f;
@@ -111,7 +111,7 @@ void func_01B00DB8(void) {
         elem->motion.acceleration[2] = 0.0f;
         elem->motion.acceleration[3] = 1.0f;
         elem->motion.colorHold = (float)frame;
-        func_01B059E0(&elem->motion.animation, tex);
+        shape_player_init(&elem->motion.animation, tex);
         elem->motion.startColor.rgba[2] = 0x60;
         elem->motion.startColor.rgba[3] = (func_002EFD78() % 65) + 32;
         elem->motion.endColor.rgba[3] = 0;
@@ -125,7 +125,7 @@ void func_01B00DB8(void) {
         if (elem == 0) {
             return;
         }
-        tex = *func_01B04BA8(D_01B06D38, 1);
+        tex = *particle_mgr_get_shape_anim(D_01B06D38, 1);
         MMI_COPY_VEC_A3(elem->motion.position, pos);
         elem->motion.velocity[0] = 0.0f;
         elem->motion.velocity[1] = 0.0f;
@@ -138,7 +138,7 @@ void func_01B00DB8(void) {
         elem->motion.acceleration[2] = 0.0f;
         elem->motion.acceleration[3] = 1.0f;
         elem->motion.colorHold = (float)frame;
-        func_01B059E0(&elem->motion.animation, tex);
+        shape_player_init(&elem->motion.animation, tex);
         elem->motion.endColor.rgba[3] = 0;
         elem->colorDuration = 8;
         elem->scale = (op_random_p(1.0f) + 1.0f) * 0.5f;
@@ -151,7 +151,7 @@ void func_01B00DB8(void) {
     if (elem == 0) {
         return;
     }
-    tex = *func_01B04BA8(D_01B06D38, 2);
+    tex = *particle_mgr_get_shape_anim(D_01B06D38, 2);
     MMI_COPY_VEC_A3(elem->motion.position, pos);
     elem->motion.velocity[0] = 0.0f;
     elem->motion.velocity[1] = 0.0f;
@@ -164,7 +164,7 @@ void func_01B00DB8(void) {
     elem->motion.acceleration[2] = 0.0f;
     elem->motion.acceleration[3] = 1.0f;
     elem->motion.colorHold = (float)frame;
-    func_01B059E0(&elem->motion.animation, tex);
+    shape_player_init(&elem->motion.animation, tex);
     elem->motion.endColor.rgba[3] = 0;
     elem->colorDuration = 8;
     elem->scale = (op_random_p(0.5f) + 1.0f) * 0.01f;

@@ -10,7 +10,7 @@ extern u8 g_buf_cc40[];
 extern Tbl0AA8_3D50 g_tbl_0aa8;
 extern Scene9654 *g_ptr_db20;
 
-extern void func_01B07B38(s32 a0);
+extern void effect_chr_load_start(s32 a0);
 extern s32 func_01B05940(s32 a0);
 
 void ovl_09654_01b03d50(void)
@@ -21,7 +21,7 @@ void ovl_09654_01b03d50(void)
     u8 *base;
     Scene9654 *m;
 
-    func_01B07B38(0x3018);
+    effect_chr_load_start(0x3018);
 
     base = g_buf_cc40;
     m = (Scene9654 *)(base + 0x22FD00);

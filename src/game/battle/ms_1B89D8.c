@@ -511,7 +511,7 @@ void MsClearDamageSlots(BtlChr *p) {
 void MsSetRamChr(int unused, int id)
 {
     register int r_6_1 __asm__("$6");
-    register u32 r5 __asm__("$5"); /* DEBT(REG): hold the item array base in the player branch and the item section offset in the monster branch. */
+    register uptr r5 __asm__("$5"); /* DEBT(REG): hold the item array base in the player branch and the item section offset in the monster branch. */
     register u8 *r7 __asm__("$7"); /* DEBT(REG): hold the item pointer in the player branch and the equipment base in the monster branch. */
     BtlChr *c = MsGetChr(id);
     BattleChrParams *params = &c->params;
@@ -559,7 +559,7 @@ void MsSetRamChr(int unused, int id)
         {
             register s32 off __asm__("$2") = id * sizeof(BtlItemSlot); /* DEBT(REG): compute the item offset in v0 before loading the slot. */
             u16 c3000 = 0x3000;
-            r5 = (u32)g_BtlItemMem;
+            r5 = (uptr)g_BtlItemMem;
             params->statusFlags = 0;
             params->statusFlags2 = 0;
             params->forcedCommand = c3000;

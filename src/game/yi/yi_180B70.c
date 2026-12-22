@@ -3,12 +3,12 @@
 #define yiPacketConvToOMD _hdr_yiPacketConvToOMD
 #include "common.h"
 #include "ffx/model_work.h"
-#include "vu0.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
+#include "ffx/yi_vu0.h"
 #undef func_001812C0
 #undef yiPacketConvToOMD
 
@@ -619,32 +619,9 @@ u32 yiPacketConvToOMD(u8 *arg0, YiOmdHdr *dst, u32 idx)
 void yiVu0_TransformTriangles(float *p, int n)
 {
     if (n > 0) do {
-        __asm__ volatile("lqc2 $vf5, 0x0(%0)" : : "r"(p) : "memory");
-        __asm__ volatile("lqc2 $vf6, 0x10(%0)" : : "r"(p) : "memory");
-        __asm__ volatile("lqc2 $vf7, 0x20(%0)" : : "r"(p) : "memory");
-        __asm__ volatile("vaddx.w $vf5, $vf0, $vf0x");
-        __asm__ volatile("vaddx.w $vf6, $vf0, $vf0x");
-        __asm__ volatile("vaddx.w $vf7, $vf0, $vf0x");
-        __asm__ volatile("vmulax.xyzw ACC, $vf1, $vf5x");
-        __asm__ volatile("vmadday.xyzw ACC, $vf2, $vf5y");
-        __asm__ volatile("vmaddaz.xyzw ACC, $vf3, $vf5z");
-        __asm__ volatile("vmaddw.xyzw $vf5, $vf4, $vf5w");
-        __asm__ volatile("vmulax.xyzw ACC, $vf1, $vf6x");
-        __asm__ volatile("vmadday.xyzw ACC, $vf2, $vf6y");
-        __asm__ volatile("vmaddaz.xyzw ACC, $vf3, $vf6z");
-        __asm__ volatile("vmaddw.xyzw $vf6, $vf4, $vf6w");
-        __asm__ volatile("vmulax.xyzw ACC, $vf1, $vf7x");
-        __asm__ volatile("vmadday.xyzw ACC, $vf2, $vf7y");
-        __asm__ volatile("vmaddaz.xyzw ACC, $vf3, $vf7z");
-        __asm__ volatile("vmaddw.xyzw $vf7, $vf4, $vf7w");
-        __asm__ volatile("sqc2 $vf5, 0x0(%0)" : : "r"(p) : "memory");
-        __asm__ volatile("sqc2 $vf6, 0x10(%0)" : : "r"(p) : "memory");
-        __asm__ volatile("sqc2 $vf7, 0x20(%0)" : : "r"(p) : "memory");
+        yi_transform_triangle(p);
         p += 12;
         n--;
-        __asm__ volatile("nop\n"
-                         "nop\n"
-                         "nop");
     } while (n != 0);
 }
 
@@ -652,27 +629,12 @@ void yiVu0_TransformVertices(float *m, float *v, int cnt)
 {
     int n;
 
-    __asm__ volatile("lqc2     $vf26, 0x0(%0)\n"
-                     "lqc2     $vf27, 0x10(%0)\n"
-                     "lqc2     $vf28, 0x20(%0)\n"
-                     "lqc2     $vf29, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    yi_load_point_matrix(m);
     n = cnt * 3;
     if (n > 0) do {
-        __asm__ volatile("lqc2 $vf30, 0x0(%0)" : : "r"(v) : "memory");
-        __asm__ volatile("vaddx.w $vf30, $vf0, $vf0x");
-        __asm__ volatile("vmulax.xyzw ACC, $vf26, $vf30x");
-        __asm__ volatile("vmadday.xyzw ACC, $vf27, $vf30y");
-        __asm__ volatile("vmaddaz.xyzw ACC, $vf28, $vf30z");
-        __asm__ volatile("vmaddw.xyzw $vf30, $vf29, $vf30w");
-        __asm__ volatile("sqc2 $vf30, 0x0(%0)" : : "r"(v) : "memory");
+        yi_transform_point(v);
         v += 4;
         n--;
-        __asm__ volatile("nop\n"
-                         "nop\n"
-                         "nop");
     } while (n != 0);
 }
 
@@ -682,7 +644,7 @@ extern YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx");
  * as a relaxable frag; a backward branch to a label right in front of such a frag is then mistaken for an R5900
  * short loop and padded with four nops.  Announcing the symbol with its size (what gcc itself prints at the end of
  * the file) before the function avoids that; it emits no code or data. */
-__asm__(".extern g_YiSplitCtx, 0x4090");
+ASM_EXTERN_SIZE(g_YiSplitCtx, 0x4090);
 void *yiSplit_alloc(int) __asm__("yiMallocQuiet");
 void yiSplit_free(void *h) __asm__("yiFree");
 void yiSplit_sceVu0ApplyMatrix(void *, void *, void *) __asm__("sceVu0ApplyMatrix");

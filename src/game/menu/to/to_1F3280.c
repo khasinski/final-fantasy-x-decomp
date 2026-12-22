@@ -16,7 +16,7 @@ void TOBtlDrawWeaponAbilityWindow(int id, int x, int y)
     s16 w_val;
     s16 h_val;
     ExcelTextBase base;
-    SaveEquipment *w = MsGetSaveWeapon(id, &base.address);
+    SaveEquipment *w = MsGetSaveWeapon(id, &base.bytes);
     int maxW;
     int i;
 

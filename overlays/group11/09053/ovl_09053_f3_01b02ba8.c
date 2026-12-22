@@ -2,7 +2,7 @@
 
 /* F3 TU rank 138. */
 
-void func_01B02BA8(float *out)
+void effect_get_map_center(float *out)
 {
     MsGetMapCenter(out);
     out[3] = 1.0f;

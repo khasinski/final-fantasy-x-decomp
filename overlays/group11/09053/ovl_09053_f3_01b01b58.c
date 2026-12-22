@@ -2,17 +2,17 @@
 
 /* F3 TU rank 73. */
 
-float func_01B01B58(int idx)
+float effect_target_get_width(int idx)
 {
     int chr;
     void *h;
 
     if (D_01B005A0.mode == 0) {
-        chr = func_01B01598(idx);
+        chr = effect_target_get_chr_id(idx);
         if (chr < 32) {
             return MsGetChrWidth(chr);
         }
     }
-    h = func_01B01630(idx);
+    h = effect_target_get_handle(idx);
     return Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h);
 }

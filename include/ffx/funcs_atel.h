@@ -338,9 +338,9 @@ int Script_StopTurn(Actor *a, int n);
 int Atel_CopyTurnAngles(Actor *a, int v);
 ActorBind *AtelGetSlotBind(Actor *a, int slot);
 void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float f);
-void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, int v);
+void AtelPushStackInteger(Actor *a, ScriptCtx *ctx, sptr v);
 /* NAME guess: script operand fetchers */
-int AtelPopStackInteger(Actor *a, ScriptCtx *ctx);
+sptr AtelPopStackInteger(Actor *a, ScriptCtx *ctx);
 float AtelPopStackFloat(Actor *a, ScriptCtx *ctx);
 int Atel_SetLevelTarget(Actor *a, int v);
 int Atel_TurnToWorker(Actor *a, int v);

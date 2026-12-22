@@ -19,8 +19,8 @@ typedef struct {
 
 extern Ovl09494Work_09494_2320 *D_01B0A310;
 
-extern void func_01B04FD8(int, void *, void *);
-extern void func_01B06F40(void *, void *, void *);
+extern void effect_target_make_scale_rot_mtx(int, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 
 void func_01B02320(void)
 {
@@ -34,7 +34,7 @@ void func_01B02320(void)
     off.y = -50.0f;
     off.z = 0.0f;
     off.w = 1.0f;
-    func_01B06F40(&w->v1B90, &w->v1C40, &off);
-    func_01B04FD8(-1, w->f1B50, &w->v1B90);
+    vec3_add_rotated_offset(&w->v1B90, &w->v1C40, &off);
+    effect_target_make_scale_rot_mtx(-1, w->f1B50, &w->v1B90);
     w->w1F20 = 30;
 }

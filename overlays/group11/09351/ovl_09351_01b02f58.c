@@ -10,8 +10,8 @@ typedef struct Ovl09351Cfg {
 extern Ovl09351Cfg D_01B011F0;
 extern ParticleScene9351 *D_01B0E828;
 
-extern void func_01B079E8(s32, float *, float *);
-extern s32 func_01B07C98(P8Motion *);
+extern void effect_target_make_scale_rot_mtx(s32, float *, float *);
+extern s32 effect_motion_seq_update(P8Motion *);
 
 static __inline__ void wrap_ang_9351(float *p, float d) {
     float v = *p + d;
@@ -38,7 +38,7 @@ void func_01B02F58(P8Task *task) {
     v0[3] = 0.0f;
 
     for (i = 0; i < D_01B011F0.count; i++, elem++) {
-        if (func_01B07C98(&elem->motion) == 0) {
+        if (effect_motion_seq_update(&elem->motion) == 0) {
             allDone = 0;
         }
         if (elem->finished == 0) {
@@ -78,7 +78,7 @@ void func_01B02F58(P8Task *task) {
         sceVu0RotMatrixY(mat, mat, elem->angle);
         {
             sceVu0ApplyMatrix(v1, mat, v0);
-            func_01B079E8(i, elem->matrix, elem->rotation);
+            effect_target_make_scale_rot_mtx(i, elem->matrix, elem->rotation);
             sceVu0ScaleVectorXYZ(&elem->matrix[0], &elem->matrix[0], elem->scale[0]);
             sceVu0ScaleVectorXYZ(&elem->matrix[4], &elem->matrix[4], elem->scale[1]);
             sceVu0ScaleVectorXYZ(&elem->matrix[8], &elem->matrix[8], elem->scale[2]);

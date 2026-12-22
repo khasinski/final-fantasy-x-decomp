@@ -675,11 +675,11 @@ void yiGetBackColor(int *v)
         col[2] = s->b683AA;
         col[3] = s->b683AB;
         for (i = 0; i < 4; i++) {
-            __asm__(".set mips3");
+            ASM_SET_MIPS3();
             col[i] = col[i] * s->f68230[i] + s->f68240[i];
             if (col[i] < 0.0f) {
                 col[i] = 0.0f;
-                __asm__(".set mips4");
+                ASM_SET_MIPS4();
             }
             if (col[i] > 255.0f) {
                 col[i] = 255.0f;
@@ -777,11 +777,11 @@ void yiGetFogColor(int *v)
         col[2] = s->b68372;
         col[3] = s->b68373;
         for (i = 0; i < 4; i++) {
-            __asm__(".set mips3\n.macro bc1tl, lbl\n.purgem bc1tl\nnop\nbc1tl \\lbl\n.endm");
+            ASM_SET_MIPS3_NOP_BC1TL();
             col[i] = col[i] * s->f68230[i] + s->f68240[i];
             if (col[i] < 0.0f) {
                 col[i] = 0.0f;
-                __asm__(".set mips4");
+                ASM_SET_MIPS4();
             }
             if (col[i] > 255.0f) {
                 col[i] = 255.0f;

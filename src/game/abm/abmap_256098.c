@@ -299,18 +299,7 @@ void abmap_draw_shape(u8 *arg0, float x, float y, float z)
     MMI_ZERO_MAT4(m2);
     mats[2][3][2] = z;
     mats[2][3][3] = 1.0f;
-    __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0\n"
-                     "vadd.w   $vf4, $vf4, $vf0\n"
-                     "vmr32.xyzw $vf5, $vf4\n"
-                     "vmr32.xyzw $vf6, $vf5\n"
-                     "vmr32.xyzw $vf7, $vf6\n"
-                     "sqc2     $vf4, 0x30(%0)\n"
-                     "sqc2     $vf5, 0x20(%0)\n"
-                     "sqc2     $vf6, 0x10(%0)\n"
-                     "sqc2     $vf7, 0(%0)"
-                     :
-                     : "r"(mat)
-                     : "memory");
+    VU0_UNIT_MATRIX_VF4(mat);
     mats[1][3][0] = x + 1792.0f;
     mats[1][3][1] = y + 1840.0f;
     {
@@ -473,23 +462,23 @@ void abmap_draw_notice(u8 *fallback) {
         switch (kind) {
         case 0:
             TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, lpamng->notice.firstText);
+            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
             TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, lpamng->notice.secondText);
+            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
             TOMenuSetMacroCommandType(7, 2, 1);
             TOMenuSetMacroCommandValue(7, 2, lpamng->notice.amount);
             break;
         case 1:
             TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, lpamng->notice.firstText);
+            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
             TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, lpamng->notice.secondText);
+            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
             break;
         case 2:
             TOMenuSetMacroCommandType(7, 0, 0);
-            TOMenuSetMacroCommandValue(7, 0, lpamng->notice.firstText);
+            TOMenuSetMacroCommandValue(7, 0, (sptr)lpamng->notice.firstText);
             TOMenuSetMacroCommandType(7, 1, 0);
-            TOMenuSetMacroCommandValue(7, 1, lpamng->notice.secondText);
+            TOMenuSetMacroCommandValue(7, 1, (sptr)lpamng->notice.secondText);
             break;
         }
         text = lpamng->notice.text;

@@ -50,7 +50,11 @@
 /* R5900 integer instruction the compiler never emits (addi, trapping): d = 0 + imm */
 #define MIPS_ADDI0(d, imm) __asm__ volatile("addi %0, $0, " #imm : "=r"(d))
 /* addi v, v, imm (trapping add, never emitted by the compiler) */
+#if VU0_ASM
 #define MIPS_ADDI(v, imm) __asm__ volatile("addi %0, %0, " #imm : "+r"(v))
+#else
+#define MIPS_ADDI(v, imm) ((v) = (__typeof__(v))((uptr)(v) + (imm)))
+#endif
 /* addiu d, $0, imm (li) */
 #define MIPS_ADDIU0(d, imm) __asm__ volatile("addiu %0, $0, " #imm : "=r"(d))
 /* FPU -> GPR raw bit move (mfc1): lets the float constant be moved to a GPR before the first VU0 macro, as in the original code */
@@ -146,7 +150,11 @@
 #define VU0_LQC2_IN3(vf, n, a, b, c) \
     __asm__ volatile("lqc2 $vf" #vf ", 0(%" #n ")" : : "r"(a), "r"(b), "r"(c) : "memory")
 /* explicit `nop` written inside an original VU0 asm sequence (one instruction) */
+#if VU0_ASM
 #define MIPS_NOP() __asm__ volatile("nop")
+#else
+#define MIPS_NOP() ((void)0)
+#endif
 /* Integer load/store/shift instructions that the original wrote inside a VU0 asm sequence (one instruction each;
  * written as asm so that they keep their place between the VU0 instructions, e.g. out of branch delay slots) */
 #define MIPS_ASM_LW(d, off, p) __asm__ volatile("lw %0, " #off "(%1)" : "=r"(d) : "r"(p) : "memory")
@@ -191,7 +199,11 @@
     __asm__ volatile("lqc2 $vf" #vf ", " #off "(%" #n ")" : : "r"(a), "r"(b), "r"(c) : "memory")
 /* DEBT(REG): float -> int conversion as one explicit instruction, where the original uses another scratch FPU register
  * than the compiler would pick: MIPS_CVT_W_S(d, s) is `cvt.w.s d, s` (both FPU registers) */
+#if VU0_ASM
 #define MIPS_CVT_W_S(d, s) __asm__("cvt.w.s %0, %1" : "=f"(d) : "f"(s))
+#else
+#define MIPS_CVT_W_S(d, s) VU0M_SET_RAW(d, vu0m_ftoi(s)) /* d is a float that holds the bits of an integer */
+#endif
 /* More integer/FPU load-store instructions that the original wrote inside an asm sequence (one instruction each) */
 #define MIPS_ASM_LWU(d, off, p) __asm__ volatile("lwu %0, " #off "(%1)" : "=r"(d) : "r"(p) : "memory")
 #define MIPS_ASM_ORI(v, imm) __asm__ volatile("ori %0, %0, " #imm : "+r"(v))
@@ -1473,14 +1485,101 @@ static inline void vu0_morph_weight(float t)
 #endif
 }
 
+/* ==== Added with the conversion of src/game/op/opp, src/game/op/opu, src/game/abm and src/game/particle ==== */
+
+/* The two halves of a symbol address as separate instructions, where the original keeps the high part in a register of
+ * its own: MIPS_HI(hi, sym) then MIPS_LO(d, hi, sym) gives d = &sym. The _V forms stay in place between other statements. */
+#if VU0_ASM
+#define MIPS_HI(hi, sym) __asm__("lui %0, %%hi(" #sym ")" : "=r"(hi))
+#define MIPS_LO(d, hi, sym) __asm__("addiu %0, %1, %%lo(" #sym ")" : "=r"(d) : "r"(hi))
+#define MIPS_HI_V(hi, sym) __asm__ volatile("lui %0, %%hi(" #sym ")" : "=r"(hi))
+#define MIPS_LO_V(d, sym) __asm__ volatile("addiu %0, %0, %%lo(" #sym ")" : "+r"(d))
+#else
+#define MIPS_HI(hi, sym) ((hi) = 0)
+#define MIPS_LO(d, hi, sym) ((d) = (__typeof__(d))(uptr)&(sym))
+#define MIPS_HI_V(hi, sym) ((hi) = 0)
+#define MIPS_LO_V(d, sym) ((d) = (__typeof__(d))(uptr)&(sym))
+#endif
+
+/* d = the 32-bit variable var as a load of its own: the compiler does not reuse a copy that it still has in a register */
+#if VU0_ASM
+#define MIPS_LOAD_WORD(d, var) __asm__("lw %0, %1" : "=r"(d) : "m"(var))
+#else
+#define MIPS_LOAD_WORD(d, var) ((d) = (__typeof__(d))(uptr)(var))
+#endif
+
+/* q = the four bytes of the word v as four words (a GS colour), q being a 128-bit variable */
+#if VU0_ASM
+#define MMI_EXPAND_U8X4(q, v) __asm__ volatile("pextlb %0, $0, %1\n\tpextlh %0, $0, %0" : "=r"(q) : "r"(v))
+#else
+#define MMI_EXPAND_U8X4(q, v) ((q) = vu0m_expand_u8x4(v))
+#endif
+
+/* m = the 4x4 unit matrix ($vf4-$vf7) */
+#if VU0_ASM
+#define VU0_UNIT_MATRIX_VF4(m) \
+    __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0\n\tvadd.w $vf4, $vf4, $vf0\n\tvmr32.xyzw $vf5, $vf4\n\t" \
+                     "vmr32.xyzw $vf6, $vf5\n\tvmr32.xyzw $vf7, $vf6\n\tsqc2 $vf4, 0x30(%0)\n\tsqc2 $vf5, 0x20(%0)\n\t" \
+                     "sqc2 $vf6, 0x10(%0)\n\tsqc2 $vf7, 0(%0)" \
+                     : : "r"(m) : "memory")
+#else
+static inline void VU0_UNIT_MATRIX_VF4(void *m)
+{
+    Vu0Vec row[4];
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        row[i] = vu0m_vec(i == 0, i == 1, i == 2, i == 3);
+    }
+    __builtin_memcpy(m, row, sizeof(row));
+}
+#endif
+
+/* C version of the wrapper MIPS_ADDIU0 */
+#if !VU0_ASM
+#undef MIPS_ADDIU0
+#define MIPS_ADDIU0(d, imm) ((d) = (imm))
+#endif
+
+/* EE layout of a structure whose fields a helper names by their offset. The C versions use the fields. */
+#if VU0_ASM
+#define VU0_CHECK_OFFSET(type, member, offset) extern char vu0_offset_check[offsetof(type, member) == (offset) ? 1 : -1]
+#else
+#define VU0_CHECK_OFFSET(type, member, offset) extern char vu0_offset_check[1]
+#endif
+
+/* ---- Added with the rc, yi, sa and platform files ---- */
+
+/* VU0 data memory, 256 quadwords */
+#if VU0_ASM
+#define VU0_DATA_MEM 0x11004000
+#else
+#define VU0_DATA_MEM vu0_data_mem
+#endif
+
+/* DEBT(FAKE): VU0_LOAD_MATRIX_ROWS without the "memory" clobber: the compiler keeps loaded values across it (yirender_174FF8.c) */
+#if VU0_ASM
+#define VU0_LOAD_MATRIX_ROWS_NM(m) \
+    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m))
+#else
+#define VU0_LOAD_MATRIX_ROWS_NM(m) VU0_LOAD_MATRIX_ROWS(m)
+#endif
+
+/* d = s and d = imm as 64-bit instructions of their own, where the compiler would use another one or drop the copy */
+#if VU0_ASM
+#define MIPS_DMOVE(d, s) __asm__ volatile("daddu %0, $0, %1" : "=r"(d) : "r"(s))
+#define MIPS_DADDIU0(d, imm) __asm__ volatile("daddiu %0, $0, " #imm : "=r"(d))
+#else
+#define MIPS_DMOVE(d, s) ((d) = (s))
+#define MIPS_DADDIU0(d, imm) ((d) = (imm))
+#endif
+
 /* ==== Added with the conversion of src/game/op ==== */
 
 /* C versions of single integer instructions: they have a plain C meaning and only stand in asm to keep their place */
 #if !VU0_ASM
-#undef MIPS_NOP
 #undef MIPS_ADDI0
 #undef MIPS_ASM_ORI
-#define MIPS_NOP() ((void)0)
 #define MIPS_ADDI0(d, imm) ((d) = (imm))
 #define MIPS_ASM_ORI(v, imm) ((v) |= (imm))
 /* The register number names a slot of vu0_regs */
@@ -1493,13 +1592,12 @@ static inline void vu0_morph_weight(float t)
 #endif
 
 /* MIPS_LD_CONST with one instruction per statement. The compiler counts statements when it decides what to move out of a
- * loop, so the two are not interchangeable there. A plain block: a do-while would align the label after the loop. */
+ * loop, so the two are not interchangeable there. Two bare statements, so do not use it as the body of an if; a block or a do-while
+ * around them does not match in every file. */
 #if VU0_ASM
 #define MIPS_LD_CONST_SPLIT(d, sym) \
-    { \
-        __asm__ volatile(".set noat\n\tlui $1, %%hi(" #sym ")\n\t.set at" : : : "$1"); \
-        __asm__ volatile(".set noat\n\tld %0, %%lo(" #sym ")($1)\n\t.set at" : "=r"(d)); \
-    }
+    __asm__ volatile(".set noat\nlui $1, %hi(" #sym ")\n.set at"); \
+    __asm__ volatile(".set noat\nld %0, %%lo(" #sym ")($1)\n.set at" : "=r"(d))
 #else
 #define MIPS_LD_CONST_SPLIT(d, sym) MIPS_LD_CONST(d, sym)
 #endif
@@ -1569,14 +1667,11 @@ static inline void vu0_morph_weight(float t)
 #define MMI_ZERO_256(p) vu0m_zero(p, 256)
 #endif
 
-/* q = the four bytes of the word v as four words (a GS colour), q being a 128-bit variable.
- * MMI_EXPAND_U8X4_SQ stores them at p + off and leaves v undefined. */
+/* The words of MMI_EXPAND_U8X4 stored at p + off; leaves v undefined */
 #if VU0_ASM
-#define MMI_EXPAND_U8X4(q, v) __asm__ volatile("pextlb %0, $0, %1\n\tpextlh %0, $0, %0" : "=r"(q) : "r"(v))
 #define MMI_EXPAND_U8X4_SQ(p, off, v) \
     __asm__ volatile("pextlb %0, $0, %0\n\tpextlh %0, $0, %0\n\tsq %0, " #off "(%1)" : "+r"(v) : "r"(p) : "memory")
 #else
-#define MMI_EXPAND_U8X4(q, v) ((q) = vu0m_expand_u8x4(v))
 #define MMI_EXPAND_U8X4_SQ(p, off, v) \
     do { u_long128 _q = vu0m_expand_u8x4(v); __builtin_memcpy((u8 *)(p) + (off), &_q, 16); } while (0)
 #endif

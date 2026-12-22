@@ -15,14 +15,14 @@ extern u8 D_01B71000[];
 extern void MsEffectTerminate(int);
 extern void func_01B00D88(void);
 extern void func_01B00ED8(void);
-extern int func_01B044D0(P8Motion *);
-extern void func_01B04860(int);
-extern P8Task *func_01B04FF0(P8TaskFn);
-extern void func_01B05070(P8Task *);
-extern void func_01B051B8(P8Task *);
-extern void func_01B05278(P8PppMgr *, void *, void *, int);
-extern int func_01B05430(P8PppMgr *, void *);
-extern void func_01B066D8(void);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_free(P8Task *);
+extern void effect_task_enqueue(P8Task *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern int particle_mgr_update(P8PppMgr *, void *);
+extern void shape_draw_work_reset(void);
 extern void func_01B088E0(EffectScript *, EffectScriptWord *);
 extern int func_01B08900(EffectScript *);
 extern void func_01B08A00(void *, int);
@@ -42,17 +42,17 @@ int func_01B00B58(void)
     D_01B0909C = base + 0x140000;
     D_01B09098 = (TargetScene *)(base + 0x190000);
     ctx->cfg = P8ParticleConfig(D_01B0EA20, 0);
-    func_01B05278(ctx, D_01B00040, base, 0x40000);
+    particle_mgr_init(ctx, D_01B00040, base, 0x40000);
     func_01B00D88();
     func_01B088E0(&D_01B09018, D_01B00558);
-    func_01B04860(1);
-    t = func_01B04FF0(func_01B00C68);
+    effect_set_map_color_mod(1);
+    t = effect_task_alloc(func_01B00C68);
     t->group = 1;
-    func_01B051B8(t);
+    effect_task_enqueue(t);
     func_01B08A00(base + 0x180000, 0x200);
-    t = func_01B04FF0(func_01B00D08);
+    t = effect_task_alloc(func_01B00D08);
     t->group = 2;
-    func_01B051B8(t);
+    effect_task_enqueue(t);
     return 0;
 }
 
@@ -62,21 +62,21 @@ void func_01B00C68(P8Task *a0)
     int r0;
     int r1;
 
-    func_01B066D8();
+    shape_draw_work_reset();
     D_01B00884 = D_01B0909C;
     r0 = func_01B08900(&D_01B09018);
-    r1 = func_01B044D0(&D_01B09078);
+    r1 = effect_motion_seq_update(&D_01B09078);
     if (r0 != 0 && r1 != 0) {
         w->done = 1;
         func_01B00ED8();
-        func_01B05070(a0);
+        effect_task_free(a0);
     }
 }
 
 void func_01B00D08(P8Task *task)
 {
     TargetScene *w = D_01B09098;
-    int r = func_01B05430(&D_01B08FD0, D_01B09014);
+    int r = particle_mgr_update(&D_01B08FD0, D_01B09014);
 
     if (r == 1 && func_01B08B38() == 0 && w->done == 1) {
         MsEffectTerminate(D_01B08FC8);

@@ -10,7 +10,7 @@ typedef struct {
 
 extern OvlState_09209_01b045d0 *D_01B0BD58;
 
-extern void func_01B07368(void *);
+extern void effect_task_free(void *);
 extern void *func_01B093B0(int);
 
 void func_01B045D0(void)
@@ -18,7 +18,7 @@ void func_01B045D0(void)
     OvlState_09209_01b045d0 *s = D_01B0BD58;
 
     if (s->task6270 != 0) {
-        func_01B07368(s->task6270);
+        effect_task_free(s->task6270);
         s->task6270 = 0;
     }
 }

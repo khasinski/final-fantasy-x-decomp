@@ -10,7 +10,7 @@ extern P8SeqCmd g_ovl_dat_0590[];
 extern int g_ovl_dat_05a8[];
 extern P8MotCmd g_ovl_dat_05b8[];
 extern P8Targets g_ovl_dat_0608;
-extern void g_ovl_dat_4050(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern P8Motion g_ovl_4808;
 extern P8Fade g_ovl_4830[];
 extern P8PppMgr g_ovl_mgr;
@@ -19,18 +19,18 @@ extern void *g_ovl_ptr_5bf0;
 extern void *g_ovl_ptr_5bf4;
 
 extern void fn_ovl_0d20(P8Task *);
-extern int fn_ovl_0f20(int);
-extern float fn_ovl_1048(int);
-extern void fn_ovl_1170(int, void *, int);
-extern int fn_ovl_15e8(int);
-extern int fn_ovl_2560(s8 *);
-extern void fn_ovl_2b58(int, P8Motion *, const P8MotCmd *);
-extern void fn_ovl_2fa0(int);
-extern void fn_ovl_3218(P8SoundSequence *, void *, P8SeqCmd *);
-extern P8Task *fn_ovl_3730(P8TaskFn);
-extern void fn_ovl_38f8(P8Task *);
-extern void fn_ovl_39b8(P8PppMgr *, void *, void *, int);
-extern P8PObj *fn_ovl_3a90(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern int effect_target_get_chr_id(int);
+extern float effect_target_get_yaw(int);
+extern void effect_target_get_pos(int, void *, int);
+extern int effect_target_get_model_id(int);
+extern int effect_targets_pick_weighted_hits(s8 *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern void effect_set_map_color_mod(int);
+extern void effect_sound_seq_init(P8SoundSequence *, void *, P8SeqCmd *);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_45c0(P8Fade *, float, float, int, int);
 
 int ovl_09488_0a00(void)
@@ -48,17 +48,17 @@ int ovl_09488_0a00(void)
     g_ovl_ptr_5bf4 = p + 0x40000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_39b8(mgr, g_ovl_dat_0040, g_ovl_ptr_5bf0, 0x40000);
-    fn_ovl_2560(ids);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5bf0, 0x40000);
+    effect_targets_pick_weighted_hits(ids);
     ctx = g_ovl_48f0;
-    ang = fn_ovl_1048(-1);
+    ang = effect_target_get_yaw(-1);
 
     delay = 0;
     for (i = 0; i < g_ovl_dat_0608.total; i++, ctx++, delay += 35) {
         int id = ids[i];
         int mode = 7;
         float scale = (op_random_p(0.2f) + 1.0f) * 0.4f;
-        int kind = fn_ovl_15e8(id);
+        int kind = effect_target_get_model_id(id);
         int *tp = g_ovl_dat_05a8;
         P8HitSound *hit;
 
@@ -70,18 +70,18 @@ int ovl_09488_0a00(void)
             tp++;
         }
 
-        fn_ovl_3a90(mgr, ctx, 0, delay, 30, g_ovl_dat_4050, scale);
-        fn_ovl_1170(id, ctx->trans.f, mode);
+        particle_mgr_start(mgr, ctx, 0, delay, 30, particle_apply_damage, scale);
+        effect_target_get_pos(id, ctx->trans.f, mode);
         ctx->rot.v.y = ang;
         ctx->trans.f[1] -= 0.5f;
-        ctx->param.chr = fn_ovl_0f20(id);
+        ctx->param.chr = effect_target_get_chr_id(id);
         hit = (P8HitSound *)(p + 0x140000) + i;
-        fn_ovl_3218(&hit->sound, g_ovl_res, g_ovl_dat_0590);
+        effect_sound_seq_init(&hit->sound, g_ovl_res, g_ovl_dat_0590);
         ctx->attachment = &hit->sound;
     }
 
     g_ovl_dat_05b8[0].arg = delay - 35;
-    fn_ovl_2b58(-1, &g_ovl_4808, (delay - 35 > 0) ? &g_ovl_dat_05b8[0] : &g_ovl_dat_05b8[1]);
+    effect_motion_seq_init(-1, &g_ovl_4808, (delay - 35 > 0) ? &g_ovl_dat_05b8[0] : &g_ovl_dat_05b8[1]);
 
     fade = g_ovl_4830;
     fn_ovl_45c0(fade, 1.0f, 0.33f, 8, 0);
@@ -89,7 +89,7 @@ int ovl_09488_0a00(void)
     fn_ovl_45c0(fade + 1, 0.33f, 1.0f, 16, delay + 30);
     fade[1].start[0] = 0.45f;
 
-    fn_ovl_2fa0(1);
-    fn_ovl_38f8(fn_ovl_3730(fn_ovl_0d20));
+    effect_set_map_color_mod(1);
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0d20));
     return 0;
 }

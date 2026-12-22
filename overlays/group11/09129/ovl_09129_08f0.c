@@ -15,18 +15,18 @@ extern u8 g_tbl_480[];
 extern P8Fade g_fade_4ea0[];
 extern void fn_ovl_0aa0(P8Task *);
 extern void fn_ovl_0b28(struct ScriptWork *, int);
-extern void fn_ovl_3e20(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-extern void fn_ovl_37a8(P8PppMgr *, void *, void *, int);
-extern void fn_ovl_3880(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void fn_ovl_0f60(int, void *, int);
-extern float fn_ovl_0e38(int);
-extern void fn_ovl_3008(void *, void *, void *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void effect_target_get_pos(int, void *, int);
+extern float effect_target_get_yaw(int);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void fn_ovl_4380(float, float);
 extern void fn_ovl_4c50(P8Fade *, int, int, float, float);
-extern void fn_ovl_2d90(int);
-extern P8Task *fn_ovl_3520(P8TaskFn);
-extern void fn_ovl_36e8(P8Task *);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 int ovl_09129_08f0(void)
 {
@@ -43,15 +43,15 @@ int ovl_09129_08f0(void)
     }
     s1 = &g_work_4f28;
     s1->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    fn_ovl_37a8(s1, g_hdr_40, g_ptr_50a0, 0x40000);
+    particle_mgr_init(s1, g_hdr_40, g_ptr_50a0, 0x40000);
 
     s0 = &g_obj_4f70;
-    fn_ovl_3880(s1, s0, 0, 0, 0x14, fn_ovl_3e20, 0.2f);
-    fn_ovl_0f60(0, &s0->trans, 5);
-    s0->rot.v.y = fn_ovl_0e38(-1);
+    particle_mgr_start(s1, s0, 0, 0, 0x14, effect_apply_damage_all, 0.2f);
+    effect_target_get_pos(0, &s0->trans, 5);
+    s0->rot.v.y = effect_target_get_yaw(-1);
 
     s2 = s2 + 0x140000;
-    fn_ovl_3008(s2, &g_res_data, g_tbl_480);
+    effect_sound_seq_init(s2, &g_res_data, g_tbl_480);
     {
         ScriptSlotCallback *tbl = g_tbl_428;
         s0->attachment = s2;
@@ -61,7 +61,7 @@ int ovl_09129_08f0(void)
     }
     fn_ovl_4c50(g_fade_4ea0, 8, 0, 1.0f, 0.5f);
     fn_ovl_4c50(&g_fade_4ea0[1], 0x10, 0x28, 0.5f, 1.0f);
-    fn_ovl_2d90(1);
-    fn_ovl_36e8(fn_ovl_3520(fn_ovl_0aa0));
+    effect_set_map_color_mod(1);
+    effect_task_enqueue(effect_task_alloc(fn_ovl_0aa0));
     return 0;
 }

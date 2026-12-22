@@ -8,24 +8,24 @@ void yiGetColorOffsetInt(void *);
 void yiSetColorScale(void *);
 void yiSetColorOffset(void *);
 
-void func_01B01A08(MotionSequence *t, int speed)
+void effect_motion_seq_set_speed_battle(MotionSequence *t, int speed)
 {
-    Ch_SetMotionSpeed(func_01B01BF0(t->chr), speed);
+    Ch_SetMotionSpeed(effect_chr_get_handle(t->chr), speed);
 }
 
-void func_01B01A38(MotionSequence *t, int mode)
+void effect_motion_seq_end_battle(MotionSequence *t, int mode)
 {
     MsEffectEndMotion(t->chr, mode);
     t->finished = 1;
 }
 
-void func_01B01A68(void)
+void effect_save_screen_color_no_bg(void)
 {
     yiGetColorScale(D_01B02DC0);
     yiGetColorOffsetInt(D_01B02DD0);
 }
 
-void func_01B01A90(void)
+void effect_restore_screen_color_no_bg(void)
 {
     yiSetColorScale(D_01B02DC0);
     yiSetColorOffset(D_01B02DD0);

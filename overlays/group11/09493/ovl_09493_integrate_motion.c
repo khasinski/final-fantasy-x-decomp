@@ -22,11 +22,11 @@ typedef struct {
 extern u8 *D_01B08E28;
 extern Cnt2258 D_01B00880;
 
-extern void func_01B03968(s32, s32);
-extern s32 func_01B024A8(s32);
-extern void func_01B03A58(s32, s32);
+extern void effect_target_set_org_mtx(s32, s32);
+extern s32 effect_target_get_chr_id(s32);
+extern void effect_apply_damage(s32, s32);
 
-extern void func_01B02828(int, float *);
+extern void effect_target_set_pos(int, float *);
 
 typedef struct {
     float position[4];
@@ -92,9 +92,9 @@ void func_01B01C90(void) {
                 }
             }
             if (m->remaining == 0) {
-                func_01B03968(i, 0);
-                func_01B02828(i, it->motion.translated);
-                func_01B03A58(func_01B024A8(i), 0);
+                effect_target_set_org_mtx(i, 0);
+                effect_target_set_pos(i, it->motion.translated);
+                effect_apply_damage(effect_target_get_chr_id(i), 0);
             }
         }
     }

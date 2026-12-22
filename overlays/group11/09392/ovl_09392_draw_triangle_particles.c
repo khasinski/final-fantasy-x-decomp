@@ -52,7 +52,7 @@ static inline void add_angle(float *dst, float d) {
     }
     *dst = a;
 }
-extern void func_01B04988(Matrix, Matrix);
+extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 static inline void add_xyz(float *d, float *a, float *b) {
     __asm__ volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1, 0(%0)"
                      : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -151,7 +151,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     info = 0;
     ch = sceDmaGetChan(2);
     cnt = 0;
-    func_01B04988(screen, view);
+    effect_copy_screen_camera_mtx(screen, view);
     sceVu0UnitMatrix(identity);
     VU0_SET_I_255();
     __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0");

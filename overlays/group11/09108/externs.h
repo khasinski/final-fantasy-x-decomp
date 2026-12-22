@@ -8,6 +8,6 @@ extern int D_01B05484;
 extern int D_01B05488;
 extern int D_01B0548C;
 extern int func_01B015F0(void);
-extern void func_01B02D30(int, int);
+extern void effect_target_set_draw_en_effect(int, int);
 
 #endif /* OVL_09108_EXTERNS_H */

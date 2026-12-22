@@ -13,21 +13,21 @@ extern u8 D_01BFC030[];
 void func_01B06F08(P8PObj *);
 void func_01B066A0(void *a0);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
-void *func_01B070D8(u32 a0);
-void func_01B08688(void *a0, s32 a1);
-void func_01B095D8(void *a0, s32 a1, s32 a2);
-void func_01B09338(void *a0, s32 a1, void *a2, s32 a3);
-void func_01B07970(void *a0);
-void func_01B0ABF8(void *a0, void *a1, void *a2);
-void func_01B0AAF0(void *a0, void *a1, void *a2);
-float func_01B0AC98(void *a0, void *a1);
+void *effect_target_get_chr_id(u32 a0);
+void effect_apply_damage(void *a0, s32 a1);
+void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
+void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
+void effect_targets_get_center_pos(void *a0);
+void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
+void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
+float vec3_distance(void *a0, void *a1);
 void func_01B066E8(void);
 void *func_01B06578(void);
 float op_random(float f);
 
 void func_01B05938(void)
 {
-    func_01B0A0B8(&D_01B0DBE0, &D_01B0DCA8->items[15]);
+    particle_mgr_free(&D_01B0DBE0, &D_01B0DCA8->items[15]);
 }
 
 void func_01B05950(void)
@@ -37,7 +37,7 @@ void func_01B05950(void)
     P8PObj *w = &base->items[5];
 
     dbe0 = &D_01B0DBE0;
-    func_01B09C48(dbe0, w, 5, 0, 0, 0, 0.4f);
+    particle_mgr_start(dbe0, w, 5, 0, 0, 0, 0.4f);
     copy_vec(base->items[5].trans.f, base->origin);
     {
         float fneg5 = -5.0f;
@@ -48,7 +48,7 @@ void func_01B05950(void)
         w->offset.v.z = fneg5;
         w->rot.v.y = y;
         w = &base->items[32];
-        func_01B09C48(dbe0, w, 32, 0, 0, 0, f008);
+        particle_mgr_start(dbe0, w, 32, 0, 0, 0, f008);
     }
     w->rot.v.y = base->heading;
     w->on_tick = func_01B06F08;
@@ -59,7 +59,7 @@ void func_01B05A30(void)
     Scene9688 *base = D_01B0DCA8;
     P8PObj *w = &base->items[16];
 
-    func_01B09C48(&D_01B0DBE0, w, 16, 0, 0, 0, 0.2f);
+    particle_mgr_start(&D_01B0DBE0, w, 16, 0, 0, 0, 0.2f);
     copy_vec(base->items[16].trans.f, base->origin);
     w->rot.v.y = base->heading;
     w->offset.v.z = -18.0f;
@@ -71,7 +71,7 @@ void func_01B05AD0(void)
     Scene9688 *base = D_01B0DCA8;
     P8PObj *w = &base->items[2];
 
-    func_01B09C48(&D_01B0DBE0, w, 2, 0, 0, 0, 0.1f);
+    particle_mgr_start(&D_01B0DBE0, w, 2, 0, 0, 0, 0.1f);
     func_01B066A0(base->items[2].trans.f);
     w->rot.v.x = 0.031415928f;
     w->rot.v.y = base->heading;
@@ -113,22 +113,22 @@ void func_01B05B60(P8Task *task)
         P8PObj *w;
         if (sub->target == 0) {
             for (i = 0; i < base->cur_slot->count; i++) {
-                func_01B08688(func_01B070D8(base->cur_slot->targets[i]), 0);
+                effect_apply_damage(effect_target_get_chr_id(base->cur_slot->targets[i]), 0);
             }
-            func_01B095D8(D_01B17B30, 1, 2);
-            func_01B09338(D_01BFC030, 18, sub->end, 256);
+            effect_vibrate_stream_play(D_01B17B30, 1, 2);
+            effect_se_3d_play(D_01BFC030, 18, sub->end, 256);
         }
         w = &sub->impact;
-        func_01B09C48(&D_01B0DBE0, w, 4, 0, 0, 0, 0.4f);
+        particle_mgr_start(&D_01B0DBE0, w, 4, 0, 0, 0, 0.4f);
         MMI_COPY_VEC_A3(&w->trans.q, sub->end);
         w->rot.v.y = base->heading;
         w->trans.v.y -= 0.5f;
-        func_01B0A0B8(&D_01B0DBE0, &sub->object);
+        particle_mgr_free(&D_01B0DBE0, &sub->object);
         {
             FinalGroup *ab = group;
             ab->completed += 1;
         }
-        func_01B09968(task);
+        effect_task_free(task);
     }
 }
 
@@ -149,7 +149,7 @@ void func_01B05DC0(void)
     v2[2] = 0.0f;
     v2[3] = 0.0f;
     v3[3] = 1.0f;
-    func_01B07970(v1);
+    effect_targets_get_center_pos(v1);
 
     for (i = 0; i < 3; i++, sub++) {
         MMI_COPY_VEC_A3(sub->start, v0);
@@ -171,9 +171,9 @@ void func_01B05DC0(void)
             v3[2] = op_random(15.0f);
             break;
         }
-        func_01B0ABF8(v2, sub->end, v3);
-        func_01B0AAF0(sub->rotation, sub->start, sub->end);
-        sub->remaining = (s32)(func_01B0AC98(sub->start, sub->end) / 10.0f);
+        vec3_add_rotated_offset(v2, sub->end, v3);
+        vec3_dir_to_pitch_yaw(sub->rotation, sub->start, sub->end);
+        sub->remaining = (s32)(vec3_distance(sub->start, sub->end) / 10.0f);
         if (sub->remaining < 0) {
             sub->remaining = 1;
         }
@@ -181,22 +181,22 @@ void func_01B05DC0(void)
             sub->remaining += 2;
         }
         sub->duration = sub->remaining;
-        func_01B09C48(&D_01B0DBE0, &sub->object, 3, 0, 0, 0, 0.08f);
+        particle_mgr_start(&D_01B0DBE0, &sub->object, 3, 0, 0, 0, 0.08f);
         {
             void *dst = &sub->object.rot.q;
             MMI_COPY_VEC_A3(dst, sub->rotation);
         }
         sub->target = i;
         {
-            P8Task *t = func_01B098E8(func_01B05B60);
+            P8Task *t = effect_task_alloc(func_01B05B60);
             t->arg.work = sub;
-            func_01B09AB0(t);
+            effect_task_enqueue(t);
         }
     }
 
     group->completed = 0;
     group->count = 3;
-    func_01B0A0B8(&D_01B0DBE0, &base->items[32]);
+    particle_mgr_free(&D_01B0DBE0, &base->items[32]);
     func_01B066E8();
     Ch_SetTransparent(func_01B06578(), 0.0f, 1);
 }

@@ -3,7 +3,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void func_01B06120(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 void func_01B03F18(SeededTrail *tr, EffectVec *basis, float *curPos) {
     EffectVec mat0[4];
@@ -25,7 +25,7 @@ void func_01B03F18(SeededTrail *tr, EffectVec *basis, float *curPos) {
     float segLen;
     float acc;
 
-    func_01B06120(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     draw = &D_01B00F20;
     draw->matrix = mat0;
     draw->secondMatrix = mat3;

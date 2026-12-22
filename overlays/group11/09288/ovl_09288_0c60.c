@@ -20,10 +20,10 @@ extern u8 D_01C13CC0[];
 extern u8 D_01C93CC0[];
 extern u8 D_01D13CC0[];
 
-extern void func_01B03AB8(void *, void *, void *, s32);
-extern void func_01B03B90(void *, void *, s32, s32, s32, void *, float);
-extern P8Task *func_01B03830(P8TaskFn);
-extern void func_01B039F8(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
 
 s32 func_01B00C60(void)
 {
@@ -36,9 +36,9 @@ s32 func_01B00C60(void)
     D_01B04978[1] = D_01D13CC0;
 
     mgr->w2C = op_oef2_a_get((struct Oef2Hdr *)D_01B09CA0, 8, 0);
-    func_01B03AB8(mgr, D_01B00040, D_01B04970[0], 0x80000);
+    particle_mgr_init(mgr, D_01B00040, D_01B04970[0], 0x80000);
     sub = D_01B04710;
-    func_01B03B90(mgr, sub, 0, 0, 0, 0, 0.01f);
+    particle_mgr_start(mgr, sub, 0, 0, 0, 0, 0.01f);
     sub->trans.f[0] = -90.0f;
     sub->trans.f[1] = -159.3f;
     sub->trans.f[2] = 566.0f;
@@ -46,13 +46,13 @@ s32 func_01B00C60(void)
     mgr++;
     mgr->w2C = op_oef2_a_get((struct Oef2Hdr *)D_01B09CA0, 8, 1);
     sub++;
-    func_01B03AB8(mgr, D_01B00428, D_01B04970[1], 0x80000);
-    func_01B03B90(mgr, sub, 0, 0x8C, 0, 0, 0.09f);
+    particle_mgr_init(mgr, D_01B00428, D_01B04970[1], 0x80000);
+    particle_mgr_start(mgr, sub, 0, 0x8C, 0, 0, 0.09f);
     sub->trans.f[2] = 566.0f;
     sub->trans.f[0] = -90.0f;
     sub->trans.f[1] = -159.3f;
     sub->rot.v.y = -1.5707963705062866f;
 
-    func_01B039F8(func_01B03830(func_01B00E18));
+    effect_task_enqueue(effect_task_alloc(func_01B00E18));
     return 0;
 }

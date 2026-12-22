@@ -7,7 +7,7 @@ void func_01B04960(void) {
     float *dst;
     float *src;
 
-    func_01B09F18(&D_01B0DEB0, sub, 0x10, 0, 0, 0, 0.1f);
+    particle_mgr_start(&D_01B0DEB0, sub, 0x10, 0, 0, 0, 0.1f);
     dst = sub->trans.f;
     src = work->origin.f;
     MMI_COPY_VEC_A3(dst, src);

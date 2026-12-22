@@ -3,8 +3,8 @@
 #include "vector_ops.h"
 extern MeshEffect09206 *D_01B0C888;
 
-extern void func_01B06D50(s32, void *, void *);
-extern void func_01B08CB8(void *, void *, void *);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B0BA88(P8Fade *, s32, s32, float, float);
 
 static inline void wrap_angle(float *p, float d) {
@@ -36,10 +36,10 @@ void func_01B05008(void)
     v1[1] = 0.0f;
     v1[2] = 15.0f;
     v1[3] = 1.0f;
-    func_01B08CB8(v0, s1, v1);
-    func_01B06D50(0, s2->transforms[0].r, s0);
+    vec3_add_rotated_offset(v0, s1, v1);
+    effect_target_make_scale_rot_mtx(0, s2->transforms[0].r, s0);
     copy_vec(s2->poses[3].rotation.f, s0);
     copy_vec(s2->poses[3].position.f, s1);
-    func_01B06D50(2, s2->transforms[3].r, s2->poses[3].rotation.f);
+    effect_target_make_scale_rot_mtx(2, s2->transforms[3].r, s2->poses[3].rotation.f);
     func_01B0BA88(&s2->fades[1], 30, 0x55, 0.5f, 1.0f);
 }

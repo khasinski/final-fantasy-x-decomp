@@ -36,7 +36,7 @@ extern int g_HddInstallError;
 extern void (*g_SaMenuTask)(void);
 void menu_task_set(void (*callback)(void));
 
-extern int g_SaMenuFtcBuf;
+extern sptr g_SaMenuFtcBuf;
 
 extern int g_SaMenuCurRecordFlag;
 
@@ -583,16 +583,16 @@ extern s32 g_CdSavedReadSize;
 extern void *g_CdSavedReadBuffer;
 
 /* DEBT(TYPE): reset globals; pointer views follow the existing m2c context. */
-extern s32 g_HelpPictureBuf;
+extern sptr g_HelpPictureBuf;
 extern s32 g_SaMenuListCount;
 extern s32 g_SaMenuCurList;
-extern s32 g_SaMenuTexBuf;
-extern s32 g_MsgExpandBuf;
+extern sptr g_SaMenuTexBuf;
+extern sptr g_MsgExpandBuf;
 extern void *g_SaMenuShapeRects;
 extern s32 g_HelpMemUsed;
 extern void *g_SaMenuLists;
-extern s32 g_SaMenuData; /* address of the loaded map record block (used as an integer base) */
-extern s32 g_SaMenuValueSlots;
+extern sptr g_SaMenuData; /* address of the loaded map record block (used as an integer base) */
+extern sptr g_SaMenuValueSlots;
 extern void *g_SaMenuTexts;
 extern void *g_SaMenuValuePairs;
 extern s16 g_SaMenuPad;

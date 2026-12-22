@@ -77,7 +77,7 @@ void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a)
 
 extern u8 g_TOFontGlyphTable[][4];
 
-int TOFontGlyphSprite(u8 *s, R4CharInfo *out)
+u8 *TOFontGlyphSprite(u8 *s, R4CharInfo *out)
 {
     int c;
     int w;
@@ -101,7 +101,7 @@ int TOFontGlyphSprite(u8 *s, R4CharInfo *out)
     out->hC = v + 8;
     out->h16 = g_TOFontGlyphTable[c][2];
     out->h4 = (u64)(g_TOFontGlyphTable[c][2] & 8) >> 3;
-    return (int)s;
+    return s;
 }
 
 void TONumberFontString(const char *s, u8 *d)

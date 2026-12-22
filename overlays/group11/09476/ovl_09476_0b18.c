@@ -14,10 +14,10 @@ extern u8 D_01B0EB10[];
 extern u8 D_01BB2580[];
 
 extern void func_01B00D08(void);
-extern void func_01B03CA0(int);
-extern P8Task *func_01B04430(P8TaskFn);
-extern void func_01B045F8(P8Task *);
-extern void func_01B046B8(void *, void *, void *, int);
+extern void effect_set_map_color_mod(int);
+extern P8Task *effect_task_alloc(P8TaskFn);
+extern void effect_task_enqueue(P8Task *);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B08280(EffectScript *, EffectScriptWord *);
 extern void func_01B086B8(void *, int);
 
@@ -31,16 +31,16 @@ int ovl_09476_0b18(void)
     D_01B087E4 = p + 0xE0000;
     D_01B08868 = p + 0x29F400;
     mgr->cfg = P8ParticleConfig(D_01B0EB10, 0);
-    func_01B046B8(mgr, D_01B00040, p, 0xE0000);
+    particle_mgr_init(mgr, D_01B00040, p, 0xE0000);
     func_01B00D08();
     func_01B086B8(p + 0x280000, 0x190);
     func_01B08280(&D_01B087E8, D_01B00580);
-    func_01B03CA0(1);
-    t = func_01B04430(D_01B00C18);
+    effect_set_map_color_mod(1);
+    t = effect_task_alloc(D_01B00C18);
     t->group = 1;
-    func_01B045F8(t);
-    t = func_01B04430(D_01B00CA0);
+    effect_task_enqueue(t);
+    t = effect_task_alloc(D_01B00CA0);
     t->group = 2;
-    func_01B045F8(t);
+    effect_task_enqueue(t);
     return 0;
 }

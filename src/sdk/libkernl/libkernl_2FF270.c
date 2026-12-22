@@ -181,11 +181,8 @@ int sceSifLoadStartModuleBuffer(int a, int b, int c, int *d)
     return _sceSifLoadModuleBuffer(a, b, c, d);
 }
 
-int _sceSifLoadModule(int path_i, int arglen, int args_i, int *res, int rpc)
+int _sceSifLoadModule(const char *path, int arglen, const char *args, int *res, int rpc)
 {
-    const char *path = (const char *)path_i;
-    const char *args = (const char *)args_i;
-
     if (_lf_bind() < 0) {
         return -0x10000;
     }
@@ -216,14 +213,14 @@ int _sceSifLoadModule(int path_i, int arglen, int args_i, int *res, int rpc)
     }
 }
 
-int sceSifLoadModule(int a, int b, int c)
+int sceSifLoadModule(const char *a, int b, const char *c)
 {
     int out;
 
     return _sceSifLoadModule(a, b, c, &out, 0);
 }
 
-int sceSifLoadStartModule(int a, int b, int c, int *d)
+int sceSifLoadStartModule(const char *a, int b, const char *c, int *d)
 {
     return _sceSifLoadModule(a, b, c, d, 0);
 }

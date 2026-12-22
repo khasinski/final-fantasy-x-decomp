@@ -5,7 +5,7 @@ extern EffectScript D_01B09328;
 
 int func_01B08B48(EffectScript *);
 int Sg_GetPause(void);
-int func_01B04DC8(P8Motion *a0);
+int effect_motion_seq_update(P8Motion *a0);
 void func_01B01A80(void);
 
 void func_01B01850(P8Task *a0)
@@ -14,11 +14,11 @@ void func_01B01850(P8Task *a0)
     int s0 = func_01B08B48(&D_01B09328);
 
     if (Sg_GetPause() == 0) {
-        int r = func_01B04DC8(&D_01B09388);
+        int r = effect_motion_seq_update(&D_01B09388);
         if (s0 != 0 && r != 0) {
             s1->ready = 1;
             func_01B01A80();
-            func_01B05968(a0);
+            effect_task_free(a0);
         }
     }
 }

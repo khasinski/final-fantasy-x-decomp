@@ -652,7 +652,7 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         MsGetChrPos(id, pos);
         break;
     case 15:
-        Ch_OptposGet(MsGetChrHandle(c->f14), 0xE, (int)pos);
+        Ch_OptposGet(MsGetChrHandle(c->f14), 0xE, pos);
         break;
     case 8:
         MsGetChrPos(c->actionSourceId, pos);

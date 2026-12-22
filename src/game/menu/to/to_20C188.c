@@ -104,7 +104,7 @@ void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int
 
     tag[0].ul128 = 0;
     tag[0].ui32[0] = 0x30000006;
-    tag[0].ui32[1] = (u32)g_TOGsCopyPacket;
+    tag[0].ui32[1] = (u32)(uptr)g_TOGsCopyPacket;
     switch (psm) {
     case 0:
         size = w * (h << 2);
@@ -132,7 +132,7 @@ void TOTransImageHL(const void *addr, int dbp, int psm, int x, int y, int w, int
         bw = 1;
     }
     tag[1].ul128 = 0;
-    tag[1].ui32[1] = (u32)addr;
+    tag[1].ui32[1] = (u32)(uptr)addr;
     g_TOGsCopyPacket[0] = 0x1000000000000004;
     g_TOGsCopyPacket[1] = 0xE;
     g_TOGsCopyPacket[2] = ((u64)dbp << 32) | ((u64)bw << 48) | ((u64)psm << 56);
@@ -174,7 +174,7 @@ void TOCopyGsLocalImage(int sbp, int spsm, int ssax, int ssay, int unused4, int 
     }
     dmatag.ul128 = 0;
     dmatag.ui32[0] = 5;
-    dmatag.ui32[1] = (u32)g_TOGsCopyPacket;
+    dmatag.ui32[1] = (u32)(uptr)g_TOGsCopyPacket;
     g_TOGsCopyPacket[0] = 0x1000000000008004UL;
     g_TOGsCopyPacket[1] = 0xE;
     g_TOGsCopyPacket[2] = (u64)sbp | ((u64)bw << 16) | ((u64)spsm << 24) | ((u64)dbp << 32) | ((u64)bw << 48) | ((u64)dpsm << 56);

@@ -10,8 +10,8 @@ extern u8 g_buf_06c0[];
 extern Tbl0EE8_5A38 g_tbl_0ee8;
 extern Scene9478 *g_ptr_102f0;
 
-extern s32 func_01B091E8(s32 a0);
-extern void func_01B0A308(s32 a0);
+extern s32 effect_target_get_model_id(s32 a0);
+extern void effect_chr_load_start(s32 a0);
 extern s32 func_01B08110(s32 a0);
 
 void ovl_09478_01b05a38(void)
@@ -23,10 +23,10 @@ void ovl_09478_01b05a38(void)
     u8 *base;
     Scene9478 *m;
 
-    if (func_01B091E8(-1) == 0x3008) {
+    if (effect_target_get_model_id(-1) == 0x3008) {
         id = 0x3018;
     }
-    func_01B0A308(id);
+    effect_chr_load_start(id);
 
     base = g_buf_06c0;
     m = (Scene9478 *)(base + 0x22FD00);

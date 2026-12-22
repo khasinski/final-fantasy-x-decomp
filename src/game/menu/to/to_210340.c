@@ -132,7 +132,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o);
 void _TOBtlAddCursorQueue(int a, s16 x, s16 y) __asm__("TOBtlAddCursorQueue");
 void _TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1) __asm__("TODrawBoxXYWHC2");
 void _TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int top) __asm__("TOMkpScrollBar");
-void _TODrawPlainTextStyle(int a, int b, int c, u8 d) __asm__("TODrawPlainTextStyle");
+void _TODrawPlainTextStyle(u8 *a, int b, int c, u8 d) __asm__("TODrawPlainTextStyle");
 void _TOMkpBaseMesFontPlain(void *a, int b, int c) __asm__("TOMkpBaseMesFontPlain");
 void _TOMkpValueFontLClutRightType(int a, int b, int c, int d, int e) __asm__("TOMkpValueFontLClutRightType");
 void _TOMkpMenuIcon(int x, int y, int icon) __asm__("TOMkpMenuIcon");
@@ -371,7 +371,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *o)
         _TOGetMessageWH(-1, text2, &w, &h, 0, 0);
         x = o->area[0] + (o->colWidth - w) / 2 + (i % o->cols) * (o->colWidth + 16);
         y = o->area[1] + ((i - o->top) / o->cols) * 20;
-        _TODrawPlainTextStyle((int)text2, x, y, color);
+        _TODrawPlainTextStyle(text2, x, y, color);
         if (i == o->cursor) {
             curX = x;
         }
@@ -888,7 +888,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o)
                 x += digits * 12;
                 break;
             case 7:
-                w = MsGetSaveWeapon(o->items[i], &text.address);
+                w = MsGetSaveWeapon(o->items[i], &text.bytes);
                 _TOMkpMenuIcon(x, y, w->owner * 2 + w->kind + 1);
                 if (w->owner == w->equippedBy) {
                     _TOMkpMenuIcon(x, y, 0x31);

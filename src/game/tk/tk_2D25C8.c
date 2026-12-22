@@ -234,7 +234,7 @@ void Pad_ResetSlots(W10Pad *p) {
 /* button masks scanned by Pad_RepeatButtons */
 extern u16 g_PadRepeatMasks[4];
 
-s32 Pad_RepeatButtons(W10Pad *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 Pad_RepeatButtons(W10Pad *arg0, W10PadEnt *entry, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_5;
     s32 temp_3_2;
     s32 var_10;
@@ -251,7 +251,7 @@ s32 Pad_RepeatButtons(W10Pad *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     var_11 = g_PadRepeatMasks;
     base = (u8 *)arg0->repCnt;
     end = &var_11[4];
-    var_8 = (u16 *)((arg4 * 8) + (s32)base);
+    var_8 = (u16 *)((arg4 * 8) + (sptr)base);
     arg2 &= 0xFFFF;
     arg3 &= 0xFFFF;
     var_12 = 0;
@@ -286,7 +286,7 @@ s32 Pad_RepeatButtons(W10Pad *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         *var_8 = var_9;
         var_11++;
         var_8++;
-    } while ((s32) var_11 < (s32) end);
+    } while ((sptr)var_11 < (sptr)end);
     return var_12;
 }
 
@@ -414,8 +414,8 @@ void Pad_UpdateFrame(s32 port, s32 slot, W10PadInfo *info)
             for (i = 0; i < 16; i++) {
                 cur->axes[i] = p->axes[i];
             }
-            cur->wA = Pad_RepeatButtons(p, (s32)cur, b0, p_w2, 0);
-            cur->w1C = Pad_RepeatButtons(p, (s32)cur, b1, p_w1E, 1);
+            cur->wA = Pad_RepeatButtons(p, cur, b0, p_w2, 0);
+            cur->w1C = Pad_RepeatButtons(p, cur, b1, p_w1E, 1);
         }
         break;
     case 2:

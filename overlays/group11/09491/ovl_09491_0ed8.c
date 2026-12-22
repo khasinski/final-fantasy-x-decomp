@@ -36,16 +36,16 @@ typedef struct {
 extern Work9491_09491 *g_work;
 extern u8 g_698[];
 extern u8 g_6b0[];
-extern u8 g_4508[];
+extern u8 effect_apply_damage_all[];
 
-extern float ovl_get_dist(int);
-extern void ovl_cam_set(void *, void *, void *);
-extern void *ovl_get_se(int);
+extern float effect_target_get_width(int);
+extern void vec3_add_rotated_offset(void *, void *, void *);
+extern void *effect_target_get_handle(int);
 extern void ovl_fade(void *, int, int, float, float);
-extern float ovl_bezier(float, float, float, float, float, float);
-extern void ovl_set_pos(int, void *);
-extern void ovl_spawn(void *, void *, int, int, int, void *, float);
-extern void ovl_init_7b0(void *, void *, void *);
+extern float curve_blend_5pt(float, float, float, float, float, float);
+extern void effect_target_set_pos(int, void *);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void effect_sound_seq_init(void *, void *, void *);
 extern void ovl_6f68(void *, int);
 
 void ovl_09491_0ed8(void)
@@ -54,14 +54,14 @@ void ovl_09491_0ed8(void)
     float v1[4];
     Work9491_09491 *w = g_work;
 
-    ovl_get_pos(0, &w->pos600, 0);
+    effect_target_get_pos(0, &w->pos600, 0);
     v0[0] = 0.0f;
-    v0[1] = ovl_get_scale(-1);
+    v0[1] = effect_target_get_yaw(-1);
     v0[2] = 0.0f;
     v1[0] = 0.0f;
     v1[1] = 0.0f;
-    v1[2] = ovl_get_dist(0) + 3.0f;
-    ovl_cam_set(v0, &w->pos600, v1);
+    v1[2] = effect_target_get_width(0) + 3.0f;
+    vec3_add_rotated_offset(v0, &w->pos600, v1);
 
     {
         /* DEBT(REG): Use a0 for the first position copy. */
@@ -73,7 +73,7 @@ void ovl_09491_0ed8(void)
     }
     w->f7f8 = 30;
     w->f7f4 = 30;
-    w->f7fc = op_et_weapon_afterimage(ovl_get_se(-1), 0, 0, 0, 0, 0, 0);
+    w->f7fc = op_et_weapon_afterimage(effect_target_get_handle(-1), 0, 0, 0, 0, 0, 0);
     ovl_fade(w->sub6d0, 20, 0, 1.0f, 0.5f);
 }
 
@@ -94,9 +94,9 @@ void ovl_09491_0fd0(void)
     p620 = (float *)&w->pos620;
     for (i = 0; i < 3; i++) {
         float d = p620[i] - p610[i];
-        pos[i] = p610[i] + ovl_bezier(d, d * 0.9f, d * 0.2f, d * 0.05f, 0.0f, t);
+        pos[i] = p610[i] + curve_blend_5pt(d, d * 0.9f, d * 0.2f, d * 0.05f, 0.0f, t);
     }
-    ovl_set_pos(-1, pos);
+    effect_target_set_pos(-1, pos);
 }
 
 void ovl_09491_10e8(void)
@@ -115,10 +115,10 @@ void ovl_09491_10e8(void)
         tbl = g_6b0;
     }
     obj = &w->objs[idx];
-    ovl_spawn(g_mgr, obj, idx, 0, 2, g_4508, 0.15f);
-    ovl_get_pos(0, obj->posd0, 4);
+    particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
+    effect_target_get_pos(0, obj->posd0, 4);
     obj->fc4 = w->f7f0;
-    ovl_init_7b0(w->sub7b0, g_res_data, tbl);
+    effect_sound_seq_init(w->sub7b0, g_res_data, tbl);
     obj->f110 = w->sub7b0;
 
     p = &w->sub630;

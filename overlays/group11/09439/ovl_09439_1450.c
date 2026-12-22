@@ -11,7 +11,7 @@ extern int D_01B081A8;
 extern int D_01B081B0;
 
 void func_01B00FF8(void *arg0, void *arg1);
-int func_01B01ED0(int a0);
+int effect_target_get_chr_id(int a0);
 void MsEffectLimitStart(int a0, int a1);
 int MsEffectLimitSync(int a0);
 void Sg_SetPause(signed char a0);
@@ -27,7 +27,7 @@ void func_01B01450(void)
 
 void func_01B014A0(EffectScript *a0)
 {
-    int ch = func_01B01ED0(-1);
+    int ch = effect_target_get_chr_id(-1);
 
     switch (D_01B081B0) {
     case 0:
@@ -56,5 +56,5 @@ void func_01B01588(void)
     Sg_SetPause(0);
     op_func_after_ot3d_free(D_01B081A8);
     D_01B081A8 = -1;
-    D_01B081B4 = MsGetDamageLimit(D_01B080D0, func_01B01ED0(0));
+    D_01B081B4 = MsGetDamageLimit(D_01B080D0, effect_target_get_chr_id(0));
 }

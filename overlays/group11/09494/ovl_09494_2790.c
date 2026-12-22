@@ -64,13 +64,13 @@ extern int D_01B0A328;
 
 extern void Ch_SetDirF(void *, float);
 
-extern void *func_01B03630(int);
-extern void func_01B03918(int, void *);
-extern void func_01B03CE8(int, int, void *);
-extern void func_01B04A58(int, void *);
-extern void func_01B04EB8(void *, void *);
-extern int func_01B06108(void *, void *, int, int, int, int, float);
-extern void func_01B06578(void *, void *);
+extern void *effect_target_get_handle(int);
+extern void effect_target_set_pos(int, void *);
+extern void effect_target_get_opt_pos(int, int, void *);
+extern void effect_target_set_org_mtx(int, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
+extern int particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_free(void *, void *);
 extern float func_01B08320(void);
 
 void func_01B028B8(SubObj_09494_2790 *o);
@@ -78,7 +78,7 @@ void func_01B02A88(SubObj_09494_2790 *o);
 
 void func_01B02790(void)
 {
-    func_01B04A58(1, 0);
+    effect_target_set_org_mtx(1, 0);
 }
 
 void func_01B027A0(void)
@@ -88,14 +88,14 @@ void func_01B027A0(void)
     float b;
     void *h;
 
-    func_01B03918(2, &w->v1C10);
+    effect_target_set_pos(2, &w->v1C10);
     a = w->f1F10 + 2.3561945f;
     if (a > 3.1415927f) {
         a -= 6.2831855f;
     } else if (a < -3.1415927f) {
         a += 6.2831855f;
     }
-    h = func_01B03630(2);
+    h = effect_target_get_handle(2);
     b = 4.712389f - a;
     if (b > 3.1415927f) {
         b -= 6.2831855f;
@@ -112,7 +112,7 @@ void func_01B028B8(SubObj_09494_2790 *o)
     Vec4 off;
     float s;
 
-    func_01B04EB8(m0, m1);
+    effect_copy_screen_camera_mtx(m0, m1);
     sceVu0InversMatrix(o->m80, m1);
     off.x = 0.0f;
     off.y = 0.0f;
@@ -145,13 +145,13 @@ void func_01B029B0(void)
     void *h;
 
     copy_vec(&w->v1BA0, &w->v1C10);
-    h = func_01B03630(1);
+    h = effect_target_get_handle(1);
     if (w->w1F1C != -1) {
         Ch_BindToElem(h, 0, 0);
     }
     s = &w->s850;
-    Ch_BindToElem(h, func_01B03630(-1), 0x12);
-    func_01B06108(D_01B0A228, s, 7, 0, 0, 0, 0.00100000005f);
+    Ch_BindToElem(h, effect_target_get_handle(-1), 0x12);
+    particle_mgr_start(D_01B0A228, s, 7, 0, 0, 0, 0.00100000005f);
     s->p104 = (void *)func_01B028B8;
     s->b126 = 2;
     s->w120 = 6;
@@ -164,7 +164,7 @@ int func_01B02A78(void)
 
 void func_01B02A88(SubObj_09494_2790 *o)
 {
-    func_01B03CE8(1, 6, &o->vD0);
+    effect_target_get_opt_pos(1, 6, &o->vD0);
     o->p104 = 0;
 }
 
@@ -173,7 +173,7 @@ void func_01B02AC0(void)
     Ovl09494Work_09494_2790 *w = D_01B0A310;
     SubObj_09494_2790 *s = &w->s5F0;
 
-    func_01B06108(D_01B0A228, s, 5, 12, 0, 0, 0.00700000022f);
+    particle_mgr_start(D_01B0A228, s, 5, 12, 0, 0, 0.00700000022f);
     s->fC0 = 0.785398185f;
     s->p104 = (void *)func_01B02A88;
     s->fC4 = w->f1F10;
@@ -181,10 +181,10 @@ void func_01B02AC0(void)
 
 void func_01B02B40(void)
 {
-    Ch_BindToElem(func_01B03630(1), 0, 0);
+    Ch_BindToElem(effect_target_get_handle(1), 0, 0);
 }
 
 void func_01B02B68(void)
 {
-    func_01B06578(D_01B0A228, &D_01B0A310->s850);
+    particle_mgr_free(D_01B0A228, &D_01B0A310->s850);
 }

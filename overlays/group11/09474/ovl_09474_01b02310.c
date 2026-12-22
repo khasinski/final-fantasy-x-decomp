@@ -49,8 +49,8 @@ extern struct Oef2Hdr D_01B0FA30;
 
 extern void func_01B016B0(float, int);
 extern void func_01B022D8(void *);
-extern void func_01B060D0(void *, void *, int, int, int, int, float);
-extern void func_01B07498(ShapePlayer *, ShapeAnimation *);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B09D10(void);
 
 void func_01B02310(Ovl09474Obj *a0) {
@@ -68,7 +68,7 @@ void func_01B02310(Ovl09474Obj *a0) {
         return;
     }
     t = op_oef2_a_get(&D_01B0FA30, 9, 0);
-    func_01B07498(&p->animation, t);
+    shape_player_init(&p->animation, t);
     copy_vec(p->pos, a0->pos);
     p->velocity[0] = op_random(0.03f);
     p->velocity[1] = op_random(0.04f) + 0.1f;
@@ -97,18 +97,18 @@ void func_01B02478(void) {
     Ovl09474Obj *obj;
 
     obj = &s->obj[4];
-    func_01B060D0(&D_01B0A2F8, obj, 4, 0, 0, 0, 0.012f);
+    particle_mgr_start(&D_01B0A2F8, obj, 4, 0, 0, 0, 0.012f);
     copy_vec(obj->pos, s->vecCD0);
     obj->rotC0[1] = s->fEC8;
     obj->pos[1] -= 0.7f;
 
     obj = &s->obj[3];
-    func_01B060D0(&D_01B0A2F8, obj, 3, 58, 0, 0, 0.045f);
+    particle_mgr_start(&D_01B0A2F8, obj, 3, 58, 0, 0, 0.045f);
     obj->f104 = func_01B02310;
     obj->rotC0[1] = s->fEC8;
 
     obj = &s->obj[2];
-    func_01B060D0(&D_01B0A2F8, obj, 2, 58, 0, 0, 0.045f);
+    particle_mgr_start(&D_01B0A2F8, obj, 2, 58, 0, 0, 0.045f);
     obj->f104 = func_01B02448;
     obj->rotC0[1] = s->fEC8;
 }

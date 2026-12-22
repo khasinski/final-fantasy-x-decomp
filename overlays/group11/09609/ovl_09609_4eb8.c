@@ -7,17 +7,17 @@
 extern s32 D_01B00DF0[];
 extern float D_01B00E08[];
 extern const P8MotCmd D_01B00FF8[];
-extern void D_01B0A4D8(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern P8Motion D_01B0DF58;
 extern u8 D_01B17DF0[];
 extern u8 D_01C03DD0[];
 
 extern s32 MsGetSaveChrWeaponModel(s32);
 extern void func_01B06FA8(void *, void *, s32);
-extern void func_01B07AF8(s32, s32, void *);
-extern void func_01B08FE0(int, P8Motion *, const P8MotCmd *);
-extern float func_01B0AB78(float, float, float, float);
-extern void func_01B0ADC0(void *, void *, void *);
+extern void effect_target_get_opt_pos(s32, s32, void *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern float bezier_eval_quad(float, float, float, float);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void func_01B0D740(void *, s32);
 
 void func_01B04EB8(void) {
@@ -27,7 +27,7 @@ void func_01B04EB8(void) {
     P8Vec *src;
     u8 *hi;
 
-    func_01B09F18(&D_01B0DEB0, w, 0xD, 0, 0, 0, 0.5f);
+    particle_mgr_start(&D_01B0DEB0, w, 0xD, 0, 0, 0, 0.5f);
     dst = &w->trans;
     src = &s->origin;
     MMI_COPY_VEC_A3(dst, src);
@@ -41,22 +41,22 @@ void func_01B04F38(BounceFlight *arg0, float *arg1) {
     s32 idx;
     s32 se;
 
-    idx = MsGetSaveChrWeaponModel(func_01B073A8(-1)) - 0x4029;
+    idx = MsGetSaveChrWeaponModel(effect_target_get_chr_id(-1)) - 0x4029;
     w = &arg0->impact;
-    func_01B09F18(&D_01B0DEB0, w, D_01B00DF0[idx], 0, 0, D_01B0A4D8, D_01B00E08[idx]);
+    particle_mgr_start(&D_01B0DEB0, w, D_01B00DF0[idx], 0, 0, particle_apply_damage, D_01B00E08[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
     *w->rot.f = arg1[0];
     *(w->rot.f + 1) = arg1[1];
-    w->param.chr = func_01B073A8(arg0->target);
+    w->param.chr = effect_target_get_chr_id(arg0->target);
 
     if (D_01B0DF78->bounce.mode == 0) {
         se = 0xD;
-        func_01B098A8(D_01B17DF0, 1, 0);
+        effect_vibrate_stream_play(D_01B17DF0, 1, 0);
     } else {
         se = 0xB;
-        func_01B098A8(D_01B17DF0, 1, 1);
+        effect_vibrate_stream_play(D_01B17DF0, 1, 1);
     }
-    func_01B09608(D_01C03DD0, se, &w->trans, 0x100);
+    effect_se_3d_play(D_01C03DD0, se, &w->trans, 0x100);
 }
 
 void func_01B05058(P8Task *arg0) {
@@ -164,7 +164,7 @@ void func_01B05058(P8Task *arg0) {
 
     if (obj->remaining <= 0) {
         sub->completed++;
-        func_01B09C38(arg0);
+        effect_task_free(arg0);
     }
 }
 
@@ -181,7 +181,7 @@ void func_01B053A0(P8Task *arg0) {
     if (obj->remaining > 0) {
         obj->remaining--;
         if (obj->remaining == 8) {
-            func_01B08FE0(-1, &D_01B0DF58, D_01B00FF8);
+            effect_motion_seq_init(-1, &D_01B0DF58, D_01B00FF8);
             sub->delay = 0x1F;
         }
         if (obj->remaining == 0) {
@@ -199,12 +199,12 @@ void func_01B053A0(P8Task *arg0) {
         }
     }
 
-    pos.y = func_01B0AB78(obj->position.y, obj->position.y - 15.0f, obj->motion.destination.y, t);
+    pos.y = bezier_eval_quad(obj->position.y, obj->position.y - 15.0f, obj->motion.destination.y, t);
     pos.w = 1.0f;
 
     if (obj->remaining <= 0) {
         sub->delay--;
-        func_01B07AF8(-1, 5, &pos);
+        effect_target_get_opt_pos(-1, 5, &pos);
     }
 
     if (obj->remaining > 0) {
@@ -213,7 +213,7 @@ void func_01B053A0(P8Task *arg0) {
 
     if (obj->remaining <= 0 && sub->delay <= 0) {
         sub->completed++;
-        func_01B09C38(arg0);
+        effect_task_free(arg0);
     }
 }
 
@@ -272,7 +272,7 @@ void func_01B05530(P8Task *arg0) {
             sub2->drawArgs[1] = 0;
             func_01B0D740(sub2, 0x14);
             obj->remaining = obj->duration = obj->duration + 8;
-            func_01B07AF8(-1, 0xB, v260);
+            effect_target_get_opt_pos(-1, 0xB, v260);
             arg0->top->fn = func_01B053A0;
         } else {
             float len;
@@ -293,15 +293,15 @@ void func_01B05530(P8Task *arg0) {
             }
             pos.z = -(t * 10.0f);
             pos.w = 1.0f;
-            func_01B0AEC8(v280, &obj->velocity, &pos);
-            func_01B0ADC0(&rot, &zero, &pos);
+            vec3_add_rotated_offset(v280, &obj->velocity, &pos);
+            vec3_dir_to_pitch_yaw(&rot, &zero, &pos);
 
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = -0.7f;
             pos.w = 1.0f;
             MMI_COPY_VEC_A3(&obj->direction, &zero);
-            func_01B0AEC8(&rot, &obj->direction, &pos);
+            vec3_add_rotated_offset(&rot, &obj->direction, &pos);
 
             MMI_COPY_VEC_A3(v270, &obj->velocity);
 

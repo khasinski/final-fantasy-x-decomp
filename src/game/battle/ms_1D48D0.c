@@ -137,7 +137,7 @@ int MsActionRequest(int id_in, int a1, int a2, int a3, int a4, BattleCommand *a5
     return ret;
 }
 
-int MsActionTarget(int mask, int v, int unused2, int unused3, int w, int mode) {
+int MsActionTarget(int mask, int v, BattleCommand *command, int unused3, int w, int mode) {
     int n = 0;
     int i;
     for (i = 0; i < 0x1F; i++) {

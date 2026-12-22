@@ -8,6 +8,6 @@
     g_part_cur = 0;
     g_part_max = count;
     g_part_unk = 0;
-    task = fn_ovl_3850(fn_ovl_5718);
-    fn_ovl_3a18(task);
+    task = effect_task_alloc(fn_ovl_5718);
+    effect_task_enqueue(task);
     return task;

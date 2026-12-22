@@ -32,23 +32,23 @@ extern u8 g_680[];
 extern int g_7584;
 
 extern int ovl_seq_step(EffectScript *);
-extern int ovl_check_7570(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern void ovl_0ed0(void);
-extern void ovl_kill_task(void *);
-extern int ovl_mgr_step(void *, void *);
-extern int ovl_get_chr(int);
+extern void effect_task_free(void *);
+extern int particle_mgr_update(void *, void *);
+extern int effect_target_get_chr_id(int);
 extern void ovl_init_750(void *, void *, void *, int);
 
 void ovl_09491_0d38(void *task)
 {
     Work9491_09491_0d38 *w = g_work;
     int a = ovl_seq_step(&g_seq);
-    int b = ovl_check_7570(&g_7570);
+    int b = effect_motion_seq_update(&g_7570);
 
     if (a != 0 && b != 0) {
         w->done = 1;
         ovl_0ed0();
-        ovl_kill_task(task);
+        effect_task_free(task);
     }
 }
 
@@ -56,7 +56,7 @@ void ovl_09491_0dc0(void)
 {
     Work9491_09491_0d38 *w = g_work;
 
-    if (ovl_mgr_step(g_mgr, g_ptr1) == 1 && w->done == 1) {
+    if (particle_mgr_update(g_mgr, g_ptr1) == 1 && w->done == 1) {
         MsEffectTerminate(g_eff_handle);
     }
 }
@@ -66,9 +66,9 @@ void ovl_09491_0e28(void)
     Work9491_09491_0d38 *w = g_work;
     Sub750 *sub = &w->sub750;
 
-    ovl_get_pos(-1, w->pos5f0, 0);
-    w->f7f0 = ovl_get_scale(-1);
-    w->f800 = MsGetDamageLimit(g_eff_handle, ovl_get_chr(0));
+    effect_target_get_pos(-1, w->pos5f0, 0);
+    w->f7f0 = effect_target_get_yaw(-1);
+    w->f800 = MsGetDamageLimit(g_eff_handle, effect_target_get_chr_id(0));
     ovl_init_750(sub, g_res_data, g_680, 1);
     sub->f54 = -1;
     w->f7fc = -1;

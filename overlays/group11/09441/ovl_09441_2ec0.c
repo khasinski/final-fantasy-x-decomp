@@ -2,7 +2,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-extern s32 func_01B030D8(s32);
+extern s32 effect_target_get_chr_id(s32);
 extern s32 MsEffectChrMotionSync(unsigned char);
 
 void func_01B02EC0(EffectScript *command) {
@@ -13,7 +13,7 @@ void func_01B02EC0(EffectScript *command) {
     s32 i;
 
     list = MsGetBattleList(9, &n);
-    self = func_01B030D8(-1);
+    self = effect_target_get_chr_id(-1);
     for (i = 0; i < n; i++) {
         u8 c = list[i];
         if (c != self && MsEffectChrMotionSync(c) != 0) {

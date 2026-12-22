@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_fx_ext.h"
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 #undef rcbgFPm173Start
 
 void rcbgSetWorldMatrix(void *dst) {
@@ -38,34 +38,13 @@ int rcbgClipVertex(char *m, char *v, int n) {
     register int f __asm__("$2");
     int c;
 
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)"
-                     :
-                     : "r"(m)
-                     : "memory");
+    vu0_clip_begin(m);
     f = 0x3F;
 loop:
-    __asm__ volatile("lqc2     $vf8, 0(%2)\n"
-                     "addi     %0, %0, 0x10\n"
-                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
-                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
-                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-                     "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
-                     "vclipw.xyz $vf9, $vf9w\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "vnop\n"
-                     "cfc2.ni  %1, $vi18"
-                     : "+r"(v), "=r"(c)
-                     : "r"(v)
-                     : "memory");
+    RC_CLIP_NEXT(v, c);
     f &= c;
     if (f != 0) {
-        __asm__ volatile("addi %0, %0, -1" : "+r"(n));
+        MIPS_ADDI(n, -1);
         if (n > 0) {
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -80,14 +59,7 @@ void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub)
     Vec4 *p = &e->rotation;
     int ki;
 
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%3)"
-                     : "=&r"(ki)
-                     : "f"(k), "r"(p), "r"(v)
-                     : "memory");
+    RC_VEC3_SCALE_F(v, p, k, ki);
     sceVu0UnitMatrix(sub);
     rcMat4fSetScaleVec3f(sub, &e->scale);
     op_rt_m_yxz(sub, sub, v, &e->position);
@@ -99,18 +71,9 @@ void rcbgFPmGetElemMatrix(float *v, Chr *chr, int i)
 
     Ch_ElemGetMatrix(chr, i, v);
     k = 0x41200000; /* 10.0f */
-    __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(v) : "memory");
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(k));
-    __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(v) : "memory");
-    __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(v + 4) : "memory");
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(k));
-    __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(v + 4) : "memory");
-    __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(v + 8) : "memory");
-    __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(k));
-    __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(v + 8) : "memory");
+    RC_VEC3_SCALE_INPLACE(v, k);
+    RC_VEC3_SCALE_INPLACE(v + 4, k);
+    RC_VEC3_SCALE_INPLACE(v + 8, k);
 }
 
 int rcbgFPmStartList(FieldParticleEntry *e, int n) {
@@ -303,13 +266,7 @@ void rcbgFPm097Proc001(FPm097 *o)
         {
             float *pv = rot;
             f = 651.8986f;
-            __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                             "qmtc2.ni %2, $vf30\n"
-                             "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                             "sqc2     $vf31, 0(%0)"
-                             :
-                             : "r"(pv), "r"(ang), "r"(f)
-                             : "memory");
+            RC_VEC3_SCALE(pv, ang, f);
             zero = 0.0f;
             pa = &o->a;
             pb = &o->b;
@@ -332,14 +289,7 @@ void rcbgFPm097Proc001(FPm097 *o)
                         sceVu0UnitMatrix(ma);
                         RC_VEC4_COPY(ma_row3, &e->position);
                         ma[15] = 1.0f;
-                        {
-                            Vec4 *src = &e->rotation;
-                            float *dst = rot;
-                            __asm__ volatile("lqc2 $vf31, 0(%1)" : : "r"(dst), "r"(src), "r"(11.3777781f) : "memory");
-                            __asm__ volatile("qmtc2.ni %0, $vf30" : : "r"(11.3777781f));
-                            __asm__ volatile("vmulx.xyz $vf31, $vf31, $vf30x");
-                            __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(dst) : "memory");
-                        }
+                        rc_vec3_scale(rot, &e->rotation, 11.3777781f);
                         f = Ch_GetRot(chr) * 651.8986f + 1024.0f;
                         rot[1] = rot[1] - f;
                         {

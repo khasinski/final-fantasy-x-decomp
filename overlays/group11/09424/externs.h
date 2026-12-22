@@ -5,7 +5,7 @@
 extern unsigned char D_01B08300[];
 extern unsigned char *D_01B08804;
 extern void func_01B01350(void *);
-extern void func_01B017C8(int, void *, int);
-extern void func_01B01C68(int, int, void *, void *);
+extern void effect_target_get_pos(int, void *, int);
+extern void effect_target_get_bone_pos(int, int, void *, void *);
 
 #endif /* OVL_09424_EXTERNS_H */

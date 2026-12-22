@@ -51,7 +51,7 @@ int MsSetFirstCTB(int mode)
             v = c->params.baseCtb - brnd(MsGetRndChr(i, 0)) % (base->initialVariance + 1);
             break;
         }
-        c->params.ctb = MsAdjustCTB((int)c, !((c->params.abilityFlags[0] >> BTL_AB0_FIRST_STRIKE) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
+        c->params.ctb = MsAdjustCTB(c, !((c->params.abilityFlags[0] >> BTL_AB0_FIRST_STRIKE) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
         if (c->participation.bytes.active != 0) {
             if (min < 0 || c->params.ctb < min) {
                 min = c->params.ctb;
@@ -73,7 +73,7 @@ int MsSetFirstCTB(int mode)
             break;
         }
         flags = c->params.abilityFlags[0]; /* DEBT(FAKE): permuter-found temp; matches the monster-loop register use. */
-        c->params.ctb = MsAdjustCTB((int)c, !((flags >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
+        c->params.ctb = MsAdjustCTB(c, !((flags >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
         if (c->participation.bytes.active != 0) {
             if (min < 0 || c->params.ctb < min) {
                 min = c->params.ctb;
@@ -91,10 +91,10 @@ int MsSetFirstCTB(int mode)
 
 int MsGetNextCTB(BtlChr *c, int a, int b, int d) {
     int m = a > 0 ? a : 1;
-    return MsAdjustCTB((int)c, MsGetRomCTBcount(c->params.agility) * m, b, d);
+    return MsAdjustCTB(c, MsGetRomCTBcount(c->params.agility) * m, b, d);
 }
 
-int MsAdjustCTB(int a, int b, int half, int dbl) {
+int MsAdjustCTB(BtlChr *c, int b, int half, int dbl) {
     int v = b;
     if (half != 0) {
         v = b / 2;

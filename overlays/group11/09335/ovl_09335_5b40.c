@@ -56,14 +56,14 @@ MdcHdr *opps_mdc_init(void *a0, void *a1, void *a2, void *a3, s32 a4);
 void opps_mdc_point4_init(void *a0, void *a1, void *a2, void *a3, void *a4);
 void *opus_local_get(void *a0, void *a1);
 void opus_rt_m_chara(void *dst, u32 a1, float f0, void *a2, void *a3, s32 a4);
-s32 func_01B05E50(void *a0, void *a1, void *a2, void *a3);
+s32 opus_md_draw_band_nofog(void *a0, void *a1, void *a2, void *a3);
 struct T6_Blk;
 struct T6_BlkPool;
 struct T6_Blk *opus_osu_set(struct T6_BlkPool *p, void *arg, void *w, int key);
 void op_apply_m_w1(void *dst, void *a, void *b);
 void op_xyz_scale(void *dst, void *src, float f0);
 
-u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
+u8 *opus_cmd_md_band_spawn_nofog(F3aCtx_09335_5b40 *ctx, u8 *cmd)
 {
     u8 pad[0x20];
     F3aMat_09335_5b40 m0;
@@ -108,7 +108,7 @@ u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
             op_mul_m(&m0, &m2, ent->mat);
             op_mul_m(pC0, &m1, &m0);
             op_mul_m(&m0, p80, ent->mat);
-            ret = (u16)func_01B05E50(ent->pkt, work, sub, obj);
+            ret = (u16)opus_md_draw_band_nofog(ent->pkt, work, sub, obj);
             if (ret != 0) {
                 sub->hA8 = ret;
                 sub->hAA = i;

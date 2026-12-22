@@ -18,8 +18,8 @@ extern ParticleScene9351 *D_01B0E828;
 extern void func_01B0C4E0(ColorTrack *, s32);
 extern void func_01B0C650(BlurTrack *, s32);
 extern void func_01B0C758(ParticleShake *, s32);
-extern void func_01B08F88(void *, void *);
-extern int func_01B08B18(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_free(void *, void *);
+extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void func_01B03EA8(ParticleImpactModel *a0)
 {
@@ -64,16 +64,16 @@ void func_01B03EA8(ParticleImpactModel *a0)
     {
         void *s2 = D_01B0D6B8;
         ParticleModel *s1 = D_01B0E540;
-        func_01B08F88(s2, s1);
+        particle_mgr_free(s2, s1);
 
         s5 = s1 - 7;
-        func_01B08B18(s2, s5, 5, 0, 0, 0, 0.120000005f);
+        particle_mgr_start(s2, s5, 5, 0, 0, 0, 0.120000005f);
         COPY_VEC(s5->position, a0->target);
         s5->heading = s3->heading;
         s5->update = D_01B03A78;
 
         s5 = s1 - 9;
-        func_01B08B18(s2, s5, 3, 0, 0, 0, 0.10800001f);
+        particle_mgr_start(s2, s5, 3, 0, 0, 0, 0.10800001f);
         COPY_VEC(s5->position, a0->target);
         s5->heading = s3->heading;
         s5->update = D_01B03E70;

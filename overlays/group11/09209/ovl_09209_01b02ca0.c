@@ -5,14 +5,14 @@
 extern void *D_01B0BD5C;
 
 struct Chr;
-extern struct Chr *func_01B04B70(int);
-extern void func_01B066B8(int, int, int);
+extern struct Chr *effect_target_get_handle(int);
+extern void effect_target_set_texture_base(int, int, int);
 
 void func_01B02CA0(void)
 {
-    struct Chr *h = func_01B04B70(-1);
+    struct Chr *h = effect_target_get_handle(-1);
     op_mdc_size_get(h, 2, 1);
-    func_01B066B8(-1, 0x3C00, 0x2EE0);
+    effect_target_set_texture_base(-1, 0x3C00, 0x2EE0);
     op_mdc_all_make_delhide(D_01B0BD5C, h, 2, Sg_PacketGetPtr());
-    func_01B066B8(-1, -1, -1);
+    effect_target_set_texture_base(-1, -1, -1);
 }

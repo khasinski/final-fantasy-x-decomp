@@ -24,9 +24,9 @@ typedef struct {
 } ObjA310_09494;
 
 extern ObjA310_09494 *D_01B0A310;
-extern void func_01B06F40(float *, float *, float *);
-extern void func_01B04FD8(int, void *, float *);
-extern void func_01B04A58(int, void *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
+extern void effect_target_make_scale_rot_mtx(int, void *, float *);
+extern void effect_target_set_org_mtx(int, void *);
 
 void func_01B024B8(void)
 {
@@ -51,21 +51,21 @@ void func_01B024B8(void)
     v2[1] = 20.0f;
     v2[2] = 100.0f;
     v2[3] = 1.0f;
-    func_01B06F40(v1, v0, v2);
+    vec3_add_rotated_offset(v1, v0, v2);
     copy_vec(s2->f1C30, v0);
     copy_vec(s2->f1C40, s2->f1C10);
     v2[0] = 0.0f;
     v2[1] = -20.0f;
     v2[2] = -10.0f;
     v2[3] = 1.0f;
-    func_01B06F40(v1, s2->f1C40, v2);
+    vec3_add_rotated_offset(v1, s2->f1C40, v2);
     s2->w1F20 = 45;
     s2->f1BF0[0] = 0.0f;
     s2->f1BF0[1] = v1[1];
     s2->f1BF0[2] = 0.0f;
     s2->f1BF0[3] = 0.0f;
-    func_01B04FD8(1, s2->f1BB0, s2->f1BF0);
+    effect_target_make_scale_rot_mtx(1, s2->f1BB0, s2->f1BF0);
     copy_vec(s2->f1BE0, v0);
     copy_vec(s2->f1C00, v0);
-    func_01B04A58(1, s2->f1BB0);
+    effect_target_set_org_mtx(1, s2->f1BB0);
 }

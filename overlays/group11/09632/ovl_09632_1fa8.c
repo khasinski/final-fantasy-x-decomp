@@ -30,7 +30,7 @@ typedef struct {
 extern u8 D_01B09558[];
 extern Ovl09632State_1fa8 *D_01B096A0;
 
-extern void func_01B05330(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B089E0(void *, int);
 extern void yiSetBackColor(int *);
 
@@ -41,7 +41,7 @@ void func_01B01FA8(void)
     Sub980 *sub = &s->sub980;
     ColorTrack *c20;
 
-    func_01B05330(D_01B09558, sub, 8, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B09558, sub, 8, 0, 0, 0, 0.01f);
     copy_vec(s->vecC10, (u8 *)s + 0xA50);
 
     sub->fC0 = -1.5707963705062866f;

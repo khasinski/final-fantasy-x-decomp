@@ -30,12 +30,12 @@ int Native_0105_MusicWaitLoaded_Result(void)
 
 int Native_0106_Snd3dSetVar(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int o = AtelPopStackInteger(a, ctx);
+    sptr o = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
     int k = AtelPopStackInteger(a, ctx);
     Snd3dWork *r;
 
-    o = (int)AtelGetRealVarAdrs(a, o); /* DEBT(CAST): reuse the offset register for the resolved sound parameters across the slot lookup. */
+    o = (sptr)AtelGetRealVarAdrs(a, o); /* DEBT(CAST): reuse the offset register for the resolved sound parameters across the slot lookup. */
     r = AtelGetSnd3dWork(k);
     r->sep = v;
     r->param = (Snd3dParam *)o;
@@ -244,14 +244,14 @@ int Native_01ba_ChrGetEquipModel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_011a_LoadEventTexList(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int texture;
+    sptr texture;
     int size;
     int buffer;
 
     texture = AtelPopStackInteger(a, ctx);
     size = AtelPopStackInteger(a, ctx);
     buffer = AtelPopStackInteger(a, ctx);
-    texture = (int)AtelGetRealVarAdrs(a, texture); /* DEBT(CAST): reuse the operand register until the buffer is resolved */
+    texture = (sptr)AtelGetRealVarAdrs(a, texture); /* DEBT(CAST): reuse the operand register until the buffer is resolved */
     AtelSetupShape(AtelGetRealVarAdrs(a, buffer), size, (struct OpTim2 *)texture);
     return 1;
 }

@@ -94,21 +94,21 @@ extern Work9555_09555_1d08 *D_01B0ABE8;
 
 extern void yiSetBackColor(void *);
 
-extern void *func_01B03AA8(s32);
-extern void *func_01B03AE0(s32, s32);
-extern void func_01B04ED0(s32, void *);
-extern void func_01B051F8(s32);
-extern void *func_01B05268(s32);
-extern void func_01B052A8(s32);
-extern void func_01B05420(s32, float);
-extern void func_01B05450(s32, void *, void *);
-extern void func_01B05A78(s32 *);
-extern void func_01B05AB0(s32);
-extern void func_01B062A0(void);
-extern void func_01B06580(void *, void *, s32, s32, s32, s32, float);
-extern ShapeAnimation **func_01B06B10(void *, s32);
-extern void func_01B07530(void *, float);
-extern void func_01B07948(ShapePlayer *, ShapeAnimation *);
+extern void *effect_target_get_handle(s32);
+extern void *effect_target_get_weapon_handle(s32, s32);
+extern void effect_target_set_org_mtx(s32, void *);
+extern void effect_chr_load_start(s32);
+extern void *effect_chr_alloc_with_mgrp(s32);
+extern void effect_chr_dispose_with_mgrp(s32);
+extern void effect_target_set_org_mtx_scale(s32, float);
+extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
+extern void effect_get_saved_back_color(s32 *);
+extern void effect_set_map_render(s32);
+extern void effect_task_free(void);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
+extern void mtx_scale_xyz(void *, float);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void func_01B07BA8(void *, void *, void *);
 extern void func_01B080F8(void);
 extern AnimatedParticleSlot *func_01B0A0B8(void);
@@ -121,21 +121,21 @@ void func_01B02B90(void);
 
 void func_01B01D08(void)
 {
-    Ch_Dispose(func_01B03AA8(3));
-    Ch_Dispose(func_01B03AA8(4));
-    Ch_Dispose(func_01B03AA8(5));
-    func_01B052A8(0x301A);
-    func_01B052A8(0x301B);
-    func_01B052A8(0x301C);
-    func_01B05AB0(1);
+    Ch_Dispose(effect_target_get_handle(3));
+    Ch_Dispose(effect_target_get_handle(4));
+    Ch_Dispose(effect_target_get_handle(5));
+    effect_chr_dispose_with_mgrp(0x301A);
+    effect_chr_dispose_with_mgrp(0x301B);
+    effect_chr_dispose_with_mgrp(0x301C);
+    effect_set_map_render(1);
     func_01B080F8();
 }
 
 void func_01B01D70(void)
 {
-    func_01B051F8(0x301A);
-    func_01B051F8(0x301B);
-    func_01B051F8(0x301C);
+    effect_chr_load_start(0x301A);
+    effect_chr_load_start(0x301B);
+    effect_chr_load_start(0x301C);
 }
 
 void func_01B01D98(void)
@@ -144,55 +144,55 @@ void func_01B01D98(void)
     Obj1258 *d = &D_01B01258;
     void *p;
 
-    p = func_01B05268(0x301A);
+    p = effect_chr_alloc_with_mgrp(0x301A);
     d->pC4 = p;
     d->b17 = 0x20;
     Ch_EnClip(p, 0);
 
-    p = func_01B05268(0x301B);
+    p = effect_chr_alloc_with_mgrp(0x301B);
     d->pC8 = p;
     d->b18 = 0x21;
     Ch_EnClip(p, 0);
 
-    p = func_01B05268(0x301C);
+    p = effect_chr_alloc_with_mgrp(0x301C);
     d->pCC = p;
     d->b19 = 0x22;
     Ch_EnClip(p, 0);
 
     d->w04 += 3;
 
-    func_01B04ED0(3, w->m18C0);
+    effect_target_set_org_mtx(3, w->m18C0);
     copy_vec(w->v1A00, w->v19A0);
     {
         float *dst = w->v1A10;
         copy_vec(dst, w->v19B0);
     }
     w->v1A10[1] -= 1.0f;
-    func_01B05450(3, w->m18C0, w->v1A00);
-    func_01B07530(w->m18C0, 0.0f);
-    func_01B05420(3, 0.0001f);
+    effect_target_make_scale_rot_mtx(3, w->m18C0, w->v1A00);
+    mtx_scale_xyz(w->m18C0, 0.0f);
+    effect_target_set_org_mtx_scale(3, 0.0001f);
 
-    func_01B04ED0(4, w->m1900);
+    effect_target_set_org_mtx(4, w->m1900);
     copy_vec(w->v1A20, w->v19C0);
     {
         float *dst = w->v1A30;
         copy_vec(dst, w->v19D0);
     }
     w->v1A30[1] -= 1.0f;
-    func_01B05450(4, w->m1900, w->v1A20);
-    func_01B07530(w->m1900, 0.0f);
-    func_01B05420(4, 0.0001f);
+    effect_target_make_scale_rot_mtx(4, w->m1900, w->v1A20);
+    mtx_scale_xyz(w->m1900, 0.0f);
+    effect_target_set_org_mtx_scale(4, 0.0001f);
 
-    func_01B04ED0(5, w->m1940);
+    effect_target_set_org_mtx(5, w->m1940);
     copy_vec(w->v1A40, w->v19E0);
     {
         float *dst = w->v1A50;
         copy_vec(dst, w->v19F0);
     }
     w->v1A50[1] -= 1.0f;
-    func_01B05450(5, w->m1940, w->v1A40);
-    func_01B07530(w->m1940, 0.0f);
-    func_01B05420(5, 0.0001f);
+    effect_target_make_scale_rot_mtx(5, w->m1940, w->v1A40);
+    mtx_scale_xyz(w->m1940, 0.0f);
+    effect_target_set_org_mtx_scale(5, 0.0001f);
 }
 
 void func_01B01FA0(void)
@@ -210,7 +210,7 @@ void func_01B01FD8(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[12];
 
-    func_01B06580(D_01B0AA60, s, 0xC, 0, 0, 0, 0.0055f);
+    particle_mgr_start(D_01B0AA60, s, 0xC, 0, 0, 0, 0.0055f);
     copy_vec(s->pos, w->v1A60);
     s->cb104 = (void *)func_01B01FD0;
     w->w22F4 = 0x28;
@@ -320,7 +320,7 @@ void func_01B022C8(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[11];
 
-    func_01B06580(D_01B0AA60, s, 0xB, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B0AA60, s, 0xB, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->v1A60);
     s->pos[1] -= 5000.0f;
     s->fC4 = w->f22F0;
@@ -341,12 +341,12 @@ void func_01B02388(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[10];
 
-    func_01B069F0(D_01B0AA60, &w->sub[11]);
-    func_01B06580(D_01B0AA60, s, 0xA, 0, 0, 0, 0.01f);
+    particle_mgr_free(D_01B0AA60, &w->sub[11]);
+    particle_mgr_start(D_01B0AA60, s, 0xA, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->v1A60);
     s->pos[1] -= 100.0f;
     s->fC4 = w->f22F0;
-    func_01B05A78(col);
+    effect_get_saved_back_color(col);
     func_01B02298(col[0], col[1], col[2]);
     func_01B09DE8(w->b1C50, 0x1E, 0, 0.0f, 0.34f);
 }
@@ -357,8 +357,8 @@ void func_01B02460(void)
     Sub130_09555_1d08 *s = &w->sub[9];
     float ang;
 
-    func_01B069F0(D_01B0AA60, &w->sub[10]);
-    func_01B06580(D_01B0AA60, s, 9, 0, 0, 0, 0.008f);
+    particle_mgr_free(D_01B0AA60, &w->sub[10]);
+    particle_mgr_start(D_01B0AA60, s, 9, 0, 0, 0, 0.008f);
     copy_vec(s->pos, w->v1A60);
     ang = w->f22F0 + 3.1415927f;
     if (ang > 3.1415927f) {
@@ -387,11 +387,11 @@ void func_01B02568(void)
     v10[3] = 1.0f;
 
     s = &w->sub[8];
-    func_01B06580(D_01B0AA60, s, 8, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0AA60, s, 8, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = -16.5f;
     v10[2] = -0.8f;
-    func_01B073B8(v00, s->pos, v10);
+    vec3_add_rotated_offset(v00, s->pos, v10);
     copy_vec(w->v19B0, s->pos);
     ang = w->f22F0 - 0.7853982f;
     if (ang > 3.1415927f) {
@@ -403,21 +403,21 @@ void func_01B02568(void)
     s->pos[1] -= 0.5f;
 
     s = &w->sub[7];
-    func_01B06580(D_01B0AA60, s, 7, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0AA60, s, 7, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = 0.0f;
     v10[2] = 15.5f;
-    func_01B073B8(v00, s->pos, v10);
+    vec3_add_rotated_offset(v00, s->pos, v10);
     copy_vec(w->v19D0, s->pos);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub[6];
-    func_01B06580(D_01B0AA60, s, 6, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0AA60, s, 6, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = 16.5f;
     v10[2] = -0.8f;
-    func_01B073B8(v00, s->pos, v10);
+    vec3_add_rotated_offset(v00, s->pos, v10);
     copy_vec(w->v19F0, s->pos);
     ang = w->f22F0 + 0.7853982f;
     if (ang > 3.1415927f) {
@@ -439,18 +439,18 @@ void func_01B02858(TimerTask *task)
         task->timer--;
     }
     t = (float)task->timer / 20.0f;
-    func_01B05450(3, w->m18C0, w->v1A00);
+    effect_target_make_scale_rot_mtx(3, w->m18C0, w->v1A00);
     u = 1.0f - t;
-    func_01B07530(w->m18C0, u * 2.2f + t * 0.0f);
-    func_01B05420(3, u * 2.2f + t * 0.0001f);
+    mtx_scale_xyz(w->m18C0, u * 2.2f + t * 0.0f);
+    effect_target_set_org_mtx_scale(3, u * 2.2f + t * 0.0001f);
 
-    func_01B05450(4, w->m1900, w->v1A20);
-    func_01B07530(w->m1900, u * 2.0f + t * 0.0f);
-    func_01B05420(4, u * 2.0f + t * 0.0001f);
+    effect_target_make_scale_rot_mtx(4, w->m1900, w->v1A20);
+    mtx_scale_xyz(w->m1900, u * 2.0f + t * 0.0f);
+    effect_target_set_org_mtx_scale(4, u * 2.0f + t * 0.0001f);
 
-    func_01B05450(5, w->m1940, w->v1A40);
-    func_01B07530(w->m1940, u * 2.0f + t * 0.0f);
-    func_01B05420(5, u * 2.0f + t * 0.0001f);
+    effect_target_make_scale_rot_mtx(5, w->m1940, w->v1A40);
+    mtx_scale_xyz(w->m1940, u * 2.0f + t * 0.0f);
+    effect_target_set_org_mtx_scale(5, u * 2.0f + t * 0.0001f);
 }
 
 void func_01B029A8(void)
@@ -459,19 +459,19 @@ void func_01B029A8(void)
     Sub130_09555_1d08 *s;
 
     s = &w->sub10A0[0];
-    func_01B06580(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19B0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub10A0[1];
-    func_01B06580(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19D0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub10A0[2];
-    func_01B06580(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19F0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
@@ -479,7 +479,7 @@ void func_01B029A8(void)
 
 void func_01B02AE0(float *a0)
 {
-    Ch_OptposGet(func_01B03AE0(0, 0), 0xE, a0);
+    Ch_OptposGet(effect_target_get_weapon_handle(0, 0), 0xE, a0);
 }
 
 void func_01B02B18(Sub130_09555_1d08 *a0)
@@ -492,7 +492,7 @@ void func_01B02B20(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[5];
 
-    func_01B06580(D_01B0AA60, s, 5, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 5, 0, 0, 0, 0.007f);
     s->fC4 = w->f22F0;
     s->cb104 = (void *)func_01B02B18;
 }
@@ -510,7 +510,7 @@ void func_01B02B90(void)
     }
     if (w->w22F8 <= 0) {
         if (w->trail.w228 <= 8) {
-            func_01B062A0();
+            effect_task_free();
             return;
         }
         w->trail.w228 -= 8;
@@ -529,7 +529,7 @@ void func_01B02B90(void)
             if (sp == 0) {
                 return;
             }
-            func_01B07948(&sp->animation, *func_01B06B10(D_01B0AA60, 2));
+            shape_player_init(&sp->animation, *particle_mgr_get_shape_anim(D_01B0AA60, 2));
             copy_vec(sp->pos, pos);
             sp->pos[0] += op_random(1.0f);
             sp->pos[1] += op_random(1.0f);
@@ -552,7 +552,7 @@ void func_01B02B90(void)
                 if (sp == 0) {
                     return;
                 }
-                func_01B07948(&sp->animation, op_oef2_a_get(D_01B10320, 9, 0));
+                shape_player_init(&sp->animation, op_oef2_a_get(D_01B10320, 9, 0));
                 copy_vec(sp->pos, pos);
                 sp->pos[0] += op_random(1.0f);
                 sp->pos[1] += op_random(1.0f);

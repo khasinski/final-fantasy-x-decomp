@@ -43,7 +43,7 @@ typedef struct P3EdgeOwner {
 int func_002DA610(int a, int b);
 void FlushCache(int a);
 
-void func_01B02978(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3EdgePkt *pkt)
+void opus_screen_edge_draw(P3EdgeOwner *th, ScriptSub *sub, P3Edge *ed, float *pos, P3EdgePkt *pkt)
 {
     P3EdgePart *p;
     P3EdgeQuad *q;

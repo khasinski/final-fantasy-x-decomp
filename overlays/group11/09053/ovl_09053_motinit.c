@@ -5,13 +5,13 @@
 
 extern ShapeDrawWork D_01B007A0;
 
-void func_01B05490(void)
+void shape_draw_work_reset(void)
 {
     func_002EF0D0(&D_01B007A0, 0, sizeof(D_01B007A0));
     D_01B007A0.draw.flags |= 0x80;
 }
 
-void func_01B054D0(ShapePlayer *head, ShapeAnimation *data)
+void shape_player_init(ShapePlayer *head, ShapeAnimation *data)
 {
     head->data = data;
     head->playing = 1;

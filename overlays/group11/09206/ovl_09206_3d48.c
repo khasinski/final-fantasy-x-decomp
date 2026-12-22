@@ -4,7 +4,7 @@
 
 extern P8PppMgr D_01B0C700;
 extern MeshEffect09206 *D_01B0C888;
-extern P8PObj *func_01B07E80(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B0B6A0(BlurTrack *, int);
 extern void func_01B0BA88(P8Fade *, int, int, float, float);
 
@@ -29,7 +29,7 @@ void func_01B03DD0(void)
     MeshEffect09206 *w = D_01B0C888;
     P8PObj *s = &w->objects[1];
 
-    func_01B07E80(&D_01B0C700, s, 1, 0, 0, 0, 0.150000006f);
+    particle_mgr_start(&D_01B0C700, s, 1, 0, 0, 0, 0.150000006f);
     MMI_COPY_VEC_A3(&s->trans, &w->poses[0].position);
     s->rot.v.y = w->heading;
     s->trans.v.y -= 0.5f;

@@ -5,29 +5,29 @@ typedef struct {
     int w120;
 } Ovl09098Ctx;
 
-extern void fn_ovl_23b8(int, int);
+extern void effect_apply_damage(int, int);
 
-void ovl_09098_3f18(void)
+void effect_apply_damage_all(void)
 {
-    fn_ovl_23b8(-5, 0);
+    effect_apply_damage(-5, 0);
 }
 
-void ovl_09098_3f28(void)
+void effect_apply_damage_all_no_motion(void)
 {
-    fn_ovl_23b8(-5, 2);
+    effect_apply_damage(-5, 2);
 }
 
-void ovl_09098_3f38(Ovl09098Ctx *ctx)
+void particle_apply_damage(Ovl09098Ctx *ctx)
 {
-    fn_ovl_23b8(ctx->w120, 0);
+    effect_apply_damage(ctx->w120, 0);
 }
 
-void ovl_09098_3f48(Ovl09098Ctx *ctx)
+void particle_apply_hit_motion_only(Ovl09098Ctx *ctx)
 {
-    fn_ovl_23b8(ctx->w120, 8);
+    effect_apply_damage(ctx->w120, 8);
 }
 
-void ovl_09098_3f58(Ovl09098Ctx *ctx)
+void particle_apply_damage_no_motion(Ovl09098Ctx *ctx)
 {
-    fn_ovl_23b8(ctx->w120, 2);
+    effect_apply_damage(ctx->w120, 2);
 }

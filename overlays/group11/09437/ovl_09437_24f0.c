@@ -7,10 +7,10 @@ typedef struct {
     void *p104;
 } Sub24F0;
 
-extern void func_01B03FC8(int, int, void *);
+extern void effect_target_get_opt_pos(int, int, void *);
 
 void func_01B024F0(Sub24F0 *o)
 {
-    func_01B03FC8(-1, 8, o->vD0);
+    effect_target_get_opt_pos(-1, 8, o->vD0);
     o->p104 = 0;
 }

@@ -30,21 +30,21 @@ extern u8 D_01B01578[];
 extern u8 D_01B01368[];
 extern Pair8_09314_1720 D_01B085B0[];
 
-extern Node14 *func_01B04198(void *);
-extern void func_01B04360(void *);
-extern s32 func_01B01988(s32);
-extern s32 func_01B02F38(s32, s32);
+extern Node14 *effect_task_alloc(void *);
+extern void effect_task_enqueue(void *);
+extern s32 effect_target_get_chr_id(s32);
+extern s32 effect_apply_damage(s32, s32);
 
 void ovl_09314_1720(ObjC4 *s0)
 {
-    s0->fC4 = func_01B01AB0(-1);
+    s0->fC4 = effect_target_get_yaw(-1);
 }
 
 void ovl_09314_1750(Arg2C *s0)
 {
-    Node14 *n = func_01B04198(D_01B01578);
+    Node14 *n = effect_task_alloc(D_01B01578);
     n->p14.i = s0->w2C;
-    func_01B04360(n);
+    effect_task_enqueue(n);
 }
 
 void ovl_09314_1788(Arg2C *s2)
@@ -53,19 +53,19 @@ void ovl_09314_1788(Arg2C *s2)
     Pair8_09314_1720 *s0;
     Node14 *n;
 
-    func_01B02F38(func_01B01988(s1), 0);
+    effect_apply_damage(effect_target_get_chr_id(s1), 0);
     {
         Pair8_09314_1720 *tbl = D_01B085B0;
         s0 = &tbl[s1];
     }
     s0->w00 = s1;
     s0->w04 = s2->w30;
-    n = func_01B04198(D_01B01368);
+    n = effect_task_alloc(D_01B01368);
     n->p14.p = s0;
-    func_01B04360(n);
+    effect_task_enqueue(n);
 }
 
 void ovl_09314_1800(Arg2C *a0)
 {
-    func_01B02EE8(a0->w2C, a0->w30, a0->w34);
+    effect_caster_face_target(a0->w2C, a0->w30, a0->w34);
 }

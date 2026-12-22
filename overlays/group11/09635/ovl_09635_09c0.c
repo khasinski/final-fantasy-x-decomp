@@ -8,8 +8,8 @@ extern void *D_01B00000[];
 extern int D_01B07500;
 extern int D_01B07504;
 
-void func_01B00A70(void);
-void func_01B00AC0(void);
+void effect_run_camera_tasks(void);
+void effect_run_update_tasks(void);
 int func_01B00AF8(void);
 void func_01B00B20(void);
 
@@ -32,7 +32,7 @@ int func_01B009C0(void)
         return 0;
     }
     func_01B00B20();
-    D_01B00000[3] = func_01B00A70;
-    D_01B00000[4] = func_01B00AC0;
+    D_01B00000[3] = effect_run_camera_tasks;
+    D_01B00000[4] = effect_run_update_tasks;
     return 0;
 }

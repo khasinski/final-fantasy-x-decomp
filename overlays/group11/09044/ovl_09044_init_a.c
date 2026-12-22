@@ -8,7 +8,7 @@ extern HeapMgr D_01B0BEB0;
 extern OvlR6Obj *D_0054D5EC;
 
 /* 0x01B00438: overlay init */
-void func_01B00438(OvlR6Obj *th)
+void opus_ovl_init_debug_direct(OvlR6Obj *th)
 {
     Slot80 *slot;
     int *cnt;
@@ -40,7 +40,7 @@ void func_01B00438(OvlR6Obj *th)
 }
 
 /* 0x01B00550 */
-void func_01B00550(void)
+void opus_ovl_shutdown(void)
 {
     D_0054D5EC = 0;
     g_OpRuntimeState.b11 = 0;

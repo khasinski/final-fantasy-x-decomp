@@ -1,10 +1,10 @@
 /* 09362 callback wrapper (40 B). */
 
-extern void fn_ovl_2170(int, int, float);
-extern void fn_ovl_1b08(int);
+extern void effect_target_set_transparent(int, int, float);
+extern void effect_target_bindeff_off(int);
 
 void ovl_09362_0ba8(void)
 {
-    fn_ovl_2170(-1, 20, 0.0f);
-    fn_ovl_1b08(-1);
+    effect_target_set_transparent(-1, 20, 0.0f);
+    effect_target_bindeff_off(-1);
 }

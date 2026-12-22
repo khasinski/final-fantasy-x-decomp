@@ -83,7 +83,7 @@ void op_rt_m(void *dst, void *src, void *p30, void *p90);
 void *opus_local_get(S0fb8Obj *obj, S0fb8Node *node);
 void op_xyz_scale(void *p40, void *p90, float f);
 
-void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
+void opus_draw_spline_shapes(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
 {
     register S0fb8Ctx *ctx __asm__("$23") = ctx_arg; /* DEBT(REG): keep ctx in $23 over PRE p40 */
     S0fb8Node *node;

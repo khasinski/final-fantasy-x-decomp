@@ -31,9 +31,12 @@ typedef struct Vu0Regs {
     float i;
     s32 mac;        /* see VU0_GET_MAC_FLAGS */
     u32 r;          /* random number generator, 23 bits */
+    u32 status, clip; /* only stored by VU0_SET_CONTROL, no helper sets them */
+    u16 vi[16];
 } Vu0Regs;
 #define VU0_REGS_INIT { { { { 0.0f, 0.0f, 0.0f, 1.0f } } } }
 extern Vu0Regs vu0_regs;
+extern Vu0Vec vu0_data_mem[256]; /* VU0 data memory (VU0_DATA_MEM), defined by the port as well */
 
 #define VU0_FLT_MAX 3.40282346638528859812e+38f
 
@@ -312,7 +315,7 @@ static inline float vu0m_rand_unit(void)
     return vu0m_float((s32)(r | 0x3F800000)) - 1.0f;
 }
 
-/* ---- added with the conversion of src/game/op ---- */
+/* ---- added with the conversion of src/game/op/opp, src/game/op/opu, src/game/abm and src/game/particle ---- */
 
 /* the four bytes of v as four words, lowest first */
 static inline u_long128 vu0m_expand_u8x4(u32 v)
@@ -326,18 +329,6 @@ static inline u_long128 vu0m_expand_u8x4(u32 v)
     }
     __builtin_memcpy(&q, w, sizeof(q));
     return q;
-}
-
-/* 4x4 matrix with x, y, z, 1 on its diagonal */
-static inline void vu0m_diagonal(void *m, float x, float y, float z)
-{
-    Vu0Vec row[4];
-
-    row[0] = vu0m_vec(x, 0.0f, 0.0f, 0.0f);
-    row[1] = vu0m_vec(0.0f, y, 0.0f, 0.0f);
-    row[2] = vu0m_vec(0.0f, 0.0f, z, 0.0f);
-    row[3] = vu0m_vec(0.0f, 0.0f, 0.0f, 1.0f);
-    __builtin_memcpy(m, row, sizeof(row));
 }
 
 /* v.xyz / length, w kept */
@@ -366,6 +357,76 @@ static inline float vu0m_rand_next(void)
     r = ((r << 1) ^ ((r >> 4) & 1) ^ ((r >> 22) & 1)) & 0x7FFFFF;
     vu0_regs.r = r;
     return vu0m_float((s32)(r | 0x3F800000));
+}
+
+/* four bytes as four words, and the low bytes of four words */
+static inline Vu0Vec vu0m_unpack_u8x4(u32 bytes)
+{
+    Vu0Vec v;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        v.u[i] = bytes >> (i * 8) & 0xFF;
+    }
+    return v;
+}
+
+static inline u32 vu0m_pack_u8x4(Vu0Vec v)
+{
+    return (v.u[0] & 0xFF) | (v.u[1] & 0xFF) << 8 | (v.u[2] & 0xFF) << 16 | (v.u[3] & 0xFF) << 24;
+}
+
+/* a colour of four floats 0..255 as four bytes */
+static inline u32 vu0m_pack_color(Vu0Vec color)
+{
+    return vu0m_pack_u8x4(vu0m_ftoiv(vu0m_clampv(color, 0.0f, 255.0f, 4), 0, 4));
+}
+
+/* next number of the VU0 generator, in [1, 2). The generator is then seeded with the mantissa of that number - 1.8872... */
+static inline float vu0m_rand_reseed(void)
+{
+    float next = vu0m_rand_next();
+
+    vu0_regs.r = (u32)vu0m_bits(next - vu0m_float(0x3FF19120)) & 0x7FFFFF;
+    return next;
+}
+
+/* d.xyz = a.xyz, d.w stays */
+static inline void vu0m_store3(void *d, Vu0Vec a)
+{
+    __builtin_memcpy(d, &a, 12);
+}
+
+/* d.xy = a.xy, d.zw stay */
+static inline void vu0m_store2(void *d, Vu0Vec a)
+{
+    __builtin_memcpy(d, &a, 8);
+}
+
+/* |v.xy| */
+static inline float vu0m_len_xy(Vu0Vec v)
+{
+    return vu0m_sqrt(v.f[0] * v.f[0] + v.f[1] * v.f[1]);
+}
+
+static inline float vu0m_max(float a, float b) { return a > b ? a : b; }
+
+/* d = the 16 bytes of a, for a variable d of 128 bits; a shorter d gets the first bytes */
+#define VU0M_SET_VEC(d, a) \
+    ((d) = ({ Vu0Vec _a = (a); __typeof__(d) _d; __builtin_memcpy(&_d, &_a, sizeof(_d)); _d; }))
+
+/* ---- added with the conversion of src/game/op ---- */
+
+/* 4x4 matrix with x, y, z, 1 on its diagonal */
+static inline void vu0m_diagonal(void *m, float x, float y, float z)
+{
+    Vu0Vec row[4];
+
+    row[0] = vu0m_vec(x, 0.0f, 0.0f, 0.0f);
+    row[1] = vu0m_vec(0.0f, y, 0.0f, 0.0f);
+    row[2] = vu0m_vec(0.0f, 0.0f, z, 0.0f);
+    row[3] = vu0m_vec(0.0f, 0.0f, 0.0f, 1.0f);
+    __builtin_memcpy(m, row, sizeof(row));
 }
 
 #endif /* VU0_MATH_H */

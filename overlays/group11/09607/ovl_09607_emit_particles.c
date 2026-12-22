@@ -8,9 +8,9 @@
 #define EFFECT D_01B0BC98
 #define RESOURCES D_01B0BB70
 #define OBJECTS D_01B00E98
-#define INIT_MODEL func_01B072F0
+#define INIT_MODEL particle_mgr_start
 #define MODEL_UPDATE func_01B03940
 #define INIT_COLOR func_01B0A9A0
-#define SET_OBJECT func_01B05D60
+#define SET_OBJECT effect_target_set_damage_motion
 #define INIT_BURST func_01B0B6C8
 #include "../../emit_model_particles.inc.c"

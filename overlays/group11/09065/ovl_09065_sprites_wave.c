@@ -1,7 +1,7 @@
 #include "ffx/dma_channel.h"
 #include "p4_overlay.h"
 
-void func_01B0A2E8(P4Prm *prm, int alpha)
+void opus_scanline_sprites_draw_wave(P4Prm *prm, int alpha)
 {
     u_long64 *pkt;
     P4Sprite *s;

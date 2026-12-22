@@ -1,4 +1,4 @@
-#define DRAW_ARCS func_01B07FE0
+#define DRAW_ARCS opus_arcs_draw_hooked
 #define ARC_MARKERS
 #define ARC_REG "$16"
 #define ARC_INDEX_REG "$20"

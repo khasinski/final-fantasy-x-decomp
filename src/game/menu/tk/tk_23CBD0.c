@@ -353,11 +353,11 @@ void TkMenuInitSaveChoice(Task *o)
 
 int TkMenuSaveChoiceCanClose(Task *window) { return 1; }
 
-Task *TkMenuSaveLoad_OpenChoice(int v) {
+Task *TkMenuSaveLoad_OpenChoice(Task *source) {
     Task *t = TkMenuMainAllocWindow();
 
     g_TkMenuSaveChoiceWindow = t;
-    MENU_RAW(t)->words[0] = v;
+    MENU_CHILD(t)->source = source;
     t->onRegister = TkMenuInitSaveChoice;
     t->update = TkMenuCtrlSaveChoiceNop;
     t->draw = TkMenuDrawSaveChoice;
@@ -860,7 +860,7 @@ void MenuSaveLoad_WindowInit(Task *o) { o->state = 0; }
 
 int MenuSaveLoad_WindowCanClose(Task *window) { return 1; }
 
-Task *MenuSaveLoad_OpenWindow(s32 arg0)
+Task *MenuSaveLoad_OpenWindow(Task *source)
 {
     Task *t = TkMenuMainAllocWindow();
 
@@ -870,7 +870,7 @@ Task *MenuSaveLoad_OpenWindow(s32 arg0)
     } else {
         TkMenuSetHelpMessage(TkMenuSaveMes(0x201F));
     }
-    MENU_RAW(t)->words[0] = arg0;
+    MENU_CHILD(t)->source = source;
     t->onRegister = MenuSaveLoad_WindowInit;
     t->update = TkMenuCtrlSelFileWindow;
     t->draw = MenuSaveLoad_DrawSlotList;
@@ -1287,7 +1287,7 @@ loop:
     case 9:
         TkMenuSetHelpMessage(TkMenuSaveMes(0x2000));
         *state = 10;
-        TkMenuSaveLoad_OpenChoice((int)t);
+        TkMenuSaveLoad_OpenChoice(t);
         break;
     case 10:
         MenuSaveLoad_SyncToggle();
@@ -1636,7 +1636,7 @@ loop:
         Task *w;
 
         PLAY_SE(0x80000010);
-        MenuSaveLoad_OpenWindow((int)t);
+        MenuSaveLoad_OpenWindow(t);
         w = g_TkMenuSaveFileWindow;
         w->selection = g_TkMenuSaveCursorSlot;
         w->firstRow = (u16)g_TkMenuSaveCursorSlot - (w->extent >> 1);

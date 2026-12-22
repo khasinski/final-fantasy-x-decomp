@@ -2,9 +2,9 @@
 #define MESH_SCENE ParticleScene9607
 #define MESH_WORK D_01B0BC98
 #define MESH_PREPARE func_01B01E40
-#define MESH_MODEL_ENTRY func_01B07870
-#define MESH_ROTATE func_01B08248
-#define MESH_SCALE func_01B082A0
+#define MESH_MODEL_ENTRY particle_mgr_get_resource
+#define MESH_ROTATE mtx_rot_zxy
+#define MESH_SCALE mtx_scale_xyz
 #define MESH_DRAW func_01B01EE0
 #define MESH_FIRST_MODEL 17
 #include "draw_model_particles.h"

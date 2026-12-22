@@ -19,13 +19,13 @@ extern const P8MotCmd D_01B00418[];
 extern void D_01B00B88(P8Task *);
 extern void D_01B00BB8(P8Task *);
 
-extern void func_01B03AA8(void *, void *, void *, s32);
-extern void func_01B01260(s32, void *, s32);
-extern float func_01B01138(s32);
-extern void func_01B048B0(void *, void *, void *);
-extern void func_01B049B8(void *, void *, void *);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern void effect_target_get_pos(s32, void *, s32);
+extern float effect_target_get_yaw(s32);
+extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
+extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void func_01B05128(AnimatedTrail *, ShapeAnimation *, EffectVec *);
-extern void func_01B02C48(int, P8Motion *, const P8MotCmd *);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void func_01B055B8(FlightParticle *, s32);
 
 s32 ovl_09224_08b0(void)
@@ -47,23 +47,23 @@ s32 ovl_09224_08b0(void)
     s2 = D_01B0B910;
     s4 = &D_01B06078;
     s4->cfg = P8ParticleConfig(s2, 0);
-    func_01B03AA8(s4, D_01B00040, D_01B06320, 0x40000);
+    particle_mgr_init(s4, D_01B00040, D_01B06320, 0x40000);
 
     s0 = &D_01B060C0[0];
-    func_01B03B80(s4, s0, 0, 24, 0, 0, 0.03f);
-    func_01B01260(-1, &s0->trans.f, 0);
-    s0->rot.v.y = func_01B01138(-1);
+    particle_mgr_start(s4, s0, 0, 24, 0, 0, 0.03f);
+    effect_target_get_pos(-1, &s0->trans.f, 0);
+    s0->rot.v.y = effect_target_get_yaw(-1);
     s0->trans.v.y -= 8.0f;
-    func_01B03308(D_01B05FF0, s2, D_01B003D8);
+    effect_sound_seq_init(D_01B05FF0, s2, D_01B003D8);
     s0->attachment = D_01B05FF0;
 
-    func_01B01260(0, &v10, 1);
-    func_01B048B0(&v00, &s0->trans.f, &v10);
+    effect_target_get_pos(0, &v10, 1);
+    vec3_dir_to_pitch_yaw(&v00, &s0->trans.f, &v10);
     v00.x = 0.0f;
     v20.x = -0.5f;
     v20.y = 0.0f;
     v20.z = -10.5f;
-    func_01B049B8(&v00, &s0->trans.f, &v20);
+    vec3_add_rotated_offset(&v00, &s0->trans.f, &v20);
 
     w = &D_01B05D50;
     {
@@ -75,8 +75,8 @@ s32 ovl_09224_08b0(void)
         w->cbHit = D_01B00DA0;
         w->delay = 28;
         w->index = 0;
-        tex = *func_01B04110(s4, 0);
-        func_01B04F48(&w->animation, tex);
+        tex = *particle_mgr_get_shape_anim(s4, 0);
+        shape_player_init(&w->animation, tex);
         w->flags = 1;
         w->color.packed = 0x80808080;
         w->scale = 0.05f;
@@ -90,13 +90,13 @@ s32 ovl_09224_08b0(void)
     func_01B05A10(w, 8.0f);
 
     D_01B06074 = 0;
-    func_01B02C48(-1, &D_01B05D28, D_01B00418);
-    n = func_01B03820(D_01B00B88);
+    effect_motion_seq_init(-1, &D_01B05D28, D_01B00418);
+    n = effect_task_alloc(D_01B00B88);
     n->group = 1;
-    func_01B039E8(n);
+    effect_task_enqueue(n);
     func_01B055B8((FlightParticle *)(s6 + 0x160000), 128);
-    n = func_01B03820(D_01B00BB8);
+    n = effect_task_alloc(D_01B00BB8);
     n->group = 2;
-    func_01B039E8(n);
+    effect_task_enqueue(n);
     return 0;
 }

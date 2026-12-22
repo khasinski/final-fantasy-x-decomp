@@ -6,7 +6,7 @@
 #include "ffx/oef2_range.h"
 #include "ffx/gs_env.h"
 #include "ffx/model_draw.h"
-#include "vu0.h"
+#include "abm_vu0.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
 #include "ffx/status_history.h"
@@ -593,30 +593,7 @@ typedef struct { s64 tag[2]; s64 tex0; s64 reg; struct { float st[4]; u_long128 
 #define DIV_25C350(w, p, q) \
     /* DEBT(FAKE): Explicit MIPS_MFC1 forces mfc1 before lqc2 $vf4 (direct float "r" shifts register/schedule). */ \
     MIPS_MFC1(bits, w); \
-    VU0_LQC2(4, 0x0, p); \
-    VU0_QMTC2_NI(5, bits); \
-    VU0_OP("vdiv Q, $vf0w, $vf5x"); \
-    VU0_OP("vwaitq"); \
-    VU0_OP("vmulq.xyzw $vf4, $vf4, Q"); \
-    VU0_OP("vaddq.x $vf10, $vf0, Q"); \
-    VU0_QMFC2_NI(q, 10); \
-    VU0_SQC2(4, 0x0, p)
-
-#define CLIP_25C350(p) \
-    c1 = 0x44E0000044D80000ULL; \
-    VU0_QMTC2_NI(4, c1); \
-    c1 = 0x4510000045140000ULL; \
-    VU0_LQC2(7, 0x0, p); \
-    VU0_QMTC2_NI(5, c1); \
-    VU0_CTC2_NI_ZERO(16); \
-    VU0_OP("vsub.xy $vf6, $vf7, $vf4"); \
-    VU0_OP("vsub.xy $vf6, $vf5, $vf7"); \
-    VU0_OP("vnop"); \
-    VU0_OP("vnop"); \
-    VU0_OP("vnop"); \
-    VU0_OP("vnop"); \
-    VU0_OP("vnop"); \
-    VU0_CFC2_NI(cflag, 16)
+    VU0_ABM_PERSP_DIV_Q(p, bits, q)
 
 /* Draws the map marker quads: each entry is transformed, perspective-divided, clip-tested and sent as one GS quad over GIF DMA. */
 void AbmapDrawMap(void)
@@ -675,33 +652,7 @@ void AbmapDrawMap(void)
         model[0] = model[5] = model[10] = 1.0f;
         VU0_ABM_PACK_XYZ1(&model[12], ent);
         mat = lpamng->m113D0;
-        __asm__ volatile("lqc2     $vf24, 0(%0)\n"
-                         "lqc2     $vf25, 0x10(%0)\n"
-                         "lqc2     $vf26, 0x20(%0)\n"
-                         "lqc2     $vf27, 0x30(%0)\n"
-                         "lqc2     $vf28, 0(%1)\n"
-                         "lqc2     $vf29, 0x10(%1)\n"
-                         "lqc2     $vf30, 0x20(%1)\n"
-                         "lqc2     $vf31, 0x30(%1)\n"
-                         "vmulax.xyzw ACC, $vf24, $vf28x\n"
-                         "vmadday.xyzw ACC, $vf25, $vf28y\n"
-                         "vmaddaz.xyzw ACC, $vf26, $vf28z\n"
-                         "vmaddw.xyzw $vf28, $vf27, $vf28w\n"
-                         "vmulax.xyzw ACC, $vf24, $vf29x\n"
-                         "vmadday.xyzw ACC, $vf25, $vf29y\n"
-                         "vmaddaz.xyzw ACC, $vf26, $vf29z\n"
-                         "vmaddw.xyzw $vf29, $vf27, $vf29w\n"
-                         "vmulax.xyzw ACC, $vf24, $vf30x\n"
-                         "vmadday.xyzw ACC, $vf25, $vf30y\n"
-                         "vmaddaz.xyzw ACC, $vf26, $vf30z\n"
-                         "vmaddw.xyzw $vf30, $vf27, $vf30w\n"
-                         "vmulax.xyzw ACC, $vf24, $vf31x\n"
-                         "vmadday.xyzw ACC, $vf25, $vf31y\n"
-                         "vmaddaz.xyzw ACC, $vf26, $vf31z\n"
-                         "vmaddw.xyzw $vf31, $vf27, $vf31w"
-                         :
-                         : "r"(mat), "r"(model)
-                         : "memory");
+        VU0_ABM_LOAD_PRODUCT(mat, model);
         {
             u8 *s;
 
@@ -737,48 +688,22 @@ void AbmapDrawMap(void)
 
             {
                 float *plo = lo;
-                __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                                 "lqc2     $vf5, 0x0(%1)"
-                                 :
-                                 : "r"(plo), "r"(hi)
-                                 : "memory");
+                VU0_ABM_LOAD_LIMITS(plo, hi);
             }
-            CLIP_25C350(v[0]);
+            VU0_ABM_ON_SCREEN(cflag, v[0], c1);
             if (cflag & 0xC0) {
-                CLIP_25C350(q1);
+                VU0_ABM_ON_SCREEN(cflag, q1, c1);
                 if (cflag & 0xC0) {
-                    CLIP_25C350(q2);
+                    VU0_ABM_ON_SCREEN(cflag, q2, c1);
                     if (cflag & 0xC0) {
-                        CLIP_25C350(q3);
+                        VU0_ABM_ON_SCREEN(cflag, q3, c1);
                         if (cflag & 0xC0) continue;
                     }
                 }
             }
-            __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0");
+            VU0_ABM_CLEAR_LOW();
             c1 = 0x4580000045800000ULL;
-            __asm__ volatile("lqc2     $vf7, 0x0(%1)\n"
-                             "lqc2     $vf8, 0x0(%2)\n"
-                             "lqc2     $vf9, 0x0(%3)\n"
-                             "lqc2     $vf10, 0x0(%4)\n"
-                             "qmtc2.ni %5, $vf5\n"
-                             "ctc2.ni  $0, $vi16\n"
-                             "vsub.xy  $vf6, $vf7, $vf4\n"
-                             "vsub.xy  $vf6, $vf5, $vf7\n"
-                             "vsub.xy  $vf6, $vf8, $vf4\n"
-                             "vsub.xy  $vf6, $vf5, $vf8\n"
-                             "vsub.xy  $vf6, $vf9, $vf4\n"
-                             "vsub.xy  $vf6, $vf5, $vf9\n"
-                             "vsub.xy  $vf6, $vf10, $vf4\n"
-                             "vsub.xy  $vf6, $vf5, $vf10\n"
-                             "vnop\n"
-                             "vnop\n"
-                             "vnop\n"
-                             "vnop\n"
-                             "vnop\n"
-                             "cfc2.ni  %0, $vi16"
-                             : "=r"(cflag)
-                             : "r"(v[0]), "r"(p1), "r"(p2), "r"(p3), "r"(c1)
-                             : "memory");
+            VU0_ABM_RANGE_XY4(cflag, v[0], p1, p2, p3, c1);
             if (cflag & 0xC0) continue;
         }
         {
@@ -808,88 +733,44 @@ void AbmapDrawMap(void)
         pkt->reg = 6;
         {
             int *d = &pkt->v[0].x;
-            __asm__ volatile("lqc2     $vf8, 0x0(%0)\n"
-                             "vftoi4.xy $vf7, $vf8\n"
-                             "sqc2     $vf7, 0x0(%1)"
-                             :
-                             : "r"(v[0]), "r"(d)
-                             : "memory");
+            VU0_ABM_FTOI4_XY_SRC_FIRST(d, v[0]);
         }
         pkt->v[0].z = 0x3000;
         d1 = &pkt->v[1].x;
         pkt->v[0].f = 0x8000;
         {
-            __asm__ volatile("lqc2     $vf8, 0(%0)\n"
-                             "vftoi4.xy $vf7, $vf8\n"
-                             "sqc2     $vf7, 0x0(%1)"
-                             :
-                             : "r"(q1), "r"(d1)
-                             : "memory");
+            VU0_ABM_FTOI4_XY_SRC_FIRST(d1, q1);
         }
         pkt->v[1].z = 0x3000;
         d2 = &pkt->v[2].x;
         pkt->v[1].f = 0;
         {
-            __asm__ volatile("lqc2     $vf8, 0(%0)\n"
-                             "vftoi4.xy $vf7, $vf8\n"
-                             "sqc2     $vf7, 0x0(%1)"
-                             :
-                             : "r"(q2), "r"(d2)
-                             : "memory");
+            VU0_ABM_FTOI4_XY_SRC_FIRST(d2, q2);
         }
         pkt->v[2].z = 0x3000;
         d3 = &pkt->v[3].x;
         pkt->v[2].f = 0;
         {
-            __asm__ volatile("lqc2     $vf8, 0(%0)\n"
-                             "vftoi4.xy $vf7, $vf8\n"
-                             "sqc2     $vf7, 0x0(%1)"
-                             :
-                             : "r"(q3), "r"(d3)
-                             : "memory");
+            VU0_ABM_FTOI4_XY_SRC_FIRST(d3, q3);
         }
         pkt->v[3].z = 0x3000;
         d4 = pkt->v[0].st;
         pkt->v[3].f = 0;
         {
-            __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                             "qmtc2.ni %2, $vf5\n"
-                             "vmulx.xyz $vf4, $vf4, $vf5x\n"
-                             "sqc2     $vf4, 0x0(%1)"
-                             :
-                             : "r"(uv0), "r"(d4), "r"(qa)
-                             : "memory");
+            VU0_ABM_SCALE_ST(d4, uv0, qa);
         }
         {
             float *d = pkt->v[1].st;
             float *u = uv[1];
-            __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                             "qmtc2.ni %1, $vf5\n"
-                             "vmulx.xyz $vf4, $vf4, $vf5x\n"
-                             "sqc2     $vf4, 0x0(%2)"
-                             :
-                             : "r"(u), "r"(qb), "r"(d)
-                             : "memory");
+            VU0_ABM_SCALE_ST_DST_LAST(d, u, qb);
         }
         {
             float *d = pkt->v[2].st;
             float *u = uv[2];
-            __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                             "qmtc2.ni %1, $vf5\n"
-                             "vmulx.xyz $vf4, $vf4, $vf5x\n"
-                             "sqc2     $vf4, 0x0(%2)"
-                             :
-                             : "r"(u), "r"(qc), "r"(d)
-                             : "memory");
+            VU0_ABM_SCALE_ST_DST_LAST(d, u, qc);
         }
         {
-            __asm__ volatile("lqc2     $vf4, 0x0(%0)\n"
-                             "qmtc2.ni %1, $vf5\n"
-                             "vmulx.xyz $vf4, $vf4, $vf5x\n"
-                             "sqc2     $vf4, 0x0(%2)"
-                             :
-                             : "r"(uv3), "r"(qd), "r"(pkt->v[3].st)
-                             : "memory");
+            VU0_ABM_SCALE_ST_DST_LAST(pkt->v[3].st, uv3, qd);
         }
         c = col.q;
         pkt->v[3].rgba = c;
@@ -908,7 +789,6 @@ void AbmapDrawMap(void)
 }
 #undef XF_25C350
 #undef DIV_25C350
-#undef CLIP_25C350
 
 extern u32 g_AbmapPlayerCursorRingColors[];
 extern u8 g_AbmapCursorRingModel[];
@@ -957,37 +837,7 @@ void abmap_draw_cursor_ring(void)
     modelMatrix[14] = 0.0f;
     modelMatrix[15] = 1.0f;
     modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = s;
-    __asm__ volatile("lqc2     $vf28, 0(%0)\n"
-                     "lqc2     $vf29, 0x10(%0)\n"
-                     "lqc2     $vf30, 0x20(%0)\n"
-                     "lqc2     $vf31, 0x30(%0)\n"
-                     "lqc2     $vf24, 0(%1)\n"
-                     "lqc2     $vf25, 0x10(%1)\n"
-                     "lqc2     $vf26, 0x20(%1)\n"
-                     "lqc2     $vf27, 0x30(%1)\n"
-                     "vmulax.xyzw ACC, $vf28, $vf24x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf24y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf24z\n"
-                     "vmaddw.xyzw $vf24, $vf31, $vf24w\n"
-                     "vmulax.xyzw ACC, $vf28, $vf25x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf25y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf25z\n"
-                     "vmaddw.xyzw $vf25, $vf31, $vf25w\n"
-                     "vmulax.xyzw ACC, $vf28, $vf26x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf26y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf26z\n"
-                     "vmaddw.xyzw $vf26, $vf31, $vf26w\n"
-                     "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                     "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                     "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                     "vmaddw.xyzw $vf27, $vf31, $vf27w\n"
-                     "sqc2     $vf24, 0(%2)\n"
-                     "sqc2     $vf25, 0x10(%2)\n"
-                     "sqc2     $vf26, 0x20(%2)\n"
-                     "sqc2     $vf27, 0x30(%2)"
-                     :
-                     : "r"(mat), "r"(modelMatrix), "r"(viewMatrix)
-                     : "memory");
+    VU0_ABM_MUL_MATRIX_SRC_FIRST(viewMatrix, mat, modelMatrix);
     op1_md_draw((OmdH *)mdl, &param);
 }
 
@@ -1041,14 +891,7 @@ void AbmapDrawNodesEamap(void)
     c = g_AbmapPlayerLinkPalettes[sel].core;
     __asm__(""); /* DEBT(ORDER): keep the table load ahead of the MMI colour scaling */
     /* col = (rgba of c) * col >> 7, per byte */
-    __asm__("pextlw %0, %1, %2" : "=r"(col) : "r"(col), "r"(col));
-    __asm__("pextlw %0, %1, %2" : "=r"(col) : "r"(col), "r"(col));
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c));
-    __asm__ volatile("pextlb %0, $0, %1" : "=r"(c) : "r"(c));
-    __asm__("pmulth %0, %1, %2" : "=r"(col) : "r"(c), "r"(col));
-    __asm__("psrlw %0, %1, 7" : "=r"(col) : "r"(col));
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(col) : "r"(col));
-    __asm__ volatile("ppacb %0, $0, %1" : "=r"(col) : "r"(col));
+    MMI_ABM_COLOR_SCALE_BY(col, c);
     view = viewMatrix;
     placement = placementMatrix;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
@@ -1073,53 +916,10 @@ void AbmapDrawNodesEamap(void)
 
                 MMI_ZERO_MAT4(modelMatrix);
                 modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = 1.0f;
-                __asm__ volatile(
-                    "addiu    $11, $0, 1\n\t"
-                    "lh       $8, 0(%0)\n\t"
-                    "lh       $9, 2(%0)\n\t"
-                    "lh       $10, 4(%0)\n\t"
-                    "pextlw   $8, $10, $8\n\t"
-                    "pextlw   $10, $11, $9\n\t"
-                    "pextlw   $8, $10, $8\n\t"
-                    "qmtc2.ni $8, $vf4\n\t"
-                    "vitof0.xyzw $vf4, $vf4\n\t"
-                    "sqc2     $vf4, 0(%1)"
-                    :
-                    : "r"(ent), "r"(trans)
-                    : "$8", "$9", "$10", "$11", "memory");
+                VU0_ABM_PACK_XYZ1(trans, ent);
                 mat = (u8 *)lpamng + off;
                 /* view = lpamng matrix (0x113D0) * model */
-                __asm__ volatile("lqc2     $vf28, 0(%0)\n"
-                                 "lqc2     $vf29, 0x10(%0)\n"
-                                 "lqc2     $vf30, 0x20(%0)\n"
-                                 "lqc2     $vf31, 0x30(%0)\n"
-                                 "lqc2     $vf24, 0(%1)\n"
-                                 "lqc2     $vf25, 0x10(%1)\n"
-                                 "lqc2     $vf26, 0x20(%1)\n"
-                                 "lqc2     $vf27, 0x30(%1)\n"
-                                 "vmulax.xyzw ACC, $vf28, $vf24x\n"
-                                 "vmadday.xyzw ACC, $vf29, $vf24y\n"
-                                 "vmaddaz.xyzw ACC, $vf30, $vf24z\n"
-                                 "vmaddw.xyzw $vf24, $vf31, $vf24w\n"
-                                 "vmulax.xyzw ACC, $vf28, $vf25x\n"
-                                 "vmadday.xyzw ACC, $vf29, $vf25y\n"
-                                 "vmaddaz.xyzw ACC, $vf30, $vf25z\n"
-                                 "vmaddw.xyzw $vf25, $vf31, $vf25w\n"
-                                 "vmulax.xyzw ACC, $vf28, $vf26x\n"
-                                 "vmadday.xyzw ACC, $vf29, $vf26y\n"
-                                 "vmaddaz.xyzw ACC, $vf30, $vf26z\n"
-                                 "vmaddw.xyzw $vf26, $vf31, $vf26w\n"
-                                 "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                                 "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                                 "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                                 "vmaddw.xyzw $vf27, $vf31, $vf27w\n"
-                                 "sqc2     $vf24, 0(%2)\n"
-                                 "sqc2     $vf25, 0x10(%2)\n"
-                                 "sqc2     $vf26, 0x20(%2)\n"
-                                 "sqc2     $vf27, 0x30(%2)"
-                                 :
-                                 : "r"(mat), "r"(modelMatrix), "r"(view)
-                                 : "memory");
+                VU0_ABM_MUL_MATRIX_SRC_FIRST(view, mat, modelMatrix);
                 {
                     int k = sizeof(AbmNodeIcon); /* DEBT(FAKE): size loaded before the index (register order) */
 
@@ -1305,8 +1105,7 @@ void AbmapDrawNodeHalos(void)
                         v = (int)((float)*dp * (eff_sin_t[((u32)(ang + rec->reversedIndex) >> 4) & 0xFFF] * 0.15f));
                         v += 0x60;
                         v += k >> 3;
-                        __asm__("pextlw %0, %1, %2" : "=r"(v) : "r"(v), "r"(v));
-                        __asm__("pextlw %0, %1, %2" : "=r"(bright) : "r"(v), "r"(v));
+                        MMI_ABM_SPLAT(bright, v, v);
                     }
                     param.drawId = alpha8 | 0x64;
                     fc = 0.0008f;
@@ -1380,39 +1179,6 @@ void abmap_free_draw_work(void) {
 typedef struct { s64 col; s64 one; s64 xy; int z; int f; s64 xy2; int z2; int f2; } AbmStrip5Vtx;
 typedef struct { s64 tag[2]; AbmStrip5Vtx v[5]; } AbmStrip5Pkt;
 
-/* Tier 1.5 (docs/ASM_POLICY.md): the inline VU0 helpers of this function, one straight-line block per operation.
- *   VU0_ABM_PERSP_DIV_TO(dst, src, w)  dst = (src.xyz / w, src.w), w a float
- *   VU0_ABM_CLIP_XY(flag, p, lim)      VU0 status flags of p.xy against 0 ($vf4 must hold 0) and the limit pair lim
- *   VU0_ABM_FTOI4_XY(dst, src)         dst.xy = 28.4 fixed point of src.xy */
-#define VU0_ABM_PERSP_DIV_TO(dst, src, w) \
-    __asm__ volatile( \
-        "lqc2 $vf4, 0x0(%1)\n" \
-        "qmtc2.ni %2, $vf5\n" \
-        "vdiv Q, $vf0w, $vf5x\n" \
-        "vwaitq\n" \
-        "vmulq.xyz $vf4, $vf4, Q\n" \
-        "sqc2 $vf4, 0x0(%0)" \
-        : : "r"(dst), "r"(src), "r"(w) : "memory")
-#define VU0_ABM_CLIP_XY(flag, p, lim) \
-    __asm__ volatile( \
-        "lqc2 $vf7, 0x0(%1)\n" \
-        "qmtc2.ni %2, $vf6\n" \
-        "ctc2.ni $0, $vi16\n" \
-        "vsub.xyw $vf5, $vf7, $vf4\n" \
-        "vsub.xy $vf5, $vf6, $vf7\n" \
-        "vnop\n" \
-        "vnop\n" \
-        "vnop\n" \
-        "vnop\n" \
-        "vnop\n" \
-        "cfc2.ni %0, $vi16" \
-        : "=r"(flag) : "r"(p), "r"(lim) : "memory")
-#define VU0_ABM_FTOI4_XY(dst, src) \
-    __asm__ volatile( \
-        "lqc2 $vf8, 0x0(%1)\n" \
-        "vftoi4.xy $vf7, $vf8\n" \
-        "sqc2 $vf7, 0x0(%0)" \
-        : : "r"(dst), "r"(src) : "memory")
 /* one doubling step along an edge: the edge vector is doubled, the point becomes an offset from point 0 */
 #define STEP_25D7E8(o, d, base) \
     (o)[0] += (o)[0]; (d).x += (base).x; (d).y += (base).y; (o)[1] += (o)[1]
@@ -1451,7 +1217,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
         return;
     }
     VU0_ABM_PERSP_DIV_TO(o0, o0, qa);
-    __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0");
+    VU0_ABM_CLEAR_LOW();
     c = 0x4580000045800000ULL;
     VU0_ABM_CLIP_XY(flag, o0, c);
     if (flag & 0xC0) {
@@ -1543,7 +1309,7 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
             return;
         }
         VU0_ABM_PERSP_DIV_TO(o0, o0, qb);
-        __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0");
+        VU0_ABM_CLEAR_LOW();
     c = 0x4580000045800000ULL;
     VU0_ABM_CLIP_XY(flag, o0b, c);
         if (flag & 0xC0) {
@@ -1612,50 +1378,9 @@ void AbmapDrawLink(AbmPlainStrip *w, AbmLinkSample *src, int n)
 typedef struct { s64 col; s64 one; s64 xy; int z; int f; s64 xy2; int z2; int f2; } AbmStripVtx;
 typedef struct { s64 tag[2]; AbmStripVtx v[7]; } AbmStripPkt;
 
-#define XFORM1_25DFD0(src, mat, dst) \
-    __asm__ volatile("lqc2     $vf27, 0(%0)\n" \
-                     "lqc2     $vf28, 0(%1)\n" \
-                     "lqc2     $vf29, 0x10(%1)\n" \
-                     "lqc2     $vf30, 0x20(%1)\n" \
-                     "lqc2     $vf31, 0x30(%1)\n" \
-                     "vmulax.xyzw ACC, $vf28, $vf27x\n" \
-                     "vmadday.xyzw ACC, $vf29, $vf27y\n" \
-                     "vmaddaz.xyzw ACC, $vf30, $vf27z\n" \
-                     "vmaddw.xyzw $vf26, $vf31, $vf0w\n" \
-                     "sqc2     $vf26, 0(%2)" \
-                     : : "r"(src), "r"(mat), "r"(dst) : "memory")
-#define XFORM3_25DFD0(src, mat, dst) XFORM1_25DFD0(src, mat, dst)
-#define XFORM2_25DFD0(src, mat, dst) XFORM1_25DFD0(src, mat, dst)
-#define PDIV_25DFD0(qv, p, R) { \
+#define PDIV_25DFD0(qv, p) { \
     float q_ = (qv); \
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n" \
-                     "qmtc2.ni %1, $vf5\n" \
-                     "vdiv     Q, $vf0w, $vf5x\n" \
-                     "vwaitq\n" \
-                     "vmulq.xyz $vf4, $vf4, Q\n" \
-                     "sqc2     $vf4, 0(%0)" \
-                     : : "r"(p), "r"(q_) : "memory"); }
-#define CLIP_25DFD0(c, p, flag) \
-    __asm__ volatile("vsub.xyzw $vf4, $vf0, $vf0"); \
-    c = 0x4580000045800000ULL; \
-    __asm__ volatile("lqc2     $vf7, 0(%1)\n" \
-                     "qmtc2.ni %2, $vf6\n" \
-                     "ctc2.ni  $0, $vi16\n" \
-                     "vsub.xyw $vf5, $vf7, $vf4\n" \
-                     "vsub.xy  $vf5, $vf6, $vf7\n" \
-                     "vnop\n" \
-                     "vnop\n" \
-                     "vnop\n" \
-                     "vnop\n" \
-                     "vnop\n" \
-                     "cfc2.ni  %0, $vi16" \
-                     : "=r"(flag) : "r"(p), "r"(c) : "memory")
-#define FTOI_25DFD0(src, dst) \
-    __asm__ volatile("lqc2     $vf8, 0(%0)\n" \
-                     "vftoi4.xy $vf7, $vf8\n" \
-                     "sqc2     $vf7, 0(%1)" \
-                     : : "r"(src), "r"(dst) : "memory")
-
+    VU0_ABM_PERSP_DIV(p, q_); }
 #define STEP_25DFD0(o, d, base) \
     (o)[0] += (o)[0]; (d).pos.x += (base).pos.x; (d).pos.y += (base).pos.y; (o)[1] += (o)[1]
 
@@ -1685,15 +1410,17 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         u8 *mat;
         r2 = 0x113D0;
         mat = (u8 *)lpamng + r2;
-        XFORM1_25DFD0(w, mat, o0b);
+        VU0_ABM_APPLY_POINT_SRC_FIRST(o0b, mat, w);
     }
     qa = w->projected[0][3];
     z = 0.0f;
     if (qa <= z) {
         return;
     }
-    PDIV_25DFD0(qa, o0, "$f0")
-    CLIP_25DFD0(c, o0, flag);
+    PDIV_25DFD0(qa, o0)
+    VU0_ABM_CLEAR_LOW();
+    c = 0x4580000045800000ULL;
+    VU0_ABM_CLIP_XY(flag, o0, c);
     if (flag & 0xC0) {
         return;
     }
@@ -1704,9 +1431,9 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     v1 = w->input[1];
     {
         u8 *mat = lpamng->m11490;
-        XFORM2_25DFD0(v1, mat, o1);
+        VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, v1);
     }
-    PDIV_25DFD0(w->projected[0][3], o1, "$f0")
+    PDIV_25DFD0(w->projected[0][3], o1)
     *(u64 *)w->input[2] = src->pairs[2];
     o2 = w->projected[2];
     v2 = w->input[2];
@@ -1714,22 +1441,22 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
     w->input[2][3] = one;
     {
         u8 *mat = lpamng->m11490;
-        XFORM2_25DFD0(v2, mat, o2);
+        VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, v2);
     }
-    PDIV_25DFD0(w->projected[0][3], o2, "$f0")
-    FTOI_25DFD0(o0, &w->previous[0]);
-    FTOI_25DFD0(o1, &w->previous[1]);
+    PDIV_25DFD0(w->projected[0][3], o2)
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[0], o0);
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[1], o1);
     STEP_25DFD0(w->projected[1], w->previous[1], w->previous[0]);
-    FTOI_25DFD0(o1, &w->previous[3]);
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[3], o1);
     STEP_25DFD0(w->projected[1], w->previous[3], w->previous[0]);
-    FTOI_25DFD0(o1, &w->previous[5]);
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[5], o1);
     w->previous[5].pos.x += w->previous[0].pos.x;
     w->previous[5].pos.y += w->previous[0].pos.y;
-    FTOI_25DFD0(o2, &w->previous[2]);
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[2], o2);
     STEP_25DFD0(w->projected[2], w->previous[2], w->previous[0]);
-    FTOI_25DFD0(o2, &w->previous[4]);
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[4], o2);
     STEP_25DFD0(w->projected[2], w->previous[4], w->previous[0]);
-    FTOI_25DFD0(o2, &w->previous[6]);
+    VU0_ABM_FTOI4_XY_SRC_FIRST(&w->previous[6], o2);
     w->previous[6].pos.x += w->previous[0].pos.x;
     w->previous[6].pos.y += w->previous[0].pos.y;
     cnt = n - 1;
@@ -1792,45 +1519,47 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         *(u64 *)w->input[0] = s->pairs[0];
         {
             u8 *mat = lpamng->m113D0;
-            XFORM1_25DFD0(w, mat, o0b);
+            VU0_ABM_APPLY_POINT_SRC_FIRST(o0b, mat, w);
         }
         qb = w->projected[0][3];
         if (qb <= 0.0f) {
             return;
         }
-        PDIV_25DFD0(qb, o0, "$f1")
-        CLIP_25DFD0(c, o0b, flag);
+        PDIV_25DFD0(qb, o0)
+        VU0_ABM_CLEAR_LOW();
+        c = 0x4580000045800000ULL;
+        VU0_ABM_CLIP_XY(flag, o0b, c);
         if (flag & 0xC0) {
             return;
         }
         *(u64 *)w->input[1] = s->pairs[1];
         {
             u8 *mat = lpamng->m11490;
-            XFORM3_25DFD0(v1, mat, o1);
+            VU0_ABM_APPLY_POINT_SRC_FIRST(o1, mat, v1);
         }
-        PDIV_25DFD0(w->projected[0][3], o1, "$f0")
+        PDIV_25DFD0(w->projected[0][3], o1)
         *(u64 *)w->input[2] = s->pairs[2];
         {
             u8 *mat = lpamng->m11490;
-            XFORM3_25DFD0(v2, mat, o2);
+            VU0_ABM_APPLY_POINT_SRC_FIRST(o2, mat, v2);
         }
-        PDIV_25DFD0(w->projected[0][3], o2, "$f0")
-        FTOI_25DFD0(o0, &w->current[0]);
-        FTOI_25DFD0(o1, &w->current[1]);
+        PDIV_25DFD0(w->projected[0][3], o2)
+        VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[0], o0);
+        VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[1], o1);
         STEP_25DFD0(w->projected[1], w->current[1], w->current[0]);
-        FTOI_25DFD0(o1, &w->current[3]);
+        VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[3], o1);
         STEP_25DFD0(w->projected[1], w->current[3], w->current[0]);
-        FTOI_25DFD0(o1, &w->current[5]);
+        VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[5], o1);
         w->current[5].pos.x += w->current[0].pos.x;
         w->current[5].pos.y += w->current[0].pos.y;
-        FTOI_25DFD0(o2, &w->current[2]);
+        VU0_ABM_FTOI4_XY_SRC_FIRST(&w->current[2], o2);
         STEP_25DFD0(w->projected[2], w->current[2], w->current[0]);
         {
             AbmScreenPoint *d = &w->current[4];
-            FTOI_25DFD0(o2, d);
+            VU0_ABM_FTOI4_XY_SRC_FIRST(d, o2);
             STEP_25DFD0(w->projected[2], w->current[4], w->current[0]);
             d = &w->current[6];
-            FTOI_25DFD0(o2, d);
+            VU0_ABM_FTOI4_XY_SRC_FIRST(d, o2);
         }
         x = g_AbmapPacketBufIndex ^ 1;
         p = (AbmStripPkt *)g_AbmapGifPackets[x];
@@ -1887,13 +1616,8 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
         }
     } while (cnt != 0);
 }
-#undef XFORM1_25DFD0
-#undef XFORM2_25DFD0
-#undef XFORM3_25DFD0
 #undef PDIV_25DFD0
-#undef CLIP_25DFD0
 #undef STEP_25DFD0
-#undef FTOI_25DFD0
 
 void abmap_send_gs_reg(s64 a, s64 b);
 
@@ -1911,7 +1635,7 @@ void AbmapDrawLinks(void)
     WorkEnt2 *ent;
     int mask;
     int n;
-    int fac;
+    AbmWeight4 fac;
     int t;
     u32 v;
     float f;
@@ -1922,8 +1646,7 @@ void AbmapDrawLinks(void)
     mask = (1 << base->currentPlayer) & 0xFF;
     n = base->count2;
     ent = base->ents2;
-    __asm__ volatile("pextlw %0, %1, %2" : "=r"(fac) : "r"(t), "r"(t));
-    __asm__ volatile("pextlw %0, %1, %2" : "=r"(fac) : "r"(fac), "r"(fac));
+    MMI_ABM_SPLAT_V(fac, fac, t);
     {
         register int k __asm__("$3") = 0x3000; /* DEBT(REG) */
 
@@ -2027,19 +1750,7 @@ void AbmapProjectGrid(void)
     for (v0[1] = -2336.0f; v0[1] <= 2080.0f; v0[1] += 256.0f) {
         for (v0[0] = -2560.0f; v0[0] <= 2560.0f; v0[0] += 256.0f) {
             u8 *mtx = lpamng->m113D0;
-            __asm__ volatile("lqc2     $vf27, 0x0(%0)\n"
-                             "lqc2     $vf28, 0x0(%1)\n"
-                             "lqc2     $vf29, 0x10(%1)\n"
-                             "lqc2     $vf30, 0x20(%1)\n"
-                             "lqc2     $vf31, 0x30(%1)\n"
-                             "vmulax.xyzw ACC, $vf28, $vf27x\n"
-                             "vmadday.xyzw ACC, $vf29, $vf27y\n"
-                             "vmaddaz.xyzw ACC, $vf30, $vf27z\n"
-                             "vmaddw.xyzw $vf26, $vf31, $vf0w\n"
-                             "sqc2     $vf26, 0x0(%2)"
-                             :
-                             : "r"(v0), "r"(mtx), "r"(v1p)
-                             : "memory");
+            VU0_ABM_APPLY_POINT_SRC_FIRST(v1p, mtx, v0);
             if (v1[3] > z0) {
                 u32 bits;
                 u32 qbits;
@@ -2049,40 +1760,14 @@ void AbmapProjectGrid(void)
 
                 /* DEBT(FAKE): Explicit MIPS_MFC1 keeps mfc1 in v0 instead of t3 for v1[3] perspective divide. */
                 MIPS_MFC1(bits, v1[3]);
-                __asm__ volatile("lqc2 $vf4, 0x0(%0)" : : "r"(v1p) : "memory");
-                __asm__ volatile("qmtc2.ni %0, $vf5" : : "r"(bits));
-                __asm__ volatile("vdiv Q, $vf0w, $vf5x");
-                __asm__ volatile("vwaitq");
-                __asm__ volatile("vmulq.xyzw $vf4, $vf4, Q");
-                __asm__ volatile("vaddq.x $vf10, $vf0, Q");
-                __asm__ volatile("qmfc2.ni %0, $vf10" : "=r"(qbits));
-                __asm__ volatile("sqc2 $vf4, 0x0(%0)" : : "r"(v1p) : "memory");
-                __asm__("mtc1 %1, %0" : "=f"(qf) : "r"(qbits));
-                c = 0x44E0000044D80000ULL;
-                __asm__ volatile("qmtc2.ni %0, $vf4" : : "r"(c));
-                c = 0x4510000045140000ULL;
-                __asm__ volatile("lqc2     $vf7, 0x0(%1)\n"
-                                 "qmtc2.ni %2, $vf5\n"
-                                 "ctc2.ni  $0, $vi16\n"
-                                 "vsub.xy  $vf6, $vf7, $vf4\n"
-                                 "vsub.xy  $vf6, $vf5, $vf7\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "vnop\n"
-                                 "cfc2.ni  %0, $vi16"
-                                 : "=r"(cflag)
-                                 : "r"(v1p), "r"(c)
-                                 : "memory");
+                VU0_ABM_PERSP_DIV_Q(v1p, bits, qbits);
+                MIPS_MTC1(qf, qbits);
+                c = ABM_SCREEN_LOW;
+                VU0_ABM_SET_LOW(c);
+                c = ABM_SCREEN_HIGH;
+                VU0_ABM_RANGE_XY(cflag, v1p, c);
                 *cp++ = cflag & 0xC0;
-                __asm__ volatile("lqc2     $vf8, 0x0(%0)\n"
-                                 "vftoi4.xy $vf7, $vf8\n"
-                                 "vftoi0.zw $vf7, $vf8\n"
-                                 "sqc2     $vf7, 0x0(%1)"
-                                 :
-                                 : "r"(v1p), "r"(dst)
-                                 : "memory");
+                VU0_ABM_FTOI4XY(dst, v1p);
                 dst->q = qf;
             } else {
                 *cp++ = 0xFF;
@@ -2323,76 +2008,28 @@ void AbmapDrawGridMarks(void)
 
                 fa = v->q;
                 d0 = &p->a.v[0];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5\n"
-                                 "vmulx.xyz $vf4, $vf4, $vf5x"
-                                 :
-                                 : "r"(s0), "r"(fa)
-                                 : "memory");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d0) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d0, s0, fa);
                 fa = v1->q;
                 d1 = &p->a.v[1];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5"
-                                 :
-                                 : "r"(s1), "r"(fa)
-                                 : "memory");
-                __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d1) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d1, s1, fa);
                 fa = v2->q;
                 d2 = &p->a.v[2];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5"
-                                 :
-                                 : "r"(s2), "r"(fa)
-                                 : "memory");
-                __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d2) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d2, s2, fa);
                 fa = v3->q;
                 d3 = &p->a.v[3];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5"
-                                 :
-                                 : "r"(s3), "r"(fa)
-                                 : "memory");
-                __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d3) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d3, s3, fa);
                 fb = v->q;
                 d4 = &p->b.v[0];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5"
-                                 :
-                                 : "r"(s4), "r"(fb)
-                                 : "memory");
-                __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d4) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d4, s4, fb);
                 fa = v1->q;
                 d5 = &p->b.v[1];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5"
-                                 :
-                                 : "r"(s5), "r"(fa)
-                                 : "memory");
-                __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d5) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d5, s5, fa);
                 fb = v2->q;
                 d6 = &p->b.v[2];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5"
-                                 :
-                                 : "r"(s6), "r"(fb)
-                                 : "memory");
-                __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d6) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d6, s6, fb);
                 fa = v3->q;
                 d7 = &p->b.v[3];
-                __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                                 "qmtc2.ni %1, $vf5"
-                                 :
-                                 : "r"(s7), "r"(fa)
-                                 : "memory");
-                __asm__ volatile("vmulx.xyz $vf4, $vf4, $vf5x");
-                __asm__ volatile("sqc2     $vf4, 0(%0)" : : "r"(d7) : "memory");
+                VU0_ABM_SCALE_ST_SPLIT(d7, s7, fa);
 
                 p->a.v[0].rgba.q = p->a.v[1].rgba.q = p->a.v[2].rgba.q = p->a.v[3].rgba.q =
                     p->b.v[0].rgba.q = p->b.v[1].rgba.q = p->b.v[2].rgba.q = p->b.v[3].rgba.q = col.q;
@@ -2410,7 +2047,7 @@ void AbmapDrawGridMarks(void)
                     u32 four = 4;
 
                     *stat = four;
-                    *madr = (u32)p | hi;
+                    *madr = (u32)(uptr)p | hi;
                     *qp = qwc;
                     *cp = 0x100;
                 }
@@ -2430,7 +2067,7 @@ void AbmapDrawBoard(void)
     float placementMatrix[16] __attribute__((aligned(16)));
     OpMdDrawReq param;
     float *view;
-    int flags;
+    uptr flags;
     GlobalWork **manager = &lpamng;
     SaveMenu *menu = MsGetSaveMenu();
 
@@ -2500,7 +2137,7 @@ void abmap_draw_chr_rings_and_labels(void)
     u32 *tblp;
     u32 ang;
     u32 ang0;
-    register int flags __asm__("$6"); /* DEBT(REG): materialize the work buffer address before packet setup */
+    register uptr flags __asm__("$6"); /* DEBT(REG): materialize the work buffer address before packet setup */
     int k = sizeof(AbmGridPoint);
     int i, n;
     float z;
@@ -2554,7 +2191,7 @@ void abmap_draw_chr_rings_and_labels(void)
         c = 0x24;
         __asm__("" :  : "r"(x), "r"(c), "r"(ang)); /* DEBT(ORDER): no instruction; both temporaries are set up first */
         /* DEBT(FAKE): the original loads the two halves of the table address apart (lui here, addiu before the loop) */
-        __asm__("lui %0, %%hi(g_AbmapChrRingColorTable)" : "=r"(thi));
+        MIPS_HI(thi, g_AbmapChrRingColorTable);
         __asm__(""); /* DEBT(ORDER): keep flags live through the split table address load */
         vp = x;
         z = 0.0f;
@@ -2562,7 +2199,7 @@ void abmap_draw_chr_rings_and_labels(void)
         param.flags = c;
         ang = ang0;
         modelMatrix[15] = 1.0f;
-        __asm__("addiu %0, %1, %%lo(g_AbmapChrRingColorTable)" : "=r"(tblp) : "r"(thi));
+        MIPS_LO(tblp, thi, g_AbmapChrRingColorTable);
     }
     for (n = 0; n < 8; n++, e++, ang += 0x2000, tblp++) {
         if (e->radius > z) {
@@ -2589,34 +2226,7 @@ void abmap_draw_chr_rings_and_labels(void)
             mat = lpamng->m113D0;
             *(u64 *)&modelMatrix[12] = *(u64 *)&e->x; /* DEBT(CAST): Copy the two position floats in one 64-bit transfer. */
             modelMatrix[0] = modelMatrix[5] = modelMatrix[10] = s;
-            __asm__ volatile("lqc2 $vf28, 0(%0)" : : "r"(mat) : "memory");
-            __asm__ volatile("lqc2 $vf29, 0x10(%0)" : : "r"(mat) : "memory");
-            __asm__ volatile("lqc2 $vf30, 0x20(%0)" : : "r"(mat) : "memory");
-            __asm__ volatile("lqc2 $vf31, 0x30(%0)" : : "r"(mat) : "memory");
-            __asm__ volatile("lqc2 $vf24, 0(%0)" : : "r"(model) : "memory");
-            __asm__ volatile("lqc2 $vf25, 0x10(%0)" : : "r"(model) : "memory");
-            __asm__ volatile("lqc2 $vf26, 0x20(%0)" : : "r"(model) : "memory");
-            __asm__ volatile("lqc2 $vf27, 0x30(%0)" : : "r"(model) : "memory");
-            __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf24x");
-            __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf24y");
-            __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf24z");
-            __asm__ volatile("vmaddw.xyzw $vf24, $vf31, $vf24w");
-            __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf25x");
-            __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf25y");
-            __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf25z");
-            __asm__ volatile("vmaddw.xyzw $vf25, $vf31, $vf25w");
-            __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf26x");
-            __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf26y");
-            __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf26z");
-            __asm__ volatile("vmaddw.xyzw $vf26, $vf31, $vf26w");
-            __asm__ volatile("vmulax.xyzw ACC, $vf28, $vf27x");
-            __asm__ volatile("vmadday.xyzw ACC, $vf29, $vf27y");
-            __asm__ volatile("vmaddaz.xyzw ACC, $vf30, $vf27z");
-            __asm__ volatile("vmaddw.xyzw $vf27, $vf31, $vf27w");
-            __asm__ volatile("sqc2 $vf24, 0(%0)" : : "r"(view) : "memory");
-            __asm__ volatile("sqc2 $vf25, 0x10(%0)" : : "r"(view) : "memory");
-            __asm__ volatile("sqc2 $vf26, 0x20(%0)" : : "r"(view) : "memory");
-            __asm__ volatile("sqc2 $vf27, 0x30(%0)" : : "r"(view) : "memory");
+            VU0_ABM_MUL_MATRIX_SPLIT(view, mat, model);
             op1_md_draw((OmdH *)g_AbmapChrRingModel, &param);
         }
     }
@@ -2642,33 +2252,11 @@ void abmap_draw_chr_rings_and_labels(void)
                     u32 cflag;
                     u64 c;
 
-                    __asm__ volatile("mfc1     $3, %1\n"
-                                     "lqc2     $vf4, 0(%0)\n"
-                                     "qmtc2.ni $3, $vf5\n"
-                                     "vdiv     Q, $vf0w, $vf5x\n"
-                                     "vwaitq\n"
-                                     "vmulq.xyz $vf4, $vf4, Q\n"
-                                     "sqc2     $vf4, 0(%0)"
-                                     :
-                                     : "r"(v2), "f"(w->projected[0][3])
-                                     : "$3", "memory");
-                    c = 0x44E0000044D80000ULL;
-                    __asm__ volatile("qmtc2.ni %0, $vf4" : : "r"(c));
-                    c = 0x4510000045140000ULL;
-                    __asm__ volatile("lqc2     $vf7, 0(%1)\n"
-                                     "qmtc2.ni %2, $vf5\n"
-                                     "ctc2.ni  $0, $vi16\n"
-                                     "vsub.xy  $vf6, $vf7, $vf4\n"
-                                     "vsub.xy  $vf6, $vf5, $vf7\n"
-                                     "vnop\n"
-                                     "vnop\n"
-                                     "vnop\n"
-                                     "vnop\n"
-                                     "vnop\n"
-                                     "cfc2.ni  %0, $vi16"
-                                     : "=r"(cflag)
-                                     : "r"(v2), "r"(c)
-                                     : "memory");
+                    VU0_ABM_PERSP_DIV_V1(v2, w->projected[0][3]);
+                    c = ABM_SCREEN_LOW;
+                    VU0_ABM_SET_LOW(c);
+                    c = ABM_SCREEN_HIGH;
+                    VU0_ABM_RANGE_XY(cflag, v2, c);
                     if ((cflag & 0xC0) == 0) {
                         VU0_ABM_FTOI4XY(w->previous, v2);
                         pp->x = (w->previous[0].x + e->labelOffsetX16) >> 4;
@@ -2991,10 +2579,10 @@ void eiAbmDrawImmediate(void)
     abmap_send_zbuf_packet();
     AbmapProjectGrid();
     AbmapDrawGridCells();
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 0, 1, 0x100);
+    op_oef2_tex_clut_cue_multi(g_AbmapOef, 0, 1, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
     AbmapDrawMap();
-    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)g_AbmapOef, 2, 2, 0x100);
+    op_oef2_tex_clut_cue_multi(g_AbmapOef, 2, 2, 0x100);
     op_oef2_tex_clut_cue_trans(0x100);
     AbmapDrawNodesEamap();
     AbmapDrawBoard();

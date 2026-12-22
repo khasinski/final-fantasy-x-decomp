@@ -18,7 +18,7 @@ extern u8 D_01B0BC30[];
 extern Ovl09209State_01b032b0 *D_01B0BD58;
 
 extern void func_01B02FF0(void *);
-extern void func_01B07648(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 static inline void copy_vec(void *dst, void *src)
 {
@@ -30,7 +30,7 @@ void func_01B032B0(void)
     Ovl09209State_01b032b0 *s = D_01B0BD58;
     P8PObj *it = &s->items[s->idx62AC];
 
-    func_01B07648(D_01B0BC30, it, s->idx62AC, 0, 0, 0, 0.18f);
+    particle_mgr_start(D_01B0BC30, it, s->idx62AC, 0, 0, 0, 0.18f);
     copy_vec(&it->trans.f, &s->vec9F0);
     it->rot.v.y = s->f6278;
     it->offset.v.z = 90.0f;
@@ -42,7 +42,7 @@ void func_01B03350(void)
     P8PObj *it = &D_01B0BD58->items[1];
     Ovl09209State_01b032b0 *s = D_01B0BD58;
 
-    func_01B07648(D_01B0BC30, it, 1, 0, 0, 0, 0.13f);
+    particle_mgr_start(D_01B0BC30, it, 1, 0, 0, 0, 0.13f);
     copy_vec(&s->items[1].trans.f, &s->vec9E0);
     it->rot.v.y = s->f6278;
     it->offset.v.z = -5.0f;

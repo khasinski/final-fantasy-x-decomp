@@ -5,14 +5,14 @@ extern u8 D_01C39C50[];
 
 OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
-void func_01B00B48(OvlR6Obj *);
+void opus_ovl_init(OvlR6Obj *);
 void op_oef2_set(Oef2Hdr *, void *);
 extern u8 D_01B78F10[];
-#define SHARED_FN func_01B01588
+#define SHARED_FN opus_ovl_boot_with_bank
 #define SHARED_S1 D_01C39C50
 #define SHARED_S2 D_01B0D960
 #define SHARED_S3 D_01B78F10
-#define SHARED_S4 func_01B00B48
+#define SHARED_S4 opus_ovl_init
 #include "shared/func_01B01498_09198.inc.c"
 #undef SHARED_FN
 #undef SHARED_S1

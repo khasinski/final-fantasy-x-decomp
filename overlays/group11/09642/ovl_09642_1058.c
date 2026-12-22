@@ -17,9 +17,9 @@ extern P8Motion D_01B09128;
 extern Scene9642 *D_01B09148;
 extern void *D_01B0914C;
 
-extern int func_01B03B78(P8Motion *);
-extern void func_01B04718(P8Task *);
-extern void func_01B05D80(void);
+extern int effect_motion_seq_update(P8Motion *);
+extern void effect_task_free(P8Task *);
+extern void shape_draw_work_reset(void);
 extern void func_01B065A8(void);
 extern int func_01B07FA8(EffectScript *);
 
@@ -28,7 +28,7 @@ void func_01B01058(P8Task *a0)
     Scene9642 *w = D_01B09148;
     int r;
 
-    func_01B05D80();
+    shape_draw_work_reset();
     D_01B00BC4 = D_01B0914C;
     r = func_01B07FA8(&D_01B09028);
     func_01B07FA8(&D_01B09088);
@@ -36,12 +36,12 @@ void func_01B01058(P8Task *a0)
         copy_vec4_a3(w->transforms[0].r[3].f, w->poses[0].position.f);
         copy_vec4_a3(w->transforms[1].r[3].f, w->poses[1].position.f);
         copy_vec4_a3(w->transforms[2].r[3].f, w->poses[2].position.f);
-        func_01B03B78(&D_01B090E8);
-        func_01B03B78(&D_01B09108);
-        func_01B03B78(&D_01B09128);
+        effect_motion_seq_update(&D_01B090E8);
+        effect_motion_seq_update(&D_01B09108);
+        effect_motion_seq_update(&D_01B09128);
         func_01B065A8();
     } else {
         w->finished = 1;
-        func_01B04718(a0);
+        effect_task_free(a0);
     }
 }

@@ -1079,12 +1079,7 @@ void yiRender_draw(void *p, int v)
     m90[5] = s->f68210[1];
     m90[10] = s->f68210[2];
     sceVu0MulMatrix(m90, s->m67F90, m90);
-    __asm__ volatile("lqc2     $vf1, 0x0(%0)\n"
-                     "lqc2     $vf2, 0x10(%0)\n"
-                     "lqc2     $vf3, 0x20(%0)\n"
-                     "lqc2     $vf4, 0x30(%0)"
-                     :
-                     : "r"(m90));
+    VU0_LOAD_MATRIX_ROWS_NM(m90);
     sceVu0UnitMatrix(m90);
     m90[0] = s->f68210[0];
     m90[5] = s->f68210[1];
@@ -1175,12 +1170,7 @@ void yiRender_draw(void *p, int v)
         }
         sceVu0MulMatrix(m90, s->ent[i].m10, s->m67DB0);
         sceVu0MulMatrix(m90, s->m67F90, m90);
-        __asm__ volatile("lqc2     $vf1, 0x0(%0)\n"
-                         "lqc2     $vf2, 0x10(%0)\n"
-                         "lqc2     $vf3, 0x20(%0)\n"
-                         "lqc2     $vf4, 0x30(%0)"
-                         :
-                         : "r"(m90));
+        VU0_LOAD_MATRIX_ROWS_NM(m90);
         node = s->ent[i].head;
         while (node != 0) {
             if (node->qwc > 0xFFFF) {

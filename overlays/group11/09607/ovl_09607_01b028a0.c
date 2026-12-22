@@ -5,8 +5,8 @@ extern ParticleObjectConfig D_01B00E98;
 extern u8 D_01B0BB70[];
 extern ParticleScene9607 *D_01B0BC98;
 
-void func_01B05D60(int a0, int a1);
-extern s32 func_01B072F0(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+void effect_target_set_damage_motion(int a0, int a1);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 void func_01B0A9A0(ColorTrack *a0, int a1);
 void func_01B0AB10(BlurTrack *a0, int a1);
 void func_01B0AC18(ParticleShake *a0, int a1);
@@ -57,7 +57,7 @@ void func_01B028A0(void)
     sh->curve[0][2] = 0;
 
     s = &w->sourceModel;
-    func_01B072F0(D_01B0BB70, s, 5, 0, 0, 0, 0.15f);
+    particle_mgr_start(D_01B0BB70, s, 5, 0, 0, 0, 0.15f);
     {
         float *p = s->position;
         copy_vec(p, w->ground);
@@ -67,7 +67,7 @@ void func_01B028A0(void)
     }
 
     s = &w->groundModel;
-    func_01B072F0(D_01B0BB70, s, 4, 0, 0, 0, 0.5f);
+    particle_mgr_start(D_01B0BB70, s, 4, 0, 0, 0, 0.5f);
     {
         float *p = s->position;
         MMI_COPY_VEC_A3(p, w->ground);
@@ -76,6 +76,6 @@ void func_01B028A0(void)
     s->position[1] -= 20.0f;
 
     for (i = 0; i < D_01B00E98.count; i++) {
-        func_01B05D60(i, 6);
+        effect_target_set_damage_motion(i, 6);
     }
 }

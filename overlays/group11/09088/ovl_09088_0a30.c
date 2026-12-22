@@ -23,7 +23,7 @@ void func_01B00A30(int a0_in)
     i = 0;
     sum = zero;
     ctx->caster = MsGetEff2Chr(a0);
-    ctx->casterObj = func_01B01BF0(ctx->caster);
+    ctx->casterObj = effect_chr_get_handle(ctx->caster);
     p = MsGetTargetList(a0, &ctx->count);
     if (ctx->count > zero) {
         /* DEBT(ORDER): EE GCC keeps one pointer per damage output. A single
@@ -35,7 +35,7 @@ void func_01B00A30(int a0_in)
             u8 id = p[i];
             int n;
             ctx->ids[i] = id;
-            ctx->byId.objects[id] = func_01B01BF0(id);
+            ctx->byId.objects[id] = effect_chr_get_handle(id);
             n = MsGetDamageInfo(a0, id, pa, pb, pc);
             pc[1] = n; /* hits follows the third damage output. */
             sum += n;

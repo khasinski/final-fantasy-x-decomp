@@ -7,26 +7,26 @@ typedef struct {
 } Work1E58;
 
 extern Work1E58 *D_01B0A5F0;
-extern void *func_01B03910(int);
-extern void func_01B04D38(int, int);
-extern void func_01B05060(int);
+extern void *effect_target_get_handle(int);
+extern void effect_target_set_org_mtx(int, int);
+extern void effect_chr_load_start(int);
 
 void func_01B01E58(void)
 {
     Work1E58 *w = D_01B0A5F0;
     Sg_SetPause(0);
-    Ch_Dispose(func_01B03910(1));
+    Ch_Dispose(effect_target_get_handle(1));
     if (w->w1F1C != -1) {
-        Ch_Dispose(func_01B03910(2));
+        Ch_Dispose(effect_target_get_handle(2));
     }
-    func_01B04D38(-1, 0);
+    effect_target_set_org_mtx(-1, 0);
 }
 
 void func_01B01EC0(void)
 {
     Work1E58 *w = D_01B0A5F0;
-    func_01B05060(0x4029);
+    effect_chr_load_start(0x4029);
     if (w->w1F1C != -1) {
-        func_01B05060(w->w1F1C);
+        effect_chr_load_start(w->w1F1C);
     }
 }

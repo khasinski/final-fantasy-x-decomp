@@ -4,7 +4,7 @@
  * positions) uses VU0 macro instructions (lqc2/vadd/vdiv) and stays out; the rest of the TU is
  * ovl_09053_f3_01b02128.c. */
 
-int func_01B01F18(float *out)
+int effect_targets_get_focus_pos(float *out)
 {
     int v = MsGetBattleScene();
     int idx = -1;
@@ -21,12 +21,12 @@ int func_01B01F18(float *out)
         n++;
     }
     if (idx < 0) {
-        func_01B01E30(out);
+        effect_targets_get_center_pos(out);
         return 0;
     }
     if (idx == 0) {
         for (i = 0; i < D_01B005A0.count; i++) {
-            if (func_01B01C60(i) == 4228) {
+            if (effect_target_get_model_id(i) == 4228) {
                 func_01B017E8(i, out, 4);
                 return i;
             }

@@ -2,7 +2,7 @@
 #include "ovl_resident.h"
 /* Shared 09116-family fade task tick (448 B, 91 containers). */
 
-extern void fn_ovl_free(P8Task *);
+extern void effect_task_free(P8Task *);
 
 void ovl_09116_6110(P8Task *t)
 {
@@ -32,6 +32,6 @@ void ovl_09116_6110(P8Task *t)
         yiSetColorOffset(bg);
     }
     if (f->remaining <= 0) {
-        fn_ovl_free(t);
+        effect_task_free(t);
     }
 }

@@ -21,14 +21,14 @@ void ovl_09411_0d20(void)
 {
     EffSlot_09411_0d20 *s = &g_slots_7c90[0];
 
-    func_01B03F08(g_mgr_7f50, s, 2, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_mgr_7f50, s, 2, 0, 0, 0, 0.02f);
     s->p104 = (void *)ovl_09411_0cc8;
     s->fE0 = 3000.0f;
     s->fE4 = 100.0f;
     s->fE8 = 650.0f;
 
     s++;
-    func_01B03F08(g_mgr_7f50, s, 2, 0, 0, 0, 0.02f);
+    particle_mgr_start(g_mgr_7f50, s, 2, 0, 0, 0, 0.02f);
     s->p104 = (void *)ovl_09411_0cc8;
     s->fE0 = 3000.0f;
     s->fE4 = 100.0f;

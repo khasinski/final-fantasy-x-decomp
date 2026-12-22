@@ -1,6 +1,6 @@
 #include "p1_overlay.h"
 
-s16 *func_01B07F28(P1Th *th, s16 *pc)
+s16 *opus_cmd_arcs_and_shatter(P1Th *th, s16 *pc)
 {
     P1Sub *sub = th->sub;
     P1Chr *chr = owu_chr_hd[sub->chr];
@@ -30,11 +30,11 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         op_trans_m(th->m40, th->m40, sub->rot);
         op_mul_m(th->m00, opus_local_get(th, sub), th->m40);
         op_mul_m(th->m00, th->m2C0, th->m00);
-        func_01B08430(sub->work, sub, th, th->h212);
+        opus_arcs_draw(sub->work, sub, th, th->h212);
         break;
     case 0x2000:
         if (th->h212 == 0) {
-            func_01B08330(opus_no_get(obj, sub, pc[1])->work, sub);
+            opus_arc_emit(opus_no_get(obj, sub, pc[1])->work, sub);
         }
         pc += 2;
         break;
@@ -44,10 +44,10 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         Ch_TextureSetClutBase(chr, -1, 12000);
         pc += 1;
         op_mdc_all_make(model, (struct Chr *)chr, 0, obj->model + 0x80000);
-        work = sub->work = op_malloc(th->heap, func_01B08988((struct P1Model *)model)); /* DEBT(CAST): model data typed as bytes for the texture upload */
+        work = sub->work = op_malloc(th->heap, opus_subdiv_mesh_size((struct P1Model *)model)); /* DEBT(CAST): model data typed as bytes for the texture upload */
         self = th;
         opus_rt_m_chara(self, sub->chr, 256.0f, sub->pos, sub->rot, self->b21E);
-        func_01B08A10(work, model, self);
+        opus_subdiv_mesh_build(work, model, self);
         break;
     case 0x5000:
         other = opus_no_get(obj, sub, pc[1]);
@@ -56,14 +56,14 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         opus_rt_m_chara(self, sub->chr, 256.0f, sub->pos, sub->rot, self->b21E);
         Ch_TextureLoadImage(chr, -1);
         Ch_TextureLoadClut(chr, -1);
-        func_01B08E08(sub->work, sub, other, self, self->m280, self->m2C0);
+        opus_subdiv_mesh_draw(sub->work, sub, other, self, self->m280, self->m2C0);
         break;
     case 0x6000:
         n = pc[1];
         pc += 2;
         list = op_malloc(th->heap, n * 48 + 16);
         sub->work = list;
-        func_01B09498(list, n);
+        opus_orbit_particles_init(list, n);
         break;
     case 0x7000:
         other = opus_no_get(obj, sub, pc[1]);
@@ -73,7 +73,7 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         op_unit_m(self->m40);
         op_mul_m(self->mC0, opus_local_get(self, sub), self->m40);
         op_mul_m(self->mC0, self->m2C0, self->mC0);
-        func_01B094D8(sub->work, work, sub, opus_no_get(obj, sub, pc[2]), self, self->mC0, self->h212);
+        opus_orbit_particles_draw(sub->work, work, sub, opus_no_get(obj, sub, pc[2]), self, self->mC0, self->h212);
         pc += 3;
         break;
     case 0x8000:

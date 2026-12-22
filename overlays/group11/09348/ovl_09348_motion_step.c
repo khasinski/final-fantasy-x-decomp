@@ -13,7 +13,7 @@ typedef struct {
     float direction[4];
 } Model_09348;
 
-extern void func_01B06FE0(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 /* Add the acceleration to xyz while preserving the original w component. */
 #define ADD_ACCELERATION(velocity, accel) \
@@ -31,7 +31,7 @@ void func_01B02848(Motion_09348 *motion, Model_09348 *model, int rotation[3])
         vec[1] = 0.0f;
         vec[2] = 0.0f;
         vec[3] = 1.0f;
-        func_01B06FE0(angles, vec, model->direction);
+        vec3_dir_to_pitch_yaw(angles, vec, model->direction);
         angles[0] *= 0.5f;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixX(mat, mat, angles[0]);

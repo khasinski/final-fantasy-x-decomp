@@ -38,18 +38,18 @@ extern u8 D_01B09348[];
 extern Effect_09215 D_01B06140[], D_01B06AC0[];
 extern Burst_09215 D_01B07440[];
 extern u8 D_01B09140[][64], D_01B0EBC0[], D_01B00568[];
-extern void func_01B02938(int, int, int);
-extern void func_01B03010(int, P8Motion *, const P8MotCmd *);
-extern void func_01B03F48(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
-extern void func_01B01628(int, float *, int);
-extern float func_01B01500(int);
-extern int func_01B013D8(int);
-extern void func_01B036D0(void *, void *, void *);
-extern void func_01B04C78(float *, float *, float *);
-extern void func_01B04D80(float *, float *, float *);
+extern void effect_caster_face_target(int, int, int);
+extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
+extern void particle_mgr_start(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
+extern void effect_target_get_pos(int, float *, int);
+extern float effect_target_get_yaw(int);
+extern int effect_target_get_chr_id(int);
+extern void effect_sound_seq_init(void *, void *, void *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void func_01B01038(Burst_09215 *);
-extern void func_01B04508(Effect_09215 *);
-extern void **func_01B044D8(void *, int);
+extern void particle_apply_damage(Effect_09215 *);
+extern void **particle_mgr_get_shape_anim(void *, int);
 extern void func_01B054F0(void *, void *, float *);
 extern void func_01B05980(Burst_09215 *, int, float);
 
@@ -71,7 +71,7 @@ void ovl_09215_sequence(void)
     switch (state->phase) {
     case 0:
         if (state->index < D_01B005DC) {
-            func_01B02938(state->index, 2, 11);
+            effect_caster_face_target(state->index, 2, 11);
             state->index++;
             state->delay = 15;
             state->phase = 1;
@@ -82,34 +82,34 @@ void ovl_09215_sequence(void)
         break;
     case 1:
         if (state->index < D_01B005DC)
-            func_01B03010(-1, &state->motion, D_01B00580);
+            effect_motion_seq_init(-1, &state->motion, D_01B00580);
         else
-            func_01B03010(-1, &state->motion, D_01B00588);
+            effect_motion_seq_init(-1, &state->motion, D_01B00588);
         state->delay = 14;
         state->phase = 2;
         break;
     case 2:
         index = state->index - 1;
         effect = &D_01B06140[index];
-        func_01B03F48(D_01B09348, effect, 2, 0, 0, 0, 0.1f);
-        func_01B01628(-1, effect->pos, 2);
-        effect->heading = func_01B01500(-1);
+        particle_mgr_start(D_01B09348, effect, 2, 0, 0, 0, 0.1f);
+        effect_target_get_pos(-1, effect->pos, 2);
+        effect->heading = effect_target_get_yaw(-1);
         effect->pos[1] += 11.0f;
         effect->rot[2] -= 17.0f;
 
         burst = &D_01B07440[index];
-        func_01B03F48(D_01B09348, burst, 0, 0, 0, 0, 0.11f);
-        func_01B01628(-1, burst->effect.pos, 2);
-        func_01B01628(index, burst->target, 1);
+        particle_mgr_start(D_01B09348, burst, 0, 0, 0, 0, 0.11f);
+        effect_target_get_pos(-1, burst->effect.pos, 2);
+        effect_target_get_pos(index, burst->target, 1);
         model = D_01B09140[index];
-        func_01B036D0(model, D_01B0EBC0, D_01B00568);
+        effect_sound_seq_init(model, D_01B0EBC0, D_01B00568);
         burst->effect.model = model;
-        func_01B04C78(&burst->effect.angle, burst->effect.pos, burst->target);
+        vec3_dir_to_pitch_yaw(&burst->effect.angle, burst->effect.pos, burst->target);
         burst->effect.angle = 0.0f;
         delta[2] = -17.0f;
         delta[0] = 0.0f;
         delta[1] = 0.0f;
-        func_01B04D80(&burst->effect.angle, burst->effect.pos, delta);
+        vec3_add_rotated_offset(&burst->effect.angle, burst->effect.pos, delta);
         burst->effect.pos[1] += 11.0f;
         burst->callback = func_01B01038;
         burst->w394 = -1;
@@ -118,7 +118,7 @@ void ovl_09215_sequence(void)
         burst->manager = D_01B09348;
         burst->w388 = 0;
         burst->index = index;
-        func_01B054F0(burst->particle, *func_01B044D8(D_01B09348, 0), burst->effect.pos);
+        func_01B054F0(burst->particle, *particle_mgr_get_shape_anim(D_01B09348, 0), burst->effect.pos);
         burst->duration = 56;
         burst->sizeZ = 0.8f;
         burst->mode = 16;
@@ -132,10 +132,10 @@ void ovl_09215_sequence(void)
         if (frames >= 2)
             frames--;
         effect = &D_01B06AC0[index];
-        func_01B03F48(D_01B09348, effect, 1, frames, 0, func_01B04508, 0.14f);
-        func_01B01628(index, effect->pos, 1);
-        effect->heading = func_01B01500(index);
-        effect->handle = func_01B013D8(index);
+        particle_mgr_start(D_01B09348, effect, 1, frames, 0, particle_apply_damage, 0.14f);
+        effect_target_get_pos(index, effect->pos, 1);
+        effect->heading = effect_target_get_yaw(index);
+        effect->handle = effect_target_get_chr_id(index);
         state->phase = 0;
         break;
     }

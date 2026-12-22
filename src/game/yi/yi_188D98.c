@@ -163,13 +163,13 @@ void yiScreff_draw(Sys597F00 *s)
     int fbp;
     s32 zbp;
     R2Qw *pkt;
-    register int c680 asm("$4"); /* DEBT(FAKE): pinned a0 so the clamp w1 (0x680) is loaded late like the target */
-    register int eight asm("$11"); /* DEBT(FAKE): pinned t3 so the clamp w2 (8) is loaded early, after the lw t3 reuse */
+    register int c680 __asm__("$4"); /* DEBT(FAKE): pinned a0 so the clamp w1 (0x680) is loaded late like the target */
+    register int eight __asm__("$11"); /* DEBT(FAKE): pinned t3 so the clamp w2 (8) is loaded early, after the lw t3 reuse */
     R2Qw *p;
     uptr sv; /* DEBT(FAKE): copy of s, only there to build z */
     u32 z; /* DEBT(FAKE): zero for packet 2's tag w0; see the assignment below */
-    register u32 k1 asm("$5");
-    register u32 k2 asm("$6");
+    register u32 k1 __asm__("$5");
+    register u32 k2 __asm__("$6");
     int n;
     int i;
     int j;

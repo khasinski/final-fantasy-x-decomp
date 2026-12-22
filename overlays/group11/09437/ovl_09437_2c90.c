@@ -36,13 +36,13 @@ typedef struct {
 
 
 
-extern void func_01B03CE8(int, int, void *);
+extern void effect_target_get_opt_pos(int, int, void *);
 
 void func_01B028B8(SubObj_09437_2c90 *o);
 void func_01B02A88(SubObj_09437_2c90 *o);
 
 void func_01B02A88(SubObj_09437_2c90 *o)
 {
-    func_01B03CE8(1, 6, &o->vD0);
+    effect_target_get_opt_pos(1, 6, &o->vD0);
     o->p104 = 0;
 }

@@ -63,11 +63,10 @@ extern char g_MenuItemSortGearSrcDstFmt[];
 extern char g_MenuItemSortGearExchangeFmt[];
 int func_002EF240();
 
-void MenuItem_SortGear(int base, int ofs, int count)
+void MenuItem_SortGear(SysEntry *tbl, int ofs, int count)
 {
     u32 masks[200 * 8];
-    s32 tmp;
-    SysEntry *tbl = (SysEntry *)base;
+    u8 *tmp;
     int i;
     int j;
 
@@ -146,7 +145,7 @@ void MenuItem_SortAllGear(void)
         for (j = 1; j >= 0; j--) {
             int n = *p++;
 
-            MenuItem_SortGear(0x1D57300, ofs, n);
+            MenuItem_SortGear(SYS_TBL, ofs, n);
             ofs += n;
         }
     }
@@ -184,7 +183,7 @@ void MenuItem_PackGear(void) {
 }
 
 void MenuItem_CountGearByOwner(void) {
-    s32 buf;
+    u8 *buf;
     SysEntry *e = (SysEntry *)0x1d57300;
     int i;
     int j;
@@ -220,7 +219,7 @@ int Menu_FindByte(u8 *buf, int ch, int start, int end) {
 int MenuItem_SortGearByOwner(void)
 {
     u8 owner[0x400];
-    s32 buf;
+    u8 *buf;
     SysEntry *table = (SysEntry *)0x1D57300;
     int count = TkMn2GetListCount();
     int i;
@@ -255,7 +254,7 @@ int MenuItem_SortGearByOwner(void)
 int MenuItem_SortGearByKind(void)
 {
     u8 kind[0x400];
-    s32 buf;
+    u8 *buf;
     SysEntry *table = (SysEntry *)0x1D57300;
     int count = TkMn2GetListCount();
     int i;
@@ -294,13 +293,13 @@ void MenuItem_DrawGearCursor(Task *t, int x, int y) {
     TkMn2DrawHandCursor(x + g_TkMn2WShopListOfs.x, y + g_TkMn2WShopListOfs.y + ((t->selection - t->firstRow) << 5), 0);
 }
 
-void TkMn2DrawMenuWeapon2(int a, int b, int c, int d);
+void TkMn2DrawMenuWeapon2(SaveEquipment *equipment, int b, int c, int d);
 
 void MenuItem_DrawGearRow(Task *t, int x, int y, int i, int b)
 {
     u8 *e = (u8 *)0x01D57300;
     FlagRec rec;
-    s32 buf;
+    u8 *buf;
 
     if (b == 0) {
         y -= t->transition / 0x80;
@@ -318,7 +317,7 @@ void MenuItem_DrawGearRow(Task *t, int x, int y, int i, int b)
         TkMn2DrawHandCursor(x + 2, y - 1, 1);
     }
     if (e[2] != 0) {
-        TkMn2DrawMenuWeapon2((int)MsGetSaveWeapon(*(u16 *)e, &buf), x, y, 0);
+        TkMn2DrawMenuWeapon2(MsGetSaveWeapon(*(u16 *)e, &buf), x, y, 0);
         TkMn2DrawKickSyncPacket2();
     }
 }
@@ -353,7 +352,7 @@ void MenuItem_GearWindowCtrl(Task *o) {
 void TkMn2DrawCommonPlateL(FlagRec *);
 
 void MenuItem_DrawGearInfo(Task *t) {
-    s32 buf;
+    u8 *buf;
     int chr = -1;
 
     if (g_TkMenuItemGearMode != 0) {
@@ -386,7 +385,7 @@ void MenuItem_DrawGearInfo(Task *t) {
             TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
             if (cur != 0) {
                 ((int (*)(int, int, void *))Menu_DrawWeaponAbilities)(g_TkMn2WShopCompareAbilitiesPos0[0], g_TkMn2WShopCompareAbilitiesPos0[1], cur);
-                TkMn2DrawMenuWeapon2((int)cur, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
+                TkMn2DrawMenuWeapon2(cur, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
             } else {
                 int x = g_TkMn2WShopComparePlate.rect[0] + 0x1D;
                 int y = g_TkMn2WShopComparePlate.rect[1] + 1;
@@ -567,7 +566,7 @@ int TkMenuItemRefresh(int mode)
             break;
         }
     }
-    g_TkMenuItemListMax = ((u32)e - 0x1D57300) >> 2;
+    g_TkMenuItemListMax = ((uptr)e - (uptr)SYS_TBL) >> 2;
 }
 
 int TOAmapGetItemListMax(void) {

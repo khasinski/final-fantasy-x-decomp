@@ -11,7 +11,7 @@
 
 int TkBtlEndCheckLegendWeapon(void)
 {
-    s32 buf;
+    u8 *buf;
     int i;
     u8 *text;
     int n = 0;
@@ -26,7 +26,7 @@ int TkBtlEndCheckLegendWeapon(void)
     }
     if (n == 1) {
         TOSetMacroCommandBaseType(7, 0, 0);
-        TOSetMacroCommandNumber(7, 0, text);
+        TOSetMacroCommandNumber(7, 0, (sptr)text);
         TOApplyMacroCommandBaseType(7);
         g_BtlEndLegendText = TkBtlEndGetText(0x401B);
     } else {
@@ -265,7 +265,7 @@ void MsExchangeSaveWeapon(void)
 
 void BtlEnd_SelectedWeapon(void)
 {
-    s32 pos;
+    u8 *pos;
     int id = g_BtlEndSpoilWeaponSide;
 
     if (g_BtlEndSwapping != 0) {
@@ -336,7 +336,7 @@ void Sg_FadeIn(int a);
 
 void TkBtlEndCtrl(void)
 {
-    s32 buf;
+    u8 *buf;
     int pad_type;
     int rep;
     int trg;
@@ -1136,7 +1136,7 @@ void BtlEnd_DrawItemPage(s32 x)
 
 void BtlEnd_DrawWeaponPage(int x)
 {
-    s32 buf[4];
+    u8 *buf[4];
     int i;
     int px = x + 0x118;
     int py = 0x46;
@@ -1198,7 +1198,7 @@ void BtlEnd_DrawGilPages(void)
 
 void BtlEnd_DrawWeaponPlate(s32 idx, s32 x, s32 y, s32 fixed)
 {
-    s32 buf[4];
+    u8 *buf[4];
     u16 id;
     SaveEquipment *w;
 
@@ -1273,7 +1273,7 @@ void BtlEnd_DrawExchangePage(int x)
     register int px __asm__("$18");
     int y;
     int i;
-    s32 buf;
+    u8 *buf;
 
     px = x + 0x118;
     y = 0x46;
@@ -1316,7 +1316,7 @@ void BtlEnd_DrawWeaponAbilities(int x)
     int side;
     int id;
     SaveEquipment *w;
-    s32 buf;
+    u8 *buf;
 
     px = x + 0x1E;
     y = 0x123;
@@ -1579,10 +1579,10 @@ void BtlEnd_InitGilStep(void)
 
 void TkBtlEndInit(int a0, int a1)
 {
-    s32 buf0;
+    u8 *buf0;
     s32 amount;
-    s32 buf1;
-    s32 buf2;
+    u8 *buf1;
+    u8 *buf2;
     int i;
     int found = 0;
     int top;

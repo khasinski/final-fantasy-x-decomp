@@ -1,7 +1,7 @@
 #include "scene.h"
 
 #include "ovl_resident.h"
-s32 ovl_09088_18a8(MotionSequence *seq)
+s32 effect_motion_seq_update_battle(MotionSequence *seq)
 {
     s32 ready;
 
@@ -22,7 +22,7 @@ s32 ovl_09088_18a8(MotionSequence *seq)
         seq->index++;
         cmd = &seq->commands[seq->index];
         if (cmd->motion == MOTION_SPEED) {
-            func_01B01A08(seq, cmd->duration);
+            effect_motion_seq_set_speed_battle(seq, cmd->duration);
             seq->index++;
             cmd = &seq->commands[seq->index];
         }
@@ -31,14 +31,14 @@ s32 ovl_09088_18a8(MotionSequence *seq)
         }
         switch (cmd->duration) {
         case MOTION_END:
-            func_01B01A38(seq, 0);
+            effect_motion_seq_end_battle(seq, 0);
             break;
         case MOTION_WAIT:
             seq->wait = 0;
             seq->elapsed = 0;
             break;
         case MOTION_END_ALT:
-            func_01B01A38(seq, 1);
+            effect_motion_seq_end_battle(seq, 1);
             break;
         case MOTION_STOP:
             seq->finished = 1;

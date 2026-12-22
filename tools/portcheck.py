@@ -16,7 +16,7 @@ from multiprocessing.pool import ThreadPool
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGETS = {"macos-arm64": "arm64-apple-macos14", "linux-arm64": "aarch64-linux-gnu",
            "linux-x64": "x86_64-linux-gnu", "windows-x64": "x86_64-pc-windows-msvc"}
-PIN = re.compile(r'(register\b[^;=()]*?|\b\w+\s*)__asm__\s*\(\s*"\$?[a-z]*\d*"\s*\)')
+PIN = re.compile(r'(register\b[^;=]*?|\b\w+\s*)__asm__\s*\(\s*"\$?[a-z]*\d*"\s*\)')
 EMPTY = re.compile(r'__asm__\s*(?:volatile|__volatile__)?\s*\(\s*""')
 
 

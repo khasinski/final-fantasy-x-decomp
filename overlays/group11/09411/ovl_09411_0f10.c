@@ -15,7 +15,7 @@ typedef struct {
 struct Oef2Hdr;
 extern struct Oef2Hdr g_ovl_res;
 extern OvlPart7650 *fn_ovl_7650(void);
-extern void fn_ovl_52d0(OvlPart7650 *, void *);
+extern void shape_player_init(OvlPart7650 *, void *);
 
 void ovl_09411_0f10(u128 *src)
 {
@@ -28,7 +28,7 @@ void ovl_09411_0f10(u128 *src)
         if (p == 0) {
             return;
         }
-        fn_ovl_52d0(p, op_oef2_a_get(&g_ovl_res, 9, 0));
+        shape_player_init(p, op_oef2_a_get(&g_ovl_res, 9, 0));
         MMI_COPY_VEC_A3(&p->base.position, src);
         p->base.velocity[0] = op_random(0.4f);
         p->base.velocity[1] = op_random(0.4f);
@@ -50,7 +50,7 @@ void ovl_09411_0f10(u128 *src)
         if (p == 0) {
             return;
         }
-        fn_ovl_52d0(p, op_oef2_a_get(&g_ovl_res, 9, 1));
+        shape_player_init(p, op_oef2_a_get(&g_ovl_res, 9, 1));
         MMI_COPY_VEC_A3(&p->base.position, src);
         p->base.velocity[0] = op_random(2.0f);
         p->base.velocity[1] = 2.0f;

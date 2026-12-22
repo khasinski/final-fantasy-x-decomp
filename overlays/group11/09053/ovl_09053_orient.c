@@ -2,7 +2,7 @@
 
 /* Direction-to-angles and offset-by-rotation helpers (family F8, TU rank 14 part 2). */
 
-void func_01B04E38(float out[3], float from[3], float to[3])
+void vec3_dir_to_pitch_yaw(float out[3], float from[3], float to[3])
 {
     float dz = to[2] - from[2];
     float dx = to[0] - from[0];
@@ -20,7 +20,7 @@ void func_01B04E38(float out[3], float from[3], float to[3])
     out[2] = 0.0f;
 }
 
-void func_01B04F40(float rot[2], float pos[4], float ofs[4])
+void vec3_add_rotated_offset(float rot[2], float pos[4], float ofs[4])
 {
     float m[4][4] __attribute__((aligned(16)));
     float v[4] __attribute__((aligned(16)));

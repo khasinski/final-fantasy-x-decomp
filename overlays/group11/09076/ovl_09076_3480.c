@@ -1,15 +1,15 @@
 #include "p8_overlay.h"
 
-extern void fn_ovl_3648(P8Task *n);
+extern void effect_task_pop_child(P8Task *n);
 extern P8Task *g_ovl_head_6090;
 extern P8Task *g_ovl_tail_6094;
 extern P8Task *g_ovl_free_6098;
 extern P8Task *g_ovl_cur_609c;
 extern unsigned short g_cnt;
 
-void ovl_09076_3480(P8Task *task) {
+void effect_task_free(P8Task *task) {
     while (task->top->link != 0) {
-        fn_ovl_3648(task);
+        effect_task_pop_child(task);
     }
     if (task->prev != 0) {
         task->prev->next = task->next;

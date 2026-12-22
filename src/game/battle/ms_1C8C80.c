@@ -1014,7 +1014,7 @@ extern int MsSetRikkuLimit(int, BtlChr *, BattleCommand *);
 extern int MsCheckRikkuLimit(int, BtlChr *, BattleCommand *);
 extern void MsCheckInputCuePos(int);
 extern int MsCalcMagic(BattleCommand *, int);
-extern int MsActionTarget(int mask, int v, int unused2, int unused3, int w, int mode);
+extern int MsActionTarget(int mask, int v, BattleCommand *command, int unused3, int w, int mode);
 extern void MsDefenseStartProcess(void);
 extern int MsCheckTurnInputCue(int);
 extern int MsExeInputCue(int, int);
@@ -1146,7 +1146,7 @@ int MsCommandCueProcess(void)
                         c->fAAA = e->f6;
                         if (mimic_fail == 0 && e->actionCount != 0 && MsCalcMagic(e, sub) != 0) {
                             c->fA80 = targets;
-                            MsActionTarget(targets, id, (int)e, sub, 2, 1);
+                            MsActionTarget(targets, id, e, sub, 2, 1);
                             if (MsSetTargetsMotion(id, e, sub, &far_cnt) != 0) {
                                 c->fA84 = c->fA80;
                                 MsCalcCommand(e, sub);

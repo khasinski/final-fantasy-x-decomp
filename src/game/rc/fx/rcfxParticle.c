@@ -164,13 +164,7 @@ void rcfxParticleCalcForce(R2Obj1A44 *o)
 
             VU0_SCALE_XYZ_VF31(t, &vel[i], dt);
 
-            __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                             "lqc2     $vf30, 0(%2)\n"
-                             "vadd.xyz $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0(%0)"
-                             :
-                             : "r"(&pos[i]), "r"(&pos[i]), "r"(t)
-                             : "memory");
+            RC_VEC3_ADD(&pos[i], &pos[i], t);
         }
     }
     o->step = dt;

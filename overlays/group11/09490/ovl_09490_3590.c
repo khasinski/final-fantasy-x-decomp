@@ -2,13 +2,13 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void D_01B07958(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-extern float func_01B04EA0(s32);
-extern void func_01B05098(float *);
-extern void func_01B080C8(void *, float *, float *);
-extern void func_01B081D0(float *, float *, float *);
-extern float func_01B08270(float *, float *);
+extern float effect_target_get_ground_y(s32);
+extern void effect_targets_get_center_pos(float *);
+extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
+extern void vec3_add_rotated_offset(float *, float *, float *);
+extern float vec3_distance(float *, float *);
 
 void func_01B03590(P8Task *arg0) {
     float pos[4];
@@ -39,19 +39,19 @@ void func_01B03590(P8Task *arg0) {
         P8PObj *sub;
         if (item->target == 0) {
             id = 0x1A;
-            cb = &D_01B07958;
+            cb = &effect_apply_damage_all;
         } else {
             id = 4;
             cb = 0;
         }
         sub = &item->impact;
-        func_01B07360(&D_01B0B2D0, sub, id, 0, 0, cb, 0.4f);
+        particle_mgr_start(&D_01B0B2D0, sub, id, 0, 0, cb, 0.4f);
         MMI_COPY_VEC_A3(item->impact.trans.f, item->end);
         sub->rot.v.y = work->yaw;
         sub->trans.f[1] -= 0.5f;
-        func_01B07828(&D_01B0B2D0, &item->moving);
+        particle_mgr_free(&D_01B0B2D0, &item->moving);
         blk->completed++;
-        func_01B07080(arg0);
+        effect_task_free(arg0);
     }
 }
 
@@ -72,8 +72,8 @@ void func_01B03758(void) {
     v2[2] = 0.0f;
     v2[3] = 0.0f;
     v3[3] = 1.0f;
-    func_01B05098(v1);
-    v1[1] = func_01B04EA0(0);
+    effect_targets_get_center_pos(v1);
+    v1[1] = effect_target_get_ground_y(0);
 
     item = blk->items;
     for (i = 0; i < 3; i++, item++) {
@@ -105,9 +105,9 @@ void func_01B03758(void) {
                 break;
         }
 
-        func_01B081D0(v2, item->end, v3);
-        func_01B080C8(item->angles, item->start, item->end);
-        item->remaining = (s32)(func_01B08270(item->start, item->end) / 10.0f);
+        vec3_add_rotated_offset(v2, item->end, v3);
+        vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
+        item->remaining = (s32)(vec3_distance(item->start, item->end) / 10.0f);
         if (item->remaining < 0) {
             item->remaining = 1;
         }
@@ -115,19 +115,19 @@ void func_01B03758(void) {
             item->remaining += 2;
         }
         item->duration = item->remaining;
-        func_01B07360(&D_01B0B2D0, &item->moving, 3, 0, 0, 0, 0.08f);
+        particle_mgr_start(&D_01B0B2D0, &item->moving, 3, 0, 0, 0, 0.08f);
         {
             float *c0 = item->moving.rot.f;
             MMI_COPY_VEC_A3(c0, item->angles);
         }
         item->target = i;
-        task = func_01B07000(func_01B03590);
+        task = effect_task_alloc(func_01B03590);
         task->arg.work = item;
-        func_01B071C8(task);
+        effect_task_enqueue(task);
     }
 
     blk->completed = 0;
     blk->count = 3;
-    func_01B07828(&D_01B0B2D0, source);
+    particle_mgr_free(&D_01B0B2D0, source);
     func_01B03E48();
 }

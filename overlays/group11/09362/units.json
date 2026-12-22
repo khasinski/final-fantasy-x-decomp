@@ -9,8 +9,8 @@
     "functions": 1,
     "discovered_code_bytes": 40,
     "syms": {
-      "fn_ovl_1b08": "0x01B01B08",
-      "fn_ovl_2170": "0x01B02170"
+      "effect_target_bindeff_off": "0x01B01B08",
+      "effect_target_set_transparent": "0x01B02170"
     },
     "cflags": [
       "-O2"
@@ -21,8 +21,8 @@
         "text_start": "0x01B00BA8",
         "text_end": "0x01B00BD0",
         "syms": {
-          "fn_ovl_1b08": "0x01B01B08",
-          "fn_ovl_2170": "0x01B02170"
+          "effect_target_bindeff_off": "0x01B01B08",
+          "effect_target_set_transparent": "0x01B02170"
         }
       }
     ]
@@ -38,13 +38,13 @@
     "discovered_code_bytes": 400,
     "syms": {
       "fn_ovl_0b20": "0x01B00B20",
-      "fn_ovl_0c40": "0x01B00C40",
-      "fn_ovl_0f90": "0x01B00F90",
-      "fn_ovl_2978": "0x01B02978",
-      "fn_ovl_3550": "0x01B03550",
-      "fn_ovl_3718": "0x01B03718",
-      "fn_ovl_37d8": "0x01B037D8",
-      "fn_ovl_38b0": "0x01B038B0",
+      "effect_targets_init_field": "0x01B00C40",
+      "effect_target_get_pos": "0x01B00F90",
+      "effect_motion_seq_init": "0x01B02978",
+      "effect_task_alloc": "0x01B03550",
+      "effect_task_enqueue": "0x01B03718",
+      "particle_mgr_init": "0x01B037D8",
+      "particle_mgr_start": "0x01B038B0",
       "fn_ovl_4c38": "0x01B04C38",
       "g_ovl_buf": "0x01BC1EC0",
       "g_ovl_ctx": "0x01B04E70",
@@ -71,13 +71,13 @@
         "text_end": "0x01B00B20",
         "syms": {
           "fn_ovl_0b20": "0x01B00B20",
-          "fn_ovl_0c40": "0x01B00C40",
-          "fn_ovl_0f90": "0x01B00F90",
-          "fn_ovl_2978": "0x01B02978",
-          "fn_ovl_3550": "0x01B03550",
-          "fn_ovl_3718": "0x01B03718",
-          "fn_ovl_37d8": "0x01B037D8",
-          "fn_ovl_38b0": "0x01B038B0",
+          "effect_targets_init_field": "0x01B00C40",
+          "effect_target_get_pos": "0x01B00F90",
+          "effect_motion_seq_init": "0x01B02978",
+          "effect_task_alloc": "0x01B03550",
+          "effect_task_enqueue": "0x01B03718",
+          "particle_mgr_init": "0x01B037D8",
+          "particle_mgr_start": "0x01B038B0",
           "fn_ovl_4c38": "0x01B04C38",
           "g_ovl_buf": "0x01BC1EC0",
           "g_ovl_ctx": "0x01B04E70",

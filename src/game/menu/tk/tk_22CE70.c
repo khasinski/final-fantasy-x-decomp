@@ -221,10 +221,8 @@ void MenuSummon_CloseStatusWindow(void)
 extern s16 g_TkMenuWeaponAbilityIconOfs[2];
 void TkMn2DrawShapeByKind(int x, int y, int k);
 
-void MenuSummon_DrawGrowItemRow(int a, int x, int y, int i, int b)
+void MenuSummon_DrawGrowItemRow(Task *t, int x, int y, int i, int b)
 {
-    Task *t = (Task *)a;
-
     if (b == 0) {
         y -= t->transition / 128;
     }
@@ -241,14 +239,14 @@ void MenuSummon_DrawGrowItemRow(int a, int x, int y, int i, int b)
     }
 }
 
-void MenuSummon_DrawGrowItemRows(int a, int b, int c, int x, int y)
+void MenuSummon_DrawGrowItemRows(Task *t, int b, int c, int x, int y)
 {
     int i;
 
     x += g_TkMenuSummonGrowRowsPos[0];
     y += g_TkMenuSummonGrowRowsPos[1];
     for (i = -1; i < 10; i++) {
-        MenuSummon_DrawGrowItemRow(a, x, y, i + c, b);
+        MenuSummon_DrawGrowItemRow(t, x, y, i + c, b);
         TkMn2DrawKickSyncPacket2_int();
         y += 0x20;
     }
@@ -302,12 +300,12 @@ void MenuSummon_GrowWindowDraw(Task *t)
     y = g_TkMenuSummonGrowRowsPos[1];
     if (t->firstRow == t->targetRow) {
         TkMn2DrawScissorWipeY(y, 0x120, 0, t->transition);
-        MenuSummon_DrawGrowItemRows((int)t, 0, t->firstRow, 0, -0x20);
+        MenuSummon_DrawGrowItemRows(t, 0, t->firstRow, 0, -0x20);
     } else {
         TkMn2DrawScissorWipeY(y, 0x120, 1, t->transition);
-        MenuSummon_DrawGrowItemRows((int)t, 1, t->firstRow, 0, -0x20);
+        MenuSummon_DrawGrowItemRows(t, 1, t->firstRow, 0, -0x20);
         TkMn2DrawScissorWipeY(y, 0x120, 2, t->transition);
-        MenuSummon_DrawGrowItemRows((int)t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
+        MenuSummon_DrawGrowItemRows(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();
     MenuSummon_DrawGrowCursor(t, g_TkMenuSummonGrowRowsPos[0] + 0xC, g_TkMenuSummonGrowRowsPos[1] + 1);
@@ -1000,7 +998,7 @@ again:
             u8 *m2;
             Task *yn;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-            TkMn2SetMacroParam(1, 0, TOMenuGetStatusMes(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(D_00325900[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
             if ((g_TkMenuSummonGrowUsableMask >> idx) & 1) {
                 m0 = TkMenuSummonMes(0xE);
@@ -1052,7 +1050,7 @@ again:
             BattleUpgrade *p = MenuSummon_GrowEntry(idx);
             Task *yn;
             TkMn2SetMacroParam(0, 0x13, TkMenuGetCurrentSummon());
-            TkMn2SetMacroParam(1, 0, TOMenuGetStatusMes(D_00325900[idx].nameId));
+            TkMn2SetMacroParam(1, 0, (sptr)TOMenuGetStatusMes(D_00325900[idx].nameId));
             TkMn2SetMacroParam(2, 1, (int)p->amount);
             TkMenuOpenSubCmdWindow(TkMenuSummonMes(0xF), 0, 0);
             yn = TOMenuGetYesNoWindow();

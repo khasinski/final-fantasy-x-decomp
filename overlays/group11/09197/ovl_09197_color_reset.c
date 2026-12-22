@@ -1,5 +1,3 @@
-#include "vu0.h"
-
 extern void func_01B0C930(void *);
 extern void func_002B37A8(void);
 extern void yiSetColorOffset(int *);

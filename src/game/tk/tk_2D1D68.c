@@ -29,7 +29,7 @@ void TkPowerOffThread(void *arg)
     u8 buf[16];
 
     while (1) {
-        WaitSema((s32)arg);
+        WaitSema((s32)(sptr)arg);
         if (TkGetIopModLoadedMask() & 0x800) {
             sceDevctl(g_TkPowerOffPfsDeviceName, 0x5003, 0, 0, 0, 0);
         }
@@ -67,7 +67,7 @@ void TkInitPowerOffThread(void)
     th.entry = TkPowerOffThread;
     th.stack = g_TkPowerOffThreadStack;
     th.initPriority = 1;
-    StartThread(CreateThread(&th), (void *)sid);
+    StartThread(CreateThread(&th), (void *)(sptr)sid);
     if (TkGetIopModLoadedMask() & 0x400) {
         sceCdPOffCallback(D_002D1E68, sid);
     }

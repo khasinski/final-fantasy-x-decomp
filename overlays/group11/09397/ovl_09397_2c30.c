@@ -7,9 +7,9 @@ typedef struct {
 
 extern FadeEffect *D_01B09E00;
 extern void *D_01B09E08;
-extern void *func_01B03518(int actor);
+extern void *effect_target_get_handle(int actor);
 extern void op_chara_hsv(void *character, void *buffer, int hue, int saturation, int value, int flags);
-extern void func_01B05D10(void *task);
+extern void effect_task_free(void *task);
 
 static inline int apply_hsv_fade(int rem, int dur, int ds, int dv)
 {
@@ -25,7 +25,7 @@ static inline int apply_hsv_fade(int rem, int dur, int ds, int dv)
     durationAtCall = dur;
     /* DEBT(ORDER): Require durationAtCall and actor at this point to constrain instruction scheduling. */
     __asm__("" : : "r"(durationAtCall), "r"(actor));
-    op_chara_hsv(func_01B03518(actor), D_01B09E08, 0, s, v, 0);
+    op_chara_hsv(effect_target_get_handle(actor), D_01B09E08, 0, s, v, 0);
     return 0;
 }
 
@@ -38,6 +38,6 @@ void func_01B02C30(void *task)
     }
     apply_hsv_fade(effect->framesRemaining, 80, -48, -16);
     if (effect->framesRemaining <= 0) {
-        func_01B05D10(task);
+        effect_task_free(task);
     }
 }

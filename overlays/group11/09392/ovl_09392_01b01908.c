@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 
-extern void func_01B05170(s32 *a0, s32 *a1);
+extern void effect_get_fog_params(s32 *a0, s32 *a1);
 
 void ovl_09392_01b01908(void)
 {
@@ -15,7 +15,7 @@ void ovl_09392_01b01908(void)
     Qword *spad;
 
     func_002DA610(0, 0);
-    func_01B05170(buf0, buf1);
+    effect_get_fog_params(buf0, buf1);
     ch = sceDmaGetChan(2);
 
     spad = (Qword *)0x70000000;

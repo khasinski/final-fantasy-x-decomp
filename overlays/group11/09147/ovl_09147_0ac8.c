@@ -1,10 +1,10 @@
 /* Shared 09147-family update callback (40 B). */
 
-extern void fn_ovl_3608(int);
+extern void effect_task_run_group(int);
 
-int ovl_09147_0ac8(void)
+int effect_run_update_tasks(void)
 {
-    fn_ovl_3608(0);
-    fn_ovl_3608(2);
+    effect_task_run_group(0);
+    effect_task_run_group(2);
     return 0;
 }

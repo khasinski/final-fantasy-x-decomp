@@ -57,7 +57,7 @@ int Native_009a_SetTargetActor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_009e_MsgSetValue(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int d = AtelPopStackInteger(a, ctx);
+    sptr d = AtelPopStackInteger(a, ctx);
     int c = AtelPopStackInteger(a, ctx);
     int b = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
@@ -79,7 +79,7 @@ int Native_00a0_MsgSetMacroType(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_009f_MsgSetMacroValue(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    int c = AtelPopStackInteger(a, ctx);
+    sptr c = AtelPopStackInteger(a, ctx);
     int b = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
@@ -142,13 +142,13 @@ float Native_00a5_WorkerDistanceXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 int Native_00a3_GetWorkerPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p = AtelPopStackInteger(a, ctx);
-    int q = AtelPopStackInteger(a, ctx);
-    int r = AtelPopStackInteger(a, ctx);
+    sptr q = AtelPopStackInteger(a, ctx);
+    sptr r = AtelPopStackInteger(a, ctx);
     int v = AtelPopStackInteger(a, ctx);
 
     /* DEBT(CAST): keep each resolved address in its original operand register. */
-    r = (int)AtelGetRealVarAdrs(a, r);
-    q = (int)AtelGetRealVarAdrs(a, q);
+    r = (sptr)AtelGetRealVarAdrs(a, r);
+    q = (sptr)AtelGetRealVarAdrs(a, q);
     Script_GetWorkerPos(v, (float *)r, (float *)q, AtelGetRealVarAdrs(a, p));
     return 0;
 }

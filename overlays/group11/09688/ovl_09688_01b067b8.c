@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 extern ShapeDrawParams D_01B01200;
 
-extern void func_01B089F8(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void func_01B067B8(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
@@ -26,7 +26,7 @@ void func_01B067B8(SeededTrail *tr, EffectVec *basis, EffectVec *curPos) {
     float segLen;
     float acc;
 
-    func_01B089F8(m1, m2);
+    effect_copy_screen_camera_mtx(m1, m2);
     draw = &D_01B01200;
     draw->matrix = mat0;
     draw->secondMatrix = mat3;

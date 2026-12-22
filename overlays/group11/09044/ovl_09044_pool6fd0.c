@@ -1,12 +1,12 @@
 #include "p3_overlay.h"
 
-u32 func_01B06FD0(void *res, int n)
+u32 opus_tri_fade_pool_size(void *res, int n)
 {
     /* header 0x30 + entries + s16 map, rounded up to 16 */
     return (n * sizeof(P3FadeEnt) + op_mdc_triangle_count(res) * sizeof(s16) + 0x3F) & ~0xF;
 }
 
-void func_01B07018(P3FadePool *pool, void *res, void *a2, int n)
+void opus_tri_fade_pool_init(P3FadePool *pool, void *res, void *a2, int n)
 {
     P3FadeEnt *e;
     s16 *map;

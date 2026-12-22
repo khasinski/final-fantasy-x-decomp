@@ -6,7 +6,7 @@
 #include "common.h"
 #include "ffx/menu_sound.h"
 #include "ffx/particle_slot.h"
-#include "vu0.h"
+#include "abm_vu0.h"
 #include "ffx/particle_abm_ext.h"
 #include "ffx/particle_entry.h"
 #include "ffx/status_history.h"
@@ -190,15 +190,7 @@ WorkEnt *AbmapFindNodeInDirection(AbmGridPoint *pt, float *dir, EntFilterFn cb)
         }
         dot = sceVu0InnerProduct(v, dir);
         if (dot > 0.5f) {
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "vmul.xyz $vf10, $vf10, $vf10\n"
-                             "vaddx.y  $vf10, $vf10, $vf10x\n"
-                             "vaddy.z  $vf10, $vf10, $vf10y\n"
-                             "vsqrt    Q, $vf10z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf10, $vf0, Q\n"
-                             "qmfc2.ni %0, $vf10"
-                             : "=r"(dist) : "r"(v));
+            VU0_ABM_LENGTH_XYZ(dist, v);
             if (dist > 0.0f) {
                 score = dot / (dist * dist);
                 if (score > best_score) {
@@ -233,15 +225,7 @@ WorkEnt *AbmapFindNearestNode(float *out_dist, AbmGridPoint *pt, EntFilterFn cb)
         v[0] = (float)e->x - pt->x;
         v[1] = (float)e->y - pt->y;
         {
-            __asm__ volatile("lqc2     $vf10, 0(%1)\n"
-                             "vmul.xyz $vf10, $vf10, $vf10\n"
-                             "vaddx.y  $vf10, $vf10, $vf10x\n"
-                             "vaddy.z  $vf10, $vf10, $vf10y\n"
-                             "vsqrt    Q, $vf10z\n"
-                             "vwaitq\n"
-                             "vaddq.x  $vf10, $vf0, Q\n"
-                             "qmfc2.ni %0, $vf10"
-                             : "=r"(dist) : "r"(v));
+            VU0_ABM_LENGTH_XYZ(dist, v);
         }
         if (dist < best_dist) {
             best_dist = dist;
@@ -662,19 +646,7 @@ finish:
             }
             {
                 float dist;
-                __asm__ volatile("lqc2     $vf9, 0(%1)\n"
-                                 "lqc2     $vf10, 0(%2)\n"
-                                 "vsub.xyz $vf10, $vf10, $vf9\n"
-                                 "vmul.xyz $vf10, $vf10, $vf10\n"
-                                 "vaddy.x  $vf10, $vf10, $vf10y\n"
-                                 "vaddz.x  $vf10, $vf10, $vf10z\n"
-                                 "vsqrt    Q, $vf10x\n"
-                                 "vwaitq\n"
-                                 "vaddq.x  $vf10, $vf0, Q\n"
-                                 "qmfc2.ni %0, $vf10"
-                                 : "=r"(dist)
-                                 : "r"(lpamng->moveStart), "r"(v0)
-                                 : "memory");
+                VU0_DISTANCE_XYZ_VF9(dist, lpamng->moveStart, v0);
                 if (dist > 0.0f) {
                     lpamng->moveStep = 8.0f / dist;
                 } else {
@@ -737,14 +709,7 @@ void abmap_state_lerp_radius(void)
         lpamng->active.update = lpamng->resume.update;
         lpamng->resume.update = 0;
     } else {
-        __asm__ volatile("qmtc2.ni %0, $vf2\n"
-                         "vsqrt    Q, $vf2x\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf2, $vf0, Q"
-                         :
-                         : "r"(mng->moveProgress)
-                         : "memory");
-        __asm__ volatile("qmfc2.ni %0, $vf2" : "=r"(t));
+        VU0_ABM_SQRT_SPLIT(t, mng->moveProgress);
         mng = lpamng;
         t = (mng->targetRadius - mng->startRadius) * t + mng->startRadius;
         p = mng->points;
@@ -1511,7 +1476,7 @@ void ATTR_REG_PREC_S3 AbmapFillCommandMenu(int slot, int group)
             u16 id;
             MsGetRomPlyCommand(entry->id, &pos);
             id = entry->id;
-            addMenuPrim(slot, (int)id, id - 0x3000);
+            addMenuPrim(slot, id, id - 0x3000);
         }
     }
 }
@@ -1544,9 +1509,9 @@ void AbmapPadEntryDrawHelp_e(AbmMenuWindow *menu, AbmMenuEntry *entry, int index
 {
     x += 0xE;
     if (entry->disabled != 0) {
-        abmap_draw_mes_font_clut(entry->label.text, x, y, 1);
+        abmap_draw_mes_font_clut((u8 *)entry->label, x, y, 1);
     } else {
-        abmap_draw_mes_font_default(entry->label.text, x, y);
+        abmap_draw_mes_font_default((u8 *)entry->label, x, y);
     }
 }
 
@@ -1573,9 +1538,9 @@ void AbmapPadEntryDrawItem(AbmMenuWindow *menu, AbmMenuEntry *entry, s32 index, 
 void AbmapPadEntryDrawLabel(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
     if (entry->disabled != 0) {
-        abmap_draw_mes_font_clut(entry->label.text, x, y, 1);
+        abmap_draw_mes_font_clut((u8 *)entry->label, x, y, 1);
     } else {
-        abmap_draw_mes_font_default(entry->label.text, x, y);
+        abmap_draw_mes_font_default((u8 *)entry->label, x, y);
     }
 }
 
@@ -1591,7 +1556,7 @@ void AbmapPadSphereShowHelp(AbmMenuWindow *menu, AbmMenuEntry *entry, int index)
 
 void AbmapPadEntryDrawText(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
-    abmap_draw_mes_font_rgba(entry->label.text, x + 4, y - 4, 0, 0x80, 0x80, 0x80, lpamng->f11569);
+    abmap_draw_mes_font_rgba((u8 *)entry->label, x + 4, y - 4, 0, 0x80, 0x80, 0x80, lpamng->f11569);
 }
 
 #ifndef ATTR_REG_PREC_S3
@@ -1605,7 +1570,7 @@ void ATTR_REG_PREC_S3 AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *e
 
     player = MsGetSavePlayerPtr(lpamng->currentPlayer);
     y = rowY - 4;
-    abmap_draw_mes_font_default(entry->label.text, x, y);
+    abmap_draw_mes_font_default((u8 *)entry->label, x, y);
     /* Slot 1 registers exactly ten stat rows with indices 0 through 9. */
     stat = entry->arg.word;
     switch (stat) {
@@ -1650,7 +1615,7 @@ void ATTR_REG_PREC_S3 AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *e
 void AbmapPadEntryDrawCommandIcon(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
     if (entry->disabled == 0) {
-        abmap_draw_command_icon_name(entry->label.commandId, x - 0x1C, y - 4, 0);
+        abmap_draw_command_icon_name(entry->label, x - 0x1C, y - 4, 0);
     }
 }
 
@@ -1660,9 +1625,9 @@ void AbmapPadEntryDrawCommandIconCol4(AbmMenuWindow *menu, AbmMenuEntry *entry, 
         x -= 0x1C;
         if ((index & 3) == 3) {
             x -= 0x14;
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         } else {
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         }
     }
 }
@@ -1673,9 +1638,9 @@ void AbmapPadEntryDrawCommandIconCol3(AbmMenuWindow *menu, AbmMenuEntry *entry, 
         x -= 0x1C;
         if ((index & 3) >= 2) {
             x += 0x10;
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         } else {
-            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label, x, y - 4, 0);
         }
     }
 }
@@ -1758,8 +1723,8 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(7, 0xA, 0x118, 2, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
     }
-    addMenuPrim(7, abmap_get_main_mes(0x1F), 0x1F);
-    addMenuPrim(7, abmap_get_main_mes(0x1E), 0x1E);
+    addMenuPrim(7, (sptr)abmap_get_main_mes(0x1F), 0x1F);
+    addMenuPrim(7, (sptr)abmap_get_main_mes(0x1E), 0x1E);
     abmap_menu_setup_window(8, 0xA, 0x118, 0xC, 4, 1, 1, 0, AbmapPadEntryDrawItem, AbmapPadSphereShowHelp);
     AbmapRefreshItems();
     if (g_AbmapCjkText != 0) {
@@ -1767,18 +1732,18 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(6, 0x1A, 0x18C, 9, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
     }
-    addMenuPrim(6, abmap_get_main_mes(0x23), 0x23);
+    addMenuPrim(6, (sptr)abmap_get_main_mes(0x23), 0x23);
     abmap_menu_setup_window(1, 0x1A, 0x13C, 0x1D, 5, 2, 0, 0x20, AbmapPadEntryDrawStat, 0);
-    addMenuPrim(1, abmap_get_status_mes(0), 0);
-    addMenuPrim(1, abmap_get_status_mes(1), 1);
-    addMenuPrim(1, abmap_get_status_mes(7), 2);
-    addMenuPrim(1, abmap_get_status_mes(0xB), 3);
-    addMenuPrim(1, abmap_get_status_mes(8), 4);
-    addMenuPrim(1, abmap_get_status_mes(0xC), 5);
-    addMenuPrim(1, abmap_get_status_mes(9), 6);
-    addMenuPrim(1, abmap_get_status_mes(0xD), 7);
-    addMenuPrim(1, abmap_get_status_mes(0xA), 8);
-    addMenuPrim(1, abmap_get_status_mes(0xE), 9);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0), 0);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(1), 1);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(7), 2);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xB), 3);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(8), 4);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xC), 5);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(9), 6);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xD), 7);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xA), 8);
+    addMenuPrim(1, (sptr)abmap_get_status_mes(0xE), 9);
     if (FFXGetLang() == 0) {
         abmap_menu_setup_window(3, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
     } else {
@@ -1806,7 +1771,7 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(9, 0x1E, 0x118, 8, 1, 1, 0, 4, AbmapPadEntryDrawLabel, 0);
     }
-    addMenuPrim(9, abmap_get_main_mes(0x2B), 0x2B);
+    addMenuPrim(9, (sptr)abmap_get_main_mes(0x2B), 0x2B);
     if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xA, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     } else if (g_AbmapCjkText != 0) {
@@ -1814,14 +1779,14 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 7, 1, 1, 0, 2, AbmapPadEntryDrawLabel, 0);
     }
-    addMenuPrim(0xA, abmap_get_main_mes(0x2E), 0x2E);
+    addMenuPrim(0xA, (sptr)abmap_get_main_mes(0x2E), 0x2E);
     if (g_AbmapCjkText != 0) {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     } else {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     }
-    addMenuPrim(0xB, abmap_get_main_mes(0x2C), 0x2C);
-    addMenuPrim(0xB, abmap_get_main_mes(0x2D), 0x2D);
+    addMenuPrim(0xB, (sptr)abmap_get_main_mes(0x2C), 0x2C);
+    addMenuPrim(0xB, (sptr)abmap_get_main_mes(0x2D), 0x2D);
 }
 
 void eiAbmExitNop(void) {
@@ -1958,19 +1923,7 @@ after_25B160:
     {
         u8 *m = lpamng->transform.matrix;
         float *s = &lpamng->scale[0];
-        __asm__ volatile("lqc2     $vf9, 0x0(%0)\n"
-                         "lqc2     $vf10, 0x0(%1)\n"
-                         "lqc2     $vf11, 0x10(%1)\n"
-                         "lqc2     $vf12, 0x20(%1)\n"
-                         "vmulx.xyz $vf10, $vf10, $vf9x\n"
-                         "vmuly.xyz $vf11, $vf11, $vf9y\n"
-                         "vmulz.xyz $vf12, $vf12, $vf9z\n"
-                         "sqc2     $vf10, 0x0(%1)\n"
-                         "sqc2     $vf11, 0x10(%1)\n"
-                         "sqc2     $vf12, 0x20(%1)"
-                         :
-                         : "r"(s), "r"(m)
-                         : "memory");
+        VU0_SCALE_BASIS_VF9_INPLACE(m, s);
     }
     v0.w = 1.0f;
     sceVu0ApplyMatrix(&lpamng->transform.parts.translation[0], lpamng->transform.matrix, &v0);
@@ -2110,8 +2063,8 @@ void eiAbmLoad(void) {
     h1 = D_0078E498.f14(0x11);
     h = h0 < h1 ? h1 : h0;
     /* DEBT(CAST): a word temporary keeps both table addresses live across allocation. */
-    g_AbmapSphereParams = (void *)(int)Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
-    g_AbmapExcelTable = (void *)(int)Sg_MemGetTmp(h);
+    g_AbmapSphereParams = (void *)(sptr)Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
+    g_AbmapExcelTable = (void *)(sptr)Sg_MemGetTmp(h);
     eiAbmSetLang();
 }
 

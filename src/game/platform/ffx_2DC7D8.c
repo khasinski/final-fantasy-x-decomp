@@ -1,6 +1,6 @@
 /* tu_350 0x2dc580-0x2dce38: medium; ~FFXVu0ApplyMatrix (config/tu_map.tsv) */
 #include "common.h"
-#include "vu0.h"
+#include "ffx/vu0_lib.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
@@ -219,17 +219,5 @@ int sceDevVif0PutFifo(u_long128 *src, int n)
 
 void sceVu0ApplyMatrix(void *dst, const void *matrix, const void *src)
 {
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf7, 0x30(%0)\n"
-                     "lqc2     $vf8, 0(%1)\n"
-                     "vmulax.xyzw ACC, $vf4, $vf8x\n"
-                     "vmadday.xyzw ACC, $vf5, $vf8y\n"
-                     "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-                     "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
-                     "sqc2     $vf9, 0(%2)"
-                     :
-                     : "r"(matrix), "r"(src), "r"(dst)
-                     : "memory");
+    libvu0_apply_matrix(dst, matrix, src);
 }

@@ -3,9 +3,9 @@
 
 #include "triangle_selection.h"
 
-extern float func_01B071A0(float *, float *);
+extern float vec3_distance(float *, float *);
 extern void func_01B01938(float *, float *, float *, float *);
-extern void func_01B06FF8(float *, float *, float *);
+extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 
 /* Compute the triangle normal as the cross product of its edges. */
 #define TRIANGLE_NORMAL(out, a, b, c)                                                              \
@@ -95,11 +95,11 @@ s32 func_01B01D80(Hit *out, float *reference, float *low, float *high, Vec *proj
                                 DIV_XYZ(center, divisor);
                             }
                             center[3] = 1.0f;
-                            if (radius < func_01B071A0(reference, center))
+                            if (radius < vec3_distance(reference, center))
                                 continue;
                             func_01B01938(direction_ptr, a, b, c);
                             MUL_XYZ(direction_ptr, 0x447A0000);
-                            func_01B06FF8(angles, origin, direction_ptr);
+                            vec3_dir_to_pitch_yaw(angles, origin, direction_ptr);
                             if (filter_angles == 1) {
                                 if (angles[1] > 0.62831855f || angles[1] < -1.2566371f)
                                     continue;

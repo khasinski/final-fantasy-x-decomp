@@ -7,15 +7,15 @@ extern int g_ovl_63bc;
 extern int g_ovl_6328;
 extern int g_ovl_06fc;
 
-extern void fn_ovl_0928(P8Task *);
-extern int fn_ovl_41a0(void *, void *);
+extern void effect_task_terminate_after_delay(P8Task *);
+extern int particle_mgr_update(void *, void *);
 extern int fn_ovl_5eb0(void);
 
 void ovl_09176_0b58(P8Task *task)
 {
-    if (fn_ovl_41a0(g_ovl_mgr, g_ovl_ptr_641c) == 1 && g_ovl_63bc <= 0 && fn_ovl_5eb0() == 0) {
+    if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_641c) == 1 && g_ovl_63bc <= 0 && fn_ovl_5eb0() == 0) {
         task->arg.value = 3;
-        task->top->fn = fn_ovl_0928;
+        task->top->fn = effect_task_terminate_after_delay;
     }
 }
 

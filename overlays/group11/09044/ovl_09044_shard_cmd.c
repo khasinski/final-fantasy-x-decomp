@@ -1,9 +1,9 @@
 #include "p4_overlay.h"
 #include "ffx/funcs.h"
 
-void func_01B01A60(P4SrcModel *src, P4Shards *dst, P4Param *prm);
+void opus_shards_init(P4SrcModel *src, P4Shards *dst, P4Param *prm);
 
-s16 *func_01B01358(P4Thread *th, s16 *pc)
+s16 *opus_cmd_shards(P4Thread *th, s16 *pc)
 {
     P4Prm *prm = th->prm;
     P4Param *param;
@@ -18,7 +18,7 @@ s16 *func_01B01358(P4Thread *th, s16 *pc)
         prm->param = param;
         dst->mode = param->positionMode;
         prm->shards = dst;
-        func_01B01A60(model, dst, param);
+        opus_shards_init(model, dst, param);
         prm->state = 0x82;
         opus_draw_on(&th->draw_list.ids, th->draw_id);
     }

@@ -430,7 +430,7 @@ int AtelFetchCommand(Actor *s, ActorBind *e);
 int Script_TopTwoInts(Actor *a, ScriptCtx *k);
 int AtelReportError(Actor *a, int b);
 
-int AtelFetchStackInteger(Actor *a, ScriptCtx *ctx);
+sptr AtelFetchStackInteger(Actor *a, ScriptCtx *ctx);
 
 void AtelSetPC(int id, int slot, int off);
 void AtelJumpToTarget(Actor *s, ActorBind *e, int i);

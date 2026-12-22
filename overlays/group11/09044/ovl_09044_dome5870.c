@@ -78,7 +78,7 @@ typedef struct DomeTh {
     DomeReq req;
 } DomeTh;
 
-void func_01B05870(P1Th *th, P1Sub *sub)
+void opus_screen_dome_draw(P1Th *th, P1Sub *sub)
 {
     void *vtx_end;
     P1Obj300 *obj300 = &th->obj300;

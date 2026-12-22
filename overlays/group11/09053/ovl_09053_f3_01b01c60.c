@@ -2,7 +2,7 @@
 
 /* F3 TU rank 177. */
 
-int func_01B01C60(int idx)
+int effect_target_get_model_id(int idx)
 {
-    return MsGetChrModelID(func_01B01598(idx));
+    return MsGetChrModelID(effect_target_get_chr_id(idx));
 }

@@ -21,47 +21,47 @@ extern EffectScript D_01B07D18;
 extern EffectScript D_01B07D78;
 extern P8PppMgr D_01B07E88;
 extern void *D_01B08134;
-extern void D_01B00CC0(P8Task *);
+extern void effect_task_terminate_after_delay(P8Task *);
 extern BlurTrack D_01B07DF8;
 extern float D_01B07E84;
 extern P8PObj D_01B07ED0;
 extern u8 D_01B006B0[];
 extern u8 D_01B006F0[];
 
-extern int func_01B03110(P8Motion *);
+extern int effect_motion_seq_update(P8Motion *);
 extern s32 func_01B064C8(EffectScript *);
-extern s32 func_01B04070(P8PppMgr *, void *);
+extern s32 particle_mgr_update(P8PppMgr *, void *);
 extern void func_01B06708(void);
-extern void func_01B02338(s32, s32);
-extern void func_01B02850(s32, s32, float);
-extern void func_01B021E8(s32);
+extern void effect_target_set_visible(s32, s32);
+extern void effect_target_set_transparent(s32, s32, float);
+extern void effect_target_bindeff_off(s32);
 extern void func_01B07A98(BlurTrack *, s32);
-extern void func_01B01670(s32, void *, s32);
-extern void func_01B017A0(s32, void *);
-extern P8PObj *func_01B03F90(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void effect_target_get_pos(s32, void *, s32);
+extern void effect_target_set_pos(s32, void *);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern CamObj_09347 *func_01B068F8(s32);
 extern void func_01B06A10(void *, s32, void *, s32, s32);
 extern void func_01B069A8(void *, s32, void *, void *, s32);
 
 void ovl_09347_0f38(P8Task *s3)
 {
-    s32 a = func_01B03110(&D_01B07DD8);
+    s32 a = effect_motion_seq_update(&D_01B07DD8);
     s32 b = func_01B064C8(&D_01B07D18);
     s32 c = func_01B064C8(&D_01B07D78);
-    s32 d = func_01B04070(&D_01B07E88, D_01B08134);
+    s32 d = particle_mgr_update(&D_01B07E88, D_01B08134);
 
     if (d == 1 && a == 1 && b == 1 && c == 1) {
         func_01B06708();
-        func_01B02338(-1, 0);
+        effect_target_set_visible(-1, 0);
         s3->arg.value = 3;
-        s3->top->fn = D_01B00CC0;
+        s3->top->fn = effect_task_terminate_after_delay;
     }
 }
 
 void ovl_09347_1008(P8PObj *obj)
 {
-    func_01B02850(-1, 16, 0.0f);
-    func_01B021E8(-1);
+    effect_target_set_transparent(-1, 16, 0.0f);
+    effect_target_bindeff_off(-1);
 }
 
 void ovl_09347_1030(void)
@@ -82,27 +82,27 @@ void ovl_09347_1060(void)
 {
     float v[4];
 
-    func_01B01670(-1, v, 0);
+    effect_target_get_pos(-1, v, 0);
     v[1] -= 0.09f;
-    func_01B017A0(-1, v);
+    effect_target_set_pos(-1, v);
 }
 
 void ovl_09347_10a8(void)
 {
     float v[4];
 
-    func_01B01670(-1, v, 0);
+    effect_target_get_pos(-1, v, 0);
     D_01B07E84 += 0.005f;
     v[1] += D_01B07E84;
-    func_01B017A0(-1, v);
+    effect_target_set_pos(-1, v);
 }
 
 void ovl_09347_1100(void)
 {
     P8PObj *s0 = &D_01B07ED0;
 
-    func_01B03F90(&D_01B07E88, s0, 0, 0, 8, ovl_09347_1008, 0.4f);
-    func_01B01670(-1, s0->trans.f, 1);
+    particle_mgr_start(&D_01B07E88, s0, 0, 0, 8, ovl_09347_1008, 0.4f);
+    effect_target_get_pos(-1, s0->trans.f, 1);
     s0->trans.f[1] += 5.0f;
 }
 

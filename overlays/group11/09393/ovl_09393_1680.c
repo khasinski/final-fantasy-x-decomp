@@ -7,8 +7,8 @@ extern u8 D_01B00740[];
 
 int func_002EFD78(void);
 void func_01B01348(void);
-u8 *func_01B04260(void *fn);
-void func_01B04428(void *p);
+u8 *effect_task_alloc(void *fn);
+void effect_task_enqueue(void *p);
 
 void func_01B01680(void)
 {
@@ -17,20 +17,20 @@ void func_01B01680(void)
     u8 *t;
 
     for (i = 0; i < n; i++) {
-        t = func_01B04260(func_01B01348);
+        t = effect_task_alloc(func_01B01348);
         t[0x14] = i * 10 + (func_002EFD78() % 6);
         t[0x15] = i;
         t[0x16] = i;
         t[0x17] = i;
         t[0x18] = 1;
-        func_01B04428(t);
+        effect_task_enqueue(t);
 
-        t = func_01B04260(func_01B01348);
+        t = effect_task_alloc(func_01B01348);
         t[0x14] = i * 10 + 30 + (func_002EFD78() % 6);
         t[0x15] = i;
         t[0x16] = i;
         t[0x17] = i + 3;
         t[0x18] = 1;
-        func_01B04428(t);
+        effect_task_enqueue(t);
     }
 }

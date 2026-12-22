@@ -1,6 +1,6 @@
 #include "effect_script.h"
 
-void func_01B06F48(int a, u32 b, u32 c);
+void effect_motion_seq_init(int a, u32 b, u32 c);
 
 EffectScriptWord *func_01B0A930(EffectScript *vm, EffectScriptWord *pc)
 {
@@ -94,6 +94,6 @@ EffectScriptWord *func_01B0AAF0(EffectScript *vm, EffectScriptWord *pc)
 
 EffectScriptWord *func_01B0AB00(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B06F48(pc->signedHalf[1], pc[1].value, pc[2].value);
+    effect_motion_seq_init(pc->signedHalf[1], pc[1].value, pc[2].value);
     return pc + 3;
 }

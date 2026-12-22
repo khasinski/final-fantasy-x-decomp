@@ -81,19 +81,19 @@ extern int D_01B02C40, D_01B02C44;
 
 int func_01B00890(void);
 int func_01B008D8(int);
-void func_01B01A68(void);
-void func_01B01A90(void);
-void func_01B025D0(void);
+void effect_save_screen_color_no_bg(void);
+void effect_restore_screen_color_no_bg(void);
+void effect_list_pool_init(void);
 int func_01B008B0(void);
 int func_01B00958(void);
 void func_01B00A30(int effect);
-int func_01B00BE0(int index);
-struct Chr *func_01B00C08(int index);
-struct Chr *func_01B01BF0(int id);
+int effect_target_get_chr_id(int index);
+struct Chr *effect_target_get_handle(int index);
+struct Chr *effect_chr_get_handle(int id);
 void func_01B00CF0(int index, float *out, int mode);
-void func_01B01A08(MotionSequence *seq, int speed);
-void func_01B01A38(MotionSequence *seq, int mode);
-void func_01B01AD8(void *resource, int index);
+void effect_motion_seq_set_speed_battle(MotionSequence *seq, int speed);
+void effect_motion_seq_end_battle(MotionSequence *seq, int mode);
+void effect_se_play_simple(void *resource, int index);
 
 struct HeapCfg;
 
@@ -147,12 +147,12 @@ typedef struct SceneParticle {
 } SceneParticle;
 
 extern ParticleManager *g_PppCurrentHeapMgr;
-void func_01B01FE0(ParticleManager *, void *, void *, int);
-SceneParticle *func_01B020B8(ParticleManager *, SceneParticle *, int, int, int, int, float);
-void func_01B02628(ParticleList *);
-int func_01B026C0(ParticleList *, void *);
-int func_01B02820(ParticleList *, void *);
-void func_01B02950(ParticleList *);
-void *func_01B029B0(ParticleList *);
+void particle_mgr_init(ParticleManager *, void *, void *, int);
+SceneParticle *particle_mgr_start(ParticleManager *, SceneParticle *, int, int, int, int, float);
+void effect_list_init(ParticleList *);
+int effect_list_push_back(ParticleList *, void *);
+int effect_list_remove(ParticleList *, void *);
+void effect_list_iter_next(ParticleList *);
+void *effect_list_iter_get(ParticleList *);
 
 #endif

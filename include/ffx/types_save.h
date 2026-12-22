@@ -322,7 +322,7 @@ typedef struct ExcelTable {
 } ExcelTable;
 
 typedef union ExcelTextBase {
-    s32 address;
+    sptr address;
     u8 *bytes;
 } ExcelTextBase;
 

@@ -3,7 +3,7 @@
 extern OvlR6Obj *D_0054D5EC;
 
 /* 0x01B00658 */
-void func_01B00658(void)
+void opus_ovl_run_after(void)
 {
     OvlR6Obj *o = D_0054D5EC;
     int mask = *(volatile u32 *)0x10000000 & 0xFFFF; /* volatile: EE T0_COUNT (HW MMIO) */

@@ -29,8 +29,8 @@ typedef struct Ovl09212Work_09212_01b032d0 {
 
 extern Ovl09212Work_09212_01b032d0 *D_01B0A8E8;
 
-void func_01B05388(s32, void *, void *);
-float func_01B06FA0(float, float, float, float);
+void effect_target_make_scale_rot_mtx(s32, void *, void *);
+float bezier_eval_quad(float, float, float, float);
 
 void func_01B032D0(void)
 {
@@ -52,7 +52,7 @@ void func_01B032D0(void)
         *p = a;
     }
 
-    func_01B05388(-1, w->f9C0, w->fAA0);
+    effect_target_make_scale_rot_mtx(-1, w->f9C0, w->fAA0);
 
     {
         Ovl09212SubAF *sub = &w->s720;
@@ -80,7 +80,7 @@ void func_01B032D0(void)
 
     t = (float)w->w31CC / 40.0f;
     w->fA40[1] = (w->fAB0[1] - 100.0f) * (1.0f - t) + (w->fAB0[1] + 100.0f) * t;
-    val = func_01B06FA0(0.0f, 1.0f, 0.0f, t);
+    val = bezier_eval_quad(0.0f, 1.0f, 0.0f, t);
     w->fA00[2] = val;
     w->fA00[1] = val;
     w->fA00[0] = val;

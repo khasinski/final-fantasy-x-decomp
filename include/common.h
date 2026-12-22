@@ -57,4 +57,24 @@ typedef unsigned int u_long128 __attribute__((mode(TI)));
 #define SYNC_DMA() __sync_synchronize()
 #endif
 
+/* Assembler directives that shape the PS2 build only; no code.
+ *   TEXT_PADDING(n)            n zero bytes in .text at file scope, in front of a table that the original keeps there
+ *   ASM_EXTERN_SIZE(sym, n)    tells the assembler that the undefined symbol has n bytes, so that it is not small data
+ *   ASM_SET_MIPS3(), _MIPS4()  instruction set for the statements that follow: under MIPS III gas puts a nop between a
+ *                              floating point compare and its branch
+ *   ASM_SET_MIPS3_NOP_BC1TL()  the same, and the next bc1tl gets one more nop in front (the macro removes itself) */
+#if defined(_R5900) || defined(__R5900__)
+#define TEXT_PADDING(n) __asm__(".text\n.space " #n)
+#define ASM_EXTERN_SIZE(sym, n) __asm__(".extern " #sym ", " #n)
+#define ASM_SET_MIPS3() __asm__(".set mips3")
+#define ASM_SET_MIPS4() __asm__(".set mips4")
+#define ASM_SET_MIPS3_NOP_BC1TL() __asm__(".set mips3\n.macro bc1tl, lbl\n.purgem bc1tl\nnop\nbc1tl \\lbl\n.endm")
+#else
+#define TEXT_PADDING(n) struct TextPaddingUnused
+#define ASM_EXTERN_SIZE(sym, n) struct AsmExternUnused
+#define ASM_SET_MIPS3() ((void)0)
+#define ASM_SET_MIPS4() ((void)0)
+#define ASM_SET_MIPS3_NOP_BC1TL() ((void)0)
+#endif
+
 #endif /* COMMON_H */

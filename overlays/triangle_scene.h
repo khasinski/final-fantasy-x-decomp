@@ -50,9 +50,9 @@ typedef struct {
 extern MdcHdr *D_01B0A074;
 extern MdcHdr *D_01B0A078;
 extern TriangleScene *D_01B0A068;
-SceneTask *func_01B05F68(void (*callback)(SceneTask *));
-void func_01B06130(SceneTask *);
-void func_01B05FE8(SceneTask *);
+SceneTask *effect_task_alloc(void (*callback)(SceneTask *));
+void effect_task_enqueue(SceneTask *);
+void effect_task_free(SceneTask *);
 void func_01B015D0(SceneTask *);
 void func_01B01698(SceneTask *);
 void func_01B02AF8(Matrix model);

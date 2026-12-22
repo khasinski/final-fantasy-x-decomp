@@ -14,7 +14,7 @@ typedef struct {
 } Mat4;
 
 
-extern void func_01B06120(void *, void *);
+extern void effect_copy_screen_camera_mtx(void *, void *);
 
 static inline void wrap_angle(float *a, float d) {
     float v = *a + d;
@@ -42,7 +42,7 @@ void func_01B0ADC8(P8Task *task) {
     }
 
     p = D_01B10470;
-    func_01B06120(&m1, &m2);
+    effect_copy_screen_camera_mtx(&m1, &m2);
     active = 0;
     draw = &D_01B00F20;
     draw->matrix = &m3;

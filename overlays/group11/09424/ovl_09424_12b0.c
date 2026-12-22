@@ -22,8 +22,8 @@ typedef struct {
 extern Obj8250 D_01B08250;
 extern Obj8270 D_01B08270;
 
-extern void func_01B01C68(s32, s32, void *, void *);
-extern void func_01B01D88(s32, s32, void *);
+extern void effect_target_get_bone_pos(s32, s32, void *, void *);
+extern void effect_target_get_bone_mtx_unscaled(s32, s32, void *);
 
 void ovl_09424_1350(void *a0);
 void ovl_09424_1398(void *a0);
@@ -71,7 +71,7 @@ void ovl_09424_1350(void *a0)
     v.y = 0.0f;
     v.z = 0.0f;
     v.w = 1.0f;
-    func_01B01C68(-1, 6, &v, a0);
+    effect_target_get_bone_pos(-1, 6, &v, a0);
 }
 
 void ovl_09424_1398(void *a0)
@@ -79,7 +79,7 @@ void ovl_09424_1398(void *a0)
     float m0[16];
     float m1[16];
 
-    func_01B01D88(-1, 6, m1);
+    effect_target_get_bone_mtx_unscaled(-1, 6, m1);
     sceVu0UnitMatrix(m0);
     sceVu0RotMatrixY(m0, m0, -1.5707964f);
     sceVu0MulMatrix(a0, m1, m0);

@@ -10,6 +10,7 @@
 #include "ffx/opus_operand.h"
 #include "ffx/particle_work_ext.h"
 #include "ffx/op_sif_ext.h"
+#include "opp_vu0.h"
 
 void opp_dbg(ScriptThread *o, OpusPool *b)
 {
@@ -122,7 +123,6 @@ void opp_dbg_draw_texture(ScriptThread *o, OpusPool *b)
     b->packetCursor = (u8 *)(pkt + 1);
 }
 
-#include "vu0.h"
 
 
 void opp_dbg_draw_texture_direct(u16 *src)
@@ -194,10 +194,7 @@ void op_mul_m(void *a, void *b, void *c);
 static inline u_long128 oppLineColor(u32 rgba)
 {
     u_long128 color;
-    __asm__ volatile("pextlb %0, $0, %1\n\t"
-                     "pextlh %0, $0, %0"
-                     : "=r"(color)
-                     : "r"(rgba));
+    MMI_EXPAND_U8X4(color, rgba);
     return color;
 }
 
@@ -739,69 +736,14 @@ static inline void opParallelLights(OpMdDrawReq *req, ScriptThread *thread, Opus
     u32 scratchAddr;
     s32 i;
 
-    __asm__ volatile("sq       $0, 0x0(%0)\n"
-                     "sq       $0, 0x10(%0)\n"
-                     "sq       $0, 0x20(%0)\n"
-                     "sq       $0, 0x30(%0)\n"
-                     "sq       $0, 0x0(%1)\n"
-                     "sq       $0, 0x10(%1)\n"
-                     "sq       $0, 0x20(%1)\n"
-                     "sq       $0, 0x30(%1)"
-                     :
-                     : "r"(colors), "r"(positions)
-                     : "memory");
+    OPP_ZERO_TWO_MATRICES(colors, positions);
     scratchAddr = 0x70003F00;
     i = 3;
     do {
         if (*p != 0) {
             register ScriptSub *t __asm__("$4") = opus_no_get(lightPool, source, *p); /* DEBT(REG): keep the target in a0 for VU loads */
 
-            __asm__ volatile(".set noreorder\n\t"
-                             "lqc2     $vf31, 0x90(%0)\n\t"
-                             "lqc2     $vf30, 0x90(%1)\n\t"
-                             "vsub.xyzw $vf29, $vf30, $vf31\n\t"
-                             "sqc2     $vf29, 0x0(%2)\n\t"
-                             "lw       $2, 0x4c(%1)\n\t"
-                             "bnez     $2, 1f\n\t"
-                             "nop\n\t"
-                             "nop\n\t"
-                             "lui      $2, 0x3f80\n\t"
-                             "b        2f\n\t"
-                             "qmtc2.ni $2, $vf28\n\t"
-                             "nop\n"
-                             "1:\n\t"
-                             "vmul.xyz $vf28, $vf29, $vf29\n\t"
-                             "vaddy.x  $vf28, $vf28, $vf28y\n\t"
-                             "vaddz.x  $vf28, $vf28, $vf28z\n\t"
-                             "vsqrt    Q, $vf28x\n\t"
-                             "qmtc2.ni $2, $vf27\n\t"
-                             "vwaitq\n\t"
-                             "vaddq.x  $vf28, $vf0, Q\n\t"
-                             "vdiv     Q, $vf27x, $vf28x\n\t"
-                             "vwaitq\n\t"
-                             "vaddq.x  $vf28, $vf0, Q\n"
-                             "2:\n\t"
-                             "lui      $2, 0x3b80\n\t"
-                             "qmtc2.ni $2, $vf26\n\t"
-                             "lw       $2, 0x3c(%1)\n\t"
-                             "qmtc2.ni $2, $vf25\n\t"
-                             "vmulx.x  $vf28, $vf28, $vf26x\n\t"
-                             "vmulx.x  $vf28, $vf28, $vf25x\n\t"
-                             "qmfc2.ni $2, $vf28\n\t"
-                             "sw       $2, 0xc(%2)\n\t"
-                             "lw       $2, 0xc8(%1)\n\t"
-                             "pextlb   $2, $0, $2\n\t"
-                             "pextlh   $2, $0, $2\n\t"
-                             "qmtc2.ni $2, $vf31\n\t"
-                             "vitof0.xyzw $vf31, $vf31\n\t"
-                             "lui      $2, 0x3c80\n\t"
-                             "qmtc2.ni $2, $vf30\n\t"
-                             "vmulx.xyzw $vf31, $vf31, $vf30x\n\t"
-                             "sqc2     $vf31, 0x0(%3)\n\t"
-                             ".set reorder"
-                             :
-                             : "r"(source), "r"(t), "r"(positions), "r"(colors)
-                             : "$2", "memory");
+            OPP_PARALLEL_LIGHT(source, t, positions, colors);
             __asm__ volatile("" : "+r"(scratchAddr) : "r"(fp)); /* DEBT(ORDER): keep the scratch address and frame value live through the light loop */
         }
         colors++;
@@ -846,35 +788,12 @@ void opps_md_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
             u32 v0;
             u_long128 q;
 
-            __asm__ volatile("lqc2     $vf30, 0x90(%0)\n"
-                             "sqc2     $vf30, 0x0(%1)"
-                             :
-                             : "r"(t), "r"(positions)
-                             : "memory");
+            OPP_COPY_SUB_POS(positions, t);
             v0 = *(u32 *)&t->params[1].w;
-            __asm__ volatile("qmtc2.ni %0, $vf28" : : "r"(v0));
-            v0 = 0x3D800000;
-            __asm__ volatile("qmtc2.ni %0, $vf26\n"
-                             "vmulx.x  $vf28, $vf28, $vf26x"
-                             :
-                             : "r"(v0));
-            __asm__ volatile("qmfc2.ni %0, $vf28"
-                             : "=r"(v0));
+            OPP_SCALE_BITS(v0, 0x3D800000);
             *(u32 *)&positions->w = v0;
             v0 = t->data.draw.color.word;
-            __asm__ volatile("pextlb   %0, $0, %1\n"
-                             "pextlh   %0, $0, %0\n"
-                             "qmtc2.ni %0, $vf31\n"
-                             "vitof0.xyzw $vf31, $vf31"
-                             : "=r"(q)
-                             : "r"(v0));
-            v0 = 0x3C800000;
-            __asm__ volatile("qmtc2.ni %0, $vf30\n"
-                             "vmulx.xyzw $vf31, $vf31, $vf30x\n"
-                             "sqc2     $vf31, 0x0(%1)"
-                             :
-                             : "r"(v0), "r"(colors)
-                             : "memory");
+            OPP_COLOR_SCALED(colors, q, v0, 0x3C800000);
         }
         colors++;
         positions++;
@@ -1140,45 +1059,11 @@ int opps_mdc_point4_init(OpMdDrawReq *req, ScriptThread *thread, OpusPool *pool,
             ScriptSub *t = opus_no_get(lightPool, source, *p);
             u32 v0;
 
-            __asm__ volatile("lqc2     $vf30, 0x90(%0)\n"
-                             "sqc2     $vf30, 0x0(%1)"
-                             :
-                             : "r"(t), "r"(positions)
-                             : "memory");
+            OPP_COPY_SUB_POS(positions, t);
             v0 = *(u32 *)&t->params[1].w;
-            __asm__ volatile("qmtc2.ni %0, $vf28" : : "r"(v0));
-            v0 = 0x3D800000;
-            __asm__ volatile("qmtc2.ni %0, $vf26\n"
-                             "vmulx.x  $vf28, $vf28, $vf26x"
-                             :
-                             : "r"(v0));
-            __asm__ volatile("qmfc2.ni %0, $vf28"
-                             : "=r"(v0));
+            OPP_SCALE_BITS(v0, 0x3D800000);
             *(u32 *)&positions->w = v0;
-            __asm__ volatile("lw       $2, 0xc8(%0)\n"
-                             "pextlb   $2, $0, $2\n"
-                             "pextlh   $2, $0, $2\n"
-                             "qmtc2.ni $2, $vf31"
-                             :
-                             : "r"(t)
-                             : "$2", "memory");
-            __asm__ volatile("lw       $3, 0x3c(%0)\n"
-                             "qmtc2.ni $3, $vf29\n"
-                             "vitof0.xyzw $vf31, $vf31"
-                             :
-                             : "r"(t)
-                             : "$3", "memory");
-            v0 = 0x3B800000;
-            __asm__ volatile("qmtc2.ni %0, $vf30\n"
-                             "lui      $3, 0x3800\n"
-                             "qmtc2.ni $3, $vf28\n"
-                             "vmulx.w  $vf31, $vf31, $vf30x\n"
-                             "vmulx.xyz $vf31, $vf31, $vf29x\n"
-                             "vmulx.xyz $vf31, $vf31, $vf28x\n"
-                             "sqc2     $vf31, 0x0(%1)"
-                             :
-                             : "r"(v0), "r"(colors)
-                             : "$3", "memory");
+            OPP_POINT_LIGHT_COLOR(t, v0, colors);
         }
         colors++;
         positions++;
@@ -1199,12 +1084,7 @@ void opp_weapon_shadow(ScriptThread *o, OpusPool *b)
     progress.f = t->params[1].xyz[1];
     v = progress.bits;
 
-    __asm__ volatile("qmtc2.ni %0, $vf31\n"
-                     "vftoi0.xyzw $vf31, $vf31"
-                     :
-                     : "r"(v));
-    __asm__ volatile("qmfc2.ni %0, $vf31"
-                     : "=r"(v));
+    OPP_FTOI0_INPLACE(v);
     b->packetCursor = weaponShadowDraw(t->work.trail, v, packet, t->data.shadow.color,
                                     t->a8.trailColor, t->data.shadow.alphaMode);
 }

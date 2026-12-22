@@ -15,7 +15,7 @@ void func_01B04870(EffectScript *arg0) {
     sub->mode = idx;
     slotIdx = D_01B00C78[idx];
     slot = &work->items[slotIdx];
-    func_01B09C48(&D_01B0DBE0, slot, slotIdx, 0, 0, 0, 0.12f);
+    particle_mgr_start(&D_01B0DBE0, slot, slotIdx, 0, 0, 0, 0.12f);
     sub->source = slot;
     slot->on_tick = func_01B06F08;
     *(slot->rot.f + 1) = work->heading;

@@ -4,8 +4,8 @@
 extern s32 D_01B00D2C;
 extern void D_01B01F38(P8Task *);
 
-extern void func_01B080C8(void *, float *, float *);
-extern float func_01B08270(float *, float *);
+extern void vec3_dir_to_pitch_yaw(void *, float *, float *);
+extern float vec3_distance(float *, float *);
 
 void func_01B021B0(void) {
     float pos[4];
@@ -19,9 +19,9 @@ void func_01B021B0(void) {
     for (i = 0; i < count; i++, item++) {
         P8Task *task;
         MMI_COPY_VEC_A3(item->start, pos);
-        func_01B04A88(i, item->end, 4);
-        func_01B080C8(item->angles, item->start, item->end);
-        item->remaining = (s32)(func_01B08270(item->start, item->end) / 6.0f);
+        effect_target_get_pos(i, item->end, 4);
+        vec3_dir_to_pitch_yaw(item->angles, item->start, item->end);
+        item->remaining = (s32)(vec3_distance(item->start, item->end) / 6.0f);
         if (item->remaining < 0) {
             item->remaining = 1;
         }
@@ -36,9 +36,9 @@ void func_01B021B0(void) {
             }
         }
         item->target = i;
-        task = func_01B07000(D_01B01F38);
+        task = effect_task_alloc(D_01B01F38);
         task->arg.work = item;
-        func_01B071C8(task);
+        effect_task_enqueue(task);
     }
 
     blk->count = count;

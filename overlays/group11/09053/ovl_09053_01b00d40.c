@@ -6,9 +6,9 @@ extern float D_01B00558[];
 struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0B670;
 
-float func_01B04FE0(void *a0, void *a1);
-void func_01B05060(void *a0, void *a1);
-void func_01B054D0(ShapePlayer *, ShapeAnimation *);
+float vec3_distance(void *a0, void *a1);
+void mtx_rot_zxy(void *a0, void *a1);
+void shape_player_init(ShapePlayer *, ShapeAnimation *);
 void func_01B056B0(AnimatedTrail *, ShapeAnimation *, float *);
 
 void func_01B00D40(float *a0, void *a1, void *a2)
@@ -23,7 +23,7 @@ void func_01B00D40(float *a0, void *a1, void *a2)
     for (i = 0; i < 4; segment++, i++) {
         float *position = segment->position;
         AnimatedTrail *trail = &segment->trail;
-        func_01B054D0(&segment->player, segmentData);
+        shape_player_init(&segment->player, segmentData);
         MMI_COPY_VEC_A3(position, a0);
         segment->color.rgba[0] = 0x80;
         segment->color.rgba[1] = 0x80;
@@ -45,7 +45,7 @@ void func_01B00D40(float *a0, void *a1, void *a2)
     }
 
     sceVu0UnitMatrix(beam->transform);
-    func_01B05060(beam->transform, a2);
+    mtx_rot_zxy(beam->transform, a2);
     MMI_COPY_VEC_A3(beam->origin, a0);
     beam->start[0] = 0.0f;
     beam->start[1] = 0.0f;
@@ -53,7 +53,7 @@ void func_01B00D40(float *a0, void *a1, void *a2)
     beam->start[3] = 1.0f;
     beam->end[0] = 0.0f;
     beam->end[1] = 0.0f;
-    beam->end[2] = func_01B04FE0(a0, a1);
+    beam->end[2] = vec3_distance(a0, a1);
     beam->end[3] = 1.0f;
     beam->unkA30 = 0;
     beam->unkA34 = 0;

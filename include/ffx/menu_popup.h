@@ -87,7 +87,7 @@ void MenuSummon_DrawCommandRow(int a, int y, int i);
 extern s16 g_TkMenuSummonGrowRowsPos[];
 struct Task;
 void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
-void MenuSummon_DrawGrowItemRow(int a, int x, int y, int i, int b);
+void MenuSummon_DrawGrowItemRow(struct Task *t, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
 /* DEBT(TYPE): TkMn2DrawKickSyncPacket2 is void (c_225920.c); the list drawers call it through an int prototype */

@@ -8,8 +8,8 @@ typedef struct {
 } OvlFade_09145_44b8;
 typedef struct { int pad[5]; void *arg; } OvlTask_09145_44b8;
 
-extern OvlTask_09145_44b8 *fn_ovl_33f0(void *);
-extern void fn_ovl_35b8(OvlTask_09145_44b8 *);
+extern OvlTask_09145_44b8 *effect_task_alloc(void *);
+extern void effect_task_enqueue(OvlTask_09145_44b8 *);
 extern void fn_ovl_4508(void);
 
 void ovl_09145_44b8(OvlFade_09145_44b8 *f)
@@ -20,7 +20,7 @@ void ovl_09145_44b8(OvlFade_09145_44b8 *f)
     f->r1 = 1.0f;
     f->g1 = 1.0f;
     f->b1 = 1.0f;
-    t = fn_ovl_33f0((void *)fn_ovl_4508);
+    t = effect_task_alloc((void *)fn_ovl_4508);
     t->arg = f;
-    fn_ovl_35b8(t);
+    effect_task_enqueue(t);
 }

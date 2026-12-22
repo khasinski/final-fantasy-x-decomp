@@ -242,7 +242,8 @@ void sceResetttyinit(void);
 
 /* ---- memory card wrappers (c_2D8340) ---- */
 extern int g_SndIopErrorMask;          /* card change mask seen last time */
-int TkMcSync(int a, int b, int c);
+int TkMcSync(int mode, int *command, int *result);
+int MenuSave_McSync(int mode, int *command, int *result);
 int sceMcGetInfo(int port, int slot, u32 *type, u32 *free, u32 *format);
 int sceMcGetDir(int port, int slot, const char *name, int flags, int maxent, McTblGetDir *table);
 int sceMcSetFileInfo(int port, int slot, const char *name, McTblGetDir *info, u32 flags);

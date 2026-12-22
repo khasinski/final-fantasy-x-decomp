@@ -593,9 +593,9 @@ int TkMenuGetSceneHandle(int a, const char *name)
     while ((ch = *c++) != 0) {
         h ^= ch;
     }
-    p = (s32 *)root->sceneBuckets[h & 0xF];
+    p = (s32 *)(sptr)root->sceneBuckets[h & 0xF];
     if (p != 0) {
-        p = (s32 *)((u8 *)p + (u32)root);
+        p = (s32 *)((u8 *)p + (uptr)root);
         for (n = *p++; n != 0; n--, p += sizeof(MenuScene) / sizeof(*p)) {
             MenuScene *scene = (MenuScene *)p;
             if (func_002F05E8((u8 *)root + scene->nameOffset, name) == 0) {
@@ -660,9 +660,9 @@ int TkMenuGetParamHandle(int a, const char *name)
     while ((ch = *c++) != 0) {
         h ^= ch;
     }
-    p = (u32 *)root->parameterBuckets[h & 0xF];
+    p = (u32 *)(sptr)root->parameterBuckets[h & 0xF];
     if (p != 0) {
-        p = (u32 *)((u8 *)p + (u32)root);
+        p = (u32 *)((u8 *)p + (uptr)root);
         for (n = *p++; n != 0; n--) {
             w = ((MenuParameter *)p)->nameAndCount;
             if (func_002F05E8((u8 *)root + (w & 0xFFFFFF), name) == 0) {

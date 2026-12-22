@@ -160,7 +160,7 @@ typedef struct {
         : "r"(ring), "r"(work), "r"(matrix) \
         : "$2", "$3", "$4", "$5", "$6", "$10", "$11", "$12", "$13", "$14", "memory")
 
-void func_01B06D28(Ring *ring, float matrix[4][4])
+void opus_dissolve_sparks_draw(Ring *ring, float matrix[4][4])
 {
     PacketWord *work;
     PacketWord *setup;

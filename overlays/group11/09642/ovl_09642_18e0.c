@@ -4,7 +4,7 @@
 extern P8PppMgr D_01B08FE0;
 extern Scene9642 *D_01B09148;
 
-extern void func_01B04E68(void *, void *);
+extern void particle_mgr_free(void *, void *);
 
 void func_01B018E0(void)
 {
@@ -13,7 +13,7 @@ void func_01B018E0(void)
 
     w->poses[2].position.v.y -= 30.0f;
     for (i = 0; i < 3; i++) {
-        func_01B04E68(&D_01B08FE0, &w->objects[4 + i]);
+        particle_mgr_free(&D_01B08FE0, &w->objects[4 + i]);
     }
     w->emissionFrames = 0x14;
     Sg_SetFocus(0, 0x10000);

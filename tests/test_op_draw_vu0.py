@@ -184,6 +184,8 @@ class DrawMachine(Machine):
         self.acc, self.gpr = [None] * 4, {0: [0] * 4}
         self.q = self.i = None
         self.status = self.mac = self.clip = self.r = 0
+        self.time, self.history = 0, [(-9, 0)]
+        self.ready = [-9] * 32               # time at which the last result for a register can be read
         self.hi = self.lo = None
         self.dma = {0x1000A000: {}, 0x1000D000: {}}
         self.log = []
@@ -275,8 +277,16 @@ class DrawMachine(Machine):
 
     def instruction(self, op, args, ops):
         op = op.replace(".ni", "")
+        self.time += op[0] == "v" or "c2" in op
+        del self.history[:-12]
         if op[0] == "v":
+            # an instruction waits for its operands: a vdiv right after the vmaddw of its divisor also makes the flags current
+            read = [int(m[1]) for a in args[1:] for m in [re.match(r"\$vf(\d+)", a)] if m]
+            self.time = max([self.time] + [self.ready[n] for n in read])
             self.vu(op, args)
+            m = re.match(r"\$vf(\d+)", args[0]) if args else None
+            if m and op[:5] not in ("vclip", "vdiv", "vsqrt"):
+                self.ready[int(m[1])] = self.time + 4
             if op in ("vmulw.xyz", "vmulq.xyz"):     # the w next to a scaled vector is a left-over
                 self.vf[int(re.match(r"\$vf(\d+)", args[0])[1])][3] = None
             return None
@@ -343,7 +353,7 @@ class DrawMachine(Machine):
         elif op == "qmfc2":
             set128(args[0], self.vf[int(args[1][3:])])
         elif op == "cfc2":
-            set32(args[0], {"$vi17": self.mac, "$vi18": self.clip}[args[1]])
+            set32(args[0], self.clip if args[1] == "$vi18" else self.seen_flags(5))
         elif op == "lq":
             set128(args[0], self.load(addr(args[1]), 4))
         elif op == "ld":

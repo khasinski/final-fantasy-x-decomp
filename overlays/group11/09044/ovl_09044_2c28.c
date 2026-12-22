@@ -8,7 +8,7 @@ void opps_mdc_point4_init(void *ctx, void *th, void *obj300, void *sub, s16 *pc)
 void *opus_local_get(void *th, void *sub);
 void op_mul_m(void *dst, void *a, void *b);
 void *opus_no_get(void *obj300, void *sub, short id);
-void func_01B02F68(void *a0, void *a1, void *a2, void *a3);
+void opus_md_list_bounds(void *a0, void *a1, void *a2, void *a3);
 void func_01B03078(void *p00, void *ctx, void *sub, void *other, void *pD0);
 
 typedef struct F2bSub {
@@ -66,7 +66,7 @@ typedef struct F2bModel {
     F2bPart parts[1];
 } F2bModel;
 
-s16 *func_01B02C28(F2bTh *th, s16 *pc)
+s16 *opus_cmd_md_y_fade(F2bTh *th, s16 *pc)
 {
     float m00[4][4];
     float m40[4][4];
@@ -95,7 +95,7 @@ s16 *func_01B02C28(F2bTh *th, s16 *pc)
         vD0 = sub->vD0;
         pc += 2;
         opus_rt_m_chara(m80_p, sub->chr, 256.0f, th, sub->rot, th->b21E);
-        func_01B02F68(a, m80_p, vD0, sub->vE0);
+        opus_md_list_bounds(a, m80_p, vD0, sub->vE0);
         break;
     case 0x1000:
         m80_p = th->m80;

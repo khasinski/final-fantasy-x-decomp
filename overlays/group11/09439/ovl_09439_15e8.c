@@ -14,12 +14,12 @@ extern Oef2Hdr D_01B0DF70;
 extern u8 D_01BD3200[];
 
 
-void func_01B04968(P8PppMgr *, void *, void *, int);
+void particle_mgr_init(P8PppMgr *, void *, void *, int);
 void func_01B017F0(void);
 void func_01B07920(EffectScript *, EffectScriptWord *);
-void func_01B03F50(int);
-P8Task *func_01B046E0(P8TaskFn);
-void func_01B048A8(P8Task *);
+void effect_set_map_color_mod(int);
+P8Task *effect_task_alloc(P8TaskFn);
+void effect_task_enqueue(P8Task *);
 
 #define SHARED_FN func_01B015E8
 #define SHARED_S1 D_01BD3200
@@ -29,15 +29,15 @@ void func_01B048A8(P8Task *);
 #define SHARED_S5 D_01B081A0
 #define SHARED_S6 D_01B08118
 #define SHARED_S7 D_01B0DF70
-#define SHARED_S8 func_01B04968
+#define SHARED_S8 particle_mgr_init
 #define SHARED_S9 func_01B017F0
 #define SHARED_S10 func_01B07920
 #define SHARED_S11 D_01B08120
 #define SHARED_S12 D_01B00588
-#define SHARED_S13 func_01B03F50
-#define SHARED_S14 func_01B046E0
+#define SHARED_S13 effect_set_map_color_mod
+#define SHARED_S14 effect_task_alloc
 #define SHARED_S15 func_01B016E8
-#define SHARED_S16 func_01B048A8
+#define SHARED_S16 effect_task_enqueue
 #define SHARED_S17 func_01B01780
 #include "shared/func_01B015E8_09439.inc.c"
 #undef SHARED_FN

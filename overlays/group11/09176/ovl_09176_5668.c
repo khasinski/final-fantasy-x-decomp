@@ -3,14 +3,14 @@
 #include "vu0.h"
 #include "animated_trail.h"
 
-extern void fn_ovl_5488(ShapePlayer *, ShapeAnimation *);
+extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09176_5668(AnimatedTrail *trail, ShapeAnimation *data, float *src)
 {
     int i;
     int cond;
 
-    fn_ovl_5488(&trail->animation, data);
+    shape_player_init(&trail->animation, data);
     trail->endColor.packed = 0;
     trail->startColor.packed = 0x80808080U;
     trail->head = 0;

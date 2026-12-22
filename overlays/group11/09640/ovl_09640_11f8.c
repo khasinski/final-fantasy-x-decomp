@@ -43,7 +43,7 @@ extern u8 D_01B087F8[];
 extern Work09640_09640 *D_01B08940;
 
 extern void Sg_SetFocus(int, int);
-extern void func_01B040E8(void *, void *, int, float, int, int, int);
+extern void particle_mgr_start(void *, void *, int, float, int, int, int);
 extern void func_01B07798(BlurTrack *, int);
 extern void func_01B078A0(ParticleShake *, int);
 extern void func_01B07B80(void *, int, int, float, float);
@@ -68,7 +68,7 @@ void ovl_09640_1250(void)
     float y;
     s32 n50;
 
-    func_01B040E8(D_01B087F8, s2, 2, 0.3f, 21, 0, 0);
+    particle_mgr_start(D_01B087F8, s2, 2, 0.3f, 21, 0, 0);
     VEC_COPY(&s1->eff260.vD0, &s1->v450);
     {
         float f0 = s2->vD0.y;

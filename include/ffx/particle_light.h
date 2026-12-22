@@ -618,7 +618,7 @@ u16 AbmapFindNextConnectingNode(u16 start, u16 cur, WorkEnt2 **out);
 AbmLinkSample *abmap_calc_one_link_points(WorkEnt2 *l);
 
 /* ---- eiAbmDrawImmediate ---- */
-extern int g_AbmapOef;
+extern struct Oef2Hdr *g_AbmapOef;
 void abmap_send_gs_env(void);
 void abmap_send_zbuf_packet(void);
 void AbmapProjectGrid(void);

@@ -8,7 +8,7 @@ typedef struct {
 
 extern Ovl09209State *D_01B0BD58;
 
-extern void func_01B051C8(int, int, int, void *);
+extern void effect_target_get_bone_pos(int, int, int, void *);
 extern void func_01B0AFB8(void *, int, int, float, float);
 
 void func_01B02FA0(void)
@@ -20,5 +20,5 @@ void func_01B02FA0(void)
 
 void func_01B02FF0(void *a0)
 {
-    func_01B051C8(-1, 0x8A, 0, a0);
+    effect_target_get_bone_pos(-1, 0x8A, 0, a0);
 }

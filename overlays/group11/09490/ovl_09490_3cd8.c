@@ -2,10 +2,10 @@
 #include "trail_scene.h"
 
 #include "ovl_resident.h"
-extern struct Chr *func_01B04908(s32, s32);
+extern struct Chr *effect_target_get_weapon_handle(s32, s32);
 
 struct Chr *func_01B03CD8(void) {
-    return func_01B04908(-1, 0);
+    return effect_target_get_weapon_handle(-1, 0);
 }
 
 void func_01B03CF8(void) {

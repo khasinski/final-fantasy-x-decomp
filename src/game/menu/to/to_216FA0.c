@@ -34,7 +34,7 @@ void TOBtlDrawSimpleHelpMes(int i)
         TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
         TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
         TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
-        TOMkpBaseMesFontLClutTypeRGBA(g_TOBtlSimpleHelpMes[i].font, (int)g_TOBtlSimpleHelpMes[i].text, (0x200 - g_TOBtlSimpleHelpMes[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
+        TOMkpBaseMesFontLClutTypeRGBA(g_TOBtlSimpleHelpMes[i].font, g_TOBtlSimpleHelpMes[i].text, (0x200 - g_TOBtlSimpleHelpMes[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
     }
 }
 
@@ -78,7 +78,7 @@ void TOBtlCloseSignWindow(void)
 int TOBtlDrawStdChrNameMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)TOGetSaveChrName(a));
     TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(b, 0));
     return 7;
 }
@@ -86,9 +86,9 @@ int TOBtlDrawStdChrNameMessageWindow(int a, int b)
 int TOBtlDrawGetLimitTypeMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)TOGetSaveChrName(a));
     TOBtlSetMacroCommandType(7, 1, 0);
-    TOBtlSetMacroCommandValue(7, 1, MsMenuGetText(1, b + 0x1033, 0));
+    TOBtlSetMacroCommandValue(7, 1, (sptr)MsMenuGetText(1, b + 0x1033, 0));
     TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(0x300F, 0));
     return 7;
 }
@@ -151,7 +151,7 @@ int TOBtlDrawFirstStrikeEnemyMessageWindow(void)
 int TOBtlDrawCaptureMonsterMessageWindow(int a, int b)
 {
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, MsGetRamChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)MsGetRamChrName(a));
     TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(b, 0));
     return 7;
 }
@@ -160,12 +160,12 @@ int TOBtlDrawLearningMessageWindow(int a, int b)
 {
     u8 *base;
     BattleActionData *t;
-    int ofs;
+    sptr ofs;
 
     TOBtlSetMacroCommandType(7, 0, 0);
-    TOBtlSetMacroCommandValue(7, 0, TOGetSaveChrName(a));
+    TOBtlSetMacroCommandValue(7, 0, (sptr)TOGetSaveChrName(a));
     t = MsGetComData(b, &base);
-    ofs = (int)base + t->name.parts[0].offset;
+    ofs = (sptr)base + t->name.parts[0].offset;
     TOBtlSetMacroCommandType(7, 1, 0);
     TOBtlSetMacroCommandValue(7, 1, ofs);
     TOBtlOpenSimpleHelpMes(0, MsGetRomBtlText(0x300D, 0));
