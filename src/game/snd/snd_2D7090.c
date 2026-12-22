@@ -205,7 +205,7 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
         }
         SndStreamPCName(id, buf);
         func_002F072C(g_SndCurStreamFileName, buf);
-        iVoiceStandby((int)buf, 0, 0);
+        iVoiceStandby(buf, 0, 0);
     } else {
         u32 v = SndStreamDVDPos(id);
         int r = Atel_StreamSeek(&sp10, &a2, &a1, id, v);
@@ -222,7 +222,7 @@ void SndStandbyStreamMain(u32 id, int a1, int a2) {
             name = get_hdd_name(a1);
             off = hdd_module_file_sector_rel(a1, sp10) + (v & 0xFFFF);
         }
-        iVoiceStandby((int)name, r, off);
+        iVoiceStandby(name, r, off);
     }
     SndSqsIopFrame();
     g_SndStandbyState.pend |= 1;
@@ -249,9 +249,9 @@ void SndStopStraightStream(void)
     SqsStraightStreamingStop();
 }
 
-void SndDataSendStraightStream(int a, int b, int c, int d)
+void SndDataSendStraightStream(void *a, void *b, void *c, int d)
 {
-    SqsStraightStreamingDataSend(a, b, c, d);
+    SqsStraightStreamingDataSend((sptr)a, (sptr)b, (sptr)c, d);
 }
 
 int SndStraightStreamNextHalf(void)
@@ -269,7 +269,7 @@ void SndSetStraightStreamVolumeTranslate(int a, int b)
     SqsStraightStreamingVolumeTranslate(a, b);
 }
 
-void SndStandbyBattleStream(int a, int b)
+void SndStandbyBattleStream(sptr a, sptr b)
 {
     SqsBattleStreamingDataSend(a, b);
 }
@@ -283,7 +283,7 @@ void SndStartBattleStream(int a, int b, int c)
 
 void SndStandbyShoutStream(void *buffer, int size)
 {
-    SqsShoutStreamingDataSend((int)buffer, size);
+    SqsShoutStreamingDataSend((sptr)buffer, size);
 }
 
 void SndStartShoutStream(s32 arg0, s32 arg1, s32 arg2) {

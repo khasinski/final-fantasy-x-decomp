@@ -65,7 +65,7 @@ u16 *opu_world(ScriptThread *o, u16 *p)
 }
 
 void op_vector_m(void *dst, void *a, void *b);
-void sceVu0CameraMatrix(s32 arg0, float *arg1, void *arg2, s32 *arg3);
+void sceVu0CameraMatrix(void *arg0, float *arg1, void *arg2, s32 *arg3);
 extern float g_OpuLocalEtcUpVec[];
 
 u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
@@ -112,7 +112,7 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
     if ((s16)s2->flags & 0x8000) {
         op_mul_m(s3->data.localMatrix, s2->localMatrix, s0);
     } else if (s2->flags & 0x200) {
-        sceVu0CameraMatrix((s32)(s3->data.localMatrix), (float *)(s3->pos), s2, (s32 *)g_OpuLocalEtcUpVec);
+        sceVu0CameraMatrix(s3->data.localMatrix, (float *)(s3->pos), s2, (s32 *)g_OpuLocalEtcUpVec);
     } else {
         op_m_copy(s3->data.localMatrix, s0);
     }

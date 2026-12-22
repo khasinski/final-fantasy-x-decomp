@@ -9,9 +9,9 @@
 #define VIF0_FBRST (*(u32 *)0x10003810)
 #define VIF0_ERR (*(u32 *)0x10003820)
 
-void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3);
-void SqsBattleStreamingDataSend(int a, int b);
-void SqsShoutStreamingDataSend(int a, int b);
+void SqsStraightStreamingDataSend(sptr a0, sptr a1, sptr a2, int a3);
+void SqsBattleStreamingDataSend(sptr a, sptr b);
+void SqsShoutStreamingDataSend(sptr a, int b);
 extern s32 g_GccMainInitialized;
 void func_002E9B68(void);
 

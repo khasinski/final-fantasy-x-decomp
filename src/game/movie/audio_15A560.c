@@ -98,7 +98,7 @@ void AudioStartStream(S58FE54 *s)
     }
 }
 
-void SndDataSendStraightStream_sub(int a, int b, int c, int d, S58FE54 *s)
+void SndDataSendStraightStream_sub(void *a, void *b, void *c, int d, S58FE54 *s)
 {
     FlushCache(0);
     SndDataSendStraightStream(a, b, c, d);
@@ -108,8 +108,8 @@ void SndDataSendStraightStream_sub(int a, int b, int c, int d, S58FE54 *s)
     s->w5072C = d;
 }
 
-void alreadyStarted_inc(int a) {
-    if (g_AudioStartCount < *(int *)(a + 0x50750)) { /* DEBT(CAST): raw address arithmetic, base object unknown */
+void alreadyStarted_inc(S58FE54 *s) {
+    if (g_AudioStartCount < s->w50750) {
         g_AudioStartCount++;
     }
 }
@@ -149,7 +149,7 @@ typedef struct {
 int SqsStraightStreamingDataEnableStatus(void);
 void SndDataSendSync(int);
 
-void audioDma(s16 *buf, int sub, S58FE54 *s0)
+void audioDma(s16 *buf, void *sub, S58FE54 *s0)
 {
     AudioDmaCtx *s = (AudioDmaCtx *)s0;
     int idx;
@@ -158,7 +158,7 @@ void audioDma(s16 *buf, int sub, S58FE54 *s0)
     if (s->b50766 != 0) {
         return;
     }
-    alreadyStarted_inc((int)s);
+    alreadyStarted_inc(s0);
     if (SqsStraightStreamingDataEnableStatus() == 0) {
         if (s->b5076A[0] != 0 && s->b5076A[1] != 0) {
             s->b50770++;
@@ -184,8 +184,8 @@ void audioDma(s16 *buf, int sub, S58FE54 *s0)
         if (s->w50714 != 0 && sub != 0) {
             sub_ptr = &s->buf4BDC0[idx];
         }
-        SndDataSendStraightStream_sub((int)s->buf3CDC0[idx], (int)sub_ptr, 0, s->w50724[idx], s0);
-        func_002EEF1C((void *)((idx * 0x7800 + (u32)s) + 0x3CDC0), buf, s->w50758);
+        SndDataSendStraightStream_sub(s->buf3CDC0[idx], sub_ptr, 0, s->w50724[idx], s0);
+        func_002EEF1C((void *)((idx * 0x7800 + (uptr)s) + 0x3CDC0), buf, s->w50758);
         if (s->w50714 != 0 && sub != 0) {
             s->buf4BDC0[idx] = *(AudioSubBlk *)sub;
             s->b50768[idx] = 1;
@@ -193,9 +193,9 @@ void audioDma(s16 *buf, int sub, S58FE54 *s0)
         s->w50724[idx] = s->w50720;
     } else {
         if (s->w50714 != 0) {
-            sub_ptr = (void *)sub;
+            sub_ptr = sub;
         }
-        SndDataSendStraightStream_sub((int)buf, (int)sub_ptr, 0, s->w50720, s0);
+        SndDataSendStraightStream_sub(buf, sub_ptr, 0, s->w50720, s0);
     }
     SndDataSendSync(1);
 }
@@ -227,7 +227,7 @@ void AudioDecodeBlocks(u8 *a, u8 *b, u8 *c, S58FE54 *s0)
         a += 0x90;
         b += 0x200;
     }
-    audioDma((s16 *)out, (int)c, s0);
+    audioDma((s16 *)out, c, s0);
 }
 
 extern s32 g_AdpcmFilterTable[][2];
@@ -281,7 +281,7 @@ void MovieViewer_AdpcmDecode(u8 *src, u8 *dst, s32 *state)
     state[1] = s2;
 }
 
-void AudioMixHalves(s16 *buf, int n, S58FE54 *s)
+void AudioMixHalves(s16 *buf, void *sub, S58FE54 *s)
 {
     int i;
     int j;
@@ -299,7 +299,7 @@ void AudioMixHalves(s16 *buf, int n, S58FE54 *s)
             p += 512;
         }
     }
-    audioDma(buf, n, s);
+    audioDma(buf, sub, s);
 }
 
 int func_002EF240(char *fmt, ...); /* newlib printf, as declared in ffx/t2.h */
@@ -309,7 +309,7 @@ int func_002EF240(char *fmt, ...); /* newlib printf, as declared in ffx/t2.h */
    scheduler; written as a plain statement the two change places. */
 #define DELTA7(d, v) do { (d) = ((v) << 25) >> 25; } while (0) /* DEBT(NAME): guess */
 
-void AudioDeltaDecode(u8 *src, s16 *buf, int len, int n, S58FE54 *s)
+void AudioDeltaDecode(u8 *src, s16 *buf, int len, void *sub, S58FE54 *s)
 {
     int prev;
     s16 cur;
@@ -341,10 +341,10 @@ void AudioDeltaDecode(u8 *src, s16 *buf, int len, int n, S58FE54 *s)
            exactly that (a local would cost the tail call). Which call it was is not known. */
         func_002EF240(0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    AudioMixHalves(buf, n, s);
+    AudioMixHalves(buf, sub, s);
 }
 
-void AudioSaDecode(u8 *in, s16 *out, int n, int sub, S58FE54 *s)
+void AudioSaDecode(u8 *in, s16 *out, int n, void *sub, S58FE54 *s)
 {
     u8 *buf = s->buf2DDC0 + 0x7800;
     int prev;
@@ -354,7 +354,7 @@ void AudioSaDecode(u8 *in, s16 *out, int n, int sub, S58FE54 *s)
     int v;
     int d;
 
-    sa_decode((int)buf, in); /* DEBT(CAST): sa_decode takes the output address as int */
+    sa_decode(buf, in);
     i = 0;
     j = 0;
     prev = 0;
@@ -411,12 +411,12 @@ void null_ac3_data_ten(int frames, S58FE54 *s0)
     i = 0;
     while (i < frames) {
         if (SqsStraightStreamingDataEnableStatus() != 0) {
-            SndDataSendStraightStream_sub((int)pcm, (int)ac3, 0, s->w50720, s0);
+            SndDataSendStraightStream_sub(pcm, ac3, 0, s->w50720, s0);
             i++;
             ((int (*)(int))SndDataSendSync)(1);
             s->w50720++;
         }
-        alreadyStarted_inc((int)s);
+        alreadyStarted_inc(s0);
         AudioStartOnce(s0);
         movie_wait();
     }

@@ -1834,7 +1834,7 @@ ScriptSpline *MsCameraGetSplineAddress(int side)
 }
 
 /* DEBT(CAST) */
-void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e) {
+void MsSetCameraMatrix(float f, s32 a, sptr b, sptr c, sptr d, sptr e) {
     s32 temp_4;
 
     temp_4 = a & 1;

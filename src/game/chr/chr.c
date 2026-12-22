@@ -1301,7 +1301,7 @@ extern char g_ChrSourceFileName[];
 extern void Ch_Check(s32 a, s32 b);
 extern int Sg_MemMoveWork(void *, int *);
 extern void Ch_MotionRemappingFcurve(Chr *, int);
-extern int texanim_malloc_memory_get(int i);
+extern sptr texanim_malloc_memory_get(int i);
 extern void texanim_malloc_memory_set(int i, int v);
 extern int Ch_MemMoveEventMgrp(void);
 extern void op_mdc_mem_transfer(void);
