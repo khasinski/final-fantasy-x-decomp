@@ -439,7 +439,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         play_sound(v_, 0);
         start_sound(sound, D_01B00C38, transform, D_01B00980, D_01B00848, 3);
         play_sound(sound, 0);
-        func_002D02E8((struct Oef2Hdr *)(int)D_01B00848, 17, 18, 2);
+        func_002D02E8(D_01B00848, 17, 18, 2);
         call_func_01B04680(flash, D_01B00C58);
         flash->current.r = flash->current.g = flash->current.b = 0;
         flash->current.a = 128;
