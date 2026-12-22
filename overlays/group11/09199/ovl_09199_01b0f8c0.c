@@ -17,6 +17,9 @@ typedef struct {
     float v[2];
 } Vec2F_09199_01b0f8c0;
 
+typedef struct Obj40F8C0 Obj40F8C0;
+typedef struct Obj50F8C0 Obj50F8C0;
+
 struct NodeF8C0 {
     VtableF8C0 *vtable;
     u8 pad04[0x04];
@@ -28,11 +31,11 @@ struct NodeF8C0 {
     u8 pad1B[0x05];
     u8 f20[0x10];
     u8 f30[0x10];
-    void *f40;
+    Obj40F8C0 *f40;
     u8 *f44;
     u8 *f48;
     u8 *f4C;
-    void *f50;
+    Obj50F8C0 *f50;
     u8 f54;
 };
 
@@ -43,18 +46,18 @@ struct CtxF8C0 {
 };
 
 typedef struct {
-    u32 f00;
-    u32 f04;
-    u32 f08;
-    u32 f0C;
-    u32 f10;
-    u32 f14;
+    u8 *f00;
+    float *f04;
+    Obj40F8C0 *f08;
+    Obj50F8C0 *f0C;
+    float *f10;
+    float *f14;
 } KeThCpArg;
 
 typedef struct {
-    u32 f00;
-    u32 f04;
-    u32 f08;
+    void *f00;
+    u8 *f04;
+    float *f08;
 } MsgF8C0;
 
 extern const Vec4F D_01B1C180;
@@ -104,10 +107,10 @@ void func_01B0F8C0(CtxF8C0 *a0)
             MsgF8C0 *p = &msg;
             if (s0->f54 & 1) {
                 u8 *p44 = s0->f44;
-                msg.f00 = (u32)s0;
+                msg.f00 = s0;
                 __asm__("" : "+r"(p44)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                msg.f04 = (u32)(p44 + 0x20);
-                p->f08 = (u32)vec.v;
+                msg.f04 = p44 + 0x20;
+                p->f08 = vec.v;
                 func_01B0F738(p);
                 s0->f54 &= 0xFE;
             }
@@ -117,12 +120,12 @@ void func_01B0F8C0(CtxF8C0 *a0)
             func_002DCEC8((float *)(sp_p + 0x40), s0->f48 + 0xB0);
         }
         vec.v[3] = 1.0f;
-        arg.f04 = (u32)(s0->f4C + 0x20);
-        arg.f0C = (u32)s0->f50;
-        arg.f08 = (u32)s0->f40;
-        arg.f10 = (u32)(s0->f44 + 0x20);
-        arg.f14 = (u32)vec.v;
-        arg.f00 = (u32)s0->f30;
+        arg.f04 = (float *)(s0->f4C + 0x20);
+        arg.f0C = s0->f50;
+        arg.f08 = s0->f40;
+        arg.f10 = (float *)(s0->f44 + 0x20);
+        arg.f14 = vec.v;
+        arg.f00 = s0->f30;
         if (D_01B00040 == 0) {
             KeThCp_Update(&arg);
         }
