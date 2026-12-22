@@ -41,7 +41,7 @@ extern u8 D_01B012E8[];
 extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float vec3_distance(void *, void *);
 extern float effect_target_get_ground_y(s32);
-extern void func_01B05B20(void *, s32, float);
+extern void particle_projectile_start(void *, s32, float);
 extern void effect_task_free(void *);
 
 void ovl_09424_0dd8(TaskDD8 *a0)
@@ -89,7 +89,7 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     s4->w388 = 0;
     s4->w394 = 0;
     s4->h39C = 0;
-    func_01B05B20(s4, 1, 6.0f);
+    particle_projectile_start(s4, 1, 6.0f);
 
     s4 = (Work4E0 *)((u8 *)s4 + 0x3A0);
     s0 = (s32)(vec3_distance(pD0, p360) / 6.0f);

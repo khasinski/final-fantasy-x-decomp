@@ -2,7 +2,7 @@
 
 extern EgoClass D_01B02E00; /* EgoRing */
 
-void func_01B03D98(EgoRingInit *a)
+void EgoRing_init(EgoRingInit *a)
 {
     EgoAttachRing(a, &D_01B02E00);
 }

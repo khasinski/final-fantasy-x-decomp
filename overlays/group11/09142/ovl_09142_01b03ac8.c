@@ -2,7 +2,7 @@
 /* Shared 09142 (0x01B03AC8..0x01B03B28) & 09395 (0x01B04DD0..0x01B04E30). */
 int func_002DA610(int, int);
 
-void func_01B03AC8(void *p)
+void effect_gif_dma_send_scratchpad(void *p)
 {
     while (func_002DA610(1, 0) & 0x10) {}
     sceDmaSync(DMA_GIF_CHANNEL, 0, 0);

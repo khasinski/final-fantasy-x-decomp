@@ -11,7 +11,7 @@ typedef struct { int pad[5]; OvlFade_09145_4508 *arg; } OvlTask_09145_4508;
 extern void effect_target_set_shade_color(int, float, float, float, int);
 extern void effect_task_free(void);
 
-void ovl_09145_4508(OvlTask_09145_4508 *t)
+void effect_target_shade_pulse_task(OvlTask_09145_4508 *t)
 {
     OvlFade_09145_4508 *f = t->arg;
 

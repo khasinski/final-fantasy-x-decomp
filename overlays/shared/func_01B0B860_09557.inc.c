@@ -39,7 +39,7 @@ void SHARED_FN(MsgB860 *a0)
                     m0 = node;
                     EgoNode_detach(&m0);
                     m1 = node;
-                    func_01B0B840(&m1);
+                    effect_clear_screen_offset(&m1);
                 }
             }
         } else {

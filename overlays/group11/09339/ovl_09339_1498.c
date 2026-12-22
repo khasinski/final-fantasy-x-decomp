@@ -54,7 +54,7 @@ extern int MsSetChrDirTarget(int, int, int, int, int, int);
 extern void MsEffectEndMotion(int, int);
 
 extern void fn_ovl_2d20(void *);
-extern void fn_ovl_33c8(void *);
+extern void EgoOptpos_init(void *);
 extern void fn_ovl_3958(void *);
 extern void fn_ovl_2850(void *);
 extern void fn_ovl_4610(void *);
@@ -100,7 +100,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         buf0[1].p = g_07f8;
         buf0[2].p = g_0e50;
         buf0[3].u = 13;
-        fn_ovl_33c8(buf0);
+        EgoOptpos_init(buf0);
         st->state = 10;
         /* fallthrough */
 

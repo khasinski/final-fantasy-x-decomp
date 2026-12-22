@@ -6,7 +6,7 @@
 typedef unsigned int u128 __attribute__((mode(TI)));
 
 
-void ovl_09310_01b00920(void)
+void effect_gs_set_overlay_blend_state(void)
 {
     DmaChannel *ch;
     Qword *spad;

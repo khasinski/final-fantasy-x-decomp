@@ -18,7 +18,7 @@ extern void *Ch_Allocate(s32);
 extern void Ch_SetMotionType(void *, s32);
 extern void Ch_SetFieldMode(void *, s32);
 extern void Ch_SetGravMode(void *, s32);
-extern void func_01B05788(void *, void *, void *);
+extern void effect_sys_motion_seq_init(void *, void *, void *);
 
 s32 func_01B02688(Slot2688 *a0) {
     s32 idx = a0 - D_01B00B10;
@@ -55,7 +55,7 @@ s32 func_01B026F0(void) {
     D_01B00F80[2] = 0.0f;
     D_01B00F80[3] = 0.0f;
     D_01B011F4 = MsGetChrHandle(20);
-    func_01B05788(D_01B01308, D_01B00910, D_01B00788);
+    effect_sys_motion_seq_init(D_01B01308, D_01B00910, D_01B00788);
     sceVu0CopyVector(D_01B01010, D_01B00F70);
     D_01B01010[1] -= 10.0f;
     D_01B01010[2] -= 10.0f;

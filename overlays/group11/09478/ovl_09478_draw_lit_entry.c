@@ -13,7 +13,7 @@ typedef Vec Matrix[4];
 extern void *Sg_PacketGetPtr(void);
 extern void effect_copy_screen_camera_mtx(Matrix, Matrix);
 extern void effect_get_light_dir_mtx(Matrix);
-extern void func_01B050F8(Vec *, Vec *, int);
+extern void vu0_project_points(Vec *, Vec *, int);
 
 #include "../../textured_mesh_matrix.h"
 
@@ -174,7 +174,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     multiply_matrix(transform, screen, transform);
     VU0_LOAD_MATRIX_ROWS(transform);
     projected = Sg_PacketGetPtr();
-    func_01B050F8(vertices, projected, sub->points);
+    vu0_project_points(vertices, projected, sub->points);
     multiply_matrix(transform, normalMatrix, *entry->matrix);
     multiply_matrix(transform, lighting, transform);
     LOAD_ROWS3(9, 10, 11, transform);

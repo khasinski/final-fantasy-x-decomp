@@ -20,7 +20,7 @@ extern P8PObj D_01B060C0[];
 void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 void shape_player_init(ShapePlayer *, ShapeAnimation *);
-void func_01B05A10(Flight *, float);
+void shape_projectile_start(Flight *, float);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 

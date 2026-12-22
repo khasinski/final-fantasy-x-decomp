@@ -19,7 +19,7 @@ extern float bezier_eval_quad(float, float, float, float);
 extern void particle_mgr_free(void *, void *);
 extern void effect_task_free(void *);
 
-void ovl_09285_0c88(void *task)
+void thrown_item_arc_task(void *task)
 {
     Ovl09285Arc *arc = &g_ovl_arc;
     P8PObj *ctx;

@@ -30,7 +30,7 @@ extern float func_001aced8(void);
 extern s32 func_001acea0(void);
 extern void func_001aac18(float, float);
 extern void EgoNode_detach(EgoShake **);
-extern void func_01B1ED28(EgoShake **);
+extern void effect_clear_screen_offset(EgoShake **);
 
 void func_01B1ED48(Visit1ED48 *v) {
     EgoShake *self = v->node;
@@ -66,7 +66,7 @@ void func_01B1ED48(Visit1ED48 *v) {
                     arg0 = self;
                     EgoNode_detach(&arg0);
                     arg1 = self;
-                    func_01B1ED28(&arg1);
+                    effect_clear_screen_offset(&arg1);
                 }
             }
         } else {

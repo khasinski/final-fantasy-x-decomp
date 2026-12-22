@@ -29,7 +29,7 @@ struct Msg45B8 {
 
 extern void MsScreenOffset(float, float);
 extern void EgoNode_detach(void *);
-extern void func_01B04598(void *);
+extern void effect_clear_screen_offset(void *);
 
 void func_01B045B8(Msg45B8 *a0)
 {
@@ -67,7 +67,7 @@ void func_01B045B8(Msg45B8 *a0)
                     m0 = node;
                     EgoNode_detach(&m0);
                     m1 = node;
-                    func_01B04598(&m1);
+                    effect_clear_screen_offset(&m1);
                 }
             }
         }

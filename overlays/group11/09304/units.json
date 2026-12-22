@@ -22,7 +22,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B049A0",
       "vec3_add_rotated_offset": "0x01B04AA8",
       "animated_trail_init": "0x01B05218",
-      "func_01B056A8": "0x01B056A8",
+      "particle_projectile_start": "0x01B056A8",
       "g_buf_01B58C00": "0x01B58C00",
       "g_buf_c960": "0x01B0C960",
       "g_data_0040": "0x01B00040",
@@ -84,7 +84,7 @@
     "functions": 1,
     "discovered_code_bytes": 204,
     "syms": {
-      "fn_5778": "0x01B05778",
+      "particle_projectile_move_task": "0x01B05778",
       "effect_task_alloc": "0x01B03910",
       "effect_task_enqueue": "0x01B03AD8",
       "vec3_dir_to_pitch_yaw": "0x01B049A0"
@@ -98,7 +98,7 @@
         "text_start": "0x01B056A8",
         "text_end": "0x01B05774",
         "syms": {
-          "fn_5778": "0x01B05778",
+          "particle_projectile_move_task": "0x01B05778",
           "effect_task_alloc": "0x01B03910",
           "effect_task_enqueue": "0x01B03AD8",
           "vec3_dir_to_pitch_yaw": "0x01B049A0"
@@ -109,7 +109,7 @@
         "text_start": "0x01B05DD8",
         "text_end": "0x01B05EA4",
         "syms": {
-          "fn_5778": "0x01B05EA8",
+          "particle_projectile_move_task": "0x01B05EA8",
           "effect_task_alloc": "0x01B04040",
           "effect_task_enqueue": "0x01B04208",
           "vec3_dir_to_pitch_yaw": "0x01B050D0"
@@ -120,7 +120,7 @@
         "text_start": "0x01B05CA0",
         "text_end": "0x01B05D6C",
         "syms": {
-          "fn_5778": "0x01B05D70",
+          "particle_projectile_move_task": "0x01B05D70",
           "effect_task_alloc": "0x01B03F08",
           "effect_task_enqueue": "0x01B040D0",
           "vec3_dir_to_pitch_yaw": "0x01B04F98"
@@ -131,7 +131,7 @@
         "text_start": "0x01B05980",
         "text_end": "0x01B05A4C",
         "syms": {
-          "fn_5778": "0x01B05A50",
+          "particle_projectile_move_task": "0x01B05A50",
           "effect_task_alloc": "0x01B03BE8",
           "effect_task_enqueue": "0x01B03DB0",
           "vec3_dir_to_pitch_yaw": "0x01B04C78"
@@ -142,7 +142,7 @@
         "text_start": "0x01B05A48",
         "text_end": "0x01B05B14",
         "syms": {
-          "fn_5778": "0x01B05B18",
+          "particle_projectile_move_task": "0x01B05B18",
           "effect_task_alloc": "0x01B03CB0",
           "effect_task_enqueue": "0x01B03E78",
           "vec3_dir_to_pitch_yaw": "0x01B04D40"
@@ -153,7 +153,7 @@
         "text_start": "0x01B0C1C8",
         "text_end": "0x01B0C294",
         "syms": {
-          "fn_5778": "0x01B0C298",
+          "particle_projectile_move_task": "0x01B0C298",
           "effect_task_alloc": "0x01B087B8",
           "effect_task_enqueue": "0x01B08980",
           "vec3_dir_to_pitch_yaw": "0x01B09848"
@@ -164,7 +164,7 @@
         "text_start": "0x01B05B20",
         "text_end": "0x01B05BEC",
         "syms": {
-          "fn_5778": "0x01B05BF0",
+          "particle_projectile_move_task": "0x01B05BF0",
           "effect_task_alloc": "0x01B03D88",
           "effect_task_enqueue": "0x01B03F50",
           "vec3_dir_to_pitch_yaw": "0x01B04E18"
@@ -175,7 +175,7 @@
         "text_start": "0x01B083A0",
         "text_end": "0x01B0846C",
         "syms": {
-          "fn_5778": "0x01B08470",
+          "particle_projectile_move_task": "0x01B08470",
           "effect_task_alloc": "0x01B04430",
           "effect_task_enqueue": "0x01B045F8",
           "vec3_dir_to_pitch_yaw": "0x01B054C0"
@@ -200,7 +200,7 @@
     "functions": 1,
     "discovered_code_bytes": 448,
     "syms": {
-      "fn_5938": "0x01B05938",
+      "particle_projectile_trail_fade_task": "0x01B05938",
       "effect_task_free": "0x01B03990",
       "particle_mgr_free": "0x01B040E0",
       "animated_trail_draw": "0x01B05298"
@@ -214,7 +214,7 @@
         "text_start": "0x01B05778",
         "text_end": "0x01B05938",
         "syms": {
-          "fn_5938": "0x01B05938",
+          "particle_projectile_trail_fade_task": "0x01B05938",
           "effect_task_free": "0x01B03990",
           "particle_mgr_free": "0x01B040E0",
           "animated_trail_draw": "0x01B05298"
@@ -225,7 +225,7 @@
         "text_start": "0x01B05EA8",
         "text_end": "0x01B06068",
         "syms": {
-          "fn_5938": "0x01B06068",
+          "particle_projectile_trail_fade_task": "0x01B06068",
           "effect_task_free": "0x01B040C0",
           "particle_mgr_free": "0x01B04810",
           "animated_trail_draw": "0x01B059C8"
@@ -236,7 +236,7 @@
         "text_start": "0x01B05D70",
         "text_end": "0x01B05F30",
         "syms": {
-          "fn_5938": "0x01B05F30",
+          "particle_projectile_trail_fade_task": "0x01B05F30",
           "effect_task_free": "0x01B03F88",
           "particle_mgr_free": "0x01B046D8",
           "animated_trail_draw": "0x01B05890"
@@ -247,7 +247,7 @@
         "text_start": "0x01B05A50",
         "text_end": "0x01B05C10",
         "syms": {
-          "fn_5938": "0x01B05C10",
+          "particle_projectile_trail_fade_task": "0x01B05C10",
           "effect_task_free": "0x01B03C68",
           "particle_mgr_free": "0x01B043B8",
           "animated_trail_draw": "0x01B05570"
@@ -258,7 +258,7 @@
         "text_start": "0x01B05B18",
         "text_end": "0x01B05CD8",
         "syms": {
-          "fn_5938": "0x01B05CD8",
+          "particle_projectile_trail_fade_task": "0x01B05CD8",
           "effect_task_free": "0x01B03D30",
           "particle_mgr_free": "0x01B04480",
           "animated_trail_draw": "0x01B05638"
@@ -269,7 +269,7 @@
         "text_start": "0x01B0C298",
         "text_end": "0x01B0C458",
         "syms": {
-          "fn_5938": "0x01B0C458",
+          "particle_projectile_trail_fade_task": "0x01B0C458",
           "effect_task_free": "0x01B08838",
           "particle_mgr_free": "0x01B08F88",
           "animated_trail_draw": "0x01B0A140"
@@ -280,7 +280,7 @@
         "text_start": "0x01B05BF0",
         "text_end": "0x01B05DB0",
         "syms": {
-          "fn_5938": "0x01B05DB0",
+          "particle_projectile_trail_fade_task": "0x01B05DB0",
           "effect_task_free": "0x01B03E08",
           "particle_mgr_free": "0x01B04558",
           "animated_trail_draw": "0x01B05710"
@@ -291,7 +291,7 @@
         "text_start": "0x01B08470",
         "text_end": "0x01B08630",
         "syms": {
-          "fn_5938": "0x01B08630",
+          "particle_projectile_trail_fade_task": "0x01B08630",
           "effect_task_free": "0x01B044B0",
           "particle_mgr_free": "0x01B04C00",
           "animated_trail_draw": "0x01B06318"

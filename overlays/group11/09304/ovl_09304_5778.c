@@ -5,7 +5,7 @@
 extern void particle_mgr_free(P8PppMgr *, P8PObj *);
 extern void effect_task_free(P8Task *);
 extern void animated_trail_draw(AnimatedTrail *, float *, float *);
-extern void fn_5938(P8Task *);
+extern void particle_projectile_trail_fade_task(P8Task *);
 
 static inline float vu0_vec3_len(float *v)
 {
@@ -14,7 +14,7 @@ static inline float vu0_vec3_len(float *v)
     return f;
 }
 
-void ovl_09304_5778(P8Task *t)
+void particle_projectile_move_task(P8Task *t)
 {
     float mat[16];
     float tmp[4];
@@ -52,7 +52,7 @@ void ovl_09304_5778(P8Task *t)
             particle_mgr_free(o->manager, &o->object);
         }
         if (o->flags & 1) {
-            t->top->fn = fn_5938;
+            t->top->fn = particle_projectile_trail_fade_task;
         } else {
             o->flags |= 0x8000;
             effect_task_free(t);

@@ -43,7 +43,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
 extern void simple_particle_pool_init(void *, s32);
-extern P8Task *func_01B06170(BounceParticle *, s32);
+extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
 extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00E50(P8Task *);
@@ -141,7 +141,7 @@ s32 ovl_09295_0940(void)
     effect_task_enqueue(t);
 
     simple_particle_pool_init(p + 0x160000, 0x100);
-    func_01B06170((BounceParticle *)(p + 0x166000), 0x80);
+    bounce_particle_pool_init((BounceParticle *)(p + 0x166000), 0x80);
 
     {
         BlurTrack *o = &D_01B08450;

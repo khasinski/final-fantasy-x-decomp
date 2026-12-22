@@ -100,7 +100,7 @@ extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B094C8(void *, int, void *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
 extern void effect_screen_shake_start(ParticleShake *, int);
-extern void func_01B00C50(void);
+extern void effect_gs_set_overlay_blend_state(void);
 extern void effect_target_get_root_mtx(int, void *);
 extern void func_01B00E20(struct Chr *, void *, void *, void *, unsigned long, float, int, float);
 extern void func_01B00D30(void);
@@ -270,7 +270,7 @@ void func_01B028E0(P8Task *a0)
         s3->fD800 += 1.0f;
     }
 
-    func_01B00C50();
+    effect_gs_set_overlay_blend_state();
     s2 = effect_target_get_handle(-1);
     s1 = ((Oef2Texture *)op_oef2_a_get(&D_01B0F3B0, 2, 6))->header.tex0;
     sceVu0UnitMatrix(mat2);

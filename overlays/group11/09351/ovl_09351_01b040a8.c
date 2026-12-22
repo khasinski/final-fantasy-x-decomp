@@ -11,7 +11,7 @@ extern ParticleModel D_01B0DA90[];
 extern void D_01B03EA8(ParticleImpactModel *);
 
 extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
-extern void func_01B0C1C8(ParticleImpactModel *a0, s32 a1, float f0);
+extern void particle_projectile_start(ParticleImpactModel *a0, s32 a1, float f0);
 extern void particle_mgr_free(void *a0, void *a1);
 extern void effect_task_free(P8Task *a0);
 extern void effect_target_get_bone_pos(s32 a0, s32 a1, s32 a2, float *a3);
@@ -38,7 +38,7 @@ void func_01B040A8(void)
     big->field398 = 0;
     big->flags = 0;
     big->callback = D_01B03EA8;
-    func_01B0C1C8(big, 1, 12.0f);
+    particle_projectile_start(big, 1, 12.0f);
 
     n = D_01B011F4;
     e = g->targets;

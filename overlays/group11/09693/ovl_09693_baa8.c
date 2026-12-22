@@ -6,7 +6,7 @@
 extern s32 D_01B00590[];
 extern void *D_01B181CC;
 
-extern void func_01B12238(void *);
+extern void EgoOptpos_init(void *);
 extern float MsGetChrWidth(s32);
 extern void func_01B127C8(void *);
 extern void EgoThTgt_init(void *);
@@ -41,7 +41,7 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
         m->p1 = ring;
         m->w2 = lead->word58;
         m->w3 = 0x11;
-        func_01B12238(m);
+        EgoOptpos_init(m);
     }
 
     args[0] = rotation;

@@ -1314,7 +1314,7 @@
       "D_01B00E78": "0x01B00E78",
       "func_01B04148": "0x01B04148",
       "func_01B04150": "0x01B04150",
-      "func_01B044D0": "0x01B044D0",
+      "effect_sys_motion_seq_update": "0x01B044D0",
       "func_01B01D28": "0x01B01D28"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
@@ -1498,7 +1498,7 @@
       "D_01B00BA4": "0x01B00BA4",
       "D_01B00E68": "0x01B00E68",
       "D_01B00E78": "0x01B00E78",
-      "func_01B04480": "0x01B04480"
+      "effect_sys_motion_seq_init": "0x01B04480"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

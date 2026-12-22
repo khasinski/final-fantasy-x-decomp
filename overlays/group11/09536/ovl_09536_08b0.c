@@ -66,7 +66,7 @@ extern void effect_task_enqueue(Ovl09536Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
 extern void effect_screen_fade_gray_start(Ovl09536Fade *, float, float, int, int);
-extern void fn_ovl_46c8(Ovl09536ColorFade *);
+extern void effect_target_shade_pulse_start(Ovl09536ColorFade *);
 
 int ovl_09536_08b0(void) {
     signed char targets[16];
@@ -122,7 +122,7 @@ int ovl_09536_08b0(void) {
         cf->t1 = 16;
         cf->d1 = 58;
         cf->id = id;
-        fn_ovl_46c8(cf);
+        effect_target_shade_pulse_start(cf);
         g_ovl_cfade_p = cf;
 
         obj++;

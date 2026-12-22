@@ -19,7 +19,7 @@ extern void fn_ovl_3840(Ovl09339Args *);
 struct Chr;
 extern void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
-void ovl_09339_36b8(register Ovl09339Args *a0)
+void EgoOptpos_visit(register Ovl09339Args *a0)
 {
     Ovl09339Obj_36b8 *p;
     int dummy;

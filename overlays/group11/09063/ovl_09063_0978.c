@@ -32,7 +32,7 @@ extern float effect_target_get_width(s32);
 extern float effect_target_get_ground_y(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void func_01B05CA0(void *, s32, float);
+extern void particle_projectile_start(void *, s32, float);
 extern void effect_script_particles_poll(P8Task *);
 extern void func_01B00E90(ParticleProjectile *);
 extern void func_01B00FE8(ParticleProjectile *);
@@ -149,7 +149,7 @@ void ovl_09063_0978(P8Task *task)
         } else {
             d += op_random(1.0f);
         }
-        func_01B05CA0(&coin->flight, 1, d);
+        particle_projectile_start(&coin->flight, 1, d);
         s3++;
         coin->spin[0] = op_random(0.31415927f);
         coin->spin[1] = op_random(0.31415927f);

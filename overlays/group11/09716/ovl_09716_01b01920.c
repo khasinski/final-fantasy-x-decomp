@@ -16,7 +16,7 @@ typedef struct {
 extern Work1920 *D_01B07ED0;
 extern u8 *D_01B07ED4;
 extern Oef2Hdr D_01B0D630;
-extern void func_01B00AD0(void);
+extern void effect_gs_set_overlay_blend_state(void);
 extern s32 effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, float *);
 extern void func_01B00CB0(s32, void *, float *, float *, u64, s32, float, float);
@@ -47,7 +47,7 @@ void ovl_09716_01b01920(void *a0)
         w->f5B4 = f - 1.0f;
     }
 
-    func_01B00AD0();
+    effect_gs_set_overlay_blend_state();
     id = effect_target_get_handle(-1);
     tex = oef2Texture(&D_01B0D630, 7)->header.tex0;
     sceVu0UnitMatrix(m1);

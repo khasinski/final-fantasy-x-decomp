@@ -59,7 +59,7 @@ extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
 extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
-extern void fn_6020(void *);
+extern void effect_target_shade_pulse_start(void *);
 extern void effect_sound_follower_start(void *, void *, void *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern u8 *effect_task_alloc(void *);
@@ -209,7 +209,7 @@ int ovl_09429_0b70(void)
     a1->w20 = 16;
     a1->w24 = 110;
     a1->w28 = -1;
-    fn_6020(a1);
+    effect_target_shade_pulse_start(a1);
 
     p = heap + 0x169520;
     effect_sound_follower_start(p, &g_res_data, g_0630, 1);

@@ -19,7 +19,7 @@
       "D_01B0CC68": "0x01B0CC68",
       "effect_task_alloc": "0x01B03D98",
       "effect_task_enqueue": "0x01B03F60",
-      "func_01B060A0": "0x01B060A0"
+      "bounce_particle_pool_update": "0x01B060A0"
     },
     "container_layouts": [
       {
@@ -32,7 +32,7 @@
           "D_01B0CC68": "0x01B0CC68",
           "effect_task_alloc": "0x01B03D98",
           "effect_task_enqueue": "0x01B03F60",
-          "func_01B060A0": "0x01B060A0"
+          "bounce_particle_pool_update": "0x01B060A0"
         }
       },
       {
@@ -45,7 +45,7 @@
           "D_01B0CC68": "0x01B0D598",
           "effect_task_alloc": "0x01B03F80",
           "effect_task_enqueue": "0x01B04148",
-          "func_01B060A0": "0x01B06288"
+          "bounce_particle_pool_update": "0x01B06288"
         }
       },
       {
@@ -58,7 +58,7 @@
           "D_01B0CC68": "0x01B0B238",
           "effect_task_alloc": "0x01B03D30",
           "effect_task_enqueue": "0x01B03EF8",
-          "func_01B060A0": "0x01B05BE0"
+          "bounce_particle_pool_update": "0x01B05BE0"
         }
       },
       {
@@ -71,7 +71,7 @@
           "D_01B0CC68": "0x01B0C068",
           "effect_task_alloc": "0x01B03C28",
           "effect_task_enqueue": "0x01B03DF0",
-          "func_01B060A0": "0x01B05AD8"
+          "bounce_particle_pool_update": "0x01B05AD8"
         }
       },
       {
@@ -84,7 +84,7 @@
           "D_01B0CC68": "0x01B0BFE8",
           "effect_task_alloc": "0x01B03BA8",
           "effect_task_enqueue": "0x01B03D70",
-          "func_01B060A0": "0x01B05A58"
+          "bounce_particle_pool_update": "0x01B05A58"
         }
       },
       {
@@ -97,7 +97,7 @@
           "D_01B0CC68": "0x01B0C018",
           "effect_task_alloc": "0x01B03BD8",
           "effect_task_enqueue": "0x01B03DA0",
-          "func_01B060A0": "0x01B05A88"
+          "bounce_particle_pool_update": "0x01B05A88"
         }
       }
     ]
@@ -265,7 +265,7 @@
       "particle_mgr_start": "0x01B040F8",
       "effect_apply_damage_all_no_motion": "0x01B046A8",
       "simple_particle_pool_init": "0x01B05B30",
-      "func_01B05F88": "0x01B05F88",
+      "bounce_particle_pool_init": "0x01B05F88",
       "effect_chr_path_start": "0x01B06580",
       "effect_sound_follower_start": "0x01B068A8"
     },
@@ -291,7 +291,7 @@
       "vec3_add_rotated_offset": "0x01B04F30",
       "shape_player_init": "0x01B054C0",
       "simple_particle_pool_alloc": "0x01B05BC8",
-      "func_01B06010": "0x01B06010"
+      "bounce_particle_pool_alloc": "0x01B06010"
     },
     "cflags": [
       "-O2"

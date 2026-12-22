@@ -356,7 +356,7 @@
       "shape_player_init": "0x01B04F48",
       "animated_trail_init": "0x01B05128",
       "simple_particle_pool_init": "0x01B055B8",
-      "func_01B05A10": "0x01B05A10"
+      "shape_projectile_start": "0x01B05A10"
     },
     "cflags": [
       "-O2"

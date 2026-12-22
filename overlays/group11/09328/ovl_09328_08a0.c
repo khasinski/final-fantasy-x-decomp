@@ -35,7 +35,7 @@ extern void effect_sound_seq_init(void *, void *, void *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern P8Task *func_01B05AC8(BounceParticle *, s32);
+extern P8Task *bounce_particle_pool_init(BounceParticle *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00E18(P8Task *);
 extern void func_01B00ED8(Flight *);
@@ -155,7 +155,7 @@ s32 ovl_09328_08a0(void)
     t = effect_task_alloc(shape_draw_work_reset_packet);
     t->group = 1;
     effect_task_enqueue(t);
-    func_01B05AC8((BounceParticle *)(p + 0x160000), 0x18);
+    bounce_particle_pool_init((BounceParticle *)(p + 0x160000), 0x18);
     t = effect_task_alloc(func_01B00E18);
     t->group = 2;
     effect_task_enqueue(t);

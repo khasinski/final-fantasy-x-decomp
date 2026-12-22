@@ -1170,3 +1170,35 @@ overlays/group11/09086/ovl_09086_01b10df8.c	func_01B10DF8	EgoRtPos_visit	EgoRtPo
 overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fca8	EgoFlash_start_fade_and_detach	Identical body to ovl_09114_12b70.c: calls EgoFlash_start_fade and sets auto-detach bit 1 in f5C
 overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fce0	EgoNode_push_front	Prepends a child node at the head of parent's circular child list and increments child_count
 overlays/group11/09653/ovl_09653_01b0fca8.c	ovl_09653_01b0fd18	EgoNode_detach	Identical body to EgoNode_detach: unlinks node from parent's circular child list and clears parent pointer
+overlays/group11/09304/ovl_09304_56a8.c	ovl_09304_56a8	particle_projectile_start	Computes velocity from ParticleProjectile trans toward target at speed, optionally sets rot X/Y, and enqueues move task
+overlays/group11/09304/ovl_09304_5778.c	ovl_09304_5778	particle_projectile_move_task	Task advancing ParticleProjectile P8PObj toward target, invoking onMove/onHit, freeing P8PObj, drawing AnimatedTrail, and switching to trail fade
+overlays/group11/09304/ovl_09304_5938.c	ovl_09304_5938	particle_projectile_trail_fade_task	Task halving ParticleProjectile AnimatedTrail steps each frame at target until 0, then marking flags|=0x8000 and freeing task
+overlays/group11/09224/ovl_09224_01b05a10.c	func_01B05A10	shape_projectile_start	Computes velocity from Flight pos toward target at speed and enqueues shape_projectile_move_task
+overlays/group11/09224/ovl_09224_01b05a10.c	func_01B05AB8	shape_projectile_move_task	Task advancing Flight projectile, drawing via shape_draw_object_list and animated_trail_draw, invoking cbMove/cbHit, and switching to trail fade
+overlays/group11/09224/ovl_09224_01b05a10.c	func_01B05C90	shape_projectile_trail_fade_task	Task halving Flight AnimatedTrail steps each frame at target until 0, then marking flags|=0x8000 and freeing task
+overlays/group11/09522/ovl_09522_27c0.c	ovl_09522_27c0	ego_effect_start_task_clear_frame	Same EgoTask init/push as ego_effect_start_task, plus clears frame counter at +0x1C before state at +0x18
+overlays/group11/09206/ovl_09206_project_points.c	func_01B02AF0	vu0_project_points	Transforms n 4D points through live VU0 matrix vf1..vf4 with perspective divide (1/w) into dst
+overlays/group11/09115/ovl_09115_6b18.c	func_01B0A340	EgoTbl_init	Attaches and initializes an EgoTbl node with EgoTbl class vtable via EgoAttachBuffer
+overlays/group11/09115/ovl_09115_6cd0.c	func_01B03D98	EgoRing_init	Attaches and initializes an EgoRing node with EgoRing class vtable via EgoAttachRing
+overlays/group11/09339/ovl_09339_33c8.c	ovl_09339_33c8	EgoOptpos_init	Initializes EgoOptpos node (sets EgoOptpos vtable, attaches via EgoNode_attach, f2c=1, stores chr/index)
+overlays/group11/09339/ovl_09339_36b8.c	ovl_09339_36b8	EgoOptpos_visit	EgoOptpos::visit (6 EgoOptpos containers): queries optional character point via Ch_OptposGet(chr, idx, pos20)
+overlays/group11/09145/ovl_09145_44b8.c	ovl_09145_44b8	effect_target_shade_pulse_start	Clears flags, sets restore target RGB=(1,1,1), and enqueues effect_target_shade_pulse_task
+overlays/group11/09145/ovl_09145_4508.c	ovl_09145_4508	effect_target_shade_pulse_task	Two-phase shade color task: delays d0, sets target shade to (r0,g0,b0) over t0, holds d1, restores to (r1,g1,b1) over t1, then frees task
+overlays/group11/09245/ovl_09245_4598.c	func_01B04598	effect_clear_screen_offset	Resets screen offset to (0.0f, 0.0f) via MsScreenOffset
+overlays/group11/09294/ovl_09294_5f88.c	func_01B05F88	bounce_particle_pool_init	Clears BounceParticle pool slots, resets cursor/max, and enqueues bounce_particle_pool_update task
+overlays/group11/09294/ovl_09294_5f88.c	func_01B06010	bounce_particle_pool_alloc	Allocates next inactive BounceParticle slot with default 0x80808080 colors, friction=1.0f, and active=1
+overlays/group11/09294/ovl_09294_01b060a0.c	func_01B060A0	bounce_particle_pool_update	Steps gravity, floor bounce, friction, spin, color lerp, and ShapePlayerTick for active BounceParticle slots and draws via op_shape_draw
+overlays/group11/09310/ovl_09310_01b00920.c	ovl_09310_01b00920	effect_gs_set_overlay_blend_state	Submits DMA2 GIF packet configuring GS TEST_1(0x47), TEX1_1(0x14), ZBUF_1(0x4E), and CLAMP_1(0x08) for overlay rendering
+overlays/group11/09437/ovl_09437_1918.c	func_01B01918	effect_limit_overlay_init	Initializes overdrive limit overlay countdown/state and registers after-OT3D draw callback via op_func_after_ot3d_set
+overlays/group11/09437/ovl_09437_1918.c	func_01B01968	effect_limit_overlay_step	EffectScript state machine dimming screen, starting MsEffectLimitStart, waiting for MsEffectLimitSync>=0, undimming, and resuming script
+overlays/group11/09437/ovl_09437_1918.c	func_01B01A50	effect_limit_overlay_free	Unpauses scene, frees limit overlay op_func_after_ot3d handle, and queries MsGetDamageLimit
+overlays/group11/09439/ovl_09439_1450.c	func_01B01450	effect_limit_overlay_init	Identical body to 09437_1918.c: initializes overdrive limit overlay state and registers after-OT3D draw callback
+overlays/group11/09439/ovl_09439_1450.c	func_01B014A0	effect_limit_overlay_step	Identical body to 09437_1918.c: EffectScript state machine running MsEffectLimitStart/MsEffectLimitSync
+overlays/group11/09439/ovl_09439_1450.c	func_01B01588	effect_limit_overlay_free	Identical body to 09437_1918.c: unpauses scene, frees after-OT3D handle, and queries MsGetDamageLimit
+overlays/group11/09473/ovl_09473_0a18.c	ovl_09473_0a18	particle_step_pobject_alive	Updates PPP world/view/screen matrices via pppSetMatrix, selects particle heap, and returns _pppRunPart(a0) == 0
+overlays/group11/09142/ovl_09142_01b01a90.c	ovl_09473_0888	effect_apply_stored_damage	Calls MsSetDamage(D_01B0069C, D_01B00764, 0) and returns 1
+overlays/group11/09142/ovl_09142_01b03ac8.c	func_01B03AC8	effect_gif_dma_send_scratchpad	Polls GIF idle (func_002DA610(1,0) & 0x10), syncs DMA_GIF_CHANNEL, and sends DMA_SCRATCHPAD_CHAIN(p)
+overlays/group11/09142/ovl_09142_01b04480.c	func_01B04480	effect_sys_motion_seq_init	Zeroes Ovl09142Ctrl and binds system motion command table and character context
+overlays/group11/09142/ovl_09142_01b04480.c	func_01B044D0	effect_sys_motion_seq_update	Advances Ch_SetSysMotion entries when Ch_MotionGetFrame>>8 reaches trigger/total frame and invokes per-entry callback
+overlays/group11/09285/ovl_09285_0928.c	ovl_09285_0928	thrown_item_arc_scene_init	Initializes thrown battle-item scene: caster/target particles, 3D sound sequences, parabolic arc endpoints, motion sequence, and tasks
+overlays/group11/09285/ovl_09285_0c88.c	ovl_09285_0c88	thrown_item_arc_task	Task animating thrown item along quadratic Bezier arc (peak 30.0f) from src to caster bone dst, freeing particle and task at t>=1

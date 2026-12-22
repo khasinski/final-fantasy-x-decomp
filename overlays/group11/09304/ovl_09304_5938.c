@@ -4,7 +4,7 @@
 extern void animated_trail_draw(AnimatedTrail *, float *, float *);
 extern void effect_task_free(P8Task *);
 
-void ovl_09304_5938(P8Task *t)
+void particle_projectile_trail_fade_task(P8Task *t)
 {
     float mat[16];
     ParticleProjectile *o = t->arg.work;

@@ -44,7 +44,7 @@ extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern void ego_targets_init_battle(void);
 extern void func_01B03760(void);
 extern void func_01B043A8(void *);
-extern void func_01B04410(void *);
+extern void effect_clear_screen_offset(void *);
 extern void EgoNode_detach(void *);
 extern void func_01B04E18(void *);
 extern void EgoTask_init(void *);
@@ -102,6 +102,6 @@ int func_01B04108(void)
     p0 = D_01B00A68;
     EgoNode_detach(&p0);
     p1 = D_01B00A68;
-    func_01B04410(&p1);
+    effect_clear_screen_offset(&p1);
     return 0;
 }

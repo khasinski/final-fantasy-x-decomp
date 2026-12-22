@@ -26,7 +26,7 @@
       "vec3_dir_to_pitch_yaw": "0x01B04D40",
       "vec3_add_rotated_offset": "0x01B04E48",
       "vec3_distance": "0x01B04EE8",
-      "fn_5a48": "0x01B05A48",
+      "particle_projectile_start": "0x01B05A48",
       "effect_screen_fade_gray_start": "0x01B05DA8",
       "animated_particle_pool_init": "0x01B05FE0",
       "g_69d4": "0x01B069D4",

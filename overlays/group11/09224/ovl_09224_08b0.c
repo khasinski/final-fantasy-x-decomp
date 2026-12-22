@@ -87,7 +87,7 @@ s32 ovl_09224_08b0(void)
     w->trail.spacing = 0.8f;
     w->trail.startColor.rgba[3] = 96;
     w->trail.endScale = 0.1f;
-    func_01B05A10(w, 8.0f);
+    shape_projectile_start(w, 8.0f);
 
     D_01B06074 = 0;
     effect_motion_seq_init(-1, &D_01B05D28, D_01B00418);

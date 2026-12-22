@@ -16,7 +16,7 @@
     "syms": {
       "effect_task_alloc": "0x01B033F0",
       "effect_task_enqueue": "0x01B035B8",
-      "fn_ovl_4508": "0x01B04508"
+      "effect_target_shade_pulse_task": "0x01B04508"
     },
     "cflags": [
       "-O2"
@@ -29,7 +29,7 @@
         "syms": {
           "effect_task_alloc": "0x01B034F0",
           "effect_task_enqueue": "0x01B036B8",
-          "fn_ovl_4508": "0x01B051A8"
+          "effect_target_shade_pulse_task": "0x01B051A8"
         }
       },
       {
@@ -39,7 +39,7 @@
         "syms": {
           "effect_task_alloc": "0x01B033D8",
           "effect_task_enqueue": "0x01B035A0",
-          "fn_ovl_4508": "0x01B05090"
+          "effect_target_shade_pulse_task": "0x01B05090"
         }
       },
       {
@@ -49,7 +49,7 @@
         "syms": {
           "effect_task_alloc": "0x01B034E0",
           "effect_task_enqueue": "0x01B036A8",
-          "fn_ovl_4508": "0x01B045F8"
+          "effect_target_shade_pulse_task": "0x01B045F8"
         }
       },
       {
@@ -59,7 +59,7 @@
         "syms": {
           "effect_task_alloc": "0x01B033F0",
           "effect_task_enqueue": "0x01B035B8",
-          "fn_ovl_4508": "0x01B04508"
+          "effect_target_shade_pulse_task": "0x01B04508"
         }
       },
       {
@@ -69,7 +69,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03E10",
           "effect_task_enqueue": "0x01B03FD8",
-          "fn_ovl_4508": "0x01B06070"
+          "effect_target_shade_pulse_task": "0x01B06070"
         }
       },
       {
@@ -79,7 +79,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03600",
           "effect_task_enqueue": "0x01B037C8",
-          "fn_ovl_4508": "0x01B04718"
+          "effect_target_shade_pulse_task": "0x01B04718"
         }
       }
     ]
@@ -181,7 +181,7 @@
       "particle_mgr_init": "0x01B03678",
       "particle_mgr_start": "0x01B03750",
       "effect_screen_fade_gray_start": "0x01B04280",
-      "fn_ovl_44b8": "0x01B044B8",
+      "effect_target_shade_pulse_start": "0x01B044B8",
       "g_ovl_buf": "0x01B4F840",
       "g_ovl_cfade": "0x01B04680",
       "g_ovl_ctx": "0x01B04700",
@@ -212,7 +212,7 @@
           "particle_mgr_init": "0x01B03678",
           "particle_mgr_start": "0x01B03750",
           "effect_screen_fade_gray_start": "0x01B04280",
-          "fn_ovl_44b8": "0x01B044B8",
+          "effect_target_shade_pulse_start": "0x01B044B8",
           "g_ovl_buf": "0x01B4F840",
           "g_ovl_cfade": "0x01B04680",
           "g_ovl_ctx": "0x01B04700",

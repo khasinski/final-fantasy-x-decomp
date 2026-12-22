@@ -42,7 +42,7 @@ extern void mtx_rot_zxy(float (*)[4], float *);
 extern void effect_get_light_color_mtx(void *);
 extern void func_01B05138(void *, void *, float (*)[4], float (*)[4], void *, s32);
 extern void func_01B05050(void);
-extern void func_01B04190(void);
+extern void effect_gs_set_overlay_blend_state(void);
 extern void func_01B04360(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
 extern void effect_gs_restore_test_zbuf(void);
 extern void effect_target_make_scale_rot_mtx(s32, float (*)[4]);
@@ -193,7 +193,7 @@ void ovl_09478_01b06e90(void)
         func_01B05138(s8, res->sub30, m00, m100, st140, 128);
     }
     func_01B05050();
-    func_01B04190();
+    effect_gs_set_overlay_blend_state();
 
     sceVu0UnitMatrix(m40);
     sceVu0RotMatrixX(m40, m40, -1.5707964f);

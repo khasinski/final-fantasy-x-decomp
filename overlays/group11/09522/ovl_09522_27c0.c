@@ -4,7 +4,7 @@
 
 extern u8 fn_ovl_23f0[];
 
-void ovl_09522_27c0(u8 *a0)
+void ego_effect_start_task_clear_frame(u8 *a0)
 {
     void *buf[3];
 

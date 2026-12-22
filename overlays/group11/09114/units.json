@@ -3979,7 +3979,7 @@
       "EgoBgVal_start_fade": "0x01B16E80",
       "EgoBgVal_start_fade_with_threshold": "0x01B16F60",
       "func_01B17A08": "0x01B17A08",
-      "func_01B17ED8": "0x01B17ED8",
+      "EgoOptpos_init": "0x01B17ED8",
       "func_01B18468": "0x01B18468",
       "func_01B18B00": "0x01B18B00",
       "func_01B197B8": "0x01B197B8",

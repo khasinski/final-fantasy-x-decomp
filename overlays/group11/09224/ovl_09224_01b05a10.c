@@ -8,10 +8,10 @@ void vec3_dir_to_pitch_yaw(EffectVec *rot, EffectVec *from, EffectVec *to);
 void shape_draw_object_list(Flight *s, float m[4][4], int a2);
 void animated_trail_draw(AnimatedTrail *p, float m[4][4], EffectVec *pos);
 
-void func_01B05AB8(P8Task *task);
-void func_01B05C90(P8Task *task);
+void shape_projectile_move_task(P8Task *task);
+void shape_projectile_trail_fade_task(P8Task *task);
 
-void func_01B05A10(Flight *s, float speed)
+void shape_projectile_start(Flight *s, float speed)
 {
     float m[4][4];
     EffectVec rot;
@@ -27,12 +27,12 @@ void func_01B05A10(Flight *s, float speed)
     sceVu0RotMatrixY(m, m, rot.y);
     sceVu0ApplyMatrix((float *)&s->vel, m, (float *)&s->vel);
     s->speed = speed;
-    task = effect_task_alloc(func_01B05AB8);
+    task = effect_task_alloc(shape_projectile_move_task);
     task->arg.work = s;
     effect_task_enqueue(task);
 }
 
-void func_01B05AB8(P8Task *task)
+void shape_projectile_move_task(P8Task *task)
 {
     float m[4][4];
     float diff[4];
@@ -75,7 +75,7 @@ void func_01B05AB8(P8Task *task)
             s->cbHit(s);
         }
         if (s->flags & 1) {
-            task->top->fn = func_01B05C90;
+            task->top->fn = shape_projectile_trail_fade_task;
         } else {
             s->flags |= 0x8000;
             effect_task_free(task);
@@ -93,7 +93,7 @@ void func_01B05AB8(P8Task *task)
     }
 }
 
-void func_01B05C90(P8Task *task)
+void shape_projectile_trail_fade_task(P8Task *task)
 {
     float m[4][4];
     Flight *s = task->arg.work;

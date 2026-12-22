@@ -19,7 +19,7 @@ typedef struct {
 extern EgoClass g_vtbl_0fb8; /* EgoOptpos */
 extern void EgoNode_attach(OvlArgs_09339_33c8 *);
 
-void ovl_09339_33c8(OvlArgs_09339_33c8 *a0)
+void EgoOptpos_init(OvlArgs_09339_33c8 *a0)
 {
     a0->obj->klass = &g_vtbl_0fb8;
     EgoNode_attach(a0);

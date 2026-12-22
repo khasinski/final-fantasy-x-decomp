@@ -67,7 +67,7 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern int particle_mgr_start(void *, void *, int, float, int, int, void *);
 extern void effect_sound_seq_init(void *, void *, void *);
-extern void fn_5a48(void *, int, float);
+extern void particle_projectile_start(void *, int, float);
 extern float vec3_distance(void *, void *);
 extern void effect_screen_fade_gray_start(void *, float, float, int, int);
 extern void effect_set_map_color_mod(int);
@@ -140,7 +140,7 @@ int ovl_09349_0b50(void)
     ((OvlProj *)obj)->cb2 = 0;
     ((OvlProj *)obj)->w394 = 45;
     ((OvlProj *)obj)->h39C = 0;
-    fn_5a48(obj, 0, 10.0f);
+    particle_projectile_start(obj, 0, 10.0f);
 
     obj = &g_objs_6a20[3];
     particle_mgr_start(mgr, obj, 3, 0.08f, 45, 0, 0);

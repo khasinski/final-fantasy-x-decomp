@@ -14,7 +14,7 @@ struct Chr;
 extern void Ch_SetMotionType(s32, s32);
 extern void Ch_SetFieldMode(s32, s32);
 extern void Ch_SetGravMode(s32, s32);
-extern void func_01B04480(void *, void *, s32);
+extern void effect_sys_motion_seq_init(void *, void *, s32);
 
 s32 func_01B01C38(void)
 {
@@ -35,9 +35,9 @@ s32 func_01B01C38(void)
     D_01B00AD0[2] = 0.0f;
     D_01B00AD0[3] = 0.0f;
     if (D_01B00AB4 != 0) {
-        func_01B04480(D_01B00E68, D_01B007B0, D_01B00658);
+        effect_sys_motion_seq_init(D_01B00E68, D_01B007B0, D_01B00658);
     } else {
-        func_01B04480(D_01B00E78, D_01B007F0, D_01B00658);
+        effect_sys_motion_seq_init(D_01B00E78, D_01B007F0, D_01B00658);
     }
     return 1;
 }

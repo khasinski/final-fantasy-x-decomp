@@ -51,7 +51,7 @@ extern void func_01B01038(Burst_09215 *);
 extern void particle_apply_damage(Effect_09215 *);
 extern void **particle_mgr_get_shape_anim(void *, int);
 extern void animated_trail_init(void *, void *, float *);
-extern void func_01B05980(Burst_09215 *, int, float);
+extern void particle_projectile_start(Burst_09215 *, int, float);
 
 void ovl_09215_sequence(void)
 {
@@ -124,7 +124,7 @@ void ovl_09215_sequence(void)
         burst->mode = 16;
         burst->sizeX = 1.4f;
         burst->sizeY = 0.5f;
-        func_01B05980(burst, 1, 6.0f);
+        particle_projectile_start(burst, 1, 6.0f);
 
         sceVu0SubVector(delta, burst->effect.pos, burst->target);
         VU0_LENGTH_XYZ_A3(distance, delta);

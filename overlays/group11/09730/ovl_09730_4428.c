@@ -15,8 +15,8 @@ extern u8 D_01B05B80;
 extern void *g_PppCurrentHeapMgr;
 
 extern void func_01B04D30(void *, float);
-extern void func_01B05428(void *, void *, int);
-extern void func_01B05478(void *);
+extern void effect_sys_motion_seq_init(void *, void *, int);
+extern void effect_sys_motion_seq_update(void *);
 struct Chr;
 
 int func_01B04428(void *a0)
@@ -31,7 +31,7 @@ int func_01B04428(void *a0)
 #define SHARED_S2 D_01B00A20
 #define SHARED_S3 D_01B00748
 #define SHARED_S4 D_01B00A10
-#define SHARED_S5 func_01B05428
+#define SHARED_S5 effect_sys_motion_seq_init
 #define SHARED_S6 D_01B033D8
 #define SHARED_S7 D_01B00708
 #include "shared/func_01B04540_09487.inc.c"
@@ -51,6 +51,6 @@ int func_01B04528(void)
     func_01B04D30(mat, D_01B00748 * 0.00100000005f);
     sceVu0MulMatrix(&D_01B05B80, &D_01B00A30, mat);
     Ch_SetOrgMatrix(D_01B00658, &D_01B05B80);
-    func_01B05478(&D_01B033D8);
+    effect_sys_motion_seq_update(&D_01B033D8);
     return D_01B00AA8 == 0;
 }

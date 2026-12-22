@@ -4,7 +4,7 @@
 extern void func_01B05F08(void *);
 extern void func_01B04490(void *);
 extern void func_01B0C310(void *);
-extern void func_01B09178(void *);
+extern void EgoOptpos_init(void *);
 extern void func_01B03168(void *, void *);
 extern void func_01B03740(void *, void *, void *, void *);
 extern void func_01B05728(void *);
@@ -163,11 +163,11 @@ retry:
                     arg.p.c = c;
                     p->d = d;
                     {
-                        __asm__ volatile("" : "+r"(a0p) :  : "$21", "$23"); /* DEBT(ORDER): keep move a0,s0 and clobber s5/s7 before func_01B09178 setup */
+                        __asm__ volatile("" : "+r"(a0p) :  : "$21", "$23"); /* DEBT(ORDER): keep move a0,s0 and clobber s5/s7 before EgoOptpos_init setup */
                         r3 = pf50;
                         *(void * volatile *)&arg.p.a = r3;
                         p->b = s1;
-                        func_01B09178(a0p);
+                        EgoOptpos_init(a0p);
                     }
                 }
             }

@@ -283,7 +283,7 @@
       "func_01B04480": "0x01B04480",
       "func_01B044F0": "0x01B044F0",
       "func_01B07648": "0x01B07648",
-      "func_01B080C8": "0x01B080C8",
+      "EgoOptpos_init": "0x01B080C8",
       "func_01B0AA78": "0x01B0AA78",
       "EgoListItm_unlink": "0x01B0EAA8"
     }

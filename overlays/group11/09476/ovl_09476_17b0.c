@@ -42,7 +42,7 @@ extern Work8868 *D_01B08868;
 
 extern void effect_target_get_pos(int, QVec *, int);
 extern void func_01B016C8(void);
-extern void func_01B083A0(void *, int, float);
+extern void particle_projectile_start(void *, int, float);
 extern float vec3_distance(QVec *, QVec *);
 extern int effect_target_is_flying(int);
 extern void particle_apply_damage(void);
@@ -84,7 +84,7 @@ void func_01B017B0(void)
         e1->w388 = 0;
         e1->w394 = 0;
         e1->h39C = 2;
-        func_01B083A0(e1, 1, 20.0f);
+        particle_projectile_start(e1, 1, 20.0f);
 
         e1->v360.f[0] += e1->v370.f[0] * 4.0f;
         e1->v360.f[1] += e1->v370.f[1] * 4.0f;

@@ -53,7 +53,7 @@ extern s8 MsEffectGetTargetFlag(unsigned char);
 extern int MsGetChrBtlPos(int, float *);
 extern void func_01B22798(void *), EgoTgts_init(void *), func_01B1ECC0(void *), func_01B25538(void *),
     EgoBgVal_start_fade(void *), EgoBonePos_init(void *), func_01B2B428(void *), func_01B2B3F0(void *),
-    EgoBgVal_start_fade_with_threshold(void *), func_01B1EF20(void *), func_01B1ED28(void *), func_01B213C8(void *),
+    EgoBgVal_start_fade_with_threshold(void *), func_01B1EF20(void *), effect_clear_screen_offset(void *), func_01B213C8(void *),
     func_01B212F8(void *), func_01B22940(void *), func_01B22838(void *), EgoListItm_unlink(void *);
 extern void func_01B1A2D0(void *, void *), func_01B1AFD8(void *, void *, void *, void *),
     func_01B1C758(void *, void *, void *, void *), func_01B1CC08(void *, void *),
@@ -109,7 +109,7 @@ static __inline__ void start_group(void *object, void *parent)
 DEF_CALL2(func_01B1ECC0)
 DEF_CALL2(func_01B2B3F0)
 DEF_CALL1(func_01B1EF20)
-DEF_CALL1(func_01B1ED28)
+DEF_CALL1(effect_clear_screen_offset)
 DEF_CALL1(func_01B213C8)
 DEF_CALL1(func_01B212F8)
 DEF_CALL1(func_01B22940)
@@ -268,7 +268,7 @@ loop:
     case 10000:
         if (w->finalChild.state == 20000) {
             call_func_01B1EF20(w->motion);
-            call_func_01B1ED28(w->motion);
+            call_effect_clear_screen_offset(w->motion);
             call_func_01B213C8(w->actor);
             call_func_01B212F8(w->actor);
             call_func_01B22940(D_01B00C10);
