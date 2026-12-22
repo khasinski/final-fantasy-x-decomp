@@ -1,7 +1,8 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int D_01B00788;
+struct Chr;
+extern struct Chr *D_01B00788;
 extern float D_01B00980[4];
 extern int D_01B00990;
 extern float D_01B00F70[4];

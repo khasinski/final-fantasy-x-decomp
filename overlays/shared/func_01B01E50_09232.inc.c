@@ -6,7 +6,7 @@ int SHARED_FN(void)
     func_0010DB58(1, 0.0f, 0.0f, 0.0f, 1, 1, 1, 1, 100.0f);
     func_0010DB58(2, 0.0f, 0.0f, 0.0f, 1, 1, 1, 2, 100.0f);
     func_0010DB58(3, 0.0f, 0.0f, 0.0f, 1, 1, 1, 3, 100.0f);
-    func_0010DC38((struct Chr *)SHARED_S1, 0xF);
+    func_0010DC38(SHARED_S1, 0xF);
     Ch_SetCalcNorm(SHARED_S1, 1);
     return 1;
 }
