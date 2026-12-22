@@ -44,7 +44,7 @@ retry:
         st->state++;
         break;
     case 11:
-        if (func_001CE1A8(g_ovl_6c0)) {
+        if (MsEffectCheckMotion(g_ovl_6c0)) {
             x = task->w00;
             func_01B0D6D0(&x);
             st->state = 20000;

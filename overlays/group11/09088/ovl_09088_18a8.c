@@ -11,7 +11,7 @@ s32 ovl_09088_18a8(MotionSequence *seq)
 
     if (seq->wait == 0) {
         seq->elapsed++;
-        ready = func_001CE1A8(seq->chr);
+        ready = MsEffectCheckMotion(seq->chr);
     } else {
         seq->wait--;
         ready = (seq->wait == 0);

@@ -237,7 +237,7 @@ void func_01B06888(TaskArg6888 *s2)
     case 6: {
         u8 *p0;
         u8 *p1;
-        if (func_001CE1A8(D_01B00680) == 0) {
+        if (MsEffectCheckMotion(D_01B00680) == 0) {
             break;
         }
         MsEffectEndMotion(D_01B00680, 0);

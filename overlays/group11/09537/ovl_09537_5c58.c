@@ -192,7 +192,7 @@ void ovl_09537_5d78(OvlTask_09537_5c58 *task)
         }
         break;
     case 10000:
-        if (func_001CE1A8(g_38c)) {
+        if (MsEffectCheckMotion(g_38c)) {
             MsEffectEndMotion(g_38c, 0);
             x = task->w00;
             func_01B0EB28(&x);

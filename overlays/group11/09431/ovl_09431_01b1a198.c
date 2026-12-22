@@ -34,7 +34,7 @@ void ovl_09431_01b1a198(Arg1a198 *arg)
             data->state++;
             break;
         case 1:
-            if (func_001CE1A8(sub->obj) != 0) {
+            if (MsEffectCheckMotion(sub->obj) != 0) {
                 MsEffectSetMotion(sub->obj, 187);
                 data->timer = 0;
                 data->state++;
@@ -51,7 +51,7 @@ void ovl_09431_01b1a198(Arg1a198 *arg)
             data->state++;
             break;
         case 11:
-            if (func_001CE1A8(sub->obj) != 0) {
+            if (MsEffectCheckMotion(sub->obj) != 0) {
                 data->state = 20;
                 continue;
             }
@@ -61,7 +61,7 @@ void ovl_09431_01b1a198(Arg1a198 *arg)
             data->state++;
             break;
         case 21:
-            if (func_001CE1A8(sub->obj) != 0) {
+            if (MsEffectCheckMotion(sub->obj) != 0) {
                 void *tmp;
                 tmp = arg->ctx0;
                 func_01B2CCF0(&tmp);

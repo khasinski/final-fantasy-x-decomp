@@ -97,7 +97,7 @@ extern int MsGetDamageInfo(int, int, int *, int *, int *);
 extern int MsGetDamageStatus(int, int, void *, void *, void *, void *, void *, void *);
 extern void MsDamageSetMotion(int, int, int);
 extern int MsGetEff2Chr(int);
-extern int func_001CE1A8(int);
+extern int MsEffectCheckMotion(int);
 extern void MsEffectSetCameraBuf(int, int);
 extern unsigned char *MsGetBattleList(int, int *);
 extern unsigned char *MsGetTargetList(int, int *);

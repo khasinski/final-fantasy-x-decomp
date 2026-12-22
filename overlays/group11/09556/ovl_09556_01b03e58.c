@@ -43,7 +43,7 @@ void ovl_09556_01b03e58(Arg3E58 *arg)
         o->state++;
         break;
     case 1:
-        if (func_001CE1A8(sub->p54) != 0) {
+        if (MsEffectCheckMotion(sub->p54) != 0) {
             MsEffectSetMotion(sub->p54, 0xB9);
             o->state++;
         }
@@ -96,7 +96,7 @@ void ovl_09556_01b03e58(Arg3E58 *arg)
         }
         break;
     case 10002:
-        if (func_001CE1A8(sub->p54) != 0) {
+        if (MsEffectCheckMotion(sub->p54) != 0) {
             MsEffectEndMotion(sub->p54, 0);
             m2[0] = arg->p00;
             func_01B10968(m2);

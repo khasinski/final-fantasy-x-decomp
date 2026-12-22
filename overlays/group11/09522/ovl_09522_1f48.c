@@ -115,7 +115,7 @@ void ovl_09522_1f48(Ovl09522Ctx *a0)
         break;
 
     case 1:
-        if (func_001CE1A8(*(int *)(s0->p40 + 0x54)) != 0) {
+        if (MsEffectCheckMotion(*(int *)(s0->p40 + 0x54)) != 0) {
             MsEffectSetMotion(*(int *)(s0->p40 + 0x54), 25);
             s0->substate++;
         }

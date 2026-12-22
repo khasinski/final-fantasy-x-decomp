@@ -112,7 +112,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         /* fallthrough */
 
     case 20:
-        if (func_001CE1A8(20) == 0) {
+        if (MsEffectCheckMotion(20) == 0) {
             break;
         }
         MsEffectSetMotion(20, 0xB1);
@@ -177,7 +177,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         /* fallthrough */
 
     case 40:
-        if (func_001CE1A8(20) == 0) {
+        if (MsEffectCheckMotion(20) == 0) {
             break;
         }
         MsEffectSetMotion(20, 0xB2);
@@ -232,7 +232,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         /* fallthrough */
 
     case 60:
-        if (func_001CE1A8(20) == 0) {
+        if (MsEffectCheckMotion(20) == 0) {
             break;
         }
         MsEffectSetMotion(20, 0xB4);
@@ -241,7 +241,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         /* fallthrough */
 
     case 61:
-        if (func_001CE1A8(20) == 0) {
+        if (MsEffectCheckMotion(20) == 0) {
             break;
         }
         MsEffectSetMotion(20, 0xB5);
@@ -249,7 +249,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         /* fallthrough */
 
     case 62:
-        if (func_001CE1A8(20) == 0) {
+        if (MsEffectCheckMotion(20) == 0) {
             break;
         }
         st->state = 10000;

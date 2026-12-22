@@ -16,7 +16,7 @@ loop:
         s0->state++;
         break;
     case 1:
-        if (func_001CE1A8(s1->animation) != 0) {
+        if (MsEffectCheckMotion(s1->animation) != 0) {
             MsEffectSetMotion(s1->animation, 185);
             s0->state++;
         }
@@ -37,7 +37,7 @@ loop:
         s0->state++;
         break;
     case 21:
-        if (func_001CE1A8(s1->animation) != 0) {
+        if (MsEffectCheckMotion(s1->animation) != 0) {
             MsEffectEndMotion(s1->animation, 0);
             m0[0] = s2->task;
             func_01B0FC98(m0);

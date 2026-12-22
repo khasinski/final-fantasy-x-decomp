@@ -21,7 +21,7 @@ int func_01B037B8(void)
             D_01B00AE0++;
         }
     } else {
-        if (func_001CE1A8(D_01B00A90) == -1) {
+        if (MsEffectCheckMotion(D_01B00A90) == -1) {
             return 0;
         }
     }

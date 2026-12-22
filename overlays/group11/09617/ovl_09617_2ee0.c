@@ -27,7 +27,7 @@ retry:
             }
             break;
         case 1:
-            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
+            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
                 MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), D_01B00710[*(s32 *)(s + 0x24)][1]);
                 *(s32 *)(s + 0x1C) = 69;
                 (*(u32 *)(s + 0x18))++;
@@ -47,7 +47,7 @@ retry:
             }
             break;
         case 11:
-            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
+            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
                 MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), D_01B00710[*(s32 *)(s + 0x24)][3]);
                 *(s32 *)(s + 0x1C) = 30;
                 (*(u32 *)(s + 0x18))++;
@@ -67,7 +67,7 @@ retry:
             }
             break;
         case 10001:
-            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
+            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54)) != 0) {
                 tmp0 = *(void **)(s + 0x2C);
                 func_01B05A70(&tmp0);
                 MsEffectEndMotion(*(s32 *)(*(u8 **)(s + 0x2C) + 0x54), 0);

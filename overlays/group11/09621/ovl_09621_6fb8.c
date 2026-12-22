@@ -39,7 +39,7 @@ retry:
             }
             break;
         case 2:
-            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 *(u32 *)(s + 0x28) = 30;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -59,7 +59,7 @@ retry:
             }
             break;
         case 32:
-            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 Args2_09621_6fb8 *p = &arg;
                 arg.a = *(void **)(s + 0x48);
                 p->b = (void *)1;
@@ -121,7 +121,7 @@ retry:
             }
             break;
         case 14:
-            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 Args2_09621_6fb8 *p = &arg;
                 arg.a = *(void **)(s + 0x48);
                 p->b = (void *)1;
@@ -145,7 +145,7 @@ retry:
             }
             break;
         case 10002:
-            if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
+            if (MsEffectCheckMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 tmp0 = *(void **)(s + 0x48);
                 func_01B0D920(&tmp0);
                 MsEffectEndMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0);

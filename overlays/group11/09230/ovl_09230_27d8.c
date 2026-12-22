@@ -541,7 +541,7 @@ void func_01B027D8(Ctx27D8 *ctx)
     }
 
     case 21:
-      if (func_001CE1A8(D_01B005F8))
+      if (MsEffectCheckMotion(D_01B005F8))
     {
       st->state = 30;
       goto again; /* DEBT(GOTO): preserve ee-gcc CFG */

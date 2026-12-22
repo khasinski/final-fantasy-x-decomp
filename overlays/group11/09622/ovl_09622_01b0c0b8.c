@@ -243,7 +243,7 @@ loop:
         }
         break;
     case 13:
-        if (func_001CE1A8(w->lead.animation) != 0) {
+        if (MsEffectCheckMotion(w->lead.animation) != 0) {
             s32 i;
             MsEffectEndMotion(w->lead.animation, 0);
             for (i = 0; i < w->id_count; i++) {

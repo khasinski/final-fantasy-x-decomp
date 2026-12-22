@@ -204,7 +204,7 @@ again:
         break;
 
     case 11:
-        if (func_001CE1A8(D_01B00530) != 0) {
+        if (MsEffectCheckMotion(D_01B00530) != 0) {
             u8 *p1690 = D_01B01690;
             u8 *p1510 = D_01B01510;
             u8 *p18e0 = D_01B018E0;
@@ -248,7 +248,7 @@ again:
         break;
 
     case 12:
-        if (func_001CE1A8(D_01B00530) != 0) {
+        if (MsEffectCheckMotion(D_01B00530) != 0) {
             st->state = 20;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -299,7 +299,7 @@ again:
         break;
 
     case 22:
-        if (func_001CE1A8(D_01B00530) != 0) {
+        if (MsEffectCheckMotion(D_01B00530) != 0) {
             st->state = 30;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -315,14 +315,14 @@ again:
         break;
 
     case 31:
-        if (func_001CE1A8(D_01B00530) != 0) {
+        if (MsEffectCheckMotion(D_01B00530) != 0) {
             MsEffectSetMotion(D_01B00530, 0xBC);
             st->state++;
         }
         break;
 
     case 32:
-        if (func_001CE1A8(D_01B00530) != 0) {
+        if (MsEffectCheckMotion(D_01B00530) != 0) {
             MsEffectEndMotion(D_01B00530, 0);
             st->state = 10000;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */

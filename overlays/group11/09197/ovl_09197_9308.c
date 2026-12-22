@@ -465,7 +465,7 @@ void func_01B09308(Arg9308 *arg)
         ctx->state++;
         /* fallthrough */
     case 41:
-        if (func_001CE1A8(D_01B006E8) == 0) {
+        if (MsEffectCheckMotion(D_01B006E8) == 0) {
             break;
         }
         MsEffectEndMotion(D_01B006E8, 0);

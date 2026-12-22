@@ -35,7 +35,7 @@ void func_01B06DA8(S6DA8Ctx *a0)
 
     switch (s0->u1C) {
     case 0:
-        if (func_001CE1A8(s0->p20->s54)) {
+        if (MsEffectCheckMotion(s0->p20->s54)) {
             p = s0->p20;
             motion = 24;
             goto set_motion; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -46,7 +46,7 @@ void func_01B06DA8(S6DA8Ctx *a0)
         motion = 64;
         goto set_motion; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 51:
-        if (func_001CE1A8(s0->p20->s54)) {
+        if (MsEffectCheckMotion(s0->p20->s54)) {
             motion = 24;
             p = s0->p20;
             goto set_motion; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -54,7 +54,7 @@ void func_01B06DA8(S6DA8Ctx *a0)
         break;
     case 1:
     case 52:
-        if (func_001CE1A8(s0->p20->s54)) {
+        if (MsEffectCheckMotion(s0->p20->s54)) {
             u32 next;
             p = s0->p20;
             motion = 25;
@@ -73,7 +73,7 @@ set_motion:
         s0->u1C++;
         /* fallthrough */
     case 10001:
-        if (func_001CE1A8(s0->p20->s54)) {
+        if (MsEffectCheckMotion(s0->p20->s54)) {
             MsEffectEndMotion(s0->p20->s54, 0);
             MsEffectEndMotion(s0->p20->s54, 5);
             m0 = a0->p00;

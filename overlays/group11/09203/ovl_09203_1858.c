@@ -293,7 +293,7 @@ void ovl_09203_1858(OvlTask_09203_1858 *task)
         /* fallthrough */
     case 13:
         D_01B00C10[0].v[2] += 5.0f;
-        if (func_001CE1A8(D_01B005F8)) {
+        if (MsEffectCheckMotion(D_01B005F8)) {
             st->state = 10000;
         }
         break;

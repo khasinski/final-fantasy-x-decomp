@@ -36,7 +36,7 @@ void func_01B029E8(TaskArg29E8 *s2) {
         s0->state++;
         break;
     case 1:
-        if (func_001CE1A8(*(s32 *)(s1 + 0x54)) != 0) {
+        if (MsEffectCheckMotion(*(s32 *)(s1 + 0x54)) != 0) {
             MsEffectSetMotion(*(s32 *)(s1 + 0x54), 185);
             s0->state++;
         }
@@ -48,7 +48,7 @@ void func_01B029E8(TaskArg29E8 *s2) {
         s0->state++;
         break;
     case 11:
-        if (func_001CE1A8(*(s32 *)(s1 + 0x54)) != 0) {
+        if (MsEffectCheckMotion(*(s32 *)(s1 + 0x54)) != 0) {
             MsEffectSetMotion(*(s32 *)(s1 + 0x54), 187);
             s0->state++;
         }
@@ -60,7 +60,7 @@ void func_01B029E8(TaskArg29E8 *s2) {
         s0->state++;
         break;
     case 31:
-        if (func_001CE1A8(*(s32 *)(s1 + 0x54)) != 0) {
+        if (MsEffectCheckMotion(*(s32 *)(s1 + 0x54)) != 0) {
             MsEffectSetMotion(*(s32 *)(s1 + 0x54), 189);
             s0->state++;
         }
@@ -72,7 +72,7 @@ void func_01B029E8(TaskArg29E8 *s2) {
         s0->state++;
         break;
     case 10001:
-        if (func_001CE1A8(*(s32 *)(s1 + 0x54)) != 0) {
+        if (MsEffectCheckMotion(*(s32 *)(s1 + 0x54)) != 0) {
             float t = (float)MsEffectSetMotion(*(s32 *)(s1 + 0x54), 182);
             s0->cur = t;
             s0->total = t;
@@ -84,13 +84,13 @@ void func_01B029E8(TaskArg29E8 *s2) {
         s0->cur -= 1.0f;
         sceVu0ScaleVector(sp0, s0->delta, s0->cur / s0->total);
         sceVu0AddVector(s0->posNode + 0x20, s0->base, sp0);
-        if (func_001CE1A8(*(s32 *)(s1 + 0x54)) != 0) {
+        if (MsEffectCheckMotion(*(s32 *)(s1 + 0x54)) != 0) {
             MsEffectSetMotion(*(s32 *)(s1 + 0x54), 183);
             s0->state++;
         }
         break;
     case 10003:
-        if (func_001CE1A8(*(s32 *)(s1 + 0x54)) != 0) {
+        if (MsEffectCheckMotion(*(s32 *)(s1 + 0x54)) != 0) {
             MsEffectEndMotion(*(s32 *)(s1 + 0x54), 0);
             m10[0] = s1;
             func_01B057B0(m10);

@@ -3,7 +3,7 @@
 #include "p8_overlay.h"
 
 extern int D_01B00788; /* Packed battle character id and kind. */
-extern int func_001CE1A8(int);
+extern int MsEffectCheckMotion(int);
 extern int Ch_GetWaitMotion(void *);
 extern void func_01B03520(P8Motion *, int);
 extern void Ch_MotionSetNextHokan(void *, int);
@@ -28,7 +28,7 @@ int func_01B03288(P8Motion *m)
     if (m->wait == 0) {
         m->timer++;
         if (m->kind == 0) {
-            ready = func_001CE1A8(m->slot);
+            ready = MsEffectCheckMotion(m->slot);
         } else {
             int r = 1;
             if (Ch_GetWaitMotion(m->handle.chr) != 0) {

@@ -16,7 +16,7 @@ int func_01B00C00(void)
 
 int func_01B00C70(void)
 {
-    if (func_001CE1A8(D_01B008A4) == -1) {
+    if (MsEffectCheckMotion(D_01B008A4) == -1) {
         MsEffectEndMotion(D_01B008A4, 0);
         return 0;
     }

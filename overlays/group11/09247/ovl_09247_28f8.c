@@ -29,7 +29,7 @@ void func_01B028F8(Arg28F8 *a)
     if (o->flag != 0) {
         return;
     }
-    if (func_001CE1A8(o->sub->p54) != 0) {
+    if (MsEffectCheckMotion(o->sub->p54) != 0) {
         Sub28F8 *sub;
         MsEffectSetMotion(o->sub->p54, 0xB3);
         sub = o->sub;

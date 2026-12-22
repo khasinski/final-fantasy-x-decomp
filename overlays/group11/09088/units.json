@@ -623,7 +623,6 @@
     "discovered_code_bytes": 348,
     "syms": {
       "func_001CE050": "0x001CE050",
-      "func_001CE1A8": "0x001CE1A8",
       "func_01B01A08": "0x01B01A08",
       "func_01B01A38": "0x01B01A38"
     },

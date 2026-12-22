@@ -22,7 +22,7 @@ loop:
     }
     case 1: {
         EgoPairActor *chr = s4->common.actor;
-        if (func_001CE1A8(chr->animation) != 0) {
+        if (MsEffectCheckMotion(chr->animation) != 0) {
             EgoVec *s2 = &s4->common.origin;
             EgoVec *s1 = &s4->common.scale;
             EgoStdMat *s3 = &s4->first;
@@ -142,7 +142,7 @@ loop:
     }
     case 21: {
         EgoPairActor *chr = s4->common.actor;
-        if (func_001CE1A8(chr->animation) != 0) {
+        if (MsEffectCheckMotion(chr->animation) != 0) {
             chr = s4->common.actor;
             MsEffectEndMotion(chr->animation, 0);
             m30[0] = s0->task;
