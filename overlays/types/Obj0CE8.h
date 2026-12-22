@@ -5,8 +5,8 @@
 
 typedef struct {
     u8 pad00[0x128];
-    u32 u128;
-    u32 u12C;
+    void *u128;
+    void *u12C;
 } Obj0CE8;
 
 #endif
