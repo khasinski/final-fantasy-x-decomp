@@ -43,7 +43,7 @@ struct Node1168_09641_d6a8 {
     u32 w128;
     u32 w12C;
     u32 w130;
-    void *p134;
+    s32 p134;
     u8 b138;
     u8 b139;
     u8 b13A;
@@ -59,7 +59,7 @@ typedef struct {
 extern u8 g_vtable_1168[];
 extern int func_001CEA70(int, int, int);
 extern void func_001D9F08(int);
-extern int func_001A9DB8(void *, int);
+extern int func_001A9DB8(s32, int);
 
 void func_01B110D8(Arg10D8 *a)
 {
