@@ -11,7 +11,7 @@ extern float D_01B0072C;
 extern float D_01B00730;
 extern float D_01B00734;
 extern HeapMgr D_01B00768;
-extern int D_01B008A8;
+extern void *D_01B008A8;
 extern int D_01B008B4;
 
 
