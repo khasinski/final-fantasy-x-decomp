@@ -70,7 +70,7 @@ extern u8 D_01D1C870[];
 void func_00105018(s32, s32);
 void func_001134A8(s32);
 void func_00118F70(s32, s32, s32, s32);
-s32 func_001B4E58(s32);
+void *func_001B4E58(s32);
 void func_001B6B40(s32, void *);
 int func_001B6E48(s32, float *);
 void func_001B72F0(s32, void *);
@@ -188,7 +188,7 @@ s32 func_01B07860(void)
     call_func_01B10BA8(&D_01B024A0, &D_01B00B30, D_01B008F0, &D_01B02440, &D_01B02470, &D_01B02410);
     D_01B024A0.b14C = 1;
 
-    call_func_01B0E680(D_01B025F0, &D_01B00B30, (void *)D_01B02400, (void *)0x6B);
+    call_func_01B0E680(D_01B025F0, &D_01B00B30, D_01B02400, (void *)0x6B);
 
     call_func_01B0FEF0(&D_01B01CC0, &D_01B00B30);
     {
