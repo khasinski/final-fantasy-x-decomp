@@ -146,13 +146,18 @@ static __inline__ DrawFrame *draw_frame(DrawFrame *frame)
         func_002DCE08(row, fm->mtx, row);                                                          \
     }
 
+typedef union {
+    u8 *p;
+    s32 i;
+} Reg2B28; /* DEBT(TYPE): splitting $3/$5/$6/$8 into separate int and pointer vars alters CLUT/DMA reg allocation */
+
 void func_01B02B28(Visitor *visitor)
 {
-    register s32 r_3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register s32 r_5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register s32 r_6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
+    register Reg2B28 r_3 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc allocation */
+    register Reg2B28 r_5 __asm__("$5"); /* DEBT(REG): pin to match ee-gcc allocation */
+    register Reg2B28 r_6 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 r_7 __asm__("$7"); /* DEBT(REG): pin to match ee-gcc allocation */
-    register s32 r_8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
+    register Reg2B28 r_8 __asm__("$8"); /* DEBT(REG): pin to match ee-gcc allocation */
     DrawFrame frame;
     Node *root = visitor->node;
     Node *node;
@@ -218,31 +223,31 @@ void func_01B02B28(Visitor *visitor)
         if (D_01B00040 == 0) {
             node->fA4 -= node->fA8;
         }
-        r_8 = (s32)(node->fA4 * 256.0f);
-        r_6 = r_8;
+        r_8.i = (s32)(node->fA4 * 256.0f);
+        r_6.i = r_8.i;
         __asm__("" : "+r"(r_6)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-        if (r_6 < 0) {
-            r_6 = 0;
+        if (r_6.i < 0) {
+            r_6.i = 0;
         }
         width = node->ramp_width;
-        for (; r_6 < 256 && r_6 < r_8 + width; r_6++) {
-            u8 *p = node->clut + ((r_6 & 0xE0) << 2);
-            p += D_00373080[r_6 & 0x1F] << 2;
-            p[3] = (u8)(s32)(((float)(r_6 - r_8) / (float)width) * 128.0f);
+        for (; r_6.i < 256 && r_6.i < r_8.i + width; r_6.i++) {
+            u8 *p = node->clut + ((r_6.i & 0xE0) << 2);
+            p += D_00373080[r_6.i & 0x1F] << 2;
+            p[3] = (u8)(s32)(((float)(r_6.i - r_8.i) / (float)width) * 128.0f);
         }
         {
             s32 cond;
-            r_7 = r_6;
+            r_7 = r_6.i;
             cond = (r_7 < 256);
             zero_cnt = 0;
             if (cond) {
                 do {
                     u8 *p;
-                    r_5 = D_00373080[r_7 & 0x1F];
+                    r_5.i = D_00373080[r_7 & 0x1F];
                     p = node->clut + ((r_7 & 0xE0) << 2);
-                    r_5 = (s32)(p + (r_5 << 2));
+                    r_5.p = p + (r_5.i << 2);
                     __asm__("" : "+r"(r_5)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    ((u8 *)r_5)[3] = 0;
+                    r_5.p[3] = 0;
                     zero_cnt++;
                     r_7++;
                 } while (r_7 < 256);
@@ -345,7 +350,7 @@ void func_01B02B28(Visitor *visitor)
             }
 
             if (init_cnt != 0) {
-                r_8 = (s32)spr->cur;
+                r_8.p = spr->cur;
                 do {
                     ChrMesh *mesh = spr->mesh;
                     ChrModel *model;
@@ -380,7 +385,7 @@ void func_01B02B28(Visitor *visitor)
                             goto tri_loop_entry; /* DEBT(GOTO): rotated loop entry; structured loop likely original */
                             do {
                                 prim = spr->prim;
-                                r_8 = (s32)spr->cur;
+                                r_8.p = spr->cur;
                             tri_loop_entry:
                                 {
                                     u8 *lim = spr->buf_end - 0x10;
@@ -396,15 +401,15 @@ void func_01B02B28(Visitor *visitor)
                                     ChrVtx *vp0;
                                     ChrVtx *vp1;
                                     ChrVtx *vp2;
-                                    if ((u32)(lim - (u8 *)r_8) < 0x160U) {
+                                    if ((u32)(lim - r_8.p) < 0x160U) {
                                         u8 *buf_start;
                                         u32 toggle;
                                         u8 *new_buf;
-                                        *(unsigned long *)r_8 = 0x8000UL;
+                                        *(unsigned long *)r_8.p = 0x8000UL;
                                         next_tri = tri + 1;
                                         buf_start = spr->buf_start;
                                         i0 = tri->i0;
-                                        r_6 = (s32)spr->vtx_base;
+                                        r_6.p = spr->vtx_base;
                                         i1 = tri->i1;
                                         i2 = tri->i2;
                                         u0 = tri->u0;
@@ -416,25 +421,25 @@ void func_01B02B28(Visitor *visitor)
                                         while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
                                         }
                                         __asm__("" : "+r"(buf_start), "+r"(i0), "+r"(i1), "+r"(i2)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                                        r_3 = (s32)(buf_start - 0x10);
+                                        r_3.p = buf_start - 0x10;
                                         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                                         {
                                             u32 madr = 0x80000000U;
                                             u32 qwc;
                                             u32 c256;
                                             *d_stat = c4;
-                                            madr = (u32)buf_start | madr;
-                                            qwc = (u32)((u8 *)r_8 - (u8 *)r_3);
+                                            madr = (u32)(uptr)buf_start | madr;
+                                            qwc = (u32)(r_8.p - r_3.p);
                                             *d2_madr = madr;
                                             qwc >>= 4;
                                             c256 = 0x100;
                                             *d2_qwc = qwc;
-                                            r_5 = 0x1C00;
+                                            r_5.i = 0x1C00;
                                             __asm__ volatile("" : "+r"(c256) : "r"(r_5), "r"(qwc)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                                             *d2_chcr = c256;
                                             toggle = spr->buf_toggle + 1;
                                             spr->buf_toggle = toggle;
-                                            new_buf = (u8 *)spr + ((toggle & 1) * (u32)r_5 + 0x1E0);
+                                            new_buf = (u8 *)spr + ((toggle & 1) * (u32)r_5.i + 0x1E0);
                                         }
                                         spr->cur = new_buf;
                                         spr->buf_start = new_buf;
@@ -442,7 +447,7 @@ void func_01B02B28(Visitor *visitor)
                                     } else {
                                         i0 = tri->i0;
                                         next_tri = tri + 1;
-                                        r_6 = (s32)spr->vtx_base;
+                                        r_6.p = spr->vtx_base;
                                         i1 = tri->i1;
                                         i2 = tri->i2;
                                         u0 = tri->u0;
@@ -455,10 +460,10 @@ void func_01B02B28(Visitor *visitor)
                                     {
                                         register u32 o0 __asm__("$2") = i0 << 4; /* DEBT(REG): pin to match ee-gcc allocation */
                                         register u32 o1 __asm__("$4") = i1 << 4; /* DEBT(REG): pin to match ee-gcc allocation */
-                                        r_3 = (s32)(i2 << 4);
-                                        vp0 = (ChrVtx *)((u8 *)r_6 + o0);
-                                        vp1 = (ChrVtx *)((u8 *)r_6 + o1);
-                                        vp2 = (ChrVtx *)((u8 *)r_6 + (u32)r_3);
+                                        r_3.i = (s32)(i2 << 4);
+                                        vp0 = (ChrVtx *)(r_6.p + o0);
+                                        vp1 = (ChrVtx *)(r_6.p + o1);
+                                        vp2 = (ChrVtx *)(r_6.p + (u32)r_3.i);
                                         spr->st[0].u = u0;
                                         spr->st[0].v = v0;
                                         spr->st[1].u = u1;
@@ -486,7 +491,7 @@ void func_01B02B28(Visitor *visitor)
                                     tri_cnt = tc;
                                 }
                             } while ((tri_cnt << 16) > 0);
-                            r_8 = (s32)spr->cur;
+                            r_8.p = spr->cur;
                         }
                         spr->prim = (ChrPrim *)tri;
                     } while (((ChrPrim *)tri)->type != -1);
@@ -498,27 +503,27 @@ void func_01B02B28(Visitor *visitor)
                     }
                 } while (mesh_cnt != 0);
             } else {
-                r_8 = (s32)spr->cur;
+                r_8.p = spr->cur;
             }
 
         flush_cur_live:
             {
                 u8 *buf_start = spr->buf_start;
-                if ((u8 *)r_8 != buf_start) {
-                    *(unsigned long *)r_8 = 0x8000UL;
+                if (r_8.p != buf_start) {
+                    *(unsigned long *)r_8.p = 0x8000UL;
                     while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
                     }
                     __asm__("" : "+r"(buf_start) : : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    r_6 = (s32)(buf_start - 0x10);
+                    r_6.p = buf_start - 0x10;
                     __asm__("" : "+r"(r_6)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                     {
                         u32 v_stat = 4;
                         volatile u32 *r_madr = (volatile u32 *)0x1000A010; /* volatile: DMA D2_MADR (GIF) (HW MMIO) */
-                        u32 v_madr = (u32)buf_start | 0x80000000U;
+                        u32 v_madr = (u32)(uptr)buf_start | 0x80000000U;
                         *((volatile u32 *)0x1000E010) = v_stat; /* volatile: DMA D_STAT (HW MMIO) */
                         *r_madr = v_madr;
                     }
-                    *(volatile u32 *)0x1000A020 = (u32)((u8 *)r_8 - (u8 *)r_6) >> 4; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */
+                    *(volatile u32 *)0x1000A020 = (u32)(r_8.p - r_6.p) >> 4; /* volatile: DMA D2_QWC (GIF) (HW MMIO) */
                     *(volatile u32 *)0x1000A000 = 0x100; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
                     while (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
                     }

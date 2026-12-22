@@ -172,10 +172,18 @@ static __inline__ void start_effect(AnimationNodeInit *f, AnimationNodeInit *e, 
     e->index = index;
 }
 
+typedef union {
+    void *p;
+    Blur_09621_5808 *blur;
+    Args *a;
+    s32 i;
+    u32 u;
+} Reg5808; /* DEBT(TYPE): splitting $2/$3 into separate locals shifts spill slots and $2/$3 reg allocation */
+
 void func_01B05808(Task_09621_5808 *task)
 {
-    register s32 r_2_i __asm__("$2");
-    register Args *p100 __asm__("$3");
+    register Reg5808 r_2_i __asm__("$2");
+    register Reg5808 p100 __asm__("$3");
     register float r_f1_1 __asm__("$f1");
     register float r_f0_1 __asm__("$f0");
     Vec v;
@@ -214,10 +222,10 @@ again:
             comp = D_01B00970;
             w->bodyRotation.angles[2] = 0;
             q->parent = D_01B00BD0;
-            p100 = (Args *)0x10000;
+            p100.i = 0x10000;
             q->scale = sc910;
             __asm__("" : "+r"(comp) :  : "memory");
-            w->bodyRotation.angles[1] = (s32)p100;
+            w->bodyRotation.angles[1] = p100.i;
             q->componentData = comp;
             a.attach.command.rotation = &w->bodyRotation;
             func_01B12B10(q);
@@ -298,11 +306,11 @@ again:
             __asm__("" : "+f"(r_f0_1), "=f"(f8));
             f8 = 70.0f;
             __asm__("" : "+f"(f8), "=r"(p100));
-            p100 = &a;
+            p100.a = &a;
             __asm__("" : "+r"(p100), "=f"(f7));
             f7 = 0.8f;
             __asm__("" : "+f"(f7), "=r"(a0p));
-            a0p = p100;
+            a0p = p100.a;
             __asm__("" : "+r"(a0p), "=f"(f6));
             f6 = 0.9f;
             __asm__("" : "+f"(f6) : "f"(f6) : "memory");
@@ -331,8 +339,8 @@ again:
             f10 = 1.0f;
             __asm__("" : "+f"(f9), "+f"(f10));
             a.fade.object = b;
-            *(volatile float *)&p100->fade.colorRate = f9;
-            *(volatile float *)&p100->fade.scalarRate = f10;
+            *(volatile float *)&p100.a->fade.colorRate = f9;
+            *(volatile float *)&p100.a->fade.scalarRate = f10;
             b->alpha = 0.0f;
             a.fade.mode = 0;
             func_01B0A6C8(a0p);
@@ -375,9 +383,9 @@ again:
         func_00118098(0, 0x5000);
         func_00118098(1, 0x1D000);
         {
-            r_2_i = 0x600;
+            r_2_i.i = 0x600;
             a.word.object = &w->camera;
-            p->word.value = r_2_i;
+            p->word.value = r_2_i.i;
             func_01B0BFE0(p);
         }
         w->delay = 140;
@@ -396,11 +404,11 @@ again:
         func_01B0BFE0(&a.word);
         func_00118058(0);
         {
-            r_2_i = -0x400;
+            r_2_i.i = -0x400;
             w->eye.offset[0] = w->focus.value[0] = 5.0f;
             w->eye.offset[1] = w->focus.value[1] = -30.0f;
             w->eye.offset[2] = w->focus.value[2] = -3.0f;
-            w->cameraRotation.angles[0] = r_2_i;
+            w->cameraRotation.angles[0] = r_2_i.i;
             w->cameraRotation.angles[1] = 0;
             w->cameraRotation.angles[2] = 0;
             w->target.offset[2] = w->base = -20.0f;
@@ -443,13 +451,13 @@ again:
         {
             float f60;
             f60 = 60.0f;
-            r_2_i = (s32)&D_01B00C60;
+            r_2_i.blur = &D_01B00C60;
             a.fade.mode = 0;
-            ((Blur_09621_5808 *)r_2_i)->alpha = f60;
-            a.fade.object = (void *)r_2_i;
-            *(volatile float *)&((Blur_09621_5808 *)r_2_i)->targetAlpha = 0.0f;
-            *(volatile float *)&((Blur_09621_5808 *)r_2_i)->scalar = 1.0f;
-            *(volatile float *)&((Blur_09621_5808 *)r_2_i)->targetScalar = 1.0f;
+            r_2_i.blur->alpha = f60;
+            a.fade.object = r_2_i.blur;
+            *(volatile float *)&r_2_i.blur->targetAlpha = 0.0f;
+            *(volatile float *)&r_2_i.blur->scalar = 1.0f;
+            *(volatile float *)&r_2_i.blur->targetScalar = 1.0f;
             p->fade.colorRate = 1.0f;
             p->fade.scalarRate = 1.0f;
             func_01B0A6C8(p);
@@ -485,14 +493,14 @@ again:
         w->flareScale.value[3] = 0.28f;
         INIT(&w->flareScale, func_01B10B58);
         {
-            r_2_i = (s32)D_01B00970;
+            r_2_i.p = D_01B00970;
             *(volatile float *)&w->flareScale.value[2] = 1.0f;
             w->flareScale.value[3] = 0.28f;
             a.transform.object = &w->flareTransform;
             *(volatile float *)&w->flareScale.value[0] = 1.0f;
             *(volatile float *)&w->flareScale.value[1] = 1.0f;
             p->transform.parent = D_01B00BD0;
-            p->transform.componentData = (void *)r_2_i;
+            p->transform.componentData = r_2_i.p;
         }
         a.transform.position = &w->flareOffset;
         p->transform.rotation = D_01B00940;
@@ -603,7 +611,7 @@ again:
             w->focus.value[0] = 0.0f;
             res = D_01B0070C;
             par = D_01B00BB0;
-            p100 = (Args *)w->stage;
+            p100.u = w->stage;
             srcp = D_01B00970;
             z = w->focus.value[0];
             tgtp = D_01B008E0;
@@ -612,16 +620,16 @@ again:
             ang = 0x1000;
             __asm__("" : "+r"(ang) : "f"(fm250));
             fm50 = -50.0f;
-            p100 = (Args *)((s32)p100 + 1);
+            p100.i = p100.i + 1;
             __asm__("" : "+r"(p100) : "r"(ang), "f"(fm50));
             fm3 = -3.0f;
             dly = 40;
             __asm__("" : "+f"(fm3), "+r"(dly) : "r"(p100));
             __asm__("" : "+r"(tgtp) : "r"(dly), "r"(par), "r"(srcp) : "memory");
             *(volatile s32 *)&w->delay = dly;
-            *(volatile u32 *)&w->stage = (u32)p100;
+            *(volatile u32 *)&w->stage = p100.u;
             *(volatile s32 *)&w->cameraRotation.angles[1] = ang;
-            p100 = (Args *)2;
+            p100.i = 2;
             *(volatile s32 *)&w->cameraRotation.angles[0] = ang;
             *(volatile s32 *)&w->cameraRotation.angles[2] = 0;
             *(volatile float *)&w->focus.value[2] = 0.0f;
@@ -633,7 +641,7 @@ again:
             p->resource.source = srcp;
             p->resource.target = tgtp;
             *(struct Oef2Hdr**)&a.resource.resource = res;
-            p->resource.index = (s32)p100;
+            p->resource.index = p100.i;
             *(volatile float *)&w->focus.value[1] = fm250;
             *(volatile float *)&w->eye.offset[0] = z;
             *(volatile float *)&w->eye.offset[2] = z;
@@ -662,13 +670,13 @@ again:
         if (w->delay <= 0) {
             float f95 = 0.95f;
             r_f1_1 = 600.0f;
-            r_2_i = (s32)&w->camera;
-            p100 = &a;
-            a.depth.object = (void *)r_2_i;
-            p100->depth.depth = r_f1_1;
-            p100->depth.rate = f95;
+            r_2_i.p = &w->camera;
+            p100.a = &a;
+            a.depth.object = r_2_i.p;
+            p100.a->depth.depth = r_f1_1;
+            p100.a->depth.rate = f95;
             a.depth.mode = 0;
-            func_01B0C1C0(p100);
+            func_01B0C1C0(p100.a);
             w->delay = 40;
             w->stage++;
             w->speedX = 0;
@@ -796,14 +804,14 @@ again:
             w->focus.value[0] = 0.0f;
             a1v = 0x3600;
             fm80 = -80.0f;
-            r_2_i = -0x2400;
+            r_2_i.i = -0x2400;
             r_f0_1 = w->focus.value[0];
             __asm__("" : "+f"(fm80), "+f"(r_f0_1) : "r"(a1v) : "memory");
             r_f1_1 = -200.0f;
             act = w->actor;
             __asm__("" : "+r"(act) :  : "memory");
             *(volatile s32 *)&w->cameraRotation.angles[1] = a1v;
-            *(volatile s32 *)&w->cameraRotation.angles[2] = r_2_i;
+            *(volatile s32 *)&w->cameraRotation.angles[2] = r_2_i.i;
             *(volatile s32 *)&w->cameraRotation.angles[0] = 0;
             *(volatile float *)&w->focus.value[2] = 0.0f;
             *(volatile float *)&w->eye.offset[1] = fm80;
