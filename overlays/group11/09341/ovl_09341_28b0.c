@@ -4,7 +4,7 @@
 #include "ovl_resident.h"
 typedef struct {
     u8 pad00[0x58];
-    void *p58;
+    struct Chr *p58;
 } OvlSub_09341_28b0;
 
 typedef struct {
@@ -24,9 +24,9 @@ typedef struct {
     void *w04;
     u32 w08;
     u32 w0C;
-    void *w10;
+    s32 w10;
     u32 w14;
-    void *w18;
+    s32 w18;
     s32 w1C;
 } Arg28B0;
 
@@ -36,23 +36,16 @@ typedef struct {
     u32 *p08;
 } Arg2960;
 
-struct Chr;
-struct Chr;
-
 void ovl_09341_28b0(Arg28B0 *s0)
 {
     register OvlObj_09341_28b0 *v1 __asm__("$3") = s0->obj; /* DEBT(REG): pin to match ee-gcc register allocation */
     register void *a0 __asm__("$4") = s0->w04; /* DEBT(REG): pin to match ee-gcc register allocation */
     OvlSub_09341_28b0 *v0 = v1->p88;
-    void *s1;
+    struct Chr *s1;
 
     v1->w90 = a0;
     s1 = v0->p58;
-    {
-        u32 w10 = s0->w10;
-        u32 w18 = s0->w18;
-        s0->w1C = func_002A7120((int)s1, w10, w18);
-    }
+    s0->w1C = func_002A7120(s1, s0->w10, s0->w18);
     Ch_TextureSetImageBase(s1, -1, s0->w08 >> 6);
     Ch_TextureSetClutBase(s1, -1, s0->w0C >> 6);
     if (s0->w18 != 0) {
