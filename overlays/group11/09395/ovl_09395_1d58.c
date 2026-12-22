@@ -48,7 +48,7 @@ s32 func_01B01D58(Slot80 *s1) {
         D_01B011F0 = D_01B011F0 < 0 ? 0 : (D_01B011F0 > 128 ? 128 : D_01B011F0);
         Sg_FilterAdd(96, 96, 96, D_01B011F0);
     }
-    func_002675B0(s1);
+    pppSetMatrix(s1);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     SelectParticleHeap(&D_01B009D8);

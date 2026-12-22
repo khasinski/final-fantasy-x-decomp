@@ -34,7 +34,7 @@ int func_01B01ED8(Slot80 *p)
 {
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = D_01B00874;
     p->pose.scale[3] = 1.0f;
-    func_002675B0(p);
+    pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B008A8;

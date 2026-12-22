@@ -5,7 +5,7 @@
 #include "ffx/types.h"
 
 /* Overlay relocation names for pppSetMatrix, _pppRunPart and _pppAllFreePObject. */
-void func_002675B0(Slot80 *slot);
+void pppSetMatrix(Slot80 *slot);
 int func_00267FA0(Slot80 *slot, int flags);
 void func_00267530(Slot80 *slot);
 

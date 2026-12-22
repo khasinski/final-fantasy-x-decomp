@@ -76,7 +76,7 @@ int func_01B015D8(void)
     g_PppCurrentHeapMgr = &D_01B00478;
     MsCopyScreenMatrix(&g_pppScreenMatrix);
     MsCopyCameraMatrix(&g_pppCameraMatrix);
-    func_002675B0(&D_01B00530);
+    pppSetMatrix(&D_01B00530);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00478;

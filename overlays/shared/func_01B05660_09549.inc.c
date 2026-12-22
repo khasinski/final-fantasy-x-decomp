@@ -8,7 +8,7 @@ int SHARED_FN(void)
     SHARED_S1.pose.position.x = SHARED_S2[0];
     SHARED_S1.pose.position.y = SHARED_S2[1];
     SHARED_S1.pose.position.z = SHARED_S2[2];
-    func_002675B0(&SHARED_S1);
+    pppSetMatrix(&SHARED_S1);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B004C0;

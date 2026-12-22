@@ -38,7 +38,7 @@ int func_01B01C18(Slot80 *p)
     int cnt;
 
     Ch_ElemGetPos(D_01B01254, 0xB, 0, (struct Vec4 *)&p->pose.position.x);
-    func_002675B0(p);
+    pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     cnt = D_01B01590;

@@ -45,7 +45,7 @@ int func_01B01798(void)
     D_01B006B0.pose.position.x = D_01B00BE0[0];
     D_01B006B0.pose.position.y = D_01B00BE0[1];
     D_01B006B0.pose.position.z = D_01B00BE0[2];
-    func_002675B0(&D_01B006B0);
+    pppSetMatrix(&D_01B006B0);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00478;

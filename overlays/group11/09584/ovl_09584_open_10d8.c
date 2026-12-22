@@ -77,7 +77,7 @@ int func_01B012C0(Slot80 *p)
 {
     func_002DA610(0, 0);
     op_zbuf_fill(0);
-    func_002675B0(p);
+    pppSetMatrix(p);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00928;

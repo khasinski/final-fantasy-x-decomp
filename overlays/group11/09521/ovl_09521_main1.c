@@ -67,7 +67,7 @@ int func_01B19930(void)
     D_01B00840.pose.position.x = D_01B187A0[0];
     D_01B00840.pose.position.y = D_01B187A0[1];
     D_01B00840.pose.position.z = D_01B187A0[2];
-    func_002675B0(&D_01B00840);
+    pppSetMatrix(&D_01B00840);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;
@@ -111,7 +111,7 @@ int func_01B19B08(void)
     D_01B00940.pose.position.x = v.x;
     D_01B00940.pose.position.y = v.y + 5.0f;
     D_01B00940.pose.position.z = v.z;
-    func_002675B0(&D_01B00940);
+    pppSetMatrix(&D_01B00940);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00510;

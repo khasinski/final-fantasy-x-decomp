@@ -11,7 +11,7 @@ int SHARED_FN(Slot80 *p)
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;
         p->pose.scale[3] = 1.0f;
     }
-    func_002675B0(p);
+    pppSetMatrix(p);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     {

@@ -2,7 +2,7 @@
 void SHARED_FN(OefParticleSlot *o)
 {
     if (o->effect.enabled != 0) {
-        pppSetMatrix(&o->effect);
+        pppSetMatrix(&o->runtime);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = &SHARED_S1;

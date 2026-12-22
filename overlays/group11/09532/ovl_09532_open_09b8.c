@@ -104,7 +104,7 @@ int func_01B00D50(Slot80 *p)
 
 int func_01B00DE8(Slot80 *p, void *m)
 {
-    func_002675B0(p);
+    pppSetMatrix(p);
     sceVu0MulMatrix(&g_pppWorldMatrix, m, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);

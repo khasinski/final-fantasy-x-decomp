@@ -54,7 +54,7 @@ int func_01B00FB8(Slot80 *p)
 {
     Ch_ElemGetPos(D_01B00C34, 3, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B0064C;
-    func_002675B0(p);
+    pppSetMatrix(p);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00678;

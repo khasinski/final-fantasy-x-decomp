@@ -58,7 +58,7 @@ s32 func_01B02148(Slot80 *s3)
     if (D_01B011EC != 0) {
         s3->scale[3] = (u16)(s3->scale[3] * 0.80000002f);
     }
-    func_002675B0(s3);
+    pppSetMatrix(s3);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     {

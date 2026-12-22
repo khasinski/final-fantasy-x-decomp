@@ -6,7 +6,7 @@ int SHARED_FN(Slot80 *p)
     func_01B05610(D_01B00AB0, 0, 0, 0, 0.1000000015f, 0.0f);
     sceVu0ApplyMatrix(v, &D_01B00A30, D_01B00AB0);
     sceVu0CopyVector(&p->pose.position.x, v);
-    func_002675B0(p);
+    pppSetMatrix(p);
     sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
     sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     {

@@ -52,7 +52,7 @@ void func_01B00FB8(Slot80 *o)
 
 int func_01B01088(Slot80 *o)
 {
-    func_002675B0(o);
+    pppSetMatrix(o);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00BC8;
@@ -102,7 +102,7 @@ void func_01B01170(void)
 
 int func_01B012D8(void)
 {
-    func_002675B0(&D_01B00D00);
+    pppSetMatrix(&D_01B00D00);
     sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B00BC8;

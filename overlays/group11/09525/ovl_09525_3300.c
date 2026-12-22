@@ -31,47 +31,47 @@ int func_01B03300(void)
     return 0;
 }
 
-void func_01B033A8(OefPartObj *o, int id,
+void func_01B033A8(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
     g_PppCurrentHeapMgr = &D_01B06270;
-    _pppStartPart((struct PppMngFull *)o, 0x1000, D_01B06360.parts[id], 1);
-    o->rotation[0] = (int)rx;
-    o->rotation[1] = (int)ry;
-    o->position[0] = x;
-    o->rotation[2] = (int)rz;
-    o->position[1] = y;
-    o->position[2] = z;
-    o->scale[0] = sx;
-    o->scale[1] = sy;
-    o->scale[2] = sz;
-    o->position[3] = 1.0f;
-    o->enabled = 1;
-    o->flag5C = 1;
-    o->scale[3] = 1.0f;
+    _pppStartPart(o, 0x1000, D_01B06360.parts[id], 1);
+    o->pose.angles[0] = (int)rx;
+    o->pose.angles[1] = (int)ry;
+    o->pose.position.x = x;
+    o->pose.angles[2] = (int)rz;
+    o->pose.position.y = y;
+    o->pose.position.z = z;
+    o->pose.scale[0] = sx;
+    o->pose.scale[1] = sy;
+    o->pose.scale[2] = sz;
+    o->pose.position.w = 1.0f;
+    o->slotIndex = 1;
+    o->pose.angles[3] = 1;
+    o->pose.scale[3] = 1.0f;
 }
 
-void func_01B034B8(OefPartObj *o)
+void func_01B034B8(Slot80 *o)
 {
-    if (o->enabled != 0) {
+    if (o->slotIndex != 0) {
         pppSetMatrix(o);
         sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
         sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = &D_01B06270;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
-            o->enabled = 0;
+            o->slotIndex = 0;
         }
     }
 }
 
-void func_01B03550(OefPartObj *o)
+void func_01B03550(Slot80 *o)
 {
     pppSetMatrix(o);
     sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppWorldMatrix);
     sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     g_PppCurrentHeapMgr = &D_01B06270;
     if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
-        o->enabled = 0;
+        o->slotIndex = 0;
     }
 }

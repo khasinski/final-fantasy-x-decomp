@@ -33,7 +33,7 @@ void _pppStartPart(Slot80 *s, int a, PppPdt *part, int c);
 void _pppInitData(HeapCfg *cfg, T6_PrOps *ops);
 int _pppRunPart(void *slot, int flags);
 
-void pppSetMatrix(void *part);
+void pppSetMatrix(Slot80 *slot);
 
 /* Some overlay symbol tables still use the address names for
  * _pppStartPart, _pppInitData and pppInitEnv respectively. */
