@@ -141,7 +141,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
     UPDATE_WARP_UV(uv[0], phase);
     for (x = 0; x < 2; x = next_x) {
         next_x = x + 1;
-        p = (WarpQword *)((x & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (x & 1) == 0 ? (WarpQword *)0x70000000 : (WarpQword *)0x70002000;
         p->q = 0;
         p->w[0] = 0x7000000D;
         p++;
@@ -191,7 +191,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
             float component;
             float u;
             float v;
-            p = (WarpQword *)((y & 1) == 0 ? 0x70000000 : 0x70002000);
+            p = (y & 1) == 0 ? (WarpQword *)0x70000000 : (WarpQword *)0x70002000;
             packet = p;
             row_offset = y * stride;
             y++;
