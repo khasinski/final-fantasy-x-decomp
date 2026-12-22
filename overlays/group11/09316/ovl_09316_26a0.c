@@ -70,10 +70,16 @@ extern void func_01B0BD98(void *);
 extern void func_001D41D8(int, int, int, int, int, int, float, float, float, float, float);
 extern void func_001CE2F0(int, int);
 
+/* DEBT(TYPE): pinned $4 holds D_01B00530 (u32) in case 0 init and split overlay pointers later; separate local reorders lui D_01B01460/D_01B00908 and moves $17=0 into jal delay slot. */
+typedef union {
+    u8 *p;
+    u32 u;
+} Reg26A0;
+
 void ovl_09316_26a0(Context_09316_26a0 *arg0)
 {
-    register u32 r_3_1 __asm__("$3");
-    register u32 r_4_1 __asm__("$4");
+    register u8 *r_3_1 __asm__("$3");
+    register Reg26A0 r_4_1 __asm__("$4");
     Args args;
     void *detach;
     void *release;
@@ -89,9 +95,9 @@ again:
             void *p908 = D_01B00908;
             Args *a0;
             void *p10;
-            r_4_1 = (u32)(D_01B00530);
+            r_4_1.u = (u32)(D_01B00530);
             *(void *volatile *)&args.node = p950;
-            *(void *volatile *)&args.p8 = (void *)r_4_1;
+            *(u32 volatile *)&args.p8 = r_4_1.u;
             p1460 = &D_01B01460;
             __asm__("" : "+r"(p908) : "r"(p1460)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             a0 = &args;
@@ -140,38 +146,38 @@ again:
             }
             func_01B07D30(&args);
             {
-                r_4_1 = 0x01B00000;
-                __asm__("" : "+r"(r_4_1));
-                r_4_1 += 0x1420;
+                r_4_1.p = (u8 *)0x01B00000;
+                __asm__("" : "+r"(r_4_1.p));
+                r_4_1.p += 0x1420;
                 args.parent = p908_s0;
-                args.node = (void *)r_4_1;
+                args.node = r_4_1.p;
                 func_01B08CD0(&args);
             }
             {
                 u32 b530;
-                u32 pea8;
+                u8 *pea8;
                 register void *d528 __asm__("$6");
                 b530 = *(u8 *)&D_01B00530;
-                r_4_1 = 0x01B00000;
-                __asm__ volatile("" : "+r"(r_4_1));
-                pea8 = r_4_1 + 0xEA8;
-                r_3_1 = 0x01B00000;
-                r_4_1 = 0x01B00000;
-                __asm__("" : "+r"(r_4_1) : "r"(r_3_1));
+                r_4_1.p = (u8 *)0x01B00000;
+                __asm__ volatile("" : "+r"(r_4_1.p));
+                pea8 = r_4_1.p + 0xEA8;
+                r_3_1 = (u8 *)0x01B00000;
+                r_4_1.p = (u8 *)0x01B00000;
+                __asm__("" : "+r"(r_4_1.p) : "r"(r_3_1));
                 d528 = *(void **)(r_3_1 + 0x528);
-                r_3_1 = r_4_1 + 0x6E0;
-                r_4_1 = 0x01B00000;
-                __asm__("" : "+r"(r_4_1));
-                r_4_1 += 0x1420;
-                *(u8 *)(r_4_1 + 0x34) = b530;
-                __asm__ volatile("" : : "m"(*(u8 *)(r_4_1 + 0x34)));
+                r_3_1 = r_4_1.p + 0x6E0;
+                r_4_1.p = (u8 *)0x01B00000;
+                __asm__("" : "+r"(r_4_1.p));
+                r_4_1.p += 0x1420;
+                *(u8 *)(r_4_1.p + 0x34) = b530;
+                __asm__ volatile("" : : "m"(*(u8 *)(r_4_1.p + 0x34)));
                 {
                     Args *p10 = (Args *)&args.p10;
                     Args *a0;
                     p10->parent = p908_s0;
                     a0 = p10;
-                    args.p10 = (void *)pea8;
-                    p10->p8 = (void *)r_3_1;
+                    args.p10 = pea8;
+                    p10->p8 = r_3_1;
                     args.p20 = d528;
                     __asm__("" : "+r"(a0) : "m"(args.p20));
                     args.p1C = p1460;
@@ -181,13 +187,13 @@ again:
             }
         }
         {
-            u32 p1420;
-            r_4_1 = (u32)st->sub40;
-            p1420 = 0x01B00000;
+            u8 *p1420;
+            r_4_1.p = st->sub40;
+            p1420 = (u8 *)0x01B00000;
             __asm__ volatile("" : "+r"(p1420)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             p1420 += 0x1420;
             __asm__("" :  : "r"(p1420));
-            func_01B024C0((void *)r_4_1, p1460, (void *)p1420);
+            func_01B024C0(r_4_1.p, p1460, p1420);
             __asm__("" :  : "r"(st->sub40), "r"(st->sub40), "r"(&args.p10));
         }
         st->state = 10;
