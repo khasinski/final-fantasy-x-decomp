@@ -4,7 +4,7 @@
 extern void func_00110C30(void *, s32, float);
 extern void func_01B16B40(void *);
 struct Chr;
-extern void func_00108DA0(struct Chr *chr, s32 i, s32 v);
+extern void func_00108DA0(struct Chr *chr, s32 i, void *v);
 
 extern void (*D_01B052F4)(void *, void *);
 extern s32 D_01B00768[];
@@ -59,6 +59,6 @@ void func_01B074D0(Ctx74D0 *a0) {
     D_01B052F4(mat, s + 0xD0);
     func_002DCE38(mat, s + 0x40, mat);
     func_002DCE38(s + 0x80, *(void **)(s + 0x30), mat);
-    func_00108DA0(*(void **)(*(u8 **)(s + 0x2C) + 0x58), D_01B00718[*(s32 *)(s + 0x1C)], (s32)(s + 0x80));
+    func_00108DA0(*(void **)(*(u8 **)(s + 0x2C) + 0x58), D_01B00718[*(s32 *)(s + 0x1C)], s + 0x80);
     (*(s32 *)(s + 0x18))--;
 }
