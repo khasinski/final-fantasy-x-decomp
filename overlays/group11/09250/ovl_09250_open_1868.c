@@ -7,7 +7,7 @@ extern int D_01B0053C;
 extern void *D_01B00544;
 extern void *D_01B00548;
 extern void *D_01B0054C;
-extern void *D_01B00554;
+extern int D_01B00554;
 extern u8 D_01B00560;
 extern int D_01B00850;
 extern u8 D_01B00878;
@@ -19,7 +19,7 @@ extern void *D_006A3BCC;
 extern int func_01B01E48(char *, ...);
 extern void func_01B02820(void *);
 extern int func_01B02978(void *);
-extern void func_001CDDD8(void *);
+extern void func_001CDDD8(int);
 
 #define SHARED_FN func_01B01868
 #define SHARED_S1 D_01B00534
