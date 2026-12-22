@@ -115,13 +115,13 @@ s32 func_01B010A0(void) {
                         float r = (float)((double)tbl + 1.0) * f * 10.0f;
                         SceneTarget *a = &D_01D01C10[i5];
                         a->displaced.matrix[3][1] = a->root.matrix[3][1] - r;
-                        func_00110830(a->chr, a->displaced.matrix);
+                        Ch_SetOrgMatrix(a->chr, a->displaced.matrix[0]);
                     }
                 } else if (t1 == 20) {
                     s32 i6;
                     for (i6 = 0; i6 < D_01D01C0C; i6++) {
                         SceneTarget *a = &D_01D01C10[i6];
-                        func_00110830(a->chr, 0);
+                        Ch_SetOrgMatrix(a->chr, 0);
                         MsSetDamage(D_01B01A30, -5, 0);
                     }
                 }

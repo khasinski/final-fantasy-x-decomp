@@ -5,7 +5,7 @@
 extern void *g_PppCurrentHeapMgr;
 extern void *D_01B00860;
 extern float D_01B00AC0[4];
-extern unsigned char D_01B00AF0[];
+extern float D_01B00AF0[16];
 extern unsigned char D_01B00E68[];
 extern unsigned char D_01B00E78[];
 extern int D_01B00F00;

@@ -162,7 +162,7 @@ void func_0010D4D8_v(void *h, int a) __asm__("Ch_TextureLoadClut");
 void Ch_ClutDispose(void *h);
 void Ch_ClutCreate(void *h);
 int op_chara_hsv_size_get(void *h);
-void func_00110830(void *h, void *m);
+void Ch_SetOrgMatrix(struct Chr *h, float *m);
 int func_002A7120_v(void *a, int b, int c) __asm__("op_mdc_size_get");
 void *pppMemAlloc(HHead *heap, HHead *sub, int size);
 float frnd(void);
@@ -490,7 +490,7 @@ int func_01B010C8(void)
         func_01B00950(&D_01E023E0, 0);
         Ch_ClutCreate(D_01E023E0.hnd);
         D_01E023E0.pA8 = pppMemAlloc(&D_01B01B10.main, &D_01B01B10.sub, op_chara_hsv_size_get(D_01E023E0.hnd) + 0x400);
-        func_00110830(D_01E023E0.hnd, D_01E023E0.m20);
+        Ch_SetOrgMatrix(D_01E023E0.hnd, D_01E023E0.m20);
         op_oef2_se_on(D_01B01B04, 64, 256);
     }
     func_002A3BD8_v(D_01E023E0.hnd, D_01E023E0.pA8);
@@ -652,7 +652,7 @@ skip:
         Ch_TextureSetImageBase(D_01E023E0.hnd, -1, -1);
         Ch_TextureSetClutBase(D_01E023E0.hnd, -1, -1);
         Ch_ClutDispose(D_01E023E0.hnd);
-        func_00110830(D_01E023E0.hnd, 0);
+        Ch_SetOrgMatrix(D_01E023E0.hnd, 0);
         func_001B57F0_v(D_01E023E0.chr, 0);
         MsEffectEndMotion(D_01E023E0.chr, 0);
         func_001CDDD8(D_01B01B00);

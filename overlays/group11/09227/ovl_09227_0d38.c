@@ -27,7 +27,7 @@ void MsEffectEndMotion(int h, int v);
 int MsEffectSetMotion(int h, int v);
 int op_oef2_se_on(void *h, int a, int b);
 void *func_00107378(void *chr, void *dst);
-void func_00110830(void *chr, void *m);
+void Ch_SetOrgMatrix(struct Chr *chr, float *m);
 signed char Ch_SetShadowMode(void *chr, int v);
 void pppGetRotMatrixZ(void *m, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
@@ -147,7 +147,7 @@ int func_01B00D38(void)
         }
     }
     if (D_01D01400 == 0x183) {
-        func_00110830(D_01D01410, 0);
+        Ch_SetOrgMatrix(D_01D01410, 0);
         Ch_SetShadowMode(D_01D01410, D_01D0141C);
         MsEffectEndMotion(D_01D01404, 0);
         MsEffectEndMotion(D_01D01408, 0);

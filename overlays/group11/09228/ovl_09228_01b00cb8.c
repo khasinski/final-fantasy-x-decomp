@@ -105,7 +105,7 @@ s32 func_01B00CB8(void)
             D_01D02580[3][1] = D_01D024C0[3][1] + y + D_01D02600 * (1.0f - ft2);
             D_01D02580[3][2] = D_01D024C0[3][2] + tmpMtx[1][2];
             D_01D02580[3][3] = 1.0f;
-            func_00110830(D_01D023D0, &D_01D02580);
+            Ch_SetOrgMatrix(D_01D023D0, D_01D02580[0]);
         }
 
         if ((u32)t2 < 0x14) {
@@ -129,7 +129,7 @@ s32 func_01B00CB8(void)
                 MsSetDamage(D_01B01940, -5, 6);
             }
         } else if (t2 == 0x14) {
-            func_00110830(D_01D023D0, 0);
+            Ch_SetOrgMatrix(D_01D023D0, 0);
             MsEffectSetMotion(D_01D023C8, 0x4A);
         }
     }

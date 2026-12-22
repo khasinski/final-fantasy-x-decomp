@@ -59,7 +59,7 @@ u8 *MsGetTargetList(s32, s32 *);
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 float Ch_GetDir(struct Chr *chr);
 void Ch_SetMotionSpeed(struct Chr *, s32);
-void func_00110830(struct Chr *, void *);
+void Ch_SetOrgMatrix(struct Chr *, float *);
 void MsCopyCameraMatrix(void *);
 void MsScreenOffset(float, float);
 void MsCopyScreenMatrix(void *);

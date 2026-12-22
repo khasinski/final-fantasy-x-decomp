@@ -6,12 +6,13 @@ extern int D_01B00AB4;
 extern u8 D_01B00B40[];
 extern u8 D_01B00B70[];
 extern int D_01B00BA4;
-extern void func_00110830(void *, void *);
+struct Chr;
+extern void Ch_SetOrgMatrix(struct Chr *, float *);
 extern void func_01B044D0(void *);
 
 int func_01B01D28(void)
 {
-    func_00110830(D_01B00658, D_01B00AF0);
+    Ch_SetOrgMatrix(D_01B00658, D_01B00AF0);
     if (D_01B00AB4 != 0) {
         func_01B044D0(D_01B00E68);
     } else {

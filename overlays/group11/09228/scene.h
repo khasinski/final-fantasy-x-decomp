@@ -55,14 +55,13 @@ extern HeapCfg D_01D02620;
 extern u8 D_01D0C970[];
 
 void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
-void Ch_SetOrgMatrix(struct Chr *chr, void *v);
+void Ch_SetOrgMatrix(struct Chr *chr, float *v);
 struct Chr *MsGetChrHandle(int arg);
 float MsGetChrHeight(s32);
 int MsGetEff2Chr(s32);
 u8 *MsGetTargetList(s32, s32 *);
 void Ch_ElemGetMatrix(struct Chr *chr, int i, void *dst);
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-void func_00110830(struct Chr *, void *);
 void MsCopyCameraMatrix(void *);
 void MsCopyScreenMatrix(void *);
 int MsSetChrVisibleAppear(s32, s32);

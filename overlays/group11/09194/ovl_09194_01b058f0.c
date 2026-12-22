@@ -73,7 +73,7 @@ extern s32 D_01B00680;
 extern u8 D_01B00690;
 extern u8 D_01B00A98[];
 extern u8 D_01B00B00[];
-extern u8 D_01B00B80[];
+extern float D_01B00B80[16];
 extern u8 D_01B00C00[];
 extern u8 D_01B00CD0[];
 extern PosObj58F0 D_01B00CE0;
@@ -96,7 +96,8 @@ extern float D_01B0159C;
 extern float D_01B015A0;
 extern float D_01B015B0[4];
 
-extern void func_00110830(void *, void *);
+struct Chr;
+extern void Ch_SetOrgMatrix(struct Chr *, float *);
 extern void MsCameraSetRoll(s32, float);
 extern void MsScreenOffset(float, float);
 extern float MsGetChrGround(s32);
@@ -144,7 +145,7 @@ retry:
         u00.m[1] = D_01B00A98;
         func_01B08390(u00.m);
         MsCameraSetScrDpt(D_01B00D10.id260, 600.0f);
-        func_00110830(D_01B00FF0, D_01B00B80);
+        Ch_SetOrgMatrix(D_01B00FF0, D_01B00B80);
         MsEffectSetMotion(D_01B00680, 0xB9);
         D_01B01574++;
         /* fallthrough */

@@ -44,7 +44,7 @@ typedef struct {
 } MsgF190;
 
 extern u8 g_sym_0a98[];
-extern u8 g_sym_0b80[];
+extern float g_sym_0b80[16];
 extern Vec4 g_vec_0cd0;
 extern Obj0CE0 g_obj_0ce0;
 extern Cam0D10 g_cam_0d10;
@@ -70,7 +70,8 @@ extern float g_f_15a0;
 extern Vec4 g_vec_15b0;
 
 extern void func_01B07C80(void *msg);
-extern void func_00110830(void *a0, void *a1);
+struct Chr;
+extern void Ch_SetOrgMatrix(struct Chr *chr, float *matrix);
 extern void func_01B0FC38(void *msg);
 extern void MsCameraSetRoll(s32 id, float val);
 extern void func_01B0F190(void *msg);
@@ -106,7 +107,7 @@ retry:
             u0.msg[1] = g_sym_0a98;
             func_01B07C80(u0.msg);
             MsCameraSetScrDpt(g_cam_0d10.id260, 600.0f);
-            func_00110830(g_val_0ff0, g_sym_0b80);
+            Ch_SetOrgMatrix(g_val_0ff0, g_sym_0b80);
             g_step = 4;
         /* fallthrough */
         case 4:
