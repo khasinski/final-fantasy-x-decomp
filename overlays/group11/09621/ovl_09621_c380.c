@@ -57,7 +57,7 @@ typedef struct Ovl09114CamNode1280_09621_c380 {
     Ovl09114VecNode1280_09621_c380 *unk128;       /* 0x128 */
     Ovl09114VecNode1280_09621_c380 *unk12C;       /* 0x12C */
     u32 unk130;                        /* 0x130 */
-    void *unk134;                      /* 0x134 */
+    s32 unk134;                        /* 0x134 */
     u8 unk138;                         /* 0x138 */
     u8 unk139;                         /* 0x139 */
     u8 unk13A;                         /* 0x13A */
@@ -73,8 +73,8 @@ typedef struct Ovl09114Ctx1280_09621_c380 {
 
 
 extern void func_01B118E0(void *dst, void *m1, void *m2);
-extern void func_001A7840(void *cam, s32 idx, float *v);
-extern void func_001A8128(void *cam, float v);
+extern void func_001A7840(s32 cam, s32 idx, float *v);
+extern void func_001A8128(s32 cam, float v);
 
 static inline void make_rot_zxy(void *dst, s32 *rot) {
     float m0[4][4];
