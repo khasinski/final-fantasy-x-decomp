@@ -119,7 +119,7 @@ void func_01B09360(void *node, void *unused)
     float *a0_vtx;
 
     pkt_a0 = header;
-    vtx_tmp = (float *) ((((u32) pkt_a0) + sizeof(TrailHeader) + 15) & 0xFFFFFFF0U);
+    vtx_tmp = (float *)((((uptr)pkt_a0) + sizeof(TrailHeader) + 15) & ~(uptr)15);
     pkt_t1 = header;
     /* DEBT(ORDER): Align the vertices before setting the blend state. */
     asm volatile("" : "+r"(vtx_tmp), "+r"(pkt_t1));
@@ -154,7 +154,7 @@ void func_01B09360(void *node, void *unused)
       register u32 d8 asm("$8");
       /* DEBT(FAKE): Model the unused t0 definition during header setup. */
       asm volatile("" : "=r"(d8));
-      n_a2 = ((u32) prim_v1) - ((u32) pkt_t1);
+      n_a2 = (u8 *)prim_v1 - (u8 *)pkt_t1;
     }
     ((TrailHeader *)pkt_v0)->blend.b.alphafix = 0;
     r2_9_1 = 4;
