@@ -1,5 +1,5 @@
 /* One function shared by containers 09418, 09525: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
-void SHARED_FN(void *a0, u_long128 *pts, int n)
+void SHARED_FN(float *a0, u_long128 *pts, int n)
 {
     float mtx[16];
     u_long128 *cur = &pts[SHARED_S1];
@@ -28,7 +28,7 @@ void SHARED_FN(void *a0, u_long128 *pts, int n)
         }
         *cur = SHARED_S2;
         func_002EF240(SHARED_S8, ((float *)cur)[0], ((float *)cur)[1], ((float *)cur)[2]);
-        func_002B5C18(a0, pts, n);
+        op_spline_xyz_table(a0, (float *)pts, n);
     }
     SHARED_S9();
     sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);

@@ -4,7 +4,7 @@
 
 typedef struct {
     u_long128 pts[4];
-    u_long128 unk40[4];
+    float unk40[16];
     void *tex;
     u8 count;
     u8 unk85;
@@ -49,5 +49,5 @@ void func_01B05318(Obj5318 *o, u_long128 *pts, int count, int a3, int t0, int re
         i--;
     } while (i != -1);
 
-    func_002B5C18(o->unk40, o->pts, count + 1);
+    op_spline_xyz_table(o->unk40, (float *)o->pts, count + 1);
 }

@@ -112,7 +112,7 @@ extern void op_packet_add_ot_after_ppp(void *, int, int, int);
 extern void op_wot_triger(int);
 extern void func_002B37A0(void);
 extern void op_oef2_set(void *, void *);
-extern void func_002B5C18(void *, void *, int);
+extern void op_spline_xyz_table(float *, float *, int);
 
 
 extern void ChN_ReadSystemMGRPstart(int, int);

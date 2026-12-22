@@ -12,7 +12,7 @@ void fn_01b035d8(void *, s32);
 void fn_01b034a8(void);
 void op_spline_draw_path3(void *, void *, s32, void *, void *);
 
-void ovl_09734_3690(void *s5, u_long128 *s3, s32 s2) {
+void ovl_09734_3690(float *s5, u_long128 *s3, s32 s2) {
     float mat[4][4] __attribute__((aligned(16)));
     u_long128 *s1 = &s3[D_01B00BEC];
 
@@ -40,7 +40,7 @@ void ovl_09734_3690(void *s5, u_long128 *s3, s32 s2) {
             }
         }
         *s1 = *(u_long128 *)D_01B00BF0;
-        func_002B5C18(s5, s3, s2);
+        op_spline_xyz_table(s5, (float *)s3, s2);
     }
     fn_01b034a8();
     sceVu0MulMatrix(mat, g_pppScreenMatrix, g_pppCameraMatrix);

@@ -59,7 +59,7 @@ void func_01B02A40(float (*m)[4], int n)
     }
 }
 
-void func_01B02B08(void *a0, float (*pts)[4], int n,
+void func_01B02B08(float *a0, float (*pts)[4], int n,
                    float x0, float y0, float z0,
                    float x1, float y1, float z1)
 {
@@ -73,7 +73,7 @@ void func_01B02B08(void *a0, float (*pts)[4], int n,
         (*p)[2] = z0 + (z1 - z0) * t;
         (*p)[3] = 1.0f;
     }
-    func_002B5C18(a0, pts, n);
+    op_spline_xyz_table(a0, pts[0], n);
 }
 
 #define SHARED_FN func_01B02B90
