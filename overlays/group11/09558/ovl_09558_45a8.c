@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern void *D_01B007BC;
+extern int D_01B007BC;
 extern u8 D_01B007C8;
 
 extern float MsGetChrWidth(u32);
@@ -87,7 +87,7 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
         func_01B0EC40(p);
     }
 
-    MsSetDamage((int)D_01B007BC, D_01B007C8, 0);
+    MsSetDamage(D_01B007BC, D_01B007C8, 0);
     TkSetVibrateStream(7, 1, func_002B49A0(D_01B007A8, 5, 0));
 
     s6->target = s8;
