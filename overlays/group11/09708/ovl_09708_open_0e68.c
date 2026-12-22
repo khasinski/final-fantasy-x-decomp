@@ -15,7 +15,7 @@ struct Chr;
 struct Vec4;
 extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
-void func_01B00E68(void *out, int a1, float f0, float f1)
+void func_01B00E68(void *out, struct Chr *a1, float f0, float f1)
 {
     float m0[4][4];
     float m1[4][4];
@@ -52,7 +52,7 @@ int func_01B00F08(Slot80 *p)
 
 int func_01B00FB8(Slot80 *p)
 {
-    func_00107428((struct Chr *)D_01B00C34, 3, 0, (struct Vec4 *)&p->pose.position.x);
+    func_00107428(D_01B00C34, 3, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B0064C;
     func_002675B0(p);
     func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
