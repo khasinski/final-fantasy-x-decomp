@@ -58,7 +58,7 @@ void ovl_09424_12e8(void)
     o2->w1C = 0;
 }
 
-s32 ovl_09424_1330(void)
+void *ovl_09424_1330(void)
 {
     return func_001B4E58(20);
 }
