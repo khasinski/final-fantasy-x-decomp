@@ -36,7 +36,7 @@ typedef struct {
     Obj45A8 *p04;
 } Ctx45A8;
 
-extern int D_01B00780;
+extern void *D_01B00780;
 extern u8 D_01B008B0[];
 
 extern void func_01B04428(void *, void *, float);
@@ -58,6 +58,16 @@ void func_01B045A8(Ctx45A8 *a0)
             void *p08;
             void *p0C;
         } s20;
+        struct {
+            void *p00;
+            int w04;
+            void *p08;
+        } m6a90;
+        struct {
+            void *p00;
+            float f04;
+            int w08;
+        } m5b08;
         struct {
             u8 pad[0x10];
             void *p00;
@@ -87,7 +97,7 @@ void func_01B045A8(Ctx45A8 *a0)
             id = 0x70;
             u20.s20.p08 = v00;
             u20.s20.p00 = p24;
-            q[1] = (void *)id;
+            ((s32 *)q)[1] = id;
             func_01B06A90(q);
 
             p0 = &s->sub[0];
@@ -141,12 +151,12 @@ void func_01B045A8(Ctx45A8 *a0)
                 t = 0.1f;
                 u20.s20.p00 = sub30;
                 ((float *)q)[1] = t;
-                q[2] = (void *)one;
+                ((s32 *)q)[2] = one;
                 func_01B05B08(q);
 
                 {
                     void **p = (void **)&u20.s30.p00;
-                    u20.s30.p10 = (void *)D_01B00780;
+                    u20.s30.p10 = D_01B00780;
                     p[1] = D_01B00B68;
                     p[2] = D_01B00940;
                     p[3] = D_01B008B0;
@@ -177,7 +187,7 @@ void func_01B045A8(Ctx45A8 *a0)
             id = 0x70;
             u20.s20.p08 = v00;
             u20.s20.p00 = p24;
-            q[1] = (void *)id;
+            ((s32 *)q)[1] = id;
             func_01B06A90(q);
 
             v00[0] += func_001ACED8() * 50.0f + (-75.0f);
@@ -218,7 +228,7 @@ void func_01B045A8(Ctx45A8 *a0)
             id = 0x70;
             u20.s20.p08 = v00;
             u20.s20.p00 = p24;
-            q[1] = (void *)id;
+            ((s32 *)q)[1] = id;
             func_01B06A90(q);
 
             v00[0] += func_001ACED8() * 50.0f + (-75.0f);
