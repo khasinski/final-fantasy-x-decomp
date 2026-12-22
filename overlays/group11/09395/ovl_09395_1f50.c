@@ -22,7 +22,7 @@ extern void func_01B015D0(float *, float *, float *, int);
 extern void op_spline_xyz_table(float *, float *, int);
 extern void op_spline_xyz(float *, float, float *, float *, int);
 struct PtrHolder8;
-extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, int a, int b);
+extern int op_oef2_se_3d_on(struct PtrHolder8 *ent, const float *a, int b);
 
 int func_01B01F50(Slot80 *obj)
 {
@@ -68,7 +68,7 @@ int func_01B01F50(Slot80 *obj)
     {
         struct PtrHolder8 **psound = &D_01B009C8;
         D_01B01020[index][3] = 1.0f;
-        op_oef2_se_3d_on(*psound, (int)D_01B01020[index], 0x100);
+        op_oef2_se_3d_on(*psound, D_01B01020[index], 0x100);
     }
     return 1;
 }
