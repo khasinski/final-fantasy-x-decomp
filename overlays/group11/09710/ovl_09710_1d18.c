@@ -4,7 +4,8 @@ extern float D_01B007CC;
 extern HeapCfg *D_01B00800;
 extern HeapMgr D_01B00808;
 extern int D_01B012C0;
-extern int D_01B012C4;
+struct Chr;
+extern struct Chr *D_01B012C4;
 extern char D_01B04C10[];
 
 extern int func_01B03970(char *, ...);
@@ -27,7 +28,7 @@ int func_01B01D18(Slot80 *p)
     p->pose.angles[3] = 1;
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.01647759974f;
     p->pose.scale[3] = 1.0f;
-    func_00107428((struct Chr *)D_01B012C4, 3, 0, (struct Vec4 *)&p->pose.position.x);
+    func_00107428(D_01B012C4, 3, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B007CC;
     return 1;
 }
