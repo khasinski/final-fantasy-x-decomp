@@ -7,8 +7,9 @@ A temporary copy is stripped of the matching aids that a port can drop without r
 asm statements with an empty template) and `long` becomes `long long`, because it has 64 bits on the PS2 and 32 on
 Windows. Clang then checks the syntax of each unit. Units are counted as:
   ok      no error. This is not a proof that the code works: tools/lp64check.py lists truncated pointers
-  asm     only inline assembly for the EE or VU0 is left
-  other   type or language errors, listed with --list
+  asm     only assembly for the EE or VU0 is left: inline statements, or functions that are handwritten in assembly
+  other   type or language errors
+--list shows the errors with the number of units that they stop: type errors first, then the assembly.
 """
 import argparse, collections, os, re, shutil, subprocess, tempfile
 from multiprocessing.pool import ThreadPool
@@ -17,6 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGETS = {"macos-arm64": "arm64-apple-macos14", "linux-arm64": "aarch64-linux-gnu",
            "linux-x64": "x86_64-linux-gnu", "windows-x64": "x86_64-pc-windows-msvc"}
 PIN = re.compile(r'(register\b[^;=]*?|\b\w+\s*)__asm__\s*\(\s*"\$?[a-z]*\d*"\s*\)')
+ASM = re.compile(r'\b(?:__asm__|asm)\b\s*(volatile|__volatile__)?\s*\(')
+STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
 EMPTY = re.compile(r'__asm__\s*(?:volatile|__volatile__)?\s*\(\s*""')
 
 
@@ -48,6 +51,20 @@ def strip(text):
         if m.start() >= pos:
             out.append(text[pos:m.start()] + "(void)0")
             pos = closing(text, text.index("(", m.start())) + 1
+    text, out, pos = "".join(out) + text[pos:], [], 0
+    # Clang does not read asm templates, so it accepts EE instructions on every host: make each statement an error.
+    for m in ASM.finditer(text):
+        end = closing(text, m.end() - 1)
+        body = text[m.end():end]
+        before = text[:m.start()].rstrip(" \t\n\\")[-1:]
+        template = "".join(STRING.findall(body))
+        if re.fullmatch(r"(?:\s|\\[nt]|\.(?:text|align|balign|p2align|space|include \\\"include/ee_labels\S*)\s*\w*)*", template):
+            out.append(text[pos:m.start()])        # alignment and padding only
+            pos = end + 1
+        elif m[1] or before in ("", ";", "{", "}") or ":" in STRING.sub("", body) or re.search(r"\s|\\[nt]", template):
+            out.append(text[pos:m.start()] + '_Static_assert(0, "asm")')
+            pos = end + 1
+    out = ["".join(out)]
     return re.sub(r"\blong long\b|\blong\b", "long long", "".join(out) + text[pos:])
 
 
@@ -64,6 +81,12 @@ def main():
             units.append(p)
         for d, _, names in os.walk(os.path.join(ROOT, p)):
             units += [os.path.relpath(os.path.join(d, n), ROOT) for n in names if n.endswith(".c") and not n.endswith(".inc.c")]
+    handwritten = {}
+    for u in units:
+        for i, line in enumerate(open(os.path.join(ROOT, u), encoding="utf-8", errors="replace"), 1):
+            m = re.match(r"INCLUDE_H?ASM\(.*?, *(\w+)\)", line)
+            if m:
+                handwritten[f"{u}:{i}"] = "asm function " + m[1]
     with tempfile.TemporaryDirectory() as tmp:
         for top in ("src", "include", "overlays"):
             shutil.copytree(os.path.join(ROOT, top), os.path.join(tmp, top), ignore=shutil.ignore_patterns("__pycache__", "*.json"))
@@ -89,11 +112,11 @@ def main():
                 for unit, errors in zip(units, pool.map(check, [(u, TARGETS[name]) for u in units])):
                     other = [e for e in errors if "asm" not in e[1]]
                     count["other" if other else "asm" if errors else "ok"] += 1
-                    for e in other:
-                        seen[e].add(unit)
+                    for e in errors:
+                        seen[e[0], handwritten.get(e[0], e[1])].add(unit)
                 print(f"{name}: {len(units)} units, ok={count['ok']} asm={count['asm']} other={count['other']}")
                 if args.list:
-                    for (where, msg), us in sorted(seen.items(), key=lambda x: -len(x[1])):
+                    for (where, msg), us in sorted(seen.items(), key=lambda x: ("asm" in x[0][1], -len(x[1]))):
                         print(f"  {len(us):4} {where} {msg}")
 
 

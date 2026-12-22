@@ -7,7 +7,7 @@ This repository builds the original PS2 executable. The code also stays readable
 
 | Tool | What it shows |
 |---|---|
-| `tools/portcheck.py [--list] [--target T] [PATH]` | whether clang accepts each file for macOS arm64, Linux arm64 and x86-64, and Windows x86-64; `asm` counts files with EE assembly, `other` the remaining errors |
+| `tools/portcheck.py [--list] [--target T] [PATH]` | whether clang accepts each file for macOS arm64, Linux arm64 and x86-64, and Windows x86-64; `asm` counts files with EE assembly, inline or handwritten, `other` those with other errors; `--list` shows each place |
 | `tools/lp64check.py [--list] [PATH]` | conversions between pointers and 32-bit integers |
 | `tests/test_vu0_helpers.py` | the C versions of the VU0 helpers against the assembly |
 
@@ -61,6 +61,8 @@ buffer. A host renderer replaces these packets.
 `Ch_ModelGet*Ptr` stores 32-bit distances in `OmdH.va` and `OmdH.na`.
 
 **Calls that only work with the EE calling convention.** `movie_157798.c` calls `MsSetCameraMatrix` with six integers, but the first parameter is a `float`.
+
+**Handwritten assembly.** `INCLUDE_HASM` functions were assembly in the original. `portcheck.py --list` shows them as `asm function`; each needs a C version.
 
 **GNU nested functions**, which clang does not support: five in `ke_2803C0.c`, one each in `particle_28FDD8.c` and `ppp_289808.c`.
 
