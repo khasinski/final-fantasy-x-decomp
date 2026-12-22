@@ -150,7 +150,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     /* Prefill both scratchpad banks with ten triangle packets (GIF tag, ALPHA, TEX0 and RGBAQ of all passes). */
     for (; i < 2; i = next) {
         next = i + 1;
-        p = (ShardQword *)((i & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (i & 1) == 0 ? (ShardQword *)0x70000000 : (ShardQword *)0x70002000;
         p->q = 0;
         p->w[0] = 0x70000154;
         p++;
@@ -236,6 +236,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
             for (i = 0; i < group->pc; i++, tri++, overlay++) {
                 u32 clipped;
 
+                /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
                 FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected, tri->vertex[1] * 16 + (u32)projected,
                             tri->vertex[2] * 16 + (u32)projected);
                 if (normal[2] < 0.0f) {
@@ -259,7 +260,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
                     sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                     used = 0;
                     info ^= 1;
-                    p = (ShardQword *)(info == 0 ? 0x70000000 : 0x70002000);
+                    p = info == 0 ? (ShardQword *)0x70000000 : (ShardQword *)0x70002000;
                     pkt = p;
                     p->q = 0;
                     p->w[0] = 0x70000154;
@@ -274,7 +275,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
             func_002DA610(0, 0);
             sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
             info ^= 1;
-            p = (ShardQword *)(info == 0 ? 0x70000000 : 0x70002000);
+            p = info == 0 ? (ShardQword *)0x70000000 : (ShardQword *)0x70002000;
             pkt = p;
             p->q = 0;
             p->w[0] = 0x70000154;
