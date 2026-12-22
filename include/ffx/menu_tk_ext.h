@@ -4,17 +4,17 @@
 #include "ffx/types.h"
 #include "ffx/text.h"
 
-extern s32 D_0069BCEC;
+extern s32 g_TkMenuMainCursorPlayer;
 /* DEBT(TYPE): TkMenuMainOpenOption calls it without setting $a0, so the caller sees no prototype */
 int TkMenuMainGetOptionMenu();
 extern s32 g_TkMenuMainOptionCursor;
 
-extern u8 D_0069A690[99];
-extern s32 D_0069A670;
+extern u8 g_TkMenuSaveSlotStates[99];
+extern s32 g_TkMenuSaveHasValidSlot;
 
-extern char D_00326E50[], D_00326E60[], D_00326E70[], D_00326E80[], D_00326E90[], D_00326EA0[];
-extern char D_00326EB0[], D_00326EC0[], D_00326ED0[], D_00326EE0[], g_MenuSaveFilePath[];
-extern s32 D_003263E0;
+extern char g_MenuSaveProductSlps25088[], g_MenuSaveProductSlus20312[], g_MenuSaveProductSces50490[], g_MenuSaveProductSces50492[], g_MenuSaveProductSces50494[], g_MenuSaveProductSces50493[];
+extern char g_MenuSaveProductSces50491[], g_MenuSaveProductSlpm65115[], g_MenuSaveProductTestKr[], g_MenuSaveFileSuffixFmt[], g_MenuSaveFilePath[];
+extern s32 g_TkMenuSaveLoadLangSwapPending;
 void TkMenuSetHelpMessage(u8 *a);
 void MenuKaizou_OpenWindow(void);
 u16 TOMenuGetControlPad(void);
@@ -22,8 +22,8 @@ u16 TOMenuGetControlPadRep(void);
 u16 TOMenuGetControlPadTrg(void);
 
 extern s32 g_TkMenuMainSwapRows[2];
-extern s32 D_0032643C;
-extern char D_00573240[], D_00573248[], D_00573250[], D_00573258[], D_00573260[], D_00573268[];
+extern s32 g_TkMenuSkipUpperLayersFlag;
+extern char g_TkMenuOptionSeqScene25[], g_TkMenuOptionSeqScene26[], g_TkMenuOptionSeqScene27[], g_TkMenuOptionSeqScene28[], g_TkMenuOptionSeqScene29[], g_TkMenuOptionSeqScene1[];
 void TOSeqInitScene(int a);
 
 void MenuStatus_WindowDraw(Task *o);
@@ -32,9 +32,9 @@ Task *TOMenuGetYesNoWindow(void);
 int TkMenuGetYesNoWindowHeight(Task *t);
 void TOMenuCloseYesNoWindow(void);
 extern char g_TkMenuWShopSellNameBuf[];
-extern s16 D_003260C2;
+extern s16 g_TkMn2WShopPanelPosY;
 
-extern s16 D_0069BE72;
+extern s16 g_TkMenuListFirstUsable;
 extern s32 g_TkMenuWShopBoughtSlot;
 int TODVDFileReadPoll(void);
 void TODVDFileStartRead(int group, int id, void *buffer);
@@ -42,10 +42,10 @@ Task *TOMenuOpenWorldMapWindow(void);
 int TkMenuWorldMapWindowWord64(void);
 void TkMenuWorldMapWindowSetWord68(int a);
 void MenuWorldMap_CloseWindow(void);
-extern char D_005712E0[];
+extern char g_TOMenuWorldMapSeqScene30[];
 
 /* 8-byte rows (4 x u16) copied by func_00227FD8 */
-extern u16 D_0036E878[][4], D_0036E888[][4], D_0036E8D8[][4], D_0036E898[][4], D_0036E8A8[][4], D_0036E8B8[][4], D_0036E8C8[][4], D_0036E8E8[][4], D_0036E8F8[][4], D_0036E908[][4], D_0036E918[][4], D_0036E928[][4], D_0036E938[][4], D_0036E958[][4], D_0036E948[][4], D_0036E968[][4], D_0036E978[][4], D_0036E988[][4];
+extern u16 g_TkLegendAbilitySetsChr0[][4], g_TkLegendAbilitySetsChr1[][4], g_TkLegendAbilitySetsChr2[][4], g_TkLegendAbilitySetsChr3[][4], g_TkLegendAbilitySetsChr4[][4], g_TkLegendAbilitySetsChr5[][4], g_TkLegendAbilitySetsChr6[][4], g_TkLegendAbilitySetsChr7[][4], g_TkLegendAbilitySetsChr8[][4], g_TkLegendAbilitySetsChr9[][4], g_TkLegendAbilitySetsChr10[][4], g_TkLegendAbilitySetsChr11[][4], g_TkLegendAbilitySetsChr12[][4], g_TkLegendAbilitySetsChr13[][4], g_TkLegendAbilitySetsChr14[][4], g_TkLegendAbilitySetsChr15[][4], g_TkLegendAbilitySetsChr16[][4], g_TkLegendAbilitySetsChr17[][4];
 SaveEquipment *TkSetLegendAbility(int id);
 
 int TkCdReadSync(int v);
@@ -63,10 +63,10 @@ void TMn2SetStatusBGDiff(int v);
 void TkMenuCloseStatusPageWindow(int a);
 Task *TkMenuOpenStatusPageWindow(int a0, int idx, int a2, int a3);
 
-extern s32 D_00325F1C;
+extern s32 g_TkMenuConfigVibrationItemEnabled;
 extern s32 g_TkMenuConfigEnglish;
 extern Task *g_TkMenuConfigWindows;
-void MenuParty_CursorNext(void);
+void MenuConfig_CursorNext(void);
 int TOSwapInternationalEnvExecNonBlock(void);
 void TOSwapInternationalEnvInitMenu(int a);
 int TOSwapInternationalEnvExecMenu(void);
@@ -82,7 +82,7 @@ extern s16 g_TOChrPlateApBaseX;
 extern s16 g_TOChrPlateApBaseY;
 extern s16 g_TOChrPlateSLvValueDX;
 extern s16 g_TOChrPlateSLvValueDY;
-extern char D_00571280[];
+extern char g_TkBtlEndMaxSLvApStr[];
 u16 Math_SinLookup(int a);
 void TODrawMenuPlateXYWC2_Rfix(int a, int b, int c, int d, int e, int f, int g);
 void TOMkpShapeXY(int a, int b, int c);
@@ -97,14 +97,14 @@ void TOMkpFont3d80StringColour(char *a, int b, int c, int d);
 #define SYS_TBL2 ((u16 *)0x1D56F00)
 
 int TkMenuGetPlayerListMax(void);
-extern u8 D_0069BE6C;
+extern u8 g_TkMenuTargetIsSingle;
 extern u16 g_TkMenuTargetMask;
 extern u8 g_TkMenuItemTargetCursorMemo[];
 
 int TkMenuGetCurrentSummon(void);
 int func_002429D0(void);
 void TkMenuFlushSummonCommand(int a);
-extern char D_00571B18[];
+extern char g_TkMenuSummonSeqScene24[];
 
 void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);

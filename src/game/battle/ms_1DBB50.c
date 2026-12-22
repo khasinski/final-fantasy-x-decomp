@@ -35,7 +35,7 @@ int MsMenuReadText(int i, int flag) {
         r->size = MsGetFileSize(0x27, flag ? 9 : 0x27, i);
         if (r->data == 0) {
             Sg_MemSetAlign(0x40);
-            r->data = user_malloc(r->size, 5, D_0056F710, i);
+            r->data = user_malloc(r->size, 5, g_MsMenuTextMemLabel, i);
             MsMemCheckRegist(r->data, r->size);
         }
         GetCD()->readFile(i, r->data, MsMenuReadTextDone, &arg);
@@ -240,7 +240,7 @@ int MsMenuStatusNumSize(void)
 
 int MsMenuCheckLook(void) {
     int i;
-    if (D_00317335 != 0) {
+    if (g_BtlDebugLookAll != 0) {
         return -1;
     }
     for (i = 0; i < 18; i++) {
@@ -256,7 +256,7 @@ int MsMenuCheckChrLook(int id)
 {
     BtlChr *c;
 
-    if (D_00317335 == 0) {
+    if (g_BtlDebugLookAll == 0) {
         id &= 0xFF;
         c = MsGetChr(id);
         if (MsGetRamChrMonster(id) == 0 || ((c->params.flags278 >> 3) & 1)) {

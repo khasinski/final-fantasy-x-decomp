@@ -13,7 +13,7 @@ void MsSetRamChrParam(int chr_id)
     SaveEquipment *wpn[2];
     BtlChr *chr = MsGetChr(chr_id);
     BattleChrParams *sub = &chr->params;
-    PartySlot *p = &D_0031EA9C[chr_id];
+    PartySlot *p = &g_SavePartySlots[chr_id];
     int i, j, k;
 
     sub->maxHp = p->maxHp;

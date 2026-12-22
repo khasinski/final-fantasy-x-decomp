@@ -42,7 +42,7 @@ typedef struct OpRes1406 {
 
 /* c_173EA0 */
 extern Blk64 g_YiRenderMatrices[5]; /* DEBT(TYPE): five matrices, handed to sceVu0CopyMatrix / sceVu0MulMatrix */
-extern Blk64 D_005FFE90, D_005FFED0, D_005FFF10, g_YiCameraMulMatrix; /* DEBT(CAST): g_YiRenderMatrices[1..4] as separate symbols, see yiSetCameraMatrix */
+extern Blk64 g_YiCameraMatrix, g_YiCameraRotMatrix, g_YiCameraMatrixAlt, g_YiCameraMulMatrix; /* DEBT(CAST): g_YiRenderMatrices[1..4] as separate symbols, see yiSetCameraMatrix */
 extern float g_YiBattleCenter[4];
 extern char g_YiFieldParticleBinPathFmt[]; /* "host0:/ffx/proj/map/f_particle/m%03d.bin" */
 extern char g_YiFieldParticlePdtPathFmt[]; /* "host0:/ffx/proj/map/f_particle/m%03d.pdt" */
@@ -124,8 +124,8 @@ extern u8 g_MovAlternateScanTable[64];
 /* c_157938, c_166358 */
 extern char g_MovieAssertBuffOrgNotNull[]; /* "movie_buff_org!=NULL" */
 extern char g_MovieSrcFileName[]; /* "moviefunc.ac" */
-extern s8 D_0030D405;
-extern s8 D_0030D404;
+extern s8 g_MovieCameraMatrixActive;
+extern s8 g_MovieMessageActive;
 extern char g_HddPartitionNameFmt[]; /* "hdd0:%s,%s" */
 extern char g_HddMountInMsg[]; /* "hdd_mount_in" */
 extern char g_HddPfsMountPoint[]; /* "pfs0:" */
@@ -134,7 +134,7 @@ extern char g_HddMountOutOkMsg[]; /* "hdd_mount_out_ok" */
 extern char g_HddUnmountInMsg[]; /* "hdd_unmount_in" */
 extern char g_HddUnmountOutOkMsg[]; /* "hdd_unmount_out_ok" */
 extern char g_HddUnmountOutErrMsg[]; /* "hdd_unmount_out_err" */
-extern s8 D_0030DE68[8];
+extern s8 g_HddPassNameF[8];
 int sceMount(char *dev, char *path, int flag, void *arg, int len); /* mount */
 void hdd_set_pass_names_x(void);
 void hdd_set_pass_names(void);

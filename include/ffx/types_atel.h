@@ -337,7 +337,7 @@ typedef struct SqsStreamStatus {
     int playbackAtWrite;
     int firstWord;
     int iopStatus;
-    int missedHalf; /* Also addressed directly at D_0069C8E8. */
+    int missedHalf; /* Also addressed directly at g_SqsStraightStreamMissedHalf. */
 } SqsStreamStatus;
 
 typedef struct AtelSepHeader {

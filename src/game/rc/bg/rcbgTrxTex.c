@@ -113,7 +113,7 @@ void func_0019A420(W3Img *o) {
 }
 
 W3ImgPair *rcbgTrxTexNew(void) {
-    W3ImgPair *p = _rcAlloc(0xA0, D_0056DB70, 0x18);
+    W3ImgPair *p = _rcAlloc(0xA0, g_RcbgTrxTexSrcFileName, 0x18);
 
     rcbgTrxTexInit(p);
     return p;

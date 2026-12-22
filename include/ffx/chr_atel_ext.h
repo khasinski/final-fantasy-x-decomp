@@ -8,9 +8,9 @@ int Atel_EffectIdlePoll(int id); /* id is unused, like Atel_EffectEndPoll it tak
 
 void AtelMovieReleaseBuffers(int v);
 
-extern u8 D_0030B968[ATEL_SYSTEM_EVENT_COUNT];
-extern u8 D_0030B970[ATEL_SYSTEM_EVENT_COUNT];
-extern u8 D_0030B978[ATEL_SYSTEM_EVENT_COUNT];
+extern u8 g_AtelSystemEventLevelsType1[ATEL_SYSTEM_EVENT_COUNT];
+extern u8 g_AtelSystemEventLevelsType2[ATEL_SYSTEM_EVENT_COUNT];
+extern u8 g_AtelSystemEventLevelsType5[ATEL_SYSTEM_EVENT_COUNT];
 extern AtelSystemEntries g_AtelSystemEntriesDefault;
 extern AtelSystemEntries g_AtelSystemEntriesType2;
 extern AtelSystemEntries g_AtelSystemEntriesType5;

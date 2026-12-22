@@ -477,7 +477,7 @@ int Native_7024_BtlGetBattleId(void);
 int Native_70df_BtlCheckField(Actor *ctx, AtelOpState *unused, ScriptCtx *arg);
 u8 Native_7035_BtlGetEndForced(void);
 int Native_703d_BtlCameraStateClear(void);
-int Native_7081_WaitLimitTypeCue_Poll(void);
+int Native_7081_WaitMainPhase_Poll(void);
 int Native_7120_BtlMsgShow(Actor *ctx, AtelOpState *unused, ScriptCtx *arg);
 int Native_7043_MsgWaitClose(Actor *ctx, int *out, ScriptCtx *arg);
 int Native_7043_MsgWaitClose_Poll(Actor *ctx, int *p);

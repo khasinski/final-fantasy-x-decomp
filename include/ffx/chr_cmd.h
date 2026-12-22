@@ -66,15 +66,15 @@ void Sg_FilterAdd(int a, int b, int c, int d);
 char *Sg_MemGetStr(void *p);
 s32 func_0011C6E0(s32 a, s32 b, s32 c, s32 d);
 void *func_0011D420(s32 a, s32 b, u8 *c, s32 d);
-extern s32 (*D_0078E518)(s32 a, s32 b);
-extern u8 D_00580408;
+extern s32 (*g_CdChannelStateFunc)(s32 a, s32 b);
+extern u8 g_SgFilterCmd;
 extern struct R0Blk *g_SgMemMoveCur;
-extern s32 D_0058091C;
+extern s32 g_SgMemGetTmpRtAddr;
 extern struct R0Blk *g_SgMemMoveHeapStart;
 extern void *D_0030893C;
 extern u8 g_SgMemSrcPath[];
 extern s32 g_SgCaptureGuiHide;
-extern u8 D_00580B98[];
+extern u8 g_SgIdEffectTables[];
 extern s32 g_SgIdDrawMode;
 void TkSetEventJump(s32 a, s32 b);
 void Sg_SetFocus(s32 a, s32 b);
@@ -86,11 +86,11 @@ s32 Cache_Dispose(s32 a, s32 b, s32 c); /* v0: returns -1/0/1 */
 void ChangeThreadPriority(s32 tid, s32 prio);
 extern ChrParam chrblk[];
 ChrParam *Ch_BlkGetHandleFast(s32 id);
-extern s32 D_00580E4C;
+extern s32 g_TkSceneActive;
 extern u8 g_SgFxSlots[];
 extern s32 g_SgFilterActiveMask;
-extern s8 D_0058044D;
-extern s32 D_00580454;
+extern s8 g_SgDrawTarget;
+extern s32 g_SgDrawTargetAddr;
 extern s32 g_SgFocusMask;
 extern u16 g_MathSinLookupTable[];
 void Atel_ClearSprite(s32 v);
@@ -119,10 +119,10 @@ void AtelEventRemove(void);
 void Sg_MemCheck(s32 a, void *b, s32 c);
 extern u8 g_TkMemCheckFileName[];
 void TOSetAlbhedFlg(int v);
-extern s8 D_0057F681;
+extern s8 g_SgExecSpecialEnable;
 void Sg_PlayerSetSpeed(s32 a, float v);
 void AtelSetMoveArrivalRadius(Actor *a, s32 slot, float v);
-extern u16 *D_00308938;
+extern u16 *g_SndStreamDVDPosTable;
 int AtelEventEffectRead(s32 v);
 void Ch_SetShadeIDRelation(Chr *chr, float v, s32 frames);
 s32 AtelGetElemId(s32 a, s32 v);
@@ -155,7 +155,7 @@ extern s32 D_00580E04;
 typedef int Quad __attribute__((mode(TI))); /* DEBT(TYPE): 128-bit value (lq/sq) */
 extern Quad D_00580DF0;
 extern s32 g_SgMenuPendingId;
-extern s32 D_00308914;
+extern s32 g_SgIdColorBySurface;
 extern s32 g_SgFocusTable[];
 extern u8 g_SgEffectMatrix;
 extern s32 g_SgTkAntiX;
@@ -173,10 +173,10 @@ void tex_anim_no_set(int a, int b, int c);
 void tex_anim_timer(int i, int v);
 
 /* Data used by the newly recovered script/debug helpers. */
-extern char D_00308918[];
+extern char g_TkStartMapFilePath[];
 extern char g_ChrPcBattleIdlingLabel[];
-extern char D_00569770[];
-extern char D_00569788[];
+extern char g_ChrDataReadSyncAssertName[];
+extern char g_ChrDataReadSyncErrFmt[];
 extern char g_TkMsgShout1[];
 extern char g_TkMsgShout2[];
 extern char g_TkMsgShout3[];
@@ -193,10 +193,10 @@ extern char g_TkMsgSoundSave2[];
 extern char g_TkMsgMusicInfo[];
 extern char g_TkMsgShout[];
 extern char g_TkMsgBattle[];
-extern char D_00580C98[0x40];
-extern char D_00580CD8[0x40];
-extern char D_00580D58[0x40];
-extern char D_00580D98[0x40];
+extern char g_SgMapName1[0x40];
+extern char g_SgMapName2[0x40];
+extern char g_SgMapDirName1[0x40];
+extern char g_SgMapDirName2[0x40];
 
 extern char g_TkCdReadMsgEventMalloc[];
 extern char g_TkCdReadMsgEventMallocDone[];
@@ -204,10 +204,10 @@ extern char g_TkCdReadMsgEventRead[];
 extern char g_TkCdReadMsgEventReadSync[];
 
 /* Format strings used by the debug memory dump writer. */
-extern char g_SgPathConcatFmt[], g_SgHostPrefix[], D_00569E00[], D_00569E10[];
+extern char g_SgPathConcatFmt[], g_SgHostPrefix[], g_SgPcWriteAssertName[], g_SgPcWriteOpenErrorFmt[];
 
 void Ch_TextureReMapping(Chr *chr);
-extern char g_ChrTextureSrcFileName[], D_005699F0[];
+extern char g_ChrTextureSrcFileName[], g_ChrTextureMemLabel[];
 
 extern s32 g_SgPadPressed;
 extern s32 g_SgMainPrevCount;

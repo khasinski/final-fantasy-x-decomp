@@ -26,12 +26,12 @@ int Menu_Scale32(int a0, int a1) { return a0 + a0 * a1 / 32; }
 
 s32 TkMn2GetListMax(void)
 {
-    return D_00693858;
+    return g_TkMn2ListMax;
 }
 
 s32 func_002249A8(void)
 {
-    return D_0069385C;
+    return g_TkMn2ListCount;
 }
 
 int func_002249B8(SaveEquipment *equipment)
@@ -94,7 +94,7 @@ void TkMn2BuildItemList(int mode, int arg1)
         *p2 = 0;
     }
     p = SYS_TBL;
-    D_00693858 = 0;
+    g_TkMn2ListMax = 0;
     flag = 0;
     end = SYS_TBL;
 
@@ -429,10 +429,10 @@ void TkMn2BuildItemList(int mode, int arg1)
         break;
     }
     }
-    D_00693858 = ((u32)p - (u32)SYS_TBL) >> 2;
-    D_0069385C = ((u32)end - (u32)SYS_TBL) >> 2;
-    if (D_0069385C == 0) {
-        D_0069385C = 1;
+    g_TkMn2ListMax = ((u32)p - (u32)SYS_TBL) >> 2;
+    g_TkMn2ListCount = ((u32)end - (u32)SYS_TBL) >> 2;
+    if (g_TkMn2ListCount == 0) {
+        g_TkMn2ListCount = 1;
     }
 }
 
@@ -521,7 +521,7 @@ s32 TkMn2GetOverDriveType(int idx) { return MsGetSavePlayerPtr(idx)->learnedMode
 
 void func_00225668(int x, int y, int w, u32 c0, u32 c1)
 {
-    u8 *p = (u8 *)D_0069384C;
+    u8 *p = (u8 *)g_TkMn2DrawCursor;
     CmdRec *tag = (CmdRec *)p;
     GsAdPacket *q = (GsAdPacket *)(p + 0x10);
     int x0 = (x << 4) + 0x7000;
@@ -547,13 +547,13 @@ void func_00225668(int x, int y, int w, u32 c0, u32 c1)
         tag->w4 = 0;
         tag->w8 = 0;
         tag->wC = n | wC;
-        D_0069384C = (CmdRec *)q;
+        g_TkMn2DrawCursor = (CmdRec *)q;
     }
 }
 
 int TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1) /* DEBT(TYPE): declared int in funcs.h, no value returned */
 {
-    u8 *p = (u8 *)D_0069384C;
+    u8 *p = (u8 *)g_TkMn2DrawCursor;
     CmdRec *tag = (CmdRec *)p;
     GsAdPacket *q = (GsAdPacket *)(p + 0x10);
     int x0 = (x + 0x700) << 4;
@@ -584,7 +584,7 @@ int TkMn2DrawRect(int x, int y, int w, int h, int c0, int c1) /* DEBT(TYPE): dec
         tag->w4 = 0;
         tag->w8 = 0;
         tag->wC = n | wC;
-        D_0069384C = (CmdRec *)q;
+        g_TkMn2DrawCursor = (CmdRec *)q;
     }
 }
 
@@ -623,7 +623,7 @@ int TkMn2DrawScissorRect(int x, int y, int w, int h) /* DEBT(TYPE): declared int
     } else {
         y1 = 0;
     }
-    p = (u8 *)D_0069384C;
+    p = (u8 *)g_TkMn2DrawCursor;
     tag = (CmdRec *)p;
     q = (GsAdPacket *)(p + 0x10);
     q[0].data = 0x2000000000008001UL;
@@ -642,7 +642,7 @@ int TkMn2DrawScissorRect(int x, int y, int w, int h) /* DEBT(TYPE): declared int
         tag->w4 = 0;
         tag->w8 = 0;
         tag->wC = n | wC;
-        D_0069384C = (CmdRec *)q;
+        g_TkMn2DrawCursor = (CmdRec *)q;
     }
 }
 
@@ -655,23 +655,23 @@ void TkMn2DrawInitPacket(void)
     s32 half = size / 128 << 6; /* second half of the double-buffered command area */
 
     if (g_TkMn2DrawBase == (CmdRec *)base) {
-        D_0069384C = (CmdRec *)(base + half);
+        g_TkMn2DrawCursor = (CmdRec *)(base + half);
     } else {
-        D_0069384C = (CmdRec *)base;
+        g_TkMn2DrawCursor = (CmdRec *)base;
     }
     g_TkMn2FontShade0[0] = 0x80;
     g_TkMn2FontShade1[0] = 0x80;
     g_TkMn2FontShade2[0] = 0x80;
     g_TkMn2FontShade3[0] = 0x80;
-    g_TkMn2DrawBase = D_0069384C;
+    g_TkMn2DrawBase = g_TkMn2DrawCursor;
 }
 
 void func_002259B8(void)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
 
     p->b3 = 0x70;
-    D_0069384C = p + 1;
+    g_TkMn2DrawCursor = p + 1;
     p->w4 = 0;
     p->w8 = 0;
     p->wC = 0;
@@ -690,13 +690,13 @@ void TkVU1SyncPath_thunk(void) { TkVU1SyncPath(); }
 
 void TkMn2DrawKickPacketBody(int a)
 {
-    u32 used = (u32)D_0069384C - (u32)g_TkMn2DrawBase; /* DEBT(TYPE): high-water marks kept as addresses */
+    u32 used = (u32)g_TkMn2DrawCursor - (u32)g_TkMn2DrawBase; /* DEBT(TYPE): high-water marks kept as addresses */
     u32 cur;
 
     if ((u32)g_TkMn2DrawUsedMax < used) {
         g_TkMn2DrawUsedMax = used;
     }
-    cur = (u32)D_0069384C;
+    cur = (u32)g_TkMn2DrawCursor;
     if ((u32)g_TkMn2DrawEndMax < cur) {
         g_TkMn2DrawEndMax = cur;
     }
@@ -705,10 +705,10 @@ void TkMn2DrawKickPacketBody(int a)
     }
     func_002259B8();
     TkVU1SyncPath_thunk();
-    if ((u32)D_0069384C < 0x2000000) {
+    if ((u32)g_TkMn2DrawCursor < 0x2000000) {
         func_002259E8((int)g_TkMn2DrawBase);
     } else {
-        func_002EF240(D_00571378);
+        func_002EF240(g_TkMn2PacketOverMsg);
     }
     TkMn2DrawInitPacket();
 }
@@ -727,12 +727,12 @@ void TkMn2DrawKickSyncPacket2(void) {
 
 void TkMn2DrawCharFace(int a, int b, int c)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_00200040(p + 1, c, a, b, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)func_00200040(p + 1, c, a, b, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -743,13 +743,13 @@ void TkMn2DrawCharFace(int a, int b, int c)
 
 void func_00225BE8(int a, int x, int y, int v)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
     TOMoveEntry(a, x, y, v);
-    D_0069384C = p + 1;
-    D_0069384C = TOAddPktWindowEntryBar(a, p + 1);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAddPktWindowEntryBar(a, p + 1);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -760,13 +760,13 @@ void func_00225BE8(int a, int x, int y, int v)
 
 void func_00225C70(int a, int x, int y, int v)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
     TOMoveWindowEntry(a, x, y, v);
-    D_0069384C = p + 1;
-    D_0069384C = TOAddPktWindowEntryBar(a, p + 1);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAddPktWindowEntryBar(a, p + 1);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -811,12 +811,12 @@ GsAdPacket *func_00225CF8(GsAdPacket *cur, int x, int y, int alpha, int gray)
 
 void func_00225DE0(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)func_00225CF8((GsAdPacket *)(p + 1), a, b, c, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)func_00225CF8((GsAdPacket *)(p + 1), a, b, c, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -841,10 +841,10 @@ void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int coun
     u32 n;
 
     if (visible < count) {
-        tag = D_0069384C;
-        D_0069384C = tag + 1;
-        D_0069384C = TOAdpScrollBar(tag + 1, x, y, w, h, top, visible, count);
-        n = (((u32)((u8 *)D_0069384C - (u8 *)tag) + 15) >> 4) - 1;
+        tag = g_TkMn2DrawCursor;
+        g_TkMn2DrawCursor = tag + 1;
+        g_TkMn2DrawCursor = TOAdpScrollBar(tag + 1, x, y, w, h, top, visible, count);
+        n = (((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)tag) + 15) >> 4) - 1;
         tag->b2 = 0;
         tag->w0 = n;
         tag->wC = n | 0x50000000;
@@ -863,10 +863,10 @@ void func_00225F30(int x, int y, int k)
         TkMn2DrawRect(x + ((s16 *)&g_TkMn2MainPlatePos)[0], y + ((s16 *)&g_TkMn2MainPlatePos)[1], /* DEBT(CAST): S6Pt is not visible here */
                       0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
-    p = D_0069384C;
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOMenuDrawChrStatusPlate(p + 1, k, x, y);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    p = g_TkMn2DrawCursor;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOMenuDrawChrStatusPlate(p + 1, k, x, y);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -884,10 +884,10 @@ int func_00226018(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no v
         TkMn2DrawRect(x + ((s16 *)&g_TkMn2MainPlatePos)[0], y + ((s16 *)&g_TkMn2MainPlatePos)[1], /* DEBT(CAST): S6Pt is not visible here */
                       0x200, g_TkMn2MainPlateHeight, g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
     }
-    p = D_0069384C;
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOMenuDrawChrSmallPlate(p + 1, k, x, y);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    p = g_TkMn2DrawCursor;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOMenuDrawChrSmallPlate(p + 1, k, x, y);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -898,12 +898,12 @@ int func_00226018(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no v
 
 void func_00226100(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOMenuDrawChrHpMpPlate(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOMenuDrawChrHpMpPlate(p + 1, c, a, b, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -914,12 +914,12 @@ void func_00226100(int a, int b, int c, int d)
 
 void func_00226188(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOMenuDrawChrNamePlate(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOMenuDrawChrNamePlate(p + 1, c, a, b, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -930,12 +930,12 @@ void func_00226188(int a, int b, int c, int d)
 
 void func_00226210(int a, int b, int c)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAddPktSheetCellPlate(p + 1, c, a, b);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAddPktSheetCellPlate(p + 1, c, a, b);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -950,10 +950,10 @@ void func_00226290(int a, int b, int c)
     u32 col = g_TkMn2FontShade0[0] | (g_TkMn2FontShade1[0] << 8) | (g_TkMn2FontShade2[0] << 16) | (g_TkMn2FontShade3[0] << 24);
     u32 n;
 
-    p = D_0069384C;
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAddPktSheetCellPlateRGBA(p + 1, c, a, b, col, col);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    p = g_TkMn2DrawCursor;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAddPktSheetCellPlateRGBA(p + 1, c, a, b, col, col);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -964,12 +964,12 @@ void func_00226290(int a, int b, int c)
 
 void TkMn2DrawMesL(int a, int b, u8 *c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAddPktBaseMesFontRGBA(p + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAddPktBaseMesFontRGBA(p + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -980,12 +980,12 @@ void TkMn2DrawMesL(int a, int b, u8 *c, int d)
 
 void TkMn2DrawMesExtL(int a, int b, u8 *c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAddPktBaseMesFontLClutRGBA(p + 1, 0, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAddPktBaseMesFontLClutRGBA(p + 1, 0, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1001,12 +1001,12 @@ void TkMn2SetMacroParam(int a0, int a1, MenuMacroValue a2) {
 
 void TkMn2DrawMesM(int a, int b, u8 *c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAdpStrFontMCode(p + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAdpStrFontMCode(p + 1, c, a, b, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1018,12 +1018,12 @@ void TkMn2DrawMesM(int a, int b, u8 *c, int d)
 void TkMn2DrawMesMR(int x, int y, u8 *text, int d)
 {
     int w = TOTextWidth12(text);
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAdpStrFontMCode(p + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAdpStrFontMCode(p + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1041,10 +1041,10 @@ void MenuDrawChrNameOrCommand(int id, int x, int y, int z)
         TkMn2DrawMesL(x, y, TkMn2GetCommandName(0x30FF), z);
         return;
     }
-    p = D_0069384C;
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAddPktChrNameIcon(p + 1, id, x, y, z);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    p = g_TkMn2DrawCursor;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAddPktChrNameIcon(p + 1, id, x, y, z);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1055,12 +1055,12 @@ void MenuDrawChrNameOrCommand(int id, int x, int y, int z)
 
 void TkMenuDrawMenuCommand(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAddPktCommandIconName(p + 1, a, b, c, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAddPktCommandIconName(p + 1, a, b, c, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1071,12 +1071,12 @@ void TkMenuDrawMenuCommand(int a, int b, int c, int d)
 
 void TkMenuDrawMenuAbility(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpMenuIconAbilityName(p + 1, a, b, c, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpMenuIconAbilityName(p + 1, a, b, c, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1087,12 +1087,12 @@ void TkMenuDrawMenuAbility(int a, int b, int c, int d)
 
 void TkMn2DrawMenuItem(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpMenuIconItemAbmap(p + 1, a, b, c, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpMenuIconItemAbmap(p + 1, a, b, c, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1103,12 +1103,12 @@ void TkMn2DrawMenuItem(int a, int b, int c, int d)
 
 void TkMn2DrawMenuImportant(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpMenuIconImportantName(p + 1, a, b, c, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpMenuIconImportantName(p + 1, a, b, c, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1119,12 +1119,12 @@ void TkMn2DrawMenuImportant(int a, int b, int c, int d)
 
 void TkMn2DrawMenuWeapon(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpMenuIconWeaponName(p + 1, a, b, c, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpMenuIconWeaponName(p + 1, a, b, c, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1135,12 +1135,12 @@ void TkMn2DrawMenuWeapon(int a, int b, int c, int d)
 
 void TkMn2DrawMenuWeapon2(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAdpMenuIconWeaponName2(p + 1, (SaveEquipment *)a, b, c, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAdpMenuIconWeaponName2(p + 1, (SaveEquipment *)a, b, c, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -1156,12 +1156,12 @@ int TkMn2StringWidthHeight(u8 *text) { return TOGetMessageSizePacked(text); }
 void TkMn2DrawMesLR(int x, int y, u8 *text, int d)
 {
     int w = TkMn2StringWidth(text);
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAddPktBaseMesFontRGBA(p + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAddPktBaseMesFontRGBA(p + 1, text, x - w, y, d, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;

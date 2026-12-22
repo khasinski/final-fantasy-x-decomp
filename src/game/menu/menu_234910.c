@@ -25,19 +25,19 @@ void TkMenuOpenNameEntry(int a, int b)
     if (b == 11) {
         name = MsGetSaveChrName(11);
         if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
-            Atel_NameToLang1(TOMenuGetNameMes(D_00325B18[11].id), name);
+            Atel_NameToLang1(TOMenuGetNameMes(g_TkMenuNameEntryCharInfoJp[11].id), name);
         } else {
-            func_002F072C(name, (char *)TOMenuGetNameMes(D_00325B60[11].id));
+            func_002F072C(name, (char *)TOMenuGetNameMes(g_TkMenuNameEntryCharInfoIntl[11].id));
         }
     }
     TkMenuOpenNameEntryWindow(0, b);
-    TkMn2SeqStartScene(D_00572218);
-    TkMn2SeqStartScene(D_00572220);
+    TkMn2SeqStartScene(g_TkMenuNameEntrySeqScene0);
+    TkMn2SeqStartScene(g_TkMenuNameEntrySeqScene22);
 }
 
 void func_00234A00(void) {
-    TkMn2SeqStopScene(&D_00572218);
-    TkMn2SeqStopScene(&D_00572220);
+    TkMn2SeqStopScene(&g_TkMenuNameEntrySeqScene0);
+    TkMn2SeqStopScene(&g_TkMenuNameEntrySeqScene22);
 }
 
 void func_00234A28(void) {

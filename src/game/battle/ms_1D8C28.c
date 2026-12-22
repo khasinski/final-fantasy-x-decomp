@@ -10,7 +10,7 @@
 #undef MsInsertCommandCue
 #undef MsInsertInputCue
 
-extern char D_0056F6B0[];
+extern char g_MsSpecialMemLabel[];
 extern s8 g_BtlSpecialKind;
 int yiDisposeAnimDObj(int a, int b);
 void yiSetRotTransDObj(int id, float *rot, float *tr);
@@ -531,7 +531,7 @@ void MsBattleSpecialInit(int mode)
     case 1:
         func_0019D0B0();
         func_0019D0B8();
-        p = user_malloc(0x870, 5, D_0056F6B0, -1);
+        p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->f838 = 0.002f;
         p->up = 0;
@@ -558,13 +558,13 @@ void MsBattleSpecialInit(int mode)
         }
         break;
     case 2:
-        p = user_malloc(0x870, 5, D_0056F6B0, -1);
+        p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
         p->f844 = 0;
         break;
     case 3:
-        p = user_malloc(0x870, 5, D_0056F6B0, -1);
+        p = user_malloc(0x870, 5, g_MsSpecialMemLabel, -1);
         g_BtlSpecialMem = p;
         p->up = 0;
         p->f844 = 0;
@@ -856,7 +856,7 @@ void MsTransSpPos(int a, float *pos) {
 }
 
 void MsSpCameraProcess(float *at, float *eye, V2Vec4 *up) {
-    if (D_0031941C != 0) {
+    if (g_BtlSpCameraOn != 0) {
         MsTransSpPos(0, at);
         MsTransSpPos(0, eye);
         g_BtlSpecialMem->up = &up->vec;

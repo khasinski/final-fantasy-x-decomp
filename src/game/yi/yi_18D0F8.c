@@ -128,7 +128,7 @@ int Native_800a_FpBindPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x = AtelPopStackFloat(a, ctx);
     int id = AtelPopStackFloat(a, ctx);
 
-    func_002EF240(D_0056D378, id, x, y, z);
+    func_002EF240(g_YiFpBindPosDebugFmt, id, x, y, z);
     AtelBindFpPos(a, id, x, y, z);
     return 1;
 }

@@ -10,22 +10,22 @@
 void MenuConfig_LoadLayout(void)
 {
     if (FFXGetHddEnable() == 1) {
-        TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, D_00572230, D_00572240, D_00572250, 0xCC, 0xCD);
-        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(D_00572260);
+        TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, g_TkMenuConfigSeqRectCnameplt, g_TkMenuConfigSeqColCnameplt0, g_TkMenuConfigSeqColCnameplt1, 0xCC, 0xCD);
+        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(g_TkMenuConfigSeqNumCnameplt);
     } else {
-        TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, D_00572270, D_00572240, D_00572250, 0xCC, 0xCD);
-        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(D_00572288);
+        TkMn2GetCommonPlate(&g_TkMenuConfigRowPlate, g_TkMenuConfigSeqRectCnamepltNonHdd, g_TkMenuConfigSeqColCnameplt0, g_TkMenuConfigSeqColCnameplt1, 0xCC, 0xCD);
+        g_TkMenuConfigRowStepY = V5_TkMn2SeqGetNum_int(g_TkMenuConfigSeqNumCnamepltNonHdd);
     }
-    TkMn2SeqGetRect(D_005722A0, g_TkMenuConfigRowRect);
-    TkMn2SeqGetRect(D_005722B0, D_00693FA0);
-    TkMn2SeqGetRect(D_005722C0, D_00693FC0);
-    TkMn2SeqGetPos(D_005722D0, g_TkMenuConfigRowPos);
-    TkMn2SeqGetPos(D_005722E0, g_TkMenuConfigOptionPos);
-    TkMn2SeqGetPos(D_005722F0, D_00693FA8);
-    D_00693FB4 = TkMn2SeqGetColor(D_00572300);
-    D_00693FB8 = TkMn2SeqGetColor(D_00572310);
-    g_TkMenuConfigPlateColorA = TkMn2SeqGetColor(D_00572320);
-    g_TkMenuConfigPlateColorB = TkMn2SeqGetColor(D_00572330);
+    TkMn2SeqGetRect(g_TkMenuConfigSeqRectCchoplt, g_TkMenuConfigRowRect);
+    TkMn2SeqGetRect(g_TkMenuConfigSeqRectCbline, g_TkMenuConfigCbLineRect);
+    TkMn2SeqGetRect(g_TkMenuConfigSeqRectCscroll, g_TkMenuConfigScrollRect);
+    TkMn2SeqGetPos(g_TkMenuConfigSeqPosCchoplt, g_TkMenuConfigRowPos);
+    TkMn2SeqGetPos(g_TkMenuConfigSeqPosCname, g_TkMenuConfigOptionPos);
+    TkMn2SeqGetPos(g_TkMenuConfigSeqPosCbline, g_TkMenuConfigCbLinePos);
+    g_TkMenuConfigCbLineColor0 = TkMn2SeqGetColor(g_TkMenuConfigSeqColCbline0);
+    g_TkMenuConfigCbLineColor1 = TkMn2SeqGetColor(g_TkMenuConfigSeqColCbline1);
+    g_TkMenuConfigPlateColorA = TkMn2SeqGetColor(g_TkMenuConfigSeqColHelpplt0);
+    g_TkMenuConfigPlateColorB = TkMn2SeqGetColor(g_TkMenuConfigSeqColHelpplt1);
 }
 
 void MenuConfig_GetSoundMode(MenuConfigItem *o) {
@@ -294,7 +294,7 @@ MenuConfigItem *MenuConfig_GetRow(int i) {
     return g_TkMenuConfigRowList[i];
 }
 
-void MenuParty_CursorPrev(void)
+void MenuConfig_CursorPrev(void)
 {
     do {
         g_TkMenuConfigCursor--;
@@ -305,7 +305,7 @@ void MenuParty_CursorPrev(void)
     } while (g_TkMenuConfigRowList[(s8)g_TkMenuConfigCursor]->enabled != 1);
 }
 
-void MenuParty_CursorNext(void)
+void MenuConfig_CursorNext(void)
 {
     s32 next;
 
@@ -320,7 +320,7 @@ void MenuParty_CursorNext(void)
     } while (g_TkMenuConfigRowList[(s8) g_TkMenuConfigCursor]->enabled != 1);
 }
 
-extern s32 D_00325F1C;
+extern s32 g_TkMenuConfigVibrationItemEnabled;
 void TOSwapInternationalEnvInit(int a);
 int TOSwapInternationalEnvExecNonBlock(void);
 void TOSwapInternationalEnvInitMenu(int a);
@@ -337,11 +337,11 @@ void TkMenuCtrlConfig(Task *t)
     rep = TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
     if (func_002D27B8(0, 0) == 0) {
-        D_00325F1C = 0;
-        MenuParty_CursorNext();
-        MenuParty_CursorPrev();
+        g_TkMenuConfigVibrationItemEnabled = 0;
+        MenuConfig_CursorNext();
+        MenuConfig_CursorPrev();
     } else {
-        D_00325F1C = 1;
+        g_TkMenuConfigVibrationItemEnabled = 1;
     }
     {
         s32 *step = &t->control.step;
@@ -358,10 +358,10 @@ void TkMenuCtrlConfig(Task *t)
         case 3:
             if (rep & 0x1000) {
                 SndSepPlaySimple(0x80000001);
-                MenuParty_CursorPrev();
+                MenuConfig_CursorPrev();
             } else if (rep & 0x4000) {
                 SndSepPlaySimple(0x80000001);
-                MenuParty_CursorNext();
+                MenuConfig_CursorNext();
             } else {
                 if (trg & 0x8000) {
                     MenuConfigItem *r;
@@ -540,8 +540,8 @@ void MenuConfig_Open(Task *task) {
 
 
 void func_00235C08(void) {
-    TkMn2SeqStopScene(&D_00572370);
-    TkMn2SeqStopScene(&D_00572378);
+    TkMn2SeqStopScene(&g_TkMenuConfigSeqScene4);
+    TkMn2SeqStopScene(&g_TkMenuConfigSeqScene17);
 }
 
 void func_00235C30(void) {

@@ -7,7 +7,7 @@
 #include "ffx/op_sif_ext.h"
 
 void TkSetPadButtonMap(s32 a, s32 b, s32 c, s32 d) {
-    D_0078B0C0[a][b][c] = d;
+    g_TkPadButtonMap[a][b][c] = d;
 }
 
 int TkFindPadButton(int a, int b, int c) {
@@ -15,7 +15,7 @@ int TkFindPadButton(int a, int b, int c) {
     int i;
 
     for (i = 0; i < 16; i++) {
-        if (D_0078B0C0[a][b][i] == target) {
+        if (g_TkPadButtonMap[a][b][i] == target) {
             return i;
         }
     }
@@ -36,7 +36,7 @@ int TkGetControlerBindAnalogIndex(int a, int b, int c) {
     c -= 4;
     v = TkFindPadButton(a, b, c);
     if (v < 0) {
-        func_002EF240(D_00575FF0, c);
+        func_002EF240(g_TkPadIllegalControllerFmt, c);
         return 0;
     }
     for (i = 0, p = g_TkPadButtonBitTable; ; i++) {
@@ -48,7 +48,7 @@ int TkGetControlerBindAnalogIndex(int a, int b, int c) {
 
 int TkGetControlerBind(s32 a, s32 b, int maskArg) {
     u16 mask = maskArg;
-    u8 *map = D_0078B0C0[a][b];
+    u8 *map = g_TkPadButtonMap[a][b];
     u16 v = 0;
     s32 i;
 

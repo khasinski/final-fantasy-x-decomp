@@ -2286,7 +2286,7 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     if (flags_in & 0x10) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
     }
     if (flags_in & 0x20) {
         draw.secondMatrix = secondMatrix;
@@ -2305,11 +2305,11 @@ void KeMdl_Draw(ScriptWork *base, s32 mdl_idx, ParticleColor16 *col_src, s32 pal
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.textureOffsets.base.texture = 0;
     draw.x40 = 0;
     draw.x0A = 0;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 typedef struct HazeSetup {
@@ -2621,7 +2621,7 @@ void pppKeTh(u8 *base, KeThEv *ev, T6_PrEnt *ctx)
     KeThCfg *sub = &w->sub;
     Vec4 *v_in = SLOT_WORK(Vec4, base, ctx, 2);
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     sceVu0CopyMatrix(mat, base + 0x10);
@@ -2749,7 +2749,7 @@ void pppKeThDraw(char *base, u8 *ev, T6_PrEnt *ctx)
     col[1] = ppvMng->scale[1] * inv;
     col[2] = ppvMng->scale[2] * inv;
     col[3] = ppvMng->scale[3] * inv;
-    KeThCp_Draw(cp, D_006A3AB0, sc, (u8 *)cp + 0x10, &D_006A3BCC, a5, a6, col);
+    KeThCp_Draw(cp, g_pppWorldScreenMatrix, sc, (u8 *)cp + 0x10, &g_pppPacketPtr, a5, a6, col);
 }
 
 void func_00283B00(ScriptWork *base, T6_PrEnt *ctx)
@@ -2815,7 +2815,7 @@ void func_00283BA0(ScriptWork *base, Ke3BA0Key *k, T6_PrEnt *ctx)
             w->src = 0;
         }
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         KeVu0CopyVecXYZ(w, &base->position.vector);
     }
 }
@@ -2995,7 +2995,7 @@ void KeThBPTail_Step(ScriptWork *frame, KeTh4138Ev *ev, T6_PrEnt *ctx)
             *flag &= ~2;
         }
     }
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (ev->tailPosition.classIndex == SCRIPT_CLASS_NONE) {
@@ -3051,7 +3051,7 @@ void KeThAttr_Step(ScriptWork *frame, T6AttributeDelta *delta, T6_PrEnt *ctx)
     T6AttributeOutput *output;
     T6AttributeVectors *vectors;
 
-    if (D_006A3BC4 != 0)
+    if (g_pppUpdatePaused != 0)
         return;
     output = SLOT_WORK(T6AttributeOutput, frame, ctx, 1);
     vectors = &output->vectors;
@@ -3135,7 +3135,7 @@ void KeBornPtPaired_Step(ScriptWork *base, const ParticlePairedPointKey *ev, T6_
     s32 idx;
     s32 count;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     r = KeVu0RndI();
@@ -3255,7 +3255,7 @@ void KeBornPtDir_Spawn(ScriptWork *base, const ParticlePointEvent *event, const 
 
 int KeBornPtDir_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
     const ParticleDirectionKey *ev = &event->direction;
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (ev->burst.gate.randomMask != 0xFF) {
             if (!((KeVu0RndI() >> 8) & ev->burst.gate.randomMask)) {
                 if (ev->position.classIndex != SCRIPT_CLASS_NONE && ev->direction.classIndex != SCRIPT_CLASS_NONE) {
@@ -3305,7 +3305,7 @@ void KeBornPtOri_Spawn(ScriptWork *base, const ParticlePointEvent *event, const 
 
 int KeBornPtOri_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEnt *ctx) {
     const ParticleOrientationKey *ev = &event->orientation;
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (ev->burst.gate.randomMask != 0xFF) {
             if (!((KeVu0RndI() >> 8) & ev->burst.gate.randomMask)) {
                 if (ev->position.classIndex != SCRIPT_CLASS_NONE && ev->orientation.classIndex != SCRIPT_CLASS_NONE) {
@@ -3370,7 +3370,7 @@ void KeBornPtNrm_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEn
     s32 idx;
     s32 cnt;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (ev->burst.gate.randomMask != 0xFF) {
             if (!((KeVu0RndI() >> 8) & ev->burst.gate.randomMask)) {
                 if (ev->position.classIndex == SCRIPT_CLASS_NONE || ev->direction.classIndex == SCRIPT_CLASS_NONE || ev->normal.classIndex == SCRIPT_CLASS_NONE) {
@@ -3382,7 +3382,7 @@ void KeBornPtNrm_Step(ScriptWork *base, const ParticlePointEvent *event, T6_PrEn
                 }
             }
         }
-        if (D_006A3BC4 != 0) {
+        if (g_pppUpdatePaused != 0) {
             return;
         }
         r = KeVu0RndI();
@@ -3470,7 +3470,7 @@ void KeBornPtDirTimed_Step(ScriptWork *base, const ParticlePointEvent *event, T6
     ParticleTimedPoints *w;
     int cnt;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         cnt = ev->burst.gate.interval;
         if (cnt != 0) {
             w = SLOT_WORK(ParticleTimedPoints, base, ctx, 0);

@@ -31,7 +31,7 @@ void op_et_encount_effect_on(int a, int b);
 
 /* ---- #91, #92 c_2D1D68 ---- */
 extern s8 g_TkPadButtonBitTable[];
-extern char D_00575FF0[];
+extern char g_TkPadIllegalControllerFmt[];
 int TkFindPadButton(int a, int b, int c);
 int TkGetControlerBindAnalogIndex(int a, int b, int c);
 
@@ -41,7 +41,7 @@ s32 func_002D64E0(int unused);
 void SndSetFootSep(s32 a, s32 b, s32 c, s32 d);
 
 /* ---- #96 c_2D9398 ---- */
-extern char D_00576468[];
+extern char g_FfxVideoModeFmt[];
 void FFXSetVideoMode(int a);
 
 /* ---- #97 c_2DB640 ---- */
@@ -53,7 +53,7 @@ void sceDmaPause(volatile u32 *p);
 double func_002EA450(s64 u);
 
 /* ---- #99 c_2F8FC8 ---- */
-extern u8 D_00791E40[];
+extern u8 g_Deci2OpenWork[];
 typedef struct G4SifReq { /* DEBT(NAME): 16-byte stack command packet for Deci2Call */
     int w0;
     int w4;

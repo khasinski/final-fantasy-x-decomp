@@ -161,7 +161,7 @@ void SndMusicMuteSet(int a, int b)
 
 void SndMusicVolumeTranslate(u32 id, int b, int c)
 {
-    if (D_0078BB9C != 0) {
+    if (g_SndMusicMute != 0) {
         c = 0;
     }
     if (id < 0x100) {
@@ -171,7 +171,7 @@ void SndMusicVolumeTranslate(u32 id, int b, int c)
 
 void SndMusicVolumeDirect(u32 id, int a)
 {
-    if (D_0078BB9C != 0) {
+    if (g_SndMusicMute != 0) {
         a = 0;
     }
     if (id < 0x100) {

@@ -137,7 +137,7 @@ s8 func_001EA508(void) {
 int func_001EA520(Actor *a) {
     int r = 5;
     AtelGetBattleIdAdrs2(a);
-    if (D_00319430 == 0) {
+    if (g_BtlChrMotionOutStarted == 0) {
         r = 0;
     }
     return r;
@@ -228,7 +228,7 @@ int Native_700b_BtlUseCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     if (id != 0xFF) {
         c = MsGetChr(id);
         v = MsAutoCommandStatusCheck(c, 0, c->params.f28B == 0, 1);
-        func_002EF240(D_0056FC98, id, x, MsGetChrBit(id, y, 0, 1), v);
+        func_002EF240(g_MsDirectCommandFmt, id, x, MsGetChrBit(id, y, 0, 1), v);
         if (v != 0 && g_BtlAutoOff == 0) {
             MsActCommandAdd(id, x, MsGetChrBit(id, y, 0, 1), 0, -1);
             r = 1;
@@ -525,8 +525,8 @@ int func_001EB7E8(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return 0;
 }
 
-extern char D_0056FCB0[];
-extern char D_0056FCC8[];
+extern char g_MsChrStatusResetFmt[];
+extern char g_MsEffectCheckFmt[];
 
 typedef struct {
     void *chr;
@@ -570,9 +570,9 @@ int MsChrRelifeByMask(Actor *a0, int mask, int a2)
                 Ch_SetTransparent(chr, 1.0f, 0);
                 func_00110718(chr, 0);
                 if (a2 != 0) {
-                    func_002EF240(D_0056FCB0, chr);
+                    func_002EF240(g_MsChrStatusResetFmt, chr);
                     op_chr_status_reset_exception_wrap(chr);
-                    func_002EF240(D_0056FCC8, i);
+                    func_002EF240(g_MsEffectCheckFmt, i);
                 }
             }
             MsStatusEffectCheck(i);
@@ -755,13 +755,13 @@ int MsSetCommandScriptTarget(int id, int a, int b)
     if (v < 0) {
         mask = 0;
     }
-    func_002EF240(D_0056FCE0, id, a, v, c->fA80, mask);
+    func_002EF240(g_MsCommandTargetDebugFmt, id, a, v, c->fA80, mask);
     for (i = 0; i < 0x1F; i++) {
         if ((mask >> i) & 1) {
-            func_002EF240(D_0056FD08, i);
+            func_002EF240(g_MsCommandTargetIdFmt, i);
         }
     }
-    func_002EF240(D_0056FD10);
+    func_002EF240(g_MsCommandScriptTargetNewlineStr);
     return mask;
 }
 
@@ -813,7 +813,7 @@ int Native_70f5_CheckUseCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int h = Battle_FirstSelectedActor(*AtelGetBattleIdAdrs2(a), y, 0, 1);
     int v = MsCheckUseCommand(h, MsGetComData(x, 0), 0);
-    func_002EF240(D_0056FD18, h, x, v);
+    func_002EF240(g_MsUseCommandDebugFmt, h, x, v);
     return v;
 }
 
@@ -832,7 +832,7 @@ int MsRandCheck(int a, int b)
     }
     if (a == 0 || g_BtlRandFixed == 0) {
         n = (u8)brnd(0x12);
-        func_002EF240(D_0056FD30, a, n, b);
+        func_002EF240(g_MsRandCheckDebugFmt, a, n, b);
         return n < b;
     }
     return a == g_BtlRandFixed;
@@ -1380,7 +1380,7 @@ int Native_706c_ActorPlaySound(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         if (c->soundReady != 0 && slot >= 0 && slot < 0x20) {
             h = c->sepIds[slot];
             if (D_003172F0.f3B != 0) {
-                func_002EF240(D_0056FD48, h, target, owner);
+                func_002EF240(g_MsSePlayDebugFmt, h, target, owner);
             }
             if (h != 0 && D_003172F0.f2010 != h) {
                 MsSEP3Dregist(3, target, h, 0, 0);
@@ -1617,7 +1617,7 @@ int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         MsDebugFullGill();
         return v;
     case 11: {
-        SaveEquipment *p = MsGetSaveWeapon(D_0031EAC9, 0);
+        SaveEquipment *p = MsGetSaveWeapon(g_SavePartySlot0Weapon, 0);
 
         while (MsAddEquipment(p) != 0) {
         }
@@ -1633,10 +1633,10 @@ int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         g_BtlDebugDamage1 = f;
         break;
     case 15:
-        D_0031732F = f;
+        g_BtlDebugDamage10000 = f;
         break;
     case 16:
-        D_00317330 = f;
+        g_BtlDebugDamage100000 = f;
         break;
     case 17:
         g_BtlDebugRareSteal = f;
@@ -1660,7 +1660,7 @@ int Native_707d_BtlSetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         g_BtlMenuSkipAll = f;
         break;
     case 24:
-        D_00317335 = f;
+        g_BtlDebugLookAll = f;
         break;
     case 25:
         g_BtlFirstAttackSet = v;
@@ -1717,10 +1717,10 @@ int Native_707e_BtlGetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         r = g_BtlDebugDamage1;
         break;
     case 15:
-        r = D_0031732F;
+        r = g_BtlDebugDamage10000;
         break;
     case 16:
-        r = D_00317330;
+        r = g_BtlDebugDamage100000;
         break;
     case 17:
         r = g_BtlDebugRareSteal;
@@ -1738,7 +1738,7 @@ int Native_707e_BtlGetFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         r = g_BtlMenuSkipAll;
         break;
     case 24:
-        r = D_00317335;
+        r = g_BtlDebugLookAll;
         break;
     case 25:
         r = g_BtlFirstAttackSet;

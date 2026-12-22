@@ -28,9 +28,9 @@ void TOInitMovieMessage(int x, int y)
         g_TOMovieMessageEnable = 1;
         if (Sg_GetDispMode()) {
             g_TOMovieMsgWorkBase = func_00160C20();
-            D_0068F428 = func_00160C30();
+            g_TOMovieMsgWorkSize = func_00160C30();
             g_TOMovieMsgImageBuf = (void *)g_TOMovieMsgWorkBase;
-            D_0068F430 = 0x20000;
+            g_TOMovieMsgImageBufSize = 0x20000;
             g_TOMovieMsgPktBufSize = 0x40000;
             g_TOMovieMsgPktBuf = g_TOMovieMsgWorkBase + 0x20000;
             if (Sg_GetDispMode() != 6) {

@@ -192,7 +192,7 @@ int hdd_StreamRead(int n, u8 *buf, int *out, S58FE54 *s)
     return 1;
 }
 
-extern u8 D_0030DCE8[];
+extern u8 g_MovieCdRetryMode[];
 
 int hdd_MovieDiscWait(int a0, S58FE54 *s)
 {
@@ -232,7 +232,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
                     sa_read_flag_init();
                     g_MovieCdReadPending = 1;
                     CdDiscWait(s);
-                    CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, D_0030DCE8, s);
+                    CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, g_MovieCdRetryMode, s);
                 }
                 movie_wait();
                 if (a0 != 0) {
@@ -245,7 +245,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
                 }
                 cnt++;
             }
-            CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, D_0030DCE8, s);
+            CdReadSectors(g_MovieCdReqLsn, g_MovieCdReqSectors, g_MovieCdReqBuf, g_MovieCdRetryMode, s);
         }
     }
 }

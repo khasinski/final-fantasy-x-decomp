@@ -39,7 +39,7 @@ void TODapsInteger(int a)
 {
     char buf[0x20];
 
-    func_002F0008(buf, D_00570A70, a);
+    func_002F0008(buf, g_TODapsIntegerFmt, a);
     TODapsString(buf);
 }
 

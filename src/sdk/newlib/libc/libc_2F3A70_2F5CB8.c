@@ -196,18 +196,18 @@ err:
 char *_setlocale_r(W11Reent *p, int category, const char *locale)
 {
     if (locale) {
-        if (func_002F05E8(locale, D_005789C8) && func_002F05E8(locale, D_005789B8)) {
+        if (func_002F05E8(locale, g_LibcLocaleNameC) && func_002F05E8(locale, g_LibcLocaleNameEmpty)) {
             return 0;
         }
         p->_current_category = category;
         p->_current_locale = locale;
     }
-    return D_005789C8;
+    return g_LibcLocaleNameC;
 }
 
 u32 *_localeconv_r(W11Reent *r)
 {
-    return D_00578988;
+    return g_LibcLconv;
 }
 
 char *setlocale(int category, const char *locale)
@@ -505,7 +505,7 @@ W11Bigint *_pow5mult(W11Reent *ptr, W11Bigint *b, int k)
     int i;
 
     if ((i = k & 3) != 0) {
-        b = func_002F64D0(ptr, b, D_005789D0[i - 1], 0);
+        b = func_002F64D0(ptr, b, g_LibcPow5Small[i - 1], 0);
     }
     if (!(k >>= 2)) {
         return b;
@@ -772,7 +772,7 @@ double _mprec_log10(int dig)
     double v = 1.0;
 
     if (dig < 24) {
-        return D_005789E0[dig];
+        return g_LibcPow10Tens[dig];
     }
     while (dig > 0) {
         v = func_002EBC70(v, 10.0);
@@ -816,7 +816,7 @@ unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int ba
 
     do {
         c = *s++;
-    } while (D_005780C9[c] & 8);
+    } while (g_LibcCtypeByChar[c] & 8);
     if (c == '-') {
         neg = 1;
         c = *s++;
@@ -834,10 +834,10 @@ unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int ba
     cutoff = (unsigned long)0xffffffffffffffffUL / (unsigned long)base;
     cutlim = (unsigned long)0xffffffffffffffffUL % (unsigned long)base;
     for (acc = 0, any = 0;; c = *s++) {
-        if (D_005780C9[c] & 4) {
+        if (g_LibcCtypeByChar[c] & 4) {
             c -= '0';
-        } else if (D_005780C9[c] & 3) {
-            c -= (D_005780C9[c] & 1) ? 'A' - 10 : 'a' - 10;
+        } else if (g_LibcCtypeByChar[c] & 3) {
+            c -= (g_LibcCtypeByChar[c] & 1) ? 'A' - 10 : 'a' - 10;
         } else {
             break;
         }

@@ -9,7 +9,7 @@ typedef struct OpRuntimeState {
     u8 pauseMasks[2];           /* updates pause when the masks overlap */
     u8 pad02[0xA];
     s8 b0C;
-    s8 userNameMatch;           /* seven-byte prefix checked against D_003730F8 */
+    s8 userNameMatch;           /* seven-byte prefix checked against g_OpUserNameYonishi */
     u8 pad0E[2];
     s8 mirror;
     s8 b11;                     /* reset by overlay initialization */

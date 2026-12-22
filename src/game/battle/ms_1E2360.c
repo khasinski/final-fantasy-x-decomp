@@ -42,7 +42,7 @@ void MsLimitTypeProcess(void) {
         for (i = 0; i < 7; i++) {
             id = g_BtlParty[i];
             if (id != 0xFF) {
-                p = &D_0031EA9C[id];
+                p = &g_SavePartySlots[id];
                 MsGetChr(id);
                 m = p->learnedModeMask;
                 h = p->modeUsesRemaining;
@@ -80,10 +80,10 @@ int MsLimitTidusLearn(int id) {
 
     if (id == 0 && D_003172F0.f2115 != 2) {
         MsGetChr(0);
-        D_003194D0.party.tidusOverdriveUses++;
+        g_SaveData.party.tidusOverdriveUses++;
         for (i = 0; i < 4; i++) {
             u16 cmd = g_TidusLimits[i];
-            if (MsGetSaveCommand(id, cmd) == 0 && D_003194D0.party.tidusOverdriveUses >= g_TidusLimitNeeds[i]) {
+            if (MsGetSaveCommand(id, cmd) == 0 && g_SaveData.party.tidusOverdriveUses >= g_TidusLimitNeeds[i]) {
                 r = 1;
                 D_003172F0.limitCommand = cmd;
                 D_003172F0.pendingOverdriveUnlocks = 1;
@@ -106,7 +106,7 @@ int MsLimitTypeExpGet(int i, int k, int force) {
         if ((c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) || force) {
             bits = c->params.creditedModeMask;
             if (!((bits >> k) & 1)) {
-                p = &D_0031EA9C[i];
+                p = &g_SavePartySlots[i];
                 if (p->modeUsesRemaining[k] != 0xFFFF) {
                     c->params.creditedModeMask = bits | (1 << k);
                     m = p->learnedModeMask;

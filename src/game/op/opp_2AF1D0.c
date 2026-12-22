@@ -35,7 +35,7 @@ void opp_dbg(ScriptThread *o, OpusPool *b)
     }
 }
 
-extern char D_00575AA8[];
+extern char g_OppDbgDrawSplErrStr[];
 void op_num(const char *fmt, ...);
 struct ScriptSub;
 void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b)
@@ -54,7 +54,7 @@ void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b)
     spl = tgt->work.spline;
     if (spl == 0) {
         if (D_2008250.b2 != 0) {
-            op_num(D_00575AA8);
+            op_num(g_OppDbgDrawSplErrStr);
         }
         return;
     }
@@ -294,7 +294,7 @@ void opp_dbg_draw_line(ScriptThread *o, OpusPool *b)
     b->packetCursor = s0;
 }
 
-extern u32 D_00551BD0;
+extern u32 g_OpFrameCounter;
 void func_002B64B0(void *, void *, void *, float);
 s32 op_point_get_line_circle(void *, void *, float, float, float, float, float, float, float);
 
@@ -360,9 +360,9 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
         float four;
         float tf;
         pool->packetCursor = s0;
-        dv = D_00551BD0;
+        dv = g_OpFrameCounter;
         tf = (float)dv;
-        dv = D_00551BD0;
+        dv = g_OpFrameCounter;
         four = 4.0f;
         dv &= 0x1F;
         ang = tf * four;

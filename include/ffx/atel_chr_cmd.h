@@ -33,7 +33,7 @@ extern char g_SgViewerUserName[];
 
 void func_2031678(int a);
 extern s32 D_003038E8;
-extern char D_00569B78[], D_00569B90[];
+extern char g_SgMemCheckMcbAssertName[], g_SgMemMcbBrokenFmt[];
 void yiAssert(int a, char *b, char *c, ...); /* DEBT(TYPE): some callers pass a 4th argument, some do not */
 void AtelSetEffectState(int v);
 typedef struct R0Pkt { u32 w0; u32 w4; u64 q8; } R0Pkt; /* DEBT(NAME): 16-byte packet header written by func_0010B978 */
@@ -81,8 +81,8 @@ typedef struct R0Heap {
 extern R0Heap g_SgMemHeaps[3];
 int Sg_MemCheckMCB(R0Blk *b);
 void _Sg_MemCheckMCBerr(R0Blk *b);
-extern R0Blk *D_005808D8;
-extern u8 D_00569C70[];
+extern R0Blk *g_SgMemHeap0Last;
+extern u8 g_SgMemCacheDumpTitle[];
 extern u8 *g_SgDbBufferStart;
 extern char g_SgDbSrcFileName[];
 typedef struct R0Blk32 { V128 a, b; } R0Blk32;
@@ -91,7 +91,7 @@ typedef struct R0Sort { u8 pad00[4]; s32 w04; u8 pad08[4]; u8 b0C; } R0Sort; /* 
 
 void func_002E9C18(void);
 void Sg_MemSetup(void);
-void SgStrdupD(int argc, char **argv);
+void Sg_InitViewerArgs(int argc, char **argv);
 s32 Sg_MainInit(void);
 void Sg_MainLoop(void);
 /* the original caller passes a second argument that func_0011CB08 ignores */

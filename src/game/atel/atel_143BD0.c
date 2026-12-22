@@ -574,7 +574,7 @@ void Atel_ResetMsgWindowBank(s32 mode) {
         win->height = 0x1A0;
         win->col.w = 0x50000080;
         win->extraTypeFlags = 0;
-        win->message = D_0030B8C0;
+        win->message = g_AtelEmptyMessage;
         win->status = 0;
         win->options = 0;
         win->alignment = 0;

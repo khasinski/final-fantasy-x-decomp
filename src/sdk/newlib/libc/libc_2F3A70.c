@@ -2,12 +2,12 @@
 #include "common.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
-#define D_005789E0 D_005789E0_v7
+#define g_LibcPow10Tens g_LibcPow10Tens_v7
 #include "ffx/platform_libc_ext.h"
-#undef D_005789E0
-extern const double D_005789E0[];
+#undef g_LibcPow10Tens
+extern const double g_LibcPow10Tens[];
 
-extern const short D_005784C0[17]; /* basefix */
+extern const short g_LibcScanfBaseFix[17]; /* basefix */
 char *func_002F4578(char *tab, char *fmt);
 long func_002F2078(const char *s, char **end, int base);
 unsigned long func_002F76E0(const char *s, char **end, int base);
@@ -65,12 +65,12 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
         if (wc == 0) {
             return nassigned;
         }
-        if (m == 1 && (D_005780C9[wc] & 8)) {
+        if (m == 1 && (g_LibcCtypeByChar[wc] & 8)) {
             for (;;) {
                 if (fp->_r <= 0 && func_002EFDC8(fp)) {
                     return nassigned;
                 }
-                if (!(D_005780C9[*fp->_p] & 8)) {
+                if (!(g_LibcCtypeByChar[*fp->_p] & 8)) {
                     break;
                 }
                 nread++;
@@ -219,7 +219,7 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
             return -1;
 
         default:
-            if (D_005780C9[c] & 1) {
+            if (g_LibcCtypeByChar[c] & 1) {
                 flags |= VF_LONG;
             }
             c = VF_CT_INT;
@@ -233,7 +233,7 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
         }
 
         if ((flags & VF_NOSKIP) == 0) {
-            while (D_005780C9[*fp->_p] & 8) {
+            while (g_LibcCtypeByChar[*fp->_p] & 8) {
                 nread++;
                 if (--fp->_r > 0) {
                     fp->_p++;
@@ -333,7 +333,7 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
             }
             if (flags & VF_SUPPRESS) {
                 n = 0;
-                while (!(D_005780C9[*fp->_p] & 8)) {
+                while (!(g_LibcCtypeByChar[*fp->_p] & 8)) {
                     n++;
                     fp->_r--;
                     fp->_p++;
@@ -347,7 +347,7 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
                 nread += n;
             } else {
                 p0 = p = VF_VA_ARG(ap, char *);
-                while (!(D_005780C9[*fp->_p] & 8)) {
+                while (!(g_LibcCtypeByChar[*fp->_p] & 8)) {
                     fp->_r--;
                     *p++ = *fp->_p++;
                     if (--width == 0) {
@@ -391,13 +391,13 @@ int func_002F3A70(W11File *fp, const char *fmt0, void *ap)
                 case '5':
                 case '6':
                 case '7':
-                    base = D_005784C0[base];
+                    base = g_LibcScanfBaseFix[base];
                     flags &= ~(VF_PFXOK | VF_SIGNOK | VF_NDIGITS);
                     goto ok; /* DEBT(GOTO): preserve ee-gcc CFG */
 
                 case '8':
                 case '9':
-                    base = D_005784C0[base];
+                    base = g_LibcScanfBaseFix[base];
                     if (base <= 8) {
                         break;
                     }
@@ -770,7 +770,7 @@ int quorem(W11Bigint *b, W11Bigint *S)
     return q;
 }
 
-extern const double D_00578AA8[]; /* bigtens */
+extern const double g_LibcPow10BigTens[]; /* bigtens */
 W11Bigint *_Balloc(W11Reent *ptr, int k);
 W11Bigint *_i2b(W11Reent *r, int i);
 W11Bigint *_pow5mult(W11Reent *ptr, W11Bigint *b, int k);
@@ -851,7 +851,7 @@ char *_dtoa_r(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt, int *
     }
     k_check = 1;
     if (k >= 0 && k <= 22) {
-        if (dtoa_dval(d) < D_005789E0[k]) {
+        if (dtoa_dval(d) < g_LibcPow10Tens[k]) {
             k--;
         }
         k_check = 0;
@@ -923,26 +923,26 @@ char *_dtoa_r(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt, int *
         ilim0 = ilim;
         ieps = 2;
         if (k > 0) {
-            ds = D_005789E0[k & 0xf];
+            ds = g_LibcPow10Tens[k & 0xf];
             j = k >> 4;
             if (j & 0x10) {
                 j &= 0x10 - 1;
-                dtoa_dval(d) /= D_00578AA8[4];
+                dtoa_dval(d) /= g_LibcPow10BigTens[4];
                 ieps++;
             }
             for (; j; j >>= 1, i++) {
                 if (j & 1) {
                     ieps++;
-                    ds *= D_00578AA8[i];
+                    ds *= g_LibcPow10BigTens[i];
                 }
             }
             dtoa_dval(d) /= ds;
         } else if ((j1 = -k)) {
-            dtoa_dval(d) *= D_005789E0[j1 & 0xf];
+            dtoa_dval(d) *= g_LibcPow10Tens[j1 & 0xf];
             for (j = j1 >> 4; j; j >>= 1, i++) {
                 if (j & 1) {
                     ieps++;
-                    dtoa_dval(d) *= D_00578AA8[i];
+                    dtoa_dval(d) *= g_LibcPow10BigTens[i];
                 }
             }
         }
@@ -969,7 +969,7 @@ char *_dtoa_r(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt, int *
             goto fast_failed; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         if (leftright) {
-            dtoa_dval(eps) = 0.5 / D_005789E0[ilim - 1] - dtoa_dval(eps);
+            dtoa_dval(eps) = 0.5 / g_LibcPow10Tens[ilim - 1] - dtoa_dval(eps);
             for (i = 0;;) {
                 L = dtoa_dval(d);
                 dtoa_dval(d) -= L;
@@ -987,7 +987,7 @@ char *_dtoa_r(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt, int *
                 dtoa_dval(d) *= 10.;
             }
         } else {
-            dtoa_dval(eps) *= D_005789E0[ilim - 1];
+            dtoa_dval(eps) *= g_LibcPow10Tens[ilim - 1];
             for (i = 1;; i++, dtoa_dval(d) *= 10.) {
                 L = dtoa_dval(d);
                 dtoa_dval(d) -= L;
@@ -1013,7 +1013,7 @@ char *_dtoa_r(W11Reent *ptr, double _d, int mode, int ndigits, int *decpt, int *
     }
 
     if (be >= 0 && k <= 14) {
-        ds = D_005789E0[k];
+        ds = g_LibcPow10Tens[k];
         if (ndigits < 0 && ilim <= 0) {
             S = mhi = 0;
             if (ilim < 0 || dtoa_dval(d) <= 5 * ds) {

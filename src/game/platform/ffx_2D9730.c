@@ -10,7 +10,7 @@ int TkIsDebug(void)
 {
     int ret = 0;
 
-    if (D_00576479 != 0) {
+    if (g_FFXPcFlag != 0) {
         ret = ffx_debugmode != 0;
     }
     return ret;
@@ -18,7 +18,7 @@ int TkIsDebug(void)
 
 s8 FFXIsPC(void)
 {
-    return D_00576479;
+    return g_FFXPcFlag;
 }
 
 s8 FFXIsDebug(void)
@@ -28,7 +28,7 @@ s8 FFXIsDebug(void)
 
 void FFXSetDebug(int on)
 {
-    if (D_00576479 != 0) {
+    if (g_FFXPcFlag != 0) {
         if (on) {
             on = 1;
         }
@@ -38,12 +38,12 @@ void FFXSetDebug(int on)
 
 void TkSetLang(int v)
 {
-    D_00567EB0 = v;
+    g_TkLang = v;
 }
 
 s8 TkGetLang(void)
 {
-    return D_00567EB0;
+    return g_TkLang;
 }
 
 void FFXSetLang(int v)
@@ -71,7 +71,7 @@ void FFXSetVideoMode(int a)
         SndSetCycleMode(1);
         break;
     }
-    func_002EF240(D_00576468, (s8)D_00567EB1);
+    func_002EF240(g_FfxVideoModeFmt, (s8)D_00567EB1);
 }
 
 int FFXGetVideoMode(void)
@@ -81,12 +81,12 @@ int FFXGetVideoMode(void)
 
 u8 FFXGetAsiaMode(void)
 {
-    return D_00567EB3;
+    return g_FFXAsiaMode;
 }
 
 void FFXSetAsiaMode(int v)
 {
-    D_00567EB3 = v;
+    g_FFXAsiaMode = v;
 }
 
 int func_002D98A0(void)

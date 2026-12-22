@@ -20,22 +20,22 @@ void TOBtlInitActiveChrCursor(void)
     g_TOBtlActiveChrCursorVtxRight[1] = -2.3f;
     g_TOBtlActiveChrCursorVtxRight[2] = 0;
     g_TOBtlActiveChrCursorVtxRight[3] = 1.0f;
-    D_00692980[0] = 0;
-    D_00692980[1] = 0;
-    D_00692980[2] = 0.1f;
-    D_00692980[3] = 1.0f;
-    D_00692990[0] = -1.1f;
-    D_00692990[1] = -2.2f;
-    D_00692990[2] = 0.1f;
-    D_00692990[3] = 1.0f;
-    D_006929A0[0] = 1.1f;
-    D_006929A0[1] = -2.2f;
-    D_006929A0[2] = 0.1f;
-    D_006929A0[3] = 1.0f;
-    TOSeqGetColor(2, D_00571178, &g_TOBtlActiveChrCursorColorA);
-    TOSeqGetColor(2, D_00571180, &g_TOBtlActiveChrCursorColorB);
-    TOSeqGetColor(2, D_00571188, &D_00692BF8);
-    TOSeqGetColor(2, D_00571190, &D_00692BFC);
+    g_TOBtlActiveChrCursorVtx2Top[0] = 0;
+    g_TOBtlActiveChrCursorVtx2Top[1] = 0;
+    g_TOBtlActiveChrCursorVtx2Top[2] = 0.1f;
+    g_TOBtlActiveChrCursorVtx2Top[3] = 1.0f;
+    g_TOBtlActiveChrCursorVtx2Left[0] = -1.1f;
+    g_TOBtlActiveChrCursorVtx2Left[1] = -2.2f;
+    g_TOBtlActiveChrCursorVtx2Left[2] = 0.1f;
+    g_TOBtlActiveChrCursorVtx2Left[3] = 1.0f;
+    g_TOBtlActiveChrCursorVtx2Right[0] = 1.1f;
+    g_TOBtlActiveChrCursorVtx2Right[1] = -2.2f;
+    g_TOBtlActiveChrCursorVtx2Right[2] = 0.1f;
+    g_TOBtlActiveChrCursorVtx2Right[3] = 1.0f;
+    TOSeqGetColor(2, g_TOBtlActiveChrCursorSeqDum75, &g_TOBtlActiveChrCursorColorA);
+    TOSeqGetColor(2, g_TOBtlActiveChrCursorSeqDum76, &g_TOBtlActiveChrCursorColorB);
+    TOSeqGetColor(2, g_TOBtlActiveChrCursorSeqDum77, &g_TOBtlActiveChrCursorColorC);
+    TOSeqGetColor(2, g_TOBtlActiveChrCursorSeqDum78, &g_TOBtlActiveChrCursorColorD);
 }
 
 void TOBtlCtrlActiveChrCursor(void)
@@ -55,13 +55,13 @@ void TOBtlDrawActiveChrCursor(int character)
     MsCopyScreenMatrix(g_TOBtlScreenMtx);
     MsCopyCameraMatrix(g_TOBtlCameraMtx);
     sceVu0UnitMatrix(g_TOBtlActiveChrCursorUnitMtx);
-    sceVu0RotMatrix(D_00692A10, g_TOBtlActiveChrCursorUnitMtx, &g_TOBtlActiveChrCursorAng);
-    sceVu0TransMatrix(D_00692A10, D_00692A10, g_TOBtlActiveChrHeadPos);
-    sceVu0MulMatrix(D_00692A50, g_TOBtlCameraMtx, D_00692A10);
-    sceVu0MulMatrix(D_00692AD0, g_TOBtlScreenMtx, D_00692A50);
-    if (MsRotTransPers(g_TOBtlActiveChrCursorScrTop, D_00692AD0, g_TOBtlActiveChrCursorVtxTop, 1) <= 0.0f) return;
-    if (MsRotTransPers(g_TOBtlActiveChrCursorScrLeft, D_00692AD0, g_TOBtlActiveChrCursorVtxLeft, 1) <= 0.0f) return;
-    if (MsRotTransPers(g_TOBtlActiveChrCursorScrRight, D_00692AD0, g_TOBtlActiveChrCursorVtxRight, 1) <= 0.0f) return;
+    sceVu0RotMatrix(g_TOBtlActiveChrCursorWorldMtx, g_TOBtlActiveChrCursorUnitMtx, &g_TOBtlActiveChrCursorAng);
+    sceVu0TransMatrix(g_TOBtlActiveChrCursorWorldMtx, g_TOBtlActiveChrCursorWorldMtx, g_TOBtlActiveChrHeadPos);
+    sceVu0MulMatrix(g_TOBtlActiveChrCursorViewMtx, g_TOBtlCameraMtx, g_TOBtlActiveChrCursorWorldMtx);
+    sceVu0MulMatrix(g_TOBtlActiveChrCursorScreenMtx, g_TOBtlScreenMtx, g_TOBtlActiveChrCursorViewMtx);
+    if (MsRotTransPers(g_TOBtlActiveChrCursorScrTop, g_TOBtlActiveChrCursorScreenMtx, g_TOBtlActiveChrCursorVtxTop, 1) <= 0.0f) return;
+    if (MsRotTransPers(g_TOBtlActiveChrCursorScrLeft, g_TOBtlActiveChrCursorScreenMtx, g_TOBtlActiveChrCursorVtxLeft, 1) <= 0.0f) return;
+    if (MsRotTransPers(g_TOBtlActiveChrCursorScrRight, g_TOBtlActiveChrCursorScreenMtx, g_TOBtlActiveChrCursorVtxRight, 1) <= 0.0f) return;
     if (MsGetActiveCursorFlag(g_TOBtlActiveChrIdx) == 1) return;
 
     x[0] = (g_TOBtlActiveChrCursorScrTop[0] >> 4) - 0x700;

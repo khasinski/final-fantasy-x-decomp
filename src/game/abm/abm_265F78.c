@@ -10,14 +10,14 @@
 
 int func_00265F78(int i)
 {
-    IntTab4 tab = D_00573AA8;
+    IntTab4 tab = g_NkzTidusLimitCursorSpeedTable;
 
     return tab.v[i];
 }
 
 int func_00265FB8(int i)
 {
-    IntTab4 tab = D_00573AB8;
+    IntTab4 tab = g_NkzTidusLimitTargetWidthTable;
 
     return tab.v[i];
 }
@@ -104,17 +104,17 @@ void NkzSetLuluLimitTbl(int kind)
     case 2:
     case 3:
         if (lv < 35) {
-            TOBtlSetLuluLimitTbl(D_00573B20);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
         } else if (lv < 60) {
-            TOBtlSetLuluLimitTbl(D_00573B38);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
         } else if (lv < 100) {
-            TOBtlSetLuluLimitTbl(D_00573B50);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
         } else if (lv < 200) {
-            TOBtlSetLuluLimitTbl(D_00573B68);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         } else if (lv < 255) {
-            TOBtlSetLuluLimitTbl(D_00573B80);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111222);
         } else {
-            TOBtlSetLuluLimitTbl(D_00573B98);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111111);
         }
         break;
     case 4:
@@ -122,17 +122,17 @@ void NkzSetLuluLimitTbl(int kind)
     case 6:
     case 7:
         if (lv < 25) {
-            TOBtlSetLuluLimitTbl(D_00573BB0);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1123444444445555);
         } else if (lv < 45) {
-            TOBtlSetLuluLimitTbl(D_00573B20);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
         } else if (lv < 90) {
-            TOBtlSetLuluLimitTbl(D_00573B38);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
         } else if (lv < 200) {
-            TOBtlSetLuluLimitTbl(D_00573B50);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
         } else if (lv < 255) {
-            TOBtlSetLuluLimitTbl(D_00573B68);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         } else {
-            TOBtlSetLuluLimitTbl(D_00573B98);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111111);
         }
         break;
     case 8:
@@ -143,59 +143,59 @@ void NkzSetLuluLimitTbl(int kind)
     case 13:
     case 14:
         if (lv < 40) {
-            TOBtlSetLuluLimitTbl(D_00573BB0);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1123444444445555);
         } else if (lv < 75) {
-            TOBtlSetLuluLimitTbl(D_00573B20);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
         } else if (lv < 100) {
-            TOBtlSetLuluLimitTbl(D_00573B38);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
         } else if (lv < 200) {
-            TOBtlSetLuluLimitTbl(D_00573B50);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
         } else if (lv < 255) {
-            TOBtlSetLuluLimitTbl(D_00573B68);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         } else {
-            TOBtlSetLuluLimitTbl(D_00573B68);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         }
         break;
     case 15:
     case 16:
         if (lv < 30) {
-            TOBtlSetLuluLimitTbl(D_00573BC8);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1123334444445555);
         } else if (lv < 50) {
-            TOBtlSetLuluLimitTbl(D_00573B20);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344444444);
         } else if (lv < 100) {
-            TOBtlSetLuluLimitTbl(D_00573B38);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111222222233333);
         } else if (lv < 200) {
-            TOBtlSetLuluLimitTbl(D_00573B50);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111122222222222);
         } else if (lv < 255) {
-            TOBtlSetLuluLimitTbl(D_00573B68);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111122222222);
         } else {
-            TOBtlSetLuluLimitTbl(D_00573B98);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1111111111111111);
         }
         break;
     case 17:
         if (lv < 50) {
-            TOBtlSetLuluLimitTbl(D_00573BE0);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1346666666666666);
         } else if (lv < 75) {
-            TOBtlSetLuluLimitTbl(D_00573BF8);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1245555555555555);
         } else if (lv < 100) {
-            TOBtlSetLuluLimitTbl(D_00573C10);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1244445555555555);
         } else if (lv < 255) {
-            TOBtlSetLuluLimitTbl(D_00573C28);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1233334444555555);
         } else {
-            TOBtlSetLuluLimitTbl(D_00573C40);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1122333344445555);
         }
         break;
     case 18:
         if (lv < 40) {
-            TOBtlSetLuluLimitTbl(D_00573C58);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1357777777777777);
         } else if (lv < 75) {
-            TOBtlSetLuluLimitTbl(D_00573C70);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1356666666666666);
         } else if (lv < 150) {
-            TOBtlSetLuluLimitTbl(D_00573BE0);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1346666666666666);
         } else if (lv < 255) {
-            TOBtlSetLuluLimitTbl(D_00573C88);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1345566666666666);
         } else {
-            TOBtlSetLuluLimitTbl(D_00573CA0);
+            TOBtlSetLuluLimitTbl(g_NkzLuluLimitSteps1344555666666666);
         }
         break;
     }

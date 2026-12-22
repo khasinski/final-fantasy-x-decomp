@@ -22,7 +22,7 @@ void yiDumpVu1Mem(void)
         func_002EF240(g_YiDumpVu1WordFmt, *p++);
         func_002EF240(g_YiDumpVu1WordFmt, *p++);
         func_002EF240(g_YiDumpVu1WordFmt, *p++);
-        func_002EF240(D_0056C410, *p++);
+        func_002EF240(g_YiDumpVu1LastWordFmt, *p++);
         if ((i & 0xF) == 0) {
             sceGsSyncV(0);
         }

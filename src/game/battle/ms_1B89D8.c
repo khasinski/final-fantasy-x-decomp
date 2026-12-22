@@ -53,11 +53,11 @@ void MsBtlInitItemMem(void) {
 }
 
 void MsBtlGetItemMem(void) {
-    g_BtlItemMem = user_malloc(31 * sizeof(*g_BtlItemMem), 5, D_0056E430, -1);
+    g_BtlItemMem = user_malloc(31 * sizeof(*g_BtlItemMem), 5, g_MsBtlItemGetMemLabel, -1);
     if (g_BtlItemMem) {
         MsStructClear(g_BtlItemMem, 31 * sizeof(*g_BtlItemMem));
     }
-    btl_ply_win = user_malloc(31 * sizeof(*btl_ply_win), 5, D_0056E440, -1);
+    btl_ply_win = user_malloc(31 * sizeof(*btl_ply_win), 5, g_MsBtlPlyWinMemLabel, -1);
     if (btl_ply_win) {
         MsStructFill((u16 *)btl_ply_win, 31 * sizeof(*btl_ply_win), 0xFF);
     }
@@ -84,7 +84,7 @@ int MsGetChrID(BtlChr *o)
 
     switch (cmd >> 12) {
     case 0:
-        b = D_00319478[i];
+        b = g_MsChrModelIds[i];
         if (i == 6 && AtelGetAlbhedRikku(6) != 0) {
             a = 0x29;
             o->weaponVisible = 0;
@@ -132,7 +132,7 @@ int MsSetChrImageDamageAttack(void *c);
 void MsSetRamChrAbility(int id, BtlChr *chr);
 void MsBuildGearList(int id);
 
-extern u8 _ram_D_003194D0[] __asm__("D_003194D0");
+extern u8 _ram_g_SaveData[] __asm__("g_SaveData");
 
 void MsSetRamChrData(void)
 {
@@ -268,7 +268,7 @@ void MsSetRamChrData(void)
         g_BtlParty[i] = 0xFF;
     }
     for (i = 0; i < 0x11; i++) {
-        g_MsPartyReserveList[i] = _ram_D_003194D0[offsetof(SaveData, party.reserve) + i];
+        g_MsPartyReserveList[i] = _ram_g_SaveData[offsetof(SaveData, party.reserve) + i];
     }
     for (i = 0; i < 0x12; i++) {
         c = MsGetChr(i);
@@ -442,7 +442,7 @@ int MsGetCommandUse(int id, int cmd)
         }
         break;
     case 2:
-        if (cmd == *(u16 *)&D_00319368 && MsGetSaveItemNum(cmd) <= 0) {
+        if (cmd == *(u16 *)&g_BtlPendingUseItem && MsGetSaveItemNum(cmd) <= 0) {
             r = 1;
         }
         break;
@@ -519,8 +519,8 @@ void MsSetRamChr(int unused, int id)
     MsStructClear(params, sizeof(*params));
     if (MsGetRamChrMonster(id) == 0) {
         BattlePlayerData *ex = MsGetExcelData(id, D_003172F0.playerTable, 0);
-        PartySlot *ps = &D_0031EA9C[id];
-        u8 *name = ((u8 *)D_0031EA9C) + 0xD80 + id * 0x14;
+        PartySlot *ps = &g_SavePartySlots[id];
+        u8 *name = ((u8 *)g_SavePartySlots) + 0xD80 + id * 0x14;
         int j;
 
         for (j = 0; j < 0x14; j++) {
@@ -732,7 +732,7 @@ u8 *MsGetBattleList(int mode, int *out);
 
 void MsSetRamChrAbility(int id, BtlChr *chr) {
     u16 *dst = chr->params.knownCommands;
-    PartySlot *ps = &D_0031EA9C[id];
+    PartySlot *ps = &g_SavePartySlots[id];
     PlayerCommandData *cmd;
     int is_yojimbo;
     int is_magus;
@@ -744,7 +744,7 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
         dst[i] = ps->commandBits[i];
     }
     for (i = 0; i < 16; i++) {
-        dst[6 + i] = D_003194D0.party.sharedCommandBits[i];
+        dst[6 + i] = g_SaveData.party.sharedCommandBits[i];
     }
     is_yojimbo = 0;
     is_magus = 0;
@@ -774,14 +774,14 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
             case 6:
             case 17:
                 for (j = 0; j < 0x70; j++) {
-                    if (D_003194D0.itemIds[j] != 0 && D_003194D0.itemCounts[j] != 0) {
+                    if (g_SaveData.itemIds[j] != 0 && g_SaveData.itemCounts[j] != 0) {
                         has = 1;
                     }
                 }
                 break;
             case 5:
                 for (j = 8; j < 0x12; j++) {
-                    if (D_0031EA9C[j].partyFlags & 1) {
+                    if (g_SavePartySlots[j].partyFlags & 1) {
                         has = 1;
                         break;
                     }
@@ -789,10 +789,10 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                 break;
             case 7:
                 for (j = 0; j < 200; j++) {
-                    if (D_003194D0.equipment[j].occupied != 0 &&
-                        D_003194D0.equipment[j].kind == 0 &&
-                        D_003194D0.equipment[j].owner == id &&
-                        !((D_003194D0.equipment[j].flags >> 1) & 1)) {
+                    if (g_SaveData.equipment[j].occupied != 0 &&
+                        g_SaveData.equipment[j].kind == 0 &&
+                        g_SaveData.equipment[j].owner == id &&
+                        !((g_SaveData.equipment[j].flags >> 1) & 1)) {
                         has = 1;
                         break;
                     }
@@ -800,10 +800,10 @@ void MsSetRamChrAbility(int id, BtlChr *chr) {
                 break;
             case 15:
                 for (j = 0; j < 200; j++) {
-                    if (D_003194D0.equipment[j].occupied != 0 &&
-                        D_003194D0.equipment[j].kind == 1 &&
-                        D_003194D0.equipment[j].owner == id &&
-                        !((D_003194D0.equipment[j].flags >> 1) & 1)) {
+                    if (g_SaveData.equipment[j].occupied != 0 &&
+                        g_SaveData.equipment[j].kind == 1 &&
+                        g_SaveData.equipment[j].owner == id &&
+                        !((g_SaveData.equipment[j].flags >> 1) & 1)) {
                         has = 1;
                         break;
                     }
@@ -925,7 +925,7 @@ void MsBuildGearList(int id) {
         }
 
         for (i = 0; i < 0xC8; i++) {
-            SaveEquipment *p = &D_0031D96C[i];
+            SaveEquipment *p = &g_SaveEquipment[i];
             if (p->occupied != 0 && p->kind == k && p->owner == id && !((p->flags >> 1) & 1)) {
                 *dst++ = i + 0x5000;
             }

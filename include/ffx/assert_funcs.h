@@ -10,7 +10,7 @@ int sceRead(int fd, void *buf, int size); /* read */
 void printf_write(void);
 s32 sceFormat(s8 *dev, s8 *a, u8 *b, s32 c);
 int Yi_GetPackedFileSize(u32 group, int idx); /* size of a map file */
-void Yi_LoadPackedFile(u32 group, int idx, char *buf); /* TkReadMapFile */
+void TkReadMapFile(u32 group, int idx, char *buf);
 char *get_hdd_name(int a);
 s64 sceLseek64(int fd, s64 offset, int whence);
 struct YiMapHeader;
@@ -28,10 +28,10 @@ struct FpPdtTbl;
 void pppSetFpPdt(struct FpPdtTbl *pdt);
 void Yn_FpSetData(void *a);
 void yiAnimAttachDefault(struct Sys597F00 *s);
-extern int D_00658D20;
-extern int D_00658D24;
-extern int D_00658D28;
-extern int D_00658D2C;
+extern int g_YiLoadedObjGroup;
+extern int g_YiLoadedObjFile;
+extern int g_YiLoadedTexGroup;
+extern int g_YiLoadedTexFile;
 extern char g_HddDeviceName[]; /* "hdd0:" */
 
 #endif

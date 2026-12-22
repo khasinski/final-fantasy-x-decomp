@@ -95,7 +95,7 @@ void pppFrameSpriteSend(void *arg0, u8 *arg1)
 void pppFrameSpriteQueue(void)
 {
     s32 idx;
-    u8 *base = D_006A3BCC;
+    u8 *base = g_pppPacketPtr;
     u8 *pkt;
     u64 *p64;
     u32 *p32;
@@ -153,8 +153,8 @@ void pppFrameSpriteQueue(void)
     p32[26] = 0xFFFFFFFF;
     p32[25] = y;
     p32[21] = 0;
-    func_002B2A28((OpChain10 *)D_006A3BCC, 0xC, 0xF, 0);
-    D_006A3BCC = base + 0xD0;
+    func_002B2A28((OpChain10 *)g_pppPacketPtr, 0xC, 0xF, 0);
+    g_pppPacketPtr = base + 0xD0;
 }
 
 
@@ -247,10 +247,10 @@ void KeShpTrail_Draw(ScriptWork *base, ParticleTrailKey *ev, T6_PrEnt *ctx)
         VU0_KE_FTOI0_SB4(&wk.shape.draw.color.channel[0], &wk.color);
         VU0_KE_SCALE_XYZ(&wk.projected[0], &wk.basis[0], t);
         VU0_KE_SCALE_XYZ(&wk.projected[1], &wk.basis[1], t);
-        VU0_KE_APPLY_MATRIX(&wk.projected[3], D_006A39B0, &wk.current);
-        VU0_MUL_MATRIX(wk.projected, D_006A3A70, wk.projected);
-        wk.shape.draw.packet = D_006A3BCC;
-        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
+        VU0_KE_APPLY_MATRIX(&wk.projected[3], g_pppWorldViewMatrix, &wk.current);
+        VU0_MUL_MATRIX(wk.projected, g_pppScreenMatrix, wk.projected);
+        wk.shape.draw.packet = g_pppPacketPtr;
+        g_pppPacketPtr = op_shape_draw(shape, &wk.shape.draw);
         if (n == 0) {
             goto done; /* DEBT(FAKE): a break here makes the compiler rotate the loop */ /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -386,10 +386,10 @@ void KeShpTrailGrad_Draw(ScriptWork *base, ParticleGradientKey *ev, T6_PrEnt *ct
         VU0_KE_FTOI0_SB4(&wk.shape.draw.color.channel[0], &wk.color);
         VU0_KE_SCALE_XYZ(&wk.projected[0], &wk.basis[0], t);
         VU0_KE_SCALE_XYZ(&wk.projected[1], &wk.basis[1], t);
-        VU0_KE_APPLY_MATRIX(&wk.projected[3], D_006A39B0, &wk.current);
-        VU0_MUL_MATRIX(wk.projected, D_006A3A70, wk.projected);
-        wk.shape.draw.packet = D_006A3BCC;
-        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
+        VU0_KE_APPLY_MATRIX(&wk.projected[3], g_pppWorldViewMatrix, &wk.current);
+        VU0_MUL_MATRIX(wk.projected, g_pppScreenMatrix, wk.projected);
+        wk.shape.draw.packet = g_pppPacketPtr;
+        g_pppPacketPtr = op_shape_draw(shape, &wk.shape.draw);
     skip:
         if (n == 0) {
             goto done; /* DEBT(FAKE): a break here makes the compiler rotate the loop */ /* DEBT(GOTO): preserve ee-gcc CFG */

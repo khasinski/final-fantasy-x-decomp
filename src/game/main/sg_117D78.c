@@ -55,8 +55,8 @@ void Sg_GsXYZF2V(int x, int y, int z);
 void Sg_GsTEST(int a, int b, int c, int d, int e, int f, int g, int h);
 void func_001181B8(int a);
 void yiGetBackColor(int *v);
-extern s32 D_00307EB0;
-extern s8 D_00580448;
+extern s32 g_SgDebugFillY;
+extern s8 g_SgDrawTargetPrev;
 extern s8 g_SgAccClearMode;
 extern s8 g_SgAccClearR;
 extern s8 g_SgAccClearG;
@@ -173,7 +173,7 @@ void Sg_AccSetAlpha(int a, int b)
 
 void Sg_FilterAdd(int a, int b, int c, int d)
 {
-    FxSlot *s = (FxSlot *)&D_00580408;
+    FxSlot *s = (FxSlot *)&g_SgFilterCmd;
 
     s->kind = 7;
     g_SgFilterActiveMask |= 8;
@@ -191,17 +191,17 @@ void Sg_FilterAdd(int a, int b, int c, int d)
 void Sg_FilterSub(int a, int b, int c, int d)
 {
     Sg_FilterAdd(a, b, c, d);
-    D_00580408 = 8;
+    g_SgFilterCmd = 8;
 }
 
 void Sg_FlashReset(void)
 {
-    D_005803FC = 0;
+    g_SgFlashCounter = 0;
 }
 
 void Sg_FilterReset(void)
 {
-    D_0058040C = 0;
+    g_SgFilterCounter = 0;
 }
 
 void Sg_FadeReset(void)
@@ -304,7 +304,7 @@ void Sg_DrawFilterQuad(int a)
 
     Sg_GsTEXFLUSH();
     p = (GsTex0Pkt *)Sg_GsGet();
-    p->s.u.tex0.tbp0 = (u32)D_005803D0 >> 6;
+    p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDraw >> 6;
     p->s.u.tex0.tbw = 8;
     p->s.u.tex0.psm = 1;
     p->s.u.tex0.tw = 9;
@@ -414,7 +414,7 @@ void Sg_DrawFilter(void)
             if (s->h6 != 0 && s->h4 == 0) {
                 s->h4 = 1;
             }
-            if (D_00307EAC == 0 && g_SgScreenWidth == 0x200) {
+            if (g_SgAccCurrentRequest == 0 && g_SgScreenWidth == 0x200) {
                 Sg_AccDrawAlphaQuad(s->h6);
             }
             break;
@@ -447,26 +447,26 @@ void Sg_DebugFill(s32 a)
         Sg_GsXYZF2(0x200, 0x340);
     } else {
         Sg_GsRGBAQ((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
-        Sg_GsXYZF2(0, D_00307EB0);
-        Sg_GsXYZF2(0x200, D_00307EB0 + 4);
+        Sg_GsXYZF2(0, g_SgDebugFillY);
+        Sg_GsXYZF2(0x200, g_SgDebugFillY + 4);
         if (a & 0xF0) {
             a >>= 4;
             Sg_GsRGBAQ((a & 2) ? 0xFF : 0, (a & 4) ? 0xFF : 0, (a & 1) ? 0xFF : 0, 0);
-            Sg_GsXYZF2(0, D_00307EB0);
-            Sg_GsXYZF2(0x100, D_00307EB0 + 4);
+            Sg_GsXYZF2(0, g_SgDebugFillY);
+            Sg_GsXYZF2(0x100, g_SgDebugFillY + 4);
         }
     }
-    temp_2 = D_00307EB0 + 6;
-    D_00307EB0 = temp_2;
+    temp_2 = g_SgDebugFillY + 6;
+    g_SgDebugFillY = temp_2;
     if (temp_2 >= 0xDD) {
-        D_00307EB0 = 0;
+        g_SgDebugFillY = 0;
     }
     Sg_GsEnd();
 }
 
 void Sg_AccRequestCurrent(int unused)
 {
-    D_00307EAC = 0x1;
+    g_SgAccCurrentRequest = 0x1;
 }
 
 void Sg_AccSetDrawMap(s8 v)
@@ -510,7 +510,7 @@ void Sg_AccDrawAlphaQuad(int a)
 
 void sg_AccSetCurrent(void)
 {
-    if (D_00307EAC != 0) {
+    if (g_SgAccCurrentRequest != 0) {
         GsTex0Pkt *p;
 
         Sg_GsSetPacket(g_SgDrawEnvPacket);
@@ -519,7 +519,7 @@ void sg_AccSetCurrent(void)
         Sg_GsTEXFLUSH();
         p = (GsTex0Pkt *)Sg_GsGet();
         p->s.u.raw = 0;
-        p->s.u.tex0.tbp0 = (u32)D_005803D0 >> 6;
+        p->s.u.tex0.tbp0 = (u32)g_SgVramAddrDraw >> 6;
         p->s.u.tex0.tbw = 8;
         p->s.u.tex0.psm = 1;
         p->s.u.tex0.tw = 9;
@@ -534,26 +534,26 @@ void sg_AccSetCurrent(void)
         Sg_GsXYZF2(0, 0);
         Sg_GsUV2(0x200, 0x1A0);
         Sg_GsXYZF2(0x200, 0x1A0);
-        Sg_GsFRAME((u32)D_005803D0 >> 11, 0);
-        D_00307EAC = 0;
+        Sg_GsFRAME((u32)g_SgVramAddrDraw >> 11, 0);
+        g_SgAccCurrentRequest = 0;
         Sg_GsEnd();
     }
 }
 
 void Sg_DrawSetFrame(void)
 {
-    switch (D_0058044D) {
+    switch (g_SgDrawTarget) {
     case 0:
-        Sg_GsFRAME((s32)((u32)D_005803D0 >> 0xB), 0);
-        Sg_GsFRAME2((s32)((u32)D_005803D0 >> 0xB), 0);
+        Sg_GsFRAME((s32)((u32)g_SgVramAddrDraw >> 0xB), 0);
+        Sg_GsFRAME2((s32)((u32)g_SgVramAddrDraw >> 0xB), 0);
         break;
     case 1:
         Sg_GsFRAME_16(0xD0, 0);
         Sg_GsFRAME2_16(0xD0, 0);
         break;
     case 2:
-        ((s32 (*)(s32, s32))Sg_GsFRAME_16)(((s32)D_00580454 / 2048), 0);
-        Sg_GsFRAME2_16(((s32)D_00580454 / 2048), 0);
+        ((s32 (*)(s32, s32))Sg_GsFRAME_16)(((s32)g_SgDrawTargetAddr / 2048), 0);
+        Sg_GsFRAME2_16(((s32)g_SgDrawTargetAddr / 2048), 0);
         break;
     }
 }
@@ -631,7 +631,7 @@ void Sg_AccInit(void)
 
 s32 Sg_DrawGetBase(void)
 {
-    return D_005803D0;
+    return g_SgVramAddrDraw;
 }
 
 s32 Sg_VramGetAddrZ(void)
@@ -646,7 +646,7 @@ s32 Sg_VramGetAddrDisp(void)
 
 s32 Sg_VramGetAddrDraw(void)
 {
-    return D_005803D0;
+    return g_SgVramAddrDraw;
 }
 
 void Sg_DrawSetClearIgnore(s8 v)
@@ -663,24 +663,24 @@ void Sg_DrawSetEnvironmentInit(void)
 {
     s32 col[4];
 
-    D_005803D0 = (D_00307F2C & 1) ? 0 : 0x34000;
+    g_SgVramAddrDraw = (D_00307F2C & 1) ? 0 : 0x34000;
     g_SgVramAddrDisp = (D_00307F2C & 1) ? 0x34000 : 0;
     if (g_SgClearIgnoreZFlag != 0) {
-        D_00580448 = -1;
+        g_SgDrawTargetPrev = -1;
         g_SgClearIgnoreZFlag = 0;
     } else {
-        D_00580448 = 0;
+        g_SgDrawTargetPrev = 0;
     }
     yiGetBackColor(col);
     Sg_GsSetPacket(g_SgDrawEnvPacket);
     Sg_GsStart();
     Sg_GsDIMX();
     Sg_GsDTHE(0);
-    Sg_GsFRAME((s32)((u32)D_005803D0 >> 0xB), 0);
+    Sg_GsFRAME((s32)((u32)g_SgVramAddrDraw >> 0xB), 0);
     Sg_GsXYOFFSET(0, 0);
     Sg_GsSCISSOR(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF(0);
-    Sg_GsFRAME2((s32)((u32)D_005803D0 >> 0xB), 0);
+    Sg_GsFRAME2((s32)((u32)g_SgVramAddrDraw >> 0xB), 0);
     Sg_GsXYOFFSET2(0, 0);
     Sg_GsSCISSOR2(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF2(0);
@@ -710,14 +710,14 @@ s32 Sg_DrawSetEnvironmentInitMovie(void)
 {
     s32 pad[4];
 
-    D_005803D0 = (D_00307F2C & 1) ? 0 : (g_SgScreenWidth * g_SgScreenHeight);
+    g_SgVramAddrDraw = (D_00307F2C & 1) ? 0 : (g_SgScreenWidth * g_SgScreenHeight);
     Sg_GsSetPacket(g_SgDrawEnvPacket);
     Sg_GsStart();
-    Sg_GsFRAME((u32)D_005803D0 >> 0xB, 0);
+    Sg_GsFRAME((u32)g_SgVramAddrDraw >> 0xB, 0);
     Sg_GsXYOFFSET(0, 0);
     Sg_GsSCISSOR(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF(1);
-    Sg_GsFRAME2((u32)D_005803D0 >> 0xB, 0);
+    Sg_GsFRAME2((u32)g_SgVramAddrDraw >> 0xB, 0);
     Sg_GsXYOFFSET2(0, 0);
     Sg_GsSCISSOR2(0, g_SgScreenWidth, 0, g_SgScreenHeight);
     Sg_GsZBUF2(1);
@@ -737,14 +737,14 @@ void Sg_DrawSetEnvironment(void)
     s8 temp_16_2;
 
     temp_16 = Sg_GetSpadPtr();
-    D_0058044D = MsGetScreenData(&sp10, &sp14, &sp18, &sp1C, &D_00580454);
+    g_SgDrawTarget = MsGetScreenData(&sp10, &sp14, &sp18, &sp1C, &g_SgDrawTargetAddr);
     sp18 += 1;
     sp1C += 1;
     Sg_GsSetPacket(temp_16);
     Sg_GsStartVIF();
-    temp_16_2 = D_0058044D;
+    temp_16_2 = g_SgDrawTarget;
     Sg_DrawSetFrame();
-    if (temp_16_2 != D_00580448) {
+    if (temp_16_2 != g_SgDrawTargetPrev) {
         Sg_GsXYOFFSET2(0, 0);
         Sg_GsSCISSOR2(0, 0x200, 0, 0x1A1);
         Sg_GsTEST2(1, 0, 0, 2, 0, 0, 1, 1);
@@ -752,7 +752,7 @@ void Sg_DrawSetEnvironment(void)
         Sg_GsXYZF2(sp10, sp14);
         Sg_GsXYZF2(sp10 + sp18, sp14 + sp1C);
     }
-    D_00580448 = temp_16_2;
+    g_SgDrawTargetPrev = temp_16_2;
     Sg_GsXYOFFSET2(sp10, sp14);
     Sg_GsSCISSOR2(sp10, sp10 + sp18, sp14, sp14 + sp1C);
     Sg_GsXYOFFSET(sp10, sp14);

@@ -23,12 +23,12 @@ void Sg_CaptureEnable(void)
     g_SgCaptureGuiHide = 1 - (g_SgCaptureGui & 1);
     g_SgCaptureDelay = 3;
     g_SgCaptureId = 0;
-    D_00307FEC = 0;
-    D_00580B10[0] = D_02004A28;
-    D_00580B10[1] = D_02004A2C;
-    D_00580B10[2] = D_02004A1C;
-    D_00580B10[3] = D_02004A20;
-    D_00580B10[4] = D_02004A24;
+    g_SgCaptureContinuous = 0;
+    g_SgCaptureTimestamp[0] = D_02004A28;
+    g_SgCaptureTimestamp[1] = D_02004A2C;
+    g_SgCaptureTimestamp[2] = D_02004A1C;
+    g_SgCaptureTimestamp[3] = D_02004A20;
+    g_SgCaptureTimestamp[4] = D_02004A24;
 }
 
 void Sg_CaptureEnable_Kari(int a, int b)
@@ -38,13 +38,13 @@ void Sg_CaptureEnable_Kari(int a, int b)
         D_00307FE0 = b;
         g_SgCaptureGuiHide = 1;
         g_SgCaptureDelay = 3;
-        D_00307FEC = 0;
+        g_SgCaptureContinuous = 0;
         g_SgCaptureCounter = 0;
-        D_00580B10[0] = D_02004A28;
-        D_00580B10[1] = D_02004A2C;
-        D_00580B10[2] = D_02004A1C;
-        D_00580B10[3] = D_02004A20;
-        D_00580B10[4] = D_02004A24;
+        g_SgCaptureTimestamp[0] = D_02004A28;
+        g_SgCaptureTimestamp[1] = D_02004A2C;
+        g_SgCaptureTimestamp[2] = D_02004A1C;
+        g_SgCaptureTimestamp[3] = D_02004A20;
+        g_SgCaptureTimestamp[4] = D_02004A24;
     }
 }
 
@@ -53,13 +53,13 @@ void Sg_CaptureEnable_KariOn(int v)
     g_SgCaptureId = v;
     D_00307FE0 = 1;
     g_SgCaptureGuiHide = 1;
-    D_00307FEC = 1;
+    g_SgCaptureContinuous = 1;
     g_SgCaptureCounter = 0;
-    D_00580B10[0] = D_02004A28;
-    D_00580B10[1] = D_02004A2C;
-    D_00580B10[2] = D_02004A1C;
-    D_00580B10[3] = D_02004A20;
-    D_00580B10[4] = D_02004A24;
+    g_SgCaptureTimestamp[0] = D_02004A28;
+    g_SgCaptureTimestamp[1] = D_02004A2C;
+    g_SgCaptureTimestamp[2] = D_02004A1C;
+    g_SgCaptureTimestamp[3] = D_02004A20;
+    g_SgCaptureTimestamp[4] = D_02004A24;
 }
 
 void Sg_CaptureEnable_KariOff(void)
@@ -67,11 +67,11 @@ void Sg_CaptureEnable_KariOff(void)
     D_00307FE0 = 0;
 }
 
-extern s32 D_00307FF4;
-extern char D_00569E48[];
-extern char D_00569E70[];
-extern char D_00569EA0[];
-extern char D_00569EE0[];
+extern s32 g_SgCaptureNeedMkdir;
+extern char g_SgCaptureMkdirCmdFmt[];
+extern char g_SgCaptureChmodCmdFmt[];
+extern char g_SgCaptureUserPathFmt[];
+extern char g_SgCapturePathFmt[];
 s32 Sg_Capture(void) {
     char buf[0x200];
 
@@ -79,18 +79,18 @@ s32 Sg_Capture(void) {
         return 0;
     }
     if (Sg_GetUserName() != 0) {
-        if (D_00307FF4 != 0) {
-            func_002F0008(buf, D_00569E48, Sg_GetUserName());
+        if (g_SgCaptureNeedMkdir != 0) {
+            func_002F0008(buf, g_SgCaptureMkdirCmdFmt, Sg_GetUserName());
             func_202CF08(buf, buf);
-            func_002F0008(buf, D_00569E70, Sg_GetUserName());
+            func_002F0008(buf, g_SgCaptureChmodCmdFmt, Sg_GetUserName());
             func_202CF08(buf, buf);
-            D_00307FF4 = 0;
+            g_SgCaptureNeedMkdir = 0;
         }
-        func_002F0008(buf, D_00569EA0, Sg_GetUserName(), g_SgCaptureId, D_00580B10[0], D_00580B10[1], D_00580B10[2], D_00580B10[3], (s32) D_00580B10[4], g_SgCaptureCounter);
+        func_002F0008(buf, g_SgCaptureUserPathFmt, Sg_GetUserName(), g_SgCaptureId, g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], (s32) g_SgCaptureTimestamp[4], g_SgCaptureCounter);
     } else {
-        func_002F0008(buf, D_00569EE0, g_SgCaptureId, (s32) D_00580B10[0], D_00580B10[1], D_00580B10[2], D_00580B10[3], D_00580B10[4], g_SgCaptureCounter);
+        func_002F0008(buf, g_SgCapturePathFmt, g_SgCaptureId, (s32) g_SgCaptureTimestamp[0], g_SgCaptureTimestamp[1], g_SgCaptureTimestamp[2], g_SgCaptureTimestamp[3], g_SgCaptureTimestamp[4], g_SgCaptureCounter);
     }
-    if (D_00307FEC != 0) {
+    if (g_SgCaptureContinuous != 0) {
         Sg_CaptureToFile(buf);
         g_SgCaptureCounter += 1;
     } else if (g_SgCaptureDelay == 0) {

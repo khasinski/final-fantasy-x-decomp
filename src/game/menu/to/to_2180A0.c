@@ -20,8 +20,8 @@ void TOBtlSetInfoWinParam(int id);
 
 void TOBtlClearHelpText(void)
 {
-    D_003249AB = 0;
-    func_002EF0D0(D_00692480, 0, 0x80);
+    g_TOBtlHelpWinOpenFlag = 0;
+    func_002EF0D0(g_TOBtlHelpMesText, 0, 0x80);
 }
 
 void TOBtlOpenHelpWin(void);
@@ -100,34 +100,34 @@ void TOMkpBaseMesFontLClut(int a, void *text, int x, int y, int e);
 void TOBtlDrawHelpWin(void)
 {
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
-        TOSeqStartSceneNoErase(2, D_00570E28);
+        TOSeqStartSceneNoErase(2, g_TOBtlHelpWinSeqBhline);
     } else {
-        TOSeqStopScene(2, D_00570E28);
+        TOSeqStopScene(2, g_TOBtlHelpWinSeqBhline);
     }
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
-        if (D_003249AB == 1) {
+        if (g_TOBtlHelpWinOpenFlag == 1) {
             TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
             TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
             TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
             TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
-            TOMkpBaseMesFontLClut(0, D_00692480, 0x28, 0xC, 0);
+            TOMkpBaseMesFontLClut(0, g_TOBtlHelpMesText, 0x28, 0xC, 0);
         }
     }
 }
 
 void TOBtlOpenHelpWin(void)
 {
-    D_003249AB = 1;
+    g_TOBtlHelpWinOpenFlag = 1;
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
-        TOSeqStartSceneNoErase(2, D_00570E28);
+        TOSeqStartSceneNoErase(2, g_TOBtlHelpWinSeqBhline);
     }
 }
 
 void TOBtlCloseHelpWin(void)
 {
-    D_003249AB = 0;
+    g_TOBtlHelpWinOpenFlag = 0;
     if ((MsGetSaveMenu()->options.flags >> 10) & 1) {
-        TOSeqStopScene(2, D_00570E28);
+        TOSeqStopScene(2, g_TOBtlHelpWinSeqBhline);
     }
 }
 
@@ -139,9 +139,9 @@ void TOBtlSetCommandHelpMes(u16 id)
     BattleText *text = MsGetComData(id, &base);
     s = (char *)(base + text->help.parts[0].offset);
     _TOGetMessageWH(0, (u8 *)s, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
-    func_002EF0D0(D_00692480, 0, 0x80);
-    func_002F072C(D_00692480, s);
-    _TOGetMessageWH(0, (u8 *)D_00692480, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
+    func_002EF0D0(g_TOBtlHelpMesText, 0, 0x80);
+    func_002F072C(g_TOBtlHelpMesText, s);
+    _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
 }
 
 void TOBtlSetTargetHelpMes(int id)
@@ -157,7 +157,7 @@ void TOBtlSetTargetHelpMes(int id)
     func_002F072C(b0, (char *)MsMenuGetText(1, 0x1047, 0));
     func_002F072C(b1, (char *)MsMenuGetText(1, 0x1048, 0));
     func_002F072C(b2, (char *)MsMenuGetText(1, 0x1049, 0));
-    func_002EF0D0(D_00692480, 0, 0x80);
+    func_002EF0D0(g_TOBtlHelpMesText, 0, 0x80);
     name = (char *)MsGetRamChrName(id);
     if (id >= 0x14) {
         int kind = MsGetRamChrIconType(id);
@@ -166,28 +166,28 @@ void TOBtlSetTargetHelpMes(int id)
             int sub = MsGetRamChrIconNumber(id);
 
             if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
-                D_00692480[0] = 0x2C;
-                D_00692480[1] = sub + 0x30;
-                D_00692480[2] = 0;
+                g_TOBtlHelpMesText[0] = 0x2C;
+                g_TOBtlHelpMesText[1] = sub + 0x30;
+                g_TOBtlHelpMesText[2] = 0;
             } else {
-                D_00692480[0] = sub + 0x50;
-                D_00692480[1] = 0;
+                g_TOBtlHelpMesText[0] = sub + 0x50;
+                g_TOBtlHelpMesText[1] = 0;
             }
-            func_002F032C(D_00692480, b2);
+            func_002F032C(g_TOBtlHelpMesText, b2);
         }
         if (kind == 0x15) {
-            func_002F072C(D_00692480, b0);
-            func_002F032C(D_00692480, b2);
+            func_002F072C(g_TOBtlHelpMesText, b0);
+            func_002F032C(g_TOBtlHelpMesText, b2);
         }
         if (kind == 0x16) {
             b1[1] += MsGetRamChrIconNumber(id);
-            func_002F072C(D_00692480, b0);
-            func_002F032C(D_00692480, b1);
-            func_002F032C(D_00692480, b2);
+            func_002F072C(g_TOBtlHelpMesText, b0);
+            func_002F032C(g_TOBtlHelpMesText, b1);
+            func_002F032C(g_TOBtlHelpMesText, b2);
         }
     }
-    func_002F032C(D_00692480, name);
-    _TOGetMessageWH(0, (u8 *)D_00692480, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
+    func_002F032C(g_TOBtlHelpMesText, name);
+    _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
 }
 
 void TOBtlSetChangeHelpMes(unsigned int id)
@@ -196,7 +196,7 @@ void TOBtlSetChangeHelpMes(unsigned int id)
     char *text;
 
     if (id < 18 || id == 0x30FF) {
-        func_002EF0D0(D_00692480, 0, 0x80);
+        func_002EF0D0(g_TOBtlHelpMesText, 0, 0x80);
         if (id < 8) {
             text = MsGetMenuChrInfo(id, 0);
         }
@@ -208,17 +208,17 @@ void TOBtlSetChangeHelpMes(unsigned int id)
 
             text = (char *)base + command->help.parts[0].offset;
         }
-        func_002F072C((char *)D_00692480, text);
-        _TOGetMessageWH(0, D_00692480, &g_TOBtlHelpMesWH[0], &D_0069247A, 0, 0);
+        func_002F072C((char *)g_TOBtlHelpMesText, text);
+        _TOGetMessageWH(0, g_TOBtlHelpMesText, &g_TOBtlHelpMesWH[0], &D_0069247A, 0, 0);
     }
 }
 
 void TOBtlSetDirectHelpMes(char *s)
 {
     if (s != 0) {
-        func_002EF0D0(D_00692480, 0, 0x80);
-        func_002F072C(D_00692480, s);
-        _TOGetMessageWH(0, (u8 *)D_00692480, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
+        func_002EF0D0(g_TOBtlHelpMesText, 0, 0x80);
+        func_002F072C(g_TOBtlHelpMesText, s);
+        _TOGetMessageWH(0, (u8 *)g_TOBtlHelpMesText, g_TOBtlHelpMesWH, &D_0069247A, 0, 0);
     }
 }
 

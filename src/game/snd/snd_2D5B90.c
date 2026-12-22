@@ -1,21 +1,21 @@
 /* tu_339 0x2d5b90-0x2d6808: low; ~Snd (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: event flag pairs (cur,pend) (see w10.h). */
 #define SndSeqIopCommandSendMain _hdr_SndSeqIopCommandSendMain
-#define SndSetMusicMute _hdr_SndSetMusicMute
+#define SndClearMusicMute _hdr_SndClearMusicMute
 #include "common.h"
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/op_packed_resource.h"
-#undef SndSetMusicMute
+#undef SndClearMusicMute
 #undef SndSeqIopCommandSendMain
 
 s32 func_002D5B90(void) {
-    return D_0078BA20;
+    return g_SndStreamDVDSectorCount;
 }
 
 s32 SndCalcVoiceWait(void)
 {
-    float v = (float)D_0078BA20;
+    float v = (float)g_SndStreamDVDSectorCount;
 
     if (FFXGetVideoMode() == 0) {
         return 0;
@@ -58,11 +58,11 @@ void SndToUpper(char *s) {
 }
 
 void TkSndClearKickFlag(void) {
-    D_0078BBA0 = 0;
+    g_TkSndKickFlag = 0;
 }
 
 u8 TkSndGetKickFlag(void) {
-    return D_0078BBA0;
+    return g_TkSndKickFlag;
 }
 
 u8 TkSndGetLastKickId(void) {
@@ -160,15 +160,15 @@ u8 SndGetSoundMode(void) {
 
 void SndSetSoundType(s32 mode) {
     mode = (mode < 0) ? 0 : (mode < 2 ? mode : 1);
-    D_0078BB9F = mode;
+    g_SndSoundType = mode;
 }
 
 u8 SndGetSoundType(void) {
-    return D_0078BB9F;
+    return g_SndSoundType;
 }
 
-void SndSetMusicMute() {
-    D_0078BB9C = 0;
+void SndClearMusicMute() {
+    g_SndMusicMute = 0;
 }
 
 void SndClearMusicClearQue(void) {
@@ -260,7 +260,7 @@ void SndInitNowPlayMusic(void) {
     s32 i;
 
     for (i = 0; i < 1; i++) {
-        D_0078BAD8[i] = -1;
+        g_SndNowPlayMusic[i] = -1;
     }
 }
 
@@ -268,14 +268,14 @@ void SndClearNowPlayMusic(s32 a) {
     s32 i;
 
     for (i = 0; i < 1; i++) {
-        if (D_0078BAD8[i] == a) {
-            D_0078BAD8[i] = -1;
+        if (g_SndNowPlayMusic[i] == a) {
+            g_SndNowPlayMusic[i] = -1;
         }
     }
 }
 
 s32 SndGetNowPlayMusic(void) {
-    return D_0078BAD8[0];
+    return g_SndNowPlayMusic[0];
 }
 
 void SndRegistNowPlayMusic(s32 a) {
@@ -283,17 +283,17 @@ void SndRegistNowPlayMusic(s32 a) {
     s32 i;
 
     for (i = 0; i < 1; i++) {
-        if (D_0078BAD8[i] < 0) {
+        if (g_SndNowPlayMusic[i] < 0) {
             slot = i;
         }
-        if (a == D_0078BAD8[i]) {
+        if (a == g_SndNowPlayMusic[i]) {
             return;
         }
     }
     if (slot < 0) {
         slot = 0;
     }
-    D_0078BAD8[slot] = a;
+    g_SndNowPlayMusic[slot] = a;
 }
 
 void SndEventClearPcToActorFoot(void) {
@@ -318,26 +318,26 @@ void SndSetCycleMode(int a) {
     SqsSetCycleMode(a);
 }
 
-extern char D_00576050[];
+extern char g_SndProjectBasePath[];
 extern int g_SndIopErrorMask;
 
 s32 SsInitIopSound(int unused)
 {
-    s32 r = SqsInitIop(D_00576479);
+    s32 r = SqsInitIop(g_FFXPcFlag);
     s32 i;
 
-    SndSetMusicMute(0);
+    SndClearMusicMute(0);
     SndSetSoundMode(0);
     SndSetSoundType(1);
-    D_0078BA20 = 0;
-    SsSetProjectBase(D_00576050);
+    g_SndStreamDVDSectorCount = 0;
+    SsSetProjectBase(g_SndProjectBasePath);
     SqsSetCycleMode(0);
     g_SndHddEioHandledFlag = 0;
     g_SndStreamFileName[0] = 0;
     g_SndCurStreamFileName[0] = 0;
     g_SndIopErrorMask = 0;
     for (i = 15; i >= 0; i--) {
-        D_0078BA58[i] = 0;
+        g_SndIopSoundStatus[i] = 0;
     }
     SndSepLock(0);
     return r;
@@ -348,7 +348,7 @@ void SndEventSetFoot3dCtrlp(AtelSoundRecord *v) {
 }
 
 void SndEventSetSoundEvent(u32 *v) {
-    D_0078BA50 = v;
+    g_SndEventSoundTable = v;
 }
 
 s32 SndIsReadVagVoiceStatus(void) {

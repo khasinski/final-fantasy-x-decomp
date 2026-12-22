@@ -476,7 +476,7 @@ void SndSetSoundMode(s32 mode);
 u8 SndGetSoundMode(void);
 void SndSetSoundType(s32 mode);
 u8 SndGetSoundType(void);
-void SndSetMusicMute(void);
+void SndClearMusicMute(void);
 void SndClearMusicClearQue(void);
 void SndPushMusicClearQue(s32 id, s32 val);
 void SndCancelMusicClear(s32 a);

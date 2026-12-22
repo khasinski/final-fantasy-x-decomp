@@ -21,14 +21,14 @@ int FFXGetVideoMode(void);
 u8 FFXGetAsiaMode(void);
 void FFXSetLang(int a);
 int func_204CC78(void *a, int *b);
-extern u8 D_0056E020[];
-extern u8 D_0056E030[];
-extern u8 D_00319440[];
-extern u8 D_003172D0[];
-extern s32 D_00319460;
+extern u8 g_MsDebugInfoHostPathFmt[];
+extern u8 g_MsDebugInfoUserPathFmt[];
+extern u8 g_MsBtlEnvPath[];
+extern u8 g_MsBtlEnvFileName[];
+extern s32 g_MsVideoMode;
 
 void MsBattleMemInit(void) {
-    D_0065FF40 = 0;
+    g_MsDebugBattleLabel = 0;
     MsStructClear(&D_003172F0, 0x2148);
     MsEtEffectReadInit();
 }
@@ -39,43 +39,43 @@ int MsSetCountryName(char *s) {
     case 0:
         r = 0;
         if (s != 0) {
-            func_002F0008(s, D_0056DFC8);
+            func_002F0008(s, g_MsCountryNameJp);
         }
         break;
     case 1:
         r = 0;
         if (s != 0) {
-            func_002F0008(s, D_0056DFD0);
+            func_002F0008(s, g_MsCountryNameUs);
         }
         break;
     case 2:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, D_0056DFD8);
+            func_002F0008(s, g_MsCountryNameDe);
         }
         break;
     case 3:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, D_0056DFE0);
+            func_002F0008(s, g_MsCountryNameFr);
         }
         break;
     case 4:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, D_0056DFE8);
+            func_002F0008(s, g_MsCountryNameIt);
         }
         break;
     case 5:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, D_0056DFF0);
+            func_002F0008(s, g_MsCountryNameEs);
         }
         break;
     case 6:
         r = 1;
         if (s != 0) {
-            func_002F0008(s, D_0056DFF8);
+            func_002F0008(s, g_MsCountryNameUk);
         }
         break;
     }
@@ -84,13 +84,13 @@ int MsSetCountryName(char *s) {
 
 void MsDebugInfoRead(void) {
     int status;
-    D_00319460 = FFXGetVideoMode();
+    g_MsVideoMode = FFXGetVideoMode();
     if (FFXIsDebug() != 0) {
-        func_002F0008((char *)D_00319440, (char *)D_0056E020, D_003172D0);
-        D_0065FF40 = func_204CC78(D_00319440, &status);
+        func_002F0008((char *)g_MsBtlEnvPath, (char *)g_MsDebugInfoHostPathFmt, g_MsBtlEnvFileName);
+        g_MsDebugBattleLabel = func_204CC78(g_MsBtlEnvPath, &status);
         if (status != 0) {
-            func_002F0008((char *)D_00319440, (char *)D_0056E030, Sg_GetUserName(), D_003172D0);
-            D_0065FF40 = func_204CC78(D_00319440, &status);
+            func_002F0008((char *)g_MsBtlEnvPath, (char *)g_MsDebugInfoUserPathFmt, Sg_GetUserName(), g_MsBtlEnvFileName);
+            g_MsDebugBattleLabel = func_204CC78(g_MsBtlEnvPath, &status);
         }
         if (FFXGetAsiaMode() != 0) {
             FFXSetLang(0);
@@ -106,18 +106,18 @@ void MsEnvInit(void)
 
     if (FFXIsDebug()) {
         ((int (*)(void *))MsSetCountryName)(D_00319438); /* DEBT(TYPE): funcs.h declares MsSetCountryName void; it returns int */
-        if (D_00317316 == 1) {
-            func_002F0008(buf, D_0056E048, D_00319438);
+        if (g_BtlDebugPcFileTblSelect == 1) {
+            func_002F0008(buf, g_MsCdromCdFndPathFmt, D_00319438);
             S2_PcFileTblSet(buf, 0xD);
-        } else if (D_00317316 == 2) {
-            func_002F0008(buf, D_0056E078, D_00319438);
+        } else if (g_BtlDebugPcFileTblSelect == 2) {
+            func_002F0008(buf, g_MsCdromLcFndPathFmt, D_00319438);
             S2_PcFileTblSet(buf, 0xD);
         }
     }
 }
 
 
-extern char D_0056E0B0[], D_0056E0C0[], D_0056E0D0[], D_0056E0D8[], D_0056E0E8[], D_0056E0F8[], D_0056E100[], D_0056E108[];
+extern char g_MsBtlSceneMemLabel[], g_MsCtbBaseMemLabel[], g_MsSumAssMemLabel[], g_MsMagicListMemLabel[], g_MsStNumberMemLabel[], g_MsMotBinMemLabel[], g_MsKaizouMemLabel[], g_MsSumGrowMemLabel[];
 extern void MsSEPtransInit(void);
 extern void MsMenuInitText(void);
 extern void MsNumberInit(void);
@@ -139,7 +139,7 @@ void MsBattleInit(void)
 {
     int i = 0;
 
-    D_0065FF44 = func_001BD360();
+    g_MsBattleDataLang = func_001BD360();
     MsInitParamData();
     MsBtlReadInit();
     MsBtlInitItemMem();
@@ -161,42 +161,42 @@ void MsBattleInit(void)
     GetCD()->f10(0xD);
     D_003172F0.h102 = GetCD()->f14(0);
     Sg_MemSetAlign(0x40);
-    D_003172F0.pF4 = user_malloc(D_003172F0.h102, 5, D_0056E0B0, -1);
+    D_003172F0.pF4 = user_malloc(D_003172F0.h102, 5, g_MsBtlSceneMemLabel, -1);
     MsMemCheckRegist(D_003172F0.pF4, D_003172F0.h102);
     GetCD()->readFile(0, D_003172F0.pF4, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA4 = GetCD()->f14(0xB);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p7C = user_malloc(D_003172F0.hA4, 5, D_0056E0C0, -1);
+    D_003172F0.p7C = user_malloc(D_003172F0.hA4, 5, g_MsCtbBaseMemLabel, -1);
     MsMemCheckRegist(D_003172F0.p7C, D_003172F0.hA4);
     GetCD()->readFile(0xB, D_003172F0.p7C, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA2 = GetCD()->f14(0xE);
     Sg_MemSetAlign(0x40);
-    D_003172F0.aeonMinimumTable = user_malloc(D_003172F0.hA2, 5, D_0056E0D0, -1);
+    D_003172F0.aeonMinimumTable = user_malloc(D_003172F0.hA2, 5, g_MsSumAssMemLabel, -1);
     MsMemCheckRegist(D_003172F0.aeonMinimumTable, D_003172F0.hA2);
     GetCD()->readFile(0xE, D_003172F0.aeonMinimumTable, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA6 = GetCD()->f14(0x1C);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p80 = user_malloc(D_003172F0.hA6, 5, D_0056E0D8, -1);
+    D_003172F0.p80 = user_malloc(D_003172F0.hA6, 5, g_MsMagicListMemLabel, -1);
     MsMemCheckRegist(D_003172F0.p80, D_003172F0.hA6);
     GetCD()->readFile(0x1C, D_003172F0.p80, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hA8 = GetCD()->f14(0x1D);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p88 = user_malloc(D_003172F0.hA8, 5, D_0056E0E8, -1);
+    D_003172F0.p88 = user_malloc(D_003172F0.hA8, 5, g_MsStNumberMemLabel, -1);
     MsMemCheckRegist(D_003172F0.p88, D_003172F0.hA8);
     GetCD()->readFile(0x1D, D_003172F0.p88, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hAA = GetCD()->f14(0x1E);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p84 = user_malloc(D_003172F0.hAA, 5, D_0056E0F8, -1);
+    D_003172F0.p84 = user_malloc(D_003172F0.hAA, 5, g_MsMotBinMemLabel, -1);
     MsMemCheckRegist(D_003172F0.p84, D_003172F0.hAA);
     GetCD()->readFile(0x1E, D_003172F0.p84, 0, 0);
     GetCD()->f8(0);
@@ -204,14 +204,14 @@ void MsBattleInit(void)
     GetCD()->f10(0x2F);
     D_003172F0.hB0 = GetCD()->f14(5);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p94 = user_malloc(D_003172F0.hB0, 5, D_0056E100, -1);
+    D_003172F0.p94 = user_malloc(D_003172F0.hB0, 5, g_MsKaizouMemLabel, -1);
     MsMemCheckRegist(D_003172F0.p94, D_003172F0.hB0);
     GetCD()->readFile(5, D_003172F0.p94, 0, 0);
     GetCD()->f8(0);
 
     D_003172F0.hAE = GetCD()->f14(6);
     Sg_MemSetAlign(0x40);
-    D_003172F0.p90 = user_malloc(D_003172F0.hAE, 5, D_0056E108, -1);
+    D_003172F0.p90 = user_malloc(D_003172F0.hAE, 5, g_MsSumGrowMemLabel, -1);
     MsMemCheckRegist(D_003172F0.p90, D_003172F0.hAE);
     GetCD()->readFile(6, D_003172F0.p90, 0, 0);
     GetCD()->f8(0);
@@ -257,10 +257,10 @@ void MsBattleInit(void)
     MsBtlScriptRecordShift();
     MsBattleInitAtEvent(0);
     Sg_EffectRoutineEnable(1);
-    if (D_0065FF40 != 0) {
-        MsBattleLabelExe(D_0065FF40, 0, 0);
+    if (g_MsDebugBattleLabel != 0) {
+        MsBattleLabelExe(g_MsDebugBattleLabel, 0, 0);
         if (FFXIsDebug() != 0) {
-            func_204B058(D_003172F0.h1986, D_003172F0.f1988, D_003172F0.f1989, (u32)D_0065FF40 >> 16, D_0065FF40 & 0xFFFF);
+            func_204B058(D_003172F0.h1986, D_003172F0.f1988, D_003172F0.f1989, (u32)g_MsDebugBattleLabel >> 16, g_MsDebugBattleLabel & 0xFFFF);
         }
         D_003172F0.f12 = D_003172F0.f25;
     } else {
@@ -453,10 +453,10 @@ void MsBattleCursorCalc(void) {
     }
 }
 
-extern char D_0065FF48[];
-extern char D_0056E118[];
-extern char D_0056E138[];
-extern char D_0056E140[];
+extern char g_MsSoundProjectBase[];
+extern char g_MsSoundDirPathFmt[];
+extern char g_MsBtlBinMemLabel[];
+extern char g_MsEncounterNameFmt[];
 extern int MsEventEffectFree(void);
 extern int MsBtlListCDpos(int, int *, int *);
 extern int MsBattleExeSetIndex(int, int);
@@ -485,8 +485,8 @@ void MsBattleExe(int flag, int field, int enc, int grp)
     int eff_arg;
 
     if (FFXIsDebug() != 0 && flag == 0) {
-        func_002F0008(D_0065FF48, D_0056E118, D_00319438);
-        SsSetProjectBase(D_0065FF48);
+        func_002F0008(g_MsSoundProjectBase, g_MsSoundDirPathFmt, D_00319438);
+        SsSetProjectBase(g_MsSoundProjectBase);
     }
     MsEventEffectFree();
     D_003172F0.f12 = 0;
@@ -503,7 +503,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         buf = D_003172F0.sceneBanks[0].handle;
         if (buf == 0) {
             Sg_MemSetAlign(0x40);
-            buf = user_malloc(sz, 5, D_0056E138, -1);
+            buf = user_malloc(sz, 5, g_MsBtlBinMemLabel, -1);
             MsMemCheckRegist(buf, sz);
         }
     } else {
@@ -514,7 +514,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         Sg_SetPlayer(0);
         MsBattleFree();
         Sg_MemSetAlign(0x40);
-        buf = user_malloc(sz, 5, D_0056E138, -1);
+        buf = user_malloc(sz, 5, g_MsBtlBinMemLabel, -1);
     }
     {
         BattleSceneBank *bank = &D_003172F0.sceneBanks[1];
@@ -658,7 +658,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         D_003172F0.encounterName[i] = D_003172F0.currentField->name[i];
     }
     D_003172F0.encounterName[i] = 0;
-    func_002F0008(D_003172F0.encounterName, D_0056E140, D_003172F0.encounterName, D_003172F0.currentMember->sceneId);
+    func_002F0008(D_003172F0.encounterName, g_MsEncounterNameFmt, D_003172F0.encounterName, D_003172F0.currentMember->sceneId);
     if (flag != 0) {
         D_003172F0.battlePhase = 5;
     } else {
@@ -751,7 +751,7 @@ int MsBattleStartReady(void) {
 }
 
 s8 MsBattleGetMapCircleOn(void) {
-    return D_0031733B;
+    return g_BtlMapCircleOn;
 }
 
 extern s32 Sg_FadeInW(int);
@@ -808,7 +808,7 @@ int MsBattleEncountExe(int field_id, int enc, float dt)
                     if (r < sum) {
                         if (D_003172F0.f27 != 0) {
                             Sg_FadeInW(3);
-                            D_003194D0.menu.battleCount++;
+                            g_SaveData.menu.battleCount++;
                         } else {
                             D_003172F0.f12 = 1;
                         }
@@ -905,7 +905,7 @@ int Enc_SetGroupWeight(int a, int v) {
 }
 
 int MsBattleCheck(void) {
-    if (MsBattleGetStatus() != 0 || D_00317302 != 0) {
+    if (MsBattleGetStatus() != 0 || g_BtlEncountRequest != 0) {
         return 1;
     }
     return 0;
@@ -1196,7 +1196,7 @@ u8 *MsBattleGetFontAddress(void) {
 }
 
 u8 func_001AF348(void) {
-    return D_003173F4;
+    return g_BtlStartedByScript;
 }
 
 int MsGetBattleScene(void) {
@@ -1239,7 +1239,7 @@ int MsBattleReadDataNB(int reset) {
     if (MsGetCheckEnglish()) {
         int cur = func_001BD360();
 
-        if (cur != D_0065FF44) {
+        if (cur != g_MsBattleDataLang) {
             r = -1;
             if (reset == 0) {
                 g_MsBattleReadState = 0;
@@ -1284,7 +1284,7 @@ int MsBattleReadDataNB(int reset) {
                 g_MsBattleReadState = 7;
                 break;
             default:
-                D_0065FF44 = cur;
+                g_MsBattleDataLang = cur;
                 r = 0;
                 break;
             }
@@ -1302,7 +1302,7 @@ int Kernel_LoadTables(int which) {
         D_003172F0.h98 = MsGetFileSize(13, 7, 2);
         if (D_003172F0.p5C == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.p5C = user_malloc(D_003172F0.h98, 5, D_0056E170, -1);
+            D_003172F0.p5C = user_malloc(D_003172F0.h98, 5, g_MsCommandMemLabel, -1);
             MsMemCheckRegist(D_003172F0.p5C, D_003172F0.h98);
         }
         GetCD()->readFile(2, D_003172F0.p5C, 0, 0);
@@ -1311,7 +1311,7 @@ int Kernel_LoadTables(int which) {
         D_003172F0.h9A = MsGetFileSize(13, 7, 8);
         if (D_003172F0.playerTable == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.playerTable = user_malloc(D_003172F0.h9A, 5, D_0056E178, -1);
+            D_003172F0.playerTable = user_malloc(D_003172F0.h9A, 5, g_MsPlyRomMemLabel, -1);
             MsMemCheckRegist(D_003172F0.playerTable, D_003172F0.h9A);
         }
         GetCD()->readFile(8, D_003172F0.playerTable, 0, 0);
@@ -1320,7 +1320,7 @@ int Kernel_LoadTables(int which) {
         D_003172F0.hA0 = MsGetFileSize(13, 7, 9);
         if (D_003172F0.autoAbilityTable == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.autoAbilityTable = user_malloc(D_003172F0.hA0, 5, D_0056E180, -1);
+            D_003172F0.autoAbilityTable = user_malloc(D_003172F0.hA0, 5, g_MsAutoAbilityMemLabel, -1);
             MsMemCheckRegist(D_003172F0.autoAbilityTable, D_003172F0.hA0);
         }
         GetCD()->readFile(9, D_003172F0.autoAbilityTable, 0, 0);
@@ -1329,7 +1329,7 @@ int Kernel_LoadTables(int which) {
         D_003172F0.h9E = MsGetFileSize(13, 7, 13);
         if (D_003172F0.p70 == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.p70 = user_malloc(D_003172F0.h9E, 5, D_0056E190, -1);
+            D_003172F0.p70 = user_malloc(D_003172F0.h9E, 5, g_MsItemMemLabel, -1);
             MsMemCheckRegist(D_003172F0.p70, D_003172F0.h9E);
         }
         GetCD()->readFile(13, D_003172F0.p70, 0, 0);
@@ -1338,7 +1338,7 @@ int Kernel_LoadTables(int which) {
         id = MsGetFileSize(13, 7, 19);
         if (D_003172F0.p60 == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.p60 = user_malloc(id, 5, D_0056E198, -1);
+            D_003172F0.p60 = user_malloc(id, 5, g_MsMonMagic1MemLabel, -1);
             MsMemCheckRegist(D_003172F0.p60, id);
         }
         GetCD()->readFile(19, D_003172F0.p60, 0, 0);
@@ -1347,7 +1347,7 @@ int Kernel_LoadTables(int which) {
         id = MsGetFileSize(13, 7, 20);
         if (D_003172F0.p64 == 0) {
             Sg_MemSetAlign(0x40);
-            D_003172F0.p64 = user_malloc(id, 5, D_0056E1A8, -1);
+            D_003172F0.p64 = user_malloc(id, 5, g_MsMonMagic2MemLabel, -1);
             MsMemCheckRegist(D_003172F0.p64, id);
         }
         GetCD()->readFile(20, D_003172F0.p64, 0, 0);
@@ -1360,7 +1360,7 @@ int Kernel_LoadTables(int which) {
 }
 
 int func_001AF948(int idx) {
-    s8 v = D_003172E0[idx];
+    s8 v = g_MsMenuTextPreloadIds[idx];
     int r = 0;
     if (v >= 0) {
         r = -1;

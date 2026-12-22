@@ -5,8 +5,8 @@
 #include "ffx/menu_caption.h"
 #include "ffx/menu_popup.h"
 
-extern char D_00570348[];
-extern char D_00570350[];
+extern char g_TOValueWidthFmtFmt[];
+extern char g_TOValueToMesFmt[];
 
 void TOValueToMesFontL(int val, void *out, int width)
 {
@@ -16,10 +16,10 @@ void TOValueToMesFontL(int val, void *out, int width)
     int i;
 
     if (width > 0) {
-        func_002F0008(fmt, D_00570348, width);
+        func_002F0008(fmt, g_TOValueWidthFmtFmt, width);
         func_002F0008(buf, fmt, val);
     } else {
-        func_002F0008(buf, D_00570350, val);
+        func_002F0008(buf, g_TOValueToMesFmt, val);
     }
     for (i = 0; (u32)i < func_002F0840(buf); i++) {
         if (buf[i] >= '0' && buf[i] <= '9') {
@@ -54,7 +54,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
     val = val < 0 ? 0 : val;
 
     if (mode == 0) {
-        func_002F0008(buf, D_00570350, val);
+        func_002F0008(buf, g_TOValueToMesFmt, val);
         len = func_002F0840(buf);
         if (len > width) {
             register int off __asm__("$3") = width << 2; /* DEBT(REG): pin to match ee-gcc allocation */
@@ -63,7 +63,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
             __asm__("" : "+r"(mode)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
             rem = val % div;
             val = rem;
-            func_002F0008(buf, D_00570350, val);
+            func_002F0008(buf, g_TOValueToMesFmt, val);
             len = func_002F0840(buf);
         }
         if (len < width) {
@@ -94,7 +94,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
         register int raw __asm__("$4") = *tp; /* DEBT(REG): pin to match ee-gcc allocation */
         register int max __asm__("$3") = raw - 1; /* DEBT(REG): pin to match ee-gcc allocation */
         val = val > max ? max : val < 0 ? 0 : val;
-        func_002F0008(buf, D_00570350, val);
+        func_002F0008(buf, g_TOValueToMesFmt, val);
         len = func_002F0840(buf);
         if (len < width) {
             len = width - len;
@@ -243,7 +243,7 @@ int TOIsMessageStatus3Pressed(int a)
 int func_00207F20(void)
 {
     if (TOGetTableKind(7) == 2) {
-        return D_00668FEA;
+        return g_TOMsgSelectBufA7Cursor;
     }
     return -1;
 }

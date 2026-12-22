@@ -305,7 +305,7 @@ typedef struct Rec0E {
 } Rec0E;
 extern Rec0E g_BtlEndListEntries[];
 
-/* 8-byte entry of the D_00692928 queue (4 entries); DEBT(NAME): fields named by offset */
+/* 8-byte entry of the g_TOBtlCursorQueue queue (4 entries); DEBT(NAME): fields named by offset */
 typedef struct Ent8 { s16 h0; s16 h2; s16 h4; s16 h6; } Ent8;
 
 /* One 16-byte GS/DMA packet quadword. It is a union because the display-list code writes it through the union

@@ -10,7 +10,7 @@
 Chr *Ch_WorkSwap(Chr *pool);
 
 void AtelInitBattleEndStatus(void) {
-    D_0058E3F8 = ATEL_END_DEFAULT;
+    g_AtelBattleEndStatus = ATEL_END_DEFAULT;
 }
 
 typedef struct Str5 {
@@ -39,7 +39,7 @@ void AtelInitTotal(void)
     int i;
 
     TkInitMessageSpeed();
-    if (D_00576479 != 0) {
+    if (g_FFXPcFlag != 0) {
         Str5 s1 = g_AtelInitNameFromLang1Src;
         Str5 s2 = g_AtelInitNameToLang1Src;
         Atel_NameFromLang1(s1.b, buf);
@@ -70,7 +70,7 @@ void AtelInitTotal(void)
     g_AtelErrorCount = 0;
     g_AtelPlayTimeFrames = 0;
     ((s32 (*)(s32, void (*)(void)))TkSetThreadFunc)(2, Atel_PlayTimeUpdate);
-    D_0058E3F8 = ATEL_END_DEFAULT;
+    g_AtelBattleEndStatus = ATEL_END_DEFAULT;
     AtelSetEffectState(0);
     AtelRegistEventHooks(0, 0);
     for (i = 0; i < 16; i++) {
@@ -315,7 +315,7 @@ again:
             SndMusicStop(0x8A);
             SndMusicClear(0x8A);
         }
-        if (AtelGetMusicNumber() >= 0 && !(D_0058E3F8 & 0x400) && AtelGetMusicNumber() != 0x10) {
+        if (AtelGetMusicNumber() >= 0 && !(g_AtelBattleEndStatus & 0x400) && AtelGetMusicNumber() != 0x10) {
             SndMusicReplayPointSet();
             SndMusicStop(AtelGetMusicNumber());
             SndMusicClear(AtelGetMusicNumber());
@@ -365,7 +365,7 @@ again:
 
 void AtelEventSetUpForBattleMusic(void)
 {
-    if (!(D_0058E3F8 & 0x400)) {
+    if (!(g_AtelBattleEndStatus & 0x400)) {
         g_AtelBattleMusicSetUpFlag = 1;
     } else {
         g_AtelBattleMusicSetUpFlag = 0;
@@ -382,8 +382,8 @@ void func_001463F0(int unused)
     TkSndSetStandbyVoice(0);
     if (func_001AF348() == 0) {
         SaveData *p = TkGetSaveEventAddress();
-        D_0058E3F8 &= ~ATEL_END_NO_WINDOW_FADE;
-        D_0058E3F8 |= p->battleEnd;
+        g_AtelBattleEndStatus &= ~ATEL_END_NO_WINDOW_FADE;
+        g_AtelBattleEndStatus |= p->battleEnd;
     }
     AtelEventSetUpForBattleMusic();
     TkSetVibrateMaskBit(1, 0);
@@ -1176,14 +1176,14 @@ void AtelRegistBattleEndCamera(void)
 
 void AtelSetEncountBattleEndStatus(AtelBattleEndStatus status, s32 b, s32 c)
 {
-    D_0058E3F8 = status;
-    D_0058E400 = b;
+    g_AtelBattleEndStatus = status;
+    g_AtelBattleEndStatusArg1 = b;
     g_AtelBattleEndStatusArg2 = c;
 }
 
 int func_00147D58(void)
 {
-    if (D_0058E3F8 & 0x8000) {
+    if (g_AtelBattleEndStatus & 0x8000) {
         return 0;
     }
     return 1;
@@ -1191,7 +1191,7 @@ int func_00147D58(void)
 
 int AtelGetStatusWinFadeOut(void)
 {
-    if (D_0058E3F8 & ATEL_END_NO_WINDOW_FADE) {
+    if (g_AtelBattleEndStatus & ATEL_END_NO_WINDOW_FADE) {
         return 0;
     }
     return 1;
@@ -1199,7 +1199,7 @@ int AtelGetStatusWinFadeOut(void)
 
 int AtelGetPlayStatusFanfare(void)
 {
-    if (D_0058E3F8 & ATEL_END_NO_FANFARE) {
+    if (g_AtelBattleEndStatus & ATEL_END_NO_FANFARE) {
         return 0;
     }
     return 1;
@@ -1207,7 +1207,7 @@ int AtelGetPlayStatusFanfare(void)
 
 int AtelGetPlayStatusGameOver(void)
 {
-    if (D_0058E3F8 & ATEL_END_NO_GAME_OVER) {
+    if (g_AtelBattleEndStatus & ATEL_END_NO_GAME_OVER) {
         return 0;
     }
     return 1;
@@ -1247,7 +1247,7 @@ int func_00147E18(void) {
 }
 
 int func_00147E28(void) {
-    return (D_0058E3F8 & ATEL_END_MODE_MASK) == 0;
+    return (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) == 0;
 }
 
 int func_00147E38(void)
@@ -1443,7 +1443,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
         AtelResetForSoftReset();
     } else {
         saved = AtelChangeCurrentCtrl(0);
-        g_AtelBattleEndKeepStatus = D_0058E3F8;
+        g_AtelBattleEndKeepStatus = g_AtelBattleEndStatus;
         if (d == 1 && AtelGetPlayStatusGameOver()) {
             AtelResetForGameOver();
         } else {
@@ -1457,17 +1457,17 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
             }
             if (a == 1) {
                 D_0058E3D8->flags.u = (D_0058E3D8->flags.u & 0xFCFFFFFF) | 0x2000000;
-                if (!(D_0058E3F8 & 0x4000)) {
+                if (!(g_AtelBattleEndStatus & 0x4000)) {
                     AtelRegistBattleEndCamera();
                 }
-                switch (D_0058E3F8 & ATEL_END_MODE_MASK) {
+                switch (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) {
                 case 2:
                     AtelRegistMusicNumber(-1);
-                    AtelRegistBattleEndMovie(D_0058E400, g_AtelBattleEndStatusArg2);
+                    AtelRegistBattleEndMovie(g_AtelBattleEndStatusArg1, g_AtelBattleEndStatusArg2);
                     break;
                 case 3:
                 case 4:
-                    func_00147C38(D_0058E400, g_AtelBattleEndStatusArg2);
+                    func_00147C38(g_AtelBattleEndStatusArg1, g_AtelBattleEndStatusArg2);
                     break;
                 case 1:
                     break;
@@ -1486,7 +1486,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
             AtelRegistBattleEndSepStep();
             Atel_BattleEndMapStart(c);
             AtelRegistBattleEndChrReg();
-            if (a == 1 && (D_0058E3F8 & ATEL_END_MODE_MASK) == 3) {
+            if (a == 1 && (g_AtelBattleEndStatus & ATEL_END_MODE_MASK) == 3) {
                 func_00147CC0();
             }
             AtelRegistBattleEndDone(ok);
@@ -1495,7 +1495,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
                 g_AtelBattleEndKeepStatus &= ~ATEL_END_MODE_MASK;
             }
         }
-        D_0058E3F8 = ATEL_END_DEFAULT;
+        g_AtelBattleEndStatus = ATEL_END_DEFAULT;
         func_00135E28(0);
         AtelSetCurrentCtrl(saved);
     }

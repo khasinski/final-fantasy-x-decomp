@@ -278,11 +278,11 @@ extern char g_YiAssertBannerStr[];
 extern char g_YiAssertFileFmt[];
 extern char g_YiAssertMsgBeginStr[];
 extern char g_YiAssertMsgEndStr[];
-extern char D_0056C3A0[];
+extern char g_YiAssertAbortMsg[];
 extern char g_YiAssertTitleStr[];
 
 extern const YiColor g_YiColorTransGray;
-extern const YiColor D_0056C3C8;
+extern const YiColor g_YiColorTransDarkGray;
 extern const YiColor g_YiColorTransGreen;
 extern const YiColor g_YiColorTransRed;
 extern const YiColor g_YiColorTransBlue;
@@ -388,7 +388,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
     {
       return;
     }
-    func_002EF240(D_0056C3A0);
+    func_002EF240(g_YiAssertAbortMsg);
     func_002EA328(1);
   }
   func_002DA610(0, 0);
@@ -518,7 +518,7 @@ void func_00179A10(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
     u64 x0;
 
     c1 = g_YiColorTransGray;
-    c2 = D_0056C3C8;
+    c2 = g_YiColorTransDarkGray;
     c3 = g_YiColorTransGreen;
     c4 = g_YiColorTransRed;
     c5 = g_YiColorTransBlue;

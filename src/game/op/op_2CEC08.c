@@ -21,8 +21,8 @@
         : : "r"(q) : "$2", "memory"); \
 } while (0)
 
-extern s32 D_004F3FD0;
-extern s32 D_004F4010;
+extern s32 g_OpCameraMatrix;
+extern s32 g_OpScreenMatrix;
 void sceVu0ApplyMatrix(void *, void *, void *);
 void sceVu0MulMatrix(void *, const void *, const void *);
 void op_rot_m(void *, void *, void *);
@@ -46,8 +46,8 @@ void op_shape_draw_at(void *a0, void *a1, void *a2) {
     OpPos4 *pos = a2;
     UNIT_MAT(q);
     pos->w = 0x3F800000;
-    sceVu0ApplyMatrix(&q[3], &D_004F3FD0, pos);
-    sceVu0MulMatrix(q, &D_004F4010, q);
+    sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
+    sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
     ctx->secondMatrix = 0;
     ctx->matrix = q;
     op_shape_draw(a0, ctx);
@@ -59,8 +59,8 @@ void op_shape_draw_at_dual(void *a0, void *a1, void *a2) {
     OpPos4 *pos = a2;
     UNIT_MAT(q);
     pos->w = 0x3F800000;
-    sceVu0ApplyMatrix(&q[3], &D_004F3FD0, pos);
-    sceVu0MulMatrix(q, &D_004F4010, q);
+    sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
+    sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
     ctx->matrix = q;
     ctx->secondMatrix = q;
     op_shape_draw_dual(a0, ctx);
@@ -74,8 +74,8 @@ void op_shape_draw_at_rot_dual(void *a0, void *a1, void *a2, void *a3) {
     UNIT_MAT(q);
     op_rot_m(q, q, a3);
     pos->w = 0x3F800000;
-    sceVu0ApplyMatrix(&q[3], &D_004F3FD0, pos);
-    sceVu0MulMatrix(q, &D_004F4010, q);
+    sceVu0ApplyMatrix(&q[3], &g_OpCameraMatrix, pos);
+    sceVu0MulMatrix(q, &g_OpScreenMatrix, q);
     ctx->matrix = q;
     ctx->secondMatrix = q;
     op_shape_draw_dual(a0, ctx);

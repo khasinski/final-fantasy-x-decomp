@@ -266,12 +266,12 @@ void op_clut_dma_upload(u8 *addr, int n_, int tbp_, int flag)
 #undef ORD
 
 
-extern char D_00575F40[];
-extern char D_00575F68[];
-extern char D_00575F78[];
-extern char D_00575F88[];
-extern char D_00575F98[];
-extern char D_00575FA8[];
+extern char g_OpOef2TextureLoadErrMsg[];
+extern char g_OpTexcuevDumpLabel[];
+extern char g_OpTexcuevDumpLabel10[];
+extern char g_OpTexcuevDumpLabel110[];
+extern char g_OpTexcuevDumpLabel150[];
+extern char g_OpAllRegDumpLabel[];
 void op_texflush(void);
 void func_002EA328(int) __attribute__((noreturn));
 
@@ -326,12 +326,12 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
                          :
                          : "r"(dump)
                          : "memory");
-        DebugPrintf(D_00575F40);
-        op_dump_words_32(&g_OpOef2TexClutOvlSet, D_00575F68);
-        op_dump_words_256(g_OpOef2TexClutOvlSet.masks, D_00575F78);
-        op_dump_words_64(g_OpOef2TexClutOvlSet.kinds, D_00575F88);
-        op_dump_words_256(g_OpOef2TexClutOvlSet.resources, D_00575F98);
-        op_dump_words_128(dump, D_00575FA8);
+        DebugPrintf(g_OpOef2TextureLoadErrMsg);
+        op_dump_words_32(&g_OpOef2TexClutOvlSet, g_OpTexcuevDumpLabel);
+        op_dump_words_256(g_OpOef2TexClutOvlSet.masks, g_OpTexcuevDumpLabel10);
+        op_dump_words_64(g_OpOef2TexClutOvlSet.kinds, g_OpTexcuevDumpLabel110);
+        op_dump_words_256(g_OpOef2TexClutOvlSet.resources, g_OpTexcuevDumpLabel150);
+        op_dump_words_128(dump, g_OpAllRegDumpLabel);
         func_002EA328(1);
     }
     w = t->width;
@@ -379,11 +379,11 @@ void op_oef2_texture_load(Oef2Texture *t, int flag)
 }
 
 
-extern char D_00575FB0[];
+extern char g_OpOef2ClutLoadErrMsg[];
 void op_oef2_clut_load(Oef2Clut *p, int a)
 {
     if (p->data == 0) {
-        DebugPrintf(D_00575FB0);
+        DebugPrintf(g_OpOef2ClutLoadErrMsg);
         func_002EA328(1);
     }
     op_clut_dma_upload(p->data, p->paletteCount, p->address, a);
@@ -644,7 +644,7 @@ void *func_002CFC70(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
     return cur + 0x10;
 }
 
-extern u8 D_004F45D0[];
+extern u8 g_OpPsmBlockSizeTable[];
 
 int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
 {
@@ -677,7 +677,7 @@ int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
 
     x0_end = x0 + w0;
     y0_end = y0 + h0;
-    tbp0_end = tbp0 + ((bw0 * h0 * D_004F45D0[psm0]) / 4096) - 1;
+    tbp0_end = tbp0 + ((bw0 * h0 * g_OpPsmBlockSizeTable[psm0]) / 4096) - 1;
 
     for (i = 0; i < OEF2_QUEUE_CAPACITY; i++) {
         if (slots->masks[i] & mask) {
@@ -704,7 +704,7 @@ int op_oef2_tex_clut_ovl_add(void *arg0, int mask, int kind)
                 tbp1 = q->address;
             }
 
-            tbp1_end = tbp1 + ((bw1 * h1 * D_004F45D0[psm1]) / 4096) - 1;
+            tbp1_end = tbp1 + ((bw1 * h1 * g_OpPsmBlockSizeTable[psm1]) / 4096) - 1;
             if ((tbp1 >= tbp0 && tbp0_end >= tbp1) || (tbp1 < tbp0 && tbp1_end >= tbp0)) {
                 if (tbp0 == tbp1 && bw0 == bw1) {
                     if (x1 >= x0 ? (x0_end < x1) : (x1 + w1 < x0)) {
@@ -768,7 +768,7 @@ int op_oef2_tex_cue(Oef2Texture *p, int mask)
     }
     tbp = p->header.word & 0x3FFF;
     if (tbp < 0x3800 || tbp >= 0x3C00) {
-        if (D_00703FF6 != 0) {
+        if (g_OpTexVdispLoadTrigger != 0) {
             if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_TEXTURE) >= 0) {
                 goto ok; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -802,7 +802,7 @@ int op_oef2_clut_cue(Oef2Clut *p, int mask)
         return -1;
     }
     if ((u16)(p->address - 0x3800) >= 0x400) {
-        if (D_00703FF6 != 0) {
+        if (g_OpTexVdispLoadTrigger != 0) {
             if (op_oef2_tex_clut_ovl_add(p, mask, OEF2_CLUT) >= 0) {
                 goto ok; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -929,7 +929,7 @@ void op_oef2_tex_clut_cue_trans(int a)
 
 void op_oef2_tex_clut_ovl_trans(u32 mask)
 {
-    if (D_00703FF6 != 0) {
+    if (g_OpTexVdispLoadTrigger != 0) {
         Oef2ResidentSet *d = &g_OpOef2TexClutOvlSet;
         int i;
 
@@ -965,7 +965,7 @@ void op_oef2_tex_clut_ovl_clear(u32 mask)
     d->limit = last + 1;
 }
 
-extern u8 D_00703FF4;
+extern u8 g_OpFrameTexFullSize;
 
 
 
@@ -980,7 +980,7 @@ void op_oef2_tex0_get(Oef2Hdr *resource, s16 id, Oef2TextureCopy *out)
         out->quadwords[1] = p[1];
         return;
     }
-    if (D_00703FF4 != 0) {
+    if (g_OpFrameTexFullSize != 0) {
         if (id == -0x8000) {
             out->packed.tex0 = 0x264A21A00;
             out->texture.format = 10;
@@ -1039,14 +1039,14 @@ void op_clutinfo_copy(u_long128 *d, u_long128 *s)
 void func_002D0938(void) {
 }
 
-extern u8 D_00518D40[];
+extern u8 g_OpEtTexOef2[];
 
 void op_et_tex_load(void) {
     u8 *base;
     int i;
 
     if (D_00703FF0.b[3] != 0) {
-        base = D_00518D40;
+        base = g_OpEtTexOef2;
         op_oef2_set2(base);
         for (i = 0; i < 6; i++) {
             op_oef2_texture_load(op_oef2_a_get((struct Oef2Hdr *)base, 2, i), 1);
@@ -1056,7 +1056,7 @@ void op_et_tex_load(void) {
 }
 
 void op_tex_vdisp_load_triger(u8 a) {
-    D_00703FF6 = a;
+    g_OpTexVdispLoadTrigger = a;
 }
 
 extern u8 g_OpEtTexLoadTrigger;

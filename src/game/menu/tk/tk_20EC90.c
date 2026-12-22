@@ -175,7 +175,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
     x = UI_LERP(a->x, b->x, t);
     y = UI_LERP(a->y, b->y, t);
     if (flags & UI_PRIM_SCREEN) {
-        x += D_00690288;
+        x += g_TkMenuSceneOffsetX;
         y += g_TkMenuSceneOffsetY;
     }
     switch (kind) {
@@ -197,7 +197,7 @@ void MenuScene_KeyLerp(u16 flags, UiPrim *a, UiPrim *b, float t)
         int p12 = UI_LERP(a->p12, b->p12, t);
 
         if (flags & UI_PRIM_SCREEN) {
-            p10 += D_00690288;
+            p10 += g_TkMenuSceneOffsetX;
             p12 += g_TkMenuSceneOffsetY;
         }
         s1.col0 = col0;
@@ -344,7 +344,7 @@ void MenuScene_KeyPick(u16 *code, MenuTrack *an, int t, int dur)
 
 u16 *MenuScene_TrackAdvance(u16 *pc, MenuTrack *a, int op, int flag)
 {
-    u8 *st = &D_00324978[op];
+    u8 *st = &g_TkMenuSceneOpLengthTable[op];
     u16 *r = pc + *st;
 
     if (flag) {
@@ -481,7 +481,7 @@ int TkMenuExecScene(int a, int idx)
         return 0;
     }
     res = 0;
-    D_00690288 = e->x;
+    g_TkMenuSceneOffsetX = e->x;
     g_TkMenuSceneOffsetY = e->y;
     root = TkMenuGetSceneDataAdrs(a);
     ofs = (s32 *)((u8 *)root + root->commandTable);

@@ -232,7 +232,7 @@ void func_0026CAE8(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
         s64 xy = position->xy;
         float z = position->z;
         o->position.paired.xy = xy;
-        view = D_006A39B0;
+        view = g_pppWorldViewMatrix;
         translation = &local[3];
         local[3].z = z;
     }
@@ -251,7 +251,7 @@ void func_0026CAE8(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
                      : "r"(translation), "r"(view)
                      : "memory");
     result = o->m50;
-    projection = D_006A3A70;
+    projection = g_pppScreenMatrix;
     VU0_ABM_MUL_MATRIX(result, projection, local);
 }
 

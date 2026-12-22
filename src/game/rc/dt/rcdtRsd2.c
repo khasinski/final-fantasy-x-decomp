@@ -499,7 +499,7 @@ void rcdtRsdLoad_LoadPly(RsdData *d, char *file) {
             rcdtChunkDelete(blk);
         }
         rcPrint(g_RcdtErrorFmt, g_RcdtSrcFileName, 180);
-        rcPrint(D_0056DC88);
+        rcPrint(g_RcdtRsdLoadPlyNotFoundMsg);
         return;
     }
     rd = rcdtParseNew();
@@ -582,7 +582,7 @@ void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
             rcdtChunkDelete(blk);
         }
         rcPrint(g_RcdtErrorFmt, g_RcdtSrcFileName, 301);
-        rcPrint(D_0056DCC0);
+        rcPrint(g_RcdtRsdLoadMatRsdNotFoundMsg);
         return;
     }
     rd = rcdtParseNew();
@@ -593,7 +593,7 @@ void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file) {
     }
     n = rcdtParseGetInt(rd);
     if (n != d->nprim) {
-        rcPrint(D_0056DCF0, D_0056DD18, g_RcdtSrcFileName, 316);
+        rcPrint(g_RcdtRsdAssertFmt, g_RcdtRsdAssertPolygonCount, g_RcdtSrcFileName, 316);
     }
     p = d->prim;
     for (i = 0; i < n; i++) {
@@ -690,7 +690,7 @@ void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file) {
             rcdtChunkDelete(blk);
         }
         rcPrint(g_RcdtErrorFmt, g_RcdtSrcFileName, 436);
-        rcPrint(D_0056DD88);
+        rcPrint(g_RcdtRsdLoadMatRsd2NotFoundMsg);
         return;
     }
     rd = rcdtParseNew();
@@ -701,7 +701,7 @@ void rcdtRsdLoad_LoadMatRsd2(RsdData *d, char *file) {
     }
     n = rcdtParseGetInt(rd);
     if (n != d->nprim) {
-        rcPrint(D_0056DCF0, D_0056DD18, g_RcdtSrcFileName, 450);
+        rcPrint(g_RcdtRsdAssertFmt, g_RcdtRsdAssertPolygonCount, g_RcdtSrcFileName, 450);
     }
     p = d->prim;
     for (i = 0; i < n; i++) {

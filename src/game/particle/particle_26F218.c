@@ -16,7 +16,7 @@ void pppRandCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     u8 *dst;
     float *v;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             if (k->range != 0) {
@@ -48,7 +48,7 @@ void pppRandUpCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     u8 *dst;
     float *v;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             if (k->range != 0) {
@@ -78,7 +78,7 @@ void pppRandDownCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     u8 *dst;
     float *v;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             a = -a;
@@ -109,7 +109,7 @@ void pppRandHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
     u16 *dst;
     float *v;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             if (k->range != 0) {
@@ -141,7 +141,7 @@ void pppRandUpHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
     u16 *dst;
     float *v;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             if (k->range != 0) {
@@ -171,7 +171,7 @@ void pppRandDownHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
     u16 *dst;
     float *v;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             float a = particleKeyRandom();
             a = -a;
@@ -217,7 +217,7 @@ void pppSRandFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     float *v;
     float *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandFV_Draw(k->range);

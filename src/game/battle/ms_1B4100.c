@@ -20,11 +20,11 @@ void MsBtlChrInitMem(void) {
 }
 
 void MsBtlChrGetMem(void) {
-    void *p = user_malloc(0x17DB0, 5, D_0056E370, -1);
+    void *p = user_malloc(0x17DB0, 5, g_MsBtlChrMemLabel, -1);
 
     g_MsBtlChrMemBase = p;
     g_MsBtlMonTable = (BtlChr *)((u8 *)p + 0xF640);
-    g_MsBtlChrWeaponMem = user_malloc(0x1360, 5, D_0056E378, -1);
+    g_MsBtlChrWeaponMem = user_malloc(0x1360, 5, g_MsBtlWeaponMemLabel, -1);
     MsBtlChrInit();
 }
 
@@ -199,7 +199,7 @@ void MsBtlChrInfoFree(BtlChr *chr) {
     chr->effectResource = 0;
 }
 
-extern s8 D_003193FA;
+extern s8 g_BtlPlaceChrsOnRead;
 extern void MsSetChrEngine(Chr *chr, BtlChr *c);
 
 
@@ -222,7 +222,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
     }
     Ch_SetBattleChrNum(chr, id);
     MsSetChrHeight(id);
-    if (created != 0 || D_003193FA != 0 || c->f1C6 != 0) {
+    if (created != 0 || g_BtlPlaceChrsOnRead != 0 || c->f1C6 != 0) {
         MsGetChrBtlPos(id, pos);
         Ch_SetPos3(chr, pos[0], pos[1], pos[2]);
         Ch_ClothReset(chr);

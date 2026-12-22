@@ -22,20 +22,20 @@
 u8 *MsGetTargetRandomList(int id, int *cnt, int mode);
 u8 *MsGetTargetList(int id, int *cnt);
 
-extern s8 D_00373550;
-extern u16 D_00373560[];
+extern s8 g_OpuEtInitBusy;
+extern u16 g_OpuEtDummyEntryPc[];
 extern char g_OpuEtHeapBuf[];
-extern char D_00574AD0[];
-extern char D_00574B10[];
-extern char D_00574B90[];
-extern char D_005750E8[];
-extern char D_00575280[];
-extern u8 D_00703FF5;
+extern char g_OpEtMonsterInitExistFmt[];
+extern char g_OpEtMonsterInitEffectFmt[];
+extern char g_OpEtMonsterInitEffectExistFmt[];
+extern char g_OpusCheckChrStatusEnNoChrMsg[];
+extern char g_OpEtBind2OnFmt[];
+extern u8 g_OpEtBindEffOff;
 
 OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool *obj, int capacity, int unused, int effectKey);
 void *op_heap_init(void *buf, int size);
 int op_et_monster_add(struct Oef2Hdr *h);
-int opus_chr_index_map(OpCharacterRemap *remap);
+int opus_check_chr_status_en(OpCharacterRemap *remap);
 void opus_change_chr_status_en(void);
 void opus_change_osu_en_by_chr_status(OpusPool *o);
 void op_et_eff_init_all(void);
@@ -43,34 +43,34 @@ void opus_change_eff_status_en(void);
 void opus_free_eff_status(int key);
 void func_002EA328(int);
 
-extern char D_005746E0[];
-extern char D_00574700[];
-extern char D_00574718[];
-extern char D_00574730[];
-extern char D_00574750[];
-extern char D_00574768[];
-extern char D_00574780[];
-extern char D_005747A0[];
-extern char D_005747C8[];
-extern char D_00574830[];
-extern char D_00574848[];
-extern char D_00574860[];
-extern char D_00574880[];
-extern char D_00574898[];
-extern char D_005748B0[];
-extern char D_005748D0[];
-extern char D_005748F0[];
-extern char D_00574910[];
-extern char D_00574928[];
-extern char D_00574940[];
-extern char D_00574958[];
-extern char D_005749B8[];
-extern char D_005749D0[];
-extern char D_005749E8[];
-extern char D_00574A08[];
-extern char D_00574A28[];
-extern char D_00574A48[];
-extern char D_00574A60[];
+extern char g_OpuCodeNameVpEnCenterMsg[];
+extern char g_OpuCodeNameVpEnAllMsg[];
+extern char g_OpuCodeNameVpEnBaseMsg[];
+extern char g_OpuCodeNameVpEnAllExMsg[];
+extern char g_OpuCodeNameEnMoveOnMsg[];
+extern char g_OpuCodeNameEnMoveOffMsg[];
+extern char g_OpuCodeNameEnMoveBaseMsg[];
+extern char g_OpuCodeNameMoveNormalTargetMsg[];
+extern char g_OpuCodeNameMoveNormalBaseMsg[];
+extern char g_OpuCodeNameREnNormalMsg[];
+extern char g_OpuCodeNameREnAllGwMsg[];
+extern char g_OpuCodeNameREnBaseGwMsg[];
+extern char g_OpuCodeNameVpYGroundMsg[];
+extern char g_OpuCodeNameVpYFlyMsg[];
+extern char g_OpuCodeNameVpMapCenterMsg[];
+extern char g_OpuCodeNamePyBleGroundMsg[];
+extern char g_OpuCodeNamePyBgeGroundMsg[];
+extern char g_OpuCodeNameEffectMsg[];
+extern char g_OpuCodeNameEnNoMoveJMsg[];
+extern char g_OpuCodeNameEnNoJumpJMsg[];
+extern char g_OpuCodeNameSloopDamagecMsg[];
+extern char g_OpuCodeNameDamageMsg[];
+extern char g_OpuCodeNameDeathMsg[];
+extern char g_OpuCodeNamePrimOvlAreaMsg[];
+extern char g_OpuCodeNamePrimOvlAreaOffMsg[];
+extern char g_OpuCodeNamePartCharaScaleMsg[];
+extern char g_OpuCodeNameMotionIdleMsg[];
+extern char g_OpuCodeNameMotionIdleDeathMsg[];
 
 void func_002967E8(void *thread, u16 *pc)
 {
@@ -90,116 +90,116 @@ void func_002967E8(void *thread, u16 *pc)
         case 0x5F:
             switch (hi) {
             case 0x1000:
-                DebugPrintf(D_005746E0);
+                DebugPrintf(g_OpuCodeNameVpEnCenterMsg);
                 return;
             case 0x2000:
-                DebugPrintf(D_00574700);
+                DebugPrintf(g_OpuCodeNameVpEnAllMsg);
                 return;
             case 0x3000:
-                DebugPrintf(D_00574718);
+                DebugPrintf(g_OpuCodeNameVpEnBaseMsg);
                 return;
             case 0x5000:
-                DebugPrintf(D_00574730);
+                DebugPrintf(g_OpuCodeNameVpEnAllExMsg);
                 return;
             }
         case 0x48:
             switch (hi) {
             case 0x3000:
-                DebugPrintf(D_00574750);
+                DebugPrintf(g_OpuCodeNameEnMoveOnMsg);
                 return;
             case 0x4000:
-                DebugPrintf(D_00574768);
+                DebugPrintf(g_OpuCodeNameEnMoveOffMsg);
                 return;
             case 0x5000:
-                DebugPrintf(D_00574780);
+                DebugPrintf(g_OpuCodeNameEnMoveBaseMsg);
                 return;
             case 0x6000:
-                DebugPrintf(D_005747A0);
+                DebugPrintf(g_OpuCodeNameMoveNormalTargetMsg);
                 return;
             case 0x7000:
-                DebugPrintf(D_005747C8);
+                DebugPrintf(g_OpuCodeNameMoveNormalBaseMsg);
                 return;
             }
         case 0x72:
             switch (hi) {
             case 0x3000:
-                DebugPrintf(D_00574830);
+                DebugPrintf(g_OpuCodeNameREnNormalMsg);
                 return;
             case 0x4000:
-                DebugPrintf(D_00574848);
+                DebugPrintf(g_OpuCodeNameREnAllGwMsg);
                 return;
             case 0x6000:
-                DebugPrintf(D_00574860);
+                DebugPrintf(g_OpuCodeNameREnBaseGwMsg);
                 return;
             }
         case 0x8C:
             switch (hi) {
             case 0x0000:
-                DebugPrintf(D_00574880);
+                DebugPrintf(g_OpuCodeNameVpYGroundMsg);
                 return;
             case 0x4000:
-                DebugPrintf(D_00574898);
+                DebugPrintf(g_OpuCodeNameVpYFlyMsg);
                 return;
             case 0x6000:
-                DebugPrintf(D_005748B0);
+                DebugPrintf(g_OpuCodeNameVpMapCenterMsg);
                 return;
             }
         case 0x8E:
             switch (hi) {
             case 0x0000:
-                DebugPrintf(D_005748D0);
+                DebugPrintf(g_OpuCodeNamePyBleGroundMsg);
                 return;
             case 0x1000:
-                DebugPrintf(D_005748F0);
+                DebugPrintf(g_OpuCodeNamePyBgeGroundMsg);
                 return;
             }
         case 0xA1:
             switch (hi) {
             case 0x1000:
             case 0x2000:
-                DebugPrintf(D_00574910);
+                DebugPrintf(g_OpuCodeNameEffectMsg);
                 return;
             case 0x3000:
-                DebugPrintf(D_00574928);
+                DebugPrintf(g_OpuCodeNameEnNoMoveJMsg);
                 return;
             case 0x4000:
-                DebugPrintf(D_00574940);
+                DebugPrintf(g_OpuCodeNameEnNoJumpJMsg);
                 return;
             }
         case 0x1E:
             if (mid == 0x200) {
-                DebugPrintf(D_00574958);
+                DebugPrintf(g_OpuCodeNameSloopDamagecMsg);
                 return;
             }
         case 0x22:
         case 0x97:
-            DebugPrintf(D_005749B8);
+            DebugPrintf(g_OpuCodeNameDamageMsg);
             return;
         case 0x35:
-            DebugPrintf(D_005749D0);
+            DebugPrintf(g_OpuCodeNameDeathMsg);
             return;
         case 0x4F:
             switch (hi) {
             case 0x0000:
-                DebugPrintf(D_005749E8);
+                DebugPrintf(g_OpuCodeNamePrimOvlAreaMsg);
                 return;
             case 0x1000:
-                DebugPrintf(D_00574A08);
+                DebugPrintf(g_OpuCodeNamePrimOvlAreaOffMsg);
                 return;
             }
         case 0xDC:
             switch (hi) {
             case 0x1000:
-                DebugPrintf(D_00574A28);
+                DebugPrintf(g_OpuCodeNamePartCharaScaleMsg);
                 return;
             }
         case 0x41:
             switch (hi) {
             case 0x1000:
-                DebugPrintf(D_00574A48);
+                DebugPrintf(g_OpuCodeNameMotionIdleMsg);
                 return;
             case 0x2000:
-                DebugPrintf(D_00574A60);
+                DebugPrintf(g_OpuCodeNameMotionIdleDeathMsg);
                 return;
             }
         }
@@ -207,9 +207,9 @@ void func_002967E8(void *thread, u16 *pc)
 }
 
 #include "vu0.h"
-extern int D_007649C4;
-extern int D_00704014;
-extern char D_00574A80[];
+extern int g_OpuLastEffectKey;
+extern int g_OpuKind1EffectKey;
+extern char g_OpuInitFmt[];
 extern ScriptSub *g_OpuCurrentScriptSub;
 s32 opus_osu_init(ScriptSub *sub);
 void opus_osu_init_group(u16 a, u16 b);
@@ -236,10 +236,10 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
 
     D_0054D5E8[kind] = obj;
     if (effectKey >= 0) {
-        D_007649C4 = effectKey;
+        g_OpuLastEffectKey = effectKey;
     }
     if (kind == 1) {
-        D_00704014 = effectKey;
+        g_OpuKind1EffectKey = effectKey;
     }
     p = header->clear;
     q0 = (u8 *)(header + 1);
@@ -329,16 +329,16 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         }
         sub->characterId = b;
     }
-    DebugPrintf(D_00574A80, effectKey);
+    DebugPrintf(g_OpuInitFmt, effectKey);
     return obj;
 }
 
 
 /* DEBT(ORDER): separate symbols for g_OpusResidentStorage.execution[0] and [1]
  * keep the compiler from sharing their high address load. */
-extern OpusResidentList D_00764B30;
-extern OpusResidentList D_00764F30;
-extern char D_00574AA0[];
+extern OpusResidentList g_OpusResidentExecList0;
+extern OpusResidentList g_OpusResidentExecList1;
+extern char g_OpuEtUnitFmt[];
 
 u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
 {
@@ -382,13 +382,13 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
     } else {
         id = (s16)((entry << 8) + 0x10);
         for (;;) {
-            for (i = 0; (v = D_00764B30[i]) >= 0; i++) {
+            for (i = 0; (v = g_OpusResidentExecList0[i]) >= 0; i++) {
                 ScriptSub *e = &obj->slots.subs[v];
                 if (e->serial == id && e->resourceIndex == idx) {
                     goto bump; /* goto: search hit: continue the outer loop from the inner scan */
                 }
             }
-            for (i = 0; (v = D_00764F30[i]) >= 0; i++) {
+            for (i = 0; (v = g_OpusResidentExecList1[i]) >= 0; i++) {
                 ScriptSub *e = &obj->slots.subs[v];
                 if (e->serial == id && e->resourceIndex == idx) {
                     goto bump; /* goto: search hit: continue the outer loop from the inner scan */
@@ -400,25 +400,25 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
         }
     }
     sub->serial = id;
-    DebugPrintf(D_00574AA0, effect, entry, effectKey);
+    DebugPrintf(g_OpuEtUnitFmt, effect, entry, effectKey);
     return (idx << 16) | sub->serial;
 }
 
-/* DEBT(FAKE): second extern alias prevents CSE from merging the two D_00373560 arguments */
-extern struct Oef2Hdr _D_00373560 __asm__("D_00373560");
+/* DEBT(FAKE): second extern alias prevents CSE from merging the two g_OpuEtDummyEntryPc arguments */
+extern struct Oef2Hdr _g_OpuEtDummyEntryPc __asm__("g_OpuEtDummyEntryPc");
 
 void opu_et_init(void)
 {
     OpusPool *o;
 
-    D_00373550 = 1;
+    g_OpuEtInitBusy = 1;
     o = &g_OpusResidentStorage.header.pool;
     op_et_eff_init_all();
-    o = opu_init(0, D_00373560, &_D_00373560, o, OPUS_RESIDENT_CAPACITY, 0, -1);
+    o = opu_init(0, g_OpuEtDummyEntryPc, &_g_OpuEtDummyEntryPc, o, OPUS_RESIDENT_CAPACITY, 0, -1);
     o->heap = op_heap_init(g_OpuEtHeapBuf, 0x60000);
     o->packetBase = 0;
     o->slots.buffer2C = o->slots.workBuffer = g_SgPacketPtr;
-    D_00373550 = 0;
+    g_OpuEtInitBusy = 0;
     opus_prog_off(o, 0);
     o->cur_used = 0;
     o->slots.subs[0].tasks.tagged[0] = 0;
@@ -574,7 +574,7 @@ void op_et_monster_init(Chr *chr, int key)
 
     if (i >= 0) {
         e = &owu_chr_status[i];
-        DebugPrintf(D_00574AD0, e->key, chr);
+        DebugPrintf(g_OpEtMonsterInitExistFmt, e->key, chr);
     } else {
         i = opus_get_chr_status_index(chr, key, 1);
         if (i >= 0) {
@@ -595,10 +595,10 @@ found:
             j = op_et_monster_add(e->effect);
             switch (j) {
             case 1:
-                DebugPrintf(D_00574B10, e->key, chr, e->effect);
+                DebugPrintf(g_OpEtMonsterInitEffectFmt, e->key, chr, e->effect);
                 break;
             case 0:
-                DebugPrintf(D_00574B90, e->key, chr);
+                DebugPrintf(g_OpEtMonsterInitEffectExistFmt, e->key, chr);
                 break;
             case -1:
                 break;
@@ -607,10 +607,10 @@ found:
     }
 }
 
-extern char D_00574BD8[];
-extern char D_00574C08[];
-extern char D_00574C30[];
-extern char D_00574C60[];
+extern char g_OpEtMonsterFreeNoHandleMsg[];
+extern char g_OpEtMonsterFreeDebugModeMsg[];
+extern char g_OpEtMonsterFreeFmt[];
+extern char g_OpEtMonsterFreeEternalMsg[];
 void op_et_bindeff2_off(Chr *key);
 int op_et_chr_count_same_no(Chr *key);
 extern OpCharacterStatus _mfree_owu_chr_status[] __asm__("owu_chr_status.NON_MATCHING");
@@ -628,10 +628,10 @@ void op_et_monster_free(Chr *key)
 
     if (i < 0) {
         if (g_OpDebugMode == 0) {
-            DebugPrintf(D_00574BD8);
+            DebugPrintf(g_OpEtMonsterFreeNoHandleMsg);
             func_002EA328(1);
         }
-        DebugPrintf(D_00574C08);
+        DebugPrintf(g_OpEtMonsterFreeDebugModeMsg);
         return;
     }
     e = &_mfree_owu_chr_status[i];
@@ -639,12 +639,12 @@ void op_et_monster_free(Chr *key)
     op_et_bindeff2_off(e->chr);
     op_et_astatus_effect_off(e->chr);
     op_mdc_mem_transfer_cue_free(key);
-    DebugPrintf(D_00574C30, e->key, e->chr);
+    DebugPrintf(g_OpEtMonsterFreeFmt, e->key, e->chr);
     if (op_et_chr_count_same_no(e->chr) < 3) {
         if (e->effect != 0) {
             idx = opus_get_monster_index(e->effect);
             if (idx < 0) {
-                DebugPrintf(D_00574C60);
+                DebugPrintf(g_OpEtMonsterFreeEternalMsg);
             } else {
                 o = &g_OpusResidentStorage.header.pool;
                 n = func_00299E68(o, e->effect, 0);
@@ -721,7 +721,7 @@ void op_et_weapon_free(struct Oef2Hdr *v)
     int i = opus_get_weapon_index(v);
 
     if (i >= 0) {
-        DebugPrintf(D_00574C88);
+        DebugPrintf(g_OpEtWeaponFreeMsg);
         opu_et_oef2_free(g_OpusHandlePool.weapon[i]);
         g_OpusHandlePool.weapon[i] = 0;
         g_OpusHandlePool.weaponSequence[i] = 0;
@@ -775,8 +775,8 @@ void op_et_weapon_afterimage_fade(int key) {
 }
 
 void op_et_battle_effect_init(void) {
-    DebugPrintf(D_00574CA8);
-    D_00704012 = 1;
+    DebugPrintf(g_OpEtBattleEffectInitMsg);
+    g_OpBattleEffect = 1;
     op_ovl_effect_free();
     if (D_0054D5E8[0] != 0) {
         D_0054D5E8[0]->genkoCounter = 0;
@@ -797,8 +797,8 @@ void op_et_battle_effect_free(void)
     op_et_astatus_effect_off_all();
     opus_all_clut_dispose();
     opus_change_chrhd_battle_to_ffx();
-    DebugPrintf(D_00574CD8);
-    D_00704012 = 0;
+    DebugPrintf(g_OpEtBattleEffectFreeMsg);
+    g_OpBattleEffect = 0;
 }
 
 void func_00297DA8(void) {
@@ -807,7 +807,7 @@ void func_00297DA8(void) {
 
 void op_ovl_effect_init(void)
 {
-    DebugPrintf(D_00574D08);
+    DebugPrintf(g_OpOvlEffectInitMsg);
     op_oef2_tex_clut_ovl_clear(0xFFFF);
     op_oef2_sep_free_all(0xFFFF);
     op_mdc_mem_transfer_cue_free_all();
@@ -819,7 +819,7 @@ void op_ovl_effect_init(void)
 
 void op_ovl_effect_free(void)
 {
-    DebugPrintf(D_00574D28);
+    DebugPrintf(g_OpOvlEffectFreeMsg);
     op_oef2_tex_clut_ovl_clear(0xFFFF);
     opus_check_forced_draw();
     opus_ffxfocus_free();
@@ -843,37 +843,37 @@ void op_ovl_effect_forced_free(void) {
 }
 
 void op_fp_effect_init(void) {
-    DebugPrintf(D_00574D48);
+    DebugPrintf(g_OpFpEffectInitMsg);
     op_oef2_tex_clut_ovl_clear(0x40000000);
 }
 
 void op_fp_effect_free(void) {
-    DebugPrintf(D_00574D68);
+    DebugPrintf(g_OpFpEffectFreeMsg);
     op_oef2_tex_clut_ovl_clear(0x40000000);
 }
 
 void op_event_effect_init(void) {
-    DebugPrintf(D_00574D88);
+    DebugPrintf(g_OpEventEffectInitMsg);
     g_OpEventEffect = 1;
 }
 
 void op_event_effect_free(void)
 {
-    DebugPrintf((char *)D_00574DA8);
+    DebugPrintf((char *)g_OpEventEffectFreeMsg);
     op_et_bind_default_water();
     g_OpEventEffect = 0;
 }
 
-extern int D_00373554;
-extern char D_00574DC8[];
-extern char D_00574DF0[];
-extern char D_00574E20[];
-extern char D_00574E60[];
-extern char D_00574E98[];
-extern char D_00574ED8[];
-extern char D_00574F10[];
-extern char D_00574F48[];
-extern char D_00574F88[];
+extern int g_OpEtEffLastKey;
+extern char g_OpEtEffNoEffectModeMsg[];
+extern char g_OpEtEffOef2Fmt[];
+extern char g_OpEtEffEtDebugFmt[];
+extern char g_OpEtEffEtFmt[];
+extern char g_OpEtEffMonsterDebugFmt[];
+extern char g_OpEtEffMonsterFmt[];
+extern char g_OpEtEffMonsterNoEffectMsg[];
+extern char g_OpEtEffWeaponDebugFmt[];
+extern char g_OpEtEffWeaponFmt[];
 int op_is_not_cur_oef2(struct Oef2Hdr *);
 int opus_monster_index(struct Oef2Hdr *);
 int opus_weapon_index(struct Oef2Hdr *);
@@ -910,16 +910,16 @@ int op_et_eff(struct Oef2Hdr *a0, int a1, int a2, int a3)
             h = hw->weapon.header;
             goto do_bit4; /* goto: shared resource-type tail */
         }
-        DebugPrintf(D_00574DC8);
+        DebugPrintf(g_OpEtEffNoEffectModeMsg);
         return -1;
     }
     {
-        register char *fmt __asm__("$4") = D_00574DF0; /* DEBT(REG): keep the format in a0 to schedule the resource argument before the low address half. */
+        register char *fmt __asm__("$4") = g_OpEtEffOef2Fmt; /* DEBT(REG): keep the format in a0 to schedule the resource argument before the low address half. */
         __asm__("" : "+r"(h)); /* DEBT(ORDER): keep the selected resource separate from the original argument. */
         DebugPrintf(fmt, h, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
-    D_00373554 = a3;
+    g_OpEtEffLastKey = a3;
     return 1;
 
 type0:
@@ -929,13 +929,13 @@ type0:
         if (h == 0) {
             return -1;
         }
-        D_00373554 = a3;
+        g_OpEtEffLastKey = a3;
         if (hw->battleIndex != 0) {
             a2 = hw->battleIndex;
         }
-        DebugPrintf(D_00574E20, h, a2, a3);
+        DebugPrintf(g_OpEtEffEtDebugFmt, h, a2, a3);
     } else {
-        DebugPrintf(D_00574E60, h, a2, a3);
+        DebugPrintf(g_OpEtEffEtFmt, h, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
     return 1;
@@ -947,7 +947,7 @@ type1:
         if (h == 0) {
             return -1;
         }
-        D_00373554 = a3;
+        g_OpEtEffLastKey = a3;
         if ((u32)(a2 - 4) >= 4) {
             if (hw->monsterIndex != 0) {
                 a2 = hw->monsterIndex;
@@ -956,13 +956,13 @@ type1:
         if (opus_get_monster_index(h) < 0) {
             op_et_monster_init((Chr *)h, -1);
         }
-        DebugPrintf(D_00574E98, h, a2, a3);
+        DebugPrintf(g_OpEtEffMonsterDebugFmt, h, a2, a3);
     } else {
         if (a0_s == 0) {
-            DebugPrintf(D_00574F10);
+            DebugPrintf(g_OpEtEffMonsterNoEffectMsg);
             return -1;
         }
-        DebugPrintf(D_00574ED8, a0_s, a2, a3);
+        DebugPrintf(g_OpEtEffMonsterFmt, a0_s, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
     return 1;
@@ -974,13 +974,13 @@ type2:
         if (h == 0) {
             return -1;
         }
-        D_00373554 = a3;
+        g_OpEtEffLastKey = a3;
         if (hw->weaponIndex != 0) {
             a2 = hw->weaponIndex;
         }
-        DebugPrintf(D_00574F48, h, a2, a3);
+        DebugPrintf(g_OpEtEffWeaponDebugFmt, h, a2, a3);
     } else {
-        DebugPrintf(D_00574F88, h, a2, a3);
+        DebugPrintf(g_OpEtEffWeaponFmt, h, a2, a3);
     }
     opu_et_unit(h, a1, a2, a3);
     return 1;
@@ -994,7 +994,7 @@ int op_et_eff_off_signal(int id)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->sub->flags.events |= 0x4000;
-        DebugPrintf(D_00574FC0, id);
+        DebugPrintf(g_OpEtEffOffSignalFmt, id);
     }
 }
 
@@ -1007,11 +1007,11 @@ int op_et_eff_send_signal(int key, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->sub->flags.events |= bits;
-        DebugPrintf(D_00574FE0, key, bits);
+        DebugPrintf(g_OpEtEffSendSignalFmt, key, bits);
     }
 }
 
-int op_et_eff_signal_and(int key, int b)
+int op_et_eff_send_andsignal(int key, int b)
 {
     u16 bits = b;
     int i = opus_get_eff_status_index(key, 0, 0);
@@ -1020,11 +1020,11 @@ int op_et_eff_signal_and(int key, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->sub->flags.events &= bits;
-        DebugPrintf(D_00575010, key, bits);
+        DebugPrintf(g_OpEtEffSendAndSignalFmt, key, bits);
     }
 }
 
-int op_et_eff_flags_or(int id, int b)
+int op_et_eff_send_common_signal(int id, int b)
 {
     int i = opus_get_eff_status_index(id, 0, 0);
 
@@ -1032,11 +1032,11 @@ int op_et_eff_flags_or(int id, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->flags |= b;
-        DebugPrintf(D_00575048, id, b);
+        DebugPrintf(g_OpEtEffSendCommonSignalFmt, id, b);
     }
 }
 
-int op_et_eff_flags_and(int id, int b)
+int op_et_eff_send_common_andsignal(int id, int b)
 {
     int i = opus_get_eff_status_index(id, 0, 0);
 
@@ -1044,7 +1044,7 @@ int op_et_eff_flags_and(int id, int b)
         OpEffectStatus *e = &owu_eff_status[i];
 
         e->flags &= b;
-        DebugPrintf(D_00575080, id, b);
+        DebugPrintf(g_OpEtEffSendCommonAndSignalFmt, id, b);
     }
 }
 
@@ -1131,7 +1131,7 @@ void opus_check_forced_draw(void)
         any |= owu_chr_drawoff[i];
     }
     if (any != 0) {
-        DebugPrintf(D_005750C0);
+        DebugPrintf(g_OpusForcedDrawShutDownMsg);
         func_002EA328(1);
     }
 }
@@ -1333,7 +1333,7 @@ int op_et_chr_count_same_no(Chr *key)
     return n;
 }
 
-int opus_chr_index_map(OpCharacterRemap *remap)
+int opus_check_chr_status_en(OpCharacterRemap *remap)
 {
     u16 *map = remap->newIndex;
     int changed = 0;
@@ -1354,7 +1354,7 @@ int opus_chr_index_map(OpCharacterRemap *remap)
                 }
                 j++;
             } while (j < OP_CHARACTER_COUNT);
-            DebugPrintf(D_005750E8);
+            DebugPrintf(g_OpusCheckChrStatusEnNoChrMsg);
             func_002EA328(1);
 found:
             if (e->characterIndex != j) {
@@ -1373,7 +1373,7 @@ void opus_change_chr_status_en(void)
     u8 drawoff[OP_CHARACTER_COUNT];
     int i;
 
-    if (opus_chr_index_map(&map) != 0) {
+    if (opus_check_chr_status_en(&map) != 0) {
         for (i = 0; i < OP_CHARACTER_COUNT; i++) {
             back[i] = owu_chr_drawoff_back[i];
             drawoff[i] = owu_chr_drawoff[i];
@@ -1481,13 +1481,13 @@ void op_chr_status_reset_exception_wrap(Chr *key) {
     D_0054D5E0 = active;
 }
 
-extern char D_00575110[];
-extern char D_00575138[];
-extern char D_00575178[];
+extern char g_OpEtBindDebugModeFalseMsg[];
+extern char g_OpEtBindCantBindFmt[];
+extern char g_OpEtBindOnFmt[];
 
 void op_et_bindeff(Chr *key)
 {
-    extern u8 _bind_D_00703FF5 __asm__("D_00703FF5.NON_MATCHING");
+    extern u8 _bind_g_OpEtBindEffOff __asm__("g_OpEtBindEffOff.NON_MATCHING");
     HwRegs2008250 *hw = &D_2008250;
     int i;
     OpCharacterStatus *e;
@@ -1496,7 +1496,7 @@ void op_et_bindeff(Chr *key)
     s16 saved_h40;
     int id;
 
-    if (_bind_D_00703FF5 != 0) {
+    if (_bind_g_OpEtBindEffOff != 0) {
         return;
     }
     if (key != 0) {
@@ -1521,7 +1521,7 @@ void op_et_bindeff(Chr *key)
             i = opus_get_chr_status_index(key, 0, 0);
             h = e->effect;
             if (op_et_monster_add(h) < 0) {
-                DebugPrintf(D_00575110);
+                DebugPrintf(g_OpEtBindDebugModeFalseMsg);
                 return;
             }
             h40 = hw->h40;
@@ -1538,14 +1538,14 @@ void op_et_bindeff(Chr *key)
         }
     }
     if (opus_get_monster_index(h) < 0) {
-        DebugPrintf(D_00575138, e->key, key, h);
+        DebugPrintf(g_OpEtBindCantBindFmt, e->key, key, h);
         if (g_OpRuntimeState.mirror != 0) {
             hw->h40 = saved_h40;
         }
         return;
     }
 ok:
-    DebugPrintf(D_00575178, e->key, key, h);
+    DebugPrintf(g_OpEtBindOnFmt, e->key, key, h);
     id = i + 0x40000000;
     op_et_eff(h, 0, 4, id + 0x400);
     op_et_eff(h, 0, 5, id + 0x500);
@@ -1566,7 +1566,7 @@ void op_et_bindeff_off(Chr *key)
     if (i >= 0) {
         e = &owu_chr_status[i];
         e->flags &= 0xFFFC;
-        DebugPrintf(D_005751B0, e->key, key);
+        DebugPrintf(g_OpEtBindOffFmt, e->key, key);
         id = i + 0x40000000;
         opu_et_unit_free_by_id(id + 0x400);
         opu_et_unit_free_by_id(id + 0x500);
@@ -1582,7 +1582,7 @@ void op_et_bindeff_off_signal(Chr *chr)
 
     if (i >= 0) {
         owu_chr_status[i].flags &= 0xFFFC;
-        DebugPrintf(D_005751E0, chr);
+        DebugPrintf(g_OpEtBindOffSignalFmt, chr);
         id = i + 0x40000000;
         op_et_eff_off_signal(id + 0x400);
         op_et_eff_off_signal(id + 0x500);
@@ -1597,7 +1597,7 @@ void op_et_bindeff_send_signal(Chr *key, u16 v)
     int id;
 
     if (i >= 0) {
-        DebugPrintf(D_00575208, key, v);
+        DebugPrintf(g_OpEtBindSendSignalFmt, key, v);
         id = i + 0x40000000;
         op_et_eff_send_signal(id + 0x400, v);
         op_et_eff_send_signal(id + 0x500, v);
@@ -1612,12 +1612,12 @@ void op_et_bindeff_send_common_signal(void *key, int v)
     int id;
 
     if (i >= 0) {
-        DebugPrintf(D_00575240, key, v);
+        DebugPrintf(g_OpEtBindSendCommonSignalFmt, key, v);
         id = i + 0x40000000;
-        op_et_eff_flags_or(id + 0x400, v);
-        op_et_eff_flags_or(id + 0x500, v);
-        op_et_eff_flags_or(id + 0x600, v);
-        op_et_eff_flags_or(id + 0x700, v);
+        op_et_eff_send_common_signal(id + 0x400, v);
+        op_et_eff_send_common_signal(id + 0x500, v);
+        op_et_eff_send_common_signal(id + 0x600, v);
+        op_et_eff_send_common_signal(id + 0x700, v);
     }
 }
 
@@ -1685,7 +1685,7 @@ void op_et_bindeff2(Chr *key)
     int id;
     OpCharacterStatus *e;
 
-    if (D_00703FF5 == 0) {
+    if (g_OpEtBindEffOff == 0) {
         h = g_OpEtEncountOef2Hdr;
         idx = func_00299E68(D_0054D5E8[0], h, 1);
         if (idx != 0xFF) {
@@ -1695,7 +1695,7 @@ void op_et_bindeff2(Chr *key)
                 if (opus_get_eff_status_index(id, 0, 0) <= 0) {
                     if (opus_get_eff_status_index(id, idx, 1) > 0) {
                         e = &owu_chr_status[i];
-                        DebugPrintf(D_00575280, e->key, key);
+                        DebugPrintf(g_OpEtBind2OnFmt, e->key, key);
                         opu_et_unit(h, 0, 0x18, id);
                         e->flags |= 0x10;
                         op_et_bindeff2_walk_on(key);
@@ -1716,7 +1716,7 @@ void op_et_bindeff2_off(Chr *key)
     if (i >= 0) {
         e = &owu_chr_status[i];
         e->flags &= 0xF8CF;
-        DebugPrintf(D_005751B0, e->key, key);
+        DebugPrintf(g_OpEtBindOffFmt, e->key, key);
         opu_et_unit_free_by_id(i + 0x50001800);
     }
 }
@@ -1867,7 +1867,7 @@ int func_00299BC0(Chr *key)
 
     i = 0;
     do {
-        if (D_00373568[i] == v) {
+        if (g_OpMapIndexCheckList[i] == v) {
             break;
         }
         i++;
@@ -1894,9 +1894,9 @@ void func_00299C58(void)
         }
     }
     if (found) {
-        DebugPrintf(D_005752B0);
+        DebugPrintf(g_OpRippleOnMsg);
     } else {
-        DebugPrintf(D_005752C8);
+        DebugPrintf(g_OpRippleOffMsg);
     }
 }
 
@@ -1921,7 +1921,7 @@ void opus_change_osu_en_by_chr_status(OpusPool *arg)
     ScriptSub *sub;
     u32 v;
 
-    if (opus_chr_index_map(&map) != 0) {
+    if (opus_check_chr_status_en(&map) != 0) {
         for (p = o->slots.lists[0]; (idx = *p) >= 0; p++) {
             sub = &o->slots.subs[idx];
             v = map.newIndex[sub->characterId];
@@ -2114,7 +2114,7 @@ void opus_change_eff_status_en(void)
     int i;
     int j;
 
-    if (opus_chr_index_map(&map) != 0) {
+    if (opus_check_chr_status_en(&map) != 0) {
         e = owu_eff_status;
         for (i = 0; i < OP_EFFECT_STATUS_COUNT; e++, i++) {
             if (e->key != 0xFFFFFFFF) {
@@ -2171,8 +2171,8 @@ u16 *opu_end_all(ScriptThread *h, u16 *pc)
     return 0;
 }
 
-extern char _oeas_D_005752E0[] __asm__("D_005752E0");
-extern char _oeas_D_00575300[] __asm__("D_00575300");
+extern char _oeas_g_OpuEndAllErrMsg[] __asm__("g_OpuEndAllErrMsg");
+extern char _oeas_g_OpuEndAllOvlTerminateFmt[] __asm__("g_OpuEndAllOvlTerminateFmt");
 
 int opus_end_all_sub(int a)
 {
@@ -2231,7 +2231,7 @@ int opus_end_all_sub(int a)
                 }
             }
         }
-        DebugPrintf(_oeas_D_005752E0);
+        DebugPrintf(_oeas_g_OpuEndAllErrMsg);
         return;
     }
 found:
@@ -2244,15 +2244,15 @@ found:
              * argument to a 64-bit copy of `e` and names the format string as a memory operand, which only changes
              * the scheduler's ranking of the argument moves against the %lo add. */
             long e2 = (s32)e;
-            __asm__("" : "+r"(e2) : "m"(_oeas_D_00575300[0]));
-            DebugPrintf(_oeas_D_00575300, h, e2);
+            __asm__("" : "+r"(e2) : "m"(_oeas_g_OpuEndAllOvlTerminateFmt[0]));
+            DebugPrintf(_oeas_g_OpuEndAllOvlTerminateFmt, h, e2);
         }
         MsEffectTerminate(h);
     }
 }
 
 
-extern char D_00575338[];
+extern char g_OpEtAstatusChangeFmt[];
 extern OpEffectStatus _astatus_owu_eff_status[] __asm__("owu_eff_status.NON_MATCHING");
 
 #define MMI_SQ_SW_ZERO(p) __asm__ volatile("sq $0, 0(%0); sw $0, 0x10(%0)" : : "r"(p) : "memory")
@@ -2270,7 +2270,7 @@ void op_et_astatus_effect_change(Chr *key, int v)
         OpCharacterStatus *ce = &owu_chr_status[i];
 
         id = i + 0x60004000;
-        DebugPrintf(D_00575338, ce->key, key, v);
+        DebugPrintf(g_OpEtAstatusChangeFmt, ce->key, key, v);
         e = opus_get_eff_status_index(id, 0, 0);
         if (e <= 0) {
             opu_et_unit(g_OpusHandlePool.cur, 0, 0x40, id);
@@ -2318,7 +2318,7 @@ void op_et_astatus_effect_off(Chr *key)
     if (temp_2 >= 0)
     {
         temp_17 = &owu_chr_status[temp_2];
-        DebugPrintf(&D_00575378, temp_17->key, key);
+        DebugPrintf(&g_OpEtAstatusChangeOffFmt, temp_17->key, key);
         opu_et_unit_free_by_id(temp_2 + 0x60004000);
         temp_16 = MsBattleChrStart() != 0;
         /* DEBT(ORDER): independent packed color writes retain original scheduling. */

@@ -97,7 +97,7 @@ void Sg_MapInitAll(void)
     value1 = Sg_RegGetPtr(7);
     if (value1 != 0)
     {
-        func_002F072C(D_00580D58, (s8 *) value1);
+        func_002F072C(g_SgMapDirName1, (s8 *) value1);
     }
     value2 = Sg_RegGetPtr(6);
     if (value2 != 0)
@@ -107,17 +107,17 @@ void Sg_MapInitAll(void)
     value3 = Sg_RegGetPtr(8);
     if (value3 != 0)
     {
-        func_002F072C(D_00580C98, (s8 *) value3);
+        func_002F072C(g_SgMapName1, (s8 *) value3);
     }
     value4 = Sg_RegGetPtr(0xC);
     if (value4 != 0)
     {
-        func_002F072C(D_00580D98, (s8 *) value4);
+        func_002F072C(g_SgMapDirName2, (s8 *) value4);
     }
     value5 = Sg_RegGetPtr(0xD);
     if (value5 != 0)
     {
-        func_002F072C(D_00580CD8, (s8 *) value5);
+        func_002F072C(g_SgMapName2, (s8 *) value5);
     }
     func_0011AAB8(1 - Sg_RegGetValue(9));
 }
@@ -260,7 +260,7 @@ int Sg_IdProject(Quad *out, void *a1, void *a2)
 
 void func_00123010(void)
 {
-    D_00308914 = (D_00308914 + 1) & 1;
+    g_SgIdColorBySurface = (g_SgIdColorBySurface + 1) & 1;
 }
 
 typedef struct {
@@ -381,12 +381,12 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
     s32 count;
     Cmd16 *pkt = a3;
 
-    D_00308914 = 0;
+    g_SgIdColorBySurface = 0;
     switch (g_SgIdDrawMode) {
     case 1:
         break;
     case 2:
-        D_00308914 = 1;
+        g_SgIdColorBySurface = 1;
         break;
     case 3:
         if (Sg_IdExistShade() != 0) {
@@ -453,7 +453,7 @@ void Sg_IdDrawLines(GuideVtx *vertices, GuideGrp *a1, float (*a2)[4], Cmd16 *a3,
             continue;
         }
         {
-            u32 c = (D_00308914 != 0) ? (tri->surface & 0x3F) : (i & 0x3F);
+            u32 c = (g_SgIdColorBySurface != 0) ? (tri->surface & 0x3F) : (i & 0x3F);
             PktQ *q = (PktQ *)((g_SgIdPacketIndex << 4) + (u32)g_SgIdPacket);
             q[0].s[0] = (c & 3) << 6;
             q[0].s[1] = (c << 4) & 0xC0;

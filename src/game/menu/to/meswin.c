@@ -19,7 +19,7 @@ void *TODVDFileReadAuto(int group, int id)
     if (size == 0) {
         return 0;
     }
-    buf = user_malloc(size, 2, D_00570A38, 0xC67);
+    buf = user_malloc(size, 2, g_TOMeswinSrcFileName, 0xC67);
     if (buf == 0) {
         return 0;
     }
@@ -52,7 +52,7 @@ void TODVDFileLoadToGsImage(int id, int dbp, int dpsm, int dsax, int dsay, int r
 
     vt->f10(0x12);
     size = vt->f14(id);
-    pkt = (Qword *)user_malloc(size + 0x70, 2, D_00570A38, 0xCD5);
+    pkt = (Qword *)user_malloc(size + 0x70, 2, g_TOMeswinSrcFileName, 0xCD5);
     if (pkt == 0) {
         return;
     }
@@ -92,5 +92,5 @@ int TODVDFileGetSize(int a)
 
 void *func_0020D048(void)
 {
-    return &D_00570A48;
+    return &g_TOMeswinBuildDateString;
 }

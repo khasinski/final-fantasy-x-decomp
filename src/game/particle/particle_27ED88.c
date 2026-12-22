@@ -90,7 +90,7 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     U4WrapPos *p;
     char *src;
 
-    pkt.base = (QW27EED0 *)D_006A3BCC;
+    pkt.base = (QW27EED0 *)g_pppPacketPtr;
     q = pkt.ptr = pkt.base + 1;
     src = SLOT_WORK(char, base, ctx, 0);
     /* Reuse the script pointer for the position slot to keep it live across rcCalcTex0Prm. */
@@ -155,7 +155,7 @@ void pppDrawFilterPacket(void *base, U4WrapKey *k, T6_PrEnt *ctx)
     q++;
     pkt.ptr = q;
     prcPacketDataClose(&pkt);
-    D_006A3BCC = (u8 *)(++pkt.ptr);
+    g_pppPacketPtr = (u8 *)(++pkt.ptr);
     op_func_final_set(func_0027F178, pkt.base, 0, 1);
 }
 

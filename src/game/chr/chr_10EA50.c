@@ -106,7 +106,7 @@ s32 *Ch_EffectPacketGetBuffer(void)
 
 void func_0010EBC0(void)
 {
-    D_00303714 = (D_00303714 + 1) & 1;
+    g_ChrEffectTexLinear = (g_ChrEffectTexLinear + 1) & 1;
 }
 
 typedef union {
@@ -301,7 +301,7 @@ void *Ch_EffectPacketBuildSetup(QwPkt *pkt)
     pkt->d[0] = 0;
     pkt->d[1] = 0x49;
     pkt++;
-    if (D_00303714) {
+    if (g_ChrEffectTexLinear) {
         pkt->d[0] = 0x25;
     } else {
         pkt->d[0] = 0x5;
@@ -316,11 +316,11 @@ void *Ch_EffectPacketBuildSetup(QwPkt *pkt)
     return pkt + 1;
 }
 
-extern u_long128 D_00578E00;
+extern u_long128 g_ChrVu1SetupRefTag;
 
 void *Ch_DrawBuildSetupPacket(QwPkt *pkt) {
     Ch_EffectPacketBuildSetup((QwPkt *)&g_ChrEffectPacket);
-    pkt->q = D_00578E00;
+    pkt->q = g_ChrVu1SetupRefTag;
     return func_0010EBD8(pkt + 1);
 }
 
@@ -666,7 +666,7 @@ void Ch_PacketBuildSpecLight(Dst10F818 *dst)
     mat1[2][2] = 1000.0f;
     mat1[1][1] = 1000.0f;
     mat1[0][0] = 1000.0f;
-    sceVu0MulMatrix(mat0, D_00303760, mat1);
+    sceVu0MulMatrix(mat0, g_ChrPacketLocalWorldMatrix, mat1);
     Sg_CameraGetPos(g_ChrSpecLightCamPos.f);
     g_ChrSpecLightCamPos.f[0] -= mat0[3][0];
     g_ChrSpecLightCamPos.f[1] -= mat0[3][1];
@@ -702,22 +702,22 @@ void func_0010F9E0(u8 v)
 }
 
 typedef struct { s8 a, b, c; } Vu1Mode;
-extern u_long128 cv_303720[4] __asm__("D_00303720");
-extern u_long128 cv_303820[4] __asm__("D_00303820");
-extern u_long128 cv_3037E0[4] __asm__("D_003037E0");
-extern u_long128 cv_3037A0[4] __asm__("D_003037A0");
+extern u_long128 cv_303720[4] __asm__("g_ChrPacketLocalScreenMatrix");
+extern u_long128 cv_303820[4] __asm__("g_ChrPacketShadowScreenMatrix");
+extern u_long128 cv_3037E0[4] __asm__("g_ChrPacketShadowClipMatrix");
+extern u_long128 cv_3037A0[4] __asm__("g_ChrPacketLocalClipMatrix");
 extern u_long128 cv_303650[4] __asm__("g_SgLightColorMatrix");
-extern u_long128 cv_3036B0[4] __asm__("D_003036B0");
+extern u_long128 cv_3036B0[4] __asm__("g_ChrPacketLocalLightMatrix");
 typedef union { u64 d[2]; struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; u64 regs; } bf; } Vu1Tag;
 typedef struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; } Vu1Lo;
-extern Vu1Tag cv_57EB60 __asm__("D_0057EB60");
-extern const Vu1Mode cv_569640[] __asm__("D_00569640");
+extern Vu1Tag cv_57EB60 __asm__("g_ChrVu1GifTag");
+extern const Vu1Mode cv_569640[] __asm__("g_ChrVu1DrawModeTable");
 QwPkt *cv_func_001238C8(QwPkt *, const u8 *) __asm__("func_001238C8");
 QwPkt *cv_func_001239CC(QwPkt *, u8 *, s32) __asm__("func_001239CC");
 
 /* Builds the VU1 draw packet for one model: VIF/GIF setup, then one giftag + vertex run per part.
    The tag's low word is edited through a copy (Vu1Lo) the way the original did;
-   D_00569640 has to be const so its reads do not order against the packet stores. */
+   g_ChrVu1DrawModeTable has to be const so its reads do not order against the packet stores. */
 QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
 {
     u8 cur[3];

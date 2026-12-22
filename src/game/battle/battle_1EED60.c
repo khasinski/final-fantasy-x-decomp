@@ -51,12 +51,12 @@ int func_001EEDF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
-    D_00319433 = v & 1;
+    g_BtlForceActionEndCamera = v & 1;
 }
 
 s8 Native_711e_BtlGetCommand3029Count(void)
 {
-    return D_00319435;
+    return g_BtlDoublecastActions;
 }
 
 int Native_7017_ChrSetEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
@@ -131,7 +131,7 @@ int Native_70d3_ChrSetEffect7(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_70e5_SetOwnerEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70e5_SetCommonEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -141,7 +141,7 @@ int Native_70e5_SetOwnerEffect7(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_70e6_SetOwnerEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_70e6_SetCommonEffect8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);

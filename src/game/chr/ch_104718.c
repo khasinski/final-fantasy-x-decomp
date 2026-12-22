@@ -178,7 +178,7 @@ s32 SG_DisposeMotionGroup(int mode, int b, int c)
             Cache_Unuse(2, 0x903E7);
             break;
         }
-        for (chr = D_00300664; chr != D_00300664 + D_00300668; chr++) {
+        for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active != 0 && chr->w7F4 == (s32)p) {
                 Ch_MotionSetNull(chr);
             }
@@ -365,7 +365,7 @@ struct MotionTblOld2 {
     ChrBoneRemap *ptrs[0];
 };
 
-extern s8 D_003035A8[];
+extern s8 g_ChrSysMotionTblIndex[];
 void Ch_TextureSetAnim(Chr *chr, int group, int index);
 
 void Ch_SetSysMotion(Chr *chr, int grp, int idx)
@@ -380,7 +380,7 @@ void Ch_SetSysMotion(Chr *chr, int grp, int idx)
         register ChrParam *m2 __asm__("$3") = m;
     retry:
         {
-            ParamTblEntry *entry = &m2->tbl6C->entries[D_003035A8[grp]];
+            ParamTblEntry *entry = &m2->tbl6C->entries[g_ChrSysMotionTblIndex[grp]];
             s32 *seqs = entry->payload.data;
             if (seqs == 0) {
                 return;
@@ -1018,8 +1018,8 @@ void Ch_MgrpMove(s32 a, s32 b)
             g_ChrSequences[i].w0 = (RelObj *)((s32)g_ChrSequences[i].w0 + diff);
         }
     }
-    if (D_00300664 != 0) {
-        for (chr = D_00300664; chr != D_00300664 + D_00300668; chr++) {
+    if (g_ChrPool != 0) {
+        for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active != 0 && chr->w7F4 == b) {
                 Ch_MoveMgrp(chr, diff);
             }

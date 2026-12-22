@@ -10,7 +10,7 @@
 #include "ffx/battle_fx_ext.h"
 #include "vu0.h"
 
-void rcbgModelSetTexReg(int a);
+void rcbgModelSetTestReg(int a);
 
 void rcbgModelCreateOnePrimH(S2Vt *model, int type, int count, int vertices, int normals) {
     RcModelPartDesc part;
@@ -205,7 +205,7 @@ void rcbgModelDraw(S2Vt *o)
             return;
         }
     }
-    rcbgModelSetTexReg((o->flags & 2) ? 1 : 2);
+    rcbgModelSetTestReg((o->flags & 2) ? 1 : 2);
     op1_md_draw((OmdH *)o->data, &o->drawState.request);
     rcbgRestoreReg();
 }
@@ -235,12 +235,12 @@ u8 *func_00195910(S2Vt *o) {
     return (u8 *)s->normalsOffset + size;
 }
 
-void rcbgModelSetTexReg(int a) {
+void rcbgModelSetTestReg(int a) {
     u64 regs[4];
 
-    regs[1] = D_0056D948[1];
-    regs[2] = D_0056D948[2];
-    regs[3] = D_0056D948[3];
+    regs[1] = g_RcbgModelTestRegInit[1];
+    regs[2] = g_RcbgModelTestRegInit[2];
+    regs[3] = g_RcbgModelTestRegInit[3];
     regs[0] = (u64)a << 17 | 0x1000F;
     rcbgSetReg(regs);
 }
@@ -294,7 +294,7 @@ void rcbgModelDump(float *dst, s16 *src, int n, float scale)
     }
 }
 
-extern char D_0056D968[];
+extern char g_RcbgGuideVertexXZFmt[];
 void func_00195A88(S2Vt *m) {
     RcModelHdr *d = m->data;
     s16 n = d->vertexCount;
@@ -302,13 +302,13 @@ void func_00195A88(S2Vt *m) {
     int i;
 
     for (i = 0; i < n; i++) {
-        rcPrint(D_0056D968, i, (*v)[0], (*v)[2]);
+        rcPrint(g_RcbgGuideVertexXZFmt, i, (*v)[0], (*v)[2]);
         v++;
     }
 }
 
 void *rcbgGuideNew(void) {
-    void *p = _rcAlloc(sizeof(GuideMap), D_0056D980, 0x6F);
+    void *p = _rcAlloc(sizeof(GuideMap), g_RcbgGuideSrcFileName, 0x6F);
 
     rcbgGuideInit(p);
     return p;
@@ -381,13 +381,13 @@ void func_00195C58(GuideMap *g) {
             total += src->grp[i].ntri;
         }
         if (total >= 512) {
-            rcPrint(D_0056D990, total, 512);
+            rcPrint(g_RcbgGuideTooManyPolygonsFmt, total, 512);
             return;
         }
         nv = src->nvtx;
         m = rcbgModelNew();
         rcbgModelCreateOnePrimH(m, 0, total, nv, 0);
-        v = _rcAlloc(nv * sizeof(Vec4), D_0056D980, 229);
+        v = _rcAlloc(nv * sizeof(Vec4), g_RcbgGuideSrcFileName, 229);
         inv = 1.0f / src->scale;
         for (i = 0; i < nv; i++) {
             v[i].x = src->vtx[i].x * inv;
@@ -448,10 +448,10 @@ typedef struct {
     s16 a[5];
 } GuideTbl5;
 
-extern GuideTbl5 D_0056D9D0;
+extern GuideTbl5 g_RcbgGuideWalkFogMapIds;
 
 void rcbgGuideSetWalkFog(GuideMap *g) {
-    GuideTbl5 tbl = D_0056D9D0;
+    GuideTbl5 tbl = g_RcbgGuideWalkFogMapIds;
     int idx = -1;
     int id = func_0013A278();
     int i;
@@ -574,79 +574,79 @@ void rcbgGuideDrawPlayer(GuideMap *obj, float *p0, float *p1, float *rect, float
     rcPrimCircleLine((int)col, hit[0], hit[1], t);
 }
 
-extern s32 D_00313734;
+extern s32 g_RcbgGuideFadeState;
 extern s32 g_RcbgGuideHoldLimit;
 extern s32 g_RcbgGuideHoldCounter;
-extern s32 D_00313740;
-extern s32 D_00313744;
-extern s32 D_00313748;
+extern s32 g_RcbgGuideFadeFrames;
+extern s32 g_RcbgGuideFadeCounter;
+extern s32 g_RcbgGuideFadeAlpha;
 
 void Guide_FadeStep(int a0)
 {
     if (a0 != 0) {
-        switch (D_00313734) {
+        switch (g_RcbgGuideFadeState) {
         case 0:
             g_RcbgGuideHoldCounter++;
             if (g_RcbgGuideHoldCounter >= g_RcbgGuideHoldLimit) {
                 g_RcbgGuideHoldCounter = 0;
-                D_00313734 = 1;
+                g_RcbgGuideFadeState = 1;
             }
             break;
         case 1:
-            if (D_00313744 < D_00313740) {
-                D_00313744++;
-                if (D_00313744 < D_00313740) {
+            if (g_RcbgGuideFadeCounter < g_RcbgGuideFadeFrames) {
+                g_RcbgGuideFadeCounter++;
+                if (g_RcbgGuideFadeCounter < g_RcbgGuideFadeFrames) {
                     break;
                 }
             }
-            D_00313734 = 2;
+            g_RcbgGuideFadeState = 2;
             break;
         case 2:
             break;
         case 3:
-            D_00313734 = 1;
+            g_RcbgGuideFadeState = 1;
             break;
         }
     } else {
-        switch (D_00313734) {
+        switch (g_RcbgGuideFadeState) {
         case 0:
             break;
         case 1:
-            D_00313734 = 3;
+            g_RcbgGuideFadeState = 3;
             break;
         case 2:
             g_RcbgGuideHoldCounter++;
             if (g_RcbgGuideHoldCounter > g_RcbgGuideHoldLimit) {
                 g_RcbgGuideHoldCounter = 0;
-                D_00313734 = 3;
+                g_RcbgGuideFadeState = 3;
             }
             break;
         case 3:
-            if (D_00313744 > 0) {
-                D_00313744--;
-                if (D_00313744 > 0) {
+            if (g_RcbgGuideFadeCounter > 0) {
+                g_RcbgGuideFadeCounter--;
+                if (g_RcbgGuideFadeCounter > 0) {
                     break;
                 }
             }
-            D_00313734 = 0;
+            g_RcbgGuideFadeState = 0;
             break;
         }
     }
-    D_00313748 = (D_00313744 << 7) / D_00313740;
+    g_RcbgGuideFadeAlpha = (g_RcbgGuideFadeCounter << 7) / g_RcbgGuideFadeFrames;
 }
 
 void Guide_FadeOff(void) {
-    D_00313734 = 0;
+    g_RcbgGuideFadeState = 0;
     g_RcbgGuideHoldCounter = 0;
-    D_00313744 = 0;
-    D_00313748 = 0;
+    g_RcbgGuideFadeCounter = 0;
+    g_RcbgGuideFadeAlpha = 0;
 }
 
 void rcbgGuideUpdate(struct W3Sub *sub) {
     rcbgGuideUpdateEx(sub, 1);
 }
 
-extern float D_00313780[];
+extern float g_RcbgGuideMarkerColors[];
 void MsRotMatrixY(float *dst, float *src, float angle);
 void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 void rcPrimBatu(int color, float cx, float cy, float radius);
@@ -715,16 +715,16 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
         return;
     }
     Guide_FadeStep(a);
-    if (D_00313748 == 0) {
+    if (g_RcbgGuideFadeAlpha == 0) {
         return;
     }
-    alpha = (float)D_00313748 * (1.0f / 128.0f);
+    alpha = (float)g_RcbgGuideFadeAlpha * (1.0f / 128.0f);
     setup = &m->drawState.setup;
     setup->b08 = 0x48;
     setup->c18[0] = 0x20;
     setup->c18[1] = 0x20;
     setup->c18[2] = 0x40;
-    setup->c18[3] = (D_00313748 * 0x60) / 128;
+    setup->c18[3] = (g_RcbgGuideFadeAlpha * 0x60) / 128;
     m->drawState.request.flags &= ~8;
     pool = (W3_CORE() != 0) ? W3_CORE()->pool : 0;
     zoom = pool->fFC;
@@ -934,7 +934,7 @@ void rcbgGuideUpdateEx(struct W3Sub *sub, int a)
         rcbgSetReg(gs1);
     }
     if (idx != -1 && AtelGetGideMapActorInfo(idx, &info)) {
-        float *c = D_00313780;
+        float *c = g_RcbgGuideMarkerColors;
         dir = info.dir + rot;
         RC_VEC4_COPY(col, c);
         col[3] *= alpha;
@@ -1082,12 +1082,12 @@ typedef struct GuideOff13 {
     s8 b[13];
 } GuideOff13;
 
-extern GuideOff13 D_0056DA48;
-extern GuideOff13 D_0056DA58;
+extern GuideOff13 g_RcbgGuideRevealFogOfsX;
+extern GuideOff13 g_GuideRevealCellOffsetsZ;
 
 void Guide_RevealFog(GuideMap *arg0, float fx, float fz) {
-    GuideOff13 ox = D_0056DA48;
-    GuideOff13 oz = D_0056DA58;
+    GuideOff13 ox = g_RcbgGuideRevealFogOfsX;
+    GuideOff13 oz = g_GuideRevealCellOffsetsZ;
     float v[4];
     S2Vt *m = Guide_MeshObject(arg0);
     int gx, gz, i;

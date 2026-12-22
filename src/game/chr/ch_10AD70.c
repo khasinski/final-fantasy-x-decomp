@@ -36,15 +36,15 @@ s32 Sg_GsloadSetBase(ChrTextureUpload *t);
 #undef Ch_PacketSetSpecular
 
 
-extern char D_00569600[];
+extern char g_ChrCheckLineFmt[];
 
 void Ch_Check(s32 a, s32 b)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p->hdr->h06 == 0) {
-            func_002F0008(g_SgStringWorkBuf, D_00569600, p->w04, a, b);
+            func_002F0008(g_SgStringWorkBuf, g_ChrCheckLineFmt, p->w04, a, b);
         }
     }
 }
@@ -252,12 +252,12 @@ s8 Ch_GetDrawIcon(void)
 
 void Ch_SetDrawIcon2(s32 v)
 {
-    D_0057EABD = v & 0x1;
+    g_ChrDrawIcon2 = v & 0x1;
 }
 
 s8 Ch_GetDrawIcon2(void)
 {
-    return D_0057EABD;
+    return g_ChrDrawIcon2;
 }
 
 extern s8 g_ChrScreenBoundOptpos[];
@@ -454,7 +454,7 @@ u16 Ch_GetNbElem(Chr *chr)
 
 s32 *func_0010B958(void)
 {
-    return &D_003036B0;
+    return &g_ChrPacketLocalLightMatrix;
 }
 
 /* DEBT(TYPE): global type guessed from the access width only */
@@ -870,10 +870,10 @@ float Ch_DrawGetModelAlpha(Chr *chr, s32 i)
     return chr->ents[i].f14 * chr->tweens[CHR_TWEEN_ALPHA].cur;
 }
 
-extern float D_00303720[4][4];
-extern float D_003037A0[4][4];
-extern float D_003037E0[4][4];
-extern float D_00303820[4][4];
+extern float g_ChrPacketLocalScreenMatrix[4][4];
+extern float g_ChrPacketLocalClipMatrix[4][4];
+extern float g_ChrPacketShadowClipMatrix[4][4];
+extern float g_ChrPacketShadowScreenMatrix[4][4];
 
 void Ch_PacketSetCull(s32);
 s32 Ch_PacketSetTexture(s32);
@@ -979,14 +979,14 @@ void Ch_DrawSetPacketParams(Chr *chr)
         if (ent->b18 == 0 && ent->f14 != 0.0f) {
             Ch_EffectSetAlpha(ent->f14 * alpha);
             sceVu0MulMatrix(mat0, chr->rootBone.matrix50, chr->slots[*(u16 *)ent->data].u90);
-            sceVu0MulMatrix(&D_003036B0, camMat, mat0);
-            sceVu0MulMatrix(D_00303760, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].u90);
-            sceVu0MulMatrix(D_003037A0, mat140, D_00303760);
-            sceVu0MulMatrix(D_00303720, g_ChrWorldToScreen, D_00303760);
+            sceVu0MulMatrix(&g_ChrPacketLocalLightMatrix, camMat, mat0);
+            sceVu0MulMatrix(g_ChrPacketLocalWorldMatrix, chr->rootBone.matrix10, chr->slots[*(u16 *)ent->data].u90);
+            sceVu0MulMatrix(g_ChrPacketLocalClipMatrix, mat140, g_ChrPacketLocalWorldMatrix);
+            sceVu0MulMatrix(g_ChrPacketLocalScreenMatrix, g_ChrWorldToScreen, g_ChrPacketLocalWorldMatrix);
             if ((u32)(mode - 2) < 2) {
-                sceVu0MulMatrix(mat40, mat80, D_00303760);
-                sceVu0MulMatrix(D_00303820, g_ChrWorldToScreen, mat40);
-                sceVu0MulMatrix(D_003037E0, mat140, mat40);
+                sceVu0MulMatrix(mat40, mat80, g_ChrPacketLocalWorldMatrix);
+                sceVu0MulMatrix(g_ChrPacketShadowScreenMatrix, g_ChrWorldToScreen, mat40);
+                sceVu0MulMatrix(g_ChrPacketShadowClipMatrix, mat140, mat40);
             }
             Ch_CreateVu1Packet(ent);
         }
@@ -1028,7 +1028,7 @@ s32 Ch_CompareDrawOrder(Chr **a, Chr **b)
 
 void func_0010C780(int v)
 {
-    D_0057EAF8 = v;
+    g_ChrDrawSituation = v;
 }
 
 void Ch_DrawSetSituation(Chr *chr, s8 v)
@@ -1073,7 +1073,7 @@ void Ch_DrawShadow(s32 use_spad)
         base = Sg_PacketGetPtr();
         pkt = base + 4;
     }
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (!p->active) {
             continue;
         }
@@ -1171,7 +1171,7 @@ void Ch_DrawMain(void)
     sceVu0MulMatrix(g_ChrWorldToScreen, Ch_SysGetCameraMatrixPtr(), Ch_SysGetScreenMatrixPtr());
     g_ChrTexFixedUploaded = 0;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (!p->active) {
             continue;
         }
@@ -1193,7 +1193,7 @@ void Ch_DrawMain(void)
     }
 
     timer = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (!p->active) {
             continue;
         }
@@ -1220,7 +1220,7 @@ void Ch_DrawMain(void)
     }
     Ch_SetFuka(3, *(volatile u32 *)0x10000000 - timer); /* volatile: EE T0_COUNT (HW MMIO) */
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (!p->active) {
             continue;
         }
@@ -1234,7 +1234,7 @@ void Ch_DrawMain(void)
     list = (void **)0x70000000;
     sum = 0;
     count = 0;
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (!p->active) {
             continue;
         }
@@ -1250,7 +1250,7 @@ void Ch_DrawMain(void)
         if (p->tweens[CHR_TWEEN_ALPHA].cur == 0.0f) {
             continue;
         }
-        if (p->b193 != D_0057EAF8) {
+        if (p->b193 != g_ChrDrawSituation) {
             continue;
         }
         ((void * *)list)[count++] = p;

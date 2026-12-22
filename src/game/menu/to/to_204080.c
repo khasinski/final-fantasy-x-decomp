@@ -48,7 +48,7 @@ u8 *TOSkipWords(u8 *s, int n)
 
 void *func_002040E8(void)
 {
-    return &D_005702D0;
+    return &g_TOMessageBuildDateString;
 }
 
 void func_002040F8(int i)
@@ -1185,22 +1185,22 @@ void MacroDic_Load(void)
 {
     int i;
 
-    D_0066AF40 = (void *)TODVDFileReadAuto(0x12, 4);
-    g_TOMacroDic[0] = D_0066AF40;
+    g_TOMacroDicFile = (void *)TODVDFileReadAuto(0x12, 4);
+    g_TOMacroDic[0] = g_TOMacroDicFile;
     for (i = 0; i < 16; i++) {
-        if (((s32 *)D_0066AF40)[i] > 0) {
-            g_TOMacroDic[0]->w[i] = (s32)D_0066AF40 + ((s32 *)D_0066AF40)[i];
+        if (((s32 *)g_TOMacroDicFile)[i] > 0) {
+            g_TOMacroDic[0]->w[i] = (s32)g_TOMacroDicFile + ((s32 *)g_TOMacroDicFile)[i];
         } else {
             g_TOMacroDic[0]->w[i] = 0;
         }
     }
     if (TOGetFFXLangSwapFlag() == 1) {
         s32 *p = (s32 *)TODVDFileReadAuto(4, 4);
-        D_0066AF40 = p;
+        g_TOMacroDicFile = p;
         g_TOMacroDic[1] = (void *)p;
         for (i = 0; i < 16; i++) {
-            if (((s32 *)D_0066AF40)[i] > 0) {
-                ((s32 *)g_TOMacroDic[1])[i] = (s32)D_0066AF40 + ((s32 *)D_0066AF40)[i];
+            if (((s32 *)g_TOMacroDicFile)[i] > 0) {
+                ((s32 *)g_TOMacroDic[1])[i] = (s32)g_TOMacroDicFile + ((s32 *)g_TOMacroDicFile)[i];
             } else {
                 ((s32 *)g_TOMacroDic[1])[i] = 0;
             }
@@ -1498,7 +1498,7 @@ char *TOFuncMacroCmdValue(U3NumFmt *f)
     int n;
     int i;
 
-    func_002F0008(buf, D_00570340, f->w4);
+    func_002F0008(buf, g_TOMacroCmdValueFmt, f->w4);
     n = func_002F0840(buf);
     s = buf;
     d = g_TONumberFmtBuf;

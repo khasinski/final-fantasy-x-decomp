@@ -23,9 +23,9 @@ void pppKeDMatDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
 {
     ParticleModelMatrix *dst = SLOT_WORK(ParticleModelMatrix, base, ctx, 1);
 
-    sceVu0MulMatrix(base->m50, D_006A39B0, base->m10);
+    sceVu0MulMatrix(base->m50, g_pppWorldViewMatrix, base->m10);
     sceVu0CopyMatrix(dst, base->m50);
-    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
+    sceVu0MulMatrix(base->m50, g_pppScreenMatrix, base->m50);
 }
 
 void pppKeDMatFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
@@ -36,9 +36,9 @@ void pppKeDMatFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     sceVu0ScaleVector(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
     sceVu0ScaleVector(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
     sceVu0ScaleVector(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
-    sceVu0ApplyMatrix(base->m50[3], D_006A39B0, &base->position.vector);
+    sceVu0ApplyMatrix(base->m50[3], g_pppWorldViewMatrix, &base->position.vector);
     sceVu0CopyMatrix(dst, base->m50);
-    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
+    sceVu0MulMatrix(base->m50, g_pppScreenMatrix, base->m50);
 }
 
 void pppKeMatPht(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
@@ -70,12 +70,12 @@ void pppKeDMatPhtDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
 {
     T6_ColMgr *mgr = ppvMng;
 
-    sceVu0MulMatrix(SLOT_WORK(ParticleModelMatrix, base, ctx, 1), D_006A39B0, SLOT_WORK(ParticleModelMatrix, base, ctx, 0));
+    sceVu0MulMatrix(SLOT_WORK(ParticleModelMatrix, base, ctx, 1), g_pppWorldViewMatrix, SLOT_WORK(ParticleModelMatrix, base, ctx, 0));
     sceVu0ScaleVector(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
     sceVu0ScaleVector(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
     sceVu0ScaleVector(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
-    sceVu0ApplyMatrix(base->m50[3], D_006A39B0, &base->position.vector);
-    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
+    sceVu0ApplyMatrix(base->m50[3], g_pppWorldViewMatrix, &base->position.vector);
+    sceVu0MulMatrix(base->m50, g_pppScreenMatrix, base->m50);
 }
 
 void pppKeDMatPhtFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
@@ -87,12 +87,12 @@ void pppKeDMatPhtFrDraw(ScriptWork *base, PropertyEvent *msg, T6_PrEnt *ctx)
     sceVu0ScaleVector(dst[0], src[0], mgr->pose.scale[0]);
     sceVu0ScaleVector(dst[1], src[1], mgr->pose.scale[1]);
     sceVu0ScaleVector(dst[2], src[2], mgr->pose.scale[2]);
-    sceVu0ApplyMatrix(dst[3], D_006A39B0, src[3]);
+    sceVu0ApplyMatrix(dst[3], g_pppWorldViewMatrix, src[3]);
     sceVu0ScaleVector(base->m50[0], &base->m10[0], mgr->pose.scale[0]);
     sceVu0ScaleVector(base->m50[1], &base->m10[1], mgr->pose.scale[1]);
     sceVu0ScaleVector(base->m50[2], &base->m10[2], mgr->pose.scale[2]);
-    sceVu0ApplyMatrix(base->m50[3], D_006A39B0, &base->position.vector);
-    sceVu0MulMatrix(base->m50, D_006A3A70, base->m50);
+    sceVu0ApplyMatrix(base->m50[3], g_pppWorldViewMatrix, &base->position.vector);
+    sceVu0MulMatrix(base->m50, g_pppScreenMatrix, base->m50);
 }
 
 
@@ -162,8 +162,8 @@ void pppDrawMdl2Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    draw.packet = g_pppPacketPtr;
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *ctx)
@@ -196,8 +196,8 @@ void pppDrawMdlSemi2Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    draw.packet = g_pppPacketPtr;
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 void pppDrawMdlTs2Con(ScriptWork *base, T6_PrEnt *ctx)
@@ -213,7 +213,7 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     ParticleUvMotion *work = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
     OmdH *mdl;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         PARTICLE_STEP_MODEL_UV(work, &param->motion, base);
     }
     if (param->motion.resIdx == 0xFFFF) {
@@ -239,8 +239,8 @@ void pppDrawMdlTs2Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    draw.packet = g_pppPacketPtr;
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 #define VU0_MUL_MAT4(m_ptr, src_m, dst_m) do { \
@@ -310,14 +310,14 @@ void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
                              :
                              : "r"(m3), "r"((param + 0x10))
                              : "memory");
-            VU0_MUL_MAT4(D_006A39B0, mat, mat);
+            VU0_MUL_MAT4(g_pppWorldViewMatrix, mat, mat);
         }
         break;
     case 1:
         {
             u8 *p10;
             Vec4 *m3;
-            VU0_MUL_MAT4(D_006A39B0, mat, mat);
+            VU0_MUL_MAT4(g_pppWorldViewMatrix, mat, mat);
             p10 = param + 0x10;
             m3 = &mat[3];
             __asm__ volatile("lqc2     $vf10, 0(%0)\n"
@@ -333,7 +333,7 @@ void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
         {
             u8 *p10;
             Vec4 *m3;
-            VU0_MUL_MAT4(D_006A3930, mat, mat);
+            VU0_MUL_MAT4(g_pppWorldMatrix, mat, mat);
             p10 = 0x10 + param;
             m3 = &mat[3];
             __asm__ volatile("lqc2     $vf10, 0(%0)\n"
@@ -345,12 +345,12 @@ void pppKeZCrctDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
                              :
                              : "r"(p10), "r"((mng + 0x60)), "r"(m3)
                              : "memory");
-            VU0_MUL_MAT4(D_006A3970, mat, mat);
+            VU0_MUL_MAT4(g_pppCameraMatrix, mat, mat);
         }
         break;
     }
 
-    VU0_MUL_MAT4(D_006A3A70, mat, dst);
+    VU0_MUL_MAT4(g_pppScreenMatrix, mat, dst);
 }
 
 void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
@@ -407,7 +407,7 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
                              : "r"(vp), "r"(p10)
                              : "memory");
 
-            m0 = D_006A39B0;
+            m0 = g_pppWorldViewMatrix;
             m30 = &mat[3];
             __asm__ volatile("lqc2     $vf27, 0(%0)\n"
                              "lqc2     $vf28, 0(%1)\n"
@@ -427,7 +427,7 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
     case 1:
         {
             register u8 *p10_1 __asm__("$4");
-            m = D_006A39B0;
+            m = g_pppWorldViewMatrix;
             m3 = &mat[3];
             __asm__ volatile("lqc2     $vf27, 0(%0)\n"
                              "lqc2     $vf28, 0(%1)\n"
@@ -457,7 +457,7 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
         {
             Vec4 *m3_2;
             register u8 *p10_2 __asm__("$3");
-            m = D_006A3930;
+            m = g_pppWorldMatrix;
             m3_2 = &mat[3];
             __asm__ volatile("lqc2     $vf27, 0(%0)\n"
                              "lqc2     $vf28, 0(%1)\n"
@@ -516,7 +516,7 @@ void pppKeZCrctShpDraw(u8 *base, u8 *param, T6_PrEnt *ctx)
                      "sqc2     $vf26, 0x20(%2)\n"
                      "sqc2     $vf27, 0x30(%2)"
                      :
-                     : "r"(D_006A3A70), "r"(mat), "r"(dst)
+                     : "r"(g_pppScreenMatrix), "r"(mat), "r"(dst)
                      : "memory");
 }
 
@@ -567,7 +567,7 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     if (param->options.useMatrix) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
     }
     if (param->options.useExtraWork) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 2);
@@ -583,14 +583,14 @@ void pppDrawMdl3Draw(ScriptWork *base, ParticleModelKey *param, T6_PrEnt *ctx)
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
     draw.x40 = 0;
     if (param->options.flags & 4) {
-        op_md_draw_const_z(mdl, &draw, 0, 0xFFFFFFFFU);
+        op_md_draw_zbuf(mdl, &draw, 0, 0xFFFFFFFFU);
     } else {
-        D_006A3BCC = op1_md_draw(mdl, &draw);
+        g_pppPacketPtr = op1_md_draw(mdl, &draw);
     }
 }
 
@@ -618,7 +618,7 @@ void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     if (param->options.useMatrix) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
     }
     if (param->options.useExtraWork) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 2);
@@ -635,11 +635,11 @@ void pppDrawMdlSemi3Draw(ScriptWork *base, ParticleDrawIdKey *param, T6_PrEnt *c
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
     draw.x40 = 0;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 void pppDrawMdlTs3Con(ScriptWork *base, T6_PrEnt *ctx)
@@ -656,7 +656,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     ParticleUvMotion *w = SLOT_WORK(ParticleUvMotion, base, ctx, 2);
     OmdH *mdl;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         PARTICLE_STEP_MODEL_UV(w, &param->motion, base);
     }
     if (param->motion.resIdx == 0xFFFF) {
@@ -677,7 +677,7 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     if (param->options.useMatrix) {
         draw.flags |= 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
     }
     if (param->options.useExtraWork) {
         draw.secondMatrix = SLOT_WORK(ParticleModelMatrix, base, ctx, 3);
@@ -694,12 +694,12 @@ void pppDrawMdlTs3Draw(ScriptWork *base, const ParticleUvKey *param, T6_PrEnt *c
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.offset.u = (s32)(w->u * 65536.0f);
     draw.uv.offset.v = (s32)(w->v * 65536.0f);
     draw.x40 = 0;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 #undef PARTICLE_MODEL_FLAGS
@@ -709,7 +709,7 @@ void pppKeMdlTfd3Draw(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
     ParticleFadeWork *w = SLOT_WORK(ParticleFadeWork, base, ctx, 2);
     s32 id;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         float acceleration = w->acceleration;
         float velocity = w->velocity + acceleration;
         float value = w->value + velocity;
@@ -725,12 +725,12 @@ void pppKeMdlTfd3Draw(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
     if (id != 0xFFFF) {
         s32 off = key->palette * 4;
         u32 tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        GsLoadImage *image = &((ParticleFadePacket *)D_006A3BCC)->image;
+        GsLoadImage *image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
         ParticleFadePacket *packet;
         u32 *colors;
 
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
-        packet = (ParticleFadePacket *)D_006A3BCC;
+        packet = (ParticleFadePacket *)g_pppPacketPtr;
         colors = packet->colors;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->value);
         if (key->flags[0] & 2) {
@@ -738,8 +738,8 @@ void pppKeMdlTfd3Draw(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
-            D_006A3BCC = (u8 *)(packet + 1);
+            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0,
                       ((key->flags[0] | key->flags[3]) | (key->flags[2] | key->flags[1])) | key->flags[4],
@@ -760,7 +760,7 @@ void pppKeMdlTfdUv3Draw(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
     ParticleFadeUvWork *w = SLOT_WORK(ParticleFadeUvWork, base, ctx, 2);
     s32 id;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         float acceleration = w->fade.acceleration;
         float au = w->uv.au;
         float av = w->uv.av;
@@ -792,12 +792,12 @@ void pppKeMdlTfdUv3Draw(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
     if (id != 0xFFFF) {
         s32 off = key->palette * 4;
         u32 tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        GsLoadImage *image = &((ParticleFadePacket *)D_006A3BCC)->image;
+        GsLoadImage *image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
         ParticleFadePacket *packet;
         u32 *colors;
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
-        packet = (ParticleFadePacket *)D_006A3BCC;
+        packet = (ParticleFadePacket *)g_pppPacketPtr;
         colors = packet->colors;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
         if (key->flags[0] & 2) {
@@ -805,8 +805,8 @@ void pppKeMdlTfdUv3Draw(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
-            D_006A3BCC = (u8 *)(packet + 1);
+            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(
             base,
@@ -923,9 +923,9 @@ void pppDrawShapeX(P28List *a0, P28Arg1 *a1, P28Arg2 *a2, s32 a3)
                     hdr = *entry;
                     key = &hdr->frames[w->frame];
                     ofs = key->offset;
-                    shapeWork.draw.packet = D_006A3BCC;
-                    D_006A3BCC = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
-                    if (D_006A3BC4 == 0) {
+                    shapeWork.draw.packet = g_pppPacketPtr;
+                    g_pppPacketPtr = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
+                    if (g_pppUpdatePaused == 0) {
                         w->time += *(u16 *)(p + 8);
                         if (w->time >= key->duration) {
                             u16 prev;

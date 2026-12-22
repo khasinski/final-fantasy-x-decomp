@@ -1,15 +1,15 @@
 /* tu_356 0x2e4250-0x2e7c68: medium; unk_2E4250 (config/tu_map.tsv) */
 #include "common.h"
-#define D_00577A10 D_00577A10_r7
-#define D_00577218 D_00577218_r7
-#define D_00577320 D_00577320_r7
+#define g_LibmRemPio2fInitJk g_LibmRemPio2fInitJk_r7
+#define g_LibmTwoOverPi g_LibmTwoOverPi_r7
+#define g_LibmNpio2Hw g_LibmNpio2Hw_r7
 #include "ffx/platform_cd.h"
-#undef D_00577320
-#undef D_00577218
-#undef D_00577A10
-extern const int D_00577A10[];
-extern const int D_00577218[];
-extern const int D_00577320[];
+#undef g_LibmNpio2Hw
+#undef g_LibmTwoOverPi
+#undef g_LibmRemPio2fInitJk
+extern const int g_LibmRemPio2fInitJk[];
+extern const int g_LibmTwoOverPi[];
+extern const int g_LibmNpio2Hw[];
 
 #define zero 0.0f
 #define half 5.0000000000e-01f
@@ -94,7 +94,7 @@ int func_002E4250(double x, double *y)
         fn = (double)n;
         r = t - fn * d_pio2_1;
         w = fn * d_pio2_1t;
-        if (n < 32 && ix != D_00577320[n - 1]) {
+        if (n < 32 && ix != g_LibmNpio2Hw[n - 1]) {
             y[0] = r - w;
         } else {
             u32 high;
@@ -145,7 +145,7 @@ int func_002E4250(double x, double *y)
     while (tx[nx - 1] == d_zero) {
         nx--;
     }
-    n = func_002E5B48(tx, y, e0, nx, 2, D_00577218);
+    n = func_002E5B48(tx, y, e0, nx, 2, g_LibmTwoOverPi);
     if (hx < 0) {
         y[0] = -y[0];
         y[1] = -y[1];
@@ -452,7 +452,7 @@ float func_002E4EA8(float y, float x)
 #undef pi
 #undef pi_lo
 
-extern const float D_005774D8[];
+extern const float g_LibmFmodfZero[];
 
 float func_002E5190(float x, float y)
 {
@@ -470,7 +470,7 @@ float func_002E5190(float x, float y)
         return x;
     }
     if (hx == hy) {
-        return D_005774D8[(u32)sx >> 31];
+        return g_LibmFmodfZero[(u32)sx >> 31];
     }
     if (hx < 0x00800000) {
         for (ix = -126, i = (hx << 8); i > 0; i <<= 1) {
@@ -505,7 +505,7 @@ float func_002E5190(float x, float y)
             hx = hx + hx;
         } else {
             if (hz == 0) {
-                return D_005774D8[(u32)sx >> 31];
+                return g_LibmFmodfZero[(u32)sx >> 31];
             }
             hx = hz + hz;
         }
@@ -515,7 +515,7 @@ float func_002E5190(float x, float y)
         hx = hz;
     }
     if (hx == 0) {
-        return D_005774D8[(u32)sx >> 31];
+        return g_LibmFmodfZero[(u32)sx >> 31];
     }
     while (hx < 0x00800000) {
         hx = hx + hx;
@@ -575,7 +575,7 @@ int func_002E53E0(float x, float *y)
         fn = (float)n;
         r = t - fn * pio2_1;
         w = fn * pio2_1t;
-        if (n < 32 && (ix & 0xffffff00) != D_005777F8[n - 1]) {
+        if (n < 32 && (ix & 0xffffff00) != g_LibmNpio2Hwf[n - 1]) {
             y[0] = r - w;
         } else {
             unsigned int high;
@@ -625,7 +625,7 @@ int func_002E53E0(float x, float *y)
     while (tx[nx - 1] == zero) {
         nx--;
     }
-    n = func_002E69E0(tx, y, e0, nx, 2, D_005774E0);
+    n = func_002E69E0(tx, y, e0, nx, 2, g_LibmTwoOverPiF);
     if (hx < 0) {
         y[0] = -y[0];
         y[1] = -y[1];
@@ -778,8 +778,8 @@ static const u32 libm_rodata_00577910[28] = {
     0x00000000U, 0x41700000U, 0x00000000U, 0x3e700000U,
 };
 
-extern const int D_00577910[];
-extern const double D_00577920[];
+extern const int g_LibmRemPio2InitJk[];
+extern const double g_LibmRemPio2PIo2[];
 double func_002E80C0(double x, int n); /* scalbn */
 double func_002E7C88(double x); /* floor */
 
@@ -792,7 +792,7 @@ int func_002E5B48(double *x, double *y, int e0, int nx, int prec, const int *ipi
     int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
     double z, fw, f[20], fq[20], q[20];
 
-    jk = D_00577910[prec];
+    jk = g_LibmRemPio2InitJk[prec];
     jp = jk;
     jx = nx - 1;
     jv = (e0 - 3) / 24;
@@ -909,7 +909,7 @@ recompute:
     }
     for (i = jz; i >= 0; i--) {
         for (fw = 0.0, k = 0; k <= jp && k <= jz - i; k++) {
-            fw += D_00577920[k] * q[i + k];
+            fw += g_LibmRemPio2PIo2[k] * q[i + k];
         }
         fq[jz - i] = fw;
     }
@@ -1073,7 +1073,7 @@ int func_002E69E0(float *x, float *y, int e0, int nx, int prec, const int *ipio2
     int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
     float z, fw, f[20], fq[20], q[20];
 
-    jk = D_00577A10[prec];
+    jk = g_LibmRemPio2fInitJk[prec];
     jp = jk;
     jx = nx - 1;
     jv = (e0 - 3) / 8;
@@ -1190,7 +1190,7 @@ recompute:
     }
     for (i = jz; i >= 0; i--) {
         for (fw = 0.0f, k = 0; k <= jp && k <= jz - i; k++) {
-            fw += D_00577A20[k] * q[i + k];
+            fw += g_LibmRemPio2fPIo2[k] * q[i + k];
         }
         fq[jz - i] = fw;
     }
@@ -1285,7 +1285,7 @@ float func_002E7330(float x, float y, int iy)
 #define one 1.0f
 #define pio4 7.8539812565e-01f
 #define pio4lo 3.7748947079e-08f
-#define T D_00577A88
+#define T g_LibmKernelTanfT
 float func_002E7438(float x, float y, int iy)
 {
     float z, r, v, w, s;
@@ -1348,10 +1348,10 @@ float func_002E7438(float x, float y, int iy)
 
 /* Module: sound/misc glue, VU0 helpers */
 
-extern const double D_00577AC0[]; /* atanhi */
-extern const double D_00577AE0[]; /* atanlo */
-extern const double D_00577B00[]; /* aT */
-extern const double D_00577B68; /* huge */
+extern const double g_LibmAtanHi[]; /* atanhi */
+extern const double g_LibmAtanLo[]; /* atanlo */
+extern const double g_LibmAtanCoef[]; /* aT */
+extern const double g_LibmAtanHuge; /* huge */
 double func_002E7C30(double x);
 
 double func_002E76D0(double x)
@@ -1372,14 +1372,14 @@ double func_002E76D0(double x)
             return func_002EBBB0(x, x);
         }
         if (hx > 0) {
-            return func_002EBBB0(D_00577AC0[3], D_00577AE0[3]);
+            return func_002EBBB0(g_LibmAtanHi[3], g_LibmAtanLo[3]);
         } else {
-            return func_002EBC08(func_002EBC08(0.0, D_00577AC0[3]), D_00577AE0[3]);
+            return func_002EBC08(func_002EBC08(0.0, g_LibmAtanHi[3]), g_LibmAtanLo[3]);
         }
     }
     if (ix < 0x3fdc0000) {
         if (ix < 0x3e200000) {
-            if (func_002EC198(func_002EBBB0(x, D_00577B68), 1.0) > 0) {
+            if (func_002EC198(func_002EBBB0(x, g_LibmAtanHuge), 1.0) > 0) {
                 return x;
             }
         }
@@ -1406,12 +1406,12 @@ double func_002E76D0(double x)
     }
     z = func_002EBC70(x, x);
     w = func_002EBC70(z, z);
-    s1 = func_002EBC70(z, func_002EBBB0(D_00577B00[0], func_002EBC70(w, func_002EBBB0(D_00577B00[2], func_002EBC70(w, func_002EBBB0(D_00577B00[4], func_002EBC70(w, func_002EBBB0(D_00577B00[6], func_002EBC70(w, func_002EBBB0(D_00577B00[8], func_002EBC70(w, D_00577B00[10])))))))))));
-    s2 = func_002EBC70(w, func_002EBBB0(D_00577B00[1], func_002EBC70(w, func_002EBBB0(D_00577B00[3], func_002EBC70(w, func_002EBBB0(D_00577B00[5], func_002EBC70(w, func_002EBBB0(D_00577B00[7], func_002EBC70(w, D_00577B00[9])))))))));
+    s1 = func_002EBC70(z, func_002EBBB0(g_LibmAtanCoef[0], func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[2], func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[4], func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[6], func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[8], func_002EBC70(w, g_LibmAtanCoef[10])))))))))));
+    s2 = func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[1], func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[3], func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[5], func_002EBC70(w, func_002EBBB0(g_LibmAtanCoef[7], func_002EBC70(w, g_LibmAtanCoef[9])))))))));
     if (id < 0) {
         return func_002EBC08(x, func_002EBC70(x, func_002EBBB0(s1, s2)));
     } else {
-        double res = func_002EBC08(D_00577AC0[id], func_002EBC08(func_002EBC08(func_002EBC70(x, func_002EBBB0(s1, s2)), D_00577AE0[id]), x));
+        double res = func_002EBC08(g_LibmAtanHi[id], func_002EBC08(func_002EBC08(func_002EBC70(x, func_002EBBB0(s1, s2)), g_LibmAtanLo[id]), x));
         if (hx < 0) {
             return func_002EBC08(0.0, res);
         }

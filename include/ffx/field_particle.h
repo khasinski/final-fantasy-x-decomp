@@ -17,7 +17,7 @@ extern u32 yiImage_AllocVram(u32 a, int b);
 
 float AtelGetRotYawFromID(int id);
 
-extern char D_0056DFC8[], D_0056DFD0[], D_0056DFD8[], D_0056DFE0[], D_0056DFE8[], D_0056DFF0[], D_0056DFF8[];
+extern char g_MsCountryNameJp[], g_MsCountryNameUs[], g_MsCountryNameDe[], g_MsCountryNameFr[], g_MsCountryNameIt[], g_MsCountryNameEs[], g_MsCountryNameUk[];
 
 typedef struct FieldParticleEntry {
     s16 id;
@@ -36,7 +36,7 @@ float spline_get_near_point(ScriptSpline *sp, float x, float y, float z, float *
 
 extern void rcbgFPmGetMatrix(FieldParticleEntry *e, void *sub);
 
-extern int D_0065FF44, g_MsBattleReadState, g_MsBattleReadStep;
+extern int g_MsBattleDataLang, g_MsBattleReadState, g_MsBattleReadStep;
 extern void MsBattleExe(int a, int b, int c, int d);
 extern int MsBtlReadSetScene(void);
 extern void MsBtlScriptRecordShift(void);
@@ -45,7 +45,7 @@ extern int MsImportantRead(void);
 extern void MsWeaponNameRead(void);
 extern void eiAbmSetLang(void);
 
-extern char D_0056E170[], D_0056E178[], D_0056E180[], D_0056E190[], D_0056E198[], D_0056E1A8[];
+extern char g_MsCommandMemLabel[], g_MsPlyRomMemLabel[], g_MsAutoAbilityMemLabel[], g_MsItemMemLabel[], g_MsMonMagic1MemLabel[], g_MsMonMagic2MemLabel[];
 extern int MsGetFileSize(int a, int b, int c);
 
 extern int func_001B69D0(int id, float *pos);
@@ -75,7 +75,7 @@ extern void rcefGetChrPos(int a, int b, float *c);
 extern void rcefGetChrPosY0(int a, int b, float *c);
 
 extern float MsPointLen2D(float *a, float *b);
-extern void MsAtelRegistInit(void);extern char D_0056CDC8[], D_0056D820[];
+extern void MsAtelRegistInit(void);extern char g_YiReadMapFileFmt[], g_RcbgPreBgHiResoMsg[];
 extern int Yi_FileGetSize(int h);
 extern int Yi_ReadFileChunked(int h, char *buf, int size);
 void rcbgSceneChkLayer(W3Pool *t);
@@ -90,7 +90,7 @@ extern void rcefTaskCtrlAdd(W3Task *t, W3Task *n);/* DEBT(CAST): the 32 twelve-b
 typedef struct S2Cmd { u8 b0, b1, b2, b3, b4, pad5; u16 h6; int w8; } S2Cmd;
 #define S2_CMDQ ((S2Cmd *)((u8 *)&D_003172F0 + 0x15D0))
 extern void MsBtlReadCueManage(void);typedef struct S2RecTail { u8 pad0[0x5B0]; struct { u8 b0; u8 pad1[0x23]; } e[3]; } S2RecTail;
-extern void MsAtelCameraPriority(int a, int b, int c, int d);extern char D_0056D810[], D_0056DB00[];
+extern void MsAtelCameraPriority(int a, int b, int c, int d);extern char g_RcbgLoadSrcFileName[], g_RcbgPreSrcFileName[];
 extern float eff_sin_t[];
 extern void rcbgSceneInit(W3Pool *p);
 extern float D_00313910[16];
@@ -202,20 +202,20 @@ RcModelPartHdr *rcbgModelGetPrimHeader(S2Vt *model, int n);
 u8 *rcbgModelGetPrim(S2Vt *model, int n);
 void rcbgModelDraw(S2Vt *model);
 extern void rcbgModelInit(void *p);
-extern char D_0056E258[];
+extern char g_MsFootDataMemLabel[];
 extern float MsVectorLen(float *v);
 extern void MsMulVector(float *v, float f);
-extern char D_0056E430[], D_0056E440[];
-extern char D_0056D5F0[];
-extern s8 D_00317316;
-extern char D_00319438[], D_0056E048[], D_0056E078[];
+extern char g_MsBtlItemGetMemLabel[], g_MsBtlPlyWinMemLabel[];
+extern char g_RcPacketSrcFileName[];
+extern s8 g_BtlDebugPcFileTblSelect;
+extern char D_00319438[], g_MsCdromCdFndPathFmt[], g_MsCdromLcFndPathFmt[];
 #define S2_PcFileTblSet(s, n) (((void (*)(char *, int))PcFileTblSet)((s), (n))) /* DEBT(CAST): C definition takes one int, the original callers pass a string and a count */
 extern void rcfxParticleFiniForces(void *o);
-extern char D_0056DB70[], g_RcfxSpringSrcName[], g_RcfxNailSrcName[];
+extern char g_RcbgTrxTexSrcFileName[], g_RcfxSpringSrcName[], g_RcfxNailSrcName[];
 extern void rcbgTrxTexDelete(W3ImgPair *p);
 extern void rcbgTrxTexInit(W3ImgPair *p);
 extern void rcbgTrxTexFini(W3ImgPair *p);
-extern char D_0056DB98[], g_RcdtSrcFileName[];
+extern char g_RcbgFPSrcFileName[], g_RcdtSrcFileName[];
 struct R2Vt2;
 extern void rcbgFPm097Init(struct R2Vt2 *p);
 extern void rcbgFPm173Init(struct R2Vt2 *p);
@@ -227,7 +227,7 @@ extern void rcdtRsd2Delete(void *p);
 extern int MsBtlGetPos(int mode, BtlChr *chr, int a2, int type, int idx, float *out);
 extern float MsNearRag(float a, float b);
 #define S2_MsGetMon(i) MsGetMon(i)
-extern char D_0056E370[], D_0056E378[];
+extern char g_MsBtlChrMemLabel[], g_MsBtlWeaponMemLabel[];
 extern void MsBtlChrGetMem(void);
 extern void MsHideArm(int id, int a);
 extern s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 v);

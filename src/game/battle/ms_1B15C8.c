@@ -65,15 +65,15 @@ void MsAtelSetUp(int n) {
         g_MsAtelRegistry[n].localBytes += AtelGetMyBufferSize(g_MsAtelRegistry[n].scripts[i]);
     }
     if (n != 2) {
-        g_MsAtelRegistry[n].actorWork = user_malloc(g_MsAtelRegistry[n].actorBytes, 5, D_0056E2A0, -1);
-        g_MsAtelRegistry[n].localWork = user_malloc(g_MsAtelRegistry[n].localBytes, 5, D_0056E2B0, -1);
+        g_MsAtelRegistry[n].actorWork = user_malloc(g_MsAtelRegistry[n].actorBytes, 5, g_MsAtelActorWorkMemLabel, -1);
+        g_MsAtelRegistry[n].localWork = user_malloc(g_MsAtelRegistry[n].localBytes, 5, g_MsAtelLocalWorkMemLabel, -1);
     } else {
         g_MsAtelRegistry[2].actorWork = g_MsAtelActorWorkBuf;
         work = (g_MsAtelRegistry[2].actorBytes + 15) / 16 * 16;
         g_MsAtelRegistry[2].localWork = g_MsAtelActorWorkBuf + work;
         local = (g_MsAtelRegistry[2].localBytes + 15) / 16 * 16;
         if (work + local > 0x800) {
-            MsBattleError(D_0056E2C0);
+            MsBattleError(g_MsAtelCamWorkErrMsg);
         }
     }
     kind = 0;
@@ -250,7 +250,7 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out) {
         }
         break;
     case 4:
-        if (b != 0 || D_00661910 == 0) {
+        if (b != 0 || g_MsAtelCamActive == 0) {
             return 0;
         }
         off = 0;
@@ -687,18 +687,18 @@ s32 MsGetVoiceEventFlag(void) {
     return 0;
 }
 
-extern u8 D_00317305;
+extern u8 g_BtlSystemRequestIsVoice;
 
 int MsAtelRequestSystem(int a, int b, Actor *c, int *d) {
     int res = -1;
 
     if ((u32)a < 8) {
-        D_00317305 = 0;
+        g_BtlSystemRequestIsVoice = 0;
         MsAtelRequestInit();
         MsAtelRequestAdd(2, 1, 0x3E, a);
         res = MsAtelRequestExe(2, 1, 0x3E, b, c, d);
     } else if ((u32)(a - 8) < 16) {
-        D_00317305 = 1;
+        g_BtlSystemRequestIsVoice = 1;
         if (MsGetVoiceEventFlag() != 0) {
             MsAtelRequestInit();
             MsAtelRequestAdd(2, 1, 0x3F, a);
@@ -810,7 +810,7 @@ int MsAtelCamRegist(BattleEffectScript *o) {
         g_MsAtelCamRequestTable = (MsAtelRequestTable *)((u8 *)o + o->requestTableOffset);
         MsAtelRegist(2, 0, g_MsAtelCamScript);
         MsAtelSetUp(2);
-        D_00661910 = -1;
+        g_MsAtelCamActive = -1;
         return -1;
     }
     return 0;
@@ -836,7 +836,7 @@ void MsAtelCamInit(void) {
 }
 
 void MsAtelCamFree(void) {
-    if (D_00661910 != 0) {
+    if (g_MsAtelCamActive != 0) {
         MsAtelCamInit();
         AtelCtrlRemove(4);
     }

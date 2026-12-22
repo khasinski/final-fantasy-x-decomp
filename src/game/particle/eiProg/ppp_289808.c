@@ -15,7 +15,7 @@ void KeShpRibbon_Step(ScriptWork *base, TailKey *arg, T6_PrEnt *ctx)
 {
     TailWork *w;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     w = SLOT_WORK(TailWork, base, ctx, 0);
@@ -57,14 +57,14 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
      * VU0_TAIL_SETUP before the renderer uses them. */
     inline void setup(void)
     {
-        TAIL_COPY_MATRIX(buf->view, D_006A39B0);
-        TAIL_COPY_MATRIX(buf->proj, D_006A3A70);
+        TAIL_COPY_MATRIX(buf->view, g_pppWorldViewMatrix);
+        TAIL_COPY_MATRIX(buf->proj, g_pppScreenMatrix);
         buf->out[0].w = 0.0f;
         buf->out[1].w = 0.0f;
         VU0_TAIL_SETUP(buf, base->m10, mng->pose.scale);
     }
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (ev->animation == 0xFFFF) {
@@ -144,9 +144,9 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
         }
         /* the original never builds the third column (vf4) but still projects and stores it: see VU0_TAIL_PROJECT */
         VU0_TAIL_PROJECT();
-        wk.shape.draw.packet = D_006A3BCC;
+        wk.shape.draw.packet = g_pppPacketPtr;
         VU0_TAIL_STORE(buf);
-        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
+        g_pppPacketPtr = op_shape_draw(shape, &wk.shape.draw);
         VU0_TAIL_LOAD_STATE(buf);
     skip:
         if (n == 0) {
@@ -185,7 +185,7 @@ void KeShpRibbon_Draw(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
     }
 done:
     op_spr_free(sizeof(*buf));
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->time += ev->rate;
     }
 }
@@ -210,7 +210,7 @@ void pppKeShpTailPht(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
     Vec4 tmp;
     s32 i;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     w = SLOT_WORK(TailHazeWork, base, ctx, 0);
@@ -373,8 +373,8 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
     wk.draw.secondMatrix = 0;
     sceVu0CopyMatrix(wk.m0, base->m10);
     sceVu0UnitMatrix(wk.m1);
-    wk.ctx.mtx = D_006A3A70;
-    wk.ctx.tbl = D_006A3A70;
+    wk.ctx.mtx = g_pppScreenMatrix;
+    wk.ctx.tbl = g_pppScreenMatrix;
     wk.sx = ev->width * mng->pose.scale[0];
     wk.sy = ev->height * mng->pose.scale[1];
     dbuf = Sg_GetDBuffDC(&dbIdx);
@@ -438,7 +438,7 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
         r = 1.0f - r * ev->scaleVariation;
         VU0_KE_SCALE_XYZ(&wk.m1[0], &wk.m0[0], t * mng->pose.scale[0] * r);
         VU0_KE_SCALE_XYZ(&wk.m1[1], &wk.m0[1], t * mng->pose.scale[1] * r);
-        VU0_KE_APPLY_MATRIX(&wk.m1[3], D_006A39B0, &wk.cur);
+        VU0_KE_APPLY_MATRIX(&wk.m1[3], g_pppWorldViewMatrix, &wk.cur);
         *(u_long128 *)wk.ctx.pos = *(u_long128 *)&wk.m1[3];
         if (ev->randomRoll != 0) {
             sn = eff_sin_t[seed >> 4];
@@ -449,18 +449,18 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
             wk.rot[1].y = cs;
             VU0_MUL_MATRIX(wk.m1, wk.m1, wk.rot);
         }
-        VU0_MUL_MATRIX(wk.m1, D_006A3A70, wk.m1);
-        wk.draw.packet = D_006A3BCC;
+        VU0_MUL_MATRIX(wk.m1, g_pppScreenMatrix, wk.m1);
+        wk.draw.packet = g_pppPacketPtr;
         p = op_shape_draw(shape, &wk.draw);
         wk.ctx.out = p + 0x10;
         wk.ctx.color[3] = wk.col.w;
-        D_006A3BCC = p;
+        g_pppPacketPtr = p;
         wk.ctx.width = wk.sx * t * r;
         wk.ctx.height = wk.sy * t * r;
         func_002830A0(&wk.ctx);
         if (func_002832F0(&wk.ctx) != 0) {
-            func_002B2AD8(D_006A3BCC, (u32)(wk.ctx.out - (u8 *)D_006A3BCC) >> 4, wk.ctx.depth / 0x3000, 0);
-            D_006A3BCC = wk.ctx.out;
+            func_002B2AD8(g_pppPacketPtr, (u32)(wk.ctx.out - (u8 *)g_pppPacketPtr) >> 4, wk.ctx.depth / 0x3000, 0);
+            g_pppPacketPtr = wk.ctx.out;
         }
     skip:
         if (n == 0) {
@@ -569,7 +569,7 @@ void KeHaze_Draw(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
     ParticleColor16 *color;
     SgDBuffDc *dbuf;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         offset->velocity += offset->acceleration;
         offset->value += offset->velocity;
         if (base->frameTime == arg->frame) {
@@ -592,13 +592,13 @@ void KeHaze_Draw(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
         sp.pos[0] = w3->x;
         sp.pos[1] = w3->y;
         sp.pos[3] = 1.0f;
-        sp.mtx = D_006A3A70;
+        sp.mtx = g_pppScreenMatrix;
     } else {
         *(u_long128 *)sp.pos = *(u_long128 *)&w2->x;
-        sp.mtx = D_006A3A70;
+        sp.mtx = g_pppScreenMatrix;
     }
-    sp.tbl = D_006A3A70;
-    sp.out = (u8 *)D_006A3BCC + 0x10;
+    sp.tbl = g_pppScreenMatrix;
+    sp.out = (u8 *)g_pppPacketPtr + 0x10;
     sp.width = arg->width * mng->pose.scale[0];
     sp.height = arg->height * mng->pose.scale[1];
     dbuf = Sg_GetDBuffDC(&dbIdx);
@@ -610,11 +610,11 @@ void KeHaze_Draw(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
     func_002830A0(&sp);
     if (func_002832F0(&sp) != 0) {
         if (arg->flags & 2) {
-            func_002B2A28((OpChain10 *)D_006A3BCC, (u32)(sp.out - (u8 *)D_006A3BCC) >> 4, 4, 0);
+            func_002B2A28((OpChain10 *)g_pppPacketPtr, (u32)(sp.out - (u8 *)g_pppPacketPtr) >> 4, 4, 0);
         } else {
-            func_002B2AD8(D_006A3BCC, (u32)(sp.out - (u8 *)D_006A3BCC) >> 4, sp.depth / 0x3000, 0);
+            func_002B2AD8(g_pppPacketPtr, (u32)(sp.out - (u8 *)g_pppPacketPtr) >> 4, sp.depth / 0x3000, 0);
         }
-        D_006A3BCC = sp.out;
+        g_pppPacketPtr = sp.out;
     }
 }
 

@@ -19,7 +19,7 @@ void rcbgInit(void) {
     if (g_pMainWork != 0) {
         rcbgFini();
     }
-    g_pMainWork = _rcCalloc(1, 0x1C, D_0056D840, 46);
+    g_pMainWork = _rcCalloc(1, 0x1C, g_RcbgMainSrcFileName, 46);
     g_pMainWork->sub = rcbgGuideNew();
     sceVu0UnitMatrix(g_RcbgWorldMatrix);
     sceVu0UnitMatrix(g_RcbgScreenWorldMatrix);
@@ -297,8 +297,8 @@ void rcbgLoadBin(YnChunk *c) {
         case 12:
             return;
         default:
-            rcPrint(D_0056D850, D_0056D840, 0x1F1);
-            rcPrint(D_0056D868);
+            rcPrint(g_RcbgMainErrorFmt, g_RcbgMainSrcFileName, 0x1F1);
+            rcPrint(g_RcbgBinHeaderErrorMsg);
             break;
         }
         rcdtParseFini(&rd);

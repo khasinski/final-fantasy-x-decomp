@@ -88,7 +88,7 @@ void TOSetAlbhedFlg(int v)
     if (v == -1) {
         g_TOAlbhedFlg = 0;
     } else if ((u32)v < 0x1A) {
-        D_003194D0.menu.alBhedFlags |= 1 << v;
+        g_SaveData.menu.alBhedFlags |= 1 << v;
     } else if (v == 0xFF) {
         g_TOAlbhedFlg = 0x3FFFFFF;
     }
@@ -101,7 +101,7 @@ s32 TOGetAlbhedFlg(void)
 
 void *func_002023D0(void)
 {
-    return &D_005700B0;
+    return &g_TOMesTextBuildDateString;
 }
 
 int TOGetGroup(u8 c)

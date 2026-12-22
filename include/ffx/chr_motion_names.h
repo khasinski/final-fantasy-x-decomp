@@ -33,10 +33,10 @@ extern MotionNameCacheEntry g_ChrMotionNameCache[50];
 /* c_11F190 */
 extern s32 g_SgCaptureDelay;
 extern s32 g_SgCaptureId;
-extern s32 D_00307FEC;
+extern s32 g_SgCaptureContinuous;
 extern s32 g_SgCaptureCounter;
 extern u8 g_SgSjisCharClass[];
-extern s8 D_00580B10[];
+extern s8 g_SgCaptureTimestamp[];
 extern u8 D_02004A1C __asm__("0x2004A1C");
 extern u8 D_02004A20 __asm__("0x2004A20");
 extern u8 D_02004A24 __asm__("0x2004A24");

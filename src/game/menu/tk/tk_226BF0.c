@@ -10,12 +10,12 @@
 
 void TkMn2DrawValueLR(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpValueFontLClutRight(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpValueFontLClutRight(p + 1, c, a, b, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -26,12 +26,12 @@ void TkMn2DrawValueLR(int a, int b, int c, int d)
 
 void TkMn2DrawValueMR(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpValueFontMClutRight(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpValueFontMClutRight(p + 1, c, a, b, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -42,12 +42,12 @@ void TkMn2DrawValueMR(int a, int b, int c, int d)
 
 void TkMn2DrawValueSR(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpValueFont3d80(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpValueFont3d80(p + 1, c, a, b, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -58,12 +58,12 @@ void TkMn2DrawValueSR(int a, int b, int c, int d)
 
 void func_00226D88(int a, int b, int c)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAdpShapeByKind(p + 1, a, b, c);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAdpShapeByKind(p + 1, a, b, c);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -74,12 +74,12 @@ void func_00226D88(int a, int b, int c)
 
 void func_00226E10(int a, int b, int c)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAddPktShapeXY(p + 1, c, a, b);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAddPktShapeXY(p + 1, c, a, b);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -90,12 +90,12 @@ void func_00226E10(int a, int b, int c)
 
 void TkMn2DrawCommonPlateL(FlagRec *a)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAdpShapePair(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAdpShapePair(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -106,12 +106,12 @@ void TkMn2DrawCommonPlateL(FlagRec *a)
 
 void TkMn2DrawCommonPlateR(FlagRec *a)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOMkpShapeLeftRight(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOMkpShapeLeftRight(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -124,12 +124,12 @@ void func_00226FC0(FlagRec *r) { TkMn2DrawRect(r->rect[0], r->rect[1], r->rect[2
 
 void TkMn2DrawCommonWindow(FlagRec *a)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = TOAdpWindowFrame(p + 1, a->rect[0], a->rect[1], a->rect[2], a->rect[3], a->x08, a->x0C);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = TOAdpWindowFrame(p + 1, a->rect[0], a->rect[1], a->rect[2], a->rect[3], a->x08, a->x0C);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -140,12 +140,12 @@ void TkMn2DrawCommonWindow(FlagRec *a)
 
 void TkMn2DrawWeaponName(int a, int b, int c, int d)
 {
-    CmdRec *p = D_0069384C;
+    CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
-    D_0069384C = p + 1;
-    D_0069384C = (CmdRec *)TOAdpMenuIconWeaponName(p + 1, c, a, b, d);
-    n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+    g_TkMn2DrawCursor = p + 1;
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpMenuIconWeaponName(p + 1, c, a, b, d);
+    n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
     p->w0 = n - 1;
@@ -160,10 +160,10 @@ void func_002270F8(int a, int b, int c)
     u32 n;
 
     if (!(TkMenuGetFrameCount() & 2) || c == 0) {
-        p = D_0069384C;
-        D_0069384C = p + 1;
-        D_0069384C = func_001FE578(p + 1, 0, a, b);
-        n = ((u32)((u8 *)D_0069384C - (u8 *)p) + 15) >> 4;
+        p = g_TkMn2DrawCursor;
+        g_TkMn2DrawCursor = p + 1;
+        g_TkMn2DrawCursor = func_001FE578(p + 1, 0, a, b);
+        n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
         p->b3 = 0x10;
         p->b2 = 0;
         p->w0 = n - 1;
@@ -291,12 +291,12 @@ void func_002274A0(int y, int h, int mode, int ratio)
 
 void TkMn2DumpPlate(FlagRec *a)
 {
-    func_002EF240(D_00571390, a->rect[0]);
-    func_002EF240(D_00571398, a->rect[1]);
-    func_002EF240(D_005713A0, a->rect[2]);
-    func_002EF240(D_005713A8, a->rect[3]);
-    func_002EF240(D_005713B0, a->x08);
-    func_002EF240(D_005713C0, a->x0C);
+    func_002EF240(g_TkMn2DumpPlateXFmt, a->rect[0]);
+    func_002EF240(g_TkMn2DumpPlateYFmt, a->rect[1]);
+    func_002EF240(g_TkMn2DumpPlateWFmt, a->rect[2]);
+    func_002EF240(g_TkMn2DumpPlateHFmt, a->rect[3]);
+    func_002EF240(g_TkMn2DumpPlateC0Fmt, a->x08);
+    func_002EF240(g_TkMn2DumpPlateC1Fmt, a->x0C);
 }
 
 u8 *TkMn2GetCommandName(int id) {
@@ -381,8 +381,8 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
         px = x2 + 0x10;
         TkMn2DrawValueMR(x2 + g_TkMn2SummonReqValueOfs[0], py + g_TkMn2SummonReqValueOfs[1], val, lack);
         val -= cost;
-        x3 = px + D_00325A70[0] - 0x10;
-        y3 = py + D_00325A70[1];
+        x3 = px + g_TkMn2SummonReqRemainValueOfs[0] - 0x10;
+        y3 = py + g_TkMn2SummonReqRemainValueOfs[1];
         if (lack == one) {
             TkMn2DrawMesMR(x3, y3, TkMenuMainMes(0x15), 1);
         } else {
@@ -401,15 +401,15 @@ void TkMn2ItemRequireWindow2(int x, int y, int id, int cost)
     plate.rect[1] = y;
     TkMn2DrawCommonWindow(&plate);
     func_00226210(plate.rect[0] - g_TkMn2KaizouReqFrameOfs[0], plate.rect[1] - g_TkMn2KaizouReqFrameOfs[1], 8);
-    func_00226210(plate.rect[0] + D_00325AF0[0] - g_TkMn2KaizouItemPlate.rect[0],
-                  plate.rect[1] + D_00325AF0[1] - g_TkMn2KaizouItemPlate.rect[1], 9);
-    px = x + D_00325AE8[0];
-    py = y + D_00325AE8[1];
+    func_00226210(plate.rect[0] + g_TkMn2KaizouReqMojiPlate4Rect[0] - g_TkMn2KaizouItemPlate.rect[0],
+                  plate.rect[1] + g_TkMn2KaizouReqMojiPlate4Rect[1] - g_TkMn2KaizouItemPlate.rect[1], 9);
+    px = x + g_TkMn2KaizouReqItemOfs[0];
+    py = y + g_TkMn2KaizouReqItemOfs[1];
     func_00226E10(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0x10B);
     {
         int ox = g_TkMn2KaizouItemPlate.rect[0] - 0x10;
-        px = (x + D_00325AF8[0]) - ox;
-        py = (y + D_00325AF8[1]) - g_TkMn2KaizouItemPlate.rect[1];
+        px = (x + g_TkMn2KaizouReqIconOfs[0]) - ox;
+        py = (y + g_TkMn2KaizouReqIconOfs[1]) - g_TkMn2KaizouItemPlate.rect[1];
     }
     func_00226E10(px, py, 0xFF);
     if (id >= 0) {
@@ -417,15 +417,15 @@ void TkMn2ItemRequireWindow2(int x, int y, int id, int cost)
         register int one __asm__("$17") = 1;
         int lack;
 
-        x += D_00325AE8[0];
-        y += D_00325AE8[1];
+        x += g_TkMn2KaizouReqItemOfs[0];
+        y += g_TkMn2KaizouReqItemOfs[1];
         TkMn2DrawValueMR(x + 0xD3, y + 6, cost, 0);
         lack = val < cost;
         TkMn2DrawMenuItem(id, x, y, 0);
-        TkMn2DrawValueMR(px + D_00325B08[0] - 0x10, py + D_00325B08[1], val, 0);
+        TkMn2DrawValueMR(px + g_TkMn2KaizouReqValueOfs[0] - 0x10, py + g_TkMn2KaizouReqValueOfs[1], val, 0);
         val -= cost;
-        x = px + D_00325B10[0] - 0x10;
-        y = py + D_00325B10[1];
+        x = px + g_TkMn2KaizouReqRemainValueOfs[0] - 0x10;
+        y = py + g_TkMn2KaizouReqRemainValueOfs[1];
         if (lack == one) {
             TkMn2DrawMesMR(x, y, TkMenuMainMes(0x15), 0);
         } else {

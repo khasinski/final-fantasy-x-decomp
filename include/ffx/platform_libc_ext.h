@@ -43,8 +43,8 @@ int func_002F5E90(W11File *fp, struct V7Uio *uio); /* __sfvwrite */
 int _vfprintf_r(W11Reent *ptr, W11File *fp, const char *fmt, void *ap); /* _vfprintf_r */
 int func_002F3A70(W11File *fp, const char *fmt, void *ap); /* __svfscanf */
 int func_002F0078(void *cookie, char *buf, int n); /* eofread */
-extern char D_005781D8[]; /* "\n" */
-extern double D_005789E0[]; /* mprec tens[] */
+extern char g_LibcPutsNewlineStr[]; /* "\n" */
+extern double g_LibcPow10Tens[]; /* mprec tens[] */
 int _lseek_r(W11Reent *ptr, int fd, long off, int whence); /* _lseek_r */
 long _write_r(W11Reent *ptr, int fd, const void *buf, int n); /* _write_r */
 /* libgcc soft-double helpers (__muldf3, __subdf3 = func_002EBC08, __cmpdf2 = func_002EC198, ...)
@@ -54,8 +54,8 @@ unsigned long func_003003B0(double a); /* __fixunsdfdi */
 double func_002EBC70(double a, double b); /* __muldf3 (also in u4.h) */
 
 void func_002ED500(W11Reent *ptr); /* __sinit */
-extern char D_005789C8[]; /* "C" */
-extern char D_005789B8[]; /* "" */
+extern char g_LibcLocaleNameC[]; /* "C" */
+extern char g_LibcLocaleNameEmpty[]; /* "" */
 int sceTtyInit(void);
 int sceTtyRead(void *buf, int n);
 int sceTtyWrite(const void *buf, int n);
@@ -70,13 +70,13 @@ typedef struct V7CharQ {
     } ent[512];
 } V7CharQ;
 extern int g_KernelThreadRequestThreadId;
-extern V7CharQ D_00791A38;
-extern int D_00791A30; /* semaphore */
+extern V7CharQ g_KernelThreadRequestQueue;
+extern int g_KernelThreadRequestSema; /* semaphore */
 
 int DisableDmac(int irq);
 int RemoveDmacHandler(int irq, int id);
 extern int g_SifDmacHandlerId;
-extern int D_00568DEC;
+extern int g_SceSifCmdInitFlag;
 int func_002F9EE0(const char *fmt, void *ap);
 extern void *g_SceTtyPutcharFunc;
 void deci2Putchar(int c);
@@ -88,7 +88,7 @@ void *_calloc_r(W11Reent *ptr, int n, int size); /* _calloc_r */
 /* ctype tolower() as inlined by newlib (bit 0 of the ctype table = upper case) */
 static inline int v7_tolower(int c)
 {
-    return (D_005780C9[c] & 1) ? c - 'A' + 'a' : c;
+    return (g_LibcCtypeByChar[c] & 1) ? c - 'A' + 'a' : c;
 }
 
 void func_002ED338(W11File *ptr, int flags, int file, W11Reent *data); /* std() */
@@ -101,7 +101,7 @@ int fseek(W11File *fp, long off, int whence); /* fseek */
 W11Bigint *func_002F64D0(W11Reent *ptr, W11Bigint *b, int m, int a); /* __multadd */
 W11Bigint *func_002F68B0(W11Reent *ptr, W11Bigint *a, W11Bigint *b); /* __multiply */
 void _Bfree(W11Reent *ptr, W11Bigint *v); /* _Bfree */
-extern const int D_005789D0[3]; /* pow5mult p05[] */
+extern const int g_LibcPow5Small[3]; /* pow5mult p05[] */
 void *func_002F7A50(W11Reent *ptr, void *p, int n); /* _realloc_r */
 
 void _free_r(W11Reent *ptr, void *p); /* _free_r */
@@ -120,7 +120,7 @@ void _free_r(W11Reent *ptr, void *p); /* _free_r */
 void func_002EE288(W11File *fp); /* __smakebuf */
 int func_002EFDC8(W11File *fp); /* __srefill */
 int func_002F0A58(const char *a, const char *b, unsigned n); /* strncmp (also in t2.h) */
-extern char **D_00568604; /* environ */
+extern char **g_LibcEnviron; /* environ */
 
 int isatty(int fd); /* isatty */
 struct V7Stat;
@@ -157,11 +157,11 @@ typedef struct V7MChunk {
     struct V7MChunk *fd;
     struct V7MChunk *bk;
 } V7MChunk;
-extern V7MChunk *D_005681A8[]; /* av_ */
+extern V7MChunk *g_MallocAv[]; /* av_ */
 extern unsigned long g_MallocTrimThreshold; /* trim_threshold */
 extern unsigned long g_MallocTopPad; /* top_pad */
 int _malloc_trim_r(W11Reent *ptr, u32 pad); /* _malloc_trim_r */
-#define V7_BIN_AT(i) ((V7MChunk *)((char *)&D_005681A8[2 * (i) + 2] - 2 * sizeof(u32)))
+#define V7_BIN_AT(i) ((V7MChunk *)((char *)&g_MallocAv[2 * (i) + 2] - 2 * sizeof(u32)))
 #define V7_TOP (V7_BIN_AT(0)->fd)
 #define V7_LAST_REMAINDER (V7_BIN_AT(1))
 #define V7_BINBLOCKS (V7_BIN_AT(0)->size)

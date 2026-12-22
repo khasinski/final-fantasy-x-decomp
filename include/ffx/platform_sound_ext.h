@@ -104,6 +104,6 @@ typedef struct W11SoundDevice { u8 pad0[8]; u8 b08, b09; u16 h0A; char buf0C[0x1
 extern W11SoundDevice g_TkDeci2Packet;
 int func_2064278(W11SoundDevice *state, int a, int b, int c, int d); /* DEBT(TYPE): external entry's call signature inferred from argument registers. */
 
-extern char D_005769B0[];
+extern char g_SceDmaSyncTimeoutMsg[];
 
 #endif

@@ -80,16 +80,16 @@ typedef struct R4Pair {
 } R4Pair;
 
 extern s8 *g_BtlVoiceEvent;
-extern s32 D_00319320;
+extern s32 g_BtlFramesSinceAction;
 extern MenuFont g_TOFonts[];
-extern MenuCaption D_00692458[];
+extern MenuCaption g_TOBtlSimpleHelpMes[];
 extern MenuSceneBank *g_TkMenuSceneBankTable[8];
 extern R4Obj *g_TOMacroDic[];
 extern SysVt *g_TOCdLib;
 extern DmaChannel *g_TODmaChannel;
 
 s8 Native_70cf_BtlGetVoiceEvent(void);
-float Atel_GetBattleCountF(void);
+float Atel_GetFramesSinceActionF(void);
 u8 *TOGetFontImageAdrs(int i);
 u8 *TOGetFontWidthTblAdrs(int i);
 void TODrawFontStringEx(u8 *s, s16 x, s16 y, int a);
@@ -115,8 +115,8 @@ void *TOAddPktMesFontLStyle(void *list, void *a, int b, int c, int d);
 void *TOAddPktMesFontLStyleAlpha(void *list, u8 *a, int b, int c, int d, int e);
 void *TOAddPktMesFontLKey(void *list, int a, u8 *b, int c, int d);
 
-extern s8 D_00668FEA;
-extern char D_00570A70[];
+extern s8 g_TOMsgSelectBufA7Cursor;
+extern char g_TODapsIntegerFmt[];
 
 void *TOMenuDrawChrHpMpPlate(void *list, int a, int b, int c, int d);
 void *TOMenuDrawChrNamePlate(void *list, int a, int b, int c, int d);
@@ -188,7 +188,7 @@ void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 void TOMkpMenuIconCommandName(int a, int b, int c, int d);
 void TOMkpMenuIconItemName(int a, int b, int c, int d);
 int TOControlWindow(int i);
-extern u8 D_00324978[];
+extern u8 g_TkMenuSceneOpLengthTable[];
 
 void *TOAddPktMenuIconRGBA(void *list, int a, int b, u8 c, u8 d, u8 e, u8 f, u8 g);
 void *TOAddPktBaseMesFontRGBA(void *list, void *a, int b, int c, int d, int e, int f, int g, int h);
@@ -228,7 +228,7 @@ int MsSetChrEffect8(int a, int b, int c, int d);
 int MsComBufAdd(int a, int b, int c);
 int MsMagicEffectStart(int id, int v);
 int MsCheckStartEffect(int id, int v);
-extern char D_0056FE48[];
+extern char g_AtelTestPrintMsg[];
 int func_002EF240(char *fmt, ...);
 float MsGetChrCamWidth(int id);
 extern const WindowCallbacks g_TOWindowCallbacks[13];
@@ -264,7 +264,7 @@ void TOBtlSetLibraWindowParam(int v);
 void TOBtlDrawChangeSeqAnm0(int a, int b, int c);
 void *TOAdpStrFontS(void *list, void *p, int a, int b, int c);
 void TONumberFontString(const char *s, u8 *d);
-extern char D_00570090[];
+extern char g_TOSeqPrimMesTestStr[];
 typedef struct R4Rgb3 {
     s8 c[3];
 } R4Rgb3; /* DEBT(NAME) */
@@ -350,7 +350,7 @@ int TOGetFFXVideoMode(void);
 s32 _TOInitMessageWaitNormal(MenuCmd *win);
 
 extern s32 D_003249B4;
-extern s32 D_00690674;
+extern s32 g_TOBtlPadScrollStart;
 
 /* Glyph metrics filled by TOFontGlyphSprite. DEBT(NAME): guessed from use */
 typedef struct R4CharInfo {
@@ -375,7 +375,7 @@ void func_001F1630(TextItem *it, R4CharInfo *glyph);
 
 int TOFontGlyphSprite(u8 *s, R4CharInfo *out);
 
-extern CtbSlideSteps D_00570D08, D_00570D10;
+extern CtbSlideSteps g_TOBtlCtbAnimInSteps, g_TOBtlCtbAnimOutStepsX;
 
 typedef struct R4Fx {
     s32 on;
@@ -387,7 +387,7 @@ typedef struct R4Fx {
     float f14;
     float f18;
 } R4Fx;
-extern char D_00570F78[];
+extern char g_TOBtlLimitTimerSeqDum201[];
 
 /* Both damage renderers consume this queue. Writers cap the count at 63. */
 typedef struct BattleDamageGlyph {

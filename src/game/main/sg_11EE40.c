@@ -23,10 +23,10 @@ s32 Sg_PcReadGetLen(void)
 }
 
 extern char g_SgHostPathFmt[];
-extern char D_00569D88[];
-extern char D_00569D98[];
-extern char D_00569DC0[];
-extern char D_00569DD0[];
+extern char g_SgPcReadLAssertName[];
+extern char g_SgPcReadLOpenErrorFmt[];
+extern char g_SgPcReadAssertName[];
+extern char g_SgPcReadOpenErrorFmt[];
 int sceLseek(int fd, int offset, int whence);
 int sceRead(int fd, void *buf, int len);
 void *func_0011D4B8(s32 size, s32 heap, const char *file, s32 line);
@@ -41,7 +41,7 @@ void *Sg_PcReadL(char *filename, void *buf, int offset, int len)
             g_SgPcReadErrIgnore = 1;
             return 0;
         }
-        yiAssert(0, D_00569D88, D_00569D98, filename, offset, len);
+        yiAssert(0, g_SgPcReadLAssertName, g_SgPcReadLOpenErrorFmt, filename, offset, len);
     }
     sceLseek(fd, offset, 0);
     sceRead(fd, buf, len);
@@ -63,7 +63,7 @@ void *_Sg_PcRead(const char *filename, s32 mode)
             g_SgPcReadErrIgnore = 1;
             return 0;
         }
-        yiAssert(0, D_00569DC0, D_00569DD0, filename);
+        yiAssert(0, g_SgPcReadAssertName, g_SgPcReadOpenErrorFmt, filename);
     }
     g_SgPcReadSize = sceLseek(fd, 0, 2);
     buf = 0;
@@ -117,7 +117,7 @@ void Sg_PcWrite(int *data, int bytes, int index)
         func_002F0008(path, g_SgPathConcatFmt, g_SgHostPrefix, index);
         fd = sceOpen(path, 0x602);
         if (fd < 0) {
-            yiAssert(0, D_00569E00, D_00569E10, index);
+            yiAssert(0, g_SgPcWriteAssertName, g_SgPcWriteOpenErrorFmt, index);
             return;
         }
         sceWrite(fd, data, bytes);

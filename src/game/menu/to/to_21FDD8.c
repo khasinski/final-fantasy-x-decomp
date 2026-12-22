@@ -28,7 +28,7 @@ int TOMenuOpen(int a)
     if (MsBattleGetStatus() != 0) {
         return 1;
     }
-    D_00325798 = func_001BD360();
+    g_TOMenuOpenEnglish = func_001BD360();
     g_TOMenuOpenFlag = 1;
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(2);
@@ -38,7 +38,7 @@ int TOMenuOpen(int a)
     TkMenuStart(a);
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(0);
-    if (D_00325798 != func_001BD360()) {
+    if (g_TOMenuOpenEnglish != func_001BD360()) {
         TOSwapInternationalMessageWindow();
     }
     g_TOMenuOpenFlag = 0;

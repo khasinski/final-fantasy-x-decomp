@@ -42,7 +42,7 @@ typedef struct OpVec3 {
     s16 v[3];
 } OpVec3;
 
-extern char D_00569C80[]; /* "src/main/mem.c" */
+extern char g_SgMemUsageSrcPath[]; /* "src/main/mem.c" */
 
 /* c_117E18: 16-byte screen-effect slot of g_SgFxSlots[5] (fades / ramps). DEBT(NAME): guessed names */
 typedef struct FxSlot {
@@ -125,7 +125,7 @@ void func_002EA328(s32 status) __attribute__((noreturn)); /* never returns: the 
 
 /* c_111500 */
 extern Handle *g_CacheSweepList[]; /* DEBT(TYPE): second pointer table of handles, sorted by Cache_SortSweepList */
-extern char g_CacheAssertModuleName[], D_005696C8[], D_005696F0[], D_005696F8[], D_00569700[];
+extern char g_CacheAssertModuleName[], g_CacheNotFoundFmt[], g_CacheKindNameMot[], g_CacheAssertEmptyTypeName[], g_CacheKindNameChr[];
 char *ch_create_name(int v);
 void Cache_SortSweepList(int n, int desc);
 
@@ -142,7 +142,7 @@ void Sg_MemSetFree(R0Blk *blk);
 void *func_0011CC78(void *mem);
 R0Blk *Sg_MemMergeFree(R0Blk *blk);
 void *func_0011CD30(void *a, void *b);
-extern char D_00569C30[], D_00569C50[];
+extern char g_SgMemAlreadyFreeMsg[], g_SgMemOwnerDiffersMsg[];
 void Sg_MemClearStr(void *p);
 void Sg_MemErrMCB(R0Blk *blk, char *msg, int c);
 

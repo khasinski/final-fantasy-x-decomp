@@ -91,7 +91,7 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                     func_002DD948(e->position, m00[3]);
                     func_002DD0C0(D_006A3930, m00);
                     if (e->slotCallbacks != 0) {
-                        D_006A3BC8 = e->slotCallbacks;
+                        g_pppSlotCallbackTable = e->slotCallbacks;
                     }
                     copy_vec(D_006A3BB0, e->color);
                     func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);

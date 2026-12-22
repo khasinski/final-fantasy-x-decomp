@@ -94,7 +94,7 @@ void pppDrawShapeCameraDisPosDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
         }
         s->done = 1;
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (ppvMng->stopMode == 0) {
             pppShapeCameraDisPosEmit(o, k, ctx);
         }
@@ -145,7 +145,7 @@ void pppShapeCameraDisPosEmit(struct T6_PObj *o, struct PtEmitterB *k, T6_PrEnt 
         s->delay--;
         return;
     }
-    sceVu0InversMatrix(mat, D_006A3970);
+    sceVu0InversMatrix(mat, g_pppCameraMatrix);
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
         pppShapeCameraDisPosInitParticle(p, k, s);
@@ -202,12 +202,12 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
-    sceVu0CopyMatrix(mF0, D_006A3970);
+    sceVu0CopyMatrix(mF0, g_pppCameraMatrix);
     mF0[3][2] = zero;
     mF0[3][1] = zero;
     mF0[3][0] = zero;
     sceVu0InversMatrix(mF0, mF0);
-    sceVu0CopyMatrix(m170, D_006A3930);
+    sceVu0CopyMatrix(m170, g_pppWorldMatrix);
     sceVu0Normalize(m170[0], m170[0]);
     sceVu0Normalize(m170[1], m170[1]);
     sceVu0Normalize(m170[2], m170[2]);
@@ -230,14 +230,14 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
     m170[3][1] = k->draw.local.translation.y;
     m170[3][2] = k->draw.local.translation.z;
     sceVu0UnitMatrix(m130);
-    VU0_MUL_MATRIX(m1B0, D_006A3A70, D_006A3970);
-    VU0_MUL_MATRIX(m1F0, m1B0, D_006A3930);
+    VU0_MUL_MATRIX(m1B0, g_pppScreenMatrix, g_pppCameraMatrix);
+    VU0_MUL_MATRIX(m1F0, m1B0, g_pppWorldMatrix);
     part = s->parts;
     w = SLOT_WORK(float, o, ctx, 2);
     n = k->count;
-    pos[0] = w[0] - ((float *)D_006A3930)[12];
-    pos[1] = w[1] - ((float *)D_006A3930)[13];
-    pos[2] = w[2] - ((float *)D_006A3930)[14];
+    pos[0] = w[0] - ((float *)g_pppWorldMatrix)[12];
+    pos[1] = w[1] - ((float *)g_pppWorldMatrix)[13];
+    pos[2] = w[2] - ((float *)g_pppWorldMatrix)[14];
     pos[3] = 0.0f;
     for (i = 0; i < n; i++, part++) {
         if (part->flags & 1) {
@@ -264,21 +264,21 @@ void pppDrawShapeCameraDisPosRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6
                     break;
                 case 1:
                     VU0_MUL_MATRIX(m70, m130, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3930, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3970, m70);
+                    VU0_MUL_MATRIX(m70, g_pppWorldMatrix, m70);
+                    VU0_MUL_MATRIX(m70, g_pppCameraMatrix, m70);
                     VU0_MUL_MATRIX(m70, m170, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3A70, m70);
+                    VU0_MUL_MATRIX(m70, g_pppScreenMatrix, m70);
                     break;
                 case 2:
                     VU0_MUL_MATRIX(m70, m130, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3930, m70);
+                    VU0_MUL_MATRIX(m70, g_pppWorldMatrix, m70);
                     VU0_MUL_MATRIX(m70, m170, m70);
                     VU0_MUL_MATRIX(m70, m1B0, m70);
                     break;
                 }
             }
-            shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
+            shapeWork.draw.packet = g_pppPacketPtr;
+            g_pppPacketPtr = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }

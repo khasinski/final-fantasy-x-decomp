@@ -85,7 +85,7 @@ void pppPointSpawnWorldStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
     T6_LtPt pt;
     int i;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (ev->groupIndex < 0) {
@@ -164,7 +164,7 @@ void pppPointSpawnLocalStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
     T6_LtPt pt;
     int i;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (ev->groupIndex < 0) {
@@ -233,7 +233,7 @@ void pppPointSpawnIndexStep(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
     T6_LtGrp *grp;
     int i;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (ev->groupIndex < 0) {
@@ -285,7 +285,7 @@ void pppPointMorphStep(ScriptWork *base, PointMorphKey *k, T6_PrEnt *ctx)
     int n;
     float t;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->speed += w->acceleration;
         w->weight += w->speed;
         if (k->frameTime == base->frameTime) {

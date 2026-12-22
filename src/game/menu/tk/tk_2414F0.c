@@ -15,15 +15,15 @@ int TkMenuGetDummyControlerFlag(void) {
 }
 
 int TkMenuGetDummyControler(void) {
-    return D_0069A7D8[0];
+    return g_TkMenuDummyControler[0];
 }
 
 int TkMenuGetDummyControlerR(void) {
-    return D_0069A7D8[0];
+    return g_TkMenuDummyControler[0];
 }
 
 int TkMenuGetDummyControlerT(void) {
-    return D_0069A7D8[0];
+    return g_TkMenuDummyControler[0];
 }
 
 int TOMenuGetDummyAnalogControler(int i) {
@@ -64,8 +64,8 @@ void TOMenuSetDummyAnalogControler(int i, u8 v) {
 void TkMenuSndUpdate(void) { TkSndUpdate(); }
 
 void TkMenuFlushDummyControler(void) {
-    D_0069A7D8[0] = D_0069A7D8[1];
-    D_0069A7D8[1] = 0;
+    g_TkMenuDummyControler[0] = g_TkMenuDummyControler[1];
+    g_TkMenuDummyControler[1] = 0;
     g_TkMenuDummyAnalogLeft[0] = g_TkMenuDummyAnalogLeft[1];
     g_TkMenuDummyAnalogLeft[1] = 0x80;
     g_TkMenuDummyAnalogLeft[2] = g_TkMenuDummyAnalogLeft[3];
@@ -80,7 +80,7 @@ void TkMenuDraw(void) {
 }
 
 void TkMenuInitDummyControler(void) {
-    D_0069A7D8[0] = 0;
-    D_0069A7D8[1] = 0;
+    g_TkMenuDummyControler[0] = 0;
+    g_TkMenuDummyControler[1] = 0;
     g_TkMenuDummyControlerFlag = 0;
 }

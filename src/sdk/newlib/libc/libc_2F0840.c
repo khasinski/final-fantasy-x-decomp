@@ -3,10 +3,10 @@
 #include "ffx/platform_cd.h"
 #include "ffx/op_trail.h"
 #include "ffx/platform_sound_ext.h"
-#define D_005789E0 D_005789E0_v7
+#define g_LibcPow10Tens g_LibcPow10Tens_v7
 #include "ffx/platform_libc_ext.h"
-#undef D_005789E0
-extern const double D_005789E0[];
+#undef g_LibcPow10Tens
+extern const double g_LibcPow10Tens[];
 
 char *func_002F0DD0(char *s, int i)
 {
@@ -25,9 +25,9 @@ char *func_002F0DD0(char *s, int i)
     return (char *)last;
 }
 
-extern const double D_00578AA8[]; /* bigtens */
-extern const double D_00578AD0[]; /* tinytens */
-extern const double D_00577B80[]; /* __infinity */
+extern const double g_LibcPow10BigTens[]; /* bigtens */
+extern const double g_LibcPow10TinyTens[]; /* tinytens */
+extern const double g_LibmInfinity[]; /* __infinity */
 W11Bigint *_s2b(W11Reent *ptr, const char *s, int nd0, int nd, u32 y9);
 W11Bigint *_i2b(W11Reent *r, int i);
 W11Bigint *_pow5mult(W11Reent *ptr, W11Bigint *b, int k);
@@ -187,7 +187,7 @@ dig_done:
     k = nd < 15 + 1 ? nd : 15 + 1;
     dval(rv) = y;
     if (k > 9) {
-        dval(rv) = D_005789E0[k - 9] * dval(rv) + z;
+        dval(rv) = g_LibcPow10Tens[k - 9] * dval(rv) + z;
     }
     bd0 = 0;
     if (nd <= 15) {
@@ -196,18 +196,18 @@ dig_done:
         }
         if (e > 0) {
             if (e <= 22) {
-                dval(rv) *= D_005789E0[e];
+                dval(rv) *= g_LibcPow10Tens[e];
                 goto ret; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             i = 15 - nd;
             if (e <= 22 + i) {
                 e -= i;
-                dval(rv) *= D_005789E0[i];
-                dval(rv) *= D_005789E0[e];
+                dval(rv) *= g_LibcPow10Tens[i];
+                dval(rv) *= g_LibcPow10Tens[e];
                 goto ret; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
         } else if (e >= -22) {
-            dval(rv) /= D_005789E0[-e];
+            dval(rv) /= g_LibcPow10Tens[-e];
             goto ret; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
@@ -215,13 +215,13 @@ dig_done:
 
     if (e1 > 0) {
         if ((i = e1 & 15)) {
-            dval(rv) *= D_005789E0[i];
+            dval(rv) *= g_LibcPow10Tens[i];
         }
         if ((e1 &= ~15)) {
             if (e1 > 308) {
             ovfl:
                 ptr->_errno = 34;
-                dval(rv) = D_00577B80[0];
+                dval(rv) = g_LibmInfinity[0];
                 if (bd0) {
                     goto retfree; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
@@ -230,11 +230,11 @@ dig_done:
             if ((e1 >>= 4)) {
                 for (j = 0; e1 > 1; j++, e1 >>= 1) {
                     if (e1 & 1) {
-                        dval(rv) *= D_00578AA8[j];
+                        dval(rv) *= g_LibcPow10BigTens[j];
                     }
                 }
                 word0(rv) -= 53 * 0x100000;
-                dval(rv) *= D_00578AA8[j];
+                dval(rv) *= g_LibcPow10BigTens[j];
                 if ((z = word0(rv) & 0x7ff00000) > 0x7ff00000 - 53 * 0x100000) {
                     goto ovfl; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
@@ -249,7 +249,7 @@ dig_done:
     } else if (e1 < 0) {
         e1 = -e1;
         if ((i = e1 & 15)) {
-            dval(rv) /= D_005789E0[i];
+            dval(rv) /= g_LibcPow10Tens[i];
         }
         if ((e1 &= ~15)) {
             e1 >>= 4;
@@ -258,14 +258,14 @@ dig_done:
             }
             for (j = 0; e1 > 1; j++, e1 >>= 1) {
                 if (e1 & 1) {
-                    dval(rv) *= D_00578AD0[j];
+                    dval(rv) *= g_LibcPow10TinyTens[j];
                 }
             }
             dval(rv0) = dval(rv);
-            dval(rv) *= D_00578AD0[j];
+            dval(rv) *= g_LibcPow10TinyTens[j];
             if (!dval(rv)) {
                 dval(rv) = 2. * dval(rv0);
-                dval(rv) *= D_00578AD0[j];
+                dval(rv) *= g_LibcPow10TinyTens[j];
                 if (!dval(rv)) {
                 undfl:
                     dval(rv) = 0.;
@@ -529,7 +529,7 @@ long _strtol_r(W11Reent *rptr, const char *nptr, char **endptr, int base)
 
     do {
         c = *s++;
-    } while (D_005780C9[c] & 0x8);
+    } while (g_LibcCtypeByChar[c] & 0x8);
     if (c == '-') {
         neg = 1;
         c = *s++;
@@ -548,10 +548,10 @@ long _strtol_r(W11Reent *rptr, const char *nptr, char **endptr, int base)
     cutlim = cutoff % (unsigned long)base;
     cutoff /= (unsigned long)base;
     for (acc = 0, any = 0;; c = *s++) {
-        if (D_005780C9[c] & 0x4) {
+        if (g_LibcCtypeByChar[c] & 0x4) {
             c -= '0';
-        } else if (D_005780C9[c] & 0x3) {
-            c -= (D_005780C9[c] & 0x1) ? 'A' - 10 : 'a' - 10;
+        } else if (g_LibcCtypeByChar[c] & 0x3) {
+            c -= (g_LibcCtypeByChar[c] & 0x1) ? 'A' - 10 : 'a' - 10;
         } else {
             break;
         }
@@ -599,10 +599,10 @@ int system(int fd)
 
 int func_002F2110(int c)
 {
-    return (D_005780C9[c] & 1) ? c + 0x20 : c;
+    return (g_LibcCtypeByChar[c] & 1) ? c + 0x20 : c;
 }
 
 int func_002F2130(int c)
 {
-    return (D_005780C9[c] & 2) ? c - 0x20 : c;
+    return (g_LibcCtypeByChar[c] & 2) ? c - 0x20 : c;
 }

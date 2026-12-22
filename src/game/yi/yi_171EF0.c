@@ -9,9 +9,9 @@
 
 void yiInit(void)
 {
-    yiRender_init(&D_00597F00, 0, 0x3000, 0x2400);
-    D_00597F00.f68210[2] = D_00597F00.f68210[1] = D_00597F00.f68210[0] = 32.0f;
-    yiRender_reset(&D_00597F00);
+    yiRender_init(&g_YiRenderWork, 0, 0x3000, 0x2400);
+    g_YiRenderWork.f68210[2] = g_YiRenderWork.f68210[1] = g_YiRenderWork.f68210[0] = 32.0f;
+    yiRender_reset(&g_YiRenderWork);
     Yn_BgInit();
 }
 
@@ -33,21 +33,21 @@ void yiResetObj(void)
     TkFlushSyncH(5);
     sync[1] = TkGetSyncH(5);
     TkRestartSyncH(5);
-    if (D_00597F00.preBgData != 0) {
-        D_00597F00.preBgData = 0;
+    if (g_YiRenderWork.preBgData != 0) {
+        g_YiRenderWork.preBgData = 0;
     }
-    if (D_00597F00.particleData != 0) {
+    if (g_YiRenderWork.particleData != 0) {
         pppFpFree();
-        D_00597F00.particleData = 0;
+        g_YiRenderWork.particleData = 0;
     }
-    if (D_00597F00.ownedParticleData != 0) {
-        yiFree(D_00597F00.ownedParticleData);
-        D_00597F00.ownedParticleData = 0;
+    if (g_YiRenderWork.ownedParticleData != 0) {
+        yiFree(g_YiRenderWork.ownedParticleData);
+        g_YiRenderWork.ownedParticleData = 0;
     }
     TkFlushSyncH(5);
     sync[2] = TkGetSyncH(5);
     TkRestartSyncH(5);
-    yiRender_resetobj(&D_00597F00);
+    yiRender_resetobj(&g_YiRenderWork);
     TkFlushSyncH(5);
     sync[3] = TkGetSyncH(5);
     TkRestartSyncH(5);
@@ -58,7 +58,7 @@ void yiResetObj(void)
 
 void func_001720A0(void) {
     func_002DA610(0, 0);
-    yiRender_resettex(&D_00597F00);
+    yiRender_resettex(&g_YiRenderWork);
     func_00174A08(1);
 }
 
@@ -110,17 +110,17 @@ void *yiReadFileToWorkBuf(char *path) {
         return 0;
     }
     size = sceLseek(fd, 0, 2);
-    if (D_00597F00.wBCB1C < size >> 4) {
+    if (g_YiRenderWork.wBCB1C < size >> 4) {
         BREAK();
     }
     sceLseek(fd, 0, 0);
-    sceRead(fd, D_00597F00.wBCB10, size);
+    sceRead(fd, g_YiRenderWork.wBCB10, size);
     sceClose(fd);
-    return D_00597F00.wBCB10;
+    return g_YiRenderWork.wBCB10;
 }
 
-extern char D_0056C1B8[];
-extern char D_0056C1C8[];
+extern char g_YiMapTxaPathFmt[];
+extern char g_YiMapVpaPathFmt[];
 void yiSplitPath(char *path, char *dir, char *name, char *ext);
 
 void yiMapSetup(char *vpa, char *txa)
@@ -133,21 +133,21 @@ void yiMapSetup(char *vpa, char *txa)
 
     yiReset();
     yiSplitPath(txa, dir, name, ext);
-    func_002F0008(path, D_0056C1B8, dir, name);
+    func_002F0008(path, g_YiMapTxaPathFmt, dir, name);
     p = yiLibReadmalloc(path);
     if (p != 0) {
-        yiArc_readmem(&D_00597F00, p);
+        yiArc_readmem(&g_YiRenderWork, p);
         yiFree(p);
     }
     yiSplitPath(vpa, dir, name, ext);
-    func_002F0008(path, D_0056C1C8, dir, name);
+    func_002F0008(path, g_YiMapVpaPathFmt, dir, name);
     p = yiLibReadmalloc(path);
     if (p != 0) {
-        yiArc_readmem(&D_00597F00, p);
-        D_00597F00.w67F20 |= 0x11;
-        D_00597F00.mapFile = p;
-        D_00597F00.w67F24 = 0xFFFFFFFF;
-        yiAnimAttachDefault(&D_00597F00);
+        yiArc_readmem(&g_YiRenderWork, p);
+        g_YiRenderWork.w67F20 |= 0x11;
+        g_YiRenderWork.mapFile = p;
+        g_YiRenderWork.w67F24 = 0xFFFFFFFF;
+        yiAnimAttachDefault(&g_YiRenderWork);
     }
     func_00174A08(0);
 }
@@ -209,11 +209,11 @@ void *func_001724C8(u32 group, int idx) {
     if ((int)size < 0) {
         return 0;
     }
-    if (D_00597F00.wBCB1C < size >> 4) {
+    if (g_YiRenderWork.wBCB1C < size >> 4) {
         BREAK();
     }
-    Yi_LoadPackedFile(group, idx, D_00597F00.wBCB10);
-    return D_00597F00.wBCB10;
+    TkReadMapFile(group, idx, g_YiRenderWork.wBCB10);
+    return g_YiRenderWork.wBCB10;
 }
 
 void func_00172550(int a, int b)
@@ -250,7 +250,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the succ
     func_002DA610(0, 0);
     yiReset();
     func_00174A08(0);
-    if (a != D_00658D28 || b != D_00658D2C) {
+    if (a != g_YiLoadedTexGroup || b != g_YiLoadedTexFile) {
         p = yiCdReadFileAlloc(a, b);
         if (p == 0) {
             return -1;
@@ -258,7 +258,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the succ
         func_00172550(a, b);
         h = yiMapGetSection(p, 1);
         if (h != 0) {
-            if (yiArc_readmem(&D_00597F00, h) < 0) {
+            if (yiArc_readmem(&g_YiRenderWork, h) < 0) {
                 return -1;
             }
         }
@@ -267,24 +267,24 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the succ
             pppSetFpTex(h);
         }
         yiFree(p);
-        D_00658D28 = a;
-        D_00658D2C = b;
+        g_YiLoadedTexGroup = a;
+        g_YiLoadedTexFile = b;
     }
-    if (c != D_00658D20 || d != D_00658D24) {
+    if (c != g_YiLoadedObjGroup || d != g_YiLoadedObjFile) {
         p = yiCdReadFileAlloc(c, d);
         if (p == 0) {
             return -1;
         }
-        D_00597F00.mapFile = p;
+        g_YiRenderWork.mapFile = p;
         h = yiMapGetSection(p, 0);
         if (h != 0) {
-            D_00597F00.preBgData = h;
+            g_YiRenderWork.preBgData = h;
             Yn_PreBgSetData(h);
-            D_00597F00.w67F20 |= 0x4000;
+            g_YiRenderWork.w67F20 |= 0x4000;
         }
         h = yiMapGetSection(p, 1);
         if (h != 0) {
-            yiArc_readmem(&D_00597F00, h);
+            yiArc_readmem(&g_YiRenderWork, h);
         }
         if (!(e < 8)) {
             BREAK();
@@ -295,7 +295,7 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the succ
         }
         h = yiMapGetSection(p, 10);
         if (h != 0) {
-            D_00597F00.particleData = h;
+            g_YiRenderWork.particleData = h;
             pppSetFpPdt(h);
         }
         h = yiMapGetSection(p, 12);
@@ -306,16 +306,16 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the succ
         if (h != 0) {
             Yn_GuideMapSetData(h);
         }
-        D_00658D20 = c;
-        D_00658D24 = d;
+        g_YiLoadedObjGroup = c;
+        g_YiLoadedObjFile = d;
     }
-    D_00597F00.w67F20 |= 0x11;
+    g_YiRenderWork.w67F20 |= 0x11;
     if (MsBattleGetMapCircleOn()) {
-        D_00597F00.w67F24 = 0xFFFFFFFF;
+        g_YiRenderWork.w67F24 = 0xFFFFFFFF;
     } else {
-        D_00597F00.w67F24 = 0xFFFFFFF7;
+        g_YiRenderWork.w67F24 = 0xFFFFFFF7;
     }
-    yiAnimAttachDefault(&D_00597F00);
+    yiAnimAttachDefault(&g_YiRenderWork);
 }
 
 extern int _int_TkRestartSyncH(int) __asm__("TkRestartSyncH"); /* DEBT(TYPE): funcs.h declares void; caller reserves $v0 */
@@ -332,21 +332,21 @@ void yiObjReadCallback(CdReadRequest *req)
     TkFlushSyncH(5);
     p = req->user.model.data;
     e = req->user.model.level;
-    D_00597F00.mapFile = p;
+    g_YiRenderWork.mapFile = p;
     TkFlushSyncH(5);
     _int_TkRestartSyncH(5);
     h = yiMapGetSection(p, 0);
     if (h != 0) {
-        D_00597F00.preBgData = h;
+        g_YiRenderWork.preBgData = h;
         Yn_PreBgSetData(h);
-        D_00597F00.w67F20 |= 0x4000;
+        g_YiRenderWork.w67F20 |= 0x4000;
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
     _int_TkRestartSyncH(5);
     h = yiMapGetSection(p, 1);
     if (h != 0) {
-        yiArc_readmem(&D_00597F00, h);
+        yiArc_readmem(&g_YiRenderWork, h);
     }
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
@@ -363,7 +363,7 @@ void yiObjReadCallback(CdReadRequest *req)
     _int_TkRestartSyncH(5);
     h = yiMapGetSection(p, 10);
     if (h != 0) {
-        D_00597F00.particleData = h;
+        g_YiRenderWork.particleData = h;
         pppSetFpPdt(h);
     }
     TkFlushSyncH(5);
@@ -383,16 +383,16 @@ void yiObjReadCallback(CdReadRequest *req)
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
     _int_TkRestartSyncH(5);
-    D_00597F00.w67F20 |= 0x11;
+    g_YiRenderWork.w67F20 |= 0x11;
     if (MsBattleGetMapCircleOn()) {
-        D_00597F00.w67F24 = 0xFFFFFFFF;
+        g_YiRenderWork.w67F24 = 0xFFFFFFFF;
     } else {
-        D_00597F00.w67F24 = 0xFFFFFFF7;
+        g_YiRenderWork.w67F24 = 0xFFFFFFF7;
     }
-    ((int (*)(void *))yiAnimAttachDefault)(&D_00597F00);
-    D_00597F00.w67F48 = req->user.model.index;
-    D_00597F00.w67F20 &= 0xFFFFFFDF;
-    D_00597F00.w67F20 &= 0xFFFFFF7F;
+    ((int (*)(void *))yiAnimAttachDefault)(&g_YiRenderWork);
+    g_YiRenderWork.w67F48 = req->user.model.index;
+    g_YiRenderWork.w67F20 &= 0xFFFFFFDF;
+    g_YiRenderWork.w67F20 &= 0xFFFFFF7F;
     TkFlushSyncH(5);
     sync[n++] = TkGetSyncH(5);
     _int_TkRestartSyncH(5);
@@ -408,7 +408,7 @@ void yiTexReadCallback(CdReadRequest *req)
     yiMapGetSection(p, 0);
     h = yiMapGetSection(p, 1);
     if (h != 0) {
-        if (yiArc_readmem(&D_00597F00, h) < 0) {
+        if (yiArc_readmem(&g_YiRenderWork, h) < 0) {
             return;
         }
     }
@@ -417,9 +417,9 @@ void yiTexReadCallback(CdReadRequest *req)
         pppSetFpTex(h);
     }
     yiFree(p);
-    D_00597F00.w67F20 &= 0xFFFFFFBF;
-    D_00597F00.w67F20 &= 0xFFFFFF7F;
-    D_00597F00.w67F4C = req->user.model.index;
+    g_YiRenderWork.w67F20 &= 0xFFFFFFBF;
+    g_YiRenderWork.w67F20 &= 0xFFFFFF7F;
+    g_YiRenderWork.w67F4C = req->user.model.index;
 }
 
 int yiObjReadNB(int id, int n, int c)
@@ -435,14 +435,14 @@ int yiObjReadNB(int id, int n, int c)
     func_002DA610(0, 0);
     yiResetObj();
     func_00174A08(0);
-    if (id != D_00658D20 || file != D_00658D24) {
+    if (id != g_YiLoadedObjGroup || file != g_YiLoadedObjFile) {
         vt->f10(id);
         size = vt->f14(file);
         if (size == 0) {
             return -1;
         }
         buf = yiMalloc64(size);
-        D_00597F00.w67F20 |= 0xA0;
+        g_YiRenderWork.w67F20 |= 0xA0;
         req.key = 1;
         req.kind = c;
         req.index = n;
@@ -465,14 +465,14 @@ int yiTexReadNB(int id, int n)
     func_002DA610(0, 0);
     func_001720A0();
     func_00174A08(0);
-    if (id != D_00658D28 || file != D_00658D2C) {
+    if (id != g_YiLoadedTexGroup || file != g_YiLoadedTexFile) {
         vt->f10(id);
         size = vt->f14(file);
         if (size == 0) {
             return -1;
         }
         buf = yiMalloc64(size);
-        D_00597F00.w67F20 |= 0xC0;
+        g_YiRenderWork.w67F20 |= 0xC0;
         req.args.index = n;
         req.args.key = 0;
         req.args.value = (int)buf;
@@ -494,7 +494,7 @@ int yiFieldObjReadNB(int a, int b)
 {
     int r = yiObjReadNB(0x13, a, b);
 
-    D_00597F00.w67F20 |= 0x2000;
+    g_YiRenderWork.w67F20 |= 0x2000;
     return r;
 }
 
@@ -503,21 +503,21 @@ int yiBattleObjReadNB(int a, int b)
     int r; /* never set; the original returns whatever is in s0 */
 
     yiObjReadNB(0x1A, a, b);
-    D_00597F00.w67F20 |= 0x1000;
+    g_YiRenderWork.w67F20 |= 0x1000;
     return r;
 }
 
 int yiFieldMapRead(int a, int unused) {
     int v = a * 2;
     int r = yiMapReadMaster(0x13, v, 0x13, v | 1, unused);
-    D_00597F00.w67F20 |= 0x2000;
+    g_YiRenderWork.w67F20 |= 0x2000;
     return r;
 }
 
 int yiBattleMapRead(int a, int unused) {
     int v = a * 2;
     int r = yiMapReadMaster(0x1A, v, 0x1A, v | 1, unused);
-    D_00597F00.w67F20 |= 0x1000;
+    g_YiRenderWork.w67F20 |= 0x1000;
     return r;
 }
 
@@ -525,18 +525,18 @@ void yiFieldMapReadNB(int a, int b)
 {
     yiObjReadNB(0x13, a, b);
     yiTexReadNB(0x13, a);
-    D_00597F00.w67F20 |= 0x2000;
+    g_YiRenderWork.w67F20 |= 0x2000;
 }
 
 void yiBattleMapReadNB(int a, int b)
 {
     yiObjReadNB(0x1A, a, b);
     yiTexReadNB(0x1A, a);
-    D_00597F00.w67F20 |= 0x1000;
+    g_YiRenderWork.w67F20 |= 0x1000;
 }
 
 void yiAnimMain(void) {
-    yiAnim_UpdateAll(&D_00597F00);
+    yiAnim_UpdateAll(&g_YiRenderWork);
 }
 
 void yiGui_setfogparam(void) {
@@ -544,12 +544,12 @@ void yiGui_setfogparam(void) {
 }
 
 int func_001730F0(void) {
-    return D_00597F00.w67F48;
+    return g_YiRenderWork.w67F48;
 }
 
 int func_00173108(void) {
-    if (D_00597F00.w67F20 & 0x1000000) {
-        yiScreff_entry(&D_00597F00, D_00597F00.w67F40);
+    if (g_YiRenderWork.w67F20 & 0x1000000) {
+        yiScreff_entry(&g_YiRenderWork, g_YiRenderWork.w67F40);
     }
     return 0;
 }
@@ -557,69 +557,69 @@ int func_00173108(void) {
 void func_00173150(void)
 {
     yiRenderEnable(0x1000000);
-    D_00597F00.w67F40 = 0;
-    D_00597F00.wC0E10 = 0;
+    g_YiRenderWork.w67F40 = 0;
+    g_YiRenderWork.wC0E10 = 0;
 }
 
 void func_00173190(void) {
     yiRenderDisable(0x1000000);
-    D_00597F00.w67F40 = 0;
+    g_YiRenderWork.w67F40 = 0;
 }
 
 void func_001731C0(int a, float x, float y, float z) {
-    D_00597F00.fC0DF8 = x;
-    D_00597F00.fC0DFC = y;
-    D_00597F00.fC0E00 = z;
-    D_00597F00.wC0E08 = a;
+    g_YiRenderWork.fC0DF8 = x;
+    g_YiRenderWork.fC0DFC = y;
+    g_YiRenderWork.fC0E00 = z;
+    g_YiRenderWork.wC0E08 = a;
 }
 
 void func_001731E8(int a, int b, int c) {
-    D_00597F00.bC0E0C = a;
-    D_00597F00.bC0E0D = b;
-    D_00597F00.bC0E0E = c;
+    g_YiRenderWork.bC0E0C = a;
+    g_YiRenderWork.bC0E0D = b;
+    g_YiRenderWork.bC0E0E = c;
 }
 
 void func_00173208(int a, float x, float y) {
-    u32 fl = D_00597F00.wC0DE0;
+    u32 fl = g_YiRenderWork.wC0DE0;
 
-    D_00597F00.fC0DE4 = x;
-    D_00597F00.fC0E04 = y;
-    D_00597F00.wC0DE0 = fl | 1;
+    g_YiRenderWork.fC0DE4 = x;
+    g_YiRenderWork.fC0E04 = y;
+    g_YiRenderWork.wC0DE0 = fl | 1;
     if (a != 0) {
-        D_00597F00.wC0DE0 = fl | 3;
+        g_YiRenderWork.wC0DE0 = fl | 3;
     }
 }
 
 void func_00173240(void) {
-    yiRender_initfog(&D_00597F00);
+    yiRender_initfog(&g_YiRenderWork);
 }
 
 void yiDisp(void) {
     yiGetLightInfo();
-    yiRender_draw(&D_00597F00, 0);
+    yiRender_draw(&g_YiRenderWork, 0);
 }
 
 void yiDisp2(void) {
-    yiRender_draw(&D_00597F00, 1);
+    yiRender_draw(&g_YiRenderWork, 1);
 }
 
 void yiCallFieldParticle(void) {
-    if (D_00597F00.particleData != 0 && (D_00597F00.w67F20 & 1)) {
+    if (g_YiRenderWork.particleData != 0 && (g_YiRenderWork.w67F20 & 1)) {
         pppFpLoop();
     }
 }
 
 void yiTerm(void) {
     Yn_BgEnd();
-    yiRender_term(&D_00597F00);
+    yiRender_term(&g_YiRenderWork);
 }
 
 void yiSetScreenMatrix(float *m)
 {
-    if (!(D_00597F00.w67F20 & 0x800) && m != 0) {
+    if (!(g_YiRenderWork.w67F20 & 0x800) && m != 0) {
         sceVu0CopyMatrix(&g_YiRenderMatrices[0], m);
-        D_00597F00.f68398 = m[8];
-        D_00597F00.f6839C = m[9];
+        g_YiRenderWork.f68398 = m[8];
+        g_YiRenderWork.f6839C = m[9];
     }
 }
 
@@ -627,20 +627,20 @@ void yiSetCameraMatrix(float *m)
 {
     float t[16];
 
-    if (!(D_00597F00.w67F20 & 0x800) && m != 0) {
+    if (!(g_YiRenderWork.w67F20 & 0x800) && m != 0) {
         sceVu0MulMatrix(t, m, &g_YiCameraMulMatrix);
-        sceVu0CopyMatrix(&D_005FFE90, t);
-        sceVu0CopyMatrix(&D_005FFED0, t);
-        sceVu0CopyMatrix(&D_005FFF10, t);
-        D_00597F00.f68000[0] = D_00597F00.f68000[2] = D_00597F00.f68000[1] = 0.0f;
-        D_00597F00.f68390 = MsCameraGetScrDpt();
+        sceVu0CopyMatrix(&g_YiCameraMatrix, t);
+        sceVu0CopyMatrix(&g_YiCameraRotMatrix, t);
+        sceVu0CopyMatrix(&g_YiCameraMatrixAlt, t);
+        g_YiRenderWork.f68000[0] = g_YiRenderWork.f68000[2] = g_YiRenderWork.f68000[1] = 0.0f;
+        g_YiRenderWork.f68390 = MsCameraGetScrDpt();
     }
 }
 
 void yiSetScaleFactor(float *p) {
-    D_00597F00.f68210[0] = p[0];
-    D_00597F00.f68210[1] = p[1];
-    D_00597F00.f68210[2] = p[2];
+    g_YiRenderWork.f68210[0] = p[0];
+    g_YiRenderWork.f68210[1] = p[1];
+    g_YiRenderWork.f68210[2] = p[2];
 }
 
 void yiSetOverrideMatrix(float *m, float *n)
@@ -649,22 +649,22 @@ void yiSetOverrideMatrix(float *m, float *n)
 
     if (m != 0) {
         sceVu0CopyMatrix(&g_YiRenderMatrices[0], m);
-        D_00597F00.f68398 = m[8];
-        D_00597F00.f6839C = m[9];
+        g_YiRenderWork.f68398 = m[8];
+        g_YiRenderWork.f6839C = m[9];
     }
     if (n != 0) {
         sceVu0MulMatrix(t, n, &g_YiRenderMatrices[4]);
         sceVu0CopyMatrix(&g_YiRenderMatrices[1], t);
         sceVu0CopyMatrix(&g_YiRenderMatrices[2], t);
         sceVu0CopyMatrix(&g_YiRenderMatrices[3], t);
-        D_00597F00.f68000[0] = D_00597F00.f68000[2] = D_00597F00.f68000[1] = 0.0f;
-        D_00597F00.f68390 = MsCameraGetScrDpt();
+        g_YiRenderWork.f68000[0] = g_YiRenderWork.f68000[2] = g_YiRenderWork.f68000[1] = 0.0f;
+        g_YiRenderWork.f68390 = MsCameraGetScrDpt();
     }
 }
 
 void yiGetBackColor(int *v)
 {
-    Sys597F00 *s = &D_00597F00;
+    Sys597F00 *s = &g_YiRenderWork;
     float col[4];
     int i;
     int fl = s->w67F20;
@@ -695,35 +695,35 @@ void yiGetBackColor(int *v)
 }
 
 void yiSetBackColor(const int *rgba) {
-    D_00597F00.b683A8 = rgba[0];
-    D_00597F00.b683A9 = rgba[1];
-    D_00597F00.b683AA = rgba[2];
-    D_00597F00.b683AB = rgba[3];
+    g_YiRenderWork.b683A8 = rgba[0];
+    g_YiRenderWork.b683A9 = rgba[1];
+    g_YiRenderWork.b683AA = rgba[2];
+    g_YiRenderWork.b683AB = rgba[3];
 }
 
 void func_00173688(void) {
 }
 
 int func_00173690(void) {
-    if (D_00597F00.mapFile == 0) {
+    if (g_YiRenderWork.mapFile == 0) {
         return -1;
     }
-    return D_00597F00.mapFile->w04;
+    return g_YiRenderWork.mapFile->w04;
 }
 
 int func_001736C0(void) {
-    if (D_00597F00.mapFile == 0) {
+    if (g_YiRenderWork.mapFile == 0) {
         return -1;
     }
-    return D_00597F00.mapFile->w04;
+    return g_YiRenderWork.mapFile->w04;
 }
 
 void yiSetDrawMask(int v) {
-    D_00597F00.w67F24 = v;
+    g_YiRenderWork.w67F24 = v;
 }
 
 int yiGetDrawMask(void) {
-    return D_00597F00.w67F24;
+    return g_YiRenderWork.w67F24;
 }
 
 void yiSetColorScale(void *a) {
@@ -736,18 +736,18 @@ void yiGetColorScale(void *a) {
 
 void yiSetColorOffset(int *c)
 {
-    D_00597F00.f68240[0] = c[0] - 0x80;
-    D_00597F00.f68240[1] = c[1] - 0x80;
-    D_00597F00.f68240[2] = c[2] - 0x80;
-    D_00597F00.f68240[3] = c[3] - 0x80;
+    g_YiRenderWork.f68240[0] = c[0] - 0x80;
+    g_YiRenderWork.f68240[1] = c[1] - 0x80;
+    g_YiRenderWork.f68240[2] = c[2] - 0x80;
+    g_YiRenderWork.f68240[3] = c[3] - 0x80;
 }
 
 void yiGetColorOffsetInt(int *c)
 {
-    c[0] = (s32)(D_00597F00.f68240[0] + 128.0f);
-    c[1] = (s32)(D_00597F00.f68240[1] + 128.0f);
-    c[2] = (s32)(D_00597F00.f68240[2] + 128.0f);
-    c[3] = (s32)(D_00597F00.f68240[3] + 128.0f);
+    c[0] = (s32)(g_YiRenderWork.f68240[0] + 128.0f);
+    c[1] = (s32)(g_YiRenderWork.f68240[1] + 128.0f);
+    c[2] = (s32)(g_YiRenderWork.f68240[2] + 128.0f);
+    c[3] = (s32)(g_YiRenderWork.f68240[3] + 128.0f);
 }
 
 void yiSetColorShift(void *a) {
@@ -760,14 +760,14 @@ void yiGetColorShift(void *a) {
 
 void func_00173828(float *x, float *y, float *z)
 {
-    *y = D_00597F00.f68210[0] * 0.03125f * 32.0f * D_00597F00.f6837C;
-    *x = D_00597F00.f68210[0] * 0.03125f * 32.0f * D_00597F00.f68378;
-    *z = D_00597F00.f68374;
+    *y = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.f6837C;
+    *x = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.f68378;
+    *z = g_YiRenderWork.f68374;
 }
 
 void yiGetFogColor(int *v)
 {
-    Sys597F00 *s = &D_00597F00;
+    Sys597F00 *s = &g_YiRenderWork;
     float col[4];
     int i;
 
@@ -803,44 +803,44 @@ void yiSetFogParam(float x, float y, float z)
 {
     float s;
 
-    s = D_00597F00.f68210[0] * 0.03125f * 32.0f;
-    D_00597F00.f6837C = y / s;
-    D_00597F00.f68378 = x / s;
-    D_00597F00.f68374 = z;
+    s = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f;
+    g_YiRenderWork.f6837C = y / s;
+    g_YiRenderWork.f68378 = x / s;
+    g_YiRenderWork.f68374 = z;
 }
 
-void yiGetViewAdjust(void *a) {
-    sceVu0CopyVector(a, D_00600280);
+void yiGetFogCoef(void *a) {
+    sceVu0CopyVector(a, g_YiFogCoef);
 }
 
 void yiSetFogColor(int *rgba) {
-    D_00597F00.b68370 = rgba[0];
-    D_00597F00.b68371 = rgba[1];
-    D_00597F00.b68372 = rgba[2];
-    D_00597F00.b68373 = rgba[3];
+    g_YiRenderWork.b68370 = rgba[0];
+    g_YiRenderWork.b68371 = rgba[1];
+    g_YiRenderWork.b68372 = rgba[2];
+    g_YiRenderWork.b68373 = rgba[3];
 }
 
 void yiRenderEnable(int v) {
-    D_00597F00.w67F20 |= v;
+    g_YiRenderWork.w67F20 |= v;
 }
 
 void yiRenderDisable(int v) {
-    D_00597F00.w67F20 &= ~v;
+    g_YiRenderWork.w67F20 &= ~v;
 }
 
 int yiGetRenderStatus(void) {
-    return D_00597F00.w67F20;
+    return g_YiRenderWork.w67F20;
 }
 
 int yiGetnDObj(void) {
-    return D_00597F00.w687B8;
+    return g_YiRenderWork.w687B8;
 }
 
 int yiGetDObjGroup(u32 i) {
-    if (i >= D_00597F00.w687B8) {
+    if (i >= g_YiRenderWork.w687B8) {
         return -1;
     }
-    return D_00597F00.ent[i].h84;
+    return g_YiRenderWork.ent[i].h84;
 }
 
 int yiCheckDObj(u32 i)
@@ -848,15 +848,15 @@ int yiCheckDObj(u32 i)
     u8 unused[0x20];
     int k = 0x68000;
 
-    if (i >= D_00597F00.w687B8) {
+    if (i >= g_YiRenderWork.w687B8) {
         return -1;
     }
-    __asm__("" :  : "r"(i), "r"(&D_00597F00), "r"(k)); /* DEBT(ORDER): keep branch and address setup instead of movn */
+    __asm__("" :  : "r"(i), "r"(&g_YiRenderWork), "r"(k)); /* DEBT(ORDER): keep branch and address setup instead of movn */
     return 0;
 }
 
 int yiDObjToOMD(int a, int b) {
-    return yiPacketConvToOMD((u8 *)&D_00597F00, (struct YiOmdHdr *)a, b);
+    return yiPacketConvToOMD((u8 *)&g_YiRenderWork, (struct YiOmdHdr *)a, b);
 }
 
 int yiRectToOMD(void *buf, int size, void *aux, int flags, void *matrix, float *min, float *max, int debug)
@@ -864,20 +864,20 @@ int yiRectToOMD(void *buf, int size, void *aux, int flags, void *matrix, float *
     if (!FFXIsDebug()) {
         debug = 0;
     }
-    return yiOmd_BuildInBounds(&D_00597F00, buf, size, aux, flags, matrix, min, max, debug);
+    return yiOmd_BuildInBounds(&g_YiRenderWork, buf, size, aux, flags, matrix, min, max, debug);
 }
 
 void yiRectToOMD_old(void *buf, int size, void *aux, int flags, void *matrix, float *min, float *max)
 {
-    yiOmd_BuildInBounds(&D_00597F00, buf, size, aux, flags, matrix, min, max, FFXIsDebug() != 0);
+    yiOmd_BuildInBounds(&g_YiRenderWork, buf, size, aux, flags, matrix, min, max, FFXIsDebug() != 0);
 }
 
 int yiRectToOMD_maketex(struct YiMesh1854D8 *mesh, float *min, float *max, int height, u64 frame, u64 scissor, float scale) {
-    return yiPacketConvToOMD_DRAWACC(&D_00597F00, mesh, min, max, (void *)height, frame, scissor, scale);
+    return yiPacketConvToOMD_DRAWACC(&g_YiRenderWork, mesh, min, max, (void *)height, frame, scissor, scale);
 }
 
 int yiRectToOMD_maketex_old(struct YiMesh1854D8 *mesh, float *min, float *max, u64 frame, u64 scissor, float scale) {
-    return yiPacketConvToOMD_DRAWACC(&D_00597F00, mesh, min, max, (void *)0x100, frame, scissor, scale);
+    return yiPacketConvToOMD_DRAWACC(&g_YiRenderWork, mesh, min, max, (void *)0x100, frame, scissor, scale);
 }
 
 typedef struct {
@@ -894,15 +894,15 @@ void yiSetRotTransDObj(u32 i, YiVec4 *a, YiVec4 *b)
     YiVec4 *v50;
     YiVec4 *v60;
 
-    if (i < D_00597F00.w687B8) {
-        v50 = (YiVec4 *)D_00597F00.ent[i].v50;
+    if (i < g_YiRenderWork.w687B8) {
+        v50 = (YiVec4 *)g_YiRenderWork.ent[i].v50;
         *v50 = *a;
-        v60 = (YiVec4 *)D_00597F00.ent[i].v60;
+        v60 = (YiVec4 *)g_YiRenderWork.ent[i].v60;
         *v60 = *b;
         sceVu0UnitMatrix(&t);
-        yiRotMatrixSeq(&t, v50->v, D_00597F00.ent[i].h86);
+        yiRotMatrixSeq(&t, v50->v, g_YiRenderWork.ent[i].h86);
         sceVu0TransMatrix(&t, &t, v60->v);
-        *D_00597F00.ent[i].m10 = t;
+        *g_YiRenderWork.ent[i].m10 = t;
     }
 }
 
@@ -916,11 +916,11 @@ void yiSetRotTransGroup(int id, YiVec4 *a, YiVec4 *b)
     sceVu0RotMatrixY(&t, &t, a->v[1]);
     sceVu0RotMatrixZ(&t, &t, a->v[2]);
     sceVu0TransMatrix(&t, &t, b->v);
-    for (i = 0; i < D_00597F00.w687B8; i++) {
-        if (D_00597F00.ent[i].h84 == id) {
-            *(YiVec4 *)D_00597F00.ent[i].v50 = *a;
-            *(YiVec4 *)D_00597F00.ent[i].v60 = *b;
-            *D_00597F00.ent[i].m10 = t;
+    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
+        if (g_YiRenderWork.ent[i].h84 == id) {
+            *(YiVec4 *)g_YiRenderWork.ent[i].v50 = *a;
+            *(YiVec4 *)g_YiRenderWork.ent[i].v60 = *b;
+            *g_YiRenderWork.ent[i].m10 = t;
         }
     }
 }
@@ -931,15 +931,15 @@ void yiAddRotTransDObj(u32 i, float *a, float *b)
     float *v50;
     float *v60;
 
-    if (i < D_00597F00.w687B8) {
-        v50 = D_00597F00.ent[i].v50;
+    if (i < g_YiRenderWork.w687B8) {
+        v50 = g_YiRenderWork.ent[i].v50;
         sceVu0AddVector(v50, v50, a);
-        v60 = D_00597F00.ent[i].v60;
+        v60 = g_YiRenderWork.ent[i].v60;
         sceVu0AddVector(v60, v60, b);
         sceVu0UnitMatrix(&t);
-        yiRotMatrixSeq(&t, v50, D_00597F00.ent[i].h86);
+        yiRotMatrixSeq(&t, v50, g_YiRenderWork.ent[i].h86);
         sceVu0TransMatrix(&t, &t, v60);
-        *D_00597F00.ent[i].m10 = t;
+        *g_YiRenderWork.ent[i].m10 = t;
     }
 }
 
@@ -948,8 +948,8 @@ void yiAddRotTransGroup(int id, float *a, float *b)
     Blk64 unused; /* DEBT(PADDING): the original frame has room for an unused 64-byte local */
     u32 i;
 
-    for (i = 0; i < D_00597F00.w687B8; i++) {
-        if (D_00597F00.ent[i].h84 == id) {
+    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
+        if (g_YiRenderWork.ent[i].h84 == id) {
             yiAddRotTransDObj(i, a, b);
         }
     }
@@ -957,10 +957,10 @@ void yiAddRotTransGroup(int id, float *a, float *b)
 
 int yiGetMatrixDObj(u32 i, Blk64 *out)
 {
-    if (i >= D_00597F00.w687B8) {
+    if (i >= g_YiRenderWork.w687B8) {
         return -1;
     }
-    *out = *D_00597F00.ent[i].m10;
+    *out = *g_YiRenderWork.ent[i].m10;
     return 0;
 }
 
@@ -968,9 +968,9 @@ int yiGetMatrixGroup(int id, Blk64 *out)
 {
     u32 i;
 
-    for (i = 0; i < D_00597F00.w687B8; i++) {
-        if (D_00597F00.ent[i].h84 == id) {
-            *out = *D_00597F00.ent[i].m10;
+    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
+        if (g_YiRenderWork.ent[i].h84 == id) {
+            *out = *g_YiRenderWork.ent[i].m10;
             return 0;
         }
     }
@@ -979,10 +979,10 @@ int yiGetMatrixGroup(int id, Blk64 *out)
 
 int yiSetMatrixDObj(u32 i, Blk64 *in)
 {
-    if (i >= D_00597F00.w687B8) {
+    if (i >= g_YiRenderWork.w687B8) {
         return -1;
     }
-    *D_00597F00.ent[i].m10 = *in;
+    *g_YiRenderWork.ent[i].m10 = *in;
     return 0;
 }
 
@@ -990,9 +990,9 @@ int yiSetMatrixGroup(int id, Blk64 *in)
 {
     u32 i;
 
-    for (i = 0; i < D_00597F00.w687B8; i++) {
-        if (D_00597F00.ent[i].h84 == id) {
-            *D_00597F00.ent[i].m10 = *in;
+    for (i = 0; i < g_YiRenderWork.w687B8; i++) {
+        if (g_YiRenderWork.ent[i].h84 == id) {
+            *g_YiRenderWork.ent[i].m10 = *in;
             return 0;
         }
     }
@@ -1008,10 +1008,10 @@ int yiGetLastGSaddr(void)
 
     max = 0;
 
-    for (i = 0; i < D_00597F00.w9E7D8; i++) {
-        bp = D_00597F00.res[i].bp;
-        size = D_00597F00.res[i].w * D_00597F00.res[i].h;
-        switch (D_00597F00.res[i].psm) {
+    for (i = 0; i < g_YiRenderWork.w9E7D8; i++) {
+        bp = g_YiRenderWork.res[i].bp;
+        size = g_YiRenderWork.res[i].w * g_YiRenderWork.res[i].h;
+        switch (g_YiRenderWork.res[i].psm) {
         case 0x14:
             size /= 8;
             break;
@@ -1040,7 +1040,7 @@ void yiGetBattleCenter(float *v)
 
     sceVu0CopyVector(v, g_YiBattleCenter);
     for (i = 0; i < 4; i++) {
-        v[i] *= D_00597F00.f68210[i];
+        v[i] *= g_YiRenderWork.f68210[i];
     }
 }
 
@@ -1072,40 +1072,40 @@ void func_00174698(Blk64 *p)
 }
 
 int yiAttachAnimDObj(int a, int b, int c) {
-    return yiKeyFrame_attachDObj(&D_00597F00, a, b, c);
+    return yiKeyFrame_attachDObj(&g_YiRenderWork, a, b, c);
 }
 
 int yiDisposeAnimDObj(int a, int b) {
     if (b < 0) {
-        return yiAnimDetachAll(&D_00597F00, a, b);
+        return yiAnimDetachAll(&g_YiRenderWork, a, b);
     }
-    return yiAnimDetach(&D_00597F00, a, b);
+    return yiAnimDetach(&g_YiRenderWork, a, b);
 }
 
 u32 yiGetDObjStatus(u32 i) {
-    if (i >= D_00597F00.w687B8) {
+    if (i >= g_YiRenderWork.w687B8) {
         return 0xFFFFFFFF;
     }
-    return D_00597F00.ent[i].h80;
+    return g_YiRenderWork.ent[i].h80;
 }
 
 void yiAttachChrDObj(int a, int b, int c) {
-    func_00187EA0(&D_00597F00, a, b, c);
+    func_00187EA0(&g_YiRenderWork, a, b, c);
 }
 
 void yiSetMIMeParamDObj(u32 i, float *v)
 {
-    if (i < D_00597F00.w687B8) {
-        D_00597F00.ent[i].f98 = *v;
+    if (i < g_YiRenderWork.w687B8) {
+        g_YiRenderWork.ent[i].f98 = *v;
     }
 }
 
 void yiTexSwapSetFrame(u32 i, u32 v)
 {
-    if (i < D_00597F00.wA0108) {
-        if (v < D_00597F00.grp[i].id[4]) {
-            D_00597F00.grp[i].w00 |= 1;
-            D_00597F00.grp[i].w04 = v;
+    if (i < g_YiRenderWork.wA0108) {
+        if (v < g_YiRenderWork.grp[i].id[4]) {
+            g_YiRenderWork.grp[i].w00 |= 1;
+            g_YiRenderWork.grp[i].w04 = v;
         }
     }
 }
@@ -1114,12 +1114,12 @@ void yiLoadFieldParticle(char *bin, char *pdt)
 {
     void *r;
 
-    if (D_00597F00.particleData != 0) {
+    if (g_YiRenderWork.particleData != 0) {
         pppFpFree();
-        D_00597F00.particleData = 0;
-        if (D_00597F00.ownedParticleData != 0) {
-            yiFree(D_00597F00.ownedParticleData);
-            D_00597F00.ownedParticleData = 0;
+        g_YiRenderWork.particleData = 0;
+        if (g_YiRenderWork.ownedParticleData != 0) {
+            yiFree(g_YiRenderWork.ownedParticleData);
+            g_YiRenderWork.ownedParticleData = 0;
         }
     }
     r = yiLibReadmalloc(bin);
@@ -1130,8 +1130,8 @@ void yiLoadFieldParticle(char *bin, char *pdt)
     }
     r = yiLibReadmalloc(pdt);
     if (r != 0) {
-        D_00597F00.ownedParticleData = r;
-        D_00597F00.particleData = r;
+        g_YiRenderWork.ownedParticleData = r;
+        g_YiRenderWork.particleData = r;
         pppSetFpPdt(r);
     }
     func_00174A08(0);
@@ -1161,18 +1161,18 @@ void func_00174A08(int c)
 {
     switch (c) {
     case 0:
-        D_00658D20 = -1;
-        D_00658D24 = -1;
-        D_00658D28 = -1;
-        D_00658D2C = -1;
+        g_YiLoadedObjGroup = -1;
+        g_YiLoadedObjFile = -1;
+        g_YiLoadedTexGroup = -1;
+        g_YiLoadedTexFile = -1;
         break;
     case 1:
-        D_00658D28 = -1;
-        D_00658D2C = -1;
+        g_YiLoadedTexGroup = -1;
+        g_YiLoadedTexFile = -1;
         break;
     case 2:
-        D_00658D20 = -1;
-        D_00658D24 = -1;
+        g_YiLoadedObjGroup = -1;
+        g_YiLoadedObjFile = -1;
         break;
     }
 }
@@ -1181,8 +1181,8 @@ void yiSetPreBgPage(int n)
 {
     struct GuideSrc *r;
 
-    if (D_00597F00.mapFile != 0) {
-        r = yiMapGetSection(D_00597F00.mapFile, n + 2);
+    if (g_YiRenderWork.mapFile != 0) {
+        r = yiMapGetSection(g_YiRenderWork.mapFile, n + 2);
         if (r != 0) {
             Sg_MapSetPtr(r);
             Yn_PreBgChangeStage(n);
@@ -1194,8 +1194,8 @@ void yiSetIDPage(int n)
 {
     struct GuideSrc *r;
 
-    if (D_00597F00.mapFile != 0) {
-        r = yiMapGetSection(D_00597F00.mapFile, n + 2);
+    if (g_YiRenderWork.mapFile != 0) {
+        r = yiMapGetSection(g_YiRenderWork.mapFile, n + 2);
         if (r != 0) {
             Sg_MapSetPtr(r);
         }
@@ -1273,25 +1273,25 @@ typedef struct {
     YiObjSave save[128];
 } YiSaveSys;
 
-extern YiSaveSys _yi_D_00597F00 __asm__("D_00597F00");
+extern YiSaveSys _yi_g_YiRenderWork __asm__("g_YiRenderWork");
 
 void yiPushRenderState(void)
 {
     int i;
 
-    _yi_D_00597F00.save_w67F20 = _yi_D_00597F00.w67F20;
-    _yi_D_00597F00.save_c68370 = _yi_D_00597F00.c68370;
-    _yi_D_00597F00.save_f68374 = _yi_D_00597F00.f68374;
-    _yi_D_00597F00.save_f68378 = _yi_D_00597F00.f68378;
-    _yi_D_00597F00.save_f6837C = _yi_D_00597F00.f6837C;
-    sceVu0CopyVector(_yi_D_00597F00.save_f68380, _yi_D_00597F00.f68380);
-    sceVu0CopyVector(_yi_D_00597F00.save_f68230, _yi_D_00597F00.f68230);
-    sceVu0CopyVector(_yi_D_00597F00.save_f68240, _yi_D_00597F00.f68240);
+    _yi_g_YiRenderWork.save_w67F20 = _yi_g_YiRenderWork.w67F20;
+    _yi_g_YiRenderWork.save_c68370 = _yi_g_YiRenderWork.c68370;
+    _yi_g_YiRenderWork.save_f68374 = _yi_g_YiRenderWork.f68374;
+    _yi_g_YiRenderWork.save_f68378 = _yi_g_YiRenderWork.f68378;
+    _yi_g_YiRenderWork.save_f6837C = _yi_g_YiRenderWork.f6837C;
+    sceVu0CopyVector(_yi_g_YiRenderWork.save_f68380, _yi_g_YiRenderWork.f68380);
+    sceVu0CopyVector(_yi_g_YiRenderWork.save_f68230, _yi_g_YiRenderWork.f68230);
+    sceVu0CopyVector(_yi_g_YiRenderWork.save_f68240, _yi_g_YiRenderWork.f68240);
     for (i = 0; i < 128; i++) {
-        _yi_D_00597F00.save[i].f00 = _yi_D_00597F00.cur[i].f88;
-        sceVu0CopyVector(_yi_D_00597F00.save[i].f10, _yi_D_00597F00.cur[i].f40);
-        sceVu0CopyVector(_yi_D_00597F00.save[i].f20, _yi_D_00597F00.cur[i].f50);
-        __builtin_memcpy(&_yi_D_00597F00.save[i].m30, &_yi_D_00597F00.cur[i].m00, 0x40);
+        _yi_g_YiRenderWork.save[i].f00 = _yi_g_YiRenderWork.cur[i].f88;
+        sceVu0CopyVector(_yi_g_YiRenderWork.save[i].f10, _yi_g_YiRenderWork.cur[i].f40);
+        sceVu0CopyVector(_yi_g_YiRenderWork.save[i].f20, _yi_g_YiRenderWork.cur[i].f50);
+        __builtin_memcpy(&_yi_g_YiRenderWork.save[i].m30, &_yi_g_YiRenderWork.cur[i].m00, 0x40);
     }
 }
 
@@ -1299,18 +1299,18 @@ int yiPopRenderState(void)
 {
     int i;
 
-    _yi_D_00597F00.w67F20 = _yi_D_00597F00.save_w67F20;
-    _yi_D_00597F00.c68370 = _yi_D_00597F00.save_c68370;
-    _yi_D_00597F00.f68374 = _yi_D_00597F00.save_f68374;
-    _yi_D_00597F00.f68378 = _yi_D_00597F00.save_f68378;
-    _yi_D_00597F00.f6837C = _yi_D_00597F00.save_f6837C;
-    sceVu0CopyVector(_yi_D_00597F00.f68380, _yi_D_00597F00.save_f68380);
-    sceVu0CopyVector(_yi_D_00597F00.f68230, _yi_D_00597F00.save_f68230);
-    sceVu0CopyVector(_yi_D_00597F00.f68240, _yi_D_00597F00.save_f68240);
+    _yi_g_YiRenderWork.w67F20 = _yi_g_YiRenderWork.save_w67F20;
+    _yi_g_YiRenderWork.c68370 = _yi_g_YiRenderWork.save_c68370;
+    _yi_g_YiRenderWork.f68374 = _yi_g_YiRenderWork.save_f68374;
+    _yi_g_YiRenderWork.f68378 = _yi_g_YiRenderWork.save_f68378;
+    _yi_g_YiRenderWork.f6837C = _yi_g_YiRenderWork.save_f6837C;
+    sceVu0CopyVector(_yi_g_YiRenderWork.f68380, _yi_g_YiRenderWork.save_f68380);
+    sceVu0CopyVector(_yi_g_YiRenderWork.f68230, _yi_g_YiRenderWork.save_f68230);
+    sceVu0CopyVector(_yi_g_YiRenderWork.f68240, _yi_g_YiRenderWork.save_f68240);
     for (i = 0; i < 128; i++) {
-        _yi_D_00597F00.cur[i].f88 = _yi_D_00597F00.save[i].f00;
-        sceVu0CopyVector(_yi_D_00597F00.cur[i].f40, _yi_D_00597F00.save[i].f10);
-        sceVu0CopyVector(_yi_D_00597F00.cur[i].f50, _yi_D_00597F00.save[i].f20);
-        __builtin_memcpy(&_yi_D_00597F00.cur[i].m00, &_yi_D_00597F00.save[i].m30, 0x40);
+        _yi_g_YiRenderWork.cur[i].f88 = _yi_g_YiRenderWork.save[i].f00;
+        sceVu0CopyVector(_yi_g_YiRenderWork.cur[i].f40, _yi_g_YiRenderWork.save[i].f10);
+        sceVu0CopyVector(_yi_g_YiRenderWork.cur[i].f50, _yi_g_YiRenderWork.save[i].f20);
+        __builtin_memcpy(&_yi_g_YiRenderWork.cur[i].m00, &_yi_g_YiRenderWork.save[i].m30, 0x40);
     }
 }

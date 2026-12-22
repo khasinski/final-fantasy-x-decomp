@@ -251,38 +251,38 @@ void TOBtlSetWindowLayout(BattleMenuWindow *o)
     o->area[3] = o->area[1] + h;
 }
 
-extern char D_00570B90[];
-extern char D_00570B98[];
-extern char D_00570BA8[];
-extern char D_00570BB8[];
-extern char D_00570BC8[];
-extern char D_00570BD8[];
-extern char D_00570BE8[];
-extern char D_00570BF8[];
+extern char g_TOBtlWinSeqBnormal[];
+extern char g_TOBtlWinSeqBnormallay[];
+extern char g_TOBtlWinSeqBnormale[];
+extern char g_TOBtlWinSeqBnormalelay[];
+extern char g_TOBtlWinSeqBnormall[];
+extern char g_TOBtlWinSeqBnormalllay[];
+extern char g_TOBtlWinSeqBnormalt[];
+extern char g_TOBtlWinSeqBnormaltlay[];
 
 int TOOpenBtlWinMain(BattleMenuWindow *o)
 {
     TOSeqInitScene(2);
     switch (MsCheckLeftWindow(o->owner)) {
     case 0:
-        TOSeqStartScene(2, D_00570B90);
-        TOSeqStartScene(2, D_00570B98);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormal);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormallay);
         break;
     case 1:
-        TOSeqStartScene(2, D_00570BA8);
-        TOSeqStartScene(2, D_00570BB8);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormale);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormalelay);
         break;
     case 2:
-        TOSeqStartScene(2, D_00570BC8);
-        TOSeqStartScene(2, D_00570BD8);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormall);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormalllay);
         break;
     case 3:
-        TOSeqStartScene(2, D_00570BE8);
-        TOSeqStartScene(2, D_00570BF8);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormalt);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormaltlay);
         break;
     default:
-        TOSeqStartScene(2, D_00570B90);
-        TOSeqStartScene(2, D_00570B98);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormal);
+        TOSeqStartScene(2, g_TOBtlWinSeqBnormallay);
         break;
     }
     return 1;
@@ -390,8 +390,8 @@ int func_00210D10(void)
 
 int TOOpenBtlWinLeft(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570C08);
-    TOSeqStartScene(2, D_00570C10);
+    TOSeqStartScene(2, g_TOBtlWinSeqBleftw);
+    TOSeqStartScene(2, g_TOBtlWinSeqBleftwlay);
     return 1;
 }
 
@@ -559,8 +559,8 @@ void _TOBtlGetLeftPad(BattleMenuWindow *o)
 
 int TOOpenBtlWinRight(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570C20);
-    TOSeqStartScene(2, D_00570C28);
+    TOSeqStartScene(2, g_TOBtlWinSeqBrightw);
+    TOSeqStartScene(2, g_TOBtlWinSeqBrightwlay);
     return 1;
 }
 
@@ -738,8 +738,8 @@ int func_00211C30(void)
 
 int TOOpenBtlWinSub(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570C38);
-    TOSeqStartScene(2, D_00570C40);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsub);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsublay);
     return 1;
 }
 
@@ -919,8 +919,8 @@ void TOBtlDrawSummonPrim(int p, int x, int y)
 
 int TOOpenBtlWinSummon(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570C38);
-    TOSeqStartScene(2, D_00570C40);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsub);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsublay);
     return 1;
 }
 
@@ -974,8 +974,8 @@ int func_002124F0(void)
 
 int TOOpenBtlWinWeapon(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570C38);
-    TOSeqStartScene(2, D_00570C40);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsub);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsublay);
     return 1;
 }
 
@@ -1023,8 +1023,8 @@ int func_00212638(void)
 
 int TOOpenBtlWinPrepare(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570C38);
-    TOSeqStartScene(2, D_00570C40);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsub);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsublay);
     return 1;
 }
 
@@ -1093,15 +1093,15 @@ void TOInitGilInput(int n)
     g_TOBtlGilInputBox.w10 = 0;
     g_TOBtlGilInputBox.h6 = 0;
     g_TOBtlGilInputBox.h4 = 0;
-    func_002F0008(buf, D_00570C90, g_TOBtlGilInputBox.wC);
+    func_002F0008(buf, g_TOBtlGilInputFmt, g_TOBtlGilInputBox.wC);
     g_TOBtlGilInputBox.h2 = func_002F0840(buf) - 1;
     g_TOBtlGilInputAmount = 0;
 }
 
 int TOOpenBtlWinInputGil(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570C38);
-    TOSeqStartScene(2, D_00570C40);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsub);
+    TOSeqStartScene(2, g_TOBtlWinSeqBsublay);
     return 1;
 }
 
@@ -1109,12 +1109,12 @@ typedef struct {
     s32 v[9];
 } Pow10Tbl;
 
-extern Pow10Tbl D_00570C98;
+extern Pow10Tbl g_TOBtlGilInputPow10Tbl;
 
 int TOWaitBtlWinInputGil(BattleMenuWindow *work)
 {
     BattleMenuWindow *o = work;
-    Pow10Tbl pow10 = D_00570C98;
+    Pow10Tbl pow10 = g_TOBtlGilInputPow10Tbl;
     u16 pad = g_TOMenuPadRepeat;
 
     if (pad & 0x8000) {

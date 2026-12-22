@@ -18,10 +18,10 @@ void func_00266F10(void)
 void func_00266F40(void) {
 }
 
-void func_00266F48(R6Link *n) {
-    func_002EF240(D_00573F98);
+void dump_pobj(R6Link *n) {
+    func_002EF240(g_pppDumpPobjMsg);
     for (; n != 0; n = n->next) {
-        func_002EF240(D_00573FA8, n);
+        func_002EF240(g_pppDumpPobjAddrFmt, n);
     }
 }
 
@@ -32,7 +32,7 @@ void *pppMemAlloc(HHead *heap, HHead *sub, int size)
     D_0036F204 = 0;
     if (p == 0) {
         if (sub->first == 0 || (p = pppAlloc(sub, size)) == 0) {
-            func_002EF240(D_00573FB0, size);
+            func_002EF240(g_pppMemAllocErrFmt, size);
             D_0036F204 = 1;
             return 0;
         }
@@ -227,12 +227,12 @@ void _pppAllFreePObject(Slot80 *s)
         pppMemFree(&g_PppCurrentHeapMgr->main, &g_PppCurrentHeapMgr->sub, s->classes);
         s->classes = 0;
     }
-    D_006A3BC8 = 0;
+    g_pppSlotCallbackTable = 0;
 }
 
 void pppSetMatrix(Slot80 *slot)
 {
-    ParticleModelMatrix *matrix = D_006A3930;
+    ParticleModelMatrix *matrix = g_pppWorldMatrix;
     Vec4 *y;
     Vec4 *z;
 
@@ -434,7 +434,7 @@ void func_00267AC0(void) {
 }
 
 extern s32 g_pppAdvancePropertyCount;
-extern char D_00573FD0[];
+extern char g_pppProgNullErrMsg[];
 
 /* The FP runner aborts immediately if a callback exhausts both heaps. */
 static inline void advanceProperties(T6_ColMgr *m, int fp)
@@ -525,10 +525,10 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
                     }
                 }
             } else {
-                func_002EF240(D_00573FD0);
+                func_002EF240(g_pppProgNullErrMsg);
             }
         }
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             ScriptWork *cur = cls->first;
             int cnt = cls->count;
 
@@ -538,7 +538,7 @@ static inline void advanceProperties(T6_ColMgr *m, int fp)
             } while (--cnt != 0);
         }
     }
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     mask = 0;
@@ -601,7 +601,7 @@ void pppBornPObjects(T6_ColMgr *m)
 
 static inline int advanceManagerTime(T6_ColMgr *m)
 {
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return 0;
     }
     m->previousTime = m->currentTime;

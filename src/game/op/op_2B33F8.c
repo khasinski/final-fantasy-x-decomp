@@ -1,8 +1,8 @@
 /* tu_328 0x2b33f8-0x2b4630: low; ~op (config/tu_map.tsv) */
 /* DEBT(NAME): module and names guessed: EE kernel thread/semaphore wrappers (SDK) (see w10.h). */
-#define op_spr_alloc_tail _hdr_op_spr_alloc_tail
+#define op_spr_rev_alloc _hdr_op_spr_rev_alloc
 #define op_spr_free _hdr_op_spr_free
-#define op_spr_free_tail _hdr_op_spr_free_tail
+#define op_spr_rev_free _hdr_op_spr_rev_free
 #define op_debug_file_size_get _hdr_op_debug_file_size_get
 #define op_dump_words _hdr_op_dump_words
 #include "common.h"
@@ -12,17 +12,17 @@
 #include "ffx/op_packed_resource.h"
 #include "ffx/op_sif_ext.h"
 #include "ffx/platform_cd.h"
-#undef op_spr_alloc_tail
+#undef op_spr_rev_alloc
 #undef op_spr_free
-#undef op_spr_free_tail
+#undef op_spr_rev_free
 #undef op_debug_file_size_get
 #undef op_dump_words
 
-extern u32 D_00551BD0;
-extern char D_00575B50[];
-extern char D_00575B68[];
-extern char D_00575B88[];
-extern char D_00575BA0[];
+extern u32 g_OpFrameCounter;
+extern char g_OpSprAllocErrMsg[];
+extern char g_OpSprRevAllocErrMsg[];
+extern char g_OpSprFreeErrMsg[];
+extern char g_OpSprRevFreeErrMsg[];
 extern double D_00575B48;
 double func_002EBC70(double, double);
 
@@ -53,9 +53,9 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
     *(u64 *)(pkt + 0x10) = (u64)((n + 0x32) | 0x8000) | 0x3003400000000000ULL;
     *(u64 *)(pkt + 0x18) = 0x441;
     p = (SplVtx *)(pkt + 0x20);
-    ph = (float)(D_00551BD0 & 0xF);
+    ph = (float)(g_OpFrameCounter & 0xF);
     ph = ph * 0.0625f / 50.0f;
-    c = D_00551BD0 & 0x1F;
+    c = g_OpFrameCounter & 0x1F;
     pv = v;
     if (c >= 0x10) {
         c = (0x1F - c) << 3;
@@ -134,7 +134,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
         }
     }
     dmaEnd = 0x70000000;
-    c = D_00551BD0 & 0x1F;
+    c = g_OpFrameCounter & 0x1F;
     pv = spl;
     if (c >= 0x10) {
         c = (0x1F - c) << 3;
@@ -201,7 +201,7 @@ void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt)
 
 void op_view_screen_set(void)
 {
-    sceVu0ViewScreenMatrix(D_004F4050, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+    sceVu0ViewScreenMatrix(g_OpViewScreenMatrix, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
 void func_002B3778(void)
@@ -289,11 +289,11 @@ void *op_spr_alloc(s32 a) {
     }
     *(s32 *)0x70003FE0 = a;
     __asm__ volatile("lui $2, 0x7000\n\tori $2, $2, 0x3ff0\n\tsw $31, 0x0($2)" : : : "$2", "memory");
-    DebugPrintf(D_00575B50);
+    DebugPrintf(g_OpSprAllocErrMsg);
     func_002EA328(1);
 }
 
-s32 op_spr_alloc_tail(s32 arg0) {
+s32 op_spr_rev_alloc(s32 arg0) {
     s32 idx = g_OpSprTailTop;
     s32 v6;
     s32 v4;
@@ -307,7 +307,7 @@ s32 op_spr_alloc_tail(s32 arg0) {
             return v4;
         }
     }
-    DebugPrintf(D_00575B68);
+    DebugPrintf(g_OpSprRevAllocErrMsg);
     *(s32 *)0 = 0;
 }
 
@@ -323,12 +323,12 @@ void op_spr_free(s32 n) {
     }
     *(s32 *)0x70003FE0 = n;
     __asm__ volatile("lui $2, 0x7000\n\tori $2, $2, 0x3ff0\n\tsw $31, 0x0($2)" : : : "$2", "memory");
-    DebugPrintf(D_00575B88);
+    DebugPrintf(g_OpSprFreeErrMsg);
     func_002EA328(1);
 }
 
 /* DEBT(FAKE): This C reconstruction reproduces handwritten assembly for hand-managed return address. */
-void op_spr_free_tail(s32 n) {
+void op_spr_rev_free(s32 n) {
     s32 idx = g_OpSprTailTop;
     s32 prev;
     if (idx > 0) {
@@ -339,11 +339,11 @@ void op_spr_free_tail(s32 n) {
         }
     }
     __asm__ volatile("sw $31, 0x0(%0)\n\tnop" : : "r"(0x70003F00));
-    DebugPrintf(D_00575BA0);
+    DebugPrintf(g_OpSprRevFreeErrMsg);
     *(s32 *)0 = 0;
 }
 
-s32 op_spr_check_tail(s32 arg0) {
+s32 op_spr_rev_check(s32 arg0) {
     if (arg0 + (s32)&g_OpScratchStack > (s32)g_OpSprTailStack.address[g_OpSprTailTop + 1]) {
         return -1;
     }
@@ -366,8 +366,8 @@ void func_002B3B48(const char *path, void *buffer)
     g_OpRuntimeState.mode15 = saved;
 }
 
-extern char D_00575BC0[];
-extern char D_00575BD8[];
+extern char g_OpFileOpenErrFmt[];
+extern char g_OpFileReadFmt[];
 
 int op_file_read(const char *path, void *buffer)
 {
@@ -380,12 +380,12 @@ int op_file_read(const char *path, void *buffer)
     }
     fd = sceOpen((int)path, 1);
     if (fd < 0) {
-        DebugPrintf(D_00575BC0, path);
+        DebugPrintf(g_OpFileOpenErrFmt, path);
         func_002EA328(1);
     }
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
-    func_002F0008(msg, D_00575BD8, path, buffer, size);
+    func_002F0008(msg, g_OpFileReadFmt, path, buffer, size);
     DebugPrintf(msg);
     if (size != sceRead(fd, buffer, size)) {
         size = 0;
@@ -405,7 +405,7 @@ int op_debug_file_size_get(int a)
     }
     fd = sceOpen(a, 1);
     if (fd < 0) {
-        DebugPrintf(D_00575BC0, a);
+        DebugPrintf(g_OpFileOpenErrFmt, a);
         return 0;
     }
     size = sceLseek(fd, 0, 2);
@@ -670,15 +670,15 @@ void op_mfifo_set(OpPointFifo *fifo, const float *position, int prepend, u16 par
     }
 }
 
-extern char D_00575C00[];
-extern char D_00575C28[];
+extern char g_OpDumpWordsHeaderFmt[];
+extern char g_OpDumpWordsRowFmt[];
 void op_dump_words(const int *p, const char *label, int size)
 {
     int n = size / 32;
 
-    DebugPrintf(D_00575C00, size, label, p);
+    DebugPrintf(g_OpDumpWordsHeaderFmt, size, label, p);
     for (; n > 0; n--, p += 8) {
-        DebugPrintf(D_00575C28, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
+        DebugPrintf(g_OpDumpWordsRowFmt, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]);
     }
 }
 

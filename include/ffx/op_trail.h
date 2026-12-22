@@ -8,9 +8,9 @@
 #include "ffx/funcs.h"
 
 extern u8 D_007649A1;
-extern int D_00566278;
+extern int g_SceDmaDebugLevel;
 extern int g_SceTtyInitFlag;
-extern u32 D_00578988[];
+extern u32 g_LibcLconv[];
 extern SifCmdState g_SifCmdState;
 extern int g_SifCmdSregs[];
 
@@ -103,9 +103,9 @@ void func_002D7480(u32 a, int b, int c);
 int sceMcInit(void);
 void TkMcResetPorts(void);
 int func_002EF240(char *fmt, ...);
-extern char D_00576350[];
+extern char g_TkInitMcDoneMsg[];
 
-extern char D_00576368[];
+extern char g_TkHddEnableFmt[];
 
 typedef struct PadOutput {
     int sequence;
@@ -141,7 +141,7 @@ void sceVu0RotMatrixY(void *dst, void *src, float a);
 void sceVu0RotMatrixX(void *dst, void *src, float a);
 extern void (*g_CdPowerOffCallback)(int);
 extern int g_CdPowerOffCallbackArg;
-extern int D_005663E4;
+extern int g_SceCdPowerOffBusy;
 extern void (**g_CrtFuncListCursor)(void);
 
 extern int g_LibcErrno; /* DEBT(NAME): errno set by the syscall stubs, copied into reent->_errno by the *_r wrappers */
@@ -195,7 +195,7 @@ void func_002AF368(ScriptThread *o, OpusPool *b);
 void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *b);
 void opp_dbg_draw_line(ScriptThread *o, OpusPool *b);
 void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress);
-extern u8 D_004F4050[];
+extern u8 g_OpViewScreenMatrix[];
 
 /* Seven halfword operands following the transfer opcode and address. */
 typedef struct OpImageTransfer {
@@ -256,7 +256,7 @@ int op_mfifo_reset_data(OpPointFifo *fifo, const float *point, u16 parameter);
 /* String tables selected by scePadStateIntToStr / scePadReqIntToStr. */
 extern char *g_ScePadStateStrTable[8];
 extern char *g_ScePadReqStrTable[4];
-extern char D_00576B28;
+extern char g_ScePadEmptyStr;
 
 /* GS environment packet constructed by op_gs_store. */
 

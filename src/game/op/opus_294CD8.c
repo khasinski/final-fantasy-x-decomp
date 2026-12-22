@@ -14,8 +14,8 @@ void op_free(void *heap, void *p);
 
 #include "vu0.h"
 
-extern float D_004F3FD0[];
-extern float D_004F4010[];
+extern float g_OpCameraMatrix[];
+extern float g_OpScreenMatrix[];
 s32 Sg_GetCurExecFrames(void);
 
 /* 4x4 matrix copy; the original is an asm block with scratch registers $2..$5 */
@@ -65,7 +65,7 @@ void opu_main_host(int id_, int chr_)
         D_0054D5E0 = th;
         r2_2_1 = (u32)D_0054D5E8;
         slot = &((OpusPool **)r2_2_1)[id];
-        s = (u8 *)D_004F3FD0;
+        s = (u8 *)g_OpCameraMatrix;
         /* DEBT(ORDER): Keep the pointer independent of its base at this use. */
         __asm__("");
         res = *slot;
@@ -73,7 +73,7 @@ void opu_main_host(int id_, int chr_)
         O4_M_COPY(d, 0, s, 0);
     }
     {
-        u8 *s = (u8 *)D_004F4010;
+        u8 *s = (u8 *)g_OpScreenMatrix;
         u8 *d = (u8 *)th->m2C0;
         O4_M_COPY(d, 0, s, 0);
     }
@@ -327,17 +327,17 @@ u16 *opu_et_end(ScriptThread *th, u16 *pc)
         type = key & 0xF0000000;
         if (type == 0) {
             e->terminationSent = 1;
-            DebugPrintf(D_00574610, key);
+            DebugPrintf(g_OpuEtEndEffectTerminateFmt, key);
             MsEffectTerminate(key);
         } else {
             if (type == 0x40000000) {
-                DebugPrintf(D_00574638, key);
+                DebugPrintf(g_OpuEtEndBindTerminateFmt, key);
             }
             if (type == 0x50000000) {
-                DebugPrintf(D_00574660, key);
+                DebugPrintf(g_OpuEtEndBind2TerminateFmt, key);
             }
             if (type == 0x30000000) {
-                DebugPrintf(D_00574688, key);
+                DebugPrintf(g_OpuEtEndWeaponTerminateFmt, key);
             }
         }
     }

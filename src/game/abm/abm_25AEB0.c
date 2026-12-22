@@ -92,13 +92,13 @@ AbmMenuWindow *abmap_menu_activate_window(int slot, AbmMenuReqFn fn)
     return chr;
 }
 
-AbmMenuEntry *abmap_menu_add_entry(int slot, AbmRowLabel label, int arg)
+AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int arg)
 {
     AbmMenuWindow *w = &g_AbmapMenuState->windows[slot];
     AbmMenuEntry *e;
 
     if (w->entryCount >= ABM_MENU_CAPACITY) {
-        func_002EF240(D_005739D0, 64);
+        func_002EF240(g_AbmapMenuPrimOverErrMsg, 64);
         func_002EA328(0);
     } else {
         e = &w->entries[w->entryCount++];
@@ -232,12 +232,12 @@ void AbmapPadCtrl(void)
 
 void AbmapDrawPadArrow(AbmMenuWindow *w, int top, int ofs)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end;
 
     ofs += 12;
     end = func_001FE2F8(start + 0x10, 0, w->bounds.x + ofs, w->bounds.y + (w->selection - top) * 20 + 8);
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
@@ -1149,7 +1149,7 @@ extern u8 g_AbmapNodeHaloModel[];
 extern u8 g_AbmapNodeMarkerModel[];
 extern u32 g_AbmapNodeMarkerLitColors[];
 extern u32 g_AbmapNodeMarkerUnlitColors[];
-extern s32 D_00573A24;
+extern s32 g_AbmapNodeMarkerPulseBright;
 
 void AbmapDrawNodeHalos(void)
 {
@@ -1173,7 +1173,7 @@ void AbmapDrawNodeHalos(void)
     float *placement;
     int k60 = 0x60;
     int k10000 = 0x10000;
-    s32 *dp = &D_00573A24;
+    s32 *dp = &g_AbmapNodeMarkerPulseBright;
     tbl = ((GlobalWork *)base)->visibleCells;
     rec = ((GlobalWork *)base)->ents;
     n = *(s16 *)(base + 2);
@@ -2777,7 +2777,7 @@ void abmap_draw_chr_rings_and_labels(void)
 #undef QUAD
 
 
-extern u64 D_006F2D30;
+extern u64 g_GsEnvScissorEntry;
 extern u8 g_AbmapChrPanelShapePrimary[];
 extern u8 g_AbmapChrPanelShapeSecondary[];
 void *func_00200040(void *list, int a, int b, int c, int d, int e, int f, int g);
@@ -2807,13 +2807,13 @@ void AbmapDrawChrFace(int x, int y)
             u64 sc = (u64)x0 | ((u64)x1 << 16) | ((u64)y << 32) | ((u64)(y + 0x61) << 48);
 
             func_00257048(sc, 0x40);
-            p = D_006A3BCC;
-            D_006A3BCC = func_00200040(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
-            func_002B2A80(p, (D_006A3BCC - p) >> 4, 1, 0);
-            p = D_006A3BCC;
-            D_006A3BCC = func_00200040(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->f11569);
-            func_002B2A80(p, (D_006A3BCC - p) >> 4, 1, 0);
-            func_00257048(D_006F2D30, 0x40);
+            p = g_pppPacketPtr;
+            g_pppPacketPtr = func_00200040(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
+            func_002B2A80(p, (g_pppPacketPtr - p) >> 4, 1, 0);
+            p = g_pppPacketPtr;
+            g_pppPacketPtr = func_00200040(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->f11569);
+            func_002B2A80(p, (g_pppPacketPtr - p) >> 4, 1, 0);
+            func_00257048(g_GsEnvScissorEntry, 0x40);
             return;
         }
     } else if (mode == 2) {
@@ -2821,9 +2821,9 @@ void AbmapDrawChrFace(int x, int y)
         goto anim; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
 draw_normal:
-    p = D_006A3BCC;
-    D_006A3BCC = func_00200040(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
-    func_002B2A80(p, (D_006A3BCC - p) >> 4, 1, 0);
+    p = g_pppPacketPtr;
+    g_pppPacketPtr = func_00200040(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
+    func_002B2A80(p, (g_pppPacketPtr - p) >> 4, 1, 0);
 }
 
 void AbmapDrawChrPanel(void) __attribute__((register_precision(s3, 128)));
@@ -2917,18 +2917,18 @@ void abmap_send_zbuf_packet(void)
 
 void abmap_push_gs_env(void)
 {
-    GsEnvPacket *p = (GsEnvPacket *)D_006A3BCC;
+    GsEnvPacket *p = (GsEnvPacket *)g_pppPacketPtr;
 
-    D_006A3BCC += sizeof(GsEnvPacket);
+    g_pppPacketPtr += sizeof(GsEnvPacket);
     *p = g_GsEnvInitPacket;
     func_002B2A80(p, 11, 1, 0);
 }
 
 void abmap_push_zbuf_packet(void)
 {
-    AbmGsZbufPkt *p = (AbmGsZbufPkt *)D_006A3BCC;
+    AbmGsZbufPkt *p = (AbmGsZbufPkt *)g_pppPacketPtr;
 
-    D_006A3BCC += sizeof(AbmGsZbufPkt);
+    g_pppPacketPtr += sizeof(AbmGsZbufPkt);
     p->dmatag = 0x70000003;
     p->giftag = 0x2000000000008001UL;
     p->regs = 0xEE;
@@ -2986,7 +2986,7 @@ void abmap_draw_fade_overlay(void) {
 
 void eiAbmDrawImmediate(void)
 {
-    D_006A3BCC = (u8 *)0x01F20000;
+    g_pppPacketPtr = (u8 *)0x01F20000;
     abmap_send_gs_env();
     abmap_send_zbuf_packet();
     AbmapProjectGrid();

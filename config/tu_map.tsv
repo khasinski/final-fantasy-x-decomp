@@ -28,7 +28,7 @@ tu_024	Ch_TextureSetAnim	Ch_TextureSetAnimTimer	0x117D38	0x117D74	~Ch	names:2/2 
 tu_025	Sg_Flash	Sg_DrawSetEnvironment	0x117D78	0x1194E0	~Sg	names:38/49 Sg_Flash..Sg_DrawSetEnvironment; start[medium: stab4/4 x19.9]; pools rodata:569a00-569a00,data:307eac-307eb5,bss:57f7d0-580454	low
 tu_026	Sg_GetLookVector	Sg_CameraSetPlayer	0x1194E0	0x119F30	~Sg	names:8/14 Sg_SetScreenCenter..Sg_CameraSetPlayer; start[low: stab4/4 x87.5 slack1116a0-1194e0]; pools rodata:569a30-569a30,data:307ec0-307f04,bss:580460-5804d0,lit4:57c93c-57c980	low
 tu_027	Sg_SymCompare	Sg_SymGetSize	0x119F30	0x11A424	unk_119F30	str:"Sg_AnalysysELFformat:%s"; start[medium: stab3/4 x84.4 slack119f30-119f90]; pools rodata:569a48-569ac0,bss:5804d4-5804e8	medium
-tu_028	func_0011A428	SgStrdupD	0x11A428	0x11A534	~Sg	names:2/6 Sg_GetUserName..SgStrdupD; start[medium: stab3/4 x90.4]; pools rodata:569ad0-569ad0,data:307f08-307f08,bss:580820-580822	low
+tu_028	func_0011A428	Sg_InitViewerArgs	0x11A428	0x11A534	~Sg	names:2/6 Sg_GetUserName..SgStrdupD; start[medium: stab3/4 x90.4]; pools rodata:569ad0-569ad0,data:307f08-307f08,bss:580820-580822	low
 tu_029	Sg_GetDBuffDC	Sg_Main	0x11A538	0x11BA20	~Sg	names:38/59 Sg_GetDBuffDC..Sg_Main; start[low: stab2/4 x91.7]; pools data:307f10-307f48,bss:5804f0-5808bc	low
 tu_030	func_0011BA20	user_free	0x11BA20	0x11D598	mem	file:src/main/mem.c; start[medium: stab4/4 x72.6]; pools rodata:569b58-569d38,data:307f58-307f58,bss:5808c0-580918	medium
 tu_031	func_0011D598	func_0011D740	0x11D598	0x11D74C	mem2	file:src/main/mem2.c; start[high: sep:file src/main/mem.c|src/main/mem2.c stab3/4 x81.8]; pools rodata:569d40-569d40,bss:58091c-58091c	medium
@@ -258,7 +258,7 @@ tu_254	TkMenuEquipLoadLayout	func_0022CE68	0x22B9F8	0x22CE70	~Tk	names:2/23 TkMn
 tu_255	TkMenuSummonLoadLayout	TkMenuSummonCloseWindow	0x22CE70	0x22FB30	~Tk	names:2/52 TkMn2OpenSummonGrowWindow..TkMenuCtrlSummon; start[high: sep:dupstr 'scene11' stab4/4 x65.7]; pools rodata:5719d0-571cc0,data:325900-325900,bss:693b78-693c00	high
 tu_256	MenuLimit_LoadLayout	func_002315E0	0x22FB30	0x2315E8	~Tk	names:3/25 TkMn2DrawSelItemsHelp..TkMenuCtrlLimit; start[high: sep:dupstr 'scene0' stab4/4 x40.2]; pools rodata:571ce0-571e50,bss:693c08-693d18	high
 tu_257	TkMenuKaizouLoadLayout	func_00232C80	0x2315E8	0x232C88	~Tk	names:1/37 TkMenuCtrlKaizou..TkMenuCtrlKaizou; start[high: sep:dupstr 'scene0' stab4/4 x39.2]; pools rodata:571e90-572078,data:325b00-325b00,bss:693d58-693de0	medium
-tu_258	MenuItem_CellTable	MenuNameEntry_SleepWhenDone	0x232C88	0x234910	~Tk	names:2/32 TkMenuOpenNameEntryWindow..TkMenuCtrlName; start[medium: stab4/4 x27.2 slack232c80-232c88]; pools rodata:572080-572210,data:325b18-325d28,bss:693e20-693f48	low
+tu_258	MenuNameEntry_GetCharInfo	MenuNameEntry_SleepWhenDone	0x232C88	0x234910	~Tk	names:2/32 TkMenuOpenNameEntryWindow..TkMenuCtrlName; start[medium: stab4/4 x27.2 slack232c80-232c88]; pools rodata:572080-572210,data:325b18-325d28,bss:693e20-693f48	low
 tu_259	func_00234910	func_00234A28	0x234910	0x234A30	unk_234910	str:"scene0"; start[low: stab2/4 x29.2 slack234910-234950]; pools rodata:572218-572220,data:325b44-325b8c	low
 tu_260	MenuConfig_LoadLayout	func_00235C30	0x234A30	0x235C38	~Tk	names:1/35 TkMenuCtrlConfig..TkMenuCtrlConfig; start[medium: stab4/4 x26.8]; pools rodata:572230-572378,data:325f1c-325fe0,bss:693f60-693fcc	low
 tu_261	TkMenuCtrlAskYesNoWindow	TkMenuGetYesNoWindowHeight	0x235C38	0x2362B8	unk_235C38	start[low: stab4/4 x26.4 slack235c38-235f50]; pools rodata:572380-5723a0,data:32602c-32602c	low
@@ -283,7 +283,7 @@ tu_279	func_00255A08	func_00255CF8	0x255A08	0x255EA4	unk_255A08	start[low: stab2
 tu_280	func_00255EA4	func_00256074	0x255EA4	0x256098	unk_255EA4	start[high: sep:asm-align stab4/4 x2.4]; asm-object	high
 tu_281	func_00256098	AbmapItemApplyAt	0x256098	0x25813C	~abmap	names:9/65 dumpMatrix..abmap_snd_chg_panel1; start[high: sep:asm-align stab4/4 x1.4]; pools rodata:573880-573900,data:327980-33b7c0	low
 tu_282	abmap_find_link	eiAbmTerm	0x258140	0x25AEB0	~ei	names:4/44 eiAbmParaGet..eiAbmTerm; start[low: stab2/4 x12.5]; pools rodata:573988-5739a8,data:3271c0-33b910,bss:6a3910-6a3918	low
-tu_283	abmap_menu_init	eiAbmDrawImmediate	0x25AEB0	0x260A6C	unk_25AEB0	str:"addMenuPrim error!!!  menu->"; start[low: stab2/4 x13.9]; pools rodata:5739d0-573a24,data:3276c0-355630,bss:6a3510-6f2d30	low
+tu_283	abmap_menu_init	eiAbmDrawImmediate	0x25AEB0	0x260A6C	unk_25AEB0	str:" error!!!  menu->"; start[low: stab2/4 x13.9]; pools rodata:5739d0-573a24,data:3276c0-355630,bss:6a3510-6f2d30	low
 tu_284	AbmapRunPart	NkzGetTidusLimitTime	0x260A70	0x265F78	~ei	names:6/90 abmap_cheng_panel..eiAbmLoad; start[low: stab2/4 x15.0]; pools rodata:573a28-573a90,data:327790-36e858,bss:6a3610-6a36c0	low
 tu_285	func_00265F78	NkzAeonGainMp	0x265F78	0x266A48	~Nkz	names:4/10 NkzGetLuluLimitMidareCount..abmap_para_get_special; start[medium: stab4/4 x0.0 slack265f78-266008]; pools rodata:573aa8-573d90	medium
 tu_286	NkzAeonGainStr	pppCallbackListRemove	0x266A48	0x266F10	unk_266A48	str:"NKZ:Illigal PC Number %d"; start[medium: stab3/4 x0.0 slack266990-266a48]; pools rodata:573df0-573f60	low

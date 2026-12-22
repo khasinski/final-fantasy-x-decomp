@@ -31,7 +31,7 @@ char *Sg_GetUserName2(void)
     return Sg_GetViewerMode() ? g_SgViewerUserName : (char *)D_00307F08; /* DEBT(TYPE): D_00307F08 is declared s32 but holds a string pointer */
 }
 
-void SgStrdupD(int argc, char **argv)
+void Sg_InitViewerArgs(int argc, char **argv)
 {
     ((int (*)(s32))Sg_SetLRButtonMode)(0); /* DEBT(CAST): caller expects int return */
     D_00580822 = -1;

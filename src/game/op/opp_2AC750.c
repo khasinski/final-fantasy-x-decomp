@@ -11,8 +11,8 @@
 #include "ffx/op_sif_ext.h"
 #include "opp_anim.h"
 
-extern float D_004F3FD0[];
-extern float D_004F4010[];
+extern float g_OpCameraMatrix[];
+extern float g_OpScreenMatrix[];
 s32 Sg_GetCurExecFrames(void);
 
 #define OPP_M_COPY(d_, s_) \
@@ -63,10 +63,10 @@ void opp_main(u16 id)
     if (MsBattleChrStart()) {
         th->inBattle = 1;
     }
-    OPP_M_COPY(th->localMatrix, D_004F3FD0);
-    __asm__("lui %0, %%hi(D_004F4010)" : "=r"(src)); /* DEBT(FAKE) */
+    OPP_M_COPY(th->localMatrix, g_OpCameraMatrix);
+    __asm__("lui %0, %%hi(g_OpScreenMatrix)" : "=r"(src)); /* DEBT(FAKE) */
     m = th->m2C0[0];
-    __asm__("addiu %0, %1, %%lo(D_004F4010)" : "=r"(src) : "r"(src));
+    __asm__("addiu %0, %1, %%lo(g_OpScreenMatrix)" : "=r"(src) : "r"(src));
     OPP_M_COPY(m, src);
     {
         s32 h = th->listCursor;
@@ -81,7 +81,7 @@ void opp_main(u16 id)
             sub = &base[i];
             th->sub = sub;
             if (sub->matrixFlags & OPUS_ALT_MATRIX) {
-                OPP_M_COPY(m, D_004F4050);
+                OPP_M_COPY(m, g_OpViewScreenMatrix);
             }
             c = sub->drawSelector;
             if (c & OPUS_POOL_DRAW) {

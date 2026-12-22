@@ -90,8 +90,8 @@ void rcefMainSetEnv2(RcefMainCtx *o)
 }
 
 
-extern float D_006A3970[16];
-extern float D_006A3A70[16];
+extern float g_pppCameraMatrix[16];
+extern float g_pppScreenMatrix[16];
 extern float D_00313EF0[16];
 void sceVu0InversMatrix(void *dst, void *src);
 void MsEffectTerminate(int key);
@@ -104,12 +104,12 @@ void rcefMainProcRunAfter(RcefMainCtx *o)
     W3Sched *sched = &o->sched;
 
     g_PppCurrentHeapMgr = o->heap;
-    MsCopyCameraMatrix(D_006A3970);
-    MsCopyScreenMatrix(D_006A3A70);
-    sceVu0CopyMatrix(D_00313EF0, D_006A3970);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    sceVu0CopyMatrix(D_00313EF0, g_pppCameraMatrix);
     D_00313EF0[12] = D_00313EF0[13] = D_00313EF0[14] = 0.0f;
     sceVu0InversMatrix(D_00313EF0, D_00313EF0);
-    D_006A3BCC = o->drawBuffer;
+    g_pppPacketPtr = o->drawBuffer;
     rcefTaskCtrlProc(&sched->head);
     if (rcefTaskCtrlIsEnd(sched) != 0) {
         MsEffectTerminate(o->eff_id);
@@ -320,10 +320,10 @@ void rcefColorUpdate(RcefMainCtx *ctx)
 
         switch (ctx->color.mode) {
         case 1:
-            D_006A3BCC = rcefColorDrawBuffered((int)ctx, D_006A3BCC, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            g_pppPacketPtr = rcefColorDrawBuffered((int)ctx, g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 2:
-            D_006A3BCC = func_002B2F30(D_006A3BCC, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            g_pppPacketPtr = func_002B2F30(g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 3:
             rcefColorDrawImmediate((int)ctx, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
@@ -981,7 +981,7 @@ void rcefParProc(void *b)
         }
         pppSetMatrix(pp);
         if (o->mtx != 0) {
-            sceVu0CopyMatrix(D_006A3930, o->mtx);
+            sceVu0CopyMatrix(g_pppWorldMatrix, o->mtx);
         }
         if ((s = o->scale) != 0) {
             g_pppChrScale.x = s[0] * o->sx;
@@ -997,11 +997,11 @@ void rcefParProc(void *b)
                 }
             }
         }
-        pp->pose.scale[0] = rcVec3fLength(&D_006A3930->basis[0]);
-        pp->pose.scale[1] = rcVec3fLength(&D_006A3930->basis[1]);
-        pp->pose.scale[2] = rcVec3fLength(&D_006A3930->basis[2]);
-        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        pp->pose.scale[0] = rcVec3fLength(&g_pppWorldMatrix->basis[0]);
+        pp->pose.scale[1] = rcVec3fLength(&g_pppWorldMatrix->basis[1]);
+        pp->pose.scale[2] = rcVec3fLength(&g_pppWorldMatrix->basis[2]);
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         /* Self-stores of the heap pointer (likely a heap-select macro): reload deletes them, but the %hi base and its
            copy stay allocated across the calls (s4/s8 in the frame). */
         g_PppCurrentHeapMgr = g_PppCurrentHeapMgr;
@@ -1047,8 +1047,8 @@ void rcefAnimeDraw(RcefAnimation *o) {
     float *color;
     int red, green, blue, alpha;
 
-    sceVu0MulMatrix(matrix, D_006A3970, o->matrix);
-    sceVu0MulMatrix(matrix, D_006A3A70, matrix);
+    sceVu0MulMatrix(matrix, g_pppCameraMatrix, o->matrix);
+    sceVu0MulMatrix(matrix, g_pppScreenMatrix, matrix);
     color = o->color;
     red = (int)(color[0] * 128.0f);
     green = (int)(color[1] * 128.0f);
@@ -1074,8 +1074,8 @@ void rcefAnimeDraw(RcefAnimation *o) {
     } else {
         draw->color.channel[3] = 0;
     }
-    draw->packet = D_006A3BCC;
-    D_006A3BCC = op_shape_draw(shapePacketAt(anim, frame->offset), draw);
+    draw->packet = g_pppPacketPtr;
+    g_pppPacketPtr = op_shape_draw(shapePacketAt(anim, frame->offset), draw);
 }
 
 void rcefAnimeStep(RcefAnimation *o)
@@ -1150,8 +1150,8 @@ void rcefObjDrawModel(RcefDrawObj *effect) {
     float *color;
     s32 r, g, b, a;
 
-    sceVu0MulMatrix(transform, D_006A3970, effect->matrix);
-    sceVu0MulMatrix(transform, D_006A3A70, transform);
+    sceVu0MulMatrix(transform, g_pppCameraMatrix, effect->matrix);
+    sceVu0MulMatrix(transform, g_pppScreenMatrix, transform);
     color = effect->color;
     r = (s32)(color[0] * 128.0f);
     g = (s32)(color[1] * 128.0f);
@@ -1165,8 +1165,8 @@ void rcefObjDrawModel(RcefDrawObj *effect) {
     storeEffectChannel(&request->color.channel[1], g);
     storeEffectChannel(&request->color.channel[2], b);
     storeEffectChannel(&request->color.channel[3], a);
-    request->packet = D_006A3BCC;
-    D_006A3BCC = op1_md_draw((OmdH *)effect->model, request);
+    request->packet = g_pppPacketPtr;
+    g_pppPacketPtr = op1_md_draw((OmdH *)effect->model, request);
 }
 
 void func_001A1BE8(RcefDrawObj *unused)

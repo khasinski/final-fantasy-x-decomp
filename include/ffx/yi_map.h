@@ -21,7 +21,7 @@ extern int g_CdReadBuffer;
 
 extern s8 g_CdReadErrDisp;
 
-extern char D_0030DE38[]; /* "DVD FILE" */
+extern char g_CdMediaNameDvdFile[]; /* "DVD FILE" */
 
 extern u8 D_0030DE41;
 
@@ -31,7 +31,7 @@ extern s8 D_0030DE50;
 
 extern s8 g_HddMounted;
 
-extern int D_0030DE90;
+extern int g_HddInstallError;
 
 extern void (*g_SaMenuTask)(void);
 void menu_task_set(void (*callback)(void));
@@ -108,7 +108,7 @@ typedef struct YiPaletteTransform {
     float mul[3], add[3];       /* mode 8 */
 } YiPaletteTransform;
 
-typedef struct Sys597F00 { /* DEBT(NAME): named after D_00597F00; large object, only these members are known */
+typedef struct Sys597F00 { /* DEBT(NAME): named after g_YiRenderWork; large object, only these members are known */
     u8 pad_00000[0x10];
     YiPaletteRow source[YI_PALETTE_COUNT];
     u8 pad_13B10[0x20];
@@ -209,13 +209,13 @@ typedef struct Sys597F00 { /* DEBT(NAME): named after D_00597F00; large object, 
     s32 wC0E18;
 } Sys597F00;
 
-extern Sys597F00 D_00597F00;
+extern Sys597F00 g_YiRenderWork;
 
 extern u8 g_YiColorScale[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
 extern u8 g_YiColorShift[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
-extern u8 D_00600280[]; /* DEBT(TYPE): element type unknown, only its address is used */
+extern u8 g_YiFogCoef[]; /* DEBT(TYPE): element type unknown, only its address is used */
 
 extern int g_SgVCount;
 
@@ -312,7 +312,7 @@ typedef struct Q3Tab { /* DEBT(NAME): table of words indexed by a halfword at 6 
 
 extern char g_YiMemorySrcFileName[]; /* "yiMemory.c", source file name handed to the allocator */
 
-extern u8 D_0030DE19;
+extern u8 g_CdDefaultReadModeSpindle;
 
 extern SaTaskGroup *g_CdTaskGroup;
 
@@ -393,7 +393,7 @@ extern s8 g_ChrMovieActive;
 
 extern s8 g_ChrMovieIndex;
 
-extern char D_00597A08[];
+extern char g_KernelEmptyText[];
 
 extern int g_RcdtTm2PsmTable[];
 
@@ -421,7 +421,7 @@ void yiRender_resettex(Sys597F00 *s);
 
 void yiRender_resetobj(Sys597F00 *s);
 
-extern u8 D_0056C958;
+extern u8 g_YiImageEmptyName;
 
 typedef struct Obj190E38 { /* DEBT(NAME): named after its chunk */
     u8 pad_00[0x14];
@@ -512,7 +512,7 @@ typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, o
 void set_movie_matrix_sub(S58FE54 *work);
 void func_00254730(float *data, int width, int height, S58FE54 *work);
 
-extern int D_0030D3EC;
+extern int g_MovieReady;
 
 extern S58FE54 *g_MovieWork;
 
@@ -532,21 +532,21 @@ extern char g_HddModuleFilePathFmt[];
 
 extern s8 g_HddInstallState;
 
-extern int D_0030D3F0;
+extern int g_MovieDolbyFlag;
 
-extern int D_0030D3FC;
+extern int g_MovieSavedRenderStatus;
 
-extern char D_0056D938[]; /* "rcbgModel.c", source file name handed to the allocator */
+extern char g_RcbgModelSrcFileName[]; /* "rcbgModel.c", source file name handed to the allocator */
 
-extern char D_0056D980[]; /* "rcbgGuide.c", source file name handed to the allocator */
+extern char g_RcbgGuideSrcFileName[]; /* "rcbgGuide.c", source file name handed to the allocator */
 
-extern char D_0056DA88[]; /* "rcbgPSim.c", source file name handed to the allocator */
+extern char g_RcbgPSimSrcFileName[]; /* "rcbgPSim.c", source file name handed to the allocator */
 
-extern char D_0056DB60[]; /* "rcbgTrx.c", source file name handed to the allocator */
+extern char g_RcbgTrxSrcFileName[]; /* "rcbgTrx.c", source file name handed to the allocator */
 
-extern char D_0056DBA8[]; /* "rcdtChunk.c", source file name handed to the allocator */
+extern char g_RcdtChunkSrcFileName[]; /* "rcdtChunk.c", source file name handed to the allocator */
 
-extern char D_0056DBB8[]; /* "rcdtParse.c", source file name handed to the allocator */
+extern char g_RcdtParseSrcFileName[]; /* "rcdtParse.c", source file name handed to the allocator */
 
 extern char g_RcfxParticleSrcName[]; /* "rcfxParticle.c", source file name handed to the allocator */
 

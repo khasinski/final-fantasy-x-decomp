@@ -33,7 +33,7 @@ static inline void particleTrailRecord(ScriptWork *base, T6_PrEnt *ctx)
     int n;
     Vec4 v;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w = SLOT_WORK(ParticleTrail, base, ctx, 0);
         if (base->frameTime == 0) {
             p = w->points;
@@ -68,7 +68,7 @@ static inline void particleTrailAdvanceFrame(ParticleTrail *w, const u16 *rate,
 {
     u16 old;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->time += *rate;
         if (w->time >= ent->duration) {
             w->time -= ent->duration;

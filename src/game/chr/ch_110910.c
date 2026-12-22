@@ -74,14 +74,14 @@ float Ch_GetThicknessBtl(Chr *chr)
 void Ch_AllSetThicknessEvent(float fparg0) {
     Chr *var_16;
 
-    var_16 = D_00300664;
-    if (var_16 != &var_16[D_00300668]) {
+    var_16 = g_ChrPool;
+    if (var_16 != &var_16[g_ChrPoolCount]) {
         do {
             if (var_16->active != 0) {
                 Ch_SetThickness(var_16, fparg0);
             }
             var_16++;
-        } while (var_16 != &D_00300664[D_00300668]);
+        } while (var_16 != &g_ChrPool[g_ChrPoolCount]);
     }
 }
 

@@ -11,31 +11,31 @@ void AtelUpdatePadState(void)
     if (func_00124B50 != 0) {
         int i = TkGetLastSyncVCounter() - 1;
         g_AtelPadHeld2 = 0;
-        D_0058E988 = 0;
+        g_AtelPadHeld = 0;
         i = -i;
-        D_0058E98C = 0;
-        D_0058E98E = 0;
-        D_0058E990 = 0;
-        D_0058E992 = 0;
+        g_AtelPadRept = 0;
+        g_AtelPadRept2 = 0;
+        g_AtelPadTrig = 0;
+        g_AtelPadTrigR = 0;
         for (; i <= 0; i++) {
             g_AtelPadHeld2 |= TkGetControlerHist(1, 0, i);
-            D_0058E988 |= TkGetControlerHist(0, 0, i);
-            D_0058E98C |= TkGetControlerReptHist(0, 0, i);
-            D_0058E98E |= TkGetControlerRept2Hist(0, 0, i);
-            D_0058E990 |= TkGetControlerTrigHist(0, 0, i);
-            D_0058E992 |= TkGetControlerTrigRHist(0, 0, i);
+            g_AtelPadHeld |= TkGetControlerHist(0, 0, i);
+            g_AtelPadRept |= TkGetControlerReptHist(0, 0, i);
+            g_AtelPadRept2 |= TkGetControlerRept2Hist(0, 0, i);
+            g_AtelPadTrig |= TkGetControlerTrigHist(0, 0, i);
+            g_AtelPadTrigR |= TkGetControlerTrigRHist(0, 0, i);
         }
     } else {
         g_AtelPadHeld2 = 0;
-        D_0058E98C = 0;
-        D_0058E98E = 0;
-        D_0058E990 = 0;
-        D_0058E992 = 0;
+        g_AtelPadRept = 0;
+        g_AtelPadRept2 = 0;
+        g_AtelPadTrig = 0;
+        g_AtelPadTrigR = 0;
     }
 }
 
 int AtelGetPadHeld(void) {
-    return D_0058E988;
+    return g_AtelPadHeld;
 }
 
 int AtelGetPadHeld2(void) {
@@ -43,19 +43,19 @@ int AtelGetPadHeld2(void) {
 }
 
 int AtelGetControlerRept(void) {
-    return D_0058E98C;
+    return g_AtelPadRept;
 }
 
 int AtelGetPadRept2(void) {
-    return D_0058E98E;
+    return g_AtelPadRept2;
 }
 
 int AtelGetControler(void) {
-    return D_0058E990;
+    return g_AtelPadTrig;
 }
 
 int AtelGetPadTrigR(void) {
-    return D_0058E992;
+    return g_AtelPadTrigR;
 }
 
 s32 AtelReportError(Actor *a, s32 b) {

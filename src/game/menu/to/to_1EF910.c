@@ -72,20 +72,20 @@ void *TOGetFreeBuffAdrs(void)
 void TOSetPktBuffAdrs(s32 base, s32 off1, s32 off2)
 {
     g_TOPktBuf = base;
-    D_006632B8 = base + off1;
+    g_TOPktBufEnd = base + off1;
     g_TOPktBuffKickLimit = base + off2;
 }
 
 void TOSetScreenWH(s16 a, s16 b)
 {
-    D_00323638 = a;
-    D_0032363A = b;
+    g_TOScreenWidth = a;
+    g_TOScreenHeight = b;
 }
 
 void TOGetScreenWH(u16 *a, u16 *b)
 {
-    *a = D_00323638;
-    *b = D_0032363A;
+    *a = g_TOScreenWidth;
+    *b = g_TOScreenHeight;
 }
 
 void TOBtlInitGS(void)

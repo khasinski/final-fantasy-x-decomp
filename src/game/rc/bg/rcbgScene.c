@@ -111,7 +111,7 @@ void rcbgSceneFini(W3Pool *p)
 void rcbgSceneAddObject(W3Pool *p, W3Item *o)
 {
     p->nobj++;
-    p->objs = _rcRealloc(p->objs, p->nobj * 4, D_0056DB10, 0x58);
+    p->objs = _rcRealloc(p->objs, p->nobj * 4, g_RcbgSceneSrcFileName, 0x58);
     p->objs[p->nobj - 1] = o;
 }
 
@@ -160,7 +160,7 @@ void rcbgSceneDelObject(W3Pool *p, W3Item *o) {
                 p->objs[i] = p->objs[i + 1];
             }
             p->nobj--;
-            p->objs = _rcRealloc(p->objs, p->nobj * sizeof(W3Item *), D_0056DB10, 156);
+            p->objs = _rcRealloc(p->objs, p->nobj * sizeof(W3Item *), g_RcbgSceneSrcFileName, 156);
         }
     }
 }
@@ -226,7 +226,7 @@ void func_00199620(void *pool, void *unused) {
     func_00199630(pool, 1, 0);
 }
 
-extern Blk64 D_0056DB20;
+extern Blk64 g_RcbgSceneLayerGsRegsInit;
 void rcPacketDataSetAdr(int *p, int v);
 void rcbgLayerDraw(void *, int);
 void rcbgRestoreReg(void);
@@ -240,7 +240,7 @@ typedef struct RcbgVoice {
 
 void func_00199630(W3Pool *p, int a1, int a2)
 {
-    Blk64 tag = D_0056DB20;
+    Blk64 tag = g_RcbgSceneLayerGsRegsInit;
     int i;
     int j;
     RcbgVoice *v;

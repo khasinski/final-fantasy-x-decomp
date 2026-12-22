@@ -62,7 +62,7 @@ s32 op_md_size_get(void *model)
     }
 }
 
-extern char D_00575CC8[];
+extern char g_OpMdCopyZeroSizeErrMsg[];
 extern void func_002EA328(s32 status) __attribute__((noreturn));
 
 void op_md_copy(u_long128 *src, u_long128 *dst)
@@ -73,7 +73,7 @@ void op_md_copy(u_long128 *src, u_long128 *dst)
 
     if (n == 0)
     {
-        DebugPrintf(D_00575CC8);
+        DebugPrintf(g_OpMdCopyZeroSizeErrMsg);
         func_002EA328(1);
     }
     s = src;
@@ -427,17 +427,17 @@ void *op_oef2_entry_link(W10PackedResource *resource, int index)
 
 INCLUDE_HASM("game/op/op_2B6B50", op_md_spr_init);
 
-extern float D_004F4304;
-extern float D_004F4310[4];
-extern float D_004F4324;
-extern float D_004F4330[4];
-extern float D_004F4344;
-extern float D_004F4350[4];
-extern float D_004F4364;
-extern float D_004F4370[4];
+extern float g_OpMdEtcLightAngle0;
+extern float g_OpMdEtcLightVec0[4];
+extern float g_OpMdEtcLightAngle1;
+extern float g_OpMdEtcLightVec1[4];
+extern float g_OpMdEtcLightAngle2;
+extern float g_OpMdEtcLightVec2[4];
+extern float g_OpMdEtcLightAngle3;
+extern float g_OpMdEtcLightVec3[4];
 extern float g_OpMdEtcLightPositions[16];
 extern u8 g_OpMdEtcPacket[];
-extern u_long128 D_004F4250[];
+extern u_long128 g_OpMdEtcLightMarkerColors[];
 extern u8 g_OpMdEtcLightColors[];
 double _b7590_cos(double) __asm__("func_002E8278");
 double _b7590_sin(double) __asm__("func_002E7B28");
@@ -464,28 +464,28 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     int i;
     float r;
     /* m is deliberately reused for the matrix and then the packet, as the original does (one register, $s2) */
-    float *v0 = D_004F4310;
-    float *v1 = D_004F4330;
+    float *v0 = g_OpMdEtcLightVec0;
+    float *v1 = g_OpMdEtcLightVec1;
     float *v3;
     float *v2;
 
-    v2 = D_004F4350;
-    v3 = D_004F4370;
+    v2 = g_OpMdEtcLightVec2;
+    v3 = g_OpMdEtcLightVec3;
     m = g_OpMdEtcLightPositions;
 
-    v0[0] = _b7590_cos(B7590_RAD(D_004F4304)) * 40.0;
+    v0[0] = _b7590_cos(B7590_RAD(g_OpMdEtcLightAngle0)) * 40.0;
     v0[1] = 0.0f;
-    v0[2] = _b7590_sin(B7590_RAD(D_004F4304)) * 40.0;
+    v0[2] = _b7590_sin(B7590_RAD(g_OpMdEtcLightAngle0)) * 40.0;
     v1[0] = 0.0f;
-    v1[1] = _b7590_cos(B7590_RAD(D_004F4324)) * 40.0;
-    v1[2] = _b7590_sin(B7590_RAD(D_004F4324)) * 40.0;
-    v2[0] = _b7590_cos(B7590_RAD(D_004F4344)) * 0.0;
-    v2[1] = _b7590_cos(B7590_RAD(D_004F4344)) * 40.0;
-    r = _b7590_sin(B7590_RAD(D_004F4344)) * 40.0;
+    v1[1] = _b7590_cos(B7590_RAD(g_OpMdEtcLightAngle1)) * 40.0;
+    v1[2] = _b7590_sin(B7590_RAD(g_OpMdEtcLightAngle1)) * 40.0;
+    v2[0] = _b7590_cos(B7590_RAD(g_OpMdEtcLightAngle2)) * 0.0;
+    v2[1] = _b7590_cos(B7590_RAD(g_OpMdEtcLightAngle2)) * 40.0;
+    r = _b7590_sin(B7590_RAD(g_OpMdEtcLightAngle2)) * 40.0;
     v2[2] = r;
-    v3[0] = _b7590_cos(B7590_RAD(D_004F4364)) * 50.0;
-    v3[1] = _b7590_sin(B7590_RAD(D_004F4364)) * 80.0;
-    r = _b7590_sin(B7590_RAD(D_004F4364)) * 80.0;
+    v3[0] = _b7590_cos(B7590_RAD(g_OpMdEtcLightAngle3)) * 50.0;
+    v3[1] = _b7590_sin(B7590_RAD(g_OpMdEtcLightAngle3)) * 80.0;
+    r = _b7590_sin(B7590_RAD(g_OpMdEtcLightAngle3)) * 80.0;
     v3[2] = r;
 
     m[0] = -v0[0];
@@ -515,7 +515,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
     sceVu0RotTransPers((u8 *)m + 0x60, transform, v1, 0);
     sceVu0RotTransPers((u8 *)m + 0x90, transform, v2, 0);
     sceVu0RotTransPers((u8 *)m + 0xC0, transform, v3, 0);
-    src = D_004F4250;
+    src = g_OpMdEtcLightMarkerColors;
     for (i = 3; i >= 0; i--) {
         *(u_long128 *)(q + 0x20) = *(u_long128 *)(q + 0x10);
         __asm__(""); /* DEBT(ORDER): keeps the copy ahead of the loads */
@@ -566,9 +566,9 @@ void op_md_draw_map_test(OmdH *model, void *matrix, void *packet)
 }
 
 
-extern s32 D_004F4380;
-extern u8 D_004F3FD0[];
-extern u8 D_004F4010[];
+extern s32 g_Op1MdDrawSavedRa;
+extern u8 g_OpCameraMatrix[];
+extern u8 g_OpScreenMatrix[];
 void op_mul_m(void *a, void *b, void *c);
 u8 *func_002C19A0(OmdH *a, OpMdDrawReq *req);
 u8 *func_002C0068(OmdH *a, OpMdDrawReq *req);
@@ -581,7 +581,7 @@ u8 *op1_md_draw(OmdH *a, OpMdDrawReq *req)
 {
     u32 flags;
 
-    MIPS_STORE_RA(&D_004F4380);
+    MIPS_STORE_RA(&g_Op1MdDrawSavedRa);
     flags = (u32)req->flags;
     if (flags & 0x2000) {
         return func_002C19A0(a, req);
@@ -623,10 +623,10 @@ u8 *op1_mdc_draw(MdcHdr *mdc, OpMdDrawReq *req, void *m2, void *m3, void *m4)
     req->matrix = m40;
     req->localMatrix = m80;
     if (m3 == 0) {
-        m3 = D_004F3FD0;
+        m3 = g_OpCameraMatrix;
     }
     if (m4 == 0) {
-        m4 = D_004F4010;
+        m4 = g_OpScreenMatrix;
     }
     op_mul_m(m0, m4, m3);
     e = mdc->entries;
@@ -657,10 +657,10 @@ int op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *m2, void *m3, void 
     req->matrix = m40;
     req->localMatrix = m80;
     if (m3 == 0) {
-        m3 = D_004F3FD0;
+        m3 = g_OpCameraMatrix;
     }
     if (m4 == 0) {
-        m4 = D_004F4010;
+        m4 = g_OpScreenMatrix;
     }
     op_mul_m(m0, m4, m3);
     e = mdc->entries;
@@ -777,11 +777,11 @@ void op_md_list_bounds(MdcHdr *model, void *view, float *min, float *max)
 
 extern u8 g_OpModelOrderingTable[];
 extern u8 g_OpFogParam[];
-extern u32 D_003F3900[];
-extern char D_00575E00[];
-extern char D_00575E70[];
-extern char D_00575EC0[];
-extern char D_00575EF0[];
+extern u32 g_OpTexSizeTable[];
+extern char g_OpMdOne8LightErrMsg[];
+extern char g_OpMdOnefLightErrMsg[];
+extern char g_OpMdCharaPath3Fmt[];
+extern char g_OpMdDrawZbufLightErrMsg[];
 extern void op_matrix_light4_vector(void *, void *, void *);
 extern void op_md_white_vectors(void *, void *, void *);
 extern void func_002D14D8(void *, void *, void *);
@@ -1176,7 +1176,7 @@ u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
-                u32 *texTab = D_003F3900;
+                u32 *texTab = g_OpTexSizeTable;
                 u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
                 u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
                 OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -1224,7 +1224,7 @@ u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
-                u32 *texTab = D_003F3900;
+                u32 *texTab = g_OpTexSizeTable;
                 u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
                 u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
                 OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -1488,7 +1488,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
-                u32 *texTab = D_003F3900;
+                u32 *texTab = g_OpTexSizeTable;
                 u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
                 u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
                 OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -1524,7 +1524,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_DRAW(spr)->tex0.reg = 6ULL;
             {
-                u32 *texTab = D_003F3900;
+                u32 *texTab = g_OpTexSizeTable;
                 u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
                 u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
                 OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -1756,7 +1756,7 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-            ncnt = (s32)D_003F3900;
+            ncnt = (s32)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)ncnt, reqBuf);
         }
         {
@@ -1811,7 +1811,7 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
             MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-            ncnt = (s32)D_003F3900;
+            ncnt = (s32)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)ncnt, reqBuf);
         }
         {
@@ -1869,7 +1869,7 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
         }
         {
-            u32 *texTabLocal = D_003F3900;
+            u32 *texTabLocal = g_OpTexSizeTable;
             u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
             u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
             OP_MD_OT_UV_SCROLL(spr2, texTabLocal, scrollU, scrollV);
@@ -2077,7 +2077,7 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (s32)D_003F3900;
+        count = (s32)g_OpTexSizeTable;
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         count = prim->pc;
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
@@ -2107,7 +2107,7 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (s32)D_003F3900;
+        count = (s32)g_OpTexSizeTable;
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         count = prim->pc;
         {
@@ -2413,7 +2413,7 @@ next_prim:
             MODEL_RENDER(spr)->clipTag.control = 0x302EC00000008000ULL;
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_RENDER(spr)->clipTag.registers = reglist;
-            count = (s32)D_003F3900;
+            count = (s32)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         }
         count = prim->pc;
@@ -2458,7 +2458,7 @@ next_prim:
             MODEL_RENDER(spr)->clipTag.control = 0x302EC00000008000ULL;
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
             MODEL_RENDER(spr)->clipTag.registers = reglist;
-            count = (s32)D_003F3900;
+            count = (s32)g_OpTexSizeTable;
             OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         }
         count = prim->pc;
@@ -2681,7 +2681,7 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
         {
-            u32 *texTab = D_003F3900;
+            u32 *texTab = g_OpTexSizeTable;
             u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
             u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
             OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -2720,7 +2720,7 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
         {
-            u32 *texTab = D_003F3900;
+            u32 *texTab = g_OpTexSizeTable;
             u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
             u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
             OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -2736,7 +2736,7 @@ next_prim:
         goto next_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
 
     prim_err:
-        DebugPrintf(D_00575E00);
+        DebugPrintf(g_OpMdOne8LightErrMsg);
         func_002EA328(1);
         break;
 
@@ -2908,7 +2908,7 @@ next_prim:
             MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
         }
         {
-            u32 *texTab = D_003F3900;
+            u32 *texTab = g_OpTexSizeTable;
             u32 scrollU = opUvOffset(&reqBuf->uv.offset.u);
             u32 scrollV = opUvOffset(&reqBuf->uv.offset.v);
             OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -2949,7 +2949,7 @@ next_prim:
             u32 scrollU;
             u32 scrollV;
             s32 c;
-            texTab = D_003F3900;
+            texTab = g_OpTexSizeTable;
             scrollU = opUvOffset(&reqBuf->uv.offset.u);
             scrollV = opUvOffset(&reqBuf->uv.offset.v);
             OP_MD_OT_UV_SCROLL(spr2, texTab, scrollU, scrollV);
@@ -2965,7 +2965,7 @@ next_prim:
     case OMD_GT3L:
     case OMD_G4L:
     case OMD_GT4L:
-        DebugPrintf(D_00575E70);
+        DebugPrintf(g_OpMdOnefLightErrMsg);
         func_002EA328(1);
         break;
 
@@ -3131,7 +3131,7 @@ next_prim:
         }
         MODEL_RENDER(spr)->primitiveTag.control = 0x6005C00000008001ULL;
         MODEL_RENDER(spr)->primitiveTag.registers = 0x414141ULL;
-        DebugPrintf(D_00575EC0, prim);
+        DebugPrintf(g_OpMdCharaPath3Fmt, prim);
         func_002EA328(1);
 
     case_10:
@@ -3218,7 +3218,7 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
         tex0 = envTex->header.tex0;
-        texTab = D_003F3900;
+        texTab = g_OpTexSizeTable;
         count = opUvOffset(&reqBuf->uv.offset.u);
         scrollV = opUvOffset(&reqBuf->uv.offset.v);
         ((ModelPackedTex *)spr)->tex0.data = tex0;
@@ -3233,7 +3233,7 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.control = 0xC02E400000008001ULL;
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
         tex0 = envTex->header.tex0;
-        texTab = D_003F3900;
+        texTab = g_OpTexSizeTable;
         count = opUvOffset(&reqBuf->uv.offset.u);
         scrollV = opUvOffset(&reqBuf->uv.offset.v);
         ((ModelPackedTex *)spr)->tex0.data = tex0;
@@ -3251,7 +3251,7 @@ next_prim:
         MODEL_RENDER(spr)->primitiveTag.control = 0x902DC00000008001ULL;
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
         tex0 = envTex->header.tex0;
-        texTab = D_003F3900;
+        texTab = g_OpTexSizeTable;
         count = opUvOffset(&reqBuf->uv.offset.u);
         scrollV = opUvOffset(&reqBuf->uv.offset.v);
         ((ModelPackedTex *)spr)->tex0.data = tex0;
@@ -3293,7 +3293,7 @@ typedef struct {
 /* DEBT(CAST): a separate local pointer changes scheduling of the DMA setup. */
 #define MODEL_GS(spr) ((ModelGsScratch *)(spr))
 
-u8 *op_md_draw_const_z(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaRegArg)
+u8 *op_md_draw_zbuf(OmdH *omdArg, OpMdDrawReq *reqArg, s32 zValArg, u32 alphaRegArg)
 {
     OmdH *omd;
     s32 zVal;
@@ -3440,7 +3440,7 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (s32)D_003F3900;
+        count = (s32)g_OpTexSizeTable;
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         count = prim->pc;
         OP_MD_ADD_STAT_S8(submittedTriangles, count);
@@ -3471,7 +3471,7 @@ next_prim:
         MODEL_DRAW(spr)->tex0.words[0] = MODEL_TEX0_WORDS(prim)[0] + opTextureBase(&reqBuf->textureOffsets.base.texture);
         MODEL_RENDER(spr)->primitiveTag.registers = 0x412412412412ULL;
         MODEL_DRAW(spr)->tex0.words[1] = MODEL_TEX0_WORDS(prim)[1] + (opTextureBase(&reqBuf->textureOffsets.base.palette) << 5);
-        count = (s32)D_003F3900;
+        count = (s32)g_OpTexSizeTable;
         OP_MD_ENV_UV_SCROLL_KICK_FROM_REQ(spr2, (u32 *)count, reqBuf);
         count = prim->pc;
         {
@@ -3487,7 +3487,7 @@ next_prim:
     case OMD_GT3L:
     case OMD_G4L:
     case OMD_GT4L:
-        DebugPrintf(D_00575EF0);
+        DebugPrintf(g_OpMdDrawZbufLightErrMsg);
         func_002EA328(1);
         break;
 

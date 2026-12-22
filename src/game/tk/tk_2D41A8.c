@@ -109,16 +109,16 @@ s32 Math_SinTable(s32 a)
 {
     a &= 0x7FFF;
     if (a < 0x2000) {
-        return D_00561F28[a];
+        return g_MathSinQuarterTable[a];
     }
     if (a < 0x4000) {
-        return D_00561F28[0x3FFF - a];
+        return g_MathSinQuarterTable[0x3FFF - a];
     }
     a -= 0x4000;
     if (a < 0x2000) {
-        return -D_00561F28[a];
+        return -g_MathSinQuarterTable[a];
     }
-    return -D_00561F28[0x3FFF - a];
+    return -g_MathSinQuarterTable[0x3FFF - a];
 }
 
 s32 Math_SinTable2(s32 a) {

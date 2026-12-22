@@ -1,7 +1,7 @@
 #ifndef FFX_TYPES_SAVE_H
 #define FFX_TYPES_SAVE_H
 
-/* Party slot record, stride 0x94, array inside SaveData (+0x55CC == D_0031EA9C); also returned by MsGetSavePlayerPtr(id).
+/* Party slot record, stride 0x94, array inside SaveData (+0x55CC == g_SavePartySlots); also returned by MsGetSavePlayerPtr(id).
    baseHp..maxMp and stats were confirmed against PAL memory card saves (Tidus/Yuna/Auron base HP 520/475/1030,
    MP 12/84/33) and their battle use (MsSetRamChr, MsSetRamChrParam).
    DEBT(NAME): the remaining member names are offsets until the meaning is known. */
@@ -39,7 +39,7 @@ typedef struct PartySlot {
     u8 pad8C[0x94 - 0x8C];
 } PartySlot;
 
-/* The ATEL event state is the start of the save body at D_003194D0.
+/* The ATEL event state is the start of the save body at g_SaveData.
  * A memory card file prefixes this body with a separate 64-byte summary. */
 typedef char SaveCharacterName[0x14];
 
@@ -264,8 +264,8 @@ typedef struct SaveData {
     u16 itemIds[256];
     u8 itemCounts[256];
     SaveBattleHistory history;
-    SaveEquipment equipment[200]; /* 0x449C, also addressed as D_0031D96C */
-    PartySlot slot[18]; /* D_0031EA9C..g_SaveCommandUse */
+    SaveEquipment equipment[200]; /* 0x449C, also addressed as g_SaveEquipment */
+    PartySlot slot[18]; /* g_SavePartySlots..g_SaveCommandUse */
     SaveCommandUse commandUse[18]; /* g_SaveCommandUse..g_SaveChrNames */
     SaveCharacterName names[18];
     u32 checksum;

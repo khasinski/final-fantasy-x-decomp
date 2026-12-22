@@ -17,7 +17,7 @@ int AtelEventGetNowCtrlTopId(void);
 float AtelGetRotYawFromID(int id);
 int AtelScaleSepFadeFrames(int v);
 
-extern struct { int id; int flags; } D_0058E8F0[];
+extern struct { int id; int flags; } g_AtelSepLoads[];
 
 void Atel_QueueSepLoads(ScrBlobQ *p)
 {
@@ -25,9 +25,9 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
     int i;
 
     AtelClearSepQueue();
-    for (i = 0; i < D_0030B8C4; i++) {
-        int flags = D_0058E8F0[i].flags;
-        int id = D_0058E8F0[i].id;
+    for (i = 0; i < g_AtelSepLoadCount; i++) {
+        int flags = g_AtelSepLoads[i].flags;
+        int id = g_AtelSepLoads[i].id;
 
         if (flags & 0x8000) {
             int found = 0;
@@ -42,8 +42,8 @@ void Atel_QueueSepLoads(ScrBlobQ *p)
             if (!found) {
                 int arg = (flags & 0x2000) ? 0x78 : 0xF0;
 
-                AtelPushSepQueue(D_0058E8F0[i].id, (flags & 0x4000) ? 0x168 : arg);
-                D_0058E8F0[i].flags &= ~0x8000;
+                AtelPushSepQueue(g_AtelSepLoads[i].id, (flags & 0x4000) ? 0x168 : arg);
+                g_AtelSepLoads[i].flags &= ~0x8000;
             }
         }
     }
@@ -106,19 +106,19 @@ int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c)
 
 void AtelClearSepLoadCount(void)
 {
-    D_0030B8C4 = 0;
+    g_AtelSepLoadCount = 0;
 }
 
 int Atel_AddSepLoad(int id, int flags)
 {
     int res = 1;
 
-    if (D_0030B8C4 < 8) {
+    if (g_AtelSepLoadCount < 8) {
         int i;
         int f;
 
-        for (i = 0; i < D_0030B8C4; i++) {
-            if (D_0058E8F0[i].id == id) {
+        for (i = 0; i < g_AtelSepLoadCount; i++) {
+            if (g_AtelSepLoads[i].id == id) {
                 return -1;
             }
         }
@@ -127,12 +127,12 @@ int Atel_AddSepLoad(int id, int flags)
             f = flags | 0x10000;
         }
         if (f & (AtelGetSepGroupMask() << 16)) {
-            int idx = D_0030B8C4;
+            int idx = g_AtelSepLoadCount;
 
-            D_0058E8F0[idx].id = id;
-            D_0058E8F0[idx].flags = flags | 0x8000;
+            g_AtelSepLoads[idx].id = id;
+            g_AtelSepLoads[idx].flags = flags | 0x8000;
             res = 0;
-            D_0030B8C4 = idx + 1;
+            g_AtelSepLoadCount = idx + 1;
         } else {
             res = 1;
         }
@@ -419,7 +419,7 @@ void AtelEventRegistFootInfo(ScrBlobQ *p) {
 
 void Atel_ShowWaterFps(int on)
 {
-    int *p = D_0058E5A8;
+    int *p = g_AtelMCFPInWater;
     int i;
 
     for (i = 3; i >= 0; i--, p++) {
@@ -850,22 +850,22 @@ void func_0014A9D8(int id)
 
 void AtelAllClearEffectFlag(void)
 {
-    D_0058E420 = 0;
+    g_AtelEffectFlags = 0;
 }
 
 void AtelSetEffectFlag(int bit)
 {
-    D_0058E420 |= 1 << bit;
+    g_AtelEffectFlags |= 1 << bit;
 }
 
 void AtelClearEffectFlag(int bit)
 {
-    D_0058E420 &= ~(1 << bit);
+    g_AtelEffectFlags &= ~(1 << bit);
 }
 
 int AtelGetEffectFlag(int bit)
 {
-    return (D_0058E420 >> bit) & 1;
+    return (g_AtelEffectFlags >> bit) & 1;
 }
 
 void AtelEventLoadMusic(ScrBlobQ *script)
@@ -973,12 +973,12 @@ int Atel_CtrlRunning(int strict) {
 
 void AtelSetOverlayStatus(u8 v)
 {
-    D_0058E430 = v;
+    g_AtelOverlayStatus = v;
 }
 
 u8 AtelGetOverlayStatus(void)
 {
-    return D_0058E430;
+    return g_AtelOverlayStatus;
 }
 
 int AtelEventEffectRead(int a)
@@ -1018,18 +1018,18 @@ void AtelClearEffectParam(void)
     int i;
 
     for (i = 3; i >= 0; i--) {
-        D_0058E598[i] = 0;
+        g_AtelEffectParams[i] = 0;
     }
 }
 
 void AtelSetEffectParam(int idx, s32 v)
 {
-    D_0058E598[idx] = v;
+    g_AtelEffectParams[idx] = v;
 }
 
 s32 AtelGetEffectParam(int idx)
 {
-    return D_0058E598[idx];
+    return g_AtelEffectParams[idx];
 }
 
 void AtelForceMusicAllStop(void)
@@ -1162,15 +1162,15 @@ void AtelBindElemOff(Actor *actor, s32 index)
 
 void AtelSetMCFPInWater(s32 a, s32 b, s32 c, s32 d)
 {
-    D_0058E5A8[0] = a;
-    D_0058E5A8[1] = b;
-    D_0058E5A8[2] = c;
-    D_0058E5A8[3] = d;
+    g_AtelMCFPInWater[0] = a;
+    g_AtelMCFPInWater[1] = b;
+    g_AtelMCFPInWater[2] = c;
+    g_AtelMCFPInWater[3] = d;
 }
 
 void AtelRegistAlbhedDic(s32 a, s32 b)
 {
-    D_0058D43C = a;
+    g_AtelAlbhedDicFound = a;
     g_AtelAlbhedDicBits = b;
 }
 
@@ -1178,7 +1178,7 @@ void AtelFlushAlbhedDic(void)
 {
     int mask, pending, i;
 
-    if (D_0058D43C != 0)
+    if (g_AtelAlbhedDicFound != 0)
     {
         mask = g_TOAlbhedFlg;
         pending = g_AtelAlbhedDicBits;
@@ -1188,13 +1188,13 @@ void AtelFlushAlbhedDic(void)
                 TkMsImportantSet(i + 0xA004);
         }
     }
-    D_0058D43C = 0;
+    g_AtelAlbhedDicFound = 0;
     g_AtelAlbhedDicBits = 0;
 }
 
 s32 AtelGetAlbhedDicBits(void)
 {
-    if (D_0058D43C == 0) {
+    if (g_AtelAlbhedDicFound == 0) {
         return 0;
     }
     return g_AtelAlbhedDicBits;

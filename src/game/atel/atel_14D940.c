@@ -17,22 +17,22 @@ s32 AtelGetMusicNumber(void)
 
 void AtelSetVagStreamVolume(int v)
 {
-    D_0058F944 = v;
+    g_AtelVagStreamVolume = v;
 }
 
 void AtelSetVoicePan(int v)
 {
-    D_0058F945 = v;
+    g_AtelVoicePan = v;
 }
 
 u8 AtelGetVagStreamVolume(void)
 {
-    return D_0058F944;
+    return g_AtelVagStreamVolume;
 }
 
 u8 AtelGetVoicePan(void)
 {
-    return D_0058F945;
+    return g_AtelVoicePan;
 }
 
 void AtelSetEventMode(int v)
@@ -345,13 +345,13 @@ void func_0014E1A8(void) {
 
 void AtelClearPauseFlag(void)
 {
-    D_0058F948 = 0;
+    g_AtelPauseFlag = 0;
     g_AtelPauseDelay = 0;
 }
 
 void AtelSetPauseFlag(void)
 {
-    D_0058F948 = 1;
+    g_AtelPauseFlag = 1;
 }
 
 extern int MovieIsActive(void);
@@ -440,15 +440,15 @@ void Atel_CheckPause(void)
         ok = 0;
         g_AtelPauseDelay = 12;
     }
-    if (ok != 0 && D_0058F948 == 0 && func_00124488() == 0 && get_hdd_err() != 0) {
+    if (ok != 0 && g_AtelPauseFlag == 0 && func_00124488() == 0 && get_hdd_err() != 0) {
         hdd = 1;
-        D_0058F948 = 1;
+        g_AtelPauseFlag = 1;
         func_00124478(1);
     }
     if (TkGetTGS() != 0) {
         ok = 0;
     }
-    if (ok != 0 && D_0058F948 != 0) {
+    if (ok != 0 && g_AtelPauseFlag != 0) {
         ((int (*)(s32))Sg_MenuSetReserve)(hdd | 0x41000000U);
         gs->f210.w |= 4;
         AtelClearPauseFlag();

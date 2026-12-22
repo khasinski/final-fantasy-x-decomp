@@ -10,14 +10,14 @@
 
 void func_0026A9A8(int a0)
 {
-    D_006A3BC4 = a0;
+    g_pppUpdatePaused = a0;
 }
 
 void pppDumpHeap(R6BlkHead *h) {
     R6Blk *b = h->first;
 
     do {
-        func_002EF240(D_005741D0, b->w8, b, b->next, b->w4, (int)b->next - (int)b);
+        func_002EF240(g_pppDumpHeapBlockFmt, b->w8, b, b->next, b->w4, (int)b->next - (int)b);
         b = b->next;
     } while (b != 0);
 }
@@ -143,7 +143,7 @@ void func_0026ABD0(void) {
 
 void func_0026ABD8(ScriptWork *base, EvW4 *ev, T6_PrEnt *ctx)
 {
-    ScriptSlotCallback *tbl = D_006A3BC8;
+    ScriptSlotCallback *tbl = g_pppSlotCallbackTable;
     ScriptSlotCallback fn;
 
     *SLOT_WORK(int, base, ctx, 0) = ev->w4;

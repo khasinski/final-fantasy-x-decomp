@@ -8,7 +8,7 @@
 #define INSERT_WORDS(d, ix0, ix1) \
     do { ieee_double_shape_type iw_u; iw_u.parts.msw = (ix0); iw_u.parts.lsw = (ix1); (d) = iw_u.value; } while (0)
 
-extern const double D_00577038[];
+extern const double g_LibmFmodZero[];
 double func_002EBC70(double arg_a, double arg_b);
 double func_002E4770(double x);
 double func_002E76D0(double x);

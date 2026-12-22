@@ -33,7 +33,7 @@ void Sg_IdSetPtr(GuideSrc *map) {
         g_SgIdVertices = 0;
         g_SgIdScale = 1.0f;
     }
-    for (chr = D_00300664; chr != D_00300664 + D_00300668; chr++) {
+    for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
         if (chr->active != 0) {
             chr->u828.s.h82E = -1;
         }
@@ -197,7 +197,7 @@ void func_00121418(float v)
     g_SgIdMaxStepHeight = v;
 }
 
-extern s32 D_00580B88;
+extern s32 g_SgIdWalkDepth;
 extern GuideVtx *g_SgIdEdgeV0;
 extern GuideVtx *g_SgIdEdgeV1;
 extern float g_SgIdStepHeight;
@@ -276,7 +276,7 @@ check_next:
         g_SgIdEdgeV1 = e1;
         return 1;
     }
-    if (D_00580B88 >= 11) {
+    if (g_SgIdWalkDepth >= 11) {
         g_SgIdEdgeV0 = e0;
         g_SgIdEdgeV1 = e1;
         return 1;
@@ -292,7 +292,7 @@ check_next:
         g_SgIdEdgeV1 = e1;
         return 1;
     }
-    D_00580B88++;
+    g_SgIdWalkDepth++;
     return Sg_IdWalk(chr, pos, next_idx);
 }
 
@@ -453,13 +453,13 @@ s32 Ch_IdGetEffect(Chr *chr)
 
 void Sg_IdSetEffectTableIndex(s8 v)
 {
-    D_00580BA0 = v;
+    g_SgIdEffectTableIndex = v;
 }
 
 void Sg_IdSetEffectTable(s32 i, int vArg)
 {
     u8 v = vArg;
-    D_00580B98[i + D_00580BA0 * 4] = v;
+    g_SgIdEffectTables[i + g_SgIdEffectTableIndex * 4] = v;
 }
 
 int Ch_IdGetEffectTable(Chr *chr)
@@ -467,7 +467,7 @@ int Ch_IdGetEffectTable(Chr *chr)
     if (chr->b192 == 2) {
         return (((int)(chr->flags.raw >> 29) & 1) == 0) ? 9 : 8;
     }
-    return D_00580B98[Ch_IdGetEffect(chr) + D_00580BA0 * 4];
+    return g_SgIdEffectTables[Ch_IdGetEffect(chr) + g_SgIdEffectTableIndex * 4];
 }
 
 void Sg_IdEventInitAll(void)
@@ -478,8 +478,8 @@ void Sg_IdEventInitAll(void)
         g_ChrIdMapTable[i] = 0;
     }
     for (i = 0; i < 4; i++) {
-        D_00580B98[i] = 0;
-        D_00580B98[i + 4] = 0;
+        g_SgIdEffectTables[i] = 0;
+        g_SgIdEffectTables[i + 4] = 0;
     }
     Sg_IdSetEffectTableIndex(0);
 }
@@ -543,7 +543,7 @@ void Sg_IdChrMove(Chr *chr)
             if (i >= 4) {
                 return;
             }
-            D_00580B88 = 0;
+            g_SgIdWalkDepth = 0;
             if (Sg_IdWalk(chr, pos, chr->u828.s.h82E) == 0) {
                 goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -694,7 +694,7 @@ void Sg_ChrMovePushApart(void)
     s32 i;
     s32 j;
 
-    for (c = D_00300664; c != D_00300664 + D_00300668; c++) {
+    for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
         if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
             c->flags.raw &= ~0x4000ULL;
         }
@@ -702,7 +702,7 @@ void Sg_ChrMovePushApart(void)
     iter = 0;
     do {
         g_SgPushChrCount = 0;
-        for (c = D_00300664; c != D_00300664 + D_00300668; c++) {
+        for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
             if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
                 if (c->flags.collision.b8 == 0) {
                     g_SgPushChrs[g_SgPushChrCount++] = c;
@@ -762,7 +762,7 @@ void Sg_ChrMovePushApart(void)
         }
         iter++;
     } while (moved != 0 && iter < 2);
-    for (c = D_00300664; c != D_00300664 + D_00300668; c++) {
+    for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
         if (c->active != 0 && (c->b18C == 0 || c->b18D != 0)) {
             if ((c->flags.raw & 0xC000) == 0x4000) {
                 AtelEventSystemRequestByChar(c, 2);

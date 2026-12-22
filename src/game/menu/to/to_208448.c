@@ -559,5 +559,5 @@ int _TODrawWindowHelp(MenuSlot *w)
 
 void *func_00209450(void)
 {
-    return &D_00570358;
+    return &g_TOWinBuildDateString;
 }

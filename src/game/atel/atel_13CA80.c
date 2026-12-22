@@ -516,7 +516,7 @@ AtelSignal *AtelSearchReplySignal(Actor *a, ActorBind *op) {
 }
 
 float AtelGetFrameAdvance(Actor *a) {
-    return a->frameScale * D_0058E590;
+    return a->frameScale * g_AtelGameSpeed;
 }
 
 void AtelSetActorSpeed(int id, float f) {
@@ -524,7 +524,7 @@ void AtelSetActorSpeed(int id, float f) {
 }
 
 void AtelSetGameSpeed(float f) {
-    D_0058E590 = f;
+    g_AtelGameSpeed = f;
 }
 
 int AtelGetDistanceToPoint(Actor *a, float w, float x, float y, float z) {

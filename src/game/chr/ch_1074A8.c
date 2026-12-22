@@ -262,7 +262,7 @@ int Ch_AllSetCalcNorm(int v) /* DEBT(TYPE): declared int in q2.h, returns nothin
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
             Ch_SetCalcNorm(p, v);
         }
@@ -273,7 +273,7 @@ void Ch_AllReserveCalcNorm(void)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
             Ch_ReserveCalcNorm(p);
         }
@@ -300,13 +300,13 @@ void Ch_DrawReserveCalcNorm(void)
     }
     n /= 40;
     if (g_ChrCalcNormCursor == 0) {
-        g_ChrCalcNormCursor = (s32)D_00300664;
+        g_ChrCalcNormCursor = (s32)g_ChrPool;
     }
     p = (Chr *)g_ChrCalcNormCursor;
     while (n != 0) {
         p++;
-        if (p >= D_00300664 + D_00300668) {
-            p = D_00300664;
+        if (p >= g_ChrPool + g_ChrPoolCount) {
+            p = g_ChrPool;
         }
         if (p == (Chr *)g_ChrCalcNormCursor) {
             break;
@@ -428,7 +428,7 @@ void Ch_SetRotX(Chr *chr, float a, float b)
     }
 }
 
-extern char D_005695C0[];
+extern char g_ChrRadianErrorFmt[];
 void sceVu0UnitMatrix(void *);
 void sceVu0CopyMatrix(void *, void *);
 void sceVu0RotMatrixX(void *, void *, float);
@@ -510,7 +510,7 @@ void Ch_CalcElement(Chr *chr)
         }
         ry2 = ry;
         if (!(ry < *(float *)(gp - 0x7EC0) && ry > *(float *)(gp - 0x7EBC))) {
-            func_002F0008(g_SgStringWorkBuf, D_005695C0, func_002ED038(ry));
+            func_002F0008(g_SgStringWorkBuf, g_ChrRadianErrorFmt, func_002ED038(ry));
         }
         pi = *(volatile float *)(gp - 0x7EB8); /* DEBT(FAKE): gp-relative constant read; volatile keeps the load in place */
         if (ry2 > pi) {
@@ -907,7 +907,7 @@ void Ch_AllClearFlags24(void)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
             p->flags.raw &= ~(1L << 24);
             p->flags.raw &= ~(1L << 25);
@@ -933,7 +933,7 @@ void Ch_MoveChrBlk(ParamTbl *a, ParamTbl *b)
     if (blk != 0) {
         Ch_CbArcMapping(blk, a);
         diff = (u32)a - (u32)b;
-        for (chr = D_00300664; chr != D_00300664 + D_00300668; chr++) {
+        for (chr = g_ChrPool; chr != g_ChrPool + g_ChrPoolCount; chr++) {
             if (chr->active && chr->param == blk) {
                 Ch_CbMapping(chr, blk);
                 ((s32 (*)(Chr *))Ch_TextureReMapping)(chr);
@@ -952,7 +952,7 @@ void Ch_ClothResetRelation(Chr *chr)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && !FLAGS_BIT(p, 23) && p != chr && p->p1A8 == chr) {
             Ch_ClothReset(p);
         }
@@ -963,7 +963,7 @@ void Ch_ClothResetAll(void)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
             Ch_ClothReset(p);
         }
@@ -1022,7 +1022,7 @@ void Ch_CalcMain(void)
     if (Sg_GetPause() != 0) {
         return;
     }
-    for (p = D_00300664; p != (D_00300664 + D_00300668); p++) {
+    for (p = g_ChrPool; p != (g_ChrPool + g_ChrPoolCount); p++) {
         if (!p->active) {
             continue;
         }
@@ -1066,7 +1066,7 @@ void Ch_CalcMain(void)
     if (g_SgWaterLimitY < g_SgWaterSurfaceY) {
         g_SgWaterLimitY = g_SgWaterSurfaceY;
     }
-    for (p = D_00300664; p != (D_00300664 + D_00300668); p++) {
+    for (p = g_ChrPool; p != (g_ChrPool + g_ChrPoolCount); p++) {
         if (!p->active) {
             continue;
         }
@@ -1131,7 +1131,7 @@ void Ch_CalcMain(void)
         }
     }
     t0 = *(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
-    for (p = D_00300664; p != (D_00300664 + D_00300668); p++) {
+    for (p = g_ChrPool; p != (g_ChrPool + g_ChrPoolCount); p++) {
         if (!p->active) {
             continue;
         }

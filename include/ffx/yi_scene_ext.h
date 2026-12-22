@@ -21,11 +21,11 @@ typedef struct R2Obj6C { u8 pad0[0x6C]; float f6C; } R2Obj6C;
 
 extern u32 g_YiClutNext;
 extern u32 g_YiClutEnd;
-extern char D_0056C928[];
-extern char D_0056C940[];
+extern char g_YiImageGsMallocImageAssertName[];
+extern char g_YiImageClutOverflowMsg[];
 void yiAssert(int a, char *file, char *fmt, ...);
-extern float D_0056D3AC;
-extern float D_0056D3B0;
+extern float g_RcBBoxMinInit;
+extern float g_RcBBoxMaxInit;
 extern float g_GuideSavedLimit;
 extern int g_GuideTarget;
 
@@ -55,8 +55,8 @@ MsAtelTarget *MsAtelGetHandler(int a, int b, int c, int *out);
 
 /* ---- batch 8 ---- */
 extern u8 g_rcbgPrimSizeTable[];
-extern const u64 D_0056D948[];
-extern char D_0056D3A0[];
+extern const u64 g_RcbgModelTestRegInit[];
+extern char g_RcBBoxSrcFileName[];
 void rcbgSetReg(u64 *pkt);
 typedef union R2Qw { struct { u64 lo, hi; } d; u_long128 q; u32 w[4]; struct { u16 qwc; u16 id; u32 addr; u64 pad; } tag; } R2Qw; /* one quadword of a DMA packet */
 typedef struct R2Pkt { R2Qw *base; R2Qw *cur; } R2Pkt; /* DMA packet being built: base is the tag quadword */
@@ -64,13 +64,13 @@ typedef struct R2Vt { u32 id; void *fn4; void *fn8; int wC; } R2Vt;
 
 
 /* ---- batch 9 ---- */
-/* D_00314870 starts at the first track in g_MsCameras. Keep its own
+/* g_MsCameraTracks starts at the first track in g_MsCameras. Keep its own
  * relocation while stepping between full camera states. */
 typedef struct MsCameraTrackPair {
     MsCameraTrack rec[2];
     u8 tail[sizeof(MsCameraState) - 2 * sizeof(MsCameraTrack)];
 } MsCameraTrackPair;
-extern MsCameraTrackPair D_00314870[];
+extern MsCameraTrackPair g_MsCameraTracks[];
 struct R2Obj1A44;
 typedef struct RcfxForce {
     u32 id;
@@ -97,7 +97,7 @@ extern u8 g_MsBtlDummyChr[];
 
 
 /* ---- batch 10 ---- */
-char *Yi_LookupPackedFileName(u32 group, int idx);
+char *TkResolveMapFileName(u32 group, int idx);
 int Yi_OpenHostFile(char *name);
 int Yi_FileSeek(int a, int b, int c);
 void Yi_FileClose(int a);
@@ -109,7 +109,7 @@ typedef struct R2OwnerBC { u8 pad0[0xBC]; void *fBC; } R2OwnerBC;
 extern s32 g_BrndMulTable[];
 extern s32 g_MsRandState[];
 extern u16 g_BrndXorTable[];
-extern s32 D_00319464;
+extern s32 g_MsDebugFillColor;
 float MsCalcChrDir(int id, BtlChr *c);
 int MsBattleReadDataNB(int i);
 void Sg_MemRelinkHeap0(void);

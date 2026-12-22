@@ -30,7 +30,7 @@ void pppSRandDownCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     float *v;
     u8 *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandDownCV_Draw(k->range);
@@ -73,7 +73,7 @@ void pppSRandHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
     float *v;
     u16 *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandHCV_Draw(k->range);
@@ -114,7 +114,7 @@ void pppSRandUpHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
     float *v;
     u16 *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandUpHCV_Draw(k->range);
@@ -156,7 +156,7 @@ void pppSRandDownHCV(ScriptWork *base, ParticleKeyHalf *k, T6_PrEnt *ctx)
     float *v;
     u16 *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandDownHCV_Draw(k->range);
@@ -202,7 +202,7 @@ void pppEiWindFun(ScriptWork *base, ConeForceKey *k, T6_PrEnt *ctx)
 {
     ConeForceWork *w = SLOT_WORK(ConeForceWork, base, ctx, 0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->rate += w->acceleration;
         w->force.strength += w->rate;
     }
@@ -221,7 +221,7 @@ void pppEiWindFun(ScriptWork *base, ConeForceKey *k, T6_PrEnt *ctx)
         __asm__ volatile("qmfc2.ni %0, $vf2" : "=r"(bits));
         __asm__ volatile("mtc1 %1, %0" : "=f"(r) : "r"(bits) : "memory");
         w->force.minDot = w->force.radius / r;
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             w->force.strength += k->strength;
             w->rate += k->rate;
             w->acceleration += k->acceleration;

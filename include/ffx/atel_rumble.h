@@ -11,34 +11,34 @@
 /* ---- chunks c_146180 .. c_156900 ---- */
 
 /* Requested and active battle end status. */
-extern AtelBattleEndStatus D_0058E3F8;
+extern AtelBattleEndStatus g_AtelBattleEndStatus;
 extern AtelBattleEndStatus g_AtelBattleEndKeepStatus;
-extern s32 D_0058E400;
+extern s32 g_AtelBattleEndStatusArg1;
 extern s32 g_AtelBattleEndStatusArg2;
 extern s32 g_AtelMotionRequestKeyA;
 extern s32 g_AtelMotionRequestKeyB;
 extern s32 g_AtelMotionRequestResult;
 extern s32 D_0058E41C;
-extern s32 D_0058E420; /* bit set indexed by 0..31 */
-extern u8 D_0058E430;
+extern s32 g_AtelEffectFlags; /* bit set indexed by 0..31 */
+extern u8 g_AtelOverlayStatus;
 extern u8 g_AtelNotAuronPatchFlag;
-extern s32 D_0058E598[];
-extern s32 D_0058E5A8[4];
+extern s32 g_AtelEffectParams[];
+extern s32 g_AtelMCFPInWater[4];
 extern s32 D_0030B8B8;
-extern s32 D_0030B8C4;
-extern s8 D_0030D406;
-extern s32 D_0058D43C;
+extern s32 g_AtelSepLoadCount;
+extern s8 g_MovieFrameOutFlag;
+extern s32 g_AtelAlbhedDicFound;
 extern s32 g_AtelAlbhedDicBits;
 extern s32 D_0058F7F4;
-extern u8 D_0058F91A;
+extern u8 g_TkVibrateOff;
 extern s8 D_0058F933;
-extern s32 D_0058F934;
-extern float D_0058F938;
+extern s32 g_AtelExpandFTCAdrs;
+extern float g_AtelHalfTurnAngle;
 extern u8 g_AtelEventMode;
 extern s32 g_AtelMusicNumber;
-extern u8 D_0058F944;
-extern u8 D_0058F945;
-extern s32 D_0058F948;
+extern u8 g_AtelVagStreamVolume;
+extern u8 g_AtelVoicePan;
+extern s32 g_AtelPauseFlag;
 extern s32 g_AtelPauseDelay;
 extern s32 g_AtelMenuOpenPollCount;
 extern s32 g_BtlSplineCounts[2];
@@ -134,7 +134,7 @@ typedef struct AtelRumbleSlot {
     u8 pad23;
 } AtelRumbleSlot;
 extern AtelShapeSlot atelShapeSlots[128];
-extern AtelRumbleSlot D_0058F7F8[8];
+extern AtelRumbleSlot g_AtelRumbleSlots[8];
 extern AtelOperation *g_AtelNativeTables[];
 extern s32 g_AtelBattleEndMovieId;
 extern s32 g_AtelBattleEndMovieArg;

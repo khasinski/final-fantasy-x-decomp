@@ -49,14 +49,14 @@ void TkSetVibrateMaskBit(int bit, int on)
 {
     if (bit < 0) {
         if (on) {
-            D_0058F91C = 0xFF;
+            g_TkVibrateMask = 0xFF;
         } else {
-            D_0058F91C = 0;
+            g_TkVibrateMask = 0;
         }
     } else if (on) {
-        D_0058F91C |= 1 << bit;
+        g_TkVibrateMask |= 1 << bit;
     } else {
-        D_0058F91C &= ~(1 << bit);
+        g_TkVibrateMask &= ~(1 << bit);
     }
 }
 
@@ -296,7 +296,7 @@ void TkStopVibrateAll(void)
 
 void TkSetVibrateOff(u8 v)
 {
-    D_0058F91A = v;
+    g_TkVibrateOff = v;
 }
 
 void Vibrate_UpdateVolume(void)
@@ -305,12 +305,12 @@ void Vibrate_UpdateVolume(void)
     u32 m1 = 0;
     int i;
 
-    if (D_0058F91A == 0) {
+    if (g_TkVibrateOff == 0) {
         for (i = 0; i < 8; i++) {
             u32 v0 = 0;
             u32 v1;
 
-            if ((D_0058F91C >> i) & 1) {
+            if ((g_TkVibrateMask >> i) & 1) {
                 AtelRumbleSlot *e = TkGetVibratePad(i);
 
                 Vibrate_CheckDone(e);
@@ -333,7 +333,7 @@ void Vibrate_UpdateVolume(void)
 
 void TkGetVibrateVolume(int *a, int *b)
 {
-    if (D_0058F91A) {
+    if (g_TkVibrateOff) {
         *a = 0;
         *b = 0;
     } else {

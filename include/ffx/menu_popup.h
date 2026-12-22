@@ -18,7 +18,7 @@ typedef struct U3Box {
     s16 h;
     u8 pad08[0x10];
 } U3Box;
-extern U3Box D_00693900;
+extern U3Box g_TkMn2LimitPageSummonGaugePlate;
 void BtlEnd_BuildList(void);
 
 /* DEBT(TYPE): funcs.h declares func_002DA610 void; TODrawKick was compiled against an int-returning prototype */
@@ -43,7 +43,7 @@ extern s16 g_TOBtlActiveChrIdx;
 extern s32 g_TOBtlGilInputAmount;
 void TOBtlMemoryCursorPos(void);
 void TOBtlCloseHelpWin(void);
-extern char D_0056FD30[];
+extern char g_MsRandCheckDebugFmt[];
 
 void func_001FE7F8(int kind, int x, int y);
 
@@ -109,14 +109,14 @@ typedef struct BattleMessagePopup {
     u8 *text;
 } BattleMessagePopup;
 extern BattleMessagePopup g_TOBtlInfoWinMesPopups[4];
-extern s16 D_006925B0;
+extern s16 g_TOBtlInfoWinMesCount;
 extern s16 g_TOBtlInfoWinMesOriginX;
 extern s16 g_TOBtlInfoWinMesOriginY;
 /* Assembly entry ignores arguments; existing callers use both call forms. */
 void TOBtlInitInfoWinMes();
 
-extern R4Ptrs D_0068EEE8[8];
-extern R4Ptrs D_0068EFC8[8];
+extern R4Ptrs g_TOMessageWindowBufA[8];
+extern R4Ptrs g_TOMessageWindowBufB[8];
 extern MenuSlot g_TOWindowBufA[8];
 extern MenuSlot g_TOWindowBufB[8];
 void TOGetPadStatus(void);
@@ -143,7 +143,7 @@ typedef struct U3NumBox {
     s32 w18;
 } U3NumBox;
 extern U3NumBox g_TOBtlGilInputBox;
-extern char D_00570C90[];
+extern char g_TOBtlGilInputFmt[];
 
 void MenuStatus_DrawPage(int a, int b, int c, int d, s32 *e, s32 *f, s32 *g, s32 *h, int i);
 void TkMn2MainStatusPlayerStatus(int a, int b, int c, int d);
@@ -156,22 +156,22 @@ extern s16 g_TOMesBoxH;
 extern s32 g_TOMesBoxColor0;
 extern s32 g_TOMesBoxColor1;
 void func_002259B8(void);
-extern char D_00571378[];
+extern char g_TkMn2PacketOverMsg[];
 
 /* DEBT(TYPE): TkMn2DrawInitPacket returns int, but MenuStatus_DrawMainWindow was compiled against a void prototype */
 #define TkMn2DrawInitPacket_void() (((void (*)(void))TkMn2DrawInitPacket)())
 
 int TkMenuGetFrameCount(void);
 CmdRec *func_001FE578(CmdRec *p, int a, int b, int c);
-extern char D_00571CE0[];
-extern char D_00571CF0[];
-extern char D_00571D00[];
-extern char D_00571D10[];
-extern char D_00571D20[];
-extern char D_00571D30[];
-extern char D_00571D40[];
-extern char D_00571D50[];
-extern char D_00571D60[];
+extern char g_TkMenuLimitSeqPos4nameplt[];
+extern char g_TkMenuLimitSeqRect2lgplt[];
+extern char g_TkMenuLimitSeqRectLwplt[];
+extern char g_TkMenuLimitSeqColLwplt0[];
+extern char g_TkMenuLimitSeqColLwplt1[];
+extern char g_TkMenuLimitSeqPos2llplt[];
+extern char g_TkMenuLimitSeqPos2lrplt[];
+extern char g_TkMenuLimitSeqRectLscroll[];
+extern char g_TkMenuLimitSeqRectLmojiplt[];
 extern FlagRec g_TkMenuLimitWindowPlate;
 extern s16 g_TkMenuSelListScrollBarRect[];
 extern s16 g_TkMenuLimitFrameRect[];
@@ -187,7 +187,7 @@ typedef int (*U3D5590Fn)(int a, int b, int c, int d, int e, int f, int g, int *o
 void TOInitMessage(int i);
 
 void BtlEnd_AddAP(int id, int pos, int c);
-extern char D_005713D0[];
+extern char g_TkMn2GillSeqPosGilshape2[];
 void func_00226E10(int p, int x, int id);
 void TkMn2DrawValueSR(int p, int x, int y, int id);
 extern s16 g_TkMn2GillPlateValueOfs[2];
@@ -202,7 +202,7 @@ extern s16 g_TkMn2FaceSlideOfs[2];
 void MenuSummon_DrawFaceSlide(int x, int y, int a, int b, int c);
 void MenuSummon_DrawList(int v, int a, int b);
 
-extern char D_00570340[];
+extern char g_TOMacroCmdValueFmt[];
 extern char g_TONumberFmtBuf[];
 /* Number item formatted by TOFuncMacroCmdValue. DEBT(NAME) */
 typedef struct U3NumFmt {

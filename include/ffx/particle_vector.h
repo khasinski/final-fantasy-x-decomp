@@ -4,14 +4,14 @@
 #include "common.h"
 #include "ffx/types.h"
 
-extern char D_005737F0[];   /* "%s" */
-extern char D_005737F8[];   /* build date string */
+extern char g_SqsBuildDateFmt[];   /* "%s" */
+extern char g_SqsBuildDateStr[];   /* build date string */
 
-extern char D_00574D48[];
-extern char D_00574D68[];
-extern char D_00574CA8[];
-extern char D_005753B0[];
-extern u8 D_00704012;
+extern char g_OpFpEffectInitMsg[];
+extern char g_OpFpEffectFreeMsg[];
+extern char g_OpEtBattleEffectInitMsg[];
+extern char g_OpEtPrayEffSendReadThroughMsg[];
+extern u8 g_OpBattleEffect;
 extern OpusPool *D_0054D5E8[];
 ScriptSub *opus_no_get(OpusPool *pool, ScriptSub *sub, s16 id);
 
@@ -79,8 +79,8 @@ typedef struct R6Wkw0w1C {
 
 
 
-extern char D_005735F8[];   /* "rect_iscroll" */
-extern char D_00573670[];   /* "rect_abscroll" */
+extern char g_MenuItemSeqRectIScroll[];   /* "rect_iscroll" */
+extern char g_MenuAbilitySeqRectAbScroll[];   /* "rect_abscroll" */
 extern s16 g_TkMenuItemListRect[4];
 extern s16 g_TkMenuAbilityListRect[4];
 
@@ -104,7 +104,7 @@ typedef struct R6Dump {     /* record printed by func_00256EB8. DEBT(NAME): gues
     u8 b15;
     u8 b16;
 } R6Dump;
-extern char D_00573900[];
+extern char g_AbmapDumpPanelFmt[];
 
 typedef struct R6Ptr0 { void *p0; } R6Ptr0;
 
@@ -114,14 +114,14 @@ void AbmapDrawGridTexture(int a, int b);
 typedef struct Oef2SoundRef { int id; int flags; } Oef2SoundRef;
 extern Oef2SoundRef g_OpOef2SepRefTable[OEF2_CUE_CAPACITY];
 
-extern u8 D_006A3A70[];
+extern u8 g_pppScreenMatrix[];
 
 
 
-extern char D_00574D08[];
-extern char D_00573F98[];
-extern char D_00573FA8[];
-extern char D_005741D0[];
+extern char g_OpOvlEffectInitMsg[];
+extern char g_pppDumpPobjMsg[];
+extern char g_pppDumpPobjAddrFmt[];
+extern char g_pppDumpHeapBlockFmt[];
 void op_mdc_mem_transfer_cue_free_all(void);
 
 typedef struct R6Link { struct R6Link *next; } R6Link;

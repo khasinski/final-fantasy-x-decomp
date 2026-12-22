@@ -8,7 +8,7 @@
 #include "ffx/funcs.h"
 
 /* q4 area: globals and records first seen in chunks c_1A8850..c_1EC020 */
-extern u8 D_0056DFB0[];
+extern u8 g_MsVectorBuildDateString[];
 extern s32 g_BtlComBufCount;
 extern u8 g_BtlMoveTarget[];
 extern s32 ZanmatoSep;
@@ -81,7 +81,7 @@ typedef struct MagicEffectOverride {
 } MagicEffectOverride;
 extern MagicEffectOverride g_BtlComBufEntries[8];
 extern SphereGridBonuses g_BtlAbilityMap[];
-extern s16 D_0031D1DE;
+extern s16 g_SaveMenuOptionsHigh;
 void MsSetRamChr(int a, int b);
 int MsGetBasicDivide(int a, int b, int c);
 void MsRelife(int a, BtlChr *chr, int on);
@@ -117,6 +117,6 @@ float MsGetChrCamHeight(int id);
 float MsGetChrBtlPosHeight2(int id);
 
 /* Data used by the newly recovered script/debug helpers. */
-extern char D_0056F7E0[];
+extern char g_MsWeaponNameMemLabel[];
 
 #endif

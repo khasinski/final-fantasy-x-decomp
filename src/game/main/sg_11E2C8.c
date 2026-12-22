@@ -139,8 +139,8 @@ void Sg_DbBoxX(s32 left, s32 top, s32 right, s32 bottom)
 extern float g_SgDbSinTable[];
 extern float g_SgDbCosTable[];
 extern char g_SgTestSrcFileName[];
-extern char D_00569D60[];
-extern char D_00569D70[];
+extern char g_SgTestMapDirName[];
+extern char g_SgTestMapName[];
 extern void *g_SgTestBuf;
 void Ch_MemMoveSetTrigger(void);
 void Sg_MapSetName(char *, int);
@@ -320,8 +320,8 @@ int Sg_Test(int cmd)
         Ch_MemMoveSetTrigger();
         break;
     case 0:
-        Sg_MapSetName(D_00569D60, 0);
-        Sg_MapSetName(D_00569D70, 1);
+        Sg_MapSetName(g_SgTestMapDirName, 0);
+        Sg_MapSetName(g_SgTestMapName, 1);
         Sg_MapInit();
         break;
     case 1:

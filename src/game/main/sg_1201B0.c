@@ -65,12 +65,12 @@ void Sg_VectorToMatrix2(float (*m)[4], float *v)
 typedef struct {
     int a[3];
 } Next3;
-extern const Next3 D_00569FB8;
+extern const Next3 g_SgMatrixToQuatNextAxis;
 
 void Sg_MatrixToQuaternion(float (*m)[4], float *q)
 {
     float tmp[4];
-    Next3 nxt = D_00569FB8;
+    Next3 nxt = g_SgMatrixToQuatNextAxis;
     float tr = m[0][0] + m[1][1] + m[2][2];
     float s;
 

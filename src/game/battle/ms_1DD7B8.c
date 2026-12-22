@@ -15,7 +15,7 @@ int MsImportantRead(void) {
     g_KernelImportantSize = MsGetFileSize(0xD, 7, 0x18);
     if (g_KernelImportant == 0) {
         Sg_MemSetAlign(0x40);
-        g_KernelImportant = user_malloc(g_KernelImportantSize, 5, D_0056F7D0, -1);
+        g_KernelImportant = user_malloc(g_KernelImportantSize, 5, g_MsImportantTextMemLabel, -1);
         MsMemCheckRegist(g_KernelImportant, g_KernelImportantSize);
     }
     GetCD()->readFile(0x18, g_KernelImportant, 0, 0);
@@ -37,7 +37,7 @@ int MsImportantGet(int i) {
     if (i < 0x80) {
         int w = i / 16;
         int m = 1 << (i & 0xF);
-        if (D_003194D0.history.keyItems[w] & m) {
+        if (g_SaveData.history.keyItems[w] & m) {
             return 1;
         }
     }
@@ -48,7 +48,7 @@ void MsImportantSet(int i)
 {
     i &= 0xFFF;
     if (i < 0x80) {
-        D_003194D0.history.keyItems[i / 16] |= 1 << (i & 0xF);
+        g_SaveData.history.keyItems[i / 16] |= 1 << (i & 0xF);
     }
 }
 
@@ -56,7 +56,7 @@ void MsImportantReset(int i)
 {
     i &= 0xFFF;
     if (i < 0x80) {
-        D_003194D0.history.keyItems[i / 16] &= ~(1 << (i & 0xF));
+        g_SaveData.history.keyItems[i / 16] &= ~(1 << (i & 0xF));
     }
 }
 
@@ -81,7 +81,7 @@ void MsWeaponNameRead(void)
     if (g_WeaponNameTable == 0)
     {
         Sg_MemSetAlign(0x40);
-        value0 = user_malloc(g_WeaponNameTableSize, 5, D_0056F7E0, -1);
+        value0 = user_malloc(g_WeaponNameTableSize, 5, g_MsWeaponNameMemLabel, -1);
         g_WeaponNameTable = value0;
         MsMemCheckRegist(value0, g_WeaponNameTableSize);
     }

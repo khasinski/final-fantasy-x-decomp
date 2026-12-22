@@ -544,7 +544,7 @@ char *_findenv_r(W11Reent *reent_ptr, const char *name, int *offset)
     const char *c;
 
     func_002F5CB8(reent_ptr);
-    if (!D_00568604) {
+    if (!g_LibcEnviron) {
         return 0;
     }
     c = name;
@@ -553,10 +553,10 @@ char *_findenv_r(W11Reent *reent_ptr, const char *name, int *offset)
         c++;
         len++;
     }
-    for (p = D_00568604; *p; ++p) {
+    for (p = g_LibcEnviron; *p; ++p) {
         if (!func_002F0A58(*p, name, len)) {
             if (*(c = *p + len) == '=') {
-                *offset = p - D_00568604;
+                *offset = p - g_LibcEnviron;
                 func_002F5CC0(reent_ptr);
                 return (char *)(++c);
             }

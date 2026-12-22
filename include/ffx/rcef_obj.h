@@ -97,14 +97,14 @@ typedef struct RcefBlur {
 /* Resident rcef effect-runtime context at 0x00313CB0 (0x240 bytes, see rcefMainInit). */
 typedef struct RcefMainCtx {
     s32 state;              /* 0x000 */
-    s32 eff_id;             /* 0x004 (D_00313CB4) */
-    struct Oef2Hdr *res;              /* 0x008 (D_00313CB8): embedded resource payload + 0x10 */
+    s32 eff_id;             /* 0x004 (g_RcefMainEffId) */
+    struct Oef2Hdr *res;              /* 0x008 (g_RcefMainEffResource): embedded resource payload + 0x10 */
     u8 *drawBuffer;              /* 0x00C */
     HeapMgr *heap;          /* 0x010 */
     s32 par_count;          /* 0x014 */
     FpPdtTbl **par_tbl;         /* 0x018 */
     W3Sched sched;          /* 0x01C (g_RcefTaskSched, 0x17C bytes) */
-    s32 caster;             /* 0x198 (D_00313E48): MsGetEff2Chr(eff_id) */
+    s32 caster;             /* 0x198 (g_RcefMainCaster): MsGetEff2Chr(eff_id) */
     s32 target_count;       /* 0x19C (D_00313E4C) */
     s32 targets[8];         /* 0x1A0 */
     RcefColorTransition color; /* 0x1C0 */

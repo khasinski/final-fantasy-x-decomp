@@ -176,7 +176,7 @@ void Cache_ClearCheck(void)
     }
 }
 
-extern char g_CacheAssertModuleName[], D_00569668[];
+extern char g_CacheAssertModuleName[], g_CacheNotReadyFmt[];
 
 s32 Cache_Exist(s32 a, s32 b)
 {
@@ -187,7 +187,7 @@ s32 Cache_Exist(s32 a, s32 b)
         h = g_CacheHandleList[i];
         if (h->payload != 0 && h->w0 == b && h->b4 == a) {
             if (h->b6 != 0) {
-                yiAssert(0, g_CacheAssertModuleName, D_00569668, a, b, h->payload);
+                yiAssert(0, g_CacheAssertModuleName, g_CacheNotReadyFmt, a, b, h->payload);
             }
             return (s32)h->payload;
         }
@@ -231,7 +231,7 @@ s32 Cache_Exist2(s32 kind, s32 id)
     s32 r = Cache_CheckYet(kind, id);
 
     if (r == 2) {
-        yiAssert(0, D_00569698, D_005696B0, ch_create_name(id));
+        yiAssert(0, g_CacheExist2AssertName, g_CacheFileMissingFmt, ch_create_name(id));
     }
     return r;
 }
@@ -314,7 +314,7 @@ void Cache_Entry_NotYet(int a, int b, int c)
         }
     }
     ((s32 (*)(s32))Sg_MemDump)(0);
-    yiAssert(0, g_CacheAssertModuleName, D_005696C8, c, ch_create_name(b), b >> 16, a == 1 ? D_00569700 : (a == 2 ? D_005696F0 : D_005696F8));
+    yiAssert(0, g_CacheAssertModuleName, g_CacheNotFoundFmt, c, ch_create_name(b), b >> 16, a == 1 ? g_CacheKindNameChr : (a == 2 ? g_CacheKindNameMot : g_CacheAssertEmptyTypeName));
 }
 
 void Cache_Entry(s32 a, s32 b, void *c)

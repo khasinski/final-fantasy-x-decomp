@@ -47,8 +47,8 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
         if (blk != 0) {
             rcdtChunkDelete(blk);
         }
-        rcPrint(D_0056DDC8, g_RcdtTm2SrcName, 63);
-        rcPrint(D_0056DDE0);
+        rcPrint(g_RcdtTm2ErrorFmt, g_RcdtTm2SrcName, 63);
+        rcPrint(g_RcdtTm2NotFoundMsg);
         return 0;
     }
     rcdtTm2Fini(t);
@@ -67,8 +67,8 @@ int rcdtTm2LoadEx(Tim2Img *t, char *file, int swizzle) {
         size = w * h;
         break;
     default:
-        rcPrint(D_0056DDC8, g_RcdtTm2SrcName, 88);
-        rcPrint(D_0056DDF0);
+        rcPrint(g_RcdtTm2ErrorFmt, g_RcdtTm2SrcName, 88);
+        rcPrint(g_RcdtTm2ImageTypeErrorMsg);
         return 0;
     }
     ofs = pic->headerSize + sizeof(t->fileHdr);

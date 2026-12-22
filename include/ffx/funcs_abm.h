@@ -310,7 +310,7 @@ void AbmapStoreSave(void);
 void abmap_menu_show_window(int a);
 void abmap_menu_setup_window(int slot, int x, int y, int cols, int rows, int itemsPerRow, int wide, int inset,
                    AbmMenuDrawFn drawEntry, AbmMenuHelpFn drawHelp);
-AbmMenuEntry *abmap_menu_add_entry(int slot, AbmRowLabel label, int arg);
+AbmMenuEntry *addMenuPrim(int slot, AbmRowLabel label, int arg);
 AbmMenuWindow *abmap_menu_activate_window(int slot, AbmMenuReqFn fn);
 void AbmapSetHelpMessage(void);
 void abmap_start_effect_part(struct PppMngFull *slot, int id,

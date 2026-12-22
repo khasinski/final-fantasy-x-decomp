@@ -454,9 +454,9 @@ void opus_ffxfocus_off(void) {
     }
 }
 
-extern s8 D_00373680[];
-extern char D_005755E8[];
-extern char D_00575618[];
+extern s8 g_OpuTcLoadSlotMaskTable[];
+extern char g_OpuTcNoBlockMonsterDebugMsg[];
+extern char g_OpuTcNoBlockMonsterMsg[];
 
 int opus_get_monster_gstex(int idx);
 int opus_get_monster_gsclut(int idx);
@@ -512,7 +512,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             for (i = 0; i < 8; i++) {
                 used_mask |= g_OpusHandlePool.textureMask.used[i];
             }
-            bit = D_00373680[arg];
+            bit = g_OpuTcLoadSlotMaskTable[arg];
             for (i = 0; i < 2; i++) {
                 if ((used_mask & bit) == 0) {
                     goto found_slot; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -641,11 +641,11 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
             break;
         err:
             if (g_OpRuntimeState.mirror != 0) {
-                DebugPrintf(D_005755E8);
+                DebugPrintf(g_OpuTcNoBlockMonsterDebugMsg);
                 p_next = p + 2;
                 goto adv2; /* DEBT(GOTO): preserve ee-gcc CFG */
             } else {
-                DebugPrintf(D_00575618);
+                DebugPrintf(g_OpuTcNoBlockMonsterMsg);
                 func_002EA328(1);
             }
         }

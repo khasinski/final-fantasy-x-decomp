@@ -7,7 +7,7 @@
 #include "ffx/yi_snd_req.h"
 
 W3Pair *rcdtChunkNew(void) {
-    W3Pair *p = _rcAlloc(8, D_0056DBA8, 0x11);
+    W3Pair *p = _rcAlloc(8, g_RcdtChunkSrcFileName, 0x11);
 
     rcdtChunkInit(p);
     return p;
@@ -58,7 +58,7 @@ int rcdtChunkLoadFromFile(W3Pair *p, char *file)
     if (fd >= 0) {
         size = sceLseek(fd, 0, 2);
         sceLseek(fd, 0, 0);
-        buf = _rcAlloc(size, D_0056DBA8, 0x4F);
+        buf = _rcAlloc(size, g_RcdtChunkSrcFileName, 0x4F);
         if (buf != 0) {
             ok = 1;
             sceRead(fd, buf, size);

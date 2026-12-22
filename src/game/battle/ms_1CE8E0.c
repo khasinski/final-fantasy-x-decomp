@@ -106,7 +106,7 @@ int MsEtEffectNumber(BattleStatusEffect *p, int n) {
             p->slot = n;
             n++;
             if (n >= 0x19) {
-                MsBattleError(D_0056E950);
+                MsBattleError(g_MsEtEffectIdErrMsg);
             }
         }
         p++;
@@ -130,7 +130,7 @@ void MsEtEffectReadTex(void) {
     GetCD()->f10(0xD);
     size = GetCD()->f14(6);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(size, 5, D_0056E958, -1);
+    buf = user_malloc(size, 5, g_MsEtEffectTexMemLabel, -1);
     GetCD()->readFile(6, buf, 0, 0);
     GetCD()->f8(0);
     ((void (*)(void *))func_002D0938)(buf); /* DEBT(TYPE): called with the buffer although defined without parameters */
@@ -142,10 +142,10 @@ void MsEtEffectRead(void)
     GetCD()->f10(0xD);
     if (GetCD()->f14(7) > 0x50FF0)
     {
-        MsBattleError(D_0056E960);
+        MsBattleError(g_MsEtEffectMemOverErrMsg);
     }
     Sg_MemSetAlign(0x40);
-    g_MsEtEffectBuf = user_malloc(0x50FF0, 5, D_0056E970, -1);
+    g_MsEtEffectBuf = user_malloc(0x50FF0, 5, g_MsEtEffectDataMemLabel, -1);
     GetCD()->readFile(7, g_MsEtEffectBuf, 0, 0);
     GetCD()->f8(0);
     op_et_battle_init(g_MsEtEffectBuf);

@@ -15,17 +15,17 @@ void *func_002EEFCC(void *dst, const void *source, int count);
 typedef struct DirSeq8 {
     s8 d[8];
 } DirSeq8;
-extern DirSeq8 D_005710B0;
-extern DirSeq8 D_005710B8;
-extern char D_00570F80[];
-extern char D_00570F88[];
-extern char D_00571090[];
-extern char D_00571098[];
-extern char D_005710A0[];
-extern char D_005710A8[];
-extern char D_005710C0[];
-extern char D_005710C8[];
-extern char D_005710D0[];
+extern DirSeq8 g_TOBtlLuluLimitClockwiseSeq;
+extern DirSeq8 g_TOBtlLuluLimitCounterClockwiseSeq;
+extern char g_TOBtlLimitWinSeqDum225[];
+extern char g_TOBtlAuronLimitSeqDum217[];
+extern char g_TOBtlLuluLimitSeqDum209[];
+extern char g_TOBtlLuluLimitSeqDum210[];
+extern char g_TOBtlLuluLimitSeqDum211[];
+extern char g_TOBtlLuluLimitSeqDum212[];
+extern char g_TOBtlLuluLimitSeqBlulu[];
+extern char g_TOBtlLuluLimitSeqBlulu2[];
+extern char g_TOBtlLuluLimitSeqBgoodl[];
 
 float NkzGetAuronLimitTime(int i);
 float NkzGetTidusLimitTime(int i);
@@ -33,9 +33,9 @@ float NkzGetLuluLimitTime(int i);
 void NkzSetLuluLimitTbl(int kind);
 int func_00265F78(int i);
 int func_00265FB8(int i);
-extern char D_00571010[];
-extern char D_00571018[];
-extern char D_00571020[];
+extern char g_TOBtlTidusLimitSeqDum202[];
+extern char g_TOBtlTidusLimitSeqDum2021[];
+extern char g_TOBtlTidusLimitSeqDum203[];
 
 extern s16 g_TOBtlWindowLayoutPosX; /* default list position */
 extern s16 g_TOBtlWindowLayoutPosY;
@@ -57,8 +57,8 @@ extern s32 g_TOSwapEnvDone; /* done flag */
 extern s32 g_TOSwapEnvBattleReadIdx;
 extern u8 g_TOChangeMacroBuf[];
 extern u8 g_TOSjisConvTable[];
-extern char D_005708A0[];
-extern char D_005708B0[];
+extern char g_TOSwapEnvReadStateFmt[];
+extern char g_TOSwapEnvCountFmt[];
 void *TOGetFFXToAlbhedTblAdrs(void);
 void TOSeqInitAllScene(int i);
 void TODapsSetPos(int x, int y);
@@ -89,12 +89,12 @@ typedef struct UiPrim {
 
 #define UI_PRIM_KIND 0x7FF
 #define UI_PRIM_EASE 0x7000 /* easing of the blend, see MenuScene_KeyEase */
-#define UI_PRIM_SCREEN 0x8000 /* add the screen offset D_00690288/g_TkMenuSceneOffsetY */
+#define UI_PRIM_SCREEN 0x8000 /* add the screen offset g_TkMenuSceneOffsetX/g_TkMenuSceneOffsetY */
 
 /* blend between key values v and w: t == 1 gives v */
 #define UI_LERP(v, w, t) ((w) == (v) ? (v) : (int)((w) * (1.0f - (t)) + (v) * (t)))
 
-extern s32 D_00690288; /* screen offset x */
+extern s32 g_TkMenuSceneOffsetX; /* screen offset x */
 extern s32 g_TkMenuSceneOffsetY; /* screen offset y */
 void TOSeqDrawRect(UiPrim *p);
 void TOMkpUiPrimLine(UiPrim *p);
@@ -176,7 +176,7 @@ extern u64 g_TOGsCopyPacket[24];
 
 void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1);
 
-extern char D_00570A38[];
+extern char g_TOMeswinSrcFileName[];
 void TODVDFileRead(int group, int id, void *buf);
 
 extern s8 g_TOMovieMessageEnable;
@@ -186,7 +186,7 @@ extern void *g_TOMovieMsgImageBuf;
 void TOClearMessageSlot(int i);
 void TOSetMessageWindowMode(s32 v);
 
-extern char D_00570A68[];
+extern char g_TONumberQueueFmt[];
 
 int TOMkpPlainDrawRegs(void); /* DEBT(TYPE): defined void in c_1F1408, hands back TOCtrlPkt()'s result by tail call */
 

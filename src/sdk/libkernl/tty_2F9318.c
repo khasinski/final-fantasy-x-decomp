@@ -31,11 +31,11 @@ int iWakeupThread(int c)
     if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = D_00791A38.count & 0x1FF;
-    D_00791A38.count = i + 1;
-    D_00791A38.ent[i].flag = 0;
-    D_00791A38.ent[i].c = t;
-    iSignalSema(D_00791A30);
+    i = g_KernelThreadRequestQueue.count & 0x1FF;
+    g_KernelThreadRequestQueue.count = i + 1;
+    g_KernelThreadRequestQueue.ent[i].flag = 0;
+    g_KernelThreadRequestQueue.ent[i].c = t;
+    iSignalSema(g_KernelThreadRequestSema);
     return t;
 }
 
@@ -46,11 +46,11 @@ int iRotateThreadReadyQueue(u32 c)
     if (c >= 0x80 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = D_00791A38.count & 0x1FF;
-    D_00791A38.count = i + 1;
-    D_00791A38.ent[i].flag = 1;
-    D_00791A38.ent[i].c = c;
-    iSignalSema(D_00791A30);
+    i = g_KernelThreadRequestQueue.count & 0x1FF;
+    g_KernelThreadRequestQueue.count = i + 1;
+    g_KernelThreadRequestQueue.ent[i].flag = 1;
+    g_KernelThreadRequestQueue.ent[i].c = c;
+    iSignalSema(g_KernelThreadRequestSema);
     return c;
 }
 
@@ -68,11 +68,11 @@ int iSuspendThread(int c)
     if ((u32)t >= 0x100 || g_KernelThreadRequestThreadId == 0) {
         return -1;
     }
-    i = D_00791A38.count & 0x1FF;
-    D_00791A38.count = i + 1;
-    D_00791A38.ent[i].flag = 2;
-    D_00791A38.ent[i].c = t;
-    iSignalSema(D_00791A30);
+    i = g_KernelThreadRequestQueue.count & 0x1FF;
+    g_KernelThreadRequestQueue.count = i + 1;
+    g_KernelThreadRequestQueue.ent[i].flag = 2;
+    g_KernelThreadRequestQueue.ent[i].c = t;
+    iSignalSema(g_KernelThreadRequestSema);
     return t;
 }
 
@@ -83,7 +83,7 @@ int sceDeci2Open(u16 a, int b, int c)
     req.w0 = a;
     req.w4 = b;
     req.w8 = c;
-    req.wC = (int)D_00791E40 | 0x20000000;
+    req.wC = (int)g_Deci2OpenWork | 0x20000000;
     return Deci2Call(1, &req);
 }
 
@@ -152,7 +152,7 @@ int kputs(int a)
 
 W11Ring *QueueInit(int size)
 {
-    W11Ring *q = &D_00791E80;
+    W11Ring *q = &g_TtyQueue;
 
     q->size = size;
     q->count = 0;
@@ -189,10 +189,10 @@ typedef struct TtyState {
     W11Ring *ring;
 } TtyState;
 
-extern char D_00578B20[];
-extern char D_00578B48[];
-extern char D_00578B60[];
-extern char D_00578B78[];
+extern char g_SceTtyPacketSizeErrMsg[];
+extern char g_SceTtyReceiveErrMsg[];
+extern char g_SceTtySendErrFmt[];
+extern char g_SceTtyWlenErrFmt[];
 
 int kprintf(const char *fmt, ...);
 
@@ -205,11 +205,11 @@ void sceTtyHandler(int type, int len, TtyState *st)
     case 2:
         if (len != 0) {
             if ((u32)(st->rx_pos + len) > 0x140) {
-                kprintf(D_00578B20);
+                kprintf(g_SceTtyPacketSizeErrMsg);
             }
             len = sceDeci2ExRecv(st->sid, (int)(st->rx_buf + st->rx_pos), (u16)len);
             if (len < 0) {
-                kprintf(D_00578B48);
+                kprintf(g_SceTtyReceiveErrMsg);
             }
             st->rx_pos += len;
         } else {
@@ -224,7 +224,7 @@ void sceTtyHandler(int type, int len, TtyState *st)
     case 3:
         r = sceDeci2ExSend(st->sid, (int)st->tx_ptr, (u16)st->tx_rem);
         if (r < 0) {
-            kprintf(D_00578B60, r);
+            kprintf(g_SceTtySendErrFmt, r);
             st->busy = 0;
         } else {
             st->tx_ptr += r;
@@ -233,7 +233,7 @@ void sceTtyHandler(int type, int len, TtyState *st)
         break;
     case 4:
         if (st->tx_rem != 0) {
-            kprintf(D_00578B78, st->tx_rem);
+            kprintf(g_SceTtyWlenErrFmt, st->tx_rem);
         }
         st->busy = 0;
         break;
@@ -407,9 +407,9 @@ int ftoi(unsigned long x)
     return x;
 }
 
-extern char D_00578B90[];
-extern char D_00578B98[];
-extern char D_00578BA0[];
+extern char g_SceTtyFloatMantissaFmt[];
+extern char g_SceTtyFloatPosExpFmt[];
+extern char g_SceTtyFloatNegExpFmt[];
 unsigned long func_003003B0(double);
 
 void printfloat(double x)
@@ -433,11 +433,11 @@ void printfloat(double x)
         }
     }
     d = ftoi(func_003003B0(x * 1000000.0));
-    kprintf(D_00578B90, d);
+    kprintf(g_SceTtyFloatMantissaFmt, d);
     if (exp >= 0) {
-        kprintf(D_00578B98, exp);
+        kprintf(g_SceTtyFloatPosExpFmt, exp);
     } else {
-        kprintf(D_00578BA0, exp);
+        kprintf(g_SceTtyFloatNegExpFmt, exp);
     }
 }
 long func_002E9C38(long, long);
@@ -751,11 +751,11 @@ void sceSifInitCmd(void)
     int i;
 
     DIntr();
-    if (D_00568DEC != 0) {
+    if (g_SceSifCmdInitFlag != 0) {
         EIntr();
         return;
     }
-    D_00568DEC = 1;
+    g_SceSifCmdInitFlag = 1;
     g_SifCmdState.sendbuf = (int)g_SifCmdSendBuf | 0x20000000;
     g_SifCmdState.ackbuf = (int)g_SifCmdAckBuf | 0x20000000;
     g_SifCmdState.iopbuf = 0;
@@ -808,7 +808,7 @@ void sceSifExitCmd(void)
 {
     DisableDmac(5);
     RemoveDmacHandler(5, g_SifDmacHandlerId);
-    D_00568DEC = 0;
+    g_SceSifCmdInitFlag = 0;
 }
 
 SifCmdSlot *sceSifSetCmdBuffer(SifCmdSlot *a, int b)
@@ -835,8 +835,8 @@ void sceSifAddCmdHandler(u32 id, SifCmdHandler handler, void *data)
     SifCmdSlot *entry;
 
     /* DEBT(CAST): reuse the selector register for the selected table address. */
-    if ((s32)id < 0) id = (u32)D_007923A4;
-    else id = (u32)D_007923AC;
+    if ((s32)id < 0) id = (u32)g_SifCmdStateSysTable;
+    else id = (u32)g_SifCmdStateUserTable;
     offset += id;
     entry = (SifCmdSlot *)offset;
     entry->fn = handler;
@@ -849,8 +849,8 @@ void sceSifRemoveCmdHandler(u32 id)
     SifCmdSlot *entry;
 
     /* DEBT(CAST): reuse the selector register for the selected table address. */
-    if ((s32)id < 0) id = (u32)D_007923A4;
-    else id = (u32)D_007923AC;
+    if ((s32)id < 0) id = (u32)g_SifCmdStateSysTable;
+    else id = (u32)g_SifCmdStateUserTable;
     offset += id;
     entry = (SifCmdSlot *)offset;
     entry->fn = 0;

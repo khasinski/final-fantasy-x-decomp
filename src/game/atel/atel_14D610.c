@@ -74,22 +74,22 @@ void AtelPs2DebugString2(char *a)
 
 s32 AtelGetExpandFTCAdrs(void)
 {
-    return D_0058F934;
+    return g_AtelExpandFTCAdrs;
 }
 
 void AtelRegistExpandFTCAdrs(s32 v)
 {
-    D_0058F934 = v;
+    g_AtelExpandFTCAdrs = v;
 }
 
 float AtelGetHalfTurnAngle(void)
 {
-    return D_0058F938;
+    return g_AtelHalfTurnAngle;
 }
 
 void AtelSetHalfTurnAngle(float v)
 {
-    D_0058F938 = v;
+    g_AtelHalfTurnAngle = v;
 }
 
 void Atel_JumpToEntrance(int a)

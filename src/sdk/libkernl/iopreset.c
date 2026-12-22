@@ -104,22 +104,22 @@ int sceSifSyncIop(void)
  * SOFTWARE.
  */
 
-extern char D_00578D70[];
-extern char D_00578D80[];
+extern char g_SifRebootIopUdnlPrefix[];
+extern char g_SifRebootIopTooLongFmt[];
 void sceSifInitRpc(int);
 void sceSifExitRpc(void);
 
 int sceSifRebootIop(const char *img)
 {
     char buf[0x50];
-    char *s = D_00578D70;
+    char *s = g_SifRebootIopUdnlPrefix;
     char *q;
     char *p;
 
     for (p = (char *)img; *p != 0; p++) {
     }
     if ((u32)(p + 11 - (char *)img) > 0x50) {
-        func_002EF240(D_00578D80, img);
+        func_002EF240(g_SifRebootIopTooLongFmt, img);
         return 0;
     }
     sceSifInitRpc(0);

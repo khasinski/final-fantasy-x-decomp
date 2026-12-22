@@ -56,8 +56,8 @@ void abmap_run_effect_part(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
-        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = g_AbmapHeapMgr;
         if (_pppRunPart(o, 0x30) != 0) {
             o->slotIndex = 0;
@@ -68,11 +68,11 @@ void abmap_run_effect_part(Slot80 *o)
 void func_00256278(void) {
 }
 
-extern char D_00573880[];
+extern char g_AbmapDumpMatrixFmt[];
 
 void dumpMatrix(char *name, float *m)
 {
-    func_002EF240(D_00573880, name,
+    func_002EF240(g_AbmapDumpMatrixFmt, name,
                   m[0], m[1], m[2], m[3],
                   m[4], m[5], m[6], m[7],
                   m[8], m[9], m[10], m[11],
@@ -204,10 +204,10 @@ void func_00256708(int x0, int y0, int x1, int y1, s64 rgba)
 
 void func_002567F0(int x0, int y0, int x1, int y1, s64 color)
 {
-    s64 *q = (s64 *)D_006A3BCC;
+    s64 *q = (s64 *)g_pppPacketPtr;
     u32 *w = (u32 *)q;
 
-    D_006A3BCC = (u8 *)(q + 18);
+    g_pppPacketPtr = (u8 *)(q + 18);
     q[2] = 0x7021400000008001;
     q[3] = 0x55555EE;
     q[4] = 0x44;
@@ -229,10 +229,10 @@ void func_002567F0(int x0, int y0, int x1, int y1, s64 color)
 
 void func_002568C8(int x0, int y0, int x1, int y1, s64 color)
 {
-    s64 *q = (s64 *)D_006A3BCC;
+    s64 *q = (s64 *)g_pppPacketPtr;
     u32 *w = (u32 *)q;
 
-    D_006A3BCC = (u8 *)(q + 12);
+    g_pppPacketPtr = (u8 *)(q + 12);
     q[2] = 0x4023400000008001;
     q[3] = 0x55EE;
     q[4] = 0x44;
@@ -254,10 +254,10 @@ void func_002B2AD8(void *p, int qwc, int a, int b);
 
 void abmap_draw_gradient_rect(int x0, int y0, int x1, int y1, u64 c0, u64 c1, u64 c2, u64 c3, int z)
 {
-    s64 *q = (s64 *)D_006A3BCC;
+    s64 *q = (s64 *)g_pppPacketPtr;
     u32 *w = (u32 *)q;
 
-    D_006A3BCC = (u8 *)(q + 22);
+    g_pppPacketPtr = (u8 *)(q + 22);
     q[2] = 0x9026400000008001;
     q[3] = 0x5E5E5E5EE;
     q[5] = q[4] = 0x42;
@@ -315,8 +315,8 @@ void abmap_draw_shape(u8 *arg0, float x, float y, float z)
     mats[1][3][1] = y + 1840.0f;
     {
         void *pkt = shapePacketAt(arg0, ((ShapeAnimation *)arg0)->frames[0].offset);
-        shapeWork.draw.packet = D_006A3BCC;
-        D_006A3BCC = op_shape_draw(pkt, &shapeWork.draw);
+        shapeWork.draw.packet = g_pppPacketPtr;
+        g_pppPacketPtr = op_shape_draw(pkt, &shapeWork.draw);
     }
 }
 
@@ -372,20 +372,20 @@ void abmap_dump_bytes(int a, u8 *p, int n)
 {
     int i;
 
-    func_002EF240(D_005738C8, a, p);
+    func_002EF240(g_AbmapDumpBytesHeaderFmt, a, p);
     for (i = 0; i < n; i++) {
         if ((i & 0xF) == 0xF) {
-            func_002EF240(D_005738E0, *p);
+            func_002EF240(g_AbmapDumpBytesByteNewlineFmt, *p);
         } else {
-            func_002EF240(D_005738F0, *p);
+            func_002EF240(g_AbmapDumpBytesByteFmt, *p);
         }
         p++;
     }
-    func_002EF240(D_005738F8);
+    func_002EF240(g_AbmapDumpBytesNewlineStr);
 }
 
 void func_00256EB8(R6Dump *d) {
-    func_002EF240(D_00573900, d->h0, d->h4, d->h8, d->hC, d->h10, d->h12, d->b14, d->b15, d->b16);
+    func_002EF240(g_AbmapDumpPanelFmt, d->h0, d->h4, d->h8, d->hC, d->h10, d->h12, d->b14, d->b15, d->b16);
 }
 
 AbmNodeParam *abmap_get_node_param(int a, u8 **out)
@@ -419,9 +419,9 @@ u8 *func_00257010(int a)
 }
 
 void func_00257048(s64 a, s64 b) {
-    s64 *p = (s64 *)D_006A3BCC;
+    s64 *p = (s64 *)g_pppPacketPtr;
 
-    D_006A3BCC = (u8 *)(p + 6);
+    g_pppPacketPtr = (u8 *)(p + 6);
     p[2] = 0x1000000000008001;
     p[3] = 0xE;
     p[4] = a;
@@ -442,14 +442,14 @@ void abmap_draw_window_bg(int x0, int y0, int x1, int y1)
 
 void func_00257108(u8 *text, int b, int c)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
 
     if (lpamng->f11569 != 0x80) {
-        D_006A3BCC = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
+        g_pppPacketPtr = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
     } else {
-        D_006A3BCC = TOAddPktBaseMesFontPlain(start + 0x10, text, b, c);
+        g_pppPacketPtr = TOAddPktBaseMesFontPlain(start + 0x10, text, b, c);
     }
-    func_002B2A80(start, (D_006A3BCC - start) >> 4, 1, 0);
+    func_002B2A80(start, (g_pppPacketPtr - start) >> 4, 1, 0);
 }
 
 void func_002571B8(u8 *text, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
@@ -457,9 +457,9 @@ void func_002571B8(u8 *text, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     u8 *end;
 
     abmap_push_gs_env();
-    start = D_006A3BCC;
+    start = g_pppPacketPtr;
     end = TOAddPktBaseMesFontLClutRGBA(start + 0x10, 7, text, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
@@ -502,73 +502,73 @@ void abmap_draw_notice(u8 *fallback) {
 }
 void func_00257490(u8 *text, int b, int c, int d)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, text, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
 void func_00257518(u8 *a, int b, int c)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAdpStrFontMCode(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
 void func_002575A0(u8 *a, int b, int c)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAddPktMesFont1612(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569, 1);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A28((OpChain10 *)start, (end - start) >> 4, 1, 0);
 }
 
 void func_00257630(u8 *a, int b, int c)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAddPktBaseMesFontRGBA(start + 0x10, a, b, c, 0, 0x80, 0x80, 0x80, lpamng->f11569);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A28((OpChain10 *)start, (end - start) >> 4, 1, 0);
 }
 
 void func_002576B8(int a, int b, int c, int d)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAdpMenuIconItemAbmap(start + 0x10, a, b, c, d);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
 void func_00257720(int a, int b, int c, int d)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAddPktCommandIconName(start + 0x10, a, b, c, d);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
 void func_00257788(int a, int b, int c, int d)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAddPktMesValueRGBA(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 
 void func_00257810(int a, int b, int c, int d)
 {
-    u8 *start = D_006A3BCC;
+    u8 *start = g_pppPacketPtr;
     u8 *end = TOAdpValueFontLClutRightRGBA(start + 0x10, a, b, c, d, 0x80, 0x80, 0x80, lpamng->f11569);
 
-    D_006A3BCC = end;
+    g_pppPacketPtr = end;
     func_002B2A80(start, (end - start) >> 4, 1, 0);
 }
 

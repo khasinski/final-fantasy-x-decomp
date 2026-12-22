@@ -19,7 +19,7 @@ void rcbgLayerAnimeFini(R2Anim *a) {
 }
 
 void rcbgAnimeSetDataCnt(R2Anim *a, int n) {
-    a->frames = _rcRealloc(a->frames, n * 4, D_0056D630, 0x2B);
+    a->frames = _rcRealloc(a->frames, n * 4, g_RcbgAnimeSrcFileName, 0x2B);
     if (a->n < n) {
         int size = (n - a->n) * 4;
 

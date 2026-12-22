@@ -321,7 +321,7 @@ typedef struct {
     u16 v[4][4];
 } PadDirTbl;
 
-extern PadDirTbl D_00571148;
+extern PadDirTbl g_TOBtlTargetPadMasks;
 
 int TOBtlSearchRevNearTarget(void);
 void MsSetBtlTarget(int, s32);
@@ -437,7 +437,7 @@ void TOBtlMakeTargetTargetBit(void)
 
 void _TOBtlGetTargetPad(BattleMenuWindow *arg)
 {
-    PadDirTbl tbl = D_00571148;
+    PadDirTbl tbl = g_TOBtlTargetPadMasks;
     int type;
     s16 prev_idx;
     s16 prev_side;
@@ -836,27 +836,27 @@ void TOBtlSetDefaultCursorPos(void)
 
 void TOBtlResetCursorQueue(void)
 {
-    D_003249B8 = 0;
-    func_002EF0D0(D_00692928, 0, 0x20);
+    g_TOBtlCursorQueueCount = 0;
+    func_002EF0D0(g_TOBtlCursorQueue, 0, 0x20);
 }
 
 void TOBtlDrawCursorQueue(void)
 {
     int i;
 
-    for (i = 0; i < D_003249B8; i++) {
-        func_001FE7F8(D_00692928[i].h0, D_00692928[i].h4, D_00692928[i].h6);
+    for (i = 0; i < g_TOBtlCursorQueueCount; i++) {
+        func_001FE7F8(g_TOBtlCursorQueue[i].h0, g_TOBtlCursorQueue[i].h4, g_TOBtlCursorQueue[i].h6);
     }
-    D_003249B8 = 0;
+    g_TOBtlCursorQueueCount = 0;
 }
 
 void TOBtlAddCursorQueue(int a, s16 b, s16 c)
 {
-    if (D_003249B8 < 4) {
-        D_00692928[D_003249B8].h0 = a;
-        D_00692928[D_003249B8].h4 = b;
-        D_00692928[D_003249B8].h6 = c;
-        D_003249B8++;
+    if (g_TOBtlCursorQueueCount < 4) {
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h0 = a;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h4 = b;
+        g_TOBtlCursorQueue[g_TOBtlCursorQueueCount].h6 = c;
+        g_TOBtlCursorQueueCount++;
     }
 }
 

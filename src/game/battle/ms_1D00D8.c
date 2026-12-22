@@ -11,7 +11,7 @@
 int MsInsertChrCommand(int id, int target, int mode);
 void MsExchangeParty(void);
 float MsPointLen2D(float *a, float *b);
-extern u64 _u64_D_00317320 __asm__("D_00317320");
+extern u64 _u64_g_BtlNoEffectLoad __asm__("g_BtlNoEffectLoad");
 
 extern int MsCheckCommand3029(u16 *);
 extern void func_001B7498(int, int);
@@ -693,7 +693,7 @@ void MsExchangeSummon(int a, int b) {
     int j;
     int i;
 
-    D_00319407 = 1;
+    g_BtlSummonExchanged = 1;
     for (i = 0; i < 18; i++) {
         BtlChr *c = MsGetChr(i);
         c->participation.bytes.savedActive = c->participation.bytes.active;
@@ -809,7 +809,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
     c = MsGetChr(id);
     ret = func_001D1510(id, 0x3100, mode, &val_a, &val_b);
     if (mode == 0) {
-        if ((_u64_D_00317320 & 0x000000FF000000FFULL) != 0 || ret == 0) {
+        if ((_u64_g_BtlNoEffectLoad & 0x000000FF000000FFULL) != 0 || ret == 0) {
             ret = 0;
             c->f1E = 1;
         }

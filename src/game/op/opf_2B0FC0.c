@@ -318,7 +318,7 @@ u16 *opf_rel2(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-extern char D_00575AC0[];
+extern char g_OpfSplNoTableMsg[];
 void DebugPrintf(char *fmt, ...);
 void func_002EA328(int status) __attribute__((noreturn));
 
@@ -329,7 +329,7 @@ void opf_spl_gw(ScriptThread *th, u16 *pc)
     OpuSplBuf *sp = base->work.spline;
 
     if (sp == 0) {
-        DebugPrintf(D_00575AC0);
+        DebugPrintf(g_OpfSplNoTableMsg);
         func_002EA328(1);
     }
     op_spline_xyz(th->result.values[0], *OPUS_FLOAT_AT(sub, sub->motion.spline.factorOffset) * (1.0f / 256.0f), sp->path.values, sp->table, sp->count);

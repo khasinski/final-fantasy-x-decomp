@@ -9,7 +9,7 @@
 void rcfxParticleDelete(void *particles);
 
 R2ObjA8 *rcbgPSimNew(void) {
-    R2ObjA8 *p = _rcAlloc(sizeof(R2ObjA8), D_0056DA88, 0x20);
+    R2ObjA8 *p = _rcAlloc(sizeof(R2ObjA8), g_RcbgPSimSrcFileName, 0x20);
 
     rcbgPSimInit(p);
     return p;
@@ -52,7 +52,7 @@ typedef struct {
     u8 b[8];
 } PSimStrideTbl;
 
-extern const PSimStrideTbl D_0056DA98;
+extern const PSimStrideTbl g_RcbgPSimPrimSizes;
 
 void rcbgModelDump(void *dst, void *src, int n, float scale);
 
@@ -85,7 +85,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
         rcbgModelDump(pos, (u8 *)h + h->verticesOffset, hdr->vertexCount, sc);
     }
     spring = rcfxSpringNew();
-    tbl = D_0056DA98;
+    tbl = g_RcbgPSimPrimSizes;
 
     p = rcbgModelGetPrimHeader(model, 0);
     while (p->type != -1) {
@@ -97,7 +97,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
         p = (RcModelPartHdr *)((u8 *)p + (tbl.b[p->type] * p->count + 0x10));
     }
 
-    edges = (RcfxEdge *)_rcAlloc(n_edges * sizeof(*edges), D_0056DA88, 0x7E);
+    edges = (RcfxEdge *)_rcAlloc(n_edges * sizeof(*edges), g_RcbgPSimSrcFileName, 0x7E);
     dst = edges;
     p = rcbgModelGetPrimHeader(model, 0);
     while (p->type != -1) {
@@ -137,7 +137,7 @@ void rcbgPSimCreate(R2ObjA8 *o, S2Vt *model)
         p = (RcModelPartHdr *)q;
     }
 
-    dup = (s32 *)_rcAlloc(n_edges * 4, D_0056DA88, 0xAD);
+    dup = (s32 *)_rcAlloc(n_edges * 4, g_RcbgPSimSrcFileName, 0xAD);
     func_002EF0D0(dup, 0, n_edges * 4);
     for (i = 0; i < n_edges - 1; i++) {
         for (j = i + 1; j < n_edges; j++) {
@@ -262,20 +262,20 @@ void rcbgPSimAddDamp(R2ObjA8 *o, float f) {
     rcfxParticleAddForce(o->particles, &p->base);
 }
 
-extern char D_0056DAA0[];
-extern char D_0056DAD0[];
+extern char g_RcbgPSimAddGravityFmt[];
+extern char g_RcbgPSimGravityChangeFmt[];
 
 void rcbgPSimAddGravity(R2ObjA8 *o, float *g)
 {
     RcfxGravity *p;
     Vec4 *dst;
 
-    rcPrint(D_0056DAA0, o, (double)g[0], (double)g[1], (double)g[2]);
+    rcPrint(g_RcbgPSimAddGravityFmt, o, (double)g[0], (double)g[1], (double)g[2]);
     g[0] = 0.0f;
     g[1] = 1.0f;
     g[2] = -0.1f;
     g[3] = 0.0f;
-    rcPrint(D_0056DAD0, (double)g[0], (double)g[1], (double)g[2]);
+    rcPrint(g_RcbgPSimGravityChangeFmt, (double)g[0], (double)g[1], (double)g[2]);
     p = rcfxGravityNew();
     dst = &p->acceleration;
     VU0_COPY_VEC_VF31(dst, g);

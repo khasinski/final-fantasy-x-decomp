@@ -32,7 +32,7 @@ void rcbgPreLoad(W3Reader *r) {
         core = g_pMainWork->core;
     }
     rcdtParseGetBin(r, core, 4);
-    core->pool = core->pools = _rcAlloc(core->npool * sizeof(W3Pool), D_0056D810, 0x29);
+    core->pool = core->pools = _rcAlloc(core->npool * sizeof(W3Pool), g_RcbgLoadSrcFileName, 0x29);
     for (i = 0; i < core->npool; i++) {
         rcbgSceneInit(&core->pools[i]);
     }
@@ -44,7 +44,7 @@ void rcbgSceneLoad(W3Pool *p, W3Reader *r) {
     rcdtParseGetBin(r, &p->count, 4);
     rcdtParseAdvance(r, 0xC);
     if (p->count > 0) {
-        p->voices = _rcAlloc(p->count * sizeof(W3Voice), D_0056D810, 0x42);
+        p->voices = _rcAlloc(p->count * sizeof(W3Voice), g_RcbgLoadSrcFileName, 0x42);
         for (i = 0; i < p->count; i++) {
             rcbgLayerLoad(&p->voices[i], r);
         }
@@ -72,7 +72,7 @@ void rcbgSceneChkLayer(W3Pool *t) {
     }
     rcbgSceneChkSortLayer(t);
     if (t->i100) {
-        rcPrint(D_0056D820);
+        rcPrint(g_RcbgPreBgHiResoMsg);
     }
 }
 
@@ -196,7 +196,7 @@ void rcbgModelLoad(S2Vt *o, W3Reader *r) {
 
     rcdtParseGetBin(r, &o->flags, 4);
     rcdtParseGetBin(r, &n, 4);
-    o->data = _rcAlloc(n, D_0056D810, 0x12B);
+    o->data = _rcAlloc(n, g_RcbgLoadSrcFileName, 0x12B);
     rcdtParseGetBin(r, o->data, n);
     rcdtParseGetBin(r, o->drawState.bytes, 0x70);
     rcdtParseGetBin(r, &o->v90, 0x20);

@@ -1075,7 +1075,7 @@ int yiSwizzlePage(int w, int h, u8 *src, u8 *dst)
     return 0;
 }
 
-extern char D_0056C450[];
+extern char g_YiSwizzleWidthErrorMsg[];
 void *yiMalloc(int size);
 int yiSwizzlePage(int w, int h, u8 *src, u8 *dst);
 int func_002ED6A0(void *f, const char *fmt, ...);
@@ -1254,7 +1254,7 @@ typedef struct {
     u8 x;
 } YiOff1;
 
-extern u32 D_0065F790[];
+extern u32 g_YiGsReadbackPacket[];
 
 void func_0017CA18(const GsStoreImage *packet, void *a1)
 {
@@ -1269,7 +1269,7 @@ void func_0017CA18(const GsStoreImage *packet, void *a1)
 
     func_002DA610(0, 0);
     *csr &= 0xFD;
-    p = D_0065F790;
+    p = g_YiGsReadbackPacket;
     ch = sceDmaGetChan(2);
     *(GsReadbackGif *)p = packet->gif;
     ch->chcr.bytes[0] |= 1;
@@ -1311,7 +1311,7 @@ wait_finish:
     sceDmaRecvN(ch, a1, size);
     sceDmaSync(ch, 0, 0x100);
     ((YiOff1 *)0x1200103F)->x = *(u8 *)0x12001040 & 0xFE;
-    p = D_0065F790;
+    p = g_YiGsReadbackPacket;
     p[0] = 0x8001;
     p[1] = 0x10000000;
     p[2] = 0xE;

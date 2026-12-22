@@ -41,12 +41,12 @@ void AbmapRunPart(Slot80 *arg0) __attribute__((register_precision(s3, 128)));
 /* DEBT(CAST) */
 void AbmapRunPart(Slot80 *arg0) {
     if (arg0->slotIndex != 0) {
-        sceVu0CopyMatrix(D_006A3A70, lpamng->m11390);
-        sceVu0CopyMatrix(D_006A3970, lpamng->transform.matrix);
-        *(float *)(D_006A3A70 + 0x38) += 29184.0f;
+        sceVu0CopyMatrix(g_pppScreenMatrix, lpamng->m11390);
+        sceVu0CopyMatrix(g_pppCameraMatrix, lpamng->transform.matrix);
+        *(float *)(g_pppScreenMatrix + 0x38) += 29184.0f;
         pppSetMatrix(arg0);
-        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         g_PppCurrentHeapMgr = g_AbmapHeapMgr;
         if (_pppRunPart(arg0, 0x30) != 0) {
             arg0->slotIndex = 0U;
@@ -1485,7 +1485,7 @@ void ATTR_REG_PREC_S3 AbmapFillUseItemMenu(int slot, int filter)
 
         if (MsGetSaveItemNum(item) > 0 && MsGetRomItem(item, &pos)->sphereIndex != 0xFF) {
             packed.id = item;
-            abmap_menu_add_entry(slot, 0, packed.w);
+            addMenuPrim(slot, 0, packed.w);
         }
     }
 }
@@ -1511,7 +1511,7 @@ void ATTR_REG_PREC_S3 AbmapFillCommandMenu(int slot, int group)
             u16 id;
             MsGetRomPlyCommand(entry->id, &pos);
             id = entry->id;
-            abmap_menu_add_entry(slot, (int)id, id - 0x3000);
+            addMenuPrim(slot, (int)id, id - 0x3000);
         }
     }
 }
@@ -1758,8 +1758,8 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(7, 0xA, 0x118, 2, 2, 1, 1, 2, AbmapPadEntryDrawHelp_e, AbmapPadCommandShowHelp);
     }
-    abmap_menu_add_entry(7, func_00256FA0(0x1F), 0x1F);
-    abmap_menu_add_entry(7, func_00256FA0(0x1E), 0x1E);
+    addMenuPrim(7, func_00256FA0(0x1F), 0x1F);
+    addMenuPrim(7, func_00256FA0(0x1E), 0x1E);
     abmap_menu_setup_window(8, 0xA, 0x118, 0xC, 4, 1, 1, 0, AbmapPadEntryDrawItem, AbmapPadSphereShowHelp);
     AbmapRefreshItems();
     if (g_AbmapCjkText != 0) {
@@ -1767,18 +1767,18 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(6, 0x1A, 0x18C, 9, 1, 1, 0, 0, AbmapPadEntryDrawText, 0);
     }
-    abmap_menu_add_entry(6, func_00256FA0(0x23), 0x23);
+    addMenuPrim(6, func_00256FA0(0x23), 0x23);
     abmap_menu_setup_window(1, 0x1A, 0x13C, 0x1D, 5, 2, 0, 0x20, AbmapPadEntryDrawStat, 0);
-    abmap_menu_add_entry(1, func_00257010(0), 0);
-    abmap_menu_add_entry(1, func_00257010(1), 1);
-    abmap_menu_add_entry(1, func_00257010(7), 2);
-    abmap_menu_add_entry(1, func_00257010(0xB), 3);
-    abmap_menu_add_entry(1, func_00257010(8), 4);
-    abmap_menu_add_entry(1, func_00257010(0xC), 5);
-    abmap_menu_add_entry(1, func_00257010(9), 6);
-    abmap_menu_add_entry(1, func_00257010(0xD), 7);
-    abmap_menu_add_entry(1, func_00257010(0xA), 8);
-    abmap_menu_add_entry(1, func_00257010(0xE), 9);
+    addMenuPrim(1, func_00257010(0), 0);
+    addMenuPrim(1, func_00257010(1), 1);
+    addMenuPrim(1, func_00257010(7), 2);
+    addMenuPrim(1, func_00257010(0xB), 3);
+    addMenuPrim(1, func_00257010(8), 4);
+    addMenuPrim(1, func_00257010(0xC), 5);
+    addMenuPrim(1, func_00257010(9), 6);
+    addMenuPrim(1, func_00257010(0xD), 7);
+    addMenuPrim(1, func_00257010(0xA), 8);
+    addMenuPrim(1, func_00257010(0xE), 9);
     if (FFXGetLang() == 0) {
         abmap_menu_setup_window(3, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
     } else {
@@ -1806,7 +1806,7 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(9, 0x1E, 0x118, 8, 1, 1, 0, 4, func_002646E0, 0);
     }
-    abmap_menu_add_entry(9, func_00256FA0(0x2B), 0x2B);
+    addMenuPrim(9, func_00256FA0(0x2B), 0x2B);
     if (FFXGetLang() == 0 && func_001BD360() == 0) {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xA, 1, 1, 0, 2, func_002646E0, 0);
     } else if (g_AbmapCjkText != 0) {
@@ -1814,14 +1814,14 @@ void eiAbmStart(void)
     } else {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 7, 1, 1, 0, 2, func_002646E0, 0);
     }
-    abmap_menu_add_entry(0xA, func_00256FA0(0x2E), 0x2E);
+    addMenuPrim(0xA, func_00256FA0(0x2E), 0x2E);
     if (g_AbmapCjkText != 0) {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     } else {
         abmap_menu_setup_window(0xB, 0xA, 0x154, 2, 2, 1, 1, 0, AbmapPadEntryDrawHelp_e, 0);
     }
-    abmap_menu_add_entry(0xB, func_00256FA0(0x2C), 0x2C);
-    abmap_menu_add_entry(0xB, func_00256FA0(0x2D), 0x2D);
+    addMenuPrim(0xB, func_00256FA0(0x2C), 0x2C);
+    addMenuPrim(0xB, func_00256FA0(0x2D), 0x2D);
 }
 
 void func_002653D8(void) {
@@ -2011,12 +2011,12 @@ void func_002659F8(void)
 void func_00265B50(void) {
 }
 
-extern u16 D_0036E728[];
-extern u16 D_0036E738[];
-extern u16 D_0036E748[];
-extern u16 *D_0036E798[];
-extern u16 *D_0036E7F8[];
-extern u16 *D_0036E858[];
+extern u16 g_AbmapStartPositionType0[];
+extern u16 g_AbmapStartPositionType1[];
+extern u16 g_AbmapStartPositionType2[];
+extern u16 *g_AbmapStartNodeListsType0[];
+extern u16 *g_AbmapStartNodeListsType1[];
+extern u16 *g_AbmapStartNodeListsType2[];
 
 void AbmapBuildInitialSave(SaveSphereGrid *dst)
 {
@@ -2051,13 +2051,13 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
         u16 *p;
         switch ((*flags >> 14) & 3) {
         case 0:
-            p = D_0036E798[i];
+            p = g_AbmapStartNodeListsType0[i];
             break;
         case 1:
-            p = D_0036E7F8[i];
+            p = g_AbmapStartNodeListsType1[i];
             break;
         default:
-            p = D_0036E858[i];
+            p = g_AbmapStartNodeListsType2[i];
             break;
         }
         while (*p != 0xFFFF) {
@@ -2070,13 +2070,13 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
         for (i = 0; i < 7; i++) {
             switch ((*flags >> 14) & 3) {
             case 0:
-                out[i] = D_0036E728[i];
+                out[i] = g_AbmapStartPositionType0[i];
                 break;
             case 1:
-                out[i] = D_0036E738[i];
+                out[i] = g_AbmapStartPositionType1[i];
                 break;
             default:
-                out[i] = D_0036E748[i];
+                out[i] = g_AbmapStartPositionType2[i];
                 break;
             }
         }
@@ -2133,7 +2133,7 @@ void AbmapQuitMenu(void)
 }
 
 void *func_00265F18(void) {
-    return D_00573A90;
+    return g_AbmapBuildDateStr;
 }
 
 int NkzGetMonsterListNum(void)

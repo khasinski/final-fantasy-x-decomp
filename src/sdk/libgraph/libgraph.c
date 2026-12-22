@@ -58,7 +58,7 @@ GsGParam *sceGsGetGParam(void)
     return &g_SceGsGParam;
 }
 
-extern u_long128 _lg_D_00566220[2] __asm__("D_00566220");
+extern u_long128 _lg_g_SceGsResetPathVif1Packet[2] __asm__("g_SceGsResetPathVif1Packet");
 
 void sceGsResetPath(void)
 {
@@ -71,8 +71,8 @@ void sceGsResetPath(void)
     a0 |= 0x200;
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(a0));
     SYNC_P();
-    *(volatile u_long128 *)0x10005000 = _lg_D_00566220[0]; /* volatile: VIF1_FIFO (HW MMIO) */
-    *(volatile u_long128 *)0x10005000 = _lg_D_00566220[1]; /* volatile: VIF1_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10005000 = _lg_g_SceGsResetPathVif1Packet[0]; /* volatile: VIF1_FIFO (HW MMIO) */
+    *(volatile u_long128 *)0x10005000 = _lg_g_SceGsResetPathVif1Packet[1]; /* volatile: VIF1_FIFO (HW MMIO) */
     *(volatile u32 *)0x10003000 = 1; /* volatile: GIF_CTRL (HW MMIO) */
 }
 
@@ -126,7 +126,7 @@ typedef struct GsDispEnvWords {
     GsLong bgcolor;
 } GsDispEnvWords;
 
-extern char D_00576480[]; /* "sceGsDefDispEnv:Not support displaymode for %d!!\n" */
+extern char g_SceGsDefDispEnvModeErrFmt[]; /* "sceGsDefDispEnv:Not support displaymode for %d!!\n" */
 
 void sceGsSetDefDispEnv(SgDispEnv *env, s16 psm, s16 w, s16 h, s16 dx, s16 dy)
 {
@@ -214,7 +214,7 @@ void sceGsSetDefDispEnv(SgDispEnv *env, s16 psm, s16 w, s16 h, s16 dx, s16 dy)
                             (GsLong)((dy + 0x24) & 0xFFF) << 12;
         }
     } else {
-        func_002EF240(D_00576480, gp->omode);
+        func_002EF240(g_SceGsDefDispEnvModeErrFmt, gp->omode);
     }
     disp->bgcolor = 0;
 }
@@ -303,14 +303,14 @@ int sceGsSetDefClear(unsigned long *p, s16 test, s16 x, s16 y, s16 width, s16 he
     return 6;
 }
 
-extern char D_005764B8[];
+extern char g_SceGsPutDrawEnvDmaTimeoutMsg[];
 
 int sceGsPutDrawEnv(void *packet) {
     /* DEBT(CAST): EE hardware registers and packet addresses. */
     unsigned int timeout = 0;
     while (*(volatile unsigned int *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
         if (timeout++ > 0x1000000U) {
-            func_002EF240(D_005764B8);
+            func_002EF240(g_SceGsPutDrawEnvDmaTimeoutMsg);
             return -1;
         }
     }
@@ -394,21 +394,21 @@ int sceGsSyncV(void)
     return 1;
 }
 
-extern char D_005764E8[]; /* timeout messages and register dump formats */
-extern char D_005765C8[];
-extern char D_005765F8[];
-extern char D_00576628[];
-extern char D_00576650[];
-extern char D_00576518[];
-extern char D_00576528[];
-extern char D_00576538[];
-extern char D_00576548[];
-extern char D_00576558[];
-extern char D_00576568[];
-extern char D_00576578[];
-extern char D_00576588[];
-extern char D_00576598[];
-extern char D_005765B0[];
+extern char g_SceGsSyncPathDma1TimeoutMsg[]; /* timeout messages and register dump formats */
+extern char g_SceGsSyncPathDma2TimeoutMsg[];
+extern char g_SceGsSyncPathVif1TimeoutMsg[];
+extern char g_SceGsSyncPathVu1TimeoutMsg[];
+extern char g_SceGsSyncPathGifTimeoutMsg[];
+extern char g_SceGsSyncPathD1ChcrFmt[];
+extern char g_SceGsSyncPathD1TadrFmt[];
+extern char g_SceGsSyncPathD1MadrFmt[];
+extern char g_SceGsSyncPathD1QwcFmt[];
+extern char g_SceGsSyncPathD2ChcrFmt[];
+extern char g_SceGsSyncPathD2TadrFmt[];
+extern char g_SceGsSyncPathD2MadrFmt[];
+extern char g_SceGsSyncPathD2QwcFmt[];
+extern char g_SceGsSyncPathVif1StatFmt[];
+extern char g_SceGsSyncPathGifStatFmt[];
 
 #define GS_REG(a) (*(volatile u32 *)(a)) /* volatile: GS privileged HW MMIO register */
 
@@ -451,31 +451,31 @@ int func_002DA610(int mode, int timeout)
         return 0;
     /* DEBT(GOTO): per-channel timeout messages share one register dump */
     timeout1:
-        msg = D_005764E8;
+        msg = g_SceGsSyncPathDma1TimeoutMsg;
         goto dump; /* DEBT(GOTO): preserve ee-gcc CFG */
     timeout2:
-        msg = D_005765C8;
+        msg = g_SceGsSyncPathDma2TimeoutMsg;
         goto dump; /* DEBT(GOTO): preserve ee-gcc CFG */
     timeout3:
-        msg = D_005765F8;
+        msg = g_SceGsSyncPathVif1TimeoutMsg;
         goto dump; /* DEBT(GOTO): preserve ee-gcc CFG */
     timeout4:
-        msg = D_00576628;
+        msg = g_SceGsSyncPathVu1TimeoutMsg;
         goto dump; /* DEBT(GOTO): preserve ee-gcc CFG */
     timeout5:
-        msg = D_00576650;
+        msg = g_SceGsSyncPathGifTimeoutMsg;
     dump:
         func_002EF240(msg);
-        func_002EF240(D_00576518, GS_REG(0x10009000));
-        func_002EF240(D_00576528, GS_REG(0x10009030));
-        func_002EF240(D_00576538, GS_REG(0x10009010));
-        func_002EF240(D_00576548, GS_REG(0x10009020));
-        func_002EF240(D_00576558, GS_REG(0x1000A000));
-        func_002EF240(D_00576568, GS_REG(0x1000A030));
-        func_002EF240(D_00576578, GS_REG(0x1000A010));
-        func_002EF240(D_00576588, GS_REG(0x1000A020));
-        func_002EF240(D_00576598, GS_REG(0x10003C00));
-        func_002EF240(D_005765B0, GS_REG(0x10003020));
+        func_002EF240(g_SceGsSyncPathD1ChcrFmt, GS_REG(0x10009000));
+        func_002EF240(g_SceGsSyncPathD1TadrFmt, GS_REG(0x10009030));
+        func_002EF240(g_SceGsSyncPathD1MadrFmt, GS_REG(0x10009010));
+        func_002EF240(g_SceGsSyncPathD1QwcFmt, GS_REG(0x10009020));
+        func_002EF240(g_SceGsSyncPathD2ChcrFmt, GS_REG(0x1000A000));
+        func_002EF240(g_SceGsSyncPathD2TadrFmt, GS_REG(0x1000A030));
+        func_002EF240(g_SceGsSyncPathD2MadrFmt, GS_REG(0x1000A010));
+        func_002EF240(g_SceGsSyncPathD2QwcFmt, GS_REG(0x1000A020));
+        func_002EF240(g_SceGsSyncPathVif1StatFmt, GS_REG(0x10003C00));
+        func_002EF240(g_SceGsSyncPathGifStatFmt, GS_REG(0x10003020));
         return -1;
     }
     ret = 0;
@@ -498,7 +498,7 @@ int func_002DA610(int mode, int timeout)
     return ret;
 }
 
-extern char D_00576680[];
+extern char g_SceGsSetDefLoadImageTooBigMsg[];
 
 
 int sceGsSetDefLoadImage(GsLoadImage *p, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h)
@@ -533,7 +533,7 @@ int sceGsSetDefLoadImage(GsLoadImage *p, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 
         break;
     }
     if (qwc > 0x7FFF) {
-        func_002EF240(D_00576680);
+        func_002EF240(g_SceGsSetDefLoadImageTooBigMsg);
         return 0;
     }
     *(u_long128 *)&p->giftag1 = 0;
@@ -582,7 +582,7 @@ int sceGsSetDefStoreImage(GsStoreImage *p, s16 sbp, s16 sbw, s16 spsm, s16 x, s1
     return 7;
 }
 
-extern char D_005767A0[];
+extern char g_SceGsExecLoadImageDmaTimeoutMsg[];
 
 int sceGsExecLoadImage(void *packet, void *src)
 {
@@ -590,7 +590,7 @@ int sceGsExecLoadImage(void *packet, void *src)
 
     while (*(volatile unsigned int *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
         if (timeout++ > 0x1000000U) {
-            func_002EF240(D_005767A0);
+            func_002EF240(g_SceGsExecLoadImageDmaTimeoutMsg);
             return -1;
         }
     }
@@ -603,7 +603,7 @@ int sceGsExecLoadImage(void *packet, void *src)
     *(volatile unsigned int *)0x1000A000 = 0x101; /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
     while (*(volatile unsigned int *)0x1000A000 & 0x100) { /* volatile: DMA D2_CHCR (GIF) (HW MMIO) */
         if (timeout++ > 0x1000000U) {
-            func_002EF240(D_005767A0);
+            func_002EF240(g_SceGsExecLoadImageDmaTimeoutMsg);
             return -1;
         }
     }
@@ -617,11 +617,11 @@ int sceGsExecLoadImage(void *packet, void *src)
     return 0;
 }
 
-extern char D_005767E0[];
-extern char D_00576818[];
-extern char D_00576848[];
-extern char D_00576888[];
-extern u_long128 D_00566240;
+extern char g_SceGsStoreImageDma1ErrMsg[];
+extern char g_SceGsExecStoreImageGsTimeoutMsg[];
+extern char g_SceGsStoreImageDma1FromGsErrMsg[];
+extern char g_SceGsStoreImageVif1DataErrMsg[];
+extern u_long128 g_SceGsStoreImagePath3Unmask;
 unsigned long GsGetIMR(void);
 unsigned long _libgraph_GsPutIMR(unsigned long mask) __asm__("GsPutIMR");
 
@@ -752,7 +752,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
 
     while (*(volatile u32 *)0x10009000 & 0x100) { /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
         if (timeout++ > 0x1000000U) {
-            func_002EF240(D_005767E0);
+            func_002EF240(g_SceGsStoreImageDma1ErrMsg);
             return -1;
         }
     }
@@ -769,15 +769,15 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
 
     while (*(volatile u32 *)0x10009000 & 0x100) { /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
         if (timeout++ > 0x1000000U) {
-            func_002EF240(D_005767E0);
+            func_002EF240(g_SceGsStoreImageDma1ErrMsg);
             return -1;
         }
     }
 
     while ((*(volatile unsigned long *)0x12001000 & 2) == 0) { /* volatile: GS CSR (HW MMIO) */
         if (timeout++ > 0x1000000U) {
-            func_002EF240(D_00576818);
-            *(volatile u_long128 *)0x10005000 = D_00566240; /* volatile: VIF1_FIFO (HW MMIO) */
+            func_002EF240(g_SceGsExecStoreImageGsTimeoutMsg);
+            *(volatile u_long128 *)0x10005000 = g_SceGsStoreImagePath3Unmask; /* volatile: VIF1_FIFO (HW MMIO) */
             return -1;
         }
     }
@@ -795,7 +795,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
         *(volatile u32 *)0x10009000 = 0x100; /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
         while (*(volatile u32 *)0x10009000 & 0x100) { /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
             if (timeout++ > 0x1000000U) {
-                func_002EF240(D_00576848);
+                func_002EF240(g_SceGsStoreImageDma1FromGsErrMsg);
                 *(volatile unsigned long *)0x12001000 = 0x100; /* volatile: GS CSR (HW MMIO) */
                 *(volatile unsigned long *)0x12001040 = 0; /* volatile: GS BUSDIR (HW MMIO) */
                 *(volatile u32 *)0x10003000 = 1; /* volatile: GIF_CTRL (HW MMIO) */
@@ -810,7 +810,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
         do {
             while ((*(volatile u32 *)0x10003C00 & 0x1F000000) == 0) { /* volatile: VIF1_STAT (HW MMIO) */
                 if (timeout++ > 0x1000000U) {
-                    func_002EF240(D_00576888);
+                    func_002EF240(g_SceGsStoreImageVif1DataErrMsg);
                     *(volatile unsigned long *)0x12001000 = 0x100; /* volatile: GS CSR (HW MMIO) */
                     *(volatile unsigned long *)0x12001040 = 0; /* volatile: GS BUSDIR (HW MMIO) */
                     *(volatile u32 *)0x10003000 = 1; /* volatile: GIF_CTRL (HW MMIO) */
@@ -826,7 +826,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
     if (rem_bytes != 0) {
         while ((*(volatile u32 *)0x10003C00 & 0x1F000000) == 0) { /* volatile: VIF1_STAT (HW MMIO) */
             if (timeout++ > 0x1000000U) {
-                func_002EF240(D_00576888);
+                func_002EF240(g_SceGsStoreImageVif1DataErrMsg);
                 *(volatile unsigned long *)0x12001000 = 0x100; /* volatile: GS CSR (HW MMIO) */
                 *(volatile unsigned long *)0x12001040 = 0; /* volatile: GS BUSDIR (HW MMIO) */
                 *(volatile u32 *)0x10003000 = 1; /* volatile: GIF_CTRL (HW MMIO) */
@@ -841,7 +841,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
         for (h_aligned = 0; h_aligned < pad_qwc; h_aligned++) {
             while ((*(volatile u32 *)0x10003C00 & 0x1F000000) == 0) { /* volatile: VIF1_STAT (HW MMIO) */
                 if (timeout++ > 0x1000000U) {
-                    func_002EF240(D_00576888);
+                    func_002EF240(g_SceGsStoreImageVif1DataErrMsg);
                     *(volatile unsigned long *)0x12001000 = 0x100; /* volatile: GS CSR (HW MMIO) */
                     *(volatile unsigned long *)0x12001040 = 0; /* volatile: GS BUSDIR (HW MMIO) */
                     *(volatile u32 *)0x10003000 = 1; /* volatile: GIF_CTRL (HW MMIO) */
@@ -857,7 +857,7 @@ int sceGsExecStoreImage(GsStoreImage *sp, void *destination)
     *(volatile unsigned long *)0x12001040 = 0; /* volatile: GS BUSDIR (HW MMIO) */
     _libgraph_GsPutIMR(old_imr);
     {
-        u_long128 flush = D_00566240;
+        u_long128 flush = g_SceGsStoreImagePath3Unmask;
         *(volatile unsigned long *)0x12001000 = 2; /* volatile: GS CSR (HW MMIO) */
         *(volatile u_long128 *)0x10005000 = flush; /* volatile: VIF1_FIFO (HW MMIO) */
     }
@@ -958,9 +958,9 @@ int sceDmaReset(int mode)
 
 int func_002DB7E0(int v)
 {
-    int old = D_00566278;
+    int old = g_SceDmaDebugLevel;
 
-    D_00566278 = v;
+    g_SceDmaDebugLevel = v;
     return old;
 }
 
@@ -977,9 +977,9 @@ typedef struct DmaEnv {
     u32 rbsiz;
 } DmaEnv;
 
-extern u8 D_005662B8[];
-extern u8 D_005662C8[];
-extern u8 D_005662D8[];
+extern u8 g_SceDmaStsTable[];
+extern u8 g_SceDmaStdTable[];
+extern u8 g_SceDmaMfdTable[];
 
 int sceDmaPutEnv(void *arg)
 {
@@ -1003,9 +1003,9 @@ int sceDmaPutEnv(void *arg)
     if (env->rcycle >= 7) {
         return -4;
     }
-    ctrl = (ctrl & 0xFFFFFFCF) | (D_005662B8[env->sts] << 4);
-    ctrl = (ctrl & 0xFFFFFF3F) | (D_005662C8[env->std] << 6);
-    ctrl = (ctrl & 0xFFFFFFF3) | (D_005662D8[env->mfd] << 2);
+    ctrl = (ctrl & 0xFFFFFFCF) | (g_SceDmaStsTable[env->sts] << 4);
+    ctrl = (ctrl & 0xFFFFFF3F) | (g_SceDmaStdTable[env->std] << 6);
+    ctrl = (ctrl & 0xFFFFFFF3) | (g_SceDmaMfdTable[env->mfd] << 2);
     if (env->rcycle != 0) {
         ctrl |= 2;
         ctrl = (ctrl & 0xFFFFFCFF) | ((env->rcycle - 1) << 8);
@@ -1021,12 +1021,12 @@ int sceDmaPutEnv(void *arg)
     *(volatile u32 *)0x1000E030 = sqwc; /* volatile: DMA D_SQWC (HW MMIO) */
     *(volatile u32 *)0x1000E050 = rbadr; /* volatile: DMA D_RBOR (HW MMIO) */
     *(volatile u32 *)0x1000E040 = rbsiz; /* volatile: DMA D_RBSR (HW MMIO) */
-    D_005662E8 = *(R7Blk20 *)env;
+    g_SceDmaEnv = *(R7Blk20 *)env;
     return 0;
 }
 
 R7Blk20 *sceDmaGetEnv(R7Blk20 *d)
 {
-    *d = D_005662E8;
+    *d = g_SceDmaEnv;
     return d;
 }

@@ -122,7 +122,7 @@ void SndStandbyBattleWave(SqsBankHdr *bank, int size)
 void SndSortCommonWave(void *p)
 {
     if (p == 0) {
-        p = D_00565F28;
+        p = g_SndDefaultCommonWaveList;
     }
     func_00251D10((int)p); /* DEBT(CAST): the RPC argument slots of SqsIopCommandAppend are plain ints */
 }
@@ -133,7 +133,7 @@ void SndSetWaveData(s16 *arg0)
     s16 *p;
 
     if (arg0 == 0) {
-        arg0 = (s16 *)D_00565F28;
+        arg0 = (s16 *)g_SndDefaultCommonWaveList;
     }
     D_0078BA1C = 1;
     p = arg0;

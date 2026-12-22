@@ -54,7 +54,7 @@ void TkMenuCtrlWorldMap(Task *o)
         }
         break;
     case 8:
-        TOSeqStopScene(1, D_005712E0);
+        TOSeqStopScene(1, g_TOMenuWorldMapSeqScene30);
         TkMenuWorldMapWindowSetWord68(-6);
         *state = 9;
         break;
@@ -88,7 +88,7 @@ Task * TOMenuOpenWorldMapWindow(void)
 {
     Task *t = TkMenuMainAllocWindow();
 
-    D_00693360 = t;
+    g_TOMenuWorldMapTask = t;
     t->canClose = 0;
     {
         s32 *step = &t->control.step;
@@ -109,9 +109,9 @@ Task * TOMenuOpenWorldMapWindow(void)
 
 void MenuWorldMap_CloseWindow(void)
 {
-    if (D_00693360 != 0) {
-        D_00693360->closeRequested = 1;
-        D_00693360 = 0;
+    if (g_TOMenuWorldMapTask != 0) {
+        g_TOMenuWorldMapTask->closeRequested = 1;
+        g_TOMenuWorldMapTask = 0;
     }
 }
 
@@ -155,8 +155,8 @@ void TOMenuDrawWorldMapWindow(Task *t)
         if (mx != 0 || my != 0) {
             mx /= 2;
             my = my / 2 - 0x10;
-            TOSeqStartScene(1, D_005712E0);
-            TOSeqSetScenePosByName(1, D_005712E0, mx, my);
+            TOSeqStartScene(1, g_TOMenuWorldMapSeqScene30);
+            TOSeqSetScenePosByName(1, g_TOMenuWorldMapSeqScene30, mx, my);
         }
         if (g_TkMenuMainPlateAX < g_TkMenuMainPlateBX) {
             minx = g_TkMenuMainPlateAX;
@@ -177,10 +177,10 @@ void TOMenuDrawWorldMapWindow(Task *t)
 
 s32 TkMenuWorldMapWindowWord64(void)
 {
-    return MENU_MAP(D_00693360)->alpha;
+    return MENU_MAP(g_TOMenuWorldMapTask)->alpha;
 }
 
 void TkMenuWorldMapWindowSetWord68(s32 v)
 {
-    MENU_MAP(D_00693360)->alphaStep = v;
+    MENU_MAP(g_TOMenuWorldMapTask)->alphaStep = v;
 }

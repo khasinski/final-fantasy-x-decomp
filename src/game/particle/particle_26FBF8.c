@@ -29,7 +29,7 @@ void pppSRandUpFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     float *v;
     float *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandUpFV_Draw(k->range);
@@ -73,7 +73,7 @@ void pppSRandDownFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     float *v;
     float *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandDownFV_Draw(k->range);
@@ -119,7 +119,7 @@ void pppSRandCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     float *v;
     u8 *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandCV_Draw(k->range);
@@ -160,7 +160,7 @@ void pppSRandUpCV(ScriptWork *base, ParticleKeyByte *k, T6_PrEnt *ctx)
     float *v;
     u8 *dst;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             v = SLOT_WORK(float, base, ctx, 0);
             v[0] = pppSRandUpCV_Draw(k->range);

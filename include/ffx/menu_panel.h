@@ -14,15 +14,15 @@ extern s8 g_BtlDebugAlwaysHit;
 extern s8 g_BtlDebugNoCost;
 extern s8 g_BtlDebugAlwaysCrit;
 extern s8 g_BtlDebugDamage1;
-extern s8 D_0031732F;
-extern s8 D_00317330;
+extern s8 g_BtlDebugDamage10000;
+extern s8 g_BtlDebugDamage100000;
 extern s8 g_BtlDebugRareSteal;
 extern s8 g_BtlDebugApX100;
 extern s8 g_BtlDebugGilX100;
 extern s8 g_BtlNoOverkill;
 extern s8 g_BtlMenuSkipAll;
 extern u8 g_BtlFirstAttackSet;
-extern u8 D_0031EAC9;
+extern u8 g_SavePartySlot0Weapon;
 
 /* colour/alpha pairs for the four draw styles of TOAdpShapeByKind */
 extern int g_TOSeqShapeKindGroup0ColorA;
@@ -92,7 +92,7 @@ void TOMkpPadButtonData(int a, int b, int c);
 
 extern s16 g_TOBtlLibraWinRectX;
 extern s16 g_TOBtlLibraWinRectY;
-extern char D_00570F10[]; /* string in rodata */
+extern char g_TOBtlLibraSeqBlib[]; /* string in rodata */
 
 void TOPlaceMessageWindow(int id, int x, int y, int w, int h);
 void TODVDFileStartRead(int group, int id, void *buffer);
@@ -116,19 +116,19 @@ typedef struct S4Req {
     s32 w30;
 } S4Req;
 
-extern u8 D_0067A5A0[];
+extern u8 g_TOFont0PixelBuf[];
 extern u8 g_TOFontPixelBuf[];
-extern u8 D_0068E5A0[];
-extern u8 D_0068EA60[];
-extern u8 D_0068EBE0[];
-extern u8 D_0068ED60[];
-extern u8 D_0068E990[];
+extern u8 g_TOFont0Widths[];
+extern u8 g_TOFont1Widths[];
+extern u8 g_TOFont2Widths[];
+extern u8 g_TOFont3Widths[];
+extern u8 g_TOFont4Widths[];
 
 extern s8 g_TOBtlAuronLimitSuccess;
 extern s8 g_TOBtlTidusLimitSuccess;
-extern char D_00570F90[];
-extern char D_00570F98[];
-extern char D_00571028[];
+extern char g_TOBtlAuronLimitSeqBauro[];
+extern char g_TOBtlAuronLimitSeqBauro2[];
+extern char g_TOBtlTidusLimitSeqBtidu[];
 int MsMenuLimitSetRequest(int a, int b, float x, float y);
 void SndPlayClick(u32 a);
 
@@ -149,7 +149,7 @@ void TOBtlCtrlInfoWinMes(void);
 void TOControlMsSetMenuCommand(void);
 
 /* Text panel resource id, origin, and dimensions used by _TOBtlDrawLibraRight. */
-extern s16 D_006925C2;
+extern s16 g_TOBtlLibraChr;
 extern s16 g_TOBtlLibraRightRectX, g_TOBtlLibraRightRectY, g_TOBtlLibraRightRectW, g_TOBtlLibraRightRectH;
 
 #endif

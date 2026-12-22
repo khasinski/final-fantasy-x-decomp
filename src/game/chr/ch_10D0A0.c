@@ -9,25 +9,25 @@
 #include "ffx/atel_actor_table.h"
 
 
-extern char D_00569618[];
+extern char g_ChrVu1Label[];
 extern void func_0011EDA8(int addr, int size, void *p);
 extern void func_00123C6C(void);
 
 int func_0010D008(void)
 {
-    func_0011EDA8(0x1100C000, 0x4000, D_00569618);
+    func_0011EDA8(0x1100C000, 0x4000, g_ChrVu1Label);
     SYNC();
     EI();
     func_00123C6C();
     return 0;
 }
 
-extern volatile int D_003036F4; /* volatile: VIF1 interrupt counter */
+extern volatile int g_ChrVif1ChainEndCount; /* volatile: VIF1 interrupt counter */
 
 int func_0010D048(void)
 {
     if ((*(volatile u32 *)0x10009000 & 0xFFFF0000) == 0xF0000000) { /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
-        D_003036F4++;
+        g_ChrVif1ChainEndCount++;
         func_0011ACD8();
     }
     SYNC();
@@ -212,7 +212,7 @@ void Sg_GsClear(int fbp, int fbw, int h, int rgba)
     Sg_GsEnd();
 }
 
-extern void *D_00303704;
+extern void *g_ChrShadowHideFlagPtr;
 /* DEBT(CAST) */ /* DEBT(GOTO) */
 int Ch_IsShadowHidden(u8 *chr)
 {
@@ -222,7 +222,7 @@ int Ch_IsShadowHidden(u8 *chr)
 
     p = (u8 *)TkGetSaveEventAddress();
     ptr = p + 0xD2;
-    D_00303704 = ptr;
+    g_ChrShadowHideFlagPtr = ptr;
     *(void **)0x00100000 = ptr;
     if (MsBattleCheck() == 0 || (c = (s8)chr[0x192]) == 2) {
 zero:

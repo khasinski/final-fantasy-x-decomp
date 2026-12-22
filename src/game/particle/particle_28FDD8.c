@@ -36,7 +36,7 @@ void pppKeShpTail3X(ScriptWork *base, TailKey *ev, T6_PrEnt *ctx)
 {
     TailWork *w;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     w = SLOT_WORK(TailWork, base, ctx, 0);
@@ -78,8 +78,8 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
      * VU0_TAIL_SETUP before the renderer uses them. */
     inline void setup(void)
     {
-        TAIL_COPY_MATRIX(buf->view, D_006A39B0);
-        TAIL_COPY_MATRIX(buf->proj, D_006A3A70);
+        TAIL_COPY_MATRIX(buf->view, g_pppWorldViewMatrix);
+        TAIL_COPY_MATRIX(buf->proj, g_pppScreenMatrix);
         buf->out[0].w = 0.0f;
         buf->out[1].w = 0.0f;
         VU0_TAIL_SETUP(buf, base->m10, mng->pose.scale);
@@ -170,9 +170,9 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
         }
         /* the original never builds the third column (vf4) but still projects and stores it: see VU0_TAIL_PROJECT */
         VU0_TAIL_PROJECT();
-        wk.shape.draw.packet = D_006A3BCC;
+        wk.shape.draw.packet = g_pppPacketPtr;
         VU0_TAIL_STORE(buf);
-        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
+        g_pppPacketPtr = op_shape_draw(shape, &wk.shape.draw);
         VU0_TAIL_LOAD_STATE(buf);
     skip:
         if (n == 0) {
@@ -211,7 +211,7 @@ void pppKeShpTail3XDraw(ScriptWork *base, TailMatrixKey *ev, T6_PrEnt *ctx)
     }
 done:
     op_spr_free(sizeof(*buf));
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->time += ev->tail.rate;
     }
 }

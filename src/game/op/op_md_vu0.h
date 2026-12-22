@@ -236,8 +236,8 @@ typedef char OmdDrawRecordCheck[
 #define OP_MD_TRANSFORM_VERTS(omd, req, spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "lui $11, %%hi(D_00703FB0)\n\t" \
-        "addiu $11, $11, %%lo(D_00703FB0)\n\t" \
+        "lui $11, %%hi(g_OpFogParamScale)\n\t" \
+        "addiu $11, $11, %%lo(g_OpFogParamScale)\n\t" \
         "vmove.xyzw $vf28, $vf0\n\t" \
         "lui $9, 0xffff\n\t" \
         "dsrl32 $9, $9, 0\n\t" \
@@ -332,9 +332,9 @@ typedef char OmdDrawRecordCheck[
     __asm__ volatile( \
         ".set noreorder\n\t" \
         ".set noat\n\t" \
-        "lui $8, %%hi(D_003F3900)\n\t" \
+        "lui $8, %%hi(g_OpTexSizeTable)\n\t" \
         "lw $19, 0x10(%0)\n\t" \
-        "addiu $8, $8, %%lo(D_003F3900)\n\t" \
+        "addiu $8, $8, %%lo(g_OpTexSizeTable)\n\t" \
         "lw $9, 0x14(%0)\n\t" \
         "sq $0, %2(%1)\n\t" \
         "ld $2, 0x120(%1)\n\t" \
@@ -1905,7 +1905,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* --- op_md_draw_const_z (planar shadow model renderer) --- */
+/* --- op_md_draw_zbuf (planar shadow model renderer) --- */
 
 /* INLINE_ASM: Transform s16 model vertices through two VU0 matrices into the scratchpad buffers. Evidence: vnop
  * padding for VU0 pipeline hazards; COP2 macro-mode instructions, which ee-gcc never emits; MMI/128-bit instructions;

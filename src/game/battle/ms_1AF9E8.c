@@ -33,8 +33,8 @@ int func_001AFA00(void) {
 void func_001AFA20(int n) {
     if (TODebugGetPadPrintFlag()) {
         if (n < 0) {
-            D_00319464 = (D_00319464 + 1) & 7;
-            n = D_00319464;
+            g_MsDebugFillColor = (g_MsDebugFillColor + 1) & 7;
+            n = g_MsDebugFillColor;
         }
         Sg_MemRelinkHeap0();
         Sg_DebugFill(n);
@@ -70,9 +70,9 @@ int func_001B0FE8(void);
 void func_0010AE48(void);
 s32 MsAtelRequestSystemCheckExe(int, int, Actor *, int *);
 
-extern int D_0065FF78;
-extern int D_0065FF7C;
-extern int D_0065FF80;
+extern int g_MsMonIconCount14;
+extern int g_MsMonIconCount15;
+extern int g_MsMonIconCount16;
 void MsBtlReadCueRegist(int a, int b, int c, int d, int e);
 
 void MsBtlReadManage(void)
@@ -136,8 +136,8 @@ void MsBtlReadManage(void)
             D_003172F0.firstAttackMode = D_003172F0.f53;
         }
         SndSetReverbPlaySwitch(D_003172F0.sceneBanks[1].scene->b1 == 1);
-        if ((u32)D_003194D0.menu.battleCount < 0xFFFFFFFU && D_003172F0.f2115 != 2) {
-            D_003194D0.menu.battleCount++;
+        if ((u32)g_SaveData.menu.battleCount < 0xFFFFFFFU && D_003172F0.f2115 != 2) {
+            g_SaveData.menu.battleCount++;
         }
         MsAtelRequestCamera(0, 0xFF, 0x18, 0xFFFF, 0, 1, 0, 0);
         D_003172F0.f49 = 0x3C;
@@ -180,9 +180,9 @@ void MsBtlReadManage(void)
         MsBtlReadMonster();
         break;
     case 14:
-        D_0065FF78 = 0;
-        D_0065FF7C = 0;
-        D_0065FF80 = 0;
+        g_MsMonIconCount14 = 0;
+        g_MsMonIconCount15 = 0;
+        g_MsMonIconCount16 = 0;
         for (i = 0; i < 8; i++) {
             id = i + 20;
             c = MsGetChr(id);
@@ -262,7 +262,7 @@ void MsActionInit(void);
 void MsSetRamChrData(void);
 void MsBtlBridgeEvent2Btl(void);
 void AtelEventRemoveForBattle(int v);
-extern char D_0056E230[];
+extern char g_MsMonDataMemLabel[];
 void MsBtlReadMonsterDone(CdReadRequest *req);
 
 int MsBtlReadSetScene(void) {
@@ -345,7 +345,7 @@ int MsBtlReadMonster(void) {
                 }
                 if (buf == 0) {
                     Sg_MemSetAlign(0x40);
-                    buf = user_malloc(sz, 5, D_0056E230, -1);
+                    buf = user_malloc(sz, 5, g_MsMonDataMemLabel, -1);
                     sp0.key = i;
                     m->file.buffer = buf;
                     D_003172F0.f5A = i + 1;
@@ -390,7 +390,7 @@ void Mon_AttachData(int id) {
     g_BtlMonScriptBinCount++;
 }
 
-extern char D_0056E240[];
+extern char g_MsMonsterNameFmt[];
 void MsCheckStatus(void);
 void MsSetRamMonData(void);
 int MsSetFirstCTB(int v);
@@ -407,7 +407,7 @@ void Mon_LoadAll(void) {
 
         if (c->file.buffer != 0) {
             n++;
-            func_002F0008(name, D_0056E240, c->fE & 0x3FF);
+            func_002F0008(name, g_MsMonsterNameFmt, c->fE & 0x3FF);
             MsAtelRegist(1, name, c->battleScript);
         }
         i++;
@@ -490,7 +490,7 @@ int MsCDreadWeapon(int id, BtlChr *c, int mode) {
         }
         sz = GetCD()->f14(file);
         Sg_MemSetAlign(0x40);
-        buf = user_malloc(sz, 5, D_0056E248, id);
+        buf = user_malloc(sz, 5, g_MsReadWeaponMemLabel, id);
         sp0.key = id;
         c->file.buffer = buf;
         sp0.value = mode;
@@ -551,7 +551,7 @@ void MsBtlReadScene(int arg) {
     GetCD()->f10(0x29);
     sz = GetCD()->f14(arg);
     Sg_MemSetAlign(0x40);
-    g_MsBtlReadSoundBank = user_malloc(sz, 5, D_0056E258, -1);
+    g_MsBtlReadSoundBank = user_malloc(sz, 5, g_MsFootDataMemLabel, -1);
     GetCD()->readFile(arg, g_MsBtlReadSoundBank, MsBtlReadSceneDone, 0);
 }
 
@@ -651,16 +651,16 @@ void MsBtlReadMonsterProcess(int id, int mode) {
         if (c->fA97 != 0) {
             switch (c->params.f282) {
             case 0x14:
-                c->params.f283 = D_0065FF78;
-                D_0065FF78++;
+                c->params.f283 = g_MsMonIconCount14;
+                g_MsMonIconCount14++;
                 break;
             case 0x15:
-                c->params.f283 = D_0065FF7C;
-                D_0065FF7C++;
+                c->params.f283 = g_MsMonIconCount15;
+                g_MsMonIconCount15++;
                 break;
             case 0x16:
-                c->params.f283 = D_0065FF80;
-                D_0065FF80++;
+                c->params.f283 = g_MsMonIconCount16;
+                g_MsMonIconCount16++;
                 break;
             case 0x17:
                 c->params.f283 = 0;
@@ -723,7 +723,7 @@ int MsPlaceMonsters(void) {
 }
 
 u8 MsBtlReadCueLevel(void) {
-    return D_00318A41;
+    return g_BtlReadCueCount;
 }
 
 s32 Ch_DataRead(int id);
@@ -872,7 +872,7 @@ int MsBtlReadCueRegistWeapon(int id) {
     u16 *p;
     u16 v;
     int r = 0;
-    for (p = D_00319468; (v = *p) != 0; p++) {
+    for (p = g_MsBtlReadCueWeaponModels; (v = *p) != 0; p++) {
         if (id == v) {
             r = 1;
             break;

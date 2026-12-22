@@ -66,7 +66,7 @@ u16 *opu_world(ScriptThread *o, u16 *p)
 
 void op_vector_m(void *dst, void *a, void *b);
 void sceVu0CameraMatrix(s32 arg0, float *arg1, void *arg2, s32 *arg3);
-extern float D_0054B7A0[];
+extern float g_OpuLocalEtcUpVec[];
 
 u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
 {
@@ -112,7 +112,7 @@ u16 *opu_local_etc(ScriptThread *s2, u16 *s4)
     if ((s16)s2->flags & 0x8000) {
         op_mul_m(s3->data.localMatrix, s2->localMatrix, s0);
     } else if (s2->flags & 0x200) {
-        sceVu0CameraMatrix((s32)(s3->data.localMatrix), (float *)(s3->pos), s2, (s32 *)D_0054B7A0);
+        sceVu0CameraMatrix((s32)(s3->data.localMatrix), (float *)(s3->pos), s2, (s32 *)g_OpuLocalEtcUpVec);
     } else {
         op_m_copy(s3->data.localMatrix, s0);
     }
@@ -267,9 +267,9 @@ u16 *ope_md(ScriptThread *thread, u16 *op)
 void op_md_tex0_change_tbp_cbp(OmdH *a0, u16 a1, u16 a2);
 void op_md_tex0_reset(void *md, u64 tex0);
 void opus_md_tex0_reset_multi(Oef2Hdr *a, int lo, int hi, u64 arg);
-extern int D_00373684;
-extern float D_004F4010[];
-extern float D_004F3FD0[];
+extern int g_OpuMdEtcVnIndexDone;
+extern float g_OpScreenMatrix[];
+extern float g_OpCameraMatrix[];
 
 static inline u64 opuReadTex0(const s16 *words)
 {
@@ -327,20 +327,20 @@ u16 *opu_md_etc(ScriptThread *th, u16 *pc)
     case 0x5000: {
         void *m = op_oef2_a_get(res, 4, (s16)pc[1]);
         void *m40, *mC0, *loc;
-        if (D_00373684 == 0) {
+        if (g_OpuMdEtcVnIndexDone == 0) {
             int t;
             op_md_vn_index(m, (void *)0x6800000, (void *)0x6C00000);
-            t = D_00373684 + 1;
-            D_00373684 = t;
+            t = g_OpuMdEtcVnIndexDone + 1;
+            g_OpuMdEtcVnIndexDone = t;
         }
         m40 = th->m40[0];
         mC0 = th->mC0[0];
         pc += 2;
         op_unit_m_scale(th, sub->params[0].w * 0.000000476837158203125f);
         loc = opus_local_get(th, sub);
-        op_mul_m(m40, D_004F4010, D_004F3FD0);
+        op_mul_m(m40, g_OpScreenMatrix, g_OpCameraMatrix);
         op_mul_m(mC0, loc, th);
-        op_mul_m(mC0, D_004F4010, mC0);
+        op_mul_m(mC0, g_OpScreenMatrix, mC0);
         opu_md_etc_draw(m, mC0, th, m40, th->pool.slots.workBuffer);
         break;
     }
@@ -476,9 +476,9 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
 
     if (sub->drawSelector == OPUS_PARTICLE_DRAW) {
         if (th->updatesPaused != 0) {
-            D_006A3BC4 = -1;
+            g_pppUpdatePaused = -1;
         } else {
-            D_006A3BC4 = 0;
+            g_pppUpdatePaused = 0;
         }
         g_pppChrScale.x = 1.0f;
         g_pppChrScale.y = 1.0f;
@@ -522,33 +522,33 @@ u16 *opu_part_run(ScriptThread *th, u16 *pc)
         sceVu0ScaleVector(p->pose.scale, e, sub->data.particle.scale * sub->params[0].w * 0.00390625f);
         pppSetMatrix_p(p);
         loc = opus_local_get(th, sub);
-        op_m_copy(D_006A3970, loc);
+        op_m_copy(g_pppCameraMatrix, loc);
         {
             register u_long128 *cp __asm__("$6");
             u_long128 *cq;
             if (sub->matrixFlags & OPUS_ALT_MATRIX) {
-                cp = (u_long128 *)D_004F4050;
-                cq = (u_long128 *)D_006A3A70;
+                cp = (u_long128 *)g_OpViewScreenMatrix;
+                cq = (u_long128 *)g_pppScreenMatrix;
                 OPU_PART_M_COPY(cq, cp);
             } else {
                 cq = (u_long128 *)th->m2C0;
-                cp = (u_long128 *)D_006A3A70;
+                cp = (u_long128 *)g_pppScreenMatrix;
                 __asm__("" : "+r"(cq)); /* DEBT(ORDER): compute both addresses before the quad loads */
                 OPU_PART_M_COPY(cp, cq);
             }
         }
-        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
-            D_006A3BCC = (u8 *)D_003F3950;
+            g_pppPacketPtr = (u8 *)g_OpGlobalPacketCursor;
         } else {
-            D_006A3BCC = th->pool.packetCursor;
+            g_pppPacketPtr = th->pool.packetCursor;
         }
         r = th->pool.callbacks->pool.runParticle(th->sub);
         if (sub->flags.mode & OPUS_GLOBAL_PACKET) {
-            D_003F3950 = (int)D_006A3BCC;
+            g_OpGlobalPacketCursor = (int)g_pppPacketPtr;
         } else {
-            th->pool.packetCursor = D_006A3BCC;
+            th->pool.packetCursor = g_pppPacketPtr;
         }
         if (r == 0) {
             goto next; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -746,7 +746,7 @@ do_jack:
 float Ch_GetDataScale(Chr *chr);
 int op_irandom_p(int n);
 extern float eff_sin_t[];
-extern u8 D_00373688[];
+extern u8 g_OpuVEnBoneAxisOrderTable[];
 
 u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
 {
@@ -924,12 +924,12 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
             u8 *p2;
             float *fp;
 
-            p0 = D_00373688 + oidx;
+            p0 = g_OpuVEnBoneAxisOrderTable + oidx;
             i1 = oidx + 1;
             r2_7_1 = *p0;
-            p1 = i1 + D_00373688;
+            p1 = i1 + g_OpuVEnBoneAxisOrderTable;
             i2 = oidx + 2;
-            p2 = i2 + D_00373688;
+            p2 = i2 + g_OpuVEnBoneAxisOrderTable;
             fp = &pC0[r2_7_1];
             *fp = th->result.vectors[0].x;
             r2_7_1 = *p1;

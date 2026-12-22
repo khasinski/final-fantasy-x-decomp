@@ -22,10 +22,10 @@
 #undef op_deg_get
 #undef TkRestartSyncH
 
-extern int D_003730F8[];
-extern int D_00551BD0;
-extern int D_00551BD4;
-extern int D_003F394C;
+extern int g_OpUserNameYonishi[];
+extern int g_OpFrameCounter;
+extern int g_OpFrameCounter2;
+extern int g_OpGlobalPacketBufPtr;
 
 int TkGetControlerHist(s32 a, s32 b, s32 c);
 void op_pad_set(int a, int b, u16 c);
@@ -42,7 +42,7 @@ int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
 
 extern s32 g_OpInitFfxDone;
 extern u8 g_OpEncounterOef2Buf[];
-extern char D_005744B0[];
+extern char g_OpInitTestStr[];
 void ops_init_work(void);
 void func_206B608(void);
 void func_206A6B0(void);
@@ -136,7 +136,7 @@ void op_init_ffx(void)
     if (g_OpRuntimeState.w1C != 0) {
         func_002B4220(0x3000);
         func_002B4340();
-        op_num(D_005744B0);
+        op_num(g_OpInitTestStr);
         op_num_xy_set(0x10, 0x10);
         func_002B4520(0x70000000);
         func_002B42E0(0);
@@ -191,7 +191,7 @@ void ops_init_work(void)
     g_OpRuntimeState.userNameMatch = 0;
     if (name != 0) {
         for (i = 0; i < 7; i++) {
-            if (D_003730F8[i] != *name) {
+            if (g_OpUserNameYonishi[i] != *name) {
                 return;
             }
             name++;
@@ -218,8 +218,8 @@ void op_loop_ffx_after(void)
     s32 dc;
     SgDBuffDc *blk;
 
-    D_00551BD0++;
-    D_00551BD4++;
+    g_OpFrameCounter++;
+    g_OpFrameCounter2++;
     blk = Sg_GetDBuffDC(&dc);
     local.page[0].draw = blk->page[0].draw[0];
     local.page[1].draw = blk->page[1].draw[0];
@@ -228,7 +228,7 @@ void op_loop_ffx_after(void)
     op_pad_set(1, 0, TkGetControlerHist(1, 0, 0) & 0xFFFF);
     func_002B2298();
     g_OpEffectPacketCursor = g_OpEffectPacketBufPtr;
-    D_003F3950 = D_003F394C;
+    g_OpGlobalPacketCursor = g_OpGlobalPacketBufPtr;
     if (g_OpRuntimeState.mirror != 0) {
         opu_debug_check();
         if (g_OpRuntimeState.mirror != 0) {
@@ -237,17 +237,17 @@ void op_loop_ffx_after(void)
     }
 }
 
-extern s16 D_00551C90;
-extern char D_005744B8[];
-extern char D_005744C8[];
-extern char D_005744D8[];
-extern char D_005744F0[];
-extern char D_00574508[];
-extern char D_00574520[];
-extern char D_00574538[];
-extern char D_00574550[];
-extern char D_00574568[];
-extern char D_00574578[];
+extern s16 g_OpLoopEndSyncH;
+extern char g_OpLoopEndOverlayMsg[];
+extern char g_OpLoopEndSoundWaitMsg[];
+extern char g_OpLoopEndSepCountFmt[];
+extern char g_OpLoopEndSepTransFmt[];
+extern char g_OpLoopEndStreamCue1Msg[];
+extern char g_OpLoopEndStreamCue0Msg[];
+extern char g_OpLoopEndStreamTrans1Msg[];
+extern char g_OpLoopEndStreamTrans0Msg[];
+extern char g_OpLoopEndTextureWaitMsg[];
+extern char g_OpLoopEndPrayEffectWaitMsg[];
 void TkFlushSyncH(int);
 int TkGetSyncH(int);
 int TkRestartSyncH(int);
@@ -276,7 +276,7 @@ void op_loop_end_ffx(void)
 
         TkFlushSyncH(3);
         sync = TkGetSyncH(3);
-        D_00551C90 = sync;
+        g_OpLoopEndSyncH = sync;
         TkRestartSyncH(3);
         func_206C3F8(opd_heap_seg_size_sum((u8 *)g_OpusResidentStorage.header.pool.heap), 0x60000, 0x800);
         heap = &g_OpPartHeapMgr.main;
@@ -314,31 +314,31 @@ void op_loop_end_ffx(void)
     if (D_00703FF0.b[0xA] != 0 && TODebugGetPadPrintFlag() != 0) {
         char *p;
 
-        p = buf + func_002F0008(buf, D_005744B8);
+        p = buf + func_002F0008(buf, g_OpLoopEndOverlayMsg);
         cue = op_oef2_sound_cue_check(0xFFFF);
         if (cue != 0) {
-            p += func_002F0008(p, D_005744C8);
-            p += func_002F0008(p, D_005744D8, D_006EA790.count);
-            p += func_002F0008(p, D_005744F0, D_006EA790.phase);
+            p += func_002F0008(p, g_OpLoopEndSoundWaitMsg);
+            p += func_002F0008(p, g_OpLoopEndSepCountFmt, D_006EA790.count);
+            p += func_002F0008(p, g_OpLoopEndSepTransFmt, D_006EA790.phase);
             if (cue & 0x1000) {
                 if (cue & 1) {
-                    p += func_002F0008(p, D_00574508);
+                    p += func_002F0008(p, g_OpLoopEndStreamCue1Msg);
                 } else {
-                    p += func_002F0008(p, D_00574520);
+                    p += func_002F0008(p, g_OpLoopEndStreamCue0Msg);
                 }
             } else if (cue & 0x2000) {
                 if (cue & 1) {
-                    p += func_002F0008(p, D_00574538);
+                    p += func_002F0008(p, g_OpLoopEndStreamTrans1Msg);
                 } else {
-                    p += func_002F0008(p, D_00574550);
+                    p += func_002F0008(p, g_OpLoopEndStreamTrans0Msg);
                 }
             }
         }
         if (op_oef2_tex_clut_cue_check(0xFFFF) != 0) {
-            p += func_002F0008(p, D_00574568);
+            p += func_002F0008(p, g_OpLoopEndTextureWaitMsg);
         }
         if (D_00703FF0.b[1] != 0) {
-            func_002F0008(p, D_00574578);
+            func_002F0008(p, g_OpLoopEndPrayEffectWaitMsg);
         }
         TODapsSetPos(0x10, 0x28);
         TODapsString(buf);
@@ -381,8 +381,8 @@ u8 *op_heap_init(u8 *buf, int size)
     return end;
 }
 
-extern char D_00574590[];
-extern char D_005745B8[];
+extern char g_OpMallocHeapOverMsg[];
+extern char g_OpFreeNoAddressMsg[];
 
 void *op_malloc(void *a, int size)
 {
@@ -415,7 +415,7 @@ void *op_malloc(void *a, int size)
             prev_idx = (heap - (u8 *)seg) / 16;
             start = seg->end;
             if (start + size >= heap) {
-                DebugPrintf(D_00574590);
+                DebugPrintf(g_OpMallocHeapOverMsg);
                 *(int *)0 = 0;
             }
             break;
@@ -489,7 +489,7 @@ void op_free(void *a, void *ptr)
             return;
         }
     }
-    DebugPrintf(D_005745B8);
+    DebugPrintf(g_OpFreeNoAddressMsg);
     *(void **)0 = ptr;
 }
 
@@ -607,7 +607,7 @@ void op_dvd_debug_print(int a)
 {
     char buf[1024];
 
-    func_002F0008(buf, D_005745E0, a);
+    func_002F0008(buf, g_OpDvdDebugPrintFmt, a);
     AtelPs2DebugString(buf);
 }
 
@@ -615,7 +615,7 @@ void op_dvd_debug_print2(int a)
 {
     char buf[1024];
 
-    func_002F0008(buf, D_005745E0, a);
+    func_002F0008(buf, g_OpDvdDebugPrintFmt, a);
     AtelPs2DebugString2(buf);
 }
 
@@ -953,7 +953,7 @@ check_slots:
     }
 }
 
-extern float D_004F3FD0[];
+extern float g_OpCameraMatrix[];
 struct Vec4;
 void op_apply_m_w1(struct Vec4 *dst, const struct Vec4 *matrix, const struct Vec4 *src);
 float op_length_get(float *, float *);
@@ -971,7 +971,7 @@ int op_3d_vol_pan_get(const float *pos, int vol, int *out_vol)
     int v;
     float deg;
 
-    op_apply_m_w1((struct Vec4 *)v0, (const struct Vec4 *)D_004F3FD0, (const struct Vec4 *)pos);
+    op_apply_m_w1((struct Vec4 *)v0, (const struct Vec4 *)g_OpCameraMatrix, (const struct Vec4 *)pos);
     MMI_SQ_ZERO(0x10, vp);
     f = op_length_get(v0, v1) * s->volumeSlope + s->volumeIntercept;
     if (f > s->maxVolume) {
@@ -1043,7 +1043,7 @@ int op_oef2_se_3d_on(Oef2SoundCue *ent, const float *position, int volumeScale)
             n++;
         }
         if (n == 0) {
-            DebugPrintf(D_005745F0, ent);
+            DebugPrintf(g_OpStreamFalseFmt, ent);
         }
         return 1;
     }
@@ -1107,7 +1107,7 @@ int op_oef2_se_on(Oef2SoundCue *ent, int pan, int volumeScale)
             n++;
         }
         if (n == 0) {
-            DebugPrintf(D_005745F0, ent);
+            DebugPrintf(g_OpStreamFalseFmt, ent);
         }
         return 1;
     }

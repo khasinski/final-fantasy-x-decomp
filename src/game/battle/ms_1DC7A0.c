@@ -91,7 +91,7 @@ int BattleRewards_NewGear(BattleRewards *rewards) {
 int MsGetAbilityGroup(int id)
 {
     if (id != 0) {
-        BattleAutoAbility *e = MsGetExcelData(id & 0xFFF, D_00317364, 0);
+        BattleAutoAbility *e = MsGetExcelData(id & 0xFFF, g_MsRomAbilityTable, 0);
 
         return e->group;
     }
@@ -306,7 +306,7 @@ s32 MsDebugAddWeapon(s32 arg0, s32 arg1, s32 arg2) {
         }
     } else {
         for (var_5 = 0; var_5 < 0xC8; var_5++) {
-            SaveEquipment *temp_2_2 = &D_0031D96C[var_5];
+            SaveEquipment *temp_2_2 = &g_SaveEquipment[var_5];
             if (temp_2_2->occupied == 0) {
                 var_16 = temp_2_2;
                 break;
@@ -336,12 +336,12 @@ void MsFieldItemRead(void) {
     GetCD()->f10(0xD);
     g_MsFieldItemTable0Size = GetCD()->f14(0x19);
     Sg_MemSetAlign(0x40);
-    g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, 5, D_0056F7B8, -1);
+    g_MsFieldItemTable0 = user_malloc(g_MsFieldItemTable0Size, 5, g_MsFieldItemMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable0, g_MsFieldItemTable0Size);
     GetCD()->readFile(0x19, g_MsFieldItemTable0, 0, 0);
     g_MsFieldItemTable1Size = GetCD()->f14(0x1A);
     Sg_MemSetAlign(0x40);
-    g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, 5, D_0056F7C0, -1);
+    g_MsFieldItemTable1 = user_malloc(g_MsFieldItemTable1Size, 5, g_MsFieldItemWeaponMemLabel, -1);
     MsMemCheckRegist(g_MsFieldItemTable1, g_MsFieldItemTable1Size);
     GetCD()->readFile(0x1A, g_MsFieldItemTable1, 0, 0);
 }

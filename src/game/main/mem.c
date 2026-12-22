@@ -62,11 +62,11 @@ char *Sg_MemGetStr(void *p)
     return (char *)(off | v);
 }
 
-extern char D_00569B60[];
-extern char D_00569B68[];
-extern char D_00569B70[];
-extern char D_00569BE8[];
-extern char D_00569C28[];
+extern char g_SgMemLineNumFmt[];
+extern char g_SgMemNameLineFmt[];
+extern char g_SgMemLineStrFmt[];
+extern char g_SgMemNotEnoughFmt[];
+extern char g_SgMemDebugPrefix[];
 
 void Sg_MemSetStr(void *p, u8 *name, s32 line)
 {
@@ -90,7 +90,7 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
         }
 
         if (line > 0) {
-            func_002F0008(linebuf, D_00569B60, line);
+            func_002F0008(linebuf, g_SgMemLineNumFmt, line);
         } else {
             linebuf[0] = 0;
         }
@@ -100,12 +100,12 @@ void Sg_MemSetStr(void *p, u8 *name, s32 line)
             if (off < 0) {
                 off = 0;
             }
-            func_002F0008(buf, D_00569B68, rname + off, sep, linebuf);
+            func_002F0008(buf, g_SgMemNameLineFmt, rname + off, sep, linebuf);
             if (off != 0) {
                 buf[0] = '*';
             }
         } else {
-            func_002F0008(buf, D_00569B70, linebuf);
+            func_002F0008(buf, g_SgMemLineStrFmt, linebuf);
         }
         if ((hdr->info & 0x07FF0000) != 0) {
             func_002EF0D0((void *)((((u32)hdr->info >> 11) & 0xFFE0) | (u32)table), 0, 0x20);
@@ -314,7 +314,7 @@ void _Sg_MemCheckMCBerr(R0Blk *b)
     int v = Sg_MemCheckMCB(b);
 
     if (v) {
-        yiAssert(0, D_00569B78, D_00569B90, v);
+        yiAssert(0, g_SgMemCheckMcbAssertName, g_SgMemMcbBrokenFmt, v);
     }
 }
 
@@ -349,7 +349,7 @@ void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&g_SgMemHeaps[blk->heap_id]);
                     func_0011CB08((R0Blk *)blk, 0);
-                    yiAssert(0, g_SgMemCheckHeapAssertName, D_00569BC0);
+                    yiAssert(0, g_SgMemCheckHeapAssertName, g_SgMemChecksumErrorMsg);
                 }
             }
             if (blk->end != 0) {
@@ -358,7 +358,7 @@ void Sg_MemCheckHeap(struct R0Heap *h, void *b, s32 c)
                     Ch_FunctionHistoryDump();
                     _Sg_MemDump(&g_SgMemHeaps[blk->heap_id]);
                     func_0011CB08((R0Blk *)blk, 0);
-                    yiAssert(0, g_SgMemCheckHeapAssertName, D_00569BD8);
+                    yiAssert(0, g_SgMemCheckHeapAssertName, g_SgMemBrokenMsg);
                 }
             }
             blk = blk->end;
@@ -517,8 +517,8 @@ not_found:
         }
     }
     DebugPrintf(
-        D_00569BE8,
-        (heap_id != 0) ? D_00569C28 : g_SgMemEmptyName,
+        g_SgMemNotEnoughFmt,
+        (heap_id != 0) ? g_SgMemDebugPrefix : g_SgMemEmptyName,
         name,
         Sg_GetFuncName(g_SgMemRtAddr << 2),
         (g_SgMemRtAddr << 2) - Sg_SymGetAddr(),
@@ -678,10 +678,10 @@ void func_0011CA28(void *a, s32 kind)
 
     if (a != 0) {
         if ((blk->flags & 0xF) == 0) {
-            Sg_MemErrMCB(blk, D_00569C30, 0);
+            Sg_MemErrMCB(blk, g_SgMemAlreadyFreeMsg, 0);
         }
         if ((blk->flags & 0xF) != kind && (blk->flags & 0xF) != 0xE && kind != -1) {
-            Sg_MemErrMCB(blk, D_00569C50, 0);
+            Sg_MemErrMCB(blk, g_SgMemOwnerDiffersMsg, 0);
         }
         Sg_MemClearStr(a);
         Sg_MemSetFree(blk);
@@ -738,13 +738,13 @@ void Sg_MemDump(int a)
         _Sg_MemDump(&g_SgMemHeaps[0]);
         break;
     }
-    Cache_Dump(D_00569C70);
+    Cache_Dump(g_SgMemCacheDumpTitle);
 }
 
 void *Sg_MemCache_SerchFree(void *mem)
 {
     R0Blk *blk = (R0Blk *)mem - 1;
-    R0Blk *p = D_005808D8;
+    R0Blk *p = g_SgMemHeap0Last;
 
     while (p != blk) {
         if ((p->flags & 0xF) == 0) {
@@ -907,7 +907,7 @@ void *Sg_MemUsage(s32 *tab)
     s32 kind = 0;
     s32 i;
 
-    Sg_MemCheck(0, D_00569C80, 0x42F);
+    Sg_MemCheck(0, g_SgMemUsageSrcPath, 0x42F);
     for (i = 8; i >= 0; i--) {
         tab[i] = 0;
     }
@@ -1014,14 +1014,14 @@ void *user_aligned_malloc(s32 size, u32 align, s32 heap, u8 *name, s32 line)
         u32 pad = mask - rem - 0xF;
         void *tmp;
 
-        func_002EF240(D_00569CE8, size, p, mask, rem, pad);
+        func_002EF240(g_SgAlignedMallocDebugFmt, size, p, mask, rem, pad);
         func_0011CA28(p, heap1);
         tmp = Sg_MemGet(0, 0, heap1, pad, 0);
         ((void (*)(void))Sg_MemDump)(); /* DEBT(TYPE): Sg_MemDump takes 0 args here */
         p = Sg_MemGet(0, 0, heap1, size, (char *)name);
         func_0011CA28(tmp, heap1);
-        func_002EF240(D_00569D18, p);
-        func_002EF240(D_00569D28);
+        func_002EF240(g_SgAlignedMallocResultFmt, p);
+        func_002EF240(g_SgAlignedMallocNewlineStr);
     }
     Sg_MemSetStr(p, name, line);
     return p;

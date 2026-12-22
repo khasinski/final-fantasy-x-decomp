@@ -29,7 +29,7 @@ char *Msg_Get(int idx, int mode, int which) {
     if (t != 0) {
         t = mode ? AtelGetTextEntryAltString(t, idx) : AtelGetTextEntryString(t, idx);
     } else {
-        t = D_0030B8C0;
+        t = g_AtelEmptyMessage;
     }
     return t;
 }

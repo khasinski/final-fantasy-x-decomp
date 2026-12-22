@@ -72,7 +72,7 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                     func_002DD948(&node->position, &m.r[3]);
                     func_002DD0C0(&D_006A3930, &m);
                     if (node->slotCallbacks != 0) {
-                        D_006A3BC8 = node->slotCallbacks;
+                        g_pppSlotCallbackTable = node->slotCallbacks;
                     }
                     copy_vec(&D_006A3BB0, &node->color);
                     func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);

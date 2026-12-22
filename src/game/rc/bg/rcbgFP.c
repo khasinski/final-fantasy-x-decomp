@@ -206,7 +206,7 @@ W3Obj *rcbgFpGetWork2(int id, int n, int i, int j)
 }
 
 void *rcbgFPm097New(void) {
-    void *p = _rcAlloc(0x40, D_0056DB98, 0x14C);
+    void *p = _rcAlloc(0x40, g_RcbgFPSrcFileName, 0x14C);
 
     rcbgFPm097Init(p);
     return p;
@@ -434,7 +434,7 @@ void rcbgFPm097shibukiProc(R2Obj19B1 *o)
 }
 
 void *rcbgFPm173New(void) {
-    void *p = _rcAlloc(0x28, D_0056DB98, 0x25A);
+    void *p = _rcAlloc(0x28, g_RcbgFPSrcFileName, 0x25A);
 
     rcbgFPm173Init(p);
     return p;
@@ -577,7 +577,7 @@ void rcbgFPm173End(void *p) {
 }
 
 void *rcbgFPm565New(void) {
-    void *p = _rcAlloc(0x10, D_0056DB98, 0x3A3);
+    void *p = _rcAlloc(0x10, g_RcbgFPSrcFileName, 0x3A3);
 
     rcbgFPm565Init(p);
     return p;
@@ -650,7 +650,7 @@ void rcbgFPm565Proc001(void) {
                     pppFpGetMngPtr(e->id, &mng, &obj);
                     if (mng != 0) {
                         pppSetMatrix(mng);
-                        sceVu0MulMatrix(obj->mtx, m, D_006A3930);
+                        sceVu0MulMatrix(obj->mtx, m, g_pppWorldMatrix);
                     }
                 }
             }

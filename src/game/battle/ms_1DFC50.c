@@ -273,7 +273,7 @@ void MsAbilityMapSetCommand(int a, int v)
     }
 }
 
-extern float D_00662FD0[];
+extern float g_BtlBallTargetOfs[];
 
 void func_001E0410(s32 id) {
     float pos[4];
@@ -284,7 +284,7 @@ void func_001E0410(s32 id) {
     for (i = 0; i < 3; i++) {
         c->f50[i] = pos[i];
     }
-    MsGetChrInfo(0xD, c->fA80, 0x10, D_00662FD0);
+    MsGetChrInfo(0xD, c->fA80, 0x10, g_BtlBallTargetOfs);
 }
 
 extern double D_0056F7E8;
@@ -340,7 +340,7 @@ void MsSetBallSpline(int id) {
             }
         } else {
             float d = MsGetMoveTargetPos(id, chr, 12, pos, 0);
-            MsAddPoint(pos, pos, D_00662FD0);
+            MsAddPoint(pos, pos, g_BtlBallTargetOfs);
             if (dmg == 1) {
                 MsVectorNormal2(tmp, chr->f50, pos, d);
                 MsAddPoint(pos, pos, tmp);

@@ -63,8 +63,8 @@ int TOFTCTransfer(FtcHdr *p)
     g_TOFonts[p->h08].width = p->h28;
     g_TOFonts[p->h08].height = p->h2A;
     if (p->h08 == 0) {
-        func_002EEF1C(D_0067A5A0, (u8 *)p + p->w20, p->w24);
-        g_TOFonts[p->h08].pixels = D_0067A5A0;
+        func_002EEF1C(g_TOFont0PixelBuf, (u8 *)p + p->w20, p->w24);
+        g_TOFonts[p->h08].pixels = g_TOFont0PixelBuf;
     }
     if (p->h08 == 4) {
         func_002EEF1C(g_TOFontPixelBuf, (u8 *)p + p->w20, p->w24);
@@ -72,19 +72,19 @@ int TOFTCTransfer(FtcHdr *p)
     }
     switch (p->h08) {
     case 0:
-        g_TOFonts[p->h08].widths = D_0068E5A0;
+        g_TOFonts[p->h08].widths = g_TOFont0Widths;
         break;
     case 1:
-        g_TOFonts[p->h08].widths = D_0068EA60;
+        g_TOFonts[p->h08].widths = g_TOFont1Widths;
         break;
     case 2:
-        g_TOFonts[p->h08].widths = D_0068EBE0;
+        g_TOFonts[p->h08].widths = g_TOFont2Widths;
         break;
     case 3:
-        g_TOFonts[p->h08].widths = D_0068ED60;
+        g_TOFonts[p->h08].widths = g_TOFont3Widths;
         break;
     case 4:
-        g_TOFonts[p->h08].widths = D_0068E990;
+        g_TOFonts[p->h08].widths = g_TOFont4Widths;
         break;
     default:
         g_TOFonts[p->h08].widths = 0;

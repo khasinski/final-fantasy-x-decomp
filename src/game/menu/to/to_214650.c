@@ -9,7 +9,7 @@
 #include "ffx/menu_layout.h"
 #include "ffx/globals.h"
 
-extern char D_00570D20[];
+extern char g_TOBtlWindowSeqDumm79[];
 
 void TOBtlInitChrNum(void);
 void TOBtlInitStatusWin(void);
@@ -50,9 +50,9 @@ void TOInitBtlWindow(void)
 
     TOInitPadData();
     g_TOBtlWindowActive = 1;
-    D_003249A4 = 0;
+    g_TOBtlTwoSelectMode = 0;
     TOBtlInitActiveChrCursor();
-    TOSeqGetNum(2, D_00570D20, &g_TOBtlWindowMinWidth);
+    TOSeqGetNum(2, g_TOBtlWindowSeqDumm79, &g_TOBtlWindowMinWidth);
     TOSetExeMessageWindowArea(1);
     func_002EF0D0(g_TOBtlMenuWindowStack, 0, 0x660);
     func_002EF0D0(&toTarget, 0, sizeof(toTarget));
@@ -210,7 +210,7 @@ void TOSetBtlActiveChr(int id)
     if (MsBattleGetStatus() == 1 && g_TOBtlActiveChrMask == 0) {
         func_002EF0D0(D_00690678,0,0x20);
         D_00690698=0;
-        D_003249A4=0;
+        g_TOBtlTwoSelectMode=0;
         g_TOBtlGilInputAmount=0;
         func_002EF0D0(g_TOBtlMenuWindowStack,0,0x660);
         g_BtlActionDepth=-1;
@@ -232,7 +232,7 @@ void TOSetBtlActiveChr(int id)
     }
 }
 
-extern u16 D_00692046;
+extern u16 g_TOBtlReservedMp;
 void TOBtlSetCommand(int idx, int a1, int cmd);
 void TOBtlSetTarget(int i, int a, int b);
 void TOBtlSetDefaultCursorPos(void);
@@ -255,7 +255,7 @@ int TOBtlSetNextAction(int id, int cmd_arg)
             cmd = 0x3115;
             __builtin_memcpy(&g_TOBtlSavedTargetSelection, &toTarget, sizeof(toTarget));
         }
-        if (D_003249A4 == 0x10000) {
+        if (g_TOBtlTwoSelectMode == 0x10000) {
             u8 *buf;
             BattleActionData *com = MsGetComData(g_TOBtlMenuWindowStack[g_BtlActionDepth].commandId, &buf);
             D_00692040[3] = MsGetCommandMP(g_TOBtlMenuWindowStack[g_BtlActionDepth].owner, com);
@@ -353,10 +353,10 @@ int TOBtlSetPrevAction(void)
     rec->owner = g_TOBtlActiveChrIdx;
     rec->selectedItems[0] = 0xFF;
     if (rec->commandId == 0x311E) {
-        D_003249A4 = 0;
+        g_TOBtlTwoSelectMode = 0;
     }
     if (rec->commandId == 0x3029) {
-        D_003249A4 = 0;
+        g_TOBtlTwoSelectMode = 0;
     }
     if (rec->isTarget == 1) {
         int idx = g_BtlActionDepth - 1;
@@ -419,7 +419,7 @@ void TOControlMsSetMenuCommand(void)
             sub = 0;
         }
     }
-    if (D_003249A4 == 0x100) {
+    if (g_TOBtlTwoSelectMode == 0x100) {
         BattleMenuWindow *rec = g_TOBtlMenuWindowStack;
         g_TOBtlPendingCommand.actions[0].commandIds[0] = 0x311E;
         g_TOBtlPendingCommand.actions[0].commandIds[1] = rec[2].selectedItems[0];
@@ -496,7 +496,7 @@ int TOCheckBtlCommandUse(int owner, int item)
     if (MsGetCommandUse(owner, item) == 1) {
         return -1;
     }
-    if (MsCheckUseCommand(owner, cmd, D_00692046) == -1) {
+    if (MsCheckUseCommand(owner, cmd, g_TOBtlReservedMp) == -1) {
         return -2;
     }
     kind = cmd->menuFlags & 0xF8;
@@ -510,7 +510,7 @@ int TOCheckBtlCommandUse(int owner, int item)
     if (cmd->targeting & 1) {
         return 0xFE;
     }
-    return D_003249A4 == 0x100 ? 0xFE : 0xFF;
+    return g_TOBtlTwoSelectMode == 0x100 ? 0xFE : 0xFF;
 }
 
 s32 TOCheckBtlCommandTarget(s32 a, s32 b) {
@@ -523,7 +523,7 @@ s32 TOCheckBtlCommandTarget(s32 a, s32 b) {
     TOBtlMakeTargetChrStatusBit();
     TOBtlMakeTargetCommandBit();
     TOBtlMakeTargetTargetBit();
-    if (D_003249A4 == 0x100) {
+    if (g_TOBtlTwoSelectMode == 0x100) {
         toTarget.canSwitchSide = 0;
         toTarget.side = 0;
         toTarget.groupCount = 1;
@@ -601,11 +601,11 @@ void TOBtlSetCommand(int idx, int a1, int cmd)
             r2->selectionIndex = 0;
             r2->selectionCount = 1;
             if (*(volatile u16 *)&cur->commandId == 0x311E) { /* DEBT(ORDER): reload commandId after writing selectionCount */
-                D_003249A4 = 0x100;
+                g_TOBtlTwoSelectMode = 0x100;
                 cur->selectionCount = 2;
             }
             if (cur->commandId == 0x3029) {
-                D_003249A4 = 0x10000;
+                g_TOBtlTwoSelectMode = 0x10000;
                 cur->h94 = 2;
             }
         }

@@ -39,8 +39,8 @@
  * SOFTWARE.
  */
 
-extern int D_00566344;
-extern char D_00576A08[];
+extern int g_ScePadDebugFlag;
+extern char g_ScePadSifSetDmaErrMsg[];
 int sceSifDmaStat(int id);
 
 typedef struct PadOpenReply {
@@ -71,8 +71,8 @@ void _send_to_iop(int port, int slot)
     int id;
 
     if (sceSifDmaStat(g_PadSlots[port][slot].dmaId) >= 0) {
-        if (D_00566344 != 0) {
-            func_002EF240(D_00576A08);
+        if (g_ScePadDebugFlag != 0) {
+            func_002EF240(g_ScePadSifSetDmaErrMsg);
         }
         return;
     }
@@ -86,8 +86,8 @@ void _send_to_iop(int port, int slot)
     dma[0].attributes.word = SIF_DMA_NORMAL;
     id = sceSifSetDma(dma, 1);
     if (id == 0) {
-        if (D_00566344 != 0) {
-            func_002EF240(D_00576A08);
+        if (g_ScePadDebugFlag != 0) {
+            func_002EF240(g_ScePadSifSetDmaErrMsg);
         }
     }
     g_PadSlots[port][slot].dmaId = id;
@@ -95,8 +95,8 @@ void _send_to_iop(int port, int slot)
 
 extern s32 g_ScePadInitFlag;
 s32 scePadInit2(int mode);
-extern char D_00576A50[];
-extern char D_00576A78[];
+extern char g_ScePadVersionMismatchMsg[];
+extern char g_ScePadVersionFmt[];
 int scePadGetModVersion(void);
 
 int scePadInit(int mode)
@@ -125,9 +125,9 @@ int scePadInit(int mode)
     }
     ver = scePadGetModVersion();
     if ((ver >> 8) != 4) {
-        if (D_00566344 != 0) {
-            func_002EF240(D_00576A50);
-            func_002EF240(D_00576A78, 4, 0, ver >> 8, ver & 0xFF);
+        if (g_ScePadDebugFlag != 0) {
+            func_002EF240(g_ScePadVersionMismatchMsg);
+            func_002EF240(g_ScePadVersionFmt, 4, 0, ver >> 8, ver & 0xFF);
         }
         return 0;
     }
@@ -168,8 +168,8 @@ s32 scePadEnd(void) {
     return a3;
 }
 
-extern char D_00576AA0[];
-extern char D_00576AD0[];
+extern char g_ScePadBufAlignErrFmt[];
+extern char g_ScePadAlreadyOpenErrFmt[];
 extern PadOutput g_PadOutputs[2][4][2];
 
 s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf)
@@ -182,14 +182,14 @@ s32 scePadPortOpen(s32 port, s32 slot, PadBuffer *buf)
     PadOutput *q;
 
     if (((unsigned int)buf & 0x3F) != 0) {
-        if (D_00566344 != 0) {
-            func_002EF240(D_00576AA0, buf);
+        if (g_ScePadDebugFlag != 0) {
+            func_002EF240(g_ScePadBufAlignErrFmt, buf);
         }
         return 0;
     }
     if (g_PadSlots[port][slot].open == 1) {
-        if (D_00566344 != 0) {
-            func_002EF240(D_00576AD0, port, slot);
+        if (g_ScePadDebugFlag != 0) {
+            func_002EF240(g_ScePadAlreadyOpenErrFmt, port, slot);
         }
         return 0;
     }
@@ -288,7 +288,7 @@ void scePadStateIntToStr(unsigned int i, char *dst)
     if (i < 8) {
         func_002F072C(dst, g_ScePadStateStrTable[i]);
     } else {
-        *dst = D_00576B28;
+        *dst = g_ScePadEmptyStr;
     }
 }
 
@@ -314,7 +314,7 @@ void scePadReqIntToStr(unsigned int i, char *dst)
     if (i < 4) {
         func_002F072C(dst, g_ScePadReqStrTable[i]);
     } else {
-        *dst = D_00576B28;
+        *dst = g_ScePadEmptyStr;
     }
 }
 

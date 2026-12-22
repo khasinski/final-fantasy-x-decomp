@@ -484,7 +484,7 @@ BattleItemData *MsGetRomItem(int a, u8 **pos) {
 }
 
 BattleAutoAbility *MsGetRomAbility(int a, u8 **pos) {
-    return MsGetExcelData(a & 0xFFF, D_00317364, pos);
+    return MsGetExcelData(a & 0xFFF, g_MsRomAbilityTable, pos);
 }
 
 u8 MsGetRomCTBcount(int a) {

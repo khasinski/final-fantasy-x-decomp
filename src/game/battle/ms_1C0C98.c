@@ -1114,7 +1114,7 @@ int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, i
         break;
     case 22:
         if (dst->f0C < 18) {
-            ret = ((struct { u8 pad[0x5620]; struct { s32 v; u8 pad[0x90]; } ent[18]; } *)&D_003194D0)->ent[dst->f0C].v * e;
+            ret = ((struct { u8 pad[0x5620]; struct { s32 v; u8 pad[0x90]; } ent[18]; } *)&g_SaveData)->ent[dst->f0C].v * e;
         }
         break;
     case 23:

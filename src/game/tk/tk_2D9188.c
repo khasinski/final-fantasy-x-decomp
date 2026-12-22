@@ -13,16 +13,16 @@ void func_002D9190(char *unusedFmt, char *unusedName, int unusedLen) {
 }
 
 typedef struct { s8 a; s8 b; } S2Bytes_2D9208;
-extern S2Bytes_2D9208 D_00576360;
+extern S2Bytes_2D9208 g_TkMcPathSlash;
 
 void func_002D9198(char *arg0, char *arg1, int arg2)
 {
     char sp[0x400];
 
     func_002F0008(sp, arg1, arg2);
-    *(S2Bytes_2D9208 *)arg0 = D_00576360;
+    *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
     func_002F032C(arg0, sp);
-    func_002F032C(arg0, (const char *)&D_00576360);
+    func_002F032C(arg0, (const char *)&g_TkMcPathSlash);
     func_002F032C(arg0, sp);
 }
 
@@ -32,7 +32,7 @@ void TkMcMakePath(char *arg0, char *arg1) {
     char *temp_2;
 
     func_002F0008(sp, arg1, 0);
-    *(S2Bytes_2D9208 *)arg0 = D_00576360;
+    *(S2Bytes_2D9208 *)arg0 = g_TkMcPathSlash;
     func_002F032C(arg0, sp);
     temp_2 = (char *)(func_002F0840(arg0) + (s32)arg0);
     *(temp_2 - 1) = '?';
@@ -73,7 +73,7 @@ int func_002D92D8(void)
     } else {
         ok = 0;
     }
-    ret = func_002EF240(D_00576368, ok);
+    ret = func_002EF240(g_TkHddEnableFmt, ok);
     D_005661EC = ok;
     return ret;
 }
@@ -114,18 +114,18 @@ typedef struct {
     char *arg;
 } IopModEntry; /* DEBT(NAME): 16-byte IOP module entry */
 
-extern char D_005763E8[];
-extern char D_00576400[];
-extern char D_00576410[];
-extern char D_00576418[];
-extern char D_00576428[];
-extern char D_00576438[];
-extern char D_00576458[];
-extern const s8 _const_D_00576479 __asm__("D_00576479"); /* DEBT(TYPE): const for loop hoisting */
-extern s8 D_005661F1;
-extern s8 D_005661F2;
-extern s8 D_005661F3;
-extern s8 D_005661F5;
+extern char g_TkIopCdDemoDirPath[];
+extern char g_TkIopCdRootDirPath[];
+extern char g_TkIopImagePathFmt[];
+extern char g_TkIopImageFileName[];
+extern char g_TkIopIrxHostPathFmt[];
+extern char g_TkIopIrxHostProjPathFmt[];
+extern char g_TkIopIrxCdPathFmt[];
+extern const s8 _const_g_FFXPcFlag __asm__("g_FFXPcFlag"); /* DEBT(TYPE): const for loop hoisting */
+extern s8 g_TkIopRebootFlag;
+extern s8 g_TkIopModHostRootFlag;
+extern s8 g_TkIopModFromHostFlag;
+extern s8 g_TkIopCdMediaFlag;
 extern IopModEntry g_TkIopModListSecondary[];
 extern IopModEntry g_TkIopModListPrimary[];
 extern void sceSifInitRpc(int);
@@ -150,9 +150,9 @@ void TkSg_IOPInit(void)
 
     func_002D92D8();
     if (TkGetTGS() != 0) {
-        dir = D_005763E8;
+        dir = g_TkIopCdDemoDirPath;
     } else {
-        dir = D_00576400;
+        dir = g_TkIopCdRootDirPath;
     }
     if (FFXGetHddEnable() != 0) {
         hdd_ok = 1;
@@ -164,10 +164,10 @@ void TkSg_IOPInit(void)
 
     sceSifInitRpc(0);
     sceCdInit(0);
-    func_002F0008(buf, D_00576410, dir, D_00576418);
+    func_002F0008(buf, g_TkIopImagePathFmt, dir, g_TkIopImageFileName);
 
-    if (_const_D_00576479 == 0) {
-        if (D_005661F1 != 0) {
+    if (_const_g_FFXPcFlag == 0) {
+        if (g_TkIopRebootFlag != 0) {
             while (sceSifRebootIop(buf) == 0) {
             }
             while (sceSifSyncIop() == 0) {
@@ -175,7 +175,7 @@ void TkSg_IOPInit(void)
             sceSifInitRpc(0);
             sceCdInit(0);
         }
-        if (D_005661F5 == 0) {
+        if (g_TkIopCdMediaFlag == 0) {
             sceCdMmode(2);
         } else {
             sceCdMmode(1);
@@ -205,16 +205,16 @@ void TkSg_IOPInit(void)
         if (m->b4 > 0 && hdd_ok == 0) {
             continue;
         }
-        if ((m->b3 != 0 && D_005661F3 != 0) || _const_D_00576479 != 0) {
-                if (m->b2 != 0 && D_005661F2 != 0) {
-                    func_002F0008(buf, D_00576428, m->name);
+        if ((m->b3 != 0 && g_TkIopModFromHostFlag != 0) || _const_g_FFXPcFlag != 0) {
+                if (m->b2 != 0 && g_TkIopModHostRootFlag != 0) {
+                    func_002F0008(buf, g_TkIopIrxHostPathFmt, m->name);
                 } else {
-                    func_002F0008(buf, D_00576438, m->name);
+                    func_002F0008(buf, g_TkIopIrxHostProjPathFmt, m->name);
                 }
             } else {
                 char *p;
 
-                func_002F0008(buf, D_00576458, dir, m->name);
+                func_002F0008(buf, g_TkIopIrxCdPathFmt, dir, m->name);
                 p = buf + func_002F0840(dir);
                 while (*p != 0) {
                     if ((u8)(*p - 'a') < 26) {

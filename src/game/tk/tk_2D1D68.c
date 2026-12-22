@@ -20,20 +20,20 @@ s32 func_002D1DA0(void) {
     return g_TkBusyWaitCounter;
 }
 
-extern char D_00575FD8[];
-extern char D_00575FE0[];
+extern char g_TkPowerOffPfsDeviceName[];
+extern char g_TkPowerOffHddDeviceName[];
 s32 sceCdPowerOff(void *);
 
-void func_002D1DB0(void *arg)
+void TkPowerOffThread(void *arg)
 {
     u8 buf[16];
 
     while (1) {
         WaitSema((s32)arg);
         if (func_002D92B8() & 0x800) {
-            sceDevctl(D_00575FD8, 0x5003, 0, 0, 0, 0);
+            sceDevctl(g_TkPowerOffPfsDeviceName, 0x5003, 0, 0, 0, 0);
         }
-        while (sceDevctl(D_00575FE0, 0x4806, 0, 0, 0, 0) < 0) {
+        while (sceDevctl(g_TkPowerOffHddDeviceName, 0x4806, 0, 0, 0, 0) < 0) {
             TkBusyWait(0x186A0);
         }
         while (sceCdPowerOff(buf) == 0) {
@@ -47,9 +47,9 @@ void D_002D1E68(int sid)
     iSignalSema(sid);
 }
 
-extern u8 D_00788C20[];
+extern u8 g_TkPowerOffThreadStack[];
 extern u8 g_GpValue[];
-void func_002D1DB0(void *);
+void TkPowerOffThread(void *);
 void D_002D1E68(int);
 
 void func_002D1E70(void)
@@ -64,8 +64,8 @@ void func_002D1E70(void)
     sid = CreateSema(&sem);
     th.stackSize = 0x1000;
     th.gpReg = g_GpValue;
-    th.entry = func_002D1DB0;
-    th.stack = D_00788C20;
+    th.entry = TkPowerOffThread;
+    th.stack = g_TkPowerOffThreadStack;
     th.initPriority = 1;
     StartThread(CreateThread(&th), (void *)sid);
     if (func_002D92B8() & 0x400) {
@@ -95,7 +95,7 @@ void TkSignalThreadSema(s32 i) {
 }
 
 void TkSignalSemaBGThread(void) {
-    SignalSema(D_0078AC58[0]);
+    SignalSema(g_TkBGThreadSemas[0]);
 }
 
 void (*TkRegistBGThreadFunc(void (*fn)(void)))(void) {
@@ -106,7 +106,7 @@ void (*TkRegistBGThreadFunc(void (*fn)(void)))(void) {
 }
 
 void TkWaitSemaBGThread(void) {
-    WaitSema(D_0078AC58[0]);
+    WaitSema(g_TkBGThreadSemas[0]);
 }
 
 void func_002D2000(void) {
@@ -165,7 +165,7 @@ s32 TkGetThreadStatus(void) {
 
 void TkBGThreadEntry(ThreadParam *p) {
     for (;;) {
-        WaitSema(D_0078AC58[p->option]);
+        WaitSema(g_TkBGThreadSemas[p->option]);
         if (g_TkBgThreadFuncs[p->option] != 0) {
             g_TkBgThreadFuncs[p->option]();
         }
@@ -185,7 +185,7 @@ void TkInitBGThread(void)
         g_TkBGThreadSemaParams[i].initCount = 0;
         g_TkBGThreadSemaParams[i].maxCount = 0x10000;
         g_TkBGThreadSemaParams[i].option = i;
-        D_0078AC58[i] = CreateSema(&g_TkBGThreadSemaParams[i]);
+        g_TkBGThreadSemas[i] = CreateSema(&g_TkBGThreadSemaParams[i]);
         th = &g_TkBGThreadParams[i];
         th->entry = (void (*)(void *))TkBGThreadEntry;
         th->stack = &g_TkBGThreadStack[i * 0x1000];
@@ -258,7 +258,7 @@ void TkTermThreads(void)
     }
     DeleteSema(g_TkSyncVSema);
     for (j = 0; j < 1; j++) {
-        DeleteSema(D_0078AC58[j]);
+        DeleteSema(g_TkBGThreadSemas[j]);
         TerminateThread(g_TkBgThreadIds[j]);
         DeleteThread(g_TkBgThreadIds[j]);
     }

@@ -32,8 +32,8 @@ void pppKeLnsLpDraw(ScriptWork *base, ParticleLensMessage *msg, T6_PrEnt *ctx)
     w->position[1] = base->position.vector.y;
     w->position[2] = base->position.vector.z;
     req.position = &base->position.vector;
-    req.view = D_006A39B0;
-    req.projection = D_006A3A70;
+    req.view = g_pppWorldViewMatrix;
+    req.projection = g_pppScreenMatrix;
     req.work = w;
     KeLnsLp_Update(&req);
 }
@@ -82,7 +82,7 @@ void KeLnsAttach_Step(ScriptWork *base, ParticleAttachMessage *msg, T6_PrEnt *ct
     req.color.channel[1] = (msg->color[1] * ppvMng->scale[1]) >> 12;
     req.color.channel[2] = (msg->color[2] * ppvMng->scale[2]) >> 12;
     req.color.channel[3] = (msg->color[3] * ppvMng->scale[3]) >> 12;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.scale = msg->scale;
     req.axisScale = mgr->pose.scale;
     req.work = SLOT_WORK(void, base, ctx, 0);
@@ -125,7 +125,7 @@ void KeLnsLine_Step(ScriptWork *base, ParticleLineMessage *msg, T6_PrEnt *ctx)
     req.color.channel[3] = (msg->draw.color[3] * ppvMng->scale[3]) >> 12;
     req.scale = msg->draw.scale;
     req.length = msg->length;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.axisScale = mgr->pose.scale;
     req.slot = SLOT_WORK(void, base, ctx, 0);
     KeLnsLine_Draw(&req, 0);
@@ -168,7 +168,7 @@ void KeLnsStretch_Step(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ct
     req.duration = msg->duration;
     req.mode = msg->mode;
     req.scale = msg->draw.scale;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.axisScale = mgr->pose.scale;
     req.work = SLOT_WORK(void, base, ctx, 0);
     KeLnsStretch_Draw(&req, 0);
@@ -208,7 +208,7 @@ void KeLnsScale_Step(ScriptWork *base, ParticleTimedMessage *msg, T6_PrEnt *ctx)
     req.color.channel[2] = (msg->draw.color[2] * ppvMng->scale[2]) >> 12;
     req.color.channel[3] = (msg->draw.color[3] * ppvMng->scale[3]) >> 12;
     req.scale = msg->draw.scale;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.duration = msg->duration;
     req.mode = msg->mode;
     req.axisScale = mgr->pose.scale;
@@ -410,7 +410,7 @@ void KeLnsAttachOt_Draw(void *context, int index, int frame) {
     req.work = &o->work;
     req.color.word = o->color.word;
     req.scale = o->scale;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.axisScale = o->axisScale;
     KeLnsAttach_Draw(&req, 4);
 }
@@ -451,7 +451,7 @@ void KeLnsLineOt_Draw(void *context, int index, int frame) {
     req.length = o->length;
     req.color.word = o->color.word;
     req.scale = o->scale;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.axisScale = o->axisScale;
     KeLnsLine_Draw(&req, 4);
 }
@@ -496,7 +496,7 @@ void KeLnsStretchOt_Draw(void *context, int index, int frame)
     req.duration = o->duration;
     req.mode = o->fade;
     req.scale = o->draw.scale;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.axisScale = o->draw.axisScale;
     KeLnsStretch_Draw(&req, 4);
 }
@@ -540,7 +540,7 @@ void KeLnsScaleOt_Draw(void *context, int index, int frame)
     req.scale = o->draw.scale;
     req.duration = o->duration;
     req.mode = o->mode;
-    req.matrix = D_006A3A70;
+    req.matrix = g_pppScreenMatrix;
     req.axisScale = o->draw.axisScale;
     KeLnsScale_Draw(&req, 4);
 }
@@ -567,7 +567,7 @@ void KeLnsLens_DeltaStep(ScriptWork *base, ParticleLensDeltaKey *msg, T6_PrEnt *
     ParticleLensWork *w;
     ParticleLensDelta *d;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         d = SLOT_WORK(ParticleLensDelta, base, ctx, 0);
         w = SLOT_WORK(ParticleLensWork, base, ctx, 1);
         if (base->frameTime == msg->frameTime) {
@@ -630,7 +630,7 @@ void pppKeHmgEff(ScriptWork *base, const ParticleHomingKey *msg, T6_PrEnt *ctx)
             return;
         }
     }
-    if (D_006A3BC4 == 0 && w->target != PARTICLE_NO_TARGET) {
+    if (g_pppUpdatePaused == 0 && w->target != PARTICLE_NO_TARGET) {
         Vec4 *position = SLOT_WORK(Vec4, base, ctx, 0);
         Vec4 *velocity = SLOT_WORK(Vec4, base, ctx, 1);
         float speed;
@@ -689,7 +689,7 @@ void pppKeGrvEff(ScriptWork *object, const ParticlePullKey *msg, T6_PrEnt *ctx)
             return;
         }
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         ParticlePullField *tgt = wk->field;
         if (tgt != PARTICLE_NO_TARGET) {
             Vec4 *position = (Vec4 *)(base->data + slots[0]);
@@ -742,7 +742,7 @@ void pppKeHitBornStep(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
             *flags &= ~PARTICLE_SPAWN_AT_SOURCE;
         }
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w = SLOT_WORK(ParticleHit, base, ctx, 1);
         if ((w->flags & PARTICLE_HIT_FOUND) && msg->target.classIndex != SCRIPT_CLASS_NONE) {
             e = SCRIPT_WORK_CLASS(&msg->target);
@@ -794,7 +794,7 @@ void pppKeHitChkPxB(ScriptWork *base, ParticleHitMessage *msg, T6_PrEnt *ctx)
             return;
         }
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         sphere = hit->sphere;
         if (sphere != PARTICLE_NO_TARGET) {
             position = SLOT_WORK(Vec4, base, ctx, 0);
@@ -916,7 +916,7 @@ void pppKeTkFadeDraw(ScriptWork *base, ParticleClutKey *key, T6_PrEnt *ctx)
     GsLoadImage image;
     V2Tex0 tex0;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->velocity += w->acceleration;
         w->value += w->velocity;
         if (base->frameTime == key->triggerTime) {

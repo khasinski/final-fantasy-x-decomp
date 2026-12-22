@@ -29,7 +29,7 @@ void Sg_SetMovieGomiAvoid();
 void Sg_MemSetFast();
 void Sg_SetMapAlphaFast();
 
-extern AtelBattleEndStatus D_0058E3F8;
+extern AtelBattleEndStatus g_AtelBattleEndStatus;
 extern u8 g_TkVibrateVolume0;
 extern u8 g_TkVibrateVolume1;
 void Ch_NeckSetTargetCamera(Chr *c);
@@ -61,7 +61,7 @@ static inline int RumbleSlotIndex(int i)
 }
 
 #define ATEL_SHAPE(i) (&atelShapeSlots[AtelShapeIndex(i)])
-#define RUMBLE_SLOT(i) (&D_0058F7F8[RumbleSlotIndex(i)])
+#define RUMBLE_SLOT(i) (&g_AtelRumbleSlots[RumbleSlotIndex(i)])
 void Vibrate_SetStream(AtelRumbleChannel *r, AtelRumbleKey *p);
 #endif /* FFX_Q2_H */
 

@@ -20,7 +20,7 @@ void pppFloat4KeyAdd(char *a0, int *a1, char *a2) {
     int *q;
     int off;
 
-    if (D_006A3BC4 == 0 && a1[0] == *(int *)(a0 + 0xC)) {
+    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
         q = a1 + 4;
         off = **(int **)(a2 + 0xC) + 0xA0;
         p = a0 + off;
@@ -44,7 +44,7 @@ void pppFloat4KeyIntegrate(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
             VU0_ADD_XYZW_VF10(p1, p1, q);
@@ -63,7 +63,7 @@ void pppFloat4KeyIntegrateB(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
             VU0_ADD_XYZW_VF10(p1, p1, q);
@@ -82,7 +82,7 @@ void pppInt4KeyAdd(char *a0, int *a1, char *a2) {
     int *q;
     int off;
 
-    if (D_006A3BC4 == 0 && a1[0] == *(int *)(a0 + 0xC)) {
+    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
         q = a1 + 4;
         off = **(int **)(a2 + 0xC) + 0xA0;
         p = a0 + off;
@@ -103,7 +103,7 @@ void pppInt4KeyIntegrate(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
             __asm__ volatile("lq $2, 0(%1)\n"
@@ -134,7 +134,7 @@ void pppInt4KeyIntegrateB(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
             __asm__ volatile("lq $2, 0(%1)\n"
@@ -165,7 +165,7 @@ void pppFloat4Key2Add(char *a0, int *a1, char *a2) {
     int *q;
     int off;
 
-    if (D_006A3BC4 == 0 && a1[0] == *(int *)(a0 + 0xC)) {
+    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
         q = a1 + 4;
         off = **(int **)(a2 + 0xC) + 0xA0;
         p = a0 + off;
@@ -189,7 +189,7 @@ void pppFloat4Key2Integrate(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
             VU0_ADD_XYZW_VF10(p1, p1, q);
@@ -208,7 +208,7 @@ void pppFloat4Key2IntegrateB(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 4;
             VU0_ADD_XYZW_VF10(p1, p1, q);
@@ -227,7 +227,7 @@ void pppShort4KeyAdd(char *a0, int *a1, char *a2) {
     int *q;
     int off;
 
-    if (D_006A3BC4 == 0 && a1[0] == *(int *)(a0 + 0xC)) {
+    if (g_pppUpdatePaused == 0 && a1[0] == *(int *)(a0 + 0xC)) {
         q = a1 + 2;
         off = **(int **)(a2 + 0xC) + 0xA0;
         p = a0 + off;
@@ -248,7 +248,7 @@ void pppShort4KeyIntegrate(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 2;
             __asm__ volatile("ld $2, 0(%1)\n"
@@ -279,7 +279,7 @@ void pppShort4KeyIntegrateB(char *a0, int *a1, char *a2) {
     char *p0 = a0 + (offs[0] + 0xA0);
     char *p1 = a0 + (offs[1] + 0xA0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (a1[0] == *(int *)(a0 + 0xC)) {
             int *q = a1 + 2;
             __asm__ volatile("ld $2, 0(%1)\n"

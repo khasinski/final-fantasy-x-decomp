@@ -15,7 +15,7 @@ void KeBornPtOriTimed_Step(ScriptWork *base, const ParticlePointEvent *event, T6
     ParticleTimedPoints *w;
     int cnt;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         cnt = ev->burst.gate.interval;
         if (cnt != 0) {
             w = SLOT_WORK(ParticleTimedPoints, base, ctx, 0);
@@ -103,7 +103,7 @@ void KeBornPtCmlp(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *c
 void pppKeBornPtCmpl(ScriptWork *base, const ParticleInterpolateKey *p, T6_PrEnt *ctx) {
     ScriptWork *out;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (p->position.classIndex != SCRIPT_CLASS_NONE && p->w10 != 0xFFFFFFFF) {
             KeBornPtCmlp(base, p, ctx, &out);
         }
@@ -133,7 +133,7 @@ void KeDirAngle_Step(ScriptWork *base, PropertyEvent *unused, T6_PrEnt *ctx) {
     Vec4 v;
     float out;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         direction = SLOT_WORK(Vec4, base, ctx, 1);
         y = direction->y;
         x = direction->x;
@@ -172,7 +172,7 @@ void pppTexFade_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     ParticleFadeWork *w;
 
     w = SLOT_WORK(ParticleFadeWork, base, ctx, 2);
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         acceleration = w->acceleration;
         velocity = w->velocity + acceleration;
         value = w->value + velocity;
@@ -188,13 +188,13 @@ void pppTexFade_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
     if (id != 0xFFFF) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)D_006A3BCC)->image;
+        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
-        packet = (ParticleFadePacket *)D_006A3BCC;
+        packet = (ParticleFadePacket *)g_pppPacketPtr;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->value);
-        func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
-        D_006A3BCC = (u8 *)(packet + 1);
+        func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+        g_pppPacketPtr = (u8 *)(packet + 1);
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, 1, 0, ppvMng->scale, ppvMng->specular);
     }
 }
@@ -235,20 +235,20 @@ void pppTexFadeUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) 
     ParticleFadePacket *packet;
 
     w = SLOT_WORK(ParticleFadeUvWork, base, ctx, 2);
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         STEP_FADE_UV(w, key, base);
     }
     id = key->gradient.resIdx;
     if (id != 0xFFFF) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)D_006A3BCC)->image;
+        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
-        packet = (ParticleFadePacket *)D_006A3BCC;
+        packet = (ParticleFadePacket *)g_pppPacketPtr;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->fade.value);
-        func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
-        D_006A3BCC = (u8 *)(packet + 1);
+        func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+        g_pppPacketPtr = (u8 *)(packet + 1);
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, 1, 0, ppvMng->scale, ppvMng->specular);
     }
 }
@@ -271,7 +271,7 @@ void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) 
     u32 *colors;
 
     w = SLOT_WORK(ParticleFadeWork, base, ctx, 2);
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->velocity += w->acceleration;
         w->value += w->velocity;
         if (base->frameTime == key->gradient.triggerTime) {
@@ -284,10 +284,10 @@ void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) 
     if (id != 0xFFFF) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)D_006A3BCC)->image;
+        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
-        packet = (ParticleFadePacket *)D_006A3BCC;
+        packet = (ParticleFadePacket *)g_pppPacketPtr;
         colors = packet->colors;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->value);
         if (key->flags[0] & 2) {
@@ -295,8 +295,8 @@ void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) 
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
-            D_006A3BCC = (u8 *)(packet + 1);
+            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
     }
@@ -320,17 +320,17 @@ void pppTexFadeFlagUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *c
     u32 *colors;
 
     w = SLOT_WORK(ParticleFadeUvWork, base, ctx, 2);
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         STEP_FADE_UV(w, key, base);
     }
     id = key->gradient.resIdx;
     if (id != 0xFFFF) {
         off = key->palette * 4;
         tex = PARTICLE_RESOURCE(id)->tex0Hi;
-        image = &((ParticleFadePacket *)D_006A3BCC)->image;
+        image = &((ParticleFadePacket *)g_pppPacketPtr)->image;
         sceGsSetDefLoadImage(image, ((tex >> 5) & 0x3FFF) + off, 4, (tex >> 19) & 0xF, 0, 0, 0x10, 0x10);
         PARTICLE_SET_FADE_TAG(image);
-        packet = (ParticleFadePacket *)D_006A3BCC;
+        packet = (ParticleFadePacket *)g_pppPacketPtr;
         colors = packet->colors;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, colors, w->fade.value);
         if (key->flags[0] & 2) {
@@ -338,8 +338,8 @@ void pppTexFadeFlagUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *c
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)D_006A3BCC, PARTICLE_FADE_QWC, 0, 0);
-            D_006A3BCC = (u8 *)(packet + 1);
+            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
     }
@@ -410,7 +410,7 @@ void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     SgDBuffDc *db;
     SgDrawEnv *draw;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         s0->f4 += s0->u.f8;
         s0->f0 += s0->f4;
         if (base->frameTime == msg->id) {
@@ -433,11 +433,11 @@ void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     col[0] = (float)(t1[0] * ppvMng->scale[0]) * 1.4901161e-8f;
     col[1] = (float)(t1[1] * ppvMng->scale[1]) * 1.4901161e-8f;
     col[2] = (float)(t1[2] * ppvMng->scale[2]) * 1.4901161e-8f;
-    req.x10 = D_006A3A70;
+    req.x10 = g_pppScreenMatrix;
     req.x14 = w2;
     req.x30 = col;
     req.x34 = col;
-    req.x18 = D_006A3BCC;
+    req.x18 = g_pppPacketPtr;
     req.x1C = g_PppCurrentHeapMgr->res[msg->idx].shape;
     req.x20 = s0->f0 * mgr->pose.scale[0];
     req.x24 = msg->b15;
@@ -460,7 +460,7 @@ void pppRefract_Step(ScriptWork *base, Ev6630 *msg, T6_PrEnt *ctx) {
     req.x28 = draw->ad.scissor.data;
     req.x00 = draw->ad.xyoffset.data;
     pppRefract_BuildPackets(&req);
-    D_006A3BCC = req.x18;
+    g_pppPacketPtr = req.x18;
     if (msg->b14 >= 4 && s0->u.p8 != 0) {
         *s0->u.p8 = req.x38;
     }
@@ -690,7 +690,7 @@ typedef struct KeBmpReq_s {
     s32 dbg;
 } KeBmpReq;
 
-extern char D_00574450[], D_00574460[], D_00574470[], D_00574480[], D_00574488[], D_00574490[], D_00574498[];
+extern char g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[], g_KeMdlBmpDbgCaseBCAMsg[], g_KeMdlBmpDbgCaseCABMsg[], g_KeMdlBmpDbgCaseABCMsg[], g_KeMdlBmpDbgNormalFmt[];
 void sceVu0InversMatrix(void *, void *);
 void pppKeMdlBmpDraw(KeBmpReq *req);
 
@@ -718,7 +718,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
     int i0, i1, i2;
     int flag;
 
-    if (D_006A3BC4 == 0 && base->frameTime == arg->id && base->frameTime == 0) {
+    if (g_pppUpdatePaused == 0 && base->frameTime == arg->id && base->frameTime == 0) {
         if (arg->shape == 0xFFFF) {
             return;
         }
@@ -763,7 +763,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
                     VTX287(4, ent->v[0]);
                     VTX287(8, ent->v[2]);
                     if (i == arg->dbg) {
-                        func_002EF240(D_00574480);
+                        func_002EF240(g_KeMdlBmpDbgCaseBCAMsg);
                     }
                 } else if (buf->f[1] < buf->i[1]) {
                 caseb:
@@ -776,7 +776,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
                     VTX287(4, ent->v[1]);
                     VTX287(8, ent->v[0]);
                     if (i == arg->dbg) {
-                        func_002EF240(D_00574488);
+                        func_002EF240(g_KeMdlBmpDbgCaseCABMsg);
                     }
                 } else {
                     buf->f[4] = c - b;
@@ -787,7 +787,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
                     VTX287(4, ent->v[2]);
                     VTX287(8, ent->v[1]);
                     if (i == arg->dbg) {
-                        func_002EF240(D_00574490);
+                        func_002EF240(g_KeMdlBmpDbgCaseABCMsg);
                     }
                 }
                 if (i == arg->dbg) {
@@ -795,9 +795,9 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
                      * branch above empty (nop); without a barrier here the compiler moves the first instruction of
                      * the call below into it.  No C construct tried (loops, labels, flags, inline test) kept the nop. */
                     __asm__("");
-                    func_002EF240(D_00574450, ent->st[0][0], ent->st[0][1]);
-                    func_002EF240(D_00574460, ent->st[1][0], ent->st[1][1]);
-                    func_002EF240(D_00574470, ent->st[2][0], ent->st[2][1]);
+                    func_002EF240(g_KeMdlBmpDbgTexAFmt, ent->st[0][0], ent->st[0][1]);
+                    func_002EF240(g_KeMdlBmpDbgTexBFmt, ent->st[1][0], ent->st[1][1]);
+                    func_002EF240(g_KeMdlBmpDbgTexCFmt, ent->st[2][0], ent->st[2][1]);
                 }
                 pppBuildTextureGradient(buf);
                 VU0_CFC2_NI(flag, 17);
@@ -809,7 +809,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
                 ent->normal[1] = ((float *)buf->i)[1];
                 ent->normal[2] = ((float *)buf->i)[2];
                 if (i == arg->dbg) {
-                    func_002EF240(D_00574498, func_002ED038(ent->normal[0]), func_002ED038(ent->normal[1]), func_002ED038(ent->normal[2]));
+                    func_002EF240(g_KeMdlBmpDbgNormalFmt, func_002ED038(ent->normal[0]), func_002ED038(ent->normal[1]), func_002ED038(ent->normal[2]));
                 }
             }
         } while (p->ptype != -1);
@@ -837,7 +837,7 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
         col[3] = (s16)w[3] >> 7;
     }
     sceVu0ScaleVector(col, col, 1.0f / 128.0f);
-    sceVu0MulMatrix(m, D_006A3930, base->m10);
+    sceVu0MulMatrix(m, g_pppWorldMatrix, base->m10);
     sceVu0SubVector((Vec4 *)v, (Vec4 *)m[3], (Vec4 *)dst);
     sceVu0Normalize(v, v);
     req.proj = base->m50;
@@ -846,14 +846,14 @@ void pppKeMdlBmpBuild(ScriptWork *base, Ev287058 *arg, T6_PrEnt *ctx)
     req.mtx = m;
     req.col = col;
     req.v1C = col;
-    req.out = D_006A3BCC;
+    req.out = g_pppPacketPtr;
     sceVu0InversMatrix(m2, m);
     sceVu0ApplyMatrix(v, m2, v);
     sceVu0Normalize(v, v);
     req.dbg = arg->dbg;
     req.light = v;
     pppKeMdlBmpDraw(&req);
-    D_006A3BCC = req.out;
+    g_pppPacketPtr = req.out;
 }
 
 void pppKeMdlBmpCon(void) {
@@ -1062,7 +1062,7 @@ static inline void keBmpSetup(const void *wk, const KeBmpReq *req)
 #define KE_BMP_BARRIER() __asm__("")
 
 extern s32 g_KeMdlBmpLastDbg;
-extern char D_00574418[], D_00574420[], D_00574430[], D_00574440[], D_00574450[], D_00574460[], D_00574470[];
+extern char g_KeMdlBmpDbgRuleMsg[], g_KeMdlBmpDbgPosAFmt[], g_KeMdlBmpDbgPosBFmt[], g_KeMdlBmpDbgPosCFmt[], g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[];
 void func_002B2AD8(void *, s32, s32, s32);
 
 /* Draws the triangles of a bump-mapped model: for each triangle the vertices, colours, texture coordinates and
@@ -1145,10 +1145,10 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
             wk->pos[2][2] = v->z;
             /* Keep the debug flag address in the register shared by both tests. */
             if (n == req->dbg && *(s32 *)(packet = (u8 *)&g_KeMdlBmpLastDbg) != n) {
-                func_002EF240(D_00574418);
-                func_002EF240(D_00574420, wk->pos[0][0], wk->pos[0][1], wk->pos[0][2]);
-                func_002EF240(D_00574430, wk->pos[1][0], wk->pos[1][1], wk->pos[1][2]);
-                func_002EF240(D_00574440, wk->pos[2][0], wk->pos[2][1], wk->pos[2][2]);
+                func_002EF240(g_KeMdlBmpDbgRuleMsg);
+                func_002EF240(g_KeMdlBmpDbgPosAFmt, wk->pos[0][0], wk->pos[0][1], wk->pos[0][2]);
+                func_002EF240(g_KeMdlBmpDbgPosBFmt, wk->pos[1][0], wk->pos[1][1], wk->pos[1][2]);
+                func_002EF240(g_KeMdlBmpDbgPosCFmt, wk->pos[2][0], wk->pos[2][1], wk->pos[2][2]);
             }
             v = &nrm[tri->ni[0]];
             wk->nrm[0][0] = v->x;
@@ -1184,9 +1184,9 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
             wk->fn[1] = fc->normal[1];
             wk->fn[2] = fc->normal[2];
             if (n == req->dbg && *(s32 *)(packet = (u8 *)&g_KeMdlBmpLastDbg) != n) {
-                func_002EF240(D_00574450, wk->uv[0][0], wk->uv[0][1]);
-                func_002EF240(D_00574460, wk->uv[1][0], wk->uv[1][1]);
-                func_002EF240(D_00574470, wk->uv[2][0], wk->uv[2][1]);
+                func_002EF240(g_KeMdlBmpDbgTexAFmt, wk->uv[0][0], wk->uv[0][1]);
+                func_002EF240(g_KeMdlBmpDbgTexBFmt, wk->uv[1][0], wk->uv[1][1]);
+                func_002EF240(g_KeMdlBmpDbgTexCFmt, wk->uv[2][0], wk->uv[2][1]);
             }
             KE_BMP_TRI_BEGIN(clip, out + 0x10, wk, wk->tail);
             if (clip & 0xC0) goto next; /* DEBT(GOTO): preserve ee-gcc CFG */

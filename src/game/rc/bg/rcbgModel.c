@@ -8,7 +8,7 @@
 #include "ffx/battle_fx_ext.h"
 
 void *rcbgModelNew(void) {
-    void *p = _rcAlloc(sizeof(S2Vt), D_0056D938, 0x1C);
+    void *p = _rcAlloc(sizeof(S2Vt), g_RcbgModelSrcFileName, 0x1C);
 
     rcbgModelInit(p);
     return p;
@@ -87,7 +87,7 @@ void rcbgModelCreate(S2Vt *o, RcModelDesc *desc) {
         s32 v = vtx_size + 0x20;
         total_size = prim_size + nrm_size + v;
     }
-    ptr = _rcAlloc(total_size, D_0056D938, 0x63);
+    ptr = _rcAlloc(total_size, g_RcbgModelSrcFileName, 0x63);
     func_002EF0D0(ptr, 0, total_size);
 
     hdr = (RcModelHdr *)ptr;

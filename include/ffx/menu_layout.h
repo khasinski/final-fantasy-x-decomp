@@ -8,12 +8,12 @@
 #include "ffx/funcs.h"
 
 /* menu message names (rodata strings) */
-extern char D_00570CC8[];
-extern char D_00570CD0[];
-extern char D_00570CE0[];
-extern char D_00570CE8[];
-extern char D_00570CF8[];
-extern char D_00570D00[];
+extern char g_TOBtlLimitBreakSeqBevent[];
+extern char g_TOBtlLimitBreakSeqBeventlay[];
+extern char g_TOBtlLimitBreakSeqBlimit[];
+extern char g_TOBtlLimitBreakSeqBlimitlay[];
+extern char g_TOBtlLimitBreakSeqBtwo[];
+extern char g_TOBtlLimitBreakSeqBtwolay[];
 
 /* same prototypes as in t4.h (not included by these chunks) */
 int MsCheckLeftWindow(int id);
@@ -39,7 +39,7 @@ void TOTransTextureMenu(void);
 void TOSeqBuffFlashScene(int i);
 void TkMenuStart(int a);
 void TOSwapInternationalMessageWindow(void);
-extern s32 D_00325798;
+extern s32 g_TOMenuOpenEnglish;
 
 /* id lists filled from TOGetSaveWindow (count word, then u16 ids) */
 extern s32 g_TOBtlAllyCount;
@@ -59,7 +59,7 @@ extern V4MenuDef g_TOMessageCallbackTable[];
 s32 TOGetMessageWindowMode(void);
 s32 _TODrawMovieMessageWaitNamesp(struct MenuCmd *m);
 
-extern s16 g_TOBtlHelpMesWH[]; /* text size (w, h) of D_00692480 */
+extern s16 g_TOBtlHelpMesWH[]; /* text size (w, h) of g_TOBtlHelpMesText */
 extern s16 D_0069247A; /* height half of the pair above (passed separately to _TOGetMessageWH) */
 
 int MsSetVoice(int id, int a, int b, Actor *c, int *d); /* as defined in c_1DF4E8.c */
@@ -75,7 +75,7 @@ extern s16 g_TOBtlGaugeFillW;
 int MsGetChrLimitBarFlag(int id);
 
 void *TODVDFileReadAuto(int group, int id); /* as defined in c_20C700.c */
-extern void *D_0066AF40; /* last block returned by TODVDFileReadAuto */
+extern void *g_TOMacroDicFile; /* last block returned by TODVDFileReadAuto */
 
 /* 4 x s16 rectangle and 4-byte colour views of MenuSlot members (copied whole by _TODrawWindowHelp) */
 typedef struct V4Rect4 {
@@ -101,9 +101,9 @@ void TOTransTexture(void);
 
 int MsGetCommandTarget2(int id, int a, int b, int c);
 /* debug format strings (rodata) */
-extern char D_0056FCE0[];
-extern char D_0056FD08[];
-extern char D_0056FD10[];
+extern char g_MsCommandTargetDebugFmt[];
+extern char g_MsCommandTargetIdFmt[];
+extern char g_MsCommandScriptTargetNewlineStr[];
 
 extern char g_TOFmtFixed2[]; /* number format string */
 
@@ -115,8 +115,8 @@ int func_00160C30(void);
 void TOTransImageLH(void *dst, int a, int b, int c, int d, int e, int f); /* as defined in c_20B6A8.c */
 /* GS frame-buffer setup (c_20C700) */
 extern s32 g_TOMovieMsgWorkBase;
-extern s32 D_0068F428;
-extern s32 D_0068F430;
+extern s32 g_TOMovieMsgWorkSize;
+extern s32 g_TOMovieMsgImageBufSize;
 extern s32 g_TOMovieMsgPktBuf;
 extern s32 g_TOMovieMsgPktBufSize;
 extern s16 g_TOMovieMessageX;
@@ -128,16 +128,16 @@ void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v);
 extern u8 *g_BtlEndLegendText;
 
 /* icon tables copied to the stack by TOBtlDrawInfoWinElementLamp */
-extern V4Rect4 D_00570E38;
-extern V4Rect4 D_00570E40;
+extern V4Rect4 g_TOBtlElementLampIconShapeIds;
+extern V4Rect4 g_TOBtlElementLampOffShapeIds;
 
-extern char D_0056FD48[];
+extern char g_MsSePlayDebugFmt[];
 
 void *func_001FE1C8(void *list, int b, int c, int d, int e, int f, u32 g, u32 h); /* as defined in c_1FDD78.c */
 
 void TOFuncPadMessageInputValue(int id);
 
-extern V4Rgba4 D_00570A60; /* replacement characters for '-', '.', '/' (TONumberFontString) */
+extern V4Rgba4 g_TOFontNumberSymbolChars; /* replacement characters for '-', '.', '/' (TONumberFontString) */
 
 /* c_21D038 initialisers */
 void TOBtlInitTargetWork(int a, int b);
@@ -146,7 +146,7 @@ void TOBtlMakeTargetGroupBit(void);
 void TOBtlMakeTargetChrStatusBit(void);
 void TOBtlMakeTargetCommandBit(void);
 void TOBtlMakeTargetTargetBit(void);
-extern s32 D_003249A4;
+extern s32 g_TOBtlTwoSelectMode;
 
 /* icon id tables copied to the stack by func_001FC9B0 */
 typedef struct V4IconTbl {
@@ -155,7 +155,7 @@ typedef struct V4IconTbl {
 typedef struct V4IconTbl2 {
     s16 id[10];
 } V4IconTbl2;
-extern V4IconTbl D_00570020;
-extern V4IconTbl2 D_00570068;
+extern V4IconTbl g_TOPadDpadShapeIds;
+extern V4IconTbl2 g_TOPadButtonShapeIds;
 
 #endif

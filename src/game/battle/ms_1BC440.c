@@ -16,11 +16,11 @@ BtlChr *MsGetMon(int id);
 int MsGetSavePlyFix(int id);
 u8 *MsGetSaveInParty(int *n);
 
-extern u8 D_0056E500[];
-extern u8 D_0056E508[];
-extern u8 D_0056E518[];
-extern u8 D_0056E528[];
-extern u8 D_0056E538[];
+extern u8 g_MsSaveInitConfMemLabel[];
+extern u8 g_MsSaveInitPartyMemLabel[];
+extern u8 g_MsSaveInitWeaponMemLabel[];
+extern u8 g_MsSaveInitPlyMemLabel[];
+extern u8 g_MsSaveInitMenuPanelMemLabel[];
 extern void MsRandMize(s32);
 extern void MsInitSaveWeaponEquipFlag(void);
 extern void TkInitSaveWork(void);
@@ -33,34 +33,34 @@ void MsSetSaveStartGame(void)
     int i, j;
     u8 *str_tbl;
 
-    MsStructClear(&D_003194D0, sizeof(SaveData));
+    MsStructClear(&g_SaveData, sizeof(SaveData));
     GetCD()->f10(0xD);
 
     sz = GetCD()->f14(3);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(sz, 5, D_0056E500, -1);
+    buf = user_malloc(sz, 5, g_MsSaveInitConfMemLabel, -1);
     GetCD()->readFile(3, buf, 0, 0);
     GetCD()->f8(0);
-    D_003194D0.menu = *(SaveMenu *)MsGetExcelData(0, buf, 0);
+    g_SaveData.menu = *(SaveMenu *)MsGetExcelData(0, buf, 0);
     user_free(buf, 5);
 
     sz = GetCD()->f14(4);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(sz, 5, D_0056E508, -1);
+    buf = user_malloc(sz, 5, g_MsSaveInitPartyMemLabel, -1);
     GetCD()->readFile(4, buf, 0, 0);
     GetCD()->f8(0);
-    D_003194D0.party = *(SaveParty *)MsGetExcelData(0, buf, 0);
+    g_SaveData.party = *(SaveParty *)MsGetExcelData(0, buf, 0);
     user_free(buf, 5);
 
     sz = GetCD()->f14(5);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(sz, 5, D_0056E518, -1);
+    buf = user_malloc(sz, 5, g_MsSaveInitWeaponMemLabel, -1);
     GetCD()->readFile(5, buf, 0, 0);
     GetCD()->f8(0);
     {
         void *first = 0;
         for (i = 0; i < 0xC8; i++) {
-            SaveEquipment *dst = &D_0031D96C[i];
+            SaveEquipment *dst = &g_SaveEquipment[i];
             SaveEquipment *p = MsGetExcelData(i, buf, &str_tbl);
             if (first == 0) {
                 first = p;
@@ -81,15 +81,15 @@ void MsSetSaveStartGame(void)
 
     sz = GetCD()->f14(1);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(sz, 5, D_0056E528, -1);
+    buf = user_malloc(sz, 5, g_MsSaveInitPlyMemLabel, -1);
     GetCD()->readFile(1, buf, 0, 0);
     GetCD()->f8(0);
     for (i = 0; i < 0x12; i++) {
         PartySlot *p = MsGetExcelData(i, buf, &str_tbl);
         u8 *name_dst;
         u8 *name_src;
-        D_003194D0.slot[i] = *p;
-        name_dst = (u8 *)D_003194D0.names[i];
+        g_SaveData.slot[i] = *p;
+        name_dst = (u8 *)g_SaveData.names[i];
         name_src = str_tbl + p->nameOffset;
         /* PAL copies the full field even for names near the end of the string table. */
         for (j = 0; j < 0x14; j++) {
@@ -100,26 +100,26 @@ void MsSetSaveStartGame(void)
 
     sz = GetCD()->f14(0x1F);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(sz, 5, D_0056E538, -1);
+    buf = user_malloc(sz, 5, g_MsSaveInitMenuPanelMemLabel, -1);
     GetCD()->readFile(0x1F, buf, 0, 0);
     GetCD()->f8(0);
-    D_003194D0.commandPanel = *(SaveCommandPanel *)MsGetExcelData(0, buf, 0);
+    g_SaveData.commandPanel = *(SaveCommandPanel *)MsGetExcelData(0, buf, 0);
     user_free(buf, 5);
 
-    MsRandMize(D_003194D0.party.seedOffset + (s32)TkGetTotalSyncVCounter());
+    MsRandMize(g_SaveData.party.seedOffset + (s32)TkGetTotalSyncVCounter());
 
     j = 0;
     for (i = 0; i < 8; i++) {
-        if (D_003194D0.party.startingItems[i] != 0xFFFF && D_003194D0.party.startingCounts[i] != 0) {
-            D_003194D0.itemIds[j] = D_003194D0.party.startingItems[i];
-            D_003194D0.itemCounts[j] = D_003194D0.party.startingCounts[i];
+        if (g_SaveData.party.startingItems[i] != 0xFFFF && g_SaveData.party.startingCounts[i] != 0) {
+            g_SaveData.itemIds[j] = g_SaveData.party.startingItems[i];
+            g_SaveData.itemCounts[j] = g_SaveData.party.startingCounts[i];
             j++;
-            MsSetItemCheck(D_003194D0.party.startingItems[i], MsGetItemCheck());
+            MsSetItemCheck(g_SaveData.party.startingItems[i], MsGetItemCheck());
         }
     }
     for (; j < 0x100; j++) {
-        D_003194D0.itemIds[j] = 0xFF;
-        D_003194D0.itemCounts[j] = 0;
+        g_SaveData.itemIds[j] = 0xFF;
+        g_SaveData.itemCounts[j] = 0;
     }
 
     MsSetSaveConfigEnglish(0);
@@ -139,7 +139,7 @@ void MsDebugFullMember(void) {
 void MsDebugFullStats(void) {
     int i;
     for (i = 0; i < 18; i++) {
-        PartySlot *s = &D_0031EA9C[i];
+        PartySlot *s = &g_SavePartySlots[i];
         s->baseHp = 99999;
         s->hp = 99999;
         s->baseMp = 9999;
@@ -171,11 +171,11 @@ void MsDebugFullCommand(void) {
     GetCD()->f10(0xD);
     sz = GetCD()->f14(1);
     Sg_MemSetAlign(0x40);
-    buf = user_malloc(sz, 5, D_0056E528, -1);
+    buf = user_malloc(sz, 5, g_MsSaveInitPlyMemLabel, -1);
     GetCD()->readFile(1, buf, 0, 0);
     GetCD()->f8(0);
     for (i = 0; i < 0x12; i++) {
-        PartySlot *p = &D_0031EA9C[i];
+        PartySlot *p = &g_SavePartySlots[i];
         PartySlot *defaults = MsGetExcelData((i <= 7) ? 0x12 : 0x13, buf, 0);
         u16 *src = defaults->commandBits;
         u16 *dst = p->commandBits;
@@ -186,7 +186,7 @@ void MsDebugFullCommand(void) {
     }
     user_free(buf, 5);
     for (i = 0; i < 0x83; i++) {
-        D_003194D0.party.sharedCommandBits[i / 16] |= (1 << (i & 15));
+        g_SaveData.party.sharedCommandBits[i / 16] |= (1 << (i & 15));
     }
 }
 
@@ -195,18 +195,18 @@ void MsDebugFullItem(void) {
     for (i = 0; i < 0x70; i++) {
         int empty = -1;
         for (j = 0; j < 0x70; j++) {
-            if (D_003194D0.itemIds[j] == 0x2000 + i) {
-                D_003194D0.itemCounts[j] = 99;
+            if (g_SaveData.itemIds[j] == 0x2000 + i) {
+                g_SaveData.itemCounts[j] = 99;
                 break;
             }
-            if (D_003194D0.itemIds[j] == 0xFF && empty < 0) {
+            if (g_SaveData.itemIds[j] == 0xFF && empty < 0) {
                 empty = j;
             }
         }
         empty = i;
         if (empty >= 0) {
-            D_003194D0.itemIds[empty] = 0x2000 + i;
-            D_003194D0.itemCounts[empty] = 99;
+            g_SaveData.itemIds[empty] = 0x2000 + i;
+            g_SaveData.itemCounts[empty] = 99;
         }
     }
 }
@@ -214,21 +214,21 @@ void MsDebugFullItem(void) {
 void MsDebugAllItemsOne(void) {
     int i;
     for (i = 0; i < 0x70; i++) {
-        D_003194D0.itemIds[i] = 0x2000 + i;
-        D_003194D0.itemCounts[i] = 1;
+        g_SaveData.itemIds[i] = 0x2000 + i;
+        g_SaveData.itemCounts[i] = 1;
     }
 }
 
 void MsDebugClearItems(void) {
     int i;
     for (i = 0; i < 0x70; i++) {
-        D_003194D0.itemIds[i] = 0xFF;
-        D_003194D0.itemCounts[i] = 0;
+        g_SaveData.itemIds[i] = 0xFF;
+        g_SaveData.itemCounts[i] = 0;
     }
 }
 
 void MsDebugAddItem(int d) {
-    SaveData *s = &D_003194D0;
+    SaveData *s = &g_SaveData;
     int i;
     for (i = 0; i < 0x70; i++) {
         s->itemIds[i] = 0x2000 + i;
@@ -239,7 +239,7 @@ void MsDebugAddItem(int d) {
 void MsDebugSetAllSP(void) {
     int i;
     for (i = 0; i < 18; i++) {
-        D_003194D0.slot[i].sphereLevels = 0x62;
+        g_SaveData.slot[i].sphereLevels = 0x62;
     }
 }
 
@@ -292,7 +292,7 @@ void MsDebugAbilityOne(void) {
     int j;
     PartySlot *s;
     for (i = 0; i < 7; i++) {
-        s = &D_0031EA9C[i];
+        s = &g_SavePartySlots[i];
         for (j = 0; j < 20; j++) {
             if (s->modeUsesRemaining[j] != 0) {
                 s->modeUsesRemaining[j] = 1;
@@ -356,7 +356,7 @@ int func_001BD360(void) {
     int a = FFXGetLang();
     s16 v;
     if (MsGetCheckEnglish() != 0 && a != 6) {
-        v = D_0031D1DE;
+        v = g_SaveMenuOptionsHigh;
         return v & 1;
     }
     return 0;
@@ -599,7 +599,7 @@ void *MsGetSaveWindow(int id, int kind, int *out_cnt) {
         cnt = 0x32;
         break;
     case 20:
-        res = D_003194D0.itemIds;
+        res = g_SaveData.itemIds;
         cnt = 0x70;
         break;
     case 7:
@@ -640,15 +640,15 @@ int MsGetSaveChrNameSize(int v) {
 }
 
 int MsGetSavePlyJoin(int id) {
-    return D_0031EA9C[(u8)id].partyFlags & 1;
+    return g_SavePartySlots[(u8)id].partyFlags & 1;
 }
 
 int MsGetSavePlyJoined(int id) {
-    return (D_0031EA9C[(u8)id].partyFlags >> 4) & 1;
+    return (g_SavePartySlots[(u8)id].partyFlags >> 4) & 1;
 }
 
 void MsSetSavePlyBit4(u8 id, int on) {
-    D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~0x10) | ((on & 1) << 4);
+    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~0x10) | ((on & 1) << 4);
 }
 
 u8 *MsGetSaveOutParty(int *n);
@@ -662,8 +662,8 @@ void MsSetSavePlyJoin(int id, int join)
     id &= 0xFF;
     if (join != 0) {
         MsChangeWeaponInvisible(id, 0);
-        D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~1) | (join & 1);
-        D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~0x10) | ((join & 1) << 4);
+        g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~1) | (join & 1);
+        g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~0x10) | ((join & 1) << 4);
         if (id < 8) {
             int not_in;
             p = MsGetSaveInParty(0);
@@ -696,7 +696,7 @@ not_found:;
         }
     } else {
         if (MsGetSavePlyLeft(id) == 0) {
-            D_0031EA9C[id].partyFlags &= ~1;
+            g_SavePartySlots[id].partyFlags &= ~1;
             p = MsGetSaveInParty(0);
             for (i = 0; i < 0x14; i++) {
                 u8 *q = &p[i];
@@ -770,19 +770,19 @@ int MsExchangeSaveParty(int a, int b) {
 }
 
 int MsGetSavePlyLeft(u8 id) {
-    return (D_0031EA9C[id].partyFlags >> 1) & 1;
+    return (g_SavePartySlots[id].partyFlags >> 1) & 1;
 }
 
 void MsSetSavePlyLeft(u8 id, int on) {
-    D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~2) | ((on & 1) << 1);
+    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~2) | ((on & 1) << 1);
 }
 
 int MsGetSavePlyFix(int id) {
-    return (D_0031EA9C[(u8)id].partyFlags >> 2) & 1;
+    return (g_SavePartySlots[(u8)id].partyFlags >> 2) & 1;
 }
 
 void MsSetSavePlyFix(u8 id, int on) {
-    D_0031EA9C[id].partyFlags = (D_0031EA9C[id].partyFlags & ~4) | ((on & 1) << 2);
+    g_SavePartySlots[id].partyFlags = (g_SavePartySlots[id].partyFlags & ~4) | ((on & 1) << 2);
 }
 
 void MsGetSavePartyMember(int *a, int *b, int *c) {
@@ -804,7 +804,7 @@ void MsSetSavePartyMember(int a, int b, int c) {
 }
 
 SaveData *MsGetSaveEventAddress(void) {
-    return &D_003194D0;
+    return &g_SaveData;
 }
 
 void MsSetSaveParty(void) {
@@ -815,7 +815,7 @@ void MsSetSaveParty(void) {
 }
 
 void MsSetSaveOutParty(void) {
-    SaveData *s = &D_003194D0;
+    SaveData *s = &g_SaveData;
     u8 *d = s->party.reserve;
     int i;
 
@@ -845,7 +845,7 @@ void MsSetSaveData(void) {
     MsReturnParty();
     MsSetSaveParty();
     MsSetSaveOutParty();
-    s = D_0031EA9C;
+    s = g_SavePartySlots;
     for (i = 0; i < 18; i++, s++) {
         BtlChrSub200 *c = (BtlChrSub200 *)((u8 *)MsGetChr(i) + 0x200);
         int cnt;
@@ -905,26 +905,26 @@ void MsSetGIL(s32 gil) {
 
 int MsPayGIL(int cost) {
     int r = -1;
-    int left = D_003194D0.party.gil - cost;
+    int left = g_SaveData.party.gil - cost;
     if (left >= 0) {
-        D_003194D0.party.gil = left;
+        g_SaveData.party.gil = left;
         r = 0;
     }
-    MsSetGIL(D_003194D0.party.gil);
+    MsSetGIL(g_SaveData.party.gil);
     return r;
 }
 
 s32 func_001BE5A0(u8 id) {
-    return D_003194D0.slot[id].ap;
+    return g_SaveData.slot[id].ap;
 }
 
 s32 func_001BE5C0(int id) {
-    return D_003194D0.slot[(u8)id].nextAp;
+    return g_SaveData.slot[(u8)id].nextAp;
 }
 
 int MsGetNextAP(int a0) {
     BattlePlayerData *player = MsGetExcelData(a0, g_MsPlayerDataTable, 0);
-    int lvl = D_003194D0.slot[a0].sphereLevels + D_003194D0.slot[a0].sphereLevelsUsed;
+    int lvl = g_SaveData.slot[a0].sphereLevels + g_SaveData.slot[a0].sphereLevelsUsed;
     if (lvl < 0x65) {
         int lvl2 = lvl * lvl;
         return ((lvl * player->apCubic * lvl2) / 100) + ((lvl2 * player->apQuadratic) / 10) + ((lvl + 1) * player->apLinear);
@@ -936,13 +936,13 @@ u32 MsSaveAddAP(int a, int b) {
     u8 i = a;
     int add = MsCheckRange(b, 0, 999999999);
     u32 next;
-    D_003194D0.slot[i].ap = MsCheckRange(D_003194D0.slot[i].ap + add, 0, 999999999);
-    D_003194D0.slot[i].nextAp = MsCheckRange(D_003194D0.slot[i].nextAp + add, 0, 999999999);
+    g_SaveData.slot[i].ap = MsCheckRange(g_SaveData.slot[i].ap + add, 0, 999999999);
+    g_SaveData.slot[i].nextAp = MsCheckRange(g_SaveData.slot[i].nextAp + add, 0, 999999999);
     while (1) {
         next = MsGetNextAP(i);
-        if ((u32)D_003194D0.slot[i].nextAp >= next && (s32)next > 0 && D_003194D0.slot[i].sphereLevels < 99) {
-            D_003194D0.slot[i].nextAp -= next;
-            D_003194D0.slot[i].sphereLevels = MsCheckRange(D_003194D0.slot[i].sphereLevels + 1, 0, 99);
+        if ((u32)g_SaveData.slot[i].nextAp >= next && (s32)next > 0 && g_SaveData.slot[i].sphereLevels < 99) {
+            g_SaveData.slot[i].nextAp -= next;
+            g_SaveData.slot[i].sphereLevels = MsCheckRange(g_SaveData.slot[i].sphereLevels + 1, 0, 99);
             continue;
         }
         break;
@@ -951,16 +951,16 @@ u32 MsSaveAddAP(int a, int b) {
 }
 
 int func_001BE7B8(int id) {
-    return D_003194D0.slot[(u8)id].sphereLevels;
+    return g_SaveData.slot[(u8)id].sphereLevels;
 }
 
 int MsPaySaveSP(int a, int n) {
     u8 i = a;
-    int v = D_003194D0.slot[i].sphereLevels - n;
+    int v = g_SaveData.slot[i].sphereLevels - n;
 
     if (v >= 0) {
-        D_003194D0.slot[i].sphereLevels = v;
-        D_003194D0.slot[i].sphereLevelsUsed = MsCheckRange(D_003194D0.slot[i].sphereLevelsUsed + n, 0, 101);
+        g_SaveData.slot[i].sphereLevels = v;
+        g_SaveData.slot[i].sphereLevelsUsed = MsCheckRange(g_SaveData.slot[i].sphereLevelsUsed + n, 0, 101);
         return 0;
     }
     return -1;
@@ -968,7 +968,7 @@ int MsPaySaveSP(int a, int n) {
 
 PartySlot *MsGetSavePlayerPtr(int id) {
     if ((u8)id < 0x12) {
-        return &D_0031EA9C[(u8)id];
+        return &g_SavePartySlots[(u8)id];
     }
     return 0;
 }
@@ -988,7 +988,7 @@ void MsSetSaveParam(int id)
     PartyStatBlock a;
     PartyStatBlock pct;
     PartyStatBlock st;
-    PartySlot *p = &D_0031EA9C[id];
+    PartySlot *p = &g_SavePartySlots[id];
     int i = 0, j = 0, k = 0; /* DEBT(FAKE): preserve the spill order of the three stat blocks. */
     int max;
 
@@ -1142,7 +1142,7 @@ void MsSetSaveParam(int id)
 
 
 SphereGridBonuses *MsGetChrAbilityMap(int i, PartyStatBlock *out) {
-    PartySlot *p = &D_0031EA9C[i];
+    PartySlot *p = &g_SavePartySlots[i];
     SphereGridBonuses *e = MsGetAbilityMap(i);
     s32 w20 = p->baseHp;
     s32 w24;
@@ -1186,7 +1186,7 @@ u8 MsSaveEncountCheck(void) {
     int i;
     D_003172F0.f107 = 1;
     for (i = 0; i < 0x12; i++) {
-        if (MsGetSavePlyJoin(i) != 0 && ((D_0031EA9C[i].abilityFlags[2] >> 1) & 1)) {
+        if (MsGetSavePlyJoin(i) != 0 && ((g_SavePartySlots[i].abilityFlags[2] >> 1) & 1)) {
             D_003172F0.f107 = 0;
         }
     }
@@ -1265,7 +1265,7 @@ int MsSetSaveCommand(int id, int cmd, int on) {
         if (cmd < 0x3060) {
             PartySlot *p;
             cmd &= 0xFFF;
-            p = &D_0031EA9C[id];
+            p = &g_SavePartySlots[id];
             i = cmd / 16;
             cmd &= 15;
             inv = (1 << cmd) ^ 0xFFFF;
@@ -1278,7 +1278,7 @@ int MsSetSaveCommand(int id, int cmd, int on) {
             SaveData *p;
             cmd -= 0x3060;
             cmd &= 0xFFF;
-            p = &D_003194D0;
+            p = &g_SaveData;
             i = cmd / 16;
             cmd &= 15;
             inv = (1 << cmd) ^ 0xFFFF;
@@ -1304,7 +1304,7 @@ int MsGetSaveCommand(int id, int cmd) {
         if (cmd < 0x3060) {
             PartySlot *p;
             cmd &= 0xFFF;
-            p = &D_0031EA9C[id];
+            p = &g_SavePartySlots[id];
             i = cmd / 16;
             cmd &= 15;
             m = 1 << cmd;
@@ -1315,7 +1315,7 @@ int MsGetSaveCommand(int id, int cmd) {
             SaveData *p;
             cmd -= 0x3060;
             cmd &= 0xFFF;
-            p = &D_003194D0;
+            p = &g_SaveData;
             i = cmd / 16;
             cmd &= 15;
             m = 1 << cmd;
@@ -1341,7 +1341,7 @@ typedef struct {
     PartySlotInfo slot[18];
 } SaveDataInfoView;
 
-extern SaveDataInfoView _sd_info_view __asm__("D_003194D0");
+extern SaveDataInfoView _sd_info_view __asm__("g_SaveData");
 
 int MsSaveAddInfoData(int id, int kind) {
     register int ret __asm__("$4") = 0;

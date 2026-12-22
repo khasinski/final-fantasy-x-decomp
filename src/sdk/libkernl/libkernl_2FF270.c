@@ -260,7 +260,7 @@ int sceSifLoadElfPart(const char *a, const char *b, int c)
 
 int sceSifLoadElf(const char *a, int c)
 {
-    return _sceSifLoadElfPart(a, D_00578D68, c, 1);
+    return _sceSifLoadElfPart(a, g_SifLoadElfAllSectionName, c, 1);
 }
 
 int sceSifGetIopAddr(int addr, void *out, u32 type)

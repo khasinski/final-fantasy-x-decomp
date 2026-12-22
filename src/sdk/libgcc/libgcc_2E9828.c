@@ -106,8 +106,8 @@ void func_002E9B68(void)
 
 void func_002E9C18(void)
 {
-    if (D_00791600 == 0) {
-        D_00791600 = 1;
+    if (g_GccMainInitialized == 0) {
+        g_GccMainInitialized = 1;
         func_002E9B68();
     }
 }
@@ -251,9 +251,9 @@ static inline long __negdi2(long u)
   return w.ll;
 }
 
-extern const u8 D_00577CC8[];
+extern const u8 g_LibgccClzTabDivdi3[];
 #define DIVMOD divmod_signed_quotient
-#define CLZ_TABLE D_00577CC8
+#define CLZ_TABLE g_LibgccClzTabDivdi3
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD
@@ -337,9 +337,9 @@ float func_002EA4E8(long value)
     return (float)(high + (double)(unsigned int)(value & 0xffffffffUL));
 }
 
-extern const u8 D_00577DC8[];
+extern const u8 g_LibgccClzTabModdi3[];
 #define DIVMOD divmod_signed_remainder
-#define CLZ_TABLE D_00577DC8
+#define CLZ_TABLE g_LibgccClzTabModdi3
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD
@@ -379,9 +379,9 @@ long long func_002EAC30(long long u, long long v)
     return w.ll;
 }
 
-extern const u8 D_00577EC8[];
+extern const u8 g_LibgccClzTabUdivdi3[];
 #define DIVMOD divmod_unsigned_quotient
-#define CLZ_TABLE D_00577EC8
+#define CLZ_TABLE g_LibgccClzTabUdivdi3
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD
@@ -390,9 +390,9 @@ unsigned long func_002EAC90(unsigned long n, unsigned long d)
   return divmod_unsigned_quotient (n, d, (unsigned long *) 0);
 }
 
-extern const u8 D_00577FC8[];
+extern const u8 g_LibgccClzTabUmoddi3[];
 #define DIVMOD divmod_unsigned_remainder
-#define CLZ_TABLE D_00577FC8
+#define CLZ_TABLE g_LibgccClzTabUmoddi3
 #include "divmoddi.h"
 #undef CLZ_TABLE
 #undef DIVMOD

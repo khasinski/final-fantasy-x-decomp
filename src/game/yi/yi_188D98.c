@@ -82,7 +82,7 @@ typedef struct YiMat4 { /* DEBT(TYPE): 8-byte aligned 4x4 matrix (copied with ld
     float m[4][4];
 } __attribute__((aligned(8))) YiMat4;
 
-extern const YiVec4 D_0056D140;
+extern const YiVec4 g_YiScreffFadeLinePointInit;
 void sceVu0InversMatrix(void *dst, void *src);
 
 float yiScreff_CalcFadeLine(Sys597F00 *s) {
@@ -90,7 +90,7 @@ float yiScreff_CalcFadeLine(Sys597F00 *s) {
     YiVec4 v;
     YiVec4 out;
 
-    v = D_0056D140;
+    v = g_YiScreffFadeLinePointInit;
     v.y = -s->fC0DE4;
     *(YiMat4 *)&m = *(YiMat4 *)&s->m67F90;
     sceVu0InversMatrix(&m, &m);

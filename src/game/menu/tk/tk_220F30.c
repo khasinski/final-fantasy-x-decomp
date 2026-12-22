@@ -121,7 +121,7 @@ u32 BtlEnd_ApStep(int a)
 
 s32 func_00221228(void)
 {
-    return D_0031FCBC;
+    return g_BtlGetDataGil;
 }
 
 void BtlEnd_AddAP(s32 id, s32 pos, s32 c)
@@ -316,16 +316,16 @@ extern s16 g_BtlEndFadeNotice;
 extern s16 g_TkBtlEndFadeNoticeStep;
 extern s32 g_BtlEndTextFrames;
 extern s32 D_00693318;
-extern s32 D_0069331C;
+extern s32 g_BtlEndEquipOverflow;
 extern s32 g_BtlEndSpoilWeaponCount;
 extern s32 g_BtlEndSpoilWeaponScroll;
 extern s32 g_BtlEndSpoilWeaponTarget;
 extern s32 g_BtlEndSpoilWeaponSpeed;
-extern u8 D_006930B1;
-extern u32 D_0031FCC0;
-extern char D_005711B8[];
-extern char D_005711C0[];
-extern char D_005711C8[];
+extern u8 g_TkBtlEndHasAp;
+extern u32 g_BtlGetDataCounts;
+extern char g_TkBtlEndSeqScene4[];
+extern char g_TkBtlEndSeqScene5[];
+extern char g_TkBtlEndSeqScene6[];
 void func_0020D530(void);
 int AtelGetKeepPlayStatusFanfare(void);
 int TkSndReportStatus(void);
@@ -430,8 +430,8 @@ again:
         }
         break;
     case 9:
-        TOSeqStartScene(1, D_005711B8);
-        if (D_006930B1 == 0) {
+        TOSeqStartScene(1, g_TkBtlEndSeqScene4);
+        if (g_TkBtlEndHasAp == 0) {
             st = 0x10;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -518,13 +518,13 @@ again:
         TOSetPair(0, TkBtlEndGetText(0x4006));
         break;
     case 21:
-        TOSeqStartScene(1, D_005711C0);
+        TOSeqStartScene(1, g_TkBtlEndSeqScene5);
         if (g_BtlEndFadeNotice == 0) {
             g_BtlEndTextFrames++;
             g_BtlEndLegendText = TkBtlEndGetText(0x4014);
             D_00693318 = 0x105;
             if (g_BtlEndTextFrames >= 7) {
-                if ((D_0031FCC0 & 0xFF00FF) == 0) {
+                if ((g_BtlGetDataCounts & 0xFF00FF) == 0) {
                     g_TkBtlEndFadeNoticeStep = 0x200;
                 }
                 *state = 0x16;
@@ -556,7 +556,7 @@ again:
         break;
     case 25:
         SndSepStop(0x80000018);
-        if (D_0069331C == 0) {
+        if (g_BtlEndEquipOverflow == 0) {
             g_BtlEndCaptionText = TkBtlEndGetText(0x4005);
         }
         *state = 0x1A;
@@ -566,7 +566,7 @@ again:
             SndSepPlaySimple(0x80000001);
             g_TkBtlEndFadeNoticeStep = -0x200;
             g_BtlEndFadeGilSpeed = -0x80;
-            if (D_0069331C == 0) {
+            if (g_BtlEndEquipOverflow == 0) {
                 *state = 0x1B;
                 g_TkBtlEndFadeMainStep = -0x80;
             } else {
@@ -580,15 +580,15 @@ again:
         }
         break;
     case 28:
-        TOSeqStartScene(1, D_005711C8);
+        TOSeqStartScene(1, g_TkBtlEndSeqScene6);
         g_BtlEndFadeSpoilsSpeed = 0x80;
         TOSetPair(0, TkBtlEndGetText(0x4009));
         *state = 0x1E;
         break;
     case 29: {
         u8 *t0, *t1;
-        TOSeqStartScene(1, D_005711C0);
-        TOSeqStartScene(1, D_005711C8);
+        TOSeqStartScene(1, g_TkBtlEndSeqScene5);
+        TOSeqStartScene(1, g_TkBtlEndSeqScene6);
         g_BtlEndFadeSpoilsSpeed = 0x80;
         t0 = TkBtlEndGetText(0x4009);
         t1 = TkBtlEndGetText(0x4009);
@@ -932,7 +932,7 @@ again:
         break;
     case 8:
         if (g_BtlEndFadeMain == 0) {
-            D_006930B2 = 1;
+            g_TkBtlEndFinished = 1;
             if (func_00147E38() != 0) {
                 Sg_FadeIn(0xF);
             }
@@ -965,10 +965,10 @@ extern s32 D_00693350;
 extern s32 D_00693354;
 extern s32 D_00693358;
 extern s32 D_0069335C;
-extern u8 D_00693128[];
-extern u8 D_00693158[];
-extern u8 D_00693250[];
-extern u8 D_006932B0[];
+extern u8 g_TkBtlEndSemicircleTable21[];
+extern u8 g_TkBtlEndSemicircleTable121[];
+extern u8 g_TkBtlEndSemicircleTable44[];
+extern u8 g_TkBtlEndSemicircleTable34[];
 
 void TkMenuDrawSp3(int a, int b, int c);
 void func_00247300(int a, int b);
@@ -1063,7 +1063,7 @@ void TkBtlEndDrawEntry(int i)
     TOMkpShapeXY(0x107, s2 + g_TOChrPlateApBaseX + 0x68, r->h0 + g_TOChrPlateApBaseY);
     TOMkpValueFontMClutRight(func_00242468(r->h6), s2 + g_TOChrPlateApBaseX + g_TOChrPlateSLvValueDX, r->h0 + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
     if (BtlEnd_GetSP(r->h6) >= 99) {
-        TOMkpFont3d80StringColour(D_00571280, s2 + g_TOChrPlateApBaseX + 0x59, r->h0 + g_TOChrPlateApBaseY - 13, 0x25);
+        TOMkpFont3d80StringColour(g_TkBtlEndMaxSLvApStr, s2 + g_TOChrPlateApBaseX + 0x59, r->h0 + g_TOChrPlateApBaseY - 13, 0x25);
     } else {
         s0 = MsGetNextAP(r->h6);
         TOMkpValueFont3d80(s0 - func_001BE5C0(r->h6), s2 + g_TOChrPlateApBaseX + 0x8B, r->h0 + g_TOChrPlateApBaseY - 13, 0x25);
@@ -1163,7 +1163,7 @@ void BtlEnd_DrawGilPage(int y)
 
     func_002243C0(12, y + 0x1C, 0x14A);
     TOMenuOpenPktBuffTmp();
-    TOSeqGetPoint(1, D_005712C8, (s16 *)&w[0], (s16 *)&w[1]); /* DEBT(CAST): filled as words here */
+    TOSeqGetPoint(1, g_TkBtlEndSeqPosGilshape2, (s16 *)&w[0], (s16 *)&w[1]); /* DEBT(CAST): filled as words here */
     TOMkpShapeXY(0xD5, y + 0xB8, 0x163);
     TOMkpShapeXY(0xD6, y + w[0] + 0xB8, 0x163);
     TOMkpValueFont3d80(g_BtlEndGilLeft, y + 0xB8, 0x167, 0x25);
@@ -1485,7 +1485,7 @@ void TkBtlEndDraw(void)
     TkMenuDrawScissorClear();
     TkMenuDrawKick();
     TkMenuDrawKick();
-    if (D_006930B2 != 0) {
+    if (g_TkBtlEndFinished != 0) {
         func_00220728(0x10000);
         BtlEnd_TakeSpoils();
         MsBtlGetInit();
@@ -1522,11 +1522,11 @@ void BtlEnd_BuildList(void)
     int i;
     int row;
     Rec0E *entry;
-    D_006930B1 = 0;
+    g_TkBtlEndHasAp = 0;
     for (i = 0; i < 8; i++) {
         if (btlgetdata.present[i] != 0) {
             if (btlgetdata.nextAP[i] != 0) {
-                D_006930B1 = 1;
+                g_TkBtlEndHasAp = 1;
             }
             total++;
         }
@@ -1564,7 +1564,7 @@ void BtlEnd_InitState(int a)
     }
     g_TkBtlEndDrawState = 0;
     g_TkBtlEndDrawFlag = 0;
-    D_006930B2 = 0;
+    g_TkBtlEndFinished = 0;
     BtlEnd_BuildList();
 }
 
@@ -1643,9 +1643,9 @@ void TkBtlEndInit(int a0, int a1)
         MsGetSaveWeapon(btlgetdata.equipmentIds[i], &buf1)->occupied = 0;
     }
     if (amount < btlgetdata.equipmentCount) {
-        D_0069331C = 1;
+        g_BtlEndEquipOverflow = 1;
     } else {
-        D_0069331C = 0;
+        g_BtlEndEquipOverflow = 0;
         for (i = 0; i < btlgetdata.equipmentCount; i++) {
             MsAddEquipment(MsGetSaveWeapon(btlgetdata.equipmentIds[i], &buf2));
         }
@@ -1653,10 +1653,10 @@ void TkBtlEndInit(int a0, int a1)
     t0 = TkBtlEndGetText(0x4000);
     t1 = TkBtlEndGetText(0x4000);
     TOSetPair(t0, t1);
-    Math_SemicircleTable(D_00693128, 0x15, 0xC);
-    Math_SemicircleTable(D_00693158, 0x79, 0xC);
-    Math_SemicircleTable(D_00693250, 0x2C, 0xC);
-    Math_SemicircleTable(D_006932B0, 0x22, 0xC);
+    Math_SemicircleTable(g_TkBtlEndSemicircleTable21, 0x15, 0xC);
+    Math_SemicircleTable(g_TkBtlEndSemicircleTable121, 0x79, 0xC);
+    Math_SemicircleTable(g_TkBtlEndSemicircleTable44, 0x2C, 0xC);
+    Math_SemicircleTable(g_TkBtlEndSemicircleTable34, 0x22, 0xC);
 }
 
 void func_002243C0(int a0, int a1, int a2) {

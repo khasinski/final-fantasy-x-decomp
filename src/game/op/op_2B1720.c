@@ -61,8 +61,8 @@ void op_effect_run_before(void)
     }
 }
 
-extern u8 D_004F3FD0[];
-extern u8 D_004F4010[];
+extern u8 g_OpCameraMatrix[];
+extern u8 g_OpScreenMatrix[];
 extern s16 g_OpEffectRunAfterTime;
 
 void op_effect_run_after(void)
@@ -83,8 +83,8 @@ void op_effect_run_after(void)
         o->packetCursor = g_OpEffectPacketCursor;
         g_OpEffectPacketEnd = g_OpEffectPacketBufPtr + 0xF0000;
     }
-    MsCopyCameraMatrix(D_004F3FD0);
-    MsCopyScreenMatrix(D_004F4010);
+    MsCopyCameraMatrix(g_OpCameraMatrix);
+    MsCopyScreenMatrix(g_OpScreenMatrix);
     opu_main_host(0, 1);
     opp_main(0);
     o = D_0054D5E8[0];
@@ -130,7 +130,7 @@ void op_part_fp_init(ScriptSub *o)
     }
 }
 
-extern char D_00575AF0[];
+extern char g_OpPartAllUsedMsg[];
 int op_part_init(ScriptSub *o)
 {
     HeapCfg *c = o->data.particle.config;
@@ -155,7 +155,7 @@ int op_part_init(ScriptSub *o)
             goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
-    DebugPrintf(D_00575AF0);
+    DebugPrintf(g_OpPartAllUsedMsg);
     func_002EA328(1);
 found:
     g_PppCurrentHeapMgr = &g_OpPartHeapMgr;

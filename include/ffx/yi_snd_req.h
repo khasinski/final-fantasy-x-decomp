@@ -95,7 +95,7 @@ int rcdtParseIsEmpty(W3Reader *r);
 void *yiMallocD(int size);
 
 /* ======== 0x1807xx: host file access ======== */
-extern char D_0056CD10[] __attribute__((aligned(8))); /* "host0:" */
+extern char g_YiHostPathPrefix[] __attribute__((aligned(8))); /* "host0:" */
 
 /* ======== 0x1989xx: palette animation, dispatched by mode ======== */
 void rcbgPalProc(RcPaletteAnimation *n);
@@ -212,7 +212,7 @@ extern char g_YiDumpMatrixNewlineStr[]; /* "\n" */
 
 extern char g_YiDumpVu1AddrFmt[];
 extern char g_YiDumpVu1WordFmt[];
-extern char D_0056C410[];
+extern char g_YiDumpVu1LastWordFmt[];
 extern char g_YiDumpVu1CodeFmt[];
 
 void Ch_SetSpecularAlpha(Chr *chr, float f, int b);
@@ -227,7 +227,7 @@ float Ch_SetClipZ(Chr *chr, float v);
 #endif
 
 /* command reference resolved by MsGetChrID (DEBT(NAME): guess) */
-extern int D_00319478[];
+extern int g_MsChrModelIds[];
 
 #ifndef FFX_Q2_H
 u8 AtelGetAlbhedRikku();

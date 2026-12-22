@@ -124,7 +124,7 @@ int MsEquipmentHasUnmarked(void)
     int i;
 
     for (i = 0; i < 200; i++) {
-        p = &D_0031D96C[i];
+        p = &g_SaveEquipment[i];
         if (p->occupied != 0 && ((p->flags >> 3) & 1) && !((p->flags >> 1) & 1)) {
             return 1;
         }
@@ -138,7 +138,7 @@ int MsEquipmentMarkFirst(int clear)
     int i;
 
     for (i = 0; i < 200; i++) {
-        p = &D_0031D96C[i];
+        p = &g_SaveEquipment[i];
         if (p->occupied != 0 && ((p->flags >> 3) & 1)) {
             if (clear != 0) {
                 p->flags &= 0xFD;
@@ -154,7 +154,7 @@ int MsEquipmentMarkFirst(int clear)
 void MsChangeWeaponInvisible(int arg, int flag) {
     int slot = (u8)arg;
     if (slot < 7) {
-        PartySlot *p = &D_0031EA9C[slot];
+        PartySlot *p = &g_SavePartySlots[slot];
         int i;
         for (i = 0; i < 2; i++) {
             u8 id = i == 0 ? p->weapon : p->armor;
@@ -174,7 +174,7 @@ int MsChangeWeaponWakka(int a) {
     u8 b6;
 
     for (i = 0; i < 200; i++) {
-        p = &D_0031D96C[i];
+        p = &g_SaveEquipment[i];
         if (p->occupied != 0 && ((p->flags >> 3) & 1) && !((p->flags >> 1) & 1)) {
             MsFieldItemGetMes(a);
             if (btlgetdata_mes.equipmentCount > 0) {
@@ -206,10 +206,10 @@ void MsMemCheckSum(int n) {
     int sz = n - g_BtlMemCheck - 0x10;
     if (sz > 0) {
         /* DEBT(TYPE): storing the address as a word preserves the original allocation sequence. */
-        g_BtlMemCheckBuf = (s32)user_malloc(sz / 64 * 64, 5, D_0056F7F8, -1);
+        g_BtlMemCheckBuf = (s32)user_malloc(sz / 64 * 64, 5, g_MsMemReserveLabel, -1);
     }
     if (n < g_BtlMemCheck) {
-        MsBattleError(D_0056F800);
+        MsBattleError(g_MsMemOverErrMsg);
     }
 }
 
@@ -525,7 +525,7 @@ int MsSystemMessageCheck(void) {
 
 int MsGetMonsterCapture(int i)
 {
-    return D_003194D0.history.monsterCaptures[i & 0xFFF];
+    return g_SaveData.history.monsterCaptures[i & 0xFFF];
 }
 
 void MsSetMonsterCheck(int i, u16 *bits)
@@ -557,7 +557,7 @@ int AddMonsterCapture(int idx, int delta)
         if (v > 10) {
             v = 10;
         }
-        D_003194D0.history.monsterCaptures[i] = v;
+        g_SaveData.history.monsterCaptures[i] = v;
     }
     return v;
 }
@@ -598,7 +598,7 @@ int MsRegMotionRead(int a) {
         GetCD()->f10(0x2E);
         size = ((GetCD()->f14(0) + 0x8F) & 0xFFFFFF80) - 0x10;
         Sg_MemSetAlign(0x40);
-        g_BtlRegMotion = user_malloc(size, 5, D_0056F8D0, -1);
+        g_BtlRegMotion = user_malloc(size, 5, g_MsRegMotionMemLabel, -1);
         Ch_RegMotionEntryCache(g_BtlRegMotion);
         GetCD()->readFile(0, g_BtlRegMotion, MsRegMotionReadDone, 0);
     }

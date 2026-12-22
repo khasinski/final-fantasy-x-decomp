@@ -863,8 +863,8 @@ void TOMkpPadButtonData(int pad0, int x, int y)
 
 int func_001FC9B0(int n, int x, int y)
 {
-    V4IconTbl a = D_00570020;
-    V4IconTbl2 b = D_00570068;
+    V4IconTbl a = g_TOPadDpadShapeIds;
+    V4IconTbl2 b = g_TOPadButtonShapeIds;
 
     if (n >= 0) {
         TOMkpShapeXY(a.id[n][0], x, y);
@@ -910,13 +910,13 @@ void TOMkpBtlLimitLuluMidareCounter(int a, int b, int c, u32 rgba)
 }
 
 
-extern s32 D_006672D4;
+extern s32 g_TOMkpDBuffIndex;
 
 void TOMkpSetFrameBase(void)
 {
-    SgDBuffDc *p = Sg_GetDBuffDC(&D_006672D4);
+    SgDBuffDc *p = Sg_GetDBuffDC(&g_TOMkpDBuffIndex);
 
-    if (D_006672D4 & 1) {
+    if (g_TOMkpDBuffIndex & 1) {
         g_TODrawFbp = p->page[1].draw[0].bits.frame.FBP;
     } else {
         g_TODrawFbp = p->page[0].draw[0].bits.frame.FBP;
@@ -1090,7 +1090,7 @@ void TOMakePktSeqPrimLayout(UiPrim *p)
 
 void TOMakePktSeqPrimMes(R4Msg *m)
 {
-    TOMkpEasyStrFontM(D_00570090, m->hC, m->hE);
+    TOMkpEasyStrFontM(g_TOSeqPrimMesTestStr, m->hC, m->hE);
     TOCtrlPkt();
 }
 

@@ -26,7 +26,7 @@ void rcPacketDataFree(void **p) {
 }
 
 void rcPacketDataAlloc(void **p, int size) {
-    *p = _rcAlloc(size, D_0056D5F0, 0x39);
+    *p = _rcAlloc(size, g_RcPacketSrcFileName, 0x39);
 }
 
 void rcPacketDataOpen(R2Pkt *a, R2Pkt *b) {
@@ -353,11 +353,11 @@ void rcPrimBoxLine(int a, float cx, float cy, float w, float h)
 typedef struct RcAng3 {
     int a[3];
 } RcAng3;
-extern RcAng3 D_0056D600;
+extern RcAng3 g_RcPrimTriAngles;
 
 void rcPrimTri(int a, float cx, float cy, float r, float rot)
 {
-    RcAng3 ang = D_0056D600;
+    RcAng3 ang = g_RcPrimTriAngles;
     float v[3][4];
     int i;
     int base_ang = (int)(rot * 65536.0f / 6.2831855f);
@@ -379,7 +379,7 @@ void rcPrimTri(int a, float cx, float cy, float r, float rot)
 
 void rcPrimTriLine(int a, float cx, float cy, float r, float rot)
 {
-    RcAng3 ang = D_0056D600;
+    RcAng3 ang = g_RcPrimTriAngles;
     float v[4][4];
     int i;
     int base_ang = (int)(rot * 65536.0f / 6.2831855f);
@@ -401,12 +401,12 @@ typedef struct {
     int a[4];
 } RcAng4;
 
-extern RcAng4 D_0056D610;
-extern RcAng4 D_0056D620;
+extern RcAng4 g_RcPrimQuadFillAngles;
+extern RcAng4 g_RcPrimQuadLineAngles;
 
 void func_001908B0(float cx, float cy, float r, float rot, int color)
 {
-    RcAng4 ang = D_0056D610;
+    RcAng4 ang = g_RcPrimQuadFillAngles;
     float v[4][4];
     int i;
     int base_ang = (int)(rot * 65536.0f / 6.2831855f);
@@ -432,7 +432,7 @@ void func_001908B0(float cx, float cy, float r, float rot, int color)
 
 void func_00190A00(float cx, float cy, float r, float rot, int color)
 {
-    RcAng4 ang = D_0056D620;
+    RcAng4 ang = g_RcPrimQuadLineAngles;
     float v[5][4];
     int i;
     int base_ang = (int)(rot * 65536.0f / 6.2831855f);

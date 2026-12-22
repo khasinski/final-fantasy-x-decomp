@@ -16,7 +16,7 @@ void AtelSetSndCameraPos(void)
     EvGameState *ctrl;
 
     MsCopyCameraMatrix(g_AtelSndCameraMatrix);
-    D_0058D1E0 = -1;
+    g_AtelSndVu0MatrixKind = -1;
     old = AtelChangeCurrentCtrl(0);
     ctrl = AtelGetCurCtrlWork();
     if (ctrl->controlledActorId != 0xFFFF) {
@@ -35,7 +35,7 @@ void AtelSetSndCameraPos(void)
 }
 
 void AtelClearCameraMatrixFlag(void) {
-    D_0058D1E0 = -1;
+    g_AtelSndVu0MatrixKind = -1;
 }
 
 extern float Math_SegmentNearestT(void *p0, void *p1, void *p2);
@@ -65,7 +65,7 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
     flags = param->flags;
     v0[3] = 1.0f;
     if (flags & ATEL_SOUND_LISTEN_AT_ACTOR) {
-        if (D_0058D1E0 != 1) {
+        if (g_AtelSndVu0MatrixKind != 1) {
             float *m = g_AtelSndActorCameraMatrix;
             __asm__ volatile("lqc2     $vf16, 0(%0)\n"
                              "lqc2     $vf17, 0x10(%0)\n"
@@ -75,9 +75,9 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
                              : "r"(m)
                              : "memory");
         }
-        D_0058D1E0 = 1;
+        g_AtelSndVu0MatrixKind = 1;
     } else {
-        if (D_0058D1E0 != 0) {
+        if (g_AtelSndVu0MatrixKind != 0) {
             float *m = g_AtelSndCameraMatrix;
             __asm__ volatile("lqc2     $vf16, 0(%0)\n"
                              "lqc2     $vf17, 0x10(%0)\n"
@@ -87,7 +87,7 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
                              : "r"(m)
                              : "memory");
         }
-        D_0058D1E0 = 0;
+        g_AtelSndVu0MatrixKind = 0;
     }
     if (flags & ATEL_SOUND_ACTOR) {
         u16 id = w->source.actorId;
@@ -186,14 +186,14 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
     {
         float min_d = param->volumeNear;
         if (dist < min_d) {
-            vol = (s32)((float)param->nearVolume * D_0058D1E4);
+            vol = (s32)((float)param->nearVolume * g_AtelSnd3dVolumeTotalRatio);
         } else {
             float max_d = param->volumeFar;
             if (dist > max_d || max_d == min_d) {
-                vol = (s32)((float)param->farVolume * D_0058D1E4);
+                vol = (s32)((float)param->farVolume * g_AtelSnd3dVolumeTotalRatio);
             } else {
                 float u = (dist - min_d) / (max_d - min_d);
-                float d = D_0058D1E4;
+                float d = g_AtelSnd3dVolumeTotalRatio;
                 u = (float)param->nearVolume * (1.0f - u) + (float)param->farVolume * u;
                 vol = (s32)(u * d);
                 vol = (vol < 0) ? 0 : ((vol >= 0x80) ? 0x7F : vol);
@@ -221,7 +221,7 @@ void AtelCalcSound(Snd3dWork *a, int b) {
 }
 
 void AtelSetSnd3dVolumeTotalRatio(float v) {
-    D_0058D1E4 = v;
+    g_AtelSnd3dVolumeTotalRatio = v;
 }
 
 void AtelSetSnd3dVolumeDiffRatio(float v) {
@@ -235,25 +235,25 @@ void AtelExecSound(void)
     Snd3dWork *entry;
     float value;
 
-    value = D_0058D1E4 + g_AtelSnd3dVolumeDiffRatio;
-    D_0058D1E4 = value;
+    value = g_AtelSnd3dVolumeTotalRatio + g_AtelSnd3dVolumeDiffRatio;
+    g_AtelSnd3dVolumeTotalRatio = value;
     if (value < 0.0f)
     {
-        D_0058D1E4 = 0.0f;
+        g_AtelSnd3dVolumeTotalRatio = 0.0f;
     }
-    if (D_0058D1E4 > 1.0f)
+    if (g_AtelSnd3dVolumeTotalRatio > 1.0f)
     {
-        D_0058D1E4 = 1.0f;
+        g_AtelSnd3dVolumeTotalRatio = 1.0f;
     }
     AtelSetSndCameraPos();
-    next = D_0058D1F0;
-    entry = D_0058D1F0;
+    next = g_AtelSnd3dWork;
+    entry = g_AtelSnd3dWork;
     do
     {
         next++;
         Snd3dFootRequest(entry, 0, 0x100);
         entry = next;
-    } while ((s32) next < (s32) (D_0058D1F0 + ATEL_SOUND_SLOTS));
+    } while ((s32) next < (s32) (g_AtelSnd3dWork + ATEL_SOUND_SLOTS));
 }
 
 Snd3dWork *AtelGetSnd3dWork(s32 id) {
@@ -268,7 +268,7 @@ Snd3dWork *AtelGetSnd3dWork(s32 id) {
     } else {
         n = 0;
     }
-    return &D_0058D1F0[n];
+    return &g_AtelSnd3dWork[n];
 }
 
 void AtelClearSnd3dWork(int i)
@@ -285,7 +285,7 @@ void AtelClearSnd3dWork(int i)
     } else {
         idx = 0;
     }
-    e = &D_0058D1F0[idx];
+    e = &g_AtelSnd3dWork[idx];
     e->sep = 0;
     e->param = 0;
     e->pan = 0;
@@ -298,7 +298,7 @@ void AtelClearSnd3dWorkAll(void) {
     for (i = 0; i < ATEL_SOUND_SLOTS; i++) {
         AtelClearSnd3dWork(i);
     }
-    D_0058D1E4 = 0;
+    g_AtelSnd3dVolumeTotalRatio = 0;
     g_AtelSnd3dVolumeDiffRatio = 0;
 }
 

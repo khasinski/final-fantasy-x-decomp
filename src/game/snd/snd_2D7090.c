@@ -33,9 +33,9 @@ void SndPlayClick(u32 a) {
     SqsSePlay(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
 }
 
-extern char D_00576180[];
-extern char D_00576188[];
-extern char D_00576190[];
+extern char g_SndStreamPcNameVeFmt[];
+extern char g_SndStreamPcNameVjFmt[];
+extern char g_SndStreamPcNameExt[];
 
 void SndStreamPCName(u32 a, char *buf)
 {
@@ -49,29 +49,29 @@ void SndStreamPCName(u32 a, char *buf)
     c2 += 0x60;
     switch (lang) {
     case 0:
-        func_002F0008(buf, D_00576180, id);
+        func_002F0008(buf, g_SndStreamPcNameVeFmt, id);
         break;
     case 1:
-        func_002F0008(buf, D_00576180, id);
+        func_002F0008(buf, g_SndStreamPcNameVeFmt, id);
         break;
     case 2:
     case 3:
     case 4:
     case 5:
     case 6:
-        func_002F0008(buf, D_00576180, id);
+        func_002F0008(buf, g_SndStreamPcNameVeFmt, id);
         break;
     default:
-        func_002F0008(buf, D_00576188, id);
+        func_002F0008(buf, g_SndStreamPcNameVjFmt, id);
         break;
     }
     buf[8] = c1;
     buf[9] = c2;
     buf[10] = 0;
-    func_002F032C(buf, D_00576190);
+    func_002F032C(buf, g_SndStreamPcNameExt);
 }
 
-extern u16 *D_00308938;
+extern u16 *g_SndStreamDVDPosTable;
 
 u32 SndStreamDVDPos(u32 a0)
 {
@@ -85,8 +85,8 @@ u32 SndStreamDVDPos(u32 a0)
     u32 next;
     int i;
 
-    D_0078BA20 = 0;
-    base = D_00308938;
+    g_SndStreamDVDSectorCount = 0;
+    base = g_SndStreamDVDPosTable;
     if (base != 0) {
         p = base;
         if (hi >= p[0]) {
@@ -117,7 +117,7 @@ u32 SndStreamDVDPos(u32 a0)
         } else {
             next = 0;
         }
-        D_0078BA20 = next;
+        g_SndStreamDVDSectorCount = next;
         return res;
     }
     return 0xFFFFFFFF;
@@ -183,7 +183,7 @@ typedef struct {
 } Cfg2D7480;
 
 extern s8 D_005661F4;
-extern char D_00576198[];
+extern char g_SndStreamEmptyFileName[];
 extern char *get_hdd_name(int a);
 extern int func_00166258(int a, int b);
 
@@ -192,7 +192,7 @@ void func_002D7480(u32 id, int a1, int a2) {
     s32 sp10;
     Cfg2D7480 *cfg = (Cfg2D7480 *)TkGetFFXCofingAdrs();
 
-    if (D_00576479 != 0 && D_005661F4 == 0) {
+    if (g_FFXPcFlag != 0 && D_005661F4 == 0) {
         if (SndStreamDVDPos(id) == 0xFFFFFFFF) {
             SndStreamPCName(id, buf);
             g_SndStreamFileNameTimer = 0x78;
@@ -211,7 +211,7 @@ void func_002D7480(u32 id, int a1, int a2) {
         int r = Atel_StreamSeek(&sp10, &a2, &a1, id, v);
         int bit = cfg->b11[a1 / 8] & (1 << (a1 % 8));
         int flag;
-        char *name = D_00576198;
+        char *name = g_SndStreamEmptyFileName;
         int off = 0;
         if (bit != 0) {
             flag = 0;

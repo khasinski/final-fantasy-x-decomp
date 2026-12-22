@@ -66,10 +66,10 @@ void sceVu0UnitMatrix(void *);
 void sceVu0RotMatrixX(void *, void *, float);
 void sceVu0RotMatrixY(void *, void *, float);
 void sceVu0ApplyMatrix(void *, void *, void *);
-extern float D_00307EE0[];
+extern float g_SgCameraRefOffset[];
 extern float g_SgCameraAngle[];
-extern s32 D_00307F00;
-extern s32 D_00307F04;
+extern s32 g_SgMouseCameraYawStep;
+extern s32 g_SgMouseCameraPitchStep;
 void Sg_CaptureEnable(void);
 int Sg_GetPlayerPos(float *);
 double func_002E8278(double);
@@ -142,10 +142,10 @@ void Sg_ControlMouseCamera(void)
         fx = *(float *)(b1 + 0x4AC0);
         fy = *(float *)(b2 + 0x4AC4);
         if (btn & 1) {
-            D_00307F00 = (s32)((fx < 0.0f) ? (fx * -fx) : (fx * fx));
+            g_SgMouseCameraYawStep = (s32)((fx < 0.0f) ? (fx * -fx) : (fx * fx));
             {
                 float t = *(volatile float *)(b2 + 0x4AC4); /* DEBT(FAKE): keeps the load in place */
-                D_00307F04 = (s32)((t < 0.0f) ? (t * -t) : (t * t));
+                g_SgMouseCameraPitchStep = (s32)((t < 0.0f) ? (t * -t) : (t * t));
             }
         }
         {
@@ -165,9 +165,9 @@ void Sg_ControlMouseCamera(void)
     sceVu0RotMatrixX(m, m, -g_SgCameraAngle[0]);
     sceVu0RotMatrixY(m, m, g_SgCameraAngle[1]);
     sceVu0ApplyMatrix(v1, m, v0);
-    D_00307EE0[0] += v1[0];
-    D_00307EE0[1] += v1[1];
-    D_00307EE0[2] += v1[2];
+    g_SgCameraRefOffset[0] += v1[0];
+    g_SgCameraRefOffset[1] += v1[1];
+    g_SgCameraRefOffset[2] += v1[2];
 }
 
 void Sg_ControlCamera(void)
@@ -179,14 +179,14 @@ void Sg_ControlCamera(void)
     if (ry > 80 && ry < 176) {
         ry = 128;
     }
-    g_SgCameraAngle[0] += (float)D_00307F04 * (3.141592f / 180.0f) / 60.0f;
-    D_00307F04 = 0;
+    g_SgCameraAngle[0] += (float)g_SgMouseCameraPitchStep * (3.141592f / 180.0f) / 60.0f;
+    g_SgMouseCameraPitchStep = 0;
     g_SgCameraAngle[0] -= (float)(ry - 128) * (3.141592f / 180.0f) / 12.0f;
     rx = g_SgPadRightStickX;
     if (rx > 80 && rx < 176) {
         rx = 128;
     }
-    g_SgCameraAngle[1] += (float)D_00307F00 * (3.141592f / 180.0f) / 60.0f;
+    g_SgCameraAngle[1] += (float)g_SgMouseCameraYawStep * (3.141592f / 180.0f) / 60.0f;
     g_SgCameraAngle[1] -= (float)(rx - 128) * (3.141592f / 180.0f) / 12.0f;
     if (g_SgCameraAngle[0] > 3.141592f) {
         g_SgCameraAngle[0] -= 3.141592f * 2.0f;
@@ -205,10 +205,10 @@ void Sg_ControlCamera(void)
     }
     if (Sg_GetLRButtonMode() != 0) {
         if (g_SgPadHeld & 2) {
-            D_00307EE0[1] += 0.2f;
+            g_SgCameraRefOffset[1] += 0.2f;
         }
         if (g_SgPadHeld & 8) {
-            D_00307EE0[1] -= 0.2f;
+            g_SgCameraRefOffset[1] -= 0.2f;
         }
         if (g_SgPadHeld & 1) {
             g_SgCameraDistanceTarget += 0.4f;
@@ -260,9 +260,9 @@ void Sg_CameraSetPlayer(void)
         Ch_GetFieldMode(p);
     }
     g_SgCameraRef[1] -= 10.0f;
-    g_SgCameraRef[0] += D_00307EE0[0];
-    g_SgCameraRef[1] += D_00307EE0[1];
-    g_SgCameraRef[2] += D_00307EE0[2];
+    g_SgCameraRef[0] += g_SgCameraRefOffset[0];
+    g_SgCameraRef[1] += g_SgCameraRefOffset[1];
+    g_SgCameraRef[2] += g_SgCameraRefOffset[2];
     if (g_SgCameraAngle[0] > 3.141592f / 2.0f) {
         g_SgCameraAngle[0] = 3.141592f / 2.0f;
     }

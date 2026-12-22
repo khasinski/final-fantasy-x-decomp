@@ -78,7 +78,7 @@ double func_002E7B28(double a);
 extern u32 g_OpPad1State;
 extern float g_OpuDebugCamDist;
 extern float g_OpuDebugCamHeight;
-extern s32 D_0054B7D8;
+extern s32 g_OpuDebugCamAngle;
 extern R6Vec3 g_OpuDebugCamPos;
 extern R6Vec3 g_OpuDebugCamDir;
 
@@ -340,8 +340,8 @@ do_reload:
                     if (pad[0] & 0x2000) g_OpuDebugCamDist += step;
                     if (pad[0] & 0x1000) g_OpuDebugCamHeight -= step;
                     if (pad[0] & 0x4000) g_OpuDebugCamHeight += step;
-                    if (pad[0] & 0x0004) D_0054B7D8 -= astep;
-                    if (pad[0] & 0x0008) D_0054B7D8 += astep;
+                    if (pad[0] & 0x0004) g_OpuDebugCamAngle -= astep;
+                    if (pad[0] & 0x0008) g_OpuDebugCamAngle += astep;
                 }
                 if (pad[0] & 0x80) {
                     if (pad[3] & 0x2) {
@@ -390,7 +390,7 @@ do_tgt:
                     }
                 }
                 angle = 3.141592f;
-                angle = (float)D_0054B7D8 * angle;
+                angle = (float)g_OpuDebugCamAngle * angle;
                 angle /= 2048.0f;
                 g_OpuDebugCamPos.z = (float)(func_002E8278((double)angle) * (double)g_OpuDebugCamDist + (double)g_OpuDebugCamTarget.z);
                 g_OpuDebugCamPos.y = g_OpuDebugCamHeight;
@@ -487,7 +487,7 @@ u16 opus_chr_draw_index_nth(void) {
 void func_0029B6D8(void) {
 }
 
-extern int D_007649A8;
+extern int g_OpRuntimeCameraHandle;
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 int MsCameraFree(int h);
 
@@ -511,7 +511,7 @@ void opd_camera_change(int a) {
             Sg_EnableDrawGui(1);
         }
     } else {
-        MsCameraFree(D_007649A8);
+        MsCameraFree(g_OpRuntimeCameraHandle);
         func_001CB798(1);
         Sg_EnableDrawMenu(1);
         Sg_EnableDrawGui(1);
@@ -550,7 +550,7 @@ int func_0029B830(int a) {
 }
 
 void op_et_prayeff_send_read_through(int key) {
-    DebugPrintf(D_005753B0);
+    DebugPrintf(g_OpEtPrayEffSendReadThroughMsg);
     op_et_eff_send_signal(key, 0x1000);
 }
 
@@ -592,7 +592,7 @@ u16 *opu_jump(ScriptThread *th, u16 *pc) {
     return opusJumpAt(pc, 1);
 }
 
-extern u8 D_00703FFA;
+extern u8 g_OpOvlEffect;
 int op_irandom_p(int a);
 int MsEffectGetLastMagicNum(void);
 int func_001B8548(int id);
@@ -730,7 +730,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         if (g_OpDebugMode != 0) {
             HwRegs2008250 *hw = &D_2008250;
             u32 *pad = &g_OpPad1State;
-            if (D_00703FFA != 0 ? (hw->h40 & OP_TEST_EXTRA) : (hw->h40 & OP_TEST_BATTLE)) {
+            if (g_OpOvlEffect != 0 ? (hw->h40 & OP_TEST_EXTRA) : (hw->h40 & OP_TEST_BATTLE)) {
                 if ((*pad & 0xA0) == 0xA0) {
                     pc += 1;
                 } else {
@@ -1091,7 +1091,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
             v = (u8)pc[1];
             sub->characterId = v;
         } else {
-            DebugPrintf(D_005753E0);
+            DebugPrintf(g_OpuEnLockFieldErrMsg);
         }
         pc += 2;
         break;
@@ -1125,7 +1125,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
             __asm__("" : "+r"(re)); /* DEBT(ORDER): finish the character-number lookup before loading the index. */
             sub->characterId = re->characterIndex;
         } else {
-            DebugPrintf(D_00575408, id);
+            DebugPrintf(g_OpuEnLockNoChrNoFmt, id);
         }
         pc += 2;
         break;
@@ -1157,7 +1157,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
                 __asm__("" : "+r"(re)); /* DEBT(ORDER): finish the handle lookup before loading the index. */
                 sub->characterId = re->characterIndex;
             } else {
-                DebugPrintf(D_00575438);
+                DebugPrintf(g_OpuEnLockNoWeaponHandleMsg);
             }
             pc += 2;
         }
@@ -1488,10 +1488,10 @@ u16 *opu_damage(ScriptThread *th, u16 *pc)
     e = &owu_eff_status[sub->effectIndex];
     if (th->flags & 0x800) {
         mode = 2;
-        DebugPrintf(D_005754D8, e->key, sub->characterId);
+        DebugPrintf(g_OpuDamageSetMotionCancelFmt, e->key, sub->characterId);
     } else {
         mode = 0;
-        DebugPrintf(D_00575510, e->key, sub->characterId);
+        DebugPrintf(g_OpuDamageSetFmt, e->key, sub->characterId);
     }
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:

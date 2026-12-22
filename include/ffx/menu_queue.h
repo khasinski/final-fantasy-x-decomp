@@ -48,9 +48,9 @@ extern ReqQueue D_00692C20;
 extern MenuCmd *D_00668740[];
 extern MenuSlot *g_TOWindows[];
 
-extern s8 D_00319435;
+extern s8 g_BtlDoublecastActions;
 
-extern u8 D_0056FE60[];
+extern u8 g_MsNativeBuildDateString[];
 
 extern u8 g_TOFreeBuff[];
 
@@ -59,15 +59,15 @@ extern s32 g_TOAddPktEnabled;
 extern u8 g_TOFFXToAlbhedTable[];
 
 
-extern u8 D_005700B0[];
+extern u8 g_TOMesTextBuildDateString[];
 
-extern u8 D_005702D0[];
+extern u8 g_TOMessageBuildDateString[];
 
 extern u8 *g_TOChangeMacroTablePtr;
 
-extern u8 D_00570358[];
+extern u8 g_TOWinBuildDateString[];
 
-extern s32 D_0068EEDC;
+extern s32 g_TOExeMessageWindowArea;
 
 extern s32 g_TOMessageWindowMode;
 
@@ -95,7 +95,7 @@ extern u8 g_TOSeqBattleData[];
 
 extern s32 g_TOSwapEnvExecFlag;
 
-extern u8 D_00570A48[];
+extern u8 g_TOMeswinBuildDateString[];
 
 extern s8 g_TODebugPrintFlag;
 
@@ -142,15 +142,15 @@ extern s32 g_TOMenuHelpExtMode;
 
 extern s32 g_TOMenuHelpExtArg;
 
-extern s32 D_0031FCBC;
+extern s32 g_BtlGetDataGil;
 
 extern s32 g_TkMn2DrawEndMax;
 
 extern s32 g_TkMn2DrawUsedMax;
 
-extern s32 D_00693858;
+extern s32 g_TkMn2ListMax;
 
-extern s32 D_0069385C;
+extern s32 g_TkMn2ListCount;
 
 extern s16 g_TkMn2StatusBGDiff;
 
@@ -171,11 +171,11 @@ extern s8 D_00690298;
 
 extern s32 g_TkBtlEndDrawFlag;
 
-extern s16 D_00323638;
+extern s16 g_TOScreenWidth;
 
-extern s16 D_0032363A;
+extern s16 g_TOScreenHeight;
 
-extern s32 D_00693AB4;
+extern s32 g_TkMenuEquipIsArmor;
 
 extern s32 g_TkMn2FontShade0[]; /* 2 entries, [0] is current */
 
@@ -189,7 +189,7 @@ extern s32 g_TkMn2SummonGrowMax;
 
 extern s32 g_TOPktBuf;
 
-extern s32 D_006632B8;
+extern s32 g_TOPktBufEnd;
 
 extern s32 g_TOPktBuffKickLimit;
 
@@ -278,7 +278,7 @@ void *func_001F9960(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 void *TOMkpShapePartIndexXYWHC2(void *list, int a, int b, int c, int d, int e, int f, int g);
 
-extern Task *D_00693360;
+extern Task *g_TOMenuWorldMapTask;
 
 extern Task *g_TkMenuEquipWeaponWindow;
 
@@ -304,13 +304,13 @@ extern s16 g_TODrawMenuMode;
 
 void SndStartStream(void);
 
-extern s8 D_003249AB;
+extern s8 g_TOBtlHelpWinOpenFlag;
 
-extern u8 D_00692480[];
+extern u8 g_TOBtlHelpMesText[];
 
-extern s16 D_003249B8;
+extern s16 g_TOBtlCursorQueueCount;
 
-extern Ent8 D_00692928[];
+extern Ent8 g_TOBtlCursorQueue[];
 
 void TOInitWindowCallBack(MenuSlot *s);
 
@@ -330,13 +330,13 @@ extern MenuShapeBank g_TOShapeBank1;
 
 extern MenuShapeBank g_TOShapeBank2;
 
-extern char D_00571138[];
+extern char g_TOBtlWakkaLimitSeqBwakk[];
 
 extern s8 g_TOBtlWakkaLimitWinState;
 
-extern char D_00570CC0[];
+extern char g_TOBtlWinSeqBclose[];
 
-extern char D_00570FA0[];
+extern char g_TOBtlAuronLimitSeqBgood[];
 
 int TOSeqCheckTermScene(int a, const char *name);
 
@@ -348,11 +348,11 @@ extern s32 D_00323954;
 
 void TOMenuClearControlPadBuff(void);
 
-extern CmdRec *D_0069384C;
+extern CmdRec *g_TkMn2DrawCursor;
 
 extern Task *g_TkMenuSummonGrowWindow;
 
-extern char D_00571BB0[];
+extern char g_TkMenuSummonSeqScene16[];
 
 extern Task *g_TkMenuSummonWindow2;
 
@@ -375,27 +375,27 @@ int MsEffectGetCameraBuf(int v);
 
 void MsMoveSplineSet(int v);
 
-extern s8 D_00319433;
+extern s8 g_BtlForceActionEndCamera;
 
 int MsEffectSetGuard(int v);
 
-extern char D_00570C08[];
+extern char g_TOBtlWinSeqBleftw[];
 
-extern char D_00570C10[];
+extern char g_TOBtlWinSeqBleftwlay[];
 
-extern char D_00570C20[];
+extern char g_TOBtlWinSeqBrightw[];
 
-extern char D_00570C28[];
+extern char g_TOBtlWinSeqBrightwlay[];
 
-extern char D_00570C38[];
+extern char g_TOBtlWinSeqBsub[];
 
-extern char D_00570C40[];
+extern char g_TOBtlWinSeqBsublay[];
 
-extern char D_005719B0[];
+extern char g_TkMenuEquipSeqScene0[];
 
-extern char D_005719B8[];
+extern char g_TkMenuEquipSeqScene11[];
 
-extern char D_005719C0[];
+extern char g_TkMenuEquipSeqScene20[];
 
 extern s32 g_TOBtlActiveChrMask;
 
@@ -439,7 +439,7 @@ void TOSetExeMessageWindowArea(int a);
 
 extern s32 g_TOBtlWindowActive;
 
-extern char D_00570F80[];
+extern char g_TOBtlLimitWinSeqDum225[];
 
 extern s16 g_TOBtlLimitWinTextY;
 
@@ -461,7 +461,7 @@ extern s16 g_TODapsBufPos;
 
 extern s16 g_TODapsPosX;
 
-extern char D_00570E28[];
+extern char g_TOBtlHelpWinSeqBhline[];
 
 int TOSeqStartSceneNoErase(int a, const char *name);
 

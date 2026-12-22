@@ -1332,9 +1332,9 @@ void menu_list_draw(void)
     }
 }
 
-void movie_end(void)
+void SaMenu_End(void)
 {
-    extern s32 D_0030E05C, g_HddProgressPicData, g_HddWallPicData, D_0030E0D8;
+    extern s32 g_HddSystemCnfSize, g_HddProgressPicData, g_HddWallPicData, g_HddResourceData;
     extern s32 dvd_hdd_copy_system_cnf_buff;
 
     g_SaMenuData = 0;
@@ -1349,10 +1349,10 @@ void movie_end(void)
     g_HelpPictureBuf = 0;
     g_SaMenuFtcBuf = 0;
     g_HddProgressPicData = 0;
-    D_0030E0D8 = 0;
+    g_HddResourceData = 0;
     g_HddWallPicData = 0;
     dvd_hdd_copy_system_cnf_buff = 0;
-    D_0030E05C = 0;
+    g_HddSystemCnfSize = 0;
     if (g_SaMenuTaskGroup != 0) {
         g_SaMenuTaskGroup->leave.fn();
         g_SaMenuTaskGroup = 0;
@@ -1614,13 +1614,13 @@ void SaMenu_TaskLoop(void)
 }
 
 extern int (*g_SaMenuCondFuncTable[])(int);
-extern void (*D_0030E860[])(int, int);
-extern void (*D_0030E8A0[])(int);
+extern void (*g_SaMenuSetFuncTable[])(int, int);
+extern void (*g_SaMenuActionFuncTable[])(int);
 extern s32 g_SaMenuTextureHandle;
 extern void *_bce0_B8 __asm__("g_MsgExpandBuf");
 extern void *_bce0_D0 __asm__("g_HddProgressPicData");
 extern void *_bce0_D4 __asm__("g_HddWallPicData");
-extern void *_bce0_D8 __asm__("D_0030E0D8");
+extern void *_bce0_D8 __asm__("g_HddResourceData");
 extern u8 *dvd_hdd_copy_system_cnf_buff;
 extern s32 D_0057CB88;
 extern s32 D_0057CB8C;
@@ -1652,46 +1652,46 @@ void sa_menu_start(u32 arg0)
         _to_g_HddMenuEnterFunc.w18 = 2;
         _to_g_HddMenuEnterFunc.w30 = 3;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
-        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
-        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.p2C = g_SaMenuSetFuncTable;
+        _to_g_HddMenuEnterFunc.p34 = g_SaMenuActionFuncTable;
         break;
     case 1:
         _to_g_HddMenuEnterFunc.w14 = 4;
         _to_g_HddMenuEnterFunc.w18 = 5;
         _to_g_HddMenuEnterFunc.w30 = 6;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
-        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
-        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.p2C = g_SaMenuSetFuncTable;
+        _to_g_HddMenuEnterFunc.p34 = g_SaMenuActionFuncTable;
         break;
     case 2:
         _to_g_HddMenuEnterFunc.w14 = 7;
         _to_g_HddMenuEnterFunc.w18 = 8;
         _to_g_HddMenuEnterFunc.w30 = 9;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
-        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
-        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.p2C = g_SaMenuSetFuncTable;
+        _to_g_HddMenuEnterFunc.p34 = g_SaMenuActionFuncTable;
         break;
     case 3:
         _to_g_HddMenuEnterFunc.w14 = 10;
         _to_g_HddMenuEnterFunc.w18 = 11;
         _to_g_HddMenuEnterFunc.w30 = 12;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
-        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
-        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.p2C = g_SaMenuSetFuncTable;
+        _to_g_HddMenuEnterFunc.p34 = g_SaMenuActionFuncTable;
         break;
     case 4:
         _to_g_HddMenuEnterFunc.w14 = 13;
         _to_g_HddMenuEnterFunc.w18 = 14;
         _to_g_HddMenuEnterFunc.w30 = 0;
         _to_g_HddMenuEnterFunc.fn = g_SaMenuCondFuncTable;
-        _to_g_HddMenuEnterFunc.p2C = D_0030E860;
-        _to_g_HddMenuEnterFunc.p34 = D_0030E8A0;
+        _to_g_HddMenuEnterFunc.p2C = g_SaMenuSetFuncTable;
+        _to_g_HddMenuEnterFunc.p34 = g_SaMenuActionFuncTable;
         break;
     }
-    D_00597A08[0] = 0;
-    D_00597A08[1] = 0;
-    D_00597A08[2] = 0;
-    D_00597A08[3] = 0;
+    g_KernelEmptyText[0] = 0;
+    g_KernelEmptyText[1] = 0;
+    g_KernelEmptyText[2] = 0;
+    g_KernelEmptyText[3] = 0;
     g_SaMenuTask = 0;
     g_SaMenuMoveAllowed = 0;
     g_SaMenuRequest = 0;
@@ -1732,7 +1732,7 @@ void sa_menu_start(u32 arg0)
     _bce0_D4 = 0;
     g_HddResourceSize = 0;
     dvd_hdd_copy_system_cnf_buff = 0;
-    D_0030E05C = 0;
+    g_HddSystemCnfSize = 0;
     if (arg0 == 4) {
         g_HddProgressFrame = -1;
         D_0057CB88 = 0;
@@ -1754,11 +1754,11 @@ void sa_menu_start(u32 arg0)
         D_0078E498.f10(1);
         size = D_0078E498.f14(0xD);
         dvd_hdd_copy_system_cnf_buff = (u8 *)HelpMem_Get(1, size + 4);
-        D_0030E05C = size;
+        g_HddSystemCnfSize = size;
         dvd_hdd_copy_system_cnf_buff[0] = 0;
         D_0078E498.readFile(0xD, dvd_hdd_copy_system_cnf_buff, 0, 0);
         D_0078E498.f8(0);
-        dvd_hdd_copy_system_cnf_buff[D_0030E05C] = 0;
+        dvd_hdd_copy_system_cnf_buff[g_HddSystemCnfSize] = 0;
         D_0078E498.f10(_to_g_HddMenuEnterFunc.w1C);
     } else {
         g_KernelSlotRecords = (ChrRec1D8 *)HelpMem_Get(1, D_0078E498.f14(0));

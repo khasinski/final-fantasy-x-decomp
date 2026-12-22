@@ -10,11 +10,11 @@ void rcbgPreInit(void) {
     W3Core *core;
 
     rcbgPreFini();
-    core = _rcCalloc(1, 0x14, D_0056DB00, 0x23);
+    core = _rcCalloc(1, 0x14, g_RcbgPreSrcFileName, 0x23);
     if (g_pMainWork != 0) {
         g_pMainWork->core = core;
     }
-    core->buf0C = _rcAlloc(0x10000, D_0056DB00, 0x26);
+    core->buf0C = _rcAlloc(0x10000, g_RcbgPreSrcFileName, 0x26);
 }
 
 void rcbgPreFini(void)
@@ -50,14 +50,14 @@ void rcbgPreDummyInit(void) {
         core = g_pMainWork->core;
     }
     if (core == 0) {
-        core = _rcCalloc(1, 0x14, D_0056DB00, 0x4D);
+        core = _rcCalloc(1, 0x14, g_RcbgPreSrcFileName, 0x4D);
         if (g_pMainWork) {
             g_pMainWork->core = core;
         }
     }
     if (core->npool == 0) {
         core->npool = 1;
-        core->pools = _rcAlloc(sizeof(W3Pool), D_0056DB00, 0x54);
+        core->pools = _rcAlloc(sizeof(W3Pool), g_RcbgPreSrcFileName, 0x54);
         rcbgSceneInit(core->pools);
         core->pool = core->pools;
     }

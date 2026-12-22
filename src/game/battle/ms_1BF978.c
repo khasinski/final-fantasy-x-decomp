@@ -52,10 +52,10 @@ u32 MsAddLoveParam(int i, u32 add) {
     u32 v = 0;
 
     if ((u32)(i - 1) < 7) {
-        v = D_003194D0.loveParams[i];
+        v = g_SaveData.loveParams[i];
         v += add;
         if (v < 0xFFFFFFF) {
-            D_003194D0.loveParams[i] = v;
+            g_SaveData.loveParams[i] = v;
         }
     }
     return v;
@@ -92,11 +92,11 @@ int MsSaveItemUse(int item, int delta) {
         return -1;
     }
     for (i = 0; i < 0x70; i++) {
-        if (item == D_003194D0.itemIds[i] && D_003194D0.itemCounts[i] != 0) {
-            if (delta >= 0 || D_003194D0.itemCounts[i] + delta >= 0) {
-                int cur = D_003194D0.itemCounts[i];
+        if (item == g_SaveData.itemIds[i] && g_SaveData.itemCounts[i] != 0) {
+            if (delta >= 0 || g_SaveData.itemCounts[i] + delta >= 0) {
+                int cur = g_SaveData.itemCounts[i];
                 int next = MsCheckRange(cur + delta, 0, 99);
-                D_003194D0.itemCounts[i] = next;
+                g_SaveData.itemCounts[i] = next;
                 if (next != cur) {
                     if (delta > 0) {
                         MsSetItemCheck(item, MsGetItemCheck());
@@ -105,19 +105,19 @@ int MsSaveItemUse(int item, int delta) {
                     }
                 }
                 if (next == 0) {
-                    D_003194D0.itemIds[i] = 0xFF;
+                    g_SaveData.itemIds[i] = 0xFF;
                 }
                 MsSetItemWindow();
                 return 0;
             }
         }
-        if ((D_003194D0.itemIds[i] == 0 || D_003194D0.itemCounts[i] == 0) && empty < 0) {
+        if ((g_SaveData.itemIds[i] == 0 || g_SaveData.itemCounts[i] == 0) && empty < 0) {
             empty = i;
         }
     }
     if (empty >= 0 && delta > 0) {
-        D_003194D0.itemIds[empty] = item;
-        D_003194D0.itemCounts[empty] = MsCheckRange(delta, 0, 99);
+        g_SaveData.itemIds[empty] = item;
+        g_SaveData.itemCounts[empty] = MsCheckRange(delta, 0, 99);
         MsSetItemWindow();
         return 0;
     }
@@ -159,8 +159,8 @@ int MsGetSaveItemNum(int id) {
     int r = 0;
     int i;
     for (i = 0; i < 0x70; i++) {
-        if (id == D_003194D0.itemIds[i] && D_003194D0.itemCounts[i] != 0) {
-            r = D_003194D0.itemCounts[i];
+        if (id == g_SaveData.itemIds[i] && g_SaveData.itemCounts[i] != 0) {
+            r = g_SaveData.itemCounts[i];
             if (id == D_003172F0.h2078) {
                 r--;
             }
@@ -175,7 +175,7 @@ int MsGetSaveItemNum(int id) {
 
 void MsSetUseItem(int vArg) {
     s16 v = vArg;
-    D_00319368 = v;
+    g_BtlPendingUseItem = v;
 }
 
 u16 *MsGetItemCheck(void) {
@@ -199,19 +199,19 @@ SaveEquipment *MsGetSaveWeapon(int id, s32 *name_out) {
         if ((u32)id >= 8) {
             id = 0;
         }
-        p = &D_0031FCEE[id];
+        p = &g_BtlGetDataEquipment[id];
         break;
     case 0xB:
         if ((u32)id >= 8) {
             id = 0;
         }
-        p = &D_0031FE9E[id];
+        p = &g_BtlGetDataMesEquipment[id];
         break;
     default:
         if ((u32)id >= 200) {
             id = 0;
         }
-        p = &D_0031D96C[id];
+        p = &g_SaveEquipment[id];
         break;
     }
     if (name_out != 0) {
@@ -222,7 +222,7 @@ SaveEquipment *MsGetSaveWeapon(int id, s32 *name_out) {
 
 void MsEquipSaveWeapon(int arg, int which, int id) {
     u8 slot = arg;
-    PartySlot *p = &D_0031EA9C[slot];
+    PartySlot *p = &g_SavePartySlots[slot];
     u8 old;
     id &= 0xFFF;
     if (which == 0) old = p->weapon; else old = p->armor;
@@ -241,7 +241,7 @@ u8 *MsGetSaveWeaponName(int a) {
 }
 
 int MsGetSaveChrWeaponModel(int id) {
-    SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].weapon, 0);
+    SaveEquipment *p = MsGetSaveWeapon(g_SavePartySlots[id].weapon, 0);
     if (p != 0) {
         return p->model;
     }
@@ -249,7 +249,7 @@ int MsGetSaveChrWeaponModel(int id) {
 }
 
 int MsGetSaveChrArmorModel(int id) {
-    SaveEquipment *p = MsGetSaveWeapon(D_0031EA9C[id].armor, 0);
+    SaveEquipment *p = MsGetSaveWeapon(g_SavePartySlots[id].armor, 0);
     if (p != 0) {
         return p->model;
     }
@@ -268,7 +268,7 @@ int MsGetSaveWeaponModel(int id) {
 }
 
 int MsGetSaveWeaponAmount(int *out) {
-    SaveData *s = &D_003194D0;
+    SaveData *s = &g_SaveData;
     u8 *p = &s->equipment[0].flags;
     int used = 0;
     int n = 0;
@@ -290,10 +290,10 @@ int MsGetSaveWeaponAmount(int *out) {
 void MsInitSaveWeaponEquipFlag(void) {
     int i;
     for (i = 0; i < 200; i++) {
-        D_003194D0.equipment[i].equippedBy = 0xFF;
+        g_SaveData.equipment[i].equippedBy = 0xFF;
     }
     for (i = 0; i < 18; i++) {
-        SaveData *s = &D_003194D0;
+        SaveData *s = &g_SaveData;
         if (s->slot[i].weapon != 0xFF) {
             s->equipment[s->slot[i].weapon].equippedBy = i;
         }
@@ -304,7 +304,7 @@ void MsInitSaveWeaponEquipFlag(void) {
 }
 
 u16 *MsGetSaveWeaponList(int chr, int kind, int unequipped, int *out) {
-    SaveEquipment *p = D_0031D96C;
+    SaveEquipment *p = g_SaveEquipment;
     int n = 0;
     int i;
     for (i = 0; i < 200; i++, p++) {
@@ -346,8 +346,8 @@ int MsRemoveSaveWeapon(int id) {
                 int i;
                 id &= 0xFFF;
                 for (i = 0; i < 18; i++) {
-                    if (D_003194D0.slot[i].weapon == id) D_003194D0.slot[i].weapon = 0xFF;
-                    if (D_003194D0.slot[i].armor == id) D_003194D0.slot[i].armor = 0xFF;
+                    if (g_SaveData.slot[i].weapon == id) g_SaveData.slot[i].weapon = 0xFF;
+                    if (g_SaveData.slot[i].armor == id) g_SaveData.slot[i].armor = 0xFF;
                 }
             }
             return 0;
@@ -382,38 +382,38 @@ int SwapSaveGear(int id1, int id2)
             ok = 0;
         }
         for (i = 0; i < 18; i++) {
-            if (D_003194D0.slot[i].weapon == id1) {
+            if (g_SaveData.slot[i].weapon == id1) {
                 if (ok != 0) {
                     w2->equippedBy = i;
-                    D_003194D0.slot[i].weapon = id2;
+                    g_SaveData.slot[i].weapon = id2;
                 } else {
                     w2->equippedBy = 0xFF;
-                    D_003194D0.slot[i].weapon = 0xFF;
+                    g_SaveData.slot[i].weapon = 0xFF;
                 }
-            } else if (D_003194D0.slot[i].weapon == id2) {
+            } else if (g_SaveData.slot[i].weapon == id2) {
                 if (ok != 0) {
                     w1->equippedBy = i;
-                    D_003194D0.slot[i].weapon = id1;
+                    g_SaveData.slot[i].weapon = id1;
                 } else {
                     w1->equippedBy = 0xFF;
-                    D_003194D0.slot[i].weapon = 0xFF;
+                    g_SaveData.slot[i].weapon = 0xFF;
                 }
             }
-            if (D_003194D0.slot[i].armor == id1) {
+            if (g_SaveData.slot[i].armor == id1) {
                 if (ok != 0) {
                     w2->equippedBy = i;
-                    D_003194D0.slot[i].armor = id2;
+                    g_SaveData.slot[i].armor = id2;
                 } else {
                     w2->equippedBy = 0xFF;
-                    D_003194D0.slot[i].armor = 0xFF;
+                    g_SaveData.slot[i].armor = 0xFF;
                 }
-            } else if (D_003194D0.slot[i].armor == id2) {
+            } else if (g_SaveData.slot[i].armor == id2) {
                 if (ok != 0) {
                     w1->equippedBy = i;
-                    D_003194D0.slot[i].armor = id1;
+                    g_SaveData.slot[i].armor = id1;
                 } else {
                     w1->equippedBy = 0xFF;
-                    D_003194D0.slot[i].armor = 0xFF;
+                    g_SaveData.slot[i].armor = 0xFF;
                 }
             }
         }
@@ -423,7 +423,7 @@ int SwapSaveGear(int id1, int id2)
 }
 
 int MsAddEquipment(SaveEquipment *src) {
-    SaveEquipment *p = D_0031D96C;
+    SaveEquipment *p = g_SaveEquipment;
     int i;
     for (i = 0; i < 200; i++, p++) {
         if (p->occupied == 0) {

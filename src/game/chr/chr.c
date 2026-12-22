@@ -1,6 +1,6 @@
 /* tu_000 0x1008d8-0x103c28: low; chr (config/tu_map.tsv) */
 /* Module guess: src/chr/chr.c (character/entity object code; the 0x840-byte Chr pool
- * D_00300664/D_00300668, 64-bit flag word at +0x1A0). Chunks up to c_126830 are mostly
+ * g_ChrPool/g_ChrPoolCount, 64-bit flag word at +0x1A0). Chunks up to c_126830 are mostly
  * its accessors, the resource Handle table (g_CacheHandleList) and a small command stream. */
 #include "common.h"
 #include "ffx/chr_shade.h"
@@ -664,7 +664,7 @@ Chr *Ch_HandleFromId(s32 id)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p->h00 == id) {
             return p;
         }
@@ -799,15 +799,15 @@ void Ch_DisposeAll(void)
 {
     Chr *p;
 
-    if (D_00300664 != 0) {
-        for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    if (g_ChrPool != 0) {
+        for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
             if (p->active) {
                 Ch_Dispose(p);
             }
         }
-        user_free(D_00300664, 6);
-        D_00300664 = 0;
-        D_00300668 = 0;
+        user_free(g_ChrPool, 6);
+        g_ChrPool = 0;
+        g_ChrPoolCount = 0;
     }
 }
 
@@ -816,19 +816,19 @@ void Ch_Allocate_InitAll(int n)
     s32 i;
 
     g_ChrAllocateErr = 0;
-    D_00300668 = n;
-    D_00300664 = user_malloc(n * 0x1080, 6, g_ChrEmptyString, 0x332);
-    for (i = 0; i < D_00300668; i++) {
-        D_00300664[i].active = 0;
+    g_ChrPoolCount = n;
+    g_ChrPool = user_malloc(n * 0x1080, 6, g_ChrEmptyString, 0x332);
+    for (i = 0; i < g_ChrPoolCount; i++) {
+        g_ChrPool[i].active = 0;
     }
-    Sg_MemSetStr(D_00300664, g_ChrWorkLabel, -1);
+    Sg_MemSetStr(g_ChrPool, g_ChrWorkLabel, -1);
     Ch_CalcNormalAutoInit();
 }
 
 Chr *Ch_WorkSwap(Chr *pool)
 {
-    pool[D_00300668] = pool[0];
-    return &pool[D_00300668];
+    pool[g_ChrPoolCount] = pool[0];
+    return &pool[g_ChrPoolCount];
 }
 
 typedef struct {
@@ -993,7 +993,7 @@ s32 Ch_SysGetNbUse(void)
     Chr *p;
     s32 n = 0;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
             n++;
         }
@@ -1020,8 +1020,8 @@ Chr *Ch_HandleGetNext(void)
 {
     Chr *c;
 
-    while (g_ChrHandleCursor < D_00300668) {
-        c = &D_00300664[g_ChrHandleCursor++];
+    while (g_ChrHandleCursor < g_ChrPoolCount) {
+        c = &g_ChrPool[g_ChrHandleCursor++];
         if (c->active != 0) {
             return c;
         }
@@ -1087,9 +1087,9 @@ Chr *Ch_Allocate(s32 id)
     s32 i;
 
     Sg_MemSetCheck(0);
-    for (i = 0; i < D_00300668; i++) {
-        if (D_00300664[i].active == 0) {
-            chr = &D_00300664[i];
+    for (i = 0; i < g_ChrPoolCount; i++) {
+        if (g_ChrPool[i].active == 0) {
+            chr = &g_ChrPool[i];
             break;
         }
     }
@@ -1237,7 +1237,7 @@ int Ch_CheckHandle(Chr *chr)
     if (chr == 0) {
         return -1;
     }
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active) {
             if (p == chr) {
                 return 0;
@@ -1316,7 +1316,7 @@ s32 Ch_MemMove(void)
     }
     Ch_Check((s32)g_ChrSourceFileName, 0x4ED);
     moved = 0;
-    for (c = D_00300664; c != D_00300664 + D_00300668; c++) {
+    for (c = g_ChrPool; c != g_ChrPool + g_ChrPoolCount; c++) {
         if (c->active == 0) {
             continue;
         }
@@ -1407,8 +1407,8 @@ void Ch_InitAll(void)
         chrblk[i].w0 = -1;
     }
     Ch_RomDataReadInit();
-    D_00300664 = 0;
-    D_00300668 = 0;
+    g_ChrPool = 0;
+    g_ChrPoolCount = 0;
     g_ChrNameCount = 0;
     Ch_DrawInitAll();
     for (i = 0; i < 7; i++) {

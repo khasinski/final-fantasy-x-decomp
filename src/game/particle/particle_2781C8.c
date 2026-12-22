@@ -21,7 +21,7 @@ void pppFpPointLight(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
 {
     T6_LtRot *rot = SLOT_WORK(T6_LtRot, base, ctx, 1);
     float *pos = SLOT_WORK(float, base, ctx, 2);
-    ParticleModelMatrix *cam = D_006A3930;
+    ParticleModelMatrix *cam = g_pppWorldMatrix;
     float size;
     float x;
     float y;
@@ -77,7 +77,7 @@ void pppFpPointLightModel(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     int i;
 
     if (k->id != 0xFFFF) {
-        cam = D_006A3930;
+        cam = g_pppWorldMatrix;
         sc = (s16)rot->s >> 7;
         rx = rot->x * sc >> 14;
         ry = rot->y * sc >> 14;
@@ -133,7 +133,7 @@ void pppFpPointLightModelScl(ScriptWork *base, T6_LtKey *k, T6_PrEnt *ctx)
     int i;
 
     if (k->id != 0xFFFF) {
-        cam = D_006A3930;
+        cam = g_pppWorldMatrix;
         sc = (s16)rot->s >> 7;
         rx = rot->x * sc >> 14;
         ry = rot->y * sc >> 14;
@@ -193,7 +193,7 @@ void pppFpPointLightVsf(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
         if (pts == 0) {
             pts = g_PppCurrentHeapMgr->res[grp->res].pts;
         }
-        cam = D_006A3930;
+        cam = g_pppWorldMatrix;
         sc = (s16)rot->s >> 7;
         rx = rot->x * sc >> 14;
         ry = rot->y * sc >> 14;
@@ -253,7 +253,7 @@ void pppFpPointLightVsfScl(ScriptWork *base, T6_LtKeyG *k, T6_PrEnt *ctx)
         if (pts == 0) {
             pts = g_PppCurrentHeapMgr->res[grp->res].pts;
         }
-        cam = D_006A3930;
+        cam = g_pppWorldMatrix;
         sc = (s16)rot->s >> 7;
         rx = rot->x * sc >> 14;
         ry = rot->y * sc >> 14;

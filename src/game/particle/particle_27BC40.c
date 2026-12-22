@@ -48,7 +48,7 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     if (w->src == 0) {
         pppDrawMdlLoopZInit(k, w);
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         ADVANCE_PARTICLE_UV(w, &k->motion, base);
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -76,7 +76,7 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     if (k->useMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
     } else {
         draw.viewMatrix = 0;
     }
@@ -99,12 +99,12 @@ void pppDrawMdlLoopZDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt 
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
     draw.specular = 0;
     draw.x40 = 0;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 void pppDrawMdlLoopDisPosInit(const ParticleScrollKey *s, ParticleScrollWork *d) {
@@ -146,7 +146,7 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     if (w->src == 0) {
         pppDrawMdlLoopDisPosInit(k, w);
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         ADVANCE_PARTICLE_UV(w, &k->motion, base);
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -159,7 +159,7 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     mat2[13] = -mat2[13];
     mat2[14] = -mat2[14];
     sceVu0MulMatrix(mat0, mat2, base->m10);
-    sceVu0MulMatrix(mat1, D_006A3AB0, mat0);
+    sceVu0MulMatrix(mat1, g_pppWorldScreenMatrix, mat0);
     draw.flags = 0;
     if (k->flags & 2) {
         draw.flags = 4;
@@ -181,7 +181,7 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     if (k->useMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat3;
-        sceVu0MulMatrix(mat3, D_006A39B0, mat0);
+        sceVu0MulMatrix(mat3, g_pppWorldViewMatrix, mat0);
     } else {
         draw.viewMatrix = 0;
     }
@@ -204,12 +204,12 @@ void pppDrawMdlLoopDisPosDraw(ScriptWork *base, const ParticleScrollKey *k, T6_P
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = mat0;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
     draw.specular = 0;
     draw.x40 = 0;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 /* One emitter samples velocity by age. The extended form integrates
@@ -379,11 +379,11 @@ void pppDrawShapeFieldSpdDraw(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx)
         }
         s->done = 1;
     }
-    if (D_006A3BC4 == 0 && ppvMng->stopMode == 0) {
+    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == 0) {
         pppDrawShapeFieldSpdEmit(o, k, ctx);
     }
     pppDrawShapeFieldSpdRender(o, k, ctx, s);
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         pppDrawShapeFieldSpdStep(k, s);
     }
 }
@@ -487,12 +487,12 @@ void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, 
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
-    sceVu0CopyMatrix(mF0, D_006A3970);
+    sceVu0CopyMatrix(mF0, g_pppCameraMatrix);
     mF0[3][2] = zero;
     mF0[3][1] = zero;
     mF0[3][0] = zero;
     sceVu0InversMatrix(mF0, mF0);
-    sceVu0CopyMatrix(m170, D_006A3930);
+    sceVu0CopyMatrix(m170, g_pppWorldMatrix);
     sceVu0Normalize(m170[0], m170[0]);
     sceVu0Normalize(m170[1], m170[1]);
     sceVu0Normalize(m170[2], m170[2]);
@@ -515,8 +515,8 @@ void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, 
     m170[3][1] = k->draw.local.translation.y;
     m170[3][2] = k->draw.local.translation.z;
     sceVu0UnitMatrix(m130);
-    VU0_MUL_MATRIX(m1B0, D_006A3A70, D_006A3970);
-    VU0_MUL_MATRIX(m1F0, m1B0, D_006A3930);
+    VU0_MUL_MATRIX(m1B0, g_pppScreenMatrix, g_pppCameraMatrix);
+    VU0_MUL_MATRIX(m1F0, m1B0, g_pppWorldMatrix);
     part = s->parts;
     w = SLOT_WORK(float, o, ctx, 2);
     n = k->count;
@@ -545,21 +545,21 @@ void pppDrawShapeFieldSpdRender(T6_PObj *o, ParticleTrackKey *k, T6_PrEnt *ctx, 
                     break;
                 case 1:
                     VU0_MUL_MATRIX(m70, m130, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3930, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3970, m70);
+                    VU0_MUL_MATRIX(m70, g_pppWorldMatrix, m70);
+                    VU0_MUL_MATRIX(m70, g_pppCameraMatrix, m70);
                     VU0_MUL_MATRIX(m70, m170, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3A70, m70);
+                    VU0_MUL_MATRIX(m70, g_pppScreenMatrix, m70);
                     break;
                 case 2:
                     VU0_MUL_MATRIX(m70, m130, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3930, m70);
+                    VU0_MUL_MATRIX(m70, g_pppWorldMatrix, m70);
                     VU0_MUL_MATRIX(m70, m170, m70);
                     VU0_MUL_MATRIX(m70, m1B0, m70);
                     break;
                 }
             }
-            shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
+            shapeWork.draw.packet = g_pppPacketPtr;
+            g_pppPacketPtr = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }
@@ -620,7 +620,7 @@ void func_0027D888(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
     sceVu0ScaleVector(m[0], &o->m10[0], k->local.scale.x);
     sceVu0ScaleVector(m[1], &o->m10[1], k->local.scale.y);
     sceVu0ScaleVector(m[2], &o->m10[2], k->local.scale.z);
-    cam = (float *)D_006A3930;
+    cam = (float *)g_pppWorldMatrix;
     m[3][0] = o->position.vector.x - cam[12];
     m[3][1] = o->position.vector.y - cam[13];
     m[3][2] = o->position.vector.z - cam[14];
@@ -630,10 +630,10 @@ void func_0027D888(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
         m[3][0] += k->local.translation.x;
         m[3][1] += k->local.translation.y;
         m[3][2] += k->local.translation.z;
-        sceVu0MulMatrix(m, D_006A39B0, m);
+        sceVu0MulMatrix(m, g_pppWorldViewMatrix, m);
         break;
     case 1:
-        sceVu0MulMatrix(m, D_006A39B0, m);
+        sceVu0MulMatrix(m, g_pppWorldViewMatrix, m);
         m[3][0] += k->local.translation.x;
         m[3][1] += k->local.translation.y;
         m[3][2] += k->local.translation.z;
@@ -643,10 +643,10 @@ void func_0027D888(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
         m[3][0] += k->local.translation.x * mng->pose.scale[0];
         m[3][1] += k->local.translation.y * mng->pose.scale[1];
         m[3][2] += k->local.translation.z * mng->pose.scale[2];
-        sceVu0MulMatrix(m, D_006A3970, m);
+        sceVu0MulMatrix(m, g_pppCameraMatrix, m);
         break;
     }
-    sceVu0MulMatrix(dst, D_006A3A70, m);
+    sceVu0MulMatrix(dst, g_pppScreenMatrix, m);
 }
 
 int pppDrawShapeFieldGlobalAlloc(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
@@ -739,11 +739,11 @@ void pppDrawShapeFieldGlobalDraw(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
         }
         s->done = 1;
     }
-    if (D_006A3BC4 == 0 && ppvMng->stopMode == 0) {
+    if (g_pppUpdatePaused == 0 && ppvMng->stopMode == 0) {
         pppDrawShapeFieldGlobalEmit(o, k, ctx);
     }
     pppDrawShapeFieldGlobalRender(o, k, ctx, s);
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         pppDrawShapeFieldGlobalStep(k, s);
     }
 }
@@ -790,7 +790,7 @@ void pppDrawShapeFieldGlobalEmit(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ctx)
         s->delay--;
         return;
     }
-    sceVu0CopyMatrix(mat, &D_006A3930);
+    sceVu0CopyMatrix(mat, &g_pppWorldMatrix);
     mat[3][0] = mat[3][1] = mat[3][2] = 0.0f;
     for (i = 0; i < k->draw.burst; i++) {
         ParticleExt *p = &s->parts[s->next];
@@ -850,7 +850,7 @@ void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ct
     zero = 0.0f;
     __builtin_memset(&shapeWork.draw.params, 0, sizeof(ShapeParams));
     shapeWork.draw.matrix = m30;
-    sceVu0CopyMatrix(mF0, D_006A3970);
+    sceVu0CopyMatrix(mF0, g_pppCameraMatrix);
     mF0[3][2] = zero;
     mF0[3][1] = zero;
     mF0[3][0] = zero;
@@ -869,7 +869,7 @@ void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ct
     m170[3][1] = k->draw.local.translation.y;
     m170[3][2] = k->draw.local.translation.z;
     sceVu0UnitMatrix(m130);
-    VU0_MUL_MATRIX(m1B0, D_006A3A70, D_006A3970);
+    VU0_MUL_MATRIX(m1B0, g_pppScreenMatrix, g_pppCameraMatrix);
     part = s->parts;
     w = SLOT_WORK(float, o, ctx, 2);
     n = k->count;
@@ -898,21 +898,21 @@ void pppDrawShapeFieldGlobalRender(T6_PObj *o, ParticleAccelKey *k, T6_PrEnt *ct
                     break;
                 case 1:
                     VU0_MUL_MATRIX(m70, m130, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3930, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3970, m70);
+                    VU0_MUL_MATRIX(m70, g_pppWorldMatrix, m70);
+                    VU0_MUL_MATRIX(m70, g_pppCameraMatrix, m70);
                     VU0_MUL_MATRIX(m70, m170, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3A70, m70);
+                    VU0_MUL_MATRIX(m70, g_pppScreenMatrix, m70);
                     break;
                 case 2:
                     VU0_MUL_MATRIX(m70, m130, m70);
-                    VU0_MUL_MATRIX(m70, D_006A3930, m70);
+                    VU0_MUL_MATRIX(m70, g_pppWorldMatrix, m70);
                     VU0_MUL_MATRIX(m70, m170, m70);
                     VU0_MUL_MATRIX(m70, m1B0, m70);
                     break;
                 }
             }
-            shapeWork.draw.packet = D_006A3BCC;
-            D_006A3BCC = op_shape_draw(shape, &shapeWork.draw);
+            shapeWork.draw.packet = g_pppPacketPtr;
+            g_pppPacketPtr = op_shape_draw(shape, &shapeWork.draw);
         }
     }
 }

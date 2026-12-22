@@ -72,13 +72,13 @@ typedef struct TexAnimWorkNew {
 
 /* ---- c_161DA0 (Cd_AllocHddInstallTable, Cd_ProcessBGRequest) ---- */
 extern int g_CdHddInstallCount;
-extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
+extern volatile u8 g_CdBGRequest; /* volatile: CD/decode busy-wait completion flag */
 void hd_file_read_th_main(void);
 
 /* ---- c_162DE0 (cd_channel_clear, cd_file_size_bytes, cd_size_from_table, cd_CheckDisk) ---- */
 extern s32 g_CdReadFuncsMode;
 extern u8 g_CdChannelNames[][0x80];
-extern u8 D_0030DE20[];
+extern u8 g_CdRetryReadMode[];
 int MovieCdGetReadStatus(void);
 int sceCdDiskReady(int a);
 s32 sceCdBreak(void);

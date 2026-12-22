@@ -45,87 +45,87 @@ s16 TkMn2GetStatusBG(void)
 void TkMn2GetStatusWeaponMesPos(s16 *dst, int a1)
 {
     if (a1) {
-        dst[0] = g_TkMn2StatusWeaponMesPlateShifted[0] + D_006938B8[0];
-        dst[1] = g_TkMn2StatusWeaponMesPlateShifted[1] + D_006938B8[1];
+        dst[0] = g_TkMn2StatusWeaponMesPlateShifted[0] + g_TkMn2StatusWeaponMesTextOfs[0];
+        dst[1] = g_TkMn2StatusWeaponMesPlateShifted[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     } else {
-        dst[0] = D_00693960[0] + D_006938B8[0];
-        dst[1] = D_00693960[1] + D_006938B8[1];
+        dst[0] = g_TkMn2StatusWeaponMesPlate[0] + g_TkMn2StatusWeaponMesTextOfs[0];
+        dst[1] = g_TkMn2StatusWeaponMesPlate[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     }
 }
 
 void TkMn2GetStatusWeaponMesPos2(s16 *dst, int a1)
 {
     if (a1) {
-        dst[0] = g_TkMn2StatusWeaponMes2PlateShifted[0] + D_006938B8[0];
-        dst[1] = g_TkMn2StatusWeaponMes2PlateShifted[1] + D_006938B8[1];
+        dst[0] = g_TkMn2StatusWeaponMes2PlateShifted[0] + g_TkMn2StatusWeaponMesTextOfs[0];
+        dst[1] = g_TkMn2StatusWeaponMes2PlateShifted[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     } else {
-        dst[0] = g_TkMn2StatusWeaponMes2Plate[0] + D_006938B8[0];
-        dst[1] = g_TkMn2StatusWeaponMes2Plate[1] + D_006938B8[1];
+        dst[0] = g_TkMn2StatusWeaponMes2Plate[0] + g_TkMn2StatusWeaponMesTextOfs[0];
+        dst[1] = g_TkMn2StatusWeaponMes2Plate[1] + g_TkMn2StatusWeaponMesTextOfs[1];
     }
 }
 
 void TkMn2GetStatusPos(void)
 {
-    g_TkMn2StatusBGColor0 = ((u32 (*)(const void *))TkMn2SeqGetColor)(D_00571470); /* DEBT(TYPE): stored into u32 without conversion */
-    g_TkMn2StatusBGColor1 = ((u32 (*)(const void *))TkMn2SeqGetColor)(D_00571480);
-    TkMn2SeqGetRect(D_00571490, D_00693880);
-    TkMn2SeqGetPos(D_005714A0, D_00693888);
-    TkMn2SeqGetRect(D_005714B0, D_00693890);
-    TkMn2SeqGetRect(D_005714C0, D_003258B8);
-    TkMn2SeqGetRect(D_005714D0, D_003258C0);
-    TkMn2SeqGetRect(D_005714E0, D_006938B0);
-    TkMn2SeqGetPos(D_005714F0, g_TkMn2SummonCmdRowPos);
-    TkMn2SeqGetRect(D_00571500, g_TkMn2OverDriveGaugeRect);
-    TkMn2SeqGetPos(D_00571508, D_00693A38);
-    g_TkMn2OverDriveGaugeColorB = TkMn2SeqGetColor(D_00571510);
-    g_TkMn2OverDriveGaugeColorA = TkMn2SeqGetColor(D_00571520);
-    D_00693898 = TkMn2SeqGetColor(D_00571530);
-    D_0069389C = TkMn2SeqGetColor(D_00571540);
-    D_006938A0 = TkMn2SeqGetColor(D_00571550);
-    D_006938A4 = TkMn2SeqGetColor(D_00571560);
-    D_006938A8 = TkMn2SeqGetColor(D_00571570);
-    g_TkMn2OverDriveGaugeColor = TkMn2SeqGetColor(D_00571580);
-    TkMn2SeqGetPos(D_00571590, D_006938D8);
-    TkMn2SeqGetPos(D_005715A0, D_006938E0);
-    TkMn2SeqGetPos(D_005715B0, g_TkMenuWeaponAbilityIconOfs);
-    D_006938E4 = V5_TkMn2SeqGetNum_int(D_005715C0);
-    TkMn2GetCommonPlate(&D_006938E8, D_005715D0, D_005715E0, D_005715F0, 0xd8, 0xd9);
-    TkMn2GetCommonPlate(&D_00693900, D_00571600, D_00571610, D_00571620, 0xd8, 0xd9);
-    TkMn2GetCommonPlate(&D_00693918, D_00571630, D_00571640, D_00571650, 0x109, 0xd9);
-    TkMn2GetCommonPlate(&D_00693930, D_00571660, D_00571670, D_00571670, 0x109, 0xd9);
-    TkMn2GetCommonPlate(&D_00693948, D_005714B0, D_00571530, D_00571530, 0, 0);
-    TkMn2GetCommonPlate(D_00693960, D_005714C0, D_00571540, D_00571550, 0xda, 0xdb);
-    TkMn2GetCommonPlate(g_TkMn2StatusWeaponMes2Plate, D_005714D0, D_00571560, D_00571570, 0, 0);
-    TkMn2GetCommonPlate(&g_TkMn2StatusEquipPlate2, D_005714E0, D_00571530, D_00571530, 0xde, 0xdf);
-    TkMn2GetCommonPlate(&g_TkMn2StatusCommonPlate, D_00571680, D_00571690, D_005716A0, 0xd8, 0xd9);
-    TkMn2SeqGetPos(D_005716B0, g_TkMn2StatusIconOfs);
-    TkMn2SeqGetPos(D_005716C0, g_TkMn2StatusLabelOfs);
-    TkMn2SeqGetPos(D_005714A0, D_00693A28);
-    g_TkMn2StatusPlateYStep = V5_TkMn2SeqGetNum_int(D_005716D0);
-    g_TkMn2StatusEquipPlateShifted = D_00693948;
-    *(FlagRec *)g_TkMn2StatusWeaponMesPlateShifted = *(FlagRec *)D_00693960; /* DEBT(CAST): declared u16[] in r5.h */
+    g_TkMn2StatusBGColor0 = ((u32 (*)(const void *))TkMn2SeqGetColor)(g_TkMn2StatusSeqColMenubg0); /* DEBT(TYPE): stored into u32 without conversion */
+    g_TkMn2StatusBGColor1 = ((u32 (*)(const void *))TkMn2SeqGetColor)(g_TkMn2StatusSeqColMenubg1);
+    TkMn2SeqGetRect(g_TkMn2StatusSeqRect3nameplt, g_TkMn2StatusNamePlateRect);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPos6nameplt, g_TkMn2SummonNamePlatePos);
+    TkMn2SeqGetRect(g_TkMn2StatusSeqRectWpnbplt, g_TkMn2StatusWeaponPlateBRect);
+    TkMn2SeqGetRect(g_TkMn2StatusSeqRectWpnlplt, g_TkMn2StatusWeaponMesPlateRect);
+    TkMn2SeqGetRect(g_TkMn2StatusSeqRectWpnrplt, g_TkMn2StatusWeaponMes2PlateRect);
+    TkMn2SeqGetRect(g_TkMn2StatusSeqRectWpnbline, g_TkMn2StatusEquipPlate2Rect);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosWpnlplt, g_TkMn2SummonCmdRowPos);
+    TkMn2SeqGetRect(g_TkMn2StatusSeqRectLg, g_TkMn2OverDriveGaugeRect);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosLg, g_TkMn2OverDriveGaugePos);
+    g_TkMn2OverDriveGaugeColorB = TkMn2SeqGetColor(g_TkMn2StatusSeqColLmtg0);
+    g_TkMn2OverDriveGaugeColorA = TkMn2SeqGetColor(g_TkMn2StatusSeqColLmtg1);
+    g_TkMn2StatusWeaponPlateBColor = TkMn2SeqGetColor(g_TkMn2StatusSeqColWpnbplt);
+    g_TkMn2StatusWeaponPlateLColor0 = TkMn2SeqGetColor(g_TkMn2StatusSeqColWpnlplt0);
+    g_TkMn2StatusWeaponPlateLColor1 = TkMn2SeqGetColor(g_TkMn2StatusSeqColWpnlplt1);
+    g_TkMn2StatusWeaponMes2PlateColor0 = TkMn2SeqGetColor(g_TkMn2StatusSeqColWpnrplt0);
+    g_TkMn2StatusWeaponMes2PlateColor1 = TkMn2SeqGetColor(g_TkMn2StatusSeqColWpnrplt1);
+    g_TkMn2OverDriveGaugeColor = TkMn2SeqGetColor(g_TkMn2StatusSeqColLmtgf0);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosLpmplt, g_TkMn2StatusLeftStatPos);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosRpmplt, g_TkMn2StatusRightStatPos);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosPmshape, g_TkMenuWeaponAbilityIconOfs);
+    g_TkMn2StatusStatPlateStepY = V5_TkMn2SeqGetNum_int(g_TkMn2StatusSeqNumPmplt);
+    TkMn2GetCommonPlate(&g_TkMn2LimitPageGaugePlate, g_TkMn2StatusSeqRectLgplt, g_TkMn2StatusSeqColLgplt0, g_TkMn2StatusSeqColLgplt1, 0xd8, 0xd9);
+    TkMn2GetCommonPlate(&g_TkMn2LimitPageSummonGaugePlate, g_TkMn2StatusSeqRect3lgplt, g_TkMn2StatusSeqCol3lgplt0, g_TkMn2StatusSeqCol3lgplt1, 0xd8, 0xd9);
+    TkMn2GetCommonPlate(&g_TkMn2LimitPageTypePlate, g_TkMn2StatusSeqRectLtplt, g_TkMn2StatusSeqColLtplt0, g_TkMn2StatusSeqColLtplt1, 0x109, 0xd9);
+    TkMn2GetCommonPlate(&g_TkMn2LimitPageOverDriveNamePlate, g_TkMn2StatusSeqRectLtbplt, g_TkMn2StatusSeqColLtbplt, g_TkMn2StatusSeqColLtbplt, 0x109, 0xd9);
+    TkMn2GetCommonPlate(&g_TkMn2StatusEquipPlate, g_TkMn2StatusSeqRectWpnbplt, g_TkMn2StatusSeqColWpnbplt, g_TkMn2StatusSeqColWpnbplt, 0, 0);
+    TkMn2GetCommonPlate(g_TkMn2StatusWeaponMesPlate, g_TkMn2StatusSeqRectWpnlplt, g_TkMn2StatusSeqColWpnlplt0, g_TkMn2StatusSeqColWpnlplt1, 0xda, 0xdb);
+    TkMn2GetCommonPlate(g_TkMn2StatusWeaponMes2Plate, g_TkMn2StatusSeqRectWpnrplt, g_TkMn2StatusSeqColWpnrplt0, g_TkMn2StatusSeqColWpnrplt1, 0, 0);
+    TkMn2GetCommonPlate(&g_TkMn2StatusEquipPlate2, g_TkMn2StatusSeqRectWpnbline, g_TkMn2StatusSeqColWpnbplt, g_TkMn2StatusSeqColWpnbplt, 0xde, 0xdf);
+    TkMn2GetCommonPlate(&g_TkMn2StatusCommonPlate, g_TkMn2StatusSeqRectStsmw, g_TkMn2StatusSeqColMssgwind0, g_TkMn2StatusSeqColMssgwind1, 0xd8, 0xd9);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosExtex, g_TkMn2StatusIconOfs);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosExmssg, g_TkMn2StatusLabelOfs);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPos6nameplt, g_TkMn2Status6NamePltPos2);
+    g_TkMn2StatusPlateYStep = V5_TkMn2SeqGetNum_int(g_TkMn2StatusSeqNumWpnplt);
+    g_TkMn2StatusEquipPlateShifted = g_TkMn2StatusEquipPlate;
+    *(FlagRec *)g_TkMn2StatusWeaponMesPlateShifted = *(FlagRec *)g_TkMn2StatusWeaponMesPlate; /* DEBT(CAST): declared u16[] in r5.h */
     *(FlagRec *)g_TkMn2StatusWeaponMes2PlateShifted = *(FlagRec *)g_TkMn2StatusWeaponMes2Plate;
     g_TkMn2StatusEquipPlate2Shifted = g_TkMn2StatusEquipPlate2;
     g_TkMn2StatusEquipPlateShifted.rect[1] += g_TkMn2StatusPlateYStep;
     ((FlagRec *)g_TkMn2StatusWeaponMesPlateShifted)->rect[1] += g_TkMn2StatusPlateYStep;
     ((FlagRec *)g_TkMn2StatusWeaponMes2PlateShifted)->rect[1] += g_TkMn2StatusPlateYStep;
     g_TkMn2StatusEquipPlate2Shifted.rect[1] += g_TkMn2StatusPlateYStep;
-    TkMn2SeqGetPos(D_005716E0, g_TkMn2LimitPageIconPos);
-    TkMn2SeqGetPos(D_005716F0, D_00693A10);
-    TkMn2SeqGetPos(D_00571700, g_TkMn2LimitPageTextPosA);
-    TkMn2SeqGetPos(D_00571710, g_TkMn2LimitPageTextPosB);
-    TkMn2SeqGetPos(D_00571720, D_006938B8);
-    TkMn2SeqGetPos(D_00571730, D_006938C0);
-    TkMn2SeqGetPos(D_00571740, D_006938C8);
-    TkMn2SeqGetPos(D_005716F0, D_006938D0);
-    g_TkMn2StatusWindowRowStep = V5_TkMn2SeqGetNum_int(D_00571750);
-    g_TkMn2FaceSlideWidth = V5_TkMn2SeqGetNum_int(D_00571760);
-    g_TkMn2FaceSlideHeight = V5_TkMn2SeqGetNum_int(D_00571770);
-    TkMn2SeqGetPos(D_00571780, g_TkMn2StatusFaceSlidePos);
-    TkMn2SeqGetRect(D_00571790, g_TkMn2StatusWindowHeadRect);
-    TkMn2SeqGetPos(D_005717A0, g_TkMn2StatusWindowLeftPos);
-    TkMn2SeqGetPos(D_005717B0, g_TkMn2StatusWindowRightPos);
-    TkMn2SeqGetPos(D_005717C0, g_TkMn2FaceSlideOfs);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosTypshape, g_TkMn2LimitPageIconPos);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosLtstr, g_TkMn2LimitPageLtstrPos);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosLgshape, g_TkMn2LimitPageTextPosA);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPos3lgshape, g_TkMn2LimitPageTextPosB);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosWpnmoji, g_TkMn2StatusWeaponMesTextOfs);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosWpnicon, g_TkMn2StatusWeaponNameOfs);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosWpnnm, g_TkMn2StatusNoArmorMesOfs);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosLtstr, g_TkMn2LimitPageOverDriveNameOfs);
+    g_TkMn2StatusWindowRowStep = V5_TkMn2SeqGetNum_int(g_TkMn2StatusSeqNumStaplt);
+    g_TkMn2FaceSlideWidth = V5_TkMn2SeqGetNum_int(g_TkMn2StatusSeqNumFace1);
+    g_TkMn2FaceSlideHeight = V5_TkMn2SeqGetNum_int(g_TkMn2StatusSeqNumFace2);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosFace, g_TkMn2StatusFaceSlidePos);
+    TkMn2SeqGetRect(g_TkMn2StatusSeqRectSmojiplt, g_TkMn2StatusWindowHeadRect);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosLstaplt, g_TkMn2StatusWindowLeftPos);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosRstaplt, g_TkMn2StatusWindowRightPos);
+    TkMn2SeqGetPos(g_TkMn2StatusSeqPosFaceb, g_TkMn2FaceSlideOfs);
 }
 
 int MenuMn2_Ease(int x, int dir) {
@@ -145,7 +145,7 @@ void TkMenuCtrlStatus(Task *t)
     int rep = TOMenuGetControlPadRep();
     int trg = TOMenuGetControlPadTrg();
 
-    Menu_CursorEase(0, &D_003258C8, &D_003258CC, &D_003258D0, &g_TkMenuFacePlayerPos);
+    Menu_CursorEase(0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos);
     TkMn2CalcStatusBGRatio();
 
     switch (*st) {
@@ -159,7 +159,7 @@ void TkMenuCtrlStatus(Task *t)
         break;
     case 3:
         TMn2SetStatusBGDiff(-0x155);
-        TkMn2SeqStopScene(D_005717D0);
+        TkMn2SeqStopScene(g_TkMn2StatusSeqScene12);
         /* fallthrough */
     case 2:
         *st = 4;
@@ -184,7 +184,7 @@ void TkMenuCtrlStatus(Task *t)
         break;
     case 5:
         TMn2SetStatusBGDiff(0x155);
-        TkMn2SeqStartScene(D_005717D0);
+        TkMn2SeqStartScene(g_TkMn2StatusSeqScene12);
         TkMenuOpenStatusPageWindow(0, 0, 0, 0);
         *st = 6;
         break;
@@ -289,7 +289,7 @@ void TkMenuCtrlStatus(Task *t)
     }
 }
 
-extern s16 D_003258B2;
+extern s16 g_TkMn2FaceSlideOfsY;
 extern s16 g_TkMn2StatusBGY;
 
 void TkMn2DrawStatusBG(int a, int b)
@@ -313,7 +313,7 @@ void TkMn2DrawStatusBG(int a, int b)
             y = 0x25;
             break;
         case 1:
-            y = D_003258B2;
+            y = g_TkMn2FaceSlideOfsY;
             break;
         default:
             y = g_TkMn2StatusBGY;
@@ -415,7 +415,7 @@ void MenuSummon_DrawFaceSlide(int x, int y, int a, int b, int c)
     TkMn2DrawScissorClear();
 }
 
-void MenuNameEntry_DrawCharFaceSlide(int x, int y, int a, int b, int c)
+void MenuNameEntry_DrawSummonFaceSlide(int x, int y, int a, int b, int c)
 {
     int alpha;
     int x2;
@@ -443,8 +443,8 @@ void MenuStatus_OffsetRect(int dx, int dy, U3Box *dst, U3Box *src, int size)
     dst->x += dx;
     dst->y += dy;
     if (size) {
-        dst->w = D_00693900.w;
-        dst->h = D_00693900.h;
+        dst->w = g_TkMn2LimitPageSummonGaugePlate.w;
+        dst->h = g_TkMn2LimitPageSummonGaugePlate.h;
     }
 }
 
@@ -458,49 +458,49 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
 {
     FlagRec box;
     int off = 0;
-    int dx = x - D_006938E8.rect[0];
-    int dy = y - D_006938E8.rect[1];
+    int dx = x - g_TkMn2LimitPageGaugePlate.rect[0];
+    int dy = y - g_TkMn2LimitPageGaugePlate.rect[1];
     int px, py;
 
     if (chr < 8) {
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&D_00693930, 0);
+        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageOverDriveNamePlate, 0);
         func_00226FC0(&box);
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&D_00693918, 0);
+        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageTypePlate, 0);
         func_00226FC0(&box);
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&D_006938E8, 0);
+        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageGaugePlate, 0);
         TkMn2DrawCommonPlateL(&box);
-        func_00226E10(D_00693918.rect[0] + g_TkMn2LimitPageIconPos[0] + dx,
-                      D_00693918.rect[1] + g_TkMn2LimitPageIconPos[1] + dy, 0x109);
+        func_00226E10(g_TkMn2LimitPageTypePlate.rect[0] + g_TkMn2LimitPageIconPos[0] + dx,
+                      g_TkMn2LimitPageTypePlate.rect[1] + g_TkMn2LimitPageIconPos[1] + dy, 0x109);
         {
             int tx = dx + 0x10;
-            px = D_006938E8.rect[0] + g_TkMn2LimitPageTextPosA[0] + tx;
-            py = D_006938E8.rect[1] + g_TkMn2LimitPageTextPosA[1] + dy;
+            px = g_TkMn2LimitPageGaugePlate.rect[0] + g_TkMn2LimitPageTextPosA[0] + tx;
+            py = g_TkMn2LimitPageGaugePlate.rect[1] + g_TkMn2LimitPageTextPosA[1] + dy;
         }
     } else {
         off = 0xF;
-        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&D_006938E8, 1);
-        box.x08 = ((FlagRec *)&D_00693900)->x0C;
+        MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageGaugePlate, 1);
+        box.x08 = ((FlagRec *)&g_TkMn2LimitPageSummonGaugePlate)->x0C;
         TkMn2DrawCommonPlateL(&box);
         {
             int tx = dx + 0x10;
-            px = D_006938E8.rect[0] + g_TkMn2LimitPageTextPosB[0] + tx;
-            py = D_006938E8.rect[1] + g_TkMn2LimitPageTextPosB[1] + dy;
+            px = g_TkMn2LimitPageGaugePlate.rect[0] + g_TkMn2LimitPageTextPosB[0] + tx;
+            py = g_TkMn2LimitPageGaugePlate.rect[1] + g_TkMn2LimitPageTextPosB[1] + dy;
         }
     }
     func_00226E10(px, py, 0x108);
     TkMn2DrawOverDriveGauge(g_TkMn2OverDriveGaugeRect[0] + dx + off, g_TkMn2OverDriveGaugeRect[1] + dy, TkMenuGetLimit(chr), TkMenuGetLimitMax(chr));
     if (chr < 8) {
-        px = D_00693930.rect[0] + D_006938D0[0] + dx;
-        py = D_00693930.rect[1] + D_006938D0[1] + dy;
+        px = g_TkMn2LimitPageOverDriveNamePlate.rect[0] + g_TkMn2LimitPageOverDriveNameOfs[0] + dx;
+        py = g_TkMn2LimitPageOverDriveNamePlate.rect[1] + g_TkMn2LimitPageOverDriveNameOfs[1] + dy;
         TkMn2DrawMesL(px, py, TkMenuMenu1Mes(TkMn2GetOverDriveId(chr) + 0x1033), 0);
     }
 }
 
-extern FlagRec _fr_D_00693960 __asm__("D_00693960");
+extern FlagRec _fr_g_TkMn2StatusWeaponMesPlate __asm__("g_TkMn2StatusWeaponMesPlate");
 extern FlagRec _fr_g_TkMn2StatusWeaponMes2Plate __asm__("g_TkMn2StatusWeaponMes2Plate");
 extern FlagRec _fr_g_TkMn2StatusWeaponMesPlateShifted __asm__("g_TkMn2StatusWeaponMesPlateShifted");
 extern FlagRec _fr_g_TkMn2StatusWeaponMes2PlateShifted __asm__("g_TkMn2StatusWeaponMes2PlateShifted");
-extern s16 _s16_D_006938B8[2] __asm__("D_006938B8");
+extern s16 _s16_g_TkMn2StatusWeaponMesTextOfs[2] __asm__("g_TkMn2StatusWeaponMesTextOfs");
 
 void MenuStatus_DrawEquipPlate(int chr, int x)
 {
@@ -511,11 +511,11 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
     int w;
     int a;
 
-    r = D_00693948;
+    r = g_TkMn2StatusEquipPlate;
     r.rect[0] += x;
     TkMn2DrawCommonWindow(&r);
 
-    r = _fr_D_00693960;
+    r = _fr_g_TkMn2StatusWeaponMesPlate;
     r.rect[0] += x;
     TkMn2DrawCommonPlateL(&r);
 
@@ -549,18 +549,18 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
         u8 *msg;
         func_00226E10(x + _fr_g_TkMn2StatusWeaponMes2Plate.rect[0] + 0x58, _fr_g_TkMn2StatusWeaponMes2Plate.rect[1], 0xD7);
         func_00226E10(x + _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[0] + 0x58, _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[1], 0xD7);
-        cy = _fr_D_00693960.rect[1];
-        cx = _fr_D_00693960.rect[0];
+        cy = _fr_g_TkMn2StatusWeaponMesPlate.rect[1];
+        cx = _fr_g_TkMn2StatusWeaponMesPlate.rect[0];
         px = x + cx;
-        px += _s16_D_006938B8[0];
-        py = cy + _s16_D_006938B8[1];
+        px += _s16_g_TkMn2StatusWeaponMesTextOfs[0];
+        py = cy + _s16_g_TkMn2StatusWeaponMesTextOfs[1];
         msg = TOMenuGetStatusMes(5);
         TkMn2DrawMesL(px, py, msg, 0);
         cy = _fr_g_TkMn2StatusWeaponMesPlateShifted.rect[1];
         cx = _fr_g_TkMn2StatusWeaponMesPlateShifted.rect[0];
         px = x + cx;
-        px += _s16_D_006938B8[0];
-        py = _s16_D_006938B8[1];
+        px += _s16_g_TkMn2StatusWeaponMesTextOfs[0];
+        py = _s16_g_TkMn2StatusWeaponMesTextOfs[1];
         py = cy + py;
         TkMn2DrawMesL(px, py, TOMenuGetStatusMes(6), 0);
         w = TkMenuGetWeapon(chr);
@@ -568,28 +568,28 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
         cy = _fr_g_TkMn2StatusWeaponMes2Plate.rect[1];
         {
             int wx = x + cx;
-            wx += D_006938C0[0];
-            TkMn2DrawWeaponName(wx, cy + D_006938C0[1], w, 0);
+            wx += g_TkMn2StatusWeaponNameOfs[0];
+            TkMn2DrawWeaponName(wx, cy + g_TkMn2StatusWeaponNameOfs[1], w, 0);
         }
         a = TkMenuGetArmor(chr);
         cx = _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[0];
         cy = _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[1];
         if (a != 0xFF) {
-            TkMn2DrawWeaponName(x + cx + D_006938C0[0], cy + D_006938C0[1], a, 0);
+            TkMn2DrawWeaponName(x + cx + g_TkMn2StatusWeaponNameOfs[0], cy + g_TkMn2StatusWeaponNameOfs[1], a, 0);
         } else {
-            TkMn2DrawMesL(x + cx + D_006938C8[0], cy + D_006938C8[1], TOMenuGetStatusMes(0x17), 0);
+            TkMn2DrawMesL(x + cx + g_TkMn2StatusNoArmorMesOfs[0], cy + g_TkMn2StatusNoArmorMesOfs[1], TOMenuGetStatusMes(0x17), 0);
         }
     }
 }
 
-extern s16 _s16_D_00693960[2] __asm__("D_00693960");
+extern s16 _s16_g_TkMn2StatusWeaponMesPlate[2] __asm__("g_TkMn2StatusWeaponMesPlate");
 
 void MenuSummon_DrawCommandRow(int x, int y, int idx)
 {
-    int dx = x + (g_TkMn2SummonCmdRowPos[0] - _s16_D_00693960[0]);
-    int dy = y + (g_TkMn2SummonCmdRowPos[1] - _s16_D_00693960[1]);
-    FlagRec r0 = D_00693948;
-    FlagRec r1 = *(FlagRec *)_s16_D_00693960;
+    int dx = x + (g_TkMn2SummonCmdRowPos[0] - _s16_g_TkMn2StatusWeaponMesPlate[0]);
+    int dy = y + (g_TkMn2SummonCmdRowPos[1] - _s16_g_TkMn2StatusWeaponMesPlate[1]);
+    FlagRec r0 = g_TkMn2StatusEquipPlate;
+    FlagRec r1 = *(FlagRec *)_s16_g_TkMn2StatusWeaponMesPlate;
     FlagRec r2 = *(FlagRec *)g_TkMn2StatusWeaponMes2Plate;
     FlagRec r3 = g_TkMn2StatusEquipPlate2;
 
@@ -606,12 +606,12 @@ void MenuSummon_DrawCommandRow(int x, int y, int idx)
     func_00226FC0(&r2);
     TkMn2DrawCommonPlateR(&r3);
     func_00226E10(r2.rect[0] + 0x58, r2.rect[1], 0xD7);
-    TkMn2DrawMesL(r1.rect[0] + _s16_D_006938B8[0], r1.rect[1] + _s16_D_006938B8[1],
+    TkMn2DrawMesL(r1.rect[0] + _s16_g_TkMn2StatusWeaponMesTextOfs[0], r1.rect[1] + _s16_g_TkMn2StatusWeaponMesTextOfs[1],
                   idx < g_TkMenuSummonCommandCountA ? TOMenuGetStatusMes(0x15) : TOMenuGetStatusMes(0x16), 0);
     {
         u16 cmd = g_TkMenuSummonCommands[idx];
-        int ox = _s16_D_006938B8[0];
-        int oy = _s16_D_006938B8[1];
+        int ox = _s16_g_TkMn2StatusWeaponMesTextOfs[0];
+        int oy = _s16_g_TkMn2StatusWeaponMesTextOfs[1];
         register int tx __asm__("$2") = r2.rect[0];
         register int ty __asm__("$5") = r2.rect[1];
         TkMn2DrawMesL(tx + ox, ty + oy, TkMn2GetCommandName(cmd), 0);
@@ -644,7 +644,7 @@ void func_0022A728(int a, int b, int c, int mode)
         break;
     case 1:
     case 3:
-        TkMn2DrawSummonPlateCheckHP(D_00693888[0], D_00693888[1], c);
+        TkMn2DrawSummonPlateCheckHP(g_TkMn2SummonNamePlatePos[0], g_TkMn2SummonNamePlatePos[1], c);
         break;
     case 2:
         break;
@@ -676,15 +676,15 @@ void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int 
     switch (mode) {
     case 0:
         MenuStatus_DrawEquipPlate(chr, s2);
-        DrawLimitPageOverDrive(s2 + D_006938E8.rect[0], D_006938E8.rect[1], chr);
+        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageGaugePlate.rect[0], g_TkMn2LimitPageGaugePlate.rect[1], chr);
     case 2:
-        func_00225F30(D_00693880[0], D_00693880[1], chr);
+        func_00225F30(g_TkMn2StatusNamePlateRect[0], g_TkMn2StatusNamePlateRect[1], chr);
         break;
     case 3:
-        DrawLimitPageOverDrive(s2 + D_00693900.x, D_00693900.y, chr);
+        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.x, g_TkMn2LimitPageSummonGaugePlate.y, chr);
         break;
     case 1:
-        DrawLimitPageOverDrive(s2 + D_00693900.x, D_00693900.y, chr);
+        DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.x, g_TkMn2LimitPageSummonGaugePlate.y, chr);
         MenuSummon_DrawCommandRows(chr, s2);
         break;
     }
@@ -706,8 +706,8 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
 
     i = 0;
     off = (MenuMn2_Ease(t52, 1) * 0xD0) / 4096;
-    sx = D_006938D8[0];
-    sy = D_006938D8[1];
+    sx = g_TkMn2StatusLeftStatPos[0];
+    sy = g_TkMn2StatusLeftStatPos[1];
     while (1) {
         int a;
         int b;
@@ -719,12 +719,12 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
             break;
         }
         if (i == 4) {
-            sx = D_006938E0[0];
-            sy = D_006938E0[1];
+            sx = g_TkMn2StatusRightStatPos[0];
+            sy = g_TkMn2StatusRightStatPos[1];
         }
         TkMn2DrawStatusPlate(sx, y + sy + func_00224950(off, i % 4), g_TkMenuWeaponAbilityIconOfs[0], g_TkMenuWeaponAbilityIconOfs[1], chr, a, b);
         i++;
-        sy += D_006938E4;
+        sy += g_TkMn2StatusStatPlateStepY;
         TkMn2DrawKickSyncPacket2();
     }
     if ((lt18 = (chr < 0x12), !lt18) || chr < 0xE) {
@@ -752,9 +752,9 @@ void TkMenuStatusClearWindowSlots(void)
 
 void MenuStatus_Start(Task *o, int a1)
 {
-    D_003258C8 = 0;
-    D_003258CC = TkMenuGetCurrentPlayerPos();
-    D_003258D0 = TkMenuGetCurrentPlayerPos();
+    g_TkMenuFaceSlideRatio = 0;
+    g_TkMenuFaceSlideFromPos = TkMenuGetCurrentPlayerPos();
+    g_TkMenuFaceSlideToPos = TkMenuGetCurrentPlayerPos();
     g_TkMenuFacePlayerPos = TkMenuGetCurrentPlayerPos();
     o->x20 = a1;
     o->control.step = 0;
@@ -763,8 +763,8 @@ void MenuStatus_Start(Task *o, int a1)
         g_TkMenuStatusMainWindow = task;
     }
     TkMn2InitStatusBG();
-    TkMn2SeqStartScene(D_00571830);
-    TkMn2SeqStartScene(D_00571838);
+    TkMn2SeqStartScene(g_TkMn2StatusSeqScene0);
+    TkMn2SeqStartScene(g_TkMn2StatusSeqScene11);
 }
 
 void TkMenuStatusCloseAllWindows(void)
@@ -775,8 +775,8 @@ void TkMenuStatusCloseAllWindows(void)
         TkMenuCloseStatusPageWindow(i);
     }
     TkMn2InitStatusBG();
-    TkMn2SeqStopScene(D_00571838);
-    TkMn2SeqStopScene(D_005717D0);
+    TkMn2SeqStopScene(g_TkMn2StatusSeqScene11);
+    TkMn2SeqStopScene(g_TkMn2StatusSeqScene12);
 }
 
 void func_0022ACE8(void) {
@@ -792,7 +792,7 @@ void MenuStatus_DrawMainWindow(Task *t)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket_void();
-    MenuStatus_DrawPage(0, 0, v, 0, &D_003258C8, &D_003258CC, &D_003258D0, &g_TkMenuFacePlayerPos, t->openRatio);
+    MenuStatus_DrawPage(0, 0, v, 0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, t->openRatio);
     TkMn2MainStatusPlayerStatus(0, 0, v, t->openRatio);
     TkMn2DrawStatusBG(TkMn2GetStatusBG(), 0);
     func_00225B00();

@@ -53,7 +53,7 @@ s32 TkGetSoundSyncVFlag3(void) {
 }
 
 void TkIncSyncVCounter(void) {
-    D_0078B110++;
+    g_TkTotalSyncVCounter++;
     g_TkSyncVCounter++;
 }
 
@@ -167,13 +167,13 @@ s32 TkGetLastSyncVCounter(void) {
 }
 
 s64 TkGetTotalSyncVCounter(void) {
-    return D_0078B110;
+    return g_TkTotalSyncVCounter;
 }
 
 void TkInitSyncV(void) {
     g_TkLastSyncVCounter = 0;
     g_TkSyncVCounter = 0;
-    D_0078B110 = 0;
+    g_TkTotalSyncVCounter = 0;
     g_TkSyncVActive = 0;
     g_TkSyncVDICount = 0;
     TkSetSyncVCallback(0, func_002D3E40);

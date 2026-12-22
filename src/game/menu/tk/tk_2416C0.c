@@ -189,7 +189,7 @@ u64 *MenuDraw_Line(u64 *p, int x, int y, int w, u32 c0, u32 c1)
 }
 
 void *func_00241F60(void) {
-    return D_00572FD0;
+    return g_TkMenuBuildDateStringA;
 }
 
 void TkMenuSetScreenX2Flag(int v) {
@@ -197,7 +197,7 @@ void TkMenuSetScreenX2Flag(int v) {
 }
 
 int TkMn2GetMenuMode(void) {
-    return D_0069A87C;
+    return g_TkMenuMainMode;
 }
 
 int TkMenuGetDrawShadeRatio(void) {
@@ -213,15 +213,15 @@ void func_00241FB0(int v) {
 }
 
 SysIf * MenuMain_GetTask(void) {
-    return D_0069A7F4;
+    return g_TkMenuMainSaTask;
 }
 
 void TkMenuMainSetIgnoreJoinFlag(int v) {
-    D_0069A7F0 = v;
+    g_TkMenuMainIgnoreJoinFlag = v;
 }
 
 int TkMenuMainGetIgnoreJoinFlag(void) {
-    return D_0069A7F0;
+    return g_TkMenuMainIgnoreJoinFlag;
 }
 
 void TkMenuFullDaiji(void) {

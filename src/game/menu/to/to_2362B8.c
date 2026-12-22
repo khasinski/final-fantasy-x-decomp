@@ -67,8 +67,8 @@ void TOMenuDrawYesNoWindow(Task *t)
         TOMkpShapeXY(0xF3, icon_dx, ty);
     }
     if (t->data.prompt.style == 2) {
-        TOSeqStartScene(1, D_005723C0);
-        TOSeqSetScenePosByName(1, D_005723C0, wx, wy);
+        TOSeqStartScene(1, g_TOMenuYesNoSeqScene7);
+        TOSeqSetScenePosByName(1, g_TOMenuYesNoSeqScene7, wx, wy);
     }
     ty = wy + text_dy;
     TOMkpBaseMesFontL(0, t->message, wx + text_dx, ty);
@@ -215,7 +215,7 @@ void TOMenuCloseYesNoWindow(void)
 {
     if (g_TOMenuYesNoWindow != 0) {
         if (g_TOMenuYesNoWindow->data.prompt.style == 2) {
-            TOSeqStopScene(1, D_005723C0);
+            TOSeqStopScene(1, g_TOMenuYesNoSeqScene7);
         }
         g_TOMenuYesNoWindow->closeRequested = 1;
         g_TOMenuYesNoWindow = 0;

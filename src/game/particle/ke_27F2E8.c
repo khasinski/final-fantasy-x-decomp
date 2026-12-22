@@ -46,12 +46,12 @@ void KeLnsShpPlay_Draw(ParticleShapePlayer *p)
     p->draw.field18 = 0;
     *(u32 *)&p->draw.params = 0; /* DEBT(CAST): clear the first two parameters with one word store. */
     p->draw.params.otIndex = 0x11;
-    p->draw.packet = D_006A3BCC;
+    p->draw.packet = g_pppPacketPtr;
     p->draw.flags |= 0xB0;
-    D_006A3BCC = op_shape_draw(shapePacketAt(*anim, key->offset), &p->draw);
+    g_pppPacketPtr = op_shape_draw(shapePacketAt(*anim, key->offset), &p->draw);
 }
 
-/* Direct symbol for the view translation Z at D_006A39B0 + 0x38. */
+/* Direct symbol for the view translation Z at g_pppWorldViewMatrix + 0x38. */
 extern float g_pppWorldViewTranslationZ;
 extern void sceVu0ScaleVector(void *, void *, float);
 extern float sceVu0InnerProduct(void *, void *);
@@ -83,15 +83,15 @@ void KeLnsLp_Update(ParticleLensUpdate *arg)
         v0.vec.w = 1.0f;
         v1.vec.w = 1.0f;
         sceVu0UnitMatrix(mat0);
-        mat0[3].x = D_006A39B0[3].x + w->position[0];
-        mat0[3].y = D_006A39B0[3].y + w->position[1];
-        mat0[3].z = D_006A39B0[3].z + w->position[2];
-        sceVu0MulMatrix(mat0, D_006A3A70, mat0);
+        mat0[3].x = g_pppWorldViewMatrix[3].x + w->position[0];
+        mat0[3].y = g_pppWorldViewMatrix[3].y + w->position[1];
+        mat0[3].z = g_pppWorldViewMatrix[3].z + w->position[2];
+        sceVu0MulMatrix(mat0, g_pppScreenMatrix, mat0);
         sceVu0ApplyMatrix(&v0.vec, mat0, &v0.vec);
         sceVu0ScaleVector(&v0.vec, &v0.vec, 1.0f / v0.vec.w);
         sceVu0UnitMatrix(mat0);
-        sceVu0CopyVector(&mat0[3], &D_006A39B0[3]);
-        sceVu0MulMatrix(mat0, D_006A3A70, mat0);
+        sceVu0CopyVector(&mat0[3], &g_pppWorldViewMatrix[3]);
+        sceVu0MulMatrix(mat0, g_pppScreenMatrix, mat0);
         sceVu0ApplyMatrix(&v1.vec, mat0, &v1.vec);
         sceVu0ScaleVector(&v1.vec, &v1.vec, 1.0f / v1.vec.w);
         sceVu0SubVector(&delta, &v1.vec, &v0.vec);
@@ -254,7 +254,7 @@ void KeLnsLine_Draw(ParticleLineDraw *arg, int flags)
         py = 0.0f;
         px = 0.0f;
     } else {
-        Vec4 *b = D_006A39B0;
+        Vec4 *b = g_pppWorldViewMatrix;
         px = b[3].x;
         py = b[3].y;
     }
@@ -347,9 +347,9 @@ void KeLnsAttach_Draw(ParticleAttachDraw *arg, int flags)
             sceVu0CopyMatrix(m, lens->transform);
         } else {
             sceVu0UnitMatrix(m);
-            m[3][0] = D_006A39B0[3].x + lens->position[0];
-            m[3][1] = D_006A39B0[3].y + lens->position[1];
-            m[3][2] = D_006A39B0[3].z + lens->position[2];
+            m[3][0] = g_pppWorldViewMatrix[3].x + lens->position[0];
+            m[3][1] = g_pppWorldViewMatrix[3].y + lens->position[1];
+            m[3][2] = g_pppWorldViewMatrix[3].z + lens->position[2];
         }
         s = arg->scale;
         m[0][0] *= s;
@@ -410,9 +410,9 @@ void KeLnsStretch_Draw(ParticleTimedDraw *arg, int flags)
     sceVu0ScaleVector(m[0], m[0], -s);
     sceVu0ScaleVector(m[1], m[1], s);
     if (lens->directional == 0) {
-        m[3][0] = D_006A39B0[3].x + lens->position[0];
-        m[3][1] = D_006A39B0[3].y + lens->position[1];
-        m[3][2] = D_006A39B0[3].z + lens->position[2];
+        m[3][0] = g_pppWorldViewMatrix[3].x + lens->position[0];
+        m[3][1] = g_pppWorldViewMatrix[3].y + lens->position[1];
+        m[3][2] = g_pppWorldViewMatrix[3].z + lens->position[2];
     }
     sceVu0ScaleVector(m[0], m[0], arg->axisScale[0]);
     sceVu0ScaleVector(m[1], m[1], arg->axisScale[1]);
@@ -480,9 +480,9 @@ void KeLnsScale_Draw(ParticleTimedDraw *arg, int flags)
         sceVu0CopyMatrix(m, lens->transform);
     } else {
         sceVu0UnitMatrix(m);
-        m[3][0] = D_006A39B0[3].x + lens->position[0];
-        m[3][1] = D_006A39B0[3].y + lens->position[1];
-        m[3][2] = D_006A39B0[3].z + lens->position[2];
+        m[3][0] = g_pppWorldViewMatrix[3].x + lens->position[0];
+        m[3][1] = g_pppWorldViewMatrix[3].y + lens->position[1];
+        m[3][2] = g_pppWorldViewMatrix[3].z + lens->position[2];
     }
     m[0][0] = arg->scale;
     switch (((u8 *)&arg->mode)[0]) {

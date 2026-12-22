@@ -129,7 +129,7 @@ int Native_c057_CopyToSaveRam(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     SaveFile *src = (SaveFile *)AtelPopStackInteger(a, ctx);
 
     func_002EF240(g_AtelMsgCopyToSaveRam);
-    __builtin_memcpy(&D_003194D0, &src->body, sizeof(src->body));
+    __builtin_memcpy(&g_SaveData, &src->body, sizeof(src->body));
     func_002560C0();
     return 1;
 }
@@ -139,7 +139,7 @@ int Native_c056_CdRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002EF240(D_0056A5F8, z, y, x);
+    func_002EF240(g_AtelCdReadDebugFmt, z, y, x);
     TkCdRead(z, y, (void *)x);
     return 1;
 }

@@ -18,11 +18,11 @@ int TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1)
 
 void TOBtlInitSimpleHelpMes(int i)
 {
-    D_00692458[i].visible = 0;
-    D_00692458[i].font = 7;
-    D_00692458[i].text = 0;
-    D_00692458[i].width = 0;
-    D_00692458[i].height = 0;
+    g_TOBtlSimpleHelpMes[i].visible = 0;
+    g_TOBtlSimpleHelpMes[i].font = 7;
+    g_TOBtlSimpleHelpMes[i].text = 0;
+    g_TOBtlSimpleHelpMes[i].width = 0;
+    g_TOBtlSimpleHelpMes[i].height = 0;
 }
 
 void func_00216FD8(int a) {
@@ -30,27 +30,27 @@ void func_00216FD8(int a) {
 
 void TOBtlDrawSimpleHelpMes(int i)
 {
-    if (D_00692458[i].visible != 0) {
+    if (g_TOBtlSimpleHelpMes[i].visible != 0) {
         TODrawMenuPlateXYWC2_Rfix(0x45, 0x46, g_TOHelpWinX, g_TOHelpWinY, g_TOHelpWinW, g_TOHelpWinColor0, g_TOHelpWinColor1);
         TODrawMenuPlateXYWC2_Rfix(6, 7, g_TOHelpPlateX, g_TOHelpPlateY, g_TOHelpPlateW, 0x40000000, 0x40000000);
         TOMkpShapeXY(0x3E, g_TOHelpWinX + 0x50, g_TOHelpWinY);
-        TOMkpBaseMesFontLClutTypeRGBA(D_00692458[i].font, (int)D_00692458[i].text, (0x200 - D_00692458[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
+        TOMkpBaseMesFontLClutTypeRGBA(g_TOBtlSimpleHelpMes[i].font, (int)g_TOBtlSimpleHelpMes[i].text, (0x200 - g_TOBtlSimpleHelpMes[i].width) / 2, 0xC, 0, 1, 0x80, 0x80, 0x80, 0x80);
     }
 }
 
 int TOBtlOpenSimpleHelpMes(int i, u8 *text)
 {
     TOBtlInitSimpleHelpMes(i);
-    D_00692458[i].visible = 1;
-    D_00692458[i].font = 7;
-    D_00692458[i].text = text;
-    _TOGetMessageWH(7, text, &D_00692458[i].width, &D_00692458[i].height, 1, 0);
+    g_TOBtlSimpleHelpMes[i].visible = 1;
+    g_TOBtlSimpleHelpMes[i].font = 7;
+    g_TOBtlSimpleHelpMes[i].text = text;
+    _TOGetMessageWH(7, text, &g_TOBtlSimpleHelpMes[i].width, &g_TOBtlSimpleHelpMes[i].height, 1, 0);
     return 1;
 }
 
 void TOBtlHideSimpleHelpMes(int i)
 {
-    D_00692458[i].visible = 0;
+    g_TOBtlSimpleHelpMes[i].visible = 0;
 }
 
 void TOBtlCloseSimpleHelpMes(void)

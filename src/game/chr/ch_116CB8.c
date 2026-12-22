@@ -353,7 +353,7 @@ void Ch_TextureSetup(Chr *chr)
     {
         work = user_malloc((parameters->linkCount * sizeof(ChrTextureInfo)) + (parameters->paletteCount * sizeof(ChrTextureUpload)) + (parameters->imageCount * sizeof(ChrTextureUpload)), 6, g_ChrTextureSrcFileName, 0x170);
         func_002EF0D0(work, 0, Sg_MemGetSize(work));
-        Sg_MemSetStr(work, D_005699F0, -1);
+        Sg_MemSetStr(work, g_ChrTextureMemLabel, -1);
         chr->work6E8 = work;
         Ch_TextureReMapping(chr);
         if (chr->textureAnim != 0)
@@ -421,7 +421,7 @@ void Ch_ClutMapping(Chr *chr, s32 copy)
     }
 }
 
-extern char D_005699F8[];
+extern char g_ChrClutMemLabelFmt[];
 
 void Ch_ClutCreate(Chr *chr)
 {
@@ -444,7 +444,7 @@ void Ch_ClutCreate(Chr *chr)
         }
         Sg_MemSetAlign(0x40);
         chr->cluts = user_malloc(off, 6, g_ChrTextureSrcFileName, 0x1CA);
-        func_002F0008(name, D_005699F8, (char *)chr->w04);
+        func_002F0008(name, g_ChrClutMemLabelFmt, (char *)chr->w04);
         Sg_MemSetStr(chr->cluts, (u8 *)name, -1);
         Ch_ClutMapping(chr, 1);
         Ch_ClutEnable(chr, 1);

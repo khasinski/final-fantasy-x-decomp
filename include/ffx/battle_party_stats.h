@@ -23,7 +23,7 @@ int MsSystemMessageOpen(int a);
 int MsThreatProcess(int id, BtlChr *c);
 
 /* c_1E1930 */
-extern char D_0056F8D0[]; /* source file name string passed to user_malloc */
+extern char g_MsRegMotionMemLabel[]; /* source file name string passed to user_malloc */
 void Ch_RegMotionEntryCache(void *h);
 void Ch_RegMotionSetup(void *data);
 void MsRegMotionReadDone(CdReadRequest *req);
@@ -60,16 +60,16 @@ int MsDamageCheckDeath(int a, int b, int c, int d);
 void MsSubHP(int a, BtlChr *c, int n, int x, int y, int flags, int z);
 
 /* c_1CB4E0: debug overlay format strings */
-extern char D_0056E7B8[];
-extern char D_0056E7D8[];
-extern char D_0056E7F0[];
-extern char D_0056E800[];
-extern char D_0056E818[];
-extern char D_0056E830[];
-extern char D_0056E848[];
-extern char D_0056E858[];
-extern char D_0056E870[];
-extern char D_0056E890[];
+extern char g_MsDebugStatusPhaseFmt[];
+extern char g_MsDebugStatusSoundFmt[];
+extern char g_MsDebugStatusVsFmt[];
+extern char g_MsDebugStatusYoujinbouFmt[];
+extern char g_MsDebugStatusMotionFmt[];
+extern char g_MsDebugStatusEventFmt[];
+extern char g_MsDebugStatusEffectStateFmt[];
+extern char g_MsDebugStatusChrFlagsFmt[];
+extern char g_MsDebugStatusReadFmt[];
+extern char g_MsDebugStatusCounterFmt[];
 int MsSEPtransCheckWave(void);
 int MsGetEndBattleStatus(int a);
 int SndSqsIopSoundErrorStatus(void);
@@ -100,11 +100,11 @@ typedef union PartyStatBlock {
 /* c_1DD2D0 */
 extern s32 g_MsFieldItemTable0Size; /* sizes and buffers of two resident files loaded by MsFieldItemRead */
 extern s32 g_MsFieldItemTable1Size;
-extern char D_0056F7B8[];
-extern char D_0056F7C0[];
+extern char g_MsFieldItemMemLabel[];
+extern char g_MsFieldItemWeaponMemLabel[];
 
 /* c_1E9F68, c_1BE1F8 */
-extern char D_0056FC98[];
+extern char g_MsDirectCommandFmt[];
 extern s8 g_BtlAutoOff; /* also in s4.h */
 void MsReturnParty(void);
 
@@ -127,7 +127,7 @@ int MsGetColorStatus(int id);
 void op_et_astatus_effect_change(Chr *chr, int v);
 
 /* c_1B0528 */
-extern char D_0056E248[];
+extern char g_MsReadWeaponMemLabel[];
 void MsCDreadWeaponDone(CdReadRequest *req);
 void *MsGetReelEntry(u32 i);
 

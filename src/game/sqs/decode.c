@@ -167,7 +167,7 @@ float spline_get_near_point_init(ScriptSpline *sp, float x, float y, float z, in
     return spline_get_near_point(sp, rx, ry, rz, &diff[0], &diff[1], &diff[2], flag);
 }
 
-extern float D_0031430C;
+extern float g_MovieCameraScreenDepth;
 void MsCameraMatrix(void *a, void *b, void *c, void *d, float f);
 void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e);
 void yiRenderEnable(int a);
@@ -177,7 +177,7 @@ void set_movie_matrix_sub(S58FE54 *a)
 {
     int i;
 
-    D_0031430C = a->f50510;
+    g_MovieCameraScreenDepth = a->f50510;
     MsCameraMatrix(a->m0, a->v0, a->v1, a->v2, 0.0f);
     MsSetCameraMatrix(a->f50510, 1, (s32)a->m1, (s32)a->m0, (s32)a->v1, (s32)a->v0);
     switch (a->b50773) {
@@ -266,7 +266,7 @@ int sa_decode(int a, u8 *p)
 int sa_get_decode_size(u8 *p)
 {
     if (p[0] != 1) {
-        movie_err(D_00573818, D_00573820, 0x40);
+        movie_err(g_SaDecodeAssertZeroStr, g_SaDecodeSrcFileName, 0x40);
     }
     return p[1] + (p[2] << 8) + (p[3] << 16) + (p[4] << 24);
 }

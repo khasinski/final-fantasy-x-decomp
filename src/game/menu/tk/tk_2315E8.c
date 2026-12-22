@@ -11,21 +11,21 @@
 
 void TkMenuKaizouLoadLayout(void)
 {
-    TkMn2GetCommonPlate(&g_TkMn2KaizouItemPlate, D_00571E90, D_00571EA0, D_00571EB0, 0, 0);
-    TkMn2SeqGetPos(D_00571EC0, g_TkMenuKaizouIconPos);
-    TkMn2SeqGetRect(D_00571ED0, g_TkMenuKaizouFrameRectA);
-    TkMn2SeqGetRect(D_00571EE0, g_TkMenuKaizouFrameRectB);
-    TkMn2SeqGetPos(D_00571EF0, g_TkMenuKaizouAbilityPos);
-    TkMn2SeqGetPos(D_00571F00, &g_TkMenuKaizouRowsPos);
-    TkMn2SeqGetRect(D_00571F10, g_TkMenuKaizouScrollBarRect);
-    TkMn2SeqGetRect(D_00571F20, D_00325B00);
-    TkMn2SeqGetPos(D_00571F30, g_TkMn2KaizouReqFrameOfs);
-    TkMn2SeqGetPos(D_00571F40, D_00325AE8);
-    TkMn2SeqGetRect(D_00571F50, D_00325AF0);
-    TkMn2SeqGetPos(D_00571F60, D_00325AF8);
-    TkMn2SeqGetPos(D_00571F70, D_00325B08);
-    TkMn2SeqGetPos(D_00571F80, D_00325B10);
-    TkMn2SeqGetPos(D_00571F90, g_TkMenuKaizouWeaponTitlePos);
+    TkMn2GetCommonPlate(&g_TkMn2KaizouItemPlate, g_TkMenuKaizouSeqRectKbackplt, g_TkMenuKaizouSeqColShohiplt0, g_TkMenuKaizouSeqColShohiplt1, 0, 0);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKzonmplt, g_TkMenuKaizouIconPos);
+    TkMn2SeqGetRect(g_TkMenuKaizouSeqRectKmojiplt1, g_TkMenuKaizouFrameRectA);
+    TkMn2SeqGetRect(g_TkMenuKaizouSeqRectKmojiplt2, g_TkMenuKaizouFrameRectB);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKabplt, g_TkMenuKaizouAbilityPos);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKsobiplt, &g_TkMenuKaizouRowsPos);
+    TkMn2SeqGetRect(g_TkMenuKaizouSeqRectKscrol, g_TkMenuKaizouScrollBarRect);
+    TkMn2SeqGetRect(g_TkMenuKaizouSeqRectKmojiplt3, g_TkMenuKaizouMojiPlate3Rect);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKbackplt, g_TkMn2KaizouReqFrameOfs);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKitmplt, g_TkMn2KaizouReqItemOfs);
+    TkMn2SeqGetRect(g_TkMenuKaizouSeqRectKmojiplt4, g_TkMn2KaizouReqMojiPlate4Rect);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKmaru, g_TkMn2KaizouReqIconOfs);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKlshohi, g_TkMn2KaizouReqValueOfs);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKrshohi, g_TkMn2KaizouReqRemainValueOfs);
+    TkMn2SeqGetPos(g_TkMenuKaizouSeqPosKsobiplt2, g_TkMenuKaizouWeaponTitlePos);
 }
 
 void MenuKaizou_AddAbility(SaveEquipment *r, int id) {
@@ -72,10 +72,10 @@ int MenuEquip_IsSelectable(int id, int b)
     return func_002249B8(p);
 }
 
-extern char D_00571FA8[];
-extern char D_00571FB8[];
-extern char D_00571FC8[];
-extern char D_00571FD8[];
+extern char g_TkMenuKaizouCloseMsg[];
+extern char g_TkMenuKaizouSelCounterFmt[];
+extern char g_TkMenuKaizouOkCancelMsg[];
+extern char g_TkMenuKaizouSndMsg[];
 extern char g_TkMenuKaizouNameBufA[];
 extern char g_TkMenuKaizouNameBufB[];
 void MenuKaizou_OpenListWindow(int a0);
@@ -193,7 +193,7 @@ loop:
         }
         break;
     case 8:
-        TkMn2SeqStopScene(D_00571FA0);
+        TkMn2SeqStopScene(g_TkMenuKaizouSeqScene23);
         TkMenuKaizouCloseWindow2();
         TkMn2InitStatusBG();
         *state = 1;
@@ -227,14 +227,14 @@ loop:
         Task *yn = TOMenuGetYesNoWindow();
 
         if (yn->selectionStep < 0) {
-            func_002EF240(D_00571FA8);
-            func_002EF240(D_00571FB8, yn->selectionStep);
+            func_002EF240(g_TkMenuKaizouCloseMsg);
+            func_002EF240(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
             ((int (*)(void))TOMenuCloseYesNoWindow)();
             *state = 6;
         } else if (yn->selectionStep != 0) {
             int sel;
 
-            func_002EF240(D_00571FB8, yn->selectionStep);
+            func_002EF240(g_TkMenuKaizouSelCounterFmt, yn->selectionStep);
             sel = yn->selection;
             ((int (*)(void))TOMenuCloseYesNoWindow)();
             if (sel == 0) {
@@ -242,7 +242,7 @@ loop:
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             PLAY_SE(0x80000001);
-            func_002EF240(D_00571FC8);
+            func_002EF240(g_TkMenuKaizouOkCancelMsg);
             *state = 6;
         }
         break;
@@ -260,7 +260,7 @@ loop:
         MenuKaizou_AddAbility(w, slot->h0);
         MsSetWeaponName(w);
         MsSaveItemUse(tbl->materialId, -tbl->amount);
-        func_002EF240(D_00571FD8);
+        func_002EF240(g_TkMenuKaizouSndMsg);
         SndSepPlaySimple(0x80000063);
         MsGetSaveWeapon(g_MenuKaizouWeaponList[g_MenuKaizouWeaponWindow->selection], &name);
         func_002F072C(g_TkMenuKaizouNameBufB, (char *)name);
@@ -300,7 +300,7 @@ void func_00231E10(int level)
     if (alpha) {
         c0 = (g_TkMn2StatusBGColor0 & 0xFFFFFF) | alpha;
         c1 = (g_TkMn2StatusBGColor1 & 0xFFFFFF) | alpha;
-        TkMn2DrawRect(0, D_00693D6A, 0x200, 0x1A0 - D_00693D6A, c0, c1);
+        TkMn2DrawRect(0, g_TkMenuKaizouIconPosY, 0x200, 0x1A0 - g_TkMenuKaizouIconPosY, c0, c1);
     }
 }
 
@@ -547,7 +547,7 @@ void DrawGearCustomizationMenu(Task *t)
     }
     if (item >= 0) {
         TkMn2ItemRequireWindow(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
-        func_00226210(D_00325B00[0], D_00325B00[1], 0x10);
+        func_00226210(g_TkMenuKaizouMojiPlate3Rect[0], g_TkMenuKaizouMojiPlate3Rect[1], 0x10);
     }
     TkMenuGetCurrentPlayer();
     func_00226210(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 7);
@@ -595,7 +595,7 @@ void MenuKaizou_OpenListWindow(int a)
     t->playSound = 0;
     t->extent = 9;
     TkMenuMainRegistWindow(t);
-    TkMn2SeqStartScene(D_00571FA0);
+    TkMn2SeqStartScene(g_TkMenuKaizouSeqScene23);
     g_MenuKaizouItemWindow = t;
 }
 
@@ -660,18 +660,18 @@ void MenuKaizou_InitList(Task *o)
     }
     g_MenuKaizouWeaponCount = i;
     TkMn2InitStatusBG();
-    TkMn2SeqStartScene(D_00572068);
-    TkMn2SeqStartScene(D_00572070);
+    TkMn2SeqStartScene(g_TkMenuKaizouSeqScene0);
+    TkMn2SeqStartScene(g_TkMenuKaizouSeqScene21);
 }
 
 void MenuKaizou_Exit(void) {
     TkMsSetSaveParamAll();
     TkMenuKaizouCloseWindow();
-    AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, D_00572078);
+    AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, g_TkMenuKaizouModelQueueName);
     TkMn2InitStatusBG();
-    TkMn2SeqStopScene(D_00572068);
-    TkMn2SeqStopScene(D_00572070);
-    TkMn2SeqStopScene(D_00571FA0);
+    TkMn2SeqStopScene(g_TkMenuKaizouSeqScene0);
+    TkMn2SeqStopScene(g_TkMenuKaizouSeqScene21);
+    TkMn2SeqStopScene(g_TkMenuKaizouSeqScene23);
 }
 
 void func_00232C78(void) {

@@ -63,6 +63,6 @@ typedef struct Wkw0w4 {
 
 /*W9STRUCTSEND*/
 
-extern float D_006A3AF0[4][4];
+extern float g_pppWoodScreenMatrix[4][4];
 
 #endif

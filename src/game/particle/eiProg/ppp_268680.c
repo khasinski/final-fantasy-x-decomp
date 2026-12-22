@@ -83,7 +83,7 @@ extern char *_fp_tex_buf __asm__("g_pppFpTexBuf");
 void pppSetFpTex2(char *src, int n)
 {
     if (_fp_tex_buf == 0 && n > 0) {
-        _fp_tex_buf = user_malloc(n, 0xB, D_00573FF0, 0);
+        _fp_tex_buf = user_malloc(n, 0xB, g_pppFpTexAllocName, 0);
         func_002EEF1C(_fp_tex_buf, src, n);
         op_oef2_set2(_fp_tex_buf);
         op_oef2_tex_clut_cue_multi((Oef2Hdr *)_fp_tex_buf, 0, 10000, 0x40000000);
@@ -93,9 +93,9 @@ void pppSetFpTex2(char *src, int n)
 extern void *g_pppFpPacketBuf;
 extern HBlk *g_pppFpHeapBlock;
 extern s32 g_pppFpPdtActiveFlag;
-extern u8 D_006A3BD0[];
-extern char D_00574000[];
-extern char D_00574008[];
+extern u8 g_pppFpHeapBuf[];
+extern char g_pppFpHeapAllocName[];
+extern char g_pppFpPacketAllocName[];
 void pppFpInitHeapDisplay(int);
 void sceVu0UnitMatrix(void *);
 
@@ -106,12 +106,12 @@ void pppSetFpPdt(FpPdtTbl *pdt)
     g_pppFpDispFlag = 1;
     g_pppFpPdt = pdt;
     _pppInitData(&pdt->header, D_0036F210);
-    pppInitEnv(&g_pppFpHeapMgr, &g_pppFpPdt->header, D_006A3BD0, 0x40000);
+    pppInitEnv(&g_pppFpHeapMgr, &g_pppFpPdt->header, g_pppFpHeapBuf, 0x40000);
 
     if (g_pppFpHeapBlock == 0) {
         if (g_pppFpPdt->header.heapPages != 0) {
             s32 sz = g_pppFpPdt->header.heapPages << 13;
-            g_pppFpHeapBlock = user_malloc(sz, 8, D_00574000, 0);
+            g_pppFpHeapBlock = user_malloc(sz, 8, g_pppFpHeapAllocName, 0);
             pppCreateHeap(&g_pppFpHeapMgr.sub, g_pppFpHeapBlock, sz);
         }
     }
@@ -159,7 +159,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
             g_pppFpPacketSize = 0xC0000;
             break;
         }
-        g_pppFpPacketBuf = user_malloc(g_pppFpPacketSize, 0xB, D_00574008, 0);
+        g_pppFpPacketBuf = user_malloc(g_pppFpPacketSize, 0xB, g_pppFpPacketAllocName, 0);
         g_pppFpPacketUsed = g_pppFpPacketPeak = 0;
     }
 }
@@ -209,14 +209,14 @@ int pppFpGetPacketPeak(void)
     return g_pppFpPacketPeak;
 }
 
-extern char D_006A3A40[];
+extern char g_pppFpWoodMatrixRow1[];
 extern void sceVu0OuterProduct(void *d, void *a, void *b);
 
 void pppFpSetWoodMatrix(void) {
     float b[4];
     float a[4];
     float c[4];
-    float *base = (float *)D_006A3970;
+    float *base = (float *)g_pppCameraMatrix;
     u_long128 *o;
     u_long128 *q;
 
@@ -225,7 +225,7 @@ void pppFpSetWoodMatrix(void) {
     a[1] = base[5];
     a[2] = base[6];
     sceVu0Normalize(a, a);
-    o = (u_long128 *)D_006A3A40;
+    o = (u_long128 *)g_pppFpWoodMatrixRow1;
     *o = *(u_long128 *)a;
     b[0] = a[1];
     b[1] = -a[0];
@@ -236,7 +236,7 @@ void pppFpSetWoodMatrix(void) {
     q[0] = *(u_long128 *)b;
     sceVu0OuterProduct(c, b, a);
     sceVu0Normalize(c, c);
-    q[3] = *(u_long128 *)(D_006A3970 + 0x30);
+    q[3] = *(u_long128 *)(g_pppCameraMatrix + 0x30);
     q[2] = *(u_long128 *)c;
 }
 
@@ -250,30 +250,30 @@ void pppFpSetRotMatrix(Slot80 *slot, int order) {
 
     switch (order & 0xFF) {
     case 0:
-        pppGetRotMatrixXYZ(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixXYZ(g_pppWorldMatrix, slot->pose.angles);
         break;
     case 1:
-        pppGetRotMatrixXZY(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixXZY(g_pppWorldMatrix, slot->pose.angles);
         break;
     case 2:
-        pppGetRotMatrixYXZ(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixYXZ(g_pppWorldMatrix, slot->pose.angles);
         break;
     case 3:
-        pppGetRotMatrixYZX(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixYZX(g_pppWorldMatrix, slot->pose.angles);
         break;
     case 4:
-        pppGetRotMatrixZXY(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixZXY(g_pppWorldMatrix, slot->pose.angles);
         break;
     case 5:
-        pppGetRotMatrixZYX(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixZYX(g_pppWorldMatrix, slot->pose.angles);
         break;
     default:
-        pppGetRotMatrixXYZ(D_006A3930, slot->pose.angles);
+        pppGetRotMatrixXYZ(g_pppWorldMatrix, slot->pose.angles);
         break;
     }
     f0 = slot->pose.scale[0];
     __asm__(""); /* DEBT(ORDER): load scale before computing the row address */
-    m = D_006A3930;
+    m = g_pppWorldMatrix;
     __asm__ volatile("mfc1     %0, %1\n"
                      "qmtc2.ni %0, $vf9\n"
                      "lqc2     $vf10, 0(%2)\n"
@@ -317,27 +317,27 @@ void pppFpSetDrawMatrix(s32 arg0) {
     temp_4 = arg0 & 0xFF;
     switch (temp_4) {                               /* irregular */
     case 0:
-        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         return;
     case 1:
-        sceVu0CopyMatrix(D_006A39B0, D_006A3930);
-        sceVu0ApplyMatrix(&D_006A39B0[3], D_006A3970, &D_006A3930[0].x);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppWorldMatrix);
+        sceVu0ApplyMatrix(&g_pppWorldViewMatrix[3], g_pppCameraMatrix, &g_pppWorldMatrix[0].x);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         return;
     case 2:
-        sceVu0MulMatrix(D_006A39B0, D_006A3A30, D_006A3930);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppFpWoodMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         return;
     default:
-        sceVu0MulMatrix(D_006A39B0, D_006A3970, D_006A3930);
-        sceVu0MulMatrix(D_006A3AB0, D_006A3A70, D_006A39B0);
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
         return;
     }
 }
-extern char D_00574038[];
-extern char D_00574048[];
-extern char D_00574058[];
+extern char g_pppFpInfCamPosFmt[];
+extern char g_pppFpInfPlyPosFmt[];
+extern char g_pppFpInfDistFmt[];
 void sceVu0InversMatrix(void *, void *);
 void sceVu0CopyVector(void *, void *);
 void op_num_xy_set(s32, s32);
@@ -353,7 +353,7 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
 
     pppFpSetRotMatrix(s80, ent->rotationOrder);
     if (attachment->flags & FP_ATTACH_MASK) {
-        ParticleModelMatrix *g = D_006A3930;
+        ParticleModelMatrix *g = g_pppWorldMatrix;
         g->x = g->y = g->z = 0.0f;
         sceVu0UnitMatrix(m);
         if (attachment->target.raw != 0) {
@@ -380,7 +380,7 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
             sceVu0Normalize(m[2], m[2]);
         }
         if (attachment->flags & FP_EXTRACT_SCALE) {
-            u8 *gm = (u8 *)D_006A3930;
+            u8 *gm = (u8 *)g_pppWorldMatrix;
             float *out;
             register u8 *r1 __asm__("$4"); /* DEBT(REG): address the second basis vector through a0 */
             float v;
@@ -432,12 +432,12 @@ void pppFpLoopMatrix(Slot80 *s80, ParticleAttachment *attachment, FpPdtEntry *en
                              : "memory");
             s80->pose.scale[2] = v;
         } else {
-            u8 *gm = (u8 *)D_006A3930;
+            u8 *gm = (u8 *)g_pppWorldMatrix;
             sceVu0MulMatrix(gm, attachment->mtx, gm);
             ((s32 (*)(void *, void *, void *))sceVu0MulMatrix)(gm, m, gm);
         }
     } else if (attachment->flags & FP_USE_MATRIX) {
-        sceVu0CopyMatrix(D_006A3930, attachment->mtx);
+        sceVu0CopyMatrix(g_pppWorldMatrix, attachment->mtx);
     } else {
         pppFpSetRotMatrix(s80, ent->rotationOrder);
     }
@@ -455,7 +455,7 @@ void pppFpInfPrint(void)
     Chr *ply;
     float dist;
 
-    sceVu0InversMatrix(inv_m, D_006A3970);
+    sceVu0InversMatrix(inv_m, g_pppCameraMatrix);
     sceVu0CopyVector(&cam_pos, inv_m[3]);
     cam_pos.w = 0;
     ply = Sg_GetPlayer();
@@ -483,15 +483,15 @@ void pppFpInfPrint(void)
     }
     dist = len_vec.x;
     op_num_xy_set(2, 2);
-    func_002F0008(buf, D_00574038, (s32)cam_pos.x, (s32)cam_pos.y, (s32)cam_pos.z);
+    func_002F0008(buf, g_pppFpInfCamPosFmt, (s32)cam_pos.x, (s32)cam_pos.y, (s32)cam_pos.z);
     op_num(buf);
-    func_002F0008(buf, D_00574048, (s32)ply_pos.x, (s32)ply_pos.y, (s32)ply_pos.z);
+    func_002F0008(buf, g_pppFpInfPlyPosFmt, (s32)ply_pos.x, (s32)ply_pos.y, (s32)ply_pos.z);
     op_num(buf);
-    func_002F0008(buf, D_00574058, (s32)dist);
+    func_002F0008(buf, g_pppFpInfDistFmt, (s32)dist);
     op_num(buf);
 }
 
-extern char D_00574060[];
+extern char g_pppFpLoopPacketErrFmt[];
 void MsCopyScreenMatrix(void *);
 void MsCopyCameraMatrix(void *);
 void pppFpPointLightInit(void);
@@ -512,12 +512,12 @@ void pppFpLoop(void)
     if (g_pppFpDispFlag == 0) {
         return;
     }
-    MsCopyScreenMatrix(D_006A3A70);
-    ((s32 (*)(void *))MsCopyCameraMatrix)(D_006A3970);
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    ((s32 (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
     if (g_pppFpPdtActiveFlag != 0) {
         pppFpSetWoodMatrix();
     }
-    D_006A3BCC = g_pppFpPacketBuf;
+    g_pppPacketPtr = g_pppFpPacketBuf;
     g_PppCurrentHeapMgr = &g_pppFpHeapMgr;
     pppFpPointLightInit();
     for (i = 0; i < g_pppFpPdt->header.count; i++) {
@@ -533,7 +533,7 @@ void pppFpLoop(void)
         }
         ent = &g_pppFpPdt->ents[i];
         if (ent->effectId == 0) {
-            if (pppCheckViewCylinder(D_006A3970, &s80->pose.position, s80->bounds[0], s80->bounds[1], s80->bounds[2]) != 0) {
+            if (pppCheckViewCylinder(g_pppCameraMatrix, &s80->pose.position, s80->bounds[0], s80->bounds[1], s80->bounds[2]) != 0) {
                 continue;
             }
         }
@@ -583,16 +583,16 @@ void pppFpLoop(void)
     }
     pppFpPointLightProc();
     dbg = FFXIsDebug();
-    used = (s32)D_006A3BCC - (s32)g_pppFpPacketBuf;
+    used = (s32)g_pppPacketPtr - (s32)g_pppFpPacketBuf;
     if (dbg != 0 && used > g_pppFpPacketSize) {
-        func_002EF240(D_00574060, used / 1024);
+        func_002EF240(g_pppFpLoopPacketErrFmt, used / 1024);
         BREAK();
     }
     g_pppFpPacketUsed = used;
     if (used > g_pppFpPacketPeak) {
         g_pppFpPacketPeak = used;
     }
-    D_006A3BCC = 0;
+    g_pppPacketPtr = 0;
     tot = g_pppFpHeapMgr.main.used + g_pppFpHeapMgr.sub.used;
     sz = pppFpGetHeapSize();
     g_pppFpHeapUsed = tot;
@@ -1036,10 +1036,10 @@ void pppFpDispDebug(void)
     int kind;
     u32 flags;
 
-    func_002EF240(D_00574088);
-    func_002EF240(D_005740A8, g_pppFpDispFlag ? D_005740B8 : D_005740C0);
-    func_002EF240(D_005740C8);
-    func_002EF240(D_005740F8);
+    func_002EF240(g_pppFpDispDebugStartMsg);
+    func_002EF240(g_pppFpDispDebugFlagFmt, g_pppFpDispFlag ? g_pppFpDispDebugOnStr : g_pppFpDispDebugOffStr);
+    func_002EF240(g_pppFpDispDebugHeaderMsg);
+    func_002EF240(g_pppFpDispDebugRuleMsg);
     if (g_pppFpPdt != 0) {
         n = g_pppFpPdt->header.count;
         s = g_pppFpSlotTable;
@@ -1064,7 +1064,7 @@ void pppFpDispDebug(void)
                 kind = 4;
                 break;
             }
-            func_002EF240(D_00574168, i, e->effectId, e->secondaryId, g_pppFpDebugStateNameTable[st], (flags & FP_HIDDEN) ? D_005740C0 : D_00574190,
+            func_002EF240(g_pppFpDispDebugRowFmt, i, e->effectId, e->secondaryId, g_pppFpDebugStateNameTable[st], (flags & FP_HIDDEN) ? g_pppFpDispDebugOffStr : g_pppFpDispDebugOnPaddedStr,
                           g_pppFpDebugKindNameTable[kind], w->target.raw, w->boneIndex, flags);
             e++;
             s++;
@@ -1072,7 +1072,7 @@ void pppFpDispDebug(void)
             i++;
         }
     }
-    func_002EF240(D_00574198);
+    func_002EF240(g_pppFpDispDebugEndMsg);
 }
 
 u16 pppFpGetMngCnt(void) {
@@ -1131,7 +1131,7 @@ void pppFpPointLightInit(void) {
     g_pppFpPointLightMask = 0;
 }
 
-extern char D_005741B8[];
+extern char g_pppFpPointLightAllocName[];
 void Sg_PLightGetPos(int idx, float *x, float *y, float *z);
 float Sg_PLightGetRadius(int idx);
 void Sg_PLightGetColor(int idx, int *r, int *g, int *b);
@@ -1160,7 +1160,7 @@ void pppFpPointLightProc(void)
     if (cur < g_pppFpPointLightNext) {
         buf = 0;
         if (cur > 0) {
-            buf = (PLightSave *)user_malloc(cur * sizeof(PLightSave), 0xB, D_005741B8, 0);
+            buf = (PLightSave *)user_malloc(cur * sizeof(PLightSave), 0xB, g_pppFpPointLightAllocName, 0);
             for (i = 0; i < cur; i++) {
                 Sg_PLightGetPos(i, &buf[i].x, &buf[i].y, &buf[i].z);
                 buf[i].rad = Sg_PLightGetRadius(i);

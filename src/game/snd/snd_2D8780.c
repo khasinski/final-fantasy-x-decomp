@@ -23,7 +23,7 @@ int SndSqsIopSoundSystemStatus(void)
 
 int SndSqsReportIopSoundStatus(int i)
 {
-    return D_0078BA58[i];
+    return g_SndIopSoundStatus[i];
 }
 
 int SndSqsIopSoundErrorStatus(void)
@@ -35,7 +35,7 @@ int SndSqsIopSoundErrorStatus(void)
     for (i = 0; i < 16; i++) {
         bit = 1 << i;
         if ((mask & bit) && !(g_SndIopErrorMask & bit)) {
-            D_0078BA58[i] = SqsReportIopSoundStatus(i);
+            g_SndIopSoundStatus[i] = SqsReportIopSoundStatus(i);
         }
     }
     g_SndIopErrorMask = mask;

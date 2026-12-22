@@ -68,8 +68,8 @@ s32 MsEffectFileNumber(s32 a, s32 b) {
 }
 
 void op_ovl_effect_init(void);
-extern char D_0056E8A0[];
-extern char D_0056E8F0[];
+extern char g_MsEffectReadErrMsg[];
+extern char g_MsEffectNotReadyErrMsg[];
 int MsStoneEffectCheck(void);
 void *func_204E8D0(int a);
 
@@ -97,7 +97,7 @@ int MsEffectRead(int chr_id, int eff_id)
             chr->fABE = 0;
             chr->fACD = 0;
             g_MsDebugEffectScript = 0;
-            if (D_003172F0.debugEffectScript != 0 && D_00576479 == 1 && FFXIsDebug() != 0) {
+            if (D_003172F0.debugEffectScript != 0 && g_FFXPcFlag == 1 && FFXIsDebug() != 0) {
                 g_MsDebugEffectScript = func_204E8D0(eff_id);
             }
             GetCD()->f10(0x11);
@@ -120,7 +120,7 @@ int MsEffectRead(int chr_id, int eff_id)
         err = -1;
     }
     if (err != 0) {
-        MsBattleError(D_0056E8A0);
+        MsBattleError(g_MsEffectReadErrMsg);
     }
     return err;
 }
@@ -604,7 +604,7 @@ void MsEffectTerminate(int arg) {
     switch (bytes[offsetof(BattleEffectKey, kind)]) {
     case 2:
         if (c->effectState != 5) {
-            MsBattleError(D_0056E8F0);
+            MsBattleError(g_MsEffectNotReadyErrMsg);
         } else {
             c->effectState = 6;
         }
@@ -852,7 +852,7 @@ void MsSetChrMoveFlagAll(int flag) {
 }
 
 void MsEffectWaitFlag(int flag) {
-    D_003193F6 = flag & 1;
+    g_BtlEffectWaitFlag = flag & 1;
 }
 
 void MsEventEffectInit(void) {
@@ -883,7 +883,7 @@ int MsEventEffectRead(int a) {
             GetCD()->readFile(a, (void *)0x1B00000, func_001CE5F0, 0);
         }
     } else {
-        MsBattleError(D_0056E8A0);
+        MsBattleError(g_MsEffectReadErrMsg);
     }
     return D_00662618;
 }
@@ -906,7 +906,7 @@ void MsEventEffectProcess(void)
 
 int MsEventEffectFree(void) {
     if (D_00662618 != 0) {
-        yiAssert(1, D_0056E930, D_0056E948, g_MsEventEffectId);
+        yiAssert(1, g_MsEventEffectSyncAssertName, g_MsEventEffectIdFmt, g_MsEventEffectId);
         D_00662618 = 6;
         MsEventEffectProcess();
         return 1;

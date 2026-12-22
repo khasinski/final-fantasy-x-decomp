@@ -145,10 +145,10 @@
             VU0_KE_SCALE_XYZ(&wk.projected[0], &wk.basis[0], t);
             VU0_KE_SCALE_XYZ(&wk.projected[1], &wk.basis[1], t);
         }
-        VU0_KE_APPLY_MATRIX(&wk.projected[3], D_006A39B0, &wk.current);
-        VU0_MUL_MATRIX(wk.projected, D_006A3A70, wk.projected);
-        wk.shape.draw.packet = D_006A3BCC;
-        D_006A3BCC = op_shape_draw(shape, &wk.shape.draw);
+        VU0_KE_APPLY_MATRIX(&wk.projected[3], g_pppWorldViewMatrix, &wk.current);
+        VU0_MUL_MATRIX(wk.projected, g_pppScreenMatrix, wk.projected);
+        wk.shape.draw.packet = g_pppPacketPtr;
+        g_pppPacketPtr = op_shape_draw(shape, &wk.shape.draw);
 #if TRAIL_GRADIENT
     skip:
 #endif

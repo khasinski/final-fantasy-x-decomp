@@ -7,16 +7,16 @@
 
 void *func_0011D420(s32 size, s32 align, u8 *name, s32 line);
 
-extern char D_0056C6A8[];
+extern char g_YiMemoryDebugDecFmt[];
 void func_0017DB20(void) {
-    func_002EF240(D_0056C6A8, 0x40);
-    func_002EF240(D_0056C6A8, 0x40);
-    func_002EF240(D_0056C6A8, 0x40);
-    func_002EF240(D_0056C6A8, 0x40);
-    func_002EF240(D_0056C6A8, 0x40);
-    func_002EF240(D_0056C6A8, 0x40);
-    func_002EF240(D_0056C6A8, 0x80);
-    func_002EF240(D_0056C6A8, 0x40);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x80);
+    func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
 }
 
 void *yiMalloc(int size) {

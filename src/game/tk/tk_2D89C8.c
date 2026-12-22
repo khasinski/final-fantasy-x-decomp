@@ -228,6 +228,6 @@ void TkInitMc(void)
     if (TkGetTGS() == 0) {
         sceMcInit();
         TkMcResetPorts();
-        func_002EF240(D_00576350);
+        func_002EF240(g_TkInitMcDoneMsg);
     }
 }

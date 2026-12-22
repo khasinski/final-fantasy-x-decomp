@@ -141,21 +141,21 @@ extern AtelCallbackQueue g_AtelCallbackQueues[ATEL_QUEUE_COUNT];
 extern char g_AtelCallbackQueDefaultName[];
 
 
-extern char D_0056A400[];
-extern char D_0056A3E0[];
-extern char D_0056A3E8[];
-extern char D_0056A3F0[];
-extern char D_0056A3F8[];
+extern char g_AtelChoiceTextPrefixCode[];
+extern char g_AtelChoiceEnabledColorCode[];
+extern char g_AtelChoiceDisabledColorCode[];
+extern char g_AtelChoiceNewlineCode[];
+extern char g_AtelChoiceEndColorCode[];
 
 char *AtelGetSummonNameforFinalBattleSelector(int i);
 
-extern int D_0058D1E0;
-extern float D_0058D1E4;
+extern int g_AtelSndVu0MatrixKind;
+extern float g_AtelSnd3dVolumeTotalRatio;
 extern float g_AtelSnd3dVolumeDiffRatio;
 extern char g_AtelBuildDateStringB[];
 extern char g_AtelCallbackQueNoneName[];
 extern char g_AtelSaveEventHostPath[];
-extern Snd3dWork D_0058D1F0[ATEL_SOUND_SLOTS];
+extern Snd3dWork g_AtelSnd3dWork[ATEL_SOUND_SLOTS];
 void AtelMapLoad(int v);
 void AtelMapLoadBtl(int v);
 void AtelMapLoadNoCache(int v);
@@ -211,14 +211,14 @@ extern char g_AtelDebugPs2DecFmt[];
 extern char g_AtelDebugPs2HexFmt[];
 extern float g_TkMessageSpeed[2];
 
-extern u32 D_0058E440;
+extern u32 g_AtelLoveParamDisable;
 extern u32 g_AtelBindMaskUnion;
 extern u32 g_AtelBindMask[16];
 extern char g_AtelVersionString[];
 extern int g_AtelBattleEndMovieFadeoutTime;
 extern int g_AtelBattleEndMovieFadeoutFrames;
 extern int g_AtelBattleEndMovieFadeoutWait;
-extern int D_0058E940;
+extern int g_AtelSepQueueCount;
 extern int g_AtelSepQueueIds[];
 extern int g_AtelSepQueueFades[];
 extern u32 g_AtelEffectFlags2;
@@ -228,12 +228,12 @@ extern AtelEventHook g_AtelEventHookA;
 extern AtelEventHook g_AtelEventHookB;
 
 extern s8 g_AtelInWater;
-extern int D_0058E408;
-extern u8 D_0058E932;
+extern int g_AtelEffectState;
+extern u8 g_AtelSepGroupMask;
 extern s8 g_AtelMenuExecStatus;
 
 extern char g_AtelMsgCopyToSaveRam[];
-extern char D_0056A5F8[];
+extern char g_AtelCdReadDebugFmt[];
 void TkCdRead(s32 group, s32 index, void *buffer);
 
 void Sg_LightGetColor(int i, void *v);
@@ -253,17 +253,17 @@ extern char g_AtelSavedLightDir0Label[];
 extern char g_AtelSavedLightDir1Label[];
 extern char g_AtelSavedLightDir2Label[];
 
-extern int D_00325A34;
-extern int D_003258F4;
-extern int D_00326404;
-extern int D_00325A94;
-extern int D_0032586C;
-extern int D_00325ABC;
-extern int D_00325D54;
-extern int D_00326024;
-extern int D_0032605C;
-extern int D_00326164;
-extern int D_0032631C;
+extern int g_TkMenuSummonLinkDummy;
+extern int g_TkMenuEquipLinkDummy;
+extern int g_TkMenuLoadLinkDummy;
+extern int g_TkMenuLimitLinkDummy;
+extern int g_TkMenuStatusLinkDummy;
+extern int g_TkMenuKaizouLinkDummy;
+extern int g_TkMenuNameEntryLinkDummy;
+extern int g_TkMenuConfigLinkDummy;
+extern int g_TkMenuWShopLinkDummy;
+extern int g_TkMenuIShopLinkDummy;
+extern int g_TkMenuTutoLinkDummy;
 
 void op_et_bindeff2_off(Chr *key);
 
@@ -327,12 +327,12 @@ int AtelGetTextEntryOptions(AtelTextEntry *p, int i);
 extern EvGameState g_AtelCtrlWorks[];
 
 
-extern u16 D_0058E988;
+extern u16 g_AtelPadHeld;
 extern u16 g_AtelPadHeld2;
-extern u16 D_0058E98C;
-extern u16 D_0058E98E;
-extern u16 D_0058E990;
-extern u16 D_0058E992;
+extern u16 g_AtelPadRept;
+extern u16 g_AtelPadRept2;
+extern u16 g_AtelPadTrig;
+extern u16 g_AtelPadTrigR;
 extern int g_AtelErrorCount;
 /* The actor buffer stores full actors, backgrounds, lines, event lines and
    namespace-only records in that order. Each group uses a different prefix. */
@@ -346,7 +346,7 @@ extern Actor *g_AtelBasicWorkCacheActor;
 char *Msg_Get(int a, int b, int c);
 
 extern AtelMessageWindow g_AtelMesWinWorks[][8];
-extern char D_0030B8C0[];
+extern char g_AtelEmptyMessage[];
 
 int AtelGetMenuExecStatus(void);
 
@@ -451,7 +451,7 @@ void AtelExecInitFunc(EvGameState *p);
 
 
 
-extern float D_0058E590;
+extern float g_AtelGameSpeed;
 int Math_InRadius(float w, float x, float y, float z);
 void *AtelGetVarAdrs(Actor *a, int i);
 enum AtelVarKind AtelGetVarType(Actor *s, int i);

@@ -85,17 +85,17 @@ void rcbgFpSaveSub(void)
 }
 
 void rcbgDelObjects(int id);
-extern char D_0056D640[];
-extern char D_0056D660[];
-extern char D_0056D688[];
-extern char D_0056D690[];
+extern char g_RcbgFpLoadStartMsg[];
+extern char g_RcbgFpDataPathFmt[];
+extern char g_RcbgDebugLoadPathFmt[];
+extern char g_RcbgFpLoadEndMsg[];
 void rcbgFpLoadSub(void) {
     char sp[0x100];
     W3Pair *temp_2;
     W3Pair *temp_4;
 
-    rcPrint(D_0056D640);
-    func_002F0008(sp, D_0056D660, func_0013A278());
+    rcPrint(g_RcbgFpLoadStartMsg);
+    func_002F0008(sp, g_RcbgFpDataPathFmt, func_0013A278());
     temp_4 = g_pMainWork->buf10;
     if (temp_4 != 0) {
         rcdtChunkDelete(temp_4);
@@ -103,7 +103,7 @@ void rcbgFpLoadSub(void) {
     }
     temp_2 = rcdtChunkNew();
     if (rcdtChunkLoadFromFile(temp_2, sp) != 0) {
-        rcPrint(D_0056D688, sp);
+        rcPrint(g_RcbgDebugLoadPathFmt, sp);
         rcbgDelObjects(0x20006);
         rcbgDelObjects(0x20005);
         rcbgLoadBin(temp_2->ptr);
@@ -111,7 +111,7 @@ void rcbgFpLoadSub(void) {
     } else if (temp_2 != 0) {
         rcdtChunkDelete(temp_2);
     }
-    rcPrint(D_0056D690);
+    rcPrint(g_RcbgFpLoadEndMsg);
 }
 
 typedef struct R2DbgWorkFull {
@@ -148,13 +148,13 @@ typedef struct DbgRegs6 {
     u64 r[6];
 } DbgRegs6;
 
-extern DbgRegs6 D_0056D780;
-extern char D_0056D6A8[];
-extern char D_0056D6E0[];
-extern char D_0056D708[];
-extern char D_0056D730[];
-extern char D_0056D740[];
-extern char D_0056D760[];
+extern DbgRegs6 g_RcbgDrawGuideGsRegsInit;
+extern char g_RcbgMapObjDataPathFmt[];
+extern char g_RcbgDebugAssertFmt[];
+extern char g_RcbgAssertChunkGuideNull[];
+extern char g_RcbgDebugSrcFileName[];
+extern char g_RcbgGuideMapLoadStartMsg[];
+extern char g_RcbgGuideMapLoadEndMsg[];
 int func_2025BF0(int a, char *b);
 void func_20233D0(void);
 void rcbgDrawGuidePackets(void *unused0, void *unused1);
@@ -175,21 +175,21 @@ void rcReloadMapObjects(void)
     W3Pair *chunk;
 
     if (func_2025BF0(func_0013A278(), buf) != 0) {
-        func_002F0008(sp, D_0056D6A8, buf[0], buf[1], buf[2], buf[3], buf);
+        func_002F0008(sp, g_RcbgMapObjDataPathFmt, buf[0], buf[1], buf[2], buf[3], buf);
         if (g_pMainWork->buf14 != 0) {
-            rcPrint(D_0056D6E0, D_0056D708, D_0056D730, 0x93);
+            rcPrint(g_RcbgDebugAssertFmt, g_RcbgAssertChunkGuideNull, g_RcbgDebugSrcFileName, 0x93);
         }
-        rcPrint(D_0056D740);
+        rcPrint(g_RcbgGuideMapLoadStartMsg);
         chunk = rcdtChunkNew();
         if (rcdtChunkLoadFromFile(chunk, sp) != 0) {
-            rcPrint(D_0056D688, sp);
+            rcPrint(g_RcbgDebugLoadPathFmt, sp);
             rcbgLoadBin(chunk->ptr);
             g_pMainWork->buf14 = chunk;
             rcbgGuideSetModelFromIdMap(g_pMainWork->sub, W3_CORE()->pool->items[0]);
         } else if (chunk != 0) {
             rcdtChunkDelete(chunk);
         }
-        rcPrint(D_0056D760);
+        rcPrint(g_RcbgGuideMapLoadEndMsg);
     }
 }
 
@@ -228,7 +228,7 @@ void rcbgDrawGuidePackets(void *unused0, void *unused1)
     void *item;
 
     dbg = R2_DBGWORK_FULL;
-    regs = D_0056D780;
+    regs = g_RcbgDrawGuideGsRegsInit;
     regs.r[0] = 0x3000F;
     regs.r[2] = 0x44;
     rcbgSetReg(regs.r);
@@ -269,11 +269,11 @@ typedef struct DbgVec4 {
     float z;
     float w;
 } DbgVec4;
-extern DbgAng4 D_0056D7B0;
+extern DbgAng4 g_RcbgGuideMarkerAngles;
 
 void rcbgGuideMarker(R2Pkt *pkt, void *item)
 {
-    DbgAng4 angs = D_0056D7B0;
+    DbgAng4 angs = g_RcbgGuideMarkerAngles;
     float mtx[16];
     DbgVec4 verts[33];
     R2DbgWorkFull *dbg = R2_DBGWORK_FULL;
@@ -471,7 +471,7 @@ typedef struct DbgPsm13 {
     u32 v[13];
 } DbgPsm13;
 
-extern DbgPsm13 D_0056D7C0;
+extern DbgPsm13 g_RcbgDebugPsmTable;
 
 void rcbgDebugDrawLayerTex(int idx)
 {
@@ -569,7 +569,7 @@ void RcuiDrawScreenRect(void *unused0, void *unused1)
     int y0;
 
     dbg = R2_DBGWORK_FULL;
-    psm = D_0056D7C0;
+    psm = g_RcbgDebugPsmTable;
     z = Yn_DepthToScreen(0.1f);
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
@@ -928,7 +928,7 @@ struct GuideSrc *rcbgIDLoad(void)
     struct GuideSrc *ptr;
 
     ptr = 0;
-    func_002F0008(path, D_0056D7F8, R2_DBGWORK_FULL->dir);
+    func_002F0008(path, g_RcbgMapIdPathFmt, R2_DBGWORK_FULL->dir);
     fd = sceOpen(path, 1);
     if (fd >= 0) {
         size = sceLseek(fd, 0, 2);

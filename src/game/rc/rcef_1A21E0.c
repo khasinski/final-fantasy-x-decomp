@@ -21,7 +21,7 @@ void MsSetMove(int id, int mode, int target, float speed, int frames, int d0, in
 int MsSetChrPos(int id, float *pos);
 struct Oef2Hdr;
 void *op_oef2_a_get(struct Oef2Hdr *base, int b, int c);
-extern s32 D_00313E48;
+extern s32 g_RcefMainCaster;
 
 void func_001A21E0(W3Task *t)
 {
@@ -32,21 +32,21 @@ void func_001A21E0(W3Task *t)
 
 void func_001A2210(W3Task *t)
 {
-    if (D_00313EAC == 0) {
+    if (g_RcefMainColorActive == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
 void func_001A2230(W3Task *t)
 {
-    if (D_00313ED0 == 0) {
+    if (g_RcefMainShakeActive == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
 
 void func_001A2250(W3Task *t)
 {
-    if (D_00313EE4 == 0) {
+    if (g_RcefMainBlurActive == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
@@ -196,11 +196,11 @@ typedef struct RcefTargetGroup {
     float center[4];
 } RcefTargetGroup;
 
-extern RcefTargetGroup D_00313F30;
+extern RcefTargetGroup g_RcefTargetGroup;
 extern s16 g_RcefTargetCount;
 extern s16 g_RcefTargetDelay;
-extern float D_00314234;
-extern float D_00314240[4];
+extern float g_RcefTargetOriginAngle;
+extern float g_RcefTargetCenter[4];
 
 extern float rcefGetChrDir(int id);
 extern float rcefDirToAngle(float a);
@@ -215,13 +215,13 @@ void rcefSetTargets(int a, int b, int c, int d)
     RcefTarget *slot;
     RcefMainCtx *cb;
 
-    func_002EF0D0(&D_00313F30, 0, sizeof(D_00313F30));
+    func_002EF0D0(&g_RcefTargetGroup, 0, sizeof(g_RcefTargetGroup));
     cb = &D_00313CB0;
-    D_00313F30.count = cb->target_count;
-    if (D_00313F30.count > 16) {
-        D_00313F30.count = 16;
+    g_RcefTargetGroup.count = cb->target_count;
+    if (g_RcefTargetGroup.count > 16) {
+        g_RcefTargetGroup.count = 16;
     }
-    D_00313F30.originAngle = rcefDirToAngle(rcefGetChrDir(cb->caster));
+    g_RcefTargetGroup.originAngle = rcefDirToAngle(rcefGetChrDir(cb->caster));
     {
         s32 main_id = cb->caster;
         if (b != 0) {
@@ -231,8 +231,8 @@ void rcefSetTargets(int a, int b, int c, int d)
         }
     }
 
-    slot = D_00313F30.slots;
-    for (i = 0; i < D_00313F30.count; i++, slot++) {
+    slot = g_RcefTargetGroup.slots;
+    for (i = 0; i < g_RcefTargetGroup.count; i++, slot++) {
         s32 id = D_00313CB0.targets[i];
         Vec4 *horizontal;
         slot->id = id;
@@ -241,7 +241,7 @@ void rcefSetTargets(int a, int b, int c, int d)
         } else {
             rcefGetChrPos(id, c, v1);
         }
-        VU0_ADD_XYZ_VF31_INPLACE(D_00313F30.center, v1);
+        VU0_ADD_XYZ_VF31_INPLACE(g_RcefTargetGroup.center, v1);
 
         horizontal = &slot->direction;
         __asm__ volatile("lqc2     $vf31, 0(%0)\n"
@@ -260,7 +260,7 @@ void rcefSetTargets(int a, int b, int c, int d)
     }
 
     {
-        RcefTargetGroup *w = &D_00313F30;
+        RcefTargetGroup *w = &g_RcefTargetGroup;
         float one = 1.0f;
         float cnt = (float)w->count;
         float *p310 = w->center;
@@ -285,8 +285,8 @@ void rcefTargetUpdateAngle(float angle)
     int i = 0;
     RcefTarget *slot;
     rcefAngleToDir(&direction, angle);
-    slot = D_00313F30.slots;
-    for (; i < D_00313F30.count; i++, slot++) {
+    slot = g_RcefTargetGroup.slots;
+    for (; i < g_RcefTargetGroup.count; i++, slot++) {
         if (!(slot->flags & 1)) {
             double delta = acosf(rcVec3fDot(&direction, &slot->direction));
             if (delta < 0.0) {
@@ -294,7 +294,7 @@ void rcefTargetUpdateAngle(float angle)
             }
             if (delta < 0.0872664600610733) {
                 slot->flags |= 1;
-                slot->timer = D_00313F30.init_timer;
+                slot->timer = g_RcefTargetGroup.init_timer;
             }
         }
         if ((slot->flags & 1) && !(slot->flags & 2)) {
@@ -306,13 +306,13 @@ void rcefTargetUpdateAngle(float angle)
 }
 
 s32 rcefTargetIsDone(s32 index) {
-    int ready = D_00313F30.slots[index].flags & 2;
+    int ready = g_RcefTargetGroup.slots[index].flags & 2;
     return ready != 0;
 }
 
 void rcefTargetClear(int i)
 {
-    D_00313F30.slots[i].flags = 0;
+    g_RcefTargetGroup.slots[i].flags = 0;
 }
 
 int rcefTargetGetCount(void)
@@ -326,33 +326,33 @@ void rcefTargetSetDelay(int v)
 }
 
 float rcefTargetGetDist(s32 arg0) {
-    RcefTarget *base = D_00313F30.slots;
+    RcefTarget *base = g_RcefTargetGroup.slots;
     return base[arg0].distance;
 }
 
 float func_001A2A28(void)
 {
-    return D_00314234;
+    return g_RcefTargetOriginAngle;
 }
 
 float rcefTargetGetAngle(s32 arg0) {
-    RcefTarget *base = D_00313F30.slots;
+    RcefTarget *base = g_RcefTargetGroup.slots;
     return base[arg0].angle;
 }
 
 float rcefTargetGetHeight(s32 arg0) {
-    RcefTarget *base = D_00313F30.slots;
+    RcefTarget *base = g_RcefTargetGroup.slots;
     return base[arg0].height;
 }
 
-void rcefGetVf00(float *dst)
+void rcefGetTargetCenter(float *dst)
 {
     /* DEBT(ORDER): delay slot of jr $ra */
     __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                      "sqc2     $vf31, 0(%1)\n"
                      "nop"
                      :
-                     : "r"(D_00314240), "r"(dst)
+                     : "r"(g_RcefTargetCenter), "r"(dst)
                      : "memory");
 }
 
@@ -389,7 +389,7 @@ void func_001A2B58(s32 arg0) {
 }
 
 void func_001A2B68(void) {
-    MsEffectEndMotion(D_00313E48, 0);
+    MsEffectEndMotion(g_RcefMainCaster, 0);
 }
 
 void func_001A2B78(int id, int mode, int target, int frames, int d0, int d1,
@@ -846,7 +846,7 @@ void rcefSetChrOrgMatrix(s32 arg0, float *matrix) {
     Ch_SetOrgMatrix(rcefGetChrHandle(arg0), matrix);
 }
 
-extern float D_0065FD80[16];
+extern float g_RcefChrBaseMatrix[16];
 float Ch_GetDataScale(Chr *);
 void Ch_GetScale(Chr *, float *, float *, float *);
 
@@ -887,7 +887,7 @@ void rcefSetChrBaseMatrix(s32 id, float *src, float *dst)
                          : "memory");
         Ch_SetOrgMatrix(c, dst);
     } else {
-        float *d = D_0065FD80;
+        float *d = g_RcefChrBaseMatrix;
         sceVu0CopyMatrix(d, src);
         __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                          "qmtc2.ni %1, $vf30\n"

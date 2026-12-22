@@ -180,7 +180,7 @@ void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
             goto found; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
-    DebugPrintf(D_005756A0);
+    DebugPrintf(g_OpMdcMakeCueOverMsg);
     func_002EA328(1);
 found:
     s->chr = chr;
@@ -235,10 +235,10 @@ void op_mdc_mem_transfer_cue_free(Chr *chr)
     }
 }
 
-extern char D_005756C0[];
-extern char D_005756F0[];
-extern char D_00575728[];
-extern char D_00575760[];
+extern char g_OpusMotionSetBattleFmt[];
+extern char g_OpusMotionSetExMotionFmt[];
+extern char g_OpusMotionSetEventFmt[];
+extern char g_OpusMotionSetNoHandleMsg[];
 int Ch_GetSeqFrame(Chr *chr);
 
 int opus_motion_set(int id, int seq, int flag)
@@ -251,11 +251,11 @@ int opus_motion_set(int id, int seq, int flag)
             return;
         }
         if (id < 0x20) {
-            DebugPrintf(D_005756C0, id, seq);
+            DebugPrintf(g_OpusMotionSetBattleFmt, id, seq);
             ret = ((int (*)(int, int))MsEffectSetMotion)(id, seq);
             goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else if (chr != 0) {
-            DebugPrintf(D_005756F0, chr, seq);
+            DebugPrintf(g_OpusMotionSetExMotionFmt, chr, seq);
             Ch_ResetMotion(chr);
             Ch_SetSysMotion(chr, 1, seq);
             ret = Ch_GetSeqFrame(chr);
@@ -266,14 +266,14 @@ int opus_motion_set(int id, int seq, int flag)
             return;
         }
         if (chr != 0) {
-            DebugPrintf(D_00575728, chr, seq);
+            DebugPrintf(g_OpusMotionSetEventFmt, chr, seq);
             Ch_ResetMotion(chr);
             Ch_SetSequence(chr, seq);
             ret = Ch_GetSeqFrame(chr);
             goto out; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
     }
-    DebugPrintf(D_00575760);
+    DebugPrintf(g_OpusMotionSetNoHandleMsg);
 out:
     return ret;
 }
@@ -992,8 +992,8 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
 void op_unit_m(void *m);
 void op_rtp_w1(void *dst, void *mat, void *src);
 void func_002B2AD8(void *pkt, s32 qwc, s32 pri, s32 flag);
-extern float D_004F3FD0[4][4];
-extern float D_004F4010[4][4];
+extern float g_OpCameraMatrix[4][4];
+extern float g_OpScreenMatrix[4][4];
 
 typedef struct {
     u64 q0;
@@ -1083,8 +1083,8 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
     }
     op_unit_m(mat);
     cur += 0x40;
-    sceVu0MulMatrix(mat, D_004F3FD0, mat);
-    sceVu0MulMatrix(mat, D_004F4010, mat);
+    sceVu0MulMatrix(mat, g_OpCameraMatrix, mat);
+    sceVu0MulMatrix(mat, g_OpScreenMatrix, mat);
 
     prev_ok = 0;
     {
@@ -1422,7 +1422,7 @@ check_status:
                 pc = opusJumpAt(pc, 2);
             } else {
                 OpCharacterStatus *status = &owu_chr_status[a1];
-                a1 = D_00704010;
+                a1 = g_OpEtBindDefaultFlags;
                 mask |= 0x4020;
                 if ((mask & (status->flags | (u16)a1)) != 0) {
                     pc = opusJumpAt(pc, 2);
@@ -1433,14 +1433,14 @@ check_status:
         }
         break;
     case 18:
-        if (D_00703FFE & 1) {
+        if (g_OpuEtCondFlags & 1) {
             pc = opusJumpAt(pc, 2);
         } else {
             pc += 3;
         }
         break;
     case 19:
-        if (D_00703FFE & 2) {
+        if (g_OpuEtCondFlags & 2) {
             pc = opusJumpAt(pc, 2);
         } else {
             pc += 3;
@@ -1459,7 +1459,7 @@ u16 *opu_bind2(ScriptThread *th, u16 *pc)
     if (((s16)th->flags & 0xF000) == 0) {
         n = Ch_IdGetEffectTable(c);
         if (n >= 10) {
-            DebugPrintf(D_005757F0, n);
+            DebugPrintf(g_OpuBind2NoGroundIdFmt, n);
             func_002EA328(1);
         }
         t = opusJumpAt(pc, 1) + n;
@@ -3123,15 +3123,15 @@ u16 *opu_dvd(ScriptThread *th, u16 *pc)
     return pc;
 }
 
-extern char D_00575878[];
-extern char D_005758B8[];
-extern char D_005758E0[];
-extern char D_00575900[];
-extern char D_00575930[];
-extern char D_00575960[];
-extern char D_00575988[];
-extern char D_005759A0[];
-extern char D_005759C8[];
+extern char g_OpuFileTcWriteFmt[];
+extern char g_OpuFileTexCountChangeFmt[];
+extern char g_OpuFileTexCountFmt[];
+extern char g_OpuFileTexWriteFmt[];
+extern char g_OpuFileTexPathFmt[];
+extern char g_OpuFileClutCountChangeFmt[];
+extern char g_OpuFileClutCountFmt[];
+extern char g_OpuFileClutWriteFmt[];
+extern char g_OpuFileClutPathFmt[];
 
 typedef struct {
     u16 opcode;
@@ -3166,17 +3166,17 @@ u16 *opu_file(ScriptThread *th, u16 *p)
             if (chr != 0) {
                 n_img = cmd->imageCount;
                 n_clut = cmd->clutCount;
-                DebugPrintf(D_00575878, chrno);
+                DebugPrintf(g_OpuFileTcWriteFmt, chrno);
                 cnt = Ch_TextureGetNbImage(chr);
                 if (cnt != n_img) {
-                    DebugPrintf(D_005758B8, cnt);
+                    DebugPrintf(g_OpuFileTexCountChangeFmt, cnt);
                 } else {
-                    DebugPrintf(D_005758E0, cnt);
+                    DebugPrintf(g_OpuFileTexCountFmt, cnt);
                 }
                 for (i = 0; i < cnt; i++) {
                     ptr = Ch_TextureGetImagePtr(chr, i, &w, &h);
-                    DebugPrintf(D_00575900, i, w * h);
-                    func_002F0008(path, D_00575930, chrno, i);
+                    DebugPrintf(g_OpuFileTexWriteFmt, i, w * h);
+                    func_002F0008(path, g_OpuFileTexPathFmt, chrno, i);
                     fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
                         sceWrite(fd, ptr, w * h);
@@ -3185,14 +3185,14 @@ u16 *opu_file(ScriptThread *th, u16 *p)
                 }
                 cnt = Ch_TextureGetNbClut(chr);
                 if (cnt != n_clut) {
-                    DebugPrintf(D_00575960, cnt);
+                    DebugPrintf(g_OpuFileClutCountChangeFmt, cnt);
                 } else {
-                    DebugPrintf(D_00575988, cnt);
+                    DebugPrintf(g_OpuFileClutCountFmt, cnt);
                 }
                 for (i = 0; i < cnt; i++) {
                     ptr = func_001175D8(chr, i, &nb);
-                    DebugPrintf(D_005759A0, i, nb);
-                    func_002F0008(path, D_005759C8, chrno, i);
+                    DebugPrintf(g_OpuFileClutWriteFmt, i, nb);
+                    func_002F0008(path, g_OpuFileClutPathFmt, chrno, i);
                     fd = sceOpen(path, 0x602);
                     if (fd >= 0) {
                         sceWrite(fd, ptr, nb * 4);
@@ -3230,8 +3230,8 @@ typedef struct OpuMimicWork {
 
 ScriptSub *opus_get_osu_by_draw(OpusPool *pool, ScriptSub *sub, u8 type, int any);
 
-extern char D_005759F8[];
-extern char D_00575A28[];
+extern char g_OpuMdcMakeMallocErrMsg[];
+extern char g_OpuMdcMakeMallocFallbackMsg[];
 
 u16 *opu_mimic(ScriptThread *th, u16 *instruction)
 {
@@ -3288,10 +3288,10 @@ u16 *opu_mimic(ScriptThread *th, u16 *instruction)
         buf = (void *)func_001E4F20(0);
         if (buf == 0) {
             if (g_OpDebugMode == 0) {
-                DebugPrintf(D_005759F8);
+                DebugPrintf(g_OpuMdcMakeMallocErrMsg);
                 func_002EA328(1);
             }
-            DebugPrintf(D_00575A28);
+            DebugPrintf(g_OpuMdcMakeMallocFallbackMsg);
             buf = (void *)0x01E80000;
         }
         m->mdcBuf = buf;

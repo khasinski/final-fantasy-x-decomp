@@ -47,6 +47,9 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
 
 ## Other sources
 
+- Debug and assert strings: a function that prints its own name (`TkReadMapFile: %s`, `(op)\tmd_draw_zbuf`) shows Square's name.
+  Such rows are `ps2` / `agent-review` with that reason in `notes`, and win over descriptive names.
+
 - `ico` / `ico-mainmap-sizeseq`: Sony library names from ICO's retail MAIN.MAP, aligned by function-size
   sequence. Only the high rows are usable: the medium ones were often one entry off.
 - `scedb`: Sony SDK, newlib and libgcc names from the symbol database of `LostTemplarRH/sce-symbol-scanner`
@@ -66,7 +69,8 @@ python3 -P tools/apply_names.py --check     # verify consistency of applied name
   a description, not a name recovered from Square. Functions whose purpose is unclear keep `func_XXXXXXXX`.
 
 Global variables (`config/names_data.tsv`): rows marked `ps2` or `ffxsym` were compared with every kind of use in the C
-code and with the ROM contents. 2375 of the 5534 data labels are named. Frequent mistakes to look for in new proposals:
+code and with the ROM contents. 4276 of the 5534 data labels are named; most of the rest are not
+used by C code, are compiler literals, or are written and never read. Frequent mistakes to look for in new proposals:
 - the address is a field of a larger struct (`GameState`, `GsEnvPacket`), so its direct uses show only part of its role;
 - a count or an index named like the array it belongs to;
 - swapped pairs (sine/cosine, position/target) and colour words read in the wrong byte order;

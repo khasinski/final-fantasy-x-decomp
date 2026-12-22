@@ -8,7 +8,7 @@
 
 void *op_shape_entry_link(u8 *resource, int index);
 
-extern char D_00575C50[];
+extern char g_OpOef2SetAlignErrMsg[];
 void DebugPrintf(char *fmt, ...);
 void func_002EA328(s32 status) __attribute__((noreturn));
 
@@ -23,7 +23,7 @@ void op_oef2_set(void *a, void *b)
     Oef2Clut *e3;
 
     if (((u32)src & 0xF) != 0) {
-        DebugPrintf(D_00575C50);
+        DebugPrintf(g_OpOef2SetAlignErrMsg);
         func_002EA328(1);
     }
     if (src->cnt[0] != 0) {

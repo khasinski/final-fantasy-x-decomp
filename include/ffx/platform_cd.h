@@ -12,14 +12,14 @@
 void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3);
 void func_00253628(int a, int b);
 void SqsShoutStreamingDataSend(int a, int b);
-extern s32 D_00791600;
+extern s32 g_GccMainInitialized;
 void func_002E9B68(void);
 
-extern char D_00578D68[];
-extern W11Ring D_00791E80;
+extern char g_SifLoadElfAllSectionName[];
+extern W11Ring g_TtyQueue;
 typedef struct R7Pair { int w0; int w4; } R7Pair;
-extern SifCmdSlot *D_007923A4;
-extern SifCmdSlot *D_007923AC;
+extern SifCmdSlot *g_SifCmdStateSysTable;
+extern SifCmdSlot *g_SifCmdStateUserTable;
 
 int _puts_r(W11Reent *r, const char *s);
 char *strtok_r(char *s, const char *delim, char **lasts); /* strtok_r */
@@ -33,7 +33,7 @@ W11File *_fopen_r(W11Reent *r, const char *file, const char *mode); /* _fopen_r 
 void func_002E9B10(void);
 void func_001000B8(int a);
 
-extern u8 D_005780C9[]; /* ctype table (bit0 upper, bit1 lower) */
+extern u8 g_LibcCtypeByChar[]; /* ctype table (bit0 upper, bit1 lower) */
 void op_oef2_tex_clut_cue_trans(int a);
 
 double _strtod_r(W11Reent *r, const char *s, char **end);
@@ -46,7 +46,7 @@ unsigned long _strtoul_r(W11Reent *rptr, const char *nptr, char **endptr, int ba
 #define R7_VA_START(ap, last, nreg) ((ap) = (void *)((char *)__builtin_next_arg(last) - (nreg) * 8))
 
 typedef struct R7Blk20 { int w[5]; } R7Blk20;
-extern R7Blk20 D_005662E8;
+extern R7Blk20 g_SceDmaEnv;
 
 
 /* DMAC registers: global enable (read) / write ports and SPR channels */
@@ -66,10 +66,10 @@ extern int g_SceCdSCmdRecvBuf[];
 extern SifClientData g_SceCdSCmdClient;
 extern int g_SceCdMmodeSendBuf;
 extern int g_SceCdSCmdSema;
-extern int D_005663D0;
-extern char D_00576DA0[];
-extern char D_00576DB0[];
-extern char D_00576DD0[];
+extern int g_SceCdDebugLevel;
+extern char g_SceCdStatusCalledMsg[];
+extern char g_SceCdReadClockCall1Msg[];
+extern char g_SceCdReadClockCall2Msg[];
 
 int scePrintf(const char *fmt, ...);
 
@@ -92,15 +92,15 @@ typedef struct R7CdRead {
 } R7CdRead;
 
 extern R7CdRead g_SceCdReadRequest;
-extern int D_005663F4;
-extern volatile int D_00566414; /* volatile: set by the cdvd RPC end callback _sceCd_cd_callback (SIF interrupt context) */
+extern int g_SceCdReadModeFlags;
+extern volatile int g_SceCdFuncCode; /* volatile: set by the cdvd RPC end callback _sceCd_cd_callback (SIF interrupt context) */
 extern int g_SceCdBusyFlag;
 extern int g_SceCdNCmdSema;
-extern int D_00567580;
-extern int D_005674C0[];
+extern int g_SceCdCurReadPos;
+extern int g_SceCdReadCompletion[];
 extern SifClientData g_SceCdNCmdClient;
-extern char D_00576D78[];
-extern char D_00576D90[];
+extern char g_SceCdReadCallMsg[];
+extern char g_SceCdReadEndMsg[];
 int sceCdNcmdDiskReady(void);
 int _sceCd_ncmd_prechk(int a);
 void _sceCd_cd_read_intr(volatile void *data); /* volatile: SIF RPC end-callback argument */
@@ -133,26 +133,26 @@ float func_002E7330(float x, float y, int iy); /* fdlibm __kernel_sinf (kf_sin.c
 int func_002E53E0(float x, float *y); /* fdlibm __ieee754_rem_pio2f (ef_rem_pio2.c) */
 
 int func_002E69E0(float *x, float *y, int e0, int nx, int prec, const int *ipio2); /* fdlibm __kernel_rem_pio2f (kf_rem_pio2.c) */
-extern int D_005777F8[]; /* npio2_hw */
-extern int D_005774E0[]; /* two_over_pi */
+extern int g_LibmNpio2Hwf[]; /* npio2_hw */
+extern int g_LibmTwoOverPiF[]; /* two_over_pi */
 
-extern double D_005778E0; /* __kernel_cos C6 */
-extern double D_005778E8; /* C5 */
-extern double D_005778F0; /* C4 */
-extern double D_005778F8; /* C3 */
-extern double D_00577900; /* C2 */
-extern double D_00577908; /* C1 */
+extern double g_LibmKernelCosC6; /* __kernel_cos C6 */
+extern double g_LibmKernelCosC5; /* C5 */
+extern double g_LibmKernelCosC4; /* C4 */
+extern double g_LibmKernelCosC3; /* C3 */
+extern double g_LibmKernelCosC2; /* C2 */
+extern double g_LibmKernelCosC1; /* C1 */
 
 float floorf(float x); /* newlib libm floorf (sf_floor.c) */
 float scalbnf(float x, int n); /* newlib libm scalbnf (sf_scalbn.c) */
-extern int D_00577A10[]; /* init_jk */
-extern float D_00577A20[]; /* PIo2 */
+extern int g_LibmRemPio2fInitJk[]; /* init_jk */
+extern float g_LibmRemPio2fPIo2[]; /* PIo2 */
 
-extern float D_00577A88[]; /* __kernel_tanf T[13] */
+extern float g_LibmKernelTanfT[]; /* __kernel_tanf T[13] */
 
-extern float D_00577BD0[]; /* atanf: atanhi[4] */
-extern float D_00577BE0[]; /* atanlo[4] */
-extern float D_00577BF0[]; /* aT[11] */
+extern float g_LibmAtanfHi[]; /* atanf: atanhi[4] */
+extern float g_LibmAtanfLo[]; /* atanlo[4] */
+extern float g_LibmAtanfCoef[]; /* aT[11] */
 
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
 #define CALL_EIntr_INT ((int (*)(void))EIntr)

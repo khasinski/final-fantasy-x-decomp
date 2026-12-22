@@ -131,7 +131,7 @@ s32 Native_0110_MsgGetInputValue(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 
 s32 sg_getdbtype(int kind);
 
-extern char D_00569698[], D_005696B0[]; /* message strings of Cache_Exist2 */
+extern char g_CacheExist2AssertName[], g_CacheFileMissingFmt[]; /* message strings of Cache_Exist2 */
 
 void Atel_SetLevelVectors(Actor *a, float x, float y, float z); /* same as q1.h */
 

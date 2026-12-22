@@ -114,60 +114,60 @@ void SndClearFootSepWork(s32 unused)
 
 void SndRemoveFootSepWork(void) {
     SndClearFootSepWork(1);
-    D_0078BA28.cur = 0;
-    D_0078BA30.cur = 0xFFFFFFFF;
-    D_0078BA38.cur = 0xFFFFFFFF;
-    D_0078BA40.cur = 0xFFFFFFFF;
+    g_SndFoot3dMask.cur = 0;
+    g_SndFootMask.cur = 0xFFFFFFFF;
+    g_SndKinuMask.cur = 0xFFFFFFFF;
+    g_SndEventMask.cur = 0xFFFFFFFF;
 
     g_SndFoot3dCtrl = 0;
-    D_0078BA50 = 0;
+    g_SndEventSoundTable = 0;
 }
 
 void SndInitFootSepWork(void) {
     SndClearFootSepWork(0);
-    D_0078BA28.cur = 0;
-    D_0078BA30.cur = 0xFFFFFFFF;
-    D_0078BA38.cur = 0xFFFFFFFF;
-    D_0078BA40.cur = 0xFFFFFFFF;
+    g_SndFoot3dMask.cur = 0;
+    g_SndFootMask.cur = 0xFFFFFFFF;
+    g_SndKinuMask.cur = 0xFFFFFFFF;
+    g_SndEventMask.cur = 0xFFFFFFFF;
     g_SndFoot3dCtrl = 0;
-    D_0078BA50 = 0;
+    g_SndEventSoundTable = 0;
 }
 
 void SndClearFootStatus(void) {
-    D_0078BA28.cur = 0;
-    D_0078BA30.cur = 0;
-    D_0078BA38.cur = 0;
-    D_0078BA40.cur = 0;
+    g_SndFoot3dMask.cur = 0;
+    g_SndFootMask.cur = 0;
+    g_SndKinuMask.cur = 0;
+    g_SndEventMask.cur = 0;
 }
 
 void func_002D6C08(void) {
-    D_0078BA28.cur = 0;
-    D_0078BA30.cur = 0xFFFFFFFF;
-    D_0078BA38.cur = 0xFFFFFFFF;
-    D_0078BA40.cur = 0xFFFFFFFF;
+    g_SndFoot3dMask.cur = 0;
+    g_SndFootMask.cur = 0xFFFFFFFF;
+    g_SndKinuMask.cur = 0xFFFFFFFF;
+    g_SndEventMask.cur = 0xFFFFFFFF;
 }
 
 void SndPushFootStatus(void) {
-    D_0078BA28.pend = D_0078BA28.cur;
-    D_0078BA30.pend = D_0078BA30.cur;
-    D_0078BA38.pend = D_0078BA38.cur;
-    D_0078BA40.pend = D_0078BA40.cur;
+    g_SndFoot3dMask.pend = g_SndFoot3dMask.cur;
+    g_SndFootMask.pend = g_SndFootMask.cur;
+    g_SndKinuMask.pend = g_SndKinuMask.cur;
+    g_SndEventMask.pend = g_SndEventMask.cur;
 }
 
 void SndPopFootStatus(void) {
-    D_0078BA28.cur = D_0078BA28.pend;
-    D_0078BA30.cur = D_0078BA30.pend;
-    D_0078BA38.cur = D_0078BA38.pend;
-    D_0078BA40.cur = D_0078BA40.pend;
+    g_SndFoot3dMask.cur = g_SndFoot3dMask.pend;
+    g_SndFootMask.cur = g_SndFootMask.pend;
+    g_SndKinuMask.cur = g_SndKinuMask.pend;
+    g_SndEventMask.cur = g_SndEventMask.pend;
 }
 
 void SndSetFoot3dStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
-        D_0078BA28.cur |= mask;
+        g_SndFoot3dMask.cur |= mask;
     } else {
-        D_0078BA28.cur &= ~mask;
+        g_SndFoot3dMask.cur &= ~mask;
     }
 }
 
@@ -175,35 +175,35 @@ void SndSetFootStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
-        D_0078BA30.cur |= mask;
+        g_SndFootMask.cur |= mask;
     } else {
-        D_0078BA30.cur &= ~mask;
+        g_SndFootMask.cur &= ~mask;
     }
 }
 
 s32 SndGetFootMask(void) {
-    return D_0078BA30.cur;
+    return g_SndFootMask.cur;
 }
 
 s32 SndGetFoot3dMask(void) {
-    return D_0078BA28.cur;
+    return g_SndFoot3dMask.cur;
 }
 
 s32 SndGetKinuMask(void) {
-    return D_0078BA38.cur;
+    return g_SndKinuMask.cur;
 }
 
 s32 SndGetEventMask(void) {
-    return D_0078BA40.cur;
+    return g_SndEventMask.cur;
 }
 
 void SndSetKinuStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
-        D_0078BA38.cur |= mask;
+        g_SndKinuMask.cur |= mask;
     } else {
-        D_0078BA38.cur &= ~mask;
+        g_SndKinuMask.cur &= ~mask;
     }
 }
 
@@ -211,9 +211,9 @@ void SndSetEventStatus(s32 bit, s32 on) {
     u32 mask = 1 << bit;
 
     if (on) {
-        D_0078BA40.cur |= mask;
+        g_SndEventMask.cur |= mask;
     } else {
-        D_0078BA40.cur &= ~mask;
+        g_SndEventMask.cur &= ~mask;
     }
 }
 
@@ -222,7 +222,7 @@ void SndSetFootSep(s32 a, s32 b, s32 c, s32 d) {
 }
 
 s32 SndKickFootEvent(u32 idx) {
-    u32 *tbl = D_0078BA50;
+    u32 *tbl = g_SndEventSoundTable;
 
     if (tbl == 0) {
         return 0;
@@ -246,7 +246,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
 
     if (kind == 0xFF) {
         AtelClearCameraMatrixFlag();
-        mask = D_0078BA40.cur;
+        mask = g_SndEventMask.cur;
         sep = SndKickFootEvent(var);
     } else {
         if (ch >= 16) {
@@ -258,7 +258,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         AtelClearCameraMatrixFlag();
         switch (kind) {
         case 4:
-            mask = D_0078BA38.cur;
+            mask = g_SndKinuMask.cur;
             break;
         case 0:
         case 1:
@@ -268,7 +268,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         case 6:
         case 7:
         default:
-            mask = D_0078BA30.cur;
+            mask = g_SndFootMask.cur;
             break;
         }
         if (var >= 0) {
@@ -324,8 +324,8 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
     if (!((mask >> ch) & 1)) {
         return;
     }
-    if (!(((s32)D_0078BA28.cur >> ch) & 1) || (wk = g_SndFoot3dCtrl) == 0 || slot < 0) {
-        D_0078BBA0 = 1;
+    if (!(((s32)g_SndFoot3dMask.cur >> ch) & 1) || (wk = g_SndFoot3dCtrl) == 0 || slot < 0) {
+        g_TkSndKickFlag = 1;
         g_TkSndLastKickId = pan;
         SndSepPlaySimple(sep);
     } else {
@@ -333,7 +333,7 @@ void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
         wk->work.source.actorId = slot;
         wk->work.param = &wk->params;
         wk->params.flags = (wk->params.flags | 2) & ~1;
-        D_0078BBA0 = 1;
+        g_TkSndKickFlag = 1;
         g_TkSndLastKickId = pan;
         Snd3dFootRequest(&wk->work, 1, 0x100);
     }

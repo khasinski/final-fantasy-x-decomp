@@ -48,7 +48,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     if (w->src == 0) {
         pppDrawMdlLoopInit(k, w);
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         ADVANCE_PARTICLE_UV(w, &k->motion, base);
     }
     MMI_MUL_COLOR(draw.color.channel, SLOT_WORK(ParticleColor16, base, ctx, 0), ppvMng->scale);
@@ -76,7 +76,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     if (k->useMatrix != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat;
-        sceVu0MulMatrix(mat, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat, g_pppWorldViewMatrix, base->m10);
     } else {
         draw.viewMatrix = 0;
     }
@@ -92,7 +92,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
     draw.localMatrix = base->m10;
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
     draw.x0A = 0;
@@ -100,7 +100,7 @@ void pppDrawMdlLoopDraw(ScriptWork *base, const ParticleScrollKey *k, T6_PrEnt *
     draw.specular = 0;
     draw.secondMatrix = 0;
     draw.x40 = 0;
-    D_006A3BCC = op1_md_draw(mdl, &draw);
+    g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
 void pppPointLoopRestart(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v) {
@@ -126,7 +126,7 @@ void pppPointLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 {
     ParticleFloatVectorWork *v = SLOT_WORK(ParticleFloatVectorWork, base, ctx, 0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (v->key == 0) {
             pppPointLoopRestart(k, v);
         }
@@ -163,7 +163,7 @@ void pppAngleLoop(ScriptWork *base, ParticleIntVectorKey *k, T6_PrEnt *ctx)
 {
     ParticleIntVectorWork *v = SLOT_WORK(ParticleIntVectorWork, base, ctx, 0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (v->key == 0) {
             pppAngleLoopRestart(k, v);
         }
@@ -198,7 +198,7 @@ void pppScaleLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 {
     ParticleFloatVectorWork *v = SLOT_WORK(ParticleFloatVectorWork, base, ctx, 0);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (v->key == 0) {
             pppScaleLoopRestart(k, v);
         }
@@ -211,7 +211,7 @@ void pppScaleLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
 }
 
 void func_00279368(ScriptWork *p) {
-    sceVu0MulMatrix(p->m50, &D_006A3AB0, p->m10);
+    sceVu0MulMatrix(p->m50, &g_pppWorldScreenMatrix, p->m10);
 }
 
 void pppMoveLoopCon(ScriptWork *base, T6_PrEnt *ctx) {
@@ -229,7 +229,7 @@ void pppMoveLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
     float *v = SLOT_WORK(float, base, ctx, 0);
     float *d = SLOT_WORK(float, base, ctx, 1);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             d[0] += k->delta[0];
             d[1] += k->delta[1];
@@ -258,7 +258,7 @@ void pppAngMoveLoop(ScriptWork *base, ParticleIntVectorKey *k, T6_PrEnt *ctx)
     int *v = SLOT_WORK(int, base, ctx, 0);
     int *d = SLOT_WORK(int, base, ctx, 1);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             d[0] += k->delta[0];
             d[1] += k->delta[1];
@@ -285,7 +285,7 @@ void pppSclMoveLoop(ScriptWork *base, ParticleFloatVectorKey *k, T6_PrEnt *ctx)
     float *v = SLOT_WORK(float, base, ctx, 0);
     float *d = SLOT_WORK(float, base, ctx, 1);
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (k->frameTime == base->frameTime) {
             d[0] += k->delta[0];
             d[1] += k->delta[1];
@@ -375,7 +375,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     if (w->src == 0) {
         pppDrawMdlCameraLoopInit(k, w);
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (w->scrolling != 0) {
             ADVANCE_PARTICLE_UV(w, &k->motion, base);
         }
@@ -395,12 +395,12 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
         return;
     }
     if (k->billboard != 0) {
-        sceVu0InversMatrix(mat0, D_006A3970);
-        sceVu0CopyMatrix(mat1, D_006A3930);
+        sceVu0InversMatrix(mat0, g_pppCameraMatrix);
+        sceVu0CopyMatrix(mat1, g_pppWorldMatrix);
         sceVu0CopyVectorXYZ(&mat1[12], &mat0[12]);
         sceVu0MulMatrix(mat3, mat1, base->m10);
-        sceVu0MulMatrix(mat2, D_006A3970, mat3);
-        sceVu0MulMatrix(mat2, D_006A3A70, mat2);
+        sceVu0MulMatrix(mat2, g_pppCameraMatrix, mat3);
+        sceVu0MulMatrix(mat2, g_pppScreenMatrix, mat2);
     } else {
         sceVu0CopyMatrix(mat2, base->m50);
         sceVu0CopyMatrix(mat3, base->m10);
@@ -426,7 +426,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     if (k->flag2000 != 0) {
         draw.flags = (draw.flags & ~0x10) | 0x2000;
         draw.viewMatrix = mat4;
-        sceVu0MulMatrix(mat4, D_006A39B0, base->m10);
+        sceVu0MulMatrix(mat4, g_pppWorldViewMatrix, base->m10);
     } else {
         draw.viewMatrix = 0;
     }
@@ -441,7 +441,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = mat3;
     draw.uv.offset.u = (s32)(w->uv.u * 65536.0f);
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.uv.offset.v = (s32)(w->uv.v * 65536.0f);
     draw.geometry.tables.points = base->pts;
     draw.geometry.tables.normals = base->normals;
@@ -450,7 +450,7 @@ void pppDrawMdlCameraLoopDraw(ScriptWork *base, const TextureMotionKey *k, T6_Pr
     draw.specular = 0;
     draw.secondMatrix = 0;
     draw.x40 = 0;
-    D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
+    g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }
 
 void pppVertexApDisPosCon(ScriptWork *base, T6_PrEnt *ctx) {
@@ -484,9 +484,9 @@ void pppBornVertexRel(ScriptWork *base, EvPointSpawn *ev, T6_LtPt *pt)
         v.w = 1.0f;
         sceVu0ApplyMatrix(&v, base->m10, &v);
         dst = SCRIPT_WORK_FIELD(m, &ev->destination);
-        dst->x = v.x - D_006A3930->x;
-        dst->y = v.y - D_006A3930->y;
-        dst->z = v.z - D_006A3930->z;
+        dst->x = v.x - g_pppWorldMatrix->x;
+        dst->y = v.y - g_pppWorldMatrix->y;
+        dst->z = v.z - g_pppWorldMatrix->z;
     }
 }
 
@@ -498,7 +498,7 @@ void pppVertexApDisPos(ScriptWork *base, EvPointSpawn *ev, T6_PrEnt *ctx)
     T6_LtPt pt;
     int i;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (ev->groupIndex < 0) {

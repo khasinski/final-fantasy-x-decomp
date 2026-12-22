@@ -159,7 +159,7 @@ void Sg_MFIFOSpadSync(void)
     do { } while (DMA_FROM_SPR_CHCR & 0x100);
 }
 
-extern char D_00569628[];
+extern char g_SgVifResetFmt[];
 void DebugPrintf(char *fmt, ...);
 extern u16 g_ChrStripIndex;
 extern EffectVtx *g_ChrStripCurVtx;
@@ -180,7 +180,7 @@ void Sg_MFIFOSync(void)
     if (cnt == 0) {
         *(volatile s32 *)0x10003C10 = 9; /* volatile: VIF1_FBRST (HW MMIO) */
         ((struct { s32 x; } *)0x10009000)->x &= ~0x100;
-        DebugPrintf(D_00569628, D_00307F2C);
+        DebugPrintf(g_SgVifResetFmt, D_00307F2C);
     }
     *(volatile s32 *)0x1000E000 &= ~0xC; /* volatile: DMA D_CTRL (HW MMIO) */
 }

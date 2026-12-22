@@ -6,9 +6,9 @@
 #undef sceMcInit
 #include "ffx/sif_rpc.h"
 
-extern char D_00576B60[];
-extern char D_00576B78[];
-extern char D_00576BA0[];
+extern char g_SceMcBindErrMsg[];
+extern char g_SceMcOldMcservMsg[];
+extern char g_SceMcOldMcmanMsg[];
 int WaitSema(int);
 void sceSifInitRpc(int);
 
@@ -29,7 +29,7 @@ int sceMcInit(void)
     sceSifInitRpc(0);
     while (1) {
         if (sceSifBindRpc(&g_McRpcClient, 0x80000400, 0) < 0) {
-            func_002EF240(D_00576B60);
+            func_002EF240(g_SceMcBindErrMsg);
             while (1) {
                 __asm__ volatile("nop");
                 __asm__ volatile("nop");
@@ -57,12 +57,12 @@ int sceMcInit(void)
         return ret - 100;
     }
     if (g_McRpcResult[1] < 0x20A) {
-        func_002EF240(D_00576B78);
+        func_002EF240(g_SceMcOldMcservMsg);
         g_McRpcClient.serve = 0;
         return -120;
     }
     if (g_McRpcResult[2] < 0x20E) {
-        func_002EF240(D_00576BA0);
+        func_002EF240(g_SceMcOldMcmanMsg);
         g_McRpcClient.serve = 0;
         return -121;
     }

@@ -9,7 +9,7 @@ void *Kernel_GetItemName(int text_id)
 {
     u8 *base;
     BattleItemData *table;
-    if (text_id == 0) return D_00597A08;
+    if (text_id == 0) return g_KernelEmptyText;
     table = MsGetRomItem(text_id, &base);
     base += table->action.name.parts[0].offset;
     return base;
@@ -65,7 +65,7 @@ u8 KernelGetSlotByte169(int i) {
 
 char *Kernel_GetAbilityName(int id) {
     if (id == 0) {
-        return D_00597A08;
+        return g_KernelEmptyText;
     }
     return (char *)TkMn2GetAbilityMes(id);
 }

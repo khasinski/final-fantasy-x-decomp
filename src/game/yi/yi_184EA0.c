@@ -509,21 +509,21 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     return 0;
 }
 
-extern u8 D_00597F00[];
-extern char D_0056CF70[];
-extern char D_0056CF80[];
-extern char D_0056CF88[];
-extern char D_0056CF90[];
-extern char D_0056CF98[];
-extern char D_0056CFA0[];
-extern char D_0056CFA8[];
-extern char D_0056CFB0[];
-extern char D_0056CFB8[];
-extern char D_0056CFC0[];
-extern char D_0056CFC8[];
-extern char D_0056CFD0[];
-extern char D_0056CFD8[];
-extern char D_0056CFE0[];
+extern u8 g_YiRenderWork[];
+extern char g_YiGuiFogTitleStr[];
+extern char g_YiGuiFogRedLabel[];
+extern char g_YiGuiFogDecButtonLabel[];
+extern char g_YiGuiFogIncButtonLabel[];
+extern char g_YiGuiFogGreenLabel[];
+extern char g_YiGuiFogBlueLabel[];
+extern char g_YiGuiFogLimitStr[];
+extern char g_YiGuiFogNearStr[];
+extern char g_YiGuiFogFarStr[];
+extern char g_YiGuiFogToggleEmptyLabel[];
+extern char g_YiGuiFogDisableStr[];
+extern char g_YiGuiFogEnableStr[];
+extern char g_YiGuiFogColorFmt[];
+extern char g_YiGuiFogRangeValueFmt[];
 
 extern void *func_0011D678(int size);
 extern void *func_002EF0D0(void *dst, int value, int count);
@@ -564,250 +564,250 @@ int yiGui_setfogparam_proc(void *win, int msg, int param)
         void *p = func_0011D678(0x54);
         func_002EF0D0(p, 0, 0x54);
         func_202F3A8(win, p);
-        func_202F3F0(win, D_0056CF70);
-        func_202F768(win, 1, D_0056CF80, 0, 0, 0x30, 0xA);
-        func_202F740(win, 2, D_0056CF88, 0x40, 0, 0x10, 0xA);
-        func_202F740(win, 3, D_0056CF90, 0x80, 0, 0x10, 0xA);
-        func_202F768(win, 5, D_0056CF98, 0, 0xB, 0x30, 0xA);
-        func_202F740(win, 6, D_0056CF88, 0x40, 0xB, 0x10, 0xA);
-        func_202F740(win, 7, D_0056CF90, 0x80, 0xB, 0x10, 0xA);
-        func_202F768(win, 9, D_0056CFA0, 0, 0x16, 0x30, 0xA);
-        func_202F740(win, 0xA, D_0056CF88, 0x40, 0x16, 0x10, 0xA);
-        func_202F740(win, 0xB, D_0056CF90, 0x80, 0x16, 0x10, 0xA);
-        func_202F768(win, 0xD, D_0056CFA8, 0, 0x21, 0x30, 0xA);
-        func_202F740(win, 0xE, D_0056CF88, 0x40, 0x21, 0x10, 0xA);
-        func_202F740(win, 0xF, D_0056CF90, 0x80, 0x21, 0x10, 0xA);
-        func_202F768(win, 0x11, D_0056CFB0, 0, 0x2C, 0x30, 0xA);
-        func_202F740(win, 0x12, D_0056CF88, 0x40, 0x2C, 0x10, 0xA);
-        func_202F740(win, 0x13, D_0056CF90, 0x80, 0x2C, 0x10, 0xA);
-        func_202F768(win, 0x15, D_0056CFB8, 0, 0x37, 0x30, 0xA);
-        func_202F740(win, 0x16, D_0056CF88, 0x40, 0x37, 0x10, 0xA);
-        func_202F740(win, 0x17, D_0056CF90, 0x80, 0x37, 0x10, 0xA);
-        func_202F740(win, 0x19, D_0056CFC0, 0, 0x42, 0x80, 0xA);
-        if (((YiFogCtx *)D_00597F00)->flags & 8) {
-            func_202EEE0(win, 0x19, D_0056CFC8);
+        func_202F3F0(win, g_YiGuiFogTitleStr);
+        func_202F768(win, 1, g_YiGuiFogRedLabel, 0, 0, 0x30, 0xA);
+        func_202F740(win, 2, g_YiGuiFogDecButtonLabel, 0x40, 0, 0x10, 0xA);
+        func_202F740(win, 3, g_YiGuiFogIncButtonLabel, 0x80, 0, 0x10, 0xA);
+        func_202F768(win, 5, g_YiGuiFogGreenLabel, 0, 0xB, 0x30, 0xA);
+        func_202F740(win, 6, g_YiGuiFogDecButtonLabel, 0x40, 0xB, 0x10, 0xA);
+        func_202F740(win, 7, g_YiGuiFogIncButtonLabel, 0x80, 0xB, 0x10, 0xA);
+        func_202F768(win, 9, g_YiGuiFogBlueLabel, 0, 0x16, 0x30, 0xA);
+        func_202F740(win, 0xA, g_YiGuiFogDecButtonLabel, 0x40, 0x16, 0x10, 0xA);
+        func_202F740(win, 0xB, g_YiGuiFogIncButtonLabel, 0x80, 0x16, 0x10, 0xA);
+        func_202F768(win, 0xD, g_YiGuiFogLimitStr, 0, 0x21, 0x30, 0xA);
+        func_202F740(win, 0xE, g_YiGuiFogDecButtonLabel, 0x40, 0x21, 0x10, 0xA);
+        func_202F740(win, 0xF, g_YiGuiFogIncButtonLabel, 0x80, 0x21, 0x10, 0xA);
+        func_202F768(win, 0x11, g_YiGuiFogNearStr, 0, 0x2C, 0x30, 0xA);
+        func_202F740(win, 0x12, g_YiGuiFogDecButtonLabel, 0x40, 0x2C, 0x10, 0xA);
+        func_202F740(win, 0x13, g_YiGuiFogIncButtonLabel, 0x80, 0x2C, 0x10, 0xA);
+        func_202F768(win, 0x15, g_YiGuiFogFarStr, 0, 0x37, 0x30, 0xA);
+        func_202F740(win, 0x16, g_YiGuiFogDecButtonLabel, 0x40, 0x37, 0x10, 0xA);
+        func_202F740(win, 0x17, g_YiGuiFogIncButtonLabel, 0x80, 0x37, 0x10, 0xA);
+        func_202F740(win, 0x19, g_YiGuiFogToggleEmptyLabel, 0, 0x42, 0x80, 0xA);
+        if (((YiFogCtx *)g_YiRenderWork)->flags & 8) {
+            func_202EEE0(win, 0x19, g_YiGuiFogDisableStr);
         } else {
-            func_202EEE0(win, 0x19, D_0056CFD0);
+            func_202EEE0(win, 0x19, g_YiGuiFogEnableStr);
         }
         break;
     }
     case 0x8006:
         if (param == 0x19) {
-            if (((YiFogCtx *)D_00597F00)->flags & 8) {
-                ((YiFogCtx *)D_00597F00)->flags ^= 8;
+            if (((YiFogCtx *)g_YiRenderWork)->flags & 8) {
+                ((YiFogCtx *)g_YiRenderWork)->flags ^= 8;
             } else {
-                ((YiFogCtx *)D_00597F00)->flags |= 8;
+                ((YiFogCtx *)g_YiRenderWork)->flags |= 8;
             }
         }
-        if (((YiFogCtx *)D_00597F00)->flags & 8) {
-            func_202EEE0(win, 0x19, D_0056CFC8);
+        if (((YiFogCtx *)g_YiRenderWork)->flags & 8) {
+            func_202EEE0(win, 0x19, g_YiGuiFogDisableStr);
         } else {
-            func_202EEE0(win, 0x19, D_0056CFD0);
+            func_202EEE0(win, 0x19, g_YiGuiFogEnableStr);
         }
         break;
     case 0x8005:
         switch (param) {
         case 2:
-            if (((YiFogCtx *)D_00597F00)->r != 0) {
-                ((YiFogCtx *)D_00597F00)->r--;
+            if (((YiFogCtx *)g_YiRenderWork)->r != 0) {
+                ((YiFogCtx *)g_YiRenderWork)->r--;
             }
             break;
         case 3:
-            if (((YiFogCtx *)D_00597F00)->r < 0xFF) {
-                ((YiFogCtx *)D_00597F00)->r++;
+            if (((YiFogCtx *)g_YiRenderWork)->r < 0xFF) {
+                ((YiFogCtx *)g_YiRenderWork)->r++;
             }
             break;
         case 6:
-            if (((YiFogCtx *)D_00597F00)->g != 0) {
-                ((YiFogCtx *)D_00597F00)->g--;
+            if (((YiFogCtx *)g_YiRenderWork)->g != 0) {
+                ((YiFogCtx *)g_YiRenderWork)->g--;
             }
             break;
         case 7:
-            if (((YiFogCtx *)D_00597F00)->g < 0xFF) {
-                ((YiFogCtx *)D_00597F00)->g++;
+            if (((YiFogCtx *)g_YiRenderWork)->g < 0xFF) {
+                ((YiFogCtx *)g_YiRenderWork)->g++;
             }
             break;
         case 0xA:
-            if (((YiFogCtx *)D_00597F00)->b != 0) {
-                ((YiFogCtx *)D_00597F00)->b--;
+            if (((YiFogCtx *)g_YiRenderWork)->b != 0) {
+                ((YiFogCtx *)g_YiRenderWork)->b--;
             }
             break;
         case 0xB:
-            if (((YiFogCtx *)D_00597F00)->b < 0xFF) {
-                ((YiFogCtx *)D_00597F00)->b++;
+            if (((YiFogCtx *)g_YiRenderWork)->b < 0xFF) {
+                ((YiFogCtx *)g_YiRenderWork)->b++;
             }
             break;
         case 0xE:
-            v = (int)((YiFogCtx *)D_00597F00)->f374;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
             if (v > 0) {
                 v--;
             }
-            ((YiFogCtx *)D_00597F00)->f374 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
             break;
         case 0xF:
-            v = (int)((YiFogCtx *)D_00597F00)->f374;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
             if (v < 0xFF) {
                 v++;
             }
-            ((YiFogCtx *)D_00597F00)->f374 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
             break;
         case 0x12:
-            v = (int)((YiFogCtx *)D_00597F00)->f378;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
             if (v > 0) {
                 v--;
             }
-            ((YiFogCtx *)D_00597F00)->f378 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
             break;
         case 0x13:
-            v = (int)((YiFogCtx *)D_00597F00)->f378;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
             if (v < 9999) {
                 v++;
             }
-            ((YiFogCtx *)D_00597F00)->f378 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
             break;
         case 0x16:
-            v = (int)((YiFogCtx *)D_00597F00)->f37C;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
             if (v > 0) {
                 v--;
             }
-            ((YiFogCtx *)D_00597F00)->f37C = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
             break;
         case 0x17:
-            v = (int)((YiFogCtx *)D_00597F00)->f37C;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
             if (v < 9999) {
                 v++;
             }
-            ((YiFogCtx *)D_00597F00)->f37C = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
             break;
         }
-        yiRender_setfogparam(D_00597F00);
-        yiRender_setupparamGS(D_00597F00);
+        yiRender_setfogparam(g_YiRenderWork);
+        yiRender_setupparamGS(g_YiRenderWork);
         break;
     case 0x8009:
         switch (param) {
         case 2:
-            if (((YiFogCtx *)D_00597F00)->r > 10) {
-                ((YiFogCtx *)D_00597F00)->r -= 10;
+            if (((YiFogCtx *)g_YiRenderWork)->r > 10) {
+                ((YiFogCtx *)g_YiRenderWork)->r -= 10;
             } else {
-                ((YiFogCtx *)D_00597F00)->r = 0;
+                ((YiFogCtx *)g_YiRenderWork)->r = 0;
             }
             break;
         case 3:
-            if (((YiFogCtx *)D_00597F00)->r < 245) {
-                ((YiFogCtx *)D_00597F00)->r += 10;
+            if (((YiFogCtx *)g_YiRenderWork)->r < 245) {
+                ((YiFogCtx *)g_YiRenderWork)->r += 10;
             } else {
-                ((YiFogCtx *)D_00597F00)->r = 255;
+                ((YiFogCtx *)g_YiRenderWork)->r = 255;
             }
             break;
         case 6:
-            if (((YiFogCtx *)D_00597F00)->g > 10) {
-                ((YiFogCtx *)D_00597F00)->g -= 10;
+            if (((YiFogCtx *)g_YiRenderWork)->g > 10) {
+                ((YiFogCtx *)g_YiRenderWork)->g -= 10;
             } else {
-                ((YiFogCtx *)D_00597F00)->g = 0;
+                ((YiFogCtx *)g_YiRenderWork)->g = 0;
             }
             break;
         case 7:
-            if (((YiFogCtx *)D_00597F00)->g < 245) {
-                ((YiFogCtx *)D_00597F00)->g += 10;
+            if (((YiFogCtx *)g_YiRenderWork)->g < 245) {
+                ((YiFogCtx *)g_YiRenderWork)->g += 10;
             } else {
-                ((YiFogCtx *)D_00597F00)->g = 255;
+                ((YiFogCtx *)g_YiRenderWork)->g = 255;
             }
             break;
         case 0xA:
-            if (((YiFogCtx *)D_00597F00)->b > 10) {
-                ((YiFogCtx *)D_00597F00)->b -= 10;
+            if (((YiFogCtx *)g_YiRenderWork)->b > 10) {
+                ((YiFogCtx *)g_YiRenderWork)->b -= 10;
             } else {
-                ((YiFogCtx *)D_00597F00)->b = 0;
+                ((YiFogCtx *)g_YiRenderWork)->b = 0;
             }
             break;
         case 0xB:
-            if (((YiFogCtx *)D_00597F00)->b < 245) {
-                ((YiFogCtx *)D_00597F00)->b += 10;
+            if (((YiFogCtx *)g_YiRenderWork)->b < 245) {
+                ((YiFogCtx *)g_YiRenderWork)->b += 10;
             } else {
-                ((YiFogCtx *)D_00597F00)->b = 255;
+                ((YiFogCtx *)g_YiRenderWork)->b = 255;
             }
             break;
         case 0xE:
-            v = (int)((YiFogCtx *)D_00597F00)->f374;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
             if (v > 10) {
                 v -= 10;
             } else {
                 v = 0;
             }
-            ((YiFogCtx *)D_00597F00)->f374 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
             break;
         case 0xF:
-            v = (int)((YiFogCtx *)D_00597F00)->f374;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f374;
             if (v < 245) {
                 v += 10;
             } else {
                 v = 255;
             }
-            ((YiFogCtx *)D_00597F00)->f374 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f374 = (float)v;
             break;
         case 0x12:
-            v = (int)((YiFogCtx *)D_00597F00)->f378;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
             if (v > 10) {
                 v -= 10;
             } else {
                 v = 0;
             }
-            ((YiFogCtx *)D_00597F00)->f378 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
             break;
         case 0x13:
-            v = (int)((YiFogCtx *)D_00597F00)->f378;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f378;
             if (v < 9989) {
                 v += 10;
             } else {
                 v = 9999;
             }
-            ((YiFogCtx *)D_00597F00)->f378 = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f378 = (float)v;
             break;
         case 0x16:
-            v = (int)((YiFogCtx *)D_00597F00)->f37C;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
             if (v > 10) {
                 v -= 10;
             } else {
                 v = 0;
             }
-            ((YiFogCtx *)D_00597F00)->f37C = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
             break;
         case 0x17:
-            v = (int)((YiFogCtx *)D_00597F00)->f37C;
+            v = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
             if (v < 9989) {
                 v += 10;
             } else {
                 v = 9999;
             }
-            ((YiFogCtx *)D_00597F00)->f37C = (float)v;
+            ((YiFogCtx *)g_YiRenderWork)->f37C = (float)v;
             break;
         }
-        yiRender_setfogparam(D_00597F00);
-        yiRender_setupparamGS(D_00597F00);
+        yiRender_setfogparam(g_YiRenderWork);
+        yiRender_setupparamGS(g_YiRenderWork);
         break;
     case 0x8011: {
         int val;
         func_20324F0(2);
         func_20324B8(0x54);
-        func_2032970(D_0056CFD8, ((YiFogCtx *)D_00597F00)->r);
+        func_2032970(g_YiGuiFogColorFmt, ((YiFogCtx *)g_YiRenderWork)->r);
         func_20324F0(0xD);
         func_20324B8(0x54);
-        func_2032970(D_0056CFD8, ((YiFogCtx *)D_00597F00)->g);
+        func_2032970(g_YiGuiFogColorFmt, ((YiFogCtx *)g_YiRenderWork)->g);
         func_20324F0(0x18);
         func_20324B8(0x54);
-        func_2032970(D_0056CFD8, ((YiFogCtx *)D_00597F00)->b);
-        val = (int)((YiFogCtx *)D_00597F00)->f374;
+        func_2032970(g_YiGuiFogColorFmt, ((YiFogCtx *)g_YiRenderWork)->b);
+        val = (int)((YiFogCtx *)g_YiRenderWork)->f374;
         func_20324F0(0x23);
         func_20324B8(0x54);
-        func_2032970(D_0056CFE0, val);
-        val = (int)((YiFogCtx *)D_00597F00)->f378;
+        func_2032970(g_YiGuiFogRangeValueFmt, val);
+        val = (int)((YiFogCtx *)g_YiRenderWork)->f378;
         func_20324F0(0x2E);
         func_20324B8(0x54);
-        func_2032970(D_0056CFE0, val);
-        val = (int)((YiFogCtx *)D_00597F00)->f37C;
+        func_2032970(g_YiGuiFogRangeValueFmt, val);
+        val = (int)((YiFogCtx *)g_YiRenderWork)->f37C;
         func_20324F0(0x39);
         func_20324B8(0x54);
-        func_2032970(D_0056CFE0, val);
+        func_2032970(g_YiGuiFogRangeValueFmt, val);
         break;
     }
     }

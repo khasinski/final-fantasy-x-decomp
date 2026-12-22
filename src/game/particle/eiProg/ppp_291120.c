@@ -148,7 +148,7 @@ void pppKeOfsPt(ScriptWork *base, KeOfsPtKey *key, T6_PrEnt *ctx)
     KeOfsPtWork *w = SLOT_WORK(KeOfsPtWork, base, ctx, 0);
     OmdH *h;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (base->frameTime != key->frameTime) {
@@ -263,7 +263,7 @@ void pppNeiPointLight(ScriptWork *base, const PointLightEvent *event, T6_PrEnt *
     PointLightWork *work = SLOT_WORK(PointLightWork, base, ctx, 0);
     float velocity;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (event->frameTime == base->frameTime) {
             work->radius.acceleration += event->radius.acceleration;
             work->pos = SLOT_WORK(Vec4, base, ctx, 1);
@@ -289,7 +289,7 @@ void pppNeiLightEikyo(ScriptWork *base, const LightLevelsEvent *event, T6_PrEnt 
     float first;
     float second;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (event->frameTime == base->frameTime) {
             work->light.acceleration += event->delta.light.acceleration;
             work->light.velocity += event->delta.light.velocity;
@@ -413,12 +413,12 @@ void pppNeiDrawMdlPointLightDraw(ScriptWork *base, const ModelEvent *param, T6_P
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.uv.packed = 0;
     draw.x40 = 0;
     draw.secondMatrix = 0;
-    D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
+    g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }
 
 DEFINE_MODEL_LIGHT(pppNeiMdlSemiLightSetup)
@@ -468,8 +468,8 @@ void pppNeiDrawMdlSemiPointLightDraw(ScriptWork *base, const ModelDrawEvent *par
     draw.lightColors = g_pppLightColors.vectors;
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
-    D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
+    draw.packet = g_pppPacketPtr;
+    g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }
 
 void pppNeiDrawMdlTsPointLightCon(ScriptWork *base, T6_PrEnt *ctx)
@@ -489,7 +489,7 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     OmdH *mdl;
     u32 idx;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         PARTICLE_STEP_MODEL_UV(work, &param->motion, base);
     }
     if (param->motion.resIdx == 0xFFFF) {
@@ -533,11 +533,11 @@ void pppNeiDrawMdlTsPointLightDraw(ScriptWork *base, const ModelScrollEvent *par
     draw.lightPositions = g_pppLightPositions.vectors;
     draw.uv.offset.v = (s32)(work->v * 65536.0f);
     draw.localMatrix = base->m10;
-    draw.packet = D_006A3BCC;
+    draw.packet = g_pppPacketPtr;
     draw.textureOffsets.packed = 0;
     draw.x40 = 0;
     draw.secondMatrix = 0;
-    D_006A3BCC = op1_md_draw((OmdH *)mdl, &draw);
+    g_pppPacketPtr = op1_md_draw((OmdH *)mdl, &draw);
 }
 
 void pppNeiDrawShapePointLightCon(ScriptWork *base, T6_PrEnt *ctx) {
@@ -662,10 +662,10 @@ void pppNeiDrawShapePointLightDraw(ScriptWork *base, const ShapeLightEvent *para
         hdr = *entry;
         key = &hdr->frames[w->frame.word];
         ofs = key->offset;
-        shapeWork.draw.packet = D_006A3BCC;
-        D_006A3BCC = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
+        shapeWork.draw.packet = g_pppPacketPtr;
+        g_pppPacketPtr = op_shape_draw(shapePacketAt(hdr, ofs), &shapeWork.draw);
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w->elapsed += param->step;
         if (w->elapsed >= key->duration) {
             u16 prev;
@@ -697,7 +697,7 @@ void pppPObjPosRot(V2Vec4 *position, V2Vec4 *color, const ScriptWorkRef *ref) {
         sp00[1] = src->y;
         sp00[2] = src->z;
         sp00[3] = 1.0f;
-        sceVu0ApplyMatrix(position->f, &D_006A3930, sp00);
+        sceVu0ApplyMatrix(position->f, &g_pppWorldMatrix, sp00);
         position->f[3] = p->radius.value * mng->pose.scale[0];
         color->f[0] = (float)((double)(float)channels->channel[0] * (1.0 / PARTICLE_LIGHT_ONE));
         color->f[1] = (float)((double)(float)channels->channel[1] * (1.0 / PARTICLE_LIGHT_ONE));

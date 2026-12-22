@@ -640,7 +640,7 @@ int func_002DDA58(const void *lower, const void *upper, const void *matrix, cons
     return flags;
 }
 
-extern u_long128 _ffx_D_00566310[2] __asm__("D_00566310");
+extern u_long128 _ffx_g_Vif0ResetPacket[2] __asm__("g_Vif0ResetPacket");
 
 void func_002DDAE8(void)
 {
@@ -654,6 +654,6 @@ void func_002DDAE8(void)
                      :
                      :
                      : "$8");
-    *(volatile u_long128 *)0x10004000 = _ffx_D_00566310[0]; /* volatile: VIF0_FIFO (HW MMIO) */
-    *(u_long128 *)0x10004000 = _ffx_D_00566310[1];
+    *(volatile u_long128 *)0x10004000 = _ffx_g_Vif0ResetPacket[0]; /* volatile: VIF0_FIFO (HW MMIO) */
+    *(u_long128 *)0x10004000 = _ffx_g_Vif0ResetPacket[1];
 }

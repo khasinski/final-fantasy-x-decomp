@@ -12,9 +12,9 @@
 #include "ffx/gs_image.h"
 
 /* ---- callees of TkMenuCtrlAbility (battle menu state machine) ---- */
-extern s32 D_003258C8;
-extern s32 D_003258CC;
-extern s32 D_003258D0;
+extern s32 g_TkMenuFaceSlideRatio;
+extern s32 g_TkMenuFaceSlideFromPos;
+extern s32 g_TkMenuFaceSlideToPos;
 extern s32 g_TkMenuFacePlayerPos;
 extern u16 g_TkMenuUseItemId;
 extern u8 g_TkMenuTargetMode;
@@ -26,7 +26,7 @@ int func_002429D0(void);
 void TkMenuSetPrevPlayer(void);
 void TkMenuSetNextPlayer(void);
 int MenuAbility_RefreshList(int idx);
-int MenuItem_GetRows(void);
+int MenuAbility_GetRows(void);
 void MenuItem_RefreshHelp(Task *t);
 int MenuAbility_CommandTargetMask();
 void TkMenuMainFreeWindowGroup(int a0);
@@ -52,23 +52,23 @@ void AbmapDrawPadArrow(AbmMenuWindow *w, int top, int ofs);
 
 /* ---- NkzSetLuluLimitTbl: per-level growth digit tables ("1122333344444444") ---- */
 void TOBtlSetLuluLimitTbl(u8 *s);
-extern u8 D_00573B20[];
-extern u8 D_00573B38[];
-extern u8 D_00573B50[];
-extern u8 D_00573B68[];
-extern u8 D_00573B80[];
-extern u8 D_00573B98[];
-extern u8 D_00573BB0[];
-extern u8 D_00573BC8[];
-extern u8 D_00573BE0[];
-extern u8 D_00573BF8[];
-extern u8 D_00573C10[];
-extern u8 D_00573C28[];
-extern u8 D_00573C40[];
-extern u8 D_00573C58[];
-extern u8 D_00573C70[];
-extern u8 D_00573C88[];
-extern u8 D_00573CA0[];
+extern u8 g_NkzLuluLimitSteps1122333344444444[];
+extern u8 g_NkzLuluLimitSteps1111222222233333[];
+extern u8 g_NkzLuluLimitSteps1111122222222222[];
+extern u8 g_NkzLuluLimitSteps1111111122222222[];
+extern u8 g_NkzLuluLimitSteps1111111111111222[];
+extern u8 g_NkzLuluLimitSteps1111111111111111[];
+extern u8 g_NkzLuluLimitSteps1123444444445555[];
+extern u8 g_NkzLuluLimitSteps1123334444445555[];
+extern u8 g_NkzLuluLimitSteps1346666666666666[];
+extern u8 g_NkzLuluLimitSteps1245555555555555[];
+extern u8 g_NkzLuluLimitSteps1244445555555555[];
+extern u8 g_NkzLuluLimitSteps1233334444555555[];
+extern u8 g_NkzLuluLimitSteps1122333344445555[];
+extern u8 g_NkzLuluLimitSteps1357777777777777[];
+extern u8 g_NkzLuluLimitSteps1356666666666666[];
+extern u8 g_NkzLuluLimitSteps1345566666666666[];
+extern u8 g_NkzLuluLimitSteps1344555666666666[];
 
 /* ---- opu_camera (script opcode: camera/actor link) ---- */
 extern s16 g_OpCameraLimit;
@@ -93,12 +93,12 @@ void AbmapSelectNode(int id, float f);
 void AbmapPadQuitHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok);
 
 /* ---- opu_et_etc (script opcode: conditional jumps) ---- */
-extern u8 D_00703FFE;
-extern u16 D_00704010;
+extern u8 g_OpuEtCondFlags;
+extern u16 g_OpEtBindDefaultFlags;
 void op_et_bindeff_send_signal(Chr *key, u16 v);
 
-/* ---- abmap_menu_add_entry ---- */
-extern char D_005739D0[]; /* "addMenuPrim error!!!  menu->mprimn >= MAXMENUPRIM\n" */
+/* ---- addMenuPrim ---- */
+extern char g_AbmapMenuPrimOverErrMsg[];
 
 /* ---- pppSRandFV ---- */
 float pppSRandFV_Draw(u8 range);
@@ -109,8 +109,8 @@ float op_random(float range);
 float op_random_p(float range);
 
 /* ---- prcPrintTex0 ---- */
-extern char D_00574270[]; /* "TBP0:%04xh TBW:%d PSM:%xh TW:%d TH:%d TCC:%d TFX:%d\n" */
-extern char D_005742A8[]; /* "CBP:%04xh CPSM:%xh CSM:%d CSA:%d CLD:%d\n" */
+extern char g_PrcTex0TextureFmt[]; /* "TBP0:%04xh TBW:%d PSM:%xh TW:%d TH:%d TCC:%d TFX:%d\n" */
+extern char g_PrcTex0ClutFmt[]; /* "CBP:%04xh CPSM:%xh CSM:%d CSA:%d CLD:%d\n" */
 int func_002EF240(char *fmt, ...);
 
 /* ---- pppDrawShapeFieldAlloc ---- */
@@ -130,15 +130,15 @@ void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, 
 void pppPointLoopRestart(ParticleFloatVectorKey *key, ParticleFloatVectorWork *v);
 
 /* ---- pppFpDispDebug ---- */
-extern char D_00574088[];   /* "---- FP Disp Status Start\n\n" */
-extern char D_005740A8[];   /* "FP Disp:%s\n\n" */
-extern char D_005740B8[];   /* "ON" */
-extern char D_005740C0[];   /* "OFF" */
-extern char D_005740C8[];   /* table header */
-extern char D_005740F8[];   /* table rule */
-extern char D_00574168[];   /* "%02d %02d %d %s %s  %s %08x %04x %04x\n" */
-extern char D_00574190[];   /* "ON " */
-extern char D_00574198[];   /* "\n---- FP Disp Status End\n" */
+extern char g_pppFpDispDebugStartMsg[];   /* "---- FP Disp Status Start\n\n" */
+extern char g_pppFpDispDebugFlagFmt[];   /* "FP Disp:%s\n\n" */
+extern char g_pppFpDispDebugOnStr[];   /* "ON" */
+extern char g_pppFpDispDebugOffStr[];   /* "OFF" */
+extern char g_pppFpDispDebugHeaderMsg[];   /* table header */
+extern char g_pppFpDispDebugRuleMsg[];   /* table rule */
+extern char g_pppFpDispDebugRowFmt[];   /* "%02d %02d %d %s %s  %s %08x %04x %04x\n" */
+extern char g_pppFpDispDebugOnPaddedStr[];   /* "ON " */
+extern char g_pppFpDispDebugEndMsg[];   /* "\n---- FP Disp Status End\n" */
 extern char *g_pppFpDebugStateNameTable[];  /* "END ", "RUN ", "STOP" */
 extern char *g_pppFpDebugKindNameTable[];  /* "-----", "MAP-D", ... */
 
@@ -378,7 +378,7 @@ typedef struct ParticleLensMessage {
     u8 directional;
 } ParticleLensMessage;
 
-extern u8 D_006A3A70[];
+extern u8 g_pppScreenMatrix[];
 void pppKeLnsLpDraw(ScriptWork *base, ParticleLensMessage *msg, T6_PrEnt *ctx);
 
 /* ---- KeLnsAttach_Step ---- */
@@ -506,7 +506,7 @@ int op_oef2_sound_cue_push(Oef2SoundCue *ent, int arg);
 int op_3d_vol_pan_get(const float *position, int volumeScale, int *outVolume);
 void DebugPrintf(char *fmt, ...); /* DEBT(NAME): debug print */
 extern Oef2SoundCue *g_OpOef2StreamCueRefs[2]; /* DEBT(NAME): the two entries currently on the streaming channels */
-extern char D_005745F0[];
+extern char g_OpStreamFalseFmt[];
 
 /* ---- op_oef2_se_3d_move ---- */
 void SndVagStreamPanDirect(int v);
@@ -517,10 +517,10 @@ void opus_prog_off(OpusPool *pool, s16 id);
 void func_2069EB8(int id); /* DEBT(NAME): jal target outside the image (address 0x2069EB8) */
 
 /* ---- opu_et_end ---- */
-extern char D_00574610[];
-extern char D_00574638[];
-extern char D_00574660[];
-extern char D_00574688[];
+extern char g_OpuEtEndEffectTerminateFmt[];
+extern char g_OpuEtEndBindTerminateFmt[];
+extern char g_OpuEtEndBind2TerminateFmt[];
+extern char g_OpuEtEndWeaponTerminateFmt[];
 u16 *opu_end(ScriptThread *th, u16 *pc);
 void MsEffectTerminate(int key);
 
@@ -533,8 +533,8 @@ float MsGetChrWidth(int id);
 #define T6_INTCALL(f, a) (((int (*)(Chr *))(f))(a))
 
 /* ---- opu_damage ---- */
-extern char D_005754D8[];
-extern char D_00575510[];
+extern char g_OpuDamageSetMotionCancelFmt[];
+extern char g_OpuDamageSetFmt[];
 int MsMergeDamage(int key, int id);
 
 /* ---- opu_damage_motion ---- */
@@ -576,7 +576,7 @@ void op_chara_hsv_make(Chr *chr, OpPaletteSnapshot *snapshot);
 void op_chara_hsv(Chr *chr, OpPaletteSnapshot *snapshot, int hue, int saturation, int value, int blend);
 OpHsv *op_hsv_to_rgba(void *dst, OpHsv *src, long count, int hue, int saturation, int value, int blend);
 
-extern char D_005756A0[];
+extern char g_OpMdcMakeCueOverMsg[];
 void func_002EA328(int a) __attribute__((noreturn)); /* exit(): never returns */
 
 /* ---- opu_unit_ex ---- */
@@ -674,8 +674,8 @@ int sceSifDmaStat(int a);
 extern int *g_SqsCmdPacketBase;
 extern int *g_SqsCmdPacketCursor;
 
-extern char D_00573700[]; /* "Music Data Head Error !! ( Head = %2.2X %2.2X %2.2X %2.2X )\n" */
-extern char D_00573740[]; /* "Music Data Size Error !! ( Size = 0x%8.8X )\n" */
+extern char g_SqsMusicHeadErrFmt[]; /* "Music Data Head Error !! ( Head = %2.2X %2.2X %2.2X %2.2X )\n" */
+extern char g_SqsMusicSizeErrFmt[]; /* "Music Data Size Error !! ( Size = 0x%8.8X )\n" */
 
 /* @@T6_INSERT@@ */
 

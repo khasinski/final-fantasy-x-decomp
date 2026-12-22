@@ -63,18 +63,18 @@ int yiImage_dumpall(Sys597F00 *s);
 typedef struct YiPsmName { char *name; u32 psm; } YiPsmName;
 extern YiPsmName g_YiPsmNameTable[];
 int func_002EF240(char *fmt, ...); /* newlib printf (vfprintf on _REENT->_stdout) */
-extern char D_0056CB48[]; /* "mode : '%s' BP:%04x" */
-extern char D_0056CB60[]; /* "    name : '%s'" */
-extern char D_0056CB78[]; /* "        (bx,by,w,h)(%03d,%03d,%03d,%03d)" */
-extern char D_0056CBA8[]; /* "        (CLUT BP:0x%04X OFFSET:%02X)" */
-extern char D_0056CBD0[]; /* "..total %5.1f%% used." */
-extern char D_0056C960[]; /* "yiImageRman_entry" */
-extern char D_0056C978[]; /* "Invalid color mode" */
-extern char D_0056C990[]; /* "GSmem overflow.(%dx%d)\n'%s'" */
-extern char D_0056CA08[]; /* "GSmem overflow." */
+extern char g_YiImageDumpModeFmt[]; /* "mode : '%s' BP:%04x" */
+extern char g_YiImageDumpNameFmt[]; /* "    name : '%s'" */
+extern char g_YiImageDumpRectFmt[]; /* "        (bx,by,w,h)(%03d,%03d,%03d,%03d)" */
+extern char g_YiImageDumpClutFmt[]; /* "        (CLUT BP:0x%04X OFFSET:%02X)" */
+extern char g_YiImageDumpTotalFmt[]; /* "..total %5.1f%% used." */
+extern char g_YiImageRmanEntryAssertName[]; /* "yiImageRman_entry" */
+extern char g_YiImageRmanColorModeMsg[]; /* "Invalid color mode" */
+extern char g_YiImageGsMemOverflowFmt[]; /* "GSmem overflow.(%dx%d)\n'%s'" */
+extern char g_YiImageGsMemOverflowMsg[]; /* "GSmem overflow." */
 
 /* ---- fork A ---- */
-extern char D_0056CD18[]; /* "Read Error" */
+extern char g_YiFileReadErrorMsg[]; /* "Read Error" */
 void sceVu0RotMatrixZ(void *dst, void *src, float a); /* rotations of a matrix, by axis */
 void sceVu0RotMatrixX(void *dst, void *src, float a);
 void sceVu0RotMatrixY(void *dst, void *src, float a);
@@ -91,9 +91,9 @@ typedef struct YnChunk {
     u8 padC[4];
 } YnChunk;
 extern char *g_rcbgChunkTags[]; /* NULL-terminated chunk tag table */
-extern char D_0056D840[]; /* "rcbgMain.c" */
-extern char D_0056D850[]; /* "Error in %s, line %d: " */
-extern char D_0056D868[]; /* "Bin Data: Header Error" */
+extern char g_RcbgMainSrcFileName[]; /* "rcbgMain.c" */
+extern char g_RcbgMainErrorFmt[]; /* "Error in %s, line %d: " */
+extern char g_RcbgBinHeaderErrorMsg[]; /* "Bin Data: Header Error" */
 int func_002F0A58(const char *a, const char *b, unsigned n); /* newlib strncmp (as called by _findenv_r) */
 int rcbgChkId(char *tag);
 void rcdtParseInit(W3Reader *cs);
@@ -124,7 +124,7 @@ void rcbgSceneSetChadist(W3Pool *p);
 void rcbgSceneWaveC0Update(W3Pool *p);
 void rcbgSceneWaveDCProc(W3Pool *p);
 void rcbgLayerProc(W3Voice *v);
-extern char D_0056DB10[];
+extern char g_RcbgSceneSrcFileName[];
 void *_rcCalloc(int n, int size, const char *file, int line); /* allocator taking the caller's file/line */
 void *rcbgGuideNew(void);
 void func_001910A0(void);
@@ -167,13 +167,13 @@ extern RsdKeys g_RcdtRsdKeys; /* DEBT(CAST): the original is probably an initial
 extern char g_RcdtErrorFmt[]; /* "Error in %s, line %d: " */
 extern char g_RcdtRsdNotFoundMsg[]; /* "rcdtRsdLoad : File not found." */
 extern char g_RcdtRsdSeparators[]; /* "[]=" */
-extern char D_0056DC88[];
+extern char g_RcdtRsdLoadPlyNotFoundMsg[];
 extern char g_RcdtExtMat[]; /* "mat" */
 extern char g_RcdtExtMa2[]; /* "ma2" */
-extern char D_0056DCC0[]; /* "rcdtRsdLoad::LoadMatRsd : File not found." */
-extern char D_0056DCF0[]; /* "Assertion failed : %s, file:%s, line:%d" */
-extern char D_0056DD18[]; /* "cnt == self->m_cntPolygon" */
-extern char D_0056DD88[];
+extern char g_RcdtRsdLoadMatRsdNotFoundMsg[]; /* "rcdtRsdLoad::LoadMatRsd : File not found." */
+extern char g_RcdtRsdAssertFmt[]; /* "Assertion failed : %s, file:%s, line:%d" */
+extern char g_RcdtRsdAssertPolygonCount[]; /* "cnt == self->m_cntPolygon" */
+extern char g_RcdtRsdLoadMatRsd2NotFoundMsg[];
 extern char g_RcdtTm2SrcName[];
 int strcasecmp(const char *a, const char *b); /* newlib strcasecmp (tolower compare) */
 void rcdtRsdLoad_LoadMatRsd(RsdData *d, char *file);
@@ -221,9 +221,9 @@ typedef struct Tim2Img {
 
 void rcdtTm2Init(Tim2Img *image);
 void rcdtTm2Fini(Tim2Img *image);
-extern char D_0056DDC8[]; /* "Error in %s, line %d: " */
-extern char D_0056DDE0[]; /* "File not found" */
-extern char D_0056DDF0[]; /* "Image Type Error" */
+extern char g_RcdtTm2ErrorFmt[]; /* "Error in %s, line %d: " */
+extern char g_RcdtTm2NotFoundMsg[]; /* "File not found" */
+extern char g_RcdtTm2ImageTypeErrorMsg[]; /* "Image Type Error" */
 void rcdtTm2ClutAlphaToPs2(void *clut);
 int rcdtTm2LoadEx(Tim2Img *o, char *file, int swizzle);
 void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h);
@@ -233,8 +233,8 @@ typedef struct Tim2Clut16 { u32 c[16]; } Tim2Clut16; /* a 16 colour CLUT */
 typedef struct GuidePoly { u8 col[3][4]; u16 v[3]; u16 h12; } GuidePoly;
 /* the W3Sub object (0x80 bytes, see rcbgGuideNew). DEBT(NAME): guess */
 typedef struct W3Sub GuideMap;
-extern char D_0056D980[];
-extern char D_0056D990[]; /* "Guide Map Error:ID MAP no POLYGON oosugi desu!! [%d MAX:%d]" */
+extern char g_RcbgGuideSrcFileName[];
+extern char g_RcbgGuideTooManyPolygonsFmt[]; /* "Guide Map Error:ID MAP no POLYGON oosugi desu!! [%d MAX:%d]" */
 void rcbgModelCreateOnePrimH(S2Vt *m, int type, int n, int nvtx, int normals);
 void rcbgRestoreReg(void);
 void rcMat4fSetTranslate(float *matrix, float x, float y, float z);
@@ -247,7 +247,7 @@ void func_00195C58(GuideMap *g);
 /* ---- end fork C ---- */
 
 /* ---- fork E ---- */
-extern u8 D_00319400;
+extern u8 g_BtlCommandActor;
 int AtelGetMyBufferSize(ScrBlobQ *bin);
 void AtelBattleSetUp(ScrBlobQ **bins, s32 *scriptFlags, int count, void *vars, void *localWork, void *actorWork, int ctrl_id, AtelCtrlHook onEvent);
 void MsBattleError(char *name);
@@ -256,9 +256,9 @@ void MsAtelUpdate1(EvGameState *ctrl);
 void MsAtelUpdate2(EvGameState *ctrl);
 extern u8 g_MsAtelBattleWorkBuf[];
 extern u8 g_MsAtelActorWorkBuf[];
-extern char D_0056E2A0[]; /* "act_work" */
-extern char D_0056E2B0[]; /* "act_local" */
-extern char D_0056E2C0[]; /* "cam" */
+extern char g_MsAtelActorWorkMemLabel[]; /* "act_work" */
+extern char g_MsAtelLocalWorkMemLabel[]; /* "act_local" */
+extern char g_MsAtelCamWorkErrMsg[]; /* "cam" */
 /* ---- end fork E ---- */
 
 /* ---- fork B ---- */
@@ -266,7 +266,7 @@ extern char D_0056E2C0[]; /* "cam" */
 #include "ffx/field_particle.h"
 /* Event-script operation table g_AtelNativeTableId8. */
 int func_002EF240(char *fmt, ...);
-extern char D_0056D378[]; /* "**** mpfpbindpos id:%d pos:%f,%f,%f" */
+extern char g_YiFpBindPosDebugFmt[]; /* "**** mpfpbindpos id:%d pos:%f,%f,%f" */
 void AtelBindFp(Actor *a, int b, int c);
 void AtelBindFpPos(Actor *a, int id, float x, float y, float z);
 void AtelBindFpOff(Actor *a, int v);
@@ -306,12 +306,12 @@ typedef struct RsdPoly { s32 type; s32 v[4]; u8 pad14[0x10]; s32 w24; u8 pad28[0
 typedef struct Rsd { s32 nvert; float (*vert)[4]; s32 nnorm; float (*norm)[4]; s32 npoly; RsdPoly *poly; } Rsd;
 typedef struct OmdPrimSize { u8 size[8]; } OmdPrimSize;   /* byte stride for each primitive type */
 typedef struct OmdPrimName { char *name[8]; } OmdPrimName; /* "OMD_G3", "OMD_G3L", ... */
-extern OmdPrimSize D_0056D490;
-extern OmdPrimName D_0056D4E8;
-extern char D_0056D3B8[], D_0056D3F0[], D_0056D418[], D_0056D428[], D_0056D438[], D_0056D448[], D_0056D458[], D_0056D468[], D_0056D480[];
-extern char D_0056D508[], D_0056D518[], D_0056D520[], D_0056D538[], D_0056D550[], D_0056D568[], D_0056D578[], D_0056D580[];
-extern char D_0056D590[], D_0056D5A8[], D_0056D5B0[], D_0056D5C8[], D_0056D5D8[], D_0056D5E8[];
-extern W11File *D_003135B0;
+extern OmdPrimSize g_RcbgOmdPrimSizes;
+extern OmdPrimName g_RcbgOmdPrimTypeNames;
+extern char g_RcDumpTex0TextureFmt[], g_RcDumpTex0ClutFmt[], g_RcdtRsdDumpBeginMsg[], g_RcdtRsdDumpVertexCountFmt[], g_RcdtRsdDumpVectorFmt[], g_RcdtRsdDumpNormalCountFmt[], g_RcdtRsdDumpPolygonCountFmt[], g_RcdtRsdDumpPolygonFmt[], g_RcdtRsdDumpEndMsg[];
+extern char g_RcbgOmdDumpHeaderMsg[], g_RcbgOmdDumpFlagFmt[], g_RcbgOmdDumpAddrsFmt[], g_RcbgOmdDumpCountsFmt[], g_RcbgOmdDumpAlphaFmt[], g_RcbgOmdDumpReservedFmt[], g_RcbgOmdDumpVnaFmt[], g_RcbgOmdDumpPrimHeaderMsg[];
+extern char g_RcbgOmdDumpPrimTypeFmt[], g_RcbgOmdDumpPrimCountFmt[], g_RcbgOmdDumpPrimTexFmt[], g_RcbgOmdDumpPrimTex0Fmt[], g_RcbgOmdDumpEndMsg[], g_RcFopenModeWriteText[];
+extern W11File *g_RcBBoxDumpFile;
 W11File *func_002ED670(const char *file, const char *mode); /* fopen */
 struct W11File;
 int func_002ED128(struct W11File *fp);
@@ -326,7 +326,7 @@ R2Qw *func_00192848(R2Qw *p);
 void rcbgPalInit(RcPaletteAnimation *p);
 void func_00198880(RcPaletteAnimation *p);
 void *func_0011D678(s32 size);
-extern char D_0056D7F8[];
+extern char g_RcbgMapIdPathFmt[];
 /* debug work area; its pointer is kept at the fixed address 0x02000088 (devkit memory above the 32 MB of retail RAM) */
 #define R2_DBGWORK (*(struct R2DbgWork **)0x02000088)
 void rcbgLayerInit(W3Voice *v);
@@ -334,13 +334,13 @@ void rcbgLayerInit(W3Voice *v);
 void rcbgAnimeSetDataCnt(R2Anim *a, int n);
 void rcbgAnimeInit(R2Anim *a);
 void rcbgLayerAnimeFini(R2Anim *a);
-extern char D_0056D630[];
+extern char g_RcbgAnimeSrcFileName[];
 W3Img *rcbgTrxNew(void);
 void rcbgTrxLoad(W3Img *o, W3Reader *r);
 void rcbgLayerLoad(W3Voice *v, W3Reader *r);
 void rcbgLayerLoadCalcCenter(W3Voice *v);
 void rcbgModelLoad(S2Vt *o, W3Reader *r);
-extern char D_0056D810[];
+extern char g_RcbgLoadSrcFileName[];
 /* ---- end fork B ---- */
 
 /* ---- fork D ---- */

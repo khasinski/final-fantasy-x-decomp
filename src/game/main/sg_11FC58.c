@@ -114,9 +114,9 @@ void func_0011FEC8(s32 a, s32 b)
     Sg_SjisToEucStr(a, b);
 }
 
-extern char D_00569F18[];
-extern char D_00569F70[];
-extern char D_00569FA0[];
+extern char g_SgAssertConsoleFmt[];
+extern char g_SgAssertDetailFmt[];
+extern char g_SgAssertTitleFmt[];
 extern void *g_SgAssertCurFunc;
 char *Sg_GetFuncName(u32 a);
 void Ch_FunctionHistoryDump(void);
@@ -144,14 +144,14 @@ void Sg_Assert(int flag, int msg, int file, int line, char *expr, int pc)
         s_cur = g_SgEmptyStr;
     }
     s_ra = (int)Sg_GetFuncName((int)ra);
-    func_002F0008(buf1, D_00569F18, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
+    func_002F0008(buf1, g_SgAssertConsoleFmt, s_ra, msg, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
     func_0011FEC8((s32)buf1, (s32)buf2);
     if (flag != 0) {
         Ch_FunctionHistoryDump();
         ((int (*)(int))Sg_MemDump)(0);
-        func_002F0008(buf1, D_00569F70, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
+        func_002F0008(buf1, g_SgAssertDetailFmt, file, line, s_pc, pc, s_cur, g_SgAssertCurFunc, expr != 0 ? expr : g_SgEmptyStr);
         func_0011FEC8((s32)buf1, (s32)buf2);
-        func_002F0008(buf1, D_00569FA0, s_ra, msg);
+        func_002F0008(buf1, g_SgAssertTitleFmt, s_ra, msg);
         yiAssert(flag == 2, buf1, buf2);
     }
 }

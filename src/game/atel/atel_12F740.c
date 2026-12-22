@@ -53,7 +53,7 @@ int Native_0140_MsgBuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     arrVar.integer = AtelGetRealVarAdrs(a, arrVar.id);
     dst[0] = 0;
     tab = (u16 *)MacroDic_Section(id, func_00138240());
-    func_002F032C(dst, D_0056A400);
+    func_002F032C(dst, g_AtelChoiceTextPrefixCode);
     for (i = 0; i < count; i++) {
         int k = *arrVar.integer++ * 2;
         int bit;
@@ -66,9 +66,9 @@ int Native_0140_MsgBuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         bit = (mask >> i) & 1;
         if (bit != prev) {
             if (bit != 0) {
-                func_002F032C(dst, D_0056A3E0);
+                func_002F032C(dst, g_AtelChoiceEnabledColorCode);
             } else {
-                func_002F032C(dst, D_0056A3E8);
+                func_002F032C(dst, g_AtelChoiceDisabledColorCode);
             }
         }
         prev = bit;
@@ -81,10 +81,10 @@ int Native_0140_MsgBuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         }
         func_002F032C(dst, s);
         if (i < count - 1) {
-            func_002F032C(dst, D_0056A3F0);
+            func_002F032C(dst, g_AtelChoiceNewlineCode);
         }
     }
-    func_002F032C(dst, D_0056A3F8);
+    func_002F032C(dst, g_AtelChoiceEndColorCode);
     return n_on << 8;
 }
 
@@ -1812,7 +1812,7 @@ void Native_01d1_WaitFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 }
 
 int Native_01d1_WaitFrames_Poll(Actor *a, AtelOpState *op) {
-    if (D_00576479 == 0) {
+    if (g_FFXPcFlag == 0) {
         return 5;
     }
     if (D_005661F4 != 0) {
@@ -2178,7 +2178,7 @@ int Native_01f3_SummonChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     dstVar.text = AtelGetRealVarAdrs(a, dstVar.id);
     *dstVar.text = 0;
-    func_002F032C(dstVar.text, D_0056A400);
+    func_002F032C(dstVar.text, g_AtelChoiceTextPrefixCode);
     for (i = 8; i < 16; i++) {
         int st = 0;
 
@@ -2191,17 +2191,17 @@ int Native_01f3_SummonChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         }
         if (st != 0) {
             if (n != 0) {
-                func_002F032C(dstVar.text, D_0056A3F0);
+                func_002F032C(dstVar.text, g_AtelChoiceNewlineCode);
             }
             switch (st) {
             case 1:
-                func_002F032C(dstVar.text, D_0056A3E8);
+                func_002F032C(dstVar.text, g_AtelChoiceDisabledColorCode);
                 break;
             case 2:
                 tmp[0] = 0x10;
                 tmp[1] = cnt + '0';
                 tmp[2] = 0;
-                func_002F032C(dstVar.text, D_0056A3E0);
+                func_002F032C(dstVar.text, g_AtelChoiceEnabledColorCode);
                 cnt++;
                 func_002F032C(dstVar.text, tmp);
                 break;
@@ -2728,7 +2728,7 @@ int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     dstVar.text = AtelGetRealVarAdrs(a, dstVar.id);
     srcVar.strings = AtelGetRealVarAdrs(a, srcVar.id);
     *dstVar.text = 0;
-    func_002F032C(dstVar.text, D_0056A400);
+    func_002F032C(dstVar.text, g_AtelChoiceTextPrefixCode);
     for (i = 0; i < cnt; i++) {
         char *s = *srcVar.strings;
         int on = (mask >> i) & 1;
@@ -2736,9 +2736,9 @@ int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         srcVar.strings++;
         if (on != cur) {
             if (on) {
-                func_002F032C(dstVar.text, D_0056A3E0);
+                func_002F032C(dstVar.text, g_AtelChoiceEnabledColorCode);
             } else {
-                func_002F032C(dstVar.text, D_0056A3E8);
+                func_002F032C(dstVar.text, g_AtelChoiceDisabledColorCode);
             }
         }
         cur = on;
@@ -2751,10 +2751,10 @@ int Native_0237_BuildChoiceText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         }
         func_002F032C(dstVar.text, s);
         if (i < cnt - 1) {
-            func_002F032C(dstVar.text, D_0056A3F0);
+            func_002F032C(dstVar.text, g_AtelChoiceNewlineCode);
         }
     }
-    func_002F032C(dstVar.text, D_0056A3F8);
+    func_002F032C(dstVar.text, g_AtelChoiceEndColorCode);
     func_002F072C(dstVar.text + func_002F0840(dstVar.text) + 1, dstVar.text);
     return n << 8;
 }

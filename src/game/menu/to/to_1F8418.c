@@ -351,13 +351,13 @@ void *func_001F9378(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a)
 typedef struct {
     s16 v[13][4];
 } IconBox13;
-extern IconBox13 D_0056FF98;
+extern IconBox13 g_TOIconSpriteRects;
 
 #undef g_TOPktCursor
 
 void *func_001F9548(void *list, int x, int y, int idx)
 {
-    IconBox13 tbl = D_0056FF98;
+    IconBox13 tbl = g_TOIconSpriteRects;
 
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x60AF400000008001UL;
@@ -442,7 +442,7 @@ void *func_001F9960(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 typedef struct {
     s16 v[4][4];
 } IconBox4;
-extern IconBox4 D_00570000;
+extern IconBox4 g_TOBtlIconUvRects;
 
 void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
@@ -452,7 +452,7 @@ void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
     GIF_CUR()->ul64[0] = 0x80AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEUL;
     GIF_NEXT();
-    tbl = D_00570000;
+    tbl = g_TOBtlIconUvRects;
     TOGsALPHA(0, 1, 0, 1, 0x80);
     TOGsTEX0(0x3DC0, 4, 0x13, 8, 7, 1, 0, 0x2ECC, 0, 0, 0, 2);
     TOGsTEX0(0x3DC0, 4, 0x14, 8, 7, 1, 0, 0x2ECC, 0, 0, 0xD - a, 0);

@@ -37,7 +37,7 @@ int func_00199E08(W3Pool *p, int idx, int x, int y)
 }
 
 W3Img *rcbgTrxNew(void) {
-    W3Img *p = _rcAlloc(sizeof(W3Img), D_0056DB60, 0x1C);
+    W3Img *p = _rcAlloc(sizeof(W3Img), g_RcbgTrxSrcFileName, 0x1C);
 
     rcbgTrxInit(p);
     return p;
@@ -106,7 +106,7 @@ void rcbgTrxAllocEntries(void *p, short kind, short w, short h, int n)
         img->stride = w * h * 4 + 0x10;
         break;
     }
-    img->buf = _rcAlloc(img->stride * img->frameCount, D_0056DB60, 0x6B);
+    img->buf = _rcAlloc(img->stride * img->frameCount, g_RcbgTrxSrcFileName, 0x6B);
     img->flags |= 1;
     func_0019A420(img);
 }

@@ -9,10 +9,10 @@
 #include "ffx/particle_prog_ext.h"
 
 /* assert strings (file name / expression) passed to movie_err */
-extern char D_00573850[];
-extern char D_00573860[];
+extern char g_ReadDebugSrcFileName[];
+extern char g_ReadDebugAssertFdValid[];
 
-/* initializer of a local 3-pointer table, D_00573F88 = { D_00370918, D_006A3A70, D_006A3970 } */
+/* initializer of a local 3-pointer table, D_00573F88 = { D_00370918, g_pppScreenMatrix, g_pppCameraMatrix } */
 typedef struct PtrTab3 { void *p[3]; } PtrTab3;
 extern PtrTab3 D_00573F88;
 
@@ -26,7 +26,7 @@ typedef struct WkfCw1C {
 
 
 
-extern char D_005745E0[]; /* printf format of op_dvd_debug_print/op_dvd_debug_print2 */
+extern char g_OpDvdDebugPrintFmt[]; /* printf format of op_dvd_debug_print/op_dvd_debug_print2 */
 
 
 void TkMenuDrawInitString(void);
@@ -43,18 +43,18 @@ void func_002492A0(u8 *buf);
 
 /* initializers of local 4-word tables (func_00265F78, func_00265FB8) */
 typedef struct IntTab4 { int v[4]; } IntTab4;
-extern IntTab4 D_00573AA8;
-extern IntTab4 D_00573AB8;
+extern IntTab4 g_NkzTidusLimitCursorSpeedTable;
+extern IntTab4 g_NkzTidusLimitTargetWidthTable;
 
 Chr *Ch_HandleGetNext(void);
 
 double func_002E9290(double a); /* newlib libm sqrt wrapper (w_sqrt.c, name "sqrt") */
 double func_002EBC70(double a, double b); /* libgcc fp-bit.c __muldf3 */
 
-extern char D_005723C0[];
-extern char D_005726C0[];
+extern char g_TOMenuYesNoSeqScene7[];
+extern char g_TkMenuDebugNoTaskStr[];
 /* Memory card path separator including its terminator. */
-extern char D_00572CB0[2];
+extern char g_MenuSavePathSlash[2];
 
 extern u8 g_TkMenuLoadMode;
 extern s16 g_TkMn2IShopGilPlatePos[2];
@@ -63,28 +63,28 @@ void op_oef2_tex_clut_ovl_clear(u32 mask);
 
 extern s16 g_TkMenuIShopRowPairPos[2]; /* text origin x, y */
 extern s16 g_TkMenuIShopRowPairRightX;    /* alternative x origin */
-extern char D_00572CB8[];
+extern char g_MenuSaveIconSysFileName[];
 
 int opus_get_eff_status_index(int key, int resourceIndex, int add);
-extern char D_00574FE0[];
-extern char D_00575010[];
-extern Pt16 g_MenuItemCursorTableIntl[];
-extern Pt16 g_MenuItemCursorTableJp[];
-extern Pt16 D_00325C20[];
-extern Pt16 D_00325C38[];
+extern char g_OpEtEffSendSignalFmt[];
+extern char g_OpEtEffSendAndSignalFmt[];
+extern Pt16 g_TkMenuNameEntryCursorTableIntl[];
+extern Pt16 g_TkMenuNameEntryCursorTableJp[];
+extern Pt16 g_TkMenuNameEntryCursorTableNoCharJp[];
+extern Pt16 g_TkMenuNameEntryCursorTableNoCharIntl[];
 
-int op_et_eff_signal_and(int key, int b);
+int op_et_eff_send_andsignal(int key, int b);
 
 extern int D_0036F204;
-extern char D_00573FB0[];
-extern char D_00574C88[];
+extern char g_pppMemAllocErrFmt[];
+extern char g_OpEtWeaponFreeMsg[];
 typedef struct U4Id4 { u16 id; u8 pad2[2]; } U4Id4;
-extern U4Id4 D_00325B18[];
-extern U4Id4 D_00325B60[];
+extern U4Id4 g_TkMenuNameEntryCharInfoJp[];
+extern U4Id4 g_TkMenuNameEntryCharInfoIntl[];
 void MenuNameEntry_ParseName(u8 *s);
 
 /* layout names looked up by TkMn2GetMainPos */
-extern char D_00573090[], D_005730A0[], D_005730B0[], D_005730C0[], D_005730D0[], D_005730E0[];
+extern char g_TkMn2SeqRectNoActive[], g_TkMn2SeqPosNoActive[], g_TkMn2SeqPosNmBlkLine[], g_TkMn2SeqRectNmBlkLine[], g_TkMn2SeqColNoActive0[], g_TkMn2SeqColNoActive1[];
 extern s16 g_TkMn2MainPlateRect[4];
 extern s16 g_TkMn2MainPos[4];
 extern s16 g_TkMn2MainRect[4];
@@ -110,11 +110,11 @@ int sceGsSetDefLoadImage(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s1
 int sceGsExecLoadImage(void *packet, void *src);
 void *func_001F6F88(void *list, int a, int b, int c, int d);
 
-extern s16 D_0032628C;
+extern s16 g_TkMn2IShopChoPlateWidth;
 extern ExcelTable *g_MenuWShopAbilityPriceTable;
 extern ExcelTable *g_MenuWShopStockTable;
 Task *MenuWShop_OpenSubWindow4(void);
-Task *MenuWShop_OpenWindow3(void);
+Task *MenuIShop_OpenWindow3(void);
 void MenuMain_StoreFrameBlock(void *dst, int src, int size);
 
 /* PAL group 47. Item and equipment shops use parallel stock tables. */
@@ -127,7 +127,7 @@ typedef struct ShopPrice {
     s32 gil;
 } ShopPrice;
 
-extern char D_00574D28[];
+extern char g_OpOvlEffectFreeMsg[];
 void opus_check_forced_draw(void);
 void opus_map_rgba_free(void);
 void TkStopVibrate(int v);
@@ -173,8 +173,8 @@ typedef struct U4WrapPos {
     int y;
 } U4WrapPos;
 
-void MenuItem_DrawTargetFace(Task *window);
-extern u16 D_0069BEA8[7][2]; /* sizes of the two halves of 7 blocks */
+void MenuNameEntry_DrawTargetFace(Task *window);
+extern u16 g_TkMenuItemGearCounts[7][2]; /* sizes of the two halves of 7 blocks */
 void MenuItem_SortGear(int base, int ofs, int size);
 
 /* script work area that follows a vector source (func_0026DAD8) */
@@ -205,7 +205,7 @@ void MenuNameEntry_DrawKeyCursor(Task *a, int b, int c);
 
 int TkMenuMainGetIgnoreJoinFlag(void);
 extern int g_pppFpTexBuf;
-extern char D_00573FF0[];
+extern char g_pppFpTexAllocName[];
 
 void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopStock *stock);
 void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused);

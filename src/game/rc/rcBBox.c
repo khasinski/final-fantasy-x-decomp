@@ -84,7 +84,7 @@ void rcMat4fSetScaleVec3f(void *o, float *v) {
 }
 
 void *rcBBoxNew(void) {
-    void *p = _rcAlloc(0x20, D_0056D3A0, 0x15);
+    void *p = _rcAlloc(0x20, g_RcBBoxSrcFileName, 0x15);
 
     rcBBoxInit(p);
     return p;
@@ -95,8 +95,8 @@ void rcBBoxDelete(void *p) {
 }
 
 void rcBBoxInit(W3Obj20 *o) {
-    float a = D_0056D3AC;
-    float b = D_0056D3B0;
+    float a = g_RcBBoxMinInit;
+    float b = g_RcBBoxMaxInit;
     float *v = o->v;
 
     v[0] = a;
@@ -166,9 +166,9 @@ void rcPrint(char *fmt, ...) {
 }
 
 void rcDumpTex0(u64 tex0) {
-    rcPrint(D_0056D3B8, (int)(tex0 & 0x3FFF), (int)(tex0 >> 14 & 0x3F), (int)(tex0 >> 20 & 0x3F),
+    rcPrint(g_RcDumpTex0TextureFmt, (int)(tex0 & 0x3FFF), (int)(tex0 >> 14 & 0x3F), (int)(tex0 >> 20 & 0x3F),
                   (int)(tex0 >> 26 & 0xF), (int)(tex0 >> 30 & 0xF), (int)(tex0 >> 34 & 1), (int)(tex0 >> 35 & 3));
-    rcPrint(D_0056D3F0, (int)(tex0 >> 37 & 0x3FFF), (int)(tex0 >> 51 & 0xF), (int)(tex0 >> 55 & 1),
+    rcPrint(g_RcDumpTex0ClutFmt, (int)(tex0 >> 37 & 0x3FFF), (int)(tex0 >> 51 & 0xF), (int)(tex0 >> 55 & 1),
                   (int)(tex0 >> 56 & 0x1F), (int)(tex0 >> 61 & 7));
 }
 
@@ -176,47 +176,47 @@ void rcdtRsdDump(Rsd *rsd) {
     int i;
     RsdPoly *p;
 
-    rcPrint(D_0056D418);
-    rcPrint(D_0056D428, rsd->nvert);
+    rcPrint(g_RcdtRsdDumpBeginMsg);
+    rcPrint(g_RcdtRsdDumpVertexCountFmt, rsd->nvert);
     for (i = 0; i < rsd->nvert; i++) {
-        rcPrint(D_0056D438, i, rsd->vert[i][0], rsd->vert[i][1], rsd->vert[i][2]);
+        rcPrint(g_RcdtRsdDumpVectorFmt, i, rsd->vert[i][0], rsd->vert[i][1], rsd->vert[i][2]);
     }
-    rcPrint(D_0056D448, rsd->nnorm);
+    rcPrint(g_RcdtRsdDumpNormalCountFmt, rsd->nnorm);
     for (i = 0; i < rsd->nnorm; i++) {
-        rcPrint(D_0056D438, i, rsd->norm[i][0], rsd->norm[i][1], rsd->norm[i][2]);
+        rcPrint(g_RcdtRsdDumpVectorFmt, i, rsd->norm[i][0], rsd->norm[i][1], rsd->norm[i][2]);
     }
-    rcPrint(D_0056D458, rsd->npoly);
+    rcPrint(g_RcdtRsdDumpPolygonCountFmt, rsd->npoly);
     p = rsd->poly;
     for (i = 0; i < rsd->npoly; i++, p++) {
-        rcPrint(D_0056D468, i, p->type, p->v[0], p->v[1], p->v[2], p->v[3], p->w24);
+        rcPrint(g_RcdtRsdDumpPolygonFmt, i, p->type, p->v[0], p->v[1], p->v[2], p->v[3], p->w24);
     }
-    rcPrint(D_0056D480);
+    rcPrint(g_RcdtRsdDumpEndMsg);
 }
 
 void rcbgOmdDump(OmdH *h) {
-    OmdPrimSize size = D_0056D490; /* an initialised local array in the original; its initializer is in the existing rodata */
-    OmdPrimName type = D_0056D4E8; /* same */
+    OmdPrimSize size = g_RcbgOmdPrimSizes; /* an initialised local array in the original; its initializer is in the existing rodata */
+    OmdPrimName type = g_RcbgOmdPrimTypeNames; /* same */
     OmdPrimH *p = h->prim;
     u8 *data;
 
-    rcPrint(D_0056D508);
-    rcPrint(D_0056D518, h->flag);
-    rcPrint(D_0056D520, h->pa, h->va, h->na);
-    rcPrint(D_0056D538, h->pc, h->vc, h->nc);
-    rcPrint(D_0056D550, h->blend.bytes.alpha, h->blend.bytes.alphafix);
-    rcPrint(D_0056D568, h->res[0], h->res[1]);
-    rcPrint(D_0056D578, h->vna);
+    rcPrint(g_RcbgOmdDumpHeaderMsg);
+    rcPrint(g_RcbgOmdDumpFlagFmt, h->flag);
+    rcPrint(g_RcbgOmdDumpAddrsFmt, h->pa, h->va, h->na);
+    rcPrint(g_RcbgOmdDumpCountsFmt, h->pc, h->vc, h->nc);
+    rcPrint(g_RcbgOmdDumpAlphaFmt, h->blend.bytes.alpha, h->blend.bytes.alphafix);
+    rcPrint(g_RcbgOmdDumpReservedFmt, h->res[0], h->res[1]);
+    rcPrint(g_RcbgOmdDumpVnaFmt, h->vna);
     while (p->flag != -1) {
-        rcPrint(D_0056D580);
-        rcPrint(D_0056D590, p->flag, type.name[p->ptype]);
-        rcPrint(D_0056D5A8, p->pc);
-        rcPrint(D_0056D5B0, p->tno, p->timposx);
-        rcPrint(D_0056D568, p->res[0], p->res[1]);
-        rcPrint(D_0056D5C8, p->tex0.words[0], p->tex0.words[1]);
+        rcPrint(g_RcbgOmdDumpPrimHeaderMsg);
+        rcPrint(g_RcbgOmdDumpPrimTypeFmt, p->flag, type.name[p->ptype]);
+        rcPrint(g_RcbgOmdDumpPrimCountFmt, p->pc);
+        rcPrint(g_RcbgOmdDumpPrimTexFmt, p->tno, p->timposx);
+        rcPrint(g_RcbgOmdDumpReservedFmt, p->res[0], p->res[1]);
+        rcPrint(g_RcbgOmdDumpPrimTex0Fmt, p->tex0.words[0], p->tex0.words[1]);
         data = (u8 *)(p + 1); /* primitive data follows the header */
         p = (OmdPrimH *)(data + size.size[p->ptype] * p->pc);
     }
-    rcPrint(D_0056D5D8);
+    rcPrint(g_RcbgOmdDumpEndMsg);
 }
 
 void func_0018FB10(void) {
@@ -226,15 +226,15 @@ void func_0018FB18(void) {
 }
 
 void func_0018FB20(char *name) {
-    if (D_003135B0 == 0) {
-        D_003135B0 = func_002ED670(name, D_0056D5E8);
+    if (g_RcBBoxDumpFile == 0) {
+        g_RcBBoxDumpFile = func_002ED670(name, g_RcFopenModeWriteText);
     }
 }
 
 void func_0018FB60(void) {
-    if (D_003135B0 != 0) {
-        func_002ED128(D_003135B0);
-        D_003135B0 = 0;
+    if (g_RcBBoxDumpFile != 0) {
+        func_002ED128(g_RcBBoxDumpFile);
+        g_RcBBoxDumpFile = 0;
     }
 }
 

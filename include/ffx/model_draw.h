@@ -136,7 +136,7 @@ struct Oef2Texture;
 void op_md_ref_nolight(OmdH *model, OpMdDrawReq *req, const struct Oef2Texture *envTex, float param);
 u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req);
 u8 *op_md_chara_path3(OmdH *model, OpMdDrawReq *req);
-u8 *op_md_draw_const_z(OmdH *model, OpMdDrawReq *req, s32 zVal, u32 alphaReg);
+u8 *op_md_draw_zbuf(OmdH *model, OpMdDrawReq *req, s32 zVal, u32 alphaReg);
 u8 *op1_md_draw(OmdH *model, OpMdDrawReq *req);
 
 #endif

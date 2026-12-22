@@ -268,7 +268,7 @@ void func_001D2958(int arg0)
 }
 
 extern s8 g_BtlSummoner;
-extern u8 D_00319400;
+extern u8 g_BtlCommandActor;
 extern s32 g_BtlMoveFrame;
 float MsDirTurn(BtlChr *c, float ang);
 
@@ -319,7 +319,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
         break;
     case 7:
         g_BtlMoveFrame = 4;
-        r = MsGetChrTargetInfo(D_00319400, 12, pos, 0, 0);
+        r = MsGetChrTargetInfo(g_BtlCommandActor, 12, pos, 0, 0);
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
     case 4:

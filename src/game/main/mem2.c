@@ -42,8 +42,8 @@ void Sg_MemSetRtAddr(s32 a);
 
 void *func_0011D678(s32 size)
 {
-    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&D_0058091C) : "$15", "memory");
-    Sg_MemSetRtAddr(D_0058091C);
+    __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&g_SgMemGetTmpRtAddr) : "$15", "memory");
+    Sg_MemSetRtAddr(g_SgMemGetTmpRtAddr);
     return Sg_MemGet(0, 0, 0xE, size, 0);
 }
 

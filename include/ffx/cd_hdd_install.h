@@ -45,7 +45,7 @@ extern u8 g_PrintfMaskMode;
 extern char g_PrintfLogPath[];
 extern char g_PrintfMaskString[];
 extern int g_CdSearchFileInfo[4];
-extern s8 D_0030DE68[8];
+extern s8 g_HddPassNameF[8];
 extern s8 g_HddPassNameR[8];
 
 int sceWrite(int fd, void *buf, int size);

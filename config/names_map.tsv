@@ -652,7 +652,7 @@ func_0011A438	Sg_SetUserName	ffxsym	agent-review	high	name checked against the C
 func_0011A460	Sg_GetViewerMode	ffxsym	agent-pc	high	pc@0x820640 returns viewer-mode byte tested by GetUserName2
 func_0011A470	Sg_GetUserName	switch	xport	high	sw@710042c270 via steam callgraph(high); steam@820720 callgraph agrees
 func_0011A480	Sg_GetUserName2	ffxsym	agent-pc	high	pc@0x820620 viewer mode gives fixed string else user name
-func_0011A4B8	SgStrdupD	switch	xport	high	sw@7100431a40 via bridge steam callgraph(high); steam@820420 callgraph+bridge agrees
+func_0011A4B8	Sg_InitViewerArgs	ps2	agent-review	high	resets the button and viewer modes, takes the user name from argv in debug mode; no string duplication
 func_0011A538	Sg_GetDBuffDC	switch	xport	high	sw@710042c300 via steam callgraph(high); steam@820640 xport agrees
 func_0011A558	Sg_GetScreenWidth	ps2	agent-review	high	name checked against the C body; returns D_00307F40 set by Sg_SetScreenWH width; Switch name
 func_0011A568	Sg_GetScreenHeight	ps2	agent-review	high	name checked against the C body; returns D_00307F44 set by Sg_SetScreenWH height; Switch name
@@ -687,7 +687,7 @@ func_0011AB90	Sg_EnableEffectMatrix	switch	order	low	sw@710042c870 gap=2 size=0.
 func_0011ABA8	Sg_SetPause	ffxsym	agent-pc	high	pc@0x821cb0 setter of flag Sg_GetPause reads
 func_0011ABB8	Sg_GetPause	switch	xport	high	sw@710042c8a0 via steam callgraph(high); steam@8206f0 xport agrees
 func_0011ABC8	Counters_Snapshot	ffxsym	agent-pc	high	pc@0x821a70 pending T0 added to counters[0], copy to snapshot struct
-func_0011AC78	TOInitFont1208	ffxsym	agent-review	high	name checked against the C body; pc@0x821aa0 clears 0x38-byte counter struct and T0; Switch bsim match
+func_0011AC78	Sg_ClearCounters	ps2	agent-review	high	clears g_SgCounters and T0_COUNT; no font involved
 func_0011ACC0	Sg_GetFuka	switch	callgraph2	high	sw@710042c940 votes=2 struct=1 size=0.86 strs=0; steam@820690(unnamed)
 func_0011AD00	Counters_Flush	ffxsym	agent-pc	high	pc@0x821a40 adds T0 to counters[0] and [i] if i!=-1; clears T0; returns 0
 func_0011AD50	Sg_SetKeepFps	switch	xport	high	sw@710042c9e0 via steam callgraph(high); steam@821c00 xport agrees
@@ -2757,12 +2757,12 @@ func_00158AA8	Native_b004_MovieClose_Poll	ffxsym	agent-pc	high	script native han
 func_00158D60	MovieStopAndRelease	ps2	agent-review	high	name checked against the C body; ends current movie for both modes and resets state
 func_00158E80	Native_b004_MovieClose_Result	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_b004_MovieClose_Result
 func_00158F48	Native_b005_DebugPrint	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_b005_DebugPrint
-func_00158FA8	Native_b006_DebugPrint	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_b006_DebugPrint
+func_00158FA8	Native_b006_MovieSetDolby	ps2	agent-review	high	sets the Dolby flag that selects the movie audio stream
 func_00159050	Native_b007_DebugPrint	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_b007_DebugPrint
 func_001590B0	Native_b008_DebugPrint	ffxsym	agent-review	high	slot 0 of 0xb008 in the ROM table; same id as FFX.exe
 func_00159120	Native_b008_DebugPrint_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_b008_DebugPrint_Poll
 func_00159148	MovieStartByName	ps2	agent-review	high	name checked against the C body; allocs task group+work, starts CD movie from file names
-func_00159368	Native_b008_DebugPrint_Result	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_b008_DebugPrint_Result
+func_00159368	Native_b008_MovieStartPath_Result	ps2	agent-review	high	builds the .sz/.dat names from the path argument and calls MovieStartByName
 func_00159688	rcuiSceneInit	switch	callgraph	high	sw@7100558cf0 votes=2 struct=2 size=0.96 strs=0
 func_001596C8	MovieStartById	ps2	agent-review	high	name checked against the C body; starts CD movie by id (0x2e camera movie) with flags
 func_00159A88	Native_b000_MovieStart	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_b000_MovieStart
@@ -3001,7 +3001,7 @@ func_0016A268	MsgExpandCodes	ffxsym	agent-pc	high	pc@0x776940 script message exp
 func_0016AA88	HddKabe_LoadImage	ffxsym	agent-pc	high	pc@0x775720 (img,&w,&h) palette 16x16 then PSMT8 picture to GS
 func_0016AB78	MenuRecordCondition	ffxsym	agent-pc	high	pc@0x774a50 i16 +0x20 table fn, mode +0x2b 0 wants zero, 1 nonzero
 func_0016AC00	menu_list_draw	ffxsym	agent-pc	high	pc@0x76f850 Sg_PacketGetPtr, per record sprites, DMA send
-func_0016B4E0	movie_end	ffxsym	agent-pc	high	pc@0x770340 clears 17 menu words, calls leave hook and clears it; was TOMenuMainHelpSleep (medium)
+func_0016B4E0	SaMenu_End	ps2	agent-review	high	clears the SaMenu globals and leaves its task group; no movie involved
 func_0016B5B0	SaMenu_loadSbinTextures	ffxsym	agent-pc	high	pc@0x775ed0 palettes 16x16 then images by bpp 4/8/16/24 psm 0x14/0x13/2/1
 func_0016B7D8	SetFileTables	ffxsym	agent-pc	high	pc@0x776f00 list/count/rect/text/pair pointers from data header words
 func_0016B838	ResetRecords	ffxsym	agent-pc	high	pc@0x774740 per record +0x114/+0x116 = +0x120/+0x122, floats zeroed
@@ -3445,7 +3445,7 @@ func_00173808	yiSetColorShift	ffxsym	agent-review	high	name checked against the 
 func_00173818	yiGetColorShift	ffxsym	agent-review	high	name checked against the C body; pc@0x9088f0 copies color-shift global out
 func_00173888	yiGetFogColor	ffxsym	agent-pc	high	pc@0x908980 fog colour bytes clamped via colour scale/offset when status bit 2
 func_001739D0	yiSetFogParam	ffxsym	agent-pc	high	pc@0x90a350 near/far over scale to +0x148/14c, limit to +0x144 (x,y,z)
-func_00173A28	yiGetViewAdjust	ffxsym	agent-review	high	name checked against the C body; pc@0x908f20 copies the 16-word view adjust matrix out
+func_00173A28	yiGetFogCoef	ps2	agent-review	high	copies out the fog coefficients set by yiRender_setfogparam
 func_00173A38	yiSetFogColor	ffxsym	agent-pc	high	pc@0x90a2c0 stores four colour bytes of fog colour
 func_00173A70	yiRenderEnable	switch	callgraph2	high	sw@710052af30 votes=3 struct=2 size=0.97 strs=0
 func_00173A90	yiRenderDisable	switch	callgraph	high	sw@710052afa0 votes=2 struct=1 size=0.90 strs=0; steam@909e10 xport agrees
@@ -3576,8 +3576,8 @@ func_00180818	Yi_ReadFileChunked	ps2	agent-review	high	reads size in 0x40000 chu
 func_001808C8	Yi_FileSeek	ps2	agent-review	high	wrapper of lseek-like call
 func_001808E8	Yi_FileGetSize	ps2	agent-review	high	seeks end and back, returns size
 func_00180950	Yi_FileClose	ps2	agent-review	high	closes fd when >= 0
-func_00180968	Yi_LookupPackedFileName	ps2	agent-review	high	name checked against the C body; reads name from index of host file by group/idx
-func_00180A88	Yi_LoadPackedFile	ps2	agent-review	high	name checked against the C body; looks up name, opens, reads whole file to buf
+func_00180968	TkResolveMapFileName	ps2	agent-review	high	the function prints this name in its own debug string
+func_00180A88	TkReadMapFile	ps2	agent-review	high	the function prints this name in its own debug string
 func_00180B10	Yi_GetPackedFileSize	ps2	agent-review	high	name checked against the C body; looks up name, returns file size or -1
 func_00180B70	yiVifCtx_Clear	ps2	agent-review	high	name checked against the C body; zeroes 0x400 VU quadwords and state of VIF emulation context
 func_00180C58	yiExecVIFpacketUNPACK	ps2	agent-review	high	name checked against the C body; UNPACK handler called by yiExecVIFpacket (vl/vn cases)
@@ -3857,7 +3857,7 @@ func_001956B0	rcbgModelSetAlpha	ffxsym	agent-pc	high	pc@0x928460 writes alpha by
 func_00195758	rcbgModelDraw	switch	xport	high	sw@7100544d30 via steam callgraph(high); steam@928020 callgraph agrees
 func_00195898	rcbgModelGetPrimHeader	switch	xport	high	sw@7100545490 via bridge steam callgraph(high)
 func_001958F0	rcbgModelGetPrim	ffxsym	agent-pc	high	pc@0x9282a0 prim header + 1
-func_00195948	rcbgModelSetTexReg	ffxsym	agent-pc	high	pc@0x9284d0 GS reg record (page<<17
+func_00195948	rcbgModelSetTestReg	ps2	agent-review	high	writes GS register 0x47 (TEST_1), not a texture register
 func_001959A0	rcbgModelFToS0	switch	callgraph	high	sw@7100545500 votes=2 struct=1 size=0.93 strs=0
 func_00195A20	rcbgModelDump	switch	strings	high	sw@7100545610 strs=1/1 score=1.00 e.g.'%d:%d,%d'; steam@928180 strings+bridge agrees
 func_00195B00	rcbgGuideNew	switch	xport	high	sw@7100541460 via steam callgraph(high); steam@91d4e0 xport agrees
@@ -4229,7 +4229,7 @@ func_001A29F8	rcefTargetSetDelay	ffxsym	agent-pc	high	pc@0x924be0 stores u16 del
 func_001A2A08	rcefTargetGetDist	ffxsym	agent-pc	high	pc@0x924a00 slot distance
 func_001A2A38	rcefTargetGetAngle	ffxsym	agent-pc	high	pc@0x9249e0 slot angle
 func_001A2A58	rcefTargetGetHeight	ffxsym	agent-pc	high	pc@0x9249c0 slot height
-func_001A2A78	rcefGetVf00	ffxsym	agent-pc	high	pc@0x925020 copies constant vf00 vector to dst
+func_001A2A78	rcefGetTargetCenter	ps2	agent-review	high	copies g_RcefTargetGroup.center, not the VF00 constant
 func_001A2A90	rcefIsBattle	switch	xport	high	sw@7100556110 via steam callgraph(high); steam@92e620 xport agrees
 func_001A2AB0	rcefGetChrHandle	switch	xport	high	sw@7100556130 via steam callgraph(high); steam@92e1c0 callgraph agrees
 func_001A2AF8	rcuiMotionProc	switch	xport	high	sw@710055c730 via bridge steam callgraph(high)
@@ -5462,7 +5462,7 @@ func_001E6970	Native_7097_AtelRequestSystem	ffxsym	agent-review	high	slot 0 of 0
 func_001E6A10	Native_7097_AtelRequestSystem_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7097_AtelRequestSystem_Poll
 func_001E6A30	Native_703d_BtlCameraStateClear	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_703d_BtlCameraStateClear
 func_001E6A40	Native_703e_WaitBtlIdle_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_703e_WaitBtlIdle_Poll
-func_001E6C08	Native_7081_WaitLimitTypeCue_Poll	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7081_WaitLimitTypeCue_Poll
+func_001E6C08	Native_7081_WaitMainPhase_Poll	ps2	agent-review	high	done once g_BtlMainPhaseStarted is 1
 func_001E6C20	Native_703f_BtlRunEvent	ffxsym	agent-review	high	slot 0 of 0x703f in the ROM table; same id as FFX.exe
 func_001E6CD8	Native_703f_BtlRunEvent_Poll	ffxsym	agent-review	high	slot 1 of 0x703f in the ROM table; same id as FFX.exe
 func_001E6CF8	Clamp0To6	ffxsym	agent-pc	high	pc@0x7a86e0 clamps n to 0..6; used by message-window natives
@@ -5491,7 +5491,7 @@ func_001E7600	Native_70b8_BtlSetMenuSkipOn	ffxsym	agent-pc	high	script native ha
 func_001E7628	Native_70af_GetVoiceEventFlag	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70af_GetVoiceEventFlag
 func_001E7648	Native_70de_GetConfigSubTitle	ps2	agent-review	high	slot 3 of 0x70de in the ROM table; named from the code
 func_001E7668	Native_70e8_GetGil	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e8_GetGil
-func_001E76E0	Native_70ee_CalcLevelFromSum	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70ee_CalcLevelFromSum
+func_001E76E0	Native_70ee_PickCommandBySum	ps2	agent-review	high	returns command 0x30DE..0x30E2 by the sum of its two arguments
 func_001E7798	Native_70eb_BtlRandom	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70eb_BtlRandom
 func_001E77B8	Native_70e3_BtlAllocMemory	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e3_BtlAllocMemory
 func_001E7838	Native_7101_BtlGetDebugFull	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7101_BtlGetDebugFull
@@ -5690,7 +5690,7 @@ func_001EEBB8	Native_70c3_ChrGetTargetDir	ffxsym	agent-pc	high	script native han
 func_001EEC60	Native_70be_ChrGetDir	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70be_ChrGetDir
 func_001EED00	Native_70c6_GetEffectCameraWord	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c6_GetEffectCameraWord
 func_001EED28	Native_70c7_GetEffectCameraFloat	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70c7_GetEffectCameraFloat
-func_001EED50	Atel_GetBattleCountF	ffxsym	agent-pc	high	pc@0x7a3ac0 float getter of i32 at 0x112c900 (0x70f0)
+func_001EED50	Atel_GetFramesSinceActionF	ps2	agent-review	high	returns the frame counter that MsBattleProcess resets after an action
 func_001EED60	Native_710e_ReelFirstSetByte	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_710e_ReelFirstSetByte
 func_001EEE20	Native_711e_BtlGetCommand3029Count	ffxsym	agent-review	high	slot 3 of 0x711e in the ROM table; same id as FFX.exe
 func_001EEE30	Native_7017_ChrSetEffect7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7017_ChrSetEffect7
@@ -5700,8 +5700,8 @@ func_001EEFE0	Native_7084_ResetAfterImage	ffxsym	agent-pc	high	script native han
 func_001EF010	Native_7062_ChrSetEffect8	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7062_ChrSetEffect8
 func_001EF080	Native_7090_EtCriticalEffect	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7090_EtCriticalEffect
 func_001EF0D0	Native_70d3_ChrSetEffect7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d3_ChrSetEffect7
-func_001EF190	Native_70e5_SetOwnerEffect7	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e5_SetOwnerEffect7
-func_001EF228	Native_70e6_SetOwnerEffect8	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70e6_SetOwnerEffect8
+func_001EF190	Native_70e5_SetCommonEffect7	ps2	agent-review	high	script side of MsSetCommonEffect7
+func_001EF228	Native_70e6_SetCommonEffect8	ps2	agent-review	high	script side of MsSetCommonEffect8
 func_001EF2C0	Native_70d4_ChrSetEffect8	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_70d4_ChrSetEffect8
 func_001EF3B8	Native_705e_ResetBindEffect	ffxsym	agent-review	high	slot 3 of 0x705e in the ROM table; same id as FFX.exe
 func_001EF3E0	Native_7020_CheckStartEffect	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_7020_CheckStartEffect
@@ -6779,7 +6779,7 @@ func_002297A0	TkMn2DrawStatusBG	ffxsym	agent-pc	high	pc@0x8d4170 alpha=a>>5 grad
 func_00229820	TkMn2DrawOverDriveGauge	ps2	agent-review	high	name checked against the C body; gauge width cur/max*4096 with colour lerp, called from limit page overdrive; was TkMn2DrawCrossLimitParam (medium)
 func_002299A8	MenuPlayer_DrawFaceSlide	ffxsym	agent-pc	high	pc@0x8d32b0 face slide with TkMenuGetPlayerFromIndex lookups, fade alpha (0x1000-|t|)>>5
 func_00229AC8	MenuSummon_DrawFaceSlide	ffxsym	agent-pc	high	pc@0x8d34a0 same body with summon-index lookup; used in mode 1 of DrawPage
-func_00229BE8	MenuNameEntry_DrawCharFaceSlide	ffxsym	agent-review	high	name checked against the C body; pc@0x8d33b0 face slide without index lookups; one of two byte-copies on PC
+func_00229BE8	MenuNameEntry_DrawSummonFaceSlide	ps2	agent-review	high	used by the name entry for ids >= 8, the aeons
 func_00229CE8	MenuStatus_OffsetRect	ffxsym	agent-pc	high	pc@0x8d3220 rect copy moved by dx,dy, size from global when sized
 func_00229D58	DrawLimitPageOverDrive	ffxsym	agent-pc	high	pc@0x8d2270 overdrive page draw; hint confirmed, plates + limit bar + OD name
 func_00229F98	MenuStatus_DrawEquipPlate	ffxsym	agent-pc	high	pc@0x8d4540 two plates, status mes 5/6, weapon/armor names (chr,x)
@@ -6813,7 +6813,7 @@ func_0022BF10	MenuEquip_WindowIdle	ffxsym	agent-pc	high	pc@0x8cf950 window +8 ca
 func_0022BF20	MenuEquip_OpenWeaponWindow	ffxsym	agent-pc	high	pc@0x8cfc90 window over weapon kind list, extent 5, registered
 func_0022C008	TkMenuEquipClearWindow	ffxsym	agent-pc	high	pc@0x8cfd40 selectionStep=0, state=0 on the equip window
 func_0022C030	TkMenuEquipCloseWindow	ffxsym	agent-pc	high	pc@0x8cf970 close request and forget equip window
-func_0022C050	MenuEquip_IsAltMode	ffxsym	agent-pc	high	pc@0x8cfc30 returns alt-mode global != 0
+func_0022C050	MenuEquip_IsArmorMode	ps2	agent-review	high	nonzero while the armor list is selected instead of weapons
 func_0022C060	MenuEquip_PickItem	ffxsym	agent-pc	high	pc@0x8d0430 item id under cursor, 0xff when 0
 func_0022C0A0	TkMn2ArmsRefreshArms	switch	xport	high	sw@71004b69a0 via bridge steam callgraph(high); steam@8cfd40 callgraph+bridge agrees
 func_0022C430	TkMenuCtrlEquip	steam	strings	high	steam@8ceff0 strs=4/4 score=3.28 e.g.'KEEPHP:%d'
@@ -6908,21 +6908,21 @@ func_00232A38	TkMenuKaizouCloseWindow2	ffxsym	agent-pc	high	pc@0x8d57d0 close re
 func_00232A58	TkMenuCtrlKaizou	steam	callgraph	high	steam@8d5510 votes=4 struct=4 size=0.61 strs=0
 func_00232B58	MenuKaizou_InitList	ffxsym	agent-pc	high	pc@0x8d55e0 MsGetSaveWeaponList(-1,-1,0), trim count, InitStatusBG
 func_00232C10	MenuKaizou_Exit	ps2	agent-review	high	pc@0x8d5650 SetSaveParamAll, close window, AtelRegistCallbackQue2(ArmsRefreshArms)
-func_00232C88	MenuItem_CellTable	ffxsym	agent-pc	high	pc@0x8c4f80 U4Id4 table by target/language
-func_00232D30	MenuItem_CursorTable	ffxsym	agent-pc	high	pc@0x8c4ff0 Pt16 list by target/language
+func_00232C88	MenuNameEntry_GetCharInfo	ps2	agent-review	high	{default name id, max length} of the character being named
+func_00232D30	MenuNameEntry_CursorTable	ps2	agent-review	high	side column entries of the name entry by language
 func_00232DB8	MenuNameEntry_LoadLayout	ffxsym	agent-pc	high	pc@0x8c5050 GetCommonPlate 0xda/0xdb + SeqGetNum/Color layout
 func_00232F48	MenuNameEntry_Commit	ffxsym	agent-pc	high	pc@0x8c4e60 key entries copied into save name
 func_00233060	MenuNameEntry_ParseName	ps2	agent-review	high	splits a name string into the 32 typed-character entries of the name entry
 func_00233110	MenuNameEntry_LoadDefaultName	ps2	agent-review	high	loads the default name of the character (by language) into the name entry
-func_002331A8	MenuItem_DrawTargetFace	ffxsym	agent-pc	high	pc@0x8c3ec0 StatusBG + face by target >=8
+func_002331A8	MenuNameEntry_DrawTargetFace	ps2	agent-review	high	draws the face of the character or aeon being named
 func_00233280	MenuNameEntry_OpenCharWindow	ffxsym	agent-review	high	name checked against the C body; pc@0x8c43f0 window with chr arg stored, face draw
 func_00233328	MenuItem_DrawCellCursor	ffxsym	agent-pc	high	pc@0x8c4a90 cursor when side column flag ==1
 func_00233398	MenuItem_DrawTargetNames	ffxsym	agent-pc	high	pc@0x8c4030 per cursor-table name with plate and cursor
 func_00233520	MenuItem_IsUsable2	ffxsym	agent-pc	high	pc@0x8c3550 lists 4 and 3-with-target use key-use flag
 func_00233560	MenuNameEntry_RegistWindow	ffxsym	agent-pc	high	pc@0x8c4450 allocs window with name entry callbacks, registers
 func_002335E0	MenuNameEntry_KeyRowCount	ps2	agent-review	high	rows of the character grid by language
-func_00233698	MenuItem_CursorCount	ffxsym	agent-pc	high	pc@0x8c5030 entries of CursorTable before terminator
-func_002336E8	MenuItem_SetCell	ffxsym	agent-pc	high	pc@0x8c5260 cell = x + 15*y
+func_00233698	MenuNameEntry_CursorCount	ps2	agent-review	high	entries of MenuNameEntry_CursorTable before the terminator
+func_002336E8	MenuNameEntry_SetCell	ps2	agent-review	high	cell of the character grid = column + 15 * row
 func_00233700	MenuNameEntry_TypeKey	ps2	agent-review	high	character under the cursor into the first empty entry
 func_00233890	MenuNameEntry_DeleteKey	ffxsym	agent-pc	high	pc@0x8c44d0 clears last key-use entry
 func_002338D0	MenuNameEntry_WindowCtrl	ffxsym	agent-pc	high	pc@0x8c3580 name entry control state machine
@@ -6957,8 +6957,8 @@ func_00235230	MenuConfig_SetEnglish	ffxsym	agent-pc	high	pc@0x8caff0 MsSetSaveCo
 func_00235250	MenuConfig_GetHdd	ffxsym	agent-pc	high	pc@0x8cb020 selection=!bit13, enabled via hdd status
 func_002352C8	MenuConfig_SetHdd	ffxsym	agent-pc	high	pc@0x8cb060 bit13 = selection==0, TkRefreshHDD
 func_00235320	MenuConfig_GetRow	ps2	agent-review	high	pc@0x8cbaa0 returns row pointer list[i]; PC GetDerefU32_008cbaa0
-func_00235338	MenuParty_CursorPrev	ffxsym	agent-pc	high	pc@0x8cba60 cursor back with wrap to enabled slot
-func_00235390	MenuParty_CursorNext	ffxsym	agent-pc	high	pc@0x8cba20 cursor forward with wrap to enabled slot
+func_00235338	MenuConfig_CursorPrev	ps2	agent-review	high	moves g_TkMenuConfigCursor
+func_00235390	MenuConfig_CursorNext	ps2	agent-review	high	moves g_TkMenuConfigCursor
 func_002353F0	TkMenuCtrlConfig	steam	callgraph	high	steam@8cb0b0 votes=2 struct=3 size=0.89 strs=0
 func_00235718	MenuConfig_DrawOptionRow	ffxsym	agent-pc	high	pc@0x8cbae0 title, options centred, cursor, help per row
 func_002359F8	MenuConfig_DrawRows	ffxsym	agent-pc	high	pc@0x8cbab0 loop rows calling DrawOptionRow
@@ -7042,47 +7042,47 @@ func_002394F8	MenuWShop_InitList	ffxsym	agent-pc	high	pc@0x8d94a0 flag if empty 
 func_00239638	MenuWShop_ClampSubWindow1	ffxsym	agent-pc	high	pc@0x8d8450 clamp cursor/scroll, restart window
 func_002397B0	MenuWShop_CloseSubWindow4	ffxsym	agent-pc	high	pc@0x8d7670 close D_00693FE0 (0x0186ab00), draw cleared
 func_002397D8	MenuWShop_OpenSubWindow4	ffxsym	agent-pc	high	pc@0x8d83e0 alloc window kept in D_00693FE0, layer 1, update/draw/canClose set, registered
-func_00239840	MenuWShop_Ctrl	ffxsym	agent-pc	high	pc@0x8d6e40 weapon shop step: TkCdSize file 0x2f parts 0/2/4, reads, then list/sell states
+func_00239840	TkMenuCtrlWShop	ps2	agent-review	high	step function of the weapon shop: TkMn2GetWShopPos layout, weapon lists; sibling of TkMenuWShopCloseAll
 func_0023A110	TkMenuWShopDrawDebug	ps2	agent-review	high	name checked against the C body; kick packets then debug overlay func_0023A298
 func_0023A1B8	TkMenuWShopCloseAll	ps2	agent-review	high	name checked against the C body; closes sub window 4, TkMsSetSaveParamAll, stops two scenes
 func_0023A1F8	TkMenuDebugPrintTaskState	ps2	agent-review	high	name checked against the C body; debug printf of a label and task state
 func_0023A250	TkMenuDebugPrintProcState	ps2	agent-review	high	name checked against the C body; debug printf of a label and V5Proc state
 func_0023A298	TkMenuWShopDebugDraw	ps2	agent-review	high	name checked against the C body; debug overlay: pad, timers, window states of the weapon shop windows
 func_0023A450	TkMn2GetIShopPos	switch	strings	high	sw@71004c90d0 strs=42/42 score=39.00 e.g.'pos_cgilshape1'; steam@8db060 strings+bridge agrees
-func_0023A8C8	MenuWShop_Start	ffxsym	agent-pc	high	pc@0x8da7a0 OpenWindow3, command window texts 0x16..0x18 via sub-cmd open, tutorial windows = 0
+func_0023A8C8	MenuIShop_Start	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
 func_0023A960	MenuShop_Price	ffxsym	agent-pc	high	pc@0x8db3b0 excel gil * shop ratio / 100, at least 1
 func_0023A9C0	MenuShop_SellPrice	ffxsym	agent-pc	high	pc@0x8db400 quarter-or-one of the excel gil word
-func_0023AA00	MenuWShop_CountSlots	ffxsym	agent-pc	high	pc@0x8db440 count ids before first 0/0xff among 16 -> count global
+func_0023AA00	MenuIShop_CountSlots	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
 func_0023AA90	MenuShop_BuyWindowCtrl	ffxsym	agent-pc	high	pc@0x8d9bd0 buy amount ctrl: MsGetGIL/price, max 99-owned, +-1/+-10, MsSaveItemUse, MsPayGIL
 func_0023ACD0	MenuShop_DrawBuySellPanel	ffxsym	agent-pc	high	pc@0x8d9fe0 kicks then buy/sell panel with count, count+owned, price, gil
 func_0023AD40	MenuShop_OpenBuyWindow	ffxsym	agent-pc	high	pc@0x8da860 item shop buy-amount window kept in D_0069412C (0x0186ac3c)
-func_0023AE10	TkMenuWShopCloseWindow	ffxsym	agent-pc	high	pc@0x8d9b10 close D_0069412C, draw = 0, forget
+func_0023AE10	TkMenuIShopCloseWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
 func_0023AE38	MenuShop_SellWindowCtrl	ffxsym	agent-pc	high	pc@0x8d9e20 sell amount ctrl: +-1/+-10 within owned, state machine
 func_0023B040	MenuShop_DrawSellPanel	ffxsym	agent-pc	high	pc@0x8da730 buy/sell panel with negated price and owned - count
 func_0023B0B8	MenuShop_OpenSellWindow	ffxsym	agent-pc	high	pc@0x8daa00 item shop sell-amount window kept in D_00694130 (0x0186ac40)
-func_0023B198	TkMenuWShopCloseWindow2	ffxsym	agent-pc	high	pc@0x8d9bb0 close D_00694130
-func_0023B1C0	MenuWShop_BuyWindowCtrl	ffxsym	agent-pc	high	pc@0x8d9da0 list ctrl while sub-cmd busy, then help of the item under the cursor
+func_0023B198	TkMenuIShopCloseWindow2	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023B1C0	MenuIShop_BuyWindowCtrl	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
 func_0023B238	MenuShop_CanBuy	ffxsym	agent-pc	high	pc@0x8dab30 owned < 99 and price <= gil
 func_0023B298	MenuShop_DrawRow	ffxsym	agent-pc	high	pc@0x8dac70 row frame, price, item name greyed by !CanBuy
 func_0023B3E0	MenuShop_DrawRows	ffxsym	agent-pc	high	pc@0x8dabf0 loop of MenuShop_DrawRow over the visible rows, y step
-func_0023B488	MenuWShop_BuyListCursor	ffxsym	agent-pc	high	pc@0x8dab70 cursor at row (selection - firstRow) * 0x20 for the buy list
-func_0023B4C8	MenuWShop_BuyListDraw	ffxsym	agent-pc	high	pc@0x8da050 buy list draw: plates, item count, scroll bar
-func_0023B708	MenuWShop_OpenSelWindow	ffxsym	agent-pc	high	pc@0x8da8f0 list window kept in D_00694124 (0x0186ac34), 10 rows, itemCount from the shop count
-func_0023B7B8	MenuWShop_CloseSelWindow	ps2	agent-review	high	closes the window of MenuWShop_OpenSelWindow (D_00694124); not the tutorial
-func_0023B7F0	MenuWShop_RestartSelWindow	ps2	agent-review	high	restarts the window of MenuWShop_OpenSelWindow
-func_0023B810	MenuWShop_SellWindowCtrl	ffxsym	agent-pc	high	pc@0x8d9df0 sell list ctrl while sub-cmd busy
+func_0023B488	MenuIShop_BuyListCursor	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023B4C8	MenuIShop_BuyListDraw	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023B708	MenuIShop_OpenSelWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023B7B8	MenuIShop_CloseSelWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023B7F0	MenuIShop_RestartSelWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023B810	MenuIShop_SellWindowCtrl	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
 func_0023B838	MenuItem_DrawRow	ffxsym	agent-pc	high	pc@0x8daf50 list row: plate, owned count, item name
 func_0023B940	MenuItem_DrawRowPairs	ffxsym	agent-pc	high	pc@0x8daea0 two-column rows, one row pair per step
-func_0023BA20	MenuWShop_SellWindowCursor	ffxsym	agent-pc	high	pc@0x8dae00 two-column cursor: odd rows right, (selection/2 - firstRow) rows
-func_0023BAA0	MenuWShop_DrawSellWindow	ffxsym	agent-pc	high	pc@0x8da470 two-column sell list draw with scroll and cursor
-func_0023BC30	MenuWShop_UsableByte	ffxsym	agent-pc	high	pc@0x8d9b00 (list, i) returns byte +3 of the item list entry
-func_0023BC48	MenuWShop_OpenSellWindow	ffxsym	agent-pc	high	pc@0x8da950 window over inventory list, kept in D_00694128 (0x0186ac38)
-func_0023BD00	MenuWShop_CloseSellWindow	ps2	agent-review	high	closes the window of MenuWShop_OpenSellWindow (D_00694128); not the tutorial
-func_0023BD40	MenuWShop_RestartSellWindow	ps2	agent-review	high	restarts the window of MenuWShop_OpenSellWindow
-func_0023BD68	MenuWShop_DrawGil	ps2	agent-review	high	name checked against the C body; draw of the gil panel window: MsGetGIL then gil plate
-func_0023BDD0	MenuWShop_OpenWindow3	ffxsym	agent-pc	high	pc@0x8da9c0 gil window kept in D_00694120 (0x0186ac30), layer 2 group 3
-func_0023BE40	TkMenuWShopCloseWindow3	ffxsym	agent-pc	high	pc@0x8d9b90 close D_00694120
-func_0023BE68	TkMenuCtrlWShop	steam	callgraph	high	steam@8d95d0 votes=8 struct=10 size=0.83 strs=0
+func_0023BA20	MenuIShop_SellWindowCursor	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BAA0	MenuIShop_DrawSellWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BC30	MenuIShop_UsableByte	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BC48	MenuIShop_OpenSellWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BD00	MenuIShop_CloseSellWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BD40	MenuIShop_RestartSellWindow	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BD68	MenuIShop_DrawGil	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BDD0	MenuIShop_OpenWindow3	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BE40	TkMenuIShopCloseWindow3	ps2	agent-review	high	item shop (TkMn2GetIShopPos layout, item help and prices); was named after the weapon shop
+func_0023BE68	TkMenuCtrlIShop	ps2	agent-review	high	step function of the item shop: TkMn2GetIShopPos layout, item lists; sibling of TkMenuIShopCloseAll
 func_0023C3E8	TkMenuIShopDrawDebug	ps2	agent-review	high	name checked against the C body; kick packets then debug overlay func_0023C4B8
 func_0023C468	TkMenuIShopCloseAll	ps2	agent-review	high	name checked against the C body; closes gil window and sub-cmd window, stops three scenes
 func_0023C4B8	TkMenuIShopDebugDraw	ps2	agent-review	high	name checked against the C body; debug overlay with item shop windows' states
@@ -7385,7 +7385,7 @@ func_0024CBD8	TOAmapGetItemType	switch	xport	high	sw@71004cbba0 via steam callgr
 func_0024CBF0	TOAmapGetItemValue	switch	order	low	sw@71004cbbc0 gap=1 size=0.84 struct=0
 func_0024CC08	TkCalcImportantListMax	switch	xport	high	sw@71004cbbe0 via steam callgraph(high); steam@8c6760 callgraph agrees
 func_0024CC70	TkMenuItemImportantRefresh	switch	xport	high	sw@71004cbc60 via steam callgraph(high); steam@8c8b70 callgraph agrees
-func_0024CD68	MenuItem_GetRows	ffxsym	agent-pc	high	pc@0x8c8a00 returns g_TkMenuItemRows (0x186a38c) set by the ability list builder
+func_0024CD68	MenuAbility_GetRows	ps2	agent-review	high	row count set by MenuAbility_RefreshList
 func_0024CD78	MenuAbility_RefreshList	ffxsym	agent-pc	high	pc@0x8c6800 MsMenuStatusNum(0,0) commands learnt, MP cost vs MP, rows count
 func_0024CF20	TkGetAbilityMapIdFromItemId	ffxsym	agent-pc	high	pc@0x8c67e0 TkMsGetRomItem record sphere/ability index byte; hint confirmed
 func_0024CF40	MenuItem_Less	ffxsym	agent-pc	high	pc@0x8c6a60 returns a < b signed
@@ -7605,7 +7605,7 @@ func_00259E98	AbmapSpreadPlyTags	ffxsym	agent-pc	high	pc@0xa5a4b0 placement rese
 func_0025A0C8	AbmapSetChrMarker	ffxsym	agent-review	high	name checked against the C body; pc@0xa5a990 marker xy,0,1 from node and radius
 func_0025A158	abmap_load_cd_file	ps2	agent-review	high	name checked against the C body; reads file id+8 through GetCD vtable
 func_0025A1C8	AbmapCalcBounds	ffxsym	agent-pc	high	pc@0xa5ae40 min/max of node x -/+ w/2 into limits
-func_0025A340	AbmapCollectNodeLinks	ffxsym	agent-pc	high	pc@0xa5b140 builds the per-node link lists; was eiAbmStart (string-only match); was eiAbmStart (high)
+func_0025A340	setSpheConePrim	ps2	agent-review	high	the function prints this name in its own debug string
 func_0025A478	abmap_copy_bytes	ps2	agent-review	high	name checked against the C body; byte copy returning src end
 func_0025A4B0	LoadAbmap	ffxsym	agent-pc	high	pc@0xa45570 fh exact; file by menu bits 14..15, counts, nodes, links
 func_0025A730	LoadSaveAbmap	ffxsym	agent-pc	high	pc@0xa49590 fh exact; restores nodes, links, positions from save
@@ -7621,7 +7621,7 @@ func_0025AFA0	abmap_menu_show_window	ps2	agent-review	high	name checked against 
 func_0025AFC0	abmap_menu_hide_window	ps2	agent-review	high	name checked against the C body; clears window visible
 func_0025AFE0	abmap_menu_get_selected_entry	ps2	agent-review	high	name checked against the C body; entries[selection] of a window
 func_0025B010	abmap_menu_activate_window	ps2	agent-review	high	name checked against the C body; shows window with cursor, sets active slot and choice handler
-func_0025B050	abmap_menu_add_entry	ps2	agent-review	high	name checked against the C body; appends entry, enables scrollbar when more than page
+func_0025B050	addMenuPrim	ps2	agent-review	high	the function prints this name in its own debug string
 func_0025B108	abmap_menu_update_windows	ps2	agent-review	high	name checked against the C body; calls update callback of each window
 func_0025B160	AbmapPadCtrl	ffxsym	agent-pc	high	pc@0xa583e0 active panel page up/down and cursor up/down with scroll anim
 func_0025B4E0	AbmapDrawPadArrow	ffxsym	agent-review	high	name checked against the C body; pc@0xa4f290 (item, top, x) cursor arrow at selection row; suffix stripped
@@ -7755,6 +7755,7 @@ func_00266E08	pppCallbackListRun	ps2	agent-review	high	name checked against the 
 func_00266EA0	pppCallbackListInit	ps2	agent-review	high	name checked against the C body; circular list head init, count and frame 0
 func_00266EB8	pppCallbackListAdd	ps2	agent-review	high	name checked against the C body; inserts node with callback/context at list head
 func_00266EE8	pppCallbackListRemove	ps2	agent-review	high	name checked against the C body; unlinks node, decrements count
+func_00266F48	dump_pobj	ps2	agent-review	high	the function prints this name in its own debug string
 func_00266FA0	pppMemAlloc	switch	xport	high	sw@71002d7db0 via steam callgraph(high); steam@716b10 xport agrees
 func_00267028	pppMemFree	ffxsym	agent-pc	high	pc@716a90 frees from main or sub heap by pointer; pair of pppMemAlloc
 func_00267070	pppPartCall10	ffxsym	agent-pc	high	pc@712e40 calls onStart (+0x10) of each program record
@@ -8458,9 +8459,9 @@ func_00297F40	op_event_effect_free	switch	strings	high	sw@71003eeba0 strs=1/1 sc
 func_00297F70	op_et_eff	switch	xport	high	sw@71003eebe0 via steam callgraph(high); steam@7fc200 xport agrees
 func_002981C0	op_et_eff_off_signal	switch	xport	high	sw@71003eefd0 via steam callgraph(high); steam@7fc370 xport agrees
 func_00298230	op_et_eff_send_signal	ps2	agent-review	high	name checked against the C body; sets event signal bits of eff status and logs; Switch name from hint
-func_002982B0	op_et_eff_signal_and	ffxsym	agent-review	high	name checked against the C body; pc@7fc490 events &= mask of eff status found by id
-func_00298330	op_et_eff_flags_or	ffxsym	agent-review	high	name checked against the C body; pc@7fc510 eff status flags
-func_002983B0	op_et_eff_flags_and	ffxsym	agent-review	high	name checked against the C body; pc@7fc4d0 eff status flags &= mask by id
+func_002982B0	op_et_eff_send_andsignal	ps2	agent-review	high	the function prints this name in its own debug string (without op_, as op_et_eff does)
+func_00298330	op_et_eff_send_common_signal	ps2	agent-review	high	the function prints this name in its own debug string (without op_)
+func_002983B0	op_et_eff_send_common_andsignal	ps2	agent-review	high	the function prints this name in its own debug string (without op_)
 func_00298438	op_et_chr_draw_set	ffxsym	agent-pc	high	pc@7fc0c0 set/clear bit0 of chr draw flags, returns old; hide arg
 func_002984D8	op_et_chr_draw_on	ffxsym	agent-pc	high	pc@7fc060 draw_set(key,0)
 func_002984F8	op_et_chr_draw_off	ffxsym	agent-pc	high	pc@7fc000 draw_set(key,1)
@@ -8478,7 +8479,7 @@ func_002987E8	opus_get_chr_status_index	switch	xport	high	sw@71003ed770 via stea
 func_002989C8	op_et_chr_slot	ffxsym	agent-pc	high	pc@7fead0 low byte if top bits set else record by index, else first with handle
 func_00298A48	opus_get_chr_status_index_by_chrno	switch	xport	high	sw@71003ef730 via bridge steam callgraph(high); steam@7fe9c0 callgraph+bridge agrees
 func_00298A80	op_et_chr_count_same_no	ffxsym	agent-pc	high	pc@7feb20 counts records sharing the chr number of handle
-func_00298AF0	opus_chr_index_map	ffxsym	agent-pc	high	pc@7fe450 builds old-to-new index map from handle places, counts changed
+func_00298AF0	opus_check_chr_status_en	ps2	agent-review	high	the function prints this name in its own debug string
 func_00298BB8	opus_change_chr_status_en	ffxsym	agent-review	high	name checked against the C body; pc@7fe0f0 applies index map to chr status and drawoff tables
 func_00298CA0	opus_change_chrhd_ffx_to_battle	ffxsym	agent-pc	high	pc@7fe200 MsGetChrHandle handles, dup clear, three remaps
 func_00298D80	opus_change_chrhd_battle_to_ffx	ffxsym	agent-pc	high	pc@7fe1a0 move battle handles to extra slots then remaps; hint rejected; was op_et_weapon_free_all (low)
@@ -8825,10 +8826,10 @@ func_002B3708	op_view_screen_set	ffxsym	agent-pc	high	pc@0x7ec990 same view-scre
 func_002B37C0	ops_init_spr	ffxsym	agent-pc	high	pc@0x7e6c30 resets scratch stack bases and top index; called with ops_init_work/op_init_draw
 func_002B37F8	op_pad_set	switch	xport	high	sw@71003cb320 via steam callgraph(high); steam@7e6520 xport agrees
 func_002B3888	op_spr_alloc	ffxsym	agent-pc	high	pc@0x7e6a00 pushes scratch stack mark by n, error on overflow
-func_002B3938	op_spr_alloc_tail	ps2	agent-review	high	name checked against the C body; same allocator growing downward from the scratch end (tail stack)
+func_002B3938	op_spr_rev_alloc	ps2	agent-review	high	the function prints this name in its own debug string
 func_002B39C0	op_spr_free	ffxsym	agent-pc	high	pc@0x7e6a60 pops top mark checking size n
-func_002B3A48	op_spr_free_tail	ps2	agent-review	high	name checked against the C body; release counterpart for the tail stack
-func_002B3AC8	op_spr_check_tail	ps2	agent-review	high	name checked against the C body; returns -1 when n bytes would not fit the tail stack
+func_002B3A48	op_spr_rev_free	ps2	agent-review	high	the function prints this name in its own debug string
+func_002B3AC8	op_spr_rev_check	ps2	agent-review	high	check counterpart of op_spr_rev_alloc/op_spr_rev_free
 func_002B3B08	op_spr_check	ffxsym	agent-review	high	name checked against the C body; pc@0x7e6a30 end - n vs top mark returns 0/-1 as FFX op_spr_check
 func_002B3B48	op_file_read_power	switch	callgraph	medium	sw@71003cb4d0 votes=1 struct=1 size=0.83 strs=0
 func_002B3B88	op_file_read	switch	callgraph	high	sw@71003cb510 votes=2 struct=1 size=0.81 strs=1
@@ -8918,7 +8919,7 @@ func_002C5E88	op_md_one8	switch	strings	high	sw@71003d1d50 strs=1/1 score=1.00 e
 func_002C7CE0	op_md_one8_fog	switch	strings	high	sw@71003d2140 strs=1/1 score=1.00 e.g.'(op)op_md0_onef() light no support !'; steam@a6c8b0 strings+bridge agrees
 func_002C9B78	op_md_chara_path3	ffxsym	agent-review	high	name checked against the C body; pc@0xa6a3a0 ambient colour + lights, callers opu_mdc/op1_mdc_draw
 func_002CA930	op_md_ref_nolight	ffxsym	agent-pc	high	pc@0xa6a6a0 (obj,init,tex,scale) env-mapped draw, caller op1_mdc_ref_nolight
-func_002CBCC0	op_md_draw_const_z	ps2	agent-review	high	name checked against the C body; draw with every vertex z set to a given value and alpha reg
+func_002CBCC0	op_md_draw_zbuf	ps2	agent-review	high	the function prints this name in its own debug string (md_draw_zbuf)
 func_002CD590	op_shape_draw	ps2	agent-review	high	name checked against the C body; draws shape packets (sprite/quad transform), caller AtelExecDrawShape
 func_002CEC08	op_shape_draw_at	ps2	agent-review	high	name checked against the C body; builds matrix from position, single matrix, calls shape draw
 func_002CEC98	op_shape_draw_at_dual	ps2	agent-review	high	name checked against the C body; builds matrix from position, both matrices, calls dual draw
@@ -8964,6 +8965,7 @@ func_002D0AF0	op_matrix_light4_vector	ffxsym	agent-review	high	name checked agai
 func_002D0EC8	op_normal_light44_ffx	ffxsym	agent-review	high	name checked against the C body; pc@0xa6cf10 light to omdlight then matrix_light4_vector, small wrapper
 func_002D0F10	op_md_white_vectors	ffxsym	agent-pc	high	pc@0xa6cf70 fills count vectors with (1,1,1,1)
 func_002D1D68	TkBusyWait	ps2	agent-review	high	name checked against the C body; increments a counter n times
+func_002D1DB0	TkPowerOffThread	ps2	agent-review	high	waits on the power-off semaphore, parks the disk and powers off
 func_002D1F18	TkGetThreadId	ps2	agent-review	high	name checked against the C body; returns thread id of clamped slot
 func_002D1F48	TkSetThreadFunc	ps2	agent-review	high	name checked against the C body; registers per-slot callback run by TkThreadEntry
 func_002D1FB8	TkSignalThreadSema	ps2	agent-review	high	name checked against the C body; SignalSema of slot semaphore
@@ -9107,7 +9109,7 @@ func_002D5F98	SndSetSoundMode	switch	xport	high	sw@710048c360 via steam callgrap
 func_002D5FE8	SndGetSoundMode	ps2	agent-review	high	name checked against the C body; returns byte written by SndSetSoundMode (g_SndSoundMode)
 func_002D5FF8	SndSetSoundType	ffxsym	agent-pc	high	pc@0x8871c0 clamp(t,0,1) into byte
 func_002D6020	SndGetSoundType	ffxsym	agent-pc	high	pc@0x886440 returns byte set by SndSetSoundType
-func_002D6030	SndSetMusicMute	ffxsym	agent-pc	high	pc@0x887160 clears music mute byte
+func_002D6030	SndClearMusicMute	ps2	agent-review	high	only clears g_SndMusicMute; takes no argument
 func_002D6040	SndClearMusicClearQue	ffxsym	agent-pc	high	pc@0x885dc0 count 0 and zero 17 entries
 func_002D6080	SndPushMusicClearQue	ps2	agent-review	high	name checked against the C body; appends (music id, frames+2) entry to the 17-entry clear queue
 func_002D60B0	SndPushSepClearQue	ps2	agent-review	high	name checked against the C body; appends SE entry (id -1, arg, frames+2) to the clear queue

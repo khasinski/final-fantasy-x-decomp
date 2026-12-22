@@ -156,7 +156,7 @@ void Ch_SetShadeIDRelation(Chr *chr, float v, s32 frames)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p != chr && p->p1A8 == chr) {
             Ch_SetShadeID(p, v, frames);
         }

@@ -6,19 +6,19 @@
 #include "ffx/chr_gs_packet.h"
 
 void AtelClearLoveParamDisable(void) {
-    D_0058E440 = 0;
+    g_AtelLoveParamDisable = 0;
 }
 
 u32 AtelGetLoveParamDisable(void) {
-    return D_0058E440;
+    return g_AtelLoveParamDisable;
 }
 
 void AtelSetLoveParamDisable(int bit, int on) {
     if (bit < 8) {
         if (on) {
-            D_0058E440 |= 1 << bit;
+            g_AtelLoveParamDisable |= 1 << bit;
         } else {
-            D_0058E440 &= ~(1 << bit);
+            g_AtelLoveParamDisable &= ~(1 << bit);
         }
     }
 }
@@ -62,18 +62,18 @@ void AtelAllClearBindMask(void) {
 }
 
 int func_00138738(void) {
-    int n = D_00325A34;
+    int n = g_TkMenuSummonLinkDummy;
 
-    n += D_003258F4;
-    n += D_00326404;
-    n += D_00325A94;
-    n += D_0032586C;
-    n += D_00325ABC;
-    n += D_00325D54;
-    n += D_00326024;
-    n += D_0032605C;
-    n += D_00326164;
-    n += D_0032631C;
+    n += g_TkMenuEquipLinkDummy;
+    n += g_TkMenuLoadLinkDummy;
+    n += g_TkMenuLimitLinkDummy;
+    n += g_TkMenuStatusLinkDummy;
+    n += g_TkMenuKaizouLinkDummy;
+    n += g_TkMenuNameEntryLinkDummy;
+    n += g_TkMenuConfigLinkDummy;
+    n += g_TkMenuWShopLinkDummy;
+    n += g_TkMenuIShopLinkDummy;
+    n += g_TkMenuTutoLinkDummy;
     return n;
 }
 
@@ -88,21 +88,21 @@ void AtelRegistBattleEndMovieFadeout(int a, int b, int c) {
 }
 
 void AtelClearSepQueue(void) {
-    D_0058E940 = 0;
+    g_AtelSepQueueCount = 0;
 }
 
 void AtelPushSepQueue(int a, int b) {
-    int i = D_0058E940;
+    int i = g_AtelSepQueueCount;
 
     g_AtelSepQueueIds[i] = a;
     g_AtelSepQueueFades[i] = b;
-    D_0058E940 = i + 1;
+    g_AtelSepQueueCount = i + 1;
 }
 
 void Atel_FadeOutQueuedSeps(void) {
     int i;
 
-    for (i = 0; i < D_0058E940; i++) {
+    for (i = 0; i < g_AtelSepQueueCount; i++) {
         SndSepVolumeFadeOut(g_AtelSepQueueIds[i], g_AtelSepQueueFades[i]);
     }
     AtelClearSepQueue();
@@ -216,27 +216,27 @@ void AtelSetInWater(int v) {
 }
 
 int AtelGetEffectState(void) {
-    return D_0058E408;
+    return g_AtelEffectState;
 }
 
 void AtelSetEffectState(int v) {
-    D_0058E408 = v;
+    g_AtelEffectState = v;
 }
 
 void AtelClearSepGroupMask(void) {
-    D_0058E932 = 0;
+    g_AtelSepGroupMask = 0;
 }
 
 void AtelClearSepGroup(int bit) {
-    D_0058E932 &= ~(1 << bit);
+    g_AtelSepGroupMask &= ~(1 << bit);
 }
 
 void AtelSetSepGroup(int bit) {
-    D_0058E932 |= 1 << bit;
+    g_AtelSepGroupMask |= 1 << bit;
 }
 
 int AtelGetSepGroupMask(void) {
-    return D_0058E932 | 1;
+    return g_AtelSepGroupMask | 1;
 }
 
 int AtelGetMenuExecStatus(void) {
@@ -752,12 +752,12 @@ int AtelScaleSepFadeFrames(int n) {
     return n;
 }
 
-extern s32 D_0030B8C4;
+extern s32 g_AtelSepLoadCount;
 typedef struct {
     s32 id;
     u32 flags;
 } BgSepEntry;
-extern BgSepEntry D_0058E8F0[];
+extern BgSepEntry g_AtelSepLoads[];
 
 void AtelEventKickBGSep(ScrBlobQ *p, int flag)
 {
@@ -802,9 +802,9 @@ void AtelEventKickBGSep(ScrBlobQ *p, int flag)
                 vol = AtelScaleSepFadeFrames(0x7F);
             }
             playVol = (bits & 0x1C00) ? 0 : vol;
-            for (j = 0; j < D_0030B8C4; j++) {
-                if (D_0058E8F0[j].flags & 0x8000) {
-                    if (id != D_0058E8F0[j].id) {
+            for (j = 0; j < g_AtelSepLoadCount; j++) {
+                if (g_AtelSepLoads[j].flags & 0x8000) {
+                    if (id != g_AtelSepLoads[j].id) {
                         ok = 1;
                     } else {
                         ok = 0;

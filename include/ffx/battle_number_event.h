@@ -5,9 +5,9 @@
 #include "ffx/types.h"
 #include "ffx/battle_excel.h"
 
-extern char D_0056FBA8[]; /* source file name string passed to user_malloc */
+extern char g_MsScriptAllocMemLabel[]; /* source file name string passed to user_malloc */
 
-extern s8 D_0031941C;
+extern s8 g_BtlSpCameraOn;
 typedef struct Blk662D28 { /* DEBT(NAME): 0x870-byte block allocated by c_1D9F08 (matrix at 0x7C0) */
     float chrMatrix[31][16];
     float mat7C0[16];
@@ -42,11 +42,11 @@ void MsSetNormalUpVector(Vec4 *p);
 void op_et_encount_effect_on(int a, u32 b);
 void MsScreenResetShake(int a);
 
-extern char D_0056E950[];
+extern char g_MsEtEffectIdErrMsg[];
 void MsBattleError(char *name);
 
 int func_002EF240(char *fmt, ...);
-extern char D_0056FB50[];
+extern char g_MsResetWeaponFmt[];
 void MsSetRamChrParam(int id);
 int MsSetWeaponEffectAttribute(int id, BtlChr *c);
 
@@ -70,8 +70,8 @@ typedef struct BattleNumberEvent {
 } BattleNumberEvent;
 
 int MsCalcDamageCommand(BtlChr *src, BtlChr *dst, const BattleActionData *cmd, int d, int e, int f, int g, int h, int *out_def, int *out_mdef, int k);
-extern char D_0056F7F8[];
-extern char D_0056F800[];
+extern char g_MsMemReserveLabel[];
+extern char g_MsMemOverErrMsg[];
 
 int MsInsertBtlCommand(BattleCommand *e, int a, int b, int c);
 extern s8 g_BtlKeepFps;
@@ -79,25 +79,25 @@ void MsEffectCameraEnd(int flag);
 
 int MsEffectResetMotionDisable(BtlChr *c);
 int MsGetFileSize(int a, int b, int c);
-extern char D_0056F7D0[];
+extern char g_MsImportantTextMemLabel[];
 extern u8 g_BtlShoutStreams[8][8];
 void SndStartShoutStream(int a, int b, int c);
 
 void MsSortCommandList(u16 *src, u16 *dst, int n);
-extern char D_0056E958[];
+extern char g_MsEtEffectTexMemLabel[];
 
-extern char D_0056FBB0[];
+extern char g_MsMotionTerminateFmt[];
 int MsGetCommandTarget(int id, int v, int flag, int d);
 int MsInsertInputCue(int id, int a, int b, int c, int d, int e);
 int MsInsertCommandCue(int id, BattleCommand *e, int n, int a, int b, int c, int d);
 
-extern SaveEquipment D_0031FCEE[8];
-extern SaveEquipment D_0031FE9E[8];
+extern SaveEquipment g_BtlGetDataEquipment[8];
+extern SaveEquipment g_BtlGetDataMesEquipment[8];
 extern s32 g_MsEventEffectCounter;
 int MsSetChrPos(int id, float *pos);
 
-extern char D_0056E960[];
-extern char D_0056E970[];
+extern char g_MsEtEffectMemOverErrMsg[];
+extern char g_MsEtEffectDataMemLabel[];
 void op_et_battle_init(struct Oef2Hdr *h);
 int MsExchangeChr(int a, int b, int c, int d);
 extern s8 g_BtlLimitFade;
@@ -108,7 +108,7 @@ extern s8 g_BtlNoHeadTarget;
 int MsCheckWrongStatus(BattleActionData *act);
 
 int MsGetNextCTB(BtlChr *c, int a, int b, int d);
-extern char D_0056F710[];
+extern char g_MsMenuTextMemLabel[];
 void MsMenuReadTextDone(CdReadRequest *req);
 
 void MsSetCommandUse(int id, int a, int b);

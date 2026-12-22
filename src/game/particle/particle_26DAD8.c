@@ -20,7 +20,7 @@ void func_0026DAD8(ScriptWork *base, VectorSourceEvent *k, T6_PrEnt *ctx)
 {
     U4VecSrc *w;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         w = SLOT_WORK(U4VecSrc, base, ctx, 0);
         if (k->frameTime == base->frameTime) {
             if (k->source.classIndex != SCRIPT_CLASS_NONE) {
@@ -59,7 +59,7 @@ void pppSpawnChildAtOrigin(ScriptWork *base, ParticleCopyPositionKey *k, T6_PrEn
     ScriptWork *child;
     R6Vec3 *dst;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (timer->remaining == 0) {
@@ -114,7 +114,7 @@ void pppSpawnChildRadial(ScriptWork *base, ParticleRadialSpawnKey *k, T6_PrEnt *
     float y, h, x, z;
     int ang;
 
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return;
     }
     if (timer->remaining == 0) {
@@ -167,7 +167,7 @@ void pppRandFloat(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
     float *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -198,7 +198,7 @@ void pppRandUpFloat(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
     float *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -227,7 +227,7 @@ void pppRandDownFloat(ScriptWork *base, FxKey1F *k, T6_PrEnt *ctx)
     float *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             a = -a;
@@ -257,7 +257,7 @@ void pppRandChar(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
     u8 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -288,7 +288,7 @@ void pppRandUpChar(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
     u8 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -317,7 +317,7 @@ void pppRandDownChar(ScriptWork *base, FxKey1B *k, T6_PrEnt *ctx)
     u8 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             a = -a;
@@ -347,7 +347,7 @@ void pppRandShort(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
     u16 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -378,7 +378,7 @@ void pppRandUpShort(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
     u16 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -407,7 +407,7 @@ void pppRandDownShort(ScriptWork *base, FxKey1H *k, T6_PrEnt *ctx)
     u16 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             a = -a;
@@ -437,7 +437,7 @@ void pppRandInt(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
     u32 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -468,7 +468,7 @@ void pppRandUpInt(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
     u32 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -497,7 +497,7 @@ void pppRandDownInt(ScriptWork *base, FxKey1W *k, T6_PrEnt *ctx)
     u32 *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             a = -a;
@@ -531,7 +531,7 @@ void pppRandFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     float *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -568,7 +568,7 @@ void pppRandUpFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     float *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             if (k->range != 0) {
@@ -603,7 +603,7 @@ void pppRandDownFV(ScriptWork *base, ParticleKeyFloat *k, T6_PrEnt *ctx)
     float *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (base->frameTime == 0) {
             a = particleKeyRandom();
             a = -a;
@@ -639,7 +639,7 @@ void pppRandIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
     int *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0 && k->frameTime == base->frameTime) {
+    if (g_pppUpdatePaused == 0 && k->frameTime == base->frameTime) {
         a = particleKeyRandom();
         if (k->range != 0) {
             b = particleKeyRandom();
@@ -670,7 +670,7 @@ void pppRandUpIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
     int *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0 && k->frameTime == base->frameTime) {
+    if (g_pppUpdatePaused == 0 && k->frameTime == base->frameTime) {
         a = particleKeyRandom();
         if (k->range != 0) {
             b = particleKeyRandom();
@@ -699,7 +699,7 @@ void pppRandDownIV(ScriptWork *base, FxKey3I *k, T6_PrEnt *ctx)
     int *dst;
     float a, b;
 
-    if (D_006A3BC4 == 0 && k->frameTime == base->frameTime) {
+    if (g_pppUpdatePaused == 0 && k->frameTime == base->frameTime) {
         a = particleKeyRandom();
         a = -a;
         if (k->range != 0) {

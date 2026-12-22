@@ -54,7 +54,7 @@ int _puts_r(W11Reent *ptr, const char *s)
 
     iov[0].iov_base = s;
     iov[0].iov_len = c;
-    iov[1].iov_base = D_005781D8;
+    iov[1].iov_base = g_LibcPutsNewlineStr;
     iov[1].iov_len = 1;
     uio.uio_resid = c + 1;
     uio.uio_iov = &iov[0];

@@ -49,17 +49,17 @@ int func_002F2250(W11File *fp, const char *fmt0, void *ap)
     return _vfprintf_r(fp->_data, fp, fmt0, ap);
 }
 
-extern int D_00568608;
-extern const char D_005782B0[16]; /* blanks */
-extern const char D_005782C0[16]; /* zeroes */
-extern const char D_005782D0[];   /* "Inf" */
-extern const char D_005782D8[];   /* "NaN" */
-extern const char D_005782E0[];   /* "0123456789abcdef" */
-extern const char D_005782F8[];   /* "(null)" */
-extern const char D_00578300[];   /* "0123456789ABCDEF" */
-extern const char D_00578318[];   /* "bug in vfprintf: bad base" */
-extern const char D_00578338[];   /* "0" */
-extern const char D_00578340[];   /* "." */
+extern int g_LibcMbCurMax;
+extern const char g_VfprintfBlanks[16]; /* blanks */
+extern const char g_VfprintfZeroes[16]; /* zeroes */
+extern const char g_VfprintfInfStr[];   /* "Inf" */
+extern const char g_VfprintfNanStr[];   /* "NaN" */
+extern const char g_VfprintfHexDigitsLower[];   /* "0123456789abcdef" */
+extern const char g_VfprintfNullStr[];   /* "(null)" */
+extern const char g_VfprintfHexDigitsUpper[];   /* "0123456789ABCDEF" */
+extern const char g_VfprintfBadBaseMsg[];   /* "bug in vfprintf: bad base" */
+extern const char g_LibcVfprintfZeroStr[];   /* "0" */
+extern const char g_LibcVfprintfDecimalPointStr[];   /* "." */
 int func_002F7478(double x);
 int func_002E7E60(double x);
 char *func_002F37E0(W11Reent *data, double value, int ndigits, int flags, char *sign, int *decpt, int ch, int *length);
@@ -173,7 +173,7 @@ int _vfprintf_r(W11Reent *data, W11File *fp, const char *fmt0, void *ap)
 
     for (;;) {
         cp = fmt;
-        while ((n = _mbtowc_r(g_LibcImpurePtr, &wc, fmt, D_00568608, &state)) > 0) {
+        while ((n = _mbtowc_r(g_LibcImpurePtr, &wc, fmt, g_LibcMbCurMax, &state)) > 0) {
             fmt += n;
             if (wc == '%') {
                 fmt--;
@@ -297,12 +297,12 @@ reswitch:
                 if (_double < 0) {
                     sign = '-';
                 }
-                cp = (char *)D_005782D0;
+                cp = (char *)g_VfprintfInfStr;
                 size = 3;
                 break;
             }
             if (func_002E7E60(_double)) {
-                cp = (char *)D_005782D8;
+                cp = (char *)g_VfprintfNanStr;
                 size = 3;
                 break;
             }
@@ -362,13 +362,13 @@ reswitch:
         case 'p':
             _uquad = (unsigned long)(int)VA_ARG(ap, void *);
             base = HEX;
-            xdigs = D_005782E0;
+            xdigs = g_VfprintfHexDigitsLower;
             flags |= HEXPREFIX;
             ch = 'x';
             goto nosign; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 's':
             if ((cp = VA_ARG(ap, char *)) == 0) {
-                cp = (char *)D_005782F8;
+                cp = (char *)g_VfprintfNullStr;
             }
             if (prec >= 0) {
                 char *p = func_002EEDA8(cp, 0, prec);
@@ -393,10 +393,10 @@ reswitch:
             base = DEC;
             goto nosign; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 'X':
-            xdigs = D_00578300;
+            xdigs = g_VfprintfHexDigitsUpper;
             goto hex; /* DEBT(GOTO): preserve ee-gcc CFG */
         case 'x':
-            xdigs = D_005782E0;
+            xdigs = g_VfprintfHexDigitsLower;
 hex:
             _uquad = UARG();
             base = HEX;
@@ -435,7 +435,7 @@ number:
                     } while (_uquad);
                     break;
                 default:
-                    cp = (char *)D_00578318;
+                    cp = (char *)g_VfprintfBadBaseMsg;
                     size = func_002F0840(cp);
                     goto skipsize; /* DEBT(GOTO): preserve ee-gcc CFG */
                 }
@@ -462,7 +462,7 @@ skipsize:
         }
 
         if ((flags & (LADJUST | ZEROPAD)) == 0) {
-            PAD(width - realsz, D_005782B0);
+            PAD(width - realsz, g_VfprintfBlanks);
         }
 
         if (sign) {
@@ -474,36 +474,36 @@ skipsize:
         }
 
         if ((flags & (LADJUST | ZEROPAD)) == ZEROPAD) {
-            PAD(width - realsz, D_005782C0);
+            PAD(width - realsz, g_VfprintfZeroes);
         }
 
-        PAD(dprec - size, D_005782C0);
+        PAD(dprec - size, g_VfprintfZeroes);
 
         if ((flags & FPT) == 0) {
             PRINT(cp, size);
         } else {
             if (ch >= 'f') {
                 if (_double == 0) {
-                    PRINT(D_00578338, 1);
+                    PRINT(g_LibcVfprintfZeroStr, 1);
                     if (expt < ndig || (flags & ALT) != 0) {
                         PRINT(decimal_point, 1);
-                        PAD(ndig - 1, D_005782C0);
+                        PAD(ndig - 1, g_VfprintfZeroes);
                     }
                 } else if (expt <= 0) {
-                    PRINT(D_00578338, 1);
+                    PRINT(g_LibcVfprintfZeroStr, 1);
                     PRINT(decimal_point, 1);
-                    PAD(-expt, D_005782C0);
+                    PAD(-expt, g_VfprintfZeroes);
                     PRINT(cp, ndig);
                 } else if (expt >= ndig) {
                     PRINT(cp, ndig);
-                    PAD(expt - ndig, D_005782C0);
+                    PAD(expt - ndig, g_VfprintfZeroes);
                     if (flags & ALT) {
-                        PRINT(D_00578340, 1);
+                        PRINT(g_LibcVfprintfDecimalPointStr, 1);
                     }
                 } else {
                     PRINT(cp, expt);
                     cp += expt;
-                    PRINT(D_00578340, 1);
+                    PRINT(g_LibcVfprintfDecimalPointStr, 1);
                     PRINT(cp, ndig - expt);
                 }
             } else {
@@ -514,7 +514,7 @@ skipsize:
                     if (_double) {
                         PRINT(cp, ndig - 1);
                     } else {
-                        PAD(ndig - 1, D_005782C0);
+                        PAD(ndig - 1, g_VfprintfZeroes);
                     }
                 } else {
                     PRINT(cp, 1);
@@ -523,7 +523,7 @@ skipsize:
             }
         }
         if (flags & LADJUST) {
-            PAD(width - realsz, D_005782B0);
+            PAD(width - realsz, g_VfprintfBlanks);
         }
         ret += width > realsz ? width : realsz;
         FLUSH();

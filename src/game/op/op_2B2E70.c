@@ -18,8 +18,8 @@ void op_func_ot_free(u32 id, s32 bank)
     if (id < OP_TIMED_CAPACITY) {
         int idx = id + bank;
 
-        D_006F2FE0[idx].fn = 0;
-        list = &D_006F2F60[bank];
+        g_OpTimedCallbacks[idx].fn = 0;
+        list = &g_OpTimedActiveIds[bank];
         for (i = 0; i < OP_TIMED_BANK_SIZE; i++) {
             if (list[i] == (s32)id) {
                 goto found; /* DEBT(GOTO): preserve ee-gcc CFG */

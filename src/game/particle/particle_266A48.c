@@ -44,7 +44,7 @@ int NkzAeonGainStr(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -90,7 +90,7 @@ int NkzAeonGainDef(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -136,7 +136,7 @@ int NkzAeonGainMag(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -182,7 +182,7 @@ int NkzAeonGainMDef(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -228,7 +228,7 @@ int NkzAeonGainAgi(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -274,7 +274,7 @@ int NkzAeonGainEva(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -320,7 +320,7 @@ int NkzAeonGainAcc(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -366,7 +366,7 @@ int NkzAeonGainLuck(int a, int b)
         n = b / 2;
         break;
     default:
-        func_002EF240(D_00573DF0, a);
+        func_002EF240(g_NkzIllegalPcNumberFmt, a);
         n = 100;
         break;
     }
@@ -403,8 +403,8 @@ void pppCallbackListRun(ObjTable *tbl)
     u8 unused[0x20]; /* DEBT(PADDING): the original frame has 32 more bytes */
     int i;
 
-    MsCopyScreenMatrix(D_006A3A70);
-    MsCopyCameraMatrix(D_006A3970);
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
     frame = tbl->u.head.frame;
     n = tbl->prev;
     for (i = 0; i < tbl->u.head.count; i++) {

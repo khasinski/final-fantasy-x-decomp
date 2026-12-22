@@ -419,7 +419,7 @@ void MsVectorPolar2Rect(float *dst, const float *org, float a, float b, float r)
     __asm__ volatile("sqc2 $vf7, 0(%0)" : : "r"(dst) : "memory");
 }
 
-extern char D_0056DF80[];
+extern char g_MsPolarErrorFmt[];
 extern float _ms_atanf(float x) __asm__("func_002E8370");
 extern int _ms_printf(const char *, ...) __asm__("func_002EF240");
 
@@ -482,7 +482,7 @@ void MsVectorRect2Polar(const void *src, const void *org, float *yaw, float *pit
             }
         }
         if (*yaw < -62.83185577392578f || *yaw > 62.83185577392578f) {
-            _ms_printf(D_0056DF80, (double)*yaw, (double)v[2], (double)v[0], (double)ratio2, exp);
+            _ms_printf(g_MsPolarErrorFmt, (double)*yaw, (double)v[2], (double)v[0], (double)ratio2, exp);
         }
     }
 
@@ -788,5 +788,5 @@ int brnd(int i) {
 }
 
 u8 *func_001ACFC8(void) {
-    return D_0056DFB0;
+    return g_MsVectorBuildDateString;
 }

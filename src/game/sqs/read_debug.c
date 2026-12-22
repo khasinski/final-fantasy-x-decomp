@@ -27,33 +27,33 @@ void read_chgname_init(void)
     if (g_ReadChgNameInited == 0) {
         g_ReadChgNameInited = 1;
         for (i = 0; i < 16; i++) {
-            D_006A3190[i] = 0;
-            D_006A31D0[i] = 0;
+            g_ReadChgNamePatterns[i] = 0;
+            g_ReadChgNameReplacements[i] = 0;
         }
     }
 }
 
-extern char D_00573830[];
+extern char g_ReadChgNameAssertTblNotFull[];
 s32 set_read_chgname(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (D_006A3190[i] == 0) {
+        if (g_ReadChgNamePatterns[i] == 0) {
             break;
         }
     }
     if (i == 16) {
-        movie_err(D_00573830, D_00573850, 0x50);
+        movie_err(g_ReadChgNameAssertTblNotFull, g_ReadDebugSrcFileName, 0x50);
     }
-    D_006A3190[i] = arg0;
-    D_006A31D0[i] = arg1;
+    g_ReadChgNamePatterns[i] = arg0;
+    g_ReadChgNameReplacements[i] = arg1;
     return i;
 }
 
 void clear_read_chgname(int i)
 {
-    D_006A3190[i] = 0;
-    D_006A31D0[i] = 0;
+    g_ReadChgNamePatterns[i] = 0;
+    g_ReadChgNameReplacements[i] = 0;
 }
 
 s32 *func_00254B90(void)
@@ -99,12 +99,12 @@ int PcFileName(int idx)
                 }
             } else {
                 for (j = 0; j < 16; j++) {
-                    if (D_006A3190[j] != 0) {
-                        char *pat = (char *)D_006A3190[j];
+                    if (g_ReadChgNamePatterns[j] != 0) {
+                        char *pat = (char *)g_ReadChgNamePatterns[j];
                         for (k = 0; src[src_i + k] != '\0' && pat[k] != '\0' && src[src_i + k] == pat[k]; k++) {
                         }
                         if (pat[k] == '\0') {
-                            pat = (char *)D_006A31D0[j];
+                            pat = (char *)g_ReadChgNameReplacements[j];
                             for (m = 0; ; m++) {
                                 g_PcFileNameBuf[dst_i++] = pat[m];
                                 if (pat[m] == '\0') {
@@ -141,11 +141,11 @@ int Cd_GetHddInstallSize(int type, int id);
 extern int sceOpen(const char *, int, ...);
 extern int sceRead(int, void *, int);
 void *func_0011D420(s32 size, s32 align, u8 *name, s32 line);
-extern s32 D_0078E4BC;
+extern s32 g_CdModuleId;
 
 s32 CDfileSize_PC(s32 id) {
     SysVt *cd = GetCD();
-    s32 size = Cd_GetHddInstallSize(D_0078E4BC, id);
+    s32 size = Cd_GetHddInstallSize(g_CdModuleId, id);
     s32 idx;
     s32 name;
     s32 fd;
@@ -181,7 +181,7 @@ int func_00254FD0(int a)
 void HddRead_Check(int fd, const char *name)
 {
     if (fd < 0) {
-        movie_err(D_00573860, D_00573850, 0x14D);
+        movie_err(g_ReadDebugAssertFdValid, g_ReadDebugSrcFileName, 0x14D);
     }
 }
 
@@ -194,7 +194,7 @@ s32 pc_ReadWholeFile(const char *name, s32 *size_out) {
     HddRead_Check(fd, name);
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
-    buf = (s32)user_malloc((size + 3) / 4 * 4, 0xA, D_00573850, 0x165);
+    buf = (s32)user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x165);
     FlushCache(0);
     sceRead(fd, (void *)buf, size);
     sceClose(fd);
@@ -214,9 +214,9 @@ void *func_00255100(const char *name, s32 *size_out) {
     size = sceLseek(fd, 0, 2);
     sceLseek(fd, 0, 0);
     if (FFXIsPC() == 1 && ffx_debugmode == 0) {
-        buf = user_malloc((size + 3) / 4 * 4, 0xA, D_00573850, 0x188);
+        buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x188);
     } else {
-        buf = func_0011D420((size + 3) / 4 * 4, 0xA, (u8 *)D_00573850, 0x18A);
+        buf = func_0011D420((size + 3) / 4 * 4, 0xA, (u8 *)g_ReadDebugSrcFileName, 0x18A);
     }
     FlushCache(0);
     sceRead(fd, buf, size);
@@ -239,8 +239,8 @@ typedef struct {
 
 extern char g_CdChannelNames[][0x80];
 extern char g_SaHddExFilePath[];
-extern char D_00573868[];
-extern volatile u8 D_0030DE34; /* volatile: CD/decode busy-wait completion flag */
+extern char g_SaHddExFilePathFmt[];
+extern volatile u8 g_CdBGRequest; /* volatile: CD/decode busy-wait completion flag */
 
 extern s32 get_read_buffer(void);
 extern void cd_channel_clear(int);
@@ -278,7 +278,7 @@ void sa_HddExFileRead(void)
             PcFileEntry *entry = hdd_install_find(req->file_type, req->file_id);
             if (entry != 0) {
                 int fd;
-                func_002F0008(g_SaHddExFilePath, D_00573868, entry->name);
+                func_002F0008(g_SaHddExFilePath, g_SaHddExFilePathFmt, entry->name);
                 fd = sceOpen(g_SaHddExFilePath, 0x8001);
                 if (fd < 0) {
                     BREAK();
@@ -360,17 +360,17 @@ void sa_HddExFileRead(void)
                         goto sync_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                     if (*((s8 *)TkGetFFXCofingAdrs() + 0x10) != 0) {
-                        while (D_0030DE34 != 0) {
+                        while (g_CdBGRequest != 0) {
                             task_wait(1);
                         }
                         {
-                            D_0030DE34 = 1;
+                            g_CdBGRequest = 1;
                             g_CdDecodeWork.request = req;
                             ((int (*)(void))TkSignalSemaBGThread)();
-                            if (D_0030DE34) {
+                            if (g_CdBGRequest) {
                                 do {
                                     task_wait(1);
-                                } while (D_0030DE34);
+                                } while (g_CdBGRequest);
                                 goto check_callback; /* DEBT(GOTO): preserve ee-gcc CFG */
                             }
                         }

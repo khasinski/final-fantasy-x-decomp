@@ -72,7 +72,7 @@ void func_00242300(void *n, int y)
 }
 
 int func_00242390(void) {
-    return D_0069BBC0;
+    return g_TkMenuPlayerListMask;
 }
 
 int TkMenuSummonEnableMask(void) {
@@ -154,8 +154,8 @@ int TkMenuGetPlayerFromIndex2(int i) {
 }
 
 u8 TkMenuGetSummonFromIndex(int i) {
-    i = i < 0 ? 0 : (i > D_0069BBE4 - 1 ? D_0069BBE4 - 1 : i);
-    return D_0069BBC8[i];
+    i = i < 0 ? 0 : (i > g_TkMenuSummonListMax - 1 ? g_TkMenuSummonListMax - 1 : i);
+    return g_TkMenuSummonList[i];
 }
 
 u8 func_002427D0(int i) {
@@ -171,7 +171,7 @@ int TkMenuGetPlayerListMax(void) {
     if (TkMenuMainGetIgnoreJoinFlag()) {
         return g_TkMenuPlayerCount;
     }
-    return D_0069BBA8;
+    return g_TkMenuPlayerListMax;
 }
 
 int TkMenuGetPlayerListMax2(void) {
@@ -179,7 +179,7 @@ int TkMenuGetPlayerListMax2(void) {
 }
 
 int TkMenuGetSummonListMax(void) {
-    return D_0069BBE4;
+    return g_TkMenuSummonListMax;
 }
 
 int func_00242870(void) {
@@ -212,7 +212,7 @@ void TkMenuSetCurrentPlayerPos(int v) {
 }
 
 int TkMenuGetCurrentSummon(void) {
-    return D_0069BBC8[D_0069BBE8];
+    return g_TkMenuSummonList[g_TkMenuCurrentSummonPos];
 }
 
 int TkMenuGetCurrentPlayerPos(void) {
@@ -220,7 +220,7 @@ int TkMenuGetCurrentPlayerPos(void) {
 }
 
 int TkMenuGetCurrentSummonPos(void) {
-    return D_0069BBE8;
+    return g_TkMenuCurrentSummonPos;
 }
 
 void TkMenuSetNextPlayer(void)
@@ -229,16 +229,16 @@ void TkMenuSetNextPlayer(void)
     if (g_TkMenuCurrentPlayerPos >= TkMenuGetPlayerListMax()) {
         g_TkMenuCurrentPlayerPos = 0;
     }
-    D_0069BBBC = 1;
+    g_TkMenuPlayerStep = 1;
 }
 
 int func_002429D0(void) {
-    return D_0069A7F8;
+    return g_TkMenuPlayerSwitchEnabled;
 }
 
 void func_002429E0(int unused) /* callers pass 0 or 1; the flag is always set */
 {
-    D_0069A7F8 = 1;
+    g_TkMenuPlayerSwitchEnabled = 1;
 }
 
 void TkMenuSetPrevPlayer(void)
@@ -247,7 +247,7 @@ void TkMenuSetPrevPlayer(void)
     if (g_TkMenuCurrentPlayerPos < 0) {
         g_TkMenuCurrentPlayerPos = TkMenuGetPlayerListMax() - 1;
     }
-    D_0069BBBC = -1;
+    g_TkMenuPlayerStep = -1;
 }
 
 void TkMenuSetNextPlayer2(void)
@@ -256,7 +256,7 @@ void TkMenuSetNextPlayer2(void)
     if (g_TkMenuCurrentPlayerPos >= TkMenuGetPlayerListMax2()) {
         g_TkMenuCurrentPlayerPos = 0;
     }
-    D_0069BBBC = 1;
+    g_TkMenuPlayerStep = 1;
 }
 
 void TkMenuSetPrevPlayer2(void)
@@ -265,31 +265,31 @@ void TkMenuSetPrevPlayer2(void)
     if (g_TkMenuCurrentPlayerPos < 0) {
         g_TkMenuCurrentPlayerPos = TkMenuGetPlayerListMax2() - 1;
     }
-    D_0069BBBC = -1;
+    g_TkMenuPlayerStep = -1;
 }
 
 void TkMenuSetNextSummon(void) {
-    D_0069BBE8++;
-    if (D_0069BBE8 >= D_0069BBE4) {
-        D_0069BBE8 = 0;
+    g_TkMenuCurrentSummonPos++;
+    if (g_TkMenuCurrentSummonPos >= g_TkMenuSummonListMax) {
+        g_TkMenuCurrentSummonPos = 0;
     }
-    D_0069BBF4 = 1;
+    g_TkMenuSummonStep = 1;
 }
 
 void TkMenuSetPrevSummon(void) {
-    D_0069BBE8--;
-    if (D_0069BBE8 < 0) {
-        D_0069BBE8 = D_0069BBE4 - 1;
+    g_TkMenuCurrentSummonPos--;
+    if (g_TkMenuCurrentSummonPos < 0) {
+        g_TkMenuCurrentSummonPos = g_TkMenuSummonListMax - 1;
     }
-    D_0069BBF4 = -1;
+    g_TkMenuSummonStep = -1;
 }
 
 s8 TkMenuGetPlayerStep(void) {
-    return D_0069BBBC;
+    return g_TkMenuPlayerStep;
 }
 
 s8 TkMenuGetSummonStep(void) {
-    return D_0069BBF4;
+    return g_TkMenuSummonStep;
 }
 
 u8 *TkMenuGetItemHelp(int id) {
@@ -329,8 +329,8 @@ int MenuPlayer_DamageClass(int id)
     return MsCalcWeakLevel(a, b) > 0 ? 2 : 0;
 }
 
-extern int _tk_D_0069BBC0 __asm__("D_0069bbc0");
-extern int _tk_D_0069BBA8 __asm__("D_0069bba8");
+extern int _tk_g_TkMenuPlayerListMask __asm__("D_0069bbc0");
+extern int _tk_g_TkMenuPlayerListMax __asm__("D_0069bba8");
 extern int _tk_g_TkMenuInPartyCount __asm__("D_0069bbb0");
 extern int _tk_g_TkMenuInPartyCount_2 __asm__("D_0069Bbb0");
 extern int _tk_g_TkMenuPartyBits __asm__("D_0069bbb8");
@@ -349,7 +349,7 @@ int TOPlayerListInit(int a)
     int i;
     u8 *party;
 
-    _tk_D_0069BBC0 = 0;
+    _tk_g_TkMenuPlayerListMask = 0;
     g_TkMenuPlayerJoinedMask = 0;
     party = MsGetSaveInParty(&sp0);
     _tk_g_TkMenuPartyBits = 0;
@@ -370,8 +370,8 @@ int TOPlayerListInit(int a)
             mask |= 1 << party[i];
         }
     }
-    _tk_D_0069BBA8 = count;
-    _tk_D_0069BBC0 = mask;
+    _tk_g_TkMenuPlayerListMax = count;
+    _tk_g_TkMenuPlayerListMask = mask;
     for (i = 0; i < 8; i++) {
         if (MsGetSavePlyJoined(i) && i != 7 && mode != 0x10000) {
             joined_mask |= 1 << i;
@@ -435,12 +435,12 @@ void TOSummonListInit(int unused)
     u8 *p;
 
     g_TkMenuSummonEnableMask = 0;
-    p = D_0069BBC8;
+    p = g_TkMenuSummonList;
     p += 9;
     for (i = 9; i >= 0; i--) {
         *p-- = 0xFF;
     }
-    D_0069BBE4 = 0;
+    g_TkMenuSummonListMax = 0;
     max = TkMenuGetCommandMax(tbl, 5, 1, 0);
     ofs = TkMenuGetCommandOffset(tbl, 5, 1, 0);
     g_TkMenuSummonTotalMax = max;
@@ -449,16 +449,16 @@ void TOSummonListInit(int unused)
 
         if (id == 0x64) {
             if (MsGetSavePlyJoin(0xF) != 0) {
-                D_0069BBC8[D_0069BBE4++] = 0xF;
+                g_TkMenuSummonList[g_TkMenuSummonListMax++] = 0xF;
                 g_TkMenuSummonEnableMask |= 1 << 0xF;
-                D_0069BBC8[D_0069BBE4++] = 0x10;
+                g_TkMenuSummonList[g_TkMenuSummonListMax++] = 0x10;
                 g_TkMenuSummonEnableMask |= 1 << 0x10;
-                D_0069BBC8[D_0069BBE4++] = 0x11;
+                g_TkMenuSummonList[g_TkMenuSummonListMax++] = 0x11;
                 g_TkMenuSummonEnableMask |= 1 << 0x11;
             }
         } else {
             if (MsGetSavePlyJoin(id) != 0) {
-                D_0069BBC8[D_0069BBE4++] = id;
+                g_TkMenuSummonList[g_TkMenuSummonListMax++] = id;
                 g_TkMenuSummonEnableMask |= 1 << id;
             }
         }
@@ -470,7 +470,7 @@ void TOSummonListInit(int unused)
             g_TkMenuSummonIdTable[i] = id;
         }
     }
-    D_0069BBE8 = 0;
+    g_TkMenuCurrentSummonPos = 0;
 }
 
 void MenuMain_ResetWindow(Task *window) {
@@ -552,8 +552,8 @@ Task *TkMenuMainAllocWindow(void)
     int i;
 
     for (i = 0; i < 32; i++) {
-        if (D_0069A880[i].active == 0) {
-            return MenuMain_ResetWindowRet(&D_0069A880[i]);
+        if (g_TkMenuMainWindows[i].active == 0) {
+            return MenuMain_ResetWindowRet(&g_TkMenuMainWindows[i]);
         }
     }
     return 0;
@@ -565,7 +565,7 @@ int TkMenuMainCountFreeWindows(void)
     int n = 0;
 
     for (i = 0; i < 32; i++) {
-        if (!D_0069A880[i].active) {
+        if (!g_TkMenuMainWindows[i].active) {
             n++;
         }
     }
@@ -577,8 +577,8 @@ void TkMenuMainFreeWindowGroup(int a0)
     int i;
 
     for (i = 0; i < 32; i++) {
-        if (D_0069A880[i].active == 1 && D_0069A880[i].group == a0) {
-            TkMenuMainFreeWindow(&D_0069A880[i]);
+        if (g_TkMenuMainWindows[i].active == 1 && g_TkMenuMainWindows[i].group == a0) {
+            TkMenuMainFreeWindow(&g_TkMenuMainWindows[i]);
         }
     }
 }
@@ -600,7 +600,7 @@ void TOMenuCloseMainWindows(int owner)
     int i;
 
     for (i = 0; i < 16; i++) {
-        t = &D_0069A880[i];
+        t = &g_TkMenuMainWindows[i];
         if (t->owner != owner) {
             continue;
         }
@@ -629,7 +629,7 @@ void TkMenuDrawLayer(int layer)
 {
     int i;
 
-    if (D_0032643C != 1 || layer < 6) {
+    if (g_TkMenuSkipUpperLayersFlag != 1 || layer < 6) {
         TkVU1SyncPath();
         TOMenuOpenPktBuffTmp();
         TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
@@ -637,8 +637,8 @@ void TkMenuDrawLayer(int layer)
         TOMenuDrawKickTmp();
         TkVU1SyncPath();
         for (i = 0; i < 16; i++) {
-            if (D_0069A880[i].layer == layer && D_0069A880[i].draw != 0) {
-                D_0069A880[i].draw(&D_0069A880[i]);
+            if (g_TkMenuMainWindows[i].layer == layer && g_TkMenuMainWindows[i].draw != 0) {
+                g_TkMenuMainWindows[i].draw(&g_TkMenuMainWindows[i]);
             }
         }
     }
@@ -650,7 +650,7 @@ void MenuMain_ResetAllWindows(void)
 
     for (i = 0; i < 32; i++) {
         i = i < 0 ? 0 : (i < 32 ? i : 31);
-        MenuMain_ResetWindow(&D_0069A880[i]);
+        MenuMain_ResetWindow(&g_TkMenuMainWindows[i]);
     }
 }
 
@@ -660,12 +660,12 @@ void TkMenuMainRemoveMenu(int i)
     int j;
 
     j = i < 0 ? 0 : (i > 24 ? 24 : i);
-    o = D_0069A808[j];
-    D_0069A808[j] = 0;
+    o = g_TkMenuMainMenus[j];
+    g_TkMenuMainMenus[j] = 0;
     if (o != 0 && o->remove != 0) {
         o->remove(o);
     }
-    D_0069A86C &= ~(1 << j);
+    g_TkMenuMainActiveMask &= ~(1 << j);
 }
 
 void TkMenuSetHelpMessage(u8 *a) {
@@ -748,7 +748,7 @@ void TOMenuFirstReadProc(Task *o)
         break;
     case 1:
         if (TkCdReadSync(1) == 0) {
-            if ((D_0069A87C & 0xFFFF0000) == 0x800000) {
+            if ((g_TkMenuMainMode & 0xFFFF0000) == 0x800000) {
                 *state = 5;
             } else {
                 *state = 9;
@@ -815,7 +815,7 @@ void TOMenuFirstReadProc(Task *o)
         break;
     case 23:
         if (TkCdReadSync(1) == 0) {
-            D_0069A86C &= 0xFFFFFFFE;
+            g_TkMenuMainActiveMask &= 0xFFFFFFFE;
             *state = 24;
         }
         break;
@@ -837,14 +837,14 @@ void TkMenuMainSleepMenu(int i)
     int j;
 
     j = i < 0 ? 0 : (i > 24 ? 24 : i);
-    o = D_0069A808[j];
+    o = g_TkMenuMainMenus[j];
     if (o != 0) {
         if (o->b18 == 1 && o->sleep != 0) {
             o->sleep(o);
         }
         o->b18 = 0;
         o->b19 = 0;
-        D_0069A86C &= ~(1 << j);
+        g_TkMenuMainActiveMask &= ~(1 << j);
     }
 }
 
@@ -862,11 +862,11 @@ void TkMenuMainRegistMenu(int i, V5Proc *p)
         j = 0;
     }
     p->w1C = 0;
-    D_0069A808[j] = p;
+    g_TkMenuMainMenus[j] = p;
     p->b18 = 0;
     p->b19 = 0;
     if (p != 0 && p->fn8 != 0) {
-        p->fn8(p, D_0069A87C);
+        p->fn8(p, g_TkMenuMainMode);
     }
 }
 
@@ -875,10 +875,10 @@ int TkMenuMainActiveMenu(int i, int b)
     V5Proc *p;
 
     i = i < 0 ? 0 : (i > 24 ? 24 : i);
-    if (i == 1 && (D_0069A87C & 0xFFFF0000) == 0x800000) {
+    if (i == 1 && (g_TkMenuMainMode & 0xFFFF0000) == 0x800000) {
         i = 0x16;
     }
-    p = D_0069A808[i];
+    p = g_TkMenuMainMenus[i];
     if (p != 0) {
         if (p->b18 == 0) {
             if (p->activate != 0) {
@@ -890,7 +890,7 @@ int TkMenuMainActiveMenu(int i, int b)
         }
         p->b18 = 1;
         p->b19 = 1;
-        D_0069A86C |= 1 << i;
+        g_TkMenuMainActiveMask |= 1 << i;
     }
 }
 
@@ -904,7 +904,7 @@ void TkMenuCloseAll(void)
 
     index = 0;
     TOMenuCloseMainWindows(0);
-    entry = D_0069A808;
+    entry = g_TkMenuMainMenus;
     do {
         handle = *entry;
         if (handle != 0 && !((g_TkMenuDrawSkipMask >> index) & 1) && (*(u32 *)&handle->b18 & 0xFF00FF)) {
@@ -944,7 +944,7 @@ void TkMenuDrawAll(void)
     TkMenuDrawScissorClear();
     c0 = g_TkMenuColor0R | (g_TkMenuColor0G << 8) | (g_TkMenuColor0B << 16) | (g_TkMenuColor0A << 24);
     c1 = g_TkMenuColor1R | (g_TkMenuColor1G << 8) | (g_TkMenuColor1B << 16) | (g_TkMenuColor1A << 24);
-    if ((D_0069A87C & 0xFFFF0000) == 0x400000) {
+    if ((g_TkMenuMainMode & 0xFFFF0000) == 0x400000) {
         c0 = 0x80000000;
         c1 = 0x80000000;
     }
@@ -953,7 +953,7 @@ void TkMenuDrawAll(void)
     TkMenuDrawKick();
     TkVU1SyncPath();
     TkMenuDrawLayer(0);
-    entry = D_0069A808;
+    entry = g_TkMenuMainMenus;
     do {
         handle = *entry;
         if (handle != 0 && !((_tk_g_TkMenuDrawSkipMask >> index) & 1) && (*(u32 *)&handle->b18 & 0xFF00FF00)) { /* DEBT(CAST): flags tested through a word view */
@@ -965,8 +965,8 @@ void TkMenuDrawAll(void)
         index++;
         entry++;
     } while (index < 0x19);
-    if (D_0069A7F4 != 0) {
-        (*(void (**)(void))D_0069A7F4)();
+    if (g_TkMenuMainSaTask != 0) {
+        (*(void (**)(void))g_TkMenuMainSaTask)();
     }
     TkMenuDrawLayer(1);
     TkMenuDrawLayer(2);
@@ -992,17 +992,17 @@ void MenuMain_Reset(int a0, int a1)
 {
     s32 i;
     for (i = 0; i < 25; i++) {
-        D_0069A808[i] = 0;
+        g_TkMenuMainMenus[i] = 0;
     }
-    D_0069A86C = 0;
+    g_TkMenuMainActiveMask = 0;
     g_TkMenuDrawSkipMask = 0;
-    D_0069A874 = 0;
+    g_TkMenuMainDBuffIndex = 0;
     MenuMain_ResetAllWindows();
     func_002429E0(1);
 }
 
 u32 MenuMain_BusyMask(void) {
-    u32 r = D_0069A86C;
+    u32 r = g_TkMenuMainActiveMask;
 
     if (TkCdReadSync(1)) {
         r |= 0x80000000;
@@ -1017,7 +1017,7 @@ u32 MenuMain_BusyMask(void) {
 }
 
 int TkMenuMainGetMenuActiveMask(void) {
-    return D_0069A86C;
+    return g_TkMenuMainActiveMask;
 }
 
 void TkMn2SetMainFrameRatioDiff(int v) {
@@ -1135,13 +1135,13 @@ void func_00244678(void) {
 
 void MenuMain_SaveFrameBuffer(void)
 {
-    SgDispEnv *r = Sg_GetDBuffDC(&D_0069A874)->disp;
+    SgDispEnv *r = Sg_GetDBuffDC(&g_TkMenuMainDBuffIndex)->disp;
     int src;
     u8 *dst = (u8 *)0x1BD0000;
     int i;
 
-    D_0069A874 &= 1;
-    r += D_0069A874;
+    g_TkMenuMainDBuffIndex &= 1;
+    r += g_TkMenuMainDBuffIndex;
     src = r->dispfb.words[0] & 0x1FF;
     src <<= 11;
     for (i = 0; i < 13; i++) {
@@ -1256,7 +1256,7 @@ void TkMenuMainLoop(int mode)
     int lo;
     s32 dc[4];
 
-    D_0069A87C = mode;
+    g_TkMenuMainMode = mode;
     D_00326494 = 0;
     hi = mode & 0xFFFF0000;
     D_00326498 = 0;
@@ -1278,7 +1278,7 @@ void TkMenuMainLoop(int mode)
     while (MenuMain_BusyMask() != 0) {
         g_TkMenuDrawSkipMask = 0;
         g_TkMenuFrameCount++;
-        D_0069BBF8++;
+        g_TkMenuDBuffFrameCount++;
         if (D_00326438 == 0) {
             TkSyncV(0);
             AtelExecVibrate(g_TkMenuFrameCount);
@@ -1311,7 +1311,7 @@ void TkMenuMainLoop(int mode)
         TOTransTextureMenu();
         TkMenuDrawAll();
         TkMenuDraw();
-        if (D_0069A86C & 2) {
+        if (g_TkMenuMainActiveMask & 2) {
             TkVU1SyncPath();
             TOMenuOpenPktBuffTmp();
             TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
@@ -1488,9 +1488,9 @@ void TkMenuPause(int flag)
     AtelSetCurrentCtrl(prev);
 }
 
-extern char D_00573058[];
-extern char D_00573070[];
-extern int D_00326490;
+extern char g_TkMenuSaTaskOverflowMsg[];
+extern char g_TkMenuStartAssertEmptyMsg[];
+extern int g_TkMenuCdGroup25File0Size;
 extern int D_0032648C;
 extern void TkMenuPause(int);
 extern void TkMn2InitWork(void);
@@ -1510,7 +1510,7 @@ typedef struct {
     void (*leave)(void);
 } TkSaTask;
 
-extern int _tk_D_0069BBF8 __asm__("D_0069bbf8");
+extern int _tk_g_TkMenuDBuffFrameCount __asm__("D_0069bbf8");
 
 void TkMenuStart(int a)
 {
@@ -1528,30 +1528,30 @@ void TkMenuStart(int a)
     TkMn2GetMainPos();
     TkMenuDrawShadeRatioDiff(0);
     func_00241FB0(0);
-    D_0069A7F4 = 0;
+    g_TkMenuMainSaTask = 0;
     if (sa_task_buff_size_get(2) > 0x7FFF) {
-        yiAssert(1, D_00573058, D_00573070);
+        yiAssert(1, g_TkMenuSaTaskOverflowMsg, g_TkMenuStartAssertEmptyMsg);
     }
-    D_0069A7F4 = (SysIf *)sa_task_init2(2, (void *)0x1D46B00, 0);
+    g_TkMenuMainSaTask = (SysIf *)sa_task_init2(2, (void *)0x1D46B00, 0);
     TOPlayerListInit(mode);
     TOSummonListInit(mode);
     Sg_GetDBuffDC(&sp);
     g_TkMenuFrameCount = (sp ^ 1) & 1;
-    _tk_D_0069BBF8 = (sp ^ 1) & 1;
+    _tk_g_TkMenuDBuffFrameCount = (sp ^ 1) & 1;
     D_00326439 = 0;
     Sg_SetTkAntiXYB(0, 0, 0x80);
     func_0011FD00(0);
-    D_00326490 = TkCdSize(0x25, 0);
+    g_TkMenuCdGroup25File0Size = TkCdSize(0x25, 0);
     D_0032648C = TkCdSize(0x2A, 0);
     TkCalcImportantListMax();
     TkMenuMainSetIgnoreJoinFlag(0);
     TkMenuMainLoop(mode);
     Sg_SetTkAntiXYB(2, 1, 0x80);
     func_0011FD00(1);
-    if (D_0069A7F4 != 0) {
-        ((TkSaTask *)D_0069A7F4)->leave();
+    if (g_TkMenuMainSaTask != 0) {
+        ((TkSaTask *)g_TkMenuMainSaTask)->leave();
     }
-    D_0069A7F4 = 0;
+    g_TkMenuMainSaTask = 0;
 }
 
 void func_00245450(void) {
@@ -1565,7 +1565,7 @@ SgDBuffDc *TOMenuGetDBuffDC(int *p) {
     SgDBuffDc *r = Sg_GetDBuffDC(0);
 
     if (p) {
-        *p = D_0069BBF8;
+        *p = g_TkMenuDBuffFrameCount;
     }
     return r;
 }

@@ -23,25 +23,25 @@ void op_init_draw(void)
 extern u64 g_OpGsZbufReg;
 extern s32 D_003F3824;
 extern s32 D_003F3828;
-extern s16 D_00551C88;
+extern s16 g_OpOtDrawTime;
 extern OpChain10 g_OpOtBucketMain[];
 extern OpChain10 g_OpWotBucket[];
 extern OpChain10 g_OpModelOrderingTable[];
-extern OpChain10 D_00703B60[];
-extern OpChain10 D_00703C60[];
-extern u_long128 D_00703B20;
+extern OpChain10 g_OpOtBucketAfterPpp[];
+extern OpChain10 g_OpOtBucketLast[];
+extern u_long128 g_OpModelOrderingTableEndTag;
 extern u_long128 g_OpWotChainEndTag;
-extern u_long128 D_00703D10;
+extern u_long128 g_OpOtBucketLastEndTag;
 void op_ot_chain_init(void);
 void op_wot_chain_init(void);
 void func_002B2B30(OpChain10 *, int, int, int);
 
 extern s8 g_OpsInitDrawDone;
 extern u8 g_OpEffectPacketBuf[];
-extern s32 D_003F394C;
-extern u8 D_00704030[];
-extern s16 _op_D_00551C88[3] __asm__("D_00551C88");
-extern s16 D_00551C90[3];
+extern s32 g_OpGlobalPacketBufPtr;
+extern u8 g_OpInitUnitMatrices[];
+extern s16 _op_g_OpOtDrawTime[3] __asm__("g_OpOtDrawTime");
+extern s16 g_OpLoopEndSyncH[3];
 extern DmaChannel *g_OpDmaVif0;
 extern DmaChannel *g_OpDmaVif1;
 extern DmaChannel *g_OpDmaFromSpr;
@@ -58,17 +58,17 @@ void ops_init_draw_work(void)
     }
     g_OpsInitDrawDone = 1;
     g_OpEffectPacketBufPtr = g_OpEffectPacketBuf;
-    D_003F394C = 0x01D00000;
-    sceVu0UnitMatrix(D_00704030 + 0x00);
-    sceVu0UnitMatrix(D_00704030 + 0x40);
-    sceVu0UnitMatrix(D_00704030 + 0x80);
-    sceVu0UnitMatrix(D_00704030 + 0xC0);
-    D_00551C90[2] = 0;
-    D_00551C90[1] = 0;
-    D_00551C90[0] = 0;
-    _op_D_00551C88[2] = 0;
-    _op_D_00551C88[1] = 0;
-    _op_D_00551C88[0] = 0;
+    g_OpGlobalPacketBufPtr = 0x01D00000;
+    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0x00);
+    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0x40);
+    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0x80);
+    sceVu0UnitMatrix(g_OpInitUnitMatrices + 0xC0);
+    g_OpLoopEndSyncH[2] = 0;
+    g_OpLoopEndSyncH[1] = 0;
+    g_OpLoopEndSyncH[0] = 0;
+    _op_g_OpOtDrawTime[2] = 0;
+    _op_g_OpOtDrawTime[1] = 0;
+    _op_g_OpOtDrawTime[0] = 0;
     g_OpDmaVif0 = sceDmaGetChan(0);
     g_OpDmaVif1 = sceDmaGetChan(1);
     g_OpDmaGif = sceDmaGetChan(2);
@@ -80,8 +80,8 @@ void ops_init_draw_work(void)
     D_006F2E50[1] = 1.0f;
     D_006F2E50[0] = 1.0f;
     for (i = 0; i < OP_TIMED_CAPACITY; i++) {
-        D_006F2F60[i] = -1;
-        D_006F2FE0[i].fn = 0;
+        g_OpTimedActiveIds[i] = -1;
+        g_OpTimedCallbacks[i].fn = 0;
     }
 }
 
@@ -510,7 +510,7 @@ void op_ot_draw(void) {
     func_002B2D40();
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(g_OpDmaGif, D_00703B60);
+    sceDmaSend(g_OpDmaGif, g_OpOtBucketAfterPpp);
     if (D_00703FF0.b[7] != 0) {
         op_wot_chain_init();
     }
@@ -522,10 +522,10 @@ void op_ot_draw(void) {
     }
     func_002DA610(0, 0);
     FlushCache(0);
-    sceDmaSend(g_OpDmaGif, D_00703C60);
+    sceDmaSend(g_OpDmaGif, g_OpOtBucketLast);
     func_002DA610(0, 0);
     _m2c_op_ot_draw_func_002B2D50();
-    D_00551C88 = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
+    g_OpOtDrawTime = *(volatile s32 *)0x10000000 - temp_18; /* volatile: EE T0_COUNT (HW MMIO) */
 }
 
 
@@ -558,14 +558,14 @@ void op_ot_chain_init(void)
         bucket = next;
         __asm__(""); /* DEBT(ORDER): keep the bucket advance out of the branch delay slot. */
     } while (remaining >= 0);
-    p1 = &D_00703B20;
+    p1 = &g_OpModelOrderingTableEndTag;
     end = 0x70000000;
     *p1 = end;
     __asm__(""); /* DEBT(ORDER): finish this end tag before loading the next address. */
     p2 = &g_OpWotChainEndTag;
     *p2 = end;
     __asm__(""); /* DEBT(ORDER): finish this end tag before loading the next address. */
-    p1 = &D_00703D10;
+    p1 = &g_OpOtBucketLastEndTag;
     *p1 = end;
 }
 
@@ -649,7 +649,7 @@ void func_002B2A28(OpChain10 *pkt, int qwc, int prio, int unused)
 void func_002B2A80(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
-    link_ordered_packet(pkt, priority, D_00703B60, 0xF);
+    link_ordered_packet(pkt, priority, g_OpOtBucketAfterPpp, 0xF);
 }
 
 void func_002B2AD8(OpChain10 *pkt, int qwc, int prio, int unused)
@@ -664,9 +664,9 @@ void func_002B2B30(OpChain10 *pkt, int qwc, int prio, int unused)
     link_ordered_packet(pkt, priority, g_OpOtBucketMain, 0x103C);
 }
 
-extern char D_00575B00[];
-extern char D_00575B18[];
-extern char D_00575B30[];
+extern char g_OpOtChainCodeErrMsg[];
+extern char g_OpOtChainOldAddrFmt[];
+extern char g_OpOtChainNowAddrFmt[];
 
 void op_ot_chain_check(void)
 {
@@ -680,9 +680,9 @@ void op_ot_chain_check(void)
             return;
         }
         if (tag != 0x20000000) {
-            DebugPrintf(D_00575B00);
-            DebugPrintf(D_00575B18, prev);
-            DebugPrintf(D_00575B30, p);
+            DebugPrintf(g_OpOtChainCodeErrMsg);
+            DebugPrintf(g_OpOtChainOldAddrFmt, prev);
+            DebugPrintf(g_OpOtChainNowAddrFmt, p);
             *(volatile OpChain10 **)0x70003F80 = prev; /* volatile: EE scratchpad RAM (HW SPR) */
             *(volatile OpChain10 **)0x70003F90 = p; /* volatile: EE scratchpad RAM (HW SPR) */
             __asm__ volatile("sw $0, 0x0($0)");
@@ -694,16 +694,16 @@ void op_ot_chain_check(void)
 
 void op_wot_triger(s32 on) {
     if (on) {
-        D_00703FF7 = 1;
+        g_OpWotTrigger = 1;
     } else {
-        D_00703FF7 = 0;
+        g_OpWotTrigger = 0;
     }
 }
 
 void op_func_ot(s32 bank) {
     OpTimedCallback *e;
     OpTimedHandler fn;
-    s8 *list = &D_006F2F60[bank];
+    s8 *list = &g_OpTimedActiveIds[bank];
     s8 id;
     s32 i = 0;
 
@@ -712,7 +712,7 @@ void op_func_ot(s32 bank) {
         if (id < 0) {
             break;
         }
-        e = &D_006F2FE0[bank + id];
+        e = &g_OpTimedCallbacks[bank + id];
         fn = e->fn;
         fn(e->arg0, e->arg1);
         if (e->count != 0) {
@@ -743,7 +743,7 @@ void func_002B2D50(void) {
 
 s32 op_func_ot_set(OpTimedHandler fn, void *arg0, void *arg1, u16 count, s32 bank)
 {
-    s8 *p = &D_006F2F60[bank];
+    s8 *p = &g_OpTimedActiveIds[bank];
     s8 *end = p + OP_TIMED_BANK_SIZE;
     OpTimedCallback *e;
     s8 id;
@@ -763,7 +763,7 @@ found:
     *p = id;
     return id;
 search:
-    e = &D_006F2FE0[bank];
+    e = &g_OpTimedCallbacks[bank];
     for (id = 0; id < OP_TIMED_BANK_SIZE; id++, e++) {
         if (e->fn == 0) {
             goto found; /* DEBT(GOTO): preserve ee-gcc CFG */

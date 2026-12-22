@@ -249,7 +249,7 @@ void func_0011AA80(void) {
 
 s8 func_0011AA88(void)
 {
-    return D_0058082D;
+    return g_SgMainScreenIndex;
 }
 
 void Sg_SetMapAlphaFast(s8 v)
@@ -274,12 +274,12 @@ s8 func_0011AAC8(void)
 
 void func_0011AAD8(s8 v)
 {
-    D_00580832 = v;
+    g_SgEnableChDrawMain = v;
 }
 
 s8 func_0011AAE8(void)
 {
-    return D_00580832;
+    return g_SgEnableChDrawMain;
 }
 
 s32 Sg_ToggleResource9(void)
@@ -338,7 +338,7 @@ s32 func_0011AC68(void)
     return g_SgCountersSnapshot.counters[0];
 }
 
-void TOInitFont1208(void)
+void Sg_ClearCounters(void)
 {
     func_002EF0D0(&g_SgCounters, 0, sizeof(g_SgCounters));
     T0_COUNT = 0;
@@ -346,7 +346,7 @@ void TOInitFont1208(void)
 
 s32 func_0011ACB0(void)
 {
-    return D_005808AC;
+    return g_SgVif1IntrTime;
 }
 
 s32 Sg_GetFuka(int i)
@@ -356,7 +356,7 @@ s32 Sg_GetFuka(int i)
 
 void func_0011ACD8(void)
 {
-    D_005808AC = g_SgCounters.counters[0] + *(volatile s32 *)0x10000800; /* volatile: EE T1_COUNT (HW MMIO) */
+    g_SgVif1IntrTime = g_SgCounters.counters[0] + *(volatile s32 *)0x10000800; /* volatile: EE T1_COUNT (HW MMIO) */
 }
 
 s32 Counters_Flush(int i)
@@ -396,7 +396,7 @@ s32 func_0011AD80(void)
 void func_0011AD90(void)
 {
     g_SgVCount++;
-    D_00307F34++;
+    g_SgVCount2++;
     TkScanControler();
     if (ffx_debugmode) {
         func_20318A8();
@@ -434,7 +434,7 @@ void func_2031620();
 void op_init_ffx();
 void op_loop_ffx_after();
 void yiInit();
-extern DmaChannel *D_00307F48;
+extern DmaChannel *g_SgDmaVif0Chan;
 extern DmaChannel *D_00307F4C;
 s32 Sg_MainInit(void) {
     s32 temp_16;
@@ -450,7 +450,7 @@ s32 Sg_MainInit(void) {
     sceGsResetGraph(0, 1, temp_16, 0);
     sceGsResetPath();
     dmaGif = sceDmaGetChan(2);
-    D_00307F48 = sceDmaGetChan(0);
+    g_SgDmaVif0Chan = sceDmaGetChan(0);
     D_00307F4C = sceDmaGetChan(1);
     func_002DA610(0, 0);
     Sg_SetDispMode(0);
@@ -597,7 +597,7 @@ void Sg_MainLoop(void)
     Sg_ControlMain();
     if (Sg_MainCheckMenu() == 0) {
         Sg_MainCalcRate();
-        TOInitFont1208();
+        Sg_ClearCounters();
         Ch_AllClearFlags24();
         for (i = 0; i < Sg_GetCurExecFrames(); i++) {
             Sg_ControlPlayer();
@@ -662,7 +662,7 @@ void Sg_MainLoop(void)
                         continue;
                     }
                     if (d == 0) {
-                        D_0058082D = i;
+                        g_SgMainScreenIndex = i;
                     }
                     if ((s8)g_SgEffectMatrix != 0) {
                         func_00293158(m1, m0);
@@ -689,13 +689,13 @@ void Sg_MainLoop(void)
                             yiDisp2();
                             Counters_Flush(4);
                         }
-                        if (g_SgEnableDrawChr != 0 && D_00580832 != 0) {
+                        if (g_SgEnableDrawChr != 0 && g_SgEnableChDrawMain != 0) {
                             Sg_AccDrawBG();
                             Ch_DrawMain();
                             Counters_Flush(2);
                         }
                     } else {
-                        if (g_SgEnableDrawChr != 0 && D_00580832 != 0) {
+                        if (g_SgEnableDrawChr != 0 && g_SgEnableChDrawMain != 0) {
                             Sg_AccDrawBG();
                             Ch_DrawMain();
                             Counters_Flush(2);
@@ -708,8 +708,8 @@ void Sg_MainLoop(void)
                     }
                 }
             }
-            MsScreenProcess(D_0058082D);
-            Sg_DrawSetEnvironment(D_0058082D);
+            MsScreenProcess(g_SgMainScreenIndex);
+            Sg_DrawSetEnvironment(g_SgMainScreenIndex);
             Sg_MFIFOEnd();
             Sg_MFIFOSpadSync();
             Sg_MFIFOSync();
@@ -791,7 +791,7 @@ void Sg_MainLoop(void)
 void Sg_Main(int argc, char **argv) {
     func_002E9C18();
     Sg_MemSetup();
-    SgStrdupD(argc, argv);
+    Sg_InitViewerArgs(argc, argv);
     Sg_MainInit();
     for (;;) {
         Sg_MainLoop();

@@ -17,7 +17,7 @@ int func_00212EA8(void)
 
 int TOOpenBtlWinTarget(BattleMenuWindow *window)
 {
-    TOSeqStartScene(2, D_00570CC0);
+    TOSeqStartScene(2, g_TOBtlWinSeqBclose);
     return 1;
 }
 
@@ -52,16 +52,16 @@ int TOOpenBtlLimitBreak(BattleMenuWindow *o)
 {
     TOSeqInitScene(2);
     if (MsCheckLeftWindow(o->owner) == 1) {
-        TOSeqStartScene(2, D_00570CC8);
-        TOSeqStartScene(2, D_00570CD0);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBevent);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBeventlay);
     }
     if (MsCheckLeftWindow(o->owner) == 2) {
-        TOSeqStartScene(2, D_00570CE0);
-        TOSeqStartScene(2, D_00570CE8);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBlimit);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBlimitlay);
     }
     if (MsCheckLeftWindow(o->owner) == 3) {
-        TOSeqStartScene(2, D_00570CF8);
-        TOSeqStartScene(2, D_00570D00);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBtwo);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBtwolay);
     }
     o->open = TOOpenBtlWinMain;
     return 1;
@@ -71,16 +71,16 @@ int TOKickOpenLimitBreakSecond(BattleMenuWindow *o)
 {
     TOSeqInitScene(2);
     if (MsCheckLeftWindow(o->owner) == 1) {
-        TOSeqStartScene(2, D_00570CC8);
-        TOSeqStartScene(2, D_00570CD0);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBevent);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBeventlay);
     }
     if (MsCheckLeftWindow(o->owner) == 2) {
-        TOSeqStartScene(2, D_00570CE0);
-        TOSeqStartScene(2, D_00570CE8);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBlimit);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBlimitlay);
     }
     if (MsCheckLeftWindow(o->owner) == 3) {
-        TOSeqStartScene(2, D_00570CF8);
-        TOSeqStartScene(2, D_00570D00);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBtwo);
+        TOSeqStartScene(2, g_TOBtlLimitBreakSeqBtwolay);
     }
     return 1;
 }
@@ -406,7 +406,7 @@ void TODrawBtlCtbParts(int id, int val, int x, int y)
 
 int TOBtlCtbAnimIn(CtbWindowEntry *o)
 {
-    CtbSlideSteps t = D_00570D08;
+    CtbSlideSteps t = g_TOBtlCtbAnimInSteps;
 
     o->x += t.dx[o->frame];
     o->frame++;
@@ -433,7 +433,7 @@ int TOBtlCtbSlideIn(CtbWindowEntry *o)
 
 s32 TOBtlCtbAnimOut(CtbWindowEntry *o)
 {
-    CtbSlideSteps t = D_00570D10;
+    CtbSlideSteps t = g_TOBtlCtbAnimOutStepsX;
 
     o->x += t.dx[o->frame];
     o->frame++;
@@ -516,7 +516,7 @@ int TOInitBtlWinChange(BattleMenuWindow *o)
     o->cursor = 0;
     o->items = TOGetSaveWindow(o->owner, 10, &g_TOBtlChangeWinSel.wC);
     TOSeqInitScene(2);
-    TOSeqStartScene(2, D_00570CC0);
+    TOSeqStartScene(2, g_TOBtlWinSeqBclose);
     return 0;
 }
 

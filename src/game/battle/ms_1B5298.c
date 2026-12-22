@@ -174,7 +174,7 @@ int MsSetChrVisible(int a, int b) {
 }
 
 int MsSetChrVisibleCamera(int a, int b) {
-    D_0031941E = 1;
+    g_BtlCameraVisibleChanged = 1;
     return msSetChrVisibleReq(a, 3, b);
 }
 

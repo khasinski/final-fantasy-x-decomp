@@ -66,7 +66,7 @@ int Yi_OpenHostFile(char *name) {
     int n;
 
     n = 2;
-    __builtin_memcpy(path, D_0056CD10, 7); /* strcpy(path, "host0:") with the literal kept in rodata */
+    __builtin_memcpy(path, g_YiHostPathPrefix, 7); /* strcpy(path, "host0:") with the literal kept in rodata */
     func_002F032C(path, name);
     FlushCache(0);
     do {
@@ -85,7 +85,7 @@ int Yi_ReadFileChunked(int fd, char *buf, int size) {
         n = sceRead(fd, buf, size > 0x40000 ? 0x40000 : size);
         if (n < 0) {
             sceClose(fd);
-            func_002EF240(D_0056CD18);
+            func_002EF240(g_YiFileReadErrorMsg);
             return -1;
         }
         size -= n;
@@ -113,22 +113,22 @@ void Yi_FileClose(int a) {
 }
 
 extern char g_YiPackedFileNames[][0x80];
-extern char D_0056CD28[];
-extern char D_0056CD60[];
-extern char D_0056CD88[];
-extern char D_0056CD98[];
-extern char D_0056CDA8[];
-extern char D_0056CDB8[];
+extern char g_YiMapFileNameBadGroupMsg[];
+extern char g_YiMapFileNameInFuncMsg[];
+extern char g_YiMapFileNameOffsetFmt[];
+extern char g_YiMapFileNameIndexFmt[];
+extern char g_YiMapFileNameSizeFmt[];
+extern char g_YiMapFileNameResultFmt[];
 extern char g_YiPackedFileName[];
 void func_002EA328(int a) __attribute__((noreturn));
 
-char *Yi_LookupPackedFileName(u32 group, int idx)
+char *TkResolveMapFileName(u32 group, int idx)
 {
     int hdr[2];
     int fd;
 
     if (group >= 2) {
-        func_002EF240(D_0056CD28);
+        func_002EF240(g_YiMapFileNameBadGroupMsg);
         func_002EA328(0);
     }
     g_YiPackedFileName[0] = 0;
@@ -139,21 +139,20 @@ char *Yi_LookupPackedFileName(u32 group, int idx)
     Yi_FileSeek(fd, hdr[0], 0);
     Yi_ReadFileChunked(fd, g_YiPackedFileName, hdr[1]);
     Yi_FileClose(fd);
-    func_002EF240(D_0056CD60);
-    func_002EF240(D_0056CD88, hdr[0]);
-    func_002EF240(D_0056CD98, idx);
-    func_002EF240(D_0056CDA8, hdr[1]);
-    func_002EF240(D_0056CDB8, g_YiPackedFileName);
+    func_002EF240(g_YiMapFileNameInFuncMsg);
+    func_002EF240(g_YiMapFileNameOffsetFmt, hdr[0]);
+    func_002EF240(g_YiMapFileNameIndexFmt, idx);
+    func_002EF240(g_YiMapFileNameSizeFmt, hdr[1]);
+    func_002EF240(g_YiMapFileNameResultFmt, g_YiPackedFileName);
     return g_YiPackedFileName;
 }
 
-/* TkReadMapFile */
-void Yi_LoadPackedFile(u32 group, int idx, char *buf) {
-    char *name = Yi_LookupPackedFileName(group, idx);
+void TkReadMapFile(u32 group, int idx, char *buf) {
+    char *name = TkResolveMapFileName(group, idx);
     int fd;
     int size;
 
-    func_002EF240(D_0056CDC8, name);
+    func_002EF240(g_YiReadMapFileFmt, name);
     fd = Yi_OpenHostFile(name);
     size = Yi_FileGetSize(fd);
     Yi_FileSeek(fd, 0, 0);
@@ -165,7 +164,7 @@ int Yi_GetPackedFileSize(u32 group, int idx) {
     int h;
     int size;
 
-    h = Yi_OpenHostFile(Yi_LookupPackedFileName(group, idx));
+    h = Yi_OpenHostFile(TkResolveMapFileName(group, idx));
     if (h >= 0) {
         size = Yi_FileGetSize(h);
         Yi_FileClose(h);

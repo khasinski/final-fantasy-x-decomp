@@ -5,10 +5,10 @@
 #include "ffx/battle_tables.h"
 #include "ffx/battle_number_event.h"
 
-extern s8 D_0031FB70[];
-extern s8 D_0031FB78[];
-extern s8 D_0031FB80[];
-extern s8 D_0031FB88[];
+extern s8 g_BtlNumberLabelKind3[];
+extern s8 g_BtlNumberLabelKind4[];
+extern s8 g_BtlNumberLabelKind1[];
+extern s8 g_BtlNumberLabelKind5[];
 typedef struct NumAnimEntry {
     s8 x;
     s8 y;
@@ -25,7 +25,7 @@ void MsNumberInit(void) {
 
 void MsNumberGetMem(void) {
     if (g_BtlNumbers == 0) {
-        g_BtlNumbers = user_malloc(128 * sizeof(BattleNumberEvent), 5, D_0056F6A8, -1);
+        g_BtlNumbers = user_malloc(128 * sizeof(BattleNumberEvent), 5, g_MsNumberMemLabel, -1);
         MsStructClear(g_BtlNumbers, 128 * sizeof(BattleNumberEvent));
         g_BtlNumberList = 0;
         g_BtlNumberTail = &g_BtlNumberList;
@@ -321,27 +321,27 @@ int MsNumberRegist(int chr, int kind, int val, int flag, int unused, int a5, int
     dy = 0;
     switch (kind) {
     case 1:
-        str = D_0031FB80;
+        str = g_BtlNumberLabelKind1;
         yoff = (a5 & 1) ? 0xE : 0;
         w = 0x2D;
         h = 0xA;
         dy = 4;
         break;
     case 3:
-        str = D_0031FB70;
+        str = g_BtlNumberLabelKind3;
         w = 0x61;
         val = -1;
         h = 0xE;
         break;
     case 4:
-        str = D_0031FB78;
+        str = g_BtlNumberLabelKind4;
         yoff = a5 ? -0x1A : 0;
         w = 0x43;
         h = 0x16;
         val = -1;
         break;
     case 5:
-        str = D_0031FB88;
+        str = g_BtlNumberLabelKind5;
         color = 2;
         w = 0xA4;
         h = 0x11;

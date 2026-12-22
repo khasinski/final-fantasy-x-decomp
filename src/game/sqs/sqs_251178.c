@@ -41,7 +41,7 @@ void Sqs_CallRpc2(int cmd, int nowait, SifRpcEndFunc endfunc, volatile void *efa
     }
 }
 
-extern char D_00573680[];
+extern char g_SqsRequestOverMsg[];
 typedef struct {
     int w0, w4, w8, wC, w10, w14, w18, w1C;
 } SqsCmdPkt;
@@ -57,7 +57,7 @@ void SqsIopCommandAppend(int cmd, int a, int b, int c, int d, int e, int f, int 
     case 0x34:
         if ((int *)(_pkt_g_SqsCmdPacketCursor + 4) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
-                func_002EF240(D_00573680);
+                func_002EF240(g_SqsRequestOverMsg);
             }
             SqsIopCommandSend();
         }
@@ -70,7 +70,7 @@ void SqsIopCommandAppend(int cmd, int a, int b, int c, int d, int e, int f, int 
     case 0xE:
         if ((int *)(_pkt_g_SqsCmdPacketCursor + 2) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
-                func_002EF240(D_00573680);
+                func_002EF240(g_SqsRequestOverMsg);
             }
             SqsIopCommandSend();
         }
@@ -85,7 +85,7 @@ void SqsIopCommandAppend(int cmd, int a, int b, int c, int d, int e, int f, int 
     default:
         if ((int *)(_pkt_g_SqsCmdPacketCursor + 1) > &g_SqsIopWaveInfoBuf) {
             if (g_SqsDebugFlags & 1) {
-                func_002EF240(D_00573680);
+                func_002EF240(g_SqsRequestOverMsg);
             }
             SqsIopCommandSend();
         }
@@ -155,7 +155,7 @@ int SqsSifDmaStart(int unused, const void *source, int iopAddress, int size)
     do {
         r = sceSifSetDma(g_SqsSifDmaTransfers, 1);
     } while (r == 0);
-    D_0069C8C0 = r;
+    g_SqsSifDmaId = r;
     return r;
 }
 
@@ -173,7 +173,7 @@ int SqsSifDmaState(int a, int wait)
             for (i = 0x10000; i != -1; i--) {
             }
         }
-        r = sceSifDmaStat(D_0069C8C0);
+        r = sceSifDmaStat(g_SqsSifDmaId);
     } while (wait != 0 && r >= 0);
     return r;
 }
@@ -259,7 +259,7 @@ int func_00251A38(void)
 
 int func_00251A48(void)
 {
-    return D_0069BF78;
+    return g_SqsBattleWaveSendBlockedFlags;
 }
 
 void SqsAllVoiceTerminate(void)
@@ -370,9 +370,9 @@ void func_00251DC8(void)
     SqsIopCommandSend();
 }
 
-extern char D_005736A8[];
-extern char D_005736F0[];
-extern char D_005736F8[];
+extern char g_SqsWaveSendSizeErrFmt[];
+extern char g_SqsAnsiRedUnderlineStr[];
+extern char g_SqsAnsiResetStr[];
 extern int g_SqsIopWaveBufAddr;
 
 void SqsBattleWaveDataSend(SqsBankHdr *p, int unusedSize)
@@ -391,7 +391,7 @@ void SqsBattleWaveDataSend(SqsBankHdr *p, int unusedSize)
     size = w4 + v0;
     g_SqsBattleWaveSendFlags = bf | 1;
     if (size > 0x31000) {
-        func_002EF240(D_005736A8, D_005736D8, D_005736F0, size, D_005736F8);
+        func_002EF240(g_SqsWaveSendSizeErrFmt, g_SqsSoundTagStr, g_SqsAnsiRedUnderlineStr, size, g_SqsAnsiResetStr);
         size = 0x31000;
     }
     SqsSifDmaStart(1, p, g_SqsIopWaveBufAddr, size);
@@ -450,7 +450,7 @@ int SqsMusicDataSend(SqsMusicHeader *m)
         if (g_SqsDebugFlags & 1) {
             /* DEBT(CAST): the original error path dereferences the invalid magic as an address. */
             u8 *head = (u8 *)magic;
-            func_002EF240(D_00573700, head[0], head[1], head[2], head[3]);
+            func_002EF240(g_SqsMusicHeadErrFmt, head[0], head[1], head[2], head[3]);
         }
         size = -1;
     } else if (size > 0 && size <= 0x10000) {
@@ -459,7 +459,7 @@ int SqsMusicDataSend(SqsMusicHeader *m)
         SqsIopCommandAppend(0x14, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
-        func_002EF240(D_00573740, size);
+        func_002EF240(g_SqsMusicSizeErrFmt, size);
     }
     return size;
 }
@@ -594,7 +594,7 @@ void SqsSeBlockDataSend(SqsSeBlockHeader *data)
         SqsIopCommandAppend(0x26, 0, 0, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
-        func_002EF240(D_00573770, D_005736D8, data->size);
+        func_002EF240(g_SqsSeBlockSendSizeErrFmt, g_SqsSoundTagStr, data->size);
     }
 }
 
@@ -605,7 +605,7 @@ int func_00252650(int a)
     return *g_SqsRpcRecvBuf;
 }
 
-extern char D_005737A0[];
+extern char g_SqsSeSepSendSizeErrFmt[];
 
 void SqsSeSeparateDataSend(void *a, int b, int c)
 {
@@ -615,7 +615,7 @@ void SqsSeSeparateDataSend(void *a, int b, int c)
         SqsIopCommandAppend(0x27, b, c, 0, 0, 0, 0, 0);
         SqsIopCommandSend();
     } else if (g_SqsDebugFlags & 1) {
-        func_002EF240(D_005737A0, D_005736D8, b);
+        func_002EF240(g_SqsSeSepSendSizeErrFmt, g_SqsSoundTagStr, b);
     }
 }
 
@@ -775,7 +775,7 @@ typedef struct {
 } SqsAdpcmCoeff;
 
 extern SqsAdpcmCoeff g_SqsAdpcmCoeffTable[];
-extern s32 D_006A3180[];
+extern s32 g_SqsAdpcmStateLeft[];
 extern s32 g_SqsAdpcmStateRight[];
 
 void SqsAdpcmArrange(u8 *src, s16 *dst)
@@ -791,7 +791,7 @@ void SqsAdpcmArrange(u8 *src, s16 *dst)
     int x;
 
     do {
-        st = D_006A3180;
+        st = g_SqsAdpcmStateLeft;
         blk = dst + 0x100;
         do {
             c = *src++;
@@ -870,7 +870,7 @@ int SqsStraightStreamingNextHalf(void)
 
     g_SqsStraightPlaybackIndex = D_0069BF80[4];
     if (g_SqsDebugFlags & 2) {
-        func_002EF240(D_005737C8, D_005736D8, g_SqsStraightPlaybackIndex);
+        func_002EF240(g_SqsStraightPlaybackIndexFmt, g_SqsSoundTagStr, g_SqsStraightPlaybackIndex);
     }
     g_SqsStraightStreamStatus.playbackIndex = g_SqsStraightPlaybackIndex;
     if (g_SqsStraightStreamActive != 0) {
@@ -900,7 +900,7 @@ int SqsStraightStreamingDataEnableStatus(void)
     g_SqsStraightStreamStatus.missedHalf = 0;
     g_SqsStraightPlaybackIndex = g_SqsStraightIopPlaybackIndex;
     if (g_SqsDebugFlags & 2) {
-        func_002EF240(D_005737C8, D_005736D8, g_SqsStraightPlaybackIndex);
+        func_002EF240(g_SqsStraightPlaybackIndexFmt, g_SqsSoundTagStr, g_SqsStraightPlaybackIndex);
     }
     g_SqsStraightStreamStatus.playbackIndex = g_SqsStraightPlaybackIndex;
     if (g_SqsStraightStreamActive != 0) {
@@ -929,7 +929,7 @@ SqsStreamStatus *SqsStraightStreamingRecord(void)
 
 extern int g_SqsStraightWriteCount;
 extern s16 g_SqsStraightStreamBuf[];
-extern char D_005737D0[];
+extern char g_SqsStraightDataSendFmt[];
 
 void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
 {
@@ -945,10 +945,10 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
         a1 = 0;
     }
     if (g_SqsStraightStreamActive == 0 && g_SqsStraightHalfReadyMask == 3) {
-        int *p3180 = D_006A3180;
+        int *p3180 = g_SqsAdpcmStateLeft;
         __asm__("" : "+r"(p3180)); /* DEBT(ORDER): keep the reset cursor separate from the direct global store. */
         *(volatile int *)(p3180 + 1) = 0;
-        D_006A3180[0] = 0;
+        g_SqsAdpcmStateLeft[0] = 0;
         g_SqsStraightWriteCount = 0;
         *(volatile int *)(p3180 + 3) = 0;
         *(volatile int *)(p3180 + 2) = 0;
@@ -1034,7 +1034,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
         do {
             r = sceSifSetDma(g_SqsSifDmaTransfers, n);
         } while (r == 0);
-        D_0069C8C0 = r;
+        g_SqsSifDmaId = r;
     }
     SqsSifDmaState(0, 1);
     if (a1 != 0) {
@@ -1042,7 +1042,7 @@ void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3)
     }
     if (a0 != 0) {
         if (g_SqsDebugFlags & 2) {
-            func_002EF240(D_005737D0, D_005736D8, half, g_SqsStraightWriteCount, g_SqsStraightPlaybackIndex, *(int *)a0);
+            func_002EF240(g_SqsStraightDataSendFmt, g_SqsSoundTagStr, half, g_SqsStraightWriteCount, g_SqsStraightPlaybackIndex, *(int *)a0);
         }
         g_SqsStraightStreamStatus.writeHalf = half;
         g_SqsStraightStreamStatus.blockIndex = a3;
@@ -1079,7 +1079,7 @@ void func_00253628(int a, int b)
 
     if (a != 0 || b != 0) {
         if (g_SqsBattleWaveSendFlags & 1) {
-            D_0069BF78 |= 1;
+            g_SqsBattleWaveSendBlockedFlags |= 1;
             return;
         }
         FlushCache(0);
@@ -1105,7 +1105,7 @@ void func_00253628(int a, int b)
         do {
             r = sceSifSetDma(g_SqsSifDmaTransfers, n);
         } while (r == 0);
-        D_0069C8C0 = r;
+        g_SqsSifDmaId = r;
     }
 }
 
@@ -1144,7 +1144,7 @@ void SqsShoutStreamingDataSend(int a, int b) {
         do {
             r = sceSifSetDma(g_SqsSifDmaTransfers, n);
         } while (r == 0);
-        D_0069C8C0 = r;
+        g_SqsSifDmaId = r;
     }
 }
 
@@ -1174,7 +1174,7 @@ int *func_00253900(void)
 }
 
 void func_00253928(char *buf) {
-    func_002F0008(buf, D_005737F0, D_005737F8);
+    func_002F0008(buf, g_SqsBuildDateFmt, g_SqsBuildDateStr);
 }
 
 void func_00253940(int bit, int set)
@@ -1370,7 +1370,7 @@ retry:
         goto retry; /* DEBT(GOTO): structured if/loop likely original */
     }
     FlushCache(0);
-    g_SqsBattleWaveSendFlags = D_0069BF78 = 0;
+    g_SqsBattleWaveSendFlags = g_SqsBattleWaveSendBlockedFlags = 0;
     g_SqsStraightStreamActive = 0;
     g_SqsStraightHalfReadyMask = 3;
     g_SqsIopInitArg = a;

@@ -103,15 +103,15 @@ u8 func_0014B498(int type, int i)
 
     switch (type) {
     case 1:
-        r = D_0030B968[i];
+        r = g_AtelSystemEventLevelsType1[i];
         break;
     case 2:
     case 3:
-        r = D_0030B970[i];
+        r = g_AtelSystemEventLevelsType2[i];
         break;
     case 5:
     case 6:
-        r = D_0030B978[i];
+        r = g_AtelSystemEventLevelsType5[i];
         break;
     case 4:
     default:

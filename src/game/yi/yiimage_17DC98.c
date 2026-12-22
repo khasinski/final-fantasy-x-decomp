@@ -103,12 +103,12 @@ void yiVramSetLimit(s32 arg0) {
 }
 
 extern u32 g_YiClutBase;
-extern char D_0056C6C0[];
-extern char D_0056C700[];
-extern char D_0056C740[];
-extern char D_0056C780[];
-extern char D_0056C7C0[];
-extern char D_0056C800[];
+extern char g_YiImageMemUseTexMFmt[];
+extern char g_YiImageMemUseTexLFmt[];
+extern char g_YiImageMemUseTexULFmt[];
+extern char g_YiImageMemUseTexUUFmt[];
+extern char g_YiImageMemUseTexEFmt[];
+extern char g_YiImageMemUseClutFmt[];
 
 void yiImage_printusemem(S2Ctx *ctx) {
     float total;
@@ -117,18 +117,18 @@ void yiImage_printusemem(S2Ctx *ctx) {
 
     total = (float)(u32)(g_YiVramRegion0Limit - g_YiVramRegion0Start);
     used = (float)(u32)(g_YiVramRegion0Next - g_YiVramRegion0Start);
-    func_002EF240(D_0056C6C0, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+    func_002EF240(g_YiImageMemUseTexMFmt, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
 
     total = (float)(u32)(g_YiVramRegion1Limit - g_YiVramRegion1Start);
     used = (float)(u32)(g_YiVramRegion1Next - g_YiVramRegion1Start);
-    func_002EF240(D_0056C700, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+    func_002EF240(g_YiImageMemUseTexLFmt, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
 
     if (g_YiVramRegion3Limit != g_YiVramRegion3Start) {
         total = (float)(u32)(g_YiVramRegion3Limit - g_YiVramRegion3Start);
         used = (float)(u32)(g_YiVramRegion3Next - g_YiVramRegion3Start);
         total *= 0.25f;
         used *= 0.25f;
-        func_002EF240(D_0056C740, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+        func_002EF240(g_YiImageMemUseTexULFmt, (double)((used / total) * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
     }
 
     total = (float)(u32)(g_YiVramRegion2Limit - g_YiVramRegion2Start);
@@ -136,7 +136,7 @@ void yiImage_printusemem(S2Ctx *ctx) {
     total *= 0.25f;
     used *= 0.25f;
     ratio = used / total;
-    func_002EF240(D_0056C780, (double)(ratio * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+    func_002EF240(g_YiImageMemUseTexUUFmt, (double)(ratio * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
 
     if (g_YiLastAreaEnd != g_YiLastAreaStart) {
         total = (float)(u32)(g_YiLastAreaEnd - g_YiLastAreaStart);
@@ -144,7 +144,7 @@ void yiImage_printusemem(S2Ctx *ctx) {
         total *= 0.25f;
         used *= 0.25f;
         ratio = used / total;
-        func_002EF240(D_0056C7C0, (double)(ratio * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
+        func_002EF240(g_YiImageMemUseTexEFmt, (double)(ratio * 100.0f), (double)(used / 16384.0f), (double)(total / 16384.0f));
     }
 
     switch (ctx->mode) {
@@ -169,7 +169,7 @@ void yiImage_printusemem(S2Ctx *ctx) {
         ratio = used / total;
         break;
     }
-    func_002EF240(D_0056C800, (double)(ratio * 100.0f), (double)used, (double)total);
+    func_002EF240(g_YiImageMemUseClutFmt, (double)(ratio * 100.0f), (double)used, (double)total);
 }
 
 s32 yiVramAlloc(s32 arg0) {
@@ -319,7 +319,7 @@ int yiImage_GSmallocclut(int n) {
 
     g_YiClutNext = p + ((u32)(n + 63) >> 6);
     if (g_YiClutNext > g_YiClutEnd) {
-        yiAssert(0, D_0056C928, D_0056C940);
+        yiAssert(0, g_YiImageGsMallocImageAssertName, g_YiImageClutOverflowMsg);
     } else {
         return p;
     }
@@ -329,7 +329,7 @@ void yiImage_ResetEntry(YiImage *o) {
     o->flags = 0;
     o->w114 = 0;
     o->referenceCount = 0;
-    o->name[0] = D_0056C958;
+    o->name[0] = g_YiImageEmptyName;
     o->next = 0;
     o->texData = 0;
     o->w174 = 0;
@@ -432,7 +432,7 @@ int func_0017EDC8(Sys597F00 *s, YiImage *img) {
     s->res[s->w9E7D8].list = img;
     switch (s->res[s->w9E7D8].psm) {
     default:
-        yiAssert(0, D_0056C960, D_0056C978);
+        yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageRmanColorModeMsg);
         return 0;
     case SCE_GS_PSMCT32: /* size is never used; it keeps one table entry per mode */
         size = 256 * 256 * 4;
@@ -453,7 +453,7 @@ int func_0017EDC8(Sys597F00 *s, YiImage *img) {
     yiImageVramAlloc(&s->res[s->w9E7D8]);
         if (s->res[s->w9E7D8].bp == -1 && !yiImageTakeLastPage(&s->res[s->w9E7D8], img)) {
             yiImage_dumpall(s);
-            yiAssert(0, D_0056C960, D_0056C990, img->w, img->h, img->name);
+            yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageGsMemOverflowFmt, img->w, img->h, img->name);
         }
         img->bp = s->res[s->w9E7D8].bp;
         img->tbw = s->res[s->w9E7D8].tbw;
@@ -507,13 +507,13 @@ int yiImageRman_foecrentry(Sys597F00 *s, YiImage *img) {
         size = w * h;
         break;
     default:
-        yiAssert(0, D_0056C960, D_0056C978);
+        yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageRmanColorModeMsg);
         return 0;
     }
     s->res[s->w9E7D8].bp = yiImage_AllocVram(size, s->res[s->w9E7D8].psm);
     if (s->res[s->w9E7D8].bp == -1) {
         yiImage_dumpall(s);
-        yiAssert(0, D_0056C960, D_0056CA08);
+        yiAssert(0, g_YiImageRmanEntryAssertName, g_YiImageGsMemOverflowMsg);
     }
     img->bp = s->res[s->w9E7D8].bp;
     img->tbw = s->res[s->w9E7D8].tbw;
@@ -611,30 +611,30 @@ int yiImage_dumpall(Sys597F00 *s) {
                 break;
             }
         }
-        func_002EF240(D_0056CB48, g_YiPsmNameTable[k].name, s->res[i].bp << 6);
+        func_002EF240(g_YiImageDumpModeFmt, g_YiPsmNameTable[k].name, s->res[i].bp << 6);
         used = 0;
         for (img = s->res[i].list; img != 0; img = img->next) {
-            func_002EF240(D_0056CB60, img->name);
-            func_002EF240(D_0056CB78, img->x, img->y, img->w, img->h);
-            func_002EF240(D_0056CBA8, img->cbp << 6, img->csa);
+            func_002EF240(g_YiImageDumpNameFmt, img->name);
+            func_002EF240(g_YiImageDumpRectFmt, img->x, img->y, img->w, img->h);
+            func_002EF240(g_YiImageDumpClutFmt, img->cbp << 6, img->csa);
             used += img->w * img->h;
         }
         total = s->res[i].w * s->res[i].h;
         {
             float pct = (float)used / (float)total;
-            func_002EF240(D_0056CBD0, (double)(pct * 100.0f));
+            func_002EF240(g_YiImageDumpTotalFmt, (double)(pct * 100.0f));
         }
     }
 }
 
-extern char D_0056CBE8[];
-extern char D_0056CBF8[];
-extern char D_0056CC08[];
-extern char D_0056CC28[];
-extern char D_0056CC40[];
-extern char D_0056CC68[];
-extern char D_0056CC78[];
-extern char D_0056CC90[];
+extern char g_YiImageHostPathFmt[];
+extern char g_YiImageLoadTimAssertName[];
+extern char g_YiImageFileMissingFmt[];
+extern char g_YiImageLoadTim2AssertNameA[];
+extern char g_YiImageTim2InvalidParamMsg[];
+extern char g_YiImageLoadTim2AssertNameB[];
+extern char g_YiImageTim2ClutModeMsg[];
+extern char g_YiImageTim2ClutModeFmt[];
 extern u32 g_YiTim2ImagePsmTable[];
 extern u32 g_YiTim2ClutPsmTable[];
 void *yiMalloc(int size);
@@ -648,18 +648,18 @@ u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
     int i;
 
     yiImage_ResetEntry(img);
-    func_002F0008(path, D_0056CBE8, name);
+    func_002F0008(path, g_YiImageHostPathFmt, name);
     fd = sceOpen(path, 1);
     if (fd < 0) {
         img->flags |= 2;
-        yiAssert(0, D_0056CBF8, D_0056CC08, path);
+        yiAssert(0, g_YiImageLoadTimAssertName, g_YiImageFileMissingFmt, path);
         return 0xFFFFFFFFU;
     }
     sceRead(fd, &tim.fileHdr, sizeof(tim.fileHdr));
     if (tim.fileHdr.pictureCount != 0) {
         sceRead(fd, &tim.pic, sizeof(tim.pic));
         if (tim.pic.headerSize != sizeof(tim.pic)) {
-            yiAssert(0, D_0056CC28, D_0056CC40);
+            yiAssert(0, g_YiImageLoadTim2AssertNameA, g_YiImageTim2InvalidParamMsg);
         }
         img->texData = yiMalloc(tim.pic.imageSize);
         if (tim.pic.imageSize != 0) {
@@ -682,7 +682,7 @@ u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
             }
             if (img->clutPsm != 0) {
                 img->flags |= 2;
-                yiAssert(0, D_0056CC68, D_0056CC78);
+                yiAssert(0, g_YiImageLoadTim2AssertNameB, g_YiImageTim2ClutModeMsg);
             }
             switch (img->psm) {
             case 0x14:
@@ -702,7 +702,7 @@ u32 yiImage_readonlyTIM2(void *unused, char *name, YiImage *img)
                 }
                 break;
             default:
-                yiAssert(0, D_0056CC68, D_0056CC90, img->psm, tim.pic.clutType);
+                yiAssert(0, g_YiImageLoadTim2AssertNameB, g_YiImageTim2ClutModeFmt, img->psm, tim.pic.clutType);
                 return 0xFFFFFFFFU;
             }
         }
@@ -733,8 +733,8 @@ typedef struct {
 } YiTimHdr;
 
 extern YiTimRgba g_YiTimClutWork[256];
-extern char D_0056CCB8[];
-extern char D_0056CCC8[];
+extern char g_YiImageLoadTim1AssertName[];
+extern char g_YiImageTim1ColorModeMsg[];
 
 u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
 {
@@ -752,11 +752,11 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
     int j;
 
     yiImage_ResetEntry(img);
-    func_002F0008(path, D_0056CBE8, name);
+    func_002F0008(path, g_YiImageHostPathFmt, name);
     fd = sceOpen(path, 1);
     if (fd < 0) {
         img->flags |= 2;
-        yiAssert(0, D_0056CBF8, D_0056CC08, path);
+        yiAssert(0, g_YiImageLoadTimAssertName, g_YiImageFileMissingFmt, path);
         return 0xFFFFFFFFU;
     }
     sceRead(fd, &hdr, 8);
@@ -820,14 +820,14 @@ u32 yiImage_ReadTim1File(void *unused, char *name, YiImage *img)
         img->w = (img->w / 3) * 2;
         break;
     default:
-        yiAssert(0, D_0056CCB8, D_0056CCC8);
+        yiAssert(0, g_YiImageLoadTim1AssertName, g_YiImageTim1ColorModeMsg);
         break;
     }
     return 0;
 }
 
-extern char D_0056CCE0[];
-extern char D_0056CCF8[];
+extern char g_YiImageReadTim2AssertName[];
+extern char g_YiImageAllocErrorMsg[];
 
 int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
 {
@@ -835,7 +835,7 @@ int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
 
     if (!func_0017EDC8(s, img)) {
         img->flags |= 2;
-        yiAssert(0, D_0056CCE0, D_0056CCF8);
+        yiAssert(0, g_YiImageReadTim2AssertName, g_YiImageAllocErrorMsg);
         return -1;
     }
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);
@@ -855,7 +855,7 @@ int yiImage_Upload(Sys597F00 *s, YiImage *img)
 
     if (!yiImageRman_foecrentry(s, img)) {
         img->flags |= 2;
-        yiAssert(0, D_0056CCE0, D_0056CCF8);
+        yiAssert(0, g_YiImageReadTim2AssertName, g_YiImageAllocErrorMsg);
         return -1;
     }
     sceGsSetDefLoadImage(buf, (s16)img->bp, (s16)img->tbw, (s16)img->psm, (s16)img->x, (s16)img->y, (s16)img->w, (s16)img->h);

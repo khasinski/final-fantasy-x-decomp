@@ -132,11 +132,11 @@ void abmap_set_node_costs(u16 val)
  * cannot be reused until we backtrack. A cheaper route can revisit a node. */
 int AbmapCalcMoveCost(u16 id, u16 dist)
 {
-    u16 next_dist = (u16)(D_006A3914 + dist);
+    u16 next_dist = (u16)(g_AbmapMoveLinkCost + dist);
     WorkEnt2 **links;
     int i;
 
-    if (next_dist > D_006A3910) {
+    if (next_dist > g_AbmapMoveCostLimit) {
         return 1;
     }
     if (next_dist >= lpamng->ents[id].quarterCost) {
@@ -152,10 +152,10 @@ int AbmapCalcMoveCost(u16 id, u16 dist)
         }
         if ((e->linkFlags & (ABM_LINK_VISITING | ABM_LINK_BLOCKED)) == 0) {
             u16 next_id;
-            if (e->traversedMask & D_006A3918) {
-                D_006A3914 = 1;
+            if (e->traversedMask & g_AbmapMoveTraversedBit) {
+                g_AbmapMoveLinkCost = 1;
             } else {
-                D_006A3914 = ABM_COST_PER_LEVEL;
+                g_AbmapMoveLinkCost = ABM_COST_PER_LEVEL;
             }
             e->linkFlags |= ABM_LINK_VISITING | ABM_LINK_REACHABLE;
             if (e->nodeA == id) {
@@ -177,9 +177,9 @@ void AbmapCalcMoveCosts(u16 id, u16 n, int bit)
     abmap_set_node_costs(0xFFFF);
     abmap_mask_link_flags(0xF0);
     AbmapFlagConnectedLinks(ABM_LINK_BLOCKED);
-    D_006A3910 = n * ABM_COST_PER_LEVEL;
-    D_006A3918 = 1 << bit;
-    D_006A3914 = 0;
+    g_AbmapMoveCostLimit = n * ABM_COST_PER_LEVEL;
+    g_AbmapMoveTraversedBit = 1 << bit;
+    g_AbmapMoveLinkCost = 0;
     AbmapCalcMoveCost(id, 0);
 }
 
@@ -249,12 +249,12 @@ typedef struct {
     int v[7];
 } EiArr7;
 
-extern EiArr7 D_00573988;
+extern EiArr7 g_EiAbmParaChrIds;
 
 void eiAbmParaGet(int a)
 {
     int i;
-    EiArr7 tbl = D_00573988;
+    EiArr7 tbl = g_EiAbmParaChrIds;
     u8 *out;
     s64 s0 = 0;
     s64 s1 = 0;
@@ -1068,9 +1068,9 @@ void AbmapCalcBounds(void)
     lpamng->limitMaxY = lpamng->gridMaxY;
 }
 
-extern char D_005739A8[];
+extern char g_AbmapMaxSpheConeErrFmt[];
 
-void AbmapCollectNodeLinks(void)
+void setSpheConePrim(void)
 {
     int i;
     int j;
@@ -1084,7 +1084,7 @@ void AbmapCollectNodeLinks(void)
             p = 0;
             while ((p = abmap_find_link(i, p, &other, 0, 0)) != 0) {
                 if (j >= ABM_MAX_LINKS) {
-                    func_002EF240(D_005739A8, ABM_MAX_LINKS);
+                    func_002EF240(g_AbmapMaxSpheConeErrFmt, ABM_MAX_LINKS);
                 }
                 e->links[j++] = p;
             }
@@ -1181,7 +1181,7 @@ void LoadAbmap(void)
         }
         lpamng->count2 = validLinks;
     }
-    AbmapCollectNodeLinks();
+    setSpheConePrim();
     AbmapCalcBounds();
 }
 
@@ -1259,9 +1259,9 @@ void AbmapSetKindSizes(int a)
 
 extern ShapeAnimation *g_AbmapIconShapePrimaryTable[];
 extern ShapeAnimation *g_AbmapIconShapeSecondaryTable[];
-extern ShapeAnimation D_0033B910;
-extern ShapeAnimation D_0033B8A0;
-extern ShapeAnimation D_0033B830;
+extern ShapeAnimation g_AbmapNodeHighlightShapeSmall;
+extern ShapeAnimation g_AbmapNodeHighlightShapeMedium;
+extern ShapeAnimation g_AbmapNodeHighlightShapeLarge;
 
 void AbmapSetupKindShapes(void)
 {
@@ -1302,11 +1302,11 @@ void AbmapSetupKindShapes(void)
         wcmp = dst->width;
         w = (u16)dst->width;
         if (wcmp < 0x18) {
-            hdr = &D_0033B910;
+            hdr = &g_AbmapNodeHighlightShapeSmall;
         } else if (wcmp < 0x20) {
-            hdr = &D_0033B8A0;
+            hdr = &g_AbmapNodeHighlightShapeMedium;
         } else {
-            hdr = &D_0033B830;
+            hdr = &g_AbmapNodeHighlightShapeLarge;
         }
         wshift = w << 16;
         off = hdr->frames[0].offset;

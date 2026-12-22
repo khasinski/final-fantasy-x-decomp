@@ -59,14 +59,14 @@ typedef struct {
     int a[8];
 } YiTbl8;
 
-extern YiTbl8 D_0056D190;
+extern YiTbl8 g_YiColorHsvTestColors;
 void yiColor_RgbToHsvVu(void *, void *, int);
 void yiColor_RgbToHsv(void *, void *, int);
 void yiColor_HsvToRgb(void *, void *, int);
 
 void yiColor_TestHsvRoundTrip(void)
 {
-    YiTbl8 tbl = D_0056D190;
+    YiTbl8 tbl = g_YiColorHsvTestColors;
     u8 buf1[0x80];
     u8 buf2[0x20];
     int i;
@@ -485,19 +485,19 @@ typedef struct {
     float m[3][4];
 } __attribute__((aligned(16))) YiMat48;
 
-extern const YiMat48 D_0056D1D0;
-extern const YiMat48 D_0056D200;
-extern const YiMat48 D_0056D230;
-extern const YiMat48 D_0056D260;
+extern const YiMat48 g_YiColorRgbToYiqMatrix;
+extern const YiMat48 g_YiColorYiqToRgbMatrix;
+extern const YiMat48 g_YiColorRgbToYiqMatrixTransposed;
+extern const YiMat48 g_YiColorYiqToRgbMatrixTransposed;
 
 int yiColor_TransformMulAdd(u32 *dst_p, u32 *src_p, const float *mul_p, const float *add_p, int n)
 {
     volatile s32 tmp[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     u8 pad10[0x10];
-    YiMat48 m1 = D_0056D1D0;
-    YiMat48 m2 = D_0056D200;
-    YiMat48 m3 = D_0056D230;
-    YiMat48 m4 = D_0056D260;
+    YiMat48 m1 = g_YiColorRgbToYiqMatrix;
+    YiMat48 m2 = g_YiColorYiqToRgbMatrix;
+    YiMat48 m3 = g_YiColorRgbToYiqMatrixTransposed;
+    YiMat48 m4 = g_YiColorYiqToRgbMatrixTransposed;
     float v[4];
     u32 *dst;
     volatile u32 *src; /* DEBT(FAKE): keeps the loads in place */
@@ -550,10 +550,10 @@ void yiColor_TransformGamma(void *dst_p, void *src_p, int n, float gamma)
 {
     volatile s32 tmp[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     u8 pad10[0x10];
-    YiMat48 m1 = D_0056D1D0;
-    YiMat48 m2 = D_0056D200;
-    YiMat48 m3 = D_0056D230;
-    YiMat48 m4 = D_0056D260;
+    YiMat48 m1 = g_YiColorRgbToYiqMatrix;
+    YiMat48 m2 = g_YiColorYiqToRgbMatrix;
+    YiMat48 m3 = g_YiColorRgbToYiqMatrixTransposed;
+    YiMat48 m4 = g_YiColorYiqToRgbMatrixTransposed;
     float v[4];
     u32 *dst;
     volatile u32 *src; /* DEBT(FAKE): keeps the loads in place */
@@ -622,13 +622,13 @@ typedef struct {
     u64 b;
 } YiConst16;
 
-extern YiConst16 D_0056D290;
+extern YiConst16 g_YiColorContrastVuConsts;
 
 int yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
 {
     s32 tmp[4][4];
     u8 pad[0x10];
-    YiConst16 c = D_0056D290;
+    YiConst16 c = g_YiColorContrastVuConsts;
     u32 *dst;
     register volatile u32 *src __asm__("$8"); /* DEBT(FAKE): keeps the loads in place */
     int i;
@@ -710,8 +710,8 @@ void yiPalette_TransformAll(Sys597F00 *sys)
     u8 pad_sp[0x10];
     volatile float mul[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
     volatile float add[4]; /* DEBT(FAKE): stack buffer for the VU0 block */
-    YiMat48 m1 = D_0056D1D0;
-    YiMat48 m2 = D_0056D200;
+    YiMat48 m1 = g_YiColorRgbToYiqMatrix;
+    YiMat48 m2 = g_YiColorYiqToRgbMatrix;
     float clamp[4];
     int y;
     int x;

@@ -106,7 +106,7 @@ int TOFontGlyphSprite(u8 *s, R4CharInfo *out)
 
 void TONumberFontString(const char *s, u8 *d)
 {
-    V4Rgba4 rep = D_00570A60;
+    V4Rgba4 rep = g_TOFontNumberSymbolChars;
 
     while (*s != 0) {
         if ((u8)(*s - '0') < 10) {
@@ -140,7 +140,7 @@ void TODrawNumberQueue(void)
 
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     for (i = 0; i < g_TONumberQueueCount; i++) {
-        func_002F0008(buf, D_00570A68, g_TONumberQueue[i].w8);
+        func_002F0008(buf, g_TONumberQueueFmt, g_TONumberQueue[i].w8);
         TONumberFontString(buf, work);
         TOMkpFont3d80String(work, g_TONumberQueue[i].h4, g_TONumberQueue[i].h6);
     }

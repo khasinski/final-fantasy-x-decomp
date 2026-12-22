@@ -39,10 +39,10 @@ typedef struct EvW4 {
     int w4;
 } EvW4;
 
-extern char D_005750C0[]; /* "\n(op)\tshut down\tet forced draw !!!\n\n" */
+extern char g_OpusForcedDrawShutDownMsg[]; /* "\n(op)\tshut down\tet forced draw !!!\n\n" */
 
-extern char D_00573818[]; /* "0" */
-extern char D_00573820[]; /* "decode.c" */
+extern char g_SaDecodeAssertZeroStr[]; /* "0" */
+extern char g_SaDecodeSrcFileName[]; /* "decode.c" */
 
 /* DEBT(NAME): 16-byte segment records stored below a block (opd_heap_seg_size_sum): index k lives at p - k * 16,
  * the count of records is the u16 just below p */
@@ -58,9 +58,9 @@ void SndStandbyBattleStream(int a, int b);
 /* DEBT(CAST): callers in c_293C08 treat SndStandbyBattleStream as returning int (v0 stays reserved after the call) */
 #define V6_D76F0(a, b) (((int (*)(int, int))SndStandbyBattleStream)(a, b))
 
-extern char D_00574FC0[]; /* "(op)\tet_eff_off_signal:id(%x)\n" */
-extern char D_00575048[]; /* "(op)\tet_eff_send_common_signal:id(0x%x),signal(0x%x)\n" */
-extern char D_00575080[]; /* "(op)\tet_eff_send_common_andsignal:id(0x%x),signal(0x%x)\n" */
+extern char g_OpEtEffOffSignalFmt[]; /* "(op)\tet_eff_off_signal:id(%x)\n" */
+extern char g_OpEtEffSendCommonSignalFmt[]; /* "(op)\tet_eff_send_common_signal:id(0x%x),signal(0x%x)\n" */
+extern char g_OpEtEffSendCommonAndSignalFmt[]; /* "(op)\tet_eff_send_common_andsignal:id(0x%x),signal(0x%x)\n" */
 
 /* DEBT(NAME): fog/depth-like parameter block: colour bytes, near/far/limit from func_00173828, derived
  * scale terms at 0x10..0x1C (op_fog_param_set) and three float vectors reset by func_00293E08 */
@@ -93,7 +93,7 @@ struct U4WrapKey;
 void pppDrawFilterScrollStep(ScriptWork *base, struct U4WrapKey *k, T6_PrEnt *ctx);
 void pppDrawFilterPacket(void *base, struct U4WrapKey *k, T6_PrEnt *ctx);
 
-extern char D_00574CD8[]; /* "(op)\top_et_battle_effect_free( battle end )\n" */
+extern char g_OpEtBattleEffectFreeMsg[]; /* "(op)\top_et_battle_effect_free( battle end )\n" */
 void opus_change_chrhd_battle_to_ffx(void);
 void op_et_battle_init(struct Oef2Hdr *h);
 
@@ -106,7 +106,7 @@ extern u8 *g_OpEffectPacketEnd;
 void opu_main_host(int a, int b);
 
 int Ch_IdGetEffectTable(Chr *c);
-extern char D_005757F0[]; /* "(op)\topu_bind2\t\tno ground id(%d)\n" */
+extern char g_OpuBind2NoGroundIdFmt[]; /* "(op)\topu_bind2\t\tno ground id(%d)\n" */
 void func_002EA328(int a) __attribute__((noreturn)); /* exit(), as in t6.h */
 void DebugPrintf(char *fmt, ...); /* debug print, as in t6.h */
 
@@ -159,6 +159,6 @@ void pppDrawShapeFieldStep(PtEmitter *e, PtOwner *o);
 /* Resource color/visibility helpers used by op_et_astatus_effect_off. */
 void opus_chara_rgba_set(Chr *, int, s32);
 void opus_chara_status_rgb_set(Chr *, s32);
-extern s8 D_00575378;
+extern s8 g_OpEtAstatusChangeOffFmt;
 
 #endif

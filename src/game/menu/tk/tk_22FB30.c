@@ -21,13 +21,13 @@ extern u16 g_TkMenuLimitCursors[32];
 
 void MenuLimit_LoadLayout(void)
 {
-    TkMn2SeqGetPos(D_00571CE0, g_TkMenuLimitIconPos);
-    TkMn2SeqGetRect(D_00571CF0, g_TkMenuLimitPageRect);
-    TkMn2GetCommonPlate(&g_TkMenuLimitWindowPlate, D_00571D00, D_00571D10, D_00571D20, 0, 0);
-    TkMn2SeqGetPos(D_00571D30, g_TkMenuSelListRowPos);
-    TkMn2SeqGetPos(D_00571D40, g_TkMenuSelListRightColPos);
-    TkMn2SeqGetRect(D_00571D50, g_TkMenuSelListScrollBarRect);
-    TkMn2SeqGetRect(D_00571D60, g_TkMenuLimitFrameRect);
+    TkMn2SeqGetPos(g_TkMenuLimitSeqPos4nameplt, g_TkMenuLimitIconPos);
+    TkMn2SeqGetRect(g_TkMenuLimitSeqRect2lgplt, g_TkMenuLimitPageRect);
+    TkMn2GetCommonPlate(&g_TkMenuLimitWindowPlate, g_TkMenuLimitSeqRectLwplt, g_TkMenuLimitSeqColLwplt0, g_TkMenuLimitSeqColLwplt1, 0, 0);
+    TkMn2SeqGetPos(g_TkMenuLimitSeqPos2llplt, g_TkMenuSelListRowPos);
+    TkMn2SeqGetPos(g_TkMenuLimitSeqPos2lrplt, g_TkMenuSelListRightColPos);
+    TkMn2SeqGetRect(g_TkMenuLimitSeqRectLscroll, g_TkMenuSelListScrollBarRect);
+    TkMn2SeqGetRect(g_TkMenuLimitSeqRectLmojiplt, g_TkMenuLimitFrameRect);
 }
 
 void TkMn2DrawSelItemsHelp(Task *t)
@@ -519,8 +519,8 @@ void MenuLimit_OpenWindow(int player)
     task->extent = 7;
     TkMenuMainRegistWindow(task);
     g_TkMenuLimitWindow = task;
-    TkMn2SeqStartScene(D_00571E00);
-    TkMn2SeqStartScene(D_00571E08);
+    TkMn2SeqStartScene(g_TkMenuLimitSeqScene0);
+    TkMn2SeqStartScene(g_TkMenuLimitSeqScene14);
 }
 
 void MenuLimit_OpenModeWindow(int a)
@@ -557,8 +557,8 @@ void MenuLimit_OpenModeWindow(int a)
 
 extern s32 g_TkMenuLimitListScrolls[16];
 extern s32 g_TkMenuLimitListCursors[16];
-extern char D_00571E10[];
-extern char D_00571E28[];
+extern char g_TkMenuLimitSndOverdriveMsg[];
+extern char g_TkMenuLimitSrcDstFmt[];
 int TkMenuRestartSubCmdWindow2(void);
 int func_002EF240(const char *, ...);
 int TkMn2GetOverDriveType(int);
@@ -656,9 +656,9 @@ loop:
             int p2 = TkMenuGetCurrentPlayer();
             if (g_TkMenuLimitModeWindow->selectionStep > 0) {
                 LearnEntry *table = (LearnEntry *)0x1D57300;
-                func_002EF240(D_00571E10);
+                func_002EF240(g_TkMenuLimitSndOverdriveMsg);
                 if (TkMn2GetOverDriveType(p2) != table[g_TkMenuLimitModeWindow->selection].id) {
-                    func_002EF240(D_00571E28, TkMn2GetOverDriveType(p2), table[g_TkMenuLimitModeWindow->selection].id);
+                    func_002EF240(g_TkMenuLimitSrcDstFmt, TkMn2GetOverDriveType(p2), table[g_TkMenuLimitModeWindow->selection].id);
                     SndSepPlaySimple(0x80000064);
                 } else {
                     SndSepPlaySimple(0x80000003);
@@ -870,8 +870,8 @@ void MenuLimit_Open(s32 *a0, s32 a1)
     MenuSubCmd_CenterOpen();
     MenuLimit_OpenWindow(TkMenuGetCurrentPlayer());
     TkMenuSetSubCmdWindowCursor(0);
-    TkMn2SeqStartScene(D_00571E00);
-    TkMn2SeqStartScene(D_00571E08);
+    TkMn2SeqStartScene(g_TkMenuLimitSeqScene0);
+    TkMn2SeqStartScene(g_TkMenuLimitSeqScene14);
 }
 
 void MenuLimit_CloseAll(void)
@@ -879,8 +879,8 @@ void MenuLimit_CloseAll(void)
     TkMenuCloseSubCmdWindow();
     TkMenuLimitCloseWindow();
     TkMenuLimitCloseWindow2();
-    TkMn2SeqStartScene(D_00571E00);
-    TkMn2SeqStartScene(D_00571E08);
+    TkMn2SeqStartScene(g_TkMenuLimitSeqScene0);
+    TkMn2SeqStartScene(g_TkMenuLimitSeqScene14);
 }
 
 void func_002315E0(void) {

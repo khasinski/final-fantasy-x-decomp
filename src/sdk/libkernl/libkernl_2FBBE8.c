@@ -15,7 +15,7 @@
 
 extern s32 g_FioRpcResult;
 extern SifClientData g_FioRpcClient;
-extern s32 D_007950C0;
+extern s32 g_FioRcvIntrArg;
 extern void *g_FioInitArg;
 extern s32 *g_FioIoctlArgPtr;
 extern s32 g_SceFsSemaSlots[FIO_SLOT_COUNT];
@@ -244,12 +244,12 @@ extern FioCompletionHeader g_FioCompletionHeader;
 extern union {
     s32 word;
     u64 wide;
-} D_00794A50;
+} g_FioCompletionResult;
 extern union {
     SifReadCompletion read;
     struct { void *dst; u8 bytes[0x144]; } fixed;
     struct { void *dst; u32 length; u8 bytes[0x400]; } variable;
-} D_00794A54;
+} g_FioCompletionData;
 
 void _sceFs_Rcv_Intr(void *packet, void *context) {
     FioCompletionHeader *p = &g_FioCompletionHeader;
@@ -269,7 +269,7 @@ void _sceFs_Rcv_Intr(void *packet, void *context) {
     }
     switch (hdr.cmd) {
     case 2: {
-        SifReadCompletion *rd = UNCACHED(&D_00794A54.read);
+        SifReadCompletion *rd = UNCACHED(&g_FioCompletionData.read);
         if (rd->size1 > 0) {
             p1 = rd->dest1;
             for (i = 0; i < rd->size1; i++) {
@@ -285,24 +285,24 @@ void _sceFs_Rcv_Intr(void *packet, void *context) {
         break;
     }
     case 11: {
-        __builtin_memcpy(&dst, UNCACHED(&D_00794A54.fixed.dst), 4);
-        __builtin_memcpy(dst, UNCACHED(&D_00794A54.fixed.bytes), 0x144);
+        __builtin_memcpy(&dst, UNCACHED(&g_FioCompletionData.fixed.dst), 4);
+        __builtin_memcpy(dst, UNCACHED(&g_FioCompletionData.fixed.bytes), 0x144);
         break;
     }
     case 12: {
-        __builtin_memcpy(&dst, UNCACHED(&D_00794A54.fixed.dst), 4);
-        __builtin_memcpy(dst, UNCACHED(&D_00794A54.fixed.bytes), 0x40);
+        __builtin_memcpy(&dst, UNCACHED(&g_FioCompletionData.fixed.dst), 4);
+        __builtin_memcpy(dst, UNCACHED(&g_FioCompletionData.fixed.bytes), 0x40);
         break;
     }
     case 23:
     case 25:
     case 26: {
-        __builtin_memcpy(&dst, UNCACHED(&D_00794A54.variable.dst), 4);
-        __builtin_memcpy(&len, UNCACHED(&D_00794A54.variable.length), 4);
+        __builtin_memcpy(&dst, UNCACHED(&g_FioCompletionData.variable.dst), 4);
+        __builtin_memcpy(&len, UNCACHED(&g_FioCompletionData.variable.length), 4);
         if (len > 0x400) {
             len = 0x400;
         }
-        func_002EEF1C(dst, UNCACHED(&D_00794A54.variable.bytes), len);
+        func_002EEF1C(dst, UNCACHED(&g_FioCompletionData.variable.bytes), len);
         break;
     }
     }
@@ -384,7 +384,7 @@ int sceFsInit(void) {
     cb->func = NULL;
     cb->arg = NULL;
     DIntr();
-    sceSifAddCmdHandler(0x80000011, _sceFs_Rcv_Intr, &D_007950C0);
+    sceSifAddCmdHandler(0x80000011, _sceFs_Rcv_Intr, &g_FioRcvIntrArg);
     sceSifAddCmdHandler(0x80000013, _sceFs_Poff_Intr, cb);
     EIntr();
     while (1) {
@@ -809,11 +809,11 @@ s32 sceIoctl(s32 fd, s32 cmd, void *arg) {
         return 0;
     }
     case 2:
-        *(s32 *)arg = *(s32 *)UNCACHED(&D_00794A50.word);
+        *(s32 *)arg = *(s32 *)UNCACHED(&g_FioCompletionResult.word);
         _sceFsSigSema();
         return 0;
     case 3:
-        *(u64 *)arg = *(u64 *)UNCACHED(&D_00794A50.wide);
+        *(u64 *)arg = *(u64 *)UNCACHED(&g_FioCompletionResult.wide);
         _sceFsSigSema();
         return 0;
     }

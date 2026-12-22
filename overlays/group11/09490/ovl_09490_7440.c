@@ -97,7 +97,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
                     func_002DD948(cur->position.f, mat[3]);
                     func_002DD0C0(&D_006A3930[0][0], &mat[0][0]);
                     if (cur->slotCallbacks != 0) {
-                        D_006A3BC8 = cur->slotCallbacks;
+                        g_pppSlotCallbackTable = cur->slotCallbacks;
                     }
                     MMI_COPY_VEC_A3(D_006A3BB0, cur->color.f);
                     func_002DCE38(&D_006A39B0[0][0], &D_006A3970[0][0], &D_006A3930[0][0]);

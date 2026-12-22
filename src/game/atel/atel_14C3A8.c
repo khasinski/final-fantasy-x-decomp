@@ -71,7 +71,7 @@ typedef struct {
 } __attribute__((aligned(8))) ShapeMat;
 
 
-extern ShapeMat D_0030BA40;
+extern ShapeMat g_AtelShapeBaseMatrix;
 struct OpTim2;
 void *func_002CFC70(u8 *arg0, int a1, struct OpTim2 *tim2, s16 tbp, s16 cbp);
 
@@ -110,7 +110,7 @@ void AtelExecDrawShape(void) {
         if (e->active != 0 && e->animation != 0) {
             ShapeAnimation *base = e->animation;
             OpShapePacket *shape;
-            mat = D_0030BA40;
+            mat = g_AtelShapeBaseMatrix;
             mat.m[0][0] = (float)e->scaleX * (1.0f / 256.0f);
             mat.m[1][1] = (float)e->scaleY * (1.0f / 256.0f);
             mat.m[3][0] += (float)e->x;

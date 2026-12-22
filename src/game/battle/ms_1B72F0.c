@@ -321,7 +321,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
         }
         break;
     case -3:
-        i = D_00319400;
+        i = g_BtlCommandActor;
         sel = 0;
         if (i != 0xFF && MsGetChr(i)->fAB0 != 0) {
             BattleCommand *e = MsGetChrCommand(i);
@@ -347,7 +347,7 @@ int MsGetChrBit(int id, int kind, int dead, int all) {
         }
         break;
     case -2:
-        i = D_00319400;
+        i = g_BtlCommandActor;
         if (i != 0xFF) {
             if (MsGetChr(i)->fAB0 != 0) {
                 mask = 1 << i;
@@ -685,7 +685,7 @@ int MsSetDirThetaMode(BtlChr *c)
     }
     else
     {
-        state = D_00319407 != 0;
+        state = g_BtlSummonExchanged != 0;
     }
     c->f1D1 = state;
     return state;
@@ -695,7 +695,7 @@ void MsChangeMonsterDir(void)
 {
     BtlChr *chr;
     int i = 0x14;
-    s8 enabled = D_00319407;
+    s8 enabled = g_BtlSummonExchanged;
 
     do {
         chr = MsGetChr(i);

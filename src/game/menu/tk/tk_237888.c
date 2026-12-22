@@ -38,39 +38,39 @@ void MenuWShop_OpenCommandWindow(void)
     help[2] = TkMenuMainHelp(0x18);
     g_MenuWShopListWindow = 0;
     g_MenuWShopSubWindow1 = 0;
-    TkMenuOpenSubCmdWindowRect(0, labels, help, 3, 2, D_0032628C);
+    TkMenuOpenSubCmdWindowRect(0, labels, help, 3, 2, g_TkMn2IShopChoPlateWidth);
     MenuWShop_OpenSubWindow4();
 }
 
 void TkMn2GetWShopPos(void)
 {
-    TkMn2SeqGetRect(D_00572420, D_003260B0);
-    TkMn2SeqGetRect(D_00572430, g_TkMn2WShopScrollBarRect);
-    TkMn2SeqGetRect(D_00572440, &g_TkMn2WShopPanelPos);
-    TkMn2SeqGetRect(D_00572450, D_003260C8);
-    TkMn2SeqGetRect(D_00572460, D_003260E8);
-    TkMn2SeqGetRect(D_00572470, g_TkMn2WShopCompareIcon0Pos);
-    TkMn2SeqGetRect(D_00572480, g_TkMn2WShopCompareIcon1Pos);
-    TkMn2SeqGetPos(D_00572490, &g_TkMn2WShopOwnerFacePos);
-    TkMn2SeqGetPos(D_005724A0, g_TkMn2WShopCompareWeaponOfs);
-    TkMn2SeqGetPos(D_005724B0, &g_TkMn2WShopListOfs);
-    TkMn2SeqGetPos(D_005724C0, g_TkMn2WShopCompareAbilitiesPos0);
-    TkMn2SeqGetPos(D_005724D0, g_TkMn2WShopCompareAbilitiesPos1);
-    TkMn2SeqGetPos(D_005724E0, D_00694098);
-    TkMn2SeqGetPos(D_005724F0, D_00326100);
-    TkMn2SeqGetPos(D_00572500, D_003260E0);
-    TkMn2SeqGetPos(D_00572510, D_003260D0);
-    TkMn2SeqGetPos(D_00572520, D_003260D8);
-    TkMn2SeqGetPos(D_00572530, D_003260F0);
-    TkMn2SeqGetPos(D_00572540, D_003260F8);
-    D_00694094 = TkMn2SeqGetColor(D_00572550);
-    D_0069409C = TkMn2SeqGetColor(D_00572560);
-    D_006940A0 = TkMn2SeqGetColor(D_00572570);
-    g_TkMn2WShopPlateColor0 = TkMn2SeqGetColor(D_00572580);
-    g_TkMn2WShopPlateColor1 = TkMn2SeqGetColor(D_00572590);
-    TkMn2GetCommonPlate(&g_TkMn2WShopComparePlate, D_00572420, D_00572580, D_00572590, 0xd8, 0xd9);
-    TkMn2GetCommonPlate(&g_TkMn2WShopBuySellPlate, D_00572440, D_005725A0, D_005725B0, 0, 0);
-    TkMn2GetCommonPlate(&D_00326130, D_00572450, D_00572550, D_00572550, 0, 0);
+    TkMn2SeqGetRect(g_TkMn2WShopSeqRectWshplt, g_TkMn2WShopComparePlateRect);
+    TkMn2SeqGetRect(g_TkMn2WShopSeqRectWshscrol, g_TkMn2WShopScrollBarRect);
+    TkMn2SeqGetRect(g_TkMn2WShopSeqRectWgokei, &g_TkMn2WShopPanelPos);
+    TkMn2SeqGetRect(g_TkMn2WShopSeqRectWgokeiw, g_TkMn2WShopBuySellItemPlateRect);
+    TkMn2SeqGetRect(g_TkMn2WShopSeqRectGomojiplt2, g_TkMn2WShopBuySellGilPlateRect);
+    TkMn2SeqGetRect(g_TkMn2WShopSeqRectWmojiplt1, g_TkMn2WShopCompareIcon0Pos);
+    TkMn2SeqGetRect(g_TkMn2WShopSeqRectWmojiplt2, g_TkMn2WShopCompareIcon1Pos);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWshnmplt, &g_TkMn2WShopOwnerFacePos);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWshnm, g_TkMn2WShopCompareWeaponOfs);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWsobipplt, &g_TkMn2WShopListOfs);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWabplt, g_TkMn2WShopCompareAbilitiesPos0);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWshabplt, g_TkMn2WShopCompareAbilitiesPos1);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWgokeiw, g_TkMn2WShopGokeiwPos);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWsobiplt, g_TkMn2WShopBuySellWeaponOfs);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosGomojiplt2, g_TkMn2WShopBuySellGilPlatePos);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWgilshape1, g_TkMn2WShopBuySellGilShapeOfs1);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWgilshape2, g_TkMn2WShopBuySellGilShapeOfs2);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWgil1, g_TkMn2WShopBuySellPriceOfs);
+    TkMn2SeqGetPos(g_TkMn2WShopSeqPosWgil2, g_TkMn2WShopBuySellRemainGilOfs);
+    g_TkMn2WShopGokeiwColor = TkMn2SeqGetColor(g_TkMn2WShopSeqColWgokeiw);
+    g_TkMn2WShopGilShapeColor1 = TkMn2SeqGetColor(g_TkMn2WShopSeqColWgilshape1);
+    g_TkMn2WShopGilShapeColor2 = TkMn2SeqGetColor(g_TkMn2WShopSeqColWgilshape2);
+    g_TkMn2WShopPlateColor0 = TkMn2SeqGetColor(g_TkMn2WShopSeqColWshplt1);
+    g_TkMn2WShopPlateColor1 = TkMn2SeqGetColor(g_TkMn2WShopSeqColWshplt2);
+    TkMn2GetCommonPlate(&g_TkMn2WShopComparePlate, g_TkMn2WShopSeqRectWshplt, g_TkMn2WShopSeqColWshplt1, g_TkMn2WShopSeqColWshplt2, 0xd8, 0xd9);
+    TkMn2GetCommonPlate(&g_TkMn2WShopBuySellPlate, g_TkMn2WShopSeqRectWgokei, g_TkMn2WShopSeqColMssgwind0, g_TkMn2WShopSeqColMssgwind1, 0, 0);
+    TkMn2GetCommonPlate(&g_TkMn2WShopBuySellItemPlate, g_TkMn2WShopSeqRectWgokeiw, g_TkMn2WShopSeqColWgokeiw, g_TkMn2WShopSeqColWgokeiw, 0, 0);
     g_TkMn2WShopPanelPos.y += 0x30;
 }
 
@@ -606,7 +606,7 @@ again:
             t->layer = 5;
             r = TkMenuGetYesNoWindowHeight(t);
             r = -r / 2 - 0xD4;
-            MENU_SHOP(t)->price = r + D_003260C2;
+            MENU_SHOP(t)->price = r + g_TkMn2WShopPanelPosY;
             *state = 3;
         case 3:
             cur = TOMenuGetYesNoWindow();
@@ -722,7 +722,7 @@ void MenuWShop_SellConfirmCtrl(Task *o)
             t->layer = 5;
             r = TkMenuGetYesNoWindowHeight(t);
             r = -r / 2 - 0xD4;
-            MENU_SHOP(t)->price = r + D_003260C2;
+            MENU_SHOP(t)->price = r + g_TkMn2WShopPanelPosY;
             *state = 3;
         case 3:
             cur = TOMenuGetYesNoWindow();
@@ -922,11 +922,11 @@ Task *MenuWShop_OpenSubWindow4(void) {
     return t;
 }
 
-extern char D_00572600[];
-extern s32 g_TkMenuWShopPart0Size, g_TkMenuWShopPart4Size, D_00693FEC;
+extern char g_TkMn2WShopModelQueueName[];
+extern s32 g_TkMenuWShopPart0Size, g_TkMenuWShopPart4Size, g_TkMenuWShopPart2Size;
 int _tk_TOMenuCloseYesNoWindow(void) __asm__("TOMenuCloseYesNoWindow");
 
-void MenuWShop_Ctrl(Sub1C *t)
+void TkMenuCtrlWShop(Sub1C *t)
 {
     s32 *st_p = &t->f1C;
     int st;
@@ -940,10 +940,10 @@ again:
         case 0: {
             s32 sz2;
             g_TkMenuWShopPart0Size = TkCdSize(0x2F, 0);
-            D_00693FEC = TkCdSize(0x2F, 2);
+            g_TkMenuWShopPart2Size = TkCdSize(0x2F, 2);
             g_TkMenuWShopPart4Size = TkCdSize(0x2F, 4);
             g_MenuWShopAbilityPriceTable = TOMenuGetAbilitymapWorkAdrs_thunk();
-            sz2 = D_00693FEC;
+            sz2 = g_TkMenuWShopPart2Size;
             g_MenuWShopStockTable = (ExcelTable *)((u8 *)g_MenuWShopAbilityPriceTable + ((g_TkMenuWShopPart0Size + 0x3F) / 64) * 64);
             g_MenuWShopWeaponTable = (ExcelTable *)((u8 *)g_MenuWShopStockTable + ((sz2 + 0x3F) / 64) * 64);
             *st_p = 1;
@@ -1253,7 +1253,7 @@ again:
             *st_p = 0x18;
             return;
         case 0x22:
-            AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, D_00572600);
+            AtelRegistCallbackQue2(0, TkMn2ArmsRefreshArms, g_TkMn2WShopModelQueueName);
             MenuWShop_CloseSubWindow1();
             MenuWShop_CloseSubWindow0();
             TkMn2SetMainFrameRatioDiff(0x10);
@@ -1287,15 +1287,15 @@ void func_0023A150(void) { TkMn2GetIShopPos(); TkMn2GetWShopPos(); TkMn2GetStatu
 void func_0023A178(int a, int b) {
     g_TkMenuWShopShopId = b;
     g_MenuWShopStockOwner = -1;
-    TkMn2SeqStartScene(D_005726A8);
-    TkMn2SeqStartScene(D_005726B0);
+    TkMn2SeqStartScene(g_TkMn2WShopSeqScene0);
+    TkMn2SeqStartScene(g_TkMn2WShopSeqScene19);
 }
 
 void TkMenuWShopCloseAll(void) {
     MenuWShop_CloseSubWindow4();
     TkMsSetSaveParamAll();
-    TkMn2SeqStopScene(D_005726A8);
-    TkMn2SeqStopScene(D_005726B0);
+    TkMn2SeqStopScene(g_TkMn2WShopSeqScene0);
+    TkMn2SeqStopScene(g_TkMn2WShopSeqScene19);
 }
 
 void func_0023A1F0(void) {
@@ -1307,20 +1307,20 @@ void TkMenuDebugPrintTaskState(char *label, Task *t)
     char *s;
 
     if (t != 0) {
-        func_002F0008(buf, D_005726B8, t->state);
+        func_002F0008(buf, g_TkMenuDebugStateFmt, t->state);
         s = buf;
     } else {
-        s = D_005726C0;
+        s = g_TkMenuDebugNoTaskStr;
     }
-    TODapsPrintf(D_005726C8, label, s);
+    TODapsPrintf(g_TkMenuDebugLabelStateFmt, label, s);
 }
 
 void TkMenuDebugPrintProcState(char *label, V5Proc *p)
 {
     char buf[0x20];
 
-    func_002F0008(buf, D_005726B8, p->w1C);
-    TODapsPrintf(D_005726C8, label, buf);
+    func_002F0008(buf, g_TkMenuDebugStateFmt, p->w1C);
+    TODapsPrintf(g_TkMenuDebugLabelStateFmt, label, buf);
 }
 
 void TkMenuWShopDebugDraw(void)
@@ -1334,21 +1334,21 @@ void TkMenuWShopDebugDraw(void)
     trg = TOMenuGetControlPadTrg();
     if (TODebugGetPadPrintFlag() != 0) {
         TODapsSetPos(0x138, 0xB0);
-        TODapsPrintf(D_005726D0);
-        TODapsPrintf(D_005726D8, TkMn2GetDrawEndMax());
-        TODapsPrintf(D_005726E8, TkMenuMainCountFreeWindows());
-        TODapsPrintf(D_005726F8, TkMenuGetFrameCount());
-        TODapsPrintf(D_00572708, g_TkMenuWShopShopId);
-        TODapsPrintf(D_00572718, Get_g_AtelShopRatio());
-        TODapsPrintf(D_00572728, pad);
-        TODapsPrintf(D_00572738, rep);
-        TODapsPrintf(D_00572748, trg);
-        TkMenuDebugPrintTaskState(D_00572758, g_TkMenuSubCmdWindow0);
-        TkMenuDebugPrintTaskState(D_00572760, g_MenuWShopListWindow);
-        TkMenuDebugPrintTaskState(D_00572768, g_MenuWShopSubWindow1);
-        TkMenuDebugPrintTaskState(D_00572770, g_MenuWShopBuyWindow);
-        TkMenuDebugPrintTaskState(D_00572778, g_MenuWShopSellWindow);
-        TkMenuDebugPrintTaskState(D_00572780, g_TkMenuWShopSubWindow4);
-        TkMenuDebugPrintProcState(D_00572788, &g_TkMenuWShopProcs);
+        TODapsPrintf(g_TkMenuWShopDebugNewlineStr);
+        TODapsPrintf(g_TkMenuWShopDebugMaxFmt, TkMn2GetDrawEndMax());
+        TODapsPrintf(g_TkMenuWShopDebugFreeFmt, TkMenuMainCountFreeWindows());
+        TODapsPrintf(g_TkMenuWShopDebugTimerFmt, TkMenuGetFrameCount());
+        TODapsPrintf(g_TkMenuWShopDebugShopIdFmt, g_TkMenuWShopShopId);
+        TODapsPrintf(g_TkMenuWShopDebugRatioFmt, Get_g_AtelShopRatio());
+        TODapsPrintf(g_TkMenuWShopDebugPadFmt, pad);
+        TODapsPrintf(g_TkMenuWShopDebugPadRepeatFmt, rep);
+        TODapsPrintf(g_TkMenuWShopDebugPadTriggerFmt, trg);
+        TkMenuDebugPrintTaskState(g_TkMenuWShopDebugSubLabel, g_TkMenuSubCmdWindow0);
+        TkMenuDebugPrintTaskState(g_TkMenuWShopDebugBuyLabel, g_MenuWShopListWindow);
+        TkMenuDebugPrintTaskState(g_TkMenuWShopDebugSellLabel, g_MenuWShopSubWindow1);
+        TkMenuDebugPrintTaskState(g_TkMenuWShopDebugBuyNumLabel, g_MenuWShopBuyWindow);
+        TkMenuDebugPrintTaskState(g_TkMenuWShopDebugSellNumLabel, g_MenuWShopSellWindow);
+        TkMenuDebugPrintTaskState(g_TkMenuWShopDebugShopLabel, g_TkMenuWShopSubWindow4);
+        TkMenuDebugPrintProcState(g_TkMenuWShopDebugCtrlLabel, &g_TkMenuWShopProcs);
     }
 }

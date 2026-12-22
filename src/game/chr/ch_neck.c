@@ -300,7 +300,7 @@ Chr *Ch_TextureAnimGetHandle(s32 v)
 {
     Chr *p;
 
-    for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+    for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
         if (p->active && p->textureAnimSlot == v) {
             return p;
         }
@@ -321,7 +321,7 @@ void Ch_CalcMiddle_Batch(void)
     Chr *p;
 
     for (pass = 0; pass < 2; pass++) {
-        for (p = D_00300664; p != D_00300664 + D_00300668; p++) {
+        for (p = g_ChrPool; p != g_ChrPool + g_ChrPoolCount; p++) {
             if (p->active) {
                 if (p->p1A8 != 0) {
                     if (pass == 0) {

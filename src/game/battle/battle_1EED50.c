@@ -1,7 +1,7 @@
 #include "common.h"
 #include "ffx/menu_caption.h"
 
-float Atel_GetBattleCountF(void)
+float Atel_GetFramesSinceActionF(void)
 {
-    return D_00319320;
+    return g_BtlFramesSinceAction;
 }

@@ -29,7 +29,7 @@ int MsInsertCommandCue(int id, BattleCommand *e, int n, int a, int b, int c, int
 int MsGetChrCursorFlag(int id);
 int MsGetChrDist(int id);
 
-extern const s8 _d_00576479 __asm__("D_00576479");
+extern const s8 _d_00576479 __asm__("g_FFXPcFlag");
 extern void MsBtlReadManage(void);
 extern int MsSEP3Dprocess(void);
 extern void MsMenuCloseTitleWindow(int);
@@ -894,7 +894,7 @@ void MsSetDeathAll(void) {
     }
 }
 
-extern char D_0056E780[];
+extern char g_MsSendMenuErrMsg[];
 extern int func_001DB3B8(BtlChr *);
 extern int MsCheckStatusBeforeAction(int, BtlChr *);
 extern void TOSetBtlActiveChr(int);
@@ -991,7 +991,7 @@ void MsBattleProcess_InputCue(void)
             }
         } else {
             MsDeleteInputCue(id, 0, 0, 0);
-            MsBattleError(D_0056E780);
+            MsBattleError(g_MsSendMenuErrMsg);
         }
     }
 }
@@ -1008,7 +1008,7 @@ int MsCheckAutoInput(int kind, BtlChr *c) {
     return r;
 }
 
-extern char D_0056E790[];
+extern char g_MsCommandCueErrMsg[];
 extern int MsDefenseProcess(void);
 extern int MsSetRikkuLimit(int, BtlChr *, BattleCommand *);
 extern int MsCheckRikkuLimit(int, BtlChr *, BattleCommand *);
@@ -1212,7 +1212,7 @@ int MsCommandCueProcess(void)
             } else {
                 MsDeleteInputCue(id, c->fAA4, 0, 0);
                 MsDeleteCommandCue(id, 0, 0);
-                MsBattleError(D_0056E790);
+                MsBattleError(g_MsCommandCueErrMsg);
             }
     }
     return ret;
@@ -1363,49 +1363,49 @@ void MsBattleProcess_DebugStatus(void)
     char buf[0x40];
     int line = 0;
 
-    func_002F0008(buf, D_0056E7B8, D_003172F0.battlePhase, MsBtlReadCueLevel(), GetCD()->f8(1), MsSEPtransCheckWave(), TkSndReportStatus(), MsGetEndBattleStatus(0));
+    func_002F0008(buf, g_MsDebugStatusPhaseFmt, D_003172F0.battlePhase, MsBtlReadCueLevel(), GetCD()->f8(1), MsSEPtransCheckWave(), TkSndReportStatus(), MsGetEndBattleStatus(0));
     TODapsSetPos(0xBC, line * 13 + 8);
     TODapsString(buf);
     TODapsSetPos(0x188, line++ * 13 + 8);
     TODapsString(D_003172F0.encounterName);
-    func_002F0008(buf, D_0056E7D8, SndSqsIopSoundSystemStatus(), SndSqsIopSoundErrorStatus(), D_003172F0.f2131);
+    func_002F0008(buf, g_MsDebugStatusSoundFmt, SndSqsIopSoundSystemStatus(), SndSqsIopSoundErrorStatus(), D_003172F0.f2131);
     TODapsSetPos(0xEC, line++ * 13 + 8);
     TODapsString(buf);
-    func_002F0008(buf, D_0056E7F0, D_003172F0.f197C, D_003172F0.f1980);
+    func_002F0008(buf, g_MsDebugStatusVsFmt, D_003172F0.f197C, D_003172F0.f1980);
     TODapsSetPos(0x140, line++ * 13 + 8);
     TODapsString(buf);
     if (D_003172F0.f2117 != 0) {
-        func_002F0008(buf, D_0056E800, MsGetYoujinbouCom(), MsGetSummonEnergy(0xF), MsGetSummonEnergy(0x10), MsGetSummonEnergy(0x11));
+        func_002F0008(buf, g_MsDebugStatusYoujinbouFmt, MsGetYoujinbouCom(), MsGetSummonEnergy(0xF), MsGetSummonEnergy(0x10), MsGetSummonEnergy(0x11));
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }
     if (D_003172F0.f200C != 0xFF) {
         u8 c = D_003172F0.f2110;
-        func_002F0008(buf, D_0056E818, c, D_003172F0.f200C, MsGetMotionNum(c));
+        func_002F0008(buf, g_MsDebugStatusMotionFmt, c, D_003172F0.f200C, MsGetMotionNum(c));
         TODapsSetPos(0xC8, line * 13 + 8);
         TODapsString(buf);
     }
-    func_002F0008(buf, D_0056E830, D_003172F0.f14, D_003172F0.f15, D_003172F0.effects.bytes.actorId, D_003172F0.effects.bytes.effectId);
+    func_002F0008(buf, g_MsDebugStatusEventFmt, D_003172F0.f14, D_003172F0.f15, D_003172F0.effects.bytes.actorId, D_003172F0.effects.bytes.effectId);
     TODapsSetPos(0x164, line++ * 13 + 8);
     TODapsString(buf);
     if (D_003172F0.f201C >= 0) {
         BtlChr *c = MsGetChr(D_003172F0.f2110);
         int y;
 
-        func_002F0008(buf, D_0056E848, c->effectState, D_003172F0.f201C);
+        func_002F0008(buf, g_MsDebugStatusEffectStateFmt, c->effectState, D_003172F0.f201C);
         y = line++ * 13 + 8;
         TODapsSetPos(0x104, y);
         TODapsString(buf);
-        func_002F0008(buf, D_0056E858, MsCheckChrMotionAll(0), c->f1C8, c->fF6, c->fF2, c->fD2);
+        func_002F0008(buf, g_MsDebugStatusChrFlagsFmt, MsCheckChrMotionAll(0), c->f1C8, c->fF6, c->fF2, c->fD2);
         TODapsSetPos(0x158, y);
         TODapsString(buf);
-        func_002F0008(buf, D_0056E870, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.f2106, SndIsReadStatus(), SndGetStreamState());
+        func_002F0008(buf, g_MsDebugStatusReadFmt, c->readPending, MsCheckStartEffect(c->f0C, c->fA80), D_003172F0.f2106, SndIsReadStatus(), SndGetStreamState());
         TODapsSetPos(0x110, line++ * 13 + 8);
         TODapsString(buf);
     }
     if (D_003172F0.f202C >= 0) {
         D_003172F0.f202C++;
-        func_002F0008(buf, D_0056E890, D_003172F0.f202C);
+        func_002F0008(buf, g_MsDebugStatusCounterFmt, D_003172F0.f202C);
         TODapsSetPos(0x1C4, line * 13 + 8);
         TODapsString(buf);
     }
