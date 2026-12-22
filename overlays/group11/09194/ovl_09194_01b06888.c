@@ -8,7 +8,7 @@ typedef struct {
 } TaskArg6888;
 
 extern void *D_01B00668;
-extern void *D_01B00680;
+extern s32 D_01B00680;
 extern u8 D_01B00B20[];
 extern u8 D_01B00CB0[];
 extern u8 D_01B00F80[];
@@ -18,7 +18,7 @@ extern u8 D_01B01458[];
 extern u8 D_01B01490[];
 extern u8 D_01B17B58[];
 
-extern void func_001CE2F0(void *, s32);
+extern void func_001CE2F0(s32, s32);
 extern void func_01B055F0(void *, void *);
 extern void func_01B08738(void *);
 extern void func_01B0C990(void *);
@@ -33,6 +33,10 @@ void func_01B06888(TaskArg6888 *s2)
 {
     union {
         void *slots[10];
+        struct {
+            void *p[5];
+            s32 id;
+        } msg6;
         struct {
             void *prefix[4];
             void *msg[6];
@@ -51,12 +55,12 @@ void func_01B06888(TaskArg6888 *s2)
         void *tex;
         if (D_01B011E0 == 1) {
             if (D_01B011E4 == 0x1071) {
-                func_0014D3F0(7, 0, (int)func_002B49A0(D_01B00668, 5, 1));
+                func_0014D3F0(7, 0, func_002B49A0(D_01B00668, 5, 1));
             } else {
-                func_0014D3F0(7, 0, (int)func_002B49A0(D_01B00668, 5, 2));
+                func_0014D3F0(7, 0, func_002B49A0(D_01B00668, 5, 2));
             }
         } else {
-            func_0014D3F0(7, 0, (int)func_002B49A0(D_01B00668, 5, 0));
+            func_0014D3F0(7, 0, func_002B49A0(D_01B00668, 5, 0));
         }
         *(float *)(s5 + 0x18) = 0.0f;
         *(u8 *)(s5 + 0x1C) = 1;
@@ -98,7 +102,7 @@ void func_01B06888(TaskArg6888 *s2)
                 q[2] = p3C0;
                 q[3] = D_01B17B84;
                 q[4] = D_01B17B58;
-                q[5] = (void *)3;
+                packet.msg6.id = 3;
                 func_01B15718(q);
             }
             *(u8 *)(s5 + 0x1C) = 3;
@@ -197,7 +201,7 @@ void func_01B06888(TaskArg6888 *s2)
             p[2] = p140;
             p[3] = d7A0;
             p[4] = d668;
-            p[5] = (void *)v1_c;
+            packet.msg6.id = v1_c;
             p[0] = d1458;
             func_01B14EA8(a0_p);
         }
@@ -221,7 +225,7 @@ void func_01B06888(TaskArg6888 *s2)
             p[2] = p140;
             p[3] = D_01B007A0;
             p[4] = D_01B00668;
-            p[5] = (void *)2;
+            packet.msg6.id = 2;
             func_01B14EA8(p);
         }
         packet.slots[0] = D_01B01490;
