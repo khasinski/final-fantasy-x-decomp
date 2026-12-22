@@ -4,6 +4,6 @@
 
 void func_01B02EB8(void *a0, void *a1)
 {
-    func_001AACA0(a0);
-    func_001A9EE0(a1);
+    MsCopyScreenMatrix(a0);
+    MsCopyCameraMatrix(a1);
 }

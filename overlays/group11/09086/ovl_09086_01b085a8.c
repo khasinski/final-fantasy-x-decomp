@@ -26,7 +26,7 @@ typedef struct Ovl09086Ctx_09086_01b085a8 {
 extern u8 *D_01B00048;
 
 void *Sg_GetDBuffDC(s32 *p);
-void func_002B2AD8(void *pkt, u32 qwc, s32 pri, s32 flag);
+void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
 
 void ovl_09086_01b085a8(Ovl09086Ctx_09086_01b085a8 *arg0) {
     BlurPktParams p;
@@ -70,7 +70,7 @@ void ovl_09086_01b085a8(Ovl09086Ctx_09086_01b085a8 *arg0) {
         p.col[3] = cur->b1C;
         p.zoom = cur->f20;
         build_blur_pkt(&p);
-        func_002B2AD8(base, (u32)(p.pkt - base) >> 4, 4096, 0);
+        op_packet_add_ot_model(base, (u32)(p.pkt - base) >> 4, 4096, 0);
         D_01B00048 = p.pkt;
     }
 }

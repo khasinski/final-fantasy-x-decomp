@@ -270,7 +270,7 @@ static __inline__ void calc_center(float *dst)
     register float *p asm("$16");
 
     n = 0;
-    func_002DD0B0(origin, D_01B009A0);
+    sceVu0CopyVector(origin, D_01B009A0);
     p = pos;
     sum[0] = 0.0f;
     sum[1] = 0.0f;
@@ -331,7 +331,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         s->center[3] = 1;
         s->center[1] = D_01B00864;
         call_func_01B0A0C8(&D_01B01410[1], D_01B00C38);
-        func_002DD0B0(D_01B01410[1].value, center);
+        sceVu0CopyVector(D_01B01410[1].value, center);
         D_01B01410[1].value[1] -= 0.2f;
         call_func_01B0A598(rotation, D_01B00C38);
         call_func_01B06600(&D_01B01370, angle);
@@ -415,7 +415,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         show_actor(&D_01B01370, 255);
         start_actor_group(D_01B012D0, D_01B00C58, &D_01B01370, group, 255);
         for (i = 0; i < s->count; i++) {
-            func_001C5E90(D_01B0085C, s->selected[i]->actor, 2);
+            MsSetDamage(D_01B0085C, s->selected[i]->actor, 2);
             if (MsGetSaveChrSummon(s->selected[i]->actor)) {
                 set_motion(s->selected[i], 24, 25);
                 s->selected[i]->motionMode = 4;
@@ -439,7 +439,7 @@ void func_01B02F90(Update_09247_summon_scene *update)
         play_sound(v_, 0);
         start_sound(sound, D_01B00C38, transform, D_01B00980, D_01B00848, 3);
         play_sound(sound, 0);
-        func_002D02E8(D_01B00848, 17, 18, 2);
+        op_oef2_tex_clut_cue_multi(D_01B00848, 17, 18, 2);
         call_func_01B04680(flash, D_01B00C58);
         flash->current.r = flash->current.g = flash->current.b = 0;
         flash->current.a = 128;

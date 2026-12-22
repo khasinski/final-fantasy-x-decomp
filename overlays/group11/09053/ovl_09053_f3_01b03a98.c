@@ -5,5 +5,5 @@
 
 void func_01B03A98(struct Oef2Hdr *a0, int a1, int a2)
 {
-    func_0014D3F0(7, a2, op_oef2_a_get(a0, 9, a1));
+    TkSetVibrateStream(7, a2, op_oef2_a_get(a0, 9, a1));
 }

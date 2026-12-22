@@ -45,19 +45,19 @@ typedef struct P2TexObj_09044_2280 {
 } P2TexObj_09044_2280;
 
 int yiDObjToOMD(int a, int b);
-extern int func_00173CD8(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
-void func_001AF2E8(float *v);
-int func_002967E8(void *thread, u16 *b);
+extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
+void MsGetMapCenter(float *v);
+int opu_code_name_print(void *thread, u16 *b);
 void *op_malloc(void *heap, int size);
 void op_free(void *heap, void *p);
 void func_002B37A8(void);
-void func_002B5318(void *dst, void *src, float *v);
-void func_002B5348(void *dst, void *src, void *a, void *b);
-void func_002B5978(float *dst, float *src, float s);
+void op_trans_m(void *dst, void *src, float *v);
+void op_rt_m(void *dst, void *src, void *a, void *b);
+void op_xyz_scale(float *dst, float *src, float s);
 void op_unit_m_scale(void *m, float s);
 void op_md_draw_map_test(int model, void *matrix, int packet);
-void func_002CF040(s16 *v, void *src);
-void func_002CF1D0(s16 *values, void *destination);
+void op_gs_loadImage(s16 *v, void *src);
+void op_gs_store(s16 *values, void *destination);
 void *opus_local_get(P2TexObj_09044_2280 *th, P2Param_09044_2280 *sub);
 
 s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
@@ -85,13 +85,13 @@ s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
     case 0x1000:
         pc++;
         op_unit_m_scale(th->m80, prm->scale * (1.0f / 1024.0f));
-        func_002B5348(th->m80, th->m80, prm->v30, prm->v90);
+        op_rt_m(th->m80, th->m80, prm->v30, prm->v90);
         op_mul_m(th->m80, opus_local_get(th, prm), th->m80);
         op_mul_m(th->mC0, th->m2C0, th->m80);
         op_md_draw_map_test(0x06800000, th->mC0, 0x01F00000);
         break;
     case 0x2000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         op_free(th->heap, prm->buf);
         prm->buf = op_malloc(th->heap, 0x40000);
         src = (s16 *)((u8 *)pc + pc[1]);
@@ -103,9 +103,9 @@ s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
         tw = 1 << (int)((tex0 >> 26) & 0xF);
         th_ = 1 << (int)((tex0 >> 30) & 0xF);
         op_unit_m_scale(m40, prm->scale * (1.0f / 256.0f) / 10.0f);
-        func_001AF2E8(v10);
-        func_002B5978(v10, v10, 0.1f);
-        func_002B5318(m40, m40, v10);
+        MsGetMapCenter(v10);
+        op_xyz_scale(v10, v10, 0.1f);
+        op_trans_m(m40, m40, v10);
         VU0_STORE_VF0(vmin);
         VU0_STORE_VF0(vmax);
         pc += 2;
@@ -114,9 +114,9 @@ s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
         vmin[2] = -(prm->sz * (1.0f / 256.0f) / 10.0f);
         vmax[0] = prm->sx * (1.0f / 256.0f) / 10.0f;
         vmax[2] = prm->sz * (1.0f / 256.0f) / 10.0f;
-        func_00173B90(src, 0x40000, 0, 0, (float *)m40, vmin, vmax, 1);
+        yiRectToOMD(src, 0x40000, 0, 0, (float *)m40, vmin, vmax, 1);
         tbw = tw / 64;
-        func_00173CD8(src, vmin, vmax, th_,
+        yiRectToOMD_maketex(src, vmin, vmax, th_,
                       ((tex0 & 0x3FFF) >> 5) | ((u_long64)tbw << 16) | (((tex0 >> 20) & 0x3F) << 24),
                       ((u_long64)(tw - 1) << 16) | ((u_long64)(th_ - 1) << 48), 1.0f);
         op_free(th->heap, src);
@@ -127,10 +127,10 @@ s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
         up.y = 0;
         up.w = 0x100;
         up.h = 0x100;
-        func_002CF1D0((s16 *)&up, op_malloc(th->heap, 0x40000));
+        op_gs_store((s16 *)&up, op_malloc(th->heap, 0x40000));
         break;
     case 0x3000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         src = (s16 *)((u8 *)pc + pc[1]);
         pc += 2;
         th->t.h[0] = src[0];
@@ -147,7 +147,7 @@ s16 *func_01B02280(P2TexObj_09044_2280 *th, s16 *pc)
         up.w = 0x100;
         up.h = 0x100;
         func_002B37A0();
-        func_002CF040((s16 *)&up, prm->buf);
+        op_gs_loadImage((s16 *)&up, prm->buf);
         func_002B37A8();
         break;
     }

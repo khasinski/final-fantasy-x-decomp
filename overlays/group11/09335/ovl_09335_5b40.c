@@ -51,17 +51,17 @@ typedef struct F3aCtx_09335_5b40 {
     void *ptrs[1];
 } F3aCtx_09335_5b40;
 
-void *func_002960D0(void *a0, void *a1, s32 a2);
-MdcHdr *func_002B09F8(void *a0, void *a1, void *a2, void *a3, s32 a4);
-void func_002B0DC8(void *a0, void *a1, void *a2, void *a3, void *a4);
-void *func_002A48D8(void *a0, void *a1);
-void func_002A6EB8(void *dst, u32 a1, float f0, void *a2, void *a3, s32 a4);
+void *opus_no_get(void *a0, void *a1, s32 a2);
+MdcHdr *opps_mdc_init(void *a0, void *a1, void *a2, void *a3, s32 a4);
+void opps_mdc_point4_init(void *a0, void *a1, void *a2, void *a3, void *a4);
+void *opus_local_get(void *a0, void *a1);
+void opus_rt_m_chara(void *dst, u32 a1, float f0, void *a2, void *a3, s32 a4);
 s32 func_01B05E50(void *a0, void *a1, void *a2, void *a3);
 struct T6_Blk;
 struct T6_BlkPool;
-struct T6_Blk *func_002A0820(struct T6_BlkPool *p, void *arg, void *w, int key);
-void func_002B5880(void *dst, void *a, void *b);
-void func_002B5978(void *dst, void *src, float f0);
+struct T6_Blk *opus_osu_set(struct T6_BlkPool *p, void *arg, void *w, int key);
+void op_apply_m_w1(void *dst, void *a, void *b);
+void op_xyz_scale(void *dst, void *src, float f0);
 
 u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
 {
@@ -85,9 +85,9 @@ u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
         u8 *sub90 = sub->m90;
         void *tmp;
 
-        obj = (u8 *)func_002960D0(p300, sub, *(s16 *)(cmd + 2));
-        list = func_002B09F8(work, ctx, p300, sub, *(s16 *)(cmd + 4));
-        func_002B0DC8(work, ctx, p300, sub, cmd + 4);
+        obj = (u8 *)opus_no_get(p300, sub, *(s16 *)(cmd + 2));
+        list = opps_mdc_init(work, ctx, p300, sub, *(s16 *)(cmd + 4));
+        opps_mdc_point4_init(work, ctx, p300, sub, cmd + 4);
         pC0 = &ctx->mC0;
         p80 = &ctx->m80;
         work->b4D = 0;
@@ -97,10 +97,10 @@ u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
         *(volatile u32 *)&work->u1C = 0;
         *(volatile u16 *)&sub->hA8 = 0;
         *(volatile u16 *)&sub->hAA = 0;
-        tmp = func_002A48D8(ctx, sub);
+        tmp = opus_local_get(ctx, sub);
         op_mul_m(&m1, &ctx->m2C0, tmp);
-        func_002A6EB8(&m2, sub->b18, 256.0f, sub->m30, sub90, ctx->b21E);
-        func_002A6EB8(p80, sub->b18, 256.0f, 0, sub90, ctx->b21E);
+        opus_rt_m_chara(&m2, sub->b18, 256.0f, sub->m30, sub90, ctx->b21E);
+        opus_rt_m_chara(p80, sub->b18, 256.0f, 0, sub90, ctx->b21E);
         work->p2C = &m0;
         ent = list->entries;
         for (i = 0; i < list->count; i++, ent++) {
@@ -122,7 +122,7 @@ u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
             return cmd + 6;
         }
         if (sub->hA8 != 0) {
-            obj = (void *)func_002A0820((struct T6_BlkPool *)p300, sub, cmd + *(s16 *)(cmd + 2), 1);
+            obj = (void *)opus_osu_set((struct T6_BlkPool *)p300, sub, cmd + *(s16 *)(cmd + 2), 1);
             if (obj != 0) {
                 u32 idx;
                 u8 *data;
@@ -135,10 +135,10 @@ u8 *func_01B05B40(F3aCtx_09335_5b40 *ctx, u8 *cmd)
                 data = opus_hd_ptr_get(list, idx);
                 vert = data + *(u32 *)(data + 8) + (sub->hA8 << 4);
 
-                func_002A6EB8(ctx, sub->b18, 256.0f, sub->m30, sub->m90, ctx->b21E);
+                opus_rt_m_chara(ctx, sub->b18, 256.0f, sub->m30, sub->m90, ctx->b21E);
                 op_mul_m(ctx, ctx, ent->mat);
-                func_002B5880(obj + 0x90, ctx, vert);
-                func_002B5978(obj + 0x40, obj + 0x90, 16.0f);
+                op_apply_m_w1(obj + 0x90, ctx, vert);
+                op_xyz_scale(obj + 0x40, obj + 0x90, 16.0f);
                 *(u32 *)(obj + 0x4C) = 0;
             }
         }

@@ -1,7 +1,7 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int func_002D0570(int);
+extern int op_oef2_tex_clut_cue_check(int);
 typedef struct {
     u8 pad00[0x18];
     u32 phase;          /* 0x18 */
@@ -353,8 +353,8 @@ void func_01B020B8(Arg20B8 *arg)
         if (s->timer < 170) {
             break;
         }
-        func_001CE050(g_670, 0x4A);
-        func_002D02E8(g_668, 8, 10, 2);
+        MsEffectSetMotion(g_670, 0x4A);
+        op_oef2_tex_clut_cue_multi(g_668, 8, 10, 2);
         s->timer = 0;
         s->phase = 60;
         break;
@@ -370,7 +370,7 @@ void func_01B020B8(Arg20B8 *arg)
         if (s->timer < 0) {
             break;
         }
-        if (func_002D0570(2) != 0) {
+        if (op_oef2_tex_clut_cue_check(2) != 0) {
             break;
         }
 

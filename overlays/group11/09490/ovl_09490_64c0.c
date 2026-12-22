@@ -76,7 +76,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
             default:
                 switch (ctrl->mode) {
                 case 0:
-                    frames = func_001CE050(ctrl->unk08, entry->cmd);
+                    frames = MsEffectSetMotion(ctrl->unk08, entry->cmd);
                     break;
                 case 1:
                     Ch_ResetMotion(ctrl->unk0C);
@@ -121,7 +121,7 @@ s32 func_01B064C0(MotionCtrl *ctrl) {
             if (frames <= 0) {
                 s32 mode = ctrl->mode;
                 if (mode == 0) {
-                    frames = func_001CE050(ctrl->unk08, 0x10);
+                    frames = MsEffectSetMotion(ctrl->unk08, 0x10);
                     if (frames <= mode) {
                         frames = 1;
                     }

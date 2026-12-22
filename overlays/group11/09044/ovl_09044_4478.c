@@ -64,15 +64,15 @@ typedef struct CmdObj {
     s16 h06;
 } CmdObj;
 
-NodeObj_09044 *func_002960D0(void *a0, NodeObj_09044 *a1, s32 a2);
-ResObj *func_002B09F8(Sub100 *a0, CtxObj *a1, void *a2, NodeObj_09044 *a3, s32 a4);
-void func_002B0DC8(Sub100 *a0, CtxObj *a1, void *a2, NodeObj_09044 *a3, s16 *a4);
-void *func_002A48D8(CtxObj *a0, NodeObj_09044 *a1);
-void func_002B56D8(void *dst, void *a1, void *a2);
-void func_002A6EB8(void *dst, u32 a1, float f0, float *a2, float *a3, s32 t0);
+NodeObj_09044 *opus_no_get(void *a0, NodeObj_09044 *a1, s32 a2);
+ResObj *opps_mdc_init(Sub100 *a0, CtxObj *a1, void *a2, NodeObj_09044 *a3, s32 a4);
+void opps_mdc_point4_init(Sub100 *a0, CtxObj *a1, void *a2, NodeObj_09044 *a3, s16 *a4);
+void *opus_local_get(CtxObj *a0, NodeObj_09044 *a1);
+void op_mul_m(void *dst, void *a1, void *a2);
+void opus_rt_m_chara(void *dst, u32 a1, float f0, float *a2, float *a3, s32 t0);
 void func_002A4318(void *res, s16 id, void *out);
 void func_01B04818(void *a0, Sub100 *a1, NodeObj_09044 *a2, NodeObj_09044 *a3, void *t0);
-int func_002B7CE8(ResObj *mdc, Sub100 *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(ResObj *mdc, Sub100 *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
 void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
 {
@@ -93,7 +93,7 @@ void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
     s32 alpha;
 
     p236 = ctx->arr360[s5->b1E];
-    s6 = func_002960D0(s1, s5, cmd->h02);
+    s6 = opus_no_get(s1, s5, cmd->h02);
     flags = ctx->h21A;
     if (flags & 0x800) {
         f20 = s6->f3C;
@@ -105,13 +105,13 @@ void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
         Ent10 *ent;
 
         s4 = &ctx->sub100;
-        res = func_002B09F8(s4, ctx, s1, s5, cmd->h06);
-        func_002B0DC8(s4, ctx, s1, s5, &cmd->h06);
+        res = opps_mdc_init(s4, ctx, s1, s5, cmd->h06);
+        opps_mdc_point4_init(s4, ctx, s1, s5, &cmd->h06);
         mtx80 = ctx->mtx80;
         {
-            void *tmp = func_002A48D8(ctx, s5);
+            void *tmp = opus_local_get(ctx, s5);
             ent = res->ents;
-            func_002B56D8(mtx60, ctx->mtx2C0, tmp);
+            op_mul_m(mtx60, ctx->mtx2C0, tmp);
         }
         mtxC0 = ctx->mtxC0;
         s4->w10 = (s32)s6->f90 << 16;
@@ -125,16 +125,16 @@ void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
         }
         s4->w18 = s6->wC8;
         ((u8 *)&s4->w18)[3] = alpha;
-        func_002A6EB8(mtxA0, s5->b18, f20, s5->f30, s0, ctx->b21E);
-        func_002A6EB8(mtx80, s5->b18, f20, s6->f30, s0, ctx->b21E);
+        opus_rt_m_chara(mtxA0, s5->b18, f20, s5->f30, s0, ctx->b21E);
+        opus_rt_m_chara(mtx80, s5->b18, f20, s6->f30, s0, ctx->b21E);
         func_002A4318(p236, cmd->h04, sp00);
         s4->p2C = mtx20;
         alpha = res->h04;
         while (alpha > 0) {
             alpha--;
-            func_002B56D8(mtx20, mtxA0, ent->p04);
-            func_002B56D8(mtxC0, mtx60, mtx20);
-            func_002B56D8(mtx20, mtx80, ent->p04);
+            op_mul_m(mtx20, mtxA0, ent->p04);
+            op_mul_m(mtxC0, mtx60, mtx20);
+            op_mul_m(mtx20, mtx80, ent->p04);
             func_01B04818(ent->p00, s4, s5, s6, sp00);
             ent++;
         }
@@ -145,11 +145,11 @@ void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
         float *s1p = &s5->f90;
 
         s4 = &ctx->sub100;
-        res = func_002B09F8(s4, ctx, s1, s5, cmd->h06);
+        res = opps_mdc_init(s4, ctx, s1, s5, cmd->h06);
         mtx80 = ctx->mtx80;
         {
-            void *tmp = func_002A48D8(ctx, s5);
-            func_002B56D8(mtx60, ctx->mtx2C0, tmp);
+            void *tmp = opus_local_get(ctx, s5);
+            op_mul_m(mtx60, ctx->mtx2C0, tmp);
         }
         s4->w10 = (s32)s6->f90 << 16;
         s4->w14 = (s32)s6->f94 << 16;
@@ -163,11 +163,11 @@ void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
             alpha = 0;
         }
         ((u8 *)&s4->w18)[3] = alpha;
-        func_002A6EB8(mtxA0, s5->b18, f20, s5->f30, s1p, ctx->b21E);
-        func_002A6EB8(mtx80, s5->b18, f20, s6->f30, s1p, ctx->b21E);
+        opus_rt_m_chara(mtxA0, s5->b18, f20, s5->f30, s1p, ctx->b21E);
+        opus_rt_m_chara(mtx80, s5->b18, f20, s6->f30, s1p, ctx->b21E);
         func_002A4318(p236, cmd->h04, sp00);
         cmd = (CmdObj *)((u8 *)cmd + 0x08);
-        func_002B7CE8(res, s4, mtxA0, 0, 0, sp00, s5->f3C * 16.0f, mtx80);
+        op1_mdc_ref_nolight(res, s4, mtxA0, 0, 0, sp00, s5->f3C * 16.0f, mtx80);
         break;
     }
     }

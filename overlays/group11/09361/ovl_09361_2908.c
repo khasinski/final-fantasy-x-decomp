@@ -131,7 +131,7 @@ extern P6SeObj D_01B021D0[2];
 extern u8 D_01B0DEB0[];
 extern void *D_01B0DEDC;
 
-extern float func_002DCEA0(float *, float *);
+extern float sceVu0InnerProduct(float *, float *);
 
 extern void func_01B03820(void *);
 extern void func_01B04890(void *);
@@ -521,11 +521,11 @@ top:
             if (cnt14 > 0) {
                 do {
                     call_4c48(b00->items[i].obj, v0);
-                    func_002DD038(v0, v0, (float *)&D_01B01030[1].v);
-                    func_002DCEC8(v0, v0);
-                    func_002DCEC8(v1, mA0);
+                    sceVu0SubVector(v0, v0, (float *)&D_01B01030[1].v);
+                    sceVu0Normalize(v0, v0);
+                    sceVu0Normalize(v1, mA0);
                     if (ctx->flags[i] != 0) {
-                        if (func_002DCEA0(v0, v1) <= -0.9f) {
+                        if (sceVu0InnerProduct(v0, v1) <= -0.9f) {
                             call_8cf8(&f00[i], D_01B008B8);
                             call_4d98(b00->items[i].obj, &f00[i].v, &D_01B01030[1].v);
                             f00[i].v.y -= 0x2000;
@@ -540,7 +540,7 @@ top:
                             call_99b0(&o17b0[i], D_01B008B8, D_01B00690, &p1150[i], &f00[i], &p11e0[i]);
                             o17b0[i].order = 1;
                             call_bb10(p1da0[i], D_01B008D8, &o17b0[i], D_01B0DEDC, D_01B0DEB0, 0);
-                            func_001C5E90(D_01B004E0, b00->items[i].p74, 0);
+                            MsSetDamage(D_01B004E0, b00->items[i].p74, 0);
                             ctx->flags[i] = 0;
                         }
                     }

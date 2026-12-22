@@ -48,7 +48,7 @@ void func_01B02F78(Arg2F78 *a)
             break;
         }
         for (i = 0; i < *(int *)(w->p2E0 + 0x520); i++) {
-            func_001C5E90(D_01B00724, *(int *)(w->p2E0 + i * 0xA0 + 0x74), 0x20);
+            MsSetDamage(D_01B00724, *(int *)(w->p2E0 + i * 0xA0 + 0x74), 0x20);
         }
         w->state2DC++;
         break;
