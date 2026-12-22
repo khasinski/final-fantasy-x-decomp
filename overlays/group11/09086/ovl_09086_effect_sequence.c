@@ -102,7 +102,7 @@ typedef struct {
     void *f;
 } Msg9640;
 
-extern s32 D_01B00730;
+extern struct Oef2Hdr *D_01B00730;
 extern void *D_01B00734;
 extern Obj6C38 D_01B00860;
 extern u8 D_01B008B0[];
@@ -528,7 +528,7 @@ again:
             m72[0].p = w->nCE0;
             func_01B15140(m72);
             call_func_01B14FE8(w->nCE0, D_01B00B40, w->nDE0, D_01B173AC, D_01B17380, (void *)2);
-            func_002D02E8((struct Oef2Hdr *)D_01B00730, 12, 12, 2);
+            func_002D02E8(D_01B00730, 12, 12, 2);
             w->state++;
         }
 
