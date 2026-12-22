@@ -5,7 +5,7 @@
 extern void *D_006A3BCC;
 extern void *D_01B00910;
 extern int D_01B00D60;
-extern int D_01B00D68[9];
+extern void *D_01B00D68[9];
 extern unsigned char D_01B00DA0[];
 
 #endif /* OVL_09584_EXTERNS_H */
