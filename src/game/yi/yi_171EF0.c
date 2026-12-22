@@ -453,7 +453,7 @@ int yiObjReadNB(int id, int n, int c)
     /* DEBT(TYPE): no return value when already loaded */
 }
 
-int func_00172DA0(int id, int n)
+int yiTexReadNB(int id, int n)
 {
     int file = n * 2;
     SysVt *vt;
@@ -482,12 +482,12 @@ int func_00172DA0(int id, int n)
     /* DEBT(TYPE): no return value here, as in the original (v0 is whatever func_00174A08 left) */
 }
 
-int TkGetNowEventJumpMapIdNo(int a) {
-    return func_00172DA0(0x13, a);
+int yiFieldTexReadNB(int a) {
+    return yiTexReadNB(0x13, a);
 }
 
 int func_00172ED0(int a) {
-    return func_00172DA0(0x1A, a);
+    return yiTexReadNB(0x1A, a);
 }
 
 int yiFieldObjReadNB(int a, int b)
@@ -524,14 +524,14 @@ int func_00172FC8(int a, int unused) {
 void yiFieldMapReadNB(int a, int b)
 {
     yiObjReadNB(0x13, a, b);
-    func_00172DA0(0x13, a);
+    yiTexReadNB(0x13, a);
     D_00597F00.w67F20 |= 0x2000;
 }
 
 void yiBattleMapReadNB(int a, int b)
 {
     yiObjReadNB(0x1A, a, b);
-    func_00172DA0(0x1A, a);
+    yiTexReadNB(0x1A, a);
     D_00597F00.w67F20 |= 0x1000;
 }
 
@@ -539,7 +539,7 @@ void func_001730C0(void) {
     func_00188450(&D_00597F00);
 }
 
-void func_001730D0(void) {
+void yiGui_setfogparam(void) {
     func_202F848(5, 5, 0xA0, 0x60, 0xE, yiGui_setfogparam_proc);
 }
 

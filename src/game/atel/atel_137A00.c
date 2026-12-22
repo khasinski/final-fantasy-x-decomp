@@ -34,13 +34,13 @@ float Native_c047_SaveEventGetFloat(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return *(float *)(REC124828_BASE() + off);
 }
 
-int func_00137AF0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_c049_SaveEventGetU32(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int off = AtelPopStackInteger(a, ctx);
 
     return *(int *)(REC124828_BASE() + off);
 }
 
-int func_00137B28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_c04b_SaveEventGetI16(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int off = AtelPopStackInteger(a, ctx);
 
     return *(s16 *)(REC124828_BASE() + off);
@@ -60,7 +60,7 @@ float Native_c048_SaveEventSetFloat(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return f;
 }
 
-int func_00137BF8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_c04a_SaveEventSetU32(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = (int)AtelPopStackFloat(a, ctx);
     int off = AtelPopStackInteger(a, ctx);
 
@@ -68,7 +68,7 @@ int func_00137BF8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_00137C60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_c04c_SaveEventSetU16(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = (int)AtelPopStackFloat(a, ctx);
     int off = AtelPopStackInteger(a, ctx);
 
@@ -167,7 +167,7 @@ int Native_c05a_SndKickEvent(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    func_002D6E48(0xFF, y, 0, x);
+    SndKickFoot(0xFF, y, 0, x);
     return 1;
 }
 

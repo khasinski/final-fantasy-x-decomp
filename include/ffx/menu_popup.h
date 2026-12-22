@@ -90,8 +90,8 @@ void MenuWeapon_DrawRow(struct Task *t, int x, int y, int i, int b);
 void func_0022D5E0(int a, int x, int y, int i, int b);
 void MenuSummon_DrawGrowRow(struct Task *t, int x, int y, int i, int b);
 
-/* DEBT(TYPE): graphicUiRemapY2 is void (c_225920.c); the list drawers call it through an int prototype */
-#define graphicUiRemapY2_int() (((int (*)(void))graphicUiRemapY2)())
+/* DEBT(TYPE): TkMn2DrawKickSyncPacket2 is void (c_225920.c); the list drawers call it through an int prototype */
+#define TkMn2DrawKickSyncPacket2_int() (((int (*)(void))TkMn2DrawKickSyncPacket2)())
 
 u8 *TOGetChangeMacroAddress(int a, u8 *b);
 int TOGetChangeMacroWordCount(int a, u8 *b);
@@ -219,7 +219,7 @@ typedef struct U3NumFmt {
 void TOBtlInit(void);
 void TOBtlDrawActiveChrCursor(int character);
 void TOBtlDrawCtbWindow(int x, int y);
-void QuickConfigMenuDraw(void);
+void TOBtlDrawCursorQueue(void);
 void func_00226890(int id, int x, int y, int dim);
 void func_00215360(int unused);
 

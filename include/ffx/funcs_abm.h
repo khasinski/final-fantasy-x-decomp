@@ -237,7 +237,7 @@ void pppFpSetStickMap(int id, int objectId);
 void pppFpSetStickPos(int id, float *position);
 void pppFpSetStickMapDObj(int a, int b);
 void pppFpResetStick(int a);
-void Sg_PLightDispose(void);
+void pppFpPointLightDispose(void);
 void Fp_RestartGroup(u16 id);
 void Fp_EndGroup(u16 id);
 void pppFpGroupDispOn(u16 id);

@@ -195,7 +195,7 @@ int Battle_ScriptPlayMotion(Actor *a, void *unused, ScriptCtx *ctx, int flag) {
     return r;
 }
 
-int func_001E7F58(Actor *a, AtelOpState *u, ScriptCtx *c) {
+int Native_7007_ActorPlayMotion(Actor *a, AtelOpState *u, ScriptCtx *c) {
     return Battle_ScriptPlayMotion(a, u, c, 0);
 }
 
@@ -224,7 +224,7 @@ int MsWaitMotionPick(Chr *w, BtlChr *c, int r) {
     return r;
 }
 
-int func_001E8070(Actor *ctx)
+int Native_7008_ActorWaitMotion(Actor *ctx)
 {
     int r = 5;
     u8 id = *func_00144158(ctx);
@@ -761,7 +761,7 @@ int Native_704b_ChrSetMotion_Poll(int a, int *b) {
     return func_001E6148(b);
 }
 
-void func_001E97D0(Actor *a, int *out, ScriptCtx *ctx) {
+void Native_7075_WeaponSetMotion(Actor *a, int *out, ScriptCtx *ctx) {
     u8 id = *func_00144158(a);
     int x;
     int y;
@@ -808,7 +808,7 @@ int MsAnyChrMotion(int mask)
     return r;
 }
 
-void func_001E9998(Actor *ctx, int *out, ScriptCtx *arg)
+void Native_704c_ChrWaitMotionBit(Actor *ctx, int *out, ScriptCtx *arg)
 {
     u8 id = *func_00144158(ctx);
 
@@ -898,7 +898,7 @@ int Native_706b_ChrModelSetHide(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     if (h >= 0) {
         BtlChr *c = MsGetChr(h);
         if (c->chr != 0) {
-            graphicCharacterInstanceSetMeshSegmentAlpha(c->chr, y, x & 1);
+            Ch_ModelSetHide(c->chr, y, x & 1);
         }
     }
     return 0;

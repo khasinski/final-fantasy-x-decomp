@@ -58,7 +58,7 @@ void func_0019CE30(int v);
 extern s32 D_00307F30;
 void func_0014CED0(int a, int b);
 void func_00252768(int a, int b);
-int func_00126DA0(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+int Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 extern char D_0056A1D8[];
 extern char D_0056A1E8[];
 typedef struct AtelActorTable {
@@ -83,7 +83,7 @@ typedef struct AtelGuideActors {
     } entries[1];
 } AtelGuideActors;
 int func_2065BA8(int a, int b, int c);
-int func_0012E998(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+int Native_0128_WorkerInRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 int func_001478B8(int *state);
 extern char D_0056AE78[];
 extern char D_0056AE80[];

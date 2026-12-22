@@ -1432,7 +1432,7 @@ void AbmapMarkEmptyMenus(void)
             break;
         case 1:
             func_0024CB58(3);
-            if (MsGetSaveSP() == 0) {
+            if (TOAmapGetItemListMax_thunk() == 0) {
                 sub->disabled = 1;
             }
             break;
@@ -1479,7 +1479,7 @@ void ATTR_REG_PREC_S3 AbmapFillUseItemMenu(int slot, int filter)
     union { u32 w; u16 id; } packed;
 
     func_0024CB58(filter);
-    count = MsGetSaveSP();
+    count = TOAmapGetItemListMax_thunk();
     for (i = 0; i < count; i++) {
         int item = TOAmapGetItemType(i);
 

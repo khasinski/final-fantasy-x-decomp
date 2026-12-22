@@ -6,7 +6,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_001508A0(Actor *a)
+int Native_5004_ChrMotionActive(Actor *a)
 {
     Chr *c = AtelGetCharHandle(a);
 
@@ -16,7 +16,7 @@ int func_001508A0(Actor *a)
     return c->vm.b2A != 0;
 }
 
-int func_001508D0(Actor *a)
+int Native_5005_ChrReleaseMotion(Actor *a)
 {
     Chr *c = AtelGetCharHandle(a);
 
@@ -61,7 +61,7 @@ int Native_5006_ChrSetScaleAll(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150A10(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5008_ChrHide(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
     int v1;
@@ -71,11 +71,11 @@ int func_00150A10(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    graphicLevelGetNameHash(chr, v1);
+    Ch_SetHideEvent(chr, v1);
     return 0;
 }
 
-float func_00150A70(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_5009_ChrSetPushWeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *c = AtelGetCharHandle(a);
     float v = AtelPopStackFloat(a, ctx);
@@ -112,7 +112,7 @@ int Native_500a_ChrSetHitHeight(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150BA0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_500e_ChrSetGroundFollow(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
     int v1;
@@ -137,7 +137,7 @@ int Native_500c_DropArg(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150C50(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_500f_ChrSetBodyHit(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Chr *chr;
     int v1;
@@ -161,7 +161,7 @@ int Native_500d_ChrSetHideEvent(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (chr == 0) {
         return 0;
     }
-    graphicLevelGetNameHash(chr, v1);
+    Ch_SetHideEvent(chr, v1);
     return 0;
 }
 

@@ -57,7 +57,7 @@ float Native_4035_GetMapAlphaDropped(void)
     return Sg_GetMapAlphaFast();
 }
 
-int func_001503A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4036_GlobalSetWind(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float r1;
     float r2;
@@ -70,7 +70,7 @@ int func_001503A8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150420(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4037_GlobalGetWind(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     int v2;

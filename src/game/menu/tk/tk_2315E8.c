@@ -339,7 +339,7 @@ void MenuKaizou_DrawRows(int a, int b, int c, int x, int y)
     y += D_00693D88.y;
     for (i = -1; i < 10; i++) {
         MenuKaizou_DrawRow(a, x, y, i + c, b);
-        graphicUiRemapY2_int();
+        TkMn2DrawKickSyncPacket2_int();
         y += 32;
     }
 }
@@ -519,7 +519,7 @@ void func_00232688(Task *task, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         func_00232560(task, temp_19, var_6, temp_7, arg1);
         var_16 += 1;
         var_17 += 0x20;
-        graphicUiRemapY2_int();
+        TkMn2DrawKickSyncPacket2_int();
         var_6 = var_17;
     } while (var_16 < 0xA);
 }

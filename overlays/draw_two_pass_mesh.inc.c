@@ -191,7 +191,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
     }
 
     info = 0;
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     cnt = 0;
     GET_PROJECTION_MATRICES(screen, camera);
     LIGHT_MATRIX(lighting);

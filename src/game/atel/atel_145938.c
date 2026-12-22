@@ -107,7 +107,7 @@ void func_00145C10(void)
     for (i = ATEL_SAVE_VAR_BYTES - 1; i >= 0; i--) {
         *p-- = 0;
     }
-    func_00149200();
+    AtelClearSepLoadCount();
     func_00138C08();
     func_00265F18();
 }
@@ -194,7 +194,7 @@ void func_00145EC0(Actor *a, int v)
         if ((a->attachmentMask >> i) & 1) {
             if (a->attachments.modelIds[i] != 0xFF) {
                 if (a->attachments.bindings.parts.characters[i]) {
-                    graphicLevelGetNameHash(a->attachments.bindings.parts.characters[i], v);
+                    Ch_SetHideEvent(a->attachments.bindings.parts.characters[i], v);
                     Ch_SetShadowMode(a->attachments.bindings.parts.characters[i], 0);
                 }
             }
@@ -217,7 +217,7 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
         flags = actor->eventLinkFlags;
         if (chr != 0 && (flags & ATEL_LINK_RESTORE_HIDE))
         {
-            graphicLevelGetNameHash(chr, 1);
+            Ch_SetHideEvent(chr, 1);
             func_00145EC0(actor, 1);
             Ch_SetShadowMode(actor->character, 0);
             chr = actor->character;
@@ -229,7 +229,7 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
             if (actor->flags38.raw & 0x1000)
             {
                 func_002EF240(D_0056AD50, actor->id);
-                graphicLevelGetNameHash(actor->character, 0);
+                Ch_SetHideEvent(actor->character, 0);
                 func_00145EC0(actor, 0);
             }
         }
@@ -242,12 +242,12 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
             {
                 if (((s32) D_0058E42C >> slot) & 1)
                 {
-                    graphicLevelGetNameHash(chrForMask, 0);
+                    Ch_SetHideEvent(chrForMask, 0);
                     func_00145EC0(actor, 0);
                 }
                 else
                 {
-                    graphicLevelGetNameHash(chrForMask, 1);
+                    Ch_SetHideEvent(chrForMask, 1);
                     func_00145EC0(actor, 1);
                 }
             }
@@ -705,7 +705,7 @@ int Atel_BattleEndMapStep(s32 *state)
 
     switch (*state) {
     case 0:
-        TkGetNowEventJumpMapIdNo(TkGetNowEventJumpMapNo());
+        yiFieldTexReadNB(TkGetNowEventJumpMapNo());
         *state = 1;
         break;
     case 1:
@@ -783,7 +783,7 @@ void Atel_ReturnActorFromBattle(Actor *a, s32 arg1) {
         }
         Atel_RestoreActorModel(a, b3, b8);
         a->eventLinkFlags &= 0x7F;
-        graphicPreviousLevelGetNameHash(a->character, pos->x, pos->y - 0.1f, pos->z);
+        Ch_SetPos3_thunk(a->character, pos->x, pos->y - 0.1f, pos->z);
         Ch_ClothReset(a->character);
         Ch_SetDirF(a->character, pos->moveYaw);
         Ch_SetRot(a->character, pos->pose.rotation.yaw);
@@ -795,9 +795,9 @@ void Atel_ReturnActorFromBattle(Actor *a, s32 arg1) {
         }
         if (a->bindingId == 7 && a->character != 0) {
             if (a->attachmentMask & 1) {
-                graphicCharacterInstanceSetMeshSegmentAlpha(a->character, 1, 1);
+                Ch_ModelSetHide(a->character, 1, 1);
             } else {
-                graphicCharacterInstanceSetMeshSegmentAlpha(a->character, 1, 0);
+                Ch_ModelSetHide(a->character, 1, 0);
             }
         }
         if (a->bindingId == 0x5001) {
@@ -1345,7 +1345,7 @@ void func_00147FA8(void)
     SndSepClearAll();
     AtelStopSoundAll();
     func_002D7C28(-2);
-    func_00149200();
+    AtelClearSepLoadCount();
     func_00138C08();
     SndStopStream();
     SndSeqIopCommandSendMain();
@@ -1394,9 +1394,9 @@ void func_001481F0(void) {
     SndSepClearAll();
     AtelStopSoundAll();
     func_002D7C28(-2);
-    func_00149200();
+    AtelClearSepLoadCount();
     func_00138C08();
-    func_0014DB70(ATEL_MOVIE_RELEASE);
+    AtelSetMovieState(ATEL_MOVIE_RELEASE);
     temp_16 = AtelChangeCurrentCtrl(0);
     D_0058E3D8->flags.w |= 0x80;
     D_0058E3D8->f210.w |= 2;
@@ -1491,7 +1491,7 @@ int AtelBattleEndCallback(int a, int battleKey, int c, int d)
             }
             func_00147988(ok);
             if (ok) {
-                ((s32 (*)(s32))SaveDataIsScreenClosed)(0x40010002);
+                ((s32 (*)(s32))Sg_MenuSetReserve)(0x40010002);
                 D_0058E3FC &= ~ATEL_END_MODE_MASK;
             }
         }

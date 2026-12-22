@@ -29,14 +29,14 @@ void *func_001F9D78(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 void *func_001F8418(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x80AF400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEUL;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     GIF_AD(0xF, 0x47);
     GIF_AD(0x4005D40621313E00UL, 6);
-    locNameTmpSetLanguage(d, e, f, g);
+    TOGsWords4(d, e, f, g);
     if (c == 0) {
         func_001FB550(0x40, 0);
         func_001FB678(a - 0x24, b);
@@ -49,7 +49,7 @@ void *func_001F8418(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
         func_001FB550(0x40, 0x12);
         func_001FB678(a + 0x22, b + 0x12);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F85A8(void *list, int a, int b, int c)
@@ -59,7 +59,7 @@ void *func_001F85A8(void *list, int a, int b, int c)
 
 void *TOAdpBarCaps(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x3000000000000001UL;
     GIF_CUR()->ul64[1] = 0xEEE;
     GIF_NEXT();
@@ -69,22 +69,22 @@ void *TOAdpBarCaps(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
     GIF_CUR()->ul64[0] = 0x50AF400000008003UL;
     GIF_CUR()->ul64[1] = 0x43431;
     GIF_NEXT();
-    locNameTmpSetLanguage(d, e, f, g);
+    TOGsWords4(d, e, f, g);
     func_001FB550(0x67, 0);
     func_001FB678(a - 0xE, b - 3);
     func_001FB550(0x75, 0x13);
     func_001FB678(a, b + 0x10);
-    locNameTmpSetLanguage(d, e, f, g);
+    TOGsWords4(d, e, f, g);
     func_001FB550(0x75, 0);
     func_001FB678(a, b - 3);
     func_001FB550(0x78, 0x13);
     func_001FB678(a + c, b + 0x10);
-    locNameTmpSetLanguage(d, e, f, g);
+    TOGsWords4(d, e, f, g);
     func_001FB550(0x79, 0);
     func_001FB678(a + c, b - 3);
     func_001FB550(0x85, 0x13);
     func_001FB678(a + c + 0xC, b + 0x10);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F87D8(void *list, int a, int b, int c)
@@ -103,7 +103,7 @@ void *TOMkpWindow1612Frame(void *list, int x, int y, int w, int h)
 {
     w -= 0x16;
     h -= 9;
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x1000000000000001UL;
     GIF_CUR()->ul64[1] = 0xE;
     GIF_NEXT();
@@ -112,68 +112,68 @@ void *TOMkpWindow1612Frame(void *list, int x, int y, int w, int h)
     GIF_CUR()->ul64[1] = 0x43431;
     GIF_NEXT();
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xD8, 0x28);
     func_001FB678(x, y);
     func_001FB550(0xE3, 0x2C);
     func_001FB678(x + 0xB, y + 4);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xE3, 0x28);
     func_001FB678(x + 0xB, y);
     func_001FB550(0xE6, 0x2C);
     func_001FB678(x + 0xB + w, y + 4);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xE7, 0x28);
     func_001FB678(x + 0xB + w, y);
     func_001FB550(0xF2, 0x2C);
     func_001FB678(x + 0xB + w + 0xB, y + 4);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xD8, 0x2C);
     func_001FB678(x, y + 4);
     func_001FB550(0xE3, 0x2F);
     func_001FB678(x + 0xB, y + 4 + h);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xE3, 0x2C);
     func_001FB678(x + 0xB, y + 4);
     func_001FB550(0xE6, 0x2F);
     func_001FB678(x + 0xB + w, y + 4 + h);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xE7, 0x2C);
     func_001FB678(x + 0xB + w, y + 4);
     func_001FB550(0xF2, 0x2F);
     func_001FB678(x + 0xB + w + 0xB, y + 4 + h);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xD8, 0x30);
     func_001FB678(x, y + 4 + h);
     func_001FB550(0xE2, 0x35);
     func_001FB678(x + 0xB, y + 4 + h + 5);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xE3, 0x30);
     func_001FB678(x + 0xB, y + 4 + h);
     func_001FB550(0xE6, 0x35);
     func_001FB678(x + 0xB + w, y + 4 + h + 5);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xE7, 0x30);
     func_001FB678(x + 0xB + w, y + 4 + h);
     func_001FB550(0xF2, 0x35);
     func_001FB678(x + 0xB + w + 0xB, y + 4 + h + 5);
 
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F8BD8(void *list, int x, int y, int w)
 {
     int ww;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x00AF400000008001UL;
     GIF_CUR()->ul64[1] = 0x434314343143431EUL;
     GIF_NEXT();
@@ -182,22 +182,22 @@ void *func_001F8BD8(void *list, int x, int y, int w)
     if (ww < 0) {
         ww = 0;
     }
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x90, 0x28);
     func_001FB678(x, y);
     func_001FB550(0x97, 0x36);
     func_001FB678(x + 7, y + 0xE);
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x97, 0x28);
     func_001FB678(x + 5, y);
     func_001FB550(0xC9, 0x36);
     func_001FB678(x + 7 + ww, y + 0xE);
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xCA, 0x28);
     func_001FB678(x + 5 + ww, y);
     func_001FB550(0xD1, 0x36);
     func_001FB678(x + 7 + ww + 7, y + 0xE);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void func_001F8D88(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
@@ -210,11 +210,11 @@ void func_001F8D88(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 
     table = MsGetComData(text_id, &base);
     offset = (u16)table->name.packed[0];
-    InvokedFromSelectCursor = draw_list;
+    g_TOPktCursor = draw_list;
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->icon);
-    InvokedFromSelectCursor = list;
-    InvokedFromSelectCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
+    g_TOPktCursor = list;
+    g_TOPktCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
 }
 
 void func_001F8E30(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
@@ -227,11 +227,11 @@ void func_001F8E30(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 
     table = MsGetRomItem(text_id, &base);
     offset = (u16)table->action.name.packed[0];
-    InvokedFromSelectCursor = draw_list;
+    g_TOPktCursor = draw_list;
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->action.icon);
-    InvokedFromSelectCursor = list;
-    InvokedFromSelectCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
+    g_TOPktCursor = list;
+    g_TOPktCursor = TOAddPktBaseMesFont(list, text, x + 0x16, y, style);
 }
 
 void *func_001F8ED8(void *list, int id, int x, int y, int d)
@@ -240,13 +240,13 @@ void *func_001F8ED8(void *list, int id, int x, int y, int d)
     SaveEquipment *it = MsGetSaveWeapon(id, &base);
     u8 *text = MsGetSaveWeaponName(id);
 
-    InvokedFromSelectCursor = list;
-    InvokedFromSelectCursor = TOAddPktMenuIcon(list, x + 3, y + 1, it->kind + it->owner * 2 + 1);
-    InvokedFromSelectCursor = TOAddPktBaseMesFont(InvokedFromSelectCursor, text, x + 0x16, y, d);
+    g_TOPktCursor = list;
+    g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, it->kind + it->owner * 2 + 1);
+    g_TOPktCursor = TOAddPktBaseMesFont(g_TOPktCursor, text, x + 0x16, y, d);
     if (it->owner == it->equippedBy) {
-        InvokedFromSelectCursor = TOAddPktMenuIcon(InvokedFromSelectCursor, x + 3, y + 1, 0x31);
+        g_TOPktCursor = TOAddPktMenuIcon(g_TOPktCursor, x + 3, y + 1, 0x31);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void func_001F8FE8(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
@@ -259,11 +259,11 @@ void func_001F8FE8(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 
     table = MsGetRomAbility(text_id, &base);
     offset = (u16)table->name.packed[0];
-    InvokedFromSelectCursor = draw_list;
+    g_TOPktCursor = draw_list;
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->icon);
-    InvokedFromSelectCursor = list;
-    InvokedFromSelectCursor = func_001F78C8(list, text, x + 0x16, y, style);
+    g_TOPktCursor = list;
+    g_TOPktCursor = func_001F78C8(list, text, x + 0x16, y, style);
 }
 
 void func_001F9090(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
@@ -276,21 +276,21 @@ void func_001F9090(void *draw_list, s32 text_id, s32 x, s32 y, s32 style)
 
     table = MsImportantPtr(text_id, &base);
     offset = (u16)table->name.packed[0];
-    InvokedFromSelectCursor = draw_list;
+    g_TOPktCursor = draw_list;
     text = base + offset;
     list = TOAddPktMenuIcon(draw_list, x + 3, y + 1, table->icon);
-    InvokedFromSelectCursor = list;
-    InvokedFromSelectCursor = func_001F78C8(list, text, x + 0x16, y, style);
+    g_TOPktCursor = list;
+    g_TOPktCursor = func_001F78C8(list, text, x + 0x16, y, style);
 }
 
 void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int d)
 {
     u8 *name = TOGetSaveChrName(id);
 
-    InvokedFromSelectCursor = list;
-    InvokedFromSelectCursor = TOAddPktMenuIcon(list, x + 3, y + 1, 0x13);
-    InvokedFromSelectCursor = func_001F78C8(InvokedFromSelectCursor, name, x + 0x16, y, d);
-    return InvokedFromSelectCursor;
+    g_TOPktCursor = list;
+    g_TOPktCursor = TOAddPktMenuIcon(list, x + 3, y + 1, 0x13);
+    g_TOPktCursor = func_001F78C8(g_TOPktCursor, name, x + 0x16, y, d);
+    return g_TOPktCursor;
 }
 
 void *func_001F91D8(void *list, int a, int b, int c)
@@ -300,7 +300,7 @@ void *func_001F91D8(void *list, int a, int b, int c)
 
 void *func_001F9200(void *list, int x, int y, int w, int r, int g, int b, u8 a) /* colour arguments unused */
 {
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x1000000000000002UL;
     GIF_CUR()->ul64[1] = 0xE;
     GIF_NEXT();
@@ -311,10 +311,10 @@ void *func_001F9200(void *list, int x, int y, int w, int r, int g, int b, u8 a) 
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
-    locNameTmpSetLanguage(0, 0, 0, 0x80);
+    TOGsWords4(0, 0, 0, 0x80);
     func_001FB678(x, y);
     func_001FB678(x + w, y + 0x13);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F9350(void *list, int a, int b, int c)
@@ -324,28 +324,28 @@ void *func_001F9350(void *list, int a, int b, int c)
 
 void *func_001F9378(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a)
 {
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x00AF400000008001UL;
     GIF_CUR()->ul64[1] = 0x434314343143431EUL;
     GIF_NEXT();
     GIF_AD(0x4005D40621313E00UL, 6);
     w -= 0x18;
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB550(0x70, 0x28);
     func_001FB678(x, y);
     func_001FB550(0x7C, 0x3A);
     func_001FB678(x + 0xC, y + 0x12);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB550(0x7C, 0x28);
     func_001FB678(x + 0xC, y);
     func_001FB550(0x7F, 0x3A);
     func_001FB678(x + 0xC + w, y + 0x12);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB550(0x80, 0x28);
     func_001FB678(x + 0xC + w, y);
     func_001FB550(0x8C, 0x3A);
     func_001FB678(x + 0xC + w + 0xC, y + 0x12);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 typedef struct {
@@ -353,25 +353,25 @@ typedef struct {
 } IconBox13;
 extern IconBox13 D_0056FF98;
 
-#undef InvokedFromSelectCursor
+#undef g_TOPktCursor
 
 void *func_001F9548(void *list, int x, int y, int idx)
 {
     IconBox13 tbl = D_0056FF98;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x60AF400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EUL;
     GIF_NEXT();
     GIF_AD(0x2005D40621313E00UL, 6);
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(tbl.v[idx][0], tbl.v[idx][1]);
     func_001FB6B0(x, y, 1);
     func_001FB550(tbl.v[idx][0] + tbl.v[idx][2], tbl.v[idx][1] + tbl.v[idx][3]);
     func_001FB678(x + tbl.v[idx][2], y + tbl.v[idx][3]);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
-#undef InvokedFromSelectCursor
+#undef g_TOPktCursor
 
 
 void *TOAddPktMenuIcon(void *list, int a, int b, u8 c)
@@ -385,14 +385,14 @@ void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, 
     int u;
     int v;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x70AF400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEUL;
     GIF_NEXT();
     csa = icon & 0xF;
     func_001FB3C0(0x3DC0, 4, 0x13, 8, 7, 1, 0, 0x2EC0 + (icon / 16) * 4, 0, 0, 0, 2);
     func_001FB3C0(0x3DC0, 4, 0x14, 8, 7, 1, 0, 0x2EC0, 0, 0, csa, 0);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB550((icon % 17U) * 0xF, (icon / 17U) * 0x12);
     func_001FB678(x, y);
     u = (icon % 17U) * 0xF;
@@ -400,7 +400,7 @@ void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, 
     __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     func_001FB550(u + 0xF, v + 0x12);
     func_001FB678(x + 0xF, y + 0x12);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F9938(void *list, int a, int b, int c)
@@ -408,15 +408,15 @@ void *func_001F9938(void *list, int a, int b, int c)
     return func_001F9B48(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
-#undef InvokedFromSelectCursor
-extern void *__g_InvokedFromSelectCursor __asm__("InvokedFromSelectCursor.NON_MATCHING");
-#define InvokedFromSelectCursor __g_InvokedFromSelectCursor
+#undef g_TOPktCursor
+extern void *__g_g_TOPktCursor __asm__("g_TOPktCursor.NON_MATCHING");
+#define g_TOPktCursor __g_g_TOPktCursor
 void *func_001F9960(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
     int u = (a % 5) * 0xC + 0x70;
     int v = (a / 5) * 0x10 + 0x40;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x1000000000000006UL;
     GIF_CUR()->ul64[1] = 0xE;
     GIF_NEXT();
@@ -429,14 +429,14 @@ void *func_001F9960(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
     GIF_CUR()->ul64[0] = 0x50AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431;
     GIF_NEXT();
-    locNameTmpSetLanguage(d, e, f, g);
+    TOGsWords4(d, e, f, g);
     func_001FB550(u, v);
     func_001FB678(b, c);
     func_001FB550(u + 0xC, v + 0x10);
     func_001FB678(b + 0xC, c + 0x10);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
-#undef InvokedFromSelectCursor
+#undef g_TOPktCursor
 
 
 typedef struct {
@@ -448,7 +448,7 @@ void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
     IconBox4 tbl;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x80AB400000008001UL;
     GIF_CUR()->ul64[1] = 0x43431EEEUL;
     GIF_NEXT();
@@ -456,26 +456,26 @@ void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB3C0(0x3DC0, 4, 0x13, 8, 7, 1, 0, 0x2ECC, 0, 0, 0, 2);
     func_001FB3C0(0x3DC0, 4, 0x14, 8, 7, 1, 0, 0x2ECC, 0, 0, 0xD - a, 0);
-    locNameTmpSetLanguage(d, e, f, g);
+    TOGsWords4(d, e, f, g);
     func_001FB550(tbl.v[a][0], tbl.v[a][1]);
     func_001FB678(b, c);
     func_001FB550(tbl.v[a][2], tbl.v[a][3]);
     func_001FB678(b + tbl.v[a][2] - tbl.v[a][0], c + tbl.v[a][3] - tbl.v[a][1]);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
-#undef InvokedFromSelectCursor
+#undef g_TOPktCursor
 
 void *func_001F9D50(void *list, int a, int b, int c)
 {
     return func_001F9D78(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
-extern void *__g_InvokedFromSelectCursor2 __asm__("0x006632C0");
-#define InvokedFromSelectCursor __g_InvokedFromSelectCursor2
+extern void *__pktCursorAlias __asm__("g_TOPktCursor");
+#define g_TOPktCursor __pktCursorAlias
 #define RGBA32(r, g, b, a) ((r) | ((g) << 8) | ((b) << 16) | ((a) << 24))
 void *func_001F9D78(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col, u8 a_col)
 {
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     if (a >= 0x40 && a < 0x50) {
         a &= 0xF;
         if (a & 1) {
@@ -518,13 +518,13 @@ void *func_001F9D78(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col, u8 a_
     if (a == 0x60) {
         func_001FE240(0x270, b, c, RGBA32(r, g, b_col, a_col), RGBA32(r, g, b_col, a_col));
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
-#undef InvokedFromSelectCursor
+#undef g_TOPktCursor
 
 
 void func_001FA0B0(int a, int b)
 {
-    InvokedFromSelectCursor = func_001F8800(InvokedFromSelectCursor, a, b);
+    g_TOPktCursor = func_001F8800(g_TOPktCursor, a, b);
     TOCtrlPkt();
 }

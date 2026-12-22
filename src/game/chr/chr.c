@@ -1036,7 +1036,7 @@ void Ch_SetAllocateErr(void)
 
 Chr *Ch_Allocate2(s32 id, s32 v)
 {
-    Chr *chr = func_00102B98(id);
+    Chr *chr = Ch_Allocate(id);
 
     chr->w19C = v;
     return chr;
@@ -1079,7 +1079,7 @@ void Ch_SetThicknessBtlCam(Chr *chr, float v);
 float Ch_MoveSetChgRun(Chr *chr, float v);
 void Ch_NeckSetSpeed(Chr *chr, float v);
 
-Chr *func_00102B98(s32 id)
+Chr *Ch_Allocate(s32 id)
 {
     u8 pad[0x40];
     Chr *chr = 0;
@@ -1304,7 +1304,7 @@ extern void Ch_MotionRemappingFcurve(Chr *, int);
 extern int texanim_malloc_memory_get(int i);
 extern void texanim_malloc_memory_set(int i, int v);
 extern int Ch_MemMoveEventMgrp(void);
-extern void func_002A74A8(void);
+extern void op_mdc_mem_transfer(void);
 
 s32 Ch_MemMove(void)
 {
@@ -1365,7 +1365,7 @@ s32 Ch_MemMove(void)
             Ch_ClutEnable(c, c->clutEnabled);
         }
         if (moved != 0) {
-            func_002A74A8();
+            op_mdc_mem_transfer();
             moved = 0;
             return 1;
         }

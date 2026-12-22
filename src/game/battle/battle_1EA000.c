@@ -94,7 +94,7 @@ s8 func_001EA340(void) {
 int func_001EA350(void) {
     BtlChr *c = MsGetChr(0xD);
     if (c->chr != 0) {
-        graphicCharacterInstanceSetMeshSegmentAlpha(c->chr, 1, D_003172F0.f2136);
+        Ch_ModelSetHide(c->chr, 1, D_003172F0.f2136);
     }
     return D_003172F0.f2136;
 }
@@ -166,7 +166,7 @@ int Native_7110_ChrSetMouthAutoTalk(Actor *ctx, AtelOpState *unused, ScriptCtx *
     return r;
 }
 
-int func_001EA618(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
+int Native_7122_ChrSetAutoTalk(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     u8 id = *func_00144158(ctx);
     int v = AtelPopStackInteger(ctx, arg);
@@ -217,7 +217,7 @@ int Native_711d_ChrSetShadowHeight(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     return 0;
 }
 
-int func_001EA858(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
+int Native_700b_BtlUseCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     u8 id = *func_00144158(a);
@@ -272,7 +272,7 @@ s32 Native_7117_BtlQueueCommand(Actor *arg0, AtelOpState *unused1, ScriptCtx *ar
     return ok;
 }
 
-int func_001EAAF0(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
+int Native_700f_GetActorProperty(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int a = AtelPopStackInteger(ctx, arg);
     int b = AtelPopStackInteger(ctx, arg);
@@ -283,7 +283,7 @@ int func_001EAAF0(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     return out;
 }
 
-int func_001EAB60(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
+int Native_70aa_GetSelfProperty(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int v = AtelPopStackInteger(ctx, arg);
     u8 id = *func_00144158(ctx);
@@ -293,7 +293,7 @@ int func_001EAB60(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     return out;
 }
 
-int func_001EABB8(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
+int Native_7018_SetActorsProperty(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
@@ -340,14 +340,14 @@ s32 Native_70a8_ChrSetMotionInfo(Actor *arg0, AtelOpState *unused1, ScriptCtx *a
     return 0;
 }
 
-int func_001EAE08(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
+int Native_70b2_SetSelfFloatProperty(Actor *a, AtelOpState *u, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
     MsSetChrMotionInfo(*func_00144158(a), i, f);
     return 0;
 }
 
-int func_001EAE78(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
+int Native_7010_BtlSelectTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int d = AtelPopStackInteger(a, ctx);
     int c = AtelPopStackInteger(a, ctx);
     int b = AtelPopStackInteger(a, ctx);
@@ -392,7 +392,7 @@ int Native_70f9_SearchScriptTarget(Actor *a, AtelOpState *unused, ScriptCtx *ctx
     return MsSearchScriptTarget(*func_00144158(a), t, s, r, q, p);
 }
 
-int func_001EB1C0(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
+int Native_7069_BtlFindActor(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int out;
     int p = AtelPopStackInteger(a, ctx);
     int q = AtelPopStackInteger(a, ctx);
@@ -437,7 +437,7 @@ int Native_701b_CueAddCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_001EB448(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
+int Native_701e_BtlCountActorsInBoth(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int n = 0;
     int y = AtelPopStackInteger(a, ctx);
@@ -453,7 +453,7 @@ int func_001EB448(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     return n;
 }
 
-int func_001EB518(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+int Native_7021_ActorGetId(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     int i = AtelPopStackInteger(a, ctx);
 
@@ -464,7 +464,7 @@ int func_001EB518(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return -1;
 }
 
-int func_001EB580(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
+int Native_70a1_ActorGetSlotRef(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int i;
     int h = AtelPopStackInteger(a, ctx);
     h = Battle_FirstSelectedActor(*func_00144158(a), h, 0, 1);
@@ -608,7 +608,7 @@ int Native_706a_ActorCheckTargetBit(Actor *a, AtelOpState *unused, ScriptCtx *ct
     return -1;
 }
 
-s8 func_001EBB40(void) {
+s8 Native_708d_BtlGetTurnActor(void) {
     return D_00319402;
 }
 
@@ -772,7 +772,7 @@ int Native_70f4_SetCommandScriptTarget(Actor *a, AtelOpState *u, ScriptCtx *ctx)
     return MsSetCommandScriptTarget(id, y, x);
 }
 
-int func_001EC328(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
+int Native_70ec_GetItemCount(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     return func_001BFE30(AtelPopStackInteger(ctx, arg));
 }
@@ -817,7 +817,7 @@ int Native_70f5_CheckUseCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     return v;
 }
 
-int func_001EC558(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
+int Native_7106_GetSaveCommand(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     return MsGetSaveCommand(Battle_FirstSelectedActor(*func_00144158(a), y, 0, 1), x);
@@ -1300,7 +1300,7 @@ int MsBattleStatusMenuless(void)
     return 0;
 }
 
-void func_001ED818(Actor *ctx, int *out, ScriptCtx *arg)
+void Native_7064_BtlStreamStandby(Actor *ctx, int *out, ScriptCtx *arg)
 {
     int v = AtelPopStackInteger(ctx, arg);
 
@@ -1341,7 +1341,7 @@ int Native_7065_BtlStreamStart_Poll(void) {
     return r;
 }
 
-int func_001ED908(void)
+int Native_7065_BtlStreamStart_Result(void)
 {
     SndStartStream();
     return 0;
@@ -1391,7 +1391,7 @@ int Native_706c_ActorPlaySound(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_001EDAA8(Actor *a, int *out, ScriptCtx *c) {
+int Native_706d_SoundStreamPlay(Actor *a, int *out, ScriptCtx *c) {
     int x = AtelPopStackInteger(a, c);
     int y = AtelPopStackInteger(a, c);
     out[0] = x;
@@ -1441,7 +1441,7 @@ int Native_706e_ChrSetVoice_Poll(int unused, int *p) {
     return func_001E6148(p);
 }
 
-int func_001EDCD8(Actor *a) {
+int Native_707c_WaitActorSoundReady(Actor *a) {
     int r = 5;
     u8 id = *func_00144158(a);
     BtlChr *c;

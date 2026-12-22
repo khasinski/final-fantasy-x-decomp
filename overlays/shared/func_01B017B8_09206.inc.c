@@ -12,5 +12,5 @@ void SHARED_FN(float *out, float *p0, float *p1, float *p2)
     out[0] = ay * bz - az * by;
     out[1] = az * bx - ax * bz;
     out[2] = ax * by - ay * bx;
-    func_002DCEC8(out, out);
+    sceVu0Normalize(out, out);
 }

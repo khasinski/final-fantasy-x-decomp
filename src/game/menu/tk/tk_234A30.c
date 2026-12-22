@@ -490,7 +490,7 @@ void MenuConfig_DrawRows(int unused)
 
     for (i = 0; i < D_00693F6C; i++) {
         MenuConfig_DrawOptionRow(0, 0, i);
-        ((int (*)(void))graphicUiRemapY2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
+        ((int (*)(void))TkMn2DrawKickSyncPacket2)(); /* DEBT(CAST): the original call site sees an int-returning declaration */
     }
 }
 

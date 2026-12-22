@@ -91,7 +91,7 @@ SifRpcPkt *_sceRpcGetPacket(SifRpcState *rd);
 void _sceRpcFreePacket(SifRpcPkt *pkt);
 SifRpcPkt *_sceRpcGetFPacket(SifRpcState *rd);
 SifRpcPkt *_sceRpcGetFPacket2(SifRpcState *rd, int idx);
-int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
+int sceSifSendCmd(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 int isceSifSendCmd(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 void sceSifExitCmd(void);
 void sceSifExecRequest(SifServeData *sd);

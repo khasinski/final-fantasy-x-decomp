@@ -139,13 +139,13 @@ void func_002D2060(ThreadParam *p) {
 void TkSetVsyncHandler(void (*handler)(void))
 {
     if (D_0078ACAC != -1) {
-        func_002F8E08(2);
+        DisableIntc(2);
         RemoveIntcHandler(2,D_0078ACAC);
         D_0078ACAC = -1;
     }
     if (handler && D_0078ACAC == -1) {
         D_0078ACAC = AddIntcHandler(2,handler,-1);
-        func_002F8E70(2);
+        EnableIntc(2);
     }
 }
 

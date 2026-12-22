@@ -49,7 +49,7 @@ typedef struct ChrSeView {
     } f830;
 } ChrSeView;
 
-void func_002D6E48(int a, int b, int c, int d);
+void SndKickFoot(int a, int b, int c, int d);
 int MsChrSEplayMotion(s32 a, s32 b);
 
 void Ch_Sound(Chr *chr, s32 arg1)
@@ -62,30 +62,30 @@ void Ch_Sound(Chr *chr, s32 arg1)
     if (hi == 0) {
         switch (lo) {
         case 1:
-            func_002D6E48(1, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            SndKickFoot(1, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
             Ch_SoundFootEffect(chr);
             break;
         case 2:
-            func_002D6E48(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            SndKickFoot(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
             Ch_SoundFootEffect(chr);
             break;
         case 10:
         case 11:
-            func_002D6E48(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
+            SndKickFoot(0, v->b190, Ch_IdGetSound(chr), v->f830.bf32++);
             break;
         case 3:
-            func_002D6E48(4, v->b190, Ch_IdGetSound(chr), v->f830.bf34++);
+            SndKickFoot(4, v->b190, Ch_IdGetSound(chr), v->f830.bf34++);
             break;
         case 4:
             Ch_GetDumpMotEv();
             if (v->f1A0.bit29 != 0) {
-                func_002D6E48(3, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
+                SndKickFoot(3, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
             } else {
-                func_002D6E48(2, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
+                SndKickFoot(2, v->b190, Ch_IdGetSound(chr), v->f830.bf35++);
             }
             break;
         case 5:
-            func_002D6E48(5, v->b190, Ch_IdGetSound(chr), 0);
+            SndKickFoot(5, v->b190, Ch_IdGetSound(chr), 0);
             break;
         case 17:
             cnt++;
@@ -100,7 +100,7 @@ void Ch_Sound(Chr *chr, s32 arg1)
         case 12:
             cnt += 2;
             Ch_GetDumpMotEv();
-            func_002D6E48(0xFF, v->b190, 0, cnt);
+            SndKickFoot(0xFF, v->b190, 0, cnt);
             break;
         }
     } else if (hi == 1) {

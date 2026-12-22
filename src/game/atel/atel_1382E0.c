@@ -45,7 +45,7 @@ void Atel_RestoreLights(void) {
     func_001382E8(D_0056A680, D_0058E620);
 }
 
-int func_00138520(void) {
+int AtelGetMaxLoveParamIndex(void) {
     int best = 0;
     int max = -1;
     int *p = TkGetSaveEventAddress()->loveParams;

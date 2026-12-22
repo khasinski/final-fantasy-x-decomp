@@ -102,7 +102,7 @@ void func_01B02928(Ovl09474Arg *a0, Ovl09474Obj_01b027d8 *a1) {
     mat[0] = a1->f60;
     mat[5] = a1->f64;
     mat[10] = a1->f68;
-    func_002DD3C0(mat, mat, a1->rotC0);
+    sceVu0RotMatrix(mat, mat, a1->rotC0);
     func_002DD948(&mat[12], a1->pos);
     v[0] = src[0];
     v[1] = src[1];

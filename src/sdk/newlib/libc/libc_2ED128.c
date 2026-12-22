@@ -499,7 +499,7 @@ int _fstat_r(W11Reent *ptr, int fd, V7Stat *st)
     int r;
 
     D_0057CBC0 = 0;
-    r = func_002F8AF0(fd, st);
+    r = fstat(fd, st);
     if (r == -1) {
         if (D_0057CBC0 != 0) {
             ptr->_errno = D_0057CBC0;
@@ -525,7 +525,7 @@ int _fwalk(W11Reent *ptr, int (*function)(W11File *))
     return ret;
 }
 
-char *func_002EE0F0(const char *name, int *offset)
+char *_findenv(const char *name, int *offset)
 {
     return _findenv_r(D_005681A4, name, offset);
 }

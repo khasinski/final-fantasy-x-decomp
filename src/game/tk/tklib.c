@@ -870,7 +870,7 @@ void func_001259B8(int load)
     }
 }
 
-void WMainProc(void)
+void TkInitSoundData(void)
 {
     func_00125558(D_0056A2B0);
     SndInitWork();
@@ -1101,7 +1101,7 @@ void func_00125E40(void)
         break;
     }
     func_00125558(D_0056A370);
-    WMainProc();
+    TkInitSoundData();
     func_00125558(D_0056A380);
     func_00125560();
     func_00125558(D_0056A390);

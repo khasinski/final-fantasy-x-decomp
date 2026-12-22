@@ -31,7 +31,7 @@ void func_01B01030(u8 *a0)
     func_002F8660(0);
     func_002DAC50(buf, D_01B07B6C);
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (SprQword *)0x70000000;
     p->q = 0;
@@ -64,7 +64,7 @@ void func_01B01110(void *a0)
         *(int *)(w + 0xC04) -= 1;
     }
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     p = (SprQword *)0x70000000;
     p->q = 0;
     p->w[0] = 0x7000000D;

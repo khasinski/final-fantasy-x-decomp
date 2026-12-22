@@ -129,7 +129,7 @@ extern PadWorkLocal _pad_D_003238D0 __asm__("D_003238D0");
 extern s32 _w_D_003250D8 __asm__("D_003250D8");
 extern s16 _h_D_003252A4 __asm__("D_003252A4");
 int func_00211E80(BattleMenuWindow *o);
-void _func_0021F448(int a, s16 x, s16 y) __asm__("func_0021F448");
+void _TOBtlAddCursorQueue(int a, s16 x, s16 y) __asm__("TOBtlAddCursorQueue");
 void _func_001F0328(int x, int y, int w, int h, u32 c0, u32 c1) __asm__("func_001F0328");
 void _func_001FBFB8(int x, int y, int w, int h, int pages, int rows, int top) __asm__("func_001FBFB8");
 void _func_00207F60(int a, int b, int c, u8 d) __asm__("func_00207F60");
@@ -378,7 +378,7 @@ int func_00210A38(BattleMenuWindow *o)
     }
     {
         int curY = o->area[1] + ((o->cursor - o->top) / o->cols) * 20;
-        _func_0021F448(0, curX, curY);
+        _TOBtlAddCursorQueue(0, curX, curY);
     }
     return 0;
 }
@@ -425,7 +425,7 @@ int func_00210D98(BattleMenuWindow *o)
                 x = o->area[0];
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;
-                _func_0021F448(0, x, y);
+                _TOBtlAddCursorQueue(0, x, y);
             }
         }
     }
@@ -433,7 +433,7 @@ int func_00210D98(BattleMenuWindow *o)
         x = o->area[0];
         x += (o->cursor % o->cols) * (o->colWidth + 0x10);
         y = o->area[1] + ((o->cursor - o->top) / o->cols) * 0x14;
-        _func_0021F448(0, x, y);
+        _TOBtlAddCursorQueue(0, x, y);
         return 0;
     }
 }
@@ -594,7 +594,7 @@ int func_00211520(BattleMenuWindow *o)
                 x = o->area[0];
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;
-                _func_0021F448(0, x, y);
+                _TOBtlAddCursorQueue(0, x, y);
             }
         }
     }
@@ -602,7 +602,7 @@ int func_00211520(BattleMenuWindow *o)
         x = o->area[0];
         x += (o->cursor % o->cols) * (o->colWidth + 0x10);
         y = o->area[1] + ((o->cursor - o->top) / o->cols) * 0x14;
-        _func_0021F448(0, x, y);
+        _TOBtlAddCursorQueue(0, x, y);
         return 0;
     }
 }
@@ -773,7 +773,7 @@ int func_00211CB8(BattleMenuWindow *o)
                 x = o->area[0];
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;
-                _func_0021F448(0, x, y);
+                _TOBtlAddCursorQueue(0, x, y);
             }
         }
     }
@@ -781,7 +781,7 @@ int func_00211CB8(BattleMenuWindow *o)
         x = o->area[0];
         x += (o->cursor % o->cols) * (o->colWidth + 0x10);
         y = o->area[1] + ((o->cursor - o->top) / o->cols) * 0x14;
-        _func_0021F448(0, x, y);
+        _TOBtlAddCursorQueue(0, x, y);
         return 0;
     }
 }
@@ -962,7 +962,7 @@ s32 TODrawWaitBtlWinSummon(BattleMenuWindow *o)
         s32 x = o->area[0] + (o->cursor % o->cols) * (o->colWidth + 0x10);
         s32 y = o->area[1] + ((o->cursor - o->top) / o->cols) * 0x14;
 
-        _func_0021F448(0, x, y);
+        _TOBtlAddCursorQueue(0, x, y);
     }
     return 0;
 }
@@ -1007,7 +1007,7 @@ s32 TODrawWaitBtlWinWeapon(BattleMenuWindow *o)
         s32 x = o->area[0] + (o->cursor % o->cols) * (o->colWidth + 0x10);
         s32 y = o->area[1] + ((o->cursor - o->top) / o->cols) * 0x14;
 
-        _func_0021F448(0, x, y);
+        _TOBtlAddCursorQueue(0, x, y);
     }
     id = o->items[o->cursor];
     if (id != 0xFF) {
@@ -1058,7 +1058,7 @@ int func_002126C0(BattleMenuWindow *o)
                 x = o->area[0] - 10;
                 x += (o->selectedRows[i] % o->cols) * (o->colWidth + 0x10);
                 y = o->area[1] + ((o->selectedRows[i] - o->top) / o->cols) * 0x14;
-                _func_0021F448(0, x, y);
+                _TOBtlAddCursorQueue(0, x, y);
             }
         }
     }
@@ -1066,7 +1066,7 @@ int func_002126C0(BattleMenuWindow *o)
         x = o->area[0];
         x += (o->cursor % o->cols) * (o->colWidth + 0x10);
         y = o->area[1] + ((o->cursor - o->top) / o->cols) * 0x14;
-        _func_0021F448(0, x, y);
+        _TOBtlAddCursorQueue(0, x, y);
         return 0;
     }
 }

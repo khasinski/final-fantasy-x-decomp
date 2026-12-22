@@ -249,7 +249,7 @@ void func_0022D6C8(int a, int b, int c, int x, int y)
     y += D_00693BD0[1];
     for (i = -1; i < 10; i++) {
         func_0022D5E0(a, x, y, i + c, b);
-        graphicUiRemapY2_int();
+        TkMn2DrawKickSyncPacket2_int();
         y += 0x20;
     }
 }
@@ -544,7 +544,7 @@ void MenuSummon_DrawGrowRows(Task *t, int b, int c, int x, int y)
     y += D_00693BD0[1];
     for (i = -1; i < 10; i++) {
         MenuSummon_DrawGrowRow(t, x, y, i + c, b);
-        graphicUiRemapY2_int();
+        TkMn2DrawKickSyncPacket2_int();
         y += 0x20;
     }
 }

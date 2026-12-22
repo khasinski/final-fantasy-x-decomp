@@ -26,7 +26,7 @@ void func_01B01200(void) {
     func_002DAC50(&img, D_01B0A5F4);
     func_002DA610(0, 0);
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
     p->q = 0;

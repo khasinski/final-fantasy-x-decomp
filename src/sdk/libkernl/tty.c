@@ -514,7 +514,7 @@ int isatty(int fd)
     return 1;
 }
 
-int func_002F8AF0(int fd, V7Stat *st)
+int fstat(int fd, V7Stat *st)
 {
     st->field48 = 0;
     st->st_mode = 0x2000;
@@ -526,7 +526,7 @@ int getpid(void)
     return 1;
 }
 
-int func_002F8B10(int a, int b)
+int kill(int a, int b)
 {
     if (a == 1) {
         func_002F8000(b);
@@ -645,7 +645,7 @@ void iInvalidDCache(u32 a, u32 b)
     _sceIDC(a & 0xFFFFFFC0, b & 0xFFFFFFC0);
 }
 
-int func_002F8E08(int a)
+int DisableIntc(int a)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -661,7 +661,7 @@ int func_002F8E08(int a)
     return r;
 }
 
-int func_002F8E70(int a)
+int EnableIntc(int a)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -677,7 +677,7 @@ int func_002F8E70(int a)
     return r;
 }
 
-int func_002F8ED8(int a)
+int DisableDmac(int a)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -693,7 +693,7 @@ int func_002F8ED8(int a)
     return r;
 }
 
-int func_002F8F40(int a)
+int EnableDmac(int a)
 {
     int en, r;
     __asm__ volatile("mfc0 %0, $12" : "=r"(en));
@@ -709,7 +709,7 @@ int func_002F8F40(int a)
     return r;
 }
 
-void func_002F8FA8(void)
+void iEnableIntc(void)
 {
     _iEnableIntc();
     SYNC();
@@ -717,19 +717,19 @@ void func_002F8FA8(void)
 
 /* Module: EE kernel/syscall wrapper library, SIO, misc libc */
 
-void func_002F8FC8(void)
+void iDisableIntc(void)
 {
     _iDisableIntc();
     SYNC();
 }
 
-void func_002F8FE8(void)
+void iEnableDmac(void)
 {
     _iEnableDmac();
     SYNC();
 }
 
-void func_002F9008(void)
+void iDisableDmac(void)
 {
     _iDisableDmac();
     SYNC();

@@ -15,32 +15,32 @@ s32 Native_100a_Echo(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return AtelPopStackInteger(a, ctx);
 }
 
-s32 func_00126138(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_100b_ShiftLeft15(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return AtelPopStackInteger(a, ctx) << 15;
 }
 
-s32 func_00126158(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_100c_FloatToFixed15(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return (s32)(AtelPopStackFloat(a, ctx) * 32768.0f);
 }
 
-s32 func_00126188(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_100d_AngleTo15Bits(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return Math_AngleTo15Bits(AtelPopStackFloat(a, ctx));
 }
 
-s32 func_001261B0(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+s32 Native_100e_AngleTo12Bits(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return Math_AngleTo12Bits(AtelPopStackFloat(a, ctx));
 }
 
-float func_001261D8(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+float Native_100f_AngleFrom15Bits(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return Math_AngleFrom15Bits(AtelPopStackInteger(a, ctx));
 }
 
-float func_00126200(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+float Native_1010_AngleFrom12Bits(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return Math_AngleFrom12Bits(AtelPopStackInteger(a, ctx));
 }
@@ -81,37 +81,37 @@ s32 Native_1000_CtrlSetSlotEntry(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return 1;
 }
 
-float func_00126330(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_1001_Sin(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return CIsin(AtelPopStackFloat(a, ctx));
 }
 
-float func_00126358(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_1002_Cos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return CIcos(AtelPopStackFloat(a, ctx));
 }
 
-float func_00126380(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_1003_Tan(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return CItan(AtelPopStackFloat(a, ctx));
 }
 
-float func_001263A8(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+float Native_1004_Atan(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
     return func_002E8370(AtelPopStackFloat(a, ctx));
 }
 
-float func_001263D0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_1005_Atan2(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x = AtelPopStackFloat(a, ctx);
 
     return func_002E94A0(AtelPopStackFloat(a, ctx), x);
 }
 
-float func_00126428(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_1006_Sqrt(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float v = AtelPopStackFloat(a, ctx);
 
     return sqrtf(v);
 }
 
-float func_00126470(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_1007_Rsqrt(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
     return 1.0f / sqrtf(v);

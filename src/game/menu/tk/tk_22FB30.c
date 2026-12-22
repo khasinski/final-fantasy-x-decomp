@@ -373,7 +373,7 @@ void MenuSelList_DrawRows(Task *a, int b, int page, int x, int y)
         MenuSelList_DrawRow(a, x + D_00693C30[0], y, l, b);
         l += 2;
         MenuSelList_DrawRow(a, x + D_00693C38[0], y, r, b);
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
         y += 0x20;
         r += 2;
     }

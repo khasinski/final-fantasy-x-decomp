@@ -165,7 +165,7 @@ void Ch_SetOverlapHit(Chr *chr, s32 v)
     FLAGS_SET(chr, 30, v);
 }
 
-s8 graphicCharacterInstanceSetMeshSegmentAlpha(Chr *chr, s32 i, s32 v)
+s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 v)
 {
     s8 old = chr->ents[i].b18;
     chr->ents[i].b18 = v & 1;

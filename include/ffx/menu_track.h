@@ -167,7 +167,7 @@ int TOOpenBtlLimitBreak(BattleMenuWindow *window);
 
 
 void func_00207F60(int text, int x, int y, u8 dim);
-void func_0021F448(int a, s16 x, s16 y);
+void TOBtlAddCursorQueue(int a, s16 x, s16 y);
 
 void func_001F31A0(int c, int x, int y);
 

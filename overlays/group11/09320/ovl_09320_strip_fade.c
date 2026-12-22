@@ -34,7 +34,7 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     int i;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (StripQword *)0x70000000;
     Sg_GetDBuffDC(&info);

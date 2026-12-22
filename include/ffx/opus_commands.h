@@ -142,7 +142,7 @@ OpusCommand opf_rel2; /* 11 */
 
 /* D_003736C0, indexed by the resident draw selector. */
 OpusDraw opp_anm; /* 1 */
-OpusDraw func_002AFDC0; /* 2 */
+OpusDraw opp_md; /* 2 */
 OpusDraw func_002AD890; /* 4 */
 OpusDraw opp_weapon_shadow; /* 5 */
 OpusDraw opp_gline; /* 6 */

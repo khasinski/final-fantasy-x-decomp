@@ -720,7 +720,7 @@ void func_00225B00(void) {
     TkVU1SyncPath_thunk();
 }
 
-void graphicUiRemapY2(void) {
+void TkMn2DrawKickSyncPacket2(void) {
     TkMn2DrawKickPacketBody(0);
     TkVU1SyncPath_thunk();
 }

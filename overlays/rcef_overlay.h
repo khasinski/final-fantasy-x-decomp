@@ -61,7 +61,7 @@ void func_001A0040(RcefMainCtx *ctx, RcefObj *o, int idx);
 Chr *rcefGetChrHandle(int chr_id);   /* 0x001A2AB0 */
 void func_00110C30(Chr *chr, s32 i, float v);
 struct Chr;
-s8 graphicCharacterInstanceSetMeshSegmentAlpha(struct Chr *chr, s32 i, s32 v); /* 0x00110BC8 */
+s8 Ch_ModelSetHide(struct Chr *chr, s32 i, s32 v); /* 0x00110BC8 */
 
 /* One-block VU0 vector helpers (xyz only): all address operands are materialised before the block.
  * VEC3_SUB: d = a - b; VEC3_SCALE: d = a * (scalar bit pattern in an int register). */

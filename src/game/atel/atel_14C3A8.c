@@ -8,14 +8,14 @@
 #include "ffx/atel_actor_table.h"
 
 void Atel_StepSprites(void) {
-    AtelShapeSlot *e = IsAtelTextureLoaded;
+    AtelShapeSlot *e = atelShapeSlots;
     ShapeAnimation *anim;
     ShapeFrame *f;
     int i;
     int frame;
     int t;
 
-    if (D_0058F7E8 != 0 && MsBattleCheck() == 0 && D_0058F7F4 != 0) {
+    if (D_0058F7E8 != 0 && MsBattleCheck_thunk() == 0 && D_0058F7F4 != 0) {
         for (i = 0x7F; i >= 0; i--, e++) {
             if (e->active != 0) {
                 frame = e->frame;
@@ -86,13 +86,13 @@ void AtelExecDrawShape(void) {
     if (D_0058F7E8 == 0) {
         return;
     }
-    if (MsBattleCheck() != 0) {
+    if (MsBattleCheck_thunk() != 0) {
         return;
     }
     if (D_0058F7F4 == 0) {
         return;
     }
-    e = IsAtelTextureLoaded;
+    e = atelShapeSlots;
     ptr = D_0058F7E8;
     shapeWork.draw.flags = 0x70;
     mode = 1;
@@ -161,7 +161,7 @@ void AtelRegistShape(int i, ShapeAnimation *animation)
 
     i = AtelShapeIndex(i);
     func_002CEEC0(animation, 0x1A00, 0x1B00);
-    e = &IsAtelTextureLoaded[i];
+    e = &atelShapeSlots[i];
     e->animation = animation;
     e->active = 1;
     e->brightness = 0xFF;
@@ -189,7 +189,7 @@ void func_0014C8D8(int i, int v)
 {
     i = AtelShapeIndex(i);
     v = ClampU8(v);
-    IsAtelTextureLoaded[i].brightness = v;
+    atelShapeSlots[i].brightness = v;
 }
 
 void Atel_SetSpriteColor(int i, int r, int g, int b)
@@ -224,7 +224,7 @@ void Atel_SetSpriteColor(int i, int r, int g, int b)
     } else {
         b0 = 0;
     }
-    e = &IsAtelTextureLoaded[i];
+    e = &atelShapeSlots[i];
     e->red = r;
     e->green = g;
     e->blue = b0;
@@ -256,8 +256,8 @@ void Atel_SetSpriteScale(s32 a, float x, float y)
     } else {
         n = 0;
     }
-    IsAtelTextureLoaded[n].scaleX = x * 256.0f;
-    IsAtelTextureLoaded[n].scaleY = y * 256.0f;
+    atelShapeSlots[n].scaleX = x * 256.0f;
+    atelShapeSlots[n].scaleY = y * 256.0f;
 }
 
 void Atel_SetSpriteFlag(s32 a, s32 b)
@@ -276,7 +276,7 @@ void Atel_SetSpriteFlag(s32 a, s32 b)
     if (b) {
         b = 1;
     }
-    IsAtelTextureLoaded[n].drawMode = b;
+    atelShapeSlots[n].drawMode = b;
 }
 
 void Atel_ClearSprite(int i)
@@ -291,7 +291,7 @@ AtelShapeSlot *Atel_GetSprite(int i)
 
 void func_0014CB20(void)
 {
-    AtelShapeSlot *e = IsAtelTextureLoaded;
+    AtelShapeSlot *e = atelShapeSlots;
     int i;
 
     for (i = 0; i < 128; i++, e++) {

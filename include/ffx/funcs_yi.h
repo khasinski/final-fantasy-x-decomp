@@ -4,22 +4,22 @@
 /* ---- functions of the w2 chunks, 0x14F6C0-0x175140 ---- */
 /* Prototypes below match the C definitions in src/ (the compiler checks them against the bodies). */
 int Native_400c_FilterReset(void);
-void func_0014F6E0(void);
-int func_0014FC38(void);
+void Native_400d_FadeWait(void);
+int Native_401d_MenuOpen_Result(void);
 int Native_401f_CacheClear(void);
 int Native_4020_CacheClearFast(void);
 int Native_4024_PLightDispose(void);
 int Native_4031_GetCameraFollow(void);
 int Native_4038_MemDump(void);
 int Native_403f_CameraGetYaw(void);
-int func_00150700(void);
-int func_00150708(void);
-void func_00151100(void);
+int Native_4041_Empty(void);
+int Native_4042_Empty(void);
+void Native_501e_ChrWaitMotion(void);
 int Native_502b_NoOp(Actor *a);
-int func_00153138(void);
-int func_00153198(void);
-int func_00153CA8(void);
-int func_00154F10(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+int Native_5010_ChrLoadSystemMgrp_Poll(void);
+int Native_5001_ChrLoadMotionGroup_Poll(void);
+int Native_5087_ChrRefreshAllBones(void);
+int Native_6076_CamFreeAll(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 void MsCameraSetRect(int h, int which, void *v);
 float Native_6078_CamGetScreenDepth(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 void func_001577F0(void);

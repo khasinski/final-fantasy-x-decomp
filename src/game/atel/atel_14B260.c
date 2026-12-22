@@ -91,7 +91,7 @@ float func_0014B448(Actor *a, int i)
 
 int func_0014B468(u8 a)
 {
-    if (func_0013CCA0(a)) {
+    if (AtelCommandHasOperand(a)) {
         return 3;
     }
     return 1;

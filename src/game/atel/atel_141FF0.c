@@ -4,7 +4,7 @@
 #include "ffx/atel_movie.h"
 #include "ffx/atel_actor_table.h"
 
-void func_00141FF0(Actor *a, ActorBind *s) {
+void AtelChangeBinaryHeader(Actor *a, ActorBind *s) {
     EvGameState *res = AtelGetCtrlWork(s->controller);
     ScrBlobQ **tab = res->scripts;
     ScrBlobQ *first;
@@ -29,15 +29,15 @@ void AtelStartSignal(Actor *a, AtelSignal *n) {
     if (n) {
         slot = n->meta.half.flags & 0xF;
         w = n->entry;
-        s = get_ptr32_func(a, slot);
+        s = AtelGetSlotBind(a, slot);
         a->slotIdx = slot;
         a->signalEntry = w;
-        get_ptr32_func(a, slot)->callDepth = 0;
+        AtelGetSlotBind(a, slot)->callDepth = 0;
         s->bin = n->bin;
         s->index = n->index;
         s->controller = n->controller;
         AtelInitLevelMove(a, s, slot);
-        func_00141FF0(a, s);
+        AtelChangeBinaryHeader(a, s);
         func_0013CAD0(a, s, func_0013CA30(a, w));
     }
 }
@@ -149,7 +149,7 @@ int AtelRegistSignalMain(AtelSignalRequest *r, int x)
         bin = script->bin;
         index = script->index;
     } else {
-        ActorBind *s = get_ptr32_func(a, 0);
+        ActorBind *s = AtelGetSlotBind(a, 0);
 
         controller = s->controller;
         bin = s->bin;
@@ -340,7 +340,7 @@ void AtelDecodeSignal(int id, int level)
     if (a->flags34.w & 0x400000) {
         goto check_b3; /* DEBT(GOTO): preserve ee-gcc CFG */
     }
-    if (MsBattleCheck() != 0) {
+    if (MsBattleCheck_thunk() != 0) {
         return;
     }
 check_b3:
@@ -368,7 +368,7 @@ check_b3:
             pick->meta.bits.state = 2;
         } else {
             a->slotIdx = pick->meta.bits.level;
-            func_00141FF0(a, get_ptr32_func(a, a->slotIdx));
+            AtelChangeBinaryHeader(a, AtelGetSlotBind(a, a->slotIdx));
         }
         a->activeSignal = pick;
     }
@@ -496,9 +496,9 @@ void AtelResetLevel(Actor *a, int n)
 {
     ActorBind *slot;
 
-    get_ptr32_func(a, n)->callDepth = 0;
-    slot = get_ptr32_func(a, n);
-    func_00141FF0(a, slot);
+    AtelGetSlotBind(a, n)->callDepth = 0;
+    slot = AtelGetSlotBind(a, n);
+    AtelChangeBinaryHeader(a, slot);
     func_0013CAD0(a, slot, func_0013CA30(a, 0));
     slot->waitKind = 0;
     if (a->hdr->type == 1) {
@@ -523,9 +523,9 @@ void AtelExecReturn(s32 id, s32 b, s32 c)
     AtelDecodeSignal(id, 0xA);
     if (c != 0)
     {
-        binding = get_ptr32_func(actor, (s32) actor->slotIdx);
+        binding = AtelGetSlotBind(actor, (s32) actor->slotIdx);
         AtelResetLevel(actor, (s32) actor->slotIdx);
-        func_00141FF0(actor, binding);
+        AtelChangeBinaryHeader(actor, binding);
         func_0013CAD0(actor, binding, func_0013CA30(actor, 1));
     }
     actor->flags34.w |= 0x10;
@@ -553,9 +553,9 @@ void func_00142EA8(s32 arg0, s32 arg1, s32 arg2)
     AtelDecodeSignal(arg0, 0xA);
     if (arg2 != 0)
     {
-        binding = get_ptr32_func(actor, (s32) actor->slotIdx);
+        binding = AtelGetSlotBind(actor, (s32) actor->slotIdx);
         AtelResetLevel(actor, (s32) actor->slotIdx);
-        func_00141FF0(actor, binding);
+        AtelChangeBinaryHeader(actor, binding);
         func_0013CAD0(actor, binding, func_0013CA30(actor, 1));
     }
     actor->flags34.w |= 0x10;
@@ -642,7 +642,7 @@ int func_001432E0(void) {
     SaveData *r = TkGetSaveEventAddress();
     int v;
 
-    if (MsBattleCheck() != 0) {
+    if (MsBattleCheck_thunk() != 0) {
         return 0;
     }
     v = func_00173690();
@@ -705,10 +705,10 @@ void AtelUpdateBattleStatus(void)
             }
             walk = 1;
         }
-        if (walk != 0 && MsBattleCheck() == 0 && !(D_0058E3D8->flags.w & 0x3000000)) {
+        if (walk != 0 && MsBattleCheck_thunk() == 0 && !(D_0058E3D8->flags.w & 0x3000000)) {
             MsWalkAbilityProcess(dist);
         }
-        if (MsBattleCheck() == 0 && !(D_0058E3D8->flags.w & 0x3000000) && func_002D6768() == 0 && cd->f8(1) == 0 && enc != 0) {
+        if (MsBattleCheck_thunk() == 0 && !(D_0058E3D8->flags.w & 0x3000000) && func_002D6768() == 0 && cd->f8(1) == 0 && enc != 0) {
             int a = Atel_GetBattleMapId(func_0013A278());
             int b = AtelGetBattleSceneGroup();
             MsBattleEncountExe(a, b, enc_dist);

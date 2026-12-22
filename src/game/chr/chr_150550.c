@@ -12,7 +12,7 @@ int Native_403a_AccSetDrawChr(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150578(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_403b_FootSetMaterial(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -53,17 +53,17 @@ int Native_403f_CameraGetYaw(void) {
     return 0;
 }
 
-int func_001506D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4040_SetControlAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Sg_PlayerSetControlAngle(AtelPopStackFloat(a, ctx));
     return 0;
 }
 
-int func_00150700(void) {
+int Native_4041_Empty(void) {
     return 0;
 }
 
-int func_00150708(void) {
+int Native_4042_Empty(void) {
     return 0;
 }
 
@@ -96,7 +96,7 @@ int Native_4046_SetShadowSemi(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00150810(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5000_ChrSetMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     func_001521D8(a, ctx, 0);
     return 0;
@@ -108,12 +108,12 @@ int Native_5002_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-void func_00150860(Actor *a)
+void Native_5003_ChrWaitMotion(Actor *a)
 {
     AtelGetCharHandle(a);
 }
 
-int func_00150868(Actor *a)
+int Native_5003_ChrWaitMotion_Poll(Actor *a)
 {
     Chr *c = AtelGetCharHandle(a);
 

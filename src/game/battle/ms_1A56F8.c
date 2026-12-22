@@ -429,15 +429,15 @@ int MsCameraIDcheck(u32 h)
     return 0;
 }
 
-int MsCameraGetNum(int a) {
+int MsCameraGetID(int a) {
     u8 id = a;
     int k = func_001A65E0(id);
 
     return D_00314840[id].slot[k].disabled != 0 || D_00314840[id].slot[k].b5 != 0 ? 0 : D_00314840[id].slot[k].id;
 }
 
-int func_001A67A0(int a) {
-    u8 k = (u32)MsCameraGetNum(a) >> 16;
+int MsCameraGetNum(int a) {
+    u8 k = (u32)MsCameraGetID(a) >> 16;
     int r = -1;
 
     switch (k) {
@@ -458,7 +458,7 @@ int func_001A67A0(int a) {
 }
 
 int func_001A6828(int a) {
-    return MsCameraGetNum(a) == a ? -1 : 0;
+    return MsCameraGetID(a) == a ? -1 : 0;
 }
 
 /* Camera handle: (owner << 24) + (kind << 16) + (slot << 8) + camera */
@@ -638,7 +638,7 @@ void func_001A6E90(int h, int which, float x, float y, float z) {
         area->v40[0] = fx;
         area->v40[1] = fy;
         area->v40[2] = fz;
-        r = MsCameraGetNum(h);
+        r = MsCameraGetID(h);
         if (r == h) {
             rec->v60[2] = fz;
             rec->v60[0] = fx;
@@ -670,7 +670,7 @@ void MsCameraSetAtelYaw(int h, int which, float x, float y, float z, float unuse
         area->v40[1] = y;
         area->v40[2] = z;
         area->b07 = 0;
-        r = MsCameraGetNum(h);
+        r = MsCameraGetID(h);
         if (r == h) {
             MsCameraAtelYaw(rec, area, other);
             MsSetCheckChange(r, which, 1, 0);
@@ -720,7 +720,7 @@ void MsCameraSetSpline(s32 h, s32 which, ScriptSpline *var, float x, float y, s3
         area->f6C = y;
         area->b07 = 0;
         area->b00 = 0;
-        current = MsCameraGetNum(h);
+        current = MsCameraGetID(h);
         if (current == h)
         {
             MsCameraSplineMove(current, which, state, record, area);
@@ -797,7 +797,7 @@ void func_001A7530(int h, int which, ScriptSpline *var, int n) {
         area->b1C = n;
         area->b07 = 0;
         area->b00 = 0;
-        current = MsCameraGetNum(h);
+        current = MsCameraGetID(h);
         if (current == h) {
             MsCameraSplinePos(current, which, record, area, area);
             MsSetCheckChange(current, which, 0, 0);
@@ -836,7 +836,7 @@ void Cam_AddPolar(int h, int which, float x, float y, float z)
         area->v40[0] += x;
         area->v40[1] += y;
         area->v40[2] += z;
-        if (MsCameraGetNum(h) == h) {
+        if (MsCameraGetID(h) == h) {
             rec->f6C = 0.0f;
             rec->v60[0] = area->v40[0];
             rec->v60[1] = area->v40[1];
@@ -859,7 +859,7 @@ void MsCameraSetRect(int h, int which, void *v) {
         area->b07 = 0;
         area->b00 = 0;
         MMI_COPY_VEC_T0(area->v30, v);
-        current = MsCameraGetNum(h);
+        current = MsCameraGetID(h);
         if (current == h) {
             record->f6C = 0.0f;
             MMI_COPY_VEC_T0(record->v50, v);
@@ -883,7 +883,7 @@ void MsCameraSetAct(int h, int which, int a2, int a3, void *v) {
         area->b07 = 0;
         area->b00 = 0;
         MMI_COPY_VEC_T0(area->v30, v);
-        current = MsCameraGetNum(h);
+        current = MsCameraGetID(h);
         if (current == h) {
             MsCameraAtelFocus(record, area);
             MsSetCheckChange(current, which, 0, 0);
@@ -956,7 +956,7 @@ void MsCameraSetAimPolar(int h, int which, float f0, float f1, float f2, float f
         area->v50[1] = f3;
         area->v50[2] = f5;
         area->b07 = 0;
-        r = MsCameraGetNum(h);
+        r = MsCameraGetID(h);
         if (r == h) {
             MsCameraAimPolar(rec, area);
             MsSetCheckChange(r, which, 1, 0);
@@ -1003,7 +1003,7 @@ void MsCameraSetAimPolar2(int h, int which, int mode, float f0, float f1, float 
         area->v40[2] = f4;
         area->v50[1] = f3;
         area->v50[2] = f5;
-        if (MsCameraGetNum(h) == h) {
+        if (MsCameraGetID(h) == h) {
             if (mode) {
                 MsCameraAimPolar3(rec, area);
             } else {
@@ -1056,7 +1056,7 @@ void MsCameraSetRoll(s32 h, float v) {
         e = &p->slotParams[(h & 0xFF00) >> 8];
         area->b07 = 0;
         e->f0 = v;
-        cur = MsCameraGetNum(h);
+        cur = MsCameraGetID(h);
         if (cur == h) {
             p->fC9C = v;
             MsSetCheckChange(cur, 1, 0, 1);
@@ -1076,7 +1076,7 @@ void MsCameraSetScrDpt(s32 h, float v) {
         e = &p->slotParams[(h & 0xFF00) >> 8];
         area->b07 = 0;
         e->screenDepth = v;
-        cur = MsCameraGetNum(h);
+        cur = MsCameraGetID(h);
         if (cur == h) {
             p->fCA8 = v;
             MsSetCheckChange(cur, 1, 0, 2);
@@ -1097,7 +1097,7 @@ void MsCameraSetDepthMaskMode(int id, int v)
             v = e->w10 | 2;
         }
         e->w10 = v;
-        if (MsCameraGetNum(id) == id) {
+        if (MsCameraGetID(id) == id) {
             p->wCB4 = v;
         }
     }
@@ -1114,7 +1114,7 @@ void func_001A8340(int h, int which, int v)
         p->wCB0 = 1;
         e = &p->slotParams[(h & 0xFF00) >> 8];
         e->w14[which] = v;
-        if (MsCameraGetNum(h) == h) {
+        if (MsCameraGetID(h) == h) {
             p->wCB8[which] = v;
         }
     }
@@ -1136,7 +1136,7 @@ void MsCameraSetFocusList(int id, int which, int flags, ScriptSpline *obj, float
         area->b03 = obj->flags | flags;
         area->obj = obj;
         area->v40[0] = r;
-        cur = MsCameraGetNum(id);
+        cur = MsCameraGetID(id);
         if (cur == id) {
             MsCameraFocusWeights(rec, area);
             MsSetCheckChange(cur, which, 1, 0);
@@ -1226,7 +1226,7 @@ void MsCameraSetTargetPolar(int id, int which, int flags, ScriptSpline *obj, flo
         area->v30[0] = x;
         area->v30[2] = z;
         area->v50[0] = y;
-        r = MsCameraGetNum(id);
+        r = MsCameraGetID(id);
         if (r == id) {
             func_001A89B0(rec, area);
             MsCameraFocusWeights(rec, area);
@@ -1524,7 +1524,7 @@ void func_001A9550(int id, int which, int c, int total, int mode) {
     MsCameraTrack *rec;
     MsCameraArea *area;
 
-    r = MsCameraGetNum(id);
+    r = MsCameraGetID(id);
     if (r == id) {
         which &= 1;
         cam = &D_00314840[r & 0xFF];
@@ -1561,7 +1561,7 @@ void func_001A96A8(int id, int which, int c, int t0, int t1, int t2, int h4) {
     MsCameraTrack *rec;
     MsCameraArea *area;
 
-    r = MsCameraGetNum(id);
+    r = MsCameraGetID(id);
     if (r == id) {
         which &= 1;
         cam = &D_00314840[r & 0xFF];
@@ -1621,13 +1621,13 @@ void func_001A9918(int i, float x, float y, float z) {
 }
 
 void func_001A9948(int a, int i, float x, float y, float z) {
-    if (MsCameraGetNum(a) == a) {
+    if (MsCameraGetID(a) == a) {
         func_001A9918(i, x, y, z);
     }
 }
 
 void MsCameraSetDirVector(int id, int k, float a, float b, float c) {
-    int r = MsCameraGetNum(id);
+    int r = MsCameraGetID(id);
     MsCameraTrack *p;
     if (r == id) {
         k &= 1;
@@ -1652,7 +1652,7 @@ void func_001A9A90(MsCameraTrack *o) {
 }
 
 void MsCameraResetDirVector(int id, int which) {
-    int r = MsCameraGetNum(id);
+    int r = MsCameraGetID(id);
     MsCameraTrack *p;
 
     if (r == id) {
@@ -1669,7 +1669,7 @@ void func_001A9BA8(s32 arg0, float fparg0, float fparg1, float fparg2, float fpa
     MsCameraState *cam;
     s32 id;
 
-    id = MsCameraGetNum(arg0);
+    id = MsCameraGetID(arg0);
     if (id == arg0) {
         cam = &D_00314840[id & 0xFF];
         cam->fC92 = 1;
@@ -1683,7 +1683,7 @@ void func_001A9BA8(s32 arg0, float fparg0, float fparg1, float fparg2, float fpa
 }
 
 void func_001A9C50(int a) {
-    int r = MsCameraGetNum(a);
+    int r = MsCameraGetID(a);
     if (r == a) {
         MsCameraState *p = &D_00314840[(u8)r];
         p->fC92 = 0;
@@ -1731,7 +1731,7 @@ int MsCameraResetMove(int id, int which) {
     int flag;
     int i;
 
-    if (MsCameraGetNum(id) == id) {
+    if (MsCameraGetID(id) == id) {
         flag = which & 8;
         cam = &D_00314840[id & 0xFF];
         which &= 1;
@@ -1849,7 +1849,7 @@ void MsSetCameraMatrix(float f, s32 a, s32 b, s32 c, s32 d, s32 e) {
 }
 
 void MsCameraBlurIfCurrent(int a, int b) {
-    if (MsCameraGetNum(a) == a) {
+    if (MsCameraGetID(a) == a) {
         Sg_Blur(b);
     }
 }
@@ -1877,8 +1877,8 @@ int MsCameraReset(int id, int which) {
     struct MsCameraSlotParams *ent;
     MsCameraArea *area;
 
-    func_002EF240(D_0056DEE8, which, MsCameraGetNum(id), id, Cam_IsMoving(id, which));
-    cur = MsCameraGetNum(id);
+    func_002EF240(D_0056DEE8, which, MsCameraGetID(id), id, Cam_IsMoving(id, which));
+    cur = MsCameraGetID(id);
     if (cur == id) {
         int k = (cur & 0xFF00) >> 8;
 
@@ -2171,7 +2171,7 @@ void MsScreenOffset(float a, float b) {
 }
 
 void MsScreenOffsetID(int a, float x, float y) {
-    if (MsCameraGetNum(a) == a) {
+    if (MsCameraGetID(a) == a) {
         MsScreenOffset(x, y);
     }
 }
@@ -2285,7 +2285,7 @@ void MsCameraSetBtl(u32 h, int which, int a2, int mode, int a4, int a5, float f0
         area->v30[2] = other_rec->v30[2];
         area->b06 = 1;
         area->f64 = 0.0f;
-        if (MsCameraGetNum(h) == h) {
+        if (MsCameraGetID(h) == h) {
             MsCamSetBtl(h, mode, rec, area, other_rec, other_area);
             MsSetCheckChange(h, which, 0, 0);
         }
@@ -2412,7 +2412,7 @@ int MsCamSetBtl(u32 h, int mode, MsCameraTrack *rec, MsCameraArea *area, MsCamer
 }
 
 void MsCameraShake(int id, int which, int mask, int a, float f, int b, int c, int d) {
-    int cur = MsCameraGetNum(id);
+    int cur = MsCameraGetID(id);
     if (cur == id) {
         MsCameraState *u = &D_00314840[cur & 0xFF];
         MsCameraTrack *r;
@@ -2629,7 +2629,7 @@ void MsCameraShakeProcess(MsShakeParam *s, float *out, float t) {
 }
 
 void MsCameraResetShake(int h, int which) {
-    int cur = MsCameraGetNum(h);
+    int cur = MsCameraGetID(h);
     if (cur == h) {
         int i;
         MsCameraState *u = &D_00314840[cur & 0xFF];

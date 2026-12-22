@@ -32,7 +32,7 @@ int Native_8036_FpShowGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_0018E018(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8037_FogSetParams(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f0, f1, f2;
 
     f2 = AtelPopStackFloat(a, ctx);
@@ -42,7 +42,7 @@ int func_0018E018(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E090(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8038_FogSetParam0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
     func_00173828(&x, &y, &z);
@@ -51,14 +51,14 @@ int func_0018E090(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018E0F0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8039_FogGetParam0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
     func_00173828(&x, &y, &z);
     return x;
 }
 
-int func_0018E118(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_803a_FogSetParam1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
     func_00173828(&x, &y, &z);
@@ -67,14 +67,14 @@ int func_0018E118(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018E178(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_803b_FogGetParam1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
     func_00173828(&x, &y, &z);
     return y;
 }
 
-int func_0018E1A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_803c_FogSetParam2(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
     func_00173828(&x, &y, &z);
@@ -83,7 +83,7 @@ int func_0018E1A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018E200(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_803d_FogGetParam2(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
     func_00173828(&x, &y, &z);

@@ -98,7 +98,7 @@ void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
 
     part = s0->b350;
     func_00105050(0x301E, 1);
-    m1.p08 = func_00102B98(0x301E);
+    m1.p08 = Ch_Allocate(0x301E);
     m1.p00 = s0->bB0;
     p1->p04 = D_01B00BB0;
     m1.b0C = 0;

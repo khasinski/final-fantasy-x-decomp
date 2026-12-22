@@ -74,7 +74,7 @@ void TOInitBtlWindow(void)
     TOBtlInitSimpleHelpMes(0);
     TOBtlInitSimpleHelpMes(1);
     TOBtlInitLimitTimer();
-    graphicGetTime();
+    TOBtlResetCursorQueue();
     TOSeqInitAllScene(2);
 }
 
@@ -96,7 +96,7 @@ void TOControlBtlWindow(void)
     TOBtlCtrlLuluLimitWindow();
     if (MsBattleGetStatus() == 1 && D_00692038 != 0) {
         TOBtlCtrlActiveChrCursor();
-        graphicGetTime();
+        TOBtlResetCursorQueue();
         for (i = 0; i < 8; i++) {
             switch (D_003249C0[i].state) {
             case 0:
@@ -184,7 +184,7 @@ void TODrawBtlWindow(void)
     }
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOSeqDraw(2, 1);
-    QuickConfigMenuDraw();
+    TOBtlDrawCursorQueue();
 }
 
 void TOClearBtlWindow(void)

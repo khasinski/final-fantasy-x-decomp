@@ -12,7 +12,7 @@ void func_01B02E18(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s32 a) {
     s32 x0, y0, x1, y1;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
     p->q = 0;

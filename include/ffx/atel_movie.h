@@ -60,7 +60,7 @@ static inline int RumbleSlotIndex(int i)
     return 0;
 }
 
-#define ATEL_SHAPE(i) (&IsAtelTextureLoaded[AtelShapeIndex(i)])
+#define ATEL_SHAPE(i) (&atelShapeSlots[AtelShapeIndex(i)])
 #define RUMBLE_SLOT(i) (&D_0058F7F8[RumbleSlotIndex(i)])
 void Vibrate_SetStream(AtelRumbleChannel *r, AtelRumbleKey *p);
 #endif /* FFX_Q2_H */

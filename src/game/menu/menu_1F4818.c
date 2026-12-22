@@ -50,25 +50,25 @@ void *TOAdpShapeDaDbIcon10a(void *list, int x, int y, int w, int c0, int c1)
 
 void func_001F4B38(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F4818(InvokedFromSelectCursor, a, b, 0xd1, c, d);
+    g_TOPktCursor = func_001F4818(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
 }
 
 void func_001F4B80(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F48C8(InvokedFromSelectCursor, a, b, 0xd1, c, d);
+    g_TOPktCursor = func_001F48C8(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
 }
 
 void func_001F4BC8(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TOAdpShapeDaDbIcon10b(InvokedFromSelectCursor, a, b, 0xd1, c, d);
+    g_TOPktCursor = TOAdpShapeDaDbIcon10b(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
 }
 
 void func_001F4C10(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TOAdpShapeDaDbIcon10a(InvokedFromSelectCursor, a, b, 0xd1, c, d);
+    g_TOPktCursor = TOAdpShapeDaDbIcon10a(g_TOPktCursor, a, b, 0xd1, c, d);
     TOCtrlPkt();
 }
 

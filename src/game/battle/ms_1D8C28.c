@@ -287,7 +287,7 @@ int func_001D9730(int id, int sub)
     return 1;
 }
 
-int func_001D9780(int id)
+int MsCheckInputCueExe(int id)
 {
     int n;
     GsEnt8 *p;

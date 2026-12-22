@@ -47,7 +47,7 @@ void func_002018D8(int idx, int x, int y)
     GIF_CUR()->ul64[0] = 0x0705D985E5423F00UL;
     GIF_CUR()->ul64[1] = 6;
     GIF_NEXT();
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550((idx / 9) * 0xAA, (idx % 9) * 0xE);
     func_001FB678(x, y);
     func_001FB550((idx / 9) * 0xAA + 0xAA, (idx % 9) * 0xE + 0xE);

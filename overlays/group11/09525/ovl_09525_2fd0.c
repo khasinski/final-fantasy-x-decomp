@@ -68,7 +68,7 @@ void func_01B02FD0(void)
             w->mtx30[10] = sc;
             w->mtx30[5] = sc;
             w->mtx30[0] = sc;
-            func_002DCE08(&w->mtx30[12], D_006A3970, p->pos);
+            sceVu0ApplyMatrix(&w->mtx30[12], D_006A3970, p->pos);
             func_002DD0C0(w->mtx70, w->mtx30);
             func_002DCE38(w->mtx30, D_006A3A70, w->mtx30);
             w->mtx70[14] -= 100.0f;

@@ -52,7 +52,7 @@ float Native_1018_PolarToVector(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0.0f;
 }
 
-float func_00126A60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_1019_Fabs(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return __builtin_fabsf(AtelPopStackFloat(a, ctx));
 }
 
@@ -68,7 +68,7 @@ float Native_101a_DistanceXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return sqrtf(z1 * z1 + x1 * x1);
 }
 
-float func_00126B38(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_101b_Distance3D(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float x0 = AtelPopStackFloat(a, ctx);
     float y0 = AtelPopStackFloat(a, ctx);
@@ -132,17 +132,17 @@ s32 *func_00126D08(void)
     return &D_0056A408;
 }
 
-s32 func_00126D18(void)
+s32 Native_005f_WaitForever(void)
 {
     return 0;
 }
 
-void func_00126D20(Actor *a, s32 *out, ScriptCtx *ctx)
+void Native_0000_WaitFrames(Actor *a, s32 *out, ScriptCtx *ctx)
 {
     *out = AtelPopStackInteger(a, ctx);
 }
 
-s32 func_00126D50(s32 unused, s32 *p)
+s32 Native_0000_WaitFrames_Poll(s32 unused, s32 *p)
 {
     return --*p < 1;
 }

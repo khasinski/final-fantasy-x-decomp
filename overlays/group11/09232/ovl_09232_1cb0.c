@@ -20,7 +20,7 @@ s32 func_01B01CB0(void)
     D_01B00AB4 = 0;
     if (D_01B006A8 == 0) {
         func_00105050(0x3015, 1);
-        D_01B006A8 = (int)func_00102B98(0x3015);
+        D_01B006A8 = (int)Ch_Allocate(0x3015);
         func_00110550(D_01B006A8, 1);
         func_00110558(D_01B006A8, 1);
         func_00110810(D_01B006A8, 0);

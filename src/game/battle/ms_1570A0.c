@@ -8,13 +8,13 @@
 #include "ffx/yi_map.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_001570A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_605f_CamResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsCameraResetShake(MsAtelGetCamera(a, 0, 0), 0);
     return 0;
 }
 
-int func_001570D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6060_CamResetShake(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     MsCameraResetShake(MsAtelGetCamera(a, 0, 0), 1);
     return 0;
@@ -51,7 +51,7 @@ void Native_Cam_6064(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     op->screenShake.screen = AtelPopStackInteger(a, ctx);
 }
 
-int func_001571D8(Actor *a, AtelOpState *op)
+int Native_Cam_6064_Poll(Actor *a, AtelOpState *op)
 {
     int r = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
@@ -91,26 +91,26 @@ int MsAtelCameraSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
     return h;
 }
 
-int func_00157350(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6046_CamSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraSpline(a, op, ctx, 1);
 }
 
-int func_00157370(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6047_CamRefSpline(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return MsAtelCameraSpline(a, op, ctx, 0);
 }
 
-int func_00157390(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6048_CamPathClearEye(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
     v1 = MsAtelGetCamera(a, 0, 0);
-    MsCameraGetID(v1, 1);
+    MsSplineSet(v1, 1);
     return v1;
 }
 
-int func_001573D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_6049_CamPathAddEye(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -119,16 +119,16 @@ int func_001573D0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v1;
 }
 
-int func_00157410(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604a_CamPathClearFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
     v1 = MsAtelGetCamera(a, 0, 0);
-    MsCameraGetID(v1, 0);
+    MsSplineSet(v1, 0);
     return v1;
 }
 
-int func_00157450(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_604b_CamPathAddFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
 
@@ -143,16 +143,16 @@ void MsSplineInit(void)
     D_0058F9E0[1] = 0;
 }
 
-void MsCameraGetID(int h, int which)
+void MsSplineSet(int h, int which)
 {
-    if (MsCameraGetNum(h) == h) {
+    if (MsCameraGetID(h) == h) {
         which &= 1;
         D_0058F9E0[which] = 0;
     }
 }
 
 void MsSplineRegist(int h, int which) {
-    int cur = MsCameraGetNum(h);
+    int cur = MsCameraGetID(h);
     if (cur == h) {
         which &= 1;
         if (D_0058F9E0[which] < 32) {

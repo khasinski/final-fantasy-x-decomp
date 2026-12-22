@@ -319,7 +319,7 @@ void func_0024C238(Task *t, int x, int y, int i, int b)
     }
     if (e[2] != 0) {
         TkMn2DrawMenuWeapon2((int)MsGetSaveWeapon(*(u16 *)e, &buf), x, y, 0);
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
     }
 }
 
@@ -339,7 +339,7 @@ void func_0024C398(Task *task, s32 mode, s32 firstRow, s32 dx, s32 dy) {
         func_0024C238(task, x, y, index, mode);
         row += 1;
         nextY += 0x20;
-        ((int (*)(void))graphicUiRemapY2)();
+        ((int (*)(void))TkMn2DrawKickSyncPacket2)();
         y = nextY;
     } while (row < 10);
 }
@@ -398,7 +398,7 @@ void MenuItem_DrawGearInfo(Task *t) {
     } else {
         func_00226018(D_00326110.x, D_00326110.y, -1);
     }
-    graphicUiRemapY2();
+    TkMn2DrawKickSyncPacket2();
 }
 
 void MenuItem_DrawGearList(Task *o)
@@ -599,7 +599,7 @@ void func_0024CB58(int a0) {
     }
 }
 
-int MsGetSaveSP(void) { return TOAmapGetItemListMax(); }
+int TOAmapGetItemListMax_thunk(void) { return TOAmapGetItemListMax(); }
 
 int TOAmapGetItemType(int idx)
 {
@@ -1855,7 +1855,7 @@ void MenuItem_ListWindowDraw(Task *t) {
             for (i = -1; i < t->extent + 1; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 0);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 0);
-                ((int (*)(void))graphicUiRemapY2)();
+                ((int (*)(void))TkMn2DrawKickSyncPacket2)();
             }
         } else {
             int i;
@@ -1864,14 +1864,14 @@ void MenuItem_ListWindowDraw(Task *t) {
             for (i = 0; i < t->extent; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 2);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 2);
-                ((int (*)(void))graphicUiRemapY2)();
+                ((int (*)(void))TkMn2DrawKickSyncPacket2)();
             }
             y = baseY - (t->transition * 0x13F) / 4096;
             func_002274A0(baseY - 8, h + 8, 2, t->transition);
             for (i = 0; i < t->extent; i++, y += 0x20) {
                 MenuItem_DrawListRow(t, 0x1E, y, i * 2, 1);
                 MenuItem_DrawListRow(t, 0x117, y, i * 2 + 1, 1);
-                ((int (*)(void))graphicUiRemapY2)();
+                ((int (*)(void))TkMn2DrawKickSyncPacket2)();
             }
         }
     }

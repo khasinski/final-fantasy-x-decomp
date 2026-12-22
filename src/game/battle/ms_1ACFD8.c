@@ -699,7 +699,7 @@ s8 func_001AE520(void) {
 int MsBtlEncountEffect(int a, int *out) {
     int r = -1;
     int v = 0;
-    int x = func_0014AD88();
+    int x = AtelGetWaterBattleEffect();
     switch (a) {
     case -1:
         break;
@@ -904,7 +904,7 @@ int Enc_SetGroupWeight(int a, int v) {
     return r;
 }
 
-int func_001AEB80(void) {
+int MsBattleCheck(void) {
     if (MsBattleGetStatus() != 0 || D_00317302 != 0) {
         return 1;
     }
@@ -1126,9 +1126,9 @@ void MsBtlBridgeBtl2Event(void) {
                             AtelSetEventElemStatus(i, k, 1);
                             MsChrCreatePacket(w);
                             if (hide != 0) {
-                                graphicLevelGetNameHash(attachment.character, 1);
+                                Ch_SetHideEvent(attachment.character, 1);
                             } else {
-                                graphicLevelGetNameHash(attachment.character, 0);
+                                Ch_SetHideEvent(attachment.character, 0);
                             }
                             w->chr = 0;
                             w->f22 = 0;
@@ -1148,9 +1148,9 @@ void MsBtlBridgeBtl2Event(void) {
                     c->f22 = 0;
                     if (hide != 0) {
                         link |= ATEL_LINK_RESTORE_HIDE;
-                        graphicLevelGetNameHash(h, 1);
+                        Ch_SetHideEvent(h, 1);
                     } else {
-                        graphicLevelGetNameHash(h, 0);
+                        Ch_SetHideEvent(h, 0);
                     }
                     flag = 0;
                 }

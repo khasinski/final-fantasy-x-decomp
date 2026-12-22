@@ -23,7 +23,7 @@ tu_019	Ch_RomDataReadInit	Ch_RomReadEventMGRP	0x1132B8	0x113938	~Ch	names:10/10 
 tu_020	func_00113938	Ch_EffectPacketGetSize	0x113938	0x113FF4	~Ch	names:5/9 Ch_EffectPacketStoreEND..Ch_EffectPacketGetSize; start[low: stab2/4 x19.8]; pools bss:57f604-57f630	low
 tu_021	Sg_ClothRodMaxPin	Sg_VecCopy4	0x113FF8	0x115E6C	~Ch	names:4/30 Ch_ClothReset2..Ch_ClothEnableGrav; start[low: stab2/4 x11.3]; pools rodata:5697e0-5699d0,bss:57f634-57f64c,lit4:57c8ec-57c910	low
 tu_022	Sg_SetPlayer	Sg_ControlPlayer	0x115E70	0x116CB8	~Sg	names:18/27 Sg_SetPlayer..Sg_ControlPlayer; start[low: stab2/4 x7.6 slack115df0-115e70]; pools data:3038e0-303904,bss:57f650-57f6a0,lit4:57c914-57c938	low
-tu_023	Ch_TexDataMapping	rcefChgChrClut	0x116CB8	0x117D34	~Ch	names:17/30 Ch_TexDataMapping..rcefChgChrClut; start[medium: stab4/4 x19.8]; pools rodata:5699e8-5699f8,data:307ea8-307ea8,bss:57f6b0-57f7b0	medium
+tu_023	Ch_TexDataMapping	Ch_ClutSetGray	0x116CB8	0x117D34	~Ch	names:17/30 Ch_TexDataMapping..rcefChgChrClut; start[medium: stab4/4 x19.8]; pools rodata:5699e8-5699f8,data:307ea8-307ea8,bss:57f6b0-57f7b0	medium
 tu_024	Ch_TextureSetAnim	Ch_TextureSetAnimTimer	0x117D38	0x117D74	~Ch	names:2/2 Ch_TextureSetAnim..Ch_TextureSetAnimTimer; start[medium: stab3/4 x19.9]	medium
 tu_025	Sg_Flash	Sg_DrawSetEnvironment	0x117D78	0x1194E0	~Sg	names:38/49 Sg_Flash..Sg_DrawSetEnvironment; start[medium: stab4/4 x19.9]; pools rodata:569a00-569a00,data:307eac-307eb5,bss:57f7d0-580454	low
 tu_026	Sg_GetLookVector	Sg_CameraSetPlayer	0x1194E0	0x119F30	~Sg	names:8/14 Sg_SetScreenCenter..Sg_CameraSetPlayer; start[low: stab4/4 x87.5 slack1116a0-1194e0]; pools rodata:569a30-569a30,data:307ec0-307f04,bss:580460-5804d0,lit4:57c93c-57c980	low
@@ -45,37 +45,37 @@ tu_041	func_00123844	func_00123EC4	0x123844	0x124058	~sg	names:3/16 sg_setvtex_a
 tu_042	func_00124058	func_001243E8	0x124058	0x12443C	unk_124058	start[high: sep:asm-align stab4/4 x1.4]; pools lit4:57c9e0-57c9e0	medium
 tu_043	func_00124440	func_00125E40	0x124440	0x126104	tklib	file:tklib.c; start[medium: stab4/4 x0.0 slack1243e8-124440]; pools rodata:56a080-56a3b8,data:308918-567eb2,bss:580e40-58cec0	medium
 tu_044	func_00126108	Native_1014_AngleStep	0x126108	0x126764	unk_126108	start[medium: stab4/4 x0.0 slack126108-126118]; pools rodata:56a3c8-56a3c8	medium
-tu_045	Native_1015_FacingWithin	func_00126D50	0x126768	0x126D64	unk_126768	start[medium: stab3/4 x0.0]; pools rodata:56a408-56a408	medium
+tu_045	Native_1015_FacingWithin	Native_0000_WaitFrames_Poll	0x126768	0x126D64	unk_126768	start[medium: stab3/4 x0.0]; pools rodata:56a408-56a408	medium
 tu_046	Native_0007_ChrDetachModel	Native_003c_TurnToWorker	0x126D68	0x127970	~Atel	names:2/28 AtelBindElemOff..MsVoiceStanby; start[medium: stab4/4 x0.7]; pools rodata:56a420-56a460	low
-tu_047	func_00127970	func_00128A10	0x127970	0x128A54	unk_127970	start[low: stab2/4 x3.8 slack127260-127970]	low
-tu_048	Native_0036_WorkerStopMoveAll	func_0012A058	0x128A58	0x12A0B8	unk_128A58	start[low: stab4/4 x5.9 slack1288a8-128a58]	low
-tu_049	func_0012A0B8	func_0012AF30	0x12A0B8	0x12AF7C	unk_12A0B8	start[low: stab0/4 x12.6 slack129810-12a0b8]	low
-tu_050	func_0012AF80	func_0012B440	0x12AF80	0x12B4EC	unk_12AF80	start[low: stab2/4 x20.2 slack12af80-12afd0]	low
-tu_051	func_0012B4F0	func_0012BB78	0x12B4F0	0x12BC3C	unk_12B4F0	start[low: stab2/4 x20.9 slack12b440-12b8b8]	low
-tu_052	func_0012BC40	Native_00b0_GetBattleSceneGroup	0x12BC40	0x12BEBC	unk_12BC40	start[low: stab2/4 x20.2 slack12bc40-12bd60]	low
+tu_047	Native_001c_MoveSetFrames	Native_0071_TurnSetRollStepAll	0x127970	0x128A54	unk_127970	start[low: stab2/4 x3.8 slack127260-127970]	low
+tu_048	Native_0036_WorkerStopMoveAll	Native_009d_MsgSetFlags	0x128A58	0x12A0B8	unk_128A58	start[low: stab4/4 x5.9 slack1288a8-128a58]	low
+tu_049	func_0012A0B8	Native_008e_SetHalfHeight	0x12A0B8	0x12AF7C	unk_12A0B8	start[low: stab0/4 x12.6 slack129810-12a0b8]	low
+tu_050	Native_0204_SetInteractionHalfHeight	Native_0183_StopTurnSetRotRoll	0x12AF80	0x12B4EC	unk_12AF80	start[low: stab2/4 x20.2 slack12af80-12afd0]	low
+tu_051	Native_0097_MsgGetState	Native_00a3_GetWorkerPos	0x12B4F0	0x12BC3C	unk_12B4F0	start[low: stab2/4 x20.9 slack12b440-12b8b8]	low
+tu_052	Native_00a6_Random	Native_00b0_GetBattleSceneGroup	0x12BC40	0x12BEBC	unk_12BC40	start[low: stab2/4 x20.2 slack12bc40-12bd60]	low
 tu_053	Native_00b2_SgEnableTkAnti	Native_00c2_GetEntranceAtYaw	0x12BEC0	0x12C2D0	unk_12BEC0	start[low: stab2/4 x20.2]	low
 tu_054	Native_00c3_TurnIsActive	func_0012C748	0x12C2D0	0x12C788	unk_12C2D0	start[low: stab2/4 x20.2]	low
-tu_055	func_0012C788	func_0012CE58	0x12C788	0x12CE80	unk_12C788	start[low: stab2/4 x20.2]	low
-tu_056	func_0012CE80	func_0012D460	0x12CE80	0x12D494	unk_12CE80	start[low: stab2/4 x16.2 slack12ce80-12e140]; pools rodata:56a480-56a480	low
-tu_057	func_0012D498	func_0012DD40	0x12D498	0x12DD60	unk_12D498	start[low: stab2/4 x15.5 slack12d498-12d8f8]	low
-tu_058	func_0012DD60	func_0012F2D8	0x12DD60	0x12F2F4	unk_12DD60	start[low: stab1/4 x14.8 slack12d9d0-12e0a0]	low
+tu_055	Native_00ca_PartyAdd	Native_00d9_SoundWait	0x12C788	0x12CE80	unk_12C788	start[low: stab2/4 x20.2]	low
+tu_056	Native_00db_EventEffectRead	Native_00e0_SndSepStop	0x12CE80	0x12D494	unk_12CE80	start[low: stab2/4 x16.2 slack12ce80-12e140]; pools rodata:56a480-56a480	low
+tu_057	func_0012D498	Native_0167_MusicSetReplayPoint	0x12D498	0x12DD60	unk_12D498	start[low: stab2/4 x15.5 slack12d498-12d8f8]	low
+tu_058	Native_0105_MusicWaitLoaded	Native_013a_MsgChoiceEx_Result	0x12DD60	0x12F2F4	unk_12DD60	start[low: stab1/4 x14.8 slack12d9d0-12e0a0]	low
 tu_059	func_0012F2F8	Native_013d_SndTransSepGroup_Poll	0x12F2F8	0x12F73C	unk_12F2F8	start[low: stab2/4 x10.5 slack12f2f8-12f808]	low
 tu_060	func_0012F740	Native_0237_BuildChoiceText	0x12F740	0x135510	unk_12F740	start[low: stab0/4 x3.5 slack12f5d0-12f808]; pools rodata:56a3e0-56a4f0,data:30b290-36f0e0,bss:58cf00-58cf40	low
-tu_061	Native_023a_SetDolby	func_00135B70	0x135510	0x135B8C	unk_135510	start[low: stab4/4 x5.8 slack135510-135b10]	low
+tu_061	Native_023a_SetDolby	Native_025a_GetAsiaMode	0x135510	0x135B8C	unk_135510	start[low: stab4/4 x5.8 slack135510-135b10]	low
 tu_062	func_00135B90	AtelIsCallbackQue	0x135B90	0x135E84	~Atel	names:5/11 AtelRegistCallbackQue2..AtelIsCallbackQue; start[low: stab3/4 x6.8 slack135510-135b90]; pools rodata:56a510-56a518,bss:58cf48-58cf48	low
 tu_063	AtelSetSndCameraPos	AtelInitCalcSound	0x135E88	0x1365D0	~Atel	names:11/11 AtelSetSndCameraPos..AtelInitCalcSound; start[low: stab2/4 x7.6]; pools bss:58d150-58d1f0	low
 tu_064	func_001365D0	Native_c024_BtlEnd_Poll	0x1365D0	0x137250	~Sqs	names:2/41 SqsSePlay..SsInitIopSound; start[medium: stab3/4 x6.8 slack1365d0-1365e0]; pools rodata:56a520-56a588,data:30b2c0-30b2c0	low
 tu_065	Native_c025_SetChrName	Native_c041_SetSoundType	0x137250	0x1379FC	unk_137250	start[low: stab1/4 x7.7 slack137250-137af0]	low
 tu_066	Native_c042_GetSoundType	Native_c05d_SetLang	0x137A00	0x13821C	unk_137A00	str:"copy to saveram"; start[low: stab1/4 x7.7 slack137250-137af0]; pools rodata:56a5e0-56a638	low
-tu_067	func_00138220	func_001382C0	0x138220	0x1382DC	~Tk	names:1/5 TkGetMessageSpeed..TkGetMessageSpeed; start[medium: stab3/4 x7.0 slack138220-138260]; pools bss:58d448-58d448	medium
-tu_068	func_001382E0	func_00138520	0x1382E0	0x138588	unk_1382E0	start[medium: stab3/4 x7.0]; pools rodata:56a650-56a680,bss:58e5c0-58e620	low
+tu_067	func_00138220	TkSetMessageSpeed	0x138220	0x1382DC	~Tk	names:1/5 TkGetMessageSpeed..TkGetMessageSpeed; start[medium: stab3/4 x7.0 slack138220-138260]; pools bss:58d448-58d448	medium
+tu_068	func_001382E0	AtelGetMaxLoveParamIndex	0x1382E0	0x138588	unk_1382E0	start[medium: stab3/4 x7.0]; pools rodata:56a650-56a680,bss:58e5c0-58e620	low
 tu_069	AtelClearLoveParamDisable	AtelChangeCurrentCtrl	0x138588	0x13A5D4	~Atel	names:35/113 AtelClearLoveParamDisable..AtelChangeCurrentCtrl; start[low: stab2/4 x10.7 slack138520-138588]; pools rodata:56a688-56a6e0,data:30b900-326404,bss:58d450-58e968	low
 tu_070	AtelGetActorBufferSize	AtelSetUpMesWin	0x13A5D8	0x13A7E0	~Atel	names:3/4 AtelGetActorBufferSize..AtelSetUpMesWin; start[medium: stab3/4 x16.1]	low
 tu_071	func_0013A7E0	func_0013A900	0x13A7E0	0x13A940	~TOSetHideSubtitleFlag	names:2/8 TOSetHideSubtitleFlag..AtelGetMessageWork; start[low: stab2/4 x17.1]	low
-tu_072	func_0013A940	get_ptr32_func	0x13A940	0x13CA30	~Atel	names:33/90 AtelGetMesWinWork..get_ptr32_func; start[low: stab1/4 x17.4]; pools rodata:56a7f0-56a848,bss:58e630-58e99c	low
+tu_072	func_0013A940	AtelGetSlotBind	0x13A940	0x13CA30	~Atel	names:33/90 AtelGetMesWinWork..get_ptr32_func; start[low: stab1/4 x17.4]; pools rodata:56a7f0-56a848,bss:58e630-58e99c	low
 tu_073	func_0013CA30	func_0013CA50	0x13CA30	0x13CA80	unk_13CA30	start[low: stab2/4 x23.1 slack13ca30-13ca80]	low
 tu_074	func_0013CA80	Script_Run	0x13CA80	0x141FEC	~Atel	names:4/75 AtelPushStackInteger..AtelPopStackFloat; start[low: stab2/4 x23.1 slack13ca30-13ca80]; pools rodata:56a860-56ab10,data:30b8c8-30b8c8,bss:58e590-58e590	low
-tu_075	func_00141FF0	func_00143850	0x141FF0	0x14390C	~Atel	names:18/47 AtelChangeBinaryHeader..AtelUpdateBattleStatus; start[medium: stab4/4 x19.7]	low
+tu_075	AtelChangeBinaryHeader	func_00143850	0x141FF0	0x14390C	~Atel	names:18/47 AtelChangeBinaryHeader..AtelUpdateBattleStatus; start[medium: stab4/4 x19.7]	low
 tu_076	func_00143910	AtelClearBreakPointerFromPC	0x143910	0x143BCC	unk_143910	start[low: stab1/4 x19.8 slack143910-143a00]	low
 tu_077	func_00143BD0	func_001458B0	0x143BD0	0x145938	~Atel	names:26/50 AtelGetMyWorkSize..AtelChangeBinaryHeader; start[low: stab0/4 x19.8]; pools rodata:56ad00-56ad20	low
 tu_078	AtelInitBattleEndStatus	AtelBattleEndCallback	0x145938	0x14865C	~Atel	names:24/58 AtelInitBattleEndStatus..AtelBattleEndCallback; start[low: stab2/4 x17.4]; pools rodata:56ad38-56aeb0,data:3089c8-327058,bss:58d430-58e9a0	low
@@ -86,26 +86,26 @@ tu_082	Atel_StepSprites	Atel_ParseHex	0x14C3A8	0x14CE18	~Atel	names:5/22 AtelExe
 tu_083	TkGetVibratePad	TkGetVibrateVolume	0x14CE18	0x14D610	~Tk	names:3/23 TkSetVibrateStream..TkStopVibrateAll; start[low: stab2/4 x19.5 slack14cb90-14ce18]; pools bss:58f7f8-58f91c	low
 tu_084	func_0014D610	func_0014D8C8	0x14D610	0x14D940	~Atel	names:8/14 AtelPs2DebugString..AtelRecoverPreBgPage; start[low: stab2/4 x20.3 slack14d610-14d7a8]; pools data:30bad8-30bbb0,bss:58f930-58f938	low
 tu_085	AtelRegistMusicNumber	AtelGetItemMapY	0x14D940	0x14F3E0	~Atel	names:25/65 AtelRegistMusicNumber..AtelGetItemMapY; start[low: stab2/4 x27.5]; pools rodata:56b0b0-56b578,data:30bdcc-36e230,bss:58f920-58f950	low
-tu_086	func_0014F3E0	func_0014F6E8	0x14F3E0	0x14F708	unk_14F3E0	start[medium: stab3/4 x0.0 slack14f3e0-14f3e8]	medium
+tu_086	func_0014F3E0	Native_400d_FadeWait_Poll	0x14F3E0	0x14F708	unk_14F3E0	start[medium: stab3/4 x0.0 slack14f3e0-14f3e8]	medium
 tu_087	Native_400e_EnableCalcMap	Native_402d_PLightGetRadius	0x14F708	0x1501FC	~Sg	names:1/34 Sg_PLightInit..Sg_PLightInit; start[medium: stab3/4 x0.7]; pools bss:58f9d0-58f9d0	medium
 tu_088	Native_402e_PLightSetLight	Native_4039_AccSetClear	0x150200	0x15054C	unk_150200	start[medium: stab3/4 x0.7]	medium
-tu_089	Native_403a_AccSetDrawChr	func_00150868	0x150550	0x15089C	unk_150550	start[medium: stab3/4 x0.7]	low
-tu_090	func_001508A0	Native_5011_ChrDisposeSystemMgrp	0x1508A0	0x150D70	unk_1508A0	start[low: stab2/4 x2.7 slack14f1c0-1508a0]	low
+tu_089	Native_403a_AccSetDrawChr	Native_5003_ChrWaitMotion_Poll	0x150550	0x15089C	unk_150550	start[medium: stab3/4 x0.7]	low
+tu_090	Native_5004_ChrMotionActive	Native_5011_ChrDisposeSystemMgrp	0x1508A0	0x150D70	unk_1508A0	start[low: stab2/4 x2.7 slack14f1c0-1508a0]	low
 tu_091	Native_5013_ChrSetFieldMode	Native_5049_ChrWaitMotionOf_Poll	0x150D70	0x152308	~Ch	names:2/59 Ch_OptposGet_..chMotionSetLow_; start[low: stab2/4 x3.4 slack14f168-150d70]	low
 tu_092	Native_504a_ChrMotionActiveOf	Native_504d_ChrAllSetThickness	0x152308	0x152420	unk_152308	start[medium: stab4/4 x1.4]	low
-tu_093	func_00152420	func_001530B0	0x152420	0x1530D4	~Ch	names:1/42 Ch_DisableID..Ch_DisableID; start[low: stab2/4 x1.4]	low
-tu_094	func_001530D8	func_001531A0	0x1530D8	0x1531C4	unk_1530D8	start[low: stab3/4 x2.1 slack1530d8-153ea0]	low
-tu_095	func_001531C8	func_00153E40	0x1531C8	0x153E9C	unk_1531C8	start[low: stab3/4 x0.7 slack1531c8-153ea0]	low
+tu_093	func_00152420	Native_504e_ChrLoad	0x152420	0x1530D4	~Ch	names:1/42 Ch_DisableID..Ch_DisableID; start[low: stab2/4 x1.4]	low
+tu_094	Native_5010_ChrLoadSystemMgrp	Native_5001_ChrLoadMotionGroup_Result	0x1530D8	0x1531C4	unk_1530D8	start[low: stab3/4 x2.1 slack1530d8-153ea0]	low
+tu_095	Native_506d_ChrSetRotX	Native_508e_ChrSetClothGravity	0x1531C8	0x153E9C	unk_1531C8	start[low: stab3/4 x0.7 slack1531c8-153ea0]	low
 tu_096	MsAtelCameraInit	func_00154390	0x153EA0	0x1543DC	~Ms	names:7/8 MsAtelCameraInit..MsBattleCameraFree; start[low: stab4/4 x0.7 slack1531c8-153ea0]; pools bss:58fe10-58fe40	low
 tu_097	func_001543E0	Native_6036_CamRefSetDir	0x1543E0	0x155930	unk_1543E0	start[low: stab2/4 x6.5]	low
-tu_098	Native_6037_CamRefResetDir	func_00156178	0x155930	0x15619C	unk_155930	start[low: stab3/4 x3.2 slack155930-155e20]	low
+tu_098	Native_6037_CamRefResetDir	Native_604d_CamEyeOrbit	0x155930	0x15619C	unk_155930	start[low: stab3/4 x3.2 slack155930-155e20]	low
 tu_099	Native_6065_CamSetPriority	Native_6089_ScreenShakeKind9	0x1561A0	0x1570A0	unk_1561A0	start[low: stab3/4 x2.5 slack1561a0-156998]	low
-tu_100	func_001570A0	func_00157710	0x1570A0	0x157798	~Ms	names:2/21 MsSplineInit..MsCameraGetID; start[low: stab4/4 x1.1 slack1570a0-157208]; pools bss:58f9e0-58f9f0	low
+tu_100	Native_605f_CamResetShake	func_00157710	0x1570A0	0x157798	~Ms	names:2/21 MsSplineInit..MsCameraGetID; start[low: stab4/4 x1.1 slack1570a0-157208]; pools bss:58f9e0-58f9f0	low
 tu_101	func_00157798	func_0015A550	0x157798	0x15A560	~movie	names:4/66 movie_err..movie_run_check; start[medium: stab4/4 x0.0]; pools rodata:56b590-56b7f0,data:30d3e8-30d438,bss:58fe50-58fe70	low
 tu_102	func_0015A560	null_ac3_data_ten	0x15A560	0x15B340	~audio	names:5/16 audioInit..null_ac3_data_ten; start[low: stab2/4 x15.0 slack15a560-15a650]; pools data:30d5b8-30d5e0,bss:591e70-591e70	low
 tu_103	func_0015B340	hdd_DiskChangedCached	0x15B340	0x15BBF4	movie_cd	file:movie_cd.c; start[low: stab2/4 x31.0]; pools rodata:56b800-56b810,data:30dce0-30dce8,bss:591e78-591ec4	low
 tu_104	IpuBuildUploadChain	func_0015C588	0x15BBF8	0x15C5A4	~set	names:1/14 setLoadImageTagsTexAnim..setLoadImageTagsTexAnim; start[medium: stab4/4 x42.0]	low
-tu_105	func_0015C5A8	chr_movie_main	0x15C5A8	0x16077C	movie_str	file:movie_str.c; start[low: stab1/4 x54.0 slack15c560-15c5a8]; pools rodata:56b820-56b938,data:30dcf0-30ddf4,bss:591ec8-591f08	low
+tu_105	MovieStr_SetWork	chr_movie_main	0x15C5A8	0x16077C	movie_str	file:movie_str.c; start[low: stab1/4 x54.0 slack15c560-15c5a8]; pools rodata:56b820-56b938,data:30dcf0-30ddf4,bss:591ec8-591f08	low
 tu_106	tex_anim_pos_set	tex_anim_no_set_new	0x160780	0x161AA0	tex_anim	file:tex_anim.c; start[high: sep:file movie_str.c|tex_anim.c stab3/4 x15.1]; pools rodata:56b950-56b990	high
 tu_107	TexAnim_StartOld	tex_anim_no_set_old	0x161AA0	0x162618	tex_anim_old	file:tex_anim_old.c; start[high: sep:file tex_anim.c|tex_anim_old.c stab3/4 x7.3]; pools rodata:56b9b0-56b9e0	high
 tu_108	func_00162618	func_00165DF0	0x162618	0x165EB4	libmscd	file:libmscd.c; start[high: sep:file tex_anim_old.c|libmscd.c stab3/4 x0.0]; pools rodata:56ba00-56bd50,data:30ddf8-30de4f,bss:591f50-78e4c0	high
@@ -138,11 +138,11 @@ tu_134	yiHermiteVec4	func_00188450	0x187260	0x188D94	~yiAnimInfo_init	names:8/20
 tu_135	func_00188D98	func_0018A5E0	0x188D98	0x18AA10	unk_188D98	start[medium: stab3/4 x0.0]; pools rodata:56d140-56d188	medium
 tu_136	yiClutAlloc_init	yiClutAlloc_copy16	0x18AA10	0x18B680	~yiClutAlloc	names:2/9 yiClutAlloc_get256idx..yiClutAlloc_makepacket; start[medium: stab4/4 x0.0]; pools data:312ea0-312eb0,bss:65fd1c-65fd2c	low
 tu_137	func_0018B680	func_0018CEC8	0x18B680	0x18D0F4	unk_18B680	start[low: stab4/4 x0.0 slack18b558-18b680]; pools rodata:56d190-56d310,data:312ec0-312ef0	low
-tu_138	func_0018D0F8	func_0018D7D0	0x18D0F8	0x18D7F4	unk_18D0F8	str:"**** mpfpbindpos id:%d pos:%"; start[medium: stab4/4 x0.0]; pools rodata:56d378-56d378	medium
-tu_139	func_0018D7F8	func_0018DB90	0x18D7F8	0x18DBAC	unk_18D7F8	start[medium: stab4/4 x0.0]	low
+tu_138	Native_8000_SetMapGroupDraw	func_0018D7D0	0x18D0F8	0x18D7F4	unk_18D0F8	str:"**** mpfpbindpos id:%d pos:%"; start[medium: stab4/4 x0.0]; pools rodata:56d378-56d378	medium
+tu_139	func_0018D7F8	Native_8025_SceneGetBC	0x18D7F8	0x18DBAC	unk_18D7F8	start[medium: stab4/4 x0.0]	low
 tu_140	func_0018DBB0	Native_8033_GuideMapGetLimit	0x18DBB0	0x18DF14	unk_18DBB0	start[low: stab2/4 x0.0]	low
-tu_141	Native_8034_FpDispDebug	func_0018E200	0x18DF18	0x18E228	unk_18DF18	start[medium: stab3/4 x0.0]	medium
-tu_142	func_0018E228	Native_8051_MapPartScaleY	0x18E228	0x18E784	unk_18E228	start[medium: stab3/4 x0.0]	medium
+tu_141	Native_8034_FpDispDebug	Native_803d_FogGetParam2	0x18DF18	0x18E228	unk_18DF18	start[medium: stab3/4 x0.0]	medium
+tu_142	Native_803e_FogSetColor	Native_8051_MapPartScaleY	0x18E228	0x18E784	unk_18E228	start[medium: stab3/4 x0.0]	medium
 tu_143	Native_8052_MapPartSetPos	Native_8057_MapPartPosY	0x18E788	0x18E9C4	unk_18E788	start[medium: stab4/4 x0.0]	low
 tu_144	Native_8058_FpSetStickChr	func_0018EF70	0x18E9C8	0x18EF98	unk_18E9C8	start[low: stab2/4 x0.0]	low
 tu_145	rcLog2	_rcRealloc	0x18EF98	0x18FCE0	rcBBox	file:rcBBox.c; start[medium: stab4/4 x0.0]; pools rodata:56d3a0-56d5e8,data:3135b0-3135b0	medium
@@ -213,10 +213,10 @@ tu_209	MsWeaponDispose	MsSetVoiceId	0x1E08F0	0x1E1F40	~Ms	names:34/44 MsWeaponDi
 tu_210	MsSEP3Dinit	MsSEP3DfadeOutAll	0x1E1F40	0x1E2360	~Ms	names:5/7 MsSEP3Dinit..MsSEP3DfadeOutAll; start[low: stab2/4 x18.4]; pools data:319422-319422,bss:662ff0-663000	low
 tu_211	MsCountChrActing	msResetHeadTarget	0x1E2360	0x1E4C2C	~Ms	names:27/33 MsLimitTypeProcess..msResetHeadTarget; start[medium: stab3/4 x16.1]; pools rodata:56f8d8-56f8e0,data:317336-320080	medium
 tu_212	MsEffectSetCameraBufFloat	MsEffectGetCameraBuf	0x1E4C30	0x1E4CD0	unk_1E4C30	start[medium: stab4/4 x14.6]; pools bss:663200-663240	medium
-tu_213	MsEffectChrMotionOut	MsEffectMagicMotion	0x1E4CD0	0x1E7AEC	~Ms	names:23/107 MsEffectChrMotionOut..MsEffectMagicMotion; start[medium: stab4/4 x14.6]; pools rodata:56f9b0-56fbb0,data:317304-31d278	low
+tu_213	MsEffectChrMotionOut	Native_7016_ActorQueueMotion	0x1E4CD0	0x1E7AEC	~Ms	names:23/107 MsEffectChrMotionOut..MsEffectMagicMotion; start[medium: stab4/4 x14.6]; pools rodata:56f9b0-56fbb0,data:317304-31d278	low
 tu_214	Native_7039_ChrDeathTerminate	Native_70e4_GetDamageLimit	0x1E7AF0	0x1E9FFC	~Ms	names:4/66 ms_motion_trans..MsGetDirDivide; start[low: stab2/4 x17.5 slack1e7af0-1e7be0]; pools rodata:56fbe0-56fc80	low
 tu_215	Native_7080_ChrSetAltParts	Native_7051_WaitEffect7	0x1EA000	0x1EF4E8	unk_1EA000	str:"# DirCom %d %x %x : %d"; start[low: stab0/4 x19.9 slack1e9ee8-1ec1b8]; pools rodata:56fc98-56fde0,data:31731a-31eac9,bss:663280-6632a8	low
-tu_216	func_001EF4E8	func_001EF900	0x1EF4E8	0x1EF90C	unk_1EF4E8	str:"atel_test_print!"; start[low: stab0/4 x0.7 slack1ef4e8-1ef910]; pools rodata:56fe48-56fe60	low
+tu_216	Native_70bc_ChrWaitEffect7	func_001EF900	0x1EF4E8	0x1EF90C	unk_1EF4E8	str:"atel_test_print!"; start[low: stab0/4 x0.7 slack1ef4e8-1ef910]; pools rodata:56fe48-56fe60	low
 tu_217	TOInitScreen	func_001F1E70	0x1EF910	0x1F1EB8	~TODrawKick	names:16/38 TODrawKick..TOMakePktXYOffset; start[low: stab2/4 x0.0 slack1ef6b0-1ef910]; pools rodata:56fe78-56fe90,data:323638-32363a,bss:6632b0-6632d0	low
 tu_218	TOMkpPlainDrawRegs	func_001F3238	0x1F1EB8	0x1F3280	~To	names:1/27 ToMakeBtlEasyEdgeFontChrName..ToMakeBtlEasyEdgeFontChrName; start[low: stab2/4 x1.4 slack1f1eb8-1f1f60]	low
 tu_219	TOBtlDrawWeaponAbilityWindow	func_001F46D0	0x1F3280	0x1F4818	~TOBtlDrawWeaponAbilityWindow	names:4/39 TOBtlDrawWeaponAbilityWindow..TOAddPktBaseMesFontLClutTypeRGBA; start[low: stab2/4 x3.1 slack1f23e8-1f3280]	low
@@ -340,7 +340,7 @@ tu_336	TkSetPadButtonMap	Pad_InitWorks	0x2D25C8	0x2D3D64	~Tk	names:10/47 TkGetCo
 tu_337	func_002D3D68	TkInitSyncV	0x2D3D68	0x2D41A4	~Tk	names:3/24 TkClearSoundSyncVFlag..TkGetLastSyncVCounter; start[low: stab1/4 x12.1 slack2d3d68-2d3d78]; pools bss:78b0e0-78b134	low
 tu_338	func_002D41A8	Math_Det3Points	0x2D41A8	0x2D5B90	~Tk	names:7/56 TkRestartSyncH..TkMtCalcSplineTangent; start[medium: stab4/4 x7.8]; pools rodata:576040-576040,data:561f28-561f28,bss:78b138-78b160	low
 tu_339	func_002D5B90	TkSndSetStandbyVoice	0x2D5B90	0x2D6804	~Snd	names:21/60 SndSepLock..TkSndSetStandbyVoice; start[low: stab2/4 x7.0 slack2d5458-2d5b90]; pools rodata:576050-576050,bss:78bad8-78bba3	low
-tu_340	TkSndSetFootKickStay	func_002D6E48	0x2D6808	0x2D708C	~Snd	names:8/20 TkSndSetFootKickStay..SndKickFoot; start[low: stab2/4 x80.5]; pools rodata:576060-576140,bss:78b188-78ba48	low
+tu_340	TkSndSetFootKickStay	SndKickFoot	0x2D6808	0x2D708C	~Snd	names:8/20 TkSndSetFootKickStay..SndKickFoot; start[low: stab2/4 x80.5]; pools rodata:576060-576140,bss:78b188-78ba48	low
 tu_341	SndSep_IsValidHandle	SndSepStop	0x2D7090	0x2D7C20	~Snd	names:21/35 SndPlay..SndSepStop; start[low: stab2/4 x71.2]; pools rodata:576180-576198	low
 tu_342	SndSepClearAll	SndMusicRead	0x2D7C20	0x2D81E4	~Snd	names:18/22 SndSepClearAll..SndMusicRead; start[low: stab2/4 x54.1]; pools data:565f28-565f28,bss:78bba8-78bba8	low
 tu_343	SndSyncMusicStandby	func_002D8778	0x2D81E8	0x2D8780	~Snd	names:23/28 SndSyncMusicStandby..SndSetReverbPlaySwitch; start[low: stab2/4 x26.4 slack2d81e8-2d9198]	low

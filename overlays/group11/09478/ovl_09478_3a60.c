@@ -13,7 +13,7 @@ void func_01B03A60(void) {
     Qword *p;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
     p->q = 0;

@@ -9,7 +9,7 @@ Quad32 *func_001EFCE0(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, int 
 
 void TOMkpMovieMessageImage(int a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = TOAdpMovieImage(InvokedFromSelectCursor, a, b, c, d, e);
+    g_TOPktCursor = TOAdpMovieImage(g_TOPktCursor, a, b, c, d, e);
 }
 
 void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h)

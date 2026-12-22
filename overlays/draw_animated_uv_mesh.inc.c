@@ -143,7 +143,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
 #endif
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     /* Upload the blend and texture registers. */
     p = (Qword *)0x70000000;

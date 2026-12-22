@@ -224,7 +224,7 @@ int Ch_IsShadowHidden(u8 *chr)
     ptr = p + 0xD2;
     D_00303704 = ptr;
     *(void **)0x00100000 = ptr;
-    if (func_001AEB80() == 0 || (c = (s8)chr[0x192]) == 2) {
+    if (MsBattleCheck() == 0 || (c = (s8)chr[0x192]) == 2) {
 zero:
         return 0;
     }

@@ -99,7 +99,7 @@ void MenuWeapon_DrawRows(int a, int b, int c, int x, int y)
     y += D_00693AD0[1];
     for (i = -1; i < 6; i++) {
         MenuWeapon_DrawRow((Task *)a, x, y, i + c, b);
-        graphicUiRemapY2_int();
+        TkMn2DrawKickSyncPacket2_int();
         y += 0x20;
     }
 }

@@ -17,7 +17,7 @@ void deci2Putchar(int c);
 void _iWakeupThread(void);
 void _iSuspendThread(void);
 
-int func_002F9318(int c)
+int iWakeupThread(int c)
 {
     register int r __asm__("$2"); /* ABI(syscall): EE kernel returns result in $v0 */
     int i, t;
@@ -39,7 +39,7 @@ int func_002F9318(int c)
     return t;
 }
 
-int func_002F93B0(u32 c)
+int iRotateThreadReadyQueue(u32 c)
 {
     int i;
 
@@ -54,7 +54,7 @@ int func_002F93B0(u32 c)
     return c;
 }
 
-int func_002F9430(int c)
+int iSuspendThread(int c)
 {
     register int r __asm__("$2"); /* ABI(syscall): EE kernel returns result in $v0 */
     int i, t;
@@ -736,13 +736,13 @@ extern SifCmdAddress D_00792380;        /* init packet */
 extern SifCmdSlot D_007923C0[]; /* system handler table */
 void sceSifSetDChain(void);
 int AddDmacHandler(int ch, void *handler, int next);
-int func_002F8F40(int ch);
+int EnableDmac(int ch);
 /* DEBT(TYPE): declared here with the SDK routine's return value; other units declare it void. The return value is
  * not used, but the declaration matters: a call that returns a value sets $v0, and the compiler then keeps the next
  * temporary out of $v0. Declared void, $v0 and $v1 come out exchanged after the second call. */
 int sceSifSetReg(u32 reg, u32 val);
 int _sceSifCmdIntrHdlr(void);
-int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
+int sceSifSendCmd(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize);
 
 
 void sceSifInitCmd(void)
@@ -787,11 +787,11 @@ void sceSifInitCmd(void)
         sceSifSetDChain();
     }
     D_00792394 = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
-    func_002F8F40(5);
+    EnableDmac(5);
     D_00792398.iopbuf = sceSifGetReg(0x80000000);
     if (D_00792398.iopbuf != 0) {
         D_00792380.address = (int)D_007922C0;
-        func_002FAA30(SIF_CMD_CHANGE_ADDR, &D_00792380, sizeof(D_00792380), 0, 0, 0);
+        sceSifSendCmd(SIF_CMD_CHANGE_ADDR, &D_00792380, sizeof(D_00792380), 0, 0, 0);
         return;
     }
     while ((sceSifGetReg(4) & 0x20000) == 0) {
@@ -801,12 +801,12 @@ void sceSifInitCmd(void)
     sceSifSetReg(0x80000001, (u32)&D_00792398);
     D_00792380.address = (int)D_007922C0;
     D_00792380.header.opt = 0;
-    func_002FAA30(SIF_CMD_INIT, &D_00792380, sizeof(D_00792380), 0, 0, 0);
+    sceSifSendCmd(SIF_CMD_INIT, &D_00792380, sizeof(D_00792380), 0, 0, 0);
 }
 
 void sceSifExitCmd(void)
 {
-    func_002F8ED8(5);
+    DisableDmac(5);
     RemoveDmacHandler(5, D_00792394);
     D_00568DEC = 0;
 }
@@ -931,7 +931,7 @@ int _sceSifSendCmd(u32 command, int flags, void *packet, int packetSize, void *s
     return sceSifSetDma(dmat, count);
 }
 
-int func_002FAA30(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
+int sceSifSendCmd(u32 command, void *packet, int packetSize, void *source, u32 iopAddress, int dataSize)
 {
     return _sceSifSendCmd(command, 0, packet, packetSize, source, iopAddress, dataSize);
 }

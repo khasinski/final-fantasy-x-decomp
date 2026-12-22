@@ -105,7 +105,7 @@ int Native_c030_CtrlGetRemoveClearsDebug(void) {
 }
 
 int Native_c032_AlwaysTrue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    get_ptr32_func(a, a->slotIdx);
+    AtelGetSlotBind(a, a->slotIdx);
     return 1;
 }
 

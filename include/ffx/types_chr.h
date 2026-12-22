@@ -47,7 +47,7 @@ typedef struct {
     s32 count;
 } ChrClut;
 
-typedef struct { float cur, dst; s32 frames; } FloatTween; /* Linear interpolation advanced by JobSchedule_Ch_CalcMiddle_Batch. */
+typedef struct { float cur, dst; s32 frames; } FloatTween; /* Linear interpolation advanced by FloatTween_Step. */
 
 typedef struct GsPt {
     union {

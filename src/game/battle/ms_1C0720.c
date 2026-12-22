@@ -132,7 +132,7 @@ int MsSetChrWeak(int id, int mode) {
             }
         }
         if (mode == 3) {
-            if (MsCheckInputCueExe(id, c) == 0) {
+            if (MsCheckDeathMotion(id, c) == 0) {
                 t = 1;
                 mode = 2;
             }

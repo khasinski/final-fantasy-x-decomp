@@ -282,7 +282,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
         func_00110718(chr, 0);
         if (vis == 0) {
             c->f1B = 0;
-            graphicLevelGetNameHash(chr, 1);
+            Ch_SetHideEvent(chr, 1);
         }
         r = 1;
     }
@@ -294,7 +294,7 @@ int MsSetChrVisibleBtl2Event(u8 id, int idx, int v) {
                 Ch_SetHideBattle(chr, 0);
                 func_00110718(chr, 0);
                 if (vis == 0) {
-                    graphicLevelGetNameHash(chr, 1);
+                    Ch_SetHideEvent(chr, 1);
                 }
             }
         }
@@ -309,13 +309,13 @@ int MsSetChrVisibleEvent(int arg, s32 v) {
     BtlChr *c;
     c = MsGetChr(id);
     if (c->chr != 0) {
-        graphicLevelGetNameHash(c->chr, v);
+        Ch_SetHideEvent(c->chr, v);
         r = 1;
     }
     for (i = 0; i < 2; i++) {
         c = MsGetWeapon(id, i);
         if (c != 0 && c->chr != 0) {
-            graphicLevelGetNameHash(c->chr, v);
+            Ch_SetHideEvent(c->chr, v);
         }
     }
     return r;

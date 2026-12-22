@@ -54,7 +54,7 @@ int func_001EEDF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     D_00319433 = v & 1;
 }
 
-s8 func_001EEE20(void)
+s8 Native_711e_BtlGetCommand3029Count(void)
 {
     return D_00319435;
 }
@@ -171,7 +171,7 @@ int func_001EF358(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return id;
 }
 
-int func_001EF3B8(Actor *a)
+int Native_705e_ResetBindEffect(Actor *a)
 {
     MsResetBindEffect(*func_00144158(a));
     return 0;
@@ -184,7 +184,7 @@ int Native_7020_CheckStartEffect(Actor *a)
     return id == 255 ? 0 : MsCheckStartEffect(id, MsGetChr(id)->fA80);
 }
 
-int func_001EF430(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_7040_MagicEffectStart(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
     int id = *func_00144158(a);

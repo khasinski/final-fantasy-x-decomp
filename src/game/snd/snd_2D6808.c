@@ -236,7 +236,7 @@ s32 SndKickFootEvent(u32 idx) {
 extern int AtelClearCameraMatrixFlag(void);
 extern void Snd3dFootRequest(Snd3dWork *a, int b, int c);
 
-void func_002D6E48(s32 kind, s32 ch, s32 pan, s32 var)
+void SndKickFoot(s32 kind, s32 ch, s32 pan, s32 var)
 {
     s32 mask;
     s32 sep;

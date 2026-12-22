@@ -60,7 +60,7 @@ int sceTtyInit(void);
 int sceTtyRead(void *buf, int n);
 int sceTtyWrite(const void *buf, int n);
 
-/* DEBT(NAME): small character queue fed by func_002F93B0 */
+/* DEBT(NAME): small character queue fed by iRotateThreadReadyQueue */
 typedef struct V7CharQ {
     int w0;
     int count;
@@ -73,7 +73,7 @@ extern int D_00568DE0;
 extern V7CharQ D_00791A38;
 extern int D_00791A30; /* semaphore */
 
-int func_002F8ED8(int irq);
+int DisableDmac(int irq);
 int RemoveDmacHandler(int irq, int id);
 extern int D_00792394;
 extern int D_00568DEC;
@@ -126,7 +126,7 @@ int isatty(int fd); /* isatty */
 struct V7Stat;
 int _fstat_r(W11Reent *ptr, int fd, struct V7Stat *st); /* _fstat_r */
 
-/* newlib struct stat as filled by func_002F8AF0 */
+/* newlib struct stat as filled by fstat */
 typedef struct V7Stat {
     u16 st_dev;
     u16 st_ino;

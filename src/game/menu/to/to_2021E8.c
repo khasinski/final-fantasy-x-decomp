@@ -547,7 +547,7 @@ int _TOSetNewPageMessageNormal(MenuCmd *win)
         x = win->x + (win->w - win->h3C) / 2;
         y = win->y + (win->h - win->h3E) / 2;
     }
-    graphicFontGetScreenWH(&win->box.x0, x, y, win->h3C, win->h3E);
+    TOSetRectDirect(&win->box.x0, x, y, win->h3C, win->h3E);
     if (win->w1E == 1) {
         _TOScanSelecterWH(win->id, win->pageStart, win->h1A, 1);
     }
@@ -958,7 +958,7 @@ int _TOSetNewPageMessageNamesp(MenuCmd *win)
     }
     x = win->x + (win->w - win->h3C) / 2;
     y = win->y + (win->h - win->h3E) / 2;
-    graphicFontGetScreenWH(&win->box.x0, x, y, win->h3C, win->h3E);
+    TOSetRectDirect(&win->box.x0, x, y, win->h3C, win->h3E);
     if (win->totalWords > 0) {
         win->h0E = 0;
     }

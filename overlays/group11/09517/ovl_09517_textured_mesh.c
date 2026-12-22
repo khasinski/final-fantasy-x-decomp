@@ -116,7 +116,7 @@ void func_01B00D40(void *unused, MdcHdr *mesh, Matrix model, Matrix texture, Mat
     Vec *cam;
     MdcModelEntry *entries = mesh->entries;
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     cam = camera;
 
     /* Prefill both scratchpad banks with 20 two-pass triangle packets. */

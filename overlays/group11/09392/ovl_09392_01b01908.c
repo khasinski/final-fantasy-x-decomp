@@ -16,7 +16,7 @@ void ovl_09392_01b01908(void)
 
     func_002DA610(0, 0);
     func_01B05170(buf0, buf1);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     spad = (Qword *)0x70000000;
     spad->q = 0;

@@ -493,7 +493,7 @@ int MsAtelChrInit(int ctrl)
     return total;
 }
 
-void AtelGetEventActorPos(int arg, int kind, float *out) {
+void MsAtelChrInfoOne(int arg, int kind, float *out) {
     u8 id = arg;
     float v[3];
 
@@ -528,7 +528,7 @@ void AtelGetEventActorPos(int arg, int kind, float *out) {
 int AtelGetTotalActorNumber2(void);
 int AtelIsBind(int id);
 int AtelGetNowCtrlTopId(void);
-void _C_AtelGetEventActorPos(int id, int kind, float *out) __asm__("AtelGetEventActorPos");
+void _C_MsAtelChrInfoOne(int id, int kind, float *out) __asm__("MsAtelChrInfoOne");
 
 int MsAtelChrInfo(int id, int kind, float *out) {
     int res = 0;
@@ -544,7 +544,7 @@ int MsAtelChrInfo(int id, int kind, float *out) {
     case -5:
         for (id = 0; id < total; id++) {
             if (AtelIsBind(id) != 0) {
-                _C_AtelGetEventActorPos(id, kind, sp0);
+                _C_MsAtelChrInfoOne(id, kind, sp0);
                 count++;
             }
         }
@@ -553,7 +553,7 @@ int MsAtelChrInfo(int id, int kind, float *out) {
         id = AtelGetNowCtrlTopId();
     default:
         if (id >= 0 && id < total) {
-            _C_AtelGetEventActorPos(id, kind, sp0);
+            _C_MsAtelChrInfoOne(id, kind, sp0);
             count = 1;
         }
         break;

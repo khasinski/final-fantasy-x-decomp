@@ -151,7 +151,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     unsigned long wide;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     flags = mesh->flags;
     p->q = 0;
     p->w[0] = 0x70000005;

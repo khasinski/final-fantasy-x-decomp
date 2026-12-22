@@ -31,7 +31,7 @@ void func_01B00FF8(void *arg0, void *arg1)
 
     func_01B00D38();
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     n = 10;
     y = 0x72F8;
 

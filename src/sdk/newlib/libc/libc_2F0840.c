@@ -465,14 +465,14 @@ ret:
 
 /* Module: newlib libc (reent, stdio, strtod/strtol, rand) */
 
-double func_002F1D20(const char *s, char **end)
+double strtod(const char *s, char **end)
 {
     return _strtod_r(D_005681A4, s, end);
 }
 
 float strtodf(const char *s, char **end)
 {
-    return (float)func_002F1D20(s, end);
+    return (float)strtod(s, end);
 }
 
 char *func_002F1D78(char *s, const char *delim)
@@ -592,7 +592,7 @@ int _system_r(W11Reent *ptr, int fd)
     return -1;
 }
 
-int func_002F20E8(int fd)
+int system(int fd)
 {
     return _system_r(D_005681A4, fd);
 }

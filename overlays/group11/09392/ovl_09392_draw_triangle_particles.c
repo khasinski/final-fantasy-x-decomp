@@ -148,7 +148,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     }
 
     info = 0;
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     cnt = 0;
     func_01B04988(screen, view);
     func_002DD128(identity);

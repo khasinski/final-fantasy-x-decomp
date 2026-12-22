@@ -108,7 +108,7 @@ void ovl_09064_01b0e490(PktE490 *pkt, float alpha, float x0, float y0, float x1,
     pkt->q00.q = 0;
     pkt->q00.u[0] = 0x70000013;
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     ch->chcr.word |= 0x40;
     FlushCache(0);
     sceDmaSend(ch, pkt);

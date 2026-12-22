@@ -150,14 +150,14 @@ void func_002F5CC0(W11Reent *ptr); /* __env_unlock */
 W11Bigint *_i2b(W11Reent *r, int i);
 int func_002F7478(double x); /* newlib libm isinf (s_isinf.c) */
 int func_002F89F8(const char *path, int flags, int mode);
-int func_002F8B10(int a, int b);
+int kill(int a, int b);
 int func_002F8B38(void);
 int func_002F8B60(void);
 void iSyncDCache(u32 a, u32 b);
-void func_002F8FA8(void);
-void func_002F8FC8(void);
-void func_002F8FE8(void);
-void func_002F9008(void);
+void iEnableIntc(void);
+void iDisableIntc(void);
+void iEnableDmac(void);
+void iDisableDmac(void);
 int kCopy(u32 *dst, u32 *src, u32 n);
 int sceDeci2Close(int a);
 int sceDeci2ReqSend(int a, s8 b);
@@ -214,7 +214,7 @@ int sceMcFlush(int a);
 int fflush(W11File *fp); /* newlib fflush */
 int _fwalk(W11Reent *r, int (*function)(W11File *)); /* newlib _fwalk */
 char *_findenv_r(W11Reent *r, const char *name, int *offset); /* newlib _findenv_r */
-double func_002F1D20(const char *s, char **end); /* newlib strtod: _strtod_r(_REENT, ...) */
+double strtod(const char *s, char **end); /* newlib strtod: _strtod_r(_REENT, ...) */
 long func_002F2078(const char *s, char **end, int base); /* newlib strtol: _strtol_r(_REENT, ...) */
 int func_002F2250(W11File *fp, const char *fmt, void *ap);
 int _close_r(void *a, int b);

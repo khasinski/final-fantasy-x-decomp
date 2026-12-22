@@ -464,7 +464,7 @@ void MsSetDamageMotion(int a, int kind, int arg) {
     }
 }
 
-int MsCheckInputCueExe(int id, BtlChr *c);
+int MsCheckDeathMotion(int id, BtlChr *c);
 void MsSetDeathProcess(int id, BtlChr *c);
 void MsDeathTerminate(int a, BtlChr *c);
 void MsProvOff(int a);
@@ -548,7 +548,7 @@ int MsSetDeath(int id, int arg1) {
     BtlChr *c = MsGetChr(id);
 
     if (c->condition.bytes.death == 1) {
-        if (MsCheckInputCueExe(id, c)) {
+        if (MsCheckDeathMotion(id, c)) {
             c->fF6 = 1;
             D_00319403 = id;
             MsEffectResetMotionDisable(c);
@@ -595,7 +595,7 @@ int MsSetDeath(int id, int arg1) {
     return ret;
 }
 
-int MsCheckInputCueExe(int id, BtlChr *c) {
+int MsCheckDeathMotion(int id, BtlChr *c) {
     int r = 1;
 
     if (c->fC1E & 2) {
@@ -607,7 +607,7 @@ int MsCheckInputCueExe(int id, BtlChr *c) {
     if (c->fB9 != 0 && c->f1C8 != 0) {
         r = 0;
     }
-    if (func_001D9780(id) || MsCheckCommandCueExe(id)) {
+    if (MsCheckInputCueExe(id) || MsCheckCommandCueExe(id)) {
         r = 0;
     }
     return r;

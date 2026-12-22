@@ -62,7 +62,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
     RibbonVector *p, *packet;
     int i, newest, steps, segments, submitted;
 
-    dma = func_002DB6D8(2);
+    dma = sceDmaGetChan(2);
     p = (RibbonVector *)0x70000000;
     p->quad = 0;
     p->i[0] = 0x70000002;

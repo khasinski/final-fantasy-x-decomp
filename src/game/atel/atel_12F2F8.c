@@ -28,55 +28,55 @@ void func_0012F2F8(Actor *a, void *b, ScriptCtx *c, s32 d)
     AtelPushStackInteger(a, c, value0);
     AtelPushStackInteger(a, c, value1);
     AtelPushStackInteger(a, c, value2);
-    func_00129F60(a, b, c);
+    Native_0065_MsgSetPos(a, b, c);
     AtelPushStackInteger(a, c, value4);
     AtelPushStackInteger(a, c, 0);
-    func_00129FF8(a, b, c);
+    Native_0066_MsgSetStyle(a, b, c);
     AtelPushStackInteger(a, c, value4);
     AtelPushStackInteger(a, c, value3);
-    func_00129D68(a, b, c);
+    Native_0064_MsgSetText(a, b, c);
     AtelPushStackInteger(a, c, value4);
     AtelPushStackInteger(a, c, 0);
-    func_0012A058(a, b, c);
+    Native_009d_MsgSetFlags(a, b, c);
     AtelPushStackInteger(a, c, value4);
     AtelPushStackInteger(a, c, value5);
     AtelPushStackInteger(a, c, saved1);
     func_0012A1B8(a, b, c);
     AtelPushStackInteger(a, c, value4);
     AtelPushStackInteger(a, c, saved0 | 2);
-    func_0012A238(a, b, c);
+    Native_006a_MsgOpen(a, b, c);
     AtelPushStackInteger(a, c, value4);
-    func_0012A4E8(a, b, c);
+    Native_007d_MsgSelect(a, b, c);
 }
 
-void func_0012F540(Actor *a, AtelOpState *b, ScriptCtx *c)
+void Native_013b_MsgShowWait(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     func_0012F2F8(a, b, c, 0);
 }
 
-s32 func_0012F548(Actor *a, AtelOpState *op)
+s32 Native_013b_MsgShowWait_Poll(Actor *a, AtelOpState *op)
 {
-    return func_0012A5D8(a, op);
+    return Native_007d_MsgSelect_Poll(a, op);
 }
 
-s32 func_0012F568(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_013b_MsgShowWait_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_0012A6B0(a, op, ctx);
+    return Native_007d_MsgSelect_Result(a, op, ctx);
 }
 
-void func_0012F588(Actor *a, AtelOpState *b, ScriptCtx *c)
+void Native_013c_MsgShowWaitEx(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
     func_0012F2F8(a, b, c, 8);
 }
 
-s32 func_0012F590(Actor *a, AtelOpState *op)
+s32 Native_013c_MsgShowWaitEx_Poll(Actor *a, AtelOpState *op)
 {
-    return func_0012A5D8(a, op);
+    return Native_007d_MsgSelect_Poll(a, op);
 }
 
-s32 func_0012F5B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_013c_MsgShowWaitEx_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_0012A6B0(a, op, ctx);
+    return Native_007d_MsgSelect_Result(a, op, ctx);
 }
 
 void Native_013d_SndTransSepGroup(Actor *a, AtelOpState *op, ScriptCtx *ctx)

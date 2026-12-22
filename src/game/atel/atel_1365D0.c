@@ -135,7 +135,7 @@ int Native_c00e_SqsSePlay(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int r = AtelPopStackInteger(a, ctx);
     int s = AtelPopStackInteger(a, ctx);
 
-    func_00252888(s, r, q, p);
+    SqsSePlay(s, r, q, p);
     return s;
 }
 
@@ -169,7 +169,7 @@ int Native_c013_SaveConfigHiragana(void) {
     return v;
 }
 
-int func_00136B50(void) {
+int Native_c014_GetConfigCreditName(void) {
     return MsGetSaveConfigCreditName() != 0;
 }
 
@@ -219,7 +219,7 @@ int Native_c01a_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002D6E48(1, z, y, x);
+    SndKickFoot(1, z, y, x);
     return 1;
 }
 
@@ -228,7 +228,7 @@ int Native_c01b_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002D6E48(0, z, y, x);
+    SndKickFoot(0, z, y, x);
     return 1;
 }
 
@@ -236,7 +236,7 @@ int Native_c01c_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
-    func_002D6E48(5, y, x, 0);
+    SndKickFoot(5, y, x, 0);
     return 1;
 }
 
@@ -245,7 +245,7 @@ int Native_c01d_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002D6E48(2, z, y, x);
+    SndKickFoot(2, z, y, x);
     return 1;
 }
 
@@ -254,7 +254,7 @@ int Native_c01e_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002D6E48(3, z, y, x);
+    SndKickFoot(3, z, y, x);
     return 1;
 }
 
@@ -263,17 +263,17 @@ int Native_c01f_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
 
-    func_002D6E48(4, z, y, x);
+    SndKickFoot(4, z, y, x);
     return 1;
 }
 
 int Native_c02d_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_002D6E48(6, AtelPopStackInteger(a, ctx), 0, 0);
+    SndKickFoot(6, AtelPopStackInteger(a, ctx), 0, 0);
     return 1;
 }
 
 int Native_c02e_SndKickFoot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    func_002D6E48(7, AtelPopStackInteger(a, ctx), 0, 0);
+    SndKickFoot(7, AtelPopStackInteger(a, ctx), 0, 0);
     return 1;
 }
 

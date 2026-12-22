@@ -90,7 +90,7 @@ void Ch_SetMotionSpeed(void *h, int speed);
 int func_001B84F8(int chr);
 
 int MsSetChrVisible(int chr, int visible);
-signed char graphicCharacterInstanceSetMeshSegmentAlpha(void *h, int a1, int a2);
+signed char Ch_ModelSetHide(void *h, int a1, int a2);
 int MsSetChrShadow(int chr, int a1);
 void Ch_DrawEnEffect(void *h, int a1);
 int func_002985C0(void *h);

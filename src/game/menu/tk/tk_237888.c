@@ -342,7 +342,7 @@ void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopSt
         func_00226E10(x+D_003261E0[0]+96,y+D_003261E0[1],0xD4);
         func_00226D00(x+D_003261DC-D_003261B8[0],y+D_003261B8[1],value,0x25);
         TkMn2DrawMenuWeapon2((int)weapon,x,y,!MenuWShop_CanAfford(weapon));
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
     }
 }
 
@@ -354,7 +354,7 @@ void MenuWShop_DrawBuyRows(Task *a, int b, int c, int x, int y, ShopStock *d)
     y += D_003260B8.y;
     for (i = -1; i < 10; i++) {
         MenuWShop_DrawBuyRow(a, x, y, i + c, b, d);
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
         y += 32;
     }
 }
@@ -484,7 +484,7 @@ void MenuWShop_DrawSellRows(Task *a, int b, int c, int x, int y, ShopStock *d)
     y += D_003260B8.y;
     for (i = -1; i < 10; i++) {
         MenuWShop_DrawSellRow(a, x, y, i + c, b, d);
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
         y += 32;
     }
 }

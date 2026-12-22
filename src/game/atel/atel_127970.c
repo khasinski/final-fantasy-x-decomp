@@ -7,9 +7,9 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-struct ActorMovement *func_0013BCC8(Actor *a);
+struct ActorMovement *AtelGetCurMoveBlock(Actor *a);
 
-void func_00127970(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_001c_MoveSetFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorMovement *s = &a->movements[a->slotIdx];
     float x = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
@@ -18,9 +18,9 @@ void func_00127970(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s->progress = y;
 }
 
-float func_001279E0(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
+float Native_001d_TurnSetFrames(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
 {
-    ActorRotation *info = get_ptr32_func(a, a->slotIdx)->rotation;
+    ActorRotation *info = AtelGetSlotBind(a, a->slotIdx)->rotation;
     float scale = AtelPopStackFloat(a, ctx);
     float offset = AtelPopStackFloat(a, ctx);
 
@@ -60,11 +60,11 @@ float func_00127B38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return s->f18 = AtelPopStackFloat(a, ctx);
 }
 
-int func_00127B78(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0018_MoveStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int p3 = AtelPopStackInteger(a, ctx);
     int p2 = AtelPopStackInteger(a, ctx);
     int p1 = AtelPopStackInteger(a, ctx);
-    ActorMovement *w = func_0013BCC8(a);
+    ActorMovement *w = AtelGetCurMoveBlock(a);
 
     AtelSetMoveHokanMode(a, 0);
     switch (p2 & ~ATEL_MOVE_OPTIONS) {
@@ -113,11 +113,11 @@ int func_00127B78(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00127D40(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0019_TurnStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int p3 = AtelPopStackInteger(a, ctx);
     int p2 = AtelPopStackInteger(a, ctx);
     int p1 = AtelPopStackInteger(a, ctx);
-    ActorRotation *info = get_ptr32_func(a, a->slotIdx)->rotation;
+    ActorRotation *info = AtelGetSlotBind(a, a->slotIdx)->rotation;
 
     AtelSetMoveHokanMode(a, 0);
     switch (p2 & ~ATEL_ROT_OPTIONS) {
@@ -142,40 +142,40 @@ int func_00127D40(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
         }
         break;
     }
-    func_0013C170(a, p1, p2, p3);
+    AtelStartTurnBlock(a, p1, p2, p3);
     return 0;
 }
 
-int func_00127F08(Actor *a) {
+int Native_001a_MoveWait(Actor *a) {
     return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) ? 0 : 5;
 }
 
-int func_00127F30(Actor *a) {
-    return (get_ptr32_func(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : 5;
+int Native_001b_TurnWait(Actor *a) {
+    return (AtelGetSlotBind(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) ? 0 : 5;
 }
 
-float func_00127F60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0016_MoveSetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B440(a, v);
+    AtelSetCurMoveSpeed(a, v);
     return v;
 }
 
-float func_00127FA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_006c_MoveSetSpeedAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B4B8(a, v);
+    AtelSetMoveSpeedAll(a, v);
     return v;
 }
 
-float func_00127FF0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_002d_SetArriveRadiusAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B410(a, v);
+    AtelSetMoveArrivalRadiusAll(a, v);
     return v;
 }
 
-int func_00128038(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0011_MapChange(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
@@ -191,7 +191,7 @@ int Native_00ab_MapChange(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_001280F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_010b_MapJump(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
@@ -199,7 +199,7 @@ int func_001280F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00128158(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_010c_MapChangeDefault(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
@@ -207,14 +207,14 @@ int func_00128158(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-float func_001281B8(Actor *a) {
+float Native_001f_GetYawToMoveTarget(Actor *a) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *s = &a->movements[a->slotIdx];
 
     return Math_Atan2XZ(st->x, st->z, s->target.x, s->target.z);
 }
 
-float func_00128208(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00f4_AngleToPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float x = AtelPopStackFloat(a, ctx);
     float z;
@@ -224,7 +224,7 @@ float func_00128208(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Math_Atan2XZ(st->x, st->z, z, x);
 }
 
-float func_00128288(Actor *a) {
+float Native_0020_GetPitchToMoveTarget(Actor *a) {
     float outA, outB;
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorMovement *s = &a->movements[a->slotIdx];
@@ -233,7 +233,7 @@ float func_00128288(Actor *a) {
     return outB;
 }
 
-float func_001282E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00f5_PitchToPoint(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float outA, outB;
     ActorState *st = AtelGetPosWorkAdrs(a);
     float p = AtelPopStackFloat(a, ctx);
@@ -244,13 +244,13 @@ float func_001282E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return outB;
 }
 
-float func_00128388(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0023_SetMoveYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     return st->moveYaw = AtelPopStackFloat(a, ctx);
 }
 
-float func_001283D8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0024_SetMovePitch(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     return st->movePitch = AtelPopStackFloat(a, ctx);
@@ -268,7 +268,7 @@ void Native_0022_TurnSetAngle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s->f48 = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
-float func_001284B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0028_TurnSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float v = Math_WrapAngle(AtelPopStackFloat(a, ctx));
     ActorRotation *s = &a->rotations[a->slotIdx];
@@ -278,7 +278,7 @@ float func_001284B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-float func_00128540(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0029_TurnSetPitch(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     float v = Math_WrapAngle(AtelPopStackFloat(a, ctx));
     ActorRotation *s = &a->rotations[a->slotIdx];
@@ -304,92 +304,92 @@ float Native_0025_PosSetYaw(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return st->pose.rotation.yaw = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
-float func_001286A8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0026_SetRotPitch(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     return st->pose.rotation.pitch = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
-float func_00128700(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0027_SetRotRoll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
 
     return st->pose.rotation.roll = Math_WrapAngle(AtelPopStackFloat(a, ctx));
 }
 
-float func_00128758(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_002b_MoveSetYawStep(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    return func_0013B4E8(a, a->slotIdx, v);
+    return AtelSetMoveYawStep(a, a->slotIdx, v);
 }
 
-float func_00128790(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_002c_MoveSetPitchStep(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    return func_0013B500(a, a->slotIdx, v);
+    return AtelSetMovePitchStep(a, a->slotIdx, v);
 }
 
-float func_001287C8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_002e_TurnSetSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    return func_0013B518(a, a->slotIdx, v);
+    return AtelSetTurnSpeed(a, a->slotIdx, v);
 }
 
-float func_00128800(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00e3_TurnSetAlternateSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    return func_0013B530(a, a->slotIdx, v);
+    return AtelSetTurnAlternateSpeed(a, a->slotIdx, v);
 }
 
-float func_00128838(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_002f_TurnSetPitchStep(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    return func_0013B548(a, a->slotIdx, v);
+    return AtelSetTurnPitchStep(a, a->slotIdx, v);
 }
 
-float func_00128870(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0030_TurnSetRollStep(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    return func_0013B560(a, a->slotIdx, v);
+    return AtelSetTurnRollStep(a, a->slotIdx, v);
 }
 
-float func_001288A8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_006d_MoveSetYawStepAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B578(a, v);
+    AtelSetMoveYawStepAll(a, v);
     return v;
 }
 
-float func_001288F0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_006e_MoveSetPitchStepAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B638(a, v);
+    AtelSetMovePitchStepAll(a, v);
     return v;
 }
 
-float func_00128938(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_006f_TurnSetSpeedAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B698(a, v);
+    AtelSetTurnSpeedAll(a, v);
     return v;
 }
 
-float func_00128980(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_00e4_TurnSetAlternateSpeedAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B5D8(a, v);
+    AtelSetTurnAlternateSpeedAll(a, v);
     return v;
 }
 
-float func_001289C8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0070_TurnSetPitchStepAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B6F8(a, v);
+    AtelSetTurnPitchStepAll(a, v);
     return v;
 }
 
-float func_00128A10(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_0071_TurnSetRollStepAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B758(a, v);
+    AtelSetTurnRollStepAll(a, v);
     return v;
 }

@@ -172,7 +172,7 @@ int TOBtlDrawLearningMessageWindow(int a, int b)
     return 7;
 }
 
-void func_00217610(int w, u8 *x, int px, int py, int align)
+void TODrawAMES(int w, u8 *x, int px, int py, int align)
 {
     TOInitMessageWindow(w);
     func_0020AEB8(w, 0, 0);

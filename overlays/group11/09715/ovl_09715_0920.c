@@ -19,7 +19,7 @@ void ovl_09715_0920(void *arg0, void *arg1)
     SprQword *p;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (SprQword *)0x70000000;
     p->q = 0;

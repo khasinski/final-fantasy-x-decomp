@@ -69,7 +69,7 @@ void func_0015CB00(void);
 
 int CdQueueSectorRead(int a, int b, int c);
 
-int func_00172DA0(int a, int b);
+int yiTexReadNB(int a, int b);
 
 void func_202F848(int a, int b, int c, int d, int e, int (*fn)(void *, int, int));
 

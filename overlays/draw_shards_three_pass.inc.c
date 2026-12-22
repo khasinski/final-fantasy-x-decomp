@@ -188,7 +188,7 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     }
 
     info = 0;
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     used = 0;
     GET_PROJECTION_MATRICES(screen, camera);
     GET_FOG_VECTORS(fogParameters, fogColor);

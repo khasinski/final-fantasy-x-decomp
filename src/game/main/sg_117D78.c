@@ -214,7 +214,7 @@ s16 func_00117FF8(void)
     return D_0058041C;
 }
 
-void graphicAddScreenFadeTask(FxSlot *s, int v)
+void Sg_DrawFilterFill(FxSlot *s, int v)
 {
     Sg_GsRGBAQ(s->b1, s->b2, s->b3, v);
     Sg_GsPRIM(0x46);
@@ -354,13 +354,13 @@ void Sg_DrawFilter(void)
         case 6:
             v = (s->h4 * 127) / s->h6;
             Sg_GsALPHA(0, 1, 2, 1, v);
-            graphicAddScreenFadeTask((FxSlot *)s, v);
+            Sg_DrawFilterFill((FxSlot *)s, v);
             s->h4--;
             break;
         case 4:
             v = (s->h4 * 255) / s->h6;
             Sg_GsALPHA(0, 1, 2, 1, v);
-            graphicAddScreenFadeTask((FxSlot *)s, v);
+            Sg_DrawFilterFill((FxSlot *)s, v);
             s->h4--;
             break;
         case 5:
@@ -372,13 +372,13 @@ void Sg_DrawFilter(void)
                 v = 0xFF - (s->h4 * 255) / s->h6;
             }
             Sg_GsALPHA(0, 1, 2, 1, v);
-            graphicAddScreenFadeTask((FxSlot *)s, v);
+            Sg_DrawFilterFill((FxSlot *)s, v);
             break;
         case 2:
             s->h4--;
             v = 0x7F - (s->h4 * 127) / s->h6;
             Sg_GsALPHA(1, 2, 2, 2, v);
-            graphicAddScreenFadeTask((FxSlot *)s, v);
+            Sg_DrawFilterFill((FxSlot *)s, v);
             break;
         case 3:
             s->h4--;
@@ -389,7 +389,7 @@ void Sg_DrawFilter(void)
                 v = (s->h4 * 127) / s->h6;
             }
             Sg_GsALPHA(1, 2, 2, 2, v);
-            graphicAddScreenFadeTask((FxSlot *)s, v);
+            Sg_DrawFilterFill((FxSlot *)s, v);
             break;
         case 1:
             if (D_00307F40 == 0x200) {
@@ -420,11 +420,11 @@ void Sg_DrawFilter(void)
             break;
         case 7:
             Sg_GsALPHA(0, 1, 2, 1, s->h6);
-            graphicAddScreenFadeTask((FxSlot *)s, 0);
+            Sg_DrawFilterFill((FxSlot *)s, 0);
             break;
         case 8:
             Sg_GsALPHA(1, 0, 2, 2, s->h6);
-            graphicAddScreenFadeTask((FxSlot *)s, 0);
+            Sg_DrawFilterFill((FxSlot *)s, 0);
             break;
         }
     }

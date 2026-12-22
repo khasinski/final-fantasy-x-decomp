@@ -202,7 +202,7 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         res = (char *)a + (uvar + offsetof(Actor, intRegs));
         break;
     default:
-        get_ptr32_func(a, a->slotIdx);
+        AtelGetSlotBind(a, a->slotIdx);
         break;
     }
     if (D_0058E3D8->controllerId == 0) {
@@ -210,7 +210,7 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
         char *blob = (char *)a->blob;
         if (!(res < blob + a->blob->byteSize && res >= blob)) {
             if (!(res >= base && res < base + 0x2000)) {
-                get_ptr32_func(a, a->slotIdx);
+                AtelGetSlotBind(a, a->slotIdx);
             }
         }
     }
@@ -355,11 +355,11 @@ float func_0013B2D8(ScrBlobQ *bin) {
     return bin->data28.value;
 }
 
-void func_0013B2E0(Actor *a, int slot, int v) {
+void AtelSetMoveFrameLimit(Actor *a, int slot, int v) {
     a->movements[slot].frameLimit = v;
 }
 
-void func_0013B2F8(Actor *a, int slot, int v) {
+void AtelSetTurnFrameLimit(Actor *a, int slot, int v) {
     a->rotations[slot].frameLimit = v;
 }
 
@@ -375,27 +375,27 @@ void func_0013B328(Actor *a, int i, int v) {
     a->attachments.bindings.entries[i].value = v;
 }
 
-void func_0013B338(Actor *a, int v) {
+void AtelSetMoveFrameLimitAll(Actor *a, int v) {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; ) {
-        func_0013B2E0(a, i++, v);
+        AtelSetMoveFrameLimit(a, i++, v);
     }
 }
 
-void func_0013B398(Actor *a, int v) {
+void AtelSetTurnFrameLimitAll(Actor *a, int v) {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; ) {
-        func_0013B2F8(a, i++, v);
+        AtelSetTurnFrameLimit(a, i++, v);
     }
 }
 
-void func_0013B3F8(Actor *a, int i, float f) {
+void AtelSetMoveArrivalRadius(Actor *a, int i, float f) {
     a->movements[i].arrivalRadius = f;
 }
 
-void func_0013B410(Actor *a, float arrivalRadius) {
+void AtelSetMoveArrivalRadiusAll(Actor *a, float arrivalRadius) {
     int i;
 
     for (i = ATEL_ACTOR_SLOTS - 1; i >= 0; i--) {
@@ -403,7 +403,7 @@ void func_0013B410(Actor *a, float arrivalRadius) {
     }
 }
 
-void func_0013B440(Actor *a, float speed) {
+void AtelSetCurMoveSpeed(Actor *a, float speed) {
     a->movements[a->slotIdx].speed = speed;
 }
 
@@ -419,11 +419,11 @@ void func_0013B488(Actor *a, float v) {
     a->movements[a->slotIdx].progress = v;
 }
 
-void func_0013B4A0(Actor *a, float acceleration) {
+void AtelSetCurMoveAcceleration(Actor *a, float acceleration) {
     a->movements[a->slotIdx].acceleration = acceleration;
 }
 
-void func_0013B4B8(Actor *a, float speed) {
+void AtelSetMoveSpeedAll(Actor *a, float speed) {
     int i;
 
     for (i = ATEL_ACTOR_SLOTS - 1; i >= 0; i--) {
@@ -431,81 +431,81 @@ void func_0013B4B8(Actor *a, float speed) {
     }
 }
 
-float func_0013B4E8(Actor *a, int i, float v) {
+float AtelSetMoveYawStep(Actor *a, int i, float v) {
     return a->movements[i].yawStep = v;
 }
 
-float func_0013B500(Actor *a, int i, float v) {
+float AtelSetMovePitchStep(Actor *a, int i, float v) {
     return a->movements[i].pitchStep = v;
 }
 
-float func_0013B518(Actor *a, int i, float v) {
+float AtelSetTurnSpeed(Actor *a, int i, float v) {
     return a->rotations[i].speed = v;
 }
 
-float func_0013B530(Actor *a, int i, float v) {
+float AtelSetTurnAlternateSpeed(Actor *a, int i, float v) {
     return a->rotations[i].alternateSpeed = v;
 }
 
-float func_0013B548(Actor *a, int i, float v) {
+float AtelSetTurnPitchStep(Actor *a, int i, float v) {
     return a->rotations[i].pitchStep = v;
 }
 
-float func_0013B560(Actor *a, int i, float v) {
+float AtelSetTurnRollStep(Actor *a, int i, float v) {
     return a->rotations[i].rollStep = v;
 }
 
-void func_0013B578(Actor *a, float f) {
+void AtelSetMoveYawStepAll(Actor *a, float f) {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; ) {
-        func_0013B4E8(a, i++, f);
+        AtelSetMoveYawStep(a, i++, f);
     }
 }
 
-float func_0013B5D8(Actor *a, float f)
+float AtelSetTurnAlternateSpeedAll(Actor *a, float f)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        func_0013B530(a, i, f);
+        AtelSetTurnAlternateSpeed(a, i, f);
     }
     return f;
 }
 
-void func_0013B638(Actor *a, float f)
+void AtelSetMovePitchStepAll(Actor *a, float f)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        func_0013B500(a, i, f);
+        AtelSetMovePitchStep(a, i, f);
     }
 }
 
-void func_0013B698(Actor *a, float f)
+void AtelSetTurnSpeedAll(Actor *a, float f)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        func_0013B518(a, i, f);
+        AtelSetTurnSpeed(a, i, f);
     }
 }
 
-void func_0013B6F8(Actor *a, float f)
+void AtelSetTurnPitchStepAll(Actor *a, float f)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        func_0013B548(a, i, f);
+        AtelSetTurnPitchStep(a, i, f);
     }
 }
 
-void func_0013B758(Actor *a, float f)
+void AtelSetTurnRollStepAll(Actor *a, float f)
 {
     int i;
 
     for (i = 0; i < ATEL_ACTOR_SLOTS; i++) {
-        func_0013B560(a, i, f);
+        AtelSetTurnRollStep(a, i, f);
     }
 }
 
@@ -592,7 +592,7 @@ void AtelSetPos(Actor *a, int flag, float x, float z) {
     D_0058E3D8->flags.w |= 0x100000;
 }
 
-void graphicPreviousLevelGetNameHash(Chr *c, float x, float y, float z) {
+void Ch_SetPos3_thunk(Chr *c, float x, float y, float z) {
     Ch_SetPos3(c, x, y, z);
 }
 
@@ -609,7 +609,7 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
     switch (a->bindingType) {
     case ATEL_BIND_CHARACTER:
         if (a->character != 0) {
-            graphicPreviousLevelGetNameHash(a->character, x, y, z);
+            Ch_SetPos3_thunk(a->character, x, y, z);
             Ch_ClothReset(a->character);
         }
         break;
@@ -652,7 +652,7 @@ void AtelSetPos3d(Actor *a, int flag, float x, float y, float z) {
     D_0058E3D8->flags.w |= 0x100000;
 }
 
-ActorMovement *func_0013BCC8(Actor *a) {
+ActorMovement *AtelGetCurMoveBlock(Actor *a) {
     return &a->movements[a->slotIdx];
 }
 
@@ -686,7 +686,7 @@ s32 Script_StopMove(Actor *actor, s32 slotIndex)
     {
         selected = (s32) actor->slotIdx;
     }
-    source = get_ptr32_func(actor, selected)->movement;
+    source = AtelGetSlotBind(actor, selected)->movement;
     if (source->flags & 0x4000)
     {
         Script_StopTurn(actor, selected);
@@ -696,7 +696,7 @@ s32 Script_StopMove(Actor *actor, s32 slotIndex)
     /* DEBT(ORDER): retain the loop condition as the returned completion status. */
     for (; (more = i < ATEL_ACTOR_SLOTS); i++)
     {
-        bind = get_ptr32_func(actor, i);
+        bind = AtelGetSlotBind(actor, i);
         if (bind->movement == source)
         {
             bind->movement = destination;
@@ -731,11 +731,11 @@ s32 Script_StopTurn(Actor *actor, s32 slotIndex)
     }
     i = 0;
     destination = actor->rotations;
-    source = get_ptr32_func(actor, selected)->rotation;
+    source = AtelGetSlotBind(actor, selected)->rotation;
     /* DEBT(ORDER): retain the loop condition as the returned completion status. */
     for (; (more = i < ATEL_ACTOR_SLOTS); i++)
     {
-        bind = get_ptr32_func(actor, i);
+        bind = AtelGetSlotBind(actor, i);
         if (bind->rotation == source)
         {
             bind->rotation = destination;
@@ -758,14 +758,14 @@ void Atel_ShareMoveBlock(Actor *a, int n, int mask, int flags) {
     ActorMovement *slot;
     int i = 0;
 
-    get_ptr32_func(a, n)->movement = slot = &a->movements[n];
+    AtelGetSlotBind(a, n)->movement = slot = &a->movements[n];
     mask |= 1 << n;
     if (flags & 0x20) {
         n = 7;
     }
     if (n >= 0) {
         do {
-            ActorBind *b = get_ptr32_func(a, i);
+            ActorBind *b = AtelGetSlotBind(a, i);
 
             if ((mask >> i) & 1) {
                 if (!(flags & 0x100) || !(b->movement->flags & ATEL_MOVE_OPTIONS)) {
@@ -777,18 +777,18 @@ void Atel_ShareMoveBlock(Actor *a, int n, int mask, int flags) {
     }
 }
 
-void func_0013C000(Actor *a, int n, int mask, int flags) {
+void AtelShareTurnBlock(Actor *a, int n, int mask, int flags) {
     ActorRotation *slot;
     int i = 0;
 
-    get_ptr32_func(a, n)->rotation = slot = &a->rotations[n];
+    AtelGetSlotBind(a, n)->rotation = slot = &a->rotations[n];
     mask |= 1 << n;
     if (flags & 0x20) {
         n = 7;
     }
     if (n >= 0) {
         do {
-            ActorBind *b = get_ptr32_func(a, i);
+            ActorBind *b = AtelGetSlotBind(a, i);
 
             if ((mask >> i) & 1) {
                 if (!(flags & 0x100) || !(b->rotation->flags & ATEL_ROT_OPTIONS)) {
@@ -801,23 +801,23 @@ void func_0013C000(Actor *a, int n, int mask, int flags) {
 }
 
 void Atel_StartMoveBlock(Actor *a, int p, int q, int h) {
-    get_ptr32_func(a, a->slotIdx);
+    AtelGetSlotBind(a, a->slotIdx);
     a->movements[a->slotIdx].targetActor = h;
     a->movements[a->slotIdx].flags = q;
     a->movements[a->slotIdx].elapsedFrames = 0;
     Atel_ShareMoveBlock(a, a->slotIdx, p, q);
 }
 
-void func_0013C170(Actor *a, int p, int q, int h) {
+void AtelStartTurnBlock(Actor *a, int p, int q, int h) {
     a->rotations[a->slotIdx].targetActor = h;
     a->rotations[a->slotIdx].flags = q;
     a->rotations[a->slotIdx].elapsedFrames = 0;
-    func_0013C000(a, a->slotIdx, p, q);
+    AtelShareTurnBlock(a, a->slotIdx, p, q);
 }
 
 int Atel_CopyTurnAngles(Actor *a, int mask) {
     ActorState *st = AtelGetPosWorkAdrs(a);
-    ActorRotation *b = get_ptr32_func(a, a->slotIdx)->rotation;
+    ActorRotation *b = AtelGetSlotBind(a, a->slotIdx)->rotation;
 
     if (mask & 1) {
         b->saved.yaw = st->pose.rotation.yaw;
@@ -1052,7 +1052,7 @@ void AtelExecCtrlEvent(EvGameState *w) {
     }
 }
 
-ActorBind *get_ptr32_func(Actor *a, int slot) {
+ActorBind *AtelGetSlotBind(Actor *a, int slot) {
     int t;
 
     slot = slot > -1 ? slot : 0;

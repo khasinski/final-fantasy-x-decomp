@@ -535,7 +535,7 @@ s32 Sg_ClothStep(Chr *chr)
     f23 = CF(0x14, float) - CF(0x24, float);
     dist = sqrtf(vu0_dot(wp, wp));
     f28 = 0.0f;
-    if (func_001AEB80() != 0) {
+    if (MsBattleCheck() != 0) {
         chr->u828.flags2 &= ~(1UL << 34);
         dist = 0.0f;
         f24 = 17.0f;

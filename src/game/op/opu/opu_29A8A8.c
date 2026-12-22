@@ -1170,7 +1170,7 @@ u16 *opu_en_lock(ScriptThread *th, u16 *pc)
 }
 
 void Ch_DrawEnEffect(Chr *c, int on);
-int graphicLevelGetNameHash(Chr *c, int mode);
+int Ch_SetHideEvent(Chr *c, int mode);
 
 u16 *opu_en_on(ScriptThread *th, u16 *pc)
 {
@@ -1242,12 +1242,12 @@ u16 *opu_en_on(ScriptThread *th, u16 *pc)
         u8 ofs = ((u8 *)pc)[4];
         float *fp = OPUS_FLOAT_AT(sub, ofs);
         if (mode < 2) {
-            on = graphicLevelGetNameHash(chr, mode);
+            on = Ch_SetHideEvent(chr, mode);
             if (ofs != 0) {
                 *fp = (float)on;
             }
         } else {
-            graphicLevelGetNameHash(chr, (int)*fp);
+            Ch_SetHideEvent(chr, (int)*fp);
         }
         pc += 3;
         break;

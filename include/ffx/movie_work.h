@@ -116,7 +116,7 @@ typedef struct MovWork {
     u8 decoderStack[0x1800];
 } MovWork;
 
-void func_0015C5A8(MovWork *work);
+void MovieStr_SetWork(MovWork *work);
 void IpuInitBlockPointers(void);
 extern u8 D_0030DD70[64];
 extern u8 D_0030DDB0[64];

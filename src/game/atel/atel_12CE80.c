@@ -7,7 +7,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-void func_0012CE80(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_00db_EventEffectRead(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     op->args.v0 = AtelPopStackInteger(a, ctx);
     AtelAllClearEffectFlag();
@@ -15,7 +15,7 @@ void func_0012CE80(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     AtelGetCurCtrlWork();
 }
 
-s32 func_0012CEB8(Actor *a, s32 *op, ScriptCtx *ctx)
+s32 Native_00db_EventEffectRead_Poll(Actor *a, s32 *op, ScriptCtx *ctx)
 {
     s32 r = 0;
 
@@ -27,10 +27,10 @@ s32 func_0012CEB8(Actor *a, s32 *op, ScriptCtx *ctx)
     return r;
 }
 
-void func_0012CF00(void) {
+void Native_00dc_EventEffectStart(void) {
 }
 
-s32 func_0012CF08(Actor *a)
+s32 Native_00dc_EventEffectStart_Poll(Actor *a)
 {
     s32 v = AtelCheckEventEffectStart(a->id);
 
@@ -40,7 +40,7 @@ s32 func_0012CF08(Actor *a)
     return v;
 }
 
-s32 func_0012CF48(void)
+s32 Native_00dd_EventEffectGetStat(void)
 {
     s32 r = MsEventEffectGetStat();
 
@@ -58,11 +58,11 @@ s32 func_0012CF48(void)
     return r;
 }
 
-int func_0012CFA0(Actor *a) {
+int Native_00de_EventEffectWaitEnd(Actor *a) {
     return Atel_EffectEndPoll(a->id);
 }
 
-int func_0012CFC0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00df_SfxPlay(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     SndSepPlaySimple(v);
@@ -72,7 +72,7 @@ int func_0012CFC0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int SndIsSepPlay(int a);
 void SndSepVolumeTranslate(int a, int b, int c);
 
-int func_0012CFF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0193_SndTrackRequest(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
     int flag;
@@ -109,7 +109,7 @@ int func_0012CFF8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 void SndSepPanTranslate(int a, int b, int c);
 
-int func_0012D0E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_01a0_SndSepPlay(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int vol = AtelPopStackInteger(a, ctx);
     int pan = AtelPopStackInteger(a, ctx);
@@ -145,7 +145,7 @@ int func_0012D0E8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-int func_0012D230(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00fd_SfxPlayEx(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
@@ -154,7 +154,7 @@ int func_0012D230(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return z;
 }
 
-int func_0012D2B0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00fe_SndSepVolumeDirect(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
@@ -162,7 +162,7 @@ int func_0012D2B0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return x;
 }
 
-int func_0012D310(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00ff_SndSepPanDirect(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 
@@ -170,7 +170,7 @@ int func_0012D310(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return x;
 }
 
-int func_0012D370(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0100_SndSepVolumeTranslate(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
@@ -179,7 +179,7 @@ int func_0012D370(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return x;
 }
 
-int func_0012D3E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0101_SndSepPanTranslate(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
@@ -188,7 +188,7 @@ int func_0012D3E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return x;
 }
 
-int func_0012D460(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00e0_SndSepStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     SndSepStop(v);

@@ -47,7 +47,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
     int next_x;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (WarpQword *)0x70000000;
     p->q = 0;

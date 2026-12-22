@@ -636,7 +636,7 @@ int TOSwapRenewMessage(MenuCmd *m)
             gx = m->x + (m->w - m->h3C) / 2;
             gy = m->y + (m->h - m->h3E) / 2;
         }
-        graphicFontGetScreenWH(&m->box.x0, gx, gy, m->h3C, m->h3E);
+        TOSetRectDirect(&m->box.x0, gx, gy, m->h3C, m->h3E);
         if (m->w1E == 1) {
             _TOScanSelecterWH(m->id, m->pageStart, m->h1A, 1);
         }
@@ -659,7 +659,7 @@ int TOSwapRenewMessage(MenuCmd *m)
             p = (u8 *)_TOGetMessageWH(m->id, p, &w, &h, m->h1A, m->h10 | 3);
             _TOGetMessageWH(m->id, p, &m->h3C, &m->h3E, m->h1A, m->h10 | 1);
         }
-        graphicFontGetScreenWH(&m->box.x0, (s16)(m->x + (m->w - m->h3C) / 2), (s16)(m->y + (m->h - m->h3E) / 2), m->h3C, m->h3E);
+        TOSetRectDirect(&m->box.x0, (s16)(m->x + (m->w - m->h3C) / 2), (s16)(m->y + (m->h - m->h3E) / 2), m->h3C, m->h3E);
         m->x98 = TOGetWordCount(m->id, m->pageStart);
         if (m->creditName == 1 && m->prefixWords > 0) {
             m->x98 += TOGetWordCount(0, TOGetChangeMacroAddress(0, D_00323910));
@@ -702,7 +702,7 @@ void TOSetMessageArea(int i, int x, int y, int w, int h)
     m->y1 = y + h;
 }
 
-void graphicFontGetScreenWH(s16 *rect, int x, int y, int w, int h)
+void TOSetRectDirect(s16 *rect, int x, int y, int w, int h)
 {
     rect[0] = x;
     rect[1] = y;

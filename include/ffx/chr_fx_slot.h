@@ -61,7 +61,7 @@ void Sg_GsStart(void);
 void Sg_GsEnd(void);
 void Sg_GsTEST(int a, int b, int c, int d, int e, int f, int g, int h);
 void Sg_GsALPHA(int a, int b, int c, int d, int e);
-void graphicAddScreenFadeTask(FxSlot *s, int v);
+void Sg_DrawFilterFill(FxSlot *s, int v);
 void func_001181B8(int v);
 void Sg_AccDrawAlphaQuad(int v);
 void Sg_DrawFilterQuad(int v);

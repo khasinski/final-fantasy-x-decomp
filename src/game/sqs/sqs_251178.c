@@ -650,7 +650,7 @@ int func_00252830(u32 a)
     return r;
 }
 
-int func_00252888(s32 a, s32 b, s32 c, s32 d)
+int SqsSePlay(s32 a, s32 b, s32 c, s32 d)
 {
     D_0069BF7C++;
     if (D_0069BF7C == 0) {

@@ -65,7 +65,7 @@ void func_01B02798(int visible)
 
 int func_01B02810(int idx, int a1, int a2)
 {
-    return graphicCharacterInstanceSetMeshSegmentAlpha(func_01B01630(idx), a1, a2);
+    return Ch_ModelSetHide(func_01B01630(idx), a1, a2);
 }
 
 void func_01B02850(int idx, int a1)

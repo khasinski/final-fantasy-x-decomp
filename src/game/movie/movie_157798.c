@@ -146,7 +146,7 @@ void func_00157968(void)
             if (D_0030D3EC == 0) {
                 return;
             }
-            func_0015C5A8(func_001577D0());
+            MovieStr_SetWork(func_001577D0());
             Sg_GetDBuffDC(&dc);
             D_0058FE54->w50534 = dc & 1;
             D_0058FE54->w506C8 = D_0030D3F0;
@@ -799,7 +799,7 @@ s32 Native_b007_DebugPrint(Actor *arg0, AtelOpState *unused1, ScriptCtx *arg2)
     return 0;
 }
 
-void func_001590B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+void Native_b008_DebugPrint(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int flags = AtelPopStackInteger(a, ctx);
     u8 *path = AtelGetRealVarAdrs(a, AtelPopStackInteger(a, ctx));
@@ -1353,7 +1353,7 @@ int Native_b00b_MovieDestroyWait_Result(int a, int b, Arg68 r)
     return 0;
 }
 
-void func_0015A360(int a, int *p) {
+void Native_b001_MovieWait(int a, int *p) {
     *p = 0;
 }
 

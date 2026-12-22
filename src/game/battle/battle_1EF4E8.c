@@ -6,7 +6,7 @@
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 
-int func_001EF4E8(Actor *a, int *p, ScriptCtx *ctx)
+int Native_70bc_ChrWaitEffect7(Actor *a, int *p, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 
@@ -40,7 +40,7 @@ int Native_7063_WaitEffect8(Actor *ctx)
     return r;
 }
 
-int func_001EF618(Actor *a, int *p, ScriptCtx *ctx)
+int Native_70bd_ChrWaitEffect8(Actor *a, int *p, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
 

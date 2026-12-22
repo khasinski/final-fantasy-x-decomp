@@ -39,7 +39,7 @@ void func_01B03800(void) {
     if (!D_01B000E0)
         return;
     func_002DA610(0, 0);
-    channel = func_002DB6D8(2);
+    channel = sceDmaGetChan(2);
     func_01B02450(projection, view);
     actor = func_01B02810(-1);
     p = (Qword *)0x70000000;

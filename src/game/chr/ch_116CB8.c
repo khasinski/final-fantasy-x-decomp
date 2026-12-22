@@ -484,7 +484,7 @@ void *Ch_ClutGetOrgPtr(Chr *chr, s32 i)
     return tbl[i].source;
 }
 
-void rcefChgChrClut(Chr *chr)
+void Ch_ClutSetGray(Chr *chr)
 {
     int i, j;
     int n = Ch_ClutGetNb(chr);

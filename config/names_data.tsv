@@ -57,14 +57,14 @@ D_00580E00	sg_draw_vtex	steam	dataref-cooccurrence	low	steam@1303650 co-refs=2 p
 D_00580E04	sg_draw_norm	steam	dataref-cooccurrence	low	steam@1303654 co-refs=2 ps2refs=2 portrefs=4
 D_00580E48	TkEventMapInfo	switch	dataref-cooccurrence	low	switch@7139da1f70 co-refs=2 ps2refs=2 portrefs=3
 D_0058E3D8	atel_apad	switch	dataref-cooccurrence	medium	switch@7139d8c259 co-refs=34 ps2refs=35 portrefs=68
-D_0058E9E8	IsAtelTextureLoaded	steam	dataref-cooccurrence	high	steam@1327100 co-refs=9 ps2refs=9 portrefs=10
+D_0058E9E8	atelShapeSlots	ps2	agent-review	high	shape (sprite) slot array: brightness, alpha, position per slot
 D_0058F7F4	AtelShapeTextureAdrs	switch	dataref-cooccurrence	medium	switch@7139d8c730 co-refs=3 ps2refs=3 portrefs=4
 D_0058F933	atelmesbuf	switch	dataref-cooccurrence	medium	switch@7139d8aa10 co-refs=3 ps2refs=3 portrefs=7
 D_00597490	hdd_inst_info	steam	dataref-cooccurrence	medium	steam@112a509 co-refs=11 ps2refs=11 portrefs=36
 D_006625E8	g_MsSetDeath_NoDeathMotion	switch	dataref-cooccurrence	medium	switch@7139ae144c co-refs=3 ps2refs=3 portrefs=4
 D_00662618	ms_effect_from_magicfile	steam	dataref-cooccurrence	medium	steam@113335c co-refs=10 ps2refs=10 portrefs=14
 D_00662CB8	ZanmatoSep	switch	dataref-cooccurrence	high	switch@7139aeb3b0 co-refs=5 ps2refs=5 portrefs=5; steam@11363b0 co-refs=6 ps2refs=6 portrefs=22
-D_006632C0	InvokedFromSelectCursor	switch	dataref-cooccurrence	high	switch@713a521314 co-refs=20 ps2refs=23 portrefs=21
+D_006632C0	g_TOPktCursor	ps2	agent-review	high	GS packet write cursor of the TO menu code
 D_00668740	eternalcalm_cur_frame_count	switch	dataref-cooccurrence	medium	switch@713a4b3e20 co-refs=8 ps2refs=12 portrefs=11
 D_0066AB00	toSeparatorData	steam	dataref-cooccurrence	medium	steam@1869a70 co-refs=10 ps2refs=10 portrefs=30
 D_0068F0A8	gFontInfo	switch	dataref-cooccurrence	medium	switch@713a4dc990 co-refs=9 ps2refs=11 portrefs=28

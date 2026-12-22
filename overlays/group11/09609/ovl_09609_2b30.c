@@ -25,7 +25,7 @@ void func_01B02B30(s32 sym, s32 x, s32 y16, s32 w, s32 h, s32 rgb, s32 alpha) {
     s32 x0, x1, y0, y1;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     t = &D_01B00A58[sym];
     u0 = t->u;

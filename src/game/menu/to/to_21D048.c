@@ -834,13 +834,13 @@ void TOBtlSetDefaultCursorPos(void)
     }
 }
 
-void graphicGetTime(void)
+void TOBtlResetCursorQueue(void)
 {
     D_003249B8 = 0;
     func_002EF0D0(D_00692928, 0, 0x20);
 }
 
-void QuickConfigMenuDraw(void)
+void TOBtlDrawCursorQueue(void)
 {
     int i;
 
@@ -850,7 +850,7 @@ void QuickConfigMenuDraw(void)
     D_003249B8 = 0;
 }
 
-void func_0021F448(int a, s16 b, s16 c)
+void TOBtlAddCursorQueue(int a, s16 b, s16 c)
 {
     if (D_003249B8 < 4) {
         D_00692928[D_003249B8].h0 = a;

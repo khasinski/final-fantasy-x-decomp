@@ -24,7 +24,7 @@ void func_0013CAD0(Actor *s, ActorBind *e, int off) {
 void func_0013CAF0(int id, int slot, int off) {
     Actor *x = AtelGetBasicWork(id);
 
-    func_0013CAD0(x, get_ptr32_func(x, slot), off);
+    func_0013CAD0(x, AtelGetSlotBind(x, slot), off);
 }
 
 int func_0013CB48(Actor *s, ActorBind *e) {
@@ -76,7 +76,7 @@ u32 func_0013CC80(Actor *s, int i) {
     return table->operand;
 }
 
-int func_0013CCA0(int v) {
+int AtelCommandHasOperand(int v) {
     return v & 0x80;
 }
 
@@ -84,7 +84,7 @@ int AtelFetchCommandMain(int flag, u8 *p) {
     int c = p[0];
     int v;
 
-    if (func_0013CCA0(c) || flag) {
+    if (AtelCommandHasOperand(c) || flag) {
         c &= 0x7F;
         v = p[1] | (p[2] << 8);
     } else {
@@ -108,14 +108,14 @@ void func_0013CD40(Actor *s, ActorBind *e, int c) {
         ch = c & 0xFF;
     }
     pos = func_0013CB48(s, e);
-    step = func_0013CCA0(ch) ? 3 : 1;
+    step = AtelCommandHasOperand(ch) ? 3 : 1;
     func_0013CAD0(s, e, pos + step);
 }
 
 void func_0013CDC8(int id, int off) {
     Actor *x = AtelGetBasicWork(id);
 
-    func_0013CD40(x, get_ptr32_func(x, x->slotIdx), off);
+    func_0013CD40(x, AtelGetSlotBind(x, x->slotIdx), off);
 }
 
 void AtelPushStackFloat(Actor *a, ScriptCtx *ctx, float f) {
@@ -197,7 +197,7 @@ float AtelPopStackFloat(Actor *a, ScriptCtx *ctx) {
         char *fmt;
         int id;
         func_002EF240(D_0056A860);
-        b = get_ptr32_func(a, a->slotIdx);
+        b = AtelGetSlotBind(a, a->slotIdx);
         fmt = D_0056A878;
         id = a->id;
         a2 = func_0013CB48(a, b);
@@ -485,16 +485,16 @@ void Script_PushVarRef(Actor *a, ScriptCtx *ctx, int idx) {
     AtelPushStackInteger(a, ctx, base + AtelGetValueIncValue(kind) * n);
 }
 
-int func_0013D790(ScriptCtx *p) {
+int AtelGetStackCount(ScriptCtx *p) {
     return p->argc;
 }
 
-void func_0013D798(ScriptCtx *p, int v) {
+void AtelSetStackCount(ScriptCtx *p, int v) {
     p->argc = v;
 }
 
-void func_0013D7A0(ScriptCtx *p) {
-    func_0013D798(p, 0);
+void AtelClearStack(ScriptCtx *p) {
+    AtelSetStackCount(p, 0);
 }
 
 AtelSignal *AtelSearchReplySignal(Actor *a, ActorBind *op) {
@@ -1062,7 +1062,7 @@ done:;
 }
 
 int Atel_SetLevelTarget(Actor *a, int v) {
-    ActorBind *b = get_ptr32_func(a, a->slotIdx);
+    ActorBind *b = AtelGetSlotBind(a, a->slotIdx);
     ActorState *st = AtelGetPosWorkAdrs(AtelGetBasicWork(v));
 
     b->movement->targetActor = v;
@@ -1070,7 +1070,7 @@ int Atel_SetLevelTarget(Actor *a, int v) {
 }
 
 void Atel_TurnToPoint(Actor *a, float x, float y, float z) {
-    ActorRotation *s = get_ptr32_func(a, a->slotIdx)->rotation;
+    ActorRotation *s = AtelGetSlotBind(a, a->slotIdx)->rotation;
     ActorState *st = AtelGetPosWorkAdrs(a);
     float out[2];
 
@@ -1080,7 +1080,7 @@ void Atel_TurnToPoint(Actor *a, float x, float y, float z) {
 }
 
 int Atel_TurnToWorker(Actor *a, int v) {
-    ActorBind *b = get_ptr32_func(a, a->slotIdx);
+    ActorBind *b = AtelGetSlotBind(a, a->slotIdx);
     ActorState *st;
 
     b->rotation->targetActor = v;
@@ -1133,7 +1133,7 @@ void func_0013EC80(Actor *a, ActorBind *op_p)
         case ATEL_MOVE_ARC:
             if (a->character != 0) {
                 spd = 0.0f;
-                graphicPreviousLevelGetNameHash(a->character, st->x, st->y, st->z);
+                Ch_SetPos3_thunk(a->character, st->x, st->y, st->z);
             }
             break;
         }
@@ -1146,7 +1146,7 @@ void func_0013EC80(Actor *a, ActorBind *op_p)
         switch (a->bindingType) {
         case ATEL_BIND_CHARACTER:
             if (a->character != 0 && (s->flags & ATEL_MOVE_SNAP_POSITION)) {
-                graphicPreviousLevelGetNameHash(a->character, s->target.x, s->target.y, s->target.z);
+                Ch_SetPos3_thunk(a->character, s->target.x, s->target.y, s->target.z);
                 s->flags &= ~ATEL_MOVE_SNAP_POSITION;
             }
             break;
@@ -1760,7 +1760,7 @@ void Atel_ApplyPolarMove(Actor *a, ActorBind *op)
     case 3:
     case ATEL_BIND_GROUP:
     case ATEL_BIND_DOBJ:
-        bind = get_ptr32_func(a, a->slotIdx);
+        bind = AtelGetSlotBind(a, a->slotIdx);
         st = AtelGetPosWorkAdrs(a);
         speed = st->speed;
         if (a->bindingType != ATEL_BIND_GROUP && a->bindingType != ATEL_BIND_DOBJ) {
@@ -1801,7 +1801,7 @@ void func_00140468(Actor *a, ActorBind *op)
     if (a->character != 0 && (a->flags38.raw & 1)) {
         ActorState *pos = AtelGetPosWorkAdrs(a);
 
-        graphicPreviousLevelGetNameHash(a->character, pos->x, pos->y - 0.1f, pos->z);
+        Ch_SetPos3_thunk(a->character, pos->x, pos->y - 0.1f, pos->z);
         Ch_ClothReset(a->character);
         a->flags38.raw &= ~1;
     }
@@ -1993,7 +1993,7 @@ void Script_OpReq(u8 op, void *unused, Actor *a, ScriptCtx *ctx)
 }
 
 extern int D_0030B8C8[];
-int MsBattleCheck(void);
+int MsBattleCheck_thunk(void);
 int func_0013CA30(Actor *a, int n);
 int AtelGetPartyWorker(int id);
 int Script_Op7a(Actor *a, int id, int signalEntry);
@@ -2019,7 +2019,7 @@ int Script_Run(Actor *a, int mode, int cbFlag)
     }
     if (!(a->flags34.w & 4)) {
         if (!(a->flags34.w & 0x400000)) {
-            if (MsBattleCheck()) {
+            if (MsBattleCheck_thunk()) {
                 return 0;
             }
         }
@@ -2032,7 +2032,7 @@ int Script_Run(Actor *a, int mode, int cbFlag)
     }
 
     ctx = &a->stack;
-    bind = get_ptr32_func(a, a->slotIdx);
+    bind = AtelGetSlotBind(a, a->slotIdx);
     {
         float acc = a->frameAccumulator;
         acc += func_0013D818(a);
@@ -2088,13 +2088,13 @@ check_wait:
         }
         if (mode == 1) {
             if (!running) {
-                if (func_0013D790(ctx)) {
+                if (AtelGetStackCount(ctx)) {
                     flag10 = 0;
                 }
                 break;
             }
         } else {
-            if (!running && !func_0013D790(ctx)) {
+            if (!running && !AtelGetStackCount(ctx)) {
                 break;
             }
         }
@@ -2126,7 +2126,7 @@ check_wait:
                     advance = 1;
                     running = 1;
                     raw = savedOp;
-                    flg = func_0013CCA0((u8)raw);
+                    flg = AtelCommandHasOperand((u8)raw);
                     arg = AtelFetchCommandMain(flg, (u8 *)func_0013CBF8(a, bind)) & 0xFFFFFF;
                     op = raw & 0xFFFFFF7Fu;
                     op = (u8)op;
@@ -2817,7 +2817,7 @@ check_wait:
     }
 
 done:
-    bind = get_ptr32_func(a, a->slotIdx);
+    bind = AtelGetSlotBind(a, a->slotIdx);
     if (cbFlag) {
         D_0058E3D8->afterExec(a, bind);
     }

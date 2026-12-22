@@ -26,7 +26,7 @@ int Native_8028_BgSetScrBank(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float func_0018DCA8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8029_SceneGetAC(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_SceneGetAC();
 }
 
@@ -42,7 +42,7 @@ int func_0018DCC8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DD60(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_802b_SceneWaveDCStop(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019C758();
     return 1;
 }

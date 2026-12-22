@@ -379,7 +379,7 @@ extern s8 D_00662618;
 extern BattleEffectScript *D_0066261C;
 extern s32 D_00662620;
 extern struct Oef2Hdr *D_00662624;
-extern void *InvokedFromSelectCursor; /* GS display-list write cursor: lw, store packet words, sw advanced pointer (238 loads, 413 stores) */
+extern void *g_TOPktCursor; /* GS display-list write cursor: lw, store packet words, sw advanced pointer (238 loads, 413 stores) */
 extern Task *D_0069BE40;
 extern u8 D_0069BE54;
 extern Task *D_0069BE58;

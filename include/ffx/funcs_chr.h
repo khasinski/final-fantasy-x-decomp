@@ -2,7 +2,7 @@
 #define FFX_FUNCS_CHR_H
 
 /* ---- functions of the w0 chunks, 0x101CB0-0x1275E8 ---- */
-Chr *func_00102B98(s32 id);
+Chr *Ch_Allocate(s32 id);
 Chr *Ch_HandleFromId(s32 id);
 s32 Ch_SysGetNbUse(void);
 s32 Ch_GetName(Chr *chr);
@@ -137,7 +137,7 @@ void *chr_texanim_draw(int index, void *packet, int unused);
 void Ch_DrawSetSituation(Chr *chr, s8 v);
 s32 Ch_TextureSetImageBase(Chr *chr, s32 v, s32 w);
 s32 Ch_TextureSetClutBase(Chr *chr, s32 v, s32 w);
-void SaveDataIsScreenClosed(s32 v);
+void Sg_MenuSetReserve(s32 v);
 SgPointLight **Sg_PLightGetPtr(void);
 void func_0010D6D0(void);
 void Sg_PLightSetPos(s32 idx, s32 mask, float x, float y, float z);
@@ -203,7 +203,7 @@ void func_001105D8(Chr *chr, s32 v);
 s32 Ch_GetBodyHit(Chr *chr);
 s32 Ch_GetClip(Chr *chr);
 s32 Ch_EnClip(Chr *chr, s32 v);
-s32 graphicLevelGetNameHash(Chr *a, s32 b);
+s32 Ch_SetHideEvent(Chr *a, s32 b);
 s32 func_00110718(Chr *a, s32 b);
 s32 Ch_SetHideBattle(Chr *a, s32 b);
 s8 Ch_GetHide(Chr *chr);

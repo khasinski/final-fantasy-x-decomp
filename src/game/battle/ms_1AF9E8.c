@@ -712,7 +712,7 @@ int MsPlaceMonsters(void) {
         if (chr != 0) {
             MsGetChrBtlPos(i, v);
             n++;
-            graphicLevelGetNameHash(chr, 0);
+            Ch_SetHideEvent(chr, 0);
             Ch_SetPos3(chr, v[0], v[1], v[2]);
             if (c->fC7 == 0) {
                 MsSetChrVisibleAppear(i, 0);

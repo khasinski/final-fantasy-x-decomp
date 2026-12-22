@@ -7,7 +7,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-int func_0012C788(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00ca_PartyAdd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     MsSetSavePlyJoin(v, 1);
@@ -48,7 +48,7 @@ int Native_00cd_WorkerInParty(Actor *a) {
     return 0;
 }
 
-int func_0012C8E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00e7_PartySwapIn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     int w = AtelPopStackInteger(a, ctx);
 
@@ -59,7 +59,7 @@ int func_0012C8E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_0012C948(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00e6_PartyIsInSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
     int v[3];
     int i;
@@ -73,43 +73,43 @@ int func_0012C948(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-void func_0012C9B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_00ce_SetMovementDelay(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     a->movementDelayFrames = AtelPopStackInteger(a, ctx);
 }
 
-void func_0012C9E8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_00cf_SetScalar(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     a->scriptValues.scalar = AtelPopStackInteger(a, ctx);
 }
 
-int func_0012CA18(Actor *a) {
+int Native_00d0_GetScalar(Actor *a) {
     return a->scriptValues.scalar;
 }
 
-int func_0012CA20(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00d1_StopMoveAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
     return Native_0036_WorkerStopMoveAll(a, op, ctx);
 }
 
-int func_0012CA78(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00d2_StopTurnAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
     return Native_0037_WorkerStopTurnAll(a, op, ctx);
 }
 
-int func_0012CAD0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00d3_StopMove(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
-    return func_00128AB8(a, op, ctx);
+    return Native_0077_WorkerStopMove(a, op, ctx);
 }
 
-int func_0012CB28(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00d4_StopTurn(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
-    return func_00128B50(a, op, ctx);
+    return Native_0078_WorkerStopTurn(a, op, ctx);
 }
 
-void func_0012CB80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_00d5_VoiceStandby(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     op->args.v0 = AtelPopStackInteger(a, ctx);
 }
 
-int func_0012CBB0(void) {
+int Native_00d5_VoiceStandby_Poll(void) {
     int r = 0;
 
     if (GetCD()->f8(1) == 0 && TkSndReportStatus() == 0) {
@@ -123,7 +123,7 @@ int func_0012CBB0(void) {
     return r;
 }
 
-s32 func_0012CC18(Actor *a, s32 *p, ScriptCtx *ctx)
+s32 Native_00d5_VoiceStandby_Result(Actor *a, s32 *p, ScriptCtx *ctx)
 {
     s32 v = *p;
 
@@ -133,13 +133,13 @@ s32 func_0012CC18(Actor *a, s32 *p, ScriptCtx *ctx)
     return 0;
 }
 
-void func_0012CC50(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_024e_SetVoiceWait(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     EvGameState *g = AtelGetCurCtrlWork();
 
     g->w214 = AtelPopStackInteger(a, ctx);
 }
 
-void func_0012CCA0(Actor *a, AtelOpState *op)
+void Native_00d6_VoiceStart(Actor *a, AtelOpState *op)
 {
     EvGameState *g = AtelGetCurCtrlWork();
     int v;
@@ -156,7 +156,7 @@ void func_0012CCA0(Actor *a, AtelOpState *op)
     g->w214 = -1;
 }
 
-int func_0012CD10(Actor *a, AtelOpState *op)
+int Native_00d6_VoiceStart_Poll(Actor *a, AtelOpState *op)
 {
     int r = 0;
     SysVt *cd = GetCD();
@@ -178,24 +178,24 @@ int func_0012CD10(Actor *a, AtelOpState *op)
     return r;
 }
 
-s32 func_0012CDD8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_00d6_VoiceStart_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    s32 v = AtelGetVagStreamVolume();
+    s32 v = AtelGetVoicePan();
 
-    SndStartStream2(v, AtelGetVoicePan());
+    SndStartStream2(v, AtelGetVagStreamVolume());
     return 0;
 }
 
-int func_0012CE18(void) {
+int Native_00d7_VoiceStop(void) {
     SndStopStream();
     return 0;
 }
 
-int func_0012CE38(void) {
+int Native_00d8_VoiceIsPlaying(void) {
     return SndGetStreamState() != 0;
 }
 
-int func_0012CE58(void)
+int Native_00d9_SoundWait(void)
 {
     int r;
 

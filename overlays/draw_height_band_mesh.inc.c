@@ -111,7 +111,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     func_0010D4D8(character, -1);
     func_002DA610(0, 0);
     DEPTH_PARAMS(depth, fogColor);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     out = BASE;
     out->q = 0;
     out->w[0] = 0x70000006;

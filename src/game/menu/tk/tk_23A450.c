@@ -475,7 +475,7 @@ void MenuShop_DrawRows(Task *task, int mode, int firstRow, int dx, int dy, ShopS
     {
         MenuShop_DrawRow(task, x, y, i + firstRow, mode, items);
         i += 1;
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
         y += 0x20;
     } while (i < 0xB);
 }
@@ -596,7 +596,7 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
             func_00226C78(x + 0xD3, y + 6, func_001BFE30(e->h0), 0);
             func_00226890(e->h0, x, y, 0);
         }
-        graphicUiRemapY2_int();
+        TkMn2DrawKickSyncPacket2_int();
     }
 }
 
@@ -611,7 +611,7 @@ void MenuItem_DrawRowPairs(Task *t, int b, int page, int x, int y)
         MenuItem_DrawRow(t, x + D_00694138[0], y, l, b);
         l += 2;
         MenuItem_DrawRow(t, x + D_00694140, y, r, b);
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
         y += 0x20;
         r += 2;
     }

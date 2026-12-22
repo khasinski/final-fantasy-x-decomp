@@ -20,7 +20,7 @@ extern Quad32 *_to_TOAdpWords4(void *, int, int, int, int) __asm__("TOAdpWords4"
 /* DEBT(TYPE): declared int without a return value; a void callee would be tail-called by TOCtrlPkt */
 int TOOpenPktbuff(void)
 {
-    InvokedFromSelectCursor = _to_pkt_buf;
+    g_TOPktCursor = _to_pkt_buf;
     GIF_CUR()->ul128 = 0;
     GIF_CUR()->ui32[0] = 0x70000000;
     GIF_NEXT();
@@ -31,7 +31,7 @@ int TOOpenPktbuff(void)
 void TOClosePktbuff(void)
 {
     u32 *buf = _to_pkt_buf;
-    int n = ((char *)InvokedFromSelectCursor - (char *)buf) >> 4;
+    int n = ((char *)g_TOPktCursor - (char *)buf) >> 4;
 
     buf[0] |= n - 1;
     buf[7] = (n - 2) | 0x50000000;
@@ -39,7 +39,7 @@ void TOClosePktbuff(void)
 
 void TODrawKick(void)
 {
-    if ((((char *)InvokedFromSelectCursor - (char *)_to_pkt_buf) >> 4) >= 3) {
+    if ((((char *)g_TOPktCursor - (char *)_to_pkt_buf) >> 4) >= 3) {
         FlushCache(0);
         func_002DA610_int(0, 0);
         sceDmaSend(D_006632B0, _to_pkt_buf);
@@ -51,7 +51,7 @@ void TODrawKick(void)
 int TOCtrlPkt(void)
 {
     if (D_0032363C != 0) {
-        if (!(InvokedFromSelectCursor < (void *)D_006632BC)) {
+        if (!(g_TOPktCursor < (void *)D_006632BC)) {
             TOClosePktbuff();
             TODrawKick();
             return TOOpenPktbuff();
@@ -61,7 +61,7 @@ int TOCtrlPkt(void)
 
 void *func_001EFA88(void)
 {
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001EFA98(void)
@@ -106,10 +106,10 @@ void TOMakePktSampleBlueWindowXY2(int x0, int y0, int x1, int y1)
     GIF_CUR()->ul64[1] = 0x441441E;
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
-    locNameTmpSetLanguage(0x10, 0x10, 0x70, 0x58);
+    TOGsWords4(0x10, 0x10, 0x70, 0x58);
     func_001FB678(x0, y0);
     func_001FB678(x1, y0);
-    locNameTmpSetLanguage(0x50, 0x50, 0x50, 0x60);
+    TOGsWords4(0x50, 0x50, 0x50, 0x60);
     func_001FB678(x0, y1);
     func_001FB678(x1, y1);
     TOCtrlPkt();
@@ -135,7 +135,7 @@ void func_001EFDF8(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB678(x0, y0);
     func_001FB678(x1, y1);
     TOCtrlPkt();
@@ -148,7 +148,7 @@ void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB678(x, y);
     func_001FB678(x + w, y + h);
     TOCtrlPkt();
@@ -160,7 +160,7 @@ void TOMakePktDirectBoxXYWH(int x, int y, int w, int h, int r, int g, int b, int
     GIF_CUR()->ul64[1] = 0x441E;
     GIF_NEXT();
     func_001FB358(1, 1, 0, 0, 0, 0, 0, 0);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB678(x, y);
     func_001FB678(x + w, y + h);
     TOCtrlPkt();
@@ -173,7 +173,7 @@ void func_001F0108(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB678(x0, y0);
     func_001FB678(x1, y1);
     TOCtrlPkt();
@@ -186,7 +186,7 @@ void func_001F0218(int x, int y, int w, int h, int r, int g, int b, int a)
     GIF_NEXT();
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
-    locNameTmpSetLanguage(r, g, b, a);
+    TOGsWords4(r, g, b, a);
     func_001FB678(x, y);
     func_001FB678(x + w, y + h);
     TOCtrlPkt();
@@ -307,7 +307,7 @@ void TOMakePktMovieFont1612Font(TextItem *it, R4CharInfo *ci)
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, col, 0, 0, 0, 1);
     func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, col, 0, 0, row * 2 + ci->h4, 0);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], 0x60);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], 0x60);
     func_001FB550(ci->h6, ci->h8);
     func_001FB6B0(it->box.x0, it->box.y0 + ci->hE, 1);
     func_001FB550(ci->hA, ci->hC);
@@ -334,7 +334,7 @@ void func_001F0A20(TextItem *it, R4CharInfo *ci)
     GIF_AD(SCE_GS_SET_TEX0(ci->h0, 2, ci->h2, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->h4, 0), 6);
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB358(1, 7, 0, 0, 0, 0, 0, 0);
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x28);
+    TOGsWords4(0x80, 0x80, 0x80, 0x28);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
         func_001FB550(ci->h6, ci->h8);
@@ -382,7 +382,7 @@ void TOMakePktFont1612Font(TextItem *it, R4CharInfo *ci)
     }
     func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, cbp, 0, 0, 0, 1);
     func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, cbp, 0, 0, pal * 2 + ci->h4, 0);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     func_001FB550(ci->h6, ci->h8);
     func_001FB6B0(it->box.x0, it->box.y0 + ci->hE, 1);
     func_001FB550(ci->hA, ci->hC);
@@ -405,7 +405,7 @@ void func_001F0EC0(TextItem *it, R4CharInfo *ci)
     }
     func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, cbp, 0, 0, 0, 1);
     func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, cbp, 0, 0, pal * 2 + ci->h4, 0);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     func_001FB550(ci->h6, ci->h8);
     func_001FB6B0(it->box.x0, it->box.y0 + ci->hE, 1);
     func_001FB550(ci->hA, ci->hC);
@@ -418,7 +418,7 @@ void TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *ci)
     GIF_AD(0x70AB400000008001UL, 0x043431EEUL);
     GIF_AD(0x4005D7869D308000UL | ci->h0, 6);
     GIF_AD(SCE_GS_SET_TEX0(ci->h0, 2, ci->h2, 7, 10, 1, 0, 0x2EBC, 0, 0, ((it->f13 >> 4) << 1) + ci->h4, 0), 6);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_CUR()->ui32[0] = (ci->h6 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->h8 << 4) + 8;
     GIF_NEXT();
@@ -438,7 +438,7 @@ void func_001F11E0(TextItem *it, R4CharInfo *ci)
     TOGsALPHA(0, 1, 0, 1, 0x80);
     func_001FB358(1, 7, 0, 0, 0, 0, 0, 1);
     func_001FB468(0, 0, 1, 0, 0, 0, 0);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_CUR()->ui32[0] = (ci->h6 << 4) + 8;
     GIF_CUR()->ui32[1] = (ci->h8 << 4) + 8;
     GIF_NEXT();
@@ -457,7 +457,7 @@ void func_001F1408(TextItem *it, R4CharInfo *ci)
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
     GIF_AD(0x2005D7869D308000UL | ci->h0, 6);
     GIF_AD(SCE_GS_SET_TEX0(ci->h0, 2, ci->h2, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->h4, 0), 6);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
         func_001FB550(ci->h6, ci->h8);
@@ -476,7 +476,7 @@ void func_001F1630(TextItem *it, R4CharInfo *ci)
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
     GIF_AD(0x2005D7869D308000UL | ci->h0, 6);
     GIF_AD(SCE_GS_SET_TEX0(ci->h0, 2, ci->h2, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->h4, 0), 6);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x40AF40000000800AUL, 0x4343UL);
     for (i = 0; i < 10; i++) {
         func_001FB550(ci->h6, ci->h8);
@@ -499,7 +499,7 @@ void func_001F1850(TextItem *it, R4CharInfo *ci)
     }
     func_001FB3C0(ci->h0, 2, 0x13, 7, 0xA, 1, 0, col, 0, 0, 0, 1);
     func_001FB3C0(ci->h0, 2, ci->h2, 7, 0xA, 1, 0, col, 0, 0, row * 2 + ci->h4, 0);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     func_001FB588(ci->h6, 8, ci->h8, 8);
     func_001FB6B0(it->box.x0 + 5, it->box.y0 + ci->hE, 1);
     func_001FB588(ci->hA, -4, ci->h8, 8);
@@ -519,7 +519,7 @@ void func_001F1A48(TextItem *it, R4CharInfo *ci)
     GIF_AD(0x30AF400000008001UL, 0x01EEUL);
     GIF_AD(0x2005D7869D308000UL | ci->h0, 6);
     GIF_AD(SCE_GS_SET_TEX0(ci->h0, 2, ci->h2, 7, 10, 1, 0, 0x2EB8, 0, 0, ((it->f13 >> 4) << 1) + ci->h4, 0), 6);
-    locNameTmpSetLanguage(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
+    TOGsWords4(it->col.c[0], it->col.c[1], it->col.c[2], it->col.c[3]);
     GIF_AD(0x80AE40000000800AUL, 0x43434343UL);
     for (i = 0; i < 10; i++) {
         func_001FB588(ci->h6, 8, ci->h8, 8);

@@ -10,7 +10,7 @@
 #include "ffx/platform_libc_ext.h"
 
 unsigned long GsPutIMR(unsigned long mask);
-int func_002F8E08(int irq);
+int DisableIntc(int irq);
 void RemoveIntcHandler(int irq, int id);
 void SetGsCrt(int interlace, int omode, int ffmode);
 
@@ -32,7 +32,7 @@ void sceGsResetGraph(int mode, int interlace, int omode, int ffmode)
         GsPutIMR(0xFF00);
         gp->ffmode = (ffmode != 0);
         if (gp->vimode != 0) {
-            func_002F8E08(2);
+            DisableIntc(2);
             RemoveIntcHandler(2, gp->vblank_id);
             gp->vimode = 0;
             gp->vblank_id = 0;

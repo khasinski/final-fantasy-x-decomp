@@ -104,7 +104,7 @@ int AtelSndTransSepSPKDataGroup(ScrBlobQ *a, AtelSepHeader *b, int c)
     return r;
 }
 
-void func_00149200(void)
+void AtelClearSepLoadCount(void)
 {
     D_0030B8C4 = 0;
 }
@@ -147,7 +147,7 @@ int AtelGetHyoukaMenuEnable(void) {
     if (TkGetTGS() != 0) {
         enable = 0;
     }
-    if (MsBattleCheck() != 0) {
+    if (MsBattleCheck_thunk() != 0) {
         enable = 0;
     } else if ((D_0058E3D8->flags.u & 0x87200403) != 3) {
         enable = 0;
@@ -508,7 +508,7 @@ void AtelExecEventSound(void)
     flags = D_0058E3D8->flags.u;
     if ((flags & 1) && (D_0058E3D8->script != 0))
     {
-        if (((flags & 0x03000008) == 8) && (MsBattleCheck() == 0))
+        if (((flags & 0x03000008) == 8) && (MsBattleCheck_thunk() == 0))
         {
             table = func_00139228(D_0058E3D8->script);
             context = D_0058E3D8->activeFrames;
@@ -610,7 +610,7 @@ s32 AtelPopMember(void)
     return prev;
 }
 
-u8 func_0014A330(void)
+u8 AtelIsPartyBackupValid(void)
 {
     return TkGetSaveEventAddress()->partyBackup.valid;
 }
@@ -783,11 +783,11 @@ void TkChPatchM160(Chr *chr, int v)
 {
     if (chr != 0) {
         if (v != 0) {
-            graphicCharacterInstanceSetMeshSegmentAlpha(chr, 1, 1);
-            graphicCharacterInstanceSetMeshSegmentAlpha(chr, 2, 0);
+            Ch_ModelSetHide(chr, 1, 1);
+            Ch_ModelSetHide(chr, 2, 0);
         } else {
-            graphicCharacterInstanceSetMeshSegmentAlpha(chr, 1, 0);
-            graphicCharacterInstanceSetMeshSegmentAlpha(chr, 2, 1);
+            Ch_ModelSetHide(chr, 1, 0);
+            Ch_ModelSetHide(chr, 2, 1);
         }
     }
 }
@@ -807,7 +807,7 @@ void TkChSetBattleChrNum(Actor *a)
 
 Chr *TkCh_Allocate(int id)
 {
-    Chr *c = func_00102B98(id);
+    Chr *c = Ch_Allocate(id);
 
     ChN_ReadSystemMGRP(id, 0);
     if (c && id == 3) {
@@ -834,7 +834,7 @@ void TkCh_BindToElem(s32 a, Chr *b, Chr *c, s32 d, s32 e)
         {
             if (e == 0)
             {
-                graphicCharacterInstanceSetMeshSegmentAlpha(c, 1, 1);
+                Ch_ModelSetHide(c, 1, 1);
             }
         }
     }
@@ -845,7 +845,7 @@ void func_0014A9D8(int id)
 {
     Actor *a = AtelGetBasicWork(id);
 
-    get_ptr32_func(a, a->slotIdx);
+    AtelGetSlotBind(a, a->slotIdx);
 }
 
 void AtelAllClearEffectFlag(void)
@@ -917,7 +917,7 @@ u8 AtelGetAlbhedRikku(void)
     return TkGetSaveEventAddress()->alternatePortrait;
 }
 
-void func_0014ABD0(int v)
+void AtelSetAlternatePortrait(int v)
 {
     SaveData *r;
 
@@ -987,7 +987,7 @@ int func_0014AD28(int a)
     return MsEventEffectRead(a);
 }
 
-void func_0014AD58(int v)
+void AtelSetWaterBattleEffect(int v)
 {
     SaveData *r;
 
@@ -998,7 +998,7 @@ void func_0014AD58(int v)
     r->waterBattleEffect = v;
 }
 
-int func_0014AD88(void)
+int AtelGetWaterBattleEffect(void)
 {
     return TkGetSaveEventAddress()->waterBattleEffect;
 }
@@ -1066,7 +1066,7 @@ void TkCh_Dispose(Chr *v)
     }
 }
 
-void func_0014AEF8(u16 v)
+void AtelSetSphereMonitor(u16 v)
 {
     TkGetSaveEventAddress()->sphereMonitor = v;
 }
@@ -1154,7 +1154,7 @@ void AtelBindElemOff(Actor *actor, s32 index)
     if ((index == 0) && (actor->bindingId == 7)) {
         attached = actor->character;
         if (attached != 0) {
-            graphicCharacterInstanceSetMeshSegmentAlpha(attached, 1, 0);
+            Ch_ModelSetHide(attached, 1, 0);
         }
     }
     actor->attachmentMask &= ~(1 << index);

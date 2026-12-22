@@ -103,7 +103,7 @@ extern int SCENE_ENABLE_PART_A, SCENE_ENABLE_PART_B;
 #endif
 extern Actor SCENE_EXTRA_ACTOR, SCENE_AUX_ACTORS[];
 extern u8 SCENE_BLACK[];
-extern void SCENE_RESET_SCRIPT(void), graphicCharacterInstanceSetMeshSegmentAlpha(int, int, int),
+extern void SCENE_RESET_SCRIPT(void), Ch_ModelSetHide(int, int, int),
     yiRenderDisable(int), yiGetBackColor(void *);
 extern void SCENE_HIDE_TARGETS(Actor *, int), SCENE_SHOW_ACTOR(Actor *, int),
     SCENE_SHOW_ACTORS(Actor *, int, int);
@@ -138,10 +138,10 @@ extern void SCENE_TARGET_CIRCLE(Actor *, int, float *, u16, u16, float), SCENE_P
 extern int FFXGetLang(void), func_001C5E90(int, int, int);
 extern float func_001ACED8(void);
 #define SET_MODEL_PARTS(on) \
-    graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 4, on); \
-    graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 5, on); \
-    graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 6, on); \
-    graphicCharacterInstanceSetMeshSegmentAlpha(SCENE_TARGETS[0].model, 7, on)
+    Ch_ModelSetHide(SCENE_TARGETS[0].model, 4, on); \
+    Ch_ModelSetHide(SCENE_TARGETS[0].model, 5, on); \
+    Ch_ModelSetHide(SCENE_TARGETS[0].model, 6, on); \
+    Ch_ModelSetHide(SCENE_TARGETS[0].model, 7, on)
 /* Frees one of the storm's flight or ascent objects: the object address is taken after the environment store. */
 #define freeParticle(object) \
     { \

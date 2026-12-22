@@ -7,7 +7,7 @@
 
 double atof(const char *s)
 {
-    return func_002F1D20(s, 0);
+    return strtod(s, 0);
 }
 
 int func_002ED098(const char *s)

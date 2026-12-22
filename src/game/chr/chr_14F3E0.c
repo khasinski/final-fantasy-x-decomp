@@ -9,12 +9,12 @@
 void func_0014F3E0(void) {
 }
 
-int func_0014F3E8(void)
+int Native_4000_Empty(void)
 {
     return 0;
 }
 
-int func_0014F3F0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4003_Flash(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     int v2;
@@ -27,13 +27,13 @@ int func_0014F3F0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_0014F488(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4004_FadeIn(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Sg_Fade_Common(AtelPopStackInteger(a, ctx), 1, 0);
     return 0;
 }
 
-int func_0014F4B8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4005_FadeOut(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Sg_Fade_Common(AtelPopStackInteger(a, ctx), 0, 0);
     return 0;
@@ -51,13 +51,13 @@ int Native_4007_FadeOutWhite(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_0014F548(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_400a_MotionBlur(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Sg_Blur(AtelPopStackInteger(a, ctx));
     return 0;
 }
 
-int func_0014F570(void)
+int Native_400b_FadeReset(void)
 {
     Sg_FadeReset();
     return 0;
@@ -96,10 +96,10 @@ int Native_400c_FilterReset(void) {
     return 0;
 }
 
-void func_0014F6E0(void) {
+void Native_400d_FadeWait(void) {
 }
 
-int func_0014F6E8(void)
+int Native_400d_FadeWait_Poll(void)
 {
     return func_00117FF8() == 0;
 }

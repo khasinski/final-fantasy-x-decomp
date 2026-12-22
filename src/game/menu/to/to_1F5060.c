@@ -88,43 +88,43 @@ void *func_001F54B0(void *list, int id, int x, int y, int d)
 
 void func_001F5538(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5060(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = func_001F5060(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
 }
 
 void func_001F5580(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TOAdpMenuIconItemAbmap(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpMenuIconItemAbmap(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
 }
 
 void func_001F55C8(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5290(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = func_001F5290(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
 }
 
 void func_001F5610(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5380(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = func_001F5380(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
 }
 
 void func_001F5658(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TOAdpMenuIconImportantName(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpMenuIconImportantName(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
 }
 
 void func_001F56A0(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F54B0(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = func_001F54B0(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
 }
 
 void TOMkpSetEnvSubFont(void)
 {
-    InvokedFromSelectCursor = func_001F5718(InvokedFromSelectCursor);
+    g_TOPktCursor = func_001F5718(g_TOPktCursor);
     TOCtrlPkt();
 }
 
@@ -143,25 +143,25 @@ void *func_001F5718(void *list)
 
 void func_001F5790(u8 *a, int b, int c)
 {
-    InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = func_001F5918(g_TOPktCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F57E8(u8 *a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = func_001F5918(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F5848(u8 *a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
+    g_TOPktCursor = func_001F5918(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
     TOCtrlPkt();
 }
 
 void func_001F58A8(u8 *a, int b, int c, int d, int e, int f, int g, int h)
 {
-    InvokedFromSelectCursor = func_001F5918(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
+    g_TOPktCursor = func_001F5918(g_TOPktCursor, a, b, c, d, e, f, g, h);
     TOCtrlPkt();
 }
 
@@ -217,36 +217,36 @@ void *func_001F59F0(void *list, u8 *s, int x, int y, int a, int r, int g, int b,
 
 void TOMkpEasyStrFontM(char *a, int b, int c)
 {
-    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = TOAdpStrFontM(g_TOPktCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F5D08(char *a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = TOAdpStrFontM(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F5D68(char *a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
+    g_TOPktCursor = TOAdpStrFontM(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
     TOCtrlPkt();
 }
 
 void func_001F5DC8(char *a, int b, int c, int d, int e, int f, int g, int h)
 {
-    InvokedFromSelectCursor = TOAdpStrFontM(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
+    g_TOPktCursor = TOAdpStrFontM(g_TOPktCursor, a, b, c, d, e, f, g, h);
     TOCtrlPkt();
 }
 
 void func_001F5E38(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F5EC8(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = func_001F5EC8(g_TOPktCursor, a, b, c, d);
 }
 
 void TOMkpValueFontMClutRight(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TOAdpValueFontMClutRight(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpValueFontMClutRight(g_TOPktCursor, a, b, c, d);
 }
 
 void *func_001F5EC8(void *list, int n, int x, int y, int d)
@@ -280,7 +280,7 @@ void *TOAdpStrFontM(void *list, char *s, int x, int y, int a, int b, int c, int 
 
 void func_001F60B0(char *a, int b, int c)
 {
-    InvokedFromSelectCursor = TOAdpFontM_ASCII(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = TOAdpFontM_ASCII(g_TOPktCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
@@ -315,7 +315,7 @@ void *TOAdpFontM_ASCII(void *list, char *s, int x, int y, int a, int r, int g, i
 
 void func_001F63B8(int a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TOAdpValueFont3d80(InvokedFromSelectCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpValueFont3d80(g_TOPktCursor, a, b, c, d);
 }
 
 void *TOAdpValueFont3d80(void *list, int n, int x, int y, int d)
@@ -329,25 +329,25 @@ void *TOAdpValueFont3d80(void *list, int n, int x, int y, int d)
 
 void func_001F64A0(char *a, int b, int c)
 {
-    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = TODrawFont3d80String(g_TOPktCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F64F8(char *a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = TODrawFont3d80String(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F6558(char *a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
+    g_TOPktCursor = TODrawFont3d80String(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
     TOCtrlPkt();
 }
 
 void func_001F65B8(char *a, int b, int c, int d, int e, int f, int g, int h)
 {
-    InvokedFromSelectCursor = TODrawFont3d80String(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
+    g_TOPktCursor = TODrawFont3d80String(g_TOPktCursor, a, b, c, d, e, f, g, h);
     TOCtrlPkt();
 }
 
@@ -394,25 +394,25 @@ void *TODrawFont3d80Glyph(void *list, char *s, int x, int y, int a, int r, int g
 
 void func_001F6990(char *a, int b, int c)
 {
-    InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = func_001F6B18(g_TOPktCursor, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F69E8(char *a, int b, int c, int d)
 {
-    InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = func_001F6B18(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
     TOCtrlPkt();
 }
 
 void func_001F6A48(char *a, int b, int c, int d, int e)
 {
-    InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
+    g_TOPktCursor = func_001F6B18(g_TOPktCursor, a, b, c, d, 0x80, 0x80, 0x80, e);
     TOCtrlPkt();
 }
 
 void func_001F6AA8(char *a, int b, int c, int d, int e, int f, int g, int h)
 {
-    InvokedFromSelectCursor = func_001F6B18(InvokedFromSelectCursor, a, b, c, d, e, f, g, h);
+    g_TOPktCursor = func_001F6B18(g_TOPktCursor, a, b, c, d, e, f, g, h);
     TOCtrlPkt();
 }
 
@@ -479,7 +479,7 @@ s32 func_001F6EC0(void)
 
 void *func_001F6EC8(void *list)
 {
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x1000000000008005UL;
     GIF_CUR()->ul64[1] = 0xE;
     GIF_NEXT();
@@ -488,7 +488,7 @@ void *func_001F6EC8(void *list)
     GIF_AD(0, 0x08);
     GIF_AD(0x8000000044UL, 0x42);
     GIF_AD(0xF, 0x47);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F6F88(void *list, int x0, int y0, int x1, int y1)
@@ -496,7 +496,7 @@ void *func_001F6F88(void *list, int x0, int y0, int x1, int y1)
     int ww;
     int hh;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x1000000000000006UL;
     GIF_CUR()->ul64[1] = 0xE;
     GIF_NEXT();
@@ -512,61 +512,61 @@ void *func_001F6F88(void *list, int x0, int y0, int x1, int y1)
     ww = (x1 - x0) - 0x22;
     hh = (y1 - y0) - 0x14;
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x88, 0);
     func_001FB678(x0, y0);
     func_001FB550(0x99, 0xA);
     func_001FB678(x0 + 0x11, y0 + 0xA);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x99, 0);
     func_001FB678(x0 + 0x11, y0);
     func_001FB550(0x9C, 0xA);
     func_001FB678(x0 + 0x11 + ww, y0 + 0xA);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x9D, 0);
     func_001FB678(x0 + 0x11 + ww, y0);
     func_001FB550(0xAE, 0xA);
     func_001FB678(x0 + 0x11 + ww + 0x11, y0 + 0xA);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x88, 0xA);
     func_001FB678(x0, y0 + 0xA);
     func_001FB550(0x99, 0xD);
     func_001FB678(x0 + 0x11, y0 + 0xA + hh);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x99, 0xA);
     func_001FB678(x0 + 0x11, y0 + 0xA);
     func_001FB550(0x9C, 0xD);
     func_001FB678(x0 + 0x11 + ww, y0 + 0xA + hh);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x9D, 0xA);
     func_001FB678(x0 + 0x11 + ww, y0 + 0xA);
     func_001FB550(0xAE, 0xD);
     func_001FB678(x0 + 0x11 + ww + 0x11, y0 + 0xA + hh);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x88, 0xE);
     func_001FB678(x0, y0 + 0xA + hh);
     func_001FB550(0x99, 0x18);
     func_001FB678(x0 + 0x11, y0 + 0xA + hh + 0xA);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x99, 0xE);
     func_001FB678(x0 + 0x11, y0 + 0xA + hh);
     func_001FB550(0x9C, 0x18);
     func_001FB678(x0 + 0x11 + ww, y0 + 0xA + hh + 0xA);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x9D, 0xE);
     func_001FB678(x0 + 0x11 + ww, y0 + 0xA + hh);
     func_001FB550(0xAE, 0x18);
     func_001FB678(x0 + 0x11 + ww + 0x11, y0 + 0xA + hh + 0xA);
 
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F7378(void *list, int x0, int y0, int x1, int y1)
@@ -574,7 +574,7 @@ void *func_001F7378(void *list, int x0, int y0, int x1, int y1)
     int ww;
     int hh;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x1000000000000006UL;
     GIF_CUR()->ul64[1] = 0xE;
     GIF_NEXT();
@@ -590,61 +590,61 @@ void *func_001F7378(void *list, int x0, int y0, int x1, int y1)
     ww = (x1 - x0) - 0x11;
     hh = (y1 - y0) - 0x11;
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x93, 0x98);
     func_001FB678(x0, y0);
     func_001FB550(0x9B, 0xA0);
     func_001FB678(x0 + 8, y0 + 8);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x9B, 0x98);
     func_001FB678(x0 + 8, y0);
     func_001FB550(0xA0, 0xA0);
     func_001FB678(x0 + 8 + ww, y0 + 8);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xA0, 0x98);
     func_001FB678(x0 + 8 + ww, y0);
     func_001FB550(0xA9, 0xA0);
     func_001FB678(x0 + 8 + ww + 9, y0 + 8);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x93, 0xA0);
     func_001FB678(x0, y0 + 8);
     func_001FB550(0x9B, 0xA3);
     func_001FB678(x0 + 8, y0 + 8 + hh);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x9B, 0xA0);
     func_001FB678(x0 + 8, y0 + 8);
     func_001FB550(0xA0, 0xA3);
     func_001FB678(x0 + 8 + ww, y0 + 8 + hh);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xA0, 0xA0);
     func_001FB678(x0 + 8 + ww, y0 + 8);
     func_001FB550(0xA9, 0xA3);
     func_001FB678(x0 + 8 + ww + 9, y0 + 8 + hh);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x93, 0xA3);
     func_001FB678(x0, y0 + 8 + hh);
     func_001FB550(0x9B, 0xAC);
     func_001FB678(x0 + 8, y0 + 8 + hh + 9);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0x9B, 0xA3);
     func_001FB678(x0 + 8, y0 + 8 + hh);
     func_001FB550(0xA0, 0xAC);
     func_001FB678(x0 + 8 + ww, y0 + 8 + hh + 9);
 
-    locNameTmpSetLanguage(0x80, 0x80, 0x80, 0x80);
+    TOGsWords4(0x80, 0x80, 0x80, 0x80);
     func_001FB550(0xA0, 0xA3);
     func_001FB678(x0 + 8 + ww, y0 + 8 + hh);
     func_001FB550(0xA9, 0xAC);
     func_001FB678(x0 + 8 + ww + 9, y0 + 8 + hh + 9);
 
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 extern R4CharInfo D_00323930;
@@ -657,7 +657,7 @@ void *func_001F7798(void *list, u8 *a, int b, int c)
 
     func_002EF0D0(glyph, 0, 0x20);
     func_002EF0D0(&D_00323918, 0, 0x14);
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     it = &D_00323918;
     it->box.x0 = b;
     it->box.y0 = c;
@@ -671,7 +671,7 @@ void *func_001F7798(void *list, u8 *a, int b, int c)
     func_001F11E0(it, glyph);
     func_001F0EC0(it, glyph);
     it->box.x0 += glyph->h10 + 2;
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F7898(void *list, u8 *a, int b, int c)
@@ -697,7 +697,7 @@ void *func_001F7920(void *list, u8 *s, int x, int y, int style, int r, int g, in
 
     func_002EF0D0(glyph, 0, 0x20);
     func_002EF0D0(it, 0, 0x14);
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     it->box.x0 = rx;
     it->box.y0 = y;
     it->col.c[0] = r;
@@ -724,14 +724,14 @@ void *func_001F7920(void *list, u8 *s, int x, int y, int style, int r, int g, in
                 }
             }
             if (*s == 11) {
-                *(void *volatile *)&InvokedFromSelectCursor = func_001F9D50(InvokedFromSelectCursor, s[1], it->box.x0, it->box.y0);
+                *(void *volatile *)&g_TOPktCursor = func_001F9D50(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
                 it->box.x0 += 0x16;
             }
             break;
         }
         s = TOSkipCode(s);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F7B38(void *list, int a, u8 *b, int c, int d)
@@ -758,7 +758,7 @@ void *func_001F7BC8(void *list, int a1, u8 *s, int x, int y, int style, int r, i
 
     func_002EF0D0(glyph, 0, 0x20);
     func_002EF0D0(it, 0, 0x14);
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     it->box.x0 = x;
     it->box.y0 = y;
     it->col.c[0] = r;
@@ -792,7 +792,7 @@ void *func_001F7BC8(void *list, int a1, u8 *s, int x, int y, int style, int r, i
                     it->f13 = (it->f13 & 0xF) | ((s[1] & 0xF0) - 0x40);
                 }
             } else if (*s == 11) {
-                InvokedFromSelectCursor = func_001F9D50(InvokedFromSelectCursor, s[1], it->box.x0, it->box.y0);
+                g_TOPktCursor = func_001F9D50(g_TOPktCursor, s[1], it->box.x0, it->box.y0);
                 it->box.x0 += 0x16;
             }
             break;
@@ -802,7 +802,7 @@ void *func_001F7BC8(void *list, int a1, u8 *s, int x, int y, int style, int r, i
         }
         s = TOSkipCode(s);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
@@ -813,7 +813,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
     func_002EF0D0(glyph, 0, 0x20);
     s = TOGetChangeMacroAddress(a0, s);
     if (s == 0) {
-        return InvokedFromSelectCursor;
+        return g_TOPktCursor;
     }
     while ((c = *s) != 0) {
         if (c == 7) {
@@ -837,7 +837,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
             }
         }
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F7FC0(void *list, void *p, int x, int y, int style)
@@ -849,7 +849,7 @@ void *func_001F7FC0(void *list, void *p, int x, int y, int style)
 
     func_002EF0D0(glyph, 0, 32);
     func_002EF0D0(it, 0, 20);
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     it->box.x0 = rx;
     it->box.y0 = y;
     it->col.c[0] = 0x80;
@@ -862,7 +862,7 @@ void *func_001F7FC0(void *list, void *p, int x, int y, int style)
         TOFontGlyphSprite(s, glyph);
         TOGlyphAdvance(it, glyph);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F80D0(void *list, const char *text, int x, int y, int d)
@@ -881,7 +881,7 @@ void *func_001F8138(void *list, int number, int x, int y, int style)
     R4CharInfo *glyph = &D_00323930;
     func_002EF0D0(glyph, 0, 32);
     func_002EF0D0(&D_00323918, 0, 20);
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     func_002F0008(buf, D_0056FF90, number);
     it = &D_00323918;
     it->box.x0 = x;
@@ -896,7 +896,7 @@ void *func_001F8138(void *list, int number, int x, int y, int style)
         TOFontGlyphSprite(s, glyph);
         TOGlyphAdvance(it, glyph);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F8258(void *list, int number, int x, int y, int style)
@@ -907,7 +907,7 @@ void *func_001F8258(void *list, int number, int x, int y, int style)
     R4CharInfo *glyph = &D_00323930;
     func_002EF0D0(glyph, 0, 32);
     func_002EF0D0(&D_00323918, 0, 20);
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     func_002F0008(buf, D_0056FF90, number);
     x -= func_002F0840(buf) * 11;
     it = &D_00323918;
@@ -923,7 +923,7 @@ void *func_001F8258(void *list, int number, int x, int y, int style)
         TOFontGlyphSprite(s, glyph);
         TOGlyphAdvance(it, glyph);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_001F8390(void *list, int v, int x, int y, int d)

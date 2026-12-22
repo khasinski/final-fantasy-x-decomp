@@ -33,7 +33,7 @@ void func_01B03318(Reel3318 *r, s32 x, s32 y) {
     u8 *data;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
     x0 = x;
@@ -101,7 +101,7 @@ void func_01B03318(Reel3318 *r, s32 x, s32 y) {
     }
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
     p->q = 0;

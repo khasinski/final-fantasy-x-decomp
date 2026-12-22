@@ -230,7 +230,7 @@ extern float MsNearRag(float a, float b);
 extern char D_0056E370[], D_0056E378[];
 extern void MsBtlChrGetMem(void);
 extern void func_001B51A0(int id, int a);
-extern s8 graphicCharacterInstanceSetMeshSegmentAlpha(Chr *chr, s32 i, s32 v);
+extern s8 Ch_ModelSetHide(Chr *chr, s32 i, s32 v);
 extern int MsAtelSetHandlerByte(int a, int b, int c, int v);
 extern int MsAtelRegist(int a, const void *name, ScrBlobQ *script);
 extern void MsBtlListInit(void);

@@ -17,7 +17,7 @@ s32 Native_0007_ChrDetachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 1;
 }
 
-s32 func_00126DA0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+s32 Native_019d_BindOff(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s32 _cond;
     s32 temp_20;
     s32 var_17;
@@ -60,12 +60,12 @@ s32 func_00126DA0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00126EC8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0005_WorkerDetach(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, 0);
-    return func_00126DA0(a, op, ctx);
+    return Native_019d_BindOff(a, op, ctx);
 }
 
-s32 func_00126F20(Actor *actor, AtelOpState *op, ScriptCtx *script)
+s32 Native_0001_SetModel(Actor *actor, AtelOpState *op, ScriptCtx *script)
 {
     ActorState *state;
     Chr *chr;
@@ -74,7 +74,7 @@ s32 func_00126F20(Actor *actor, AtelOpState *op, ScriptCtx *script)
 
     game = AtelGetCurCtrlWork();
     state = AtelGetPosWorkAdrs(actor);
-    func_00126EC8(actor, op, script);
+    Native_0005_WorkerDetach(actor, op, script);
     resource = AtelPopStackInteger(actor, script);
     actor->character = TkCh_Allocate2(resource, actor->id);
     TkChSetBattleChrNum(actor);
@@ -111,18 +111,18 @@ s32 func_00126F20(Actor *actor, AtelOpState *op, ScriptCtx *script)
     return 0;
 }
 
-s32 func_00127088(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0134_ChrLoadAlias(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_00126F20(a, op, ctx);
+    return Native_0001_SetModel(a, op, ctx);
 }
 
-void func_001270A8(Actor *a, AtelOpState *out, ScriptCtx *ctx)
+void Native_0203_ChrLoadModel(Actor *a, AtelOpState *out, ScriptCtx *ctx)
 {
     out->characterLoad.character = AtelPopStackInteger(a, ctx);
     out->characterLoad.phase = 0;
 }
 
-s32 MsVoiceStanby(Actor *a, AtelOpState *st)
+s32 Native_0203_ChrLoadModel_Poll(Actor *a, AtelOpState *st)
 {
     s32 r = 0;
     SysVt *vt = GetCD();
@@ -166,11 +166,11 @@ s32 MsVoiceStanby(Actor *a, AtelOpState *st)
     return r;
 }
 
-int func_001271F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0203_ChrLoadModel_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int r;
 
-    AtelPushStackInteger(a, ctx, op->characterLoad.character); /* op was filled by func_001270A8 (same opcode record) */
-    r = func_00126F20(a, op, ctx);
+    AtelPushStackInteger(a, ctx, op->characterLoad.character); /* op was filled by Native_0203_ChrLoadModel (same opcode record) */
+    r = Native_0001_SetModel(a, op, ctx);
     Atel_ClearBindMask(a->id);
     return r;
 }
@@ -217,7 +217,7 @@ s32 Native_0006_ChrAttachModel(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_001273D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0002_AttachCamera(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int n;
     int m;
@@ -225,7 +225,7 @@ int func_001273D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     AtelPopStackInteger(a, ctx);
     n = AtelPopStackInteger(a, ctx);
     m = AtelPopStackInteger(a, ctx);
-    func_00126EC8(a, op, ctx);
+    Native_0005_WorkerDetach(a, op, ctx);
     a->bindingType = ATEL_BIND_CAMERA;
     a->bindingId = m;
     MsBindCamera(a, m, n);
@@ -235,7 +235,7 @@ int func_001273D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
         a->flags34.w &= ~0x100000;
     }
     AtelPushStackInteger(a, ctx, 2);
-    func_0012ACA0(a, op, ctx);
+    Native_007f_SetTriggerMode(a, op, ctx);
     return 0;
 }
 
@@ -253,7 +253,7 @@ s32 Native_0004_WorkerSetType4(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-s32 func_00127538(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0197_WorkerAttachDobj(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     a->bindingId = AtelPopStackInteger(a, ctx);
     a->bindingType = ATEL_BIND_DOBJ;
@@ -265,11 +265,11 @@ s32 Native_0008_NoOp(void)
     return 0;
 }
 
-float func_00127578(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+float Native_0017_SetArriveRadius(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float v = AtelPopStackFloat(a, ctx);
 
-    func_0013B3F8(a, a->slotIdx, v);
+    AtelSetMoveArrivalRadius(a, a->slotIdx, v);
     return v;
 }
 
@@ -298,7 +298,7 @@ u16 func_001275E8(Chr *chr)
     return z.halves[0];
 }
 
-int func_001275F0(Actor *a)
+int Native_0076_GetOwnWorkerType(Actor *a)
 {
     return AtelGetActorType(a->id);
 }
@@ -318,7 +318,7 @@ int Native_0012_SetPosXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_001276B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0013_SetPosXYZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float z, y, x;
 
@@ -330,14 +330,14 @@ int func_001276B0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00127738(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0125_SetPosXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x = AtelPopStackFloat(a, ctx);
 
     AtelSetPos(a, 1, AtelPopStackFloat(a, ctx), x);
     return 0;
 }
 
-int func_001277A0(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0126_SetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float z = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
@@ -354,7 +354,7 @@ int Native_0014_MoveTargetXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_00127880(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0015_MoveSetTarget(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     float z = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);

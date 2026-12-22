@@ -217,7 +217,7 @@ Chr *MsBtlChrRegist(int a, s32 model)
     chr = c->chr;
     if (chr == 0) {
         created = 1;
-        c->chr = func_00102B98(model);
+        c->chr = Ch_Allocate(model);
         chr = c->chr;
     }
     Ch_SetBattleChrNum(chr, id);
@@ -349,7 +349,7 @@ void *MsBtlWeaponRegist(int chr_id, int a1, int slot)
     MsChrCreatePacket(wep);
     if (model != 0 && hdl == 0) {
         created = 1;
-        hdl = func_00102B98(model);
+        hdl = Ch_Allocate(model);
         wep->chr = hdl;
     }
     if (hdl != 0) {
@@ -554,7 +554,7 @@ void func_001B51A0(int id, int a) {
         if (MsGetChr(6)->f04 == 7) {
             p = MsGetChrHandle(6);
             if (p) {
-                graphicCharacterInstanceSetMeshSegmentAlpha(p, 1, a);
+                Ch_ModelSetHide(p, 1, a);
             }
         }
     }

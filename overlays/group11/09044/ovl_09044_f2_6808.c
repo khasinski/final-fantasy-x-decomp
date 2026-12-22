@@ -71,7 +71,7 @@ void *op_malloc(void *heap, int size);
 F2Sub *opus_no_get(void *obj300, F2Sub *sub, short id);
 void *opus_local_get(F2Th *th, F2Sub *sub);
 void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live);
-F2Model *rcefChrDraw(F2DrawCtx *ctx, F2Th *th, void *obj300, F2Sub *sub, int id);
+F2Model *opps_mdc_init(F2DrawCtx *ctx, F2Th *th, void *obj300, F2Sub *sub, int id);
 void func_002B0DC8(F2DrawCtx *ctx, F2Th *th, void *obj300, F2Sub *sub, s16 *pc);
 void func_002B56D8(void *dst, void *a, void *b);
 void func_002B5978(void *dst, void *src, float scale);
@@ -161,7 +161,7 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
         flag = 0;
         ctx = &th->ctx;
         opus_rt_m_chara(m80_p, sub->chr, 256.0f, th, sub->rot, th->b21E);
-        a = rcefChrDraw(ctx, th, obj, sub, pc[2]);
+        a = opps_mdc_init(ctx, th, obj, sub, pc[2]);
         ctx->p2C = m80;
         ctx->p24 = m40;
         ctx->p28 = m00;

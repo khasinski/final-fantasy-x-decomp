@@ -49,9 +49,9 @@ void func_01B006C0(W3Task *t)
     D_01B01140 = caster;
     h = (int)rcefGetChrHandle(caster);
     D_01B01144 = h;
-    graphicCharacterInstanceSetMeshSegmentAlpha((struct Chr *)h, 0, 0);
-    graphicCharacterInstanceSetMeshSegmentAlpha((struct Chr *)D_01B01144, 1, 1);
-    graphicCharacterInstanceSetMeshSegmentAlpha((struct Chr *)D_01B01144, 2, 0);
+    Ch_ModelSetHide((struct Chr *)h, 0, 0);
+    Ch_ModelSetHide((struct Chr *)D_01B01144, 1, 1);
+    Ch_ModelSetHide((struct Chr *)D_01B01144, 2, 0);
     D_01B01138 = 0;
     D_01B0113C = 0;
     func_001A1D08(t, func_01B00760);
@@ -132,7 +132,7 @@ void func_01B009B0(W3Task *t)
     d[0] = (float)func_002EFD78() * k * 2.0f - one;
     d[1] = -((float)func_002EFD78() * k) * 0.5f - 0.5;
     d[2] = (float)func_002EFD78() * k * 2.0f - one;
-    func_002DCEC8(d, d);
+    sceVu0Normalize(d, d);
     func_002DD998(q, d, 0.001f);
     h = (float)func_002EFD78() * k * 5.0f + 20.0f;
     func_002DD998(d, d, h);

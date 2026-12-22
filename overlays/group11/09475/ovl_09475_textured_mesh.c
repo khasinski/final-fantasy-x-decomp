@@ -97,7 +97,7 @@ void func_01B00CE8(struct Chr *unused, MdcHdr *mesh, Matrix model, Matrix textur
     Triangle *tri;
     Vec *vertices, *normals, *projected;
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     /* Upload the blend and texture registers. */
     p = (Qword *)0x70000000;

@@ -9,7 +9,7 @@ void ovl_09475_0b28(void) {
     DmaChannel *ch;
     Qword *p;
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
     p->q = 0;

@@ -539,7 +539,7 @@ void *Ch_ClutGetOrgPtr(Chr *a, s32 i);
 void yiGetBackColor(int *v);
 void func_00173650(const int *rgba);
 s32 func_002524B8(int shift);
-int func_00252888(s32 a, s32 b, s32 c, s32 d);
+int SqsSePlay(s32 a, s32 b, s32 c, s32 d);
 s32 func_00252AE8(int shift);
 OpHsv *op_rgb_to_hsv(OpHsv *dst, const void *src, long n);
 void func_002AEFB8(ScriptSub *a);

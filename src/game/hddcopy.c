@@ -263,7 +263,7 @@ int func_00166458(void)
     return 1;
 }
 
-int func_001664D8(u32 sector, u8 *buf, int size, int i)
+int hd_file_read(u32 sector, u8 *buf, int size, int i)
 {
     int busy;
     char *path;

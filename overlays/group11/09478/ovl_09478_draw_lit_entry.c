@@ -143,7 +143,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     }
 
     scale = 1.0f / 4096.0f;
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     info = 0;
     cnt = 0;
     func_01B0A440(screen, camera);

@@ -11,7 +11,7 @@ int func_001BD360(void);
 int TOSwapRenewMessage(SwapMessage *);
 void TOSetMessageWindowPosition(int,int,int,int);
 void TOSnapWindowRect(void *);
-void graphicFontGetScreenWH(s16 *,int,int,int,int);
+void TOSetRectDirect(s16 *,int,int,int,int);
 void TOSwapInternationalMessageWindow(void)
 {
     int i;
@@ -39,7 +39,7 @@ void TOSwapInternationalMessageWindow(void)
             TOSnapWindowRect((*window)->widget);
             {
                 SwapMessage *layout=(*window)->message;
-                graphicFontGetScreenWH(layout->rect,(s16)(layout->x+(layout->w-layout->cw)/2),(s16)(layout->y+(layout->h-layout->ch)/2),layout->cw,layout->ch);
+                TOSetRectDirect(layout->rect,(s16)(layout->x+(layout->w-layout->cw)/2),(s16)(layout->y+(layout->h-layout->ch)/2),layout->cw,layout->ch);
             }
         }
     }

@@ -106,7 +106,7 @@ void TOSetScreenWH(s16 a, s16 b);
 void TOInitScreen(void);
 void TOSetPolyG4A_XYWH(R4Quad *q, int x, int y, int w, int h);
 void func_001F2608(R4Quad *q, int x0, int y0, int x1, int y1);
-/* display-list builders: first argument is the write cursor (InvokedFromSelectCursor), returned advanced */
+/* display-list builders: first argument is the write cursor (g_TOPktCursor), returned advanced */
 void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int a, void *b, int c, int d, int e, int f, int g, int h, int i, int j);
 void *func_001F7920(void *list, u8 *a, int b, int c, int d, int e, int f, int g, int h);
 void *func_001F7BC8(void *list, int a1, u8 *s, int x, int y, int style, int r, int g, int b, int a);
@@ -148,10 +148,10 @@ int TOWaitBtlWinMain(BattleMenuWindow *o);
 
 extern int D_006672D0;
 
-/* The display-list cursor InvokedFromSelectCursor is advanced one 16-byte quadword at a time; packet words are stored through the
+/* The display-list cursor g_TOPktCursor is advanced one 16-byte quadword at a time; packet words are stored through the
  * Qword union (types.h), so GIF_CUR() is the quadword the next store goes to. */
-#define GIF_CUR() ((Qword *)InvokedFromSelectCursor)
-#define GIF_NEXT() (InvokedFromSelectCursor = GIF_CUR() + 1)
+#define GIF_CUR() ((Qword *)g_TOPktCursor)
+#define GIF_NEXT() (g_TOPktCursor = GIF_CUR() + 1)
 
 /* one GIF A+D entry: register data, register address. Plain braces on purpose: a do { } while (0) wrapper changes the
  * instruction scheduling of the functions that use it. */

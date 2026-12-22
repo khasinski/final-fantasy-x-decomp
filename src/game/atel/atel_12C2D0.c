@@ -8,14 +8,14 @@
 #include "ffx/chr_gs_packet.h"
 
 int Native_00c3_TurnIsActive(Actor *a) {
-    return (get_ptr32_func(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) != 0;
+    return (AtelGetSlotBind(a, a->slotIdx)->rotation->flags & ATEL_ROT_MODE) != 0;
 }
 
 int Native_00c4_MoveIsActive(Actor *a) {
     return (a->movements[a->slotIdx].flags & ATEL_MOVE_MODE) != 0;
 }
 
-int func_0012C320(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_00c5_SetTurnMotions(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int d = AtelPopStackInteger(a, ctx);
     int c = AtelPopStackInteger(a, ctx);
@@ -30,7 +30,7 @@ int func_0012C320(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 float AtelGetHalfTurnAngle(void);
 
-s32 func_0012C3B0(Actor *a) {
+s32 Native_00c6_GetTurnKind(Actor *a) {
     float f = a->rotations[a->slotIdx].delta.yaw;
     s32 r = 0;
 
@@ -46,13 +46,13 @@ s32 func_0012C3B0(Actor *a) {
     return r;
 }
 
-int func_0012C450(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00c7_GetTurnMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return a->scriptValues.args[AtelPopStackInteger(a, ctx)];
 }
 
 float fabsf(float x);
 
-int func_0012C488(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00c8_GetTurnFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *s = AtelGetPosWorkAdrs(a);
     ActorRotation *slot = &a->rotations[a->slotIdx];
     int p1 = AtelPopStackInteger(a, ctx);
@@ -86,7 +86,7 @@ int func_0012C488(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     }
 }
 
-int func_0012C610(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0228_TurnTargetDistance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorState *st = AtelGetPosWorkAdrs(a);
     ActorRotation *s = &a->rotations[a->slotIdx];
     int v1 = AtelPopStackInteger(a, ctx);

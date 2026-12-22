@@ -309,7 +309,7 @@ extern Rec0E D_006930B8[];
 typedef struct Ent8 { s16 h0; s16 h2; s16 h4; s16 h6; } Ent8;
 
 /* One 16-byte GS/DMA packet quadword. It is a union because the display-list code writes it through the union
- * members, which keeps the stores ordered against the InvokedFromSelectCursor cursor updates (alias set 0 in ee-gcc 2.9). */
+ * members, which keeps the stores ordered against the g_TOPktCursor cursor updates (alias set 0 in ee-gcc 2.9). */
 typedef union Qword {
     u_long128 ul128;
     u64 ul64[2];

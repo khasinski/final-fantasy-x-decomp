@@ -52,12 +52,12 @@ int Native_801d_MapPartSetFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018DA10(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_801e_MapPartAnimeFlag0On(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Yn_MapPartAnimeFlag0On(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
-int func_0018DA38(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_801f_MapPartAnimeFlag0Off(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Yn_MapPartAnimeFlag0Off(AtelPopStackInteger(a, ctx));
     return 1;
 }
@@ -94,6 +94,6 @@ float func_0018DB70(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019C5C0();
 }
 
-float func_0018DB90(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+float Native_8025_SceneGetBC(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_SceneGetBC();
 }

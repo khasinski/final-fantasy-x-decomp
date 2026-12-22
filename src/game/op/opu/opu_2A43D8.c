@@ -1086,7 +1086,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
         loc = opus_local_get(th, sub);
         op_mul_m(mC0, loc, slot);
         op_mul_m(mC0, th->m2C0[0], mC0);
-        mdc = rcefChrDraw(m100, th, pool, sub, (s16)pc[1]);
+        mdc = opps_mdc_init(m100, th, pool, sub, (s16)pc[1]);
         m100->flags |= 0x40;
         func_002B0DC8(m100, th, pool, sub, (s16 *)pc + 1);
         pc += 6;
@@ -1129,7 +1129,7 @@ u16 *opu_mdc(ScriptThread *th, u16 *pc)
             op_mul_m(mC0, loc, slot);
             op_mul_m(mC0, th->m2C0[0], mC0);
             if ((th->flags & 0x200) == 0) {
-                mdc = rcefChrDraw(m100, th, pool, sub, (s16)pc[1]);
+                mdc = opps_mdc_init(m100, th, pool, sub, (s16)pc[1]);
             } else {
                 mdc = opps_mdc_init_notc(m100, th, pool, sub, (s16)pc[1]);
             }

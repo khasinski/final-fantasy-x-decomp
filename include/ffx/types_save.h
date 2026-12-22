@@ -230,7 +230,7 @@ typedef struct SaveData {
     /* 0x28 */ u8 effectMode;
     /* 0x29 */ u8 x29;
     /* 0x2A */ u8 restoreEvent;
-    /* 0x2B */ u8 x2B; /* read by an ATEL opcode only in debug builds (func_0012DA60) */
+    /* 0x2B */ u8 x2B; /* read by an ATEL opcode only in debug builds (Native_00f9_GetEventNewGame) */
     /* 0x2C */ s32 loveParams[8];
     /* 0x4C */ u32 loveEventBits[20];
     /* 0x9C */ u8 pad9C[0x10];

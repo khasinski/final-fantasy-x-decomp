@@ -56,7 +56,7 @@ int Native_4012_LightSetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_0014F8D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_4013_LightSet(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     int v2;
@@ -137,19 +137,19 @@ int Native_401c_AccEnableBG(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_0014FBE8(Actor *a, void *op, ScriptCtx *ctx)
+int Native_401d_MenuOpen(Actor *a, void *op, ScriptCtx *ctx)
 {
-    SaveDataIsScreenClosed(AtelPopStackInteger(a, ctx));
+    Sg_MenuSetReserve(AtelPopStackInteger(a, ctx));
     D_0058F9D0 = 1;
     return 1;
 }
 
-int func_0014FC18(void)
+int Native_401d_MenuOpen_Poll(void)
 {
     return --D_0058F9D0 == -1;
 }
 
-int func_0014FC38(void) {
+int Native_401d_MenuOpen_Result(void) {
     return Sg_MenuGetResult();
 }
 

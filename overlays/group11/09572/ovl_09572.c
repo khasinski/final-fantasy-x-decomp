@@ -25,7 +25,7 @@ void func_01B00580(W3Task *t)
     Chr *chr = rcefGetChrHandle(D_00313CB0.caster);
 
     func_00110C30(chr, 1, 1.0f);
-    graphicCharacterInstanceSetMeshSegmentAlpha((struct Chr *)(int)chr, 1, 0);
+    Ch_ModelSetHide((struct Chr *)(int)chr, 1, 0);
     D_01B00CC0 = 0;
     func_001A1D08(t, func_01B00608);
     func_001A1D50(t, func_001A2058);
@@ -70,7 +70,7 @@ void func_01B00698(W3Task *t)
 
             func_00110C30(chr, 1, 1.0f - v);
         } else {
-            graphicCharacterInstanceSetMeshSegmentAlpha((struct Chr *)(int)chr, 1, 1);
+            Ch_ModelSetHide((struct Chr *)(int)chr, 1, 1);
             func_001A1D08(t, func_01B00838);
             func_001A1D50(t, func_001A21E0);
         }
@@ -102,7 +102,7 @@ void func_01B00858(W3Task *t)
     dir[0] = (float)func_002EFD78() * k * 2.0f - one;
     dir[1] = (float)func_002EFD78() * k * 2.0f - one;
     dir[2] = (float)func_002EFD78() * k * 2.0f - one;
-    func_002DCEC8(dir, dir);
+    sceVu0Normalize(dir, dir);
     h = (float)func_002EFD78() * k * 20.0f + 10.0f;
     func_002DD998(pos, dir, h);
     func_002DD998(vel, dir, 0.1f);

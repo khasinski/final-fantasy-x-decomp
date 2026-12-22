@@ -7,7 +7,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-u16 func_0012B4F0(Actor *a, s32 unused, ScriptCtx *ctx)
+u16 Native_0097_MsgGetState(Actor *a, s32 unused, ScriptCtx *ctx)
 {
     return AtelGetMesWinWork(AtelPopStackInteger(a, ctx))->status;
 }
@@ -42,7 +42,7 @@ int Native_009c_SetPosOnSpline3(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 1;
 }
 
-int func_0012B6B0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_009a_SetTargetActor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     ActorState *st = AtelGetPosWorkAdrs(a);
     int t = a->hdr->type;
@@ -55,7 +55,7 @@ int func_0012B6B0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_0012B710(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_009e_MsgSetValue(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int d = AtelPopStackInteger(a, ctx);
     int c = AtelPopStackInteger(a, ctx);
@@ -139,7 +139,7 @@ float Native_00a5_WorkerDistanceXZ(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return sqrtf(dx * dx + dz * dz);
 }
 
-int func_0012BB78(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_00a3_GetWorkerPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int p = AtelPopStackInteger(a, ctx);
     int q = AtelPopStackInteger(a, ctx);

@@ -62,7 +62,7 @@ int func_002A7120(int a, int b, int c)
 }
 
 void *Ch_ModelGetBaseMatrix(Chr *chr, s32 i, void *dst);
-void func_002A7420(Chr *chr, MdcHdr *model);
+void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model);
 void opus_mdc_make_mimic(MdcHdr *hdr, int mode, void *work);
 
 void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_mimic, void *work)
@@ -107,7 +107,7 @@ void op_mdc_all_make_main(void *buffer, Chr *chr, s32 mode, s32 flag, s32 check_
             count++;
         }
         hdr->count = count;
-        func_002A7420(chr, hdr);
+        op_mdc_mem_transfer_cue(chr, hdr);
     } else {
         opus_mdc_make_mimic(hdr, mode, work);
     }
@@ -160,7 +160,7 @@ void opus_mdc_free(Oef2Hdr *res, Chr *chr, void *heap)
     }
 }
 
-void func_002A7420(Chr *chr, MdcHdr *model)
+void op_mdc_mem_transfer_cue(Chr *chr, MdcHdr *model)
 {
     MdcTransferCue *s;
     int i;
@@ -187,7 +187,7 @@ found:
     s->model = model;
 }
 
-void func_002A74A8(void)
+void op_mdc_mem_transfer(void)
 {
     MdcTransferCue *cue;
     int i;
@@ -3102,7 +3102,7 @@ u16 *opu_dvd(ScriptThread *th, u16 *pc)
     case 4:
         id = cmd->id;
         pc += 3;
-        func_00102B98(id);
+        Ch_Allocate(id);
         opus_get_chr_status_index_by_chrno(id);
         break;
     case 5:

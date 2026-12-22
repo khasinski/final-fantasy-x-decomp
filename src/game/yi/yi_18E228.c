@@ -3,7 +3,7 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-int func_0018E228(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_803e_FogSetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     v[3] = 0;
@@ -14,7 +14,7 @@ int func_0018E228(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E290(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_803f_FogSetRed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetFogColor(v);
@@ -23,7 +23,7 @@ int func_0018E290(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E2E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8040_FogSetGreen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetFogColor(v);
@@ -32,7 +32,7 @@ int func_0018E2E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E330(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8041_FogSetBlue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetFogColor(v);
@@ -41,28 +41,28 @@ int func_0018E330(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E380(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8042_FogGetRed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetFogColor(v);
     return v[0];
 }
 
-int func_0018E3A0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8043_FogGetGreen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetFogColor(v);
     return v[1];
 }
 
-int func_0018E3C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8044_FogGetBlue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetFogColor(v);
     return v[2];
 }
 
-int func_0018E3E0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8045_BackSetColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     v[3] = 0;
@@ -100,21 +100,21 @@ int Native_8048_BackSetBlue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018E538(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8049_BackGetRed(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetBackColor(v);
     return v[0];
 }
 
-int func_0018E558(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_804a_BackGetGreen(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetBackColor(v);
     return v[1];
 }
 
-int func_0018E578(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_804b_BackGetBlue(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v[4];
 
     yiGetBackColor(v);

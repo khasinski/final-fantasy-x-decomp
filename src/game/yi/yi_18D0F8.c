@@ -5,7 +5,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_image.h"
 
-s32 func_0018D0F8(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
+s32 Native_8000_SetMapGroupDraw(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     s32 temp_18;
     s32 temp_2;
 
@@ -27,7 +27,7 @@ s32 func_0018D158(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     return temp_2;
 }
 
-s32 func_0018D1A8(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
+s32 Native_8002_FpRun(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     s32 temp_18;
     s32 temp_2;
 
@@ -41,7 +41,7 @@ s32 func_0018D1A8(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     return temp_18;
 }
 
-s32 func_0018D218(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
+s32 Native_800d_FpShow(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     s32 temp_18;
     s32 temp_2;
 
@@ -55,7 +55,7 @@ s32 func_0018D218(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     return temp_18;
 }
 
-s32 func_0018D288(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
+s32 Native_8003_FpStopAfterStart(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     func_00269B08(AtelPopStackInteger(arg0, arg2) & 0xFFFF);
     return 1;
 }
@@ -68,7 +68,7 @@ void Native_MapSpriteWaitEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     op->particle.wait = wait;
 }
 
-int func_0018D310(Actor *a, AtelOpState *op) {
+int Native_8005_MapSpriteWaitEnd_Poll(Actor *a, AtelOpState *op) {
     int ret = ATEL_POLL_DONE | ATEL_POLL_CONTINUE;
 
     switch (Fp_IdState(op->particle.effect.id)) {
@@ -91,11 +91,11 @@ void Native_MapSpriteWait(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Native_MapSpriteWaitEnd(a, op, ctx);
 }
 
-int func_0018D3D8(Actor *a, AtelOpState *op) {
-    return func_0018D310(a, op);
+int Native_8004_MapSpriteWait_Poll(Actor *a, AtelOpState *op) {
+    return Native_8005_MapSpriteWaitEnd_Poll(a, op);
 }
 
-void func_0018D3F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_8006_MapJumpToEntrance(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     Atel_JumpToEntrance(AtelPopStackInteger(a, ctx));
 }
 
@@ -103,17 +103,17 @@ int Native_8006_MapJumpToEntrance_Poll(Actor *a, AtelOpState *op) {
     return 1;
 }
 
-int func_0018D420(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8007_FpRunAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_00269E50();
     return 1;
 }
 
-int func_0018D440(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8008_FpFreeAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     pppFpFreeAll();
     return 1;
 }
 
-int func_0018D460(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8009_FpBind(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
 
     n1 = AtelPopStackInteger(a, ctx);
@@ -122,7 +122,7 @@ int func_0018D460(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018D4C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_800a_FpBindPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float z = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
     float x = AtelPopStackFloat(a, ctx);
@@ -133,7 +133,7 @@ int func_0018D4C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018D5B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_800b_FpUnbind(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelBindFpOff(a, v >= 0 ? v : 0);
@@ -151,12 +151,12 @@ int Native_800e_MapPartGetCount(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartCount();
 }
 
-int func_0018D658(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_800f_MapPartShow(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019BC38(AtelPopStackInteger(a, ctx));
     return 1;
 }
 
-int func_0018D680(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8010_MapPartHide(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     func_0019BCA8(AtelPopStackInteger(a, ctx));
     return 1;
 }

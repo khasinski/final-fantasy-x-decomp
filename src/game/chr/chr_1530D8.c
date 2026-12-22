@@ -6,7 +6,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_001530D8(Actor *a, int *p, ScriptCtx *ctx)
+int Native_5010_ChrLoadSystemMgrp(Actor *a, int *p, ScriptCtx *ctx)
 {
     int v1 = AtelPopStackInteger(a, ctx);
     int v0 = AtelPopStackInteger(a, ctx);
@@ -15,26 +15,26 @@ int func_001530D8(Actor *a, int *p, ScriptCtx *ctx)
     return p[0] = v0;
 }
 
-int func_00153138(void) {
+int Native_5010_ChrLoadSystemMgrp_Poll(void) {
     return 5;
 }
 
-int func_00153140(Actor *a, int *p, ScriptCtx *ctx)
+int Native_5010_ChrLoadSystemMgrp_Result(Actor *a, int *p, ScriptCtx *ctx)
 {
     ChN_ReadSystemMGRP(p[0], p[1]);
     return 0;
 }
 
-int func_00153168(Actor *a, int *p, ScriptCtx *ctx)
+int Native_5001_ChrLoadMotionGroup(Actor *a, int *p, ScriptCtx *ctx)
 {
     return *p = AtelPopStackInteger(a, ctx);
 }
 
-int func_00153198(void) {
+int Native_5001_ChrLoadMotionGroup_Poll(void) {
     return 5;
 }
 
-int func_001531A0(Actor *a, int *p, ScriptCtx *ctx)
+int Native_5001_ChrLoadMotionGroup_Result(Actor *a, int *p, ScriptCtx *ctx)
 {
     Chr_LoadMotionGroup(p[0]);
     return 0;

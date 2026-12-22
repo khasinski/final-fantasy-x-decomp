@@ -18,7 +18,7 @@ s32 Chr_SetHideFlags(Chr *chr, int on, int mask)
     return old;
 }
 
-s32 graphicLevelGetNameHash(Chr *a, s32 b)
+s32 Ch_SetHideEvent(Chr *a, s32 b)
 {
     return Chr_SetHideFlags(a, b, 1);
 }

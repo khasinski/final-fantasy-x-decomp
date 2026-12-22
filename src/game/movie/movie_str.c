@@ -5,7 +5,7 @@
 #include "ffx/atel_movie.h"
 #include "ffx/movie_work.h"
 
-void func_0015C5A8(MovWork *v) {
+void MovieStr_SetWork(MovWork *v) {
     D_0030DDF4 = v;
 }
 

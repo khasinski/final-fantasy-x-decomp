@@ -384,7 +384,7 @@ void op_spline_xyz_table(float *tbl, float *pts, int n)
     op_spr_free(sz);
 }
 
-float func_002B5EC0(float t, float *y, float *x, float *m, int n)
+float op_spline(float t, float *y, float *x, float *m, int n)
 {
     int lo;
     int hi;
@@ -448,7 +448,7 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n)
         q++;
         p += 4;
     }
-    dst[0] = func_002B5EC0(t, buf, tbl, mx, n);
+    dst[0] = op_spline(t, buf, tbl, mx, n);
     p = pts;
     p += 1;
     q = buf;
@@ -457,7 +457,7 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n)
         q++;
         p += 4;
     }
-    dst[1] = func_002B5EC0(t, buf, tbl, my, n);
+    dst[1] = op_spline(t, buf, tbl, my, n);
     p = pts;
     p += 2;
     q = buf;
@@ -466,7 +466,7 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n)
         q++;
         p += 4;
     }
-    dst[2] = func_002B5EC0(t, buf, tbl, mz, n);
+    dst[2] = op_spline(t, buf, tbl, mz, n);
     top = D_004F3F80;
     D_004F3F80 = top - 1;
 }

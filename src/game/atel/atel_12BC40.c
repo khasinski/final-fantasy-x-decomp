@@ -7,14 +7,14 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-int func_0012BC40(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00a6_Random(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n = AtelPopStackInteger(a, ctx);
     int k = n > 0 ? n : 1;
 
     return func_002EAC30((u16)brnd(2), k) >> 16;
 }
 
-int func_0012BC90(void) {
+int Native_00a9_Random16(void) {
     return brnd(2) & 0xFFFF;
 }
 
@@ -39,18 +39,18 @@ int Native_00aa_SetBattleStatus(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_0012BD60(void) {
+int Native_00da_GetBattleStatus(void) {
     return AtelGetBattleStatus();
 }
 
-int func_0012BD80(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00e2_SetBattleStatusSys(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     Atel_SetSaveEvent13Bit1(v);
     return v;
 }
 
-int func_0012BDB8(void) {
+int Native_00e1_GetBattleStatusSys(void) {
     return AtelGetBattleStatusSys();
 }
 

@@ -22,7 +22,7 @@ void *func_00200C58(void *list, int a, int b, int c)
     char buf[0x20];
     int w = D_00324208;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     if (a >= 0 && a < 8) {
         TODrawMenuPlateXYWC2_Rfix(4, 5, b, c, w, D_0032420C, D_00324210);
         TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, MenuPlayer_DamageClass(a));
@@ -43,7 +43,7 @@ void *func_00200C58(void *list, int a, int b, int c)
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
         TOMkpShapeXY(0x107, b + D_00324228 + 0x68, c + D_0032422A);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_00200F98(void *list, int a, int b, int c)
@@ -51,7 +51,7 @@ void *func_00200F98(void *list, int a, int b, int c)
     char buf[0x20];
     int w = D_00324208;
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     if (a >= 0 && a < 8) {
         TODrawMenuPlateXYWC2_Rfix(4, 5, b, c, w, D_0032420C, D_00324210);
         TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, MenuPlayer_DamageClass(a));
@@ -68,7 +68,7 @@ void *func_00200F98(void *list, int a, int b, int c)
         TOMkpShapeXY(0xEA, b + D_00324220, c + D_00324222);
         TOMkpShapeXYWHC2(0xE7, 0, c, 0x200, 0, 0x80808080, 0x80808080);
     }
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_00201210(void *list, int a, int b, int c)
@@ -85,7 +85,7 @@ void *func_00201250(void *list, int a, int b, int c, int d)
 {
     char buf[0x20];
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, b, c, D_00324208, D_003242E4, D_003242E8);
     TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, d);
     TOMkpShapeXY(0xE9, b + D_00324218, c + D_0032421A);
@@ -95,18 +95,18 @@ void *func_00201250(void *list, int a, int b, int c, int d)
     func_002F0008(buf, D_005700A8, TkMenuGetMP(a), TkMenuGetMaxMP(a));
     func_001F64F8(buf, b + D_00324224, c + D_00324226, 0x25);
     TOMkpShapeXYWHC2(0xE7, b, c, 0x200, 0, 0x80808080, 0x80808080);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void *func_00201410(void *list, int a, int b, int c, int d)
 {
     char buf[0x20];
 
-    InvokedFromSelectCursor = list;
+    g_TOPktCursor = list;
     TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, b, c, D_00324208, D_003242E4, D_003242E8);
     TOMkpBaseMesFont(TOGetSaveChrName(a), b + D_00324214, c + D_00324216, d);
     TOMkpShapeXYWHC2(0xE7, b, c, 0x200, 0, 0x80808080, 0x80808080);
-    return InvokedFromSelectCursor;
+    return g_TOPktCursor;
 }
 
 void func_002014E0(int a, int b, int c)

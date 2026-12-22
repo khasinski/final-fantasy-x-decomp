@@ -25,16 +25,16 @@ void func_0012EFA0(Actor *a, void *op, ScriptCtx *ctx, s32 d);
 void func_0012F2F8(Actor *a, void *op, ScriptCtx *ctx, s32 d);
 
 
-s32 func_00126F20(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-s32 func_001296B8(Actor *a, AtelOpState *op, ScriptCtx *ctx); /* v0: was (void) */
-s32 func_00129738(Actor *a, AtelOpState *op, ScriptCtx *ctx); /* v0: was (void) */
-int func_0012A5D8(Actor *a, AtelOpState *op);
-s32 func_0012A6B0(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Native_0001_SetModel(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Native_0056_TriggerSetActive(Actor *a, AtelOpState *op, ScriptCtx *ctx); /* v0: was (void) */
+s32 Native_0132_WorkerTriggerSetActive(Actor *a, AtelOpState *op, ScriptCtx *ctx); /* v0: was (void) */
+int Native_007d_MsgSelect_Poll(Actor *a, AtelOpState *op);
+s32 Native_007d_MsgSelect_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 s32 func_0012F208(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-s32 func_00138520(void);
+s32 AtelGetMaxLoveParamIndex(void);
 s32 AtelPushMember(void);
 s32 AtelPopMember(void);
-u8 func_0014A330(void);
+u8 AtelIsPartyBackupValid(void);
 float MsCameraGetYaw(void);
 s32 func_002023C0(void);
 
@@ -104,8 +104,8 @@ typedef struct { u8 b[0x40]; } Rec64; /* DEBT(NAME) */
 extern Rec64 D_00580C58[];
 extern Rec64 D_00580D18[];
 extern s32 D_00580E70;
-u8 AtelGetVagStreamVolume(void);
 u8 AtelGetVoicePan(void);
+u8 AtelGetVagStreamVolume(void);
 void SndStartStream2(s32 a, s32 b);
 void func_00104358(void);
 extern s32 D_0057DA90;
@@ -121,15 +121,15 @@ extern u8 D_0056A080[];
 void TOSetAlbhedFlg(int v);
 extern s8 D_0057F681;
 void Sg_PlayerSetSpeed(s32 a, float v);
-void func_0013B3F8(Actor *a, s32 slot, float v);
+void AtelSetMoveArrivalRadius(Actor *a, s32 slot, float v);
 extern u16 *D_00308938;
 int func_0014AD28(s32 v);
 void Ch_SetShadeIDRelation(Chr *chr, float v, s32 frames);
 s32 AtelGetElemId(s32 a, s32 v);
-s32 func_001300A0(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-s32 func_001300D8(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-s32 func_00130170(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-s32 func_001301A8(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Native_0154_SndFootOn(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Native_0156_SndFootOff(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Native_0162_SndKinuOn(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Native_0164_SndKinuOff(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 s32 MsCameraGet(s32 a, s32 b, s32 c);
 extern float D_00307EC0[];
 u32 yiGetDrawMask(void);

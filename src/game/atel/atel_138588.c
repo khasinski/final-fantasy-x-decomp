@@ -203,8 +203,8 @@ void func_00138B80(void) {
     }
 }
 
-int MsBattleCheck(void) {
-    return func_001AEB80();
+int MsBattleCheck_thunk(void) {
+    return MsBattleCheck();
 }
 
 int func_00138BC8(void) {
@@ -269,7 +269,7 @@ int func_00138D10(int n) {
     return (w[n / 32] >> n) & 1;
 }
 
-AtelExpansion *func_00138D60(ScrBlobQ *p) {
+AtelExpansion *AtelGetBinHdrExpand(ScrBlobQ *p) {
     int off = p->expansionOffset;
 
     return off ? (AtelExpansion *)((char *)p + off) : 0;
@@ -277,7 +277,7 @@ AtelExpansion *func_00138D60(ScrBlobQ *p) {
 
 AtelExpansionExtra *func_00138D78(ScrBlobQ *p) {
     AtelExpansionExtra *r = 0;
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
 
     if (q != 0) {
         if (q->extraOffset != 0) {
@@ -288,7 +288,7 @@ AtelExpansionExtra *func_00138D78(ScrBlobQ *p) {
 }
 
 int AtelGetBinHdrExpandAddChr(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
     int v = 0;
 
     if (q != 0) {
@@ -298,7 +298,7 @@ int AtelGetBinHdrExpandAddChr(ScrBlobQ *p) {
 }
 
 int func_00138DF0(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
     int v = 0;
 
     if (q != 0) {
@@ -308,7 +308,7 @@ int func_00138DF0(ScrBlobQ *p) {
 }
 
 AtelSoundRecord *func_00138E20(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
 
     if (q == 0) {
         return 0;
@@ -317,7 +317,7 @@ AtelSoundRecord *func_00138E20(ScrBlobQ *p) {
 }
 
 int func_00138E60(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
     int v = 0;
 
     if (q != 0) {
@@ -327,25 +327,25 @@ int func_00138E60(ScrBlobQ *p) {
 }
 
 int Atel_BinTableCount(ScrBlobQ *p) {
-    AtelExpansion *f = func_00138D60(p);
+    AtelExpansion *f = AtelGetBinHdrExpand(p);
 
     return f ? (f->actorsOffset ? ((AtelActorTable *)((char *)p + f->actorsOffset))->count : 0) : 0;
 }
 
 int Atel_BinTableEntryA(ScrBlobQ *p, int i) {
-    AtelExpansion *f = func_00138D60(p);
+    AtelExpansion *f = AtelGetBinHdrExpand(p);
 
     return f ? (f->actorsOffset ? ((AtelActorTable *)((char *)p + f->actorsOffset))->entries[i].id : 0) : 0;
 }
 
 int Atel_BinTableEntryB(ScrBlobQ *p, int i) {
-    AtelExpansion *f = func_00138D60(p);
+    AtelExpansion *f = AtelGetBinHdrExpand(p);
 
     return f ? (f->actorsOffset ? ((AtelActorTable *)((char *)p + f->actorsOffset))->entries[i].flags : 0) : 0;
 }
 
 char *Atel_GetBinHdrExpandName(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
 
     if (q != 0) {
         if (q->w10 != 0) {
@@ -356,7 +356,7 @@ char *Atel_GetBinHdrExpandName(ScrBlobQ *p) {
 }
 
 float func_00138FC8(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
 
     if (q != 0) {
         return q->guideRotation;
@@ -384,25 +384,25 @@ char *func_00139048(ScrBlobQ *p) {
 }
 
 int func_00139080(ScrBlobQ *p) {
-    AtelExpansion *f = func_00138D60(p);
+    AtelExpansion *f = AtelGetBinHdrExpand(p);
 
     return f ? (f->guideActorsOffset ? ((AtelGuideActors *)((char *)p + f->guideActorsOffset))->count : 0) : 0;
 }
 
 int func_001390C8(ScrBlobQ *p, int i) {
-    AtelExpansion *f = func_00138D60(p);
+    AtelExpansion *f = AtelGetBinHdrExpand(p);
 
     return f ? (f->guideActorsOffset ? ((AtelGuideActors *)((char *)p + f->guideActorsOffset))->entries[i].actorId : 0) : 0;
 }
 
 int func_00139120(ScrBlobQ *p, int i) {
-    AtelExpansion *f = func_00138D60(p);
+    AtelExpansion *f = AtelGetBinHdrExpand(p);
 
     return f ? (f->guideActorsOffset ? ((AtelGuideActors *)((char *)p + f->guideActorsOffset))->entries[i].flags : 0) : 0;
 }
 
 AtelFootTable *func_00139178(ScrBlobQ *p, int kind, int i) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
     AtelFootTable *r = 0;
 
     if (q != 0) {
@@ -435,7 +435,7 @@ AtelFootTable *func_00139178(ScrBlobQ *p, int kind, int i) {
 }
 
 AtelSoundTable *func_00139228(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
     AtelSoundTable *r = 0;
 
     if (q != 0) {
@@ -493,7 +493,7 @@ void func_00139308(int unused, int key, int key2) {
     int j;
     int n;
 
-    if (MsBattleCheck() == 0) {
+    if (MsBattleCheck_thunk() == 0) {
         tbl = 0;
         old = AtelChangeCurrentCtrl(0);
         if (D_0058E3D8->script != 0) {
@@ -520,7 +520,7 @@ void func_00139308(int unused, int key, int key2) {
 }
 
 char *func_00139400(ScrBlobQ *p) {
-    AtelExpansion *q = func_00138D60(p);
+    AtelExpansion *q = AtelGetBinHdrExpand(p);
 
     if (q != 0) {
         if (q->listOffset != 0) {
@@ -650,7 +650,7 @@ void AtelMapLoadNoCache(int a) {
 }
 
 extern int Atel_AddSepLoad(int, int);
-extern void func_00149200(void);
+extern void AtelClearSepLoadCount(void);
 extern void func_002D7CA0(int, int, int, int, int, int, int, int);
 
 void Atel_LoadEventSeps(ScrBlobQ *unused, int mode, int bit) {
@@ -668,7 +668,7 @@ void Atel_LoadEventSeps(ScrBlobQ *unused, int mode, int bit) {
     old = AtelChangeCurrentCtrl(0);
     p48 = D_0058E3D8->script;
     count = Atel_BinTableCount(p48);
-    func_00149200();
+    AtelClearSepLoadCount();
     for (i = 0; i < count; i++) {
         int id = Atel_BinTableEntryA(p48, i);
         int skip = 1;
@@ -1089,7 +1089,7 @@ int Atel_GetWorkerBits10_12(int id) {
     return n;
 }
 
-int func_0013A4D8(const u8 *s) {
+int AtelStrLen(const u8 *s) {
     int n = 0;
 
     while (*s++ != 0) {
@@ -1098,7 +1098,7 @@ int func_0013A4D8(const u8 *s) {
     return n;
 }
 
-void func_0013A510(u8 *d, const u8 *s) {
+void AtelStrCat(u8 *d, const u8 *s) {
     u8 c = *s++;
 
     while (*d++ != 0) {
@@ -1113,9 +1113,9 @@ void func_0013A510(u8 *d, const u8 *s) {
     }
 }
 
-void func_0013A568(u8 *d, const u8 *s) {
+void AtelStrCpy(u8 *d, const u8 *s) {
     d[0] = 0;
-    func_0013A510(d, s);
+    AtelStrCat(d, s);
 }
 
 EvGameState *AtelGetCurCtrlWork(void) {

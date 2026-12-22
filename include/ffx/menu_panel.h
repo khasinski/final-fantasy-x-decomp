@@ -142,7 +142,7 @@ void TOBtlCtrlAuronLimitWindow(void);
 void TOBtlCtrlTidusLimitWindow(void);
 void TOBtlCtrlLuluLimitWindow(void);
 void TOBtlCtrlActiveChrCursor(void);
-void graphicGetTime(void);
+void TOBtlResetCursorQueue(void);
 void TOBtlCtrlHelpWin(void);
 void TOBtlCtrlInfoWin(void);
 void TOBtlCtrlInfoWinMes(void);

@@ -202,7 +202,7 @@ s8 Ch_GetMotionType(Chr *chr)
     return chr->b192;
 }
 
-void JobSchedule_Ch_CalcMiddle_Batch(FloatTween *t)
+void FloatTween_Step(FloatTween *t)
 {
     if (t->cur != t->dst) {
         if (t->frames != 0) {
@@ -1143,7 +1143,7 @@ void Ch_CalcMain(void)
         {
             s32 i;
             for (i = 0; i < CHR_TWEEN_COUNT; i++) {
-                JobSchedule_Ch_CalcMiddle_Batch(&p->tweens[i]);
+                FloatTween_Step(&p->tweens[i]);
             }
         }
     }

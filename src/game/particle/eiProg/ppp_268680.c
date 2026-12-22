@@ -626,7 +626,7 @@ void pppFpFree(void) {
         func_0011D590(D_003708E8, 0xB);
         D_003708E8 = 0;
     }
-    Sg_PLightDispose();
+    pppFpPointLightDispose();
 }
 
 void pppFpIDon(int arg)
@@ -1191,7 +1191,7 @@ void pppFpPointLightProc(void)
     func_0026A400();
 }
 
-void Sg_PLightDispose(void)
+void pppFpPointLightDispose(void)
 {
     if (D_003708C0 > 0) {
         func_0010D720();

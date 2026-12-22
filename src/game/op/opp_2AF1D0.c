@@ -538,7 +538,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
 
 void func_002B5348(void *, void *, void *, void *);
 
-void func_002AFDC0(ScriptThread *o, OpusPool *b)
+void opp_md(ScriptThread *o, OpusPool *b)
 {
     OpMdDrawReq *req = (OpMdDrawReq *)o;
     ScriptSub *sub = o->sub;
@@ -931,8 +931,8 @@ void func_002B06B0(ScriptThread *thread, OpusPool *drawPool) {
     pool = &thread->pool;
     op_mul_m(transform, opus_local_get(thread, sub), actorMatrix);
     op_mul_m(transform, cameraMatrix, transform);
-    rcefChrDraw(draw, thread, pool, sub, -1);
-    model = rcefChrDraw(draw, thread, pool, sub, sub->a8.h);
+    opps_mdc_init(draw, thread, pool, sub, -1);
+    model = opps_mdc_init(draw, thread, pool, sub, sub->a8.h);
     draw->baseLevel = 0x80;
     draw->lightLevel = 0;
     pool->packetCursor = op1_mdc_draw(model, draw, actorMatrix, thread->localMatrix, cameraMatrix);
@@ -956,7 +956,7 @@ void opp_mdc_parallel4(ScriptThread *arg0, OpusPool *arg1)
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
     op_mul_m(pC0, opus_local_get(arg0, t), p80);
     op_mul_m(pC0, o->m2C0, pC0);
-    ret = rcefChrDraw(p100, o, arg1, t, *pA8);
+    ret = opps_mdc_init(p100, o, arg1, t, *pA8);
     func_002B0BF0(p100, arg0, arg1, t, pA8);
     arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
 }
@@ -978,13 +978,13 @@ void opp_mdc_point4(ScriptThread *arg0, OpusPool *arg1)
     opus_rt_m_chara(p80, t->characterId, t->params[0].w, arg0, t->pos, o->inBattle);
     op_mul_m(pC0, opus_local_get(arg0, t), p80);
     op_mul_m(pC0, o->m2C0, pC0);
-    ret = rcefChrDraw(p100, o, arg1, t, *pA8);
+    ret = opps_mdc_init(p100, o, arg1, t, *pA8);
     o->scratch.draw.flags |= 0x40;
     func_002B0DC8(p100, arg0, arg1, t, pA8);
     arg1->packetCursor = op1_mdc_draw(ret, p100, p80, o->localMatrix, o->m2C0);
 }
 
-void *rcefChrDraw(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *a3, s32 a4)
+void *opps_mdc_init(OpMdDrawReq *a0, ScriptThread *a1, OpusPool *a2, ScriptSub *a3, s32 a4)
 {
     u32 c808080;
     u32 c80;

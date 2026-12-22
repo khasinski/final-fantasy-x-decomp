@@ -8,7 +8,7 @@ int Native_023a_SetDolby(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_00135538(void) {
+int Native_023d_SetStartGame(void) {
     MsSetSaveStartGame();
     MsBattleReadData();
     TkCdReadSync(0);
@@ -56,7 +56,7 @@ int Native_024d_CtrlSetField210Bit6(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_001356E0(void) {
+int Native_0242_GetHddStatus(void) {
     return get_hdd_inst_info();
 }
 
@@ -64,7 +64,7 @@ int func_00135700(void) {
     return func_00167D50();
 }
 
-int func_00135720(void) {
+int Native_0244_ChrFieldModeUpdate(void) {
     op_et_chr_field_mode_update();
     return 1;
 }
@@ -113,7 +113,7 @@ int Native_024b_ChrSetHideEvent(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     if ((a->attachmentMask >> i) & 1) {
         if (a->attachments.modelIds[i] != 0xFF) {
             if (a->attachments.bindings.parts.characters[i] != 0) {
-                graphicLevelGetNameHash(a->attachments.bindings.parts.characters[i], x);
+                Ch_SetHideEvent(a->attachments.bindings.parts.characters[i], x);
             }
         }
     }
@@ -125,7 +125,7 @@ int func_001358F0(Actor *a) {
     return 1;
 }
 
-int func_00135908(void) {
+int Native_0253_GetLang(void) {
     return FFXGetLang();
 }
 
@@ -187,10 +187,10 @@ int Native_0258_SetEnglishMode_Poll(Actor *a, AtelOpState *op) {
 float Native_0259_SetScale(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f = AtelPopStackFloat(a, ctx);
 
-    func_001382C0(AtelPopStackInteger(a, ctx), f);
+    TkSetMessageSpeed(AtelPopStackInteger(a, ctx), f);
     return f;
 }
 
-int func_00135B70(void) {
+int Native_025a_GetAsiaMode(void) {
     return func_00138220();
 }

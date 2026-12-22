@@ -725,7 +725,7 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
         TkMn2DrawStatusPlate(sx, y + sy + func_00224950(off, i % 4), D_00325878[0], D_00325878[1], chr, a, b);
         i++;
         sy += D_006938E4;
-        graphicUiRemapY2();
+        TkMn2DrawKickSyncPacket2();
     }
     if ((lt18 = (chr < 0x12), !lt18) || chr < 0xE) {
         r = D_00325888;
@@ -1093,7 +1093,7 @@ void MenuStatus_WindowDraw(Task *t)
             }
         }
     }
-    graphicUiRemapY2();
+    TkMn2DrawKickSyncPacket2();
 }
 
 void func_0022B878(Task *window) {

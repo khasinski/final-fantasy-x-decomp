@@ -210,7 +210,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
 #ifdef PACKED_SIGNED_UV
     func_002DA610(0, 0);
 #endif
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     /* Fog and test registers. */
     p = (Qword *)0x70000000;

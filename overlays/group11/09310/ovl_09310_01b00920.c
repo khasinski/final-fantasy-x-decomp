@@ -12,7 +12,7 @@ void ovl_09310_01b00920(void)
     Qword *spad;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     spad = (Qword *)0x70000000;
     spad->q = 0;

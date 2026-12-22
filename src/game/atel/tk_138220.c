@@ -26,7 +26,7 @@ float TkGetMessageSpeed(int i) {
     return D_0058D448[i];
 }
 
-void func_001382C0(int i, float v) {
+void TkSetMessageSpeed(int i, float v) {
     i = i != 0;
     D_0058D448[i] = v;
 }

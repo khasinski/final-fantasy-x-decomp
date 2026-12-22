@@ -66,19 +66,19 @@ int Native_00b9_SgTkAntiEnabled(void) {
     return v;
 }
 
-int func_0012C0B8(Actor *a) {
+int Native_00ba_ClearSystemEntries(Actor *a) {
     a->systemEntries = 0;
     return 1;
 }
 
-int func_0012C0C8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00bc_SetMapFadeType(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelSetMapFadeType(v);
     return v;
 }
 
-int func_0012C100(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00bb_SetMapFadeFrames(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelSetMapFadeFrames(v);

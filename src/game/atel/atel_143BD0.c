@@ -18,7 +18,7 @@ int AtelGetMyWorkSize(int id) {
     return (AtelGetBasicWork(id)->hdr->localBytes + 15) / 16 * 16;
 }
 
-void func_00143C60(Actor *a) {
+void AtelClearActorLocalVars(Actor *a) {
     ActorHdr *hdr = a->hdr;
     char *p = 0;
     int n = 0;
@@ -43,7 +43,7 @@ void AtelSetMyWorkAdrs(int id, char *vars) {
     Actor *a = AtelGetBasicWork(id);
 
     a->localVars = vars;
-    func_00143C60(a);
+    AtelClearActorLocalVars(a);
 }
 
 void AtelInitInternalActorWork(int id) {
@@ -308,7 +308,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     a->config.origin.controller = p2;
     a->config.origin.bin = p3;
     a->localVars = 0;
-    func_0013D7A0(&a->stack);
+    AtelClearStack(&a->stack);
     {
         ActorHdr *h = a->hdr;
         int t;
@@ -322,7 +322,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
         if (t < 7) {
             if (t >= 5) {
                 for (j = 0; j < ATEL_COMPACT_SLOTS; j++) {
-                    ActorBind *b = get_ptr32_func(a, j);
+                    ActorBind *b = AtelGetSlotBind(a, j);
                     b->controller = p2;
                     b->bin = p3;
                     b->index = p4;
@@ -332,7 +332,7 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
             }
         }
         for (j = 0; j < ATEL_ACTOR_SLOTS; j++) {
-            bind = get_ptr32_func(a, j);
+            bind = AtelGetSlotBind(a, j);
             bind->controller = p2;
             bind->bin = p3;
             bind->index = p4;
@@ -483,10 +483,10 @@ void AtelInitBasicWork(AtelBasicInitInfo *arg, int clearMyWork)
     }
     Atel_InitFreeSignals(a);
     if (clearMyWork != 0) {
-        func_00143C60(a);
+        AtelClearActorLocalVars(a);
     }
     {
-        ActorBind *b0 = get_ptr32_func(a, 0);
+        ActorBind *b0 = AtelGetSlotBind(a, 0);
         sig.request.sender = 0xFFFF;
         sig.controller = b0->controller;
         sig.bin = b0->bin;
@@ -624,7 +624,7 @@ void AtelUpdateWindowStatus(void)
         }
     }
     if (D_0058E3D8->controllerId == 0) {
-        if (D_0058E3D8->b1EA != 0 && !AtelCheckMenuOtakaraFlag() && !func_00138C68() && !MsBattleCheck()) {
+        if (D_0058E3D8->b1EA != 0 && !AtelCheckMenuOtakaraFlag() && !func_00138C68() && !MsBattleCheck_thunk()) {
             int c = D_0058E3D8->b1EA;
             c--;
             if (c == 0) {

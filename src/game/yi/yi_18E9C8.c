@@ -23,7 +23,7 @@ int Native_805a_FpResetStick(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018EAD0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_805b_FpSetStickPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float v[3];
 
     v[0] = AtelPopStackFloat(a, ctx);
@@ -110,7 +110,7 @@ int Native_8066_FpStopStatus(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0018EE58(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8067_FPm173Start(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1, n2, n3;
 
     n3 = AtelPopStackInteger(a, ctx);

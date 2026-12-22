@@ -126,7 +126,7 @@
   "func_206C3B8": "0x0206C3B8",
   "func_206C3F8": "0x0206C3F8",
   "func_206C440": "0x0206C440",
-  "graphicCharacterInstanceSetMeshSegmentAlpha": "0x00110BC8",
+  "Ch_ModelSetHide": "0x00110BC8",
   "op_chara_hsv": "0x002A3CA0",
   "op_chara_hsv_size_get": "0x002A3B48",
   "op_oef2_a_get": "0x002B49A0",

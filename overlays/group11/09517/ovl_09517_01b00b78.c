@@ -11,7 +11,7 @@ void ovl_09517_01b00b78(void)
     DmaChannel *ch;
     Qword *spad;
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     spad = (Qword *)0x70000000;
     spad->q = 0;

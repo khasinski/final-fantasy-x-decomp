@@ -152,7 +152,7 @@ void func_01B009C8(struct ScriptWork *obj, void *context)
     a[1] = (a[1] + b[1]) * 0.5f;
     a[2] = (a[2] + b[2]) * 0.5f;
     a[3] = 1.0f;
-    func_002DCE08(out, D_01B015C0, a);
+    sceVu0ApplyMatrix(out, D_01B015C0, a);
 }
 
 int func_01B00A80(void)

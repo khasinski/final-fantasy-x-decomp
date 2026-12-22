@@ -286,11 +286,11 @@ int sceMcWrite(int fd, void *buf, int size)
     return ret;
 }
 
-extern int func_002F9318(s32 sema);
+extern int iWakeupThread(s32 sema);
 void mcHearAlarm_(s32 a, s32 b, s32 sema) __asm__("mcHearAlarm");
 void mcHearAlarm_(s32 a, s32 b, s32 sema)
 {
-    func_002F9318(sema);
+    iWakeupThread(sema);
     SYNC();
     EI();
 }

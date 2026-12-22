@@ -127,7 +127,7 @@ static inline void sgClearQword(u_long128 *slot)
 extern s32 D_00580924;    /* index of the open GIF tag in D_00580928 */
 extern GsDmaPkt *D_0058092C; /* the open GIF tag (NLOOP patched when the list is closed) */
 
-s32 func_0012E140(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Native_0110_MsgGetInputValue(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 
 s32 sg_getdbtype(int kind);
 

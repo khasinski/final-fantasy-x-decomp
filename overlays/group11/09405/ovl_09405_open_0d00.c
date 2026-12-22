@@ -261,7 +261,7 @@ void func_01B012E8(W3Task *t)
         rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
         rot[1] = func_001A3200(func_001A31D0(target) + 1.57079637f);
         func_001A3DC8(target, idx, m1, rot);
-        func_002DCE38(D_01B01C50, m0, m1);
+        sceVu0MulMatrix(D_01B01C50, m0, m1);
         func_001A3A40(target, D_01B01C50, D_01B01C90);
     }
     D_01B01D10++;

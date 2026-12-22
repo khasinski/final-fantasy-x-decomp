@@ -502,7 +502,7 @@ s32 Sg_MainInit(void) {
     func_0011AAD8(1);
     Sg_GuiSetTextureAnim(1);
     Sg_SetPause(0);
-    SaveDataIsScreenClosed(-1);
+    Sg_MenuSetReserve(-1);
     TkSetSyncVCallback(1, &func_0011AD90);
     Sg_SetMovieGomiAvoid(0);
     D_005808B0 = D_00307F30;
@@ -512,7 +512,7 @@ s32 Sg_MainInit(void) {
     return Sg_CalcScreenMatrix();
 }
 
-void SaveDataIsScreenClosed(s32 a)
+void Sg_MenuSetReserve(s32 a)
 {
     D_005808B8 = a;
     D_005808BC = -1;
@@ -548,7 +548,7 @@ s32 Sg_MainCheckMenu(void)
     }
     if (D_003038F8 & 0x10)
     {
-        SaveDataIsScreenClosed(0U);
+        Sg_MenuSetReserve(0U);
     }
     return result;
 }

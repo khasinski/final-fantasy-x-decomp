@@ -62,7 +62,7 @@ void func_00143AE8(int id, int slot) {
     func_00143A00(id, slot, 0, 0, -1);
 }
 
-int func_00143AF8(void) {
+int AtelFindFreeBreakPointer(void) {
     int i;
 
     for (i = 0; i < 4; i++) {

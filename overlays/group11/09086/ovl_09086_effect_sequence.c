@@ -135,7 +135,7 @@ extern void *D_01B173AC;
 extern struct Chr *func_0013B0F8(s32);
 extern void Ch_GetPos(void *, float *, float *, float *);
 extern void Ch_ResetMotion(void *);
-extern s32 graphicLevelGetNameHash(void *, s32);
+extern s32 Ch_SetHideEvent(void *, s32);
 extern void Ch_MotionSetHokan(void *, s32);
 extern signed char Ch_GetWaitMotion(void *);
 extern s32 op_oef2_sound_cue_check(s32);
@@ -297,7 +297,7 @@ again:
             Ch_ResetMotion(D_01B02440[1].chr);
             call_func_01B0B330(&D_01B02440[1], 0);
             call_func_01B0B448(&D_01B02440[1], D_01B01FC0);
-            graphicLevelGetNameHash(D_01B02440[1].chr, 0);
+            Ch_SetHideEvent(D_01B02440[1].chr, 0);
             call_func_01B0B6E8(&D_01B02440[1], (void *)0x300F1002);
             Ch_MotionSetHokan(D_01B02440[1].chr, 0);
             call_func_01B118C8(&w->n60, &D_01B01F90);
@@ -489,7 +489,7 @@ again:
         break;
 
     case 200:
-        graphicLevelGetNameHash(D_01B02440[0].chr, 0);
+        Ch_SetHideEvent(D_01B02440[0].chr, 0);
         call_func_01B0B6E8(&D_01B02440[0], (void *)0x3007105A);
         Ch_MotionSetHokan(D_01B02440[0].chr, 0);
         w->state++;

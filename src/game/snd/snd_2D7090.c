@@ -21,7 +21,7 @@ u32 SndSep_HandleIndex(u32 v) {
 
 void SndPlay(s32 a, s32 b, s32 c, s32 d) {
     if (D_0078BB9D == 0) {
-        func_00252888(a, b, c, d);
+        SqsSePlay(a, b, c, d);
     }
 }
 
@@ -30,7 +30,7 @@ void func_002D70D0(int a, int b) {
 }
 
 void SndPlayClick(u32 a) {
-    func_00252888(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
+    SqsSePlay(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
 }
 
 extern char D_00576180[];

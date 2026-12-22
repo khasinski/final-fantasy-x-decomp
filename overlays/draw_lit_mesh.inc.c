@@ -97,7 +97,7 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
     back_color.w[2] = 32;
     back_color.w[3] = alpha;
     uv_scale = 1.0f / 4096.0f;
-    channel = func_002DB6D8(2);
+    channel = sceDmaGetChan(2);
     PROJECTION_MATRICES(&projection, &view);
     DEPTH_PARAMS(fog_params, fog_color);
     packet = (Packet *)((u8 *)mesh + mesh->packets);
