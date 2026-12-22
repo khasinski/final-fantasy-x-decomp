@@ -494,7 +494,7 @@ static inline void do_case(int which, FadeObj_09641_c300 *p4330) {
     f20 = 1.0f;
 
     s4 = &D_01B051B0;
-    func_0014D3F0(7, 2, (int)v0p);
+    func_0014D3F0(7, 2, v0p);
     __asm__("");
 
     s2_pin = (u32)&D_01B04F70;
