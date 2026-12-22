@@ -250,7 +250,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     /* Prefill both scratchpad banks with the triangle GIF tags. */
     for (j = 0; j < 2; j = next) {
         next = j + 1;
-        p = (Qword *)((j & 1) == 0 ? 0x70000100 : 0x70002100);
+        p = (j & 1) == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
         p++;
         for (k = TRIANGLES_PER_BANK - 1; k >= 0; k--) {
             p->q = 0;
@@ -327,6 +327,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
             sceDmaSend(ch, (void *)0xF0000000U);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
+                    /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
                     FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
                                 tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
                     if (normal[2] >= 0.0f) {
@@ -349,7 +350,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
-                        p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                        p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
                         pkt = p;
                         p->q = 0;
                         p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
@@ -364,7 +365,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
                 func_002DA610(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
-                p = (Qword *)(info == 0 ? 0x70000100 : 0x70002100);
+                p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
                 pkt = p;
                 p->q = 0;
                 p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
