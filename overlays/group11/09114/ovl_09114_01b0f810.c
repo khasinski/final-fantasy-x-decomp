@@ -19,13 +19,13 @@ typedef struct SNodeF810 {
     u16 count;
     u8 b1A;
     u8 b1B;
-    void *p1C;
+    int p1C;
 } SNodeF810;
 
 typedef struct {
     SNodeF810 *node;
     SNodeF810 *parent;
-    void *p08;
+    int p08;
 } ArgF810;
 
 typedef struct SNodeCtxF810 {
@@ -86,7 +86,7 @@ void func_01B0F880(SNodeCtxF810 *ctx)
     }
 
     if (ctx->b04 & 1) {
-        func_00103788((int)ctx->node->p1C);
+        func_00103788(ctx->node->p1C);
         __asm__(""); /* DEBT(ORDER): keep jal and the shared epilogue instead of a sibling jump. */
     }
 }
