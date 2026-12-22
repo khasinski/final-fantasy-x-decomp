@@ -70,7 +70,7 @@ void func_002B0DC8(Sub100 *a0, CtxObj *a1, void *a2, NodeObj_09044 *a3, s16 *a4)
 void *func_002A48D8(CtxObj *a0, NodeObj_09044 *a1);
 void func_002B56D8(void *dst, void *a1, void *a2);
 void func_002A6EB8(void *dst, u32 a1, float f0, float *a2, float *a3, s32 t0);
-void func_002A4318(s32 res, s16 id, void *out);
+void func_002A4318(void *res, s16 id, void *out);
 void func_01B04818(void *a0, Sub100 *a1, NodeObj_09044 *a2, NodeObj_09044 *a3, void *t0);
 int func_002B7CE8(ResObj *mdc, Sub100 *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
@@ -127,7 +127,7 @@ void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
         ((u8 *)&s4->w18)[3] = alpha;
         func_002A6EB8(mtxA0, s5->b18, f20, s5->f30, s0, ctx->b21E);
         func_002A6EB8(mtx80, s5->b18, f20, s6->f30, s0, ctx->b21E);
-        func_002A4318((s32)p236, cmd->h04, sp00);
+        func_002A4318(p236, cmd->h04, sp00);
         s4->p2C = mtx20;
         alpha = res->h04;
         while (alpha > 0) {
@@ -165,7 +165,7 @@ void *func_01B04478(CtxObj *ctx, CmdObj *cmd)
         ((u8 *)&s4->w18)[3] = alpha;
         func_002A6EB8(mtxA0, s5->b18, f20, s5->f30, s1p, ctx->b21E);
         func_002A6EB8(mtx80, s5->b18, f20, s6->f30, s1p, ctx->b21E);
-        func_002A4318((s32)p236, cmd->h04, sp00);
+        func_002A4318(p236, cmd->h04, sp00);
         cmd = (CmdObj *)((u8 *)cmd + 0x08);
         func_002B7CE8(res, s4, mtxA0, 0, 0, sp00, s5->f3C * 16.0f, mtx80);
         break;
