@@ -73,7 +73,7 @@ int func_01B025C8(int id)
     ChN_ReadSystemMGRPstart(0x3015, 1);
     Ch_DataRead(0x3015);
     D_01B00AB8 = MsGetEff2Chr(D_01B0085C);
-    targets = func_001E53D0(D_01B0085C, &info.count);
+    targets = MsGetTargetList(D_01B0085C, &info.count);
     D_01B00B34 = *targets;
     D_01B00B30 = MsGetChrHandle(D_01B00B34);
     func_00107378(D_01B00B30, transform);

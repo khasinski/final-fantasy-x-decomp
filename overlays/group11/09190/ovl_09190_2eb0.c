@@ -81,7 +81,7 @@ void ovl_09190_2eb0(Ovl2eb0Args *args)
         int w08 = args->w08;
         node->w530 = w08;
         node->b534 = args->b10;
-        p = func_001E53D0(w08, &node->w524);
+        p = MsGetTargetList(w08, &node->w524);
     }
     node->p528 = MsGetTargetLinkList(node->w530, &node->w524);
 

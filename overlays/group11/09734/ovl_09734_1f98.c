@@ -62,7 +62,7 @@ int func_01B01F98(int a0)
     ChN_ReadSystemMGRPstart(0x3015, 1);
     D_01B00A30 = MsGetEff2Chr(D_01B007F0);
     D_01B00A34 = func_001B4E58(D_01B00A30);
-    p = func_001E53D0(D_01B007F0, &sp40);
+    p = MsGetTargetList(D_01B007F0, &sp40);
     D_01B00A38 = *p;
     D_01B00A3C = func_001B4E58(D_01B00A38);
     func_00107378(D_01B00A3C, mat);

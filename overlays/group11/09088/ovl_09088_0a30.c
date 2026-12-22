@@ -24,7 +24,7 @@ void func_01B00A30(int a0_in)
     sum = zero;
     ctx->caster = MsGetEff2Chr(a0);
     ctx->casterObj = func_01B01BF0(ctx->caster);
-    p = func_001E53D0(a0, &ctx->count);
+    p = MsGetTargetList(a0, &ctx->count);
     if (ctx->count > zero) {
         /* DEBT(ORDER): EE GCC keeps one pointer per damage output. A single
          * record cursor changes the saved registers and loop schedule. */

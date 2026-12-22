@@ -68,7 +68,6 @@ void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
-u8 *func_001E53D0(int id, void *out);
 int op_oef2_se_on(void *h, int a, int b);
 int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
 int func_002944B0(void *res, int a, int b, int c);
@@ -296,7 +295,7 @@ int func_01B00E70(int eff_id)
     D_01D02B10 = func_001B4E58(D_01D02B08);
     func_01B00758(&D_01D02B30, D_01D02B04);
     D_01D02B20[0] = D_01D02B20[1] = D_01D02B20[2] = 0.0f;
-    list = func_001E53D0(D_01B01BB0, &D_01D02BF0);
+    list = MsGetTargetList(D_01B01BB0, &D_01D02BF0);
     for (i = 0; i < D_01D02BF0; i++) {
         e = &D_01D02B60[i];
         func_01B00758(e, list[i]);

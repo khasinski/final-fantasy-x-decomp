@@ -48,7 +48,7 @@ int func_01B00AD0(int a0)
     pppInitEnv(&D_01B006B0, D_01B006AC, D_01B00694, 0x80000);
     BindParticleResources(&D_01B006B0, D_01B006AC);
     func_01B013D0(D_01B00770, D_01B00658, 2);
-    targets = func_001E53D0(D_01B0069C, &target_count);
+    targets = MsGetTargetList(D_01B0069C, &target_count);
     D_01B00764 = *targets;
     D_01B00760 = func_001B4E58(D_01B00764);
     return 1;

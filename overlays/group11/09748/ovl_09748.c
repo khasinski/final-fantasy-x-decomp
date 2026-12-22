@@ -50,7 +50,6 @@ void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
 int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
 int MsGetEff2Chr(int id);
-u8 *func_001E53D0(int id, void *out);
 int op_oef2_se_on(void *h, int a, int b);
 int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
 int func_002944B0(void *res, int a, int b, int c);

@@ -34,9 +34,9 @@ void func_01B032C0(EgoTgtsInit *arg)
     group->flags = arg->flags;
     /* DEBT(ORDER): Both paths call the same helper. Folding the branch changes scheduling. */
     if (group->flags & 1) {
-        group->ids = func_001E53D0(group->sourceId, &group->count);
+        group->ids = MsGetTargetList(group->sourceId, &group->count);
     } else {
-        group->ids = func_001E53D0(group->sourceId, &group->count);
+        group->ids = MsGetTargetList(group->sourceId, &group->count);
     }
     for (i = 0; i < group->count; i++) {
         int id = group->ids[i];
