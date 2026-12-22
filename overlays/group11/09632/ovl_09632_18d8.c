@@ -23,7 +23,7 @@ extern void func_01B01B58(void);
 extern void func_01B01C50(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern void effect_set_map_color_mod(int);
-extern void func_01B09470(void *, int);
+extern void particle_obj_pool_init(void *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void animated_particle_pool_init(void *, int);
@@ -45,7 +45,7 @@ int func_01B018D8(void) {
     effect_script_start(&D_01B09600, D_01B009C0);
     effect_set_map_color_mod(1);
     D_01B096A8 = -1;
-    func_01B09470(p + 0x1D0000, 16);
+    particle_obj_pool_init(p + 0x1D0000, 16);
     t = effect_task_alloc(D_01B01A20);
     t->group = 1;
     effect_task_enqueue(t);

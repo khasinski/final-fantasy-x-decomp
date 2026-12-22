@@ -37,7 +37,7 @@
       "particle_mgr_init": "0x01B04358",
       "effect_screen_fade_gray_start": "0x01B05800",
       "effect_set_map_color_mod": "0x01B03940",
-      "func_01B05A38": "0x01B05A38",
+      "particle_obj_pool_init": "0x01B05A38",
       "effect_sound_follower_start": "0x01B05B10",
       "effect_motion_seq_init": "0x01B034F8",
       "effect_task_alloc": "0x01B040D0",
@@ -52,7 +52,7 @@
       "effect_copy_screen_camera_mtx": "0x01B031E0",
       "effect_task_free": "0x01B04150",
       "vec3_add_rotated_offset": "0x01B05268",
-      "func_01B05A88": "0x01B05A88"
+      "particle_obj_pool_alloc": "0x01B05A88"
     }
   }
 ]

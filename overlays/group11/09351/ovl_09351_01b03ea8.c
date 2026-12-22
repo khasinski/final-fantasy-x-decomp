@@ -16,7 +16,7 @@ extern ParticleModel D_01B0E540[];
 extern ParticleScene9351 *D_01B0E828;
 
 extern void effect_color_flash_start(ColorTrack *, s32);
-extern void func_01B0C650(BlurTrack *, s32);
+extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_screen_shake_start(ParticleShake *, s32);
 extern void particle_mgr_free(void *, void *);
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
@@ -49,7 +49,7 @@ void func_01B03EA8(ParticleImpactModel *a0)
     blur->delay = 3;
     blur->onFinish = 0;
     blur->end = 0;
-    func_01B0C650(blur, 100);
+    effect_screen_blur_start(blur, 100);
 
     s0 = &s3->shakes[1];
     effect_screen_shake_start(s0, 0x30);

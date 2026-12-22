@@ -41,7 +41,7 @@
       "effect_camera_init": "0x01B065C8",
       "effect_camera_set_active": "0x01B068B0",
       "effect_camera_get_slot": "0x01B068F8",
-      "func_01B07640": "0x01B07640",
+      "simple_particle_pool_init": "0x01B07640",
       "effect_sound_follower_start": "0x01B07BA0"
     },
     "cflags": [
@@ -82,7 +82,7 @@
       "effect_camera_get_slot": "0x01B068F8",
       "effect_camera_track_set_vel": "0x01B069A8",
       "effect_camera_track_set_table": "0x01B06A10",
-      "func_01B07A98": "0x01B07A98"
+      "effect_screen_blur_start": "0x01B07A98"
     },
     "cflags": [
       "-O2"

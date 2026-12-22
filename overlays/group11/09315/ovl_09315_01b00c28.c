@@ -9,7 +9,7 @@ extern P8PObj D_01B06490;
 extern void effect_apply_damage_all(P8PObj *);
 extern u8 D_01B004C8[];
 
-void func_01B01298(SeededTrail *, ShapeAnimation *);
+void seeded_trail_init(SeededTrail *, ShapeAnimation *);
 void effect_target_get_pos(s32, Vec4, s32);
 float effect_target_get_ground_y(s32);
 void vec3_dir_to_pitch_yaw(Vec4, Vec4, Vec4);
@@ -36,7 +36,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     e = &w->particles[w->pending];
     {
         SeededTrail *sub = &e->trail;
-        func_01B01298(sub, tex);
+        seeded_trail_init(sub, tex);
         sub->steps = 16;
         sub->spacing = 1.5f;
         sub->endScale = 0.7f;

@@ -32,13 +32,13 @@ void ovl_09111_0b20(P8Task *task)
         if (--g_57d4 == 0) {
             int idx;
             effect_motion_seq_init(-1, &g_55c8, g_518);
-            idx = g_420[ovl_0d20()];
+            idx = g_420[effect_get_caster_chr_id()];
             particle_mgr_start(&g_57e8, &g_5830, 0, idx, 0, 0, 0.02f);
             g_5830.rot.v.y = effect_target_get_yaw(-1);
             g_5830.on_tick = ovl_0d68;
             effect_sound_seq_init(g_5730, g_res_data, g_460);
             g_5830.attachment = g_5730;
-            g_57d8 = g_440[ovl_0d20()] + idx;
+            g_57d8 = g_440[effect_get_caster_chr_id()] + idx;
         }
     } else if (g_57d8 > 0) {
         if (--g_57d8 == 0) {

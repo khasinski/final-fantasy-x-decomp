@@ -16,7 +16,7 @@ struct Oef2Hdr;
 extern struct Oef2Hdr D_01B0D2E0;
 
 extern int MsGetChrDir(s32, void *);
-extern ShapeParticle *func_01B05BC8(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 extern BounceParticle *func_01B06010(void);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
@@ -48,7 +48,7 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
     v30[1] = ang;
 
     for (i = 0; i < 3; i++) {
-        ShapeParticle *p = func_01B05BC8();
+        ShapeParticle *p = simple_particle_pool_alloc();
         if (p == 0) {
             return;
         }
@@ -129,7 +129,7 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
             i = 0;
             six = 6;
             do {
-                ShapeParticle *p = func_01B05BC8();
+                ShapeParticle *p = simple_particle_pool_alloc();
                 if (p == 0) {
                     return;
                 }

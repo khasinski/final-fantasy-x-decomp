@@ -42,9 +42,9 @@ extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
-extern void func_01B05D18(void *, s32);
+extern void simple_particle_pool_init(void *, s32);
 extern P8Task *func_01B06170(BounceParticle *, s32);
-extern void func_01B06A90(BlurTrack *, s32);
+extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void shape_draw_work_reset_packet(P8Task *);
 extern void func_01B00E50(P8Task *);
 extern void func_01B00F88(P8Task *);
@@ -140,7 +140,7 @@ s32 ovl_09295_0940(void)
     t->group = 1;
     effect_task_enqueue(t);
 
-    func_01B05D18(p + 0x160000, 0x100);
+    simple_particle_pool_init(p + 0x160000, 0x100);
     func_01B06170((BounceParticle *)(p + 0x166000), 0x80);
 
     {
@@ -149,7 +149,7 @@ s32 ovl_09295_0940(void)
         o->start = 0x3C;
         o->end = 0;
         o->delay = 0x25;
-        func_01B06A90(o, 0x3C);
+        effect_screen_blur_start(o, 0x3C);
     }
 
     t = effect_task_alloc(func_01B00E50);

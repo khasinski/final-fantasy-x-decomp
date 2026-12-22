@@ -132,8 +132,8 @@ extern void effect_copy_screen_camera_mtx(void *, void *);
 extern float effect_camera_get_depth_scale(void);
 extern void effect_color_flash_start(void *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
-extern void func_01B093E0(void *, int);
-extern void func_01B08AA8(BlurTrack *, int);
+extern void effect_zoom_blur_start(void *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 
 void ovl_09717_1b60(P8Task *a0);
 void ovl_09717_1be8(P8Task *);
@@ -492,7 +492,7 @@ void ovl_09717_2480(void)
     f->w110 = 0;
     f->wF8 = 0;
     f->f100 = f->fFC = 0.06f;
-    func_01B093E0(f, 0x82);
+    effect_zoom_blur_start(f, 0x82);
 }
 
 void ovl_09717_24e0(void)
@@ -502,7 +502,7 @@ void ovl_09717_24e0(void)
     b->start = 80;
     b->end = 0;
     b->delay = 0;
-    func_01B08AA8(b, 60);
+    effect_screen_blur_start(b, 60);
 }
 
 void ovl_09717_2510(void)
@@ -512,7 +512,7 @@ void ovl_09717_2510(void)
     b->start = 0;
     b->end = 60;
     b->delay = 0;
-    func_01B08AA8(b, 45);
+    effect_screen_blur_start(b, 45);
 }
 
 void ovl_09717_2540(void)

@@ -22,7 +22,7 @@
       "particle_mgr_start": "0x01B03A80",
       "vec3_dir_to_pitch_yaw": "0x01B047B0",
       "vec3_distance": "0x01B04958",
-      "fn_ovl_4e08": "0x01B04E08",
+      "effect_screen_blur_start": "0x01B04E08",
       "effect_screen_fade_gray_start": "0x01B04F58",
       "effect_sound_follower_start": "0x01B05190",
       "g_ovl_5308": "0x01B05308",
@@ -83,7 +83,7 @@
     "syms": {
       "effect_task_alloc": "0x01B03720",
       "effect_task_enqueue": "0x01B038E8",
-      "fn_ovl_4e50": "0x01B04E50"
+      "effect_screen_blur_task": "0x01B04E50"
     },
     "cflags": [
       "-O2"
@@ -96,7 +96,7 @@
         "syms": {
           "effect_task_alloc": "0x01B07B20",
           "effect_task_enqueue": "0x01B07CE8",
-          "fn_ovl_4e50": "0x01B0B6E8"
+          "effect_screen_blur_task": "0x01B0B6E8"
         }
       },
       {
@@ -106,7 +106,7 @@
         "syms": {
           "effect_task_alloc": "0x01B072E8",
           "effect_task_enqueue": "0x01B074B0",
-          "fn_ovl_4e50": "0x01B0AEB0"
+          "effect_screen_blur_task": "0x01B0AEB0"
         }
       },
       {
@@ -116,7 +116,7 @@
         "syms": {
           "effect_task_alloc": "0x01B06158",
           "effect_task_enqueue": "0x01B06320",
-          "fn_ovl_4e50": "0x01B09D20"
+          "effect_screen_blur_task": "0x01B09D20"
         }
       },
       {
@@ -126,7 +126,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03F80",
           "effect_task_enqueue": "0x01B04148",
-          "fn_ovl_4e50": "0x01B06AD8"
+          "effect_screen_blur_task": "0x01B06AD8"
         }
       },
       {
@@ -136,7 +136,7 @@
         "syms": {
           "effect_task_alloc": "0x01B04938",
           "effect_task_enqueue": "0x01B04B00",
-          "fn_ovl_4e50": "0x01B06B70"
+          "effect_screen_blur_task": "0x01B06B70"
         }
       },
       {
@@ -146,7 +146,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03B60",
           "effect_task_enqueue": "0x01B03D28",
-          "fn_ovl_4e50": "0x01B05290"
+          "effect_screen_blur_task": "0x01B05290"
         }
       },
       {
@@ -156,7 +156,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03720",
           "effect_task_enqueue": "0x01B038E8",
-          "fn_ovl_4e50": "0x01B04E50"
+          "effect_screen_blur_task": "0x01B04E50"
         }
       },
       {
@@ -166,7 +166,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03C30",
           "effect_task_enqueue": "0x01B03DF8",
-          "fn_ovl_4e50": "0x01B07AE0"
+          "effect_screen_blur_task": "0x01B07AE0"
         }
       },
       {
@@ -176,7 +176,7 @@
         "syms": {
           "effect_task_alloc": "0x01B05F50",
           "effect_task_enqueue": "0x01B06118",
-          "fn_ovl_4e50": "0x01B099A8"
+          "effect_screen_blur_task": "0x01B099A8"
         }
       },
       {
@@ -186,7 +186,7 @@
         "syms": {
           "effect_task_alloc": "0x01B087B8",
           "effect_task_enqueue": "0x01B08980",
-          "fn_ovl_4e50": "0x01B0C698"
+          "effect_screen_blur_task": "0x01B0C698"
         }
       },
       {
@@ -196,7 +196,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03D88",
           "effect_task_enqueue": "0x01B03F50",
-          "fn_ovl_4e50": "0x01B05E80"
+          "effect_screen_blur_task": "0x01B05E80"
         }
       },
       {
@@ -206,7 +206,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03E10",
           "effect_task_enqueue": "0x01B03FD8",
-          "fn_ovl_4e50": "0x01B05BF0"
+          "effect_screen_blur_task": "0x01B05BF0"
         }
       },
       {
@@ -216,7 +216,7 @@
         "syms": {
           "effect_task_alloc": "0x01B05D70",
           "effect_task_enqueue": "0x01B05F38",
-          "fn_ovl_4e50": "0x01B09938"
+          "effect_screen_blur_task": "0x01B09938"
         }
       },
       {
@@ -226,7 +226,7 @@
         "syms": {
           "effect_task_alloc": "0x01B06F90",
           "effect_task_enqueue": "0x01B07158",
-          "fn_ovl_4e50": "0x01B0AB58"
+          "effect_screen_blur_task": "0x01B0AB58"
         }
       },
       {
@@ -236,7 +236,7 @@
         "syms": {
           "effect_task_alloc": "0x01B05950",
           "effect_task_enqueue": "0x01B05B18",
-          "fn_ovl_4e50": "0x01B093A8"
+          "effect_screen_blur_task": "0x01B093A8"
         }
       },
       {
@@ -246,7 +246,7 @@
         "syms": {
           "effect_task_alloc": "0x01B07368",
           "effect_task_enqueue": "0x01B07530",
-          "fn_ovl_4e50": "0x01B0AF30"
+          "effect_screen_blur_task": "0x01B0AF30"
         }
       },
       {
@@ -256,7 +256,7 @@
         "syms": {
           "effect_task_alloc": "0x01B05F08",
           "effect_task_enqueue": "0x01B060D0",
-          "fn_ovl_4e50": "0x01B09AD0"
+          "effect_screen_blur_task": "0x01B09AD0"
         }
       },
       {
@@ -266,7 +266,7 @@
         "syms": {
           "effect_task_alloc": "0x01B04FD0",
           "effect_task_enqueue": "0x01B05198",
-          "fn_ovl_4e50": "0x01B08B98"
+          "effect_screen_blur_task": "0x01B08B98"
         }
       },
       {
@@ -276,7 +276,7 @@
         "syms": {
           "effect_task_alloc": "0x01B03D88",
           "effect_task_enqueue": "0x01B03F50",
-          "fn_ovl_4e50": "0x01B077E0"
+          "effect_screen_blur_task": "0x01B077E0"
         }
       },
       {
@@ -286,7 +286,7 @@
         "syms": {
           "effect_task_alloc": "0x01B04698",
           "effect_task_enqueue": "0x01B04860",
-          "fn_ovl_4e50": "0x01B08260"
+          "effect_screen_blur_task": "0x01B08260"
         }
       },
       {
@@ -296,7 +296,7 @@
         "syms": {
           "effect_task_alloc": "0x01B051B0",
           "effect_task_enqueue": "0x01B05378",
-          "fn_ovl_4e50": "0x01B08D78"
+          "effect_screen_blur_task": "0x01B08D78"
         }
       },
       {
@@ -306,7 +306,7 @@
         "syms": {
           "effect_task_alloc": "0x01B043C0",
           "effect_task_enqueue": "0x01B04588",
-          "fn_ovl_4e50": "0x01B07F88"
+          "effect_screen_blur_task": "0x01B07F88"
         }
       },
       {
@@ -316,7 +316,7 @@
         "syms": {
           "effect_task_alloc": "0x01B05EA0",
           "effect_task_enqueue": "0x01B06068",
-          "fn_ovl_4e50": "0x01B09A68"
+          "effect_screen_blur_task": "0x01B09A68"
         }
       },
       {
@@ -326,7 +326,7 @@
         "syms": {
           "effect_task_alloc": "0x01B04F28",
           "effect_task_enqueue": "0x01B050F0",
-          "fn_ovl_4e50": "0x01B08AF0"
+          "effect_screen_blur_task": "0x01B08AF0"
         }
       }
     ]

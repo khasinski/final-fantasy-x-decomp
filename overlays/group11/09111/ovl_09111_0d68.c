@@ -7,11 +7,11 @@ typedef struct {
     void *f104;
 } SubObj9111;
 
-extern int ovl_0d20(void);
+extern int effect_get_caster_chr_id(void);
 extern void ovl_0d40(int, void *);
 
 void ovl_09111_0d68(SubObj9111 *obj)
 {
-    ovl_0d40(ovl_0d20(), obj->posd0);
+    ovl_0d40(effect_get_caster_chr_id(), obj->posd0);
     obj->f104 = 0;
 }

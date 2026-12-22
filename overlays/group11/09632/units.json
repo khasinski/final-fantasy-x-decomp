@@ -76,7 +76,7 @@
       "particle_mgr_free": "0x01B057A0",
       "vec3_add_rotated_offset": "0x01B06168",
       "effect_screen_fade_gray_start": "0x01B08CA0",
-      "func_01B094C0": "0x01B094C0"
+      "particle_obj_pool_alloc": "0x01B094C0"
     }
   },
   {
@@ -222,7 +222,7 @@
       "particle_mgr_init": "0x01B05258",
       "effect_script_start": "0x01B088C0",
       "animated_particle_pool_init": "0x01B08ED8",
-      "func_01B09470": "0x01B09470"
+      "particle_obj_pool_init": "0x01B09470"
     }
   },
   {
@@ -238,7 +238,7 @@
       "D_01B096A0": "0x01B096A0",
       "vec3_add_rotated_offset": "0x01B06168",
       "effect_color_flash_start": "0x01B089E0",
-      "func_01B08B50": "0x01B08B50"
+      "effect_screen_blur_start": "0x01B08B50"
     }
   },
   {

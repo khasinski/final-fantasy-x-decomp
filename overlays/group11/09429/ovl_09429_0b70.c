@@ -52,12 +52,12 @@ extern void effect_target_get_yaw(int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_pos(int, void *, int);
 extern int effect_target_get_chr_id(int);
-extern void fn_5f48(void *, int);
+extern void particle_obj_pool_init(void *, int);
 extern P8Task *fn_6148(AttachedParticle *, int);
 extern AttachedParticle *fn_61e0(void);
 extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void shape_player_init(ShapePlayer *, ShapeAnimation *);
-extern void fn_5ba8(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void fn_6020(void *);
 extern void effect_sound_follower_start(void *, void *, void *, int);
@@ -135,7 +135,7 @@ int ovl_09429_0b70(void)
         }
     }
 
-    fn_5f48(heap + 0x160000, 64);
+    particle_obj_pool_init(heap + 0x160000, 64);
     fn_6148((AttachedParticle *)(heap + 0x168720), 32);
 
     t = 0;
@@ -182,7 +182,7 @@ int ovl_09429_0b70(void)
     s0->start = 80;
     s0->end = 0;
     s0->delay = 144;
-    fn_5ba8(s0, 76);
+    effect_screen_blur_start(s0, 76);
     g_68d4 = s0;
 
     s1 = (ParticleShake *)(heap + 0x1686BC);

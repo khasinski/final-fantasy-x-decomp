@@ -9,8 +9,8 @@ extern s32 D_01B09068;
 extern s32 D_01B09074;
 extern u64 g_GsEnvTestEntry;
 
-extern void func_01B00A48(void);
-extern void func_01B00C68(void);
+extern void effect_framebuffer_capture(void);
+extern void effect_framebuffer_restore(void);
 
 void func_01B00F28(void) {
     s32 y2;
@@ -20,12 +20,12 @@ void func_01B00F28(void) {
     s32 x0, x1, y0;
 
     if (D_01B09074 == 0) {
-        func_01B00A48();
+        effect_framebuffer_capture();
         Sg_SetPause(1);
         D_01B09074 = 1;
     }
 
-    func_01B00C68();
+    effect_framebuffer_restore();
     func_002DA610(0, 0);
     ch = sceDmaGetChan(2);
 

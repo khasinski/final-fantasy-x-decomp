@@ -19,7 +19,7 @@ typedef struct {
 extern Work8A90_09644_1620 *D_01B08A90;
 extern u8 D_01B08948[];
 
-extern EffObj_09644_1620 *func_01B088B0(void);
+extern EffObj_09644_1620 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, EffObj_09644_1620 *, int, int, int, int, float);
 
 #define SHARED_FN copy_q
@@ -36,13 +36,13 @@ void func_01B01620(void)
     }
     w->wED4 = 100;
 
-    e = func_01B088B0();
+    e = particle_obj_pool_alloc();
     if (e != 0) {
         particle_mgr_start(D_01B08948, e, 1, 0, 0, 0, 0.01f);
         copy_q(&e->vD0, &w->vCD0);
         e->fC4 = w->fEC8;
 
-        e = func_01B088B0();
+        e = particle_obj_pool_alloc();
         if (e != 0) {
             particle_mgr_start(D_01B08948, e, 0, 0, 0, 0, 0.02f);
             copy_q(&e->vD0, &w->vCD0);

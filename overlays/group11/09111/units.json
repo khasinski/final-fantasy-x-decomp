@@ -28,7 +28,7 @@
       "effect_target_get_width": "0x01B017F0",
       "vec3_add_rotated_offset": "0x01B04BD8",
       "vec3_distance": "0x01B04C78",
-      "ovl_0d20": "0x01B00D20",
+      "effect_get_caster_chr_id": "0x01B00D20",
       "ovl_5128": "0x01B05128",
       "effect_motion_seq_init": "0x01B02E68",
       "effect_task_alloc": "0x01B03A40",
@@ -66,7 +66,7 @@
       "g_460": "0x01B00460",
       "g_5bc4": "0x01B05BC4",
       "effect_motion_seq_init": "0x01B02E68",
-      "ovl_0d20": "0x01B00D20",
+      "effect_get_caster_chr_id": "0x01B00D20",
       "particle_mgr_start": "0x01B03DA0",
       "effect_target_get_yaw": "0x01B01358",
       "ovl_0d68": "0x01B00D68",
@@ -102,7 +102,7 @@
           "g_460": "0x01B00460",
           "g_5bc4": "0x01B05BC4",
           "effect_motion_seq_init": "0x01B02E68",
-          "ovl_0d20": "0x01B00D20",
+          "effect_get_caster_chr_id": "0x01B00D20",
           "particle_mgr_start": "0x01B03DA0",
           "effect_target_get_yaw": "0x01B01358",
           "ovl_0d68": "0x01B00D68",
@@ -135,7 +135,7 @@
           "g_460": "0x01B00460",
           "g_5bc4": "0x01B05CF4",
           "effect_motion_seq_init": "0x01B02F98",
-          "ovl_0d20": "0x01B00D88",
+          "effect_get_caster_chr_id": "0x01B00D88",
           "particle_mgr_start": "0x01B03ED0",
           "effect_target_get_yaw": "0x01B01488",
           "ovl_0d68": "0x01B00DD0",
@@ -160,7 +160,7 @@
     "functions": 1,
     "discovered_code_bytes": 52,
     "syms": {
-      "ovl_0d20": "0x01B00D20",
+      "effect_get_caster_chr_id": "0x01B00D20",
       "ovl_0d40": "0x01B00D40"
     },
     "cflags": [
@@ -172,7 +172,7 @@
         "text_start": "0x01B00D68",
         "text_end": "0x01B00D9C",
         "syms": {
-          "ovl_0d20": "0x01B00D20",
+          "effect_get_caster_chr_id": "0x01B00D20",
           "ovl_0d40": "0x01B00D40"
         }
       },
@@ -181,7 +181,7 @@
         "text_start": "0x01B00DD0",
         "text_end": "0x01B00E04",
         "syms": {
-          "ovl_0d20": "0x01B00D88",
+          "effect_get_caster_chr_id": "0x01B00D88",
           "ovl_0d40": "0x01B00DA8"
         }
       }

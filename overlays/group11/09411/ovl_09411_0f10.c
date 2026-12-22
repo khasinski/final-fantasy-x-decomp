@@ -14,7 +14,7 @@ typedef struct {
 
 struct Oef2Hdr;
 extern struct Oef2Hdr g_ovl_res;
-extern OvlPart7650 *fn_ovl_7650(void);
+extern OvlPart7650 *simple_particle_pool_alloc(void);
 extern void shape_player_init(OvlPart7650 *, void *);
 
 void ovl_09411_0f10(u128 *src)
@@ -24,7 +24,7 @@ void ovl_09411_0f10(u128 *src)
     OvlPart7650 *p;
 
     for (i = 0; i < n; i++) {
-        p = fn_ovl_7650();
+        p = simple_particle_pool_alloc();
         if (p == 0) {
             return;
         }
@@ -46,7 +46,7 @@ void ovl_09411_0f10(u128 *src)
     }
 
     for (i = 0; i < 3; i++) {
-        p = fn_ovl_7650();
+        p = simple_particle_pool_alloc();
         if (p == 0) {
             return;
         }

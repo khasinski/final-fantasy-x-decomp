@@ -9,7 +9,7 @@ extern ParticleScene9649 *D_01B0B1F8;
 
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_screen_shake_start(void *, int);
-extern void func_01B0AC88(void *, int);
+extern void effect_zoom_blur_start(void *, int);
 
 static __inline__ void add_angle(float *p, float d) {
     float f = *p + d;
@@ -46,5 +46,5 @@ void func_01B02468(void) {
 
     impact = &s->impact;
     SetImpactBurst(impact, 0x28);
-    func_01B0AC88(impact, 0x50);
+    effect_zoom_blur_start(impact, 0x50);
 }

@@ -57,7 +57,7 @@ int ovl_09111_0958(void)
 
     dist = (int)(vec3_distance(v0, v1) * 0.5f);
     {
-        int idx = ovl_0d20();
+        int idx = effect_get_caster_chr_id();
         t = g_400[idx];
     }
     ovl_5128(&g_5610, -1, v1, dist, 0.2f, 1.1f, 1.0f);

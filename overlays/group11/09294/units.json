@@ -216,7 +216,7 @@
       "effect_task_terminate_after_delay": "0x01B008E0",
       "effect_motion_seq_update": "0x01B03278",
       "particle_mgr_update": "0x01B041D8",
-      "func_01B05BC8": "0x01B05BC8",
+      "simple_particle_pool_alloc": "0x01B05BC8",
       "particle_mgr_get_shape_anim": "0x01B04688",
       "shape_player_init": "0x01B054C0"
     }
@@ -264,7 +264,7 @@
       "particle_mgr_init": "0x01B04020",
       "particle_mgr_start": "0x01B040F8",
       "effect_apply_damage_all_no_motion": "0x01B046A8",
-      "func_01B05B30": "0x01B05B30",
+      "simple_particle_pool_init": "0x01B05B30",
       "func_01B05F88": "0x01B05F88",
       "func_01B06580": "0x01B06580",
       "effect_sound_follower_start": "0x01B068A8"
@@ -290,7 +290,7 @@
       "func_002B3DF8": "0x002B3DF8",
       "vec3_add_rotated_offset": "0x01B04F30",
       "shape_player_init": "0x01B054C0",
-      "func_01B05BC8": "0x01B05BC8",
+      "simple_particle_pool_alloc": "0x01B05BC8",
       "func_01B06010": "0x01B06010"
     },
     "cflags": [

@@ -21,7 +21,7 @@ extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float bezier_eval_quad(float, float, float, float);
 extern void particle_mgr_free(void *, void *);
 extern int effect_task_free(void *);
-extern ShapeParticle *fn_ovl_5680(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 extern int *particle_mgr_get_shape_anim(void *, int);
 extern void shape_player_init(void *, int);
 
@@ -48,7 +48,7 @@ void ovl_09286_0c78(void *arg0)
     } else {
         i = 0;
         do {
-            ShapeParticle *p = fn_ovl_5680();
+            ShapeParticle *p = simple_particle_pool_alloc();
             if (p == 0) {
                 break;
             }

@@ -49,7 +49,7 @@
       "effect_camera_init": "0x01B09100",
       "effect_camera_free": "0x01B09240",
       "effect_camera_get_slot": "0x01B09430",
-      "func_01B0AEE8": "0x01B0AEE8",
+      "effect_screen_blur_start": "0x01B0AEE8",
       "effect_screen_fade_gray_start": "0x01B0B2D0"
     }
   },
@@ -284,7 +284,7 @@
       "D_01B0BF48": "0x01B0BF48",
       "D_01B0C0B0": "0x01B0C0B0",
       "particle_mgr_start": "0x01B076C8",
-      "func_01B0AEE8": "0x01B0AEE8",
+      "effect_screen_blur_start": "0x01B0AEE8",
       "effect_screen_shake_start": "0x01B0AFF0"
     }
   },
@@ -322,7 +322,7 @@
       "effect_target_make_scale_rot_mtx": "0x01B06598",
       "particle_mgr_start": "0x01B076C8",
       "effect_color_flash_start": "0x01B0AD78",
-      "func_01B0BAA0": "0x01B0BAA0"
+      "effect_zoom_blur_start": "0x01B0BAA0"
     }
   },
   {

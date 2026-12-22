@@ -35,7 +35,7 @@ extern void effect_camera_free(void);
 extern void effect_target_set_visible(s32, s32);
 extern void effect_target_set_transparent(s32, s32, float);
 extern void effect_target_bindeff_off(s32);
-extern void func_01B07A98(BlurTrack *, s32);
+extern void effect_screen_blur_start(BlurTrack *, s32);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_set_pos(s32, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
@@ -70,7 +70,7 @@ void ovl_09347_1030(void)
     D_01B07DF8.start = 0;
     D_01B07DF8.end = 80;
     D_01B07DF8.delay = 0;
-    func_01B07A98(&D_01B07DF8, 80);
+    effect_screen_blur_start(&D_01B07DF8, 80);
 }
 
 void ovl_09347_1058(void)

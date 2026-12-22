@@ -11,7 +11,7 @@ extern P8SoundFollower D_01B054E0;
 extern u8 D_01B0B5D0[];
 extern u8 D_01B0B780[];
 
-extern int func_01B016B0(void);
+extern int effect_get_caster_chr_id(void);
 extern void func_01B016D0(void);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, int *, int);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
@@ -30,7 +30,7 @@ int ovl_09096_13b0(void)
     D_01B05540 = D_01B0B780;
     flag = (D_01B001E8 >> 11) & 1;
     D_01B05550 = flag;
-    idx = func_01B016B0();
+    idx = effect_get_caster_chr_id();
     D_01B05544 = 0;
     val = D_01B00040[idx];
     D_01B05548 = val;

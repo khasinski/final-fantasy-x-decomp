@@ -9,7 +9,7 @@ extern ParticleScene9607 *D_01B0A988;
 
 extern void effect_target_make_scale_rot_mtx(int, void *, void *);
 extern void effect_screen_shake_start(ParticleShake *, int);
-extern void func_01B0A3B8(Burst *, int);
+extern void effect_zoom_blur_start(Burst *, int);
 
 void func_01B01DE0(void) {
     ParticleScene9607 *s = D_01B0A988;
@@ -42,5 +42,5 @@ void func_01B01DE0(void) {
 
     impact = &s->impact;
     SetImpactBurst(impact, 40);
-    func_01B0A3B8(impact, 0x50);
+    effect_zoom_blur_start(impact, 0x50);
 }

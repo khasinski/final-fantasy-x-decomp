@@ -36,7 +36,7 @@ void func_01B03CF8(void);
 void func_01B03E00(float *position);
 void func_01B03E48(void);
 void func_01B03E70(void);
-void func_01B03E98(SeededTrail *, ShapeAnimation *);
+void seeded_trail_init(SeededTrail *, ShapeAnimation *);
 void func_01B03F18(SeededTrail *, EffectVec *basis, float *position);
 void func_01B04478(float *angles, float *position, int alpha);
 void func_01B046A8(P8PObj *);

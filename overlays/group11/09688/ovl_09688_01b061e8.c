@@ -13,7 +13,7 @@ extern void func_01B06418(void);
 extern void func_01B06678(void);
 extern s32 effect_target_get_chr_id(s32);
 extern int effect_motion_seq_update(P8Motion *);
-extern void func_01B0A730(void);
+extern void effect_controller_poll_history(void);
 extern void shape_draw_work_reset(void);
 extern void effect_script_start(EffectScript *, EffectScriptWord *);
 extern s32 effect_script_run(EffectScript *);
@@ -30,7 +30,7 @@ void func_01B061E8(P8Task *arg0) {
         work->state = 1;
         break;
     case 1:
-        func_01B0A730();
+        effect_controller_poll_history();
         if (effect_script_run(&D_01B0DC28) == 1) {
             MsRestartMagicCamera(effect_target_get_chr_id(-1));
             func_01B06418();

@@ -57,7 +57,7 @@ extern void effect_task_terminate_after_delay(P8Task *task);
 void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void effect_screen_fade_gray_start(void *a0, float f0, float f1, int a1, int a2);
 void effect_set_map_color_mod(int a0);
-void func_01B05A38(void *a0, int a1);
+void particle_obj_pool_init(void *a0, int a1);
 void effect_sound_follower_start(void *a0, void *a1, void *a2, int a3);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 P8Task *effect_task_alloc(P8TaskFn fn);
@@ -74,7 +74,7 @@ void MsEffectEndMotion(int a0, int a1);
 void effect_copy_screen_camera_mtx(void *a0, void *a1);
 void effect_task_free(P8Task *a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
-P8PObj *func_01B05A88(void);
+P8PObj *particle_obj_pool_alloc(void);
 
 void func_01B00988(void);
 void func_01B00A28(P8Task *task);
@@ -106,7 +106,7 @@ int func_01B007A8(void)
     for (i = 0x7F; i >= 0; i--) {
         D_01B06328[i].active = 0;
     }
-    func_01B05A38(base + 0x160000, 0x40);
+    particle_obj_pool_init(base + 0x160000, 0x40);
     effect_sound_follower_start(D_01B062C0, &D_01B0B6E0, D_01B00338, 1);
     *(int *)(D_01B062C0 + 0x54) = -1;
     effect_motion_seq_init(-1, &D_01B05C88, D_01B00350);
@@ -450,7 +450,7 @@ void func_01B015D0(P8Task *a0)
     }
     id = D_01B06320[sp->idx];
     {
-        P8PObj *r = func_01B05A88();
+        P8PObj *r = particle_obj_pool_alloc();
         if (r != 0) {
             s0 = r;
             particle_mgr_start(&D_01B06338, s0, 1, 0.2f, 0, 0, particle_apply_damage);
@@ -458,7 +458,7 @@ void func_01B015D0(P8Task *a0)
             s0->rot.v.y = effect_target_get_yaw(id);
             s0->param.chr = effect_target_get_chr_id(id);
         }
-        r = func_01B05A88();
+        r = particle_obj_pool_alloc();
         if (r != 0) {
             s0 = r;
             particle_mgr_start(&D_01B06338, s0, 2, 0.15f, 2, 0, 0);

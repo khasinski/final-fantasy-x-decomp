@@ -3,7 +3,7 @@
 
 extern Scene9642 *D_01B09148;
 
-extern void func_01B08218(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void func_01B01510(void)
@@ -18,7 +18,7 @@ void func_01B01510(void)
     blur->start = 0x64;
     blur->end = 0;
     blur->delay = 0;
-    func_01B08218(blur, 0x96);
+    effect_screen_blur_start(blur, 0x96);
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x8000);
 }

@@ -974,3 +974,26 @@ overlays/group11/09579/ovl_09579_tasks2.c	func_01B019D0	rcef_ovl_fini	RCEF overl
 overlays/group11/09579/ovl_09579_tasks2.c	func_01B019F8	rcef_ovl_set_env	RCEF overlay pre-draw env entrypoint: calls rcefMainSetEnv(&D_00313CB0) and returns 0.
 overlays/group11/09579/ovl_09579_tasks2.c	func_01B01A20	rcef_ovl_set_env2	RCEF overlay secondary env entrypoint: calls rcefMainSetEnv2(&D_00313CB0) and returns 0.
 overlays/group11/09579/ovl_09579_tasks2.c	func_01B01A48	rcef_ovl_run_after	RCEF overlay post-update entrypoint: calls rcefMainProcRunAfter(&D_00313CB0) and returns 0.
+overlays/group11/09343/ovl_09343_4e08.c	ovl_09343_4e08	effect_screen_blur_start	Initializes BlurTrack duration/flags and enqueues group-1 screen blur task
+overlays/group11/09343/ovl_09343_4e50.c	ovl_09343_4e50	effect_screen_blur_task	Task interpolating Sg_Blur between BlurTrack start and end values with delay and completion callback
+overlays/group11/09241/ovl_09241_05c0.c	ovl_09241_05c0	effect_ovl_init_no_targets	Standard P8 overlay init saving screen color, initializing pools/VRAM/OEF2/textures/sound without effect_targets_init_battle
+overlays/group11/09109/ovl_09109_0328.c	ovl_09109_0328	effect_ovl_init_with_setup	Standard P8 overlay init that also invokes the per-overlay pre-OEF2 setup hook
+overlays/group11/09128/ovl_09128_0720.c	ovl_09128_0720	effect_ovl_init_with_stream	Standard P8 overlay init that also cues streamed audio via effect_sound_stream_cue
+overlays/group11/09147/ovl_09147_09d8.c	ovl_09147_09d8	effect_wait_ready_and_start_cast_motion	Waits for cue idle, calls MsEffectReady(id, 1) for cast motion, waits for motion level, then runs init and installs update hooks
+overlays/group11/09315/ovl_09315_01b01298.c	func_01B01298	seeded_trail_init	Initializes SeededTrail shape player and resets trail state via ResetSeededTrail
+overlays/group11/09490/ovl_09490_3e98.c	func_01B03E98	seeded_trail_init	Initializes SeededTrail shape player and resets trail state via ResetSeededTrail
+overlays/group11/09206/ovl_09206_c258.c	func_01B0C258	effect_zoom_blur_start	Initializes BlurObj duration and 8-frame fadeout counter and enqueues effect_zoom_blur_task
+overlays/group11/09206/ovl_09206_c258.c	func_01B0C2A0	effect_zoom_blur_task	Task submitting zoomed framebuffer sprite toward projected target point via bezier_eval_quad and op_packet_add_ot_after_ppp
+overlays/group11/09396/ovl_09396_7938.c	func_01B07938	effect_project_target_to_screen	Projects mode 1..5 target/bone/camera world position through screen-camera matrix into ScreenProjection screenX/screenY
+overlays/group11/09478/ovl_09478_01b10040.c	ovl_09478_01b10040	effect_project_target_to_screen	Projects mode 1..5 target/bone/camera world position through screen-camera matrix into screenX/screenY
+overlays/group11/09285/ovl_09285_0d78.c	ovl_09285_0d78	effect_get_caster_chr_id	Returns effect_target_get_chr_id(-1) for the caster slot
+overlays/group11/09437/ovl_09437_0fe0.c	func_01B00FE0	effect_framebuffer_capture	Blits current display buffer into GS scratch buffer 0x1A00 via DMA2 and reads 512x416 image via sceGsExecStoreImage
+overlays/group11/09437/ovl_09437_1200.c	func_01B01200	effect_framebuffer_restore	Uploads saved 512x416 image into GS buffer 0x1A00 via sceGsExecLoadImage and blits fullscreen sprite via DMA2
+overlays/group11/09411/ovl_09411_75b8.c	ovl_09411_75b8	simple_particle_pool_init	Clears 0x60-byte particle pool slots, resets pool cursor/count, and enqueues simple_particle_pool_update task
+overlays/group11/09411/ovl_09411_75b8.c	ovl_09411_7650	simple_particle_pool_alloc	Allocates next inactive slot from 0x60-byte particle pool and initializes default colors and flags
+overlays/group11/09286/ovl_09286_55e8.c	ovl_09286_55e8	simple_particle_pool_init	Clears 0x60-byte particle pool slots, resets pool cursor/count, and enqueues simple_particle_pool_update task
+overlays/group11/09286/ovl_09286_55e8.c	ovl_09286_5680	simple_particle_pool_alloc	Allocates next inactive slot from 0x60-byte particle pool and initializes default colors and flags
+overlays/group11/09224/ovl_09224_01b056e8.c	func_01B056E8	simple_particle_pool_update	Steps position/color/animation and draws active 0x60-byte particle pool entries via ShapePlayerTick and op_shape_draw
+overlays/group11/09609/ovl_09609_aa00.c	func_01B0AA00	effect_controller_poll_history	OR-accumulates controller hist/rept/trig inputs across TkGetLastSyncVCounter() frames for ports 0 and 1
+overlays/group11/09382/ovl_09382_4530.c	ovl_09382_4530	particle_obj_pool_init	Initializes 0x140-byte P8PObj pool array, clearing used flags and resetting cursor/max
+overlays/group11/09382/ovl_09382_4580.c	ovl_09382_4580	particle_obj_pool_alloc	Allocates next unused or completed (flags & 0x8000 == 0) 0x140-byte P8PObj pool slot

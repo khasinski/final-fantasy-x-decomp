@@ -31,7 +31,7 @@ extern void *g_ovl_ptr_5130;
 extern void *g_ovl_ptr_5134;
 
 extern void particle_mgr_init(void *, void *, void *, int);
-extern int fn_ovl_0d78(void);
+extern int effect_get_caster_chr_id(void);
 extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void effect_target_get_pos(int, void *, int);
 extern float effect_target_get_yaw(int);
@@ -67,7 +67,7 @@ int ovl_09285_0928(void)
     mgr->cfg = P8ParticleConfig(res, 0);
     particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5130, 0x40000);
     arc = &g_ovl_arc;
-    idx = fn_ovl_0d78();
+    idx = effect_get_caster_chr_id();
     delay = g_ovl_delays[idx];
     ctx = &g_ovl_ctx[0];
     particle_mgr_start(mgr, ctx, 0, delay - 1, 0.12f, 0, 0);

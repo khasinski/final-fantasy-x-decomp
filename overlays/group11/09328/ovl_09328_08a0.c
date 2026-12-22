@@ -24,10 +24,10 @@ extern P8Motion D_01B064B8;
 extern const P8MotCmd D_01B00420[];
 
 extern void particle_mgr_init(void *, void *, void *, s32);
-extern void func_01B063C8(void *, s32);
+extern void particle_obj_pool_init(void *, s32);
 extern float effect_target_get_yaw(s32);
 extern void vec3_add_rotated_offset(void *, void *, void *);
-extern P8PObj *func_01B06418(void);
+extern P8PObj *particle_obj_pool_alloc(void);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B010D8(Flight *);
 extern int effect_targets_pick_weighted_hits(s8 *);
@@ -67,7 +67,7 @@ s32 ovl_09328_08a0(void)
     mgr = &D_01B06528;
     mgr->cfg = P8ParticleConfig(D_01B0B8E0, 0);
     particle_mgr_init(mgr, D_01B00040, D_01B06568, 0x40000);
-    func_01B063C8(p + 0x164980, 0x80);
+    particle_obj_pool_init(p + 0x164980, 0x80);
 
     s1 = (Flight *)(p + 0x160A80);
     v80[0] = 0.0f;
@@ -99,7 +99,7 @@ s32 ovl_09328_08a0(void)
 
     for (s2 = 0; s2 < 14; s2++) {
         float ang;
-        s0 = func_01B06418();
+        s0 = particle_obj_pool_alloc();
         if (s0 == 0) {
             break;
         }

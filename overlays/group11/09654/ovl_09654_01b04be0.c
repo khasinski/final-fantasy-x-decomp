@@ -8,7 +8,7 @@ extern void g_fn_43c0(Ribbon *, RibbonVector *, RibbonVector *);
 extern void g_fn_4398(DelayedRibbon *);
 extern void *effect_task_alloc(void *);
 extern void effect_task_enqueue(void *);
-extern u8 *g_fn_d4a8(void);
+extern u8 *particle_obj_pool_alloc(void);
 extern void effect_target_get_bone_pos(int, u32, int, void *);
 extern float effect_target_get_ground_y(int);
 extern void *effect_target_get_handle(int);
@@ -47,7 +47,7 @@ void func_01B04CC0(void *a0, int a1)
 {
     if (a1 < 2) {
         u8 *st = g_state_db20;
-        u8 *obj = g_fn_d4a8();
+        u8 *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
             particle_mgr_start(g_sym_d9d8, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
@@ -74,7 +74,7 @@ void func_01B04DF0(u8 *a0)
     *(s32 *)(a0 + 0x2C) = cnt;
     if ((cnt & 1) == 0) {
         u8 *st = g_state_db20;
-        u8 *obj = g_fn_d4a8();
+        u8 *obj = particle_obj_pool_alloc();
         if (obj != 0) {
             float r = op_random_p(1.0f);
             particle_mgr_start(g_sym_d9d8, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);

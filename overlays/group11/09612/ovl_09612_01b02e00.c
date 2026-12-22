@@ -5,10 +5,10 @@ extern u8 D_01B0A448;
 extern PartScene9612 *D_01B0A568;
 
 extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B09360(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_shake_start(ParticleShake *, int);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern void func_01B09F18(void *, int);
+extern void effect_zoom_blur_start(void *, int);
 
 void func_01B02E00(void) {
     PartScene9612 *s = D_01B0A568;
@@ -38,7 +38,7 @@ void func_01B02E40(void) {
     blur->end = 0;
     blur->delay = 50;
     s->vec1500[1] = s->vec1510[1];
-    func_01B09360(blur, 1);
+    effect_screen_blur_start(blur, 1);
 
     wave = &s->shakes[1];
     effect_screen_shake_start(wave, 25);
@@ -63,7 +63,7 @@ void func_01B02E40(void) {
     *(float *)(p + 0xF8) = 0.0f;
     *(float *)(p + 0xFC) = 0.05f;
     *(float *)(p + 0x100) = 0.0f;
-    func_01B09F18(p, 48);
+    effect_zoom_blur_start(p, 48);
 
     effect_screen_fade_gray_start(s->buf15D0, 16, 180, 0.5f, 1.0f);
 }

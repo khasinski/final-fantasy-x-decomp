@@ -25,7 +25,7 @@ extern void particle_mgr_init(void *, void *, void *, int);
 extern float effect_target_get_width(int);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern float vec3_distance(void *, void *);
-extern int ovl_0d88(void);
+extern int effect_get_caster_chr_id(void);
 extern void ovl_5258(void *, int, void *, int, float, float, float);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -61,7 +61,7 @@ int ovl_09099_09b8(void)
 
     dist = (int)(vec3_distance(v0, v1) * 0.5f);
     {
-        int idx = ovl_0d88();
+        int idx = effect_get_caster_chr_id();
         t = g_400[idx];
     }
     ovl_5258(&g_5740, -1, v1, dist, 0.2f, 1.1f, 1.0f);

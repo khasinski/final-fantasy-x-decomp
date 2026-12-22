@@ -92,7 +92,7 @@
       "effect_color_flash_start": "0x01B088E8",
       "effect_screen_fade_gray_start": "0x01B08AA0",
       "animated_particle_pool_init": "0x01B08CD8",
-      "func_01B09270": "0x01B09270"
+      "effect_zoom_blur_start": "0x01B09270"
     }
   }
 ]

@@ -12,7 +12,7 @@ extern u8 D_01B01008[];
 P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 void effect_sound_seq_init(void *, void *, void *);
 void effect_screen_fade_gray_start(void *, s32, float, float, s32);
-void fn_01b09360(BlurTrack *, s32);
+void effect_screen_blur_start(BlurTrack *, s32);
 void effect_screen_shake_start(ParticleShake *, s32);
 
 void ovl_09612_2040(void) {
@@ -42,14 +42,14 @@ void ovl_09612_2040(void) {
     v1->start = 80;
     v1->delay = 35;
     v1->end = 0;
-    fn_01b09360(v1, 28);
+    effect_screen_blur_start(v1, 28);
 
     v1 = &s1->blurs[1];
     v1->onFinish = 0;
     v1->start = 80;
     v1->delay = 102;
     v1->end = 40;
-    fn_01b09360(v1, 76);
+    effect_screen_blur_start(v1, 76);
 
     s0 = &s1->shakes[0];
     effect_screen_shake_start(s0, 76);

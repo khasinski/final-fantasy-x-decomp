@@ -93,10 +93,10 @@
       "D_01B087F8": "0x01B087F8",
       "D_01B08940": "0x01B08940",
       "particle_mgr_start": "0x01B040E8",
-      "func_01B07798": "0x01B07798",
+      "effect_screen_blur_start": "0x01B07798",
       "effect_screen_shake_start": "0x01B078A0",
       "effect_screen_fade_gray_start": "0x01B07B80",
-      "func_01B08350": "0x01B08350"
+      "effect_zoom_blur_start": "0x01B08350"
     },
     "cflags": [
       "-O2"

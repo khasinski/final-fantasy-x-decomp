@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 
 extern ParticleScene9351 *D_01B0E828;
-extern void func_01B0C650(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void func_01B03778(float *);
 
 void func_01B03800(ParticleModel *model)
@@ -25,7 +25,7 @@ void func_01B03800(ParticleModel *model)
             blur->start = 60;
             blur->end = 0;
             blur->delay = 0;
-            func_01B0C650(blur, 20);
+            effect_screen_blur_start(blur, 20);
         }
         func_01B03778(model->position);
     } else {

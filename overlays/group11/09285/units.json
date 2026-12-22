@@ -15,7 +15,7 @@
     "syms": {
       "effect_script_particles_poll": "0x01B00C08",
       "fn_ovl_0c88": "0x01B00C88",
-      "fn_ovl_0d78": "0x01B00D78",
+      "effect_get_caster_chr_id": "0x01B00D78",
       "effect_target_get_yaw": "0x01B01058",
       "effect_target_get_pos": "0x01B01180",
       "effect_target_get_model_id": "0x01B015F8",
@@ -53,7 +53,7 @@
         "syms": {
           "effect_script_particles_poll": "0x01B00C08",
           "fn_ovl_0c88": "0x01B00C88",
-          "fn_ovl_0d78": "0x01B00D78",
+          "effect_get_caster_chr_id": "0x01B00D78",
           "effect_target_get_yaw": "0x01B01058",
           "effect_target_get_pos": "0x01B01180",
           "effect_target_get_model_id": "0x01B015F8",
@@ -88,7 +88,7 @@
         "syms": {
           "effect_script_particles_poll": "0x01B00C08",
           "fn_ovl_0c88": "0x01B00C88",
-          "fn_ovl_0d78": "0x01B00D78",
+          "effect_get_caster_chr_id": "0x01B00D78",
           "effect_target_get_yaw": "0x01B01058",
           "effect_target_get_pos": "0x01B01180",
           "effect_target_get_model_id": "0x01B015F8",
@@ -123,7 +123,7 @@
         "syms": {
           "effect_script_particles_poll": "0x01B00C08",
           "fn_ovl_0c88": "0x01B00C88",
-          "fn_ovl_0d78": "0x01B00D78",
+          "effect_get_caster_chr_id": "0x01B00D78",
           "effect_target_get_yaw": "0x01B01058",
           "effect_target_get_pos": "0x01B01180",
           "effect_target_get_model_id": "0x01B015F8",
@@ -158,7 +158,7 @@
         "syms": {
           "effect_script_particles_poll": "0x01B00C08",
           "fn_ovl_0c88": "0x01B00C88",
-          "fn_ovl_0d78": "0x01B00D78",
+          "effect_get_caster_chr_id": "0x01B00D78",
           "effect_target_get_yaw": "0x01B01058",
           "effect_target_get_pos": "0x01B01180",
           "effect_target_get_model_id": "0x01B015F8",
@@ -193,7 +193,7 @@
         "syms": {
           "effect_script_particles_poll": "0x01B00C08",
           "fn_ovl_0c88": "0x01B00C88",
-          "fn_ovl_0d78": "0x01B00D78",
+          "effect_get_caster_chr_id": "0x01B00D78",
           "effect_target_get_yaw": "0x01B01058",
           "effect_target_get_pos": "0x01B01180",
           "effect_target_get_model_id": "0x01B015F8",

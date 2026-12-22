@@ -25,7 +25,7 @@ typedef struct {
 } Part7C40;
 
 
-extern Part7C40 *func_01B07C40(void);
+extern Part7C40 *simple_particle_pool_alloc(void);
 
 void ovl_09314_1368(Task1368 *a0)
 {
@@ -61,7 +61,7 @@ void ovl_09314_1368(Task1368 *a0)
     v30.w = 1.0f;
     vec3_add_rotated_offset(&v10, &v20, &v30);
 
-    s0 = func_01B07C40();
+    s0 = simple_particle_pool_alloc();
     if (s0 != 0) {
         shape_player_init(s0, op_oef2_a_get(&D_01B0E110, 9, 1));
         s0->pos.x = v00.x + op_random(3.0f);

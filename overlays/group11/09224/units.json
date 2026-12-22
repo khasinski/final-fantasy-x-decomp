@@ -355,7 +355,7 @@
       "vec3_add_rotated_offset": "0x01B049B8",
       "shape_player_init": "0x01B04F48",
       "animated_trail_init": "0x01B05128",
-      "func_01B055B8": "0x01B055B8",
+      "simple_particle_pool_init": "0x01B055B8",
       "func_01B05A10": "0x01B05A10"
     },
     "cflags": [
@@ -383,7 +383,7 @@
       "particle_mgr_start": "0x01B03B80",
       "particle_mgr_get_shape_anim": "0x01B04110",
       "shape_player_init": "0x01B04F48",
-      "func_01B05650": "0x01B05650"
+      "simple_particle_pool_alloc": "0x01B05650"
     },
     "cflags": [
       "-O2"

@@ -8,7 +8,7 @@ extern s32 D_01B069F4;
 extern u8 D_01B069F8[];
 
 extern void effect_target_get_bone_pos(s32, s32, void *, void *);
-extern ShapeParticle *func_01B05AB0(void);
+extern ShapeParticle *simple_particle_pool_alloc(void);
 extern void **particle_mgr_get_shape_anim(void *, s32);
 extern void shape_player_init(void *, void *);
 
@@ -34,7 +34,7 @@ void ovl_09287_0df0(void)
 
     i = 0;
     do {
-        ShapeParticle *s0 = func_01B05AB0();
+        ShapeParticle *s0 = simple_particle_pool_alloc();
         s32 sz;
 
         if (s0 == 0) {
@@ -64,7 +64,7 @@ void ovl_09287_0df0(void)
 
     i = 0;
     do {
-        ShapeParticle *s0 = func_01B05AB0();
+        ShapeParticle *s0 = simple_particle_pool_alloc();
         s32 sz;
 
         if (s0 == 0) {

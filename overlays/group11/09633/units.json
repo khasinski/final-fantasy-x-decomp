@@ -111,7 +111,7 @@
       "mtx_scale_xyz": "0x01B06BB8",
       "effect_color_flash_start": "0x01B092B8",
       "effect_screen_fade_gray_start": "0x01B09470",
-      "func_01B09C40": "0x01B09C40"
+      "effect_zoom_blur_start": "0x01B09C40"
     },
     "container_layouts": [
       {
@@ -132,7 +132,7 @@
           "mtx_scale_xyz": "0x01B06BB8",
           "effect_color_flash_start": "0x01B092B8",
           "effect_screen_fade_gray_start": "0x01B09470",
-          "func_01B09C40": "0x01B09C40"
+          "effect_zoom_blur_start": "0x01B09C40"
         }
       }
     ]

@@ -57,7 +57,7 @@ extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void particle_mgr_free(void *, void *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern void effect_screen_fade_gray_start(void *, int, int, float, float);
-extern P8PObj *func_01B094C0(void);
+extern P8PObj *particle_obj_pool_alloc(void);
 
 void func_01B02230(P8Task *);
 
@@ -103,7 +103,7 @@ void func_01B02230(P8Task *task)
         return;
     }
     s->wE14 = 100;
-    m = func_01B094C0();
+    m = particle_obj_pool_alloc();
     if (m == 0) {
         return;
     }
@@ -111,7 +111,7 @@ void func_01B02230(P8Task *task)
     copy_vec(s->vecC10, m->trans.f);
     m->rot.v.y = s->fE08;
 
-    m = func_01B094C0();
+    m = particle_obj_pool_alloc();
     if (m == 0) {
         return;
     }

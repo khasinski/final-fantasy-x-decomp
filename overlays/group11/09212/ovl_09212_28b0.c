@@ -15,7 +15,7 @@ void particle_mgr_free(void *a0, void *a1);
 void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01DC8(ModelTrail *trail, TrailRes *resource);
 void effect_target_set_shade_color(int a0, int a1, float f0, float f1, float f2);
-void func_01B09CD8(BlurTrack *a0, int a1);
+void effect_screen_blur_start(BlurTrack *a0, int a1);
 
 void func_01B028B0(void)
 {
@@ -113,7 +113,7 @@ void func_01B02A98(void)
     s4->start = 0x50;
     s4->end = 0;
     s4->delay = 0;
-    func_01B09CD8(s4, 0x2D);
+    effect_screen_blur_start(s4, 0x2D);
 }
 
 void func_01B02C30(void)

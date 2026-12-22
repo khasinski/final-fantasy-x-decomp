@@ -21,7 +21,7 @@ typedef struct {
 extern WorkA480 *D_01B0A480;
 extern u8 D_01B0A2F8[];
 
-extern EffObj_09474_2f08 *func_01B0A260(void);
+extern EffObj_09474_2f08 *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(void *, EffObj_09474_2f08 *, int, int, int, int, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
@@ -41,13 +41,13 @@ void func_01B02F08(P8Task *task)
     }
     w->wED4 = 100;
 
-    e = func_01B0A260();
+    e = particle_obj_pool_alloc();
     if (e != 0) {
         particle_mgr_start(D_01B0A2F8, e, 1, 0, 0, 0, 0.01f);
         copy_q(&e->vD0, &w->vCD0);
         e->fC4 = w->fEC8;
 
-        e = func_01B0A260();
+        e = particle_obj_pool_alloc();
         if (e != 0) {
             particle_mgr_start(D_01B0A2F8, e, 0, 0, 0, 0, 0.02f);
             copy_q(&e->vD0, &w->vCD0);

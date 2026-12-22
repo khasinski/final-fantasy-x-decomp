@@ -11,7 +11,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void effect_target_make_scale_rot_mtx(s32, void *, void *);
 extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_screen_shake_start(ParticleShake *, s32);
-extern void func_01B0D208(Burst *, s32);
+extern void effect_zoom_blur_start(Burst *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -66,7 +66,7 @@ void func_01B044E8(void)
 
     impact = &s2->impact;
     SetImpactBurst(impact, 124);
-    func_01B0D208(impact, 0x50);
+    effect_zoom_blur_start(impact, 0x50);
 
     t = effect_task_alloc(D_01B042A0);
     t->arg.half[0] = 0xA;

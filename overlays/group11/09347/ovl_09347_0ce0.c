@@ -59,7 +59,7 @@ extern CamObj_09347_0ce0 *effect_camera_get_slot(s32);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B07640(void *, s32);
+extern void simple_particle_pool_init(void *, s32);
 
 s32 ovl_09347_0ce0(void)
 {
@@ -106,7 +106,7 @@ s32 ovl_09347_0ce0(void)
     n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
-    func_01B07640(s3 + 0x160000, 512);
+    simple_particle_pool_init(s3 + 0x160000, 512);
     n = effect_task_alloc(D_01B00F38);
     n->group = 2;
     effect_task_enqueue(n);

@@ -15,7 +15,7 @@ extern void *D_01B0A5F4;
 extern int sceGsSetDefStoreImage(GsLoadImage *, short, short, short, short, short, short, short);
 extern int sceGsExecStoreImage(GsLoadImage *, void *);
 
-void func_01B00FE0(void) {
+void effect_framebuffer_capture(void) {
     GsLoadImage img;
     s32 info;
     DmaChannel *ch;

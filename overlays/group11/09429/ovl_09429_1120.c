@@ -20,7 +20,7 @@ extern void effect_targets_get_center_pos(void *);
 extern float effect_target_get_ground_y(int);
 extern void effect_target_get_pos(int, void *, int);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
-extern P8PObj *func_01B05F98(void);
+extern P8PObj *particle_obj_pool_alloc(void);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void effect_target_get_bone_mtx_unscaled(int, int, void *);
 
@@ -75,7 +75,7 @@ void ovl_09429_11d8(void)
     sceVu0RotMatrixY(m1, m1, v90[1]);
 
     for (i = 0; i < 3; i++) {
-        obj = func_01B05F98();
+        obj = particle_obj_pool_alloc();
         if (obj == 0) {
             continue;
         }

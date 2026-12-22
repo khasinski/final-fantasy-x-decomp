@@ -51,7 +51,7 @@ extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 extern void func_01B01140(void);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B07BA8(void *, s32);
+extern void simple_particle_pool_init(void *, s32);
 
 s32 ovl_09314_0dd8(void)
 {
@@ -126,7 +126,7 @@ s32 ovl_09314_0dd8(void)
     n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
-    func_01B07BA8(s4 + 0x160000, 512);
+    simple_particle_pool_init(s4 + 0x160000, 512);
     n = effect_task_alloc(D_01B012C8);
     n->group = 2;
     effect_task_enqueue(n);

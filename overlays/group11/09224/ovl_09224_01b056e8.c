@@ -11,7 +11,7 @@ extern int D_01B0AFFC;
 void effect_copy_screen_camera_mtx(float m1[4][4], float m2[4][4]);
 void sceVu0CopyMatrix(float dst[4][4], float src[4][4]);
 
-void func_01B056E8(void)
+void simple_particle_pool_update(void)
 {
     float m0[4][4];
     float m1[4][4];

@@ -72,7 +72,7 @@ void particle_mgr_free(void *, void *);
 float effect_camera_get_depth_scale(void);
 RetCtx *particle_mgr_start(void *, void *, int, int, float, int, void *);
 void effect_color_flash_start(void *, int);
-void func_01B075F8(void *, int);
+void effect_zoom_blur_start(void *, int);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
 
@@ -229,7 +229,7 @@ void func_01B01378(void)
     sa->w110 = 0;
     sa->wF8 = 0;
     sa->w100 = 0;
-    func_01B075F8(sa, 0x32);
+    effect_zoom_blur_start(sa, 0x32);
 
     w->wC04 = 0xC;
     w->wC08 = 0x1E;

@@ -10,7 +10,7 @@ extern Scene9642 *D_01B09148;
 extern void effect_target_set_org_mtx(int, void *);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_color_flash_start(ColorTrack *, int);
-extern void func_01B08B38(Burst *, int);
+extern void effect_zoom_blur_start(Burst *, int);
 
 void func_01B01590(void)
 {
@@ -103,7 +103,7 @@ void func_01B01590(void)
         sc00->timer = 0;
         sc00->start = 0;
         sc00->end = 0;
-        func_01B08B38(sc00, 0x32);
+        effect_zoom_blur_start(sc00, 0x32);
     }
 
     Sg_SetFocus(0, 0);

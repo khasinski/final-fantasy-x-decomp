@@ -247,7 +247,7 @@
       "vec3_add_rotated_offset": "0x01B073B8",
       "effect_color_flash_start": "0x01B09C30",
       "effect_screen_fade_gray_start": "0x01B09DE8",
-      "func_01B0A5B8": "0x01B0A5B8"
+      "effect_zoom_blur_start": "0x01B0A5B8"
     }
   },
   {

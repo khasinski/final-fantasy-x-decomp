@@ -4,7 +4,7 @@
 extern void sceVu0UnitMatrix(float (*)[4]);
 extern void func_01B04188(s32, float *);
 extern void func_01B069A8(float *);
-extern void func_01B06A40(SeededTrail *, ShapeAnimation *);
+extern void seeded_trail_init(SeededTrail *, ShapeAnimation *);
 extern void func_01B06AC0(SeededTrail *, float (*)[4], float *);
 
 void func_01B041E0(P8Task *task) {
@@ -42,7 +42,7 @@ void func_01B041E0(P8Task *task) {
 }
 
 void func_01B042D8(SeededTrail *sub) {
-    func_01B06A40(sub, *particle_mgr_get_shape_anim(&D_01B0DEB0, 0xA));
+    seeded_trail_init(sub, *particle_mgr_get_shape_anim(&D_01B0DEB0, 0xA));
     sub->steps = 0x10;
     sub->spacing = 1.0f;
     sub->endScale = 0.5f;

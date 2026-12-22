@@ -4,7 +4,7 @@
 
 extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void effect_color_flash_start(void *, s32);
-extern void func_01B0B788(void *, s32);
+extern void effect_zoom_blur_start(void *, s32);
 
 static inline void copy_vec128(void *dst, void *src)
 {
@@ -67,6 +67,6 @@ void ovl_09209_01b03528(void)
         *(s32 *)(p + 0x110) = 0;
         *(s32 *)(p + 0xF8) = 0;
         *(s32 *)(p + 0x100) = 0;
-        func_01B0B788(p, 0x32);
+        effect_zoom_blur_start(p, 0x32);
     }
 }

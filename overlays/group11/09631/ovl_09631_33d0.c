@@ -9,7 +9,7 @@ void Sg_SetFocus(int a0, int a1);
 void particle_mgr_free(void *a0, void *a1);
 void effect_target_make_scale_rot_mtx(int a0, void *a1, void *a2);
 int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void func_01B09A88(BlurTrack *a0, int a1);
+void effect_screen_blur_start(BlurTrack *a0, int a1);
 void effect_screen_shake_start(ParticleShake *a0, int a1);
 void effect_set_map_draw_group2(int a0);
 
@@ -49,7 +49,7 @@ void func_01B033D0(void)
     v0->start = 0x28;
     v0->delay = 0x28;
     v0->end = 0;
-    func_01B09A88(v0, 0x96);
+    effect_screen_blur_start(v0, 0x96);
     q = (ParticleShake *)(s0 + 0xC18);
     effect_screen_shake_start(q, 0x1E);
     q->curve[0][0] = 1.0f;

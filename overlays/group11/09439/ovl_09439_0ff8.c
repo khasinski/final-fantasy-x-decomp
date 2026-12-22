@@ -11,8 +11,8 @@ typedef unsigned long u64;
 
 extern u64 g_GsEnvTestEntry;
 
-void func_01B00B18(void);
-void func_01B00D38(void);
+void effect_framebuffer_capture(void);
+void effect_framebuffer_restore(void);
 
 void func_01B00FF8(void *arg0, void *arg1)
 {
@@ -24,12 +24,12 @@ void func_01B00FF8(void *arg0, void *arg1)
     u32 y;
 
     if (D_01B081B8 == 0) {
-        func_01B00B18();
+        effect_framebuffer_capture();
         Sg_SetPause(1);
         D_01B081B8 = 1;
     }
 
-    func_01B00D38();
+    effect_framebuffer_restore();
     func_002DA610(0, 0);
     ch = sceDmaGetChan(2);
     n = 10;

@@ -5,7 +5,7 @@
 extern P8PppMgr D_01B0C700;
 extern MeshEffect09206 *D_01B0C888;
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern void func_01B0B6A0(BlurTrack *, int);
+extern void effect_screen_blur_start(BlurTrack *, int);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 
 void func_01B03D48(void)
@@ -19,7 +19,7 @@ void func_01B03D48(void)
     p->onFinish = 0;
     p->end = 0;
     p->delay = 0;
-    func_01B0B6A0(p, 0x96);
+    effect_screen_blur_start(p, 0x96);
     Sg_SetFocus(0, 0x10000);
     Sg_SetFocus(1, 0x8000);
 }

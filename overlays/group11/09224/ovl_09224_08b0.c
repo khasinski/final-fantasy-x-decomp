@@ -26,7 +26,7 @@ extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 extern void animated_trail_init(AnimatedTrail *, ShapeAnimation *, EffectVec *);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-extern void func_01B055B8(FlightParticle *, s32);
+extern void simple_particle_pool_init(FlightParticle *, s32);
 
 s32 ovl_09224_08b0(void)
 {
@@ -94,7 +94,7 @@ s32 ovl_09224_08b0(void)
     n = effect_task_alloc(shape_draw_work_reset_packet);
     n->group = 1;
     effect_task_enqueue(n);
-    func_01B055B8((FlightParticle *)(s6 + 0x160000), 128);
+    simple_particle_pool_init((FlightParticle *)(s6 + 0x160000), 128);
     n = effect_task_alloc(D_01B00BB8);
     n->group = 2;
     effect_task_enqueue(n);

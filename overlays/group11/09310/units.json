@@ -107,8 +107,8 @@
       "particle_mgr_start": "0x01B04C98",
       "effect_apply_damage_all": "0x01B05238",
       "vec3_add_rotated_offset": "0x01B05AD0",
-      "func_01B066D0": "0x01B066D0",
-      "func_01B06B28": "0x01B06B28"
+      "simple_particle_pool_init": "0x01B066D0",
+      "effect_screen_blur_start": "0x01B06B28"
     }
   },
   {
@@ -154,7 +154,7 @@
       "effect_target_get_bone_pos": "0x01B02818",
       "particle_mgr_get_shape_anim": "0x01B05228",
       "shape_player_init": "0x01B06060",
-      "func_01B06768": "0x01B06768"
+      "simple_particle_pool_alloc": "0x01B06768"
     }
   },
   {

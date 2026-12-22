@@ -22,7 +22,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
-extern void fn_ovl_4530(void *, int);
+extern void particle_obj_pool_init(void *, int);
 
 int ovl_09382_0a20(void) {
     unsigned char *p;
@@ -56,7 +56,7 @@ int ovl_09382_0a20(void) {
     obj->partCallbacks = g_ovl_cb_cfg;
 
     g_ovl_floor_y = effect_target_get_ground_y(0);
-    fn_ovl_4530(p + 0x100000, 32);
+    particle_obj_pool_init(p + 0x100000, 32);
     t = effect_task_alloc(effect_poll_particles_and_terminate);
     effect_task_enqueue(t);
     return 0;
