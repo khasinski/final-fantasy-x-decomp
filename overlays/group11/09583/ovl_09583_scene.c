@@ -25,7 +25,7 @@ extern u8 D_01B01BF0[];
 extern u8 D_01BAC320[];
 extern char D_01B01B88[];
 
-extern int D_006A3BCC;
+extern void *D_006A3BCC;
 
 int func_01B017B8(char *fmt, ...);
 void func_01B01858(TtRing *r, TtEnt *tbl, int n);
@@ -95,7 +95,7 @@ int func_01B015A8(void)
     D_006A3924 = &D_01B00BC8;
     func_001AACA0(D_006A3A70);
     func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)D_01B00BB0;
+    D_006A3BCC = D_01B00BB0;
     if (func_0014AA50(0) != 0) {
         func_01B01850(0x20, 0x1A);
         func_01B01850(0x20, 0);
