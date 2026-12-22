@@ -11,7 +11,7 @@ typedef struct {
     u8 pad08[0xD];
     u8 b15;
     u8 pad16[0xAE];
-    s32 wC4;
+    void *pC4;
 } Obj5E8;
 
 typedef struct {
@@ -30,7 +30,7 @@ extern Obj5E8 D_01B005E8;
 extern P8Motion D_01B06290;
 extern const P8MotCmd D_01B00560[];
 
-extern s32 func_01B02D00(s32);
+extern void *func_01B02D00(s32);
 extern float func_01B015D0(s32);
 extern void func_01B02968(s32, void *);
 extern void func_01B02EE8(s32, void *, void *);
@@ -42,12 +42,12 @@ void ovl_09249_1068(void)
 {
     Work62B0_09249_1068 *s1 = D_01B062B0;
     Obj5E8 *s0 = &D_01B005E8;
-    s32 id;
+    void *id;
     float ang;
 
     id = func_01B02D00(12308);
     s0->b15 = 32;
-    s0->wC4 = id;
+    s0->pC4 = id;
     func_00110648(id, 0);
     {
         s32 next = s0->w04;
