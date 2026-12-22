@@ -186,10 +186,12 @@ typedef union {
 
 void func_01B0B4A0(ArgB4A0 *arg)
 {
-    register u8 *r_v0 __asm__("$2");
+    /* DEBT(TYPE): unpinned int locals change regalloc on pinned $2/$5 */
+    typedef union { u8 *p; u32 u; s32 i; } RegB4A0;
+    register RegB4A0 r_v0 __asm__("$2");
     register u8 *r_v1 __asm__("$3");
     register u8 *r_a0 __asm__("$4");
-    register u8 *r_a1 __asm__("$5");
+    register RegB4A0 r_a1 __asm__("$5");
     register u8 *r_a2 __asm__("$6");
     register u8 *r_a3 __asm__("$7");
     register float r_f2 __asm__("$f2");
@@ -525,20 +527,20 @@ retry:
             }
             {
                 AnimationNodeInit *message = &m50.animation;
-                r_a1 = (u8 *)D_01B1B42C;
-                r_v0 = D_01B1B400;
-                asm("" : "+r"(r_v0));
+                r_a1.p = (u8 *)D_01B1B42C;
+                r_v0.p = D_01B1B400;
+                asm("" : "+r"(r_v0.p));
                 *(ParticleNode *volatile *)&message->parent = &D_01B00D40;
                 r_a3 = (u8 *)&D_01B077D0[2];
                 message->index = 10;
-                m50.animation.resource = (AnimationPrograms *)r_a1;
+                m50.animation.resource = (AnimationPrograms *)r_a1.p;
                 r_a0 = (u8 *)message;
-                r_a1 = (u8 *)0x01B10000;
-                asm volatile("" : "+r"(r_a0), "+r"(r_a1)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                message->data = r_v0;
-                r_a1 += -28976;
+                r_a1.p = (u8 *)0x01B10000;
+                asm volatile("" : "+r"(r_a0), "+r"(r_a1.p)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
+                message->data = r_v0.p;
+                r_a1.p += -28976;
                 m50.animation.transform = (ComponentTransformNode *)r_a3;
-                m50.animation.object = (AnimationNode *)r_a1;
+                m50.animation.object = (AnimationNode *)r_a1.p;
                 func_01B19040((AnimationNodeInit *)r_a0);
             }
             {
@@ -548,17 +550,17 @@ retry:
                 pos = p7150;
                 asm("" : "+r"(pos));
                 (*(volatile float *)&p73e0->v.z) = 1.0f; /* DEBT(FAKE): volatile cast steers store order */
-                r_v0 = (u8 *)(s4->state);
+                r_v0.u = s4->state;
                 (p73e0->v.w) = w;
-                r_v0++;
+                r_v0.u++;
                 (*(volatile float *)&p73e0->v.x) = 1.0f; /* DEBT(FAKE): volatile cast steers store order */
-                (s4->state) = (u32)r_v0;
-                r_v0 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r_v0)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
+                s4->state = r_v0.u;
+                r_v0.p = (u8 *)0x01B00000;
+                asm volatile("" : "+r"(r_v0.p)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 (*(volatile float *)&p73e0->v.y) = 1.0f; /* DEBT(FAKE): volatile cast steers store order */
-                r_v0 += 0x7BC0;
+                r_v0.p += 0x7BC0;
                 (*(volatile s32 *)&s4->stateFrames) = 0; /* DEBT(FAKE): volatile cast steers store order */
-                *(void *volatile *)&((ComponentTransformNode *)r_v0)->position = pos;
+                *(void *volatile *)&((ComponentTransformNode *)r_v0.p)->position = pos;
             }
             /* fallthrough */
         }
@@ -592,21 +594,21 @@ retry:
                 r_a0 = (u8 *)0x01B20000;
                 r_a2 = *(void *volatile *)(r_a0 - 19412); /* DEBT(FAKE): volatile read steers load order */
                 message->parent = &D_01B00D40;
-                r_a1 = (u8 *)3;
+                r_a1.i = 3;
                 *(void *volatile *)&m50.animation.resource = r_a2;
                 r_v1 = (u8 *)0x01B20000;
                 asm volatile("" : "+r"(r_v1)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
-                message->index = (s32)r_a1;
+                message->index = r_a1.i;
                 r_v1 += -19456;
-                r_a1 = (u8 *)0x01B10000;
+                r_a1.p = (u8 *)0x01B10000;
                 r_a3 = (u8 *)0x01B00000;
-                asm volatile("" : "+r"(r_a1), "+r"(r_a3)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
+                asm volatile("" : "+r"(r_a1.p), "+r"(r_a3)); /* DEBT(FAKE): volatile asm barrier only steers scheduling and regalloc */
                 message->data = r_v1;
-                r_a1 += -28208;
+                r_a1.p += -28208;
                 r_a3 += 0x7E60;
                 r_a0 = (u8 *)message;
                 asm("" : "+r"(r_a0));
-                *(void *volatile *)&m50.animation.object = r_a1;
+                *(void *volatile *)&m50.animation.object = r_a1.p;
                 m50.animation.transform = (ComponentTransformNode *)r_a3;
                 func_01B19040((AnimationNodeInit *)r_a0);
             }
