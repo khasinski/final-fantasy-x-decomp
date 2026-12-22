@@ -133,7 +133,7 @@ void yiDrawCaptureThumbnail(void)
 
 int yiPrintf(const char *fmt, ...)
 {
-    R4VaList ap;
+    char *ap;
 
     R4_VA_START(ap, fmt);
     return vprintf(fmt, ap);

@@ -41,7 +41,7 @@ void MsWeaponDispose(int kind, int i, int flags, BtlChr *p) {
     q = MsGetWeaponSpecial(kind, i);
     if (q != 0) {
         MsBtlChrInfoFree(q);
-        *(s32 *)&q->chr = *(s32 *)&p->chr; /* DEBT(CAST): preserve the load of chr before f04. */
+        *(sptr *)&q->chr = *(sptr *)&p->chr; /* DEBT(CAST): preserve the load of chr before f04. */
         q->modelId = p->modelId;
         q->motionGroupId = p->motionGroupId;
         q->f38 = p->f38;

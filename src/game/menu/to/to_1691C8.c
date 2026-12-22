@@ -883,7 +883,7 @@ u8 *MsgExpandCodes(u8 *dst, u8 *src, int arg2, int *arg3, int *arg4)
                     int off;
 
                     memcpy(&off, src, 4);
-                    *(int *)&g_SaMenuCurRecord = g_SaMenuData + off;
+                    *(sptr *)&g_SaMenuCurRecord = g_SaMenuData + off;
                     *arg3 = 1;
                     return 0;
                 }
