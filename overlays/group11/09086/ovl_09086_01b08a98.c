@@ -48,7 +48,7 @@ typedef struct {
     unsigned long alpha;        /* 0x28 (0x68) */
     unsigned long xyoff;        /* 0x30 (0x70) */
     float zoom;                 /* 0x38 (0x78) */
-    u32 pkt;                    /* 0x3C (0x7C) */
+    u8 *pkt;                    /* 0x3C (0x7C) */
     u8 ctx;                     /* 0x40 (0x80) */
     u8 b41;                     /* 0x41 (0x81) */
     u8 pad42[0xE];
@@ -112,7 +112,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         base = D_01B00048;
         pos3d = (float *)(s2->p70 + 0x20);
         p.pos3d = pos3d;
-        p.pkt = (u32)(base + 0x10);
+        p.pkt = base + 0x10;
         p.mat = mat;
         p.col_f = v20;
         xyoff = *(unsigned long *)(dbuf + 128);
@@ -208,8 +208,8 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         t1[19].ul = 0;
 
         p.pkt += 0x100;
-        func_002B2A80(base, (p.pkt - (u32)base) >> 4, 0, 0);
-        D_01B00048 = (u8 *)p.pkt;
+        func_002B2A80(base, (u32)(p.pkt - base) >> 4, 0, 0);
+        D_01B00048 = p.pkt;
     }
 
     if (s2->flags & 2) {
