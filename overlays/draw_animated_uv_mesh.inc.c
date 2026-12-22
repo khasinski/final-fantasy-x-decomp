@@ -173,11 +173,11 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
 #ifdef DRAW_FIRST_ENTRY_ONLY
     for (j = 0; j < 2; j = next) {
         next = j + 1;
-        p = (Qword *)((j & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (j & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
 #else
     for (; bank < 2; bank = next) {
         next = bank + 1;
-        p = (Qword *)((bank & 1) == 0 ? 0x70000000 : 0x70002000);
+        p = (bank & 1) == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
 #endif
         p->q = 0;
         p->w[0] = 0x700000C8;
@@ -261,6 +261,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
             tri = (Triangle *)(grp + 1);
             if (grp->kind == 16) {
                 for (j = 0; j < grp->count; j++, tri++) {
+                    /* DEBT(ORDER): projected[tri->vertex[k]] flips addu operands due to sll canonicalization */
                     FACE_NORMAL(normal, tri->vertex[0] * 16 + (u32)projected,
                                 tri->vertex[1] * 16 + (u32)projected, tri->vertex[2] * 16 + (u32)projected);
                     if (normal[2] > 0.0f) {
@@ -293,7 +294,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
                         sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                         cnt = 0;
                         info ^= 1;
-                        p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
+                        p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
                         pkt = p;
                         p->q = 0;
                         p->w[0] = 0x700000C8;
@@ -308,7 +309,7 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
                 func_002DA610(0, 0);
                 sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(pkt));
                 info ^= 1;
-                p = (Qword *)(info == 0 ? 0x70000000 : 0x70002000);
+                p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
                 pkt = p;
                 p->q = 0;
                 p->w[0] = 0x700000C8;
