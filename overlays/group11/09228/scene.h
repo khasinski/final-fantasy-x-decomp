@@ -55,7 +55,7 @@ extern HeapCfg D_01D02620;
 extern u8 D_01D0C970[];
 
 void *Ch_GetRootGlobalMatrix(struct Chr *chr, void *src);
-void Ch_SetOrgMatrix(struct Chr *chr, s32 v);
+void Ch_SetOrgMatrix(struct Chr *chr, void *v);
 struct Chr *MsGetChrHandle(int arg);
 float MsGetChrHeight(s32);
 int MsGetEff2Chr(s32);
