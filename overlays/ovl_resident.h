@@ -130,7 +130,7 @@ extern void rcefGetChrPosOptY0(int, int, float *);
 extern float MsCameraGetScrDpt(void);
 extern int MsGetDamageLimit(int, int);
 extern void MsEffectPlayEndMotion(int);
-extern int func_001CE920(int);
+extern signed char MsEffectGetTargetFlag(unsigned char);
 extern void MsEffectCameraEnd(int);
 extern void MsEffectSetCameraBufFloat(int, float);
 extern void pppFpIDon(unsigned int);

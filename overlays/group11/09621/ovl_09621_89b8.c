@@ -896,7 +896,7 @@ again:
                     u8 *ptr = &D_01B007C8[s3_reg.i];
                     /* DEBT(ORDER): Keep ptr, r2_3_1, pv live at this point. */
                     __asm__("" :  : "r"(r2_3_1), "r"(pv));
-                    if (func_001CE920(*ptr)) {
+                    if (MsEffectGetTargetFlag(*ptr)) {
                         float *pv0;
                         float *pv1;
                         func_001B72F0(*ptr, a.center.position);

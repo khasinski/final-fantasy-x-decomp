@@ -94,7 +94,6 @@ float Ch_GetDataScale(struct Chr *chr);
 int MsGetChrModelID(s32);
 int MsGetChrDir(s32, float *);
 int MsGetChrMotionLevel(int);
-int func_001CE920(s32);
 void _pppInitData(void *, void *);
 void pppInitEnv(void *, void *, void *, s32);
 

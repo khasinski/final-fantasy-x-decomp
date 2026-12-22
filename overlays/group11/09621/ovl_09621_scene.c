@@ -529,7 +529,7 @@ again:
         count = 0;
         if (limit > 0) {
             do {
-                if (func_001CE920(D_01B007C8[i])) {
+                if (MsEffectGetTargetFlag(D_01B007C8[i])) {
                     /* DEBT(FAKE): In this EE frame v starts at sp and a.v[0] follows
                      * at sp+16. The call computes its address independently of p. */
                     func_001B72F0(D_01B007C8[i], stack + sizeof(Vec));

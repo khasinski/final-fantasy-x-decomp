@@ -95,7 +95,7 @@ int MsGetChrPos(s32, float *);
 int MsGetChrDir(s32, float *);
 int MsGetChrMotionLevel(int);
 void func_001B72F0(s32, float *);
-int func_001CE920(s32);
+s8 MsEffectGetTargetFlag(u8);
 void _pppInitData(void *, void *);
 void pppInitEnv(void *, void *, void *, s32);
 int op_oef2_stream_cue(void *, s32, s32);
