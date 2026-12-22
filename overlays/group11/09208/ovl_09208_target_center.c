@@ -68,7 +68,7 @@ void func_01B100E8(CenterCommand *cmd)
                 TargetGroup_09208 *entry;
                 buffers.query.result = buffers.position;
                 offset = i * stride;
-                entry = (TargetGroup_09208 *)((unsigned)offset + (unsigned)group);
+                entry = (TargetGroup_09208 *)((u8 *)group + offset);
                 buffers.query.target = entry->targets;
             }
             func_01B13A60(&frame->query);
