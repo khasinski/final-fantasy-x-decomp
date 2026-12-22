@@ -32,7 +32,7 @@ void sa_task_start(s32 on)
 SaTask *task_create_in_group(int n, SaTaskEntry entry, int arg, int priority)
 {
     SaTask *ret;
-    s32 savedScheduler = g_SaTaskScheduler;
+    sptr savedScheduler = g_SaTaskScheduler;
     SaTaskGroup *ctx = g_SaTaskGroups[n].group;
     s32 savedCapacity = g_SaTaskCapacity;
 
@@ -88,7 +88,7 @@ SaTask *task_create_group7(SaTaskEntry entry, int arg, int priority)
 
 void sa_task_run_in_group(int n)
 {
-    s32 savedScheduler = g_SaTaskScheduler;
+    sptr savedScheduler = g_SaTaskScheduler;
     SaTaskGroup *ctx = g_SaTaskGroups[n].group;
     s32 savedCapacity = g_SaTaskCapacity;
 
@@ -198,7 +198,7 @@ void sa_task_delete_g7(void)
 SaTask *task_create_global(SaTaskGroup *ctx, SaTaskEntry entry, int arg, int priority)
 {
     SaTask *ret;
-    s32 savedScheduler = g_SaTaskScheduler;
+    sptr savedScheduler = g_SaTaskScheduler;
     s32 savedCapacity = g_SaTaskCapacity;
 
     g_SaTaskTasks = ctx->tasks.address;
@@ -231,13 +231,13 @@ void task_init_asm(void);
 SaTaskGroup *sa_task_init2(int n, SaTaskGroup *grp, int owned)
 {
     int taskBytes = n * sizeof(SaTask);
-    s32 savedScheduler = g_SaTaskScheduler;
+    sptr savedScheduler = g_SaTaskScheduler;
     s32 savedCapacity = g_SaTaskCapacity;
-    s32 taskBase;
+    sptr taskBase;
     u32 align;
     int i;
 
-    taskBase = (s32)grp + sizeof(*grp);
+    taskBase = (sptr)grp + sizeof(*grp);
     align = taskBase & 0xF;
     if (align != 0) {
         align -= 0x10;

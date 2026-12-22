@@ -7,7 +7,7 @@
 
 void Sg_MFIFOSync(void);
 void FlushCache();
-void yiDrawAcc_SendPacket(s32 arg0, s32 arg1) {
+void yiDrawAcc_SendPacket(void *arg0, s32 arg1) {
     DmaChannel *temp_2;
 
     Sg_MFIFOSync();
@@ -19,7 +19,7 @@ void yiDrawAcc_SendPacket(s32 arg0, s32 arg1) {
     temp_2->chcr.bytes[0] &= 0x7F;
     DMA_SET_NORMAL_MODE(temp_2);
     FlushCache(0);
-    sceDmaSendN(temp_2, (void *)arg0, arg1);
+    sceDmaSendN(temp_2, arg0, arg1);
     func_002DA610(0, 0);
 }
 
@@ -136,7 +136,7 @@ void yiDrawAcc_SendClearPacket(u64 frame, u64 scissor, int w, int h)
         yi_qw_reg(p++, 0xFF000000020800D0ULL, 0x4C);
     }
     pkt->w[0] |= (p - pkt) - 1;
-    yiDrawAcc_SendPacket((s32)start, p - start);
+    yiDrawAcc_SendPacket(start, p - start);
 }
 
 
@@ -180,7 +180,7 @@ void yiDrawAcc_SendFramePacket(void)
     p3[2] = 0x18;
     p3[1] = 0x7300;
 
-    yiDrawAcc_SendPacket((s32)pkt, 4);
+    yiDrawAcc_SendPacket(pkt, 4);
 }
 
 typedef struct YiMesh1854D8 {
@@ -268,10 +268,9 @@ static inline int yi_log2_16(int v)
     return r;
 }
 
-void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, void *h_arg_p, float scale, u64 frame, u64 scissor)
+void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, int h_arg, float scale, u64 frame, u64 scissor)
 {
     YiMesh1854D8 *mesh = (YiMesh1854D8 *)mesh_p;
-    int h_arg = (int)h_arg_p;
     float uv[3][4];
     float size[4];
     u64 clamp;
@@ -410,11 +409,11 @@ void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, void *h_arg_p, float s
 
 void op_gs1_transfer(void);
 void yiDrawAcc_SendClearPacket(u64, u64, int, int);
-void yiSendTexPacket(int a);
-void yiSendClutPacket(int a);
-void yiPolyTexMapXZ(void *, float *, float *, void *, float, u64, u64);
+void yiSendTexPacket(sptr a);
+void yiSendClutPacket(sptr a);
+void yiPolyTexMapXZ(void *, float *, float *, int, float, u64, u64);
 
-int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, void *a4, u64 a5, u64 scissor, float scale)
+int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, int a4, u64 a5, u64 scissor, float scale)
 {
     float min[4];
     float max[4];
@@ -500,8 +499,8 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     op_gs1_transfer();
     func_002DA610(0, 0);
     yiDrawAcc_SendClearPacket(a5, scissor, w, h);
-    yiSendTexPacket((int)a0);
-    yiSendClutPacket((int)a0);
+    yiSendTexPacket((sptr)a0);
+    yiSendClutPacket((sptr)a0);
     op_md_draw_map_test((OmdH *)a1, mat, Sg_PacketGetPtr());
     func_002DA610(0, 0);
     yiDrawAcc_SendFramePacket();

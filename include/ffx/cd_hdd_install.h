@@ -153,8 +153,8 @@ void MsCameraSetBtl(int h, int which, int id, int a, int b, int c, float x, floa
 /* ---- c_156900 ---- */
 extern SplineBuffer g_BtlSplineBuf[2];
 extern int g_MovieMemActive;
-extern int g_MovieMemWorkAlloc;
-extern int g_MovieMemDataAlloc;
+extern sptr g_MovieMemWorkAlloc;
+extern sptr g_MovieMemDataAlloc;
 extern int D_0058FE68;
 extern int D_0058FE6C;
 extern u8 g_MovieMemInUse;

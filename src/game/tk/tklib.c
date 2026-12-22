@@ -718,14 +718,14 @@ void TkInitWork(void)
 }
 
 typedef struct {
-    int a[3];
+    const u8 *a[3];
 } DiscInfo125638;
 
 extern DiscInfo125638 g_TkDemoDiscInfo;
 extern const char g_TkDiscInfoDebugFmt0[];
 extern const char g_TkDiscInfoDebugFmt1[];
 extern const char g_TkDiscInfoDebugFmt2[];
-void file_offset_get(int *src);
+void file_offset_get(const u8 **src);
 void CdSetInitStandbyFlag(int a);
 void sa_cd_callback_init(int a);
 
