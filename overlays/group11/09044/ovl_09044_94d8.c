@@ -96,6 +96,11 @@ typedef struct F7VertPkt {
     } xyz2;
 } F7VertPkt; /* size 0x20 */
 
+typedef union {
+    u8 *p;
+    u32 u;
+} F7Ptr; /* DEBT(TYPE): alias-set-0 union keeps pkt_cur/start from reordering past *(u32 *)start |= 0x8000 and pool->count */
+
 typedef struct F7Buf {
     union {
         F7SetupPkt setup;
@@ -110,9 +115,9 @@ typedef struct F7Buf {
     u32 u1034;
     u32 u1038;
     u32 u103C;
-    u32 pkt_start;
-    u32 pkt_cur;
-    u32 last_giftag;
+    F7Ptr pkt_start;
+    F7Ptr pkt_cur;
+    F7Ptr last_giftag;
     u8 pad104C[0xB4];
     union {
         u_long128 q;
@@ -239,7 +244,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
     /* DEBT(REG): Keep the packet byte length and DMA tag word in a2 across both flushes. */
     register s32 diff __asm__("$6");
     /* DEBT(REG): Load pkt_cur into v0 before subtracting start. */
-    register u32 cur __asm__("$2");
+    register u8 *cur __asm__("$2");
     F7Particle *pt;
     s32 i;
     u32 nvert;
@@ -260,7 +265,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
         setup->test_reg = 0x47ULL;
     }
     func_002DA610(0, 0);
-    sceDmaSend(g_OpDmaGif, (void *)((u32)buf | 0x80000000U));
+    sceDmaSend(g_OpDmaGif, (void *)((uptr)buf | 0x80000000U));
     func_002DA610(0, 0);
 
     {
@@ -321,16 +326,16 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
                      : "memory");
 
     i = 0;
-    buf->pkt_start = (u32)&buf->pkt.setup.gif_lo;
+    buf->pkt_start.p = (u8 *)&buf->pkt.setup.gif_lo;
     pt = pool->ents;
-    buf->pkt_cur = (u32)&buf->pkt.setup.gif_lo;
+    buf->pkt_cur.p = (u8 *)&buf->pkt.setup.gif_lo;
     nvert = 0;
 
     if (pool->count != 0) {
         do {
             if (pt->h00 != 0) {
                 /* DEBT(REG): Keep the packet cursor in t1 across EMIT_PARTICLE_VERT. */
-                register u32 pkt __asm__("$9");
+                register u8 *pkt __asm__("$9");
 
                 if (flag == 0) {
                     pt->f14 += pt->f18;
@@ -348,7 +353,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
                 EMIT_PARTICLE_VERT(pkt, pt, buf, D_004F4610);
                 pkt += 0x20;
                 nvert++;
-                buf->pkt_cur = pkt;
+                buf->pkt_cur.p = pkt;
                 /* DEBT(ORDER): Publish pkt_cur before the batch limit branch. */
                 __asm__("");
                 {
@@ -356,13 +361,13 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
                     register u32 lt __asm__("$4") = ((s32)nvert < 32);
                     if (!lt) {
                         u32 idx;
-                        u32 next;
+                        u8 *next;
 
-                        start = (u8 *)buf->last_giftag;
+                        start = buf->last_giftag.p;
                         *(u32 *)start |= 0x8000;
-                        start = (u8 *)buf->pkt_start;
-                        cur = buf->pkt_cur;
-                        diff = (u8 *)cur - start;
+                        start = buf->pkt_start.p;
+                        cur = buf->pkt_cur.p;
+                        diff = cur - start;
                         start -= 0x10;
                         MMI_SQ_ZERO(0, start);
                         diff = (diff / 16) + 0x70000000;
@@ -372,10 +377,10 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
                         idx = (buf->buf_idx + 1) & 1;
                         buf->total_verts += nvert;
                         buf->buf_idx = idx;
-                        next = (u32)buf->pkt.bank[idx];
+                        next = buf->pkt.bank[idx];
                         nvert = 0;
-                        buf->pkt_cur = next;
-                        buf->pkt_start = next;
+                        buf->pkt_cur.p = next;
+                        buf->pkt_start.p = next;
                     }
                 }
             }
@@ -391,11 +396,11 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
     }
 
     if (nvert != 0) {
-        start = (u8 *)buf->last_giftag;
+        start = buf->last_giftag.p;
         *(u32 *)start |= 0x8000;
-        start = (u8 *)buf->pkt_start;
-        cur = buf->pkt_cur;
-        diff = (u8 *)cur - start;
+        start = buf->pkt_start.p;
+        cur = buf->pkt_cur.p;
+        diff = cur - start;
         start -= 0x10;
         MMI_SQ_ZERO(0, start);
         diff = (diff / 16) + 0x70000000;
