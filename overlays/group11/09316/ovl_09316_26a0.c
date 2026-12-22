@@ -219,7 +219,7 @@ again:
             args.node = p1510;
             args.parent = p908;
             func_01B077D8(&args);
-            func_001B72F0(D_01B00530, p1510 + 0x20);
+            MsGetChrBtlPos(D_01B00530, (float *)(p1510 + 0x20));
             *(float *)(p1510 + 0x2C) = f1;
             args.node = p14e0;
             args.parent = p908;

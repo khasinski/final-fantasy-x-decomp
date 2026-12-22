@@ -899,7 +899,7 @@ again:
                     if (MsEffectGetTargetFlag(*ptr)) {
                         float *pv0;
                         float *pv1;
-                        func_001B72F0(*ptr, a.center.position);
+                        MsGetChrBtlPos(*ptr, a.center.position);
                         pv0 = a.center.position;
                         OVL_VEC3_OP("vsub", pv0, pv0, origin);
                         pv1 = pv0;

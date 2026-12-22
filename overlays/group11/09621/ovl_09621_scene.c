@@ -532,7 +532,7 @@ again:
                 if (MsEffectGetTargetFlag(D_01B007C8[i])) {
                     /* DEBT(FAKE): In this EE frame v starts at sp and a.v[0] follows
                      * at sp+16. The call computes its address independently of p. */
-                    func_001B72F0(D_01B007C8[i], stack + sizeof(Vec));
+                    MsGetChrBtlPos(D_01B007C8[i], (float *)(stack + sizeof(Vec)));
                     OVL_VEC3_OP("vsub", p->v[0], p->v[0], p->v[2]);
                     sum = a.v[1];
                     OVL_VEC3_OP("vadd", sum, sum, p->v[0]);

@@ -13,7 +13,7 @@ extern u8 D_01B057F8[];
 extern void func_01B00800(P8Task *);
 
 int func_01B00D90(int);
-void func_001B72F0(int, void *);
+s32 MsGetChrBtlPos(int, float *);
 void func_01B04C88(P8CharacterPath *, int, void *, int, float, float, float);
 int func_01B02A80(P8Motion *);
 int func_01B039E0(void *, void *);
@@ -28,7 +28,7 @@ void func_01B00AF8(P8Task *t)
     if (D_01B057F0 == 0) {
         if (D_01B05610[0].flags & P8_PATH_COMPLETE) {
             P8CharacterPath *s = &D_01B05610[1];
-            func_001B72F0(func_01B00D90(-1), &v);
+            MsGetChrBtlPos(func_01B00D90(-1), &v.x);
             func_01B04C88(s, -1, &v, 0x18, 0.5f, 0.75f, 0.99f);
             s->motion.done = 1;
             s->delay = 0x28;

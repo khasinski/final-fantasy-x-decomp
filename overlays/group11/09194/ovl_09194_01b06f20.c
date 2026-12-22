@@ -94,7 +94,7 @@ struct Chr *func_001B4E58(s32);
 int MsGetChrPos(s32, float *);
 int MsGetChrDir(s32, float *);
 int MsGetChrMotionLevel(int);
-void func_001B72F0(s32, float *);
+s32 MsGetChrBtlPos(int, float *);
 s8 MsEffectGetTargetFlag(u8);
 void _pppInitData(void *, void *);
 void pppInitEnv(void *, void *, void *, s32);

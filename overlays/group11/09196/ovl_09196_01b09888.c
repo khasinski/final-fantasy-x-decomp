@@ -70,7 +70,7 @@ void Sg_AccSetClear(s32, s32, s32, s32);
 void *func_001B4E58(s32);
 void MsGetChrScale(s32, void *);
 int MsGetChrDir(s32, float *);
-void func_001B72F0(s32, void *);
+s32 MsGetChrBtlPos(int, float *);
 void MsBattleSpecialCameraPause(s32);
 s32 op_oef2_stream_cue(void *, s32, s32);
 int func_002944B0(struct Oef2Hdr *, u16, u16, int);
@@ -144,7 +144,7 @@ s32 func_01B09888(void)
     call_func_01B0C9E8(D_01B00B70, 0);
     call_func_01B0C9E8(D_01B00B90, 0);
 
-    func_001B72F0(D_01B00740, &D_01B00BC0);
+    MsGetChrBtlPos(D_01B00740, D_01B00BC0.f);
     D_01B00BC0.f[3] = 1.0f;
 
     call_func_01B11270(&D_01B00DE0, &D_01B00B30);

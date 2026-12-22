@@ -91,7 +91,7 @@ extern void rcefMainKickPar(void *, void *, int, int);
 extern void rcefGetChrElemPos(int, int, void *, void *);
 extern void rcefGetChrPosOpt(int, int, void *);
 extern void MsCameraSetScrDpt(int, float);
-extern void func_001B72F0(int, void *);
+extern int MsGetChrBtlPos(int, float *);
 extern int MsGetDamageInfo(int, int, int *, int *, int *);
 extern int MsGetDamageStatus(int, int, void *, void *, void *, void *, void *, void *);
 extern void MsDamageSetMotion(int, int, int);

@@ -743,7 +743,7 @@ again:
         }
         for (i = 0; i < D_01B007C0; i++) {
             if (MsEffectGetTargetFlag(D_01B007C8[i])) {
-                { register u8 *sp_r __asm__("$29"); func_001B72F0(D_01B007C8[i], (float *)(sp_r + 16)); }
+                { register u8 *sp_r __asm__("$29"); MsGetChrBtlPos(D_01B007C8[i], (float *)(sp_r + 16)); }
                 OVL_VEC3_OP("vsub", p->center.position, p->center.position, p->center.origin);
                 { float *sm = a.center.sum; OVL_VEC3_OP("vadd", sm, sm, p->center.position); }
                 count++;

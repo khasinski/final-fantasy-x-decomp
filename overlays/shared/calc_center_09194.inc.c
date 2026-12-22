@@ -15,7 +15,7 @@ static __inline__ void SHARED_FN(float *dst)
     sum[3] = 1.0f;
     for (i = 0; i < D_01B00684; i++) {
         if (MsEffectGetTargetFlag(D_01B00690[i])) {
-            func_001B72F0(D_01B00690[i], pos);
+            MsGetChrBtlPos(D_01B00690[i], pos);
             OVL_VEC3_OP("vsub", pos, pos, origin);
             OVL_VEC3_OP("vadd", sum, sum, pos);
             n++;
