@@ -1,11 +1,11 @@
 /* tu_137 0x18b680-0x18d0f8: low; unk_18B680 (config/tu_map.tsv) */
 #include "common.h"
-#include "vu0.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
+#include "ffx/yi_vu0.h"
 
 /* DEBT(TYPE): Map mode 4 passes promoted doubles to an integer entry.
  * Hue reaches mtc1 as a word and blend is spilled with sw/lw. The other
@@ -134,57 +134,7 @@ void yiColor_RgbToHslVu(float *dst, u32 *src, int n)
         v[0] = (c << 4) & 0xFF0;
         v[1] = (c >> 4) & 0xFF0;
         v[2] = (c >> 12) & 0xFF0;
-        __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                         "vitof12.xyz $vf4, $vf4\n"
-                         "vmaxy.x  $vf8, $vf4, $vf4y\n"
-                         "vminiy.x $vf9, $vf4, $vf4y\n"
-                         "vmaxz.x  $vf8, $vf8, $vf4z\n"
-                         "vminiz.x $vf9, $vf9, $vf4z\n"
-                         "vadd.x   $vf16, $vf8, $vf9\n"
-                         "vmuly.x  $vf16, $vf16, $vf1y\n"
-                         "sqc2     $vf16, 0(%1)\n"
-                         "vsub.x   $vf11, $vf8, $vf9\n"
-                         "vadd.x   $vf12, $vf8, $vf9\n"
-                         "vdiv     Q, $vf11x, $vf12x\n"
-                         "vmulx.xyz $vf13, $vf4, $vf1x\n"
-                         "vaddx.xyz $vf13, $vf13, $vf8x\n"
-                         "vwaitq\n"
-                         "vaddq.xyzw $vf14, $vf0, Q\n"
-                         "sqc2     $vf14, 0(%2)\n"
-                         "vdiv     Q, $vf0w, $vf11x\n"
-                         "vsubx.x  $vf0, $vf8, $vf4x\n"
-                         "vsuby.x  $vf0, $vf8, $vf4y\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $8, $vi16\n"
-                         "cfc2.ni  $9, $vi16\n"
-                         "vmulq.xyz $vf13, $vf13, Q\n"
-                         "andi     $8, $8, 0x1\n"
-                         "bne      $0, $8, 1f\n"
-                         "andi     $9, $9, 0x1\n"
-                         "bne      $0, $9, 2f\n"
-                         "nop\n"
-                         "vsubx.y  $vf15, $vf13, $vf13x\n"
-                         "vaddz.y  $vf15, $vf13, $vf0z\n"
-                         "vaddy.x  $vf15, $vf0, $vf15y\n"
-                         "b        3f\n"
-                         "nop\n"
-                         "1:\n"
-                         "vsuby.z  $vf15, $vf13, $vf13y\n"
-                         "vaddz.x  $vf15, $vf0, $vf15z\n"
-                         "b        3f\n"
-                         "nop\n"
-                         "2:\n"
-                         "vsubz.x  $vf15, $vf13, $vf13z\n"
-                         "vaddz.x  $vf15, $vf13, $vf0z\n"
-                         "3:\n"
-                         "vmuli.x  $vf15, $vf15, I\n"
-                         "sqc2     $vf15, 0(%3)"
-                         :
-                         : "r"(v), "r"(l), "r"(s), "r"(h)
-                         : "$8", "$9", "memory");
+        YI_RGB_TO_HSL(v, l, s, h);
         dst[0] = h[0];
         dst[1] = s[0];
         dst[2] = l[0];
@@ -224,57 +174,7 @@ void yiColor_RgbToHsvVu(void *dst_p, void *src_p, int n)
         v[0] = (c << 4) & 0xFF0;
         v[1] = (c >> 4) & 0xFF0;
         v[2] = (c >> 12) & 0xFF0;
-        __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                         "vitof12.xyz $vf4, $vf4\n"
-                         "vmaxy.x  $vf8, $vf4, $vf4y\n"
-                         "vminiy.x $vf9, $vf4, $vf4y\n"
-                         "vmaxz.x  $vf8, $vf8, $vf4z\n"
-                         "vminiz.x $vf9, $vf9, $vf4z\n"
-                         "sqc2     $vf8, 0(%1)\n"
-                         "vsub.x   $vf10, $vf8, $vf9\n"
-                         "vdiv     Q, $vf10x, $vf8x\n"
-                         "vwaitq\n"
-                         "vaddq.x  $vf11, $vf0, Q\n"
-                         "sqc2     $vf11, 0(%2)\n"
-                         "vdiv     Q, $vf0w, $vf10x\n"
-                         "vsubx.x  $vf0, $vf8, $vf4x\n"
-                         "vsuby.x  $vf0, $vf8, $vf4y\n"
-                         "vsubz.x  $vf0, $vf8, $vf4z\n"
-                         "vnop\n"
-                         "vnop\n"
-                         "cfc2.ni  $8, $vi17\n"
-                         "cfc2.ni  $9, $vi17\n"
-                         "cfc2.ni  $10, $vi17\n"
-                         "andi     $8, $8, 0x8\n"
-                         "andi     $9, $9, 0x8\n"
-                         ".set noreorder\n"
-                         "bne      $0, $8, 1f\n"
-                         "andi     $10, $9, 0x8\n"
-                         ".set reorder\n"
-                         "bne      $0, $9, 2f\n"
-                         "nop\n"
-                         "vsuby.x  $vf12, $vf4, $vf4y\n"
-                         "vmulq.x  $vf12, $vf12, Q\n"
-                         "vaddw.x  $vf12, $vf12, $vf1w\n"
-                         "b        3f\n"
-                         "nop\n"
-                         "1:\n"
-                         "vsubz.y  $vf12, $vf4, $vf4z\n"
-                         "vaddy.x  $vf12, $vf0, $vf12y\n"
-                         "vmulq.x  $vf12, $vf12, Q\n"
-                         "b        3f\n"
-                         "nop\n"
-                         "2:\n"
-                         "vsubx.z  $vf12, $vf4, $vf4x\n"
-                         "vaddz.x  $vf12, $vf0, $vf12z\n"
-                         "vmulq.x  $vf12, $vf12, Q\n"
-                         "vaddz.x  $vf12, $vf12, $vf1z\n"
-                         "3:\n"
-                         "vmulx.x  $vf12, $vf12, $vf1x\n"
-                         "sqc2     $vf12, 0(%3)"
-                         :
-                         : "r"(v), "r"(m), "r"(s), "r"(h), "r"(&f0), "r"(&f1), "r"(&f2)
-                         : "$8", "$9", "$10", "memory");
+        YI_RGB_TO_HSV(v, m, s, h, &f0, &f1, &f2);
         dst[0] = h[0];
         dst[1] = s[0];
         dst[2] = m[0];
@@ -505,15 +405,7 @@ int yiColor_TransformMulAdd(u32 *dst_p, u32 *src_p, const float *mul_p, const fl
 
     func_002EF0D0(v, 0, 0x10);
     v[1] = 255.0f;
-    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(&m1) : "memory");
-    __asm__ volatile("lqc2 $vf5, 0x10(%0)" : : "r"(&m1) : "memory");
-    __asm__ volatile("lqc2 $vf6, 0x20(%0)" : : "r"(&m1) : "memory");
-    __asm__ volatile("lqc2 $vf8, 0(%0)" : : "r"(&m2) : "memory");
-    __asm__ volatile("lqc2 $vf9, 0x10(%0)" : : "r"(&m2) : "memory");
-    __asm__ volatile("lqc2 $vf10, 0x20(%0)" : : "r"(&m2) : "memory");
-    __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(v) : "memory");
-    __asm__ volatile("lqc2 $vf13, 0(%0)" : : "r"(mul_p) : "memory");
-    __asm__ volatile("lqc2 $vf14, 0(%0)" : : "r"(add_p) : "memory");
+    YI_COLOR_LOAD_MUL_ADD(&m1, &m2, v, mul_p, add_p);
     src = (u32 *)src_p;
     dst = (u32 *)dst_p;
     for (i = 0; i < n; i++) {
@@ -521,23 +413,7 @@ int yiColor_TransformMulAdd(u32 *dst_p, u32 *src_p, const float *mul_p, const fl
         tmp[1] = (*src >> 8) & 0xFF;
         tmp[2] = (*src >> 16) & 0xFF;
         tmp[3] = 0;
-        __asm__ volatile("lqc2     $vf16, 0(%0)\n"
-                         "vitof0.xyz $vf16, $vf16\n"
-                         "vmulax.xyz ACC, $vf4, $vf16x\n"
-                         "vmadday.xyz ACC, $vf5, $vf16y\n"
-                         "vmaddz.xyz $vf16, $vf6, $vf16z\n"
-                         "vmul.xyz $vf16, $vf16, $vf13\n"
-                         "vadd.xyz $vf16, $vf16, $vf14\n"
-                         "vmulax.xyz ACC, $vf8, $vf16x\n"
-                         "vmadday.xyz ACC, $vf9, $vf16y\n"
-                         "vmaddz.xyz $vf16, $vf10, $vf16z\n"
-                         "vmaxx.xyz $vf16, $vf16, $vf0x\n"
-                         "vminiy.xyz $vf16, $vf16, $vf12y\n"
-                         "vftoi0.xyzw $vf16, $vf16\n"
-                         "sqc2     $vf16, 0(%0)"
-                         :
-                         : "r"(tmp)
-                         : "memory");
+        YI_COLOR_MUL_ADD(tmp);
         *dst = (tmp[0] & 0xFF) | (*src & 0xFF000000) | (((tmp[2] << 16) & 0xFF0000) | ((tmp[1] << 8) & 0xFF00));
         src++;
         dst++;
@@ -566,7 +442,7 @@ void yiColor_TransformGamma(void *dst_p, void *src_p, int n, float gamma)
     func_002EF0D0(v, 0, 0x10);
     v[1] = 255.0f;
     p1 = &m1;
-    lut = (float *)0x11004000;
+    lut = (float *)VU0_DATA_MEM;
     p2 = &m2;
     for (i = 0; i < 0x100; i++) {
         float f = (float)i;
@@ -576,16 +452,7 @@ void yiColor_TransformGamma(void *dst_p, void *src_p, int n, float gamma)
     FlushCache(0);
     SYNC();
     SYNC_P();
-    __asm__ volatile("lqc2     $vf4, 0(%0)\n"
-                     "lqc2     $vf5, 0x10(%0)\n"
-                     "lqc2     $vf6, 0x20(%0)\n"
-                     "lqc2     $vf8, 0(%1)\n"
-                     "lqc2     $vf9, 0x10(%1)\n"
-                     "lqc2     $vf10, 0x20(%1)\n"
-                     "lqc2     $vf12, 0(%2)"
-                     :
-                     : "r"(p1), "r"(p2), "r"(v)
-                     : "memory");
+    YI_COLOR_LOAD_MATRICES(p1, p2, v);
     src = (u32 *)src_p;
     dst = (u32 *)dst_p;
     for (i = 0; i < n; i++) {
@@ -593,24 +460,7 @@ void yiColor_TransformGamma(void *dst_p, void *src_p, int n, float gamma)
         tmp[1] = (*src >> 8) & 0xFF;
         tmp[2] = (*src >> 16) & 0xFF;
         tmp[3] = 0;
-        __asm__ volatile("lqc2     $vf16, 0(%0)\n"
-                         "vitof0.xyz $vf16, $vf16\n"
-                         "vmulax.xyz ACC, $vf4, $vf16x\n"
-                         "vmadday.xyz ACC, $vf5, $vf16y\n"
-                         "vmaddz.xyz $vf16, $vf6, $vf16z\n"
-                         "vftoi0.x $vf17, $vf16\n"
-                         "vmtir    $vi1, $vf17x\n"
-                         "vlqi.x   $vf16, ($vi1++)\n"
-                         "vmulax.xyz ACC, $vf8, $vf16x\n"
-                         "vmadday.xyz ACC, $vf9, $vf16y\n"
-                         "vmaddz.xyz $vf16, $vf10, $vf16z\n"
-                         "vmaxx.xyz $vf16, $vf16, $vf0x\n"
-                         "vminiy.xyz $vf16, $vf16, $vf12y\n"
-                         "vftoi0.xyzw $vf16, $vf16\n"
-                         "sqc2     $vf16, 0(%0)"
-                         :
-                         : "r"(tmp)
-                         : "memory");
+        YI_COLOR_LUT(tmp);
         *dst = (tmp[0] & 0xFF) | (*src & 0xFF000000) | (((tmp[2] << 16) & 0xFF0000) | ((tmp[1] << 8) & 0xFF00));
         src++;
         dst++;
@@ -637,7 +487,7 @@ int yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
     {
         void *cp = &c;
         *(float *)&c = scale;
-        __asm__ volatile("lqc2 $vf12, 0(%0)" : : "r"(cp) : "memory");
+        VU0_LQC2(12, 0, cp);
     }
     {
         register int cnt __asm__("$2") = n / 4;
@@ -656,45 +506,7 @@ int yiColor_ScaleContrast(void *dst_p, void *src_p, int n, float scale)
                     p[3] = *src >> 24;
                     src++;
                 }
-        __asm__ volatile("lqc2     $vf16, 0(%0)\n"
-                         "lqc2     $vf17, 0x10(%0)\n"
-                         "lqc2     $vf18, 0x20(%0)\n"
-                         "lqc2     $vf19, 0x30(%0)\n"
-                         "vitof0.xyz $vf16, $vf16\n"
-                         "vitof0.xyz $vf17, $vf17\n"
-                         "vitof0.xyz $vf18, $vf18\n"
-                         "vitof0.xyz $vf19, $vf19\n"
-                         "vsubz.xyz $vf16, $vf16, $vf12z\n"
-                         "vsubz.xyz $vf17, $vf17, $vf12z\n"
-                         "vsubz.xyz $vf18, $vf18, $vf12z\n"
-                         "vsubz.xyz $vf19, $vf19, $vf12z\n"
-                         "vmulx.xyz $vf16, $vf16, $vf12x\n"
-                         "vmulx.xyz $vf17, $vf17, $vf12x\n"
-                         "vmulx.xyz $vf18, $vf18, $vf12x\n"
-                         "vmulx.xyz $vf19, $vf19, $vf12x\n"
-                         "vaddz.xyz $vf16, $vf16, $vf12z\n"
-                         "vaddz.xyz $vf17, $vf17, $vf12z\n"
-                         "vaddz.xyz $vf18, $vf18, $vf12z\n"
-                         "vaddz.xyz $vf19, $vf19, $vf12z\n"
-                         "vmaxx.xyz $vf16, $vf16, $vf0x\n"
-                         "vmaxx.xyz $vf17, $vf17, $vf0x\n"
-                         "vmaxx.xyz $vf18, $vf18, $vf0x\n"
-                         "vmaxx.xyz $vf19, $vf19, $vf0x\n"
-                         "vminiy.xyz $vf16, $vf16, $vf12y\n"
-                         "vminiy.xyz $vf17, $vf17, $vf12y\n"
-                         "vminiy.xyz $vf18, $vf18, $vf12y\n"
-                         "vminiy.xyz $vf19, $vf19, $vf12y\n"
-                         "vftoi0.xyz $vf16, $vf16\n"
-                         "vftoi0.xyz $vf17, $vf17\n"
-                         "vftoi0.xyz $vf18, $vf18\n"
-                         "vftoi0.xyz $vf19, $vf19\n"
-                         "sqc2     $vf16, 0(%0)\n"
-                         "sqc2     $vf17, 0x10(%0)\n"
-                         "sqc2     $vf18, 0x20(%0)\n"
-                         "sqc2     $vf19, 0x30(%0)"
-                         :
-                         : "r"(tmp)
-                         : "memory");
+        YI_COLOR_CONTRAST_X4(tmp);
         for (j = 0; j < 4; j++) {
             volatile s32 *q = tmp[j]; /* DEBT(FAKE): keeps the stores in place */
             *dst++ = (q[0] & 0xFF) | ((q[3] << 24) & 0xFF000000) | (((q[2] << 16) & 0xFF0000) | ((q[1] << 8) & 0xFF00));
@@ -727,15 +539,7 @@ void yiPalette_TransformAll(Sys597F00 *sys)
     add[1] = sys->palette.add[1];
     add[2] = sys->palette.add[2];
 
-    __asm__ volatile("lqc2 $vf4, 0x0(%0)" : : "r"(&m1) : "memory");
-    __asm__ volatile("lqc2 $vf5, 0x10(%0)" : : "r"(&m1) : "memory");
-    __asm__ volatile("lqc2 $vf6, 0x20(%0)" : : "r"(&m1) : "memory");
-    __asm__ volatile("lqc2 $vf8, 0x0(%0)" : : "r"(&m2) : "memory");
-    __asm__ volatile("lqc2 $vf9, 0x10(%0)" : : "r"(&m2) : "memory");
-    __asm__ volatile("lqc2 $vf10, 0x20(%0)" : : "r"(&m2) : "memory");
-    __asm__ volatile("lqc2 $vf12, 0x0(%0)" : : "r"(clamp) : "memory");
-    __asm__ volatile("lqc2 $vf13, 0x0(%0)" : : "r"(mul) : "memory");
-    __asm__ volatile("lqc2 $vf14, 0x0(%0)" : : "r"(add) : "memory");
+    YI_COLOR_LOAD_MUL_ADD(&m1, &m2, clamp, mul, add);
 
     for (y = 0; y < YI_PALETTE_COUNT; y++) {
         volatile u32 *src = sys->source[y].colors; /* DEBT(FAKE): keeps the loads in place */
@@ -749,65 +553,7 @@ void yiPalette_TransformAll(Sys597F00 *sys)
                 q[3] = *src++ >> 24;
             }
             /* DEBT(REG): boost src priority over k for t0/t1 global-alloc tie */
-            __asm__ volatile("lqc2     $vf16, 0x0(%0)\n"
-                             "lqc2     $vf17, 0x10(%0)\n"
-                             "lqc2     $vf18, 0x20(%0)\n"
-                             "lqc2     $vf19, 0x30(%0)\n"
-                             "vitof0.xyz $vf16, $vf16\n"
-                             "vitof0.xyz $vf17, $vf17\n"
-                             "vitof0.xyz $vf18, $vf18\n"
-                             "vitof0.xyz $vf19, $vf19\n"
-                             "vmulax.xyz ACC, $vf4, $vf16x\n"
-                             "vmadday.xyz ACC, $vf5, $vf16y\n"
-                             "vmaddz.xyz $vf16, $vf6, $vf16z\n"
-                             "vmulax.xyz ACC, $vf4, $vf17x\n"
-                             "vmadday.xyz ACC, $vf5, $vf17y\n"
-                             "vmaddz.xyz $vf17, $vf6, $vf17z\n"
-                             "vmulax.xyz ACC, $vf4, $vf18x\n"
-                             "vmadday.xyz ACC, $vf5, $vf18y\n"
-                             "vmaddz.xyz $vf18, $vf6, $vf18z\n"
-                             "vmulax.xyz ACC, $vf4, $vf19x\n"
-                             "vmadday.xyz ACC, $vf5, $vf19y\n"
-                             "vmaddz.xyz $vf19, $vf6, $vf19z\n"
-                             "vmul.xyz $vf16, $vf16, $vf13\n"
-                             "vmul.xyz $vf17, $vf17, $vf13\n"
-                             "vmul.xyz $vf18, $vf18, $vf13\n"
-                             "vmul.xyz $vf19, $vf19, $vf13\n"
-                             "vadd.xyz $vf16, $vf16, $vf14\n"
-                             "vadd.xyz $vf17, $vf17, $vf14\n"
-                             "vadd.xyz $vf18, $vf18, $vf14\n"
-                             "vadd.xyz $vf19, $vf19, $vf14\n"
-                             "vmulax.xyz ACC, $vf8, $vf16x\n"
-                             "vmadday.xyz ACC, $vf9, $vf16y\n"
-                             "vmaddz.xyz $vf16, $vf10, $vf16z\n"
-                             "vmulax.xyz ACC, $vf8, $vf17x\n"
-                             "vmadday.xyz ACC, $vf9, $vf17y\n"
-                             "vmaddz.xyz $vf17, $vf10, $vf17z\n"
-                             "vmulax.xyz ACC, $vf8, $vf18x\n"
-                             "vmadday.xyz ACC, $vf9, $vf18y\n"
-                             "vmaddz.xyz $vf18, $vf10, $vf18z\n"
-                             "vmulax.xyz ACC, $vf8, $vf19x\n"
-                             "vmadday.xyz ACC, $vf9, $vf19y\n"
-                             "vmaddz.xyz $vf19, $vf10, $vf19z\n"
-                             "vmaxx.xyz $vf16, $vf16, $vf0x\n"
-                             "vmaxx.xyz $vf17, $vf17, $vf0x\n"
-                             "vmaxx.xyz $vf18, $vf18, $vf0x\n"
-                             "vmaxx.xyz $vf19, $vf19, $vf0x\n"
-                             "vminiy.xyz $vf16, $vf16, $vf12y\n"
-                             "vminiy.xyz $vf17, $vf17, $vf12y\n"
-                             "vminiy.xyz $vf18, $vf18, $vf12y\n"
-                             "vminiy.xyz $vf19, $vf19, $vf12y\n"
-                             "vftoi0.xyz $vf16, $vf16\n"
-                             "vftoi0.xyz $vf17, $vf17\n"
-                             "vftoi0.xyz $vf18, $vf18\n"
-                             "vftoi0.xyz $vf19, $vf19\n"
-                             "sqc2     $vf16, 0x0(%0)\n"
-                             "sqc2     $vf17, 0x10(%0)\n"
-                             "sqc2     $vf18, 0x20(%0)\n"
-                             "sqc2     $vf19, 0x30(%0)"
-                             :
-                             : "r"(buf)
-                             : "memory");
+            YI_COLOR_MUL_ADD_X4(buf);
             for (k = 0; k < 4; k++) {
                 volatile s32 *q = buf[k]; /* DEBT(FAKE): keeps the stores in place */
                 *dst++ = (q[0] & 0xFF) | ((q[3] << 24) & 0xFF000000) | (((q[2] << 16) & 0xFF0000) | ((q[1] << 8) & 0xFF00));

@@ -6,30 +6,22 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
 
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 
 void rcfxNailUpdate(RcfxForce *force, R2Obj1A44 *particles)
 {
     RcfxNail *nail = (RcfxNail *)force;
     s32 i;
-    uptr b18 = (uptr)particles->positions;
+    Vec4 *positions = particles->positions;
 
     for (i = 0; i < nail->count; i++) {
-        uptr src = (nail->indices[i] << 4) + b18;
-        uptr dst = (i * 16) + (uptr)nail->local;
-        VU0_COPY_VEC_VF31(dst, src);
+        rc_vec4_copy(&nail->local[i], &positions[nail->indices[i]]);
         if (nail->anchor != 0) {
             rcVec3fApplyMatrix(&nail->target[i], &nail->local[i], nail->anchor);
         } else {
-            uptr d2 = (i * 16) + (uptr)nail->target;
-            uptr s2 = (i * 16) + (uptr)nail->local;
-            VU0_COPY_VEC_VF31(d2, s2);
+            rc_vec4_copy(&nail->target[i], &nail->local[i]);
         }
-        {
-            uptr d3 = (i * 16) + (uptr)nail->current;
-            uptr s3 = (i * 16) + (uptr)nail->target;
-            VU0_COPY_VEC_VF31(d3, s3);
-        }
+        rc_vec4_copy(&nail->current[i], &nail->target[i]);
     }
     nail->lastTime = particles->time;
 }
@@ -39,32 +31,24 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
     RcfxNail *nail = (RcfxNail *)force;
     Vec4 tmp0;
     Vec4 tmp1;
-    uptr p28 = (uptr)nail->target;
-    uptr p2C = (uptr)nail->current;
-    uptr p24 = (uptr)nail->local;
+    Vec4 *target = nail->target;
+    Vec4 *current = nail->current;
+    Vec4 *local = nail->local;
     void *p34 = nail->anchor;
     s32 cnt = nail->count;
-    uptr b24 = (uptr)particles->force;
-    uptr b18 = (uptr)particles->positions;
+    Vec4 *force_out = particles->force;
+    Vec4 *positions = particles->positions;
     s32 i;
-    u32 ti;
+    float t;
 
     if (p34 != 0) {
         for (i = 0; i < cnt; i++) {
-            rcVec3fApplyMatrix((void *)(p28 + (i << 4)), (void *)(p24 + (i << 4)), nail->anchor);
+            rcVec3fApplyMatrix(&target[i], &local[i], nail->anchor);
         }
-    } else if (cnt > 0) {
-        uptr src = p24;
-        uptr dst = p28;
-        i = cnt;
-        do {
-            VU0_COPY_VEC_VF31(dst, src);
-            src += 16;
-            dst += 16;
-            i--;
-            /* DEBT(FAKE): reproduce the handwritten VU0 copy loop padding. */
-            __asm__ volatile("nop");
-        } while (i != 0);
+    } else {
+        for (i = 0; i < cnt; i++) {
+            rc_vec4_copy(&target[i], &local[i]);
+        }
     }
 
     {
@@ -75,44 +59,19 @@ void rcfxNailCalc(RcfxForce *force, R2Obj1A44 *particles)
         b0 = particles->time;
         denom = particles->endTime - prev;
         prev = b0 - prev;
-        {
-            union { float f; u32 u; } _u;
-            _u.f = prev / denom;
-            ti = _u.u;
-        }
+        t = prev / denom;
         nail->lastTime = b0;
     }
 
     if (cnt > 0) {
         do {
             s32 idx = nail->indices[i];
-            uptr v1 = (i * 16) + p28;
-            uptr v0 = (i * 16) + p2C;
-            uptr dst18;
-            Vec4 *dst24;
-            float z;
 
-            __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                             "lqc2     $vf30, 0(%1)\n"
-                             "vsub.xyz $vf31, $vf31, $vf30\n"
-                             "sqc2     $vf31, 0(%2)"
-                             :
-                             : "r"(v1), "r"(v0), "r"(&tmp0)
-                             : "memory");
-
-            VU0_SCALE_XYZ_VF31(&tmp1, &tmp0, ti);
-
-            VU0_ADD_XYZ_VF31_INPLACE(v0, &tmp1);
-
-            dst18 = (idx << 4) + b18;
-            VU0_COPY_VEC_VF31(dst18, v0);
-
-            dst24 = (Vec4 *)((idx << 4) + b24);
-            z = 0.0f;
-            dst24->w = z;
-            dst24->z = z;
-            dst24->y = z;
-            dst24->x = z;
+            rc_vec3_sub_src_first(&tmp0, &target[i], &current[i]);
+            rc_vec3_scale(&tmp1, &tmp0, t);
+            rc_vec3_add_to(&current[i], &tmp1);
+            rc_vec4_copy(&positions[idx], &current[i]);
+            force_out[idx].x = force_out[idx].y = force_out[idx].z = force_out[idx].w = 0.0f;
             i++;
         } while (i < cnt);
     }
@@ -157,8 +116,8 @@ void rcfxWindSet(RcfxWind *wind, const Vec4 *direction, const Vec4 *variation, f
     Vec4 *dst = &wind->direction;
     Vec4 *spread;
 
-    VU0_COPY_VEC_VF31(dst, direction);
+    rc_vec4_copy(dst, direction);
     spread = &wind->variation;
-    VU0_COPY_VEC_VF31(spread, variation);
+    rc_vec4_copy(spread, variation);
     wind->interval = windInterval;
 }

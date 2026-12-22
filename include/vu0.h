@@ -50,7 +50,11 @@
 /* R5900 integer instruction the compiler never emits (addi, trapping): d = 0 + imm */
 #define MIPS_ADDI0(d, imm) __asm__ volatile("addi %0, $0, " #imm : "=r"(d))
 /* addi v, v, imm (trapping add, never emitted by the compiler) */
+#if VU0_ASM
 #define MIPS_ADDI(v, imm) __asm__ volatile("addi %0, %0, " #imm : "+r"(v))
+#else
+#define MIPS_ADDI(v, imm) ((v) = (__typeof__(v))((uptr)(v) + (imm)))
+#endif
 /* addiu d, $0, imm (li) */
 #define MIPS_ADDIU0(d, imm) __asm__ volatile("addiu %0, $0, " #imm : "=r"(d))
 /* FPU -> GPR raw bit move (mfc1): lets the float constant be moved to a GPR before the first VU0 macro, as in the original code */
@@ -146,7 +150,11 @@
 #define VU0_LQC2_IN3(vf, n, a, b, c) \
     __asm__ volatile("lqc2 $vf" #vf ", 0(%" #n ")" : : "r"(a), "r"(b), "r"(c) : "memory")
 /* explicit `nop` written inside an original VU0 asm sequence (one instruction) */
+#if VU0_ASM
 #define MIPS_NOP() __asm__ volatile("nop")
+#else
+#define MIPS_NOP() ((void)0)
+#endif
 /* Integer load/store/shift instructions that the original wrote inside a VU0 asm sequence (one instruction each;
  * written as asm so that they keep their place between the VU0 instructions, e.g. out of branch delay slots) */
 #define MIPS_ASM_LW(d, off, p) __asm__ volatile("lw %0, " #off "(%1)" : "=r"(d) : "r"(p) : "memory")
@@ -1549,6 +1557,32 @@ static inline void VU0_UNIT_MATRIX_VF4(void *m)
 #define VU0_CHECK_OFFSET(type, member, offset) extern char vu0_offset_check[offsetof(type, member) == (offset) ? 1 : -1]
 #else
 #define VU0_CHECK_OFFSET(type, member, offset) extern char vu0_offset_check[1]
+#endif
+
+/* ---- Added with the rc, yi, sa and platform files ---- */
+
+/* VU0 data memory, 256 quadwords */
+#if VU0_ASM
+#define VU0_DATA_MEM 0x11004000
+#else
+#define VU0_DATA_MEM vu0_data_mem
+#endif
+
+/* DEBT(FAKE): VU0_LOAD_MATRIX_ROWS without the "memory" clobber: the compiler keeps loaded values across it (yirender_174FF8.c) */
+#if VU0_ASM
+#define VU0_LOAD_MATRIX_ROWS_NM(m) \
+    __asm__ volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m))
+#else
+#define VU0_LOAD_MATRIX_ROWS_NM(m) VU0_LOAD_MATRIX_ROWS(m)
+#endif
+
+/* d = s and d = imm as 64-bit instructions of their own, where the compiler would use another one or drop the copy */
+#if VU0_ASM
+#define MIPS_DMOVE(d, s) __asm__ volatile("daddu %0, $0, %1" : "=r"(d) : "r"(s))
+#define MIPS_DADDIU0(d, imm) __asm__ volatile("daddiu %0, $0, " #imm : "=r"(d))
+#else
+#define MIPS_DMOVE(d, s) ((d) = (s))
+#define MIPS_DADDIU0(d, imm) ((d) = (imm))
 #endif
 
 #endif /* VU0_H */

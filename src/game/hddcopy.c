@@ -12,6 +12,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/chr_menu_ext.h"
 #include "ffx/globals.h"
+#include "vu0.h"
 #undef g_HelpPictureBuf
 #undef D_005661F4
 #undef hdd_ReadModuleFiles
@@ -1510,10 +1511,10 @@ void hdd_VerifyDispThreadMain(void)
                 i = n + 1;
                 do {
                     i--;
-                    __asm__ volatile("nop");
-                    __asm__ volatile("nop");
-                    __asm__ volatile("nop");
-                    __asm__ volatile("nop");
+                    MIPS_NOP();
+                    MIPS_NOP();
+                    MIPS_NOP();
+                    MIPS_NOP();
                 } while (i != 0);
             }
         }

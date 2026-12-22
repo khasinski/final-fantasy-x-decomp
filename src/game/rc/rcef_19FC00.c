@@ -12,7 +12,7 @@
 #include "ffx/yi_scene_ext.h"
 #include "ffx/rc_bg_ext.h"
 #include "ffx/battle_party_stats.h"
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 #undef MsGetEff2Chr
 #undef Sg_Blur
 
@@ -191,14 +191,10 @@ void rcefMainSetPar(RcefMainCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 void rcefWorkSetFromVf00(RcefMainCtx *ctx, const Vec4 *target, s32 duration)
 {
     s32 one = 1;
-    Vec4 *start = &ctx->color.start;
-    Vec4 *end;
 
     ctx->color.mode = one;
-    VU0_STORE_UNIT_W(start);
-    end = &ctx->color.end;
-    __asm__ volatile("lqc2 $vf31, 0(%0)" : : "r"(target) : "memory");
-    __asm__ volatile("sqc2 $vf31, 0(%0)" : : "r"(end) : "memory");
+    VU0_STORE_UNIT_W(&ctx->color.start);
+    VU0_COPY_VEC_VF31(&ctx->color.end, target);
     ctx->color.duration = duration;
     ctx->color.active = one;
     ctx->color.elapsed = 0;
@@ -287,27 +283,9 @@ void rcefColorUpdate(RcefMainCtx *ctx)
         Vec4 *pD0 = &ctx->color.start;
         float t = (float)cur / (float)ctx->color.duration;
 
-        __asm__ volatile("lqc2 $vf31, 0(%0)\n"
-                         "lqc2 $vf30, 0(%1)\n"
-                         "vsub.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2 $vf31, 0(%2)"
-                         :
-                         : "r"(pE0), "r"(pD0), "r"(col)
-                         : "memory");
-        __asm__ volatile("lqc2 $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyzw $vf31, $vf31, $vf30x\n"
-                         "sqc2 $vf31, 0(%0)"
-                         :
-                         : "r"(col), "r"(t)
-                         : "memory");
-        __asm__ volatile("lqc2 $vf31, 0(%0)\n"
-                         "lqc2 $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2 $vf31, 0(%0)"
-                         :
-                         : "r"(col), "r"(pD0)
-                         : "memory");
+        RC_VEC4_SUB(col, pE0, pD0);
+        RC_VEC4_SCALE_INPLACE(col, t);
+        RC_VEC4_ADD_INPLACE(col, pD0);
     }
     a = (u32)(s32)col[3] & 0xFF;
     if (a != 0) {
@@ -659,20 +637,8 @@ void rcefObjCalcLocalMatrix(RcefObj *o)
     {
         float *rgba_vel = o->rgba_vel;
         rot_acc = o->rgba_acc;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(rgba_vel), "r"(rot_acc)
-                         : "memory");
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vadd.xyzw $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(o->rgba), "r"(rgba_vel)
-                         : "memory");
+        RC_VEC4_ADD_INPLACE(rgba_vel, rot_acc);
+        RC_VEC4_ADD_INPLACE(o->rgba, rgba_vel);
     }
     {
         float k = 11.377778053283691f;
@@ -689,14 +655,7 @@ void rcefObjCalcLocalMatrix(RcefObj *o)
         direction.v[0] = direction.v[1] = direction.v[2] = direction.v[3] = 0.0f;
         op_rt_m_yxz((float *)m2, (float *)m0, pRot, direction.v);
         rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
-        __asm__ volatile("mfc1     %0, %1\n"
-                         "lqc2     $vf31, 0(%2)\n"
-                         "qmtc2.ni %0, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%3)"
-                         : "=&r"(ni)
-                         : "f"(neg1), "r"(vel), "r"(direction.v)
-                         : "memory");
+        RC_VEC3_SCALE_F(direction.v, vel, neg1, ni);
         rcVec3fNormalize(&direction.vec);
         m1_2 = basis.v[2];
         VU0_COPY_VEC_VF31(m1_2, direction.v);

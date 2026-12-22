@@ -5,7 +5,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 
 RcfxSpring *rcfxSpringNew(void) {
     RcfxSpring *p = _rcAlloc(sizeof(*p), g_RcfxSpringSrcName, 0x13);
@@ -64,9 +64,9 @@ void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
     float *rest;
     s32 cnt;
     float k;
-    uptr pos;
-    uptr force;
-    uptr vel;
+    Vec4 *pos;
+    Vec4 *force;
+    Vec4 *vel;
     s32 guard = 0x100;
     s32 i;
 
@@ -75,17 +75,17 @@ void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
     rest = spring->rest;
     k = spring->k;
     damp = spring->damp;
-    force = (uptr)particles->force;
-    pos = (uptr)particles->positions;
-    vel = (uptr)particles->velocity;
+    force = particles->force;
+    pos = particles->positions;
+    vel = particles->velocity;
 
     for (i = 0; i < cnt; i++) {
-        u32 i0 = pairs[i].a * sizeof(Vec4);
-        u32 i1 = pairs[i].b * sizeof(Vec4);
+        int i0 = pairs[i].a;
+        int i1 = pairs[i].b;
         float len;
         float min;
 
-        RC_VEC3_SUB(&t0, i1 + pos, i0 + pos);
+        rc_vec3_sub(&t0, &pos[i1], &pos[i0]);
         len = rcVec3fLength(&t0);
         min = spring->rest[i] / 1000.0f;
         if (len < min) {
@@ -93,11 +93,11 @@ void rcfxSpringCalc(RcfxForce *base, R2Obj1A44 *particles)
         }
         RC_VEC3_SCALE(&t0, &t0, 1.0f / len);
         RC_VEC3_SCALE(&t1, &t0, k * (len - rest[i]));
-        RC_VEC3_SUB(&t0, i1 + vel, i0 + vel);
+        rc_vec3_sub(&t0, &vel[i1], &vel[i0]);
         RC_VEC3_SCALE(&t2, &t0, damp);
-        RC_VEC3_ADD(&t1, &t1, &t2);
-        RC_VEC3_ADD(i0 + force, i0 + force, &t1);
-        RC_VEC3_SUB(i1 + force, i1 + force, &t1);
+        rc_vec3_add(&t1, &t1, &t2);
+        rc_vec3_add(&force[i0], &force[i0], &t1);
+        rc_vec3_sub(&force[i1], &force[i1], &t1);
         if (--guard <= 0) {
             break;
         }

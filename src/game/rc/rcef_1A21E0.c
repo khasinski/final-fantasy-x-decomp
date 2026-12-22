@@ -8,7 +8,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
-#include "vu0.h"
+#include "ffx/rc_vu0.h"
 
 Chr *Ch_HandleGetNext(void);
 
@@ -244,13 +244,7 @@ void rcefSetTargets(int a, int b, int c, int d)
         VU0_ADD_XYZ_VF31_INPLACE(g_RcefTargetGroup.center, v1);
 
         horizontal = &slot->direction;
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "lqc2     $vf30, 0(%1)\n"
-                         "vsub.xyz $vf31, $vf31, $vf30\n"
-                         "sqc2     $vf31, 0(%2)"
-                         :
-                         : "r"(v1), "r"(v0), "r"(horizontal)
-                         : "memory");
+        RC_VEC3_SUB_SRC_FIRST(horizontal, v1, v0);
 
         slot->height = slot->direction.y;
         slot->direction.y = slot->direction.w = 0.0f;
@@ -267,14 +261,7 @@ void rcefSetTargets(int a, int b, int c, int d)
         int ki;
         float inv;
         inv = one / cnt;
-        __asm__ volatile("mfc1     %0, %1\n"
-                         "lqc2     $vf31, 0(%2)\n"
-                         "qmtc2.ni %0, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%2)"
-                         : "=&r"(ki)
-                         : "f"(inv), "r"(p310)
-                         : "memory");
+        vu0_scale_xyz_vf31(p310, inv);
     }
 }
 void rcefAngleToDir(Vec4 *out, float a);
@@ -348,12 +335,8 @@ float rcefTargetGetHeight(s32 arg0) {
 void rcefGetTargetCenter(float *dst)
 {
     /* DEBT(ORDER): delay slot of jr $ra */
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "sqc2     $vf31, 0(%1)\n"
-                     "nop"
-                     :
-                     : "r"(g_RcefTargetCenter), "r"(dst)
-                     : "memory");
+    VU0_COPY_VEC_VF31(dst, g_RcefTargetCenter);
+    MIPS_NOP();
 }
 
 int rcefIsBattle(void)
@@ -457,52 +440,24 @@ void rcefBindEffDrawOff(Chr *arg0) {
     op_et_bindeff_draw_off(arg0);
 }
 
-/* scale the xyz of one 16-byte matrix row by the x of $vf30 */
-#define RCEF_SCALE_ROW(row, s) \
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"          \
-                     "qmtc2.ni %1, $vf30\n"             \
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n" \
-                     "sqc2     $vf31, 0(%0)"            \
-                     :                                  \
-                     : "r"(row), "r"(s)                 \
-                     : "memory")
-
 void rcefScaleMatrix100(float *matrix)
 {
     u32 scale = 0x42C80000; /* 100.0f */
 
-    RCEF_SCALE_ROW(matrix, scale);
-    RCEF_SCALE_ROW(matrix + 4, scale);
-    RCEF_SCALE_ROW(matrix + 8, scale);
-    __asm__ volatile("nop"); /* DEBT(ORDER): delay slot of jr $ra */
+    RC_VEC3_SCALE_INPLACE(matrix, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 4, scale);
+    RC_VEC3_SCALE_INPLACE(matrix + 8, scale);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
 }
 
 void rcefScaleMatrix001(float *matrix)
 {
     float scale = 0.01f;
 
-    __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                     "qmtc2.ni %2, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%0)"
-                     :
-                     : "r"(matrix), "r"(matrix), "r"(scale)
-                     : "memory");
-    __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                     "qmtc2.ni %2, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%0)"
-                     :
-                     : "r"(matrix + 4), "r"(matrix + 4), "r"(scale)
-                     : "memory");
-    __asm__ volatile("lqc2     $vf31, 0(%1)\n"
-                     "qmtc2.ni %2, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%0)"
-                     :
-                     : "r"(matrix + 8), "r"(matrix + 8), "r"(scale)
-                     : "memory");
-    __asm__ volatile("nop"); /* DEBT(ORDER): delay slot of jr $ra */
+    RC_VEC3_SCALE(matrix, matrix, scale);
+    RC_VEC3_SCALE(matrix + 4, matrix + 4, scale);
+    RC_VEC3_SCALE(matrix + 8, matrix + 8, scale);
+    MIPS_NOP(); /* DEBT(ORDER): delay slot of jr $ra */
 }
 
 void rcMat4fSetScale001(float *p) {
@@ -524,14 +479,7 @@ void rcefVecToField(float *v)
     float k = -651.89862f; /* 0xC422F983 */
     int ki;
 
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     : "=&r"(ki)
-                     : "f"(k), "r"(v)
-                     : "memory");
+    vu0_scale_xyz_vf31(v, k);
     k = 1024.0f;
     v[1] -= k;
 }
@@ -570,14 +518,7 @@ void rcefGetChrElemPos(int a, int b, float *c, float *d)
 
     Ch_ElemGetMatrix(rcefGetChrHandle(a), b, m);
     k = 1000.0f;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%2)"
-                     : "=&r"(ki)
-                     : "f"(k), "r"(c)
-                     : "memory");
+    vu0_scale_xyz_vf31(c, k);
     c[3] = 1.0f;
     sceVu0ApplyMatrix(d, m, c);
 }
@@ -864,52 +805,16 @@ void rcefSetChrBaseMatrix(s32 id, float *src, float *dst)
     s[2] *= sc;
     if (dst != 0) {
         sceVu0CopyMatrix(dst, src);
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(dst), "r"(s[0])
-                         : "memory");
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(dst + 4), "r"(s[1])
-                         : "memory");
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(dst + 8), "r"(s[2])
-                         : "memory");
+        RC_VEC3_SCALE_INPLACE(dst, s[0]);
+        RC_VEC3_SCALE_INPLACE(dst + 4, s[1]);
+        RC_VEC3_SCALE_INPLACE(dst + 8, s[2]);
         Ch_SetOrgMatrix(c, dst);
     } else {
         float *d = g_RcefChrBaseMatrix;
         sceVu0CopyMatrix(d, src);
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(d), "r"(s[0])
-                         : "memory");
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(d + 4), "r"(s[1])
-                         : "memory");
-        __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                         "qmtc2.ni %1, $vf30\n"
-                         "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                         "sqc2     $vf31, 0(%0)"
-                         :
-                         : "r"(d + 8), "r"(s[2])
-                         : "memory");
+        RC_VEC3_SCALE_INPLACE(d, s[0]);
+        RC_VEC3_SCALE_INPLACE(d + 4, s[1]);
+        RC_VEC3_SCALE_INPLACE(d + 8, s[2]);
         Ch_SetOrgMatrix(c, d);
     }
 }
@@ -961,14 +866,7 @@ void rcefCalcChrElemRotMatrix(int id, int elem, float *dst, float *in)
     k = -0.001f;
     q = m1 + 12;
     p = 12 + m3;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%3)"
-                     : "=&r"(ki)
-                     : "f"(k), "r"(p), "r"(q)
-                     : "memory");
+    RC_VEC3_SCALE_F(q, p, k, ki);
     sceVu0UnitMatrix(m2);
     MsGetChrPos(id, m2 + 12);
     rcMat4fSetScale0001(dst);
@@ -1004,14 +902,7 @@ void rcefCalcChrElemRotBaseMatrix(int id, int elem, float *dst, float *in)
     k = -0.001f;
     q = m1 + 12;
     p = 12 + m3;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%3)"
-                     : "=&r"(ki)
-                     : "f"(k), "r"(p), "r"(q)
-                     : "memory");
+    RC_VEC3_SCALE_F(q, p, k, ki);
     rcMat4fSetScale0001(dst);
     sceVu0MulMatrix(dst, m1, dst);
     sceVu0MulMatrix(dst, m0, dst);
@@ -1051,14 +942,7 @@ void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float 
     k = -0.01f;
     q = m2 + 12;
     p = 12 + m4;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%3)"
-                     : "=&r"(ki)
-                     : "f"(k), "r"(p), "r"(q)
-                     : "memory");
+    RC_VEC3_SCALE_F(q, p, k, ki);
     sceVu0ApplyMatrix(v1, m1, q);
     VU0_SUB_XYZ_VF31_INPLACE(v1, q);
     sceVu0UnitMatrix(m3);
@@ -1089,13 +973,7 @@ void rcefGetChrElemOff(int a, int b, float *out)
     Ch_ElemGetMatrix(c, b, m0);
     Ch_ElemGetMatrix(c, i, m1);
     p = m0 + 12;
-    __asm__ volatile("lqc2     $vf31, 0(%0)\n"
-                     "lqc2     $vf30, 0(%1)\n"
-                     "vsub.xyz $vf31, $vf31, $vf30\n"
-                     "sqc2     $vf31, 0(%2)"
-                     :
-                     : "r"(p), "r"((m1 + 12)), "r"(out)
-                     : "memory");
+    RC_VEC3_SUB_SRC_FIRST(out, p, m1 + 12);
     k = 10.0f;
     RC_VEC3_SCALE(out, out, k);
 }
@@ -1125,14 +1003,7 @@ void rcefCalcRotMatrix(float *m, float *rot)
     v0[0] = v0[1] = v0[2] = v0[3] = 0.0f;
     p = v1;
     k = 651.89862060546875f;
-    __asm__ volatile("mfc1     %0, %1\n"
-                     "lqc2     $vf31, 0(%2)\n"
-                     "qmtc2.ni %0, $vf30\n"
-                     "vmulx.xyz $vf31, $vf31, $vf30x\n"
-                     "sqc2     $vf31, 0(%3)"
-                     : "=&r"(ki)
-                     : "f"(k), "r"(rot), "r"(p)
-                     : "memory");
+    RC_VEC3_SCALE_F(p, rot, k, ki);
     op_rt_m_yxz(m, m, p, v0);
 }
 

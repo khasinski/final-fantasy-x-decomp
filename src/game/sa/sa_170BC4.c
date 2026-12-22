@@ -51,12 +51,12 @@ static inline void saExpandFields(u64 dst, u64 first, u64 count, u64 second, int
     register u64 back __asm__("$11"); /* DEBT(REG): back in $11 holds the advancing output cursor for the second field. */
     register u64 rows __asm__("$12"); /* DEBT(REG): rows in $12 holds the eight-row countdown within a field group. */
 
-    __asm__ volatile("daddu %0, $0, %1" : "=r"(groups) : "r"(count));
-    __asm__ volatile("daddu %0, $0, %1" : "=r"(span) : "r"(count));
+    MIPS_DMOVE(groups, count);
+    MIPS_DMOVE(span, count);
     span <<= 10;
     back = dst + span;
     do {
-        __asm__ volatile("daddiu %0, $0, 8" : "=r"(rows));
+        MIPS_DADDIU0(rows, 8);
         do {
             SA_COPY_FIELD_ROWS(dst, first, second, separate);
             first += 64;
@@ -68,7 +68,7 @@ static inline void saExpandFields(u64 dst, u64 first, u64 count, u64 second, int
             dst += 128;
         } while (rows != 0);
 
-        __asm__ volatile("daddiu %0, $0, 8" : "=r"(rows));
+        MIPS_DADDIU0(rows, 8);
         do {
             SA_COPY_FIELD_ROWS(back, first, second, separate);
             first += 64;
