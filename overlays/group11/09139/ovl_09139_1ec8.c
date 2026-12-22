@@ -43,7 +43,7 @@ typedef struct {
     Work9139 *work;
 } Task9139;
 
-extern s32 D_01B007D0;
+extern void *D_01B007D0;
 extern s32 D_01B007D8;
 extern u8 D_01B007E8;
 extern u8 D_01B00900[];
@@ -56,7 +56,14 @@ extern u8 D_01B00E20[];
 extern u8 D_01B00E90[];
 extern ObjF30 D_01B00F30;
 extern u8 D_01B0E2C0[];
-extern s32 D_01B0E2EC;
+extern void *D_01B0E2EC;
+
+typedef struct {
+    void *p0;
+    void *p1;
+    u32 w2;
+    u8 b3;
+} Msg3C00;
 
 
 extern void func_01B03960(void *);
@@ -129,7 +136,7 @@ void ovl_09139_1ec8(Task9139 *a0)
             p[0] = w->sub120;
             p[1] = D_01B00BD8;
             p[2] = w->sub590;
-            p[3] = (void *)D_01B0E2EC;
+            p[3] = D_01B0E2EC;
             p[4] = D_01B0E2C0;
             p[5] = 0;
             func_01B0BF28(p);
@@ -170,7 +177,7 @@ void ovl_09139_1ec8(Task9139 *a0)
             p[0] = w->sub220;
             p[1] = D_01B00BD8;
             p[2] = w->sub6E0;
-            p[3] = (void *)D_01B0E2EC;
+            p[3] = D_01B0E2EC;
             p[4] = D_01B0E2C0;
             p[5] = (void *)2;
             func_01B0BF28(p);
@@ -217,11 +224,14 @@ void ovl_09139_2230(Work9139 *w)
     w->f830 = 0.0f;
     w->state = 0;
 
-    p[0] = D_01B00E90;
-    p[1] = D_01B00BB8;
-    p[2] = (void *)(u32)D_01B007E8;
-    *(u8 *)&p[3] = 0;
-    func_01B03C00(p);
+    {
+        Msg3C00 *m = (Msg3C00 *)p;
+        m->p0 = D_01B00E90;
+        m->p1 = D_01B00BB8;
+        m->w2 = D_01B007E8;
+        m->b3 = 0;
+        func_01B03C00(m);
+    }
 
     p[0] = w->sub380;
     p[1] = D_01B00BB8;
@@ -263,7 +273,7 @@ void ovl_09139_2230(Work9139 *w)
     p[0] = w->sub20;
     p[1] = D_01B00BD8;
     p[2] = w->sub440;
-    p[3] = (void *)D_01B0E2EC;
+    p[3] = D_01B0E2EC;
     p[4] = D_01B0E2C0;
     p[5] = (void *)1;
     func_01B0BF28(p);
@@ -272,7 +282,7 @@ void ovl_09139_2230(Work9139 *w)
     p[1] = D_01B00BB8;
     p[2] = w->sub440;
     p[3] = D_01B00900;
-    p[4] = (void *)D_01B007D0;
+    p[4] = D_01B007D0;
     p[5] = 0;
     func_01B0B6B8(p);
 
@@ -284,7 +294,7 @@ void ovl_09139_2230(Work9139 *w)
     p[1] = D_01B00BB8;
     p[2] = w->sub440;
     p[3] = D_01B00900;
-    p[4] = (void *)D_01B007D0;
+    p[4] = D_01B007D0;
     p[5] = (void *)1;
     func_01B0B6B8(p);
 
