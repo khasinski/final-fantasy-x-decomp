@@ -90,7 +90,7 @@ typedef struct DrawCtx_09752 {
     void *p28;
     void *p2C;
     u8 pad30[8];
-    int f38;
+    u8 *f38;
     int f3C;
     int f40;
     int f44;
@@ -163,7 +163,7 @@ void func_001178E0(void *h);
 void func_00117A68(void *h);
 int func_002A3B48(void *h);
 void func_00110830(void *h, void *m);
-int func_002A7120_v(int a, int b, int c) __asm__("func_002A7120");
+int func_002A7120_v(void *a, int b, int c) __asm__("func_002A7120");
 void *func_00266FA0(HHead *heap, HHead *sub, int size);
 float func_001ACED8(void);
 int func_001B6790(int chr, float *pos);
@@ -346,7 +346,7 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
     func_002B39C0(0x80);
 }
 
-void func_01B00D78(Mdl *m, DrawCtx_09752 *c, int base)
+void func_01B00D78(Mdl *m, DrawCtx_09752 *c, u8 *base)
 {
     MdlEnt *e = m->e;
     int i = m->cnt;
@@ -482,7 +482,7 @@ int func_01B010C8(void)
         func_001B57F0_v(D_01E023C4 + 2, 0);
         func_0010D380(D_01E023E0.hnd, -1, 0x3C00);
         func_0010D3A8(D_01E023E0.hnd, -1, 0x2EE0);
-        sz = func_002A7120_v((int)D_01E023E0.hnd, 1, 1);
+        sz = func_002A7120_v(D_01E023E0.hnd, 1, 1);
         D_01E023E0.p80 = func_00266FA0(&D_01B01B10.main, &D_01B01B10.sub, sz + 0x400);
         op_mdc_all_make_delhide(D_01E023E0.p80, D_01E023E0.hnd, 1, 0);
         D_01E023E0.cntA4 = func_01B00E30(D_01E023E0.p80);
@@ -596,7 +596,7 @@ int func_01B01650(void)
     c.f44 = 0;
     c.b4D = 0;
     if (D_01E023C0 < 0x191) {
-        func_01B00D78(D_01E023E0.p80, &c, (int)D_01E023E0.p84);
+        func_01B00D78(D_01E023E0.p80, &c, D_01E023E0.p84);
     }
     s2 = func_002B49A0(D_01E13880, 2, 0);
     func_0026BDE0(mr, D_01E023C0 << 10);
