@@ -32,8 +32,8 @@ void func_01B04EB8(void) {
     src = &s->origin;
     MMI_COPY_VEC_A3(dst, src);
     hi = (u8 *)s + 0x8000;
-    *(s32 *)(hi + (offsetof(FlightScene, bounce.mode) - 0x8000)) = 0;
-    w->rot.v.y = *(float *)(hi + (offsetof(FlightScene, yaw) - 0x8000));
+    *(s32 *)(hi + (((u8 *)&s->bounce.mode - (u8 *)s) - 0x8000)) = 0;
+    w->rot.v.y = *(float *)(hi + (((u8 *)&s->yaw - (u8 *)s) - 0x8000));
 }
 
 void func_01B04F38(BounceFlight *arg0, float *arg1) {
