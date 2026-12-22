@@ -45,6 +45,10 @@ void func_01B027F8(Task_09307_01b027f8 *task)
     union {
         void *word[10];
         struct {
+            void *event;
+            int num;
+        } ev;
+        struct {
             void *pad[4];
             void *word[6];
         } high;
@@ -162,10 +166,10 @@ void func_01B027F8(Task_09307_01b027f8 *task)
                 int num = 16;
                 PTR(obj16D0, 0x148) = obj10E0;
                 S32(obj10E0, 0x44) = randomStep;
-                p.word[0] = event;
-                p.word[1] = (void *)num;
+                p.ev.event = event;
+                p.ev.num = num;
             }
-            func_01B05198(p.word);
+            func_01B05198(&p.ev);
         }
         work->state++;
         work->ticks = 0;
