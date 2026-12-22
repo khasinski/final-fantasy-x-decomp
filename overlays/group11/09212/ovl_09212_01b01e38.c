@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 static __inline__ TrailPoint4 *trailPosition(ModelTrail *trail, int index)
 {
-    return (TrailPoint4 *)(index * sizeof(TrailPoint4) + (u32)trail + (u32)&((ModelTrail *)0)->pos);
+    return (TrailPoint4 *)(index * sizeof(TrailPoint4) + (u32)trail + ((u8 *)&((ModelTrail *)0)->pos - (u8 *)0));
 }
 
 extern ShapeDrawParams D_01B012F0;
