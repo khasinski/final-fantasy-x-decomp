@@ -18,13 +18,13 @@ void func_01B00CF0(int a0, float *out, int mode)
     case 0:
         break;
     case 1:
-        func_00108910(chr, 6, tmp);
+        Ch_OptposGet(chr, 6, tmp);
         out[1] = tmp[1];
         break;
     case 2:
         {
             float h = Ch_GetFixHeight(chr);
-            func_00108910(chr, 6, tmp);
+            Ch_OptposGet(chr, 6, tmp);
             out[1] = tmp[1] - h * 0.5f;
         }
         break;

@@ -31,7 +31,7 @@ void SHARED_FN(float *s3, void *s4) {
     }
     f20 = SHARED_S4(SHARED_S3) + D_01B007B4;
     Ch_GetFixHeight(s4);
-    func_00108910(s4, 16, v60);
+    Ch_OptposGet(s4, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, f20 + D_01B0079C);
     sceVu0AddVector(s3, v40, v70);
     MsGetMapCenter(v80);

@@ -30,7 +30,7 @@ int func_01B00DF0(Slot80 *arg)
     Ch_GetRootGlobalMatrix(D_01B00920, m0);
     func_01B017C0(m1, 1000.0f);
     sceVu0MulMatrix(m0, m0, m1);
-    func_00108910(D_01B00920, 0x10, v);
+    Ch_OptposGet(D_01B00920, 0x10, v);
     sceVu0CopyVector(m0[3], v);
     func_01B02A78(m0, 10.0f);
     func_01B017C0(m1, D_01B0079C);

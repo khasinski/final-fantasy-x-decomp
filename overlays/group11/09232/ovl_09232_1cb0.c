@@ -35,6 +35,6 @@ s32 func_01B01CB0(void)
     D_01B009E0[2] = 0.0f;
     D_01B009E0[3] = 0.0f;
     func_01B039E8(D_01B00BC8, D_01B00758, D_01B006A8);
-    func_00108910(D_01B00A4C, 0x10, D_01B00A80);
+    Ch_OptposGet(D_01B00A4C, 0x10, D_01B00A80);
     return 1;
 }

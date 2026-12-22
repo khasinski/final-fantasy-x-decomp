@@ -182,7 +182,7 @@ void func_01B01C48(P8PObj *obj)
     sceVu0UnitMatrix(m1);
     sceVu0RotMatrixZ(m1, m1, 1.5707964f);
     sceVu0MulMatrix(obj->basis.matrix, m0, m1);
-    func_00108910(s1, 0xE, obj->trans.f);
+    Ch_OptposGet(s1, 0xE, obj->trans.f);
 }
 
 void func_01B01D30(P8PObj *obj)

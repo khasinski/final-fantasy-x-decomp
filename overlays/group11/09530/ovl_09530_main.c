@@ -115,7 +115,7 @@ int func_01B00DD8(void)
     D_01B00550.pose.angles[3] = 1;
     D_01B00550.pose.scale[2] = D_01B00550.pose.scale[1] = D_01B00550.pose.scale[0] = 0.03125f;
     D_01B00550.pose.scale[3] = 1.0f;
-    func_00108910(D_01B00950, 6, D_01B00B90);
+    Ch_OptposGet(D_01B00950, 6, D_01B00B90);
     return 1;
 }
 
@@ -158,7 +158,7 @@ int func_01B00FF0(void)
     D_01B005D0.pose.angles[3] = 1;
     D_01B005D0.pose.scale[2] = D_01B005D0.pose.scale[1] = D_01B005D0.pose.scale[0] = 0.0234375f;
     D_01B005D0.pose.scale[3] = 1.0f;
-    func_00108910(D_01B00950, 6, D_01B00BA0);
+    Ch_OptposGet(D_01B00950, 6, D_01B00BA0);
     return 1;
 }
 

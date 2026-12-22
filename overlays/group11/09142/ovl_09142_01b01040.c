@@ -87,7 +87,7 @@ void func_01B01280(float *a0, void *a1)
     sceVu0ScaleVectorXYZ(v50, v50, -1.0f);
     r = func_01B00F38(D_01B00B34);
     Ch_GetFixHeight(a1);
-    func_00108910(a1, 16, v60);
+    Ch_OptposGet(a1, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
     sceVu0AddVector(a0, v60, v70);
 
@@ -119,7 +119,7 @@ void func_01B013F8(float *a0, void *a1)
     sceVu0Normalize(v50, v50);
     r = func_01B00F38(D_01B00B34) + D_01B00824;
     Ch_GetFixHeight(a1);
-    func_00108910(a1, 16, v60);
+    Ch_OptposGet(a1, 16, v60);
     sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
     sceVu0AddVector(a0, v60, v70);
 

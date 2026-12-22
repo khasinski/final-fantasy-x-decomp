@@ -33,7 +33,7 @@ int func_01B197F8(void)
     float v[4];
     int i;
 
-    func_00108910(D_01B181E0, 6, v);
+    Ch_OptposGet(D_01B181E0, 6, v);
     for (i = 0; i < 5; i++) {
         func_01B187C0(D_01B18100, D_01B009C0, v);
     }

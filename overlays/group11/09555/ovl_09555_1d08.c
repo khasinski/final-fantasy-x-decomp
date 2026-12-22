@@ -479,7 +479,7 @@ void func_01B029A8(void)
 
 void func_01B02AE0(float *a0)
 {
-    func_00108910(func_01B03AE0(0, 0), 0xE, a0);
+    Ch_OptposGet(func_01B03AE0(0, 0), 0xE, a0);
 }
 
 void func_01B02B18(Sub130_09555_1d08 *a0)

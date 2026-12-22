@@ -72,7 +72,7 @@ extern void Ch_DrawMainSituation(int);
 extern void ChN_ReadSystemMGRP(int, int);
 struct Chr;
 extern void *Ch_GetRootGlobalMatrix(struct Chr *, void *);
-extern void func_00108910(void *, int, void *);
+extern void Ch_OptposGet(struct Chr *, int, void *);
 extern void Ch_DrawSetSituation(void *, int);
 extern void Ch_TextureLoadImage(struct Chr *, int);
 extern void Sg_PLightDispose(void);

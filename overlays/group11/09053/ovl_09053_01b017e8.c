@@ -4,7 +4,8 @@
 extern void *func_01B01630(int);
 extern float func_01B01B10(int);
 extern void Ch_GetPos(void *, float *, float *, float *);
-extern void func_00108910(void *, int, float *);
+struct Chr;
+extern void Ch_OptposGet(struct Chr *, int, void *);
 extern float Ch_GetJimen(void *);
 
 void func_01B017E8(int actor_idx, float *pos, int mode)
@@ -18,28 +19,28 @@ void func_01B017E8(int actor_idx, float *pos, int mode)
     case 0:
         break;
     case 1:
-        func_00108910(obj, 6, tmp);
+        Ch_OptposGet(obj, 6, tmp);
         pos[1] = tmp[1];
         break;
     case 2:
     {
         float h = func_01B01B10(actor_idx);
-        func_00108910(obj, 6, tmp);
+        Ch_OptposGet(obj, 6, tmp);
         pos[1] = tmp[1] - h * 0.5f;
         break;
     }
     case 4:
-        func_00108910(obj, 0x10, pos);
+        Ch_OptposGet(obj, 0x10, pos);
         break;
     case 5:
-        func_00108910(obj, 0x11, pos);
+        Ch_OptposGet(obj, 0x11, pos);
         break;
     case 6:
-        func_00108910(obj, 0x10, pos);
+        Ch_OptposGet(obj, 0x10, pos);
         pos[1] = Ch_GetJimen(obj);
         break;
     case 7:
-        func_00108910(obj, 0x11, pos);
+        Ch_OptposGet(obj, 0x11, pos);
         pos[1] = Ch_GetJimen(obj);
         break;
     case 3:

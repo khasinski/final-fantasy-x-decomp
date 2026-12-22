@@ -94,7 +94,7 @@ int func_01B025C8(int id)
     scale[2] = 0.0010000001f;
     D_01B00AE0[3] = 1.0f;
     scale[3] = 1.0f;
-    func_00108910((void *)(((ASlot *)&D_01B00B30)->v), 0x10, D_01B00B70);
+    Ch_OptposGet((void *)(((ASlot *)&D_01B00B30)->v), 0x10, D_01B00B70);
     func_01B015A0(D_01B00AF0, scale);
     func_01B01040(D_01B00AF0);
     MsEffectSetCameraBufFloat(0, D_01B00AC0[0]);

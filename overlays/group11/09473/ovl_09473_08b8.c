@@ -6,8 +6,8 @@ extern HeapMgr D_01B006B0;
 extern void *D_01B00760;
 
 extern int abs(int);
-extern void func_00108910(void *, int, float *);
 struct Chr;
+extern void Ch_OptposGet(struct Chr *, int, void *);
 extern void *Ch_GetRootGlobalMatrix(struct Chr *, void *);
 extern void sceVu0CopyVector(float *, float *);
 
@@ -21,7 +21,7 @@ int ovl_09473_08b8(Slot80 *a0) {
         SelectParticleHeap(&D_01B006B0);
         _pppStartPart(a0, 0x1000, cfg->parts[3], 1);
     }
-    func_00108910(D_01B00760, 16, &a0->pose.position.x);
+    Ch_OptposGet(D_01B00760, 16, &a0->pose.position.x);
     Ch_GetRootGlobalMatrix(D_01B00760, mat);
     sceVu0CopyVector(vec, mat[3]);
 
