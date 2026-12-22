@@ -54,7 +54,7 @@ void ovl_09630_01b03d10(void) {
     s7 = func_01B04BF0(-1);
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
-    func_0010D4A0(s7, -1);
+    Ch_TextureLoadImage(s7, -1);
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
     func_01B08620(m_90, work->poses[0].rotation.f);
@@ -63,7 +63,7 @@ void ovl_09630_01b03d10(void) {
     s7 = func_01B04BF0(1);
     Ch_TextureSetImageBase(s7, -1, 15360);
     Ch_TextureSetClutBase(s7, -1, 12000);
-    func_0010D4A0(s7, -1);
+    Ch_TextureLoadImage(s7, -1);
     Ch_TextureLoadClut(s7, -1);
     sceVu0UnitMatrix(m_90);
     func_01B08620(m_90, work->poses[1].rotation.f);

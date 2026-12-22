@@ -143,7 +143,7 @@ void ovl_09478_01b06e90(void)
 
     Ch_TextureSetImageBase(s8, -1, 15360);
     Ch_TextureSetClutBase(s8, -1, 12000);
-    func_0010D4A0(s8, -1);
+    Ch_TextureLoadImage(s8, -1);
     Ch_TextureLoadClut(s8, -1);
     func_002DA610(0, 0);
     func_01B04F78();

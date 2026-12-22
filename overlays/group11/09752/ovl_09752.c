@@ -157,7 +157,7 @@ void func_002A3BD8_v(struct Chr *chr, struct T6_PackBuf *buf) __asm__("op_chara_
 int func_001B57F0_v(int chr, int v) __asm__("MsSetChrVisibleAppear");
 s32 Ch_TextureSetImageBase(void *h, int a, int b);
 s32 Ch_TextureSetClutBase(void *h, int a, int b);
-void func_0010D4A0(void *h, int a);
+void Ch_TextureLoadImage(struct Chr *h, int a);
 void func_0010D4D8_v(void *h, int a) __asm__("Ch_TextureLoadClut");
 void Ch_ClutDispose(void *h);
 void Ch_ClutCreate(void *h);
@@ -570,7 +570,7 @@ int func_01B01650(void)
     MsCopyScreenMatrix(g_pppScreenMatrix);
     MsCopyCameraMatrix(g_pppCameraMatrix);
     func_01B00698(D_01E023C0, 0, 90, 460, 90, 0, 0x58, 0x44);
-    func_0010D4A0(D_01E023E0.hnd, -1);
+    Ch_TextureLoadImage(D_01E023E0.hnd, -1);
     func_0010D4D8_v(D_01E023E0.hnd, -1);
     sceVu0CopyMatrix(mi, D_01E023E0.m20);
     sceVu0MulMatrix(mv, g_pppCameraMatrix, mi);

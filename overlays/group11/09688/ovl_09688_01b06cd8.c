@@ -84,7 +84,7 @@ void func_01B06CD8(void *a0, float *a1, s32 a2)
     draw.localMatrix = m70;
     Ch_TextureSetImageBase(chr, -1, 0x3C00);
     Ch_TextureSetClutBase(chr, -1, 0x2EE0);
-    func_0010D4A0(chr, -1);
+    Ch_TextureLoadImage(chr, -1);
     Ch_TextureLoadClut(chr, -1);
     op1_mdc_draw(D_01B0DCAC, mdcRequest(&draw), m70, m130, mF0);
     Ch_TextureSetImageBase(chr, -1, -1);

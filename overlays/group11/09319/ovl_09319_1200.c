@@ -88,7 +88,7 @@ void ovl_09319_1360(float (*a0)[4], u8 a1)
 
     op_chara_hsv(func_01B016F8(1), D_01B056F0, 0, -128, -32, 0);
     s0 = func_01B016F8(1);
-    func_0010D4A0(s0, -1);
+    Ch_TextureLoadImage(s0, -1);
     Ch_TextureLoadClut(s0, -1);
 
     draw.flags = 28;

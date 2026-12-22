@@ -7,7 +7,7 @@
 /* Package p1: shared effect "draw" TUs (opcode dispatcher + draw lists). Layouts are only as
    complete as the code in this package needs. */
 
-typedef struct P1Chr P1Chr;
+typedef struct Chr P1Chr;
 struct P1Model;
 struct P1SlotList;
 

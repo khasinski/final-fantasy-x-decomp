@@ -9,7 +9,7 @@ void yiSetBackColor(void *a0);
 struct Chr *GET_CHARACTER(int a0);
 void SET_RANGE(int a0, int a1, int a2);
 void *Sg_PacketGetPtr(void);
-void func_0010D4A0(void *a0, int a1);
+void Ch_TextureLoadImage(struct Chr *a0, int a1);
 void Ch_TextureLoadClut(void *a0, int a1);
 void GET_MATRICES(void *a0, void *a1);
 void sceVu0MulMatrix(void *a0, void *a1, void *a2);
@@ -55,7 +55,7 @@ void DRAW_MODEL(void)
 
     SET_RANGE(-1, 0x3C00, 0x2EE0);
     character = GET_CHARACTER(-1);
-    func_0010D4A0(character, -1);
+    Ch_TextureLoadImage(character, -1);
     Ch_TextureLoadClut(character, -1);
     draw.flags = 0x5C;
     draw.packetStart = Sg_PacketGetPtr();

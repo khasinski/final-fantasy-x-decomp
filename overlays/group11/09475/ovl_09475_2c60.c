@@ -44,7 +44,7 @@ void func_01B02C60(SceneTask *task) {
     p = func_01B037F0(2);
     Ch_TextureSetImageBase(p, -1, 0x3C00);
     Ch_TextureSetClutBase(p, -1, 0x2EE0);
-    func_0010D4A0(p, -1);
+    Ch_TextureLoadImage(p, -1);
     Ch_TextureLoadClut(p, -1);
 
     for (i = 0; i < 3; i++) {

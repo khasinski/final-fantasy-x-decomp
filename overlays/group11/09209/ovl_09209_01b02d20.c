@@ -43,7 +43,7 @@ void ovl_09209_01b02d20(void)
 
     func_01B066B8(-1, 15360, 12000);
     id = func_01B04B70(-1);
-    func_0010D4A0(id, -1);
+    Ch_TextureLoadImage(id, -1);
     Ch_TextureLoadClut(id, -1);
 
     draw.flags = 92;

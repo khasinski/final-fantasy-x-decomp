@@ -160,7 +160,7 @@ void func_01B02448(void)
 
     Ch_TextureSetImageBase(p, -1, 0x3540);
     Ch_TextureSetClutBase(p, -1, 0x3BD0);
-    func_0010D4A0(p, -1);
+    Ch_TextureLoadImage(p, -1);
     Ch_TextureLoadClut(p, -1);
 }
 

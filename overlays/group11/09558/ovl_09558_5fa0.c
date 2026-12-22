@@ -34,7 +34,7 @@ void func_01B05FA0(EgoIter *visit) {
                 lightVisit.mark = visit->mark;
                 EgoVisitNode(&lightVisit);
 
-                func_0010D4A0(draw->source->character, -1);
+                Ch_TextureLoadImage(draw->source->character, -1);
                 {
                     /* DEBT(REG): Address the light buffer through sp without an extra saved register. */
                     register DrawFrame_09558 *base __asm__("$29") = &frame;
