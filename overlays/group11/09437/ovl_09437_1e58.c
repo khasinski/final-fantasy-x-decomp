@@ -7,7 +7,7 @@ typedef struct {
 } Work1E58;
 
 extern Work1E58 *D_01B0A5F0;
-extern int func_01B03910(int);
+extern void *func_01B03910(int);
 extern void func_01B04D38(int, int);
 extern void func_01B05060(int);
 
