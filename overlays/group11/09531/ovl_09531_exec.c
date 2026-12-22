@@ -16,7 +16,7 @@ extern char D_01B01588[];
 extern char D_01B01598[];
 extern char D_01B015A8[];
 
-extern int D_006A3BCC;
+extern void *D_006A3BCC;
 
 struct Chr;
 void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
@@ -36,7 +36,7 @@ int func_01B00F40(void)
     D_006A3924 = &D_01B00470;
     func_001AACA0(D_006A3A70);
     func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)D_01B00464;
+    D_006A3BCC = D_01B00464;
     for (i = 8; i >= 0; i--) {
         D_01B005A0[i + 1][0] = D_01B005A0[i][0];
         D_01B005A0[i + 1][1] = D_01B005A0[i][1];
