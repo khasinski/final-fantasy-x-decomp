@@ -1,7 +1,6 @@
 #include "scene.h"
 
 #include "ovl_resident.h"
-extern int func_001CDAF8(int);
 int func_01B007F0(void)
 {
     if (op_et_cue_busy_check(D_01B02C40) != 0) {
@@ -12,7 +11,7 @@ int func_01B007F0(void)
         MsEffectReady(D_01B02C40, one);
         D_01B02C44 = one;
     }
-    if (func_001CDAF8(D_01B02C40) <= 0) {
+    if (MsEffectMotionLevel(D_01B02C40) <= 0) {
         return 0;
     }
     func_01B00958();

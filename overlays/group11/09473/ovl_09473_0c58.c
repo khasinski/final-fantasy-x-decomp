@@ -2,9 +2,8 @@
 extern int D_01B00688;
 extern int D_01B0068C;
 extern int D_01B00690;
-extern void *D_01B0069C;
-extern void func_001CDC58(void *, int);
-extern int func_001CDAF8(void *);
+extern int D_01B0069C;
+extern void func_001CDC58(int, int);
 int ovl_09473_0c58(void) {
     if (Sg_GetCurExecFrames() == 0) {
         return 0;
@@ -20,7 +19,7 @@ int ovl_09473_0c58(void) {
         func_001CDC58(D_01B0069C, 0);
     }
     if (D_01B00690 == 0) {
-        if (func_001CDAF8(D_01B0069C) > 0) {
+        if (MsEffectMotionLevel(D_01B0069C) > 0) {
             D_01B00690++;
         } else {
             return 1;

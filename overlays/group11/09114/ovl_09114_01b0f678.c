@@ -14,7 +14,6 @@ extern int g_sym_aca0;
 
 extern int op_oef2_tex_clut_cue_check(int);
 extern void func_001CDC58(int, int);
-extern int func_001CDAF8(int);
 extern void g_fn_dbe8(void *);
 extern void g_fn_31f8(void *);
 
@@ -52,7 +51,7 @@ loop:
         g_state_0044++;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 3:
-        if (func_001CDAF8(g_sym_0b80) <= 0) {
+        if (MsEffectMotionLevel(g_sym_0b80) <= 0) {
             return 0;
         }
         g_state_0044++;

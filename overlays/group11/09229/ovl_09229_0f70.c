@@ -18,7 +18,7 @@ s32 ovl_09229_0f70(void)
         func_001CDC58(D_01B01A30, 0);
     }
     if (D_01B00458 == 0) {
-        if (func_001CDAF8(D_01B01A30) <= 0) {
+        if (MsEffectMotionLevel(D_01B01A30) <= 0) {
             return 0;
         }
         D_01B00458++;

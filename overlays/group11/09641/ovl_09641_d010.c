@@ -13,7 +13,6 @@ extern int D_01B0ACA0;
 
 extern int op_oef2_tex_clut_cue_check(int);
 extern void func_001CDC58(int, int);
-extern int func_001CDAF8(int);
 extern void func_01B190D8(void *);
 extern void func_01B0EC78(void *);
 
@@ -51,7 +50,7 @@ loop:
         D_01B00044++;
         goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
     case 3:
-        if (func_001CDAF8(D_01B00B80) <= 0) {
+        if (MsEffectMotionLevel(D_01B00B80) <= 0) {
             return 0;
         }
         D_01B00044++;

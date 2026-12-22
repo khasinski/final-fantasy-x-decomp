@@ -3,7 +3,6 @@
 #include "common.h"
 
 #include "ovl_resident.h"
-extern int func_001CDAF8(int);
 extern void *g_hdr[];
 extern int g_53f0;
 extern int g_53f4;
@@ -25,7 +24,7 @@ int ovl_09097_03f0(void)
         MsEffectReady(g_53f0, 0);
         g_53f4 = 1;
     }
-    if (func_001CDAF8(g_53f0) <= 0) {
+    if (MsEffectMotionLevel(g_53f0) <= 0) {
         return 0;
     }
     fn_05d0();

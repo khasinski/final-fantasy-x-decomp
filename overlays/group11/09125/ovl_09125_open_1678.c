@@ -22,7 +22,6 @@ extern void func_01B01E20(void *);
 extern void func_01B06B88(void *);
 extern void func_01B0A0B8(EgoTaskTag **);
 
-extern int func_001CDAF8(int);
 extern void func_001CDC58(int, int);
 extern void func_001CDDD8(int);
 extern int op_oef2_tex_clut_cue_check(int);
@@ -51,7 +50,7 @@ int func_01B01678(void)
             D_01B00044++;
             break;
         case 3:
-            if (func_001CDAF8(D_01B00464) > 0) {
+            if (MsEffectMotionLevel(D_01B00464) > 0) {
                 D_01B00044++;
             }
             return 0;

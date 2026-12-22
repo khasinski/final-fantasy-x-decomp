@@ -130,7 +130,7 @@ void *func_001B4E58(int id);
 float MsGetChrBtlDir(int id);
 float MsGetChrHeight(int id);
 float MsGetChrWidth(int id);
-int func_001CDAF8(int id);
+int MsEffectMotionLevel(int id);
 void func_001CDC58(int id, int v);
 void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
@@ -462,7 +462,7 @@ int func_01B010C8(void)
         func_001CDC58(D_01B01B00, 0);
     }
     if (D_01B00688 == 0) {
-        if (func_001CDAF8(D_01B01B00) > 0) {
+        if (MsEffectMotionLevel(D_01B01B00) > 0) {
             D_01B00688 += 1;
         } else {
             /* DEBT(ORDER): keep this early return separate from the common exit. */

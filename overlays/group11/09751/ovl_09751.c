@@ -51,7 +51,7 @@ void pppGetRotMatrixY(void *mtx, int angle);
 void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void *func_001B4E58(int id);
 float MsGetChrBtlDir(int id);
-int func_001CDAF8(int id);
+int MsEffectMotionLevel(int id);
 void func_001CDC58(int id, int v);
 void func_001CDDD8(int id);
 void MsEffectEndMotion(int h, int v);
@@ -193,7 +193,7 @@ int func_01B00A98(void)
         func_001CDC58(D_01B00F40, 0);
     }
     if (D_01B00688 == 0) {
-        if (func_001CDAF8(D_01B00F40) > 0) {
+        if (MsEffectMotionLevel(D_01B00F40) > 0) {
             D_01B00688 += 1;
         } else {
             /* DEBT(ORDER): keep this early return separate from the common exit. */

@@ -2,7 +2,6 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-int func_001CDAF8(int);
 
 extern int D_01B007D4;
 extern int D_01B007D8;
@@ -23,7 +22,7 @@ int func_01B02250(void)
         MsEffectReady(D_01B007F0, 1);
     }
     if (D_01B007DC == 0) {
-        if (func_001CDAF8(D_01B007F0) > 0) {
+        if (MsEffectMotionLevel(D_01B007F0) > 0) {
             D_01B007DC = D_01B007DC + 1;
             return D_01B007DC;
         }

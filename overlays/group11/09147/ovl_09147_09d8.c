@@ -1,5 +1,4 @@
 #include "ovl_resident.h"
-extern int func_001CDAF8(int);
 /* Shared 09147-family motion-ready dispatch (156 B). */
 
 extern int g_ovl_id;
@@ -20,7 +19,7 @@ int ovl_09147_09d8(void)
         MsEffectReady(g_ovl_id, one);
         g_ovl_flag = one;
     }
-    if (func_001CDAF8(g_ovl_id) <= 0) {
+    if (MsEffectMotionLevel(g_ovl_id) <= 0) {
         return 0;
     }
     fn_ovl_init();

@@ -35,7 +35,6 @@ int func_01B02430(void *);
 struct Chr;
 struct Chr *AtelGetCharHandleFromBindPC2(int id);
 void func_001CDC58(int, int);
-int func_001CDAF8(int);
 void func_001CDDD8(int);
 
 int func_01B019D0(int a0)

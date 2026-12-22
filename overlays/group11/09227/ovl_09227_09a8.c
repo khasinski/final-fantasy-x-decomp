@@ -2,7 +2,6 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern int func_001CDAF8(int);
 extern int D_01B00630;
 extern int D_01B00634;
 
@@ -45,7 +44,7 @@ int ovl_09227_09a8(void)
         MsEffectReady(D_01B012C0, 0);
     }
     if (D_01B00638 == 0) {
-        if (func_001CDAF8(D_01B012C0) <= 0) {
+        if (MsEffectMotionLevel(D_01B012C0) <= 0) {
             goto ret; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         D_01B00638++;

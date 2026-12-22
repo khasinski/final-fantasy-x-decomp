@@ -51,7 +51,6 @@ struct Chr;
 void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr *AtelGetCharHandleFromBindPC(int id);
 void func_001CDC58(int, int);
-int func_001CDAF8(int);
 void func_001CDDD8(int);
 
 int func_01B00BB8(void)
@@ -234,7 +233,7 @@ int func_01B01370(void)
         func_001CDC58(D_01B0048C, 0);
     }
     if (D_01B00478 == 0) {
-        if (func_001CDAF8(D_01B0048C) > 0) {
+        if (MsEffectMotionLevel(D_01B0048C) > 0) {
             return ++D_01B00478;
         }
         return 1;
