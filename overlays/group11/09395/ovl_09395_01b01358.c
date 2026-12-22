@@ -3,13 +3,13 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern int D_01B00788;
-extern int D_01B00978;
-extern int D_01B009AC;
+struct Chr;
+extern struct Chr *D_01B00788;
+extern void *D_01B00978;
+extern void *D_01B009AC;
 
 extern void *D_00303550;
-
-struct Chr;
+extern s32 Ch_SetCalcNorm(struct Chr *, s32);
 
 void func_01B01358(void)
 {
@@ -19,7 +19,7 @@ void func_01B01358(void)
         D_01B00978 = D_01B009AC;
     }
     func_002DA610(0, 0);
-    op_mdc_all_make_delhide((void *)D_01B00978, (struct Chr *)D_01B00788, 2, D_00303550);
+    op_mdc_all_make_delhide(D_01B00978, D_01B00788, 2, D_00303550);
     D_01B0131C = D_01B01318 = 0;
     D_01B01324 = D_01B01320 = 0x1CCC8;
 }
