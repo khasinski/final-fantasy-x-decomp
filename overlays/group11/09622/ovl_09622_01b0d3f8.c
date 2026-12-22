@@ -13,8 +13,8 @@ struct OvlNodeD3F8 {
     u8 flag1A;
     u8 flag1B;
     u8 pad1C[0x24];
-    u32 p40;
-    u32 p44;
+    void *p40;
+    void *p44;
 };
 
 typedef struct {
@@ -52,7 +52,7 @@ void ovl_09622_d3f8(InitArgsD3F8 *args)
 
     {
         void *p40 = args->p40;
-        node->p44 = (u32)args->p44;
-        node->p40 = (u32)p40;
+        node->p44 = args->p44;
+        node->p40 = p40;
     }
 }
