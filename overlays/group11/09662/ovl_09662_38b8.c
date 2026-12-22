@@ -16,7 +16,7 @@ typedef struct {
     u8 b594[4];
 } Ovl09662Obj;
 
-extern void *g_4f4;
+extern int g_4f4;
 extern void fn_9878(void *);
 extern void fn_9780(void *);
 extern void fn_a9b0(void *);
@@ -34,7 +34,7 @@ void ovl_09662_38b8(void **arg)
     switch (o->state) {
     case 0:
         if (o->f580 >= 0.25f) {
-            func_001C5E90((int)g_4f4, o->p590->id, 0x20);
+            func_001C5E90(g_4f4, o->p590->id, 0x20);
             o->state++;
         }
         break;

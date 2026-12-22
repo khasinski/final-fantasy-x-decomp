@@ -6,7 +6,7 @@ extern void fn_ovl_5a38(void *);
 extern void fn_ovl_9730(void *);
 extern void fn_ovl_a8b8(void *);
 extern void fn_ovl_ca18(void *);
-extern void *g_4f4;
+extern int g_4f4;
 extern unsigned char g_8c8[];
 extern unsigned char g_8e8[];
 extern unsigned char g_ovl_dat_670[];
