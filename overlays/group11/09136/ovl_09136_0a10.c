@@ -32,7 +32,7 @@ extern int effect_target_is_flying(int);
 extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void effect_sound_seq_init(void *, void *, void *);
 extern float effect_target_get_ground_y(int);
-extern void fn_ovl_4648(float, float);
+extern void vu0_env_tri_set_rot(float, float);
 extern void effect_screen_fade_gray_start(P8Fade *, int, int, float, float);
 extern void effect_set_map_color_mod(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -77,7 +77,7 @@ int ovl_09136_0a10(void)
             *(s1->trans.f + 1) = y;
             tbl[30] = fn_ovl_0d78;
             s1->slotCallbacks = tbl;
-            fn_ovl_4648(0.94f, 0.0f);
+            vu0_env_tri_set_rot(0.94f, 0.0f);
         }
     } else {
         u8 *s0;
@@ -93,7 +93,7 @@ int ovl_09136_0a10(void)
             s1->attachment = s0;
             tbl[30] = fn_ovl_0df0;
             s1->slotCallbacks = tbl;
-            fn_ovl_4648(0.0f, 0.0f);
+            vu0_env_tri_set_rot(0.0f, 0.0f);
         }
     }
 

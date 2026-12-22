@@ -10,7 +10,7 @@ static inline void copy_vec(void *dst, void *src)
 #define COPY_VEC(dst, src) copy_vec((dst), (src))
 
 extern void D_01B05230(P8Task *);
-extern void D_01B05608(P8PObj *);
+extern void particle_fade_out_60f_tick(P8PObj *);
 
 extern void vec3_add_rotated_offset(float *dst, float *a1, float *a2);
 
@@ -34,7 +34,7 @@ void func_01B05650(EffectScript *a0)
     if (subC->mode == 0) {
         COPY_VEC(v00, g->origin);
     } else {
-        func_01B066A0(v00);
+        effect_caster_weapon_get_pos(v00);
     }
 
     ent = &subC->entries[subC->next];
@@ -77,7 +77,7 @@ void func_01B05650(EffectScript *a0)
     subC->next++;
     if (subC->next >= subC->count) {
         P8PObj *it = &g->items[15];
-        it->on_tick = D_01B05608;
+        it->on_tick = particle_fade_out_60f_tick;
         it->param.countdown = 0x3C;
         a0->state = EFFECT_SCRIPT_RUNNING;
     }

@@ -1,8 +1,8 @@
 #include "scene.h"
 #include "vu0.h"
 
-extern void func_01B04A88(TrailFlight *, float *, s32);
-extern void func_01B06FA8(float *, float *, s32);
+extern void reels_status_hit_start_with_se(TrailFlight *, float *, s32);
+extern void blitz_weapon_draw_mdc(float *, float *, s32);
 
 void func_01B04B80(P8Task *task) {
     float pos[4];
@@ -23,10 +23,10 @@ void func_01B04B80(P8Task *task) {
         pos[i] = item->end[i] * u + item->start[i] * t;
     }
     pos[3] = 1.0f;
-    func_01B06FA8(p280, pos, 0x80);
+    blitz_weapon_draw_mdc(p280, pos, 0x80);
     MMI_COPY_VEC_A3(item->moving.trans.f, pos);
     if (item->remaining <= 0) {
-        func_01B04A88(item, p280, blk->mode);
+        reels_status_hit_start_with_se(item, p280, blk->mode);
         particle_mgr_free(&D_01B0DEB0, &item->moving);
         blk->completed++;
         effect_task_free(task);

@@ -70,7 +70,7 @@ extern void func_01B0A598(void *);
 extern void EgoTgts_init(void *);
 extern void func_01B0EC58(void *);
 extern void func_01B0F128(void *);
-extern void func_01B0FB98(void *);
+extern void EgoBonePos_init(void *);
 extern void EgoChrAng_init(void *);
 extern void func_01B11668(void *);
 extern void func_01B12F20(void *);
@@ -148,7 +148,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
         msg.w[3].u = 0x16;
         msg.w[0].p = p8190;
         msg.w[1].p = D_01B00AD8;
-        func_01B0FB98(&msg);
+        EgoBonePos_init(&msg);
 
         *(float *)(p8190 + 0x38) = -1.0f;
         msg.w[0].p = p8060;

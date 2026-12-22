@@ -87,7 +87,7 @@ static inline s32 div_alpha(s32 x, s32 d)
         : "r"(n_dst), "r"(t3_pkt), "r"(ptr) \
         : "$7", "$8", "$9", "$10", "memory")
 
-void ovl_09128_45b8(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s32 arg4)
+void vu0_env_tri_draw(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s32 arg4)
 {
     float rot_mtx[16] __attribute__((aligned(16)));
     float vec_one[4] __attribute__((aligned(16)));

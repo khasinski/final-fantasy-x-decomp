@@ -12,7 +12,7 @@ extern void func_01B08390(void *, void *);
 extern void func_01B083E8(void *, void *);
 extern void func_01B08440(void *, void *);
 
-void func_01B07DE8(register EgoIter *it)
+void EgoChrPos2_visit(register EgoIter *it)
 {
     EgoPosNode *obj;
     int zero;

@@ -20,7 +20,7 @@ extern void func_01B00CB0(void);
 extern s32 effect_target_get_handle(s32);
 extern void effect_target_get_root_mtx(s32, float *);
 extern void func_01B00E90(s32, void *, float *, float *, u64, float, float, s32);
-extern void func_01B00D90(void);
+extern void effect_gs_restore_test_zbuf(void);
 extern void effect_task_free(void *);
 
 void ovl_09397_01b02788(void *a0)
@@ -54,7 +54,7 @@ void ovl_09397_01b02788(void *a0)
     sceVu0RotMatrixY(m1, m1, 1.5707964f);
     effect_target_get_root_mtx(-1, m0);
     func_01B00E90(id, D_01B09E04, m0, m1, tex, w->f1448, 0.0f, alpha);
-    func_01B00D90();
+    effect_gs_restore_test_zbuf();
 
     if (w->i1454 <= 0) {
         effect_task_free(a0);

@@ -237,7 +237,7 @@
     "functions": 1,
     "discovered_code_bytes": 240,
     "syms": {
-      "fn_ovl_0d98": "0x01B00D98",
+      "effect_get_caster_bone_pos_indexed": "0x01B00D98",
       "effect_task_free": "0x01B037C0",
       "particle_mgr_free": "0x01B03F10",
       "bezier_eval_quad": "0x01B04588",
@@ -254,7 +254,7 @@
         "text_start": "0x01B00C88",
         "text_end": "0x01B00D78",
         "syms": {
-          "fn_ovl_0d98": "0x01B00D98",
+          "effect_get_caster_bone_pos_indexed": "0x01B00D98",
           "effect_task_free": "0x01B037C0",
           "particle_mgr_free": "0x01B03F10",
           "bezier_eval_quad": "0x01B04588",
@@ -268,7 +268,7 @@
         "text_start": "0x01B00C88",
         "text_end": "0x01B00D78",
         "syms": {
-          "fn_ovl_0d98": "0x01B00D98",
+          "effect_get_caster_bone_pos_indexed": "0x01B00D98",
           "effect_task_free": "0x01B037C0",
           "particle_mgr_free": "0x01B03F10",
           "bezier_eval_quad": "0x01B04588",
@@ -282,7 +282,7 @@
         "text_start": "0x01B00C88",
         "text_end": "0x01B00D78",
         "syms": {
-          "fn_ovl_0d98": "0x01B00D98",
+          "effect_get_caster_bone_pos_indexed": "0x01B00D98",
           "effect_task_free": "0x01B037C0",
           "particle_mgr_free": "0x01B03F10",
           "bezier_eval_quad": "0x01B04588",
@@ -296,7 +296,7 @@
         "text_start": "0x01B00C88",
         "text_end": "0x01B00D78",
         "syms": {
-          "fn_ovl_0d98": "0x01B00D98",
+          "effect_get_caster_bone_pos_indexed": "0x01B00D98",
           "effect_task_free": "0x01B037C0",
           "particle_mgr_free": "0x01B03F10",
           "bezier_eval_quad": "0x01B04588",
@@ -310,7 +310,7 @@
         "text_start": "0x01B00C88",
         "text_end": "0x01B00D78",
         "syms": {
-          "fn_ovl_0d98": "0x01B00D98",
+          "effect_get_caster_bone_pos_indexed": "0x01B00D98",
           "effect_task_free": "0x01B037C0",
           "particle_mgr_free": "0x01B03F10",
           "bezier_eval_quad": "0x01B04588",

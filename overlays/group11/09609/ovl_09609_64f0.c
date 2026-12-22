@@ -13,7 +13,7 @@ extern P8Motion D_01B0DF58;
 extern void MsEffectTerminate(int);
 extern int MsRestartMagicCamera(s32);
 extern u8 *MsGetTargetListWakka(int, s32 *, s32, s32 *);
-extern void func_01B06980(void);
+extern void reels_scene_cleanup_unpause(void);
 extern int effect_motion_seq_update(P8Motion *);
 extern s32 particle_mgr_update(void *, void *);
 extern void effect_controller_poll_history(void);
@@ -53,7 +53,7 @@ void func_01B064F0(P8Task *arg0) {
         if (effect_script_run(&D_01B0DEF8) == 1) {
             if (work->next >= work->count) {
                 work->done = 1;
-                func_01B06980();
+                reels_scene_cleanup_unpause();
                 effect_task_free(arg0);
             } else {
                 work->state = 2;
@@ -70,7 +70,7 @@ void func_01B066A8(void) {
 
     if (particle_mgr_update(&D_01B0DEB0, D_01B0DEF4) == 1) {
         if (work->done == 1) {
-            func_01B06A18();
+            effect_caster_weapon_show();
             MsEffectTerminate(D_01B0DEA8);
         }
     }

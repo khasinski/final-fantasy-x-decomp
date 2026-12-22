@@ -16,7 +16,7 @@ extern Ovl09286State_0c78 g_ovl_state;
 extern P8PObj g_ovl_ctx;
 extern u8 g_ovl_mgr[];
 
-extern void fn_ovl_0ea8(int, void *);
+extern void effect_get_caster_bone_pos_indexed(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float bezier_eval_quad(float, float, float, float);
 extern void particle_mgr_free(void *, void *);
@@ -35,7 +35,7 @@ void ovl_09286_0c78(void *arg0)
         if (--st->w24 > 0) {
             return;
         }
-        fn_ovl_0ea8(st->w28, &st->v10);
+        effect_get_caster_bone_pos_indexed(st->w28, &st->v10);
     }
 
     ctx = &g_ovl_ctx;

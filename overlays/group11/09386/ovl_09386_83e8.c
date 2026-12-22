@@ -17,7 +17,7 @@ typedef struct {
 extern void EgoNode_attach(Ovl9386Msg83e8 *msg);
 extern EgoClass g_ovl_vtbl_3060; /* EgoBonePos */
 
-void ovl_09386_83e8(Ovl9386Msg83e8 *msg) {
+void EgoBonePos_init(Ovl9386Msg83e8 *msg) {
     EgoNode_attach(msg);
     msg->obj->f2c = 1.0f;
     msg->obj->p40 = msg->p08;

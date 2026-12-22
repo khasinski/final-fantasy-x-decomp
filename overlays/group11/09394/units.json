@@ -102,7 +102,7 @@
       "effect_target_get_handle": "0x01B024C0",
       "effect_target_get_root_mtx": "0x01B02BC8",
       "func_01B00E58": "0x01B00E58",
-      "func_01B00D68": "0x01B00D68"
+      "effect_gs_restore_test_zbuf": "0x01B00D68"
     }
   },
   {

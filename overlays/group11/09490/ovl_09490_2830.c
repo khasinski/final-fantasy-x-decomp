@@ -10,7 +10,7 @@ extern s32 MsGetSaveChrWeaponModel(s32);
 extern void vec3_dir_to_pitch_yaw(void *, void *, void *);
 extern void vec3_add_rotated_offset(void *, void *, void *);
 
-void func_01B02830(void) {
+void reels_attack_aura_start(void) {
     TrailScene *s = D_01B0B398;
     P8PObj *w = &s->objects[16];
     P8Vec *dst;
@@ -26,7 +26,7 @@ void func_01B02830(void) {
     *(s32 *)(hi + (((u8 *)&s->bounce.mode - (u8 *)s) - 0x8000)) = 0;
 }
 
-void func_01B028B0(BounceFlight *arg0, float *arg1) {
+void reels_attack_hit_start(BounceFlight *arg0, float *arg1) {
     P8PObj *w;
     s32 idx;
 
@@ -39,7 +39,7 @@ void func_01B028B0(BounceFlight *arg0, float *arg1) {
     w->param.chr = effect_target_get_chr_id(arg0->target);
 }
 
-void func_01B02970(P8Task *arg0) {
+void reels_attack_ball_rebound_task(P8Task *arg0) {
     float t;
     EffectVec prev;
     BounceFlight *obj;
@@ -142,7 +142,7 @@ void func_01B02970(P8Task *arg0) {
     if (obj->remaining < 20) {
         alpha = (obj->remaining * 0x80) / 20;
     }
-    func_01B04478(&obj->angles.x, &pos->x, alpha);
+    blitz_weapon_draw_mdc(&obj->angles.x, &pos->x, alpha);
 
     if (obj->remaining <= 0) {
         sub->completed++;
@@ -150,7 +150,7 @@ void func_01B02970(P8Task *arg0) {
     }
 }
 
-void func_01B02CD0(P8Task *arg0) {
+void reels_attack_ball_flight_task(P8Task *arg0) {
     EffectVec pos;
     EffectVec rot;
     EffectVec zero;
@@ -185,12 +185,12 @@ void func_01B02CD0(P8Task *arg0) {
     }
     pos.w = 1.0f;
 
-    func_01B04478(&anglesPtr->x, &pos.x, 0x80);
+    blitz_weapon_draw_mdc(&anglesPtr->x, &pos.x, 0x80);
 
     if (obj->remaining <= 0) {
         float len;
 
-        func_01B028B0(obj, &anglesPtr->x);
+        reels_attack_hit_start(obj, &anglesPtr->x);
         MMI_COPY_VEC_A3(v260, &pos);
 
         zero.x = 0.0f;
@@ -246,6 +246,6 @@ void func_01B02CD0(P8Task *arg0) {
             effect_color_flash_start(flash, 0x14);
         }
 
-        arg0->top->fn = func_01B02970;
+        arg0->top->fn = reels_attack_ball_rebound_task;
     }
 }

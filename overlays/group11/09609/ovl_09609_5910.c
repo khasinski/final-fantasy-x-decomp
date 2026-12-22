@@ -1,6 +1,6 @@
 #include "scene.h"
 
-void func_01B05910(P8PObj *arg0) {
+void particle_fade_out_60f_tick(P8PObj *arg0) {
     s32 t = --arg0->param.countdown;
     s32 v = (t << 12) / 60;
 

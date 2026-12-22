@@ -11,13 +11,13 @@ extern OvlRotVec g_rot_vec;
 extern int g_pkt_base;
 extern int g_pkt_cur;
 
-void ovl_09128_44a8(int pkt)
+void vu0_env_tri_set_pkt_buf(int pkt)
 {
     g_pkt_base = pkt;
     g_pkt_cur = pkt;
 }
 
-void ovl_09128_44c0(float x, float y)
+void vu0_env_tri_set_rot(float x, float y)
 {
     g_rot_vec.x = x;
     g_rot_vec.y = y;
@@ -25,7 +25,7 @@ void ovl_09128_44c0(float x, float y)
     g_rot_vec.w = 0.0f;
 }
 
-void ovl_09128_44e0(float dx, float dy)
+void vu0_env_tri_add_rot(float dx, float dy)
 {
     float x = g_rot_vec.x + dx;
     float y;

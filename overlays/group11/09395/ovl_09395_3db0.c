@@ -8,7 +8,7 @@ extern float D_01B05B50[16];
 
 extern void op_unit_m_scale(void *, float);
 
-void *func_01B03DB0(ParticleAnimation *s4, ShapeDrawParams *s5, void *s6, float f20) {
+void *particle_anim_draw_zbias(ParticleAnimation *s4, ShapeDrawParams *s5, void *s6, float f20) {
     float m0[16];
     float m1[16];
 

@@ -6,7 +6,7 @@ static inline void copy_vec(void *dst, void *src) {
     MMI_COPY_VEC_A3(dst, src);
 }
 
-void func_01B01BB0(P8Task *arg0) {
+void reels_elem_charge_trail_task_gated(P8Task *arg0) {
     EffectVec mat[4];
     float pos[4];
     TrailGroup *blk = &D_01B0B398->group;
@@ -19,7 +19,7 @@ void func_01B01BB0(P8Task *arg0) {
     }
 
     trail = &blk->trail;
-    func_01B03E00(pos);
+    effect_caster_weapon_get_pos(pos);
 
     if (blk->remaining <= 0) {
         if (blk->mode == 0 && trail->steps > 0) {
@@ -33,7 +33,7 @@ void func_01B01BB0(P8Task *arg0) {
         }
     } else {
         if (Sg_GetCurExecFrames() != 0) {
-            func_01B01B58(blk->mode, pos);
+            reels_elem_spawn_particles(blk->mode, pos);
         }
         MMI_COPY_VEC_A3(blk->lastPosition, pos);
     }
@@ -43,11 +43,11 @@ void func_01B01BB0(P8Task *arg0) {
         mat[2].z = 0.2f;
         mat[1].y = 0.2f;
         mat[0].x = 0.2f;
-        func_01B03F18(trail, mat, pos);
+        seeded_trail_draw_zbias_gated(trail, mat, pos);
     }
 }
 
-void func_01B01CE8(SeededTrail *arg0) {
+void reels_elem_fire_trail_init(SeededTrail *arg0) {
     seeded_trail_init(arg0, *particle_mgr_get_shape_anim(&D_01B0B2D0, 9));
     arg0->steps = 0x10;
     arg0->spacing = 1.0f;

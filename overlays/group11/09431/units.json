@@ -299,7 +299,7 @@
     "functions": 1,
     "syms": {
       "func_01B22728": "0x01B22728",
-      "func_01B266C0": "0x01B266C0",
+      "EgoBonePos_init": "0x01B266C0",
       "func_01B27870": "0x01B27870",
       "func_01B28CC0": "0x01B28CC0",
       "EgoTask_init": "0x01B2CC48",
@@ -671,7 +671,7 @@
       "func_01B25538": "0x01B25538",
       "EgoBgVal_start_fade": "0x01B25668",
       "EgoBgVal_start_fade_with_threshold": "0x01B25748",
-      "func_01B266C0": "0x01B266C0",
+      "EgoBonePos_init": "0x01B266C0",
       "func_01B2B3F0": "0x01B2B3F0",
       "func_01B2B428": "0x01B2B428",
       "EgoListItm_unlink": "0x01B2CCF0"

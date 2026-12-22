@@ -39,9 +39,9 @@ extern void effect_task_enqueue(P8Task *);
 extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern int particle_mgr_update(void *, void *);
-extern void fn_ovl_4578(void *);
-extern void fn_ovl_4590(float, float);
-extern void fn_ovl_45b0(float, float);
+extern void vu0_env_tri_set_pkt_buf(void *);
+extern void vu0_env_tri_set_rot(float, float);
+extern void vu0_env_tri_add_rot(float, float);
 extern void effect_screen_fade_gray_start(P8Fade *, float, float, int, int);
 
 void ovl_09457_0c10(P8Task *task);
@@ -98,7 +98,7 @@ int ovl_09457_0920(void)
         g_ovl_dat_04d8[0].arg = t;
         effect_motion_seq_init(-1, &g_ovl_50a8, (t > 0) ? &g_ovl_dat_04d8[0] : &g_ovl_dat_04d8[1]);
     }
-    fn_ovl_4590(-0.2f, 0.0f);
+    vu0_env_tri_set_rot(-0.2f, 0.0f);
     effect_screen_fade_gray_start(g_ovl_50d0, 1.0f, 0.5f, 8, 0);
     effect_screen_fade_gray_start(&g_ovl_50d0[1], 0.5f, 1.0f, 16, delay + 20);
     effect_set_map_color_mod(1);
@@ -110,8 +110,8 @@ void ovl_09457_0c10(P8Task *task)
 {
     int r = effect_motion_seq_update(&g_ovl_50a8);
 
-    fn_ovl_45b0(0.0f, 0.3141592741012573f);
-    fn_ovl_4578(g_ovl_ptr_5150);
+    vu0_env_tri_add_rot(0.0f, 0.3141592741012573f);
+    vu0_env_tri_set_pkt_buf(g_ovl_ptr_5150);
     if (particle_mgr_update(&g_ovl_mgr, g_ovl_ptr_64a4) == 1 && r == 1 && g_ovl_513c <= 0) {
         task->arg.value = 3;
         task->top->fn = effect_task_terminate_after_delay;

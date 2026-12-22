@@ -34,7 +34,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_targets_get_center_pos(void *);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float effect_target_get_yaw(s32);
-extern void func_01B06768(P8CharacterPath *, s32, float *, s32, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, s32, float *, s32, float, float, float);
 extern void effect_motion_seq_init(s32, P8Motion *, const P8MotCmd *);
 extern void effect_target_get_pos(s32, void *, s32);
 extern void effect_target_set_org_mtx(s32, void *);
@@ -81,7 +81,7 @@ s32 ovl_09295_0940(void)
 
     {
         P8CharacterPath *o = &D_01B06D10;
-        func_01B06768(o, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
+        effect_chr_path_start(o, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
         effect_motion_seq_init(-1, &o->motion, D_01B004A0);
         o->delay = 0xE;
         o->onStep = func_01B01130;

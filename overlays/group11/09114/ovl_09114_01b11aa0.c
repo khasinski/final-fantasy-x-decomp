@@ -56,7 +56,7 @@ extern const Vec2F_09114_01b11aa0 D_01B1FBF0;
 extern u8 g_sym_0f00[];
 extern u8 g_sym_0048[];
 
-extern void fn_ovl_119a8(void *);
+extern void EgoThCst_add_bp(void *);
 extern void KeThCp_Update(void *);
 extern void KeThCp_Draw(void *, void *, float *, void *, void *, unsigned long, unsigned long, float *);
 
@@ -101,7 +101,7 @@ void func_01B11AA0(Visit11AA0 *ctx)
                 __asm__("" : "+r"(p44)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                 msg.b = p44 + 0x20;
                 hp->c = vec.v;
-                fn_ovl_119a8(hp);
+                EgoThCst_add_bp(hp);
                 n->flag54 &= 0xFE;
             }
         }

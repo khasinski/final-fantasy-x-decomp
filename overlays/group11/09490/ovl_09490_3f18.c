@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 extern void effect_copy_screen_camera_mtx(void *, void *);
 
-void func_01B03F18(SeededTrail *tr, EffectVec *basis, float *curPos) {
+void seeded_trail_draw_zbias_gated(SeededTrail *tr, EffectVec *basis, float *curPos) {
     EffectVec mat0[4];
     EffectVec mat1[4];
     EffectVec mat2[4];

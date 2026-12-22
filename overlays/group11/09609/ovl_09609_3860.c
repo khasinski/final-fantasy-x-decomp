@@ -3,11 +3,11 @@
 #include "ovl_resident.h"
 struct Chr;
 extern float Ch_GetDataScale(struct Chr *chr);
-extern struct Chr *func_01B06880(void);
-extern void func_01B069A8(void *);
+extern struct Chr *effect_caster_weapon_get_handle(void);
+extern void effect_caster_weapon_get_pos(void *);
 
-void func_01B03860(P8PObj *obj) {
-    struct Chr *chr = func_01B06880();
+void effect_caster_weapon_sync_pobj_mtx(P8PObj *obj) {
+    struct Chr *chr = effect_caster_weapon_get_handle();
     float sc;
 
     Ch_ElemGetMatrix(chr, 0, obj->basis.matrix[0]);
@@ -15,5 +15,5 @@ void func_01B03860(P8PObj *obj) {
     sceVu0ScaleVectorXYZ(obj->basis.matrix[0], obj->basis.matrix[0], sc);
     sceVu0ScaleVectorXYZ(obj->basis.matrix[1], obj->basis.matrix[1], sc);
     sceVu0ScaleVectorXYZ(obj->basis.matrix[2], obj->basis.matrix[2], sc);
-    func_01B069A8(obj->trans.f);
+    effect_caster_weapon_get_pos(obj->trans.f);
 }

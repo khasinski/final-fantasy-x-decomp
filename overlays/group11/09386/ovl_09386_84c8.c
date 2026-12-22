@@ -14,7 +14,7 @@ extern void fn_ovl_8780(Ovl9386Msg84c8 *msg);
 extern void fn_sys_107428(void *, void *, int, void *);
 extern void fn_sys_2dd020(void *, void *, void *);
 
-void ovl_09386_84c8(Ovl9386Msg84c8 *msg) {
+void EgoBonePos_visit(Ovl9386Msg84c8 *msg) {
     Ovl9386Obj84c8 *obj;
     fn_ovl_8780(msg);
     if ((u8)(msg->b04 & 1) == 0) {

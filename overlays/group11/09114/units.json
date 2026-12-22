@@ -3593,7 +3593,7 @@
     "syms": {
       "D_01B1FBE0": "0x01B1FBE0",
       "D_01B1FBF0": "0x01B1FBF0",
-      "fn_ovl_119a8": "0x01B119A8",
+      "EgoThCst_add_bp": "0x01B119A8",
       "g_sym_0048": "0x01B00048",
       "g_sym_0f00": "0x01B00F00"
     }
@@ -3797,7 +3797,7 @@
       "D_01B00048": "0x01B00048",
       "D_01B00E80": "0x01B00E80",
       "D_01B00EC0": "0x01B00EC0",
-      "func_01B0FFE0": "0x01B0FFE0",
+      "EgoRing_reserve": "0x01B0FFE0",
       "EgoNode_detach": "0x01B107D0"
     }
   },

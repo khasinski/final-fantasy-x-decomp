@@ -724,7 +724,7 @@
       "ego_targets_init_battle": "0x01B0A4A0",
       "EgoTaskTag_init": "0x01B1B070",
       "g_fn_0cf0": "0x01B10CF0",
-      "g_fn_d790": "0x01B0D790",
+      "ego_effect_start_task_reset_frame": "0x01B0D790",
       "g_fn_bfa0": "0x01B0BFA0"
     },
     "container_layouts": [
@@ -751,7 +751,7 @@
           "ego_targets_init_battle": "0x01B0A4A0",
           "EgoTaskTag_init": "0x01B1B070",
           "g_fn_0cf0": "0x01B10CF0",
-          "g_fn_d790": "0x01B0D790",
+          "ego_effect_start_task_reset_frame": "0x01B0D790",
           "g_fn_bfa0": "0x01B0BFA0"
         }
       },
@@ -778,7 +778,7 @@
           "ego_targets_init_battle": "0x01B0A4B0",
           "EgoTaskTag_init": "0x01B1A638",
           "g_fn_0cf0": "0x01B102B8",
-          "g_fn_d790": "0x01B0CD10",
+          "ego_effect_start_task_reset_frame": "0x01B0CD10",
           "g_fn_bfa0": "0x01B0B8D8"
         }
       }
@@ -957,7 +957,7 @@
     "syms": {
       "D_01B1C180": "0x01B1C180",
       "D_01B1C190": "0x01B1C190",
-      "func_01B0F738": "0x01B0F738",
+      "EgoThCst_add_bp": "0x01B0F738",
       "D_01B00040": "0x01B00040",
       "D_01B00048": "0x01B00048",
       "D_01B00C80": "0x01B00C80"
@@ -970,7 +970,7 @@
         "syms": {
           "D_01B1C180": "0x01B1C180",
           "D_01B1C190": "0x01B1C190",
-          "func_01B0F738": "0x01B0F738",
+          "EgoThCst_add_bp": "0x01B0F738",
           "D_01B00040": "0x01B00040",
           "D_01B00048": "0x01B00048",
           "D_01B00C80": "0x01B00C80"
@@ -983,7 +983,7 @@
         "syms": {
           "D_01B1C180": "0x01B1E390",
           "D_01B1C190": "0x01B1E3A0",
-          "func_01B0F738": "0x01B11950",
+          "EgoThCst_add_bp": "0x01B11950",
           "D_01B00040": "0x01B00040",
           "D_01B00048": "0x01B00048",
           "D_01B00C80": "0x01B00C80"
@@ -996,7 +996,7 @@
         "syms": {
           "D_01B1C180": "0x01B1B740",
           "D_01B1C190": "0x01B1B750",
-          "func_01B0F738": "0x01B0ED00",
+          "EgoThCst_add_bp": "0x01B0ED00",
           "D_01B00040": "0x01B00040",
           "D_01B00048": "0x01B00048",
           "D_01B00C80": "0x01B00C90"
@@ -1009,7 +1009,7 @@
         "syms": {
           "D_01B1C180": "0x01B1B450",
           "D_01B1C190": "0x01B1B460",
-          "func_01B0F738": "0x01B0EA08",
+          "EgoThCst_add_bp": "0x01B0EA08",
           "D_01B00040": "0x01B00040",
           "D_01B00048": "0x01B00048",
           "D_01B00C80": "0x01B00C90"

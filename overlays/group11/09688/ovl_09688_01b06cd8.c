@@ -10,7 +10,7 @@ static inline void copy_vec(void *dst, void *src)
 extern MdcHdr *D_01B0DCAC;
 
 extern void *Sg_PacketGetPtr(void);
-extern void *func_01B06578(void);
+extern void *effect_caster_weapon_get_handle(void);
 extern float Ch_GetDataScale(void *a0);
 extern float Ch_GetScaleX(void *a0);
 extern float Ch_GetScaleY(void *a0);
@@ -62,7 +62,7 @@ void func_01B06CD8(void *a0, float *a1, s32 a2)
     draw.clear48 = 0.0f;
     draw.lightLevel = 0;
 
-    chr = func_01B06578();
+    chr = effect_caster_weapon_get_handle();
     sceVu0UnitMatrix(m70);
     sc = Ch_GetDataScale(chr) * 0.001f;
     m70[2][2] = sc;

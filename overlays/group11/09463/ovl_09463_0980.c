@@ -36,7 +36,7 @@ extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern void vec3_add_rotated_offset(float *, float *, float *);
 extern float vec3_distance(float *, float *);
-extern void func_01B05788(P8CharacterPath *, s32, float *, float, float, float, s32);
+extern void effect_chr_path_start(P8CharacterPath *, s32, float *, float, float, float, s32);
 extern void effect_color_flash_start(void *, s32, s32);
 extern void effect_screen_fade_gray_start(void *, float, float, s32, s32);
 extern void animated_particle_pool_init(void *, s32);
@@ -87,7 +87,7 @@ s32 func_01B00980(void) {
         D_01B06680.trans.v.x = vec1[0];
         D_01B06680.trans.v.z = vec1[2];
 
-        func_01B05788(&D_01B06450, -1, pvec1, 0.25f, 0.7f, 1.0f, n);
+        effect_chr_path_start(&D_01B06450, -1, pvec1, 0.25f, 0.7f, 1.0f, n);
     }
     effect_motion_seq_init(-1, &D_01B06450.motion, D_01B00508);
     D_01B06450.flags = P8_PATH_RUN_SEQUENCE_DURING_DELAY;

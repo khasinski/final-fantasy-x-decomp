@@ -3,7 +3,7 @@
 extern int g_ovl_tbl[];
 extern void effect_target_get_bone_pos(int, int, int, void *);
 
-void ovl_09285_0d98(int idx, void *dst)
+void effect_get_caster_bone_pos_indexed(int idx, void *dst)
 {
     effect_target_get_bone_pos(-1, g_ovl_tbl[idx], 0, dst);
 }

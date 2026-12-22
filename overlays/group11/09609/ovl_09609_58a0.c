@@ -1,6 +1,6 @@
 #include "scene.h"
 
-extern void func_01B069F0(void);
+extern void effect_caster_weapon_hide(void);
 
 void func_01B058A0(void) {
     FlightScene *work = D_01B0DF78;
@@ -8,7 +8,7 @@ void func_01B058A0(void) {
     s32 cnt;
 
     if (blk->mode == 1) {
-        func_01B069F0();
+        effect_caster_weapon_hide();
     }
     blk->delay = 0;
     blk->next = 0;

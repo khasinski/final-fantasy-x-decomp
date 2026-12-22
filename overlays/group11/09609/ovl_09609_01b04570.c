@@ -2,10 +2,10 @@
 #include "vu0.h"
 
 extern void sceVu0UnitMatrix(float (*)[4]);
-extern void func_01B04188(s32, float *);
-extern void func_01B04478(TrailFlight *, float *, s32);
-extern void func_01B06AC0(SeededTrail *, float (*)[4], float *);
-extern void func_01B06FA8(float *, float *, s32);
+extern void reels_elem_spawn_particles(s32, float *);
+extern void reels_elem_hit_start_with_se(TrailFlight *, float *, s32);
+extern void seeded_trail_draw(SeededTrail *, float (*)[4], float *);
+extern void blitz_weapon_draw_mdc(float *, float *, s32);
 
 void func_01B04570(P8Task *task) {
     float mat[4][4];
@@ -28,12 +28,12 @@ void func_01B04570(P8Task *task) {
         }
         pos[3] = 1.0f;
         p280 = item->angles;
-        func_01B04188(blk->mode, pos);
-        func_01B06FA8(p280, pos, 0x80);
+        reels_elem_spawn_particles(blk->mode, pos);
+        blitz_weapon_draw_mdc(p280, pos, 0x80);
         MMI_COPY_VEC_A3(item->moving.trans.f, pos);
         if (item->remaining == 0) {
             s32 mode;
-            func_01B04478(item, p280, blk->mode);
+            reels_elem_hit_start_with_se(item, p280, blk->mode);
             particle_mgr_free(&D_01B0DEB0, &item->moving);
             mode = blk->mode;
             if (mode != 0) {
@@ -58,6 +58,6 @@ void func_01B04570(P8Task *task) {
         mat[2][2] = 0.2f;
         mat[1][1] = 0.2f;
         mat[0][0] = 0.2f;
-        func_01B06AC0(sub, mat, pos);
+        seeded_trail_draw(sub, mat, pos);
     }
 }

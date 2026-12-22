@@ -579,7 +579,7 @@
       "func_01B03B28": "0x01B03B28",
       "func_01B03B68": "0x01B03B68",
       "func_01B03B88": "0x01B03B88",
-      "func_01B03E50": "0x01B03E50"
+      "vu0_ftoi4_xy": "0x01B03E50"
     },
     "container_layouts": [
       {
@@ -591,7 +591,7 @@
           "func_01B03B28": "0x01B03B28",
           "func_01B03B68": "0x01B03B68",
           "func_01B03B88": "0x01B03B88",
-          "func_01B03E50": "0x01B03E50"
+          "vu0_ftoi4_xy": "0x01B03E50"
         }
       },
       {
@@ -603,7 +603,7 @@
           "func_01B03B28": "0x01B04E30",
           "func_01B03B68": "0x01B04E70",
           "func_01B03B88": "0x01B04E90",
-          "func_01B03E50": "0x01B05158"
+          "vu0_ftoi4_xy": "0x01B05158"
         }
       }
     ],

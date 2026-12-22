@@ -107,7 +107,7 @@
       "D_01B00048": "0x01B00048",
       "D_01B00810": "0x01B00810",
       "D_01B00850": "0x01B00850",
-      "func_01B041C8": "0x01B041C8",
+      "EgoRing_reserve": "0x01B041C8",
       "EgoNode_detach": "0x01B04B40",
       "ego_mtx_mul": "0x01B04BA8",
       "func_01B05AB8": "0x01B05AB8"
@@ -121,7 +121,7 @@
           "D_01B00048": "0x01B00048",
           "D_01B00810": "0x01B00810",
           "D_01B00850": "0x01B00850",
-          "func_01B041C8": "0x01B041C8",
+          "EgoRing_reserve": "0x01B041C8",
           "EgoNode_detach": "0x01B04B40",
           "ego_mtx_mul": "0x01B04BA8",
           "func_01B05AB8": "0x01B05AB8"

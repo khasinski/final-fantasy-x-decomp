@@ -52,7 +52,7 @@ extern u8 g_sym_0b08[];
 
 extern void EgoTask_init(void *m);
 extern void EgoTaskTag_push_back(void *m);
-extern void func_01B266C0(void *m);
+extern void EgoBonePos_init(void *m);
 extern void func_01B27870(void *m);
 extern int func_01B22728(void *m);
 extern void func_01B28CC0(void *m);
@@ -82,7 +82,7 @@ void ovl_09431_01b1c758(ObjC758 *s3, SubC758_S6 *s6, SubC758_S5 *s5, void *s7)
         m[1] = s0b08;
         m[2] = s6->p58;
         m[3] = (void *)0x70;
-        func_01B266C0(m);
+        EgoBonePos_init(m);
 
         sub8a60 = s3->sub8A60;
         m[0] = sub8a60;

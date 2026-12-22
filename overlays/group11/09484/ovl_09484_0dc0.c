@@ -10,7 +10,7 @@ extern u8 g_ovl_mgr[];
 extern void effect_task_terminate_after_delay(P8Task *);
 extern int effect_motion_seq_update(P8Motion *);
 extern int particle_mgr_update(void *, void *);
-extern void fn_ovl_47b0(void *);
+extern void vu0_env_tri_set_pkt_buf(void *);
 
 static inline void add_angle(float *p, float d)
 {
@@ -28,7 +28,7 @@ void ovl_09484_0dc0(P8Task *task)
     int r = effect_motion_seq_update(&g_ovl_52e8);
 
     add_angle(&g_ovl_ang, 0.15707963705062866f);
-    fn_ovl_47b0(g_ovl_ptr_5390);
+    vu0_env_tri_set_pkt_buf(g_ovl_ptr_5390);
     if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_79e4) == 1 && r == 1 && g_ovl_537c <= 0) {
         task->arg.value = 3;
         task->top->fn = effect_task_terminate_after_delay;

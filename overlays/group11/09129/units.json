@@ -10,7 +10,7 @@
     "functions": 1,
     "discovered_code_bytes": 116,
     "syms": {
-      "fn_ovl_4478": "0x01B04478",
+      "vu0_env_tri_draw": "0x01B04478",
       "g_ovl_res": "0x01B0BA10"
     },
     "cflags": [
@@ -22,7 +22,7 @@
         "text_start": "0x01B00B28",
         "text_end": "0x01B00B9C",
         "syms": {
-          "fn_ovl_4478": "0x01B04478",
+          "vu0_env_tri_draw": "0x01B04478",
           "g_ovl_res": "0x01B0BA10"
         }
       },
@@ -31,7 +31,7 @@
         "text_start": "0x01B00BB0",
         "text_end": "0x01B00C24",
         "syms": {
-          "fn_ovl_4478": "0x01B04500",
+          "vu0_env_tri_draw": "0x01B04500",
           "g_ovl_res": "0x01B0CF70"
         }
       }
@@ -58,7 +58,7 @@
       "particle_mgr_init": "0x01B037A8",
       "particle_mgr_start": "0x01B03880",
       "effect_apply_damage_all": "0x01B03E20",
-      "fn_ovl_4380": "0x01B04380",
+      "vu0_env_tri_set_rot": "0x01B04380",
       "effect_screen_fade_gray_start": "0x01B04C50",
       "g_fade_4ea0": "0x01B04EA0",
       "g_hdr_40": "0x01B00040",

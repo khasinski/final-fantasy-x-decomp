@@ -1,7 +1,7 @@
 #include "scene.h"
 
 extern s32 D_01B00B38[];
-extern void D_01B03860(P8PObj *);
+extern void effect_caster_weapon_sync_pobj_mtx(P8PObj *);
 extern void D_01B071D8(P8PObj *);
 
 void func_01B03908(EffectScript *arg0) {
@@ -21,7 +21,7 @@ void func_01B03908(EffectScript *arg0) {
         sub = &work->objects[10];
         particle_mgr_start(&D_01B0DEB0, sub, 10, 20, 0, 0, 0.06f);
         sub->mode = 2;
-        sub->on_tick = &D_01B03860;
+        sub->on_tick = &effect_caster_weapon_sync_pobj_mtx;
     }
     blk->source = sub;
 }

@@ -255,7 +255,7 @@
       "bezier_eval_cubic": "0x01B05150",
       "particle_mgr_start": "0x01B04630",
       "effect_task_free": "0x01B04350",
-      "func_01B01318": "0x01B01318"
+      "seeded_trail_draw_haze": "0x01B01318"
     }
   },
   {

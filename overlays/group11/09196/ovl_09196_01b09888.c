@@ -85,7 +85,7 @@ void func_01B079D0(void *);
 void func_01B09818(void *);
 void func_01B0C9E8(void *);
 void func_01B11270(void *);
-void func_01B11740(void *);
+void EgoBonePos_init(void *);
 void func_01B12258(void *);
 void func_01B13678(void *);
 void func_01B14AC8(void *);
@@ -99,7 +99,7 @@ void EgoTaskTag_init(void *);
 DEF_CALL1(EgoTaskTag_init)
 DEF_CALL2(func_01B0C9E8)
 DEF_CALL2(func_01B11270)
-DEF_CALL4(func_01B11740)
+DEF_CALL4(EgoBonePos_init)
 DEF_CALL4(func_01B12258)
 DEF_CALL2(func_01B13678)
 
@@ -175,7 +175,7 @@ s32 func_01B09888(void)
     call_func_01B14AC8(&D_01B024B0, &D_01B00B30, D_01B008F0, &D_01B02450, &D_01B02480, &D_01B02420);
     D_01B024B0.b14C = 1;
 
-    call_func_01B11740(D_01B02600, &D_01B00B30, D_01B02410, (void *)0x6B);
+    call_EgoBonePos_init(D_01B02600, &D_01B00B30, D_01B02410, (void *)0x6B);
 
     call_func_01B13678(&D_01B01CD0, &D_01B00B30);
     {

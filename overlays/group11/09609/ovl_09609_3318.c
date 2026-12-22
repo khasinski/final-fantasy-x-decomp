@@ -22,9 +22,9 @@ typedef struct {
 } Reel3318;
 
 
-extern void func_01B03068(s32, s32);
+extern void reels_slot_draw_reel_shade(s32, s32);
 
-void func_01B03318(Reel3318 *r, s32 x, s32 y) {
+void reels_slot_draw_reel(Reel3318 *r, s32 x, s32 y) {
     DmaChannel *ch;
     Qword *p;
     s32 x0, x1, y0, y1;
@@ -92,7 +92,7 @@ void func_01B03318(Reel3318 *r, s32 x, s32 y) {
         } else {
             rgb = 0x80;
         }
-        func_01B02B30(sym, x, draw_y, 0x37, 0x23, rgb, 0x80);
+        reels_slot_draw_symbol(sym, x, draw_y, 0x37, 0x23, rgb, 0x80);
         idx++;
         if (idx >= tbl->count) {
             idx = 0;
@@ -119,5 +119,5 @@ void func_01B03318(Reel3318 *r, s32 x, s32 y) {
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
-    func_01B03068(x, y);
+    reels_slot_draw_reel_shade(x, y);
 }

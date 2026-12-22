@@ -8,7 +8,7 @@ extern float D_01B009F0[16];
 extern float D_01B00A30[16];
 extern float eff_sin_t[4096];
 
-extern void func_01B0A928(EgoReservation *arg);
+extern void EgoAncBld_reserve(EgoReservation *arg);
 extern void EgoNode_detach(EgoAncBldAnchor **arg);
 
 void func_01B0AAE0(EgoIter *arg)
@@ -44,7 +44,7 @@ void func_01B0AAE0(EgoIter *arg)
     if (st->age < 0.4f) {
         spawn.count = ((s32)MsRnd() >> 2 & 3) + 2;
         spawn.ring = &st->ring;
-        func_01B0A928(&spawn);
+        EgoAncBld_reserve(&spawn);
 
         sceVu0ApplyMatrix(dir, st->transform->basis, st->direction);
         sceVu0SubVector(dir, dir, st->transform->translation);

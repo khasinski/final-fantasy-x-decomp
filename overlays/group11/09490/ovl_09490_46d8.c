@@ -17,7 +17,7 @@ extern u8 *MsGetTargetList(int, int *);
 extern s32 effect_chr_get_handle(s32);
 extern void effect_targets_fill_damage_info(s32, Unk46D8 *, u8 *);
 
-void func_01B046D8(s32 arg0) {
+void effect_targets_init_battle_no_arg(s32 arg0) {
     Unk46D8 *p = &D_01B00D28;
     s32 s1 = arg0;
 
@@ -28,7 +28,7 @@ void func_01B046D8(s32 arg0) {
     effect_targets_fill_damage_info(s1, p, MsGetTargetList(s1, &p->unk04));
 }
 
-void func_01B04740(void) {
+void effect_targets_init_field_no_arg(void) {
     Unk46D8 *p = &D_01B00D28;
     s32 i;
 

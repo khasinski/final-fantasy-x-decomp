@@ -32,8 +32,8 @@ typedef struct {
 
 extern OvlSys *g_PppCurrentHeapMgr;
 
-extern void fn_ovl_4770(float, float);
-extern void fn_ovl_4868(void *, void *, long, int, int);
+extern void vu0_env_tri_set_rot(float, float);
+extern void vu0_env_tri_draw(void *, void *, long, int, int);
 
 void ovl_09724_0e78(OvlCbObj *a0)
 {
@@ -42,12 +42,12 @@ void ovl_09724_0e78(OvlCbObj *a0)
     OvlGfx *gfx;
     long *p;
 
-    fn_ovl_4770(0.94f, g_ovl_ang);
+    vu0_env_tri_set_rot(0.94f, g_ovl_ang);
     p50 = a0->s50;
     sub = &a0->sub110;
     gfx = g_PppCurrentHeapMgr->p20;
     p = (long *)op_oef2_a_get(&g_ovl_res, 2, 0);
-    fn_ovl_4868(gfx->w5C, p50, *p, (short)sub->h06 >> 7, 1);
+    vu0_env_tri_draw(gfx->w5C, p50, *p, (short)sub->h06 >> 7, 1);
 }
 
 void ovl_09724_0f08(OvlCbObj *a0)
@@ -57,10 +57,10 @@ void ovl_09724_0f08(OvlCbObj *a0)
     OvlGfx *gfx;
     long *p;
 
-    fn_ovl_4770(0.0f, g_ovl_ang);
+    vu0_env_tri_set_rot(0.0f, g_ovl_ang);
     p50 = a0->s50;
     sub = &a0->sub130;
     gfx = g_PppCurrentHeapMgr->p20;
     p = (long *)op_oef2_a_get(&g_ovl_res, 2, 0);
-    fn_ovl_4868(gfx->w23C, p50, *p, (short)sub->h06 >> 7, 1);
+    vu0_env_tri_draw(gfx->w23C, p50, *p, (short)sub->h06 >> 7, 1);
 }

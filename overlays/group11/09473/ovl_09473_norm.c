@@ -3,7 +3,7 @@
 
 extern double sqrt(double);
 
-float func_01B01208(float *v)
+float vec3_normalize_len(float *v)
 {
     double d = sqrt((double)(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]));
     float len = (float)d;

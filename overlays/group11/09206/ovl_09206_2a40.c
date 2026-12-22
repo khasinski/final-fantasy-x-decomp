@@ -8,7 +8,7 @@ typedef unsigned long u64;
 extern u64 g_GsEnvInitPacket[];
 
 
-void ovl_09206_2a40(void) {
+void effect_gs_restore_test_zbuf(void) {
     DmaChannel *ch;
     Qword *p;
 

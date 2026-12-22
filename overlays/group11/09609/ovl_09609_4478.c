@@ -9,7 +9,7 @@ extern u8 D_01B17DF0;
 extern u8 D_01C03DD0;
 
 
-void func_01B04478(TrailFlight *item, float *rot, s32 idx) {
+void reels_elem_hit_start_with_se(TrailFlight *item, float *rot, s32 idx) {
     P8PObj *sub = &item->impact;
     void *dst;
 

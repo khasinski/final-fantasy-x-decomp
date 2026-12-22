@@ -36,7 +36,7 @@ extern void g_fn_12188(void *);
 extern void _pppInitData(P8PppCfg *, void *);
 extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 extern int MsSetChrVisibleAppear(int, int);
-extern void g_fn_eaf0(void *);
+extern void ego_effect_start_task_reset_frame(void *);
 extern void g_fn_d1e8(void *);
 
 int func_01B0EB50(void)
@@ -90,7 +90,7 @@ int func_01B0EB50(void)
 
     MsSetChrVisibleAppear(g_word_0b84, 1);
     MsSetChrVisible(g_word_0b84, 0);
-    g_fn_eaf0(g_sym_1b0ace8);
+    ego_effect_start_task_reset_frame(g_sym_1b0ace8);
     g_fn_d1e8(g_sym_1b0aca8);
     Ch_DrawSetSituation(MsGetChrHandle(g_word_0b84), 255);
 

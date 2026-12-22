@@ -30,7 +30,7 @@ extern void particle_mgr_init(void *, void *, void *, s32);
 extern void effect_targets_get_center_pos(void *);
 extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float effect_target_get_yaw(s32);
-extern void func_01B06580(P8CharacterPath *, s32, float *, s32, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, s32, float *, s32, float, float, float);
 extern signed char MsGetChrFormation(s32);
 extern int MsSetChrFormation(s32, s32);
 extern void effect_target_get_pos(s32, void *, s32);
@@ -77,7 +77,7 @@ s32 ovl_09294_0900(void)
     }
 
     c = D_01B06A40;
-    func_01B06580(c, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
+    effect_chr_path_start(c, -1, v00, 0x1E, 0.02f, 0.03f, 0.99f);
     c->motion.done = 1;
     c->delay = 0xE;
     c->onStep = func_01B00EC8;
@@ -95,7 +95,7 @@ s32 ovl_09294_0900(void)
         e->rot.v.y = effect_target_get_yaw(i);
         effect_target_get_btl_pos(i, v00);
         e++;
-        func_01B06580(c, i, v00, 0x10, 0.6f, 1.2f, 1.0f);
+        effect_chr_path_start(c, i, v00, 0x10, 0.6f, 1.2f, 1.0f);
         effect_motion_seq_init(i, &c->motion, D_01B00468);
         c->delay = 0x25;
         c->onStep = func_01B00DA0;

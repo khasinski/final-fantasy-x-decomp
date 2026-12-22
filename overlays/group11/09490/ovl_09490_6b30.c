@@ -33,7 +33,7 @@ extern void effect_list_remove(List6B30 *, Cmd6B30 *);
 extern void effect_list_iter_next(List6B30 *);
 extern Cmd6B30 *effect_list_iter_get(List6B30 *);
 
-s32 func_01B06B30(Ctrl6B30 *ctrl) {
+s32 effect_sound_seq_update_gated(Ctrl6B30 *ctrl) {
     List6B30 *list;
     Cmd6B30 *node;
     s32 loop;

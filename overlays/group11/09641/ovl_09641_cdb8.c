@@ -30,7 +30,7 @@ extern void EgoTaskTag_init(void *);
 extern void func_01B0EC00(void *);
 struct Oef2Hdr;
 extern int MsSetChrVisibleAppear(s32, s32);
-extern void func_01B0CD58(void *);
+extern void ego_effect_start_task_reset_frame(void *);
 extern void func_01B0C290(void *);
 
 typedef struct {
@@ -88,7 +88,7 @@ s32 func_01B0CDB8(void) {
     op_oef2_stream_cue(op_oef2_a_get(D_01B00960, 6, 2), 0, 2);
     MsSetChrVisibleAppear(D_01B00B84, 1);
     MsSetChrVisible(D_01B00B84, 0);
-    func_01B0CD58(D_01B0ACF0);
+    ego_effect_start_task_reset_frame(D_01B0ACF0);
     func_01B0C290(D_01B0ACA8);
 
     return 0;

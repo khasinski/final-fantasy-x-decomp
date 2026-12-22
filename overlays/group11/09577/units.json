@@ -134,7 +134,7 @@
     "functions": 3,
     "discovered_code_bytes": 364,
     "syms": {
-      "func_01B0AC60": "0x01B0AC60"
+      "EgoRing_reserve_full_wrap": "0x01B0AC60"
     },
     "container_layouts": [
       {
@@ -142,7 +142,7 @@
         "text_start": "0x01B0AD98",
         "text_end": "0x01B0AF04",
         "syms": {
-          "func_01B0AC60": "0x01B0AC60"
+          "EgoRing_reserve_full_wrap": "0x01B0AC60"
         }
       },
       {
@@ -150,7 +150,7 @@
         "text_start": "0x01B09810",
         "text_end": "0x01B0997C",
         "syms": {
-          "func_01B0AC60": "0x01B096D8"
+          "EgoRing_reserve_full_wrap": "0x01B096D8"
         }
       }
     ]

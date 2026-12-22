@@ -233,11 +233,11 @@
     "functions": 2,
     "src": "ovl_09420_next_pool1.c",
     "syms": {
-      "func_01B038F8": "0x01B038F8",
-      "func_01B03980": "0x01B03980",
+      "particle_anim_init": "0x01B038F8",
+      "particle_anim_draw_zbias": "0x01B03980",
       "func_01B03B70": "0x01B03B70",
       "func_01B03BD0": "0x01B03BD0",
-      "func_01B03C00": "0x01B03C00"
+      "particle_anim_step": "0x01B03C00"
     },
     "text_end": "0x01B03C00",
     "text_start": "0x01B03B70"
@@ -250,11 +250,11 @@
     "functions": 7,
     "src": "ovl_09420_next_pool2.c",
     "syms": {
-      "func_01B038F8": "0x01B038F8",
-      "func_01B03980": "0x01B03980",
+      "particle_anim_init": "0x01B038F8",
+      "particle_anim_draw_zbias": "0x01B03980",
       "func_01B03B70": "0x01B03B70",
       "func_01B03BD0": "0x01B03BD0",
-      "func_01B03C00": "0x01B03C00",
+      "particle_anim_step": "0x01B03C00",
       "func_01B03DE0": "0x01B03DE0",
       "func_01B03DE8": "0x01B03DE8",
       "func_01B03E60": "0x01B03E60",

@@ -47,7 +47,7 @@ void *particle_mgr_start(void *, void *, int, int, float, int, void *);
 int effect_target_get_chr_id(int);
 void vec3_dir_to_pitch_yaw(void *, void *, void *);
 void vec3_add_rotated_offset(void *, void *, void *);
-void func_01B04C88(P8CharacterPath *, int, void *, int, float, float, float);
+void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
 void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
 u8 *effect_task_alloc(void *);
@@ -100,7 +100,7 @@ int func_01B00820(void)
     v2.w = 0.0f;
     vec3_add_rotated_offset(&v2, &v0, &v1);
 
-    func_01B04C88(&D_01B05610[0], -1, &v0, 0x1E, 0.5f, 0.7f, 0.99f);
+    effect_chr_path_start(&D_01B05610[0], -1, &v0, 0x1E, 0.5f, 0.7f, 0.99f);
     D_01B057F0 = 0;
     D_01B05610[0].motion.done = 1;
     effect_sound_follower_start(&D_01B05790, &D_01B0B1B0, D_01B00398, 1);

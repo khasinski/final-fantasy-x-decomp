@@ -11,7 +11,7 @@ extern u8 D_01B17B30[];
 extern u8 D_01BFC030[];
 
 void func_01B06F08(P8PObj *);
-void func_01B066A0(void *a0);
+void effect_caster_weapon_get_pos(void *a0);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
 void *effect_target_get_chr_id(u32 a0);
 void effect_apply_damage(void *a0, s32 a1);
@@ -21,8 +21,8 @@ void effect_targets_get_center_pos(void *a0);
 void vec3_add_rotated_offset(void *a0, void *a1, void *a2);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float vec3_distance(void *a0, void *a1);
-void func_01B066E8(void);
-void *func_01B06578(void);
+void effect_caster_weapon_hide(void);
+void *effect_caster_weapon_get_handle(void);
 float op_random(float f);
 
 void func_01B05938(void)
@@ -72,7 +72,7 @@ void func_01B05AD0(void)
     P8PObj *w = &base->items[2];
 
     particle_mgr_start(&D_01B0DBE0, w, 2, 0, 0, 0, 0.1f);
-    func_01B066A0(base->items[2].trans.f);
+    effect_caster_weapon_get_pos(base->items[2].trans.f);
     w->rot.v.x = 0.031415928f;
     w->rot.v.y = base->heading;
     w->offset.v.y = 4.0f;
@@ -143,7 +143,7 @@ void func_01B05DC0(void)
     SceneMotion *sub = group->entries;
     s32 i;
 
-    func_01B066A0(v0);
+    effect_caster_weapon_get_pos(v0);
     v2[0] = 0.0f;
     v2[1] = base->heading;
     v2[2] = 0.0f;
@@ -197,8 +197,8 @@ void func_01B05DC0(void)
     group->completed = 0;
     group->count = 3;
     particle_mgr_free(&D_01B0DBE0, &base->items[32]);
-    func_01B066E8();
-    Ch_SetTransparent(func_01B06578(), 0.0f, 1);
+    effect_caster_weapon_hide();
+    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
 void func_01B06040(EffectScript *task)

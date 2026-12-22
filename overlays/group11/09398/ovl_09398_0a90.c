@@ -37,7 +37,7 @@ extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void vec3_dir_to_pitch_yaw(P8Vec *, P8Vec *, P8Vec *);
 extern float vec3_distance(P8Vec *, P8Vec *);
-extern void func_01B05900(P8CharacterPath *, int, P8Vec *, float, float, float, int);
+extern void effect_chr_path_start(P8CharacterPath *, int, P8Vec *, float, float, float, int);
 extern void animated_particle_pool_init(void *, int);
 extern void effect_sound_follower_start(P8SoundFollower *, void *, void *, int);
 
@@ -66,7 +66,7 @@ int ovl_09398_0a90(void)
     v1.v.y = v0.v.y;
     s0 = (s32)(vec3_distance(&v0, &v1) / 5.0f);
     o6360 = &D_01B06360;
-    func_01B05900(o6360, -1, &v1, 0.2f, 1.1f, 1.0f, s0);
+    effect_chr_path_start(o6360, -1, &v1, 0.2f, 1.1f, 1.0f, s0);
     o6360->motion.done = 1;
     o6360->onStep = D_01B00F08;
     vec3_dir_to_pitch_yaw(&v2, &v0, &v1);

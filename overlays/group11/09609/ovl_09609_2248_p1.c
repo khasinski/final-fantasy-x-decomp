@@ -60,14 +60,14 @@ extern void TOBtlClearLimitTimer(void);
 extern float TOBtlGetLimitTimerNowTime(void);
 extern void TOBtlStartWakkaSuccessAnm(void);
 extern s32 TOBtlGetWakkaSuccessAnmStatus(void);
-extern void func_01B02168(SlotMgr *);
+extern void reels_slot_group_init(SlotMgr *);
 extern void effect_se_play(void *, s32, s32, s32);
-extern s32 func_01B0AB60(s32);
+extern s32 effect_controller_get_trig_hist(s32);
 extern float curve_blend_5pt(float, float, float, float, float, float);
 
-void func_01B02900(void);
+void reels_slot_commit_result(void);
 
-void func_01B02248(ReelGroup *grp) {
+void reels_slot_group_spin_start(ReelGroup *grp) {
     Reel *r = grp->reels;
     s32 i;
     for (i = 0; i < 3; i++, r++) {
@@ -77,7 +77,7 @@ void func_01B02248(ReelGroup *grp) {
     }
 }
 
-s32 func_01B02280(ReelGroup *grp) {
+s32 reels_slot_group_spin_step(ReelGroup *grp) {
     Reel *r = grp->reels;
     s32 i;
     s32 done = 0;
@@ -103,7 +103,7 @@ s32 func_01B02280(ReelGroup *grp) {
             {
                 s32 trig = 0;
                 if (grp->unk64 == i) {
-                    s32 pad = func_01B0AB60(0);
+                    s32 pad = effect_controller_get_trig_hist(0);
                     float rem = TOBtlGetLimitTimerNowTime();
                     if ((pad & 0x20) || rem == 0.0f) {
                         effect_se_play(D_01C03DD0, 0, 0x40, 0x100);
@@ -155,7 +155,7 @@ s32 func_01B02280(ReelGroup *grp) {
     return done >= 3;
 }
 
-s32 func_01B024A8(Reel *r) {
+s32 reels_slot_get_symbol(Reel *r) {
     s32 idx = *(s16 *)((u8 *)&r->pos + 2) + 1;
     if (idx >= r->tbl->count) {
         idx = 0;
@@ -163,16 +163,16 @@ s32 func_01B024A8(Reel *r) {
     return r->tbl->data[idx];
 }
 
-s32 func_01B024D0(ReelGroup *grp) {
+s32 reels_slot_group_check_match(ReelGroup *grp) {
     Reel *r = grp->reels;
     s32 i;
     s32 sym;
     s32 match = 1;
 
-    sym = func_01B024A8(r);
+    sym = reels_slot_get_symbol(r);
     for (i = 1; i < 3; i++) {
         r++;
-        if (sym != func_01B024A8(r)) {
+        if (sym != reels_slot_get_symbol(r)) {
             match = 0;
             break;
         }
@@ -181,7 +181,7 @@ s32 func_01B024D0(ReelGroup *grp) {
     return match;
 }
 
-s32 func_01B02550(SlotMgr *mgr) {
+s32 reels_slot_group_step(SlotMgr *mgr) {
     ReelGroup *grp = &mgr->groups[mgr->cur_idx];
     s32 ret = 0;
 
@@ -195,7 +195,7 @@ s32 func_01B02550(SlotMgr *mgr) {
             TOBtlStandbyLimitTimer();
             TOBtlStartLimitTimer();
             grp->unk58 = 0xA6;
-            func_01B02248(grp);
+            reels_slot_group_spin_start(grp);
             grp->state = 1;
         } else {
             float t = curve_blend_5pt(0.0f, -0.05f, -0.1f, 0.2f, 1.0f, (float)grp->unk60 / 15.0f);
@@ -203,10 +203,10 @@ s32 func_01B02550(SlotMgr *mgr) {
         }
         break;
     case 1:
-        if (func_01B02280(grp) == 1) {
+        if (reels_slot_group_spin_step(grp) == 1) {
             TOBtlStopLimitTimer();
             grp->unk78 = TOBtlGetLimitTimerNowTime();
-            if (func_01B024D0(grp) == 1) {
+            if (reels_slot_group_check_match(grp) == 1) {
                 effect_se_play(D_01C03DD0, 1, 0x40, 0x100);
                 TOBtlStartWakkaSuccessAnm();
                 grp->unk60 = 1;
@@ -249,16 +249,16 @@ s32 func_01B02550(SlotMgr *mgr) {
     return ret;
 }
 
-s32 func_01B02818(void) {
+s32 reels_slot_update(void) {
     SlotMgr *mgr = &D_01B0DF88;
 
     switch (mgr->state) {
     case 0:
-        func_01B02168(mgr);
+        reels_slot_group_init(mgr);
         mgr->state = 1;
         break;
     case 1:
-        if (func_01B02550(mgr) == 1) {
+        if (reels_slot_group_step(mgr) == 1) {
             mgr->cur_idx++;
             if (mgr->cur_idx < mgr->count) {
                 mgr->state = 0;
@@ -268,7 +268,7 @@ s32 func_01B02818(void) {
         }
         break;
     case 2:
-        func_01B02900();
+        reels_slot_commit_result();
         if (D_01B0E194 != -1) {
             op_func_after_ot3d_free(D_01B0E194);
             D_01B0E194 = -1;
@@ -278,7 +278,7 @@ s32 func_01B02818(void) {
     return 0;
 }
 
-void func_01B02900(void) {
+void reels_slot_commit_result(void) {
     u8 res[12];
     SlotMgr *mgr = &D_01B0DF88;
     ReelGroup *g;
@@ -294,14 +294,14 @@ void func_01B02900(void) {
         Reel *r = g->reels;
         s32 idx = mgr->unk1F0[i] * 3;
         for (j = 0; j < 3; j++, r++, idx++) {
-            res[idx] = func_01B024A8(r);
+            res[idx] = reels_slot_get_symbol(r);
         }
     }
 
     MsSetReelResult(D_01B0DEA8, res, mgr->groups[0].unk78, 20.0f);
 }
 
-void func_01B02A10(void) {
+void effect_gs_set_test_always(void) {
     DmaChannel *ch;
     Qword *p;
 
@@ -325,7 +325,7 @@ void func_01B02A10(void) {
     func_002DA610(0, 0);
 }
 
-void func_01B02AA0(void) {
+void effect_gs_restore_test(void) {
     DmaChannel *ch;
     Qword *p;
 

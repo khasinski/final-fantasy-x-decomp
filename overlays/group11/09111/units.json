@@ -29,7 +29,7 @@
       "vec3_add_rotated_offset": "0x01B04BD8",
       "vec3_distance": "0x01B04C78",
       "effect_get_caster_chr_id": "0x01B00D20",
-      "ovl_5128": "0x01B05128",
+      "effect_chr_path_start": "0x01B05128",
       "effect_motion_seq_init": "0x01B02E68",
       "effect_task_alloc": "0x01B03A40",
       "effect_task_enqueue": "0x01B03C08",
@@ -161,7 +161,7 @@
     "discovered_code_bytes": 52,
     "syms": {
       "effect_get_caster_chr_id": "0x01B00D20",
-      "ovl_0d40": "0x01B00D40"
+      "effect_get_caster_bone_pos_indexed": "0x01B00D40"
     },
     "cflags": [
       "-O2"
@@ -173,7 +173,7 @@
         "text_end": "0x01B00D9C",
         "syms": {
           "effect_get_caster_chr_id": "0x01B00D20",
-          "ovl_0d40": "0x01B00D40"
+          "effect_get_caster_bone_pos_indexed": "0x01B00D40"
         }
       },
       {
@@ -182,7 +182,7 @@
         "text_end": "0x01B00E04",
         "syms": {
           "effect_get_caster_chr_id": "0x01B00D88",
-          "ovl_0d40": "0x01B00DA8"
+          "effect_get_caster_bone_pos_indexed": "0x01B00DA8"
         }
       }
     ]

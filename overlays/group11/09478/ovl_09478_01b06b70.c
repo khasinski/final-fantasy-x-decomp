@@ -44,7 +44,7 @@ extern void func_01B05138(void *, void *, float (*)[4], float (*)[4], void *, s3
 extern void func_01B05050(void);
 extern void func_01B04190(void);
 extern void func_01B04360(void *, void *, float (*)[4], float (*)[4], float (*)[4], float (*)[4], u64, s32, float);
-extern void func_01B04270(void);
+extern void effect_gs_restore_test_zbuf(void);
 extern void effect_target_make_scale_rot_mtx(s32, float (*)[4]);
 
 static inline void wrap_angle(float *dst, float delta)
@@ -212,7 +212,7 @@ void ovl_09478_01b06e90(void)
         tex = (u64 *)op_oef2_a_get(&D_01B167A0, 2, 11);
         func_01B04360(s8, res2->sub30, m00, m40, m80, mC0, *tex, 96, 80.0f);
     }
-    func_01B04270();
+    effect_gs_restore_test_zbuf();
 
     Ch_TextureSetImageBase(s8, -1, -1);
     Ch_TextureSetClutBase(s8, -1, -1);

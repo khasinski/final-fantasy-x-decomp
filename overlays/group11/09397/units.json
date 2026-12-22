@@ -119,7 +119,7 @@
       "D_01B09E00": "0x01B09E00",
       "D_01B09E04": "0x01B09E04",
       "func_01B01848": "0x01B01848",
-      "func_01B02D48": "0x01B02D48",
+      "particle_fade_out_60f_tick": "0x01B02D48",
       "effect_target_get_handle": "0x01B03518",
       "effect_target_get_root_mtx": "0x01B03C20",
       "effect_target_get_root_light_mtx": "0x01B04F20",
@@ -154,7 +154,7 @@
       "effect_target_get_handle": "0x01B03518",
       "effect_target_get_root_mtx": "0x01B03C20",
       "func_01B00E90": "0x01B00E90",
-      "func_01B00D90": "0x01B00D90",
+      "effect_gs_restore_test_zbuf": "0x01B00D90",
       "effect_task_free": "0x01B05D10"
     }
   },

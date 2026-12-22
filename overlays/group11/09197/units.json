@@ -261,7 +261,7 @@
       "D_01B00048": "0x01B00048",
       "D_01B009F0": "0x01B009F0",
       "D_01B00A30": "0x01B00A30",
-      "func_01B0A928": "0x01B0A928",
+      "EgoAncBld_reserve": "0x01B0A928",
       "EgoNode_detach": "0x01B0B1A0"
     }
   },

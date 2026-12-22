@@ -95,7 +95,7 @@
       "vec3_add_rotated_offset": "0x01B05118",
       "simple_particle_pool_init": "0x01B05D18",
       "func_01B06170": "0x01B06170",
-      "func_01B06768": "0x01B06768",
+      "effect_chr_path_start": "0x01B06768",
       "effect_screen_blur_start": "0x01B06A90",
       "effect_sound_follower_start": "0x01B06B98"
     },

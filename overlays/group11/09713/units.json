@@ -59,7 +59,7 @@
     "functions": 2,
     "discovered_code_bytes": 144,
     "syms": {
-      "func_01B02890": "0x01B02890"
+      "particle_anim_init": "0x01B02890"
     }
   },
   {
@@ -72,8 +72,8 @@
     "functions": 7,
     "discovered_code_bytes": 896,
     "syms": {
-      "func_01B02918": "0x01B02918",
-      "func_01B02B98": "0x01B02B98",
+      "particle_anim_draw_zbias": "0x01B02918",
+      "particle_anim_step": "0x01B02B98",
       "func_01B02B08": "0x01B02B08",
       "func_01B02B68": "0x01B02B68"
     }

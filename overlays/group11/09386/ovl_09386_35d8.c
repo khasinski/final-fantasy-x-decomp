@@ -66,7 +66,7 @@ extern void func_01B05178(void *);
 extern void func_01B05218(void *);
 extern void func_01B05320(void *);
 extern void func_01B07F18(void *);
-extern void func_01B083E8(void *);
+extern void EgoBonePos_init(void *);
 extern void func_01B09650(void *);
 extern void func_01B0AF08(void *);
 extern void func_01B0AF40(void *);
@@ -102,7 +102,7 @@ again:
         args.a24.p04 = D_01B00758;
         args.a24.p08 = D_01B007A0.p58;
         args.a24.p0C = (void *)1;
-        func_01B083E8(&args);
+        EgoBonePos_init(&args);
         st->state = 10;
     }
     case 10: {

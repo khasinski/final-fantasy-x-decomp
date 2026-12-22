@@ -2,7 +2,7 @@
 extern P8CharacterPath g_7100;
 
 extern void effect_target_get_btl_pos(int, void *);
-extern void func_01B06580(P8CharacterPath *, s32, float *, int, float, float, float);
+extern void effect_chr_path_start(P8CharacterPath *, s32, float *, int, float, float, float);
 
 void ovl_09294_13a8(P8CharacterPath *path)
 {
@@ -11,7 +11,7 @@ void ovl_09294_13a8(P8CharacterPath *path)
 
     obj = &g_7100;
     effect_target_get_btl_pos(-1, v);
-    func_01B06580(obj, -1, v, 12, 0.25f, 0.5f, 0.75f);
+    effect_chr_path_start(obj, -1, v, 12, 0.25f, 0.5f, 0.75f);
     obj->delay = 19;
     obj->motion.done = 1;
 }

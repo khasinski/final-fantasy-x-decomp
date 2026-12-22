@@ -997,3 +997,142 @@ overlays/group11/09224/ovl_09224_01b056e8.c	func_01B056E8	simple_particle_pool_u
 overlays/group11/09609/ovl_09609_aa00.c	func_01B0AA00	effect_controller_poll_history	OR-accumulates controller hist/rept/trig inputs across TkGetLastSyncVCounter() frames for ports 0 and 1
 overlays/group11/09382/ovl_09382_4530.c	ovl_09382_4530	particle_obj_pool_init	Initializes 0x140-byte P8PObj pool array, clearing used flags and resetting cursor/max
 overlays/group11/09382/ovl_09382_4580.c	ovl_09382_4580	particle_obj_pool_alloc	Allocates next unused or completed (flags & 0x8000 == 0) 0x140-byte P8PObj pool slot
+overlays/group11/09490/ovl_09490_3cd8.c	func_01B03CD8	effect_caster_weapon_get_handle	Returns effect_target_get_weapon_handle(-1, 0) for the caster primary weapon
+overlays/group11/09490/ovl_09490_3cd8.c	func_01B03CF8	blitz_weapon_build_mdc	Temporarily redirects caster weapon texture/CLUT bases to 0x3C00/0x2EE0 and builds MDC geometry into D_01B0B39C via op_mdc_all_make_delhide
+overlays/group11/09490/ovl_09490_3e00.c	func_01B03E00	effect_caster_weapon_get_pos	Reads element 0 world position of caster weapon via Ch_ElemGetPos and sets w=1.0f
+overlays/group11/09490/ovl_09490_3e00.c	func_01B03E48	effect_caster_weapon_hide	Hides caster weapon model via Ch_SetHideEffect(handle, 1)
+overlays/group11/09490/ovl_09490_3e00.c	func_01B03E70	effect_caster_weapon_show	Restores caster weapon model visibility via Ch_SetHideEffect(handle, 0)
+overlays/group11/09490/ovl_09490_4478.c	func_01B04478	blitz_weapon_draw_mdc	Builds scaled ZXY transform for caster weapon and submits cached MDC D_01B0B39C with requested alpha via op1_mdc_draw
+overlays/group11/09609/ovl_09609_3860.c	func_01B03860	effect_caster_weapon_sync_pobj_mtx	Copies caster weapon element 0 matrix scaled by 1000/Ch_GetDataScale into P8PObj basis and syncs weapon world position into trans
+overlays/group11/09609/ovl_09609_6ac0.c	func_01B06AC0	seeded_trail_draw	Records SeededTrail sample, advances ShapePlayerTick, and draws randomized billboard trail segments via op_shape_draw
+overlays/group11/09688/ovl_09688_01b067b8.c	func_01B067B8	seeded_trail_draw_zbias	Variant of seeded_trail_draw that also computes a z-biased (-3.0f) secondMatrix for op_shape_draw
+overlays/group11/09490/ovl_09490_3f18.c	func_01B03F18	seeded_trail_draw_zbias_gated	Variant of seeded_trail_draw_zbias that gates head advance and animation stepping on Sg_GetCurExecFrames() != 0
+overlays/group11/09315/ovl_09315_trail_haze.c	func_01B01318	seeded_trail_draw_haze	Variant of seeded_trail_draw that also emits screen-space distortion haze packets via KeHaze_InitDrawRegs/KeHaze_MkGifPk
+overlays/group11/09490/ovl_09490_1b58.c	func_01B01B58	reels_elem_spawn_particles	Dispatches Element Reels particle spawning by element mode (0=fire, 2=ice, 3=water)
+overlays/group11/09490/ovl_09490_13e0.c	func_01B013E0	reels_elem_spawn_fire_particles	Spawns Element Reels fire/ember particles (OEF2 shape 9 plus every 4th frame anim 8) from animated_particle_pool_alloc
+overlays/group11/09609/ovl_09609_3a10.c	func_01B03A10	reels_elem_spawn_fire_particles	Spawns Element Reels fire/ember particles (OEF2 shape 9 plus every 4th frame anim 6) from animated_particle_pool_alloc
+overlays/group11/09490/ovl_09490_1638.c	func_01B01638	reels_elem_spawn_ice_particles	Spawns Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 10) from animated_particle_pool_alloc
+overlays/group11/09609/ovl_09609_3c68.c	func_01B03C68	reels_elem_spawn_ice_particles	Spawns Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 12) from animated_particle_pool_alloc
+overlays/group11/09688/ovl_09688_01b03c28.c	func_01B03C28	reels_elem_spawn_ice_particles	Spawns underwater Element Reels icy mist (0x8C,0x96,0xB4) and every 8th frame ice-crystal particles (anim 13) from animated_particle_pool_alloc
+overlays/group11/09490/ovl_09490_1638.c	func_01B018B8	reels_elem_spawn_water_particles	Every 4th frame spawns Element Reels water droplet (anim 14) and splash (anim 15) particles from animated_particle_pool_alloc
+overlays/group11/09609/ovl_09609_3c68.c	func_01B03EE8	reels_elem_spawn_water_particles	Every 4th frame spawns Element Reels water droplet (anim 16) and splash (anim 17) particles from animated_particle_pool_alloc
+overlays/group11/09688/ovl_09688_01b03c28.c	func_01B03EA8	reels_elem_spawn_water_particles	Every 4th frame spawns underwater Element Reels rising water bubble particles (anim 10) from animated_particle_pool_alloc
+overlays/group11/09490/ovl_09490_12d8.c	func_01B012D8	reels_elem_charge_start	Starts Element Reels weapon-charge particle from D_01B00928[kind] (plus extra object 11 for ice mode 2) and stores group.source
+overlays/group11/09490/ovl_09490_1bb0.c	func_01B01BB0	reels_elem_charge_trail_task_gated	Gated (Sg_GetCurExecFrames) task tracking caster weapon for 0x71 frames during Element Reels charge, spawning particles and drawing fire SeededTrail
+overlays/group11/09609/ovl_09609_01b041e0.c	func_01B041E0	reels_elem_charge_trail_task	Task tracking caster weapon for 0x71 frames during Element Reels charge, spawning element particles and drawing fire SeededTrail
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B04070	reels_elem_charge_trail_task	Task tracking caster weapon for 0x71 frames during underwater Element Reels charge, spawning element particles and drawing z-biased fire SeededTrail
+overlays/group11/09490/ovl_09490_1bb0.c	func_01B01CE8	reels_elem_fire_trail_init	Initializes fire Element Reels SeededTrail with shape anim 9, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
+overlays/group11/09609/ovl_09609_01b041e0.c	func_01B042D8	reels_elem_fire_trail_init	Initializes fire Element Reels SeededTrail with shape anim 10, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B04168	reels_elem_fire_trail_init	Initializes underwater fire Element Reels SeededTrail with shape anim 11, 16 steps, spacing 1.0f, endScale 0.5f, and alpha 0x40
+overlays/group11/09490/ovl_09490_1d50.c	func_01B01D50	reels_elem_charge_trail_start	Initializes fire SeededTrail for mode 0 and enqueues Element Reels charge trail task for modes != 1
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B041D0	reels_elem_charge_trail_start	Initializes underwater fire SeededTrail for mode 0 and enqueues reels_elem_charge_trail_task for modes != 1
+overlays/group11/09490/ovl_09490_1dc0.c	func_01B01DC0	reels_elem_throw_flash_start	Frees group.source for non-fire modes and starts Element Reels throw-flash particle D_01B00938[mode] at caster weapon position
+overlays/group11/09688/ovl_09688_01b04070.c	func_01B04240	reels_elem_throw_flash_start_free_all	Unconditionally frees group.source for all modes and starts underwater Element Reels throw-flash particle D_01B00B20[mode] at caster weapon position
+overlays/group11/09490/ovl_09490_1dc0.c	func_01B01E90	reels_elem_hit_start	Starts Element Reels impact particle D_01B00948[idx] at target end position with particle_apply_damage callback
+overlays/group11/09490/ovl_09490_1f38.c	func_01B01F38	reels_elem_ball_flight_task	Task flying Element Reels blitzball from start to end, drawing MDC, spawning element particles/trail, and triggering impact on arrival
+overlays/group11/09490/ovl_09490_2170.c	func_01B02170	reels_elem_ball_aura_start	Starts Element Reels flying-ball aura particle on item->moving from tables D_01B00958/D_01B00968
+overlays/group11/09490/ovl_09490_21b0.c	func_01B021B0	reels_elem_throw_all_targets	Launches Element Reels flight tasks from caster weapon to each battle target 0..count-1 and hides caster weapon
+overlays/group11/09490/ovl_09490_2310.c	func_01B02310	reels_elem_wait_done	EffectScript wait callback resuming script once group.completed == group.count
+overlays/group11/09490/ovl_09490_2340.c	func_01B02340	reels_status_aura_start	Starts Status Reels ground aura particle object 17 at caster origin with scene yaw
+overlays/group11/09490/ovl_09490_23c0.c	func_01B023C0	reels_status_charge_start	Starts Status Reels weapon-charge particle from D_01B00A30[id] tracking caster weapon and stores volley.source
+overlays/group11/09490/ovl_09490_2468.c	func_01B02468	reels_status_hit_start	Starts Status Reels impact particle D_01B00A40[idx] at target end position with particle_apply_damage callback
+overlays/group11/09490/ovl_09490_2468.c	func_01B02510	reels_status_ball_flight_task	Task flying Status Reels blitzball from start to end, drawing MDC, and triggering impact and freeing moving aura on arrival
+overlays/group11/09490/ovl_09490_2658.c	func_01B02658	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00A60/D_01B00A70
+overlays/group11/09490/ovl_09490_2698.c	func_01B02698	reels_status_throw_all_targets	Launches Status Reels flight tasks to each battle target 0..count-1, frees volley.source, and hides caster weapon
+overlays/group11/09490/ovl_09490_2800.c	func_01B02800	reels_status_wait_done	EffectScript wait callback resuming script once volley.completed == volley.count
+overlays/group11/09490/ovl_09490_2830.c	func_01B02830	reels_attack_aura_start	Starts Attack Reels aura particle object 16 at caster origin with scene yaw and clears bounce.mode to 0
+overlays/group11/09490/ovl_09490_2830.c	func_01B028B0	reels_attack_hit_start	Selects Attack Reels impact effect by caster weapon model (MsGetSaveChrWeaponModel - 0x4029) and starts particle_apply_damage
+overlays/group11/09490/ovl_09490_2830.c	func_01B02970	reels_attack_ball_rebound_task	Task simulating gravity, floor bounce, spin, and 20-frame alpha fade of Attack Reels blitzball after impact
+overlays/group11/09490/ovl_09490_2830.c	func_01B02CD0	reels_attack_ball_flight_task	Task flying Attack Reels / Power Shot blitzball to target, triggering hit, white flash in single mode, and switching to rebound task
+overlays/group11/09490/ovl_09490_3028.c	func_01B03028	reels_attack_volley_init	Initializes BounceGroup volley count (12 for Attack Reels, 1 + weapon hide when mode != 0 for Power Shot) and resets counters
+overlays/group11/09490/ovl_09490_3028.c	func_01B03080	particle_fade_out_60f_tick	P8PObj on_tick callback fading channels[0..3] linearly over 60 frames ((t << 12) / 60) and clearing on_tick at 0
+overlays/group11/09609/ovl_09609_5910.c	func_01B05910	particle_fade_out_60f_tick	P8PObj on_tick callback fading channels[0..3] linearly over 60 frames ((t << 12) / 60) and clearing on_tick at 0
+overlays/group11/09490/ovl_09490_30c8.c	func_01B030C8	reels_attack_throw_step	EffectScript callback launching Attack Reels / Power Shot balls at random 4..11 frame intervals and fading aura object 16 when done
+overlays/group11/09490/ovl_09490_3348.c	func_01B03348	reels_attack_wait_done	EffectScript wait callback resuming script once bounce.completed == bounce.count
+overlays/group11/09490/ovl_09490_46b8.c	func_01B046B8	reels_attack_set_single_mode	Sets bounce.mode = 1 for single-ball Power Shot mode
+overlays/group11/09490/ovl_09490_3380.c	func_01B03380	reels_attack_aura_free	Frees Attack Reels aura particle object 16 via particle_mgr_free
+overlays/group11/09490/ovl_09490_3380.c	func_01B03398	reels_aurochs_charge_start	Starts Aurochs Reels origin particle object 6 and weapon-tracking charge object 34
+overlays/group11/09490/ovl_09490_3380.c	func_01B03478	reels_aurochs_ground_aura_start	Starts Aurochs Reels ground aura object 17 at caster origin with offset.z = -17.0f
+overlays/group11/09490/ovl_09490_3500.c	func_01B03500	reels_aurochs_throw_flash_start	Starts Aurochs Reels throw-flash particle object 2 at caster weapon position with slight X tilt and offset.y = 4.0f
+overlays/group11/09490/ovl_09490_3590.c	func_01B03590	reels_aurochs_ball_flight_task	Task flying one of the 3 Aurochs Reels balls, drawing MDC and spawning group-damage blast (id 0x1A) for center or blast 4 for side balls
+overlays/group11/09490/ovl_09490_3590.c	func_01B03758	reels_aurochs_throw_triple	Launches 3 Aurochs Reels balls (center, right +40, left -40), frees charge object 34, and hides caster weapon
+overlays/group11/09490/ovl_09490_39c8.c	func_01B039C8	reels_aurochs_wait_done	EffectScript wait callback resuming script once burst.completed == burst.count
+overlays/group11/09490/ovl_09490_1030.c	func_01B01030	reels_ovl_init	09490-family overlay entrypoint initializing targets, screen color, pools, VRAM, extra OEF2 textures, and sound
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03A00	reels_cue_extra_tex	Sets secondary OEF2 archive D_01BF1130 and cues textures 0..11
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03A38	reels_scene_init	Initializes Reels TrailScene work buffers, particle manager, weapon MDC, animated particle pool, and enqueues script and particle tasks
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03B50	reels_scene_script_task	Group-1 task driving EffectScript (effect_script_run_gated) and motion sequence, running cleanup on completion
+overlays/group11/09490/ovl_09490_3a00.c	func_01B03C58	reels_scene_particles_task	Group-2 task running particle_mgr_update_gated and switching to effect_task_terminate_after_delay(3) once script and particles finish
+overlays/group11/09490/ovl_09490_3d78.c	func_01B03D78	reels_scene_state_reset	Captures caster origin/yaw and resets TrailScene sequence state, index, and done flags
+overlays/group11/09490/ovl_09490_3d78.c	func_01B03DD8	reels_scene_cleanup	Ends Reels motion sequence and restores caster weapon visibility
+overlays/group11/09490/ovl_09490_46d8.c	func_01B046D8	effect_targets_init_battle_no_arg	Initializes compact battle target table (no saved arg field) from MsGetEff2Chr, MsGetTargetList, and effect_targets_fill_damage_info
+overlays/group11/09490/ovl_09490_46d8.c	func_01B04740	effect_targets_init_field_no_arg	Initializes compact field target table (no arg parameter) by resolving character handles for ids[0..count)
+overlays/group11/09490/ovl_09490_4df8.c	func_01B04DF8	effect_target_get_thickness	Unconditionally returns Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h) for target handle
+overlays/group11/09490/ovl_09490_5528.c	func_01B05528	effect_target_cloth_reset_with_norm	Calls Ch_ClothReset (Ch_ReserveCalcNorm2 + Ch_ClothReset2) on target character handle
+overlays/group11/09490/ovl_09490_64c0.c	func_01B064C0	effect_motion_seq_update_gated	Gated twin of effect_motion_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
+overlays/group11/09490/ovl_09490_6b30.c	func_01B06B30	effect_sound_seq_update_gated	Gated twin of effect_sound_seq_update returning 0 early when Sg_GetCurExecFrames() == 0
+overlays/group11/09490/ovl_09490_7440.c	func_01B07440	particle_mgr_update_gated	Gated twin of particle_mgr_update that gates g_pppUpdatePaused, callbacks, attachments, frame, and delay on Sg_GetCurExecFrames() != 0
+overlays/group11/09609/ovl_09609_4cb0.c	func_01B04CB0	reels_status_ball_aura_start	Starts Status Reels flying-ball aura particle on item->moving from tables D_01B00CE0/D_01B00CF0
+overlays/group11/09609/ovl_09609_4a88.c	func_01B04A88	reels_status_hit_start_with_se	Variant of reels_status_hit_start that also triggers 3D SE (effect_se_3d_play) and controller vibration
+overlays/group11/09609/ovl_09609_5c10.c	func_01B05C10	reels_aurochs_se_fade_out	Fades out OEF2 sound entry 12 over 120 frames via op_oef2_se_fade_out
+overlays/group11/09609/ovl_09609_6980.c	func_01B06980	reels_scene_cleanup_unpause	Clears Sg_SetPause(0) and ends the Reels motion sequence
+overlays/group11/09609/ovl_09609_71e0.c	func_01B071E0	effect_caster_weapon_fade_in	Shows caster weapon and fades transparency to 1.0f over 10 frames via Ch_SetTransparent
+overlays/group11/09048/ovl_09048_o0_7d30.c	func_01B07D30	EgoChrPos2_init	Initializes EgoChrPos2 node (attaches via EgoNode_attach, sets v.w=1, chr, mode=1, bone=6, zero offset) across all 12 EgoChrPos2 containers
+overlays/group11/09048/ovl_09048_o0_7de8.c	func_01B07DE8	EgoChrPos2_visit	Visits EgoChrPos2 node, dispatches modes 0..6 to query target character/bone position and adds off_x/y/z
+overlays/group11/09386/ovl_09386_83e8.c	ovl_09386_83e8	EgoBonePos_init	Initializes EgoBonePos node (attaches via EgoNode_attach, sets f2c=1, stores chr/bone args, sets EgoBonePos vtable)
+overlays/group11/09386/ovl_09386_84c8.c	ovl_09386_84c8	EgoBonePos_visit	EgoBonePos::visit (docs/ego-methods.tsv): queries bone position via Ch_ElemGetPos and adds local offset
+overlays/group11/09114/ovl_09114_fd40.c	func_01B0FD40	EgoRing_pop	Consumes cnt entries from EgoRing circular buffer, advancing head byte offset and wrapping secondary segment count
+overlays/group11/09114/ovl_09114_01b0fc10.c	func_01B0FC10	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
+overlays/group11/09433/ovl_09433_3e28.c	func_01B03E28	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
+overlays/group11/09196/ovl_09196_01b0b008.c	func_01B0A8D8	EgoRing_reserve_full_wrap	Reserves slots in EgoRing circular buffer with P6_FULL_WRAP wraparound semantics via ReserveRing
+overlays/group11/09197/ovl_09197_a4f8.c	func_01B0A4F8	EgoRing_init	Attaches and initializes an EgoRing node with EgoRing class vtable via EgoAttachRing
+overlays/group11/09197/ovl_09197_a4f8.c	func_01B0A588	EgoRing_reserve	Reserves contiguous slots in EgoRing circular buffer via ReserveRing
+overlays/group11/09197/ovl_09197_a928.c	func_01B0A928	EgoAncBld_reserve	EgoAncBld (EgoRing subclass) ring-buffer slot reservation via ReserveRing immediately preceding EgoAncBld::visit
+overlays/group11/09197/ovl_09197_a928.c	func_01B0AA58	EgoAncBld_pop	EgoAncBld (EgoRing subclass) ring-buffer consumption via ConsumeRingSegments immediately preceding EgoAncBld::visit
+overlays/group11/09114/ovl_09114_119a8.c	ovl_09114_119a8	EgoThCst_add_bp	Calls KeThCp_AddBp on EgoThCst thunderbolt control point (p+0x30) and node buffer (p+0x50); called by EgoThCst::visit
+overlays/group11/09522/ovl_09522_2a28.c	ovl_09522_2a28	ego_effect_tick_hooked	Same main Ego overlay per-frame tick as ego_effect_tick, plus timing hook call func_002B37A0() at entry
+overlays/group11/09354/ovl_09354_1ac8.c	func_01B01AC8	ego_effect_start_task_reset_frame	Same EgoTask init/push as ego_effect_start_task, plus clears frame counter w28=0 before state=0
+overlays/group11/09285/ovl_09285_0d98.c	ovl_09285_0d98	effect_get_caster_bone_pos_indexed	Queries caster (-1) bone world position using bone index looked up from g_ovl_tbl[idx]
+overlays/group11/09473/ovl_09473_0aa0.c	ovl_09473_0aa0	particle_free_pobject_done	Sets g_PppCurrentHeapMgr, frees PObject via _pppAllFreePObject, and returns 1
+overlays/group11/09473/ovl_09473_norm.c	func_01B01208	vec3_normalize_len	Normalizes a 3D float vector in place if non-zero and returns its original Euclidean length
+overlays/group11/09206/ovl_09206_2a40.c	ovl_09206_2a40	effect_gs_restore_test_zbuf	Submits a DMA2 GIF packet restoring GS TEST_1 (0x47) and ZBUF_1 (0x4E) registers from g_GsEnvInitPacket
+overlays/group11/09355/ovl_09355_4cf0.c	ovl_09355_4cf0	effect_chr_path_start	Initializes 5-point Bezier P8CharacterPath from current character position to destination and enqueues group-1 movement task
+overlays/group11/09355/ovl_09355_4cf0.c	ovl_09355_4e78	effect_chr_path_task	Task evaluating curve_blend_5pt to move character via MsSetChrPos while advancing P8Motion sequence until arrival and motion completion
+overlays/group11/09250/ovl_09250_more_pool0.c	func_01B01EF0	particle_anim_init	Initializes a ParticleAnimation instance from ShapeAnimation data via InitParticleAnimation
+overlays/group11/09395/ovl_09395_3d28.c	func_01B03D28	particle_anim_init	Initializes a ParticleAnimation instance from ShapeAnimation data via InitParticleAnimation
+overlays/group11/09532/ovl_09532_open_14a8.c	func_01B014A8	particle_anim_draw_zbias	Builds scaled/Z-rotated matrix and z-biased secondMatrix for ParticleAnimation, ticks frame timer, and draws via op_shape_draw
+overlays/group11/09395/ovl_09395_3db0.c	func_01B03DB0	particle_anim_draw_zbias	Builds scaled/Z-rotated matrix and z-biased secondMatrix for ParticleAnimation, ticks frame timer, and draws via op_shape_draw
+overlays/group11/09532/ovl_09532_open_1728.c	func_01B01728	particle_anim_step	Steps ParticleAnimation lifetime, interpolates alpha/RGB/scale according to flags bits 0..3, adds velocity to position, and returns alive flag
+overlays/group11/09097/ovl_09097_03f0.c	ovl_09097_03f0	effect_wait_ready_with_poll	Waits for cue idle and per-overlay readiness poll (fn_0590==1), triggers MsEffectReady(id, 0), waits for motion level, then runs init
+overlays/group11/09142/ovl_09142_screen_coordinates.c	func_01B03E50	vu0_ftoi4_xy	Converts float XY vector to 12.4 fixed-point via VU0 vftoi4.xy (VU0_ABM_FTOI4XY)
+overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44a8	vu0_env_tri_set_pkt_buf	Sets base and current packet buffer pointers for the VU0 env-map triangle renderer
+overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44c0	vu0_env_tri_set_rot	Sets X/Y environment-map rotation angles (Z/W cleared to 0) for the VU0 env-map triangle renderer
+overlays/group11/09128/ovl_09128_44a8.c	ovl_09128_44e0	vu0_env_tri_add_rot	Adds dx/dy deltas to the VU0 env-map rotation vector with [-pi, pi] wraparound
+overlays/group11/09128/ovl_09128_45b8.c	ovl_09128_45b8	vu0_env_tri_draw	VU0 two-pass textured/env-mapped triangle renderer transforming vertices/normals, clipping in VU0, and queuing packets via op_packet_add_ot_model
+overlays/group11/09609/ovl_09609_ab30.c	func_01B0AB30	effect_controller_get_hist	Returns accumulated controller held-button history D_01B12E90[i] populated by effect_controller_poll_history
+overlays/group11/09609/ovl_09609_ab30.c	func_01B0AB48	effect_controller_get_rept_hist	Returns accumulated controller repeat history D_01B12E98[i] populated by effect_controller_poll_history
+overlays/group11/09609/ovl_09609_ab30.c	func_01B0AB60	effect_controller_get_trig_hist	Returns accumulated controller trigger history D_01B12EA0[i] populated by effect_controller_poll_history
+overlays/group11/09609/ovl_09609_1350.c	func_01B01350	reels_overdrive_ovl_init	09609-family Wakka Overdrive entrypoint initializing targets, pools, VRAM, extra OEF2 textures, and dual OEF2 sound cues
+overlays/group11/09609/ovl_09609_01b06380.c	func_01B06380	reels_overdrive_cue_extra_tex	Sets secondary Reels OEF2 archive D_01C03DD0 and cues textures 0..0x16
+overlays/group11/09609/ovl_09609_01b06380.c	func_01B063B8	reels_overdrive_scene_init	Initializes 09609 FlightScene buffers, particle manager, weapon MDC, extra OEF2 sound cues 2..0x16, particle pool, and tasks
+overlays/group11/09609/ovl_09609_1a40.c	func_01B01A40	reels_limit_window_draw	After-OT3D callback capturing/restoring framebuffer, pausing scene, drawing dim overlay, and calling TOBtlDrawWakkaLimitWindow
+overlays/group11/09609/ovl_09609_1ee8.c	func_01B01EE8	reels_limit_window_init	Initializes Wakka limit window state, registers reels_limit_window_draw via op_func_after_ot3d_set, and clears Sg_SetFocus
+overlays/group11/09609/ovl_09609_1ee8.c	func_01B01F58	reels_limit_window_step	EffectScript state machine opening Wakka limit window, running slot reels, closing window, and resuming script
+overlays/group11/09609/ovl_09609_1ee8.c	func_01B02078	reels_limit_window_free	Unpauses scene via Sg_SetPause(0) and frees the limit window op_func_after_ot3d handle
+overlays/group11/09609/ovl_09609_20c0.c	func_01B020C0	reels_slot_start	Queries MsGetChrReelKind, initializes SlotMgr reel kind and active flags, and registers reels_slot_draw via op_func_after_ot3d_set
+overlays/group11/09609/ovl_09609_01b02168.c	func_01B02168	reels_slot_group_init	Selects reel symbol table for kind 0..3 and initializes all 3 reels and layout fields in the active SlotMgr group
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02248	reels_slot_group_spin_start	Starts 20-frame spin-up ramp (state=1) on all 3 reels in a ReelGroup
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02280	reels_slot_group_spin_step	Steps spinning reels, stops next reel on confirm button (0x20) or timer expiry, plays stop SE, and animates stop bounce
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B024A8	reels_slot_get_symbol	Returns the currently centered symbol ID from a Reel's cyclic ReelTbl
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B024D0	reels_slot_group_check_match	Checks whether all 3 reels in a ReelGroup stopped on the same symbol and stores result in grp->unk70
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02550	reels_slot_group_step	State machine sliding a ReelGroup in, running timer and spin, playing TOBtlStartWakkaSuccessAnm on 3-match, and sliding out
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02818	reels_slot_update	Top-level SlotMgr state machine stepping through ReelGroups, committing MsSetReelResult, and freeing the draw callback
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02900	reels_slot_commit_result	Collects stopped reel symbols into a 12-byte result array and submits them with remaining time to MsSetReelResult
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02A10	effect_gs_set_test_always	Submits a DMA2 GIF packet setting GS TEST_1 (0x47) to 0x3000D for 2D UI rendering
+overlays/group11/09609/ovl_09609_2248_p1.c	func_01B02AA0	effect_gs_restore_test	Submits a DMA2 GIF packet restoring GS TEST_1 (0x47) from g_GsEnvInitPacket[12]
+overlays/group11/09609/ovl_09609_2b30.c	func_01B02B30	reels_slot_draw_symbol	Draws a textured quad for reel symbol ID from D_01B00A58[sym] via DMA2 GIF packet
+overlays/group11/09609/ovl_09609_2e18.c	func_01B02E18	reels_slot_draw_frame_border	Draws a 2-color nested rectangular line border via DMA2 GIF packet
+overlays/group11/09609/ovl_09609_3068.c	func_01B03068	reels_slot_draw_reel_shade	Draws top/bottom cylindrical shadow gradients over a reel window and outlines it with reels_slot_draw_frame_border
+overlays/group11/09609/ovl_09609_3318.c	func_01B03318	reels_slot_draw_reel	Sets GS SCISSOR_1 to reel bounds, draws 4 scrolling symbols with pulsing highlight on symbol 10, restores scissor, and draws shade
+overlays/group11/09609/ovl_09609_35f0.c	func_01B035F0	reels_slot_draw_result_strip	Draws a compact 3-symbol result strip with 8-frame fade-in and rectangular border
+overlays/group11/09609/ovl_09609_35f0.c	func_01B036E0	reels_slot_draw	After-OT3D draw callback uploading symbol textures/CLUTs 0xC..0x16 and drawing active reels and completed result strips
+overlays/group11/09609/ovl_09609_4478.c	func_01B04478	reels_elem_hit_start_with_se	Variant of reels_elem_hit_start that also triggers 3D SE (effect_se_3d_play) and controller vibration

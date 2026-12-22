@@ -4,10 +4,10 @@
 
 extern void D_01B04B80(P8Task *);
 
-extern void func_01B04CB0(TrailFlight *, s32);
-extern struct Chr *func_01B06880(void);
-extern void func_01B069A8(float *);
-extern void func_01B069F0(void);
+extern void reels_status_ball_aura_start(TrailFlight *, s32);
+extern struct Chr *effect_caster_weapon_get_handle(void);
+extern void effect_caster_weapon_get_pos(float *);
+extern void effect_caster_weapon_hide(void);
 extern void effect_target_get_pos(s32, float *, s32);
 extern void vec3_dir_to_pitch_yaw(float *, float *, float *);
 extern float vec3_distance(float *, float *);
@@ -20,7 +20,7 @@ void func_01B04CF0(void) {
     s32 n = work->current->count;
     s32 i;
 
-    func_01B069A8(pos);
+    effect_caster_weapon_get_pos(pos);
     for (i = 0; i < n; i++, item++) {
         u8 id = work->current->targets[i];
         P8Task *task;
@@ -33,7 +33,7 @@ void func_01B04CF0(void) {
             item->remaining = 1;
         }
         item->duration = item->remaining;
-        func_01B04CB0(item, blk->mode);
+        reels_status_ball_aura_start(item, blk->mode);
         MMI_COPY_VEC_A3(item->moving.rot.f, item->angles);
         item->unk51C = i;
         item->target = id;
@@ -44,6 +44,6 @@ void func_01B04CF0(void) {
     blk->count = n;
     blk->completed = 0;
     particle_mgr_free(&D_01B0DEB0, blk->source);
-    func_01B069F0();
-    Ch_SetTransparent(func_01B06880(), 0.0f, 1);
+    effect_caster_weapon_hide();
+    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }

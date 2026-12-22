@@ -13,7 +13,7 @@ extern Ovl09285Arc g_ovl_arc;
 extern P8PObj g_ovl_ctx[];
 extern u8 g_ovl_mgr[];
 
-extern void fn_ovl_0d98(int, void *);
+extern void effect_get_caster_bone_pos_indexed(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float bezier_eval_quad(float, float, float, float);
 extern void particle_mgr_free(void *, void *);
@@ -29,7 +29,7 @@ void ovl_09285_0c88(void *task)
         if (arc->delay > 0) {
             return;
         }
-        fn_ovl_0d98(arc->idx, arc->dst);
+        effect_get_caster_bone_pos_indexed(arc->idx, arc->dst);
     }
     ctx = g_ovl_ctx;
     sceVu0InterVectorXYZ(&ctx->trans.v.x, arc->src, arc->dst, arc->t);

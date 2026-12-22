@@ -35,7 +35,7 @@
       "particle_apply_hit_motion_only": "0x01B03ED0",
       "vec3_dir_to_pitch_yaw": "0x01B04630",
       "vec3_add_rotated_offset": "0x01B04738",
-      "func_01B04C88": "0x01B04C88",
+      "effect_chr_path_start": "0x01B04C88",
       "effect_sound_follower_start": "0x01B04FB0"
     }
   },
@@ -58,7 +58,7 @@
       "effect_target_get_chr_id": "0x01B00D90",
       "effect_motion_seq_update": "0x01B02A80",
       "particle_mgr_update": "0x01B039E0",
-      "func_01B04C88": "0x01B04C88"
+      "effect_chr_path_start": "0x01B04C88"
     }
   }
 ]

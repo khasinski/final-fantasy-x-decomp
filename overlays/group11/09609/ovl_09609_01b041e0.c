@@ -2,12 +2,12 @@
 #include "vu0.h"
 
 extern void sceVu0UnitMatrix(float (*)[4]);
-extern void func_01B04188(s32, float *);
-extern void func_01B069A8(float *);
+extern void reels_elem_spawn_particles(s32, float *);
+extern void effect_caster_weapon_get_pos(float *);
 extern void seeded_trail_init(SeededTrail *, ShapeAnimation *);
-extern void func_01B06AC0(SeededTrail *, float (*)[4], float *);
+extern void seeded_trail_draw(SeededTrail *, float (*)[4], float *);
 
-void func_01B041E0(P8Task *task) {
+void reels_elem_charge_trail_task(P8Task *task) {
     float mat[4][4];
     float pos[4];
     FlightScene *base = D_01B0DF78;
@@ -18,7 +18,7 @@ void func_01B041E0(P8Task *task) {
         blk->remaining--;
     }
     sub = &blk->trail;
-    func_01B069A8(pos);
+    effect_caster_weapon_get_pos(pos);
     if (blk->remaining <= 0) {
         if (blk->mode == 0 && sub->steps > 0) {
             sub->steps--;
@@ -28,7 +28,7 @@ void func_01B041E0(P8Task *task) {
             return;
         }
     } else {
-        func_01B04188(blk->mode, pos);
+        reels_elem_spawn_particles(blk->mode, pos);
         MMI_COPY_VEC_A3(blk->lastPosition, pos);
     }
 
@@ -37,11 +37,11 @@ void func_01B041E0(P8Task *task) {
         mat[2][2] = 0.2f;
         mat[1][1] = 0.2f;
         mat[0][0] = 0.2f;
-        func_01B06AC0(sub, mat, pos);
+        seeded_trail_draw(sub, mat, pos);
     }
 }
 
-void func_01B042D8(SeededTrail *sub) {
+void reels_elem_fire_trail_init(SeededTrail *sub) {
     seeded_trail_init(sub, *particle_mgr_get_shape_anim(&D_01B0DEB0, 0xA));
     sub->steps = 0x10;
     sub->spacing = 1.0f;

@@ -63,7 +63,7 @@
       "ego_targets_init_battle": "0x01B0B460",
       "EgoTaskTag_init": "0x01B18F80",
       "func_01B0EC00": "0x01B0EC00",
-      "func_01B0CD58": "0x01B0CD58",
+      "ego_effect_start_task_reset_frame": "0x01B0CD58",
       "func_01B0C290": "0x01B0C290"
     }
   },

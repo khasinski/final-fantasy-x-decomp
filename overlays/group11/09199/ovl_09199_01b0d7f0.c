@@ -20,7 +20,7 @@ extern u8 g_buf_end[];
 extern void ego_targets_init_battle(void);
 extern void EgoTaskTag_init(void *);
 extern void g_fn_0cf0(void *);
-extern void g_fn_d790(void *);
+extern void ego_effect_start_task_reset_frame(void *);
 extern void g_fn_bfa0(void *);
 
 extern void _pppInitData(P8PppCfg *, void *);
@@ -63,7 +63,7 @@ int func_01B0D7F0(void)
     pppInitEnv(&g_sym_c130, g_sym_c15c, g_buf_start, 0x100000);
     op_oef2_tex_clut_cue_multi(g_sym_0848, 0, 1000, 2);
     op_oef2_sound_cue_multi(g_sym_0848, 0, 1000, 2);
-    g_fn_d790(g_sym_9e80);
+    ego_effect_start_task_reset_frame(g_sym_9e80);
     g_fn_bfa0(g_sym_9e40);
     yiSetDrawMask(yiGetDrawMask() & ~4);
     return 0;

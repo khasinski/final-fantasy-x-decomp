@@ -37,7 +37,7 @@
       "particle_mgr_update": "0x01B03A48",
       "vec3_dir_to_pitch_yaw": "0x01B04698",
       "vec3_add_rotated_offset": "0x01B047A0",
-      "func_01B04CF0": "0x01B04CF0",
+      "effect_chr_path_start": "0x01B04CF0",
       "effect_color_flash_start": "0x01B05018",
       "effect_screen_fade_gray_start": "0x01B051D0"
     },
@@ -78,7 +78,7 @@
           "particle_mgr_update": "0x01B03A48",
           "vec3_dir_to_pitch_yaw": "0x01B04698",
           "vec3_add_rotated_offset": "0x01B047A0",
-          "func_01B04CF0": "0x01B04CF0",
+          "effect_chr_path_start": "0x01B04CF0",
           "effect_color_flash_start": "0x01B05018",
           "effect_screen_fade_gray_start": "0x01B051D0"
         }

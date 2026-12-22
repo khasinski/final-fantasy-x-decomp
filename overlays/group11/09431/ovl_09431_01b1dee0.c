@@ -52,7 +52,7 @@ extern int D_01B00734;
 extern s8 MsEffectGetTargetFlag(unsigned char);
 extern int MsGetChrBtlPos(int, float *);
 extern void func_01B22798(void *), EgoTgts_init(void *), func_01B1ECC0(void *), func_01B25538(void *),
-    EgoBgVal_start_fade(void *), func_01B266C0(void *), func_01B2B428(void *), func_01B2B3F0(void *),
+    EgoBgVal_start_fade(void *), EgoBonePos_init(void *), func_01B2B428(void *), func_01B2B3F0(void *),
     EgoBgVal_start_fade_with_threshold(void *), func_01B1EF20(void *), func_01B1ED28(void *), func_01B213C8(void *),
     func_01B212F8(void *), func_01B22940(void *), func_01B22838(void *), EgoListItm_unlink(void *);
 extern void func_01B1A2D0(void *, void *), func_01B1AFD8(void *, void *, void *, void *),
@@ -124,14 +124,14 @@ static __inline__ void call_func_01B25538(void *a, void *b)
     func_01B25538(m);
 }
 
-static __inline__ void call_func_01B266C0(void *a, void *b, void *c, void *d)
+static __inline__ void call_EgoBonePos_init(void *a, void *b, void *c, void *d)
 {
     void *m[4];
     m[0] = a;
     m[2] = c;
     m[3] = d;
     m[1] = b;
-    func_01B266C0(m);
+    EgoBonePos_init(m);
 }
 
 static __inline__ void call_func_01B2B428(void *a, void *b, void *c, void *d, void *e, void *f)
@@ -223,7 +223,7 @@ loop:
         call_func_01B25538(&D_01B00B50, D_01B00B28);
         fade = &D_01B00B50;
         fade_in(fade, 0.03f, 0.5f);
-        call_func_01B266C0(w->texture, D_01B00B08, FIELD(void *, D_01B00C10, 0x58), (void *)0x70);
+        call_EgoBonePos_init(w->texture, D_01B00B08, FIELD(void *, D_01B00C10, 0x58), (void *)0x70);
         call_func_01B2B428(w->emitter, D_01B00B08, D_01B008E0, w->texture, D_01B00640, 0);
         call_func_01B2B3F0(w->emitter, 0);
         func_01B1A2D0(&w->finalChild, D_01B00C10);

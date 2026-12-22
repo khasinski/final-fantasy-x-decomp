@@ -15,7 +15,7 @@ extern void EgoTaskTag_run_tasks(void *);
 extern void fn_ovl_8d58(void *);
 extern void EgoCtrl_visit(void *);
 
-int ovl_09522_2a28(void)
+int ego_effect_tick_hooked(void)
 {
     struct {
         void *p00;

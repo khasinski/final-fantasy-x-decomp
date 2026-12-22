@@ -257,7 +257,7 @@
       "EgoTgts_init": "0x01B04E38",
       "func_01B09188": "0x01B09188",
       "func_01B09658": "0x01B09658",
-      "func_01B0A0C8": "0x01B0A0C8",
+      "EgoBonePos_init": "0x01B0A0C8",
       "func_01B0A678": "0x01B0A678",
       "func_01B0B330": "0x01B0B330",
       "func_01B0B380": "0x01B0B380",

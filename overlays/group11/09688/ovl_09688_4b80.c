@@ -28,14 +28,14 @@ extern float D_01B00DC8[];
 extern P8Motion D_01B0DC88;
 extern const P8MotCmd D_01B00FB8[];
 
-void func_01B066A0(void *a0);
+void effect_caster_weapon_get_pos(void *a0);
 void effect_target_get_pos(u32 a0, void *a1, s32 a2);
 void vec3_dir_to_pitch_yaw(void *a0, void *a1, void *a2);
 float vec3_distance(void *a0, void *a1);
-void func_01B04B40(void *a0, s32 a1);
+void reels_status_ball_aura_start(void *a0, s32 a1);
 void func_01B04A10(P8Task *);
-void func_01B066E8(void);
-void *func_01B06578(void);
+void effect_caster_weapon_hide(void);
+void *effect_caster_weapon_get_handle(void);
 s32 effect_target_get_chr_id(s32 a0);
 s32 MsGetSaveChrWeaponModel(s32 a0);
 void particle_apply_damage(P8PObj *);
@@ -43,7 +43,7 @@ void effect_vibrate_stream_play(void *a0, s32 a1, s32 a2);
 void effect_se_3d_play(void *a0, s32 a1, void *a2, s32 a3);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
 extern void effect_motion_seq_init(int, P8Motion *, const P8MotCmd *);
-void func_01B06710(void);
+void effect_caster_weapon_show(void);
 float bezier_eval_quad(float f0, float f1, float f2, float f3);
 void effect_target_get_opt_pos(s32 a0, s32 a1, void *a2);
 void effect_color_flash_start(ColorTrack *a0, s32 a1);
@@ -62,7 +62,7 @@ void func_01B04B80(void)
     s32 i;
 
     cnt = base->cur_slot->count;
-    func_01B066A0(v0);
+    effect_caster_weapon_get_pos(v0);
     for (i = 0; i < cnt; i++, sub++) {
         u8 id = base->cur_slot->targets[i];
         copy_vec(sub->start, v0);
@@ -73,7 +73,7 @@ void func_01B04B80(void)
             sub->remaining = 1;
         }
         sub->duration = sub->remaining;
-        func_01B04B40(sub, group->mode);
+        reels_status_ball_aura_start(sub, group->mode);
         copy_vec(&sub->object.rot.q, sub->rotation);
         sub->index = i;
         sub->target = id;
@@ -86,8 +86,8 @@ void func_01B04B80(void)
     group->count = cnt;
     group->completed = 0;
     particle_mgr_free(&D_01B0DBE0, group->source);
-    func_01B066E8();
-    Ch_SetTransparent(func_01B06578(), 0.0f, 1);
+    effect_caster_weapon_hide();
+    Ch_SetTransparent(effect_caster_weapon_get_handle(), 0.0f, 1);
 }
 
 void func_01B04D18(EffectScript *task)
@@ -196,7 +196,7 @@ void func_01B050A0(P8Task *task)
             group->delay = 39;
         }
         if (sub->remaining == 0) {
-            func_01B06710();
+            effect_caster_weapon_show();
         }
     }
 
@@ -349,7 +349,7 @@ void func_01B05598(void)
     BurstGroup *group = &base->subC;
 
     if (group->mode == 1) {
-        func_01B066E8();
+        effect_caster_weapon_hide();
         group->delay = 0;
     } else {
         group->delay = 0;

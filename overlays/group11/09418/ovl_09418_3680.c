@@ -21,11 +21,11 @@ extern int func_01B02F08(void *, int, int);
 extern void func_01B03480(void);
 extern void func_01B034C0(void);
 extern void func_01B034E0(u32, u32, u32, u32, u64);
-extern void func_01B03668(s32 *, float *);
+extern void vu0_ftoi4_xy(s32 *, float *);
 
 #define SHARED_FN func_01B03680
 #define SHARED_S1 func_01B03480
-#define SHARED_S2 func_01B03668
+#define SHARED_S2 vu0_ftoi4_xy
 #define SHARED_S3 func_01B034E0
 #define SHARED_S4 func_01B034C0
 #include "shared/func_01B03680_09418.inc.c"

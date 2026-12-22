@@ -5,5 +5,5 @@
 #define OVL_9487_D3 D_01B032C0
 #define OVL_9487_D4 D_01B032C4
 #define OVL_9487_FN0 func_01B03820
-#define OVL_9487_FN1 func_01B038D0
+#define OVL_9487_FN1 particle_free_pobject_done
 #include "../../ovl_9487_3af0.inc.c"

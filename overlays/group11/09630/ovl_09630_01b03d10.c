@@ -15,7 +15,7 @@ void effect_get_light_color_mtx(void *);
 void func_01B02710(void);
 void *effect_target_get_handle(s32);
 void func_01B028E0(void *, void *, void *, void *, void *, void *, s32, s32, s32);
-void func_01B027F0(void);
+void effect_gs_restore_test_zbuf(void);
 
 static inline void add_angle(float *p, float d) {
     float f = *p + d;
@@ -69,5 +69,5 @@ void ovl_09630_01b03d10(void) {
     mtx_rot_zxy(m_90, work->poses[1].rotation.f);
     func_01B028E0(s7, D_01B0C0BC, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
     func_01B028E0(s7, D_01B0C0BC, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
-    func_01B027F0();
+    effect_gs_restore_test_zbuf();
 }

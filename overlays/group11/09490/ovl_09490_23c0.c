@@ -2,7 +2,7 @@
 
 extern s32 D_01B00A30[];
 
-void func_01B023C0(EffectScript *arg0) {
+void reels_status_charge_start(EffectScript *arg0) {
     TrailScene *s = D_01B0B398;
     TrailVolley *sub = &s->volley;
     s32 id = arg0->reg[0].number;

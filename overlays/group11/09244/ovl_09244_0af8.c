@@ -14,7 +14,7 @@ extern void effect_task_terminate_after_delay(P8Task *);
 
 int effect_target_get_chr_id(int);
 s32 MsGetChrBtlPos(int, float *);
-void func_01B04C88(P8CharacterPath *, int, void *, int, float, float, float);
+void effect_chr_path_start(P8CharacterPath *, int, void *, int, float, float, float);
 int effect_motion_seq_update(P8Motion *);
 int particle_mgr_update(void *, void *);
 
@@ -29,7 +29,7 @@ void func_01B00AF8(P8Task *t)
         if (D_01B05610[0].flags & P8_PATH_COMPLETE) {
             P8CharacterPath *s = &D_01B05610[1];
             MsGetChrBtlPos(effect_target_get_chr_id(-1), &v.x);
-            func_01B04C88(s, -1, &v, 0x18, 0.5f, 0.75f, 0.99f);
+            effect_chr_path_start(s, -1, &v, 0x18, 0.5f, 0.75f, 0.99f);
             s->motion.done = 1;
             s->delay = 0x28;
             D_01B057F0 = 1;
