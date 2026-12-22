@@ -12,7 +12,7 @@ extern void *g_ovl_ptr_4b74;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 
-extern u8 *func_001E5728(int, int *, int);
+extern u8 *MsGetTargetRandomList(int, int *, int);
 extern void fn_ovl_35d8(void *, void *, void *, int);
 extern int fn_ovl_0b68(int);
 extern void fn_ovl_36b0(void *, void *, int, int, int, void *, float);
@@ -37,7 +37,7 @@ int ovl_09054_0808(void)
     g_ovl_ptr_4b70 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     fn_ovl_35d8(mgr, g_ovl_dat_0040, g_ovl_ptr_4b70, 0x40000);
-    list = func_001E5728(g_ovl_w41a0, &n, 0);
+    list = MsGetTargetRandomList(g_ovl_w41a0, &n, 0);
     for (i = 0; i < n; i++) {
         int idx = fn_ovl_0b68(list[i]);
         P8PObj *ctx = &g_ovl_ctx[i];

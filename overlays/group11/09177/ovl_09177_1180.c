@@ -59,10 +59,10 @@ void ovl_09177_1180(P8Task *task)
                 break;
             }
             fn_ovl_5488(&part->animation, func_002B49A0(g_ovl_res, 9, 1));
-            func_002DD0B0(part->pos, pos);
-            part->velocity[0] = (func_001ACED8() - 1.5f) * 0.5f;
-            part->velocity[1] = (func_001ACED8() - 1.0f) * 0.4f;
-            part->velocity[2] = (func_001ACED8() - 1.5f) * 0.5f;
+            sceVu0CopyVector(part->pos, pos);
+            part->velocity[0] = (frnd() - 1.5f) * 0.5f;
+            part->velocity[1] = (frnd() - 1.0f) * 0.4f;
+            part->velocity[2] = (frnd() - 1.5f) * 0.5f;
             part->angle = 0.0f;
             part->acceleration[0] = 0.0f;
             part->acceleration[1] = -0.02f;
@@ -75,7 +75,7 @@ void ovl_09177_1180(P8Task *task)
         }
     }
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     mat[2][2] = 0.03f;
     mat[1][1] = 0.03f;
     mat[0][0] = 0.03f;

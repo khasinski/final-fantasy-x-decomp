@@ -4,7 +4,7 @@
 #include "p8_types.h"
 
 extern void fn_ovl_3740(void);
-extern void *func_002B2F30(u8 *p, unsigned int col, u8 a2, u8 a3);
+extern void *op_flash_ot(u8 *p, unsigned int col, u8 a2, u8 a3);
 
 void ovl_09518_4548(P8Task *t)
 {
@@ -30,5 +30,5 @@ void ovl_09518_4548(P8Task *t)
     c[2] = (obj->start[2] * obj->remaining + obj->end[2] * (obj->duration - obj->remaining)) / obj->duration;
     c[3] = (obj->start[3] * obj->remaining + obj->end[3] * (obj->duration - obj->remaining)) / obj->duration;
     __builtin_memcpy(&packed, c, sizeof(packed));
-    func_002B2F30(obj->packet, packed, obj->blend, obj->fix);
+    op_flash_ot(obj->packet, packed, obj->blend, obj->fix);
 }

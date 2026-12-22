@@ -64,9 +64,9 @@ extern void func_01B01110(P8Task *);
 
 int func_002DA610(int, int);
 void *func_0011A538(int *);
-int func_002DAB10(void *, short, short, short, short, short, short, short);
-void func_002F8660(int);
-int func_002DADD0(void *, void *);
+int sceGsSetDefStoreImage(void *, short, short, short, short, short, short, short);
+void FlushCache(int);
+int sceGsExecStoreImage(void *, void *);
 void func_01B048F8(void *, void *);
 float func_01B00EF0(void);
 RetCtx *func_01B04488(void *, void *, int, int, float, int, void *);
@@ -156,19 +156,19 @@ void func_01B01378(void)
     p->d[1] = 0x3FULL;
     p++;
 
-    p->d[0] = D_006F2CE0[4];
+    p->d[0] = g_GsEnvInitPacket[4];
     p->d[1] = 0x4CULL;
     p++;
 
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
-    func_002DAB10(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
-    func_002F8660(0);
-    func_002DADD0(buf, D_01B07B6C);
+    sceGsSetDefStoreImage(buf, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
+    FlushCache(0);
+    sceGsExecStoreImage(buf, D_01B07B6C);
     {
         int keep_v0 = func_002DA610(0, 0);
         w = D_01B07B68;

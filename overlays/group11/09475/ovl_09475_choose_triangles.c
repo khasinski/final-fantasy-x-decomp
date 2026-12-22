@@ -48,17 +48,17 @@ void ovl_09475_choose_triangles(void)
     func_01B039A8(-1, origin, 1);
     func_01B039A8(0, position, 4);
     func_01B06FF8(angles, origin, position);
-    func_002DD128(matrix);
+    sceVu0UnitMatrix(matrix);
     angle = -angles[1] + 3.1415927f;
     if (angle > 3.1415927f)
         angle -= 6.2831855f;
     else if (angle < -3.1415927f)
         angle += 6.2831855f;
-    func_002DD318(matrix, matrix, angle);
-    func_002DCE38(world, matrix, world);
+    sceVu0RotMatrixY(matrix, matrix, angle);
+    sceVu0MulMatrix(world, matrix, world);
     func_01B039A8(0, origin, 0);
     VEC_SUB(position, position, origin);
-    func_002DCE08(position, matrix, position);
+    sceVu0ApplyMatrix(position, matrix, position);
     count = func_01B02138(hits, world, position);
     if (count < 3) {
         func_01B039A8(0, position, 5);
@@ -66,17 +66,17 @@ void ovl_09475_choose_triangles(void)
         origin[0] = 5000.0f;
         origin[3] = 1.0f;
         for (part = 2, i = 0; i < 3; part++, i++, item++) {
-            func_002DD128(work->matrices[i]);
+            sceVu0UnitMatrix(work->matrices[i]);
             copy_vec(work->a[i], position);
-            origin[1] = func_002B3DB0(4000.0f);
-            origin[2] = func_002B3DB0(4000.0f);
+            origin[1] = op_random(4000.0f);
+            origin[2] = op_random(4000.0f);
             func_01B07100(angles, work->a[i], origin);
             copy_vec(work->b[i], work->a[i]);
             copy_vec(work->c[i], work->a[i]);
             copy_vec(item->rotation, angles);
-            item->rotation[0] += func_002B3DB0(0.09424778f);
-            item->rotation[1] += func_002B3DB0(0.09424778f);
-            item->rotation[2] = func_002B3DB0(3.1415927f);
+            item->rotation[0] += op_random(0.09424778f);
+            item->rotation[1] += op_random(0.09424778f);
+            item->rotation[2] = op_random(3.1415927f);
             item->direction[0] = 0.0f;
             item->direction[1] = -1.5707964f;
             item->direction[2] = 0.0f;
@@ -114,17 +114,17 @@ void ovl_09475_choose_triangles(void)
             hit = &hits[index];
         }
         copy_vec(item->rotation, angles);
-        item->rotation[0] += func_002B3DB0(0.09424778f);
-        item->rotation[1] += func_002B3DB0(0.09424778f);
-        item->rotation[2] = func_002B3DB0(3.1415927f);
+        item->rotation[0] += op_random(0.09424778f);
+        item->rotation[1] += op_random(0.09424778f);
+        item->rotation[2] = op_random(3.1415927f);
         item->points[0] = &hit->vertices[hit->triangle->vertex[0]];
         item->points[1] = &hit->vertices[hit->triangle->vertex[1]];
         item->points[2] = &hit->vertices[hit->triangle->vertex[2]];
         item->matrix = hit->matrix;
-        func_002DCE38(matrix, world, item->matrix);
-        func_002DCE08(a, matrix, item->points[0]);
-        func_002DCE08(b, matrix, item->points[1]);
-        func_002DCE08(c, matrix, item->points[2]);
+        sceVu0MulMatrix(matrix, world, item->matrix);
+        sceVu0ApplyMatrix(a, matrix, item->points[0]);
+        sceVu0ApplyMatrix(b, matrix, item->points[1]);
+        sceVu0ApplyMatrix(c, matrix, item->points[2]);
         func_01B01938(position, a, b, c);
         VEC_SCALE(position, position, scale);
         func_01B06FF8(item->direction, origin, position);

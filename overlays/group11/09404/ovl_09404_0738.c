@@ -3,9 +3,9 @@
 
 extern RcefObj *D_01B01370;
 extern s32 D_01B01374;
-extern s32 D_00313E48;
+extern s32 g_RcefMainCaster;
 
-void func_001A3740(unsigned char r0, unsigned char g0, unsigned char b0, unsigned char a0, unsigned char r1, unsigned char g1, unsigned char b1, unsigned char a1, int frames);
+void rcefColorFade(unsigned char r0, unsigned char g0, unsigned char b0, unsigned char a0, unsigned char r1, unsigned char g1, unsigned char b1, unsigned char a1, int frames);
 
 void func_01B00788(W3Task *t);
 void func_01B007D0(W3Task *t);
@@ -28,47 +28,47 @@ void func_01B00738(W3Task *t)
 {
     D_01B01370 = 0;
     D_01B01374 = 60;
-    func_001A1D08(t, func_01B00788);
-    func_001A1D50(t, func_001A2058);
+    rcefTaskSetSeq(t, func_01B00788);
+    rcefTaskCallSeq(t, func_001A2058);
 }
 
 void func_01B00788(W3Task *t)
 {
     func_001A2B58(0);
-    func_001A1D08(t, func_01B00880);
-    func_001A1D50(t, func_001A2098);
+    rcefTaskSetSeq(t, func_01B00880);
+    rcefTaskCallSeq(t, func_001A2098);
 }
 
 void func_01B007D0(W3Task *t)
 {
-    int caster = D_00313E48;
+    int caster = g_RcefMainCaster;
 
     func_001A2B80(caster, 184);
-    func_001A1D08(t, func_01B00840);
-    func_001A1D50(t, func_001A2148);
+    rcefTaskSetSeq(t, func_01B00840);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
 void func_01B00840(W3Task *t)
 {
-    func_001A2B80(D_00313E48, 185);
-    func_001A1D08(t, func_01B00880);
+    func_001A2B80(g_RcefMainCaster, 185);
+    rcefTaskSetSeq(t, func_01B00880);
 }
 
 void func_01B00880(W3Task *t)
 {
-    func_001A36D8(0, 0, 0, 0x40, 15);
-    func_001A4288(0);
-    func_0019FF90(&D_00313CB0, func_01B00BF8);
-    func_001A1D08(t, func_01B008F0);
-    func_001A1DF0(t, 36);
+    rcefColorSet(0, 0, 0, 0x40, 15);
+    rcefPlaySe(0);
+    rcefMainCreateTask(&D_00313CB0, func_01B00BF8);
+    rcefTaskSetSeq(t, func_01B008F0);
+    rcefTaskWait(t, 36);
 }
 
 void func_01B008F0(W3Task *t)
 {
-    func_001A2B80(D_00313E48, 186);
-    func_001A1D08(t, func_01B00938);
-    func_001A1DF0(t, 24);
+    func_001A2B80(g_RcefMainCaster, 186);
+    rcefTaskSetSeq(t, func_01B00938);
+    rcefTaskWait(t, 24);
 }
 
 void func_01B00938(W3Task *t)
@@ -76,54 +76,54 @@ void func_01B00938(W3Task *t)
     int caster = D_00313CB0.caster;
     RcefObj *r;
 
-    func_001A3740(0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0, 0x40, 8);
-    func_0019FF90(&D_00313CB0, func_01B00CB0);
-    r = func_0019FF90(&D_00313CB0, func_01B00D68);
+    rcefColorFade(0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0, 0x40, 8);
+    rcefMainCreateTask(&D_00313CB0, func_01B00CB0);
+    r = rcefMainCreateTask(&D_00313CB0, func_01B00D68);
     D_01B01370 = r;
-    func_001A1D08(t, func_01B009F8);
-    func_001A1D50(t, func_001A2148);
+    rcefTaskSetSeq(t, func_01B009F8);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
 void func_01B009F8(W3Task *t)
 {
-    func_001A2B80(D_00313E48, 187);
-    func_001A1D08(t, func_01B00A40);
-    func_001A1DF0(t, 30);
+    func_001A2B80(g_RcefMainCaster, 187);
+    rcefTaskSetSeq(t, func_01B00A40);
+    rcefTaskWait(t, 30);
 }
 
 void func_01B00A40(W3Task *t)
 {
-    func_001A3740(0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0, 0x40, 12);
-    func_001A4288(1);
-    func_001A3800(-5, 0);
-    func_0019FF90(&D_00313CB0, func_01B011B0);
-    func_001A1D08(t, func_01B00AD0);
-    func_001A1D50(t, func_001A2210);
+    rcefColorFade(0xFF, 0xFF, 0xFF, 0x80, 0, 0, 0, 0x40, 12);
+    rcefPlaySe(1);
+    rcefSetDamage(-5, 0);
+    rcefMainCreateTask(&D_00313CB0, func_01B011B0);
+    rcefTaskSetSeq(t, func_01B00AD0);
+    rcefTaskCallSeq(t, func_001A2210);
 }
 
 void func_01B00AD0(W3Task *t)
 {
-    func_001A3740(0, 0, 0, 0x40, 0, 0, 0, 0, 15);
-    func_001A1D08(t, func_01B00B38);
-    func_001A1DF0(t, 20);
+    rcefColorFade(0, 0, 0, 0x40, 0, 0, 0, 0, 15);
+    rcefTaskSetSeq(t, func_01B00B38);
+    rcefTaskWait(t, 20);
 }
 
 void func_01B00B38(W3Task *t)
 {
-    int caster = D_00313E48;
+    int caster = g_RcefMainCaster;
 
     func_001A2B80(caster, 188);
-    func_001A1D08(t, func_01B00BA8);
-    func_001A1D50(t, func_001A2148);
+    rcefTaskSetSeq(t, func_01B00BA8);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
 void func_01B00BA8(W3Task *t)
 {
     func_001A2B68();
-    func_001A1D08(t, func_01B00BE8);
-    func_001A1D50(t, func_001A21E0);
+    rcefTaskSetSeq(t, func_01B00BE8);
+    rcefTaskCallSeq(t, func_001A21E0);
 }
 
 void func_01B00BE8(W3Task *t)
@@ -135,7 +135,7 @@ void func_01B00BF8(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A13A0(o, D_00313CB0.caster, 6);
+    rcefObjAttachChrOpt(o, D_00313CB0.caster, 6);
     o->pos[0] = 0.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = -20.0f;
@@ -147,15 +147,15 @@ void func_01B00BF8(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.25f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 3);
-    func_001A1D08(t, func_01B00BE8);
-    func_001A1D50(t, func_001A20D8);
+    rcefTaskSetSeq(t, func_01B00BE8);
+    rcefTaskCallSeq(t, func_001A20D8);
 }
 
 void func_01B00CB0(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A13A0(o, D_00313CB0.caster, 6);
+    rcefObjAttachChrOpt(o, D_00313CB0.caster, 6);
     o->pos[0] = 0.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = -13.0f;
@@ -167,6 +167,6 @@ void func_01B00CB0(W3Task *t)
     o->scale[2] = o->scale[1] = o->scale[0] = 0.15f;
     o->scale[3] = 0;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
-    func_001A1D08(t, func_01B00BE8);
-    func_001A1D50(t, func_001A20D8);
+    rcefTaskSetSeq(t, func_01B00BE8);
+    rcefTaskCallSeq(t, func_001A20D8);
 }

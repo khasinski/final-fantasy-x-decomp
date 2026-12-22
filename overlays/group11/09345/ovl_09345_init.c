@@ -5,9 +5,9 @@
 extern float D_01B01970[4][4];
 extern int D_01B019B0[2];
 
-void func_001A40E0(int chr, int bone, float *out);
+void rcefGetChrElemOff(int chr, int bone, float *out);
 float rcVec3fLength(Vec4 *v);
-void func_001A2E80(int chr, int idx, float *out_mat);
+void rcefGetChrMatrixOpt(int chr, int idx, float *out_mat);
 int func_002EFD78(void);
 
 void func_01B00A20(W3Task *t);
@@ -35,12 +35,12 @@ void func_01B00648(W3Task *t)
     float half_len;
     float r;
 
-    func_001A40E0(caster, 0x18, p0);
-    func_001A40E0(caster, 0x25, p1);
+    rcefGetChrElemOff(caster, 0x18, p0);
+    rcefGetChrElemOff(caster, 0x25, p1);
     VEC3_SUB(p0, p0, p1);
     half_len = rcVec3fLength((Vec4 *)p0) * 0.5f;
 
-    func_001A2E80(t0, 0, &mat[0][0]);
+    rcefGetChrMatrixOpt(t0, 0, &mat[0][0]);
     D_01B019B0[0] = t0;
     VEC3_SCALE(vx, mat[0], half_len);
     VEC3_SCALE(vz, mat[2], -20.0f);
@@ -57,7 +57,7 @@ void func_01B00648(W3Task *t)
     VEC3_ADD(D_01B01970[1], vx2, vz2);
     VEC3_ADD(D_01B01970[1], D_01B01970[1], mat[3]);
 
-    func_001A2E80(t1, 0, &mat[0][0]);
+    rcefGetChrMatrixOpt(t1, 0, &mat[0][0]);
     D_01B019B0[1] = t1;
     VEC3_SCALE(vx, mat[0], half_len);
     VEC3_SCALE(vz, mat[2], -20.0f);
@@ -74,6 +74,6 @@ void func_01B00648(W3Task *t)
     VEC3_ADD(D_01B01970[3], vx2, vz2);
     VEC3_ADD(D_01B01970[3], D_01B01970[3], mat[3]);
 
-    func_001A1D08(t, func_01B00A20);
-    func_001A1D50(t, func_001A2058);
+    rcefTaskSetSeq(t, func_01B00A20);
+    rcefTaskCallSeq(t, func_001A2058);
 }

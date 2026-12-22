@@ -11,7 +11,7 @@ void func_01B01D00(void)
     u8 *s0 = D_01B0A5F0;
     s32 r;
 
-    if (func_0011ABB8() == 0) {
+    if (Sg_GetPause() == 0) {
         r = func_01B064C8(D_01B0A508, D_01B0A54C);
     } else {
         r = 0;

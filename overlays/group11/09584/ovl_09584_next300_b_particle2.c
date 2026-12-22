@@ -8,23 +8,23 @@ extern int D_01B00D60;
 extern char D_01B02828[];
 
 
-void func_002DCE38(void *a, void *b, void *c);
+void sceVu0MulMatrix(void *a, void *b, void *c);
 
 int func_01B023F0(char *fmt, ...);
 
 int func_01B01850(Slot80 *p)
 {
     pppSetMatrix(p);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B00928;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00928;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int func_01B018D8(Slot80 *p)
 {
     func_01B023F0(D_01B02828, D_01B00D60);
-    D_006A3924 = &D_01B00928;
+    g_PppCurrentHeapMgr = &D_01B00928;
     _pppAllFreePObject(p);
     return 1;
 }

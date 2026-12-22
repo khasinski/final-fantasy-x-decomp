@@ -6,9 +6,9 @@
 extern int D_01B00478[];
 extern u8 D_01B00480[0x38];
 extern u8 D_01B01440[];
-extern s32 D_00313E48;
+extern s32 g_RcefMainCaster;
 
-void func_0019FFD0(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
+void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int a2, int a3);
 void MsEffectEndMotion(int chr, int a1);
 
 void func_01B004B8(W3Task *t);
@@ -23,23 +23,23 @@ void func_01B01210(W3Task *t);
 
 void func_01B011A0(W3Task *t)
 {
-    int caster = D_00313E48;
+    int caster = g_RcefMainCaster;
 
     func_001A2B80(caster, 0x7A);
-    func_001A1D08(t, func_01B01210);
-    func_001A1D50(t, func_001A2148);
+    rcefTaskSetSeq(t, func_01B01210);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
 void func_01B01210(W3Task *t)
 {
-    MsEffectEndMotion(D_00313E48, 0);
+    MsEffectEndMotion(g_RcefMainCaster, 0);
     t->flags |= 4;
 }
 
 int func_01B01250(int eff_id)
 {
-    func_0019FC00(&D_00313CB0, eff_id, D_01B01440, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00478, (struct HeapMgr *)D_01B00480);
-    func_0019FF90(&D_00313CB0, func_01B004B8);
+    rcefMainInit(&D_00313CB0, eff_id, D_01B01440, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B00478, (struct HeapMgr *)D_01B00480);
+    rcefMainCreateTask(&D_00313CB0, func_01B004B8);
     return 0;
 }

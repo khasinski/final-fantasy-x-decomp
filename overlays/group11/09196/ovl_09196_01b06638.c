@@ -46,11 +46,11 @@ extern void fn_01b13678(void *);
 extern void fn_01b14ac8(void *);
 extern void fn_01b12fe0(void *);
 
-extern s32 func_001A6858(s32, s32, s32);
-extern void func_001AA820(s32, s32, s32);
-extern void func_001AA8A0(s32, s32, s32, s32, s32, s32, s32);
-extern void func_001AA908(s32, s32, s32, s32, s32);
-extern void func_00117EA8(s32, s32);
+extern s32 MsCameraGet(s32, s32, s32);
+extern void MsSetScreenInfo(s32, s32, s32);
+extern void MsSetScreenData(s32, s32, s32, s32, s32, s32, s32);
+extern void MsSetDrawData(s32, s32, s32, s32, s32);
+extern void Sg_AccSetAlpha(s32, s32);
 
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }
@@ -88,14 +88,14 @@ void ovl_09196_01b06638(Obj6638 *s0, void *a1) {
     call_fn_01b18300(s0, fn_01b064e8, s0);
     call_fn_01b18708(g_sym_0b18, s0);
 
-    s0->f20 = func_001A6858(1, 1, 7);
-    func_001AA820(0, 1, 0);
-    func_001AA820(1, 1, 1);
-    func_001AA8A0(0, 0, 0, 0x200, 0x1A0, 0, -1);
-    func_001AA908(0, 0, 0, 0x200, 0x1A0);
-    func_001AA8A0(1, 0, 0, 0x200, 0x1A0, 1, -1);
-    func_001AA908(1, 0, 0, 0x200, 0x1A0);
-    func_00117EA8(0x28, 0x14);
+    s0->f20 = MsCameraGet(1, 1, 7);
+    MsSetScreenInfo(0, 1, 0);
+    MsSetScreenInfo(1, 1, 1);
+    MsSetScreenData(0, 0, 0, 0x200, 0x1A0, 0, -1);
+    MsSetDrawData(0, 0, 0, 0x200, 0x1A0);
+    MsSetScreenData(1, 0, 0, 0x200, 0x1A0, 1, -1);
+    MsSetDrawData(1, 0, 0, 0x200, 0x1A0);
+    Sg_AccSetAlpha(0x28, 0x14);
 
     call_fn_01b11270(s0->fD0, g_sym_0b50);
     s0->fF0 = 1.0f;

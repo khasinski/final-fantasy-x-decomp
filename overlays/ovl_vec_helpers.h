@@ -24,6 +24,6 @@
     (v)[1] = ((float)(func_002EFD78() & 0x7FFF) / divisor - half) * 2.0f; \
     (v)[2] = ((float)(func_002EFD78() & 0x7FFF) / divisor - half) * 2.0f; \
     (v)[3] = 1.0f; \
-    func_002DCEC8((v), (v))
+    sceVu0Normalize((v), (v))
 
 #endif /* OVL_VEC_HELPERS_H */

@@ -3,7 +3,7 @@
 
 extern EgoClass D_01B0EBF0; /* EgoTgts */
 extern void func_01B10E90(EgoChrSlotArg *);
-extern u8 *func_001E5728(int, int *, int);
+extern u8 *MsGetTargetRandomList(int, int *, int);
 
 void func_01B0F8E0(EgoTgtsInit64 *arg)
 {
@@ -32,7 +32,7 @@ void func_01B0F8E0(EgoTgtsInit64 *arg)
     *(void * volatile *)&group->context = arg->context;
     group->sourceId = *(volatile int *)&arg->sourceId;
     group->flags = arg->flags;
-    group->ids = func_001E5728(group->sourceId, &group->count, 1);
+    group->ids = MsGetTargetRandomList(group->sourceId, &group->count, 1);
     for (i = 0; i < group->count; i++) {
         int id = group->ids[i];
         msg.slot = &group->slots[i];

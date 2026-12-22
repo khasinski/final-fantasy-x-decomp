@@ -111,7 +111,7 @@ again:
         random = func_001ACEA0();
         useWeights = obj->pending > 0;
         if (useWeights) {
-            probability = func_001ACED8() - 0.99f;
+            probability = frnd() - 0.99f;
             target = 0;
             while (target < obj->targets->count - 1 && !(probability < obj->probs[target])) {
                 probability -= obj->probs[target];
@@ -123,10 +123,10 @@ again:
         }
         angle = random & 0x3FFF;
         doubled = side + side;
-        func_002DD0B0(point, obj->position);
-        func_002DCE08(point, obj->matrix + 0xA0, point);
+        sceVu0CopyVector(point, obj->position);
+        sceVu0ApplyMatrix(point, obj->matrix + 0xA0, point);
         particle = &obj->slots[i];
-        strength = (func_001ACED8() + 0.2f) - 0.99f;
+        strength = (frnd() + 0.2f) - 0.99f;
 
         func_01B1BFD0(particle, point, obj->rotation, angle, doubled - 1,
                       obj->targets->entry[target].node, obj->matrix, obj->owner, strength);

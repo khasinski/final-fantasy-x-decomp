@@ -68,8 +68,8 @@ void func_01B11078(CameraVectorBlend *a0)
     obj->b13A = 1;
     obj->f124 = f;
     obj->f120 = f;
-    func_002DD0B0(obj->v100, a0->vector);
-    func_002DD038(obj->v110, obj->v100, obj->v20);
+    sceVu0CopyVector(obj->v100, a0->vector);
+    sceVu0SubVector(obj->v110, obj->v100, obj->v20);
     /* DEBT(ORDER): Keep the vector subtraction as a call with a separate return. */
     __asm__("");
 }

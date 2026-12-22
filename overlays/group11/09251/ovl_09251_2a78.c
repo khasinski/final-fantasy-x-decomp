@@ -222,7 +222,7 @@ retry:
 
     case 10: {
         Sub0AD0 *s0 = &D_01B00AD0;
-        s32 r = func_001CE050(D_01B00580, 0xB2);
+        s32 r = MsEffectSetMotion(D_01B00580, 0xB2);
         MsSetMove(D_01B00580, 2, s0->w74, 0.0f, r, 0, 0, 10.0f, 1.0f, 0.0f, 0.0f);
         fp->state++;
     } break;
@@ -351,9 +351,9 @@ retry:
                 __asm__("" : : "m"(p2->w154)); /* DEBT(ORDER): emit D_01B01B10.w154 store before D_01B01B10_d.character store */
                 p3 = &D_01B01B10_d;
                 cb3 = 0xB3;
-                __asm__("" :  : "r"(cb3)); /* DEBT(ORDER): keep li a1,179 ahead of addiu v1,v1,6928 and jal func_001CE050 */
+                __asm__("" :  : "r"(cb3)); /* DEBT(ORDER): keep li a1,179 ahead of addiu v1,v1,6928 and jal MsEffectSetMotion */
                 p3->character = h;
-                func_001CE050(arg2, cb3);
+                MsEffectSetMotion(arg2, cb3);
             }
         }
         fp->state++;
@@ -676,7 +676,7 @@ retry:
                 }
             }
 
-            func_001CE050(D_01B00580_b, 0xB4);
+            MsEffectSetMotion(D_01B00580_b, 0xB4);
             fp->state++;
             fp->timer = 0;
         }
@@ -735,7 +735,7 @@ retry:
                 func_01B0E298(&msg);
             }
 
-            func_001C5E90(D_01B00580, -5, 0);
+            MsSetDamage(D_01B00580, -5, 0);
             {
                 u32 st = fp->state;
                 fp->timer = 0;
@@ -760,7 +760,7 @@ retry:
             msg.f[3] = 1.0f;
             func_01B083B8(&msg);
 
-            func_001CE050(D_01B00580, 0xB5);
+            MsEffectSetMotion(D_01B00580, 0xB5);
             fp->state++;
         }
         break;
@@ -774,14 +774,14 @@ retry:
 
     case 30: {
         Sub0AD0 *s0 = &D_01B00AD0;
-        s32 r = func_001CE050(D_01B00580, 0xB6);
+        s32 r = MsEffectSetMotion(D_01B00580, 0xB6);
         MsSetMove(D_01B00580, 1, s0->w74, 0.0f, r, 0, 0, 0.0f, 1.0f, 0.0f, 0.0f);
         fp->state++;
     } break;
 
     case 31:
         if (MsEffectCheckMotion(D_01B00580) != 0) {
-            func_001CE050(D_01B00580, 0xB7);
+            MsEffectSetMotion(D_01B00580, 0xB7);
             fp->state++;
         }
         break;

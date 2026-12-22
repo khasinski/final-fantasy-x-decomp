@@ -13,7 +13,7 @@ extern char D_01B014A0[];
 
 void func_01B00C38(float *dst, float *src)
 {
-    func_002DD0B0(dst, src + 8);
+    sceVu0CopyVector(dst, src + 8);
 }
 
 void func_01B00C40(float *v)
@@ -23,7 +23,7 @@ void func_01B00C40(float *v)
 
 void func_01B00D10(float *m, float scale)
 {
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[10] = scale;
     m[5] = scale;
     m[0] = scale;
@@ -33,9 +33,9 @@ void func_01B00D50(float *a, float *b)
 {
     float tmp[4];
 
-    func_002DD0B0(tmp, a);
-    func_002DD0B0(a, b);
-    func_002DD0B0(b, tmp);
+    sceVu0CopyVector(tmp, a);
+    sceVu0CopyVector(a, b);
+    sceVu0CopyVector(b, tmp);
 }
 
 #define SHARED_FN func_01B00DA0

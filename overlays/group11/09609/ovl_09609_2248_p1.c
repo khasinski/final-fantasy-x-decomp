@@ -51,15 +51,15 @@ extern u8 D_01C03DD0[];
 
 extern void MsSetReelResult(s32, u8 *, float, float);
 extern void TOBtlInitLimitTimer(void);
-extern void func_0021A7A8(short, short);
-extern void func_0021A7C0(float);
+extern void TOBtlSetLimitTimerPos(short, short);
+extern void TOBtlSetLimitTimerDuration(float);
 extern void TOBtlStartLimitTimer(void);
 extern void TOBtlStopLimitTimer(void);
 extern void TOBtlStandbyLimitTimer(void);
 extern void TOBtlClearLimitTimer(void);
-extern float func_0021AA78(void);
+extern float TOBtlGetLimitTimerNowTime(void);
 extern void TOBtlStartWakkaSuccessAnm(void);
-extern s32 func_0021BC98(void);
+extern s32 TOBtlGetWakkaSuccessAnmStatus(void);
 extern void func_01B02168(SlotMgr *);
 extern void func_01B095C0(void *, s32, s32, s32);
 extern s32 func_01B0AB60(s32);
@@ -104,7 +104,7 @@ s32 func_01B02280(ReelGroup *grp) {
                 s32 trig = 0;
                 if (grp->unk64 == i) {
                     s32 pad = func_01B0AB60(0);
-                    float rem = func_0021AA78();
+                    float rem = TOBtlGetLimitTimerNowTime();
                     if ((pad & 0x20) || rem == 0.0f) {
                         func_01B095C0(D_01C03DD0, 0, 0x40, 0x100);
                         trig = 1;
@@ -190,8 +190,8 @@ s32 func_01B02550(SlotMgr *mgr) {
         grp->unk60--;
         if (grp->unk60 <= 0) {
             TOBtlInitLimitTimer();
-            func_0021A7C0(20.0f);
-            func_0021A7A8(0x138, 0x81);
+            TOBtlSetLimitTimerDuration(20.0f);
+            TOBtlSetLimitTimerPos(0x138, 0x81);
             TOBtlStandbyLimitTimer();
             TOBtlStartLimitTimer();
             grp->unk58 = 0xA6;
@@ -205,7 +205,7 @@ s32 func_01B02550(SlotMgr *mgr) {
     case 1:
         if (func_01B02280(grp) == 1) {
             TOBtlStopLimitTimer();
-            grp->unk78 = func_0021AA78();
+            grp->unk78 = TOBtlGetLimitTimerNowTime();
             if (func_01B024D0(grp) == 1) {
                 func_01B095C0(D_01C03DD0, 1, 0x40, 0x100);
                 TOBtlStartWakkaSuccessAnm();
@@ -218,7 +218,7 @@ s32 func_01B02550(SlotMgr *mgr) {
         break;
     case 2:
         if (grp->unk70 == 1) {
-            if (func_0021BC98() == 0) {
+            if (TOBtlGetWakkaSuccessAnmStatus() == 0) {
                 break;
             }
         }
@@ -342,7 +342,7 @@ void func_01B02AA0(void) {
     p->d[1] = 0xEULL;
     p++;
 
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);

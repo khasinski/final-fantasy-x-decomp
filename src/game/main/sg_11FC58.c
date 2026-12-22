@@ -7,7 +7,7 @@
 #include "ffx/chr_motion_names.h"
 #include "ffx/globals.h"
 
-void func_0011FC58(SgDispEnv *env)
+void Sg_SetDispTkAnti(SgDispEnv *env)
 {
     u64 display = env->display;
     u64 pmode = env->pmode;
@@ -178,7 +178,7 @@ void DebugPrintf(char *fmt, ...)
     func_002EF240(buf);
 }
 
-void func_00120150(char *fmt, ...)
+void DebugPrintfEuc(char *fmt, ...)
 {
     char buf[0x400];
     char out[0x400];

@@ -331,7 +331,7 @@ void Native_c024_BtlEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
     AtelPopStackInteger(a, ctx);
     v = AtelPopStackInteger(a, ctx);
-    func_001463F0(func_0013A278());
+    AtelEventSetUpForBattle(func_0013A278());
     AtelEventRemoveForBattle(func_0013A278());
     AtelBattleEndCallback(1, v, func_0013A278(), 0);
 }

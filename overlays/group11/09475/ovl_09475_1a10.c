@@ -37,7 +37,7 @@ s32 func_01B01A10(MdcHdr *model, Matrix transform, Vec *projected, float *low, f
         Vec *verts = meshVertices(sub);
         s32 rem;
 
-        func_002DCE38(mat, transform, entry->mat);
+        sceVu0MulMatrix(mat, transform, entry->mat);
         func_01B019C0(mat, *verts, *projected, sub->points);
 
         rem = sub->faces;

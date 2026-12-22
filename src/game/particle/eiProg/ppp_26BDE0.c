@@ -212,7 +212,7 @@ void pppMatrixZYX(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
     applyScriptTransform(o, ctx, pppGetRotMatrixZYX);
 }
 
-void func_0026CAE8(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
+void pppMatrixFrontXYZ(ScriptWork *o, PropertyEvent *event, T6_PrEnt *ctx)
 {
     ScriptTranslation local[4] __attribute__((aligned(16)));
     ScriptTranslation *position;

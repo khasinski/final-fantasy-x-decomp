@@ -18,7 +18,7 @@ extern unsigned char *g_ovl_ptr_5970;
 extern unsigned char *g_ovl_ptr_5974;
 extern unsigned char g_ovl_res[];
 
-extern void func_002DD968(P8Vec *, P8Vec *, P8Vec *, float);
+extern void sceVu0InterVectorXYZ(P8Vec *, P8Vec *, P8Vec *, float);
 extern void fn_ovl_0d98(P8Task *);
 extern void fn_ovl_1230(int, P8Vec *, int);
 extern void fn_ovl_2c18(int, P8Motion *, const P8MotCmd *);
@@ -96,7 +96,7 @@ int ovl_09193_09e8(void) {
     fn_ovl_3b50(mgr, obj, 1, 0.04f, 43, 0, 0);
     obj->rot.v.x = ang.v.x;
     obj->rot.v.y = ang.v.y;
-    func_002DD968(&obj->trans, &g_ovl_objs[3].trans, &g_ovl_objs[2].trans, 0.5f);
+    sceVu0InterVectorXYZ(&obj->trans, &g_ovl_objs[3].trans, &g_ovl_objs[2].trans, 0.5f);
 
     g_ovl_t0 = 25;
     g_ovl_t1 = 48;

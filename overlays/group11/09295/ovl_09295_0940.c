@@ -104,12 +104,12 @@ s32 ovl_09295_0940(void)
         func_01B019C0(i, s3->position, 0);
         copy_vec(s3->origin, s3->position);
         s3->control[0][0] = s3->control[0][1] = s3->control[0][2] = 0.0f;
-        v00[0] = func_002B3DB0(20.0f);
+        v00[0] = op_random(20.0f);
         v00[1] = 0.0f;
-        v00[2] = func_002B3DF8(30.0f) + 60.0f;
+        v00[2] = op_random_p(30.0f) + 60.0f;
         copy_vec(s3->control[1], s3->control[0]);
         func_01B05118(s3->rotation, s3->control[1], v00);
-        s3->control[1][1] -= func_002B3DB0(20.0f) + 90.0f;
+        s3->control[1][1] -= op_random(20.0f) + 90.0f;
         v00[2] += v00[2] * 0.6f;
         copy_vec(s3->control[2], s3->control[0]);
         func_01B05118(s3->rotation, s3->control[2], v00);
@@ -120,7 +120,7 @@ s32 ovl_09295_0940(void)
         s3->remaining = 0x32;
         s3->progress = 0.0f;
         s3->increment = 0.02f;
-        s3->angularVelocity = func_002B3DF8(1.0f) * -0.17453294f + -0.10471976f;
+        s3->angularVelocity = op_random_p(1.0f) * -0.17453294f + -0.10471976f;
         s3->target = i;
         s3->done = 0;
         func_01B033A8(i, &s3->motion, D_01B00490);

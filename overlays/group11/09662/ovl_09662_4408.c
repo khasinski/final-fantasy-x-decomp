@@ -40,11 +40,11 @@ int ovl_09662_4408(void)
     a2.p0 = g_8e8;
     a2.w1 = 0;
     fn_4ea8(&a2);
-    func_002B4980(g_4d8);
+    op_oef2_set2(g_4d8);
     g_eddc = P8ParticleConfig(g_4d8, 3);
-    func_002678E0(g_eddc, &g_50);
-    func_00267A68(&g_edb0, g_eddc, g_heap1, 0x100000);
-    func_002D02E8(g_4d8, 0, 1000, 2);
+    _pppInitData(g_eddc, &g_50);
+    pppInitEnv(&g_edb0, g_eddc, g_heap1, 0x100000);
+    op_oef2_tex_clut_cue_multi(g_4d8, 0, 1000, 2);
     func_002944B0(g_4d8, 0, 1000, 2);
     fn_43b0(g_f10);
     return 0;

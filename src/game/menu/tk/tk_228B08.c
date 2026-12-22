@@ -14,7 +14,7 @@ Task *MenuStatus_OpenMainWindow(void);
 void TkMn2SetFontShade(int r, int g, int b, int a);
 void TkMn2SaveFontShade(void);
 void TkMn2RestoreFontShade(void);
-void func_00226290(int x, int y, int k);
+void TkMn2DrawSheetCellPlateShade(int x, int y, int k);
 void MenuDrawChrNameOrCommand(int id, int x, int y, int z);
 void TkMenuDrawMenuCommand(int id, int x, int y, int z);
 void TkMenuDrawMenuAbility(int id, int x, int y, int z);
@@ -130,9 +130,9 @@ void TkMn2GetStatusPos(void)
 
 int MenuMn2_Ease(int x, int dir) {
     if (dir < 0) {
-        x = 0x1000 - Math_CosLookup(0x1000 - x);
+        x = 0x1000 - Math_ExpEaseLookupReverse(0x1000 - x);
     } else {
-        x = Math_CosLookup(x);
+        x = Math_ExpEaseLookupReverse(x);
     }
     return x;
 }
@@ -469,7 +469,7 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
         func_00226FC0(&box);
         MenuStatus_OffsetRect(dx, dy, (U3Box *)&box, (U3Box *)&g_TkMn2LimitPageGaugePlate, 0);
         TkMn2DrawCommonPlateL(&box);
-        func_00226E10(g_TkMn2LimitPageTypePlate.rect[0] + g_TkMn2LimitPageIconPos[0] + dx,
+        TkMn2DrawShapeXY(g_TkMn2LimitPageTypePlate.rect[0] + g_TkMn2LimitPageIconPos[0] + dx,
                       g_TkMn2LimitPageTypePlate.rect[1] + g_TkMn2LimitPageIconPos[1] + dy, 0x109);
         {
             int tx = dx + 0x10;
@@ -487,7 +487,7 @@ void DrawLimitPageOverDrive(int x, int y, int chr)
             py = g_TkMn2LimitPageGaugePlate.rect[1] + g_TkMn2LimitPageTextPosB[1] + dy;
         }
     }
-    func_00226E10(px, py, 0x108);
+    TkMn2DrawShapeXY(px, py, 0x108);
     TkMn2DrawOverDriveGauge(g_TkMn2OverDriveGaugeRect[0] + dx + off, g_TkMn2OverDriveGaugeRect[1] + dy, TkMenuGetLimit(chr), TkMenuGetLimitMax(chr));
     if (chr < 8) {
         px = g_TkMn2LimitPageOverDriveNamePlate.rect[0] + g_TkMn2LimitPageOverDriveNameOfs[0] + dx;
@@ -547,8 +547,8 @@ void MenuStatus_DrawEquipPlate(int chr, int x)
         int cy;
         int cx;
         u8 *msg;
-        func_00226E10(x + _fr_g_TkMn2StatusWeaponMes2Plate.rect[0] + 0x58, _fr_g_TkMn2StatusWeaponMes2Plate.rect[1], 0xD7);
-        func_00226E10(x + _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[0] + 0x58, _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[1], 0xD7);
+        TkMn2DrawShapeXY(x + _fr_g_TkMn2StatusWeaponMes2Plate.rect[0] + 0x58, _fr_g_TkMn2StatusWeaponMes2Plate.rect[1], 0xD7);
+        TkMn2DrawShapeXY(x + _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[0] + 0x58, _fr_g_TkMn2StatusWeaponMes2PlateShifted.rect[1], 0xD7);
         cy = _fr_g_TkMn2StatusWeaponMesPlate.rect[1];
         cx = _fr_g_TkMn2StatusWeaponMesPlate.rect[0];
         px = x + cx;
@@ -605,7 +605,7 @@ void MenuSummon_DrawCommandRow(int x, int y, int idx)
     TkMn2DrawCommonPlateL(&r1);
     func_00226FC0(&r2);
     TkMn2DrawCommonPlateR(&r3);
-    func_00226E10(r2.rect[0] + 0x58, r2.rect[1], 0xD7);
+    TkMn2DrawShapeXY(r2.rect[0] + 0x58, r2.rect[1], 0xD7);
     TkMn2DrawMesL(r1.rect[0] + _s16_g_TkMn2StatusWeaponMesTextOfs[0], r1.rect[1] + _s16_g_TkMn2StatusWeaponMesTextOfs[1],
                   idx < g_TkMenuSummonCommandCountA ? TOMenuGetStatusMes(0x15) : TOMenuGetStatusMes(0x16), 0);
     {
@@ -678,7 +678,7 @@ void MenuStatus_DrawPage(int x, int y, int chr, int mode, int *p4, int *p5, int 
         MenuStatus_DrawEquipPlate(chr, s2);
         DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageGaugePlate.rect[0], g_TkMn2LimitPageGaugePlate.rect[1], chr);
     case 2:
-        func_00225F30(g_TkMn2StatusNamePlateRect[0], g_TkMn2StatusNamePlateRect[1], chr);
+        TkMn2DrawChrStatusPlate(g_TkMn2StatusNamePlateRect[0], g_TkMn2StatusNamePlateRect[1], chr);
         break;
     case 3:
         DrawLimitPageOverDrive(s2 + g_TkMn2LimitPageSummonGaugePlate.x, g_TkMn2LimitPageSummonGaugePlate.y, chr);
@@ -731,7 +731,7 @@ void TkMn2MainStatusPlayerStatus(int unused, int y, int chr, int t52)
         r = g_TkMn2StatusCommonPlate;
         r.rect[1] += y;
         TkMn2DrawCommonWindow(&r);
-        func_00226E10(g_TkMn2StatusCommonPlate.rect[0] + g_TkMn2StatusIconOfs[0], y + g_TkMn2StatusCommonPlate.rect[1] + g_TkMn2StatusIconOfs[1], 0xF3);
+        TkMn2DrawShapeXY(g_TkMn2StatusCommonPlate.rect[0] + g_TkMn2StatusIconOfs[0], y + g_TkMn2StatusCommonPlate.rect[1] + g_TkMn2StatusIconOfs[1], 0xF3);
         TkMn2DrawMesL(g_TkMn2StatusCommonPlate.rect[0] + g_TkMn2StatusLabelOfs[0], y + g_TkMn2StatusCommonPlate.rect[1] + g_TkMn2StatusLabelOfs[1], TOMenuGetStatusMes(0x1A), 0);
     }
     func_00225B00();
@@ -1068,7 +1068,7 @@ void MenuStatus_WindowDraw(Task *t)
     }
     TkMn2SaveFontShade();
     TkMn2SetFontShade(0x80, 0x80, 0x80, t->openRatio >> 5);
-    func_00226290(g_TkMn2StatusWindowHeadRect[0], headY + dy, MENU_PAGE(t)->width);
+    TkMn2DrawSheetCellPlateShade(g_TkMn2StatusWindowHeadRect[0], headY + dy, MENU_PAGE(t)->width);
     TkMn2RestoreFontShade();
     for (i = 0; i < count; i++) {
         id = cmds[i];
@@ -1080,8 +1080,8 @@ void MenuStatus_WindowDraw(Task *t)
             x = g_TkMn2StatusWindowLeftPos[0] - Menu_Scale32(dx, row);
         }
         if (y < 0x1A1 && x < 0x201 && x >= -0x200) {
-            func_00226D88(x, y, 0x10);
-            func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+            TkMn2DrawShapeByKind(x, y, 0x10);
+            TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
             if (id != 0) {
                 if (kind == 1) {
                     MenuDrawChrNameOrCommand(id, x + 0xC, y + 1, 0);

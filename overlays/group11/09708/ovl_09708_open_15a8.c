@@ -19,8 +19,8 @@ int func_01B015A8(Slot80 *p)
 
     func_01B02430(D_01B02850, D_01B00C30);
     idx = p - D_01B00830;
-    D_006A3924 = &D_01B00678;
-    func_00267658(p, 0x1000, D_01B00670->parts[4], 1);
+    g_PppCurrentHeapMgr = &D_01B00678;
+    _pppStartPart(p, 0x1000, D_01B00670->parts[4], 1);
     if (idx == 0) {
         p->pose.position.x = 78.0f;
         p->pose.position.y = 0.0f;
@@ -53,16 +53,16 @@ int func_01B016B8(Slot80 *p)
     } else {
         func_01B01FC8(D_01B00C34, 0xBE, m1);
     }
-    func_002DD0B0(v0, m1[0]);
+    sceVu0CopyVector(v0, m1[0]);
     v0[1] = 0.0f;
     func_01B02158(m0, v0);
-    func_002DD0B0(m0[3], m1[3]);
+    sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = D_01B00634;
     func_01B020C8(m2, p->pose.scale[0]);
-    func_002DCE38(m0, m0, m2);
-    func_002DD0C0(&D_006A3930, m0);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B00678;
+    sceVu0MulMatrix(m0, m0, m2);
+    sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00678;
     return func_00267FA0(p, PARTICLE_STEP_CALLBACKS) == 0;
 }

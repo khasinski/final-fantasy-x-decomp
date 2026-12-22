@@ -20,7 +20,7 @@ typedef struct KeHazeArg {
     float height;
 } KeHazeArg;
 
-void func_002830A0(KeHazeArg *a);
-int func_002832F0(KeHazeArg *arg);
+void KeHaze_InitDrawRegs(KeHazeArg *a);
+int KeHaze_MkGifPk(KeHazeArg *arg);
 
 #endif

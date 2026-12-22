@@ -41,11 +41,11 @@ int func_01B01FD0(void *a0)
     func_01B027D8(D_01B04B40, D_01B00AA0 + 0x17700);
     D_01B00898 = a0;
     D_01B0089C = D_01B05E30;
-    func_002B4980(D_01B05E30);
-    func_002D02E8(D_01B0089C, 0, 1000, 0x2000);
+    op_oef2_set2(D_01B05E30);
+    op_oef2_tex_clut_cue_multi(D_01B0089C, 0, 1000, 0x2000);
     D_01B008A0 = P8ParticleConfig(D_01B0089C, 0);
-    func_002678E0(D_01B008A0, &D_01B00040);
-    func_00267A68(&D_01B008A8, D_01B008A0, D_01B00884, 0x100000);
+    _pppInitData(D_01B008A0, &D_01B00040);
+    pppInitEnv(&D_01B008A8, D_01B008A0, D_01B00884, 0x100000);
     BindParticleResources(&D_01B008A8, D_01B008A0);
     func_01B03110(D_01B00BB0, D_01B007A0, 5);
     return 1;

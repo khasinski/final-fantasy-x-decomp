@@ -27,7 +27,7 @@ void func_01B05968(void)
     st = g_state_2f0;
     s6 = g_sym_2f8;
     it = st->scene.effects.items;
-    func_002DD128(m10);
+    sceVu0UnitMatrix(m10);
     g_fn_8d70(-1, v110, 0);
 
     for (i = 1; i < g_cnt_ee8[1]; i++, it++) {
@@ -41,8 +41,8 @@ void func_01B05968(void)
             float ang;
             float r;
 
-            func_002DD318(p_m50, m10, g_fn_8c48(i));
-            func_002DD0C0(mD0, p_m50);
+            sceVu0RotMatrixY(p_m50, m10, g_fn_8c48(i));
+            sceVu0CopyMatrix(mD0, p_m50);
             g_fn_8d70(i, v120, 0);
             g_fn_c3c0(v130, v110, v120);
             ang = -v130[1] + 3.1415927f;
@@ -52,8 +52,8 @@ void func_01B05968(void)
             } else if (ang < -3.1415927f) {
                 ang += 6.2831855f;
             }
-            func_002DD318(p_m90, m10, ang);
-            func_002DCE38(p_m50, p_m90, p_m50);
+            sceVu0RotMatrixY(p_m90, m10, ang);
+            sceVu0MulMatrix(p_m50, p_m90, p_m50);
             it->pA8 = p140;
             s6 = g_fn_13e8(g_fn_8bb8(i), p_m50, mD0, s6, &p140, &it->pA0, &it->pA4, &it->planeY, &it->height);
             g_fn_92c0(i, it);
@@ -62,15 +62,15 @@ void func_01B05968(void)
             v120[1] = it->height;
             v120[2] = 0.0f;
             v120[3] = 1.0f;
-            func_002DCE08(v120, it, v120);
+            sceVu0ApplyMatrix(v120, it, v120);
             it->height = v120[1];
             it->rot[0] = 0;
             it->rot[1] = 0;
             it->rot[2] = 0;
             it->drot[0] = 0;
-            it->drot[1] = func_002B3DB0(0.08f);
-            it->drot[2] = func_002B3DB0(0.1f);
-            r = func_002B3DF8(1.0f) + 2.0f;
+            it->drot[1] = op_random(0.08f);
+            it->drot[2] = op_random(0.1f);
+            r = op_random_p(1.0f) + 2.0f;
             it->fadeDelay = 0x14;
             it->fadeFrames = 0x1E;
             it->alpha = 0x80;

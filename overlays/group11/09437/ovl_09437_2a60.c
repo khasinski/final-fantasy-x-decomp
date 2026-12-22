@@ -13,12 +13,12 @@ void func_01B02A60(u8 *s2)
     s32 f;
 
     func_01B05198(m0, m1);
-    func_002DCF48(s2 + 0x80, m1);
+    sceVu0InversMatrix(s2 + 0x80, m1);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 5.0f;
     v[3] = 1.0f;
-    func_002DCE08(s2 + 0xD0, s2 + 0x80, v);
+    sceVu0ApplyMatrix(s2 + 0xD0, s2 + 0x80, v);
     *(float *)(s2 + 0xDC) = 1.0f;
     sc = func_01B08600() * 0.001f;
     *(float *)(s2 + 0x6C) = sc;

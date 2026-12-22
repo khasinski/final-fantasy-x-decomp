@@ -7,7 +7,7 @@
 
 extern void func_01B00A68(W3Task *);
 extern void func_01B015B0(W3Task *);
-extern void func_0019FFD0(RcefMainCtx *, RcefObj *, int, int);
+extern void rcefMainKickPar(RcefMainCtx *, RcefObj *, int, int);
 
 void func_01B014E0(W3Task *t)
 {
@@ -22,9 +22,9 @@ void func_01B014E0(W3Task *t)
     o->rgba[1] = 1.0f;
     o->rgba[3] = 0.0f;
     o->rgba_vel[3] = 1.0f / (float)(D_01B01AB8 / 4);
-    func_0019FFD0(&D_00313CB0, o, 0, 3);
-    func_001A1D08(t, func_01B015B0);
-    func_001A1DF0(t, D_01B01AB8 / 4);
+    rcefMainKickPar(&D_00313CB0, o, 0, 3);
+    rcefTaskSetSeq(t, func_01B015B0);
+    rcefTaskWait(t, D_01B01AB8 / 4);
 }
 
 void func_01B015B0(W3Task *t)
@@ -33,8 +33,8 @@ void func_01B015B0(W3Task *t)
     int dur = D_01B01AB8 - (D_01B01AB8 / 4);
 
     o->rgba_vel[3] = -1.0f / (float)dur;
-    func_001A1D08(t, func_01B00A68);
-    func_001A1DF0(t, dur);
+    rcefTaskSetSeq(t, func_01B00A68);
+    rcefTaskWait(t, dur);
 }
 
 void func_01B01630(W3Task *t)
@@ -75,7 +75,7 @@ void func_01B01630(W3Task *t)
     o->rgba_vel[1] = 0.0f;
     o->rgba_vel[2] = 0.0f;
     o->rgba_vel[3] = -0.05f;
-    func_001A0000(&D_00313CB0, o, 1);
-    func_001A1D08(t, func_01B00A68);
-    func_001A1DF0(t, 20);
+    rcefObjAnimeStart(&D_00313CB0, o, 1);
+    rcefTaskSetSeq(t, func_01B00A68);
+    rcefTaskWait(t, 20);
 }

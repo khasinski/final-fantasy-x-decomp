@@ -13,7 +13,7 @@ void func_01B01298(SeededTrail *, ShapeAnimation *);
 void func_01B01D10(s32, Vec4, s32);
 float func_01B02160(s32);
 void func_01B05360(Vec4, Vec4, Vec4);
-void func_002DD968(Vec4, Vec4, Vec4, float);
+void sceVu0InterVectorXYZ(Vec4, Vec4, Vec4, float);
 void func_01B03DB8(void *, void *, void *);
 
 void ovl_09315_01b00c28(P8Task *arg0) {
@@ -44,22 +44,22 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     func_01B01250(e);
 
     func_01B01D10(0, e->control[3].f, 1);
-    e->control[3].f[1] += func_002B3DB0(5.0f);
+    e->control[3].f[1] += op_random(5.0f);
 
     sp50[0] = 0.0f;
     sp50[1] = 0.0f;
-    sp50[2] = func_002B3DF8(2.0f) + 1.0f;
+    sp50[2] = op_random_p(2.0f) + 1.0f;
     sp50[3] = 1.0f;
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
 
-    ang = w->yaw + func_002B3DB0(1.41371667f);
+    ang = w->yaw + op_random(1.41371667f);
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    func_002DD318(mat, mat, ang);
-    func_002DCE08(sp50, mat, sp50);
+    sceVu0RotMatrixY(mat, mat, ang);
+    sceVu0ApplyMatrix(sp50, mat, sp50);
 
     e->control[3].f[0] += sp50[0];
     e->control[3].f[2] += sp50[2];
@@ -67,24 +67,24 @@ void ovl_09315_01b00c28(P8Task *arg0) {
     lim = func_01B02160(0) + 5.0f;
     func_01B05360(sp40, e->control[0].f, e->control[3].f);
 
-    func_002DD128(mat);
-    func_002DD1C8(mat, mat, func_002B3DB0(1.5707964f));
-    func_002DD318(mat, mat, sp40[1]);
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, op_random(1.5707964f));
+    sceVu0RotMatrixY(mat, mat, sp40[1]);
 
     sp50[0] = 0.0f;
-    sp50[1] = func_002B3DB0(40.0f);
+    sp50[1] = op_random(40.0f);
     sp50[2] = 0.0f;
     sp50[3] = 1.0f;
-    func_002DCE08(sp50, mat, sp50);
+    sceVu0ApplyMatrix(sp50, mat, sp50);
 
-    func_002DD968(e->control[1].f, e->control[0].f, e->control[3].f, 0.33f);
+    sceVu0InterVectorXYZ(e->control[1].f, e->control[0].f, e->control[3].f, 0.33f);
     VU0_ADD_XYZ_INPLACE(e->control[1].f, sp50);
     e->control[1].f[3] = 1.0f;
     if (e->control[1].f[1] > lim) {
         e->control[1].f[1] = lim;
     }
 
-    func_002DD968(e->control[2].f, e->control[0].f, e->control[3].f, 0.66f);
+    sceVu0InterVectorXYZ(e->control[2].f, e->control[0].f, e->control[3].f, 0.66f);
     sp50[0] = -sp50[0];
     sp50[1] = -sp50[1];
     sp50[2] = -sp50[2];

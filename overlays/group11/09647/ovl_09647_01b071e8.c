@@ -28,7 +28,7 @@ int func_01B071E8(void)
     }
 
     func_002B37A0();
-    D_006A3924 = D_01B17448;
+    g_PppCurrentHeapMgr = D_01B17448;
     func_01B04E08();
 
     m[0] = &D_01B00A60;

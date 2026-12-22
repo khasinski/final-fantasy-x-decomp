@@ -48,7 +48,7 @@ typedef struct DrawCtx209F0 {
 
 extern void *g_ptr_0048;
 extern float g_mtx_0ab0[16];
-extern void *D_00303550;
+extern void *g_SgPacketPtr;
 
 extern u8 *func_002B7B20(void *, DrawCtx209F0 *);
 
@@ -87,11 +87,11 @@ void ovl_09431_01b209f0(Visit209E8 *it)
         dctx.h08 = *(u16 *)(p20 + 22);
         dctx.p3C = p20 + *(u32 *)(p20 + 12);
         dctx.w0C = 0;
-        dctx.p04 = D_00303550;
+        dctx.p04 = g_SgPacketPtr;
         dctx.rgba18 = cur->rgba24;
         dctx.d10 = 0;
         dctx.w40 = 0;
-        func_002DCE38(mtx, g_mtx_0ab0, cur->p1C + 0xA0);
+        sceVu0MulMatrix(mtx, g_mtx_0ab0, cur->p1C + 0xA0);
 
         dctx.p20 = mtx;
         dctx.p34 = g_ptr_0048;

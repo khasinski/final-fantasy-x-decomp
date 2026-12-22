@@ -31,24 +31,24 @@ extern void func_01B00CF0(W3Task *t);
 extern void func_01B01AD8(W3Task *t);
 
 extern void func_0018F170(float *v);
-extern void func_001A1460(RcefObj *o);
-extern void func_001A2C80(int chr_id, float *pos);
-extern void func_001A2CC8(float *m);
-extern void func_001A2D58(float *m);
-extern void func_001A2DD8(float *v);
-extern int func_001A3080(int chr_id, int a1);
-extern float func_001A31D0(int chr_id);
-extern float func_001A3200(float a);
-extern void func_001A33F0(int chr_id, int a1);
-extern void func_001A33F8(int chr_id, int a1);
-extern void func_001A3870(int chr_id);
-extern void func_001A3890(int chr_id, float *a1, float *a2);
-extern void func_001A39F0(int chr_id);
-extern void func_001A3A40(int chr_id, void *m, void *a2);
-extern void func_001A3BB0(int chr_id);
-extern void func_001A3DC8(int chr_id, int a1, float *m, float *rot);
-extern void func_001A41D0(int chr_id, float *out);
-extern void func_002B54E0(void *out, void *m, float *rot, float *pos);
+extern void rcefObjClearMode(RcefObj *o);
+extern void MsSetChrPos_thunk(int chr_id, float *pos);
+extern void rcefScaleMatrix100(float *m);
+extern void rcMat4fSetScale001(float *m);
+extern void rcefVecToField(float *v);
+extern int rcefGetChrElemNo(int chr_id, int a1);
+extern float rcefGetChrDir(int chr_id);
+extern float rcefAngleWrap(float a);
+extern void MsSetChrVisible_thunk(int chr_id, int a1);
+extern void rcefWeaponSetHide(int chr_id, int a1);
+extern void rcefCreateChrClut(int chr_id);
+extern void rcefCalcChrClutAddMul(int chr_id, float *a1, float *a2);
+extern void rcefDisposeChrClut(int chr_id);
+extern void rcefSetChrBaseMatrix(int chr_id, void *m, void *a2);
+extern void rcefResetChrBaseMatrix(int chr_id);
+extern void rcefCalcChrElemRotBaseMatrix(int chr_id, int a1, float *m, float *rot);
+extern void rcefGetChrFrontVec(int chr_id, float *out);
+extern void op_rt_m_yxz(void *out, void *m, float *rot, float *pos);
 
 void func_01B00DC0(W3Task *t);
 void func_01B01118(W3Task *t);
@@ -61,8 +61,8 @@ void func_01B00D00(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A1378(o, D_00313CB0.caster, 281);
-    func_001A1420(o, 256);
+    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjSetMode(o, 256);
     o->pos[0] = 5.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = 0.0f;
@@ -76,23 +76,23 @@ void func_01B00D00(W3Task *t)
     o->scale[2] = 0.08f;
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 0);
-    func_001A1D08(t, func_01B00DC0);
-    func_001A1DF0(t, 6);
+    rcefTaskSetSeq(t, func_01B00DC0);
+    rcefTaskWait(t, 6);
 }
 
 void func_01B00DC0(W3Task *t)
 {
-    func_001A1460((RcefObj *)t);
-    func_001A1D08(t, func_01B00CF0);
-    func_001A1D50(t, func_001A20D8);
+    rcefObjClearMode((RcefObj *)t);
+    rcefTaskSetSeq(t, func_01B00CF0);
+    rcefTaskCallSeq(t, func_001A20D8);
 }
 
 void func_01B00E00(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A1378(o, D_00313CB0.caster, 281);
-    func_001A1420(o, 256);
+    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjSetMode(o, 256);
     o->pos[0] = 2.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = 0.0f;
@@ -106,16 +106,16 @@ void func_01B00E00(W3Task *t)
     o->scale[2] = 0.25f;
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
-    func_001A1D08(t, func_01B00CF0);
-    func_001A1D50(t, func_001A20D8);
+    rcefTaskSetSeq(t, func_01B00CF0);
+    rcefTaskCallSeq(t, func_001A20D8);
 }
 
 void func_01B00EC8(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A1378(o, D_00313CB0.caster, 281);
-    func_001A1420(o, 256);
+    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjSetMode(o, 256);
     o->pos[0] = 2.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = 2.0f;
@@ -129,16 +129,16 @@ void func_01B00EC8(W3Task *t)
     o->scale[2] = 0.25f;
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
-    func_001A1D08(t, func_01B00CF0);
-    func_001A1D50(t, func_001A20D8);
+    rcefTaskSetSeq(t, func_01B00CF0);
+    rcefTaskCallSeq(t, func_001A20D8);
 }
 
 void func_01B00F90(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A1378(o, D_00313CB0.caster, 281);
-    func_001A1420(o, 256);
+    rcefObjAttachChr(o, D_00313CB0.caster, 281);
+    rcefObjSetMode(o, 256);
     o->pos[0] = 2.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = -2.0f;
@@ -152,15 +152,15 @@ void func_01B00F90(W3Task *t)
     o->scale[2] = 0.25f;
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 1);
-    func_001A1D08(t, func_01B00CF0);
-    func_001A1D50(t, func_001A20D8);
+    rcefTaskSetSeq(t, func_01B00CF0);
+    rcefTaskCallSeq(t, func_001A20D8);
 }
 
 void func_01B01060(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A1378(o, D_00313CB0.caster, 281);
+    rcefObjAttachChr(o, D_00313CB0.caster, 281);
     o->pos[0] = 5.0f;
     o->pos[1] = 0.0f;
     o->pos[2] = 0.0f;
@@ -174,16 +174,16 @@ void func_01B01060(W3Task *t)
     o->scale[2] = 0.15f;
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
-    func_001A1D08(t, func_01B00CF0);
-    func_001A1D50(t, func_001A20D8);
+    rcefTaskSetSeq(t, func_01B00CF0);
+    rcefTaskCallSeq(t, func_001A20D8);
 }
 
 void func_01B01118(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A13A0(o, D_00313CB0.targets[0], 0);
-    func_001A1420(o, 32);
+    rcefObjAttachChrOpt(o, D_00313CB0.targets[0], 0);
+    rcefObjSetMode(o, 32);
     o->pos[0] = 0.0f;
     o->pos[1] = -1.5f;
     o->pos[2] = 0.0f;
@@ -193,8 +193,8 @@ void func_01B01118(W3Task *t)
     o->scale[2] = 0.15f;
     o->scale[3] = 0.0f;
     rcefMainKickPar(&D_00313CB0, o, 0, 3);
-    func_001A1D08(t, func_01B00CF0);
-    func_001A1D50(t, func_001A20D8);
+    rcefTaskSetSeq(t, func_01B00CF0);
+    rcefTaskCallSeq(t, func_001A20D8);
 }
 
 void func_01B011C8(W3Task *t)
@@ -206,8 +206,8 @@ void func_01B011C8(W3Task *t)
     float s;
 
     D_01B01D10 = 0;
-    func_001A2F00(target, 0, D_01B01CE0);
-    func_001A41D0(caster, dir);
+    rcefGetChrPos(target, 0, D_01B01CE0);
+    rcefGetChrFrontVec(caster, dir);
     D_01B01CF0[0] = dir[0];
     D_01B01CF0[1] = -1.0f;
     D_01B01CF0[2] = dir[2];
@@ -218,7 +218,7 @@ void func_01B011C8(W3Task *t)
     D_01B01D00[0] = -D_01B01CF0[0] / 6.0f;
     D_01B01D00[1] = -D_01B01CF0[1] / 6.0f;
     D_01B01D00[2] = -D_01B01CF0[2] / 6.0f;
-    func_001A1D20(t, func_01B012E8);
+    rcefTaskSetSeqCont(t, func_01B012E8);
 }
 
 void func_01B012E8(W3Task *t)
@@ -232,37 +232,37 @@ void func_01B012E8(W3Task *t)
     int caster = D_00313CB0.caster;
     Chr *chr = rcefGetChrHandle(caster);
     int target = D_00313CB0.targets[0];
-    int idx = func_001A3080(target, 6);
+    int idx = rcefGetChrElemNo(target, 6);
     int ki;
 
     if (D_01B01D10 < 10) {
         if (D_01B01D10 >= 5) {
             VEC3_ADD(D_01B01CF0, D_01B01CF0, D_01B01D00);
             VEC3_ADD(D_01B01CE0, D_01B01CE0, D_01B01CF0);
-            func_001A2D58(m2);
+            rcMat4fSetScale001(m2);
             rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
-            rot[1] = func_001A31D0(target);
+            rot[1] = rcefGetChrDir(target);
             rot[0] = (float)D_01B01D10 * 0.05f;
-            func_001A2DD8(rot);
-            func_002B54E0(D_01B01C50, m2, rot, D_01B01CE0);
+            rcefVecToField(rot);
+            op_rt_m_yxz(D_01B01C50, m2, rot, D_01B01CE0);
             ki = 0x3DCCCCCD;
             VEC3_SCALE(D_01B01C50[0], D_01B01C50[0], ki);
             VEC3_SCALE(D_01B01C50[1], D_01B01C50[1], ki);
             VEC3_SCALE(D_01B01C50[2], D_01B01C50[2], ki);
-            func_001A3A40(target, D_01B01C50, 0);
+            rcefSetChrBaseMatrix(target, D_01B01C50, 0);
         }
     } else {
         if (D_01B01D10 == 10) {
             func_001A2B80(target, 73);
-            func_001A33F8(target, 0);
+            rcefWeaponSetHide(target, 0);
         }
         Ch_ElemGetMatrix(chr, 281, m0);
-        func_001A2CC8(m0);
+        rcefScaleMatrix100(m0);
         rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
-        rot[1] = func_001A3200(func_001A31D0(target) + 1.57079637f);
-        func_001A3DC8(target, idx, m1, rot);
+        rot[1] = rcefAngleWrap(rcefGetChrDir(target) + 1.57079637f);
+        rcefCalcChrElemRotBaseMatrix(target, idx, m1, rot);
         sceVu0MulMatrix(D_01B01C50, m0, m1);
-        func_001A3A40(target, D_01B01C50, D_01B01C90);
+        rcefSetChrBaseMatrix(target, D_01B01C50, D_01B01C90);
     }
     D_01B01D10++;
     if (t->frame[t->sp].count > 0) {
@@ -275,13 +275,13 @@ void func_01B012E8(W3Task *t)
         c1[2] = 0.1f;
         c1[3] = 1.0f;
         if (D_01B01D1C == 0) {
-            func_001A3870(target);
-            func_001A3890(target, c0, c1);
+            rcefCreateChrClut(target);
+            rcefCalcChrClutAddMul(target, c0, c1);
         }
-        func_001A33F0(target, 1);
-        func_001A33F8(target, 1);
-        func_001A2F00(target, 0, D_01B01CE0);
-        func_001A41D0(caster, D_01B01CF0);
+        MsSetChrVisible_thunk(target, 1);
+        rcefWeaponSetHide(target, 1);
+        rcefGetChrPos(target, 0, D_01B01CE0);
+        rcefGetChrFrontVec(caster, D_01B01CF0);
         D_01B01D00[0] = 0.0f;
         D_01B01D00[1] = 1.0f;
         D_01B01D00[2] = 0.0f;
@@ -295,7 +295,7 @@ void func_01B012E8(W3Task *t)
         D_01B01CF0[1] += 2.0f;
         D_01B01CF0[2] *= 2.5f;
         func_001A2B80(target, 72);
-        func_001A1D20(t, func_01B016C8);
+        rcefTaskSetSeqCont(t, func_01B016C8);
     }
 }
 
@@ -314,37 +314,37 @@ void func_01B016C8(W3Task *t)
         D_01B01CE0[1] = 0.0f;
         D_01B01CF0[1] = -D_01B01CF0[1];
         if (D_01B01D10 == 0) {
-            func_001A3800(target, 2);
+            rcefSetDamage(target, 2);
         }
-        func_0019FF90(&D_00313CB0, func_01B01118);
+        rcefMainCreateTask(&D_00313CB0, func_01B01118);
         D_01B01D10++;
         if (D_01B01D10 >= 3) {
             D_01B01D10 = 0;
-            func_001A1D08(t, func_01B018D0);
-            func_001A1D50(t, func_001A2148);
+            rcefTaskSetSeq(t, func_01B018D0);
+            rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
             t->frame[t->sp].count = target;
         }
     }
-    func_001A2D58(m);
+    rcMat4fSetScale001(m);
     rot[0] = rot[1] = rot[2] = rot[3] = 0.0f;
-    rot[1] = func_001A31D0(target);
-    func_001A2DD8(rot);
-    func_002B54E0(D_01B01C50, m, rot, D_01B01CE0);
+    rot[1] = rcefGetChrDir(target);
+    rcefVecToField(rot);
+    op_rt_m_yxz(D_01B01C50, m, rot, D_01B01CE0);
     ki = 0x3DCCCCCD;
     VEC3_SCALE(D_01B01C50[0], D_01B01C50[0], ki);
     VEC3_SCALE(D_01B01C50[1], D_01B01C50[1], ki);
     VEC3_SCALE(D_01B01C50[2], D_01B01C50[2], ki);
-    func_001A3A40(target, D_01B01C50, 0);
+    rcefSetChrBaseMatrix(target, D_01B01C50, 0);
 }
 
 void func_01B018D0(W3Task *t)
 {
     int target = D_00313E50;
 
-    func_001A2C80(target, D_01B01C80);
-    func_001A3BB0(target);
+    MsSetChrPos_thunk(target, D_01B01C80);
+    rcefResetChrBaseMatrix(target);
     func_001A2B80(target, 74);
-    func_001A1D08(t, func_01B01930);
+    rcefTaskSetSeq(t, func_01B01930);
 }
 
 void func_01B01930(W3Task *t)
@@ -375,15 +375,15 @@ void func_01B01930(W3Task *t)
         VEC4_SUB(c3, c2, c1);
         VEC4_SCALE(c3, c3, f);
         VEC4_ADD(c3, c3, c1);
-        func_001A3890(target, c0, c3);
+        rcefCalcChrClutAddMul(target, c0, c3);
     }
     D_01B01D10++;
     if (D_01B01D10 >= 11) {
         if (D_01B01D1C == 0) {
-            func_001A39F0(target);
+            rcefDisposeChrClut(target);
         }
-        func_001A1D08(t, func_01B01AD8);
-        func_001A1D50(t, func_001A2148);
+        rcefTaskSetSeq(t, func_01B01AD8);
+        rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
         t->frame[t->sp].count = target;
     }
 }

@@ -22,14 +22,14 @@ int ovl_09642_0cc0(int a0)
     func_01B03E80();
     func_01B04568();
     func_01B04FE8();
-    func_002B22F8(0x3400, 0x800);
+    op_vram_clear(0x3400, 0x800);
     func_01B00F00();
-    func_002B4980(g_ovl_e8a0);
+    op_oef2_set2(g_ovl_e8a0);
     func_01B03750(g_ovl_e8a0, 0, 1000);
     func_01B04018(g_ovl_e8a0, 0, 1000);
-    func_002B4980(g_ovl_1bc6ba0);
+    op_oef2_set2(g_ovl_1bc6ba0);
     func_01B04018(g_ovl_1bc6ba0, 0, 1000);
-    func_002B4980(g_ovl_1bc6ba0);
+    op_oef2_set2(g_ovl_1bc6ba0);
     func_01B04028(g_ovl_1bc6ba0, 2, 0);
     func_01B04028(g_ovl_1bc6ba0, 3, 1);
     g_ovl_8fdc = 0;

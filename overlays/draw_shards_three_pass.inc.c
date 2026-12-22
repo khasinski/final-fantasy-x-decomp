@@ -24,7 +24,7 @@ typedef struct {
     u16 pad26;
 } ShardTriangle;
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void GET_PROJECTION_MATRICES(ShardMatrix, ShardMatrix);
 extern void GET_FOG_VECTORS(ShardVec, s32 *);
 extern void PROJECT_VERTICES(void *, void *, void *, int);
@@ -225,8 +225,8 @@ void DRAW_SHARD(OmdH *mesh, OmdH *overlayMesh, ShardMatrix model, ShardMatrix no
     multiply_matrix(transform, camera, model);
     multiply_matrix(transform, screen, transform);
     VU0_LOAD_MATRIX_ROWS(transform);
-    projected = func_001038F8();
-    depth = (float *)((u8 *)func_001038F8() + 0x80000);
+    projected = Sg_PacketGetPtr();
+    depth = (float *)((u8 *)Sg_PacketGetPtr() + 0x80000);
     PROJECT_VERTICES(vertices, projected, depth, mesh->vc);
     for (left = mesh->pc; left > 0; left -= group->pc, group = (OmdPrimH *)tri) {
         tex = ((u64)group->tex0.words[1] << 32) | group->tex0.words[0];

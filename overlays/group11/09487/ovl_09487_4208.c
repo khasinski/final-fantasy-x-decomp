@@ -11,7 +11,7 @@ int func_01B04120(void)
 
 int func_01B04140(void)
 {
-    func_00173A70(4);
+    yiRenderEnable(4);
     D_01B00A80 = 1.0f;
     return 1;
 }

@@ -37,7 +37,7 @@ void func_01B04A10(P8Task *);
 void func_01B066E8(void);
 void *func_01B06578(void);
 void *func_01B070D8(s32 a0);
-s32 func_001C00A0(void *a0);
+s32 MsGetSaveChrWeaponModel(void *a0);
 void func_01B0A208(P8PObj *);
 void func_01B095D8(void *a0, s32 a1, s32 a2);
 void func_01B09338(void *a0, s32 a1, void *a2, s32 a3);
@@ -121,7 +121,7 @@ void func_01B04DC8(SceneMotion *sub, float *ang)
     s32 idx;
     s32 id;
 
-    idx = func_001C00A0(func_01B070D8(-1)) - 16425;
+    idx = MsGetSaveChrWeaponModel(func_01B070D8(-1)) - 16425;
     func_01B09C48(&D_01B0DBE0, w, D_01B00DB0[idx], 0, 0, func_01B0A208, D_01B00DC8[idx]);
     copy_vec(&w->trans.q, sub->end);
     *w->rot.f = ang[0];
@@ -280,9 +280,9 @@ void func_01B05230(P8Task *task)
             v2[2] = 0.0f;
             v2[3] = 1.0f;
             MMI_COPY_VEC_A3(v2a0, v2);
-            tmp[0] = func_002B3DB0(0.5f);
-            tmp[1] = -(func_002B3DB0(0.5f) + 1.0f);
-            t = func_002B3DB0(0.05f) + 0.05f;
+            tmp[0] = op_random(0.5f);
+            tmp[1] = -(op_random(0.5f) + 1.0f);
+            t = op_random(0.05f) + 0.05f;
             if (t < 0.025f && t > -0.025f) {
                 t = 0.05f;
             }
@@ -334,8 +334,8 @@ void func_01B05230(P8Task *task)
                                  : "$7", "memory");
                 sub->end[3] = len;
             }
-            sub->spin[0] = (func_002B3DB0(0.1f) + 0.05f) * 3.1415927f;
-            sub->spin[1] = -(func_002B3DF8(0.1f) + 0.05f) * 3.1415927f;
+            sub->spin[0] = (op_random(0.1f) + 0.05f) * 3.1415927f;
+            sub->spin[1] = -(op_random_p(0.1f) + 0.05f) * 3.1415927f;
             sub->spin[2] = 0.0f;
             sub->remaining = 40;
             task->top->fn = func_01B04EE8;

@@ -29,22 +29,22 @@ extern int character_id, target_count;
 extern void *character_handle, *targets;
 extern u8 effect_transform[], effect_group[], effect_group_data[];
 extern void op_oef2_set2(char *);
-extern int func_002D02E8(void *, u16, u16, int);
+extern int op_oef2_tex_clut_cue_multi(void *, u16, u16, int);
 extern int op_oef2_sound_cue_multi(void *, u16, u16, int);
 extern void *op_oef2_a_get(void *, int, int);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
-extern int func_001134A8(int);
-extern void func_00105018(int, int);
+extern int Ch_DataRead(int);
+extern void ChN_ReadSystemMGRPstart(int, int);
 extern int MsGetEff2Chr(int);
 extern void *MsGetChrHandle(int);
-extern void *func_001E5728(int, int *, int);
+extern void *MsGetTargetRandomList(int, int *, int);
 extern void init_transform(void *, void *);
 extern void init_group(void *, void *, int);
 
 static __inline__ void get_targets(void **out, int id, int *count)
 {
-    *out = func_001E5728(id, count, 0);
+    *out = MsGetTargetRandomList(id, count, 0);
 }
 
 static __inline__ void load_se(void **dst, void *res, int idx)
@@ -67,7 +67,7 @@ int EFFECT_SETUP(int id)
     int n;
     init_resources(&arena_start, id, &arena_second, arena_base, &effect_id, &arena_third, &arena_fourth);
     op_oef2_set2((char *)effect_set_data);
-    func_002D02E8(effect_set, 0, 1000, 0x2000);
+    op_oef2_tex_clut_cue_multi(effect_set, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(effect_set, 0, 1000, 0x2000);
     load_se(&sound_resource_0, effect_set, 0);
     load_se(&sound_resource_1, effect_set, 1);
@@ -77,8 +77,8 @@ int EFFECT_SETUP(int id)
     particle_environment.w20 = particle_data->w14;
     particle_environment.w24 = particle_data->w18;
     particle_environment.w28 = particle_data->w1C;
-    func_001134A8(0x3015);
-    func_00105018(0x3015, 1);
+    Ch_DataRead(0x3015);
+    ChN_ReadSystemMGRPstart(0x3015, 1);
     character_id = MsGetEff2Chr(effect_id);
     character_handle = MsGetChrHandle(character_id);
     get_targets(&targets, effect_id, &target_count);

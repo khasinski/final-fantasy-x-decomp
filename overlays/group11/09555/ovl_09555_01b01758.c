@@ -127,7 +127,7 @@ s32 func_01B01758(void)
     s32 idx;
     P8Task *t;
 
-    func_002B4980(D_01BEC260);
+    op_oef2_set2(D_01BEC260);
     base = D_01C510C0;
     D_01B0AAA0 = 0;
     D_01B0AAA4 = base + 0x40000;
@@ -257,7 +257,7 @@ void func_01B01C98(void)
     func_01B07FB8(0);
     obj = func_01B082E8(0);
     obj->useTransform = 1;
-    func_002DD128(obj);
-    func_002DD318(obj, obj, w->f22F0);
+    sceVu0UnitMatrix(obj);
+    sceVu0RotMatrixY(obj, obj, w->f22F0);
     copy_q(&obj->transform.q[3], &w->q1990);
 }

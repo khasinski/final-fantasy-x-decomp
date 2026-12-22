@@ -27,9 +27,9 @@ typedef struct Ctx36E0 {
 } Ctx36E0;
 
 extern void g_fn_d0f8(void *);
-extern void func_00106610(s32, float *);
-extern void func_002DCFF8(float *, float *, float *, float);
-extern s32 func_00106508(s32, float *);
+extern void Sg_LightSetColor(s32, float *);
+extern void sceVu0InterVector(float *, float *, float *, float);
+extern s32 Sg_LightSetDir(s32, float *);
 
 void ovl_09629_01b036e0(Ctx36E0 *ctx)
 {
@@ -101,25 +101,25 @@ retry:
         break;
     }
 
-    func_002DD068(tmp, o->v20, o->fB0);
-    func_002DD020(tmp, o->v00, tmp);
-    func_00106610(3, tmp);
+    sceVu0ScaleVector(tmp, o->v20, o->fB0);
+    sceVu0AddVector(tmp, o->v00, tmp);
+    Sg_LightSetColor(3, tmp);
 
-    func_002DD068(tmp, o->v40, o->fB4);
-    func_002DD020(tmp, o->v30, tmp);
-    func_00106610(2, tmp);
+    sceVu0ScaleVector(tmp, o->v40, o->fB4);
+    sceVu0AddVector(tmp, o->v30, tmp);
+    Sg_LightSetColor(2, tmp);
 
-    func_002DD068(tmp, o->vA0, o->fB4);
-    func_002DD020(tmp, o->v90, tmp);
-    func_00106610(1, tmp);
+    sceVu0ScaleVector(tmp, o->vA0, o->fB4);
+    sceVu0AddVector(tmp, o->v90, tmp);
+    Sg_LightSetColor(1, tmp);
 
-    func_002DD068(tmp, o->v80, o->fB4);
-    func_002DD020(tmp, o->v70, tmp);
-    func_00106610(0, tmp);
+    sceVu0ScaleVector(tmp, o->v80, o->fB4);
+    sceVu0AddVector(tmp, o->v70, tmp);
+    Sg_LightSetColor(0, tmp);
 
-    func_002DCFF8(tmp, o->v60, o->v50, o->fB4);
-    func_002DCEC8(tmp, tmp);
-    func_00106508(2, tmp);
+    sceVu0InterVector(tmp, o->v60, o->v50, o->fB4);
+    sceVu0Normalize(tmp, tmp);
+    Sg_LightSetDir(2, tmp);
 
     o->timer--;
 }

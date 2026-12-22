@@ -62,12 +62,12 @@ typedef struct Ovl09086Ctx_09086 {
 
 extern void (*D_01B059B0[])(float (*)[4], float *);
 
-void func_002DD038(float dst[4], float a[4], float b[4]);
-void func_002DD050(float dst[4], float a[4], float b[4]);
-void func_002DD068(float dst[4], float src[4], float s);
-void func_002DD0B0(float dst[4], float src[4]);
-void func_002DD0C0(float dst[4][4], float src[4][4]);
-void func_001A7840(void *cam, int idx, float v[4]);
+void sceVu0SubVector(float dst[4], float a[4], float b[4]);
+void sceVu0MulVector(float dst[4], float a[4], float b[4]);
+void sceVu0ScaleVector(float dst[4], float src[4], float s);
+void sceVu0CopyVector(float dst[4], float src[4]);
+void sceVu0CopyMatrix(float dst[4][4], float src[4][4]);
+void MsCameraSetRect(void *cam, int idx, float v[4]);
 
 static inline void call_update(Ovl09086Ctx_09086 *sub, void *node, u8 tick)
 {
@@ -110,25 +110,25 @@ static inline void update_base(Ovl09086Ctx_09086 *ctx)
         }
 
         D_01B059B0[node->unk14C](node->mtx60, node->unk148->vec20.f);
-        func_002DD068(tmp20, node->unk144->vec20.f, node->unk144->vec20.f[3]);
-        func_002DD068(node->mtx20[0], node->mtx60[0], tmp20[0]);
-        func_002DD068(node->mtx20[1], node->mtx60[1], tmp20[1]);
-        func_002DD068(node->mtx20[2], node->mtx60[2], tmp20[2]);
-        func_002DD0B0(node->mtx20[3], node->unk140->vec20.f);
+        sceVu0ScaleVector(tmp20, node->unk144->vec20.f, node->unk144->vec20.f[3]);
+        sceVu0ScaleVector(node->mtx20[0], node->mtx60[0], tmp20[0]);
+        sceVu0ScaleVector(node->mtx20[1], node->mtx60[1], tmp20[1]);
+        sceVu0ScaleVector(node->mtx20[2], node->mtx60[2], tmp20[2]);
+        sceVu0CopyVector(node->mtx20[3], node->unk140->vec20.f);
 
         if (parent == 0) {
             *(u_long128 *)node->unk120 = node->unk148->vec20.q;
-            func_002DD0B0(node->unk130, node->unk144->vec20.f);
-            func_002DD0C0(node->mtxE0, node->mtx60);
-            func_002DD0C0(node->mtxA0, node->mtx20);
+            sceVu0CopyVector(node->unk130, node->unk144->vec20.f);
+            sceVu0CopyMatrix(node->mtxE0, node->mtx60);
+            sceVu0CopyMatrix(node->mtxA0, node->mtx20);
         } else {
             node->unk120[0] = parent->unk120[0] + node->unk148->vec20.i[0];
             node->unk120[1] = parent->unk120[1] + node->unk148->vec20.i[1];
             node->unk120[2] = parent->unk120[2] + node->unk148->vec20.i[2];
-            func_002DD050(node->unk130, parent->unk130, node->unk144->vec20.f);
-            func_002DCE38(node->mtxE0, parent->mtxE0, node->mtx60);
-            func_002DCE38(node->mtxA0, parent->mtxA0, node->mtx20);
-            func_002DCE08(node->mtxA0[3], parent->mtxE0, node->mtx20[3]);
+            sceVu0MulVector(node->unk130, parent->unk130, node->unk144->vec20.f);
+            sceVu0MulMatrix(node->mtxE0, parent->mtxE0, node->mtx60);
+            sceVu0MulMatrix(node->mtxA0, parent->mtxA0, node->mtx20);
+            sceVu0ApplyMatrix(node->mtxA0[3], parent->mtxE0, node->mtx20[3]);
             __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(node->mtxA0[3]), "r"(parent->mtxA0[3]), "r"(node->mtxA0[3]) : "memory"); /* DEBT(ORDER) */
             __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(parent->mtxA0[3]) : "memory");
             __asm__ volatile("lqc2 $vf3, 0(%0)" : : "r"(node->mtxA0[3]) : "memory");
@@ -162,22 +162,22 @@ void func_01B0A330(Ovl09086Ctx_09086 *ctx)
         sub30.node = n->unk164;
         n->unk164->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&sub30);
 
-        func_002DCE08(v10, n->unk164->mtxA0, n->unk16C->vec20.f);
-        func_001A7840(n->unk174, 1, v10);
+        sceVu0ApplyMatrix(v10, n->unk164->mtxA0, n->unk16C->vec20.f);
+        MsCameraSetRect(n->unk174, 1, v10);
 
         if (n->unk17C & 1) {
             v0[0] = 0.0f;
             v0[1] = 0.0f;
             v0[2] = n->unk178;
             v0[3] = 1.0f;
-            func_002DCE08(v0, n->mtxA0, v0);
-            func_002DD020(v0, v10, v0);
+            sceVu0ApplyMatrix(v0, n->mtxA0, v0);
+            sceVu0AddVector(v0, v10, v0);
         } else {
-            func_002DCE08(v0, n->unk160->mtxA0, n->unk168->vec20.f);
+            sceVu0ApplyMatrix(v0, n->unk160->mtxA0, n->unk168->vec20.f);
         }
-        func_002DD038(v0, v0, n->unk150);
-        func_002DD068(v0, v0, n->unk170);
-        func_002DD020(n->unk150, n->unk150, v0);
-        func_001A7840(n->unk174, 0, n->unk150);
+        sceVu0SubVector(v0, v0, n->unk150);
+        sceVu0ScaleVector(v0, v0, n->unk170);
+        sceVu0AddVector(n->unk150, n->unk150, v0);
+        MsCameraSetRect(n->unk174, 0, n->unk150);
     }
 }

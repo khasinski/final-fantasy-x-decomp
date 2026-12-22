@@ -68,7 +68,7 @@ void func_01B03740(u8 *a0, void *a1, void *a2, void *a3) {
     vec[1] = -2000.0f;
     vec[2] = -16200.001f;
     vec[3] = 1.0f;
-    func_002DCE08(a0 + 0x2C0, mat, vec);
+    sceVu0ApplyMatrix(a0 + 0x2C0, mat, vec);
 
     *(float *)(a0 + 0x2C4) += 25.0f;
     arg.p.b = a0 + 0x120;

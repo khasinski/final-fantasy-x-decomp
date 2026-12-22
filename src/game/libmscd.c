@@ -11,8 +11,8 @@
 #undef CdSetModule
 #undef CdReadDirect
 
-int func_00162618(void) {
-    if (func_001BD360() == 0) {
+int dvd_cd_modulesize_file(void) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return func_00171E90();
@@ -34,8 +34,8 @@ int func_00162618(void) {
     return func_00171E48();
 }
 
-int func_001626D8(void) {
-    if (func_001BD360() == 0) {
+int dvd_cd_sizetbl_file(void) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return func_00171E50();
@@ -58,7 +58,7 @@ int func_001626D8(void) {
 }
 
 int dvd_cd_id_sector(void) {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return dvd_cd_id_sector_lang2();
@@ -81,7 +81,7 @@ int dvd_cd_id_sector(void) {
 }
 
 int dvd_cd_fat_sector(void) {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return dvd_cd_fat_sector_lang2();
@@ -104,7 +104,7 @@ int dvd_cd_fat_sector(void) {
 }
 
 int dvd_cd_fid_sector(void) {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return dvd_cd_fid_sector_lang2();
@@ -127,7 +127,7 @@ int dvd_cd_fid_sector(void) {
 }
 
 int dvd_cd_fat_size(void) {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return dvd_cd_fat_size_lang2();
@@ -150,7 +150,7 @@ int dvd_cd_fat_size(void) {
 }
 
 int dvd_cd_id_size(void) {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return dvd_cd_id_size_lang2();
@@ -173,7 +173,7 @@ int dvd_cd_id_size(void) {
 }
 
 int dvd_cd_fid_size(void) {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return dvd_cd_fid_size_lang2();
@@ -196,7 +196,7 @@ int dvd_cd_fid_size(void) {
 }
 
 int dvd_cd_fat_data_size(void) {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         switch (FFXGetLang()) {
         case 2:
             return dvd_cd_fat_data_size_lang2();
@@ -583,8 +583,8 @@ int cd_CheckDisk(void)
     return 1;
 }
 
-int func_00255CF8(u8 *dst, u8 *src, int len, int buf);
-int func_00255EC8(u8 *dst, u8 *src, int len, int buf);
+int sa_meth01dec_split(u8 *dst, u8 *src, int len, int buf);
+int sa_meth02dec_split(u8 *dst, u8 *src, int len, int buf);
 
 void cd_decode_data(CdReadRequest *rec)
 {
@@ -612,10 +612,10 @@ void cd_decode_data(CdReadRequest *rec)
         dst++;
         switch (*dst) {
         case 1:
-            func_00255CF8(dst, p, rem, g_CdReadBuffer);
+            sa_meth01dec_split(dst, p, rem, g_CdReadBuffer);
             break;
         case 2:
-            func_00255EC8(dst, p, rem, g_CdReadBuffer);
+            sa_meth02dec_split(dst, p, rem, g_CdReadBuffer);
             break;
         }
     }
@@ -648,7 +648,7 @@ void _mscd_yiAssert(int a, char *b, char *c, ...) __asm__("yiAssert");
 int CDfileSize_PC(int a);
 void hdd_head_reset(void);
 int hdd_head_init(void);
-int func_00166458(void);
+int hdd_unmount_dev(void);
 int hdd_mount_flg_get(void);
 void read_chgname_init(void);
 void pc_fat_index_filename_set(void);
@@ -1233,7 +1233,7 @@ void CdEnvInit(int mode)
         switch (sceCdGetDiskType()) {
         case 0x12:
         case 0x13:
-            if (func_001663A0() == 0) {
+            if (hdd_mount_dev() == 0) {
                 _mscd_g_CdFatLoadedFromHdd = 1;
                 fd = sceOpen(g_HddCdromMdgPath, 1);
                 if (fd < 0) {
@@ -1291,7 +1291,7 @@ void CdEnvInit(int mode)
                 }
                 sceClose(fd);
                 FlushCache(0);
-                func_00166458();
+                hdd_unmount_dev();
             } else {
                 _mscd_yiAssert(1, g_HddErrAssertTag, g_HddMountErrMsg);
                 BREAK();
@@ -1347,11 +1347,11 @@ void CdEnvInit(int mode)
                 }
             }
             CdSetModule(1);
-            sz = CDfileSize_CD(func_001626D8());
+            sz = CDfileSize_CD(dvd_cd_sizetbl_file());
             Sg_MemSetAlign(0x40);
             sz += 0x7FF;
             g_CdPackedSizes = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x78D);
-            while (CdReadDirect(cd_file_sector(func_001626D8()), sz, (int)g_CdPackedSizes, &_mscd_g_CdDefaultReadMode_v) == 0) {
+            while (CdReadDirect(cd_file_sector(dvd_cd_sizetbl_file()), sz, (int)g_CdPackedSizes, &_mscd_g_CdDefaultReadMode_v) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(1) != 2);
@@ -1360,11 +1360,11 @@ void CdEnvInit(int mode)
                 TkSyncV(0);
             }
 
-            sz = CDfileSize_CD(func_00162618());
+            sz = CDfileSize_CD(dvd_cd_modulesize_file());
             Sg_MemSetAlign(0x40);
             sz += 0x7FF;
             *(void **)((u8 *)&g_CdDecodeWork + 4) = user_malloc(sz & 0xFFFFF800U, 10, (char *)g_CdSrcFileName, 0x79C);
-            while (CdReadDirect(cd_file_sector(func_00162618()), sz, *(int *)((u8 *)&g_CdDecodeWork + 4), &_mscd_g_CdDefaultReadMode_v) == 0) {
+            while (CdReadDirect(cd_file_sector(dvd_cd_modulesize_file()), sz, *(int *)((u8 *)&g_CdDecodeWork + 4), &_mscd_g_CdDefaultReadMode_v) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(1) != 2);
@@ -1657,7 +1657,7 @@ void printf_init_over(int on)
         g_PrintfMaskString[0] = 0;
         g_PrintfMaskMode = 0;
         g_PrintfInitDone = 1;
-        func_00171568((void (*)(void))sa_printf); /* DEBT(CAST): prototype of func_00171568 takes void (*)(void) */
+        printf_hook_set((void (*)(void))sa_printf); /* DEBT(CAST): prototype of printf_hook_set takes void (*)(void) */
         FlushCache(0);
         FlushCache(2);
     }
@@ -1668,7 +1668,7 @@ void func_00165B00(void) {
 }
 
 void printf_cut(void) {
-    func_00171568(func_00165B00);
+    printf_hook_set(func_00165B00);
     FlushCache(0);
     FlushCache(2);
 }

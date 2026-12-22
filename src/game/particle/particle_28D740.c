@@ -738,7 +738,7 @@ void pppKeMdlTfd3Draw(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx)
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
             g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0,
@@ -805,7 +805,7 @@ void pppKeMdlTfdUv3Draw(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx)
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
             g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(

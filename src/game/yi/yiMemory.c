@@ -5,10 +5,10 @@
 #include "ffx/yi_scene_ext.h"
 #include "ffx/field_particle.h"
 
-void *func_0011D420(s32 size, s32 align, u8 *name, s32 line);
+void *user_mallocD(s32 size, s32 align, u8 *name, s32 line);
 
 extern char g_YiMemoryDebugDecFmt[];
-void func_0017DB20(void) {
+void yiMemoryPrintConstants(void) {
     func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
     func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
     func_002EF240(g_YiMemoryDebugDecFmt, 0x40);
@@ -29,7 +29,7 @@ void *yiMalloc64(int size) {
 }
 
 void *yiMallocD(int size) {
-    return func_0011D420(size, 0xC, g_YiMemorySrcFileName, -1);
+    return user_mallocD(size, 0xC, g_YiMemorySrcFileName, -1);
 }
 
 void *yiMallocQuiet(int size) {

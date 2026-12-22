@@ -15,7 +15,7 @@ extern void fn_04f0(void);
 
 int ovl_09097_03f0(void)
 {
-    if (func_0029B830(1) != 0) {
+    if (op_et_cue_busy_check(1) != 0) {
         return 0;
     }
     if (fn_0590() != 1) {

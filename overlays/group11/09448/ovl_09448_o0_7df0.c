@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 extern void func_01B08398(void *);
 extern void func_01B084B8(void *);
-extern void func_00173A38(int *);
+extern void yiSetFogColor(int *);
 
 void func_01B07DF0(register EgoIter *it)
 {
@@ -98,19 +98,19 @@ void func_01B07DF0(register EgoIter *it)
         : "r"(col), "r"(obj->currentAmbient), "r"(obj->originalAmbient)
         : "memory"
     );
-    func_00173A38(col);
+    yiSetFogColor(col);
     if ((obj->flags & 2) != 0) {
         if (obj->currentColor[0] < obj->darkThreshold &&
             obj->currentColor[1] < obj->darkThreshold &&
             obj->currentColor[2] < obj->darkThreshold) {
-            func_00173A90(1);
+            yiRenderDisable(1);
             obj->flags &= ~2;
         }
     } else {
         if (obj->currentColor[0] >= obj->darkThreshold &&
             obj->currentColor[1] >= obj->darkThreshold &&
             obj->currentColor[2] >= obj->darkThreshold) {
-            func_00173A70(1);
+            yiRenderEnable(1);
             obj->flags |= 2;
         }
     }

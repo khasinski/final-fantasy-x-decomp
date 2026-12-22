@@ -77,7 +77,7 @@ void ovl_09328_1040(Flight *s1)
 
     if (s0 != 0) {
         func_01B04090(&D_01B06528, s0, 0, 0, 0, D_01B04650, 0.12f);
-        func_002DD0B0(&s0->trans, &s1->target);
+        sceVu0CopyVector(&s0->trans, &s1->target);
         s0->param.chr = func_01B01520(s1->index);
         func_01B011C0(s1);
     }

@@ -273,7 +273,7 @@ int MsUseItem(int id, BattleCommand *e, int v) {
     return n;
 }
 
-int func_001D9730(int id, int sub)
+int MsCheckNoInputCue(int id, int sub)
 {
     int n = D_003172F0.commandQueue.inputCount;
     GsEnt8 *p = D_003172F0.ent8;
@@ -421,7 +421,7 @@ int MsDeleteInputCue(int id, int idx, int a2, int flag)
                     chr->params.ctb += MsGetNextCTB(chr, chr->fAA8, chr->params.statusTurns[BTL_HASTE], chr->params.statusTurns[BTL_SLOW]);
                     MsCheckStatusAfterAction(id, chr);
                     MsUseChrMpLimit(id);
-                    if (a2 != 0 && ((chr->params.statusFlags >> 3) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->fAB8 == 0) {
+                    if (a2 != 0 && ((chr->params.statusFlags >> BTL_ST_POISON) & 1) && chr->condition.bytes.death == 0 && chr->participation.bytes.active != 0 && *(u8 *)&chr->fAB8 == 0) {
                         D_003172F0.f2114 = id;
                     }
                 }
@@ -931,7 +931,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
                 int val = ((u32)(d->params.maxHp * d->params.regenCounter) >> 8) + 100;
                 if (val > 0) {
                     d->captureOnDeath = 0;
-                    if ((d->params.statusFlags >> 1) & 1) {
+                    if ((d->params.statusFlags >> BTL_ST_ZOMBIE) & 1) {
                         d->actionSourceId = i;
                         MsSubHP(i, d, val, val, 0, 1, d->regenDamageFlag != 0 ? 0x81 : 1);
                         MsSetChrWeak(i, -1);
@@ -965,22 +965,22 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
         }
     }
 
-    if (((c->params.statusFlags2 >> 11) & 1) && !((c->params.autoStatus.flags2 >> 11) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_DEFEND) & 1) && !((c->params.autoStatus.flags2 >> 11) & 1)) {
         c->params.statusFlags2 &= ~0x800;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> 12) & 1) && !((c->params.autoStatus.flags2 >> 12) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_GUARD) & 1) && !((c->params.autoStatus.flags2 >> 12) & 1)) {
         c->params.statusFlags2 &= ~0x1000;
     }
-    if (((c->params.statusFlags2 >> 13) & 1) && !((c->params.autoStatus.flags2 >> 13) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) && !((c->params.autoStatus.flags2 >> 13) & 1)) {
         c->params.statusFlags2 &= ~0x2000;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> 6) & 1) && !((c->params.autoStatus.flags2 >> 6) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) && !((c->params.autoStatus.flags2 >> 6) & 1)) {
         c->params.statusFlags2 &= ~0x40;
         MsStatusEndMotion(id, c);
     }
-    if (((c->params.statusFlags2 >> 7) & 1) && !((c->params.autoStatus.flags2 >> 7) & 1)) {
+    if (((c->params.statusFlags2 >> BTL_ST2_BOOST) & 1) && !((c->params.autoStatus.flags2 >> 7) & 1)) {
         c->params.statusFlags2 &= ~0x80;
     }
 
@@ -988,7 +988,7 @@ int MsCheckStatusBeforeAction(int id, BtlChr *c)
     return 0;
 }
 
-int func_001DB3B8(BtlChr *c) {
+int MsCheckRegenBeforeAction(BtlChr *c) {
     int a = 0;
     int b = 0;
     int i;
@@ -996,7 +996,7 @@ int func_001DB3B8(BtlChr *c) {
         for (i = 0; i < 31; i++) {
             BtlChr *d = MsGetChr(i);
             if (d->participation.bytes.active != 0 && d->params.statusTurns[BTL_REGEN] != 0 && (int)((u32)(d->params.maxHp * d->params.regenCounter) >> 8) + 100 > 0) {
-                if ((d->params.statusFlags >> 1) & 1) {
+                if ((d->params.statusFlags >> BTL_ST_ZOMBIE) & 1) {
                     b++;
                 } else {
                     a++;
@@ -1115,7 +1115,7 @@ void MsDefenseStartProcess(void)
                 MsAddPoint(c->positionOverride, pos0, posMid);
                 MsVectorRect2Polar(pos2, c->positionOverride, &c->f1D4[3], 0, 0);
                 MsSetDirThetaMode(c);
-                MsSetMotion(i, ((c->params.statusFlags2 >> 13) & 1) ? 0x3D : 0x3C, 0, 0, 1, 0, 0);
+                MsSetMotion(i, ((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) ? 0x3D : 0x3C, 0, 0, 1, 0, 0);
                 if (MsCheckSetMotion(MsGetChr(s2), 0)) {
                     MsSetMotion(s2, 0x34, 0, 0, 1, 0, 0);
                 }
@@ -1167,7 +1167,7 @@ void MsDefensePosOff(BtlChr *c)
 
 int MsCheckDefenseMotion(BtlChr *c)
 {
-    if ((c->params.statusFlags2 >> 11 & 1) || (c->params.statusFlags2 >> 13 & 1) || (c->params.statusFlags2 >> 6 & 1)) {
+    if ((c->params.statusFlags2 >> BTL_ST2_DEFEND & 1) || (c->params.statusFlags2 >> BTL_ST2_SENTINEL & 1) || (c->params.statusFlags2 >> BTL_ST2_SHIELD & 1)) {
         return 1;
     }
     return 0;

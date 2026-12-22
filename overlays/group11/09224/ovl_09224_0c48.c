@@ -17,16 +17,16 @@ void ovl_09224_0c48(Flight *flight)
             break;
         }
         func_01B04F48(&p->animation, *func_01B04110(&D_01B06078, 1));
-        func_002DD0B0(&p->pos.x, &flight->pos);
-        p->pos.x += func_002B3DB0(1.0f);
-        p->pos.y += func_002B3DB0(1.0f);
-        p->pos.z += func_002B3DB0(1.0f);
-        p->velocity[0] = (func_001ACED8() - 1.5f) * 0.5f;
-        p->velocity[1] = (func_001ACED8() - 1.5f) * 0.5f;
-        p->velocity[2] = (func_001ACED8() - 1.5f) * 0.5f;
+        sceVu0CopyVector(&p->pos.x, &flight->pos);
+        p->pos.x += op_random(1.0f);
+        p->pos.y += op_random(1.0f);
+        p->pos.z += op_random(1.0f);
+        p->velocity[0] = (frnd() - 1.5f) * 0.5f;
+        p->velocity[1] = (frnd() - 1.5f) * 0.5f;
+        p->velocity[2] = (frnd() - 1.5f) * 0.5f;
         p->rotZ = 0;
         {
-            float sz = (func_002B3DF8(0.5f) + 1.0f) * 0.05f;
+            float sz = (op_random_p(0.5f) + 1.0f) * 0.05f;
             p->endColor.rgba[3] = 0;
             p->life = 16;
             p->colorDuration = 16;
@@ -42,7 +42,7 @@ void ovl_09224_0da0(Flight *flight)
     float ang;
 
     func_01B03B80(&D_01B06078, s1, 1, 0, 0, D_01B04120, 0.03f);
-    func_002DD0B0(s1->trans.f, &flight->target);
+    sceVu0CopyVector(s1->trans.f, &flight->target);
     ang = D_01B060C0[0].rot.v.y + 3.1415927f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;

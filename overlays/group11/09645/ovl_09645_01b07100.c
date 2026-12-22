@@ -62,14 +62,14 @@ extern u8 D_01B150A0[];
 extern void *D_01B150CC;
 
 struct Chr;
-extern void *func_00102B98(s32 id);
-extern s8 func_001108B8(struct Chr *chr, int v);
-extern void func_00110378(void *);
+extern void *Ch_Allocate(s32 id);
+extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
+extern void Ch_ResetMotion(void *);
 extern int func_00110718(void *, s32);
 extern void func_00110830(void *, void *);
-extern void func_001051A0(void *, s32, s32);
-extern void func_00110A88(void *, s32);
-extern void func_00298F38(void *);
+extern void Ch_SetSysMotion(void *, s32, s32);
+extern void Ch_MotionSetHokan(void *, s32);
+extern void op_et_bindeff(void *);
 
 extern void func_01B0EC30(void *);
 extern void func_01B0E1B0(void *);
@@ -100,19 +100,19 @@ again:
         goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
 
     case 0x36:
-        func_00105050(0x300F, 1);
-        D_01B00BAC = func_00102B98(0x300F);
-        func_001108B8(D_01B00BAC, 0);
-        func_00110378(D_01B00BAC);
-        func_00110648(D_01B00BAC, 0);
+        ChN_ReadSystemMGRP(0x300F, 1);
+        D_01B00BAC = Ch_Allocate(0x300F);
+        Ch_SetShadowMode(D_01B00BAC, 0);
+        Ch_ResetMotion(D_01B00BAC);
+        Ch_EnClip(D_01B00BAC, 0);
         func_00110718(D_01B00BAC, 1);
         func_00110830(D_01B00BAC, D_01B020B0);
         D_01B02680.f20 = 100.0f;
         D_01B02680.f24 = 0.0f;
         D_01B02680.f28 = -50.0f;
         func_00110718(D_01B00BAC, 0);
-        func_001051A0(D_01B00BAC, 1, 0xB2);
-        func_00110A88(D_01B00BAC, 0);
+        Ch_SetSysMotion(D_01B00BAC, 1, 0xB2);
+        Ch_MotionSetHokan(D_01B00BAC, 0);
         msg[0] = s5;
         msg[1] = &D_01B01F80;
         func_01B0EC30(msg);
@@ -120,9 +120,9 @@ again:
         s5->f24 = 3.0f;
         s5->f28 = 0.0f;
         s5->f2C = 0.0f;
-        func_001B5810(D_01B00740, 1);
-        func_001051A0(D_01B02400, 1, 0xC9);
-        func_00110A88(D_01B02400, 0);
+        MsSetChrVisible(D_01B00740, 1);
+        Ch_SetSysMotion(D_01B02400, 1, 0xC9);
+        Ch_MotionSetHokan(D_01B02400, 0);
         func_00110830(D_01B02400, D_01B024C0);
         D_01B02410.f2C *= 4.0f;
         s5->w29F8 = 0;
@@ -135,7 +135,7 @@ again:
         msg[0] = s5->fDA0;
         msg[1] = D_01B00B30;
         func_01B0E1B0(msg);
-        func_002DD0B0(s5->fDC0, D_01B00BB0);
+        sceVu0CopyVector(s5->fDC0, D_01B00BB0);
         tmp = s5->fDC0[1] - 3.5f;
         msg[0] = s5->fDD0;
         msg[1] = D_01B00B30;
@@ -199,8 +199,8 @@ again:
         D_01B01F80.f20 = D_01B02410.f20 * 2.0f;
         D_01B01F80.f28 = D_01B02410.f28 * 15.0f;
         D_01B01F80.f24 = D_01B02410.f24 * -317.0f;
-        func_001051A0(D_01B00BAC, 1, 0xB1);
-        func_00110A88(D_01B00BAC, 0);
+        Ch_SetSysMotion(D_01B00BAC, 1, 0xB1);
+        Ch_MotionSetHokan(D_01B00BAC, 0);
         s5->w29F8 = 0;
         se0 = &D_01B02AF0[0];
         se5 = &D_01B02AF0[5];
@@ -226,7 +226,7 @@ again:
         msg[0] = se5;
         msg[1] = (void *)0;
         func_01B12460(msg);
-        func_002D02E8(D_01B00730, 0xC, 0xC, 2);
+        op_oef2_tex_clut_cue_multi(D_01B00730, 0xC, 0xC, 2);
         s5->w29E8++;
         s5->f29F0 = 0.0f;
     }
@@ -247,7 +247,7 @@ again:
         break;
 
     case 0x46:
-        func_00298F38(D_01B02400);
+        op_et_bindeff(D_01B02400);
         D_01B00B2C = 0x50;
         s5->w29E8++;
         s5->f29F0 = 0.0f;
@@ -260,8 +260,8 @@ again:
             break;
         }
         D_01B00B2C = 0x6E;
-        func_001051A0(D_01B02400, 1, 0xC8);
-        func_00110A88(D_01B02400, 0);
+        Ch_SetSysMotion(D_01B02400, 1, 0xC8);
+        Ch_MotionSetHokan(D_01B02400, 0);
         se1 = &D_01B02AF0[1];
         msg[0] = se1;
         msg[1] = D_01B00B30;
@@ -288,7 +288,7 @@ again:
         D_01B00B2C = 0x2710;
         s5->w29E8++;
     case 0x2711:
-        func_00110378(D_01B02400);
+        Ch_ResetMotion(D_01B02400);
         arg1 = p2830;
         func_01B0A900(&arg1);
         arg2 = p2830;

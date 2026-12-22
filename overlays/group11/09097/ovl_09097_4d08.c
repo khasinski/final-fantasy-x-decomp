@@ -11,7 +11,7 @@ extern s32 D_01B0A19C;
 extern ShapeDrawParams D_01B002F0;
 
 void func_01B02600(Mtx44 m1, Mtx44 m2);
-void *func_002CD590(void *p, ShapeDrawParams *ctx);
+void *op_shape_draw(void *p, ShapeDrawParams *ctx);
 
 static inline void add_rot(float *r, float d)
 {
@@ -36,7 +36,7 @@ void func_01B04D08(void)
     s32 i;
     s32 active;
 
-    if (func_0011ABB8() != 0) {
+    if (Sg_GetPause() != 0) {
         return;
     }
 
@@ -44,7 +44,7 @@ void func_01B04D08(void)
     func_01B02600(mtx1, mtx2);
     ctx = &D_01B002F0;
     ctx->matrix = mtx3;
-    func_002DD128(mtx0);
+    sceVu0UnitMatrix(mtx0);
 
     active = 0;
     for (i = 0; i < D_01B0A198; i++, p++) {
@@ -65,7 +65,7 @@ void func_01B04D08(void)
         }
 
         if (p->flags & 2) {
-            func_002DD998(p->acceleration, p->acceleration, p->accelerationScale);
+            sceVu0ScaleVectorXYZ(p->acceleration, p->acceleration, p->accelerationScale);
         }
 
         VU0_ADD_XYZ_INPLACE(p->velocity, p->acceleration);
@@ -90,17 +90,17 @@ void func_01B04D08(void)
 
         add_rot(&p->angle, p->angularVelocity);
 
-        func_002DD1C8(mtx3, mtx0, p->angle);
-        func_002DCE08(mtx3[3], mtx2, p->pos);
+        sceVu0RotMatrixZ(mtx3, mtx0, p->angle);
+        sceVu0ApplyMatrix(mtx3[3], mtx2, p->pos);
 
         ctx->secondMatrix = 0;
         if (p->flags & 1) {
-            func_002DD0C0(mtx4, mtx3);
+            sceVu0CopyMatrix(mtx4, mtx3);
             mtx4[3][2] += p->zOffset;
-            func_002DCE38(mtx4, mtx1, mtx4);
+            sceVu0MulMatrix(mtx4, mtx1, mtx4);
             ctx->secondMatrix = mtx4;
         }
-        func_002DCE38(mtx3, mtx1, mtx3);
+        sceVu0MulMatrix(mtx3, mtx1, mtx3);
 
         if (p->colorDuration > 0) {
             s32 cur = p->colorFrame;
@@ -127,7 +127,7 @@ void func_01B04D08(void)
                 draw = p->animation.playing;
             }
             if (draw == 1) {
-                ctx->packet = func_002CD590((u8 *)data + entry->offset, ctx);
+                ctx->packet = op_shape_draw((u8 *)data + entry->offset, ctx);
             } else {
                 p->life = 1;
             }

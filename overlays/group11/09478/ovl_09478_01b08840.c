@@ -26,7 +26,7 @@ void func_01B08840(void)
     func_01B09A38(-1, 1);
     func_01B09B78(1);
     func_01B09C30(1);
-    func_001CE9A8(0);
+    MsEffectCameraEnd(0);
     func_01B0D768();
     s0->cleanedUp = 1;
 }

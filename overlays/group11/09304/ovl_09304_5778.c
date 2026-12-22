@@ -29,15 +29,15 @@ void ovl_09304_5778(P8Task *t)
     if (o->delay == 0) {
         MMI_COPY_VEC_A3(tmp, o->object.trans.f);
     } else {
-        func_002DD020(tmp, o->object.trans.f, o->velocity);
+        sceVu0AddVector(tmp, o->object.trans.f, o->velocity);
     }
 
-    func_002DD038(tmp, tmp, o->target);
+    sceVu0SubVector(tmp, tmp, o->target);
     if (vu0_vec3_len(tmp) > o->speed) {
         if (o->delay == 0) {
             o->delay = -1;
         } else {
-            func_002DD020(o->object.trans.f, o->object.trans.f, o->velocity);
+            sceVu0AddVector(o->object.trans.f, o->object.trans.f, o->velocity);
         }
         if (o->onMove != 0) {
             o->onMove(o);
@@ -62,7 +62,7 @@ void ovl_09304_5778(P8Task *t)
 
     if (o->flags & 1) {
         float s;
-        func_002DD128(mat);
+        sceVu0UnitMatrix(mat);
         s = o->trailScale;
         mat[10] = s;
         mat[5] = s;

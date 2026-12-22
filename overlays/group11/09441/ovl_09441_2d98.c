@@ -4,8 +4,8 @@ extern int D_01B093BC;
 
 u8 *func_001E4F58(int a0, int *a1);
 int func_01B030D8(int a0);
-void func_001E4CD0(int a0);
-void func_001E4D50(int a0);
+void MsEffectChrMotionOut(int a0);
+void MsEffectChrMotionIn(int a0);
 
 void func_01B02D98(void)
 {
@@ -29,7 +29,7 @@ void func_01B02DC0(void)
     for (i = 0; i < count; i++) {
         u8 c = list[i];
         if (c != id) {
-            func_001E4CD0(c);
+            MsEffectChrMotionOut(c);
         }
     }
 }
@@ -46,7 +46,7 @@ void func_01B02E40(void)
     for (i = 0; i < count; i++) {
         u8 c = list[i];
         if (c != id) {
-            func_001E4D50(c);
+            MsEffectChrMotionIn(c);
         }
     }
 }

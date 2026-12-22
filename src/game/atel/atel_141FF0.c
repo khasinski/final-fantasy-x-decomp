@@ -227,7 +227,7 @@ int AtelRegistSignal(int a, int b, int c, int d, int e) {
     return AtelRegistSignal2(&r);
 }
 
-int func_00142560(AtelSignalRequest *r) {
+int AtelRegistSignal2WithoutSameLevel(AtelSignalRequest *r) {
     AtelSignal *n;
 
     if (r->receiver == 0xFFFF) {
@@ -249,10 +249,10 @@ int func_001425E0(int a, int b, int c, int d, int e) {
     r.kind = c;
     r.level = d;
     r.entry = e;
-    return func_00142560(&r);
+    return AtelRegistSignal2WithoutSameLevel(&r);
 }
 
-int func_00142610(AtelSignalRequest *r) {
+int AtelRegistSignal2WithoutSameTag(AtelSignalRequest *r) {
     AtelSignal *n;
 
     if (r->receiver == 0xFFFF) {
@@ -274,7 +274,7 @@ int AtelRegistSignalWithoutSameTag(int a, int b, int c, int d, int e) {
     r.kind = c;
     r.level = d;
     r.entry = e;
-    return func_00142610(&r);
+    return AtelRegistSignal2WithoutSameTag(&r);
 }
 
 void AtelReplyToReqSw(Actor *a, AtelSignal *n) {
@@ -567,7 +567,7 @@ void AtelExecReturnForce2(int id, int b, int c) {
     }
 }
 
-void func_00142FF0(int id, float *px, float *py, float *pz) {
+void Atel_GetEventActorPos(int id, float *px, float *py, float *pz) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     ActorState *st;
 
@@ -607,7 +607,7 @@ void Atel_GetEventActorRot(int id, float *a, float *b, float *c) {
     AtelSetCurrentCtrl(old);
 }
 
-int func_00143170(int v) {
+int AtelSetBattleStatus(int v) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
 
     D_0058E3D8->f210.b.b0 = (v != 0);

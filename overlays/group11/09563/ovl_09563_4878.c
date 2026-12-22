@@ -19,10 +19,10 @@ int func_01B04878(int a0) {
     func_01B04498(p, 0x20EE);
     func_01B00CB8(D_01CAC030);
     D_01B06FC0 = D_01BE4940;
-    func_002B4980(D_01BE4940);
+    op_oef2_set2(D_01BE4940);
     func_01B01A08(0);
     func_01B01D10(0);
-    func_001CE9A8(0);
+    MsEffectCameraEnd(0);
     D_01B07CD4 = 0;
     D_01B06FC4 = D_01B06FC8 = 0;
     D_01B06FCC = D_01B06FD0 = D_01B06FD4 = D_01B06FD8 = D_01B06FDC = D_01B06FE0 = D_01B06FE4 = D_01B06FE8 = -1;

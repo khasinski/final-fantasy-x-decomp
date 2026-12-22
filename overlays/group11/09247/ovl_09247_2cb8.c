@@ -82,12 +82,12 @@ void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
     {
         u8 *p020 = obj->s020;
         u8 *p080;
-        func_002DD0B0(&obj->f070, a1);
+        sceVu0CopyVector(&obj->f070, a1);
         f20 = 1.0f;
         p080 = obj->s080;
-        obj->f070 += (func_001ACED8() - 1.49f) * 70.0f;
+        obj->f070 += (frnd() - 1.49f) * 70.0f;
         obj->f074 -= 0.2f;
-        obj->f078 += (func_001ACED8() - 1.49f) * 70.0f;
+        obj->f078 += (frnd() - 1.49f) * 70.0f;
         obj->f07C = f20;
 
         u.p.f0 = obj->s0B0;
@@ -126,7 +126,7 @@ void func_01B02CB8(Obj9247 *obj, void *a1, int a2, int a3, int a4)
         obj->f048 = 0.0f;
         obj->f044 = -200.0f;
 
-        obj->f488 = func_001ACED8() - 0.99f;
+        obj->f488 = frnd() - 0.99f;
 
         u.p.f0 = p080;
         u.p.f4 = D_01B00C38;

@@ -10,9 +10,9 @@ extern u8 D_01B00A70[];
 extern s32 D_01B00AA4;
 extern u8 D_01B00BB8[];
 
-extern void func_00110550(void *, s32);
-extern void func_00110558(void *, s32);
-extern void func_00110810(void *, s32);
+extern void Ch_SetMotionType(void *, s32);
+extern void Ch_SetFieldMode(void *, s32);
+extern void Ch_SetGravMode(void *, s32);
 extern void func_01B03808(void *, void *, void *);
 extern void func_01B011D8(void *);
 extern void func_01B03858(void *);
@@ -22,11 +22,11 @@ extern void *Ch_Allocate(int);
 s32 func_01B01C20(void) {
     D_01B00AA4 = 0;
     if (D_01B006A8 == 0) {
-        func_00105050(0x3015, 1);
+        ChN_ReadSystemMGRP(0x3015, 1);
         D_01B006A8 = Ch_Allocate(0x3015);
-        func_00110550(D_01B006A8, 1);
-        func_00110558(D_01B006A8, 1);
-        func_00110810(D_01B006A8, 0);
+        Ch_SetMotionType(D_01B006A8, 1);
+        Ch_SetFieldMode(D_01B006A8, 1);
+        Ch_SetGravMode(D_01B006A8, 0);
     }
     D_01B009E0[0] = D_01B00798;
     D_01B009E0[1] = D_01B00798;

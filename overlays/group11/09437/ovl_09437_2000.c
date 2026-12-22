@@ -17,12 +17,12 @@ extern void *func_01B03630(int);
 void func_01B01F90(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
-    w->w1F14 = func_00297C28(func_01B03630(-1), 0, 0, 0, 0, 0, 0);
+    w->w1F14 = op_et_weapon_afterimage(func_01B03630(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01FE0(void)
 {
     Ovl09494Work_09437 *w = D_01B0A310;
-    func_00297CE8(w->w1F14);
+    op_et_weapon_afterimage_fade(w->w1F14);
     w->w1F14 = -1;
 }

@@ -44,9 +44,9 @@ void TkMenuWorldMapWindowSetWord68(int a);
 void MenuWorldMap_CloseWindow(void);
 extern char g_TOMenuWorldMapSeqScene30[];
 
-/* 8-byte rows (4 x u16) copied by func_00227FD8 */
+/* 8-byte rows (4 x u16) copied by TkSetLegendAbility */
 extern u16 g_TkLegendAbilitySetsChr0[][4], g_TkLegendAbilitySetsChr1[][4], g_TkLegendAbilitySetsChr2[][4], g_TkLegendAbilitySetsChr3[][4], g_TkLegendAbilitySetsChr4[][4], g_TkLegendAbilitySetsChr5[][4], g_TkLegendAbilitySetsChr6[][4], g_TkLegendAbilitySetsChr7[][4], g_TkLegendAbilitySetsChr8[][4], g_TkLegendAbilitySetsChr9[][4], g_TkLegendAbilitySetsChr10[][4], g_TkLegendAbilitySetsChr11[][4], g_TkLegendAbilitySetsChr12[][4], g_TkLegendAbilitySetsChr13[][4], g_TkLegendAbilitySetsChr14[][4], g_TkLegendAbilitySetsChr15[][4], g_TkLegendAbilitySetsChr16[][4], g_TkLegendAbilitySetsChr17[][4];
-SaveEquipment *TkSetLegendAbility(int id);
+SaveEquipment *TkFindLegendWeapon(int id);
 
 int TkCdReadSync(int v);
 void TkCdReadNB(int group, int file, void *dest);
@@ -83,10 +83,10 @@ extern s16 g_TOChrPlateApBaseY;
 extern s16 g_TOChrPlateSLvValueDX;
 extern s16 g_TOChrPlateSLvValueDY;
 extern char g_TkBtlEndMaxSLvApStr[];
-u16 Math_SinLookup(int a);
+u16 Math_ExpEaseLookup(int a);
 void TODrawMenuPlateXYWC2_Rfix(int a, int b, int c, int d, int e, int f, int g);
 void TOMkpShapeXY(int a, int b, int c);
-int BtlEnd_GetResult(int a);
+int BtlEnd_GetApLeft(int a);
 void TOMkpShapeXYWHC2(int a, int b, int c, int d, int e, int f, int g);
 void TOMkpValueFontMClutRight(int a, int b, int c, int d);
 int BtlEnd_GetSP(int a);

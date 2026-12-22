@@ -31,8 +31,8 @@ retry:
         }
         break;
     case 10:
-        func_002698C0(21);
-        func_002698C0(22);
+        pppFpIDon(21);
+        pppFpIDon(22);
         {
             void *msg[1];
             msg[0] = ctx->p00;

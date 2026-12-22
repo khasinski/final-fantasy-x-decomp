@@ -11,9 +11,9 @@ extern void func_01B04148(void *, float);
 
 s32 func_01B01FE0(Slot80 *s2) {
     func_01B04148(D_01B00BB0, 208.333333f);
-    func_002DD0C0(D_006A3930, D_01B00BB0);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+    sceVu0CopyMatrix(g_pppWorldMatrix, D_01B00BB0);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     SelectParticleHeap(&D_01B00878);
     return func_00267FA0(s2, PARTICLE_STEP_CALLBACKS) == 0;
 }

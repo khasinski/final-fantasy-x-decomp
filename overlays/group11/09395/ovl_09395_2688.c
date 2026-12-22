@@ -15,9 +15,9 @@ extern float D_01B01010[4];
 extern void *D_01B011F4;
 
 extern void *Ch_Allocate(s32);
-extern void func_00110550(void *, s32);
-extern void func_00110558(void *, s32);
-extern void func_00110810(void *, s32);
+extern void Ch_SetMotionType(void *, s32);
+extern void Ch_SetFieldMode(void *, s32);
+extern void Ch_SetGravMode(void *, s32);
 extern void func_01B05788(void *, void *, void *);
 
 s32 func_01B02688(Slot2688 *a0) {
@@ -29,7 +29,7 @@ s32 func_01B02688(Slot2688 *a0) {
     if (D_01B00F60[idx] == 0) {
         return 1;
     }
-    D_006A3924 = D_01B009D8;
+    g_PppCurrentHeapMgr = D_01B009D8;
     _pppAllFreePObject(a0);
     return 1;
 }
@@ -40,10 +40,10 @@ s32 func_01B026F0(void) {
     D_01B01004 = 0;
     if (D_01B00788 == 0) {
         D_01B00788 = Ch_Allocate(0x3015);
-        func_00105050(0x3015, 1);
-        func_00110550(D_01B00788, 1);
-        func_00110558(D_01B00788, 1);
-        func_00110810(D_01B00788, 0);
+        ChN_ReadSystemMGRP(0x3015, 1);
+        Ch_SetMotionType(D_01B00788, 1);
+        Ch_SetFieldMode(D_01B00788, 1);
+        Ch_SetGravMode(D_01B00788, 0);
     }
     f = D_01B00950;
     D_01B00F90[0] = f;
@@ -56,7 +56,7 @@ s32 func_01B026F0(void) {
     D_01B00F80[3] = 0.0f;
     D_01B011F4 = func_001B4E58(20);
     func_01B05788(D_01B01308, D_01B00910, D_01B00788);
-    func_002DD0B0(D_01B01010, D_01B00F70);
+    sceVu0CopyVector(D_01B01010, D_01B00F70);
     D_01B01010[1] -= 10.0f;
     D_01B01010[2] -= 10.0f;
     return 1;

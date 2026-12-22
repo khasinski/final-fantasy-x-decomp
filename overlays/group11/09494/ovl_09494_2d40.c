@@ -40,12 +40,12 @@ void func_01B02D40(void)
     if (--s0->w1F24 == 0) {
         Ctx2D40_09494_2d40 *s1 = func_01B0A190();
         if (s1 != 0) {
-            float s = (func_002B3DB0(0.2f) + 1.0f) * 0.02f;
+            float s = (op_random(0.2f) + 1.0f) * 0.02f;
             func_01B06108(D_01B0A228, s1, s, 11, 0, 0, 0);
             copy_vec(s1->pos, s0->vec1C00);
             s1->rot[0] = s0->vec1C50[0];
             s1->rot[1] = s0->vec1C50[1];
-            s1->rot[2] = func_002B3DB0(3.1415927410125732f);
+            s1->rot[2] = op_random(3.1415927410125732f);
         }
         s0->w1F24 = 3;
     }
@@ -57,18 +57,18 @@ void func_01B02D40(void)
         }
         func_01B074D0(&p->animation, *func_01B06698(D_01B0A228, 7));
         copy_vec(p->pos, s0->vec1C00);
-        p->pos[0] += func_002B3DB0(4.0f);
-        p->pos[1] += func_002B3DB0(4.0f);
-        p->pos[2] += func_002B3DB0(4.0f);
-        p->velocity[0] = func_002B3DB0(0.3f);
-        p->velocity[1] = func_002B3DB0(0.3f);
-        p->velocity[2] = func_002B3DB0(0.3f);
-        p->angle = func_002B3DB0(3.1415927410125732f);
-        p->acceleration[0] = p->velocity[0] * -(func_002B3DB0(0.01f) + 0.02f);
-        p->acceleration[1] = p->velocity[1] * -(func_002B3DB0(0.01f) + 0.02f);
-        p->acceleration[2] = p->velocity[2] * -(func_002B3DB0(0.01f) + 0.02f);
+        p->pos[0] += op_random(4.0f);
+        p->pos[1] += op_random(4.0f);
+        p->pos[2] += op_random(4.0f);
+        p->velocity[0] = op_random(0.3f);
+        p->velocity[1] = op_random(0.3f);
+        p->velocity[2] = op_random(0.3f);
+        p->angle = op_random(3.1415927410125732f);
+        p->acceleration[0] = p->velocity[0] * -(op_random(0.01f) + 0.02f);
+        p->acceleration[1] = p->velocity[1] * -(op_random(0.01f) + 0.02f);
+        p->acceleration[2] = p->velocity[2] * -(op_random(0.01f) + 0.02f);
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.05f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.05f;
         p->colorDuration = 0;
         p->life = 31;
     }

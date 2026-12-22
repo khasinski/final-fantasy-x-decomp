@@ -6,26 +6,26 @@ extern float D_01B05AD0[16];
 extern float D_01B05B10[16];
 extern float D_01B05B50[16];
 
-extern void func_002B57D0(void *, float);
+extern void op_unit_m_scale(void *, float);
 
 void *func_01B03DB0(ParticleAnimation *s4, ShapeDrawParams *s5, void *s6, float f20) {
     float m0[16];
     float m1[16];
 
-    func_001AACA0(m1);
-    func_001A9EE0(m0);
-    func_002DD128(D_01B05A90);
-    func_002DD128(D_01B05B10);
-    func_002DD128(D_01B05B50);
-    func_002B57D0(D_01B05A90, s4->scale);
-    func_002DCE38(D_01B05A90, D_01B05B50, D_01B05A90);
-    func_002DD1C8(D_01B05A90, D_01B05A90, s4->rotation);
-    func_002DCE38(D_01B05A90, D_01B05B10, D_01B05A90);
-    func_002DCE08(&D_01B05A90[12], m0, s4->pos);
-    func_002DD0C0(D_01B05AD0, D_01B05A90);
+    MsCopyScreenMatrix(m1);
+    MsCopyCameraMatrix(m0);
+    sceVu0UnitMatrix(D_01B05A90);
+    sceVu0UnitMatrix(D_01B05B10);
+    sceVu0UnitMatrix(D_01B05B50);
+    op_unit_m_scale(D_01B05A90, s4->scale);
+    sceVu0MulMatrix(D_01B05A90, D_01B05B50, D_01B05A90);
+    sceVu0RotMatrixZ(D_01B05A90, D_01B05A90, s4->rotation);
+    sceVu0MulMatrix(D_01B05A90, D_01B05B10, D_01B05A90);
+    sceVu0ApplyMatrix(&D_01B05A90[12], m0, s4->pos);
+    sceVu0CopyMatrix(D_01B05AD0, D_01B05A90);
     D_01B05AD0[14] -= f20;
-    func_002DCE38(D_01B05AD0, m1, D_01B05AD0);
-    func_002DCE38(D_01B05A90, m1, D_01B05A90);
+    sceVu0MulMatrix(D_01B05AD0, m1, D_01B05AD0);
+    sceVu0MulMatrix(D_01B05A90, m1, D_01B05A90);
 
     s5->matrix = D_01B05A90;
     s5->secondMatrix = D_01B05AD0;
@@ -50,5 +50,5 @@ void *func_01B03DB0(ParticleAnimation *s4, ShapeDrawParams *s5, void *s6, float 
     s5->color.channel[1] = s4->g;
     s5->color.channel[2] = s4->b;
     s5->color.channel[3] = (s32)(s4->alpha * 127.0f);
-    return func_002CD590(s4->image, s5);
+    return op_shape_draw(s4->image, s5);
 }

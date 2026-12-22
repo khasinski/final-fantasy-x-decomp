@@ -341,7 +341,7 @@ s32 Native_7023_btlDistTarget(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     do {
         if ((temp_2 >> var_16) & 1) {
             var_19 += 1;
-            var_f20 += func_001D3B10(var_16, 1);
+            var_f20 += MsGetChrTargetDist(var_16, 1);
         }
         var_16 += 1;
     } while (var_16 < 0x1F);
@@ -372,7 +372,7 @@ int Native_7045_btlDistTargetFrame(Actor *a, AtelOpState *b, ScriptCtx *c) {
     float f;
     MsGetChr(id);
     v = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, c), 0, 1);
-    f = func_002EC440(func_002EBF18(func_002ED038(func_001D3B10(v, 12)), 2.5));
+    f = func_002EC440(func_002EBF18(func_002ED038(MsGetChrTargetDist(v, 12)), 2.5));
     return f;
 }
 
@@ -389,7 +389,7 @@ float MsCueMoveSpeed(BtlChr *c) {
 int Native_70b0_btlDistTargetFrame2(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
     u8 id = *AtelGetBattleIdAdrs2(a);
     int v = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
-    float dist = func_001D3B10(v, 12);
+    float dist = MsGetChrTargetDist(v, 12);
     BtlChr *c = MsGetChr(v);
     int r = Battle_ChrMoveFlags(c);
     int count = c->attackMotionFrame;
@@ -422,7 +422,7 @@ int Native_70b6_btlDistTargetFrameSpd(Actor *a, AtelOpState *unused, ScriptCtx *
     BtlChr *c = MsGetChr(id);
     int h = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
     float d = MsCueMoveSpeed(c);
-    return (int)(func_001D3B10(h, 12) / d);
+    return (int)(MsGetChrTargetDist(h, 12) / d);
 }
 
 int Native_7077_btlDistTargetFrameBall(Actor *a, AtelOpState *b, ScriptCtx *ctx) {
@@ -583,7 +583,7 @@ int Native_700d_btlDirPos(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
             if (x < 0) {
                 x = -x;
             }
-            func_001B6790(id, p1);
+            MsGetChrPos(id, p1);
             MsGetMoveTargetPos(id, c, y, p2, 0);
             r = MsGetDirDivide(p2, p1, id, x, 0);
         }
@@ -659,7 +659,7 @@ float Native_7059_btlMoveTargetDist2D(Actor *a, AtelOpState *u, ScriptCtx *c) {
     return 0.0f;
 }
 
-s32 func_001E9380(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
+s32 Native_7032_btlSetChrBtlDir(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     BtlChr *temp_2_2;
     float temp_f20;
     s32 mask;
@@ -847,7 +847,7 @@ int Native_7052_btlChrLink(Actor *a, AtelOpState *unused, ScriptCtx *ctx) {
         c->f101 = v;
         c->fFF = y;
         msSetChrBodyHit(c, 0, 0);
-        func_001B66E0(c, pos);
+        MsGetChrPosFromBtlChr(c, pos);
         MsSetChrPos(x, pos);
         MsGetChr(y)->f100++;
     }

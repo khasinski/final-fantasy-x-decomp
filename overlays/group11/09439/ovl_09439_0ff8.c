@@ -9,7 +9,7 @@
 #include "externs.h"
 typedef unsigned long u64;
 
-extern u64 D_006F2D40;
+extern u64 g_GsEnvTestEntry;
 
 void func_01B00B18(void);
 void func_01B00D38(void);
@@ -25,7 +25,7 @@ void func_01B00FF8(void *arg0, void *arg1)
 
     if (D_01B081B8 == 0) {
         func_01B00B18();
-        func_0011ABA8(1);
+        Sg_SetPause(1);
         D_01B081B8 = 1;
     }
 
@@ -139,7 +139,7 @@ void func_01B00FF8(void *arg0, void *arg1)
     __asm__("" : "+m"(*p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     ((u64 *)p)[0] = 0x1000000000008001ULL;
     p++;
-    p->d[0] = D_006F2D40;
+    p->d[0] = g_GsEnvTestEntry;
     p->d[1] = 0x47ULL;
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);

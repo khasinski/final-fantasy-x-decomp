@@ -2,10 +2,10 @@
 
 extern void func_01B09E28(void *);
 extern void func_01B0D820(float (*dst)[4], float (*a)[4], float (*b)[4]);
-extern float D_004F4610[];
+extern float eff_sin_t[];
 
-#define P6_SIN(a) D_004F4610[((a) & 0xFFFF) >> 4]
-#define P6_COS(a) D_004F4610[((a) + 0x4000 & 0xFFFF) >> 4]
+#define P6_SIN(a) eff_sin_t[((a) & 0xFFFF) >> 4]
+#define P6_COS(a) eff_sin_t[((a) + 0x4000 & 0xFFFF) >> 4]
 
 void func_01B0D328(register void *a0, register unsigned char a1)
 {

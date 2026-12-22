@@ -19,9 +19,9 @@ s32 func_01B01030(s32 arg0) {
     func_01B067D8();
     func_01B06ED0();
     func_01B079A8();
-    func_002B22F8(0x3400, 0x800);
+    op_vram_clear(0x3400, 0x800);
     func_01B03A00();
-    func_002B4980(D_01B10AB0);
+    op_oef2_set2(D_01B10AB0);
     func_01B060C8(D_01B10AB0, 0, 1000);
     func_01B06970(D_01B10AB0, 0, 1000);
     D_01B0B2CC = 0;

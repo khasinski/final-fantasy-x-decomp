@@ -31,7 +31,7 @@ void SHARED_FN(EgoFadeModel *s0, EgoPairActor *s3, EgoStdMat *s2, void *s4, s32 
         p[3] = (void *)0xF0000;
         p[4] = (void *)0xBB800;
         p[5] = (void *)2;
-        p[6] = D_00303550;
+        p[6] = g_SgPacketPtr;
         p[7] = (void *)1;
         SHARED_S5(p);
     }

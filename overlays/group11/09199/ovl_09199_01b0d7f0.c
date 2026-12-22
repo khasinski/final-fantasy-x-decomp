@@ -23,8 +23,8 @@ extern void g_fn_0cf0(void *);
 extern void g_fn_d790(void *);
 extern void g_fn_bfa0(void *);
 
-extern void func_002678E0(P8PppCfg *, void *);
-extern void func_00267A68(struct HeapMgr *, P8PppCfg *, void *, int);
+extern void _pppInitData(P8PppCfg *, void *);
+extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
 int func_01B0D7F0(void)
 {
@@ -57,14 +57,14 @@ int func_01B0D7F0(void)
     m[1] = 0;
     g_fn_0cf0(m);
 
-    func_002B4980(g_sym_0848);
+    op_oef2_set2(g_sym_0848);
     g_sym_c15c = P8ParticleConfig(g_sym_0848, 0);
-    func_002678E0(g_sym_c15c, g_sym_0050);
-    func_00267A68(&g_sym_c130, g_sym_c15c, g_buf_start, 0x100000);
-    func_002D02E8(g_sym_0848, 0, 1000, 2);
+    _pppInitData(g_sym_c15c, g_sym_0050);
+    pppInitEnv(&g_sym_c130, g_sym_c15c, g_buf_start, 0x100000);
+    op_oef2_tex_clut_cue_multi(g_sym_0848, 0, 1000, 2);
     func_002944B0(g_sym_0848, 0, 1000, 2);
     g_fn_d790(g_sym_9e80);
     g_fn_bfa0(g_sym_9e40);
-    func_001736F0(func_00173708() & ~4);
+    yiSetDrawMask(yiGetDrawMask() & ~4);
     return 0;
 }

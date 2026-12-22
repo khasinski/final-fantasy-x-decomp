@@ -33,7 +33,7 @@ extern HeapCfg *D_01B0F7A4;
 extern u8 D_01B73C20[];
 extern u8 D_01C73C20[];
 
-extern int func_001B6EF8(s32, float);
+extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
 
 extern void func_01B01C30(void);
@@ -164,10 +164,10 @@ int ovl_09464_2780(void)
     u.p[5] = D_01B00AD0;
     func_01B0AB38(&u);
 
-    func_001B6790(D_01B00418, u.v0);
-    func_001B6790(D_01B00428, u.s10.u10.v1);
-    func_002DD038(u.v0, u.s10.u10.v1, u.v0);
-    func_001B6EF8(D_01B00418, func_01B0EBB0(u.v0));
+    MsGetChrPos(D_01B00418, u.v0);
+    MsGetChrPos(D_01B00428, u.s10.u10.v1);
+    sceVu0SubVector(u.v0, u.s10.u10.v1, u.v0);
+    MsSetChrRot(D_01B00418, func_01B0EBB0(u.v0));
 
     {
         void **p2 = u.s20.p;
@@ -182,13 +182,13 @@ int ovl_09464_2780(void)
         *(c70->value.f + 3) = 2.0f;
     }
 
-    func_002B4980(scene->resource);
+    op_oef2_set2(scene->resource);
     D_01B0F7A4 = P8ParticleConfig(scene->resource, 0);
-    func_002678E0(D_01B0F7A4, &D_01B00050);
-    func_00267A68(&D_01B0F778, D_01B0F7A4, D_01B73C20, 0x100000);
-    func_002D02E8(scene->resource, 0, 1000, 2);
+    _pppInitData(D_01B0F7A4, &D_01B00050);
+    pppInitEnv(&D_01B0F778, D_01B0F7A4, D_01B73C20, 0x100000);
+    op_oef2_tex_clut_cue_multi(scene->resource, 0, 1000, 2);
     func_002944B0(scene->resource, 0, 1000, 2);
-    func_00294468(func_002B49A0(scene->resource, 6, 2), 0, 2);
+    op_oef2_stream_cue(func_002B49A0(scene->resource, 6, 2), 0, 2);
     func_01B01EF8();
     func_01B025C0();
     func_01B02720();

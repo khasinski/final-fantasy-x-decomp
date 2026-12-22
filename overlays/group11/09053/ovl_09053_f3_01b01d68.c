@@ -4,5 +4,5 @@
 
 void func_01B01D68(int idx, void *a1, void *a2)
 {
-    func_001072F8(func_01B01630(idx), (int)a1, a2);
+    Ch_ElemGetMatrix(func_01B01630(idx), (int)a1, a2);
 }

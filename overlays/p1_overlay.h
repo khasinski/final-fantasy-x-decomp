@@ -94,14 +94,14 @@ void *opus_local_get(P1Th *th, P1Sub *sub);
 void opus_rt_m_chara(P1Th *th, int chr, float scale, float *pos, float *rot, int flag);
 void op_unit_m(void *m);
 void op_unit_m_scale2(void *m, void *scale);
-void func_002B5318(void *dst, void *src, void *rot);
-void func_002B56D8(void *dst, void *a, void *b);   /* matrix multiply */
+void op_trans_m(void *dst, void *src, void *rot);
+void op_mul_m(void *dst, void *a, void *b);   /* matrix multiply */
 int Ch_TextureSetImageBase(P1Chr *chr, int v, int w);
 int Ch_TextureSetClutBase(P1Chr *chr, int v, int w);
 void Ch_TextureLoadImage(P1Chr *chr, int v);
-void func_0010D4D8(P1Chr *chr, int v);
+void Ch_TextureLoadClut(P1Chr *chr, int v);
 struct Chr;
-void func_00117E08(int v);
+void Sg_FadeOutW(int v);
 
 /* overlay-internal (other p1 units) */
 void func_01B08330(P1Ring *ring, P1Sub *sub);

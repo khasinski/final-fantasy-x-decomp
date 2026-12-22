@@ -19,8 +19,8 @@
         p->last = n;
         p->count++;
     }
-    func_002DD0C0(target->m60, args->source->m60);
-    func_002DD0C0(target->mA0, args->source->mA0);
-    func_002DD0C0(target->mE0, args->source->mE0);
-    func_002DD0B0(&target->scale, &args->source->scale);
+    sceVu0CopyMatrix(target->m60, args->source->m60);
+    sceVu0CopyMatrix(target->mA0, args->source->mA0);
+    sceVu0CopyMatrix(target->mE0, args->source->mE0);
+    sceVu0CopyVector(&target->scale, &args->source->scale);
     __asm__ volatile(""); /* DEBT(ORDER): keep the normal call and shared epilogue. */

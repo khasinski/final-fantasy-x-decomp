@@ -25,11 +25,11 @@ void func_01B04F40(float rot[2], float pos[4], float ofs[4])
     float m[4][4] __attribute__((aligned(16)));
     float v[4] __attribute__((aligned(16)));
 
-    func_002DD128(m);
-    func_002DD270(m, m, rot[0]);
-    func_002DD318(m, m, rot[1]);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixX(m, m, rot[0]);
+    sceVu0RotMatrixY(m, m, rot[1]);
     ofs[3] = 1.0f;
-    func_002DCE08(v, m, ofs);
-    func_002DD020(pos, pos, v);
+    sceVu0ApplyMatrix(v, m, ofs);
+    sceVu0AddVector(pos, pos, v);
     pos[3] = 1.0f;
 }

@@ -4,15 +4,15 @@
 #include "ffx/atel_movie.h"
 #include "ffx/tex_anim.h"
 
-INCLUDE_HASM("game/sa/sa_170BC4", func_00170BC4);
+INCLUDE_HASM("game/sa/sa_170BC4", SaMovAddMotionPrediction);
 
 /* The movie dispatcher passes its second argument in a1. The routine widens
  * that signed offset and adds 24 to obtain the number of pixel groups. */
-void func_00170D4C(void *context, int offset);
-INCLUDE_HASM("game/sa/sa_170BC4", func_00170D4C);
+void SaMovPackDecodedToU8(void *context, int offset);
+INCLUDE_HASM("game/sa/sa_170BC4", SaMovPackDecodedToU8);
 
-void func_00170DC4(void *buffer);
-INCLUDE_HASM("game/sa/sa_170BC4", func_00170DC4);
+void SaMovFillBlackMacroblock(void *buffer);
+INCLUDE_HASM("game/sa/sa_170BC4", SaMovFillBlackMacroblock);
 
 void func_00170E14(void *buffer);
 INCLUDE_HASM("game/sa/sa_170BC4", func_00170E14);
@@ -104,6 +104,6 @@ INCLUDE_HASM("game/sa/sa_170BC4", task_create_asm);
 
 INCLUDE_HASM("game/sa/sa_170BC4", func_00171090);
 
-INCLUDE_HASM("game/sa/sa_170BC4", func_001710D4);
+INCLUDE_HASM("game/sa/sa_170BC4", task_run_asm);
 
 INCLUDE_HASM("game/sa/sa_170BC4", task_wait);

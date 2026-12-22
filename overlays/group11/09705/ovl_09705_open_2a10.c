@@ -9,7 +9,7 @@ extern HeapMgr D_01B01068;
 extern Slot80 D_01B011A0[];
 extern char D_01B03BB0[];
 
-void func_002DD0B0(float *, float *);
+void sceVu0CopyVector(float *, float *);
 int func_01B02240(void);
 int func_01B03748(char *, ...);
 void func_01B03778(char *);
@@ -21,16 +21,16 @@ int func_01B02A10(Slot80 *p)
 
     func_01B03748(D_01B03BB0, D_01B012A0);
     idx = p - D_01B011A0;
-    D_006A3924 = &D_01B01068;
-    func_00267658(p, 0x1000, D_01B01064->parts[2], 1);
+    g_PppCurrentHeapMgr = &D_01B01068;
+    _pppStartPart(p, 0x1000, D_01B01064->parts[2], 1);
     slot = func_01B02240();
     if (slot == -1) {
         func_01B03778(D_01B03B28);
     }
     if (idx == 0) {
-        func_002DD0B0(&p->pose.position.x, D_01B008B0[slot]);
+        sceVu0CopyVector(&p->pose.position.x, D_01B008B0[slot]);
     } else {
-        func_002DD0B0(&p->pose.position.x, D_01B00990[slot]);
+        sceVu0CopyVector(&p->pose.position.x, D_01B00990[slot]);
     }
     if ((u32)(slot - 2) < 4) {
         p->pose.angles[0] = 0;

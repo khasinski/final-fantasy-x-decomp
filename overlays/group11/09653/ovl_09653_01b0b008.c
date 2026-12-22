@@ -448,7 +448,7 @@ void func_01B0B008(ArgB008 *s0)
                     case 0x10FA:
                         break;
                     default:
-                        func_001B5810(*list, 0);
+                        MsSetChrVisible(*list, 0);
                         break;
                     }
                 }
@@ -501,7 +501,7 @@ next_chr:
         p52d0->sampleTime += 7.0f;
         if (p52d0->flags & 1) {
             p7230->source = &D_01B00AC0;
-            func_002DD0B0(p7230->translation, p52d0->position);
+            sceVu0CopyVector(p7230->translation, p52d0->position);
             setCameraSource30(p5310, p7230);
             s3->state++;
         }
@@ -513,13 +513,13 @@ next_chr:
         float *f80;
         set_camera_value_60(p5310, 0.0f);
         f80 = (p71e0 + 1)->translation;
-        func_002DD0B0(f80, p6e00->position);
+        sceVu0CopyVector(f80, p6e00->position);
         queryPosition(p70a0, vec40);
         p7230->translation[1] = vec40[1] - 20.0f;
         {
-            func_002DCF48(mat00, p7fa0->matrix);
+            sceVu0InversMatrix(mat00, p7fa0->matrix);
         }
-        func_002DCE08(p7430->vector, mat00, f80);
+        sceVu0ApplyMatrix(p7430->vector, mat00, f80);
         p71e0->translation[2] = 150.0f;
         p7790->angles[0] = 0x2000;
         p7790->angles[1] = -0x1000;

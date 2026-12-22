@@ -36,7 +36,7 @@ int func_01B01F50(Slot80 *obj)
 
     actor = MsGetChrHandle(D_01B00F54[index]);
     {
-        HeapMgr **slot = &D_006A3924;
+        HeapMgr **slot = &g_PppCurrentHeapMgr;
         HeapCfg *cfg = D_01B009D0;
         PppPdt **args = cfg->parts;
         *slot = &D_01B009D8;
@@ -57,7 +57,7 @@ int func_01B01F50(Slot80 *obj)
         obj->pose.scale[3] = 1.0f;
     }
 
-    func_002DD0B0(D_01B01020[index], &obj->pose.position.x);
+    sceVu0CopyVector(D_01B01020[index], &obj->pose.position.x);
     func_01B015D0(D_01B01020[index], D_01B01010, D_01B01110[index][0], 4);
     op_spline_xyz_table(D_01B01050[index][0], D_01B01110[index][0], 4);
 

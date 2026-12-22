@@ -98,7 +98,7 @@ void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
     func_01B16EA0(p1);
 
     part = s0->b350;
-    func_00105050(0x301E, 1);
+    ChN_ReadSystemMGRP(0x301E, 1);
     m1.p08 = Ch_Allocate(0x301E);
     m1.p00 = s0->bB0;
     p1->p04 = D_01B00BB0;
@@ -153,17 +153,17 @@ void func_01B08700(Obj9621 *s0, int a1, Arg2_09621 *a2, int a3) {
     v0[1] = -75000.0f;
     v0[2] = -25000.0f;
     v0[3] = 1.0f;
-    func_002DCE08(s0->b50, a2->bA0, v0);
+    sceVu0ApplyMatrix(s0->b50, a2->bA0, v0);
 
     v1[0] = 0.0f;
     v1[1] = -600000.0f;
     v1[2] = -450000.0f;
     v1[3] = 1.0f;
-    func_002DCE08(s0->b40, a2->bA0, v1);
+    sceVu0ApplyMatrix(s0->b40, a2->bA0, v1);
 
-    func_002DD0B0(s0->b4F0, s0->b40);
-    func_002DD0B0(D_01B00CF0, s0->b40);
-    func_002DD038(D_01B00D00, v1, v0);
+    sceVu0CopyVector(s0->b4F0, s0->b40);
+    sceVu0CopyVector(D_01B00CF0, s0->b40);
+    sceVu0SubVector(D_01B00D00, v1, v0);
 
     m1.p00 = s0->bB0;
     m1.p04 = part;

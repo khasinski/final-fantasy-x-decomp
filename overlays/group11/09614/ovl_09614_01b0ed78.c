@@ -6,6 +6,6 @@ extern void *MsGetChrHandle(int);
 
 int func_01B0ED78(void)
 {
-    func_0010C790(MsGetChrHandle(D_01B00B84), 0);
+    Ch_DrawSetSituation(MsGetChrHandle(D_01B00B84), 0);
     return 0;
 }

@@ -8,9 +8,9 @@ extern EgoClass D_01B05B00; /* EgoCamMat */
 extern void func_01B128B8(void *);
 extern void func_01B10B48(void *);
 extern void func_01B0BCE8(void *);
-extern void func_001D9F08(int);
-extern int func_001CEA70(int, int, int);
-extern void func_001A9DB8(int, int);
+extern void MsBattleSpecialCameraPause(int);
+extern int MsEffectCameraGet(int, int, int);
+extern void MsCameraResetMove(int, int);
 
 typedef struct {
     EgoNode node;        /* 0x000 */
@@ -158,11 +158,11 @@ static __inline__ void init_battle_effect(ArgB708 *a0, int prepare)
         s0->w16C = w20;
     }
     if (prepare) {
-        func_001D9F08(1);
+        MsBattleSpecialCameraPause(1);
     }
-    s0->w174 = func_001CEA70(1, 0, 7);
-    func_001A9DB8(s0->w174, 0);
-    func_001A9DB8(s0->w174, 1);
+    s0->w174 = MsEffectCameraGet(1, 0, 7);
+    MsCameraResetMove(s0->w174, 0);
+    MsCameraResetMove(s0->w174, 1);
 
     a0->obj->node.klass = &D_01B05B00;
 }

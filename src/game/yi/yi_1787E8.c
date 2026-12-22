@@ -48,7 +48,7 @@ static inline void yi_set_gs_reg(R2Qw *p, u64 val, int reg)
     p->w[3] = 0;
 }
 
-extern const u8 func_0017A600[];
+extern const u8 g_YiAsciiFont8x8[];
 extern R2Qw g_YiPrintGlyphPixels[16][2];
 extern R2Qw g_YiGsPacketBuf[];
 
@@ -73,7 +73,7 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
             y += 8;
             str++;
         } else {
-            const u8 *glyph = func_0017A600;
+            const u8 *glyph = g_YiAsciiFont8x8;
             int i;
             R2Qw *pkt;
             R2Qw *p;
@@ -154,7 +154,7 @@ int yiPrintGs8(const u8 *str, int x0, int y0, int center, const u8 *rgba)
     }
 }
 
-extern const u8 func_00186C00[];
+extern const u8 g_YiAsciiFont8x16[];
 
 void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int center, const u8 *rgba)
 {
@@ -188,7 +188,7 @@ void yiPrintGs(const u8 *str, int x0, int y0, u32 max_cols, u32 max_rows, int ce
                 return;
             }
         } else {
-            const u8 *glyph = func_00186C00;
+            const u8 *glyph = g_YiAsciiFont8x16;
             int i;
             R2Qw *pkt;
             R2Qw *p;
@@ -500,7 +500,7 @@ void yiAssert(int cont, char *file, char *fmt, ...)
   func_002EA328(1);
 }
 
-void func_00179A10(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
+void yiDrawThreeSegmentMeter(R2Qw *buf, u32 v1, u32 v2, u32 v3, int flag)
 {
     YiColor c0 = {0, 0, 0, 0x60};
     YiColor c1;

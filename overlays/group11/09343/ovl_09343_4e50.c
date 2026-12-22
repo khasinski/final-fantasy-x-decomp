@@ -11,7 +11,7 @@ void ovl_09343_4e50(P8Task *t) {
         b->delay--;
         return;
     }
-    func_00117E58((b->start * b->remaining + b->end * (b->duration - b->remaining)) / b->duration);
+    Sg_Blur((b->start * b->remaining + b->end * (b->duration - b->remaining)) / b->duration);
     if (b->remaining == 0) {
         if (b->onFinish != 0) {
             b->onFinish(b);

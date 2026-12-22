@@ -78,7 +78,7 @@ int MsCheckChrMotionAll(int a);
 
 /* c_1CD748, c_1D1DF8 */
 int MsAtelRequestCancel(int a, int b, int c);
-void func_001D2958(int id);
+void MsMoveChrOne(int id);
 
 void Ch_NeckSetTarget(Chr *chr, Chr *target);
 
@@ -115,7 +115,7 @@ int Ch_ModelPurgePacket(Chr *c, int a);
 int MsOrderKey(int id);
 int MsCheckChrTouch(int id, BtlChr *c);
 void MsSetEternalRelife(BtlChr *c);
-void func_001B7518(Chr **p, float v);
+void msSetChrWeight(Chr **p, float v);
 
 /* c_1E4E08 */
 u8 *MsGetTargetList(int id, int *n);

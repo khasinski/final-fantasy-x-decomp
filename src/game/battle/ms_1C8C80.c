@@ -212,7 +212,7 @@ int MsCheckPlyBtlPosAll(void) {
     return r;
 }
 
-int func_001C9278(void) {
+int MsCheckChrBtlPosAll(void) {
     int r = 0;
     int i = 0;
     while (i < 0x1F) {
@@ -677,7 +677,7 @@ int MsBattleProcess_Order(void) {
     for (i = 0; i < 31; i++) {
         register BtlChr *c __asm__("$4") = MsGetChr(i);
         __asm__("" : "+r"(c));
-        if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1) && c->params.ctb == 0 && c->actionOn != 0) {
+        if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1) && c->params.ctb == 0 && c->actionOn != 0) {
             MsOrderRegist(i);
         }
     }
@@ -693,7 +693,7 @@ int MsBattleProcess_Order(void) {
             D_003172F0.commandQueue.ctbTicks = 0;
             for (i = 0; i < 31; i++) {
                 BtlChr *c = MsGetChr(i);
-                if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1)) {
+                if (c->fAA6 == 0 && c->participation.bytes.active != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1)) {
                     int next_ctb;
                     if (c->params.regenCounter < 0xFF) {
                         c->params.regenCounter++;
@@ -717,7 +717,7 @@ int MsBattleProcess_Order(void) {
     return -1;
 }
 
-int func_001CA438(BtlChr *c) {
+int MsCheckChrDamageEnd(BtlChr *c) {
     int r = 0;
     int v;
     if (D_003172F0.f2103 == 0 && c->fAD3 == 0 && D_003172F0.f2028 == 0) {
@@ -735,7 +735,7 @@ extern void MsEffectFree(int);
 extern void MsSetChrPosAfterSummon(int, int, int);
 extern void MsSetEscapeFlagAll(int);
 extern int MsMagicEffectEnd(int);
-extern void func_001B7498(int, int);
+extern void MsSetBtlChrWeight(int, int);
 
 
 void MsBattleProcess_ChrDamage(void)
@@ -755,7 +755,7 @@ void MsBattleProcess_ChrDamage(void)
             continue;
         }
         if (c->fAB0 == 5) {
-            func_001CA438(c);
+            MsCheckChrDamageEnd(c);
         } else if ((s8)c->fAB2 == 0) {
             if (c->effectState == 0 || c->effectState == 6) {
                 if (D_003172F0.f2101 > 0 && D_003172F0.f2102 - 0x14 < D_003172F0.f2101) {
@@ -776,7 +776,7 @@ void MsBattleProcess_ChrDamage(void)
                 if (cmd->actionIndex + 1 >= cmd->actionCount) {
                     MsPoisonProcess(i, c);
                 }
-                func_001CA438(c);
+                MsCheckChrDamageEnd(c);
             }
         }
         if (c->fAB0 != 1) {
@@ -850,7 +850,7 @@ void MsBattleProcess_ChrDamage(void)
         c->fC1E = 0;
         c->fAA9 = 0;
         if (c->flags & 0x10000) {
-            func_001B7498(i, 1);
+            MsSetBtlChrWeight(i, 1);
         }
         if (done != 0) {
             c->fAB0 = 0;
@@ -895,7 +895,7 @@ void MsSetDeathAll(void) {
 }
 
 extern char g_MsSendMenuErrMsg[];
-extern int func_001DB3B8(BtlChr *);
+extern int MsCheckRegenBeforeAction(BtlChr *);
 extern int MsCheckStatusBeforeAction(int, BtlChr *);
 extern void TOSetBtlActiveChr(int);
 
@@ -920,7 +920,7 @@ void MsBattleProcess_InputCue(void)
         id = cue->id;
         if (MsBtlChrNumCheck(id) != 0) {
             c = MsGetChr(id);
-            st = func_001DB3B8(c);
+            st = MsCheckRegenBeforeAction(c);
             if (st == 2) {
                 if (D_003172F0.commandQueue.count != 0) {
                     break;
@@ -965,14 +965,14 @@ void MsBattleProcess_InputCue(void)
                     ent.actionCount = 0;
                     MsSetBtlCommand(&ent, 0, cue->sub);
                     need_menu = 0;
-                } else if ((c->params.statusFlags >> 10) & 1) {
+                } else if ((c->params.statusFlags >> BTL_ST_PROVOKE) & 1) {
                     if (MsSetProvokingCommand(id, c, &ent, cue->sub) != 0) {
                         need_menu = 0;
                     }
-                } else if ((c->params.statusFlags >> 9) & 1) {
+                } else if ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) {
                     MsSetBerserkCommand(id, c, &ent, cue->sub, 0);
                     need_menu = 0;
-                } else if ((c->params.statusFlags >> 8) & 1) {
+                } else if ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) {
                     MsSetBerserkCommand(id, c, &ent, cue->sub, 1);
                     need_menu = 0;
                 }
@@ -1589,7 +1589,7 @@ int MsGetCursorTarget(int id, int kind, BattleActionData *t, int k, int arg) {
 
 int MsSetDeathSentence(int id, BtlChr *c, BattleCommand *e, int arg) {
     int r = 0;
-    if ((c->params.statusFlags2 >> 14) & 1) {
+    if ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) {
         if (c->params.commandInputActive == 0 && e != 0) {
             if (c->params.doomCount == 0 || --c->params.doomCount == 0) {
                 r = 1;

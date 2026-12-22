@@ -35,7 +35,7 @@ void yiVifCtx_Clear(R2Big4000 *o) {
     o->b408D = 0;
 }
 
-void func_00180BE8(void *unused) {
+void yiVifCtx_Dump(void *unused) {
     int i;
     int j;
 
@@ -373,7 +373,7 @@ typedef struct {
     u64 nreg : 4;
 } YiGifTag;
 
-int func_001812C8(void *unused, int *arg1, u32 arg2) {
+int yiScanGifTags(void *unused, int *arg1, u32 arg2) {
     int *p = arg1;
     int i;
     int j;
@@ -422,7 +422,7 @@ void yiVifExecPacketChain(u8 *arg0) {
             node = node->next;
         } while (node != 0);
     }
-    func_00180BE8(&ctx);
+    yiVifCtx_Dump(&ctx);
 }
 
 typedef struct {
@@ -678,7 +678,7 @@ void yiVu0_TransformVertices(float *m, float *v, int cnt)
 
 extern YiVifCtx yiSplit_ctx __asm__("g_YiSplitCtx");
 /* DEBT(FAKE): the original translation unit defined this object itself, so the assembler knew it was not small
- * data when func_00181C28 was assembled.  Here it is an undefined external, and for those the assembler emits `la`
+ * data when yiOmd_SplitByBounds was assembled.  Here it is an undefined external, and for those the assembler emits `la`
  * as a relaxable frag; a backward branch to a label right in front of such a frag is then mistaken for an R5900
  * short loop and padded with four nops.  Announcing the symbol with its size (what gcc itself prints at the end of
  * the file) before the function avoids that; it emits no code or data. */
@@ -761,7 +761,7 @@ static inline int yiSplit_clip(float (*pts)[4], float *min, float *max, float *m
     return 0;
 }
 
-int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1, u32 *size2, float *mtx, float *min, float *max, int flag)
+int yiOmd_SplitByBounds(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1, u32 *size2, float *mtx, float *min, float *max, int flag)
 {
     YiOmdHdr hdr;
     YiOmdSub2 sub;
@@ -1164,7 +1164,7 @@ int func_00181C28(void *a0, u8 *node, YiOmdHdr *dst1, YiOmdHdr *dst2, u32 *size1
 }
 
 
-int func_001836E0(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, float *min, float *max, int flag)
+int yiOmd_ExtractInBounds(void *a0, u8 *node, YiOmdHdr *dst, u32 *size, float *mtx, float *min, float *max, int flag)
 {
     YiOmdHdr hdr;
     YiOmdSub2 sub;
@@ -1579,11 +1579,11 @@ int yiOmd_BuildInBounds(u8 *a0, YiEmptyOmd *a1, u32 a2, YiEmptyOmd *a3, u32 t0, 
 
     if (a3 == 0) {
         sz1 = a2 >> 2;
-        func_001836E0(a0, head, (YiOmdHdr *)a1, &sz1, t1, min, max, sp140);
+        yiOmd_ExtractInBounds(a0, head, (YiOmdHdr *)a1, &sz1, t1, min, max, sp140);
     } else {
         sz1 = a2 >> 2;
         sz2 = t0 >> 2;
-        func_00181C28(a0, head, (YiOmdHdr *)a1, (YiOmdHdr *)a3, &sz1, &sz2, t1, min, max, sp140);
+        yiOmd_SplitByBounds(a0, head, (YiOmdHdr *)a1, (YiOmdHdr *)a3, &sz1, &sz2, t1, min, max, sp140);
     }
     return cnt;
 }

@@ -46,8 +46,8 @@ void func_01B0AAE0(EgoIter *arg)
         spawn.ring = &st->ring;
         func_01B0A928(&spawn);
 
-        func_002DCE08(dir, st->transform->basis, st->direction);
-        func_002DD038(dir, dir, st->transform->translation);
+        sceVu0ApplyMatrix(dir, st->transform->basis, st->direction);
+        sceVu0SubVector(dir, dir, st->transform->translation);
 
         for (k = 0; k < 2; k++) {
             SpriteParticle *p = SpriteSegment(spawn.segments[k]);
@@ -56,7 +56,7 @@ void func_01B0AAE0(EgoIter *arg)
                 u32 rnd;
                 p->anim.frame = 0;
                 p->anim.timer = 0;
-                r = func_001ACED8() - 0.99f;
+                r = frnd() - 0.99f;
                 rnd = func_001ACEA0();
                 p->anim.timer = rnd;
                 p->animationIndex = ((rnd & 3) == 0);
@@ -71,10 +71,10 @@ void func_01B0AAE0(EgoIter *arg)
                 }
                 p->growth = 0.0f;
                 r = r * 2.0f + 0.2f;
-                p->vx = dir[0] * r * ((func_001ACED8() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
-                p->vy = dir[1] * r * ((func_001ACED8() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
-                p->vz = dir[2] * r * ((func_001ACED8() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
-                func_002DD0B0(p->pos, st->origin->position);
+                p->vx = dir[0] * r * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
+                p->vy = dir[1] * r * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
+                p->vz = dir[2] * r * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
+                sceVu0CopyVector(p->pos, st->origin->position);
             }
         }
     } else if (st->live == 0) {
@@ -109,7 +109,7 @@ void func_01B0AAE0(EgoIter *arg)
             if (p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
-                func_002DCE08(mat[3], D_01B009F0, p->pos);
+                sceVu0ApplyMatrix(mat[3], D_01B009F0, p->pos);
                 rot = p->rot;
                 scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
@@ -130,7 +130,7 @@ void func_01B0AAE0(EgoIter *arg)
                                  :
                                  : "r"(sc), "r"(mat)
                                  : "memory");
-                func_002DCE38(mtx, D_01B00A30, mat);
+                sceVu0MulMatrix(mtx, D_01B00A30, mat);
                 if (p->growth < 0.7f) {
                     p->growth += 0.07f;
                     if (p->growth > 1.0f) {

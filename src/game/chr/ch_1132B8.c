@@ -84,7 +84,7 @@ s32 Ch_ReadSync(int unused)
 
 extern char g_ChrDataMemLabelFmt[];
 extern char g_ChrMgrpMemLabelFmt[];
-void *func_0011D4B8(int size, int kind, const char *file, int line);
+void *user_mallocTail(int size, int kind, const char *file, int line);
 char *ch_create_name(int id);
 int ch_create_chrname(int id);
 
@@ -104,7 +104,7 @@ s32 Ch_DataRead(s32 id)
     if (idx < 0 || (size = D_0078E498.f14(idx)) == 0) {
         return -1;
     }
-    mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x60);
+    mem = user_mallocTail(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x60);
     func_002F0008(buf, g_ChrDataMemLabelFmt, ch_create_section(id), ch_create_name(id));
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     req.kind = 1;
@@ -152,7 +152,7 @@ s32 Ch_MgrpRead(int id, int grp)
     if (size == 0x10) {
         return -1;
     }
-    mem = func_0011D4B8(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x8B);
+    mem = user_mallocTail(((size + 0x8F) & 0xFFFFFF80) - 0x10, 6, g_ChrRomReadSrcFileName, 0x8B);
     func_002F0008(buf, g_ChrMgrpMemLabelFmt, ch_create_chrname(id), grp);
     Sg_MemSetStr(mem, (u8 *)buf, -1);
     Sg_MemSetType(mem, 3);

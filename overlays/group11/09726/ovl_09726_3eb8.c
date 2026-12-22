@@ -101,7 +101,7 @@ void ovl_09726_3eb8(Ovl9726Eff_09726_3eb8 *eff, OvlTarget_09726_3eb8 *tgt, float
         message.words[2] = 0;
         fn_ovl_5d10(message.words);
 
-        eff->f244 += (func_001ACED8() - 0.99f) * 20.0f + (-10.0f);
+        eff->f244 += (frnd() - 0.99f) * 20.0f + (-10.0f);
         eff->f2AC = (scale * 1.2f) * 0.9f;
 
         message.words[0] = eff->b20;
@@ -142,8 +142,8 @@ void ovl_09726_3eb8(Ovl9726Eff_09726_3eb8 *eff, OvlTarget_09726_3eb8 *tgt, float
     message.words[1] = 0;
     fn_ovl_c448(message.words);
 
-    eff->f240 += (func_001ACED8() - 0.99f) * 20.0f + (-10.0f);
-    eff->f248 += (func_001ACED8() - 0.99f) * 20.0f + (-10.0f);
+    eff->f240 += (frnd() - 0.99f) * 20.0f + (-10.0f);
+    eff->f248 += (frnd() - 0.99f) * 20.0f + (-10.0f);
     eff->f584 = scale;
     eff->p590 = tgt;
     eff->f580 = 0.0f;

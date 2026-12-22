@@ -132,7 +132,7 @@ extern struct { u8 pad[0x2C]; u32 f2C; } D_01B026F8, D_01B02730;
 extern u8 D_01B17380[];
 extern void *D_01B173AC;
 
-extern struct Chr *func_0013B0F8(s32);
+extern struct Chr *AtelGetCharHandleFromBindPC(s32);
 extern void Ch_GetPos(void *, float *, float *, float *);
 extern void Ch_ResetMotion(void *);
 extern s32 Ch_SetHideEvent(void *, s32);
@@ -246,7 +246,7 @@ again:
         call_func_01B14778(D_01B026C0, D_01B00B20, D_01B00DE0, &D_01B00860, D_01B00734, 0);
         call_func_01B14740(D_01B026C0, 0);
         call_func_01B0F5A0(&w->nA30, D_01B00B20);
-        Ch_GetPos(func_0013B0F8(22), &w->nA30.v20.f[0], &w->nA30.v20.f[1], &w->nA30.v20.f[2]);
+        Ch_GetPos(AtelGetCharHandleFromBindPC(22), &w->nA30.v20.f[0], &w->nA30.v20.f[1], &w->nA30.v20.f[2]);
         w->nA30.v20.f[3] = 1.0f;
         call_func_01B0F5A0(&w->nA60, D_01B00B20);
         w->nA60.v20.f[0] = 1.0f;
@@ -263,7 +263,7 @@ again:
         if (w->frames < 25) {
             break;
         }
-        func_0014D3F0(7, 1, op_oef2_a_get(D_01B00734, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00734, 5, 0));
         w->state++;
         break;
 
@@ -277,7 +277,7 @@ again:
 
     case 90:
         call_func_01B0F5A0(&w->nF30, D_01B00B20);
-        func_002DD0B0(&w->nF30.v20, D_01B00DA0);
+        sceVu0CopyVector(&w->nF30.v20, D_01B00DA0);
         call_func_01B0F5A0(&w->nF60, D_01B00B20);
         w->nF60.v20.f[0] = 1.0f;
         w->nF60.v20.f[3] = 0.9f;
@@ -339,10 +339,10 @@ again:
             u32 r = func_001ACEA0();
 
             call_func_01B0F5A0(&w->a090[w->index], D_01B00B20);
-            func_002DD0B0(&w->a090[w->index].v20, D_01B02090);
+            sceVu0CopyVector(&w->a090[w->index].v20, D_01B02090);
             ((float *)&w->a090[w->index])[9] += 320.0f;
             call_func_01B0F5A0(&w->a150[w->index], D_01B00B20);
-            func_002DD0B0(&w->a150[w->index].v20, D_01B008B0);
+            sceVu0CopyVector(&w->a150[w->index].v20, D_01B008B0);
             ((float *)&w->a150[w->index])[9] = 2.0f;
             ((float *)&w->a150[w->index])[11] = 0.0f;
             call_func_01B11310(&w->a2D0[w->index], D_01B00B20);
@@ -354,8 +354,8 @@ again:
             ((s32 *)&w->a390[w->index])[9] = (r & 0x400) + 512;
             ((s32 *)&w->a390[w->index])[10] = 0;
             call_func_01B10020(&w->a210[w->index], &w->a150[w->index]);
-            func_002DD0B0(&w->a210[w->index].v20, &D_01B00860.v20);
-            ((float *)&w->a210[w->index])[11] = (func_001ACED8() - 0.99f) * 0.0004f + 0.0001f;
+            sceVu0CopyVector(&w->a210[w->index].v20, &D_01B00860.v20);
+            ((float *)&w->a210[w->index])[11] = (frnd() - 0.99f) * 0.0004f + 0.0001f;
             call_func_01B12760(w->a450[w->index], D_01B00B20, D_01B008F0, &w->a090[w->index], &w->a2D0[w->index], &w->a150[w->index]);
             call_func_01B14018(&w->a990[w->index], D_01B00B40, w->a450[w->index], op_oef2_a_get(D_01B00734, 4, 0));
             w->a990[w->index].b27 = 64;
@@ -423,7 +423,7 @@ again:
             D_01B01F30.v20.w[1] = 0;
             ((s32 *)w->n30.v20.f)[1] = 0;
             ((s32 *)w->n00.v20.f)[1] = 0;
-            func_002DD0B0(&w->nF30.v20, D_01B00B60);
+            sceVu0CopyVector(&w->nF30.v20, D_01B00B60);
             w->nF30.v20.f[1] -= 0.1f;
             w->nF60.v20.f[3] = 0.2f;
             m56[0].p = w->nCE0;
@@ -528,7 +528,7 @@ again:
             m72[0].p = w->nCE0;
             func_01B15140(m72);
             call_func_01B14FE8(w->nCE0, D_01B00B40, w->nDE0, D_01B173AC, D_01B17380, (void *)2);
-            func_002D02E8((struct Oef2Hdr *)D_01B00730, 12, 12, 2);
+            op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)D_01B00730, 12, 12, 2);
             w->state++;
         }
 

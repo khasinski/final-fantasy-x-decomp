@@ -75,12 +75,12 @@ void ovl_09311_1dd0(void)
     }
     s1->pos.y += 0.4f;
     func_01B03E90(-1, m);
-    func_002DD1C8(s1->m, m, s1->f48);
-    func_002DD270(s1->m, s1->m, s1->f40);
-    func_002DD318(s1->m, s1->m, s1->f44);
-    func_002DD998(&s1->m[0], &s1->m[0], s1->f64);
-    func_002DD998(&s1->m[1], &s1->m[1], s1->f64);
-    func_002DD998(&s1->m[2], &s1->m[2], s1->f64);
+    sceVu0RotMatrixZ(s1->m, m, s1->f48);
+    sceVu0RotMatrixX(s1->m, s1->m, s1->f40);
+    sceVu0RotMatrixY(s1->m, s1->m, s1->f44);
+    sceVu0ScaleVectorXYZ(&s1->m[0], &s1->m[0], s1->f64);
+    sceVu0ScaleVectorXYZ(&s1->m[1], &s1->m[1], s1->f64);
+    sceVu0ScaleVectorXYZ(&s1->m[2], &s1->m[2], s1->f64);
     {
         u_long128 *dst = (u_long128 *)&s1->m[3];
         u_long128 *src = (u_long128 *)&s1->pos;

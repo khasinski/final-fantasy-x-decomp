@@ -38,7 +38,7 @@ void func_01B02D50(u8 *s0, void *s3, u8 *s2)
 
     s1 = D_01B00A28;
     call_96a0(s7, s1);
-    func_002DD0B0(s0 + 0x190, s3);
+    sceVu0CopyVector(s0 + 0x190, s3);
 
     call_b380(s6, s1);
     call_b408(s2, D_01B00A24);
@@ -57,6 +57,6 @@ void func_01B02D50(u8 *s0, void *s3, u8 *s2)
     call_e198(s0 + 0x200, D_01B00A48, s5, D_01B1055C, D_01B10530, 0);
     call_4328(D_01B00A68, 0, 0, 5.0f, 12.0f, 1.0f, 0, 5.0f, 0);
 
-    func_0014D3F0(7, 1, func_002B49A0(D_01B00640, 5, 0));
+    TkSetVibrateStream(7, 1, func_002B49A0(D_01B00640, 5, 0));
     *(int *)(s0 + 0x18) = 0;
 }

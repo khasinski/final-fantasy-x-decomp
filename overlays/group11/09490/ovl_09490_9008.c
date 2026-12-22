@@ -25,8 +25,8 @@ typedef struct {
 
 extern s32 D_01B10074;
 
-extern void func_001A7840(s32, s32, void *);
-extern void func_001A8128(s32, float);
+extern void MsCameraSetRect(s32, s32, void *);
+extern void MsCameraSetRoll(s32, float);
 extern void func_01B09670(void *, void *);
 extern void func_01B09BC8(void *, void *);
 extern void func_01B09D38(void *, void *);
@@ -36,7 +36,7 @@ void func_01B09008(Unk9008 *arg0) {
     Vec4 v0;
     Vec4 v1;
 
-    if (func_00116068() != 0) {
+    if (Sg_GetCurExecFrames() != 0) {
         func_01B09670(arg0->unkB0, &arg0->unk60);
         func_01B09670(arg0->unk70, &arg0->unk50);
         func_01B09BC8(arg0->unkF0, &arg0->unk48);
@@ -56,13 +56,13 @@ void func_01B09008(Unk9008 *arg0) {
             MMI_COPY_VEC_A3(&v0, &arg0->unk50);
             MMI_COPY_VEC_A3(&v1, &arg0->unk60);
         } else {
-            func_002DCE08(&v0, arg0, &arg0->unk50);
-            func_002DCE08(&v1, arg0, &arg0->unk60);
+            sceVu0ApplyMatrix(&v0, arg0, &arg0->unk50);
+            sceVu0ApplyMatrix(&v1, arg0, &arg0->unk60);
         }
         p = D_01B10074;
-        func_001A7840(p, 1, &v0);
-        func_001A7840(p, 0, &v1);
-        func_001A8128(p, arg0->unk48);
-        func_001A81E8(p, arg0->unk13C);
+        MsCameraSetRect(p, 1, &v0);
+        MsCameraSetRect(p, 0, &v1);
+        MsCameraSetRoll(p, arg0->unk48);
+        MsCameraSetScrDpt(p, arg0->unk13C);
     }
 }

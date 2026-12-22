@@ -70,12 +70,12 @@ void func_01B044A0(SceneCamera *a0) {
     int j;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < r->eyeSamples; j++) {
-            a0->eye[i] += func_002B3DB0(r->eyeAmplitude);
+            a0->eye[i] += op_random(r->eyeAmplitude);
         }
     }
     for (i = 0; i < 3; i++) {
         for (j = 0; j < r->refSamples; j++) {
-            a0->ref[i] += func_002B3DB0(r->refAmplitude);
+            a0->ref[i] += op_random(r->refAmplitude);
         }
     }
 }

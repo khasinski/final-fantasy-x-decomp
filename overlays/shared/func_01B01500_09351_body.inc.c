@@ -3,12 +3,12 @@
     func_01B07FA0();
     func_01B08688();
     func_01B09108();
-    func_002B22F8(0x3400, 0x800);
+    op_vram_clear(0x3400, 0x800);
     func_01B01700();
-    func_002B4980(D_01B13FE0);
+    op_oef2_set2(D_01B13FE0);
     func_01B07870(D_01B13FE0, 0, 1000);
     func_01B08138(D_01B13FE0, 0, 1000);
-    func_002B4980(D_01BE9C10);
+    op_oef2_set2(D_01BE9C10);
     func_01B08138(D_01BE9C10, 0, 1000);
     D_01B0D6B4 = 0;
     return 0;

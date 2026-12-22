@@ -38,7 +38,7 @@ extern void ovl_2790(int, int, float);
 extern float ovl_4ab0(float, void *, int, int);
 extern float ovl_4fd8(float, void *, int, int);
 extern int ovl_1360(int);
-extern void func_001B6F58(int, float);
+extern void MsSetChrDirF(int, float);
 extern void ovl_16e0(int, void *);
 
 void ovl_09099_1060(void *task);
@@ -74,8 +74,8 @@ void ovl_09099_0e08(void)
     if (found == 1) {
         v70[1] = ovl_1488(0);
     }
-    func_002DD128(mat);
-    func_002DD318(mat, mat, v70[1]);
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixY(mat, mat, v70[1]);
 
     MMI_COPY_VEC_A3(v50, v40);
     dst = g_5800[0];
@@ -85,7 +85,7 @@ void ovl_09099_0e08(void)
     src = (found == 0) ? g_4b0[0] : g_500[0];
     for (i = 0; i < 5; i++, src += 4) {
         dst += 4;
-        func_002DCE08(v80, mat, src);
+        sceVu0ApplyMatrix(v80, mat, src);
         VU0_ADD_XYZ_SRC_FIRST(dst, v40, v80);
         ovl_4c00(v70, v50, dst);
         dst[3] = v70[1];
@@ -133,7 +133,7 @@ void ovl_09099_1060(void *task)
         } else if (ang < -3.1415927f) {
             ang += 6.2831855f;
         }
-        func_001B6F58(ovl_1360(0), ang);
+        MsSetChrDirF(ovl_1360(0), ang);
     }
     ovl_16e0(0, pos);
 }

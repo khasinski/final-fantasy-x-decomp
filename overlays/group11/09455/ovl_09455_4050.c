@@ -76,7 +76,7 @@ extern void func_01B08BB0(void *);
 extern void func_01B08CE0(void *);
 extern void func_01B08DC0(void *);
 extern void func_01B03CC8(void *, void *, float);
-extern void func_001CE2F0(int, int);
+extern void MsEffectEndMotion(int, int);
 extern void func_01B0DBA8(void *);
 
 void ovl_09455_4050(OvlTask_09455_4050 *task)
@@ -142,13 +142,13 @@ void ovl_09455_4050(OvlTask_09455_4050 *task)
         if (st->w3C-- <= 0) {
             i = st->w44 % 5;
             if (*(int *)((u8 *)st + i * sizeof(OvlSlot_09455_4050) + 0x5FC) == 0xFF) {
-                rnd = func_001ACED8() - 0.99f;
+                rnd = frnd() - 0.99f;
                 for (tmp = 0; tmp < g9d0->count - 1 && !(rnd < st->farr1C[tmp]); tmp++) {
                     rnd -= st->farr1C[tmp];
                 }
-                func_01B03CC8(&st->slots[i], &g9d0->items[tmp], (func_001ACED8() - 0.99f) * 0.4f + 0.8f);
+                func_01B03CC8(&st->slots[i], &g9d0->items[tmp], (frnd() - 0.99f) * 0.4f + 0.8f);
                 if (--st->w44 == 0) {
-                    func_001CE050(g_4f4, 0x6A);
+                    MsEffectSetMotion(g_4f4, 0x6A);
                     st->w40 = 0;
                     st->state++;
                 } else {
@@ -174,7 +174,7 @@ void ovl_09455_4050(OvlTask_09455_4050 *task)
         break;
     case 10000:
         if (func_001CE1A8(g_4f4)) {
-            func_001CE2F0(g_4f4, 0);
+            MsEffectEndMotion(g_4f4, 0);
             x = task->w00;
             func_01B0DBA8(&x);
         }

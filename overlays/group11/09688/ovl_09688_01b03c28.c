@@ -14,19 +14,19 @@ void func_01B03C28(float *a0)
 
     if (p != 0) {
         func_01B0B188(&p->animation, tex);
-        p->pos[0] = a0[0] + func_002B3DB0(2.0f);
+        p->pos[0] = a0[0] + op_random(2.0f);
         p->pos[1] = a0[1];
-        p->pos[2] = a0[2] + func_002B3DB0(2.0f);
+        p->pos[2] = a0[2] + op_random(2.0f);
         p->pos[3] = 1.0f;
-        p->velocity[0] = func_002B3DB0(0.1f);
-        p->velocity[1] = -(func_002B3DF8(0.1f) + 0.2f);
-        p->velocity[2] = func_002B3DB0(0.1f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = op_random(0.1f);
+        p->velocity[1] = -(op_random_p(0.1f) + 0.2f);
+        p->velocity[2] = op_random(0.1f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
         p->acceleration[1] = 0.01f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.2f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.2f;
         {
             u8 r = 0x8C, g = 0x96, b = 0xB4, a = 0x18;
             p->endColor.rgba[0] = r;
@@ -42,19 +42,19 @@ void func_01B03C28(float *a0)
             if (p != 0) {
                 tex = *func_01B0A1D8(&D_01B0DBE0, 13);
                 func_01B0B188(&p->animation, tex);
-                p->pos[0] = a0[0] + func_002B3DB0(2.0f);
+                p->pos[0] = a0[0] + op_random(2.0f);
                 p->pos[1] = a0[1];
-                p->pos[2] = a0[2] + func_002B3DB0(2.0f);
+                p->pos[2] = a0[2] + op_random(2.0f);
                 p->pos[3] = 1.0f;
-                p->velocity[0] = func_002B3DB0(0.25f);
-                p->velocity[1] = -func_002B3DF8(0.5f);
-                p->velocity[2] = func_002B3DB0(0.25f);
-                p->angle = func_002B3DB0(3.1415927f);
+                p->velocity[0] = op_random(0.25f);
+                p->velocity[1] = -op_random_p(0.5f);
+                p->velocity[2] = op_random(0.25f);
+                p->angle = op_random(3.1415927f);
                 p->acceleration[0] = 0.0f;
                 p->acceleration[2] = 0.0f;
                 p->accelerationScale = 1.0f;
                 p->acceleration[1] = 0.025f;
-                p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.02f;
+                p->baseScale = (op_random(0.2f) + 1.0f) * 0.02f;
                 p->life = -1;
                 p->colorDuration = 0;
             }
@@ -72,19 +72,19 @@ void func_01B03EA8(float *a0)
         if (p != 0) {
             tex = *func_01B0A1D8(&D_01B0DBE0, 10);
             func_01B0B188(&p->animation, tex);
-            p->pos[0] = a0[0] + func_002B3DB0(2.0f);
+            p->pos[0] = a0[0] + op_random(2.0f);
             p->pos[1] = a0[1];
-            p->pos[2] = a0[2] + func_002B3DB0(2.0f);
+            p->pos[2] = a0[2] + op_random(2.0f);
             p->pos[3] = 1.0f;
-            p->velocity[0] = func_002B3DB0(0.1f);
-            p->velocity[1] = func_002B3DF8(0.05f) + 0.1f;
-            p->velocity[2] = func_002B3DB0(0.1f);
-            p->angle = func_002B3DB0(3.1415927f);
+            p->velocity[0] = op_random(0.1f);
+            p->velocity[1] = op_random_p(0.05f) + 0.1f;
+            p->velocity[2] = op_random(0.1f);
+            p->angle = op_random(3.1415927f);
             p->acceleration[0] = 0.0f;
             p->acceleration[2] = 0.0f;
             p->accelerationScale = 1.0f;
             p->acceleration[1] = -0.01f;
-            p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.02f;
+            p->baseScale = (op_random(0.2f) + 1.0f) * 0.02f;
             p->startColor.rgba[3] = 0xA0;
             p->endColor.rgba[3] = 0;
             p->life = 0x20;

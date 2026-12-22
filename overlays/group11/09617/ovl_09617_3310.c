@@ -84,13 +84,13 @@ retry:
             arg.pb.b = D_01B00B14;
             func_01B047E8(&arg.pb);
 
-            func_002DD0B0(s + 0x40, s + 0x2C0);
+            sceVu0CopyVector(s + 0x40, s + 0x2C0);
 
             arg.p.a = *(void **)(s + 0x30);
             arg.p.b = vec;
             func_01B05CD8(&arg.p);
 
-            func_002DD038(s + 0x50, vec, s + 0x40);
+            sceVu0SubVector(s + 0x50, vec, s + 0x40);
             *(s32 *)(s + 0x20) = 4;
             *(float *)(s + 0x2C) = 0.0f;
             (*(u32 *)(s + 0x18))++;
@@ -98,14 +98,14 @@ retry:
         }
         case 21:
             *(float *)(s + 0x2C) += 0.2f;
-            func_002DD068(vec, s + 0x50, *(float *)(s + 0x2C));
-            func_002DD020(s + 0x2C0, s + 0x40, vec);
+            sceVu0ScaleVector(vec, s + 0x50, *(float *)(s + 0x2C));
+            sceVu0AddVector(s + 0x2C0, s + 0x40, vec);
             *(float *)(s + 0x2CC) = 1.0f;
             if (*(s32 *)(s + 0x20) == 0) {
-                func_001CE050((int)(*(void **)(*(u8 **)(s + 0x30) + 0x54)), 0x49);
+                MsEffectSetMotion((int)(*(void **)(*(u8 **)(s + 0x30) + 0x54)), 0x49);
             }
             if (*(float *)(s + 0x2C) >= 1.0f) {
-                func_002DD020(s + 0x2C0, s + 0x40, s + 0x50);
+                sceVu0AddVector(s + 0x2C0, s + 0x40, s + 0x50);
                 *(float *)(s + 0x2CC) = 1.0f;
                 *(u32 *)(s + 0x18) = 30;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -125,7 +125,7 @@ retry:
             p->b = D_01B00B18;
             func_01B08CA8(p);
 
-            func_002DD0B0(s + 0xB0, s + 0x2C0);
+            sceVu0CopyVector(s + 0xB0, s + 0x2C0);
 
             {
                 float y = *(float *)(s + 0xB4);
@@ -212,10 +212,10 @@ retry:
             arg.p.b = 0;
             func_01B0D188(p);
 
-            func_001C5E90((int)D_01B0073C, D_01B00748, 2);
+            MsSetDamage((int)D_01B0073C, D_01B00748, 2);
             {
                 u8 *v1 = *(u8 **)(s + 0x30);
-                func_001CE2F0(*(s32 *)(v1 + 0x54), 5);
+                MsEffectEndMotion(*(s32 *)(v1 + 0x54), 5);
             }
             *(u32 *)(s + 0x18) = 10000;
             break;

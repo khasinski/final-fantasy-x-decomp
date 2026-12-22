@@ -3,7 +3,7 @@
 #include "ovl_msg_types.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern int func_002D0570(s32);
+extern int op_oef2_tex_clut_cue_check(s32);
 
 extern u8 D_01B00940[];
 
@@ -41,14 +41,14 @@ retry:
             }
             break;
         case 10:
-            func_002D02E8(D_01B0070C, 11, 20, 2);
+            op_oef2_tex_clut_cue_multi(D_01B0070C, 11, 20, 2);
             {
                 u32 st = *(u32 *)(s + 0x1C);
                 *(u32 *)(s + 0x1C) = st + 1;
             }
             /* fallthrough */
         case 11:
-            if (func_002D0570(2) == 0) {
+            if (op_oef2_tex_clut_cue_check(2) == 0) {
                 u8 *s1 = s + 0x50;
                 u8 *s2 = s + 0x1D0;
                 arg.p.a = s1;

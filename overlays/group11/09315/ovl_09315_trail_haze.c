@@ -6,7 +6,7 @@
 extern ShapeDrawParams D_01B00730;
 
 extern void func_01B033E0(void *, void *);
-extern void *func_002CD590(void *, ShapeDrawParams *);
+extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 typedef struct {
     P9Vec pos;
@@ -22,11 +22,11 @@ typedef struct {
     unsigned long tex0, scissor, xyoffset;
     float width, height;
 } Haze;
-extern unsigned long D_006F2CE0[];
+extern unsigned long g_GsEnvInitPacket[];
 extern void *Sg_GetDBuffDC(s32 *);
-extern void func_002830A0(Haze *);
-extern int func_002832F0(Haze *);
-extern void func_002B2AD8(void *, u32, s32, int);
+extern void KeHaze_InitDrawRegs(Haze *);
+extern int KeHaze_MkGifPk(Haze *);
+extern void op_packet_add_ot_model(void *, u32, s32, int);
 
 void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
     P9Vec *interp;
@@ -62,17 +62,17 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
     haze.size.vector.y = 0.0f;
     haze.size.vector.z = 1.0f;
     haze.size.vector.w = 1.0f;
-    func_002DD0C0(mat0, m2);
+    sceVu0CopyMatrix(mat0, m2);
     mat0[3].x = mat0[3].y = mat0[3].z = mat0[3].w = 0.0f;
-    func_002DCE08(&haze.size, mat0, &haze.size);
+    sceVu0ApplyMatrix(&haze.size, mat0, &haze.size);
     {
         unsigned long tex = 0x28020000;
         /* DEBT(FAKE): Handwritten template uses or to control the emitted instructions. */
         __asm__("or %0,%0,%1" : "+r"(tex) : "r"(texture));
         haze.tex0 = tex | ((unsigned long)0xA000 << 18);
     }
-    haze.scissor = D_006F2CE0[10];
-    haze.xyoffset = D_006F2CE0[8];
+    haze.scissor = g_GsEnvInitPacket[10];
+    haze.xyoffset = g_GsEnvInitPacket[8];
     haze.size.draw.flags = 0;
     draw = &D_01B00730;
     draw->matrix = mat0;
@@ -108,7 +108,7 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
                 break;
             }
             MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
-            func_002DD038(&diff, &tr->position[prev], &p0);
+            sceVu0SubVector(&diff, &tr->position[prev], &p0);
             /* DEBT(FAKE): Handwritten template uses mtc1 to control the emitted instructions. */
             VU0_LENGTH_XYZ_A3(segLen, &diff);
             idx--;
@@ -134,8 +134,8 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
             MMI_COPY_VEC_A3(interp, &p0);
         } else {
             interp = &interpolated;
-            func_002DD998(interp, &diff, acc / segLen);
-            func_002DD020(interp, &p0, interp);
+            sceVu0ScaleVectorXYZ(interp, &diff, acc / segLen);
+            sceVu0AddVector(interp, &p0, interp);
             acc += tr->spacing;
         }
 
@@ -143,24 +143,24 @@ void func_01B01318(SeededTrail *tr, P9Vec *basis, P9Vec *curPos) {
             float t = (float)(i + 1) / (float)tr->steps;
             scale = tr->startScale * (1.0f - t) + tr->endScale * t;
             interpolated.w = 1.0f;
-            func_002DD128(mat0);
-            func_002DD998(&mat0[0], &basis[0], scale);
-            func_002DD998(&mat0[1], &basis[1], scale);
-            func_002DD998(&mat0[2], &basis[2], scale);
-            func_002DD1C8(mat0, mat0, ((float)(seed - 0x7FFF) * (1.0f / 32768.0f)) * 3.1415927f);
-            func_002DCE08(&mat0[3], m2, interp);
+            sceVu0UnitMatrix(mat0);
+            sceVu0ScaleVectorXYZ(&mat0[0], &basis[0], scale);
+            sceVu0ScaleVectorXYZ(&mat0[1], &basis[1], scale);
+            sceVu0ScaleVectorXYZ(&mat0[2], &basis[2], scale);
+            sceVu0RotMatrixZ(mat0, mat0, ((float)(seed - 0x7FFF) * (1.0f / 32768.0f)) * 3.1415927f);
+            sceVu0ApplyMatrix(&mat0[3], m2, interp);
             MMI_COPY_VEC_A3(&haze.pos, &mat0[3]);
-            func_002DCE38(mat0, m1, mat0);
+            sceVu0MulMatrix(mat0, m1, mat0);
         }
 
         if (draw->color.channel[3] != 0) {
-            draw->packet = func_002CD590(SeededTrailImage(tr, seed), draw);
+            draw->packet = op_shape_draw(SeededTrailImage(tr, seed), draw);
             haze.packet = (u8 *)draw->packet + 16;
             haze.height = haze.width = scale * 1.5f;
-            func_002830A0(&haze);
-            if (func_002832F0(&haze)) {
+            KeHaze_InitDrawRegs(&haze);
+            if (KeHaze_MkGifPk(&haze)) {
                 u8 *packet = draw->packet;
-                func_002B2AD8(packet, ((u32)haze.packet - (u32)packet) >> 4, haze.depth / 0x3000, 0);
+                op_packet_add_ot_model(packet, ((u32)haze.packet - (u32)packet) >> 4, haze.depth / 0x3000, 0);
                 draw->packet = haze.packet;
             }
         }

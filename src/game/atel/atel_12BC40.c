@@ -35,7 +35,7 @@ int func_0012BCF0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_00aa_SetBattleStatus(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
-    func_00143170(v);
+    AtelSetBattleStatus(v);
     return v;
 }
 

@@ -20,20 +20,20 @@ void func_01B00BB8(float (*out)[4], int chr, int bone, float y, float s)
     float v[4];
 
     func_01B01D08(chr, bone, m1);
-    func_002DD0B0(v, m1[1]);
+    sceVu0CopyVector(v, m1[1]);
     v[1] = 0.0f;
     func_01B01E98(m0, v);
-    func_002DD0B0(m0[3], m1[3]);
+    sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = y;
     func_01B01E08(m2, s);
-    func_002DCE38(out, m0, m2);
+    sceVu0MulMatrix(out, m0, m2);
 }
 
 int func_01B00C58(Slot80 *p)
 {
     func_01B02170(D_01B02508, D_01B00A90);
-    D_006A3924 = &D_01B00658;
-    func_00267658(p, 0x1000, D_01B00654->parts[11], 1);
+    g_PppCurrentHeapMgr = &D_01B00658;
+    _pppStartPart(p, 0x1000, D_01B00654->parts[11], 1);
     p->pose.position.x = 1.90999699f;
     p->pose.position.y = -0.00999999978f;
     p->pose.position.z = -4.17999887f;

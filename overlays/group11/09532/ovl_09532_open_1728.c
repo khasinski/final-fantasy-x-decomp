@@ -47,6 +47,6 @@ int func_01B01728(PartObj_09532 *p)
     if (p->flags & 8) {
         p->scale = p->s0 + (p->s1 - p->s0) * (1.0f - (float)p->life / (float)p->max_life);
     }
-    func_002DD020(p->pos, p->pos, p->vel);
+    sceVu0AddVector(p->pos, p->pos, p->vel);
     return 1;
 }

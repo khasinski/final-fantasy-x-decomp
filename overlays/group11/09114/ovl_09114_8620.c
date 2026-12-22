@@ -42,5 +42,5 @@ void func_01B18620(register Unk8620Arg *arg0) {
     sub.unk00 = obj->unk40;
     sub.unk05 = arg0->unk05;
     sub.unk00->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
-    func_002DCE08(obj->unk20, obj->unk40->unkA0, obj->unk30);
+    sceVu0ApplyMatrix(obj->unk20, obj->unk40->unkA0, obj->unk30);
 }

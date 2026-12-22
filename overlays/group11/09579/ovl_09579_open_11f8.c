@@ -22,7 +22,7 @@ void func_01B011F8(W3Task *t)
     }
     ang = D_01B01AA4;
     for (i = 0; i < 2; i++) {
-        RcefObj *o = func_0019FF90(&D_00313CB0, func_01B014D8);
+        RcefObj *o = rcefMainCreateTask(&D_00313CB0, func_01B014D8);
         func_01B00B68(o, ang, i, 2);
     }
     D_01B01AB4++;

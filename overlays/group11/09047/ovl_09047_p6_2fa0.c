@@ -40,12 +40,12 @@ int func_01B02FA0(void)
     msg[1] = 0;
     func_01B03A40(msg);
 
-    func_002B4980(D_01B004D8);
+    op_oef2_set2(D_01B004D8);
     p = P8ParticleConfig(D_01B004D8, 0);
     D_01B0CCBC = p;
     _pppInitData(p, &D_01B00050);
     pppInitEnv(&D_01B0CC90, D_01B0CCBC, D_01B4DB70, 0x100000);
-    func_002D02E8(D_01B004D8, 0, 1000, 2);
+    op_oef2_tex_clut_cue_multi(D_01B004D8, 0, 1000, 2);
     func_002944B0(D_01B004D8, 0, 1000, 2);
     func_01B02F38(&D_01B02580);
     return 0;

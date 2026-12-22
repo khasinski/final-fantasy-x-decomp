@@ -27,7 +27,7 @@ s32 ovl_09088_18a8(MotionSequence *seq)
             cmd = &seq->commands[seq->index];
         }
         if (cmd->motion != MOTION_SKIP) {
-            func_001CE050(seq->chr, cmd->motion);
+            MsEffectSetMotion(seq->chr, cmd->motion);
         }
         switch (cmd->duration) {
         case MOTION_END:

@@ -16,7 +16,7 @@ typedef struct {
     u8 pad20[16];
 } SpriteDraw;
 
-void *func_002CD590(void *, SpriteDraw *);
+void *op_shape_draw(void *, SpriteDraw *);
 
 /* Sprites draw the current frame before accumulating 0x100 ticks.
  * Only looping emitters discard the residual time at the last frame. */
@@ -24,7 +24,7 @@ static inline void draw_sprite_key(SpriteFrameCursor *st, ShapeAnimation *anim,
                                    SpriteDraw *draw, int loop)
 {
     ShapeFrame *key = &anim->frames[st->frame];
-    draw->packet = func_002CD590((u8 *)anim + key->offset, draw);
+    draw->packet = op_shape_draw((u8 *)anim + key->offset, draw);
     st->timer += 0x100;
     if ((s32)st->timer >= key->duration) {
         st->timer -= key->duration;

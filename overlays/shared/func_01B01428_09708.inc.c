@@ -8,15 +8,15 @@ int SHARED_FN(Slot80 *p)
     } else {
         SHARED_S2(m, SHARED_S5, SHARED_S6, p->pose.scale[0]);
     }
-    func_002DD0C0(&D_006A3930, m);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &SHARED_S7;
+    sceVu0CopyMatrix(&g_pppWorldMatrix, m);
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &SHARED_S7;
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        D_006A3924 = &SHARED_S7;
+        g_PppCurrentHeapMgr = &SHARED_S7;
         func_00267530(p);
-        D_006A3924 = &SHARED_S7;
-        func_00267658(p, 0x1000, SHARED_S8->parts[5], 1);
+        g_PppCurrentHeapMgr = &SHARED_S7;
+        _pppStartPart(p, 0x1000, SHARED_S8->parts[5], 1);
     }
     return 1;
 }

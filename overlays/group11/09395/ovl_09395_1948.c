@@ -23,7 +23,7 @@ int func_01B01948(void)
 int func_01B01978(void)
 {
     if (D_01B011EC >= 61 || (D_01B00F6C != 0 && D_01B011F8 >= 186)) {
-        if (func_00116068()) {
+        if (Sg_GetCurExecFrames()) {
             D_01B01000 -= 1.0f / D_01B00974;
         }
         D_01B01000 = (D_01B01000 < 0.0f) ? 0.0f : ((D_01B01000 > 1.0f) ? 1.0f : D_01B01000);

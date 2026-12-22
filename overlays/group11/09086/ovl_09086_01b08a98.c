@@ -103,7 +103,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         float *pproj;
         s32 *pxy;
 
-        func_002DCE38(mat, D_01B00AC0, (float (*)[4])(s2->p74 + 0xA0));
+        sceVu0MulMatrix(mat, D_01B00AC0, (float (*)[4])(s2->p74 + 0xA0));
         v20 = s2->v20;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
 
@@ -208,7 +208,7 @@ void func_01B08A98(Ovl09086BCtx *arg0) {
         t1[19].ul = 0;
 
         p.pkt += 0x100;
-        func_002B2A80(base, (p.pkt - (u32)base) >> 4, 0, 0);
+        op_packet_add_ot_after_ppp(base, (p.pkt - (u32)base) >> 4, 0, 0);
         D_01B00048 = (u8 *)p.pkt;
     }
 

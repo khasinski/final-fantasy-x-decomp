@@ -26,7 +26,7 @@ void MsTurnMoveVector(int id, BtlChr *c, float *pos, float angle) {
     float x, z;
     float s, cs;
 
-    func_001B6790(id, sp0);
+    MsGetChrPos(id, sp0);
     MsVectorRect2Polar(pos, 0, &a1, 0, 0);
     saved = c->params.guardedId;
     c->params.guardedId = 0xFF;
@@ -533,28 +533,28 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += (c->params.specialFlags >> 4) & 1;
                 break;
             case 37:
-                sum += (c->params.statusFlags >> 4) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_POWER_BREAK) & 1;
                 break;
             case 38:
-                sum += (c->params.statusFlags >> 5) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_MAGIC_BREAK) & 1;
                 break;
             case 39:
-                sum += (c->params.statusFlags >> 6) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_ARMOR_BREAK) & 1;
                 break;
             case 40:
-                sum += (c->params.statusFlags >> 7) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_MENTAL_BREAK) & 1;
                 break;
             case 41:
-                sum += (c->params.statusFlags >> 8) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_CONFUSE) & 1;
                 break;
             case 42:
-                sum += (c->params.statusFlags >> 9) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_BERSERK) & 1;
                 break;
             case 43:
-                sum += (c->params.statusFlags >> 10) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_PROVOKE) & 1;
                 break;
             case 44:
-                sum += (c->params.statusFlags >> 11) & 1;
+                sum += (c->params.statusFlags >> BTL_ST_THREATEN) & 1;
                 break;
             case 45:
                 if (c->params.statusTurns[BTL_SLEEP] != 0) sum++;
@@ -575,16 +575,16 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (c->params.statusTurns[BTL_REFLECT] != 0) sum++;
                 break;
             case 51:
-                if (c->params.statusTurns[BTL_NUL_ELEMENT_08] != 0) sum++;
+                if (c->params.statusTurns[BTL_NUL_TIDE] != 0) sum++;
                 break;
             case 52:
-                if (c->params.statusTurns[BTL_NUL_ELEMENT_01] != 0) sum++;
+                if (c->params.statusTurns[BTL_NUL_BLAZE] != 0) sum++;
                 break;
             case 53:
-                if (c->params.statusTurns[BTL_NUL_ELEMENT_04] != 0) sum++;
+                if (c->params.statusTurns[BTL_NUL_SHOCK] != 0) sum++;
                 break;
             case 54:
-                if (c->params.statusTurns[BTL_NUL_ELEMENT_02] != 0) sum++;
+                if (c->params.statusTurns[BTL_NUL_FROST] != 0) sum++;
                 break;
             case 55:
                 if (c->params.statusTurns[BTL_REGEN] != 0) sum++;
@@ -599,49 +599,49 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->params.abilityFlags[0] & 1;
                 break;
             case 59:
-                sum += (c->params.abilityFlags[0] >> 1) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_FIRST_STRIKE) & 1;
                 break;
             case 60:
-                sum += (c->params.abilityFlags[0] >> 2) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_INITIATIVE) & 1;
                 break;
             case 61:
-                sum += (c->params.abilityFlags[0] >> 3) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_COUNTER) & 1;
                 break;
             case 62:
-                sum += (c->params.abilityFlags[0] >> 4) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_EVADE_COUNTER) & 1;
                 break;
             case 63:
-                sum += (c->params.abilityFlags[0] >> 7) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_DARK) & 1;
                 break;
             case 66:
-                sum += (c->params.abilityFlags[0] >> 6) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_MAGIC_BOOSTER) & 1;
                 break;
             case 67:
-                sum += (c->params.abilityFlags[0] >> 5) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_MAGIC_COUNTER) & 1;
                 break;
             case 68:
-                sum += (c->params.abilityFlags[0] >> 9) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_ALCHEMY) & 1;
                 break;
             case 69:
-                sum += (c->params.abilityFlags[0] >> 10) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_AUTO_POTION) & 1;
                 break;
             case 70:
-                sum += (c->params.abilityFlags[0] >> 11) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_AUTO_MED) & 1;
                 break;
             case 71:
-                sum += (c->params.abilityFlags[0] >> 12) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_AUTO_PHOENIX) & 1;
                 break;
             case 74:
-                sum += (c->params.abilityFlags[0] >> 13) & 1;
+                sum += (c->params.abilityFlags[0] >> BTL_AB0_PIERCING) & 1;
                 break;
             case 76:
-                sum += c->params.abilityFlags[1] >> 15;
+                sum += c->params.abilityFlags[1] >> BTL_AB1_HP_STROLL;
                 break;
             case 77:
                 sum += c->params.abilityFlags[2] & 1;
                 break;
             case 78:
-                sum += (c->params.abilityFlags[2] >> 1) & 1;
+                sum += (c->params.abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1;
                 break;
             case 79:
                 sum += c->deathPattern; cnt++;
@@ -836,46 +836,46 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->params.statusFlags2 & 1;
                 break;
             case 144:
-                sum += (c->params.statusFlags2 >> 1) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_DISTILL_POWER) & 1;
                 break;
             case 145:
-                sum += (c->params.statusFlags2 >> 2) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_DISTILL_MANA) & 1;
                 break;
             case 146:
-                sum += (c->params.statusFlags2 >> 3) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_DISTILL_SPEED) & 1;
                 break;
             case 147:
-                sum += (c->params.statusFlags2 >> 4) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_DISTILL_MOVE) & 1;
                 break;
             case 148:
-                sum += (c->params.statusFlags2 >> 5) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_DISTILL_ABILITY) & 1;
                 break;
             case 149:
-                sum += (c->params.statusFlags2 >> 6) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1;
                 break;
             case 150:
-                sum += (c->params.statusFlags2 >> 7) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_BOOST) & 1;
                 break;
             case 151:
-                sum += (c->params.statusFlags2 >> 8) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_EJECT) & 1;
                 break;
             case 152:
-                sum += (c->params.statusFlags2 >> 9) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_AUTO_LIFE) & 1;
                 break;
             case 153:
-                sum += (c->params.statusFlags2 >> 10) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_CURSE) & 1;
                 break;
             case 154:
-                sum += (c->params.statusFlags2 >> 11) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_DEFEND) & 1;
                 break;
             case 155:
-                sum += (c->params.statusFlags2 >> 12) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_GUARD) & 1;
                 break;
             case 156:
-                sum += (c->params.statusFlags2 >> 13) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1;
                 break;
             case 157:
-                sum += (c->params.statusFlags2 >> 14) & 1;
+                sum += (c->params.statusFlags2 >> BTL_ST2_DOOM) & 1;
                 break;
             case 158:
                 sum += Battle_ChrMoveFlags(c);
@@ -1151,7 +1151,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0) sum++;
                 break;
             case 249:
-                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> 8) & 1) == 0 && ((c->params.statusFlags >> 9) & 1) == 0) sum++;
+                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 && ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0) sum++;
                 break;
             case 250:
                 sum += c->nearMotionSet;
@@ -1166,7 +1166,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->ownAttackNear;
                 break;
             case 254:
-                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> 8) & 1) == 0 && ((c->params.statusFlags >> 9) & 1) == 0 && MsGetChrVigor(i) != 0) sum++;
+                if (c->participation.bytes.active != 0 && MsGetChrStatDeath(i) == 0 && MsGetChrStatStone(i) == 0 && *(u16 *)&c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 && ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0 && MsGetChrVigor(i) != 0) sum++;
                 break;
             case 255:
                 sum += MsAutoCommandStatusCheck(c, 0, 0, 1);
@@ -1250,7 +1250,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if ((u32)c->params.currentHp < ((u32)c->params.maxHp >> 1)) sum++;
                 break;
             case 282:
-                if ((u32)(i - 0xF) < 3 && (c->params.overdrive >= c->params.maxOverdrive || g_BtlDebugNoCost != 0) && c->condition.bytes.death == 0 && ((c->params.statusFlags2 >> 10) & 1) == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) sum++;
+                if ((u32)(i - 0xF) < 3 && (c->params.overdrive >= c->params.maxOverdrive || g_BtlDebugNoCost != 0) && c->condition.bytes.death == 0 && ((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) sum++;
                 break;
             case 283:
                 if ((u32)c->params.currentHp >= (u32)c->params.maxHp) sum++;
@@ -1259,7 +1259,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 if ((u32)c->params.currentMp >= (u32)c->params.maxMp) sum++;
                 break;
             case 285:
-                if (c->params.statusTurns[BTL_NUL_ELEMENT_08] != 0 && c->params.statusTurns[BTL_NUL_ELEMENT_01] != 0 && c->params.statusTurns[BTL_NUL_ELEMENT_04] != 0 && c->params.statusTurns[BTL_NUL_ELEMENT_02] != 0) sum++;
+                if (c->params.statusTurns[BTL_NUL_TIDE] != 0 && c->params.statusTurns[BTL_NUL_BLAZE] != 0 && c->params.statusTurns[BTL_NUL_SHOCK] != 0 && c->params.statusTurns[BTL_NUL_FROST] != 0) sum++;
                 break;
             case 286:
                 if (c->params.statusTurns[BTL_SHELL] != 0 || c->params.statusTurns[BTL_REFLECT] != 0) sum++;
@@ -1427,7 +1427,7 @@ int MsGetChrStatInfo(int a0, int stat, int a2, int *out) {
                 sum += c->fBB;
                 break;
             case 341:
-                if (c->participation.bytes.active != 0 && MsGetChrStatStone(i) == 0 && ((c->params.statusFlags2 >> 8) & 1) == 0) sum++;
+                if (c->participation.bytes.active != 0 && MsGetChrStatStone(i) == 0 && ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) sum++;
                 break;
             case 342:
                 sum += c->captureResult;
@@ -1636,16 +1636,16 @@ int MsSetChrStatInfo(int a0, int stat, int a2, int val) {
                 eff = 1; c->params.statusTurns[BTL_REFLECT] = val;
                 break;
             case 51:
-                eff = 1; c->params.statusTurns[BTL_NUL_ELEMENT_08] = val;
+                eff = 1; c->params.statusTurns[BTL_NUL_TIDE] = val;
                 break;
             case 52:
-                eff = 1; c->params.statusTurns[BTL_NUL_ELEMENT_01] = val;
+                eff = 1; c->params.statusTurns[BTL_NUL_BLAZE] = val;
                 break;
             case 53:
-                eff = 1; c->params.statusTurns[BTL_NUL_ELEMENT_04] = val;
+                eff = 1; c->params.statusTurns[BTL_NUL_SHOCK] = val;
                 break;
             case 54:
-                eff = 1; c->params.statusTurns[BTL_NUL_ELEMENT_02] = val;
+                eff = 1; c->params.statusTurns[BTL_NUL_FROST] = val;
                 break;
             case 55:
                 { u8 prev = c->params.statusTurns[BTL_REGEN]; c->params.statusTurns[BTL_REGEN] = val; eff = 1; if (val != 0 && prev == 0) c->params.regenCounter = 0; }

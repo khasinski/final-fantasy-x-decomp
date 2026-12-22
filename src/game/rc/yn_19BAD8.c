@@ -31,7 +31,7 @@ void Yn_PreBgSetData(void *a)
 
 void Yn_FieldProc(void) {
     if (g_pMainWork != 0) {
-        func_001946E0();
+        rcbgProc();
     }
 }
 
@@ -392,7 +392,7 @@ float func_0019C5C0(void)
     return f;
 }
 
-float Yn_SceneGetBC(void)
+float Yn_PreBgGetScrOffsetY(void)
 {
     W3Core *core;
     W3Pool *pool;
@@ -450,7 +450,7 @@ void Yn_PreBgSetScrBank(float f)
     }
 }
 
-float Yn_SceneGetAC(void)
+float Yn_PreBgGetScrBank(void)
 {
     W3Core *core;
     W3Pool *pool;

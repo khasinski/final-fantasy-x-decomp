@@ -35,8 +35,8 @@ typedef struct MeshVertex {
 extern u8 MESH_MODEL_TABLE[];
 extern MESH_SCENE *MESH_WORK;
 
-void func_002DCFD8(float *a0, float *a1, float a2);
-void func_002DD020(float *a0, float *a1, float *a2);
+void sceVu0DivVectorXYZ(float *a0, float *a1, float a2);
+void sceVu0AddVector(float *a0, float *a1, float *a2);
 MeshModelEntry *MESH_MODEL_ENTRY(void *a0, int a1);
 
 static inline void copy_vec(void *dst, void *src)
@@ -89,8 +89,8 @@ void MESH_CENTROID_INIT(void)
                     tmp[0] += (float)verts[t->i2].x;
                     tmp[1] += (float)verts[t->i2].y;
                     tmp[2] += (float)verts[t->i2].z;
-                    func_002DCFD8(tmp, tmp, 3.0f);
-                    func_002DD020(sum, sum, tmp);
+                    sceVu0DivVectorXYZ(tmp, tmp, 3.0f);
+                    sceVu0AddVector(sum, sum, tmp);
                 }
                 break;
 
@@ -109,8 +109,8 @@ void MESH_CENTROID_INIT(void)
                     tmp[0] += (float)verts[q->i3].x;
                     tmp[1] += (float)verts[q->i3].y;
                     tmp[2] += (float)verts[q->i3].z;
-                    func_002DCFD8(tmp, tmp, 4.0f);
-                    func_002DD020(sum, sum, tmp);
+                    sceVu0DivVectorXYZ(tmp, tmp, 4.0f);
+                    sceVu0AddVector(sum, sum, tmp);
                 }
                 break;
             }
@@ -120,7 +120,7 @@ void MESH_CENTROID_INIT(void)
         }
 
         if (m->totalPolys > 0) {
-            func_002DCFD8(sum, sum, (float)m->totalPolys);
+            sceVu0DivVectorXYZ(sum, sum, (float)m->totalPolys);
         }
 
         copy_vec(el->offset, sum);

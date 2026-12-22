@@ -2,7 +2,7 @@
 #define OVL_09142_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09142. */
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 extern void *D_01B00860;
 extern unsigned char D_01B00AC0[];
 extern unsigned char D_01B00AF0[];

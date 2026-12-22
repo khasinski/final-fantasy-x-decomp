@@ -36,8 +36,8 @@ PtObj_09419 *func_01B01658(void *pool, void *tex, float *pos)
     p->f24 = 0.0f;
     p->f28 = 0.9987949729f;
     p->w2C = 0;
-    func_002DD998(&p->f20, &p->f20, 0.5f);
-    p->f74 = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    sceVu0ScaleVectorXYZ(&p->f20, &p->f20, 0.5f);
+    p->f74 = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->f70 = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.005625 + 0.001;
     p->w78 = 0x80;
     p->w7C = 0x80;
@@ -60,11 +60,11 @@ PtObj_09419 *func_01B018D0(void *pool, void *tex, float *pos)
     p->f24 = 0.0f;
     p->f28 = 0.9987949729f;
     p->w2C = 0;
-    func_002DD998(&p->f20, &p->f20, 0.5f);
+    sceVu0ScaleVectorXYZ(&p->f20, &p->f20, 0.5f);
     p->f20 += (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 0.5f;
     p->f24 += (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 0.5f;
     p->f28 += (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 0.5f;
-    p->f74 = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->f74 = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->f70 = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.005 + 0.001;
     p->w78 = 0x80;
     p->w7C = 0x80;

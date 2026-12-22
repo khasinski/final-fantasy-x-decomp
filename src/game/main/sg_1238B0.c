@@ -16,11 +16,11 @@ void func_001238B0(const u_long128 *src)
 
 __asm__(".align 3");
 
-u8 *func_001238C8(u8 *output, const u8 *source);
-INCLUDE_HASM("game/main/sg_1238B0", func_001238C8);
+u8 *Sg_ExpandVtexNormStrips(u8 *output, const u8 *source);
+INCLUDE_HASM("game/main/sg_1238B0", Sg_ExpandVtexNormStrips);
 
-u8 *func_001239CC(u8 *output, const u64 *descs, int count);
-INCLUDE_HASM("game/main/sg_1238B0", func_001239CC);
+u8 *Sg_ExpandVtexNormTriples(u8 *output, const u64 *descs, int count);
+INCLUDE_HASM("game/main/sg_1238B0", Sg_ExpandVtexNormTriples);
 
 
 typedef struct SgVertexPair {
@@ -29,7 +29,7 @@ typedef struct SgVertexPair {
     u_long128 reserved;
 } SgVertexPair;
 
-void func_00123BAC(SgVertexPair *dst, const u16 *indices, int count)
+void Sg_CopyIndexedVtexNorm(SgVertexPair *dst, const u16 *indices, int count)
 {
     __asm__ volatile("lui      $15, %%hi(D_00580E00)\n"
                      "lw       $15, %%lo(D_00580E00)($15)\n"
@@ -75,7 +75,7 @@ void func_00123C6C(void)
     BREAK();
 }
 
-void func_00123C78(Quad *dst, const u8 *indices, int count, int stride)
+void Sg_RotTransPersIndexedVtex(Quad *dst, const u8 *indices, int count, int stride)
 {
     __asm__ volatile("lui      $15, %%hi(D_00580E00)\n"
                      "lw       $15, %%lo(D_00580E00)($15)\n"
@@ -107,8 +107,8 @@ void func_00123CD0(void)
 {
 }
 
-void func_00123CD8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_HASM("game/main/sg_1238B0", func_00123CD8);
+void Sg_EnvelopeVtexWeight8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
+INCLUDE_HASM("game/main/sg_1238B0", Sg_EnvelopeVtexWeight8);
 
-void func_00123EC4(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-INCLUDE_HASM("game/main/sg_1238B0", func_00123EC4);
+void Sg_EnvelopeVtexWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix);
+INCLUDE_HASM("game/main/sg_1238B0", Sg_EnvelopeVtexWeight16);

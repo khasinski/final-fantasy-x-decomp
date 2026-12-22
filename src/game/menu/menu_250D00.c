@@ -44,7 +44,7 @@ void TkMenuHelpDrawExt(void) {
     TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001F0328(0, 0, 0x200, 0x1A0, 0x80000000, 0x80000000);
+    TODrawBoxXYWHC2(0, 0, 0x200, 0x1A0, 0x80000000, 0x80000000);
     TOMenuDrawKickTmp();
     TkVU1SyncPath();
     g_MenuHelpDrawFunc();

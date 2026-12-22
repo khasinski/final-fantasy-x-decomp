@@ -26,7 +26,7 @@ typedef struct F4aOut {
     u8 data[1];
 } F4aOut;
 
-void func_002B7EA0(void *a0, void *a1, void *a2, void *a3);
+void op_md_list_bounds(void *a0, void *a1, void *a2, void *a3);
 
 void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
 {
@@ -230,6 +230,6 @@ void func_01B08A10(F4aOut *out, F4aList *list, void *mtx_arg)
         }
     }
     out->count = total;
-    func_002B7EA0(list, mtx_arg, out->v20, out->v30);
+    op_md_list_bounds(list, mtx_arg, out->v20, out->v30);
     op_spr_free(0x100);
 }

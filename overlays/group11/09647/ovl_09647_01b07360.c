@@ -41,11 +41,11 @@ typedef struct BlurPktParams_09647_01b07360 {
     u8 pad61[15];        /* 0x61 */
 } BlurPktParams_09647_01b07360;
 
-extern u_long128 D_006F2D40;
+extern u_long128 g_GsEnvTestEntry;
 extern u8 *D_01B00048;
 
 void *Sg_GetDBuffDC(s32 *p);
-void func_002B2A80(void *pkt, u32 qwc, s32 pri, s32 flag);
+void op_packet_add_ot_after_ppp(void *pkt, u32 qwc, s32 pri, s32 flag);
 
 static inline void copy_xy(float *d, float *s) {
     d[0] = s[0];
@@ -130,7 +130,7 @@ static inline void build_blur_pkt(BlurPktParams_09647_01b07360 *p) {
     t1[18].w[1] = y1;
     t1[19].ul = 0;
 
-    ((GsQword *)&t1[20])->q = D_006F2D40;
+    ((GsQword *)&t1[20])->q = g_GsEnvTestEntry;
 
     p->pkt += 272;
 }
@@ -175,7 +175,7 @@ void func_01B07360(Ovl09647Ctx *arg0) {
         p.col[3] = cur->b1C;
         p.zoom = cur->f20;
         build_blur_pkt(&p);
-        func_002B2A80(base, (p.pkt - (u32)base) >> 4, 0, 0);
+        op_packet_add_ot_after_ppp(base, (p.pkt - (u32)base) >> 4, 0, 0);
         D_01B00048 = (u8 *)p.pkt;
     }
 }

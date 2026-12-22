@@ -17,18 +17,18 @@ void func_01B0AA80(ArgAA80 *arg) {
         sp[1] = (float)*(s32 *)(s0 + 0xC4) * *(float *)(s0 + 0x24);
         sp[2] = (float)*(s32 *)(s0 + 0xC8) * *(float *)(s0 + 0x28);
         sp[3] = (float)*(s32 *)(s0 + 0xCC) * *(float *)(s0 + 0x2C);
-        func_002DD0B0(s0 + 0xB0, sp);
+        sceVu0CopyVector(s0 + 0xB0, sp);
     } else {
-        func_002DD020(sp, s0 + 0x90, s0 + 0xA0);
+        sceVu0AddVector(sp, s0 + 0x90, s0 + 0xA0);
     }
 
-    func_002DD0B0(s0 + 0x90, sp);
+    sceVu0CopyVector(s0 + 0x90, sp);
 
     if (arg->flag != 0) {
-        func_002DD038(s0 + 0xA0, s0 + 0xB0, sp);
+        sceVu0SubVector(s0 + 0xA0, s0 + 0xB0, sp);
         *(u32 *)(s0 + 0xE8) |= 0x10;
     } else {
-        func_002DD038(s0 + 0xA0, arg->p4, sp);
+        sceVu0SubVector(s0 + 0xA0, arg->p4, sp);
     }
 
     *(s32 *)(s0 + 0xE0) = 0;

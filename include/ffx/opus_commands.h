@@ -44,7 +44,7 @@ OpusCommand opu_dbg; /* 3D */
 OpusCommand opu_fc; /* 3E */
 OpusCommand opu_motion; /* 3F */
 OpusCommand opu_rgba; /* 40 */
-OpusCommand func_002A5658; /* 41 */
+OpusCommand opu_motion_etc; /* 41 */
 OpusCommand ope_draw; /* 44 */
 OpusCommand opu_v_en_move; /* 48 */
 OpusCommand ope_anm_sippo; /* 4A */

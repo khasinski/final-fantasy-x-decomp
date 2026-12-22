@@ -8,7 +8,7 @@ void func_01B01B68(int a0, void *a1, int a2);
 void func_01B02008(int a0, int a1, void *a2, void *a3);
 P9Camera *func_01B05B40(int a0);
 void func_01B03238(void *a0, void *a1);
-void func_002DD900(void *dst, void *m, void *v, int a3);
+void sceVu0RotTransPers(void *dst, void *m, void *v, int a3);
 
 void func_01B07938(ScreenProjection *a0)
 {
@@ -39,7 +39,7 @@ void func_01B07938(ScreenProjection *a0)
         if (p->useTransform == 0) {
             MMI_COPY_VEC_A3(pos, &p->ref0);
         } else {
-            func_002DCE08(pos, p, &p->ref0);
+            sceVu0ApplyMatrix(pos, p, &p->ref0);
         }
         flag = 1;
         break;
@@ -51,8 +51,8 @@ void func_01B07938(ScreenProjection *a0)
 
     if (flag == 1) {
         func_01B03238(m1, m2);
-        func_002DCE38(m0, m1, m2);
-        func_002DD900(scr, m0, pos, 0);
+        sceVu0MulMatrix(m0, m1, m2);
+        sceVu0RotTransPers(scr, m0, pos, 0);
         a0->screenX = (scr[0] >> 4) - 0x700;
         a0->screenY = (scr[1] >> 4) - 0x730;
     }

@@ -64,9 +64,9 @@ extern u8 D_01B769F0[];
 extern int func_01B02BC0(void *, ...);
 extern int func_01B02BF0(void *, ...);
 extern void func_01B034E0(void *, void *, s32);
-extern void func_002678E0(void *, void *);
-extern void func_00267A68(void *, void *, void *, s32);
-extern void *func_0013B150(s32);
+extern void _pppInitData(void *, void *);
+extern void pppInitEnv(void *, void *, void *, s32);
+extern void *AtelGetCharHandleFromBindPC2(s32);
 
 int func_01B024C8(s32 a0)
 {
@@ -93,10 +93,10 @@ int func_01B024C8(s32 a0)
     D_01B006AC = p0;
 
     op_oef2_set2(D_01B03AB0);
-    func_002D02E8(D_01B006C4, 0, 1000, 0x2000);
+    op_oef2_tex_clut_cue_multi(D_01B006C4, 0, 1000, 0x2000);
     D_01B006C8 = op_oef2_a_get((Oef2Hdr *)D_01B006C4, 8, 0);
-    func_002678E0(D_01B006C8, D_01B00040);
-    func_00267A68(&D_01B006D0, D_01B006C8, D_01B006AC, 0x80000);
+    _pppInitData(D_01B006C8, D_01B00040);
+    pppInitEnv(&D_01B006D0, D_01B006C8, D_01B006AC, 0x80000);
 
     oef = D_01B006C8;
     w14 = oef->w14;
@@ -115,25 +115,25 @@ int func_01B024C8(s32 a0)
     func_01B034E0(D_01B01198, D_01B00600, 2);
     func_01B034E0(D_01B012A8, D_01B00630, 2);
 
-    if ((D_01B00DA0 = func_0013B150(0)) == 0) {
+    if ((D_01B00DA0 = AtelGetCharHandleFromBindPC2(0)) == 0) {
         func_01B02BF0(D_01B03898);
     }
-    if ((D_01B00DA8 = func_0013B150(0x15)) == 0) {
+    if ((D_01B00DA8 = AtelGetCharHandleFromBindPC2(0x15)) == 0) {
         func_01B02BF0(D_01B038A8);
     }
-    if ((D_01B00DAC = func_0013B150(0x16)) == 0) {
+    if ((D_01B00DAC = AtelGetCharHandleFromBindPC2(0x16)) == 0) {
         func_01B02BF0(D_01B038B8);
     }
-    if ((D_01B00DB8 = func_0013B150(0x14)) == 0) {
+    if ((D_01B00DB8 = AtelGetCharHandleFromBindPC2(0x14)) == 0) {
         func_01B02BF0(D_01B038C8);
     }
-    if ((D_01B00DB0 = func_0013B150(0x18)) == 0) {
+    if ((D_01B00DB0 = AtelGetCharHandleFromBindPC2(0x18)) == 0) {
         func_01B02BF0(D_01B038D8);
     }
-    if ((D_01B00DB4 = func_0013B150(0x19)) == 0) {
+    if ((D_01B00DB4 = AtelGetCharHandleFromBindPC2(0x19)) == 0) {
         func_01B02BF0(D_01B038E8);
     }
-    if ((D_01B00DA4 = func_0013B150(0x17)) == 0) {
+    if ((D_01B00DA4 = AtelGetCharHandleFromBindPC2(0x17)) == 0) {
         func_01B02BF0(D_01B038F8);
     }
     return 1;

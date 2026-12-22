@@ -75,7 +75,7 @@ int yiOmd_BuildInBounds(struct Sys597F00 *s, void *buf, u32 size, void *aux, u32
 extern s8 g_MovieIdCdTable[];
 /* DEBT(NAME): 0x68-byte record passed by value to the stub handlers Native_b009_MovieCameraWait_Result & co. */
 typedef struct Arg68 { u32 w[0x1A]; } Arg68;
-extern const u8 func_00186C00[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
+extern const u8 g_YiAsciiFont8x16[0x660]; /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, in .text) */
 void MovieClearFlags(int v);
 void SndSetStraightStreamVolumeDirect(int a);
 void func_002D76B8(int a, int b, int c, int d);
@@ -149,8 +149,8 @@ extern int g_HddHeadCount;
 int hdd_rmode_get(int i);
 int TOMovieMessageEnd(void);
 extern SaTaskGroup *g_MovieTaskGroup;
-extern char g_HddFormatCheckInMsg[]; /* "hdd_format_check_in" */
-extern char g_HddFormatCheckOutMsg[]; /* "hdd_format_check_out" */
+extern char g_HddFormatCheckInMsg[];
+extern char g_HddFormatCheckOutMsg[];
 int sceDevctl(char *dev, int cmd, void *arg, int arglen, void *buf, int buflen); /* devctl */
 void TkyiAssert(const char *msg);
 long func_002E9C38(long a, long b); /* as in s6.h: 64-bit divide */

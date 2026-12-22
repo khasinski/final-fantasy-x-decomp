@@ -63,7 +63,7 @@ void func_01B0D0D8(ArgD0D8 *a0)
         parent->count += 1;
     }
 
-    func_002DD128(s0->mat20);
+    sceVu0UnitMatrix(s0->mat20);
     {
         void *p10 = a0->f10;
         void *p8 = a0->f8;

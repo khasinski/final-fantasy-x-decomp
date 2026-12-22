@@ -290,7 +290,7 @@ int MenuKaizou_WeaponByte4(Task *t)
     return p->owner;
 }
 
-void func_00231E10(int level)
+void MenuKaizou_DrawStatusBG(int level)
 {
     int alpha = level >> 5;
     u32 c0;
@@ -318,8 +318,8 @@ void MenuKaizou_DrawRow(int a, int x, int y, int i, int b)
     if (i < 0 || i >= *(u16 *)&t->itemCount) {
         return;
     }
-    func_00226D88(x, y, 0);
-    func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    TkMn2DrawShapeByKind(x, y, 0);
+    TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     p = MsGetSaveWeapon(g_MenuKaizouWeaponList[i], buf);
     if (p->occupied == 0) {
         return;
@@ -360,8 +360,8 @@ void MenuKaizou_DrawWeaponAbilities(int i)
     x = g_TkMenuKaizouAbilityPos[0];
     y = g_TkMenuKaizouAbilityPos[1];
     for (j = 0; j < p->slots; j++, y += 0x20) {
-        func_00226D88(x, y, 0x10);
-        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeByKind(x, y, 0x10);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     }
     x = g_TkMenuKaizouAbilityPos[0];
     y = g_TkMenuKaizouAbilityPos[1];
@@ -374,7 +374,7 @@ void MenuKaizou_DrawWeaponAbilities(int i)
     }
 }
 
-void MenuKaizou_DrawCursor(Task *o, int a1, int a2) { func_002270F8(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
+void MenuKaizou_DrawCursor(Task *o, int a1, int a2) { TkMn2DrawHandCursor(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
 
 void MenuKaizou_Draw(Task *t)
 {
@@ -385,23 +385,23 @@ void MenuKaizou_Draw(Task *t)
     TkMenuGetCurrentPlayer();
     y = g_TkMenuKaizouRowsPos.y;
     if (t->firstRow == t->targetRow) {
-        func_002274A0(y, 0x120, 0, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 0, t->transition);
         MenuKaizou_DrawRows((int)t, 0, t->firstRow, 0, -0x20);
     } else {
-        func_002274A0(y, 0x120, 1, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 1, t->transition);
         MenuKaizou_DrawRows((int)t, 1, t->firstRow, 0, -0x20);
-        func_002274A0(y, 0x120, 2, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 2, t->transition);
         MenuKaizou_DrawRows((int)t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();
     y = g_TkMenuKaizouRowsPos.y;
     MenuKaizou_DrawCursor(t, g_TkMenuKaizouRowsPos.x + 0xC, y + 1);
     TkMn2DrawVertBar(g_TkMenuKaizouScrollBarRect[0], g_TkMenuKaizouScrollBarRect[1], g_TkMenuKaizouScrollBarRect[2], g_TkMenuKaizouScrollBarRect[3], t->firstRow, t->extent, (u16)t->itemCount);
-    func_00226210(g_TkMenuKaizouFrameRectB[0], g_TkMenuKaizouFrameRectB[1], 7);
-    func_00226210(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 6);
-    func_00231E10(TkMn2GetStatusBG());
+    TkMn2DrawSheetCellPlate(g_TkMenuKaizouFrameRectB[0], g_TkMenuKaizouFrameRectB[1], 7);
+    TkMn2DrawSheetCellPlate(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 6);
+    MenuKaizou_DrawStatusBG(TkMn2GetStatusBG());
     MenuKaizou_DrawWeaponAbilities(t->selection);
-    func_00225F30(g_TkMenuKaizouIconPos[0], g_TkMenuKaizouIconPos[1], MenuKaizou_WeaponByte4(t));
+    TkMn2DrawChrStatusPlate(g_TkMenuKaizouIconPos[0], g_TkMenuKaizouIconPos[1], MenuKaizou_WeaponByte4(t));
     func_00225B00();
 }
 
@@ -468,8 +468,8 @@ void MenuKaizou_DrawWeaponTitle(int x, int y, int i)
     s32 buf[4];
 
     MsGetSaveWeapon(g_MenuKaizouWeaponList[i], buf);
-    func_00226D88(x, y, 0);
-    func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    TkMn2DrawShapeByKind(x, y, 0);
+    TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     TkMn2DrawMesL(x + 0x1D, y + 1, (u8 *)buf[0], 0);
 }
 
@@ -482,8 +482,8 @@ void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
         SysEntry *entry = SYS_TBL;
 
         entry += index;
-        func_00226D88(x, y, 0x10);
-        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeByKind(x, y, 0x10);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (entry->b3 != 0xFF) {
             int mode;
             int type = entry->b2;
@@ -501,7 +501,7 @@ void MenuKaizouItem_DrawRow(Task *task, int x, int y, int index, int page)
     }
 }
 
-void MenuKaizouItem_DrawCursor(Task *o, int a1, int a2) { func_002270F8(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
+void MenuKaizouItem_DrawCursor(Task *o, int a1, int a2) { TkMn2DrawHandCursor(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
 
 void MenuKaizouItem_DrawRows(Task *task, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_19;
@@ -524,7 +524,7 @@ void MenuKaizouItem_DrawRows(Task *task, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     } while (var_16 < 0xA);
 }
 
-void func_002274A0(int, int, int, int);
+void TkMn2DrawScissorWipeY(int, int, int, int);
 void TkMn2DrawVertBar(int, int, int, int, int, int, int);
 
 void DrawGearCustomizationMenu(Task *t)
@@ -547,18 +547,18 @@ void DrawGearCustomizationMenu(Task *t)
     }
     if (item >= 0) {
         TkMn2ItemRequireWindow(g_TkMn2KaizouItemPlate.rect[0], g_TkMn2KaizouItemPlate.rect[1], item, cost, 0);
-        func_00226210(g_TkMenuKaizouMojiPlate3Rect[0], g_TkMenuKaizouMojiPlate3Rect[1], 0x10);
+        TkMn2DrawSheetCellPlate(g_TkMenuKaizouMojiPlate3Rect[0], g_TkMenuKaizouMojiPlate3Rect[1], 0x10);
     }
     TkMenuGetCurrentPlayer();
-    func_00226210(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 7);
+    TkMn2DrawSheetCellPlate(g_TkMenuKaizouFrameRectA[0], g_TkMenuKaizouFrameRectA[1], 7);
     y = g_TkMenuKaizouRowsPos.y;
     if (t->firstRow == t->targetRow) {
-        func_002274A0(y, 0x120, 0, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 0, t->transition);
         MenuKaizouItem_DrawRows(t, 0, t->firstRow, 0, -0x20);
     } else {
-        func_002274A0(y, 0x120, 1, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 1, t->transition);
         MenuKaizouItem_DrawRows(t, 1, t->firstRow, 0, -0x20);
-        func_002274A0(y, 0x120, 2, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 2, t->transition);
         MenuKaizouItem_DrawRows(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();

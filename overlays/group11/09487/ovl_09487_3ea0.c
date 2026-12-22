@@ -7,7 +7,7 @@ extern HeapMgr D_01B007B8;
 extern float D_01B00A00[4];
 extern float D_01B00AB0[4];
 
-extern void func_002DD0B0(void *, void *);
+extern void sceVu0CopyVector(void *, void *);
 
 #define SHARED_FN func_01B03DB8
 #include "shared/func_01B03DB8_09487.inc.c"

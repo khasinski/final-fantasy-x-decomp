@@ -66,7 +66,7 @@ void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
 int MsGetChrMoveAccelPos(BtlChr *, int, float *, float *, float);
 int MsCameraMoveCalc(int, float *, R2Fade *, float);
 
-void func_001D2958(int arg0)
+void MsMoveChrOne(int arg0)
 {
     register float a0 __asm__("$f0");
     float pos[4];
@@ -127,7 +127,7 @@ void func_001D2958(int arg0)
     case 0x10: {
         u16 cnt;
 
-        func_001B6790(arg0, pos);
+        MsGetChrPos(arg0, pos);
         MsVectorPolar2Rect(vel, 0, chr->moveYaw, chr->movePitch, chr->moveSpeed);
         MsAddPoint(pos, pos, vel);
         MsSetChrPos(arg0, pos);
@@ -148,7 +148,7 @@ void func_001D2958(int arg0)
         if (chr->fD5 & 0x80) {
             register float d __asm__("$f1");
 
-            func_001B6790(arg0, pos);
+            MsGetChrPos(arg0, pos);
             MsVectorRect2Polar(tp, pos, &ang, &pitch, 0);
             chr->moveSpeed += chr->moveAccel;
             if (chr->moveSpeed > chr->maxSpeed) {
@@ -241,7 +241,7 @@ void func_001D2958(int arg0)
             float t;
 
             t_int = chr->f112;
-            func_001B6790(arg0, pos);
+            MsGetChrPos(arg0, pos);
             t = t_int;
             pos[1] = chr->f50[1] + v0 * t + chr->verticalAccel * t * t * 0.5f;
             MsSetChrPos(arg0, pos);
@@ -281,7 +281,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
     int s7;
 
     r = 0;
-    func_001B6790(id, self_pos);
+    MsGetChrPos(id, self_pos);
     s7 = 1;
     switch (c->fEB) {
     case 1:
@@ -307,7 +307,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
             g_BtlMoveFrame = 4;
             r = MsGetChrTargetInfo(id, 12, pos, 0, 0);
         } else if (id != c->directionTargetId) {
-            func_001B6790(c->directionTargetId, pos);
+            MsGetChrPos(c->directionTargetId, pos);
             r = -1;
         }
         if (r == 0) {
@@ -323,7 +323,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
     case 4:
-        func_001B6790(c->moveTargetId, pos);
+        MsGetChrPos(c->moveTargetId, pos);
         r = -1;
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
@@ -331,7 +331,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
         add_ang = 3.1415927f;
         /* fallthrough */
     case 5:
-        func_001B6790(c->actionSourceId, pos);
+        MsGetChrPos(c->actionSourceId, pos);
         r = -1;
         MsVectorRect2Polar(pos, self_pos, &ang, 0, 0);
         break;
@@ -350,7 +350,7 @@ float MsGetDirMode(int id, BtlChr *c, float *pos, int flag, s32 *out_s3, s32 *ou
         if (c->directionCached == 0 && flag != 0) {
             c->directionCached = 1;
             pos = c->directionTarget;
-            func_001B6790(c->actionSourceId, pos);
+            MsGetChrPos(c->actionSourceId, pos);
         } else {
             pos = c->directionTarget;
         }
@@ -425,7 +425,7 @@ int MsGetChrMoveAccelPos(BtlChr *chr, int frame, float *target, float *out, floa
     float rem;
     float total_dist;
 
-    func_001B6790(chr->f0C, pos);
+    MsGetChrPos(chr->f0C, pos);
     MsSubPoint(vec, target, pos);
     if (chr->f34 == 0) {
         dist = MsVectorLen(vec);
@@ -602,7 +602,7 @@ void MsTerminateMotion(BtlChr *c)
     }
 }
 
-float func_001D3B10(int id, int v)
+float MsGetChrTargetDist(int id, int v)
 {
     float position[4];
     float target[4];
@@ -611,7 +611,7 @@ float func_001D3B10(int id, int v)
     float result;
     MsGetChr(id);
     result = 0.0f;
-    func_001B6790(id, position);
+    MsGetChrPos(id, position);
     if (MsGetChrTargetInfo(id, v, target, &radius, 0)) {
         MsSubPoint(position, position, target);
         distance = MsVectorLen(position);
@@ -649,21 +649,21 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         MsGetChrBtlPos(id, pos);
         break;
     case 6:
-        func_001B6790(id, pos);
+        MsGetChrPos(id, pos);
         break;
     case 15:
         Ch_OptposGet(MsGetChrHandle(c->f14), 0xE, (int)pos);
         break;
     case 8:
-        func_001B6790(c->actionSourceId, pos);
+        MsGetChrPos(c->actionSourceId, pos);
         break;
     case 9:
         if (c->fD7 == 0) {
             c->fD7 = 1;
-            func_001B6790(c->actionSourceId, c->moveTargetPos);
+            MsGetChrPos(c->actionSourceId, c->moveTargetPos);
         }
         if (c->fD5 == 0) {
-            func_001B6790(id, tmp);
+            MsGetChrPos(id, tmp);
             MsVectorNormal2(pos, tmp, c->moveTargetPos, 10.0f);
             if (c->fD1 != 0) {
                 MsTurnMoveVector(id, c, pos, 0.7853981852531433f);
@@ -698,7 +698,7 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         }
         break;
     case 10:
-        func_001B6790(c->moveTargetId, pos);
+        MsGetChrPos(c->moveTargetId, pos);
         ret = MsGetChrWidth(c->moveTargetId) + MsGetChrWidth(id) + c->targetOffset;
         break;
     case 12:
@@ -725,12 +725,12 @@ float MsGetMoveTargetPos(int arg_id, BtlChr *c, int mode, float *arg_pos, int *o
         pos[1] = MsGetChrGround(id) - MsGetChrHeight(id) * 0.25f;
         break;
     case 14:
-        func_001B6790(id, pos);
+        MsGetChrPos(id, pos);
         pos[1] = MsGetChrGround(id);
         break;
     case 17: {
         register int tid __asm__("$17") = c->f14;
-        func_001B6790(tid, tmp);
+        MsGetChrPos(tid, tmp);
         MsGetChrDir(tid, &w);
         MsVectorPolar2Rect(pos, 0, w, 0.0f, 10.0f);
         MsAddPoint(pos, tmp, pos);
@@ -752,7 +752,7 @@ float MsGetMoveTargetDist(int id, int v, int flag) {
     BtlChr *c = MsGetChr(id);
     float d = MsGetMoveTargetPos(id, c, v, pos2, 0);
 
-    func_001B6790(id, pos1);
+    MsGetChrPos(id, pos1);
     MsSubPoint(pos1, pos1, pos2);
     if (flag != 0) {
         pos1[1] = 0.0f;
@@ -766,7 +766,7 @@ float MsGetEscapeDir(int id) {
     float dir;
 
     MsGetChrEscapePos(id, pos2);
-    func_001B6790(id, pos1);
+    MsGetChrPos(id, pos1);
     MsVectorRect2Polar(pos2, pos1, &dir, 0, 0);
     dir = MsNearRag(0.0f, dir);
     return dir;
@@ -780,7 +780,7 @@ float MsGetSummonDir(int id) {
     BtlChr *c = MsGetChr(g_BtlSummoner);
 
     MsBtlGetPos(0, c, c->battlePosition.formation, c->battlePosition.kind, c->battlePosition.index, pos2);
-    func_001B6790(id, pos1);
+    MsGetChrPos(id, pos1);
     MsVectorRect2Polar(pos2, pos1, &dir, 0, 0);
     dir = MsNearRag(0.0f, dir);
     return dir;
@@ -811,7 +811,7 @@ void MsSetMove(int id, int mode, int a2, float f12, int frames, int d0, int d1,
     chr->targetOffset = f13;
     chr->f14C = f14;
     chr->f150[2] = f15;
-    func_001B6790(id, pos);
+    MsGetChrPos(id, pos);
     chr->f50[0] = pos[0];
     chr->f50[1] = pos[1];
     chr->f50[2] = pos[2];
@@ -913,7 +913,7 @@ void MsGetChrPredictPos(int id, float *out)
         MMI_COPY_VEC_T0(out, (u8 *)chr + 0x80);
         return;
     }
-    func_001B6790(id, out);
+    MsGetChrPos(id, out);
     mode = chr->fD5 & 0x7F;
     cnt = chr->f112;
     if (mode == 7) {
@@ -971,7 +971,7 @@ int MsGetChrMoveFrameRest(int id) {
     float tmp[3];
     int r;
     int k;
-    func_001B6790(id, pos);
+    MsGetChrPos(id, pos);
     k = c->fD5 & 0x7F;
     r = 0;
     if (k != 7) {

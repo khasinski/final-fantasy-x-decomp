@@ -40,7 +40,7 @@ void ovl_09629_01b03020(Obj3020 *a0, void *a1)
     vec[1] = 10.0f;
     vec[2] = 0.0f;
     vec[3] = 1.0f;
-    func_002DCE08(a0, mtx, vec);
+    sceVu0ApplyMatrix(a0, mtx, vec);
 
     a0->pE50 = func_002B49A0(g_ptr_0618, 9, 0);
     a0->wE6C = 0;

@@ -47,8 +47,8 @@ void func_01B05650(P9Vm *a0)
     v20[2] = 0.0f;
     v20[3] = 1.0f;
     if (subC->mode == 0) {
-        v20[0] = func_002B3DB0(5.0f);
-        v20[1] = func_002B3DB0(2.0f) + -16.0f;
+        v20[0] = op_random(5.0f);
+        v20[1] = op_random(2.0f) + -16.0f;
         func_01B0ABF8(v10, v00, v20);
     }
 
@@ -56,9 +56,9 @@ void func_01B05650(P9Vm *a0)
     target = g->cur_slot->targets[subC->next];
     func_01B07328(target, ent->end, 4);
     if (subC->mode == 0) {
-        ent->end[0] += func_002B3DB0(4.0f);
-        ent->end[1] += func_002B3DB0(4.0f);
-        ent->end[2] += func_002B3DB0(4.0f);
+        ent->end[0] += op_random(4.0f);
+        ent->end[1] += op_random(4.0f);
+        ent->end[2] += op_random(4.0f);
     }
 
     func_01B0AAF0(ent->rotation, ent->start, ent->end);

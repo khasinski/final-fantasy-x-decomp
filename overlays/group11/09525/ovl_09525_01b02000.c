@@ -113,8 +113,8 @@ void func_01B02000(float *pos, s32 *ang, float *scl) {
             if (d00[0] != 0.0f || d00[1] != 0.0f || d00[2] != 0.0f) {
                 if (D_01B0056E != 0) {
                     *(s32 *)&d00[3] = 0;
-                    func_002DCF48(mat, D_006A3970);
-                    func_002DCE08(d00, mat, d00);
+                    sceVu0InversMatrix(mat, g_pppCameraMatrix);
+                    sceVu0ApplyMatrix(d00, mat, d00);
                 }
                 if (pos != 0) {
                     pos[0] += d00[0];

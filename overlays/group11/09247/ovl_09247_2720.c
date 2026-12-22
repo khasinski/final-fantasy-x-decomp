@@ -7,7 +7,7 @@ extern u8 D_01B00A10[];
 extern u8 D_01B00C34;
 
 extern void func_01B0B2D8(void *);
-extern int func_00173CD8(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
+extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
 
 #include "../../types/Param1.h"
 #include "externs.h"
@@ -41,7 +41,7 @@ void func_01B02720(u8 *a0, u8 *a1, void *a2) {
     pp1->u.f4 = D_01B00C38;
     func_01B0A0C8(pp1);
 
-    func_002DD068(a0 + 0x70, p_a1 + 0x20, 0.1f);
+    sceVu0ScaleVector(a0 + 0x70, p_a1 + 0x20, 0.1f);
 
     {
         u8 *d_a10 = D_01B00A10;
@@ -75,11 +75,11 @@ void func_01B02720(u8 *a0, u8 *a1, void *a2) {
     v1[2] = 8.0f;
     v1[3] = 1.0f;
 
-    func_002DD0C0(mat, a0 + 0x180);
-    func_002DCF48(mat, mat);
+    sceVu0CopyMatrix(mat, a0 + 0x180);
+    sceVu0InversMatrix(mat, mat);
 
-    func_00173B90(D_01B0F780, 0x40000, 0, 0, mat, v0, v1, 1);
-    func_00173CD8(
+    yiRectToOMD(D_01B0F780, 0x40000, 0, 0, mat, v0, v1, 1);
+    yiRectToOMD_maketex(
         D_01B0F780,
         v0,
         v1,

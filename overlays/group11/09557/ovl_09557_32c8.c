@@ -84,7 +84,7 @@ void func_01B032C8(Ovl09557Work_09557_32c8 *a0, Ovl09557Src *a1, Ovl09557Src *a2
     a00.b05 = D_01B00A24;
     func_01B09718(&a00);
 
-    func_002DD0B0(&a0->f190, &a1->w20);
+    sceVu0CopyVector(&a0->f190, &a1->w20);
     a0->f194 -= 0.02f;
 
     {

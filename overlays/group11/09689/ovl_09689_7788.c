@@ -101,16 +101,16 @@ loop:
                 __asm__("" : "+r"(pa));
                 pa->frame = 0;
                 p = (u8 *)st + idx * 16;
-                r = func_001ACED8() - 0.99f;
+                r = frnd() - 0.99f;
                 *(s16 *)(fbase + off4) = func_001ACEA0();
-                vec[0] = (0.5f - (func_001ACED8() - 0.99f)) * 8.0f * 1000.0f;
-                vec[1] = (0.5f - (func_001ACED8() - 0.99f)) * 8.0f * 1000.0f;
+                vec[0] = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
+                vec[1] = (0.5f - (frnd() - 0.99f)) * 8.0f * 1000.0f;
                 vec[2] = 0.0f;
                 vec[3] = 1.0f;
-                func_002DCE08(st->batch.pos[idx], m1, vptr);
-                SPRITE_VELOCITY(p)[0] = 0.5f - (func_001ACED8() - 0.99f);
-                SPRITE_VELOCITY(p)[1] = 0.5f - (func_001ACED8() - 0.99f);
-                SPRITE_VELOCITY(p)[2] = 0.5f - (func_001ACED8() - 0.99f);
+                sceVu0ApplyMatrix(st->batch.pos[idx], m1, vptr);
+                SPRITE_VELOCITY(p)[0] = 0.5f - (frnd() - 0.99f);
+                SPRITE_VELOCITY(p)[1] = 0.5f - (frnd() - 0.99f);
+                SPRITE_VELOCITY(p)[2] = 0.5f - (frnd() - 0.99f);
                 st->batch.angle[idx] = *(s16 *)(fbase + off4);
                 SPRITE_VELOCITY(p)[3] = (r * 0.75f + 0.15f) * 1.6f * 0.5f;
                 if (i < end) goto loop_top; /* DEBT(GOTO): rotated loop back-edge; structured for loop likely original */
@@ -152,16 +152,16 @@ loop:
                 int off = i * 16;
                 int off2;
                 float sc;
-                func_002DCE08(m0[3], D_01B00920, st->batch.pos[i]);
+                sceVu0ApplyMatrix(m0[3], D_01B00920, st->batch.pos[i]);
                 off2 = off;
                 sc = SPRITE_VELOCITY((u8 *)st + off2)[3];
                 m0[2][2] = sc;
                 m0[1][1] = sc;
                 m0[0][0] = sc;
-                func_002DCE38(m1, D_01B00960, m0);
-                func_002DD0C0(m2, m0);
+                sceVu0MulMatrix(m1, D_01B00960, m0);
+                sceVu0CopyMatrix(m2, m0);
                 m2[3][2] -= 20.0f;
-                func_002DCE38(m2, D_01B00960, m2);
+                sceVu0MulMatrix(m2, D_01B00960, m2);
 
                 draw_batch_frame(&st->batch, i * sizeof(SpriteFrameCursor), &param);
                 {

@@ -22,20 +22,20 @@ void ovl_09360_01b01330(void)
     ang = func_01B01880(-1);
     func_01B019A8(-1, base, 3);
 
-    func_002DD128(&m1[0][0]);
-    func_002DD318(&m1[0][0], &m1[0][0], ang);
+    sceVu0UnitMatrix(&m1[0][0]);
+    sceVu0RotMatrixY(&m1[0][0], &m1[0][0], ang);
     off[0] = 8.0f;
     off[2] = 20.0f;
     off[1] = 0.0f;
     off[3] = 0.0f;
-    func_002DCE08(off, &m1[0][0], off);
+    sceVu0ApplyMatrix(off, &m1[0][0], off);
     {
         VU0_ADD_XYZ_INPLACE(base, off);
     }
 
-    func_002DD128(&m0[0][0]);
+    sceVu0UnitMatrix(&m0[0][0]);
     m0[2][2] = 1.2f;
-    func_002DD318(&m0[0][0], &m0[0][0], ang);
+    sceVu0RotMatrixY(&m0[0][0], &m0[0][0], ang);
 
     for (i = 0; i < 28; ) {
         float sc;
@@ -47,27 +47,27 @@ void ovl_09360_01b01330(void)
         i++;
         off[0] = 0.0f;
         off[1] = 0.0f;
-        off[2] = func_002B3DF8(30.0f) + 15.0f;
+        off[2] = op_random_p(30.0f) + 15.0f;
         off[3] = 0.0f;
-        func_002DD128(&m1[0][0]);
-        func_002DD318(&m1[0][0], &m1[0][0], func_002B3DB0(3.14159274f));
-        func_002DCE38(&m1[0][0], &m0[0][0], &m1[0][0]);
-        func_002DCE08(off, &m1[0][0], off);
-        sc = func_002B3DF8(0.02f);
+        sceVu0UnitMatrix(&m1[0][0]);
+        sceVu0RotMatrixY(&m1[0][0], &m1[0][0], op_random(3.14159274f));
+        sceVu0MulMatrix(&m1[0][0], &m0[0][0], &m1[0][0]);
+        sceVu0ApplyMatrix(off, &m1[0][0], off);
+        sc = op_random_p(0.02f);
         func_01B05690(&p->animation, func_002B49A0(D_01B0DBB0, 9, 1));
         p->pos[0] = base[0] + off[0];
         p->pos[1] = base[1] - 8.0f;
         p->pos[2] = base[2] + off[2];
         p->pos[3] = 1.0f;
         p->acceleration[0] = 0.0f;
-        p->acceleration[1] = -func_002B3DF8(0.02f);
+        p->acceleration[1] = -op_random_p(0.02f);
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
         p->velocity[0] = off[0] * sc;
         p->velocity[1] = 0.0f;
         p->velocity[2] = off[2] * sc;
-        p->angle = func_002B3DB0(3.14159274f);
-        f = func_002B3DF8(0.5f) + 1.0f;
+        p->angle = op_random(3.14159274f);
+        f = op_random_p(0.5f) + 1.0f;
         p->startColor.rgba[3] = 96;
         p->endColor.rgba[3] = 0;
         p->life = 32;

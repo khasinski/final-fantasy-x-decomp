@@ -58,14 +58,14 @@ retry:
     case 11:
         if (o->timer <= 0) {
             s32 idx;
-            float r = func_001ACED8() - 0.99f;
+            float r = frnd() - 0.99f;
 
             idx = 0;
             while (idx < o->list->count - 1 && !(r < o->prob[idx])) {
                 r -= o->prob[idx];
                 idx++;
             }
-            func_001C5E90((int)g_ptr_0730, (int)o->list->elems[idx].p74, 6);
+            MsSetDamage((int)g_ptr_0730, (int)o->list->elems[idx].p74, 6);
             if (--o->rem <= 0) {
                 o->state = 10000;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */

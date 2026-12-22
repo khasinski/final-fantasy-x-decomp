@@ -392,25 +392,25 @@ int Native_5088_ChrSetShadeId(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_5089_ChrPlayMotionIncl(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 2, 0);
+    Atel_ChrPlayMotionByMode(a, c, 2, 0);
     return 0;
 }
 
 int Native_508a_ChrPlayInclOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 2, 1);
+    Atel_ChrPlayMotionByMode(a, c, 2, 1);
     return 0;
 }
 
 int Native_508b_ChrPlayMotionIncl(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 2, 0);
+    Atel_ChrPlayMotionByMode(a, c, 2, 0);
     return 0;
 }
 
 int Native_508c_ChrPlayInclOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 2, 1);
+    Atel_ChrPlayMotionByMode(a, c, 2, 1);
     return 0;
 }
 

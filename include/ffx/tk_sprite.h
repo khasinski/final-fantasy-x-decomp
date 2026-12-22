@@ -39,7 +39,7 @@ void MenuItem_DrawGearList();
 SaveEquipment *MenuWShop_GetRecord(int a);
 void func_00231780(int a0);
 void DrawGearCustomizationMenu();
-void func_00226210(int x, int y, int k);
+void TkMn2DrawSheetCellPlate(int x, int y, int k);
 void TkMn2DrawValueMR(int a, int b, int c, int d);
 int MenuShop_SellPrice(int a);
 extern char g_TkBtlEndSeqPosGilshape2[];
@@ -91,9 +91,9 @@ extern s16 g_TkMn2KaizouReqFrameOfs[2], g_TkMn2KaizouReqItemOfs[2], g_TkMn2Kaizo
 extern s32 g_TkMn2FontShade0[], g_TkMn2FontShade1[], g_TkMn2FontShade2[], g_TkMn2FontShade3[];
 extern u8 g_TkMenuItemGearMode;
 extern char g_MenuItemSeqScene32[], g_MenuItemSeqScene31[];
-void func_00246670(int value, int x, int y, int flag);
+void TkMenuDrawValueFontSRight(int value, int x, int y, int flag);
 extern char g_TkMn2DumpPlateXFmt[], g_TkMn2DumpPlateYFmt[], g_TkMn2DumpPlateWFmt[], g_TkMn2DumpPlateHFmt[], g_TkMn2DumpPlateC0Fmt[], g_TkMn2DumpPlateC1Fmt[]; /* "x = %d\n" .. "c1 = 0x%x\n" */
-void func_00225F30(int x, int y, int k);
+void TkMn2DrawChrStatusPlate(int x, int y, int k);
 void DrawLimitPageOverDrive(int x, int y, int k);
 
 /* entries of the g_TkMenuMainMenus process table (TkMenuMainRegistMenu registers, TkMenuMainActiveMenu / TkMenuMainSleepMenu /

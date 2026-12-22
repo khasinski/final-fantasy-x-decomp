@@ -267,7 +267,7 @@ void rcefColorSetManual(int a)
 }
 
 void *rcefColorDrawBuffered(int, void *, u32, u8, u8);
-void *func_002B2F30(void *, u32, u8, u8);
+void *op_flash_ot(void *, u32, u8, u8);
 void rcefColorDrawImmediate(int, u32, u8, u8);
 
 void rcefColorUpdate(RcefMainCtx *ctx)
@@ -323,7 +323,7 @@ void rcefColorUpdate(RcefMainCtx *ctx)
             g_pppPacketPtr = rcefColorDrawBuffered((int)ctx, g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 2:
-            g_pppPacketPtr = func_002B2F30(g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
+            g_pppPacketPtr = op_flash_ot(g_pppPacketPtr, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
             break;
         case 3:
             rcefColorDrawImmediate((int)ctx, rgba, ctx->color.drawArgs[0], ctx->color.drawArgs[1]);
@@ -1325,7 +1325,7 @@ int rcefTaskCtrlIsEnd(W3Sched *s)
 
 void func_001A2058(W3Task *t)
 {
-    if (func_0029B830(D_00313CB0.eff_id) == 0) {
+    if (op_et_cue_busy_check(D_00313CB0.eff_id) == 0) {
         rcefTaskRetSeqCont(t);
     }
 }
@@ -1351,14 +1351,14 @@ void func_001A2110(W3Task *t)
     }
 }
 
-void func_001A2148(W3Task *t)
+void rcefTaskWaitMotionSeq(W3Task *t)
 {
     if (MsEffectCheckMotion(t->frame[t->sp].count) == -1) {
         rcefTaskRetSeqCont(t);
     }
 }
 
-void func_001A2198(W3Task *t)
+void rcefTaskWaitMoveSeq(W3Task *t)
 {
     if (MsMoveCheck(t->frame[t->sp].count) == 0) {
         rcefTaskRetSeqCont(t);

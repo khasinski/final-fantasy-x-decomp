@@ -96,6 +96,6 @@ extern s32 g_SaTaskGroupAddr; /* DEBT(TYPE): active SaTaskGroup address stored a
 extern s32 g_SaTaskCapacity;
 extern s32 g_SaTaskTasks;
 extern s32 g_SaTaskQueues;
-void func_001710D4(void);
+void task_run_asm(void);
 
 #endif

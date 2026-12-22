@@ -10,8 +10,8 @@ extern void func_01B0AEF8(void *, int, int, float, float);
 
 void func_01B020D0(void)
 {
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     func_01B0AEF8(D_01B0BC98->effect, 0x1E, 0, 1.0f, 0.5f);
 }
 

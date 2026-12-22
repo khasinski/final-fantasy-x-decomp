@@ -7,8 +7,8 @@
 #include "ffx/particle_tables.h"
 
 
-INCLUDE_HASM("game/sqs/sqs_255A08", func_00255A08);
+INCLUDE_HASM("game/sqs/sqs_255A08", sa_meth01dec);
 
-INCLUDE_HASM("game/sqs/sqs_255A08", func_00255B80);
+INCLUDE_HASM("game/sqs/sqs_255A08", sa_meth02dec);
 
-INCLUDE_HASM("game/sqs/sqs_255A08", func_00255CF8);
+INCLUDE_HASM("game/sqs/sqs_255A08", sa_meth01dec_split);

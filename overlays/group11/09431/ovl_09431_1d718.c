@@ -115,7 +115,7 @@ again:
             point[1] = 0.0f;
             point[2] = 0.0f;
             point[3] = 1.0f;
-            func_002DCE08(effect + positionIndex * 0x30 + 0x80, effect + 0x280, point);
+            sceVu0ApplyMatrix(effect + positionIndex * 0x30 + 0x80, effect + 0x280, point);
             r18.pp[1] = first;
             scaleIndex = obj->index;
             msg.p[0] = effect + scaleIndex * 0x30 + 0xF0;
@@ -129,7 +129,7 @@ again:
             if (obj->index >= 2)
                 *(float *)(slot + 0x11C) = 0.6f * 0.8f;
             else {
-                amount = (func_001ACED8() * 0.3f + 0.0f) * 0.8f;
+                amount = (frnd() * 0.3f + 0.0f) * 0.8f;
                 r5.i = obj->index;
                 *(float *)(effect + r5.i * 0x30 + 0x11C) = amount;
             }
@@ -247,7 +247,7 @@ again:
                         actor = &list->actors[i];
                         effects = D_01B006A0;
                         bits = func_001ACEA0();
-                        func_001C69C8(actor->handle, effects[bits & 1], 1);
+                        MsDamageSetMotion(actor->handle, effects[bits & 1], 1);
                         list = obj->actors;
                     }
                 }
@@ -259,7 +259,7 @@ again:
     case 0x12:
         if (obj->timer <= 0) {
             for (i = 0; i < obj->actors->count; i++)
-                func_001C5E90(D_01B00730, obj->actors->actors[i].handle, 0);
+                MsSetDamage(D_01B00730, obj->actors->actors[i].handle, 0);
             obj->state = 0x1000;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }

@@ -825,7 +825,7 @@ found_blk:
     return j;
 }
 
-int func_00295E28(OpusPool *pool, s16 id, int key)
+int opus_prog_on_id(OpusPool *pool, s16 id, int key)
 {
     OpusPool *o = pool;
     u16 max = o->slots.count - 1;

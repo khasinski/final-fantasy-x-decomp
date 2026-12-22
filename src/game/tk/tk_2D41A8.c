@@ -362,7 +362,7 @@ void Math_RotXMatrix(float (*m)[4], int angle)
     Math_TransposeMatrix(m);
 }
 
-void func_002D4C60(void *unused, float *m, Vec4 *v)
+void Math_ApplyMatrixDiscard(void *unused, float *m, Vec4 *v)
 {
     float t[4];
     int i;
@@ -372,7 +372,7 @@ void func_002D4C60(void *unused, float *m, Vec4 *v)
     }
 }
 
-void func_002D4CC8(void *unused, float (*a)[4], float (*b)[4])
+void Math_MulMatrixDiscard(void *unused, float (*a)[4], float (*b)[4])
 {
     float t[4][4];
     int i;
@@ -824,7 +824,7 @@ void Math_QuaternionSlerp(float *out, float *q0, float *q1, float t)
     }
 }
 
-float func_002D5A40(float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2)
+float Math_SegmentNearestTFromCoords(float x0, float y0, float z0, float x1, float y1, float z1, float x2, float y2, float z2)
 {
     float v0[4];
     float v1[4];

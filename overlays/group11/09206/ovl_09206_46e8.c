@@ -43,8 +43,8 @@ void func_01B046E8(void)
     s1->mesh.rotation.vectors.reflection[0] = -0.75f;
     s1->mesh.rotation.vectors.reflection[1] = 1.0f;
     s1->mesh.rotation.vectors.overlay[1] = 0.62831855f;
-    func_00118098(0, 0x50000);
-    func_00118098(1, 0x50000);
+    Sg_SetFocus(0, 0x50000);
+    Sg_SetFocus(1, 0x50000);
     if (func_001ACEA0() & 1) {
         copy_vec(v1, s3);
         v1[1] = wrap_val(v1[1] - 1.0995574f);

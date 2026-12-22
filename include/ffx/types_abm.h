@@ -320,7 +320,7 @@ typedef struct GlobalWork {
     AbmCallbacks resume;      /* 0x11560 */
     u8 f11568;
     u8 f11569;
-    u8 f1156A;                /* display update busy flag (func_002659F8) */
+    u8 f1156A;                /* display update busy flag (eiAbmDraw) */
     u8 f1156B;
     u8 currentPlayer;
     u8 previousPlayer;

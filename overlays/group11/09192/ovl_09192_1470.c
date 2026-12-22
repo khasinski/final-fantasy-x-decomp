@@ -6,9 +6,9 @@ typedef struct {
     s8 b11;
 } Struct4990;
 
-extern int D_00704014;
+extern int g_OpuKind1EffectKey;
 extern int D_0054D5EC;
-extern Struct4990 D_00764990;
+extern Struct4990 g_OpRuntimeState;
 
 extern int MsGetEff2Chr(int);
 extern float MsGetChrBtlDir(int);
@@ -21,10 +21,10 @@ void ovl_09192_1470(void)
     int chr;
     Struct4990 *p;
 
-    chr = MsGetEff2Chr(D_00704014);
+    chr = MsGetEff2Chr(g_OpuKind1EffectKey);
     MsSetChrDirF(chr, MsGetChrBtlDir(chr));
     D_0054D5EC = 0;
-    p = &D_00764990;
+    p = &g_OpRuntimeState;
     p->b11 = 0;
     if (p->b10 != 0) {
         func_0206C3B8(1);

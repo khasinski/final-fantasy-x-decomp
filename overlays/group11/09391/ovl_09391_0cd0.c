@@ -2,13 +2,13 @@
 /* 09391 rank helper (112 B). */
 
 
-extern int func_001BB7F8(int a, int b, int *outA, int *outB, int *outC);
+extern int MsGetDamageInfoNext(int a, int b, int *outA, int *outB, int *outC);
 
 int ovl_09391_0cd0(void)
 {
     int dmg;
 
-    func_001BB7F8(g_ovl_6430, fn_ovl_1660(-1), &dmg, 0, 0);
+    MsGetDamageInfoNext(g_ovl_6430, fn_ovl_1660(-1), &dmg, 0, 0);
     if (dmg >= 0) {
         return 0;
     }

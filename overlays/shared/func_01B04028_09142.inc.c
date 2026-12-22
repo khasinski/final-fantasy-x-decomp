@@ -13,7 +13,7 @@ void SHARED_FN(void)
     pts[3][1] += 50.0f;
     pts[4][2] -= 50.0f;
     pts[5][2] += 50.0f;
-    func_002DCE38(mtx, D_006A3A70, D_006A3970);
+    sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
     SHARED_S2(mtx, pts[0], pts[1], 0x3F800000FF8080FFULL);
     SHARED_S2(mtx, pts[2], pts[3], 0x3F800000FF80FF80ULL);
     SHARED_S2(mtx, pts[4], pts[5], 0x3F800000FF80FFFFULL);

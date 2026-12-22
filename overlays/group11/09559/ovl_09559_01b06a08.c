@@ -97,10 +97,10 @@ extern ChrInfo_09559 D_01B0F4C0;
 extern u8 D_01BE9E20[];
 extern u8 D_01C07E60[];
 
-int func_001AEBD8(void);
+int MsBattleGetNum(void);
 int MsGetRamChrMonster(int);
 float MsGetChrGround(int);
-void func_002DD0B0(float *, float *);
+void sceVu0CopyVector(float *, float *);
 int MsGetSummonerNum(int);
 u8 *MsGetBattleList(int, int *);
 int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
@@ -125,32 +125,32 @@ int func_01B06A08(int eff_id)
     D_01B0BAE0 = eff_id;
     D_01B0D1B0 = 0;
 
-    if (func_001AEBD8() == 0x02350000) {
+    if (MsBattleGetNum() == 0x02350000) {
         D_01B0D280 = 1;
     } else {
         D_01B0D280 = 0;
     }
-    if (func_001AEBD8() == 0x02360000) {
+    if (MsBattleGetNum() == 0x02360000) {
         D_01B0D284 = 1;
     } else {
         D_01B0D284 = 0;
     }
-    if (func_001AEBD8() == 0x02370000) {
+    if (MsBattleGetNum() == 0x02370000) {
         D_01B0D288 = 1;
     } else {
         D_01B0D288 = 0;
     }
-    if (func_001AEBD8() == 0x02470000) {
+    if (MsBattleGetNum() == 0x02470000) {
         D_01B0D28C = 1;
     } else {
         D_01B0D28C = 0;
     }
-    if (func_001AEBD8() == 0x024A0000) {
+    if (MsBattleGetNum() == 0x024A0000) {
         D_01B0D290 = 1;
     } else {
         D_01B0D290 = 0;
     }
-    if (func_001AEBD8() == 0x018B0046) {
+    if (MsBattleGetNum() == 0x018B0046) {
         D_01B0D294 = 1;
     } else {
         D_01B0D294 = 0;
@@ -179,7 +179,7 @@ int func_01B06A08(int eff_id)
         D_01B0D210[0] = D_01B0D2A0[0].pos40[0];
         D_01B0D210[2] = D_01B0D2A0[0].pos40[2];
     }
-    func_002DD0B0(D_01B0D220, D_01B0D210);
+    sceVu0CopyVector(D_01B0D220, D_01B0D210);
 
     tgt_list = MsGetTargetList(D_01B0BAE0, &D_01B0D260);
     for (i = 0; i < D_01B0D260; i++) {

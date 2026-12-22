@@ -46,7 +46,7 @@ void sceVu0CopyVector(void *a, void *b);
 
 void TexAnim_SetQword(int *p, int a, long b);
 
-void func_0015FCE8(MovieWork *arg, MovieHeader *hdr);
+void MovieMemDecodeLoop(MovieWork *arg, MovieHeader *hdr);
 
 void yiRender_draw(void *p, int v);
 
@@ -65,7 +65,7 @@ u8 *rcbgTrxGetEntryData(W3Img *o, int n);
 
 void func_00159650(void);
 
-void func_0015CB00(void);
+void MovieViewer_PlayLoop(void);
 
 int CdQueueSectorRead(int a, int b, int c);
 
@@ -75,11 +75,11 @@ void func_202F848(int a, int b, int c, int d, int e, int (*fn)(void *, int, int)
 
 int yiGui_setfogparam_proc(void *win, int msg, int param);
 
-int func_00187EA0(void *p, int a, int b, int c);
+int yiKeyFrame_attachChrDObj(void *p, int a, int b, int c);
 
 void rcbgFini(void);
 
-void func_001946E0(void);
+void rcbgProc(void);
 
 void func_00194780(void);
 
@@ -135,17 +135,17 @@ void rcfxParticleFini(void *p);
 
 void chr_movie_main(int i);
 
-void func_00171568(void (*fn)(void));
+void printf_hook_set(void (*fn)(void));
 
 s32 sceGetstat(u8 *a, void *buf);
 
 W3ImgPair *rcbgTrxTexNew(void);
 
-void func_00174A08(int a);
+void yiClearLoadedObjTexIds(int a);
 
-void func_0015DDB8(void);
+void MovieViewer_FrameOutWithMessage(void);
 
-int func_001663A0(void);
+int hdd_mount_dev(void);
 
 void TkRefreshHDDMode(void);
 
@@ -222,7 +222,7 @@ void TOAdpGlyphFill(TextItem *it, struct R4CharInfo *ci);
 void TOAdpGlyphEdge(TextItem *it, struct R4CharInfo *ci);
 void TOAdpGlyphDraw(TextItem *it, struct R4CharInfo *ci);
 void TOGlyphAdvance(TextItem *it, struct R4CharInfo *ci);
-void func_001F1408(TextItem *it, struct R4CharInfo *ci);
+void TOMakePktFont1612Edge(TextItem *it, struct R4CharInfo *ci);
 void TOMakePktFont1612Font(TextItem *it, struct R4CharInfo *ci);
 void TOMakePktFontLItalicEdge(TextItem *it, struct R4CharInfo *ci);
 void TOMakePktFontLItalicFont(TextItem *it, struct R4CharInfo *ci);

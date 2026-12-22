@@ -41,7 +41,7 @@ void ovl_09206_4078(P8Task *task) {
     add_angle(&work->mesh.rotation.vectors.overlay[1], 0.062831856f);
 
     fn_01b09be8(0);
-    func_002DD128(m_110);
+    sceVu0UnitMatrix(m_110);
     fn_01b08dd8(m_110, work->mesh.rotation.vectors.overlay);
     fn_01b06c30(m_10, m_50);
 
@@ -56,7 +56,7 @@ void ovl_09206_4078(P8Task *task) {
     Ch_TextureSetClutBase(s7, -1, 12000);
     func_0010D4A0(s7, -1);
     Ch_TextureLoadClut(s7, -1);
-    func_002DD128(m_90);
+    sceVu0UnitMatrix(m_90);
     fn_01b08dd8(m_90, work->poses[1].rotation.f);
     fn_01b02b30(s7, D_01B0C890, work->transforms[1].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);
 
@@ -65,7 +65,7 @@ void ovl_09206_4078(P8Task *task) {
     Ch_TextureSetClutBase(s7, -1, 12000);
     func_0010D4A0(s7, -1);
     Ch_TextureLoadClut(s7, -1);
-    func_002DD128(m_90);
+    sceVu0UnitMatrix(m_90);
     fn_01b08dd8(m_90, work->poses[2].rotation.f);
     fn_01b02b30(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 0);
     fn_01b02b30(s7, D_01B0C894, work->transforms[2].r, m_90, m_D0, m_110, finalWeight, overlayWeight, 1);

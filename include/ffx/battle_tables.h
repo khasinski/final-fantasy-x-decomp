@@ -99,7 +99,7 @@ int MsAtelRequestSystem(int a, int b, Actor *act, int *out);
 int ms_motion_trans(BtlChr *c, int v);
 int MsActCommandAdd(int id, int a, int b, int c, int d);
 int MsActTargetSearch(int a, int b, int c, int d, int e, int f, int g, int *out);
-float func_001D3B10(int id, int v);
+float MsGetChrTargetDist(int id, int v);
 void Ch_NeckSetTargetPos(Chr *c, float *v);
 extern char g_MsUseCommandDebugFmt[];
 int MsCheckUseCommand(int id, BattleActionData *t, int v);

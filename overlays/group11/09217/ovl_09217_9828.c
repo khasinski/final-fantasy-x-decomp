@@ -128,7 +128,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
         /* fall through */
 
     case 10:
-        func_001CE050(D_01B006F8, 0xC2);
+        MsEffectSetMotion(D_01B006F8, 0xC2);
         obj->timer = 0;
         obj->state++;
         /* fall through */
@@ -227,7 +227,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
             p80a0 = ha0.b - 0x7F60;
             list = (List7B20 *)(hv1 + 0x7B20);
         }
-        func_00282060(p0b20, 6, 0x60);
+        KeThResHd_Init(p0b20, 6, 0x60);
         j = 0;
         {
             if (list->count > 0) {
@@ -439,7 +439,7 @@ void ovl_09217_9828(OvlCtx9828 *ctx)
                             func_01B137C8(a0p);
                         }
 
-                        func_001C5E90(D_01B006F4, *(u32 *)(*(u8 **)(s2 + 0x3C) + 0x54), 0);
+                        MsSetDamage(D_01B006F4, *(u32 *)(*(u8 **)(s2 + 0x3C) + 0x54), 0);
                         {
                             List7B20 *l1;
                             ha0.u = 1;

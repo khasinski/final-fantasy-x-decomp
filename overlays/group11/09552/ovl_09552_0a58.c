@@ -170,7 +170,7 @@ int ovl_09552_0a58(void)
 
         func_01B05850(&D_01B05C40, res2, D_01B005B8, 1);
         D_01B05C40.target = -1;
-        D_01B05CA0 = func_00297C28(func_01B012C0(-1), 0, 0, 0, 0, 0, 0);
+        D_01B05CA0 = op_et_weapon_afterimage(func_01B012C0(-1), 0, 0, 0, 0, 0, 0);
         D_01B05CA4 = 83;
         if (func_01B01E78(-1) == 1) {
             func_01B03728(res2, 0, 0);
@@ -197,7 +197,7 @@ void ovl_09552_0f30(P8Task *a0)
     }
     if (D_01B05CA4 > 0) {
         if (--D_01B05CA4 == 0) {
-            func_00297CE8(D_01B05CA0);
+            op_et_weapon_afterimage_fade(D_01B05CA0);
         }
     }
     r = func_01B02F18(&D_01B059C8);

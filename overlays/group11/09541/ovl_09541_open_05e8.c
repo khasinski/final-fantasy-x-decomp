@@ -16,9 +16,9 @@ extern char D_01B022E8[];
 extern void func_01B010B8(const char *, int);
 extern void func_01B01438(float *, int, int);
 extern void func_01B01FA0(float *, float);
-extern int func_00107BE8(void *, int);
-extern void func_0010D728(int);
-extern void func_0010DB58(int, int, int, int, int, float, float, float, float);
+extern int Ch_SetCalcNorm(void *, int);
+extern void Sg_PLightAllocate(int);
+extern void Sg_PLightDefine(int, int, int, int, int, float, float, float, float);
 
 int func_01B005E8(void)
 {
@@ -29,12 +29,12 @@ int func_01B005E8(void)
     D_01B004A0[1] = -86.8999557f;
     D_01B004A0[2] = 57.1000443f;
     D_01B004A0[3] = 1.0f;
-    func_0010D728(3);
+    Sg_PLightAllocate(3);
     for (i = 0; i < 3; i++) {
-        func_0010DB58(i, 0xFF, 0xFF, 0xFF, i, D_01B004A0[0], D_01B004A0[1], D_01B004A0[2], D_01B003B8);
+        Sg_PLightDefine(i, 0xFF, 0xFF, 0xFF, i, D_01B004A0[0], D_01B004A0[1], D_01B004A0[2], D_01B003B8);
     }
-    func_0010DC38(D_01B00494, 7);
-    func_00107BE8(D_01B00494, 1);
+    Ch_PLightSetEnable(D_01B00494, 7);
+    Ch_SetCalcNorm(D_01B00494, 1);
     return 1;
 }
 
@@ -44,7 +44,7 @@ int func_01B006F0(void)
 
     func_01B01438(D_01B004A0, 0, 0);
     for (i = 0; i < 3; i++) {
-        func_0010DB58(i, 0xFF, 0xFF, 0xFF, i, D_01B004A0[0], D_01B004A0[1], D_01B004A0[2], D_01B003B8);
+        Sg_PLightDefine(i, 0xFF, 0xFF, 0xFF, i, D_01B004A0[0], D_01B004A0[1], D_01B004A0[2], D_01B003B8);
     }
     func_01B01FA0(D_01B004A0, D_01B003B8);
     return 1;
@@ -53,8 +53,8 @@ int func_01B006F0(void)
 int func_01B007A0(void)
 {
     func_01B010B8(D_01B022D0, D_01B00490);
-    func_00107BE8(D_01B00494, 0);
-    func_0010DC38(D_01B00494, 0);
+    Ch_SetCalcNorm(D_01B00494, 0);
+    Ch_PLightSetEnable(D_01B00494, 0);
     func_0010D720();
     return 1;
 }
@@ -62,8 +62,8 @@ int func_01B007A0(void)
 int func_01B007F8(Slot80 *o)
 {
     func_01B010B8(D_01B022E8, D_01B00490);
-    D_006A3924 = &D_01B003E0;
-    func_00267658(o, 0x1000, D_01B003D8->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B003E0;
+    _pppStartPart(o, 0x1000, D_01B003D8->parts[0], 1);
     o->pose.position.x = -13.0f;
     o->pose.position.y = -81.0f;
     o->pose.position.z = 49.0f;

@@ -16,9 +16,9 @@ void func_01B00850(W3Task *t)
         W3Task *c = RcefStartTask(&D_00313CB0, func_01B017E0);
         c->frame[c->sp].count = i;
     }
-    func_001A4288(0);
-    func_0019FF90(&D_00313CB0, rcef_0ea8);
-    func_001A1D08(t, rcef_0970);
-    func_001A1D50(t, func_001A2148);
+    rcefPlaySe(0);
+    rcefMainCreateTask(&D_00313CB0, rcef_0ea8);
+    rcefTaskSetSeq(t, rcef_0970);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }

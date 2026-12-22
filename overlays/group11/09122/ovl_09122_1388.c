@@ -35,7 +35,7 @@ void func_01B01388(Ovl9122Msg1388 *msg)
     eff->f2D0 = t;
     if (eff->h2D4 == 0 && t >= 0.12f) {
         void *p0;
-        func_001C5E90((int)D_01B00558, -5, 0);
+        MsSetDamage((int)D_01B00558, -5, 0);
         p0 = msg->p00;
         call_9da8(p0);
     }

@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "vu0.h"
 
-extern void func_002DD128(float (*)[4]);
+extern void sceVu0UnitMatrix(float (*)[4]);
 extern void func_01B04188(s32, float *);
 extern void func_01B04478(TrailFlight *, float *, s32);
 extern void func_01B06AC0(SeededTrail *, float (*)[4], float *);
@@ -54,7 +54,7 @@ void func_01B04570(P8Task *task) {
     }
 
     if (blk->mode == 0) {
-        func_002DD128(mat);
+        sceVu0UnitMatrix(mat);
         mat[2][2] = 0.2f;
         mat[1][1] = 0.2f;
         mat[0][0] = 0.2f;

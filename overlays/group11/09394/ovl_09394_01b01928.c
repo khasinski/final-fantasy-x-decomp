@@ -54,7 +54,7 @@ void ovl_09394_01b01928(void *a0)
     func_01B00C88();
     id = func_01B024C0(-1);
     tex = oef2Texture(&D_01B0F2B0, 6)->header.tex0;
-    func_002DD128(m1);
+    sceVu0UnitMatrix(m1);
     func_01B02BC8(-1, m0);
     func_01B00E58(id, D_01B097AC, m0, m1, tex, 0.0f, alpha, w->fEA0);
     func_01B00D68();

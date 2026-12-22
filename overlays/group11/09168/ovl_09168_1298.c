@@ -32,5 +32,5 @@ void func_01B01298(Obj09168 *obj, struct PppMngFull *owner, int key, int callbac
 
     D_01B00520.owner = owner;
     obj->bindings = &D_01B00520;
-    func_00268610(owner, D_01B003F8, p);
+    pppCallObjectCallbacks(owner, D_01B003F8, p);
 }

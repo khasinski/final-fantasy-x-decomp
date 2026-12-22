@@ -153,7 +153,7 @@ void pppFrameSpriteQueue(void)
     p32[26] = 0xFFFFFFFF;
     p32[25] = y;
     p32[21] = 0;
-    func_002B2A28((OpChain10 *)g_pppPacketPtr, 0xC, 0xF, 0);
+    op_packet_add_wot((OpChain10 *)g_pppPacketPtr, 0xC, 0xF, 0);
     g_pppPacketPtr = base + 0xD0;
 }
 

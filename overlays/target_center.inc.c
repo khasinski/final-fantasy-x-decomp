@@ -18,7 +18,7 @@ typedef struct {
     const float *origin;
 } CenterCommand;
 
-extern void func_002DD0B0(float *, const float *);
+extern void sceVu0CopyVector(float *, const float *);
 extern void MsGetChrBtlPos(int, float *);
 extern float MsGetChrGround(int);
 
@@ -32,7 +32,7 @@ static __inline__ void compute_target_center(CenterCommand *cmd)
     float inverseCount;
     float *result;
 
-    func_002DD0B0(origin, cmd->origin);
+    sceVu0CopyVector(origin, cmd->origin);
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;

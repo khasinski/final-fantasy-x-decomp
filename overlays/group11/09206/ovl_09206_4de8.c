@@ -55,20 +55,20 @@ void func_01B04DE8(void)
             }
             func_01B09248(&p->animation, tex);
             func_01B05A00(2, func_002EFD78() % 0x65 + 3, 0, &v2);
-            p->pos[0] = v2.x + func_002B3DB0(5.0f);
-            p->pos[1] = v2.y + func_002B3DB0(5.0f);
-            p->pos[2] = v2.z + func_002B3DB0(5.0f);
+            p->pos[0] = v2.x + op_random(5.0f);
+            p->pos[1] = v2.y + op_random(5.0f);
+            p->pos[2] = v2.z + op_random(5.0f);
             p->pos[3] = 1.0f;
-            p->velocity[0] = func_002B3DB0(0.25f);
-            p->velocity[1] = func_002B3DB0(0.25f);
-            p->velocity[2] = func_002B3DB0(0.25f);
-            p->angle = func_002B3DB0(3.14159274f);
+            p->velocity[0] = op_random(0.25f);
+            p->velocity[1] = op_random(0.25f);
+            p->velocity[2] = op_random(0.25f);
+            p->angle = op_random(3.14159274f);
             p->acceleration[0] = 0.0f;
             p->acceleration[1] = 0.01f;
             p->acceleration[2] = 0.0f;
             p->accelerationScale = 1.0f;
             {
-                float r = func_002B3DF8(0.8f) + 0.8f;
+                float r = op_random_p(0.8f) + 0.8f;
                 p->life = 0x20;
                 p->colorDuration = 0x10;
                 p->colorFrame = -0x10;

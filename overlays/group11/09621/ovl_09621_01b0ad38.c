@@ -39,7 +39,7 @@ typedef struct Ovl9621Ctx {
     u8 b05;                 /* 0x05 */
 } Ovl9621Ctx;
 
-extern void func_00173A38(int *a0);
+extern void yiSetFogColor(int *a0);
 extern void func_01B0ACB0(void *a0);
 
 void func_01B0AD38(Ovl9621Ctx *ctx) {
@@ -140,13 +140,13 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
             }
         }
 
-        func_00173720(v20);
+        yiSetColorScale(v20);
 
         tmp[0] = (int)((float)n->iC0[0] * n->v20[0]);
         tmp[1] = (int)((float)n->iC0[1] * n->v20[1]);
         tmp[2] = (int)((float)n->iC0[2] * n->v20[2]);
         tmp[3] = (int)((float)n->iC0[3] * n->v20[3]);
-        func_00173650(tmp);
+        yiSetBackColor(tmp);
 
         __asm__ volatile("lqc2     $vf31, 0(%0)\n"
                          "lqc2     $vf30, 0x0(%1)\n"
@@ -156,7 +156,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
                          :
                          : "r"(v50), "r"(n->v80), "r"(tmp)
                          : "memory");
-        func_00173A38(tmp);
+        yiSetFogColor(tmp);
 
         if (n->flags & 8) {
             float t = n->fE0 + n->fE4;
@@ -171,7 +171,7 @@ void func_01B0AD38(Ovl9621Ctx *ctx) {
             tmp[1] = (int)(n->v90[1] + n->vA0[1] * t);
             tmp[2] = (int)(n->v90[2] + n->vA0[2] * t);
             tmp[3] = (int)(n->v90[3] + n->vA0[3] * t);
-            func_00173650(tmp);
+            yiSetBackColor(tmp);
         }
 
         if (n->flags & 2) {

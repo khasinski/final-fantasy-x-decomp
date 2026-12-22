@@ -53,7 +53,7 @@ typedef struct W3Reader {
     s8 delim[0x80]; /* nonzero for separator characters */
 } W3Reader;
 
-/* Opaque objects living on the stack of func_0019D3C8; only their sizes are known */
+/* Opaque objects living on the stack of rcDummyLinkRefs; only their sizes are known */
 
 typedef struct W3Obj20 { float v[8]; } W3Obj20; /* two (x, y, z, 1) vectors, see rcBBoxInit */
 

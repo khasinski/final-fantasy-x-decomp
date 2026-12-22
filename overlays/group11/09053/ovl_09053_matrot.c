@@ -4,14 +4,14 @@
 
 void func_01B05060(float m[4][4], float rot[3])
 {
-    func_002DD1C8(m, m, rot[2]);
-    func_002DD270(m, m, rot[0]);
-    func_002DD318(m, m, rot[1]);
+    sceVu0RotMatrixZ(m, m, rot[2]);
+    sceVu0RotMatrixX(m, m, rot[0]);
+    sceVu0RotMatrixY(m, m, rot[1]);
 }
 
 void func_01B050B8(float m[4][4], float s)
 {
-    func_002DD998(m[0], m[0], s);
-    func_002DD998(m[1], m[1], s);
-    func_002DD998(m[2], m[2], s);
+    sceVu0ScaleVectorXYZ(m[0], m[0], s);
+    sceVu0ScaleVectorXYZ(m[1], m[1], s);
+    sceVu0ScaleVectorXYZ(m[2], m[2], s);
 }

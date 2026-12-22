@@ -96,7 +96,7 @@ int ovl_09536_08b0(void) {
 
     for (i = 0; i < g_ovl_ctx.count; i++) {
         int id = targets[i];
-        float scale = (func_002B3DF8(0.2f) + 1.0f) * 0.12f;
+        float scale = (op_random_p(0.2f) + 1.0f) * 0.12f;
         void *slot;
 
         if (fn_ovl_1980(id) == 0) {

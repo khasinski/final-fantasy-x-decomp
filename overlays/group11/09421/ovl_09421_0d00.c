@@ -36,13 +36,13 @@ void ovl_09421_0d00(Ovl09421Obj *obj)
         }
         fn_ovl_4960(&part->animation, *fn_ovl_43c8(g_ovl_mgr, 0));
         MMI_COPY_VEC_A3(part, pos);
-        part->pos[0] += func_002B3DB0(4.0f);
-        part->pos[1] += func_002B3DB0(2.0f) + 4.0f;
-        part->pos[2] += func_002B3DB0(4.0f);
-        part->velocity[0] = func_002B3DB0(0.6f);
-        part->velocity[1] = func_002B3DF8(0.2f);
-        part->velocity[2] = func_002B3DB0(0.6f);
-        part->angle = func_002B3DB0(3.1415927410125732f);
+        part->pos[0] += op_random(4.0f);
+        part->pos[1] += op_random(2.0f) + 4.0f;
+        part->pos[2] += op_random(4.0f);
+        part->velocity[0] = op_random(0.6f);
+        part->velocity[1] = op_random_p(0.2f);
+        part->velocity[2] = op_random(0.6f);
+        part->angle = op_random(3.1415927410125732f);
         part->acceleration[0] = 0.0f;
         part->acceleration[1] = -0.03f;
         part->acceleration[2] = 0.0f;

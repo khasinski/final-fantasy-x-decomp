@@ -24,7 +24,7 @@ int func_01B02488(Slot80 *p)
         return 1;
     }
     if (!D_01B00F60[index]) {
-        func_001C5E90(D_01B009BC, D_01B00F54[index], 0);
+        MsSetDamage(D_01B009BC, D_01B00F54[index], 0);
         return 1;
     }
     actor = MsGetChrHandle(D_01B00F54[index]);
@@ -32,7 +32,7 @@ int func_01B02488(Slot80 *p)
         HeapCfg *cfg;
         PppPdt **args;
         HeapMgr **slot;
-        slot = &D_006A3924;
+        slot = &g_PppCurrentHeapMgr;
         cfg = D_01B009D0;
         args = cfg->parts;
         *slot = &D_01B009D8;

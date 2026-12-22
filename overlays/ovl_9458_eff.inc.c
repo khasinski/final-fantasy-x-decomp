@@ -11,7 +11,7 @@ extern void fn_ovl_4800(void *msg);
 extern void fn_ovl_b7e0(void *msg);
 extern void fn_ovl_af70(void *msg);
 extern void fn_ovl_af38(void *msg);
-extern float func_001ACED8(void);
+extern float frnd(void);
 
 extern u8 g_ovl_dat_8e0[];
 extern u8 g_ovl_dat_8f8[];
@@ -163,8 +163,8 @@ void OVL_9458_FUNC(Ovl9458Eff *eff, EgoChr *tgt, float scale)
     message.words[1] = 0;
     fn_ovl_af38(message.words);
 
-    eff->position.vector[0] += (func_001ACED8() - 0.99f) * 10.0f + -5.0f;
-    eff->position.vector[2] += (func_001ACED8() - 0.99f) * 10.0f + -5.0f;
+    eff->position.vector[0] += (frnd() - 0.99f) * 10.0f + -5.0f;
+    eff->position.vector[2] += (frnd() - 0.99f) * 10.0f + -5.0f;
     eff->f2D4 = scale;
     eff->w2E0 = tgt;
     eff->w2D0 = 0;

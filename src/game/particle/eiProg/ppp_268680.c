@@ -167,7 +167,7 @@ void pppSetFpPdt(FpPdtTbl *pdt)
 void pppFpInitHeapDisplay(int a)
 {
     op_heap_display_set(0x601);
-    func_00293D48(a, 0x8603);
+    op_heap_display_set_heap(a, 0x8603);
     g_pppFpHeapDisplayFlag = 1;
 }
 
@@ -741,7 +741,7 @@ void pppFpIDdispOff(int arg)
     }
 }
 
-void func_00269B08(u16 id)
+void pppFpIDonThenStop(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
     FpPdtEntry *e;
@@ -1308,7 +1308,7 @@ void pppFpGroupDispOff(u16 id)
     }
 }
 
-void func_0026A900(u16 id)
+void pppFpIDresetTime(u16 id)
 {
     FpPdtTbl *info = g_pppFpPdt;
     FpPdtEntry *e;
@@ -1329,7 +1329,7 @@ void func_0026A900(u16 id)
     }
 }
 
-void func_0026A958(void)
+void pppFpRestartAll(void)
 {
     Slot80 *s;
     int n;

@@ -8,7 +8,7 @@ extern float D_01B00F70[4];
 extern float D_01B00FF0[4];
 extern int D_01B01004;
 
-extern void func_0010DB58(int, float, float, float, int, int, int, int, float);
+extern void Sg_PLightDefine(int, float, float, float, int, int, int, int, float);
 struct Chr;
 
 #define SHARED_FN func_01B02CF8
@@ -19,9 +19,9 @@ struct Chr;
 
 int func_01B02E00(void)
 {
-    func_002DD020(D_01B00FF0, D_01B00F70, D_01B00980);
-    func_0010DB58(0, D_01B00FF0[0], D_01B00FF0[1], D_01B00FF0[2], 0xFF, 0xFF, 0xFF, 0, 1000.0f);
-    func_0010DB58(3, D_01B00FF0[0], D_01B00FF0[1], D_01B00FF0[2], D_01B00990, D_01B00990, D_01B00990, 3, 100.0f);
+    sceVu0AddVector(D_01B00FF0, D_01B00F70, D_01B00980);
+    Sg_PLightDefine(0, D_01B00FF0[0], D_01B00FF0[1], D_01B00FF0[2], 0xFF, 0xFF, 0xFF, 0, 1000.0f);
+    Sg_PLightDefine(3, D_01B00FF0[0], D_01B00FF0[1], D_01B00FF0[2], D_01B00990, D_01B00990, D_01B00990, 3, 100.0f);
     return D_01B01004 != 1;
 }
 

@@ -100,7 +100,7 @@ void func_01B01348(Task09393 *t)
 
         func_01B036F8(chr, &D_01B07BB0[slot], D_01B006F8);
         {
-            float b = vec[1] + func_002B3DB0(0.7853982f);
+            float b = vec[1] + op_random(0.7853982f);
             if (b > 3.1415927f) {
                 b -= 6.2831855f;
             } else if (b < -3.1415927f) {
@@ -123,7 +123,7 @@ void func_01B01348(Task09393 *t)
             cb = func_01B04B80;
         }
 
-        sc = (func_002B3DB0(0.2f) + 1.0f) * 0.13f;
+        sc = (op_random(0.2f) + 1.0f) * 0.13f;
         {
             int off = idx * 304;
             ctx = (P8PObj *)((u8 *)w->ctxB + off);

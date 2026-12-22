@@ -89,7 +89,7 @@ typedef struct R6HeapRef2 {
     void *p4;
 } R6HeapRef2;
 
-typedef struct R6Dump {     /* record printed by func_00256EB8. DEBT(NAME): guessed */
+typedef struct R6Dump {     /* record printed by abmap_dump_panel. DEBT(NAME): guessed */
     u16 h0;
     u8 pad2[2];
     u16 h4;

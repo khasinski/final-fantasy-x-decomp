@@ -19,8 +19,8 @@ int ovl_09486_0920(int arg)
     fn_ovl_3068();
     fn_ovl_3750();
     fn_ovl_41d0();
-    func_002B22F8(0x3400, 0x800);
-    func_002B4980(g_ovl_res);
+    op_vram_clear(0x3400, 0x800);
+    op_oef2_set2(g_ovl_res);
     fn_ovl_2938(g_ovl_res, 0, 1000);
     fn_ovl_3200(g_ovl_res, 0, 1000);
     g_ovl_flag = 0;

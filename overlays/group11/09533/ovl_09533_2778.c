@@ -10,7 +10,7 @@ extern int D_01B006C0;
 int func_01B02778(void)
 {
     if (D_01B006A0 == 0) {
-        if (func_0029B830(0x2000) != 0) {
+        if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
         D_01B006A0 = D_01B006A0 + 1;

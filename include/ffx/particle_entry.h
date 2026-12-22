@@ -134,7 +134,7 @@ Task *TkMenuMainAllocWindow(void);
 int TkMn2ArmsRefreshArms(s32 *p);
 void MenuItem_DrawTargetNames(Task *a);
 int MenuItem_IsUsable2(Task *window, int a1, int action);
-void func_002396F8(Task *window);
+void MenuWShop_SubWindow4Draw(Task *window);
 extern char g_TkMenuKaizouModelQueueName[];
 extern u8 g_TkMenuKaizouSeqScene0[];
 extern u8 g_TkMenuKaizouSeqScene21[];

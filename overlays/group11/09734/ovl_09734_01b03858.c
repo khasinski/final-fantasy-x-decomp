@@ -18,7 +18,7 @@ typedef struct SeqCtrl {
 
 extern void Ch_SetSysMotion(struct Chr *, int, int);
 extern int Ch_GetSeqFrame(struct Chr *chr);
-extern int func_00111B50(struct Chr *chr);
+extern int Ch_MotionGetFrame(struct Chr *chr);
 extern void Ch_ResetMotion(struct Chr *chr);
 
 void func_01B03858(SeqCtrl *s0)
@@ -44,9 +44,9 @@ void func_01B03858(SeqCtrl *s0)
         /* DEBT(ORDER): &tbl[s0->idx] flips addu $17,$2,$18 to addu $17,$18,$2. */
         SeqEntry *e = (SeqEntry *)((s0->idx << 4) + (u32)tbl);
         if (e->end_frame == 0) {
-            done = s0->seq_frame == (func_00111B50(s0->chr) >> 8) + 1;
+            done = s0->seq_frame == (Ch_MotionGetFrame(s0->chr) >> 8) + 1;
         } else {
-            done = e->end_frame == (func_00111B50(s0->chr) >> 8) + 1;
+            done = e->end_frame == (Ch_MotionGetFrame(s0->chr) >> 8) + 1;
         }
     }
 

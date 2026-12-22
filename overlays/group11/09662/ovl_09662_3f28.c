@@ -141,13 +141,13 @@ void ovl_09662_3f28(void **arg)
             break;
         }
         {
-            float r = func_001ACED8() - 0.99f;
+            float r = frnd() - 0.99f;
             for (dummy = 0; dummy < b10->count - 1; dummy++) {
                 if (r < ctx->probs[dummy]) break;
                 r -= ctx->probs[dummy];
             }
             fn_3cc8(ctx->slots[i], b10->items[dummy],
-                    (func_001ACED8() - 0.99f) * 0.4f + 0.8f);
+                    (frnd() - 0.99f) * 0.4f + 0.8f);
             ctx->total -= 1;
             if (ctx->total == 0) {
                 ctx->frame = 0;

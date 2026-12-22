@@ -61,7 +61,7 @@ void AtelAllClearBindMask(void) {
     AtelUpdateBindMaskUnion();
 }
 
-int func_00138738(void) {
+int AtelSumMenuLinkDummies(void) {
     int n = g_TkMenuSummonLinkDummy;
 
     n += g_TkMenuEquipLinkDummy;
@@ -485,7 +485,7 @@ AtelKeyTable *AtelGetBinHdrExtraKeyTable(ScrBlobQ *p) {
     return r;
 }
 
-void func_00139308(int unused, int key, int key2) {
+void AtelScanExtraKeyTable(int unused, int key, int key2) {
     AtelKeyTable *tbl;
     AtelKeyEntry *e;
     EvGameState *old;
@@ -530,7 +530,7 @@ char *AtelGetBinHdrExpandList(ScrBlobQ *p) {
     return g_AtelBinHdrExpandListEmpty;
 }
 
-u16 *func_00139440(int dump) {
+u16 *AtelGetEventExpandList(int dump) {
     EvGameState *old = AtelChangeCurrentCtrl(0);
     u16 *tbl;
     int n;

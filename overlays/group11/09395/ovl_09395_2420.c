@@ -19,7 +19,7 @@ s32 func_01B02420(Slot2420 *a0) {
     if (D_01B00F60[idx] == 0) {
         return 1;
     }
-    D_006A3924 = D_01B009D8;
+    g_PppCurrentHeapMgr = D_01B009D8;
     func_00267530(a0);
     return 1;
 }

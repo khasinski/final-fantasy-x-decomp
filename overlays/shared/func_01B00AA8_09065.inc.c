@@ -7,20 +7,20 @@ void SHARED_FN(void)
     if (o->w58 != 0) {
         o->w54 = o->w58;
     } else {
-        o->w54 = D_003F3944;
+        o->w54 = g_OpEffectPacketCursor;
     }
-    func_001A9EE0(D_004F3FD0);
-    func_001AACA0(D_004F4010);
-    func_00294CD8(1, 1);
-    func_002AC750(1);
+    MsCopyCameraMatrix(g_OpCameraMatrix);
+    MsCopyScreenMatrix(g_OpScreenMatrix);
+    opu_main_host(1, 1);
+    opp_main(1);
     if (o->w58 == 0) {
-        D_003F3944 = o->w54;
+        g_OpEffectPacketCursor = o->w54;
     }
-    if (D_007649A0 != 0) {
-        D_00551CA0 = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+    if (g_OpDebugMode != 0) {
+        g_OpEffectRunAfterTime = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
         if (o->heapBuffer != 0) {
             func_206C3F8(o->w54 - o->w58, o->wB0, 1);
-            func_206C3F8(func_00293CD8(o->pA8), o->wAC, 2);
+            func_206C3F8(opd_heap_seg_size_sum(o->pA8), o->wAC, 2);
         }
     }
 }

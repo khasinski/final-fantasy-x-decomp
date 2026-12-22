@@ -1,8 +1,8 @@
     func_002675B0(p);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B007E8;
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B007E8;
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
         return 0;
     }
-    return func_0014AA50(1) == 0;
+    return AtelGetEffectFlag(1) == 0;

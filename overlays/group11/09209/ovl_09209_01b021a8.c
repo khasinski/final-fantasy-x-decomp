@@ -55,7 +55,7 @@ void ovl_09209_01b021a8(void)
     s32 ret;
     s32 i;
 
-    s7 = func_001AF358();
+    s7 = MsGetBattleScene();
     found = 0;
     for (tbl = D_01B00720; *tbl != -1; tbl++) {
         if (*tbl == s7) {

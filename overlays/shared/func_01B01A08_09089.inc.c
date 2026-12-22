@@ -1,11 +1,11 @@
 /* One function shared by containers 09089, 09250, 09532, 09549, 09571, 09584, 09685, 09705, 09709, 09755: the includer defines SHARED_FN and SHARED_S*, the overlay symbols it uses, and declares the types and externs. */
 int SHARED_FN(void)
 {
-    if (func_00116068() == 0) {
+    if (Sg_GetCurExecFrames() == 0) {
         return 0;
     }
     if (SHARED_S1 == 0) {
-        if (func_0029B830(0x2000) != 0) {
+        if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
         SHARED_S1++;

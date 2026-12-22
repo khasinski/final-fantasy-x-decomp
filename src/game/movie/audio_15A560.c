@@ -9,9 +9,9 @@ int func_0015A560(void) {
     return 0;
 }
 
-void func_0015A568(u8 *out, int ch)
+void MovieDebug_ExpandFontChar(u8 *out, int ch)
 {
-    const u8 *src = func_00186C00 + (ch - 0x20) * 16;
+    const u8 *src = g_YiAsciiFont8x16 + (ch - 0x20) * 16;
     int off = 0;
     int y;
     int x;

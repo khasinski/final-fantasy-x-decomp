@@ -26,7 +26,7 @@ void TOValueToMesFontL(int val, void *out, int width)
             *dst++ = buf[i];
         } else if (buf[i] == ' ') {
             if (TOGetFFXLang() == 0) {
-                if (func_001BD360() == 0) {
+                if (MsGetSaveConfigEnglish() == 0) {
                     *dst = 0x5E;
                 } else {
                     *dst = 0xFE;
@@ -72,7 +72,7 @@ int TOIntToMes(int val, u8 *dst_arg, int width_arg, int mode_arg)
             len = width - len;
             do {
                 if (TOGetFFXLang() == 0) {
-                    if (func_001BD360() == 0) {
+                    if (MsGetSaveConfigEnglish() == 0) {
                         *dst = c5d;
                     } else {
                         *dst = cfe;

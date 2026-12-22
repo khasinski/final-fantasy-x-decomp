@@ -8,8 +8,8 @@ void func_01B0A0E0(P9Track *a0, P9Vec *a1);
 void func_01B0A638(P9Ramp *a0, float *a1);
 void func_01B0A7A8(P9Ramp *a0, float *a1);
 void func_01B0A850(P9Camera *a0);
-void func_001A7840(int cam, s32 a1, P9Vec *a2);
-void func_001A8128(int cam, float f0);
+void MsCameraSetRect(int cam, s32 a1, P9Vec *a2);
+void MsCameraSetRoll(int cam, float f0);
 
 void func_01B09A78(P9Camera *a0)
 {
@@ -36,14 +36,14 @@ void func_01B09A78(P9Camera *a0)
             MMI_COPY_VEC_A3(&v0, &a0->ref1);
             MMI_COPY_VEC_A3(&v1, &a0->ref0);
         } else {
-            func_002DCE08(&v0, a0, &a0->ref1);
-            func_002DCE08(&v1, a0, &a0->ref0);
+            sceVu0ApplyMatrix(&v0, a0, &a0->ref1);
+            sceVu0ApplyMatrix(&v1, a0, &a0->ref0);
         }
 
         cam = D_01B115A4;
-        func_001A7840(cam, 1, &v0);
-        func_001A7840(cam, 0, &v1);
-        func_001A8128(cam, a0->roll);
-        func_001A81E8(cam, a0->screenDepth);
+        MsCameraSetRect(cam, 1, &v0);
+        MsCameraSetRect(cam, 0, &v1);
+        MsCameraSetRoll(cam, a0->roll);
+        MsCameraSetScrDpt(cam, a0->screenDepth);
     }
 }

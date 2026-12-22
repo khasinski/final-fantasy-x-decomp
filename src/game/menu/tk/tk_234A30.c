@@ -224,7 +224,7 @@ void MenuConfig_GetVibration(MenuConfigItem *o) {
         o->selection = 1;
     }
     TkSetControlerActuatorMode();
-    if (func_002D27B8(0, 0) == 0) {
+    if (TkGetControlerActuatorCount(0, 0) == 0) {
         o->enabled = 0;
     } else {
         o->enabled = 1;
@@ -243,7 +243,7 @@ void MenuConfig_SetVibration(MenuConfigItem *o) {
 }
 
 void MenuConfig_GetEnglish(MenuConfigItem *o) {
-    if (func_001BD360() == 1) {
+    if (MsGetSaveConfigEnglish() == 1) {
         o->selection = 0;
     } else {
         o->selection = 1;
@@ -336,7 +336,7 @@ void TkMenuCtrlConfig(Task *t)
     TOMenuGetControlPad();
     rep = TOMenuGetControlPadRep();
     trg = TOMenuGetControlPadTrg();
-    if (func_002D27B8(0, 0) == 0) {
+    if (TkGetControlerActuatorCount(0, 0) == 0) {
         g_TkMenuConfigVibrationItemEnabled = 0;
         MenuConfig_CursorNext();
         MenuConfig_CursorPrev();
@@ -387,7 +387,7 @@ void TkMenuCtrlConfig(Task *t)
             }
             break;
         case 4:
-            if (g_TkMenuConfigEnglish != func_001BD360()) {
+            if (g_TkMenuConfigEnglish != MsGetSaveConfigEnglish()) {
                 *step = 6;
             } else {
                 SndSepPlaySimple(0x80000004);
@@ -400,7 +400,7 @@ void TkMenuCtrlConfig(Task *t)
         case 6: {
             Task **p = &g_TkMenuConfigWindows;
             *p = MenuSubCmd_OpenC(TkMenuConfigMes(0x22), 0, 0);
-            TOSwapInternationalEnvInit(func_001BD360());
+            TOSwapInternationalEnvInit(MsGetSaveConfigEnglish());
             *step = 7;
             break;
         }
@@ -410,7 +410,7 @@ void TkMenuCtrlConfig(Task *t)
             }
             break;
         case 8:
-            TOSwapInternationalEnvInitMenu(func_001BD360());
+            TOSwapInternationalEnvInitMenu(MsGetSaveConfigEnglish());
             *step = 9;
             break;
         case 9:
@@ -431,7 +431,7 @@ void TkMenuCtrlConfig(Task *t)
     }
 }
 
-void func_00235710(int a, int b, int c) { func_002270F8(a, b, c); }
+void func_00235710(int a, int b, int c) { TkMn2DrawHandCursor(a, b, c); }
 
 void MenuConfig_DrawOptionRow(int x, int y, int idx)
 {
@@ -476,7 +476,7 @@ void MenuConfig_DrawOptionRow(int x, int y, int idx)
         sx -= w / 2;
         TkMn2DrawMesL(sx, sy, str, dim);
         if (i == cfg->selection && cfg->enabled != 0) {
-            func_00225BE8(idx, sx, sy, w);
+            TkMn2DrawEntryBar(idx, sx, sy, w);
         }
         if (idx == (s8)g_TkMenuConfigCursor && i == cfg->selection) {
             TkMenuSetHelpMessage(TkMenuConfigHelp(msg));
@@ -527,7 +527,7 @@ void MenuConfig_SelectRowList(void) {
 void MenuConfig_Open(Task *task) {
     int i = 0;
 
-    g_TkMenuConfigEnglish = func_001BD360();
+    g_TkMenuConfigEnglish = MsGetSaveConfigEnglish();
     task->control.step = 0;
     g_TkMenuConfigCursor = 0;
     for (; i < g_TkMenuConfigRows; i++) {

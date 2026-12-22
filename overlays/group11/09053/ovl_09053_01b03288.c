@@ -4,16 +4,16 @@
 
 extern int D_01B00788; /* Packed battle character id and kind. */
 extern int func_001CE1A8(int);
-extern int func_001127F0(void *);
+extern int Ch_GetWaitMotion(void *);
 extern void func_01B03520(P8Motion *, int);
-extern void func_00110AC0(void *, int);
+extern void Ch_MotionSetNextHokan(void *, int);
 extern void func_01B022C0(int);
-extern void func_001CDD38(int arg);
-extern int func_001CE050(int id, int b);
-extern void func_00110378(void *);
-extern void func_00105E50(void *, int);
-extern void func_001051A0(void *, int, int);
-extern int func_00105938(void *);
+extern void MsEffectPlayEndMotion(int arg);
+extern int MsEffectSetMotion(int id, int b);
+extern void Ch_ResetMotion(void *);
+extern void Ch_SetSequence(void *, int);
+extern void Ch_SetSysMotion(void *, int, int);
+extern int Ch_GetSeqFrame(void *);
 extern void func_01B03528(P8Motion *, int);
 
 int func_01B03288(P8Motion *m)
@@ -31,7 +31,7 @@ int func_01B03288(P8Motion *m)
             ready = func_001CE1A8(m->slot);
         } else {
             int r = 1;
-            if (func_001127F0(m->handle.chr) != 0) {
+            if (Ch_GetWaitMotion(m->handle.chr) != 0) {
                 r = 0;
             }
             ready = r;
@@ -50,13 +50,13 @@ int func_01B03288(P8Motion *m)
             func_01B03520(m, c->arg);
             continue;
         case -3:
-            func_00110AC0(m->handle.chr, 0);
+            Ch_MotionSetNextHokan(m->handle.chr, 0);
             continue;
         case -4:
             func_01B022C0(m->id);
             continue;
         case -5:
-            func_001CDD38(D_01B00788);
+            MsEffectPlayEndMotion(D_01B00788);
             wait_val = 1;
             break;
         case -1:
@@ -65,17 +65,17 @@ int func_01B03288(P8Motion *m)
         default:
             switch (m->kind) {
             case 0:
-                wait_val = func_001CE050(m->slot, c->cmd);
+                wait_val = MsEffectSetMotion(m->slot, c->cmd);
                 break;
             case 1:
-                func_00110378(m->handle.chr);
-                func_00105E50(m->handle.chr, c->cmd);
-                wait_val = func_00105938(m->handle.chr);
+                Ch_ResetMotion(m->handle.chr);
+                Ch_SetSequence(m->handle.chr, c->cmd);
+                wait_val = Ch_GetSeqFrame(m->handle.chr);
                 break;
             case 2:
-                func_00110378(m->handle.chr);
-                func_001051A0(m->handle.chr, 1, c->cmd);
-                wait_val = func_00105938(m->handle.chr);
+                Ch_ResetMotion(m->handle.chr);
+                Ch_SetSysMotion(m->handle.chr, 1, c->cmd);
+                wait_val = Ch_GetSeqFrame(m->handle.chr);
                 break;
             default:
                 wait_val = 1;
@@ -106,7 +106,7 @@ int func_01B03288(P8Motion *m)
         case -7:
             if (wait_val <= 0) {
                 if (m->kind == 0) {
-                    wait_val = func_001CE050(m->slot, 0x10);
+                    wait_val = MsEffectSetMotion(m->slot, 0x10);
                     if (wait_val <= 0) {
                         wait_val = 1;
                     }

@@ -71,9 +71,9 @@ int ovl_09243_0900(void)
     for (i = 0; i < 2; i++, ctx++) {
         func_01B03940(mgr, ctx, 0.35f, 0, 28, 0, 0);
         func_01B01020(0, &ctx->pos, 1);
-        ctx->pos.x += func_002B3DB0(2.0f);
-        ctx->pos.y += func_002B3DB0(4.0f);
-        ctx->pos.z += func_002B3DB0(2.0f);
+        ctx->pos.x += op_random(2.0f);
+        ctx->pos.y += op_random(4.0f);
+        ctx->pos.z += op_random(2.0f);
         ctx->fC4 = rot;
         ctx->w114 += func_002EFD78() % 8;
     }

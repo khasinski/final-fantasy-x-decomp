@@ -28,6 +28,6 @@ void func_01B04610(float *out)
     float mtx[16];
     OvlState_09209_01b045d0 *s = D_01B0BD58;
 
-    func_002DCF48(mtx, func_01B093B0(0));
-    func_002DCE08(out, mtx, s->vec9F0);
+    sceVu0InversMatrix(mtx, func_01B093B0(0));
+    sceVu0ApplyMatrix(out, mtx, s->vec9F0);
 }

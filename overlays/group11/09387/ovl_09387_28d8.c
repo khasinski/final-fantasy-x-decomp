@@ -43,12 +43,12 @@ int ovl_09387_28d8(void)
     arg0[1] = 0;
     fn_ovl_3488(arg0);
 
-    func_002B4980(g_ovl_668);
+    op_oef2_set2(g_ovl_668);
     v0 = P8ParticleConfig(g_ovl_668, 0);
     g_ovl_d3bc = v0;
-    func_002678E0(v0, &g_ovl_50);
-    func_00267A68(&g_ovl_d390, g_ovl_d3bc, g_heap_b700, 0x100000);
-    func_002D02E8(g_ovl_668, 0, 7, 2);
+    _pppInitData(v0, &g_ovl_50);
+    pppInitEnv(&g_ovl_d390, g_ovl_d3bc, g_heap_b700, 0x100000);
+    op_oef2_tex_clut_cue_multi(g_ovl_668, 0, 7, 2);
     func_002944B0(g_ovl_668, 0, 1000, 2);
     fn_ovl_2878(g_ovl_19e8);
     return 0;

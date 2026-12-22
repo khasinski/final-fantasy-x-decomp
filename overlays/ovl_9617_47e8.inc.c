@@ -51,13 +51,13 @@ struct EgoMovMat {
 
 extern void (*OVL_9617_ROT_TBL[])(float *, float *);
 
-extern void func_002DCE08(float *, float *, float *);
-extern void func_002DCE38(float *, float *, float *);
-extern void func_002DCEC8(float *, float *);
-extern void func_002DCF48(float *, float *);
-extern void func_002DD050(float *, float *, float *);
-extern void func_002DD068(float *, float *, float);
-extern void func_002DD0B0(float *, float *);
+extern void sceVu0ApplyMatrix(float *, float *, float *);
+extern void sceVu0MulMatrix(float *, float *, float *);
+extern void sceVu0Normalize(float *, float *);
+extern void sceVu0InversMatrix(float *, float *);
+extern void sceVu0MulVector(float *, float *, float *);
+extern void sceVu0ScaleVector(float *, float *, float);
+extern void sceVu0CopyVector(float *, float *);
 #ifdef OVL_9617_TAIL_FN
 extern void OVL_9617_TAIL_FN(void **);
 #endif
@@ -113,16 +113,16 @@ void OVL_9617_FUNC(Msg *msg)
     }
 
     OVL_9617_ROT_TBL[node->mode](&mat0[0][0], node->rotNode->v20);
-    func_002DCE38(&node->m60[0][0], &node->m160[0][0], &mat0[0][0]);
-    func_002DD068(scale, node->scaleNode->v20, node->scaleNode->v20[3] * node->f1B4);
-    func_002DD068(node->m20[0], node->m60[0], scale[0]);
-    func_002DD068(node->m20[1], node->m60[1], scale[1]);
-    func_002DD068(node->m20[2], node->m60[2], scale[2]);
-    func_002DD0B0(node->m20[3], node->v1A0);
-    func_002DD050(node->v130, parent->v130, node->scaleNode->v20);
-    func_002DCE38(&node->mE0[0][0], &parent->mE0[0][0], &node->m60[0][0]);
-    func_002DCE38(&node->mA0[0][0], &parent->mA0[0][0], &node->m20[0][0]);
-    func_002DCE08(node->mA0[3], &parent->mE0[0][0], node->m20[3]);
+    sceVu0MulMatrix(&node->m60[0][0], &node->m160[0][0], &mat0[0][0]);
+    sceVu0ScaleVector(scale, node->scaleNode->v20, node->scaleNode->v20[3] * node->f1B4);
+    sceVu0ScaleVector(node->m20[0], node->m60[0], scale[0]);
+    sceVu0ScaleVector(node->m20[1], node->m60[1], scale[1]);
+    sceVu0ScaleVector(node->m20[2], node->m60[2], scale[2]);
+    sceVu0CopyVector(node->m20[3], node->v1A0);
+    sceVu0MulVector(node->v130, parent->v130, node->scaleNode->v20);
+    sceVu0MulMatrix(&node->mE0[0][0], &parent->mE0[0][0], &node->m60[0][0]);
+    sceVu0MulMatrix(&node->mA0[0][0], &parent->mA0[0][0], &node->m20[0][0]);
+    sceVu0ApplyMatrix(node->mA0[3], &parent->mE0[0][0], node->m20[3]);
 
     {
         float *p1 = parent->mA0[3];
@@ -141,24 +141,24 @@ void OVL_9617_FUNC(Msg *msg)
             m3.tick = msg->tick;
             m3.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m3);
 
-            func_002DCF48(&mat0[0][0], &node->newParent->mA0[0][0]);
+            sceVu0InversMatrix(&mat0[0][0], &node->newParent->mA0[0][0]);
             {
                 register float *a1 __asm__("$5") = &parent->mE0[0][0]; /* DEBT(REG): pin to match ee-gcc allocation */
                 float *p;
                 p = &mat1[0][0];
                 __asm__ volatile("" : "+r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                func_002DCE38(p, a1, &node->m160[0][0]);
+                sceVu0MulMatrix(p, a1, &node->m160[0][0]);
             }
             {
                 float *p = &mat1[0][0];
                 __asm__("" : "+r"(p)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                func_002DCE38(p, p, &mat0[0][0]);
+                sceVu0MulMatrix(p, p, &mat0[0][0]);
             }
-            func_002DCEC8(node->m160[0], mat1[0]);
-            func_002DCEC8(node->m160[1], mat1[1]);
-            func_002DCEC8(node->m160[2], mat1[2]);
-            func_002DCE08(node->v1A0, &mat0[0][0], node->mA0[3]);
-            func_002DD068(node->v1A0, node->v1A0, node->f1B4);
+            sceVu0Normalize(node->m160[0], mat1[0]);
+            sceVu0Normalize(node->m160[1], mat1[1]);
+            sceVu0Normalize(node->m160[2], mat1[2]);
+            sceVu0ApplyMatrix(node->v1A0, &mat0[0][0], node->mA0[3]);
+            sceVu0ScaleVector(node->v1A0, node->v1A0, node->f1B4);
             node->v1A0[3] = 1.0f;
             node->parent = node->newParent;
             node->reattach = 0;

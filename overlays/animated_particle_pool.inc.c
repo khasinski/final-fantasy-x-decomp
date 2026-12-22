@@ -82,7 +82,7 @@ void ANIM_PART_POOL_FN_SET_FORCES(AnimatedParticlePool *p, float *matrix, float 
     }
     if (matrix != 0) {
         p->matrix_on = 1;
-        func_002DD0C0(p->matrix, matrix);
+        sceVu0CopyMatrix(p->matrix, matrix);
     } else {
         p->matrix_on = 0;
     }

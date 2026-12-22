@@ -154,7 +154,7 @@ void ovl_09222_1f00(Arg8_09222_1f00 *ctx)
                 func_01B0CA88(p);
             }
 
-            func_001C5E90(D_01B00418, -5, 0);
+            MsSetDamage(D_01B00418, -5, 0);
             {
                 s16 two = 2;
                 w->s560 = two;

@@ -9,4 +9,4 @@
     out[2] = z;
     out[1] = z;
     out[3] = one;
-    func_002DCE08(out, m, out);
+    sceVu0ApplyMatrix(out, m, out);

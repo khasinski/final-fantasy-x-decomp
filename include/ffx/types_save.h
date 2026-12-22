@@ -371,7 +371,7 @@ typedef struct MsCameraArea {
     R2Limit lim[5];
 } MsCameraArea;
 
-/* 0x10-byte timed transition (func_001A9550 / func_001A96A8) */
+/* 0x10-byte timed transition (MsCameraSetMoveFrame / MsCameraSetMoveAcc) */
 typedef struct R2Fade {
     s16 mode;
     u8 pad2[2];

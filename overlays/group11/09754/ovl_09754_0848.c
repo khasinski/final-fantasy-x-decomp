@@ -11,7 +11,7 @@ void ovl_09754_0848(OvlR6Obj *o)
     Slot80 *s;
     int i;
 
-    if (D_007649A0 != 0) {
+    if (g_OpDebugMode != 0) {
         V6DebugState *hw = &D_2008250;
 
         if (hw->h40 & 0x10) {

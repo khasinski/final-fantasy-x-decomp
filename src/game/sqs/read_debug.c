@@ -1,6 +1,6 @@
 /* tu_278 0x254a38-0x255a08: low; read_debug (config/tu_map.tsv) */
 #define pc_ReadWholeFile _hdr_pc_ReadWholeFile
-#define func_00255100 _hdr_func_00255100
+#define pc_ReadWholeFileDebugMem _hdr_pc_ReadWholeFileDebugMem
 #define set_read_chgname _hdr_set_read_chgname
 #define CDfileSize_PC _hdr_CDfileSize_PC
 #include "common.h"
@@ -11,7 +11,7 @@
 #include "ffx/status_history.h"
 #include "ffx/particle_light.h"
 #undef pc_ReadWholeFile
-#undef func_00255100
+#undef pc_ReadWholeFileDebugMem
 #undef set_read_chgname
 #undef CDfileSize_PC
 
@@ -140,7 +140,7 @@ int CDfileSize_CD(int i);
 int Cd_GetHddInstallSize(int type, int id);
 extern int sceOpen(const char *, int, ...);
 extern int sceRead(int, void *, int);
-void *func_0011D420(s32 size, s32 align, u8 *name, s32 line);
+void *user_mallocD(s32 size, s32 align, u8 *name, s32 line);
 extern s32 g_CdModuleId;
 
 s32 CDfileSize_PC(s32 id) {
@@ -205,7 +205,7 @@ s32 pc_ReadWholeFile(const char *name, s32 *size_out) {
     return buf;
 }
 
-void *func_00255100(const char *name, s32 *size_out) {
+void *pc_ReadWholeFileDebugMem(const char *name, s32 *size_out) {
     s32 fd = sceOpen(name, 1);
     s32 size;
     void *buf;
@@ -216,7 +216,7 @@ void *func_00255100(const char *name, s32 *size_out) {
     if (FFXIsPC() == 1 && ffx_debugmode == 0) {
         buf = user_malloc((size + 3) / 4 * 4, 0xA, g_ReadDebugSrcFileName, 0x188);
     } else {
-        buf = func_0011D420((size + 3) / 4 * 4, 0xA, (u8 *)g_ReadDebugSrcFileName, 0x18A);
+        buf = user_mallocD((size + 3) / 4 * 4, 0xA, (u8 *)g_ReadDebugSrcFileName, 0x18A);
     }
     FlushCache(0);
     sceRead(fd, buf, size);
@@ -429,7 +429,7 @@ void PcFileTblSet(int name) /* DEBT(TYPE): funcs.h declares the path as int */
     if (D_0078E498.fileNames != 0) {
         user_free(D_0078E498.fileNames, 10);
     }
-    D_0078E498.fileNames = func_00255100((const char *)name, 0);
+    D_0078E498.fileNames = pc_ReadWholeFileDebugMem((const char *)name, 0);
 }
 
 void pc_fat_index_filename_set(void)
@@ -447,7 +447,7 @@ void pc_fat_index_filename_set(void)
         g_BtlFileNamesFileName[BATTLE_LANG_OFFSET + 1] = language[1];
         D_0078E498.fat = (u32 *)pc_ReadWholeFile(g_BtlFatIndexFileName, 0);
         D_0078E498.groupOffsets = (s16 *)pc_ReadWholeFile(g_BtlGroupOffsetsFileName, 0);
-        D_0078E498.fileNames = func_00255100(g_BtlFileNamesFileName, 0);
+        D_0078E498.fileNames = pc_ReadWholeFileDebugMem(g_BtlFileNamesFileName, 0);
         return;
     }
     g_CdIdxFatFileName[CDIDX_LANG_OFFSET] = language[0];

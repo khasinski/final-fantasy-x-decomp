@@ -146,7 +146,7 @@ typedef struct SceneParticle {
     u8 mode;
 } SceneParticle;
 
-extern ParticleManager *D_006A3924;
+extern ParticleManager *g_PppCurrentHeapMgr;
 void func_01B01FE0(ParticleManager *, void *, void *, int);
 SceneParticle *func_01B020B8(ParticleManager *, SceneParticle *, int, int, int, int, float);
 void func_01B02628(ParticleList *);

@@ -6,7 +6,7 @@ int func_01B04578(P8PppMgr *mgr, P8PObj *o)
     if (func_01B04948(&mgr->list, o) == 0) {
         return 0;
     }
-    D_006A3924 = mgr;
+    g_PppCurrentHeapMgr = mgr;
     _pppAllFreePObject(o);
     o->flags &= 0x7FFF;
     return 1;
@@ -20,7 +20,7 @@ int func_01B045D8(P8PppMgr *mgr)
 
     list->links.iter.cur = list->links.iter.head;
     while ((o = func_01B04AD8(list)) != 0) {
-        D_006A3924 = mgr;
+        g_PppCurrentHeapMgr = mgr;
         _pppAllFreePObject(o);
         n++;
         o->flags &= 0x7FFF;

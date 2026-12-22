@@ -16,7 +16,7 @@ void func_01B01358(void)
     func_01B06430(0);
     o = func_01B06760(0);
     o->useTransform = 1;
-    func_002DD128(o);
-    func_002DD318(o, o, w->heading);
+    sceVu0UnitMatrix(o);
+    sceVu0RotMatrixY(o, o, w->heading);
     copy_vec4_a3(o->transform.m[3], w->poses[0].position.f);
 }

@@ -7,8 +7,8 @@ extern s32 D_01B115A8;
 extern P9Camera D_01B115B0[3];
 extern void *D_01B00D8C;
 
-int func_001CEA70(s32 a, u32 b, s32 c);
-int func_001A9DB8(int camera, s32 idx);
+int MsEffectCameraGet(s32 a, u32 b, s32 c);
+int MsCameraResetMove(int camera, s32 idx);
 void func_01B06C28(void);
 void func_01B0A058(P9Camera *s);
 P8Task *func_01B07B20(P8TaskFn fn);
@@ -23,9 +23,9 @@ void func_01B098B8(s32 a0)
     P9Camera *s;
     P8Task *node;
 
-    D_01B115A4 = func_001CEA70(0, 0, 7);
-    func_001A9DB8(D_01B115A4, 0);
-    func_001A9DB8(D_01B115A4, 1);
+    D_01B115A4 = MsEffectCameraGet(0, 0, 7);
+    MsCameraResetMove(D_01B115A4, 0);
+    MsCameraResetMove(D_01B115A4, 1);
 
     if (D_01B00D8C == 0) {
         func_01B06C28();

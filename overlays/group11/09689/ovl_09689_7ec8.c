@@ -39,8 +39,8 @@ void func_01B07EC8(u8 *a0, void *a1, u8 *a2) {
     func_01B0A510(p);
 
     *(float *)(a0 + 0x5C) = 1.0f;
-    func_002DCF48(mat, a2 + 0xA0);
-    func_002DCE08(a0 + 0x50, mat, a0 + 0x50);
+    sceVu0InversMatrix(mat, a2 + 0xA0);
+    sceVu0ApplyMatrix(a0 + 0x50, mat, a0 + 0x50);
 
     arg.p.a = a0 + 0x60;
     p->b = D_01B009F8;

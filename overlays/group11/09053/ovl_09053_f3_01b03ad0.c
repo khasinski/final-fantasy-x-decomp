@@ -7,5 +7,5 @@ void *func_01B03AD0(int chr)
     if (D_01B005A0.mode == 0) {
         return MsGetChrHandle(chr);
     }
-    return func_0013B0F8(chr);
+    return AtelGetCharHandleFromBindPC(chr);
 }

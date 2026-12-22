@@ -43,19 +43,19 @@ void ovl_09431_1bfd0(u8 *obj, void *position, void *orientation, int angle, int 
     msg[0] = pos;
     p[1] = D_01B00B08;
     func_01B261F0(p);
-    func_002DD0B0(obj + 0x70, position);
+    sceVu0CopyVector(obj + 0x70, position);
 
     acc = obj + 0xB0;
     msg[0] = acc;
     msg[1] = pos;
     func_01B26C70(p);
 
-    x = func_001ACED8() * 4.0f;
+    x = frnd() * 4.0f;
     vec[0] = (x + x) + -12.0f;
-    vec[1] = (func_001ACED8() - 0.99f) * 1.3f + 0.7f;
-    vec[2] = (func_001ACED8() - 0.99f) * 5.0f + -2.0f;
+    vec[1] = (frnd() - 0.99f) * 1.3f + 0.7f;
+    vec[2] = (frnd() - 0.99f) * 5.0f + -2.0f;
     vec[3] = 0.0f;
-    func_002DCE08(obj + 0xD0, source + 0xA0, vec);
+    sceVu0ApplyMatrix(obj + 0xD0, source + 0xA0, vec);
     msg[0] = obj + 0xE0;
     msg[1] = acc;
     func_01B26C70(p);

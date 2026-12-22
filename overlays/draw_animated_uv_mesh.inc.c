@@ -16,7 +16,7 @@ typedef union {
 
 #include "textured_mesh_geometry.h"
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void func_002DA610(int, int);
 extern void GET_PROJECTION_MATRICES(Matrix, Matrix);
 extern void PROJECT_VERTICES(Vec *, Vec *, int);
@@ -250,11 +250,11 @@ void DRAW_TEXTURED_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix texture, 
         VU0_LOAD_MATRIX_ROWS(transform);
 #ifdef DRAW_FIRST_ENTRY_ONLY
         do {
-            projected = func_001038F8();
+            projected = Sg_PacketGetPtr();
             PROJECT_VERTICES(vertices, projected, sub->points);
         } while (0);
 #else
-        projected = func_001038F8();
+        projected = Sg_PacketGetPtr();
         PROJECT_VERTICES(vertices, projected, sub->points);
 #endif
         for (left = sub->faces; left > 0; left -= grp->count, grp = (Group *)tri) {

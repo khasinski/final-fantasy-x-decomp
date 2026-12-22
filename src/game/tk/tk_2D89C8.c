@@ -208,7 +208,7 @@ int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format)
 /* DEBT(FAKE): second alias prevents CSE from merging the address and value of g_TkMcPortSel */
 extern u32 _g_TkMcPortSel __asm__("g_TkMcPortSel");
 
-void func_002D90C0(void)
+void TkMcGetInfoPortSel(void)
 {
     g_TkMcLastPort = g_TkMcPortSel;
     if (TkGetTGS() == 0) {

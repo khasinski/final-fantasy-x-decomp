@@ -14,8 +14,8 @@ extern MdcHdr *g_val_bd5c;
 struct Chr;
 extern void func_01B066B8(s32 a0, s32 a1, s32 a2);
 extern struct Chr *func_01B04B70(s32 a0);
-extern void func_0010D4D8(struct Chr *chr, int v);
-extern void *func_001038F8(void);
+extern void Ch_TextureLoadClut(struct Chr *chr, int v);
+extern void *Sg_PacketGetPtr(void);
 extern void func_01B063F8(float *a0, float *a1);
 extern void func_01B02FF0(float *out);
 
@@ -44,10 +44,10 @@ void ovl_09209_01b02d20(void)
     func_01B066B8(-1, 15360, 12000);
     id = func_01B04B70(-1);
     func_0010D4A0(id, -1);
-    func_0010D4D8(id, -1);
+    Ch_TextureLoadClut(id, -1);
 
     draw.flags = 92;
-    draw.packetStart = func_001038F8();
+    draw.packetStart = Sg_PacketGetPtr();
     draw.drawIdLo = 68;
     draw.drawIdHi = 128;
     draw.x0A = 0;
@@ -74,9 +74,9 @@ void ovl_09209_01b02d20(void)
     draw.lightLevel = lerp_i(0, 64, mgr->w62A8, 20);
 
     func_01B063F8(mtxF0, mtx130);
-    func_002DD0C0(mtx70, mgr->mtx980);
-    func_002DCE38(mtxB0, mtx130, mtx70);
-    func_002DCE38(mtxB0, mtxF0, mtxB0);
+    sceVu0CopyMatrix(mtx70, mgr->mtx980);
+    sceVu0MulMatrix(mtxB0, mtx130, mtx70);
+    sceVu0MulMatrix(mtxB0, mtxF0, mtxB0);
 
     mtx170[0] = 0.5f;
     mtx170[1] = 0.5f;
@@ -118,6 +118,6 @@ void ovl_09209_01b02d20(void)
     draw.lightColors = mtx170;
     draw.lightPositions = mtx1B0;
     draw.localMatrix = mtx70;
-    func_002B7BE8(g_val_bd5c, mdcRequest(&draw), mtx70, mtx130, mtxF0);
+    op1_mdc_draw(g_val_bd5c, mdcRequest(&draw), mtx70, mtx130, mtxF0);
     func_01B066B8(-1, -1, -1);
 }

@@ -11,11 +11,11 @@ static inline void BindParticleResources(HeapMgr *heap, HeapCfg *config)
     heap->grp = config->grp;
 }
 
-extern HeapMgr *D_006A3924;
+extern HeapMgr *g_PppCurrentHeapMgr;
 
 static inline void SelectParticleHeap(HeapMgr *heap)
 {
-    HeapMgr **active = &D_006A3924;
+    HeapMgr **active = &g_PppCurrentHeapMgr;
     *active = heap;
 }
 
@@ -37,8 +37,8 @@ void pppSetMatrix(void *part);
 
 /* Some overlay symbol tables still use the address names for
  * _pppStartPart, _pppInitData and pppInitEnv respectively. */
-void func_00267658(Slot80 *slot, int mode, PppPdt *part, int flags);
-void func_002678E0(HeapCfg *cfg, T6_PrOps *ops);
-void func_00267A68(HeapMgr *heap, HeapCfg *cfg, void *base, int size);
+void _pppStartPart(Slot80 *slot, int mode, PppPdt *part, int flags);
+void _pppInitData(HeapCfg *cfg, T6_PrOps *ops);
+void pppInitEnv(HeapMgr *heap, HeapCfg *cfg, void *base, int size);
 
 #endif

@@ -114,12 +114,12 @@ void func_01B060C0(void) {
         case 1:
             v3.x = 40.0f;
             v3.y = 0.0f;
-            v3.z = func_002B3DB0(15.0f);
+            v3.z = op_random(15.0f);
             break;
         case 2:
             v3.x = -40.0f;
             v3.y = 0.0f;
-            v3.z = func_002B3DB0(15.0f);
+            v3.z = op_random(15.0f);
             break;
         }
 

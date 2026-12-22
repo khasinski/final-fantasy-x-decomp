@@ -22,8 +22,8 @@ int func_01B00A70(int a0)
     func_01B05638();
     func_01B05D20();
     func_01B067A0();
-    func_002B22F8(0x3400, 0x800);
-    func_002B4980(D_01B10910);
+    op_vram_clear(0x3400, 0x800);
+    op_oef2_set2(D_01B10910);
     func_01B04F08(D_01B10910, 0, 0x3E8);
     func_01B057D0(D_01B10910, 0, 0x3E8);
     func_01B057E0(D_01B10910, 5, 0);

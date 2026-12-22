@@ -26,7 +26,7 @@ extern char D_01B03AE0[];
 extern char D_01B03AF8[];
 extern char D_01B03B10[];
 
-void func_00117D78(int, int, int, int);
+void Sg_Flash(int, int, int, int);
 int func_01B03748(char *, ...);
 void func_01B03778(char *);
 void func_01B038B0(void *);
@@ -48,7 +48,7 @@ void func_01B02288(void)
     int i, k;
 
     for (i = 0; i < 28; i++) {
-        D_01B012A8[i] = func_0014AA50(i);
+        D_01B012A8[i] = AtelGetEffectFlag(i);
     }
     for (i = 0, k = 0; i < 14; i++, k += 2) {
         if (D_01B012A8[k] != 0 && D_01B01318[i] == 0) {
@@ -68,7 +68,7 @@ int func_01B023B0(void)
 {
     func_01B03748(D_01B03AE0, D_01B012A0);
     D_01B01350 = 0x80;
-    func_00117D78(0x2C, 0xDC, 0xF2, 0xFF);
+    Sg_Flash(0x2C, 0xDC, 0xF2, 0xFF);
     return 1;
 }
 
@@ -98,12 +98,12 @@ int func_01B02470(Slot80 *p)
     if (slot == -1) {
         func_01B03778(D_01B03B28);
     }
-    D_006A3924 = &D_01B01068;
-    func_00267658(p, 0x1000, D_01B01064->parts[5], 1);
+    g_PppCurrentHeapMgr = &D_01B01068;
+    _pppStartPart(p, 0x1000, D_01B01064->parts[5], 1);
     if (idx == 0) {
-        func_002DD0B0(&p->pose.position.x, D_01B008B0[slot]);
+        sceVu0CopyVector(&p->pose.position.x, D_01B008B0[slot]);
     } else {
-        func_002DD0B0(&p->pose.position.x, D_01B00990[slot]);
+        sceVu0CopyVector(&p->pose.position.x, D_01B00990[slot]);
     }
     if ((u32)(slot - 2) < 4) {
         p->pose.angles[0] = 0;

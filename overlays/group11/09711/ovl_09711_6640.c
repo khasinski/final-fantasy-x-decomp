@@ -85,7 +85,7 @@ extern u8 D_01C07760[];
 
 int MsGetRamChrMonster(int);
 float MsGetChrGround(int);
-void func_002DD0B0(void *, void *);
+void sceVu0CopyVector(void *, void *);
 int MsGetSummonerNum(int);
 u8 *MsGetBattleList(int, int *);
 int MsGetDamageInfo(int a, int b, int *outA, int *outB, int *outC);
@@ -126,7 +126,7 @@ int func_01B06640(int eff_id)
     D_01B0CB30[2] /= 3.0f;
     D_01B0CB30[1] = MsGetChrGround(D_01B0CBA0[0].id);
     D_01B0CB30[3] = 1.0f;
-    func_002DD0B0(D_01B0CB40, D_01B0CB30);
+    sceVu0CopyVector(D_01B0CB40, D_01B0CB30);
 
     tlist = MsGetTargetList(D_01B0B400, &D_01B0CB80);
     for (i = 0; i < D_01B0CB80; i++) {

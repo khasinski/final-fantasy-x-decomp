@@ -2,7 +2,7 @@
 #include "paired_effect.h"
 #include "p6_messages.h"
 
-extern void *D_00303550;
+extern void *g_SgPacketPtr;
 extern void *D_01B004D8;
 extern u8 D_01B00960[];
 extern u8 D_01B00998[];

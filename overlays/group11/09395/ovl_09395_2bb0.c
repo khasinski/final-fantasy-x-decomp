@@ -17,14 +17,14 @@ s32 func_01B02BB0(Slot80 *s3) {
     float m1[16];
     float v[4];
 
-    func_002DD0B0(v, D_01B00F70);
+    sceVu0CopyVector(v, D_01B00F70);
     v[1] = D_01B00F70[1] + D_01B0096C * D_01B00950;
-    func_002DD128(m0);
+    sceVu0UnitMatrix(m0);
     func_01B038B8(m1, D_01B00968 * D_01B00950);
-    func_002DD080(m0, m0, v);
-    func_002DCE38(D_006A3930, m0, m1);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+    sceVu0TransMatrix(m0, m0, v);
+    sceVu0MulMatrix(g_pppWorldMatrix, m0, m1);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     SelectParticleHeap(&D_01B009D8);
     return func_00267FA0(s3, PARTICLE_STEP_CALLBACKS) == 0;
 }

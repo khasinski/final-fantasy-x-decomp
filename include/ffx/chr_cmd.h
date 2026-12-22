@@ -12,7 +12,7 @@
 /* Callees of q0 wrappers not yet declared in funcs.h. DEBT(TYPE): argument counts/types guessed from the callee's register use. */
 void Cache_Clear(void);
 void Cache_ClearFast(void);
-void func_0011CA28(void *payload, s32 kind);
+void Sg_MemFree(void *payload, s32 kind);
 struct GuideSrc;
 void Sg_IdSetPtr(struct GuideSrc *map);
 void func_0011EDD8(s32 a, s32 n);
@@ -21,8 +21,8 @@ void Sg_IdFixupAndSet(struct GuideSrc *map);
 void AtelDrawSemiTrans(void);
 void TkSqsLoadWaveInfo(s32 a);
 void TkLoadVibrate(void);
-void func_0012EFA0(Actor *a, void *op, ScriptCtx *ctx, s32 d);
-void func_0012F2F8(Actor *a, void *op, ScriptCtx *ctx, s32 d);
+void Atel_MsgNumberInputStart(Actor *a, void *op, ScriptCtx *ctx, s32 d);
+void Atel_MsgSelectStart(Actor *a, void *op, ScriptCtx *ctx, s32 d);
 
 
 s32 Native_0001_SetModel(Actor *a, AtelOpState *op, ScriptCtx *ctx);
@@ -30,7 +30,7 @@ s32 Native_0056_TriggerSetActive(Actor *a, AtelOpState *op, ScriptCtx *ctx); /* 
 s32 Native_0132_WorkerTriggerSetActive(Actor *a, AtelOpState *op, ScriptCtx *ctx); /* v0: was (void) */
 int Native_007d_MsgSelect_Poll(Actor *a, AtelOpState *op);
 s32 Native_007d_MsgSelect_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx);
-s32 func_0012F208(Actor *a, AtelOpState *op, ScriptCtx *ctx);
+s32 Atel_MsgNumberInputResult(Actor *a, AtelOpState *op, ScriptCtx *ctx);
 s32 AtelGetMaxLoveParamIndex(void);
 s32 AtelPushMember(void);
 s32 AtelPopMember(void);
@@ -60,12 +60,12 @@ s32 Math_AngleTo12Bits(float v);
 float Math_AngleFrom15Bits(int a);
 float Math_AngleFrom12Bits(int a);
 float func_002E8370(float x);
-Pair32 *func_00126C20(Actor *a, void *op, ScriptCtx *ctx); /* v0: was (void) */
+Pair32 *AtelSetVarSlotFromStack(Actor *a, void *op, ScriptCtx *ctx); /* v0: was (void) */
 void Ch_ClothReset2(void *a);
 void Sg_FilterAdd(int a, int b, int c, int d);
 char *Sg_MemGetStr(void *p);
-s32 func_0011C6E0(s32 a, s32 b, s32 c, s32 d);
-void *func_0011D420(s32 a, s32 b, u8 *c, s32 d);
+s32 Sg_MemRealloc(s32 a, s32 b, s32 c, s32 d);
+void *user_mallocD(s32 a, s32 b, u8 *c, s32 d);
 extern s32 (*g_CdChannelStateFunc)(s32 a, s32 b);
 extern u8 g_SgFilterCmd;
 extern struct R0Blk *g_SgMemMoveCur;
@@ -92,7 +92,7 @@ extern s32 g_SgFilterActiveMask;
 extern s8 g_SgDrawTarget;
 extern s32 g_SgDrawTargetAddr;
 extern s32 g_SgFocusMask;
-extern u16 g_MathSinLookupTable[];
+extern u16 g_MathExpEaseTable[];
 void Atel_ClearSprite(s32 v);
 void TkMsImportantClear(int i);
 void SndMusicPlayFast(s32 v);

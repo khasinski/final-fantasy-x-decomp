@@ -164,8 +164,8 @@ extern int D_01B007C0;
 extern u32 D_01B00D38;
 extern Vec D_01B00900, D_01B00D10;
 
-extern void func_00293F10(int);
-extern int func_002D0570(int);
+extern void op_et_tex_load_triger(int);
+extern int op_oef2_tex_clut_cue_check(int);
 extern void func_01B06C08(void *, void *, void *);
 extern void func_01B06F40(void *, void *);
 extern void func_01B07438(void *, void *, void *);
@@ -746,8 +746,8 @@ again:
         if (w->delay <= 0) {
             Args *p;
 
-            func_001B5810(21, 0);
-            func_001B5810(22, 0);
+            MsSetChrVisible(21, 0);
+            MsSetChrVisible(22, 0);
             w->fade.target[0] = w->fade.target[1] = w->fade.target[2] = w->fade.target[3] = 0.0f;
             r[SLOT_BLUR] = &w->blur;
             p = &a;
@@ -863,7 +863,7 @@ again:
 
             p = &a;
             HIDE(p);
-            func_002DD0B0(a.center.origin, D_01B00900);
+            sceVu0CopyVector(a.center.origin, D_01B00900);
             s3_reg.i = 0;
             {
                 float f1 = 1.0f;
@@ -996,7 +996,7 @@ again:
                 p->effect.index = r_5_1.i;
                 func_01B15AE8(a0p);
             }
-            func_002D02E8(D_01B0070C, 21, 25, 2);
+            op_oef2_tex_clut_cue_multi(D_01B0070C, 21, 25, 2);
             {
                 float f200 = 200.0f;
                 Blur_09621_89b8 *bl;
@@ -1028,7 +1028,7 @@ again:
         break;
     case 63:
         if (w->delay <= 0) {
-            if (func_002D0570(2) == 0) {
+            if (op_oef2_tex_clut_cue_check(2) == 0) {
                 Args *p;
                 ResourceNode *chime;
 
@@ -1119,7 +1119,7 @@ again:
             }
             r[7] = s7_effect;
             func_01B15B38(&r[7]);
-            func_002D02E8(D_01B00708, 0, 1, 2);
+            op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1, 2);
             {
                 u32 st = w->stage + 1;
                 w->stage = st;
@@ -1127,7 +1127,7 @@ again:
         }
         break;
     case 65:
-        if (func_002D0570(2) == 0) {
+        if (op_oef2_tex_clut_cue_check(2) == 0) {
             {
                 register AnimationPrograms *res __asm__("$8") = D_01B17EB4;
                 Args *p;
@@ -1190,7 +1190,7 @@ again:
             r2_4_1 = *(Reg89B8 *)&r[SLOT_TASK];
             r[10] = ((Task_09621_89b8 *)r2_4_1.p)->task;
             func_01B16B40(&r[10]);
-            func_00293F10(1);
+            op_et_tex_load_triger(1);
             r[11] = D_01B00C60;
             func_01B0A660(&r[11]);
             r[12] = D_01B00C60;
@@ -1199,7 +1199,7 @@ again:
         break;
     }
     if (w->stage >= 60 && w->stage < 10000)
-        func_002DD0B0(w->position.value, D_01B00D10);
+        sceVu0CopyVector(w->position.value, D_01B00D10);
     w->tick++;
     w->delay--;
 }

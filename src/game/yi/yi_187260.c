@@ -1,12 +1,12 @@
 /* tu_134 0x187260-0x188d98: low; ~yiAnimInfo_init (config/tu_map.tsv) */
-#define func_00187EA0 _hdr_func_00187EA0
+#define yiKeyFrame_attachChrDObj _hdr_yiKeyFrame_attachChrDObj
 #include "common.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/yi_map.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
-#undef func_00187EA0
+#undef yiKeyFrame_attachChrDObj
 
 void yiHermiteVec4(float t, float *p0, float *p1, float *m0, float *m1, float *out) {
     float t2 = t * t;
@@ -364,7 +364,7 @@ int yiAnim_StartGroupAnim(void *arg0, int grpIdx, int animIdx, int loop)
     }
 }
 
-int func_00187EA0(void *arg0, int id, int a, int b)
+int yiKeyFrame_attachChrDObj(void *arg0, int id, int a, int b)
 {
     YiAnimSysFull *s = (YiAnimSysFull *)arg0;
     u32 t;

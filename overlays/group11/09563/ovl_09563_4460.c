@@ -15,8 +15,8 @@ typedef struct {
 } Info4498;
 
 struct Chr;
-extern float func_00110288(struct Chr *chr);
-extern struct Chr *func_00298E38(int key);
+extern float Ch_GetRot(struct Chr *chr);
+extern struct Chr *op_get_chrhd_by_chrno(int key);
 
 void func_01B04460(u8 *base)
 {
@@ -32,7 +32,7 @@ void func_01B04460(u8 *base)
 
 void func_01B04498(Info4498 *s, int a1)
 {
-    int h = (int)func_00298E38(a1);
+    int h = (int)op_get_chrhd_by_chrno(a1);
     s->w00 = h;
-    s->h04 = (s16)(func_00110288((struct Chr *)h) * 32768.0f / 3.1415927f);
+    s->h04 = (s16)(Ch_GetRot((struct Chr *)h) * 32768.0f / 3.1415927f);
 }

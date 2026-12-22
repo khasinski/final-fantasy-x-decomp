@@ -63,8 +63,8 @@ extern int MsAliveProcess(int, BtlChr *, int);
 extern int MsStoneProcess(int, BtlChr *);
 extern int MsAutoCureProcess(int, BtlChr *, int, int, int, int, int);
 extern int MsAutoPotionProcess(int, BtlChr *, int);
-extern int func_001C3758(int, BtlChr *, int, BtlChr *);
-extern int func_001CF278(int, int, int);
+extern int MsCounterCommandProcess(int, BtlChr *, int, BtlChr *);
+extern int MsSetHitFlagEffect(int, int, int);
 
 int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flags)
 {
@@ -179,11 +179,11 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 old_silence = chr->params.statusTurns[BTL_SILENCE];
                 old_dead = chr->params.statusFlags & 1;
                 old_regen = chr->params.statusTurns[BTL_REGEN];
-                old_blow = (chr->params.statusFlags2 >> 8) & 1;
-                old_stone = (chr->params.statusFlags >> 2) & 1;
-                old_sleep = (chr->params.statusFlags >> 3) & 1;
-                old_zombie = (chr->params.statusFlags >> 1) & 1;
-                old_threat = (chr->params.statusFlags >> 11) & 1;
+                old_blow = (chr->params.statusFlags2 >> BTL_ST2_EJECT) & 1;
+                old_stone = (chr->params.statusFlags >> BTL_ST_STONE) & 1;
+                old_sleep = (chr->params.statusFlags >> BTL_ST_POISON) & 1;
+                old_zombie = (chr->params.statusFlags >> BTL_ST_ZOMBIE) & 1;
+                old_threat = (chr->params.statusFlags >> BTL_ST_THREATEN) & 1;
                 chr->params.statusFlags = hit->statusFlags;
                 for (j = 0; j < BTL_TIMED_COUNT; j++) {
                     chr->params.statusTurns[j] = hit->statusTurns[j];
@@ -193,24 +193,24 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 if (chr->params.statusTurns[BTL_REGEN] != 0 && old_regen == 0) {
                     chr->params.regenCounter = 0;
                 }
-                chr->condition.bytes.stone = (chr->params.statusFlags >> 2) & 1;
+                chr->condition.bytes.stone = (chr->params.statusFlags >> BTL_ST_STONE) & 1;
                 if ((chr->params.statusFlags & 1) != old_dead) {
                     MsAliveProcess(id, chr, sourceId);
                 }
-                if (((chr->params.statusFlags >> 2) & 1) != old_stone) {
+                if (((chr->params.statusFlags >> BTL_ST_STONE) & 1) != old_stone) {
                     MsStoneProcess(id, chr);
                 }
-                if (((chr->params.statusFlags2 >> 8) & 1) != old_blow) {
+                if (((chr->params.statusFlags2 >> BTL_ST2_EJECT) & 1) != old_blow) {
                     MsBlowProcess(id, chr);
                 }
-                if (((chr->params.statusFlags >> 11) & 1) != old_threat) {
+                if (((chr->params.statusFlags >> BTL_ST_THREATEN) & 1) != old_threat) {
                     MsThreatProcess(id, chr);
                 }
                 slot->processingFlags |= 1;
-                if ((chr->params.abilityFlags[0] >> 11) & 1) {
+                if ((chr->params.abilityFlags[0] >> BTL_AB0_AUTO_MED) & 1) {
                     MsAutoCureProcess(id, chr, sourceId, old_sleep, old_zombie, old_darkness, old_silence);
                 }
-                if (hp_dmg > 0 && ((chr->params.abilityFlags[0] >> 10) & 1)) {
+                if (hp_dmg > 0 && ((chr->params.abilityFlags[0] >> BTL_AB0_AUTO_POTION) & 1)) {
                     MsAutoPotionProcess(id, chr, sourceId);
                 }
                 MsSetChrWeak(id, -1);
@@ -218,7 +218,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
                 slot->first++;
             }
             if (chr->params.counterPending != 0) {
-                func_001C3758(sourceId, src_chr, id, chr);
+                MsCounterCommandProcess(sourceId, src_chr, id, chr);
             }
             if (!(flags & 2)) {
                 if (hit->b0 != 1 || !(slot->processingFlags & 4)) {
@@ -228,7 +228,7 @@ int AfterDamageProcess(int sourceId, int actionIndex, int id, int *out, int flag
             }
             if (!(flags & 0x10)) {
                 MsStatusEffectCheck(id);
-                if (func_001CF278(sourceId, id, hit->hitFlags) != 0) {
+                if (MsSetHitFlagEffect(sourceId, id, hit->hitFlags) != 0) {
                     *out = id;
                 }
             }
@@ -308,7 +308,7 @@ int MsResetChrPos(int id, BtlChr *c) {
 
 void MsSetChrMovePos(int id, BtlChr *c) {
     c->avoidFlag = 1;
-    func_001B6790(id, c->f80);
+    MsGetChrPos(id, c->f80);
 }
 
 void MsSetChrMovePos(int id, BtlChr *c);
@@ -477,7 +477,7 @@ int MsDamageCheckDeath(int a, int b, int c, int d) {
     int ret = 0;
     BtlChr *ca = MsGetChr(a);
     BtlChr *cb = MsGetChr(b);
-    int mode = ((cb->params.statusFlags2 >> 8) & 1) ? 2 : (cb->params.currentHp <= 0);
+    int mode = ((cb->params.statusFlags2 >> BTL_ST2_EJECT) & 1) ? 2 : (cb->params.currentHp <= 0);
 
     if (cb->f10 != 0 && mode != 0 && cb->condition.bytes.death == 0) {
         cb->params.deathStatus = cb->params.deathCause ? cb->params.deathCause : (mode == 2);
@@ -617,7 +617,7 @@ void MsSetDeathProcess(int id, BtlChr *c) {
     float pos[4];
 
     c->condition.bytes.death = 2;
-    func_001B6790(id, pos);
+    MsGetChrPos(id, pos);
     c->deathPositionY = pos[1];
     MsAtelRequestCamera(0, id, 0x3F, 0xFFFF, 0, 1, 0, 0);
     c->sleepRecoverFlag = 0;
@@ -658,7 +658,7 @@ void MsRelife(int id, BtlChr *c, int full) {
     c->params.deathCause = 0;
     c->params.statusFlags &= ~1;
     D_003172F0.stoneStartedMask &= ~(1 << id);
-    func_001B7518(&c->chr, c->f19C);
+    msSetChrWeight(&c->chr, c->f19C);
     MsSetEscapeFlag(id, c, 0);
     c->f109 = 0;
     c->directionChangeFlag = 1;
@@ -708,7 +708,7 @@ int MsLimitStatusProcess(int a, BtlChr *c, int b) {
     }
     chg = 0;
     if ((b & 1) && (old_hp == 0 || force != 0)) {
-        c->params.maxHp = MsCheckRange(c->params.baseMaxHp * 2, 0, ((c->params.abilityFlags[1] >> 9) & 1) ? 0x1869F : 0x270F);
+        c->params.maxHp = MsCheckRange(c->params.baseMaxHp * 2, 0, ((c->params.abilityFlags[1] >> BTL_AB1_BREAK_HP_LIMIT) & 1) ? 0x1869F : 0x270F);
         chg = 1;
     } else if ((old_hp != 0 || force != 0) && !(b & 1)) {
         c->params.maxHp = c->params.baseMaxHp;
@@ -720,7 +720,7 @@ int MsLimitStatusProcess(int a, BtlChr *c, int b) {
     chg = 0;
     if (((b >> 1) & 1) && (old_mp == 0 || force != 0)) {
         chg = 1;
-        c->params.maxMp = MsCheckRange(c->params.baseMaxMp * 2, 0, ((c->params.abilityFlags[1] >> 10) & 1) ? 0x270F : 0x3E7);
+        c->params.maxMp = MsCheckRange(c->params.baseMaxMp * 2, 0, ((c->params.abilityFlags[1] >> BTL_AB1_BREAK_MP_LIMIT) & 1) ? 0x270F : 0x3E7);
     } else if ((old_mp != 0 || force != 0) && !((b >> 1) & 1)) {
         c->params.maxMp = c->params.baseMaxMp;
         chg = 1;
@@ -733,7 +733,7 @@ int MsLimitStatusProcess(int a, BtlChr *c, int b) {
 
 int MsBlowProcess(int a, BtlChr *c) {
     int r;
-    if ((c->params.statusFlags2 >> 8) & 1) {
+    if ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) {
         r = 1;
         MsSetEscapeFlag(a, c, 1);
     } else {
@@ -760,15 +760,15 @@ int MsStoneProcess(int id, BtlChr *chr)
 {
     int result = 0;
     if (chr->chr != 0) {
-        if ((chr->params.statusFlags >> 2) & 1) {
+        if ((chr->params.statusFlags >> BTL_ST_STONE) & 1) {
             MsRegSEplay(id, 0x59);
             result = 1;
-            func_001B7518(&chr->chr, -1.0f);
+            msSetChrWeight(&chr->chr, -1.0f);
             MsProvOff(id);
             if (chr->params.currentHp <= 0) chr->params.statusFlags2 |= 0x100;
         } else {
             MsSetEternalRelife(chr);
-            func_001B7518(&chr->chr, chr->f19C);
+            msSetChrWeight(&chr->chr, chr->f19C);
             MsResetAutoStatus(chr);
             MsSetAutoStatus(chr);
         }
@@ -781,7 +781,7 @@ void MsProvOff(int a) {
     BtlChr *c;
     for (i = 0; i < 31; i++) {
         c = MsGetChr(i);
-        if ((c->params.statusFlags >> 10) & 1) {
+        if ((c->params.statusFlags >> BTL_ST_PROVOKE) & 1) {
             if (c->params.provokerId == a) {
                 c->params.statusFlags &= ~0x400;
             }
@@ -793,7 +793,7 @@ void MsThreatOff(int id, BtlChr *c) {
     int t;
     BtlChr *d;
 
-    if ((c->params.statusFlags >> 11) & 1) {
+    if ((c->params.statusFlags >> BTL_ST_THREATEN) & 1) {
         t = c->params.threatTargetId;
         if (t != 0xFF) {
             d = MsGetChr(t);
@@ -807,7 +807,7 @@ void MsThreatOff(int id, BtlChr *c) {
 }
 
 void MsThreatEndMotion(int id, BtlChr *c) {
-    if (c->condition.bytes.death == 0 && ((c->params.statusFlags >> 2) & 1) == 0 && ((c->params.statusFlags2 >> 8) & 1) == 0 && MsCheckSetMotion(c, 0) != 0) {
+    if (c->condition.bytes.death == 0 && ((c->params.statusFlags >> BTL_ST_STONE) & 1) == 0 && ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) == 0 && MsCheckSetMotion(c, 0) != 0) {
         c->directionChangeFlag = 1;
         MsSetMotion(id, 0, 1, 0, 1, 0, 0);
     }
@@ -820,7 +820,7 @@ int MsThreatProcess(int id, BtlChr *c) {
     int t;
     BtlChr *d;
 
-    if ((c->params.statusFlags >> 11) & 1) {
+    if ((c->params.statusFlags >> BTL_ST_THREATEN) & 1) {
         t = c->params.threatenedBy;
         ret = 1;
         d = MsGetChr(t);
@@ -1114,7 +1114,7 @@ int MsCalcMotionSpeed(BtlChr *c) {
         mul = MsGetChr(c->f14)->scaleMultiplier;
     } else if (c->condition.bytes.stone != 0) {
         mul = 0;
-    } else if (((c->params.statusFlags >> 11) & 1) && c->params.threatTargetId == 0xFF) {
+    } else if (((c->params.statusFlags >> BTL_ST_THREATEN) & 1) && c->params.threatTargetId == 0xFF) {
         if (c->fF2 == 0) {
             if (c->adjustPos == 0) {
                 mul = 0;
@@ -1155,10 +1155,10 @@ int MsCalcEscape(int id, BtlChr *unusedChr) {
 
 int MsAutoCommandStatusCheck(BtlChr *c, int a, int b, int d) {
     int r = 0;
-    if (c->condition.bytes.stone == 0 && ((c->params.statusFlags >> 8) & 1) == 0 && ((c->params.statusFlags >> 9) & 1) == 0 && c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags2 >> 8) & 1) == 0) {
+    if (c->condition.bytes.stone == 0 && ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) == 0 && ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) == 0 && c->params.statusTurns[BTL_SLEEP] == 0 && ((c->params.statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) {
         if (a == 0 || c->participation.bytes.active != 0) {
-            if (b == 0 || ((c->params.statusFlags >> 10) & 1) == 0) {
-                if (d == 0 || ((c->params.statusFlags >> 11) & 1) == 0) {
+            if (b == 0 || ((c->params.statusFlags >> BTL_ST_PROVOKE) & 1) == 0) {
+                if (d == 0 || ((c->params.statusFlags >> BTL_ST_THREATEN) & 1) == 0) {
                     r = 1;
                 }
             }
@@ -1227,11 +1227,11 @@ int MsAutoCureProcess(int id, BtlChr *c, int arg2, int arg3, int arg4, int arg5,
         int f3 = 0;
         cnt = 0;
 
-        if (((c->params.statusFlags >> 3) & 1) && arg3 == 0 && !((c->params.autoStatus.flags >> 3) & 1)) {
+        if (((c->params.statusFlags >> BTL_ST_POISON) & 1) && arg3 == 0 && !((c->params.autoStatus.flags >> 3) & 1)) {
             cnt = 1;
             f0 = 1;
         }
-        if (((c->params.statusFlags >> 1) & 1) && arg4 == 0 && !((c->params.autoStatus.flags >> 1) & 1)) {
+        if (((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) && arg4 == 0 && !((c->params.autoStatus.flags >> 1) & 1)) {
             cnt++;
             f1 = 1;
         }
@@ -1288,7 +1288,7 @@ int MsAutoPhenixProcess(int id, int b, int c) {
     if (ok > 0) {
         for (; i < end; i++) {
             BtlChr *chr = MsGetChr(i);
-            if (chr->condition.bytes.death == 0 && ((chr->params.abilityFlags[0] >> 12) & 1) &&
+            if (chr->condition.bytes.death == 0 && ((chr->params.abilityFlags[0] >> BTL_AB0_AUTO_PHOENIX) & 1) &&
                 MsAutoCommandStatusCheck(chr, 1, 1, 1) != 0) {
                 r = 0x2006;
                 MsAutoInsertCommand(i, id, c, 0x2006, 0x30);

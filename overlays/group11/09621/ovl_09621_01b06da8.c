@@ -21,7 +21,7 @@ typedef struct S6DA8Ctx {
 extern void *D_01B007B8;
 extern u8 D_01B00B80[];
 
-extern void func_001CE2F0(s32 a0, s32 a1);
+extern void MsEffectEndMotion(s32 a0, s32 a1);
 extern void func_01B16B40(void *a0);
 extern void func_01B16A98(void *a0);
 extern void func_01B16EA0(void *a0);
@@ -59,23 +59,23 @@ void func_01B06DA8(S6DA8Ctx *a0)
             p = s0->p20;
             motion = 25;
 set_motion:
-            func_001CE050(p->s54, motion);
+            MsEffectSetMotion(p->s54, motion);
             next = s0->u1C + 1;
             s0->u1C = next;
         }
         break;
     case 10000:
-        func_001C5E90((int)D_01B007B8, s0->p20->s54, 2);
+        MsSetDamage((int)D_01B007B8, s0->p20->s54, 2);
         {
             S6DA8Sub20 *q = s0->p20;
-            func_001C69C8(q->s54, 15, 1);
+            MsDamageSetMotion(q->s54, 15, 1);
         }
         s0->u1C++;
         /* fallthrough */
     case 10001:
         if (func_001CE1A8(s0->p20->s54)) {
-            func_001CE2F0(s0->p20->s54, 0);
-            func_001CE2F0(s0->p20->s54, 5);
+            MsEffectEndMotion(s0->p20->s54, 0);
+            MsEffectEndMotion(s0->p20->s54, 5);
             m0 = a0->p00;
             func_01B16B40(&m0);
             s0->u1C = 20000;
@@ -99,7 +99,7 @@ void func_01B06F40(S6DA8Obj *a0, S6DA8Sub20 *a1)
     m[1] = a0;
     func_01B16EA0(m);
 
-    func_001CE050(a1->s54, 64);
+    MsEffectSetMotion(a1->s54, 64);
     a0->p20 = a1;
     a0->u1C = 0;
 }

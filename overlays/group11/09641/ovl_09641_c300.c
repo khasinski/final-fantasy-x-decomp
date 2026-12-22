@@ -1,10 +1,10 @@
 #include "common.h"
-#define func_001CE050 _hdr_func_001CE050
+#define MsEffectSetMotion _hdr_func_001CE050
 #include "ovl_resident.h"
-#undef func_001CE050
+#undef MsEffectSetMotion
 #include "externs.h"
 
-extern void func_001CE050(int, int); /* DEBT(TYPE): overlay saw void return, keeping $v0 free after call */
+extern void MsEffectSetMotion(int, int); /* DEBT(TYPE): overlay saw void return, keeping $v0 free after call */
 
 typedef struct {
     u8 pad00[0x18];
@@ -131,7 +131,7 @@ extern u8 D_01B0AC68[];
 extern s32 D_01B0ACC0;
 extern void *D_01B1A06C;
 
-extern void func_00298F38(void *);
+extern void op_et_bindeff(void *);
 
 extern void func_01B0DF80(void *);
 extern void func_01B0E5D8(void *);
@@ -501,7 +501,7 @@ static inline void do_case(int which, FadeObj_09641_c300 *p4330) {
     f20 = 1.0f;
 
     s4 = &D_01B051B0;
-    func_0014D3F0(7, 2, v0p);
+    TkSetVibrateStream(7, 2, v0p);
     __asm__("");
 
     s2_pin = &D_01B04F70;
@@ -609,7 +609,7 @@ static inline void do_case(int which, FadeObj_09641_c300 *p4330) {
 
     v0r.b = (u8 *)&D_01B04B90_6;
     __asm__("" :  : "r"(v0r.b));
-    func_00298F38(((CharObj_09641_c300 *)v0r.b)->p58);
+    op_et_bindeff(((CharObj_09641_c300 *)v0r.b)->p58);
     __asm__("");
 
     s2_pin = &D_01B04810;
@@ -795,8 +795,8 @@ loop:
         D_01B04F70.z = -60.0f;
         D_01B04F70.w = 1.0f;
         p51B0_91->x = 0;
-        func_001CE050(D_01B00B84, 179);
-        func_00110A88(ptr_char(&D_01B04B90_8)->p58, 0);
+        MsEffectSetMotion(D_01B00B84, 179);
+        Ch_MotionSetHokan(ptr_char(&D_01B04B90_8)->p58, 0);
         w->w2C = 0;
         w->state++;
         break;

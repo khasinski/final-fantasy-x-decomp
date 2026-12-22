@@ -29,7 +29,7 @@ void func_01B02510(P8Task *arg0) {
     s32 i;
 
     if (item->remaining > 0) {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             item->remaining--;
         }
     }

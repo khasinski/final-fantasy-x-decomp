@@ -9,8 +9,8 @@ void SHARED_FN(void)
     BlurTrack *v0;
     ParticleShake *q;
 
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     s0 = SHARED_S1;
     s2 = s0 + 0x260;
     s3 = s0 + 0xAC0;

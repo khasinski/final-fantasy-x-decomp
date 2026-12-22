@@ -64,7 +64,7 @@ void ovl_09726_3bd8(void **arg) {
             message.words[1] = g_ovl_dat_0be8;
             fn_ovl_9a08(message.words);
 
-            func_002DD0B0(&eff->f270, eff->b240);
+            sceVu0CopyVector(&eff->f270, eff->b240);
             if (fn_ovl_3888(eff->p590->w54) != 0) {
                 eff->f274 += 20.0f;
             } else {
@@ -123,7 +123,7 @@ void ovl_09726_3bd8(void **arg) {
             message.words[5] = 0;
             fn_ovl_ccf0(message.words);
 
-            func_001C5E90((int)g_ovl_ptr_814, eff->p590->w54, 32);
+            MsSetDamage((int)g_ovl_ptr_814, eff->p590->w54, 32);
             eff->w58C++;
         }
         break;

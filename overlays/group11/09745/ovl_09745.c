@@ -29,7 +29,7 @@ void func_01B00508(void *res)
     void **p = &D_01B00B44;
 
     op_oef2_set2(res);
-    func_002D02E8(res, 0, 1000, 0x100);
+    op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
     *p = op_oef2_a_get(res, 6, 0);
 }
@@ -38,7 +38,7 @@ void func_01B00578(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    D_006A3924 = &D_01B00BD0;
+    g_PppCurrentHeapMgr = &D_01B00BD0;
     _pppStartPart(o, 0x1000, D_01D00C50.parts[id], 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
@@ -59,9 +59,9 @@ void func_01B00688(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = &D_01B00BD0;
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        g_PppCurrentHeapMgr = &D_01B00BD0;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->slotIndex = 0;
         }
@@ -89,7 +89,7 @@ int func_01B00720(int eff_id)
     Ch_ClutCreate(D_01D00C10);
     size = op_chara_hsv_size_get(D_01D00C10);
     *p30 = pppMemAlloc(&D_01B00BD0.main, &D_01B00BD0.sub, size + 0x400);
-    func_002A3BD8(D_01D00C10, *p30);
+    op_chara_hsv_make(D_01D00C10, *p30);
     return 0;
 }
 
@@ -116,10 +116,10 @@ int func_01B00A40(void)
     if (D_01B004F8 == 0 || D_01D00C00 < 0) {
         return 0;
     }
-    D_006A3BCC = D_01C00C00;
-    D_006A3924 = &D_01B00BD0;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
+    g_pppPacketPtr = D_01C00C00;
+    g_PppCurrentHeapMgr = &D_01B00BD0;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
     func_01B00688(&D_01B00B50);
     if (D_01B00B50.slotIndex == 0) {
         Ch_ClutDispose(D_01D00C10);

@@ -39,9 +39,9 @@ void func_01B02C80(SceneCamera *, float *, int, int);
 void func_01B02420(float *);
 float func_01B01DF8(float *, float *);
 
-void func_002B41B0(const char *, ...);
+void op_num(const char *, ...);
 double fptodp(float);
-void func_001A9EF0(int, int, float *, float *, float *);
+void Cam_GetPos(int, int, float *, float *, float *);
 
 static inline void wrap_add(float *p, float d)
 {

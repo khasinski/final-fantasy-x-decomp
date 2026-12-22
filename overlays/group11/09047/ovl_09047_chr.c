@@ -59,7 +59,7 @@ void func_01B04BB0(register P5Args *a)
     } else {
         MsGetChrScale(c->id, a->a[0].fp);
     }
-    a->a[0].fp[3] = func_00110AF0(c->chr) * 0.001f;
+    a->a[0].fp[3] = Ch_GetDataScale(c->chr) * 0.001f;
 }
 
 void func_01B04CA0(register P5Args *a)
@@ -128,7 +128,7 @@ void func_01B04EC8(register P5Args *a)
         }
     }
     if (a->a[0].b) {
-        func_002985C0(c->chr);
+        op_et_draw_flags_save(c->chr);
         c->flags |= 0x800;
     } else {
         c->flags &= ~0x800;
@@ -186,7 +186,7 @@ void func_01B05150(register P5Args *a)
         c->f8C = a->a[2].f;
         c->gravity = MsSetChrGravity(c->id, 0);
         c->flags |= 0x40;
-        func_001B6790(c->id, &pos);
+        MsGetChrPos(c->id, &pos);
     }
     c->flags &= ~0x400;
 }
@@ -237,7 +237,7 @@ void func_01B053E8(register P5Args *a)
     if (c->flags & 1) {
         return;
     }
-    func_002DD0B0(&c->pos30, &c->pos20);
+    sceVu0CopyVector(&c->pos30, &c->pos20);
     c->f78 = a->a[0].f;
     c->flags |= 8;
 }
@@ -250,8 +250,8 @@ void func_01B05488(register P5Args *a)
     if (c->flags & 1) {
         return;
     }
-    func_001B6790(c->id, &c->pos20);
-    func_002DD0B0(&c->pos30, a->a[0].v);
+    MsGetChrPos(c->id, &c->pos20);
+    sceVu0CopyVector(&c->pos30, a->a[0].v);
     c->f78 = a->a[1].f;
     c->flags |= 8;
 }
@@ -264,9 +264,9 @@ void func_01B05538(register P5Args *a)
     if (c->flags & 1) {
         return;
     }
-    func_001B6790(c->id, &c->pos20);
+    MsGetChrPos(c->id, &c->pos20);
     a->a[0].fp[3] = 0.0f;
-    func_002DD020(&c->pos30, &c->pos20, a->a[0].v);
+    sceVu0AddVector(&c->pos30, &c->pos20, a->a[0].v);
     c->f78 = a->a[1].f;
     c->flags |= 8;
 }
@@ -281,9 +281,9 @@ void func_01B05600(register P5Args *a)
     if (c->flags & 1) {
         return;
     }
-    func_001B6790(c->id, &p);
-    func_001B6790(a->a[1].i, &q);
-    func_002DD038(&p, &p, &q);
+    MsGetChrPos(c->id, &p);
+    MsGetChrPos(a->a[1].i, &q);
+    sceVu0SubVector(&p, &p, &q);
     a->a[0].f = func_01B071D8(&p);
 }
 
@@ -303,9 +303,9 @@ void func_01B056B8(register P5Args *a)
     cs = eff_sin_t[((a->a[2].i + 0x4000) & 0xFFFF) >> 4];
     sn = eff_sin_t[(a->a[2].i & 0xFFFF) >> 4];
     tn = sn / cs;
-    func_001B6790(c->id, &p);
-    func_001B6790(a->a[1].i, &q);
-    func_002DD038(&q, &p, &q);
+    MsGetChrPos(c->id, &p);
+    MsGetChrPos(a->a[1].i, &q);
+    sceVu0SubVector(&q, &p, &q);
     sn = func_01B071D8(&q);
     cs = sn / cs;
     sn = tn * cs;
@@ -328,8 +328,8 @@ void func_01B05818(register P5Args *a)
     cs = eff_sin_t[((a->a[2].i + 0x4000) & 0xFFFF) >> 4];
     sn = eff_sin_t[(a->a[2].i & 0xFFFF) >> 4];
     tn = sn / cs;
-    func_001B6790(c->id, &p);
-    func_002DD038(&q, &p, a->a[1].v);
+    MsGetChrPos(c->id, &p);
+    sceVu0SubVector(&q, &p, a->a[1].v);
     sn = func_01B071D8(&q);
     cs = sn / cs;
     sn = tn * cs;
@@ -346,8 +346,8 @@ void func_01B05960(register P5Args *a)
     if (c->flags & 1) {
         return;
     }
-    func_001B6790(c->id, &p);
-    func_002DD038(&p, a->a[1].v, &p);
+    MsGetChrPos(c->id, &p);
+    sceVu0SubVector(&p, a->a[1].v, &p);
     a->a[0].ip[1] = func_01B07278(func_01B07238(func_01B0C0E8(&p)));
 }
 
@@ -358,7 +358,7 @@ void func_01B05A38(register P5Args *a)
     c = a->c;
     a->a[0].ip[0] = a->a[0].ip[2] = 0;
     if (c->flags & 1) {
-        a->a[0].ip[1] = func_01B07278(func_01B07238(func_00110288(c->chr)));
+        a->a[0].ip[1] = func_01B07278(func_01B07238(Ch_GetRot(c->chr)));
     } else {
         a->a[0].ip[1] = func_01B072D8(c->id);
     }
@@ -373,9 +373,9 @@ void func_01B05AF8(register P5Args *a)
     c = a->c;
     if (c->flags & 1) {
     } else {
-        func_001B6790(c->id, &p);
-        func_002DD038(&p, a->a[0].v, &p);
-        func_001B6EF8(c->id, func_01B0C0E8(&p));
+        MsGetChrPos(c->id, &p);
+        sceVu0SubVector(&p, a->a[0].v, &p);
+        MsSetChrRot(c->id, func_01B0C0E8(&p));
     }
     r = 0;
 }
@@ -388,7 +388,7 @@ void func_01B05BB8(register P5Args *a)
     c = a->c;
     if (c->flags & 1) {
     } else {
-        func_001B6EF8(c->id, a->a[0].f);
+        MsSetChrRot(c->id, a->a[0].f);
     }
     r = 0;
 }
@@ -403,14 +403,14 @@ void func_01B05C30(register P5Args *a)
     if (c->flags & 1) {
         return;
     }
-    c->motion = func_001CE050(c->id, a->a[0].i);
+    c->motion = MsEffectSetMotion(c->id, a->a[0].i);
     c->f74 = c->motion;
-    func_001B6790(c->id, &c->pos20);
-    func_002DD038(&d, a->a[1].v, &c->pos20);
+    MsGetChrPos(c->id, &c->pos20);
+    sceVu0SubVector(&d, a->a[1].v, &c->pos20);
     f = func_01B071D8(&d);
     f = (f - a->a[2].f) / f;
-    func_002DD068(&d, &d, f);
-    func_002DD020(&c->pos30, &c->pos20, &d);
+    sceVu0ScaleVector(&d, &d, f);
+    sceVu0AddVector(&c->pos30, &c->pos20, &d);
     c->flags |= 4;
     c->flags &= ~8;
 }
@@ -426,14 +426,14 @@ void func_01B05DC8(register P5Args *a)
     if (c->flags & 1) {
         return;
     }
-    c->motion = func_001CE050(c->id, a->a[0].i) - a->a[3].i;
+    c->motion = MsEffectSetMotion(c->id, a->a[0].i) - a->a[3].i;
     c->f74 = c->motion;
-    func_001B6790(c->id, &c->pos20);
-    func_002DD038(&d, a->a[1].v, &c->pos20);
+    MsGetChrPos(c->id, &c->pos20);
+    sceVu0SubVector(&d, a->a[1].v, &c->pos20);
     f = func_01B071D8(&d);
     f = (f - a->a[2].f) / f;
-    func_002DD068(&d, &d, f);
-    func_002DD020(&c->pos30, &c->pos20, &d);
+    sceVu0ScaleVector(&d, &d, f);
+    sceVu0AddVector(&c->pos30, &c->pos20, &d);
     c->flags |= 4;
     c->flags &= ~8;
 }
@@ -473,7 +473,7 @@ void func_01B060D8(register P5Args *a)
         Ch_SetSequence(c->chr, a->a[0].i);
         c->flags |= 0x200;
     } else {
-        func_001CE050(c->id, a->a[0].i);
+        MsEffectSetMotion(c->id, a->a[0].i);
     }
     c->i64 = a->a[0].i;
     c->flags |= 0x100;
@@ -490,7 +490,7 @@ void func_01B061A8(register P5Args *a)
         Ch_SetSequence(a->c->chr, a->a[0].i);
         c->flags |= 0x200;
     } else {
-        func_001CE050(a->c->id, a->a[0].i);
+        MsEffectSetMotion(a->c->id, a->a[0].i);
     }
     c->i64 = a->a[0].i;
     a->c->flags |= 0x120;
@@ -507,7 +507,7 @@ void func_01B06268(register P5Args *a)
         Ch_SetSequence(a->c->chr, a->a[0].i);
         c->flags |= 0x200;
     } else {
-        func_001CE050(a->c->id, a->a[0].i);
+        MsEffectSetMotion(a->c->id, a->a[0].i);
     }
     c->i64 = a->a[1].i;
     a->c->flags |= 0x120;
@@ -586,7 +586,7 @@ void func_01B06638(register P5Args *a)
 {
     int r;
 
-    func_00107428(a->c->chr, a->a[0].i, 0, a->a[1].v);
+    Ch_ElemGetPos(a->c->chr, a->a[0].i, 0, a->a[1].v);
     r = 0;
 }
 
@@ -594,7 +594,7 @@ void func_01B06690(register P5Args *a)
 {
     int r;
 
-    func_00108A28(a->c->chr, a->a[0].p);
+    Ch_OptposGetBottom(a->c->chr, a->a[0].p);
     r = 0;
 }
 
@@ -610,7 +610,7 @@ void func_01B06730(register P5Args *a)
 {
     int r;
 
-    func_001072F8(a->c->chr, a->a[0].i, a->a[1].p);
+    Ch_ElemGetMatrix(a->c->chr, a->a[0].i, a->a[1].p);
     r = 0;
 }
 
@@ -635,12 +635,12 @@ void func_01B067D0(register CharacterNodeInit *a)
     c->i70 = 0;
     c->gravity = -1;
     if (a->flags & 1) {
-        c->chr = func_0013B0F8(a->characterId);
+        c->chr = AtelGetCharHandleFromBindPC(a->characterId);
     } else {
         c->chr = MsGetChrHandle(a->characterId);
     }
-    func_001107D8(c->chr, &c->scale[0], &c->scale[1], &c->scale[2]);
-    c->f90 = func_00110288(c->chr);
+    Ch_GetScale(c->chr, &c->scale[0], &c->scale[1], &c->scale[2]);
+    c->f90 = Ch_GetRot(c->chr);
     r = 0;
 }
 
@@ -671,9 +671,9 @@ void func_01B06970(register P5Args *a)
         Ch_SetOrgMatrix(c->chr, 0);
     }
     Ch_SetScale(c->chr, 7, c->scale[0], c->scale[1], c->scale[2]);
-    func_00110300(c->chr, c->f90);
+    Ch_SetRot(c->chr, c->f90);
     if (c->flags & 0x800) {
-        func_002985E0(c->chr);
+        op_et_draw_flags_restore(c->chr);
         Ch_DrawSetSituation(c->chr, 0);
         if (!(c->flags & 1)) {
             w = MsGetWeaponHandle(c->id, 0);
@@ -719,12 +719,12 @@ void func_01B06B40(register P5Args *a)
                 if (c->flags & 1) {
                     Ch_SetSequence(c->chr, c->i64);
                 } else {
-                    func_001CE050(c->id, c->i64);
+                    MsEffectSetMotion(c->id, c->i64);
                 }
             } else {
                 if (c->flags & 1) {
                 } else {
-                    func_001CE050(c->id, 16);
+                    MsEffectSetMotion(c->id, 16);
                 }
                 c->flags &= ~0x100;
             }
@@ -746,10 +746,10 @@ motion_done: /* DEBT(GOTO): unreferenced label; at -O0 it emits the nop at +0x1B
                 c->h98--;
             } else if (c->motion) {
                 c->motion--;
-                func_002DD038(&p, &c->pos20, &c->pos30);
-                func_002DCFB8(&p, &p, c->f74);
-                func_002DD068(&p, &p, c->motion);
-                func_002DD020(&p, &c->pos30, &p);
+                sceVu0SubVector(&p, &c->pos20, &c->pos30);
+                sceVu0DivVector(&p, &p, c->f74);
+                sceVu0ScaleVector(&p, &p, c->motion);
+                sceVu0AddVector(&p, &c->pos30, &p);
                 MsSetChrPos(c->id, &p);
             } else {
                 c->flags &= ~4;
@@ -757,11 +757,11 @@ motion_done: /* DEBT(GOTO): unreferenced label; at -O0 it emits the nop at +0x1B
         }
     } else if (c->flags & 8) {
         if (!(c->flags & 1)) {
-            func_001B6790(c->id, &p);
-            func_002DD038(&q, &c->pos30, &p);
-            func_002DD068(&q, &q, c->f78);
+            MsGetChrPos(c->id, &p);
+            sceVu0SubVector(&q, &c->pos30, &p);
+            sceVu0ScaleVector(&q, &q, c->f78);
             q.w = 0.0f;
-            func_002DD020(&p, &p, &q);
+            sceVu0AddVector(&p, &p, &q);
             MsSetChrPos(c->id, &p);
         }
     } else if (c->flags & 0x40) {
@@ -772,7 +772,7 @@ motion_done: /* DEBT(GOTO): unreferenced label; at -O0 it emits the nop at +0x1B
             } else {
                 c->f7C += (c->f7C - c->f8C) * c->f8C;
             }
-            func_001B6790(c->id, &p);
+            MsGetChrPos(c->id, &p);
             p.y -= c->f7C;
             g = MsGetChrGround(c->id);
             if (MsGetChrFly(c->id)) {

@@ -23,7 +23,7 @@ void func_01B02240(void) {
         func_01B03328(i, v0, 0);
         h = func_01B03778(i);
         p->position[1] = v0[1];
-        dy = (func_002B3DB0(5.0f) + 300.0f + (v0[1] - h)) / 499.0f;
+        dy = (op_random(5.0f) + 300.0f + (v0[1] - h)) / 499.0f;
         v0[1] = base->center[1];
         p->startRadius = func_01B06B20(v0, base->center);
         p->endRadius = 80.0f;

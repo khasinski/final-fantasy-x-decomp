@@ -10,8 +10,8 @@ typedef Vec Matrix[4];
 
 #include "../../textured_mesh_geometry.h"
 
-extern void *func_002DB6D8(int);
-extern void func_002DBA28(void *, void *);
+extern void *sceDmaGetChan(int);
+extern void sceDmaSend(void *, void *);
 extern u64 *op_oef2_a_get(void *, int, int);
 extern char D_01B167A0[];
 extern void func_01B0A440(Matrix, Matrix);
@@ -142,7 +142,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     Triangle *tri;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     /* Setup packet: ALPHA and the first texture. */
     p = (Qword *)0x70000000;
@@ -158,7 +158,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     p = (Qword *)0x70000030;
     p->d[0] = tex0;
     p->d[1] = 6;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     color[0] = 128;
@@ -200,7 +200,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
     }
 
     info = 0;
-    func_002DD128(view);
+    sceVu0UnitMatrix(view);
     cnt = 0;
     func_01B0A440(screen, camera);
     v[0] = 1.0f;
@@ -279,7 +279,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
                 p += 10;
                 if (++cnt >= 20) {
                     func_002DA610(0, 0);
-                    func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
+                    sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
                     cnt = 0;
                     info ^= 1;
                     p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
@@ -295,7 +295,7 @@ void func_01B04360(int unused, Entry *entry, Matrix normalMatrix, Matrix model, 
             pkt->w[0] = (cnt * 21) | 0x70000000;
             cnt = 0;
             func_002DA610(0, 0);
-            func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
+            sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
             info ^= 1;
             p = info == 0 ? (Qword *)0x70000000 : (Qword *)0x70002000;
             pkt = p;

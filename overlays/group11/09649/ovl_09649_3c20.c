@@ -20,7 +20,7 @@ void func_01B03C48(void *dst)
 {
     float mtx[16];
     float vec[4];
-    func_002DCF48(mtx, func_01B08720(0));
+    sceVu0InversMatrix(mtx, func_01B08720(0));
     func_01B046E0(vec);
-    func_002DCE08(dst, mtx, vec);
+    sceVu0ApplyMatrix(dst, mtx, vec);
 }

@@ -36,7 +36,7 @@ typedef struct {
     s32 w24;
 } Obj4280_09614;
 
-extern void func_001AF2E8(void *);
+extern void MsGetMapCenter(void *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
 
@@ -216,7 +216,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.head.characterInit.flags = 0;
         func_01B12FB8(&m->characterInit);
         cntBC = 0;
-        func_001AF2E8(vec40);
+        MsGetMapCenter(vec40);
         work.head.p.p0 = p4af0;
         m->p.p4 = vec40;
         func_01B12AE8(m);
@@ -306,7 +306,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.vector[1] = -16.0f;
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
-        func_002DCE08(work.withVector.vector, p5600->matrix, work.withVector.vector);
+        sceVu0ApplyMatrix(work.withVector.vector, p5600->matrix, work.withVector.vector);
         m8->vectorCommand.vector = work.withVector.vector;
         work.withVector.command.vectorCommand.object = p43b0;
         func_01B10550(&m8->vectorCommand);
@@ -335,7 +335,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = -1.0f;
         vec40[2] = -50.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = vec40;
@@ -403,7 +403,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[1] = -30.0f;
             vec40[2] = -43.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorCommand *message = &work.withVector.command.vectorCommand;
                 message->object = p43b0;
@@ -671,8 +671,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = -9.0f;
         vec40[2] = -25.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
-        func_002DD020(vec40, &D_01B04C80[0].node.v, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
+        sceVu0AddVector(vec40, &D_01B04C80[0].node.v, vec40);
         {
             CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
             work.withVector.command.vectorCommand.object = p43b0;
@@ -692,8 +692,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = 2.5f;
         vec40[2] = 0.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
-        func_002DD020(vec40, &p4cd0->node.v, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
+        sceVu0AddVector(vec40, &p4cd0->node.v, vec40);
         {
             CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
             work.withVector.command.vectorCommand.object = p43b0;
@@ -720,8 +720,8 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = 0.0f;
         vec40[2] = -70.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
-        func_002DD020(vec40, &D_01B04C80[0].node.v, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
+        sceVu0AddVector(vec40, &D_01B04C80[0].node.v, vec40);
         {
             CameraVectorCommand *msg = &work.withVector.command.vectorCommand;
             work.withVector.command.vectorCommand.object = p43b0;
@@ -760,7 +760,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = -14.0f;
         vec40[2] = 0.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             message->vector = vec40;
@@ -832,7 +832,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = NULL;
         func_01B10510(&work.withVector.command.target);
-        func_002DCE08(vec40, p5600->matrix, D_01B04C80[0].translation);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, D_01B04C80[0].translation);
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B105B0(&work.withVector.command.cameraValue);
@@ -842,7 +842,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             msg->vector = vec40;
             func_01B10590(msg);
         }
-        func_002DD0B0(&p5060->vector[0], D_01B04C80[0].translation);
+        sceVu0CopyVector(&p5060->vector[0], D_01B04C80[0].translation);
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0;
         p51e0->angles[2] = 0;
@@ -896,10 +896,10 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         }
     case 1004: {
         SceneTranslation *p4c80 = &D_01B04C80[0];
-        func_002DD0B0(vec40, p4c80->translation);
+        sceVu0CopyVector(vec40, p4c80->translation);
         vec40[2] += 2.0f;
         vec40[1] -= s->f1C;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorCommand *command = &work.withVector.command.vectorCommand;
             command->vector = vec40;
@@ -947,7 +947,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
         vec40[1] = -20.0f;
         vec40[2] = -70.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             work.withVector.command.blend.object = p43b0;
@@ -1002,7 +1002,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[1] = -25.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->object = p43b0;
@@ -1061,7 +1061,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[1] = -40.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->vector = vec40;
@@ -1079,7 +1079,7 @@ void ovl_09614_b6f8(ArgB6F8 *arg)
             vec40[1] = -20.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 work.withVector.command.blend.object = p43b0;

@@ -146,7 +146,7 @@ void yiCopyVec4(void *dst, void *src) {
     } while (i >= 0);
 }
 
-void func_0017AB40(void *arg0, void *arg1) {
+void yiObjLoadWideRecord(void *arg0, void *arg1) {
     YiSaveAB40 *dst = arg0;
     YiStateAB40 *src = arg1;
 
@@ -158,7 +158,7 @@ void func_0017AB40(void *arg0, void *arg1) {
     yiCopyVec4(dst->v70, src->v70);
 }
 
-void func_0017ABA8(void *arg0, void *arg1) {
+void yiObjSaveWideRecord(void *arg0, void *arg1) {
     YiStateAB40 *dst = arg0;
     YiSaveAB40 *src = arg1;
 
@@ -170,7 +170,7 @@ void func_0017ABA8(void *arg0, void *arg1) {
     yiCopyVec4(dst->v70, src->v70);
 }
 
-void func_0017AC10(void *arg0, void *arg1) {
+void yiPacketNodeLoadWideRecord(void *arg0, void *arg1) {
     YiSaveAC10 *dst = arg0;
     YiStateAC10 *src = arg1;
 
@@ -185,7 +185,7 @@ void func_0017AC10(void *arg0, void *arg1) {
     yiCopyVec4(dst->v20, src->v30);
 }
 
-void func_0017AC88(void *arg0, void *arg1) {
+void yiPacketNodeSaveWideRecord(void *arg0, void *arg1) {
     YiStateAC10 *dst = arg0;
     YiSaveAC10 *src = arg1;
 
@@ -201,7 +201,7 @@ void func_0017AC88(void *arg0, void *arg1) {
 }
 
 typedef struct { u8 b[4]; } B4;
-void func_0017AD00(u8 *a, u8 *b) {
+void yiFogLoadWithoutAngles(u8 *a, u8 *b) {
     u8 *p = a + 0x68000;
     B4 *dst = (B4 *)(a + 0x683A8);
     B4 *src = (B4 *)(b + 0x20);
@@ -271,7 +271,7 @@ void yiObjLoad(V2Save17AE *save, V2State17AE *state) {
 }
 
 /* DEBT(CAST): integer-width views follow the existing shared interfaces. */
-void func_0017AE98(V2State17AE *state, V2Save17AE *save)
+void yiObjSaveChunk(V2State17AE *state, V2Save17AE *save)
 {
     s32 remaining;
     u16 *src;
@@ -299,7 +299,7 @@ void func_0017AE98(V2State17AE *state, V2Save17AE *save)
     } while (remaining >= 0);
 }
 
-void yiCameraLoad(Obj17A110 *o, V2Save17A *s)
+void yiPacketNodeLoad(Obj17A110 *o, V2Save17A *s)
 {
     o->h30 = s->h00;
     o->w48 = s->w0C;
@@ -312,7 +312,7 @@ void yiCameraLoad(Obj17A110 *o, V2Save17A *s)
     yiCopyVec4(o->v20, s->v30);
 }
 
-void yiCameraSave(V2Save17A *s, Obj17A110 *o)
+void yiPacketNodeSave(V2Save17A *s, Obj17A110 *o)
 {
     s->h00 = o->h30;
     s->w0C = o->w48;
@@ -501,7 +501,7 @@ void func_0017B1B8(R2Cpy20 *d, R2Cpy38 *s) {
     d->w14 = s->w14;
 }
 
-void func_0017B1F8(R2Cpy10 *d, R2Cpy10 *s) {
+void yiCopyRecordFourVec4(R2Cpy10 *d, R2Cpy10 *s) {
     d->h0 = s->h0;
     d->w4 = s->w4;
     d->h2 = s->h2;
@@ -547,8 +547,8 @@ void yiArc_readmem(void *a, R2Mat40 *b) {
     }
 }
 
-extern s32 g_YiFrameGifPacket[12]; /* DMA tag + VIF codes sent by func_0017B390 */
-void func_0017B390(void) {
+extern s32 g_YiFrameGifPacket[12]; /* DMA tag + VIF codes sent by yiSendFrameRegsPacket */
+void yiSendFrameRegsPacket(void) {
     DmaChannel *temp_2_2;
     s32 *temp_2;
     s32 *temp_3;
@@ -637,7 +637,7 @@ int yiMapFileRead(YiLoadCtx *ctx, u8 *data)
             node = &ctx->nodes[idx];
             func_0017AAE8((Obj17A110 *)node);
             curEnt->wAC++;
-            yiCameraLoad((Obj17A110 *)node, (V2Save17A *)data);
+            yiPacketNodeLoad((Obj17A110 *)node, (V2Save17A *)data);
             data += 0x40;
             node->p44 = data;
             if (prev == 0) {
@@ -1174,7 +1174,7 @@ typedef struct {
 
 extern void Sg_MFIFOSync(void);
 
-void func_0017C778(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
+void yiSendLoadImageGifVif1(void *a0, YiTex17C778 *a1, YiCopy80 *a2, void *a3)
 {
     u32 size = a1->w * a1->h;
     u32 *pkt;
@@ -1256,7 +1256,7 @@ typedef struct {
 
 extern u32 g_YiGsReadbackPacket[];
 
-void func_0017CA18(const GsStoreImage *packet, void *a1)
+void yiExecStoreImage(const GsStoreImage *packet, void *a1)
 {
     DmaChannel *ch;
     u32 *p;
@@ -1337,10 +1337,10 @@ wait_finish:
     FlushCache(0);
 }
 
-void func_0017CCF8(YiLoadCtx *ctx) {
+void yiStoreVramToTextureData(YiLoadCtx *ctx) {
     GsStoreImage sp;
     sceGsSetDefStoreImage(&sp, 0x3C00, 1, 0, 0, 0, 0x40, 0x400);
-    func_0017CA18(&sp, ctx->textureData);
+    yiExecStoreImage(&sp, ctx->textureData);
 }
 
 int func_0017CD50(void *p) {
@@ -1656,7 +1656,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
         chunk[0] = 0;
         chunk[1] = 0x40;
         sceWrite(fd, chunk, 0x40);
-        func_0017AE98(&state, (V2Save17AE *)&ctx->ent[i]);
+        yiObjSaveChunk(&state, (V2Save17AE *)&ctx->ent[i]);
         sceWrite(fd, &state, 0x40);
         hdr.w08 += 0x40;
         hdr.w0C++;
@@ -1665,7 +1665,7 @@ void yiArc_packetwriteV110(void *ctx_p, const char *filename)
             chunk[0] = 1;
             chunk[1] = (p->w48 << 4) + 0x40;
             sceWrite(fd, chunk, 0x40);
-            yiCameraSave(&save17A, (Obj17A110 *)p);
+            yiPacketNodeSave(&save17A, (Obj17A110 *)p);
             sceWrite(fd, &save17A, 0x40);
             sceWrite(fd, p->p44, p->w48 << 4);
             hdr.w08 += chunk[1];

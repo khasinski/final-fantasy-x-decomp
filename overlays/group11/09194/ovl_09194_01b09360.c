@@ -1,7 +1,7 @@
 #include "../../trail_effect.h"
 
 #include "ovl_resident.h"
-extern void *D_00303550;
+extern void *g_SgPacketPtr;
 extern void *D_01B00048;
 extern u8 D_01B00980[];
 extern u8 D_01B00A00[];
@@ -96,13 +96,13 @@ void func_01B09360(void *node, void *unused)
         /* DEBT(FAKE): Separate the two live ranges of the segment counter. */
         asm("" : : : "$17");
         i = 1;
-        func_002DD0B0((void *)r2_4_1, a1_d0);
+        sceVu0CopyVector((void *)r2_4_1, a1_d0);
       }
     }
     world = worldMatrix;
-    func_002DCE38(world, D_01B00A00, trailWorldMatrix(effect));
+    sceVu0MulMatrix(world, D_01B00A00, trailWorldMatrix(effect));
     view = viewMatrix;
-    func_002DCE38(view, D_01B00980, trailWorldMatrix(effect));
+    sceVu0MulMatrix(view, D_01B00980, trailWorldMatrix(effect));
   }
   header = &D_01B17B90;
   {
@@ -195,7 +195,7 @@ void func_01B09360(void *node, void *unused)
     dc1[0] = 0.0f;
     dc1[1] = 0.0f;
     dc1[2] = 0.0f;
-    func_002DD0B0(a0_vtx, (void *)r2_5_1);
+    sceVu0CopyVector(a0_vtx, (void *)r2_5_1);
   }
   {
     s32 next_idx;
@@ -273,7 +273,7 @@ void func_01B09360(void *node, void *unused)
             vtx += 4;
 
             idx = next_idx;
-            func_002DD0B0(vtx, src);
+            sceVu0CopyVector(vtx, src);
             src--;
             vtx[3] = 1.0f;
             sample -= 1.0f;
@@ -306,7 +306,7 @@ void func_01B09360(void *node, void *unused)
     u32 a3_48;
     ((TrailPrim *)strip)->ptype = -1;
     n_a2 = 0x2404;
-    t0_3550 = D_00303550;
+    t0_3550 = g_SgPacketPtr;
     {
       /* DEBT(REG): Reserve a3 before the packet cursor load. */
       register u32 d7 asm("$7");

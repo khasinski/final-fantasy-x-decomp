@@ -86,7 +86,7 @@ int Native_c02c_Echo(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return AtelPopStackInteger(a, ctx);
 }
 
-int func_00137530(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_c02f_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     EvGameState *g = AtelGetCurCtrlWork();
     float f = AtelPopStackFloat(a, ctx);
@@ -132,7 +132,7 @@ int Native_c036_FpSetDisp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_001376C0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_c037_ChangeMacroText(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
     u16 *t = func_00208448();
     int i = v * 2;

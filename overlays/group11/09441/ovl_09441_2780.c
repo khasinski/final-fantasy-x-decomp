@@ -28,8 +28,8 @@ void func_01B02780(void) {
         motion->position[0] = v[0];
         motion->position[1] -= 200.0f;
         motion->position[2] = v[2];
-        motion->rotation[0] = func_002B3DB0(3.1415927f);
-        motion->rotation[1] = func_002B3DB0(3.1415927f);
+        motion->rotation[0] = op_random(3.1415927f);
+        motion->rotation[1] = op_random(3.1415927f);
         motion->rotation[2] = 0;
         motion->scale[0] = 1.0f;
         motion->scale[1] = 1.0f;

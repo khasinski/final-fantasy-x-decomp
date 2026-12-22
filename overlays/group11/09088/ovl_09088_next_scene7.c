@@ -2,12 +2,12 @@
 #include "scene.h"
 
 struct PtrHolder8;
-int func_002943B8(struct PtrHolder8 *h);
-void func_002D7980(int);
+int op_oef2_sep_number_get(struct PtrHolder8 *h);
+void SndSepPlaySimple(int);
 
 void func_01B01AD8(void *res, int index)
 {
-    func_002D7980(func_002943B8(op_oef2_a_get(res, 6, index)));
+    SndSepPlaySimple(op_oef2_sep_number_get(op_oef2_a_get(res, 6, index)));
 }
 
 void func_01B01B08(SoundSequence *p, void *resource, SoundCommand *commands)

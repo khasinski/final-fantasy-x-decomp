@@ -7,14 +7,14 @@ void SHARED_FN(void)
     if (o->w58 != 0) {
         o->w54 = o->w58;
     } else {
-        o->w54 = D_003F3944;
+        o->w54 = g_OpEffectPacketCursor;
     }
-    func_00294CD8(1, 0);
+    opu_main_host(1, 0);
     if (o->w58 == 0) {
-        D_003F3944 = o->w54;
+        g_OpEffectPacketCursor = o->w54;
     } else if (o->w58 != o->w54) {
         SHARED_S1(SHARED_S2);
         func_002EA328(1);
     }
-    D_00551C98 = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+    g_OpEffectRunBeforeTime = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 }

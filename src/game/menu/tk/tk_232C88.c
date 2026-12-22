@@ -16,7 +16,7 @@ U4Id4 *MenuNameEntry_GetCharInfo(void)
 {
     if (g_TkMenuNameEntryChrId < 0) {
         if (TOGetFFXLang() == 0) {
-            if (func_001BD360() == 0) {
+            if (MsGetSaveConfigEnglish() == 0) {
                 return &g_TkMenuNameEntryNoCharInfoJp;
             }
             return &g_TkMenuNameEntryNoCharInfoIntl;
@@ -24,7 +24,7 @@ U4Id4 *MenuNameEntry_GetCharInfo(void)
         return &g_TkMenuNameEntryNoCharInfoIntl;
     }
     if (TOGetFFXLang() == 0) {
-        if (func_001BD360() == 0) {
+        if (MsGetSaveConfigEnglish() == 0) {
             return &g_TkMenuNameEntryCharInfoJp[g_TkMenuNameEntryChrId];
         }
         return &g_TkMenuNameEntryCharInfoJp[g_TkMenuNameEntryChrId];
@@ -35,7 +35,7 @@ U4Id4 *MenuNameEntry_GetCharInfo(void)
 Pt16 *MenuNameEntry_CursorTable(void)
 {
     if (TOGetFFXLang() == 0) {
-        if (func_001BD360() == 0) {
+        if (MsGetSaveConfigEnglish() == 0) {
             if (g_TkMenuNameEntryChrId < 0) {
                 return g_TkMenuNameEntryCursorTableNoCharJp;
             }
@@ -86,7 +86,7 @@ void MenuNameEntry_Commit(void)
     }
     i = 0;
     for (c = g_TkMenuNameEntryChars[0].on; c != 0; c = g_TkMenuNameEntryChars[i].on) {
-        if (g_TkMenuNameEntryChrId >= 0 && TOGetFFXLang() == 0 && func_001BD360() == 0) {
+        if (g_TkMenuNameEntryChrId >= 0 && TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             *(s32 *)buf = 0;
             Atel_NameToLang1((u8 *)&g_TkMenuNameEntryChars[i], buf);
             i++;
@@ -188,7 +188,7 @@ void MenuItem_DrawCellCursor(Task *a, int x, int y) {
     if (g_TkMenuNameEntryInSide == 1) {
         x += g_TkMenuNameEntryTargetPlate.rect[0];
         y += g_TkMenuNameEntryTargetPlate.rect[1];
-        func_002270F8(x + g_TkMenuNameEntryTargetNamePos.x, y + g_TkMenuNameEntryTargetNamePos.y + g_TkMenuNameEntrySideCursor * g_TkMenuNameEntryTargetNameStepY, 0);
+        TkMn2DrawHandCursor(x + g_TkMenuNameEntryTargetNamePos.x, y + g_TkMenuNameEntryTargetNamePos.y + g_TkMenuNameEntrySideCursor * g_TkMenuNameEntryTargetNameStepY, 0);
     }
 }
 
@@ -234,7 +234,7 @@ void MenuItem_DrawTargetNames(Task *a)
         w = TkMn2StringWidth(msg);
         TkMn2DrawMesL(tx, ty, msg, 0);
         if ((u16)p->y == g_TkMenuNameEntryLastSide) {
-            func_00225BE8(0, tx, ty, w);
+            TkMn2DrawEntryBar(0, tx, ty, w);
         }
         y += g_TkMenuNameEntryTargetNameStepY;
         p++;
@@ -284,7 +284,7 @@ s32 MenuNameEntry_KeyRowCount(void)
     s32 n;
 
     if (TOGetFFXLang() == 0) {
-        if (func_001BD360() == 0) {
+        if (MsGetSaveConfigEnglish() == 0) {
             if (g_TkMenuNameEntryChrId < 0) {
                 p = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
             } else {
@@ -326,7 +326,7 @@ void MenuNameEntry_TypeKey(void)
     int c;
 
     if (TOGetFFXLang() == 0) {
-        if (func_001BD360() == 0) {
+        if (MsGetSaveConfigEnglish() == 0) {
             if (g_TkMenuNameEntryChrId < 0) {
                 tbl = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
             } else {
@@ -418,7 +418,7 @@ void MenuNameEntry_WindowCtrl(Task *t)
     case 3:
         *state = 4;
     case 4:
-        if (TOGetFFXLang() == 0 && func_001BD360() == 0 && g_TkMenuNameEntryChrId < 0) {
+        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && g_TkMenuNameEntryChrId < 0) {
             if (trg & 4) {
                 goto dec_tab; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -452,7 +452,7 @@ void MenuNameEntry_WindowCtrl(Task *t)
                 g_TkMenuNameEntryInSide = 1;
                 g_TkMenuNameEntrySideFlag = 1;
                 if (TOGetFFXLang() == 0) {
-                    if (func_001BD360() == 0) {
+                    if (MsGetSaveConfigEnglish() == 0) {
                         if (g_TkMenuNameEntryChrId < 0) {
                             g_TkMenuNameEntrySideCursor = 3;
                         } else {
@@ -705,7 +705,7 @@ void MenuNameEntry_DrawKeyCursor(Task *unused, int a1, int a2)
     }
     flag = (g_TkMenuNameEntryInSide != 0);
     if (flag == 0) {
-        func_002270F8(x, y, flag);
+        TkMn2DrawHandCursor(x, y, flag);
     }
 }
 
@@ -740,7 +740,7 @@ void MenuNameEntry_DrawTypedName(Task *unused)
     for (i = 0; i < info[1]; i++) {
         TkMn2DrawRect(x, y, g_TkMenuNameEntryKeyUseCellRect[2], g_TkMenuNameEntryKeyUseCellRect[3], g_TkMenuNameEntryKeyUseColor, g_TkMenuNameEntryKeyUseColor);
         if (g_TkMenuNameEntryChars[i].on != 0 && g_TkMenuNameEntryChars[i + 1].on == 0) {
-            func_00225C70(1, x, y2, g_TkMenuNameEntryKeyUseCellRect[2]);
+            TkMn2DrawWindowEntryBar(1, x, y2, g_TkMenuNameEntryKeyUseCellRect[2]);
         }
         x += g_TkMenuNameEntryKeyColWidth;
     }
@@ -755,7 +755,7 @@ void MenuNameEntry_DrawKeys(Task *unused)
     int idx;
 
     if (TOGetFFXLang() == 0) {
-        if (func_001BD360() == 0) {
+        if (MsGetSaveConfigEnglish() == 0) {
             if (g_TkMenuNameEntryChrId < 0) {
                 tbl = g_TkMenuNameEntryKeyPageTable[g_TkMenuNameEntryPage];
             } else {
@@ -861,7 +861,7 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
     t->layer = 4;
     TkMenuMainRegistWindow(t);
     g_TkMenuNameEntryChrId = a1;
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0 && g_TkMenuNameEntryChrId >= 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && g_TkMenuNameEntryChrId >= 0) {
         g_TkMenuNameEntryPage = 2;
     } else {
         g_TkMenuNameEntryPage = 0;
@@ -872,7 +872,7 @@ Task *TkMenuOpenNameEntryWindow(int a0, int a1)
         t->data.status.background = MenuNameEntry_OpenCharWindow(a1);
         g_TkMenuNameEntryInSide = 1;
         if (TOGetFFXLang() == 0) {
-            if (func_001BD360() == 0) {
+            if (MsGetSaveConfigEnglish() == 0) {
                 if (g_TkMenuNameEntryChrId < 0) {
                     g_TkMenuNameEntrySideCursor = 0;
                 } else {

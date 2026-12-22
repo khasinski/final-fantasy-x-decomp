@@ -86,7 +86,7 @@ typedef struct {
     EgoChrOvr *arg4;
 } DrawFrame;
 
-extern s8 D_00373080[];
+extern s8 g_KeMdlClutBlockOfs[];
 extern unsigned long D_006F2D10;
 extern s32 D_01B00040;
 extern float D_01B00960[][4];
@@ -95,17 +95,17 @@ extern Copy16 D_01B0DEF0;
 
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
-extern float func_00110AF0(P1Chr *);
-extern void *func_002B3888(s32 size);
-extern void func_002B39C0(s32 size);
-extern void func_002DA928(void *, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_002DAC50(void *, void *);
-extern void func_002DCE08(float *, float (*)[4], float *);
-extern void func_002DCE38(float (*)[4], float (*)[4], float (*)[4]);
-extern void func_002DCEC8(float *, float *);
-extern void func_002DCF48(float (*)[4], float (*)[4]);
-extern void func_002DD068(float *, float *, float);
-extern void func_002F8660(s32);
+extern float Ch_GetDataScale(P1Chr *);
+extern void *op_spr_alloc(s32 size);
+extern void op_spr_free(s32 size);
+extern void sceGsSetDefLoadImage(void *, s32, s32, s32, s32, s32, s32, s32);
+extern s32 sceGsExecLoadImage(void *, void *);
+extern void sceVu0ApplyMatrix(float *, float (*)[4], float *);
+extern void sceVu0MulMatrix(float (*)[4], float (*)[4], float (*)[4]);
+extern void sceVu0Normalize(float *, float *);
+extern void sceVu0InversMatrix(float (*)[4], float (*)[4]);
+extern void sceVu0ScaleVector(float *, float *, float);
+extern void FlushCache(s32);
 
 extern void func_01B02AE0(EgoChrOvr **);
 extern void func_01B03920(EgoChrOvr **);
@@ -121,7 +121,7 @@ static __inline__ DrawFrame *draw_frame(DrawFrame *frame)
 #define NORMALIZE_ROW(stack, index)                                                                \
     {                                                                                              \
         float *row = draw_frame(stack)->mtx[index];                                                \
-        func_002DCEC8(row, row);                                                                   \
+        sceVu0Normalize(row, row);                                                                   \
     }
 
 #define NEGATE_ROW(stack, index)                                                                   \
@@ -130,7 +130,7 @@ static __inline__ DrawFrame *draw_frame(DrawFrame *frame)
         {                                                                                          \
             float factor = -1.0f;                                                                  \
             __asm__ volatile("" : "+f"(factor)); /* DEBT(ORDER): keep -1.0f local to each call */  \
-            func_002DD068(row, row, factor);                                                       \
+            sceVu0ScaleVector(row, row, factor);                                                       \
         }                                                                                          \
     }
 
@@ -138,7 +138,7 @@ static __inline__ DrawFrame *draw_frame(DrawFrame *frame)
     {                                                                                              \
         float *row = draw_frame(stack)->light_dir[index];                                          \
         DrawFrame *fm = (stack);                                                                   \
-        func_002DCE08(row, fm->mtx, row);                                                          \
+        sceVu0ApplyMatrix(row, fm->mtx, row);                                                          \
     }
 
 typedef union {
@@ -209,7 +209,7 @@ void func_01B02B28(Visitor *visitor)
 
     if (node->flags & 2) {
         Ch_TextureLoadImage(node->owner->chr, -1);
-        func_0010D4D8(node->owner->chr, -1);
+        Ch_TextureLoadClut(node->owner->chr, -1);
     }
 
     if (node->flags & 8) {
@@ -227,7 +227,7 @@ void func_01B02B28(Visitor *visitor)
         width = node->ramp_width;
         for (; r_6.i < 256 && r_6.i < r_8.i + width; r_6.i++) {
             u8 *p = node->clut + ((r_6.i & 0xE0) << 2);
-            p += D_00373080[r_6.i & 0x1F] << 2;
+            p += g_KeMdlClutBlockOfs[r_6.i & 0x1F] << 2;
             p[3] = (u8)(s32)(((float)(r_6.i - r_8.i) / (float)width) * 128.0f);
         }
         {
@@ -238,7 +238,7 @@ void func_01B02B28(Visitor *visitor)
             if (cond) {
                 do {
                     u8 *p;
-                    r_5.i = D_00373080[r_7 & 0x1F];
+                    r_5.i = g_KeMdlClutBlockOfs[r_7 & 0x1F];
                     p = node->clut + ((r_7 & 0xE0) << 2);
                     r_5.p = p + (r_5.i << 2);
                     __asm__("" : "+r"(r_5)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
@@ -248,9 +248,9 @@ void func_01B02B28(Visitor *visitor)
                 } while (r_7 < 256);
             }
         }
-        func_002DA928(node->tex_buf, node->hB0, 4, node->bBC, 0, 0, 16, 16);
-        func_002F8660(0);
-        func_002DAC50(node->tex_buf, node->clut);
+        sceGsSetDefLoadImage(node->tex_buf, node->hB0, 4, node->bBC, 0, 0, 16, 16);
+        FlushCache(0);
+        sceGsExecLoadImage(node->tex_buf, node->clut);
         if (zero_cnt >= 256) {
             frame.arg3 = node;
             func_01B03920(&frame.arg3);
@@ -276,7 +276,7 @@ void func_01B02B28(Visitor *visitor)
     Sg_LightGetDir(2, draw_frame(&frame)->light_dir[2]);
     draw_frame(&frame)->light_dir[2][3] = 0.0f;
 
-    func_002DCF48(frame.mtx, node->transform->matrix);
+    sceVu0InversMatrix(frame.mtx, node->transform->matrix);
 
     NORMALIZE_ROW(&frame, 0);
     NEGATE_ROW(&frame, 0);
@@ -289,9 +289,9 @@ void func_01B02B28(Visitor *visitor)
     TRANSFORM_LIGHT(&frame, 1);
     TRANSFORM_LIGHT(&frame, 2);
 
-    func_002DCE38(frame.mtx, D_01B00960, node->transform->matrix);
+    sceVu0MulMatrix(frame.mtx, D_01B00960, node->transform->matrix);
 
-    scale = func_00110AF0(node->owner->chr);
+    scale = Ch_GetDataScale(node->owner->chr);
     frame.v130.values[3] = scale;
 
     {
@@ -317,7 +317,7 @@ void func_01B02B28(Visitor *visitor)
             u32 init_cnt;
             u32 mesh_cnt;
 
-            spr = func_002B3888(0x39F0);
+            spr = op_spr_alloc(0x39F0);
 
             {
                 void *mtx;
@@ -524,7 +524,7 @@ void func_01B02B28(Visitor *visitor)
                     }
                 }
             }
-            func_002B39C0(sizeof(ChrSpr));
+            op_spr_free(sizeof(ChrSpr));
         }
     }
 }

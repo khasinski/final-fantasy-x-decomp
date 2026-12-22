@@ -4,19 +4,19 @@
 
 extern SceneCamera D_01B0BB10[3];
 
-int func_001CEA70(int, int, int);
-void func_001D9F08(int);
-int func_001A9DB8(int, int);
+int MsEffectCameraGet(int, int, int);
+void MsBattleSpecialCameraPause(int);
+int MsCameraResetMove(int, int);
 void func_01B02D10(SceneCamera *);
 
 void func_01B02478(void) {
     int i;
     SceneCamera *c;
 
-    D_01B0BAFC = func_001CEA70(8, 0, 7);
-    func_001D9F08(1);
-    func_001A9DB8(D_01B0BAFC, 0);
-    func_001A9DB8(D_01B0BAFC, 1);
+    D_01B0BAFC = MsEffectCameraGet(8, 0, 7);
+    MsBattleSpecialCameraPause(1);
+    MsCameraResetMove(D_01B0BAFC, 0);
+    MsCameraResetMove(D_01B0BAFC, 1);
 
     c = D_01B0BB10;
     for (i = 2; i >= 0; i--, c++) {

@@ -85,7 +85,7 @@ void MsEffectCameraReset(void);
 void opus_camera_limit(OpusPool *pool);
 int func_001A6828(int h);
 
-/* ---- func_00263DE8 ---- */
+/* ---- abmap_state_cursor_mode ---- */
 typedef int (*EntFilterFn)(WorkEnt *);
 void AbmapFreeCursorStep(EntFilterFn cb);
 void AbmapTryChangePlayer(void);
@@ -512,7 +512,7 @@ extern char g_OpStreamFalseFmt[];
 void SndVagStreamPanDirect(int v);
 
 /* ---- opu_end ---- */
-int func_00295E28(OpusPool *pool, s16 id, int key);
+int opus_prog_on_id(OpusPool *pool, s16 id, int key);
 void opus_prog_off(OpusPool *pool, s16 id);
 void func_2069EB8(int id); /* DEBT(NAME): jal target outside the image (address 0x2069EB8) */
 
@@ -545,7 +545,7 @@ float opus_cheight_get(int id, int live);
 float opus_ffxdeg_to_normaldeg(float angle);
 float opus_normaldeg_to_ffxdeg(float angle);
 void opus_get_chr_dirf(int id, float *out);
-float func_002B3E38(float range, float minimum);
+float op_random_min_ratio(float range, float minimum);
 void op_rot_m_y_apply(void *dst, void *src, float angle);
 float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
@@ -590,7 +590,7 @@ extern int g_SqsIopWaveInfoBuf;
 int CDfileSize_PC();
 void sa_HddExFileRead(void);
 
-/* ---- func_00256708 ---- */
+/* ---- abmap_send_line ---- */
 #ifndef GIF_CHCR
 #define GIF_CHCR (*(volatile u32 *)0x1000A000) /* volatile: GIF DMA D2_CHCR, bit 8 = STR (HW MMIO) */
 #endif
@@ -646,7 +646,7 @@ void AbmapEnterCommandMenu(void);
 void AbmapWaitMoveEnterCommandMenu(void);
 
 /* ---- AbmapMarkLockedEntries ---- */
-/* ---- func_002659F8 ---- */
+/* ---- eiAbmDraw ---- */
 extern int g_OpGs1DBuffIndex;
 extern SgDBuff g_OpGs1DBuff;
 void op_loop_ffx_before(void);

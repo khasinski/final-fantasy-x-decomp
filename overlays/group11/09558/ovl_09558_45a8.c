@@ -5,7 +5,7 @@
 extern void *D_01B007BC;
 extern u8 D_01B007C8;
 
-extern float func_001B6410(u32);
+extern float MsGetChrWidth(u32);
 
 void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32 last) {
     EgoFloat4 offset;
@@ -13,7 +13,7 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
     float f24;
 
     (void)last;
-    f24 = func_001B6410(D_01B007C8);
+    f24 = MsGetChrWidth(D_01B007C8);
     if (f24 > 20.0f) {
         f24 = 20.0f;
     }
@@ -45,12 +45,12 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
         func_01B07590(p);
     }
 
-    offset.x = f24 * ((func_001ACED8() - 0.99f) * 14.0f + -7.0f);
-    offset.y = f24 * ((func_001ACED8() - 0.99f) * 14.0f + -7.0f);
-    offset.z = f24 * ((func_001ACED8() - 0.99f) * 5.0f + 4.0f);
+    offset.x = f24 * ((frnd() - 0.99f) * 14.0f + -7.0f);
+    offset.y = f24 * ((frnd() - 0.99f) * 14.0f + -7.0f);
+    offset.z = f24 * ((frnd() - 0.99f) * 5.0f + 4.0f);
     offset.w = 0.0f;
-    func_002DCE08(&offset, s8->mE0, &offset);
-    func_002DD020(&s6->origin.v, &s6->origin.v, &offset);
+    sceVu0ApplyMatrix(&offset, s8->mE0, &offset);
+    sceVu0AddVector(&s6->origin.v, &s6->origin.v, &offset);
     s6->origin.v.w = 1.0f;
 
     {
@@ -64,7 +64,7 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
     s6->scale.v.y = 1.0f;
     s6->scale.v.z = 1.0f;
     {
-        float f0 = (func_001ACED8() - 0.99f) + 0.5f;
+        float f0 = (frnd() - 0.99f) + 0.5f;
         void **link = &args[LINK_START];
         args[LINK_START + LINK_TRANSFORM] = &s6->transform;
         link[LINK_PARENT] = D_01B00B98;
@@ -87,8 +87,8 @@ void func_01B045A8(SecondaryEffect *s6, EgoStdMat *s8, void *s7, EgoVec *a3, s32
         func_01B0EC40(p);
     }
 
-    func_001C5E90((int)D_01B007BC, D_01B007C8, 0);
-    func_0014D3F0(7, 1, func_002B49A0(D_01B007A8, 5, 0));
+    MsSetDamage((int)D_01B007BC, D_01B007C8, 0);
+    TkSetVibrateStream(7, 1, func_002B49A0(D_01B007A8, 5, 0));
 
     s6->target = s8;
     s6->state = 0;

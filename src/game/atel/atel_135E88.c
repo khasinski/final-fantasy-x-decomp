@@ -92,7 +92,7 @@ void Snd3dFootRequest(Snd3dWork *work, int b, int c)
     if (flags & ATEL_SOUND_ACTOR) {
         u16 id = w->source.actorId;
         s32 kind;
-        func_00142FF0(id, &v0[0], &v0[1], &v0[2]);
+        Atel_GetEventActorPos(id, &v0[0], &v0[1], &v0[2]);
         kind = AtelGetEventActorType(id);
         if (kind == 2 || kind == 5) {
             Atel_GetEventActorRot(id, &v1[0], &v1[1], &v1[2]);

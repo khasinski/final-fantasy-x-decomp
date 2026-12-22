@@ -19,19 +19,19 @@ void func_01B03A10(float *pos) {
 
     tex = func_002B49A0(D_01B17DF0, 9, 0);
     func_01B0B458(&p->animation, tex);
-    p->pos[0] = pos[0] + func_002B3DB0(2.0f);
+    p->pos[0] = pos[0] + op_random(2.0f);
     p->pos[1] = pos[1];
-    p->pos[2] = pos[2] + func_002B3DB0(2.0f);
+    p->pos[2] = pos[2] + op_random(2.0f);
     p->pos[3] = 1.0f;
-    p->velocity[0] = func_002B3DB0(0.1f);
-    p->velocity[1] = -func_002B3DF8(0.5f);
-    p->velocity[2] = func_002B3DB0(0.1f);
-    p->angle = func_002B3DB0(3.1415927f);
+    p->velocity[0] = op_random(0.1f);
+    p->velocity[1] = -op_random_p(0.5f);
+    p->velocity[2] = op_random(0.1f);
+    p->angle = op_random(3.1415927f);
     p->acceleration[0] = 0.0f;
     p->acceleration[1] = 0.01f;
     p->acceleration[2] = 0.0f;
     p->accelerationScale = 1.0f;
-    p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.025f;
+    p->baseScale = (op_random(0.2f) + 1.0f) * 0.025f;
     p->endColor.rgba[3] = 0;
     p->life = 32;
     p->colorDuration = 32;
@@ -43,19 +43,19 @@ void func_01B03A10(float *pos) {
         }
         tex = *func_01B0A4A8(&D_01B0DEB0, 6);
         func_01B0B458(&p->animation, tex);
-        p->pos[0] = pos[0] + func_002B3DB0(2.0f);
+        p->pos[0] = pos[0] + op_random(2.0f);
         p->pos[1] = pos[1];
-        p->pos[2] = pos[2] + func_002B3DB0(2.0f);
+        p->pos[2] = pos[2] + op_random(2.0f);
         p->pos[3] = 1.0f;
-        p->velocity[0] = func_002B3DB0(0.25f);
-        p->velocity[1] = -func_002B3DF8(0.25f);
-        p->velocity[2] = func_002B3DB0(0.25f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = op_random(0.25f);
+        p->velocity[1] = -op_random_p(0.25f);
+        p->velocity[2] = op_random(0.25f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = 0.01f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.1f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.1f;
         p->life = -1;
         p->colorDuration = 0;
     }

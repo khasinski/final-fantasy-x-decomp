@@ -52,7 +52,7 @@ void ovl_09432_4428(OvlObj4428 *obj, void *a1, float f12)
     msg.w[1] = D_01B00B68;
     func_01B09D38(&msg);
 
-    func_002DD0B0(obj->sub190, a1);
+    sceVu0CopyVector(obj->sub190, a1);
     obj->f19C = 1.0f;
 
     msg.w[0] = p1a0;

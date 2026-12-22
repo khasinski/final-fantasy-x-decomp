@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 extern s32 D_01B00848;
 extern void *D_01B00850;
 extern void *D_01B0085C;
@@ -24,17 +24,17 @@ s32 func_01B02B90(void) {
     if (D_01B00848 == 0) {
         return 0;
     }
-    D_006A3BC4 = 0;
-    if (func_00116068() == 0) {
-        D_006A3BC4 = 1;
+    g_pppUpdatePaused = 0;
+    if (Sg_GetCurExecFrames() == 0) {
+        g_pppUpdatePaused = 1;
     }
     {
         void *h = D_01B00878;
-        *(void **)&D_006A3924 = h;
+        *(void **)&g_PppCurrentHeapMgr = h;
     }
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B00850;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B00850;
     if (D_01B00AB4 != 0) {
         ret = func_01B03380(D_01B00C48);
     } else {

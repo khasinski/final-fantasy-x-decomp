@@ -6,7 +6,7 @@ extern s32 D_01B00AA8;
 
 int func_01B01918(void)
 {
-    func_00173A70(4);
+    yiRenderEnable(4);
     D_01B00A80 = 1.0f;
     return 1;
 }

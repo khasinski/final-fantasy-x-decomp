@@ -6,7 +6,7 @@ int SHARED_FN(Slot80 *a0)
     float s;
 
     SelectParticleHeap(&D_01B007B8);
-    func_00267658(a0, 0x1000, parts[0], 1);
+    _pppStartPart(a0, 0x1000, parts[0], 1);
     sceVu0CopyVector(&a0->pose.position.x, D_01B00A00);
     {
         float y = a0->pose.position.y + 1.0f;

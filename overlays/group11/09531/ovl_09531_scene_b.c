@@ -33,7 +33,7 @@ extern u8 D_01B015F0[];
 extern u8 D_01B39EE0[];
 
 
-void *func_0013B150(int a);
+void *AtelGetCharHandleFromBindPC2(int a);
 
 float func_01B010D0(float *v);
 int func_01B01190(char *fmt, ...);
@@ -43,7 +43,7 @@ void func_01B01230(TtRing *r, TtEnt *tbl, int n);
 int func_01B00A40(void)
 {
     func_01B01190(D_01B01530, D_01B00458);
-    D_006A3924 = &D_01B00470;
+    g_PppCurrentHeapMgr = &D_01B00470;
     _pppStartPart(&D_01B00520, 0x1000, D_01B00468->parts[0], 1);
     D_01B00520.pose.position.x = 0.0f;
     D_01B00520.pose.position.y = 0.0f;
@@ -79,13 +79,13 @@ int func_01B00B48(void)
     D_01B00520.pose.scale[2] = s;
     D_01B00520.pose.scale[3] = 1.0f;
     pppSetMatrix(&D_01B00520);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B00470;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00470;
     if (_pppRunPart(&D_01B00520, PARTICLE_STEP_CALLBACKS) != 0) {
-        D_006A3924 = &D_01B00470;
+        g_PppCurrentHeapMgr = &D_01B00470;
         _pppAllFreePObject(&D_01B00520);
-        D_006A3924 = &D_01B00470;
+        g_PppCurrentHeapMgr = &D_01B00470;
         _pppStartPart(&D_01B00520, 0x1000, D_01B00468->parts[0], 1);
     }
     return 1;
@@ -93,7 +93,7 @@ int func_01B00B48(void)
 
 int func_01B00CC0(void)
 {
-    D_006A3924 = &D_01B00470;
+    g_PppCurrentHeapMgr = &D_01B00470;
     _pppAllFreePObject(&D_01B00520);
     func_01B01190(D_01B01548, D_01B00458);
     return 1;
@@ -112,18 +112,18 @@ int func_01B00D10(int a0)
     D_01B00464 = D_01B00460 + 0x80000;
     D_01B0045C = D_01B015F0;
     op_oef2_set2(D_01B015F0);
-    func_002D02E8(D_01B0045C, 0, 0x3E8, 0x2000);
+    op_oef2_tex_clut_cue_multi(D_01B0045C, 0, 0x3E8, 0x2000);
     D_01B00468 = op_oef2_a_get(D_01B0045C, 8, 0);
     _pppInitData(D_01B00468, D_01B00040);
     pppInitEnv(&D_01B00470, D_01B00468, D_01B00460, 0x80000);
     BindParticleResources(&D_01B00470, D_01B00468);
     func_01B01230(&D_01B00640, D_01B00418, 1);
     func_01B01230(&D_01B00750, D_01B00400, 1);
-    D_01B00454 = func_0013B150(0);
+    D_01B00454 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B00454 == 0) {
         func_01B011C0(D_01B01570);
     }
-    D_01B00450 = func_0013B150(0x15);
+    D_01B00450 = AtelGetCharHandleFromBindPC2(0x15);
     if (D_01B00450 == 0) {
         func_01B011C0(D_01B01580);
     }

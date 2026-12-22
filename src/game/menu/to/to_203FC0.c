@@ -8,7 +8,7 @@ extern float TkGetMessageSpeed(int speed);
 void TOTextScrollTick(MenuCmd *m)
 {
     if (m->xA4 == 0) {
-        m->xA0 = (int)((float)m->xA0 + (float)m->x9C * TkGetMessageSpeed(func_001BD360()));
+        m->xA0 = (int)((float)m->xA0 + (float)m->x9C * TkGetMessageSpeed(MsGetSaveConfigEnglish()));
         if (TOGetFFXVideoMode() == 0) {
             if (m->xA0 >= 30) {
                 m->x90 += m->xA0 / 30;

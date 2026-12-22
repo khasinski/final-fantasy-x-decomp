@@ -12,16 +12,16 @@ void func_01B05028(u8 *a0)
     float s;
 
     g_fn_7c70(m0, m1);
-    func_002DCF48(p80, m1);
+    sceVu0InversMatrix(p80, m1);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 5.0f;
     v[3] = 1.0f;
-    func_002DCE08(a0 + 0xD0, p80, v);
+    sceVu0ApplyMatrix(a0 + 0xD0, p80, v);
     *(float *)(a0 + 0xDC) = 1.0f;
-    func_002DD128(m1);
-    func_002DD1C8(m1, m1, 0.8796459436416626f);
-    func_002DCE38(p80, p80, m1);
+    sceVu0UnitMatrix(m1);
+    sceVu0RotMatrixZ(m1, m1, 0.8796459436416626f);
+    sceVu0MulMatrix(p80, p80, m1);
     s = g_fn_4a18() * 0.0018f;
     *(float *)(a0 + 0x6C) = s;
     *(float *)(a0 + 0x68) = s;

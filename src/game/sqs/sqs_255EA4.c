@@ -9,6 +9,6 @@
 
 INCLUDE_HASM("game/sqs/sqs_255EA4", func_00255EA4);
 
-INCLUDE_HASM("game/sqs/sqs_255EA4", func_00255EC8);
+INCLUDE_HASM("game/sqs/sqs_255EA4", sa_meth02dec_split);
 
 INCLUDE_HASM("game/sqs/sqs_255EA4", func_00256074);

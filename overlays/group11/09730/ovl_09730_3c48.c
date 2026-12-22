@@ -10,11 +10,11 @@ extern HeapMgr D_01B007B8;
 extern float D_01B00A00[4];
 extern int D_01B00AA4;
 
-extern u8 D_006A3930;
-extern u8 D_006A3970;
-extern u8 D_006A39B0;
-extern u8 D_006A3A70;
-extern u8 D_006A3AB0;
+extern u8 g_pppWorldMatrix;
+extern u8 g_pppCameraMatrix;
+extern u8 g_pppWorldViewMatrix;
+extern u8 g_pppScreenMatrix;
+extern u8 g_pppWorldScreenMatrix;
 
 #define SHARED_FN func_01B03C48
 #include "shared/func_01B03C48_09487.inc.c"

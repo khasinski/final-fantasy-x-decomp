@@ -58,20 +58,20 @@ void ovl_09732_0d20(void)
         return;
     }
     ovl_4f88(&p->animation, func_002B49A0(g_res_data, 9, 0));
-    tmp[0] = func_002B3DB0(2.0f) * 1000.0f;
-    tmp[1] = func_002B3DB0(1.0f) * 1000.0f;
-    tmp[2] = func_002B3DB0(1.0f) * 1000.0f;
+    tmp[0] = op_random(2.0f) * 1000.0f;
+    tmp[1] = op_random(1.0f) * 1000.0f;
+    tmp[2] = op_random(1.0f) * 1000.0f;
     tmp[3] = 1.0f;
     ovl_1740(-1, g_510[func_002EFD78() % 5], tmp, p);
-    p->velocity[0] = func_002B3DB0(5.0f);
-    p->velocity[1] = -(func_002B3DF8(5.0f) + 3.0f);
-    p->velocity[2] = func_002B3DB0(5.0f);
-    p->angle = func_002B3DB0(3.1415927f);
-    p->acceleration[0] = p->velocity[0] * -func_002B3DB0(0.02f);
+    p->velocity[0] = op_random(5.0f);
+    p->velocity[1] = -(op_random_p(5.0f) + 3.0f);
+    p->velocity[2] = op_random(5.0f);
+    p->angle = op_random(3.1415927f);
+    p->acceleration[0] = p->velocity[0] * -op_random(0.02f);
     p->acceleration[1] = 0.0f;
-    p->acceleration[2] = p->velocity[2] * -func_002B3DB0(0.02f);
+    p->acceleration[2] = p->velocity[2] * -op_random(0.02f);
     p->accelerationScale = 1.0f;
-    p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.2f;
+    p->baseScale = (op_random(0.2f) + 1.0f) * 0.2f;
     p->life = -1;
     p->colorDuration = 0;
 }

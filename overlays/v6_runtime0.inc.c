@@ -35,8 +35,8 @@ void V6_RT0_FN_INIT(OvlR6Obj *o)
     Slot80 *s;
     int i;
 
-    func_002B22F8(0x3400, 0x800);
-    if (D_007649A0 != 0) {
+    op_vram_clear(0x3400, 0x800);
+    if (g_OpDebugMode != 0) {
         V6DebugState *hw = &D_2008250;
 
         if (hw->h40 & 0x10) {
@@ -92,16 +92,16 @@ void V6_RT0_FN_STEP(void)
     if (o->w58 != 0) {
         o->w54 = o->w58;
     } else {
-        o->w54 = D_003F3944;
+        o->w54 = g_OpEffectPacketCursor;
     }
-    func_00294CD8(1, 0);
+    opu_main_host(1, 0);
     if (o->w58 == 0) {
-        D_003F3944 = o->w54;
+        g_OpEffectPacketCursor = o->w54;
     } else if (o->w58 != o->w54) {
-        func_00120108(V6_RT0_ERR_MEM);
+        DebugPrintf(V6_RT0_ERR_MEM);
         func_002EA328(1);
     }
-    D_00551C98 = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+    g_OpEffectRunBeforeTime = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
 }
 
 void V6_RT0_FN_DRAW(void)
@@ -112,20 +112,20 @@ void V6_RT0_FN_DRAW(void)
     if (o->w58 != 0) {
         o->w54 = o->w58;
     } else {
-        o->w54 = D_003F3944;
+        o->w54 = g_OpEffectPacketCursor;
     }
-    func_001A9EE0(D_004F3FD0);
-    func_001AACA0(D_004F4010);
-    func_00294CD8(1, 1);
-    func_002AC750(1);
+    MsCopyCameraMatrix(g_OpCameraMatrix);
+    MsCopyScreenMatrix(g_OpScreenMatrix);
+    opu_main_host(1, 1);
+    opp_main(1);
     if (o->w58 == 0) {
-        D_003F3944 = o->w54;
+        g_OpEffectPacketCursor = o->w54;
     }
-    if (D_007649A0 != 0) {
-        D_00551CA0 = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
+    if (g_OpDebugMode != 0) {
+        g_OpEffectRunAfterTime = *(volatile u32 *)0x10000000 - t0; /* volatile: EE T0_COUNT timer register (HW MMIO) */
         if (o->heapBuffer != 0) {
             func_206C3F8(o->w54 - o->w58, o->wB0, 1);
-            func_206C3F8(func_00293CD8(o->pA8), o->wAC, 2);
+            func_206C3F8(opd_heap_seg_size_sum(o->pA8), o->wAC, 2);
         }
     }
 }
@@ -141,11 +141,11 @@ void V6_RT0_FN_POST(void)
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT timer register (HW MMIO) */
     if (o != 0) {
         if (o->w58 == 0) {
-            o->w54 = D_003F3944;
+            o->w54 = g_OpEffectPacketCursor;
         }
-        func_00294CD8(1, 2);
+        opu_main_host(1, 2);
         if (o->w58 == 0) {
-            D_003F3944 = o->w54;
+            g_OpEffectPacketCursor = o->w54;
         }
     }
 }
@@ -158,7 +158,7 @@ void V6_RT0_FN_START(V6HeapOwner *o)
 
     c = o->u.cfg;
     BindParticleResources(&V6_RT0_HEAP, c);
-    D_006A3924 = &V6_RT0_HEAP;
+    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
     key = (o->keyHigh << 16) + o->keyLow;
     for (i = 0; i < 64; i++) {
         if (V6_RT0_KEYS[i] == key) {
@@ -170,13 +170,13 @@ void V6_RT0_FN_START(V6HeapOwner *o)
             goto alloc; /* goto: search hit: skip error path and free step */
         }
     }
-    func_00120108(V6_RT0_ERR_SLOT);
+    DebugPrintf(V6_RT0_ERR_SLOT);
     func_002EA328(1);
 found:
-    D_006A3924 = &V6_RT0_HEAP;
+    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
     _pppAllFreePObject(&V6_RT0_SLOTS[i]);
 alloc:
-    D_006A3924 = &V6_RT0_HEAP;
+    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
     V6_RT0_KEYS[i] = key;
     o->slot = &V6_RT0_SLOTS[i];
     _pppStartPart(&V6_RT0_SLOTS[i], 0x1000, o->u.cfg->parts[o->partIndex], 1);
@@ -189,11 +189,11 @@ int V6_RT0_FN_RUN(V6HeapOwner *o)
     HeapMgr *m = &V6_RT0_HEAP;
     int r;
 
-    D_006A3924 = m;
+    g_PppCurrentHeapMgr = m;
     BindParticleResources(m, c);
     r = _pppRunPart(s, PARTICLE_STEP_CALLBACKS);
     if (r != 0) {
-        D_006A3924 = m;
+        g_PppCurrentHeapMgr = m;
         V6_RT0_KEYS[s->slotIndex] = 0;
         _pppAllFreePObject(s);
     }
@@ -224,14 +224,14 @@ void V6_RT0_FN_RESET(int a)
     int i;
     int j;
 
-    D_006A3924 = &V6_RT0_HEAP;
+    g_PppCurrentHeapMgr = &V6_RT0_HEAP;
     for (i = 63; i >= 0; i--) {
         V6_RT0_CFGS[i] = 0;
     }
     for (j = 0; j < 64; j++) {
         if (V6_RT0_KEYS[j] != 0) {
             V6_RT0_KEYS[j] = 0;
-            D_006A3924 = &V6_RT0_HEAP;
+            g_PppCurrentHeapMgr = &V6_RT0_HEAP;
             _pppAllFreePObject(&V6_RT0_SLOTS[j]);
         }
     }
@@ -246,7 +246,7 @@ int V6_RT0_FN_STOP(V6HeapOwner *o)
         if (s != 0) {
             HeapMgr *m = &V6_RT0_HEAP;
 
-            D_006A3924 = m;
+            g_PppCurrentHeapMgr = m;
             _pppAllFreePObject(s);
             V6_RT0_KEYS[s->slotIndex] = 0;
             o->slot = 0;
@@ -279,8 +279,8 @@ void V6_RT0_FN_INIT_HEAP(OvlR6Obj *o)
 
     if (m->res == 0) {
         pppInitEnv(m, 0, o->heapBuffer, o->heapSize);
-        if (D_007649A0 != 0) {
-            func_00293D48((int)m, 0x8003);
+        if (g_OpDebugMode != 0) {
+            op_heap_display_set_heap((int)m, 0x8003);
         }
     }
 }
@@ -296,7 +296,7 @@ void V6_RT0_FN_NOOP3(void)
 
 int V6_RT0_FN_FIND_CFG(void *target)
 {
-    Oef2Hdr *res = D_00703E20.ovl;
+    Oef2Hdr *res = g_OpusHandlePool.ovl;
     int i;
 
     if (res != 0) {
@@ -316,14 +316,14 @@ void V6_RT0_FN_BOOT(int a)
     void *end = V6_RT0_OEF2_END;
     Oef2Hdr *h;
 
-    if (D_007649A0 == 0) {
-        (&D_00703E20)->ovl = &V6_RT0_OEF2_HDR;
+    if (g_OpDebugMode == 0) {
+        (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;
     } else if (hw->h40 & 0x10) {
-        (&D_00703E20)->ovl = hw->wA8;
+        (&g_OpusHandlePool)->ovl = hw->wA8;
     } else {
-        (&D_00703E20)->ovl = &V6_RT0_OEF2_HDR;
+        (&g_OpusHandlePool)->ovl = &V6_RT0_OEF2_HDR;
     }
-    h = (&D_00703E20)->ovl;
+    h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
 #ifdef V6_RT0_FN_INIT
     V6_RT0_FN_INIT(opu_init(1, op_oef2_a_get(h, 1, 0), h, end, 0x200, 0, a));

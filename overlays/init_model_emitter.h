@@ -4,7 +4,7 @@
 #include "model_particle_scene.h"
 
 struct YiMesh1854D8;
-extern int func_00173CD8(struct YiMesh1854D8 *, float *, float *, int, unsigned long, unsigned long, float);
+extern int yiRectToOMD_maketex(struct YiMesh1854D8 *, float *, float *, int, unsigned long, unsigned long, float);
 
 static inline void InitModelEmitter(Emitter *emitter, const float *heading)
 {

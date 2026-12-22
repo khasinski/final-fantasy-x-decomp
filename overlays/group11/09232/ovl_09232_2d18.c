@@ -5,7 +5,7 @@
 #include "ovl_globals.h"
 extern u16 D_01B00BF2;
 
-extern u16 func_002D28E8(int, int, int);
+extern u16 TkGetControlerHist(int, int, int);
 
 void func_01B02D18(float *pos, s32 *rot, float *scale)
 {
@@ -15,7 +15,7 @@ void func_01B02D18(float *pos, s32 *rot, float *scale)
     float inv_mtx[16];
     float speed = 1.0f;
 
-    D_01B00BF0 = func_002D28E8(1, 0, 0);
+    D_01B00BF0 = TkGetControlerHist(1, 0, 0);
     D_01B00BF2 &= D_01B00BF0;
     D_01B00BF4 = D_01B00BF2;
     if (D_01B00BF4 & 0x40) {
@@ -87,8 +87,8 @@ void func_01B02D18(float *pos, s32 *rot, float *scale)
             if (dpos[0] != 0.0f || dpos[1] != 0.0f || dpos[2] != 0.0f) {
                 if (D_01B00BF6 != 0) {
                     dpos[3] = 0.0f;
-                    func_002DCF48(inv_mtx, D_006A3970);
-                    func_002DCE08(dpos, inv_mtx, dpos);
+                    sceVu0InversMatrix(inv_mtx, g_pppCameraMatrix);
+                    sceVu0ApplyMatrix(dpos, inv_mtx, dpos);
                 }
                 if (pos != 0) {
                     pos[0] += dpos[0];

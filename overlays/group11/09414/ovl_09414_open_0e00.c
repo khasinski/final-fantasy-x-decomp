@@ -32,7 +32,7 @@ extern void *func_01B02650(void *, void *, void *, float);
 extern void func_01B02728(void *, float, float, int);
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 void func_01B00E00(void *a0, void *a1, float *a2, int a3)
 {
@@ -51,7 +51,7 @@ void func_01B00E00(void *a0, void *a1, float *a2, int a3)
     p->velocity[0] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
     p->velocity[1] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
     p->velocity[2] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.75f;
-    p->anim.rotation = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = 0.1875f;
     if (a3 == 0) {
         p->anim.r = 0x18;
@@ -95,7 +95,7 @@ int func_01B01100(void)
     float pos[4];
     int i;
 
-    func_00107428((struct Chr *)D_01B00454, 0x3C, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos((struct Chr *)D_01B00454, 0x3C, 0, (struct Vec4 *)pos);
     if ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f > 0.0f) {
         for (i = 0; i < 1; i++) {
             func_01B00E00(&D_01B00AE0[0], D_01B00A60[0], pos, 0);
@@ -122,8 +122,8 @@ int func_01B01288(void)
 int func_01B012B8(void)
 {
     func_01B01EB0(D_01B02B08, D_01B00458);
-    D_006A3924 = &D_01B00478;
-    func_00267658(&D_01B004B0, 0x1000, D_01B00474->parts[2], 1);
+    g_PppCurrentHeapMgr = &D_01B00478;
+    _pppStartPart(&D_01B004B0, 0x1000, D_01B00474->parts[2], 1);
     D_01B004B0.pose.position.x = 68.4491501f;
     D_01B004B0.pose.position.y = -29.7276402f;
     D_01B004B0.pose.position.z = -169.938049f;
@@ -139,21 +139,21 @@ int func_01B012B8(void)
 
 int func_01B01390(void)
 {
-    D_006A3924 = &D_01B00478;
-    func_001AACA0(&D_006A3A70);
-    func_001A9EE0(&D_006A3970);
+    g_PppCurrentHeapMgr = &D_01B00478;
+    MsCopyScreenMatrix(&g_pppScreenMatrix);
+    MsCopyCameraMatrix(&g_pppCameraMatrix);
     func_002675B0(&D_01B004B0);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B00478;
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00478;
     if (func_00267FA0(&D_01B004B0, PARTICLE_STEP_CALLBACKS) != 0) {
-        if (func_0014AA50(1) != 0) {
+        if (AtelGetEffectFlag(1) != 0) {
             return 0;
         }
-        D_006A3924 = &D_01B00478;
+        g_PppCurrentHeapMgr = &D_01B00478;
         func_00267530(&D_01B004B0);
-        D_006A3924 = &D_01B00478;
-        func_00267658(&D_01B004B0, 0x1000, D_01B00474->parts[2], 1);
+        g_PppCurrentHeapMgr = &D_01B00478;
+        _pppStartPart(&D_01B004B0, 0x1000, D_01B00474->parts[2], 1);
     }
     return 1;
 }

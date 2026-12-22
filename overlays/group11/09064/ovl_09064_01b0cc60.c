@@ -29,14 +29,14 @@ typedef struct PktCC60 {
     u128 q130;                /* 0x130 */
 } PktCC60;
 
-extern u128 D_006F2CE0[];
+extern u128 g_GsEnvInitPacket[];
 
 void ovl_09064_01b0cc60(PktCC60 *pkt, float u0, float v0, float u1, float v1, float x0, float y0, float x1, float y1)
 {
     s32 idx;
     u8 *db = func_0011A538(&idx);
     u8 *env;
-    u128 *tbl = D_006F2CE0;
+    u128 *tbl = g_GsEnvInitPacket;
 
     pkt->d10[0] = 0x8000000000000001ULL;
     pkt->d10[1] = 0x000000EEEEEEEEEEULL;
@@ -98,5 +98,5 @@ void ovl_09064_01b0cc60(PktCC60 *pkt, float u0, float v0, float u1, float v1, fl
     pkt->q110 = tbl[6];
     pkt->q130 = tbl[7];
 
-    func_002B2A80(pkt, 20, 1, 0);
+    op_packet_add_ot_after_ppp(pkt, 20, 1, 0);
 }

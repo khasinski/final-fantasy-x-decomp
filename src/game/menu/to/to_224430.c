@@ -170,7 +170,7 @@ void TOMenuDrawWorldMapWindow(Task *t)
         TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX + minx, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
         TOMkpShapeXY(0xEF, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX + minx, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
         a = AtelGetPlaceId();
-        TODrawPlainTextDefault(AtelGetSaveDicName(a, func_001BD360()), g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minx, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
+        TODrawPlainTextDefault(AtelGetSaveDicName(a, MsGetSaveConfigEnglish()), g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX + minx, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
     }
     TOMenuDrawKickTmp();
 }

@@ -55,10 +55,10 @@ void func_01B04768(Arg4768 *a0) {
         q->f = f;
         func_01B0AE10(q);
 
-        func_002DD0B0(vec, s0->unk9E0);
-        vec[0] += (func_001ACED8() - 1.0f) * 4.0f - 2.0f;
-        vec[1] += (func_001ACED8() - 1.0f) * 4.0f - 2.0f;
-        vec[2] += (func_001ACED8() - 1.0f) * 4.0f - 2.0f;
+        sceVu0CopyVector(vec, s0->unk9E0);
+        vec[0] += (frnd() - 1.0f) * 4.0f - 2.0f;
+        vec[1] += (frnd() - 1.0f) * 4.0f - 2.0f;
+        vec[2] += (frnd() - 1.0f) * 4.0f - 2.0f;
         func_01B04628(s0->arr9F0[s0->unk20], s0->unk850, vec, s0->unk20 >= 7);
         if (++s0->unk20 >= 8) {
             p2 = a0->unk00;

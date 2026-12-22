@@ -34,7 +34,7 @@ void ovl_09662_38b8(void **arg)
     switch (o->state) {
     case 0:
         if (o->f580 >= 0.25f) {
-            func_001C5E90(g_4f4, o->p590->id, 0x20);
+            MsSetDamage(g_4f4, o->p590->id, 0x20);
             o->state++;
         }
         break;

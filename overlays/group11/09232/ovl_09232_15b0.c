@@ -14,7 +14,7 @@ int func_01B015B0(Slot80 *a0)
     float f;
 
     SelectParticleHeap(&D_01B00808);
-    func_00267658(a0, 0x1000, parts[1], 1);
+    _pppStartPart(a0, 0x1000, parts[1], 1);
     func_00108910(D_01B00A4C, 0x10, &a0->pose.position.x);
     a0->pose.angles[0] = 0;
     f = D_01B007AC;

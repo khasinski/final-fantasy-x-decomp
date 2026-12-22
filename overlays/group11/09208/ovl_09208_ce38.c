@@ -349,7 +349,7 @@ void func_01B0CE38(EffectUpdate *update)
                 case 0x10FA:
                     break;
                 default:
-                    func_001B5810(*p, 0);
+                    MsSetChrVisible(*p, 0);
                     break;
                 }
             }
@@ -367,7 +367,7 @@ void func_01B0CE38(EffectUpdate *update)
         p6_182f8(p9590, D_01B00D10);
 
         p9590->w20 = 0;
-        if (func_001AF358() == 0x024F000A) {
+        if (MsGetBattleScene() == 0x024F000A) {
             p9590->w24 = -0x3000;
         } else {
             p9590->w24 = -0x2000;
@@ -455,7 +455,7 @@ void func_01B0CE38(EffectUpdate *update)
         break;
     case 106:
         vec[0] = 0.0f;
-        vec[1] = obj->f1C + (func_001ACED8() - 0.99f) * 10.0f * obj->f20;
+        vec[1] = obj->f1C + (frnd() - 0.99f) * 10.0f * obj->f20;
         vec[2] = 0.0f;
         p6_10f30_a0(p7100, vec);
         obj->f20 *= 0.98f;
@@ -530,7 +530,7 @@ void func_01B0CE38(EffectUpdate *update)
         p6_10f30(p7100, vec);
         p6_10ea0(p7100, obj->f3C);
         p6_11080(p7100, 786.0f, 0, 0);
-        switch (func_001AF358()) {
+        switch (MsGetBattleScene()) {
         case 0x024F000A:
             p8fe0->f38 = 70.0f;
             obj->f28 = 0.15f;
@@ -574,7 +574,7 @@ void func_01B0CE38(EffectUpdate *update)
     case 410:
         *(s8 *)(p9ef0 + 0x14C) = 0;
         p9030->p40 = D_01B00AB0;
-        func_002DD0B0(&p9030->f30, p70c0 + 0x20);
+        sceVu0CopyVector(&p9030->f30, p70c0 + 0x20);
         p9230->f20 = 0.0f;
         p9230->f24 = -14.0f;
         p9230->f28 = 0.0f;
@@ -610,7 +610,7 @@ void func_01B0CE38(EffectUpdate *update)
         p9590->w20 = -0x3000;
         p9590->w24 = 0x1000;
         p9590->w28 = 0;
-        id = func_001AF358();
+        id = MsGetBattleScene();
         if (id == 0x024B0005 || id == 0x024F000A) {
             p9230->f20 = 0.0f;
             p9230->f24 = -14.0f;
@@ -645,7 +645,7 @@ void func_01B0CE38(EffectUpdate *update)
         ((Obj70C0 *)p70c0)->f34 += 13.0f;
         if (((Obj70C0 *)p70c0)->w38 & 1) {
             p9030->p40 = D_01B00AB0;
-            func_002DD0B0(&p9030->f30, p70c0 + 0x20);
+            sceVu0CopyVector(&p9030->f30, p70c0 + 0x20);
             p6_10c40(p7100, p9030);
             obj->state++;
         }
@@ -654,11 +654,11 @@ void func_01B0CE38(EffectUpdate *update)
         break;
     case 700:
         p6_10cf8_p(p7100, NULL);
-        func_002DD0B0(&p9030->f30, p8c00 + 0x20);
+        sceVu0CopyVector(&p9030->f30, p8c00 + 0x20);
         p6_13bb0(p8ea0, vec);
         p9030->f34 = vec[1] - 20.0f;
-        func_002DCF48(mtx, p9ef0 - 0xB0);
-        func_002DCE08(&p9230->f20, mtx, &p9030->f30);
+        sceVu0InversMatrix(mtx, p9ef0 - 0xB0);
+        sceVu0ApplyMatrix(&p9230->f20, mtx, &p9030->f30);
         p9030->p40 = p9da0;
         p9030->f30 = 50.0f;
         p9030->f34 = 0.0f;
@@ -667,7 +667,7 @@ void func_01B0CE38(EffectUpdate *update)
         p9590->w20 = 0;
         p9590->w24 = 0;
         p9590->w28 = 0;
-        switch (func_001AF358()) {
+        switch (MsGetBattleScene()) {
         case 0x02370000:
             p8fe0->f30 = -20.0f; p8fe0->f34 = -100.0f; p8fe0->f38 = 200.0f;
             break;
@@ -681,7 +681,7 @@ void func_01B0CE38(EffectUpdate *update)
             p8fe0->f30 = -20.0f; p8fe0->f34 = -50.0f; p8fe0->f38 = 100.0f;
             break;
         }
-        if (func_001AF358() == 0x02380000) {
+        if (MsGetBattleScene() == 0x02380000) {
             p6_10ea0(p7100, 0x800);
         } else {
             p6_10ea0(p7100, 0x200);

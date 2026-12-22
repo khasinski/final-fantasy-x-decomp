@@ -97,25 +97,25 @@ int Native_5018_ChrSetMotionSpeed(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_5019_ChrPlayMotionMarks(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 0, 0);
+    Atel_ChrPlayMotionByMode(a, c, 0, 0);
     return 0;
 }
 
 int Native_501a_ChrPlayMotion(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 1, 0);
+    Atel_ChrPlayMotionByMode(a, c, 1, 0);
     return 0;
 }
 
-int Native_501b_ChrSetMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_501b_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001521D8(a, ctx, 0);
+    Atel_ChrSetSequence(a, ctx, 0);
     return 0;
 }
 
 int Native_501d_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001521D8(a, ctx, 0);
+    Atel_ChrSetSequence(a, ctx, 0);
     return 0;
 }
 
@@ -605,7 +605,7 @@ int Native_503f_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_5040_ChrSetMotion2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5040_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int v1;
     Chr *chr;
@@ -619,7 +619,7 @@ int Native_5040_ChrSetMotion2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int func_00151F68(Actor *actor, ScriptCtx *sc, int mode, int other)
+int Atel_ChrPlayMotionByMode(Actor *actor, ScriptCtx *sc, int mode, int other)
 {
     int v1;
     int v2;
@@ -657,41 +657,41 @@ int func_00151F68(Actor *actor, ScriptCtx *sc, int mode, int other)
 
 int Native_5041_ChrPlayMotionMarks(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 0, 0);
+    Atel_ChrPlayMotionByMode(a, c, 0, 0);
     return 0;
 }
 
 int Native_5042_ChrPlayMotion2(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 1, 0);
+    Atel_ChrPlayMotionByMode(a, c, 1, 0);
     return 0;
 }
 
 int Native_5043_ChrPlayMarksOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 0, 1);
+    Atel_ChrPlayMotionByMode(a, c, 0, 1);
     return 0;
 }
 
 int Native_5044_ChrPlayMotionOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 1, 1);
+    Atel_ChrPlayMotionByMode(a, c, 1, 1);
     return 0;
 }
 
 int Native_5045_ChrPlayMarksOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 0, 1);
+    Atel_ChrPlayMotionByMode(a, c, 0, 1);
     return 0;
 }
 
 int Native_5046_ChrPlayMotionOf(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_00151F68(a, c, 1, 1);
+    Atel_ChrPlayMotionByMode(a, c, 1, 1);
     return 0;
 }
 
-int func_001521D8(Actor *a, ScriptCtx *ctx, int other)
+int Atel_ChrSetSequence(Actor *a, ScriptCtx *ctx, int other)
 {
     int v = AtelPopStackInteger(a, ctx);
     Chr *c;
@@ -709,13 +709,13 @@ int func_001521D8(Actor *a, ScriptCtx *ctx, int other)
 
 int Native_5047_ChrSetSequenceOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001521D8(a, ctx, 1);
+    Atel_ChrSetSequence(a, ctx, 1);
     return 0;
 }
 
 int Native_5048_ChrSetSequenceOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001521D8(a, ctx, 1);
+    Atel_ChrSetSequence(a, ctx, 1);
     return 0;
 }
 

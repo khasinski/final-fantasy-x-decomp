@@ -4,8 +4,8 @@
 
 #include "ovl_resident.h"
 extern void func_01B082A8(void *);
-extern void func_00173520(int *);
-extern void func_00173888(int *);
+extern void yiGetBackColor(int *);
+extern void yiGetFogColor(int *);
 
 void func_01B07C08(register ModelLightInit *arg)
 {
@@ -13,8 +13,8 @@ void func_01B07C08(register ModelLightInit *arg)
     int amb[4] __attribute__((aligned(16)));
 
     func_01B082A8(arg);
-    func_00173520(obj->originalColor);
-    func_00173888(amb);
+    yiGetBackColor(obj->originalColor);
+    yiGetFogColor(amb);
     __asm__ volatile (
         "lqc2 $vf31, 0x0(%1)\n\t"
         "vitof0.xyzw $vf30, $vf31\n\t"
@@ -35,7 +35,7 @@ void func_01B07C08(register ModelLightInit *arg)
         : "memory"
     );
     yiSetColorScale(obj->currentColor);
-    func_00173A70(4);
+    yiRenderEnable(4);
     obj->flags = 1;
     obj->endThreshold = 1.0f;
     obj->darkThreshold = 0.005f;

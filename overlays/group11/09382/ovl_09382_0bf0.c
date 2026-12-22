@@ -30,8 +30,8 @@ extern float g_ovl_floor_y;
 extern unsigned char g_ovl_mgr[];
 extern OvlObj_09382_0bf0 g_ovl_objs[];
 
-extern void func_002DD3C0(float *, float *, OvlVec3_09382_0bf0 *);
-extern void func_002DD948(float *, OvlVec3_09382_0bf0 *);
+extern void sceVu0RotMatrix(float *, float *, OvlVec3_09382_0bf0 *);
+extern void sceVu0CopyVectorXYZ(float *, OvlVec3_09382_0bf0 *);
 extern OvlObj_09382_0bf0 *fn_ovl_4580(void);
 extern void fn_ovl_3a48(void *, OvlObj_09382_0bf0 *, int, int, int, void *, float);
 
@@ -42,24 +42,24 @@ void ovl_09382_0bf0(OvlPart_09382_0bf0 *part) {
     OvlVec3_09382_0bf0 *v2 = &part->v100;
     OvlVec3_09382_0bf0 *v1 = &part->vD0;
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     mat[0] = base->f60;
     mat[5] = base->f64;
     mat[10] = base->f68;
-    func_002DD3C0(mat, mat, &base->rot);
-    func_002DD948(&mat[12], &base->pos);
+    sceVu0RotMatrix(mat, mat, &base->rot);
+    sceVu0CopyVectorXYZ(&mat[12], &base->pos);
 
     pos[0] = v2->x - v1->x;
     pos[1] = v2->y - v1->y;
     pos[2] = v2->z - v1->z;
     pos[3] = 1.0f;
-    func_002DCE08(pos, mat, pos);
+    sceVu0ApplyMatrix(pos, mat, pos);
 
     if (pos[1] >= g_ovl_floor_y) {
         OvlObj_09382_0bf0 *it = fn_ovl_4580();
         if (it != 0) {
             fn_ovl_3a48(g_ovl_mgr, it, 2, 1, 0, 0, 0.01f);
-            it->rot.y = func_002B3DB0(6.2831854820251465f);
+            it->rot.y = op_random(6.2831854820251465f);
             it->pos.x = pos[0];
             it->pos.y = g_ovl_floor_y - 0.5f;
             it->pos.z = pos[2];

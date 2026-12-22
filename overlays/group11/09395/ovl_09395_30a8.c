@@ -11,6 +11,6 @@ s32 func_01B030A8(s32 a0) {
     if (D_01B00F60[a0] == 0) {
         return 1;
     }
-    func_001C69C8(D_01B00F54[a0], 5, 1);
+    MsDamageSetMotion(D_01B00F54[a0], 5, 1);
     return 1;
 }

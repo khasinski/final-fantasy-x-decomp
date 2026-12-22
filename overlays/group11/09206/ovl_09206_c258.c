@@ -39,7 +39,7 @@ typedef struct TaskObj {
     BlurObj *p14;
 } TaskObj;
 
-extern QWord D_006F2D40;
+extern QWord g_GsEnvTestEntry;
 
 TaskObj *func_01B07B20(void (*fn)(TaskObj *));
 void func_01B07CE8(TaskObj *t);
@@ -143,9 +143,9 @@ void func_01B0C2A0(TaskObj *t)
     p->s[2] = 0;
     p->s[3] = 0;
 
-    s1->q[12].d[0] = D_006F2D40.d[0];
+    s1->q[12].d[0] = g_GsEnvTestEntry.d[0];
     s1->q[12].d[1] = 0x47ULL;
-    func_002B2A80(s1, 14, 4, 0);
+    op_packet_add_ot_after_ppp(s1, 14, 4, 0);
 
     if (s1->w108 <= 0) {
         s1->a >>= 1;

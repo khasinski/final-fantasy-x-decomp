@@ -10,7 +10,7 @@
 
 void TkMenuDrawMenuAbility(int id, int x, int y, int a);
 void TkMn2DrawMenuWeapon(int id, int x, int y, int a);
-void func_002274A0(int a, int b, int c, int d);
+void TkMn2DrawScissorWipeY(int a, int b, int c, int d);
 extern s32 g_TkMenuEquipKeptHP[];
 extern s32 g_TkMenuEquipKeptMP[];
 extern s32 g_TkMenuEquipFadeStep;
@@ -44,8 +44,8 @@ void MenuEquip_DrawWeaponAbilities(void)
         x = g_TkMenuEquipAbilityPos[0];
         y = g_TkMenuEquipAbilityPos[1];
         for (; i < w->slots; i++, y += 0x20) {
-            func_00226D88(x, y, 0x10);
-            func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+            TkMn2DrawShapeByKind(x, y, 0x10);
+            TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         }
         x = g_TkMenuEquipAbilityPos[0];
         y = g_TkMenuEquipAbilityPos[1];
@@ -65,7 +65,7 @@ void TkMenuEquip_DrawCursor(void)
 
     if (g_TkMenuEquipFade >= 0x1000) {
         TkMn2GetStatusWeaponMesPos(v, g_TkMenuEquipIsArmor);
-        func_002270F8(v[0], v[1], g_TkMenuEquipListOpen);
+        TkMn2DrawHandCursor(v[0], v[1], g_TkMenuEquipListOpen);
     }
 }
 
@@ -80,8 +80,8 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
         SysEntry *e = SYS_TBL;
 
         e += i;
-        func_00226D88(x, y, 0);
-        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeByKind(x, y, 0);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (e->h0 != 0) {
             MsGetSaveWeapon(e->h0, &buf);
             TkMn2DrawMenuWeapon(e->h0, x, y, 0);
@@ -89,7 +89,7 @@ void MenuWeapon_DrawRow(Task *t, int x, int y, int i, int b)
     }
 }
 
-void MenuWeapon_DrawListCursor(Task *o, int a1, int a2) { func_002270F8(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
+void MenuWeapon_DrawListCursor(Task *o, int a1, int a2) { TkMn2DrawHandCursor(a1, a2 + ((o->selection - o->firstRow) << 5), 0); }
 
 void MenuWeapon_DrawRows(int a, int b, int c, int x, int y)
 {
@@ -109,12 +109,12 @@ void MenuWeapon_DrawList(Task *t)
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
     if (t->firstRow == t->targetRow) {
-        func_002274A0(g_TkMenuEquipListPos[1], 0xA0, 0, t->transition);
+        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 0, t->transition);
         MenuWeapon_DrawRows((int)t, 0, t->firstRow, 0, -0x20);
     } else {
-        func_002274A0(g_TkMenuEquipListPos[1], 0xA0, 1, t->transition);
+        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 1, t->transition);
         MenuWeapon_DrawRows((int)t, 1, t->firstRow, 0, -0x20);
-        func_002274A0(g_TkMenuEquipListPos[1], 0xA0, 2, t->transition);
+        TkMn2DrawScissorWipeY(g_TkMenuEquipListPos[1], 0xA0, 2, t->transition);
         MenuWeapon_DrawRows((int)t, 2, t->targetRow, 0, (-(t->transition * 0xA0)) / 4096 - 0x20);
     }
     TkMn2DrawScissorClear();
@@ -631,8 +631,8 @@ void MenuEquip_Draw(void)
     TkVU1SyncPath_thunk();
     TkMn2DrawInitPacket();
     CALL_MenuStatus_DrawPage_INT(0, 0, TkMenuGetCurrentPlayer(), 0, &g_TkMenuFaceSlideRatio, &g_TkMenuFaceSlideFromPos, &g_TkMenuFaceSlideToPos, &g_TkMenuFacePlayerPos, g_TkMenuEquipFade);
-    func_00226210(g_TkMenuEquipFrameRectA[0], g_TkMenuEquipFrameRectA[1], 6);
-    func_00226210(g_TkMenuEquipFrameRectB[0], g_TkMenuEquipFrameRectB[1], 7);
+    TkMn2DrawSheetCellPlate(g_TkMenuEquipFrameRectA[0], g_TkMenuEquipFrameRectA[1], 6);
+    TkMn2DrawSheetCellPlate(g_TkMenuEquipFrameRectB[0], g_TkMenuEquipFrameRectB[1], 7);
     CALL_TkMenuEquip_DrawCursor_INT();
     MenuEquip_DrawWeaponAbilities();
     func_00225B00();

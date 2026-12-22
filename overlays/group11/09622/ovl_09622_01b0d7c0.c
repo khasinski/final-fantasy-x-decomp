@@ -35,8 +35,8 @@ extern u8 D_01B00048[];
 extern u8 D_01B00920[];
 
 extern void func_01B0D638(void *);
-extern void func_00282218(void *);
-extern void func_00282358(void *, void *, void *, void *, void *, unsigned long, unsigned long, void *);
+extern void KeThCp_Update(void *);
+extern void KeThCp_Draw(void *, void *, void *, void *, void *, unsigned long, unsigned long, void *);
 
 typedef union {
     float f[4];
@@ -70,11 +70,11 @@ void func_01B0D7C0(CtxD7C0 *s1) {
         register u8 *sp_p1 __asm__("$29") = (u8 *)pad00; /* DEBT(REG): pin to match ee-gcc register allocation */
         if (s1->flag4 & 1) {
             EgoThCst *s0 = s1->node;
-            func_002DD068(sp_p1 + 0x40, s0->p48 + 0xC0, -1.0f);
+            sceVu0ScaleVector(sp_p1 + 0x40, s0->p48 + 0xC0, -1.0f);
             {
                 sp_p1 = (u8 *)pad00;
                 __asm__("" : "+r"(sp_p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                func_002DCEC8(sp_p1 + 0x40, sp_p1 + 0x40);
+                sceVu0Normalize(sp_p1 + 0x40, sp_p1 + 0x40);
             }
             vec40.f[3] = 1.0f;
 
@@ -100,9 +100,9 @@ void func_01B0D7C0(CtxD7C0 *s1) {
                 p50[5] = vec40.f;
                 p50[0] = f30;
                 if (D_01B00040 == 0) {
-                    func_00282218(p50);
+                    KeThCp_Update(p50);
                 }
-                func_00282358(f30, D_01B00920, sp70, s0->p40, D_01B00048, 0x48, 0x51801UL, s0->f20);
+                KeThCp_Draw(f30, D_01B00920, sp70, s0->p40, D_01B00048, 0x48, 0x51801UL, s0->f20);
             }
         }
     }

@@ -53,7 +53,7 @@ int func_01B011A8(int a0)
 
     init_resources(a0, &D_01B00754, &D_01B00748, &D_01B00750);
     op_oef2_set2((char *)D_01B00754);
-    func_002D02E8(D_01B00754, 0, 1000, 0x2000);
+    op_oef2_tex_clut_cue_multi(D_01B00754, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(D_01B00754, 0, 1000, 0x2000);
     load_se(&D_01B00758, D_01B00754, 0);
     load_se(&D_01B0075C, D_01B00754, 1);
@@ -77,7 +77,7 @@ int func_01B011A8(int a0)
     } else {
         func_01B01BD0(D_01B009E0, D_01B006A8, 5);
     }
-    func_001BB930(D_01B00750, D_01B008AC, &sp04, 0, 0, 0, 0, 0);
+    MsGetDamageStatus(D_01B00750, D_01B008AC, &sp04, 0, 0, 0, 0, 0);
     D_01B008BC = sp04 & 1;
     return 1;
 }

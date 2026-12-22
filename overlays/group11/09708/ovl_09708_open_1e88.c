@@ -8,8 +8,8 @@ extern u8 D_01B00678;
 extern u8 D_01B00C40;
 extern char D_01B028F8[];
 
-extern void *D_006A3924;
-extern void *D_006A3BCC;
+extern void *g_PppCurrentHeapMgr;
+extern void *g_pppPacketPtr;
 
 extern int func_01B02430(char *, ...);
 extern void func_01B02598(void *);
@@ -21,17 +21,17 @@ int func_01B01E88(void)
     if (D_01B0065C == 0) {
         return 0;
     }
-    D_006A3924 = &D_01B00678;
-    func_001AACA0(&D_006A3A70);
-    func_001A9EE0(&D_006A3970);
-    D_006A3BCC = D_01B00664;
-    if (func_0014AA50(0) != 0) {
+    g_PppCurrentHeapMgr = &D_01B00678;
+    MsCopyScreenMatrix(&g_pppScreenMatrix);
+    MsCopyCameraMatrix(&g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B00664;
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B02598(&D_01B00C40);
     }
-    if (func_0014AA50(2) != 0) {
+    if (AtelGetEffectFlag(2) != 0) {
         func_01B02598(&D_01B00D50);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B026F0(&D_01B00C40);
         func_01B026F0(&D_01B00D50);
         func_01B02430(D_01B028F8, D_01B00C30);

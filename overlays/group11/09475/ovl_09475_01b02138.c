@@ -1,6 +1,6 @@
 #include "triangle_selection.h"
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void func_01B018B8(void);
 
 s32 func_01B02138(Hit *out, Matrix transform, float *reference) {
@@ -12,7 +12,7 @@ s32 func_01B02138(Hit *out, Matrix transform, float *reference) {
 
     func_01B018B8();
     model = D_01B0A070;
-    projected = func_001038F8();
+    projected = Sg_PacketGetPtr();
     ret = func_01B01A10(model, transform, projected, low, high);
     if (ret < 3) {
         return ret;

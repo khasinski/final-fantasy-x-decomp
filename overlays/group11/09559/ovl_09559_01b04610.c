@@ -9,7 +9,7 @@ void func_01B04610(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    D_006A3924 = &D_01B0D100;
+    g_PppCurrentHeapMgr = &D_01B0D100;
     _pppStartPart(o, 0x1000, D_01B1DBC0.parts[id], 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
@@ -30,9 +30,9 @@ void func_01B04720(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = &D_01B0D100;
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        g_PppCurrentHeapMgr = &D_01B0D100;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->slotIndex = 0;
         }

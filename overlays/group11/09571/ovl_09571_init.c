@@ -14,8 +14,8 @@ extern int func_01B00E20(char *, ...);
 int func_01B007E0(void)
 {
     func_01B00E20(D_01B01190, D_01B005F8);
-    D_006A3924 = &D_01B00610;
-    func_00267658(&D_01B00640, 0x1000, D_01B00608->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B00610;
+    _pppStartPart(&D_01B00640, 0x1000, D_01B00608->parts[0], 1);
     D_01B00640.pose.position.x = 0.0f;
     D_01B00640.pose.position.y = 0.0f;
     D_01B00640.pose.position.z = 0.0f;

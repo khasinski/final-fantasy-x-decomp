@@ -151,21 +151,21 @@ typedef struct P4Thread {
     void *heap;        /* 0x3A8 */
 } P4Thread;
 
-extern u_long128 D_006F2CE0[];  /* default GS environment (A+D register pairs) */
+extern u_long128 g_GsEnvInitPacket[];  /* default GS environment (A+D register pairs) */
 
-float func_002B3DB0(float range);
-int func_002B3D10(int range);
+float op_random(float range);
+int op_irandom(int range);
 float op_deg_get(float *v, float x0, float z0, float x1, float z1);
-void *func_002B3888(int size);
-void func_002B39C0(int size);
-void func_002F8660(int a);
+void *op_spr_alloc(int size);
+void op_spr_free(int size);
+void FlushCache(int a);
 int func_002DA610(int a, int b);
 void *op_malloc(void *heap, int size);
 P4Prm *opus_no_get(void *list, P4Prm *prm, s16 id);
 void op_unit_m(void *m);
 void op_unit_m_scale2(void *m, float *scale);
-void func_002B55F0(void *dst, void *m, s32 *angles, Vec4 *position);
-void func_002B5880(float *dst, void *m, float *v);
-void func_002B5978(float *dst, float *src, float s);
+void op_rt_m_zxy(void *dst, void *m, s32 *angles, Vec4 *position);
+void op_apply_m_w1(float *dst, void *m, float *v);
+void op_xyz_scale(float *dst, float *src, float s);
 
 #endif /* FFX_P4_OVERLAY_H */

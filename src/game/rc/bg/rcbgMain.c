@@ -61,7 +61,7 @@ void rcbgFini(void) {
     }
 }
 
-void func_001946E0(void) {
+void rcbgProc(void) {
     if (FFXIsDebug() && FFXIsPC()) {
         Yn_BattleCaptureNum();
     }

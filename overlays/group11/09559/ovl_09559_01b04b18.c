@@ -5,16 +5,16 @@ extern int D_01B0D260;
 extern SceneActor D_01B0D2A0[3];
 extern SceneActor D_01B0D510[];
 
-int func_002994D8(struct Chr *key);
-int func_002994B8(struct Chr *key);
-int func_001B5810(int, int);
-int func_001B6210(int, int);
+int op_et_bindeff_draw_off(struct Chr *key);
+int op_et_bindeff_draw_on(struct Chr *key);
+int MsSetChrVisible(int, int);
+int MsSetChrShadow(int, int);
 float func_002E94A0(float y, float x);
 
 void func_01B04B18(SceneActor *a0, int a1) {
     while (a1-- != 0) {
         if (a0->id != 0xFF) {
-            func_002994D8(a0->handle);
+            op_et_bindeff_draw_off(a0->handle);
         }
     }
 }
@@ -22,7 +22,7 @@ void func_01B04B18(SceneActor *a0, int a1) {
 void func_01B04B80(SceneActor *a0, int a1) {
     while (a1-- != 0) {
         if (a0->id != 0xFF) {
-            func_002994B8(a0->handle);
+            op_et_bindeff_draw_on(a0->handle);
         }
     }
 }
@@ -31,7 +31,7 @@ void func_01B04BE8(int a0) {
     int i;
     for (i = 0; i < D_01B0D260; i++) {
         if (D_01B0D510[i].id != 0xFF) {
-            func_001B5810(D_01B0D510[i].id, a0);
+            MsSetChrVisible(D_01B0D510[i].id, a0);
         }
     }
 }
@@ -39,20 +39,20 @@ void func_01B04BE8(int a0) {
 void func_01B04C78(void) {
     int i;
     for (i = 0; i < D_01B0D260; i++) {
-        func_001B6210(D_01B0D510[i].id, 0);
+        MsSetChrShadow(D_01B0D510[i].id, 0);
     }
     for (i = 0; i < 3; i++) {
-        func_001B6210(D_01B0D2A0[i].id, 0);
+        MsSetChrShadow(D_01B0D2A0[i].id, 0);
     }
 }
 
 void func_01B04D18(void) {
     int i;
     for (i = 0; i < D_01B0D260; i++) {
-        func_001B6210(D_01B0D510[i].id, -1);
+        MsSetChrShadow(D_01B0D510[i].id, -1);
     }
     for (i = 0; i < 3; i++) {
-        func_001B6210(D_01B0D2A0[i].id, -1);
+        MsSetChrShadow(D_01B0D2A0[i].id, -1);
     }
 }
 

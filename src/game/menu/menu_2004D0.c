@@ -42,7 +42,7 @@ void *TOAdpMovieImage(void *list, int tex, int x, int y, int w, int h)
 void TODrawMesBox(u8 *id, int x, int y, int z)
 {
     TOMakePktBoxXYWHRGBA(x + 4, y + 4, g_TOMesBoxW, g_TOMesBoxH, 0, 0, 0, 0x80);
-    func_001FF398(x, y, g_TOMesBoxW, g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
+    TOMkpSheetABoxXYWHC2(x, y, g_TOMesBoxW, g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
     TOMkpBaseMesFont(id, x + 15, y + 2, z);
 }
 
@@ -52,7 +52,7 @@ void TODrawMesBoxFit(u8 *text, int x, int y, int z)
 
     _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
     TOMakePktBoxXYWHRGBA(x + 4, y + 4, 0x1DE - size[0], g_TOMesBoxH, 0, 0, 0, 0x80);
-    func_001FF398(x, y, 0x1E2 - size[0], g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
+    TOMkpSheetABoxXYWHC2(x, y, 0x1E2 - size[0], g_TOMesBoxH, g_TOMesBoxColor0, g_TOMesBoxColor1);
     TOMkpBaseMesFont(text, x + 0xF, y + 2, z);
 }
 
@@ -120,7 +120,7 @@ void TODrawScrollBar(int x, int y, int w, int h, int pos, int page, int total)
     if (pos + page >= total) {
         dy2 = y2;
     }
-    func_001EFDF8(x, y, x2, y2, 0x11, 0x11, 0x11, 0x80);
-    func_001EFDF8((int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
+    TOMakePktBoxXY2RGBA(x, y, x2, y2, 0x11, 0x11, 0x11, 0x80);
+    TOMakePktBoxXY2RGBA((int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xF0, 0xF0, 0xF0, 0x80);
     TOCtrlPkt();
 }

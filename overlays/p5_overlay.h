@@ -14,19 +14,19 @@ extern EgoClass D_01B02650; /* overlay .data (relocated per container) */
 
 /* resident: chr */
 int Ch_SetSequence(Chr *chr, int v);
-void func_001072F8(Chr *chr, int i, void *dst);
+void Ch_ElemGetMatrix(Chr *chr, int i, void *dst);
 void *Ch_GetRootGlobalMatrix(Chr *chr, void *src);
-void func_00107428(Chr *chr, int bone, P5Vec *in, P5Vec *out);
+void Ch_ElemGetPos(Chr *chr, int bone, P5Vec *in, P5Vec *out);
 void Ch_CalcElement(Chr *chr);
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
-void func_00108A28(Chr *chr, void *dst);
+void Ch_OptposGetBottom(Chr *chr, void *dst);
 void Ch_DrawEnEffect(Chr *chr, s32 v);
 void Ch_DrawSetSituation(Chr *chr, u8 v); /* DEBT(TYPE): resident decl has s8; these callers pass the byte unextended */
 float Ch_GetJimen(Chr *chr);
 void Ch_GetPos(Chr *chr, float *x, float *y, float *z);
-float func_00110288(Chr *chr);
-void func_00110300(Chr *chr, float v);
+float Ch_GetRot(Chr *chr);
+void Ch_SetRot(Chr *chr, float v);
 void Ch_ResetMotion(Chr *chr);
 s32 Ch_EnClip(Chr *chr, s32 v);
 s32 func_00110718(Chr *a, s32 b);
@@ -34,14 +34,14 @@ void Ch_SetScale(Chr *chr, s32 mask, float x, float y, float z);
 float Ch_GetScaleX(Chr *chr);
 float Ch_GetScaleY(Chr *chr);
 float Ch_GetScaleZ(Chr *chr);
-void func_001107D8(Chr *chr, float *x, float *y, float *z);
+void Ch_GetScale(Chr *chr, float *x, float *y, float *z);
 struct Chr;
 void Ch_SetOrgMatrix(struct Chr *chr, void *v);
 
-float func_00110AF0(Chr *chr);
+float Ch_GetDataScale(Chr *chr);
 s8 Ch_GetWaitMotion(Chr *chr);
 void Ch_ClothReset2(Chr *chr);
-Chr *func_0013B0F8(int a);
+Chr *AtelGetCharHandleFromBindPC(int a);
 
 /* resident: battle (Ms*) */
 Chr *MsGetChrHandle(int id);
@@ -51,27 +51,27 @@ float MsGetChrGround(int id);
 int MsSetChrVisible(int id, int b);
 int MsSetChrTransparent(int id, float f, int b);
 float MsGetChrWidth(int id);
-int func_001B6790(int id, P5Vec *pos);
+int MsGetChrPos(int id, P5Vec *pos);
 int MsGetChrTopPos(int id, P5Vec *pos);
 int MsGetChrCenterPos(int id, P5Vec *pos);
 int MsGetChrScale(int id, float *out);
 int MsSetChrPos(int id, P5Vec *pos);
 int MsSetChrGravity(int id, int on);
-int func_001B6E48(int id, float *out);
-int func_001B6EF8(int id, float v);
+int MsGetChrDir(int id, float *out);
+int MsSetChrRot(int id, float v);
 int MsGetChrBtlPos(int id, P5Vec *v);
 float MsGetChrBtlPosHeight(int id);
-int func_001CE050(int id, int motion);
+int MsEffectSetMotion(int id, int motion);
 int MsEffectCheckMotion(int v);
 void MsEffectEndMotion(int id, int value);
-int func_002985C0(Chr *key);
-int func_002985E0(Chr *key);
+int op_et_draw_flags_save(Chr *key);
+int op_et_draw_flags_restore(Chr *key);
 
 /* resident: vector math */
-void func_002DCFB8(P5Vec *dst, P5Vec *src, float f);
-void func_002DD020(P5Vec *dst, P5Vec *a, P5Vec *b);
-void func_002DD038(P5Vec *dst, P5Vec *a, P5Vec *b);
-void func_002DD068(P5Vec *dst, P5Vec *v, float s);
-void func_002DD0B0(P5Vec *dst, P5Vec *src);
+void sceVu0DivVector(P5Vec *dst, P5Vec *src, float f);
+void sceVu0AddVector(P5Vec *dst, P5Vec *a, P5Vec *b);
+void sceVu0SubVector(P5Vec *dst, P5Vec *a, P5Vec *b);
+void sceVu0ScaleVector(P5Vec *dst, P5Vec *v, float s);
+void sceVu0CopyVector(P5Vec *dst, P5Vec *src);
 
 #endif

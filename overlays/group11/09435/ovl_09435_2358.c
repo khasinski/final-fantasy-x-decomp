@@ -73,7 +73,7 @@ void func_01B02358(Sub2358 *s)
     }
     func_01B045C0(-1, &D_01B09228, tbl);
 
-    scale = (func_002B3DB0(0.2f) + 1.0f) * 0.35f;
+    scale = (op_random(0.2f) + 1.0f) * 0.35f;
     idx = s->f958 - 1;
     p = &s->parts[idx];
     func_01B054F8(D_01B09180, p, 1, 3, 0, D_01B05AB8, scale);

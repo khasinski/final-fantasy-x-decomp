@@ -22,7 +22,7 @@ extern void *func_01B02448(void *, void *, void *, float);
 extern void func_01B02520(void *, int, float, float);
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 void func_01B00E68(void *a0, void *a1, float *a2)
 {
@@ -40,7 +40,7 @@ void func_01B00E68(void *a0, void *a1, float *a2)
     p->velocity[0] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
     p->velocity[1] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
     p->velocity[2] = (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 0.5f;
-    p->anim.rotation = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.015;
 }
 
@@ -49,7 +49,7 @@ int func_01B01090(int idx)
     float pos[4];
     int i;
 
-    func_00107428((struct Chr *)D_01B00588[idx], 0x39, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos((struct Chr *)D_01B00588[idx], 0x39, 0, (struct Vec4 *)pos);
     for (i = 0; i < 5; i++) {
         func_01B00E68(&D_01B00C50, D_01B00C00, pos);
     }
@@ -87,8 +87,8 @@ int func_01B01270(Slot80 *p)
     int idx = p - D_01B00770;
 
     func_01B01CA8(D_01B028F8, D_01B00594);
-    D_006A3924 = &D_01B005B8;
-    func_00267658(p, 0x1000, D_01B005B0->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B005B8;
+    _pppStartPart(p, 0x1000, D_01B005B0->parts[0], 1);
     if (idx == 0) {
         p->pose.position.x = -3.63757491f;
         p->pose.position.y = -120.724068f;

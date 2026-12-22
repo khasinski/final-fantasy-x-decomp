@@ -2,7 +2,7 @@
 #define FFX_OPU_MDC_BREAK_VU0_H
 
 /*
- * Reconstructed VU0/MMI & GIF-DMA macros for func_002A7BA8 (opus_mdc_break_draw).
+ * Reconstructed VU0/MMI & GIF-DMA macros for opus_mdc_break_calc_draw (opus_mdc_break_draw).
  * Raw .word encodings are VU0 instructions ee-as 2.9 cannot encode (vclipw with a partial dest field, vsqrt Q);
  * each carries its mnemonic in a comment.
  */

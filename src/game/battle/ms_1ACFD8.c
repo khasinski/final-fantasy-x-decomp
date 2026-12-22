@@ -139,7 +139,7 @@ void MsBattleInit(void)
 {
     int i = 0;
 
-    g_MsBattleDataLang = func_001BD360();
+    g_MsBattleDataLang = MsGetSaveConfigEnglish();
     MsInitParamData();
     MsBtlReadInit();
     MsBtlInitItemMem();
@@ -471,7 +471,7 @@ extern void MsSetItemWindow(void);
 extern void TOInitBtlWindow(void);
 extern int MsBtlEncountEffect(int, int *);
 extern u32 MsEtEffectEncount(int, int);
-extern void func_001463F0(int);
+extern void AtelEventSetUpForBattle(int);
 extern void MsBtlReadManage(void);
 
 void MsBattleExe(int flag, int field, int enc, int grp)
@@ -674,7 +674,7 @@ void MsBattleExe(int flag, int field, int enc, int grp)
         if (eff >= 0) {
             MsEtEffectEncount(eff, eff_arg);
         }
-        func_001463F0(D_003172F0.f1984);
+        AtelEventSetUpForBattle(D_003172F0.f1984);
         D_003172F0.battlePhase = 4;
     }
     MsBtlReadManage();
@@ -835,7 +835,7 @@ void MsWalkAbilityProcess(float dt) {
         for (i = 0; i < 18; i++) {
             if (MsGetSavePlyJoin(i) != 0) {
                 s = MsGetSavePlayerPtr(i);
-                if ((s->abilityFlags[1] >> 15) != 0) {
+                if ((s->abilityFlags[1] >> BTL_AB1_HP_STROLL) != 0) {
                     MsSaveAddHP(i, 1);
                 }
                 if ((s->abilityFlags[2] & 1) != 0) {
@@ -1215,7 +1215,7 @@ int MsGetFileSize(int a, int b, int c) {
     if (MsGetCheckEnglish() != 0) {
         GetCD()->f10(b);
         sz2 = GetCD()->f14(c);
-        if (func_001BD360() == 0) {
+        if (MsGetSaveConfigEnglish() == 0) {
             GetCD()->f10(a);
         }
     }
@@ -1237,7 +1237,7 @@ int MsBattleReadDataNB(int reset) {
     int r = 0;
 
     if (MsGetCheckEnglish()) {
-        int cur = func_001BD360();
+        int cur = MsGetSaveConfigEnglish();
 
         if (cur != g_MsBattleDataLang) {
             r = -1;

@@ -4,8 +4,8 @@ void SHARED_FN(OvlR6Obj *o)
     Slot80 *s;
     int i;
 
-    func_002B22F8(0x3400, 0x800);
-    if (D_007649A0 != 0) {
+    op_vram_clear(0x3400, 0x800);
+    if (g_OpDebugMode != 0) {
         V6DebugState *hw = &D_2008250;
 
         if (hw->h40 & 0x10) {

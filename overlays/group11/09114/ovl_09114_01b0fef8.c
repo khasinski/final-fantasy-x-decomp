@@ -27,9 +27,9 @@ void func_01B0FEF8(EgoAncBldDirectionalInit *init)
         ringOwner->ring.readIndex = 0;
         ringOwner->ring.usedCount = 0;
         ringOwner->ring.writeIndex = 0;
-        func_002DD0B0(emitter->velocity, velocity);
+        sceVu0CopyVector(emitter->velocity, velocity);
     }
-    func_002DD0B0(emitter->origin, init->origin);
+    sceVu0CopyVector(emitter->origin, init->origin);
     emitter->age = 0.0f;
     emitter->field70 = 0;
 }

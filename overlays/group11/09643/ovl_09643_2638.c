@@ -9,7 +9,7 @@
 extern u8 *D_01B094A8;
 extern u8 D_01B09360[];
 
-void func_00118098(int a0, int a1);
+void Sg_SetFocus(int a0, int a1);
 void func_01B05980(void *a0, void *a1);
 void func_01B06348(void *a0, void *a1, void *a2);
 void func_01B043E0(int a0, void *a1, void *a2);

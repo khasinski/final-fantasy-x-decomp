@@ -22,7 +22,7 @@ int func_01B00D28(Slot80 *p)
 {
     float s;
     s32 flag;
-    start_part(&D_01B007E0, p, &D_006A3924);
+    start_part(&D_01B007E0, p, &g_PppCurrentHeapMgr);
     Ch_OptposGet(D_01B00920, 0x10, &p->pose.position.x);
 
     s = D_01B0079C;

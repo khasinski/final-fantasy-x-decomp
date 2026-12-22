@@ -313,11 +313,11 @@ again:
         w->accel += 0.00001f;
         w->speed += w->accel;
         w->position += w->speed;
-        func_002DD038(v, w->target, w->start);
-        func_002DD068(v, v, w->position);
+        sceVu0SubVector(v, w->target, w->start);
+        sceVu0ScaleVector(v, v, w->position);
         v[3] = 0.0f;
-        func_002DD020(w->tracking.position, w->start, v);
-        func_002DD0B0(D_01B00CF0, w->tracking.position);
+        sceVu0AddVector(w->tracking.position, w->start, v);
+        sceVu0CopyVector(D_01B00CF0, w->tracking.position);
         w->fadeAccel += 0.00004f;
         w->fadeSpeed += w->fadeAccel;
         w->fade += w->fadeSpeed;
@@ -330,11 +330,11 @@ again:
         break;
     case 22:
         w->position += w->speed;
-        func_002DD038(v, w->target, w->start);
-        func_002DD068(v, v, w->position);
+        sceVu0SubVector(v, w->target, w->start);
+        sceVu0ScaleVector(v, v, w->position);
         v[3] = 0.0f;
-        func_002DD020(w->tracking.position, w->start, v);
-        func_002DD0B0(D_01B00CF0, w->tracking.position);
+        sceVu0AddVector(w->tracking.position, w->start, v);
+        sceVu0CopyVector(D_01B00CF0, w->tracking.position);
         if (w->position >= 1.0f) {
             v[0] = 1.0f;
             a.tint.object = &w->effects[0];
@@ -344,7 +344,7 @@ again:
             a.tint.frames = 10;
             a.tint.values = v;
             func_01B15A78(&a.tint);
-            func_002DD0B0(w->tracking.position, w->target);
+            sceVu0CopyVector(w->tracking.position, w->target);
             w->stage = 50;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -370,8 +370,8 @@ again:
         v[2] = -100.0f;
         v[1] = 0.0f;
         v[3] = 0.0f;
-        func_002DCE08(v, w->transforms[1].matrix, v);
-        func_002DD020(w->endOffset.value, w->positionNode.position, v);
+        sceVu0ApplyMatrix(v, w->transforms[1].matrix, v);
+        sceVu0AddVector(w->endOffset.value, w->positionNode.position, v);
         a.attach.init.object = &w->endScale;
         p->attach.init.parent = D_01B00BB0;
         func_01B10B58(p);
@@ -498,7 +498,7 @@ again:
         a.update.object = tracking;
         a.update.tick = D_01B00CE0;
         func_01B0B3B0(p);
-        func_002DD0B0(w->endOffset.value, w->positionNode.position);
+        sceVu0CopyVector(w->endOffset.value, w->positionNode.position);
         w->endScale.value[3] = 0.1f;
         w->rotation.angles[0] = 0x3000;
         w->rotation.angles[1] = 0x1000;
@@ -518,9 +518,9 @@ again:
         start_effect(&a.effect, &p->effect, &w->effects[1], &w->transforms[2], 9);
         func_01B15AE8(&p->effect);
 
-        func_002DD0B0(start, w->tracking.position);
+        sceVu0CopyVector(start, w->tracking.position);
         center = v;
-        func_002DD0B0(a.v[2], D_01B00900);
+        sceVu0CopyVector(a.v[2], D_01B00900);
         limit = D_01B007C0;
         p->v[1][3] = 1.0f;
         a.v[1][0] = 0.0f;
@@ -554,18 +554,18 @@ again:
         dst = center;
         OVL_VEC3_OP("vadd", dst, base, p->v[0]);
         dst[3] = 1.0f;
-        func_002DD038(w->target, v, start);
+        sceVu0SubVector(w->target, v, start);
         w->position = 0.0f;
         w->stage++;
         break;
     }
     case 11:
         w->position += 0.1f;
-        func_002DD068(v, w->target, w->position);
-        func_002DD020(w->tracking.position, w->start, v);
+        sceVu0ScaleVector(v, w->target, w->position);
+        sceVu0AddVector(w->tracking.position, w->start, v);
         w->tracking.position[3] = 1.0f;
         if (w->position >= 0.9f) {
-            func_002DD020(w->tracking.position, w->start, w->target);
+            sceVu0AddVector(w->tracking.position, w->start, w->target);
             w->tracking.position[3] = 1.0f;
             w->stage = 60;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -580,11 +580,11 @@ again:
         }
         release9 = &w->effects[1];
         func_01B15B38(&release9);
-        func_002DD0C0(w->matrix, func_00107378(w->actor.actor, 0));
-        func_002DD068(w->matrix[0], w->matrix[0], 62500.0f);
-        func_002DD068(w->matrix[1], w->matrix[1], 62500.0f);
-        func_002DD068(w->matrix[2], w->matrix[2], 62500.0f);
-        func_002DCF48(w->matrix, w->matrix);
+        sceVu0CopyMatrix(w->matrix, func_00107378(w->actor.actor, 0));
+        sceVu0ScaleVector(w->matrix[0], w->matrix[0], 62500.0f);
+        sceVu0ScaleVector(w->matrix[1], w->matrix[1], 62500.0f);
+        sceVu0ScaleVector(w->matrix[2], w->matrix[2], 62500.0f);
+        sceVu0InversMatrix(w->matrix, w->matrix);
         p = &a;
         for (i = 0; i < 20; i++)
             func_01B07730(&w->children[i], &w->actor, i, w->tracking.position, w->matrix);
@@ -658,7 +658,7 @@ again:
         func_01B0DF60(&release20);
         release21 = &w->actor;
         func_01B0DE58(&release21);
-        func_00103208(w->actor.actor);
+        Ch_Dispose(w->actor.actor);
         release22 = task->task;
         func_01B16B40(&release22);
         w->stage = 20000;

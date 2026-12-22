@@ -5,12 +5,12 @@ void SHARED_FN(int a)
     void *end = SHARED_S1;
     Oef2Hdr *h;
 
-    if (D_007649A0 != 0) {
-        (&D_00703E20)->ovl = hw->wA8;
+    if (g_OpDebugMode != 0) {
+        (&g_OpusHandlePool)->ovl = hw->wA8;
     } else {
-        (&D_00703E20)->ovl = &SHARED_S2;
+        (&g_OpusHandlePool)->ovl = &SHARED_S2;
     }
-    h = (&D_00703E20)->ovl;
+    h = (&g_OpusHandlePool)->ovl;
     op_oef2_set2(h);
     SHARED_S3(opu_init(1, op_oef2_a_get(h, 1, 0), h, end, 0x200, 0, a));
 }

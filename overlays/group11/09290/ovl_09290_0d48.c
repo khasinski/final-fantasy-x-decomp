@@ -42,9 +42,9 @@ extern u8 g_ovl_mgr[];
 extern OvlCtx_09290_0d48 g_ovl_6110;
 extern OvlCtx_09290_0d48 g_ovl_6240;
 
-extern void func_002DD3C0(float *, float *, float *);
-extern void func_002DD948(float *, float *);
-extern void func_002DD968(float *, float *, float *, float);
+extern void sceVu0RotMatrix(float *, float *, float *);
+extern void sceVu0CopyVectorXYZ(float *, float *);
+extern void sceVu0InterVectorXYZ(float *, float *, float *, float);
 
 extern void fn_ovl_0ee8(OvlPart_09290_0d48 *);
 extern OvlCtx_09290_0d48 *fn_ovl_1020(void);
@@ -71,7 +71,7 @@ void ovl_09290_0d48(void *task)
 
         ctx = &g_ovl_6240;
         fn_ovl_3d48(g_ovl_mgr, ctx, 0.23f, 2, 0, 0, 0);
-        func_002DD0B0(ctx->pos, arc->p0);
+        sceVu0CopyVector(ctx->pos, arc->p0);
         ctx->w10C = &g_ovl_dat_0568;
         g_ovl_dat_0568.w24 = (void *)fn_ovl_0ee8;
         fn_ovl_1428(0, tmp, 0);
@@ -83,7 +83,7 @@ void ovl_09290_0d48(void *task)
     }
 
     ctx = &g_ovl_6110;
-    func_002DD968(ctx->pos, arc->p0, arc->p1, arc->t);
+    sceVu0InterVectorXYZ(ctx->pos, arc->p0, arc->p1, arc->t);
     ctx->pos[1] -= fn_ovl_4830(0.0f, 30.0f, 0.0f, arc->t);
     arc->t += 0.05f;
     if (arc->t >= 1.0f) {
@@ -99,18 +99,18 @@ void ovl_09290_0ee8(OvlPart_09290_0d48 *part)
     float *pos = part->pos;
     OvlCtx_09290_0d48 *ctx = &g_ovl_6240;
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[0] = ((float *)ctx->s60)[0];
     m[5] = ((float *)ctx->s60)[1];
     m[10] = ((float *)ctx->s60)[2];
-    func_002DD3C0(m, m, ctx->rot);
-    func_002DD948(&m[12], ctx->pos);
+    sceVu0RotMatrix(m, m, ctx->rot);
+    sceVu0CopyVectorXYZ(&m[12], ctx->pos);
 
     v[0] = part->pos[0];
     v[1] = pos[1];
     v[2] = pos[2];
     v[3] = 1.0f;
-    func_002DCE08(v, m, v);
+    sceVu0ApplyMatrix(v, m, v);
 
     if (v[1] >= g_ovl_5140) {
         ctx = fn_ovl_1020();

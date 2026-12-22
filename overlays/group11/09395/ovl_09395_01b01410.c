@@ -6,7 +6,7 @@ extern u8 D_01B00FA0[];
 extern void *D_01B009A8;
 extern void *D_01B00978;
 
-int func_002B7CE8(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
 void func_01B01410(float f20)
 {
@@ -17,8 +17,8 @@ void func_01B01410(float f20)
     u8 alpha;
 
     s1 = func_002B49A0(D_01B009C0, 2, 5);
-    func_002DD128(mat0);
-    func_002DD128(mat1);
+    sceVu0UnitMatrix(mat0);
+    sceVu0UnitMatrix(mat1);
     mat0[0][0] = 0.0010000001f;
     mat0[1][1] = 0.0010000001f;
     mat0[2][2] = 0.0010000001f;
@@ -46,5 +46,5 @@ void func_01B01410(float f20)
     *(int *)(param + 0x10) = D_01B01318;
     D_01B01318 = D_01B01318 + D_01B01320 + D_01B01324;
 
-    func_002B7CE8(D_01B00978, param, D_01B00FA0, 0, 0, s1, 0.0f, mat0);
+    op1_mdc_ref_nolight(D_01B00978, param, D_01B00FA0, 0, 0, s1, 0.0f, mat0);
 }

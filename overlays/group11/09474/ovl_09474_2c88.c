@@ -67,15 +67,15 @@ void func_01B02C88(void) {
     }
 
     func_01B04E80(m1, m2);
-    func_002DCE38(m0, m2, mat_ptr);
-    func_002DCE38(m0, m1, m0);
+    sceVu0MulMatrix(m0, m2, mat_ptr);
+    sceVu0MulMatrix(m0, m1, m0);
 
     draw.matrix = m0;
     draw.lightColors = ctx->lightColors;
     draw.lightPositions = ctx->lightPositions;
     draw.localMatrix = mat_ptr;
 
-    func_002B7BE8(D_01B0A488, mdcRequest(&draw), mat_ptr, m2, m1);
+    op1_mdc_draw(D_01B0A488, mdcRequest(&draw), mat_ptr, m2, m1);
     func_002DA610(0, 0);
     func_01B05140(0, -1, -1);
 }

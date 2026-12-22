@@ -21,8 +21,8 @@ extern void func_01B04860(void *, float);
 int func_01B020F0(Slot80 *p)
 {
     func_01B03970(D_01B04C70, D_01B012C0);
-    D_006A3924 = &D_01B00808;
-    func_00267658(p, 0x1000, D_01B00800->parts[10], 1);
+    g_PppCurrentHeapMgr = &D_01B00808;
+    _pppStartPart(p, 0x1000, D_01B00800->parts[10], 1);
     if (p - D_01B00BC0 == 0) {
         p->pose.position.x = 0.0f;
         p->pose.position.y = 0.0f;
@@ -55,31 +55,31 @@ int func_01B021E8(Slot80 *p)
 
     if (p - D_01B00BC0 == 0) {
         func_01B03508(D_01B012C8, 0x64, m1);
-        func_002DD0B0(v0, m1[1]);
-        func_002DD998(v0, v0, -1.0f);
+        sceVu0CopyVector(v0, m1[1]);
+        sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
     } else {
         func_01B03508(D_01B012C8, 7, m1);
-        func_002DD0B0(v0, m1[0]);
-        func_002DD998(v0, v0, -1.0f);
+        sceVu0CopyVector(v0, m1[0]);
+        sceVu0ScaleVectorXYZ(v0, v0, -1.0f);
     }
     v0[1] = 0.0f;
     func_01B03698(m0, v0);
-    func_002DD0B0(m0[3], m1[3]);
+    sceVu0CopyVector(m0[3], m1[3]);
     m0[3][1] = D_01B007D0;
-    func_002DCE08(v1, m0, &p->pose.position.x);
-    func_002DD0B0(m0[3], v1);
+    sceVu0ApplyMatrix(v1, m0, &p->pose.position.x);
+    sceVu0CopyVector(m0[3], v1);
     func_01B04860(m0, 20.0f);
     func_01B03608(m2, p->pose.scale[0]);
-    func_002DCE38(m0, m0, m2);
-    func_002DD0C0(&D_006A3930, m0);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B00808;
+    sceVu0MulMatrix(m0, m0, m2);
+    sceVu0CopyMatrix(&g_pppWorldMatrix, m0);
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00808;
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        D_006A3924 = &D_01B00808;
+        g_PppCurrentHeapMgr = &D_01B00808;
         func_00267530(p);
-        D_006A3924 = &D_01B00808;
-        func_00267658(p, 0x1000, D_01B00800->parts[10], 1);
+        g_PppCurrentHeapMgr = &D_01B00808;
+        _pppStartPart(p, 0x1000, D_01B00800->parts[10], 1);
     }
     return 1;
 }

@@ -23,7 +23,7 @@ void func_01B02218(void)
     func_01B07CE8(0);
     p = func_01B08018(0);
     p->useTransform = 1;
-    func_002DD128(p);
-    func_002DD318(p, p, s->f1840);
+    sceVu0UnitMatrix(p);
+    sceVu0RotMatrixY(p, p, s->f1840);
     copy_vec(s->vec1540, p->transform.m[3]);
 }

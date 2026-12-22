@@ -26,11 +26,11 @@ int func_01B025A8(Slot80 *p)
     p->pose.scale[3] = 1.0f;
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;
     func_002675B0(p);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     {
         HeapMgr *h = &D_01B009D8;
-        D_006A3924 = h;
+        g_PppCurrentHeapMgr = h;
     }
     return func_00267FA0(p, PARTICLE_STEP_CALLBACKS) == 0;
 }

@@ -48,7 +48,7 @@ void func_01B00870(void)
 }
 
 #define SHARED_FN func_01B00878
-#define SHARED_S1 func_00120108
+#define SHARED_S1 DebugPrintf
 #define SHARED_S2 D_01B0A4A0
 #include "shared/func_01B005A8_09044.inc.c"
 #undef SHARED_FN
@@ -70,11 +70,11 @@ void func_01B00A30(void)
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
     if (o != 0) {
         if (o->w58 == 0) {
-            o->w54 = D_003F3944;
+            o->w54 = g_OpEffectPacketCursor;
         }
-        func_00294CD8(1, 2);
+        opu_main_host(1, 2);
         if (o->w58 == 0) {
-            D_003F3944 = o->w54;
+            g_OpEffectPacketCursor = o->w54;
         }
     }
 }
@@ -82,7 +82,7 @@ void func_01B00A30(void)
 #define SHARED_FN func_01B00A98
 #define SHARED_S1 D_01B0C7E0
 #define SHARED_S2 D_01B0A6E0
-#define SHARED_S3 func_00120108
+#define SHARED_S3 DebugPrintf
 #define SHARED_S4 D_01B0A4D0
 #define SHARED_S5 D_01B0A7E0
 #include "shared/func_01B007C0_09044.inc.c"
@@ -125,14 +125,14 @@ void func_01B00D50(int a)
     int i;
     int j;
 
-    D_006A3924 = &D_01B0C7E0;
+    g_PppCurrentHeapMgr = &D_01B0C7E0;
     for (i = 63; i >= 0; i--) {
         D_01B0A4E0[i] = 0;
     }
     for (j = 0; j < 64; j++) {
         if (D_01B0A6E0[j] != 0) {
             D_01B0A6E0[j] = 0;
-            D_006A3924 = &D_01B0C7E0;
+            g_PppCurrentHeapMgr = &D_01B0C7E0;
             _pppAllFreePObject(&D_01B0A7E0[j]);
         }
     }
@@ -147,7 +147,7 @@ int func_01B00E10(V6HeapOwner *o)
         if (s != 0) {
             HeapMgr *m = &D_01B0C7E0;
 
-            D_006A3924 = m;
+            g_PppCurrentHeapMgr = m;
             _pppAllFreePObject(s);
             D_01B0A6E0[s->slotIndex] = 0;
             o->slot = 0;
@@ -180,8 +180,8 @@ void func_01B00F30(OvlR6Obj *o)
 
     if (m->res == 0) {
         pppInitEnv(m, 0, o->heapBuffer, o->heapSize);
-        if (D_007649A0 != 0) {
-            func_00293D48((int)m, 0x8003);
+        if (g_OpDebugMode != 0) {
+            op_heap_display_set_heap((int)m, 0x8003);
         }
     }
 }
@@ -197,7 +197,7 @@ void func_01B010B0(void)
 
 int func_01B010B8(void *target)
 {
-    Oef2Hdr *res = D_00703E20.ovl;
+    Oef2Hdr *res = g_OpusHandlePool.ovl;
     int i;
 
     if (res != 0) {

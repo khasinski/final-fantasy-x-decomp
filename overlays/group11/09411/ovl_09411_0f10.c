@@ -29,12 +29,12 @@ void ovl_09411_0f10(u128 *src)
         }
         fn_ovl_52d0(p, func_002B49A0(g_ovl_res, 9, 0));
         MMI_COPY_VEC_A3(&p->base.position, src);
-        p->base.velocity[0] = func_002B3DB0(0.4f);
-        p->base.velocity[1] = func_002B3DB0(0.4f);
-        p->base.velocity[2] = func_002B3DB0(0.4f);
-        p->base.angle = func_002B3DB0(6.2831855f);
+        p->base.velocity[0] = op_random(0.4f);
+        p->base.velocity[1] = op_random(0.4f);
+        p->base.velocity[2] = op_random(0.4f);
+        p->base.angle = op_random(6.2831855f);
         {
-            float t = (func_002B3DF8(0.5f) + 1.0f) * 0.1f;
+            float t = (op_random_p(0.5f) + 1.0f) * 0.1f;
             p->base.f34 = -10.0f;
             p->base.life = -1;
             p->base.colorDuration = 0;
@@ -51,12 +51,12 @@ void ovl_09411_0f10(u128 *src)
         }
         fn_ovl_52d0(p, func_002B49A0(g_ovl_res, 9, 1));
         MMI_COPY_VEC_A3(&p->base.position, src);
-        p->base.velocity[0] = func_002B3DB0(2.0f);
+        p->base.velocity[0] = op_random(2.0f);
         p->base.velocity[1] = 2.0f;
-        p->base.velocity[2] = func_002B3DB0(2.0f);
-        p->base.angle = func_002B3DB0(6.2831855f);
+        p->base.velocity[2] = op_random(2.0f);
+        p->base.angle = op_random(6.2831855f);
         {
-            float t = (func_002B3DF8(0.5f) + 1.0f) * 0.005f;
+            float t = (op_random_p(0.5f) + 1.0f) * 0.005f;
             p->base.f34 = -10.0f;
             p->base.life = 0x10;
             p->base.colorDuration = 0x10;

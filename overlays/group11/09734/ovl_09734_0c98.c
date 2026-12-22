@@ -30,7 +30,7 @@ typedef struct {
 extern void *D_01B007F4;
 extern s32 D_01B007E8;
 
-int func_002B7CE8(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
 void ovl_09734_0c98(float arg0) {
     float mat0[4][4] __attribute__((aligned(16)));
@@ -40,8 +40,8 @@ void ovl_09734_0c98(float arg0) {
     s32 s2;
 
     s3 = func_002B49A0(D_01B007F4, 2, 3);
-    func_002DD128(mat0);
-    func_002DD128(mat1);
+    sceVu0UnitMatrix(mat0);
+    sceVu0UnitMatrix(mat1);
     mat0[0][0] = 0.00100000005f;
     mat0[1][1] = 0.00100000005f;
     mat0[2][2] = 0.00100000005f;
@@ -67,5 +67,5 @@ void ovl_09734_0c98(float arg0) {
     param.w10 = D_01B00BC8;
     D_01B00BC8 = D_01B00BC8 + D_01B00BD0 + D_01B00BD4;
 
-    func_002B7CE8(D_01B007B8, &param, D_01B009F0, 0, 0, s3, 0.0f, mat0);
+    op1_mdc_ref_nolight(D_01B007B8, &param, D_01B009F0, 0, 0, s3, 0.0f, mat0);
 }

@@ -31,7 +31,7 @@ void func_01B01850(void *pool, void *tex, float *pos, float *dir)
         func_01B02BC0(D_01B037B0);
         return;
     }
-    func_002DD998(v, dir, (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 0.1f + 0.1f);
+    sceVu0ScaleVectorXYZ(v, dir, (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 0.1f + 0.1f);
     p->w34 = 24;
     p->w30 = 24;
     p->w38 = 12;
@@ -41,7 +41,7 @@ void func_01B01850(void *pool, void *tex, float *pos, float *dir)
     p->f20 = v[0];
     p->f24 = v[1];
     p->f28 = v[2];
-    p->f74 = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->f74 = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->w90 = 0x81;
     p->w94 = 0x86;
     p->w98 = 0x8D;

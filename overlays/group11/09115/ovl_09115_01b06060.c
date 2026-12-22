@@ -117,7 +117,7 @@ void func_01B06060(SceneTask_09115 *task)
 again:
     switch (work->state) {
     case 0:
-        func_0014D3F0(7, 0, op_oef2_a_get(D_01B00690, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00690, 5, 0));
         scratch.words[0].p = &D_01B02C00[0];
         scratch.words[1].p = D_01B00A88;
         scratch.words[2].i = D_01B006A8;
@@ -251,7 +251,7 @@ again:
     }
     case 11:
         if (work->ticks >= 40) {
-            func_001CE050(D_01B006A8, 0x58);
+            MsEffectSetMotion(D_01B006A8, 0x58);
             work->state = 20;
             work->ticks = 0;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -300,7 +300,7 @@ again:
                     scratch.words[4].p = e0;
                     p[1].p = D_01B00A88;
                     func_01B0CFA0(p);
-                    func_002DD0B0(&e0->v.x, d->v20);
+                    sceVu0CopyVector(&e0->v.x, d->v20);
                     e0->v.w = 1.0f;
                     scratch.words[4].p = e1;
                     p[1].p = D_01B00A88;
@@ -345,7 +345,7 @@ again:
     case 21:
         if (MsEffectCheckMotion(D_01B006A8) != 0) {
             EgoAncBld *pB90;
-            func_001CE050(D_01B006A8, 0x59);
+            MsEffectSetMotion(D_01B006A8, 0x59);
             pB90 = &D_01B00B90;
             {
                 Word *q = &scratch.words[8];
@@ -375,7 +375,7 @@ again:
     case 60:
         if (MsEffectCheckMotion(D_01B006A8) != 0) {
             u32 st;
-            func_001CE050(D_01B006A8, 0x5A);
+            MsEffectSetMotion(D_01B006A8, 0x5A);
             st = work->state;
             work->state = st + 1;
         }
@@ -383,7 +383,7 @@ again:
     case 61:
         if (MsEffectCheckMotion(D_01B006A8) != 0) {
             u32 st;
-            func_001CE050(D_01B006A8, 0x5B);
+            MsEffectSetMotion(D_01B006A8, 0x5B);
             st = 10000;
             work->state = st;
         }

@@ -3,9 +3,9 @@ void SHARED_FN(OefParticleSlot *o)
 {
     if (o->effect.enabled != 0) {
         pppSetMatrix(&o->effect);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = &SHARED_S1;
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        g_PppCurrentHeapMgr = &SHARED_S1;
         if (_pppRunPart(&o->effect, PARTICLE_STEP_CALLBACKS) != 0) {
             o->effect.enabled = 0;
         }

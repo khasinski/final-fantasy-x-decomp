@@ -4,5 +4,5 @@
 
 void func_01B01748(int idx, float dir)
 {
-    func_00110300(func_01B01630(idx), dir);
+    Ch_SetRot(func_01B01630(idx), dir);
 }

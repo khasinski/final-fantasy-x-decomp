@@ -122,7 +122,7 @@ void Sg_MapInitAll(void)
     func_0011AAB8(1 - Sg_RegGetValue(9));
 }
 
-void func_00122BF0(void)
+void Sg_MapSaveNamesToReg(void)
 {
     Sg_RegSetString(5, g_SgMapDirNames[0].b);
     Sg_RegSetString(7, g_SgMapDirNames[1].b);
@@ -158,7 +158,7 @@ void Sg_MapSetName(const char *s, int on)
     } else {
         func_002F072C(g_SgMapDirNames[g_SgMapDirSelect].b, s);
     }
-    func_00122BF0();
+    Sg_MapSaveNamesToReg();
 }
 
 void Sg_MapSetEnableShade(s8 v)
@@ -228,7 +228,7 @@ void Sg_MapInit(void)
         p = Sg_PcRead(path0);
     }
     Sg_IdFixupAndSet(p);
-    func_00122BF0();
+    Sg_MapSaveNamesToReg();
 }
 
 void sceVu0RotTransPers(void *out, void *a, void *b, int c);

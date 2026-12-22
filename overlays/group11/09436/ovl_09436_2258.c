@@ -81,11 +81,11 @@ void func_01B02258(void) {
                 it->unk88 = lerp_ang(it->unk98, 0.0f, t);
 
                 if (it->unkD8 == 1) {
-                    func_002DD128(mat);
-                    func_002DD1C8(mat, mat, it->unk88);
-                    func_002DD270(mat, mat, it->unk80);
-                    func_002DD318(mat, mat, it->unk84);
-                    func_002DCE38(it->mat40, it->mat00, mat);
+                    sceVu0UnitMatrix(mat);
+                    sceVu0RotMatrixZ(mat, mat, it->unk88);
+                    sceVu0RotMatrixX(mat, mat, it->unk80);
+                    sceVu0RotMatrixY(mat, mat, it->unk84);
+                    sceVu0MulMatrix(it->mat40, it->mat00, mat);
                 }
                 copy_vec(it->vec70, it->vec30);
             }

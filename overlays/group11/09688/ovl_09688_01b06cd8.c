@@ -9,19 +9,19 @@ static inline void copy_vec(void *dst, void *src)
 
 extern MdcHdr *D_01B0DCAC;
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void *func_01B06578(void);
-extern float func_00110AF0(void *a0);
-extern float func_001107C0(void *a0);
-extern float func_001107C8(void *a0);
-extern float func_001107D0(void *a0);
+extern float Ch_GetDataScale(void *a0);
+extern float Ch_GetScaleX(void *a0);
+extern float Ch_GetScaleY(void *a0);
+extern float Ch_GetScaleZ(void *a0);
 extern void func_01B0AD18(float (*m)[4], void *a1);
 extern void func_01B089F8(float (*m1)[4], float (*m2)[4]);
 extern void func_01B08BD8(float (*m)[4]);
 extern void func_01B08BA8(float (*m)[4]);
-extern s32 func_0010D380(void *a0, s32 a1, s32 a2);
-extern s32 func_0010D3A8(void *a0, s32 a1, s32 a2);
-extern void func_0010D4D8(void *a0, s32 a1);
+extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
+extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
+extern void Ch_TextureLoadClut(void *a0, s32 a1);
 
 void func_01B06CD8(void *a0, float *a1, s32 a2)
 {
@@ -36,7 +36,7 @@ void func_01B06CD8(void *a0, float *a1, s32 a2)
     float sc;
 
     draw.flags = 0x21C;
-    draw.packetStart = func_001038F8();
+    draw.packetStart = Sg_PacketGetPtr();
     draw.drawIdLo = 0x44;
     draw.alpha = a2;
     draw.drawIdHi = 0x80;
@@ -63,30 +63,30 @@ void func_01B06CD8(void *a0, float *a1, s32 a2)
     draw.lightLevel = 0;
 
     chr = func_01B06578();
-    func_002DD128(m70);
-    sc = func_00110AF0(chr) * 0.001f;
+    sceVu0UnitMatrix(m70);
+    sc = Ch_GetDataScale(chr) * 0.001f;
     m70[2][2] = sc;
     m70[1][1] = sc;
     m70[0][0] = sc;
-    m70[0][0] *= func_001107C0(chr);
-    m70[1][1] *= func_001107C8(chr);
-    m70[2][2] *= func_001107D0(chr);
+    m70[0][0] *= Ch_GetScaleX(chr);
+    m70[1][1] *= Ch_GetScaleY(chr);
+    m70[2][2] *= Ch_GetScaleZ(chr);
     func_01B0AD18(m70, a0);
     copy_vec(m70[3], a1);
     func_01B089F8(mF0, m130);
-    func_002DCE38(mB0, m130, m70);
-    func_002DCE38(mB0, mF0, mB0);
+    sceVu0MulMatrix(mB0, m130, m70);
+    sceVu0MulMatrix(mB0, mF0, mB0);
     func_01B08BD8(m170);
     func_01B08BA8(m1B0);
     draw.matrix = mB0;
     draw.lightColors = m170;
     draw.lightPositions = m1B0;
     draw.localMatrix = m70;
-    func_0010D380(chr, -1, 0x3C00);
-    func_0010D3A8(chr, -1, 0x2EE0);
+    Ch_TextureSetImageBase(chr, -1, 0x3C00);
+    Ch_TextureSetClutBase(chr, -1, 0x2EE0);
     func_0010D4A0(chr, -1);
-    func_0010D4D8(chr, -1);
-    func_002B7BE8(D_01B0DCAC, mdcRequest(&draw), m70, m130, mF0);
-    func_0010D380(chr, -1, -1);
-    func_0010D3A8(chr, -1, -1);
+    Ch_TextureLoadClut(chr, -1);
+    op1_mdc_draw(D_01B0DCAC, mdcRequest(&draw), m70, m130, mF0);
+    Ch_TextureSetImageBase(chr, -1, -1);
+    Ch_TextureSetClutBase(chr, -1, -1);
 }

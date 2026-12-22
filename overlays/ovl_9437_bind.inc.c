@@ -21,7 +21,7 @@ extern ObjAE0 D_01B00AE0;
 extern ObjA310 *D_01B0A310;
 
 extern void *OVL_9437_GET_ELEM(int);
-extern void func_00110648(void *, int);
+extern void Ch_EnClip(void *, int);
 extern void Ch_BindToElem(void *, void *, int);
 
 void OVL_9437_FUNC(void)
@@ -35,14 +35,14 @@ void OVL_9437_FUNC(void)
         s0 = OVL_9437_GET_ELEM(s3->w1F1C);
         s1->b16 = 0x21;
         s1->pC8 = s0;
-        func_00110648(s0, 0);
+        Ch_EnClip(s0, 0);
         s2 = s0;
         s1->cnt++;
     }
     s0 = OVL_9437_GET_ELEM(0x4029);
     s1->b15 = 0x20;
     s1->pC4 = s0;
-    func_00110648(s0, 0);
+    Ch_EnClip(s0, 0);
     {
         register int c __asm__("$3") = s1->cnt + 1; /* DEBT(REG): pin to match ee-gcc allocation */
         s1->cnt = c;

@@ -22,7 +22,7 @@ void func_01B00A30(int a0_in)
 
     i = 0;
     sum = zero;
-    ctx->caster = func_001CE048(a0);
+    ctx->caster = MsGetEff2Chr(a0);
     ctx->casterObj = func_01B01BF0(ctx->caster);
     p = func_001E53D0(a0, &ctx->count);
     if (ctx->count > zero) {

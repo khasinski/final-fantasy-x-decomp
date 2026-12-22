@@ -16,7 +16,7 @@ void func_01B013C8(void)
 {
     int p;
 
-    func_00103208(func_01B01F20(1));
+    Ch_Dispose(func_01B01F20(1));
     func_01B03720(0x3013);
     func_01B03348(0, 0);
     func_01B03348(-1, 0);
@@ -27,9 +27,9 @@ void func_01B013C8(void)
     func_01B031C8(-1, 0);
     func_01B02D18(-1, 1);
     func_01B02F98(1);
-    func_00118098(0, 0);
-    func_00118098(1, 0);
-    func_00117E58(0);
+    Sg_SetFocus(0, 0);
+    Sg_SetFocus(1, 0);
+    Sg_Blur(0);
     p = func_01B01F58(0, 1);
     if (p != 0) {
         func_00110718(p, 0);

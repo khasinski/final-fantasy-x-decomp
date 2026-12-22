@@ -5,19 +5,19 @@
 
 int func_01B01068(void)
 {
-    func_0019FE38(&D_00313CB0);
+    rcefMainSetEnv(&D_00313CB0);
     return 0;
 }
 
 int func_01B01090(void)
 {
-    func_0019FE48(&D_00313CB0);
+    rcefMainSetEnv2(&D_00313CB0);
     return 0;
 }
 
 int func_01B010B8(void)
 {
-    func_0019FE58(&D_00313CB0);
+    rcefMainProcRunAfter(&D_00313CB0);
     return 0;
 }
 

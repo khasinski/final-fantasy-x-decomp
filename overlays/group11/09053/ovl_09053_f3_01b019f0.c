@@ -5,7 +5,7 @@
 void func_01B019F0(int idx, float *out)
 {
     void *h = func_01B01630(idx);
-    float s = func_00110AF0(h) * 0.001f;
+    float s = Ch_GetDataScale(h) * 0.001f;
 
     out[0] = Ch_GetScaleX(h) * s;
     out[1] = Ch_GetScaleY(h) * s;

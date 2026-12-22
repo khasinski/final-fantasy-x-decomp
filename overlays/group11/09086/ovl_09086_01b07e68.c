@@ -126,12 +126,12 @@ s32 ovl_09086_01b07e68(void)
 {
     func_01B05E08();
     D_01B0004C = D_01D1E680;
-    func_002B4980(D_01B00730);
-    func_002B4980(D_01B00734);
+    op_oef2_set2(D_01B00730);
+    op_oef2_set2(D_01B00734);
     D_01B173AC = P8ParticleConfig(D_01B00730, 0);
-    func_002678E0(D_01B173AC, &D_01B00050);
-    func_00267A68(&D_01B17380, D_01B173AC, D_01C1E680, 0x100000);
-    func_002D02E8(D_01B00730, 0, 0xB, 2);
+    _pppInitData(D_01B173AC, &D_01B00050);
+    pppInitEnv(&D_01B17380, D_01B173AC, D_01C1E680, 0x100000);
+    op_oef2_tex_clut_cue_multi(D_01B00730, 0, 0xB, 2);
     func_002944B0(D_01B00734, 0, 0x3E8, 2);
 
     {
@@ -148,7 +148,7 @@ s32 ovl_09086_01b07e68(void)
     D_01B00B60.f[3] = 1.0f;
 
     call_func_01B0F5A0(&D_01B00D80, &D_01B00B20);
-    func_002DD0B0(D_01B00D80.v20_09086_01b07e68.f, &D_01B00B60);
+    sceVu0CopyVector(D_01B00D80.v20_09086_01b07e68.f, &D_01B00B60);
     D_01B00D80.v20_09086_01b07e68.f[1] -= 600.0f;
 
     call_func_01B0F5A0(&D_01B00DB0, &D_01B00B20);
@@ -184,7 +184,7 @@ s32 ovl_09086_01b07e68(void)
     D_01B01F90.v20_09086_01b07e68.w[2] = 0;
 
     call_func_01B0F5A0(&D_01B01F60, &D_01B00B20);
-    func_002DD0B0(D_01B01F60.v20_09086_01b07e68.f, D_01B02110.v20_09086_01b07e68.f);
+    sceVu0CopyVector(D_01B01F60.v20_09086_01b07e68.f, D_01B02110.v20_09086_01b07e68.f);
 
     call_func_01B0F5A0(&D_01B01F30, &D_01B00B20);
     D_01B01F30.v20_09086_01b07e68.w[0] = 0;

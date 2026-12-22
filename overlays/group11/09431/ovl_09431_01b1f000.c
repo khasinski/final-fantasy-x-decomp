@@ -71,7 +71,7 @@ void func_01B1F000(MsgF000 *a0)
             m2[1] = s0->v20;
             g_fn_1f1c0(m2);
         } else {
-            func_002DD0B0(s0->v20, m0.pC + (m0.h6 * 0x10 - 0x10));
+            sceVu0CopyVector(s0->v20, m0.pC + (m0.h6 * 0x10 - 0x10));
             s0->f2C = 1.0f;
         }
     }

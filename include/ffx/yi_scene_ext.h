@@ -118,7 +118,7 @@ void Sg_DebugFill(int a);
 float Ch_GetRot(Chr *chr);
 
 void rcdtParseGetBin(W3Reader *r, void *dst, int n);
-void func_0019A420(W3Img *o);
+void rcbgTrxInitImageTags(W3Img *o);
 void rcfxParticleClearForces(struct R2Obj1A44 *o);
 void MsGetTransChrPos(BtlChr *c, float *v);
 void MsSaveAddHP(int i, int v);
@@ -150,7 +150,7 @@ typedef struct R2Cpy10 { u16 h0, h2; int w4, w8; u8 padC[4]; u8 sub[4][0x10]; } 
 typedef struct R2Big68 { u8 pad0[0x68260]; int w68260; u8 pad68264[0xC]; float m68270[16][4]; } R2Big68; /* DEBT(NAME): guess */
 typedef struct R2Mat40 { u8 pad0[4]; int w4; u8 pad8[0x38]; float m40[16][4]; } R2Mat40; /* DEBT(NAME): guess */
 void yiCopyVec4(void *dst, void *src);
-void func_0017B1F8(R2Cpy10 *d, R2Cpy10 *s);
+void yiCopyRecordFourVec4(R2Cpy10 *d, R2Cpy10 *s);
 
 typedef struct R2Big4000 {
     R2Quad q[0x400];

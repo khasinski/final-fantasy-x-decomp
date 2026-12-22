@@ -15,12 +15,12 @@ void func_01B01CD0(float m[4][4], void *eye, void *at)
     float z[4];
     Vec4Q_09414 up = D_01B02C10;
 
-    func_002DD038(dir, at, eye);
-    func_002DCEC8(z, dir);
-    func_002DCE80(x, &up, z);
-    func_002DCE80(y, z, x);
-    func_002DCEC8(x, x);
-    func_002DCEC8(y, y);
+    sceVu0SubVector(dir, at, eye);
+    sceVu0Normalize(z, dir);
+    sceVu0OuterProduct(x, &up, z);
+    sceVu0OuterProduct(y, z, x);
+    sceVu0Normalize(x, x);
+    sceVu0Normalize(y, y);
     *(qword *)m[3] = 0;
     m[0][0] = x[0];
     m[0][1] = x[1];

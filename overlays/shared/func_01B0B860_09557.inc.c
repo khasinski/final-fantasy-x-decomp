@@ -25,14 +25,14 @@ void SHARED_FN(MsgB860 *a0)
         node = a0->node;
         if (node->flags & 1) {
             if (node->f2C-- != 0.0f) {
-                float r = func_001ACED8() - 0.99f;
+                float r = frnd() - 0.99f;
                 int s1 = 1 - (func_001ACEA0() & 2);
                 float x = (node->f1C + node->f20 * r) * (float)s1;
                 int s2i = 1 - (func_001ACEA0() & 2);
                 float y = (node->f24 + node->f28 * r) * (float)s2i;
                 float amp = node->f38 - (node->f2C / node->f30) * node->f3C;
                 node->f34 = amp;
-                func_001AAC18(x * amp, y * amp);
+                MsScreenOffset(x * amp, y * amp);
             } else {
                 node->flags &= ~1;
                 if (node->flags & 2) {
@@ -43,7 +43,7 @@ void SHARED_FN(MsgB860 *a0)
                 }
             }
         } else {
-            func_001AAC18(0.0f, 0.0f);
+            MsScreenOffset(0.0f, 0.0f);
         }
     }
 }

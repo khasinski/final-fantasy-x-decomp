@@ -51,7 +51,7 @@ void func_001A2250(W3Task *t)
     }
 }
 
-void func_001A2270(W3Task *t)
+void rcefTaskWaitMotionFrameStopSeq(W3Task *t)
 {
     int id;
     Chr *obj;
@@ -66,7 +66,7 @@ void func_001A2270(W3Task *t)
     }
 }
 
-void func_001A2300(W3Task *t)
+void rcefTaskWaitEffectFlagSeq(W3Task *t)
 {
     if (AtelGetEffectFlag(t->frame[t->sp].count) != 0) {
         rcefTaskRetSeqCont(t);
@@ -165,7 +165,7 @@ void rcefChrNew(RcefObj100 *o, int id, int a2, int a3)
     Ch_DrawEnEffect(o->chr, 1);
 }
 
-void func_001A2608(RcefObj100 *obj) {
+void rcefChrDraw(RcefObj100 *obj) {
     float *mC0 = obj->mC0;
     float *m80 = obj->m80;
 
@@ -807,7 +807,7 @@ void rcefCreateChrClut(s32 arg0) {
 }
 
 
-void func_001A3890(int id, float *add, float *mul)
+void rcefCalcChrClutAddMul(int id, float *add, float *mul)
 {
     int i;
     Chr *chr;
@@ -929,7 +929,7 @@ void rcefCalcChrRotMatrix(int id, void *dst, float *in)
 
     VU0_COPY_VEC_VF31(a, in);
     rcefVecToField(a);
-    func_001B6790(id, b);
+    MsGetChrPos(id, b);
     rcMat4fSetScale001(m);
     op_rt_m_yxz(dst, m, a, b);
 }
@@ -970,7 +970,7 @@ void rcefCalcChrElemRotMatrix(int id, int elem, float *dst, float *in)
                      : "f"(k), "r"(p), "r"(q)
                      : "memory");
     sceVu0UnitMatrix(m2);
-    func_001B6790(id, m2 + 12);
+    MsGetChrPos(id, m2 + 12);
     rcMat4fSetScale0001(dst);
     sceVu0MulMatrix(dst, m1, dst);
     sceVu0MulMatrix(dst, m0, dst);
@@ -1063,7 +1063,7 @@ void rcefCalcChrElemRotMatrixAng(int id, int elem, float *dst, float *in, float 
     VU0_SUB_XYZ_VF31_INPLACE(v1, q);
     sceVu0UnitMatrix(m3);
     q = m3 + 12;
-    func_001B6790(id, q);
+    MsGetChrPos(id, q);
     VU0_SUB_XYZ_VF31_INPLACE(q, v1);
     rcMat4fSetScale001(dst);
     sceVu0MulMatrix(dst, m2, dst);
@@ -1136,7 +1136,7 @@ void rcefCalcRotMatrix(float *m, float *rot)
     op_rt_m_yxz(m, m, p, v0);
 }
 
-void func_001A4288(s32 id) {
+void rcefPlaySe(s32 id) {
     Oef2SoundCue *se = op_oef2_a_get(D_00313CB0.res, 6, id);
 
     op_oef2_sep_number_get(se);
@@ -1147,7 +1147,7 @@ void rcefPlayStream(s32 id, s32 cue) {
     op_oef2_stream_cue(op_oef2_a_get(D_00313CB0.res, 6, id), cue, 0x800);
 }
 
-void func_001A4310(s32 id) {
+void rcefPlaySeIfCueIdle(s32 id) {
     if (op_oef2_sound_cue_check(0x800) == 0) {
         op_oef2_se_on(op_oef2_a_get(D_00313CB0.res, 6, id), 0x40, 0x100);
     }

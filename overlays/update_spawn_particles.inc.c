@@ -8,12 +8,12 @@ extern float D_01B00EC0[16];
 extern float eff_sin_t[4096];
 
 extern int func_001ACEA0(void);
-extern float func_001ACED8(void);
+extern float frnd(void);
 extern void SPAWN_BATCH(EgoReservation *arg);
 extern void RELEASE_PARTICLES(EgoAncBldDirectional **arg);
-extern void func_002DCE08(void *dst, void *m, void *v);
-extern void func_002DCE38(void *dst, void *a, void *b);
-extern void func_002DD0B0(void *dst, void *src);
+extern void sceVu0ApplyMatrix(void *dst, void *m, void *v);
+extern void sceVu0MulMatrix(void *dst, void *a, void *b);
+extern void sceVu0CopyVector(void *dst, void *src);
 
 void UPDATE_PARTICLES(EgoIter *arg)
 {
@@ -52,7 +52,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
                 u32 rnd;
                 p->anim.frame = 0;
                 p->anim.timer = 0;
-                r = func_001ACED8() - 0.99f;
+                r = frnd() - 0.99f;
                 rnd = func_001ACEA0();
                 p->anim.timer = rnd;
                 p->animationIndex = ((rnd & 3) == 0);
@@ -67,10 +67,10 @@ void UPDATE_PARTICLES(EgoIter *arg)
                 p->baseScale = p->baseScale * r + 0.005f;
                 p->growth = 0.0f;
                 p->active = 1;
-                func_002DD0B0(p->pos, st->origin);
-                p->pos[0] += 15.0f - (func_001ACED8() - 0.99f) * 30.0f;
-                p->pos[1] += 15.0f - (func_001ACED8() - 0.99f) * 30.0f;
-                p->pos[2] += 15.0f - (func_001ACED8() - 0.99f) * 30.0f;
+                sceVu0CopyVector(p->pos, st->origin);
+                p->pos[0] += 15.0f - (frnd() - 0.99f) * 30.0f;
+                p->pos[1] += 15.0f - (frnd() - 0.99f) * 30.0f;
+                p->pos[2] += 15.0f - (frnd() - 0.99f) * 30.0f;
                 p->vx = st->velocity[0] * -7.0f * r;
                 p->vy = st->velocity[1] * -7.0f * r;
                 p->vz = st->velocity[2] * -7.0f * r;
@@ -111,7 +111,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
             if (p->active && p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
-                func_002DCE08(mat[3], D_01B00E80, p->pos);
+                sceVu0ApplyMatrix(mat[3], D_01B00E80, p->pos);
                 rot = p->rot;
                 scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
@@ -137,7 +137,7 @@ void UPDATE_PARTICLES(EgoIter *arg)
                      * register across the loop but rebuilds it from sp for this call. */
                     void *dst;
                     __asm__("addiu %0, $sp, 64" : "=r"(dst));
-                    func_002DCE38(dst, D_01B00EC0, mat);
+                    sceVu0MulMatrix(dst, D_01B00EC0, mat);
                 }
                 __asm__("" :: "r"(mtx));
                 if (p->growth < 4.0f) {

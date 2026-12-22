@@ -40,6 +40,6 @@ void ovl_09478_01b05a38(void)
         }
     }
     m->mode = flag;
-    func_001E4C80(0, arg);
+    MsEffectSetCameraBuf(0, arg);
     m->resourceId = id;
 }

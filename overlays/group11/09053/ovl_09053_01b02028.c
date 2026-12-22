@@ -4,7 +4,7 @@
 
 extern u8 *func_001E4F58(int, int *);
 extern void *func_001B4E58(int);
-extern void func_00110220(void *, float *, float *, float *);
+extern void Ch_GetPos(void *, float *, float *, float *);
 
 void func_01B02028(float *out)
 {
@@ -17,7 +17,7 @@ void func_01B02028(float *out)
     ids = func_001E4F58(0x13, &cnt);
     sum[0] = sum[1] = sum[2] = 0.0f;
     for (i = 0; i < cnt; i++) {
-        func_00110220(func_001B4E58(ids[i]), &pos[0], &pos[1], &pos[2]);
+        Ch_GetPos(func_001B4E58(ids[i]), &pos[0], &pos[1], &pos[2]);
         VU0_ADD_XYZ(sum, sum, pos);
     }
     __asm__ volatile(

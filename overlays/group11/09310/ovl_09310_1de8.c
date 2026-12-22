@@ -58,7 +58,7 @@ void func_01B01DE8(void)
         return;
     }
 
-    func_002DD128(m3);
+    sceVu0UnitMatrix(m3);
     func_01B028C8(-1, m0);
     func_01B03BC8(-1, m1);
     func_01B03C28(m2);

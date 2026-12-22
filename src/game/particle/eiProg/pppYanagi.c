@@ -73,7 +73,7 @@ void ScreenProjection(struct W3Whole *arg0) {
     arg0->m[3][2] = (float) ((temp_f21 * -2.0f * temp_f22) / temp_f2);
 }
 
-int func_00270DD8(char *m, char *v, int n) {
+int prcClipVertex(char *m, char *v, int n) {
     int f;
 
     __asm__ volatile("lqc2     $vf4, 0(%0)\n"
@@ -323,7 +323,7 @@ void func_00271788(ParticleGifPacket *packet)
 
 extern void op_rot_m_z(void *, void *, float);
 
-void func_00271790(Particle *p, PtEmitter *k, T6_PSysW *s)
+void pppDrawShapeFieldInitParticle(Particle *p, PtEmitter *k, T6_PSysW *s)
 {
     p->time = 0;
     p->frame = 0;
@@ -360,7 +360,7 @@ void pppDrawShapeFieldEmit(T6_PObj *o, PtEmitter *k, T6_PrEnt *ctx)
         __asm__("" : "+r"(delay)); /* DEBT(ORDER): separate the zero delay test from the loop counter initialization */
         for (i = 0; i < k->draw.burst; i++) {
             Particle *p = &s->parts[s->next];
-            func_00271790(p, k, s);
+            pppDrawShapeFieldInitParticle(p, k, s);
             VU0_STORE_UNIT_W(&p->position);
             KeVecAddRandom(&p->position.x, k->spread, k->spreadMode);
             if (++s->next >= (u32)k->count) {
@@ -1244,7 +1244,7 @@ void pppDrawMdlInfDraw(ScriptWork *base_, YanagiGridKey *k_, T6_PrEnt *ctx_)
                 sceVu0MulMatrix(matF, g_pppCameraMatrix, matF);
                 sceVu0MulMatrix(matE, g_pppScreenMatrix, matF);
                 sceVu0MulMatrix(matB, matA, matF);
-                if (func_00270DD8((char *)matB, (char *)box, 4) == 0) {
+                if (prcClipVertex((char *)matB, (char *)box, 4) == 0) {
                     draw.packet = g_pppPacketPtr;
                     g_pppPacketPtr = op1_md_draw((OmdH *)mdl2, &draw);
                 }
@@ -1719,7 +1719,7 @@ void pppDrawRainLines(ScriptWork *base, YanagiFieldKey *k, T6_PrEnt *ctx)
                          :
                          : "r"(p->pos), "r"(ofs), "r"(v1)
                          : "memory");
-        if (func_00270DD8((char *)&m1, (char *)v0, 2) == 0) {
+        if (prcClipVertex((char *)&m1, (char *)v0, 2) == 0) {
             sceVu0ApplyMatrix(v0, &m2, v0);
             sceVu0DivVectorXYZ(v0, v0, v0[3]);
             sceVu0ApplyMatrix(v1, &m2, v1);
@@ -2056,7 +2056,7 @@ void pppDrawMdlCameraDraw(ScriptWork *base, YanagiMotionKey *k, T6_PrEnt *ctx)
     g_pppPacketPtr = op1_md_draw(mdl, &draw);
 }
 
-int func_00275A68(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+int pppDrawShapeFieldCameraAlloc(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
 
@@ -2073,7 +2073,7 @@ int func_00275A68(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     return 1;
 }
 
-void func_00275B30(T6_PObj *o, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraCon(T6_PObj *o, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
@@ -2087,7 +2087,7 @@ void func_00275B30(T6_PObj *o, T6_PrEnt *ctx)
     s->done = 0;
 }
 
-void func_00275BB8(T6_PObj *base, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraDes(T6_PObj *base, T6_PrEnt *ctx)
 {
     T6_PSysB *w = SLOT_WORK(T6_PSysB, base, ctx, 0);
 
@@ -2101,10 +2101,10 @@ void func_00275BB8(T6_PObj *base, T6_PrEnt *ctx)
     }
 }
 
-void func_00275F00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
-void func_00276C38(PtEmitterB *e, PtOwnerB *o);
+void pppDrawShapeFieldCameraEmit(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
+void pppDrawShapeFieldCameraStep(PtEmitterB *e, PtOwnerB *o);
 
-void func_00275C20(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraDraw(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PLife *life = *o->life;
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
@@ -2120,7 +2120,7 @@ void func_00275C20(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     if (g_PppCurrentHeapMgr->tbl[k->id] == 0) {
         return;
     }
-    if (s->parts == 0 && !func_00275A68(o, k, ctx)) {
+    if (s->parts == 0 && !pppDrawShapeFieldCameraAlloc(o, k, ctx)) {
         return;
     }
     t = o->t;
@@ -2147,14 +2147,14 @@ void func_00275C20(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     }
     if (g_pppUpdatePaused == 0) {
         if (ppvMng->stopMode == 0) {
-            func_00275F00(o, k, ctx);
+            pppDrawShapeFieldCameraEmit(o, k, ctx);
         }
-        func_00276008(o, k, ctx, s);
-        func_00276C38(k, s);
+        pppDrawShapeFieldCameraRender(o, k, ctx, s);
+        pppDrawShapeFieldCameraStep(k, s);
     }
 }
 
-void func_00275DF0(Particle *p, PtEmitterB *k, T6_PSysB *s)
+void pppDrawShapeFieldCameraInitParticle(Particle *p, PtEmitterB *k, T6_PSysB *s)
 {
     p->time = 0;
     p->frame = 0;
@@ -2181,7 +2181,7 @@ void func_00275DF0(Particle *p, PtEmitterB *k, T6_PSysB *s)
     op_rot_m_z(p->transform, p->transform, p->rotation.z * 4096.0f / 360.0f);
 }
 
-void func_00275F00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
+void pppDrawShapeFieldCameraEmit(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 {
     T6_PSysB *s = SLOT_WORK(T6_PSysB, o, ctx, 0);
     float mat[4][4];
@@ -2195,7 +2195,7 @@ void func_00275F00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
     for (i = 0; i < k->draw.burst; i++) {
         Particle *p = &s->parts[s->next];
         Vec4 *position;
-        func_00275DF0(p, k, s);
+        pppDrawShapeFieldCameraInitParticle(p, k, s);
         position = &p->position;
         VU0_COPY_VEC_VF31(position, mat[3]);
         KeVecAddRandom(&position->x, k->spread, k->spreadMode);
@@ -2207,7 +2207,7 @@ void func_00275F00(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx)
 }
 
 
-void func_00276008(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
+void pppDrawShapeFieldCameraRender(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
 {
     ShapeDrawWork shapeWork;
     float m30[4][4] __attribute__((aligned(16)));
@@ -2326,7 +2326,7 @@ void func_00276008(T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, T6_PSysB *s)
 }
 
 
-void func_00276C38(PtEmitterB *e, PtOwnerB *o)
+void pppDrawShapeFieldCameraStep(PtEmitterB *e, PtOwnerB *o)
 {
     ShapeAnimation *anim = g_PppCurrentHeapMgr->tbl[e->id];
     Particle *p = o->parts;

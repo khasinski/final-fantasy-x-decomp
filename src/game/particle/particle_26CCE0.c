@@ -31,7 +31,7 @@ typedef struct ParentTransformKey {
     u32 classIndex;
 } ParentTransformKey;
 
-void func_0026CD70(ScriptWork *base, ParentTransformKey *key) {
+void pppMatrixParentLoc(ScriptWork *base, ParentTransformKey *key) {
     Vec4 *v;
     Vec4 *m;
 

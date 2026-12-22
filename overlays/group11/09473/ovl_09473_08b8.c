@@ -7,7 +7,7 @@ extern void *D_01B00760;
 extern int abs(int);
 extern void func_00108910(void *, int, float *);
 extern void *func_00107378(void *, float (*)[4]);
-extern void func_002DD0B0(float *, float *);
+extern void sceVu0CopyVector(float *, float *);
 extern void func_00294968(void *, float *, int);
 
 int ovl_09473_08b8(Slot80 *a0) {
@@ -18,11 +18,11 @@ int ovl_09473_08b8(Slot80 *a0) {
     {
         HeapCfg *cfg = D_01B006AC;
         SelectParticleHeap(&D_01B006B0);
-        func_00267658(a0, 0x1000, cfg->parts[3], 1);
+        _pppStartPart(a0, 0x1000, cfg->parts[3], 1);
     }
     func_00108910(D_01B00760, 16, &a0->pose.position.x);
     func_00107378(D_01B00760, mat);
-    func_002DD0B0(vec, mat[3]);
+    sceVu0CopyVector(vec, mat[3]);
 
     if ((double)abs((int)(a0->pose.position.y - vec[1])) < 8.996623) {
         a0->pose.position.y = (float)((double)vec[1] - 8.996623);

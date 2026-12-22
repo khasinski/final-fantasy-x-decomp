@@ -35,12 +35,12 @@ void func_01B02F40(void) {
         delay = func_001ACEA0() % 5;
 
         for (j = 0; j < 3; j++) {
-            float spd = (func_002B3DB0(0.2f) + 1.0f) * 0.2f;
+            float spd = (op_random(0.2f) + 1.0f) * 0.2f;
             func_01B060E8(D_01B0A860, obj, 9, delay, 0, 0, spd);
             copy_vec(obj->position, v);
-            obj->scale[0] = func_002B3DB0(20.0f);
-            obj->scale[1] = func_002B3DB0(20.0f);
-            obj->scale[2] = func_002B3DB0(10.0f);
+            obj->scale[0] = op_random(20.0f);
+            obj->scale[1] = op_random(20.0f);
+            obj->scale[2] = op_random(10.0f);
             obj->heading = heading;
             if (j == 2) {
                 obj->onEvent = func_01B066A8;

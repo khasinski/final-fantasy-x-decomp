@@ -2,8 +2,8 @@
 
 extern EgoClass D_01B050F0; /* EgoBgValL */
 extern void yiGetBackColor(void *);
-extern void func_00173888(void *);
-extern void func_00173720(void *);
+extern void yiGetFogColor(void *);
+extern void yiSetColorScale(void *);
 extern void yiRenderEnable(int);
 
 void func_01B0ABA0(EgoAttachArg *arg) {
@@ -28,7 +28,7 @@ void func_01B0ABA0(EgoAttachArg *arg) {
         parent->count++;
     }
     yiGetBackColor(base + 0xc0);
-    func_00173888(color);
+    yiGetFogColor(color);
     {
         char *one50 = base + 0x50;
         char *back = base + 0x80;
@@ -53,7 +53,7 @@ void func_01B0ABA0(EgoAttachArg *arg) {
                              :
                              : "r"(color), "r"(back), "r"(zero70), "r"(zero40), "r"(one50), "r"(one60), "r"(one20), "r"(one30)
                              : "memory");
-            func_00173720(one20);
+            yiSetColorScale(one20);
         }
     }
     yiRenderEnable(4);

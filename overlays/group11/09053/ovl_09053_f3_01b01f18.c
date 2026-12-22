@@ -6,7 +6,7 @@
 
 int func_01B01F18(float *out)
 {
-    int v = func_001AF358();
+    int v = MsGetBattleScene();
     int idx = -1;
     int *p = D_01B00568;
     int n = 0;

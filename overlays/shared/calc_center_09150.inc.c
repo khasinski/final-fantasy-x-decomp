@@ -8,7 +8,7 @@ static __inline__ void SHARED_FN(float *dst)
     s32 n;
 
     n = 0;
-    func_002DD0B0(origin, SHARED_S1);
+    sceVu0CopyVector(origin, SHARED_S1);
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;

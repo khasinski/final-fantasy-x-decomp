@@ -96,7 +96,7 @@ int Native_00bd_SkipRequestLevels(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return n;
 }
 
-int func_0012C188(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00be_SetEventJumpEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s32 *w = &AtelGetCurCtrlWork()->flags.w;
     int on = AtelPopStackInteger(a, ctx) != 0;
 

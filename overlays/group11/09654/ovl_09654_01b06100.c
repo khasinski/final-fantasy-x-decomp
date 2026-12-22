@@ -15,8 +15,8 @@ void func_01B06100(void *a0)
     u8 mat[0x40];
     u8 *st = g_state_db20;
 
-    func_002DCF48(mat, g_fn_b188(0));
-    func_002DCE08(a0, mat, st + 0xCB0);
+    sceVu0InversMatrix(mat, g_fn_b188(0));
+    sceVu0ApplyMatrix(a0, mat, st + 0xCB0);
 }
 
 void func_01B06158(void)

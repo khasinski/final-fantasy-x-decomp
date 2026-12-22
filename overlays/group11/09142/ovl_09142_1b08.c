@@ -10,7 +10,7 @@ extern void func_01B01700(float);
 
 int func_01B01B08(void)
 {
-    if (func_00116068()) {
+    if (Sg_GetCurExecFrames()) {
         if (D_01B00AB4 != 0) {
             D_01B00BA0 -= 0.033333336f;
         } else {
@@ -24,7 +24,7 @@ int func_01B01B08(void)
         __asm__("" :  :  : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         Ch_SetTransparent(p, v, 0);
     }
-    func_00103788(1);
+    Ch_DrawMainSituation(1);
     func_01B01700(D_01B00BA0);
     if (D_01B00BA0 == 0.0f) {
         return 0;

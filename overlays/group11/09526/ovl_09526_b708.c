@@ -3,10 +3,10 @@
  */
 #include "common.h"
 
-extern float D_004F4610[];
+extern float eff_sin_t[];
 
-#define P6_SIN(a) D_004F4610[((a) & 0xFFFF) >> 4]
-#define P6_COS(a) D_004F4610[((a) + 0x4000 & 0xFFFF) >> 4]
+#define P6_SIN(a) eff_sin_t[((a) & 0xFFFF) >> 4]
+#define P6_COS(a) eff_sin_t[((a) + 0x4000 & 0xFFFF) >> 4]
 
 void func_01B08A70(void *m);
 void func_01B0CA70(float (*dst)[4], float (*a)[4], float (*b)[4]);

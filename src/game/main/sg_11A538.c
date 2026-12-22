@@ -394,7 +394,7 @@ s32 func_0011AD80(void)
     return D_00307F38;
 }
 
-void func_0011AD90(void)
+void Sg_SyncVCallback(void)
 {
     g_SgVCount++;
     g_SgVCount2++;
@@ -416,7 +416,7 @@ void TkSg_IOPInit();
 void Sg_SetScreenCenter(s32, s32);
 void Sg_IdInitAll();
 void Sg_MapInitAll();
-void func_00125E40();
+void TkInit();
 void MovieSysInit();
 void MsScreenInit(s32, s32);
 void func_00293148();
@@ -466,7 +466,7 @@ s32 Sg_MainInit(void) {
     Cache_Init();
     scePadInit(0);
     MovieSysInit();
-    func_00125E40();
+    TkInit();
     Sg_InitAll();
     Ch_InitAll();
     Sg_MapInitAll();
@@ -504,11 +504,11 @@ s32 Sg_MainInit(void) {
     Sg_GuiSetTextureAnim(1);
     Sg_SetPause(0);
     Sg_MenuSetReserve(-1);
-    TkSetSyncVCallback(1, &func_0011AD90);
+    TkSetSyncVCallback(1, &Sg_SyncVCallback);
     Sg_SetMovieGomiAvoid(0);
     g_SgMainPrevCount = g_SgVCount;
     D_00307F2C = 0;
-    ((void (*)(int, int, s8))func_00124E00)((ffx_debugmode != 0) ? 0 : 0x17, g_SgVCount, ffx_debugmode); /* DEBT(TYPE): tklib.c reads only the first argument */
+    ((void (*)(int, int, s8))TkSetupScene)((ffx_debugmode != 0) ? 0 : 0x17, g_SgVCount, ffx_debugmode); /* DEBT(TYPE): tklib.c reads only the first argument */
     Sg_SetScreenCenter(0x100, 0xD0);
     return Sg_CalcScreenMatrix();
 }
@@ -754,7 +754,7 @@ void Sg_MainLoop(void)
         sg_AccSetCurrent();
         if (g_SgDispMode == 0) {
             if (g_SgEnableDrawMap != 0 && g_SgResource9 != 0) {
-                func_00173108();
+                yiScreff_entryIfEnabled();
             }
             AtelDrawSemiTrans_thunk();
             if (g_SgEnableDrawMenu != 0) {
@@ -782,7 +782,7 @@ void Sg_MainLoop(void)
     D_00307F2C++;
     sceGsSwapDBuffDc(&g_SgDBuffDc, D_00307F2C);
     Sg_SetTkAntiXYB(0, 1, 0x80);
-    func_0011FC58(&g_SgDBuffDc.disp[D_00307F2C & 1]);
+    Sg_SetDispTkAnti(&g_SgDBuffDc.disp[D_00307F2C & 1]);
     if (func_001577F8() != 0) {
         TOSetEnvMovieMessage();
     }

@@ -5,12 +5,12 @@ int SHARED_FN(Slot80 *p)
     float s;
 
     SelectParticleHeap(&D_01B007B8);
-    func_00267658(p, 0x1000, arr[3], 1);
+    _pppStartPart(p, 0x1000, arr[3], 1);
     D_01B00AB0[0] = 0.0f;
     D_01B00AB0[1] = 4.999995231628418f;
     D_01B00AB0[2] = -8.5999275f;
     D_01B00AB0[3] = 1.0f;
-    func_002DD0B0(&p->pose.position.x, D_01B00A00);
+    sceVu0CopyVector(&p->pose.position.x, D_01B00A00);
     s = D_01B00748 * D_01B00760;
     p->pose.scale[3] = 1.0f;
     p->pose.angles[3] = 1;

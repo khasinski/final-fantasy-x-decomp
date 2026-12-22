@@ -55,7 +55,7 @@ int ovl_09663_08d0(void)
 
     for (i = 0; i < g_tbl_4d0.total; i++) {
         int slot = order[i];
-        float scale = func_002B3DF8(0.2f) * 0.2f + 0.2f;
+        float scale = op_random_p(0.2f) * 0.2f + 0.2f;
         P8HitSound *hit;
 
         fn_ovl_3908(mgr, obj, 0, delay, 0x14, fn_ovl_3ec8, scale);

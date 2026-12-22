@@ -99,7 +99,7 @@ int TkMcGetInfo(int port, u32 *type, u32 *free, u32 *format);
 
 float Math_AngleStep(float a, float b, float c);
 void Atel_GetVoiceStreamParams(u32 a, int *b, int *c);
-void func_002D7480(u32 a, int b, int c);
+void SndStandbyStreamMain(u32 a, int b, int c);
 int sceMcInit(void);
 void TkMcResetPorts(void);
 int func_002EF240(char *fmt, ...);
@@ -191,7 +191,7 @@ void op_spline_xyz(float *dst, float t, float *pts, float *tbl, int n);
 
 void op_spline_draw_path3(float *spl, float *table, int n, void *mtx, u8 *pkt);
 void opp_dbg_draw_spl(ScriptThread *o, OpusPool *b);
-void func_002AF368(ScriptThread *o, OpusPool *b);
+void opp_dbg_draw_texture(ScriptThread *o, OpusPool *b);
 void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *b);
 void opp_dbg_draw_line(ScriptThread *o, OpusPool *b);
 void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress);

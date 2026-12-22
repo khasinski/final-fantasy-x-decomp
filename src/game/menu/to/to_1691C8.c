@@ -1696,7 +1696,7 @@ void sa_menu_start(u32 arg0)
     g_SaMenuMoveAllowed = 0;
     g_SaMenuRequest = 0;
     g_KernelPostRequestArg = 0;
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         _to_g_HddMenuEnterFunc.w1C = 0x30;
     } else {
         _to_g_HddMenuEnterFunc.w1C = 3;

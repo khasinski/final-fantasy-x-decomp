@@ -3,7 +3,7 @@
 
 #include "debug_gif_packet.h"
 
-extern u64 D_006F2CE0[];
+extern u64 g_GsEnvInitPacket[];
 extern int D_01B00BE8;
 extern DbgPkt *D_01B04A00[2];
 

@@ -4,10 +4,10 @@
 extern ParticleScene9607 *EFFECT;
 extern struct YiMesh1854D8 *BOUNDS_BUFFER;
 extern void OFFSET_POINT(float *, float *, float *);
-extern void func_002DD128(float *);
-extern void func_002DD3C0(float *, float *, float *);
-extern void func_002DCF48(float *, float *);
-extern int func_00173B90(void *buf, int size, void *aux, int flags, void *matrix, float *min, float *max, int debug);
+extern void sceVu0UnitMatrix(float *);
+extern void sceVu0RotMatrix(float *, float *, float *);
+extern void sceVu0InversMatrix(float *, float *);
+extern int yiRectToOMD(void *buf, int size, void *aux, int flags, void *matrix, float *min, float *max, int debug);
 
 void BUILD_BOUNDS(void)
 {
@@ -50,8 +50,8 @@ void BUILD_BOUNDS(void)
     }
     rot[1] = a;
 
-    func_002DD128(&m0[0][0]);
-    func_002DD3C0(&m0[0][0], &m0[0][0], rot);
+    sceVu0UnitMatrix(&m0[0][0]);
+    sceVu0RotMatrix(&m0[0][0], &m0[0][0], rot);
 
     {
         float sc = 0.100000001f;
@@ -68,7 +68,7 @@ void BUILD_BOUNDS(void)
                          : "memory");
     }
 
-    func_002DCF48(&m1[0][0], &m0[0][0]);
+    sceVu0InversMatrix(&m1[0][0], &m0[0][0]);
 
     pmin[0] = -4.9000001f;
     pmin[1] = 0.0f;
@@ -78,7 +78,7 @@ void BUILD_BOUNDS(void)
     pmax[1] = 0.0f;
     pmax[2] = 4.80000019f;
     pmax[3] = 1.0f;
-    func_00173B90(BOUNDS_BUFFER, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
+    yiRectToOMD(BOUNDS_BUFFER, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
 
     {
         float *minimum = scene->bounds.min;

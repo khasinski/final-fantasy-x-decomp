@@ -61,7 +61,7 @@ void ovl_09434_0ed8(void)
 {
     Work9434_09434 *w = g_work;
 
-    w->fc9c = func_00297C28(ovl_get_se(-1), 0, 0, 0, 0, 0, 0);
+    w->fc9c = op_et_weapon_afterimage(ovl_get_se(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void ovl_09434_0f28(SubObj9434 *obj)
@@ -70,9 +70,9 @@ void ovl_09434_0f28(SubObj9434 *obj)
 
     ovl_1d58(-1, 3, 0, obj->posd0);
     ovl_1e78(-1, 3, obj->mat80);
-    func_002DD128(mat);
-    func_002DD1C8(mat, mat, 1.5707964f);
-    func_002DCE38(obj->mat80, obj->mat80, mat);
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, 1.5707964f);
+    sceVu0MulMatrix(obj->mat80, obj->mat80, mat);
     obj->f104 = 0;
 }
 
@@ -99,7 +99,7 @@ void ovl_09434_0fb0(void)
         SubObj9434 *obj = &w->objs[5];
         int k = 28;
         for (i = 0; i < 4; i++, obj++, k += 2) {
-            float spd = (func_002B3DB0(0.2f) + 1.0f) * 0.075f;
+            float spd = (op_random(0.2f) + 1.0f) * 0.075f;
             ovl_spawn(g_mgr, obj, 2, k, 0, 0, spd);
             obj->f104 = (void *)ovl_09434_0f28;
             obj->f126 = 2;
@@ -164,7 +164,7 @@ void ovl_09434_1360(void)
     ovl_spawn(g_mgr, obj, idx, 0, 2, g_4778, 0.15f);
     ovl_get_pos(0, obj->posd0, 6);
     obj->fc4 = w->fc94;
-    if (func_001AF358() == 0x018B0046) {
+    if (MsGetBattleScene() == 0x018B0046) {
         obj->posd0[1] = w->posab0[1] - 0.5f;
     } else {
         obj->posd0[1] -= 0.5f;
@@ -188,6 +188,6 @@ void ovl_09434_14c0(void)
 {
     Work9434_09434 *w = g_work;
 
-    func_00297CE8(w->fc9c);
+    op_et_weapon_afterimage_fade(w->fc9c);
     w->fc9c = -1;
 }

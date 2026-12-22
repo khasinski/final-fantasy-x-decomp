@@ -15,7 +15,7 @@ void SHARED_FN(AnimatedParticlePool *p, float *matrix, float gravity, float drag
     }
     if (matrix != 0) {
         p->matrix_on = 1;
-        func_002DD0C0(p->matrix, matrix);
+        sceVu0CopyMatrix(p->matrix, matrix);
     } else {
         p->matrix_on = 0;
     }

@@ -2,13 +2,13 @@
 
 #include "ovl_resident.h"
 extern int D_01B007DC;
-extern int D_006A3BC4;
-extern void *D_006A3924;
+extern int g_pppUpdatePaused;
+extern void *g_PppCurrentHeapMgr;
 extern u8 D_01B00800[];
-extern u8 D_006A3A70[];
-extern u8 D_006A3970[];
+extern u8 g_pppScreenMatrix[];
+extern u8 g_pppCameraMatrix[];
 extern void *D_01B007E4;
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 extern u8 D_01B00AA8[];
 extern int D_01B007F0;
 extern int D_01B009B0;

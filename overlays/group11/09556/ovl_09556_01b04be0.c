@@ -67,12 +67,12 @@ void ovl_09556_01b04be0(Obj4BE0 *o, Arg4BE0 *a1, s32 a2)
     m0[0] = o->sub140;
     m0[1] = g_sym_08e8;
     func_01B0B7B0(m0);
-    func_002DD0B0(o->v160, a1->vD0);
+    sceVu0CopyVector(o->v160, a1->vD0);
 
     m0[0] = o->sub170;
     m0[1] = g_sym_08e8;
     func_01B0B7B0(m0);
-    func_002DD0B0(o->v190, a1->p144 + 0x20);
+    sceVu0CopyVector(o->v190, a1->p144 + 0x20);
 
     o->v190[3] *= 350.0f;
     m0[0] = o->sub1A0;

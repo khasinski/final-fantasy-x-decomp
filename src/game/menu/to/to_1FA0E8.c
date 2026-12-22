@@ -53,7 +53,7 @@ void TOMkpWindowPlainXY2(int x0, int y0, int w, int h)
     TOCtrlPkt();
 }
 
-void func_001FDD78(int, int, int, int, int, int, int);
+void TOMkpShapePartIndexXYWHC2(int, int, int, int, int, int, int);
 
 void TOMkpWindowPlain(int x, int y, int w, int h)
 {
@@ -65,8 +65,8 @@ void TOMkpWindowPlain(int x, int y, int w, int h)
         register int ww __asm__("$16") = w;
         t = TOGetEasyShapeAdrs(0xC8)->parts;
         __asm__("" : "+r"(xx));
-        func_001FDD78(0xC8, xx, y, ww, t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
-        func_001FDD78(0xCA, xx, y + t->h, ww, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        TOMkpShapePartIndexXYWHC2(0xC8, xx, y, ww, t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
+        TOMkpShapePartIndexXYWHC2(0xCA, xx, y + t->h, ww, h - t->h, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
     } else {
         register int xx __asm__("$18") = rx;
         TOMkpShapeXYWHC2(0xC8, xx, y, 0, 0, g_TOSeqWindowColor0, g_TOSeqWindowColor0);
@@ -161,12 +161,12 @@ void TOMkpSetEnvBtlWindow(void)
 
 void func_001FABF0(u8 kind, s16 x, s16 y)
 {
-    func_001EFDF8(x, y, x + 16, y + 14, 0x20, 0x20, 0x80, 0x80);
+    TOMakePktBoxXY2RGBA(x, y, x + 16, y + 14, 0x20, 0x20, 0x80, 0x80);
 }
 
 void func_001FAC20(int a, int b, int c)
 {
-    g_TOPktCursor = func_001F9548(g_TOPktCursor, a, b, c);
+    g_TOPktCursor = TOAdpIconSprite(g_TOPktCursor, a, b, c);
     TOCtrlPkt();
 }
 
@@ -585,7 +585,7 @@ void TOMkpFBA(int a)
 void func_001FBD00(void) {
 }
 
-void func_001FBD08(int x0, int y0, int x1, int y1, int z)
+void TOMkpZFillRectXY2(int x0, int y0, int x1, int y1, int z)
 {
     GIF_CUR()->ul64[0] = 0x6023400000008001UL;
     GIF_CUR()->ul64[1] = 0x441EEE;
@@ -599,7 +599,7 @@ void func_001FBD08(int x0, int y0, int x1, int y1, int z)
     TOCtrlPkt();
 }
 
-void func_001FBE20(int x, int y, int n)
+void TOMkpVertBarStep10(int x, int y, int n)
 {
     float dy;
 
@@ -661,14 +661,14 @@ void TOMkpScrollBar(int x, int y, int w, int h, int total, int page, int pos)
         if (pos + page >= total) {
             dy2 = iy2;
         }
-        func_001EFDF8(x, y, x2, y2, 0x70, 0x70, 0x70, 0x80);
-        func_001EFDF8(ix1, iy1, ix2, iy2, 0, 0, 0, 0x80);
-        func_001EFDF8((int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xC0, 0xC0, 0xC0, 0x80);
+        TOMakePktBoxXY2RGBA(x, y, x2, y2, 0x70, 0x70, 0x70, 0x80);
+        TOMakePktBoxXY2RGBA(ix1, iy1, ix2, iy2, 0, 0, 0, 0x80);
+        TOMakePktBoxXY2RGBA((int)dx1, (int)dy1, (int)dx2, (int)dy2, 0xC0, 0xC0, 0xC0, 0x80);
         TOCtrlPkt();
     }
 }
 
-void func_001FC1F0(int x, int y, int scale, int alpha)
+void TOMkpSheetBSprite32x11Scale(int x, int y, int scale, int alpha)
 {
     float fx, fy, x0, y0, x1, y1, dw, dh;
 
@@ -752,7 +752,7 @@ void TOMkpPadButtonState(int x, int y)
     if (D_003238D0.h12 & 0x10) {
         TOMkpShapeXY(0x260, bx, by);
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 1) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) {
         if (D_003238D0.h12 & 0x20) {
             TOMkpShapeXY(0x262, bx + 0x12, by);
         }
@@ -822,7 +822,7 @@ void TOMkpPadButtonData(int pad0, int x, int y)
     if (pad & 0x10) {
         TOMkpShapeXY(0x260, x, y);
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 1) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) {
         if (pad & 0x20) {
             TOMkpShapeXY(0x262, x, y);
         }
@@ -861,7 +861,7 @@ void TOMkpPadButtonData(int pad0, int x, int y)
     TOCtrlPkt();
 }
 
-int func_001FC9B0(int n, int x, int y)
+int TOMkpPadShapeByIndex(int n, int x, int y)
 {
     V4IconTbl a = g_TOPadDpadShapeIds;
     V4IconTbl2 b = g_TOPadButtonShapeIds;
@@ -1175,7 +1175,7 @@ GsAdPacket *TOAdpSetShapeSheetC(GsAdPacket *p)
     return TOAdpTEX0(p, 0x3DC0, 4, 0x14, 8, 7, 1, 0, 0x2ECC, 0, 0, 2, 0);
 }
 
-void *TOMkpShapePartIndexXYWHC2(void *list, int id, int x, int y, int w, int h, int c0, int c1)
+void *TOAdpShapePartIndexXYWHC2(void *list, int id, int x, int y, int w, int h, int c0, int c1)
 {
     Qword *p = list;
     MenuShape *hdr;
@@ -1245,9 +1245,9 @@ void *TOMkpShapePartIndexXYWHC2(void *list, int id, int x, int y, int w, int h, 
     return p;
 }
 
-void func_001FDD78(int a, int b, int c, int d, int e, int f, int g)
+void TOMkpShapePartIndexXYWHC2(int a, int b, int c, int d, int e, int f, int g)
 {
-    g_TOPktCursor = TOMkpShapePartIndexXYWHC2(g_TOPktCursor, a, b, c, d, e, f, g);
+    g_TOPktCursor = TOAdpShapePartIndexXYWHC2(g_TOPktCursor, a, b, c, d, e, f, g);
     TOCtrlPkt();
 }
 
@@ -1380,7 +1380,7 @@ extern u32 g_TOCursorColorHand;
 extern u32 g_TOCursorColorMode4;
 extern u32 g_TOCursorColorMode5;
 
-Qword *func_001FE2F8(Qword *p, int mode, int x, int y)
+Qword *TOAdpShapeCursorId8Id9(Qword *p, int mode, int x, int y)
 {
     u32 col = g_TOCursorColorHand;
     int r = col & 0xFF;
@@ -1437,7 +1437,7 @@ Qword *func_001FE2F8(Qword *p, int mode, int x, int y)
     return p;
 }
 
-CmdRec *func_001FE578(CmdRec *p_in, int mode, int x, int y)
+CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p_in, int mode, int x, int y)
 {
     Qword *p = (Qword *)p_in; /* DEBT(CAST): CmdRec and Qword are both 16-byte GIF packet entries */
     u32 col = g_TOCursorColorHand;
@@ -1495,7 +1495,7 @@ CmdRec *func_001FE578(CmdRec *p_in, int mode, int x, int y)
     return (CmdRec *)p;
 }
 
-void func_001FE7F8(int mode, int x, int y)
+void TOMakePktShapeCursor(int mode, int x, int y)
 {
     int r, g, b, a;
     int id;
@@ -1602,9 +1602,9 @@ void func_001FE7F8(int mode, int x, int y)
     TOCtrlPkt();
 }
 
-void func_001FEE30(MenuShape *hdr, int b, int c);
+void TOMkpShapePartsGsXY(MenuShape *hdr, int b, int c);
 
-void func_001FECB8(int a, int x, int y)
+void TOMkpShapeGsXY(int a, int x, int y)
 {
     MenuShape *r;
 
@@ -1625,10 +1625,10 @@ void func_001FECB8(int a, int x, int y)
         GIF_AD(0x2005D48621313F00UL, 6);
         r = TOGetWindowLayoutBank1(a - 0x190);
     }
-    func_001FEE30(r, x, y);
+    TOMkpShapePartsGsXY(r, x, y);
 }
 
-void func_001FEE30(MenuShape *hdr, int x, int y)
+void TOMkpShapePartsGsXY(MenuShape *hdr, int x, int y)
 {
     MenuShapePart *part = hdr->parts;
     u32 i;
@@ -1680,7 +1680,7 @@ void *TOAdpShapePair(void *list, int a, int b, int x, int y, int w, u32 c0, u32 
 }
 
 /* draw texture a stretched to width w minus texture b, then b at the right end */
-void *TOMkpShapeLeftRight(void *list, int a, int b, int x, int y, int w, u32 c0, u32 c1)
+void *TOAdpShapeLeftRight(void *list, int a, int b, int x, int y, int w, u32 c0, u32 c1)
 {
     MenuShapePart *t = TOGetEasyShapeAdrs(b)->parts;
 
@@ -1704,7 +1704,7 @@ void TODrawMenuPlateXYWC2_Rfix(int a, int b, int x, int y, int w, u32 c0, u32 c1
     g_TOPktCursor = TOAdpEasyShapeXYWHC2(g_TOPktCursor, b, x + w - t->w, y, 0, 0, c1, c1);
 }
 
-void func_001FF398(int x, int y, int w, int h, int c0, int c1)
+void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1)
 {
     GIF_CUR()->ul64[0] = 0x3000000000000001UL;
     GIF_CUR()->ul64[1] = 0xEEE;
@@ -1726,7 +1726,7 @@ void func_001FF398(int x, int y, int w, int h, int c0, int c1)
     TOCtrlPkt();
 }
 
-void func_001FF500(int x, int y, int w, int h, u32 c0, u32 c1)
+void TOMkpPlateShape4And5XYWC2_Rfix(int x, int y, int w, int h, u32 c0, u32 c1)
 {
     MenuShape *p[2];
     MenuShapePart *t[2];
@@ -1775,7 +1775,7 @@ void func_001FF500(int x, int y, int w, int h, u32 c0, u32 c1)
     TOCtrlPkt();
 }
 
-void func_001FF828(int x, int y)
+void TOMkpSheetBSprite178x65(int x, int y)
 {
     GIF_CUR()->ul64[0] = 0x1000000000000004UL;
     GIF_CUR()->ul64[1] = 0xE;
@@ -1802,7 +1802,7 @@ void func_001FF828(int x, int y)
     TOCtrlPkt();
 }
 
-void func_001FF9F0(int x, int y, int a)
+void TOMkpSheetBSprite178x65Alpha(int x, int y, int a)
 {
     GIF_CUR()->ul64[0] = 0x1000000000000004UL;
     GIF_CUR()->ul64[1] = 0xE;
@@ -1829,7 +1829,7 @@ void func_001FF9F0(int x, int y, int a)
     TOCtrlPkt();
 }
 
-void func_001FFBC8(int x, int y, int scale, int alpha)
+void TOMkpSheetBSprite178x65Scale(int x, int y, int scale, int alpha)
 {
     float fx, fy, x0, y0, x1, y1, dw, dh;
 
@@ -1902,14 +1902,14 @@ void *TOAdpFaceSprite(void *list, int a, int b, int c, int d, int e, int f, int 
     return TOAdpXYZ2Offset((Quad32 *)p, b + 64, c + 64);
 }
 
-void func_001FFFF0(int a, int b, int c)
+void TOMkpFacePlySmnSprite(int a, int b, int c)
 {
-    g_TOPktCursor = func_00200040(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, 0x80);
+    g_TOPktCursor = TOAdpFacePlySmnSprite(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
 extern u8 AtelGetAlbhedRikku(void);
 
-void *func_00200040(void *list, int id, int x, int y, int r, int g, int b, int a)
+void *TOAdpFacePlySmnSprite(void *list, int id, int x, int y, int r, int g, int b, int a)
 {
     GsAdPacket *p = list;
     int u, v;

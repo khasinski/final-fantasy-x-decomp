@@ -50,7 +50,7 @@ void func_01B00E28(void)
 
     func_01B02BD8(-1, s1->f260, 0);
     s1->fD30 = func_01B02AB0(-1);
-    id = func_001AF358();
+    id = MsGetBattleScene();
     __asm__("" : "+r"(id)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     res = -1;
     {

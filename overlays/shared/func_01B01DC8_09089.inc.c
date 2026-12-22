@@ -6,11 +6,11 @@ void SHARED_FN(float *m, float *dir)
     float z[4];
     TtVec up = *(const TtVec *)SHARED_S1;
 
-    func_002DCEC8(z, dir);
-    func_002DCE80(x, &up, z);
-    func_002DCE80(y, z, x);
-    func_002DCEC8(x, x);
-    func_002DCEC8(y, y);
+    sceVu0Normalize(z, dir);
+    sceVu0OuterProduct(x, &up, z);
+    sceVu0OuterProduct(y, z, x);
+    sceVu0Normalize(x, x);
+    sceVu0Normalize(y, y);
     ((u_long128 *)m)[3] = 0;
     m[0] = x[0]; m[1] = x[1]; m[2] = x[2]; m[3] = 0;
     m[4] = y[0]; m[5] = y[1]; m[6] = y[2]; m[7] = 0;

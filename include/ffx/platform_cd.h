@@ -10,7 +10,7 @@
 #define VIF0_ERR (*(u32 *)0x10003820)
 
 void SqsStraightStreamingDataSend(int a0, int a1, int a2, int a3);
-void func_00253628(int a, int b);
+void SqsBattleStreamingDataSend(int a, int b);
 void SqsShoutStreamingDataSend(int a, int b);
 extern s32 g_GccMainInitialized;
 void func_002E9B68(void);

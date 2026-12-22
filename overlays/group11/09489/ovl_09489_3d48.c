@@ -41,16 +41,16 @@ int func_01B03D48(void)
     msg[0] = D_01B00B18;
     msg[1] = 0;
     func_01B04B50(msg);
-    func_002B4980(D_01B00708);
+    op_oef2_set2(D_01B00708);
     p = P8ParticleConfig(D_01B00708, 0);
     D_01B0EA8C = p;
-    func_002678E0(p, &D_01B00050);
-    func_00267A68(&D_01B0EA60, D_01B0EA8C, D_01BCBF80, 0x100000);
-    func_002D02E8(D_01B00708, 0, 1000, 2);
+    _pppInitData(p, &D_01B00050);
+    pppInitEnv(&D_01B0EA60, D_01B0EA8C, D_01BCBF80, 0x100000);
+    op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1000, 2);
     func_002944B0(D_01B00708, 0, 1000, 2);
     func_01B03CF0(D_01B015C0);
     r = func_001BB3F0(D_01B00724, D_01B00730, &out, &out, &out);
-    func_001E4C80(0, (r - 1) * 85 + 292);
+    MsEffectSetCameraBuf(0, (r - 1) * 85 + 292);
     func_0029A878();
     return 0;
 }

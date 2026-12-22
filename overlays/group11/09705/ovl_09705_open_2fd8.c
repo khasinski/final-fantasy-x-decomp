@@ -7,7 +7,7 @@ typedef struct TtTask_09705_open_2fd8 {
     u8 pad[0x110];
 } TtTask_09705_open_2fd8;
 
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 
 extern T6_PrOps D_01B00040[];
 extern int D_01B006B0[14];
@@ -47,11 +47,11 @@ int func_01B02FD8(int a0)
     D_01B01058 = mem + 0x80000;
     D_01B01060 = D_01B03CB0;
     D_01B0105C = arg0;
-    func_002B4980(D_01B03CB0);
-    func_002D02E8(D_01B01060, 0, 1000, 0x2000);
+    op_oef2_set2(D_01B03CB0);
+    op_oef2_tex_clut_cue_multi(D_01B01060, 0, 1000, 0x2000);
     D_01B01064 = P8ParticleConfig(D_01B01060, 0);
-    func_002678E0(D_01B01064, D_01B00040);
-    func_00267A68(&D_01B01068, D_01B01064, D_01B01054, 0x80000);
+    _pppInitData(D_01B01064, D_01B00040);
+    pppInitEnv(&D_01B01068, D_01B01064, D_01B01054, 0x80000);
     BindParticleResources(&D_01B01068, D_01B01064);
     for (i = 0; i < 14; i++) {
         func_01B03800(&D_01B01358[i], D_01B01010[i], D_01B006B0[i]);
@@ -87,12 +87,12 @@ int func_01B031E8(void)
     if (D_01B01050 == 0) {
         return 0;
     }
-    D_006A3924 = &D_01B01068;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B01058;
+    g_PppCurrentHeapMgr = &D_01B01068;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B01058;
     func_01B02288();
-    if (func_0014AA50(0x1C) != 0) {
+    if (AtelGetEffectFlag(0x1C) != 0) {
         func_01B03748(D_01B03C50, D_01B012A0);
         func_001CDDD8(D_01B0105C);
         return 1;

@@ -46,10 +46,10 @@ void func_01B06FE0(register Arg6FE0 *a0) {
     if (i == 32) {
     }
     a0->unk0C = v0[0];
-    func_002DD128(m);
-    func_002DD1C8(m, m, v1[2]);
-    func_002DD318(m, m, v1[1]);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixZ(m, m, v1[2]);
+    sceVu0RotMatrixY(m, m, v1[1]);
     v0[1] = v0[2] = v0[3] = 0.0f;
-    func_002DCE08(p0->unk20, m, v0);
+    sceVu0ApplyMatrix(p0->unk20, m, v0);
     p0->unk30 = a0->unk10;
 }

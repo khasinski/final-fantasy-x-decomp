@@ -99,7 +99,7 @@ static inline int Clamp8(int i)
     return k;
 }
 
-Pair32 *func_00126C20(Actor *a, void *op, ScriptCtx *ctx)
+Pair32 *AtelSetVarSlotFromStack(Actor *a, void *op, ScriptCtx *ctx)
 {
     int v = AtelPopStackInteger(a, ctx);
     int i = AtelPopStackInteger(a, ctx);
@@ -117,13 +117,13 @@ Pair32 *func_00126C20(Actor *a, void *op, ScriptCtx *ctx)
 
 s32 Native_101c_SetVarSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00126C20(a, op, ctx)->w4 = 0;
+    AtelSetVarSlotFromStack(a, op, ctx)->w4 = 0;
     return 0;
 }
 
 s32 Native_101d_SetVarSlot(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00126C20(a, op, ctx)->w4 = 1;
+    AtelSetVarSlotFromStack(a, op, ctx)->w4 = 1;
     return 0;
 }
 

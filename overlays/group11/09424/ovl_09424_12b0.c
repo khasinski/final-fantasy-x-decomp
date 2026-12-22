@@ -80,7 +80,7 @@ void ovl_09424_1398(void *a0)
     float m1[16];
 
     func_01B01D88(-1, 6, m1);
-    func_002DD128(m0);
-    func_002DD318(m0, m0, -1.5707964f);
-    func_002DCE38(a0, m1, m0);
+    sceVu0UnitMatrix(m0);
+    sceVu0RotMatrixY(m0, m0, -1.5707964f);
+    sceVu0MulMatrix(a0, m1, m0);
 }

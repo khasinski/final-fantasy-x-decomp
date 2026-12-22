@@ -88,14 +88,14 @@ extern void func_01B03368(void *);
 extern void func_01B07300(void *);
 extern void func_01B07388(void *);
 struct Chr;
-extern float func_00110AF0(struct Chr *chr);
+extern float Ch_GetDataScale(struct Chr *chr);
 extern void func_01B02CD8(void *);
 extern void func_01B02ED0(void *);
 extern void func_01B09460(void *);
 extern void func_01B08BF0(void *);
 extern void func_01B08BB8(void *);
 extern void func_01B02E60(void *);
-extern void func_00299170(void *);
+extern void op_et_bindeff_off(void *);
 extern void func_01B02C30(void *);
 extern void func_01B03580(void *);
 extern void func_01B03478(void *);
@@ -186,7 +186,7 @@ void ovl_09203_1858(OvlTask_09203_1858 *task)
                 pC40->v[0] = 1.0f;
                 pC40->v[1] = 1.0f;
                 pC40->v[2] = 1.0f;
-                pC40->v[3] = func_00110AF0((struct Chr *)func_001B4E58(D_01B005F8)) * 0.001f;
+                pC40->v[3] = Ch_GetDataScale((struct Chr *)func_001B4E58(D_01B005F8)) * 0.001f;
 
                 {
                     OvlArgs6_09203_1858 *a6 = (OvlArgs6_09203_1858 *)&args;
@@ -204,7 +204,7 @@ void ovl_09203_1858(OvlTask_09203_1858 *task)
                 func_01B02CD8(&args);
             }
 
-            func_001CE050(D_01B005F8, 0x98);
+            MsEffectSetMotion(D_01B005F8, 0x98);
             st->w2C = 0;
             {
                 unsigned int s = st->state + 1;
@@ -298,7 +298,7 @@ void ovl_09203_1858(OvlTask_09203_1858 *task)
         }
         break;
     case 10000:
-        func_00299170(*(void **)(g_ae0 + 0x58));
+        op_et_bindeff_off(*(void **)(g_ae0 + 0x58));
         *(int *)(g_ae0 + 0x70) = 2;
         args.a2e60.p00 = g_ae0;
         args.a2e60.w04 = 1;

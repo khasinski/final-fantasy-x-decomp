@@ -14,11 +14,11 @@ void func_01B00B40(void)
 
     (void)*(volatile u32 *)0x10000000; /* volatile: EE T0_COUNT (HW MMIO) */
     if (o->w58 == 0) {
-        o->w54 = D_003F3944;
+        o->w54 = g_OpEffectPacketCursor;
     }
-    func_00294CD8(1, 2);
+    opu_main_host(1, 2);
     if (o->w58 == 0) {
-        D_003F3944 = o->w54;
+        g_OpEffectPacketCursor = o->w54;
     }
 }
 

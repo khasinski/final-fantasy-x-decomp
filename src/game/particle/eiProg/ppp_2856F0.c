@@ -193,7 +193,7 @@ void pppTexFade_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) {
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)g_pppPacketPtr;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->value);
-        func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+        op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
         g_pppPacketPtr = (u8 *)(packet + 1);
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, 1, 0, ppvMng->scale, ppvMng->specular);
     }
@@ -247,7 +247,7 @@ void pppTexFadeUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *ctx) 
         PARTICLE_SET_FADE_TAG(image);
         packet = (ParticleFadePacket *)g_pppPacketPtr;
         KeMdl_MkTkClut(key->gradient.startColor, key->gradient.endColor, packet->colors, w->fade.value);
-        func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+        op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
         g_pppPacketPtr = (u8 *)(packet + 1);
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, 1, 0, ppvMng->scale, ppvMng->specular);
     }
@@ -295,7 +295,7 @@ void pppTexFadeFlag_Step(ScriptWork *base, PppTexFadeParam *key, T6_PrEnt *ctx) 
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
             g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, 0, 0, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
@@ -338,7 +338,7 @@ void pppTexFadeFlagUv_Step(ScriptWork *base, PppTexFadeUvParam *key, T6_PrEnt *c
             sceGsExecLoadImage(image, colors);
         } else {
             PARTICLE_SET_FADE_TAG(image);
-            func_002B2A28((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
+            op_packet_add_wot((OpChain10 *)g_pppPacketPtr, PARTICLE_FADE_QWC, 0, 0);
             g_pppPacketPtr = (u8 *)(packet + 1);
         }
         KeMdl_Draw(base, key->gradient.resIdx, SLOT_WORK(ParticleColor16, base, ctx, 0), off, (s32)w->uv.u, (s32)w->uv.v, key->flags[0], 0, ppvMng->scale, ppvMng->specular);
@@ -484,7 +484,7 @@ void pppRefract_Con2(char *base, T6_PrEnt *ctx) {
 
 void *op_spr_alloc(int size);
 void op_spr_free(int size);
-void func_002B2AD8(void *pkt, int qwc, int z, int mode);
+void op_packet_add_ot_model(void *pkt, int qwc, int z, int mode);
 
 void pppRefract_BuildPackets(Req6630 *req)
 {
@@ -574,7 +574,7 @@ void pppRefract_BuildPackets(Req6630 *req)
 
                 PPP_REFRACT_DRAW_TRI(spr, pkt, useCache, readCache, refractMode, cachePtr, clipped);
                 if (clipped == 0) {
-                    func_002B2AD8(pkt, 0xE, *(s32 *)(spr + 0xC8) / 0x3000, 0);
+                    op_packet_add_ot_model(pkt, 0xE, *(s32 *)(spr + 0xC8) / 0x3000, 0);
                     pkt += 0xE0;
                 }
                 cachePtr = *(u32 *)(spr + 0xD0) + 0x30;
@@ -1063,7 +1063,7 @@ static inline void keBmpSetup(const void *wk, const KeBmpReq *req)
 
 extern s32 g_KeMdlBmpLastDbg;
 extern char g_KeMdlBmpDbgRuleMsg[], g_KeMdlBmpDbgPosAFmt[], g_KeMdlBmpDbgPosBFmt[], g_KeMdlBmpDbgPosCFmt[], g_KeMdlBmpDbgTexAFmt[], g_KeMdlBmpDbgTexBFmt[], g_KeMdlBmpDbgTexCFmt[];
-void func_002B2AD8(void *, s32, s32, s32);
+void op_packet_add_ot_model(void *, s32, s32, s32);
 
 /* Draws the triangles of a bump-mapped model: for each triangle the vertices, colours, texture coordinates and
  * normals are unpacked into the work area, lit and projected on VU0 and written as one GS packet (0x390 bytes).  A
@@ -1199,7 +1199,7 @@ void pppKeMdlBmpDraw(KeBmpReq *req)
                 packet = out + 0x10;
                 KE_BMP_TRI_FINISH(scratch, packet, wk);
             }
-            func_002B2AD8(out, 0x39, wk->tw[2] / 0x3000, 0);
+            op_packet_add_ot_model(out, 0x39, wk->tw[2] / 0x3000, 0);
             out += 0x390;
             tri++;
             fc++;

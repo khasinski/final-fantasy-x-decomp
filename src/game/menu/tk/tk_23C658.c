@@ -51,7 +51,7 @@ extern char g_TkMenuTutoTermMsg[];
 extern char g_TkMenuTutoMaskFmt[];
 
 int TkCdReadSync(int a);
-int func_001BD360(void);
+int MsGetSaveConfigEnglish(void);
 void TkMenuRefreshPartyList(void);
 void func_00242668(void);
 void TkMsSetSaveParamAll(void);
@@ -93,7 +93,7 @@ void TkMenuCtrlTuto(Task *o)
         break;
     case 4:
         {
-            int cfg = func_001BD360();
+            int cfg = MsGetSaveConfigEnglish();
             if (TkCdReadSync(1) != 0) {
                 break;
             }

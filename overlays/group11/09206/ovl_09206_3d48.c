@@ -20,8 +20,8 @@ void func_01B03D48(void)
     p->end = 0;
     p->delay = 0;
     func_01B0B6A0(p, 0x96);
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x8000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x8000);
 }
 
 void func_01B03DD0(void)

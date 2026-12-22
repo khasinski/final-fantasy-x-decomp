@@ -8,7 +8,7 @@ typedef struct {
 } EgoFadeArg;
 
 extern void func_01B08500(void *);
-extern void func_00173A38(int *);
+extern void yiSetFogColor(int *);
 
 void func_01B07D40(register EgoFadeArg *arg)
 {
@@ -29,7 +29,7 @@ void func_01B07D40(register EgoFadeArg *arg)
     );
     yiSetBackColor(arg->obj->originalColor);
     yiSetColorScale(one);
-    func_00173A90(4);
-    func_00173A70(1);
-    func_00173A38(amb);
+    yiRenderDisable(4);
+    yiRenderEnable(1);
+    yiSetFogColor(amb);
 }

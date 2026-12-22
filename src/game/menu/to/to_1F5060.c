@@ -491,7 +491,7 @@ void *TOAdpSetEnvScreenScissor(void *list)
     return g_TOPktCursor;
 }
 
-void *func_001F6F88(void *list, int x0, int y0, int x1, int y1)
+void *TOAdpWindowFrameSheet3E00(void *list, int x0, int y0, int x1, int y1)
 {
     int ww;
     int hh;
@@ -827,7 +827,7 @@ void *TOAddPktChangeMacro(int a0, u8 *s, TextItem *it)
         } else {
             s = TOGetFontInfo(s, glyph);
             if (it->f12 == 1) {
-                func_001F1630(it, glyph);
+                _TOMakePktFont1612Edge(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
                 it->box.x0 += glyph->h10 + 4;
             } else {

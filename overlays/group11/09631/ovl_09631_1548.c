@@ -31,15 +31,15 @@ extern void *D_01B0A1E4;
 extern void *D_01B0A1E8;
 extern void *D_01B01244;
 
-void func_002B4980(void *a0);
+void op_oef2_set2(void *a0);
 void func_01B06190(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B017B8(void);
 void func_01B01A70(void);
 void func_01B018D0(void);
 void func_01B097F8(P9Vm *, P9Word *);
 void func_01B05778(int a0);
-void func_00293F10(int a0);
-int func_001CF840(int a0);
+void op_et_tex_load_triger(int a0);
+int MsPauseChrEffectAll(int a0);
 u8 *func_01B05F08(void *fn);
 void func_01B060D0(void *a0);
 void func_01B01698(void *a0);
@@ -62,8 +62,8 @@ void func_01B04610(int a0, int a1);
 void func_01B019A8(void *a0, int a1);
 void func_01B07CA0(int a0);
 P9Camera *func_01B07FD0(int a0);
-void func_002DD128(void *a0);
-void func_002DD318(void *a0, void *a1, float a2);
+void sceVu0UnitMatrix(void *a0);
+void sceVu0RotMatrixY(void *a0, void *a1, float a2);
 void func_01B049E0(int a0, int a1);
 void func_01B049B0(int a0, int a1);
 void func_01B04B28(int a0, int a1, float a2);
@@ -77,7 +77,7 @@ int func_01B01548(void)
     P8PppMgr *s1;
     u8 *p;
 
-    func_002B4980(D_01BEC010);
+    op_oef2_set2(D_01BEC010);
     s0 = D_01CD5A40;
     D_01B0A0F8 = 0;
     D_01B0A0FC = s0 + 0x40000;
@@ -93,8 +93,8 @@ int func_01B01548(void)
     func_01B097F8(&D_01B0A100, D_01B00848);
     func_01B097F8(&D_01B0A160, D_01B00C88);
     func_01B05778(1);
-    func_00293F10(0);
-    func_001CF840(0);
+    op_et_tex_load_triger(0);
+    MsPauseChrEffectAll(0);
     p = func_01B05F08(func_01B01698);
     p[0x18] = 1;
     func_01B060D0(p);
@@ -182,8 +182,8 @@ void func_01B018D0(void)
     func_01B07CA0(0);
     s0 = func_01B07FD0(0);
     s0->useTransform = 1;
-    func_002DD128(s0);
-    func_002DD318(s0, s0, *(float *)(s1 + 0x3148));
+    sceVu0UnitMatrix(s0);
+    sceVu0RotMatrixY(s0, s0, *(float *)(s1 + 0x3148));
     copy_vec4(s0->transform.m[3], s1 + 0xA50);
 }
 
@@ -193,8 +193,8 @@ void func_01B01940(void)
     func_01B049B0(-1, -1);
     func_01B04B28(-1, 1, 1.0f);
     func_01B07DE0();
-    func_00293F10(1);
-    func_001CF840(1);
+    op_et_tex_load_triger(1);
+    MsPauseChrEffectAll(1);
     func_01B044A0(-1);
     func_01B05798(1);
 }

@@ -61,12 +61,12 @@ void func_01B05460(Arg5460 *a0)
         s1->rot[2] = v0 + t1;
     }
 
-    func_002DD068(v, g_vec_0fe0, s1->f518);
+    sceVu0ScaleVector(v, g_vec_0fe0, s1->f518);
     v[3] = 0.0f;
     if (g_mode_11e0 == 1) {
-        func_002DD020(g_vec_11d0, g_vec_0fd0, v);
+        sceVu0AddVector(g_vec_11d0, g_vec_0fd0, v);
     } else {
-        func_002DD020(g_vec_11d0, g_vec_0fd0, v);
+        sceVu0AddVector(g_vec_11d0, g_vec_0fd0, v);
     }
 
     switch (s1->state) {

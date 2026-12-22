@@ -33,9 +33,9 @@ extern u8 g_sym_1b0aca8[];
 extern void g_fn_b330(void);
 extern void g_fn_1c508(void *);
 extern void g_fn_12188(void *);
-extern void func_002678E0(P8PppCfg *, void *);
-extern void func_00267A68(struct HeapMgr *, P8PppCfg *, void *, int);
-extern int func_001B57F0(int, int);
+extern void _pppInitData(P8PppCfg *, void *);
+extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
+extern int MsSetChrVisibleAppear(int, int);
 extern void g_fn_eaf0(void *);
 extern void g_fn_d1e8(void *);
 
@@ -74,25 +74,25 @@ int func_01B0EB50(void)
     msg[1] = 0;
     g_fn_12188(msg);
 
-    func_002B4980(g_word_0960);
+    op_oef2_set2(g_word_0960);
     g_word_1b1d5ec = P8ParticleConfig(g_word_0960, 0);
-    func_002678E0(g_word_1b1d5ec, g_sym_0050);
-    func_00267A68(&g_sym_1b1d5c0, g_word_1b1d5ec, g_sym_1c04720, 0x100000);
+    _pppInitData(g_word_1b1d5ec, g_sym_0050);
+    pppInitEnv(&g_sym_1b1d5c0, g_word_1b1d5ec, g_sym_1c04720, 0x100000);
 
     for (i = 86; i >= 0; i--) {
         g_arr_1b1d5f0[i].b22 = 0;
         g_ptrs_09c0[g_tbl_0b20[i]] = g_sym_1b0b4b8;
     }
 
-    func_002D02E8(g_word_0960, 0, 9, 2);
+    op_oef2_tex_clut_cue_multi(g_word_0960, 0, 9, 2);
     func_002944B0(g_word_0960, 0, 1000, 2);
-    func_00294468(func_002B49A0(g_word_0960, 6, 5), 0, 2);
+    op_oef2_stream_cue(func_002B49A0(g_word_0960, 6, 5), 0, 2);
 
-    func_001B57F0(g_word_0b84, 1);
-    func_001B5810(g_word_0b84, 0);
+    MsSetChrVisibleAppear(g_word_0b84, 1);
+    MsSetChrVisible(g_word_0b84, 0);
     g_fn_eaf0(g_sym_1b0ace8);
     g_fn_d1e8(g_sym_1b0aca8);
-    func_0010C790(func_001B4E58(g_word_0b84), 255);
+    Ch_DrawSetSituation(func_001B4E58(g_word_0b84), 255);
 
     return 0;
 }

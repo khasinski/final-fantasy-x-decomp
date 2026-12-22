@@ -4,12 +4,12 @@
 
 #include "ovl_resident.h"
 #include "p6_overlay.h"
-extern HeapMgr *D_006A3924;
-extern float D_006A3930[16];
-extern float D_006A39B0[16];
-extern float D_006A3AB0[16];
-extern float D_006A3BB0[4];
-extern int D_006A3BCC;
+extern HeapMgr *g_PppCurrentHeapMgr;
+extern float g_pppWorldMatrix[16];
+extern float g_pppWorldViewMatrix[16];
+extern float g_pppWorldScreenMatrix[16];
+extern float g_pppChrScale[4];
+extern int g_pppPacketPtr;
 extern int D_01B00048;
 
 extern void func_01B04618(void *);
@@ -43,12 +43,12 @@ void func_01B04280(Update *ctx)
         return;
     }
     if (o->delay > 0) {
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             o->delay--;
         }
         return;
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         u32 flags = o->flags;
         if (flags & 1) {
             int frames = o->remaining;
@@ -83,15 +83,15 @@ void func_01B04280(Update *ctx)
     o->particle.scale[1] = (int)(o->color[1] * o->modulator->pos20[1]);
     o->particle.scale[2] = (int)(o->color[2] * o->modulator->pos20[2]);
     o->particle.scale[3] = (int)(o->color[3] * o->modulator->pos20[3]);
-    D_006A3BB0[0] = 1.0f;
-    D_006A3BB0[1] = 1.0f;
-    D_006A3BB0[2] = 1.0f;
-    D_006A3BB0[3] = 1.0f;
-    func_002DD0B0(scale, o->pos20);
-    func_002DD0C0(D_006A3930, o->owner->mtx);
-    func_002DD068(&D_006A3930[0], &D_006A3930[0], scale[0]);
-    func_002DD068(&D_006A3930[4], &D_006A3930[4], scale[1]);
-    func_002DD068(&D_006A3930[8], &D_006A3930[8], scale[2]);
+    g_pppChrScale[0] = 1.0f;
+    g_pppChrScale[1] = 1.0f;
+    g_pppChrScale[2] = 1.0f;
+    g_pppChrScale[3] = 1.0f;
+    sceVu0CopyVector(scale, o->pos20);
+    sceVu0CopyMatrix(g_pppWorldMatrix, o->owner->mtx);
+    sceVu0ScaleVector(&g_pppWorldMatrix[0], &g_pppWorldMatrix[0], scale[0]);
+    sceVu0ScaleVector(&g_pppWorldMatrix[4], &g_pppWorldMatrix[4], scale[1]);
+    sceVu0ScaleVector(&g_pppWorldMatrix[8], &g_pppWorldMatrix[8], scale[2]);
     {
         Transform *owner = o->owner;
         float f = owner->f13C;
@@ -100,23 +100,23 @@ void func_01B04280(Update *ctx)
         __asm__ volatile("qmtc2 %0, $vf30" : : "r"(f));
         __asm__ volatile("vmulx.xyz $vf29xyz, $vf31xyz, $vf30x");
         __asm__ volatile("sqc2 $vf29, 0(%0)" : : "r"(scale) : "memory");
-        func_002DD050(scale, scale, owner->vec130);
+        sceVu0MulVector(scale, scale, owner->vec130);
     }
     scale[3] = 1.0f;
-    func_002DD0B0(o->particle.pose.scale, scale);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3BCC = D_01B00048;
-    D_006A3924 = o->mgr;
+    sceVu0CopyVector(o->particle.pose.scale, scale);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_pppPacketPtr = D_01B00048;
+    g_PppCurrentHeapMgr = o->mgr;
     if (func_00267FA0(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
-        D_006A3924 = o->mgr;
+        g_PppCurrentHeapMgr = o->mgr;
         func_00267530(pobj);
         msg[0] = o;
         func_01B04618(msg);
         o->flags |= 4U;
     }
-    D_01B00048 = D_006A3BCC;
-    if (D_006A3BC4 == 0 && o->partCallbacks != 0) {
-        func_00268610(pobj, o->partCallbacks, o->parameter);
+    D_01B00048 = g_pppPacketPtr;
+    if (g_pppUpdatePaused == 0 && o->partCallbacks != 0) {
+        pppCallObjectCallbacks(pobj, o->partCallbacks, o->parameter);
     }
 }

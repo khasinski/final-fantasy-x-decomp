@@ -51,7 +51,7 @@ void yiResetObj(void)
     TkFlushSyncH(5);
     sync[3] = TkGetSyncH(5);
     TkRestartSyncH(5);
-    func_00174A08(2);
+    yiClearLoadedObjTexIds(2);
     for (i = 0; i < 4; i++) {
     }
 }
@@ -59,7 +59,7 @@ void yiResetObj(void)
 void func_001720A0(void) {
     func_002DA610(0, 0);
     yiRender_resettex(&g_YiRenderWork);
-    func_00174A08(1);
+    yiClearLoadedObjTexIds(1);
 }
 
 void yiReset(void) {
@@ -149,7 +149,7 @@ void yiMapSetup(char *vpa, char *txa)
         g_YiRenderWork.w67F24 = 0xFFFFFFFF;
         yiAnimAttachDefault(&g_YiRenderWork);
     }
-    func_00174A08(0);
+    yiClearLoadedObjTexIds(0);
 }
 
 void *yiMapGetSection(YiMapHeader *p, int n)
@@ -202,7 +202,7 @@ not_found:
     return total - *(int *)((n << 2) + (u8 *)p);
 }
 
-void *func_001724C8(u32 group, int idx) {
+void *yiReadPackedFileToWorkBuf(u32 group, int idx) {
     u32 size;
 
     size = Yi_GetPackedFileSize(group, idx);
@@ -216,7 +216,7 @@ void *func_001724C8(u32 group, int idx) {
     return g_YiRenderWork.wBCB10;
 }
 
-void func_00172550(int a, int b)
+void yiCdQueryFileSize(int a, int b)
 {
     u8 unused[0x20]; /* DEBT(PADDING): the original frame has room for an unused local */
     SysVt *vt = GetCD();
@@ -249,13 +249,13 @@ int yiMapReadMaster(int a, int b, int c, int d, int e) { /* DEBT(TYPE): the succ
 
     func_002DA610(0, 0);
     yiReset();
-    func_00174A08(0);
+    yiClearLoadedObjTexIds(0);
     if (a != g_YiLoadedTexGroup || b != g_YiLoadedTexFile) {
         p = yiCdReadFileAlloc(a, b);
         if (p == 0) {
             return -1;
         }
-        func_00172550(a, b);
+        yiCdQueryFileSize(a, b);
         h = yiMapGetSection(p, 1);
         if (h != 0) {
             if (yiArc_readmem(&g_YiRenderWork, h) < 0) {
@@ -434,7 +434,7 @@ int yiObjReadNB(int id, int n, int c)
     vt = GetCD();
     func_002DA610(0, 0);
     yiResetObj();
-    func_00174A08(0);
+    yiClearLoadedObjTexIds(0);
     if (id != g_YiLoadedObjGroup || file != g_YiLoadedObjFile) {
         vt->f10(id);
         size = vt->f14(file);
@@ -464,7 +464,7 @@ int yiTexReadNB(int id, int n)
     vt = GetCD();
     func_002DA610(0, 0);
     func_001720A0();
-    func_00174A08(0);
+    yiClearLoadedObjTexIds(0);
     if (id != g_YiLoadedTexGroup || file != g_YiLoadedTexFile) {
         vt->f10(id);
         size = vt->f14(file);
@@ -479,7 +479,7 @@ int yiTexReadNB(int id, int n)
         vt->f10(id);
         return vt->readFile(file, buf, yiTexReadCallback, &req.args);
     }
-    /* DEBT(TYPE): no return value here, as in the original (v0 is whatever func_00174A08 left) */
+    /* DEBT(TYPE): no return value here, as in the original (v0 is whatever yiClearLoadedObjTexIds left) */
 }
 
 int yiFieldTexReadNB(int a) {
@@ -547,7 +547,7 @@ int func_001730F0(void) {
     return g_YiRenderWork.w67F48;
 }
 
-int func_00173108(void) {
+int yiScreff_entryIfEnabled(void) {
     if (g_YiRenderWork.w67F20 & 0x1000000) {
         yiScreff_entry(&g_YiRenderWork, g_YiRenderWork.w67F40);
     }
@@ -758,7 +758,7 @@ void yiGetColorShift(void *a) {
     sceVu0CopyVector(a, g_YiColorShift);
 }
 
-void func_00173828(float *x, float *y, float *z)
+void yiGetFogParam(float *x, float *y, float *z)
 {
     *y = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.f6837C;
     *x = g_YiRenderWork.f68210[0] * 0.03125f * 32.0f * g_YiRenderWork.f68378;
@@ -1045,7 +1045,7 @@ void yiGetBattleCenter(float *v)
 }
 
 /* DEBT(TYPE): one backing view keeps the divisor and output vector within the same work array. */
-void func_001745E8(void *input)
+void yiSetBattleCenter(void *input)
 {
     float *values;
     s32 remaining;
@@ -1061,12 +1061,12 @@ void func_001745E8(void *input)
     } while (remaining >= 0);
 }
 
-void func_00174648(Blk64 *p)
+void yiSetCameraMulMatrix(Blk64 *p)
 {
     g_YiCameraMulMatrix = *p;
 }
 
-void func_00174698(Blk64 *p)
+void yiGetCameraMulMatrix(Blk64 *p)
 {
     *p = g_YiCameraMulMatrix;
 }
@@ -1090,7 +1090,7 @@ u32 yiGetDObjStatus(u32 i) {
 }
 
 void yiAttachChrDObj(int a, int b, int c) {
-    func_00187EA0(&g_YiRenderWork, a, b, c);
+    yiKeyFrame_attachChrDObj(&g_YiRenderWork, a, b, c);
 }
 
 void yiSetMIMeParamDObj(u32 i, float *v)
@@ -1134,7 +1134,7 @@ void yiLoadFieldParticle(char *bin, char *pdt)
         g_YiRenderWork.particleData = r;
         pppSetFpPdt(r);
     }
-    func_00174A08(0);
+    yiClearLoadedObjTexIds(0);
 }
 
 void yiLoadFieldParticleNo(int n)
@@ -1157,7 +1157,7 @@ void yiLoadBattleFieldParticleNo(int n)
     yiLoadFieldParticle(bin, pdt);
 }
 
-void func_00174A08(int c)
+void yiClearLoadedObjTexIds(int c)
 {
     switch (c) {
     case 0:

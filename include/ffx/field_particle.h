@@ -48,7 +48,7 @@ extern void eiAbmSetLang(void);
 extern char g_MsCommandMemLabel[], g_MsPlyRomMemLabel[], g_MsAutoAbilityMemLabel[], g_MsItemMemLabel[], g_MsMonMagic1MemLabel[], g_MsMonMagic2MemLabel[];
 extern int MsGetFileSize(int a, int b, int c);
 
-extern int func_001B69D0(int id, float *pos);
+extern int MsGetChrOrgCenterPos(int id, float *pos);
 extern float MsGetChrTargetDir(int id, float f);
 extern void MsGetChrPredictPos(int id, float *pos);
 extern void MsSubPoint(float *dst, float *a, float *b);

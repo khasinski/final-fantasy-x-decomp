@@ -11,7 +11,7 @@ u8 *func_00199E00(W3Pool *p, int idx, int *w, int *h)
     return 0;
 }
 
-int func_00199E08(W3Pool *p, int idx, int x, int y)
+int rcbgSceneGetLayerAlpha(W3Pool *p, int idx, int x, int y)
 {
     W3Voice *v = &p->voices[idx];
     int dx;
@@ -108,5 +108,5 @@ void rcbgTrxAllocEntries(void *p, short kind, short w, short h, int n)
     }
     img->buf = _rcAlloc(img->stride * img->frameCount, g_RcbgTrxSrcFileName, 0x6B);
     img->flags |= 1;
-    func_0019A420(img);
+    rcbgTrxInitImageTags(img);
 }

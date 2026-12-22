@@ -8,7 +8,7 @@ extern MeshEffect09630 *D_01B0C0B0;
 
 extern void func_01B02538(void);
 extern void func_01B06478(void *, void *);
-extern void func_002DD3C0(void *, void *, float *);
+extern void sceVu0RotMatrix(void *, void *, float *);
 extern void func_01B01840(void *, void *, void *, s32, s32, s32);
 extern void func_01B07B38(void *, void *);
 extern P8Task *func_01B07368(P8TaskFn);
@@ -33,14 +33,14 @@ void func_01B04200(P8Task *task) {
     func_01B02538();
 
     func_01B06478(m1, m2);
-    func_002DD128(m0);
+    sceVu0UnitMatrix(m0);
     m0[10] = 0.002f;
     m0[5] = 0.002f;
     m0[0] = 0.002f;
-    func_002DD3C0(m0, m0, s2->mesh.modelRotation);
+    sceVu0RotMatrix(m0, m0, s2->mesh.modelRotation);
     MMI_COPY_VEC_A3(&m0[12], s2->mesh.modelPosition);
-    func_002DCE38(m0, m2, m0);
-    func_002DCE38(m0, m1, m0);
+    sceVu0MulMatrix(m0, m2, m0);
+    sceVu0MulMatrix(m0, m1, m0);
 
     for (i = 0; i < 20; i++) {
         void *q = func_002B49A0(D_01B11810, 4, i);
@@ -67,8 +67,8 @@ void func_01B04380(void) {
     s1->mesh.rotation.vectors.reflection[0] = -0.75f;
     s1->mesh.rotation.vectors.reflection[1] = 1.0f;
     s1->mesh.rotation.vectors.overlay[1] = 0.62831855f;
-    func_00118098(0, 0x50000);
-    func_00118098(1, 0x50000);
+    Sg_SetFocus(0, 0x50000);
+    Sg_SetFocus(1, 0x50000);
 
     if (func_001ACEA0() & 1) {
         float ang1;

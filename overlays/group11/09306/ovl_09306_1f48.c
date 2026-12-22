@@ -238,7 +238,7 @@ void func_01B01F48(Arg1F48 *a0)
                 EgoChr *p = &D_01B009F0_d;
                 /* DEBT(ORDER): Keep p live at this point to preserve instruction scheduling. */
                 __asm__("" : "+r"(p));
-                func_001CE050(p->id, 0x51);
+                MsEffectSetMotion(p->id, 0x51);
             }
             {
                 EgoChr *p = &D_01B009F0_e;
@@ -296,7 +296,7 @@ void func_01B01F48(Arg1F48 *a0)
             one = 1;
             func_01B080C8(msg0);
 
-            func_002DD0B0(s0->sub30, s3 + 0x20);
+            sceVu0CopyVector(s0->sub30, s3 + 0x20);
 
             msg0[0] = s0;
             msg0[1] = s4;

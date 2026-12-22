@@ -7,7 +7,7 @@ typedef struct {
 } SwapMessage;
 typedef struct { u8 pad0[8]; s16 x,y,z; u8 padE[2]; void *widget; SwapMessage *message; } SwapWindow;
 extern SwapWindow *D_0068F0A8[];
-int func_001BD360(void);
+int MsGetSaveConfigEnglish(void);
 int TOSwapRenewMessage(SwapMessage *);
 void TOSetMessageWindowPosition(int,int,int,int);
 void TOSnapWindowRect(void *);
@@ -20,7 +20,7 @@ void TOSwapInternationalMessageWindow(void)
         SwapMessage *m=(*window)->message;
         if ((unsigned)(m->state-1)<3 && m->active[1]!=0) {
             int a,b,c;
-            if (func_001BD360()==0) {
+            if (MsGetSaveConfigEnglish()==0) {
                 m=(*window)->message;
                 a=m->native[0];
                 b=m->native[1];

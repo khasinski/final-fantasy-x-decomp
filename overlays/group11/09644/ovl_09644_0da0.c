@@ -22,14 +22,14 @@ int ovl_09644_0da0(int a0)
     func_01B03BA8();
     func_01B04290();
     func_01B04D10();
-    func_002B22F8(0x3400, 0x800);
+    op_vram_clear(0x3400, 0x800);
     func_01B00FD0();
-    func_002B4980(D_01B0E1E0);
+    op_oef2_set2(D_01B0E1E0);
     func_01B03478(D_01B0E1E0, 0, 0x12);
     func_01B03D40(D_01B0E1E0, 0, 1000);
-    func_002B4980(D_01BDC740);
+    op_oef2_set2(D_01BDC740);
     func_01B03D40(D_01BDC740, 0, 1000);
-    func_002B4980(D_01BDC740);
+    op_oef2_set2(D_01BDC740);
     func_01B03D50(D_01BDC740, 1, 0);
     D_01B08944 = 0;
     return 0;

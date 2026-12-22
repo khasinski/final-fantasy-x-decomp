@@ -1,6 +1,6 @@
 /* tu_101 0x157798-0x15a560: low; ~movie (config/tu_map.tsv) */
 #define MovieDrawMemFrame _hdr_MovieDrawMemFrame
-#define func_00158FE8 _hdr_func_00158FE8
+#define MovieSetDolbyFromSaveOption _hdr_MovieSetDolbyFromSaveOption
 #define MovieStopAndRelease _hdr_MovieStopAndRelease
 #define Sg_SetDispMode _hdr_Sg_SetDispMode
 #define MovieBuildFramePacket _hdr_MovieBuildFramePacket
@@ -18,7 +18,7 @@
 #undef MovieBuildFramePacket
 #undef Sg_SetDispMode
 #undef MovieStopAndRelease
-#undef func_00158FE8
+#undef MovieSetDolbyFromSaveOption
 #undef MovieDrawMemFrame
 
 /* DEBT(TYPE): Both resets clear six GPRs. The disabled camera ignores the missing f12 value. */
@@ -245,7 +245,7 @@ typedef union {
         (q_elem).w.w3 = 0; \
     }
 
-void func_00157BE8(MovGifQword *p, u32 tbp0, int x, int y, int w, int h, int psm)
+void MovieBuildFramePacketDebug(MovGifQword *p, u32 tbp0, int x, int y, int w, int h, int psm)
 {
     u32 trig;
     u32 hist;
@@ -443,7 +443,7 @@ void MovieClearFlags(int bits)
     g_MovieWork->w505C0 &= ~bits;
 }
 
-void func_001585D0(void)
+void MovieReleaseTaskAndWork(void)
 {
     if (g_MovieWorkBase == 0) {
         movie_err(g_MovieAssertBuffOrgNotNull, g_MovieSrcFileName, 0x329);
@@ -460,7 +460,7 @@ void func_001585D0(void)
     g_MovieWork = 0;
 }
 
-void func_00158660(void)
+void MovieEndMessageAndCamera(void)
 {
     if (g_MovieMessageActive != 0) {
         g_MovieMessageActive = 0;
@@ -478,7 +478,7 @@ void func_00158660(void)
     }
 }
 
-void func_001586F8(void)
+void MovieResetCameraMatrix(void)
 {
     if (g_MovieCameraMatrixActive != 0) {
         if (g_MovieWork != 0) {
@@ -692,8 +692,8 @@ int Native_b004_MovieClose_Poll(void)
                 Sg_SetDispMode(0, 0);
                 g_MovieDispMode = 0;
             }
-            func_00158660();
-            func_001585D0();
+            MovieEndMessageAndCamera();
+            MovieReleaseTaskAndWork();
             if (g_MovieSavedRenderStatus & 0x1000000) {
                 yiRenderEnable(0x1000000);
             }
@@ -727,11 +727,11 @@ void MovieStopAndRelease(void)
         if (g_MovieDispMode != 0) {
             Sg_SetDispMode(0, 0);
             g_MovieDispMode = 0;
-            func_00158660();
-            func_001585D0();
+            MovieEndMessageAndCamera();
+            MovieReleaseTaskAndWork();
         } else {
-            func_00158660();
-            func_001585D0();
+            MovieEndMessageAndCamera();
+            MovieReleaseTaskAndWork();
         }
         if (g_MovieSavedRenderStatus & 0x1000000) {
             yiRenderEnable(0x1000000);
@@ -774,7 +774,7 @@ int Native_b006_MovieSetDolby(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-void func_00158FE8(void) {
+void MovieSetDolbyFromSaveOption(void) {
     u64 tmp = MsGetSaveMenu()->options.bytes[0];
     if ((tmp >> 7) != 0) {
         g_MovieDolbyFlag = 1;
@@ -891,7 +891,7 @@ extern char g_MovieAssertCdModePc[];
 extern char g_MovieAssertPtrNotNull[];
 extern char g_MovieAssertPtrFirstByteNonZero[];
 void MovieStartByName(char *, char *, int);
-void func_0015FC20(MovieWork *work);
+void MovieMemReadAndDecodeTask(MovieWork *work);
 
 int Native_b008_MovieStartPath_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
@@ -1145,7 +1145,7 @@ int Native_b009_MovieCameraWait_Result(int a, int b, Arg68 r)
     return 0;
 }
 
-void func_00159C88(void)
+void MovieReleaseStartHold(void)
 {
     u32 f;
 
@@ -1260,7 +1260,7 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
         r_3_1->ownsBuffers = one;
         g_MovieMemWork->group = v0;
     }
-    task = g_MovieTaskGroup->call.movie(func_0015FC20, 0, 0);
+    task = g_MovieTaskGroup->call.movie(MovieMemReadAndDecodeTask, 0, 0);
     p = g_MovieMemWork;
     task->args.movie = p;
     if (flags & 0x400) {
@@ -1293,7 +1293,7 @@ int Native_b00a_MovieStartPicture_Result(Actor *a0, AtelOpState *unused, ScriptC
     return 0;
 }
 
-int func_0015A120(void)
+int MovieCheckEndAndRelease(void)
 {
     int f;
 
@@ -1306,15 +1306,15 @@ int func_0015A120(void)
             if (g_MovieDispMode != 0) {
                 Sg_SetDispMode(0, 0);
                 g_MovieDispMode = 0;
-                func_00158660();
-                func_001585D0();
+                MovieEndMessageAndCamera();
+                MovieReleaseTaskAndWork();
                 if (g_MovieSavedRenderStatus & 0x1000000) {
                     yiRenderEnable(0x1000000);
                 }
                 return 0;
             }
-            func_00158660();
-            func_001585D0();
+            MovieEndMessageAndCamera();
+            MovieReleaseTaskAndWork();
             if (g_MovieSavedRenderStatus & 0x1000000) {
                 yiRenderEnable(0x1000000);
             }
@@ -1373,8 +1373,8 @@ int Native_b001_MovieWait_Poll(int a, int *p)
                     Sg_SetDispMode(0, 0);
                     g_MovieDispMode = 0;
                 }
-                func_00158660();
-                func_001585D0();
+                MovieEndMessageAndCamera();
+                MovieReleaseTaskAndWork();
             }
             return 0;
         }

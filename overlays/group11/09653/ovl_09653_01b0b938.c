@@ -290,8 +290,8 @@ retry:
             m50.linkedInit.source = p7190;
             m50.linkedInit.link = p51f0;
             func_01B0F0D0(&m50.linkedInit);
-            func_00282060(effectPool, 1, 96);
-            func_00282060(secondaryPool, 4, 64);
+            KeThResHd_Init(effectPool, 1, 96);
+            KeThResHd_Init(secondaryPool, 4, 64);
             {
                 ParticleNodeInit *pn = &m50.particle;
                 m50.particle.node = p5130;
@@ -462,7 +462,7 @@ retry:
             p6f40->target.a = 0.0f;
             m->scaleInit.node = &p72e0->node;
             func_01B14B40(&m->scaleInit);
-            func_002DD0B0(&p72e0->v.x, &p7140->node.v);
+            sceVu0CopyVector(&p72e0->v.x, &p7140->node.v);
             m->scaleInit.parent = (EgoNode *)D_01B00D00;
             m50.scaleInit.node = &p7310->node;
             func_01B14B40(&m->scaleInit);
@@ -558,7 +558,7 @@ retry:
             s4->state = 51;
             /* fallthrough */
         case 51: {
-            func_0014D3F0(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
             p7280->v.x = 1.0f;
             p7280->v.y = 1.0f;
             p7280->v.z = 1.0f;
@@ -653,7 +653,7 @@ retry:
             p73d0->v.x = 1.0f;
             p73d0->v.y = 1.0f;
             p73d0->v.z = 1.0f;
-            func_002DD0B0(&p7370->v.x, p5290->position);
+            sceVu0CopyVector(&p7370->v.x, p5290->position);
             p7bb0->position = p7370;
             previousAnimationBeforeRestart = p8fc0;
             func_01B19388(&previousAnimationBeforeRestart);

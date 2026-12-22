@@ -33,7 +33,7 @@ void func_01B03930(void)
     motion->acceleration[1] = 0.0f;
     motion->acceleration[2] = -125.0f;
     motion->acceleration[3] = 0.0f;
-    func_002DCE08(motion->acceleration, scene->transform, motion->acceleration);
+    sceVu0ApplyMatrix(motion->acceleration, scene->transform, motion->acceleration);
 
     /* DEBT(ORDER): Preserve the countdown and velocity store sequence before starting the blur. */
     {

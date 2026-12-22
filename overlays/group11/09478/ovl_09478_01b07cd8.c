@@ -107,16 +107,16 @@ void func_01B07CD8(P8Task *arg0) {
         Ch_TextureSetImageBase(tex, -1, 0x3C00);
         Ch_TextureSetClutBase(tex, -1, 0x2EE0);
         Ch_TextureLoadImage(tex, -1);
-        func_0010D4D8(tex, -1);
+        Ch_TextureLoadClut(tex, -1);
 
-        func_002DD128(m1);
+        sceVu0UnitMatrix(m1);
         func_01B0C5E8(m1, item->rot);
-        func_002DD128(m0);
+        sceVu0UnitMatrix(m0);
         m0[3][1] = item->planeY;
-        func_002DCE38(m1, m0, m1);
-        func_002DCE08(m1[3], m1, m0[3]);
-        func_002DD0C0(m0, item->m0);
-        func_002DCE38(m1, m0, m1);
+        sceVu0MulMatrix(m1, m0, m1);
+        sceVu0ApplyMatrix(m1[3], m1, m0[3]);
+        sceVu0CopyMatrix(m0, item->m0);
+        sceVu0MulMatrix(m1, m0, m1);
 
         v80[0] = 0.0f;
         v80[1] = item->planeY * -2.0f;
@@ -125,11 +125,11 @@ void func_01B07CD8(P8Task *arg0) {
         m0[3][0] = 0.0f;
         m0[3][1] = 0.0f;
         m0[3][2] = 0.0f;
-        func_002DCE08(v80, m0, v80);
+        sceVu0ApplyMatrix(v80, m0, v80);
         vu0_add_xyz(m1[3], v80);
 
         func_01B03AF0(item->pA0, m1, item->pA8, item->alpha);
-        func_002DD0C0(m0, item->m1);
+        sceVu0CopyMatrix(m0, item->m1);
         func_01B03AF0(item->pA4, m0, item->pA8, item->alpha);
 
         Ch_TextureSetImageBase(tex, -1, -1);

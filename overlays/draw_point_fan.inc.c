@@ -4,7 +4,7 @@
 extern unsigned char *D_01B00048;
 extern float D_01B00A40[][4], D_01B00A80[][4], FAN_OFFSET_Y;
 extern void *Sg_GetDBuffDC(int *);
-extern void func_002B2AD8(void *, int, int, int);
+extern void op_packet_add_ot_model(void *, int, int, int);
 
 typedef struct {
     unsigned long frame;
@@ -266,10 +266,10 @@ void DRAW_FAN(EgoIter *it)
             int flags;
             int z;
             int *dp;
-            func_002DCE08(local[3], D_01B00A40, point);
-            func_002DD0B0(&p.position, local[3]);
+            sceVu0ApplyMatrix(local[3], D_01B00A40, point);
+            sceVu0CopyVector(&p.position, local[3]);
             local[0][0] = local[1][1] = local[2][2] = 1.0f;
-            func_002DCE38(projection, D_01B00A80, local);
+            sceVu0MulMatrix(projection, D_01B00A80, local);
             base = D_01B00048;
             FAN_SETUP(p.view, p.projection, &p);
             fan = base + 112;
@@ -320,7 +320,7 @@ void DRAW_FAN(EgoIter *it)
                 tag[9] = 8;
                 tag[10] = 97;
                 tag[11] = 20;
-                func_002B2AD8(start, (u32)(end - (u8 *)start) >> 4, p.depth / 12288, 0);
+                op_packet_add_ot_model(start, (u32)(end - (u8 *)start) >> 4, p.depth / 12288, 0);
             }
         }
     }

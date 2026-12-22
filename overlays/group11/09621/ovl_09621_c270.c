@@ -2,8 +2,8 @@
 #include "ovl_resident.h"
 
 extern EgoClass D_01B05170; /* EgoCam */
-extern int func_001CEA70(s32, s32, s32);
-extern int func_001A9DB8(s32, s32);
+extern int MsEffectCameraGet(s32, s32, s32);
+extern int MsCameraResetMove(s32, s32);
 
 typedef struct EgoCam {
     EgoClass *klass;
@@ -89,8 +89,8 @@ int func_01B0C270(ArgC270 *arg) {
     s0->b13B = 0;
     s0->u9C = 0;
 
-    s0->s134 = func_001CEA70(1, 0, 7);
-    s0->f6C = func_001AA038();
+    s0->s134 = MsEffectCameraGet(1, 0, 7);
+    s0->f6C = MsCameraGetScrDpt();
 
     {
         int a1 = 0;
@@ -99,7 +99,7 @@ int func_01B0C270(ArgC270 *arg) {
         s0->uEC = 0;
         s0->f68 = f;
         s0->fCC = f;
-        func_001A9DB8(a0, a1);
-        return func_001A9DB8(s0->s134, 1);
+        MsCameraResetMove(a0, a1);
+        return MsCameraResetMove(s0->s134, 1);
     }
 }

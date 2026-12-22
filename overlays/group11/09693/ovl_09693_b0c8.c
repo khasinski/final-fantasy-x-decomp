@@ -6,7 +6,7 @@
 extern EgoPairModes D_01B004E0[];
 extern void *D_01B181CC;
 
-extern void func_001CE2F0(s32, s32);
+extern void MsEffectEndMotion(s32, s32);
 
 void func_01B0B0C8(EgoPairTask9693 *s0) {
     EgoMessages6 args;
@@ -17,7 +17,7 @@ void func_01B0B0C8(EgoPairTask9693 *s0) {
         switch (s4->common.state) {
         case 0: {
             EgoPairActor *chr = s4->common.actor;
-            func_001CE050(chr->animation, 178);
+            MsEffectSetMotion(chr->animation, 178);
             s4->common.state += 1;
             break;
         }
@@ -28,7 +28,7 @@ void func_01B0B0C8(EgoPairTask9693 *s0) {
                 EgoVec *s1 = &s4->common.scale;
                 EgoStdMat *s3 = &s4->first;
                 chr = s4->common.actor;
-                func_001CE050(chr->animation, 179);
+                MsEffectSetMotion(chr->animation, 179);
 
                 args[0] = s2;
                 args[1] = D_01B00978;
@@ -127,7 +127,7 @@ void func_01B0B0C8(EgoPairTask9693 *s0) {
             break;
         case 20: {
             EgoPairActor *chr = s4->common.actor;
-            func_001CE050(chr->animation, 180);
+            MsEffectSetMotion(chr->animation, 180);
             s4->common.side = 0;
             s4->common.state += 1;
             break;
@@ -136,7 +136,7 @@ void func_01B0B0C8(EgoPairTask9693 *s0) {
             EgoPairActor *chr = s4->common.actor;
             if (func_001CE1A8(chr->animation) != 0) {
                 chr = s4->common.actor;
-                func_001CE2F0(chr->animation, 0);
+                MsEffectEndMotion(chr->animation, 0);
                 m30[0] = s0->task;
                 func_01B16D00(m30);
                 s4->common.state = 20000;

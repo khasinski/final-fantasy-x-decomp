@@ -59,6 +59,6 @@ int func_01B04030(Obj4030_09395 *t0)
         float ds = t0->scale1 - t0->scale0;
         t0->scale = t0->scale0 + ds * (1.0f - (float)t0->life / (float)t0->maxLife);
     }
-    func_002DD020(t0->pos, t0->pos, t0->vel);
+    sceVu0AddVector(t0->pos, t0->pos, t0->vel);
     return 1;
 }

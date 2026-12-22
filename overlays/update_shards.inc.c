@@ -21,12 +21,12 @@ extern Work *SHARD_WORK;
 extern u8 SHARD_RESOURCES[], PARTICLE_MATERIALS[];
 extern void SET_TIMER(int, int), BEGIN_SHARDS(void), END_SHARDS(void);
 extern void *func_002B49A0(void *, int, int);
-extern void func_002DD128(Matrix), func_002DD1C8(Matrix, Matrix, float), func_002DD270(Matrix, Matrix, float),
-    func_002DD318(Matrix, Matrix, float);
+extern void sceVu0UnitMatrix(Matrix), sceVu0RotMatrixZ(Matrix, Matrix, float), sceVu0RotMatrixX(Matrix, Matrix, float),
+    sceVu0RotMatrixY(Matrix, Matrix, float);
 struct OmdH;
 extern void DRAW_SHARD(struct OmdH *, struct OmdH *, Matrix, Matrix, u64, u64, int, int, int, int, float, float);
 extern int func_002EFD78(void);
-extern float func_002B3DB0(float), func_002B3DF8(float);
+extern float op_random(float), op_random_p(float);
 extern AnimatedParticleSlot *ALLOC_PARTICLE(void);
 extern ShapeAnimation **GET_MATERIAL(void *, int);
 extern void INIT_MATERIAL(ShapePlayer *, ShapeAnimation *);
@@ -87,7 +87,7 @@ void UPDATE_SHARDS(void)
     BEGIN_SHARDS();
     tag0 = *(u64 *)func_002B49A0(SHARD_RESOURCES, 2, 7);
     tag1 = *(u64 *)func_002B49A0(SHARD_RESOURCES, 2, 6);
-    func_002DD128(identity);
+    sceVu0UnitMatrix(identity);
     world[3][3] = 1.f;
     s = w->shards;
     for (i = 99; i >= 0; s++, i--) {
@@ -120,20 +120,20 @@ void UPDATE_SHARDS(void)
                 --s->scaleLeft;
             k = strength(s);
         }
-        func_002DD128(scale);
+        sceVu0UnitMatrix(scale);
         scale[0][0] = s->scale[0] * k;
         scale[1][1] = s->scale[1] * k;
         scale[2][2] = s->scale[2] * k;
-        func_002DD1C8(world, scale, s->angles[2]);
-        func_002DD270(world, world, s->angles[0]);
-        func_002DD318(world, world, s->angles[1]);
+        sceVu0RotMatrixZ(world, scale, s->angles[2]);
+        sceVu0RotMatrixX(world, world, s->angles[0]);
+        sceVu0RotMatrixY(world, world, s->angles[1]);
         add(world[3], w->origin, s->pos);
         wrapStep(&s->lightAngles[0], s->lightStep[0]);
         wrapStep(&s->lightAngles[1], s->lightStep[1]);
         wrapStep(&s->lightAngles[2], s->lightStep[2]);
-        func_002DD1C8(light, identity, s->lightAngles[2]);
-        func_002DD270(light, light, s->lightAngles[0]);
-        func_002DD318(light, light, s->lightAngles[1]);
+        sceVu0RotMatrixZ(light, identity, s->lightAngles[2]);
+        sceVu0RotMatrixX(light, light, s->lightAngles[0]);
+        sceVu0RotMatrixY(light, light, s->lightAngles[1]);
         switch (s->material) {
         case 0:
         default:
@@ -165,19 +165,19 @@ void UPDATE_SHARDS(void)
         k = strength(s);
         INIT_MATERIAL(&p->animation, *GET_MATERIAL(PARTICLE_MATERIALS, 1));
         add(p->pos, w->origin, s->pos);
-        p->pos[0] += func_002B3DB0(5.f);
-        p->pos[1] += func_002B3DB0(5.f);
-        p->pos[2] += func_002B3DB0(5.f);
+        p->pos[0] += op_random(5.f);
+        p->pos[1] += op_random(5.f);
+        p->pos[2] += op_random(5.f);
         p->pos[3] = 1.f;
-        p->velocity[0] = func_002B3DB0(.5f);
-        p->velocity[1] = func_002B3DB0(.5f);
-        p->velocity[2] = func_002B3DB0(.5f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = op_random(.5f);
+        p->velocity[1] = op_random(.5f);
+        p->velocity[2] = op_random(.5f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = p->velocity[0] * -.01f;
         p->acceleration[1] = p->velocity[1] * -.01f;
         p->acceleration[2] = p->velocity[2] * -.01f;
         p->accelerationScale = 1.f;
-        p->baseScale = (func_002B3DB0(.5f) + 1.f) * .05f * k;
+        p->baseScale = (op_random(.5f) + 1.f) * .05f * k;
         p->life = 19;
         p->colorDuration = 0;
     }
@@ -192,19 +192,19 @@ void UPDATE_SHARDS(void)
         m = GET_MATERIAL(PARTICLE_MATERIALS, 0);
         INIT_MATERIAL(&p->animation, *m);
         add(p->pos, w->origin, s->pos);
-        p->pos[0] += func_002B3DB0(5.f);
-        p->pos[1] += func_002B3DB0(5.f);
-        p->pos[2] += func_002B3DB0(5.f);
+        p->pos[0] += op_random(5.f);
+        p->pos[1] += op_random(5.f);
+        p->pos[2] += op_random(5.f);
         p->pos[3] = 1.f;
-        p->velocity[0] = func_002B3DB0(.01f);
-        p->velocity[1] = -func_002B3DF8(.01f);
-        p->velocity[2] = func_002B3DB0(.01f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = op_random(.01f);
+        p->velocity[1] = -op_random_p(.01f);
+        p->velocity[2] = op_random(.01f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.f;
         p->acceleration[1] = 0.f;
         p->acceleration[2] = 0.f;
         p->accelerationScale = 1.f;
-        p->baseScale = (func_002B3DB0(.5f) + 1.f) * .6f;
+        p->baseScale = (op_random(.5f) + 1.f) * .6f;
         p->zOffset = -100.f;
         p->life = 32;
         p->endColor.rgba[3] = 64;

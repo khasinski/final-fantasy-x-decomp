@@ -27,9 +27,9 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         pc += 2;
         th->m00[0][2] = sub->f3C * 0.00390625f;
         op_unit_m_scale2(th->m40, th->m00);
-        func_002B5318(th->m40, th->m40, sub->rot);
-        func_002B56D8(th->m00, opus_local_get(th, sub), th->m40);
-        func_002B56D8(th->m00, th->m2C0, th->m00);
+        op_trans_m(th->m40, th->m40, sub->rot);
+        op_mul_m(th->m00, opus_local_get(th, sub), th->m40);
+        op_mul_m(th->m00, th->m2C0, th->m00);
         func_01B08430(sub->work, sub, th, th->h212);
         break;
     case 0x2000:
@@ -55,7 +55,7 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         self = th;
         opus_rt_m_chara(self, sub->chr, 256.0f, sub->pos, sub->rot, self->b21E);
         Ch_TextureLoadImage(chr, -1);
-        func_0010D4D8(chr, -1);
+        Ch_TextureLoadClut(chr, -1);
         func_01B08E08(sub->work, sub, other, self, self->m280, self->m2C0);
         break;
     case 0x6000:
@@ -71,13 +71,13 @@ s16 *func_01B07F28(P1Th *th, s16 *pc)
         opus_rt_m_chara(self, sub->chr, 256.0f, other->pos, other->rot, self->b21E);
         work = other->work;
         op_unit_m(self->m40);
-        func_002B56D8(self->mC0, opus_local_get(self, sub), self->m40);
-        func_002B56D8(self->mC0, self->m2C0, self->mC0);
+        op_mul_m(self->mC0, opus_local_get(self, sub), self->m40);
+        op_mul_m(self->mC0, self->m2C0, self->mC0);
         func_01B094D8(sub->work, work, sub, opus_no_get(obj, sub, pc[2]), self, self->mC0, self->h212);
         pc += 3;
         break;
     case 0x8000:
-        func_00117E08(1);
+        Sg_FadeOutW(1);
         pc += 1;
         break;
     }

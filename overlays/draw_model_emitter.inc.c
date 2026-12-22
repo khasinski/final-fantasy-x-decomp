@@ -23,12 +23,12 @@ typedef struct {
 extern Matrix D_01B00980, D_01B009C0, D_01B00A00;
 extern int D_01B00040;
 extern void *D_01B00048;
-extern u32 D_00303550;
+extern u32 g_SgPacketPtr;
 extern void (*ROTATIONS[])(void *, u32 *);
 extern void VISIT_ATTACHMENT(EgoIter *), VISIT_TRAIL(EgoIter *);
 extern void QUERY_TRAIL(TrailQuery *), UPDATE_EMITTER(TrailEffect *, int);
 extern u32 func_001ACEA0(void);
-extern float func_001ACED8(void);
+extern float frnd(void);
 extern void *op1_md_draw(TrailModel *, ModelDraw *);
 
 static inline void visit_attachment(EgoNode *node, u8 mark)
@@ -80,20 +80,20 @@ static inline void draw_emitter(EgoIter *it)
     trail = e->trail;
     query.ring = &trail->ring;
     QUERY_TRAIL(&query);
-    func_002DD0B0(&position, (EgoFloat4 *)query.points[1] + query.count[1] - 1);
+    sceVu0CopyVector(&position, (EgoFloat4 *)query.points[1] + query.count[1] - 1);
     position.w = 1.0f;
-    func_002DD0B0(&tip, e->tip->world[3]);
-    func_002DCE38(world, D_01B00A00, trailWorldMatrix(e));
+    sceVu0CopyVector(&tip, e->tip->world[3]);
+    sceVu0MulMatrix(world, D_01B00A00, trailWorldMatrix(e));
     if (trail->hit) {
         TrailModel *m;
         struct { Matrix effect; } matrices;
         random_rotation(matrices.effect);
-        func_002DCE38(matrices.effect, matrices.effect, trailWorldMatrix(e));
-        func_002DD068(matrices.effect[0], matrices.effect[0], 0.0004f);
-        func_002DD068(matrices.effect[1], matrices.effect[1], 0.0004f);
-        func_002DD068(matrices.effect[2], matrices.effect[2], 0.0004f);
-        func_002DD0B0(matrices.effect[3], &position);
-        func_002DCE38(matrices.effect, D_01B00A00, matrices.effect);
+        sceVu0MulMatrix(matrices.effect, matrices.effect, trailWorldMatrix(e));
+        sceVu0ScaleVector(matrices.effect[0], matrices.effect[0], 0.0004f);
+        sceVu0ScaleVector(matrices.effect[1], matrices.effect[1], 0.0004f);
+        sceVu0ScaleVector(matrices.effect[2], matrices.effect[2], 0.0004f);
+        sceVu0CopyVector(matrices.effect[3], &position);
+        sceVu0MulMatrix(matrices.effect, D_01B00A00, matrices.effect);
         m = e->model;
         if (m->flags & 1)
             modelDraw.flags = 128;
@@ -108,7 +108,7 @@ static inline void draw_emitter(EgoIter *it)
         modelDraw.zero0C = 0;
         modelDraw.offset = 0;
         modelDraw.zero40 = 0;
-        modelDraw.drawContext = D_00303550;
+        modelDraw.drawContext = g_SgPacketPtr;
         modelDraw.matrix[0] = matrices.effect;
         modelDraw.matrix44 = matrices.effect;
         modelDraw.matrix[1] = matrices.effect;
@@ -138,23 +138,23 @@ static inline void draw_emitter(EgoIter *it)
             /* DEBT(REG): the empty asm adds a use/set of i so global alloc ranks it above v and keeps i in s1. */
             __asm__("" : "+r"(i));
             state[i].timer = state[i].frame = 0;
-            func_002DD0B0(&p[i], &position);
+            sceVu0CopyVector(&p[i], &position);
             if (e->projected) {
-                func_002DD068(&v[i], trail->direction, -((func_001ACED8() - 0.99f) * 5.0f + 3.0f));
-                v[i].x += (func_001ACED8() - 1.49f) * 3.0f;
-                v[i].y += (func_001ACED8() - 1.49f) * 3.0f;
-                v[i].z += (func_001ACED8() - 1.49f) * 3.0f;
+                sceVu0ScaleVector(&v[i], trail->direction, -((frnd() - 0.99f) * 5.0f + 3.0f));
+                v[i].x += (frnd() - 1.49f) * 3.0f;
+                v[i].y += (frnd() - 1.49f) * 3.0f;
+                v[i].z += (frnd() - 1.49f) * 3.0f;
             } else {
-                v[i].x = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
-                v[i].z = (0.1f - (func_001ACED8() - 0.99f) * 0.2f) * 0.1f;
-                v[i].y = -((func_001ACED8() - 0.99f) * 8.0f + 1.0f);
+                v[i].x = (0.1f - (frnd() - 0.99f) * 0.2f) * 0.1f;
+                v[i].z = (0.1f - (frnd() - 0.99f) * 0.2f) * 0.1f;
+                v[i].y = -((frnd() - 0.99f) * 8.0f + 1.0f);
             }
             v[i].w = opacity;
             e->cooldown = 1;
             e->cursor++;
         }
     }
-    func_002DCE38(world, D_01B00980, trailWorldMatrix(e));
+    sceVu0MulMatrix(world, D_01B00980, trailWorldMatrix(e));
     matrices.local[0][1] = 0;
     matrices.local[0][2] = 0;
     matrices.local[0][3] = 0;
@@ -179,8 +179,8 @@ static inline void draw_emitter(EgoIter *it)
         if (!((u8 *)&spriteDraw.color)[3])
             continue;
         matrices.local[0][0] = matrices.local[1][1] = matrices.local[2][2] = (1.0f - v->w) * 0.04f + 0.015f;
-        func_002DCE08(matrices.local[3], world, p);
-        func_002DCE38(matrices.projected, D_01B009C0, matrices.local);
+        sceVu0ApplyMatrix(matrices.local[3], world, p);
+        sceVu0MulMatrix(matrices.projected, D_01B009C0, matrices.local);
         step_sprite_animation(state, animation, &spriteDraw, 1);
         if (!D_01B00040) {
             __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(p) : "memory");

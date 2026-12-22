@@ -372,7 +372,7 @@ u8 *MsGetTargetSortList(int chr_id, int *out_cnt, int mode) {
         for (i = 0; i < cnt; i++) {
             u8 t = list[i];
             chr = MsGetChr(t);
-            func_001B6790(t, v2);
+            MsGetChrPos(t, v2);
             chr->selectionScore = MsLineSideDist(mode, v1, v0, v2);
         }
         for (i = 0; i < cnt - 1; i++) {
@@ -677,7 +677,7 @@ int Native_7055_btlSetBodyHit(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
     return 0;
 }
 
-int func_001E6418(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
+int Native_7029_btlSetFlying(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int flag = AtelPopStackInteger(ctx, arg) & 1;
     u8 id = *AtelGetBattleIdAdrs2(ctx);
@@ -1281,7 +1281,7 @@ void Native_711c_btlSetGameOverEffNum(Actor *ctx, void *unused, ScriptCtx *arg)
     g_BtlGameOverEffect = AtelPopStackInteger(ctx, arg);
 }
 
-int func_001E7918(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
+int Native_7126_btlSetChrNoDispose(Actor *ctx, AtelOpState *unused, ScriptCtx *arg)
 {
     int id = AtelPopStackInteger(ctx, arg);
     int i;

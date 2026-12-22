@@ -51,7 +51,7 @@ int func_01B02270(void) {
     D_01B0DEEC = op_oef2_a_get(D_01B00578, 8, 0);
     _pppInitData(D_01B0DEEC, D_01B00050);
     pppInitEnv(D_01B0DEC0, D_01B0DEEC, D_01B97FD0, 0x80000);
-    func_002D02E8(D_01B00578, 0, 1000, 2);
+    op_oef2_tex_clut_cue_multi(D_01B00578, 0, 1000, 2);
     op_oef2_sound_cue_multi(D_01B00578, 0, 1000, 2);
     func_01B02208(D_01B01460);
     return 0;

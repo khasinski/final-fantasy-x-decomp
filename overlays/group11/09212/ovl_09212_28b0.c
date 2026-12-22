@@ -7,9 +7,9 @@
 
 
 void func_01B05388(int a0, void *a1, void *a2);
-void func_002DD128(void *a0);
-void func_002DD318(void *a0, void *a1, float a2);
-void func_002DCE38(void *a0, void *a1, void *a2);
+void sceVu0UnitMatrix(void *a0);
+void sceVu0RotMatrixY(void *a0, void *a1, float a2);
+void sceVu0MulMatrix(void *a0, void *a1, void *a2);
 int func_01B064B8(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B06928(void *a0, void *a1);
 void **func_01B06A48(void *a0, int a1);
@@ -29,8 +29,8 @@ void func_01B028B0(void)
 
     *(float *)(s0 + 0xAF0) -= *(float *)(s0 + 0xAE0);
     *(float *)(s0 + 0xAF8) -= *(float *)(s0 + 0xAE8);
-    *(float *)(s0 + 0xAB0) = *(float *)(s0 + 0xAF0) + func_002B3DB0(0.1f);
-    *(float *)(s0 + 0xAB8) = *(float *)(s0 + 0xAF8) + func_002B3DB0(0.1f);
+    *(float *)(s0 + 0xAB0) = *(float *)(s0 + 0xAF0) + op_random(0.1f);
+    *(float *)(s0 + 0xAB8) = *(float *)(s0 + 0xAF8) + op_random(0.1f);
     func_01B05388(-1, s1, s0 + 0xAA0);
     p = (float *)(s0 + 0xAE4);
     {
@@ -43,9 +43,9 @@ void func_01B028B0(void)
         ang += 6.2831855f;
     }
     *p = ang;
-    func_002DD128(m);
-    func_002DD318(m, m, *(float *)(s0 + 0xAE4));
-    func_002DCE38(s1, s1, m);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixY(m, m, *(float *)(s0 + 0xAE4));
+    sceVu0MulMatrix(s1, s1, m);
     v0 = s0 + 0x5F0;
     *(float *)(v0 + 0xD0) -= *(float *)(s0 + 0xAF4);
     *(float *)(v0 + 0xD8) -= *(float *)(s0 + 0xAFC);

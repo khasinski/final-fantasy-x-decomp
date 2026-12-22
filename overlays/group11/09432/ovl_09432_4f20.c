@@ -81,8 +81,8 @@ typedef struct {
 
 extern void *D_01B0FA7C;
 
-extern s32 func_00110B78(struct Chr *chr);
-extern void func_00110B80(struct Chr *, int);
+extern s32 Ch_EffectGetEffectLevel(struct Chr *chr);
+extern void Ch_EffectSetEffectLevel(struct Chr *, int);
 extern void func_01B042E8(void *, void *);
 extern void func_01B04D28(void *, void *);
 extern void func_01B04EA0(void *, void *);
@@ -202,7 +202,7 @@ retry:
             u00.s00.p04 = p2650;
             func_01B06898(&u00);
 
-            func_00110B80(st->w2368, func_00110B78(st->w2368) & ~0x10);
+            Ch_EffectSetEffectLevel(st->w2368, Ch_EffectGetEffectLevel(st->w2368) & ~0x10);
             func_01B04EA0(st->sub22B0, p2310);
             func_01B04D28(st->sub20, p2310);
             func_01B042E8(st->sub22D4, p2650);
@@ -267,7 +267,7 @@ retry:
             u00.s00.p04 = D_01B00B68;
             func_01B09D38(&u00);
 
-            func_002DD0B0(st->sub2400, st->sub2D60);
+            sceVu0CopyVector(st->sub2400, st->sub2D60);
 
             u00.s00.p00 = p2410;
             u00.s00.p04 = D_01B00B68;
@@ -308,7 +308,7 @@ retry:
             u00.s00f.w08 = 1;
             func_01B05B58(&u00);
 
-            func_00110B80(st->w2368, 0);
+            Ch_EffectSetEffectLevel(st->w2368, 0);
             st->timer1C = 10;
             st->state18++;
         }
@@ -367,7 +367,7 @@ retry:
         if (st->timer1C <= 0) {
             st->w38 = 10000;
             st->w22EC = 10000;
-            func_002DD0B0(st->sub2400, st->sub2D60);
+            sceVu0CopyVector(st->sub2400, st->sub2D60);
             st->state18 = 10000;
             st->p2A30 = st->sub23E0;
             st->p28E0 = st->sub23E0;

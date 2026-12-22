@@ -1,12 +1,12 @@
 /* tu_185 0x1b63b8-0x1b72f0: low; ~Ms (config/tu_map.tsv) */
-#define func_001B69D0 _hdr_func_001B69D0
+#define MsGetChrOrgCenterPos _hdr_MsGetChrOrgCenterPos
 #include "common.h"
 #include "vu0.h"
 #include "ffx/yi_scene_ext.h"
 #include "ffx/battle_excel.h"
 #include "ffx/field_particle.h"
 #include "ffx/yi_snd_req.h"
-#undef func_001B69D0
+#undef MsGetChrOrgCenterPos
 
 
 float MsGetChrHeight(int id) {
@@ -60,7 +60,7 @@ int MsGetChrStatDeath(int id) {
 int MsGetChrStatPoison(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return (MsGetChr(id)->params.statusFlags >> 3) & 1;
+        return (MsGetChr(id)->params.statusFlags >> BTL_ST_POISON) & 1;
     }
     return 0;
 }
@@ -76,7 +76,7 @@ s8 MsGetChrStatStone(int id) {
 int MsGetChrStatZombie(int arg) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id)) {
-        return (MsGetChr(id)->params.statusFlags >> 1) & 1;
+        return (MsGetChr(id)->params.statusFlags >> BTL_ST_ZOMBIE) & 1;
     }
     return 0;
 }
@@ -100,7 +100,7 @@ void MsGetTransChrPos(BtlChr *c, float *out) {
     }
 }
 
-void func_001B66E0(BtlChr *c, float *v) {
+void MsGetChrPosFromBtlChr(BtlChr *c, float *v) {
     Chr *chr = c->chr;
     Chr *t = 0;
     int id = c->fFF;
@@ -120,9 +120,9 @@ void func_001B66E0(BtlChr *c, float *v) {
     v[3] = 1.0f;
 }
 
-int func_001B6790(int id, float *pos) {
+int MsGetChrPos(int id, float *pos) {
     if (MsBtlChrNumCheck((u8)id)) {
-        func_001B66E0(MsGetChr((u8)id), pos);
+        MsGetChrPosFromBtlChr(MsGetChr((u8)id), pos);
     }
     return 0;
 }
@@ -132,7 +132,7 @@ int MsGetChrTopPos(int a, float *v) {
     BtlChr *c;
     if (MsBtlChrNumCheck(id) != 0) {
         c = MsGetChr(id);
-        func_001B66E0(c, v);
+        MsGetChrPosFromBtlChr(c, v);
         if (c->flying != 0 || g_BtlUnderwater != 0) {
             v[1] = v[1] - MsGetChrHeight(id) * 0.5f;
         } else {
@@ -148,7 +148,7 @@ int MsGetChrCenterPos(int a, float *v) {
     BtlChr *c;
     if (MsBtlChrNumCheck(id) != 0) {
         c = MsGetChr(id);
-        func_001B66E0(c, v);
+        MsGetChrPosFromBtlChr(c, v);
         if (c->flying == 0 && g_BtlUnderwater == 0) {
             v[1] = v[1] - MsGetChrHeight(id) * 0.5f;
         }
@@ -165,14 +165,14 @@ int MsGetChrBottomPos(int id, float *pos) {
         return 0;
     }
     c = MsGetChr(id);
-    func_001B66E0(c, pos);
+    MsGetChrPosFromBtlChr(c, pos);
     if (c->flying != 0 || g_BtlUnderwater != 0) {
         pos[1] += MsGetChrHeight(id) * 0.5f;
     }
     return -1;
 }
 
-int func_001B69D0(int id, float *pos) {
+int MsGetChrOrgCenterPos(int id, float *pos) {
     id &= 0xFF;
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
@@ -187,7 +187,7 @@ int func_001B69D0(int id, float *pos) {
             pos[1] = p[13];
             pos[2] = p[14];
         } else {
-            func_001B66E0(c, pos);
+            MsGetChrPosFromBtlChr(c, pos);
             if (D_003172F0.f210D != 0 && c->condition.bytes.death == 2) {
                 pos[1] = c->deathPositionY;
             }
@@ -396,11 +396,11 @@ int MsGetChrLimitBarFlag(int id) {
     if (c->params.limitBarFlag != 0 && c->params.limitBarFlagCam != 0 && c->f15 != 0 && c->f40 != 0.0) {
         float w;
         r = 1;
-        func_001B6790(id, pos);
+        MsGetChrPos(id, pos);
         pos[1] = MsGetChrGround(id) - c->limitBarPos;
         MsMulMatrix(m, MsGetScreenMatrix(), MsGetCameraMatrix());
         w = MsRotTransPers(v50, m, pos, 1);
-        func_001D8128(v50[0], v50[1], &x, &y);
+        MsGsPosToScreenPos(v50[0], v50[1], &x, &y);
         if (w <= 0.0f) {
             x = -0x200;
         }

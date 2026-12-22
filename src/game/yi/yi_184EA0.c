@@ -63,7 +63,7 @@ static inline void yi_qw_scissor(YiQw *p, u64 val)
     p->w[3] = 0;
 }
 
-void func_00184F50(u64 frame, u64 scissor, int w, int h)
+void yiDrawAcc_SendClearPacket(u64 frame, u64 scissor, int w, int h)
 {
     YiQw buf[32];
     YiQw *p;
@@ -409,9 +409,9 @@ void yiPolyTexMapXZ(void *mesh_p, float *min, float *max, void *h_arg_p, float s
 }
 
 void op_gs1_transfer(void);
-void func_00184F50(u64, u64, int, int);
+void yiDrawAcc_SendClearPacket(u64, u64, int, int);
 void func_001786F8(int a);
-void func_00178730(int a);
+void yiSendClutPacket(int a);
 void yiPolyTexMapXZ(void *, float *, float *, void *, float, u64, u64);
 
 int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, void *a4, u64 a5, u64 scissor, float scale)
@@ -499,9 +499,9 @@ int yiPacketConvToOMD_DRAWACC(void *a0, YiMesh1854D8 *a1, float *a2, float *a3, 
     func_002DA610(0, 0);
     op_gs1_transfer();
     func_002DA610(0, 0);
-    func_00184F50(a5, scissor, w, h);
+    yiDrawAcc_SendClearPacket(a5, scissor, w, h);
     func_001786F8((int)a0);
-    func_00178730((int)a0);
+    yiSendClutPacket((int)a0);
     op_md_draw_map_test((OmdH *)a1, mat, Sg_PacketGetPtr());
     func_002DA610(0, 0);
     yiDrawAcc_SendFramePacket();
@@ -525,7 +525,7 @@ extern char g_YiGuiFogEnableStr[];
 extern char g_YiGuiFogColorFmt[];
 extern char g_YiGuiFogRangeValueFmt[];
 
-extern void *func_0011D678(int size);
+extern void *Sg_MemGetTmp(int size);
 extern void *func_002EF0D0(void *dst, int value, int count);
 extern void yiRender_setfogparam(void *p);
 extern void yiRender_setupparamGS(void *p);
@@ -561,7 +561,7 @@ int yiGui_setfogparam_proc(void *win, int msg, int param)
     func_202F3B0(win);
     switch (msg) {
     case 0x8001: {
-        void *p = func_0011D678(0x54);
+        void *p = Sg_MemGetTmp(0x54);
         func_002EF0D0(p, 0, 0x54);
         func_202F3A8(win, p);
         func_202F3F0(win, g_YiGuiFogTitleStr);
@@ -816,7 +816,7 @@ int yiGui_setfogparam_proc(void *win, int msg, int param)
 
 __asm__(".text\n.space 0xAC");
 /* 8x16 ASCII bitmap font (102 glyphs x 16 bytes, embedded in .text). */
-const u8 func_00186C00[0x660] __attribute__((section(".text"), aligned(8))) = {
+const u8 g_YiAsciiFont8x16[0x660] __attribute__((section(".text"), aligned(8))) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /*   */
     0x00, 0x38, 0x38, 0x38, 0x38, 0x38, 0x38, 0x10, 0x10, 0x10, 0x10, 0x00, 0x00, 0x10, 0x38, 0x10, /* ! */
     0x6C, 0x6C, 0x24, 0x24, 0x48, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* " */

@@ -5,7 +5,7 @@
 extern int D_01B00044;
 extern int D_01B007B8;
 
-extern int func_002D0570(int);
+extern int op_oef2_tex_clut_cue_check(int);
 extern void func_001CDC58(int, int);
 
 typedef struct {
@@ -23,19 +23,19 @@ int func_01B09DB8(void)
     for (;;) {
         switch (D_01B00044) {
         case 0:
-            if (func_0029B830(2) == 0) {
+            if (op_et_cue_busy_check(2) == 0) {
                 D_01B00044++;
                 continue;
             }
             return 0;
         case 1:
-            if (func_002D0570(2) != 0) {
+            if (op_oef2_tex_clut_cue_check(2) != 0) {
                 return 0;
             }
             D_01B00044++;
             continue;
         case 2:
-            if (func_00294578(2) != 0) {
+            if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
             func_001CDC58(D_01B007B8, 0);

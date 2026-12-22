@@ -191,7 +191,7 @@ void rcbgSceneProc(W3Pool *p) {
 
 void func_001994E0(W3Pool *p) {
     rcbgSceneSetChadist(p);
-    func_00199630(p, 0, 1);
+    rcbgSceneDrawLayerSorted(p, 0, 1);
 }
 
 void rcbgSceneDraw(W3Pool *p) {
@@ -218,12 +218,12 @@ void rcbgSceneProcLayer(W3Pool *p) {
 }
 
 void rcbgSceneDrawLayer(W3Pool *p) {
-    func_00199630(p, 0, 0);
+    rcbgSceneDrawLayerSorted(p, 0, 0);
     op_func_after_ot3d_set(func_00199620, p, 0, 1);
 }
 
 void func_00199620(void *pool, void *unused) {
-    func_00199630(pool, 1, 0);
+    rcbgSceneDrawLayerSorted(pool, 1, 0);
 }
 
 extern Blk64 g_RcbgSceneLayerGsRegsInit;
@@ -238,7 +238,7 @@ typedef struct RcbgVoice {
     u8 pad18[0xA8];
 } RcbgVoice;
 
-void func_00199630(W3Pool *p, int a1, int a2)
+void rcbgSceneDrawLayerSorted(W3Pool *p, int a1, int a2)
 {
     Blk64 tag = g_RcbgSceneLayerGsRegsInit;
     int i;

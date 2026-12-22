@@ -30,12 +30,12 @@ extern void func_01B16E20(EgoIter *);
 extern void func_01B11AB0(TargetRotationCommand *);
 extern void func_01B11420(TargetDrawableCommand *);
 #ifdef TARGET_GROUP_SPECIAL_CENTER
-extern void func_002DD0B0(void *, void *);
+extern void sceVu0CopyVector(void *, void *);
 #endif
-extern void func_002DCE08(void *, void *, void *);
-extern void func_002DCF48(void *, void *);
+extern void sceVu0ApplyMatrix(void *, void *, void *);
+extern void sceVu0InversMatrix(void *, void *);
 extern int MsGetChrScale(int, float *);
-extern float func_00110AF0(struct Chr *);
+extern float Ch_GetDataScale(struct Chr *);
 
 
 static __inline__ void attach_character(void *object, void *parent, int id)
@@ -207,7 +207,7 @@ void func_01B0E198(TargetGroupInit *args)
         if (func_001B4E18(group->targets[i].character.id) == 0x1084) {
             get_center(&group->targets[i].character, &group->center.v);
             group->center.v.w = 1.0f;
-            func_002DD0B0(&group->special_position, &group->center.v);
+            sceVu0CopyVector(&group->special_position, &group->center.v);
             group->flags |= 8;
             goto center_ready; /* goto: search hit: skip remaining targets and average calculation */
         }
@@ -241,7 +241,7 @@ center_ready:
     group->rotation.v.z = 0;
     link_group_transform(&group->drawable.components, args->parent, &group->center, &group->rotation, &group->scale);
     visit_nodes(&group->drawable.transform.node, 0);
-    func_002DCF48(matrix, group->drawable.transform.mA0);
+    sceVu0InversMatrix(matrix, group->drawable.transform.mA0);
 #ifdef TARGET_GROUP_HEIGHT_OFFSET
     group->center.v.y += args->heightOffset;
     visit_nodes(&group->drawable.transform.node, 1);
@@ -254,10 +254,10 @@ center_ready:
             attach_vector(&target->position.node, args->parent);
             get_position(&target->character, &target->position.v);
             target->position.v.w = 1.0f;
-            func_002DCE08(&group->positions[i], matrix, &target->position.v);
+            sceVu0ApplyMatrix(&group->positions[i], matrix, &target->position.v);
             attach_vector(&target->scale.node, args->parent);
             MsGetChrScale(target->character.id, &target->scale.v.x);
-            target->scale.v.w = func_00110AF0(target->character.chr) * 0.001f;
+            target->scale.v.w = Ch_GetDataScale(target->character.chr) * 0.001f;
             attach_rotation(&target->rotation.node, args->parent);
             get_rotation(&target->character, &target->rotation.v);
             link_transform(&target->drawable.components, args->parent, &group->drawable, &target->position, &target->rotation, &target->scale);

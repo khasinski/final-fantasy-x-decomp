@@ -27,12 +27,12 @@ extern u8 D_01B03938[];
 extern u8 D_01B03948[];
 extern u8 D_01B03958[];
 
-extern void *D_006A3924;
-extern void *D_006A3BCC;
+extern void *g_PppCurrentHeapMgr;
+extern void *g_pppPacketPtr;
 
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern int func_01B02BC0(void *, ...);
 extern int func_01B02C18(void *, ...);
 extern void func_01B02C58(s32, s32);
@@ -47,24 +47,24 @@ int func_01B02820(void)
         return 0;
     }
 
-    D_006A3924 = &D_01B006D0;
-    func_001AACA0(&D_006A3A70);
-    func_001A9EE0(&D_006A3970);
-    D_006A3BCC = D_01B006B0;
+    g_PppCurrentHeapMgr = &D_01B006D0;
+    MsCopyScreenMatrix(&g_pppScreenMatrix);
+    MsCopyCameraMatrix(&g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B006B0;
     D_01B006B8 = D_01B006B4;
 
-    if (func_0014AA50(0) != 0) {
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B02C58(0x20, 0x1A);
         func_01B02C18(D_01B03908, D_01B00E68.w00);
         func_01B03590(&D_01B00E68);
     }
 
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B02C58(0x20, 0x1B);
         func_01B02C18(D_01B03918, D_01B00F78.w00);
         if (D_01B00F78.w00 == 0) {
             for (i = 0; i < 10; i++) {
-                func_00107428(D_01B00DA4, 0, 0, (struct Vec4 *)D_01B00DC0[i]);
+                Ch_ElemGetPos(D_01B00DA4, 0, 0, (struct Vec4 *)D_01B00DC0[i]);
             }
         }
         if (D_01B00F78.w00 < 0xAA) {
@@ -74,30 +74,30 @@ int func_01B02820(void)
                 D_01B00DC0[j + 1][1] = D_01B00DC0[j][1];
                 D_01B00DC0[j + 1][2] = D_01B00DC0[j][2];
             }
-            func_00107428(D_01B00DA4, 0, 0, (struct Vec4 *)D_01B00DC0[0]);
+            Ch_ElemGetPos(D_01B00DA4, 0, 0, (struct Vec4 *)D_01B00DC0[0]);
             func_01B03590(&D_01B00F78);
         }
     }
 
-    if (func_0014AA50(2) != 0) {
+    if (AtelGetEffectFlag(2) != 0) {
         func_01B02C58(0x20, 0x1C);
         func_01B02C18(D_01B03928, D_01B01088.w00);
         func_01B03590(&D_01B01088);
     }
 
-    if (func_0014AA50(3) != 0) {
+    if (AtelGetEffectFlag(3) != 0) {
         func_01B02C58(0x20, 0x1D);
         func_01B02C18(D_01B03938, D_01B01198.w00);
         func_01B03590(&D_01B01198);
     }
 
-    if (func_0014AA50(4) != 0) {
+    if (AtelGetEffectFlag(4) != 0) {
         func_01B02C58(0x20, 0x1E);
         func_01B02C18(D_01B03948, D_01B012A8.w00);
         func_01B03590(&D_01B012A8);
     }
 
-    if (func_0014AA50(5) != 0) {
+    if (AtelGetEffectFlag(5) != 0) {
         func_01B036E8(&D_01B00E68);
         func_01B036E8(&D_01B00F78);
         func_01B036E8(&D_01B01088);

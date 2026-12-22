@@ -27,7 +27,7 @@ float MsGetChrBtlDir(int);
 float MsGetChrWidth(int);
 float MsGetChrHeight(int);
 int MsGetChrScale(int, float *);
-float func_00110AF0(void *);
+float Ch_GetDataScale(void *);
 
 void func_01B05010(ChrInfo_09711 *c)
 {
@@ -38,13 +38,13 @@ void func_01B05010(ChrInfo_09711 *c)
         return;
     }
     c->hnd = MsGetChrHandle(c->id);
-    func_001B6790(c->id, &c->pos0);
+    MsGetChrPos(c->id, &c->pos0);
     {
         u_long128 tmp = c->pos0;
         c->pos1 = tmp;
     }
     Ch_GetRootGlobalMatrix(c->hnd, c->mtx0);
-    func_002DD0C0(c->mtx1, c->mtx0);
+    sceVu0CopyMatrix(c->mtx1, c->mtx0);
     ang = (int)(MsGetChrBtlDir(c->id) * 32768.0f / 3.1415927f);
     c->a16 = ang;
     c->a14 = ang;
@@ -61,5 +61,5 @@ void func_01B05010(ChrInfo_09711 *c)
         c->sz = 0.001f;
     }
     MsGetChrScale(c->id, sc);
-    c->s24 = c->sz = c->sz * (func_00110AF0(c->hnd) * sc[1]);
+    c->s24 = c->sz = c->sz * (Ch_GetDataScale(c->hnd) * sc[1]);
 }

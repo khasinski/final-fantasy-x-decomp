@@ -37,8 +37,8 @@ extern u8 *D_01B05064;
 extern u8 D_01B0A2D0[];
 extern u8 D_01B8F400[];
 
-extern void func_00117A68(void *);
-extern void func_002A3BD8(void *, void *);
+extern void Ch_ClutCreate(void *);
+extern void op_chara_hsv_make(void *, void *);
 
 extern void func_01B010C0(int);
 extern void *func_01B01258(int);
@@ -106,8 +106,8 @@ int ovl_09520_0bf8(void)
     ctx->fC4 = f20;
 
     chr = func_01B01258(-1);
-    func_00117A68(chr);
-    func_002A3BD8(chr, D_01B04B50);
+    Ch_ClutCreate(chr);
+    op_chara_hsv_make(chr, D_01B04B50);
 
     D_01B04B54 = 120;
     func_01B04860(&D_01B04AD0[0], 1.0f, 0.5f, 60, 0);
@@ -125,7 +125,7 @@ void ovl_09520_0ed8(P8Task *a0)
 {
     int r = func_01B02EB0(&D_01B04AA8);
     if (func_01B03E10(&D_01B04B58, D_01B05064) == 1 && r == 1) {
-        func_001178E0(func_01B01258(-1));
+        Ch_ClutDispose(func_01B01258(-1));
         a0->arg.value = 3;
         a0->top->fn = D_01B00BD8;
     }

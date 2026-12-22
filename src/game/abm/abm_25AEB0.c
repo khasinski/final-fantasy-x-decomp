@@ -236,13 +236,13 @@ void AbmapDrawPadArrow(AbmMenuWindow *w, int top, int ofs)
     u8 *end;
 
     ofs += 12;
-    end = func_001FE2F8(start + 0x10, 0, w->bounds.x + ofs, w->bounds.y + (w->selection - top) * 20 + 8);
+    end = TOAdpShapeCursorId8Id9(start + 0x10, 0, w->bounds.x + ofs, w->bounds.y + (w->selection - top) * 20 + 8);
     g_pppPacketPtr = end;
-    func_002B2A80(start, (end - start) >> 4, 1, 0);
+    op_packet_add_ot_after_ppp(start, (end - start) >> 4, 1, 0);
 }
 
-void func_002567F0(int x0, int y0, int x1, int y1, s64 color);
-void func_002568C8(int x0, int y0, int x1, int y1, s64 color);
+void abmap_draw_rect_outline(int x0, int y0, int x1, int y1, s64 color);
+void abmap_draw_filled_rect(int x0, int y0, int x1, int y1, s64 color);
 
 void AbmapDrawScrollBar(s16 x, s16 y, s16 h, int pos, int count, int view)
 {
@@ -252,9 +252,9 @@ void AbmapDrawScrollBar(s16 x, s16 y, s16 h, int pos, int count, int view)
     s16 y_start;
     s16 y_end;
 
-    func_002567F0(x, y0, x1, y1 - 1, 0x3F80000080FFFFFFL);
+    abmap_draw_rect_outline(x, y0, x1, y1 - 1, 0x3F80000080FFFFFFL);
     y0++;
-    func_002568C8(x + 1, y0, x + 6, y1 - 2, 0x3F80000060100000L);
+    abmap_draw_filled_rect(x + 1, y0, x + 6, y1 - 2, 0x3F80000060100000L);
     y = y0;
     h--;
     if (pos == 0) {
@@ -270,11 +270,11 @@ void AbmapDrawScrollBar(s16 x, s16 y, s16 h, int pos, int count, int view)
     if (y_start >= y_end) {
         y_end = y_start + 1;
     }
-    func_002568C8(x + 1, y_start, x1, y_end, 0x3F80000080FFFFFFL);
+    abmap_draw_filled_rect(x + 1, y_start, x1, y_end, 0x3F80000080FFFFFFL);
 }
 
 int FFXGetLang(void);
-int func_001BD360(void);
+int MsGetSaveConfigEnglish(void);
 void abmap_draw_window_frame(int x0, int y0, int x1, int y1);
 
 void AbmapPadDrawList(AbmMenuWindow *w, int ofs)
@@ -526,7 +526,7 @@ void AbmapDrawPanels(void)
         } else if (i == 10) {
             v = 0;
             if (lpamng->windowSide != 0) {
-                if (FFXGetLang() == 0 && func_001BD360() == 0) {
+                if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     v = 0x129;
                 } else {
                     v = t3;
@@ -582,7 +582,7 @@ void abmap_call_active_draw(void)
 }
 
 extern u8 *g_AbmapMapTexTable[];
-void func_00256650(s64 a, s64 b);
+void abmap_send_gs_reg(s64 a, s64 b);
 typedef union { struct { int r, g, b, a; } c; u_long128 q; } Col25C350;
 typedef struct { s64 tag[2]; s64 tex0; s64 reg; struct { float st[4]; u_long128 rgba; int x, y, z, f; } v[4]; } Pkt25C350;
 
@@ -641,9 +641,9 @@ void AbmapDrawMap(void)
     lo[0] = 1728.0f; lo[1] = 1792.0f; lo[2] = lo[3] = z;
     hi[0] = 2368.0f; hi[1] = 2304.0f; hi[2] = hi[3] = z;
     abmap_alloc_gif_buffers();
-    func_00256650(0x31000108, 0x4E);
-    func_00256650(0x3000D, 0x47);
-    func_00256650(0x8000000044, 0x42);
+    abmap_send_gs_reg(0x31000108, 0x4E);
+    abmap_send_gs_reg(0x3000D, 0x47);
+    abmap_send_gs_reg(0x8000000044, 0x42);
     for (; n-- != 0; ent++) {
         u8 *tex;
         u8 *hd;
@@ -1895,7 +1895,7 @@ void AbmapDrawLinkStrip(AbmLitStrip *w, AbmLinkSample *src, int n)
 #undef STEP_25DFD0
 #undef FTOI_25DFD0
 
-void func_00256650(s64 a, s64 b);
+void abmap_send_gs_reg(s64 a, s64 b);
 
 
 /* x = x + (((y - x) * fac) >> 7) on each colour byte (fac = four copies of the 0..128 blend weight) */
@@ -1929,9 +1929,9 @@ void AbmapDrawLinks(void)
 
         w->lit.outerZ = k;
     }
-    func_00256650(0x31000108, 0x4E);
-    func_00256650(0x30000, 0x47);
-    func_00256650(0x8000000044, 0x42);
+    abmap_send_gs_reg(0x31000108, 0x4E);
+    abmap_send_gs_reg(0x30000, 0x47);
+    abmap_send_gs_reg(0x8000000044, 0x42);
     w->lit.unvisited[0].w[0] = w->lit.unvisited[0].w[1] = 0x80131313;
     w->lit.unvisited[0].w[2] = w->lit.unvisited[0].w[3] = 0x80181818;
     w->lit.unvisited[1].w[0] = 0x80090909;
@@ -2110,7 +2110,7 @@ typedef union { struct { int r, g, b, a; } c; u_long128 q; } AbmIVec;
 typedef struct { float s, t, q, w; AbmIVec rgba; int x, y, z, f; } AbmGsVtx;
 typedef struct { s64 tag[2]; AbmGsVtx v[4]; } AbmGsQuadPkt;
 extern u8 *g_AbmapGridTexTable[];
-void func_00256650(s64 a, s64 b);
+void abmap_send_gs_reg(s64 a, s64 b);
 
 void AbmapDrawGridCells(void) __attribute__((register_precision(s3, 128)));
 void AbmapDrawGridCells(void)
@@ -2126,10 +2126,10 @@ void AbmapDrawGridCells(void)
     tex += *(s16 *)(tex + 0x10);
     col.c.r = col.c.g = col.c.b = col.c.a = 0x40;
     abmap_alloc_gif_buffers();
-    func_00256650(0x31000108, 0x4E);
-    func_00256650(0x70000, 0x47);
-    func_00256650(0x8000000044, 0x42);
-    func_00256650(*(s64 *)(tex + 0x10), 6);
+    abmap_send_gs_reg(0x31000108, 0x4E);
+    abmap_send_gs_reg(0x70000, 0x47);
+    abmap_send_gs_reg(0x8000000044, 0x42);
+    abmap_send_gs_reg(*(s64 *)(tex + 0x10), 6);
     row = lpamng->gridVertices;
     for (i = 0; i < 17; i++) {
         AbmGridVtx *v = row;
@@ -2262,10 +2262,10 @@ void AbmapDrawGridMarks(void)
     st[4][2] = st[5][2] = st[6][2] = st[7][2] = 1.0f;
     st[4][3] = st[5][3] = st[6][3] = st[7][3] = 0.0f;
     abmap_alloc_gif_buffers();
-    func_00256650(0x131000108, 0x4E);
-    func_00256650(0x70000, 0x47);
-    func_00256650(0x8000000068, 0x42);
-    func_00256650(*(s64 *)(tex + 0x10), 6);
+    abmap_send_gs_reg(0x131000108, 0x4E);
+    abmap_send_gs_reg(0x70000, 0x47);
+    abmap_send_gs_reg(0x8000000068, 0x42);
+    abmap_send_gs_reg(*(s64 *)(tex + 0x10), 6);
     row = lpamng->gridVertices;
     /* DEBT(ORDER): the GIF tags, the Z value and the eight ST vector addresses are loop invariants the original kept
      * in registers (or rematerialised) across both loops; with one macro per VU0 instruction the loop is too long
@@ -2469,7 +2469,7 @@ typedef struct { int x, y, pad, valid; } Pos25F898;
 typedef struct { s64 tag[2]; int v[8][4]; } Pkt25F898;
 extern u32 g_AbmapChrRingColorTable[];
 extern u8 g_AbmapChrRingModel[];
-int func_001BD360(void);
+int MsGetSaveConfigEnglish(void);
 
 #define QUAD(A0, A1, R0, R1) \
     p->v[3][0] = (A0); \
@@ -2620,7 +2620,7 @@ void abmap_draw_chr_rings_and_labels(void)
             op1_md_draw((OmdH *)g_AbmapChrRingModel, &param);
         }
     }
-    func_00256650(0x3F80000080FFFFFF, 1);
+    abmap_send_gs_reg(0x3F80000080FFFFFF, 1);
     {
 
         float *v2;
@@ -2684,7 +2684,7 @@ void abmap_draw_chr_rings_and_labels(void)
     pp = pos;
     n = 7;
     i = 0;
-    func_00256650(0x8000000044, 0x42);
+    abmap_send_gs_reg(0x8000000044, 0x42);
     for (; n != 0; pp++, e++, i++, n--) {
         if (e->radius > 0.0f && pp->valid != 0) {
             Pkt25F898 *p;
@@ -2764,10 +2764,10 @@ void abmap_draw_chr_rings_and_labels(void)
     pp = pos;
     for (; n != 0; pp++, e++, n--) {
         if (e->radius > z4 && pp->valid != 0) {
-            if (FFXGetLang() == 0 && func_001BD360() == 0) {
-                func_002575A0(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
+            if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+                abmap_draw_mes_font1612_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
             } else {
-                func_00257630(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
+                abmap_draw_mes_font_wot(e->name, pp->x + e->textOffsetX - 0x700, pp->y + e->textOffsetY - 0x730);
             }
         }
     }
@@ -2780,10 +2780,10 @@ void abmap_draw_chr_rings_and_labels(void)
 extern u64 g_GsEnvScissorEntry;
 extern u8 g_AbmapChrPanelShapePrimary[];
 extern u8 g_AbmapChrPanelShapeSecondary[];
-void *func_00200040(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpFacePlySmnSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
 void abmap_draw_window_bg(int x0, int y0, int x1, int y1);
 void abmap_draw_shape(void *p, float x, float y, float z);
-void func_00257810(int val, int x, int y, int z);
+void abmap_draw_value_right(int val, int x, int y, int z);
 
 void AbmapDrawChrFace(int x, int y) __attribute__((register_precision(s3, 128)));
 void AbmapDrawChrFace(int x, int y)
@@ -2808,11 +2808,11 @@ void AbmapDrawChrFace(int x, int y)
 
             func_00257048(sc, 0x40);
             p = g_pppPacketPtr;
-            g_pppPacketPtr = func_00200040(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
-            func_002B2A80(p, (g_pppPacketPtr - p) >> 4, 1, 0);
+            g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->previousPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
+            op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
             p = g_pppPacketPtr;
-            g_pppPacketPtr = func_00200040(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->f11569);
-            func_002B2A80(p, (g_pppPacketPtr - p) >> 4, 1, 0);
+            g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x + off, y, 0x80, 0x80, 0x80, lpamng->f11569);
+            op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
             func_00257048(g_GsEnvScissorEntry, 0x40);
             return;
         }
@@ -2822,8 +2822,8 @@ void AbmapDrawChrFace(int x, int y)
     }
 draw_normal:
     p = g_pppPacketPtr;
-    g_pppPacketPtr = func_00200040(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
-    func_002B2A80(p, (g_pppPacketPtr - p) >> 4, 1, 0);
+    g_pppPacketPtr = TOAdpFacePlySmnSprite(p + 0x10, lpamng->currentPlayer, x, y, 0x80, 0x80, 0x80, lpamng->f11569);
+    op_packet_add_ot_after_ppp(p, (g_pppPacketPtr - p) >> 4, 1, 0);
 }
 
 void AbmapDrawChrPanel(void) __attribute__((register_precision(s3, 128)));
@@ -2860,9 +2860,9 @@ void AbmapDrawChrPanel(void)
         TOGetEasyMesWHFontL(name, &w, &h);
         {
             int hw = w / 2 + 0x50;
-            func_00257108(name, x - hw, 0x3B);
+            abmap_draw_mes_font_default(name, x - hw, 0x3B);
         }
-        func_00257810(func_001BE7B8(lpamng->currentPlayer) - lpamng->moveCost, pos - 0x16, 0xC6, 0);
+        abmap_draw_value_right(func_001BE7B8(lpamng->currentPlayer) - lpamng->moveCost, pos - 0x16, 0xC6, 0);
     }
     if (pos < 0xA0) {
         u8 *name;
@@ -2877,16 +2877,16 @@ void AbmapDrawChrPanel(void)
         TOGetEasyMesWHFontL(name, &w, &h);
         {
             int hw = w / 2 - 0x52;
-            func_00257108(name, x - hw, 0x3B);
+            abmap_draw_mes_font_default(name, x - hw, 0x3B);
         }
-        func_00257810(func_001BE7B8(lpamng->currentPlayer) - lpamng->moveCost, pos + 0x1E9, 0xC6, 0);
+        abmap_draw_value_right(func_001BE7B8(lpamng->currentPlayer) - lpamng->moveCost, pos + 0x1E9, 0xC6, 0);
     }
 }
 
 void abmap_send_gs_env(void)
 {
     g_AbmapGsEnvPacket = g_GsEnvInitPacket;
-    func_002B2A28(&g_AbmapGsEnvPacket.dma, 11, 1, 0);
+    op_packet_add_wot(&g_AbmapGsEnvPacket.dma, 11, 1, 0);
 }
 
 typedef struct {
@@ -2912,7 +2912,7 @@ void abmap_send_zbuf_packet(void)
     p->zbuf_reg = 0x4E;
     p->test_data = 0;
     p->test_reg = 0x47;
-    func_002B2A28((OpChain10 *)p, 4, 1, 0);
+    op_packet_add_wot((OpChain10 *)p, 4, 1, 0);
 }
 
 void abmap_push_gs_env(void)
@@ -2921,7 +2921,7 @@ void abmap_push_gs_env(void)
 
     g_pppPacketPtr += sizeof(GsEnvPacket);
     *p = g_GsEnvInitPacket;
-    func_002B2A80(p, 11, 1, 0);
+    op_packet_add_ot_after_ppp(p, 11, 1, 0);
 }
 
 void abmap_push_zbuf_packet(void)
@@ -2936,7 +2936,7 @@ void abmap_push_zbuf_packet(void)
     p->zbuf_reg = 0x4E;
     p->test_data = 0x30000;
     p->test_reg = 0x47;
-    func_002B2A80(p, 4, 1, 0);
+    op_packet_add_ot_after_ppp(p, 4, 1, 0);
 }
 
 void AbmapDrawGridTexture(int a, int b)

@@ -28,7 +28,7 @@ void func_001786F8(int a) {
     yiSendTexFlush(a);
 }
 
-void func_00178730(int a) {
+void yiSendClutPacket(int a) {
     u32 st = *(u32 *)(a + 0x67F38); /* DEBT(CAST): unknown object type */
 
     if (st >= 2) {

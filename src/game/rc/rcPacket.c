@@ -404,7 +404,7 @@ typedef struct {
 extern RcAng4 g_RcPrimQuadFillAngles;
 extern RcAng4 g_RcPrimQuadLineAngles;
 
-void func_001908B0(float cx, float cy, float r, float rot, int color)
+void rcPrimDiamond(float cx, float cy, float r, float rot, int color)
 {
     RcAng4 ang = g_RcPrimQuadFillAngles;
     float v[4][4];
@@ -430,7 +430,7 @@ void func_001908B0(float cx, float cy, float r, float rot, int color)
     rcPrimDraw2D(0x4C, &v[0][0], 4, color);
 }
 
-void func_00190A00(float cx, float cy, float r, float rot, int color)
+void rcPrimDiamondLine(float cx, float cy, float r, float rot, int color)
 {
     RcAng4 ang = g_RcPrimQuadLineAngles;
     float v[5][4];

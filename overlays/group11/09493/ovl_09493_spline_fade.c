@@ -56,7 +56,7 @@ void func_01B01608(void) {
     Item1CA0_09493 *it;
     s32 i;
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     func_01B05FC8(mat, 0.06f);
 
     it = (Item1CA0_09493 *)(s + 0x1250);
@@ -76,7 +76,7 @@ void func_01B01608(void) {
             func_01B06640(it->render, mat, vec);
             if (it->remaining == 0) {
                 u8 *obj = it->object;
-                func_01B05018(D_01B08D60, obj, 2, 0, 0, 0, (func_002B3DB0(0.5f) + 1.0f) * 0.3f);
+                func_01B05018(D_01B08D60, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
                 *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
                 copy_vec(it->object + 0xD0, endpoint);
                 copy_vec(it->p40, endpoint);

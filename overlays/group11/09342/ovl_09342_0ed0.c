@@ -10,7 +10,7 @@ extern TargetMotion_09342 D_01B05670[];
 extern u8 D_01B05970[];
 extern u8 *D_01B05AE4;
 
-extern void *func_001B4EA8(u32, int);
+extern void *MsGetWeaponHandle(u32, int);
 
 extern void func_01B015A0(int, MotionVector *, int);
 extern void func_01B016D0(int, MotionVector *);
@@ -30,7 +30,7 @@ void ovl_09342_0ed0(P8Task *a0)
     int i;
     int n;
 
-    func_00103788(1);
+    Ch_DrawMainSituation(1);
     if (r2 == 1 && r1 == 1) {
         n = D_01B0058C;
         for (i = 0; i < n; i++) {
@@ -96,14 +96,14 @@ void ovl_09342_1128(u8 *a0, int a1, int a2)
     for (i = 0; i < a1; i++) {
         u32 id = a0[i];
         void *p;
-        func_0010C790(func_001B4E58(id), a2);
-        p = func_001B4EA8(id, 0);
+        Ch_DrawSetSituation(func_001B4E58(id), a2);
+        p = MsGetWeaponHandle(id, 0);
         if (p != 0) {
-            func_0010C790(p, a2);
+            Ch_DrawSetSituation(p, a2);
         }
-        p = func_001B4EA8(id, 1);
+        p = MsGetWeaponHandle(id, 1);
         if (p != 0) {
-            func_0010C790(p, a2);
+            Ch_DrawSetSituation(p, a2);
         }
     }
 }

@@ -4,13 +4,13 @@
 
 extern HeapMgr D_HEAP;
 extern HeapCfg D_CFG;
-extern void func_002DD0C0(void *, void *);
+extern void sceVu0CopyMatrix(void *, void *);
 
 void func_01B00A90(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    D_006A3924 = &D_HEAP;
+    g_PppCurrentHeapMgr = &D_HEAP;
     _pppStartPart(o, 0x1000, D_CFG.parts[id], 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
@@ -31,9 +31,9 @@ void func_01B00BA0(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = &D_HEAP;
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        g_PppCurrentHeapMgr = &D_HEAP;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->slotIndex = 0;
         }
@@ -43,9 +43,9 @@ void func_01B00BA0(Slot80 *o)
 void func_01B00C38(Slot80 *o)
 {
     pppSetMatrix(o);
-    func_002DD0C0(D_006A39B0, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_HEAP;
+    sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_HEAP;
     if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
         o->slotIndex = 0;
     }
@@ -54,5 +54,5 @@ void func_01B00C38(Slot80 *o)
 void func_01B00CB8(void *res)
 {
     op_oef2_set2(res);
-    func_002D02E8(res, 0, 1000, 0x100);
+    op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
 }

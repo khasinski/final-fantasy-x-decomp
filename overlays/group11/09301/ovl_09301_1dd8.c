@@ -21,10 +21,10 @@ extern u8 D_01B016C0[];
 extern u8 D_01B0C090[];
 extern void *D_01B0C0BC;
 
-int func_001CE050(u32 a0, int a1);
+int MsEffectSetMotion(u32 a0, int a1);
 struct Chr;
-s32 func_00110B78(struct Chr *chr);
-void func_00110B80(struct Chr *a0, s32 a1);
+s32 Ch_EffectGetEffectLevel(struct Chr *chr);
+void Ch_EffectSetEffectLevel(struct Chr *a0, s32 a1);
 
 void func_01B026C0(void *arg);
 void func_01B036F8(void *arg);
@@ -124,7 +124,7 @@ void func_01B01DD8(Ovl09301Arg *a0)
         u8 *s5;
 
         s5 = D_01B010C0;
-        func_001CE050(D_01B00760, 74);
+        MsEffectSetMotion(D_01B00760, 74);
         s4 = D_01B00B38;
         s0 = D_01B01160;
         s2 = D_01B01220;
@@ -168,7 +168,7 @@ void func_01B01DD8(Ovl09301Arg *a0)
         arg.c6.a5 = 0;
         func_01B09CF8(&arg);
 
-        func_00110B80(*(struct Chr **)(s5 + 0x58), func_00110B78(*(struct Chr **)(s5 + 0x58)) & ~3);
+        Ch_EffectSetEffectLevel(*(struct Chr **)(s5 + 0x58), Ch_EffectGetEffectLevel(*(struct Chr **)(s5 + 0x58)) & ~3);
 
         arg.c6.a0 = D_01B016C0;
         arg.c6.a1 = s4;

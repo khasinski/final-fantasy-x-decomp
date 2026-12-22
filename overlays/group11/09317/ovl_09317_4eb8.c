@@ -30,7 +30,7 @@ typedef struct Ctx4EB8 {
 
 extern u8 *D_01B00048;
 
-extern void func_002B2AD8(void *pkt, u32 qwc, s32 pri, s32 flag);
+extern void op_packet_add_ot_model(void *pkt, u32 qwc, s32 pri, s32 flag);
 extern void func_01B04EB0(void *p);
 extern void func_01B05368(void *p);
 
@@ -107,7 +107,7 @@ void func_01B04EB8(Ctx4EB8 *arg0) {
         p.col[3] = (u8)(s32)alpha;
         p.zoom = cur->f2C;
         build_blur_pkt(&p);
-        func_002B2AD8(base, (p.pkt - (u32)base) >> 4, 4096, 0);
+        op_packet_add_ot_model(base, (p.pkt - (u32)base) >> 4, 4096, 0);
         D_01B00048 = (u8 *)p.pkt;
     }
 }

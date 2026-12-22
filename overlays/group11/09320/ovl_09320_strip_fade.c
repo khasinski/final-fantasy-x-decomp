@@ -7,7 +7,7 @@ typedef union {
     u32 w[4];
 } StripQword;
 
-extern u64 D_006F2CE0[];
+extern u64 g_GsEnvInitPacket[];
 
 static __inline__ void setWords(StripQword *p, u32 x, u32 y, u32 z, u32 w)
 {
@@ -98,11 +98,11 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     p->d[1] = 0x3FULL;
     p++;
 
-    p->d[0] = D_006F2CE0[4];
+    p->d[0] = g_GsEnvInitPacket[4];
     p->d[1] = 0x4CULL;
     p++;
 
-    restoredTest = D_006F2CE0[12];
+    restoredTest = g_GsEnvInitPacket[12];
     p->d[0] = restoredTest;
     p->d[1] = 0x47ULL;
 
@@ -263,7 +263,7 @@ void func_01B00E58(int horizontalJitter, int verticalJitter, int maxHeight,
     bottomEdge = 0x8CF8;
     setWords(p, right, bottomEdge, 0, 0);
     p++;
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47;
     p++;
     p->d[0] = 0;

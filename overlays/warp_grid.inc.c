@@ -8,7 +8,7 @@ typedef union {
     float f[4];
 } WarpQword;
 
-extern u64 D_006F2CE0[];
+extern u64 g_GsEnvInitPacket[];
 
 typedef float WarpUV[2];
 
@@ -111,11 +111,11 @@ void DRAW_WARP_GRID(float phase, int intensity)
     p->d[1] = 0x3FULL;
     p++;
 
-    p->d[0] = D_006F2CE0[4];
+    p->d[0] = g_GsEnvInitPacket[4];
     p->d[1] = 0x4CULL;
     p++;
 
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47ULL;
 
     p++;
@@ -251,7 +251,7 @@ void DRAW_WARP_GRID(float phase, int intensity)
     p->d[0] = 0x1000000000008001ULL;
     p->d[1] = 0xE;
     p++;
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47;
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);

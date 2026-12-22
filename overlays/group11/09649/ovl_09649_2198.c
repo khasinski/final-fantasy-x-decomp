@@ -31,8 +31,8 @@ void func_01B02198(void) {
         func_01B04098(i, position, 0);
         func_01B044E8(i);
         target->position[1] = position[1];
-        func_002B3DB0(5.0f);
-        target->position[1] = func_002B3DB0(5.0f) + -130.0f + position[1];
+        op_random(5.0f);
+        target->position[1] = op_random(5.0f) + -130.0f + position[1];
         position[1] = scene->ground[1];
         dist = func_01B07890(position, scene->ground);
         if (maxDistance < dist) {

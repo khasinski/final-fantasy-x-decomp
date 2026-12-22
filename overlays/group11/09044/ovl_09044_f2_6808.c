@@ -72,9 +72,9 @@ F2Sub *opus_no_get(void *obj300, F2Sub *sub, short id);
 void *opus_local_get(F2Th *th, F2Sub *sub);
 void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live);
 F2Model *opps_mdc_init(F2DrawCtx *ctx, F2Th *th, void *obj300, F2Sub *sub, int id);
-void func_002B0DC8(F2DrawCtx *ctx, F2Th *th, void *obj300, F2Sub *sub, s16 *pc);
-void func_002B56D8(void *dst, void *a, void *b);
-void func_002B5978(void *dst, void *src, float scale);
+void opps_mdc_point4_init(F2DrawCtx *ctx, F2Th *th, void *obj300, F2Sub *sub, s16 *pc);
+void op_mul_m(void *dst, void *a, void *b);
+void op_xyz_scale(void *dst, void *src, float scale);
 
 void func_01B06C10(void *work, int n);
 void func_01B06CA8(void *work, float *rot, F2Th *th);
@@ -118,14 +118,14 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
         func_01B06C10(sub->work = op_malloc(th->heap, n * 32 + 16), n);
         break;
     case 0x1000:
-        func_002B5978(th, sub->pos, 1.0f / 256);
+        op_xyz_scale(th, sub->pos, 1.0f / 256);
         pc += 1;
         func_01B06CA8(sub->work, sub->rot, th);
         break;
     case 0x2000:
         a = opus_local_get(th, sub);
         pc += 1;
-        func_002B56D8(th, th->m2C0, a);
+        op_mul_m(th, th->m2C0, a);
         func_01B06D28(sub->work, th);
         break;
     case 0x4000:
@@ -165,17 +165,17 @@ s16 *func_01B06808(F2Th *th, s16 *pc)
         ctx->p2C = m80;
         ctx->p24 = m40;
         ctx->p28 = m00;
-        func_002B0DC8(ctx, th, obj, sub, pc + 2);
+        opps_mdc_point4_init(ctx, th, obj, sub, pc + 2);
         part = ((F2Model *)a)->parts;
         {
             void *local = opus_local_get(th, sub);
-            func_002B56D8(m40_p, th->m2C0, local);
+            op_mul_m(m40_p, th->m2C0, local);
         }
         other = opus_no_get(obj, sub, pc[1]);
         work = sub->work;
         for (i = ((F2Model *)a)->count; i > 0; i--, part++) {
-            func_002B56D8(m80, m80_p, part->m04);
-            func_002B56D8(mC0_p, m40_p, m80);
+            op_mul_m(m80, m80_p, part->m04);
+            op_mul_m(mC0_p, m40_p, m80);
             flag = func_01B07518(part->p00, ctx, sub, other, work, flag);
         }
         pc += 7;

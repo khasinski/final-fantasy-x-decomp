@@ -14,7 +14,7 @@ typedef struct {
 extern Work1318 *D_01B0B1F8;
 extern s32 D_01B0B1FC;
 extern void func_01B077F0(float *, float *, float *);
-extern void func_002DD3C0(float *, float *, float *);
+extern void sceVu0RotMatrix(float *, float *, float *);
 
 void ovl_09649_01b01318(void)
 {
@@ -57,8 +57,8 @@ void ovl_09649_01b01318(void)
     }
     rot[1] = a;
 
-    func_002DD128(&m0[0][0]);
-    func_002DD3C0(&m0[0][0], &m0[0][0], rot);
+    sceVu0UnitMatrix(&m0[0][0]);
+    sceVu0RotMatrix(&m0[0][0], &m0[0][0], rot);
 
     {
         float *dst;
@@ -67,7 +67,7 @@ void ovl_09649_01b01318(void)
         VU0_SCALE_XYZ_VF1(dst, v0, sc);
     }
 
-    func_002DCF48(&m1[0][0], &m0[0][0]);
+    sceVu0InversMatrix(&m1[0][0], &m0[0][0]);
 
     pmin[0] = -4.9000001f;
     pmin[1] = 0.0f;
@@ -77,7 +77,7 @@ void ovl_09649_01b01318(void)
     pmax[1] = 0.0f;
     pmax[2] = 4.80000019f;
     pmax[3] = 1.0f;
-    func_00173B90((void *)D_01B0B1FC, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
+    yiRectToOMD((void *)D_01B0B1FC, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
 
     {
         float *pcc0 = s3->v1510;

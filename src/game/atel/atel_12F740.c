@@ -8,7 +8,7 @@
 #include "ffx/chr_fx_slot.h"
 #include "ffx/globals.h"
 
-int func_0012F740(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_013e_WorkerSetRunInBattleEnd(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
     a->flags34.b.b31 = on;
@@ -184,7 +184,7 @@ int Native_0148_MinimapSetMarker(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return v;
 }
 
-int func_0012FCE0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0149_MinimapSetCtrlTopMarker(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
     EvGameState *ctrl = AtelGetCurCtrlWork();
 
@@ -399,7 +399,7 @@ void Native_015b_GiveEventReward(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     ctrl->flags.w |= 0x04000000;
     box_id = AtelPopStackInteger(a, ctx);
     win = AtelPopStackInteger(a, ctx);
-    func_001DD578(box_id);
+    MsFieldItemGet(box_id);
     TOSetMacroCommandBaseType(win, 0, 0);
     TOSetMacroCommandBaseType(win, 1, 1);
     text = TkBtlEndGetText(0x401D);
@@ -636,7 +636,7 @@ int Native_0172_CharRestoreMp(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return p->hp;
 }
 
-int func_00130D30(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0177_WorkerSetRunInBattle(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     ActorFlags *f = &a->flags34.b;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
@@ -1087,7 +1087,7 @@ void Native_01a7_BtlGet(Actor *a, AtelOpState *st, ScriptCtx *ctx)
     u16 wpn = 0;
     s32 f = 0;
 
-    func_001DD578(AtelPopStackInteger(a, ctx));
+    MsFieldItemGet(AtelPopStackInteger(a, ctx));
     if (btlgetdata.itemCount != 0) {
         MsSaveItemUse(btlgetdata.itemIds[0], btlgetdata.quantities[0]);
     }
@@ -1504,7 +1504,7 @@ again:
             state = 8;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        func_002D9198(g_AtelCardPathBuf, g_MenuSaveFilePath, idx);
+        TkMcMakeFilePath(g_AtelCardPathBuf, g_MenuSaveFilePath, idx);
         if (TkMcGetDir(g_AtelCardPathBuf, 0, 1, &g_AtelCardDirEntry) == 0) {
             op->card.phase = 9;
             state = 9;
@@ -1705,7 +1705,7 @@ int func_00132DB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_00132DE8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_01ca_SetOwnKeepBattlePos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
     return func_00132DB0(a, op, ctx);
 }
@@ -1802,7 +1802,7 @@ int func_001330B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_00133100(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_01d0_SetOwnKeepBattleMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     AtelPushStackInteger(a, ctx, a->id);
     return func_001330B8(a, op, ctx);
 }
@@ -1882,7 +1882,7 @@ int Native_022f_ChrSetVu1Clipmode(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return x;
 }
 
-int func_001333D0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_01d5_CdQueueModuleRead(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     SysVt *vt = GetCD();
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
@@ -1908,7 +1908,7 @@ int Native_01d6_VoiceGetStreamPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_001334F0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_01d7_CdQueueSector(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     SysVt *vt = GetCD();
     int v = AtelPopStackInteger(a, ctx);
 
@@ -2086,7 +2086,7 @@ void Native_01e3_DisableHamonEffect(void) {
     __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
 }
 
-void func_00133BB8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_01e4_SetHamonWave(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
     float z = AtelPopStackFloat(a, ctx);
     float y = AtelPopStackFloat(a, ctx);
@@ -2104,7 +2104,7 @@ int Native_021e_RenderInitFog(void) {
     return 1;
 }
 
-void func_00133C68(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+void Native_01e5_SetHamonColor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
     int z = AtelPopStackInteger(a, ctx);
@@ -2113,7 +2113,7 @@ void func_00133C68(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     __asm__(""); /* DEBT(ORDER): keep the call before the handler epilogue. */
 }
 
-int func_00133CE0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_01e6_SetHamonFadeLine(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float f0 = AtelPopStackFloat(a, ctx);
     float f1 = AtelPopStackFloat(a, ctx);
     int id = AtelPopStackInteger(a, ctx);
@@ -2388,7 +2388,7 @@ int Native_01fe_GetSaveCommand(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return MsGetSaveCommand(y, x);
 }
 
-int func_00134770(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_020c_SetKeepBattlePosParty(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int id = AtelPopStackInteger(a, ctx);
 
     AtelGetBasicWork(id)->flags38.raw |= 0x100;
@@ -2398,7 +2398,7 @@ int func_00134770(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int func_001347F0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     a->flags38.raw |= 0x100;
-    return func_00132DE8(a, op, ctx);
+    return Native_01ca_SetOwnKeepBattlePos(a, op, ctx);
 }
 
 int Native_020d_SetSphereMonitor(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
@@ -2452,7 +2452,7 @@ int Native_0211_ClearHelpEventFlag(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return v;
 }
 
-int func_001349D8(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_0212_SetCameraWaterLevel(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     EvGameState *g = AtelGetCurCtrlWork();
     float f = AtelPopStackFloat(a, ctx);
@@ -2497,7 +2497,7 @@ int Native_0215_SetLegendAbility(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     if (x >= 3) {
         x = 2;
     }
-    return func_00227FD8(n, x > 0 ? x : 1);
+    return TkSetLegendAbility(n, x > 0 ? x : 1);
 }
 
 int Native_0217_BtlGetInit(void) {
@@ -2623,7 +2623,7 @@ void func_00135048(Actor *a, AtelOpState *op) {
     op->args.v1 = 10;
 }
 
-s32 func_00135058(s32 arg0, AtelOpState *arg1) {
+s32 Native_022b_WaitAbilityMapStart_Poll(s32 arg0, AtelOpState *arg1) {
     s32 var_16;
     s32 var_17;
     s32 var_3;
@@ -2647,7 +2647,7 @@ s32 func_00135058(s32 arg0, AtelOpState *arg1) {
     arg1->args.v1 = var_16;
     return var_3;
 }
-int func_001350D8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_022c_MenuSetDummyAnalogControler(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int x = AtelPopStackInteger(a, ctx);
     int y = AtelPopStackInteger(a, ctx);
 

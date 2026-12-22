@@ -97,7 +97,7 @@ int func_0014B468(u8 a)
     return 1;
 }
 
-u8 func_0014B498(int type, int i)
+u8 AtelGetSystemEventLevel(int type, int i)
 {
     u8 r = 0xFF;
 
@@ -162,7 +162,7 @@ int AtelEventSystemRequestDirectMain(int sender, int receiver, int event, int mo
     saved = AtelChangeCurrentCtrl(0);
     actor = AtelGetBasicWork(receiver);
     type = AtelGetActorType(receiver);
-    level = func_0014B498(type, event);
+    level = AtelGetSystemEventLevel(type, event);
     if (entry < 0) {
         entry = AtelGetSystemEventEntry(type, event, actor->systemEntries);
     }
@@ -203,7 +203,7 @@ int AtelEventSystemRequestQueueEntry(int sender, int receiver, int event, int en
     return AtelEventSystemRequestDirectMain(sender, receiver, event, ATEL_QUEUE_SIGNAL, entry);
 }
 
-int func_0014B7A0(Chr *chr)
+int AtelGetIDFromCharHandle(Chr *chr)
 {
     int i = 0;
     EvGameState *ctrl = AtelGetCurCtrlWork();
@@ -225,7 +225,7 @@ int AtelEventSystemRequestByChar(Chr *chr, int event)
     int result = 0;
 
     saved = AtelChangeCurrentCtrl(0);
-    receiver = func_0014B7A0(chr);
+    receiver = AtelGetIDFromCharHandle(chr);
     if (receiver >= 0) {
         result = AtelEventSystemRequestFreeLevel(0xFFFF, receiver, event);
     }

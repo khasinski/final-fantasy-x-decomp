@@ -15,8 +15,8 @@ int func_01B016A8(void)
 int func_01B016B0(Slot80 *p)
 {
     func_01B03858(D_01B04448, D_01B01258);
-    D_006A3924 = &D_01B00880;
-    func_00267658(p, 0x1000, D_01B00878->parts[13], 1);
+    g_PppCurrentHeapMgr = &D_01B00880;
+    _pppStartPart(p, 0x1000, D_01B00878->parts[13], 1);
     p->pose.position.x = -159.0841064f;
     p->pose.position.y = -120.2277374f;
     p->pose.position.z = 149.7311249f;

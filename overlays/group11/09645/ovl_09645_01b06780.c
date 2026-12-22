@@ -129,10 +129,10 @@ extern int fn_01b0fef0(void *);
 extern void fn_01b10ba8(void *);
 extern void fn_01b13d60(void *);
 
-extern void func_001CE428(s32, s32);
-extern int func_001B57F0(s32, s32);
-extern int func_001B6210(s32, s32);
-extern void func_001AAC18(float, float);
+extern void MsEffectSetSpeed(s32, s32);
+extern int MsSetChrVisibleAppear(s32, s32);
+extern int MsSetChrShadow(s32, s32);
+extern void MsScreenOffset(float, float);
 
 void ovl_09645_01b06780(Arg6780 *arg0) {
     union {
@@ -153,11 +153,11 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
 
     switch (g_sym_0b2c) {
         case 60:
-            func_001CE428(g_sym_0740, 0x100);
-            func_0014D3F0(7, 2, func_002B49A0(g_sym_0734, 5, 0));
-            func_001B57F0(g_sym_0740, 1);
-            func_001B5810(g_sym_0740, 0);
-            func_001B6210(g_sym_0740, 0);
+            MsEffectSetSpeed(g_sym_0740, 0x100);
+            TkSetVibrateStream(7, 2, func_002B49A0(g_sym_0734, 5, 0));
+            MsSetChrVisibleAppear(g_sym_0740, 1);
+            MsSetChrVisible(g_sym_0740, 0);
+            MsSetChrShadow(g_sym_0740, 0);
 
             msg.p[0] = p2830;
             msg.p[1] = g_sym_26e0;
@@ -207,7 +207,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             msg.p[9] = g_sym_08f0;
             fn_01b08d70(&msg);
             g_sym_0bc0.f170 = 1.0f;
-            func_001A81E8(g_sym_0bc0.f174, 900.0f);
+            MsCameraSetScrDpt(g_sym_0bc0.f174, 900.0f);
 
             msg.p[0] = &g_sym_28d0;
             msg.p[1] = g_sym_0b90;
@@ -240,7 +240,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
                 g_sym_0bc0.f160 = fp->f30;
                 g_sym_0bc0.f164 = g_sym_1d50;
             }
-            switch (func_001AF358()) {
+            switch (MsGetBattleScene()) {
                 case 0x01BE0000:
                 case 0x01BE0001:
                 case 0x01BE0002:
@@ -264,7 +264,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
                 u8 *list = func_001E4F58(0xB, &count);
                 s32 i;
                 for (i = 0; i < count; i++) {
-                    func_001B5810(*list++, 0);
+                    MsSetChrVisible(*list++, 0);
                 }
             }
             g_sym_0bc0.f170 = 1.0f;
@@ -330,7 +330,7 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
                 msg.p[0] = p2830;
                 msg.p[1] = 0;
                 fn_01b09fb0(&msg);
-                func_001CE050(g_sym_0750, 0xB8);
+                MsEffectSetMotion(g_sym_0750, 0xB8);
                 fn_01b06518(fp->f3C0, g_sym_26e0);
                 g_sym_0b2c++;
             }
@@ -360,8 +360,8 @@ void ovl_09645_01b06780(Arg6780 *arg0) {
             break;
 
         case 110:
-            func_001A81E8(g_sym_0bc0.f174, 1024.0f);
-            func_001AAC18(0.0f, 0.0f);
+            MsCameraSetScrDpt(g_sym_0bc0.f174, 1024.0f);
+            MsScreenOffset(0.0f, 0.0f);
             fp->f380 = 0.0f;
             fp->f384 = -70.0f;
             fp->f388 = 0.0f;

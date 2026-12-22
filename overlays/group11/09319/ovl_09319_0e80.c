@@ -103,8 +103,8 @@ void ovl_09319_0e80(void *task)
         break;
     case 3:
         if (cnt == 0) {
-            func_001178E0(func_01B016F8(1));
-            func_00103208(func_01B016F8(1));
+            Ch_ClutDispose(func_01B016F8(1));
+            Ch_Dispose(func_01B016F8(1));
             w->w110 = 1;
             func_01B03EF0(task);
             return;
@@ -121,9 +121,9 @@ void ovl_09319_0e80(void *task)
         break;
     }
     func_01B030A0(1, mat, w);
-    func_002DD998(&mat[0], &mat[0], scale[0]);
-    func_002DD998(&mat[1], &mat[1], scale[1]);
-    func_002DD998(&mat[2], &mat[2], scale[2]);
+    sceVu0ScaleVectorXYZ(&mat[0], &mat[0], scale[0]);
+    sceVu0ScaleVectorXYZ(&mat[1], &mat[1], scale[1]);
+    sceVu0ScaleVectorXYZ(&mat[2], &mat[2], scale[2]);
     VEC_COPY(&mat[3], &w->v10);
     func_01B01360(mat, alpha);
 }

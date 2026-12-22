@@ -46,13 +46,13 @@ typedef struct {
         u_long64 clamp[2];
     } setup;
 } Scratch;
-extern OpChain10 D_006F3B20[];
-extern s32 D_006F2E60[6];
-extern float D_004F4610[];
+extern OpChain10 g_OpModelOrderingTable[];
+extern s32 g_OpDrawStats[6];
+extern float eff_sin_t[];
 /* Rotate about Z, Y and X in sequence, then add translation to the final row. */
-extern void func_002B5348(void *dst, void *src, void *rotation, void *translation);
-extern void func_002B56D8(void *, void *, void *);
-extern void func_002B52C0(void *dst, void *src, void *rotation);
+extern void op_rt_m(void *dst, void *src, void *rotation, void *translation);
+extern void op_mul_m(void *, void *, void *);
+extern void op_rot_m(void *dst, void *src, void *rotation);
 
 /* ACC-based 4x4 transform of one row: dst = a*src.x + b*src.y + c*src.z + d*w.w */
 #define SHARD_APPLY(dst, src, a, b, c, d, w)                                                                 \
@@ -269,12 +269,12 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
     unsigned int flagsForClamp;
 
     op_unit_m_scale(local, prm->scale * (1.0f / 2097152));
-    func_002B5348(local, local, prm->rotation, prm->position);
+    op_rt_m(local, local, prm->rotation, prm->position);
     {
         void *world = opus_local_get((ScriptThread *)thread, (ScriptSub *)prm);
-        func_002B56D8(thread->world, thread->parent, world);
+        op_mul_m(thread->world, thread->parent, world);
     }
-    s = func_002B3888(512);
+    s = op_spr_alloc(512);
     {
         u_long64 flags = SCE_GIF_SET_TAG(1, 1, 1, 0x5b, 0, 12);
         /* DMA NEXT transfers the quadwords following its own tag. */
@@ -297,9 +297,9 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         alphaBytes = (const u8 *)&set->alpha;
         s->setup.alpha[0] = alphaBytes[0];
         fixedAlpha = alphaBytes[1];
-        s->setup.test = D_006F2CE0[6];
+        s->setup.test = g_GsEnvInitPacket[6];
         s->setup.alpha[1] = fixedAlpha;
-        defaultZbuf = D_006F2CE0[3];
+        defaultZbuf = g_GsEnvInitPacket[3];
         s->setup.alphaReg = GS_REG_ALPHA_1;
         flagsForClamp = set->flags;
         s->setup.zbuf = defaultZbuf;
@@ -311,7 +311,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         int clampBothAxes = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
         s->setup.clamp[0] = clampBothAxes;
     }
-    s->buckets = (u32)D_006F3B20;
+    s->buckets = (u32)g_OpModelOrderingTable;
     s->setup.clamp[1] = GS_REG_CLAMP_1;
     p = set->shard;
     remaining = set->count;
@@ -332,7 +332,7 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
             p->rot[2] += p->rvel[2];
             p->life = (s32)((u32)p->life + p->wait);
         }
-        func_002B52C0(p->mtx, local, p->rot);
+        op_rot_m(p->mtx, local, p->rot);
         switch (set->mode) {
         case P4_SHARD_CARTESIAN:
             p->mtx[3][0] = p->pos[0];
@@ -344,10 +344,10 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
             float radius = p->pos[0];
             float height = p->pos[1];
             int phase = (int)p->pos[2] & 4095;
-            float x = D_004F4610[phase] * radius;
+            float x = eff_sin_t[phase] * radius;
             phase = (phase + 1024) & 4095;
             p->mtx[3][0] = x;
-            x = D_004F4610[phase];
+            x = eff_sin_t[phase];
             p->mtx[3][1] = height;
             p->mtx[3][2] = x * radius;
         }
@@ -373,13 +373,13 @@ void DRAW_SHARDS_FUNC(P4Thread *thread, P4List *argument)
         : "r"(thread)
         : "memory");
     DRAW_SHARDS_EMIT_PACKETS(p, out, s);
-    D_006F2E60[1] += (u32)count;
-    D_006F2E60[4] += (u32)s->drawn;
+    g_OpDrawStats[1] += (u32)count;
+    g_OpDrawStats[4] += (u32)s->drawn;
     list->packet = (void *)s->packet;
     if (!s->drawn) {
         prm->flags |= prm->param->completionFlags;
         opus_draw_off(&list->ids, thread->draw_id);
         thread->drawCount--;
     }
-    func_002B39C0(512);
+    op_spr_free(512);
 }

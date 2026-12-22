@@ -47,7 +47,7 @@ extern s32 g_tbl_06a0[];
 
 extern void func_01B20DF0(void *m);
 extern void func_01B261F0(void *m);
-extern void func_00282798(void *dst, void *src);
+extern void KeVu0CopyVecXYZ(void *dst, void *src);
 extern void func_01B28CC0(void *m);
 extern void func_01B2BC98(void *m);
 extern void func_01B26338(void *m);
@@ -116,14 +116,14 @@ retry:
 
             sub720 = o->sub720;
             sub8d0 = o->sub8D0;
-            func_00282798(o->v710, s2 + (*(u8 *)(s2 + 0x36) * 0x30 + 0x40));
+            KeVu0CopyVecXYZ(o->v710, s2 + (*(u8 *)(s2 + 0x36) * 0x30 + 0x40));
 
             u1.raw[0] = sub720;
             o->v710[3] = 1.0f;
             p1[1] = s0b08;
             func_01B261F0(p1);
 
-            func_002DD0B0(o->v740, o->sub6E0);
+            sceVu0CopyVector(o->v740, o->sub6E0);
             {
                 ComponentTransformInit *p2 = &u1.m2.tr;
                 /* DEBT(REG): Keep componentData in $3 and rotation in $5 so p2 stays in $2. */
@@ -165,14 +165,14 @@ retry:
             if (o->w1C != 0) {
                 for (i = 0; i < o->p2C->count; i++) {
                     u8 *e = (u8 *)o->p2C + i * 0xA0;
-                    func_001C69C8(*(s32 *)(e + 0x74), g_tbl_06a0[func_001ACEA0() & 1], 1);
+                    MsDamageSetMotion(*(s32 *)(e + 0x74), g_tbl_06a0[func_001ACEA0() & 1], 1);
                     {
                         u8 *p = (u8 *)o->p2C + i * 0xA0;
-                        func_001C5E90(g_ptr_0730, *(s32 *)(p + 0x74), 6);
+                        MsSetDamage(g_ptr_0730, *(s32 *)(p + 0x74), 6);
                     }
                 }
             } else {
-                func_001C69C8(o->p28->id, g_tbl_06a0[func_001ACEA0() & 1], 1);
+                MsDamageSetMotion(o->p28->id, g_tbl_06a0[func_001ACEA0() & 1], 1);
             }
             o->state = 0x1000;
         }

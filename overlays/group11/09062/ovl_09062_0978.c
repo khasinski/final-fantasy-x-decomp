@@ -26,7 +26,7 @@ extern void func_01B01F20(s32, s32, s32, void *);
 extern void func_01B01A80(s32, void *, s32);
 extern void func_01B050D0(void *, void *, void *);
 extern float func_01B05278(void *, void *);
-extern void func_002DCFD8(void *, void *, float);
+extern void sceVu0DivVectorXYZ(void *, void *, float);
 extern P8PObj *func_01B043A0(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern float func_01B01DF0(s32);
 extern float func_01B01ED0(s32);
@@ -89,20 +89,20 @@ void ovl_09062_0978(P8Task *task)
         s32 step;
         s32 delay;
         P8PObj *p;
-        func_002DD038(&v30, &v10, &v00);
-        func_002DCFD8(&v30, &v30, (float)s6 + 1.0f);
+        sceVu0SubVector(&v30, &v10, &v00);
+        sceVu0DivVectorXYZ(&v30, &v30, (float)s6 + 1.0f);
         copy_vec(&v40, &v00);
         step = s0 / (s6 + 1);
         delay = step;
         p = D_01B06130;
         for (i = 0; i < s6; i++, p++) {
             P8PObj *r = func_01B043A0(mgr, p, 8, delay, 0, 0, 0.0075f);
-            func_002DD020(&v40, &v40, &v30);
+            sceVu0AddVector(&v40, &v40, &v30);
             copy_vec(&p->trans.q, &v40);
             p->trans.f[3] = 1.0f;
             p->rot.v.x = v20.x;
             p->rot.v.y = v20.y;
-            *(p->rot.f + 2) = func_002B3DB0(3.1415927f);
+            *(p->rot.f + 2) = op_random(3.1415927f);
             r->channels[3] = 0x800;
             delay += step;
         }
@@ -130,9 +130,9 @@ void ovl_09062_0978(P8Task *task)
         copy_vec(&coin->flight.object.trans.q, &v00);
         copy_vec(coin->flight.target, &v10);
         d = 5.0f;
-        v30.x = func_002B3DB0(d);
-        v30.y = func_002B3DB0(d);
-        v30.z = fs2 + func_002B3DB0(3.0f);
+        v30.x = op_random(d);
+        v30.y = op_random(d);
+        v30.z = fs2 + op_random(3.0f);
         func_01B051D8(&v20, coin->flight.target, &v30);
         if (fs0f < coin->flight.target[1]) {
             coin->flight.target[1] = fs0f;
@@ -147,13 +147,13 @@ void ovl_09062_0978(P8Task *task)
             func_01B03B28(D_01B064C0, D_01B0C3F0, D_01B00388);
             coin->flight.object.attachment = D_01B064C0;
         } else {
-            d += func_002B3DB0(1.0f);
+            d += op_random(1.0f);
         }
         func_01B05DD8(&coin->flight, 1, d);
         s3++;
-        coin->spin[0] = func_002B3DB0(0.31415927f);
-        coin->spin[1] = func_002B3DB0(0.31415927f);
-        coin->spin[2] = func_002B3DB0(0.31415927f);
+        coin->spin[0] = op_random(0.31415927f);
+        coin->spin[1] = op_random(0.31415927f);
+        coin->spin[2] = op_random(0.31415927f);
         coin->impactScale = D_01B00348[i];
         s5 -= D_01B00308[i];
         coin++;

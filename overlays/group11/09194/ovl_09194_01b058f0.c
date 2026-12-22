@@ -97,10 +97,10 @@ extern float D_01B015A0;
 extern float D_01B015B0[4];
 
 extern void func_00110830(void *, void *);
-extern void func_001A8128(s32, float);
-extern void func_001AAC18(float, float);
-extern float func_001B5400(s32);
-extern int func_001B6FB8(int);
+extern void MsCameraSetRoll(s32, float);
+extern void MsScreenOffset(float, float);
+extern float MsGetChrGround(s32);
+extern int MsGetChrMotionLevel(int);
 
 extern void func_01B07E50(void *);
 extern void func_01B08390(void *);
@@ -143,9 +143,9 @@ retry:
         u00.m[0] = &D_01B00D10;
         u00.m[1] = D_01B00A98;
         func_01B08390(u00.m);
-        func_001A81E8(D_01B00D10.id260, 600.0f);
+        MsCameraSetScrDpt(D_01B00D10.id260, 600.0f);
         func_00110830(D_01B00FF0, D_01B00B80);
-        func_001CE050(D_01B00680, 0xB9);
+        MsEffectSetMotion(D_01B00680, 0xB9);
         D_01B01574++;
         /* fallthrough */
     case 1: {
@@ -156,9 +156,9 @@ retry:
         u00.v[1] = 0.0f;
         u00.v[2] = invScale * -50000.0f;
         u00.v[3] = 1.0f;
-        func_002DCE08(D_01B00D10.pos, D_01B00C00, u00.v);
-        D_01B00D10.pos[1] = func_001B5400(D_01B00680) - 8.0f;
-        if (func_001AF358() == 0x00D40000) {
+        sceVu0ApplyMatrix(D_01B00D10.pos, D_01B00C00, u00.v);
+        D_01B00D10.pos[1] = MsGetChrGround(D_01B00680) - 8.0f;
+        if (MsGetBattleScene() == 0x00D40000) {
             D_01B00D10.pos[1] -= 20.0f;
         }
         {
@@ -167,11 +167,11 @@ retry:
             u10.v[1] = 0.0f;
             u10.v[2] = invScale * -25000.0f;
             u10.v[3] = 1.0f;
-            func_002DCE08(u10.v, D_01B00C00, u10.v);
-            if (func_001CE940(D_01B00680) == 0xFF) {
-                u10.v[1] = func_001B5400(1);
+            sceVu0ApplyMatrix(u10.v, D_01B00C00, u10.v);
+            if (MsGetSummonerNum(D_01B00680) == 0xFF) {
+                u10.v[1] = MsGetChrGround(1);
             } else {
-                u10.v[1] = func_001B5400(func_001CE940(D_01B00680));
+                u10.v[1] = MsGetChrGround(MsGetSummonerNum(D_01B00680));
             }
             {
                 Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
@@ -258,26 +258,26 @@ retry:
             D_01B01574 = 100;
             goto retry; /* DEBT(GOTO): state-machine redispatch; structured loop likely original */
         }
-        func_002DCEC8(u10.v, D_01B00FC0);
+        sceVu0Normalize(u10.v, D_01B00FC0);
         {
             Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
             m20.p0 = (Obj12E0 *)&D_01B00CE0;
             p->p4 = D_01B00A98;
             func_01B10348(p);
         }
-        func_002DD0B0(D_01B00CE0.pos, D_01B00FD0);
+        sceVu0CopyVector(D_01B00CE0.pos, D_01B00FD0);
         D_01B00CE0.pos[1] = D_01B00688;
-        func_001A81E8(D_01B00D10.id260, 600.0f);
+        MsCameraSetScrDpt(D_01B00D10.id260, 600.0f);
         D_01B00D10.b264 |= 1;
         D_01B00D10.p15C = D_01B00830;
         D_01B00D10.f1DC = 1.0f;
         D_01B00D10.p240 = &D_01B00CE0;
-        func_002DD0B0(D_01B00D10.pos, D_01B00FD0);
+        sceVu0CopyVector(D_01B00D10.pos, D_01B00FD0);
         D_01B00D10.pos[0] -= u10.v[0] * 90.0f;
         D_01B00D10.pos[2] -= u10.v[2] * 90.0f;
         D_01B00D10.pos[1] = D_01B00688 - 15.0f;
         {
-            s32 area = func_001AF358();
+            s32 area = MsGetBattleScene();
             if (area != 0x02470000) {
                 if (area == 0x024A0000) {
                     D_01B00D10.pos[0] -= u10.v[0] * 30.0f;
@@ -293,8 +293,8 @@ retry:
         if (D_01B011E0 == 2) {
             D_01B00D10.pos[1] -= 20.0f;
         }
-        func_002DCEC8(D_01B015B0, D_01B00FE0);
-        func_002DD068(D_01B015B0, D_01B015B0, 20.0f);
+        sceVu0Normalize(D_01B015B0, D_01B00FE0);
+        sceVu0ScaleVector(D_01B015B0, D_01B015B0, 20.0f);
         D_01B01590 = 0.31415927f;
         D_01B01594 = 1.0f;
         D_01B01598 = 30.0f;
@@ -308,8 +308,8 @@ retry:
         D_01B00CE0.pos[2] += D_01B015B0[2];
         D_01B01550.b1C = 0;
         D_01B01550.f20 = 1.0f;
-        func_002DD068(D_01B015B0, D_01B015B0, 0.75f);
-        func_001A8128(D_01B00D10.id260, 0.31415927f - D_01B01590);
+        sceVu0ScaleVector(D_01B015B0, D_01B015B0, 0.75f);
+        MsCameraSetRoll(D_01B00D10.id260, 0.31415927f - D_01B01590);
         D_01B01590 *= 0.9f;
         if (D_01B01580 >= 6.3f) {
             if (D_01B0157C != 0) {
@@ -329,7 +329,7 @@ retry:
                 D_01B0157C = 0;
             }
             D_01B01550.b1C = (u8)(s32)((D_01B015A0 + D_01B0159C) * 120.0f);
-            func_001AAC18(0.0f, (func_001ACED8() - 1.49f) * D_01B01598);
+            MsScreenOffset(0.0f, (frnd() - 1.49f) * D_01B01598);
             D_01B01598 *= 0.9f;
             D_01B0159C *= 0.9f;
         }
@@ -355,15 +355,15 @@ retry:
         float sideDist;
         float height;
         float speed;
-        func_002DCEC8(u10.v, D_01B00FC0);
+        sceVu0Normalize(u10.v, D_01B00FC0);
         {
             Msg2V_58F0 *p = (Msg2V_58F0 *)&m20;
             p->p4 = D_01B00A98;
             m20.p0 = (Obj12E0 *)&D_01B00CE0;
             func_01B10348(p);
         }
-        func_002DD0B0(D_01B00CE0.pos, D_01B00CD0);
-        func_001A81E8(D_01B00D10.id260, 800.0f);
+        sceVu0CopyVector(D_01B00CE0.pos, D_01B00CD0);
+        MsCameraSetScrDpt(D_01B00D10.id260, 800.0f);
         D_01B00D10.b264 |= 1;
         D_01B00D10.p15C = D_01B00830;
         D_01B00D10.f1DC = 1.0f;
@@ -391,7 +391,7 @@ retry:
             sideDist = -100.0f;
             break;
         default:
-            switch (func_001B6FB8(D_01B00690)) {
+            switch (MsGetChrMotionLevel(D_01B00690)) {
             case 0:
                 speed = 4.0f;
                 dist = -600.0f;
@@ -417,11 +417,11 @@ retry:
             break;
         }
 
-        func_002DD0B0(D_01B00D10.pos, D_01B00CD0);
+        sceVu0CopyVector(D_01B00D10.pos, D_01B00CD0);
         D_01B00D10.pos[0] += u10.v[0] * dist;
         D_01B00D10.pos[2] += u10.v[2] * dist;
         D_01B00D10.pos[1] -= height;
-        func_002DCEC8(u10.v, D_01B00FC0);
+        sceVu0Normalize(u10.v, D_01B00FC0);
         {
             float vx = u10.v[0];
             float vz = u10.v[2];
@@ -430,13 +430,13 @@ retry:
             u10.v[2] = -vx;
             u10.v[3] = 0.0f;
         }
-        func_002DD068(u10.v, u10.v, sideDist);
-        func_002DD020(D_01B00D10.pos, D_01B00D10.pos, u10.v);
-        func_002DCEC8(D_01B015B0, D_01B00FE0);
+        sceVu0ScaleVector(u10.v, u10.v, sideDist);
+        sceVu0AddVector(D_01B00D10.pos, D_01B00D10.pos, u10.v);
+        sceVu0Normalize(D_01B015B0, D_01B00FE0);
         D_01B00CE0.pos[0] += D_01B015B0[0] * pushDist;
         D_01B00CE0.pos[2] += D_01B015B0[2] * pushDist;
-        func_002DD068(D_01B015B0, D_01B015B0, speed);
-        func_001A8128(D_01B00D10.id260, 0.23561947f);
+        sceVu0ScaleVector(D_01B015B0, D_01B015B0, speed);
+        MsCameraSetRoll(D_01B00D10.id260, 0.23561947f);
         D_01B01594 = 1.0f;
         D_01B01598 = 60.0f;
         D_01B0159C = 0.5f;
@@ -449,7 +449,7 @@ retry:
         D_01B00CE0.pos[2] -= D_01B015B0[2];
         D_01B01550.b1C = 0;
         D_01B01550.f20 = 1.0f;
-        func_002DD068(D_01B015B0, D_01B015B0, 0.95f);
+        sceVu0ScaleVector(D_01B015B0, D_01B015B0, 0.95f);
         if (D_01B01580 >= 6.3f) {
             if (D_01B0157C != 0) {
                 Msg58F0 *p = (Msg58F0 *)&m20;
@@ -468,7 +468,7 @@ retry:
                 D_01B0157C = 0;
             }
             D_01B01550.b1C = (u8)(s32)((D_01B015A0 + D_01B0159C) * 120.0f);
-            func_001AAC18(0.0f, (func_001ACED8() - 1.49f) * D_01B01598);
+            MsScreenOffset(0.0f, (frnd() - 1.49f) * D_01B01598);
             D_01B01598 *= 0.9f;
             D_01B0159C *= 0.9f;
         }

@@ -26,8 +26,8 @@ typedef struct {
 } Ovl3E90Ctx;
 
 extern void *func_01B04048(const P2Wave *, const P2Ring *, const P2Texture *, P2Mesh *, const Vec4 *, const Vec4 *, const Vec4 *);
-extern void func_002B5830(void *dst, void *src);
-extern void func_002B56D8(void *dst, void *a, void *b);
+extern void op_m_copy(void *dst, void *src);
+extern void op_mul_m(void *dst, void *a, void *b);
 extern u8 *func_002B7B20(P2Mesh *mesh, Ovl3E90Ctx *ctx);
 
 void func_01B03E90(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Texture *texture, const s16 *lights,
@@ -67,9 +67,9 @@ void func_01B03E90(Ovl3E90Obj *a0, P2Wave *wave, const P2Ring *ring, const P2Tex
         mesh->flags = (mesh->flags | 0x10) & ~4;
     }
 
-    func_002B5830(thread->m80, a5);
-    func_002B56D8(thread->mC0, a6, thread->m80);
-    func_002B56D8(thread->mC0, a7, thread->mC0);
+    op_m_copy(thread->m80, a5);
+    op_mul_m(thread->mC0, a6, thread->m80);
+    op_mul_m(thread->mC0, a7, thread->mC0);
     func_002B7B20(mesh, ctx);
     op_spr_free(0x400);
 }

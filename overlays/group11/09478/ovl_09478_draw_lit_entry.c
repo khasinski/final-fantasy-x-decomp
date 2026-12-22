@@ -10,7 +10,7 @@ typedef Vec Matrix[4];
 #include "../../p1_overlay.h"
 #include "../../textured_mesh_geometry.h"
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void func_01B0A440(Matrix, Matrix);
 extern void func_01B0A5F0(Matrix);
 extern void func_01B050F8(Vec *, Vec *, int);
@@ -116,7 +116,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     Ch_TextureSetImageBase(chr, -1, 15360);
     Ch_TextureSetClutBase(chr, -1, 12000);
     Ch_TextureLoadImage(chr, -1);
-    func_0010D4D8(chr, -1);
+    Ch_TextureLoadClut(chr, -1);
 
     /* Setup packet: the TEX0 and ALPHA registers follow per group. */
     p = (Qword *)0x70000000;
@@ -173,7 +173,7 @@ void func_01B05138(P1Chr *chr, Entry *entry, Matrix model, Matrix normalMatrix, 
     multiply_matrix(transform, camera, transform);
     multiply_matrix(transform, screen, transform);
     VU0_LOAD_MATRIX_ROWS(transform);
-    projected = func_001038F8();
+    projected = Sg_PacketGetPtr();
     func_01B050F8(vertices, projected, sub->points);
     multiply_matrix(transform, normalMatrix, *entry->matrix);
     multiply_matrix(transform, lighting, transform);

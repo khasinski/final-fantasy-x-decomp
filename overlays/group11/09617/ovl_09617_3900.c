@@ -506,7 +506,7 @@ retry:
             break;
         case 52:
             if (*(s32 *)(s + 0x20) <= 0) {
-                func_001C5E90((int)D_01B0073C, D_01B00748, 4);
+                MsSetDamage((int)D_01B0073C, D_01B00748, 4);
                 {
                     u32 st = *(u32 *)(s + 0x18);
                     *(u32 *)(s + 0x18) = st + 1;

@@ -126,7 +126,7 @@ void ovl_09215_sequence(void)
         burst->sizeY = 0.5f;
         func_01B05980(burst, 1, 6.0f);
 
-        func_002DD038(delta, burst->effect.pos, burst->target);
+        sceVu0SubVector(delta, burst->effect.pos, burst->target);
         VU0_LENGTH_XYZ_A3(distance, delta);
         frames = (int)(distance / 6.0f);
         if (frames >= 2)

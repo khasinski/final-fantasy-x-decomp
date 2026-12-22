@@ -163,9 +163,9 @@ void func_01B05870(P1Th *th, P1Sub *sub)
     req->w40 = ((DomeSub *)sub)->wC4;
 
     op_unit_m_scale(th->m80, sub->f3C * (1.0f / 2097152.0f));
-    func_002B5318(th->m80, th->m80, sub->rot);
-    func_002B56D8(th->m80, opus_local_get(th, sub), th->m80);
-    func_002B56D8(th->mC0, th->m2C0, th->m80);
+    op_trans_m(th->m80, th->m80, sub->rot);
+    op_mul_m(th->m80, opus_local_get(th, sub), th->m80);
+    op_mul_m(th->mC0, th->m2C0, th->m80);
     req->w34 = ((DomeObj300 *)obj300)->w54;
     ((DomeObj300 *)obj300)->w54 = op1_md_draw((int)md, (struct OpMdDrawReq *)req);
 }

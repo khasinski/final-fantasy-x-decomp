@@ -1,7 +1,7 @@
 #include "externs.h"
 extern unsigned char D_01B006B0[];
 int ovl_09473_0aa0(void *a0) {
-    D_006A3924 = D_01B006B0;
+    g_PppCurrentHeapMgr = D_01B006B0;
     func_00267530(a0);
     return 1;
 }

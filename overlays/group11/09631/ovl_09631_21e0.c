@@ -4,7 +4,7 @@ extern u8 *D_01B0A1E0;
 extern int D_01B00838[];
 
 void func_01B019A8(void *a0, int a1);
-void func_002DD128(void *a0);
+void sceVu0UnitMatrix(void *a0);
 void func_01B03DE8(int a0, int a1, int a2, void *a3);
 void func_01B01D18(void *a0, void *a1, void *a2);
 
@@ -28,7 +28,7 @@ void func_01B02228(void)
     ModelTrail *trail;
     int i;
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     trail = scene->set.trails;
     m[0][0] = m[1][1] = m[2][2] = 0.3f;
     for (i = 0; i < 4; i++) {

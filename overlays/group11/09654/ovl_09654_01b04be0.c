@@ -13,7 +13,7 @@ extern void g_fn_6a40(int, u32, int, void *);
 extern float g_fn_69f0(int);
 extern void *g_fn_63e8(int);
 struct Chr;
-extern void func_00109030(struct Chr *chr, s32 a, s32 b);
+extern void Ch_EffectSetMotionEventFunc(struct Chr *chr, s32 a, s32 b);
 extern void g_fn_4bd0(void *);
 
 void func_01B04BE0(void *a0)
@@ -49,7 +49,7 @@ void func_01B04CC0(void *a0, int a1)
         u8 *st = g_state_db20;
         u8 *obj = g_fn_d4a8();
         if (obj != 0) {
-            float r = func_002B3DF8(1.0f);
+            float r = op_random_p(1.0f);
             g_fn_8ec0(g_sym_d9d8, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
             g_fn_6a40(-1, g_tbl_0770[a1], 0, obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
@@ -60,12 +60,12 @@ void func_01B04CC0(void *a0, int a1)
 
 void func_01B04D98(void)
 {
-    func_00109030(g_fn_63e8(-1), (s32)func_01B04CC0, 0);
+    Ch_EffectSetMotionEventFunc(g_fn_63e8(-1), (s32)func_01B04CC0, 0);
 }
 
 void func_01B04DC8(void)
 {
-    func_00109030(g_fn_63e8(-1), 0, 0);
+    Ch_EffectSetMotionEventFunc(g_fn_63e8(-1), 0, 0);
 }
 
 void func_01B04DF0(u8 *a0)
@@ -76,7 +76,7 @@ void func_01B04DF0(u8 *a0)
         u8 *st = g_state_db20;
         u8 *obj = g_fn_d4a8();
         if (obj != 0) {
-            float r = func_002B3DF8(1.0f);
+            float r = op_random_p(1.0f);
             g_fn_8ec0(g_sym_d9d8, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
             g_fn_4bd0(obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);

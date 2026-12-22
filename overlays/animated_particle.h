@@ -47,10 +47,10 @@ typedef struct {
 } AnimatedParticlePool;
 
 void *func_002EF0D0(void *, int, int);
-void *func_002CD590(void *, ShapeDrawParams *);
-void func_002DD0C0(void *, void *);
-void func_002DD0B0(void *, void *);
-void func_002DCE08(void *, void *, void *);
+void *op_shape_draw(void *, ShapeDrawParams *);
+void sceVu0CopyMatrix(void *, void *);
+void sceVu0CopyVector(void *, void *);
+void sceVu0ApplyMatrix(void *, void *, void *);
 double func_002ED038(float);
 double func_002E9290(double);
 float func_002EC440(double);
@@ -122,10 +122,10 @@ static inline void UpdateParticlePosition(AnimatedParticlePool *pool, AnimatedPa
     float pos[4];
 
     if (pool->matrix_on == 0) {
-        func_002DD0B0(p->anim.pos, p->pos);
+        sceVu0CopyVector(p->anim.pos, p->pos);
     } else {
-        func_002DCE08(pos, pool->matrix, p->pos);
-        func_002DD0B0(p->anim.pos, pos);
+        sceVu0ApplyMatrix(pos, pool->matrix, p->pos);
+        sceVu0CopyVector(p->anim.pos, pos);
     }
 }
 

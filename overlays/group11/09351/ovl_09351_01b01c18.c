@@ -5,7 +5,7 @@
 extern ParticleScene9351 *D_01B0E828;
 extern struct YiMesh1854D8 *D_01B0E82C;
 extern void func_01B09950(float *, float *, float *);
-extern void func_002DD3C0(float *, float *, float *);
+extern void sceVu0RotMatrix(float *, float *, float *);
 
 void ovl_09351_01b01c18(void)
 {
@@ -48,8 +48,8 @@ void ovl_09351_01b01c18(void)
     }
     rot[1] = a;
 
-    func_002DD128(&m0[0][0]);
-    func_002DD3C0(&m0[0][0], &m0[0][0], rot);
+    sceVu0UnitMatrix(&m0[0][0]);
+    sceVu0RotMatrix(&m0[0][0], &m0[0][0], rot);
 
     {
         float *dst;
@@ -66,7 +66,7 @@ void ovl_09351_01b01c18(void)
                          : "memory");
     }
 
-    func_002DCF48(&m1[0][0], &m0[0][0]);
+    sceVu0InversMatrix(&m1[0][0], &m0[0][0]);
 
     pmin[0] = -4.9000001f;
     pmin[1] = 0.0f;
@@ -76,7 +76,7 @@ void ovl_09351_01b01c18(void)
     pmax[1] = 0.0f;
     pmax[2] = 4.80000019f;
     pmax[3] = 1.0f;
-    func_00173B90(D_01B0E82C, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
+    yiRectToOMD(D_01B0E82C, 0x80000, 0, 0, &m1[0][0], pmin, pmax, 1);
 
     {
         float *pcc0 = s3->bounds.min;

@@ -70,13 +70,13 @@ int ovl_09135_19f0(void) {
     m16[5] = g_ovl_obj_980;
     fn_ovl_9308(m16);
 
-    func_002B4980(g_ovl_p4d8);
+    op_oef2_set2(g_ovl_p4d8);
     g_ovl_res = P8ParticleConfig(g_ovl_p4d8, 1);
-    func_002678E0(g_ovl_res, &g_ovl_dat_0050);
-    func_00267A68(&g_ovl_mgr, g_ovl_res, g_ovl_buf_ba, 0x100000);
-    func_002D02E8(g_ovl_p4d8, 0, 1000, 2);
+    _pppInitData(g_ovl_res, &g_ovl_dat_0050);
+    pppInitEnv(&g_ovl_mgr, g_ovl_res, g_ovl_buf_ba, 0x100000);
+    op_oef2_tex_clut_cue_multi(g_ovl_p4d8, 0, 1000, 2);
     func_002944B0(g_ovl_p4d8, 0, 1000, 2);
-    func_00294468(func_002B49A0(g_ovl_p4d8, 6, 1), 0, 2);
+    op_oef2_stream_cue(func_002B49A0(g_ovl_p4d8, 6, 1), 0, 2);
     fn_ovl_1778(g_ovl_dat_0cf0);
     return 0;
 }

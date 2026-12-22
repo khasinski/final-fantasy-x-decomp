@@ -15,7 +15,7 @@ void func_01B01F38(P8Task *arg0) {
     s32 i;
 
     if (item->remaining > 0) {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             item->remaining--;
         }
     }
@@ -27,7 +27,7 @@ void func_01B01F38(P8Task *arg0) {
         }
         pos[3] = 1.0f;
 
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             func_01B01B58(blk->mode, pos);
         }
         func_01B04478(item->angles, pos, 0x80);
@@ -45,7 +45,7 @@ void func_01B01F38(P8Task *arg0) {
         }
     } else {
         if (trail->steps > 0) {
-            if (func_00116068() != 0) {
+            if (Sg_GetCurExecFrames() != 0) {
                 trail->steps--;
             }
             MMI_COPY_VEC_A3(pos, item->end);
@@ -57,7 +57,7 @@ void func_01B01F38(P8Task *arg0) {
     }
 
     if (blk->mode == 0) {
-        func_002DD128(mat);
+        sceVu0UnitMatrix(mat);
         mat[2].z = 0.2f;
         mat[1].y = 0.2f;
         mat[0].x = 0.2f;

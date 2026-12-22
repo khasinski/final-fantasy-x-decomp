@@ -22,7 +22,7 @@ void ovl_09644_1520(void)
 
     s0->pC4 = v0;
     s0->b16 = 0x20;
-    func_00110648(v0, 0);
+    Ch_EnClip(v0, 0);
     {
         int three = 3;
         s0->w04 = three;

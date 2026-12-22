@@ -19,11 +19,11 @@ void SHARED_FN(void *mtx, float *p0, float *p1, u64 rgba)
     i = 9;
     do {
         float w;
-        func_002DCE08(proj, mtx, cur);
+        sceVu0ApplyMatrix(proj, mtx, cur);
         w = proj[3];
         if (w > 0.0f) {
-            func_002DCFD8(proj, proj, w);
-            if (func_002DD9B0(proj) == 0) {
+            sceVu0DivVectorXYZ(proj, proj, w);
+            if (sceVu0ClipScreen(proj) == 0) {
                 SHARED_S2(&vcur.x, proj);
                 vcur.f10 = proj[3];
                 vcur.clipped = 0;

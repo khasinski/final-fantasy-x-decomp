@@ -10,13 +10,13 @@ extern char D_01B04C10[];
 extern int func_01B03970(char *, ...);
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 int func_01B01D18(Slot80 *p)
 {
     func_01B03970(D_01B04C10, D_01B012C0);
-    D_006A3924 = &D_01B00808;
-    func_00267658(p, 0x1000, D_01B00800->parts[7], 1);
+    g_PppCurrentHeapMgr = &D_01B00808;
+    _pppStartPart(p, 0x1000, D_01B00800->parts[7], 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -27,7 +27,7 @@ int func_01B01D18(Slot80 *p)
     p->pose.angles[3] = 1;
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.01647759974f;
     p->pose.scale[3] = 1.0f;
-    func_00107428((struct Chr *)D_01B012C4, 3, 0, (struct Vec4 *)&p->pose.position.x);
+    Ch_ElemGetPos((struct Chr *)D_01B012C4, 3, 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.position.y = D_01B007CC;
     return 1;
 }

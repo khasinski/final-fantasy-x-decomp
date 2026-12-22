@@ -37,7 +37,7 @@ void func_01B0ADC8(P8Task *task) {
     ShapeDrawParams *draw;
     s32 active;
 
-    if (func_0011ABB8() != 0) {
+    if (Sg_GetPause() != 0) {
         return;
     }
 
@@ -46,7 +46,7 @@ void func_01B0ADC8(P8Task *task) {
     active = 0;
     draw = &D_01B00F20;
     draw->matrix = &m3;
-    func_002DD128(&m0);
+    sceVu0UnitMatrix(&m0);
 
     for (i = 0; i < D_01B10478; i++, p++) {
         float sc;
@@ -60,15 +60,15 @@ void func_01B0ADC8(P8Task *task) {
         }
         active++;
         if (p->delay > 0) {
-            if (func_00116068() != 0) {
+            if (Sg_GetCurExecFrames() != 0) {
                 p->delay--;
             }
             continue;
         }
 
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             if ((p->flags & 2) != 0) {
-                func_002DD998(&p->acceleration, &p->acceleration, p->accelerationScale);
+                sceVu0ScaleVectorXYZ(&p->acceleration, &p->acceleration, p->accelerationScale);
             }
             VU0_ADD_XYZ_INPLACE(&p->velocity, &p->acceleration);
 
@@ -80,7 +80,7 @@ void func_01B0ADC8(P8Task *task) {
             float d = p->scaleFactor;
             float t = (float)p->scaleFrame / (float)p->scaleDuration;
             sc *= (1.0f - t) + d * t;
-            if (func_00116068() != 0) {
+            if (Sg_GetCurExecFrames() != 0) {
                 p->scaleFrame++;
                 if (p->scaleFrame > p->scaleDuration) {
                     p->scaleDuration = 0;
@@ -95,17 +95,17 @@ void func_01B0ADC8(P8Task *task) {
         m0.row[0].f[0] = sc;
 
         wrap_angle(&p->angle, p->angularVelocity);
-        func_002DD1C8(&m3, &m0, p->angle);
-        func_002DCE08(&m3.row[3], &m2, &p->pos);
+        sceVu0RotMatrixZ(&m3, &m0, p->angle);
+        sceVu0ApplyMatrix(&m3.row[3], &m2, &p->pos);
 
         draw->secondMatrix = 0;
         if ((p->flags & 1) != 0) {
-            func_002DD0C0(&m4, &m3);
+            sceVu0CopyMatrix(&m4, &m3);
             m4.row[3].f[2] += p->zOffset;
-            func_002DCE38(&m4, &m1, &m4);
+            sceVu0MulMatrix(&m4, &m1, &m4);
             draw->secondMatrix = &m4;
         }
-        func_002DCE38(&m3, &m1, &m3);
+        sceVu0MulMatrix(&m3, &m1, &m3);
 
         if (p->colorDuration > 0) {
             s32 t = p->colorFrame;
@@ -116,7 +116,7 @@ void func_01B0ADC8(P8Task *task) {
             draw->color.channel[1] = (p->endColor.rgba[1] * t + p->startColor.rgba[1] * (p->colorDuration - t)) / p->colorDuration;
             draw->color.channel[2] = (p->endColor.rgba[2] * t + p->startColor.rgba[2] * (p->colorDuration - t)) / p->colorDuration;
             draw->color.channel[3] = (p->endColor.rgba[3] * t + p->startColor.rgba[3] * (p->colorDuration - t)) / p->colorDuration;
-            if (func_00116068() != 0) {
+            if (Sg_GetCurExecFrames() != 0) {
                 p->colorFrame++;
                 if (p->colorFrame > p->colorDuration) {
                     p->colorDuration = 0;
@@ -131,10 +131,10 @@ void func_01B0ADC8(P8Task *task) {
         frame = &anim->frames[sub->frame];
         {
             ShapeFrame *cur_frame;
-            if (func_00116068() == 0 && sub->frame <= 0) {
+            if (Sg_GetCurExecFrames() == 0 && sub->frame <= 0) {
                 cur_frame = &anim->frames[0];
             } else {
-                if (func_00116068() != 0 && sub->playing != 0) {
+                if (Sg_GetCurExecFrames() != 0 && sub->playing != 0) {
                     sub->timer -= 0x200;
                     if ((s16)sub->timer <= 0) {
                         u16 old_idx = sub->frame;
@@ -161,14 +161,14 @@ skip_frame:
                 show = p->animation.playing;
             }
             if (show == 1) {
-                draw->packet = func_002CD590((u8 *)p->animation.data + cur_frame->offset, draw);
+                draw->packet = op_shape_draw((u8 *)p->animation.data + cur_frame->offset, draw);
             } else {
                 p->life = 1;
             }
         }
 
         if (p->life > 0) {
-            if (func_00116068() != 0) {
+            if (Sg_GetCurExecFrames() != 0) {
                 p->life--;
             }
             if (p->life == 0) {

@@ -6,8 +6,8 @@ void yiRenderEnable(int a);
 void yiRenderDisable(int a);
 int yiGetDrawMask(void);
 void yiSetDrawMask(int mask);
-void func_00173828(float *a, float *b, float *c);
-void func_00173888(void *a);
+void yiGetFogParam(float *a, float *b, float *c);
+void yiGetFogColor(void *a);
 int op_oef2_stream_cue(void *se, int a, int b);
 int op_oef2_sound_cue_multi(void *res, unsigned short from, unsigned short to, int flags);
 int op_oef2_sound_cue_check(int a);
@@ -38,12 +38,12 @@ void func_01B036A0(float *out, void *a1)
 {
     float t[3];
 
-    func_00173828(&t[0], &t[1], &t[2]);
+    yiGetFogParam(&t[0], &t[1], &t[2]);
     out[3] = 0.0f;
     out[2] = -t[0];
     out[1] = 255.0f - t[2];
     out[0] = -(255.0f / (t[1] - t[0]));
-    func_00173888(a1);
+    yiGetFogColor(a1);
 }
 
 void func_01B03728(void *res, int from, int to)

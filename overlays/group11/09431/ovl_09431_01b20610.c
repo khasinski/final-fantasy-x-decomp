@@ -77,10 +77,10 @@ void ovl_09431_01b20610(InitMsg20610 *msg)
     n->v120[1] = 0.0f;
     n->v120[0] = 0.0f;
     n->mA0[1][1] = 1.0f;
-    func_002DD128(n->m60);
-    func_002DD0C0(n->mE0, n->m60);
-    func_002DD0C0(n->m20, n->m60);
-    func_002DD0B0(n->v130, g_sym_0880 + 0x20);
+    sceVu0UnitMatrix(n->m60);
+    sceVu0CopyMatrix(n->mE0, n->m60);
+    sceVu0CopyMatrix(n->m20, n->m60);
+    sceVu0CopyVector(n->v130, g_sym_0880 + 0x20);
     msg->node->klass = &g_vtbl_9a20;
 }
 

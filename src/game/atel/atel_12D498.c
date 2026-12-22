@@ -7,7 +7,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-int func_0012D498(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00e5_MsgSetSelectLocksControl(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s32 *w = &AtelGetCurCtrlWork()->flags.w;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
@@ -40,7 +40,7 @@ int Native_00e8_PartyGetMembers(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-int func_0012D5F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00e9_SetHyoukaMenuEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s32 *w = &AtelGetCurCtrlWork()->flags.w;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
@@ -81,7 +81,7 @@ int func_0012D718(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return AtelGetBasicWork(AtelPopStackInteger(a, ctx))->flags34.b.b5;
 }
 
-int func_0012D748(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_00ef_MinimapSetOwnVisible(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
 
     a->flags34.b.b27 = on;

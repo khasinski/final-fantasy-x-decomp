@@ -610,7 +610,7 @@ typedef struct ParticleTransformKey {
     ParticleTransform local;
 } ParticleTransformKey;
 
-void func_0027D888(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
+void pppDrawMatrixSclLoc(ScriptWork *o, ParticleTransformKey *k, T6_PrEnt *ctx)
 {
     float m[4][4];
     T6_ColMgr *mng = ppvMng;

@@ -48,7 +48,7 @@ void func_01B033B8(void)
         func_01B061F8(i, v00, 0);
         h = func_01B06648(i);
         e->position[1] = v00[1];
-        r = func_002B3DB0(5.0f);
+        r = op_random(5.0f);
         v = (r + 130.0f + (v00[1] - h)) / 59.0f;
         v00[1] = g->ground[1];
         dist = func_01B099F0(v00, g->ground);
@@ -113,10 +113,10 @@ void func_01B03640(void)
     v40[1] = 0.0f;
     v40[2] = 120.0f;
     v40[3] = 1.0f;
-    func_002DD128(m00);
+    sceVu0UnitMatrix(m00);
     func_01B09A70(m00, g->facing);
-    func_002DCE08(v40, m00, v40);
-    func_002DD020(g->launchPoint, g->offsetPoint, v40);
+    sceVu0ApplyMatrix(v40, m00, v40);
+    sceVu0AddVector(g->launchPoint, g->offsetPoint, v40);
     g->launchPoint[3] = 1.0f;
     g->transform[3][1] -= 110.0f;
     g->velocity[0] = 0.0f;
@@ -127,7 +127,7 @@ void func_01B03640(void)
     g->acceleration[1] = 0.01f;
     g->acceleration[2] = 0.0f;
     g->acceleration[3] = 0.0f;
-    func_00117E58(0x28);
+    Sg_Blur(0x28);
 }
 
 void func_01B03778(float *a0)

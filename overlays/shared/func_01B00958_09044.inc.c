@@ -6,11 +6,11 @@ int SHARED_FN(V6HeapOwner *o)
     HeapMgr *m = &SHARED_S1;
     int r;
 
-    D_006A3924 = m;
+    g_PppCurrentHeapMgr = m;
     BindParticleResources(m, c);
     r = _pppRunPart(s, PARTICLE_STEP_CALLBACKS);
     if (r != 0) {
-        D_006A3924 = m;
+        g_PppCurrentHeapMgr = m;
         SHARED_S2[s->slotIndex] = 0;
         _pppAllFreePObject(s);
     }

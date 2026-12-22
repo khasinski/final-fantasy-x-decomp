@@ -478,7 +478,7 @@ retry:
             for (i = 0; i < cnt10; i++) {
                 MsSetChrVisible(*p++, 0);
             }
-            func_001CE050(D_01B00664, 0xDA);
+            MsEffectSetMotion(D_01B00664, 0xDA);
             fp->cnt = 100;
             fp->state++;
         }

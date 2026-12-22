@@ -13,7 +13,7 @@ extern int D_01B008F4;
 extern TtRing D_01B008F8;
 extern char D_01B01978[];
 
-extern int D_006A3BCC;
+extern int g_pppPacketPtr;
 
 int func_01B01570(char *fmt, ...);
 int func_01B016C8(TtRing *r);
@@ -42,14 +42,14 @@ int func_01B01058(void)
     if (D_01B005A0 == 0) {
         return 0;
     }
-    D_006A3924 = &D_01B005B8;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)D_01B005A8;
-    if (func_0014AA50(0) != 0) {
+    g_PppCurrentHeapMgr = &D_01B005B8;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = (int)D_01B005A8;
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B016C8(&D_01B008F8);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B01820(&D_01B008F8);
         func_01B01570(D_01B01978, D_01B008F4);
         MsEffectTerminate(D_01B005AC);

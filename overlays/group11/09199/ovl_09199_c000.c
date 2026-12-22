@@ -346,8 +346,8 @@ retry:
         m50.linked.source = p7180;
         m50.linked.link = p51e0;
         func_01B0FB08(&m->linked);
-        func_00282060(pool70, 1, 96);
-        func_00282060(pool1fd0, 4, 64);
+        KeThResHd_Init(pool70, 1, 96);
+        KeThResHd_Init(pool1fd0, 4, 64);
         m->particle.parent = &D_01B00D30;
         m50.particle.node = p5120;
         m50.particle.p4C = p5230;
@@ -396,7 +396,7 @@ retry:
     }
     case 10:
         if (s7->w2C >= 15) {
-            func_0014D3F0(7, 0, func_002B49A0(D_01B00848, 5, 0));
+            TkSetVibrateStream(7, 0, func_002B49A0(D_01B00848, 5, 0));
             s7->state++;
         }
         break;
@@ -596,7 +596,7 @@ retry:
             m->p.p0 = p72d0;
             m->p.p4 = &D_01B00CF0;
             func_01B15578(m);
-            func_002DD0B0(&p72d0->v.x, &p7130->node.v);
+            sceVu0CopyVector(&p72d0->v.x, &p7130->node.v);
             m->p.p0 = p7300;
             m->p.p4 = &D_01B00CF0;
             func_01B15578(m);
@@ -720,7 +720,7 @@ retry:
         s7->state = 51;
         /* fallthrough */
     case 51: {
-        func_0014D3F0(7, 1, func_002B49A0(D_01B00848, 5, 0));
+        TkSetVibrateStream(7, 1, func_002B49A0(D_01B00848, 5, 0));
         /* DEBT(FAKE): Reserve s1 for resource setup so the header base stays in s2. */
         {
             void **stop;
@@ -843,7 +843,7 @@ retry:
         p73c0->v.y = 1.0f;
         p73c0->v.z = 1.0f;
         p73c0->v.w = 0.28f;
-        func_002DD0B0(&p7360->v.x, p5280->position);
+        sceVu0CopyVector(&p7360->v.x, p5280->position);
         p7ba0->position = p7360;
         m9C = p8fb0;
         func_01B19DC0(&m9C);

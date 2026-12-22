@@ -7,7 +7,7 @@
 #include "ffx/battle_number_event.h"
 
 /* DEBT(CAST) */
-s32 func_001D2170(BtlChr *c) {
+s32 MsCheckMotionPosEnable(BtlChr *c) {
     s32 var_18;
     u8 temp_17;
 
@@ -40,7 +40,7 @@ void MsMotionPosCheckAll(void)
 
 void MsMotionPosCheck(int id, BtlChr *c)
 {
-    if (func_001D2170(c)) {
+    if (MsCheckMotionPosEnable(c)) {
         c->adjustPos = MsCheckBtlPos(id, c, c->f34);
     } else {
         c->adjustPos = 0;
@@ -108,7 +108,7 @@ int MsCheckChrTouch(int id, BtlChr *c) {
             BtlChr *t = MsGetChr(i);
             if (t->chr != 0 && t->bodyHitFlag != 0 && id != i) {
                 float w = MsGetChrWidth(i) + w1;
-                func_001B6790(i, pos2);
+                MsGetChrPos(i, pos2);
                 if (MsPointLen2D(pos1, pos2) < w) {
                     r = 0;
                     D_003172F0.effects.bytes.actorId = i;
@@ -143,7 +143,7 @@ void MsMoveChr(void) {
             if (chr != 0 && c->fFF != 0xFF) {
                 Ch_BindToElem(chr, MsGetChr(c->fFF)->chr, c->f101);
             }
-            func_001D2958(i);
+            MsMoveChrOne(i);
         }
         if (c->fF9 != 0) {
             if (--c->fF9 == 0) {
@@ -176,7 +176,7 @@ int MsCheckBtlPos(int id, BtlChr *c, int flag) {
     float p[3];
     float q[3];
     float d;
-    func_001B6790(id, p);
+    MsGetChrPos(id, p);
     MsGetChrBtlPos(id, q);
     if (flag != 0) {
         d = MsPointLen2D(p, q);

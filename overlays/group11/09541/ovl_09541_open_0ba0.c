@@ -6,8 +6,8 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern void *D_006A3924;
-extern void *D_006A3BCC;
+extern void *g_PppCurrentHeapMgr;
+extern void *g_pppPacketPtr;
 extern void *D_01B003CC;
 extern void *D_01B003D0;
 extern u8 D_01B003E0[];
@@ -23,14 +23,14 @@ int func_01B00BA0(void)
     if (D_01B003C4 == 0) {
         return 0;
     }
-    D_006A3924 = D_01B003E0;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B003CC;
-    if (func_0014AA50(0) != 0) {
+    g_PppCurrentHeapMgr = D_01B003E0;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B003CC;
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B01210(D_01B004B0);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B01368(D_01B004B0);
         func_01B010B8(D_01B02338, D_01B00490);
         func_001CDDD8(D_01B003D0);

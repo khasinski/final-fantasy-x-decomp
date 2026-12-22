@@ -11,14 +11,14 @@ static inline void copy_vec(void *dst, void *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-extern u8 D_006A3BB0[];
-extern void *D_006A3BCC;
+extern u8 g_pppChrScale[];
+extern void *g_pppPacketPtr;
 
-extern void func_00267658(Slot80 *, s32, PppPdt *, s32);
+extern void _pppStartPart(Slot80 *, s32, PppPdt *, s32);
 extern void func_01B02038(void *, s32, s32, s32);
 extern void func_01B017F8(void *, void *);
-extern void func_002DD3C0(void *, void *, void *);
-extern void func_002DD948(void *, void *);
+extern void sceVu0RotMatrix(void *, void *, void *);
+extern void sceVu0CopyVectorXYZ(void *, void *);
 extern s32 func_01B01B20(SoundSequence *);
 
 SceneParticle *ovl_09088_20b8(ParticleManager *mgr, SceneParticle *obj, s32 idx, s32 a3, s32 t0, s32 t1, float scale)
@@ -26,9 +26,9 @@ SceneParticle *ovl_09088_20b8(ParticleManager *mgr, SceneParticle *obj, s32 idx,
     obj->position[0] = obj->position[1] = obj->position[2] = 0.0f;
     obj->position[3] = 1.0f;
     obj->scaleX = obj->scaleY = obj->scaleZ = obj->scaleW = scale;
-    D_006A3924 = mgr;
+    g_PppCurrentHeapMgr = mgr;
     obj->angles[0] = obj->angles[1] = obj->angles[2] = obj->angles[3] = 0;
-    func_00267658((Slot80 *)obj, 0x1000, mgr->cfg->parts[idx], 1);
+    _pppStartPart((Slot80 *)obj, 0x1000, mgr->cfg->parts[idx], 1);
     func_01B02038(obj, a3, t0, t1);
     func_01B026C0(&mgr->list, obj);
     return obj;
@@ -46,13 +46,13 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
 
     list->links.val = list->links.prev;
     cnt = 0;
-    D_006A3924 = mgr;
+    g_PppCurrentHeapMgr = mgr;
     if (a1 != 0) {
-        D_006A3BCC = a1;
+        g_pppPacketPtr = a1;
     }
-    func_01B017F8(D_006A3A70, D_006A3970);
+    func_01B017F8(g_pppScreenMatrix, g_pppCameraMatrix);
     m40p = m40;
-    func_002DD128(m40p);
+    sceVu0UnitMatrix(m40p);
 
     while ((e = func_01B029B0(list)) != 0) {
         if (e->flags & 0x8000) {
@@ -67,7 +67,7 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                     }
                     switch (e->mode) {
                     case 1:
-                        func_002DD3C0(m00, m40p, e->rotation);
+                        sceVu0RotMatrix(m00, m40p, e->rotation);
                         break;
                     case 2:
                         MMI_COPY_VEC_A3_SRC_FIRST(m00[0], e->basisX);
@@ -76,34 +76,34 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                         copy_vec(m00[3], m40[3]);
                         break;
                     default:
-                        func_002DD1C8(m00, m40p, e->rotation[2]);
-                        func_002DD270(m00, m00, e->rotation[0]);
-                        func_002DD318(m00, m00, e->rotation[1]);
+                        sceVu0RotMatrixZ(m00, m40p, e->rotation[2]);
+                        sceVu0RotMatrixX(m00, m00, e->rotation[0]);
+                        sceVu0RotMatrixY(m00, m00, e->rotation[1]);
                         break;
                     }
-                    func_002DCE08(v80, m00, e->offset);
-                    func_002DD998(m00[0], m00[0], e->scaleX);
-                    func_002DD998(m00[1], m00[1], e->scaleY);
-                    func_002DD998(m00[2], m00[2], e->scaleZ);
+                    sceVu0ApplyMatrix(v80, m00, e->offset);
+                    sceVu0ScaleVectorXYZ(m00[0], m00[0], e->scaleX);
+                    sceVu0ScaleVectorXYZ(m00[1], m00[1], e->scaleY);
+                    sceVu0ScaleVectorXYZ(m00[2], m00[2], e->scaleZ);
                     m00[3][0] = e->translation[0] + v80[0];
                     m00[3][1] = e->translation[1] + v80[1];
                     m00[3][2] = e->translation[2] + v80[2];
-                    func_002DD948(e->position, m00[3]);
-                    func_002DD0C0(D_006A3930, m00);
+                    sceVu0CopyVectorXYZ(e->position, m00[3]);
+                    sceVu0CopyMatrix(g_pppWorldMatrix, m00);
                     if (e->slotCallbacks != 0) {
                         g_pppSlotCallbackTable = e->slotCallbacks;
                     }
-                    copy_vec(D_006A3BB0, e->color);
-                    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-                    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-                    D_006A3924 = mgr;
+                    copy_vec(g_pppChrScale, e->color);
+                    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+                    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+                    g_PppCurrentHeapMgr = mgr;
                     if (func_00267FA0(slot, PARTICLE_STEP_CALLBACKS) == 1) {
-                        D_006A3924 = mgr;
+                        g_PppCurrentHeapMgr = mgr;
                         func_00267530(slot);
                         e->flags &= 0x7FFF;
                         func_01B02820(list, e);
                     } else if (e->partCallbacks != 0) {
-                        func_00268610(slot, e->partCallbacks, 0);
+                        pppCallObjectCallbacks(slot, e->partCallbacks, 0);
                     }
                     if (e->sound != 0) {
                         if (func_01B01B20(e->sound) == 1) {

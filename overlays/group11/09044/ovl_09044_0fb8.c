@@ -76,12 +76,12 @@ typedef struct S0fb8Res {
     s16 h10;
 } S0fb8Res;
 
-S0fb8Node *func_002960D0(S0fb8Ctx *ctx, S0fb8Node *node, s32 idx);
-void func_002B5FE8(float *dst, void *p08, void *p0C, s32 h00, float t);
-void func_002B57D0(void *mat, float s);
-void func_002B5348(void *dst, void *src, void *p30, void *p90);
-void *func_002A48D8(S0fb8Obj *obj, S0fb8Node *node);
-void func_002B5978(void *p40, void *p90, float f);
+S0fb8Node *opus_no_get(S0fb8Ctx *ctx, S0fb8Node *node, s32 idx);
+void op_spline_xyz(float *dst, void *p08, void *p0C, s32 h00, float t);
+void op_unit_m_scale(void *mat, float s);
+void op_rt_m(void *dst, void *src, void *p30, void *p90);
+void *opus_local_get(S0fb8Obj *obj, S0fb8Node *node);
+void op_xyz_scale(void *p40, void *p90, float f);
 
 void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
 {
@@ -103,7 +103,7 @@ void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
     node = obj_arg->p220;
     sub = node->pA8;
     if (sub->h00 != 0) {
-        node2 = func_002960D0(ctx, node, sub->h00);
+        node2 = opus_no_get(ctx, node, sub->h00);
     } else {
         node2 = node;
     }
@@ -114,14 +114,14 @@ void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
     t = 0.0f;
     pts = ctx->p28;
     for (i = 0; i < count; i++, pts++, t += step) {
-        func_002B5FE8(*pts, curve->p08, curve->p0C, curve->h00, t);
+        op_spline_xyz(*pts, curve->p08, curve->p0C, curve->h00, t);
     }
 
     matC0 = obj_arg->matC0;
-    node2 = func_002960D0(ctx, node, node->hB8);
-    func_002B57D0(matC0, 1.0f);
-    func_002B5348(matC0, matC0, (u8 *)node2 + 0x30, (u8 *)node2 + 0x90);
-    node2 = func_002960D0(ctx, node, sub->h04);
+    node2 = opus_no_get(ctx, node, node->hB8);
+    op_unit_m_scale(matC0, 1.0f);
+    op_rt_m(matC0, matC0, (u8 *)node2 + 0x30, (u8 *)node2 + 0x90);
+    node2 = opus_no_get(ctx, node, sub->h04);
     if (node2 == ctx->p20) {
         return;
     }
@@ -154,7 +154,7 @@ void func_01B00FB8(S0fb8Obj *obj_arg, S0fb8Ctx *ctx_arg)
         __asm__(""); /* DEBT(ORDER): keep p10 before p14/p1C */
         obj_arg->p14 = p54;
         obj_arg->p1C = m40;
-        mtx_ret = func_002A48D8(a0_tmp, a1_tmp);
+        mtx_ret = opus_local_get(a0_tmp, a1_tmp);
     }
     __asm__("" : "+r"(obj_arg)); /* DEBT(ORDER): prevent GCSE merging mat40 across loop */
 
@@ -197,6 +197,6 @@ after_loop:
     node2->f90 = (*pts)[0];
     node2->f94 = (*pts)[1];
     node2->f98 = (*pts)[2];
-    func_002B5978((u8 *)node2 + 0x40, (u8 *)node2 + 0x90, 16.0f);
+    op_xyz_scale((u8 *)node2 + 0x40, (u8 *)node2 + 0x90, 16.0f);
     ctx->p54 = obj_arg->p14;
 }

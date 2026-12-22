@@ -15,7 +15,7 @@ int func_01B01DB8(void)
     Sg_PLightDefine(1, 0.0f, 0.0f, 0.0f, 100.0f, 1, 1, 1, 1);
     Sg_PLightDefine(2, 0.0f, 0.0f, 0.0f, 100.0f, 1, 1, 1, 2);
     Sg_PLightDefine(3, 0.0f, 0.0f, 0.0f, 100.0f, 1, 1, 1, 3);
-    func_0010DC38((struct Chr *)D_01B006A8, 0xF);
+    Ch_PLightSetEnable((struct Chr *)D_01B006A8, 0xF);
     Ch_SetCalcNorm((struct Chr *)D_01B006A8, 1);
     return 1;
 }

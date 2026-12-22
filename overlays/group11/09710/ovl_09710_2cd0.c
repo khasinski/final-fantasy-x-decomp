@@ -12,11 +12,11 @@ extern int D_01B012C4;
 extern int D_01B012C8;
 extern char D_01B04D60[];
 
-extern u8 D_006A3930;
-extern u8 D_006A3970;
-extern u8 D_006A39B0;
-extern u8 D_006A3A70;
-extern u8 D_006A3AB0;
+extern u8 g_pppWorldMatrix;
+extern u8 g_pppCameraMatrix;
+extern u8 g_pppWorldViewMatrix;
+extern u8 g_pppScreenMatrix;
+extern u8 g_pppWorldScreenMatrix;
 
 extern void func_01B01628(void *, int, float, float);
 extern int func_01B03970(char *, ...);
@@ -24,8 +24,8 @@ extern int func_01B03970(char *, ...);
 int func_01B02CD0(Slot80 *p)
 {
     func_01B03970(D_01B04D60, D_01B012C0);
-    D_006A3924 = &D_01B00808;
-    func_00267658(p, 0x1000, D_01B00800->parts[13], 1);
+    g_PppCurrentHeapMgr = &D_01B00808;
+    _pppStartPart(p, 0x1000, D_01B00800->parts[13], 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;

@@ -12,10 +12,10 @@ void *func_00208448(void)
     return g_TOChangeMacroTablePtr;
 }
 
-void func_00208458(u8 *src, u8 *dst)
+void TOMesToSjis(u8 *src, u8 *dst)
 {
     int index;
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         while (*src != 0) {
             if (*src >= 0x30) {
                 index = (*src - 0x30) * 2;

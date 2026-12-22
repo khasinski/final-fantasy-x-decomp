@@ -14,7 +14,7 @@ float MsPointLen2D(float *a, float *b);
 extern u64 _u64_g_BtlNoEffectLoad __asm__("g_BtlNoEffectLoad");
 
 extern int MsCheckCommand3029(u16 *);
-extern void func_001B7498(int, int);
+extern void MsSetBtlChrWeight(int, int);
 extern int MsSetSaveCommandUse(int, int, int);
 extern int MsLimitCommandProcess(int, BtlChr *, BattleCommand *, int);
 extern void MsCheckChrNear(int, BtlChr *);
@@ -98,7 +98,7 @@ int MsParseCommand(BattleCommand *ent)
         D_003172F0.doublecastActions++;
     }
     if (c->flags & 0x10000) {
-        func_001B7498(id, -1);
+        MsSetBtlChrWeight(id, -1);
     }
 
     if (MsGetRamChrMonster(id) != 0) {
@@ -578,7 +578,7 @@ int MsCheckMegas(int x) {
 
 extern void MsThreatOff(int, BtlChr *);
 extern int MsCleanInputCue(int, int);
-extern void func_001B1490(int, int);
+extern void MsBtlReadCueRegistChrWeapon(int, int);
 
 int MsExchangeChr(int a, int b, int mode, int arg3)
 {
@@ -600,7 +600,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
             if (mode > 0) {
                 ca->participation.bytes.fA8B = 1;
                 ca->f1A = 1;
-                func_001B7498(a, -1);
+                MsSetBtlChrWeight(a, -1);
                 D_003172F0.f2118 = b;
                 D_003172F0.f2119 = a;
                 ca->battlePosition.formation = cb->battlePosition.formation;
@@ -680,7 +680,7 @@ int MsExchangeChr(int a, int b, int mode, int arg3)
         MsBtlReadCueRegist(3, b, b, 0, 0);
         MsBtlReadCueRegist(0, b, b, f04, 0);
         MsBtlReadCueRegist(2, b, b, f08, cue_type);
-        func_001B1490(b, 3);
+        MsBtlReadCueRegistChrWeapon(b, 3);
         if (a != 0xFF && mode >= 0) {
             cb->params.commandInputActive = 1;
             MsInsertInputCue(b, 0, 1, 0, a, arg3);
@@ -757,7 +757,7 @@ s32 MsInsertScriptCommand(int id, int a, int h) {
     return D_003172F0.f2000;
 }
 
-int func_001D1510(int id, int cmd, int mode, int *out_a, int *out_b) {
+int MsGetSummonMagicEffect(int id, int cmd, int mode, int *out_a, int *out_b) {
     const SummonEffects *p = &D_0031FA50.summons[id - 8];
     int val_a;
     int val_b;
@@ -807,7 +807,7 @@ int MsInsertChrCommand(int id, int target, int mode) {
     register int flag __asm__("$22");
 
     c = MsGetChr(id);
-    ret = func_001D1510(id, 0x3100, mode, &val_a, &val_b);
+    ret = MsGetSummonMagicEffect(id, 0x3100, mode, &val_a, &val_b);
     if (mode == 0) {
         if ((_u64_g_BtlNoEffectLoad & 0x000000FF000000FFULL) != 0 || ret == 0) {
             ret = 0;
@@ -943,7 +943,7 @@ void MsExchangeParty(void) {
     }
 }
 
-void func_001D1A30(void) {
+void MsActivateSavedParty(void) {
     int i;
     for (i = 0; i < 7; i++) {
         int id = g_BtlPartySaved[i];
@@ -1055,7 +1055,7 @@ int MsCheckTargetsNear(int id, BtlChr *c, int mask) {
         float w0;
         int i;
 
-        func_001B6790(id, pos0);
+        MsGetChrPos(id, pos0);
         w0 = MsGetChrWidth(id);
         for (i = 0; i < 0x1F; i++) {
             if (!((mask >> i) & 1)) {

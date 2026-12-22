@@ -92,7 +92,7 @@ void MsWeaponRead(int id, int slot, int item) {
                 }
             }
             w->modelId = new_mdl;
-            func_001B1490(id, 1 << slot);
+            MsBtlReadCueRegistChrWeapon(id, 1 << slot);
             if (slot == 0) {
                 MsBtlReadCueRegist(3, id, id, 0, 9);
             }

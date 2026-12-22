@@ -461,7 +461,7 @@ extern char g_OpuTcNoBlockMonsterMsg[];
 int opus_get_monster_gstex(int idx);
 int opus_get_monster_gsclut(int idx);
 struct Oef2Hdr;
-void func_002B4BA8(struct Oef2Hdr *base, int a1, int a2, int a3, int a4);
+void op_oef2_tex0_remap(struct Oef2Hdr *base, int a1, int a2, int a3, int a4);
 void func_002EA328(int code);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
 
@@ -597,7 +597,7 @@ u16 *opu_tc_load(ScriptThread *o, u16 *instruction)
                     int a = op_oef2_tex_pos_set(tex, t0);
                     u32 clut_id = clut->address;
                     int b = op_oef2_clut_change_monster(clut, t1);
-                    func_002B4BA8(src, tex_id, clut_id, a, b);
+                    op_oef2_tex0_remap(src, tex_id, clut_id, a, b);
                 }
                 {
                     u8 *pool = (u8 *)&g_OpusHandlePool;
@@ -843,8 +843,8 @@ u16 *ope_blur(ScriptThread *c, u16 *pc) {
     return pc;
 }
 
-extern u8 *func_002CFA20(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int col, int s0_, int s1_);
-extern void func_002A38A0(ScriptThread *, u8 *, int);
+extern u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int col, int s0_, int s1_);
+extern void opus_frame_grab_path3(ScriptThread *, u8 *, int);
 
 u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
 {
@@ -866,14 +866,14 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
         q = (u16 *)((u8 *)p + ((u16 *)p)[3]);
         lo = q[0];
         hi = q[1];
-        o->pool.packetCursor = func_002CFA20(o->pool.packetCursor, tex, v, (hi << 16) | lo, p[4],
+        o->pool.packetCursor = op_tex_draw_to_frame_packet(o->pool.packetCursor, tex, v, (hi << 16) | lo, p[4],
                                                   (int)t->params[1].xyz[0], (int)t->params[1].xyz[1],
                                                   t->data.draw.color.word, t->data.draw.mode.alpha.low, t->data.draw.mode.alpha.high);
         p += 5;
         break;
     }
     case 0x1000:
-        func_002A38A0(o, (u8 *)t, p[1]);
+        opus_frame_grab_path3(o, (u8 *)t, p[1]);
         p += 2;
         break;
     case 0x2000:
@@ -923,7 +923,7 @@ u16 *opu_gs_etc(ScriptThread *o, u16 *instruction)
 #define A38_F(off) (*(float *)((u8 *)p + (off)))
 #define A38_T(off) (*(u_long128 *)((u8 *)p + (off)))
 
-void func_002A38A0(ScriptThread *p, u8 *t, int flag)
+void opus_frame_grab_path3(ScriptThread *p, u8 *t, int flag)
 {
     GsEnvPacket *g = &g_GsEnvInitPacket;
     u16 fba;

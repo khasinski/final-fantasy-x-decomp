@@ -16,6 +16,6 @@ void func_01B018E0(void)
         func_01B04E68(&D_01B08FE0, &w->objects[4 + i]);
     }
     w->emissionFrames = 0x14;
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x8000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x8000);
 }

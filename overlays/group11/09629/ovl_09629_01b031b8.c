@@ -16,7 +16,7 @@ void func_01B031B8(u8 *s0, int s1)
 {
     call_d050(s0, D_01B03100, s0);
     call_d458(D_01B00A20, s0);
-    func_002698C0(D_01B00620[s1].a);
+    pppFpIDon(D_01B00620[s1].a);
     *(int *)(s0 + 0x3C) = s1;
     *(int *)(s0 + 0x18) = 0;
 }

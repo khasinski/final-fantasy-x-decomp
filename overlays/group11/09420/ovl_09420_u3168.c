@@ -10,8 +10,8 @@ int func_01B03858(char *, ...);
 int func_01B03168(Slot80 *p)
 {
     func_01B03858(D_01B04648, D_01B01258);
-    D_006A3924 = &D_01B00880;
-    func_00267658(p, 0x1000, D_01B00878->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B00880;
+    _pppStartPart(p, 0x1000, D_01B00878->parts[0], 1);
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.295498997f;
     p->pose.scale[3] = 1.0f;
     p->pose.position.x = -163.7202606f;

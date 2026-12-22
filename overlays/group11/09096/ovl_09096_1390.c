@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern int func_001E1E18(void);
+extern int MsVoiceStandby(void);
 
 int ovl_09096_1390(void)
 {
-    return func_001E1E18() == 0;
+    return MsVoiceStandby() == 0;
 }

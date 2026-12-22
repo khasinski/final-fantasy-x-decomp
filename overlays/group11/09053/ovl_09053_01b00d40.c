@@ -43,7 +43,7 @@ void func_01B00D40(float *a0, void *a1, void *a2)
         segment->angle = D_01B00558[i];
     }
 
-    func_002DD128(beam->transform);
+    sceVu0UnitMatrix(beam->transform);
     func_01B05060(beam->transform, a2);
     MMI_COPY_VEC_A3(beam->origin, a0);
     beam->start[0] = 0.0f;

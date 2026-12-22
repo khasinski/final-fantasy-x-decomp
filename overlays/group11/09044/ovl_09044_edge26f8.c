@@ -52,7 +52,7 @@ void func_01B026F8(P3Edge *ed, float *pos)
         p->w40 = 0;
         p->w44 = 0;
         p->t0 = 0;
-        func_002B3DF8(0.001f);
+        op_random_p(0.001f);
         p->dt0 = 0.01f;
         p->t1 = 0;
         p->dt1 = 0;

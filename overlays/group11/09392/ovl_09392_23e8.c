@@ -108,7 +108,7 @@ extern void func_01B01908(void);
 extern int func_01B01AD0(void *, void *, void *, int);
 extern void func_01B01A20(void);
 extern void func_01B015A0(void *, void *);
-extern void func_00269AA8(int);
+extern void pppFpIDdispOff(int);
 extern void func_01B08BD8(void *, int);
 extern void func_01B03758(int, int, int, void *);
 extern void func_01B09498(void *, int, void *, int);
@@ -273,7 +273,7 @@ void func_01B028E0(P8Task *a0)
     func_01B00C50();
     s2 = func_01B03100(-1);
     s1 = ((Oef2Texture *)func_002B49A0(D_01B0F3B0, 2, 6))->header.tex0;
-    func_002DD128(mat2);
+    sceVu0UnitMatrix(mat2);
     func_01B03808(-1, mat1);
     func_01B00E20(s2, D_01B09914, mat1, mat2, s1, 0.0f, s4, s3->fD800);
     func_01B00D30();
@@ -286,7 +286,7 @@ void func_01B02A18(P8Task *a0)
     void *p;
     int r;
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     mat[2][2] = 0.025f;
     mat[1][1] = 0.025f;
     mat[0][0] = 0.025f;
@@ -313,7 +313,7 @@ void func_01B02B10(void)
     Obj9392 *s0 = D_01B09910;
     ColorTrack *v0;
 
-    func_00269AA8(0x5A);
+    pppFpIDdispOff(0x5A);
     v0 = &s0->subD330;
     v0->start[2] = 0xFF;
     v0->start[1] = 0xFF;

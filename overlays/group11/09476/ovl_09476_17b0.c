@@ -103,7 +103,7 @@ void func_01B017B0(void)
             }
         }
 
-        rate = (func_002B3DB0(0.3f) + 1.0f) * 0.036f;
+        rate = (op_random(0.3f) + 1.0f) * 0.036f;
         func_01B04790(D_01B087A0, e2, mode, (int)(dist / 20.0f), 0, (void *)func_01B04D50, rate);
         e2->on_tick = func_01B01778;
         e2->param.chr = func_01B01C20(i);

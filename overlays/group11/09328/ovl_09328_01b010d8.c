@@ -45,11 +45,11 @@ void func_01B011C0(Flight *s)
             p->pos.y = -0.5f;
         }
         p->update = func_01B01348;
-        p->vx = s->vel.x * (func_002B3DB0(0.02f) + 0.3f);
-        p->vy = func_002B3DB0(0.2f) + (-3.8f);
-        p->vz = s->vel.z * (func_002B3DB0(0.02f) + 0.3f);
+        p->vx = s->vel.x * (op_random(0.02f) + 0.3f);
+        p->vy = op_random(0.2f) + (-3.8f);
+        p->vz = s->vel.z * (op_random(0.02f) + 0.3f);
         p->fallSpeed = 0;
-        p->gravity = func_002B3DB0(0.01f) + 0.5f;
+        p->gravity = op_random(0.01f) + 0.5f;
         p->gravityFactor = 2.0f;
         p->friction = 0.9f;
         p->floorY = -0.5f;

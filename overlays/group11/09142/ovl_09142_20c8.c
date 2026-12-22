@@ -7,7 +7,7 @@ extern HeapMgr D_01B00878;
 extern Slot80 D_01B00930[];
 extern s32 D_01B00B84;
 
-extern void func_00107428(void *, s32, void *, void *);
+extern void Ch_ElemGetPos(void *, s32, void *, void *);
 
 s32 func_01B020C8(Slot80 *s0)
 {
@@ -23,16 +23,16 @@ s32 func_01B020C8(Slot80 *s0)
         HeapCfg *cfg = D_01B00874;
         PppPdt **parts = cfg->parts;
         SelectParticleHeap(&D_01B00878);
-        func_00267658(s0, 0x1000, parts[2], 1);
+        _pppStartPart(s0, 0x1000, parts[2], 1);
         s0->pose.scale[2] = s0->pose.scale[1] = s0->pose.scale[0] = 0.04f;
         s0->pose.scale[3] = 1.0f;
     } else if (idx == 1) {
         PppPdt **parts = D_01B00874->parts;
         SelectParticleHeap(&D_01B00878);
-        func_00267658(s0, 0x1000, parts[3], 1);
+        _pppStartPart(s0, 0x1000, parts[3], 1);
         s0->pose.scale[2] = s0->pose.scale[1] = s0->pose.scale[0] = 0.056f;
         s0->pose.scale[3] = 1.0f;
-        func_00107428(D_01B00658, 0x2A, v, &s0->pose.position.x);
+        Ch_ElemGetPos(D_01B00658, 0x2A, v, &s0->pose.position.x);
         D_01B00B84 = 0x80;
     }
     s0->pose.angles[0] = 0;

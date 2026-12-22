@@ -34,10 +34,10 @@ static __inline__ void init_resources(int id, void **block0, int *id_slot)
 
 int func_01B00A90(int a0) {
     init_resources(a0, &D_01B00404, &D_01B00420);
-    func_002B4980(D_01B01820);
+    op_oef2_set2(D_01B01820);
     D_01B0042C = P8ParticleConfig(D_01B0041C, 0);
-    func_002678E0(D_01B0042C, D_01B00040);
-    func_00267A68(&D_01B00430, D_01B0042C, D_01B00404, 0x80000);
+    _pppInitData(D_01B0042C, D_01B00040);
+    pppInitEnv(&D_01B00430, D_01B0042C, D_01B00404, 0x80000);
     BindParticleResources(&D_01B00430, D_01B0042C);
     func_01B013C0(D_01B00538, D_01B003E0, 1);
     return 1;

@@ -206,7 +206,7 @@ void MsSubPoint(float *dst, float *a, float *b)
                      : "memory");
 }
 
-void func_001AC400(Vec4 *dst, const Vec4 *matrix, const Vec4 *translation)
+void MsApplyMatrixTrans(Vec4 *dst, const Vec4 *matrix, const Vec4 *translation)
 {
     msLoadBasis(matrix);
     __asm__ volatile("lqc2     $vf12, 0(%0)\n"
@@ -769,7 +769,7 @@ float frnd(void) {
     return v.f;
 }
 
-int func_001ACF10(void) {
+int MsRndClock(void) {
     int v;
 
     /* DEBT(TYPE): TkGetTotalSyncVCounter returns s64; this caller was compiled against an int prototype */

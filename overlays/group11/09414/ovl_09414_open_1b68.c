@@ -13,7 +13,7 @@ extern char D_01B02BD0[];
 extern char D_01B02BE0[];
 extern char D_01B02BF0[];
 
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 
 extern int func_01B01EB0(char *, ...);
 extern void func_01B01F08(char *, ...);
@@ -26,24 +26,24 @@ int func_01B01B68(void)
     if (D_01B00448 == 0) {
         return 0;
     }
-    D_006A3BCC = D_01B00464;
+    g_pppPacketPtr = D_01B00464;
     D_01B0046C = D_01B00468;
-    if (func_0014AA50(0) != 0) {
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B01F48(0x20, 0x1A);
         func_01B01F08(D_01B02BC0, D_01B00730);
         func_01B02880(&D_01B00730);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B01F48(0x20, 0x1B);
         func_01B01F08(D_01B02BD0, D_01B00840);
         func_01B02880(&D_01B00840);
     }
-    if (func_0014AA50(2) != 0) {
+    if (AtelGetEffectFlag(2) != 0) {
         func_01B01F48(0x20, 0x1C);
         func_01B01F08(D_01B02BE0, D_01B00950);
         func_01B02880(&D_01B00950);
     }
-    if (func_0014AA50(3) != 0) {
+    if (AtelGetEffectFlag(3) != 0) {
         func_01B029D8(&D_01B00730);
         func_01B029D8(&D_01B00840);
         func_01B029D8(&D_01B00950);

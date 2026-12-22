@@ -7,7 +7,7 @@ extern s32 D_01B00590[];
 extern s32 D_01B181CC;
 
 extern void func_01B12238(void *);
-extern float func_001B6410(s32);
+extern float MsGetChrWidth(s32);
 extern void func_01B127C8(void *);
 extern void func_01B0D430(void *);
 extern void func_01B0D730(void *);
@@ -53,7 +53,7 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
     effect->scale.v.x = 1.0f;
     effect->scale.v.y = 1.0f;
     effect->scale.v.z = 1.0f;
-    effect->scale.v.w = func_001B6410(lead->animation) * 0.1f * 0.4f;
+    effect->scale.v.w = MsGetChrWidth(lead->animation) * 0.1f * 0.4f;
 
     {
         void **p = &args[P6_SECOND];
@@ -97,7 +97,7 @@ void func_01B0BAA8(SideEffect *effect, EgoPairActor *lead, EgoPairActor *actor, 
         effect->shared.offset.y = 1.0f;
         effect->shared.offset.x = 100.0f;
         effect->shared.offset.z = 5.0f;
-        func_00282060(buffer, 2, 0x40);
+        KeThResHd_Init(buffer, 2, 0x40);
 
         {
             void **p = args;

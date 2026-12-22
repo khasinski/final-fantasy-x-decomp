@@ -45,7 +45,7 @@ void func_01B08660(register Msg8660 *s0)
         float f38;
         float f3C;
 
-        func_002DD020(v10, &p->vx, &n->vx);
+        sceVu0AddVector(v10, &p->vx, &n->vx);
         f38 = v10[1] - n->f3C;
         if (0.0f < f38) {
             f34 = n->f30;
@@ -62,7 +62,7 @@ void func_01B08660(register Msg8660 *s0)
             n->vz = n->vz * f34;
             n->h44++;
         }
-        func_002DD0B0(&p->vx, v10);
+        sceVu0CopyVector(&p->vx, v10);
         n->vy = n->vy + n->f38;
         n->h46++;
         if ((float)(n->h46 + 1) >= n->f40) {

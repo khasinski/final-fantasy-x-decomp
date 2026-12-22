@@ -19,8 +19,8 @@ void ovl_09644_1578(void)
     Ovl09644Work_1578 *w = D_01B08A90;
     ColorTrack *s0;
 
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     func_01B08090(w->fE40, 1, 0, 1.0f, 0.3f);
     s0 = &w->ce0;
     s0->start[3] = 0x80;

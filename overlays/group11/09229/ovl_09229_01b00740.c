@@ -11,7 +11,7 @@ s32 ovl_09229_01b00740(s32 arg0) {
     D_01D01C04 = MsGetEff2Chr(arg0);
     targets = MsGetTargetList(D_01B01A30, &D_01D01C0C);
     D_01D01C08 = MsGetChrHandle(D_01D01C04);
-    D_01D01ED0 = (s32)((func_001102F8(D_01D01C08) * 32768.0f) / 3.14159274f);
+    D_01D01ED0 = (s32)((Ch_GetDir(D_01D01C08) * 32768.0f) / 3.14159274f);
 
     for (i = 0; i < D_01D01C0C; i++) {
         SceneTarget *t = &D_01D01C10[i];
@@ -30,33 +30,33 @@ s32 ovl_09229_01b00740(s32 arg0) {
     *(u_long128 *)D_01D01DD0[3] = 0;
     D_01D01DC0[3] = 1.0f;
     D_01D01DD0[3][3] = 1.0f;
-    func_002DD068(D_01D01DD0[0], D_01D01DD0[0], 100.0f);
-    func_002DD068(D_01D01DD0[1], D_01D01DD0[1], 100.0f);
-    func_002DD068(D_01D01DD0[2], D_01D01DD0[2], 100.0f);
+    sceVu0ScaleVector(D_01D01DD0[0], D_01D01DD0[0], 100.0f);
+    sceVu0ScaleVector(D_01D01DD0[1], D_01D01DD0[1], 100.0f);
+    sceVu0ScaleVector(D_01D01DD0[2], D_01D01DD0[2], 100.0f);
 
-    func_0026BE48(m00, 0);
-    func_002DCE38(D_01D01E10, D_01D01DD0, m00);
+    pppGetRotMatrixY(m00, 0);
+    sceVu0MulMatrix(D_01D01E10, D_01D01DD0, m00);
     *(u_long128 *)D_01D01E10[3] = *(u_long128 *)D_01D01DC0;
     D_01D01E10[3][1] -= 25.0f;
 
-    func_0026BE48(m00, 0);
-    func_002DCE38(D_01D01E50, D_01D01DD0, m00);
+    pppGetRotMatrixY(m00, 0);
+    sceVu0MulMatrix(D_01D01E50, D_01D01DD0, m00);
     v40[0] = 50.0f;
     v40[1] = 0.0f;
     v40[2] = -50.0f;
     v40[3] = 1.0f;
-    func_002DCE08(v50, D_01D01DD0, v40);
-    func_002DD020(D_01D01E50[3], D_01D01DC0, v50);
+    sceVu0ApplyMatrix(v50, D_01D01DD0, v40);
+    sceVu0AddVector(D_01D01E50[3], D_01D01DC0, v50);
     D_01D01E50[3][3] = 1.0f;
 
-    func_0026BE48(m00, 0);
-    func_002DCE38(D_01D01E90, D_01D01DD0, m00);
+    pppGetRotMatrixY(m00, 0);
+    sceVu0MulMatrix(D_01D01E90, D_01D01DD0, m00);
     v40[0] = -50.0f;
     v40[1] = 0.0f;
     v40[2] = -50.0f;
     v40[3] = 1.0f;
-    func_002DCE08(v50, D_01D01DD0, v40);
-    func_002DD020(D_01D01E90[3], D_01D01DC0, v50);
+    sceVu0ApplyMatrix(v50, D_01D01DD0, v40);
+    sceVu0AddVector(D_01D01E90[3], D_01D01DC0, v50);
     D_01D01E90[3][3] = 1.0f;
 
     D_01D01C00 = 0;

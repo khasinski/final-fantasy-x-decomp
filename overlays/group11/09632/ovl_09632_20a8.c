@@ -43,10 +43,10 @@ typedef struct {
 
 extern Ovl09632State_20a8 *D_01B096A0;
 
-extern s32 func_0010D380(void *, int, int);
-extern s32 func_0010D3A8(void *, int, int);
-extern void func_0010D4D8(void *, int);
-extern void func_00173650(void *);
+extern s32 Ch_TextureSetImageBase(void *, int, int);
+extern s32 Ch_TextureSetClutBase(void *, int, int);
+extern void Ch_TextureLoadClut(void *, int);
+extern void yiSetBackColor(void *);
 
 extern void func_01B03C80(int, void *);
 extern void func_01B04200(int, void *, void *);
@@ -90,7 +90,7 @@ void func_01B02198(void)
     s->sub130.trans.f[1] = s->vecC10[1];
     s->sub000.trans.f[1] = s->vecC10[1];
     func_01B04828(buf);
-    func_00173650(buf);
+    yiSetBackColor(buf);
 }
 
 void func_01B02230(P8Task *task)
@@ -158,10 +158,10 @@ void func_01B02448(void)
 {
     void *p = func_01B02858(1);
 
-    func_0010D380(p, -1, 0x3540);
-    func_0010D3A8(p, -1, 0x3BD0);
+    Ch_TextureSetImageBase(p, -1, 0x3540);
+    Ch_TextureSetClutBase(p, -1, 0x3BD0);
     func_0010D4A0(p, -1);
-    func_0010D4D8(p, -1);
+    Ch_TextureLoadClut(p, -1);
 }
 
 void func_01B024A8(void)

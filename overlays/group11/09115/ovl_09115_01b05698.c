@@ -427,7 +427,7 @@ again:
             EgoNdPart *p42f0;
             s32 i;
 
-            func_001C5E90(D_01B006A8, -5, 0);
+            MsSetDamage(D_01B006A8, -5, 0);
             e0 = &D_01B02EE0[0];
             orbit = &D_01B04BF0;
             p2ca0 = D_01B02CA0;
@@ -438,9 +438,9 @@ again:
             p6_cfa0(e0, D_01B00A88);
             e1 = e0 + 1;
             p6_9270(p2ca0, &e0->v.x);
-            func_002DCEC8(vec, orbit->axisX);
-            func_002DD068(vec, vec, 5.0f);
-            func_002DD020(&e0->v.x, &e0->v.x, vec);
+            sceVu0Normalize(vec, orbit->axisX);
+            sceVu0ScaleVector(vec, vec, 5.0f);
+            sceVu0AddVector(&e0->v.x, &e0->v.x, vec);
             e0->v.w = 1.0f;
             p6_cfa0_after(e1, D_01B00A88, &e0->v.w);
             {
@@ -515,7 +515,7 @@ again:
                     func_01B10EF0(p);
                 }
             }
-            func_0014D3F0(7, 1, op_oef2_a_get(D_01B00690, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00690, 5, 0));
 
             for (i = 0; i < 8; i++, p42f0++) {
                 p6_118f0(p42f0);

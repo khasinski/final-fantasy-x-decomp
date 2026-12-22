@@ -24,8 +24,8 @@ typedef struct S7110A0 {
     S7110Sub sub;
 } S7110A0;
 
-void func_002B56D8(void *mat, void *a1, void *a2);
-float func_002B3DB0(float f);
+void op_mul_m(void *mat, void *a1, void *a2);
+float op_random(float f);
 void func_01B06CA8(void *a0, float *a1, float *a2);
 
 /* INLINE_ASM: Load the 4x4 projection matrix into VU0 ($vf24-$vf27) and transform all mesh
@@ -81,7 +81,7 @@ void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf
             u8 *vsrc = (u8 *)mesh + mesh->u08;
             P3MeshGroup *group;
 
-            func_002B56D8(mat, a3, sub->p04);
+            op_mul_m(mat, a3, sub->p04);
             {
                 /* DEBT(REG): original loads unused scratchpad base 0x70003F00 into a1 before VU0 transform. */
                 register u32 spr __asm__("$5") = 0x70003F00;
@@ -157,11 +157,11 @@ void func_01B07110(S7110A0 *a0, P3FadePool *a1, void *a2, void *a3, float (*vbuf
                                     s32 k;
                                     for (k = 0; k < 8; k++) {
                                         float r2;
-                                        f = func_002B3DB0(4.0f);
+                                        f = op_random(4.0f);
                                         vec1[0] = ent->center[0] + f;
                                         vec1[1] = ent->center[1] + f;
                                         vec1[2] = ent->center[2] + f;
-                                        r2 = func_002B3DB0(16.0f) + -20.0f;
+                                        r2 = op_random(16.0f) + -20.0f;
                                         vec2[0] = 0.0f;
                                         vec2[2] = 0.0f;
                                         vec2[1] = r2;

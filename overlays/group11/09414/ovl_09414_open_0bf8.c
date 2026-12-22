@@ -6,8 +6,8 @@ extern Slot80 D_01B005B0[];
 
 void func_01B00BF8(Slot80 *p)
 {
-    D_006A3924 = &D_01B00478;
-    func_00267658(p, 0x1000, D_01B00474->parts[3], 1);
+    g_PppCurrentHeapMgr = &D_01B00478;
+    _pppStartPart(p, 0x1000, D_01B00474->parts[3], 1);
     if (p - D_01B005B0 == 0) {
         p->pose.position.x = 20.4126263f;
         p->pose.position.y = -35.9432526f;

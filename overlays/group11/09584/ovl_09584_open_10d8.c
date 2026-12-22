@@ -28,7 +28,7 @@ void func_01B010D8(struct Chr **p)
 int func_01B01118(void)
 {
     func_01B023F0(D_01B027A0, D_01B00D60);
-    func_00173A90(1);
+    yiRenderDisable(1);
     return 1;
 }
 
@@ -40,13 +40,13 @@ int func_01B01150(void)
 int func_01B01158(void)
 {
     func_01B023F0(D_01B027B0, D_01B00D60);
-    func_00173A70(1);
+    yiRenderEnable(1);
     return 1;
 }
 
 void func_01B01190(void *arg0, void *arg1)
 {
-    D_006A3BCC = D_01B00910;
+    g_pppPacketPtr = D_01B00910;
     func_01B02558(D_01B00DA0);
 }
 
@@ -55,8 +55,8 @@ int func_01B011B0(Slot80 *p)
     int i;
 
     func_01B023F0(D_01B027A0, D_01B00D60);
-    D_006A3924 = &D_01B00928;
-    func_00267658(p, 0x1000, D_01B00920->parts[6], 1);
+    g_PppCurrentHeapMgr = &D_01B00928;
+    _pppStartPart(p, 0x1000, D_01B00920->parts[6], 1);
     p->pose.position.x = 0.200000003f;
     p->pose.position.y = -30.3999977f;
     p->pose.position.z = 139.0f;
@@ -68,7 +68,7 @@ int func_01B011B0(Slot80 *p)
     p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.175595999f;
     p->pose.scale[3] = 1.0f;
     for (i = 0; i < 9; i++) {
-        func_0010C790(D_01B00D68[i], 1);
+        Ch_DrawSetSituation(D_01B00D68[i], 1);
     }
     return 1;
 }
@@ -78,14 +78,14 @@ int func_01B012C0(Slot80 *p)
     func_002DA610(0, 0);
     func_002B2730(0);
     func_002675B0(p);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B00928;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00928;
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        func_00103788(1);
+        Ch_DrawMainSituation(1);
         return 0;
     }
-    func_00103788(1);
+    Ch_DrawMainSituation(1);
     return 1;
 }
 
@@ -95,9 +95,9 @@ int func_01B01380(Slot80 *p)
 
     func_01B023F0(D_01B027C8, D_01B00D60);
     for (i = 0; i < 9; i++) {
-        func_0010C790(D_01B00D68[i], 0);
+        Ch_DrawSetSituation(D_01B00D68[i], 0);
     }
-    D_006A3924 = &D_01B00928;
+    g_PppCurrentHeapMgr = &D_01B00928;
     func_00267530(p);
     return 1;
 }
@@ -106,8 +106,8 @@ int func_01B01410(Slot80 *p)
 {
     func_01B023F0(D_01B027E0, D_01B00D60);
     if (p - D_01B00C60 == 0) {
-        D_006A3924 = &D_01B00928;
-        func_00267658(p, 0x1000, D_01B00920->parts[3], 1);
+        g_PppCurrentHeapMgr = &D_01B00928;
+        _pppStartPart(p, 0x1000, D_01B00920->parts[3], 1);
         p->pose.position.x = -0.799998999f;
         p->pose.position.y = -1.99999702f;
         p->pose.position.z = 135.0f;
@@ -119,8 +119,8 @@ int func_01B01410(Slot80 *p)
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.0985959992f;
         p->pose.scale[3] = 1.0f;
     } else {
-        D_006A3924 = &D_01B00928;
-        func_00267658(p, 0x1000, D_01B00920->parts[4], 1);
+        g_PppCurrentHeapMgr = &D_01B00928;
+        _pppStartPart(p, 0x1000, D_01B00920->parts[4], 1);
         p->pose.position.x = -0.799998999f;
         p->pose.position.y = -35.3996506f;
         p->pose.position.z = 135.0f;

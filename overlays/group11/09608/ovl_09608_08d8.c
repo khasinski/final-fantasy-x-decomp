@@ -31,7 +31,7 @@ extern u8 *g_ptr_4ae4;
 extern u8 g_buf_a130[];
 extern u8 g_buf_01B39900[];
 
-extern s32 func_001B6508(s32);
+extern s32 MsGetChrStatDeath(s32);
 
 extern s32 func_01B00F00(s32);
 extern float func_01B01028(s32);
@@ -84,7 +84,7 @@ int func_01B008D8(void)
 
     for (i = 0; i < 3; i++) {
         who = g_tbl_0040[i];
-        if (func_001B6508(func_01B00F00(who)) == 0) {
+        if (MsGetChrStatDeath(func_01B00F00(who)) == 0) {
             g_arr_45c8[i] = g_tbl_0488[i];
             func_01B02B38(who, &g_arr_4568[i], g_data_0498);
             switch (who) {

@@ -160,7 +160,7 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
         BtlChr *c = MsGetChr(slot);
         spd[slot] = c->params.statusTurns[BTL_HASTE];
         slw[slot] = c->params.statusTurns[BTL_SLOW];
-        if (c->participation.bytes.active != 0 && c->ctbListOn != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> 2) & 1)) {
+        if (c->participation.bytes.active != 0 && c->ctbListOn != 0 && c->condition.bytes.death == 0 && !((c->params.statusFlags >> BTL_ST_STONE) & 1)) {
             ctb[slot] = c->params.ctb;
         } else {
             ctb[slot] = -1;
@@ -217,8 +217,8 @@ CtbListEntry *MsGetCTBlist(s32 *out_cnt)
     return g_BtlCtbList;
 }
 
-int func_001BB140(BtlChr *c) {
-    if (FFXGetLang() == 0 && func_001BD360() == 0 && c->fA95 != 0) {
+int MsCheckRamChrNameConvert(BtlChr *c) {
+    if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0 && c->fA95 != 0) {
         return -1;
     }
     return 0;
@@ -226,7 +226,7 @@ int func_001BB140(BtlChr *c) {
 
 void *MsGetRamChrName(int id) {
     BtlChr *c = MsGetChr(id);
-    if (func_001BB140(c) != 0) {
+    if (MsCheckRamChrNameConvert(c) != 0) {
         Atel_NameFromLang1(c->params.name, c->params.displayName);
         return c->params.displayName;
     }

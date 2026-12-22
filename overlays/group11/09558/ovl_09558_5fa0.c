@@ -2,9 +2,9 @@
 
 #include "ovl_resident.h"
 #include "externs.h"
-extern u8 *func_002B7BE8(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
+extern u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
 
-extern void func_0010D4D8(struct Chr *, s32);
+extern void Ch_TextureLoadClut(struct Chr *, s32);
 extern void func_01B06250(void *);
 
 typedef struct {
@@ -40,13 +40,13 @@ void func_01B05FA0(EgoIter *visit) {
                     register DrawFrame_09558 *base __asm__("$29") = &frame;
                     /* DEBT(FAKE): Keep the stack base live across the character call so the positions address is recomputed. */
                     __asm__("" : "+r"(base));
-                    func_0010D4D8(draw->source->character, -1);
+                    Ch_TextureLoadClut(draw->source->character, -1);
 
                     frame.colors[0][0] = 255.0f;
                     frame.colors[0][1] = 192.0f;
                     frame.colors[0][2] = 128.0f;
                     frame.colors[0][3] = 1.0f;
-                    func_002DD0B0(base->positions, &draw->light->v);
+                    sceVu0CopyVector(base->positions, &draw->light->v);
                 }
 
                 pkt.x1C = 0;
@@ -56,7 +56,7 @@ void func_01B05FA0(EgoIter *visit) {
                 pkt.v = 0;
                 pkt.drawId = 0x44;
                 frame.positions[3] = 0.035f;
-                pkt.packetStart = D_00303550;
+                pkt.packetStart = g_SgPacketPtr;
                 pkt.color = draw->color;
                 frame.colors[1][3] = 0.0f;
                 frame.colors[1][2] = 0.0f;
@@ -73,7 +73,7 @@ void func_01B05FA0(EgoIter *visit) {
                 pkt.points = 0;
                 pkt.x3C = 0;
                 pkt.x40 = 0;
-                func_002DCE38(frame.matrix, D_01B00B40, draw->transform->mA0);
+                sceVu0MulMatrix(frame.matrix, D_01B00B40, draw->transform->mA0);
 
                 pkt.lightColors = frame.colors;
                 pkt.lightPositions = frame.positions;
@@ -86,7 +86,7 @@ void func_01B05FA0(EgoIter *visit) {
                     pkt.lightLevel = draw->lightLevel;
                     pkt.packet = packet;
                 }
-                D_01B00048 = func_002B7BE8(draw->model, nodeRequest(&pkt), draw->transform->mA0, 0, 0);
+                D_01B00048 = op1_mdc_draw(draw->model, nodeRequest(&pkt), draw->transform->mA0, 0, 0);
             }
             if (draw->flags & RESTORE_CHARACTER) {
                 detach[0] = draw;

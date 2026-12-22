@@ -3,18 +3,18 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern P8PppMgr *D_006A3924;
-extern float D_006A3930[4][4];
-extern float D_006A3970[4][4];
-extern float D_006A39B0[4][4];
-extern float D_006A3A70[4][4];
-extern float D_006A3AB0[4][4];
-extern float D_006A3BB0[4];
-extern s32 D_006A3BC4;
-extern u8 *D_006A3BCC;
+extern P8PppMgr *g_PppCurrentHeapMgr;
+extern float g_pppWorldMatrix[4][4];
+extern float g_pppCameraMatrix[4][4];
+extern float g_pppWorldViewMatrix[4][4];
+extern float g_pppScreenMatrix[4][4];
+extern float g_pppWorldScreenMatrix[4][4];
+extern float g_pppChrScale[4];
+extern s32 g_pppUpdatePaused;
+extern u8 *g_pppPacketPtr;
 
-extern void func_002DD3C0(float *, float *, float *);
-extern void func_002DD948(float *, float *);
+extern void sceVu0RotMatrix(float *, float *, float *);
+extern void sceVu0CopyVectorXYZ(float *, float *);
 extern void func_01B06120(float *, float *);
 extern void func_01B06B30(P8SoundSequence *);
 extern void func_01B06CE0(P8SoundSequence *, float *);
@@ -35,19 +35,19 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
     list = &manager->list;
     /* DEBT(ORDER): Keep the cursor reset before the simulation flag store. */
     *(P8Node **)&list->links.iter.cur = *(P8Node **)&manager->list.links.iter.head;
-    D_006A3BC4 = 1;
+    g_pppUpdatePaused = 1;
     count = 0;
-    if (func_00116068() != 0) {
-        D_006A3BC4 = 0;
+    if (Sg_GetCurExecFrames() != 0) {
+        g_pppUpdatePaused = 0;
     }
-    D_006A3924 = manager;
+    g_PppCurrentHeapMgr = manager;
     if (packet != 0) {
-        D_006A3BCC = packet;
+        g_pppPacketPtr = packet;
     }
 
-    func_01B06120(&D_006A3A70[0][0], &D_006A3970[0][0]);
+    func_01B06120(&g_pppScreenMatrix[0][0], &g_pppCameraMatrix[0][0]);
     id_p = &id_mat[0][0];
-    func_002DD128(id_p);
+    sceVu0UnitMatrix(id_p);
 
     while ((cur = func_01B07D88(list)) != 0) {
         if (cur->flags & 0x8000) {
@@ -56,7 +56,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
                     Slot80 *slot = (Slot80 *)cur;
                     s32 ret;
 
-                    if (func_00116068() != 0) {
+                    if (Sg_GetCurExecFrames() != 0) {
                         if (cur->on_tick != 0) {
                             cur->on_tick(cur);
                         }
@@ -67,7 +67,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
 
                     switch (cur->mode) {
                     case 1:
-                        func_002DD3C0(&mat[0][0], id_p, cur->rot.f);
+                        sceVu0RotMatrix(&mat[0][0], id_p, cur->rot.f);
                         break;
                     case 2:
                         MMI_COPY_VEC_A3(mat[0], cur->basis.matrix[0]);
@@ -81,30 +81,30 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
                         MMI_COPY_SQ_A3(mat[3]);
                         break;
                     default:
-                        func_002DD1C8(&mat[0][0], id_p, cur->rot.f[2]);
-                        func_002DD270(&mat[0][0], &mat[0][0], cur->rot.f[0]);
-                        func_002DD318(&mat[0][0], &mat[0][0], cur->rot.f[1]);
+                        sceVu0RotMatrixZ(&mat[0][0], id_p, cur->rot.f[2]);
+                        sceVu0RotMatrixX(&mat[0][0], &mat[0][0], cur->rot.f[0]);
+                        sceVu0RotMatrixY(&mat[0][0], &mat[0][0], cur->rot.f[1]);
                         break;
                     }
 
-                    func_002DCE08(vec, &mat[0][0], cur->offset.f);
-                    func_002DD998(mat[0], mat[0], cur->scale.f[0]);
-                    func_002DD998(mat[1], mat[1], cur->scale.f[1]);
-                    func_002DD998(mat[2], mat[2], cur->scale.f[2]);
+                    sceVu0ApplyMatrix(vec, &mat[0][0], cur->offset.f);
+                    sceVu0ScaleVectorXYZ(mat[0], mat[0], cur->scale.f[0]);
+                    sceVu0ScaleVectorXYZ(mat[1], mat[1], cur->scale.f[1]);
+                    sceVu0ScaleVectorXYZ(mat[2], mat[2], cur->scale.f[2]);
                     mat[3][0] = cur->trans.f[0] + vec[0];
                     mat[3][1] = cur->trans.f[1] + vec[1];
                     mat[3][2] = cur->trans.f[2] + vec[2];
-                    func_002DD948(cur->position.f, mat[3]);
-                    func_002DD0C0(&D_006A3930[0][0], &mat[0][0]);
+                    sceVu0CopyVectorXYZ(cur->position.f, mat[3]);
+                    sceVu0CopyMatrix(&g_pppWorldMatrix[0][0], &mat[0][0]);
                     if (cur->slotCallbacks != 0) {
                         g_pppSlotCallbackTable = cur->slotCallbacks;
                     }
-                    MMI_COPY_VEC_A3(D_006A3BB0, cur->color.f);
-                    func_002DCE38(&D_006A39B0[0][0], &D_006A3970[0][0], &D_006A3930[0][0]);
-                    func_002DCE38(&D_006A3AB0[0][0], &D_006A3A70[0][0], &D_006A39B0[0][0]);
+                    MMI_COPY_VEC_A3(g_pppChrScale, cur->color.f);
+                    sceVu0MulMatrix(&g_pppWorldViewMatrix[0][0], &g_pppCameraMatrix[0][0], &g_pppWorldMatrix[0][0]);
+                    sceVu0MulMatrix(&g_pppWorldScreenMatrix[0][0], &g_pppScreenMatrix[0][0], &g_pppWorldViewMatrix[0][0]);
 
                     if (!(cur->flags & 0x4000)) {
-                        D_006A3924 = manager;
+                        g_PppCurrentHeapMgr = manager;
                         ret = func_00267FA0(slot, PARTICLE_STEP_CALLBACKS);
                     } else {
                         cur->flags &= ~0x4000;
@@ -112,15 +112,15 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
                     }
 
                     if (ret == 1) {
-                        D_006A3924 = manager;
+                        g_PppCurrentHeapMgr = manager;
                         func_00267530(slot);
                         cur->flags &= ~0x8000;
                         func_01B07BF8(list, cur);
                     } else if (cur->partCallbacks != 0) {
-                        func_00268610(slot, cur->partCallbacks, cur);
+                        pppCallObjectCallbacks(slot, cur->partCallbacks, cur);
                     }
 
-                    if (func_00116068() != 0) {
+                    if (Sg_GetCurExecFrames() != 0) {
                         if (cur->attachment != 0) {
                             func_01B06CE0(cur->attachment, mat[3]);
                             func_01B06B30(cur->attachment);
@@ -128,7 +128,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
                         cur->frame++;
                     }
                 } else {
-                    if (func_00116068() != 0) {
+                    if (Sg_GetCurExecFrames() != 0) {
                         cur->delay--;
                     }
                 }

@@ -1,19 +1,19 @@
     particle = scene->emitter.particles;
     for (i = 0; i < 18; i++, particle++) {
         entry = MESH_MODEL_ENTRY(MESH_MODEL_TABLE, i + MESH_FIRST_MODEL);
-        func_002DD128(&mtx[0][0]);
+        sceVu0UnitMatrix(&mtx[0][0]);
         MESH_ROTATE(&mtx[0][0], particle->angles);
-        func_002DCE38(&mtx[0][0], scene->emitter.matrix[0], &mtx[0][0]);
+        sceVu0MulMatrix(&mtx[0][0], scene->emitter.matrix[0], &mtx[0][0]);
         /* Compensate for rotation about the mesh centroid before applying displacement. */
-        func_002DCE08(rotatedCenter, &mtx[0][0], particle->offset);
-        func_002DCE08(mtx[3], scene->emitter.matrix[0], particle->offset);
+        sceVu0ApplyMatrix(rotatedCenter, &mtx[0][0], particle->offset);
+        sceVu0ApplyMatrix(mtx[3], scene->emitter.matrix[0], particle->offset);
 
         __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
         __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(rotatedCenter) : "memory");
         __asm__ volatile("vsub.xyz $vf1, $vf1, $vf2");
         __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
 
-        func_002DD998(mtx[3], mtx[3], 0.045f);
+        sceVu0ScaleVectorXYZ(mtx[3], mtx[3], 0.045f);
 
         __asm__ volatile("lqc2 $vf1, 0(%0)" : : "r"(mtx[3]) : "memory");
         __asm__ volatile("lqc2 $vf2, 0(%0)" : : "r"(scene->emitter.position) : "memory");

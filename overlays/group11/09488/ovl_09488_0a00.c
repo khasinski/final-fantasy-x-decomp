@@ -57,7 +57,7 @@ int ovl_09488_0a00(void)
     for (i = 0; i < g_ovl_dat_0608.total; i++, ctx++, delay += 35) {
         int id = ids[i];
         int mode = 7;
-        float scale = (func_002B3DF8(0.2f) + 1.0f) * 0.4f;
+        float scale = (op_random_p(0.2f) + 1.0f) * 0.4f;
         int kind = fn_ovl_15e8(id);
         int *tp = g_ovl_dat_05a8;
         P8HitSound *hit;

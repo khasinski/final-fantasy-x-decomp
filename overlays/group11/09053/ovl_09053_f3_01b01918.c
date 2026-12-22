@@ -15,7 +15,7 @@ void func_01B01918(int idx, float *pos)
         }
     }
     h = func_01B01630(idx);
-    if (func_00110818(h) == 0) {
+    if (Ch_GetGravMode(h) == 0) {
         Ch_SetPos3(h, pos[0], pos[1], pos[2]);
     } else {
         Ch_SetPos(h, pos[0], pos[2]);

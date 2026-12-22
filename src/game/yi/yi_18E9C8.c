@@ -45,7 +45,7 @@ int Native_805c_VideoAtEndSet(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_805d_MapPartAnimeResetAll(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int i;
 
-    func_0026A958();
+    pppFpRestartAll();
     for (i = 0; i < Yn_MapPartCount(); i++) {
         Yn_MapPartAnimeSetFrame(i, 0);
     }

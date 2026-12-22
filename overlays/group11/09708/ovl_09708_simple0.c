@@ -8,7 +8,7 @@ int func_01B02430(char *fmt, ...);
 int func_01B010A8(Slot80 *p)
 {
     func_01B02430(D_01B027D8, D_01B00C30);
-    D_006A3924 = &D_01B00678;
+    g_PppCurrentHeapMgr = &D_01B00678;
     _pppAllFreePObject(p);
     return 1;
 }

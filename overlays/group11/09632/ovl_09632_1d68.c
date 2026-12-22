@@ -22,7 +22,7 @@ void func_01B01D68(void)
 
     o->pC4 = p;
     o->b15 = 0x20;
-    func_00110648(p, 0);
+    Ch_EnClip(p, 0);
     {
         int v = 2;
         o->w04 = v;

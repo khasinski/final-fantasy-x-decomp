@@ -31,14 +31,14 @@ int func_01B00DB0(Slot80 *arg)
     arg->pose.scale[3] = 1.0f;
     func_00107378(D_01B008B0, m0);
     func_01B01760(m1, 1000.0f);
-    func_002DCE38(m0, m0, m1);
-    func_002DD0B0(m0[3], D_01B008C0);
+    sceVu0MulMatrix(m0, m0, m1);
+    sceVu0CopyVector(m0[3], D_01B008C0);
     func_01B02A18(m0, 10.0f);
     func_01B01760(m1, D_01B00724);
-    func_002DCE38(m0, m0, m1);
-    func_002DD0C0(D_006A3930, m0);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+    sceVu0MulMatrix(m0, m0, m1);
+    sceVu0CopyMatrix(g_pppWorldMatrix, m0);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     SelectParticleHeap(&D_01B00768);
     return func_00267FA0(arg, PARTICLE_STEP_CALLBACKS) == 0;
 }

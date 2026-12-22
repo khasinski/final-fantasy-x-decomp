@@ -48,7 +48,7 @@ void ovl_09249_1068(void)
     id = func_01B02D00(12308);
     s0->b15 = 32;
     s0->pC4 = id;
-    func_00110648(id, 0);
+    Ch_EnClip(id, 0);
     {
         s32 next = s0->w04;
         s1->w3D0 = 0;
@@ -80,19 +80,19 @@ void ovl_09249_11b8(void)
     if (s0 != 0) {
         func_01B053E0(&s0->animation, func_002B49A0(D_01B0BA10, 9, 0));
         MMI_COPY_VEC_A3(&s0->pos, &s1->vec3E0);
-        s0->pos[0] += func_002B3DB0(4.0f);
-        s0->pos[1] += func_002B3DB0(4.0f);
-        s0->pos[2] += func_002B3DB0(4.0f);
-        s0->velocity[0] = func_002B3DB0(0.001f);
-        s0->velocity[1] = -func_002B3DF8(0.001f);
-        s0->velocity[2] = func_002B3DB0(0.001f);
+        s0->pos[0] += op_random(4.0f);
+        s0->pos[1] += op_random(4.0f);
+        s0->pos[2] += op_random(4.0f);
+        s0->velocity[0] = op_random(0.001f);
+        s0->velocity[1] = -op_random_p(0.001f);
+        s0->velocity[2] = op_random(0.001f);
         s0->angle = 0.0f;
         s0->acceleration[0] = 0.0f;
-        s0->acceleration[1] = func_002B3DB0(0.005f) + (-0.01f);
+        s0->acceleration[1] = op_random(0.005f) + (-0.01f);
         s0->acceleration[2] = 0.0f;
         s0->accelerationScale = 1.0f;
         {
-            float sz = (func_002B3DB0(0.3f) + 0.7f) * 0.01f;
+            float sz = (op_random(0.3f) + 0.7f) * 0.01f;
             s0->scaleFrame = 0;
             s0->life = 24;
             s0->colorDuration = 24;

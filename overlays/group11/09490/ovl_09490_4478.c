@@ -5,7 +5,7 @@
 
 #include "ovl_resident.h"
 #include "p1_overlay.h"
-extern float func_00110AF0(void *);
+extern float Ch_GetDataScale(void *);
 typedef float Mtx4[4][4];
 
 extern float Ch_GetScaleX(void *);
@@ -55,8 +55,8 @@ void func_01B04478(float *angles, float *position, s32 alpha) {
     draw.lightLevel = 0;
 
     ch = func_01B03CD8();
-    func_002DD128(mtx0);
-    s = func_00110AF0(ch) * 0.001f;
+    sceVu0UnitMatrix(mtx0);
+    s = Ch_GetDataScale(ch) * 0.001f;
     mtx0[0][0] = mtx0[1][1] = mtx0[2][2] = s;
     mtx0[0][0] *= Ch_GetScaleX(ch);
     mtx0[1][1] *= Ch_GetScaleY(ch);
@@ -66,8 +66,8 @@ void func_01B04478(float *angles, float *position, s32 alpha) {
     MMI_COPY_VEC_A3(mtx0[3], position);
 
     func_01B06120(mtx2, mtx3);
-    func_002DCE38(mtx1, mtx3, mtx0);
-    func_002DCE38(mtx1, mtx2, mtx1);
+    sceVu0MulMatrix(mtx1, mtx3, mtx0);
+    sceVu0MulMatrix(mtx1, mtx2, mtx1);
     func_01B062D0(mtx4);
     func_01B062A0(mtx5);
 
@@ -79,7 +79,7 @@ void func_01B04478(float *angles, float *position, s32 alpha) {
     Ch_TextureSetImageBase(ch, -1, 0x3C00);
     Ch_TextureSetClutBase(ch, -1, 0x2EE0);
     Ch_TextureLoadImage(ch, -1);
-    func_0010D4D8(ch, -1);
+    Ch_TextureLoadClut(ch, -1);
     op1_mdc_draw(D_01B0B39C, mdcRequest(&draw), mtx0, mtx3, mtx2);
     Ch_TextureSetImageBase(ch, -1, -1);
     Ch_TextureSetClutBase(ch, -1, -1);

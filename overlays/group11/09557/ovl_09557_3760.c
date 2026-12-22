@@ -18,7 +18,7 @@ extern void func_01B05548(void *);
 extern void func_01B059A8(void *);
 extern void func_01B0A5E0(void *);
 extern void func_01B0AE18(void *);
-extern float func_001B6410(void *);
+extern float MsGetChrWidth(void *);
 extern void func_01B089E8(void *);
 extern void func_01B08B18(void *);
 extern void func_01B08BF8(void *);
@@ -143,7 +143,7 @@ loop:
             p730 = fp + 0x730;
             *(float *)(fp + 0x66C) = 1.0f;
             p20 = fp + 0x20;
-            func_002DD0B0(p40, p660);
+            sceVu0CopyVector(p40, p660);
 
             {
                 u8 *ta40 = fp + 0xA40;
@@ -278,10 +278,10 @@ loop:
             *(s32 *)(fp + 0x798) = 0;
             *(s32 *)(fp + 0x79C) = 0;
 
-            func_002DD038(p20, p6c0, p660);
-            func_002DCEC8(sp0, p20);
-            func_002DD068(sp0, sp0, func_001B6410(*(void **)(fp + 0x5F4)) * 3.0f);
-            func_002DD038(p20, p20, sp0);
+            sceVu0SubVector(p20, p6c0, p660);
+            sceVu0Normalize(sp0, p20);
+            sceVu0ScaleVector(sp0, sp0, MsGetChrWidth(*(void **)(fp + 0x5F4)) * 3.0f);
+            sceVu0SubVector(p20, p20, sp0);
 
             {
                 u8 *s0 = D_01B00AB0;
@@ -365,7 +365,7 @@ loop:
     case 20:
         *(s32 *)(fp + 0xB58) = 30;
         *(float *)(fp + 0x794) = 0.5f;
-        func_002DD0B0(fp + 0x30, fp + 0x660);
+        sceVu0CopyVector(fp + 0x30, fp + 0x660);
         {
             u8 *s3 = fp + 0xAF0;
             u8 *s2 = fp + 0xA78;

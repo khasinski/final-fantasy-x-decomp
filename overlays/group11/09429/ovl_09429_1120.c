@@ -70,24 +70,24 @@ void ovl_09429_11d8(void)
     func_01B01850(-1, v80, 0);
     v80[1] = vA0[1];
     func_01B04EA0(v90, vA0, v80);
-    func_002DD128(m1);
+    sceVu0UnitMatrix(m1);
     m1[10] = 0.5f;
-    func_002DD318(m1, m1, v90[1]);
+    sceVu0RotMatrixY(m1, m1, v90[1]);
 
     for (i = 0; i < 3; i++) {
         obj = func_01B05F98();
         if (obj == 0) {
             continue;
         }
-        vB0[2] = func_002B3DB0(58.0f);
-        func_002DD128(m0);
-        func_002DD318(m0, m0, func_002B3DB0(3.1415927f));
-        func_002DCE38(m0, m1, m0);
-        func_002DCE08(vC0, m0, vB0);
+        vB0[2] = op_random(58.0f);
+        sceVu0UnitMatrix(m0);
+        sceVu0RotMatrixY(m0, m0, op_random(3.1415927f));
+        sceVu0MulMatrix(m0, m1, m0);
+        sceVu0ApplyMatrix(vC0, m0, vB0);
         func_01B04170(&g_68e0, obj, 0, 0.2f, 0, 0, 0);
-        obj->rot.v.x = func_002B3DB0(0.17453294f);
-        obj->rot.v.y = func_002B3DB0(6.2831855f);
-        obj->rot.v.z = func_002B3DB0(0.17453294f);
+        obj->rot.v.x = op_random(0.17453294f);
+        obj->rot.v.y = op_random(6.2831855f);
+        obj->rot.v.z = op_random(0.17453294f);
         obj->trans.f[0] = vA0[0] + vC0[0];
         obj->trans.f[1] = vA0[1] + vC0[1];
         obj->trans.f[2] = vA0[2] + vC0[2];
@@ -100,8 +100,8 @@ void ovl_09429_1400(P8PObj *obj)
     float m1[16];
 
     func_01B01E10(-1, g_0688[obj->param.chr], m0);
-    func_002DD128(m1);
-    func_002DD1C8(m1, m1, 1.5707964f);
-    func_002DCE38(obj->basis.matrix[0], m0, m1);
+    sceVu0UnitMatrix(m1);
+    sceVu0RotMatrixZ(m1, m1, 1.5707964f);
+    sceVu0MulMatrix(obj->basis.matrix[0], m0, m1);
     MMI_COPY_VEC_A3(obj->trans.f, &m0[12]);
 }

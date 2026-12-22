@@ -7,7 +7,7 @@ extern int D_01B000E0;
 extern float D_01B000F0[3][4], D_01B00120;
 extern void func_01B02450(void *, void *);
 extern u8 *func_01B02810(int);
-extern int func_002DD9F8(void *, void *, void *);
+extern int sceVu0ClipScreen3(void *, void *, void *);
 
 /* Transform a homogeneous point and divide xyz by its projected w. */
 #define PROJECT_POINT(dst, m, src)                                                                 \
@@ -62,13 +62,13 @@ void func_01B03800(void) {
     else if (angle < -3.1415927f)
         angle += 6.2831855f;
     D_01B00120 = angle;
-    func_002DD128(local);
-    func_002DD318(local, local, D_01B00120);
+    sceVu0UnitMatrix(local);
+    sceVu0RotMatrixY(local, local, D_01B00120);
     MMI_COPY_VEC_A3(local[3], actor + 0xA0);
     if (*(s8 *)(actor + 0x18A) == 1)
-        func_002DCE08(local[3], actor, local[3]);
-    func_002DCE38(local, view, local);
-    func_002DCE38(local, projection, local);
+        sceVu0ApplyMatrix(local[3], actor, local[3]);
+    sceVu0MulMatrix(local, view, local);
+    sceVu0MulMatrix(local, projection, local);
     {
         float *p0;
         float *p1;
@@ -96,7 +96,7 @@ void func_01B03800(void) {
             PACK_XYZ(p, dst);
             p++;
         }
-        if (!func_002DD9F8(p0, p1, p2)) {
+        if (!sceVu0ClipScreen3(p0, p1, p2)) {
             sceDmaSend(channel, (void *)0xF0000000U);
             func_002DA610(0, 0);
         }

@@ -41,7 +41,7 @@ u8 *TkMenuGetCommandHelp(int id) {
     return pos;
 }
 
-void func_00249988(int a, int b, int c) {
+void TkMenuDrawShapeXY(int a, int b, int c) {
     u8 *p = g_TkMenuPacketPtr;
     TkDmaTag *tag = (TkDmaTag *)p;
 
@@ -441,7 +441,7 @@ extern char g_TkMenuMainSeqPosGilStr[];
 extern char g_TkMenuMainSeqPosTimeStr[];
 extern char g_TkMenuMainSeqPosGilShape[];
 extern char g_TkMenuMainSeqPosGilShape2[];
-int Math_CosLookup(int a);
+int Math_ExpEaseLookupReverse(int a);
 int func_00242870(void);
 int MenuPlayer_DamageClass2(int ply);
 void TOMkpBaseMesFont(void *a, int b, int c, int d);
@@ -453,7 +453,7 @@ int func_00242468(int ply);
 int TkMenuGetFrameCount(void);
 int TkMenuGetGil(void);
 void TOMenuDrawTimer(u32 val, int x, int y, int c1, int c2);
-int func_001BD360(void);
+int MsGetSaveConfigEnglish(void);
 
 void TkMenuDrawMain(void)
 {
@@ -475,12 +475,12 @@ void TkMenuDrawMain(void)
     g_MenuMainOptionRowStep = 0x20;
     for (i = 0; i < max_ply; i++) {
         if (g_TkMenuMainRowSlide[i] != 0) {
-            int dx = -(Math_CosLookup(g_TkMenuMainRowSlide[i]) << 10) / 0x3000;
+            int dx = -(Math_ExpEaseLookupReverse(g_TkMenuMainRowSlide[i]) << 10) / 0x3000;
             int ply = TkMenuGetPlayerFromIndex2(i);
             s16 py = g_TkMenuMainBaseY + i * g_TkMenuMainRowStep;
 
             if (i < func_00242870()) {
-                func_001F0328(dx + base_x + g_TkMn2MainPlatePos.x, py + g_TkMn2MainPlatePos.y,
+                TODrawBoxXYWHC2(dx + base_x + g_TkMn2MainPlatePos.x, py + g_TkMn2MainPlatePos.y,
                               g_TkMn2MainPlateRect[2], g_TkMn2MainPlateRect[3], g_TkMn2MainPlateColor0, g_TkMn2MainPlateColor1);
             }
             TODrawMenuPlateXYWC2_Rfix(4, 5, dx + base_x, py, plate_w, g_TOChrPlateColor0, g_TOChrPlateColor1);
@@ -503,20 +503,20 @@ void TkMenuDrawMain(void)
                               py + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
             }
             if (g_TkMenuMainCursorPlayer == ply) {
-                func_001FE7F8(0, dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY);
+                TOMakePktShapeCursor(0, dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY);
             }
             if (g_TkMenuMainSwapRows[0] >= 0 && TkMenuGetPlayerFromIndex2(g_TkMenuMainSwapRows[0]) == ply) {
                 if (g_TkMenuMainSwapRows[1] < 0) {
-                    func_001FE7F8(0, dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY);
+                    TOMakePktShapeCursor(0, dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY);
                 } else {
                     if ((TkMenuGetFrameCount() / 2) & 1) {
-                        func_001FE7F8(0, dx + base_x + g_TOChrPlateNameX - 10, py + g_TOChrPlateNameY - 2);
+                        TOMakePktShapeCursor(0, dx + base_x + g_TOChrPlateNameX - 10, py + g_TOChrPlateNameY - 2);
                     }
                     g_TkMenuMainBaseY += 0;
                 }
             }
             if (g_TkMenuMainSwapRows[1] >= 0 && TkMenuGetPlayerFromIndex2(g_TkMenuMainSwapRows[1]) == ply) {
-                func_001FE7F8(0, dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY);
+                TOMakePktShapeCursor(0, dx + base_x + g_TOChrPlateNameX, py + g_TOChrPlateNameY);
             }
         }
     }
@@ -535,7 +535,7 @@ void TkMenuDrawMain(void)
     TOMkpShapePair(0xD8, 0xD9, g_TkMenuMainPlateBX, g_TkMenuMainPlateBY, g_TkMenuMainPlateBW, g_TkMenuMainPlateBColor0, g_TkMenuMainPlateBColor1);
     TOMkpShapeXY(0x27, g_TkMenuMainPlateBX + g_TkMenuMainPlateBIconOfsX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBIconOfsY);
     {
-        u8 *dic = AtelGetSaveDicName(AtelGetPlaceId(), func_001BD360());
+        u8 *dic = AtelGetSaveDicName(AtelGetPlaceId(), MsGetSaveConfigEnglish());
         TkMenuDraw1612Width(dic);
         TODrawPlainTextDefault(dic, g_TkMenuMainPlateBX + g_TkMenuMainPlateBTextOfsX, g_TkMenuMainPlateBY + g_TkMenuMainPlateBTextOfsY);
     }
@@ -676,7 +676,7 @@ extern s16 g_TOMesBoxH;
 extern s32 g_TOMesBoxColor0;
 extern s32 g_TOMesBoxColor1;
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a);
-void func_001FF398(int x, int y, int w, int h, u32 c0, u32 c1);
+void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1);
 void TOMkpBaseMesFontAlpha(void *a, int b, int c, int d, int e);
 
 
@@ -693,14 +693,14 @@ void MenuMain_DrawOptionRow(int idx, int x, int y_unused, int dy_unused, int rat
     int disabled;
 
     TOMakePktBoxXYWHRGBA(x + g_MenuMainCmdWindowX + 4, py + 4, g_TOMesBoxW, g_TOMesBoxH, 0, 0, 0, alpha);
-    func_001FF398(x + g_MenuMainCmdWindowX, py, g_TOMesBoxW, g_TOMesBoxH,
+    TOMkpSheetABoxXYWHC2(x + g_MenuMainCmdWindowX, py, g_TOMesBoxW, g_TOMesBoxH,
                   (g_TOMesBoxColor0 & 0xFFFFFF) | (alpha << 24),
                   (g_TOMesBoxColor1 & 0xFFFFFF) | (alpha << 24));
     id = TkMenuMainGetOptionMenu(idx);
     disabled = TkMenuMainGetOptionEnabled(idx) == 0;
     TOMkpBaseMesFontAlpha(TkMenuMainMes(id), x + g_MenuMainCmdWindowX + 0xF, py + 2, disabled, alpha);
     if (idx == g_TkMenuMainOptionCursor && ratio == 0x1000) {
-        func_001FE7F8(0, x + g_MenuMainCmdWindowX + 0xF, py + 2);
+        TOMakePktShapeCursor(0, x + g_MenuMainCmdWindowX + 0xF, py + 2);
     }
 }
 
@@ -918,13 +918,13 @@ void TkMenuDrawAbilityMap2(Task *o) {
     TkVU1SyncPath();
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
-    func_001F0328(0, 0, 0x1FF, 0x19F, 0x80000000, 0x80000000);
+    TODrawBoxXYWHC2(0, 0, 0x1FF, 0x19F, 0x80000000, 0x80000000);
     TOMenuDrawKickTmp();
     TkVU1SyncPath();
     TkMenuDrawKick();
     TkMenuDrawKick();
     if (o->control.check != 0) {
-        func_002659F8();
+        eiAbmDraw();
     }
     TkMenuDrawKick();
     TkMenuDrawEnv();

@@ -108,7 +108,7 @@ extern void func_01B09A60(void *);
 extern void func_01B0D930(void *);
 extern void func_01B0D968(void *);
 extern void func_01B08ED8(void *);
-extern float func_00110AF0(void *);
+extern float Ch_GetDataScale(void *);
 extern void *MsGetChrHandle(s32);
 extern s32 MsEffectCheckMotion(s32);
 extern void MsEffectEndMotion(s32, s32);
@@ -259,7 +259,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         r2.p += 0x1000;
         __asm__("" : : "r"(r2)); /* DEBT(ORDER): keep addiu v0,4096 before sw zero,36(s5) */
         *(s32 *)&p1400->f24 = 0;
-        scale = func_00110AF0(FIELD(r2.p, void *, 0x58));
+        scale = Ch_GetDataScale(FIELD(r2.p, void *, 0x58));
 
         {
             float q = -15.0f / scale;
@@ -291,7 +291,7 @@ void func_01B02F58(Task_09307_01b02f58 *task)
         {
             hv1b.p = (u8 *)0x01B00000;
             __asm__("" : "+r"(hv1b)); /* DEBT(ORDER): keep lui v1,0x1b0 before li a1,186 and prevent GCSE hoisting of D_01B00690 */
-            func_001CE050(*(s32 *)(hv1b.p + 0x69C), 0xBA);
+            MsEffectSetMotion(*(s32 *)(hv1b.p + 0x69C), 0xBA);
         }
         p8 = &packet[8];
         p8[0].ptr = D_01B00AC0;

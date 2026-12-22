@@ -39,13 +39,13 @@ int func_01B00AD0(int a0)
     u8 *targets;
 
     init_resources(&D_01B00694, a0, &D_01B00698, D_01B6E300, &D_01B0069C);
-    func_002B4980((char *)D_01B006A0);
-    func_002D02E8(D_01B006A0, 0, 1000, 0x2000);
+    op_oef2_set2((char *)D_01B006A0);
+    op_oef2_tex_clut_cue_multi(D_01B006A0, 0, 1000, 0x2000);
     func_002944B0(D_01B006A0, 0, 1000, 0x2000);
     load_se(&D_01B006A4, D_01B006A0, 0);
     D_01B006AC = P8ParticleConfig(D_01B006A0, 0);
-    func_002678E0(D_01B006AC, D_01B00040);
-    func_00267A68(&D_01B006B0, D_01B006AC, D_01B00694, 0x80000);
+    _pppInitData(D_01B006AC, D_01B00040);
+    pppInitEnv(&D_01B006B0, D_01B006AC, D_01B00694, 0x80000);
     BindParticleResources(&D_01B006B0, D_01B006AC);
     func_01B013D0(D_01B00770, D_01B00658, 2);
     targets = func_001E53D0(D_01B0069C, &target_count);

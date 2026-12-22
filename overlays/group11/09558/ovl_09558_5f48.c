@@ -4,7 +4,7 @@ s32 func_01B05F48(CharacterDraw **arg)
 {
     struct Chr *h = (*arg)->source->character;
 
-    func_0010D380(h, -1, -1);
-    func_0010D3A8(h, -1, -1);
-    return func_00107BE8(h, 0);
+    Ch_TextureSetImageBase(h, -1, -1);
+    Ch_TextureSetClutBase(h, -1, -1);
+    return Ch_SetCalcNorm(h, 0);
 }

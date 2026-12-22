@@ -5,7 +5,7 @@
 #include "ovl_resident.h"
 typedef unsigned long u64;
 
-extern u64 D_006F2CE0[];
+extern u64 g_GsEnvInitPacket[];
 
 
 void ovl_09475_0c00(void) {
@@ -24,11 +24,11 @@ void ovl_09475_0c00(void) {
     p->d[1] = 0xEULL;
     p++;
 
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47ULL;
     p++;
 
-    p->d[0] = D_006F2CE0[6];
+    p->d[0] = g_GsEnvInitPacket[6];
     p->d[1] = 0x4EULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);

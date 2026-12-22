@@ -818,7 +818,7 @@ void yiPalette_TransformAll(Sys597F00 *sys)
 
 int yiColor_ScaleContrast(void *dst, void *src, int n, float scale);
 
-int func_0018CEC8(Sys597F00 *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
+int yiPalette_ApplyFadeContrast(Sys597F00 *ctx) /* DEBT(TYPE): declared int with no return so $v0 is live across loop exit (emits bnezl) */
 {
     u8 buf[0x400];
     float a[4];

@@ -15,8 +15,8 @@ int func_01B01CB8(Slot80 *a0)
     float f;
 
     SelectParticleHeap(&D_01B009D8);
-    func_00267658(a0, 0x1000, parts[4], 1);
-    func_002DD0B0(&a0->pose.position.x, D_01B01010);
+    _pppStartPart(a0, 0x1000, parts[4], 1);
+    sceVu0CopyVector(&a0->pose.position.x, D_01B01010);
     a0->pose.angles[0] = 0;
     f = D_01B00970;
     /* DEBT(ORDER): Preserve the original memory access order during initialization. */

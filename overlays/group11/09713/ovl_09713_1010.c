@@ -13,7 +13,7 @@ extern char D_01B04990[];
 extern void func_01B027D8(char *, ...);
 extern void func_01B033E8(void *, int, int, float, int, float);
 extern void func_01B04678(void *, float);
-extern void func_002B5FE8(void *, void *, void *, int, float);
+extern void op_spline_xyz(void *, void *, void *, int, float);
 
 int func_01B00E08(void)
 {

@@ -18,9 +18,9 @@ void func_01B02B90(void)
     *(float *)(s0 + 0x1BA4) -= 40.0f;
     s1 = func_01B03910(1);
     if (*(s32 *)(s0 + 0x1F1C) != -1) {
-        func_001072C0(s1, 0, 0);
+        Ch_BindToElem(s1, 0, 0);
     }
-    func_001072C0(s1, func_01B03910(-1), 18);
+    Ch_BindToElem(s1, func_01B03910(-1), 18);
     s0 += 0x850;
     func_01B063E8(D_01B0A508, s0, 7, 0, 0, 0, 0.001f);
     *(void (**)(void))(s0 + 0x104) = func_01B02A60;

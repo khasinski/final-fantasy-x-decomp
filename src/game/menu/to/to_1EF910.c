@@ -128,7 +128,7 @@ Quad32 *TOAdpBoxXY2RGBA(GsAdPacket *p, int x0, int y0, int x1, int y1, int r, in
     return TOAdpXYZ2Offset(q, x1, y1);
 }
 
-void func_001EFDF8(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
+void TOMakePktBoxXY2RGBA(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
 {
     GIF_CUR()->ul64[0] = 0x50A3400000008001UL;
     GIF_CUR()->ul64[1] = 0x441EE;
@@ -166,7 +166,7 @@ void TOMakePktDirectBoxXYWH(int x, int y, int w, int h, int r, int g, int b, int
     TOCtrlPkt();
 }
 
-void func_001F0108(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
+void TODrawBoxXY2RGBA(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
 {
     GIF_CUR()->ul64[0] = 0x50A3400000008001UL;
     GIF_CUR()->ul64[1] = 0x441EE;
@@ -179,7 +179,7 @@ void func_001F0108(int x0, int y0, int x1, int y1, int r, int g, int b, int a)
     TOCtrlPkt();
 }
 
-void func_001F0218(int x, int y, int w, int h, int r, int g, int b, int a)
+void TODrawBoxXYWHRGBA(int x, int y, int w, int h, int r, int g, int b, int a)
 {
     GIF_CUR()->ul64[0] = 0x50A3400000008001UL;
     GIF_CUR()->ul64[1] = 0x441EE;
@@ -192,7 +192,7 @@ void func_001F0218(int x, int y, int w, int h, int r, int g, int b, int a)
     TOCtrlPkt();
 }
 
-void func_001F0328(int x, int y, int w, int h, u32 c0, u32 c1)
+void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1)
 {
     GIF_CUR()->ul64[0] = 0xA026400000008001UL;
     GIF_CUR()->ul64[1] = 0x41414141EEUL;
@@ -260,7 +260,7 @@ void TODrawBoxXYWHC2FW(int x, int y, int w, int h, u32 c0, u32 c1, int maxw)
 }
 
 void TOMakePktMovieFont1612Font(TextItem *, R4CharInfo *);
-void func_001F0A20(TextItem *, R4CharInfo *);
+void TOMakePktMovieFont1612Edge(TextItem *, R4CharInfo *);
 
 void TOMakePktMovieFont1612(TextItem *it, R4CharInfo *ci)
 {
@@ -269,8 +269,8 @@ void TOMakePktMovieFont1612(TextItem *it, R4CharInfo *ci)
     tmp.box.y0++;
     switch (it->f12) {
     case 1:
-        func_001F0A20(it, ci);
-        func_001F0A20(&tmp, ci);
+        TOMakePktMovieFont1612Edge(it, ci);
+        TOMakePktMovieFont1612Edge(&tmp, ci);
         TOMakePktMovieFont1612Font(it, ci);
         TOMakePktMovieFont1612Font(&tmp, ci);
         it->box.x0 += ci->h10 + 4;
@@ -283,8 +283,8 @@ void TOMakePktMovieFont1612(TextItem *it, R4CharInfo *ci)
         it->box.x0 += ci->h10 + 4;
         break;
     default:
-        func_001F0A20(it, ci);
-        func_001F0A20(&tmp, ci);
+        TOMakePktMovieFont1612Edge(it, ci);
+        TOMakePktMovieFont1612Edge(&tmp, ci);
         TOMakePktMovieFont1612Font(it, ci);
         TOMakePktMovieFont1612Font(&tmp, ci);
         it->box.x0 += ci->h10 + 4;
@@ -324,7 +324,7 @@ void TOGsXY2(int a, int b);
 void TOGsXYFrac(int a, int b, int c, int d);
 void TOGsXYZ2Offset(int a, int b);
 
-void func_001F0A20(TextItem *it, R4CharInfo *ci)
+void TOMakePktMovieFont1612Edge(TextItem *it, R4CharInfo *ci)
 {
     To56FE90 tbl = g_TOMovieFontEdgeOffsets;
     int i;
@@ -349,7 +349,7 @@ void TOMakePktFont1612(TextItem *it, R4CharInfo *ci)
 {
     switch (it->f12) {
     case 1:
-        func_001F1408(it, ci);
+        TOMakePktFont1612Edge(it, ci);
         TOMakePktFont1612Font(it, ci);
         it->box.x0 += ci->h10 + 4;
         break;
@@ -449,7 +449,7 @@ void _TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *ci)
     TOGsXYZ2Offset(it->box.x0 + ci->h10 + 2, it->box.y0 + ci->hE + ci->h12 + 2);
 }
 
-void func_001F1408(TextItem *it, R4CharInfo *ci)
+void TOMakePktFont1612Edge(TextItem *it, R4CharInfo *ci)
 {
     To56FE90 tbl = g_TOFontEdgeOffsets;
     int i;
@@ -468,7 +468,7 @@ void func_001F1408(TextItem *it, R4CharInfo *ci)
     TOCtrlPkt();
 }
 
-void func_001F1630(TextItem *it, R4CharInfo *ci)
+void _TOMakePktFont1612Edge(TextItem *it, R4CharInfo *ci)
 {
     To56FE90 tbl = g_TOFontEdgeOffsets;
     int i;

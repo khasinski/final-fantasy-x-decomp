@@ -52,7 +52,7 @@ void func_01B021B0(TargetMotion_09492 *s)
     }
     func_ovl_4418(-1, &g_state_9078, tbl);
 
-    scale = (func_002B3DB0(0.2f) + 1.0f) * 0.35f;
+    scale = (op_random(0.2f) + 1.0f) * 0.35f;
     idx = s->next - 1;
     p = &s->parts[idx];
     func_ovl_5350(&g_env_8fd0, p, 0, 3, 0, g_data_5910, scale);

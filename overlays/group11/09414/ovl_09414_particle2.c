@@ -7,7 +7,7 @@ extern Slot80 D_01B00530;
 
 int func_01B016A0(void)
 {
-    D_006A3924 = &D_01B00478;
+    g_PppCurrentHeapMgr = &D_01B00478;
     _pppAllFreePObject(&D_01B00530);
     func_01B01EB0(D_01B02B48,D_01B00458);
     return 1;

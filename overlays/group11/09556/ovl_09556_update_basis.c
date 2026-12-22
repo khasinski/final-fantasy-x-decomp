@@ -30,7 +30,7 @@ struct Update_09556_update_basis {
     u8 pad[10];
 };
 
-extern void func_002DCFF8(float *, float *, float *, float);
+extern void sceVu0InterVector(float *, float *, float *, float);
 
 static inline void update_child(EgoMovMat *child, Update_09556_update_basis *ctx)
 {
@@ -79,29 +79,29 @@ void func_01B06468(Update_09556_update_basis *ctx)
         update_child(n->start, ctx);
         update_child(n->end, ctx);
         update_child(n->width, ctx);
-        func_002DD038(v, n->end->right, n->start->right);
+        sceVu0SubVector(v, n->end->right, n->start->right);
         length = VU0_KE_LENGTH_XYZ(v);
-        func_002DCEC8(v, v);
+        sceVu0Normalize(v, v);
         if (n->horizontal) {
             length *= horizontal_length(v);
             v[1] = 0;
-            func_002DCEC8(v, v);
+            sceVu0Normalize(v, v);
         }
-        func_002DD068(v, v,-1.0f);
-        func_002DCFF8(v, v, n->forward, n->blend);
-        func_002DCEC8(n->forward, v);
+        sceVu0ScaleVector(v, v,-1.0f);
+        sceVu0InterVector(v, v, n->forward, n->blend);
+        sceVu0Normalize(n->forward, v);
         v[0] = 0;
         v[1] = 1;
         v[2] = 0;
         v[3] = 1;
-        func_002DCE80(n->right, v, n->forward);
-        func_002DCE80(n->up, n->forward, n->right);
-        func_002DD0B0(n->scale, n->width->right);
-        func_002DD068(v, n->scale, n->scale[3]);
-        func_002DD068(n->right, n->right, v[0]);
-        func_002DD068(n->up, n->up, v[1]);
-        func_002DD068(n->forward, n->forward, v[2] * length * 0.05f);
-        func_002DD0C0(n->matrix, n->right);
-        func_002DD0B0(n->matrix + 12, n->start->right);
+        sceVu0OuterProduct(n->right, v, n->forward);
+        sceVu0OuterProduct(n->up, n->forward, n->right);
+        sceVu0CopyVector(n->scale, n->width->right);
+        sceVu0ScaleVector(v, n->scale, n->scale[3]);
+        sceVu0ScaleVector(n->right, n->right, v[0]);
+        sceVu0ScaleVector(n->up, n->up, v[1]);
+        sceVu0ScaleVector(n->forward, n->forward, v[2] * length * 0.05f);
+        sceVu0CopyMatrix(n->matrix, n->right);
+        sceVu0CopyVector(n->matrix + 12, n->start->right);
     }
 }

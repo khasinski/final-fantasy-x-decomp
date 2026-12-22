@@ -213,5 +213,5 @@ void rcbgTrxLoad(W3Img *o, W3Reader *r) {
     rcdtParseGetBin(r, &o->stride, 4);
     o->buf = r->cur;
     rcdtParseAdvance(r, o->frameCount * o->stride);
-    func_0019A420(o);
+    rcbgTrxInitImageTags(o);
 }

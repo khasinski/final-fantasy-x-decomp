@@ -15,29 +15,29 @@ void func_01B01D98(Slot80 *p)
 
     func_01B03858(D_01B044F8, D_01B01258);
     if (idx == 0) {
-        D_006A3924 = &D_01B00880;
-        func_00267658(p, 0x1000, D_01B00878->parts[7], 1);
+        g_PppCurrentHeapMgr = &D_01B00880;
+        _pppStartPart(p, 0x1000, D_01B00878->parts[7], 1);
         p->pose.position.x = -37.05632782f;
         p->pose.position.y = -122.0f;
         p->pose.position.z = 55.41827393f;
         p->pose.position.w = 1.0f;
     } else if (idx == 1) {
-        D_006A3924 = &D_01B00880;
-        func_00267658(p, 0x1000, D_01B00878->parts[8], 1);
+        g_PppCurrentHeapMgr = &D_01B00880;
+        _pppStartPart(p, 0x1000, D_01B00878->parts[8], 1);
         p->pose.position.x = 52.94366837f;
         p->pose.position.y = -122.0f;
         p->pose.position.z = 108.4182739f;
         p->pose.position.w = 1.0f;
     } else if (idx == 2) {
-        D_006A3924 = &D_01B00880;
-        func_00267658(p, 0x1000, D_01B00878->parts[9], 1);
+        g_PppCurrentHeapMgr = &D_01B00880;
+        _pppStartPart(p, 0x1000, D_01B00878->parts[9], 1);
         p->pose.position.x = 44.94366837f;
         p->pose.position.y = -122.0f;
         p->pose.position.z = 53.41827393f;
         p->pose.position.w = 1.0f;
     } else if (idx == 3) {
-        D_006A3924 = &D_01B00880;
-        func_00267658(p, 0x1000, D_01B00878->parts[7], 1);
+        g_PppCurrentHeapMgr = &D_01B00880;
+        _pppStartPart(p, 0x1000, D_01B00878->parts[7], 1);
         p->pose.position.x = 39.94366837f;
         p->pose.position.y = -122.0f;
         p->pose.position.z = 125.4182739f;

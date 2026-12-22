@@ -147,7 +147,7 @@ void func_01B01F20(void) {
     vec80[3] = 1.0f;
     *(s32 *)&vec80[0] = 0;
     *(s32 *)&vec80[1] = 0;
-    func_002DD128(mat0);
+    sceVu0UnitMatrix(mat0);
 
     item = work->items;
     for (i = 0; i < D_01B00880.count; i++, item++) {
@@ -164,9 +164,9 @@ void func_01B01F20(void) {
             float a, b;
             func_01B05D48(ang90, item->vA0, work->vecFC0);
             vec80[2] = 1.2f;
-            func_002DD270(mat40, mat0, ang90[0]);
-            func_002DD318(mat40, mat40, ang90[1]);
-            func_002DCE08(item->vB0, mat40, vec80);
+            sceVu0RotMatrixX(mat40, mat0, ang90[0]);
+            sceVu0RotMatrixY(mat40, mat40, ang90[1]);
+            sceVu0ApplyMatrix(item->vB0, mat40, vec80);
             {
                 u32 raw;
                 float *pC0 = item->vC0;
@@ -183,7 +183,7 @@ void func_01B01F20(void) {
                                  : "f"(neg_d), "r"(item->vB0), "r"(pC0)
                                  : "memory");
             }
-            func_002DD0C0(item->mat00, item->mat40);
+            sceVu0CopyMatrix(item->mat00, item->mat40);
             item->v80[0] = 0;
             item->v80[1] = 0;
             item->v80[2] = 0;
@@ -192,8 +192,8 @@ void func_01B01F20(void) {
             } else {
                 item->v90[0] = -6.2831854820251465f;
             }
-            item->v90[1] = func_002B3DB0(0.3141592741012573f);
-            item->v90[2] = func_002B3DB0(1.5707963705062866f);
+            item->v90[1] = op_random(0.3141592741012573f);
+            item->v90[2] = op_random(1.5707963705062866f);
             a = func_01B02A68(i);
             b = func_01B02A20(i);
             if (a <= 13.0f && b <= 26.0f) {
@@ -211,6 +211,6 @@ void func_01B01F20(void) {
     func_01B04E80(p);
     func_01B08B18(&work->unk1210, 30, 50, 0.5f, 1.0f);
     work->unk1210 = 0.6f;
-    func_00297CE8(work->unk5728);
+    op_et_weapon_afterimage_fade(work->unk5728);
     work->unk5728 = -1;
 }

@@ -42,9 +42,9 @@ void func_01B010F0(Timer9360 *a0)
             ShapePlayer *s0 = &s1->animation;
             func_01B019A8(-1, pos, 3);
             func_01B05690(s0, func_002B49A0(D_01B0DBB0, 9, 0));
-            s1->pos[0] = pos[0] + func_002B3DB0(35.0f);
-            s1->pos[1] = pos[1] - func_002B3DF8(50.0f) - 8.0f;
-            s1->pos[2] = pos[2] + func_002B3DB0(35.0f);
+            s1->pos[0] = pos[0] + op_random(35.0f);
+            s1->pos[1] = pos[1] - op_random_p(50.0f) - 8.0f;
+            s1->pos[2] = pos[2] + op_random(35.0f);
             s1->pos[3] = 1.0f;
             s1->acceleration[0] = 0.0f;
             s1->acceleration[1] = 0.0f;
@@ -53,8 +53,8 @@ void func_01B010F0(Timer9360 *a0)
             s1->velocity[0] = 0.0f;
             s1->velocity[1] = 0.0f;
             s1->velocity[2] = 0.0f;
-            s1->angle = func_002B3DB0(3.1415927410125732f);
-            s1->baseScale = (func_002B3DF8(1.0f) + 1.0f) * 0.17f;
+            s1->angle = op_random(3.1415927410125732f);
+            s1->baseScale = (op_random_p(1.0f) + 1.0f) * 0.17f;
             s1->colorDuration = 0;
             s1->life = -1;
         }

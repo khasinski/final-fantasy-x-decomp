@@ -6,7 +6,7 @@
 typedef unsigned long u64;
 typedef unsigned int u128 __attribute__((mode(TI)));
 
-extern u64 D_006F2CE0[];
+extern u64 g_GsEnvInitPacket[];
 
 void ovl_09311_01b02308(void)
 {
@@ -25,11 +25,11 @@ void ovl_09311_01b02308(void)
     spad->d[1] = 0xEE;
 
     spad = (Qword *)0x70000020;
-    spad->d[0] = D_006F2CE0[12];
+    spad->d[0] = g_GsEnvInitPacket[12];
     spad->d[1] = 71;
 
     spad = (Qword *)0x70000030;
-    spad->d[0] = D_006F2CE0[6];
+    spad->d[0] = g_GsEnvInitPacket[6];
     spad->d[1] = 78;
 
     sceDmaSend(ch, (void *)0xF0000000U);

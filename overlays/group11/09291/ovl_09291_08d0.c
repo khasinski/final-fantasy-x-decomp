@@ -76,9 +76,9 @@ s32 ovl_09291_08d0(void)
             func_01B03970(mgr, ctx, 0, delay, 0.3f, 0, D_01B03F40);
             func_01B01050(i, ctx->trans.f, 1);
             ctx->rot.v.x += 0.34906587f;
-            ctx->trans.f[0] += func_002B3DB0(5.0f);
-            ctx->trans.f[1] += func_002B3DB0(5.0f);
-            ctx->trans.f[2] += func_002B3DB0(5.0f);
+            ctx->trans.f[0] += op_random(5.0f);
+            ctx->trans.f[1] += op_random(5.0f);
+            ctx->trans.f[2] += op_random(5.0f);
             ctx->param.chr = func_01B00E00(i);
             sub = &D_01B06450[i][j];
             func_01B030F8(sub, D_01B0BEC0, D_01B00468);

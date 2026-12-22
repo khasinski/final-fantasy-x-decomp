@@ -188,7 +188,7 @@ static __inline__ void calc_center(float *dst)
     s32 n;
 
     n = 0;
-    func_002DD0B0(origin, D_01B00870);
+    sceVu0CopyVector(origin, D_01B00870);
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;

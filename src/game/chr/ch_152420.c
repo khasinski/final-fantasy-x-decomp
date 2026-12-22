@@ -6,7 +6,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-int func_00152420(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5050_ChrSetMotionSeqLevelOf(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int r1;
     int r2;
@@ -292,7 +292,7 @@ s32 Native_5063_ChrSyncSystemMgrp_Result(int a, s32 *b)
     return b[3];
 }
 
-int func_00152D08(int *p)
+int Atel_ChrDataReadSyncPoll(int *p)
 {
     if (p[2]) {
         p[3] = Ch_DataReadSync(p[0]);
@@ -310,7 +310,7 @@ int Native_5064_ChrDataReadSync(Actor *a, int *p, ScriptCtx *ctx)
 
 int Native_5064_ChrDataReadSync_Poll(int a, int *p)
 {
-    return func_00152D08(p);
+    return Atel_ChrDataReadSyncPoll(p);
 }
 
 s32 Native_5064_ChrDataReadSync_Result(int a, s32 *b)
@@ -327,7 +327,7 @@ int Native_504f_ChrDataReadSync(Actor *a, int *p, ScriptCtx *ctx)
 
 int Native_504f_ChrDataReadSync_Poll(int a, int *p)
 {
-    return func_00152D08(p);
+    return Atel_ChrDataReadSyncPoll(p);
 }
 
 s32 Native_504f_ChrDataReadSync_Result(int a, s32 *b)

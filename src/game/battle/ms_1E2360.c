@@ -129,23 +129,23 @@ int MsLimitUp(int a, BtlChr *c, int b) {
     u8 old;
     int val;
 
-    if (g_BtlLimitFrozen == 0 && !((c->params.statusFlags2 >> 10) & 1) && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
-        if ((c->params.abilityFlags[1] >> 1) & 1) {
+    if (g_BtlLimitFrozen == 0 && !((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) && c->condition.bytes.death == 0 && c->condition.bytes.stone == 0) {
+        if ((c->params.abilityFlags[1] >> BTL_AB1_TRIPLE_OVERDRIVE) & 1) {
             b *= 3;
         } else if (c->params.abilityFlags[1] & 1) {
             b *= 2;
-        } else if ((c->params.abilityFlags[1] >> 2) & 1) {
+        } else if ((c->params.abilityFlags[1] >> BTL_AB1_SOS_OVERDRIVE) & 1) {
             b <<= MsCalcWeakLevel(c->params.currentHp, c->params.maxHp) > 0;
         }
         if ((c->params.specialBuffs >> 5) & 1) {
             b = (b * 3) / 2;
         }
         b <<= (c->params.specialBuffs >> 6) & 1;
-        if ((c->params.statusFlags2 >> 6) & 1) {
+        if ((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) {
             b = 0;
         }
-        b <<= (c->params.statusFlags2 >> 7) & 1;
-        if ((c->params.abilityFlags[1] >> 3) & 1) {
+        b <<= (c->params.statusFlags2 >> BTL_ST2_BOOST) & 1;
+        if ((c->params.abilityFlags[1] >> BTL_AB1_OVERDRIVE_TO_AP) & 1) {
             double v;
             double k;
             MsApUp(a, c, (int)((MsGetNextAP(a) * b / c->params.maxOverdrive) * c->params.apMultiplier), 0);
@@ -350,8 +350,8 @@ int MsLimitTypeTurnCheck(int id, BtlChr *c) {
                 MsLimitUp(id, c, 0x10);
             }
         }
-        if (((c->params.statusFlags >> 1) & 1) || ((c->params.statusFlags >> 3) & 1) || ((c->params.statusFlags >> 8) & 1) ||
-            c->params.statusTurns[BTL_SLEEP] != 0 || c->params.statusTurns[BTL_SILENCE] != 0 || c->params.statusTurns[BTL_DARKNESS] != 0 || c->params.statusTurns[BTL_SLOW] != 0 || ((c->params.statusFlags2 >> 14) & 1)) {
+        if (((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) || ((c->params.statusFlags >> BTL_ST_POISON) & 1) || ((c->params.statusFlags >> BTL_ST_CONFUSE) & 1) ||
+            c->params.statusTurns[BTL_SLEEP] != 0 || c->params.statusTurns[BTL_SILENCE] != 0 || c->params.statusTurns[BTL_DARKNESS] != 0 || c->params.statusTurns[BTL_SLOW] != 0 || ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1)) {
             count++;
             MsLimitTypeExpGet(id, 0xE, 0);
             if (c->params.overdriveMode == 0xE) {

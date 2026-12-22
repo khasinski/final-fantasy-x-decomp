@@ -6,7 +6,7 @@
 extern ShapeDrawParams D_01B01240;
 
 extern void func_01B08CC8(void *, void *);
-extern void *func_002CD590(void *, ShapeDrawParams *);
+extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void func_01B0B6B8(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
 {
@@ -55,7 +55,7 @@ void func_01B0B6B8(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
             }
             acc -= segLen;
             MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
-            func_002DD038(&diff, &tr->position[prev], &p0);
+            sceVu0SubVector(&diff, &tr->position[prev], &p0);
             VU0_LENGTH_XYZ_A3(segLen, &diff);
             idx--;
             if (idx < 0) {
@@ -77,8 +77,8 @@ void func_01B0B6B8(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
         if (acc >= segLen) {
             MMI_COPY_VEC_A3(&interp, &p0);
         } else {
-            func_002DD998(&interp, &diff, acc / segLen);
-            func_002DD020(&interp, &p0, &interp);
+            sceVu0ScaleVectorXYZ(&interp, &diff, acc / segLen);
+            sceVu0AddVector(&interp, &p0, &interp);
             acc += tr->spacing;
         }
 
@@ -86,16 +86,16 @@ void func_01B0B6B8(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos)
             float t = (float)(i + 1) / (float)tr->steps;
             float scale = tr->startScale * (1.0f - t) + tr->endScale * t;
             interp.w = 1.0f;
-            func_002DD128(mat0);
-            func_002DD998(&mat0[0], &basis[0], scale);
-            func_002DD998(&mat0[1], &basis[1], scale);
-            func_002DD998(&mat0[2], &basis[2], scale);
-            func_002DCE08(&mat0[3], m2, &interp);
-            func_002DCE38(mat0, m1, mat0);
+            sceVu0UnitMatrix(mat0);
+            sceVu0ScaleVectorXYZ(&mat0[0], &basis[0], scale);
+            sceVu0ScaleVectorXYZ(&mat0[1], &basis[1], scale);
+            sceVu0ScaleVectorXYZ(&mat0[2], &basis[2], scale);
+            sceVu0ApplyMatrix(&mat0[3], m2, &interp);
+            sceVu0MulMatrix(mat0, m1, mat0);
         }
 
         if (draw->color.channel[3] != 0) {
-            draw->packet = func_002CD590((u8 *)tr->animation.data + fr->offset, draw);
+            draw->packet = op_shape_draw((u8 *)tr->animation.data + fr->offset, draw);
         }
     }
 }

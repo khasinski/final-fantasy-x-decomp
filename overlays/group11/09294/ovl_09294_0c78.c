@@ -54,7 +54,7 @@ void ovl_09294_0da0(P8CharacterPath *arg)
     if (p == 0) {
         return;
     }
-    func_001B6790(arg->characterId, pos);
+    MsGetChrPos(arg->characterId, pos);
     func_01B054C0(&p->animation, *func_01B04688(&g_7ba8, 3));
     p->position[0] = pos[0];
     p->position[1] = pos[1] - 4.0f;
@@ -63,8 +63,8 @@ void ovl_09294_0da0(P8CharacterPath *arg)
     p->velocity[0] = 0.0f;
     p->velocity[2] = 0.0f;
     p->velocity[1] = -0.2f;
-    p->angle = func_002B3DB0(3.1415927f);
-    p->scale = (func_002B3DF8(0.4f) + 1.0f) * 0.3f;
+    p->angle = op_random(3.1415927f);
+    p->scale = (op_random_p(0.4f) + 1.0f) * 0.3f;
     p->life = 16;
     p->colorDuration = 8;
     p->colorFrame = -8;

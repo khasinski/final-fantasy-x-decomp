@@ -12,7 +12,7 @@ extern P8Motion D_01B0DF58;
 extern u8 D_01B17DF0[];
 extern u8 D_01C03DD0[];
 
-extern s32 func_001C00A0(s32);
+extern s32 MsGetSaveChrWeaponModel(s32);
 extern void func_01B06FA8(void *, void *, s32);
 extern void func_01B07AF8(s32, s32, void *);
 extern void func_01B08FE0(int, P8Motion *, const P8MotCmd *);
@@ -41,7 +41,7 @@ void func_01B04F38(BounceFlight *arg0, float *arg1) {
     s32 idx;
     s32 se;
 
-    idx = func_001C00A0(func_01B073A8(-1)) - 0x4029;
+    idx = MsGetSaveChrWeaponModel(func_01B073A8(-1)) - 0x4029;
     w = &arg0->impact;
     func_01B09F18(&D_01B0DEB0, w, D_01B00DF0[idx], 0, 0, D_01B0A4D8, D_01B00E08[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
@@ -285,9 +285,9 @@ void func_01B05530(P8Task *arg0) {
             zero.w = 1.0f;
             MMI_COPY_VEC_A3(&obj->velocity, &zero);
 
-            pos.x = func_002B3DB0(1.0f);
-            pos.y = -(func_002B3DB0(1.0f) + 3.0f);
-            t = func_002B3DB0(0.2f) + 0.1f;
+            pos.x = op_random(1.0f);
+            pos.y = -(op_random(1.0f) + 3.0f);
+            t = op_random(0.2f) + 0.1f;
             if (t < 0.05f && t > -0.05f) {
                 t = 0.1f;
             }
@@ -308,8 +308,8 @@ void func_01B05530(P8Task *arg0) {
             VU0_LENGTH_XYZ_A3(len, &obj->velocity);
             obj->motion.rebound.w = len;
 
-            obj->angularVelocity.x = (func_002B3DB0(0.1f) + 0.05f) * 3.1415927f;
-            obj->angularVelocity.y = -(func_002B3DF8(0.1f) + 0.05f) * 3.1415927f;
+            obj->angularVelocity.x = (op_random(0.1f) + 0.05f) * 3.1415927f;
+            obj->angularVelocity.y = -(op_random_p(0.1f) + 0.05f) * 3.1415927f;
             obj->angularVelocity.z = 0.0f;
             obj->remaining = 0x28;
             arg0->top->fn = func_01B05058;

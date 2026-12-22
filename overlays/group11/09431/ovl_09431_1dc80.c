@@ -33,7 +33,7 @@ void ovl_09431_1dc80(u8 *obj, u8 *src, float *position, int arg3, int arg4)
     msg[1] = D_01B00B08;
     func_01B261F0(msg);
 
-    func_002DD0B0(obj + 0x50, position);
+    sceVu0CopyVector(obj + 0x50, position);
     msg[0] = rotation;
     msg[1] = D_01B00B08;
     func_01B27870(msg);

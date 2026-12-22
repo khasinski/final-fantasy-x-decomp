@@ -3,7 +3,7 @@
 
 extern u8 *D_01B0A8E8;
 
-void func_00118098(int a0, int a1);
+void Sg_SetFocus(int a0, int a1);
 void func_01B09B68(void *a0, int a1);
 void func_01B0A2F8(void *a0, int a1, int a2);
 
@@ -12,8 +12,8 @@ void func_01B022A8(void)
     u8 *s0;
     u8 *a2;
 
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     s0 = D_01B0A8E8;
     a2 = s0 + 0xB00;
     a2[0x80] = 0xFF;

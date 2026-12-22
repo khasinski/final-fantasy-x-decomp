@@ -34,12 +34,12 @@ extern char D_01B00E98[];
 extern char D_01B00EB8[];
 extern char D_01B00EC8[];
 
-extern u8 D_006A3930[];
-extern u8 D_006A3970[];
-extern u8 D_006A39B0[];
-extern u8 D_006A3A70[];
-extern u8 D_006A3AB0[];
-extern int D_006A3BCC;
+extern u8 g_pppWorldMatrix[];
+extern u8 g_pppCameraMatrix[];
+extern u8 g_pppWorldViewMatrix[];
+extern u8 g_pppScreenMatrix[];
+extern u8 g_pppWorldScreenMatrix[];
+extern int g_pppPacketPtr;
 
 int func_01B00AF8(char *fmt, ...);
 int func_01B00B50(char *fmt, ...);
@@ -57,7 +57,7 @@ int func_01B005C8(void)
 {
     Slot80 *p = &D_01B00420;
 
-    D_006A3924 = &D_01B003E8;
+    g_PppCurrentHeapMgr = &D_01B003E8;
     _pppStartPart(p, 0x1000, *D_01B003E4->parts, 1);
     p->pose.position.x = 13.0f;
     p->pose.position.y = 70.0f;
@@ -76,16 +76,16 @@ int func_01B005C8(void)
 int func_01B00680(void)
 {
     pppSetMatrix(&D_01B00420);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B003E8;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B003E8;
     return _pppRunPart(&D_01B00420, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int func_01B00710(void)
 {
     func_01B00AF8(D_01B00E68, D_01B004A4);
-    D_006A3924 = &D_01B003E8;
+    g_PppCurrentHeapMgr = &D_01B003E8;
     _pppAllFreePObject(&D_01B00420);
     return 1;
 }

@@ -32,18 +32,18 @@ void func_01B08780(ShapeInstance *arg0, float *arg1, s32 arg2) {
 
         float scaleX = arg0->scale;
         draw->color.word = arg0->color.packed;
-        func_002DD998(&mat0[0], &arg1[0], scaleX);
-        func_002DD998(&mat0[4], &arg1[4], arg0->scale);
-        func_002DD998(&mat0[8], &arg1[8], arg0->scale);
-        func_002DCE08(&mat0[12], mat2, arg0->position);
-        func_002DCE38(mat0, mat1, mat0);
+        sceVu0ScaleVectorXYZ(&mat0[0], &arg1[0], scaleX);
+        sceVu0ScaleVectorXYZ(&mat0[4], &arg1[4], arg0->scale);
+        sceVu0ScaleVectorXYZ(&mat0[8], &arg1[8], arg0->scale);
+        sceVu0ApplyMatrix(&mat0[12], mat2, arg0->position);
+        sceVu0MulMatrix(mat0, mat1, mat0);
 
         data = arg0->animation.data;
         ent = &data->frames[arg0->animation.frame];
-        if (func_00116068() == 0 && arg0->animation.frame <= 0) {
+        if (Sg_GetCurExecFrames() == 0 && arg0->animation.frame <= 0) {
             cur = &data->frames[0];
         } else {
-            if (func_00116068() != 0 && arg0->animation.playing != 0) {
+            if (Sg_GetCurExecFrames() != 0 && arg0->animation.playing != 0) {
                 arg0->animation.timer -= 0x200;
                 if (arg0->animation.timer <= 0) {
                     arg0->animation.frame++;
@@ -64,6 +64,6 @@ void func_01B08780(ShapeInstance *arg0, float *arg1, s32 arg2) {
             cur = ent;
         }
     draw_it:
-        draw->packet = func_002CD590((u8 *)arg0->animation.data + cur->offset, draw);
+        draw->packet = op_shape_draw((u8 *)arg0->animation.data + cur->offset, draw);
     }
 }

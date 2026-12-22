@@ -238,7 +238,7 @@ void func_01B02500(Arg2500 *a0)
     {
         register float *vp __asm__("$23") = st.a.m1.f; /* DEBT(REG): keeps sp+16 vector base in s7 across case 10 */
         float z;
-        func_001CE050(D_01B005A8, 0xB2);
+        MsEffectSetMotion(D_01B005A8, 0xB2);
         {
             void *f10;
             void *a0m;

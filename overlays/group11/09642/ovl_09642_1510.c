@@ -19,6 +19,6 @@ void func_01B01510(void)
     blur->end = 0;
     blur->delay = 0;
     func_01B08218(blur, 0x96);
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x8000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x8000);
 }

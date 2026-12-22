@@ -67,7 +67,7 @@ void ovl_09194_01b087d0(Ovl09194Ctx87D0 *ctx) {
         c1.tick = ctx->tick;
         c1.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c1);
 
-        func_002DD038(vec, cur->src0->vec20, cur->src1->vec20);
+        sceVu0SubVector(vec, cur->src0->vec20, cur->src1->vec20);
 
         VU0_LQC2(31, 0, vec);
         VU0_OP("vmul.xz $vf31, $vf31, $vf31");

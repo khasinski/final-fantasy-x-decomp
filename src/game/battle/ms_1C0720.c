@@ -11,7 +11,7 @@ int MsGetFirstAttack(int rate) {
     int i;
 
     for (i = 0; i < 0x12; i++) {
-        if (MsGetChr(i)->participation.bytes.active != 0 && ((MsGetSavePlayerPtr(i)->abilityFlags[0] >> 2) & 1)) {
+        if (MsGetChr(i)->participation.bytes.active != 0 && ((MsGetSavePlayerPtr(i)->abilityFlags[0] >> BTL_AB0_INITIATIVE) & 1)) {
             int t = rnd - 1;
             rnd = t - rate;
             break;
@@ -51,7 +51,7 @@ int MsSetFirstCTB(int mode)
             v = c->params.baseCtb - brnd(MsGetRndChr(i, 0)) % (base->initialVariance + 1);
             break;
         }
-        c->params.ctb = MsAdjustCTB((int)c, !((c->params.abilityFlags[0] >> 1) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
+        c->params.ctb = MsAdjustCTB((int)c, !((c->params.abilityFlags[0] >> BTL_AB0_FIRST_STRIKE) & 1) ? v : 0, c->params.statusTurns[BTL_HASTE], c->params.statusTurns[BTL_SLOW]);
         if (c->participation.bytes.active != 0) {
             if (min < 0 || c->params.ctb < min) {
                 min = c->params.ctb;

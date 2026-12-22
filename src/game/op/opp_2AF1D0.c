@@ -21,7 +21,7 @@ void opp_dbg(ScriptThread *o, OpusPool *b)
         opp_dbg_draw_spl(o, b);
         break;
     case 2:
-        func_002AF368(o, b);
+        opp_dbg_draw_texture(o, b);
         break;
     case 3:
         opp_dbg_line_en_bone3(o, b);
@@ -94,7 +94,7 @@ typedef struct OppBlendPacket {
     u_long128 reserved[5];
 } OppBlendPacket;
 
-void func_002AF368(ScriptThread *o, OpusPool *b)
+void opp_dbg_draw_texture(ScriptThread *o, OpusPool *b)
 {
     OppTexturePacket *pkt = (OppTexturePacket *)b->packetCursor;
     s16 *args = o->sub->a8.drawArgs;
@@ -118,14 +118,14 @@ void func_002AF368(ScriptThread *o, OpusPool *b)
         GsEnvPacket *gs = &g_GsEnvInitPacket;
         pkt->sprite.restore = gsEnvQuad(&gs->tex1);
     }
-    func_002B2A80(&pkt->header.dma, sizeof(*pkt) / sizeof(Qword), 0, 0);
+    op_packet_add_ot_after_ppp(&pkt->header.dma, sizeof(*pkt) / sizeof(Qword), 0, 0);
     b->packetCursor = (u8 *)(pkt + 1);
 }
 
 #include "vu0.h"
 
 
-void func_002AF4B8(u16 *src)
+void opp_dbg_draw_texture_direct(u16 *src)
 {
     OppBlendPacket buffer;
     OppBlendPacket *pkt = &buffer;
@@ -188,7 +188,7 @@ void opus_chara_root_m_get(void *, void *);
 void opus_get_bone_matrix(void *, void *, int);
 void op_apply_m_w1(void *, void *, void *);
 void op_rtp_w1(void *, void *, void *);
-void func_002B2AD8(void *, s32, s32, s32);
+void op_packet_add_ot_model(void *, s32, s32, s32);
 void op_mul_m(void *a, void *b, void *c);
 
 static inline u_long128 oppLineColor(u32 rgba)
@@ -264,7 +264,7 @@ void opp_dbg_line_en_bone3(ScriptThread *o, OpusPool *b)
     s0 = (u8 *)(line + 1);
     {
         register OpusPool *bp __asm__("$2") = b_slot; /* DEBT(REG): reload the packet source into v0 */
-        func_002B2AD8(bp->packetCursor, (s32)(s0 - bp->packetCursor) / 16, 0, 0);
+        op_packet_add_ot_model(bp->packetCursor, (s32)(s0 - bp->packetCursor) / 16, 0, 0);
         v1p = b_slot;
         ((OpusPool *)v1p)->packetCursor = s0;
     }
@@ -290,12 +290,12 @@ void opp_dbg_draw_line(ScriptThread *o, OpusPool *b)
     line->color1.packed = oppLineColor(0xF00000F0);
     op_rtp_w1(&line->position1, o, t2->pos);
     s0 = (u8 *)(line + 1);
-    func_002B2AD8(b->packetCursor, (s32)(s0 - b->packetCursor) / 16, 0, 0);
+    op_packet_add_ot_model(b->packetCursor, (s32)(s0 - b->packetCursor) / 16, 0, 0);
     b->packetCursor = s0;
 }
 
 extern u32 g_OpFrameCounter;
-void func_002B64B0(void *, void *, void *, float);
+void op_point_mirror_rot_y(void *, void *, void *, float);
 s32 op_point_get_line_circle(void *, void *, float, float, float, float, float, float, float);
 
 void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
@@ -354,7 +354,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
         op_rtp_w1(&line->position1, o, g->pos);
     }
     s0 = (u8 *)(line + 1);
-    func_002B2AD8(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
+    op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
     {
         u32 dv;
         float four;
@@ -405,7 +405,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
                 u8 *x0 = pt;
                 u8 *x1 = t390;
                 u8 *x2 = p100;
-                func_002B64B0(x0, x1, x2, ang);
+                op_point_mirror_rot_y(x0, x1, x2, ang);
             }
             __asm__(""); /* DEBT(ORDER): finish rotation before decrementing the counter */
             i--;
@@ -441,7 +441,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
             s0 = (u8 *)(marker + 1);
         } while (i >= 0);
     }
-    func_002B2AD8(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
+    op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
     {
         /* DEBT(ORDER): argument preparation order of the original */
         u8 *a1 = targets[2].scratch;
@@ -528,7 +528,7 @@ void opp_dbg_draw_line_circle(ScriptThread *o, int poolAddress)
         } while (i != 0);
     }
     if (n != 0) {
-        func_002B2AD8(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
+        op_packet_add_ot_model(pool->packetCursor, (s32)(s0 - pool->packetCursor) / 16, 0, 0);
         pool->packetCursor = s0;
     }
 #undef pool
@@ -623,7 +623,7 @@ void opp_md(ScriptThread *o, OpusPool *b)
 
 void op_rt_m(void *, void *, void *, void *);
 void op_rtp_w1(void *, void *, void *);
-void func_002B2AD8(void *, s32, s32, s32);
+void op_packet_add_ot_model(void *, s32, s32, s32);
 void op_mul_m(void *a, void *b, void *c);
 
 void opp_md_point4(ScriptThread *arg0, OpusPool *arg1)
@@ -907,7 +907,7 @@ void opp_gline(ScriptThread *arg0, OpusPool *arg1)
     line->color1.packed = oppLineColor(s4->data.draw.color.word);
     op_rtp_w1(&line->position1, arg0, s4->pos);
     s0 = (u8 *)(line + 1);
-    func_002B2AD8(arg1->packetCursor, (s32)(s0 - arg1->packetCursor) / 16, 0, 0);
+    op_packet_add_ot_model(arg1->packetCursor, (s32)(s0 - arg1->packetCursor) / 16, 0, 0);
     arg1->packetCursor = s0;
 }
 

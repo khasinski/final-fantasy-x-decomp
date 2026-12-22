@@ -81,8 +81,8 @@ typedef union {
     int i;
 } SlotBA30;
 
-extern float func_002DCEA0(void *a, void *b);
-extern void func_002DCFF8(void *dst, void *a, void *b, float t);
+extern float sceVu0InnerProduct(void *a, void *b);
+extern void sceVu0InterVector(void *dst, void *a, void *b, float t);
 
 extern void func_01B1B880(void *trail, void *source);
 extern void func_01B20B60(void *);
@@ -310,7 +310,7 @@ loop:
         s4->f160 = 0;
         s4->f164 = s4->f20 << 13;
         s4->f104 = -0.25f;
-        s4->f24 = func_001ACED8() - 0.5f;
+        s4->f24 = frnd() - 0.5f;
         s4->state++;
     case 0x11:
         if (-s4->f24 <= s4->fD0[1]) {
@@ -324,7 +324,7 @@ loop:
         vec[1] = -12.0f / s4->f2B4->f2C;
         vec[2] = 0.0f;
         vec[3] = 0.0f;
-        func_002DCE08(vec, s4->f210, vec);
+        sceVu0ApplyMatrix(vec, s4->f210, vec);
         s4->fD0[0] += vec[0];
         s4->fD0[2] += vec[2];
         s4->f24 = vec_length(s4->fD0);
@@ -335,11 +335,11 @@ loop:
     case 0x21:
         {
             s4->f24 += 0.7f;
-            func_002DD038(vec, s4->f40, s4->f70);
+            sceVu0SubVector(vec, s4->f40, s4->f70);
             len = vec_length(vec);
-            func_002DCEC8(vec, vec);
-            func_002DCEC8(dir, s4->fD0);
-            if (func_002DCEA0(vec, dir) < 0.0f || len <= 15.0f) {
+            sceVu0Normalize(vec, vec);
+            sceVu0Normalize(dir, s4->fD0);
+            if (sceVu0InnerProduct(vec, dir) < 0.0f || len <= 15.0f) {
                 s4->state = 0x50;
                 goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
@@ -348,9 +348,9 @@ loop:
                 s4->f28 = t * 0.75f;
                 s4->f410 = 1.0f - t;
             }
-            func_002DCFF8(vec, dir, vec, 0.75f);
-            func_002DCEC8(vec, vec);
-            func_002DD068(vec, vec, s4->f24);
+            sceVu0InterVector(vec, dir, vec, 0.75f);
+            sceVu0Normalize(vec, vec);
+            sceVu0ScaleVector(vec, vec, s4->f24);
             s4->fD0[0] = vec[0];
             s4->fD0[1] = vec[1];
             s4->fD0[2] = vec[2];
@@ -370,7 +370,7 @@ loop:
             ba30_01b27f20(p2);
             ba30_01b27e78(p2);
         }
-        s4->fAC *= ((func_001ACED8() - jitter_base) * 0.8f + 0.4f) * 1000.0f;
+        s4->fAC *= ((frnd() - jitter_base) * 0.8f + 0.4f) * 1000.0f;
         ba30_start_model(s4->f420, s4->f170);
         len = s4->fAC;
         ba30_spawn_ring(s4->f30, len);

@@ -415,7 +415,7 @@ void func_01B0AA28(ControllerTask *a0)
                 case 4346:
                     break;
                 default:
-                    func_001B5810(*p, 0);
+                    MsSetChrVisible(*p, 0);
                     break;
                 }
             }
@@ -444,7 +444,7 @@ void func_01B0AA28(ControllerTask *a0)
             ((EgoIVec *)r2_4_1)->v.y = 0x1000;
             ((EgoIVec *)r2_4_1)->v.z = 0;
         }
-        id = func_001AF358();
+        id = MsGetBattleScene();
         if (id == 0x024B0005 || id == 0x024F000A) {
             m = &frame.u.m0;
             position->v.x = 0.0f;
@@ -509,7 +509,7 @@ void func_01B0AA28(ControllerTask *a0)
         motion->f34 += 7.0f;
         if (motion->flags & 1) {
             second->source = (ComponentTransformNode *)D_01B00AC0;
-            func_002DD0B0(second->translation, &motion->position.v);
+            sceVu0CopyVector(second->translation, &motion->position.v);
             frame.u.m0.p[0] = camera;
             frame.u.m0.p[1] = second;
             func_01B0DCF8(&frame.u.m0);
@@ -534,7 +534,7 @@ void func_01B0AA28(ControllerTask *a0)
         f50 = 50.0f;
         {
             r2_6_1 = D_01B06E10;
-            func_002DD0B0(translation, r2_6_1 + 0x20);
+            sceVu0CopyVector(translation, r2_6_1 + 0x20);
 
             c_r1 = (u8 *)&frame.u.m0;
             {
@@ -548,12 +548,12 @@ void func_01B0AA28(ControllerTask *a0)
                 float fv = frame.vec[1];
                 r2_2_1 = (int)D_01B08100;
                 second->translation[1] = fv - 20.0f;
-                func_002DCF48(frame.mtx, (u8 *)r2_2_1 - 0xB0);
+                sceVu0InversMatrix(frame.mtx, (u8 *)r2_2_1 - 0xB0);
             }
             {
                 void *arg2 = translation;
-                __asm__("" : "+r"(arg2)); /* DEBT(ORDER): preserves arg2 copy scheduling for func_002DCE08 */
-                func_002DCE08(&position->v, frame.mtx, arg2);
+                __asm__("" : "+r"(arg2)); /* DEBT(ORDER): preserves arg2 copy scheduling for sceVu0ApplyMatrix */
+                sceVu0ApplyMatrix(&position->v, frame.mtx, arg2);
             }
 
             {
@@ -575,7 +575,7 @@ void func_01B0AA28(ControllerTask *a0)
             }
         }
 
-        switch (func_001AF358()) {
+        switch (MsGetBattleScene()) {
         case 0x02370000:
             first->translation[0] = -20.0f;
             first->translation[1] = -100.0f;
@@ -598,7 +598,7 @@ void func_01B0AA28(ControllerTask *a0)
             break;
         }
 
-        if (func_001AF358() == 0x02380000) {
+        if (MsGetBattleScene() == 0x02380000) {
             int val = 2048;
             frame.u.m0.p[0] = camera;
             ((CallMsg *)c_r1)->w[1] = val;

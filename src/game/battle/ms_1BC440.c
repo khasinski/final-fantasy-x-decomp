@@ -352,7 +352,7 @@ int MsGetBattleMessageFlag(void) {
     return r;
 }
 
-int func_001BD360(void) {
+int MsGetSaveConfigEnglish(void) {
     int a = FFXGetLang();
     s16 v;
     if (MsGetCheckEnglish() != 0 && a != 6) {
@@ -1116,12 +1116,12 @@ void MsSetSaveParam(int id)
         mod->magicReduction = pct.fields.magicReduction;
     }
     max = 9999;
-    if ((p->abilityFlags[1] >> 9) & 1) {
+    if ((p->abilityFlags[1] >> BTL_AB1_BREAK_HP_LIMIT) & 1) {
         max = 99999;
     }
     p->maxHp = MsCheckRange(a.fields.maxHp, 0, max);
     max = 999;
-    if ((p->abilityFlags[1] >> 10) & 1) {
+    if ((p->abilityFlags[1] >> BTL_AB1_BREAK_MP_LIMIT) & 1) {
         max = 9999;
     }
     p->maxMp = MsCheckRange(a.fields.maxMp, 0, max);
@@ -1135,7 +1135,7 @@ void MsSetSaveParam(int id)
     p->stats[7] = MsCheckRange(a.fields.stats[7], 1, 255);
     p->hp = MsCheckRange(p->hp, 0, p->maxHp);
     p->mp = MsCheckRange(p->mp, 0, p->maxMp);
-    if (MsGetSavePlyJoin(id) != 0 && ((p->abilityFlags[2] >> 1) & 1)) {
+    if (MsGetSavePlyJoin(id) != 0 && ((p->abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
         g_BtlEncountOn = 0;
     }
 }
@@ -1186,7 +1186,7 @@ u8 MsSaveEncountCheck(void) {
     int i;
     D_003172F0.f107 = 1;
     for (i = 0; i < 0x12; i++) {
-        if (MsGetSavePlyJoin(i) != 0 && ((g_SavePartySlots[i].abilityFlags[2] >> 1) & 1)) {
+        if (MsGetSavePlyJoin(i) != 0 && ((g_SavePartySlots[i].abilityFlags[2] >> BTL_AB2_NO_ENCOUNTERS) & 1)) {
             D_003172F0.f107 = 0;
         }
     }

@@ -22,7 +22,7 @@ int func_01B017E8(void)
     float pos[4];
     int i;
 
-    func_002DD0B0(pos, D_01B00B40);
+    sceVu0CopyVector(pos, D_01B00B40);
     D_01B00850 = (D_01B00850 < 1.0f) ? 1.0f : ((D_01B00850 > 50.0f) ? 50.0f : D_01B00850);
     D_01B00854 = (D_01B00854 < 1.0f) ? 1.0f : ((D_01B00854 > 50.0f) ? 50.0f : D_01B00854);
 

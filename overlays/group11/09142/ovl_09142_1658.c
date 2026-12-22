@@ -9,14 +9,14 @@ extern void *D_01B00828;
 extern void *D_01B00858;
 extern u8 D_01B00E90[];
 
-extern void *D_00303550;
+extern void *g_SgPacketPtr;
 
 void func_01B01658(void)
 {
-    func_002A7120(D_01B00658, 2, 1);
+    op_mdc_size_get(D_01B00658, 2, 1);
     if (D_01B00828 == 0) {
         D_01B00828 = D_01B00858;
-        op_mdc_all_make_delhide(D_01B00828, D_01B00658, 2, D_00303550);
+        op_mdc_all_make_delhide(D_01B00828, D_01B00658, 2, g_SgPacketPtr);
     }
     func_002EF0D0(D_01B00E90, 0, 0x70);
     D_01B00F04 = D_01B00F00 = 0;

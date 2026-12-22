@@ -119,7 +119,7 @@ void ovl_09662_3a00(Task9662 *a0)
             p[5] = (void *)1;
             fn_ovl_ca18(p);
 
-            func_001C5E90(g_ovl_ptr_4f4, w->w590->id, 32);
+            MsSetDamage(g_ovl_ptr_4f4, w->w590->id, 32);
             {
                 s32 next = w->state + 1;
                 w->state = next;

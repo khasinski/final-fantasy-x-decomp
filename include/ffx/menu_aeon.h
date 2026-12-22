@@ -135,7 +135,7 @@ extern s32 g_BtlEndSpoilWeaponTop;
 extern u16 *g_BtlEndSaveWeaponList;
 extern void MenuSummon_CmdWindowCtrl();
 extern void MenuSummon_WindowDraw();
-extern int func_0022F9E8(Task *window, int index, int action);
+extern int MenuSummon_CmdSelectionCheck(Task *window, int index, int action);
 extern void TOMenuDrawWorldMapWindow();
 extern void MenuStatus_DrawMainWindow();
 extern void UpdateGearCustomizationMenuState();

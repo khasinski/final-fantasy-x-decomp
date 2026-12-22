@@ -22,7 +22,7 @@ void rcbgTrxDraw(W3Item *item)
     W3Img *img = (W3Img *)item;
 
     if (img->pendingFrame != -1) {
-        func_0019A2E0(img);
+        rcbgTrxSendFrame(img);
         img->pendingFrame = -1;
     }
 }
@@ -56,7 +56,7 @@ R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p)
     return p + 1;
 }
 
-void func_0019A2E0(W3Img *img)
+void rcbgTrxSendFrame(W3Img *img)
 {
     R2Qw *p = g_SgPacketPtr;
     DmaChannel *ch;
@@ -100,7 +100,7 @@ u8 *rcbgTrxGetEntryData(W3Img *o, int n) {
     return o->buf + o->stride * n + 0x10;
 }
 
-void func_0019A420(W3Img *o) {
+void rcbgTrxInitImageTags(W3Img *o) {
     int i;
     R2Qw *q;
     u32 w;

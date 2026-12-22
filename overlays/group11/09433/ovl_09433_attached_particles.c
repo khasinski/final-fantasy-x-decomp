@@ -38,8 +38,8 @@ extern void func_01B04BA8(float dst[][4], float left[][4], float right[][4]);
 
 static inline void place(float *pos, float m[4][4], float *offset, P5Vec *origin)
 {
-    func_002DCE08(pos, m, offset);
-    func_002DD020(pos, origin, pos);
+    sceVu0ApplyMatrix(pos, m, offset);
+    sceVu0AddVector(pos, origin, pos);
     pos[3] = 1.0f;
 }
 
@@ -106,7 +106,7 @@ static inline void rotation_zyx(float m[4][4], u32 *angles)
  * inlined, the call takes its matrix addresses straight from sp as in retail. */
 static inline int to_screen(float out[4][4], float m[4][4])
 {
-    func_002DCE38(out, D_01B00850, m);
+    sceVu0MulMatrix(out, D_01B00850, m);
     return 0;
 }
 
@@ -166,7 +166,7 @@ void func_01B04380(EgoIter *arg)
                 func_01B05AB8(q);
             }
             sizeFactor = 0.6f;
-            func_002DD128(mat);
+            sceVu0UnitMatrix(mat);
             offset[2] = 0;
             offset[1] = 0;
             offset[3] = 1;
@@ -181,7 +181,7 @@ void func_01B04380(EgoIter *arg)
 
                     p->anim.frame = 0;
                     p->anim.timer = 0;
-                    r = func_001ACED8() - center;
+                    r = frnd() - center;
                     rnd = func_001ACEA0();
                     p->anim.timer = rnd;
                     p->animationIndex = ((rnd & 3) == 0);
@@ -199,7 +199,7 @@ void func_01B04380(EgoIter *arg)
                     __asm__("" :  : "f"(sizeFactor));
                     p->growth = 0.0f;
                     p->active = 1;
-                    p->vy = (func_001ACED8() - center) * 0.5f;
+                    p->vy = (frnd() - center) * 0.5f;
                     angles[1] = func_001ACEA0();
                     angles[2] = func_001ACEA0() & 0x7fff;
 
@@ -239,7 +239,7 @@ draw:
                     float scale;
                     u32 rot;
 
-                    func_002DCE08(mat[3], D_01B00810, p->pos);
+                    sceVu0ApplyMatrix(mat[3], D_01B00810, p->pos);
                     rot = p->rot;
                     scale = p->baseScale * p->growth;
                     mat[2][2] = scale;

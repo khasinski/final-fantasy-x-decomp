@@ -9,7 +9,7 @@ void ovl_09468_2a18(Msg2A18 *m) {
     o->col30[1] = (float)o->particle.scale[1] * (1.0f / 4096.0f);
     o->col30[2] = (float)o->particle.scale[2] * (1.0f / 4096.0f);
     o->col30[3] = (float)o->particle.scale[3] * (1.0f / 4096.0f);
-    func_002DD0B0(o->dst40, m->vec);
+    sceVu0CopyVector(o->dst40, m->vec);
     h = m->h08;
     o->duration = h;
     o->framesLeft = h;

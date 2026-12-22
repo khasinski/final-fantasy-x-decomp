@@ -67,7 +67,7 @@ void func_01B0F228(EgoGroupCallback *arg)
             EgoVec *scl = &D_01B031C0.scl[i];
             EgoNdPart *ppp = &D_01B09DC0[i];
 
-            func_001C5E90(D_01B00554, P6_GROUP_SLOT(grp, i)->character.id, 0);
+            MsSetDamage(D_01B00554, P6_GROUP_SLOT(grp, i)->character.id, 0);
 
             msg.p[0] = pos;
             msg.p[1] = &D_01B00938;

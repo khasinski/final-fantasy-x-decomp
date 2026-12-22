@@ -127,8 +127,8 @@ extern struct Oef2Hdr *D_01B0070C;
 extern int D_01B007C0;
 extern Vec D_01B00900, D_01B00CF0, D_01B00D10;
 
-extern void func_00118058(int);
-extern void func_00293F10(int);
+extern void Sg_EnFocus(int);
+extern void op_et_tex_load_triger(int);
 extern void func_01B0A6C8(void *);
 extern void func_01B0B758(PulseArgs_09621_5808 *);
 extern void func_01B0BD80(void *);
@@ -199,7 +199,7 @@ again:
         ComponentTransformInit *q;
         u8 *sc910;
 
-        func_00293F10(0);
+        op_et_tex_load_triger(0);
         p = &a;
         a.attach.init.object = &w->glow;
         p->attach.init.parent = D_01B00BD0;
@@ -379,9 +379,9 @@ again:
         w->cameraRotation.angles[0] = -0x400;
         w->cameraRotation.angles[1] = -0x3000;
         w->target.offset[2] = -124.0f;
-        func_00118058(1);
-        func_00118098(0, 0x5000);
-        func_00118098(1, 0x1D000);
+        Sg_EnFocus(1);
+        Sg_SetFocus(0, 0x5000);
+        Sg_SetFocus(1, 0x1D000);
         {
             r_2_i.i = 0x600;
             a.word.object = &w->camera;
@@ -402,7 +402,7 @@ again:
         a.word.object = &w->camera;
         a.word.value = 0;
         func_01B0BFE0(&a.word);
-        func_00118058(0);
+        Sg_EnFocus(0);
         {
             r_2_i.i = -0x400;
             w->eye.offset[0] = w->focus.value[0] = 5.0f;
@@ -441,7 +441,7 @@ again:
     case 170: {
         Args *p;
 
-        func_001A81E8(w->camera.camera, 300.0f);
+        MsCameraSetScrDpt(w->camera.camera, 300.0f);
         p = &a;
         p->depth.depth = 300.0f;
         a.depth.object = &w->camera;
@@ -462,7 +462,7 @@ again:
             p->fade.scalarRate = 1.0f;
             func_01B0A6C8(p);
         }
-        func_002DD0B0(w->focus.value, D_01B00CF0);
+        sceVu0CopyVector(w->focus.value, D_01B00CF0);
         {
             float f2 = 50.0f;
             s32 a0 = -0x2400;
@@ -486,7 +486,7 @@ again:
         a.update.object = &w->target;
         a.update.tick = D_01B00CE0 + 1;
         func_01B110B0(p);
-        func_002DD0B0(w->flareOffset.value, w->target.position);
+        sceVu0CopyVector(w->flareOffset.value, w->target.position);
         w->flareScale.value[0] = 1.0f;
         w->flareScale.value[1] = 1.0f;
         w->flareScale.value[2] = 1.0f;
@@ -543,8 +543,8 @@ again:
         v[2] = -20.0f;
         v[0] = 0.0f;
         v[3] = 0.0f;
-        func_002DCE08(v, w->cameraTransform.matrix, v);
-        func_002DD020(w->eye.offset, D_01B00CF0, v);
+        sceVu0ApplyMatrix(v, w->cameraTransform.matrix, v);
+        sceVu0AddVector(w->eye.offset, D_01B00CF0, v);
         break;
     case 172:
         if (w->delay < 41) {
@@ -580,8 +580,8 @@ again:
         v[2] = -20.0f;
         v[0] = 0.0f;
         v[3] = 0.0f;
-        func_002DCE08(v, w->cameraTransform.matrix, v);
-        func_002DD020(w->eye.offset, D_01B00CF0, v);
+        sceVu0ApplyMatrix(v, w->cameraTransform.matrix, v);
+        sceVu0AddVector(w->eye.offset, D_01B00CF0, v);
         if (w->delay <= 0) {
             w->stage = 410;
             goto again; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
@@ -590,7 +590,7 @@ again:
     case 410: {
         Args *p;
 
-        func_001A81E8(w->camera.camera, 380.0f);
+        MsCameraSetScrDpt(w->camera.camera, 380.0f);
         p = &a;
         p->depth.depth = 380.0f;
         a.depth.object = &w->camera;
@@ -727,12 +727,12 @@ again:
         v[2] = -280.0f;
         v[3] = 0.0f;
         count = 0;
-        func_002DCE08(v, w->cameraTransform.matrix, v);
-        func_002DD020(w->focus.value, w->focus.value, v);
+        sceVu0ApplyMatrix(v, w->cameraTransform.matrix, v);
+        sceVu0AddVector(w->focus.value, w->focus.value, v);
         center = w->center;
-        func_002DD020(w->eye.offset, w->eye.offset, v);
+        sceVu0AddVector(w->eye.offset, w->eye.offset, v);
         w->target.offset[2] -= -280.0f;
-        { void *d900 = D_01B00900; p = &a; { float *o = a.center.origin; __asm__("" : "+r"(o) : "r"(p), "r"(d900)); func_002DD0B0(o, d900); } }
+        { void *d900 = D_01B00900; p = &a; { float *o = a.center.origin; __asm__("" : "+r"(o) : "r"(p), "r"(d900)); sceVu0CopyVector(o, d900); } }
         {
             float f1 = 1.0f;
             __asm__("" : "+f"(f1));
@@ -757,9 +757,9 @@ again:
         __asm__ volatile("sqc2 $vf29, 0(%0)" : : "r"(p->center.position) : "memory");
         { float *orig_p = p->center.origin; OVL_VEC3_OP("vadd", center, orig_p, p->center.position); }
         center[3] = 1.0f;
-        func_002DD038(center, center, w->bodyTransform.matrix[3]);
+        sceVu0SubVector(center, center, w->bodyTransform.matrix[3]);
         w->center[3] = 1.0f;
-        func_002DD038(w->direction, w->focus.value, center);
+        sceVu0SubVector(w->direction, w->focus.value, center);
         w->stage++;
         w->speedX = 0;
         w->base = 1.0f;
@@ -771,10 +771,10 @@ again:
             w->base = 0.0f;
             w->stage++;
         }
-        func_002DD068(v, w->direction, w->base);
+        sceVu0ScaleVector(v, w->direction, w->base);
         __asm__("" : : "r"(w->direction));
-        func_002DD020(w->focus.value, w->center, v);
-        func_002DD0B0(w->eye.offset, w->focus.value);
+        sceVu0AddVector(w->focus.value, w->center, v);
+        sceVu0CopyVector(w->eye.offset, w->focus.value);
     case 502:
         w->speedX += 3;
         if (w->speedX >= 0x80)
@@ -905,6 +905,6 @@ again:
         }
         break;
     }
-    func_002DD0B0(D_01B00D10, w->eye.position);
+    sceVu0CopyVector(D_01B00D10, w->eye.position);
     w->delay--;
 }

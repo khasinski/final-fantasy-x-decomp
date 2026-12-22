@@ -41,7 +41,7 @@ extern void fn_01b08538(void *);
 extern void fn_01b08a08(void *);
 extern void fn_01b0e8e8(void *);
 
-extern void func_001A9FE8(s32, float *);
+extern void MsCameraGetPosNow(s32, float *);
 
 #define DEF_CALL2(name) static __inline__ void call_##name(void *a, void *b) { void *m[2]; m[0] = a; m[1] = b; name(m); }
 #define DEF_CALL3(name) static __inline__ void call_##name(void *a, void *b, void *c) { void *m[3]; m[0] = a; m[1] = b; m[2] = c; name(m); }
@@ -92,11 +92,11 @@ void ovl_09086_01b06a10(Obj6A10 *s0) {
 
     s0->f2CC = 1;
     call_fn_01b0f5a0(s0->f330, g_sym_0b20);
-    func_001A9FE8(1, s0->f350);
+    MsCameraGetPosNow(1, s0->f350);
     s0->f35C = 1.0f;
 
     call_fn_01b0f5a0(s0->f360, g_sym_0b20);
-    func_001A9FE8(0, s0->f380);
+    MsCameraGetPosNow(0, s0->f380);
     s0->f38C = 1.0f;
 
     call_fn_01b0a180(g_sym_0b70, g_sym_0b20, g_sym_08f0, 0, 0, 0, s0->f360, g_sym_1fc0, s0->f330, g_sym_08f0);
@@ -107,7 +107,7 @@ void ovl_09086_01b06a10(Obj6A10 *s0) {
 
     call_fn_01b08a08(g_sym_2640, g_sym_0b40, g_sym_22f0, g_sym_08f0);
 
-    func_001736F0(func_00173708() & ~4U);
+    yiSetDrawMask(yiGetDrawMask() & ~4U);
 
     call_fn_01b0e8e8(g_sym_2580, g_sym_0b40);
 

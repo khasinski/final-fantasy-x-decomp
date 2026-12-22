@@ -8,7 +8,7 @@ extern ShapeDrawParams g_0930;
 
 extern void func_01B02F20(void *, void *);
 extern void func_01B01CF0(int, int, float *, float *);
-extern void *func_002CD590(void *, ShapeDrawParams *);
+extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void ovl_09429_6290(P8Task *task)
 {
@@ -28,7 +28,7 @@ void ovl_09429_6290(P8Task *task)
     func_01B02F20(m1, m2);
     ctx = &g_0930;
     ctx->matrix = m3;
-    func_002DD128(m0);
+    sceVu0UnitMatrix(m0);
 
     for (i = 0; i < g_b604; i++, p++) {
         float scale;
@@ -92,18 +92,18 @@ void ovl_09429_6290(P8Task *task)
             *angp = ang;
         }
 
-        func_002DD1C8(m3, m0, p->angle);
+        sceVu0RotMatrixZ(m3, m0, p->angle);
         func_01B01CF0(p->target, p->joint, (p->flags & 2) ? p->offset : 0, v140);
-        func_002DCE08(&m3[12], m2, v140);
+        sceVu0ApplyMatrix(&m3[12], m2, v140);
 
         ctx->secondMatrix = 0;
         if (p->flags & 1) {
-            func_002DD0C0(m4, m3);
+            sceVu0CopyMatrix(m4, m3);
             m4[14] += p->zOffset;
-            func_002DCE38(m4, m1, m4);
+            sceVu0MulMatrix(m4, m1, m4);
             ctx->secondMatrix = m4;
         }
-        func_002DCE38(m3, m1, m3);
+        sceVu0MulMatrix(m3, m1, m3);
 
         if (p->colorDuration > 0) {
             int t = p->colorFrame;
@@ -129,7 +129,7 @@ void ovl_09429_6290(P8Task *task)
             flag = p->animation.playing;
         }
         if (flag == 1) {
-            ctx->packet = func_002CD590((u8 *)adata + fr->offset, ctx);
+            ctx->packet = op_shape_draw((u8 *)adata + fr->offset, ctx);
         } else {
             p->life = 1;
         }

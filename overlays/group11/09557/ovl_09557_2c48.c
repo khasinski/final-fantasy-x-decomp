@@ -38,7 +38,7 @@ void func_01B02C48(Obj9557_09557_2c48 *o, int a1, int a2, void *a3)
     m.p0 = D_01B00A10;
     m.p4 = o;
     func_01B0F550(&m);
-    func_002DD0B0(o->v30, a3);
+    sceVu0CopyVector(o->v30, a3);
     o->w54 = a2;
     o->w50 = a1;
     o->state = 0;

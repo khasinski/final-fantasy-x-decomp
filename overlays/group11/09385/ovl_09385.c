@@ -46,9 +46,9 @@ extern u8 D_01B98D10[];
 struct Chr;
 struct Vec4;
 /* DEBT(TYPE): original caller requires this return convention for register allocation. */
-int func_00107428_i(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out) __asm__("func_00107428");
-void func_00110220(void *chr, float *x, float *y, float *z);
-void func_0026BE48(float *mtx, int angle);
+int func_00107428_i(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out) __asm__("Ch_ElemGetPos");
+void Ch_GetPos(void *chr, float *x, float *y, float *z);
+void pppGetRotMatrixY(float *mtx, int angle);
 void func_001CDDD8(int eff_id);
 
 #define ROW_SCALE(row, f, ki) \
@@ -59,7 +59,7 @@ void func_01B00698(Slot80 *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    D_006A3924 = &D_01B01540;
+    g_PppCurrentHeapMgr = &D_01B01540;
     _pppStartPart(o, 0x1000, D_01B01610.parts[id], 1);
     o->pose.angles[0] = (int)rx;
     o->pose.angles[1] = (int)ry;
@@ -80,9 +80,9 @@ void func_01B007A8(Slot80 *o)
 {
     if (o->slotIndex != 0) {
         pppSetMatrix(o);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = &D_01B01540;
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        g_PppCurrentHeapMgr = &D_01B01540;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->slotIndex = 0;
         }
@@ -92,7 +92,7 @@ void func_01B007A8(Slot80 *o)
 void func_01B00840(void *res)
 {
     op_oef2_set2(res);
-    func_002D02E8(res, 0, 1000, 0x100);
+    op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     op_oef2_sound_cue_multi(res, 0, 1000, 0x100);
 }
 
@@ -100,8 +100,8 @@ int func_01B00888(int eff_id)
 {
     D_01B01230 = eff_id;
     func_00266F40();
-    D_01B01570 = func_0013B150(7);
-    D_01B01574 = func_0013B150(20);
+    D_01B01570 = AtelGetCharHandleFromBindPC2(7);
+    D_01B01574 = AtelGetCharHandleFromBindPC2(20);
     func_01B00840(D_01B18920);
     D_01B0156C = D_01B01578 = D_01B0157C = D_01B01580 = D_01B01588 = D_01B0158C = D_01B01590 = 0;
     return 0;
@@ -122,7 +122,7 @@ int func_01B00920(void)
     u8 pad[0x50];
 
     if (D_01B0063C == 0) {
-        if (func_0029B830(D_01B01230) != 0) {
+        if (op_et_cue_busy_check(D_01B01230) != 0) {
             return 0;
         }
         D_01B0063C++;
@@ -146,8 +146,8 @@ void func_01B009C8(struct ScriptWork *obj, void *context)
     float b[4];
     float *out = (float *)obj->data;
 
-    func_00107428(D_01B01574, 19, 0, (struct Vec4 *)a);
-    func_00107428(D_01B01574, 35, 0, (struct Vec4 *)b);
+    Ch_ElemGetPos(D_01B01574, 19, 0, (struct Vec4 *)a);
+    Ch_ElemGetPos(D_01B01574, 35, 0, (struct Vec4 *)b);
     a[0] = (a[0] + b[0]) * 0.5f;
     a[1] = (a[1] + b[1]) * 0.5f;
     a[2] = (a[2] + b[2]) * 0.5f;
@@ -165,14 +165,14 @@ int func_01B00A80(void)
         pppInitEnv(&D_01B01540, &D_01B01610, D_01B18910, 0x80000);
     }
     if (Sg_GetCurExecFrames() == 0) {
-        D_006A3BC4 = 1;
+        g_pppUpdatePaused = 1;
     } else {
-        D_006A3BC4 = 0;
+        g_pppUpdatePaused = 0;
     }
-    func_001AACA0(D_006A3A70);
-    ((int (*)(void *))func_001A9EE0)(D_006A3970);
-    D_006A3BCC = D_01B98D10;
-    if (func_0014AA50(4)) {
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    ((int (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B98D10;
+    if (AtelGetEffectFlag(4)) {
         float a[4];
         float b[4];
         if (D_01B01584 == 0 && D_01B01594 == 0) {
@@ -186,10 +186,10 @@ int func_01B00A80(void)
         D_01B014C0.pose.position.z = (a[2] + b[2]) * 0.5f + D_01B00670.z;
         func_01B007A8(&D_01B014C0);
         func_01B007A8(&D_01B01340);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B01584++;
         }
-    } else if (func_0014AA50(3)) {
+    } else if (AtelGetEffectFlag(3)) {
         if (D_01B01580 == 0 && D_01B01590 == 0) {
             func_01B00698(&D_01B01440, 5, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.45f, 0.45f, 0.45f);
             D_01B00630[2] = func_01B009C8;
@@ -203,7 +203,7 @@ int func_01B00A80(void)
         D_01B01440.pose.position.x += D_01B00660.x;
         D_01B01440.pose.position.y += D_01B00660.y;
         D_01B01440.pose.position.z += D_01B00660.z;
-        func_0026BE48(D_01B015C0, -D_01B01440.pose.angles[1]);
+        pppGetRotMatrixY(D_01B015C0, -D_01B01440.pose.angles[1]);
         {
             float inv;
             int ki;
@@ -217,17 +217,17 @@ int func_01B00A80(void)
             ROW_SCALE(&D_01B015C0[8], inv, ki);
             D_01B015C0[14] = -D_01B01440.pose.position.z * inv;
         }
-        func_00268610(&D_01B01440, D_01B00630, 0);
+        pppCallObjectCallbacks(&D_01B01440, D_01B00630, 0);
         func_01B007A8(&D_01B01440);
         func_01B007A8(&D_01B01340);
         func_01B007A8(&D_01B012C0);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B01580++;
         }
-    } else if (func_0014AA50(2)) {
+    } else if (AtelGetEffectFlag(2)) {
         if (D_01B0157C == 0 && D_01B0158C == 0) {
             func_01B00698(&D_01B012C0, 2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.03f, 0.03f, 0.03f);
-            func_00110220(D_01B01570, &D_01B012C0.pose.position.x, &D_01B012C0.pose.position.y, &D_01B012C0.pose.position.z);
+            Ch_GetPos(D_01B01570, &D_01B012C0.pose.position.x, &D_01B012C0.pose.position.y, &D_01B012C0.pose.position.z);
             func_01B00698(&D_01B01340, 3, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.03f, 0.03f, 0.03f);
             func_01B00698(&D_01B013C0, 4, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.038f, 0.038f, 0.038f);
             D_01B0158C = 1;
@@ -250,23 +250,23 @@ int func_01B00A80(void)
             func_01B007A8(&D_01B01340);
         }
         func_01B007A8(&D_01B01240);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B0157C++;
         }
-    } else if (func_0014AA50(1)) {
+    } else if (AtelGetEffectFlag(1)) {
         if (D_01B01578 == 0 && D_01B01588 == 0) {
             func_01B00698(&D_01B01240, 0, -60.875988f, -10.102066f, -56.469658f, 0.0f, 0.0f, 0.0f, 0.073f, 0.073f, 0.073f);
             D_01B01588 = 1;
         }
         func_01B007A8(&D_01B01240);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B01578++;
         }
     }
     if (D_01B01584 == 50) {
         func_001CDDD8(D_01B01230);
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         D_01B0156C++;
     }
     return 0;

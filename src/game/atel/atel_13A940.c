@@ -217,7 +217,7 @@ void *AtelGetRealVarAdrs(Actor *a, u32 var) {
     return res;
 }
 
-int func_0013AF90(int id) {
+int AtelGetIDFromBindPC(int id) {
     int n = D_0058E3D8->actorCount;
     int i;
 
@@ -241,7 +241,7 @@ int AtelGetPartyWorker(int v) {
         if (v == 0xFF) {
             r = -1;
         } else {
-            r = func_0013AF90(v);
+            r = AtelGetIDFromBindPC(v);
         }
     }
     return r;
@@ -272,7 +272,7 @@ int AtelGetKeepBattlePartyFromID(int id) {
 }
 
 Chr *AtelGetCharHandleFromBindPC(int id) {
-    int i = func_0013AF90(id);
+    int i = AtelGetIDFromBindPC(id);
     Actor *a;
 
     if (i < 0) {
@@ -286,7 +286,7 @@ Chr *AtelGetCharHandleFromBindPC(int id) {
 }
 
 Chr *AtelGetCharHandleFromBindPC2(int id) {
-    int i = func_0013AF90(id);
+    int i = AtelGetIDFromBindPC(id);
     Actor *a;
 
     if (i < 0) {
@@ -299,8 +299,8 @@ Chr *AtelGetCharHandleFromBindPC2(int id) {
     return 0;
 }
 
-int func_0013B1A8(int id, int idx) {
-    int i = func_0013AF90(id);
+int AtelGetElemHandleFromBindPC(int id, int idx) {
+    int i = AtelGetIDFromBindPC(id);
 
     if (i < 0) {
         return 0;
@@ -311,8 +311,8 @@ int func_0013B1A8(int id, int idx) {
     return 0;
 }
 
-int func_0013B210(int id, int idx) {
-    int i = func_0013AF90(id);
+int AtelGetElemHandleFromBindPC2(int id, int idx) {
+    int i = AtelGetIDFromBindPC(id);
 
     if (i < 0) {
         return 0;

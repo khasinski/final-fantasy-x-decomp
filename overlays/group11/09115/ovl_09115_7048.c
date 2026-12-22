@@ -24,7 +24,7 @@ void func_01B07048(EgoAncBldInit *a0)
         m->ring.readIndex = 0;
         m->ring.usedCount = 0;
         m->ring.writeIndex = 0;
-        func_002DD0B0(n->v40, direction);
+        sceVu0CopyVector(n->v40, direction);
     }
 
     n->age = 0;

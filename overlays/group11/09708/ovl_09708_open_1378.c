@@ -12,11 +12,11 @@ extern HeapMgr D_01B00678;
 extern Slot80 D_01B00930[];
 extern char D_01B02820[];
 
-extern u8 D_006A3930;
-extern u8 D_006A3970;
-extern u8 D_006A39B0;
-extern u8 D_006A3A70;
-extern u8 D_006A3AB0;
+extern u8 g_pppWorldMatrix;
+extern u8 g_pppCameraMatrix;
+extern u8 g_pppWorldViewMatrix;
+extern u8 g_pppScreenMatrix;
+extern u8 g_pppWorldScreenMatrix;
 
 extern void func_01B00E68(void *, int, float, float);
 extern int func_01B02430(char *, ...);

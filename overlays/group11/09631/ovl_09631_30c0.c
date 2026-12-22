@@ -85,13 +85,13 @@ void func_01B030C0(void) {
     w->vA50.y += 8.333333f;
 
     if (cnt == 0) {
-        func_002DD128(mtx);
-        func_002DD318(mtx, mtx, func_002B3DB0(3.1415927f));
+        sceVu0UnitMatrix(mtx);
+        sceVu0RotMatrixY(mtx, mtx, op_random(3.1415927f));
         vec[0] = 0.0f;
         vec[1] = 0.0f;
-        vec[2] = func_002B3DF8(10.0f) + 30.0f;
+        vec[2] = op_random_p(10.0f) + 30.0f;
         vec[3] = 1.0f;
-        func_002DCE08(vec, mtx, vec);
+        sceVu0ApplyMatrix(vec, mtx, vec);
         w->w314C = 40;
         w->vA00.x = w->vA50.x + vec[0];
         w->vA00.y = w->vA50.y + 50.0f;
@@ -106,8 +106,8 @@ void func_01B030C0(void) {
     w->v9C0.y = val;
     w->v9C0.x = val;
 
-    func_00118098(0, func_002EFD78() % 0x8000);
-    func_00118098(1, func_002EFD78() % 0x8000);
+    Sg_SetFocus(0, func_002EFD78() % 0x8000);
+    Sg_SetFocus(1, func_002EFD78() % 0x8000);
 }
 
 void func_01B03330(void) {

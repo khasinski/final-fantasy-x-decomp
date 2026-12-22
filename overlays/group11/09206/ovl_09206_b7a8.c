@@ -8,7 +8,7 @@ P8Task *func_01B07B20(P8TaskFn);
 void func_01B07CE8(P8Task *t);
 void func_01B07BA0(P8Task *t);
 float func_01B08968(float a0, float a1, float a2, float a3);
-float func_002B3DB0(float a0);
+float op_random(float a0);
 
 void func_01B0B818(P8Task *t);
 
@@ -47,10 +47,10 @@ void func_01B0B818(P8Task *t)
         f20 = func_01B08968(s0->curve[0][0], s0->curve[0][1], s0->curve[0][2], s0->phase);
         f21 = func_01B08968(s0->curve[1][0], s0->curve[1][1], s0->curve[1][2], s0->phase);
         if (s0->flags & 1) {
-            f20 = func_002B3DB0(f20);
+            f20 = op_random(f20);
         }
         if (s0->flags & 2) {
-            f21 = func_002B3DB0(f21);
+            f21 = op_random(f21);
         }
     } else {
         f21 = 0.0f;

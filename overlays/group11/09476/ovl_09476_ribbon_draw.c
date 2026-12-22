@@ -15,10 +15,10 @@ typedef struct {
     float x[12], y[12], z[12];
 } Coefficients;
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void RIBBON_PREPARE_SPLINE(float *, RibbonVector *, float *, float *, float *, float *, int);
 extern void RIBBON_SAMPLE_SPLINE(RibbonVector *, RibbonVector *, float *, float *, float *, float *, int, float);
-extern int func_002DD9F8(RibbonVector *, RibbonVector *, RibbonVector *);
+extern int sceVu0ClipScreen3(RibbonVector *, RibbonVector *, RibbonVector *);
 
 /* Copy one quadword. */
 static __inline__ void copyQuad(RibbonVector *dst, RibbonVector *src)
@@ -91,9 +91,9 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
         p->halves[1] = 0x51;
     }
     RIBBON_MATRICES(m1, m2);
-    func_002DD128(matrix);
-    func_002DCE38(matrix, m2, matrix);
-    func_002DCE38(matrix, m1, matrix);
+    sceVu0UnitMatrix(matrix);
+    sceVu0MulMatrix(matrix, m2, matrix);
+    sceVu0MulMatrix(matrix, m1, matrix);
     color0.i[0] = r->colors[0].channel[0];
     color0.i[1] = r->colors[0].channel[1];
     color0.i[2] = r->colors[0].channel[2];
@@ -106,7 +106,7 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
         copyQuad(&b[i], &r->right[newest]);
         if (--newest < 0) newest = 8;
     }
-    work = func_001038F8();
+    work = Sg_PacketGetPtr();
     RIBBON_PREPARE_SPLINE(work, a, knotsA, ca.x, ca.y, ca.z, r->count);
     submitted = 0;
     RIBBON_PREPARE_SPLINE(work, b, knotsB, cb.x, cb.y, cb.z, r->count);
@@ -141,8 +141,8 @@ void RIBBON_DRAW(Ribbon *r, RibbonVector *left, RibbonVector *right)
         p++;
         projectPoint(&scr3, matrix, &next1);
         packXyz(p, &scr3);
-        if (!func_002DD9F8(&scr0, &scr1, &scr2) &&
-            !func_002DD9F8(&scr1, &scr2, &scr3)) {
+        if (!sceVu0ClipScreen3(&scr0, &scr1, &scr2) &&
+            !sceVu0ClipScreen3(&scr1, &scr2, &scr3)) {
             func_002DA610(0, 0);
             ++submitted;
             sceDmaSend(dma, DMA_SCRATCHPAD_CHAIN(packet));

@@ -17,19 +17,19 @@ int func_01B017B8(Slot80 *p)
 
     if (p - D_01B00840 == 0) {
         func_01B01628(m, (void *)D_01B012C8, D_01B007B8, p->pose.scale[0]);
-        func_002DD0C0(&D_006A3930, m);
+        sceVu0CopyMatrix(&g_pppWorldMatrix, m);
     } else {
         func_01B01628(m, (void *)D_01B012C4, D_01B007BC, p->pose.scale[0]);
-        func_002DD0C0(&D_006A3930, m);
+        sceVu0CopyMatrix(&g_pppWorldMatrix, m);
     }
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B00808;
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00808;
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        D_006A3924 = &D_01B00808;
+        g_PppCurrentHeapMgr = &D_01B00808;
         func_00267530(p);
-        D_006A3924 = &D_01B00808;
-        func_00267658(p, 0x1000, D_01B00800->parts[13], 1);
+        g_PppCurrentHeapMgr = &D_01B00808;
+        _pppStartPart(p, 0x1000, D_01B00800->parts[13], 1);
     }
     return 1;
 }

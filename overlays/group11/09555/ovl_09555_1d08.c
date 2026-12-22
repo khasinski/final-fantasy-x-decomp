@@ -92,7 +92,7 @@ typedef struct {
 extern Obj1258 D_01B01258;
 extern Work9555_09555_1d08 *D_01B0ABE8;
 
-extern void func_00173650(void *);
+extern void yiSetBackColor(void *);
 
 extern void *func_01B03AA8(s32);
 extern void *func_01B03AE0(s32, s32);
@@ -121,9 +121,9 @@ void func_01B02B90(void);
 
 void func_01B01D08(void)
 {
-    func_00103208(func_01B03AA8(3));
-    func_00103208(func_01B03AA8(4));
-    func_00103208(func_01B03AA8(5));
+    Ch_Dispose(func_01B03AA8(3));
+    Ch_Dispose(func_01B03AA8(4));
+    Ch_Dispose(func_01B03AA8(5));
     func_01B052A8(0x301A);
     func_01B052A8(0x301B);
     func_01B052A8(0x301C);
@@ -147,17 +147,17 @@ void func_01B01D98(void)
     p = func_01B05268(0x301A);
     d->pC4 = p;
     d->b17 = 0x20;
-    func_00110648(p, 0);
+    Ch_EnClip(p, 0);
 
     p = func_01B05268(0x301B);
     d->pC8 = p;
     d->b18 = 0x21;
-    func_00110648(p, 0);
+    Ch_EnClip(p, 0);
 
     p = func_01B05268(0x301C);
     d->pCC = p;
     d->b19 = 0x22;
-    func_00110648(p, 0);
+    Ch_EnClip(p, 0);
 
     d->w04 += 3;
 
@@ -312,7 +312,7 @@ void func_01B02298(s32 a0, s32 a1, s32 a2)
     col[1] = a1;
     col[2] = a2;
     col[3] = 0x80;
-    func_00173650(col);
+    yiSetBackColor(col);
 }
 
 void func_01B022C8(void)
@@ -516,7 +516,7 @@ void func_01B02B90(void)
         w->trail.w228 -= 8;
     }
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     mat[2][2] = 0.04f;
     mat[1][1] = 0.04f;
     mat[0][0] = 0.04f;
@@ -531,18 +531,18 @@ void func_01B02B90(void)
             }
             func_01B07948(&sp->animation, *func_01B06B10(D_01B0AA60, 2));
             copy_vec(sp->pos, pos);
-            sp->pos[0] += func_002B3DB0(1.0f);
-            sp->pos[1] += func_002B3DB0(1.0f);
-            sp->pos[2] += func_002B3DB0(1.0f);
-            sp->velocity[0] = func_002B3DB0(0.1f);
-            sp->velocity[1] = func_002B3DB0(0.05f) + 0.2f;
-            sp->velocity[2] = func_002B3DB0(0.1f);
+            sp->pos[0] += op_random(1.0f);
+            sp->pos[1] += op_random(1.0f);
+            sp->pos[2] += op_random(1.0f);
+            sp->velocity[0] = op_random(0.1f);
+            sp->velocity[1] = op_random(0.05f) + 0.2f;
+            sp->velocity[2] = op_random(0.1f);
             sp->angle = 0.0f;
             sp->acceleration[0] = -sp->velocity[0] * 0.01f;
             sp->acceleration[1] = sp->velocity[1] * 0.01f;
             sp->acceleration[2] = -sp->velocity[2] * 0.01f;
             sp->accelerationScale = 1.0f;
-            sp->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.015f;
+            sp->baseScale = (op_random(0.2f) + 1.0f) * 0.015f;
             sp->colorDuration = 0;
             sp->life = 0x11;
         }
@@ -554,18 +554,18 @@ void func_01B02B90(void)
                 }
                 func_01B07948(&sp->animation, func_002B49A0(D_01B10320, 9, 0));
                 copy_vec(sp->pos, pos);
-                sp->pos[0] += func_002B3DB0(1.0f);
-                sp->pos[1] += func_002B3DB0(1.0f);
-                sp->pos[2] += func_002B3DB0(1.0f);
-                sp->velocity[0] = func_002B3DB0(0.1f);
-                sp->velocity[1] = func_002B3DB0(0.05f) + 0.2f;
-                sp->velocity[2] = func_002B3DB0(0.1f);
+                sp->pos[0] += op_random(1.0f);
+                sp->pos[1] += op_random(1.0f);
+                sp->pos[2] += op_random(1.0f);
+                sp->velocity[0] = op_random(0.1f);
+                sp->velocity[1] = op_random(0.05f) + 0.2f;
+                sp->velocity[2] = op_random(0.1f);
                 sp->angle = 0.0f;
                 sp->acceleration[0] = -sp->velocity[0] * 0.01f;
                 sp->acceleration[1] = sp->velocity[1] * 0.01f;
                 sp->acceleration[2] = -sp->velocity[2] * 0.01f;
                 sp->accelerationScale = 1.0f;
-                sp->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.015f;
+                sp->baseScale = (op_random(0.2f) + 1.0f) * 0.015f;
                 sp->colorDuration = 0;
                 sp->life = 0x1C;
             }

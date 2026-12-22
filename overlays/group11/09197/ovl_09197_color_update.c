@@ -16,7 +16,7 @@ typedef struct {
 } ColorCommand;
 
 extern void func_01B0C810(ColorCommand *);
-extern void func_00173740(int *);
+extern void yiSetColorOffset(int *);
 
 /* Interpolate the current color toward the target and pack all four lanes. */
 #define SMOOTH_COLOR(current, target, step, packed) \
@@ -56,5 +56,5 @@ void func_01B0C458(ColorCommand *command)
     } else {
         ADVANCE_COLOR(effect->current, effect->delta, &effect->step, packed);
     }
-    func_00173740(packed);
+    yiSetColorOffset(packed);
 }

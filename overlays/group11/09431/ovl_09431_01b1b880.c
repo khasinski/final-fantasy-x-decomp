@@ -29,12 +29,12 @@ void func_01B1B880(PositionTrail *trail, EgoStdMat *source)
     m[0] = &trail->position;
     m[1] = D_01B00B08;
     func_01B261F0(m);
-    func_002DD0B0(&trail->position.v, &source->mA0[3]);
+    sceVu0CopyVector(&trail->position.v, &source->mA0[3]);
 
     m[0] = &trail->scale;
     m[1] = D_01B00B08;
     func_01B261F0(m);
-    func_002DD0B0(&trail->scale.v, &source->n2->v);
+    sceVu0CopyVector(&trail->scale.v, &source->n2->v);
     trail->scale.v.w *= 350.0f;
 
     m[0] = &trail->rotation;

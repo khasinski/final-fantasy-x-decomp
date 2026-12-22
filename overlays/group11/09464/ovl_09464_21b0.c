@@ -11,7 +11,7 @@ extern u8 D_01B007F8_d[];
 extern void func_01B03B70(void *);
 extern u8 D_01B00A80[];
 
-extern float func_00110180(void *);
+extern float Ch_GetJimen(void *);
 
 extern void func_01B08370(void *);
 extern void func_01B09CA0(void *);
@@ -152,7 +152,7 @@ void func_01B021B0(Work09464 *work)
         __asm__ volatile("" : "+r"(a2v));
         a0p = *(void **)(r_5 + 0x0410);
         a1v = 5;
-        func_0014D3F0(7, 0, func_002B49A0(a0p, a1v, a2v));
+        TkSetVibrateStream(7, 0, func_002B49A0(a0p, a1v, a2v));
     }
 
     {
@@ -240,9 +240,9 @@ void func_01B021B0(Work09464 *work)
         func_01B0AB38(a0m);
     }
 
-    func_002DD0B0(reference, D_01B00A80);
+    sceVu0CopyVector(reference, D_01B00A80);
 
-    fval = func_00110180(func_001B4E58(D_01B00428));
+    fval = Ch_GetJimen(func_001B4E58(D_01B00428));
 
     {
         u8 *v0p;

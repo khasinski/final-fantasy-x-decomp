@@ -244,7 +244,7 @@ s32 func_001248B8(void)
     return g_TkLocalStartMapEventIndex;
 }
 
-void func_001248C8(u8 *s)
+void TkParseStartMapText(u8 *s)
 {
     char name[0x200];
     char tok[0x1000];
@@ -310,7 +310,7 @@ void func_001248C8(u8 *s)
     }
 }
 
-void func_00124A98(void)
+void TkLoadStartMapFile(void)
 {
     int handle = func_2058460(g_TkStartMapFilePath);
 
@@ -322,7 +322,7 @@ void func_00124A98(void)
         func_002EF0D0(buffer, 0, capacity);
         func_20585B8(handle, buffer, size);
         func_2058698(handle);
-        func_001248C8(buffer);
+        TkParseStartMapText(buffer);
         TkFree(buffer);
     }
 }
@@ -434,7 +434,7 @@ void *Math_RoundUp(void *buffer, u32 alignment)
     return (void *)((addr + alignment - 1) / alignment * alignment);
 }
 
-void func_00124E00(int v)
+void TkSetupScene(int v)
 {
     MsCameraInit();
     TOAllCloseMessageWindow();
@@ -462,7 +462,7 @@ void TkCtrl(void)
 {
     if (g_TkEventJumpRequest) {
         if (D_00580E48 <= 0) {
-            func_00124E00(TkGetSaveEventAddress()->location.eventId);
+            TkSetupScene(TkGetSaveEventAddress()->location.eventId);
         } else {
             D_00580E48--;
         }
@@ -479,7 +479,7 @@ void TkVU1SyncPath(void)
     func_00124FE8(0, 0);
 }
 
-void func_00124F18(int a)
+void TkVU1SendChain(int a)
 {
     DmaChannel *p;
 
@@ -492,14 +492,14 @@ void func_00124F18(int a)
     sceDmaSend(p, (void *)a);
 }
 
-void func_00124F68(void)
+void TkSendVU1ChainIfRequested(void)
 {
     int r;
 
     func_0014E7F8();
     r = func_2065BA8(0, 0, 0);
     if (func_00124608()) {
-        func_00124F18(r);
+        TkVU1SendChain(r);
         func_00124FE8(0, 0);
     }
     func_001245F8(0);
@@ -690,7 +690,7 @@ void func_00125520(void)
 void func_00125558(const char *msg) {
 }
 
-void func_00125560(void)
+void TkLoadStreamDVDPosTable(void)
 {
     if (g_SndStreamDVDPosTable != 0) {
         TkFree(g_SndStreamDVDPosTable);
@@ -767,7 +767,7 @@ void TkInitScene_SendShoutStream(void)
     func_00125558(g_TkMsgShout4);
 }
 
-void func_00125788(void)
+void TkInitScene_LoadBattleMusicHeader(void)
 {
     s32 r;
 
@@ -794,13 +794,13 @@ void TkInitScene_LoadShoutStream(void)
     TkFree(buffer);
 }
 
-void func_00125878(void)
+void TkInitScene_SndSaveStandby(void)
 {
     int i;
 
     func_00125558(g_TkMsgSndSaveStb);
     for (i = 0; i < 0x62; i++) {
-        func_00252768(i, 1);
+        SqsSeBlockWaveLoad(i, 1);
         SqsReportStandbyStatus(1);
     }
     func_00125558(g_TkMsgSndSaveStbDone);
@@ -881,13 +881,13 @@ void TkInitSoundData(void)
     func_00125558(g_TkMsgSoundSave);
     TkInitScene_LoadShoutStream();
     func_00125558(g_TkMsgSoundSave2);
-    func_00125878();
+    TkInitScene_SndSaveStandby();
     func_00125558(g_TkMsgMusicInfo);
     TkSqsLoadInfo(1);
     func_00125558(g_TkMsgShout);
     TkInitScene_SendShoutStream();
     func_00125558(g_TkMsgBattle);
-    func_00125788();
+    TkInitScene_LoadBattleMusicHeader();
 }
 
 void TkRefreshHDDMode(void)
@@ -978,19 +978,19 @@ void TkInitSaveWork(void)
     }
 }
 
-u16 Math_SinLookup(s32 i)
+u16 Math_ExpEaseLookup(s32 i)
 {
-    return g_MathSinLookupTable[i / 64];
+    return g_MathExpEaseTable[i / 64];
 }
 
-int Math_CosLookup(int a)
+int Math_ExpEaseLookupReverse(int a)
 {
-    return g_MathSinLookupTable[(0x1000 - a) / 64];
+    return g_MathExpEaseTable[(0x1000 - a) / 64];
 }
 
-void func_00125DC8(void)
+void Math_InitExpEaseTable(void)
 {
-    u16 *p = g_MathSinLookupTable;
+    u16 *p = g_MathExpEaseTable;
     int v;
     int i;
 
@@ -1028,7 +1028,7 @@ void TOInit(void);
 void AtelInitTotal(void);
 void eiAbmLoad(void);
 
-void func_00125E40(void)
+void TkInit(void)
 {
     u8 *cfg;
     void *cd;
@@ -1085,7 +1085,7 @@ void func_00125E40(void)
     func_00125558(g_TkMsgAtelInit);
     AtelInitTotal();
     func_00125558(g_TkMsgEvJmp);
-    func_00125DC8();
+    Math_InitExpEaseTable();
     lang = FFXGetLang();
     if (lang < 7) {
         if (lang > 0) {
@@ -1103,7 +1103,7 @@ void func_00125E40(void)
     func_00125558(g_TkMsgInitSound);
     TkInitSoundData();
     func_00125558(g_TkMsgInitVoice);
-    func_00125560();
+    TkLoadStreamDVDPosTable();
     func_00125558(g_TkMsgHdd);
     TkRefreshHDDMode();
     func_00125558(g_TkMsgVibrate);

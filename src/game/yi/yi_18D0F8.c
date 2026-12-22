@@ -15,7 +15,7 @@ s32 Native_8000_SetMapGroupDraw(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2)
     return temp_2;
 }
 
-s32 func_0018D158(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
+s32 Native_8001_RenderBit4OnOff(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
     s32 temp_2;
 
     temp_2 = AtelPopStackInteger(arg0, arg2);
@@ -56,7 +56,7 @@ s32 Native_800d_FpShow(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
 }
 
 s32 Native_8003_FpStopAfterStart(Actor *arg0, AtelOpState *arg1, ScriptCtx *arg2) {
-    func_00269B08(AtelPopStackInteger(arg0, arg2) & 0xFFFF);
+    pppFpIDonThenStop(AtelPopStackInteger(arg0, arg2) & 0xFFFF);
     return 1;
 }
 
@@ -179,7 +179,7 @@ int func_0018D748(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Yn_MapPartGet10(AtelPopStackInteger(a, ctx));
 }
 
-int func_0018D770(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8014_MapPartSetZ(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0;
     float f0;
 

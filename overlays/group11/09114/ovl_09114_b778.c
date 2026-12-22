@@ -139,7 +139,7 @@ extern SceneRotationNode D_01B05120[5];
 extern ComponentTransformNode D_01B05210[12];
 
 extern void Ch_MotionSetHokan(struct Chr *, int);
-extern void func_001AF2E8(u_long128 *);
+extern void MsGetMapCenter(u_long128 *);
 extern int MsSetChrVisible(s32, s32);
 extern u8 *MsGetBattleList(s32, s32 *);
 
@@ -232,9 +232,9 @@ void ovl_09114_b778(ArgB778 *update)
             work.first.characterInit.flags = 0;
             func_01B13FB0(message);
         }
-        func_001AF2E8((u_long128 *)vec40);
+        MsGetMapCenter((u_long128 *)vec40);
         characterPosition = vec40;
-        switch (func_001AF358()) {
+        switch (MsGetBattleScene()) {
         case 0x02350000:
         case 0x02360000:
             vec40[0] -= 40.0f;
@@ -270,7 +270,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.first.anglesOutput.angles = rotationNode->angles;
         work.first.anglesOutput.character = p4af0;
         func_01B13F40(&work.first.anglesOutput);
-        if (func_001AF358() == 0x02370000) {
+        if (MsGetBattleScene() == 0x02370000) {
             rotationNode->angles[1] = (s32)((u32)rotationNode->angles[1] - 0x4000U);
         }
         transformMessage = &work.withVector.command;
@@ -324,7 +324,7 @@ void ovl_09114_b778(ArgB778 *update)
         func_01B138B0(&work.first);
         mA0 = p4af0;
         func_01B13648(&mA0);
-        func_001CE050(D_01B00B90, 0xD8);
+        MsEffectSetMotion(D_01B00B90, 0xD8);
         Ch_MotionSetHokan(p4af0->chr, 0);
         src5600 = &D_01B05210[3];
         {
@@ -355,7 +355,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.vector[2] = -4.0f;
         work.withVector.vector[3] = 1.0f;
         work.withVector.vector[0] = 0.0f;
-        func_002DCE08(work.withVector.vector, src5600->matrix, work.withVector.vector);
+        sceVu0ApplyMatrix(work.withVector.vector, src5600->matrix, work.withVector.vector);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = work.withVector.vector;
@@ -371,7 +371,7 @@ void ovl_09114_b778(ArgB778 *update)
             work.withVector.vector[2] = 0.0f;
             func_01B10F88(message);
         }
-        if (func_001AF358() != 0x02370000) {
+        if (MsGetBattleScene() != 0x02370000) {
             list = MsGetBattleList(0x10, &cntA4);
             for (i = 0; i < cntA4; i++, list++) {
                 if (*list != D_01B00B90 && *list != D_01B00B84 && *list != 0xFF) {
@@ -387,7 +387,7 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[2] = -50.0f;
         vec40[0] = 0.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = vec40;
@@ -464,7 +464,7 @@ void ovl_09114_b778(ArgB778 *update)
             vec40[1] = -30.0f;
             vec40[2] = -43.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorCommand *message = &work.withVector.command.vectorCommand;
                 message->vector = vec40;
@@ -709,8 +709,8 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[1] = -9.0f;
         vec40[2] = -25.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, mat56a0, vec40);
-        func_002DD020(vec40, &D_01B04C80[0].node.v, vec40);
+        sceVu0ApplyMatrix(vec40, mat56a0, vec40);
+        sceVu0AddVector(vec40, &D_01B04C80[0].node.v, vec40);
         work.withVector.command.vectorCommand.object = p43b0;
         sceneCommand->vectorCommand.vector = vec40;
         func_01B10D48(&work.withVector.command.vectorCommand);
@@ -727,8 +727,8 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[1] = 2.5f;
         vec40[2] = 0.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, mat56a0, vec40);
-        func_002DD020(vec40, &baseNode->node.v, vec40);
+        sceVu0ApplyMatrix(vec40, mat56a0, vec40);
+        sceVu0AddVector(vec40, &baseNode->node.v, vec40);
         work.withVector.command.vectorCommand.object = p43b0;
         sceneCommand->vectorCommand.vector = vec40;
         func_01B10D68(&work.withVector.command.vectorCommand);
@@ -753,8 +753,8 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[2] = -70.0f;
         vec40[1] = 0.0f;
         vec40[3] = 0.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
-        func_002DD020(vec40, &D_01B04C80[0].node.v, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
+        sceVu0AddVector(vec40, &D_01B04C80[0].node.v, vec40);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             work.withVector.command.vectorCommand.object = p43b0;
@@ -794,7 +794,7 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[1] = -14.0f;
         vec40[2] = 0.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             message->vector = vec40;
@@ -867,7 +867,7 @@ void ovl_09114_b778(ArgB778 *update)
         work.withVector.command.target.object = p43b0;
         work.withVector.command.target.target = 0;
         func_01B10CE8(&work.withVector.command.target);
-        func_002DCE08(vec40, p5600->matrix, t18);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, t18);
         work.withVector.command.cameraValue.object = p43b0;
         work.withVector.command.cameraValue.value = 0.0f;
         func_01B10D88(&work.withVector.command.cameraValue);
@@ -877,7 +877,7 @@ void ovl_09114_b778(ArgB778 *update)
             message->vector = vec40;
             func_01B10D68(message);
         }
-        func_002DD0B0(p5060->vector, t18);
+        sceVu0CopyVector(p5060->vector, t18);
         p51e0->angles[0] = 0;
         p51e0->angles[1] = 0;
         p51e0->angles[2] = 0;
@@ -936,10 +936,10 @@ void ovl_09114_b778(ArgB778 *update)
         }
     case 1004: {
         SceneTranslation *src = &D_01B04C80[0];
-        func_002DD0B0(vec40, src->translation);
+        sceVu0CopyVector(vec40, src->translation);
         vec40[2] += 2.0f;
         vec40[1] -= controller->f1C;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorCommand *message = &work.withVector.command.vectorCommand;
             message->vector = vec40;
@@ -970,7 +970,7 @@ void ovl_09114_b778(ArgB778 *update)
         vec40[1] = -20.0f;
         vec40[2] = -70.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             CameraVectorBlend *message = &work.withVector.command.blend;
             message->object = p43b0;
@@ -1026,7 +1026,7 @@ void ovl_09114_b778(ArgB778 *update)
             vec40[1] = -25.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->vector = vec40;
@@ -1086,7 +1086,7 @@ void ovl_09114_b778(ArgB778 *update)
             vec40[1] = -40.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->object = p43b0;
@@ -1105,7 +1105,7 @@ void ovl_09114_b778(ArgB778 *update)
             vec40[1] = -20.0f;
             vec40[2] = -70.0f;
             vec40[3] = 1.0f;
-            func_002DCE08(vec40, p5600->matrix, vec40);
+            sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
             {
                 CameraVectorBlend *message = &work.withVector.command.blend;
                 message->object = p43b0;

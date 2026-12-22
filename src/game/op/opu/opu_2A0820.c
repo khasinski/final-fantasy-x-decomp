@@ -264,7 +264,7 @@ u16 *opu_unit_etc(ScriptThread *th, u16 *pc)
         break;
     case1_found:
         opus_prog_off(pool, v);
-        func_00295E28(pool, v, 1);
+        opus_prog_on_id(pool, v, 1);
         th->yieldTicks = 1;
         th->taskIndex = 0;
         th->listCursor--;

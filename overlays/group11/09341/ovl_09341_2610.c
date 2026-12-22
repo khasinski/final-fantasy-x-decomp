@@ -100,9 +100,9 @@ void ovl_09341_2610(TravArg *s1)
         vec10.v[0] = 0.0f;
         D_01B01688[s4->b14C](m60, vec10.v);
 
-        func_002DD068(s4->mat20[0], m60[0], 0.001f);
-        func_002DD068(s4->mat20[1], s4->mat60[1], 0.001f);
-        func_002DD068(s4->mat20[2], s4->mat60[2], 0.001f);
+        sceVu0ScaleVector(s4->mat20[0], m60[0], 0.001f);
+        sceVu0ScaleVector(s4->mat20[1], s4->mat60[1], 0.001f);
+        sceVu0ScaleVector(s4->mat20[2], s4->mat60[2], 0.001f);
 
         {
             EgoChrMat2 *v1 = s4->p150;
@@ -113,9 +113,9 @@ void ovl_09341_2610(TravArg *s1)
 
         s4->vec120.q = vec10.q;
         s4->vec50[3] = 1.0f;
-        func_002DD0B0(s4->vec130, &D_01B00750);
+        sceVu0CopyVector(s4->vec130, &D_01B00750);
         s4->vec130[3] *= 1000.0f;
-        func_002DD0C0(s4->matE0, m60);
-        func_002DD0C0(s4->matA0, (float (*)[4])s4->mat20);
+        sceVu0CopyMatrix(s4->matE0, m60);
+        sceVu0CopyMatrix(s4->matA0, (float (*)[4])s4->mat20);
     }
 }

@@ -9,8 +9,8 @@ extern s32 D_01B0A604;
 extern s32 D_01B0A608;
 extern s32 D_01B0A60C;
 
-extern void func_001E33E0(s32, s32);
-extern int func_001E34E0(s32);
+extern void MsEffectLimitStart(s32, s32);
+extern int MsEffectLimitSync(s32);
 extern void func_01B014C0(void *arg0, void *arg1);
 extern s32 func_01B03878(s32);
 
@@ -28,12 +28,12 @@ void func_01B01968(P9Vm *arg0) {
     case 0:
         D_01B0A600--;
         if (D_01B0A600 <= 0) {
-            func_001E33E0(v, 0);
+            MsEffectLimitStart(v, 0);
             D_01B0A604 = 1;
         }
         break;
     case 1:
-        if (func_001E34E0(v) >= 0) {
+        if (MsEffectLimitSync(v) >= 0) {
             D_01B0A600 = 0;
             D_01B0A604 = 2;
         }
@@ -49,8 +49,8 @@ void func_01B01968(P9Vm *arg0) {
 }
 
 void func_01B01A50(void) {
-    func_0011ABA8(0);
+    Sg_SetPause(0);
     op_func_after_ot3d_free(D_01B0A5FC);
     D_01B0A5FC = -1;
-    D_01B0A608 = func_001BBCF8(D_01B0A500, func_01B03878(0));
+    D_01B0A608 = MsGetDamageLimit(D_01B0A500, func_01B03878(0));
 }

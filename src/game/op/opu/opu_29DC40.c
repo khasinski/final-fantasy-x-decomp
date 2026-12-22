@@ -235,7 +235,7 @@ u16 *opu_level(ScriptThread *th, u16 *pc)
     if (!((s16)th->flags & 0x8000)) {
         level = (u8)Ch_EffectGetEffectLevel(owu_chr_hd[sub->characterId]);
     } else {
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         sig = MsGetChrMotionSignal(sub->characterId);
     }
     val = pc[1];
@@ -448,12 +448,12 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x2000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 0);
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x3000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         MsGetChrBtlPos(sub->characterId, th->result.values[0]);
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
@@ -466,7 +466,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x5000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 1);
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
@@ -477,7 +477,7 @@ u16 *opu_v_en(ScriptThread *th, u16 *pc)
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     case 0x8000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         opus_v_chara_all(th->result.values[0]);
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
@@ -515,7 +515,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x3000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             id = e->sources[0];
         } else {
@@ -525,7 +525,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x4000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             id = e->sources[0];
         } else {
@@ -535,7 +535,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x5000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsGetChrBtlPos(sub->characterId, th->result.values[0]);
         opus_set_chr_pos(sub->characterId, th->result.values[0]);
@@ -543,7 +543,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         _opu_opus_set_chr_dirf(sub->characterId, func_002ED038(dir));
         break;
     case 0x6000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         d = (float)(s16)pc[2] * 0.0625f;
         if (th->flags & 0x800) {
             f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
@@ -555,7 +555,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 3;
         break;
     case 0x7000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         d = (float)(s16)pc[2] * 0.0625f;
         if (th->flags & 0x800) {
             f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
@@ -567,7 +567,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 3;
         break;
     case 0x8000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
             t = (int)f;
@@ -578,7 +578,7 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 0x9000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         if (th->flags & 0x800) {
             t = (int)f;
         } else {
@@ -588,12 +588,12 @@ u16 *opu_v_en_move(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 0xA000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsSetChrPos2D(sub->characterId, sub->pos);
         break;
     case 0xB000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsMotionSpeedResetChr(e->key);
         break;
@@ -717,12 +717,12 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
         pc += 1;
         break;
     case 0x3000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsSetChrDirTarget(owu_eff_status[sub->effectIndex].sources[0], 2, 0, sub->characterId, 0, 0);
         break;
     case 0x4000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         opus_v_en_all(&owu_eff_status[sub->effectIndex], th->result.values[0], 0);
         dir = op_deg_get(th->result.values[1], sub->pos[0], sub->pos[2], th->result.vectors[0].x, th->result.vectors[0].z);
         ofs1 = ((u8 *)pc)[2];
@@ -738,7 +738,7 @@ u16 *opu_r_en(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 0x6000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         dir = opus_ffxdeg_to_normaldeg(MsGetChrBtlDir(sub->characterId));
         *OPUS_FLOAT_AT(sub, pc[1]) = dir;
         pc += 2;
@@ -799,7 +799,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsGetMapCenter(th);
         sub->params[1].xyz[1] = th->result.vectors[0].y * 16.0f;
@@ -856,7 +856,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x4000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         y = MsGetChrBtlPosHeight(sub->characterId);
         sub->pos[1] = y;
@@ -892,7 +892,7 @@ u16 *opu_v_etc(ScriptThread *th, u16 *pc)
         {
             u64 v;
             u32 w;
-            func_002967E8(th, pc);
+            opu_code_name_print(th, pc);
             MsGetMapCenter(th);
             __asm__ volatile("lqc2     $vf31, 0(%1)\n"
                              "qmfc2.ni %0, $vf31"
@@ -1026,7 +1026,7 @@ u16 *opu_ground(ScriptThread *th, u16 *pc)
     ScriptSub *sub;
     float h;
 
-    func_002967E8(th, pc);
+    opu_code_name_print(th, pc);
     sub = th->sub;
     h = MsGetChrGround(sub->characterId);
     switch ((s16)th->flags & 0xF000) {
@@ -1165,9 +1165,9 @@ u16 *opu_vran_etc(ScriptThread *th, u16 *pc)
         u64 v;
         u32 v32;
 
-        th->result.vectors[0].x = func_002B3E38((float)(s16)pc[1], r0);
-        th->result.vectors[0].y = func_002B3E38((float)(s16)pc[2], r1);
-        th->result.vectors[0].z = func_002B3E38((float)(s16)pc[3], r2);
+        th->result.vectors[0].x = op_random_min_ratio((float)(s16)pc[1], r0);
+        th->result.vectors[0].y = op_random_min_ratio((float)(s16)pc[2], r1);
+        th->result.vectors[0].z = op_random_min_ratio((float)(s16)pc[3], r2);
         {
             u16 ofs;
             void *a0 = th->result.values[0];

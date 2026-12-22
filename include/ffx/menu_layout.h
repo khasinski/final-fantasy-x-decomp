@@ -122,7 +122,7 @@ extern s32 g_TOMovieMsgPktBufSize;
 extern s16 g_TOMovieMessageX;
 extern s16 g_TOMovieMessageY;
 
-void func_002040F8(int i);
+void TOApplyMacroCommandBaseType(int i);
 void TOSetMacroCommandBaseType(int r, int c, int v);
 void TOSetMacroCommandNumber(int r, int c, MenuMacroValue v);
 extern u8 *g_BtlEndLegendText;
@@ -148,7 +148,7 @@ void TOBtlMakeTargetCommandBit(void);
 void TOBtlMakeTargetTargetBit(void);
 extern s32 g_TOBtlTwoSelectMode;
 
-/* icon id tables copied to the stack by func_001FC9B0 */
+/* icon id tables copied to the stack by TOMkpPadShapeByIndex */
 typedef struct V4IconTbl {
     s16 id[9][4];
 } V4IconTbl;

@@ -132,16 +132,16 @@ again:
             target = obj->targets->count / 2;
         } else {
             target = rnd % obj->targets->count;
-            strength = (func_001ACED8() + 0.2f) - 0.99f;
+            strength = (frnd() + 0.2f) - 0.99f;
         }
         point[0] = 0.0f;
-        point[1] = func_001ACED8() * 300.0f + -250.0f;
+        point[1] = frnd() * 300.0f + -250.0f;
         point[2] = 0.0f;
         point[3] = 1.0f;
         {
             register int m336 __asm__("$5") = 0x150; /* DEBT(REG): pin to match ee-gcc register allocation */
             prod = side * m336;
-            func_002DCE08(point, (prod + (u8 *)obj) + 0x66C0, point);
+            sceVu0ApplyMatrix(point, (prod + (u8 *)obj) + 0x66C0, point);
         }
         func_01B1A6C8(&obj->slots[i], strength, point, obj->target_mat[target],
                       rnd & 0x3FFF, side * 2 - 1, obj->targets->entry[target].node,

@@ -2,7 +2,7 @@
 #define OVL_09194_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09194. */
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 extern float D_01B00688;
 extern unsigned char D_01B007A0[];
 extern unsigned char D_01B00800[];
@@ -14,7 +14,7 @@ extern int D_01B011E4;
 extern unsigned char D_01B012E0[];
 extern void *D_01B17B84;
 extern void fn_01b12740(void *);
-extern int func_001CE940(int);
+extern int MsGetSummonerNum(int);
 extern void func_01B10348(void *);
 extern void func_01B16770(void *);
 extern int g_sym_0680;

@@ -457,7 +457,7 @@ void MenuShop_DrawRow(Task *t, int x, int y, int i, int b, ShopStock *tbl)
     rec.rect[0] = x;
     rec.rect[1] = y;
     TkMn2DrawCommonPlateL(&rec);
-    func_00226E10(x + g_TkMn2IShopRowIconOfs[0] + 0x60, y + g_TkMn2IShopRowIconOfs[1], 0xD4);
+    TkMn2DrawShapeXY(x + g_TkMn2IShopRowIconOfs[0] + 0x60, y + g_TkMn2IShopRowIconOfs[1], 0xD4);
     TkMn2DrawValueSR(x + g_TkMn2IShopRowWidth - g_TkMn2IShopRowPriceOfs[0], y + g_TkMn2IShopRowPriceOfs[1], price, 0x25);
     TkMn2DrawMenuItem(id, x, y, MenuShop_CanBuy(id) == 0);
 }
@@ -483,10 +483,10 @@ void MenuShop_DrawRows(Task *task, int mode, int firstRow, int dx, int dy, ShopS
 void MenuIShop_BuyListCursor(Task *t, int x, int y) {
     x += 0xC;
     y += 1;
-    func_002270F8(x + g_TkMn2IShopRowRect.x, y + g_TkMn2IShopRowRect.y + ((t->selection - t->firstRow) << 5), 0);
+    TkMn2DrawHandCursor(x + g_TkMn2IShopRowRect.x, y + g_TkMn2IShopRowRect.y + ((t->selection - t->firstRow) << 5), 0);
 }
 
-void func_002274A0(int, int, int, int);
+void TkMn2DrawScissorWipeY(int, int, int, int);
 void TkMn2DrawVertBar(int, int, int, int, int, int, int);
 
 void MenuIShop_BuyListDraw(Task *t)
@@ -501,22 +501,22 @@ void MenuIShop_BuyListDraw(Task *t)
     V5_TkMn2DrawInitPacket_void();
     list = TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     TkMn2DrawCommonWindow(&g_TkMn2IShopBuyListPlate);
-    func_00226290(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
+    TkMn2DrawSheetCellPlateShade(g_TkMn2IShopMojiPlate1Rect[0], g_TkMn2IShopMojiPlate1Rect[1], 9);
     px = g_TkMn2IShopBuyListPlate.rect[0] + g_TkMn2IShopBuyListRowOfs[0];
     py = g_TkMn2IShopBuyListPlate.rect[1] + g_TkMn2IShopBuyListRowOfs[1];
-    func_00226E10(px, py, 0xFD);
+    TkMn2DrawShapeXY(px, py, 0xFD);
     if (t->selectionStep >= 0) {
         int cnt = MsGetSaveItemNum(list->ids[t->selection]);
         TkMn2DrawValueMR(px + g_TkMenuIShopBuyCountPos[0], py + g_TkMenuIShopBuyCountPos[1], cnt, 0);
     }
     y = g_TkMn2IShopRowRect.y;
     if (t->firstRow == t->targetRow) {
-        func_002274A0(y, 0x140, 0, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x140, 0, t->transition);
         MenuShop_DrawRows(t, 0, t->firstRow, 0, -0x20, list);
     } else {
-        func_002274A0(y, 0x140, 1, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x140, 1, t->transition);
         MenuShop_DrawRows(t, 1, t->firstRow, 0, -0x20, list);
-        func_002274A0(y, 0x140, 2, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x140, 2, t->transition);
         MenuShop_DrawRows(t, 2, t->targetRow, 0, -(t->transition * 0x140) / 0x1000 - 0x20, list);
     }
     TkMn2DrawScissorClear();
@@ -590,8 +590,8 @@ void MenuItem_DrawRow(Task *t, int x, int y, int n, int b)
     }
     if (n >= 0 && n < (u16)t->itemCount) {
         e += n;
-        func_00226D88(x, y, 10);
-        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeByKind(x, y, 10);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         if (e->b3 != 0) {
             TkMn2DrawValueMR(x + 0xD3, y + 6, MsGetSaveItemNum(e->h0), 0);
             TkMn2DrawMenuItem(e->h0, x, y, 0);
@@ -630,7 +630,7 @@ void MenuIShop_SellWindowCursor(Task *t, int x, int y)
     }
     y0 = y + 1;
     y = y0 + g_TkMenuIShopRowPairPos[1];
-    func_002270F8(x, y + ((t->selection / 2 - t->firstRow) << 5), 0);
+    TkMn2DrawHandCursor(x, y + ((t->selection / 2 - t->firstRow) << 5), 0);
 }
 
 void MenuIShop_DrawSellWindow(Task *t)
@@ -644,12 +644,12 @@ void MenuIShop_DrawSellWindow(Task *t)
     TkMn2GetExcelData(g_TkMenuIShopShopId, g_TkMenuIShopStockTable);
     y = g_TkMenuIShopRowPairPos[1];
     if (t->firstRow == t->targetRow) {
-        func_002274A0(y - 4, 0x144, 0, t->transition);
+        TkMn2DrawScissorWipeY(y - 4, 0x144, 0, t->transition);
         MenuItem_DrawRowPairs(t, 0, t->firstRow, 0, -0x20);
     } else {
-        func_002274A0(y - 4, 0x144, 1, t->transition);
+        TkMn2DrawScissorWipeY(y - 4, 0x144, 1, t->transition);
         MenuItem_DrawRowPairs(t, 1, t->firstRow, 0, -0x20);
-        func_002274A0(y - 4, 0x144, 2, t->transition);
+        TkMn2DrawScissorWipeY(y - 4, 0x144, 2, t->transition);
         MenuItem_DrawRowPairs(t, 2, t->targetRow, 0, -(t->transition * 0x140) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();

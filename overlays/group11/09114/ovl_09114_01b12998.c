@@ -29,7 +29,7 @@ typedef struct Visit12998 {
 } Visit12998;
 
 extern void *g_pkt_0048;
-extern void *func_002B2F30(void *, u32, unsigned char, unsigned char);
+extern void *op_flash_ot(void *, u32, unsigned char, unsigned char);
 extern void g_fn_12be0(void *);
 
 static inline void iter_children(Visit12998 *it)
@@ -83,9 +83,9 @@ void ovl_09114_01b12998(Visit12998 *ctx)
 
             p0 = rgba[0] | (rgba[3] << 24);
             p1 = (rgba[2] << 16) | (rgba[1] << 8);
-            g_pkt_0048 = func_002B2F30(g_pkt_0048, p0 | p1, n->b5E, 128);
+            g_pkt_0048 = op_flash_ot(g_pkt_0048, p0 | p1, n->b5E, 128);
             if (n->t[0] >= 0.999f) {
-                func_002DD038(c, n->col2, s);
+                sceVu0SubVector(c, n->col2, s);
                 n->t[0] = 0.0f;
                 n->count--;
             }

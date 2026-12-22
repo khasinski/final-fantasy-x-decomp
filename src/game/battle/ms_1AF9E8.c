@@ -30,7 +30,7 @@ int func_001AFA00(void) {
     return FFXGetAsiaMode();
 }
 
-void func_001AFA20(int n) {
+void MsDebugFill(int n) {
     if (TODebugGetPadPrintFlag()) {
         if (n < 0) {
             g_MsDebugFillColor = (g_MsDebugFillColor + 1) & 7;
@@ -60,13 +60,13 @@ int MsGetFirstAttack(int);
 void SndSetReverbPlaySwitch(int);
 int MsAtelRequestCamera(int a, int b, int c, int d, int e, int f, Actor *g, int *h);
 int MsSetChrVisibleEvent(int, int);
-void func_001B1490(int id, int mask);
+void MsBtlReadCueRegistChrWeapon(int id, int mask);
 int MsPlaceMonsters(void);
 u8 MsBtlReadCueLevel(void);
 void MsBtlReadScene(int arg);
 int MsMessageCueRegist(int, int, int, int, int);
 int MsSEPtransCheck(void);
-int func_001B0FE8(void);
+int MsCheckHitTerminateAll(void);
 void func_0010AE48(void);
 s32 MsAtelRequestSystemCheckExe(int, int, Actor *, int *);
 
@@ -167,7 +167,7 @@ void MsBtlReadManage(void)
             c = MsGetChr(i);
             id = c->f0C;
             if (c->participation.bytes.active != 0) {
-                func_001B1490(id, 3);
+                MsBtlReadCueRegistChrWeapon(id, 3);
             }
         }
         D_003172F0.battlePhase = 12;
@@ -239,7 +239,7 @@ void MsBtlReadManage(void)
         if (MsSEPtransCheck() != 0) {
             break;
         }
-        if (func_001B0FE8() != 0) {
+        if (MsCheckHitTerminateAll() != 0) {
             break;
         }
         ((int (*)(void))func_0010AE48)();
@@ -281,7 +281,7 @@ int MsBtlReadSetScene(void) {
     s->transferData = 0;
     off1 = p->messageOffset;
     off2 = p->transferOffset;
-    if (flag == 0 && func_001BD360() != 0) {
+    if (flag == 0 && MsGetSaveConfigEnglish() != 0) {
         off1 = p->alternateMessageOffset;
         off2 = 0;
     }
@@ -686,7 +686,7 @@ void MsBtlReadMonsterProcess(int id, int mode) {
     }
 }
 
-int func_001B0FE8(void) {
+int MsCheckHitTerminateAll(void) {
     GameState *g = &D_003172F0;
     int i;
 
@@ -881,7 +881,7 @@ int MsBtlReadCueRegistWeapon(int id) {
     return r;
 }
 
-void func_001B1490(int id, int mask)
+void MsBtlReadCueRegistChrWeapon(int id, int mask)
 {
     u8 *p = (u8 *)MsGetChr(id) + 0x252;
     int i;

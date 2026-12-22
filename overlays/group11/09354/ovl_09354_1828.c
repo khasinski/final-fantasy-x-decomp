@@ -29,7 +29,7 @@ extern int g_ovl_flags_0f48;
 extern u8 g_ovl_mgr[];
 extern void *g_ovl_res;
 
-extern void func_00299170(int);
+extern void op_et_bindeff_off(int);
 extern void fn_ovl_2c38(void *);
 extern void fn_ovl_2ca8(void *);
 extern void fn_ovl_31b0(void *);
@@ -140,7 +140,7 @@ void ovl_09354_1828(Ovl9354Ctx *ctx) {
     case 10000:
         if ((g_ovl_flags_0f48 & 4) != 0) {
             u8 *p8b0 = g_ovl_dat_08b0;
-            func_00299170(*(int *)(p8b0 + 88));
+            op_et_bindeff_off(*(int *)(p8b0 + 88));
             *(int *)(p8b0 + 112) = 2;
             m48[0] = p8b0;
             fn_ovl_3358(m48);

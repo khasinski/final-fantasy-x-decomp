@@ -67,7 +67,7 @@ void ovl_09295_0f88(P8Task *task)
     pos[0] = func_01B04E00(e->control[0][0], e->control[1][0], e->control[2][0], e->control[3][0], t);
     pos[1] = func_01B04E00(e->control[0][1], e->control[1][1], e->control[2][1], e->control[3][1], t);
     pos[2] = func_01B04E00(e->control[0][2], e->control[1][2], e->control[2][2], e->control[3][2], t);
-    func_002DD020(pos, e->origin, pos);
+    sceVu0AddVector(pos, e->origin, pos);
     pos[3] = 1.0f;
 
     {

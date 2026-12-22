@@ -6,11 +6,11 @@
 #include "externs.h"
 typedef unsigned long u64;
 
-extern u64 D_006F2D40;
+extern u64 g_GsEnvTestEntry;
 
 extern void func_01B01560(void);
 extern void func_01B01780(void);
-extern void func_0021BCC0(void);
+extern void TOBtlDrawWakkaLimitWindow(void);
 
 void func_01B01A40(void *arg0, void *arg1) {
     s32 y2;
@@ -21,7 +21,7 @@ void func_01B01A40(void *arg0, void *arg1) {
 
     if (D_01B0E1A4 == 0) {
         func_01B01560();
-        func_0011ABA8(1);
+        Sg_SetPause(1);
         D_01B0E1A4 = 1;
     }
 
@@ -221,7 +221,7 @@ void func_01B01A40(void *arg0, void *arg1) {
     p->d[1] = 0xEULL;
     p++;
 
-    p->d[0] = *(volatile u64 *)&D_006F2D40; /* DEBT(FAKE): volatile read steers load order */
+    p->d[0] = *(volatile u64 *)&g_GsEnvTestEntry; /* DEBT(FAKE): volatile read steers load order */
     p->d[1] = 0x47ULL;
     p++;
 
@@ -229,7 +229,7 @@ void func_01B01A40(void *arg0, void *arg1) {
     func_002DA610(0, 0);
 
     if (D_01B0E1A8 == 1) {
-        func_0021BCC0();
+        TOBtlDrawWakkaLimitWindow();
         func_002DA610(0, 0);
     }
 }

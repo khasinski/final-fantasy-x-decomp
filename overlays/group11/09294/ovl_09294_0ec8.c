@@ -14,7 +14,7 @@ static inline void copy_vec(void *dst, void *src)
 
 extern u8 D_01B0D2E0[];
 
-extern int func_001B6E48(s32, void *);
+extern int MsGetChrDir(s32, void *);
 extern ShapeParticle *func_01B05BC8(void);
 extern BounceParticle *func_01B06010(void);
 extern void func_01B04F30(void *, void *, void *);
@@ -34,10 +34,10 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
         return;
     }
 
-    func_001B6790(arg->characterId, v00);
+    MsGetChrPos(arg->characterId, v00);
     v30[0] = 0.0f;
     v30[2] = 0.0f;
-    func_001B6E48(arg->characterId, &v30[1]);
+    MsGetChrDir(arg->characterId, &v30[1]);
     ang = 4.712389f - v30[1];
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
@@ -51,9 +51,9 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
         if (p == 0) {
             return;
         }
-        v20[0] = func_002B3DB0(25.0f);
+        v20[0] = op_random(25.0f);
         v20[1] = 0.0f;
-        v20[2] = func_002B3DB0(5.0f);
+        v20[2] = op_random(5.0f);
         copy_vec(v10, v00);
         func_01B04F30(v30, v10, v20);
         func_01B054C0(&p->animation, func_002B49A0(D_01B0D2E0, 9, 0));
@@ -64,8 +64,8 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
         p->velocity[0] = 0.0f;
         p->velocity[2] = 0.0f;
         p->velocity[1] = -0.2f;
-        p->angle = func_002B3DB0(3.1415927f);
-        p->scale = (func_002B3DF8(0.4f) + 1.0f) * 0.6f;
+        p->angle = op_random(3.1415927f);
+        p->scale = (op_random_p(0.4f) + 1.0f) * 0.6f;
         p->life = 12;
         p->colorDuration = 8;
         p->colorFrame = -4;
@@ -89,9 +89,9 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
                 return;
             }
             f10 = 10.0f;
-            v20[0] = func_002B3DB0(20.0f);
+            v20[0] = op_random(20.0f);
             v20[1] = 0.0f;
-            v20[2] = func_002B3DB0(5.0f) - f10;
+            v20[2] = op_random(5.0f) - f10;
             copy_vec(v10, v00);
             func_01B04F30(v30, v10, v20);
             i++;
@@ -101,16 +101,16 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
             p->pos.y = v00[1] - 4.0f;
             p->pos.z = v10[2];
             p->pos.w = f1;
-            p->vx = func_002B3DB0(f2);
+            p->vx = op_random(f2);
             p->vy = -5.0f;
-            p->vz = func_002B3DB0(f2);
+            p->vz = op_random(f2);
             p->fallSpeed = 0.0f;
             p->gravity = f1;
             p->gravityFactor = f1;
             p->floorY = v00[1];
-            p->angle = func_002B3DB0(3.1415927f);
+            p->angle = op_random(3.1415927f);
             p->angularVelocity = 0.0f;
-            p->scale = (func_002B3DF8(0.4f) + f1) * 0.006f;
+            p->scale = (op_random_p(0.4f) + f1) * 0.006f;
             p->life = six;
             p->colorDuration = six;
             p->colorFrame = 0;
@@ -132,9 +132,9 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
                 if (p == 0) {
                     return;
                 }
-                v20[0] = func_002B3DB0(20.0f);
+                v20[0] = op_random(20.0f);
                 v20[1] = 0.0f;
-                v20[2] = func_002B3DB0(5.0f) - f10_b;
+                v20[2] = op_random(5.0f) - f10_b;
                 copy_vec(v10, v00);
                 func_01B04F30(v30, v10, v20);
                 i++;
@@ -149,11 +149,11 @@ void ovl_09294_0ec8(P8CharacterPath *arg)
                 }
                 p->position[2] = v10[2];
                 p->position[3] = f1_b;
-                p->velocity[0] = func_002B3DB0(f2_b);
+                p->velocity[0] = op_random(f2_b);
                 p->velocity[1] = -2.0f;
-                p->velocity[2] = func_002B3DB0(f2_b);
-                p->angle = func_002B3DB0(3.1415927f);
-                p->scale = (func_002B3DF8(0.4f) + f1_b) * 0.05f;
+                p->velocity[2] = op_random(f2_b);
+                p->angle = op_random(3.1415927f);
+                p->scale = (op_random_p(0.4f) + f1_b) * 0.05f;
                 p->life = six;
                 p->colorDuration = six;
                 p->colorFrame = 0;

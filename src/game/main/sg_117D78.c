@@ -53,7 +53,7 @@ void Sg_GsUV2(int x, int y);
 void Sg_GsTEXFLUSH(void);
 void Sg_GsXYZF2V(int x, int y, int z);
 void Sg_GsTEST(int a, int b, int c, int d, int e, int f, int g, int h);
-void func_001181B8(int a);
+void Sg_DrawFilterDispQuad(int a);
 void yiGetBackColor(int *v);
 extern s32 g_SgDebugFillY;
 extern s8 g_SgDrawTargetPrev;
@@ -275,7 +275,7 @@ void Sg_InitFilter(void)
     Sg_FocusReset();
 }
 
-void func_001181B8(int a)
+void Sg_DrawFilterDispQuad(int a)
 {
     GsTex0Pkt *p = (GsTex0Pkt *)Sg_GsGet();
 
@@ -393,7 +393,7 @@ void Sg_DrawFilter(void)
             break;
         case 1:
             if (g_SgScreenWidth == 0x200) {
-                func_001181B8(s->h6);
+                Sg_DrawFilterDispQuad(s->h6);
             }
             break;
         case 0:

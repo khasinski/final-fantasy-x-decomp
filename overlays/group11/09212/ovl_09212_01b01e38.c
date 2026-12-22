@@ -11,7 +11,7 @@ static __inline__ TrailPoint4 *trailPosition(ModelTrail *trail, int index)
 extern ShapeDrawParams D_01B012F0;
 
 extern void func_01B05268(void *, void *);
-extern void *func_002CD590(void *, ShapeDrawParams *);
+extern void *op_shape_draw(void *, ShapeDrawParams *);
 
 void func_01B01E38(ModelTrail *tr, TrailPoint4 *basis, TrailPoint4 *curPos)
 {
@@ -83,7 +83,7 @@ done_anim:
         if (tr->valid[prev] != 0) {
             while (1) {
                 MMI_COPY_VEC_A3(&p0, trailPosition(tr, idx));
-                func_002DD038(&diff, &tr->pos[prev], &p0);
+                sceVu0SubVector(&diff, &tr->pos[prev], &p0);
                 __asm__ volatile("lqc2     $vf1, 0(%1)\n"
                                  "vmul.xyz $vf1, $vf1, $vf1\n"
                                  "vaddy.x  $vf1, $vf1, $vf1\n"
@@ -113,8 +113,8 @@ draw_step:
                     if (acc >= segLen) {
                         MMI_COPY_VEC_A3(&interp, &p0);
                     } else {
-                        func_002DD998(&interp, &diff, acc / segLen);
-                        func_002DD020(&interp, &p0, &interp);
+                        sceVu0ScaleVectorXYZ(&interp, &diff, acc / segLen);
+                        sceVu0AddVector(&interp, &p0, &interp);
                         acc += tr->spacing;
                     }
                     i++;
@@ -123,16 +123,16 @@ draw_step:
                         float t = (float)i / (float)tr->steps;
                         float scale = tr->startScale * (1.0f - t) + tr->endScale * t;
                         interp.w = 1.0f;
-                        func_002DD128(mat0);
-                        func_002DD998(&mat0[0], &b[0], scale);
-                        func_002DD998(&mat0[1], &b[1], scale);
-                        func_002DD998(&mat0[2], &b[2], scale);
-                        func_002DCE08(&mat0[3], m2, &interp);
-                        func_002DCE38(mat0, m1, mat0);
+                        sceVu0UnitMatrix(mat0);
+                        sceVu0ScaleVectorXYZ(&mat0[0], &b[0], scale);
+                        sceVu0ScaleVectorXYZ(&mat0[1], &b[1], scale);
+                        sceVu0ScaleVectorXYZ(&mat0[2], &b[2], scale);
+                        sceVu0ApplyMatrix(&mat0[3], m2, &interp);
+                        sceVu0MulMatrix(mat0, m1, mat0);
                     }
 
                     if (draw->color.channel[3] != 0) {
-                        draw->packet = func_002CD590((u8 *)tr->res + fr->shapeOffset, draw);
+                        draw->packet = op_shape_draw((u8 *)tr->res + fr->shapeOffset, draw);
                     }
                 } else {
                     i++;

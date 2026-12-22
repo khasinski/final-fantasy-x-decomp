@@ -17,8 +17,8 @@ extern void func_01B02430(float *, int, float *, int, float, float);
 int func_01B01058(Slot80 *o)
 {
     func_01B020A0(D_01B02B90, D_01B008B0);
-    D_006A3924 = &D_01B005F8;
-    func_00267658(o, 0x1000, D_01B005F4->parts[2], 1);
+    g_PppCurrentHeapMgr = &D_01B005F8;
+    _pppStartPart(o, 0x1000, D_01B005F4->parts[2], 1);
     o->pose.position.x = -36.6400146f;
     o->pose.position.y = 0.300000012f;
     o->pose.position.z = -9.73992825f;
@@ -38,8 +38,8 @@ int func_01B01130(Slot80 *o)
 {
     func_01B02430(&o->pose.position.x, 0, &o->pose.scale[0], 1, 0.100000001f, 9.99999975e-06f);
     func_002675B0(o);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B005F8;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B005F8;
     return func_00267FA0(o, PARTICLE_STEP_CALLBACKS) == 0;
 }

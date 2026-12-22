@@ -1046,7 +1046,7 @@ int Native_702c_btlSetHoming(Actor *a, AtelOpState *b, ScriptCtx *ctx)
         chr->targetOffset = 0.0f;
         chr->f150[2] = 0.0f;
         chr->fD5 = mode | 0x80;
-        func_001B6790(id, pos0);
+        MsGetChrPos(id, pos0);
         t_off = MsGetMoveTargetPos(id, chr, mode, pos1, 0);
         if (chr->f34 == 0) {
             dist = MsPointLen(pos0, pos1);
@@ -1179,7 +1179,7 @@ s32 Native_7076_btlBallSplineMove(Actor *arg0, AtelOpState *unused1, ScriptCtx *
     mode = AtelPopStackInteger(arg0, arg2);
     speed = AtelPopStackFloat(arg0, arg2);
     frames = AtelPopStackInteger(arg0, arg2);
-    func_001E0410(id);
+    MsInitBallSpline(id);
     chr = MsGetChr(id);
     chr->f11A = frames;
     chr->f112 = 0;
@@ -1252,7 +1252,7 @@ int Native_7092_btlGetGroundDist(Actor *a, AtelOpState *unused, ScriptCtx *ctx) 
     int id = *AtelGetBattleIdAdrs2(a);
     int h = Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1);
     float pos[3];
-    func_001B6790(h, pos);
+    MsGetChrPos(h, pos);
     return (int)((MsGetChrGround(h) - pos[1]) * 100.0f);
 }
 
@@ -1801,7 +1801,7 @@ float Native_709b_btlGetChrPosY(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     float pos[4];
     int id = *AtelGetBattleIdAdrs2(a);
 
-    func_001B6790(Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1), pos);
+    MsGetChrPos(Battle_FirstSelectedActor(id, AtelPopStackInteger(a, ctx), 0, 1), pos);
     return pos[1];
 }
 

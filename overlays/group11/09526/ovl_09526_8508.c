@@ -23,7 +23,7 @@ struct Msg8508 {
     u8 f5;
 };
 
-void func_002DCE08(void *dst, void *m, void *v);
+void sceVu0ApplyMatrix(void *dst, void *m, void *v);
 void func_01B087D0(Msg8508 *m);
 
 void func_01B08508(register Msg8508 *m)
@@ -43,6 +43,6 @@ void func_01B08508(register Msg8508 *m)
         sub.obj = p->parent;
         sub.f5 = m->f5;
         sub.obj->klass->methods[EGO_NODE_VISIT].visitShort((EgoShortVisit *)&sub);
-        func_002DCE08(p->pos20, p->parent->mtxA0, p->pos30);
+        sceVu0ApplyMatrix(p->pos20, p->parent->mtxA0, p->pos30);
     }
 }

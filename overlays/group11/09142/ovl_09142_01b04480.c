@@ -14,10 +14,10 @@ typedef struct Ovl09142Ctrl {
     int total;
 } Ovl09142Ctrl;
 
-void func_001051A0(void *ctx, int a1, int id);
-int func_00105938(void *ctx);
-int func_00111B50(void *ctx);
-void func_00110378(void *ctx);
+void Ch_SetSysMotion(void *ctx, int a1, int id);
+int Ch_GetSeqFrame(void *ctx);
+int Ch_MotionGetFrame(void *ctx);
+void Ch_ResetMotion(void *ctx);
 
 void func_01B04480(Ovl09142Ctrl *ctrl, Ovl09142Entry *entries, void *ctx)
 {
@@ -35,8 +35,8 @@ void func_01B044D0(Ovl09142Ctrl *ctrl)
         return;
     }
     if (ctrl->total == 0) {
-        func_001051A0(ctrl->ctx, 1, entries[ctrl->idx].id);
-        ctrl->total = func_00105938(ctrl->ctx);
+        Ch_SetSysMotion(ctrl->ctx, 1, entries[ctrl->idx].id);
+        ctrl->total = Ch_GetSeqFrame(ctrl->ctx);
         if (ctrl->total == -1) {
             while (entries[ctrl->idx].id != 0) {
                 ctrl->idx++;
@@ -45,11 +45,11 @@ void func_01B044D0(Ovl09142Ctrl *ctrl)
     }
     flag = 0;
     if (entries[ctrl->idx].trigger == 0) {
-        if (ctrl->total == (func_00111B50(ctrl->ctx) >> 8) + 1) {
+        if (ctrl->total == (Ch_MotionGetFrame(ctrl->ctx) >> 8) + 1) {
             flag = 1;
         }
     } else {
-        if (entries[ctrl->idx].trigger == (func_00111B50(ctrl->ctx) >> 8) + 1) {
+        if (entries[ctrl->idx].trigger == (Ch_MotionGetFrame(ctrl->ctx) >> 8) + 1) {
             flag = 1;
         }
     }
@@ -58,9 +58,9 @@ void func_01B044D0(Ovl09142Ctrl *ctrl)
         if (entries[ctrl->idx].id == 0) {
             return;
         }
-        func_00110378(ctrl->ctx);
-        func_001051A0(ctrl->ctx, 1, entries[ctrl->idx].id);
-        ctrl->total = func_00105938(ctrl->ctx);
+        Ch_ResetMotion(ctrl->ctx);
+        Ch_SetSysMotion(ctrl->ctx, 1, entries[ctrl->idx].id);
+        ctrl->total = Ch_GetSeqFrame(ctrl->ctx);
     }
     if (entries[ctrl->idx].cb != 0) {
         entries[ctrl->idx].cb(entries[ctrl->idx].arg);

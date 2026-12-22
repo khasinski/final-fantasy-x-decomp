@@ -101,7 +101,7 @@ typedef struct DrawCtx_09752 {
 } DrawCtx_09752;
 
 extern T6_PrOps D_01B00040[];
-extern s32 D_00303550;
+extern s32 g_SgPacketPtr;
 extern int D_01B00680;
 extern int D_01B00684;
 extern int D_01B00688;
@@ -122,51 +122,51 @@ extern P52Ent D_01E023E0;
 extern HeapCfg D_01E024A0;
 extern u8 D_01E13880[];
 
-void func_0026BE48(void *mtx, int angle);
-void func_002DCE08(void *out, void *m, void *in);
-void func_002B2FF0(u32 rgba, int a, int b);
-void func_002B2A80(void *p, int a, int b, int c);
+void pppGetRotMatrixY(void *mtx, int angle);
+void sceVu0ApplyMatrix(void *out, void *m, void *in);
+void op_flash_path3(u32 rgba, int a, int b);
+void op_packet_add_ot_after_ppp(void *p, int a, int b, int c);
 void *func_001B4E58(int id);
-float func_001B6EA8(int id);
-float func_001B63B8(int id);
-float func_001B6410(int id);
+float MsGetChrBtlDir(int id);
+float MsGetChrHeight(int id);
+float MsGetChrWidth(int id);
 int func_001CDAF8(int id);
 void func_001CDC58(int id, int v);
 void func_001CDDD8(int id);
-void func_001CE2F0(int h, int v);
-int func_001CE050_i(int h, int v) __asm__("func_001CE050");
-int func_001CE048(int id);
-int func_0029B830_i(int id) __asm__("func_0029B830");
-int func_00294B70(void *h, int a, int b);
+void MsEffectEndMotion(int h, int v);
+int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
+int MsGetEff2Chr(int id);
+int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
+int op_oef2_se_on(void *h, int a, int b);
 int func_002944B0(void *res, int a, int b, int c);
 void *func_002B49A0(void *res, int a, int b);
-void func_002B4980(void *res);
-int func_00116068(void);
+void op_oef2_set2(void *res);
+int Sg_GetCurExecFrames(void);
 void *func_00107378(void *h, void *m);
-void func_002DD0B0(void *dst, void *src);
-void func_002DD0C0(void *src, void *dst);
-void func_002DD128(void *m);
-void func_002DD020(float *d, float *a, float *b);
-void *func_002B3888(int n);
-void func_002B39C0(int n);
-void func_002C9B78(void *sub, void *ctx);
-int func_002B7CE8(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+void sceVu0CopyVector(void *dst, void *src);
+void sceVu0CopyMatrix(void *src, void *dst);
+void sceVu0UnitMatrix(void *m);
+void sceVu0AddVector(float *d, float *a, float *b);
+void *op_spr_alloc(int n);
+void op_spr_free(int n);
+void op_md_chara_path3(void *sub, void *ctx);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 struct Chr;
 struct T6_PackBuf;
-void func_002A3BD8_v(struct Chr *chr, struct T6_PackBuf *buf) __asm__("func_002A3BD8");
-int func_001B57F0_v(int chr, int v) __asm__("func_001B57F0");
-s32 func_0010D380(void *h, int a, int b);
-s32 func_0010D3A8(void *h, int a, int b);
+void func_002A3BD8_v(struct Chr *chr, struct T6_PackBuf *buf) __asm__("op_chara_hsv_make");
+int func_001B57F0_v(int chr, int v) __asm__("MsSetChrVisibleAppear");
+s32 Ch_TextureSetImageBase(void *h, int a, int b);
+s32 Ch_TextureSetClutBase(void *h, int a, int b);
 void func_0010D4A0(void *h, int a);
-void func_0010D4D8_v(void *h, int a) __asm__("func_0010D4D8");
-void func_001178E0(void *h);
-void func_00117A68(void *h);
-int func_002A3B48(void *h);
+void func_0010D4D8_v(void *h, int a) __asm__("Ch_TextureLoadClut");
+void Ch_ClutDispose(void *h);
+void Ch_ClutCreate(void *h);
+int op_chara_hsv_size_get(void *h);
 void func_00110830(void *h, void *m);
-int func_002A7120_v(int a, int b, int c) __asm__("func_002A7120");
-void *func_00266FA0(HHead *heap, HHead *sub, int size);
-float func_001ACED8(void);
-int func_001B6790(int chr, float *pos);
+int func_002A7120_v(int a, int b, int c) __asm__("op_mdc_size_get");
+void *pppMemAlloc(HHead *heap, HHead *sub, int size);
+float frnd(void);
+int MsGetChrPos(int chr, float *pos);
 void op_chara_hsv_v(void *chr, void *buf, int a, int b, int c, int d) __asm__("op_chara_hsv");
 
 void func_01B00698(int cur, int start, int in, int hold_end, int out, u32 color, int max, int prio)
@@ -186,7 +186,7 @@ void func_01B00698(int cur, int start, int in, int hold_end, int out, u32 color,
             } else {
                 alpha = max;
             }
-            func_002B2FF0(color | (alpha << 24), 0x44, 0);
+            op_flash_path3(color | (alpha << 24), 0x44, 0);
         }
     }
 }
@@ -212,14 +212,14 @@ void func_01B00858(float *out, float len, int angle)
     float z;
     float one;
 
-    func_0026BE48(m, -angle);
+    pppGetRotMatrixY(m, -angle);
     one = 1.0f;
     z = 0.0f;
     out[0] = len;
     out[2] = z;
     out[1] = z;
     out[3] = one;
-    func_002DCE08(out, m, out);
+    sceVu0ApplyMatrix(out, m, out);
 }
 
 void func_01B008C0(void *res)
@@ -227,8 +227,8 @@ void func_01B008C0(void *res)
     void **p0 = &D_01B01B04;
     void **p1 = &D_01B01B08;
 
-    func_002B4980(res);
-    func_002D02E8(res, 0, 1000, 0x100);
+    op_oef2_set2(res);
+    op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     func_002944B0(res, 0, 1000, 0x100);
     *p0 = func_002B49A0(res, 6, 0);
     *p1 = func_002B49A0(res, 6, 1);
@@ -252,14 +252,14 @@ void func_01B00970(P52Ent *e, int chr)
     if (chr != 255) {
         e->hnd = func_001B4E58(e->chr);
         func_00107378(e->hnd, e->m20);
-        v = (int)(func_001B6EA8(e->chr) * 32768.0f / 3.1415927f);
+        v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
         e->a16 = v;
         e->a14 = v;
-        func_001B6790(e->chr, e->pos);
-        func_002DD0B0(&e->v60, e->pos);
-        func_002DD0B0(e->v90, e->pos);
-        e->v90[1] -= func_001B63B8(e->chr) * 0.25f;
-        e->wid = func_001B6410(e->chr);
+        MsGetChrPos(e->chr, e->pos);
+        sceVu0CopyVector(&e->v60, e->pos);
+        sceVu0CopyVector(e->v90, e->pos);
+        e->v90[1] -= MsGetChrHeight(e->chr) * 0.25f;
+        e->wid = MsGetChrWidth(e->chr);
         e->bAC = 0x80;
     }
 }
@@ -302,7 +302,7 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
     int tmp;
     float len;
 
-    w = func_002B3888(0x80);
+    w = op_spr_alloc(0x80);
     for (i--; i != -1; i--) {
         sub = e->sub;
         q = e->q;
@@ -311,7 +311,7 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
         VU0_ABM_MUL_MATRIX(w, mtx, q);
         for (n--; n != -1; n--) {
             VU0_ABM_APPLY_POINT(w + 16, w, src);
-            func_002DD038(w + 20, w + 16, ref);
+            sceVu0SubVector(w + 20, w + 16, ref);
             __asm__ volatile(
                 "lqc2 $vf10, 0x00(%1)\n"
                 "vadd.xyz $vf8, $vf0, $vf10\n"
@@ -336,33 +336,33 @@ void func_01B00B40(Mdl *m, float *mtx, float *ref, float *out, float k0, float k
                 "vmulx.xyz $vf10, $vf10, $vf9x\n"
                 "sqc2 $vf10, 0x00(%2)"
                 : : "r"(k0), "r"(w + 24), "r"(w + 24) : "memory");
-            func_002DCFF8(w + 16, w + 24, w + 20, k1);
+            sceVu0InterVector(w + 16, w + 24, w + 20, k1);
             src += 4;
-            func_002DD020(out, w + 16, ref);
+            sceVu0AddVector(out, w + 16, ref);
             out += 4;
         }
         e++;
     }
-    func_002B39C0(0x80);
+    op_spr_free(0x80);
 }
 
 void func_01B00D78(Mdl *m, DrawCtx_09752 *c, int base)
 {
     MdlEnt *e = m->e;
     int i = m->cnt;
-    void *buf = func_002B3888(0x40);
+    void *buf = op_spr_alloc(0x40);
 
     c->p20 = buf;
-    func_002DCE38(buf, D_006A3A70, D_006A3970);
+    sceVu0MulMatrix(buf, g_pppScreenMatrix, g_pppCameraMatrix);
     for (i--; i != -1; i--) {
         MdlSub *sub = e->sub;
 
         c->f38 = base;
         e++;
         base += sub->n << 4;
-        func_002C9B78(sub, c);
+        op_md_chara_path3(sub, c);
     }
-    func_002B39C0(0x40);
+    op_spr_free(0x40);
 }
 
 int func_01B00E30(Mdl *m)
@@ -383,7 +383,7 @@ void func_01B00E78(P52Part *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    D_006A3924 = &D_01B01B10;
+    g_PppCurrentHeapMgr = &D_01B01B10;
     _pppStartPart((struct PppMngFull *)o, 0x1000, D_01E024A0.parts[id], 1);
     o->rotation[0] = (int)rx;
     o->rotation[1] = (int)ry;
@@ -404,9 +404,9 @@ void func_01B00F88(P52Part *o)
 {
     if (o->enabled != 0) {
         pppSetMatrix(o);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = &D_01B01B10;
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        g_PppCurrentHeapMgr = &D_01B01B10;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->enabled = 0;
         }
@@ -416,7 +416,7 @@ void func_01B00F88(P52Part *o)
 int func_01B01020(int eff_id)
 {
     D_01B01B00 = eff_id;
-    D_01E023C4 = func_001CE048(eff_id);
+    D_01E023C4 = MsGetEff2Chr(eff_id);
     func_01B00970(&D_01E023E0, D_01E023C4);
     D_01E023C0 = D_01E023C8 = 0;
     func_01B008C0(D_01E13880);
@@ -469,29 +469,29 @@ int func_01B010C8(void)
             return 0;
         }
     }
-    if (func_00116068() == 0) {
-        D_006A3BC4 = 1;
+    if (Sg_GetCurExecFrames() == 0) {
+        g_pppUpdatePaused = 1;
     } else {
-        D_006A3BC4 = 0;
+        g_pppUpdatePaused = 0;
     }
-    if (D_006A3BC4 != 0) {
-        return D_006A3BC4;
+    if (g_pppUpdatePaused != 0) {
+        return g_pppUpdatePaused;
     }
     if (D_01E023C0 == 0) {
         func_001B57F0_v(D_01E023C4 + 1, 0);
         func_001B57F0_v(D_01E023C4 + 2, 0);
-        func_0010D380(D_01E023E0.hnd, -1, 0x3C00);
-        func_0010D3A8(D_01E023E0.hnd, -1, 0x2EE0);
+        Ch_TextureSetImageBase(D_01E023E0.hnd, -1, 0x3C00);
+        Ch_TextureSetClutBase(D_01E023E0.hnd, -1, 0x2EE0);
         sz = func_002A7120_v((int)D_01E023E0.hnd, 1, 1);
-        D_01E023E0.p80 = func_00266FA0(&D_01B01B10.main, &D_01B01B10.sub, sz + 0x400);
+        D_01E023E0.p80 = pppMemAlloc(&D_01B01B10.main, &D_01B01B10.sub, sz + 0x400);
         op_mdc_all_make_delhide(D_01E023E0.p80, D_01E023E0.hnd, 1, 0);
         D_01E023E0.cntA4 = func_01B00E30(D_01E023E0.p80);
-        D_01E023E0.p84 = func_00266FA0(&D_01B01B10.main, &D_01B01B10.sub, (D_01E023E0.cntA4 << 4) + 0x400);
+        D_01E023E0.p84 = pppMemAlloc(&D_01B01B10.main, &D_01B01B10.sub, (D_01E023E0.cntA4 << 4) + 0x400);
         func_01B00950(&D_01E023E0, 0);
-        func_00117A68(D_01E023E0.hnd);
-        D_01E023E0.pA8 = func_00266FA0(&D_01B01B10.main, &D_01B01B10.sub, func_002A3B48(D_01E023E0.hnd) + 0x400);
+        Ch_ClutCreate(D_01E023E0.hnd);
+        D_01E023E0.pA8 = pppMemAlloc(&D_01B01B10.main, &D_01B01B10.sub, op_chara_hsv_size_get(D_01E023E0.hnd) + 0x400);
         func_00110830(D_01E023E0.hnd, D_01E023E0.m20);
-        func_00294B70(D_01B01B04, 64, 256);
+        op_oef2_se_on(D_01B01B04, 64, 256);
     }
     func_002A3BD8_v(D_01E023E0.hnd, D_01E023E0.pA8);
     func_01B00AA8(D_01E023E0.hnd, D_01E023E0.pA8, D_01E023C0, 120, 150, 0, 255);
@@ -525,21 +525,21 @@ int func_01B010C8(void)
     if (n < 0x163 && (n & 7) == 0) {
         p = func_01B00830(D_01E01B40, 16);
         if (p != 0) {
-            a = func_001ACED8() - 1.0f;
+            a = frnd() - 1.0f;
             *(u_long128 *)pv = ((u_long128 *)D_01E023E0.p84)[(int)(a * (float)D_01E023E0.cntA4)];
-            s = func_001ACED8() - 1.0f;
+            s = frnd() - 1.0f;
             s = s * 65536.0f;
-            b = func_001ACED8() - 1.0f;
+            b = frnd() - 1.0f;
             b = b * 0.075f + 0.15f;
             func_01B00E78(p, 0, pv[0], pv[1], pv[2], 0.0f, s, 0.0f, b, b, b);
         }
     }
     if (D_01E023C0 == 0x172) {
-        func_00294B70(D_01B01B08, 64, 256);
+        op_oef2_se_on(D_01B01B08, 64, 256);
         func_01B00E78(&D_01E02340, 1, D_01E023E0.v90[0], D_01E023E0.v90[1], D_01E023E0.v90[2],
             0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         D_01E023E0.cnt++;
     }
     return 0;
@@ -565,30 +565,30 @@ int func_01B01650(void)
     if (D_01B00688 == 0 || D_01E023C0 < 0) {
         return 0;
     }
-    D_006A3BCC = D_01D01B40;
-    D_006A3924 = &D_01B01B10;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
+    g_pppPacketPtr = D_01D01B40;
+    g_PppCurrentHeapMgr = &D_01B01B10;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
     func_01B00698(D_01E023C0, 0, 90, 460, 90, 0, 0x58, 0x44);
     func_0010D4A0(D_01E023E0.hnd, -1);
     func_0010D4D8_v(D_01E023E0.hnd, -1);
-    func_002DD0C0(mi, D_01E023E0.m20);
-    func_002DCE38(mv, D_006A3970, mi);
-    func_002DCE38(mv, D_006A3A70, mv);
+    sceVu0CopyMatrix(mi, D_01E023E0.m20);
+    sceVu0MulMatrix(mv, g_pppCameraMatrix, mi);
+    sceVu0MulMatrix(mv, g_pppScreenMatrix, mv);
     c.f18.w = 0x80808080;
     c.f00 = 0x1C;
     c.f08 = 0x44;
     c.f1C = 0x808080;
-    c.f04 = D_00303550;
+    c.f04 = g_SgPacketPtr;
     c.f0A = 0;
     c.f3C = 0;
     c.f38 = 0;
     c.f0C = 0;
     c.f10 = 0;
     c.f40 = 0;
-    func_002DD128(m1);
-    func_002DD128(m2);
-    func_002DD128(m3);
+    sceVu0UnitMatrix(m1);
+    sceVu0UnitMatrix(m2);
+    sceVu0UnitMatrix(m3);
     c.p24 = m1;
     c.p28 = m2;
     c.p2C = m3;
@@ -599,7 +599,7 @@ int func_01B01650(void)
         func_01B00D78(D_01E023E0.p80, &c, (int)D_01E023E0.p84);
     }
     s2 = func_002B49A0(D_01E13880, 2, 0);
-    func_0026BDE0(mr, D_01E023C0 << 10);
+    pppGetRotMatrixX(mr, D_01E023C0 << 10);
     c.f18.w = 0x80000080;
     if (D_01E023C0 >= 0xF) {
         if (D_01E023C0 < 0x69) {
@@ -614,11 +614,11 @@ int func_01B01650(void)
             }
             c.f18.b[3] = (u32)((0x64 - n) << 7) / 0x64;
         }
-        c.f04 = D_00303550;
+        c.f04 = g_SgPacketPtr;
         c.p20 = mv;
         c.f3C = 0;
         c.f38 = 0;
-        func_002B7CE8(D_01E023E0.p80, &c, mi, D_006A3970, D_006A3A70, s2, 0.0f, mr);
+        op1_mdc_ref_nolight(D_01E023E0.p80, &c, mi, g_pppCameraMatrix, g_pppScreenMatrix, s2, 0.0f, mr);
     }
 skip:
     n = D_01E023C0 - 0xBE;
@@ -627,10 +627,10 @@ skip:
             if ((u32)n < 0x96) {
                 D_01E023CC = n;
                 kk = 20.0f;
-                ra = func_001ACED8();
+                ra = frnd();
                 rb = ra - 1.0f;
                 D_01E023D0 = (int)(rb * kk + 10.0f);
-                ra = func_001ACED8();
+                ra = frnd();
                 rb = ra - 1.0f;
                 kk = rb * kk;
                 kk = kk + (float)D_01E023D0;
@@ -649,15 +649,15 @@ skip:
     func_01B00F88(&D_01E02340);
     func_01B00720(D_01E023C0, 0x172, 1, 12, 255, 255, 255, 0x44);
     if (D_01E023C0 >= 0x173 && D_01E02340.enabled == 0) {
-        func_0010D380(D_01E023E0.hnd, -1, -1);
-        func_0010D3A8(D_01E023E0.hnd, -1, -1);
-        func_001178E0(D_01E023E0.hnd);
+        Ch_TextureSetImageBase(D_01E023E0.hnd, -1, -1);
+        Ch_TextureSetClutBase(D_01E023E0.hnd, -1, -1);
+        Ch_ClutDispose(D_01E023E0.hnd);
         func_00110830(D_01E023E0.hnd, 0);
         func_001B57F0_v(D_01E023E0.chr, 0);
-        func_001CE2F0(D_01E023E0.chr, 0);
+        MsEffectEndMotion(D_01E023E0.chr, 0);
         func_001CDDD8(D_01B01B00);
     }
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return 0;
     }
     {

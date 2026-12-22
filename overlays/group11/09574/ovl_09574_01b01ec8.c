@@ -121,8 +121,8 @@ void func_01B01EC8(float *pos, int *rot, float *scale)
             if (dp[0] != 0.0f || dp[1] != 0.0f || dp[2] != 0.0f) {
                 if (D_01B00B56 != 0) {
                     dp[3] = 0.0f;
-                    func_002DCF48(mtx, D_006A3970);
-                    func_002DCE08(dp, mtx, dp);
+                    sceVu0InversMatrix(mtx, g_pppCameraMatrix);
+                    sceVu0ApplyMatrix(dp, mtx, dp);
                 }
                 if (pos != 0) {
                     pos[0] += dp[0];

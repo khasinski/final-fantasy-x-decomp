@@ -28,7 +28,7 @@ extern u8 D_01B01AC0[];
 extern u8 D_01B01F10[];
 extern u8 D_01B10570[];
 extern void *D_01B1059C;
-extern void func_001B6D20(s32, s32, s32);
+extern void MsSetBindToElem(s32, s32, s32);
 extern void func_01B03A10(void *);
 extern void func_01B03C38(void *);
 extern void func_01B03C60(void *);
@@ -99,7 +99,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
                 {
                     void *chr = D_01B00694;
                     obj16D0[0x14c] = 1;
-                    func_001B6D20(S32(chr, 0x54), -1, 0xF);
+                    MsSetBindToElem(S32(chr, 0x54), -1, 0xF);
                 }
                 p.word[1] = obj16D0;
                 p.word[0] = D_01B00694;
@@ -128,7 +128,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
             {
                 u8 *arg;
                 arg = obj1520 + 0x30;
-                func_002DD0B0(arg, source + 0x20);
+                sceVu0CopyVector(arg, source + 0x20);
             }
             p.word[1] = obj1360;
             p.word[0] = obj1520;
@@ -198,7 +198,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
         p.word[1] = (obj14C0 + 0x20);
         p.word[2] = D_01B007C0;
         func_01B03EE0(p.word);
-        func_002DD0B0((obj1520 + 0x30), (obj1520 + 0x20));
+        sceVu0CopyVector((obj1520 + 0x30), (obj1520 + 0x20));
         p.word[1] = obj14C0;
         p.word[0] = obj1520;
         func_01B03C38(p.word);
@@ -254,7 +254,7 @@ void func_01B027F8(Task_09307_01b027f8 *task)
     case 51:
         if (work->ticks >= 5) {
             u32 next;
-            func_001C5E90(D_01B0069C, -5, 0);
+            MsSetDamage(D_01B0069C, -5, 0);
             next = work->state + 1;
             work->ticks = 0;
             work->state = next;

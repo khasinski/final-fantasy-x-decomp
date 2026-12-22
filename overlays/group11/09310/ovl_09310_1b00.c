@@ -40,14 +40,14 @@ void func_01B01B00(void)
     }
 
     func_01B06060(&p->animation, *func_01B05228(&D_01B07170, 1));
-    p->position[0] = v1[0] + func_002B3DB0(5.0f);
-    p->position[1] = v1[1] + func_002B3DB0(5.0f);
-    p->position[2] = v1[2] + func_002B3DB0(5.0f);
+    p->position[0] = v1[0] + op_random(5.0f);
+    p->position[1] = v1[1] + op_random(5.0f);
+    p->position[2] = v1[2] + op_random(5.0f);
     p->position[3] = 1.0f;
-    p->velocity[0] = (func_001ACED8() - 1.5f) * 0.4f;
-    p->velocity[1] = (func_001ACED8() - 1.5f) * 0.4f;
-    p->velocity[2] = (func_001ACED8() - 1.5f) * 0.4f;
-    p->angle = func_002B3DB0(3.1415927f);
+    p->velocity[0] = (frnd() - 1.5f) * 0.4f;
+    p->velocity[1] = (frnd() - 1.5f) * 0.4f;
+    p->velocity[2] = (frnd() - 1.5f) * 0.4f;
+    p->angle = op_random(3.1415927f);
     p->scale = 0.17f;
     t = ((func_002EFD78() % 33) & 0xfffffffeU) + 32;
     p->life = t;
@@ -66,13 +66,13 @@ void func_01B01B00(void)
         __asm__("");
         func_01B06060(&p->animation, func_002B49A0(cbd, 9, 0));
     }
-    p->position[0] = v1[0] + func_002B3DB0(5.0f);
-    p->position[1] = v1[1] + func_002B3DB0(5.0f);
-    p->position[2] = v1[2] + func_002B3DB0(5.0f);
+    p->position[0] = v1[0] + op_random(5.0f);
+    p->position[1] = v1[1] + op_random(5.0f);
+    p->position[2] = v1[2] + op_random(5.0f);
     p->position[3] = 1.0f;
-    p->velocity[0] = (func_001ACED8() - 1.5f) * 0.4f;
-    p->velocity[1] = (func_001ACED8() - 1.5f) * 0.4f;
-    p->velocity[2] = (func_001ACED8() - 1.5f) * 0.4f;
+    p->velocity[0] = (frnd() - 1.5f) * 0.4f;
+    p->velocity[1] = (frnd() - 1.5f) * 0.4f;
+    p->velocity[2] = (frnd() - 1.5f) * 0.4f;
     p->angle = 0.0f;
     p->scale = 0.17f;
     t = ((func_002EFD78() % 25) & 0xfffffffeU) + 24;

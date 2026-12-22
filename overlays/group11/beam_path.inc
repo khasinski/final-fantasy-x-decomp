@@ -7,10 +7,10 @@
 extern u8 BEAM_MODEL_TABLE[];
 
 extern void BEAM_DIRECTION(float *, float *, float *);
-extern void func_002DD128(float (*)[4]);
-extern void func_002DD270(float (*)[4], float (*)[4], float);
-extern void func_002DD318(float (*)[4], float (*)[4], float);
-extern void func_002DCE08(float *, float (*)[4], float *);
+extern void sceVu0UnitMatrix(float (*)[4]);
+extern void sceVu0RotMatrixX(float (*)[4], float (*)[4], float);
+extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
+extern void sceVu0ApplyMatrix(float *, float (*)[4], float *);
 extern void BEAM_SETUP(void *, ParticleModel *, s32, s32, s32, s32, float);
 
 void BEAM_PATH_INIT(BeamPath *path, float *start, float *end, float bend)
@@ -24,14 +24,14 @@ void BEAM_PATH_INIT(BeamPath *path, float *start, float *end, float bend)
     float *v1;
 
     BEAM_DIRECTION(angles, start, end);
-    func_002DD128(rotation);
-    func_002DD270(rotation, rotation, angles[0]);
-    func_002DD318(rotation, rotation, angles[1]);
+    sceVu0UnitMatrix(rotation);
+    sceVu0RotMatrixX(rotation, rotation, angles[0]);
+    sceVu0RotMatrixY(rotation, rotation, angles[1]);
     offset[0] = bend;
     offset[1] = 0.0f;
     offset[2] = 0.0f;
     offset[3] = 1.0f;
-    func_002DCE08(offset, rotation, offset);
+    sceVu0ApplyMatrix(offset, rotation, offset);
 
     {
         float x0 = start[0];

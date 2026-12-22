@@ -34,7 +34,7 @@ s32 ovl_09641_01b0d198(void)
         return 0;
     }
 
-    D_006A3924 = g_sym_1a040;
+    g_PppCurrentHeapMgr = g_sym_1a040;
     func_01B0B538();
 
     D_01B0ACA0 = 0;

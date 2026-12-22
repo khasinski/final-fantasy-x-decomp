@@ -51,7 +51,7 @@ typedef struct V2SndReq {
 
 /* ======== 0x19Axxx-0x19Bxxx ======== */
 void rcbgFPmRestart(int id, Chr *chr, int bone);
-typedef struct V2Obj7C { /* DEBT(NAME): scripted sequence object stepped by func_0019B4F8 */
+typedef struct V2Obj7C { /* DEBT(NAME): scripted sequence object stepped by rcbgFPm173Proc */
     u8 pad00[0x10];
     Chr *chr;    /* 0x10: character handle */
     Chr *chr2;   /* 0x14 */
@@ -141,10 +141,10 @@ void rcbgPalAlloc(RcPaletteAnimation *b, int n);
 
 u8 *func_00193C80(W3Voice *v);
 
-void func_0019B4F8(V2Obj7C *o);
+void rcbgFPm173Proc(V2Obj7C *o);
 void rcbgFPm173ProcJect(V2Obj7C *o);
 void rcbgFPm173ProcKonjyo(V2Obj7C *o);
-void func_0019B6F0(V2Obj7C *o);
+void rcbgFPm173ProcState2(V2Obj7C *o);
 void rcbgFPm173ProcKieru(V2Obj7C *o);
 
 
@@ -242,7 +242,7 @@ void MsMemCheckFree(void);
 /* DEBT(TYPE): preserve the integer-result declaration view used by this legacy caller. */
 #define CALL_yiCopyVec4_INT ((int (*)(void *, void *))yiCopyVec4)
 
-/* DEBT(NAME): paired state/save layouts inferred from yiObjLoad and func_0017AE98. */
+/* DEBT(NAME): paired state/save layouts inferred from yiObjLoad and yiObjSaveChunk. */
 typedef struct V2State17AE {
     u16 h00, h02;
     int w04, w08;

@@ -68,7 +68,7 @@ extern void func_01B043D0(void *), func_01B093D8(void *), func_01B0BE50(void *),
     func_01B0D718(void *), func_01B04368(void *), func_01B04118(void *);
 extern int MsSetChrTransparent(int id, float f, int b), MsSetChrVisible(int a, int b);
 extern int MsGetDamageInfo(int, int, int *, int *, int *), MsEffectCheckMotion(int v);
-extern void MsEffectEndMotion(int id, int value), func_001CDD38(int);
+extern void MsEffectEndMotion(int id, int value), MsEffectPlayEndMotion(int);
 extern void func_01B030F0(DamageEffect *, TargetGroup_09489_3370 *, float *, int, float);
 extern u8 *MsGetBattleList(int, int *);
 
@@ -278,13 +278,13 @@ again:
         {
             DamageEffect *effect = &s->effects[j];
             float *center = D_01B01140[0].value;
-            float scale = (func_001ACED8() - 0.99f) * 0.4f + 0.8f;
+            float scale = (frnd() - 0.99f) * 0.4f + 0.8f;
             func_01B030F0(effect, targets, center, s->emitted == 0, scale);
         }
         s->remaining--;
         s->emitted++;
         if (s->remaining == 0) {
-            func_001CDD38(D_01B00720);
+            MsEffectPlayEndMotion(D_01B00720);
             s->state = 60;
         } else {
             s->delay = 85;

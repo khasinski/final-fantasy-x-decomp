@@ -14,14 +14,14 @@ void func_01B03818(CameraDepth *, float *);
 void func_01B03A30(void *);
 int func_002EF240(const char *, ...);
 void func_01B00CF8(int, const char *, int);
-void func_002DCE08(void *, void *, void *);
+void sceVu0ApplyMatrix(void *, void *, void *);
 void MsCameraSetRect(int, int, void *);
 void MsCameraSetRoll(int, float);
 void MsCameraSetScrDpt(int, float);
 void func_01B019B0(void *);
-void func_001A9EF0(int, int, float *, float *, float *);
+void Cam_GetPos(int, int, float *, float *, float *);
 float func_01B01388(void *, void *);
-void func_002B41B0(const char *, ...);
+void op_num(const char *, ...);
 
 #define SHARED_FN func_01B01B50
 #define SHARED_S1 func_01B03048

@@ -2,7 +2,7 @@
 
 extern void func_01B0C930(void *);
 extern void func_002B37A8(void);
-extern void func_00173740(int *);
+extern void yiSetColorOffset(int *);
 extern void yiRenderDisable(int);
 
 /* The original keeps the packed-color destination in v1 across the empty
@@ -28,6 +28,6 @@ void func_01B0C3D8(void **command)
         "vftoi0.xyzw $vf28, $vf28\n\t"
         "sqc2 $vf28, 0(%0)"
         : : "r"(packedColorDestination), "r"(0x43000000) : "memory");
-    func_00173740(packed);
+    yiSetColorOffset(packed);
     yiRenderDisable(4);
 }

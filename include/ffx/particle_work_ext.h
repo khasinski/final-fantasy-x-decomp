@@ -7,7 +7,7 @@
 #include "ffx/globals.h"
 #include "ffx/funcs.h"
 
-/* DEBT(NAME): script work area at slot[0] reset by func_00283B00/func_00283B60 */
+/* DEBT(NAME): script work area at slot[0] reset by pppKeThCon/func_00283B60 */
 typedef struct V6Sub {
     u8 pad0[0xC];
     int wC;
@@ -62,8 +62,8 @@ extern char g_OpEtEffOffSignalFmt[]; /* "(op)\tet_eff_off_signal:id(%x)\n" */
 extern char g_OpEtEffSendCommonSignalFmt[]; /* "(op)\tet_eff_send_common_signal:id(0x%x),signal(0x%x)\n" */
 extern char g_OpEtEffSendCommonAndSignalFmt[]; /* "(op)\tet_eff_send_common_andsignal:id(0x%x),signal(0x%x)\n" */
 
-/* DEBT(NAME): fog/depth-like parameter block: colour bytes, near/far/limit from func_00173828, derived
- * scale terms at 0x10..0x1C (op_fog_param_set) and three float vectors reset by func_00293E08 */
+/* DEBT(NAME): fog/depth-like parameter block: colour bytes, near/far/limit from yiGetFogParam, derived
+ * scale terms at 0x10..0x1C (op_fog_param_set) and three float vectors reset by op_fog_param_init */
 typedef struct V6Env {
     u8 col[3];
     u8 pad3;
@@ -80,7 +80,7 @@ typedef struct V6Env {
 } V6Env;
 extern V6Env g_OpFogParam;
 
-void func_00173828(float *x, float *y, float *z); /* as in t2.h */
+void yiGetFogParam(float *x, float *y, float *z); /* as in t2.h */
 void yiGetFogColor(int *v); /* as in t2.h */
 
 void abmap_state_lerp_radius(void);
@@ -141,8 +141,8 @@ void KeVecAddRandom(float *v, float *d, int mode);
 void KeVecScaleRandom(float *v, float *d, int mode);
 struct T6_PObj;
 struct T6_PSysB;
-void func_00275F00(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
-void func_00276008(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, struct T6_PSysB *s);
+void pppDrawShapeFieldCameraEmit(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
+void pppDrawShapeFieldCameraRender(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, struct T6_PSysB *s);
 
 void pppShapeCameraDisPosEmit(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx);
 void pppDrawShapeCameraDisPosRender(struct T6_PObj *o, PtEmitterB *k, T6_PrEnt *ctx, struct T6_PSysB *s);

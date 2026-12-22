@@ -129,7 +129,7 @@ extern u8 D_01B08B68[];
 extern u8 D_01B14860[];
 extern void *D_01B1488C;
 
-extern void func_001CE2F0(int, int);
+extern void MsEffectEndMotion(int, int);
 
 extern void func_01B0A000(void *);
 extern void func_01B0B208(void *);
@@ -174,7 +174,7 @@ void func_01B09308(Arg9308 *arg)
 
     switch (ctx->state) {
     case 0:
-        func_0014D3F0(7, 0, func_002B49A0(D_01B006E0, 5, 0));
+        TkSetVibrateStream(7, 0, func_002B49A0(D_01B006E0, 5, 0));
 
         sc.c2.p00 = &D_01B00EE0;
         sc.c2.p04 = D_01B00AC8;
@@ -250,7 +250,7 @@ void func_01B09308(Arg9308 *arg)
         ctx->state = 10;
         /* fallthrough */
     case 10:
-        func_001CE050(D_01B006E8, 0xB8);
+        MsEffectSetMotion(D_01B006E8, 0xB8);
 
         sc.c2.p00 = &D_01B00B10[0];
         sc.c2.p04 = D_01B00AC8;
@@ -426,7 +426,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c6.p14 = (void *)1;
         func_01B124C8(&sc.c6);
 
-        func_0014D3F0(7, 1, func_002B49A0(D_01B006E0, 5, 0));
+        TkSetVibrateStream(7, 1, func_002B49A0(D_01B006E0, 5, 0));
 
         sc.c6.p00 = D_01B08B30;
         sc.c6.p04 = D_01B00AC8;
@@ -440,7 +440,7 @@ void func_01B09308(Arg9308 *arg)
         sc.c2.p04 = 0;
         func_01B11C20(&sc.c2);
 
-        func_001C5E90(D_01B006E8, -5, 0);
+        MsSetDamage(D_01B006E8, -5, 0);
 
         {
             ObjFade *f33b0 = &D_01B033B0;
@@ -468,7 +468,7 @@ void func_01B09308(Arg9308 *arg)
         if (func_001CE1A8(D_01B006E8) == 0) {
             break;
         }
-        func_001CE2F0(D_01B006E8, 0);
+        MsEffectEndMotion(D_01B006E8, 0);
         /* fallthrough */
     case 10000:
         p30 = &D_01B03470;

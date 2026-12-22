@@ -15,7 +15,7 @@ extern HeapCfg *D_01B00744;
 extern HeapMgr D_01B00748;
 extern void *D_01B00904;
 extern char D_01B01B08[];
-void *func_0013B150(int);
+void *AtelGetCharHandleFromBindPC2(int);
 extern int D_01B00900;
 extern TtRing D_01B00908;
 extern TtEnt D_01B006F8[];
@@ -25,9 +25,9 @@ extern u8 D_01B5D360[];
 extern char D_01B01AF8[];
 extern char D_01B01B18[];
 
-extern u8 D_006A3970[];
-extern u8 D_006A3A70[];
-extern int D_006A3BCC;
+extern u8 g_pppCameraMatrix[];
+extern u8 g_pppScreenMatrix[];
+extern int g_pppPacketPtr;
 
 int func_01B016D8(char *fmt, ...);
 void func_01B01708(char *fmt, ...);
@@ -47,14 +47,14 @@ int func_01B00F58(int a)
     D_01B0073C = a;
     D_01B00740 = (Oef2Hdr *)D_01B01B80;
     op_oef2_set2(D_01B00740);
-    func_002D02E8(D_01B00740, 0, 1000, 0x2000);
+    op_oef2_tex_clut_cue_multi(D_01B00740, 0, 1000, 0x2000);
     D_01B00744 = op_oef2_a_get(D_01B00740, 8, 0);
     _pppInitData(D_01B00744, D_01B00040);
     pppInitEnv(&D_01B00748, D_01B00744, D_01B00734, 0x80000);
     c = D_01B00744;
     BindParticleResources(&D_01B00748, c);
     func_01B01790(&D_01B00908, D_01B006F8, 2);
-    D_01B00904 = func_0013B150(23);
+    D_01B00904 = AtelGetCharHandleFromBindPC2(23);
     if (D_01B00904 == 0) {
         func_01B01708(D_01B01B08);
     }

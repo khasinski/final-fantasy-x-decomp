@@ -54,18 +54,18 @@ void ovl_09421_0f00(Ovl09421TaskObj *task)
     for (; i < 1 && (p = fn_ovl_5068()) != 0; i++) {
         fn_ovl_4960(&p->animation, fn_ovl_43c8(g_ovl_mgr, 0)->w00);
         MMI_COPY_VEC_A3(p->pos, pos2);
-        p->pos[0] += func_002B3DB0(20.0f);
-        p->pos[1] += func_002B3DB0(5.0f);
-        p->pos[2] += func_002B3DB0(20.0f);
-        p->velocity[0] = func_002B3DB0(0.1f);
-        p->velocity[1] = func_002B3DF8(0.5f) + 0.5f;
-        p->velocity[2] = func_002B3DB0(0.1f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->pos[0] += op_random(20.0f);
+        p->pos[1] += op_random(5.0f);
+        p->pos[2] += op_random(20.0f);
+        p->velocity[0] = op_random(0.1f);
+        p->velocity[1] = op_random_p(0.5f) + 0.5f;
+        p->velocity[2] = op_random(0.1f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = -0.0005f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.7f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.7f;
         p->life = c50;
         p->colorDuration = c50;
         p->startColor.rgba[0] = 0xB0;

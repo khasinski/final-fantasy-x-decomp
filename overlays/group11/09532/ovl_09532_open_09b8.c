@@ -39,7 +39,7 @@ void func_01B009B8(void *a0, void *a1, float *a2)
     p->pos[0] = a2[0] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
     p->pos[1] = a2[1] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
     p->pos[2] = a2[2] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 7.0f;
-    p->anim.rotation = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f;
 }
 
@@ -87,8 +87,8 @@ int func_01B00D28(void)
 
 int func_01B00D50(Slot80 *p)
 {
-    D_006A3924 = &D_01B00528;
-    func_00267658(p, 0x1000, D_01B00520->parts[1], 1);
+    g_PppCurrentHeapMgr = &D_01B00528;
+    _pppStartPart(p, 0x1000, D_01B00520->parts[1], 1);
     p->pose.position.x = 0.0f;
     p->pose.position.y = 0.0f;
     p->pose.position.z = 0.0f;
@@ -105,10 +105,10 @@ int func_01B00D50(Slot80 *p)
 int func_01B00DE8(Slot80 *p, void *m)
 {
     func_002675B0(p);
-    func_002DCE38(&D_006A3930, m, &D_006A3930);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B00528;
+    sceVu0MulMatrix(&g_pppWorldMatrix, m, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00528;
     return func_00267FA0(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
@@ -118,16 +118,16 @@ int func_01B00E90(Slot80 *p)
     float m1[4][4];
 
     func_00107378(D_01B004F0[p - D_01B00560], m0);
-    func_002DD128(m1);
+    sceVu0UnitMatrix(m1);
     m1[0][0] = m1[1][1] = m1[2][2] = 100.0f;
-    func_002DCE38(m0, m0, m1);
+    sceVu0MulMatrix(m0, m0, m1);
     return func_01B00DE8(p, m0);
 }
 
 int func_01B00F20(Slot80 *p)
 {
     func_01B01380(D_01B01FB0, D_01B00504);
-    D_006A3924 = &D_01B00528;
+    g_PppCurrentHeapMgr = &D_01B00528;
     func_00267530(p);
     return 1;
 }

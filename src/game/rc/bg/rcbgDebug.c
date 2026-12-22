@@ -463,7 +463,7 @@ void func_00191BF0(void *unused0, void *unused1)
 u32 Yn_DepthToScreen(float z);
 void rcCalcTex0Prm(int w, int h, int *tw, int *th, int *tbw);
 R2Qw *rcbgTrxPacketMake(W3Img *img, R2Qw *p);
-void func_002B2AD8(void *p, int qwc, int a, int b);
+void op_packet_add_ot_model(void *p, int qwc, int a, int b);
 R2Qw *rcbgLayerPackQuad(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
 R2Qw *rcbgLayerPackGrid(R2Qw *q, float *rect, float *zp, float ang, float sx, float sy);
 
@@ -892,13 +892,13 @@ void rcbgRestoreReg(void) {
     rcPacketDataInit(&pkt);
     rcPacketDataOpenAdr(&pkt, g_SgPacketPtr);
     q = pkt.cur;
-    q = func_00192848(q);
+    q = rcbgRestoreRegPacket(q);
     pkt.cur = q;
     rcPacketDataCloseAdr(&pkt);
     rcPacketDataDraw(&pkt);
 }
 
-R2Qw *func_00192848(R2Qw *p) {
+R2Qw *rcbgRestoreRegPacket(R2Qw *p) {
     p->d.lo = 4 | (u64)1 << 60;
     p->d.hi = 0xE;
     p++;
@@ -933,7 +933,7 @@ struct GuideSrc *rcbgIDLoad(void)
     if (fd >= 0) {
         size = sceLseek(fd, 0, 2);
         sceLseek(fd, 0, 0);
-        ptr = func_0011D678(size);
+        ptr = Sg_MemGetTmp(size);
         sceRead(fd, ptr, size);
         sceClose(fd);
         Sg_MapSetPtr(ptr);
@@ -1235,14 +1235,14 @@ void rcbgLayerDrawResident(W3Voice *v, W3Pool *pool, float *rect)
     } else {
         q = rcbgLayerPackGrid(q, rect, &v->f14, pool->fB4, pool->fB8, pool->fBC);
     }
-    q = func_00192848(q);
+    q = rcbgRestoreRegPacket(q);
     q->d.lo = 0x8000 | ((u64)1 << 60);
     q->d.hi = 0;
     q++;
     *(u_long128 *)base = 0;
     qwc = (u32)((u8 *)q - (u8 *)base) >> 4;
     base->w[0] = qwc | 0x70000000;
-    func_002B2AD8(base, qwc, rcbgGetZ(v->f14), 0);
+    op_packet_add_ot_model(base, qwc, rcbgGetZ(v->f14), 0);
     pool->pktCur = q;
 }
 

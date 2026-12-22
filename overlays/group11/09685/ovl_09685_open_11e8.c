@@ -52,8 +52,8 @@ extern void func_01B032F8(void *);
 
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-extern void *func_0013B150(int);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void *AtelGetCharHandleFromBindPC2(int);
 
 void func_01B011E8(void *a0, void *a1, float *pos)
 {
@@ -74,7 +74,7 @@ void func_01B011E8(void *a0, void *a1, float *pos)
     p->vx = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
     p->vy = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
     p->vz = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f;
-    p->f74 = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->f74 = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->f70 = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f;
     f = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f;
     p->c90 = 0x62;
@@ -92,7 +92,7 @@ void func_01B011E8(void *a0, void *a1, float *pos)
 int func_01B01460(void)
 {
     func_01B02910(D_01B043B0);
-    D_01B00E78 = func_0013B150(0x14);
+    D_01B00E78 = AtelGetCharHandleFromBindPC2(0x14);
     if (D_01B00E78 == 0) {
         func_01B02940(D_01B043C0);
     }
@@ -109,7 +109,7 @@ int func_01B01530(void)
 {
     float pos[4];
 
-    func_00107428(D_01B00E78, 0, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos(D_01B00E78, 0, 0, (struct Vec4 *)pos);
     func_01B011E8(D_01B00E00, D_01B00DB0, pos);
     func_01B011E8(D_01B00E00, D_01B00DB0, pos);
     func_01B02F30(D_01B00E00);
@@ -129,11 +129,11 @@ int func_01B01600(void)
 
 void func_01B01628(void *arg0, void *arg1)
 {
-    if (func_0014AA50(9) == 0) {
+    if (AtelGetEffectFlag(9) == 0) {
         return;
     }
     func_002B2730(0);
-    if (func_0014AA50(10) != 0) {
+    if (AtelGetEffectFlag(10) != 0) {
         func_01B016A0();
         func_01B01778(0);
     } else {
@@ -161,7 +161,7 @@ void func_01B016E0(void)
         D_01B00EA8[i] = D_01B00E80[i];
     }
     for (i = 0; i < 9; i++) {
-        if (func_0014AA50(i) != 0) {
+        if (AtelGetEffectFlag(i) != 0) {
             D_01B00E80[i] = 1;
         } else {
             D_01B00E80[i] = 0;

@@ -32,7 +32,7 @@ void func_01B05B40(void *a0, int a1, int a2);
 void func_01B05858(void *a0, int a1, int a2, int a3);
 void func_01B05938(void *a0, void *a1, void *a2);
 void *func_01B03710(int a0, int a1);
-float func_00110AF0(void *a0);
+float Ch_GetDataScale(void *a0);
 void func_01B09860(void *a0, int a1);
 float func_01B06D28(float f0, float f1, float f2, float f3, float f4, float f5);
 float func_01B06D90(float f0, void *a0, int a1, int a2);
@@ -51,7 +51,7 @@ void func_01B01868(void *a0)
     func_01B07538();
     D_01B00974 = D_01B0A2C8;
     r = func_01B09760(&D_01B0A240);
-    if (func_0011ABB8() == 0) {
+    if (Sg_GetPause() == 0) {
         int r2 = func_01B05330(&D_01B0A2A0);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
@@ -66,7 +66,7 @@ void func_01B01910(void)
     EffectWork *w = D_01B0A2C0;
     int r;
 
-    if (func_0011ABB8() == 0) {
+    if (Sg_GetPause() == 0) {
         r = func_01B06290(&D_01B0A1F8, D_01B0A23C);
     } else {
         r = 0;
@@ -90,21 +90,21 @@ void func_01B01980(void)
 
 void func_01B019D8(void)
 {
-    func_0011ABA8(0);
+    Sg_SetPause(0);
 }
 
 void func_01B019E0(void)
 {
     EffectWork *w = D_01B0A2C0;
 
-    w->characterKey = func_00297C28(func_01B036D8(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(func_01B036D8(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01A30(void)
 {
     EffectWork *w = D_01B0A2C0;
 
-    func_00297CE8(w->characterKey);
+    op_et_weapon_afterimage_fade(w->characterKey);
     w->characterKey = -1;
 }
 
@@ -174,14 +174,14 @@ void func_01B01C48(P8PObj *obj)
     float sc;
 
     s1 = func_01B03710(-1, 0);
-    func_001072F8(s1, 1, m0);
-    sc = 1000.0f / func_00110AF0(s1);
-    func_002DD998(m0[0], m0[0], sc);
-    func_002DD998(m0[1], m0[1], sc);
-    func_002DD998(m0[2], m0[2], sc);
-    func_002DD128(m1);
-    func_002DD1C8(m1, m1, 1.5707964f);
-    func_002DCE38(obj->basis.matrix, m0, m1);
+    Ch_ElemGetMatrix(s1, 1, m0);
+    sc = 1000.0f / Ch_GetDataScale(s1);
+    sceVu0ScaleVectorXYZ(m0[0], m0[0], sc);
+    sceVu0ScaleVectorXYZ(m0[1], m0[1], sc);
+    sceVu0ScaleVectorXYZ(m0[2], m0[2], sc);
+    sceVu0UnitMatrix(m1);
+    sceVu0RotMatrixZ(m1, m1, 1.5707964f);
+    sceVu0MulMatrix(obj->basis.matrix, m0, m1);
     func_00108910(s1, 0xE, obj->trans.f);
 }
 
@@ -301,7 +301,7 @@ void func_01B01FF0(PathTask *arg)
         MMI_COPY_VEC_A3(pos, path->moving.trans.f);
     }
     if (path->spline.mode == 2) {
-        func_002DD128(m);
+        sceVu0UnitMatrix(m);
         m[0][0] = m[1][1] = m[2][2] = 0.1f;
         func_01B077D8(path->sprite, m, pos);
     }

@@ -12,11 +12,11 @@ extern int D_01B009F0;
 extern u8 D_01B00A00;
 extern int D_01B032C8;
 
-extern void *D_006A3924;
-extern u8 D_006A3970;
-extern u8 D_006A3A70;
-extern int D_006A3BC4;
-extern int D_006A3BCC;
+extern void *g_PppCurrentHeapMgr;
+extern u8 g_pppCameraMatrix;
+extern u8 g_pppScreenMatrix;
+extern int g_pppUpdatePaused;
+extern int g_pppPacketPtr;
 
 extern int func_01B05220(void *);
 

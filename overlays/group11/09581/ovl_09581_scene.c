@@ -25,7 +25,7 @@ extern u8 D_01B01390[];
 extern u8 D_01B2D720[];
 extern char D_01B01328[];
 
-extern int D_006A3BCC;
+extern int g_pppPacketPtr;
 
 int func_01B00F88(char *fmt, ...);
 void func_01B01028(TtRing *r, TtEnt *tbl, int n);
@@ -45,7 +45,7 @@ int func_01B00BD8(int a)
     D_01B00534 = a;
     D_01B00538 = (Oef2Hdr *)D_01B01390;
     op_oef2_set2(D_01B00538);
-    func_002D02E8(D_01B00538, 0, 1000, 0x2000);
+    op_oef2_tex_clut_cue_multi(D_01B00538, 0, 1000, 0x2000);
     D_01B0053C = op_oef2_a_get(D_01B00538, 8, 0);
     _pppInitData(D_01B0053C, D_01B00040);
     pppInitEnv(&D_01B00540, D_01B0053C, D_01B0052C, 0x80000);
@@ -94,16 +94,16 @@ int func_01B00DB8(void)
     if (Sg_GetCurExecFrames() == 0 || D_01B00528 == 0) {
         return 0;
     }
-    D_006A3924 = &D_01B00540;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)D_01B00530;
-    if (func_0014AA50(0) != 0) {
+    g_PppCurrentHeapMgr = &D_01B00540;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = (int)D_01B00530;
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B01020(0x820, 0x80E);
         func_01B00FE0(D_01B01338, D_01B00698.frame);
         func_01B010D8(&D_01B00698);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B01230(&D_01B00698);
         func_01B00F88(D_01B01340, D_01B00694);
         MsEffectTerminate(D_01B00534);

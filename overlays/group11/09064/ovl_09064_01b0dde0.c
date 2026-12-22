@@ -35,7 +35,7 @@ typedef struct PktDDE0 {
     u128 q130;                /* 0x130 */
 } PktDDE0;
 
-extern u128 D_006F2CE0[];
+extern u128 g_GsEnvInitPacket[];
 
 void ovl_09064_01b0dde0(PktDDE0 *pkt, u32 r, u32 g, u32 b, u32 a, float x0, float y0, float x1, float y1)
 {
@@ -43,7 +43,7 @@ void ovl_09064_01b0dde0(PktDDE0 *pkt, u32 r, u32 g, u32 b, u32 a, float x0, floa
     u8 *db = func_0011A538(&idx);
     u8 *env;
     DmaChannel *ch;
-    u128 *tbl = D_006F2CE0;
+    u128 *tbl = g_GsEnvInitPacket;
 
     pkt->d10[0] = 0x8000000000000001ULL;
     pkt->d10[1] = 0x000000EEEEEEEEEEULL;

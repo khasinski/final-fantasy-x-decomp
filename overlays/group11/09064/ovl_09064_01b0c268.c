@@ -30,7 +30,7 @@ void ovl_09064_01b0c268(s32 stop_idx, float alpha)
         );
         div += 1.0f;
         if (i == stop_idx) {
-            func_00103788(1);
+            Ch_DrawMainSituation(1);
             func_002B2730(0);
             func_01B0E250(D_01B05630);
         }

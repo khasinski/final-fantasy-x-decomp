@@ -264,7 +264,7 @@ void func_01B0B098(ArgB098 *s0)
                 case 0x10FA:
                     break;
                 default:
-                    func_001B5810(*list, 0);
+                    MsSetChrVisible(*list, 0);
                     break;
                 }
             }
@@ -459,7 +459,7 @@ next_chr:
     case 106: {
         float t;
         vec40[0] = 0.0f;
-        t = func_001ACED8();
+        t = frnd();
         {
             float f99 = 0.99f;
             void *p53 = p5300;
@@ -596,7 +596,7 @@ next_chr:
         *(s32 volatile *)&p7780->w24 = 0;
 
         p7420->coord[0] = 0.0f;
-        switch (func_001AF358()) {
+        switch (MsGetBattleScene()) {
         case 0x016B0000:
         case 0x016B0001:
         case 0x016B0002:
@@ -682,7 +682,7 @@ next_chr:
         Msg70 *m;
         p80e0->state = 0;
         p7220->source = &D_01B00AB0;
-        func_002DD0B0(p71d0[1].translation, p52c0->position);
+        sceVu0CopyVector(p71d0[1].translation, p52c0->position);
         {
             float fm40 = -40.0f;
             float fm14;
@@ -810,7 +810,7 @@ next_chr:
         p52c0->sampleTime += 7.0f;
         if (p52c0->flags & 1) {
             p7220->source = &D_01B00AB0;
-            func_002DD0B0(p7220->translation, p52c0->position);
+            sceVu0CopyVector(p7220->translation, p52c0->position);
             m70.setTarget.object = p5300;
             m70.setTarget.target = p7220;
             func_01B0EA28(&m70.setTarget);
@@ -835,7 +835,7 @@ next_chr:
             } while (0);
         }
         f80 = p71d0[1].translation;
-        func_002DD0B0(f80, p6df0 + 0x20);
+        sceVu0CopyVector(f80, p6df0 + 0x20);
         {
             Msg70 *m = &m70;
             m70.characterPosition.object = p7090;
@@ -844,8 +844,8 @@ next_chr:
         }
         /* func_01B11998 replaces the character position y with Ch_GetJimen. */
         p7220->translation[1] = vec40[1] - 20.0f;
-        func_002DCF48(mat00, D_01B08030.matrix);
-        func_002DCE08(p7420->coord, mat00, f80);
+        sceVu0InversMatrix(mat00, D_01B08030.matrix);
+        sceVu0ApplyMatrix(p7420->coord, mat00, f80);
         p7780->w20 = 0x2000;
         p7780->w24 = -0x1000;
         p7780->w28 = 0;

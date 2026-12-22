@@ -4,9 +4,9 @@
 extern SCENE_TYPE *WORK;
 extern u8 MANAGER[];
 extern void START_EFFECT(void *, void *, int, int, int, void *, float);
-extern void func_002DD128(void *);
-extern void func_002DD318(void *, void *, float);
-extern void func_002DCE08(void *, void *, void *);
+extern void sceVu0UnitMatrix(void *);
+extern void sceVu0RotMatrixY(void *, void *, float);
+extern void sceVu0ApplyMatrix(void *, void *, void *);
 extern void APPLY_ROTATION(int, void *, float *);
 extern void SET_SCALE(int, int, float, float, float);
 extern void **RESOURCE(void *, int);
@@ -31,13 +31,13 @@ void START_TRAILS(void)
         MMI_COPY_VEC_A3(dest, state->origin);
     }
     effect->rotation[1] = state->set.yaw;
-    func_002DD128(matrix);
-    func_002DD318(matrix, matrix, state->set.yaw);
+    sceVu0UnitMatrix(matrix);
+    sceVu0RotMatrixY(matrix, matrix, state->set.yaw);
     offset[0] = 0.0f;
     offset[1] = 0.0f;
     offset[2] = 3700.0f;
     offset[3] = 1.0f;
-    func_002DCE08(offset, matrix, offset);
+    sceVu0ApplyMatrix(offset, matrix, offset);
     effect->position[0] += offset[0];
     effect->position[2] += offset[2];
     state->target[1] = offset[0] / 110.0f;
@@ -65,7 +65,7 @@ void START_TRAILS(void)
     offset[1] = 0.0f;
     offset[2] = -1200.0f;
     offset[3] = 1.0f;
-    func_002DCE08(state->velocity, matrix, offset);
+    sceVu0ApplyMatrix(state->velocity, matrix, offset);
     __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                      "lqc2     $vf2, 0(%2)\n"
                      "vadd.xyz $vf1, $vf1, $vf2\n"
@@ -79,7 +79,7 @@ void START_TRAILS(void)
     offset[1] = 0.0f;
     offset[2] = 0.0f;
     offset[3] = 1.0f;
-    func_002DCE08(offset, matrix, offset);
+    sceVu0ApplyMatrix(offset, matrix, offset);
     state->target[0] += offset[0];
     state->target[2] += offset[2];
     state->velocity[0] /= 100.0f;

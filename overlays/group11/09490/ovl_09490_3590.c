@@ -19,7 +19,7 @@ void func_01B03590(P8Task *arg0) {
     s32 i;
 
     if (item->remaining > 0) {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             item->remaining--;
         }
     }
@@ -96,12 +96,12 @@ void func_01B03758(void) {
             case 1:
                 v3[0] = 40.0f;
                 v3[1] = 0.0f;
-                v3[2] = func_002B3DB0(15.0f);
+                v3[2] = op_random(15.0f);
                 break;
             case 2:
                 v3[0] = -40.0f;
                 v3[1] = 0.0f;
-                v3[2] = func_002B3DB0(15.0f);
+                v3[2] = op_random(15.0f);
                 break;
         }
 

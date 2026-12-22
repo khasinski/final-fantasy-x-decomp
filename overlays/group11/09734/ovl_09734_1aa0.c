@@ -13,10 +13,10 @@ int func_01B01AA0(Slot80 *a0)
     PppPdt **parts;
     float s;
 
-    D_006A3924 = &D_01B00800;
+    g_PppCurrentHeapMgr = &D_01B00800;
     parts = cfg->parts;
-    func_00267658(a0, 0x1000, parts[2], 1);
-    func_002DD0B0(&a0->pose.position.x, D_01B009C0);
+    _pppStartPart(a0, 0x1000, parts[2], 1);
+    sceVu0CopyVector(&a0->pose.position.x, D_01B009C0);
     {
         float y = a0->pose.position.y + 1.0f;
         float f = D_01B00798;

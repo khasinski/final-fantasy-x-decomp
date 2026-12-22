@@ -19,8 +19,8 @@ int ovl_09297_0970(int arg0)
     ovl_32f0();
     ovl_39d8();
     ovl_4458();
-    func_002B22F8(0x3400, 0x800);
-    func_002B4980(g_res_data);
+    op_vram_clear(0x3400, 0x800);
+    op_oef2_set2(g_res_data);
     ovl_2bc0(g_res_data, 0, 8);
     ovl_3488(g_res_data, 0, 1000);
     g_7434 = 0;

@@ -34,7 +34,7 @@ extern u_long128 g_OpWotChainEndTag;
 extern u_long128 g_OpOtBucketLastEndTag;
 void op_ot_chain_init(void);
 void op_wot_chain_init(void);
-void func_002B2B30(OpChain10 *, int, int, int);
+void op_packet_add_ot_main(OpChain10 *, int, int, int);
 
 extern s8 g_OpsInitDrawDone;
 extern u8 g_OpEffectPacketBuf[];
@@ -138,8 +138,8 @@ void op_gs1_init(SgDBuff *base, int page)
     initGsEnvRegisters(dst, src);
 
     op_ot_chain_init();
-    func_002B2B30(&g_GsEnvInitPacket.dma, sizeof(g_GsEnvInitPacket) / sizeof(Qword), 0, 0);
-    func_002B2B30(&g_OpMdGsEnvPacket.dma, sizeof(g_OpMdGsEnvPacket) / sizeof(Qword), 0x103A, 0);
+    op_packet_add_ot_main(&g_GsEnvInitPacket.dma, sizeof(g_GsEnvInitPacket) / sizeof(Qword), 0, 0);
+    op_packet_add_ot_main(&g_OpMdGsEnvPacket.dma, sizeof(g_OpMdGsEnvPacket) / sizeof(Qword), 0x103A, 0);
     g_OpDrawStats.submittedQuads = 0;
     g_OpDrawStats.submittedTriangles = 0;
     g_OpDrawStats.submittedShapes = 0;
@@ -198,7 +198,7 @@ int op_log2_ceil(int n)
 
 /* INLINE_ASM: Kick GIF DMA channel 2 in chain mode from uncached buffer `buf + 0x100`.
  * Evidence (docs/ASM_POLICY.md §6 rule 2): dead `li $3, 4` (unused channel-2 mask) emitted
- * verbatim in both func_002B22F8 and func_002B24F8 — impossible from C at -O2 — plus fixed
+ * verbatim in both op_vram_clear and op_vram_fill_rgb — impossible from C at -O2 — plus fixed
  * $5=(buf + 0x80000100), $2=0x10008000 base with 0x2020/0x2030/0x2000 offsets, and $4=0x105
  * (matching the inline DMA kick template in op_md_vu0.h).
  * Consumes: buf (u8 *, DMA buffer base).
@@ -219,7 +219,7 @@ int op_log2_ceil(int n)
         : "r"(buf) \
         : "$2", "$3", "$4", "$5", "memory")
 
-void func_002B22F8(s32 x0, s32 n)
+void op_vram_clear(s32 x0, s32 n)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
     s32 xr = x0;
@@ -340,7 +340,7 @@ void func_002B22F8(s32 x0, s32 n)
 }
 
 
-void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
+void op_vram_fill_rgb(s32 x, s32 n, s32 col, s32 y)
 {
     u_long128 pad[12]; /* DEBT(FAKE): unused 0xC0-byte local area of the original frame */
     u8 *buf = (u8 *)op_spr_alloc(0xC00);
@@ -450,7 +450,7 @@ void func_002B24F8(s32 x, s32 n, s32 col, s32 y)
 
 
 void func_002B2730(s32 a) {
-    func_002B24F8(0x2100, 0xD00, a, 0x31);
+    op_vram_fill_rgb(0x2100, 0xD00, a, 0x31);
 }
 
 
@@ -469,7 +469,7 @@ void func_002B2748(s32 a, s32 b)
             v = 0xD00;
         }
     }
-    func_002B24F8(v, 0xD00, a, 1);
+    op_vram_fill_rgb(v, 0xD00, a, 1);
 }
 
 void *op_spr_alloc(s32);
@@ -640,25 +640,25 @@ static inline void link_ordered_packet(OpChain10 *pkt_, int priority, OpChain10 
     head->last = pkt;
 }
 
-void func_002B2A28(OpChain10 *pkt, int qwc, int prio, int unused)
+void op_packet_add_wot(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpWotBucket, 0x10);
 }
 
-void func_002B2A80(OpChain10 *pkt, int qwc, int prio, int unused)
+void op_packet_add_ot_after_ppp(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpOtBucketAfterPpp, 0xF);
 }
 
-void func_002B2AD8(OpChain10 *pkt, int qwc, int prio, int unused)
+void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpModelOrderingTable, 0x1000);
 }
 
-void func_002B2B30(OpChain10 *pkt, int qwc, int prio, int unused)
+void op_packet_add_ot_main(OpChain10 *pkt, int qwc, int prio, int unused)
 {
     int priority = init_ordered_packet(pkt, qwc, prio);
     link_ordered_packet(pkt, priority, g_OpOtBucketMain, 0x103C);

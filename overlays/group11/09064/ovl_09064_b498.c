@@ -9,11 +9,11 @@ extern float D_01B003F4;
 extern float D_01B003F8;
 extern HeapMgr D_01B004F8;
 extern Slot80 D_01B00530[];
-extern float D_006A3930[4][4];
-extern float D_006A3970[4][4];
-extern float D_006A39B0[4][4];
-extern float D_006A3A70[4][4];
-extern float D_006A3AB0[4][4];
+extern float g_pppWorldMatrix[4][4];
+extern float g_pppCameraMatrix[4][4];
+extern float g_pppWorldViewMatrix[4][4];
+extern float g_pppScreenMatrix[4][4];
+extern float g_pppWorldScreenMatrix[4][4];
 
 static __inline__ void set_offset(float *vec, const float *z_offset, u16 alpha, Slot80 *obj)
 {
@@ -33,16 +33,16 @@ s32 func_01B0B498(Slot80 *a0)
     float vC0[4];
     int idx = a0 - D_01B00530;
 
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    func_002DCF48(m40, D_006A3970);
-    func_002DD0C0(m00, m40);
-    func_002DD128(m80);
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    sceVu0InversMatrix(m40, g_pppCameraMatrix);
+    sceVu0CopyMatrix(m00, m40);
+    sceVu0UnitMatrix(m80);
 
     m80[2][2] = 0.13197001f;
     m80[1][1] = 0.13197001f;
     m80[0][0] = 0.13197001f;
-    func_002DCE38(m00, m00, m80);
+    sceVu0MulMatrix(m00, m00, m80);
 
     if (idx == 0) {
         set_offset(vC0, &D_01B003F8, 0x800, a0);
@@ -58,14 +58,14 @@ s32 func_01B0B498(Slot80 *a0)
         vC0[2] = D_01B003F0;
     }
 
-    func_002DCE08(vC0, m40, vC0);
+    sceVu0ApplyMatrix(vC0, m40, vC0);
 
     m00[3][0] += vC0[0];
     m00[3][1] += vC0[1];
     m00[3][2] += vC0[2];
-    func_002DD0C0(D_006A3930, m00);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+    sceVu0CopyMatrix(g_pppWorldMatrix, m00);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
 
     SelectParticleHeap(&D_01B004F8);
     if (func_00267FA0(a0, PARTICLE_STEP_CALLBACKS) != 0) {

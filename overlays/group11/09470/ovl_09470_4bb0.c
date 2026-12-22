@@ -68,7 +68,7 @@ extern Copy16_09470_4bb0 D_01B701D0;
 
 extern void Sg_LightGetDir(s32, float *);
 extern void Sg_LightGetColor(s32, float *);
-extern float func_00110AF0(P1Chr *);
+extern float Ch_GetDataScale(P1Chr *);
 
 extern void func_01B03F40(DrawCtx_09470_4bb0 *);
 extern void func_01B04B68(EgoChrOvr **);
@@ -97,7 +97,7 @@ static __inline__ DrawFrame_09470_4bb0 *draw_frame(DrawFrame_09470_4bb0 *frame)
 #define NORMALIZE_ROW(stack, index)                                                                \
     {                                                                                              \
         float *row = draw_frame(stack)->mtx[index];                         \
-        func_002DCEC8(row, row);                                                                   \
+        sceVu0Normalize(row, row);                                                                   \
     }
 
 #define NEGATE_ROW(stack, index)                                                                   \
@@ -107,7 +107,7 @@ static __inline__ DrawFrame_09470_4bb0 *draw_frame(DrawFrame_09470_4bb0 *frame)
         {                                                                                          \
             register float factor __asm__("$f12") = -1.0f;                                         /* DEBT(REG): pin to match ee-gcc register allocation */ \
                                                       \
-            func_002DD068(row, row, factor);                                                       \
+            sceVu0ScaleVector(row, row, factor);                                                       \
         }                                                                                          \
     }
 
@@ -116,7 +116,7 @@ static __inline__ DrawFrame_09470_4bb0 *draw_frame(DrawFrame_09470_4bb0 *frame)
         float *row = draw_frame(stack)->light_dir[index];                   \
         DrawFrame_09470_4bb0 *fm = (stack);                                           \
         __asm__("" :  :  : "$5");                                                  /* DEBT(ORDER): barrier to match ee-gcc scheduling */ \
-        func_002DCE08(row, fm->mtx, row);                                                          \
+        sceVu0ApplyMatrix(row, fm->mtx, row);                                                          \
     }
 
 void func_01B04BB0(Visitor_09470_4bb0 *visitor)
@@ -164,7 +164,7 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
 
     if (node->flags & 2) {
         Ch_TextureLoadImage(node->owner->chr, -1);
-        func_0010D4D8(node->owner->chr, -1);
+        Ch_TextureLoadClut(node->owner->chr, -1);
     }
 
     {
@@ -189,7 +189,7 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
     }
     draw_frame(&frame)->light_dir[2][3] = 0.0f;
 
-    func_002DCF48(frame.mtx, node->transform->matrix);
+    sceVu0InversMatrix(frame.mtx, node->transform->matrix);
 
     NORMALIZE_ROW(&frame, 0);
     {
@@ -197,7 +197,7 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
         __asm__("" : "+f"(factor)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         {
             float *row = draw_frame(&frame)->mtx[0];
-            func_002DD068(row, row, factor);
+            sceVu0ScaleVector(row, row, factor);
         }
     }
     NORMALIZE_ROW(&frame, 1);
@@ -209,9 +209,9 @@ void func_01B04BB0(Visitor_09470_4bb0 *visitor)
     TRANSFORM_LIGHT(&frame, 1);
     TRANSFORM_LIGHT(&frame, 2);
 
-    func_002DCE38(frame.mtx, D_01B00840, node->transform->matrix);
+    sceVu0MulMatrix(frame.mtx, D_01B00840, node->transform->matrix);
 
-    scale = func_00110AF0(node->owner->chr);
+    scale = Ch_GetDataScale(node->owner->chr);
     frame.v130.values[3] = scale;
 
     f94 = node->f94 * scale * 10.0f;

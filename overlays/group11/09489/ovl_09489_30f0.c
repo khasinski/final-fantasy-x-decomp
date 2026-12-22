@@ -60,7 +60,7 @@ void func_01B030F0(Work30F0 *w, void *a1, float *a2, int a3, float f12)
         u.c[1] = s0;
         func_01B093D8(u.c);
 
-        func_002DD0B0(w->pos140, a2);
+        sceVu0CopyVector(w->pos140, a2);
 
         u.c[0] = sub150;
         u.c[1] = s0;
@@ -113,9 +113,9 @@ void func_01B030F0(Work30F0 *w, void *a1, float *a2, int a3, float f12)
     func_01B0BE18(u.c);
 
     if (a3 == 0) {
-        w->pos140[0] += (func_001ACED8() - 0.99f) * 80.0f + -40.0f;
-        w->pos140[1] += (func_001ACED8() - 0.99f) * 40.0f + -20.0f;
-        w->pos140[2] += (func_001ACED8() - 0.99f) * 80.0f + -40.0f;
+        w->pos140[0] += (frnd() - 0.99f) * 80.0f + -40.0f;
+        w->pos140[1] += (frnd() - 0.99f) * 40.0f + -20.0f;
+        w->pos140[2] += (frnd() - 0.99f) * 80.0f + -40.0f;
     }
 
     w->f2D0 = f12;

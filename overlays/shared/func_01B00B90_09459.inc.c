@@ -39,7 +39,7 @@ void SHARED_FN(W3Task *t)
     o->scale_vel[0] = 0.008f;
     o->scale_vel[1] = 0.008f;
     o->scale_vel[2] = 0.008f;
-    func_001A0000(&D_00313CB0, o, 0);
-    func_001A1D08(t, SHARED_S1);
-    func_001A1DF0(t, 20);
+    rcefObjAnimeStart(&D_00313CB0, o, 0);
+    rcefTaskSetSeq(t, SHARED_S1);
+    rcefTaskWait(t, 20);
 }

@@ -226,7 +226,7 @@ int hdd_mount_flg_get(void) {
     return g_HddMounted;
 }
 
-int func_001663A0(void)
+int hdd_mount_dev(void)
 {
     char path[0x80];
 
@@ -245,7 +245,7 @@ int func_001663A0(void)
     return 0;
 }
 
-int func_00166458(void)
+int hdd_unmount_dev(void)
 {
     int r;
 
@@ -559,7 +559,7 @@ int hdd_ins_check(HddInstallEntry *out)
     return total;
 }
 
-int func_00166FC0(void)
+int hdd_format_check(void)
 {
     int r;
 
@@ -585,7 +585,7 @@ int hdd_init_sub(void)
     int n;
 
     hdd_set_pass_names_x();
-    func_00166458();
+    hdd_unmount_dev();
     func_002F0008(path, g_HddPartitionNameFmt, GetSaveProductCode(), g_HddPassNameF);
     fd = sceOpen(path, 2);
     if (fd >= 0) {
@@ -601,14 +601,14 @@ retry: /* DEBT(GOTO): original retries partition open/create via backward goto (
     if (fd < 0) {
         switch (fd) {
         case -0x10:
-            func_00166458();
+            hdd_unmount_dev();
             retry_busy++;
             if (retry_busy < 5) {
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
             return 1;
         case -0x1B:
-            func_00166458();
+            hdd_unmount_dev();
             return 2;
         case -0xD:
             return 1;
@@ -961,7 +961,7 @@ int hdd_InstalledMb2(void)
     return ((total >> 20) + 0xFF & 0x1F80) + 0x100;
 }
 
-int func_00167A30(char *path, int mode)
+int hdd_CountDirMode0BySize(char *path, int mode)
 {
     DirEnt ent;
     int n = 0;
@@ -1017,7 +1017,7 @@ void hdd_ins_size_check(void)
 
     g_HddFreeSpaceError = 0;
     if (old_mounted != 0) {
-        func_00166458();
+        hdd_unmount_dev();
     }
     hdd_set_pass_names_x();
     func_002F0008(path, g_HddProductPassPathFmt, GetSaveProductCode(), g_HddPassNameR);
@@ -1036,7 +1036,7 @@ void hdd_ins_size_check(void)
         g_HddFreeSpaceError = -1;
     }
     if (old_mounted != 0) {
-        func_001663A0();
+        hdd_mount_dev();
     }
 }
 
@@ -1050,7 +1050,7 @@ void hdd_install_init(int unused)
     g_HddInstallDone = 0;
     D_005661F4 = 0;
     g_HddInstallError = 0;
-    r = func_00166FC0();
+    r = hdd_format_check();
     switch (((r < 0) ? -r : r) & 0xF) {
     case 0:
         if (g_HddFreeSpaceError < 0) {
@@ -1146,17 +1146,17 @@ int hdd_install_check(HddInstallEntry *a)
 
     g_HddFreeSpaceError = 0;
     g_HddInstallInfo = 0;
-    r = func_00166FC0();
+    r = hdd_format_check();
     r = (r < 0) ? -r : r;
     r &= 0xF;
     switch (r) {
     case 0:
-        if (func_001663A0() != 0) {
+        if (hdd_mount_dev() != 0) {
             D_005661F4 = 0;
         } else if (hdd_VerifyFiles() != 0) {
             g_HddInstallInfo = 2;
             D_005661F4 = 0;
-            func_00166458();
+            hdd_unmount_dev();
         } else {
             ret = hdd_ins_check(a);
             g_HddInstallInfo = 1;
@@ -1167,7 +1167,7 @@ int hdd_install_check(HddInstallEntry *a)
         }
         if (g_HddHeadCount == 0) {
             ret = 0;
-            func_00166458();
+            hdd_unmount_dev();
             D_005661F4 = 0;
         }
         break;
@@ -1295,12 +1295,12 @@ void hdd_thread_main(void)
         int saved = D_0078E498.mode;
 
         D_0078E498.setMode(1);
-        func_001663A0();
+        hdd_mount_dev();
         ret = hdd_CopyDvdFiles();
         if (ret == 0) {
             int fd;
 
-            func_00166458();
+            hdd_unmount_dev();
             hdd_set_pass_names_x();
             func_002F0008(path, g_HddFormatPartitionFmt, GetSaveProductCode(), g_HddPassNameF, g_HddPassNameR);
             hdd_set_pass_names();
@@ -1309,7 +1309,7 @@ void hdd_thread_main(void)
                 HddResourceWrite(fd);
                 sceClose(fd);
             }
-            func_001663A0();
+            hdd_mount_dev();
         }
         D_0078E498.setMode(saved);
     }
@@ -1327,7 +1327,7 @@ void hdd_thread_main(void)
         g_HddInstallState = 2;
         break;
     case 1:
-        func_00166458();
+        hdd_unmount_dev();
         g_HddInstallState = -1;
         break;
     case 2:
@@ -1471,7 +1471,7 @@ void hdd_kabe_disp(void)
 }
 
 /* DEBT(FAKE): reproduce the discarded status reads and four explicit nops per display row. */
-void func_00168A60(void)
+void hdd_VerifyDispThreadMain(void)
 {
     int cnt = g_HddHeadCount;
 
@@ -1533,7 +1533,7 @@ int hdd_ReadModuleFiles(void)
     int pos;
     int col;
 
-    func_001663A0();
+    hdd_mount_dev();
     n = g_HddHeadCount;
     g_HddVerifyResults = user_malloc(n * sizeof(HddVerifyEnt), 10, g_HddCopySrcFileName, 0xAA2);
     for (i = 0; i < n; i++) {
@@ -1550,7 +1550,7 @@ int hdd_ReadModuleFiles(void)
     g_HddVerifyMarks = user_malloc(0x1000, 10, g_HddCopySrcFileName, 0xAB0);
     *g_HddVerifyMarks = 0;
     g_HddVerifyMarkLine = 0;
-    task_create_asm_thunk(func_00168A60, 0, 0);
+    task_create_asm_thunk(hdd_VerifyDispThreadMain, 0, 0);
 
     for (i = 0; i < n; i++) {
         s64 rem;

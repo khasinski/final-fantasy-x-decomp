@@ -39,8 +39,8 @@ typedef struct {
 extern Work9435_09435_1e48 *D_01B09248;
 extern u8 D_01B0ED00[];
 
-extern void func_001B60A8(int);
-extern void func_001CE540(int);
+extern void MsSetAllBodyHit(int);
+extern void MsSetChrMoveFlagAll(int);
 
 extern void func_01B02BD8(int, Vec4_09435 *, int);
 extern void func_01B02D08(int, Vec4_09435 *);
@@ -80,9 +80,9 @@ void func_01B01EF8(void)
     if (sub->w970 != -1) {
         sub->w96C = 3;
     } else {
-        func_001B60A8(1);
+        MsSetAllBodyHit(1);
     }
-    func_001CE540(0);
+    MsSetChrMoveFlagAll(0);
     func_01B03700(-1, 1);
 }
 
@@ -130,19 +130,19 @@ void func_01B02078(void)
             break;
         }
         func_01B068C0(&p->animation, tex);
-        p->pos[0] = pos.v[0] + func_002B3DB0(5.0f);
+        p->pos[0] = pos.v[0] + op_random(5.0f);
         p->pos[1] = pos.v[1];
-        p->pos[2] = pos.v[2] + func_002B3DB0(5.0f);
+        p->pos[2] = pos.v[2] + op_random(5.0f);
         p->pos[3] = 1.0f;
-        p->velocity[0] = func_002B3DB0(0.25f);
-        p->velocity[1] = -func_002B3DF8(0.25f);
-        p->velocity[2] = func_002B3DB0(0.25f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = op_random(0.25f);
+        p->velocity[1] = -op_random_p(0.25f);
+        p->velocity[2] = op_random(0.25f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = 0.01f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.4f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.4f;
         p->life = 0x20;
         p->colorDuration = 0;
     }

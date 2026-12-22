@@ -37,8 +37,8 @@ void func_01B026B0(void)
 {
     OvlState_09650_26b0 *s = D_01B0A478;
 
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     func_01B09B70(s->sub5D20, 0x14, 0, 1.0f, 0.5f);
 }
 

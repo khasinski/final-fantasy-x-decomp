@@ -38,7 +38,7 @@ typedef struct {
 } Ovl4ab8Args;
 
 extern EgoClass D_01B01838; /* EgoTgts */
-extern u8 *func_001E55F0(int, int *);
+extern u8 *MsGetTargetLinkList(int, int *);
 extern void func_01B04AB8(Ovl4ab8Args *);
 
 static __inline__ void call_4ab8(void *p00, void *p04, int w08, u8 b0C)
@@ -83,7 +83,7 @@ void ovl_09190_2eb0(Ovl2eb0Args *args)
         node->b534 = args->b10;
         p = func_001E53D0(w08, &node->w524);
     }
-    node->p528 = func_001E55F0(node->w530, &node->w524);
+    node->p528 = MsGetTargetLinkList(node->w530, &node->w524);
 
     for (i = 0; i < node->w524; i++) {
         call_4ab8(node->arr20[i], args->p04, node->p528[i], 0);

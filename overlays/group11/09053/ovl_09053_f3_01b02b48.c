@@ -4,5 +4,5 @@
 
 int func_01B02B48(int a0, int a1)
 {
-    return func_001C5E90(D_01B005A0.chr, a0, a1);
+    return MsSetDamage(D_01B005A0.chr, a0, a1);
 }

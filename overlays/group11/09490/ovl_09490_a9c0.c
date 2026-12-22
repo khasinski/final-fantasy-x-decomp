@@ -7,7 +7,7 @@ extern P9Opcode D_01B00F50[];
 s32 func_01B0A9C0(P9Vm *arg0) {
     P9Word *p;
 
-    if (func_00116068() == 0) {
+    if (Sg_GetCurExecFrames() == 0) {
         return 0;
     }
 

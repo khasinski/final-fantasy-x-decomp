@@ -4,7 +4,7 @@
 #include "ffx/op_timed.h"
 
 #include "ovl_resident.h"
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 
 extern T6_PrOps D_01B00040[];
 extern int D_01B007C0;
@@ -47,7 +47,7 @@ void func_01B024A8(void *, void *, int);
 void func_01B02558(void *);
 int func_01B026B0(void *);
 struct Chr;
-struct Chr *func_0013B150(int id);
+struct Chr *AtelGetCharHandleFromBindPC2(int id);
 void func_001CDC58(int, int);
 int func_001CDAF8(int);
 void func_001CDDD8(int);
@@ -62,32 +62,32 @@ int func_01B01AD8(int a0)
     D_01B00910 = mem + 0x80000;
     D_01B0091C = D_01B02970;
     D_01B00914 = a0;
-    func_002B4980(D_01B02970);
-    func_002D02E8(D_01B0091C, 0, 1000, 0x2000);
+    op_oef2_set2(D_01B02970);
+    op_oef2_tex_clut_cue_multi(D_01B0091C, 0, 1000, 0x2000);
     D_01B00920 = P8ParticleConfig(D_01B0091C, 0);
-    func_002678E0(D_01B00920, D_01B00040);
-    func_00267A68(&D_01B00928, D_01B00920, D_01B0090C, 0x80000);
+    _pppInitData(D_01B00920, D_01B00040);
+    pppInitEnv(&D_01B00928, D_01B00920, D_01B0090C, 0x80000);
     BindParticleResources(&D_01B00928, D_01B00920);
     func_01B024A8(D_01B00DA0, D_01B007C8, 2);
     func_01B024A8(D_01B00EB0, D_01B007F8, 1);
     func_01B024A8(D_01B00FC0, D_01B00810, 10);
-    D_01B00D68[0] = func_0013B150(3);
+    D_01B00D68[0] = AtelGetCharHandleFromBindPC2(3);
     if (D_01B00D68[0] == 0) func_01B02420(D_01B02878);
-    D_01B00D68[1] = func_0013B150(0x16);
+    D_01B00D68[1] = AtelGetCharHandleFromBindPC2(0x16);
     if (D_01B00D68[1] == 0) func_01B02420(D_01B02888);
-    D_01B00D68[2] = func_0013B150(0x17);
+    D_01B00D68[2] = AtelGetCharHandleFromBindPC2(0x17);
     if (D_01B00D68[2] == 0) func_01B02420(D_01B02898);
-    D_01B00D68[3] = func_0013B150(0x18);
+    D_01B00D68[3] = AtelGetCharHandleFromBindPC2(0x18);
     if (D_01B00D68[3] == 0) func_01B02420(D_01B028A8);
-    D_01B00D68[4] = func_0013B150(0x19);
+    D_01B00D68[4] = AtelGetCharHandleFromBindPC2(0x19);
     if (D_01B00D68[4] == 0) func_01B02420(D_01B028B8);
-    D_01B00D68[5] = func_0013B150(0x1A);
+    D_01B00D68[5] = AtelGetCharHandleFromBindPC2(0x1A);
     if (D_01B00D68[5] == 0) func_01B02420(D_01B028C8);
-    D_01B00D68[6] = func_0013B150(0x1B);
+    D_01B00D68[6] = AtelGetCharHandleFromBindPC2(0x1B);
     if (D_01B00D68[6] == 0) func_01B02420(D_01B028D8);
-    D_01B00D68[7] = func_0013B150(7);
+    D_01B00D68[7] = AtelGetCharHandleFromBindPC2(7);
     if (D_01B00D68[7] == 0) func_01B02420(D_01B028E8);
-    D_01B00D68[8] = func_0013B150(0x15);
+    D_01B00D68[8] = AtelGetCharHandleFromBindPC2(0x15);
     if (D_01B00D68[8] == 0) func_01B02420(D_01B028F8);
     return 1;
 }
@@ -120,23 +120,23 @@ int func_01B01DE8(void)
     if (D_01B00908 == 0) {
         return 0;
     }
-    D_006A3924 = &D_01B00928;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B00910;
-    if (func_0014AA50(3) != 0) {
+    g_PppCurrentHeapMgr = &D_01B00928;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B00910;
+    if (AtelGetEffectFlag(3) != 0) {
         if (D_01B007C0 == 0) {
             D_01B00918 = op_func_before_ot_set(func_01B01190, 0, 0, 0);
             D_01B007C0++;
         }
     }
-    if (func_0014AA50(3) != 0) {
+    if (AtelGetEffectFlag(3) != 0) {
         func_01B02558(D_01B00EB0);
     }
-    if (func_0014AA50(2) != 0) {
+    if (AtelGetEffectFlag(2) != 0) {
         func_01B02558(D_01B00FC0);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         op_func_before_ot_free(D_01B00918);
         func_01B026B0(D_01B00DA0);
         func_01B026B0(D_01B00EB0);

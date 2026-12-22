@@ -71,7 +71,7 @@ void ovl_09138_1f18(Task9138 *a0)
             p[1] = D_01B00C08;
             func_01B07760(p);
 
-            func_002DD0B0(&w->pos370, &w->pos3A0);
+            sceVu0CopyVector(&w->pos370, &w->pos3A0);
             if (func_01B01BC8(D_01B00838) != 0) {
                 w->pos370.y += 20.0f;
             } else {
@@ -120,7 +120,7 @@ void ovl_09138_1f18(Task9138 *a0)
             p[5] = (void *)2;
             func_01B0C030(p);
 
-            func_001C5E90(D_01B00828, -5, 0);
+            MsSetDamage(D_01B00828, -5, 0);
             w->state = 1;
         }
         break;
@@ -130,7 +130,7 @@ void ovl_09138_1f18(Task9138 *a0)
             p[1] = D_01B00C08;
             func_01B07760(p);
 
-            func_002DD0B0(&w->pos340, &w->pos3A0);
+            sceVu0CopyVector(&w->pos340, &w->pos3A0);
             w->pos340.y -= 50.0f;
 
             p[0] = w->sub410;

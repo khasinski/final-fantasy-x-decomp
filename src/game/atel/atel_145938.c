@@ -186,7 +186,7 @@ void AtelReadSavedSystemMotionGroups(Actor *a)
     }
 }
 
-void func_00145EC0(Actor *a, int v)
+void Atel_SetElemsHideEventShadowOff(Actor *a, int v)
 {
     int i;
 
@@ -218,7 +218,7 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
         if (chr != 0 && (flags & ATEL_LINK_RESTORE_HIDE))
         {
             Ch_SetHideEvent(chr, 1);
-            func_00145EC0(actor, 1);
+            Atel_SetElemsHideEventShadowOff(actor, 1);
             Ch_SetShadowMode(actor->character, 0);
             chr = actor->character;
             flags = actor->eventLinkFlags;
@@ -230,7 +230,7 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
             {
                 func_002EF240(g_AtelForceDisableHideFmt, actor->id);
                 Ch_SetHideEvent(actor->character, 0);
-                func_00145EC0(actor, 0);
+                Atel_SetElemsHideEventShadowOff(actor, 0);
             }
         }
         actor->flags38.raw &= ~0x1000;
@@ -243,12 +243,12 @@ void Atel_RestoreActorModel(Actor *actor, s32 arg1, s32 arg2)
                 if (((s32) g_AtelPartyMask >> slot) & 1)
                 {
                     Ch_SetHideEvent(chrForMask, 0);
-                    func_00145EC0(actor, 0);
+                    Atel_SetElemsHideEventShadowOff(actor, 0);
                 }
                 else
                 {
                     Ch_SetHideEvent(chrForMask, 1);
-                    func_00145EC0(actor, 1);
+                    Atel_SetElemsHideEventShadowOff(actor, 1);
                 }
             }
         }
@@ -373,7 +373,7 @@ void AtelEventSetUpForBattleMusic(void)
     AtelRegistCallbackQue2(0, Atel_BattleMusicStep, g_AtelBattleMusicQueName);
 }
 
-void func_001463F0(int unused)
+void AtelEventSetUpForBattle(int unused)
 {
     EvGameState *saved;
     int n;
@@ -1017,7 +1017,7 @@ void func_001478A8(void)
     Atel_TranslateBGSeps(0x78, 0x7F, 1);
 }
 
-int func_001478B8(int *state)
+int Atel_BattleEndDoneStep(int *state)
 {
     EvGameState *saved = AtelChangeCurrentCtrl(0);
 
@@ -1043,7 +1043,7 @@ int func_00147950(int *state)
 
 void AtelRegistBattleEndDone(int a)
 {
-    AtelRegistCallbackQue2(0, func_001478B8, g_AtelStrBattleEndDone);
+    AtelRegistCallbackQue2(0, Atel_BattleEndDoneStep, g_AtelStrBattleEndDone);
     if (a == 0) {
         AtelRegistCallbackQue2(0, func_00147950, g_AtelStrBattleEndDone2);
     }
@@ -1076,12 +1076,12 @@ loop:
         break;
     case 2:
         MovieStartById(g_AtelBattleEndMovieId, g_AtelBattleEndMovieArg);
-        func_00159C88();
+        MovieReleaseStartHold();
         *state = 3;
         break;
     case 3:
         {
-            int v = func_0015A120();
+            int v = MovieCheckEndAndRelease();
             int t = MovieGetFrameNoScaled();
             if (g_AtelBattleEndMovieFadeoutTime > 0 && t >= g_AtelBattleEndMovieFadeoutTime) {
                 if (g_AtelBattleEndMovieFadeoutWait != 0) {

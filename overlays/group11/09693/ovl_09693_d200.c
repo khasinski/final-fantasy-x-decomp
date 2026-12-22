@@ -61,7 +61,7 @@ typedef struct {
 
 extern u32 D_01B00048;
 
-int func_002B7CE8(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 extern void func_01B0D3C8(void *);
 extern void func_01B0D1F8(void *);
 
@@ -97,13 +97,13 @@ void func_01B0D200(CtxD200 *s1) {
                 pkt.w0C = 0;
                 pkt.h08 = 0x48;
                 pkt.w10 = n->w98;
-                pkt.p04 = D_00303550;
+                pkt.p04 = g_SgPacketPtr;
                 pkt.w14 = n->w9C;
                 pkt.p38 = 0;
                 pkt.w18 = n->w78;
                 pkt.p3C = 0;
                 pkt.w40 = 0;
-                func_002DCE38(mat, D_01B00920, n->p6C + 0xA0);
+                sceVu0MulMatrix(mat, D_01B00920, n->p6C + 0xA0);
 
                 pkt.p34 = D_01B00048;
                 pkt.p20 = mat;
@@ -111,7 +111,7 @@ void func_01B0D200(CtxD200 *s1) {
                 pkt.p24 = mat;
                 pkt.p28 = mat;
                 pkt.p2C = mat;
-                D_01B00048 = func_002B7CE8(n->p74, &pkt, n->p6C + 0xA0, 0, 0, n->p70, 0.0f, n->f20);
+                D_01B00048 = op1_mdc_ref_nolight(n->p74, &pkt, n->p6C + 0xA0, 0, 0, n->p70, 0.0f, n->f20);
             }
             if (n->hA4 & 0x10) {
                 mC0[0] = n;

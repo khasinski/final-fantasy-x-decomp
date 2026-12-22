@@ -8,9 +8,9 @@ extern u8 D_01CCF360[];
 void func_01B045B0(void) {
     u8 *p;
     p = D_01D189F0;
-    func_002B4980(p);
-    func_002D02E8(p, 0, 10, 256);
+    op_oef2_set2(p);
+    op_oef2_tex_clut_cue_multi(p, 0, 10, 256);
     p = D_01CCF360;
-    func_002B4980(p);
-    func_002D02E8(p, 0, 10, 256);
+    op_oef2_set2(p);
+    op_oef2_tex_clut_cue_multi(p, 0, 10, 256);
 }

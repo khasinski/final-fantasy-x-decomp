@@ -91,7 +91,7 @@ void ovl_09537_57d8(OvlTask_09537_57d8 *task)
     case 0:
         if (st->fB10 >= g_378[st->idx]) {
             if (st->idx == 2) {
-                func_001C5E90(g_38c, st->pB20->w54, 32);
+                MsSetDamage(g_38c, st->pB20->w54, 32);
             }
             {
                 int stride5d0 = sizeof(OvlSub5D0);
@@ -102,10 +102,10 @@ void ovl_09537_57d8(OvlTask_09537_57d8 *task)
                 args[1] = p768;
                 func_01B0A7E8(args);
 
-                *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x440) = (func_001ACED8() - 1.0f) * c8 - c4;
-                *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x444) = 2.5f - (func_001ACED8() - 1.0f) * 7.0f;
+                *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x440) = (frnd() - 1.0f) * c8 - c4;
+                *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x444) = 2.5f - (frnd() - 1.0f) * 7.0f;
                 {
-                    float r = func_001ACED8() - 1.0f;
+                    float r = frnd() - 1.0f;
                     int off;
                     u8 *p;
                     float f;
@@ -118,10 +118,10 @@ void ovl_09537_57d8(OvlTask_09537_57d8 *task)
                         u8 *q = (u8 *)(off + (int)st) + 0x440;
                         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         *(float *)(p + 0x448) = f;
-                        func_002DD068(q, q, st->fB14);
+                        sceVu0ScaleVector(q, q, st->fB14);
                     }
                 }
-                func_002DD020((u8 *)st + st->idx * sizeof(OvlSub420) + 0x440, (u8 *)st + st->idx * sizeof(OvlSub420) + 0x440, st->v5C0);
+                sceVu0AddVector((u8 *)st + st->idx * sizeof(OvlSub420) + 0x440, (u8 *)st + st->idx * sizeof(OvlSub420) + 0x440, st->v5C0);
                 *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x44C) = 1.0f;
 
                 args[0] = (u8 *)st + st->idx * sizeof(OvlSub420) + 0x4E0;
@@ -141,11 +141,11 @@ void ovl_09537_57d8(OvlTask_09537_57d8 *task)
                         q += 0x500;
                         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                         *(float *)(p + 0x504) = 1.0f;
-                        func_002DD068(q, q, st->fB14);
+                        sceVu0ScaleVector(q, q, st->fB14);
                     }
                 }
                 {
-                    float f = (func_001ACED8() - 1.0f) * 0.6f + 0.9f;
+                    float f = (frnd() - 1.0f) * 0.6f + 0.9f;
                     OvlArgs6_09537_57d8 *a10 = (OvlArgs6_09537_57d8 *)&args[4];
                     *(volatile void **)&a10->p00 = (u8 *)st + st->idx * stride5d0 + 0x5D0;
                     *(float *)((u8 *)st + st->idx * sizeof(OvlSub420) + 0x50C) = f;

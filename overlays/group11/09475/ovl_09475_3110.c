@@ -10,14 +10,14 @@ void func_01B03110(TriangleActor *actor) {
     float base[4][4], transform[4][4], center[4];
     Selected *item = &D_01B0A068->selected[actor->selectionIndex];
     func_01B03EF8(0, base);
-    func_002DCE38(transform, base, *item->matrix);
+    sceVu0MulMatrix(transform, base, *item->matrix);
     VU0_ADD_XYZ(center, *item->points[0], *item->points[1]);
     VU0_ADD_XYZ_INPLACE(center, *item->points[2]);
     {
         float count = 3.0f;
         VU0_DIV_XYZ_INPLACE(center, count);
     }
-    func_002DCE08(actor->position, transform, center);
+    sceVu0ApplyMatrix(actor->position, transform, center);
     actor->position[3] = 1.0f;
     func_01B05C58(D_01B0FCB0, 0, 1);
     actor->update = 0;

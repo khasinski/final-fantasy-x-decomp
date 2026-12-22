@@ -34,7 +34,7 @@ typedef struct UpdArg3540 {
 
 extern EgoClass D_01B01DC0; /* EgoChrDraw */
 
-void func_00103788(int a0);
+void Ch_DrawMainSituation(int a0);
 void func_01B03448(void *m);
 void func_01B03308(void *m);
 void func_01B03668(void *m);
@@ -101,7 +101,7 @@ void func_01B03540(UpdArg3540 *a0)
 
     if (a0->f4 & 1) {
         EgoChrDraw *o = a0->obj;
-        func_00103788((int)o->f20);
+        Ch_DrawMainSituation((int)o->f20);
         if (o->flags & 1) {
             m0 = (void *)o->p1C;
             func_01B03448(&m0);

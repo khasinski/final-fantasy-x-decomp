@@ -8,7 +8,7 @@ s32 ovl_09229_0f70(void)
     SceneVector pos;
 
     if (D_01B00450 == 0) {
-        if (func_0029B830(D_01B01A30) != 0) {
+        if (op_et_cue_busy_check(D_01B01A30) != 0) {
             return 0;
         }
         D_01B00450++;
@@ -24,14 +24,14 @@ s32 ovl_09229_0f70(void)
         D_01B00458++;
     }
     if (D_01D01C00 == 0x24) {
-        func_001CE050(D_01D01C04, 0xC9);
+        MsEffectSetMotion(D_01D01C04, 0xC9);
     } else if (D_01D01C00 == 0x8F) {
-        func_001CE050(D_01D01C04, 0xCA);
+        MsEffectSetMotion(D_01D01C04, 0xCA);
     } else if (D_01D01C00 == 0xA1) {
-        func_001CE050(D_01D01C04, 0xCB);
+        MsEffectSetMotion(D_01D01C04, 0xCB);
     }
     if ((u32)(D_01D01C00 - 0x28) < 0x23) {
-        func_00107428(D_01D01C08, 0x11, 0, (struct Vec4 *)pos);
+        Ch_ElemGetPos(D_01D01C08, 0x11, 0, (struct Vec4 *)pos);
         func_01B00D80(pos);
     }
     (void)mat;

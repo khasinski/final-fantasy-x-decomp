@@ -13,7 +13,7 @@
     unsigned offset; \
     cfg = (owner)->u.cfg; \
     BindParticleResources(&(heap), cfg); \
-    D_006A3924 = &(heap); \
+    g_PppCurrentHeapMgr = &(heap); \
     slot = lookup((owner)->u.cfg); \
     offset = (unsigned)slot * sizeof(*(configs)); \
     if (slot >= 0 && PARTICLE_SLOT(configs, offset) == 0) { \

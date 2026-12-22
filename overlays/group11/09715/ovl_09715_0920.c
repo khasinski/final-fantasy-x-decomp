@@ -9,7 +9,7 @@ typedef unsigned long u64;
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern SprQword D_006F2D40;
+extern SprQword g_GsEnvTestEntry;
 
 extern void fn_ovl_3a88(void *, void *);
 
@@ -70,7 +70,7 @@ void ovl_09715_0920(void *arg0, void *arg1)
     p->d[0] = 0x1000000000008001ULL;
     p->d[1] = 0x0EULL;
     p++;
-    p->d[0] = D_006F2D40.d[0];
+    p->d[0] = g_GsEnvTestEntry.d[0];
     p->d[1] = 0x47ULL;
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);

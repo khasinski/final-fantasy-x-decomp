@@ -14,5 +14,5 @@ float func_01B01B58(int idx)
         }
     }
     h = func_01B01630(idx);
-    return func_001109E0(h) * Ch_GetScaleZ(h);
+    return Ch_GetThicknessBtl(h) * Ch_GetScaleZ(h);
 }

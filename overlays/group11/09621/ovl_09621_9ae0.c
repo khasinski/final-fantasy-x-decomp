@@ -99,22 +99,22 @@ s32 func_01B09AE0(void) {
         c[8] = c[9] = c[10] = c[12] = c[13] = c[14] = 128.0f;
         c[11] = c[15] = 0.0f;
         c[25] = c[24] = 1.0f;
-        func_002B4980(D_01B00708);
+        op_oef2_set2(D_01B00708);
     }
 
-    func_002B4980(D_01B0070C);
+    op_oef2_set2(D_01B0070C);
     {
         /* DEBT(REG): retain the high half of the config address across particle init */
         register u8 *s6 __asm__("$22") = (u8 *)0x01B10000;
         HeapCfg *p = P8ParticleConfig(D_01B00708, 0);
         *(HeapCfg **)(s6 + 0x7EB4) = p;
-        func_002678E0(p, &D_01B00050);
-        func_00267A68(&D_01B17E88, *(HeapCfg **)(s6 + 0x7EB4), D_01CF2BE0, 0x00100000);
+        _pppInitData(p, &D_01B00050);
+        pppInitEnv(&D_01B17E88, *(HeapCfg **)(s6 + 0x7EB4), D_01CF2BE0, 0x00100000);
     }
-    func_002D02E8(D_01B0070C, 0, 10, 2);
+    op_oef2_tex_clut_cue_multi(D_01B0070C, 0, 10, 2);
     func_002944B0(D_01B0070C, 0, 1000, 2);
-    func_00105018(0x301E, 1);
-    func_001134A8(0x301E);
+    ChN_ReadSystemMGRPstart(0x301E, 1);
+    Ch_DataRead(0x301E);
     func_01B06960(D_01B00D20, D_01B015B0, D_01B00C10);
     func_01B09A60(D_01B01650, D_01B015B0, D_01B00C10);
     return 0;

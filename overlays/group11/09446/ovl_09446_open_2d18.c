@@ -143,7 +143,7 @@ void func_01B02D18(EgoGroupCallback *arg)
     case 12:
         if (eff->frame > 20) {
             EgoTgts *grp = &D_01B00950;
-            func_001C5E90(D_01B00530, P6_GROUP_SLOT(grp, eff->index)->character.id, 0);
+            MsSetDamage(D_01B00530, P6_GROUP_SLOT(grp, eff->index)->character.id, 0);
             eff->index++;
             if (eff->index >= grp->count) {
                 eff->state++;

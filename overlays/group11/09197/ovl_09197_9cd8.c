@@ -49,13 +49,13 @@ int func_01B09CD8(void)
     pair.p04 = 0;
     func_01B0BE58(&pair);
 
-    func_002B4980(D_01B006E0);
+    op_oef2_set2(D_01B006E0);
     D_01B1488C = P8ParticleConfig(D_01B006E0, 1);
-    func_002678E0(D_01B1488C, &D_01B00050);
-    func_00267A68(&D_01B14860, D_01B1488C, D_01B9CAE0, 0x100000);
-    func_002D02E8(D_01B006E0, 0, 1000, 2);
+    _pppInitData(D_01B1488C, &D_01B00050);
+    pppInitEnv(&D_01B14860, D_01B1488C, D_01B9CAE0, 0x100000);
+    op_oef2_tex_clut_cue_multi(D_01B006E0, 0, 1000, 2);
     func_002944B0(D_01B006E0, 0, 1000, 2);
-    func_00294468(func_002B49A0(D_01B006E0, 6, 2), 0, 2);
+    op_oef2_stream_cue(func_002B49A0(D_01B006E0, 6, 2), 0, 2);
     func_01B09C70(D_01B08BA0);
     return 0;
 }

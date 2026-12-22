@@ -31,7 +31,7 @@ void func_01B06070(void)
     g_fn_7268(-1, 1);
     g_fn_73a8(1);
     g_fn_7460(1);
-    func_001CE9A8(0);
+    MsEffectCameraEnd(0);
     g_fn_af98();
     st->cleanedUp = 1;
 }

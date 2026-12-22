@@ -141,7 +141,7 @@ void func_0026ABC8(void) {
 void func_0026ABD0(void) {
 }
 
-void func_0026ABD8(ScriptWork *base, EvW4 *ev, T6_PrEnt *ctx)
+void pppCallSlotCallback(ScriptWork *base, EvW4 *ev, T6_PrEnt *ctx)
 {
     ScriptSlotCallback *tbl = g_pppSlotCallbackTable;
     ScriptSlotCallback fn;

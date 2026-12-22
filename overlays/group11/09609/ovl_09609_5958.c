@@ -47,8 +47,8 @@ void func_01B05958(P9Vm *arg0) {
     v2.w = 1.0f;
 
     if (sub->mode == 0) {
-        v2.x = func_002B3DB0(5.0f);
-        v2.y = func_002B3DB0(2.0f) + -16.0f;
+        v2.x = op_random(5.0f);
+        v2.y = op_random(2.0f) + -16.0f;
         func_01B0AEC8(&v1, &v0, &v2);
     }
 
@@ -59,9 +59,9 @@ void func_01B05958(P9Vm *arg0) {
     idx = s->current->targets[sub->next];
     func_01B075F8(idx, p270, 4);
     if (sub->mode == 0) {
-        obj->motion.destination.x += func_002B3DB0(4.0f);
-        obj->motion.destination.y += func_002B3DB0(4.0f);
-        obj->motion.destination.z += func_002B3DB0(4.0f);
+        obj->motion.destination.x += op_random(4.0f);
+        obj->motion.destination.y += op_random(4.0f);
+        obj->motion.destination.z += op_random(4.0f);
     }
 
     func_01B0ADC0(&obj->angles, p260, p270);

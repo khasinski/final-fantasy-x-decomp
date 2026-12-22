@@ -9663,7 +9663,7 @@ typedef char OmdDrawRecordCheck[
     }
 
 
-/* INLINE_ASM: VU0 skinning vertex transform and directional lighting loop (func_002BCB60).
+/* INLINE_ASM: VU0 skinning vertex transform and directional lighting loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vmulax/vsqrt/vwaitq/sqc2), MMI (pextlb/ppacb), .set noreorder. */
 #define OP_MD_SKIN_TRANSFORM_AND_LIGHT(req, omd, vert_cnt, norm_buf, vtx_buf) \
     __asm__ volatile( \
@@ -9842,7 +9842,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(req), "r"(omd), "r"(vert_cnt), "r"(norm_buf), "r"(vtx_buf) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$19", "memory")
 
-/* INLINE_ASM: VU0 direct untextured triangle rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct untextured triangle rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_TRI_UNTEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -10050,7 +10050,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct textured triangle rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct textured triangle rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_TRI_TEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -10285,7 +10285,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct untextured quad rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct untextured quad rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_QUAD_UNTEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -10510,7 +10510,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct textured quad rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct textured quad rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_QUAD_TEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -10777,7 +10777,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct untextured triangle type-0x20 packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct untextured triangle type-0x20 packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_TRI_UNTEX_20(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -10980,7 +10980,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct textured triangle type-0x22 packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct textured triangle type-0x22 packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_TRI_TEX_22(prim, count, spr, vtx_buf) \
     { \
@@ -11216,7 +11216,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct lit untextured triangle rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct lit untextured triangle rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_TRI_UNTEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -11431,7 +11431,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct lit textured triangle rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct lit textured triangle rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_TRI_TEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -11678,7 +11678,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct lit untextured quad rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct lit untextured quad rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_QUAD_UNTEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -11919,7 +11919,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 direct lit textured quad rasterization/DMA packet loop (func_002BCB60).
+/* INLINE_ASM: VU0 direct lit textured quad rasterization/DMA packet loop (op_md_path3).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_DIRECT_QUAD_TEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -12203,7 +12203,7 @@ typedef char OmdDrawRecordCheck[
     }
 
 
-/* INLINE_ASM: VU0 S16 vertex transform loop with single/dual matrix branch (func_002BCB60 / op_md_one8).
+/* INLINE_ASM: VU0 S16 vertex transform loop with single/dual matrix branch (op_md_path3 / op_md_one8).
  * Evidence: VU0 COP2 (lqc2/vitof0/vmulax/vdiv/vwaitq/vmulq/sqc2), MMI (pcpyld), .set noreorder, vnop. */
 #define OP_MD_TRANSFORM_VERTS_ONE8(omd, req, spr) \
     __asm__ volatile( \
@@ -12317,7 +12317,7 @@ typedef char OmdDrawRecordCheck[
             "i"(offsetof(ModelRenderScratch, vertices)) \
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10")
 
-/* INLINE_ASM: VU0 directional light direction and color matrix load (func_002BCB60 / func_002BAF68).
+/* INLINE_ASM: VU0 directional light direction and color matrix load (op_md_path3 / op_md_prim_ot_fog).
  * Evidence: VU0 COP2 (lqc2 $vf20-$vf27), .set noreorder. */
 #define OP_MD_LOAD_LIGHT_MATRICES(mtx_buf, req_buf) \
     __asm__ volatile( \
@@ -12335,7 +12335,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(mtx_buf), "r"(req_buf) \
         : "$2")
 
-/* INLINE_ASM: VU0 S16 single-normal directional lighting step (func_002BCB60 / func_002BAF68).
+/* INLINE_ASM: VU0 S16 single-normal directional lighting step (op_md_path3 / op_md_prim_ot_fog).
  * Evidence: VU0 COP2 (qmtc2/vitof12/vmulax/vmax/sqc2), MMI (pcpyld), .set noreorder. */
 #define OP_MD_LIGHT_NORMAL_S16(norm_src, norm_dst) \
     __asm__( \
@@ -12371,7 +12371,7 @@ typedef char OmdDrawRecordCheck[
         : : "r"(norm_src), "r"(norm_dst) \
         : "$6", "$7", "$8", "$9", "memory")
 
-/* INLINE_ASM: Wait for SPR-to-RAM DMA channel (0x1000D000) to finish (func_002BAF68).
+/* INLINE_ASM: Wait for SPR-to-RAM DMA channel (0x1000D000) to finish (op_md_prim_ot_fog).
  * Evidence: .set noreorder polling loop on DMA CHCR 0x1000D000 with explicit R5900 nop. */
 #define OP_MD_WAIT_SPR_DMA(dep) \
     __asm__( \
@@ -12387,14 +12387,14 @@ typedef char OmdDrawRecordCheck[
         ".set reorder\n\t" \
         : "+r"(dep) : : "$2", "$3")
 
-/* INLINE_ASM: Restore 128-bit $s0-$s2 from scratchpad after VU0 OT rasterizer loop (func_002BAF68 / op_md_one8 / func_002B7FB0).
+/* INLINE_ASM: Restore 128-bit $s0-$s2 from scratchpad after VU0 OT rasterizer loop (op_md_prim_ot_fog / op_md_one8 / op_md_prim_ot).
  * Evidence: MMI 128-bit lq restores of $s0-$s2. */
 #define OP_MD_RESTORE_S012(spr) \
     __asm__ volatile( \
         OP_MD_LOAD_S012_ASM(%0, %1) \
         : : "r"(spr), "i"(offsetof(ModelRenderScratch, savedS2)) : "$16", "$17", "$18", "memory")
 
-/* INLINE_ASM: VU0 OT fog untextured triangle rasterization/DMA packet loop (func_002BAF68).
+/* INLINE_ASM: VU0 OT fog untextured triangle rasterization/DMA packet loop (op_md_prim_ot_fog).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), MMI, .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_OT_FOG_TRI_UNTEX(prim, count, spr, vtx_buf, fog_buf) \
     { \
@@ -12658,7 +12658,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 OT fog textured triangle rasterization/DMA packet loop (func_002BAF68).
+/* INLINE_ASM: VU0 OT fog textured triangle rasterization/DMA packet loop (op_md_prim_ot_fog).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), MMI, .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_OT_FOG_TRI_TEX(prim, count, spr, vtx_buf, fog_buf) \
     { \
@@ -12956,7 +12956,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 OT fog untextured quad rasterization/DMA packet loop (func_002BAF68).
+/* INLINE_ASM: VU0 OT fog untextured quad rasterization/DMA packet loop (op_md_prim_ot_fog).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), MMI, .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_OT_FOG_QUAD_UNTEX(prim, count, spr, vtx_buf, fog_buf) \
     { \
@@ -13250,7 +13250,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: VU0 OT fog textured quad rasterization/DMA packet loop (func_002BAF68).
+/* INLINE_ASM: VU0 OT fog textured quad rasterization/DMA packet loop (op_md_prim_ot_fog).
  * Evidence: VU0 COP2 (lqc2/vclipw/sqc2), MMI, .set noreorder, trapping add/addi/sub. */
 #define OP_MD_DRAW_OT_FOG_QUAD_TEX(prim, count, spr, vtx_buf, fog_buf) \
     { \
@@ -14886,9 +14886,9 @@ typedef char OmdDrawRecordCheck[
     }
 
 
-/* --- func_002B7FB0 (OT-linked lit/unlit model renderer) --- */
+/* --- op_md_prim_ot (OT-linked lit/unlit model renderer) --- */
 
-/* INLINE_ASM: func_002B7FB0 untextured triangle OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot untextured triangle OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_TRI_UNTEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -15139,7 +15139,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: func_002B7FB0 textured triangle OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot textured triangle OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_TRI_TEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -15424,7 +15424,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: func_002B7FB0 untextured quad OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot untextured quad OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_QUAD_UNTEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -15698,7 +15698,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: func_002B7FB0 textured quad OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot textured quad OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_QUAD_TEX(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -16016,7 +16016,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: func_002B7FB0 lit untextured triangle OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot lit untextured triangle OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_TRI_UNTEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -16278,7 +16278,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: func_002B7FB0 lit textured triangle OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot lit textured triangle OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_TRI_TEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -16574,7 +16574,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: func_002B7FB0 lit untextured quad OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot lit untextured quad OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_QUAD_UNTEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -16863,7 +16863,7 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* INLINE_ASM: func_002B7FB0 lit textured quad OT-linked loop.
+/* INLINE_ASM: op_md_prim_ot lit textured quad OT-linked loop.
  * Evidence: VU0 COP2 (vclipw/vf*), MMI (pcpyld/pextlw), hand-scheduled .set noreorder, trap-arith (addi/sub). */
 #define OP_MD_DRAW_OT_QUAD_TEX_LIT(prim, count, spr, vtx_buf, norm_buf) \
     { \
@@ -17196,6 +17196,6 @@ typedef char OmdDrawRecordCheck[
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "memory"); \
     }
 
-/* --- func_002BCB60 (direct-GIF lit/unlit/env model renderer) --- */
+/* --- op_md_path3 (direct-GIF lit/unlit/env model renderer) --- */
 
 #endif

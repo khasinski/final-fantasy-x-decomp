@@ -78,7 +78,7 @@ u8 TkGetControlerActuatorMode(s32 a, s32 b) {
     return p->active;
 }
 
-s32 func_002D27B8(s32 a, s32 b) {
+s32 TkGetControlerActuatorCount(s32 a, s32 b) {
     W10Pad *p = &g_TkControlerPads[a][b];
     s32 v = 0;
     if (p->type == 5) {

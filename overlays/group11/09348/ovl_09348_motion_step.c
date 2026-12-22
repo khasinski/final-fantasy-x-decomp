@@ -33,11 +33,11 @@ void func_01B02848(Motion_09348 *motion, Model_09348 *model, int rotation[3])
         vec[3] = 1.0f;
         func_01B06FE0(angles, vec, model->direction);
         angles[0] *= 0.5f;
-        func_002DD128(mat);
-        func_002DD270(mat, mat, angles[0]);
-        func_002DD318(mat, mat, angles[1]);
-        vec[2] = func_002B3DB0(10.0f) + -50.0f;
-        func_002DCE08(vec, mat, vec);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixX(mat, mat, angles[0]);
+        sceVu0RotMatrixY(mat, mat, angles[1]);
+        vec[2] = op_random(10.0f) + -50.0f;
+        sceVu0ApplyMatrix(vec, mat, vec);
         motion->velocity[0] = vec[0];
         motion->velocity[1] = vec[1];
         motion->velocity[2] = vec[2];

@@ -33,7 +33,7 @@ s32 func_01B00ED8(void)
     P8PppMgr *s0;
     u8 *p;
 
-    func_002B4980(D_01B88370);
+    op_oef2_set2(D_01B88370);
     s1 = D_01BA4000;
     D_01B0B170 = 0;
     D_01B0B174 = s1 + 0x40000;

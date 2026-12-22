@@ -3,9 +3,9 @@
  */
 #include "common.h"
 
-float func_001AA038(void);
+float MsCameraGetScrDpt(void);
 
 float func_01B05FF0(void)
 {
-    return 1024.0f / func_001AA038();
+    return 1024.0f / MsCameraGetScrDpt();
 }

@@ -54,7 +54,7 @@ void ovl_09126_1918(Task9126_09126_1918 *a0)
     switch (w->state) {
     case 0:
         if (t >= 0.25f) {
-            func_001C5E90(D_01B004E0, -5, 0);
+            MsSetDamage(D_01B004E0, -5, 0);
             w->state++;
         }
         break;

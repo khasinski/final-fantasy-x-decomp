@@ -67,8 +67,8 @@ int ovl_09724_09f0(void)
     delay = 0;
     for (i = 0; i < g_ovl_dat_05f0.total; i++, delay += 45) {
         int id = ids[i];
-        float ang = func_002B3DB0(3.1415927410125732f);
-        float scale = func_002B3DF8(0.2f) + 1.0f;
+        float ang = op_random(3.1415927410125732f);
+        float scale = op_random_p(0.2f) + 1.0f;
 
         fn_ovl_1350(id, pos, 5);
         if (fn_ovl_1c90(id) == 0) {

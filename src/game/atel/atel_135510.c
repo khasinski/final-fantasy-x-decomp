@@ -40,7 +40,7 @@ int Native_0240_SetWeaponInvisible(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return x;
 }
 
-int func_00135640(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0241_SetPauseEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
     EvGameState *g = AtelGetCurCtrlWork();
 
@@ -48,7 +48,7 @@ int func_00135640(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int Native_024d_CtrlSetField210Bit6(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_024d_SetSoftResetEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int on = AtelPopStackInteger(a, ctx) != 0;
     EvGameState *g = AtelGetCurCtrlWork();
 

@@ -18,6 +18,6 @@ void func_01B04D50(void)
         s0++;
     }
     s2->emissionFrames = 0x14;
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x8000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x8000);
 }

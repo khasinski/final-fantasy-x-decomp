@@ -59,7 +59,7 @@ s32 ovl_09424_11a0(s32 a0)
     v50.y = 0.0f;
     v50.z = -1000.0f;
     v50.w = 1.0f;
-    func_002DCE08(&v50, m00, &v50);
+    sceVu0ApplyMatrix(&v50, m00, &v50);
     func_01B01350(&v40);
     func_01B04E18(&v60, &v40, &v50);
     func_01B017C8(a0, &v50, 0);

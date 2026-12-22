@@ -9,8 +9,8 @@ void func_01B1B880(register void *dst, register s32 *rot) {
     float s;
     float c;
 
-    s = D_004F4610[(s32)(rot[2] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[2] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = c;
     m0[0][1] = s;
@@ -29,8 +29,8 @@ void func_01B1B880(register void *dst, register s32 *rot) {
     m0[3][2] = 0.0f;
     m0[3][3] = 1.0f;
 
-    s = D_004F4610[(s32)(rot[1] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[1] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
 
     m1[0][0] = c;
     m1[0][1] = 0.0f;
@@ -51,8 +51,8 @@ void func_01B1B880(register void *dst, register s32 *rot) {
 
     func_01B1BD18(m1, m1, m0);
 
-    s = D_004F4610[(s32)(rot[0] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[0] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = 1.0f;
     m0[0][1] = 0.0f;

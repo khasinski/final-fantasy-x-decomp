@@ -64,16 +64,16 @@ void ovl_09314_1368(Task1368 *a0)
     s0 = func_01B07C40();
     if (s0 != 0) {
         func_01B058C0(s0, func_002B49A0(D_01B0E110, 9, 1));
-        s0->pos.x = v00.x + func_002B3DB0(3.0f);
-        s0->pos.y = v00.y + func_002B3DB0(6.0f);
-        s0->pos.z = v00.z + func_002B3DB0(3.0f);
+        s0->pos.x = v00.x + op_random(3.0f);
+        s0->pos.y = v00.y + op_random(6.0f);
+        s0->pos.z = v00.z + op_random(3.0f);
         s0->pos.w = 1.0f;
-        s0->vx = v20.x * (func_002B3DF8(0.5f) + 1.0f);
-        s0->vy = func_002B3DB0(0.1f);
-        s0->vz = v20.z * (func_002B3DF8(0.5f) + 1.0f);
-        s0->rot = func_002B3DB0(6.2831855f);
+        s0->vx = v20.x * (op_random_p(0.5f) + 1.0f);
+        s0->vy = op_random(0.1f);
+        s0->vz = v20.z * (op_random_p(0.5f) + 1.0f);
+        s0->rot = op_random(6.2831855f);
         {
-            float sz = (func_002B3DF8(1.0f) + 1.0f) * 0.12f;
+            float sz = (op_random_p(1.0f) + 1.0f) * 0.12f;
             s0->w3C = 0;
             s0->w38 = -1;
             s0->f30 = sz;

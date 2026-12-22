@@ -54,7 +54,7 @@ void ovl_09209_01b03008(P8Task *task)
         }
     }
 
-    func_002DD128(mtx);
+    sceVu0UnitMatrix(mtx);
     mtx[2][2] = 0.03f;
     mtx[1][1] = 0.03f;
     mtx[0][0] = 0.03f;
@@ -68,18 +68,18 @@ void ovl_09209_01b03008(P8Task *task)
         if (p != 0) {
             func_01B08A10(&p->animation, *func_01B07BD8(D_01B0BC30, 1));
             COPY_VEC(p->pos, pos);
-            p->pos[0] += func_002B3DB0(1.0f);
-            p->pos[1] += func_002B3DB0(1.0f);
-            p->pos[2] += func_002B3DB0(1.0f);
-            p->velocity[0] = func_002B3DB0(0.1f);
-            p->velocity[1] = func_002B3DB0(0.1f);
-            p->velocity[2] = func_002B3DB0(0.1f);
-            p->angle = func_002B3DB0(3.1415927f);
+            p->pos[0] += op_random(1.0f);
+            p->pos[1] += op_random(1.0f);
+            p->pos[2] += op_random(1.0f);
+            p->velocity[0] = op_random(0.1f);
+            p->velocity[1] = op_random(0.1f);
+            p->velocity[2] = op_random(0.1f);
+            p->angle = op_random(3.1415927f);
             p->acceleration[0] = p->velocity[0] * 0.01f;
             p->acceleration[1] = p->velocity[1] * 0.01f;
             p->acceleration[2] = p->velocity[2] * 0.01f;
             p->accelerationScale = 1.0f;
-            p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.01f;
+            p->baseScale = (op_random(0.2f) + 1.0f) * 0.01f;
             p->life = 19;
             p->colorDuration = 0;
         }

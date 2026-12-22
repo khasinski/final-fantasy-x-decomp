@@ -18,7 +18,7 @@ void MsSEP3DPos(int mode, int a, float *pos)
 
     switch (kind) {
     case 1:
-        func_001B6790(a, pos);
+        MsGetChrPos(a, pos);
         break;
     case 2:
         MsGetChrTopPos(a, pos);

@@ -15,8 +15,8 @@ typedef union {
 extern s32 D_01B00040;
 extern float D_01B00688;
 
-extern float func_001107C0(void *);
-extern float func_00110AF0(void *);
+extern float Ch_GetScaleX(void *);
+extern float Ch_GetDataScale(void *);
 extern TrailModelTrace func_01B0A998;
 extern void func_01B0B430(TrailReservation *);
 extern void func_01B0B508(TrailQuery *);
@@ -136,7 +136,7 @@ void func_01B0AE80(EgoIter *visit)
                                     __asm__("" :  : "f"(c10));
                                 }
                                 frame.delta[3] = f20;
-                                func_002DCE08(dst, a1p, a2p);
+                                sceVu0ApplyMatrix(dst, a1p, a2p);
                             }
 
                             {
@@ -148,24 +148,24 @@ void func_01B0AE80(EgoIter *visit)
                                 msg->lookup.matrix = mat;
                                 func_01B0C730(msg);
                             }
-                            frame.delta[0] = 1.0f / func_00110AF0(trail->character->p58);
+                            frame.delta[0] = 1.0f / Ch_GetDataScale(trail->character->p58);
                             {
                                 float *dest;
                                 float v100_0;
-                                f = func_001107C0(trail->character->p58);
+                                f = Ch_GetScaleX(trail->character->p58);
                                 dest = frame.inverse;
                                 v100_0 = frame.delta[0];
                                 /* DEBT(ORDER): Load the original X value before scaling the character extent. */
                                 __asm__("" : "+r"(dest) : "f"(v100_0));
                                 frame.delta[0] = v100_0 * (f * 100.0f);
-                                func_002DCF48(dest, mat);
+                                sceVu0InversMatrix(dest, mat);
                             }
-                            func_002DCE08(trail_frame(&frame)->endpoint, trail_frame(&frame)->inverse,
+                            sceVu0ApplyMatrix(trail_frame(&frame)->endpoint, trail_frame(&frame)->inverse,
                                           trail_frame(&frame)->point);
                             {
                                 float *dst = frame.endpoint;
                                 float scale = frame.delta[0];
-                                func_002DD068(dst, dst, scale);
+                                sceVu0ScaleVector(dst, dst, scale);
                             }
                             {
                                 TrailTransform *pos = trail->tip;
@@ -175,23 +175,23 @@ void func_01B0AE80(EgoIter *visit)
                                 matr = (u8 *)(trail_frame(&frame)->inverse);
                                 /* DEBT(ORDER): Prepare the matrix before taking the translation row. */
                                 __asm__("" :  : "m"(frame.endpoint[3]));
-                                func_002DCE08(dest, matr, pos->world[3]);
+                                sceVu0ApplyMatrix(dest, matr, pos->world[3]);
                             }
                             {
                                 float *dst = frame.origin;
                                 float scale = frame.delta[0];
-                                func_002DD068(dst, dst, scale);
+                                sceVu0ScaleVector(dst, dst, scale);
                             }
                             frame.endpoint[3] = 1.0f;
 
-                            func_002DD038(trail_frame(&frame)->direction, trail_frame(&frame)->endpoint,
+                            sceVu0SubVector(trail_frame(&frame)->direction, trail_frame(&frame)->endpoint,
                                           trail_frame(&frame)->origin);
                             {
                                 float *dst = frame.direction;
                                 float scale = 2.0f;
-                                func_002DD068(dst, dst, scale);
+                                sceVu0ScaleVector(dst, dst, scale);
                             }
-                            func_002DD020(trail_frame(&frame)->endpoint, trail_frame(&frame)->origin,
+                            sceVu0AddVector(trail_frame(&frame)->endpoint, trail_frame(&frame)->origin,
                                           trail_frame(&frame)->direction);
 
                             {
@@ -205,18 +205,18 @@ void func_01B0AE80(EgoIter *visit)
                             }
                             if (trail->hit != 0) {
                                 frame.endpoint[3] = 1.0f;
-                                func_002DCE08(trail_frame(&frame)->point, mat, trail_frame(&frame)->endpoint);
+                                sceVu0ApplyMatrix(trail_frame(&frame)->point, mat, trail_frame(&frame)->endpoint);
                                 frame.point[3] = 0.98f;
                             } else {
                                 frame.endpoint[3] = 1.0f;
-                                func_002DCE08(trail_frame(&frame)->point, mat, trail_frame(&frame)->endpoint);
+                                sceVu0ApplyMatrix(trail_frame(&frame)->point, mat, trail_frame(&frame)->endpoint);
                                 {
                                     u8 *dest = (u8 *)(trail_frame(&frame)->delta);
                                     u8 *matr = (u8 *)(trail_frame(&frame)->point);
                                     TrailTransform *pos = trail->tip;
                                     /* DEBT(ORDER): Set both vector arguments before adding the translation offset. */
                                     __asm__("" :  : "r"(matr));
-                                    func_002DD038(dest, matr, pos->world[3]);
+                                    sceVu0SubVector(dest, matr, pos->world[3]);
                                 }
                                 {
                                     u8 *dest = (u8 *)(trail_frame(&frame)->point);
@@ -224,7 +224,7 @@ void func_01B0AE80(EgoIter *visit)
                                     u8 *pos = (u8 *)(trail_frame(&frame)->delta);
                                     /* DEBT(ORDER): Keep the second vector address live before selecting the tip translation. */
                                     __asm__("" :  : "r"(pos));
-                                    func_002DD020(dest, matr->world[3], pos);
+                                    sceVu0AddVector(dest, matr->world[3], pos);
                                 }
                                 frame.point[3] = 1.0f;
                             }
@@ -240,7 +240,7 @@ void func_01B0AE80(EgoIter *visit)
                             frame.point[0] = c10;
                             frame.point[3] = 1.0f;
                             frame.point[2] = 0.0f;
-                            func_002DCE08(dst, trail->root->world, dst);
+                            sceVu0ApplyMatrix(dst, trail->root->world, dst);
                             frame.point[1] = D_01B00688;
                             frame.point[3] = 0.98f;
                             trail->hit = 1;
@@ -249,16 +249,16 @@ void func_01B0AE80(EgoIter *visit)
                         }
                     }
                     func_01B0B430(&trail_frame(&frame)->reservation);
-                    func_002DD0B0(frame.reservation.points[0], trail_frame(&frame)->point);
+                    sceVu0CopyVector(frame.reservation.points[0], trail_frame(&frame)->point);
                     {
                         u8 *dest = (u8 *)(trail_frame(&frame)->delta);
                         u8 *matr = (u8 *)(trail_frame(&frame)->point);
                         TrailTransform *pos = trail->tip;
                         /* DEBT(ORDER): Set both vector arguments before adding the translation offset. */
                         __asm__("" :  : "r"(matr));
-                        func_002DD038(dest, matr, pos->world[3]);
+                        sceVu0SubVector(dest, matr, pos->world[3]);
                     }
-                    func_002DCEC8(trail->direction, trail_frame(&frame)->delta);
+                    sceVu0Normalize(trail->direction, trail_frame(&frame)->delta);
                     trail->direction[3] = 1.0f;
 
                     if (trail->sampleCount < 10) {
@@ -273,7 +273,7 @@ void func_01B0AE80(EgoIter *visit)
                                 float *src = trail_frame(&frame)->point;
                                 /* DEBT(ORDER): Scale the sample index before forming the history destination. */
                                 __asm__("" :  : "r"(src));
-                                func_002DD0B0((u8 *)trail->samples + off, src);
+                                sceVu0CopyVector((u8 *)trail->samples + off, src);
                             }
                             trail->sampleCount++;
                         }

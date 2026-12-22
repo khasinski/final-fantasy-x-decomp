@@ -43,8 +43,8 @@ extern void func_01B090B0(void *);
 extern void func_01B03518(void *);
 extern void func_01B031A8(void *);
 extern void func_01B03148(void *);
-extern void func_00282798(void *, void *);
-extern void func_001CE2F0(int, int);
+extern void KeVu0CopyVecXYZ(void *, void *);
+extern void MsEffectEndMotion(int, int);
 
 void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
 {
@@ -61,7 +61,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
             u8 *p600 = D_01B00600;
             u8 *p1020 = D_01B01020;
 
-            func_00282060(s310, 1, 64);
+            KeThResHd_Init(s310, 1, 64);
 
             {
                 u8 *s030 = st->s030;
@@ -128,10 +128,10 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                     u8 *s1C0 = st->s1C0;
                     u8 *s0C0 = st->s0C0;
 
-                    func_00282798(&st->s060[0x20], p + (p[0x36] * 0x30 + 0x40));
-                    *(float *)(s060 + 0x20) += 25.0f - (func_001ACED8() - 0.99f) * 50.0f;
+                    KeVu0CopyVecXYZ(&st->s060[0x20], p + (p[0x36] * 0x30 + 0x40));
+                    *(float *)(s060 + 0x20) += 25.0f - (frnd() - 0.99f) * 50.0f;
                     {
-                        float r = func_001ACED8();
+                        float r = frnd();
                         *(float *)(s060 + 0x2C) = 1.0f;
                         args.p00 = s090;
                         *(volatile void **)&a->p04 = pa98;
@@ -143,7 +143,7 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                     *(float *)(s090 + 0x24) = 1.0f;
                     *(float *)(s090 + 0x28) = 1.0f;
                     {
-                        float r = func_001ACED8();
+                        float r = frnd();
                         args.p00 = s1C0;
                         a->p04 = pa98;
                         a->p08 = D_01B00870;
@@ -165,10 +165,10 @@ void ovl_09190_1ee8(OvlTask_09190_1ee8 *task)
                     func_01B0BEC8(a);
 
                     if (++D_01B006A0 >= 8) {
-                        func_001CE2F0(D_01B006C8, 0);
-                        func_001C5E90(D_01B006B8, D_01B006C8, 0);
+                        MsEffectEndMotion(D_01B006C8, 0);
+                        MsSetDamage(D_01B006B8, D_01B006C8, 0);
                     } else {
-                        func_001C69C8(D_01B006C8, D_01B006A8[func_001ACEA0() & 3], 1);
+                        MsDamageSetMotion(D_01B006C8, D_01B006A8[func_001ACEA0() & 3], 1);
                     }
                     st->state = 10000;
                 }

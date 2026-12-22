@@ -6,9 +6,9 @@ int SHARED_FN(Slot80 *p)
     float s;
     float y;
 
-    D_006A3924 = h;
-    func_00267658(p, 0x1000, arr[2], 1);
-    func_002DD0B0(&p->pose.position.x, D_01B00A00);
+    g_PppCurrentHeapMgr = h;
+    _pppStartPart(p, 0x1000, arr[2], 1);
+    sceVu0CopyVector(&p->pose.position.x, D_01B00A00);
     y = D_01B0075C;
     s = D_01B00748 * D_01B00758;
     p->pose.position.y += y;

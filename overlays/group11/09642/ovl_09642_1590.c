@@ -106,6 +106,6 @@ void func_01B01590(void)
         func_01B08B38(sc00, 0x32);
     }
 
-    func_00118098(0, 0);
-    func_00118098(1, 0);
+    Sg_SetFocus(0, 0);
+    Sg_SetFocus(1, 0);
 }

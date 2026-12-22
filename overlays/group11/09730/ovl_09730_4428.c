@@ -12,7 +12,7 @@ extern int D_01B00AA8;
 extern u8 D_01B033D8;
 extern u8 D_01B05B80;
 
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 
 extern void func_01B04D30(void *, float);
 extern void func_01B05428(void *, void *, int);
@@ -21,7 +21,7 @@ struct Chr;
 
 int func_01B04428(void *a0)
 {
-    D_006A3924 = &D_01B007B8;
+    g_PppCurrentHeapMgr = &D_01B007B8;
     _pppAllFreePObject(a0);
     return 1;
 }
@@ -49,7 +49,7 @@ int func_01B04528(void)
     float mat[4][4];
 
     func_01B04D30(mat, D_01B00748 * 0.00100000005f);
-    func_002DCE38(&D_01B05B80, &D_01B00A30, mat);
+    sceVu0MulMatrix(&D_01B05B80, &D_01B00A30, mat);
     Ch_SetOrgMatrix(D_01B00658, &D_01B05B80);
     func_01B05478(&D_01B033D8);
     return D_01B00AA8 == 0;

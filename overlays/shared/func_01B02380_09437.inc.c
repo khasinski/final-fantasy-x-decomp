@@ -9,13 +9,13 @@ void SHARED_FN(void)
     SHARED_S1(0, pos, 4);
     ctx = (Ctx21B0 *)(base + 0x11D0);
     for (i = 0; i < 8; i++, ctx++) {
-        SHARED_S2(D_01B0A228, ctx, (func_002B3DB0(0.2f) + 1.0f) * 0.02f, 6, D_01B00748[i] - 0xC3, 0, D_01B066A8);
+        SHARED_S2(D_01B0A228, ctx, (op_random(0.2f) + 1.0f) * 0.02f, 6, D_01B00748[i] - 0xC3, 0, D_01B066A8);
         copy_vec(ctx->pos, pos);
-        ctx->rot[0] = func_002B3DB0(3.1415927410125732f);
-        ctx->rot[1] = func_002B3DB0(3.1415927410125732f);
-        ctx->rot[2] = func_002B3DB0(3.1415927410125732f);
-        ctx->pos[0] += func_002B3DB0(2.0f);
-        ctx->pos[1] += func_002B3DB0(2.0f);
-        ctx->pos[2] += func_002B3DB0(2.0f);
+        ctx->rot[0] = op_random(3.1415927410125732f);
+        ctx->rot[1] = op_random(3.1415927410125732f);
+        ctx->rot[2] = op_random(3.1415927410125732f);
+        ctx->pos[0] += op_random(2.0f);
+        ctx->pos[1] += op_random(2.0f);
+        ctx->pos[2] += op_random(2.0f);
     }
 }

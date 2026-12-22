@@ -14,10 +14,10 @@ extern void func_01B05060(int);
 void func_01B01E58(void)
 {
     Work1E58 *w = D_01B0A5F0;
-    func_0011ABA8(0);
-    func_00103208(func_01B03910(1));
+    Sg_SetPause(0);
+    Ch_Dispose(func_01B03910(1));
     if (w->w1F1C != -1) {
-        func_00103208(func_01B03910(2));
+        Ch_Dispose(func_01B03910(2));
     }
     func_01B04D38(-1, 0);
 }

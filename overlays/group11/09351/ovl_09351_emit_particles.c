@@ -33,9 +33,9 @@ void func_01B04F20(void) {
         EMITTER_ADD_VECTOR(velocity, a0_tmp.p);
         EMITTER_ADD_VECTOR(effect->emitter.position, velocity);
     }
-    func_002DD128(matrix);
-    func_002DD270(matrix, matrix, -0.122173056f);
-    func_002DCE38(effect->emitter.matrix, effect->emitter.matrix, matrix);
+    sceVu0UnitMatrix(matrix);
+    sceVu0RotMatrixX(matrix, matrix, -0.122173056f);
+    sceVu0MulMatrix(effect->emitter.matrix, effect->emitter.matrix, matrix);
     /* DEBT(ORDER): Keep effect and emitter live across the countdown check. */
     __asm__ volatile("" : "+r"(effect));
     if (--emitter->countdown != 0)
@@ -44,21 +44,21 @@ void func_01B04F20(void) {
     transform = effect->emitter.matrix;
     p = emitter->particles;
     for (i = 0; i < 18; i++, p++) {
-        func_002DCE08(point, transform, p->offset);
-        func_002DD998(point, point, 0.045f);
+        sceVu0ApplyMatrix(point, transform, p->offset);
+        sceVu0ScaleVectorXYZ(point, point, 0.045f);
         p->position[0] = point[0] * 0.2f;
         p->position[1] = point[1] * 0.2f;
         p->position[2] = point[2] * 0.2f;
         p->velocity[0] = point[0] * 0.05f;
-        p->velocity[1] = -2.0f + func_002B3DB0(0.5f);
+        p->velocity[1] = -2.0f + op_random(0.5f);
         p->velocity[2] = point[2] * 0.05f;
         p->acceleration[0] = point[0] * 0.001f;
         p->acceleration[1] = 0.3f;
         p->acceleration[2] = point[2] * 0.001f;
         p->acceleration[3] = 0.0f;
-        p->spin[0] = func_002B3DB0(0.08726647f);
-        p->spin[1] = func_002B3DB0(0.08726647f);
-        p->spin[2] = func_002B3DB0(0.08726647f);
+        p->spin[0] = op_random(0.08726647f);
+        p->spin[1] = op_random(0.08726647f);
+        p->spin[2] = op_random(0.08726647f);
     }
 
     model = &D_01B0D700;

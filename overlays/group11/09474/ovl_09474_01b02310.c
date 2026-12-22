@@ -69,9 +69,9 @@ void func_01B02310(Ovl09474Obj *a0) {
     t = func_002B49A0(&D_01B0FA30, 9, 0);
     func_01B07498(&p->animation, t);
     copy_vec(p->pos, a0->pos);
-    p->velocity[0] = func_002B3DB0(0.03f);
-    p->velocity[1] = func_002B3DB0(0.04f) + 0.1f;
-    vz = func_002B3DB0(0.03f);
+    p->velocity[0] = op_random(0.03f);
+    p->velocity[1] = op_random(0.04f) + 0.1f;
+    vz = op_random(0.03f);
     p->velocity[2] = vz;
     p->angle = 0.0f;
     p->acceleration[0] = p->velocity[0] * -0.01f;

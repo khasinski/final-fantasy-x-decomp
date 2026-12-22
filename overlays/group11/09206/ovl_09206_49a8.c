@@ -14,7 +14,7 @@ void fn_01b067d0(s32, void *);
 void fn_01b06650(s32, s32);
 void fn_01b0b530(ColorTrack *, s32);
 void fn_01b0c258(Burst *, s32);
-void func_00118098(s32, s32);
+void Sg_SetFocus(s32, s32);
 
 void ovl_09206_49a8(void) {
     MeshEffect09206 *s3 = D_01B0C888;
@@ -97,6 +97,6 @@ void ovl_09206_49a8(void) {
         fn_01b0c258(v0, 50);
     }
 
-    func_00118098(0, 0);
-    func_00118098(1, 0);
+    Sg_SetFocus(0, 0);
+    Sg_SetFocus(1, 0);
 }

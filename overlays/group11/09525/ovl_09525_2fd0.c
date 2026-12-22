@@ -42,37 +42,37 @@ extern int D_01B062F4;
 extern ResPtr *D_01B06378;
 extern u8 D_01B65100[];
 
-extern void *func_002B3888(int);
-extern void func_002B39C0(int);
-extern void *func_002CD590(void *, void *, void *);
-extern void func_002DD0C0(void *, void *);
-extern void func_002DD128(void *);
+extern void *op_spr_alloc(int);
+extern void op_spr_free(int);
+extern void *op_shape_draw(void *, void *, void *);
+extern void sceVu0CopyMatrix(void *, void *);
+extern void sceVu0UnitMatrix(void *);
 extern void func_01B01E68(void *);
 extern void func_01B02D48(void);
 
 void func_01B02FD0(void)
 {
     Part30_09525 *p = D_01B00660;
-    WorkC0 *w = (WorkC0 *)func_002B3888(0xC0);
+    WorkC0 *w = (WorkC0 *)op_spr_alloc(0xC0);
     int i;
 
-    w->pB4 = D_006A3BCC;
+    w->pB4 = g_pppPacketPtr;
     w->pB0 = D_01B06378->p04;
     for (i = 127; i != -1; i--, p++) {
         if (p->h28 != 0) {
             float sc;
             register u8 *base __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
             u8 *entry;
-            func_002DD128(w->mtx30);
+            sceVu0UnitMatrix(w->mtx30);
             sc = p->f20;
             w->mtx30[10] = sc;
             w->mtx30[5] = sc;
             w->mtx30[0] = sc;
-            sceVu0ApplyMatrix(&w->mtx30[12], D_006A3970, p->pos);
-            func_002DD0C0(w->mtx70, w->mtx30);
-            func_002DCE38(w->mtx30, D_006A3A70, w->mtx30);
+            sceVu0ApplyMatrix(&w->mtx30[12], g_pppCameraMatrix, p->pos);
+            sceVu0CopyMatrix(w->mtx70, w->mtx30);
+            sceVu0MulMatrix(w->mtx30, g_pppScreenMatrix, w->mtx30);
             w->mtx70[14] -= 100.0f;
-            func_002DCE38(w->mtx70, D_006A3A70, w->mtx70);
+            sceVu0MulMatrix(w->mtx70, g_pppScreenMatrix, w->mtx70);
             w->b18 = 0;
             w->h02 = 0x80;
             w->w04 = 0x70808080;
@@ -82,8 +82,8 @@ void func_01B02FD0(void)
             base = w->pB0;
             entry = base + *(s16 *)(base + p->h26 * 8 + 0x10);
             w->p14 = w->pB4;
-            w->pB4 = func_002CD590(entry, w, base);
-            if (D_006A3BC4 == 0) {
+            w->pB4 = op_shape_draw(entry, w, base);
+            if (g_pppUpdatePaused == 0) {
                 p->pos[0] += p->vel[0];
                 p->pos[1] += p->vel[1];
                 p->vel[1] += 1.0f;
@@ -92,15 +92,15 @@ void func_01B02FD0(void)
             }
         }
     }
-    D_006A3BCC = w->pB4;
-    func_002B39C0(0xC0);
+    g_pppPacketPtr = w->pB4;
+    op_spr_free(0xC0);
 }
 
 int func_01B031A8(int eff_id)
 {
     D_01B057E0 = eff_id;
     func_00266F40();
-    D_01B062A0 = func_0013B150(0);
+    D_01B062A0 = AtelGetCharHandleFromBindPC2(0);
     func_01B01E68(D_01B65100);
     func_01B02D48();
     D_01B0629C = D_01B062A4 = D_01B062A8 = D_01B062B0 = D_01B062B4 = D_01B062B8 = D_01B062BC =

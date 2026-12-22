@@ -89,8 +89,8 @@ extern u8 D_01B01788[];
 extern u8 D_01B0E2B0[];
 
 extern int func_001B4E18(int);
-extern int func_001B5D38(int, int, float);
-extern int func_001B6210(int, int);
+extern int MsSetChrTransparent(int, int, float);
+extern int MsSetChrShadow(int, int);
 extern void func_01B022A0(void *);
 extern void func_01B02EB0(void *);
 extern void func_01B047E0(void *);
@@ -165,7 +165,7 @@ retry:
                         goto next_item; /* DEBT(GOTO): preserve ee-gcc CFG */
                     }
                 }
-                func_001B5D38(*p, 10, 0.0f);
+                MsSetChrTransparent(*p, 10, 0.0f);
                 st->arr34[st->h74] = *p;
                 st->h74++;
             next_item:;
@@ -287,7 +287,7 @@ retry:
                 func_01B0BEC8(&sk.args);
             }
 
-            func_001B6210(D_01B006C8, 0);
+            MsSetChrShadow(D_01B006C8, 0);
             st->frame = 0;
             st->state++;
         }
@@ -346,8 +346,8 @@ retry:
         if (st->frame >= 25) {
             int i;
             for (i = 0; i < st->h74; i++) {
-                func_001B5810(st->arr34[i], 1);
-                func_001B5D38(st->arr34[i], 15, 1.0f);
+                MsSetChrVisible(st->arr34[i], 1);
+                MsSetChrTransparent(st->arr34[i], 15, 1.0f);
             }
             st->state++;
             st->frame = 0;

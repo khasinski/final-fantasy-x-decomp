@@ -37,15 +37,15 @@ void ovl_09314_1578(P8Task *a0)
         }
         func_01B058C0(s1, func_002B49A0(D_01B0E110, 9, 0));
         MMI_COPY_VEC_A3(&s1->position, &v00);
-        v20.y = func_002B3DB0(6.2831855f);
-        v10.z = func_002B3DB0(10.0f) + 20.0f;
+        v20.y = op_random(6.2831855f);
+        v10.z = op_random(10.0f) + 20.0f;
         func_01B05330(&v20, &s1->position, &v10);
         s1->velocity[0] = 0.0f;
         s1->velocity[1] = 0.0f;
         s1->velocity[2] = 0.0f;
-        s1->angle = func_002B3DB0(6.2831855f);
+        s1->angle = op_random(6.2831855f);
         {
-            float sz = (func_002B3DF8(0.5f) + 1.0f) * 0.3f;
+            float sz = (op_random_p(0.5f) + 1.0f) * 0.3f;
             s1->life = -1;
             s1->colorDuration = 0;
             s1->scale = sz;

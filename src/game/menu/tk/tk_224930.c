@@ -519,7 +519,7 @@ void TkMn2SetOverDriveId(int idx, int v) { MsGetSavePlayerPtr(idx)->overdriveMod
 
 s32 TkMn2GetOverDriveType(int idx) { return MsGetSavePlayerPtr(idx)->learnedModeMask; }
 
-void func_00225668(int x, int y, int w, u32 c0, u32 c1)
+void TkMn2DrawHLine(int x, int y, int w, u32 c0, u32 c1)
 {
     u8 *p = (u8 *)g_TkMn2DrawCursor;
     CmdRec *tag = (CmdRec *)p;
@@ -678,7 +678,7 @@ void func_002259B8(void)
     p->w0 = 0;
 }
 
-void func_002259E8(int a0) {
+void TkMn2SendDmaVif1(int a0) {
     DmaChannel *p = sceDmaGetChan(1);
 
     DMA_ENABLE_TAG_TRANSFER(p);
@@ -706,7 +706,7 @@ void TkMn2DrawKickPacketBody(int a)
     func_002259B8();
     TkVU1SyncPath_thunk();
     if ((u32)g_TkMn2DrawCursor < 0x2000000) {
-        func_002259E8((int)g_TkMn2DrawBase);
+        TkMn2SendDmaVif1((int)g_TkMn2DrawBase);
     } else {
         func_002EF240(g_TkMn2PacketOverMsg);
     }
@@ -731,7 +731,7 @@ void TkMn2DrawCharFace(int a, int b, int c)
     u32 n;
 
     g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = (CmdRec *)func_00200040(p + 1, c, a, b, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
+    g_TkMn2DrawCursor = (CmdRec *)TOAdpFacePlySmnSprite(p + 1, c, a, b, g_TkMn2FontShade0[0], g_TkMn2FontShade1[0], g_TkMn2FontShade2[0], g_TkMn2FontShade3[0]);
     n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -741,7 +741,7 @@ void TkMn2DrawCharFace(int a, int b, int c)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00225BE8(int a, int x, int y, int v)
+void TkMn2DrawEntryBar(int a, int x, int y, int v)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
@@ -758,7 +758,7 @@ void func_00225BE8(int a, int x, int y, int v)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00225C70(int a, int x, int y, int v)
+void TkMn2DrawWindowEntryBar(int a, int x, int y, int v)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
@@ -790,7 +790,7 @@ static inline GsAdPacket *_tk_PutTexAlpha(GsAdPacket *cur, u64 tex, u32 col)
     return cur;
 }
 
-GsAdPacket *func_00225CF8(GsAdPacket *cur, int x, int y, int alpha, int gray)
+GsAdPacket *TkMn2AddPktScreenStrip(GsAdPacket *cur, int x, int y, int alpha, int gray)
 {
     u32 col;
 
@@ -809,13 +809,13 @@ GsAdPacket *func_00225CF8(GsAdPacket *cur, int x, int y, int alpha, int gray)
     return cur + 4;
 }
 
-void func_00225DE0(int a, int b, int c, int d)
+void TkMn2DrawScreenStrip(int a, int b, int c, int d)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
 
     g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = (CmdRec *)func_00225CF8((GsAdPacket *)(p + 1), a, b, c, d);
+    g_TkMn2DrawCursor = (CmdRec *)TkMn2AddPktScreenStrip((GsAdPacket *)(p + 1), a, b, c, d);
     n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -854,7 +854,7 @@ void TkMn2DrawVertBar(int x, int y, int w, int h, int top, int visible, int coun
     }
 }
 
-void func_00225F30(int x, int y, int k)
+void TkMn2DrawChrStatusPlate(int x, int y, int k)
 {
     CmdRec *p;
     u32 n;
@@ -875,7 +875,7 @@ void func_00225F30(int x, int y, int k)
     p->wC = 0x50000000 | (n - 1);
 }
 
-int func_00226018(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no value returned */
+int TkMn2DrawChrSmallPlate(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no value returned */
 {
     CmdRec *p;
     u32 n;
@@ -896,7 +896,7 @@ int func_00226018(int x, int y, int k) /* DEBT(TYPE): declared int in u4.h, no v
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226100(int a, int b, int c, int d)
+void TkMn2DrawChrHpMpPlate(int a, int b, int c, int d)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
@@ -912,7 +912,7 @@ void func_00226100(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226188(int a, int b, int c, int d)
+void TkMn2DrawChrNamePlate(int a, int b, int c, int d)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
@@ -928,7 +928,7 @@ void func_00226188(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226210(int a, int b, int c)
+void TkMn2DrawSheetCellPlate(int a, int b, int c)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
@@ -944,7 +944,7 @@ void func_00226210(int a, int b, int c)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226290(int a, int b, int c)
+void TkMn2DrawSheetCellPlateShade(int a, int b, int c)
 {
     CmdRec *p;
     u32 col = g_TkMn2FontShade0[0] | (g_TkMn2FontShade1[0] << 8) | (g_TkMn2FontShade2[0] << 16) | (g_TkMn2FontShade3[0] << 24);

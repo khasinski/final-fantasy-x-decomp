@@ -1,33 +1,33 @@
 /* tu_222 0x1f8418-0x1fa0e8: medium; ~TOAddPktMenuIcon (config/tu_map.tsv) */
 #include "common.h"
-#define func_001F8418 _proto_func_001F8418
+#define TOAdpCursorFlipRGBA _proto_TOAdpCursorFlipRGBA
 #define TOAdpBarCaps _proto_TOAdpBarCaps
-#define func_001F9378 _proto_func_001F9378
-#define func_001F9B48 _proto_func_001F9B48
-#define func_001F9D78 _proto_func_001F9D78
+#define TOAdpThreePartBarH18RGBA _proto_TOAdpThreePartBarH18RGBA
+#define TOAdpBtlIconRGBA _proto_TOAdpBtlIconRGBA
+#define TOAdpButtonIconRGBA _proto_TOAdpButtonIconRGBA
 #define TOAddPktMenuIconRGBA _proto_TOAddPktMenuIconRGBA
 #include "ffx/menu_queue.h"
 #include "ffx/menu_caption.h"
-#undef func_001F8418
+#undef TOAdpCursorFlipRGBA
 #undef TOAdpBarCaps
-#undef func_001F9378
-#undef func_001F9B48
-#undef func_001F9D78
+#undef TOAdpThreePartBarH18RGBA
+#undef TOAdpBtlIconRGBA
+#undef TOAdpButtonIconRGBA
 #undef TOAddPktMenuIconRGBA
 #include "ffx/menu_popup.h"
 #include "ffx/menu_layout.h"
 #include "ffx/menu_track.h"
 
-void *func_001F9378(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a);
-void *func_001F9548(void *list, int x, int y, int idx);
+void *TOAdpThreePartBarH18RGBA(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a);
+void *TOAdpIconSprite(void *list, int x, int y, int idx);
 void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, u8 a);
-void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
-void *func_001F9D78(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 
 
 
-void *func_001F8418(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
+void *TOAdpCursorFlipRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x80AF400000008001UL;
@@ -54,7 +54,7 @@ void *func_001F8418(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 
 void *func_001F85A8(void *list, int a, int b, int c)
 {
-    return func_001F8418(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpCursorFlipRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
 void *TOAdpBarCaps(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
@@ -92,14 +92,14 @@ void *func_001F87D8(void *list, int a, int b, int c)
     return TOAdpBarCaps(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
-void *func_001F8800(void *list, int x, int y)
+void *TOAdpIconSpriteTriple(void *list, int x, int y)
 {
-    list = func_001F9548(list, x, y, 8);
-    list = func_001F9548(list, x - 0x14, y + 3, 3);
-    return func_001F9548(list, x - 0x10, y + 4, 2);
+    list = TOAdpIconSprite(list, x, y, 8);
+    list = TOAdpIconSprite(list, x - 0x14, y + 3, 3);
+    return TOAdpIconSprite(list, x - 0x10, y + 4, 2);
 }
 
-void *TOMkpWindow1612Frame(void *list, int x, int y, int w, int h)
+void *TOAdpWindow1612Frame(void *list, int x, int y, int w, int h)
 {
     w -= 0x16;
     h -= 9;
@@ -169,7 +169,7 @@ void *TOMkpWindow1612Frame(void *list, int x, int y, int w, int h)
     return g_TOPktCursor;
 }
 
-void *func_001F8BD8(void *list, int x, int y, int w)
+void *TOAdpThreePartBarH14(void *list, int x, int y, int w)
 {
     int ww;
 
@@ -295,10 +295,10 @@ void *TOAddPktChrNameIcon(void *list, int id, int x, int y, int d)
 
 void *func_001F91D8(void *list, int a, int b, int c)
 {
-    return func_001F9200(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpBlackBarXYW(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
-void *func_001F9200(void *list, int x, int y, int w, int r, int g, int b, u8 a) /* colour arguments unused */
+void *TOAdpBlackBarXYW(void *list, int x, int y, int w, int r, int g, int b, u8 a) /* colour arguments unused */
 {
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x1000000000000002UL;
@@ -319,10 +319,10 @@ void *func_001F9200(void *list, int x, int y, int w, int r, int g, int b, u8 a) 
 
 void *func_001F9350(void *list, int a, int b, int c)
 {
-    return func_001F9378(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpThreePartBarH18RGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
-void *func_001F9378(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a)
+void *TOAdpThreePartBarH18RGBA(void *list, int x, int y, int w, u8 r, u8 g, u8 b, u8 a)
 {
     g_TOPktCursor = list;
     GIF_CUR()->ul64[0] = 0x00AF400000008001UL;
@@ -355,7 +355,7 @@ extern IconBox13 g_TOIconSpriteRects;
 
 #undef g_TOPktCursor
 
-void *func_001F9548(void *list, int x, int y, int idx)
+void *TOAdpIconSprite(void *list, int x, int y, int idx)
 {
     IconBox13 tbl = g_TOIconSpriteRects;
 
@@ -405,13 +405,13 @@ void *TOAddPktMenuIconRGBA(void *list, int x, int y, u8 icon, u8 r, u8 g, u8 b, 
 
 void *func_001F9938(void *list, int a, int b, int c)
 {
-    return func_001F9B48(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpBtlIconRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
 #undef g_TOPktCursor
 extern void *__g_g_TOPktCursor __asm__("g_TOPktCursor.NON_MATCHING");
 #define g_TOPktCursor __g_g_TOPktCursor
-void *func_001F9960(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
+void *TOAdpBtlDamageNumRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
     int u = (a % 5) * 0xC + 0x70;
     int v = (a / 5) * 0x10 + 0x40;
@@ -444,7 +444,7 @@ typedef struct {
 } IconBox4;
 extern IconBox4 g_TOBtlIconUvRects;
 
-void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
+void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
     IconBox4 tbl;
 
@@ -467,13 +467,13 @@ void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 
 void *func_001F9D50(void *list, int a, int b, int c)
 {
-    return func_001F9D78(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
+    return TOAdpButtonIconRGBA(list, a, b, c, 0x80, 0x80, 0x80, 0x80);
 }
 
 extern void *__pktCursorAlias __asm__("g_TOPktCursor");
 #define g_TOPktCursor __pktCursorAlias
 #define RGBA32(r, g, b, a) ((r) | ((g) << 8) | ((b) << 16) | ((a) << 24))
-void *func_001F9D78(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col, u8 a_col)
+void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col, u8 a_col)
 {
     g_TOPktCursor = list;
     if (a >= 0x40 && a < 0x50) {
@@ -500,7 +500,7 @@ void *func_001F9D78(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col, u8 a_
         }
     }
     if (a >= 0x30 && a < 0x3A) {
-        if (TOGetFFXLang() == 0 && func_001BD360() == 1) {
+        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 1) {
             if (a >= 0x31 && a <= 0x32) {
                 if (a == 0x31) {
                     TOMkpShapeXYC2(0x262, b, c, RGBA32(r, g, b_col, a_col), RGBA32(r, g, b_col, a_col));
@@ -525,6 +525,6 @@ void *func_001F9D78(void *list, int a, int b, int c, u8 r, u8 g, u8 b_col, u8 a_
 
 void func_001FA0B0(int a, int b)
 {
-    g_TOPktCursor = func_001F8800(g_TOPktCursor, a, b);
+    g_TOPktCursor = TOAdpIconSpriteTriple(g_TOPktCursor, a, b);
     TOCtrlPkt();
 }

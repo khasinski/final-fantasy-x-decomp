@@ -15,8 +15,8 @@ typedef struct {
 } Curve;
 
 extern Curve D_01B0F590[32];
-extern float D_006A3970[4][4], D_006A3A70[4][4];
-extern void func_002B5FE8(void *, void *, void *, int, float);
+extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
+extern void op_spline_xyz(void *, void *, void *, int, float);
 extern int func_002EC198(double, double);
 
 #define DRAW_POINT(limit)                                                                          \
@@ -33,12 +33,12 @@ extern int func_002EC198(double, double);
         if (cmp <= 0) {                                                                            \
             float (*projection)[4];                                                                \
             float *row;                                                     \
-            func_002B5FE8(arg, curve->points, curve->tangents, curve->segments, sample);           \
+            op_spline_xyz(arg, curve->points, curve->tangents, curve->segments, sample);           \
             point[3] = 1.0f;                                                                       \
             model[0][0] = model[1][1] = model[2][2] = scale;                                       \
             row = translation_row;                                                                 \
-            TRANSFORM_POINT(row, D_006A3970, v);                                                   \
-            projection = D_006A3A70;                                                               \
+            TRANSFORM_POINT(row, g_pppCameraMatrix, v);                                                   \
+            projection = g_pppScreenMatrix;                                                               \
             VU0_ABM_MUL_MATRIX(projected, projection, model);                                      \
             shape = curve->shape;                                                                  \
             draw.color = color;                                                                    \
@@ -56,7 +56,7 @@ void func_01B05780(void) {
     draw.flags = 4;
     draw.flags18 = 0;
     draw.matrix = draw.matrix1C = projected;
-    func_002DD128(model);
+    sceVu0UnitMatrix(model);
     {
         float *initial_row = model[3];
         translation_row = initial_row;

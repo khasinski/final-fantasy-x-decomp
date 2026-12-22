@@ -64,9 +64,9 @@ extern u8 D_01B01D50[];
 extern u8 D_01B02078[];
 extern u8 D_01B020E8[];
 
-void func_001B6210(u8, s32);
+void MsSetChrShadow(u8, s32);
 int func_001B85B0(s32);
-int func_001C5E90(int a, int v, int z);
+int MsSetDamage(int a, int v, int z);
 
 void func_01B02C90(void *, void *, void *);
 void func_01B03308(void *, void *, void *, void *);
@@ -570,9 +570,9 @@ retry:
                     flag.p = pA90;
                     func_01B03308(D_01B020E8, ctx->p1C, flag.p, r2_7_1);
                 }
-                func_001B6210(D_01B00680, 0);
+                MsSetChrShadow(D_01B00680, 0);
             } else {
-                func_001C5E90(D_01B00670, -5, 0);
+                MsSetDamage(D_01B00670, -5, 0);
                 call_4778(D_01B00FC0);
                 call_4598(D_01B00FC0);
             }

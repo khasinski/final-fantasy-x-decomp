@@ -1,6 +1,6 @@
 #include "rcef_overlay.h"
 
-extern void func_001A4370(int, int);
+extern void rcefSetVibrate(int, int);
 
 extern int D_01B01AF4;
 extern void func_01B009A0(W3Task *);
@@ -17,10 +17,10 @@ void func_01B00878(W3Task *t)
         W3Task *c = RcefStartTask(&D_00313CB0, func_01B01810);
         c->frame[c->sp].count = i;
     }
-    func_001A4288(0);
-    func_001A4370(0, 0);
-    func_0019FF90(&D_00313CB0, func_01B00ED8);
-    func_001A1D08(t, func_01B009A0);
-    func_001A1D50(t, func_001A2148);
+    rcefPlaySe(0);
+    rcefSetVibrate(0, 0);
+    rcefMainCreateTask(&D_00313CB0, func_01B00ED8);
+    rcefTaskSetSeq(t, func_01B009A0);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }

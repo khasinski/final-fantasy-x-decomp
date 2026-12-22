@@ -31,8 +31,8 @@ extern void func_01B06C80(void *, int, float, float);
 extern void func_01B06D28(void *, void *, int);
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-extern struct Chr *func_0013B150(int id);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
 void func_01B059D8(void)
 {
@@ -49,7 +49,7 @@ void func_01B05A88(void)
 {
     float pos[4];
 
-    func_00107428(D_01B051A0, 0, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos(D_01B051A0, 0, 0, (struct Vec4 *)pos);
     func_01B05400(&D_01B05130, D_01B005F0, pos);
     func_01B05400(&D_01B05130, D_01B005F0, pos);
     func_01B05400(&D_01B05130, D_01B005F0, pos);
@@ -68,15 +68,15 @@ int func_01B05B60(void *a0)
     D_01B004AC = (u8 *)D_01B004A8 + 0x80000;
     D_01B004B8 = &D_01B07210;
     D_01B004B4 = a0;
-    func_002B4980(D_01B004B8);
-    func_002D02E8(D_01B004B8, 0, 1000, 0x2000);
+    op_oef2_set2(D_01B004B8);
+    op_oef2_tex_clut_cue_multi(D_01B004B8, 0, 1000, 0x2000);
     D_01B004BC = P8ParticleConfig(D_01B004B8, 0);
-    func_002678E0(D_01B004BC, &D_01B00040);
-    func_00267A68(&D_01B004C0, D_01B004BC, D_01B004A4, 0x80000);
+    _pppInitData(D_01B004BC, &D_01B00040);
+    pppInitEnv(&D_01B004C0, D_01B004BC, D_01B004A4, 0x80000);
     BindParticleResources(&D_01B004C0, D_01B004BC);
     func_01B06D28(&D_01B051A8, &D_01B00450, 1);
     func_01B06D28(&D_01B052B8, &D_01B00468, 2);
-    D_01B051A0 = func_0013B150(0x14);
+    D_01B051A0 = AtelGetCharHandleFromBindPC2(0x14);
     if (D_01B051A0 == 0) {
         func_01B06420(D_01B07088);
     }

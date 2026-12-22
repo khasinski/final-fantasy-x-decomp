@@ -571,7 +571,7 @@ void MsEffectReady(int arg, int v) {
     }
 }
 
-void func_001CDD38(int arg) {
+void MsEffectPlayEndMotion(int arg) {
     BattleEffectKey effect;
     u8 id;
     __builtin_memcpy(&effect, &arg, sizeof(effect));

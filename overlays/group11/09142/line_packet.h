@@ -5,7 +5,7 @@
 
 extern int D_01B00F18;
 extern DbgPkt *D_01B057F0[2];
-extern u64 D_006F2CE0[];
+extern u64 g_GsEnvInitPacket[];
 void func_01B03AC8(void *);
 
 static __inline__ void emitLine(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
@@ -34,8 +34,8 @@ static __inline__ void emitLine(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, 
     pkt->w6c = 0;
     pkt->q70 = 0x1000000000008001ULL;
     pkt->q78 = 0xEULL;
-    pkt->q80 = D_006F2CE0[6];
-    pkt->q88 = D_006F2CE0[7];
+    pkt->q80 = g_GsEnvInitPacket[6];
+    pkt->q88 = g_GsEnvInitPacket[7];
     func_01B03AC8(pkt);
 }
 

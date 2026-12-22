@@ -40,9 +40,9 @@ struct EgoCam {
 };
 
 extern EgoClass g_vtable_1168; /* EgoCam */
-extern int func_001CEA70(int, int, int);
-extern void func_001D9F08(int);
-extern int func_001A9DB8(s32, int);
+extern int MsEffectCameraGet(int, int, int);
+extern void MsBattleSpecialCameraPause(int);
+extern int MsCameraResetMove(s32, int);
 
 void func_01B110D8(CameraRange *a)
 {
@@ -114,14 +114,14 @@ int func_01B11168(CameraInit *a)
     n->w7C = 0;
     n->b13B = 0;
     n->h9C = 0;
-    n->p134 = func_001CEA70(1, 0, 7);
-    n->f6C = func_001AA038();
+    n->p134 = MsEffectCameraGet(1, 0, 7);
+    n->f6C = MsCameraGetScrDpt();
     {
         f = a->distance;
         n->fEC = 0.0f;
         n->fCC = n->f68 = f;
-        func_001D9F08(1);
-        func_001A9DB8(n->p134, 0);
-        return func_001A9DB8(n->p134, 1);
+        MsBattleSpecialCameraPause(1);
+        MsCameraResetMove(n->p134, 0);
+        return MsCameraResetMove(n->p134, 1);
     }
 }

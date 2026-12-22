@@ -110,8 +110,8 @@ extern void fn_01b14740(void *);
 extern void fn_01b14778(void *);
 extern void fn_01b16040(void *);
 
-extern void func_001A8128(s32, float);
-extern void func_001AAC18(float, float);
+extern void MsCameraSetRoll(s32, float);
+extern void MsScreenOffset(float, float);
 
 void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
     register u8 *p180 __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -195,7 +195,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
         case 91:
             g_sym_0b70.f170 = 0.2f;
             s5->f1C = 0.0f;
-            func_001A8128(g_sym_0b70.f174, 0.47123894f);
+            MsCameraSetRoll(g_sym_0b70.f174, 0.47123894f);
             s5->f3B0 = 0.95f;
             g_sym_0b18++;
             break;
@@ -215,7 +215,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             break;
 
         case 10:
-            func_001736F0(func_00173708() | 4U);
+            yiSetDrawMask(yiGetDrawMask() | 4U);
             s5->f384 = -5.0f;
             s5->f380 = 0.0f;
             s5->f388 = 0.0f;
@@ -223,7 +223,7 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             g_sym_0b70.f160 = g_sym_0de0;
             g_sym_0b70.f164 = g_sym_0de0;
             g_sym_0b70.f170 = 1.0f;
-            func_001A8128(g_sym_0b70.f174, 0.0f);
+            MsCameraSetRoll(g_sym_0b70.f174, 0.0f);
             s5->f3AC = 1;
             s5->f2F4 = 0x1800;
             s5->f24 = 30.0f;
@@ -262,13 +262,13 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
                 s5->f358 = d * 90.0f + 80.0f;
                 s5->f28 *= 0.85f;
                 if (s5->f3AC >= 3) {
-                    float r = (func_001ACED8() - 1.49f) * s5->f24;
-                    func_001AAC18(r, r);
+                    float r = (frnd() - 1.49f) * s5->f24;
+                    MsScreenOffset(r, r);
                     s5->f24 *= 0.9f;
                     s5->f3AC = (u8)(s32)((float)s5->f3AC * 0.98f);
                     break;
                 }
-                func_001AAC18(0.0f, 0.0f);
+                MsScreenOffset(0.0f, 0.0f);
                 s5->f3AC = 1;
                 g_sym_0b18++;
             }
@@ -284,8 +284,8 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             break;
 
         case 20:
-            func_001A8128(g_sym_0b70.f174, 0.15707964f);
-            func_001A81E8(g_sym_0b70.f174, 400.0f);
+            MsCameraSetRoll(g_sym_0b70.f174, 0.15707964f);
+            MsCameraSetScrDpt(g_sym_0b70.f174, 400.0f);
             s5->f380 = -18.0f;
             s5->f384 = -55.0f;
             s5->f388 = 0.0f;
@@ -324,13 +324,13 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             msg.p[1] = 0;
             fn_01b14740(&msg);
 
-            func_0014D3F0(7, 2, func_002B49A0(g_sym_0734, 5, 0));
+            TkSetVibrateStream(7, 2, func_002B49A0(g_sym_0734, 5, 0));
 
             msg30 = s5->f390;
             fn_01b08980(&msg30);
 
-            func_001A8128(g_sym_0b70.f174, 0.0f);
-            func_001A81E8(g_sym_0b70.f174, 1024.0f);
+            MsCameraSetRoll(g_sym_0b70.f174, 0.0f);
+            MsCameraSetScrDpt(g_sym_0b70.f174, 1024.0f);
 
             msg.p[0] = s5->f30;
             msg.p[1] = g_sym_0b20;
@@ -436,8 +436,8 @@ void ovl_09086_01b05ec8(Arg5EC8 *arg0) {
             break;
 
         case 110:
-            func_001A81E8(g_sym_0b70.f174, 1024.0f);
-            func_001AAC18(0.0f, 0.0f);
+            MsCameraSetScrDpt(g_sym_0b70.f174, 1024.0f);
+            MsScreenOffset(0.0f, 0.0f);
             s5->f380 = 0.0f;
             s5->f384 = -70.0f;
             s5->f388 = 0.0f;

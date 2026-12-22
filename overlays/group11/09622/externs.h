@@ -2,7 +2,7 @@
 #define OVL_09622_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09622. */
-extern void *D_00303550;
+extern void *g_SgPacketPtr;
 extern void *D_01B004D8;
 extern unsigned char D_01B006C0[];
 extern unsigned char D_01B00720[];
@@ -13,7 +13,7 @@ extern unsigned char D_01B00978[];
 extern unsigned char D_01B00998[];
 extern unsigned char D_01B18A40[];
 extern void *D_01B18A6C;
-extern void func_001CE2F0(int, int);
+extern void MsEffectEndMotion(int, int);
 extern void func_01B0EBD8(void *);
 extern void func_01B0EF20(void *);
 extern void func_01B11D30(void *);

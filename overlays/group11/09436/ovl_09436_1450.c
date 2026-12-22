@@ -49,7 +49,7 @@ void func_01B01450(void) {
     *(s32 *)(s + 0x54B4) = n;
     *(s32 *)(s + 0x54B8) = n;
     func_01B03270(s + 0xFC0);
-    if (func_001AF358() == 0x018B0046) {
+    if (MsGetBattleScene() == 0x018B0046) {
         *(float *)(s + 0xFC4) = *(float *)(s + 0xF74);
     } else {
         *(float *)(s + 0xFC4) = func_01B03078(0);

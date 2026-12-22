@@ -127,8 +127,8 @@ void func_01B02B38(TaskArg9397 *a0)
         func_01B05FF0(D_01B09D38, s0, 1, 0, 0, 0, 0.2f);
         P8CopyTaskVector(&s0->qD0, &s1->qE50);
         s0->fC4 = s1->fE44;
-        s0->fE0 = func_002B3DB0(30.0f);
-        s0->fE4 = func_002B3DB0(10.0f) + -30.0f;
-        s0->fE8 = func_002B3DB0(30.0f);
+        s0->fE0 = op_random(30.0f);
+        s0->fE4 = op_random(10.0f) + -30.0f;
+        s0->fE8 = op_random(30.0f);
     }
 }

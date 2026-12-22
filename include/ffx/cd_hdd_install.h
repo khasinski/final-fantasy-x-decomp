@@ -127,15 +127,15 @@ void MsCameraSetAimPolar2(int h, int which, int mode, float a, float b, float c,
 /* ---- c_154880 ---- */
 float MsCameraGetRollNow(void);
 float MsNearRag(float a, float b);
-void func_001A8DA0(int h, int which, int on);
+void MsCameraSleepFilter(int h, int which, int on);
 void MsCameraSetRoll(int h, float a);
 void MsCameraSetAtelYaw(int h, int which, float a, float b, float c, float d);
 void MsCameraSetAct(int h, int which, int a, int b, float *v);
 void MsCameraAddLineFilter(int h, int which, int mode, float a, float b, float c, float d, float e);
-void func_001A8B38(int a, int b, int ceil, float lo, float hi, float k);
-void func_001A9550(int id, int which, int c, int total, int mode);
-void func_001A96A8(int id, int which, int c, int t0, int t1, int t2, int h4);
-void func_001A9860(int id, int which, float a, float b, float c, float d);
+void MsCameraAddYFilter(int a, int b, int ceil, float lo, float hi, float k);
+void MsCameraSetMoveFrame(int id, int which, int c, int total, int mode);
+void MsCameraSetMoveAcc(int id, int which, int c, int t0, int t1, int t2, int h4);
+void MsCameraSetMoveDivide(int id, int which, float a, float b, float c, float d);
 void MsCameraSetDirVector(int id, int k, float a, float b, float c);
 
 /* ---- c_1558A0 ---- */

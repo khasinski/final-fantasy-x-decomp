@@ -12,7 +12,7 @@ extern int fn_ovl_b(void);
 
 int ovl_09147_09d8(void)
 {
-    if (func_0029B830(1) != 0) {
+    if (op_et_cue_busy_check(1) != 0) {
         return 0;
     }
     if (g_ovl_flag == 0) {

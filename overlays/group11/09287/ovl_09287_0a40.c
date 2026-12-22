@@ -36,9 +36,9 @@ extern void func_01B03F08(void *, void *, void *, s32);
 extern void func_01B03FE0(void *, void *, s32, s32, s32, void *, float);
 extern void func_01B016C0(s32, void *, s32);
 extern s32 func_01B01470(s32);
-extern void func_001D43A8(s32);
-extern void func_001D43D0(s32, s32, s32, void *);
-extern void func_001D4490(s32, s32, s32, s32, float);
+extern void MsMoveSplineSet(s32);
+extern void MsMoveSplineRegist(s32, s32, s32, void *);
+extern void MsMoveSpline(s32, s32, s32, s32, float);
 extern void func_01B05E70(P8SoundFollower *, void *, void *, s32);
 extern void func_01B030A8(int, P8Motion *, const P8MotCmd *);
 extern P8Task *func_01B03C80(P8TaskFn);
@@ -79,15 +79,15 @@ s32 ovl_09287_0a40(void)
     }
 
     s2 = func_01B01470(-1);
-    func_001D43A8(0);
-    func_001D43D0(0, s2, 6, 0);
-    func_001D43D0(0, s2, 6, 0);
+    MsMoveSplineSet(0);
+    MsMoveSplineRegist(0, s2, 6, 0);
+    MsMoveSplineRegist(0, s2, 6, 0);
     for (i = 0; i < 14; i++) {
-        func_001D43D0(0, s2, 0, &D_01B00500[i]);
+        MsMoveSplineRegist(0, s2, 0, &D_01B00500[i]);
     }
-    func_001D43D0(0, s2, 1, 0);
-    func_001D43D0(0, s2, 1, 0);
-    func_001D4490(0, s2, 0x80, 0, 0.5f);
+    MsMoveSplineRegist(0, s2, 1, 0);
+    MsMoveSplineRegist(0, s2, 1, 0);
+    MsMoveSpline(0, s2, 0x80, 0, 0.5f);
 
     {
         P8SoundFollower *o = &D_01B06990;

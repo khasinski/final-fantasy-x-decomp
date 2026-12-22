@@ -11,8 +11,8 @@ extern char D_01B04BD8[];
 extern char D_01B04BE0[];
 extern u8 D_01B04DD0[];
 
-extern void func_002DCFD8(float *, float *, float);
-extern void func_002DD0E8(s32 *, float *);
+extern void sceVu0DivVectorXYZ(float *, float *, float);
+extern void sceVu0FTOI4Vector(s32 *, float *);
 extern void func_01B02830(const char *, ...);
 extern void func_01B03490(s32, s32, s32, s32, s32, s32, unsigned long);
 
@@ -39,24 +39,24 @@ s32 func_01B035C0(float *a0, float *a1, unsigned long a2)
     float t;
     float b;
 
-    func_002DD0B0(frame.p0, a0);
-    func_002DD0B0(frame.p1, a1);
+    sceVu0CopyVector(frame.p0, a0);
+    sceVu0CopyVector(frame.p1, a1);
     {
         vectors = &frame;
 
         vectors->p0[3] = 1.0f;
         vectors->p1[3] = 1.0f;
         pc0 = frame.c0;
-        func_002DCE08(pc0, D_01B04DD0, frame.p0);
+        sceVu0ApplyMatrix(pc0, D_01B04DD0, frame.p0);
     }
     pc1 = frame.c1;
-    func_002DCE08(pc1, D_01B04DD0, frame.p1);
+    sceVu0ApplyMatrix(pc1, D_01B04DD0, frame.p1);
 
     print_vec("%s %f %f %f %f", D_01B04BB0, pc0);
 
     pn0 = n0;
-    func_002DCFD8(pn0, pc0, frame.c0[3]);
-    func_002DCFD8(n1, pc1, frame.c1[3]);
+    sceVu0DivVectorXYZ(pn0, pc0, frame.c0[3]);
+    sceVu0DivVectorXYZ(n1, pc1, frame.c1[3]);
 
     if (n0[2] > 1048562.5f) {
         flag0 = 1;
@@ -95,9 +95,9 @@ s32 func_01B035C0(float *a0, float *a1, unsigned long a2)
             d = -d;
         }
         t = (float)d;
-        func_002DD038(d0, pc1, pc0);
-        func_002DD068(d0, d0, t);
-        func_002DD020(pc1, d0, pc0);
+        sceVu0SubVector(d0, pc1, pc0);
+        sceVu0ScaleVector(d0, d0, t);
+        sceVu0AddVector(pc1, d0, pc0);
     } else {
         float a;
         double d;
@@ -124,18 +124,18 @@ s32 func_01B035C0(float *a0, float *a1, unsigned long a2)
             vectors = &frame;
 
             __asm__("" : "+r"(vectors)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-            func_002DD038(d1, vectors->c0, vectors->c1);
+            sceVu0SubVector(d1, vectors->c0, vectors->c1);
         }
-        func_002DD068(d1, d1, t);
-        func_002DD020(pc0, d1, pc1);
+        sceVu0ScaleVector(d1, d1, t);
+        sceVu0AddVector(pc0, d1, pc1);
         print_vec("%s %f %f %f %f", D_01B04BD8, pc0);
         func_01B02830(D_01B04BE0, b, a, t);
     }
 
-    func_002DCFD8(pn0, pc0, frame.c0[3]);
-    func_002DCFD8(n1, pc1, frame.c1[3]);
-    func_002DD0E8(i0, pn0);
-    func_002DD0E8(i1, n1);
+    sceVu0DivVectorXYZ(pn0, pc0, frame.c0[3]);
+    sceVu0DivVectorXYZ(n1, pc1, frame.c1[3]);
+    sceVu0FTOI4Vector(i0, pn0);
+    sceVu0FTOI4Vector(i1, n1);
     func_01B03490(i1[0], i1[1], i1[2], i0[0], i0[1], i0[2], a2);
     return 1;
 }

@@ -24,16 +24,16 @@ int func_01B021F8(Slot80 *p)
     idx = p - D_01B01DB0;
     if (idx == 0) {
         float one;
-        D_006A3924 = &D_01B00AF8;
-        func_00267658(p, 0x1000, D_01B00AF4->parts[0], 1);
+        g_PppCurrentHeapMgr = &D_01B00AF8;
+        _pppStartPart(p, 0x1000, D_01B00AF4->parts[0], 1);
         s = 0.1875f;
         one = 1.0f;
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;
         p->pose.scale[3] = one;
     } else {
         float one;
-        D_006A3924 = &D_01B00AF8;
-        func_00267658(p, 0x1000, D_01B00AF4->parts[1], 1);
+        g_PppCurrentHeapMgr = &D_01B00AF8;
+        _pppStartPart(p, 0x1000, D_01B00AF4->parts[1], 1);
         s = 0.209500998f;
         one = 1.0f;
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = s;

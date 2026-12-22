@@ -16,7 +16,7 @@ extern int D_01B0341C;
 extern int D_01B03420;
 extern int D_01B03424;
 
-int func_002B7CE8(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 
 static __inline__ void set_draw(OvlDraw70 *d, void **tex, int *frame, int intensity, int blend)
 {
@@ -35,8 +35,8 @@ void func_01B034F8(float f0) {
     void *res;
 
     res = func_002B49A0(D_01B007C4, 2, 5);
-    func_002DD128(m1);
-    func_002DD128(m2);
+    sceVu0UnitMatrix(m1);
+    sceVu0UnitMatrix(m2);
     m1[0][0] = 0.0010000001f;
     m1[1][1] = 0.0010000001f;
     m1[2][2] = 0.0010000001f;
@@ -59,6 +59,6 @@ void func_01B034F8(float f0) {
     d.p28 = m2;
     d.p24 = m2;
     func_01B04E38(m3, D_01B00760 * 0.0010000001f);
-    func_002DCE38(m0, D_01B00A50, m3);
-    func_002B7CE8(D_01B00784, &d, m0, 0, 0, res, 0.0f, m1);
+    sceVu0MulMatrix(m0, D_01B00A50, m3);
+    op1_mdc_ref_nolight(D_01B00784, &d, m0, 0, 0, res, 0.0f, m1);
 }

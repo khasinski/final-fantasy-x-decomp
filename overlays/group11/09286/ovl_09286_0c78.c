@@ -17,7 +17,7 @@ extern P8PObj g_ovl_ctx;
 extern u8 g_ovl_mgr[];
 
 extern void fn_ovl_0ea8(int, void *);
-extern void func_002DD968(void *, void *, void *, float);
+extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float fn_ovl_4698(float, float, float, float);
 extern void fn_ovl_4020(void *, void *);
 extern int fn_ovl_38d0(void *);
@@ -39,7 +39,7 @@ void ovl_09286_0c78(void *arg0)
     }
 
     ctx = &g_ovl_ctx;
-    func_002DD968(&ctx->trans.v.x, &st->v00, &st->v10, st->f20);
+    sceVu0InterVectorXYZ(&ctx->trans.v.x, &st->v00, &st->v10, st->f20);
     ctx->trans.v.y -= fn_ovl_4698(0.0f, 30.0f, 0.0f, st->f20);
     st->f20 += 0.05f;
     if (st->f20 >= 1.0f) {
@@ -53,13 +53,13 @@ void ovl_09286_0c78(void *arg0)
                 break;
             }
             fn_ovl_4f78(p, *fn_ovl_4140(g_ovl_mgr, 0));
-            func_002DD0B0(&p->position[0], &ctx->trans.v.x);
-            p->position[0] += func_002B3DB0(1.0f);
-            p->position[1] += func_002B3DB0(1.0f);
-            p->position[2] += func_002B3DB0(1.0f);
-            p->velocity[0] = (func_001ACED8() - 1.5f) * 0.5f;
-            p->velocity[1] = (func_001ACED8() - 1.5f) * 0.5f;
-            p->velocity[2] = (func_001ACED8() - 1.5f) * 0.5f;
+            sceVu0CopyVector(&p->position[0], &ctx->trans.v.x);
+            p->position[0] += op_random(1.0f);
+            p->position[1] += op_random(1.0f);
+            p->position[2] += op_random(1.0f);
+            p->velocity[0] = (frnd() - 1.5f) * 0.5f;
+            p->velocity[1] = (frnd() - 1.5f) * 0.5f;
+            p->velocity[2] = (frnd() - 1.5f) * 0.5f;
             p->angle = 0.0f;
             p->scale = 0.01f;
             p->life = 24;

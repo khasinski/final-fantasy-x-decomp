@@ -9,7 +9,7 @@ extern s32 D_01B00A48;
 
 extern s32 func_01B00F80(s32);
 extern float func_01B00E40(s32);
-extern void func_001AF2E8(void *);
+extern void MsGetMapCenter(void *);
 
 #define SHARED_FN func_01B01038
 #define SHARED_S1 func_01B00F80

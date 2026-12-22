@@ -12,12 +12,12 @@ extern s16 D_01D01422;
 extern float D_01D01490[4][4];
 extern float D_01D014D0[4][4];
 
-extern void func_0026BEB0(float (*)[4], int);
+extern void pppGetRotMatrixZ(float (*)[4], int);
 extern void func_01B00938(float *, float);
-extern void func_002DCFF8(float *, float *, float *, float);
+extern void sceVu0InterVector(float *, float *, float *, float);
 extern int MsSetChrVisible(int, int);
 struct Chr;
-extern s8 func_001108B8(struct Chr *chr, int v);
+extern s8 Ch_SetShadowMode(struct Chr *chr, int v);
 extern void Ch_SetOrgMatrix(int, float (*)[4]);
 
 int ovl_09227_09a8(void)
@@ -34,7 +34,7 @@ int ovl_09227_09a8(void)
     float f;
 
     if (D_01B00630 == 0) {
-        if (func_0029B830(D_01B012C0) != 0) {
+        if (op_et_cue_busy_check(D_01B012C0) != 0) {
             return 0;
         }
         D_01B00630++;
@@ -51,7 +51,7 @@ int ovl_09227_09a8(void)
     }
 
     if (D_01D01400 == 0x83) {
-        func_001CE050(D_01D01404, 0xB2);
+        MsEffectSetMotion(D_01D01404, 0xB2);
     }
 
     t = D_01D01400 - 0xBF;
@@ -60,21 +60,21 @@ int ovl_09227_09a8(void)
     }
 
     if (t == 0) {
-        func_001CE050(D_01D01408, 0x80);
+        MsEffectSetMotion(D_01D01408, 0x80);
     } else if (t == 0x1E) {
-        func_001CE050(D_01D01408, 0x81);
+        MsEffectSetMotion(D_01D01408, 0x81);
     }
 
-    func_0026BEB0(rotMtx, D_01D01420);
-    func_002DCE38(D_01D01490, D_01D014D0, rotMtx);
+    pppGetRotMatrixZ(rotMtx, D_01D01420);
+    sceVu0MulMatrix(D_01D01490, D_01D014D0, rotMtx);
     vec40[0] = vec40[2] = 0.0f;
     vec40[1] = D_01D01510;
     vec40[3] = 1.0f;
-    func_002DCE08(vec40, D_01D01490, vec40);
+    sceVu0ApplyMatrix(vec40, D_01D01490, vec40);
     vec40[1] -= D_01D01510;
-    func_002DD068(D_01D01490[0], D_01D01490[0], 0.01f);
-    func_002DD068(D_01D01490[1], D_01D01490[1], 0.01f);
-    func_002DD068(D_01D01490[2], D_01D01490[2], 0.01f);
+    sceVu0ScaleVector(D_01D01490[0], D_01D01490[0], 0.01f);
+    sceVu0ScaleVector(D_01D01490[1], D_01D01490[1], 0.01f);
+    sceVu0ScaleVector(D_01D01490[2], D_01D01490[2], 0.01f);
 
     if (t < 0x1E) {
         f = (float)t;
@@ -100,13 +100,13 @@ int ovl_09227_09a8(void)
         p2 = vec60;
         p0 = vec50;
     do_lerp:
-        func_002DCFF8(p0, p1, p2, f);
+        sceVu0InterVector(p0, p1, p2, f);
     }
 
     if (vec50[1] > D_01D01440[1]) {
         vec50[1] = D_01D01440[1];
     } else if (D_01D0141C == -1) {
-        D_01D0141C = func_001108B8((struct Chr *)D_01D01410, 0);
+        D_01D0141C = Ch_SetShadowMode((struct Chr *)D_01D01410, 0);
     }
 
     D_01D01490[3][0] = vec50[0] + vec40[0];

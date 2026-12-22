@@ -1092,7 +1092,7 @@ done:
 }
 
 
-void *func_002B2F30(u8 *p, u32 col, u8 a2, u8 a3);
+void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3);
 
 void opp_flash(ScriptThread *o, OpusPool *b)
 {
@@ -1112,11 +1112,11 @@ void opp_flash(ScriptThread *o, OpusPool *b)
                      : "=r"(rgba)
                      : "r"(t)
                      : "$2", "memory");
-    b->packetCursor = func_002B2F30(b->packetCursor, rgba, t->a8.ub[0], t->a8.ub[1]);
+    b->packetCursor = op_flash_ot(b->packetCursor, rgba, t->a8.ub[0], t->a8.ub[1]);
 }
 
 void op_unit_m(float *m);
-void func_002B2AD8(OpChain10 *pkt, int qwc, int prio, int unused);
+void op_packet_add_ot_model(OpChain10 *pkt, int qwc, int prio, int unused);
 
 /* DEBT(ORDER): empty asm statement, a scheduling barrier */
 #define DTT_SEQ() __asm__("")
@@ -1247,13 +1247,13 @@ void opp_dtt(ScriptThread *th, OpusPool *b)
             w->scissor = q50;
             q40 = g->xyoffset.ad.data;
             w->xyoffset = q40;
-            func_002830A0(wa);
+            KeHaze_InitDrawRegs(wa);
         }
     }
-    if (func_002832F0(w)) {
+    if (KeHaze_MkGifPk(w)) {
         u8 *e = w->out;
         b->packetCursor = e;
-        func_002B2AD8((OpChain10 *)pkt, (s32)(e - pkt) >> 4, w->depth / 0x3000, 0);
+        op_packet_add_ot_model((OpChain10 *)pkt, (s32)(e - pkt) >> 4, w->depth / 0x3000, 0);
     }
 }
 

@@ -85,7 +85,7 @@ void func_01B050D8(SceneTask_09558_50d8 *a0) {
 loop:
     switch (fp->state) {
     case 0:
-        func_0014D3F0(7, 0, func_002B49A0(D_01B007A8, 5, 0));
+        TkSetVibrateStream(7, 0, func_002B49A0(D_01B007A8, 5, 0));
         {
             void **p = a10.p;
             CharacterNode *character = &fp->character;

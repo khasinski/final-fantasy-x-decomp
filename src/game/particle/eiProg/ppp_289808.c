@@ -264,7 +264,7 @@ void pppKeShpTailPht(ScriptWork *base, TailHazeKey *arg, T6_PrEnt *ctx)
 
 
 void sceVu0ApplyMatrix(void *, void *, void *);
-void func_002B2AD8(void *, u32, int, int);
+void op_packet_add_ot_model(void *, u32, int, int);
 
 static inline void hazeSelectFrame(KeHazeArg *haze, SgDBuffDc *dbuf, s32 index)
 {
@@ -457,9 +457,9 @@ void pppKeShpTailPhtDraw(ScriptWork *base, TailHazeKey *ev, T6_PrEnt *ctx)
         g_pppPacketPtr = p;
         wk.ctx.width = wk.sx * t * r;
         wk.ctx.height = wk.sy * t * r;
-        func_002830A0(&wk.ctx);
-        if (func_002832F0(&wk.ctx) != 0) {
-            func_002B2AD8(g_pppPacketPtr, (u32)(wk.ctx.out - (u8 *)g_pppPacketPtr) >> 4, wk.ctx.depth / 0x3000, 0);
+        KeHaze_InitDrawRegs(&wk.ctx);
+        if (KeHaze_MkGifPk(&wk.ctx) != 0) {
+            op_packet_add_ot_model(g_pppPacketPtr, (u32)(wk.ctx.out - (u8 *)g_pppPacketPtr) >> 4, wk.ctx.depth / 0x3000, 0);
             g_pppPacketPtr = wk.ctx.out;
         }
     skip:
@@ -607,12 +607,12 @@ void KeHaze_Draw(ScriptWork *base, HazeKey *arg, T6_PrEnt *ctx)
     hazeSelectFrame(&sp, dbuf, dbIdx + arg->bufferOffset);
     sceVu0ApplyMatrix(sp.offset, w2, sp.offset);
     hazeSetFlags(&sp, arg->flags);
-    func_002830A0(&sp);
-    if (func_002832F0(&sp) != 0) {
+    KeHaze_InitDrawRegs(&sp);
+    if (KeHaze_MkGifPk(&sp) != 0) {
         if (arg->flags & 2) {
-            func_002B2A28((OpChain10 *)g_pppPacketPtr, (u32)(sp.out - (u8 *)g_pppPacketPtr) >> 4, 4, 0);
+            op_packet_add_wot((OpChain10 *)g_pppPacketPtr, (u32)(sp.out - (u8 *)g_pppPacketPtr) >> 4, 4, 0);
         } else {
-            func_002B2AD8(g_pppPacketPtr, (u32)(sp.out - (u8 *)g_pppPacketPtr) >> 4, sp.depth / 0x3000, 0);
+            op_packet_add_ot_model(g_pppPacketPtr, (u32)(sp.out - (u8 *)g_pppPacketPtr) >> 4, sp.depth / 0x3000, 0);
         }
         g_pppPacketPtr = sp.out;
     }

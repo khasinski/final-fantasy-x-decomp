@@ -35,7 +35,7 @@ void func_01B1B6A8(OuterObj *a0);
 void func_01B1B7C0(TrackVal *a0, u32 a1);
 void func_01B1B820(TrackVal *a0, u32 a1);
 void func_01B1B880(float (*mtx)[4], void *vec);
-float func_00110AF0(void *a0);
+float Ch_GetDataScale(void *a0);
 
 void func_01B1B280(register OuterObj *a0)
 {
@@ -53,24 +53,24 @@ void func_01B1B280(register OuterObj *a0)
     func_01B1B7C0(p->p140, a0->b05);
     func_01B1B820(p->p148, a0->b05);
     func_01B1B7C0(p->p144, a0->b05);
-    func_001072F8(p->p150, p->p154, mtx10);
+    Ch_ElemGetMatrix(p->p150, p->p154, mtx10);
     func_01B1B880(p->mtx60, p->p148->vec20);
-    func_002DD068(vec90, p->p144->vec20, p->p144->f2C * 1000.0f);
-    func_002DD068(p->mtx20[0], p->mtx60[0], vec90[0]);
-    func_002DD068(p->mtx20[1], p->mtx60[1], vec90[1]);
-    func_002DD068(p->mtx20[2], p->mtx60[2], vec90[2]);
-    func_002DD0B0(p->mtx20[3], p->p140->vec20);
+    sceVu0ScaleVector(vec90, p->p144->vec20, p->p144->f2C * 1000.0f);
+    sceVu0ScaleVector(p->mtx20[0], p->mtx60[0], vec90[0]);
+    sceVu0ScaleVector(p->mtx20[1], p->mtx60[1], vec90[1]);
+    sceVu0ScaleVector(p->mtx20[2], p->mtx60[2], vec90[2]);
+    sceVu0CopyVector(p->mtx20[3], p->p140->vec20);
     p->f120[0] = p->p148->vec20[0];
     p->f120[1] = p->p148->vec20[1];
     p->f120[2] = p->p148->vec20[2];
-    func_002DD0B0(p->vec130, p->p144->vec20);
-    p->f13C *= func_00110AF0(p->p150);
-    func_002DCEC8(mtx50[0], mtx10[0]);
-    func_002DCEC8(mtx50[1], mtx10[1]);
-    func_002DCEC8(mtx50[2], mtx10[2]);
+    sceVu0CopyVector(p->vec130, p->p144->vec20);
+    p->f13C *= Ch_GetDataScale(p->p150);
+    sceVu0Normalize(mtx50[0], mtx10[0]);
+    sceVu0Normalize(mtx50[1], mtx10[1]);
+    sceVu0Normalize(mtx50[2], mtx10[2]);
     mtx50[3][0] = mtx50[3][1] = mtx50[3][2] = 0.0f;
     mtx50[3][3] = 1.0f;
-    func_002DCE38(p->mtxE0, mtx50, p->mtx60);
-    func_002DCE38(p->mtxA0, mtx10, p->mtx20);
-    func_002DCE08(p->mtxA0[3], mtx10, p->mtx20[3]);
+    sceVu0MulMatrix(p->mtxE0, mtx50, p->mtx60);
+    sceVu0MulMatrix(p->mtxA0, mtx10, p->mtx20);
+    sceVu0ApplyMatrix(p->mtxA0[3], mtx10, p->mtx20[3]);
 }

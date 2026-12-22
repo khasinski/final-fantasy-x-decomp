@@ -134,8 +134,8 @@ void ovl_09479_0cb8(void)
     P8Task *t;
 
     func_01B012D0(0, &v40, 0);
-    func_002DD128(mat);
-    func_002DD318(mat, mat, func_01B011A8(0));
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixY(mat, mat, func_01B011A8(0));
     copy_vec(&v50, &v40);
     dst = D_01B04FD0;
     copy_vec(dst, &v40);
@@ -143,7 +143,7 @@ void ovl_09479_0cb8(void)
 
     src = D_01B005E0;
     for (i = 0; i < 3; i++) {
-        func_002DCE08(&v70, mat, src);
+        sceVu0ApplyMatrix(&v70, mat, src);
         dst++;
         __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                          "lqc2     $vf2, 0(%1)\n"

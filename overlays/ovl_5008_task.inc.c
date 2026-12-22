@@ -85,7 +85,7 @@ void OVL_5008_TASK_FUNC(TaskCtx5008 *s7) {
         s6->f2C98 += (1.0f / 30.0f);
         if (s6->f2C98 >= s6->f2C9C) {
             if (s6->f2C94 >= 5) {
-                func_001C5E90((int)g_sym_0680, -5, 0);
+                MsSetDamage((int)g_sym_0680, -5, 0);
             }
             if (s6->f460[s6->f2C94][3] > 0.0f) {
                 Obj5008 *b30;
@@ -94,7 +94,7 @@ void OVL_5008_TASK_FUNC(TaskCtx5008 *s7) {
                 msg[1] = g_sym_0a78;
                 fn_01b10348(msg);
 
-                func_002DD0B0(BASE30(s6, s6->f2C94)->f27A0[0].vec20, s6->f460[s6->f2C94]);
+                sceVu0CopyVector(BASE30(s6, s6->f2C94)->f27A0[0].vec20, s6->f460[s6->f2C94]);
                 BASE30(s6, s6->f2C94)->f27A0[0].vec20[3] = 1.0f;
 
                 msg[0] = &BASE30(s6, s6->f2C94)->fEA0[0];
@@ -106,7 +106,7 @@ void OVL_5008_TASK_FUNC(TaskCtx5008 *s7) {
                 BASE30(s6, s6->f2C94)->fEA0[0].vec20[2] = 1.0f;
 
                 if (g_sym_11e0 == state) {
-                    float f = func_001ACED8() - 1.0f;
+                    float f = frnd() - 1.0f;
                     register s32 idx __asm__("$3") = s6->f2C94; /* DEBT(REG): pin to match ee-gcc register allocation */
                     float c1 = 0.4f;
                     float c2 = 0.2f;
@@ -152,7 +152,7 @@ void OVL_5008_TASK_FUNC(TaskCtx5008 *s7) {
                     s32 idx;
 
                     BASE30(s6, s6->f2C94)->f27A0[0].vec20[1] -= 1.0f;
-                    f = (func_001ACED8() - 1.0f) * 0.2f + 0.1f;
+                    f = (frnd() - 1.0f) * 0.2f + 0.1f;
                     idx = s6->f2C94;
 
                     b30_2 = BASE30(s6, idx);

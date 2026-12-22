@@ -60,7 +60,7 @@ void func_01B05B10(void *a0, void *a1, void *a2, int a3);
 extern void func_01B034F8(int, P8Motion *, const P8MotCmd *);
 P8Task *func_01B040D0(P8TaskFn fn);
 void func_01B04298(P8Task *t);
-void *func_001038F8(void);
+void *Sg_PacketGetPtr(void);
 extern int func_01B035B0(P8Motion *);
 float func_01B019E8(int a0);
 P8PObj *func_01B04430(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
@@ -68,7 +68,7 @@ void func_01B01B10(int a0, void *a1, int a2);
 void func_01B02F00(void *a0);
 int func_01B04510(P8PppMgr *a0, void *a1);
 int func_01B018C0(int a0);
-void func_001CE2F0(int a0, int a1);
+void MsEffectEndMotion(int a0, int a1);
 void func_01B031E0(void *a0, void *a1);
 u8 *func_002B7B20(void *a0, OpMdDrawReq *a1);
 void func_01B04150(P8Task *a0);
@@ -124,7 +124,7 @@ void func_01B00988(void)
     OverlayDraw *p = &D_01B061D0;
 
     p->flags = 0x80;
-    p->packetStart = func_001038F8();
+    p->packetStart = Sg_PacketGetPtr();
     p->drawIdHi = 0x80;
     p->red = 0x80;
     p->green = 0x80;
@@ -225,7 +225,7 @@ void func_01B00CF8(P8Task *a0)
 
     if (r1 == 1 && r0 == 1) {
         for (i = 0; i < D_01B003B0[1]; i++) {
-            func_001CE2F0(func_01B018C0(i), 0);
+            MsEffectEndMotion(func_01B018C0(i), 0);
         }
         a0->arg.value = 3;
         a0->top->fn = func_01B00788;
@@ -241,8 +241,8 @@ void func_01B00DD0(void *a0, u8 a1)
     OpMdDrawReq *p;
 
     func_01B031E0(m1, m2);
-    func_002DCE38(m0, m2, a0);
-    func_002DCE38(m0, m1, m0);
+    sceVu0MulMatrix(m0, m2, a0);
+    sceVu0MulMatrix(m0, m1, m0);
     p = mdcRequest(&D_01B061D0);
     p->color.channel[3] = a1;
     p->packet = D_01B06330;
@@ -283,9 +283,9 @@ void func_01B00ED0(P8Task *a0)
     p->rot[1] = func_01B019E8(-1);
     p->rot[2] = 0.0f;
     p->rot[3] = 0.0f;
-    p->rvel[0] = func_002B3DB0(0.1f);
-    p->rvel[1] = func_002B3DB0(0.1f);
-    p->rvel[2] = func_002B3DB0(0.1f);
+    p->rvel[0] = op_random(0.1f);
+    p->rvel[1] = op_random(0.1f);
+    p->rvel[2] = op_random(0.1f);
     p->rvel[3] = 0.0f;
 
     func_01B01B10(-1, p->pos, 0);
@@ -301,7 +301,7 @@ void func_01B00ED0(P8Task *a0)
 
     p->pos[1] -= 22.0f;
     {
-        float ry = rot[1] + func_002B3DB0(0.15f);
+        float ry = rot[1] + op_random(0.15f);
         if (ry > 3.1415927f) {
             ry -= 6.2831855f;
         } else if (ry < -3.1415927f) {
@@ -310,14 +310,14 @@ void func_01B00ED0(P8Task *a0)
         rot[1] = ry;
     }
 
-    v[0] = func_002B3DB0(0.15f) + 3.6f;
+    v[0] = op_random(0.15f) + 3.6f;
     v[2] = 0.0f;
-    func_002DD128(m);
-    func_002DD318(m, m, rot[1]);
-    func_002DCE08(v, m, v);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixY(m, m, rot[1]);
+    sceVu0ApplyMatrix(v, m, v);
 
     p->vel[0] = v[0];
-    p->vel[1] = -func_002B3DF8(1.0f);
+    p->vel[1] = -op_random_p(1.0f);
     p->vel[2] = v[2];
     p->vel[3] = 0.0f;
     p->grav = 0.0f;
@@ -325,7 +325,7 @@ void func_01B00ED0(P8Task *a0)
     p->floorY = 0.0f;
     p->drag = 0.85f;
     p->bounce = 0.6f;
-    p->jitter = func_002B3DF8(2.0f);
+    p->jitter = op_random_p(2.0f);
     p->active = 0x14;
     p->state = 0;
 }
@@ -350,7 +350,7 @@ void func_01B01140(P8Task *task)
     int i;
     float *mat3;
 
-    func_002DD128(base);
+    sceVu0UnitMatrix(base);
     mat3 = &mat[12];
     base[10] = 0.4f;
     base[5] = 0.4f;
@@ -397,14 +397,14 @@ void func_01B01140(P8Task *task)
                     double dj = p->jitter;
                     if (dj < 0.0) dj = -dj;
                     if (dj > 0.01) {
-                        p->vel[0] += func_002B3DB0(p->jitter);
-                        p->vel[2] += func_002B3DB0(p->jitter);
+                        p->vel[0] += op_random(p->jitter);
+                        p->vel[2] += op_random(p->jitter);
                         p->jitter *= 0.5f;
                     }
                 }
-                p->rvel[0] = func_002B3DB0(0.47123894f);
-                p->rvel[1] = func_002B3DB0(0.47123894f);
-                p->rvel[2] = func_002B3DB0(0.47123894f);
+                p->rvel[0] = op_random(0.47123894f);
+                p->rvel[1] = op_random(0.47123894f);
+                p->rvel[2] = op_random(0.47123894f);
                 p->vel[1] = -nvy * p->bounce;
                 {
                     double dv = p->vel[1];
@@ -421,9 +421,9 @@ void func_01B01140(P8Task *task)
             }
         }
 
-        func_002DD270(mat, base, p->rot[0]);
-        func_002DD318(mat, mat, p->rot[1]);
-        func_002DD1C8(mat, mat, p->rot[2]);
+        sceVu0RotMatrixX(mat, base, p->rot[0]);
+        sceVu0RotMatrixY(mat, mat, p->rot[1]);
+        sceVu0RotMatrixZ(mat, mat, p->rot[2]);
         __asm__ volatile("lq       $7, 0(%1)\n"
                          "sq       $7, 0(%2)"
                          :

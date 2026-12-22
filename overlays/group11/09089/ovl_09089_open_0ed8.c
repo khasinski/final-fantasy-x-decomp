@@ -25,15 +25,15 @@ int func_01B00ED8(Slot80 *o)
     } else {
         func_01B00D60(mtx, D_01B008B4, D_01B005D4, o->pose.scale[0]);
     }
-    func_002DD0C0(D_006A3930, mtx);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B005F8;
+    sceVu0CopyMatrix(g_pppWorldMatrix, mtx);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B005F8;
     if (func_00267FA0(o, PARTICLE_STEP_CALLBACKS) != 0) {
-        D_006A3924 = &D_01B005F8;
+        g_PppCurrentHeapMgr = &D_01B005F8;
         func_00267530(o);
-        D_006A3924 = &D_01B005F8;
-        func_00267658(o, 0x1000, D_01B005F4->parts[13], 1);
+        g_PppCurrentHeapMgr = &D_01B005F8;
+        _pppStartPart(o, 0x1000, D_01B005F4->parts[13], 1);
     }
     return 1;
 }

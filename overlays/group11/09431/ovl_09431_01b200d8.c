@@ -103,12 +103,12 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
             anim = &node->anim[step_flag];
             for (i = 0; i < limit; i++) {
                 EgoLzr *p;
-                float r = func_001ACED8();
+                float r = frnd();
                 p = (EgoLzr *)((u8 *)node + ((prev + i) << 4));
                 p->pos[0].x = r * 6.0f + -9.0f;
-                p->pos[0].y = func_001ACED8() * 6.0f + -12.0f;
-                p->pos[0].z = func_001ACED8() * 6.0f + -9.0f;
-                p->pos[0].w = func_001ACED8() * 0.15f + 0.08999999f;
+                p->pos[0].y = frnd() * 6.0f + -12.0f;
+                p->pos[0].z = frnd() * 6.0f + -9.0f;
+                p->pos[0].w = frnd() * 0.15f + 0.08999999f;
                 anim->frame = 0;
                 anim->timer = (512 / limit) * i;
                 anim++;
@@ -151,13 +151,13 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
                 EgoLzr *p;
                 float scale;
                 if (i + 1 == req.count) {
-                    func_002DD038(&dir, &req.samples[i] - 1, &req.samples[i]);
+                    sceVu0SubVector(&dir, &req.samples[i] - 1, &req.samples[i]);
                 } else {
-                    func_002DD038(&dir, &req.samples[i], &req.samples[i] + 1);
+                    sceVu0SubVector(&dir, &req.samples[i], &req.samples[i] + 1);
                 }
                 p = (EgoLzr *)((u8 *)node + (i << 4));
-                func_002DCEC8(&dir, &dir);
-                func_002DD068(&dir, &dir, 4.0f);
+                sceVu0Normalize(&dir, &dir);
+                sceVu0ScaleVector(&dir, &dir, 4.0f);
                 p->pos[0].x += dir.x;
                 p->pos[0].y += dir.y;
                 p->pos[0].z += dir.z;
@@ -167,17 +167,17 @@ static __inline__ void update_particles(Visit_09431_01b200d8 *ctx)
                 if (sample->w <= 0.0f) {
                     sample->w = 0.0f;
                 }
-                func_002DD0B0(&vec192, sample);
+                sceVu0CopyVector(&vec192, sample);
                 scale = p->pos[0].w;
                 mat[2][2] = scale;
                 mat[1][1] = scale;
                 mat[0][0] = scale;
-                func_002DD020(&vec176, &vec192, &node->pos[i]);
+                sceVu0AddVector(&vec176, &vec192, &node->pos[i]);
                 vec176.w = 1.0f;
-                func_002DCE08(mat[3], D_01B00A30, &vec176);
+                sceVu0ApplyMatrix(mat[3], D_01B00A30, &vec176);
                 mat[3][2] -= 10.0f;
-                func_002DCE38(dst_mat, D_01B00A70, mat);
-                sprite.packet = func_002CD590((u8 *)sheet + entry->offset, &sprite);
+                sceVu0MulMatrix(dst_mat, D_01B00A70, mat);
+                sprite.packet = op_shape_draw((u8 *)sheet + entry->offset, &sprite);
                 /* DEBT(ORDER): Keep the sheet live through submission of the transformed point. */
                 __asm__("" : "+r"(sheet));
                 anim->timer += step_flag << 9;

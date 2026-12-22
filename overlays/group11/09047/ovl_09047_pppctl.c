@@ -35,7 +35,7 @@ void func_01B0ABA8(register EgoPartColArg *a)
     obj->startColor.y = obj->particle.scale[1] * k;
     obj->startColor.z = obj->particle.scale[2] * k;
     obj->startColor.w = obj->particle.scale[3] * k;
-    func_002DD0B0(&obj->targetColor, a->v);
+    sceVu0CopyVector(&obj->targetColor, a->v);
     obj->remaining = obj->duration = a->time;
     obj->flags |= 1;
 }

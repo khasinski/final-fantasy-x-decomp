@@ -162,7 +162,7 @@ int AtelGetHyoukaMenuEnable(void) {
     return enable;
 }
 
-void func_001493C8(int v)
+void AtelDebugSetHyoukaMenuDisable(int v)
 {
     EvGameState *old;
     int on;

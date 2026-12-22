@@ -620,7 +620,7 @@ void op_rot_m_y_apply(void *a, void *b, float angle)
     op_apply_m_w1((Vec4 *)a, (Vec4 *)m, (Vec4 *)b);
 }
 
-void func_002B64B0(void *a, void *origin, void *target, float angle)
+void op_point_mirror_rot_y(void *a, void *origin, void *target, float angle)
 {
     int tmp[4];
     int save[8];

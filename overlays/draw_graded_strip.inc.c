@@ -29,11 +29,11 @@ typedef struct {
 extern u8 STRIP_HEADER[] __attribute__((aligned(16)));
 extern void *D_01B00048;
 extern Matrix D_01B00980, D_01B00A00, D_01B009C0, D_01B008D0;
-extern u32 D_00303550;
+extern u32 g_SgPacketPtr;
 extern void QUERY_TRAIL(TrailQuery *);
-extern float func_001ACED8(void);
-extern void func_002DD020(void *, void *, void *), func_002DD038(void *, void *, void *),
-    func_002DCEC8(void *, void *);
+extern float frnd(void);
+extern void sceVu0AddVector(void *, void *, void *), sceVu0SubVector(void *, void *, void *),
+    sceVu0Normalize(void *, void *);
 extern void *op1_md_draw(TrailHeader *, Draw *);
 
 static inline void build_strip(Strip *s) {
@@ -80,19 +80,19 @@ static inline void build_strip(Strip *s) {
     header->vna = 0;
     header->pc = 1;
     header->vc = 10;
-    func_002DD0C0(view, s->projection);
+    sceVu0CopyMatrix(view, s->projection);
     source.x = s->tip[0];
     source.y = s->tip[1];
     source.z = s->tip[2];
     source.w = 1.0f;
-    func_002DCE08(&start, view, &source);
+    sceVu0ApplyMatrix(&start, view, &source);
     source.x = s->last[0];
     source.y = s->last[1];
     source.z = s->last[2];
     source.w = 1.0f;
-    func_002DCE08(&delta, view, &source);
-    func_002DD038(&delta, &delta, &start);
-    func_002DCEC8(&inner, &delta);
+    sceVu0ApplyMatrix(&delta, view, &source);
+    sceVu0SubVector(&delta, &delta, &start);
+    sceVu0Normalize(&inner, &delta);
     t = inner.x;
     inner.x = inner.y * s->width;
     c0p = channels[0];
@@ -120,8 +120,8 @@ static inline void build_strip(Strip *s) {
     __asm__ volatile("vftoi0.xyzw $vf30, $vf30");
     __asm__ volatile("sqc2 $vf30, 0(%0)" : : "r"(c2p) : "memory");
     t = 0.0f;
-    func_002DD068(&center, &delta, t);
-    func_002DD020(&center, &center, &start);
+    sceVu0ScaleVector(&center, &delta, t);
+    sceVu0AddVector(&center, &center, &start);
     primitive->flag = 0;
     primitive->ptype = 4;
     primitive->pc = 4;
@@ -139,15 +139,15 @@ static inline void build_strip(Strip *s) {
     rowB[1] = c1;
     rowB[3] = c1;
     rowB[4] = c0;
-    func_002DD020(&previous[0], &center, &outer);
+    sceVu0AddVector(&previous[0], &center, &outer);
     previous[0].w = 1.0f;
-    func_002DD020(&previous[1], &center, &inner);
+    sceVu0AddVector(&previous[1], &center, &inner);
     previous[1].w = 1.0f;
-    func_002DD0B0(&previous[2], &center);
+    sceVu0CopyVector(&previous[2], &center);
     previous[2].w = 1.0f;
-    func_002DD038(&previous[3], &center, &inner);
+    sceVu0SubVector(&previous[3], &center, &inner);
     previous[3].w = 1.0f;
-    func_002DD038(&previous[4], &center, &outer);
+    sceVu0SubVector(&previous[4], &center, &outer);
     previous[4].w = 1.0f;
     ((u_long128 *)vertices)[0] = ((u_long128 *)previous)[0];
     ((u_long128 *)vertices)[1] = ((u_long128 *)previous)[1];
@@ -159,17 +159,17 @@ static inline void build_strip(Strip *s) {
     row = 0;
     while (1) {
         t += step;
-        func_002DD068(&center, &delta, t);
-        func_002DD020(&center, &center, &start);
-        func_002DD020(&next[0], &center, &outer);
+        sceVu0ScaleVector(&center, &delta, t);
+        sceVu0AddVector(&center, &center, &start);
+        sceVu0AddVector(&next[0], &center, &outer);
         next[0].w = 1.0f;
-        func_002DD020(&next[1], &center, &inner);
+        sceVu0AddVector(&next[1], &center, &inner);
         next[1].w = 1.0f;
-        func_002DD0B0(&next[2], &center);
+        sceVu0CopyVector(&next[2], &center);
         next[2].w = 1.0f;
-        func_002DD038(&next[3], &center, &inner);
+        sceVu0SubVector(&next[3], &center, &inner);
         next[3].w = 1.0f;
-        func_002DD038(&next[4], &center, &outer);
+        sceVu0SubVector(&next[4], &center, &outer);
         ((u_long128 *)vertices)[0] = ((u_long128 *)next)[0];
         quad[0].colors[0] = rowA[0];
         ((u_long128 *)vertices)[1] = ((u_long128 *)next)[1];
@@ -244,10 +244,10 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     }
     q.ring = &e->trail->ring;
     QUERY_TRAIL(&q);
-    func_002DD0B0(&last, (EgoFloat4 *)q.points[1] + q.count[1] - 1);
+    sceVu0CopyVector(&last, (EgoFloat4 *)q.points[1] + q.count[1] - 1);
     last.w = 1.0f;
-    func_002DD0B0(&tip, e->tip->world[3]);
-    func_002DCE38(world, D_01B00A00, trailWorldMatrix(e));
+    sceVu0CopyVector(&tip, e->tip->world[3]);
+    sceVu0MulMatrix(world, D_01B00A00, trailWorldMatrix(e));
     opacity = e->stripOpacity;
     colors[1].w = opacity * 0.1875f;
     strip.colors[0] = &colors[0];
@@ -266,7 +266,7 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     colors[2].x = 0;
     strip.colors[2] = &colors[2];
     strip.projection = &D_01B00980;
-    width = (func_001ACED8() - 1.0f) * 0.3f + 0.1f;
+    width = (frnd() - 1.0f) * 0.3f + 0.1f;
     strip.width = width;
     strip.tip[0] = tip.x;
     strip.tip[1] = tip.y;
@@ -286,7 +286,7 @@ void DRAW_GRADED_STRIP(void *node, void *unused) {
     draw.data = (u8 *)header + header->na;
     draw.zero40 = 0;
     draw.matrix[0] = D_01B009C0;
-    draw.context = D_00303550;
+    draw.context = g_SgPacketPtr;
     draw.matrix44 = D_01B009C0;
     draw.matrix[1] = D_01B009C0;
     draw.rgba = 0x80808080;

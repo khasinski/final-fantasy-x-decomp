@@ -30,7 +30,7 @@ extern Ovl09715Ctx g_ovl_ctx;
 
 extern void fn_ovl_2758(void *, void *);
 extern float fn_ovl_5510(void);
-extern void func_00117E28(int);
+extern void Sg_FadeInW(int);
 extern int fn_ovl_39a8(void *, void *, int, int, float, int, int);
 extern void fn_ovl_0920(void *arg0, void *arg1);
 extern void fn_ovl_3e78(void *);
@@ -43,12 +43,12 @@ void ovl_09715_0b20(Ovl09715Ctx *ctx)
     float s;
 
     fn_ovl_2758(mat0, mat1);
-    func_002DCF48(ctx->mat80, mat1);
+    sceVu0InversMatrix(ctx->mat80, mat1);
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 5.0f;
     v.w = 1.0f;
-    func_002DCE08(&ctx->posD0, ctx->mat80, &v);
+    sceVu0ApplyMatrix(&ctx->posD0, ctx->mat80, &v);
     ctx->posD0.w = 1.0f;
     s = fn_ovl_5510() * 0.003f;
     ctx->f6C = s;
@@ -61,7 +61,7 @@ void ovl_09715_0bd0(void)
 {
     Ovl09715Ctx *ctx;
 
-    func_00117E28(1);
+    Sg_FadeInW(1);
     ctx = &g_ovl_ctx;
     fn_ovl_39a8(g_ovl_mgr, ctx, 0, 30, 0.003f, 0, 0);
     ctx->fn104 = (void *)ovl_09715_0b20;

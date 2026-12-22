@@ -200,7 +200,7 @@ void set_movie_matrix_sub(S58FE54 *a)
 float func_002E8AB0(float);
 void sceVu0ViewScreenMatrix(float *, float, float, float, float, float, float, float, float, float);
 
-void func_00254730(float *a0, int a1, int a2, S58FE54 *a3)
+void set_movie_camera_data(float *a0, int a1, int a2, S58FE54 *a3)
 {
     MsScreen *scr = &ms_screen[0];
     float f20 = (float)a1;

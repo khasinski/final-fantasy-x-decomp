@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern void func_01B0A8C8(void *);
-extern s32 func_00110B78(void *);
-extern void func_00110B80(void *, s32);
+extern s32 Ch_EffectGetEffectLevel(void *);
+extern void Ch_EffectSetEffectLevel(void *, s32);
 extern void func_01B089A0(void *, void *);
 extern void func_01B087E0(void *, void *);
 extern void func_01B08250(void *, void *);
@@ -13,7 +13,7 @@ extern void func_01B09230(void *);
 extern void func_01B09488(void *);
 extern void func_01B100E0(void *);
 extern void func_01B100A8(void *);
-extern void func_00117E08(s32);
+extern void Sg_FadeOutW(s32);
 extern void func_01B10AA8(void *);
 extern void func_01B109A0(void *);
 extern void func_01B0AA70(void *);
@@ -98,7 +98,7 @@ retry:
             func_01B0A8C8(p);
 
             *(s32 *)(s + 0x59E0) = 1;
-            func_00110B80(*(void **)(s + 0x59C8), func_00110B78(*(void **)(s + 0x59C8)) & ~0x30);
+            Ch_EffectSetEffectLevel(*(void **)(s + 0x59C8), Ch_EffectGetEffectLevel(*(void **)(s + 0x59C8)) & ~0x30);
             func_01B089A0(s + 0x600, s2);
             func_01B087E0(s + 0x20, s2);
             func_01B08250(s + 0x630, s3);
@@ -144,7 +144,7 @@ retry:
                 {
                     float *vp = vec;
                     __asm__("" :  : "r"(vp)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                    func_002DCE08(s + 0x5DA0, mat, vp);
+                    sceVu0ApplyMatrix(s + 0x5DA0, mat, vp);
                 }
             }
 
@@ -236,8 +236,8 @@ retry:
             break;
         case 11:
             if (*(s32 *)(s + 0x1C) == 0) {
-                func_00117E08(90);
-                func_00110B80(*(void **)(s + 0x59C8), 0);
+                Sg_FadeOutW(90);
+                Ch_EffectSetEffectLevel(*(void **)(s + 0x59C8), 0);
                 *(s32 *)(s + 0x1C) = 60;
                 (*(u32 *)(s + 0x18))++;
             }

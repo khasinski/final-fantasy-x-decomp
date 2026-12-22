@@ -34,7 +34,7 @@ void func_01B0F2D8(void *arg0, void *arg1)
         return;
     }
 
-    D_006A3924 = D_01B1EB50;
+    g_PppCurrentHeapMgr = D_01B1EB50;
     func_01B0B488();
 
     ctx.node = D_01B00D30;

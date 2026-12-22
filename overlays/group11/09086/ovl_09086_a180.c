@@ -4,8 +4,8 @@
 
 extern EgoClass D_01B057B0; /* EgoCamMat */
 extern void func_01B0A740(void *);
-extern void func_001D9F08(int);
-extern int func_001A6738(int);
+extern void MsBattleSpecialCameraPause(int);
+extern int MsCameraGetID(int);
 
 typedef struct {
     EgoNode node;        /* 0x000 */
@@ -142,8 +142,8 @@ void func_01B0A180(ArgA180 *a0)
         s0->w164 = w24;
         s0->w16C = w20;
     }
-    func_001D9F08(1);
-    s0->w174 = func_001A6738(0);
+    MsBattleSpecialCameraPause(1);
+    s0->w174 = MsCameraGetID(0);
 
     a0->obj->node.klass = &D_01B057B0;
 }

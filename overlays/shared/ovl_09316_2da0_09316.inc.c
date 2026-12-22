@@ -18,11 +18,11 @@ int SHARED_FN(void)
     a0.p00 = SHARED_S8;
     a0.p04 = 0;
     SHARED_S7(&a0);
-    func_002B4980(SHARED_S9);
+    op_oef2_set2(SHARED_S9);
     SHARED_S10 = P8ParticleConfig(SHARED_S9, 0);
-    func_002678E0(SHARED_S10, &D_01B00050);
-    func_00267A68(&SHARED_S11, SHARED_S10, SHARED_S12, 0x200000);
-    func_002D02E8(SHARED_S9, 0, 1000, 2);
+    _pppInitData(SHARED_S10, &D_01B00050);
+    pppInitEnv(&SHARED_S11, SHARED_S10, SHARED_S12, 0x200000);
+    op_oef2_tex_clut_cue_multi(SHARED_S9, 0, 1000, 2);
     func_002944B0(SHARED_S9, 0, 1000, 2);
     SHARED_S13(SHARED_S14);
     return 0;

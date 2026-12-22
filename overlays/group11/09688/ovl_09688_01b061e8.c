@@ -8,7 +8,7 @@ extern P9Vm D_01B0DC28;
 extern P8Motion D_01B0DC88;
 extern void *D_01B0DCB4;
 
-extern int func_001E4640(s32);
+extern int MsRestartMagicCamera(s32);
 extern void func_01B06418(void);
 extern void func_01B06678(void);
 extern s32 func_01B070D8(s32);
@@ -32,7 +32,7 @@ void func_01B061E8(P8Task *arg0) {
     case 1:
         func_01B0A730();
         if (func_01B0D370(&D_01B0DC28) == 1) {
-            func_001E4640(func_01B070D8(-1));
+            MsRestartMagicCamera(func_01B070D8(-1));
             func_01B06418();
             work->state = 2;
         }

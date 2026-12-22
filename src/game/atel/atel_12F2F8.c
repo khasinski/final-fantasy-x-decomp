@@ -5,7 +5,7 @@
 #include "ffx/atel_actor_table.h"
 #include "ffx/chr_gs_packet.h"
 
-void func_0012F2F8(Actor *a, void *b, ScriptCtx *c, s32 d)
+void Atel_MsgSelectStart(Actor *a, void *b, ScriptCtx *c, s32 d)
 {
     s32 saved0;
     s32 saved1;
@@ -41,7 +41,7 @@ void func_0012F2F8(Actor *a, void *b, ScriptCtx *c, s32 d)
     AtelPushStackInteger(a, c, value4);
     AtelPushStackInteger(a, c, value5);
     AtelPushStackInteger(a, c, saved1);
-    func_0012A1B8(a, b, c);
+    Native_0069_MsgSetInitialCancelChoice(a, b, c);
     AtelPushStackInteger(a, c, value4);
     AtelPushStackInteger(a, c, saved0 | 2);
     Native_006a_MsgOpen(a, b, c);
@@ -49,32 +49,32 @@ void func_0012F2F8(Actor *a, void *b, ScriptCtx *c, s32 d)
     Native_007d_MsgSelect(a, b, c);
 }
 
-void Native_013b_MsgShowWait(Actor *a, AtelOpState *b, ScriptCtx *c)
+void Native_013b_MsgChoice(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_0012F2F8(a, b, c, 0);
+    Atel_MsgSelectStart(a, b, c, 0);
 }
 
-s32 Native_013b_MsgShowWait_Poll(Actor *a, AtelOpState *op)
+s32 Native_013b_MsgChoice_Poll(Actor *a, AtelOpState *op)
 {
     return Native_007d_MsgSelect_Poll(a, op);
 }
 
-s32 Native_013b_MsgShowWait_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_013b_MsgChoice_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return Native_007d_MsgSelect_Result(a, op, ctx);
 }
 
-void Native_013c_MsgShowWaitEx(Actor *a, AtelOpState *b, ScriptCtx *c)
+void Native_013c_MsgChoiceEx(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_0012F2F8(a, b, c, 8);
+    Atel_MsgSelectStart(a, b, c, 8);
 }
 
-s32 Native_013c_MsgShowWaitEx_Poll(Actor *a, AtelOpState *op)
+s32 Native_013c_MsgChoiceEx_Poll(Actor *a, AtelOpState *op)
 {
     return Native_007d_MsgSelect_Poll(a, op);
 }
 
-s32 Native_013c_MsgShowWaitEx_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_013c_MsgChoiceEx_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     return Native_007d_MsgSelect_Result(a, op, ctx);
 }

@@ -53,9 +53,9 @@ extern void (*OVL_9190_ROT_FN)(void *, void *);
 extern u8 OVL_9190_DATA0[];
 extern u8 OVL_9190_DATA1[];
 extern void OVL_9190_HELPER(HelperArg *);
-extern void func_002DCE08(void *, void *, void *);
-extern void func_00282218(DrawParams *);
-extern void func_00282358(void *, void *, void *, void *, void *, unsigned long, unsigned long, void *);
+extern void sceVu0ApplyMatrix(void *, void *, void *);
+extern void KeThCp_Update(DrawParams *);
+extern void KeThCp_Draw(void *, void *, void *, void *, void *, unsigned long, unsigned long, void *);
 
 typedef struct {
     float v[4];
@@ -107,7 +107,7 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
         { \
             register u8 *mptr __asm__("$29") = (u8 *)mat; /* DEBT(REG): pin to match ee-gcc allocation */ \
             __asm__("" : "+r"(mptr)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */ \
-            func_002DCE08(mptr + 0x40, mptr, mptr + 0x40); \
+            sceVu0ApplyMatrix(mptr + 0x40, mptr, mptr + 0x40); \
         }
 
 #ifndef OVL_9190_ROT_AFTER_HELPER
@@ -146,8 +146,8 @@ void OVL_9190_FUNC(UpdateCtx *ctx)
             dp.a5 = dir.v;
             dp.a0 = n->data30;
         }
-        func_00282218(&dp);
+        KeThCp_Update(&dp);
 
-        func_00282358(n->data30, OVL_9190_DATA0, pair, n->p40, OVL_9190_DATA1, 0x48, 0x51801UL, n->f20);
+        KeThCp_Draw(n->data30, OVL_9190_DATA0, pair, n->p40, OVL_9190_DATA1, 0x48, 0x51801UL, n->f20);
     }
 }

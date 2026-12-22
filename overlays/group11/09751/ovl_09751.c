@@ -47,24 +47,24 @@ extern P51Ent D_01D01788;
 extern HeapCfg D_01D017B0;
 extern u8 D_01D12B90[];
 
-void func_0026BE48(void *mtx, int angle);
-void func_002DCE08(void *out, void *m, void *in);
+void pppGetRotMatrixY(void *mtx, int angle);
+void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void *func_001B4E58(int id);
-float func_001B6EA8(int id);
+float MsGetChrBtlDir(int id);
 int func_001CDAF8(int id);
 void func_001CDC58(int id, int v);
 void func_001CDDD8(int id);
-void func_001CE2F0(int h, int v);
-int func_001CE050_i(int h, int v) __asm__("func_001CE050");
-int func_001CE048(int id);
-int func_0029B830_i(int id) __asm__("func_0029B830");
-int func_00294B70(void *h, int a, int b);
+void MsEffectEndMotion(int h, int v);
+int func_001CE050_i(int h, int v) __asm__("MsEffectSetMotion");
+int MsGetEff2Chr(int id);
+int func_0029B830_i(int id) __asm__("op_et_cue_busy_check");
+int op_oef2_se_on(void *h, int a, int b);
 int func_002944B0(void *res, int a, int b, int c);
 void *func_002B49A0(void *res, int a, int b);
-void func_002B4980(void *res);
-int func_00116068(void);
-void func_00110BC8(void *h, int a, int b);
-float func_001ACED8(void);
+void op_oef2_set2(void *res);
+int Sg_GetCurExecFrames(void);
+void Ch_ModelSetHide(void *h, int a, int b);
+float frnd(void);
 
 P51Part *func_01B00698(P51Part *p, int n)
 {
@@ -86,8 +86,8 @@ void func_01B00728(void *res)
 {
     void **p0 = &D_01B00F44;
 
-    func_002B4980(res);
-    func_002D02E8(res, 0, 1000, 0x100);
+    op_oef2_set2(res);
+    op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     func_002944B0(res, 0, 1000, 0x100);
     *p0 = func_002B49A0(res, 6, 0);
 }
@@ -100,7 +100,7 @@ void func_01B00798(P51Ent *e, int chr)
     e->chr = chr;
     if (chr != 255) {
         e->hnd = func_001B4E58(e->chr);
-        v = (int)(func_001B6EA8(e->chr) * 32768.0f / 3.1415927f);
+        v = (int)(MsGetChrBtlDir(e->chr) * 32768.0f / 3.1415927f);
         e->a16 = v;
         e->a14 = v;
     }
@@ -119,7 +119,7 @@ void func_01B00850(P51Part *o, int id,
     float x, float y, float z, float rx, float ry, float rz,
     float sx, float sy, float sz)
 {
-    D_006A3924 = &D_01B00F48;
+    g_PppCurrentHeapMgr = &D_01B00F48;
     _pppStartPart((struct PppMngFull *)o, 0x1000, D_01D017B0.parts[id], 1);
     o->rotation[0] = (int)rx;
     o->rotation[1] = (int)ry;
@@ -140,9 +140,9 @@ void func_01B00960(P51Part *o)
 {
     if (o->enabled != 0) {
         pppSetMatrix(o);
-        func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-        func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-        D_006A3924 = &D_01B00F48;
+        sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+        sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+        g_PppCurrentHeapMgr = &D_01B00F48;
         if (_pppRunPart(o, PARTICLE_STEP_CALLBACKS) != 0) {
             o->enabled = 0;
         }
@@ -152,7 +152,7 @@ void func_01B00960(P51Part *o)
 int func_01B009F8(int eff_id)
 {
     D_01B00F40 = eff_id;
-    D_01D01784 = func_001CE048(eff_id);
+    D_01D01784 = MsGetEff2Chr(eff_id);
     func_01B00798(&D_01D01788, D_01D01784);
     D_01D01780 = 0;
     func_01B00728(D_01D12B90);
@@ -201,18 +201,18 @@ int func_01B00A98(void)
             return 0;
         }
     }
-    if (func_00116068() == 0) {
-        D_006A3BC4 = 1;
+    if (Sg_GetCurExecFrames() == 0) {
+        g_pppUpdatePaused = 1;
     } else {
-        D_006A3BC4 = 0;
+        g_pppUpdatePaused = 0;
     }
-    if (D_006A3BC4 != 0) {
-        return D_006A3BC4;
+    if (g_pppUpdatePaused != 0) {
+        return g_pppUpdatePaused;
     }
     if (D_01D01780 == 0) {
         func_01B00810(&D_01D01788, 200);
-        func_00110BC8(D_01D01788.hnd, 0, 0);
-        func_00110BC8(D_01D01788.hnd, 3, 0);
+        Ch_ModelSetHide(D_01D01788.hnd, 0, 0);
+        Ch_ModelSetHide(D_01D01788.hnd, 3, 0);
     }
     switch (D_01D01788.state) {
     case 200:
@@ -232,22 +232,22 @@ int func_01B00A98(void)
     if (n < 300 && (n & 7) == 0) {
         p = func_01B00698(D_01D00F80, 16);
         if (p != 0) {
-            a = func_001ACED8() - 1.0f;
+            a = frnd() - 1.0f;
             a = a * 1000.0f + 5000.0f;
-            s = func_001ACED8() - 1.0f;
+            s = frnd() - 1.0f;
             s = s * 65536.0f;
             func_01B006C0(v, a, (int)s);
             v[1] = v[0];
-            a = func_001ACED8() - 1.0f;
+            a = frnd() - 1.0f;
             v[0] = a * 25000.0f;
-            b = func_001ACED8() - 1.0f; b = 0.15f + b * 0.075f;
+            b = frnd() - 1.0f; b = 0.15f + b * 0.075f;
             func_01B00850(p, 0, v[0], v[1], v[2], 0.0f, s, 0.0f, b, b, b);
         }
         if (n == 0) {
-            func_00294B70(D_01B00F44, 64, 256);
+            op_oef2_se_on(D_01B00F44, 64, 256);
         }
     }
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         D_01D01788.cnt++;
     }
     return 0;
@@ -265,28 +265,28 @@ int func_01B00D80(void)
         __asm__("");
         return 0;
     }
-    D_006A3BCC = D_01C00F80;
-    D_006A3924 = &D_01B00F48;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
+    g_pppPacketPtr = D_01C00F80;
+    g_PppCurrentHeapMgr = &D_01B00F48;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
     i = 16;
     p = D_01D00F80;
-    func_001072F8(D_01D01788.hnd, 6, m);
+    Ch_ElemGetMatrix(D_01D01788.hnd, 6, m);
     for (; i != 0; i--, p++) {
         if (p->enabled != 0) {
             t.q = p->position_09751.q;
-            func_002DCE08(&p->position_09751, m, &t);
+            sceVu0ApplyMatrix(&p->position_09751, m, &t);
             func_01B00960(p);
             p->position_09751.q = t.q;
         }
     }
     if (D_01D01788.state == 202 && D_01D01788.cnt == D_01D01788.dur) {
-        func_00110BC8(D_01D01788.hnd, 0, 1);
-        func_00110BC8(D_01D01788.hnd, 3, 0);
-        func_001CE2F0(D_01D01788.chr, 0);
+        Ch_ModelSetHide(D_01D01788.hnd, 0, 1);
+        Ch_ModelSetHide(D_01D01788.hnd, 3, 0);
+        MsEffectEndMotion(D_01D01788.chr, 0);
         func_001CDDD8(D_01B00F40);
     }
-    if (D_006A3BC4 != 0) {
+    if (g_pppUpdatePaused != 0) {
         return 0;
     }
     D_01D01780++;

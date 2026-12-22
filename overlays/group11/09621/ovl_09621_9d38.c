@@ -2,8 +2,8 @@
 #include "externs.h"
 
 
-extern void func_00101D08(s32, s32);
-extern void func_00104EF0(s32, s32);
+extern void ChN_DataDispose(s32, s32);
+extern void ChN_DisposeSystemMGRP(s32, s32);
 extern void func_01B0B840(void *);
 extern void func_01B0BA60(void *);
 
@@ -22,7 +22,7 @@ s32 func_01B09D38(void)
     func_01B0BA60(&m2);
     m3 = D_01B00C10;
     func_01B0B840(&m3);
-    func_00101D08(0x301E, 0);
-    func_00104EF0(0x301E, 1);
+    ChN_DataDispose(0x301E, 0);
+    ChN_DisposeSystemMGRP(0x301E, 1);
     return 0;
 }

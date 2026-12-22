@@ -105,11 +105,11 @@ void func_01B04178(Arg4178_09230 *a0)
             n->f148 = fC;
             n->f144 = f10;
             n->f1F8 = z;
-            func_001072F8((struct Chr *)x, y, a2);
-            func_002DD068(s0, s0, load_1e6());
-            func_002DD068(n->sub160, n->sub160, load_1e6());
-            func_002DD068(n->sub170, n->sub170, load_1e6());
-            func_002DD0B0(n->sub1D0, n->sub180);
+            Ch_ElemGetMatrix((struct Chr *)x, y, a2);
+            sceVu0ScaleVector(s0, s0, load_1e6());
+            sceVu0ScaleVector(n->sub160, n->sub160, load_1e6());
+            sceVu0ScaleVector(n->sub170, n->sub170, load_1e6());
+            sceVu0CopyVector(n->sub1D0, n->sub180);
             n->f11C = one;
         }
     }

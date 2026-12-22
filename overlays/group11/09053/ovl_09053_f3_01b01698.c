@@ -4,7 +4,7 @@
 
 float func_01B01698(int idx)
 {
-    return func_00110288(func_01B01630(idx));
+    return Ch_GetRot(func_01B01630(idx));
 }
 
 float func_01B016C0(int idx)

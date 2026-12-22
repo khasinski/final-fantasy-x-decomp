@@ -42,7 +42,7 @@ typedef struct {
 extern void func_01B02EE0(void);
 
 extern void func_01B05B50(void *);
-extern int func_001D3A70(s32);
+extern int MsGetMotionNum(s32);
 
 void func_01B03168(Ovl09617Work *a0, EgoChr *a1) {
     u8 pad00[0x10];
@@ -101,7 +101,7 @@ void func_01B03168(Ovl09617Work *a0, EgoChr *a1) {
     a10.p04 = a0->f30;
     func_01B05808(s0);
 
-    if (func_001D3A70(a1->id) == 201) {
+    if (MsGetMotionNum(a1->id) == 201) {
         a0->idx24 = 0;
     } else {
         a0->idx24 = 1;

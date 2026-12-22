@@ -10,7 +10,7 @@ int func_00138220(void) {
 }
 
 int func_00138240(void) {
-    return func_001BD360();
+    return MsGetSaveConfigEnglish();
 }
 
 void TkInitMessageSpeed(void) {

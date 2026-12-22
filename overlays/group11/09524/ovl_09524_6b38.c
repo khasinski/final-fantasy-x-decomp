@@ -26,8 +26,8 @@ typedef struct {
     LightTask *task;
 } LightMgr_09524;
 
-extern s32 func_00106508(int, void *);
-extern void func_00106610(int, void *);
+extern s32 Sg_LightSetDir(int, void *);
+extern void Sg_LightSetColor(int, void *);
 extern void ovl_36b0(LightTask *);
 extern float ovl_4998(float, float);
 
@@ -36,10 +36,10 @@ void ovl_09524_6b38(LightMgr_09524 *mgr)
     int i;
 
     for (i = 0; i < 3; i++) {
-        func_00106508(i, mgr->orig_dir[i]);
-        func_00106610(i, mgr->orig_col[i]);
+        Sg_LightSetDir(i, mgr->orig_dir[i]);
+        Sg_LightSetColor(i, mgr->orig_col[i]);
     }
-    func_00106610(i, mgr->orig_col[i]);
+    Sg_LightSetColor(i, mgr->orig_col[i]);
     if (mgr->task != 0) {
         ovl_36b0(mgr->task);
         mgr->task = 0;
@@ -83,7 +83,7 @@ void ovl_09524_6c30(LightTask *task)
     base[1] = 0.0f;
     base[2] = 1.0f;
     base[3] = 1.0f;
-    func_002DD128(id);
+    sceVu0UnitMatrix(id);
 
     for (i = 0; i < 3; i++) {
         if (d->timer > 0) {
@@ -99,11 +99,11 @@ void ovl_09524_6c30(LightTask *task)
             }
             d->cur[j] = a;
         }
-        func_002DD270(rot, id, d->cur[0]);
-        func_002DD318(rot, rot, d->cur[1]);
+        sceVu0RotMatrixX(rot, id, d->cur[0]);
+        sceVu0RotMatrixY(rot, rot, d->cur[1]);
         d++;
-        func_002DCE08(out, rot, base);
-        func_00106508(i, out);
+        sceVu0ApplyMatrix(out, rot, base);
+        Sg_LightSetDir(i, out);
 
         if (c->timer > 0) {
             c->timer--;
@@ -113,7 +113,7 @@ void ovl_09524_6c30(LightTask *task)
             c->cur[j] = c->end[j] * (1.0f - t) + c->start[j] * t;
         }
         c->cur[3] = 1.0f;
-        func_00106610(i, c->cur);
+        Sg_LightSetColor(i, c->cur);
         c++;
     }
 
@@ -126,6 +126,6 @@ void ovl_09524_6c30(LightTask *task)
             c->cur[j] = c->end[j] * (1.0f - t) + c->start[j] * t;
         }
         c->cur[3] = 1.0f;
-        func_00106610(i, c->cur);
+        Sg_LightSetColor(i, c->cur);
     }
 }

@@ -16,13 +16,13 @@ extern char D_01B07098[];
 extern char D_01B070B0[];
 extern u8 D_01B29170;
 
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 
 extern int func_01B063F0(char *, ...);
 extern void func_01B06DD8(void *);
 extern int func_01B06F30(void *);
 extern void func_001CDDD8(int);
-extern void func_002D05F0(int);
+extern void op_oef2_tex_clut_cue_trans(int);
 
 #define SHARED_FN func_01B05D48
 #define SHARED_S1 D_01B00498
@@ -38,25 +38,25 @@ extern void func_002D05F0(int);
 
 int func_01B05E00(void)
 {
-    if (func_00116068() == 0 || D_01B004A0 == 0) {
+    if (Sg_GetCurExecFrames() == 0 || D_01B004A0 == 0) {
         return 0;
     }
-    D_006A3BCC = D_01B004A8;
+    g_pppPacketPtr = D_01B004A8;
     D_01B004B0 = D_01B004AC;
-    if (func_0014AA50(0) != 0) {
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B06DD8(&D_01B051A8);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B06DD8(&D_01B052B8);
     }
-    if (func_0014AA50(2) != 0) {
+    if (AtelGetEffectFlag(2) != 0) {
         func_01B06F30(&D_01B051A8);
         func_01B06F30(&D_01B052B8);
         func_01B063F0(D_01B07098, D_01B051A4);
         D_01B004B8 = &D_01B29170;
-        func_002B4980(D_01B004B8);
-        func_002D02E8(D_01B004B8, 0, 1000, 0x2000);
-        func_002D05F0(0x2000);
+        op_oef2_set2(D_01B004B8);
+        op_oef2_tex_clut_cue_multi(D_01B004B8, 0, 1000, 0x2000);
+        op_oef2_tex_clut_cue_trans(0x2000);
         func_01B063F0(D_01B070B0, D_01B051A4);
         func_001CDDD8(D_01B004B4);
         return 1;

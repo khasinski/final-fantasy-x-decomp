@@ -58,7 +58,7 @@ extern void func_01B107A0(void *);
 extern void func_01B12030(void *);
 extern void func_01B0A618(void *);
 extern void func_01B09968(void *);
-extern void func_002DD0B0(void *, void *);
+extern void sceVu0CopyVector(void *, void *);
 extern void *func_002B49A0(s32, s32, s32);
 extern s32 func_001ACEA0(void);
 
@@ -186,7 +186,7 @@ void SCENE_54A0_FUNC(Obj54A0 *s1_arg, void *a1)
         }
     }
 
-    func_002DD0B0(D_01B011B0 + 0x20, D_01B00FD0);
+    sceVu0CopyVector(D_01B011B0 + 0x20, D_01B00FD0);
 
     {
         s32 d668 = D_01B00668;

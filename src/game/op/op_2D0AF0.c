@@ -143,7 +143,7 @@ void op_matrix_light4_vector(Vec4 *output, const Vec4 *input, const Vec4 *axes)
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "memory");
 }
 
-void func_002D0CE0(Vec4 *output, const Vec4 *input, const Vec4 *axes)
+void op_matrix_light4_vector_noneg(Vec4 *output, const Vec4 *input, const Vec4 *axes)
 {
     __asm__ volatile(
         "move     $12, %0\n\t"
@@ -298,7 +298,7 @@ void func_002D0F50(void) {
 }
 
 
-void func_002D0F58(OmdH *a0, OpMdDrawReq *a1, OpRenderScratch *a2)
+void op_md_normal_light4_plus_ffx(OmdH *a0, OpMdDrawReq *a1, OpRenderScratch *a2)
 {
     u8 *w = a2->normals;
     u8 *w_c0 = w + 0xC0;
@@ -381,9 +381,9 @@ void func_002D0F58(OmdH *a0, OpMdDrawReq *a1, OpRenderScratch *a2)
 
 
 
-extern u_long128 _func_002D10D8_env[] __asm__("g_OpFogParam");
+extern u_long128 _op_md_vertex_point4_plus_ffx_fog_env[] __asm__("g_OpFogParam");
 
-void func_002D10D8(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
+void op_md_vertex_point4_plus_ffx_fog(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
 {
     u_long128 unused[16];
     u8 *w = p2->normals;
@@ -393,7 +393,7 @@ void func_002D10D8(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
     op_ffxlight_to_omdlight(w + 0x80, w_c0, (u32 *)(w + 0x100));
     op_matrix_light4_vector((Vec4 *)w_c0, (Vec4 *)w_c0, (Vec4 *)p1->localMatrix);
     {
-        u_long128 *env = _func_002D10D8_env;
+        u_long128 *env = _op_md_vertex_point4_plus_ffx_fog_env;
         __asm__ volatile(
             "lq       $2, 0x10(%0)\n\t"
             "sq       $2, 0x280(%1)"
@@ -640,7 +640,7 @@ void func_002D10D8(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
 
 
 
-void func_002D14D8(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
+void op_md_vertex_point4_s16(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
 {
     __asm__ volatile(
         "lw       $2, 0x20(%0)\n\t"
@@ -844,7 +844,7 @@ void func_002D14D8(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
 
 
 
-void func_002D17F0(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
+void op_md_vertex_point4_float(OmdH *p0, OpMdDrawReq *p1, OpRenderScratch *p2)
 {
     __asm__ volatile(
         "lw       $2, 0x20(%0)\n\t"
@@ -1033,7 +1033,7 @@ void sceVu0Normalize(void *a, void *b);
 void op_unit_m_scale(void *m, float a);
 void op_mul_m(void *a, void *b, void *c);
 
-void func_002D1AB8(OmdH *p0, OpMdDrawReq *p1, u8 *p2, Vec4 *p3, int p4, u32 p5, u32 p6)
+void op_md_ref_uv_make(OmdH *p0, OpMdDrawReq *p1, u8 *p2, Vec4 *p3, int p4, u32 p5, u32 p6)
 {
     /* DEBT(REG): original binary puts &p3[4] and dead 0x70003f00 in $s0 (and preserves unused p2 in $s6). */
     register Vec4 *m4 __asm__("$16");

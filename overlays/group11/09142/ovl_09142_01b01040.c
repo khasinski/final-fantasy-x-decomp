@@ -12,7 +12,7 @@ extern float D_01B00C20[4];
 extern float D_01B00C30[4];
 extern float D_01B00C40;
 
-extern float func_002DCEA0(void *, void *);
+extern float sceVu0InnerProduct(void *, void *);
 extern double atan(double);
 extern double sqrt(double);
 extern double dpadd(double, double);
@@ -37,33 +37,33 @@ void func_01B01040(u8 *a0)
     v[1] = 0.0f;
     v[2] = -D_01B00820;
     v[3] = 1.0f;
-    func_002DCE08(D_01B00C00, mat, v);
+    sceVu0ApplyMatrix(D_01B00C00, mat, v);
     func_01B04150(D_01B00C00, 5.0f);
 
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = D_01B00820;
     v[3] = 1.0f;
-    func_002DCE08(D_01B00C10, mat, v);
+    sceVu0ApplyMatrix(D_01B00C10, mat, v);
     func_01B04150(D_01B00C10, 5.0f);
 
     v[0] = -D_01B00820;
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    func_002DCE08(D_01B00C20, mat, v);
+    sceVu0ApplyMatrix(D_01B00C20, mat, v);
     func_01B04150(D_01B00C20, 5.0f);
 
     v[0] = D_01B00820;
     v[1] = 0.0f;
     v[2] = 0.0f;
     v[3] = 1.0f;
-    func_002DCE08(D_01B00C30, mat, v);
+    sceVu0ApplyMatrix(D_01B00C30, mat, v);
     func_01B04150(D_01B00C30, 5.0f);
 
-    func_002DCEC8(u0, a0 + 0x20);
-    func_002DCEC8(u1, mat[2]);
-    d = func_002DCEA0(u0, u1);
+    sceVu0Normalize(u0, a0 + 0x20);
+    sceVu0Normalize(u1, mat[2]);
+    d = sceVu0InnerProduct(u0, u1);
     f = (float)atan((double)d / sqrt((double)(1.0f - d * d)));
     f = (float)dpadd(1.57079632679489665, (double)f);
     D_01B00C40 = (float)((double)(f * 180.0f) / 3.1415926535897933);
@@ -81,15 +81,15 @@ void func_01B01280(float *a0, void *a1)
     int dy;
 
     func_00107378(a1, mat);
-    func_002DD0B0(v40, mat[3]);
-    func_002DD0B0(v50, mat[2]);
-    func_002DCEC8(v50, v50);
-    func_002DD998(v50, v50, -1.0f);
+    sceVu0CopyVector(v40, mat[3]);
+    sceVu0CopyVector(v50, mat[2]);
+    sceVu0Normalize(v50, v50);
+    sceVu0ScaleVectorXYZ(v50, v50, -1.0f);
     r = func_01B00F38(D_01B00B34);
-    func_001109B0(a1);
+    Ch_GetFixHeight(a1);
     func_00108910(a1, 16, v60);
-    func_002DD998(v70, v50, (float)((double)(r + 6.0f) - 6.0));
-    func_002DD020(a0, v60, v70);
+    sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
+    sceVu0AddVector(a0, v60, v70);
 
     dy = abs((int)(v60[1] - v40[1]));
     if ((float)dy < 19.200001f) {
@@ -112,16 +112,16 @@ void func_01B013F8(float *a0, void *a1)
     int dy;
 
     func_00107378(a1, mat);
-    func_002DD0B0(v40, mat[3]);
-    func_001B6790(D_01B00B34, v80);
-    func_001B6790(D_01B00AB8, v90);
-    func_002DD038(v50, v90, v80);
-    func_002DCEC8(v50, v50);
+    sceVu0CopyVector(v40, mat[3]);
+    MsGetChrPos(D_01B00B34, v80);
+    MsGetChrPos(D_01B00AB8, v90);
+    sceVu0SubVector(v50, v90, v80);
+    sceVu0Normalize(v50, v50);
     r = func_01B00F38(D_01B00B34) + D_01B00824;
-    func_001109B0(a1);
+    Ch_GetFixHeight(a1);
     func_00108910(a1, 16, v60);
-    func_002DD998(v70, v50, (float)((double)(r + 6.0f) - 6.0));
-    func_002DD020(a0, v60, v70);
+    sceVu0ScaleVectorXYZ(v70, v50, (float)((double)(r + 6.0f) - 6.0));
+    sceVu0AddVector(a0, v60, v70);
 
     dy = abs((int)(v60[1] - v40[1]));
     if ((float)dy < 19.200001f) {

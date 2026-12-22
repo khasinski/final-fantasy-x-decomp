@@ -1,5 +1,5 @@
 #include "rcef_overlay.h"
-extern int D_00313E48;
+extern int g_RcefMainCaster;
 void func_0019FDF0(void *);
 extern int D_01B01B20;
 void func_01B00580(W3Task *t);
@@ -13,17 +13,17 @@ void func_01B00A78(W3Task *t);
 
 void func_01B00980(W3Task *t)
 {
-    func_001A2B80(D_00313E48, 179);
-    func_001A1D08(t, func_01B009C8);
-    func_001A1DF0(t, 60);
+    func_001A2B80(g_RcefMainCaster, 179);
+    rcefTaskSetSeq(t, func_01B009C8);
+    rcefTaskWait(t, 60);
 }
 
 void func_01B009C8(W3Task *t)
 {
-    int caster = D_00313E48;
+    int caster = g_RcefMainCaster;
     func_001A2B80(caster, 180);
-    func_001A1D08(t, func_01B00A38);
-    func_001A1D50(t, func_001A2148);
+    rcefTaskSetSeq(t, func_01B00A38);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
@@ -31,7 +31,7 @@ void func_01B00A38(W3Task *t)
 {
     D_01B01B20 = 1;
     func_001A2B68();
-    func_001A1D08(t, func_01B00A78);
+    rcefTaskSetSeq(t, func_01B00A78);
 }
 
 void func_01B00A78(W3Task *t)

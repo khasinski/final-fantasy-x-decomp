@@ -216,7 +216,7 @@ void TODrawAMES_EVJIMAKU_ALBHED(int w, u8 *x)
     TOOpenMessageWindow(w);
 }
 
-void func_00217830(int w, u8 *a, int b, int c)
+void TODrawAMES_AREA_XY(int w, u8 *a, int b, int c)
 {
     TOInitMessageWindow(w);
     TOSetMessageWindowType(w, 10, 0x2000);

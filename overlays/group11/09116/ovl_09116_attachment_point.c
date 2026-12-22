@@ -22,11 +22,11 @@ void func_01B01830(AttachmentEffect *effect)
     QuadVector *saved;
     QuadVector *delta;
 
-    func_002DD128(rotation[0].vector);
-    func_002DD270(rotation[0].vector, rotation[0].vector, 0.87266463f);
-    func_002DD318(rotation[0].vector, rotation[0].vector, -1.5707964f);
+    sceVu0UnitMatrix(rotation[0].vector);
+    sceVu0RotMatrixX(rotation[0].vector, rotation[0].vector, 0.87266463f);
+    sceVu0RotMatrixY(rotation[0].vector, rotation[0].vector, -1.5707964f);
     func_01B022B8(-1, 16, transform);
-    func_002DCE38(transform, transform, rotation);
+    sceVu0MulMatrix(transform, transform, rotation);
     saved = &origin;
     {
         QuadVector *source = &transform[3];
@@ -38,6 +38,6 @@ void func_01B01830(AttachmentEffect *effect)
     offset.vector[3] = 1.0f;
     delta = &offset;
     transform[3].vector[0] = transform[3].vector[1] = transform[3].vector[2] = offset.vector[0];
-    func_002DCE08(delta, transform, delta);
+    sceVu0ApplyMatrix(delta, transform, delta);
     VU0_ADD_XYZ_SRC_FIRST(effect->attachment, saved, delta);
 }

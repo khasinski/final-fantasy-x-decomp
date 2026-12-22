@@ -185,9 +185,9 @@ void ovl_09718_3cc8(Work9718 *w, EgoChr *target, float scale)
 
     c10 = 10.0f;
     cm5 = -5.0f;
-    w->pos240.x += (func_001ACED8() - c99) * c10 + cm5;
-    w->pos240.y += (func_001ACED8() - c99) * 4.0f + -2.0f;
-    w->pos240.z += (func_001ACED8() - c99) * c10 + cm5;
+    w->pos240.x += (frnd() - c99) * c10 + cm5;
+    w->pos240.y += (frnd() - c99) * 4.0f + -2.0f;
+    w->pos240.z += (frnd() - c99) * c10 + cm5;
 
     w->f580 = 0.0f;
     w->f584 = scale;

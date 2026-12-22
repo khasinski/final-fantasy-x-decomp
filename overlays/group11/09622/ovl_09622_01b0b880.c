@@ -179,7 +179,7 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
     s0->shared.offset.y = 1.0f;
     s0->shared.offset.x = 100.0f;
     s0->shared.offset.z = 5.0f;
-    func_00282060(firstBuffer, 2, 0x40);
+    KeThResHd_Init(firstBuffer, 2, 0x40);
 
     {
         void **p = args;
@@ -195,7 +195,7 @@ void func_01B0B880(PairedEffect *s0, EgoPairActor *a1, EgoPairActor *a2, s32 fp,
 
     s0->emitter[0].flags34 |= 0x18;
     s0->emitter[0].flags54 |= 1;
-    func_00282060(secondBuffer, 2, 0x40);
+    KeThResHd_Init(secondBuffer, 2, 0x40);
 
     {
         void **p = args;

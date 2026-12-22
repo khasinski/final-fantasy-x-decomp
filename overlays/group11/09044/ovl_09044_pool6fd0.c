@@ -3,7 +3,7 @@
 u32 func_01B06FD0(void *res, int n)
 {
     /* header 0x30 + entries + s16 map, rounded up to 16 */
-    return (n * sizeof(P3FadeEnt) + func_002B7E18(res) * sizeof(s16) + 0x3F) & ~0xF;
+    return (n * sizeof(P3FadeEnt) + op_mdc_triangle_count(res) * sizeof(s16) + 0x3F) & ~0xF;
 }
 
 void func_01B07018(P3FadePool *pool, void *res, void *a2, int n)
@@ -15,7 +15,7 @@ void func_01B07018(P3FadePool *pool, void *res, void *a2, int n)
 
     pool->n = n;
     pool->nextSlot = 0;
-    pool->nmap = func_002B7E18(res);
+    pool->nmap = op_mdc_triangle_count(res);
     e = pool->ent;
     for (i = 0; i < n; i++) {
         e->faceIndex = -1;
@@ -23,9 +23,9 @@ void func_01B07018(P3FadePool *pool, void *res, void *a2, int n)
     }
     map = (s16 *)e;
     pool->map = map;
-    cnt = func_002B7E18(res);
+    cnt = op_mdc_triangle_count(res);
     for (i = 0; i < cnt; i++) {
         *map++ = -1;
     }
-    func_002B7EA0(res, a2, pool->x10, pool->x20);
+    op_md_list_bounds(res, a2, pool->x10, pool->x20);
 }

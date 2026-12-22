@@ -31,7 +31,7 @@ extern char g_OpDvdDebugPrintFmt[]; /* printf format of op_dvd_debug_print/op_dv
 
 void TkMenuDrawInitString(void);
 void func_00245598(void);
-void func_002492A0(u8 *buf);
+void TkMenuSendDmaVif1(u8 *buf);
 
 /* GS privileged registers of read circuit 2 */
 #define GS_DISPFB2  (*(volatile unsigned long *)0x12000090) /* volatile: GS DISPFB2 (HW MMIO) */
@@ -97,8 +97,8 @@ void MenuSaveLoad_ResetToggles(void);
 extern SaveData *g_MenuTutoSaveBackupPtr; /* backup copy of the save block taken before a menu edits it */
 
 extern s16 g_TkMenuWeaponAbilityIconOfs[2];
-void func_00226D88(int x, int y, int a);
-void func_00226E10(int x, int y, int a);
+void TkMn2DrawShapeByKind(int x, int y, int a);
+void TkMn2DrawShapeXY(int x, int y, int a);
 void TkMn2DrawMesL(int x, int y, u8 *text, int style);
 void TkMn2DrawMesExtL(int x, int y, u8 *text, int style);
 
@@ -108,7 +108,7 @@ void eiAbmCalc(void);
 /* also declared in s0.h / r0.h / q5.h (headers these chunks do not include) */
 int sceGsSetDefLoadImage(void *ctx, s16 a, s16 b, s16 c, s16 d, s16 e, s16 f, s16 g);
 int sceGsExecLoadImage(void *packet, void *src);
-void *func_001F6F88(void *list, int a, int b, int c, int d);
+void *TOAdpWindowFrameSheet3E00(void *list, int a, int b, int c, int d);
 
 extern s16 g_TkMn2IShopChoPlateWidth;
 extern ExcelTable *g_MenuWShopAbilityPriceTable;
@@ -177,7 +177,7 @@ void MenuNameEntry_DrawTargetFace(Task *window);
 extern u16 g_TkMenuItemGearCounts[7][2]; /* sizes of the two halves of 7 blocks */
 void MenuItem_SortGear(int base, int ofs, int size);
 
-/* script work area that follows a vector source (func_0026DAD8) */
+/* script work area that follows a vector source (pppCopyVecFromRef) */
 typedef struct U4VecSrc {
     float v[3];
     u8 padC[4];
@@ -211,7 +211,7 @@ void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopSt
 void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopStock *unused);
 
 extern struct Pt16s g_TkMn2WShopOwnerFacePos;
-int func_00226018(int x, int y, int n);
+int TkMn2DrawChrSmallPlate(int x, int y, int n);
 void MenuWShop_DrawCompare(Task *t, int a);
 Task *TkMenuOpenNameEntryWindow(int a0, int a1);
 

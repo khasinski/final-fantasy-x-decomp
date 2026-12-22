@@ -51,9 +51,9 @@ int ovl_09150_27e0(void)
     D_01B0DBFC = op_oef2_a_get(D_01B00708, 8, 0);
     _pppInitData(D_01B0DBFC, D_01B00050);
     pppInitEnv(D_01B0DBD0, D_01B0DBFC, D_01BC70C0, 0x00100000);
-    func_002D02E8(D_01B00708, 0, 1000, 2);
+    op_oef2_tex_clut_cue_multi(D_01B00708, 0, 1000, 2);
     func_002944B0(D_01B00708, 0, 1000, 2);
-    func_00294468(op_oef2_a_get(D_01B00708, 6, 3), 0, 2);
+    op_oef2_stream_cue(op_oef2_a_get(D_01B00708, 6, 3), 0, 2);
     func_01B02788(D_01B01760);
     func_0029A878();
     return 0;

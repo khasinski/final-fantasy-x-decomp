@@ -23,7 +23,7 @@ int func_01B014C0(void)
     h = func_01B036E0(0x3013);
     o->fC4 = h;
     o->f15 = 0x20;
-    r = func_00110648(h, 0);
+    r = Ch_EnClip(h, 0);
     o->f04 = 2;
     return r;
 }

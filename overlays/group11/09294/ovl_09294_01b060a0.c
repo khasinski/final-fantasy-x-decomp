@@ -8,7 +8,7 @@ extern s32 D_01B0CC68;
 extern ShapeDrawParams D_01B006D0;
 
 extern void func_01B02EA8(float (*m1)[4], float (*m2)[4]);
-extern void *func_002CD590(void *a0, ShapeDrawParams *a1);
+extern void *op_shape_draw(void *a0, ShapeDrawParams *a1);
 
 static inline double my_fabs(double x)
 {
@@ -83,7 +83,7 @@ void func_01B060A0(P8Task *task)
                 p->vz = vz * p->friction;
             }
 
-            func_002DD128(m00);
+            sceVu0UnitMatrix(m00);
             {
                 float sc = p->scale;
                 m00[2][2] = sc;
@@ -91,9 +91,9 @@ void func_01B060A0(P8Task *task)
                 m00[0][0] = sc;
             }
             wrap_angle(&p->angle, p->angularVelocity);
-            func_002DD1C8(mC0, m00, p->angle);
-            func_002DCE08(mC0[3], m80, (float *)&p->pos);
-            func_002DCE38(mC0, m40, mC0);
+            sceVu0RotMatrixZ(mC0, m00, p->angle);
+            sceVu0ApplyMatrix(mC0[3], m80, (float *)&p->pos);
+            sceVu0MulMatrix(mC0, m40, mC0);
 
             if (p->colorDuration > 0) {
                 s32 cur = p->colorFrame;
@@ -122,7 +122,7 @@ void func_01B060A0(P8Task *task)
                     draw = p->animation.playing;
                 }
                 if (draw == 1) {
-                    draw_ctx->packet = func_002CD590((u8 *)p->animation.data + ent->offset, draw_ctx);
+                    draw_ctx->packet = op_shape_draw((u8 *)p->animation.data + ent->offset, draw_ctx);
                 } else {
                     p->life = 1;
                 }

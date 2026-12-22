@@ -147,9 +147,9 @@ typedef union {
 } GifTagBF;
 
 extern u64 g_ChrPacketGifTag[2];
-void func_00173828(float *a, float *b, float *c);
+void yiGetFogParam(float *a, float *b, float *c);
 
-void *func_0010EBD8(QwPkt *pkt)
+void *Ch_PacketBuildDrawSetup(QwPkt *pkt)
 {
     GifTagBF tag0;
     GifTagBF tag1;
@@ -250,7 +250,7 @@ void *func_0010EBD8(QwPkt *pkt)
     pkt->d[0] = 0;
     pkt->w[2] = 0;
     pkt->w[3] = 0x6C010026;
-    func_00173828(&f0, &f1, &f2);
+    yiGetFogParam(&f0, &f1, &f2);
     pkt++;
 
     pkt->f[0] = -(255.0f / (f1 - f0));
@@ -321,7 +321,7 @@ extern u_long128 g_ChrVu1SetupRefTag;
 void *Ch_DrawBuildSetupPacket(QwPkt *pkt) {
     Ch_EffectPacketBuildSetup((QwPkt *)&g_ChrEffectPacket);
     pkt->q = g_ChrVu1SetupRefTag;
-    return func_0010EBD8(pkt + 1);
+    return Ch_PacketBuildDrawSetup(pkt + 1);
 }
 
 /* DEBT(CAST) */
@@ -712,8 +712,8 @@ typedef union { u64 d[2]; struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; 
 typedef struct { u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4; } Vu1Lo;
 extern Vu1Tag cv_57EB60 __asm__("g_ChrVu1GifTag");
 extern const Vu1Mode cv_569640[] __asm__("g_ChrVu1DrawModeTable");
-QwPkt *cv_func_001238C8(QwPkt *, const u8 *) __asm__("func_001238C8");
-QwPkt *cv_func_001239CC(QwPkt *, u8 *, s32) __asm__("func_001239CC");
+QwPkt *cv_Sg_ExpandVtexNormStrips(QwPkt *, const u8 *) __asm__("Sg_ExpandVtexNormStrips");
+QwPkt *cv_Sg_ExpandVtexNormTriples(QwPkt *, u8 *, s32) __asm__("Sg_ExpandVtexNormTriples");
 
 /* Builds the VU1 draw packet for one model: VIF/GIF setup, then one giftag + vertex run per part.
    The tag's low word is edited through a copy (Vu1Lo) the way the original did;
@@ -886,7 +886,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
                     wait++;
                 }
                 first = next;
-                pkt = SendSpadToMFIFO(cv_func_001238C8(pkt, spad));
+                pkt = SendSpadToMFIFO(cv_Sg_ExpandVtexNormStrips(pkt, spad));
             }
         } else {
             u8 *p = part->data;
@@ -899,7 +899,7 @@ QwPkt *Ch_CreateVu1Packet(ChrEnt *arg)
             first = next;
             *(Vu1Tag *)pkt = cv_57EB60;
             ((Vu1Tag *)pkt)->bf.NLOOP = part->count;
-            pkt = cv_func_001239CC(pkt + 1, p, part->count);
+            pkt = cv_Sg_ExpandVtexNormTriples(pkt + 1, p, part->count);
             pkt->d[1] = 0;
             pkt->d[0] = 0x17000000;
             pkt = SendSpadToMFIFO(pkt + 1);

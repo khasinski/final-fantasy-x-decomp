@@ -27,7 +27,7 @@ int TkBtlEndCheckLegendWeapon(void)
     if (n == 1) {
         TOSetMacroCommandBaseType(7, 0, 0);
         TOSetMacroCommandNumber(7, 0, text);
-        func_002040F8(7);
+        TOApplyMacroCommandBaseType(7);
         g_BtlEndLegendText = TkBtlEndGetText(0x401B);
     } else {
         g_BtlEndLegendText = TkBtlEndGetText(0x401C);
@@ -74,12 +74,12 @@ int BtlEnd_GetSP(int id)
     return func_001BE7B8(id);
 }
 
-s32 BtlEnd_GetResult(s32 i)
+s32 BtlEnd_GetApLeft(s32 i)
 {
     return btlgetdata.nextAP[i];
 }
 
-void BtlEnd_SetResult(s32 i, s32 v)
+void BtlEnd_SetApLeft(s32 i, s32 v)
 {
     btlgetdata.nextAP[i] = v;
 }
@@ -153,10 +153,10 @@ int BtlEnd_CountApStep(int id, int c)
 {
     int r = 1;
     int n = BtlEnd_ApStep(id);
-    int left = BtlEnd_GetResult(id);
+    int left = BtlEnd_GetApLeft(id);
 
     if (BtlEnd_GetSP(id) >= 0x63) {
-        BtlEnd_SetResult(id, 0);
+        BtlEnd_SetApLeft(id, 0);
         return 0;
     }
     if (n >= left) {
@@ -165,7 +165,7 @@ int BtlEnd_CountApStep(int id, int c)
     }
     left -= n;
     BtlEnd_AddAP(id, n, c);
-    BtlEnd_SetResult(id, left);
+    BtlEnd_SetApLeft(id, left);
     return r;
 }
 
@@ -253,7 +253,7 @@ int BtlEnd_StepEntry(int idx)
         break;
     }
     if (BtlEnd_GetSP(r->h6) >= 0x63) {
-        BtlEnd_SetResult(r->h6, 0);
+        BtlEnd_SetApLeft(r->h6, 0);
     }
     return ret;
 }
@@ -971,10 +971,10 @@ extern u8 g_TkBtlEndSemicircleTable44[];
 extern u8 g_TkBtlEndSemicircleTable34[];
 
 void TkMenuDrawSp3(int a, int b, int c);
-void func_00247300(int a, int b);
-void func_00246348(char *s, int x, int y, int a);
+void TkMenuDrawIconSpriteTriple(int a, int b);
+void TkMenuDrawBaseMesClutNonEmpty(char *s, int x, int y, int a);
 
-void func_00222820(Rec0E *r, int x)
+void BtlEnd_DrawChrSpRow(Rec0E *r, int x)
 {
     int a;
     int px;
@@ -999,26 +999,26 @@ void func_00222820(Rec0E *r, int x)
         r->b0A--;
         h = r->h0;
     }
-    func_00247300(x + 0xB2, (s16)h - 2);
+    TkMenuDrawIconSpriteTriple(x + 0xB2, (s16)h - 2);
     px = x + 0x26;
     py = r->h0 + 4;
-    func_00246348((char *)TOGetSaveChrName(r->h6), px, py, (s8)r->pad8[0]);
+    TkMenuDrawBaseMesClutNonEmpty((char *)TOGetSaveChrName(r->h6), px, py, (s8)r->pad8[0]);
     px = x2;
     py = r->h0 + 6;
-    func_00246670(func_001BE7B8(r->h6), px, py, 0);
+    TkMenuDrawValueFontSRight(func_001BE7B8(r->h6), px, py, 0);
 }
 
-void func_00222910(s16 *rec, int y)
+void BtlEnd_DrawChrApValues(s16 *rec, int y)
 {
     int py;
     int px;
 
     py = y + 0x1C6;
     px = rec[0] + 6;
-    func_00246670(BtlEnd_GetResult(rec[3]), py, px, 0);
+    TkMenuDrawValueFontSRight(BtlEnd_GetApLeft(rec[3]), py, px, 0);
     py = y + 0x14A;
     px = rec[0] + 6;
-    func_00246670(abs(MsGetNextAP(rec[3]) - func_001BE5C0(rec[3])), py, px, 0);
+    TkMenuDrawValueFontSRight(abs(MsGetNextAP(rec[3]) - func_001BE5C0(rec[3])), py, px, 0);
 }
 
 void TkBtlEndDrawEntry(int i)
@@ -1038,7 +1038,7 @@ void TkBtlEndDrawEntry(int i)
     case 5:
         return;
     case 1:
-        s0 = -(Math_CosLookup((s16)r->h2) << 9) / 4096;
+        s0 = -(Math_ExpEaseLookupReverse((s16)r->h2) << 9) / 4096;
         s3 = s0 * 2 / 3;
         s2 = s0;
         break;
@@ -1048,7 +1048,7 @@ void TkBtlEndDrawEntry(int i)
         s2 = 0;
         break;
     case 4:
-        s0 = 0x1000 - Math_SinLookup(0x1000 - (s16)r->h2);
+        s0 = 0x1000 - Math_ExpEaseLookup(0x1000 - (s16)r->h2);
         s0 = -(s0 << 9) / 4096;
         s3 = s0 * 2 / 3;
         s2 = s0;
@@ -1058,7 +1058,7 @@ void TkBtlEndDrawEntry(int i)
     TODrawMenuPlateXYWC2_Rfix(0xCC, 0xCD, s3, r->h0, g_TOChrPlateWidth, g_TOChrPlateColor0, g_TOChrPlateColor1);
     TOMkpBaseMesFontPlain(TOGetSaveChrName(r->h6), s3 + g_TOChrPlateNameX, r->h0 + g_TOChrPlateNameY);
     TOMkpShapeXY(0xEB, s3 + 0x111, r->h0 + 0xB);
-    TOMkpValueFont3d80(BtlEnd_GetResult(r->h6), s3 + 0x10C, r->h0 + 0xC, 0x25);
+    TOMkpValueFont3d80(BtlEnd_GetApLeft(r->h6), s3 + 0x10C, r->h0 + 0xC, 0x25);
     TOMkpShapeXYWHC2(0xE7, 0, r->h0, 0x200, 0, 0x80808080, 0x80808080);
     TOMkpShapeXY(0x107, s2 + g_TOChrPlateApBaseX + 0x68, r->h0 + g_TOChrPlateApBaseY);
     TOMkpValueFontMClutRight(func_00242468(r->h6), s2 + g_TOChrPlateApBaseX + g_TOChrPlateSLvValueDX, r->h0 + g_TOChrPlateApBaseY + g_TOChrPlateSLvValueDY, 0);
@@ -1084,7 +1084,7 @@ void TkBtlEndDrawEntry(int i)
 
 void func_00222D20(int a)
 {
-    func_00246CB8(0x10, a, 0x1E0);
+    TkMenuDrawThreePartBarH14(0x10, a, 0x1E0);
 }
 
 void BtlEnd_DrawCursor(void)
@@ -1097,16 +1097,16 @@ void BtlEnd_DrawCursor(void)
     case 5:
         return;
     case 1:
-        Math_CosLookup((s16)r->h2);
+        Math_ExpEaseLookupReverse((s16)r->h2);
         break;
     case 2:
     case 3:
         break;
     case 4:
-        Math_SinLookup(0x1000 - (s16)r->h2);
+        Math_ExpEaseLookup(0x1000 - (s16)r->h2);
         break;
     }
-    func_002243C0(10, 0x94, 0x2D);
+    BtlEnd_DrawSheetCellPlate(10, 0x94, 0x2D);
 }
 
 /* DEBT(TYPE): both are void (menu_1F4818 / to_1F5060); this unit was compiled against int-returning declarations */
@@ -1123,7 +1123,7 @@ void BtlEnd_DrawItemPage(s32 x)
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMenuDrawKickTmp();
-    func_002243C0(0xB, x + 0x1C, 0x2D);
+    BtlEnd_DrawSheetCellPlate(0xB, x + 0x1C, 0x2D);
     TOMenuOpenPktBuffTmp();
     for (i = 0; i < btlgetdata.itemCount; i++) {
         TOMkpShapeByKind(px, py, 0xA);
@@ -1145,7 +1145,7 @@ void BtlEnd_DrawWeaponPage(int x)
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMenuDrawKickTmp();
-    func_002243C0(6, x + 0x115, 0x2D);
+    BtlEnd_DrawSheetCellPlate(6, x + 0x115, 0x2D);
     TOMenuOpenPktBuffTmp();
     for (i = 0; i < 8; i++, py += 0x20) {
         e = MsGetSaveWeapon(btlgetdata.equipmentIds[i], buf);
@@ -1161,7 +1161,7 @@ void BtlEnd_DrawGilPage(int y)
 {
     s32 w[2];
 
-    func_002243C0(12, y + 0x1C, 0x14A);
+    BtlEnd_DrawSheetCellPlate(12, y + 0x1C, 0x14A);
     TOMenuOpenPktBuffTmp();
     TOSeqGetPoint(1, g_TkBtlEndSeqPosGilshape2, (s16 *)&w[0], (s16 *)&w[1]); /* DEBT(CAST): filled as words here */
     TOMkpShapeXY(0xD5, y + 0xB8, 0x163);
@@ -1181,9 +1181,9 @@ void BtlEnd_DrawGilPages(void)
     if (g_BtlEndFadeGil != 0) {
         if (g_BtlEndFadeGil != 0x1000) {
             if (g_BtlEndFadeGilSpeed > 0) {
-                v = Math_CosLookup(g_BtlEndFadeGil);
+                v = Math_ExpEaseLookupReverse(g_BtlEndFadeGil);
             } else {
-                v = 0x1000 - Math_SinLookup(g_BtlEndFadeGil);
+                v = 0x1000 - Math_ExpEaseLookup(g_BtlEndFadeGil);
                 v = (v * 5) / 4;
             }
         } else {
@@ -1229,15 +1229,15 @@ void BtlEnd_DrawSpoilListPage(int y)
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TOMenuDrawKickTmp();
-    func_002243C0(0xD, x, 0x2D);
+    BtlEnd_DrawSheetCellPlate(0xD, x, 0x2D);
     TOMenuOpenPktBuffTmp();
     if (g_BtlEndSpoilWeaponSide == 0) {
         if (g_BtlEndSwapping == 0 || ((TkMenuGetFrameCount() / 2) & 1) != 0) {
-            func_001FE7F8(0, x, g_TkBtlEndSpoilWeaponCursor[0] * 32 + 0x46);
+            TOMakePktShapeCursor(0, x, g_TkBtlEndSpoilWeaponCursor[0] * 32 + 0x46);
         }
     } else {
         if (g_BtlEndSwapping != 0) {
-            func_001FE7F8(0, x, g_TkBtlEndSpoilWeaponCursor[0] * 32 + 0x46);
+            TOMakePktShapeCursor(0, x, g_TkBtlEndSpoilWeaponCursor[0] * 32 + 0x46);
         }
     }
     TODrawScissorXYWH(0x1E, 0x46, 0xDB, 0xC0);
@@ -1265,8 +1265,8 @@ void BtlEnd_DrawSpoilListPage(int y)
 
 void TOMkpMenuIconAbilityName(int, int, int, int);
 int TkMenuGetFrameCount(void);
-void func_001FE7F8(int, int, int);
-void func_002243C0(int, int, int);
+void TOMakePktShapeCursor(int, int, int);
+void BtlEnd_DrawSheetCellPlate(int, int, int);
 
 void BtlEnd_DrawExchangePage(int x)
 {
@@ -1283,16 +1283,16 @@ void BtlEnd_DrawExchangePage(int x)
     {
         int a0 = 0xE;
         __asm__("" : "+r"(a0));
-        func_002243C0(a0, x + 0x117, 0x2D);
+        BtlEnd_DrawSheetCellPlate(a0, x + 0x117, 0x2D);
     }
     TOMenuOpenPktBuffTmp();
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     if (g_BtlEndSpoilWeaponSide == 1) {
         if (g_BtlEndSwapping == 0 || ((TkMenuGetFrameCount() / 2) & 1)) {
-            func_001FE7F8(0, px, g_BtlEndEquipSlot * 32 + 0x46);
+            TOMakePktShapeCursor(0, px, g_BtlEndEquipSlot * 32 + 0x46);
         }
     } else if (g_BtlEndSwapping != 0) {
-        func_001FE7F8(0, px, g_BtlEndEquipSlot * 32 + 0x46);
+        TOMakePktShapeCursor(0, px, g_BtlEndEquipSlot * 32 + 0x46);
     }
     for (i = 0; i < 8; i++, y += 0x20) {
         SaveEquipment *w = MsGetSaveWeapon(btlgetdata.equipmentIds[i], &buf);
@@ -1326,7 +1326,7 @@ void BtlEnd_DrawWeaponAbilities(int x)
     {
         int a0 = 7;
         __asm__("" : "+r"(a0));
-        func_002243C0(a0, x + 0x1C, 0x10A);
+        BtlEnd_DrawSheetCellPlate(a0, x + 0x1C, 0x10A);
     }
     TOMenuOpenPktBuffTmp();
     side = g_BtlEndSpoilWeaponSide;
@@ -1362,9 +1362,9 @@ void BtlEnd_DrawSpoilPages(void)
     if (g_BtlEndFadeSpoils != 0) {
         if (g_BtlEndFadeSpoils != 0x1000) {
             if (g_BtlEndFadeSpoilsSpeed > 0) {
-                v = Math_CosLookup(g_BtlEndFadeSpoils);
+                v = Math_ExpEaseLookupReverse(g_BtlEndFadeSpoils);
             } else {
-                v = 0x1000 - Math_SinLookup(g_BtlEndFadeSpoils);
+                v = 0x1000 - Math_ExpEaseLookup(g_BtlEndFadeSpoils);
                 v = (v * 5) / 4;
             }
         } else {
@@ -1377,7 +1377,7 @@ void BtlEnd_DrawSpoilPages(void)
     }
 }
 
-void func_00223878(void)
+void BtlEnd_DrawCaptionFixed(void)
 {
     TOMenuOpenPktBuffTmp();
     TOMkpWindowPlain(0x10B, 0xC4, 0xE8, 0x16);
@@ -1659,7 +1659,7 @@ void TkBtlEndInit(int a0, int a1)
     Math_SemicircleTable(g_TkBtlEndSemicircleTable34, 0x22, 0xC);
 }
 
-void func_002243C0(int a0, int a1, int a2) {
+void BtlEnd_DrawSheetCellPlate(int a0, int a1, int a2) {
     TOMenuOpenPktBuffTmp();
     TOMkpShapePair(0xDA, 0xDB, a1, a2, 0xD5, 0x80000000, 0x80000000);
     TOMkpMenuSheetCell(a0, a1 + 0x15, a2 + 5);

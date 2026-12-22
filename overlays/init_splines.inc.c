@@ -20,12 +20,12 @@ typedef struct {
 
 extern u8 *WORK;
 extern u8 RESOURCES[];
-extern void func_002DD128(float *), func_002DD318(float *, float *, float);
-extern void func_002DD1C8(float *, float *, float), func_002DD270(float *, float *, float);
-extern void func_002DCE08(float *, float *, float *), func_002DCE38(float *, float *, float *);
+extern void sceVu0UnitMatrix(float *), sceVu0RotMatrixY(float *, float *, float);
+extern void sceVu0RotMatrixZ(float *, float *, float), sceVu0RotMatrixX(float *, float *, float);
+extern void sceVu0ApplyMatrix(float *, float *, float *), sceVu0MulMatrix(float *, float *, float *);
 extern int *GET_RESOURCE(void *, int);
 extern void GET_ANGLES(float *, float *, float *);
-extern float func_002B3DB0(float), func_002B3DF8(float);
+extern float op_random(float), op_random_p(float);
 extern int func_002EFD78(void);
 extern void INIT_RENDER(void *, int, float *);
 extern void UPDATE_SPLINES(void), QUEUE_UPDATE(u8 *);
@@ -79,7 +79,7 @@ void INIT_SPLINES(void) {
     register int i __asm__("$23");
     effect = WORK;
     s = (Spline *)(effect + SPLINE_ARRAY);
-    func_002DD128(identity);
+    sceVu0UnitMatrix(identity);
     offset[3] = 1.0f;
     bend[3] = 1.0f;
     offset[2] = -8.0f;
@@ -90,11 +90,11 @@ void INIT_SPLINES(void) {
 #endif
     bend[0] = 0.0f;
     bend[2] = 0.0f;
-    func_002DD318(temp, identity, *(float *)(effect + 0xFB4));
+    sceVu0RotMatrixY(temp, identity, *(float *)(effect + 0xFB4));
 #ifndef SPLINE_HEIGHT_JITTER
     offsetPtr = offset;
 #endif
-    func_002DCE08(start, temp, OFFSET_VECTOR);
+    sceVu0ApplyMatrix(start, temp, OFFSET_VECTOR);
     VEC_OP("vadd", start, start, effect + 0xF60);
     origin = (float *)(effect + 0xFC0);
     track = (float *)(effect + TRACK_OFFSET);
@@ -104,9 +104,9 @@ void INIT_SPLINES(void) {
 #ifndef SPLINE_HEIGHT_JITTER
     color = 32;
 #endif
-    func_002DD128(facing);
+    sceVu0UnitMatrix(facing);
     facing[10] = 0.5f;
-    func_002DD318(facing, facing, *(float *)(effect + 0xFB4));
+    sceVu0RotMatrixY(facing, facing, *(float *)(effect + 0xFB4));
 
     anglePtr = angles;
 #ifndef SPLINE_HEIGHT_JITTER
@@ -118,12 +118,12 @@ void INIT_SPLINES(void) {
         /* DEBT(REG): Keep factor in SCALE_REGISTER for the assignment from 0x3DCCCCCD. */
         register int factor __asm__(SCALE_REGISTER);
 #ifdef SPLINE_HEIGHT_JITTER
-        offset[1] = func_002B3DB0(20.0f);
+        offset[1] = op_random(20.0f);
 #endif
-        offset[2] = func_002B3DB0(50.0f);
-        func_002DD318(temp, identity, func_002B3DB0(3.1415927f));
-        func_002DCE38(temp, facing, temp);
-        func_002DCE08(end, temp, OFFSET_VECTOR);
+        offset[2] = op_random(50.0f);
+        sceVu0RotMatrixY(temp, identity, op_random(3.1415927f));
+        sceVu0MulMatrix(temp, facing, temp);
+        sceVu0ApplyMatrix(end, temp, OFFSET_VECTOR);
         VEC_OP("vadd", end, end, origin);
         end[3] = 1.0f;
         copy_vec(s->start, start);
@@ -133,15 +133,15 @@ void INIT_SPLINES(void) {
         SCALE_XYZ(body, factor);
         VEC_OP("vadd", body, body, start);
         GET_ANGLES(anglePtr, start, end);
-        func_002DD1C8(temp, identity, func_002B3DB0(3.1415927f));
-        func_002DD270(temp, temp, angles[0]);
-        func_002DD318(temp, temp, angles[1]);
-        bend[1] = func_002B3DF8(100.0f);
+        sceVu0RotMatrixZ(temp, identity, op_random(3.1415927f));
+        sceVu0RotMatrixX(temp, temp, angles[0]);
+        sceVu0RotMatrixY(temp, temp, angles[1]);
+        bend[1] = op_random_p(100.0f);
 #ifndef SPLINE_HEIGHT_JITTER
         /* DEBT(ORDER): Keep rotatedPtr live across this point with offset[2] available. */
         __asm__("" : "+r"(rotatedPtr) : "m"(offset[2]), "r"(color));
 #endif
-        func_002DCE08(ROTATED_VECTOR, temp, bendPtr);
+        sceVu0ApplyMatrix(ROTATED_VECTOR, temp, bendPtr);
         VEC_OP("vadd", body, body, ROTATED_VECTOR);
         body->points[0][3] = 1.0f;
         copy_vec(s->body.points[1], (float *)body);

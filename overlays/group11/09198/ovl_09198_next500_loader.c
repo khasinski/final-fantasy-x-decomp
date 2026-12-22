@@ -6,7 +6,7 @@ extern u8 D_01C54550[];
 OvlR6Obj *opu_init(int a, void *b, Oef2Hdr *c, void *d, int e, int f, int g);
 
 void func_01B00A58(OvlR6Obj *);
-void func_002B4630(Oef2Hdr *, void *);
+void op_oef2_set(Oef2Hdr *, void *);
 extern u8 D_01BAB430[];
 #define SHARED_FN func_01B01498
 #define SHARED_S1 D_01C54550

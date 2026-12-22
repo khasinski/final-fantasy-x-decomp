@@ -30,12 +30,12 @@ void ovl_09431_01b1a198(Arg1a198 *arg)
     for (;;) {
         switch (data->state) {
         case 0:
-            func_001CE050(sub->obj, 186);
+            MsEffectSetMotion(sub->obj, 186);
             data->state++;
             break;
         case 1:
             if (func_001CE1A8(sub->obj) != 0) {
-                func_001CE050(sub->obj, 187);
+                MsEffectSetMotion(sub->obj, 187);
                 data->timer = 0;
                 data->state++;
             }
@@ -47,7 +47,7 @@ void ovl_09431_01b1a198(Arg1a198 *arg)
             data->state = 10;
             continue;
         case 10:
-            func_001CE050(sub->obj, 188);
+            MsEffectSetMotion(sub->obj, 188);
             data->state++;
             break;
         case 11:
@@ -57,7 +57,7 @@ void ovl_09431_01b1a198(Arg1a198 *arg)
             }
             break;
         case 20:
-            func_001CE050(sub->obj, 190);
+            MsEffectSetMotion(sub->obj, 190);
             data->state++;
             break;
         case 21:

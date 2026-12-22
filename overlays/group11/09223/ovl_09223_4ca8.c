@@ -14,9 +14,9 @@ extern void func_01B08CB0(void *);
 extern void func_01B05C60(void *);
 extern void func_01B07790(void *);
 extern float func_01B0C600(void *);
-extern int func_001B6EF8(s32, float);
+extern int MsSetChrRot(s32, float);
 struct Oef2Hdr;
-extern s32 func_001BBBD8(s32, u8, void *, void *, void *);
+extern s32 MsGetDamageResult(s32, u8, void *, void *, void *);
 extern void func_01B04C48(void);
 
 extern void *D_01B0004C;
@@ -154,11 +154,11 @@ s32 func_01B04CA8(void) {
 
     {
         u8 id = D_01B004F8;
-        func_001B6790(D_01B004EC, arg.vecs.v0);
-        func_001B6790(id, arg.vecs.u.v1);
-        func_002DD038(arg.vecs.v0, arg.vecs.u.v1, arg.vecs.v0);
+        MsGetChrPos(D_01B004EC, arg.vecs.v0);
+        MsGetChrPos(id, arg.vecs.u.v1);
+        sceVu0SubVector(arg.vecs.v0, arg.vecs.u.v1, arg.vecs.v0);
         D_01B00E10 = func_01B0C600(arg.vecs.v0);
-        func_001B6EF8(D_01B004EC, D_01B00E10);
+        MsSetChrRot(D_01B004EC, D_01B00E10);
     }
 
     arg.p.a = D_01B00DE0;
@@ -168,13 +168,13 @@ s32 func_01B04CA8(void) {
     *(s32 *)(D_01B00DE0 + 0x20) = 0;
     *(s32 *)(D_01B00DE0 + 0x24) = (s32)((4.712389f - D_01B00E10) * 32768.0f / 3.1415927f);
 
-    func_002B4980(D_01B004D8);
+    op_oef2_set2(D_01B004D8);
     D_01B0D1F4 = P8ParticleConfig(D_01B004D8, 0);
-    func_002678E0(D_01B0D1F4, &D_01B00050);
-    func_00267A68(&D_01B0D1C8, D_01B0D1F4, D_01B58200, 0x200000);
-    func_002D02E8(D_01B004D8, 0, 1000, 2);
+    _pppInitData(D_01B0D1F4, &D_01B00050);
+    pppInitEnv(&D_01B0D1C8, D_01B0D1F4, D_01B58200, 0x200000);
+    op_oef2_tex_clut_cue_multi(D_01B004D8, 0, 1000, 2);
     func_002944B0(D_01B004D8, 0, 1000, 2);
-    D_01B00E14 = (func_001BBBD8(D_01B004E8, D_01B004F8, &tmp, &tmp, &tmp) == 1);
+    D_01B00E14 = (MsGetDamageResult(D_01B004E8, D_01B004F8, &tmp, &tmp, &tmp) == 1);
     func_01B04C48();
     return 0;
 }

@@ -109,7 +109,7 @@ void AtelSetHelpEventFlag(int a, int b);
 int AtelGetHelpEventFlag(int v);
 
 
-int func_00227FD8(int a, int b);
+int TkSetLegendAbility(int a, int b);
 int AtelCheckCaptMonster(int a, int b, int c, int d);
 
 extern int D_0036E998[];
@@ -193,7 +193,7 @@ void TOSetAlbhedFlg(int v);
 void TkMsImportantClear(int v);
 
 int AtelBattleEndCallback(int a, int b, int c, int d);
-void func_001463F0(int v);
+void AtelEventSetUpForBattle(int v);
 void AtelEventRemoveForBattle(int v);
 void *func_00208448(void);
 void SndStartShoutStream(int a, int b, int c);
@@ -387,7 +387,7 @@ void AtelSetMoveArrivalRadius(Actor *a, int i, float f);
 void AtelSetCurMoveSpline(Actor *a, ScriptSpline *data);
 ActorMovement *AtelGetCurMoveBlock(Actor *a);
 
-int func_0013AF90(int id);
+int AtelGetIDFromBindPC(int id);
 float AtelGetRotYawFromID(int id);
 float AtelGetRotPitchFromID(int id);
 float AtelGetRotRollFromID(int id);
@@ -396,8 +396,8 @@ float AtelGetMovePitchFromID(int id);
 int AtelIsBind(int id);
 int AtelIsElemBind(int id, int idx);
 Chr *AtelGetCharHandleFromBindPC2(int id);
-int func_0013B1A8(int id, int idx);
-int func_0013B210(int id, int idx);
+int AtelGetElemHandleFromBindPC(int id, int idx);
+int AtelGetElemHandleFromBindPC2(int id, int idx);
 void Ch_SetPos3_thunk(Chr *c, float x, float y, float z);
 
 void Atel_SetLevelVectors(Actor *a, float x, float y, float z);
@@ -503,10 +503,10 @@ void AtelReleaseSignalNode(Actor *a, void *n);
 void AtelDeleteSignal(int id, AtelSignalLink *n);
 int AtelRegistSignalMain(AtelSignalRequest *r, int x);
 int AtelRegistSignal(int a, int b, int c, int d, int e);
-int func_00142560(AtelSignalRequest *r);
+int AtelRegistSignal2WithoutSameLevel(AtelSignalRequest *r);
 int func_001425E0(int a, int b, int c, int d, int e);
 
-int func_00142610(AtelSignalRequest *r);
+int AtelRegistSignal2WithoutSameTag(AtelSignalRequest *r);
 void AtelReplyToReqSw(Actor *a, AtelSignal *n);
 void AtelReplyToReqEw(Actor *a, AtelSignal *n);
 int AtelGetRequestLevel(int id);
@@ -572,6 +572,6 @@ int Atel_GetWindowStatus(int id);
 void AtelSetSndCameraPos(void);
 
 void AtelReadSavedSystemMotionGroups(Actor *a);
-void func_00145EC0(Actor *a, int v);
+void Atel_SetElemsHideEventShadowOff(Actor *a, int v);
 
 #endif

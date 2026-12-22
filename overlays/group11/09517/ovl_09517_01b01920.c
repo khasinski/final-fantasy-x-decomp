@@ -155,11 +155,11 @@ void ovl_09517_01b01920(void) {
     t2 = oef2Texture(&D_01B0DF20, 10)->header.tex0;
     s3 = func_01B02238(-1);
     func_01B02940(-1, m10);
-    func_002DD128(m50);
-    func_002DD1C8(m50, m50, 3.14159274f);
-    func_002DD318(m50, m50, -1.57079637f);
-    func_002DD128(m90);
-    func_002DD318(m90, m90, -1.57079637f);
+    sceVu0UnitMatrix(m50);
+    sceVu0RotMatrixZ(m50, m50, 3.14159274f);
+    sceVu0RotMatrixY(m50, m50, -1.57079637f);
+    sceVu0UnitMatrix(m90);
+    sceVu0RotMatrixY(m90, m90, -1.57079637f);
     func_01B00B78();
     func_01B00D40(s3, D_01B087B4, m10, m50, m90, t1, t2, &col1, &col2, work->f650, 0.0f, work->f654, 0.0f);
     func_01B00C48();

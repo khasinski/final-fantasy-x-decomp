@@ -206,7 +206,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     KeStripEnd *end;
 
     /* first triangle of the strip: projects the points in $vf11/$vf12, loads the third */
-    void func_002803F8(void)
+    void KeThBP_MkGifPkStripStart(void)
     {
         KeQw *tags = g_KeThGifTagTable;
         register KeStrip *s __asm__("$11") = st; /* DEBT(REG): hold strip state in t3 matching original strip asm */
@@ -493,7 +493,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
         }
     }
     /* strip body: one segment (two vertices) per pass */
-    void func_00280860(void)
+    void KeThBP_MkGifPkStripBody(void)
     {
         KeQw *tags = g_KeThGifTagTable;
         KeStrip *s = st;
@@ -802,7 +802,7 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
                          : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "memory");
     }
     /* strip end */
-    void func_00280D28(void)
+    void KeThBP_MkGifPkStripEnd(void)
     {
         register KeQw *tags __asm__("$11") = g_KeThGifTagTable; /* DEBT(REG): hold tag table in t3 matching original strip asm */
         register KeStrip *s __asm__("$10"); /* DEBT(REG): hold strip state in t2 matching original strip asm */
@@ -1103,11 +1103,11 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
             st->left = st->count1;
             goto third; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
-        func_002803F8();
+        KeThBP_MkGifPkStripStart();
         st->count0--;
-        func_00280860();
+        KeThBP_MkGifPkStripBody();
         if (st->count1 == 0) {
-            func_00280D28();
+            KeThBP_MkGifPkStripEnd();
             goto done; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         st->left = st->count1;
@@ -1120,10 +1120,10 @@ int KeThBP_MkGifPk(KeThDrawArg *a)
     second:
         func_00280FD0();
     third:
-        func_002803F8();
+        KeThBP_MkGifPkStripStart();
     rest:
-        func_00280860();
-        func_00280D28();
+        KeThBP_MkGifPkStripBody();
+        KeThBP_MkGifPkStripEnd();
     }
 done:
     end = (KeStripEnd *)st->pkt;
@@ -2325,8 +2325,8 @@ typedef struct HazeSetup {
 } HazeSetup;
 
 /* Builds the GS setup packet of the haze sprite in scratch memory and loads it, with the constants of
- * func_002832F0, into VU0 registers. */
-void func_002830A0(KeHazeArg *a)
+ * KeHaze_MkGifPk, into VU0 registers. */
+void KeHaze_InitDrawRegs(KeHazeArg *a)
 {
     HazeSetup *buf = op_spr_alloc(sizeof(*buf));
     u64 sc;
@@ -2422,7 +2422,7 @@ void func_002830A0(KeHazeArg *a)
 
 
 
-int func_002832F0(KeHazeArg *arg)
+int KeHaze_MkGifPk(KeHazeArg *arg)
 {
     s32 pos[4];
     u8 *out = arg->out;
@@ -2752,7 +2752,7 @@ void pppKeThDraw(char *base, u8 *ev, T6_PrEnt *ctx)
     KeThCp_Draw(cp, g_pppWorldScreenMatrix, sc, (u8 *)cp + 0x10, &g_pppPacketPtr, a5, a6, col);
 }
 
-void func_00283B00(ScriptWork *base, T6_PrEnt *ctx)
+void pppKeThCon(ScriptWork *base, T6_PrEnt *ctx)
 {
     V6Wk *w = SLOT_WORK(V6Wk, base, ctx, 0);
     V6Sub *s = &w->s;
@@ -2802,7 +2802,7 @@ typedef struct Ke3BA0Work {
     void *src;
 } Ke3BA0Work;
 
-void func_00283BA0(ScriptWork *base, Ke3BA0Key *k, T6_PrEnt *ctx)
+void pppKeThPath(ScriptWork *base, Ke3BA0Key *k, T6_PrEnt *ctx)
 {
     Ke3BA0Work *w = SLOT_WORK(Ke3BA0Work, base, ctx, 0);
 
@@ -2820,7 +2820,7 @@ void func_00283BA0(ScriptWork *base, Ke3BA0Key *k, T6_PrEnt *ctx)
     }
 }
 
-void pppKeThResCon(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeThPathCon(ScriptWork *base, T6_PrEnt *ctx) {
     WkwCw1C *w = SLOT_WORK(WkwCw1C, base, ctx, 0);
 
     w->w1C = 0;
@@ -2835,7 +2835,7 @@ void func_00283C70(ScriptWork *base, T6_PrEnt *ctx)
     w->w1C = 0;
 }
 
-void func_00283C98(ScriptWork *base, T6_PrEnt *ctx) {
+void pppKeThResCon(ScriptWork *base, T6_PrEnt *ctx) {
     KeThResHd_Init(SLOT_WORK(Pool, base, ctx, 0), 1, 3);
 }
 

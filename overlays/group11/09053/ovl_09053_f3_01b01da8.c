@@ -8,7 +8,7 @@ void func_01B01DA8(int idx, void *a1, float *m)
 
     func_01B01D68(idx, a1, m);
     s = 1000.0f / func_01B02EE0(idx);
-    func_002DD998(m, m, s);
-    func_002DD998(m + 4, m + 4, s);
-    func_002DD998(m + 8, m + 8, s);
+    sceVu0ScaleVectorXYZ(m, m, s);
+    sceVu0ScaleVectorXYZ(m + 4, m + 4, s);
+    sceVu0ScaleVectorXYZ(m + 8, m + 8, s);
 }

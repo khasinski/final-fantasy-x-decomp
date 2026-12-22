@@ -4,7 +4,7 @@
 typedef float sceVu0FMATRIX[4][4];
 typedef float sceVu0FVECTOR[4];
 
-extern float func_00110AF0(void *);
+extern float Ch_GetDataScale(void *);
 extern void *func_01B02578(int, int);
 
 #define SHARED_FN ovl_09493_1218

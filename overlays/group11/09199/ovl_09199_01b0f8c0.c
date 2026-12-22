@@ -63,7 +63,7 @@ extern u8 D_01B00C80[];
 
 extern void func_01B0F738(void *);
 extern void KeThCp_Update(void *);
-extern void func_00282358(void *, void *, float *, void *, void *, unsigned long, unsigned long, void *);
+extern void KeThCp_Draw(void *, void *, float *, void *, void *, unsigned long, unsigned long, void *);
 
 static inline void iter_children(CtxF8C0 *a0)
 {
@@ -112,7 +112,7 @@ void func_01B0F8C0(CtxF8C0 *a0)
         }
         {
             register u8 *sp_p __asm__("$29"); /* DEBT(REG): pin to match ee-gcc allocation */
-            func_002DCEC8((float *)(sp_p + 0x40), s0->f48 + 0xB0);
+            sceVu0Normalize((float *)(sp_p + 0x40), s0->f48 + 0xB0);
         }
         vec.v[3] = 1.0f;
         arg.f04 = (float *)(s0->f4C + 0x20);
@@ -124,6 +124,6 @@ void func_01B0F8C0(CtxF8C0 *a0)
         if (D_01B00040 == 0) {
             KeThCp_Update(&arg);
         }
-        func_00282358(s0->f30, D_01B00C80, scale.v, s0->f40, D_01B00048, 0x48, 0x51801UL, s0->f20);
+        KeThCp_Draw(s0->f30, D_01B00C80, scale.v, s0->f40, D_01B00048, 0x48, 0x51801UL, s0->f20);
     }
 }

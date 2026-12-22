@@ -48,7 +48,7 @@ static inline void buildModel(CharacterDraw *draw, MdcHdr *buffer, s32 size)
     arg.w0C = 0xF0000;
     arg.w10 = 0xBB800;
     arg.mode = 2;
-    arg.work = D_00303550;
+    arg.work = g_SgPacketPtr;
     arg.flags = 1;
     func_01B05C78(&arg);
 }

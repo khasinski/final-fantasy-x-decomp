@@ -310,7 +310,7 @@ void func_00251BA8(int a, int b)
     SqsIopCommandAppend(0x9, a, b, 0, 0, 0, 0, 0);
 }
 
-void func_00251BD0(int a, int b, int c, int d, int e)
+void SqsSetReverb(int a, int b, int c, int d, int e)
 {
     SqsReportStandby();
     if (c > 0) {
@@ -354,7 +354,7 @@ int func_00251D10(int a)
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00251D58(int a, int b)
+int SqsWaveSlotLoad(int a, int b)
 {
     SqsReportStandby();
     SqsIopCommandAppend(0xF, a, b, 0, 0, 0, 0, 0);
@@ -555,7 +555,7 @@ void iMusicReplayPointClear(int a)
     SqsIopCommandAppend(0x1A, a > 0xFF ? -1 : a, 0, 0, 0, 0, 0, 0);
 }
 
-int func_002524B8(int shift)
+int iMusicPlayStatus(int shift)
 {
     if (shift != 0) {
         g_SqsStatusHistory.oldest = g_SqsStatusHistory.older;
@@ -619,7 +619,7 @@ void SqsSeSeparateDataSend(void *a, int b, int c)
     }
 }
 
-void func_00252768(int a, int b)
+void SqsSeBlockWaveLoad(int a, int b)
 {
     if (b == 1) {
         SqsReportStandby();
@@ -713,7 +713,7 @@ void SqsSePitchTranslate(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     SqsIopCommandAppend(0x30, arg0, arg1, a3, (v0 | arg4) & 0xFFFF, 0, 0, 0);
 }
 
-int func_00252AE8(int shift)
+int SqsSePlayStatus(int shift)
 {
     if (shift != 0) {
         _s_C910.oldest = _s_C910.older;
@@ -735,7 +735,7 @@ int iVoicePlayStatus(int a)
     return g_SqsVoicePlayFlag;
 }
 
-void func_00252BB0(int a, int b, int c)
+void iVoiceStandby(int a, int b, int c)
 {
     SqsReportStandby();
     SqsIopCommandAppend(0x34, a, b, c, 0, 0, 0, 0);
@@ -1071,7 +1071,7 @@ void SqsStraightStreamingVolumeTranslate(int a, int b)
 }
 
 
-void func_00253628(int a, int b)
+void SqsBattleStreamingDataSend(int a, int b)
 {
     SifDmaTransfer *p;
     int n;
@@ -1186,7 +1186,7 @@ void func_00253940(int bit, int set)
     }
 }
 
-int func_00253988(int *out)
+int SqsSpuCaptureRead(int *out)
 {
     int i;
 
@@ -1208,7 +1208,7 @@ int func_00253A60(int a)
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00253A98(int a, int b, int c, int d, int e, int f, int g, int h, int i)
+int SqsSpuVoiceKeyOn(int a, int b, int c, int d, int e, int f, int g, int h, int i)
 {
     g_SqsRpcSendBuf[0] = a;
     g_SqsRpcSendBuf[1] = b;
@@ -1223,7 +1223,7 @@ int func_00253A98(int a, int b, int c, int d, int e, int f, int g, int h, int i)
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00253AF8(int a, int b, int c, int d, int e, int f, int g, int h, int i)
+int SqsSpuVoiceSetParam(int a, int b, int c, int d, int e, int f, int g, int h, int i)
 {
     g_SqsRpcSendBuf[0] = a;
     g_SqsRpcSendBuf[1] = b;
@@ -1278,7 +1278,7 @@ int func_00253C60(int a)
     return *g_SqsRpcRecvBuf;
 }
 
-int func_00253C98(void)
+int SqsReportIopSoundLoad(void)
 {
     int result = 0;
     int total;
@@ -1299,7 +1299,7 @@ int func_00253C98(void)
     return result;
 }
 
-int func_00253D58(int a)
+int SqsIopSoundInfoRequest(int a)
 {
     if (SqsSifDmaState(1, 0) < 0) {
         *g_SqsRpcSendBuf = a;

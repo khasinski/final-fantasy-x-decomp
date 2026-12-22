@@ -51,9 +51,9 @@ void func_01B07730(S7730Obj *a0, void *a1, s32 a2, void *a3, void *a4)
     m[2] = a0->s40;
     func_01B0DBC0(s1);
 
-    func_002DD038(v, a0->v70, a3);
-    func_002DCEC8(v, v);
-    func_002DD068(a0->vC0, v, 5.0f);
+    sceVu0SubVector(v, a0->v70, a3);
+    sceVu0Normalize(v, v);
+    sceVu0ScaleVector(a0->vC0, v, 5.0f);
 
     a0->vC0[3] = 0.0f;
     a0->vC0[1] += -2.0f;

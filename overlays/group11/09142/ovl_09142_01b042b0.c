@@ -54,6 +54,6 @@ reload:
         op_spline_xyz_table(a0, pts, count);
     }
     func_01B04028();
-    func_002DCE38(mtx, D_006A3A70, D_006A3970);
+    sceVu0MulMatrix(mtx, g_pppScreenMatrix, g_pppCameraMatrix);
     op_spline_draw_path3((u8 *)pts, (int)a0, count, mtx, D_01B047F0);
 }

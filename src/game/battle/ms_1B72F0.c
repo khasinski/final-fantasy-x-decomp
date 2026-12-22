@@ -28,7 +28,7 @@ s32 MsGetChrBtlPos(s32 id, float *pos) {
         if (c->params.f39D != 0) {
             float y = pos[1];
 
-            func_001B6790(id, pos);
+            MsGetChrPos(id, pos);
             pos[1] = y;
         }
         return -1;
@@ -59,7 +59,7 @@ float MsGetChrBtlPosHeight2(int id) {
     return r;
 }
 
-void func_001B7498(int arg, int dir) {
+void MsSetBtlChrWeight(int arg, int dir) {
     u8 id = arg;
     if (MsBtlChrNumCheck(id) != 0) {
         BtlChr *c = MsGetChr(id);
@@ -78,7 +78,7 @@ void func_001B7498(int arg, int dir) {
     }
 }
 
-void func_001B7518(Chr **p, float v) {
+void msSetChrWeight(Chr **p, float v) {
     if (*p != 0) {
         Ch_SetWeight(*p, v);
     }
@@ -198,13 +198,13 @@ int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out) {
     chr = c->chr;
     switch (kind) {
     case 1:
-        func_001B6790(id, sp0);
+        MsGetChrPos(id, sp0);
         break;
     case 8:
         MsGetChrBottomPos(id, sp0);
         break;
     case 9:
-        func_001B69D0(id, sp0);
+        MsGetChrOrgCenterPos(id, sp0);
         break;
     case 2:
         MsGetChrDir(id, sp0);
@@ -236,7 +236,7 @@ int MsGetChrInfoOne(int id, int kind, int arg2, float f, float *out) {
         break;
     case 13:
         if (chr != 0) {
-            func_001B6790(id, sp10);
+            MsGetChrPos(id, sp10);
             Ch_OptposGet(chr, arg2, sp0);
             MsSubPoint(sp0, sp0, sp10);
         }
@@ -550,7 +550,7 @@ u8 MsGetDeathLevel(u8 id) {
     return 0;
 }
 
-int func_001B84F8(int arg) {
+int MsGetChrMotionSpeedNormal(int arg) {
     u8 id = arg;
     u16 r = 0;
     if (MsBtlChrNumCheck(id)) {
@@ -559,7 +559,7 @@ int func_001B84F8(int arg) {
     return r;
 }
 
-int func_001B8548(int id) {
+int MsCheckChrDisableMove(int id) {
     int r = 0;
     BtlChr *c;
 
@@ -595,7 +595,7 @@ s8 func_001B8630(u8 id) {
     return 0;
 }
 
-int func_001B8670(int id, int on, float f) {
+int MsSetChrTargetDir(int id, int on, float f) {
     BtlChr *c;
 
     id &= 0xFF;
@@ -675,7 +675,7 @@ int MsSetDirThetaMode(BtlChr *c)
 {
     int state;
 
-    if ((((u16)c->params.statusFlags >> 11) & 1) != 0)
+    if ((((u16)c->params.statusFlags >> BTL_ST_THREATEN) & 1) != 0)
     {
         state = 2;
     }

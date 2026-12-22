@@ -217,7 +217,7 @@ extern void Ch_MotionSetHokan(struct Chr *, int);
 extern int MsGetWeaponHandle(int, int);
 extern s32 MsEffectCheckMotion(s32);
 extern void op_et_bindeff(struct Chr *);
-extern int func_002D0570(s32);
+extern int op_oef2_tex_clut_cue_check(s32);
 
 extern void func_01B0F810(void *);
 extern void func_01B0F878(void *);
@@ -372,7 +372,7 @@ retry:
         Msg60 *m;
         SceneTranslation *t;
         ResourceNode *e;
-        func_0014D3F0(7, 0, op_oef2_a_get(D_01B00960, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00960, 5, 0));
         m = &m60;
         m->translation.parent = &D_01B00F70;
         m60.translation.source = p5600;
@@ -438,7 +438,7 @@ retry:
             EgoVec *t17;
             AnimationNode *particle;
             ComponentTransformNode *xf;
-            func_001CE050(D_01B00B90, 0xD9);
+            MsEffectSetMotion(D_01B00B90, 0xD9);
             f70 = &D_01B00F70;
             m = (Msg60 *)(vec50 + 8);
             m60.m70.p0 = pos;
@@ -517,9 +517,9 @@ retry:
             t20->v.y -= 5.0f;
             vec40[2] = 0.0f;
             vec40[3] = 1.0f;
-            func_002DD0C0(mat00, p5600->matrix);
-            func_002DD0B0(&mat00[12], D_01B00CC0);
-            func_002DCE08(vec40, mat00, vec40);
+            sceVu0CopyMatrix(mat00, p5600->matrix);
+            sceVu0CopyVector(&mat00[12], D_01B00CC0);
+            sceVu0ApplyMatrix(vec40, mat00, vec40);
             m60.p.p0 = t17;
             (&m2->p)->p4 = f70;
             t20->v.x += vec40[0];
@@ -617,7 +617,7 @@ retry:
 
     case 31:
         if (s8->stateFrames >= 80) {
-            func_001CE050(D_01B00B90, 0xDA);
+            MsEffectSetMotion(D_01B00B90, 0xDA);
             s8->state++;
         }
         break;
@@ -673,7 +673,7 @@ retry:
         }
     case 61:
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
-            func_001CE050(D_01B00B90, 0xDB);
+            MsEffectSetMotion(D_01B00B90, 0xDB);
             s8->state++;
         }
         break;
@@ -811,8 +811,8 @@ retry:
 
     case 51:
         if (s8->stateFrames >= 30) {
-            func_002D02E8(D_01B00960, 10, 11, 2);
-            func_001CE050(D_01B00B90, 0xDC);
+            op_oef2_tex_clut_cue_multi(D_01B00960, 10, 11, 2);
+            MsEffectSetMotion(D_01B00B90, 0xDC);
             s8->stateFrames = 0;
             s8->state++;
         }
@@ -847,7 +847,7 @@ retry:
             rot2 = &D_01B05150;
             scale3 = &D_01B04DC0[7];
             transform = &D_01B058A0;
-            func_002DD0B0(&((EgoVec *)r_18_p)->v, pos4610 + 0x20);
+            sceVu0CopyVector(&((EgoVec *)r_18_p)->v, pos4610 + 0x20);
             r_19_p = (EgoVec *)r_18_p + 4;
             f1 = 1.0f;
             f70 = &D_01B00F70;
@@ -952,7 +952,7 @@ retry:
             m60.p.p0 = r_21_p;
             m->p.p4 = f70;
             func_01B11F30(m);
-            func_002DD0B0(((PositionTransition *)r_21_p)->position, p5210->matrix[3]);
+            sceVu0CopyVector(((PositionTransition *)r_21_p)->position, p5210->matrix[3]);
             {
                 EgoNode *parent = &D_01B00FB0;
 
@@ -1067,7 +1067,7 @@ retry:
                 link->values[0] = 30.0f;
                 link->values[1] = f1;
                 link->values[2] = 2.0f;
-                func_00282060(pool, 2, 0x80);
+                KeThResHd_Init(pool, 2, 0x80);
                 {
                     EgoNode *fb0_52 = &D_01B00FB0;
                     u8 *p4610_52 = pos4610;
@@ -1091,7 +1091,7 @@ retry:
         break;
 
     case 40:
-        if (func_002D0570(2) == 0 && D_01B04650.progress >= 1.0f) {
+        if (op_oef2_tex_clut_cue_check(2) == 0 && D_01B04650.progress >= 1.0f) {
             Msg60 *command;
             ComponentTransformNode *xf = p5360;
             AnimationNode *particle = &D_01B061D0[0];
@@ -1180,7 +1180,7 @@ retry:
 
     case 41:
         if (MsEffectCheckMotion(D_01B00B90) != 0) {
-            func_001CE050(D_01B00B90, 0xDD);
+            MsEffectSetMotion(D_01B00B90, 0xDD);
             s8->stateFrames = 0;
             s8->state = 70;
         }
@@ -1191,7 +1191,7 @@ retry:
             struct Oef2Hdr *header;
             D_01B0ACA8.state = 700;
             op_et_bindeff(p4b90->chr);
-            func_0014D3F0(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
             header = D_01B00960;
             {
                 ResourceNodeInit *message = &m60.resource;
@@ -1325,7 +1325,7 @@ retry:
             D_01B00FF0.v.x = 0.0f;
             D_01B00FF0.v.y = -50.0f;
             D_01B00FF0.v.z = -50.0f;
-            func_001CE050(D_01B00B90, 0xDF);
+            MsEffectSetMotion(D_01B00B90, 0xDF);
             {
                 Msg60 *command = &m60;
                 m60.w.p0 = p62d0;
@@ -1335,7 +1335,7 @@ retry:
                 (&command->w)->w4 = 1;
                 func_01B1C6E8(command);
             }
-            func_001CE050(D_01B00B84, 0xB1);
+            MsEffectSetMotion(D_01B00B84, 0xB1);
             s8->state++;
         }
         break;
@@ -1451,7 +1451,7 @@ retry:
 
     case 90:
         D_01B0ACA8.state = 900;
-        func_0014D3F0(7, 2, op_oef2_a_get(D_01B00960, 5, 0));
+        TkSetVibrateStream(7, 2, op_oef2_a_get(D_01B00960, 5, 0));
         s8->state++;
         break;
 
@@ -1477,7 +1477,7 @@ retry:
         D_01B00FF0.v.x = 0.0f;
         D_01B00FF0.v.y = 0.0f;
         D_01B00FF0.v.z = 30.0f;
-        func_001CE050(D_01B00B90, 0xDF);
+        MsEffectSetMotion(D_01B00B90, 0xDF);
         Ch_MotionSetHokan(p4af0->chr, 0);
         mC4 = p4af0;
         func_01B13648(&mC4);
@@ -1489,7 +1489,7 @@ retry:
             position->v.y = 0.0f;
             position->v.w = 1.0f;
         }
-        func_001CE050(D_01B00B84, 0xB3);
+        MsEffectSetMotion(D_01B00B84, 0xB3);
         Ch_MotionSetHokan(p4b90->chr, 0);
         s8->stateFrames = 0;
         s8->state++;

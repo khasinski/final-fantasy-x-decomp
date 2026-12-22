@@ -35,5 +35,5 @@ void ovl_09654_01b03d50(void)
         }
     }
     m->mode = flag;
-    func_001E4C80(0, arg);
+    MsEffectSetCameraBuf(0, arg);
 }

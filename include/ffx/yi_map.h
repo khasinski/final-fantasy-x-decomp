@@ -436,7 +436,7 @@ typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, o
     u8 pad_10104[0x2DDC0 - 0x10104];
     u8 buf2DDC0[0xF000]; /* handed to AudioDecodeBlocks by MovieViewer_Audio */
     u8 pad_3CDC0[0x503E0 - 0x3CDC0];
-    /* Camera data prepared by func_00254730. */
+    /* Camera data prepared by set_movie_camera_data. */
     float m0[16];
     float m1[16];
     float m2[16];
@@ -510,7 +510,7 @@ typedef struct S58FE54 { /* DEBT(NAME): named after g_MovieWork; large object, o
 } S58FE54;
 
 void set_movie_matrix_sub(S58FE54 *work);
-void func_00254730(float *data, int width, int height, S58FE54 *work);
+void set_movie_camera_data(float *data, int width, int height, S58FE54 *work);
 
 extern int g_MovieReady;
 

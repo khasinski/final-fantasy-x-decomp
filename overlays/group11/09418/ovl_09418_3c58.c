@@ -137,7 +137,7 @@ void func_01B03C58(TaskArg3C58 *a0)
         u.s.a0.p00 = &D_01B016F0[2];
         u.s.a0.p04 = b58;
         func_01B08AB8(&u.s.a0);
-        func_002DD0B0(&D_01B016F0[2].x, fp->fE0);
+        sceVu0CopyVector(&D_01B016F0[2].x, fp->fE0);
         {
             float y = Sg_GetSuimen() - 20.1f;
             Arg6P_09418_3c58 *p;
@@ -193,7 +193,7 @@ void func_01B03C58(TaskArg3C58 *a0)
         u.s.a0.p00 = &D_01B016F0[4];
         u.s.a0.p04 = D_01B00B58;
         func_01B08AB8(&u.s.a0);
-        func_002DD0B0(&D_01B016F0[4].x, fp->fE0);
+        sceVu0CopyVector(&D_01B016F0[4].x, fp->fE0);
         D_01B016F0[4].y += D_01B016F0[3].y * 30.0f;
 
         u.p.p00 = D_01B01D20[0];

@@ -49,13 +49,13 @@ u16 *func_01B02388(P4Thread *th, u16 *pc)
         float *pos;
         op_unit_m_scale2(th->mtx, owner->pose.scale);
         pc += 1;
-        func_002B55F0(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
+        op_rt_m_zxy(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
         pos = D_01B006A0.data[SHARD_POSITION];
         th->pos[0] = pos[0];
         th->pos[1] = pos[1];
         th->pos[2] = pos[2];
-        func_002B5880(prm->position, th->mtx, th->pos);
-        func_002B5978(prm->scaledPosition, prm->position, 16.0f);
+        op_apply_m_w1(prm->position, th->mtx, th->pos);
+        op_xyz_scale(prm->scaledPosition, prm->position, 16.0f);
         break;
     }
     case 0x2000:
@@ -63,7 +63,7 @@ u16 *func_01B02388(P4Thread *th, u16 *pc)
         /* DEBT(REG): keep the packed component pointer in v0 while v1 receives each word. */
         register const s32 *tex __asm__("$2");
         op_unit_m(th->mtx);
-        func_002B55F0(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
+        op_rt_m_zxy(th->mtx, th->mtx, owner->pose.angles, &owner->pose.position);
         tex = D_01B006A0.data[SHARD_PACKED_COMPONENTS];
         if (o1 != 0) {
             *p1 = (float)((tex[0] >> 4) & 0xFFF);

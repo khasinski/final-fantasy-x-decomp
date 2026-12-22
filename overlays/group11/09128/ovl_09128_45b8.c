@@ -13,9 +13,9 @@ typedef union {
 extern u32 g_pkt_cur;
 extern float g_rot_vec[4];
 
-extern void func_002DD3C0(float *dst, float *src, float *rot);
+extern void sceVu0RotMatrix(float *dst, float *src, float *rot);
 extern u32 func_002ECF38(float z);
-extern void func_002B2AD8(void *pkt, s32 qwc, u32 z, s32 flag);
+extern void op_packet_add_ot_model(void *pkt, s32 qwc, u32 z, s32 flag);
 
 static inline s32 div_alpha(s32 x, s32 d)
 {
@@ -110,8 +110,8 @@ void ovl_09128_45b8(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s3
     s6 = model + *(u32 *)(model + 12);
     s2 = (Qword *)g_pkt_cur;
 
-    func_002DD128(rot_mtx);
-    func_002DD3C0(rot_mtx, rot_mtx, g_rot_vec);
+    sceVu0UnitMatrix(rot_mtx);
+    sceVu0RotMatrix(rot_mtx, rot_mtx, g_rot_vec);
 
     vec_one[0] = 1.0f;
     vec_one[1] = 1.0f;
@@ -287,7 +287,7 @@ void ovl_09128_45b8(u8 *model, void *mtx, u_long64 arg2, s32 alpha_scale_arg, s3
                         qwc = 0x0E;
                     }
                     if (z <= 0x02FFFFFFU) {
-                        func_002B2AD8(t5, qwc, z / 0x3000U, 0);
+                        op_packet_add_ot_model(t5, qwc, z / 0x3000U, 0);
                     }
                 }
             }

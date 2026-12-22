@@ -34,7 +34,7 @@ extern EgoNdPart D_01B01A80, D_01B01B80[];
 extern u8 D_01B0CB50[];
 extern void *D_01B0CB7C;
 
-extern float func_002DCEA0(Vector, Vector);
+extern float sceVu0InnerProduct(Vector, Vector);
 extern void func_01B03178(void *);
 extern void func_01B041E8(void *);
 extern void func_01B042C8(void *);
@@ -413,16 +413,16 @@ retry:
                     float *a0_d = stk.direction;
                     float *a1_d = stk.direction;
                     __asm__ volatile("" : "+r"(a0_d), "+r"(a1_d));
-                    func_002DD038(a0_d, a1_d, s2);
+                    sceVu0SubVector(a0_d, a1_d, s2);
                 }
-                func_002DCEC8(stk.direction, stk.direction);
+                sceVu0Normalize(stk.direction, stk.direction);
                 {
                     u32 a1_h = 0x01B00000;
                     float *a1_m;
                     __asm__("" : "+r"(a1_h), "+r"(sp_reg));
                     a1_m = (float *)(a1_h + 0x1340);
                     __asm__("" :  : "r"(a1_m));
-                    func_002DCEC8(stk.ref_ptr, a1_m);
+                    sceVu0Normalize(stk.ref_ptr, a1_m);
                 }
                 {
                     int pv0;
@@ -432,7 +432,7 @@ retry:
                         float *a1_r = stk.ref_ptr;
                         float dot;
                         float lim;
-                        dot = func_002DCEA0(stk.direction, a1_r);
+                        dot = sceVu0InnerProduct(stk.direction, a1_r);
                         lim = -0.9f;
                         if (dot <= lim) {
                             MsgBuf *s0;
@@ -560,7 +560,7 @@ retry:
                             }
                             {
                                 r3.b = poolBytes + i * targetStride;
-                                func_001C5E90(D_01B005D0, ((EgoTgts *)r3.b)->slots[0].character.id, 0);
+                                MsSetDamage(D_01B005D0, ((EgoTgts *)r3.b)->slots[0].character.id, 0);
                             }
                             {
                                 r3.ip = stk.pend_ptr;

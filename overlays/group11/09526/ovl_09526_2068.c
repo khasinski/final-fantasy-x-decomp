@@ -15,7 +15,7 @@ typedef struct {
 
 extern int g_ovl_6c0;
 
-extern int func_001D3A70(int);
+extern int MsGetMotionNum(int);
 extern void func_01B0D6D0(void *);
 
 void ovl_09526_2068(OvlTask_09526_2068 *task)
@@ -36,10 +36,10 @@ retry:
         }
         break;
     case 10:
-        if (func_001D3A70(g_ovl_6c0) == 0x79) {
-            func_001CE050(g_ovl_6c0, 0x7A);
+        if (MsGetMotionNum(g_ovl_6c0) == 0x79) {
+            MsEffectSetMotion(g_ovl_6c0, 0x7A);
         } else {
-            func_001CE050(g_ovl_6c0, 0x8A);
+            MsEffectSetMotion(g_ovl_6c0, 0x8A);
         }
         st->state++;
         break;

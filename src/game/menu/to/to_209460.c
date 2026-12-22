@@ -533,7 +533,7 @@ s32 TOGetInternationalBaseDicType(void) {
     register s32 var_3 __asm__("$3");
 
     if (TOGetFFXLang() == 0) {
-        var_3 = (func_001BD360() == 0) ? 0 : 4;
+        var_3 = (MsGetSaveConfigEnglish() == 0) ? 0 : 4;
     } else {
         var_3 = 4;
     }
@@ -1243,11 +1243,11 @@ s32 func_0020BED0(void)
     return g_TOSwapEnvExecFlag;
 }
 
-int func_0020BEE0(void)
+int TOGetMenuLangFileGroup(void)
 {
     int r = TOGetFFXLangSwapFlag();
 
-    if (r == 1 && func_001BD360() == r) {
+    if (r == 1 && MsGetSaveConfigEnglish() == r) {
         return 4;
     }
     return 0x12;

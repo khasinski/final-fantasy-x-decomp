@@ -35,7 +35,7 @@ extern void func_01B026C8(void *, int, float, float);
 extern int func_01B02730(void *);
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 void func_01B00990(void *a0, void *a1, float *a2)
 {
@@ -54,7 +54,7 @@ void func_01B00990(void *a0, void *a1, float *a2)
     p->velocity[0] = D_01B0052C * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->velocity[1] = D_01B0052C * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->velocity[2] = D_01B0052C * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->anim.rotation = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = D_01B0051C * 0.899999976f + (D_01B0051C * 0.100000001f) * ((float)(func_002EFD78() & 0x7FFF) / 32767.0f);
     func_002EFD78();
     p->anim.r = 0x4B;
@@ -79,7 +79,7 @@ void func_01B00C20(void *a0, void *a1, float *a2)
     p->velocity[0] = D_01B00530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->velocity[1] = D_01B00530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->velocity[2] = D_01B00530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->anim.rotation = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = D_01B00520 * 0.899999976f + (D_01B00520 * 0.100000001f) * ((float)(func_002EFD78() & 0x7FFF) / 32767.0f);
 }
 
@@ -101,14 +101,14 @@ int func_01B00F60(void)
     float pos[4];
     int bone;
 
-    bone = (int)func_002B3DF8(152.0f);
+    bone = (int)op_random_p(152.0f);
     if (bone == 0) {
         bone = 1;
     }
     if (bone == 0x98) {
         bone = 0x97;
     }
-    func_00107428((struct Chr *)D_01B00854, bone, 0, (struct Vec4 *)pos);
+    Ch_ElemGetPos((struct Chr *)D_01B00854, bone, 0, (struct Vec4 *)pos);
     if (D_01B00878 < 0x168) {
         func_01B00C20(&D_01B007E0, D_01B00794, pos);
         func_01B00C20(&D_01B007E0, D_01B00794, pos);
@@ -135,8 +135,8 @@ int func_01B010C8(void)
 int func_01B010F8(Slot80 *p)
 {
     func_01B01E48(D_01B02AB0, D_01B00850);
-    D_006A3924 = &D_01B00560;
-    func_00267658(p, 0x1000, D_01B0055C->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B00560;
+    _pppStartPart(p, 0x1000, D_01B0055C->parts[0], 1);
     p->pose.position.x = -32.0f;
     p->pose.position.y = -22.0f;
     p->pose.position.z = 23.0f;

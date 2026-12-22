@@ -30,7 +30,7 @@ typedef struct {
     Ovl09724Sub sub130;
 } OvlCbObj;
 
-extern OvlSys *D_006A3924;
+extern OvlSys *g_PppCurrentHeapMgr;
 
 extern void fn_ovl_4770(float, float);
 extern void fn_ovl_4868(void *, void *, long, int, int);
@@ -45,7 +45,7 @@ void ovl_09724_0e78(OvlCbObj *a0)
     fn_ovl_4770(0.94f, g_ovl_ang);
     p50 = a0->s50;
     sub = &a0->sub110;
-    gfx = D_006A3924->p20;
+    gfx = g_PppCurrentHeapMgr->p20;
     p = (long *)func_002B49A0(g_ovl_res, 2, 0);
     fn_ovl_4868(gfx->w5C, p50, *p, (short)sub->h06 >> 7, 1);
 }
@@ -60,7 +60,7 @@ void ovl_09724_0f08(OvlCbObj *a0)
     fn_ovl_4770(0.0f, g_ovl_ang);
     p50 = a0->s50;
     sub = &a0->sub130;
-    gfx = D_006A3924->p20;
+    gfx = g_PppCurrentHeapMgr->p20;
     p = (long *)func_002B49A0(g_ovl_res, 2, 0);
     fn_ovl_4868(gfx->w23C, p50, *p, (short)sub->h06 >> 7, 1);
 }

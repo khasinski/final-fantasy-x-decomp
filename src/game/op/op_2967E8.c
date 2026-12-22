@@ -1,7 +1,7 @@
 /* tu_316 0x2967e8-0x29a8a8: medium; ~op (config/tu_map.tsv) */
 /* Module guess: event-script VM / field-event runtime (no __FILE__ string found for this range). */
 #define opus_osu_init _hdr_opus_osu_init
-#define func_002967E8 _hdr_func_002967E8
+#define opu_code_name_print _hdr_opu_code_name_print
 #define opus_clip_off_all_in_battle _hdr_opus_clip_off_all_in_battle
 #define op_et_bind_default_water _hdr_op_et_bind_default_water
 #include "common.h"
@@ -15,7 +15,7 @@
 #include "ffx/particle_work_ext.h"
 #include "ffx/sif_rpc.h"
 #undef opus_osu_init
-#undef func_002967E8
+#undef opu_code_name_print
 #undef opus_clip_off_all_in_battle
 #undef op_et_bind_default_water
 
@@ -72,7 +72,7 @@ extern char g_OpuCodeNamePartCharaScaleMsg[];
 extern char g_OpuCodeNameMotionIdleMsg[];
 extern char g_OpuCodeNameMotionIdleDeathMsg[];
 
-void func_002967E8(void *thread, u16 *pc)
+void opu_code_name_print(void *thread, u16 *pc)
 {
     int low;
     int mid;
@@ -299,7 +299,7 @@ OpusPool *opu_init(int poolKind, u16 *entryPc, struct Oef2Hdr *effect, OpusPool 
         obj->slots.serial = m;
         obj->slots.entryPc = entryPc;
         header->clear[offsetof(OpusPool, initialVector) / sizeof(u_long128)] = k;
-        idx = func_00299E68(obj, effect, 1);
+        idx = opus_get_resource_index(obj, effect, 1);
     }
     obj->slots.lists[0][0] = 0;
     opus_osu_init_group(kind, n);
@@ -352,7 +352,7 @@ u32 opu_et_unit(struct Oef2Hdr *effect, int table, int entry, int effectKey)
     int i;
     s16 v;
 
-    idx = func_00299E68(obj, effect, 1);
+    idx = opus_get_resource_index(obj, effect, 1);
     if (idx == 0xFF) {
         return 0xFFFFFFFFU;
     }
@@ -432,7 +432,7 @@ int opu_et_unit_ofs(u8 *a, int b, int c, int d)
 void opu_unit_free_by_oef2(OpusPool *obj, struct Oef2Hdr *a)
 {
     OpusPool *o = obj;
-    int eff = func_00299E68(o, a, 0);
+    int eff = opus_get_resource_index(o, a, 0);
     OpEffectStatus *e;
     int i;
     s16 *p;
@@ -647,7 +647,7 @@ void op_et_monster_free(Chr *key)
                 DebugPrintf(g_OpEtMonsterFreeEternalMsg);
             } else {
                 o = &g_OpusResidentStorage.header.pool;
-                n = func_00299E68(o, e->effect, 0);
+                n = opus_get_resource_index(o, e->effect, 0);
                 mask = 0x10000;
                 for (j = 0; j < n; j++) {
                     mask <<= 1;
@@ -663,7 +663,7 @@ void op_et_monster_free(Chr *key)
     op_et_chr_reset(i);
 }
 
-void func_002979B8(void) {
+void op_et_monster_free_all(void) {
     int i;
 
     for (i = 0; i < OP_CHARACTER_COUNT; i++) {
@@ -1687,7 +1687,7 @@ void op_et_bindeff2(Chr *key)
 
     if (g_OpEtBindEffOff == 0) {
         h = g_OpEtEncountOef2Hdr;
-        idx = func_00299E68(D_0054D5E8[0], h, 1);
+        idx = opus_get_resource_index(D_0054D5E8[0], h, 1);
         if (idx != 0xFF) {
             i = opus_get_chr_status_index(key, 0, 0);
             if (i >= 0) {
@@ -1859,7 +1859,7 @@ void EtBindDefault_setBit13(void) {
     D_00703FF0.h20 |= 0x2000;
 }
 
-int func_00299BC0(Chr *key)
+int op_et_bindeff2_ripple_check(Chr *key)
 {
     int v = func_001730F0();
     int i;
@@ -1883,14 +1883,14 @@ int func_00299BC0(Chr *key)
     return 0;
 }
 
-void func_00299C58(void)
+void op_et_bindeff2_ripple_check_all(void)
 {
     int found = 0;
     int i;
 
     for (i = 0; i < OP_EXTRA_HANDLES; i++) {
         if (owu_chr_status[i].chr != 0) {
-            found |= func_00299BC0(owu_chr_status[i].chr);
+            found |= op_et_bindeff2_ripple_check(owu_chr_status[i].chr);
         }
     }
     if (found) {
@@ -1952,7 +1952,7 @@ void opus_change_osu_en_by_chr_status(OpusPool *arg)
 void func_00299E60(void) {
 }
 
-u8 func_00299E68(OpusPool *o, struct Oef2Hdr *key, int add)
+u8 opus_get_resource_index(OpusPool *o, struct Oef2Hdr *key, int add)
 {
     int i;
 
@@ -2129,7 +2129,7 @@ void opus_change_eff_status_en(void)
     }
 }
 
-void func_0029A2E8(void)
+void opus_chr_handles_reset(void)
 {
     int i;
 

@@ -5,7 +5,7 @@
 
 extern int D_01B01390;
 
-void func_001A42D0(int a0, int a1);
+void rcefPlayStream(int a0, int a1);
 
 void func_01B00508(W3Task *t);
 void func_01B00550(W3Task *t);
@@ -15,21 +15,21 @@ void func_01B011A0(W3Task *t);
 void func_01B004B8(W3Task *t)
 {
     D_01B01390 = 0;
-    func_001A42D0(2, 0);
-    func_001A1D08(t, func_01B00508);
-    func_001A1D50(t, func_001A2058);
+    rcefPlayStream(2, 0);
+    rcefTaskSetSeq(t, func_01B00508);
+    rcefTaskCallSeq(t, func_001A2058);
 }
 
 void func_01B00508(W3Task *t)
 {
     func_001A2B58(0);
-    func_001A1D08(t, func_01B00550);
-    func_001A1D50(t, func_001A2098);
+    rcefTaskSetSeq(t, func_01B00550);
+    rcefTaskCallSeq(t, func_001A2098);
 }
 
 void func_01B00550(W3Task *t)
 {
-    func_0019FF90(&D_00313CB0, func_01B011A0);
-    func_001A1D08(t, func_01B005A0);
-    func_001A1DF0(t, 0x1E);
+    rcefMainCreateTask(&D_00313CB0, func_01B011A0);
+    rcefTaskSetSeq(t, func_01B005A0);
+    rcefTaskWait(t, 0x1E);
 }

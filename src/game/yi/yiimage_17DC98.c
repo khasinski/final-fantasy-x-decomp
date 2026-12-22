@@ -392,7 +392,7 @@ void yiImage_BuildTexRegs(Sys597F00 *s, YiImage *img)
     img->regionClamp = 0xAULL | ((u64)(u32)img->x << 4) | ((u64)(u32)(img->x + img->w - 1) << 14) | ((u64)(u32)img->y << 24) | ((u64)(u32)(img->y + img->h - 1) << 34);
 }
 
-int func_0017EDC8(Sys597F00 *s, YiImage *img) {
+int yiImageRman_entry(Sys597F00 *s, YiImage *img) {
     u32 i;
     u32 psm;
     int size;
@@ -833,7 +833,7 @@ int yiImage_readonlyTIM1(Sys597F00 *s, YiImage *img)
 {
     u8 buf[0x60];
 
-    if (!func_0017EDC8(s, img)) {
+    if (!yiImageRman_entry(s, img)) {
         img->flags |= 2;
         yiAssert(0, g_YiImageReadTim2AssertName, g_YiImageAllocErrorMsg);
         return -1;
@@ -868,7 +868,7 @@ int yiImage_Upload(Sys597F00 *s, YiImage *img)
     return 0;
 }
 
-int func_00180270(Sys597F00 *s, YiImage *img)
+int yiImage_DuplicatePixelPairs(Sys597F00 *s, YiImage *img)
 {
     u8 *p;
     u32 x;

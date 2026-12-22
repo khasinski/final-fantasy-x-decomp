@@ -7,7 +7,7 @@ void SHARED_FN(void)
     SHARED_S2(0);
     obj = SHARED_S3(0);
     obj->active = 1;
-    func_002DD128(obj->matrix);
-    func_002DD318(obj->matrix, obj->matrix, scene->heading);
+    sceVu0UnitMatrix(obj->matrix);
+    sceVu0RotMatrixY(obj->matrix, obj->matrix, scene->heading);
     MMI_COPY_VEC_A3(obj->matrix[3], scene->start);
 }

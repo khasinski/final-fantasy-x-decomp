@@ -23,8 +23,8 @@ typedef struct {
     Ovl09563Obj objs[12];
 } OvlGroup;
 
-extern void *D_006A3924;
-extern void *D_006A3BCC;
+extern void *g_PppCurrentHeapMgr;
+extern void *g_pppPacketPtr;
 
 extern u8 D_01B00040;
 extern u8 D_01B008B0;
@@ -40,17 +40,17 @@ extern u8 D_01B07CF0;
 extern u8 D_01D07390;
 extern u8 D_01D87790;
 
-extern void func_00173520(void *);
-extern void func_00173650(void *);
+extern void yiGetBackColor(void *);
+extern void yiSetBackColor(void *);
 extern int func_001CDAF8(int);
 extern void func_001CDC58(int, int);
 extern void func_001CDDD8(int);
-extern int func_001CEA70(int, int, int);
+extern int MsEffectCameraGet(int, int, int);
 extern void func_00267530(void *);
-extern void func_002678E0(void *, void *);
-extern void func_00267A68(void *, void *, void *, int);
-extern void func_0026AA10(void *, void *, int);
-extern void func_0026BE48(void *, int);
+extern void _pppInitData(void *, void *);
+extern void pppInitEnv(void *, void *, void *, int);
+extern void pppCreateHeap(void *, void *, int);
+extern void pppGetRotMatrixY(void *, int);
 
 extern void func_01B00A90(void *, int, float, float, float, float, float, float, float, float, float);
 extern void func_01B01B08(void);
@@ -66,9 +66,9 @@ extern void func_01B04820(void);
 
 void func_01B04968(void *a0, float *a1, int a2) {
     float mat[16];
-    func_0026BE48(mat, -a2 - 0x4000);
+    pppGetRotMatrixY(mat, -a2 - 0x4000);
     a1[3] = 1.0f;
-    func_002DCE08(a0, mat, a1);
+    sceVu0ApplyMatrix(a0, mat, a1);
 }
 
 void func_01B049C0(Ovl09563Obj *a0, int a1, int a2, int a3, int a4,
@@ -86,7 +86,7 @@ void func_01B049C0(Ovl09563Obj *a0, int a1, int a2, int a3, int a4,
 
 void func_01B04A10(Ovl09563Obj *a0) {
     if (a0->f3E != 0) {
-        D_006A3924 = &D_01B06068;
+        g_PppCurrentHeapMgr = &D_01B06068;
         func_00267530(a0->buf20);
         a0->f3E = 0;
     }
@@ -101,14 +101,14 @@ void func_01B04A58(void) {
         }
         g++;
     }
-    func_0026AA10(&D_01B06068, &D_01D07390, 0x80000);
+    pppCreateHeap(&D_01B06068, &D_01D07390, 0x80000);
 }
 
 int func_01B04AC0(void) {
     u8 pad[0x50];
     (void)pad;
     if (D_01B009A4 == 0) {
-        if (func_0029B830(D_01B06060) != 0) {
+        if (op_et_cue_busy_check(D_01B06060) != 0) {
             return 0;
         }
         D_01B009A4++;
@@ -125,49 +125,49 @@ int func_01B04AC0(void) {
     }
     if (D_01B06FC8 == 0) {
         D_01B06FC8 = 1;
-        func_002678E0(&D_01B07CF0, &D_01B00040);
-        func_00267A68(&D_01B06068, &D_01B07CF0, &D_01D07390, 0x80000);
+        _pppInitData(&D_01B07CF0, &D_01B00040);
+        pppInitEnv(&D_01B06068, &D_01B07CF0, &D_01D07390, 0x80000);
     }
 
-    if (func_0014AA50(7) != 0) {
-        if (D_006A3BC4 == 0) {
+    if (AtelGetEffectFlag(7) != 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B06FE8++;
         }
-    } else if (func_0014AA50(6) != 0) {
-        if (D_006A3BC4 == 0) {
+    } else if (AtelGetEffectFlag(6) != 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B06FE4++;
         }
-    } else if (func_0014AA50(5) != 0) {
-        if (D_006A3BC4 == 0) {
+    } else if (AtelGetEffectFlag(5) != 0) {
+        if (g_pppUpdatePaused == 0) {
             if (++D_01B06FE0 == 10) {
                 func_01B04498(&D_01B06830, 0x1084);
             }
         }
-    } else if (func_0014AA50(4) != 0) {
-        if (D_006A3BC4 == 0) {
+    } else if (AtelGetEffectFlag(4) != 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B06FDC++;
             D_01B06FD8++;
         }
-    } else if (func_0014AA50(3) != 0) {
-        if (D_006A3BC4 == 0) {
+    } else if (AtelGetEffectFlag(3) != 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B06FD8++;
         }
-    } else if (func_0014AA50(2) != 0) {
-        if (D_006A3BC4 == 0) {
+    } else if (AtelGetEffectFlag(2) != 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B06FD4++;
         }
-    } else if (func_0014AA50(1) != 0) {
-        if (D_006A3BC4 == 0) {
+    } else if (AtelGetEffectFlag(1) != 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B06FCC++;
             D_01B06FD0++;
         }
-    } else if (func_0014AA50(0) != 0) {
-        if (D_006A3BC4 == 0) {
+    } else if (AtelGetEffectFlag(0) != 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B06FCC++;
         }
     }
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (D_01B06FCC == 0x64) {
             func_01B049C0(&D_01B060A0[0].objs[0], 0, 0, -1, -1,
                           0.08083400130271912f, 0.0f, -52.57814025878906f,
@@ -207,25 +207,25 @@ int func_01B04AC0(void) {
             D_01B060A0[0].objs[0].f3E = 1;
         } else if (D_01B06FD4 == 0) {
             func_01B04A58();
-            func_002D02E8(D_01B06FC0, 0, 19, 0x100);
+            op_oef2_tex_clut_cue_multi(D_01B06FC0, 0, 19, 0x100);
         } else if (D_01B06FD4 == 30) {
-            func_002D02E8(D_01B06FC0, 20, 39, 0x100);
+            op_oef2_tex_clut_cue_multi(D_01B06FC0, 20, 39, 0x100);
         } else if (D_01B06FD8 == 0) {
             float vec[4];
             float z;
             func_01B047C8();
             z = 0.0f;
-            func_00173A90(1);
-            func_00173A90(4);
-            func_00173A90(16);
-            func_00173520(&D_01B06FF0);
-            func_00173650(&D_01B008B0);
+            yiRenderDisable(1);
+            yiRenderDisable(4);
+            yiRenderDisable(16);
+            yiGetBackColor(&D_01B06FF0);
+            yiSetBackColor(&D_01B008B0);
             func_01B04A58();
             vec[2] = z;
             vec[3] = 1.0f;
             vec[1] = z;
             vec[0] = z;
-            D_01B07014 = func_001CEA70(8, 0, 7);
+            D_01B07014 = MsEffectCameraGet(8, 0, 7);
             func_01B03B40(vec, 0);
             func_01B04050(&D_01B00A30);
             func_01B049C0(&D_01B060A0[0].objs[0], 5, 0, -1, -1,
@@ -233,15 +233,15 @@ int func_01B04AC0(void) {
                           z, z, z, 0.1f, 0.1f, 0.1f);
         } else if (D_01B06FDC == 0) {
             func_01B04A58();
-            func_001CE9A8(0);
+            MsEffectCameraEnd(0);
             func_01B04090();
             func_01B04820();
-            func_00173A70(1);
-            func_00173A70(4);
-            func_00173A70(16);
-            func_00173650(&D_01B06FF0);
+            yiRenderEnable(1);
+            yiRenderEnable(4);
+            yiRenderEnable(16);
+            yiSetBackColor(&D_01B06FF0);
         } else if (D_01B06FE0 == 0) {
-            func_002D02E8(D_01B06FC0, 40, 49, 0x100);
+            op_oef2_tex_clut_cue_multi(D_01B06FC0, 40, 49, 0x100);
         } else if (D_01B06FE0 == 200) {
             func_01B049C0(&D_01B060A0[1].objs[0], 6, 0, 0x2A, -1,
                           0.0f, 0.0f, 0.0f,
@@ -280,15 +280,15 @@ int func_01B04AC0(void) {
                           0.0f, 0.0f, 0.0f,
                           0.0f, 0.0f, 0.0f, 0.1f, 0.1f, 0.1f);
         } else if (D_01B06FE8 == 300) {
-            func_00173A70(1);
-            func_00173A70(4);
-            func_00173A70(16);
-            func_00173650(&D_01B06FF0);
+            yiRenderEnable(1);
+            yiRenderEnable(4);
+            yiRenderEnable(16);
+            yiSetBackColor(&D_01B06FF0);
             func_001CDDD8(D_01B06060);
         }
     }
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         if (D_01B07CD4 != 0) {
             func_01B040A0();
         }
@@ -303,14 +303,14 @@ int func_01B056C8(void) {
     if (D_01B009AC == 0) {
         return 0;
     }
-    if (func_00116068() == 0) {
-        D_006A3BC4 = 1;
+    if (Sg_GetCurExecFrames() == 0) {
+        g_pppUpdatePaused = 1;
     } else {
-        D_006A3BC4 = 0;
+        g_pppUpdatePaused = 0;
     }
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = &D_01D87790;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = &D_01D87790;
     func_01B04500(&D_01B060A0[0]);
     func_01B04500(&D_01B060A0[1]);
 
@@ -327,7 +327,7 @@ int func_01B056C8(void) {
         }
     }
 
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         D_01B06FC4++;
     }
     return 0;

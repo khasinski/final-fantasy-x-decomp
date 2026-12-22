@@ -12,8 +12,8 @@ typedef struct {
 
 extern void *D_01B0A5F4;
 
-extern int func_002DA928(GsLoadImage_09437 *, short, short, short, short, short, short, short);
-extern int func_002DAC50(GsLoadImage_09437 *, void *);
+extern int sceGsSetDefLoadImage(GsLoadImage_09437 *, short, short, short, short, short, short, short);
+extern int sceGsExecLoadImage(GsLoadImage_09437 *, void *);
 
 void func_01B01200(void) {
     GsLoadImage_09437 img;
@@ -21,9 +21,9 @@ void func_01B01200(void) {
     Qword *p;
 
     func_002DA610(0, 0);
-    func_002DA928(&img, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
-    func_002F8660(0);
-    func_002DAC50(&img, D_01B0A5F4);
+    sceGsSetDefLoadImage(&img, 0x1A00, 8, 10, 0, 0, 0x200, 0x1A0);
+    FlushCache(0);
+    sceGsExecLoadImage(&img, D_01B0A5F4);
     func_002DA610(0, 0);
 
     ch = sceDmaGetChan(2);
@@ -108,7 +108,7 @@ void func_01B01200(void) {
     p->w[3] = 0;
     p++;
 
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);

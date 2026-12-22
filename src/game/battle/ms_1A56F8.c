@@ -93,7 +93,7 @@ void MsCameraAtelFocus(MsCameraTrack *rec, MsCameraArea *area);
 void MsCameraAimPolar(MsCameraTrack *rec, MsCameraArea *area);
 void MsCameraAimPolar2(MsCameraTrack *rec, MsCameraArea *area);
 void MsCameraAimPolar3(MsCameraTrack *rec, MsCameraArea *area);
-void func_001A89B0(MsCameraTrack *rec, MsCameraArea *area);
+void MsCameraTargetPolar(MsCameraTrack *rec, MsCameraArea *area);
 struct MsCameraTrack;
 struct MsCameraArea;
 int MsCameraNearPoints(MsCameraState *cam, MsCameraTrack *rec, MsCameraArea *area);
@@ -175,7 +175,7 @@ void MsCameraProcess(void)
                     MsCameraAimPolar3(rec, area);
                     break;
                 case 9:
-                    func_001A89B0(rec, area);
+                    MsCameraTargetPolar(rec, area);
                 case 8:
                     MsCameraFocusWeights(rec, area);
                     break;
@@ -907,7 +907,7 @@ void MsCameraAtelFocus(MsCameraTrack *rec, MsCameraArea *area) {
     ids = area->actorIds;
     for (i = 0; i < 2; i++, ids++) {
         if (*ids != 0xFFFF) {
-            func_00142FF0(*ids, &pos[0], &pos[1], &pos[2]);
+            Atel_GetEventActorPos(*ids, &pos[0], &pos[1], &pos[2]);
             count++;
             sum[0] += pos[0];
             sum[1] += pos[1];
@@ -1084,7 +1084,7 @@ void MsCameraSetScrDpt(s32 h, float v) {
     }
 }
 
-void MsCameraSetDepthMaskMode(int id, int v)
+void MsCameraSetFocusEnable(int id, int v)
 {
     MsCameraState *p;
     struct MsCameraSlotParams *e;
@@ -1103,7 +1103,7 @@ void MsCameraSetDepthMaskMode(int id, int v)
     }
 }
 
-void func_001A8340(int h, int which, int v)
+void MsCameraSetFocus(int h, int which, int v)
 {
     MsCameraState *p;
     struct MsCameraSlotParams *e;
@@ -1228,14 +1228,14 @@ void MsCameraSetTargetPolar(int id, int which, int flags, ScriptSpline *obj, flo
         area->v50[0] = y;
         r = MsCameraGetID(id);
         if (r == id) {
-            func_001A89B0(rec, area);
+            MsCameraTargetPolar(rec, area);
             MsCameraFocusWeights(rec, area);
             MsSetCheckChange(r, which, 1, 0);
         }
     }
 }
 
-void func_001A89B0(MsCameraTrack *rec, MsCameraArea *area) {
+void MsCameraTargetPolar(MsCameraTrack *rec, MsCameraArea *area) {
     MsVectorRect2Polar(area->v30, rec->origin, area->v40, 0, 0);
     area->v40[0] += area->v50[0];
 }
@@ -1271,7 +1271,7 @@ void MsCameraAddLineFilter(int a, int b, int hard, float x1, float z1, float x2,
     }
 }
 
-void func_001A8B38(int a, int b, int ceil, float lo, float hi, float k) {
+void MsCameraAddYFilter(int a, int b, int ceil, float lo, float hi, float k) {
     MsCameraArea *area;
     R2Limit *l;
 
@@ -1325,7 +1325,7 @@ void MsCameraResetFilter(int a, int b) {
     }
 }
 
-void func_001A8DA0(int a, int b, int c) {
+void MsCameraSleepFilter(int a, int b, int c) {
     if (MsCameraIDcheck(a)) {
         MsCameraTrack *r;
         int index;
@@ -1517,7 +1517,7 @@ void MsCameraSetStartPos(MsCameraState *cam, MsCameraTrack *rec, MsCameraArea *a
     }
 }
 
-void func_001A9550(int id, int which, int c, int total, int mode) {
+void MsCameraSetMoveFrame(int id, int which, int c, int total, int mode) {
     int r;
     int i;
     MsCameraState *cam;
@@ -1554,7 +1554,7 @@ void func_001A9550(int id, int which, int c, int total, int mode) {
     }
 }
 
-void func_001A96A8(int id, int which, int c, int t0, int t1, int t2, int h4) {
+void MsCameraSetMoveAcc(int id, int which, int c, int t0, int t1, int t2, int h4) {
     int r;
     int i;
     MsCameraState *cam;
@@ -1599,7 +1599,7 @@ void func_001A96A8(int id, int which, int c, int t0, int t1, int t2, int h4) {
     }
 }
 
-void func_001A9860(int id, int which, float a, float b, float c, float d) {
+void MsCameraSetMoveDivide(int id, int which, float a, float b, float c, float d) {
     MsCameraArea *area;
 
     if (MsCameraIDcheck(id)) {
@@ -1620,7 +1620,7 @@ void func_001A9918(int i, float x, float y, float z) {
     r->v90[2] = z;
 }
 
-void func_001A9948(int a, int i, float x, float y, float z) {
+void MsCameraSetShakeOffset(int a, int i, float x, float y, float z) {
     if (MsCameraGetID(a) == a) {
         func_001A9918(i, x, y, z);
     }

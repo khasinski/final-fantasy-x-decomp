@@ -12,7 +12,7 @@ void func_0019D3C0(void)
     func_2023C10();
 }
 
-void func_0019D3C8(void)
+void rcDummyLinkRefs(void)
 {
     Tim2Img a;
     RsdData b;
@@ -23,7 +23,7 @@ void func_0019D3C8(void)
     rcdtTm2Init(&a);
     rcdtTm2Fini(&a);
     rcdtRsd2Init(&b);
-    rcdtRsd2Load(&b);
+    rcdtRsd2Fini(&b);
     rcbgIDLoad();
     rcVec3fNormalize(&c);
     rcVec3fLength(&c);

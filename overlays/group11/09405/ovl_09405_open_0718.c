@@ -28,8 +28,8 @@ void func_01B00718(W3Task *t)
         func_001A2B78(caster, 2, 0, 30, 32, 32, 0.0f, dist + 9.0f, 0.0f, 0.0f, 0.0f);
         break;
     }
-    func_001A4288(0);
-    func_001A1D08(t, func_01B00848);
-    func_001A1D50(t, func_001A2198);
+    rcefPlaySe(0);
+    rcefTaskSetSeq(t, func_01B00848);
+    rcefTaskCallSeq(t, rcefTaskWaitMoveSeq);
     t->frame[t->sp].count = caster;
 }

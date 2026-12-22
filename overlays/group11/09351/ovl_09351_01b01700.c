@@ -2,7 +2,7 @@
 
 #include "../../types/Vec4Q.h"
 
-extern int func_001B8670(int id, int on, float f);
+extern int MsSetChrTargetDir(int id, int on, float f);
 extern void *func_01B05FA8(int);
 extern void func_01B061F8(int, void *, int);
 extern void func_01B075B8(void *);

@@ -69,7 +69,7 @@ void ovl_09434_0e28(void)
 
     ovl_get_pos(-1, w->posab0, 0);
     w->fc94 = ovl_get_scale(-1);
-    w->fca4 = func_001BBCF8(g_eff_handle, ovl_get_chr(0));
+    w->fca4 = MsGetDamageLimit(g_eff_handle, ovl_get_chr(0));
     ovl_init_bf0(sub, g_res_data, g_680, 1);
     sub->f54 = -1;
     w->fc9c = -1;

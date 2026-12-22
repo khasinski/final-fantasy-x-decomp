@@ -29,9 +29,9 @@ extern P8PObj g_ovl_59b0;
 extern void *g_ovl_ptr_5ae0;
 extern void *g_ovl_ptr_5ae4;
 
-extern int func_00173CD8(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
-extern void func_002DCFD8(float *, float *, float);
-extern void func_002DD3C0(float *, float *, float *);
+extern int yiRectToOMD_maketex(void *mesh, float *min, float *max, int height, unsigned long frame, unsigned long scissor, float scale);
+extern void sceVu0DivVectorXYZ(float *, float *, float);
+extern void sceVu0RotMatrix(float *, float *, float *);
 
 extern void fn_ovl_0ed0(P8Task *);
 extern void fn_ovl_0fb0(P8Task *);
@@ -104,11 +104,11 @@ int ovl_09342_0990(void)
         fn_ovl_15a0(i, pos1, 3);
         pos0[1] = pos1[1];
         fn_ovl_4bf0(rot, pos0p, pos1);
-        func_002DD128(m);
-        func_002DD318(m, m, rot[1]);
-        func_002DCE08(vec, m, off);
-        func_002DD020(tmp, pos1, vec);
-        func_002DCFD8(tmp, tmp, 20.0f);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrixY(m, m, rot[1]);
+        sceVu0ApplyMatrix(vec, m, off);
+        sceVu0AddVector(tmp, pos1, vec);
+        sceVu0DivVectorXYZ(tmp, tmp, 20.0f);
 
         work->velocity.x = vec[0] / 20.0f;
         work->velocity.y = tmp[1] * 2.0f;
@@ -166,8 +166,8 @@ void ovl_09342_0d50(void)
     P8PObj *ctx = &g_ovl_59b0;
     int s;
 
-    func_002DD128(m);
-    func_002DD3C0(m, m, ctx->rot.f);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrix(m, m, ctx->rot.f);
     MMI_COPY_VEC_A3(pos, ctx->trans.f);
     pos[1] = fn_ovl_19f0(-1);
     off[0] = 1.5f;
@@ -192,7 +192,7 @@ void ovl_09342_0d50(void)
                          : "memory");
     }
 
-    func_002DCF48(inv, m);
+    sceVu0InversMatrix(inv, m);
 
     v0[0] = -7.9f;
     v0[1] = 0.0f;
@@ -203,6 +203,6 @@ void ovl_09342_0d50(void)
     v1[2] = 7.8f;
     v1[3] = 1.0f;
 
-    func_00173B90(g_ovl_ptr_5668, 0x100000, 0, 0, inv, v0, v1, 1);
-    func_00173CD8(g_ovl_ptr_5668, v0, v1, 256, 0x10401C0UL, 0x00FF000000FF0000UL, 1.0f);
+    yiRectToOMD(g_ovl_ptr_5668, 0x100000, 0, 0, inv, v0, v1, 1);
+    yiRectToOMD_maketex(g_ovl_ptr_5668, v0, v1, 256, 0x10401C0UL, 0x00FF000000FF0000UL, 1.0f);
 }

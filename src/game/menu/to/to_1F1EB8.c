@@ -101,7 +101,7 @@ void TOMkpSetEnvWindowSheet(void)
     TOCtrlPkt();
 }
 
-void func_001F24B8(int a, int b, int c)
+void TOMkpHandCursorResetScissor(int a, int b, int c)
 {
     TOMakePktScissor(0, 0, 0x1FF, 0x19F);
     if (c == 0) {
@@ -289,9 +289,9 @@ void TOMkpSetEnvScreenScissor(void)
     TOCtrlPkt();
 }
 
-void TOMkpWindow1612FrameXYWH(int a, int b, int c, int d)
+void TOMkpWindowFrameSheet3E00(int a, int b, int c, int d)
 {
-    g_TOPktCursor = func_001F6F88(g_TOPktCursor, a, b, c, d);
+    g_TOPktCursor = TOAdpWindowFrameSheet3E00(g_TOPktCursor, a, b, c, d);
     TOCtrlPkt();
 }
 
@@ -322,13 +322,13 @@ void TOMakePktBtlIcon(int a, int b, int c)
 
 void TOMakePktBtlIconA(int a, int b, int c, u8 d)
 {
-    g_TOPktCursor = func_001F9B48(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, d);
+    g_TOPktCursor = TOAdpBtlIconRGBA(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, d);
     TOCtrlPkt();
 }
 
 void TOMakePktBtlDamageNumRGBA(int a, int b, int c, u8 d, u8 e, u8 f, u8 g)
 {
-    g_TOPktCursor = func_001F9960(g_TOPktCursor, a, b, c, d, e, f, g);
+    g_TOPktCursor = TOAdpBtlDamageNumRGBA(g_TOPktCursor, a, b, c, d, e, f, g);
     TOCtrlPkt();
 }
 
@@ -338,9 +338,9 @@ void TOMkpButtonIcon(int a, int b, int c)
     TOCtrlPkt();
 }
 
-void func_001F31E0(int a, int b, int c, u8 d)
+void TOMkpBlackBarXYW(int a, int b, int c, u8 d)
 {
-    g_TOPktCursor = func_001F9200(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, d);
+    g_TOPktCursor = TOAdpBlackBarXYW(g_TOPktCursor, a, b, c, 0x80, 0x80, 0x80, d);
     TOCtrlPkt();
 }
 

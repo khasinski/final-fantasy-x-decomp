@@ -131,8 +131,48 @@ typedef struct MsAtelEntryList {
 
 enum BattleTimedStatus {
     BTL_SLEEP, BTL_SILENCE, BTL_DARKNESS, BTL_SHELL, BTL_PROTECT, BTL_REFLECT,
-    BTL_NUL_ELEMENT_08, BTL_NUL_ELEMENT_01, BTL_NUL_ELEMENT_04, BTL_NUL_ELEMENT_02,
+    BTL_NUL_TIDE, BTL_NUL_BLAZE, BTL_NUL_SHOCK, BTL_NUL_FROST,
     BTL_REGEN, BTL_HASTE, BTL_SLOW, BTL_TIMED_COUNT
+};
+
+/* Bit numbers of statusFlags and the other "flags" status masks. */
+enum BattleStatusBit {
+    BTL_ST_DEATH, BTL_ST_ZOMBIE, BTL_ST_STONE, BTL_ST_POISON, BTL_ST_POWER_BREAK,
+    BTL_ST_MAGIC_BREAK, BTL_ST_ARMOR_BREAK, BTL_ST_MENTAL_BREAK, BTL_ST_CONFUSE, BTL_ST_BERSERK,
+    BTL_ST_PROVOKE, BTL_ST_THREATEN
+};
+
+/* Bit numbers of statusFlags2, "flags2" and extraStatusResist. */
+enum BattleStatus2Bit {
+    BTL_ST2_SCAN, BTL_ST2_DISTILL_POWER, BTL_ST2_DISTILL_MANA, BTL_ST2_DISTILL_SPEED,
+    BTL_ST2_DISTILL_MOVE, BTL_ST2_DISTILL_ABILITY, BTL_ST2_SHIELD, BTL_ST2_BOOST, BTL_ST2_EJECT,
+    BTL_ST2_AUTO_LIFE, BTL_ST2_CURSE, BTL_ST2_DEFEND, BTL_ST2_GUARD, BTL_ST2_SENTINEL, BTL_ST2_DOOM
+};
+
+/* Bit numbers of abilityFlags[0]; DARK is only read by the property switch. */
+enum BattleAbilityBit0 {
+    BTL_AB0_SENSOR, BTL_AB0_FIRST_STRIKE, BTL_AB0_INITIATIVE, BTL_AB0_COUNTER,
+    BTL_AB0_EVADE_COUNTER, BTL_AB0_MAGIC_COUNTER, BTL_AB0_MAGIC_BOOSTER, BTL_AB0_DARK,
+    BTL_AB0_ALCHEMY = 9, BTL_AB0_AUTO_POTION, BTL_AB0_AUTO_MED, BTL_AB0_AUTO_PHOENIX,
+    BTL_AB0_PIERCING, BTL_AB0_HALF_MP, BTL_AB0_ONE_MP
+};
+
+/* Bit numbers of abilityFlags[1]. */
+enum BattleAbilityBit1 {
+    BTL_AB1_DOUBLE_OVERDRIVE, BTL_AB1_TRIPLE_OVERDRIVE, BTL_AB1_SOS_OVERDRIVE,
+    BTL_AB1_OVERDRIVE_TO_AP, BTL_AB1_DOUBLE_AP, BTL_AB1_TRIPLE_AP, BTL_AB1_NO_AP,
+    BTL_AB1_PICKPOCKET, BTL_AB1_MASTER_THIEF, BTL_AB1_BREAK_HP_LIMIT, BTL_AB1_BREAK_MP_LIMIT,
+    BTL_AB1_BREAK_DAMAGE_LIMIT, BTL_AB1_GILLIONAIRE = 14, BTL_AB1_HP_STROLL
+};
+
+/* Bit numbers of abilityFlags[2]. */
+enum BattleAbilityBit2 {
+    BTL_AB2_MP_STROLL, BTL_AB2_NO_ENCOUNTERS, BTL_AB2_CAPTURE
+};
+
+/* Element masks. */
+enum BattleElement {
+    BTL_ELEM_FIRE = 1, BTL_ELEM_ICE = 2, BTL_ELEM_THUNDER = 4, BTL_ELEM_WATER = 8, BTL_ELEM_HOLY = 0x10
 };
 
 enum BattleStatusEffectFlags {
@@ -529,7 +569,7 @@ typedef struct BtlChr {
         BattleSoundBank *soundBank;
     } file;
     struct Oef2Hdr *effectResource;
-    float f50[3]; /* battle position copied by func_001E0410 */
+    float f50[3]; /* battle position copied by MsInitBallSpline */
     s32 f5C;
     float f60;
     float f64;

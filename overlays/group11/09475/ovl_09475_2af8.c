@@ -46,8 +46,8 @@ void func_01B02AF8(Matrix model)
     draw.clear48 = 0.0f;
     draw.lightLevel = 0;
     func_01B05078(mat1, mat2);
-    func_002DCE38(mat0, mat2, model);
-    func_002DCE38(mat0, mat1, mat0);
+    sceVu0MulMatrix(mat0, mat2, model);
+    sceVu0MulMatrix(mat0, mat1, mat0);
     func_01B05258(mat3);
     func_01B05228(mat4);
 

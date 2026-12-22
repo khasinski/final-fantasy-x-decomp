@@ -26,12 +26,12 @@ typedef struct {
     int padDC;
 } Trace;
 
-extern Trace *func_002B3888(int);
-extern void func_002B39C0(int);
-extern void func_002DD0B0(Vector, const Vector);
-extern void func_002DD0C0(Matrix, Matrix);
-extern void func_002DCF48(Matrix, Matrix);
-extern void func_002DCE08(Vector, Matrix, const Vector);
+extern Trace *op_spr_alloc(int);
+extern void op_spr_free(int);
+extern void sceVu0CopyVector(Vector, const Vector);
+extern void sceVu0CopyMatrix(Matrix, Matrix);
+extern void sceVu0InversMatrix(Matrix, Matrix);
+extern void sceVu0ApplyMatrix(Vector, Matrix, const Vector);
 
 /* INLINE_ASM: Hand-scheduled VU0 ray-triangle intersection and closest-hit update.
  * Evidence: VU pipeline-hazard vnop padding (6x after vdiv, 5x before each cfc2),
@@ -149,7 +149,7 @@ extern void func_002DCE08(Vector, Matrix, const Vector);
 
 int TRACE_MODEL(MdcHdr *model, const Vector direction, const Vector origin, Vector result, int select_minimum)
 {
-    Trace *trace = func_002B3888(sizeof(Trace));
+    Trace *trace = op_spr_alloc(sizeof(Trace));
     Vector *vertices;
     trace->instance = model->entries;
     /* The MDC builder writes a halfword; this routine traverses its low byte. */
@@ -160,9 +160,9 @@ int TRACE_MODEL(MdcHdr *model, const Vector direction, const Vector origin, Vect
         trace->selected_parameter = 1.0f;
     else
         trace->selected_parameter = -1.0f;
-    func_002DD0B0(trace->direction, direction);
+    sceVu0CopyVector(trace->direction, direction);
     trace->direction[3] = 0.0f;
-    func_002DD0B0(trace->origin, origin);
+    sceVu0CopyVector(trace->origin, origin);
     trace->origin[3] = 1.0f;
 
     while (trace->remaining) {
@@ -170,10 +170,10 @@ int TRACE_MODEL(MdcHdr *model, const Vector direction, const Vector origin, Vect
         trace->mesh = mesh;
         trace->packet = meshGroups(mesh);
         vertices = meshVertices(mesh);
-        func_002DD0C0(trace->mesh_to_world, trace->instance->mat);
-        func_002DCF48(trace->world_to_mesh, trace->mesh_to_world);
-        func_002DCE08(trace->local_direction, trace->world_to_mesh, trace->direction);
-        func_002DCE08(trace->local_origin, trace->world_to_mesh, trace->origin);
+        sceVu0CopyMatrix(trace->mesh_to_world, trace->instance->mat);
+        sceVu0InversMatrix(trace->world_to_mesh, trace->mesh_to_world);
+        sceVu0ApplyMatrix(trace->local_direction, trace->world_to_mesh, trace->direction);
+        sceVu0ApplyMatrix(trace->local_origin, trace->world_to_mesh, trace->origin);
         __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                          "lqc2     $vf2, 0(%1)\n"
                          "lqc2     $vf9, 0(%2)\n"
@@ -208,6 +208,6 @@ int TRACE_MODEL(MdcHdr *model, const Vector direction, const Vector origin, Vect
         trace->instance++;
     }
 done:
-    func_002B39C0(sizeof(Trace));
+    op_spr_free(sizeof(Trace));
     return trace->hit;
 }

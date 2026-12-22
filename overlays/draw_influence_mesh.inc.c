@@ -23,7 +23,7 @@ typedef struct {
     u8 extra[28];
 } Influence;
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void func_002DA610(int, int);
 extern void DEPTH_PARAMS(Vec, int *);
 extern void PROJECT_MATRICES(Matrix, Matrix);
@@ -204,7 +204,7 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
 
     func_002DA610(0, 0);
     Ch_TextureLoadImage(chr, -1);
-    func_0010D4D8(chr, -1);
+    Ch_TextureLoadClut(chr, -1);
     func_002DA610(0, 0);
     DEPTH_PARAMS(depth, fogColor);
 #ifdef PACKED_SIGNED_UV
@@ -288,14 +288,14 @@ void DRAW_INFLUENCE_MESH(P1Chr *chr, MdcHdr *mesh, Matrix model, Matrix normalMa
     p->q = 0;
     p->w[0] = 0x70000000 | (TRIANGLES_PER_BANK * 10);
     /* The projection and influence helpers share four regions of the packet arena. */
-    projected = func_001038F8();
+    projected = Sg_PacketGetPtr();
     pkt = (Qword *)0x70000100;
     p = (Qword *)0x70000110;
-    worldPoints = (Vec *)((u8 *)func_001038F8() + 0x60000);
+    worldPoints = (Vec *)((u8 *)Sg_PacketGetPtr() + 0x60000);
     info = 0;
     cnt = 0;
-    fog = (float *)((u8 *)func_001038F8() + 0xC0000);
-    alpha = (float *)((u8 *)func_001038F8() + 0xF0000);
+    fog = (float *)((u8 *)Sg_PacketGetPtr() + 0xC0000);
+    alpha = (float *)((u8 *)Sg_PacketGetPtr() + 0xF0000);
     for (n = 0, entry = mesh->entries; n < mesh->count; entry++, n++) {
         sub = meshPart(entry);
         grp = meshGroups(sub);

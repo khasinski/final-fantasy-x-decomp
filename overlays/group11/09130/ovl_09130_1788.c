@@ -40,7 +40,7 @@ void func_01B01668(Ovl9141Msg1668 *msg)
     case 0:
         if (t >= 0.15f) {
             u16 h;
-            func_001C5E90((int)D_01B004E0, -5, 0);
+            MsSetDamage((int)D_01B004E0, -5, 0);
             h = eff->h2D4;
             eff->h2D4 = h + 1;
         }

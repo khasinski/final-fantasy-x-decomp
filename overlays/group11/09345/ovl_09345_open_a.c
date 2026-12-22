@@ -1,9 +1,9 @@
 /* Battle-effect overlay 09345: 0x01B00BA8..0x01B00D28 */
 #include "rcef_overlay.h"
 
-void func_001A4288(int a0);
-void func_001A2F50(int chr, int bone, float *in_off, float *out_pos);
-void func_001A2148(W3Task *t);
+void rcefPlaySe(int a0);
+void rcefGetChrElemPos(int chr, int bone, float *in_off, float *out_pos);
+void rcefTaskWaitMotionSeq(W3Task *t);
 
 void func_01B00D28(W3Task *t);
 void func_01B01328(W3Task *t);
@@ -17,33 +17,33 @@ void func_01B00BA8(W3Task *t)
     int caster = c->caster;
     RcefObj *o;
 
-    func_001A4288(0);
-    o = func_0019FF90(c, func_01B01328);
+    rcefPlaySe(0);
+    o = rcefMainCreateTask(c, func_01B01328);
     o->task.frame[o->task.sp].count = 0;
     off[0] = 0.0f;
     off[1] = 23.0f;
     off[2] = 0.0f;
     off[3] = 0.0f;
-    func_001A2F50(caster, 0x18, off, pos);
+    rcefGetChrElemPos(caster, 0x18, off, pos);
     o->pos[0] = pos[0];
     o->pos[1] = pos[1];
     o->pos[2] = pos[2];
     o->pos[3] = 0.0f;
 
-    o = func_0019FF90(c, func_01B01328);
+    o = rcefMainCreateTask(c, func_01B01328);
     o->task.frame[o->task.sp].count = 1;
     off[0] = 0.0f;
     off[1] = -23.0f;
     off[2] = 0.0f;
     off[3] = 0.0f;
-    func_001A2F50(caster, 0x25, off, pos);
+    rcefGetChrElemPos(caster, 0x25, off, pos);
     o->pos[0] = pos[0];
     o->pos[1] = pos[1];
     o->pos[2] = pos[2];
     o->pos[3] = 0.0f;
 
-    func_0019FF90(c, func_01B016C8);
-    func_001A1D08(t, func_01B00D28);
-    func_001A1D50(t, func_001A2148);
+    rcefMainCreateTask(c, func_01B016C8);
+    rcefTaskSetSeq(t, func_01B00D28);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }

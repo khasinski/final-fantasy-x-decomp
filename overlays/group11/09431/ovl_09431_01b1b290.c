@@ -20,9 +20,9 @@ typedef struct {
 extern u8 D_01B00B04;
 extern Vector D_01B00980[4], D_01B00A30[4], D_01B00A70[4];
 extern void *D_01B00048;
-extern void func_002DD038(void *, void *, void *), func_002DCFB8(void *, void *, float);
+extern void sceVu0SubVector(void *, void *, void *), sceVu0DivVector(void *, void *, float);
 extern float KeVu0VecLen(void *);
-extern void *func_002CD590(void *, Draw_09431 *);
+extern void *op_shape_draw(void *, Draw_09431 *);
 extern void func_01B26338(void *), func_01B26240(void *), func_01B27968(void *),
     func_01B278C0(void *), func_01B28DB8(void *), func_01B28D10(void *),
     func_01B2CCF0(void *), func_01B2CCC8(void *);
@@ -67,7 +67,7 @@ void func_01B1B290(PositionTrailTask *task)
         firstSample = index;
         /* A negative frame can select slots 4..6 in the adjacent position node
          * before the signed frame check. The copy still lies within the trail. */
-        func_002DD0B0((u8 *)trail + offsetof(PositionTrail, history) + index * sizeof(Vector),
+        sceVu0CopyVector((u8 *)trail + offsetof(PositionTrail, history) + index * sizeof(Vector),
                       &trail->source->mA0[3]);
         trail->frame = (s32)((u32)trail->frame + 1u);
         if (trail->frame < 2)
@@ -86,11 +86,11 @@ void func_01B1B290(PositionTrailTask *task)
             copies = 16;
             scale = 1.0f;
             fade = 0.046666667f;
-            func_002DD038(work.previous, work.color, work.current);
+            sceVu0SubVector(work.previous, work.color, work.current);
             history = trail->history;
             spacing = scale;
             remaining = spacing;
-            func_002DCFB8(work.colorStep, work.previous, 15);
+            sceVu0DivVector(work.colorStep, work.previous, 15);
             work.draw.field18 = 0;
             work.draw.drawFlags = 0x80;
             work.draw.matrix = work.matrix;
@@ -98,18 +98,18 @@ void func_01B1B290(PositionTrailTask *task)
             work.draw.field0e = work.draw.orderIndex = 0;
             work.draw.secondMatrix = 0;
             image = trail->animation + *(s16 *)(trail->animation + 0x10);
-            func_002DD0C0(work.basis, D_01B00980);
+            sceVu0CopyMatrix(work.basis, D_01B00980);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
             work.basis[2][2] *= 0.2f;
-            func_002DD128(work.matrix);
+            sceVu0UnitMatrix(work.matrix);
             stop = trail->frame < 5 ? 0 : index;
 
-            func_002DD0B0(work.current, history[index]);
-            func_002DD0B0(work.previous, work.current);
+            sceVu0CopyVector(work.current, history[index]);
+            sceVu0CopyVector(work.previous, work.current);
             index = firstSample == 3 ? 0 : index + 1;
-            func_002DD0B0(work.next, history[index]);
-            func_002DD038(work.difference, work.next, work.previous);
+            sceVu0CopyVector(work.next, history[index]);
+            sceVu0SubVector(work.difference, work.next, work.previous);
             distance = KeVu0VecLen(work.difference);
             length = distance;
 
@@ -121,7 +121,7 @@ void func_01B1B290(PositionTrailTask *task)
                 VU0_MUL_MATRIX(work.matrix, D_01B00A70, work.matrix);
                 /* The sprite builder returns the next write cursor for this packet. */
                 work.draw.packet = D_01B00048;
-                D_01B00048 = func_002CD590(image, &work.draw);
+                D_01B00048 = op_shape_draw(image, &work.draw);
                 if (--copies == 0)
                     return;
                 VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);

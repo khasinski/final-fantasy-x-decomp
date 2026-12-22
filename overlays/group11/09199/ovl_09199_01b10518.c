@@ -28,7 +28,7 @@ typedef struct VisitCtx10518 {
 } VisitCtx10518;
 
 extern void *g_ptr_0048;
-extern void *func_002B2F30(void *a0, u32 a1, unsigned char a2, unsigned char a3);
+extern void *op_flash_ot(void *a0, u32 a1, unsigned char a2, unsigned char a3);
 extern void g_fn_10750(void *msg);
 
 static inline void iter_children(VisitCtx10518 *it)
@@ -77,12 +77,12 @@ void ovl_09199_01b10518(VisitCtx10518 *ctx)
                              : "memory");
 
             if (n->v50[0] >= 0.999f) {
-                func_002DD0B0(v20, n->v30);
+                sceVu0CopyVector(v20, n->v30);
                 n->v50[0] = 0.0f;
                 n->w58--;
             }
 
-            g_ptr_0048 = func_002B2F30(
+            g_ptr_0048 = op_flash_ot(
                 g_ptr_0048,
                 (u32)(col[0] | (col[1] << 8) | (col[2] << 16) | (col[3] << 24)),
                 n->b5E,

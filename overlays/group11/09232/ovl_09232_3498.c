@@ -4,15 +4,15 @@
 #include "clip_vert.h"
 typedef unsigned long u64;
 
-extern u8 D_006A3970[];
-extern u8 D_006A3A70[];
+extern u8 g_pppCameraMatrix[];
+extern u8 g_pppScreenMatrix[];
 extern float D_01B00C00[3];
 
 extern void func_01B03158(void);
 extern void func_01B03198(void);
 extern void func_01B031B8(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba);
 extern void func_01B03480(s32 *dst, float *src);
-extern void func_002DCFD8(float *, float *, float);
+extern void sceVu0DivVectorXYZ(float *, float *, float);
 
 #define SHARED_FN func_01B03498
 #define SHARED_S1 func_01B03158

@@ -1,15 +1,15 @@
 #include "common.h"
 #include "p1_md_vu0.h"
 
-extern void *func_002B3888(s32 size);
-extern void func_002B39C0(s32 size);
-extern void *func_002B73D8(void *omd, void *req, void *spr);
-extern s32 func_002B7320(void);
-extern void func_002D0AF0(void *dst, void *a1, void *a2);
-extern void func_002D0F58(void *omd, void *req, void *spr);
+extern void *op_spr_alloc(s32 size);
+extern void op_spr_free(s32 size);
+extern void *op_md_spr_init(void *omd, void *req, void *spr);
+extern s32 op_ffxambient_to_omdambient(void);
+extern void op_matrix_light4_vector(void *dst, void *a1, void *a2);
+extern void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
 
-extern u8 D_004F43A0[];
-extern s32 D_006F2E60[];
+extern u8 g_OpClipBounds[];
+extern s32 g_OpDrawStats[];
 
 u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
 {
@@ -25,19 +25,19 @@ u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
     (void)arg2;
     __asm__(""); /* DEBT(ORDER): place sd ra after move s0, a0 and before sd s5..s3 */
 
-    spr = func_002B3888(0x1800);
+    spr = op_spr_alloc(0x1800);
     {
         u32 f = omd->flags;
         omd->flags = f | 4;
     }
-    req = func_002B73D8(omd, req, spr);
+    req = op_md_spr_init(omd, req, spr);
     __asm__("" : "+r"(req)); /* DEBT(ORDER): keep req in $s2 */
     {
         register u32 col __asm__("$6") = req->color;
         P1_MD_UNPACK_COLOR(col);
     }
     P1_MD_SQC2_VF31(0x350, spr);
-    fog = func_002B7320();
+    fog = op_ffxambient_to_omdambient();
     P1_MD_INIT_FOG_SPECULAR(req->ambient, req->fog_alpha, fog, spr);
 
     {
@@ -70,7 +70,7 @@ u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
         spr->nrm_buf = base;
         base += omd->nrm_cnt << 4;
         spr->uv_buf = base;
-        func_002D0AF0(a0_dst, m1, m2);
+        op_matrix_light4_vector(a0_dst, m1, m2);
     }
 
 #ifdef P1_MD_5F98_HAS_FOG
@@ -78,12 +78,12 @@ u16 P1_MD_5F98_FUNC(void *omdArg, void *reqArg, void *arg2, void *arg3Arg)
 #else
     P1_MD_TRANSFORM_VERTS_5E50(omd, req, spr);
 #endif
-    func_002D0F58(omd, req, spr);
+    op_md_normal_light4_plus_ffx(omd, req, spr);
 
     prim = (P1MdPrim *)((u8 *)omd + omd->prim_off);
     vtx_buf = spr->vtx_buf;
     nrm_buf = spr->nrm_buf;
-    P1_MD_LOAD_CLIP_BOUNDS(D_004F43A0);
+    P1_MD_LOAD_CLIP_BOUNDS(g_OpClipBounds);
 next_prim:
     switch (prim->type) {
     register u32 c_2_0 __asm__("$2");
@@ -118,7 +118,7 @@ next_prim:
         P1_MD_KICK_STATE_ZERO_UV(spr);
         {
             s32 count = prim->tri_cnt;
-            register s32 *st __asm__("$8") = D_006F2E60;
+            register s32 *st __asm__("$8") = g_OpDrawStats;
             prim++;
             c_2_0 = st[1];
             st[1] = c_2_0 + count;
@@ -136,6 +136,6 @@ wait_dma:
     if (*(volatile u32 *)0x1000A000 & 0x100) { /* volatile: GIF DMA D2_CHCR, bit 8 = STR (HW MMIO) */
         goto wait_dma; /* DEBT(GOTO): DMA polling loop; while loop likely original */
     }
-    func_002B39C0(0x1800);
+    op_spr_free(0x1800);
     return spr->h430;
 }

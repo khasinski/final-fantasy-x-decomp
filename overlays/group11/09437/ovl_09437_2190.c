@@ -30,14 +30,14 @@ void func_01B02190(void)
     copy_vec(s0 + 0x1BA0, s2);
 
     s3 = s0 + 0xE40;
-    r = (func_002B3DB0(0.2f) + 1.0f) * 0.0125f;
+    r = (op_random(0.2f) + 1.0f) * 0.0125f;
     func_01B063E8(D_01B0A508, s3, 9, 0, 0, 0, r);
     copy_vec(s0 + 0xF10, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x1F10);
     *(float *)(s3 + 0xE8) = -5.0f;
 
     s3 = s0 + 0xF70;
-    r = (func_002B3DB0(0.2f) + 1.0f) * 0.0125f;
+    r = (op_random(0.2f) + 1.0f) * 0.0125f;
     func_01B063E8(D_01B0A508, s3, 9, 5, 0, 0, r);
     copy_vec(s0 + 0x1040, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x1F10);
@@ -45,7 +45,7 @@ void func_01B02190(void)
     *(float *)(s3 + 0xE0) = 5.0f;
 
     s3 = s0 + 0x10A0;
-    r = (func_002B3DB0(0.2f) + 1.0f) * 0.0125f;
+    r = (op_random(0.2f) + 1.0f) * 0.0125f;
     func_01B063E8(D_01B0A508, s3, 9, 8, 0, 0, r);
     copy_vec(s0 + 0x1170, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x1F10);

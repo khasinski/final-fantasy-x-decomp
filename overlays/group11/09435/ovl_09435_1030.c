@@ -37,5 +37,5 @@ void func_01B010A8(void)
 {
     Work9435_09435_1030 *w = D_01B09248;
 
-    w->wD34 = func_00297C28(func_01B02A20(-1), 0, 0, 0, 0, 0, 0);
+    w->wD34 = op_et_weapon_afterimage(func_01B02A20(-1), 0, 0, 0, 0, 0, 0);
 }

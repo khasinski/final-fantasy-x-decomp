@@ -295,7 +295,7 @@ void rcbgModelDump(float *dst, s16 *src, int n, float scale)
 }
 
 extern char g_RcbgGuideVertexXZFmt[];
-void func_00195A88(S2Vt *m) {
+void rcbgModelPrintVertexXZ(S2Vt *m) {
     RcModelHdr *d = m->data;
     s16 n = d->vertexCount;
     s16 (*v)[3] = (s16 (*)[3])((u8 *)d + d->verticesOffset);
@@ -350,11 +350,11 @@ void rcbgGuideSetModelFromIdMap(GuideMap *g, void *item) {
         g->src = 0;
         rcbgGuideSetModelSub(g);
     } else {
-        func_00195C58(g);
+        rcbgGuideMakeModelFromId(g);
     }
 }
 
-void func_00195C58(GuideMap *g) {
+void rcbgGuideMakeModelFromId(GuideMap *g) {
     GuideSrc *src;
     S2Vt *m;
     Vec4 *v;

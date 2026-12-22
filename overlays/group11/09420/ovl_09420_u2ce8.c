@@ -15,8 +15,8 @@ void func_01B02CE8(Slot80 *p)
     func_01B03858(D_01B045F8, D_01B01258);
     idx = p - D_01B00DB0;
     if (idx == 0) {
-        D_006A3924 = &D_01B00880;
-        func_00267658(p, 0x1000, D_01B00878->parts[2], 1);
+        g_PppCurrentHeapMgr = &D_01B00880;
+        _pppStartPart(p, 0x1000, D_01B00878->parts[2], 1);
         p->pose.position.x = -189.7202606f;
         p->pose.position.y = -66.0f;
         p->pose.position.z = -22.80844879f;
@@ -28,8 +28,8 @@ void func_01B02CE8(Slot80 *p)
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.295498997f;
         p->pose.scale[3] = 1.0f;
     } else if (idx == 1) {
-        D_006A3924 = &D_01B00880;
-        func_00267658(p, 0x1000, D_01B00878->parts[3], 1);
+        g_PppCurrentHeapMgr = &D_01B00880;
+        _pppStartPart(p, 0x1000, D_01B00878->parts[3], 1);
         p->pose.position.x = -119.7202606f;
         p->pose.position.y = -42.0f;
         p->pose.position.z = 26.19155121f;
@@ -41,8 +41,8 @@ void func_01B02CE8(Slot80 *p)
         p->pose.scale[2] = p->pose.scale[1] = p->pose.scale[0] = 0.5804989934f;
         p->pose.scale[3] = 1.0f;
     } else if (idx == 2) {
-        D_006A3924 = &D_01B00880;
-        func_00267658(p, 0x1000, D_01B00878->parts[4], 1);
+        g_PppCurrentHeapMgr = &D_01B00880;
+        _pppStartPart(p, 0x1000, D_01B00878->parts[4], 1);
         p->pose.position.x = -175.7202606f;
         p->pose.position.y = -67.0f;
         p->pose.position.z = 48.19155121f;

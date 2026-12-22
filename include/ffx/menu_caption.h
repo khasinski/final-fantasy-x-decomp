@@ -371,7 +371,7 @@ typedef struct R4CharInfo {
 
 void _TOMakePktFont1612Font(TextItem *it, R4CharInfo *glyph);
 void _TOMakePktFont1612Shadow(TextItem *it, R4CharInfo *glyph);
-void func_001F1630(TextItem *it, R4CharInfo *glyph);
+void _TOMakePktFont1612Edge(TextItem *it, R4CharInfo *glyph);
 
 int TOFontGlyphSprite(u8 *s, R4CharInfo *out);
 

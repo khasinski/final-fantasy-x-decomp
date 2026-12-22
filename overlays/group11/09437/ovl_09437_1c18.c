@@ -25,7 +25,7 @@ void func_01B01C18(void *a0)
     func_01B07770();
     D_01B00CF4 = D_01B0A5F8;
     s2 = func_01B09998(&D_01B0A550);
-    if (func_0011ABB8() != 0) {
+    if (Sg_GetPause() != 0) {
         return;
     }
     s1 = func_01B05568(&D_01B0A5B0);

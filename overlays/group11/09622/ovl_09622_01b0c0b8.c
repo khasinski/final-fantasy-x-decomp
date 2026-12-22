@@ -47,10 +47,10 @@ extern void func_01B0E698(void *);
 extern void func_01B0B1F0(EgoPair9622 *, EgoPairActor *, s32, EgoVec *);
 extern void func_01B15CB8(void *);
 extern void func_01B15C80(void *);
-extern int func_001B5D38(s32, s32, float);
+extern int MsSetChrTransparent(s32, s32, float);
 extern void func_01B0CB60(void *);
 extern void func_01B0CDB8(void *);
-extern int func_001D3A70(s32);
+extern int MsGetMotionNum(s32);
 extern void func_01B0BF88(EgoFadeModel *, EgoPairActor *, EgoStdMat *, void *, s32);
 extern void func_01B0F138(void *);
 extern void func_01B0F030(void *);
@@ -192,7 +192,7 @@ loop:
             if (*p == 20 || *p == 21 || *p == 22) {
                 continue;
             }
-            func_001B5D38(*p, 10, 0.0f);
+            MsSetChrTransparent(*p, 10, 0.0f);
             w->ids[w->id_count] = *p;
             w->id_count++;
         }
@@ -225,10 +225,10 @@ loop:
         break;
     case 11:
         if (w->timer <= 0) {
-            if (func_001D3A70(w->lead.animation) == 16) {
-                func_001CE050(w->lead.animation, 176);
+            if (MsGetMotionNum(w->lead.animation) == 16) {
+                MsEffectSetMotion(w->lead.animation, 176);
             } else {
-                func_001CE050(w->lead.animation, 184);
+                MsEffectSetMotion(w->lead.animation, 184);
             }
             func_01B0B880(&w->effects[0], &w->lead, &w->actors[0], 0, &w->origins[0]);
             func_01B0B880(&w->effects[1], &w->lead, &w->actors[1], 1, &w->origins[1]);
@@ -245,10 +245,10 @@ loop:
     case 13:
         if (func_001CE1A8(w->lead.animation) != 0) {
             s32 i;
-            func_001CE2F0(w->lead.animation, 0);
+            MsEffectEndMotion(w->lead.animation, 0);
             for (i = 0; i < w->id_count; i++) {
-                func_001B5810(w->ids[i], 1);
-                func_001B5D38(w->ids[i], 15, 1.0f);
+                MsSetChrVisible(w->ids[i], 1);
+                MsSetChrTransparent(w->ids[i], 15, 1.0f);
             }
             w->state = 10000;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */

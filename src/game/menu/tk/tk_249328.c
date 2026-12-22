@@ -43,7 +43,7 @@ u8 *TkMenuBuildHelp(int a0) { return MsMenuGetHelp(6, a0, MsGetSaveConfigHiragan
 u8 *TkMenuConfigHelp(int a0) {
     int v = MsGetSaveConfigHiragana();
 
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         return MsMenuGetHelp(7, a0, v);
     }
     return MsMenuGetHelp(0xE, a0, v);

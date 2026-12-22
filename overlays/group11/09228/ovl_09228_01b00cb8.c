@@ -12,7 +12,7 @@ s32 func_01B00CB8(void)
     s32 t2;
 
     if (D_01B00450 == 0) {
-        if (func_0029B830(D_01B01940) != 0) {
+        if (op_et_cue_busy_check(D_01B01940) != 0) {
             return 0;
         }
         D_01B00450++;
@@ -29,9 +29,9 @@ s32 func_01B00CB8(void)
     }
 
     if (D_01D023C0 == 0x47) {
-        func_001CE050(D_01D023C4, 0xB8);
+        MsEffectSetMotion(D_01D023C4, 0xB8);
     } else if (D_01D023C0 == 0x10E) {
-        func_001CE2F0(D_01D023C4, 0);
+        MsEffectEndMotion(D_01D023C4, 0);
     }
 
     frame = D_01D023C0;
@@ -40,65 +40,65 @@ s32 func_01B00CB8(void)
     t0 = frame - 0x83;
     if (t0 >= 0 || t1 >= 0 || t2 >= 0) {
         if (t0 >= 0) {
-            func_00107428(D_01D023CC, 0xA8, 0, &v0);
-            func_00107428(D_01D023CC, 0xEB, 0, &v1);
+            Ch_ElemGetPos(D_01D023CC, 0xA8, 0, &v0);
+            Ch_ElemGetPos(D_01D023CC, 0xEB, 0, &v1);
             SetBoneMidpoint(D_01D02420, &v0, &v1);
 
-            func_001072F8(D_01D023CC, 0x2D, &D_01D02440);
-            func_002DD068(D_01D02440[0], D_01D02440[0], 100.0f);
-            func_002DD068(D_01D02440[1], D_01D02440[1], 100.0f);
-            func_002DD068(D_01D02440[2], D_01D02440[2], 100.0f);
+            Ch_ElemGetMatrix(D_01D023CC, 0x2D, &D_01D02440);
+            sceVu0ScaleVector(D_01D02440[0], D_01D02440[0], 100.0f);
+            sceVu0ScaleVector(D_01D02440[1], D_01D02440[1], 100.0f);
+            sceVu0ScaleVector(D_01D02440[2], D_01D02440[2], 100.0f);
 
             if (D_01B01AE0.slotIndex != 0) {
-                func_0026BEB0(tmpMtx, 0x4000);
-                func_002DCE38(D_01D02500, D_01D02440, tmpMtx);
-                func_0026BDE0(tmpMtx, -0x4000);
-                func_002DCE38(D_01D02500, D_01D02500, tmpMtx);
-                func_0026BEB0(tmpMtx, 0x8000);
-                func_002DCE38(D_01D02500, D_01D02500, tmpMtx);
+                pppGetRotMatrixZ(tmpMtx, 0x4000);
+                sceVu0MulMatrix(D_01D02500, D_01D02440, tmpMtx);
+                pppGetRotMatrixX(tmpMtx, -0x4000);
+                sceVu0MulMatrix(D_01D02500, D_01D02500, tmpMtx);
+                pppGetRotMatrixZ(tmpMtx, 0x8000);
+                sceVu0MulMatrix(D_01D02500, D_01D02500, tmpMtx);
                 *(u_long128 *)D_01D02500[3] = *(u_long128 *)D_01D02420;
             }
             if (D_01B01960.slotIndex != 0) {
-                func_0026BEB0(tmpMtx, 0x4000);
-                func_002DCE38(D_01D02440, D_01D02440, tmpMtx);
+                pppGetRotMatrixZ(tmpMtx, 0x4000);
+                sceVu0MulMatrix(D_01D02440, D_01D02440, tmpMtx);
                 *(u_long128 *)D_01D02440[3] = *(u_long128 *)D_01D02420;
             }
         }
 
         if (t1 == 0) {
-            func_001B57F0(D_01D023C8, 1);
+            MsSetChrVisibleAppear(D_01D023C8, 1);
             *(u_long128 *)D_01D02430 = *(u_long128 *)D_01D02420;
-            func_002DCFF8(D_01D02400, D_01D023F0, D_01D02430, 0.7f);
+            sceVu0InterVector(D_01D02400, D_01D023F0, D_01D02430, 0.7f);
             D_01D02400[1] = D_01D023F0[1];
-            func_002DD038(tmpMtx[0], D_01D023F0, D_01D02430);
+            sceVu0SubVector(tmpMtx[0], D_01D023F0, D_01D02430);
             tmpMtx[0][1] = 0.0f;
-            func_002DCEC8(tmpMtx[0], tmpMtx[0]);
-            func_002DD068(D_01D02410, tmpMtx[0], 20.0f);
-            func_002DD128(D_01D02480);
+            sceVu0Normalize(tmpMtx[0], tmpMtx[0]);
+            sceVu0ScaleVector(D_01D02410, tmpMtx[0], 20.0f);
+            sceVu0UnitMatrix(D_01D02480);
             *(u_long128 *)D_01D02480[3] = *(u_long128 *)D_01D02400;
             D_01D02480[3][1] -= 0.1f;
             D_01D02480[3][3] = 1.0f;
-            func_001CE050(D_01D023C8, 0x22);
+            MsEffectSetMotion(D_01D023C8, 0x22);
         }
         if ((u32)t1 < 0x14) {
             float ft = (float)t1 / 20.0f + 0.1f;
             float ft2;
             float y;
 
-            func_002DD128(D_01D024C0);
-            func_002DCFF8(D_01D024C0[3], D_01D02400, D_01D02430, ft);
+            sceVu0UnitMatrix(D_01D024C0);
+            sceVu0InterVector(D_01D024C0[3], D_01D02400, D_01D02430, ft);
             ft2 = ft * ft;
             D_01D024C0[3][3] = 1.0f;
             D_01D024C0[3][1] = (D_01D02400[1] - D_01D02430[1]) * ft2 + D_01D02430[1];
             if (t1 == 0x13) {
-                func_001CE050(D_01D023C8, 0x49);
+                MsEffectSetMotion(D_01D023C8, 0x49);
             }
-            func_0026BDE0(rotMtx, D_01D023DC);
-            func_002DCE38(D_01D02580, D_01D025C0, rotMtx);
+            pppGetRotMatrixX(rotMtx, D_01D023DC);
+            sceVu0MulMatrix(D_01D02580, D_01D025C0, rotMtx);
             tmpMtx[1][0] = tmpMtx[1][2] = 0.0f;
             tmpMtx[1][1] = D_01D02600 * 100.0f;
             tmpMtx[1][3] = 1.0f;
-            func_002DCE08(tmpMtx[1], D_01D02580, tmpMtx[1]);
+            sceVu0ApplyMatrix(tmpMtx[1], D_01D02580, tmpMtx[1]);
             y = tmpMtx[1][1] - D_01D02600;
             tmpMtx[1][1] = y;
             D_01D02580[3][0] = D_01D024C0[3][0] + tmpMtx[1][0];
@@ -110,27 +110,27 @@ s32 func_01B00CB8(void)
 
         if ((u32)t2 < 0x14) {
             float ft = (float)t2 / 20.0f;
-            float s = D_004F4610[((u32)(s32)(ft * ft * 98304.0f) >> 4) & 0xFFF];
+            float s = eff_sin_t[((u32)(s32)(ft * ft * 98304.0f) >> 4) & 0xFFF];
             float inv2;
 
             if (s < 0.0f) {
                 s = -s;
             }
-            func_002DD0C0(D_01D02580, D_01D025C0);
+            sceVu0CopyMatrix(D_01D02580, D_01D025C0);
             ft = 1.0f - ft;
             inv2 = ft * ft;
-            func_002DCFF8(D_01D02580[3], D_01D02400, D_01D023F0, inv2);
+            sceVu0InterVector(D_01D02580[3], D_01D02400, D_01D023F0, inv2);
             tmpMtx[2][0] = D_01D02580[3][0] + D_01D02410[0];
             tmpMtx[2][1] = D_01D02580[3][1];
             tmpMtx[2][2] = D_01D02580[3][2] + D_01D02410[2];
             func_01B00660(tmpMtx[2], 2, 15.0f, (float)((ft + 0.1) * 0.2));
             D_01D02580[3][1] -= s * inv2 * 10.0f;
             if (t2 == 0xA) {
-                func_001C5E90(D_01B01940, -5, 6);
+                MsSetDamage(D_01B01940, -5, 6);
             }
         } else if (t2 == 0x14) {
             func_00110830(D_01D023D0, 0);
-            func_001CE050(D_01D023C8, 0x4A);
+            MsEffectSetMotion(D_01D023C8, 0x4A);
         }
     }
 

@@ -4,15 +4,15 @@
 #include "clip_vert.h"
 typedef unsigned long u64;
 
-extern u8 D_006A3970[];
-extern u8 D_006A3A70[];
+extern u8 g_pppCameraMatrix[];
+extern u8 g_pppScreenMatrix[];
 extern float D_01B00BF0[3];
 
 extern void func_01B02FE8(void);
 extern void func_01B03028(void);
 extern void func_01B03048(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba);
 extern void func_01B032E0(s32 *dst, float *src);
-extern void func_002DCFD8(void *dst, const void *src, float divisor);
+extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 
 void func_01B032F8(void *mtx, float *p0, float *p1, u64 rgba)
 {
@@ -35,12 +35,12 @@ void func_01B032F8(void *mtx, float *p0, float *p1, u64 rgba)
     do {
         float w;
         float z;
-        func_002DCE08(proj, mtx, cur);
+        sceVu0ApplyMatrix(proj, mtx, cur);
         w = proj[3];
         z = 0.0f;
         if (w > z) {
-            func_002DCFD8(proj, proj, w);
-            if (func_002DD9B0(proj) == 0) {
+            sceVu0DivVectorXYZ(proj, proj, w);
+            if (sceVu0ClipScreen(proj) == 0) {
                 func_01B032E0(&vcur.x, proj);
                 vcur.f10 = proj[3];
                 vcur.clipped = 0;

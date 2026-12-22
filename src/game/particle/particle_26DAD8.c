@@ -16,7 +16,7 @@ typedef struct VectorSourceEvent {
     ScriptWorkRef source;
 } VectorSourceEvent;
 
-void func_0026DAD8(ScriptWork *base, VectorSourceEvent *k, T6_PrEnt *ctx)
+void pppCopyVecFromRef(ScriptWork *base, VectorSourceEvent *k, T6_PrEnt *ctx)
 {
     U4VecSrc *w;
 

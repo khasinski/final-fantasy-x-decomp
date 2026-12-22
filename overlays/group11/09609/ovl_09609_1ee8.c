@@ -12,9 +12,9 @@ extern s32 D_01B0E1A8;
 
 extern void Sg_SetFocus(s32, s32);
 extern void TOBtlInitWakkaLimitWindow(void);
-extern void func_0021BBC8(void);
+extern void TOBtlOpenWakkaLimitWindow(void);
 extern void TOBtlCloseWakkaLimitWindow(void);
-extern s32 func_0021BC30(void);
+extern s32 TOBtlGetWakkaLimitWindowStatus(void);
 extern void func_01B01550(void);
 extern void func_01B01A40(void *arg0, void *arg1);
 extern void func_01B020C0(void);
@@ -38,13 +38,13 @@ void func_01B01F58(P9Vm *arg0) {
         D_01B0E19C--;
         if (D_01B0E19C <= 0) {
             TOBtlInitWakkaLimitWindow();
-            func_0021BBC8();
+            TOBtlOpenWakkaLimitWindow();
             D_01B0E1A8 = 1;
             D_01B0E1A0 = 1;
         }
         break;
     case 1:
-        if (func_0021BC30() == 1) {
+        if (TOBtlGetWakkaLimitWindowStatus() == 1) {
             func_01B020C0();
             D_01B0E1A0 = 2;
         }
@@ -70,7 +70,7 @@ void func_01B01F58(P9Vm *arg0) {
 }
 
 void func_01B02078(void) {
-    func_0011ABA8(0);
+    Sg_SetPause(0);
     op_func_after_ot3d_free(D_01B0E198);
     D_01B0E198 = -1;
 }

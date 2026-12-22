@@ -52,19 +52,19 @@ void func_01B08250(u8 *a0, u8 *a1) {
     arg.p.a = a1 + 0xA0;
     p->b = v1;
     func_01B0A510(p);
-    func_002DD020(v0, v0, v1);
+    sceVu0AddVector(v0, v0, v1);
 
     arg.p.a = a1 + 0x140;
     p->b = v1;
     func_01B0A510(p);
-    func_002DD020(v0, v0, v1);
+    sceVu0AddVector(v0, v0, v1);
 
     arg.p.a = a1 + 0x1E0;
     p->b = v1;
     func_01B0A510(p);
-    func_002DD020(v0, v0, v1);
+    sceVu0AddVector(v0, v0, v1);
 
-    func_002DD068(a0 + 0x50, v0, 0.25f);
+    sceVu0ScaleVector(a0 + 0x50, v0, 0.25f);
     *(float *)(a0 + 0x5C) = 1.0f;
 
     arg.p.a = a0 + 0x60;

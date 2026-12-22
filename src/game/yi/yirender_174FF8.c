@@ -9,7 +9,7 @@
 #include "ffx/field_particle.h"
 #include "vu0.h"
 
-int func_00174FF8(float *out, int i)
+int yiGetMatrixChunkVec(float *out, int i)
 {
     int k;
 
@@ -22,7 +22,7 @@ int func_00174FF8(float *out, int i)
     return 0;
 }
 
-void func_00175060(int a, int b, int c, int d)
+void yiSetPaletteHsvInt(int a, int b, int c, int d)
 {
     g_YiRenderWork.palette.hsv[0] = a;
     g_YiRenderWork.palette.hsv[1] = b;
@@ -106,7 +106,7 @@ typedef struct YiRenderBCB {
 } YiRenderBCB;
 
 /* declared int (no value is returned): yiRender_draw allocates as after an int call, see there */
-int func_00175270(YiRenderBCB *s)
+int yiRender_sendTagsToMFIFO(YiRenderBCB *s)
 {
     u_long128 *src;
     u_long128 *dst;
@@ -601,7 +601,7 @@ typedef struct YiSys5FA8 {
     YiObj5FA8 *objs683B8[1];
 } YiSys5FA8;
 
-void func_00175FA8(Sys597F00 *s0)
+void yiRender_calcBounds(Sys597F00 *s0)
 {
     YiSys5FA8 *s = (YiSys5FA8 *)s0;
     u32 i;
@@ -640,7 +640,7 @@ extern float g_YiFrustumNegCosX;
 extern float g_YiFrustumNegCosY;
 double func_002E9290(double);
 
-void func_00176138(float a, float b)
+void yiRender_setfrustum(float a, float b)
 {
     g_YiFrustumRatioX = ((b * 3.0f + 512.0f) / 1.6f) / a;
     g_YiFrustumRatioY = ((b * 3.0f + 416.0f) / 1.6f) / a;
@@ -795,7 +795,7 @@ void yiRender_initpacket(Sys597F00 *s)
     p->w[3] = 0;
 }
 
-void func_001766D0(Sys597F00 *s) {
+void yiRender_addZbufTest2(Sys597F00 *s) {
     R2Qw pkt[16];
 
     {
@@ -835,12 +835,12 @@ extern float _r778_g_YiFrustumRatioY __asm__("g_YiFrustumRatioY");
 extern float _r778_g_YiFrustumNegCosX __asm__("g_YiFrustumNegCosX");
 extern float _r778_g_YiFrustumNegCosY __asm__("g_YiFrustumNegCosY");
 void _r778_yiRender_updatematrixp(void *) __asm__("yiRender_updatematrixp");
-void _r778_func_00176138(float, float) __asm__("func_00176138");
-/* seen as returning int here, like func_00175270: after a call whose int result is unused the allocator
+void _r778_yiRender_setfrustum(float, float) __asm__("yiRender_setfrustum");
+/* seen as returning int here, like yiRender_sendTagsToMFIFO: after a call whose int result is unused the allocator
  * starts the next temporaries in $v1, as the original does */
 s32 yiPalette_Update(void *);
 void _r778_func_00178608(void *, void *) __asm__("func_00178608");
-void _r778_func_001766D0(void *) __asm__("func_001766D0");
+void _r778_yiRender_addZbufTest2(void *) __asm__("yiRender_addZbufTest2");
 void _r778_yiRender_addUnpackBlock(void *, u32, void *, u32) __asm__("yiRender_addUnpackBlock");
 void _r778_setupGS(void *) __asm__("yiRender_setupparamGS");
 void _r778_setupVU1(void *) __asm__("yiRender_setupparamVU1");
@@ -1069,11 +1069,11 @@ void yiRender_draw(void *p, int v)
     } else {
         r778_ref(s, s, s->w13B10);
     }
-    func_00175270((YiRenderBCB *)s);
+    yiRender_sendTagsToMFIFO((YiRenderBCB *)s);
     s->wBCB3C = 0;
     s->pBCB34 = s->pBCB30;
     sceVu0MulMatrix(m50, s->m67F50, s->m67F90);
-    _r778_func_00176138(s->f68390, s->f683A0);
+    _r778_yiRender_setfrustum(s->f68390, s->f683A0);
     sceVu0UnitMatrix(m90);
     m90[0] = s->f68210[0];
     m90[5] = s->f68210[1];
@@ -1315,9 +1315,9 @@ void yiRender_draw(void *p, int v)
         } while ((node = node->prev) != 0);
         }
     }
-    _r778_func_001766D0(s);
+    _r778_yiRender_addZbufTest2(s);
     r778_pkt(s, _r778_g_YiVifFlushEndPacket);
-    func_00175270((YiRenderBCB *)s);
+    yiRender_sendTagsToMFIFO((YiRenderBCB *)s);
 }
 
 typedef struct YiSysVU1 {

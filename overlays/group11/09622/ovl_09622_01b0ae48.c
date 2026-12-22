@@ -16,7 +16,7 @@ loop:
     switch (s4->common.state) {
     case 0: {
         EgoPairActor *chr = s4->common.actor;
-        func_001CE050(chr->animation, 178);
+        MsEffectSetMotion(chr->animation, 178);
         s4->common.state += 1;
         break;
     }
@@ -27,7 +27,7 @@ loop:
             EgoVec *s1 = &s4->common.scale;
             EgoStdMat *s3 = &s4->first;
             chr = s4->common.actor;
-            func_001CE050(chr->animation, 179);
+            MsEffectSetMotion(chr->animation, 179);
 
             args[0] = s2;
             args[1] = D_01B00978;
@@ -129,7 +129,7 @@ loop:
         break;
     case 20: {
         EgoPairActor *chr = s4->common.actor;
-        func_001CE050(chr->animation, 180);
+        MsEffectSetMotion(chr->animation, 180);
         s4->common.side = 0;
         s4->common.state += 1;
         break;
@@ -138,7 +138,7 @@ loop:
         EgoPairActor *chr = s4->common.actor;
         if (func_001CE1A8(chr->animation) != 0) {
             chr = s4->common.actor;
-            func_001CE2F0(chr->animation, 0);
+            MsEffectEndMotion(chr->animation, 0);
             m30[0] = s0->task;
             func_01B17580(m30);
             s4->common.state = 20000;

@@ -107,7 +107,7 @@ extern Ovl9526ObjAE0 D_01B00AE0;
 extern u8 D_01B0EA10[];
 extern void *D_01B0EA3C;
 
-extern int func_001D3A70(void *);
+extern int MsGetMotionNum(void *);
 
 extern void func_01B04428(void *);
 extern void func_01B02E78(void *);
@@ -307,7 +307,7 @@ top:
         s->w890 = s->w5C8;
         s->w894 = 12;
         call_8350(s->s6A0, D_01B00A98, s->s740);
-        if (func_001D3A70(D_01B006C0) == 0x7A) {
+        if (MsGetMotionNum(D_01B006C0) == 0x7A) {
             s->f6D0 = 1.0f;
             s->f6D4 = -0.2f;
             s->f6D8 = 1.0f;
@@ -361,7 +361,7 @@ top:
             { void *p610 = s->s610; call_2a90(s->sA00, D_01B00A98, p610, s->s670, p6A0); }
         }
         call_c678_b(s->sC60, D_01B00AB8, s->sA00, D_01B0EA3C, D_01B0EA10, 0);
-        func_001C5E90((int)D_01B006C0, D_01B006D0, 0);
+        MsSetDamage((int)D_01B006C0, D_01B006D0, 0);
         {
             void *context = D_01B006B8;
             call_be08(s->sD98, D_01B00A98, D_01B00870, s->s610, context, 1);

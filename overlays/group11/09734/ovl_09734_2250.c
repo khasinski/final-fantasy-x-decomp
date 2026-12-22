@@ -9,11 +9,11 @@ extern int D_01B007D8;
 
 int func_01B02250(void)
 {
-    if (func_00116068() == 0) {
+    if (Sg_GetCurExecFrames() == 0) {
         return 0;
     }
     if (D_01B007D4 == 0) {
-        if (func_0029B830(0x2000) != 0) {
+        if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
         D_01B007D4 = D_01B007D4 + 1;

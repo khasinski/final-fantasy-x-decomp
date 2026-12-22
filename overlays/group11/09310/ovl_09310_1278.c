@@ -111,18 +111,18 @@ int func_01B01278(void)
         e->ang[2] = 0.0f;
         e->ang[3] = 0.0f;
 
-        func_002DD128(m0);
-        func_002DD318(m0, m0, -w->rot.f[1]);
-        func_002DCE08(v50, m0, e->base);
+        sceVu0UnitMatrix(m0);
+        sceVu0RotMatrixY(m0, m0, -w->rot.f[1]);
+        sceVu0ApplyMatrix(v50, m0, e->base);
 
         e->off[0] = v50[0];
         e->ang[2] = 3.1415927f;
         e->base[0] = 0.0f;
         v50[0] = 0.0f;
 
-        func_002DD128(m0);
-        func_002DD318(m0, m0, w->rot.f[1]);
-        func_002DCE08(e->base, m0, v50);
+        sceVu0UnitMatrix(m0);
+        sceVu0RotMatrixY(m0, m0, w->rot.f[1]);
+        sceVu0ApplyMatrix(e->base, m0, v50);
 
         e->off[1] = 0.0f;
         e->off[2] = 0.0f;

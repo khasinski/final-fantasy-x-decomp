@@ -112,7 +112,7 @@ void ovl_09464_1f00(EffectContext *ctx)
                 func_01B0D3C0(p);
             }
 
-            func_0014D3F0(7, 1, func_002B49A0(D_01B00410, 5, 0));
+            TkSetVibrateStream(7, 1, func_002B49A0(D_01B00410, 5, 0));
 
             {
                 /* DEBT(REG): Keep the resource handle across the velocity reversal. */
@@ -138,7 +138,7 @@ void ovl_09464_1f00(EffectContext *ctx)
                 func_01B0CB18(p);
             }
 
-            func_001C5E90(D_01B00418, -5, 0);
+            MsSetDamage(D_01B00418, -5, 0);
             w->phase = 2;
         }
         break;

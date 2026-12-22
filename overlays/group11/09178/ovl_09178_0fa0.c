@@ -54,10 +54,10 @@ void ovl_09178_0fa0(BeamWork *work)
                 delay++;
             }
             fn_ovl_17a0(-1, part->pos, 5);
-            vec[0] = func_001ACED8() - 1.5f;
-            vec[1] = func_001ACED8() - 1.5f;
-            vec[2] = func_001ACED8() - 1.5f;
-            func_002DCEC8(vec, vec);
+            vec[0] = frnd() - 1.5f;
+            vec[1] = frnd() - 1.5f;
+            vec[2] = frnd() - 1.5f;
+            sceVu0Normalize(vec, vec);
             part->life = -1;
             part->delay = delay;
             part->pos[0] += vec[0] * 6.0f;

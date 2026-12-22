@@ -33,9 +33,9 @@ extern void func_01B0F2A0(void *a0, s32 a1);
 extern void func_01B0F458(void *a0, s32 a1, s32 a2, float f12, float f13);
 
 extern void *func_01B08BB8(s32 a0);
-extern s32 func_0010D380(void *a0, s32 a1, s32 a2);
-extern s32 func_0010D3A8(void *a0, s32 a1, s32 a2);
-extern void func_0010D4D8(void *a0, s32 a1);
+extern s32 Ch_TextureSetImageBase(void *a0, s32 a1, s32 a2);
+extern s32 Ch_TextureSetClutBase(void *a0, s32 a1, s32 a2);
+extern void Ch_TextureLoadClut(void *a0, s32 a1);
 extern void func_01B04F78(void);
 extern void func_01B0C5E8(float (*)[4], float *);
 extern void func_01B0A620(void *);
@@ -77,17 +77,17 @@ void ovl_09478_01b06b70(Emitter6B70 *em)
         }
         func_01B0CFB8(&p->animation, func_002B49A0(D_01B167A0, 9, 0));
         COPY_VEC(p->pos, base);
-        p->pos[0] += func_002B3DB0(2.0f);
-        p->pos[2] += func_002B3DB0(2.0f);
-        p->velocity[0] = func_002B3DB0(0.03f);
-        p->velocity[1] = func_002B3DB0(0.04f) + 0.1f;
-        p->velocity[2] = func_002B3DB0(0.03f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->pos[0] += op_random(2.0f);
+        p->pos[2] += op_random(2.0f);
+        p->velocity[0] = op_random(0.03f);
+        p->velocity[1] = op_random(0.04f) + 0.1f;
+        p->velocity[2] = op_random(0.03f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = p->velocity[0] * -0.01f;
         p->acceleration[1] = 0.003f;
         p->acceleration[2] = p->velocity[2] * -0.01f;
         p->accelerationScale = 1.0f;
-        p->baseScale = func_002B3DB0(0.025f) + 0.1f;
+        p->baseScale = op_random(0.025f) + 0.1f;
         p->life = 32;
         p->colorDuration = 0;
         p->endColor.rgba[3] = alpha;
@@ -141,10 +141,10 @@ void ovl_09478_01b06e90(void)
     Res300 *res;
     u64 *tex;
 
-    func_0010D380(s8, -1, 15360);
-    func_0010D3A8(s8, -1, 12000);
+    Ch_TextureSetImageBase(s8, -1, 15360);
+    Ch_TextureSetClutBase(s8, -1, 12000);
     func_0010D4A0(s8, -1);
-    func_0010D4D8(s8, -1);
+    Ch_TextureLoadClut(s8, -1);
     func_002DA610(0, 0);
     func_01B04F78();
 
@@ -161,9 +161,9 @@ void ovl_09478_01b06e90(void)
     v180[1] = -g->scene.offsetY;
     v180[2] = -g->scene.offsetZ;
     v180[3] = 1.0f;
-    func_002DD128(m00);
+    sceVu0UnitMatrix(m00);
     func_01B0C5E8(m00, g->scene.poses[1].rotation.f);
-    func_002DCE08(v180, m00, v180);
+    sceVu0ApplyMatrix(v180, m00, v180);
     {
         float half = 0.5f;
         VU0_SCALE_XYZW_VF1_INPLACE(v180, half);
@@ -174,17 +174,17 @@ void ovl_09478_01b06e90(void)
     v180[1] = g->scene.offsetY;
     v180[2] = g->scene.offsetZ;
     v180[3] = 1.0f;
-    func_002DD128(m00);
+    sceVu0UnitMatrix(m00);
     func_01B0C5E8(m00, g->scene.poses[1].rotation.f);
-    func_002DCE08(v180, m00, v180);
-    func_002DD0C0(m00, g->scene.transforms[1].m);
+    sceVu0ApplyMatrix(v180, m00, v180);
+    sceVu0CopyMatrix(m00, g->scene.transforms[1].m);
     VU0_ADD_XYZ_INPLACE(m00[3], v180);
 
     res = D_01B10300;
     func_01B0A620(st140);
     {
         void *sub10 = res->sub10;
-        func_002DD128(m100);
+        sceVu0UnitMatrix(m100);
         func_01B0C5E8(m100, g->scene.poses[0].rotation.f);
 
         func_01B05138(s8, sub10, g->scene.transforms[1].m, m100, st140, 128);
@@ -194,17 +194,17 @@ void ovl_09478_01b06e90(void)
     func_01B05050();
     func_01B04190();
 
-    func_002DD128(m40);
-    func_002DD270(m40, m40, -1.5707964f);
-    func_002DD318(m40, m40, 1.5707964f);
+    sceVu0UnitMatrix(m40);
+    sceVu0RotMatrixX(m40, m40, -1.5707964f);
+    sceVu0RotMatrixY(m40, m40, 1.5707964f);
     m40[3][0] = 1400.0f;
     m40[3][1] = -900.0f - g->scene.offsetY * 80.0f;
     m40[3][2] = -420.0f;
 
-    func_002DD128(m80);
+    sceVu0UnitMatrix(m80);
     func_01B0C5E8(m80, g->scene.poses[1].rotation.f);
-    func_002DD128(mC0);
-    func_002DD318(mC0, mC0, g->scene.angle);
+    sceVu0UnitMatrix(mC0);
+    sceVu0RotMatrixY(mC0, mC0, g->scene.angle);
 
     {
         Res300 *res2 = D_01B10300;
@@ -213,6 +213,6 @@ void ovl_09478_01b06e90(void)
     }
     func_01B04270();
 
-    func_0010D380(s8, -1, -1);
-    func_0010D3A8(s8, -1, -1);
+    Ch_TextureSetImageBase(s8, -1, -1);
+    Ch_TextureSetClutBase(s8, -1, -1);
 }

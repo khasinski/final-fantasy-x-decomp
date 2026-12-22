@@ -36,17 +36,17 @@ void func_01B043D8(Arg43D8 *a0) {
             }
             if (*(s16 *)(s4 + 0x1E) != 0) {
                 if (D_01B00E14 == 0) {
-                    func_001C5E90(D_01B004EC, -5, 0);
+                    MsSetDamage(D_01B004EC, -5, 0);
                 }
             } else if (D_01B00E14 != 0) {
                 if (D_01B004DC == 0) {
                     register s32 tmp __asm__("$3"); /* DEBT(REG): pin to match ee-gcc register allocation */
-                    func_001C5E90(D_01B004EC, -5, 0);
+                    MsSetDamage(D_01B004EC, -5, 0);
                     tmp = D_01B004DC + 1;
                     D_01B004DC = tmp;
                 }
             } else {
-                func_001C69C8(D_01B004F8, D_01B004E0[func_001ACEA0() & 1], 1);
+                MsDamageSetMotion(D_01B004F8, D_01B004E0[func_001ACEA0() & 1], 1);
             }
             if (D_01B00E14 == 0) {
                 u8 *s2 = s4 + 0x320;
@@ -56,7 +56,7 @@ void func_01B043D8(Arg43D8 *a0) {
                 p->b = D_01B008C8;
                 func_01B05C60(p);
                 s3 = s4 + 0x350;
-                func_002DD0B0(s4 + 0x340, s4 + 0x210);
+                sceVu0CopyVector(s4 + 0x340, s4 + 0x210);
                 {
                     Args6 *q = &arg.u.q;
                     arg.u.q.d = s2;

@@ -17,7 +17,7 @@ typedef union {
 
 #include "textured_mesh_geometry.h"
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern void func_002DA610(int, int);
 extern u64 *op_oef2_a_get(void *, int, int);
 extern char TEXTURE_TABLE[];
@@ -230,7 +230,7 @@ void DRAW_TWO_PASS_MESH(int unused, MdcHdr *mesh, Matrix model, Matrix normalMat
         multiply_matrix(transform, camera, transform);
         multiply_matrix(transform, screen, transform);
         VU0_LOAD_MATRIX_ROWS(transform);
-        projected = func_001038F8();
+        projected = Sg_PacketGetPtr();
         PROJECT_VERTICES(vertices, projected, sub->points);
         multiply_matrix(transform, normalMatrix, entry->mat);
         multiply_matrix(transform, lighting, transform);

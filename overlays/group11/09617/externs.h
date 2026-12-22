@@ -12,7 +12,7 @@ extern unsigned char D_01B00B18[];
 extern unsigned char D_01B00B38[];
 extern unsigned char D_01B0FDD0[];
 extern void *D_01B0FDFC;
-extern void func_001CE2F0(int, int);
+extern void MsEffectEndMotion(int, int);
 extern void func_01B05610(void *);
 extern void func_01B05808(void *);
 extern void func_01B05A70(void *);

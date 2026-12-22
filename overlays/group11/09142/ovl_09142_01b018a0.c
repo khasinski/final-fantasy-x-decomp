@@ -3,7 +3,7 @@ extern float D_01B00B80;
 
 int func_01B018A0(void)
 {
-    func_00173A70(4);
+    yiRenderEnable(4);
     D_01B00B80 = 1.0f;
     return 1;
 }

@@ -5,6 +5,6 @@
 
 int func_01B0B568(register HeapMgr *heap, register Slot80 *part, register int flags)
 {
-    D_006A3924 = heap;
+    g_PppCurrentHeapMgr = heap;
     return _pppRunPart(part, flags);
 }

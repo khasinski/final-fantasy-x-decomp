@@ -72,7 +72,7 @@ extern u8 D_01B01E50[];
 extern u8 D_01B01F50[];
 extern u8 D_01B020B0[];
 
-extern void func_001CE428(int, int);
+extern void MsEffectSetSpeed(int, int);
 extern void func_01B042B0(void *);
 extern void func_01B044D0(void *);
 extern void func_01B091B8(void *);
@@ -178,7 +178,7 @@ retry:
                 func_01B0BFD0(&sc.c6);
             }
 
-            func_001CE428(ctx->p1C->id, 0);
+            MsEffectSetSpeed(ctx->p1C->id, 0);
 
             sc.c44d0.p00 = D_01B00FC0;
             sc.c44d0.w04 = 0;
@@ -225,9 +225,9 @@ retry:
             D_01B01000.w84 = 0;
             D_01B01000.w88 = 0;
             D_01B01260.f54 = ctx->f38;
-            func_001CE428(ctx->p1C->id, 0x100);
-            func_001CE050(ctx->p1C->id, 0x38);
-            func_001C5E90(D_01B00670, ctx->p1C->id, 2);
+            MsEffectSetSpeed(ctx->p1C->id, 0x100);
+            MsEffectSetMotion(ctx->p1C->id, 0x38);
+            MsSetDamage(D_01B00670, ctx->p1C->id, 2);
             {
                 u32 st = ctx->state;
                 ctx->timer = 0;

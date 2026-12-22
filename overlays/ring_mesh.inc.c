@@ -4,8 +4,8 @@
 
 extern float eff_sin_t[];
 
-void func_002B56D8(Vec4 *dst, const Vec4 *a, const Vec4 *b);
-void func_002B58B0(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
+void op_mul_m(Vec4 *dst, const Vec4 *a, const Vec4 *b);
+void op_rtp_w1(u_long128 *dst, const Vec4 *matrix, const Vec4 *src);
 float op_deg_get(float *v, float x0, float z0, float x1, float z1);
 
 /* Only the twisted variant scales its texture coordinates by the ring's texture scale. */
@@ -228,24 +228,24 @@ void *RING_MESH_FUNCTION(const P2Wave *wv, const P2Ring *rg, const P2Texture *te
         r += wv->params[0].xyz[1];
         s1 += r;
     }
-    func_002B56D8(m, m1, m0);
-    func_002B56D8(m, m2, m);
+    op_mul_m(m, m1, m0);
+    op_mul_m(m, m2, m);
     MMI_SQ_ZERO(0, &point);
-    func_002B58B0(&projected.packed, m, &point);
+    op_rtp_w1(&projected.packed, m, &point);
     point.x = s1;
     height2 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     oy = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
-    func_002B58B0(&projected.packed, m, &point);
+    op_rtp_w1(&projected.packed, m, &point);
     x0 = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     point.x = -s1;
-    func_002B58B0(&projected.packed, m, &point);
+    op_rtp_w1(&projected.packed, m, &point);
     horizontalExtent = (s32)((u32)projected.xyzw[0] - 0x7000U) * (1.0f / 8192.0f);
     MMI_SQ_ZERO(0, &point);
     point.y = s1;
-    func_002B58B0(&projected.packed, m, &point);
+    op_rtp_w1(&projected.packed, m, &point);
     y0 = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     point.y = -s1;
-    func_002B58B0(&projected.packed, m, &point);
+    op_rtp_w1(&projected.packed, m, &point);
     y1 = (s32)((u32)projected.xyzw[1] - 0x7300U) * (1.0f / 8192.0f);
     x0 = x0 - height2;
     if (x0 < 0.0f) {

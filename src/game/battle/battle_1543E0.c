@@ -6,7 +6,7 @@
 #include "ffx/chr_atel_ext.h"
 #include "ffx/cd_hdd_install.h"
 
-void func_001543E0(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
+void MsAtelCameraRect(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
 {
     int h = MsAtelGetCamera(a, 0, 0);
     float v[3];
@@ -107,20 +107,20 @@ void MsAtelCameraLineFilter(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which
     MsCameraAddLineFilter(h, which, mode, AtelPopStackFloat(a, ctx), f2, f3, f4, f5);
 }
 
-void func_00154B08(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode)
+void MsAtelCameraYFilter(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode)
 {
     int h = MsAtelGetCamera(a, 0, 0);
     float f3 = AtelPopStackFloat(a, ctx);
     float f2 = AtelPopStackFloat(a, ctx);
 
-    func_001A8B38(h, which, mode, AtelPopStackFloat(a, ctx), f2, f3);
+    MsCameraAddYFilter(h, which, mode, AtelPopStackFloat(a, ctx), f2, f3);
 }
 
 void MsAtelCameraMoveFrame(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode, int total)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
-    func_001A9550(h, which, mode, AtelPopStackInteger(a, ctx), total);
+    MsCameraSetMoveFrame(h, which, mode, AtelPopStackInteger(a, ctx), total);
 }
 
 void MsAtelCameraMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, int mode)
@@ -130,7 +130,7 @@ void MsAtelCameraMoveAcc(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which, i
     int n3 = AtelPopStackInteger(a, ctx);
     int n2 = AtelPopStackInteger(a, ctx);
 
-    func_001A96A8(h, which, mode, AtelPopStackInteger(a, ctx), n2, n3, n4);
+    MsCameraSetMoveAcc(h, which, mode, AtelPopStackInteger(a, ctx), n2, n3, n4);
 }
 
 void MsAtelCameraMoveDivide(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
@@ -140,7 +140,7 @@ void MsAtelCameraMoveDivide(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which
     float f3 = AtelPopStackFloat(a, ctx);
     float f2 = AtelPopStackFloat(a, ctx);
 
-    func_001A9860(h, which, AtelPopStackFloat(a, ctx), f2, f3, f4);
+    MsCameraSetMoveDivide(h, which, AtelPopStackFloat(a, ctx), f2, f3, f4);
 }
 
 void MsAtelCameraDirVector(Actor *a, AtelOpState *op, ScriptCtx *ctx, int which)
@@ -203,7 +203,7 @@ float Native_6078_camGetScrDpt(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 
 int Native_6002_camSetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001543E0(a, op, ctx, 1);
+    MsAtelCameraRect(a, op, ctx, 1);
     return 0;
 }
 
@@ -275,13 +275,13 @@ int Native_600b_camSetFilter2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_600c_camSetFilterY(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154B08(a, op, ctx, 1, 0);
+    MsAtelCameraYFilter(a, op, ctx, 1, 0);
     return 0;
 }
 
 int Native_600d_camSetFilterY2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154B08(a, op, ctx, 1, 1);
+    MsAtelCameraYFilter(a, op, ctx, 1, 1);
     return 0;
 }
 
@@ -298,7 +298,7 @@ int Native_600e_camSleepFilter(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
-    func_001A8DA0(h, 1, AtelPopStackInteger(a, ctx) & 1);
+    MsCameraSleepFilter(h, 1, AtelPopStackInteger(a, ctx) & 1);
     return h;
 }
 
@@ -385,7 +385,7 @@ int Native_601b_camCheck(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_6020_refSetPos(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001543E0(a, op, ctx, 0);
+    MsAtelCameraRect(a, op, ctx, 0);
     return 0;
 }
 
@@ -457,13 +457,13 @@ int Native_6029_refSetFilter2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
 int Native_602a_refSetFilterY(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154B08(a, op, ctx, 0, 0);
+    MsAtelCameraYFilter(a, op, ctx, 0, 0);
     return 0;
 }
 
 int Native_602b_refSetFilterY2(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_00154B08(a, op, ctx, 0, 1);
+    MsAtelCameraYFilter(a, op, ctx, 0, 1);
     return 0;
 }
 
@@ -480,7 +480,7 @@ int Native_602c_refSleepFilter(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     int h = MsAtelGetCamera(a, 0, 0);
 
-    func_001A8DA0(h, 0, AtelPopStackInteger(a, ctx) & 1);
+    MsCameraSleepFilter(h, 0, AtelPopStackInteger(a, ctx) & 1);
     return h;
 }
 

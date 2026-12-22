@@ -43,7 +43,7 @@ extern void ovl_1548(int, void *, int);
 extern float ovl_1420(int);
 extern void ovl_2040(int, int);
 extern int ovl_1390(int);
-extern void func_00110570(int, int);
+extern void Ch_EnMapID(int, int);
 extern void ovl_5638(P9Camera *, int, float *, int, int);
 extern void ovl_7190(ParticleShake *, int);
 
@@ -139,7 +139,7 @@ void ovl_09297_0f98(void)
     float pos[4];
     P8CharacterPath *s = &g_7440;
 
-    func_001B6790(s->characterId, pos);
+    MsGetChrPos(s->characterId, pos);
     pos[3] = 1.0f;
     MMI_COPY_VEC_A3(&s->origin, pos);
 
@@ -158,7 +158,7 @@ void ovl_09297_0f98(void)
     s->increment = 0.02f;
     s->progress = 0.0f;
     ovl_2040(-1, 0);
-    func_00110570(ovl_1390(-1), 0);
+    Ch_EnMapID(ovl_1390(-1), 0);
 }
 
 void ovl_09297_1078(void)

@@ -30,7 +30,7 @@ void ovl_09629_01b032e8(Obj32E8 *a0)
     msg[1] = a0;
     func_01B0D458(msg);
 
-    func_002698C0(50);
+    pppFpIDon(50);
 
     {
         void **q = msg2;

@@ -24,7 +24,7 @@ void SHARED_FN(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
     pkt->w6c = 0;
     pkt->q70 = 0x1000000000008001ULL;
     pkt->q78 = 0xEULL;
-    pkt->q80 = D_006F2CE0[6];
-    pkt->q88 = D_006F2CE0[7];
+    pkt->q80 = g_GsEnvInitPacket[6];
+    pkt->q88 = g_GsEnvInitPacket[7];
     SHARED_S3(pkt);
 }

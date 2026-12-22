@@ -42,9 +42,9 @@ typedef struct {
     Sub7190 *sub;
 } Env7190;
 
-extern Env7190 *D_006A3924;
+extern Env7190 *g_PppCurrentHeapMgr;
 extern float D_01B0D210[3];
-extern s32 D_00303550;
+extern s32 g_SgPacketPtr;
 struct OpMdDrawReq;
 extern int op1_md_draw(int a, struct OpMdDrawReq *req);
 
@@ -54,7 +54,7 @@ void ovl_09559_01b07190(void)
     float mtx[4][4];
     Model7190 *mdl;
 
-    mdl = D_006A3924->sub->mdl;
+    mdl = g_PppCurrentHeapMgr->sub->mdl;
     MMI_ZERO_MAT4(mtx);
     mtx[3][0] = D_01B0D210[0];
     mtx[3][1] = D_01B0D210[1] + 0.2f;
@@ -63,13 +63,13 @@ void ovl_09559_01b07190(void)
     mtx[1][1] = 1.0f;
     mtx[0][0] = 1.0f;
     mtx[3][3] = 1.0f;
-    func_002DCE38(&mtx[0][0], D_006A3970, &mtx[0][0]);
-    func_002DCE38(&mtx[0][0], D_006A3A70, &mtx[0][0]);
+    sceVu0MulMatrix(&mtx[0][0], g_pppCameraMatrix, &mtx[0][0]);
+    sceVu0MulMatrix(&mtx[0][0], g_pppScreenMatrix, &mtx[0][0]);
 
     param.f1B = 0;
     param.f00 = 12;
     param.f08 = mdl->h16;
-    param.f04 = D_00303550;
+    param.f04 = g_SgPacketPtr;
     param.f0A = 0;
     param.f1C = 0;
     param.f20 = mtx;

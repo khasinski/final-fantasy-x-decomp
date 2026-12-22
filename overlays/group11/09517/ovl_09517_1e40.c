@@ -28,7 +28,7 @@ extern void func_01B07EC8(void *, int, int, float, float);
 extern P8Task *func_01B049B0(P8TaskFn);
 extern void func_01B04B78(P8Task *);
 extern void func_01B07D10(void *, int);
-extern void func_00117E08(int);
+extern void Sg_FadeOutW(int);
 extern void func_01B03750(int, int);
 extern void func_01B051E0(void *);
 
@@ -103,7 +103,7 @@ void func_01B01FB0(void)
 
 void func_01B02000(void)
 {
-    func_00117E08(100);
+    Sg_FadeOutW(100);
 }
 
 void func_01B02008(void)

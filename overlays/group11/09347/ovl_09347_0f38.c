@@ -75,7 +75,7 @@ void ovl_09347_1030(void)
 
 void ovl_09347_1058(void)
 {
-    func_00117E58(40);
+    Sg_Blur(40);
 }
 
 void ovl_09347_1060(void)

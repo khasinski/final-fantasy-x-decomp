@@ -3,14 +3,14 @@
 #include "oef_texture.h"
 #include "ffx/types.h"
 
-extern HeapMgr *D_006A3924;
+extern HeapMgr *g_PppCurrentHeapMgr;
 extern Oef2Hdr g_ovl_res;
 
 extern void fn_ovl_4548(OmdH *, float (*)[4], unsigned long, int, int);
 
 void ovl_09137_0bf8(ScriptWork *work, int arg)
 {
-    T6_LtRes *resources = D_006A3924->res;
+    T6_LtRes *resources = g_PppCurrentHeapMgr->res;
     s16 *color = (s16 *)(work->data + 0x90);
     float (*matrix)[4] = work->m50;
     Oef2Texture *texture = oef2Texture(&g_ovl_res, 0);

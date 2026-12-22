@@ -118,7 +118,7 @@ static inline OppCmd16 *oppAddRandomScale(ScriptThread *o, OppCmd16 *p, AnimWork
     }
 }
 
-u8 *func_002AE620(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
+u8 *opp_anmm_scale_random(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
 {
     OppCmd16 *p = (OppCmd16 *)pc;
     return (u8 *)oppAddRandomScale(o, p, w);
@@ -183,7 +183,7 @@ u8 *opp_anmm_jloop(ScriptThread *o, OpusPool *b, u8 *pc, AnimWork *w)
     return pc + sizeof(*p);
 }
 
-OppCmd16 *func_002AE7B0(ScriptThread *o, OpusPool *b, OppCmd16 *p, AnimWork *w)
+OppCmd16 *opp_anmm_scale_random_unused(ScriptThread *o, OpusPool *b, OppCmd16 *p, AnimWork *w)
 {
     return oppAddRandomScale(o, p, w);
 }
@@ -445,7 +445,7 @@ typedef struct {
     /* 0xD0 */ Qword restore;
 } OppSpritePacket;
 
-void func_002B2A80(OpChain10 *, int, int, int);
+void op_packet_add_ot_after_ppp(OpChain10 *, int, int, int);
 
 #define OPP_SEQ() __asm__("") /* DEBT(ORDER): Separate GS packet stores from adjacent field calculations. */
 #define OPP_KEEP(x) __asm__ volatile("" : "+r"(x)) /* DEBT(ORDER): Materialize the operand before subsequent packet fields are computed. */
@@ -599,7 +599,7 @@ void opp_blur(ScriptThread *o, OpusPool *b)
             z = 0;
             OPP_KEEP(z); /* DEBT(ORDER): Materialize z before writing packet offset 0xD0. */
             p->restore.ul128 = e;
-            func_002B2A80(pa, n, z, 0);
+            op_packet_add_ot_after_ppp(pa, n, z, 0);
         }
     }
     p++;

@@ -83,7 +83,7 @@ s32 ovl_09328_08a0(void)
         fs0 += 6.2831855f;
     }
 
-    func_002DD128(m40);
+    sceVu0UnitMatrix(m40);
     vA0[0] = 0.0f;
     vA0[1] = fs0f;
     vA0[2] = 0.0f;
@@ -108,16 +108,16 @@ s32 ovl_09328_08a0(void)
         s0->rot.v.y = fs0f;
         s0->trans.f[1] += D_01B003D8[s4];
         copy_vec(&s1->pos, s0->trans.f);
-        v80[1] = 60.0f - func_002B3DF8(50.0f);
-        ang = fs0 + func_002B3DF8(1.5707964f);
+        v80[1] = 60.0f - op_random_p(50.0f);
+        ang = fs0 + op_random_p(1.5707964f);
         if (ang > 3.1415927f) {
             ang -= 6.2831855f;
         } else if (ang < -3.1415927f) {
             ang += 6.2831855f;
         }
-        func_002DD318(m00, m40, ang);
+        sceVu0RotMatrixY(m00, m40, ang);
         s4++;
-        func_002DCE08(&s1->target, m00, v80);
+        sceVu0ApplyMatrix(&s1->target, m00, v80);
         s1->delay = s3;
         s1->index = s2;
         s1->cbHit = 0;
@@ -138,9 +138,9 @@ s32 ovl_09328_08a0(void)
         copy_vec(&s1->pos, v90);
         s1->pos.y += D_01B003D8[func_002EFD78() % 5];
         func_01B01770(id, &s1->target, 1);
-        s1->target.x += func_002B3DB0(1.0f);
-        s1->target.y += func_002B3DB0(4.0f);
-        s1->target.z += func_002B3DB0(1.0f);
+        s1->target.x += op_random(1.0f);
+        s1->target.y += op_random(4.0f);
+        s1->target.z += op_random(1.0f);
         s1->delay = s3;
         s1->index = id;
         s1->cbMove = 0;

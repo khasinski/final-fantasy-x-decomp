@@ -430,13 +430,13 @@ s32 op_oef2_clut_change_monster(Oef2Clut *clut, s32 arg1)
     return result;
 }
 
-INCLUDE_HASM("game/op/op_2CEFF0", func_002CF8F8);
+INCLUDE_HASM("game/op/op_2CEFF0", op_tex0_texel_to_stq);
 
 /* DEBT(ORDER): empty asm statement that keeps a pinned register value where it is written (no code) */
 #define OPQ(x) __asm__ volatile("" : "+r"(x))
-u64 func_002CF8F8(u64 tex0, int a, int b);
+u64 op_tex0_texel_to_stq(u64 tex0, int a, int b);
 
-u8 *func_002CFA20(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int col, int s0_, int s1_)
+u8 *op_tex_draw_to_frame_packet(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int col, int s0_, int s1_)
 {
     GsEnvPacket *env = &g_GsEnvInitPacket;
     int x;
@@ -461,7 +461,7 @@ u8 *func_002CFA20(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int
     h = bh << 4;
     x = env->xyoffset.words[0];
     y = env->xyoffset.words[1];
-    r = func_002CF8F8(*(u64 *)tex, a5, a6);
+    r = op_tex0_texel_to_stq(*(u64 *)tex, a5, a6);
     {
         u64 r20 = (u64)(v / 32) | ((u64)(w / 64) << 16);
         u64 r30 = ((u64)(w - 1) << 16) | ((u64)(h - 1) << 48);
@@ -574,15 +574,15 @@ u8 *func_002CFA20(u8 *pkt, u8 *tex, int v, int uv, int prio, int a5, int a6, int
             *(u64 *)(pkt + 0xE8) = ke8;
             *(u_long128 *)(pkt + 0x120) = c;
         }
-        func_002B2A28((OpChain10 *)a0, a1, a2, a3);
+        op_packet_add_wot((OpChain10 *)a0, a1, a2, a3);
     }
     return pkt + 0x130;
 }
 
 
-void func_002B2B30(void *pkt, int a1, int a2, int a3);
+void op_packet_add_ot_main(void *pkt, int a1, int a2, int a3);
 
-void *func_002CFC70(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
+void *op_tim2_upload_packet(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
 {
     OpTim2Pic *pic = &tim2->pic;
     u8 *cur = pkt;
@@ -636,11 +636,11 @@ void *func_002CFC70(u8 *pkt, int a1, OpTim2 *tim2, s16 tbp, s16 cbp)
         *(u32 *)(cur + 0x74) = (u32)data;
         *(u32 *)(cur + 0x70) = tag;
     }
-    func_002B2B30(pkt, 1, a1, 0);
+    op_packet_add_ot_main(pkt, 1, a1, 0);
     cur += 0x80;
     MMI_SQ_ZERO(0, pkt);
     *(u32 *)pkt = 0x10000006;
-    func_002B2B30(cur, 1, a1, 0);
+    op_packet_add_ot_main(cur, 1, a1, 0);
     return cur + 0x10;
 }
 

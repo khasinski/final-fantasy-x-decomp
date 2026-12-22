@@ -2,7 +2,7 @@
 #include "p6_consume.h"
 
 void func_01B0AC60(EgoReservation *);
-void func_002DD0B0(void *, void *);
+void sceVu0CopyVector(void *, void *);
 
 void func_01B0AD98(EgoConsume *arg)
 {
@@ -29,6 +29,6 @@ void func_01B0AE20(EgoShortVisit *m)
         arg.ring = &o->ring;
         arg.count = 1;
         func_01B0AC60(&arg);
-        func_002DD0B0(arg.segments[0], (u8 *)o->source + 0x20);
+        sceVu0CopyVector(arg.segments[0], (u8 *)o->source + 0x20);
     }
 }

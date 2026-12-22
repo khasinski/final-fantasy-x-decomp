@@ -6,7 +6,7 @@
 #include "ffx/yi_snd_req.h"
 #include "ffx/battle_fx_ext.h"
 
-int func_001B5298(int arg, int v) {
+int MsSetChrFormation(int arg, int v) {
     u8 id = arg;
     BtlChr *c;
     if (MsBtlChrNumCheck(id)) {

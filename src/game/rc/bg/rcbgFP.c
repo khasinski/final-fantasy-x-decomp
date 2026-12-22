@@ -469,7 +469,7 @@ void func_0019B4F0(void *p)
 {
 }
 
-void func_0019B4F8(V2Obj7C *o)
+void rcbgFPm173Proc(V2Obj7C *o)
 {
     if (o->active != 0) {
         switch (o->state) {
@@ -480,7 +480,7 @@ void func_0019B4F8(V2Obj7C *o)
             rcbgFPm173ProcKonjyo(o);
             break;
         case 2:
-            func_0019B6F0(o);
+            rcbgFPm173ProcState2(o);
             break;
         case 3:
             rcbgFPm173ProcKieru(o);
@@ -525,7 +525,7 @@ void rcbgFPm173ProcKonjyo(V2Obj7C *o)
     }
 }
 
-void func_0019B6F0(V2Obj7C *o) {
+void rcbgFPm173ProcState2(V2Obj7C *o) {
     if (o->time == 0x7C) {
         rcbgFPmRestart(0x4E, o->chr, Ch_OptposGetElement(o->chr, 8, 0));
         o->active = 0;

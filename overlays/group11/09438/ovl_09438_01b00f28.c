@@ -7,7 +7,7 @@ typedef unsigned long u64;
 
 extern s32 D_01B09068;
 extern s32 D_01B09074;
-extern u64 D_006F2D40;
+extern u64 g_GsEnvTestEntry;
 
 extern void func_01B00A48(void);
 extern void func_01B00C68(void);
@@ -21,7 +21,7 @@ void func_01B00F28(void) {
 
     if (D_01B09074 == 0) {
         func_01B00A48();
-        func_0011ABA8(1);
+        Sg_SetPause(1);
         D_01B09074 = 1;
     }
 
@@ -221,7 +221,7 @@ void func_01B00F28(void) {
     p->d[1] = 0xEULL;
     p++;
 
-    p->d[0] = *(volatile u64 *)&D_006F2D40; /* DEBT(FAKE): volatile read steers load order */
+    p->d[0] = *(volatile u64 *)&g_GsEnvTestEntry; /* DEBT(FAKE): volatile read steers load order */
     p->d[1] = 0x47ULL;
     p++;
 

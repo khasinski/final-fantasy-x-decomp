@@ -142,12 +142,12 @@ void MenuSave_DicText(char *dst, int slot, int secs, int area)
         MenuSave_FormatNumberSJIS(buf, m, 2, 0);
         func_002F032C(dst, buf);
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
-        func_00208458(AtelGetSaveDicName(area, func_001BD360()), buf);
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+        TOMesToSjis(AtelGetSaveDicName(area, MsGetSaveConfigEnglish()), buf);
         func_002F032C(dst, buf);
     } else {
-        u8 *tbl = (u8 *)func_00206ED8(func_001BD360());
-        func_00208458(tbl + *(u16 *)(tbl + area * 4 + 2), buf);
+        u8 *tbl = (u8 *)func_00206ED8(MsGetSaveConfigEnglish());
+        TOMesToSjis(tbl + *(u16 *)(tbl + area * 4 + 2), buf);
         func_002F032C(dst, buf);
     }
 }
@@ -162,7 +162,7 @@ int TkMenuGetPlayerListMax2(void);
 int TkMenuGetPlayerFromIndex2(int i);
 int TkMenuGetGil(void);
 u8 AtelGetAlbhedRikku(void);
-int func_001BD360(void);
+int MsGetSaveConfigEnglish(void);
 int TkCalcCrc16(int size, void *p);
 
 int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
@@ -201,7 +201,7 @@ int MenuSave_PackSave(SaveFile *file, SaveData *src, int arg2)
     hdr->b1C = 0;
     hdr->version = 1;
     hdr->alternatePortrait = AtelGetAlbhedRikku();
-    hdr->language = func_001BD360();
+    hdr->language = MsGetSaveConfigEnglish();
     func_002F072C(hdr->name, MsGetSaveChrName(0));
     body->checksum = 0;
     crc = TkCalcCrc16(sizeof(SaveData), body) & 0xFFFF;
@@ -312,7 +312,7 @@ void TkMenuDrawSaveChoice(Task *window)
         int gray = (g_TkMenuSaveChoiceEnabled[i] == 0);
         TOMkpBaseMesFont(TOMenuGetSaveMes(0x2001 + i), textX, textY, gray);
         if (i == g_TkMenuSaveChoiceRow) {
-            func_001FE7F8(0, textX, textY);
+            TOMakePktShapeCursor(0, textX, textY);
         }
     }
     TOMenuDrawKickTmp();
@@ -431,13 +431,13 @@ void MenuSave_DrawMesBox(Task *o)
     if (r == 0) {
         return;
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         x = (r * 0x19E + ((0x1000 - r) << 9)) / 4096;
     } else {
         _TOGetMessageWH(0, TkMenuSaveMes(MENU_RAW(o)->words[0] + 0x2001), &w, &h, 0, 0);
         x = ((0x1E2 - w) * r + ((0x1000 - r) << 9)) / 4096;
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         TODrawMesBox(TkMenuSaveMes(MENU_RAW(o)->words[0] + 0x2001), x, 0x20, 0);
     } else {
         TODrawMesBoxFit(TkMenuSaveMes(MENU_RAW(o)->words[0] + 0x2001), x, 0x20, 0);
@@ -748,7 +748,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
         int a0 = 0x10F;
         TOMkpShapeXY(a0, x, y);
     }
-    func_001F0328(x + 0x7A, y, 0x143, 0x27, 0x8048211D, 0x805C393C);
+    TODrawBoxXYWHC2(x + 0x7A, y, 0x143, 0x27, 0x8048211D, 0x805C393C);
     {
         int a0 = 0x10C;
         TOMkpShapeXY(a0, x + 0x1BD, y);
@@ -780,7 +780,7 @@ void MenuSaveLoad_DrawSlotRow(Task *o, int x, int y, int idx, int mode)
         if (TOGetFFXLang() == 0) {
             TOMkpMesFont1612Grey(AtelGetSaveDicName(rec->area, rec->language), x92, y11, gray, rec->language);
         } else {
-            TOMkpBaseMesFont(AtelGetSaveDicName(rec->area, func_001BD360()), x + 0x88, y11, gray);
+            TOMkpBaseMesFont(AtelGetSaveDicName(rec->area, MsGetSaveConfigEnglish()), x + 0x88, y11, gray);
         }
         TOMenuDrawTimer(rec->seconds, x + 0x1B3, y + 5, 0, 0);
     }
@@ -850,7 +850,7 @@ void MenuSaveLoad_DrawSlotList(Task *o)
     }
     TODrawScissorXYWH(0, 0, 0x1FF, 0x19F);
     TkMenuDrawSavePartyFaces(o, 0x2A, 0x153);
-    func_001FE7F8(0, 0x1E, (o->selection - o->firstRow) * 0x30 + baseY);
+    TOMakePktShapeCursor(0, 0x1E, (o->selection - o->firstRow) * 0x30 + baseY);
     TODrawScrollBar(0x1E3, 0x52, 0xA, 0xFC, o->firstRow, o->extent, (u16)o->itemCount);
     TOMenuDrawKickTmp();
     TkVU1SyncPath();
@@ -974,7 +974,7 @@ void MenuSaveLoad_SyncToggle(void)
     }
 }
 
-int func_0023EC50(void)
+int MenuSaveLoad_FinishSyncToggle(void)
 {
     int res;
     int port;
@@ -1031,7 +1031,7 @@ extern s32 g_TkMenuMcFormatState;
 extern s32 g_TkMenuSaveScanResult;
 int TkMcClose(int);
 
-int func_0023ED88(int port)
+int MenuSaveLoad_ScanSlots(int port)
 {
     char path[0x80];
     int res2;
@@ -1527,7 +1527,7 @@ loop:
         /* fallthrough to case 0x1B! */
     }
     case 0x1B: {
-        int r = func_0023ED88(g_TkMenuSaveChoiceRow);
+        int r = MenuSaveLoad_ScanSlots(g_TkMenuSaveChoiceRow);
 
         if (r < 0) {
             *state = 0xE;
@@ -1747,7 +1747,7 @@ loop:
     case 0x2B:
         *state = 0x2C;
     case 0x2C:
-        if (func_0023EC50() != 0) {
+        if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x2D;
             st = 0x2D;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1820,7 +1820,7 @@ loop:
     case 0x31:
         *state = 0x32;
     case 0x32:
-        if (func_0023EC50() != 0) {
+        if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x33;
             st = 0x33;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1859,7 +1859,7 @@ loop:
     case 0x37:
         *state = 0x38;
     case 0x38:
-        if (func_0023EC50() != 0) {
+        if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x39;
             st = 0x39;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -1915,12 +1915,12 @@ loop:
 
         TkMenuSetHelpMessage(TkMenuSaveMes(0x2009));
         *p_d0 = MenuSubCmd_OpenC(TkMenuSaveMes(0x2010), 0, 0);
-        func_0023EC50();
+        MenuSaveLoad_FinishSyncToggle();
         *state = 0x40;
         break;
     }
     case 0x40:
-        if (func_0023EC50() != 0) {
+        if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x41;
             st = 0x41;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
@@ -2382,7 +2382,7 @@ loop:
     case 0x60:
         *state = 0x61;
     case 0x61:
-        if (func_0023EC50() != 0) {
+        if (MenuSaveLoad_FinishSyncToggle() != 0) {
             *state = 0x62;
         }
         break;
@@ -2568,7 +2568,7 @@ loop:
         *state = 0x6F;
     case 0x6F:
         if (TOGetFFXLangSwapFlag() == 1 && g_TkMenuSaveLoadLangSwapPending == 1) {
-            TOSwapInternationalEnvInit(func_001BD360());
+            TOSwapInternationalEnvInit(MsGetSaveConfigEnglish());
             *state = 0x70;
         } else {
             *state = 0x71;
@@ -2628,7 +2628,7 @@ void TOLoadMenuOpen(Task *t)
     TkMn2SetMainFrameRatioDiff(-0x10);
 }
 
-void func_00241308(Task *t)
+void TOSaveMenuOpen(Task *t)
 {
     int i;
 

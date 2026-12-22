@@ -99,10 +99,10 @@ void ovl_09556_01b06338(Msg6338 *msg)
     }
 
     m60 = n->m60;
-    func_002DD128(m60);
-    func_002DD0C0(n->mE0, m60);
-    func_002DD0C0(n->m20, m60);
-    func_002DD0B0(n->v130, g_sym_0680);
+    sceVu0UnitMatrix(m60);
+    sceVu0CopyMatrix(n->mE0, m60);
+    sceVu0CopyMatrix(n->m20, m60);
+    sceVu0CopyVector(n->v130, g_sym_0680);
 
     msg->p0->klass = &g_sym_37c0;
 }

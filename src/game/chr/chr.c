@@ -440,7 +440,7 @@ extern s32 g_ChrNameCount;
 /* Three consecutive pointers per debug character, indexed by the low 12 bits. */
 enum { CHR_NAME, CHR_CAPITALIZED_NAME, CHR_SECTION, CHR_NAME_STRIDE };
 extern char *g_ChrNameTable[];
-char *func_0011D6D0(char *s);
+char *Sg_StrDup(char *s);
 
 s32 Ch_IdGetFromName(char *s4, char *s2)
 {
@@ -454,13 +454,13 @@ s32 Ch_IdGetFromName(char *s4, char *s2)
         }
     }
     i = g_ChrNameCount++;
-    g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_NAME] = func_0011D6D0(s2);
-    p = func_0011D6D0(s2);
+    g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_NAME] = Sg_StrDup(s2);
+    p = Sg_StrDup(s2);
     g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_CAPITALIZED_NAME] = p;
     if ((u32)(p[0] - 'a') < 26) {
         p[0] -= 0x20;
     }
-    g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_SECTION] = func_0011D6D0(s4);
+    g_ChrNameTable[i * CHR_NAME_STRIDE + CHR_SECTION] = Sg_StrDup(s4);
     return i + 0xF000;
 }
 
@@ -754,7 +754,7 @@ void Ch_ReadMotionViewer(Chr *chr, char *a1, char *a2, char *a3)
         slot->clip.samples = 0;
     }
     slot->clip.samples = (s16 *)p;
-    slot->name = func_0011D6D0(a3_r);
+    slot->name = Sg_StrDup(a3_r);
     if (p[4] < 2) {
         u16 h = p[0];
         u64 bit31 = 1ULL << 31;
@@ -1426,7 +1426,7 @@ void Ch_InitAll(void)
     Sg_InitCamera();
 }
 
-void func_00103788(int mode)
+void Ch_DrawMainSituation(int mode)
 {
     func_0010C780(mode);
     Sg_MFIFOReset();
@@ -1507,7 +1507,7 @@ void Sg_InitAll(void)
     Ch_DrawSetShadowMode(0);
 }
 
-u16 *func_00139440(s32);
+u16 *AtelGetEventExpandList(s32);
 void Cache_ClearCheck(void);
 s32 Cache_ToTop(s32, s32);
 void Ch_RegMotionToTop(void);
@@ -1516,7 +1516,7 @@ void Ch_RegMotionUse(void);
 
 void Sg_EventjumpCacheChrs(void)
 {
-    u16 *list = func_00139440(0);
+    u16 *list = AtelGetEventExpandList(0);
     s32 i;
 
     Cache_ClearCheck();

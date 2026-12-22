@@ -7,8 +7,8 @@ void SHARED_FN(int cur, int start, int fin, u8 r, u8 g, u8 b)
     unsigned long long *p;
 
     if (t > 0) {
-        p = (unsigned long long *)D_006A3BCC;
-        D_006A3BCC = (u8 *)p + 0x60;
+        p = (unsigned long long *)g_pppPacketPtr;
+        g_pppPacketPtr = (u8 *)p + 0x60;
         if (t >= fin) {
             alpha = 128;
         } else {
@@ -29,6 +29,6 @@ void SHARED_FN(int cur, int start, int fin, u8 r, u8 g, u8 b)
         ((int *)p)[22] = 0xffff00;
         ((int *)p)[19] = 0;
         ((int *)p)[23] = 0;
-        func_002B2A80(p, 6, 1, 0);
+        op_packet_add_ot_after_ppp(p, 6, 1, 0);
     }
 }

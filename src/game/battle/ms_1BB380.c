@@ -461,7 +461,7 @@ int MsGetRamChrDisableZan(int arg) {
 int MsGetStatusThreat(int id) {
     int r = 0;
     BtlChr *c = MsGetChr(id);
-    if ((c->params.statusFlags >> 11) & 1) {
+    if ((c->params.statusFlags >> BTL_ST_THREATEN) & 1) {
         r = c->params.threatTargetId == 0xFF;
     }
     return r;

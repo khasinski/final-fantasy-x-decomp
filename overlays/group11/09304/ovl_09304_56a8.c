@@ -17,10 +17,10 @@ void ovl_09304_56a8(ParticleProjectile *o, int mode, float speed)
     o->velocity[2] = -speed;
     o->velocity[3] = 0.0f;
     func_01B049A0(ang, o->object.trans.f, o->target);
-    func_002DD128(mat);
-    func_002DD270(mat, mat, ang[0]);
-    func_002DD318(mat, mat, ang[1]);
-    func_002DCE08(o->velocity, mat, o->velocity);
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixX(mat, mat, ang[0]);
+    sceVu0RotMatrixY(mat, mat, ang[1]);
+    sceVu0ApplyMatrix(o->velocity, mat, o->velocity);
     if (mode == 1) {
         o->object.rot.v.x = ang[0];
         o->object.rot.v.y = ang[1];

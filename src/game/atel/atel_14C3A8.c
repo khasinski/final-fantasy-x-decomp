@@ -40,7 +40,7 @@ void Atel_StepSprites(void) {
 }
 
 
-u64 *func_0014C478(int a, u64 *p)
+u64 *AtelAddShapeTex1Nearest(int a, u64 *p)
 {
     u64 *next;
 
@@ -49,11 +49,11 @@ u64 *func_0014C478(int a, u64 *p)
     next = p + 6;
     p[4] = 1;
     p[5] = g_GsEnvInitPacket.tex1.ad.reg;
-    func_002B2B30(p, 3, a, 0);
+    op_packet_add_ot_main(p, 3, a, 0);
     return next;
 }
 
-u64 *func_0014C4E0(int a, u64 *p)
+u64 *AtelAddShapeTex1Default(int a, u64 *p)
 {
     u64 *next;
 
@@ -62,7 +62,7 @@ u64 *func_0014C4E0(int a, u64 *p)
     next = p + 6;
     p[4] = g_GsEnvInitPacket.tex1.ad.data;
     p[5] = g_GsEnvInitPacket.tex1.ad.reg;
-    func_002B2B30(p, 3, a, 0);
+    op_packet_add_ot_main(p, 3, a, 0);
     return next;
 }
 
@@ -73,7 +73,7 @@ typedef struct {
 
 extern ShapeMat g_AtelShapeBaseMatrix;
 struct OpTim2;
-void *func_002CFC70(u8 *arg0, int a1, struct OpTim2 *tim2, s16 tbp, s16 cbp);
+void *op_tim2_upload_packet(u8 *arg0, int a1, struct OpTim2 *tim2, s16 tbp, s16 cbp);
 
 void AtelExecDrawShape(void) {
     ShapeMat mat;
@@ -104,7 +104,7 @@ void AtelExecDrawShape(void) {
     shapeWork.draw.field18 = 0;
     shapeWork.draw.params.depthBias = 0;
     if (g_AtelShapeTexture != 0) {
-        ptr = func_002CFC70((u8 *)ptr, 8, g_AtelShapeTexture, 0x1A00, 0x1B00);
+        ptr = op_tim2_upload_packet((u8 *)ptr, 8, g_AtelShapeTexture, 0x1A00, 0x1B00);
     }
     for (i = 0; i < 0x80; i++, e++) {
         if (e->active != 0 && e->animation != 0) {
@@ -123,9 +123,9 @@ void AtelExecDrawShape(void) {
             shapeWork.draw.params.otIndex = 0x1030;
             if (e->drawMode != mode) {
                 if (e->drawMode != 0) {
-                    ptr = func_0014C4E0(0x1030, ptr);
+                    ptr = AtelAddShapeTex1Default(0x1030, ptr);
                 } else {
-                    ptr = func_0014C478(0x1030, ptr);
+                    ptr = AtelAddShapeTex1Nearest(0x1030, ptr);
                 }
                 mode = e->drawMode;
             }
@@ -138,7 +138,7 @@ void AtelExecDrawShape(void) {
         }
     }
     if (mode == 0) {
-        func_0014C4E0(shapeWork.draw.params.otIndex, ptr);
+        AtelAddShapeTex1Default(shapeWork.draw.params.otIndex, ptr);
     }
 }
 

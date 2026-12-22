@@ -45,7 +45,7 @@ int Native_8037_FogSetParams(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 int Native_8038_FogSetParam0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
-    func_00173828(&x, &y, &z);
+    yiGetFogParam(&x, &y, &z);
     x = AtelPopStackFloat(a, ctx);
     yiSetFogParam(x, y, z);
     return 1;
@@ -54,14 +54,14 @@ int Native_8038_FogSetParam0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 float Native_8039_FogGetParam0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
-    func_00173828(&x, &y, &z);
+    yiGetFogParam(&x, &y, &z);
     return x;
 }
 
 int Native_803a_FogSetParam1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
-    func_00173828(&x, &y, &z);
+    yiGetFogParam(&x, &y, &z);
     y = AtelPopStackFloat(a, ctx);
     yiSetFogParam(x, y, z);
     return 1;
@@ -70,14 +70,14 @@ int Native_803a_FogSetParam1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 float Native_803b_FogGetParam1(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
-    func_00173828(&x, &y, &z);
+    yiGetFogParam(&x, &y, &z);
     return y;
 }
 
 int Native_803c_FogSetParam2(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
-    func_00173828(&x, &y, &z);
+    yiGetFogParam(&x, &y, &z);
     z = AtelPopStackFloat(a, ctx);
     yiSetFogParam(x, y, z);
     return 1;
@@ -86,6 +86,6 @@ int Native_803c_FogSetParam2(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
 float Native_803d_FogGetParam2(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     float x, y, z;
 
-    func_00173828(&x, &y, &z);
+    yiGetFogParam(&x, &y, &z);
     return z;
 }

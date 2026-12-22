@@ -29,7 +29,7 @@ void func_01B0A780(register EgoIter *s0)
     }
     o = (ObjA780 *)s0->cur;
     p = (ObjA780 *)o->node.parent;
-    func_002DD020(v, p->v, o->v);
+    sceVu0AddVector(v, p->v, o->v);
     if (v[1] > o->f38) {
         v[1] = v[1] - o->f38;
         t = v[1] / o->v[1];
@@ -44,5 +44,5 @@ void func_01B0A780(register EgoIter *s0)
         v[0] = v[0] + (p->v[0] + w[0] * k);
         v[2] = v[2] + (p->v[2] + w[2] * k);
     }
-    func_002DD0B0(p->v, v);
+    sceVu0CopyVector(p->v, v);
 }

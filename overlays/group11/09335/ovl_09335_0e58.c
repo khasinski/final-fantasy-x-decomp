@@ -10,14 +10,14 @@ void func_01B00E58(int a)
     int i;
     int j;
 
-    D_006A3924 = &D_01B0A8D0;
+    g_PppCurrentHeapMgr = &D_01B0A8D0;
     for (i = 63; i >= 0; i--) {
         D_01B085D0[i] = 0;
     }
     for (j = 0; j < 64; j++) {
         if (D_01B087D0[j] != 0) {
             D_01B087D0[j] = 0;
-            D_006A3924 = &D_01B0A8D0;
+            g_PppCurrentHeapMgr = &D_01B0A8D0;
             _pppAllFreePObject(&D_01B088D0[j]);
         }
     }
@@ -32,7 +32,7 @@ int func_01B00F18(V6HeapOwner *o)
         if (s != 0) {
             HeapMgr *m = &D_01B0A8D0;
 
-            D_006A3924 = m;
+            g_PppCurrentHeapMgr = m;
             _pppAllFreePObject(s);
             D_01B087D0[s->slotIndex] = 0;
             o->slot = 0;

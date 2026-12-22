@@ -2,8 +2,8 @@
 int SHARED_FN(void)
 {
     SHARED_S1(SHARED_S2);
-    D_006A3924 = &SHARED_S3;
-    func_00267658(&SHARED_S4, 0x1000, SHARED_S5->parts[0], 1);
+    g_PppCurrentHeapMgr = &SHARED_S3;
+    _pppStartPart(&SHARED_S4, 0x1000, SHARED_S5->parts[0], 1);
     SHARED_S4.pose.position.x = 0.0f;
     SHARED_S4.pose.position.y = 0.0f;
     SHARED_S4.pose.position.z = 0.0f;

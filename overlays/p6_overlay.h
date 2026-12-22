@@ -17,14 +17,14 @@ u8 *MsGetTargetList(int id, int *n);
 int MsGetChrBtlPos(int id, float *v);
 float MsGetChrGround(int id);
 int Sg_GetCurExecFrames(void);
-void func_001A9EE0(void *m);
-void func_001AACA0(void *m);
-void func_002DCE38(void *a, void *b, void *c);
-void func_002DD0C0(void *src, void *dst);
+void MsCopyCameraMatrix(void *m);
+void MsCopyScreenMatrix(void *m);
+void sceVu0MulMatrix(void *a, void *b, void *c);
+void sceVu0CopyMatrix(void *src, void *dst);
 
-extern int D_006A3BC4;
-extern u8 D_006A3970[];
-extern u8 D_006A3A70[];
+extern int g_pppUpdatePaused;
+extern u8 g_pppCameraMatrix[];
+extern u8 g_pppScreenMatrix[];
 
 #include "p6_node.h"
 
@@ -141,9 +141,9 @@ typedef struct EgoSe {
 } EgoSe;
 
 /* resident vector / matrix helpers */
-void func_002DCE08(void *dst, void *m, void *v);
-void func_002DD050(void *dst, void *a, void *b);
-void func_002DD068(void *dst, void *src, float s);
-void func_002DD0B0(void *dst, void *src);
+void sceVu0ApplyMatrix(void *dst, void *m, void *v);
+void sceVu0MulVector(void *dst, void *a, void *b);
+void sceVu0ScaleVector(void *dst, void *src, float s);
+void sceVu0CopyVector(void *dst, void *src);
 
 #endif

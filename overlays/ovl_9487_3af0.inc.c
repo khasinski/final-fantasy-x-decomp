@@ -17,7 +17,7 @@ extern int OVL_9487_D4;
 
 extern void func_00294968(void *, void *, int);
 extern void OVL_9487_FN0(void *);
-extern int func_001C5E90(int a, int v, int z);
+extern int MsSetDamage(int a, int v, int z);
 extern void OVL_9487_FN1(void *);
 
 int OVL_9487_FUNC(Elem3AF0 *a0)
@@ -38,7 +38,7 @@ int OVL_9487_FUNC(Elem3AF0 *a0)
                 }
                 a = OVL_9487_D0;
                 __asm__("" : "+r"(a) : : "memory"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
-                func_001C5E90((int)a, p->w00, 0);
+                MsSetDamage((int)a, p->w00, 0);
             }
             if (p->w08 == 0) {
                 int dummy = OVL_9487_D4;

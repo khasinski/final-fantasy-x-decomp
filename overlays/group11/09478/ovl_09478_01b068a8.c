@@ -9,7 +9,7 @@ void func_01B068A8(void)
 {
     u8 *s0 = D_01B102F0;
 
-    func_00118098(0, 0x8000);
-    func_00118098(1, 0x10000);
+    Sg_SetFocus(0, 0x8000);
+    Sg_SetFocus(1, 0x10000);
     func_01B0F458(s0 + 0x17B0, 0x1E, 0, 1.0f, 0.7f);
 }

@@ -51,7 +51,7 @@ void *func_002040E8(void)
     return &g_TOMessageBuildDateString;
 }
 
-void func_002040F8(int i)
+void TOApplyMacroCommandBaseType(int i)
 {
     int j;
 
@@ -187,7 +187,7 @@ void TODrawMessage(int id)
 }
 
 extern TextItem g_TOTextItem;
-void func_001F0328(int x, int y, int w, int h, u32 c0, u32 c1);
+void TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1);
 
 void TODrawSelectCursor(int i)
 {
@@ -209,13 +209,13 @@ void TODrawSelectCursor(int i)
         p->box.x1 = p->box.x0 + g_TOMsgSelects[i]->entries[g_TOMsgSelects[i]->cursor].width;
         p->box.y1 = p->box.y0 + 2;
         if (D_00668740[i]->inputMode == MESSAGE_INPUT_NUMBER) {
-            if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
-                func_001F0328(p->box.x0, p->box.y0 - 0x12, 0xC, 0x16, 0x80008080, 0x80008080);
+            if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
+                TODrawBoxXYWHC2(p->box.x0, p->box.y0 - 0x12, 0xC, 0x16, 0x80008080, 0x80008080);
             } else {
-                func_001F0328(p->box.x0, p->box.y0 - 0x12, 8, 0x14, 0x80008080, 0x80008080);
+                TODrawBoxXYWHC2(p->box.x0, p->box.y0 - 0x12, 8, 0x14, 0x80008080, 0x80008080);
             }
         } else {
-            func_001FE7F8(0, p->box.x0, p->box.y0 - 0x14);
+            TOMakePktShapeCursor(0, p->box.x0, p->box.y0 - 0x14);
         }
     }
 }
@@ -345,14 +345,14 @@ u8 *TOGetFontInfo(u8 *s, void *out)
 
     if (g_TOMenuOpenFlag == 1) {
         if (TOGetFFXLang() == 0) {
-            base = func_001BD360() != 0 ? 0x3D40 : 0x3C00;
+            base = MsGetSaveConfigEnglish() != 0 ? 0x3D40 : 0x3C00;
         } else {
             base = 0x3C00;
         }
     } else {
         base = 0x3C00;
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
         idx = 0xA;
         ci[1] = 0x14;
         ci[0] = base;
@@ -441,7 +441,7 @@ u8 *TOGetFontInfoInterMode(u8 *s, void *out, int mode)
     int idx = 0;
 
     if (TOGetFFXLang() == 0 && mode == 0) {
-        if (TOGetFFXLang() == 0 && func_001BD360() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
+        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0 && (*s == 0x5C || *s == 0x5D || *s == 0x5E)) {
             idx = 0xA;
             ci[0] = 0x3C00;
             ci[1] = 0x14;
@@ -577,7 +577,7 @@ s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
 
     var_17 = b;
     temp_2 = TOGetFFXLangSwapFlag();
-    if ((temp_2 == 1) && (func_001BD360() == temp_2)) {
+    if ((temp_2 == 1) && (MsGetSaveConfigEnglish() == temp_2)) {
         var_17 = ((D_00323954 ^ 1) == 0) ? a : var_17;
     }
     temp_20 = &D_00668740[w];
@@ -587,7 +587,7 @@ s32 TOSetMessageAuto(s32 w, u8 *a, u8 *b) {
     temp_3->primaryPage = a;
     temp_3->alternatePage = var_17;
     temp_2_2 = TOGetFFXLangSwapFlag();
-    if ((temp_2_2 == 1) && (func_001BD360() == temp_2_2)) {
+    if ((temp_2_2 == 1) && (MsGetSaveConfigEnglish() == temp_2_2)) {
         temp_2_3 = *temp_20;
         temp_2_3->messageStart = temp_2_3->alternateText;
         temp_2_3->pageStart = temp_2_3->alternatePage;
@@ -1327,7 +1327,7 @@ u8 *TOGetChangeMacroAddress(int id, u8 *s)
     case 0x20:
     case 0x21:
     case 0x22:
-        tbl = (u8 *)(g_TOMacroDic[func_001BD360()]->w - 19)[s[0]];
+        tbl = (u8 *)(g_TOMacroDic[MsGetSaveConfigEnglish()]->w - 19)[s[0]];
         off = *(u16 *)(tbl + idx * 4 + D_00668740[id]->h20 * 2);
         ret = tbl + off;
         break;
@@ -1406,7 +1406,7 @@ int TOGetChangeMacroWidth(int a, u8 *b, int flags)
 
 void TOMakePktFont1612(TextItem *item, void *info);
 
-int func_002070A8(int id, u8 *s, TextItem *item, int count, int limit)
+int TODrawChangeMacroLimit(int id, u8 *s, TextItem *item, int count, int limit)
 {
     func_002EF0D0(g_TOGlyphInfo, 0, 0x20);
     s = TOGetChangeMacroAddress(id, s);
@@ -1420,7 +1420,7 @@ int func_002070A8(int id, u8 *s, TextItem *item, int count, int limit)
             }
             s = TOSkipCode(s);
         } else if (TOGetGroup(*s) == 3) {
-            count = func_002070A8(id, s, item, count, limit);
+            count = TODrawChangeMacroLimit(id, s, item, count, limit);
             s = TOSkipCode(s);
         } else {
             TOGetFontInfo(s, g_TOGlyphInfo);

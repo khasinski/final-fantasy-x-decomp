@@ -39,6 +39,6 @@ void func_01B10738(register Msg10738 *s0)
         m.node = n->p34;
         m.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m);
 
-        func_002DD020(n->v20, (u8 *)n->p30 + 0x20, (u8 *)n->p34 + 0x20);
+        sceVu0AddVector(n->v20, (u8 *)n->p30 + 0x20, (u8 *)n->p34 + 0x20);
     }
 }

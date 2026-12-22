@@ -24,7 +24,7 @@ int func_01B01430(void)
     if (D_01B009B4 != 0 && D_01B00AA8 < 153) {
         return 1;
     }
-    if (func_00116068()) {
+    if (Sg_GetCurExecFrames()) {
         D_01B00AA0 -= 1.0f / D_01B007B0;
     }
     D_01B00AA0 = (D_01B00AA0 < 0.0f) ? 0.0f : ((D_01B00AA0 > 1.0f) ? 1.0f : D_01B00AA0);

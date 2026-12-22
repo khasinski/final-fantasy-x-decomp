@@ -9,7 +9,7 @@
 
 INCLUDE_HASM("game/sa/sa_task", func_00171530);
 
-INCLUDE_HASM("game/sa/sa_task", func_00171568);
+INCLUDE_HASM("game/sa/sa_task", printf_hook_set);
 
 
 void func_001715C0(char *message);
@@ -17,8 +17,8 @@ INCLUDE_HASM("game/sa/sa_task", func_001715C0);
 
 
 /* Compact four 32-bit movie pixels to twelve RGB bytes in place. */
-void func_001715D8(const u64 *src, u32 count);
-INCLUDE_HASM("game/sa/sa_task", func_001715D8);
+void SaPackRgba32ToRgb24(const u64 *src, u32 count);
+INCLUDE_HASM("game/sa/sa_task", SaPackRgba32ToRgb24);
 
 void sa_task_start(s32 on)
 {
@@ -98,7 +98,7 @@ void sa_task_run_in_group(int n)
     g_SaTaskQueues = ctx->queues.address;
     g_SaTaskCapacity = ctx->capacity;
     ctx->count++;
-    func_001710D4();
+    task_run_asm();
     g_SaTaskScheduler = savedScheduler;
     g_SaTaskCapacity = savedCapacity;
 }

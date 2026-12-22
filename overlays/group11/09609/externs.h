@@ -2,7 +2,7 @@
 #define OVL_09609_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09609. */
-extern unsigned long D_006F2CE0[];
+extern unsigned long g_GsEnvInitPacket[];
 extern void *D_01B0DEF4;
 extern void *D_01B0DF84;
 extern int D_01B0E194;

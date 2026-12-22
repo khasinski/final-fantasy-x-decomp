@@ -30,7 +30,7 @@ void func_01B03A78(ParticleModel *s2)
         return;
     }
 
-    func_002DD128(m00);
+    sceVu0UnitMatrix(m00);
     v90[0] = 0.0f;
     v90[1] = 0.0f;
     v90[3] = 1.0f;
@@ -38,21 +38,21 @@ void func_01B03A78(ParticleModel *s2)
     for (i = 0; i < 8 && (p = func_01B0CD08()) != 0; i++) {
         func_01B09EE0(&p->animation, *func_01B090A8(D_01B0D6B8, 0));
         copyVec128(p->pos, s2->position);
-        p->pos[1] += func_002B3DB0(100.0f);
-        func_002DD318(m40, m00, func_002B3DB0(3.1415927f));
-        v90[2] = func_002B3DB0(80.0f);
-        func_002DCE08(v80, m40, v90);
+        p->pos[1] += op_random(100.0f);
+        sceVu0RotMatrixY(m40, m00, op_random(3.1415927f));
+        v90[2] = op_random(80.0f);
+        sceVu0ApplyMatrix(v80, m40, v90);
         p->pos[0] += v80[0];
         p->pos[2] += v80[2];
-        p->velocity[0] = v80[0] * 0.01f + func_002B3DB0(0.3f);
-        p->velocity[1] = func_002B3DB0(0.3f);
-        p->velocity[2] = v80[2] * 0.01f + func_002B3DB0(0.3f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = v80[0] * 0.01f + op_random(0.3f);
+        p->velocity[1] = op_random(0.3f);
+        p->velocity[2] = v80[2] * 0.01f + op_random(0.3f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = 0.05f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.15f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.15f;
         p->scaleFactor = 0.5f;
         p->scaleDuration = 0x40;
         p->scaleFrame = 0;
@@ -66,21 +66,21 @@ void func_01B03A78(ParticleModel *s2)
         for (i = 0; i < 2 && (p = func_01B0CD08()) != 0; i++) {
             func_01B09EE0(&p->animation, *func_01B090A8(D_01B0D6B8, 5));
             copyVec128(p->pos, s2->position);
-            p->pos[1] += func_002B3DB0(100.0f);
-            func_002DD318(m40, m00, func_002B3DB0(3.1415927f));
-            v90[2] = func_002B3DF8(40.0f) + 30.0f;
-            func_002DCE08(v80, m40, v90);
+            p->pos[1] += op_random(100.0f);
+            sceVu0RotMatrixY(m40, m00, op_random(3.1415927f));
+            v90[2] = op_random_p(40.0f) + 30.0f;
+            sceVu0ApplyMatrix(v80, m40, v90);
             p->pos[0] += v80[0];
             p->pos[2] += v80[2];
-            p->velocity[0] = v80[0] * 0.03f + func_002B3DB0(0.2f);
-            p->velocity[1] = func_002B3DB0(0.2f);
-            p->velocity[2] = v80[2] * 0.03f + func_002B3DB0(0.2f);
-            p->angle = func_002B3DB0(3.1415927f);
+            p->velocity[0] = v80[0] * 0.03f + op_random(0.2f);
+            p->velocity[1] = op_random(0.2f);
+            p->velocity[2] = v80[2] * 0.03f + op_random(0.2f);
+            p->angle = op_random(3.1415927f);
             p->acceleration[0] = 0.0f;
             p->acceleration[1] = 0.02f;
             p->acceleration[2] = 0.0f;
             p->accelerationScale = 1.0f;
-            p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.5f;
+            p->baseScale = (op_random(0.2f) + 1.0f) * 0.5f;
             p->life = 0x18;
             p->colorDuration = 0xC;
             p->colorFrame = -0xC;

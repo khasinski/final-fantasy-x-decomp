@@ -47,15 +47,15 @@ void func_01B03890(void)
     func_01B09100(0);
     o = func_01B09430(0);
     o->useTransform = 1;
-    func_002DD128(o);
-    func_002DD318(o, o, w->heading);
+    sceVu0UnitMatrix(o);
+    sceVu0RotMatrixY(o, o, w->heading);
     copy_vec(&o->transform.m[3], &w->poses[0].position);
 }
 
 void func_01B03908(void)
 {
-    func_00103208(func_01B04BF0(1));
-    func_00103208(func_01B04BF0(2));
+    Ch_Dispose(func_01B04BF0(1));
+    Ch_Dispose(func_01B04BF0(2));
     func_01B063F0(0x3011);
     func_01B063F0(0x3013);
     func_01B06018(-1, 0);
@@ -65,12 +65,12 @@ void func_01B03908(void)
     func_01B059E8(-1, 1);
     func_01B05BB0(1);
     func_01B05C68(1);
-    func_00118098(0, 0);
-    func_00118098(1, 0);
-    func_00117E58(0);
+    Sg_SetFocus(0, 0);
+    Sg_SetFocus(1, 0);
+    Sg_Blur(0);
     func_01B07B98(&D_01B0BF48);
     func_01B09240();
-    func_001CE9A8(0);
+    MsEffectCameraEnd(0);
 }
 
 void func_01B039D8(void)
@@ -87,12 +87,12 @@ void func_01B039F8(void)
     h = func_01B063B0(0x3011);
     s->pC4 = h;
     s->b15 = 0x20;
-    func_00110648(h, 0);
+    Ch_EnClip(h, 0);
 
     h = func_01B063B0(0x3013);
     s->pC8 = h;
     s->b16 = 0x21;
-    func_00110648(h, 0);
+    Ch_EnClip(h, 0);
 
     s->w04 = 3;
     func_01B03688();
@@ -110,6 +110,6 @@ void func_01B03A70(void)
     p->end = 0;
     p->delay = 0;
     func_01B0AEE8(p, 0x96);
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x8000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x8000);
 }

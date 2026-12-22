@@ -49,8 +49,8 @@ extern void *g_7d8c;
 
 struct Chr;
 extern struct Chr *MsGetChrHandle(int arg);
-extern void func_001D41D8(int, int, int, int, int, int, float, float, float, float, float);
-extern int func_001B7178(int, int, int, int, int, int);
+extern void MsSetMove(int, int, int, int, int, int, float, float, float, float, float);
+extern int MsSetChrDirTarget(int, int, int, int, int, int);
 extern void MsEffectEndMotion(int, int);
 
 extern void fn_ovl_2d20(void *);
@@ -105,9 +105,9 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         /* fallthrough */
 
     case 10:
-        func_001CE050(20, 0xB0);
-        func_001D41D8(20, 11, g_0428, 30, 64, 16, 0.0f, 70.0f, 1.0f, 0.0f, 0.0f);
-        func_001B7178(20, 2, 0, g_0428, 5, 15);
+        MsEffectSetMotion(20, 0xB0);
+        MsSetMove(20, 11, g_0428, 30, 64, 16, 0.0f, 70.0f, 1.0f, 0.0f, 0.0f);
+        MsSetChrDirTarget(20, 2, 0, g_0428, 5, 15);
         st->state = 20;
         /* fallthrough */
 
@@ -115,7 +115,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         if (func_001CE1A8(20) == 0) {
             break;
         }
-        func_001CE050(20, 0xB1);
+        MsEffectSetMotion(20, 0xB1);
         st->t2 = 0.0f;
         st->state = 30;
         /* fallthrough */
@@ -180,11 +180,11 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         if (func_001CE1A8(20) == 0) {
             break;
         }
-        func_001CE050(20, 0xB2);
+        MsEffectSetMotion(20, 0xB2);
         buf0[0].p = &g_08a0[2];
         buf0[1].p = g_07f8;
         fn_ovl_2850(buf0);
-        func_002DD0B0(&g_08a0[2].f20, g_0bf0);
+        sceVu0CopyVector(&g_08a0[2].f20, g_0bf0);
         g_0a70 = (u8 *)&g_08a0[2];
         arg30 = g_0bf0 - 0x20;
         fn_ovl_3450(&arg30);
@@ -218,7 +218,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         buf0[4].p = g_7d60;
         buf0[5].u = 0;
         fn_ovl_6770(buf0);
-        func_001C5E90(g_0418, -5, 0);
+        MsSetDamage(g_0418, -5, 0);
         st->t2 = 0.0f;
         st->state++;
         /* fallthrough */
@@ -227,7 +227,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         if (st->t2 < 1.0f) {
             break;
         }
-        func_001CE050(20, 0xB3);
+        MsEffectSetMotion(20, 0xB3);
         st->state = 60;
         /* fallthrough */
 
@@ -235,8 +235,8 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         if (func_001CE1A8(20) == 0) {
             break;
         }
-        func_001CE050(20, 0xB4);
-        func_001D41D8(20, 1, g_0428, 28, 64, 16, 0.0f, 0.0f, 0.7f, 0.0f, 0.0f);
+        MsEffectSetMotion(20, 0xB4);
+        MsSetMove(20, 1, g_0428, 28, 64, 16, 0.0f, 0.0f, 0.7f, 0.0f, 0.0f);
         st->state++;
         /* fallthrough */
 
@@ -244,7 +244,7 @@ void ovl_09339_1498(Ovl09339Ctx *a0)
         if (func_001CE1A8(20) == 0) {
             break;
         }
-        func_001CE050(20, 0xB5);
+        MsEffectSetMotion(20, 0xB5);
         st->state++;
         /* fallthrough */
 

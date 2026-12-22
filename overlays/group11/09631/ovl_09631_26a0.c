@@ -17,8 +17,8 @@ void func_01B026A0(void)
 
     *(float *)(s0 + 0xA90) -= *(float *)(s0 + 0xA80);
     *(float *)(s0 + 0xA98) -= *(float *)(s0 + 0xA88);
-    *(float *)(s0 + 0xA50) = *(float *)(s0 + 0xA90) + func_002B3DB0(0.1f);
-    *(float *)(s0 + 0xA58) = *(float *)(s0 + 0xA98) + func_002B3DB0(0.1f);
+    *(float *)(s0 + 0xA50) = *(float *)(s0 + 0xA90) + op_random(0.1f);
+    *(float *)(s0 + 0xA58) = *(float *)(s0 + 0xA98) + op_random(0.1f);
     func_01B05138(-1, s1, s0 + 0xA40);
     p = (float *)(s0 + 0xA84);
     {
@@ -31,9 +31,9 @@ void func_01B026A0(void)
         ang += 6.2831855f;
     }
     *p = ang;
-    func_002DD128(m);
-    func_002DD318(m, m, *(float *)(s0 + 0xA84));
-    func_002DCE38(s1, s1, m);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixY(m, m, *(float *)(s0 + 0xA84));
+    sceVu0MulMatrix(s1, s1, m);
     v0 = s0 + 0x5F0;
     *(float *)(v0 + 0xD0) -= *(float *)(s0 + 0xA94);
     *(float *)(v0 + 0xD8) -= *(float *)(s0 + 0xA9C);

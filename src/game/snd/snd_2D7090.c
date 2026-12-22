@@ -187,7 +187,7 @@ extern char g_SndStreamEmptyFileName[];
 extern char *get_hdd_name(int a);
 extern int func_00166258(int a, int b);
 
-void func_002D7480(u32 id, int a1, int a2) {
+void SndStandbyStreamMain(u32 id, int a1, int a2) {
     char buf[0x10];
     s32 sp10;
     Cfg2D7480 *cfg = (Cfg2D7480 *)TkGetFFXCofingAdrs();
@@ -205,7 +205,7 @@ void func_002D7480(u32 id, int a1, int a2) {
         }
         SndStreamPCName(id, buf);
         func_002F072C(g_SndCurStreamFileName, buf);
-        func_00252BB0((int)buf, 0, 0);
+        iVoiceStandby((int)buf, 0, 0);
     } else {
         u32 v = SndStreamDVDPos(id);
         int r = Atel_StreamSeek(&sp10, &a2, &a1, id, v);
@@ -222,7 +222,7 @@ void func_002D7480(u32 id, int a1, int a2) {
             name = get_hdd_name(a1);
             off = func_00166258(a1, sp10) + (v & 0xFFFF);
         }
-        func_00252BB0((int)name, r, off);
+        iVoiceStandby((int)name, r, off);
     }
     SndSqsIopFrame();
     g_SndStandbyState.pend |= 1;
@@ -235,7 +235,7 @@ void SndStandbyStream(s32 v)
     s32 second;
 
     Atel_GetVoiceStreamParams((u32) v, &first, &second);
-    func_002D7480((u32) v, first, second);
+    SndStandbyStreamMain((u32) v, first, second);
     g_SndStandbyVoiceFlag = 1;
 }
 
@@ -271,7 +271,7 @@ void func_002D76E8(int a, int b)
 
 void SndStandbyBattleStream(int a, int b)
 {
-    func_00253628(a, b);
+    SqsBattleStreamingDataSend(a, b);
 }
 
 void SndStartBattleStream(int a, int b, int c)

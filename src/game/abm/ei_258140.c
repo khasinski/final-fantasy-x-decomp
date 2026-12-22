@@ -717,12 +717,12 @@ AbmGridPoint *AbmapInitPlyTag(int i, int idx, float f, int a2, int a3, int a4)
     p->w28 = a4;
     p->placement = 0;
     if (i < 7) {
-        if (FFXGetLang() == 0 && func_001BD360() == 0) {
+        if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             p->name = (u8 *)MsGetSaveChrName(i);
         } else {
             p->name = TOGetSaveChrName(i);
         }
-        if (FFXGetLang() == 0 && func_001BD360() == 0) {
+        if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             w = TOGetTextWidth(p->name, 1);
             if (w < 0x20) {
                 w = 0x20;
@@ -1345,7 +1345,7 @@ void AbmapLoadOef(void)
         } else {
             abmap_load_cd_file(0, g_OpEffectPacketBufPtr);
         }
-    } else if (FFXGetLang() == 0 && func_001BD360() == 0) {
+    } else if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         if (((menu->options.flags >> 14) & 3) == 2) {
             abmap_load_cd_file(0xC, g_OpEffectPacketBufPtr);
         } else {

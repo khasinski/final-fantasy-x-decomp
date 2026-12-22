@@ -20,7 +20,7 @@ void func_01B017C8(void *a0, void *a1, float *s1)
     *(float *)(s0 + 0x24) = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.75f;
     *(float *)(s0 + 0x28) = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f * 0.75f;
 
-    f = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    f = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     *(float *)(s0 + 0x74) = f;
     *(float *)(s0 + 0x70) = 0.1875f;
     *(int *)(s0 + 0x78) = 24;

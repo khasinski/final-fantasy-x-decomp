@@ -46,7 +46,7 @@ void func_01B016E8(P8Task *a0)
     SceneWork_09439 *w = D_01B081A0;
     int r = func_01B07940(&D_01B08120);
 
-    if (func_0011ABB8() == 0) {
+    if (Sg_GetPause() == 0) {
         int r2 = func_01B03BC0(&D_01B08180);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
@@ -61,7 +61,7 @@ void func_01B01780(P8Task *task)
     SceneWork_09439 *w = D_01B081A0;
     int r;
 
-    if (func_0011ABB8() == 0) {
+    if (Sg_GetPause() == 0) {
         r = func_01B04B20(&D_01B080D8, D_01B0811C);
     } else {
         r = 0;
@@ -85,14 +85,14 @@ void func_01B017F0(void)
 
 void func_01B01848(void)
 {
-    func_0011ABA8(0);
+    Sg_SetPause(0);
 }
 
 void func_01B01850(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
-    w->characterKey = func_00297C28(func_01B01F68(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(func_01B01F68(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B018A0(void)
@@ -216,6 +216,6 @@ void func_01B01D28(void)
 {
     SceneWork_09439 *w = D_01B081A0;
 
-    func_00297CE8(w->characterKey);
+    op_et_weapon_afterimage_fade(w->characterKey);
     w->characterKey = -1;
 }

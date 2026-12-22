@@ -8,7 +8,7 @@ extern void *D_01B0074C;
 extern u8 D_01B00768[];
 extern int D_01B008A0;
 
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 
 extern void func_01B01BB0(int, int);
 extern int func_01B01C50(void *);
@@ -21,10 +21,10 @@ int func_01B014D8(void)
     if (D_01B00744 == 0) {
         return 0;
     }
-    D_006A3924 = D_01B00768;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B0074C;
+    g_PppCurrentHeapMgr = D_01B00768;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B0074C;
     func_01B01BB0(0x20, 0x1A);
     if (D_01B008B4 == 0) {
         r = func_01B01C50(D_01B008D0);

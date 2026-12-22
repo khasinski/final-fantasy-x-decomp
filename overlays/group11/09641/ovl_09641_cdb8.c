@@ -29,7 +29,7 @@ extern void func_01B0B460(void);
 extern void func_01B18F80(void *);
 extern void func_01B0EC00(void *);
 struct Oef2Hdr;
-extern int func_001B57F0(s32, s32);
+extern int MsSetChrVisibleAppear(s32, s32);
 extern void func_01B0CD58(void *);
 extern void func_01B0C290(void *);
 
@@ -72,10 +72,10 @@ s32 func_01B0CDB8(void) {
     msg.p4 = 0;
     func_01B0EC00(&msg);
 
-    func_002B4980(D_01B00960);
+    op_oef2_set2(D_01B00960);
     D_01B1A06C = P8ParticleConfig(D_01B00960, 0);
-    func_002678E0(D_01B1A06C, &D_01B00050);
-    func_00267A68(&D_01B1A040, D_01B1A06C, D_01C072E0, 0x100000);
+    _pppInitData(D_01B1A06C, &D_01B00050);
+    pppInitEnv(&D_01B1A040, D_01B1A06C, D_01C072E0, 0x100000);
 
     for (i = 0x56; i >= 0; i--) {
         void **tbl = (void **)D_01B009C0;
@@ -83,11 +83,11 @@ s32 func_01B0CDB8(void) {
         tbl[D_01B00B20[i]] = D_01B0B5E8;
     }
 
-    func_002D02E8(D_01B00960, 0, 9, 2);
+    op_oef2_tex_clut_cue_multi(D_01B00960, 0, 9, 2);
     func_002944B0(D_01B00960, 0, 0x3E8, 2);
-    func_00294468(func_002B49A0(D_01B00960, 6, 2), 0, 2);
-    func_001B57F0(D_01B00B84, 1);
-    func_001B5810(D_01B00B84, 0);
+    op_oef2_stream_cue(func_002B49A0(D_01B00960, 6, 2), 0, 2);
+    MsSetChrVisibleAppear(D_01B00B84, 1);
+    MsSetChrVisible(D_01B00B84, 0);
     func_01B0CD58(D_01B0ACF0);
     func_01B0C290(D_01B0ACA8);
 

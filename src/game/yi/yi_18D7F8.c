@@ -3,7 +3,7 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-int func_0018D7F8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8016_MapPartSetTexPos(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1, n2;
 
     n2 = AtelPopStackInteger(a, ctx);
@@ -94,6 +94,6 @@ float func_0018DB70(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return func_0019C5C0();
 }
 
-float Native_8025_SceneGetBC(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Yn_SceneGetBC();
+float Native_8025_BgGetScrOffsetY(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    return Yn_PreBgGetScrOffsetY();
 }

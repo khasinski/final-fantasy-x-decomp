@@ -14,11 +14,11 @@ typedef struct {
 
 extern SceneResources D_01B00628;
 
-extern int func_00110648(s32, s32);
+extern int Ch_EnClip(s32, s32);
 extern u64 *func_002B49A0(void *, s32, s32);
-extern void func_002DCE38(float (*)[4], float (*)[4], float (*)[4]);
-extern void func_002DD128(float (*)[4]);
-extern void func_002DD318(float (*)[4], float (*)[4], float);
+extern void sceVu0MulMatrix(float (*)[4], float (*)[4], float (*)[4]);
+extern void sceVu0UnitMatrix(float (*)[4]);
+extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
 extern void func_01B00B28(void);
 extern void func_01B00C00(void);
 extern void func_01B00CE8(struct Chr *, MdcHdr *, Matrix, float (*)[4], u64, s32);
@@ -55,14 +55,14 @@ void func_01B02850(SceneTask *task) {
     val = *func_002B49A0(D_01B0FCB0, 2, 5);
     add_angle(&work->angle, 0.062831856f);
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     ang = func_01B03880(-1) + 3.1415927f + work->angle;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
     } else if (ang < -3.1415927f) {
         ang += 6.2831855f;
     }
-    func_002DD318(mat, mat, ang);
+    sceVu0RotMatrixY(mat, mat, ang);
     func_01B00CE8(p, D_01B0A074, work->model, mat, val, 0x80);
     func_01B00C00();
 }
@@ -75,22 +75,22 @@ void func_01B029D0(void) {
     id = func_01B04FB0(0x3019);
     tbl->ids[0] = id;
     tbl->slots[0] = 0x20;
-    func_00110648(id, 0);
+    Ch_EnClip(id, 0);
 
     id = func_01B04FB0(0x301F);
     tbl->ids[1] = id;
     tbl->slots[1] = 0x21;
-    func_00110648(id, 0);
+    Ch_EnClip(id, 0);
 
     id = func_01B04FB0(0x301F);
     tbl->ids[2] = id;
     tbl->slots[2] = 0x22;
-    func_00110648(id, 0);
+    Ch_EnClip(id, 0);
 
     id = func_01B04FB0(0x301F);
     tbl->ids[3] = id;
     tbl->slots[3] = 0x23;
-    func_00110648(id, 0);
+    Ch_EnClip(id, 0);
 
     {
         s32 five = 5;

@@ -16,7 +16,7 @@ s64 sceLseek64(int fd, s64 offset, int whence);
 struct YiMapHeader;
 struct Sys597F00;
 struct YiMapHeader *yiCdReadFileAlloc(int a, int b);
-void func_00172550(int a, int b);
+void yiCdQueryFileSize(int a, int b);
 void *yiMapGetSection(struct YiMapHeader *p, int n);
 struct R2Mat40;
 /* DEBT(TYPE): the loader tests v0 for failure even though the callee has a void path. */

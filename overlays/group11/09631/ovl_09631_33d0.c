@@ -5,7 +5,7 @@
 #include "externs.h"
 
 
-void func_00118098(int a0, int a1);
+void Sg_SetFocus(int a0, int a1);
 void func_01B066D8(void *a0, void *a1);
 void func_01B05138(int a0, void *a1, void *a2);
 int func_01B06268(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
@@ -26,8 +26,8 @@ void func_01B033D0(void)
     BlurTrack *v0;
     ParticleShake *q;
 
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     s0 = D_01B0A1E0;
     s2 = s0 + 0x260;
     s3 = s0 + 0xA60;

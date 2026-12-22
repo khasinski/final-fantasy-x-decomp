@@ -39,7 +39,7 @@ void func_01B03200(void) {
     i = 0;
     attachment = scene->attachment;
     for (; i < 3; i++, actor++, selection++) {
-        func_002DCE38(transform, world, *selection->matrix);
+        sceVu0MulMatrix(transform, world, *selection->matrix);
         {
             /* DEBT(REG): Load vertex zero through a0 before the VU sum. */
             register float *p0 __asm__("$4") = (*selection->points[0]);
@@ -68,10 +68,10 @@ void func_01B03200(void) {
             __asm__ volatile("sqc2 $vf1, 0(%0)" : : "r"(center) : "memory");
         }
 
-        func_01B062C8(D_01B09F20, actor, 2, delay, 0, 0, (func_002B3DF8(0.5f) + bias) * scale);
+        func_01B062C8(D_01B09F20, actor, 2, delay, 0, 0, (op_random_p(0.5f) + bias) * scale);
         actor->yaw = scene->yaw;
         actor->unkE8 = initial;
-        func_002DCE08(actor->position, transform, center);
+        sceVu0ApplyMatrix(actor->position, transform, center);
         actor->position[3] = 1.0f;
         actor->selectionIndex = i;
         actor->update = func_01B03110;

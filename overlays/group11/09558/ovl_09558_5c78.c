@@ -10,14 +10,14 @@ void func_01B05C78(ModelBuild *arg)
     int sz;
     int flag;
 
-    sz = func_002A7120(character, arg->mode, arg->flags);
+    sz = op_mdc_size_get(character, arg->mode, arg->flags);
     if (arg->size < sz) {
         return;
     }
     arg->size = sz;
     o->model = arg->buffer;
-    func_0010D380(character, -1, 0x3C00);
-    func_0010D3A8(character, -1, 0x2EE0);
+    Ch_TextureSetImageBase(character, -1, 0x3C00);
+    Ch_TextureSetClutBase(character, -1, 0x2EE0);
     flag = arg->flags;
     if (flag != 0) {
         op_mdc_all_make_delhide(arg->buffer, character, arg->mode, arg->work);

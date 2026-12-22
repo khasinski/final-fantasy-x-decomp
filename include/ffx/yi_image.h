@@ -12,7 +12,7 @@
 #include "ffx/field_particle.h"
 #include "ffx/assert_funcs.h"
 
-/* ---- yiImage resource manager (c_17EDC8, strings "yiImageRman_entry", "yiImage_loadTIM") ---- */
+/* ---- yiImage resource manager (c_17EDC8, string "yiImage_loadTIM") ---- */
 typedef struct YiImage {
     u32 flags;
     char name[0x104];
@@ -68,7 +68,7 @@ extern char g_YiImageDumpNameFmt[]; /* "    name : '%s'" */
 extern char g_YiImageDumpRectFmt[]; /* "        (bx,by,w,h)(%03d,%03d,%03d,%03d)" */
 extern char g_YiImageDumpClutFmt[]; /* "        (CLUT BP:0x%04X OFFSET:%02X)" */
 extern char g_YiImageDumpTotalFmt[]; /* "..total %5.1f%% used." */
-extern char g_YiImageRmanEntryAssertName[]; /* "yiImageRman_entry" */
+extern char g_YiImageRmanEntryAssertName[];
 extern char g_YiImageRmanColorModeMsg[]; /* "Invalid color mode" */
 extern char g_YiImageGsMemOverflowFmt[]; /* "GSmem overflow.(%dx%d)\n'%s'" */
 extern char g_YiImageGsMemOverflowMsg[]; /* "GSmem overflow." */
@@ -119,7 +119,7 @@ void rcbgSceneProc(W3Pool *p);
 void rcbgSceneProcLayer(W3Pool *p);
 void rcbgSceneDrawLayer(W3Pool *p);
 void func_00199620(void *pool, void *unused);
-void func_00199630(W3Pool *p, int a, int b);
+void rcbgSceneDrawLayerSorted(W3Pool *p, int a, int b);
 void rcbgSceneSetChadist(W3Pool *p);
 void rcbgSceneWaveC0Update(W3Pool *p);
 void rcbgSceneWaveDCProc(W3Pool *p);
@@ -151,7 +151,7 @@ typedef struct RsdPrim {
 } RsdPrim;
 
 typedef struct RsdUV RsdUV;
-/* RSD model description loaded by func_0019E248 (strings "rcdtRsd2.c", "rcdtRsdLoad") */
+/* RSD model description loaded by func_0019E248 (string "rcdtRsd2.c") */
 typedef struct RsdData {
     int nvtx;
     Vec4 *vtx;
@@ -165,12 +165,12 @@ typedef struct RsdData {
 typedef struct RsdKeys { u8 *key[7]; } RsdKeys; /* NULL-terminated keyword table */
 extern RsdKeys g_RcdtRsdKeys; /* DEBT(CAST): the original is probably an initialised local array; kept as extern data */
 extern char g_RcdtErrorFmt[]; /* "Error in %s, line %d: " */
-extern char g_RcdtRsdNotFoundMsg[]; /* "rcdtRsdLoad : File not found." */
+extern char g_RcdtRsdNotFoundMsg[];
 extern char g_RcdtRsdSeparators[]; /* "[]=" */
 extern char g_RcdtRsdLoadPlyNotFoundMsg[];
 extern char g_RcdtExtMat[]; /* "mat" */
 extern char g_RcdtExtMa2[]; /* "ma2" */
-extern char g_RcdtRsdLoadMatRsdNotFoundMsg[]; /* "rcdtRsdLoad::LoadMatRsd : File not found." */
+extern char g_RcdtRsdLoadMatRsdNotFoundMsg[];
 extern char g_RcdtRsdAssertFmt[]; /* "Assertion failed : %s, file:%s, line:%d" */
 extern char g_RcdtRsdAssertPolygonCount[]; /* "cnt == self->m_cntPolygon" */
 extern char g_RcdtRsdLoadMatRsd2NotFoundMsg[];
@@ -229,7 +229,7 @@ int rcdtTm2LoadEx(Tim2Img *o, char *file, int swizzle);
 void rcdtTm2CopyRect(Tim2Img *t, u8 *dst, int x, int y, int w, int h);
 int sceGsExecLoadImage(void *packet, void *src); /* same as r0.h; sceGsExecLoadImage-like */
 typedef struct Tim2Clut16 { u32 c[16]; } Tim2Clut16; /* a 16 colour CLUT */
-/* polygon written into the model by func_00195C58 */
+/* polygon written into the model by rcbgGuideMakeModelFromId */
 typedef struct GuidePoly { u8 col[3][4]; u16 v[3]; u16 h12; } GuidePoly;
 /* the W3Sub object (0x80 bytes, see rcbgGuideNew). DEBT(NAME): guess */
 typedef struct W3Sub GuideMap;
@@ -243,7 +243,7 @@ void rcBBoxSet(W3Obj20 *box, Vec4 *v, int n);
 float rcBBoxGetShortConvertScale(W3Obj20 *box);
 void rcbgModelFToS0(void *dst, Vec4 *v, int n, float f);
 void rcbgGuideSetModelSub(GuideMap *g);
-void func_00195C58(GuideMap *g);
+void rcbgGuideMakeModelFromId(GuideMap *g);
 /* ---- end fork C ---- */
 
 /* ---- fork E ---- */
@@ -272,7 +272,7 @@ void AtelBindFpPos(Actor *a, int id, float x, float y, float z);
 void AtelBindFpOff(Actor *a, int v);
 void Atel_JumpToEntrance(int v);
 void yiGetBackColor(int *v);
-void func_00173828(float *x, float *y, float *z);
+void yiGetFogParam(float *x, float *y, float *z);
 void yiGetFogColor(int *v);
 void yiSetFogParam(float x, float y, float z);
 void yiSetFogColor(int *v);
@@ -285,11 +285,11 @@ void func_0019BBA0(int v);
 int Yn_MapPartAnimeGetCount(int idx);
 void Yn_PreBgSetScrOffset(float a, float b);
 float func_0019C5C0(void);
-float Yn_SceneGetBC(void);
+float Yn_PreBgGetScrOffsetY(void);
 void func_0019C630(int idx, float f, int a, int b, int c);
 void Yn_SceneWaveC0Stop(void);
 void Yn_PreBgSetScrBank(float f);
-float Yn_SceneGetAC(void);
+float Yn_PreBgGetScrBank(void);
 void Yn_SceneSetDC(int idx, float a, int b, float c);
 void Yn_SceneWaveDCStop(void);
 void YnMapChain_clearBit0(void);
@@ -322,10 +322,10 @@ void rcPacketDataOpenAdr(R2Pkt *pkt, void *buf);
 int rcPacketDataCloseAdr(R2Pkt *pkt);
 void rcPacketDataDraw(R2Pkt *pkt);
 int rcLog2(int n);
-R2Qw *func_00192848(R2Qw *p);
+R2Qw *rcbgRestoreRegPacket(R2Qw *p);
 void rcbgPalInit(RcPaletteAnimation *p);
 void func_00198880(RcPaletteAnimation *p);
-void *func_0011D678(s32 size);
+void *Sg_MemGetTmp(s32 size);
 extern char g_RcbgMapIdPathFmt[];
 /* debug work area; its pointer is kept at the fixed address 0x02000088 (devkit memory above the 32 MB of retail RAM) */
 #define R2_DBGWORK (*(struct R2DbgWork **)0x02000088)

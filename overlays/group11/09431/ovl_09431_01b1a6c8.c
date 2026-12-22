@@ -66,7 +66,7 @@ void ovl_09431_01b1a6c8(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1
     u0.m[1] = g_sym_0b08;
     func_01B261F0(u0.m);
 
-    func_002DD0B0(s0->v6B0, s7);
+    sceVu0CopyVector(s0->v6B0, s7);
     s0->v6B0[3] = 1.0f;
 
     u0.m[0] = s0->sub750;
@@ -106,7 +106,7 @@ void ovl_09431_01b1a6c8(ObjA6C8 *s0, float *s7, void *a2, s32 s2, s32 t0, s32 t1
     u0.m[5] = (void *)2;
     func_01B2BC98(u0.m);
 
-    func_00282060(s0->sub30, 1, 32);
+    KeThResHd_Init(s0->sub30, 1, 32);
 
     u0.m[0] = s0->subC20;
     u0.m[1] = g_sym_0b28;

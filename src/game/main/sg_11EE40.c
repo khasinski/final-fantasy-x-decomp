@@ -29,7 +29,7 @@ extern char g_SgPcReadAssertName[];
 extern char g_SgPcReadOpenErrorFmt[];
 int sceLseek(int fd, int offset, int whence);
 int sceRead(int fd, void *buf, int len);
-void *func_0011D4B8(s32 size, s32 heap, const char *file, s32 line);
+void *user_mallocTail(s32 size, s32 heap, const char *file, s32 line);
 
 void *Sg_PcReadL(char *filename, void *buf, int offset, int len)
 {
@@ -70,10 +70,10 @@ void *_Sg_PcRead(const char *filename, s32 mode)
     sceLseek(fd, 0, 0);
     switch (mode) {
     case 2:
-        buf = func_0011D4B8(g_SgPcReadSize, 6, g_SgEmptyStr, 0x93);
+        buf = user_mallocTail(g_SgPcReadSize, 6, g_SgEmptyStr, 0x93);
         break;
     case 1:
-        buf = func_0011D420(g_SgPcReadSize, 6, g_SgEmptyStr, 0x94);
+        buf = user_mallocD(g_SgPcReadSize, 6, g_SgEmptyStr, 0x94);
         break;
     case 0:
         buf = user_malloc(g_SgPcReadSize, 6, g_SgEmptyStr, 0x95);
@@ -190,9 +190,9 @@ void Sg_CaptureToFile(char *name)
     }
     func_002F0008(path, g_SgPathConcatFmt, g_SgHostPrefix, name);
     fd = sceOpen(path, 0x602);
-    buf1 = (u8 *)func_0011D420(0xD0000, 6, g_SgEmptyStr, 0x103);
-    buf2 = (u8 *)func_0011D420(0xD0000, 6, g_SgEmptyStr, 0x104);
-    out = (u8 *)func_0011D420(0x138000, 6, g_SgEmptyStr, 0x105);
+    buf1 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x103);
+    buf2 = (u8 *)user_mallocD(0xD0000, 6, g_SgEmptyStr, 0x104);
+    out = (u8 *)user_mallocD(0x138000, 6, g_SgEmptyStr, 0x105);
     sceGsSetDefStoreImage(&g_SgCaptureStoreImages[0], tbp1, 8, 0, 0, 0, 0x200, 0x1A0);
     sceGsSetDefStoreImage(&g_SgCaptureStoreImages[1], tbp2, 8, 0, 0, 0, 0x200, 0x1A0);
     FlushCache(0);

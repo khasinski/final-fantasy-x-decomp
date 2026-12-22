@@ -56,8 +56,8 @@ void func_01B01D38(P8Task *task) {
 
         if (elem->mode == 1) {
             if (elem->slowRotation == 0) {
-                wrap_ang_9649(&elem->rotation[0], func_002B3DF8(0.015707964f) + 0.015707964f);
-                wrap_ang_9649(&elem->rotation[1], func_002B3DB0(0.015707964f) + 0.09424778f);
+                wrap_ang_9649(&elem->rotation[0], op_random_p(0.015707964f) + 0.015707964f);
+                wrap_ang_9649(&elem->rotation[1], op_random(0.015707964f) + 0.09424778f);
             } else {
                 wrap_ang_9649(&elem->rotation[0], 0.003141593f);
                 wrap_ang_9649(&elem->rotation[1], 0.015707964f);
@@ -69,14 +69,14 @@ void func_01B01D38(P8Task *task) {
         }
 
         v0[2] = -dist;
-        func_002DD128(mat);
-        func_002DD318(mat, mat, elem->angle);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixY(mat, mat, elem->angle);
         {
-            func_002DCE08(v1, mat, v0);
+            sceVu0ApplyMatrix(v1, mat, v0);
             func_01B05888(i, elem->matrix, elem->rotation);
-            func_002DD998(&elem->matrix[0], &elem->matrix[0], elem->scale[0]);
-            func_002DD998(&elem->matrix[4], &elem->matrix[4], elem->scale[1]);
-            func_002DD998(&elem->matrix[8], &elem->matrix[8], elem->scale[2]);
+            sceVu0ScaleVectorXYZ(&elem->matrix[0], &elem->matrix[0], elem->scale[0]);
+            sceVu0ScaleVectorXYZ(&elem->matrix[4], &elem->matrix[4], elem->scale[1]);
+            sceVu0ScaleVectorXYZ(&elem->matrix[8], &elem->matrix[8], elem->scale[2]);
 
             if (elem->mode == 1) {
                 float *dst = &elem->matrix[12];

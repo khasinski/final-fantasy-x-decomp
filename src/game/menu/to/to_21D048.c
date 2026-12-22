@@ -845,7 +845,7 @@ void TOBtlDrawCursorQueue(void)
     int i;
 
     for (i = 0; i < g_TOBtlCursorQueueCount; i++) {
-        func_001FE7F8(g_TOBtlCursorQueue[i].h0, g_TOBtlCursorQueue[i].h4, g_TOBtlCursorQueue[i].h6);
+        TOMakePktShapeCursor(g_TOBtlCursorQueue[i].h0, g_TOBtlCursorQueue[i].h4, g_TOBtlCursorQueue[i].h6);
     }
     g_TOBtlCursorQueueCount = 0;
 }

@@ -17,7 +17,7 @@ int func_01B009C0(void)
 {
     int ready;
 
-    if (func_0029B830(1) != 0) {
+    if (op_et_cue_busy_check(1) != 0) {
         return 0;
     }
     ready = func_01B00AF8();

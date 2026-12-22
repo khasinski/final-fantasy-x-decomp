@@ -76,13 +76,13 @@ void ovl_09424_0dd8(TaskDD8 *a0)
         p360 = &s4->vec360;
         v00.x = func_01B04FC0(p10, &v20) * 1000.0f + 1000.0f;
     }
-    v00.x += func_002B3DB0(500.0f);
+    v00.x += op_random(500.0f);
     v00.y = 0.0f;
     v00.z = 0.0f;
     v00.w = 1.0f;
     func_01B01C68(-1, 6, &v00, p360);
     s4->vec360.y = func_01B01C18(-1) - 15.0f;
-    s4->vec360.y += func_002B3DB0(2.0f);
+    s4->vec360.y += op_random(2.0f);
     s4->vec360.w = 1.0f;
     s4->p380 = s2;
     s4->w384 = 0;
@@ -94,7 +94,7 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     s4 = (Work4E0 *)((u8 *)s4 + 0x3A0);
     s0 = (s32)(func_01B04FC0(pD0, p360) / 6.0f);
     {
-        float rate = (func_002B3DF8(0.25f) + 0.75f) * 0.1f;
+        float rate = (op_random_p(0.25f) + 0.75f) * 0.1f;
         func_01B040E8(s2, s4, 3, s0, 0, D_01B012E8, rate);
     }
     MMI_COPY_VEC_A3(&s4->vecD0, &s5->vec360);

@@ -10,7 +10,7 @@ extern u16 g_5448;
 extern int fn_29d0(P8Motion *);
 extern int fn_4cf8(void);
 extern int fn_0b50(void);
-extern int func_001E1EF0(void);
+extern int MsVoiceStatus(void);
 extern void fn_1958(int, int);
 extern void fn_0520(P8Task *);
 
@@ -38,7 +38,7 @@ void ovl_09097_07d8(P8Task *t)
             if (g_54bc == 0) {
                 done2 = 0;
             }
-            if (func_001E1EF0() != 0) {
+            if (MsVoiceStatus() != 0) {
                 done2 = 0;
             }
         }

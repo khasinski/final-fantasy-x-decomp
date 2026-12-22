@@ -27,7 +27,7 @@ typedef struct P8Dmg {
     int b;              /* 0x04 */
     int c;              /* 0x08 */
     int amount;         /* 0x0C MsGetDamageInfo result */
-    int e;              /* 0x10 func_001BB930 result */
+    int e;              /* 0x10 MsGetDamageStatus result */
     int f;              /* 0x14 */
     int g;              /* 0x18 */
 } P8Dmg;
@@ -127,7 +127,7 @@ struct P8PObj {
         int countdown; /* 09440 uses this word for the fade callback */
     } param;
     u16 flags;         /* 0x124: 0x8000 live, 0x4000 kill, 0x0001 paused */
-    u8 mode;           /* 0x126: basis 0 euler zxy, 1 func_002DD3C0, 2 mtx */
+    u8 mode;           /* 0x126: basis 0 euler zxy, 1 sceVu0RotMatrix, 2 mtx */
 };
 
 typedef struct {

@@ -4,26 +4,26 @@ int SHARED_FN(Slot80 *p)
     float v[4];
 
     func_01B05610(D_01B00AB0, 0, 0, 0, 0.1000000015f, 0.0f);
-    func_002DCE08(v, &D_01B00A30, D_01B00AB0);
-    func_002DD0B0(&p->pose.position.x, v);
+    sceVu0ApplyMatrix(v, &D_01B00A30, D_01B00AB0);
+    sceVu0CopyVector(&p->pose.position.x, v);
     func_002675B0(p);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
     {
         HeapMgr *h = &D_01B007B8;
-        D_006A3924 = h;
+        g_PppCurrentHeapMgr = h;
     }
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
         {
             HeapMgr *h = &D_01B007B8;
-            D_006A3924 = h;
+            g_PppCurrentHeapMgr = h;
         }
         func_00267530(p);
         {
             HeapMgr *h = &D_01B007B8;
-            D_006A3924 = h;
+            g_PppCurrentHeapMgr = h;
         }
-        func_00267658(p, 0x1000, D_01B007B0->parts[3], 1);
+        _pppStartPart(p, 0x1000, D_01B007B0->parts[3], 1);
     }
     if (D_01B00AA4 != 0) {
         if (FadeParticleAlpha(p, 0x88) <= 0) {

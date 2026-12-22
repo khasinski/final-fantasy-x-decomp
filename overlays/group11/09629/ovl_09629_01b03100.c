@@ -41,7 +41,7 @@ retry:
         }
         break;
     case 10:
-        func_002698C0(g_tbl_0620[t->idx].h04);
+        pppFpIDon(g_tbl_0620[t->idx].h04);
         {
             void *msg[1];
             msg[0] = ctx->p00;

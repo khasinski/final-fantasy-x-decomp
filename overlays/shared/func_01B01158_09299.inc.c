@@ -2,14 +2,14 @@
 int SHARED_FN(void)
 {
     if (SHARED_S1 == 0) return 0;
-    D_006A3924 = &SHARED_S2;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = (int)SHARED_S3;
-    if (func_0014AA50(0) != 0) {
+    g_PppCurrentHeapMgr = &SHARED_S2;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = (int)SHARED_S3;
+    if (AtelGetEffectFlag(0) != 0) {
         SHARED_S4(&SHARED_S5);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         SHARED_S6(&SHARED_S5);
         SHARED_S7(SHARED_S8, SHARED_S9);
         MsEffectTerminate(SHARED_S10);

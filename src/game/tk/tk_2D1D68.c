@@ -52,7 +52,7 @@ extern u8 g_GpValue[];
 void TkPowerOffThread(void *);
 void D_002D1E68(int);
 
-void func_002D1E70(void)
+void TkInitPowerOffThread(void)
 {
     ThreadParam th;
     SemaParam sem;
@@ -220,7 +220,7 @@ void TkInitThreads(void)
     for (j = 0; j >= 0; j--) {
         g_TkBgThreadFuncs[j] = 0;
     }
-    func_002D1E70();
+    TkInitPowerOffThread();
     for (i = 0; i < 3; i++) {
         g_TkThreadSemaParams[i].initCount = 0;
         g_TkThreadSemaParams[i].maxCount = 0x10000;

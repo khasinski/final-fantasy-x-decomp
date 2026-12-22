@@ -1,5 +1,5 @@
 #include "rcef_overlay.h"
-void func_0019FFD0(RcefMainCtx *, RcefObj *, int, int);
+void rcefMainKickPar(RcefMainCtx *, RcefObj *, int, int);
 extern int D_01B01AEC;
 extern int D_01B01C00[];
 void func_01B018C8(W3Task *);

@@ -18,17 +18,17 @@ int func_01B017A8(void *a0)
     float v0[4];
     float v1[4];
 
-    func_002DD0B0(v0, D_01B009C0);
+    sceVu0CopyVector(v0, D_01B009C0);
     v0[1] = D_01B009C0[1] + D_01B007A4 * D_01B00798;
-    func_002DD128(m0);
+    sceVu0UnitMatrix(m0);
     func_01B02518(m1, D_01B007A0 * D_01B00798);
-    func_002DD038(v1, D_01B00A40, D_01B009C0);
+    sceVu0SubVector(v1, D_01B00A40, D_01B009C0);
     v1[1] = 0.0f;
     func_01B025A8(m0, v1);
-    func_002DD080(m0, m0, v0);
-    func_002DCE38(D_006A3930, m0, m1);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = D_01B00800;
+    sceVu0TransMatrix(m0, m0, v0);
+    sceVu0MulMatrix(g_pppWorldMatrix, m0, m1);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = D_01B00800;
     return _pppRunPart(a0, PARTICLE_STEP_CALLBACKS) == 0;
 }

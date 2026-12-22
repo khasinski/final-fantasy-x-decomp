@@ -12,7 +12,7 @@ extern float D_01B00A70[4];
 
 extern s32 func_01B00F48(s32);
 extern float func_01B00E10(s32);
-extern void func_001AF2E8(void *);
+extern void MsGetMapCenter(void *);
 extern void func_01B026A0(void *, void *, void *);
 
 #define SHARED_FN func_01B00FF0
@@ -36,28 +36,28 @@ void func_01B011D8(void *s3) {
     float vB0[4];
     float vC0[4];
 
-    func_002DD128(s3);
-    func_002DD128(m1);
-    func_002DD128(m0);
+    sceVu0UnitMatrix(s3);
+    sceVu0UnitMatrix(m1);
+    sceVu0UnitMatrix(m0);
     r[0] = func_01B00F48(D_01B00A30);
     r[1] = func_01B00F48(D_01B00A38);
     if (r[0] == 1 && r[1] == 1) {
-        func_002DD0B0(vB0, D_01B00A70);
+        sceVu0CopyVector(vB0, D_01B00A70);
         vB0[1] = D_01B009C0[1];
         func_01B026A0(m1, vB0, D_01B009C0);
     } else if (r[0] == 0 && r[1] == 0) {
-        func_002DD0B0(vC0, D_01B00A70);
+        sceVu0CopyVector(vC0, D_01B00A70);
         vC0[1] = D_01B009C0[1];
         func_01B026A0(m1, vC0, D_01B009C0);
     } else {
-        func_001B6790(D_01B00A38, v80);
-        func_001B6790(D_01B00A30, v90);
+        MsGetChrPos(D_01B00A38, v80);
+        MsGetChrPos(D_01B00A30, v90);
         func_01B026A0(m1, v80, v90);
     }
-    func_002DCE38(s3, m1, s3);
-    func_002DD080(s3, s3, D_01B009C0);
+    sceVu0MulMatrix(s3, m1, s3);
+    sceVu0TransMatrix(s3, s3, D_01B009C0);
     m0[0] = D_01B009E0[0] * 0.001f;
     m0[5] = D_01B009E0[1] * 0.001f;
     m0[10] = D_01B009E0[2] * 0.001f;
-    func_002DCE38(s3, s3, m0);
+    sceVu0MulMatrix(s3, s3, m0);
 }

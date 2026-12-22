@@ -8,28 +8,28 @@ void *func_01B03AD0(int slot);
 
 P8Mtx *func_00106470(void);
 struct Chr;
-void *func_001073C0(struct Chr *chr, void *src);
+void *Ch_GetRootLightMatrix(struct Chr *chr, void *src);
 void Sg_LightGetColor(int i, P8Vec *v);
 int Ch_TextureSetImageBase(void *chr, int a, int b);
 int Ch_TextureSetClutBase(void *chr, int a, int b);
-void func_002DD5A8(P8Mtx *out, P8Vec *a, P8Vec *b, P8Vec *c, P8Vec *d);
+void sceVu0LightColorMatrix(P8Mtx *out, P8Vec *a, P8Vec *b, P8Vec *c, P8Vec *d);
 
 void func_01B02FD8(int id, P8Mtx *m, float *rot)
 {
     func_01B02F08(id, m);
-    func_002DD1C8(m, m, rot[2]);
-    func_002DD270(m, m, rot[0]);
-    func_002DD318(m, m, rot[1]);
+    sceVu0RotMatrixZ(m, m, rot[2]);
+    sceVu0RotMatrixX(m, m, rot[0]);
+    sceVu0RotMatrixY(m, m, rot[1]);
 }
 
 void func_01B03038(int id, int v)
 {
-    func_001073C0(func_01B01630(id), (void *)v);
+    Ch_GetRootLightMatrix(func_01B01630(id), (void *)v);
 }
 
 void func_01B03068(P8Mtx *dst)
 {
-    func_002DD0C0(dst, func_00106470());
+    sceVu0CopyMatrix(dst, func_00106470());
 }
 
 void func_01B03098(P8Mtx *out)
@@ -40,11 +40,11 @@ void func_01B03098(P8Mtx *out)
     Sg_LightGetColor(1, &m.r[1]);
     Sg_LightGetColor(2, &m.r[2]);
     Sg_LightGetColor(3, &m.r[3]);
-    func_002DD998(&m.r[0], &m.r[0], 2.0f);
-    func_002DD998(&m.r[1], &m.r[1], 2.0f);
-    func_002DD998(&m.r[2], &m.r[2], 2.0f);
-    func_002DD998(&m.r[3], &m.r[3], 2.0f);
-    func_002DD5A8(out, &m.r[0], &m.r[1], &m.r[2], &m.r[3]);
+    sceVu0ScaleVectorXYZ(&m.r[0], &m.r[0], 2.0f);
+    sceVu0ScaleVectorXYZ(&m.r[1], &m.r[1], 2.0f);
+    sceVu0ScaleVectorXYZ(&m.r[2], &m.r[2], 2.0f);
+    sceVu0ScaleVectorXYZ(&m.r[3], &m.r[3], 2.0f);
+    sceVu0LightColorMatrix(out, &m.r[0], &m.r[1], &m.r[2], &m.r[3]);
 }
 
 void func_01B03178(int id, int image, int clut)

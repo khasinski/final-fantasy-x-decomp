@@ -53,7 +53,7 @@ void func_01B02A78(Update_09629 *arg)
     offset[1] = 10.0f;
     offset[2] = 0.0f;
     offset[3] = 1.0f;
-    func_002DCE08(current, mat, offset);
+    sceVu0ApplyMatrix(current, mat, offset);
 again:
     switch (st->batch.phase) {
     case 0:
@@ -71,8 +71,8 @@ again:
         i = st->batch.count;
         end = i + remaining;
         if (end <= 96) {
-            func_002DD038(mat[0], st->batch.previous, current);
-            func_002DD068(mat[0], mat[0], 1.0f / remaining);
+            sceVu0SubVector(mat[0], st->batch.previous, current);
+            sceVu0ScaleVector(mat[0], mat[0], 1.0f / remaining);
             st->batch.count += remaining;
             if (i < end) {
                 u8 *timer_base = (u8 *)&st->batch.frames[0].timer;
@@ -84,14 +84,14 @@ again:
                     float jitter;
                     u16 *timer = (u16 *)((u32)timer_base + i * 4);
                     clear_frame(&st->batch.frames[i]);
-                    jitter = func_001ACED8() - 0.99f;
+                    jitter = frnd() - 0.99f;
                     *timer = func_001ACEA0();
-                    SPRITE_VELOCITY(slot)[0] = offset[0] * jitter * ((func_001ACED8() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
-                    SPRITE_VELOCITY(slot)[1] = offset[1] * jitter * ((func_001ACED8() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
-                    SPRITE_VELOCITY(slot)[2] = offset[2] * jitter * ((func_001ACED8() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
+                    SPRITE_VELOCITY(slot)[0] = offset[0] * jitter * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
+                    SPRITE_VELOCITY(slot)[1] = offset[1] * jitter * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
+                    SPRITE_VELOCITY(slot)[2] = offset[2] * jitter * ((frnd() - 0.99f) * 0.5f + 0.8f) * 0.7f * 0.25f;
                     SPRITE_VELOCITY(slot)[3] = (jitter * 0.75f + 0.15f) * 1.6f * 0.5f;
-                    func_002DD068(m1, mat[0], (float)remaining);
-                    func_002DD020(st->batch.pos[i], current, m1);
+                    sceVu0ScaleVector(m1, mat[0], (float)remaining);
+                    sceVu0AddVector(st->batch.pos[i], current, m1);
                     {
                         /* DEBT(REG): Keep off2 in $2 for the value i * 2. */
                         register int off2 __asm__("$2") = i * 2;
@@ -134,7 +134,7 @@ again:
                 /* DEBT(REG): Keep sines in $6 for the assignment from eff_sin_t. */
                 register volatile float *sines __asm__("$6");
                 float size;
-                func_002DCE08(mat[3], D_01B00960, st->batch.pos[i]);
+                sceVu0ApplyMatrix(mat[3], D_01B00960, st->batch.pos[i]);
                 ap = angles + i;
                 sines = eff_sin_t;
                 /* DEBT(ORDER): Keep ap live across this point with sines available. */
@@ -172,7 +172,7 @@ again:
                                  :
                                  : "r"(sc), "r"(mat)
                                  : "memory");
-                func_002DCE38(mtx, D_01B009A0, mat);
+                sceVu0MulMatrix(mtx, D_01B009A0, mat);
                 draw_batch_frame(&st->batch, i * sizeof(SpriteFrameCursor), &spr);
                 {
                     u8 *motion = (u8 *)st + offset16;
@@ -204,6 +204,6 @@ again:
         st->batch.phase = 20000;
         break;
     }
-    func_002DD0B0(st->batch.previous, current);
+    sceVu0CopyVector(st->batch.previous, current);
     st->batch.timer--;
 }

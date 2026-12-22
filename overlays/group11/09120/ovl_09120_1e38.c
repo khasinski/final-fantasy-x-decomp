@@ -36,14 +36,14 @@ int ovl_09120_1e38(void) {
     m0[1] = 0;
     fn_ovl_26b0(m0);
 
-    func_002B4980(g_ovl_p370);
+    op_oef2_set2(g_ovl_p370);
     p = P8ParticleConfig(g_ovl_p370, 2);
     g_ovl_res = p;
-    func_002678E0(p, &g_ovl_dat_0050);
-    func_00267A68(&g_ovl_mgr, g_ovl_res, g_ovl_buf, 0x100000);
-    func_002D02E8(g_ovl_p370, 0, 1000, 2);
+    _pppInitData(p, &g_ovl_dat_0050);
+    pppInitEnv(&g_ovl_mgr, g_ovl_res, g_ovl_buf, 0x100000);
+    op_oef2_tex_clut_cue_multi(g_ovl_p370, 0, 1000, 2);
     func_002944B0(g_ovl_p370, 0, 1000, 2);
-    func_00294468(func_002B49A0(g_ovl_p370, 6, 1), 0, 2);
+    op_oef2_stream_cue(func_002B49A0(g_ovl_p370, 6, 1), 0, 2);
     fn_ovl_1cc8(g_ovl_eff);
     return 0;
 }

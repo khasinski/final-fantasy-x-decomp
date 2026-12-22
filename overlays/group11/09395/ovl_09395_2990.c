@@ -14,8 +14,8 @@ int func_01B02990(Slot80 *a0)
     float s;
 
     SelectParticleHeap(&D_01B007B8);
-    func_00267658(a0, 0x1000, parts[1], 1);
-    func_002DD0B0(&a0->pose.position.x, D_01B00A00);
+    _pppStartPart(a0, 0x1000, parts[1], 1);
+    sceVu0CopyVector(&a0->pose.position.x, D_01B00A00);
     {
         float y = a0->pose.position.y + 1.0f;
         float f = D_01B00748;

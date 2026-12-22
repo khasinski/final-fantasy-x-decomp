@@ -442,7 +442,7 @@ extern u8 g_OpMdEtcLightColors[];
 double _b7590_cos(double) __asm__("func_002E8278");
 double _b7590_sin(double) __asm__("func_002E7B28");
 void sceVu0RotTransPers(void *, void *, void *, int);
-void _b7590_func_002B2A80(void *, int, int, int) __asm__("func_002B2A80");
+void _b7590_op_packet_add_ot_after_ppp(void *, int, int, int) __asm__("op_packet_add_ot_after_ppp");
 void _b7590_sceVu0InversMatrix(volatile u_long128 *dst, const volatile u_long128 *src) __asm__("sceVu0InversMatrix"); /* DEBT(FAKE): qualifiers only steer the call site */
 
 #define B7590_RAD(a) ((a) * 3.1415920257568359375f * 0.00048828125f)
@@ -526,7 +526,7 @@ void opu_md_etc_draw(void *model, void *matrix, void *local, void *transform, vo
         *(u_long128 *)q = *src++;
         q += 0x30;
     }
-    _b7590_func_002B2A80((u8 *)m, (q - (u8 *)m) / 16, 0, 0);
+    _b7590_op_packet_add_ot_after_ppp((u8 *)m, (q - (u8 *)m) / 16, 0, 0);
     _b7590_sceVu0InversMatrix((u_long128 *)local, (const u_long128 *)local);
     block.request.flags = 0x41C;
     block.request.workBuffer = packet;
@@ -562,7 +562,7 @@ void op_md_draw_map_test(OmdH *model, void *matrix, void *packet)
     req.packet = 0;
     req.geometry.packed = 0;
     req.x40 = 0;
-    func_002BCB60(model, &req);
+    op_md_path3(model, &req);
 }
 
 
@@ -570,10 +570,10 @@ extern s32 g_Op1MdDrawSavedRa;
 extern u8 g_OpCameraMatrix[];
 extern u8 g_OpScreenMatrix[];
 void op_mul_m(void *a, void *b, void *c);
-u8 *func_002C19A0(OmdH *a, OpMdDrawReq *req);
-u8 *func_002C0068(OmdH *a, OpMdDrawReq *req);
-u8 *func_002BAF68(OmdH *a, OpMdDrawReq *req);
-u8 *func_002B7FB0(OmdH *a, OpMdDrawReq *req);
+u8 *op_md_path3_clip(OmdH *a, OpMdDrawReq *req);
+u8 *op_md_path3_fog(OmdH *a, OpMdDrawReq *req);
+u8 *op_md_prim_ot_fog(OmdH *a, OpMdDrawReq *req);
+u8 *op_md_prim_ot(OmdH *a, OpMdDrawReq *req);
 u8 *op_md_one8_fog(OmdH *a, OpMdDrawReq *req);
 u8 *op_md_one8(OmdH *a, OpMdDrawReq *req);
 
@@ -584,18 +584,18 @@ u8 *op1_md_draw(OmdH *a, OpMdDrawReq *req)
     MIPS_STORE_RA(&g_Op1MdDrawSavedRa);
     flags = (u32)req->flags;
     if (flags & 0x2000) {
-        return func_002C19A0(a, req);
+        return op_md_path3_clip(a, req);
     } else if (flags & 4) {
         if (flags & 0x300) {
-            return func_002C0068(a, req);
+            return op_md_path3_fog(a, req);
         } else {
-            return func_002BCB60(a, req);
+            return op_md_path3(a, req);
         }
     } else if (flags & 0x80) {
         if (flags & 0x300) {
-            return func_002BAF68(a, req);
+            return op_md_prim_ot_fog(a, req);
         } else {
-            return func_002B7FB0(a, req);
+            return op_md_prim_ot(a, req);
         }
     } else {
         if (flags & 0x300) {
@@ -675,7 +675,7 @@ int op1_mdc_ref_nolight(MdcHdr *mdc, OpMdDrawReq *req, void *m2, void *m3, void 
     return (int)req->packet;
 }
 
-int func_002B7E18(MdcHdr *mdc)
+int op_mdc_triangle_count(MdcHdr *mdc)
 {
     int n = mdc->count;
     int i = 0;
@@ -784,14 +784,14 @@ extern char g_OpMdCharaPath3Fmt[];
 extern char g_OpMdDrawZbufLightErrMsg[];
 extern void op_matrix_light4_vector(void *, void *, void *);
 extern void op_md_white_vectors(void *, void *, void *);
-extern void func_002D14D8(void *, void *, void *);
-extern void func_002D17F0(void *, void *, void *);
+extern void op_md_vertex_point4_s16(void *, void *, void *);
+extern void op_md_vertex_point4_float(void *, void *, void *);
 extern void op_unit_m(void *);
 extern int func_002B3778(void); /* DEBT(TYPE): implicit int in C89 reserves $v0 after call */
 extern OpMdDrawReq *op_md_spr_init(OmdH *omd, OpMdDrawReq *req, void *spr);
-extern void func_002D1AB8(void *omd, void *req, void *spr, void *envBuf, int param, int w, int h);
-void func_002D0F58(void *omd, void *req, void *spr);
-void func_002D10D8(void *omd, void *req, void *spr);
+extern void op_md_ref_uv_make(void *omd, void *req, void *spr, void *envBuf, int param, int w, int h);
+void op_md_normal_light4_plus_ffx(void *omd, void *req, void *spr);
+void op_md_vertex_point4_plus_ffx_fog(void *omd, void *req, void *spr);
 void func_002EA328(int code);
 
 /* DEBT(ORDER): scalar pointers keep the texture and UV reads ahead of
@@ -972,7 +972,7 @@ typedef struct {
     u64 primitive;
 } OmdExtendedGroup;
 
-u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
+u8 *op_md_prim_ot(OmdH *omd, OpMdDrawReq *reqArg)
 {
     u32 stackPad[8]; /* DEBT(PADDING): 0x0..0x1F($sp) — preserve original 0x150 stack frame */
     u8 mtxBuf[0x80]; /* 0x20..0x9F($sp) */
@@ -1081,7 +1081,7 @@ u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
             blendVal = reqBuf->drawId;
             goto gs_setup; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
-            func_002D14D8(omd, reqBuf, spr);
+            op_md_vertex_point4_s16(omd, reqBuf, spr);
         }
 
         nbOut = MODEL_RENDER(spr)->normals;
@@ -1338,7 +1338,7 @@ u8 *func_002B7FB0(OmdH *omd, OpMdDrawReq *reqArg)
     return MODEL_RENDER(spr)->state.request.packet;
 }
 
-u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
+u8 *op_md_prim_ot_fog(OmdH *omd, OpMdDrawReq *reqArg)
 {
     volatile u32 savedPacket; /* volatile: 0x0($sp) slot read/written directly by OP_MD_DRAW_OT_FOG_QUAD_TEX asm */
     u8 *reqPtr = (u8 *)reqArg;
@@ -1586,7 +1586,7 @@ u8 *func_002BAF68(OmdH *omd, OpMdDrawReq *reqArg)
     return MODEL_RENDER(spr)->state.request.packet + 0x40;
 }
 
-u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
+u8 *op_md_path3(OmdH *model, OpMdDrawReq *req)
 {
     u32 stackPad[8]; /* DEBT(PADDING): 0x0..0x1F($sp) — preserve original 0x150 stack frame */
     u8 mtxBuf[0x80]; /* 0x20..0x9F($sp) */
@@ -1696,11 +1696,11 @@ u8 *func_002BCB60(OmdH *model, OpMdDrawReq *req)
                 prim = (OmdPrimH *)((u8 *)omd + tmp2);
                 goto after_prim; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             call_17f0:
-                func_002D17F0(omd, reqBuf, spr);
+                op_md_vertex_point4_float(omd, reqBuf, spr);
                 goto load_clip; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
             }
         call_14d8:
-            func_002D14D8(omd, reqBuf, spr);
+            op_md_vertex_point4_s16(omd, reqBuf, spr);
         }
 
     load_clip:
@@ -1934,7 +1934,7 @@ next_prim:
     return MODEL_RENDER(spr)->state.request.packet;
 }
 
-u8 *func_002C0068(OmdH *omd, OpMdDrawReq *reqArg)
+u8 *op_md_path3_fog(OmdH *omd, OpMdDrawReq *reqArg)
 {
     u32 stackPad[40]; /* DEBT(PADDING): preserve original 0x130 leaf stack frame */
     u8 *reqPtr = (u8 *)reqArg;
@@ -2130,7 +2130,7 @@ next_prim:
     return MODEL_RENDER(spr)->state.request.packet;
 }
 
-u8 *func_002C19A0(OmdH *omd, OpMdDrawReq *reqArg)
+u8 *op_md_path3_clip(OmdH *omd, OpMdDrawReq *reqArg)
 {
     register void *r2_6_1 __asm__("$6"); /* DEBT(REG): pin to match ee-gcc register allocation */
     register u8 *mvp __asm__("$8"); /* DEBT(REG): pin to match ee-gcc register allocation */
@@ -2591,7 +2591,7 @@ u8 *op_md_one8(OmdH *omd, OpMdDrawReq *reqArg)
             if (reqBuf->secondMatrix == 0) {
                 reqBuf->secondMatrix = reqBuf->matrix;
             }
-            func_002D14D8(omd, reqBuf, spr);
+            op_md_vertex_point4_s16(omd, reqBuf, spr);
             goto reload_gs; /* DEBT(GOTO): for(;;)+switch dispatch likely original */
         }
     no_light:
@@ -3072,11 +3072,11 @@ u8 *op_md_chara_path3(OmdH *omd, OpMdDrawReq *reqArg)
             {
                 register s32 normCnt __asm__("$12") = omd->nc; /* DEBT(REG): pin to match ee-gcc register allocation */
                 if (normCnt != 0 && !(r2 = rflags & 0x20)) {
-                    func_002D0F58(omd, reqBuf, spr);
+                    op_md_normal_light4_plus_ffx(omd, reqBuf, spr);
                 }
             }
         } else {
-            func_002D10D8(omd, reqBuf, spr);
+            op_md_vertex_point4_plus_ffx_fog(omd, reqBuf, spr);
         }
     }
 
@@ -3202,7 +3202,7 @@ void op_md_ref_nolight(OmdH *omd, OpMdDrawReq *reqBuf, const Oef2Texture *envTex
     }
 
     OP_MD_TRANSFORM_VERTS_DUAL(omd, reqBuf, spr);
-    func_002D1AB8(omd, reqBuf, spr, envBuf, (int)param, envTex->bufferWidth << 4, envTex->b0B << 4);
+    op_md_ref_uv_make(omd, reqBuf, spr, envBuf, (int)param, envTex->bufferWidth << 4, envTex->b0B << 4);
 
     {
         OmdPrimH *p = (OmdPrimH *)((u8 *)omd + omd->pa);

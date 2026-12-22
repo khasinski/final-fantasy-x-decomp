@@ -19,13 +19,13 @@ s32 func_01B01B60(void *a0) {
     func_01B05738();
     func_01B05E20();
     func_01B068A0();
-    func_002B22F8(0x3400, 0x800);
-    func_002B4980(D_01B10130);
+    op_vram_clear(0x3400, 0x800);
+    op_oef2_set2(D_01B10130);
     func_01B05008(D_01B10130, 0, 1000);
     func_01B058D0(D_01B10130, 0, 1000);
-    func_002B4980(D_01C00590);
+    op_oef2_set2(D_01C00590);
     func_01B058D0(D_01C00590, 0, 1000);
-    func_002B4980(D_01C00590);
+    op_oef2_set2(D_01C00590);
     func_01B058E0(D_01C00590, 0, 0);
     func_01B058E0(D_01C00590, 1, 1);
     D_01B0A9BC = 0;

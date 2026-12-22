@@ -12,7 +12,7 @@ extern P8PObj g_ovl_ctx[];
 
 extern void fn_ovl_38e0(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_0fc0(int, void *, int);
-extern void func_001AAC18(float, float);
+extern void MsScreenOffset(float, float);
 extern int fn_ovl_39c0(void *, void *);
 extern int fn_ovl_2a60(P8Motion *);
 extern void fn_ovl_3260(void *, float *);
@@ -53,7 +53,7 @@ void ovl_09332_0998(P8Task *t)
             } else {
                 g_ovl_f446c = 2.0f;
             }
-            func_001AAC18(g_ovl_f446c, g_ovl_f4470);
+            MsScreenOffset(g_ovl_f446c, g_ovl_f4470);
         }
         g_ovl_w4468--;
     }
@@ -68,7 +68,7 @@ void ovl_09332_0998(P8Task *t)
         fn_ovl_1fe8(0, 0, 1);
         fn_ovl_1fe8(0, 1, 1);
         fn_ovl_1fe8(0, 2, 1);
-        func_001AAC18(0.0f, 0.0f);
+        MsScreenOffset(0.0f, 0.0f);
         t->arg.value = 3;
         t->top->fn = fn_ovl_0860;
     }

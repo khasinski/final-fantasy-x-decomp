@@ -21,7 +21,7 @@ int ovl_09640_0ba0(void *a0)
     func_01B03570();
     func_01B03C58();
     func_01B046D8();
-    func_002B22F8(13312, 2048);
+    op_vram_clear(13312, 2048);
     op_oef2_set2(D_01B0E0A0);
     func_01B02E40(D_01B0E0A0, 0, 1000);
     func_01B03708(D_01B0E0A0, 0, 1000);

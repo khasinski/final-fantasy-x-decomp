@@ -6,7 +6,7 @@ typedef struct PPool_09521_main3 {
     u8 data[0x70];
 } PPool_09521_main3;
 
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 
 extern void *D_01B00500;
 extern u8 D_01B009D0[];
@@ -41,31 +41,31 @@ int func_01B1A0D8(void)
 {
     int i;
 
-    if (func_00116068() == 0 || D_01B004F0 == 0) {
+    if (Sg_GetCurExecFrames() == 0 || D_01B004F0 == 0) {
         return 0;
     }
-    D_006A3BCC = D_01B004F8;
+    g_pppPacketPtr = D_01B004F8;
     D_01B00500 = D_01B004FC;
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B1AD18(D_01B181F0);
     }
-    if (func_0014AA50(2) != 0) {
+    if (AtelGetEffectFlag(2) != 0) {
         func_01B1AD18(D_01B18300);
     }
-    if (func_0014AA50(3) != 0) {
+    if (AtelGetEffectFlag(3) != 0) {
         func_01B1AD18(D_01B18410);
     }
-    if (func_0014AA50(4) != 0) {
+    if (AtelGetEffectFlag(4) != 0) {
         func_01B1AD18(D_01B18520);
     }
-    if (func_0014AA50(5) != 0) {
+    if (AtelGetEffectFlag(5) != 0) {
         if (func_01B1AD18(D_01B18630) == 0) {
             func_01B1A348(D_01B1B108, D_01B181E8);
             MsEffectTerminate(D_01B00504);
             return 1;
         }
     }
-    if (func_0014AA50(6) != 0) {
+    if (AtelGetEffectFlag(6) != 0) {
         func_01B1AE70(D_01B18630);
         func_01B1A348(D_01B1B108, D_01B181E8);
         MsEffectTerminate(D_01B00504);

@@ -7,11 +7,11 @@ extern P8PppMgr RESOURCES[];
 extern AnimatedParticleSlot *ALLOC_SLOT(void);
 extern ShapeAnimation **GET_ANIMATION(P8PppMgr *, s32);
 extern void PLAY_SHAPE(ShapePlayer *, ShapeAnimation *);
-extern void func_002DD128(float (*)[4]);
-extern float func_002B3DB0(float);
-extern float func_002B3DF8(float);
-extern void func_002DD318(float (*)[4], float (*)[4], float);
-extern void func_002DCE08(float *, float (*)[4], float *);
+extern void sceVu0UnitMatrix(float (*)[4]);
+extern float op_random(float);
+extern float op_random_p(float);
+extern void sceVu0RotMatrixY(float (*)[4], float (*)[4], float);
+extern void sceVu0ApplyMatrix(float *, float (*)[4], float *);
 
 void EMIT_ORIGIN(void) {
     float mat[4][4];
@@ -29,10 +29,10 @@ void EMIT_ORIGIN(void) {
             break;
         }
         PLAY_SHAPE(&p->animation, *GET_ANIMATION(RESOURCES, 5));
-        func_002DD128(mat);
-        func_002DD318(mat, mat, func_002B3DB0(3.1415927f));
-        radial[2] = func_002B3DB0(100.0f);
-        func_002DCE08(offset, mat, radial);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
+        radial[2] = op_random(100.0f);
+        sceVu0ApplyMatrix(offset, mat, radial);
 
         __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                          "lqc2     $vf2, 0(%1)\n"
@@ -42,17 +42,17 @@ void EMIT_ORIGIN(void) {
                          : "r"(origin), "r"(offset), "r"(p->pos)
                          : "memory");
 
-        p->pos[1] += func_002B3DB0(30.0f) + 10.0f;
-        p->velocity[0] = func_002B3DB0(0.1f);
-        p->velocity[1] = -func_002B3DF8(0.1f);
-        p->velocity[2] = func_002B3DB0(0.1f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->pos[1] += op_random(30.0f) + 10.0f;
+        p->velocity[0] = op_random(0.1f);
+        p->velocity[1] = -op_random_p(0.1f);
+        p->velocity[2] = op_random(0.1f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = p->velocity[1] * -0.01f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
         {
-            float sc = (func_002B3DB0(0.2f) + 1.0f) * 0.1f;
+            float sc = (op_random(0.2f) + 1.0f) * 0.1f;
             p->colorDuration = 0x10;
             p->colorFrame = -0x10;
             p->scaleFactor = 0.0f;

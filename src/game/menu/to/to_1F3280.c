@@ -175,7 +175,7 @@ void *TOAdpValueFontLClutRightRGBA(void *list, int id, int x, int y, int d, int 
     char buf[32];
 
     TOValueToMesFontL(id, buf, 0);
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         x -= func_002F0840(buf) * 12;
     } else {
         x -= func_002F0840(buf) * 9;
@@ -188,7 +188,7 @@ void *TOAdpValueFontLClutRight(void *list, int id, int x, int y, int d)
     char buf[32];
 
     TOValueToMesFontL(id, buf, 0);
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         x -= func_002F0840(buf) * 12;
     } else {
         x -= func_002F0840(buf) * 9;
@@ -233,7 +233,7 @@ void *TOAdpValueFontLClutRightTypeRGBA(void *list, int a, int id, int x, int y, 
     char buf[32];
 
     TOValueToMesFontL(id, buf, a);
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         x -= func_002F0840(buf) * 12;
     } else {
         x -= func_002F0840(buf) * 9;
@@ -246,7 +246,7 @@ void *TOAdpValueFontLClutRightType(void *list, int a, int id, int x, int y, int 
     char buf[32];
 
     TOValueToMesFontL(id, buf, a);
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         x -= func_002F0840(buf) * 12;
     } else {
         x -= func_002F0840(buf) * 9;
@@ -326,7 +326,7 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
         case 4:
             TOGetFontInfo(str, glyph);
             if (it->f12 == 1) {
-                func_001F1630(it, glyph);
+                _TOMakePktFont1612Edge(it, glyph);
                 _TOMakePktFont1612Font(it, glyph);
                 it->box.x0 += glyph->h10 + 4;
             } else {
@@ -358,7 +358,7 @@ void *TOAddPktBaseMesFontLClutTypeRGBA(void *list, int win, void *str_arg, int x
                     }
                 }
                 if (*str == 0xB) {
-                    g_TOPktCursor = func_001F9D78(g_TOPktCursor, str[1], it->box.x0, it->box.y0, (u8)r, (u8)g, (u8)b, (u8)a);
+                    g_TOPktCursor = TOAdpButtonIconRGBA(g_TOPktCursor, str[1], it->box.x0, it->box.y0, (u8)r, (u8)g, (u8)b, (u8)a);
                     it->box.x0 += TOGetButtonIconWidth(str[1]);
                 }
             }

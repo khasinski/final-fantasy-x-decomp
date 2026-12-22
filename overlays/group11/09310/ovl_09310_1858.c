@@ -55,7 +55,7 @@ int func_01B01858(void)
     }
 
     e = D_01B06C70;
-    func_002DD128(m1);
+    sceVu0UnitMatrix(m1);
 
     for (i = 0; i < D_01B00510.count; i++, e++) {
         if (e->timer > 0) {
@@ -72,10 +72,10 @@ int func_01B01858(void)
             e->off[2] += ((float)D_01B07160 / 30.0f) * 1.5f;
         }
 
-        func_002DD1C8(m0, m1, e->ang[2]);
-        func_002DD270(m0, m0, e->ang[0]);
-        func_002DD318(m0, m0, e->ang[1]);
-        func_002DCE08(tmp, m0, e->off);
+        sceVu0RotMatrixZ(m0, m1, e->ang[2]);
+        sceVu0RotMatrixX(m0, m0, e->ang[0]);
+        sceVu0RotMatrixY(m0, m0, e->ang[1]);
+        sceVu0ApplyMatrix(tmp, m0, e->off);
         func_01B03B68(i, e, e->rot);
         e->pos[0] = e->base[0] + tmp[0];
         e->pos[1] = e->base[1] + tmp[1];

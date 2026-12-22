@@ -11,7 +11,7 @@ extern void TOMkpWindowPlain(int x, int y, int w, int h);
 extern void TOMkpBaseMesFontL(int a, void *b, int c, int d);
 /* DEBT(TYPE): this caller reserves v0 after drawing text. */
 extern int _TOMkpBaseMesFontPlain(void *a, int b, int c) __asm__("TOMkpBaseMesFontPlain");
-extern void func_001FE7F8(int a, int b, int c);
+extern void TOMakePktShapeCursor(int a, int b, int c);
 extern void TOSeqSetScenePosByName(int a, char *b, int c, int d);
 
 void TOMenuDrawYesNoWindow(Task *t)
@@ -78,12 +78,12 @@ void TOMenuDrawYesNoWindow(Task *t)
         ty = wy + 8;
         _TOMkpBaseMesFontPlain(t->data.prompt.first, ox, ty);
         if (t->selection == 0) {
-            func_001FE7F8(0, ox, ty);
+            TOMakePktShapeCursor(0, ox, ty);
         }
         ty = wy + 0x1A;
         _TOMkpBaseMesFontPlain(t->data.prompt.second, ox, ty);
         if (t->selection != 0) {
-            func_001FE7F8(0, ox, ty);
+            TOMakePktShapeCursor(0, ox, ty);
         }
     }
     TOMenuDrawKickTmp();
@@ -92,7 +92,7 @@ void TOMenuDrawYesNoWindow(Task *t)
 
 int func_00236558(Task *window) { return 1; }
 
-Task *func_00236560(u8 *text, u8 *a, u8 *b, int c)
+Task *MenuSubCmd_OpenMain(u8 *text, u8 *a, u8 *b, int c)
 {
     Task *t = TkMenuMainAllocWindow();
 
@@ -222,7 +222,7 @@ void TOMenuCloseYesNoWindow(void)
     }
 }
 
-Task *TkMenuOpenSubCmdWindow(u8 *text, u8 *first, u8 *second) { return func_00236560(text, first, second, 0); }
+Task *TkMenuOpenSubCmdWindow(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_OpenMain(text, first, second, 0); }
 
 Task *MenuSubCmd_OpenA(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_OpenMainA(text, first, second, 0); }
 
@@ -230,7 +230,7 @@ Task *MenuSubCmd_OpenB(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_Open
 
 Task *MenuSubCmd_OpenC(u8 *text, u8 *first, u8 *second) { return MenuSubCmd_OpenMainC(text, first, second, 0); }
 
-Task *TkMenuOpenSubCmdWindow2(u8 *text, u8 *a, u8 *b, int c) { return func_00236560(text, a, b, c); }
+Task *TkMenuOpenSubCmdWindow2(u8 *text, u8 *a, u8 *b, int c) { return MenuSubCmd_OpenMain(text, a, b, c); }
 
 Task *TOMenuGetYesNoWindow(void) {
     return g_TOMenuYesNoWindow;
@@ -456,7 +456,7 @@ void MenuSubCmd_DrawRow(Task *o)
         ((int (*)(int, int, int, int))TODrawScissorXYWH)(0, 0, 0x1FF, 0x19F);
         if (i == o->selection) {
             if (o->selectionStep <= 0) {
-                func_001FE7F8(0, curx, ty);
+                TOMakePktShapeCursor(0, curx, ty);
                 TOClearEntry(o->data.list.cursorOffset + 0xF);
             } else {
                 int tw = TkMn2StringWidth(txt);
@@ -505,7 +505,7 @@ void MenuSubCmd_DrawItems(Task *o)
         if (i == o->selection) {
             if (o->selectionStep <= 0) {
                 if (o->transition == 0x1000) {
-                    func_001FE7F8(0, curx, ty);
+                    TOMakePktShapeCursor(0, curx, ty);
                     TOClearEntry(o->data.list.cursorOffset + 0xF);
                 }
             } else {

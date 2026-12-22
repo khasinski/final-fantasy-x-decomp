@@ -13,7 +13,7 @@ void func_01B0A2E8(P4Prm *prm, int alpha)
     float r;
 
     k = 0;
-    pkt = func_002B3888(0x1000);
+    pkt = op_spr_alloc(0x1000);
     y = 0.0f;
     for (i = 0; i < 26; i++) {
         pkt[0] = 0x70000059;
@@ -33,7 +33,7 @@ void func_01B0A2E8(P4Prm *prm, int alpha)
         pkt[13] = 0x42412;
         s = (P4Sprite *)(pkt + 14);
         for (j = 0; j < 16; j++) {
-            r = func_002B3DB0(prm->scaledPosition[0] * (1.0f / 4096));
+            r = op_random(prm->scaledPosition[0] * (1.0f / 4096));
             s->st0[0] = r;
             s->st0[1] = y;
             s->st0[2] = 1.0f;
@@ -59,12 +59,12 @@ void func_01B0A2E8(P4Prm *prm, int alpha)
         tail = (u_long64 *)s;
         tail[0] = 0x2000400000008001;
         tail[1] = 0xEE;
-        ((u_long128 *)tail)[1] = D_006F2CE0[7];
-        ((u_long128 *)tail)[2] = D_006F2CE0[9];
-        func_002F8660(0);
+        ((u_long128 *)tail)[1] = g_GsEnvInitPacket[7];
+        ((u_long128 *)tail)[2] = g_GsEnvInitPacket[9];
+        FlushCache(0);
         func_002DA610(0, 0);
         sceDmaSend(g_OpDmaGif, (void *)((s32)pkt - (s32)0x80000000));
         func_002DA610(0, 0);
     }
-    func_002B39C0(0x1000);
+    op_spr_free(0x1000);
 }

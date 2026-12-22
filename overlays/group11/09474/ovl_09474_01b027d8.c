@@ -43,7 +43,7 @@ extern u8 D_01B0A2F8;
 extern Ovl09474State_01b027d8 *D_01B0A480;
 extern int D_01B0A48C;
 
-extern void func_002DD948(void *, void *);
+extern void sceVu0CopyVectorXYZ(void *, void *);
 extern void func_01B02598(void *arg0, void *arg1);
 extern void func_01B060D0(void *, void *, int, int, int, int, float);
 extern void func_01B09780(void *, int);
@@ -98,17 +98,17 @@ void func_01B02928(Ovl09474Arg *a0, Ovl09474Obj_01b027d8 *a1) {
     float *dst1 = s->vecBD0[idx];
     float *dst2 = s->vecC10[idx];
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     mat[0] = a1->f60;
     mat[5] = a1->f64;
     mat[10] = a1->f68;
     sceVu0RotMatrix(mat, mat, a1->rotC0);
-    func_002DD948(&mat[12], a1->pos);
+    sceVu0CopyVectorXYZ(&mat[12], a1->pos);
     v[0] = src[0];
     v[1] = src[1];
     v[2] = src[2];
     v[3] = 1.0f;
-    func_002DCE08(v, mat, v);
+    sceVu0ApplyMatrix(v, mat, v);
     dst1[0] = v[0];
     dst1[1] = v[1];
     dst1[2] = v[2];

@@ -127,9 +127,9 @@ s32 ovl_09329_0970(void)
             }
             func_01B01668(0, &s1->pos260, 3);
             s4++;
-            v20.x = func_002B3DB0(15.0f);
+            v20.x = op_random(15.0f);
             v20.y = 10.0f;
-            v20.z = 5.0f - func_002B3DF8(40.0f);
+            v20.z = 5.0f - op_random_p(40.0f);
             func_01B04DC0(&v10, &s1->pos260, &v20);
             {
                 void (*fn)(void *) = func_01B00DF0;

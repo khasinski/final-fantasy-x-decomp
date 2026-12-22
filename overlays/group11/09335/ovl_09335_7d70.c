@@ -23,9 +23,9 @@ s16 *func_01B07D70(P1Th *th, s16 *pc)
         pc += 2;
         th->m00[0][2] = sub->f3C * 0.00390625f;
         op_unit_m_scale2(th->m40, th->m00);
-        func_002B5318(th->m40, th->m40, sub->rot);
-        func_002B56D8(th->m00, opus_local_get(th, sub), th->m40);
-        func_002B56D8(th->m00, th->m2C0, th->m00);
+        op_trans_m(th->m40, th->m40, sub->rot);
+        op_mul_m(th->m00, opus_local_get(th, sub), th->m40);
+        op_mul_m(th->m00, th->m2C0, th->m00);
         func_01B07FE0(sub->work, sub, th, th->h212);
         break;
     case 0x2000:

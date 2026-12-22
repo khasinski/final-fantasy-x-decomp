@@ -46,7 +46,7 @@ typedef struct {
 
 extern void *D_01B00048;
 extern u8 D_01B00AC0[];
-extern u32 D_00303550;
+extern u32 g_SgPacketPtr;
 extern void func_01B14520(Msg141E8 *);
 struct OpMdDrawReq;
 extern int op1_md_draw(int a, struct OpMdDrawReq *req);
@@ -75,12 +75,12 @@ void func_01B141E8(register Msg141E8 *s0)
         dp.f1C = 0;
         dp.f38 = (u8 *)p + p->off08;
         dp.f3C = (u8 *)p + p->off0C;
-        dp.f04 = D_00303550;
+        dp.f04 = g_SgPacketPtr;
         dp.f0C = 0;
         dp.f10 = 0;
         dp.f18 = *(u32 *)((u8 *)s0->node + 0x24); /* DEBT(CAST): -O0 requires explicit addiu; direct member access shrinks .text by 4B */
         dp.f40 = 0;
-        func_002DCE38(mat, D_01B00AC0, s0->node->p1C + 0xA0);
+        sceVu0MulMatrix(mat, D_01B00AC0, s0->node->p1C + 0xA0);
         dp.f20 = mat;
         dp.f44 = 0;
         dp.f24 = mat;

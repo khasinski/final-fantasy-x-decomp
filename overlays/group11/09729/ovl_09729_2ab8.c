@@ -121,8 +121,8 @@ void ovl_09729_2ab8(Ovl9729Eff *eff, void *tgt, float scale) {
     message.words[1] = 0;
     fn_ovl_af40(message.words);
 
-    eff->f140 += (func_001ACED8() - 0.99f) * 10.0f + (-5.0f);
-    eff->f148 += (func_001ACED8() - 0.99f) * 10.0f + (-5.0f);
+    eff->f140 += (frnd() - 0.99f) * 10.0f + (-5.0f);
+    eff->f148 += (frnd() - 0.99f) * 10.0f + (-5.0f);
     eff->f2D4 = scale;
     eff->p2E0 = tgt;
     eff->w2D0 = 0;

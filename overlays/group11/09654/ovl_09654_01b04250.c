@@ -17,8 +17,8 @@ void func_01B04250(void)
     g_fn_ae58(0);
     obj = g_fn_b188(0);
     obj->useTransform = 1;
-    func_002DD128(obj);
-    func_002DD318(obj, obj, st->scene.heading);
+    sceVu0UnitMatrix(obj);
+    sceVu0RotMatrixY(obj, obj, st->scene.heading);
     dst = (u8 *)obj->transform.m[3];
     src = st->scene.poses[0].position.f;
     MMI_COPY_VEC_A3(dst, src);

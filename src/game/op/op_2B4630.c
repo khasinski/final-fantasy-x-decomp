@@ -269,7 +269,7 @@ set: {
 }
 }
 
-void func_002B4BA8(Oef2Hdr *base, int a1, int a2, int a3, int a4)
+void op_oef2_tex0_remap(Oef2Hdr *base, int a1, int a2, int a3, int a4)
 {
     int i;
     int j;

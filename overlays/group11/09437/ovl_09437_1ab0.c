@@ -1,14 +1,14 @@
 #include "common.h"
 #include "ovl_resident.h"
 
-extern int func_001E4E30(void);
+extern int MsEffectChrGetLoveLoveMax(void);
 
 void func_01B01AB0(void)
 {
-    int v = func_001E4E30();
+    int v = MsEffectChrGetLoveLoveMax();
     int m = -1;
     if (v > m) {
         m = v;
     }
-    func_001E4C80(0, m);
+    MsEffectSetCameraBuf(0, m);
 }

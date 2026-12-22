@@ -28,7 +28,7 @@ void func_01B02A58(int idx, void *m)
     } else if (mode == 0) {
         chr = func_01B01598(idx);
         if (chr < 32) {
-            func_001B6790(chr, pos);
+            MsGetChrPos(chr, pos);
             MsSetChrPos(chr, pos);
         }
     }

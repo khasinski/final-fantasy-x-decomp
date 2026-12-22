@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern float D_004F4610[];
+extern float eff_sin_t[];
 extern void func_01B03DA8(void *, void *, void *);
 
 void ovl_09251_3868(register void *dst, register s32 *rot)
@@ -10,8 +10,8 @@ void ovl_09251_3868(register void *dst, register s32 *rot)
     float s;
     float c;
 
-    s = D_004F4610[(s32)(rot[2] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[2] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = c;
     m0[0][1] = s;
@@ -30,8 +30,8 @@ void ovl_09251_3868(register void *dst, register s32 *rot)
     m0[3][2] = 0.0f;
     m0[3][3] = 1.0f;
 
-    s = D_004F4610[(s32)(rot[1] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[1] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
 
     m1[0][0] = c;
     m1[0][1] = 0.0f;
@@ -56,8 +56,8 @@ void ovl_09251_3868(register void *dst, register s32 *rot)
         __asm__("" : "+r"(p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     }
 
-    s = D_004F4610[(s32)(rot[0] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[0] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = 1.0f;
     m0[0][1] = 0.0f;
@@ -82,8 +82,8 @@ void ovl_09251_3a08(register void *dst, register s32 *rot)
     float s;
     float c;
 
-    s = D_004F4610[(s32)(rot[0] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[0] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = 1.0f;
     m0[0][1] = 0.0f;
@@ -102,8 +102,8 @@ void ovl_09251_3a08(register void *dst, register s32 *rot)
     m0[3][2] = 0.0f;
     m0[3][3] = 1.0f;
 
-    s = D_004F4610[(s32)(rot[1] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[1] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
 
     m1[0][0] = c;
     m1[0][1] = 0.0f;
@@ -128,8 +128,8 @@ void ovl_09251_3a08(register void *dst, register s32 *rot)
         __asm__("" : "+r"(p1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     }
 
-    s = D_004F4610[(s32)(rot[2] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[2] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = c;
     m0[0][1] = s;

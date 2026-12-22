@@ -27,7 +27,7 @@ extern void *g_ovl_ptr_64e0;
 extern P8PppMgr g_ovl_mgr;
 extern void *g_ovl_ptr_6528;
 
-extern u8 *func_001E58F8(int, int *);
+extern u8 *MsGetTargetRandomList2(int, int *);
 extern void fn_ovl_0b98(void);
 extern void fn_ovl_0bc8(void);
 extern int fn_ovl_0c60(int);
@@ -58,7 +58,7 @@ int ovl_09391_0960(void)
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
     fn_ovl_40f8(mgr, g_ovl_dat_0040, g_ovl_ptr_6528, 0x40000);
 
-    list = func_001E58F8(g_ovl_6430, &count);
+    list = MsGetTargetRandomList2(g_ovl_6430, &count);
     work = (OvlWork_09391_0960 *)(p + 0x190000);
     delay = 1;
     for (i = 0; i < count; i++, work++) {

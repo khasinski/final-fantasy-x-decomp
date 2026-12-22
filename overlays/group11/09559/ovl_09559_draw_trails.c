@@ -13,7 +13,7 @@ typedef struct {
 } Trail_09559;
 
 extern Trail_09559 D_01B10B90[512];
-extern float D_006A3970[4][4], D_006A3A70[4][4];
+extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
 extern int func_002EC198(double, double);
 
 /* Interpolate the xyz coordinates of two trail endpoints. */
@@ -34,7 +34,7 @@ void func_01B05C68(void)
     draw.matrix1C = depth;
     draw.flags08 = 0;
     draw.flags18 = 0;
-    func_002DD128(model);
+    sceVu0UnitMatrix(model);
     MMI_ZERO_MAT4(depth);
     for (; i != 0; trail++, i--) {
         if (trail->shape) {
@@ -54,8 +54,8 @@ void func_01B05C68(void)
                 LERP_POINT(point, trail->start, trail->end, t);
                 point[3] = 1.0f;
                 model[0][0] = model[1][1] = model[2][2] = trail->scale;
-                TRANSFORM_POINT(model[3], D_006A3970, point);
-                VU0_ABM_MUL_MATRIX(projected, D_006A3A70, model);
+                TRANSFORM_POINT(model[3], g_pppCameraMatrix, point);
+                VU0_ABM_MUL_MATRIX(projected, g_pppScreenMatrix, model);
                 depth[3][2] = projected[3][2] + 10000000.0f;
                 depth[3][3] = projected[3][3];
                 op_shape_draw(trail->shape, &draw);

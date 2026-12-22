@@ -110,7 +110,7 @@ case_0:
             if ((rnd >> i) & 1) {
                 u8 *tgt = (*(u8 ***)(s + 0x480))[i];
                 s32 r2 = func_001ACEA0();
-                func_001C69C8(*(s32 *)(tgt + 0x54), D_01B00850[r2 & 1], 1);
+                MsDamageSetMotion(*(s32 *)(tgt + 0x54), D_01B00850[r2 & 1], 1);
             }
         }
         *(s32 *)(s + 0x4AC) = 10000;

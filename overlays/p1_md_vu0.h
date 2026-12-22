@@ -1620,9 +1620,9 @@ typedef struct {
 #define P1_MD_TRANSFORM_VERTS_5F98(omd, req, spr) \
     __asm__ volatile( \
         ".set noreorder\n\t" \
-        "lui $14, %%hi(D_00703FA0)\n\t" \
+        "lui $14, %%hi(g_OpFogParam)\n\t" \
         "lui $13, 0x7000\n\t" \
-        "addiu $14, $14, %%lo(D_00703FA0)\n\t" \
+        "addiu $14, $14, %%lo(g_OpFogParam)\n\t" \
         "ori $13, $13, 0x3f00\n\t" \
         "lw $11, 0x400(%2)\n\t" \
         "vmove.xyzw $vf28, $vf0\n\t" \

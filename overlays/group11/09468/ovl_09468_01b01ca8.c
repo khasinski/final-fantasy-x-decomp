@@ -61,7 +61,7 @@ extern u8 D_01B01220[], D_01B01470[], D_01B0C5E0[];
 extern void *D_01B00730, *D_01B0C60C;
 extern float D_01B00880[], D_01B01160[], D_01B01180[];
 extern FadeTarget_09468_01b01ca8 D_01B00B60;
-extern void func_002B2C50(int), func_00118058(int);
+extern void op_wot_triger(int), Sg_EnFocus(int);
 extern s8 MsEffectGetTargetFlag(unsigned char);
 extern int MsGetChrBtlPos(int, float *);
 extern u8 *MsGetBattleList(int, int *);
@@ -138,7 +138,7 @@ static __inline__ void calc_center(float *dst)
     s32 n;
 
     n = 0;
-    func_002DD0B0(origin, D_01B00880);
+    sceVu0CopyVector(origin, D_01B00880);
     sum[0] = 0.0f;
     sum[1] = 0.0f;
     sum[2] = 0.0f;
@@ -171,16 +171,16 @@ dispatch:
            across func_01B02D68. */
         float *camera;
 
-        func_002B2C50(1);
-        func_00118058(0);
+        op_wot_triger(1);
+        Sg_EnFocus(0);
         camera = D_01B01160;
         start_group(group, D_01B00B18, D_01B00734);
         call_func_01B07D70_r(camera, D_01B00B18);
         calc_center(D_01B01180);
         D_01B01160[9] -= 10;
-        func_001E4C30(0, D_01B01160[8]);
-        func_001E4C30(1, D_01B01160[9]);
-        func_001E4C30(2, D_01B01160[10]);
+        MsEffectSetCameraBufFloat(0, D_01B01160[8]);
+        MsEffectSetCameraBufFloat(1, D_01B01160[9]);
+        MsEffectSetCameraBufFloat(2, D_01B01160[10]);
         call_func_01B070B8(&D_01B00B60, D_01B00B38);
         D_01B00B60.f3C = 1;
         D_01B00B60.f38 = 1;
@@ -259,7 +259,7 @@ nextActor:;
         if (scene->frame >= 80) {
             for (i = 0; i < scene->hiddenCount; i++)
                 MsSetChrTransparent(scene->hidden[i], 1.0f, 15);
-            func_001C5E90(D_01B00738, -5, 0);
+            MsSetDamage(D_01B00738, -5, 0);
             scene->state++;
             scene->frame = 0;
         }
@@ -272,7 +272,7 @@ nextActor:;
         }
         break;
     case 10000:
-        func_002B2C50(0);
+        op_wot_triger(0);
         call_func_01B0B2A0(task->handle);
         break;
     }

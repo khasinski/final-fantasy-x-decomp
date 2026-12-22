@@ -12,8 +12,8 @@ void func_01B03330(float *out)
     float m[4][4];
     ParticleScene9607 *scene = D_01B0A988;
 
-    func_002DCF48(m, func_01B07E50(0));
-    func_002DCE08(out, m, scene->ground);
+    sceVu0InversMatrix(m, func_01B07E50(0));
+    sceVu0ApplyMatrix(out, m, scene->ground);
 }
 
 void func_01B03388(void)

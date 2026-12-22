@@ -26,9 +26,9 @@ void SHARED_FN(SceneCamera *s)
         if (s->useMatrix == 0) {
 #include "scene_camera_copy.inc"
         } else {
-            func_002DCE08(eye, s->transform, s->eye);
+            sceVu0ApplyMatrix(eye, s->transform, s->eye);
             rp = ref;
-            func_002DCE08(rp, s->transform, s->ref);
+            sceVu0ApplyMatrix(rp, s->transform, s->ref);
         }
         cam = SHARED_S8;
         MsCameraSetRect(cam, 1, eye);
@@ -40,9 +40,9 @@ void SHARED_FN(SceneCamera *s)
         ref[2] = 0.0f;
         ref[3] = 1.0f;
         SHARED_S9(rp);
-        func_001A9EF0(SHARED_S8, 1, &eye[0], &eye[1], &eye[2]);
+        Cam_GetPos(SHARED_S8, 1, &eye[0], &eye[1], &eye[2]);
         eye[3] = 1.0f;
         eye[1] = 0.0f;
-        func_002B41B0(SHARED_S10, (double)SHARED_S11(rp, eye));
+        op_num(SHARED_S10, (double)SHARED_S11(rp, eye));
     }
 }

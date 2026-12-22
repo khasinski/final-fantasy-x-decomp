@@ -33,7 +33,7 @@ s32 func_01B017D8(void)
     P8PppMgr *s0;
     P8Task *p;
 
-    func_002B4980(D_01BE9C10);
+    op_oef2_set2(D_01BE9C10);
     s1 = D_01CA3EC0;
     D_01B0E7A0 = 0;
     D_01B0E7A4 = s1 + 0x40000;

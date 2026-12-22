@@ -9,14 +9,14 @@ typedef struct {
     u8 active;
 } ParticleMeshTransform;
 
-extern void *func_001038F8(void);
+extern void *Sg_PacketGetPtr(void);
 extern u8 *func_002B7B20(MeshModel *, OpMdDrawReq *);
-extern void func_002DCE38(void *, void *, void *);
+extern void sceVu0MulMatrix(void *, void *, void *);
 
 static inline void InitParticleDraw(OverlayDraw *draw)
 {
     draw->flags = 0x20C;
-    draw->packetStart = func_001038F8();
+    draw->packetStart = Sg_PacketGetPtr();
     draw->drawIdLo = 0;
     draw->drawIdHi = 128;
     draw->x0A = 0;

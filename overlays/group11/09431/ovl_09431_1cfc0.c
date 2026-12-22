@@ -86,7 +86,7 @@ void ovl_09431_1cfc0(u8 *obj, void *source, void *target)
     msg[4] = D_01B2E0A8;
     msg[5] = (void *)1;
     func_01B2BC98(msg);
-    func_00282060(state, 2, 0x80);
+    KeThResHd_Init(state, 2, 0x80);
     msg[0] = obj + 0x32D0;
     msg[1] = D_01B00B28;
     msg[2] = position;

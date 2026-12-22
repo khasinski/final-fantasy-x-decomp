@@ -48,19 +48,19 @@ typedef struct {
     int w3C;
 } SceneEffectGroup;
 
-extern void func_0014D3F0(int, int, int);
-extern int func_001AF358(void);
-extern int func_001B6790(int, float *);
+extern void TkSetVibrateStream(int, int, int);
+extern int MsGetBattleScene(void);
+extern int MsGetChrPos(int, float *);
 extern void MsSetChrPos(int, float *);
-extern int func_001C5E90(int, int, int);
-extern void func_001CE2F0(int, int);
+extern int MsSetDamage(int, int, int);
+extern void MsEffectEndMotion(int, int);
 /* Both calls pass the full script word in a0 and consume the returned v0. */
 extern int MsGetSummonerNum(int);
 struct Pool;
-extern void func_00282060(struct Pool *, u8, u8);
+extern void KeThResHd_Init(struct Pool *, u8, u8);
 extern void *op_oef2_a_get(struct Oef2Hdr *, int, int);
-extern void func_002DD020(void *, void *, void *);
-extern void func_002DD0B0(void *, void *);
+extern void sceVu0AddVector(void *, void *, void *);
+extern void sceVu0CopyVector(void *, void *);
 extern void func_01B0CD88(SceneEffectGroup *object, void *firstEffect, void *secondEffect,
                           void *firstNode, void *secondNode, void *controller);
 extern void func_01B0FCC8(ParticleTrackerInit *);
@@ -81,7 +81,7 @@ extern void func_01B126B0(ColorTransitionInit *);
 extern void func_01B128A8(ColorTransitionMessage *);
 extern void func_01B128F8(ColorTransitionMessage *);
 /* 13830 forwards to 15B00, which passes character->chr and the bone
- * to func_00107428 with a null input and the supplied output vector. */
+ * to Ch_ElemGetPos with a null input and the supplied output vector. */
 typedef struct {
     EgoChr *character;
     int bone;
@@ -394,13 +394,13 @@ dispatch:
             command.position.offset[1] = 0.0f;
             command.position.offset[2] = 0.0f;
             command.position.offset[3] = 0.0f;
-            func_001B6790(D_01B00910, position);
-            func_002DD0B0(object->savedVector, effectVector);
-            if (func_001AF358() == 0x01590000) {
+            MsGetChrPos(D_01B00910, position);
+            sceVu0CopyVector(object->savedVector, effectVector);
+            if (MsGetBattleScene() == 0x01590000) {
                 command.position.offset[2] += 80.0f;
-                func_002DD020(message->position.adjusted, position, message->position.offset);
+                sceVu0AddVector(message->position.adjusted, position, message->position.offset);
                 MsSetChrPos(D_01B00910, message->position.adjusted);
-                func_002DD020(effectVector, effectVector, message->position.offset);
+                sceVu0AddVector(effectVector, effectVector, message->position.offset);
             }
         }
         command.slots[0].pointer = node8c00;
@@ -449,8 +449,8 @@ dispatch:
         command.linked.source = translation1;
         command.linked.link = linked0;
         func_01B11D20(&message->linked);
-        func_00282060(pool0, 1, 0x80);
-        func_00282060(pool1, 4, 0x60);
+        KeThResHd_Init(pool0, 1, 0x80);
+        KeThResHd_Init(pool1, 4, 0x60);
         message->pathParticle.parent = (ParticleNode *)&D_01B00D30;
         command.pathParticle.node = particle0;
         command.pathParticle.p4C = linked1;
@@ -503,7 +503,7 @@ dispatch:
     case 0xA:
         frame = object->stateFrames;
         if (frame >= 0xF) {
-            func_0014D3F0(7, 0, (int)op_oef2_a_get(D_01B00848, 5, 0));
+            TkSetVibrateStream(7, 0, (int)op_oef2_a_get(D_01B00848, 5, 0));
             frame = object->stateFrames;
             object->state = (u32)(object->state + 1);
         }
@@ -752,7 +752,7 @@ dispatch:
             command.slots[0].pointer = copiedPosition;
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
-            func_002DD0B0(&copiedPosition->v, &translation0->node.v);
+            sceVu0CopyVector(&copiedPosition->v, &translation0->node.v);
             command.slots[0].pointer = scaleNode3;
             message->slots[1].pointer = &D_01B00CF0;
             func_01B17790(message);
@@ -889,7 +889,7 @@ dispatch:
         object->state = 0x33U;
         /* fall through */
     case 0x33: {
-        func_0014D3F0(7, 1, (int)op_oef2_a_get(D_01B00848, 5, 0));
+        TkSetVibrateStream(7, 1, (int)op_oef2_a_get(D_01B00848, 5, 0));
         /* DEBT(FAKE): Reserve s1 for the later resource node so the header base stays in s2. */
         asm volatile("" ::: "$17");
         D_01B0BC50.state = 0x19A;
@@ -1007,7 +1007,7 @@ dispatch:
         particleScale->v.x = 1.0f;
         particleScale->v.y = 1.0f;
         particleScale->v.z = 1.0f;
-        func_002DD0B0(&vectorNode1->v, &positionEffect0->position.v);
+        sceVu0CopyVector(&vectorNode1->v, &positionEffect0->position.v);
         particleTransform3->n0 = vectorNode1;
         m8C = particleObject3;
         func_01B1BFD8(&m8C);
@@ -1074,14 +1074,14 @@ dispatch:
             MsSetChrPos(D_01B00910, object->position);
             {
                 float *saved = object->savedVector;
-                func_002DD0B0(source7240->position, saved);
+                sceVu0CopyVector(source7240->position, saved);
             }
             object->state = 0x46U;
             goto dispatch; /* DEBT(GOTO): state-machine redispatch; structured loop or fallthrough likely original */
         }
         break;
     case 0x46:
-        func_001CE2F0(chr8ea0->id, 0);
+        MsEffectEndMotion(chr8ea0->id, 0);
         D_01B0BA10.state = 0x14;
         D_01B0BC50.state = 0x2BC;
         frame = 0;
@@ -1143,7 +1143,7 @@ dispatch:
             message->color.step = step;
             message->color.repetitions = 1;
             func_01B128F8(&message->color);
-            func_001C5E90(D_01B00904, -5, 0);
+            MsSetDamage(D_01B00904, -5, 0);
             command.lightThreshold.fade.object = lighting;
             message->lightThreshold.fade.rate = 0.02f;
             message->lightThreshold.endThreshold = 1.0f;

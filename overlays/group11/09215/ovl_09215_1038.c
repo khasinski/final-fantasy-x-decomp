@@ -28,10 +28,10 @@ void ovl_09215_1038(Ovl09215Obj *obj)
             return;
         }
         fn_ovl_5310(part, *fn_ovl_44d8(g_ovl_mgr, 0));
-        func_002DD0B0(&part->position[0], obj->pos);
-        part->velocity[0] = (func_001ACED8() - 1.5f) * 0.6f;
-        part->velocity[1] = (func_001ACED8() - 1.5f) * 0.6f;
-        part->velocity[2] = (func_001ACED8() - 1.5f) * 0.6f;
+        sceVu0CopyVector(&part->position[0], obj->pos);
+        part->velocity[0] = (frnd() - 1.5f) * 0.6f;
+        part->velocity[1] = (frnd() - 1.5f) * 0.6f;
+        part->velocity[2] = (frnd() - 1.5f) * 0.6f;
         part->angle = 0.0f;
         part->scale = 0.008f;
         part->life = 16;
@@ -45,14 +45,14 @@ void ovl_09215_1038(Ovl09215Obj *obj)
             return;
         }
         fn_ovl_5310(part, *fn_ovl_44d8(g_ovl_mgr, 1));
-        func_002DD0B0(&part->position[0], obj->pos);
-        part->position[0] += obj->sx * (func_001ACED8() - 1.5f);
-        part->position[1] += obj->sy * (func_001ACED8() - 1.5f);
-        part->position[2] += obj->sz * (func_001ACED8() - 1.5f);
-        part->velocity[0] = (func_001ACED8() - 1.5f) * 0.6f;
-        part->velocity[1] = (func_001ACED8() - 1.5f) * 0.6f;
-        part->velocity[2] = (func_001ACED8() - 1.5f) * 0.6f;
-        part->angle = func_002B3DB0(3.1415927410125732f);
+        sceVu0CopyVector(&part->position[0], obj->pos);
+        part->position[0] += obj->sx * (frnd() - 1.5f);
+        part->position[1] += obj->sy * (frnd() - 1.5f);
+        part->position[2] += obj->sz * (frnd() - 1.5f);
+        part->velocity[0] = (frnd() - 1.5f) * 0.6f;
+        part->velocity[1] = (frnd() - 1.5f) * 0.6f;
+        part->velocity[2] = (frnd() - 1.5f) * 0.6f;
+        part->angle = op_random(3.1415927410125732f);
         part->scale = 0.15f;
         part->life = 16;
         part->colorDuration = 16;

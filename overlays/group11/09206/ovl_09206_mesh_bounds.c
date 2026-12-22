@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 
 extern void func_01B01A08(float *, float *, float *, float *);
-extern void func_002DCFD8(float *, float *, float);
+extern void sceVu0DivVectorXYZ(float *, float *, float);
 
 typedef struct {
     u8 pad0[4];
@@ -102,6 +102,6 @@ void func_01B01550(Mesh_09206_mesh_bounds *mesh, float *min, float *max, float *
         count -= batch->face_count;
         batch = (Batch *)triangle;
     }
-    func_002DCFD8(center, center, mesh->face_count * 3.0f);
-    func_002DCEC8(normal, normal);
+    sceVu0DivVectorXYZ(center, center, mesh->face_count * 3.0f);
+    sceVu0Normalize(normal, normal);
 }

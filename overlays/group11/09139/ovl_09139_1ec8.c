@@ -141,7 +141,7 @@ void ovl_09139_1ec8(Task9139 *a0)
             p[5] = 0;
             func_01B0BF28(p);
 
-            func_001C5E90(D_01B007D8, -5, 0);
+            MsSetDamage(D_01B007D8, -5, 0);
             w->state = 1;
         }
         break;

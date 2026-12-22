@@ -45,7 +45,7 @@ void TOBtlMemoryCursorPos(void);
 void TOBtlCloseHelpWin(void);
 extern char g_MsRandCheckDebugFmt[];
 
-void func_001FE7F8(int kind, int x, int y);
+void TOMakePktShapeCursor(int kind, int x, int y);
 
 /* DEBT(TYPE): defined with a u8 id in c_1DF4E8.c, but the script callers in c_1ED130 pass the id unmasked */
 #define MsChrSePlayUnhasted_i(id, b) (((int (*)(int, int))MsChrSePlayUnhasted)(id, b))
@@ -150,7 +150,7 @@ void TkMn2MainStatusPlayerStatus(int a, int b, int c, int d);
 s16 TkMn2GetStatusBG(void);
 void TkMn2DrawStatusBG(int a, int b);
 void TOMakePktBoxXYWHRGBA(int x, int y, int w, int h, int a, int b, int c, int d);
-void func_001FF398(int x, int y, int w, int h, int c0, int c1);
+void TOMkpSheetABoxXYWHC2(int x, int y, int w, int h, int c0, int c1);
 extern s16 g_TOMesBoxW;
 extern s16 g_TOMesBoxH;
 extern s32 g_TOMesBoxColor0;
@@ -162,7 +162,7 @@ extern char g_TkMn2PacketOverMsg[];
 #define TkMn2DrawInitPacket_void() (((void (*)(void))TkMn2DrawInitPacket)())
 
 int TkMenuGetFrameCount(void);
-CmdRec *func_001FE578(CmdRec *p, int a, int b, int c);
+CmdRec *TOAdpShapeCursorId45Id9(CmdRec *p, int a, int b, int c);
 extern char g_TkMenuLimitSeqPos4nameplt[];
 extern char g_TkMenuLimitSeqRect2lgplt[];
 extern char g_TkMenuLimitSeqRectLwplt[];
@@ -188,7 +188,7 @@ void TOInitMessage(int i);
 
 void BtlEnd_AddAP(int id, int pos, int c);
 extern char g_TkMn2GillSeqPosGilshape2[];
-void func_00226E10(int p, int x, int id);
+void TkMn2DrawShapeXY(int p, int x, int id);
 void TkMn2DrawValueSR(int p, int x, int y, int id);
 extern s16 g_TkMn2GillPlateValueOfs[2];
 extern s16 g_TkMn2GillPlateBaseOfs[2];

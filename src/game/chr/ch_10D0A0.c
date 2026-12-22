@@ -24,7 +24,7 @@ int func_0010D008(void)
 
 extern volatile int g_ChrVif1ChainEndCount; /* volatile: VIF1 interrupt counter */
 
-int func_0010D048(void)
+int Ch_Vif1ChainEndHandler(void)
 {
     if ((*(volatile u32 *)0x10009000 & 0xFFFF0000) == 0xF0000000) { /* volatile: DMA D1_CHCR (VIF1) (HW MMIO) */
         g_ChrVif1ChainEndCount++;

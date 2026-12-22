@@ -23,10 +23,10 @@ int func_01B04568(void *a0, void *a1);
 float func_01B01A40(int a0);
 void func_01B01B68(int a0, void *a1, int a2);
 u8 *func_01B04A08(void *a0, int a1);
-void func_002B6E70(int a0, u64 a1);
+void op_md_tex0_reset(int a0, u64 a1);
 void func_01B04488(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B02008(int a0, int a1, void *a2, void *a3);
-float func_001AA038(void);
+float MsCameraGetScrDpt(void);
 void func_01B03238(void *a0, void *a1);
 
 void func_01B00E18(void);
@@ -74,7 +74,7 @@ void func_01B00DB0(void)
 
     for (i = 3; i < 0x36; i++) {
         u8 *p = func_01B04A08(D_01B07AA0, i);
-        func_002B6E70(*(int *)(p + 0x1C), 0x000664A21A00ULL);
+        op_md_tex0_reset(*(int *)(p + 0x1C), 0x000664A21A00ULL);
     }
 }
 
@@ -100,7 +100,7 @@ void func_01B00E20(void)
 
 float func_01B00EF0(void)
 {
-    return 1024.0f / func_001AA038();
+    return 1024.0f / MsCameraGetScrDpt();
 }
 
 void func_01B00F20(void *a0, float *a1)
@@ -109,12 +109,12 @@ void func_01B00F20(void *a0, float *a1)
     float m1[16];
 
     func_01B03238(m0, m1);
-    func_002DCF48(a0, m1);
+    sceVu0InversMatrix(a0, m1);
     a1[0] = 0.0f;
     a1[1] = 0.0f;
     a1[2] = 5.0f;
     a1[3] = 1.0f;
-    func_002DCE08(a1, a0, a1);
+    sceVu0ApplyMatrix(a1, a0, a1);
     a1[3] = 1.0f;
 }
 

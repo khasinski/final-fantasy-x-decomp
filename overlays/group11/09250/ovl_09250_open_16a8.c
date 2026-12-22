@@ -24,7 +24,7 @@ extern int func_01B01E48(char *, ...);
 extern void func_01B01E78(char *, ...);
 extern void func_01B02770(void *, void *, int);
 struct Chr;
-extern struct Chr *func_0013B150(int id);
+extern struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
 int func_01B016A8(void *a0)
 {
@@ -40,14 +40,14 @@ int func_01B016A8(void *a0)
     D_01B007D0 = D_01B00550;
     D_01B00554 = a0;
     D_01B00558 = &D_01B02D10;
-    func_002B4980(D_01B00558);
-    func_002D02E8(D_01B00558, 0, 1000, 0x2000);
+    op_oef2_set2(D_01B00558);
+    op_oef2_tex_clut_cue_multi(D_01B00558, 0, 1000, 0x2000);
     D_01B0055C = P8ParticleConfig(D_01B00558, 0);
-    func_002678E0(D_01B0055C, &D_01B00040);
-    func_00267A68(&D_01B00560, D_01B0055C, D_01B00540, 0x80000);
+    _pppInitData(D_01B0055C, &D_01B00040);
+    pppInitEnv(&D_01B00560, D_01B0055C, D_01B00540, 0x80000);
     BindParticleResources(&D_01B00560, D_01B0055C);
     func_01B02770(&D_01B00878, &D_01B004A0, 5);
-    D_01B00854 = func_0013B150(0x15);
+    D_01B00854 = AtelGetCharHandleFromBindPC2(0x15);
     if (D_01B00854 == 0) {
         func_01B01E78(D_01B02B98);
     }

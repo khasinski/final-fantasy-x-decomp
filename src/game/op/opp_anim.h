@@ -29,7 +29,7 @@ OppAnimCommand opp_anmm_vr;
 OppAnimCommand opp_anmm_anm;
 OppAnimCommand opp_anmm_f;
 OppAnimCommand opp_anmm_scale;
-OppAnimCommand func_002AE620;
+OppAnimCommand opp_anmm_scale_random;
 OppAnimCommand opp_anmm_rgba;
 OppAnimCommand opp_anmm_fin;
 OppAnimCommand opp_anmm_rgba2;

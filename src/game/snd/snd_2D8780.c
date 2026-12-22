@@ -73,7 +73,7 @@ void SndSqsAllVoiceTerminate(void)
 int func_20645B0(void);
 int func_2064500(W11SoundDevice *state, int len);
 
-void func_002D88E0(char *s)
+void TkSendDeci2String(char *s)
 {
     int i;
 

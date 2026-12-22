@@ -11,7 +11,7 @@ int SHARED_FN(int a)
     SHARED_S6 = a;
     SHARED_S7 = (Oef2Hdr *)SHARED_S8;
     op_oef2_set2(SHARED_S7);
-    func_002D02E8(SHARED_S7, 0, 1000, 0x2000);
+    op_oef2_tex_clut_cue_multi(SHARED_S7, 0, 1000, 0x2000);
     SHARED_S9 = op_oef2_a_get(SHARED_S7, 8, 0);
     _pppInitData(SHARED_S9, D_01B00040);
     pppInitEnv(&SHARED_S10, SHARED_S9, SHARED_S4, 0x80000);

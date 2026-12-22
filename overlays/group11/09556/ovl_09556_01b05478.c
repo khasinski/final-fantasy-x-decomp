@@ -167,7 +167,7 @@ retry:
                 func_01B0F910(r4);
             }
         }
-        func_001C5E90((int)g_ptr_0508, g_byte_0518, 0);
+        MsSetDamage((int)g_ptr_0508, g_byte_0518, 0);
         o->state++;
         tmr = o->timer;
     }

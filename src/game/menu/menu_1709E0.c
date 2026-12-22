@@ -71,7 +71,7 @@ void hdd_SetMode(int a) {
         D_005661F4 = 0;
     } else {
         D_005661F4 = 1;
-        func_001663A0();
+        hdd_mount_dev();
     }
     TkRefreshHDDMode();
 }

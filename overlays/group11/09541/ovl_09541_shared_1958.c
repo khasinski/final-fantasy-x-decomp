@@ -32,16 +32,16 @@ typedef struct DbgPkt_09541_shared_1958 {
     u64 q88;
 } DbgPkt_09541_shared_1958;
 
-extern u8 D_006A3970[];
-extern u8 D_006A3A70[];
-extern u64 D_006F2CE0[];
+extern u8 g_pppCameraMatrix[];
+extern u8 g_pppScreenMatrix[];
+extern u64 g_GsEnvInitPacket[];
 extern int D_01B005C8;
 extern float D_01B005D0[3];
 extern DbgPkt_09541_shared_1958 *D_01B03460[2];
 
-extern void *func_002B3888(int);
-extern void func_002B39C0(int);
-extern void func_002DCFD8(void *dst, const void *src, float divisor);
+extern void *op_spr_alloc(int);
+extern void op_spr_free(int);
+extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 
 void func_01B01958(void *p)
 {
@@ -52,14 +52,14 @@ void func_01B01958(void *p)
 
 void func_01B019B8(void)
 {
-    D_01B03460[0] = (DbgPkt_09541_shared_1958 *)func_002B3888(0x90);
-    D_01B03460[1] = (DbgPkt_09541_shared_1958 *)func_002B3888(0x90);
+    D_01B03460[0] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
+    D_01B03460[1] = (DbgPkt_09541_shared_1958 *)op_spr_alloc(0x90);
 }
 
 void func_01B019F8(void)
 {
-    func_002B39C0(0x90);
-    func_002B39C0(0x90);
+    op_spr_free(0x90);
+    op_spr_free(0x90);
 }
 
 void func_01B01A18(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
@@ -87,8 +87,8 @@ void func_01B01A18(u32 x0, u32 y0, u32 z0, u32 x1, u32 y1, u32 z1, u64 rgba)
     pkt->w6c = 0;
     pkt->q70 = 0x1000000000008001ULL;
     pkt->q78 = 0xEULL;
-    pkt->q80 = D_006F2CE0[6];
-    pkt->q88 = D_006F2CE0[7];
+    pkt->q80 = g_GsEnvInitPacket[6];
+    pkt->q88 = g_GsEnvInitPacket[7];
     func_01B01958(pkt);
 }
 
@@ -117,8 +117,8 @@ void func_01B01B28(u32 x0, u32 y0, u32 x1, u32 y1, u64 rgba)
     pkt->w6c = 0;
     pkt->q70 = 0x1000000000008001ULL;
     pkt->q78 = 0xEULL;
-    pkt->q80 = D_006F2CE0[6];
-    pkt->q88 = D_006F2CE0[7];
+    pkt->q80 = g_GsEnvInitPacket[6];
+    pkt->q88 = g_GsEnvInitPacket[7];
     func_01B01958(pkt);
 }
 
@@ -163,11 +163,11 @@ void func_01B01CC8(void *mtx, float *p0, float *p1, u64 rgba)
     i = 9;
     do {
         float w;
-        func_002DCE08(proj, mtx, cur);
+        sceVu0ApplyMatrix(proj, mtx, cur);
         w = proj[3];
         if (w > 0.0f) {
-            func_002DCFD8(proj, proj, w);
-            if (func_002DD9B0(proj) == 0) {
+            sceVu0DivVectorXYZ(proj, proj, w);
+            if (sceVu0ClipScreen(proj) == 0) {
                 func_01B01CB0(&vcur.x, proj);
                 vcur.f10 = proj[3];
                 vcur.clipped = 0;

@@ -2,10 +2,10 @@
 
 /* F2 TU rank 7: Euler angle (0x10000 = full turn) to rotation matrix. Compiled with -O0. */
 
-extern float D_004F4610[];   /* sine table, 4096 entries */
+extern float eff_sin_t[];   /* sine table, 4096 entries */
 
-#define P6_SIN(a) D_004F4610[((a) & 0xFFFF) >> 4]
-#define P6_COS(a) D_004F4610[((a) + 0x4000 & 0xFFFF) >> 4]
+#define P6_SIN(a) eff_sin_t[((a) & 0xFFFF) >> 4]
+#define P6_COS(a) eff_sin_t[((a) + 0x4000 & 0xFFFF) >> 4]
 
 void func_01B09C30(float (*dst)[4], float (*a)[4], float (*b)[4]);
 

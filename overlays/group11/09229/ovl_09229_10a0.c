@@ -6,12 +6,12 @@
     part.pose.scale[2] = factor; \
     part.pose.scale[1] = factor; \
     part.pose.scale[0] = factor; \
-    func_002DD068(D_006A3930[0], matrix[0], part.pose.scale[0]); \
-    func_002DD068(D_006A3930[1], matrix[1], part.pose.scale[1]); \
-    func_002DD068(D_006A3930[2], matrix[2], part.pose.scale[2]); \
-    *(u_long128 *)D_006A3930[3] = *(u_long128 *)matrix[3]; \
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930); \
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0); \
+    sceVu0ScaleVector(g_pppWorldMatrix[0], matrix[0], part.pose.scale[0]); \
+    sceVu0ScaleVector(g_pppWorldMatrix[1], matrix[1], part.pose.scale[1]); \
+    sceVu0ScaleVector(g_pppWorldMatrix[2], matrix[2], part.pose.scale[2]); \
+    *(u_long128 *)g_pppWorldMatrix[3] = *(u_long128 *)matrix[3]; \
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix); \
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix); \
     SelectParticleHeap(&D_01B01BC0); \
     if (func_00267FA0(&part, PARTICLE_STEP_CALLBACKS) != 0) { \
         part.slotIndex = 0; \
@@ -31,20 +31,20 @@ s32 func_01B010A0(void) {
     }
 
     if (D_01D01C00 == 0) {
-        func_00294B70(D_01B01A34, 0x40, 0x100);
-        func_00294B70(D_01B01A38, 0x40, 0x100);
+        op_oef2_se_on(D_01B01A34, 0x40, 0x100);
+        op_oef2_se_on(D_01B01A38, 0x40, 0x100);
     }
 
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
 
     {
         s32 f = D_01D01C00;
         u32 d = (u32)(f - 0x28);
-        D_006A3BCC = D_01C01C00;
+        g_pppPacketPtr = D_01C01C00;
         if (d < 0x43) {
             __asm__("" : : "r"(d));
-            func_002DD0C0(D_006A39B0, D_006A3970);
+            sceVu0CopyMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix);
             func_01B00BA8();
             f = D_01D01C00;
         }
@@ -75,14 +75,14 @@ s32 func_01B010A0(void) {
                 if (v == 0) {
                     s32 i1;
                     for (i1 = 0; i1 < D_01D01C0C; i1++) {
-                        func_001CE050(D_01D01C10[i1].id, 0x40);
+                        MsEffectSetMotion(D_01D01C10[i1].id, 0x40);
                     }
                 }
                 if ((u32)(v - 10) < 10) {
                     s32 i2;
                     for (i2 = 0; i2 < D_01D01C0C; i2++) {
                         SceneTarget *a = &D_01D01C10[i2];
-                        func_00110820(a->chr, 0);
+                        Ch_SetMotionSpeed(a->chr, 0);
                     }
                 }
                 if (v >= 20) {
@@ -90,28 +90,28 @@ s32 func_01B010A0(void) {
                     if (t1 == 20) {
                         for (i34 = 0; i34 < D_01D01C0C; i34++) {
                             SceneTarget *a = &D_01D01C10[i34];
-                            func_00110820(a->chr, 0x100);
+                            Ch_SetMotionSpeed(a->chr, 0x100);
                         }
                     }
                     for (i34 = 0; i34 < D_01D01C0C; i34++) {
-                        if (func_001DC7C0(D_01D01C10[i34].id) != 0) {
-                            func_001CE2F0(D_01D01C10[i34].id, 0);
+                        if (MsTestCheckMotion(D_01D01C10[i34].id) != 0) {
+                            MsEffectEndMotion(D_01D01C10[i34].id, 0);
                         }
                     }
                 }
                 if (v < 50) {
                     float f = (float)(1.0 - (double)((float)t1 / 50.0f));
                     /* Eight phases spaced 512 floats apart. */
-                    float tbl = D_004F4610[(t1 << 9) & 0xE00];
-                    func_001AAC18(0.0f, tbl * f * f * 16.0f);
+                    float tbl = eff_sin_t[(t1 << 9) & 0xE00];
+                    MsScreenOffset(0.0f, tbl * f * f * 16.0f);
                 } else if (t1 == 50) {
-                    func_001AAC18(0.0f, 0.0f);
+                    MsScreenOffset(0.0f, 0.0f);
                 }
                 if (v < 20) {
                     s32 i5;
                     float f = (float)(1.0 - (double)((float)t1 / 40.0f));
                     for (i5 = 0; i5 < D_01D01C0C; i5++) {
-                        float tbl = D_004F4610[((t1 + i5) << 9) & 0xE00];
+                        float tbl = eff_sin_t[((t1 + i5) << 9) & 0xE00];
                         float r = (float)((double)tbl + 1.0) * f * 10.0f;
                         SceneTarget *a = &D_01D01C10[i5];
                         a->displaced.matrix[3][1] = a->root.matrix[3][1] - r;
@@ -122,7 +122,7 @@ s32 func_01B010A0(void) {
                     for (i6 = 0; i6 < D_01D01C0C; i6++) {
                         SceneTarget *a = &D_01D01C10[i6];
                         func_00110830(a->chr, 0);
-                        func_001C5E90(D_01B01A30, -5, 0);
+                        MsSetDamage(D_01B01A30, -5, 0);
                     }
                 }
             }
@@ -139,7 +139,7 @@ s32 func_01B010A0(void) {
     }
 
     if (D_01D01C00 == 0xDE) {
-        func_001CE2F0(D_01D01C04, 0);
+        MsEffectEndMotion(D_01D01C04, 0);
         func_001CDDD8(D_01B01A30);
     }
     D_01D01C00++;

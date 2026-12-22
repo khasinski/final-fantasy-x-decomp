@@ -50,11 +50,11 @@ void func_01B100E8(CenterCommand *cmd)
     /* DEBT(ORDER): Keep command live across this point. */
     __asm__("" :  : "r"(command));
     if (group->flags & 8) {
-        func_002DD038(command->result, group->origin, command->origin);
+        sceVu0SubVector(command->result, group->origin, command->origin);
         result = command->result;
     } else {
         i = 0;
-        func_002DD0B0(frame->origin, command->origin);
+        sceVu0CopyVector(frame->origin, command->origin);
         frame = &buffers;
         buffers.sum[0] = 0.0f;
         buffers.sum[1] = 0.0f;

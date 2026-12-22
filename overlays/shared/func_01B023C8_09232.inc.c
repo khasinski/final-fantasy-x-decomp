@@ -4,14 +4,14 @@ int SHARED_FN(void)
     if (D_01B007DC == 0) {
         return 0;
     }
-    D_006A3BC4 = 0;
+    g_pppUpdatePaused = 0;
     if (Sg_GetCurExecFrames() == 0) {
-        D_006A3BC4 = 1;
+        g_pppUpdatePaused = 1;
     }
-    D_006A3924 = SHARED_S1;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B007E4;
+    g_PppCurrentHeapMgr = SHARED_S1;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B007E4;
     if (SHARED_S2(SHARED_S3) == 0) {
         MsEffectTerminate(D_01B007F0);
         return 1;

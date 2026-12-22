@@ -32,7 +32,7 @@ typedef struct {
     u8 b05;
 } Traversal;
 
-extern void func_002DCFF8(void *, void *, void *, float);
+extern void sceVu0InterVector(void *, void *, void *, float);
 
 static inline void call_dep(Traversal *tmp, EgoMovMat *dep, u8 b05)
 {
@@ -65,19 +65,19 @@ void ovl_09431_20740(Traversal *ctx)
         call_dep(&tmp, n->p140, ctx->b05);
         call_dep(&tmp, n->p154, ctx->b05);
 
-        func_002DCEC8(v00, n->p154->v20);
-        func_002DD068(v00, v00, -1.0f);
-        func_002DCFF8(v00, v00, n->v40, n->f150);
-        func_002DCEC8(n->v40, v00);
+        sceVu0Normalize(v00, n->p154->v20);
+        sceVu0ScaleVector(v00, v00, -1.0f);
+        sceVu0InterVector(v00, v00, n->v40, n->f150);
+        sceVu0Normalize(n->v40, v00);
 
         v00[0] = 0.0f;
         v00[1] = 1.0f;
         v00[2] = 0.0f;
         v00[3] = 1.0f;
-        func_002DCE80(n->v20, v00, n->v40);
-        func_002DCE80(n->v30, n->v40, n->v20);
+        sceVu0OuterProduct(n->v20, v00, n->v40);
+        sceVu0OuterProduct(n->v30, n->v40, n->v20);
 
-        func_002DD0C0(n->mA0, n->v20);
-        func_002DD0B0(n->vD0, n->p140->v20);
+        sceVu0CopyMatrix(n->mA0, n->v20);
+        sceVu0CopyVector(n->vD0, n->p140->v20);
     }
 }

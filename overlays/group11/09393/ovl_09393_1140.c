@@ -36,7 +36,7 @@ extern int D_01B005E0[5];
 extern u8 D_01B07AE8[];
 extern Work09393_09393_1140 *D_01B07C10;
 
-float func_002B3DF8(float);
+float op_random_p(float);
 void func_01B045C0(void *, void *, int, int, float, int, void *);
 void func_01B075C0(ParticleShake *, int);
 void func_01B078A0(void *, int, int, float, float);
@@ -52,7 +52,7 @@ void func_01B01140(void)
 
     for (i = 0; i < 5; i++) {
         func_01B045C0(D_01B07AE8, ctx, 2, D_01B005E0[i],
-                      (func_002B3DF8(0.5f) + 1.0f) * 0.15f, 0, 0);
+                      (op_random_p(0.5f) + 1.0f) * 0.15f, 0, 0);
         ctx->fC4 = w->unk1A14;
         {
             Vec4 *vp = &ctx->pos;

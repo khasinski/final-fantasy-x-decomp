@@ -126,9 +126,9 @@ int ovl_09429_0b70(void)
             t += func_002EFD78() % 8 + 13;
             cb = (j == 2) ? fn_4730 : fn_4740;
             fn_4170(&g_mgr_68e0, obj, 0, 0.2f, t, 0, cb);
-            obj->rot.v.x = func_002B3DB0(0.17453293f);
-            obj->rot.v.y = func_002B3DB0(6.2831855f);
-            obj->rot.v.z = func_002B3DB0(0.17453293f);
+            obj->rot.v.x = op_random(0.17453293f);
+            obj->rot.v.y = op_random(6.2831855f);
+            obj->rot.v.z = op_random(0.17453293f);
             copy_vec(obj->trans.f, v00);
             obj->param.chr = fn_1600(i);
             obj++;

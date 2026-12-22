@@ -323,10 +323,10 @@ void Ch_DrawReserveCalcNorm(void)
 }
 
 void sceVu0InversMatrix(void *dst, void *src);
-void func_00123EC4(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-void func_00123CD8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-void func_00124260(const u16 *records, Vec4 *dst, const Vec4 *matrix);
-void func_00124058(const u16 *records, Vec4 *dst, const Vec4 *matrix);
+void Sg_EnvelopeVtexWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix);
+void Sg_EnvelopeVtexWeight8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
+void Sg_EnvelopeNormWeight16(const u16 *records, Vec4 *dst, const Vec4 *matrix);
+void Sg_EnvelopeNormWeight8(const u16 *records, Vec4 *dst, const Vec4 *matrix);
 struct Vec4;
 void sg_normalize(struct Vec4 *vectors, int count);
 
@@ -361,17 +361,17 @@ void Apply_Envelope(Chr *chr)
         }
         sceVu0MulMatrix(m0, m1, chr->slots[e->h00].u90);
         if (e->h06 != 0) {
-            func_00123EC4(e->records, chr->ents[e->h02].positions, m0);
+            Sg_EnvelopeVtexWeight16(e->records, chr->ents[e->h02].positions, m0);
         } else {
-            func_00123CD8(e->records, chr->ents[e->h02].positions, m0);
+            Sg_EnvelopeVtexWeight8(e->records, chr->ents[e->h02].positions, m0);
         }
         if (do_norm != 0) {
             e = &chr->hdr->p24[i];
             if (e->records != 0) {
                 if (e->h06 != 0) {
-                    func_00124260(e->records, chr->ents[e->h02].normals, m0);
+                    Sg_EnvelopeNormWeight16(e->records, chr->ents[e->h02].normals, m0);
                 } else {
-                    func_00124058(e->records, chr->ents[e->h02].normals, m0);
+                    Sg_EnvelopeNormWeight8(e->records, chr->ents[e->h02].normals, m0);
                 }
             }
         }

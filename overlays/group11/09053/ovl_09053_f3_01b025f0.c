@@ -40,7 +40,7 @@ void func_01B026A8(int visible)
 
 void func_01B02738(void)
 {
-    int v = func_001AF358();
+    int v = MsGetBattleScene();
     int *p;
 
     for (p = D_01B00598; *p != -1; p++) {
@@ -79,9 +79,9 @@ void func_01B02880(int idx, int a1)
 
     Ch_DrawEnEffect(h, a1);
     if (a1 == 0) {
-        func_002985E0(h);
+        op_et_draw_flags_restore(h);
     } else {
-        func_002985C0(h);
+        op_et_draw_flags_save(h);
     }
 }
 
@@ -97,5 +97,5 @@ void func_01B02908(int idx, int a1)
 
 void func_01B02938(int idx, int a1)
 {
-    func_001B7498(func_01B01598(idx), a1);
+    MsSetBtlChrWeight(func_01B01598(idx), a1);
 }

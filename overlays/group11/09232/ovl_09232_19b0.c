@@ -30,7 +30,7 @@ int func_01B019B0(void)
     v[1] = a;
     v[2] = a;
     v[3] = a;
-    func_00173720(v);
-    func_00173740(c);
+    yiSetColorScale(v);
+    yiSetColorOffset(c);
     return 1;
 }

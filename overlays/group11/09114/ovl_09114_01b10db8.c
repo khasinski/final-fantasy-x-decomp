@@ -68,7 +68,7 @@ void func_01B10DB8(S10DB8Arg *a0)
 
     obj->u130 |= 9;
     obj->b138 = a0->s0C;
-    func_002DD038(tmp, obj->v20, obj->v40);
+    sceVu0SubVector(tmp, obj->v20, obj->v40);
     obj->vA0[0] = tmp[0];
     obj->vA0[1] = tmp[1];
     obj->vA0[2] = tmp[2];

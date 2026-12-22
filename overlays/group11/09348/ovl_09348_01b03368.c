@@ -4,7 +4,7 @@
 extern u8 D_01B0AA48;
 extern PartScene9348 *D_01B0AB88;
 
-extern void func_00110CA8(void *, int);
+extern void Ch_Vu1SetClipmode(void *, int);
 extern void *func_01B03810(int, int);
 extern P8PObj *func_01B062B0(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B09960(BlurTrack *, int);
@@ -90,9 +90,9 @@ void func_01B03568(void) {
 }
 
 void func_01B03580(void) {
-    func_00110CA8(func_01B03810(0, 0), 1);
+    Ch_Vu1SetClipmode(func_01B03810(0, 0), 1);
 }
 
 void func_01B035A8(void) {
-    func_00110CA8(func_01B03810(0, 0), 0);
+    Ch_Vu1SetClipmode(func_01B03810(0, 0), 0);
 }

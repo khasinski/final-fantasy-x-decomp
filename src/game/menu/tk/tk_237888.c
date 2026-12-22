@@ -160,8 +160,8 @@ void Menu_DrawWeaponAbilities(int x, int y, SaveEquipment *w)
     int cy = y;
 
     for (; i < w->slots; i++) {
-        func_00226D88(x, cy, 0x10);
-        func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, cy + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+        TkMn2DrawShapeByKind(x, cy, 0x10);
+        TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, cy + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
         cy += 0x20;
     }
     cy = y;
@@ -206,7 +206,7 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
     }
     if (is_buy != 0) {
         TkMn2DrawCommonPlateL(&g_TkMn2WShopComparePlate);
-        func_00226210(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
+        TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
         if (eq != 0) {
             Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos0[0], g_TkMn2WShopCompareAbilitiesPos0[1], eq);
             TkMn2DrawMenuWeapon2((int)eq, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
@@ -219,11 +219,11 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
             int y = gy + by;
             TkMn2DrawMesL(x, y, TOMenuGetStatusMes(0x17), 0);
         }
-        func_00226210(g_TkMn2WShopCompareIcon1Pos[0], g_TkMn2WShopCompareIcon1Pos[1], 0x13);
+        TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon1Pos[0], g_TkMn2WShopCompareIcon1Pos[1], 0x13);
         Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos1[0], g_TkMn2WShopCompareAbilitiesPos1[1], cur);
     } else {
         TkMn2DrawCommonPlateL(&g_TkMn2WShopComparePlate);
-        func_00226210(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
+        TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon0Pos[0], g_TkMn2WShopCompareIcon0Pos[1], 0x12);
         if (eq != 0) {
             Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos0[0], g_TkMn2WShopCompareAbilitiesPos0[1], eq);
             TkMn2DrawMenuWeapon2((int)eq, g_TkMn2WShopCompareWeaponOfs[0] + g_TkMn2WShopComparePlate.rect[0], g_TkMn2WShopCompareWeaponOfs[1] + g_TkMn2WShopComparePlate.rect[1], 0);
@@ -236,7 +236,7 @@ void MenuWShop_DrawCompare(Task *t, int is_buy)
             int y = gy + by;
             TkMn2DrawMesL(x, y, TOMenuGetStatusMes(0x17), 0);
         }
-        func_00226210(g_TkMn2WShopCompareIcon1Pos[0], g_TkMn2WShopCompareIcon1Pos[1], 0x13);
+        TkMn2DrawSheetCellPlate(g_TkMn2WShopCompareIcon1Pos[0], g_TkMn2WShopCompareIcon1Pos[1], 0x13);
         Menu_DrawWeaponAbilities(g_TkMn2WShopCompareAbilitiesPos1[0], g_TkMn2WShopCompareAbilitiesPos1[1], cur);
     }
 }
@@ -339,7 +339,7 @@ void MenuWShop_DrawBuyRow(Task *list, int x, int y, int index, int fixed, ShopSt
         rect.rect[0]=x;
         rect.rect[1]=y;
         TkMn2DrawCommonPlateL(&rect);
-        func_00226E10(x+g_TkMn2IShopRowIconOfs[0]+96,y+g_TkMn2IShopRowIconOfs[1],0xD4);
+        TkMn2DrawShapeXY(x+g_TkMn2IShopRowIconOfs[0]+96,y+g_TkMn2IShopRowIconOfs[1],0xD4);
         TkMn2DrawValueSR(x+g_TkMn2IShopRowWidth-g_TkMn2IShopRowPriceOfs[0],y+g_TkMn2IShopRowPriceOfs[1],value,0x25);
         TkMn2DrawMenuWeapon2((int)weapon,x,y,!MenuWShop_CanAfford(weapon));
         TkMn2DrawKickSyncPacket2();
@@ -362,7 +362,7 @@ void MenuWShop_DrawBuyRows(Task *a, int b, int c, int x, int y, ShopStock *d)
 void MenuWShop_DrawBuyListCursor(Task *t, int x, int y) {
     x += 0xC;
     y += 1;
-    func_002270F8(x + g_TkMn2WShopListOfs.x, y + g_TkMn2WShopListOfs.y + ((t->selection - t->firstRow) << 5), 0);
+    TkMn2DrawHandCursor(x + g_TkMn2WShopListOfs.x, y + g_TkMn2WShopListOfs.y + ((t->selection - t->firstRow) << 5), 0);
 }
 
 void MenuWShop_DrawBuyList(Task *t)
@@ -377,12 +377,12 @@ void MenuWShop_DrawBuyList(Task *t)
     ids = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
     y = g_TkMn2WShopListOfs.y;
     if (t->firstRow == t->targetRow) {
-        func_002274A0(y, 0x120, 0, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 0, t->transition);
         MenuWShop_DrawBuyRows(t, 0, t->firstRow, 0, -0x20, ids);
     } else {
-        func_002274A0(y, 0x120, 1, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 1, t->transition);
         MenuWShop_DrawBuyRows(t, 1, t->firstRow, 0, -0x20, ids);
-        func_002274A0(y, 0x120, 2, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 2, t->transition);
         MenuWShop_DrawBuyRows(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20, ids);
     }
     TkMn2DrawScissorClear();
@@ -465,7 +465,7 @@ void MenuWShop_DrawSellRow(Task *list, int x, int y, int index, int fixed, ShopS
         rect.rect[0]=x;
         rect.rect[1]=y;
         TkMn2DrawCommonPlateL(&rect);
-        func_00226E10(x+g_TkMn2IShopRowIconOfs[0]+96,y+g_TkMn2IShopRowIconOfs[1],0xD4);
+        TkMn2DrawShapeXY(x+g_TkMn2IShopRowIconOfs[0]+96,y+g_TkMn2IShopRowIconOfs[1],0xD4);
         if(entry->h0) {
             int value;
             weapon=MsGetSaveWeapon(entry->h0,&count);
@@ -492,7 +492,7 @@ void MenuWShop_DrawSellRows(Task *a, int b, int c, int x, int y, ShopStock *d)
 void MenuWShop_DrawSellListCursor(Task *t, int x, int y) {
     x += 0xC;
     y += 1;
-    func_002270F8(x + g_TkMn2WShopListOfs.x, y + g_TkMn2WShopListOfs.y + ((t->selection - t->firstRow) << 5), 0);
+    TkMn2DrawHandCursor(x + g_TkMn2WShopListOfs.x, y + g_TkMn2WShopListOfs.y + ((t->selection - t->firstRow) << 5), 0);
 }
 
 void MenuWShop_DrawSellList(Task *t)
@@ -507,12 +507,12 @@ void MenuWShop_DrawSellList(Task *t)
     ids = TkMn2GetExcelData(g_TkMenuWShopShopId, g_MenuWShopStockTable);
     y = g_TkMn2WShopListOfs.y;
     if (t->firstRow == t->targetRow) {
-        func_002274A0(y, 0x120, 0, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 0, t->transition);
         MenuWShop_DrawSellRows(t, 0, t->firstRow, 0, -0x20, ids);
     } else {
-        func_002274A0(y, 0x120, 1, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 1, t->transition);
         MenuWShop_DrawSellRows(t, 1, t->firstRow, 0, -0x20, ids);
-        func_002274A0(y, 0x120, 2, t->transition);
+        TkMn2DrawScissorWipeY(y, 0x120, 2, t->transition);
         MenuWShop_DrawSellRows(t, 2, t->targetRow, 0, -(t->transition * 0x120) / 0x1000 - 0x20, ids);
     }
     TkMn2DrawScissorClear();
@@ -879,7 +879,7 @@ void MenuWShop_ClampSubWindow1(void)
 void func_002396F0(Task *window) {
 }
 
-void func_002396F8(Task *window)
+void MenuWShop_SubWindow4Draw(Task *window)
 {
     int n = MsGetGIL();
 
@@ -887,7 +887,7 @@ void func_002396F8(Task *window)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     _tk_TkMn2DrawInitPacket();
-    func_00226018(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, g_MenuWShopStockOwner);
+    TkMn2DrawChrSmallPlate(g_TkMn2WShopOwnerFacePos.x, g_TkMn2WShopOwnerFacePos.y, g_MenuWShopStockOwner);
     if (g_MenuWShopListWindow != 0) {
         MenuWShop_DrawCompare(g_MenuWShopListWindow, 1);
     } else if (g_MenuWShopSubWindow1 != 0) {
@@ -915,7 +915,7 @@ Task *MenuWShop_OpenSubWindow4(void) {
 
     t->layer = 1;
     t->update = func_002396F0;
-    t->draw = func_002396F8;
+    t->draw = MenuWShop_SubWindow4Draw;
     t->canClose = func_002397A8;
     g_TkMenuWShopSubWindow4 = t;
     TkMenuMainRegistWindow(t);

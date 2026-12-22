@@ -15,7 +15,7 @@ void *func_0011D598(s32 a)
 
 char *func_0011D5C0(s32 size)
 {
-    return func_0011D420(size, 6, g_SgMemSrcPath, 0x71);
+    return user_mallocD(size, 6, g_SgMemSrcPath, 0x71);
 }
 
 void func_0011D5E8(void *h)
@@ -25,12 +25,12 @@ void func_0011D5E8(void *h)
 
 s32 SgReallocD(s32 a, s32 b)
 {
-    return func_0011C6E0(1, 6, a, b);
+    return Sg_MemRealloc(1, 6, a, b);
 }
 
 s32 SgRealloc(s32 a, s32 b)
 {
-    return func_0011C6E0(0, 6, a, b);
+    return Sg_MemRealloc(0, 6, a, b);
 }
 
 char *func_0011D640(const char *s)
@@ -40,7 +40,7 @@ char *func_0011D640(const char *s)
 
 void Sg_MemSetRtAddr(s32 a);
 
-void *func_0011D678(s32 size)
+void *Sg_MemGetTmp(s32 size)
 {
     __asm__ volatile("move $15, %0\n\tsw $31, 0($15)" : : "r"(&g_SgMemGetTmpRtAddr) : "$15", "memory");
     Sg_MemSetRtAddr(g_SgMemGetTmpRtAddr);
@@ -49,17 +49,17 @@ void *func_0011D678(s32 size)
 
 void func_0011D6C8(void *a)
 {
-    func_0011CA28(a, 0xE);
+    Sg_MemFree(a, 0xE);
 }
 
-char *func_0011D6D0(const char *s)
+char *Sg_StrDup(const char *s)
 {
     return func_002F072C(user_malloc(func_002F0840(s) + 1, 0xD, g_SgMemSrcPath, 0x99), s);
 }
 
 s32 func_0011D718(s32 a, s32 b)
 {
-    return func_0011C6E0(0, 0xD, a, b);
+    return Sg_MemRealloc(0, 0xD, a, b);
 }
 
 GsDmaPkt *func_0011D740(void)

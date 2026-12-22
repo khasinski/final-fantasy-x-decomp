@@ -1,7 +1,7 @@
 #include "rcef_overlay.h"
 #include "vu0.h"
 
-void func_001A3000(int chr_id, int idx, float *out);
+void rcefGetChrPosOpt(int chr_id, int idx, float *out);
 
 #define VEC3_ADD(d, a, b) RC_VEC3_ADD(d, a, b)
 
@@ -28,8 +28,8 @@ void func_01B00D68(W3Task *t)
     int clear;
     int caster = D_00313CB0.caster;
 
-    func_001A3000(caster, 6, p);
-    func_001A2E80(caster, 6, m);
+    rcefGetChrPosOpt(caster, 6, p);
+    rcefGetChrMatrixOpt(caster, 6, m);
     kf = -150.0f;
     VEC3_SCALE(tmp, m + 8, kf);
     VEC3_ADD(p, p, tmp);
@@ -42,7 +42,7 @@ void func_01B00D68(W3Task *t)
     c[1] = z;
     c[0] = z;
     for (i = 0; i < D_00313CB0.target_count; i++) {
-        func_001A3000(D_00313CB0.targets[i], 0, tmp);
+        rcefGetChrPosOpt(D_00313CB0.targets[i], 0, tmp);
         VEC3_ADD(c, c, tmp);
     }
     VEC3_SCALE(c, c, 1.0f / (float)D_00313CB0.target_count);
@@ -60,7 +60,7 @@ void func_01B00D68(W3Task *t)
     a[1] -= thirty * h;
     g[2] = 0;
     g[3] = 0;
-    func_0019FF90(&D_00313CB0, func_01B01048);
+    rcefMainCreateTask(&D_00313CB0, func_01B01048);
     o->pos[0] = p[0];
     o->pos[1] = p[1];
     o->pos[2] = p[2];
@@ -78,12 +78,12 @@ void func_01B00D68(W3Task *t)
     o->scale[1] = 0.26f;
     o->scale[2] = 0.26f;
     rcefMainKickPar(&D_00313CB0, o, 0, 2);
-    func_001A1D08(t, func_01B00BE8);
+    rcefTaskSetSeq(t, func_01B00BE8);
     {
         /* DEBT(REG): Keep held in $23 for the value clear. */
         register int held __asm__("$23") = clear;
         /* DEBT(ORDER): Require held at this point to constrain instruction scheduling. */
         __asm__("" : : "r"(held));
     }
-    func_001A1DF0(t, 54);
+    rcefTaskWait(t, 54);
 }

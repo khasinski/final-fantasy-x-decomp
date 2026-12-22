@@ -11,13 +11,13 @@ typedef struct {
     Ovl09341Obj_2ae0 *obj;
 } Arg4_09341;
 
-extern s32 func_0010D380(void *, int, int);
-extern int func_0010D3A8(void *, int, int);
+extern s32 Ch_TextureSetImageBase(void *, int, int);
+extern int Ch_TextureSetClutBase(void *, int, int);
 
 int ovl_09341_2ae0(Arg4_09341 *a)
 {
     void *s0 = a->obj->sub->p58;
 
-    func_0010D380(s0, -1, -1);
-    return func_0010D3A8(s0, -1, -1);
+    Ch_TextureSetImageBase(s0, -1, -1);
+    return Ch_TextureSetClutBase(s0, -1, -1);
 }

@@ -60,7 +60,7 @@ typedef struct {
 
 extern Ovl09494Work_09437_2918 *D_01B0A310;
 
-extern void func_00110310(int, float);
+extern void Ch_SetDirF(int, float);
 
 extern int func_01B03630(int);
 extern void func_01B03918(int, void *);
@@ -95,5 +95,5 @@ void func_01B027A0(void)
     } else if (b < -3.1415927f) {
         b += 6.2831855f;
     }
-    func_00110310(h, b);
+    Ch_SetDirF(h, b);
 }

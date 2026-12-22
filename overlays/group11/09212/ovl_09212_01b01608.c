@@ -73,8 +73,8 @@ extern u8 D_01BEC690[];
 extern u8 D_01CD60C0[];
 
 void *memcpy(void *, const void *, u32);
-void func_00293F10(s32);
-int func_001CF840(s32);
+void op_et_tex_load_triger(s32);
+int MsPauseChrEffectAll(s32);
 void func_0029A890(void);
 
 void func_01B01AF8(void *);
@@ -118,7 +118,7 @@ s32 func_01B01608(void)
     P8PppMgr *mgr;
     P8Task *t;
 
-    func_002B4980(D_01BEC690);
+    op_oef2_set2(D_01BEC690);
     base = D_01CD60C0;
     D_01B0A7E0 = 0;
     D_01B0A7E4 = base + 0x40000;
@@ -223,8 +223,8 @@ void func_01B019E8(void)
     func_01B07EF0(0);
     obj = func_01B08220(0);
     obj->useTransform = 1;
-    func_002DD128(obj);
-    func_002DD318(obj, obj, w->f31C8);
+    sceVu0UnitMatrix(obj);
+    sceVu0RotMatrixY(obj, obj, w->f31C8);
     copy_q(&obj->transform.q[3], &w->qA90);
 }
 
@@ -234,8 +234,8 @@ void func_01B01A58(void)
     func_01B04C00(-1, -1);
     func_01B04D78(-1, 1, 1.0f);
     func_01B08030();
-    func_00293F10(1);
-    func_001CF840(1);
+    op_et_tex_load_triger(1);
+    MsPauseChrEffectAll(1);
     func_0029A890();
     func_01B046F0(-1);
     func_01B059E8(1);

@@ -7,20 +7,20 @@ extern u8 D_01B0A8D0[];
 extern u8 D_01B0A9E0[];
 
 extern void func_01B0CA58(void *);
-extern void func_002D05F0(int);
+extern void op_oef2_tex_clut_cue_trans(int);
 
 void func_01B0AFF8(void *arg0, void *arg1) {
-    D_006A3BCC = D_01B00454;
+    g_pppPacketPtr = D_01B00454;
     func_002DA610(0, 0);
-    func_00118098(0, 0);
-    func_00118098(1, 0);
+    Sg_SetFocus(0, 0);
+    Sg_SetFocus(1, 0);
     func_01B0CA58(D_01B0A9E0);
     if (D_01B00348 == 1.0f) {
         func_002B2730(0);
-        func_002D02E8(D_01B004EC, 0, 1000, 0x2000);
-        func_002D05F0(0x2000);
-        func_002D0698(0x2000);
-        func_002D0750(0x2000);
+        op_oef2_tex_clut_cue_multi(D_01B004EC, 0, 1000, 0x2000);
+        op_oef2_tex_clut_cue_trans(0x2000);
+        op_oef2_tex_clut_ovl_trans(0x2000);
+        op_oef2_tex_clut_ovl_clear(0x2000);
         func_01B0CA58(D_01B0A8D0);
         func_01B0CA58(D_01B0A7C0);
         func_01B0CA58(D_01B0AAF0);

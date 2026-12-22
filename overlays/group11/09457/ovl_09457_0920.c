@@ -74,7 +74,7 @@ int ovl_09457_0920(void)
         float f20 = 0.2f;
         P8HitSound *hit;
 
-        f20 = func_002B3DF8(f20) * f20 + f20;
+        f20 = op_random_p(f20) * f20 + f20;
         if (fn_ovl_1ab0(id) == 0) {
             fn_ovl_3a90(mgr, ctx, 0, delay, 20, g_ovl_dat_4050, f20);
             fn_ovl_1170(id, &ctx->trans.v.x, 7);

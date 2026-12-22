@@ -12,7 +12,7 @@ void ovl_09304_5938(P8Task *t)
     if (o->trail.steps > 0) {
         float s;
         o->trail.steps = (int)((float)o->trail.steps * 0.5f);
-        func_002DD128(mat);
+        sceVu0UnitMatrix(mat);
         s = o->trailScale;
         mat[10] = s;
         mat[5] = s;

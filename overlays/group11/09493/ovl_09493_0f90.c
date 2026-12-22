@@ -26,7 +26,7 @@ void ovl_09493_0f90(void)
 
     func_01B026F8(-1, s0->fF70, 0);
     s0->f5710 = func_01B025D0(-1);
-    s0->w572C = func_001BBCF8(D_01B08D58, func_01B024A8(0));
+    s0->w572C = MsGetDamageLimit(D_01B08D58, func_01B024A8(0));
     s0->w5728 = -1;
     s0->w5730 = 0;
     D_01B08E1C = 1;

@@ -501,7 +501,7 @@ void MsAtelChrInfoOne(int arg, int kind, float *out) {
     case 1:
     case 8:
     case 9:
-        func_00142FF0(id, &v[0], &v[1], &v[2]);
+        Atel_GetEventActorPos(id, &v[0], &v[1], &v[2]);
         break;
     case 2:
         v[0] = AtelGetRotYawFromID(id);

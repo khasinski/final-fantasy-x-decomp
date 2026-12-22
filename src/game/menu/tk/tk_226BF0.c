@@ -56,7 +56,7 @@ void TkMn2DrawValueSR(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226D88(int a, int b, int c)
+void TkMn2DrawShapeByKind(int a, int b, int c)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
@@ -72,7 +72,7 @@ void func_00226D88(int a, int b, int c)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_00226E10(int a, int b, int c)
+void TkMn2DrawShapeXY(int a, int b, int c)
 {
     CmdRec *p = g_TkMn2DrawCursor;
     u32 n;
@@ -110,7 +110,7 @@ void TkMn2DrawCommonPlateR(FlagRec *a)
     u32 n;
 
     g_TkMn2DrawCursor = p + 1;
-    g_TkMn2DrawCursor = TOMkpShapeLeftRight(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
+    g_TkMn2DrawCursor = TOAdpShapeLeftRight(p + 1, a->x10, a->x14, a->rect[0], a->rect[1], a->rect[2], a->x08, a->x0C);
     n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
     p->b3 = 0x10;
     p->b2 = 0;
@@ -154,7 +154,7 @@ void TkMn2DrawWeaponName(int a, int b, int c, int d)
     p->wC = 0x50000000 | (n - 1);
 }
 
-void func_002270F8(int a, int b, int c)
+void TkMn2DrawHandCursor(int a, int b, int c)
 {
     CmdRec *p;
     u32 n;
@@ -162,7 +162,7 @@ void func_002270F8(int a, int b, int c)
     if (!(TkMenuGetFrameCount() & 2) || c == 0) {
         p = g_TkMn2DrawCursor;
         g_TkMn2DrawCursor = p + 1;
-        g_TkMn2DrawCursor = func_001FE578(p + 1, 0, a, b);
+        g_TkMn2DrawCursor = TOAdpShapeCursorId45Id9(p + 1, 0, a, b);
         n = ((u32)((u8 *)g_TkMn2DrawCursor - (u8 *)p) + 15) >> 4;
         p->b3 = 0x10;
         p->b2 = 0;
@@ -177,8 +177,8 @@ void TkMn2DrawStatusPlate(int x, int y, int w, int h, int id, int e, int k)
 {
     u8 *s = (u8 *)MsGetSavePlayerPtr(id); /* DEBT(CAST): byte table view of the party slot */
 
-    func_00226D88(x, y, 0x10);
-    func_00226E10(x + w + 0x58, y + h, 0x10A);
+    TkMn2DrawShapeByKind(x, y, 0x10);
+    TkMn2DrawShapeXY(x + w + 0x58, y + h, 0x10A);
     TkMn2DrawMesL(x + 0x1D, y + 1, TOMenuGetStatusMes(e), 0);
     TkMn2DrawValueMR(x + 0xD3, y + 6, s[k], 0);
 }
@@ -249,7 +249,7 @@ void TkMn2SeqStartScene(const void *name) { TOSeqStartScene(1, name); }
 
 void TkMn2SeqStopScene(const void *name) { TOSeqStopScene(1, name); }
 
-void func_002274A0(int y, int h, int mode, int ratio)
+void TkMn2DrawScissorWipeY(int y, int h, int mode, int ratio)
 {
     int y1;
     int h1;
@@ -362,9 +362,9 @@ void TkMn2ItemRequireWindow(int x, int y, int id, int cost, int unused)
     TkMn2DrawCommonWindow(&plate);
     px = x + g_TkMn2SummonReqCellOfs[0];
     py = y + g_TkMn2SummonReqCellOfs[1];
-    func_00226D88(px, py, 8);
-    func_00226E10(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
-    func_00226E10(x + g_TkMn2SummonReqIconOfs[0] + 0x10, y + g_TkMn2SummonReqIconOfs[1], 0xFF);
+    TkMn2DrawShapeByKind(px, py, 8);
+    TkMn2DrawShapeXY(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    TkMn2DrawShapeXY(x + g_TkMn2SummonReqIconOfs[0] + 0x10, y + g_TkMn2SummonReqIconOfs[1], 0xFF);
     px = x + g_TkMn2SummonReqCellOfs[0];
     py = y + g_TkMn2SummonReqCellOfs[1];
     if (id >= 0) {
@@ -400,18 +400,18 @@ void TkMn2ItemRequireWindow2(int x, int y, int id, int cost)
     plate.rect[0] = x;
     plate.rect[1] = y;
     TkMn2DrawCommonWindow(&plate);
-    func_00226210(plate.rect[0] - g_TkMn2KaizouReqFrameOfs[0], plate.rect[1] - g_TkMn2KaizouReqFrameOfs[1], 8);
-    func_00226210(plate.rect[0] + g_TkMn2KaizouReqMojiPlate4Rect[0] - g_TkMn2KaizouItemPlate.rect[0],
+    TkMn2DrawSheetCellPlate(plate.rect[0] - g_TkMn2KaizouReqFrameOfs[0], plate.rect[1] - g_TkMn2KaizouReqFrameOfs[1], 8);
+    TkMn2DrawSheetCellPlate(plate.rect[0] + g_TkMn2KaizouReqMojiPlate4Rect[0] - g_TkMn2KaizouItemPlate.rect[0],
                   plate.rect[1] + g_TkMn2KaizouReqMojiPlate4Rect[1] - g_TkMn2KaizouItemPlate.rect[1], 9);
     px = x + g_TkMn2KaizouReqItemOfs[0];
     py = y + g_TkMn2KaizouReqItemOfs[1];
-    func_00226E10(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0x10B);
+    TkMn2DrawShapeXY(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0x10B);
     {
         int ox = g_TkMn2KaizouItemPlate.rect[0] - 0x10;
         px = (x + g_TkMn2KaizouReqIconOfs[0]) - ox;
         py = (y + g_TkMn2KaizouReqIconOfs[1]) - g_TkMn2KaizouItemPlate.rect[1];
     }
-    func_00226E10(px, py, 0xFF);
+    TkMn2DrawShapeXY(px, py, 0xFF);
     if (id >= 0) {
         int val = MsGetSaveItemNum(id);
         register int one __asm__("$17") = 1;

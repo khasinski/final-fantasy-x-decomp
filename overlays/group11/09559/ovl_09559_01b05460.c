@@ -16,8 +16,8 @@ void func_01B05460(SceneActor *a0, int a1, float *a2, u16 a3, u16 a4, float f12)
     for (i = 0; i < a1; i++, a0++) {
         u16 ang = a3 + (i * 0x10000) / a1;
         a0->rotY = ang + a4;
-        a0->position.pos[0] = a2[0] + D_004F4610[((u16)(ang + 0x4000)) >> 4] * f12;
-        a0->position.pos[2] = a2[2] + D_004F4610[ang >> 4] * f12;
+        a0->position.pos[0] = a2[0] + eff_sin_t[((u16)(ang + 0x4000)) >> 4] * f12;
+        a0->position.pos[2] = a2[2] + eff_sin_t[ang >> 4] * f12;
         a0->position.pos[1] = a2[1];
         a0->position.pos[3] = 1.0f;
     }

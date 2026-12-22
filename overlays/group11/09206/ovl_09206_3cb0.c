@@ -31,12 +31,12 @@ void func_01B039F8(void)
     h = func_01B063B0(0x3011);
     s->pC4 = h;
     s->b15 = 0x20;
-    func_00110648(h, 0);
+    Ch_EnClip(h, 0);
 
     h = func_01B063B0(0x3013);
     s->pC8 = h;
     s->b16 = 0x21;
-    func_00110648(h, 0);
+    Ch_EnClip(h, 0);
 
     s->w04 = 3;
     func_01B03688();

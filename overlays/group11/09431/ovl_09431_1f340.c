@@ -70,7 +70,7 @@ static __inline__ void update_ring_samples(Visit_09431 *ctx)
             request.node = ring;
             request.count = 4;
             func_01B1F680(&request);
-            func_002DD068(step, ring->velocity, 1.0f / request.count);
+            sceVu0ScaleVector(step, ring->velocity, 1.0f / request.count);
             delta[0] = ring->spin[0] / request.count;
             delta[1] = ring->spin[1] / request.count;
             delta[2] = ring->spin[2] / request.count;
@@ -80,12 +80,12 @@ static __inline__ void update_ring_samples(Visit_09431 *ctx)
                 point[3] = 1.0f;
                 point[2] = 0.0f;
                 D_01B19C80(matrix, ring->rotation);
-                func_002DD0B0(matrix + 12, ring->position);
-                func_002DCE38(matrix, ring->source + 0xA0, matrix);
-                func_002DCE08(point, matrix, point);
+                sceVu0CopyVector(matrix + 12, ring->position);
+                sceVu0MulMatrix(matrix, ring->source + 0xA0, matrix);
+                sceVu0ApplyMatrix(point, matrix, point);
                 point[1] = D_01B00738;
                 point[3] = ring->alpha;
-                func_002DD0B0(request.samples[i], point);
+                sceVu0CopyVector(request.samples[i], point);
                 ring->position[0] += step[0];
                 ring->position[1] += step[1];
                 ring->position[2] += step[2];

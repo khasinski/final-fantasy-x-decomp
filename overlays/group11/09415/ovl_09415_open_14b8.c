@@ -13,8 +13,8 @@ int func_01B014B8(Slot80 *p)
     int idx = p - D_01B008F0;
 
     func_01B01CA8(D_01B02928, D_01B00594);
-    D_006A3924 = &D_01B005B8;
-    func_00267658(p, 0x1000, D_01B005B0->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B005B8;
+    _pppStartPart(p, 0x1000, D_01B005B0->parts[0], 1);
     if (idx == 0) {
         p->pose.position.x = -102.213264f;
         p->pose.position.y = -120.44088f;

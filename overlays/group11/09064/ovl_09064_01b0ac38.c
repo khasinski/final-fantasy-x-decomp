@@ -2,11 +2,11 @@
 
 extern int D_01B0A7B4;
 extern int D_01B00350;
-extern short func_00219F40(void);
+extern short TOBtlLibraGetState(void);
 
 int func_01B0AC38(void)
 {
-    int r = func_00219F40();
+    int r = TOBtlLibraGetState();
     D_01B0A7B4 = r;
     if (r == 5) {
         D_01B00350 = 1;

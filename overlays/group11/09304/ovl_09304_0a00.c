@@ -82,26 +82,26 @@ int func_01B00A00(void)
     proj = g_proj_5a00;
     func_01B049A0(vec40, v50, vec);
 
-    func_002DD128(mtx);
-    func_002DD318(mtx, mtx, vec40[1]);
+    sceVu0UnitMatrix(mtx);
+    sceVu0RotMatrixY(mtx, mtx, vec40[1]);
 
     tbl = g_tbl_0558;
     for (i = 0; i < 5; i++, proj++, tbl++) {
         s32 val = *tbl + 0x14;
 
         func_01B03C70(mgr, &proj->object, 2, val, 0, 0, 0.01f);
-        func_002DD0B0(proj->object.trans.f, vec);
+        sceVu0CopyVector(proj->object.trans.f, vec);
 
-        vec60[0] = func_002B3DB0(1.0f);
-        vec60[1] = func_002B3DB0(2.2f);
+        vec60[0] = op_random(1.0f);
+        vec60[1] = op_random(2.2f);
         vec60[2] = -2.0f;
         vec60[3] = 1.0f;
-        func_002DCE08(vec60, mtx, vec60);
+        sceVu0ApplyMatrix(vec60, mtx, vec60);
         vec60[3] = 0.0f;
 
-        func_002DD020(proj->object.trans.f, proj->object.trans.f, vec60);
-        func_002DD0B0(proj->target, v50);
-        func_002DD020(proj->target, proj->target, vec60);
+        sceVu0AddVector(proj->object.trans.f, proj->object.trans.f, vec60);
+        sceVu0CopyVector(proj->target, v50);
+        sceVu0AddVector(proj->target, proj->target, vec60);
 
         proj->index = i;
         proj->manager = &g_mgr_7258;

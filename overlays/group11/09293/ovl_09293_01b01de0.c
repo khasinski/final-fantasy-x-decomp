@@ -102,7 +102,7 @@ void func_01B01EA0(Ovl09293Sub *a0)
         pos[3] = 1.0f;
         func_01B02C60(-1, 0x45, pos, p->position);
         p->velocity[0] = p->velocity[1] = p->velocity[2] = 0.0f;
-        p->angle = func_002B3DB0(3.1415927f);
+        p->angle = op_random(3.1415927f);
         p->scale = 0.5f;
         p->life = 0x20;
         p->colorDuration = 0;
@@ -120,14 +120,14 @@ void func_01B01EA0(Ovl09293Sub *a0)
                 i++;
                 func_01B064A8(p, func_002B49A0(D_01B0D520, 9, 1));
                 pos[0] = 1200.0f;
-                pos[1] = func_002B3DB0(500.0f);
-                pos[2] = func_002B3DB0(500.0f);
+                pos[1] = op_random(500.0f);
+                pos[2] = op_random(500.0f);
                 pos[3] = 1.0f;
                 func_01B02C60(-1, 0x45, pos, p->position);
-                p->velocity[0] = func_002B3DB0(0.3f);
-                p->velocity[1] = func_002B3DB0(0.3f);
-                p->velocity[2] = func_002B3DB0(0.3f);
-                p->angle = func_002B3DB0(3.1415927f);
+                p->velocity[0] = op_random(0.3f);
+                p->velocity[1] = op_random(0.3f);
+                p->velocity[2] = op_random(0.3f);
+                p->angle = op_random(3.1415927f);
                 p->scale = 0.1f;
                 p->life = c20;
                 p->colorDuration = 0;
@@ -215,7 +215,7 @@ int func_01B022A8(void)
     for (i = 0; i < 6; i++, p++) {
         if (p->w30 == 0) {
             if (--p->w28 == 0) {
-                p->f24 = func_002B3DF8(20.0f) + 20.0f;
+                p->f24 = op_random_p(20.0f) + 20.0f;
                 p->w28 = p->w2C = func_002EFD78() % 21 + 20;
                 if (D_01B0818C == 1) {
                     p->w30 = 1;

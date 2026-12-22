@@ -53,7 +53,7 @@ void ovl_09311_20a0(void *arg0, void *arg1)
     }
     {
         Ovl65C0_09311 *s0 = &D_01B065C0;
-        func_002DD128(m0);
+        sceVu0UnitMatrix(m0);
         m0[2][2] = D_01B06710;
         m0[1][1] = D_01B06710;
         m0[0][0] = D_01B06710;
@@ -68,10 +68,10 @@ void ovl_09311_20a0(void *arg0, void *arg1)
     func_01B03E40(m1, p_m2);
     wrap_angle(&D_01B06714, 3.1415927f / 50.0f);
     wrap_angle(&D_01B06718, 3.1415927f / 40.0f);
-    func_002DD128(m3);
-    func_002DCE38(m3, p_m2, m3);
-    func_002DD270(m3, m3, D_01B06714);
-    func_002DD318(m3, m3, D_01B06718);
+    sceVu0UnitMatrix(m3);
+    sceVu0MulMatrix(m3, p_m2, m3);
+    sceVu0RotMatrixX(m3, m3, D_01B06714);
+    sceVu0RotMatrixY(m3, m3, D_01B06718);
     m3[3][0] = 0.0f;
     m3[3][1] = 0.0f;
     m3[3][2] = 0.0f;

@@ -40,7 +40,6 @@ func_00103358	Ch_ElemRemapping	ffxsym	agent-pc	high	pc@0x826980 adds delta to sl
 func_001033A0	Ch_MemMove	switch	xport	high	sw@7100410460 via bridge steam callgraph(medium); steam@82703c callgraph+bridge agrees
 func_00103628	Ch_MemMove_Over	switch	xport	high	sw@7100410720 via bridge steam callgraph(high); steam@8272e0 callgraph+bridge agrees
 func_00103660	Ch_InitAll	switch	strings	high	sw@7100410750 strs=1/1 score=1.00 e.g.'/ffx/proj2/chr/common/%s.tbl'; steam@826f20 strings agrees
-func_00103788	Ch_DrawMainEffect	switch	order	low	DUPNAME also func_00295CF8; sw@7100410af0 gap=1 size=0.43 struct=1
 func_001037E8	Ch_FunctionHistoryInit	ffxsym	agent-pc	high	pc@0x826a40 clears history index and 0x7f entry flags
 func_00103828	Ch_FunctionHistoryDump	switch	xport	high	sw@7100410b60 via steam callgraph(high); steam@826a60 xport agrees
 func_00103878	Ch_FunctionHistoryPush	ps2	agent-review	high	name checked against the C body; stores ra and arg into 128-entry ring history
@@ -604,7 +603,6 @@ func_00118098	Sg_SetFocus	switch	xport	high	sw@710042aeb0 via steam callgraph(hi
 func_001180F0	Sg_ToggleEnableFocus	ps2	agent-review	high	name checked against the C body; flips focus enable, re-sets both focus values (PC Sg_ToggleFocus)
 func_00118150	Sg_FocusReset	ffxsym	agent-pc	high	pc@0x82ccf0 SetFocus(0,0x10000),(1,0x20000),EnFocus(0)
 func_00118180	Sg_InitFilter	switch	xport	high	sw@710042af80 via steam callgraph(high); steam@82cdd0 callgraph agrees
-func_001181B8	graphicSetFocusZ	steam	callgraph	low	steam@6432a0 votes=1 struct=1 size=0.35 strs=0
 func_00118308	Sg_DrawFilterQuad	ffxsym	agent-pc	high	pc@0x82bb90 510x414 quad of draw buffer, blend 0x40, called by DrawFilter
 func_00118470	Sg_DrawFilter	ffxsym	agent-pc	high	pc@0x82c0c0 5 fade slots to quads per frame
 func_001188B8	Sg_DebugFill	switch	xport	high	sw@710042b780 via bridge steam callgraph(high); steam@82bfe0 callgraph+bridge agrees
@@ -817,7 +815,6 @@ func_0011F990	Sg_CaptureEnable_Kari	ffxsym	agent-pc	high	pc@0x83a4f0 (mode,on): 
 func_0011FA30	Sg_CaptureEnable_KariOn	ffxsym	agent-pc	high	pc@0x83a580 (mode): capture on with flags set
 func_0011FAA8	Sg_CaptureEnable_KariOff	ps2	agent-review	high	name checked against the C body; clears capture enable flag; Switch name
 func_0011FAB8	Sg_Capture	switch	strings	high	sw@7100434ff0 strs=4/4 score=4.00 e.g.'/ffx/proj/proj/capture/%s/%d_%02d%02d%02'; steam@83a2f0 strings agrees
-func_0011FC58	Sg_TkFullScreenAnti	switch	order	low	sw@71004351f0 gap=2 size=0.73 struct=0
 func_0011FCE8	Sg_ToggleEnableTkAnti	ffxsym	agent-pc	high	pc@0x83b100 flips TkAnti switch with &1; debug menu toggle; was Sg_SetEnableTkAnti (low)
 func_0011FD18	Sg_SetTkAntiXYB	switch	xport	high	sw@71004352a0 via steam callgraph(high); steam@83b190 xport agrees
 func_0011FD38	Sg_GetTkAntiXYB	ffxsym	agent-pc	high	pc@0x83adf0 reads three globals X,Y,B written by Sg_SetTkAntiXYB
@@ -951,10 +948,7 @@ func_001259B8	TkSqsLoadInfo	ps2	agent-review	high	name checked against the C bod
 func_00125A90	TkInitSoundData	ps2	agent-review	high	sound start-up steps with a log line each; caller TkInit
 func_00125B40	TkRefreshHDDMode	switch	xport	high	sw@7100490210 via steam callgraph(high); steam@88e8a0 xport agrees
 func_00125BB8	TkInitSaveWork	switch	xport	high	sw@71004902e0 via steam callgraph(high); steam@88deb0 callgraph agrees
-func_00125D60	Math_SinLookup	ffxsym	agent-pc	high	pc@0x88e730 u16 table[x/64]
-func_00125D90	Math_CosLookup	ffxsym	agent-pc	high	pc@0x88e750 table[(0x1000-a)/64]
 func_00125E20	TkLoadVibrate	ffxsym	agent-review	high	name checked against the C body; pc@0x88e610 CD file (0x18,8) read into rumble bank
-func_00125E40	TkInit	steam	strings	low	DUPNAME also func_00125638; steam@88d680 strs=1/12 score=1.00 e.g.'/ffx/proj/sound/us'
 func_00126118	Native_100a_Echo	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_100a_Echo
 func_00126138	Native_100b_ShiftLeft15	ffxsym	agent-review	high	slot 3 of 0x100b in the ROM table; same id as FFX.exe
 func_00126158	Native_100c_FloatToFixed15	ps2	agent-review	high	slot 3 of 0x100c in the ROM table; named from the code
@@ -1325,18 +1319,6 @@ func_0012EEF0	Native_0135_GetGil	ffxsym	agent-review	high	slot 3 of 0x0135 in th
 func_0012EF10	Native_0136_GiveGil	ffxsym	agent-review	high	slot 3 of 0x0136 in the ROM table; same id as FFX.exe
 func_0012EF40	Native_0137_PayGil	ffxsym	agent-review	high	slot 3 of 0x0137 in the ROM table; same id as FFX.exe
 func_0012EF70	Native_0138_SetGil	ffxsym	agent-review	high	slot 3 of 0x0138 in the ROM table; same id as FFX.exe
-func_0012F268	Native_0139_MsgChoice	ffxsym	agent-review	high	slot 0 of 0x0139 in the ROM table; same id as FFX.exe
-func_0012F270	Native_0139_MsgChoice_Poll	ffxsym	agent-review	high	slot 1 of 0x0139 in the ROM table; same id as FFX.exe
-func_0012F290	Native_0139_MsgChoice_Result	ffxsym	agent-review	high	slot 3 of 0x0139 in the ROM table; same id as FFX.exe
-func_0012F2B0	Native_013a_MsgChoiceEx	ffxsym	agent-review	high	slot 0 of 0x013a in the ROM table; same id as FFX.exe
-func_0012F2B8	Native_013a_MsgChoiceEx_Poll	ffxsym	agent-review	high	slot 1 of 0x013a in the ROM table; same id as FFX.exe
-func_0012F2D8	Native_013a_MsgChoiceEx_Result	ffxsym	agent-review	high	slot 3 of 0x013a in the ROM table; same id as FFX.exe
-func_0012F540	Native_013b_MsgShowWait	ffxsym	agent-review	high	slot 0 of 0x013b in the ROM table; same id as FFX.exe
-func_0012F548	Native_013b_MsgShowWait_Poll	ffxsym	agent-review	high	slot 1 of 0x013b in the ROM table; same id as FFX.exe
-func_0012F568	Native_013b_MsgShowWait_Result	ffxsym	agent-review	high	slot 3 of 0x013b in the ROM table; same id as FFX.exe
-func_0012F588	Native_013c_MsgShowWaitEx	ffxsym	agent-review	high	slot 0 of 0x013c in the ROM table; same id as FFX.exe
-func_0012F590	Native_013c_MsgShowWaitEx_Poll	ffxsym	agent-review	high	slot 1 of 0x013c in the ROM table; same id as FFX.exe
-func_0012F5B0	Native_013c_MsgShowWaitEx_Result	ffxsym	agent-review	high	slot 3 of 0x013c in the ROM table; same id as FFX.exe
 func_0012F5D0	Native_013d_SndTransSepGroup	ffxsym	agent-pc	high	pc@0x8561b0 start: group arg, phase 0, delay 2
 func_0012F608	Native_013d_SndTransSepGroup_Poll	ffxsym	agent-pc	high	pc@0x856300 poll: AtelSndTransSepSPKDataGroup then SndStandbySepWave
 func_0012F788	Native_013f_MacroDicText	ffxsym	agent-review	high	slot 3 of 0x013f in the ROM table; same id as FFX.exe
@@ -1551,7 +1533,6 @@ func_00135510	Native_023a_SetDolby	ffxsym	agent-pc	high	pc@0x856250 AtelSetDolby
 func_00135538	Native_023d_SetStartGame	ps2	agent-review	high	slot 3 of 0x023d in the ROM table; named from the code
 func_00135568	Native_023e_SepLock	ffxsym	agent-pc	high	pc@0x856640 SndSepLock(pop), returns v
 func_001355D8	Native_0240_SetWeaponInvisible	ffxsym	agent-pc	high	pc@0x8568d0 MsChangeWeaponInvisible(b, on!=0)
-func_00135690	Native_024d_CtrlSetField210Bit6	ffxsym	agent-pc	high	pc@0x856dc0 ctrl +0x210 bit 6 = on
 func_001356E0	Native_0242_GetHddStatus	ffxsym	agent-review	high	slot 3 of 0x0242 in the ROM table; same id as FFX.exe
 func_00135720	Native_0244_ChrFieldModeUpdate	ps2	agent-review	high	slot 3 of 0x0244 in the ROM table; named from the code
 func_001357E0	Native_024a_SetHddConfig	ffxsym	agent-pc	high	pc@0x857cb0 save menu bit 13 = on, TkRefreshHDD
@@ -1692,7 +1673,6 @@ func_00138638	AtelGetBindMaskStatus	ffxsym	agent-review	high	name checked agains
 func_00138648	Atel_SetBindMask	ffxsym	agent-pc	high	pc@0x86f460 (n<0x200) sets bit n of bind mask, recomputes union
 func_001386A0	Atel_ClearBindMask	ffxsym	agent-pc	high	pc@0x863650 (n<0x200) clears bit n of bind mask, recomputes union
 func_00138700	AtelAllClearBindMask	ffxsym	agent-pc	high	pc@0x860f50 zeroes all 16 mask words and recomputes union
-func_00138738	TkMenuLinkFunc	switch	order	low	sw@710045fe50 gap=2 size=0.73 struct=0
 func_001387C0	AtelGetVersion	ffxsym	agent-review	high	name checked against the C body; pc@0x86c890 returns build date/version string pointer
 func_001387D0	AtelRegistBattleEndMovieFadeout	ffxsym	agent-review	high	name checked against the C body; pc@0x86e840 stores three words consumed by battle end code
 func_001387F0	AtelClearSepQueue	ps2	agent-review	high	name checked against the C body; zeroes queued separate count; PC Atel_FadeOutQueuedSeps resets same
@@ -1808,7 +1788,6 @@ func_0013ABD8	AtelGetCurrentActorTotal	switch	xport	high	sw@7100462340 via steam
 func_0013AC00	AtelClearBasicWorkCache	ps2	agent-review	high	name checked against the C body; zeroes cached actor pointer of AtelGetBasicWork
 func_0013AC10	AtelGetBasicWork	switch	xport	high	sw@7100461be0 via steam callgraph(high); steam@86a7c0 xport agrees
 func_0013ADA0	AtelGetRealVarAdrs	switch	xport	high	sw@7100462370 via steam callgraph(high); steam@86c270 xport agrees
-func_0013AF90	atelGetRequestlevelWork	switch	order	low	sw@7100462580 gap=2 size=0.78 struct=0
 func_0013B008	AtelGetPartyWorker	ffxsym	agent-pc	high	pc@0x86a5e0 slot>=3 -> -1, party member slot to actor index; was AtelGetActorIndex (medium)
 func_0013B070	AtelGetBindPCFromID	switch	xport	high	sw@7100462690 via steam callgraph(high); steam@86ad90 callgraph agrees
 func_0013B098	AtelGetHideStatus	ps2	agent-review	high	name checked against the C body; returns actor saved hide event; pair of FromID getter
@@ -2416,7 +2395,6 @@ func_00150710	Native_4043_SetShadowDir	ffxsym	agent-pc	high	script native handle
 func_00150770	Native_4044_DropThree	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_4044_DropThree
 func_001507C0	Native_4045_PlayerSetDiving	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_4045_PlayerSetDiving
 func_001507E8	Native_4046_SetShadowSemi	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_4046_SetShadowSemi
-func_00150810	Native_5000_ChrSetMotion	ffxsym	agent-review	high	slot 3 of 0x5000 in the ROM table; same id as FFX.exe
 func_00150838	Native_5002_ChrSetSequence	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_5002_ChrSetSequence
 func_00150860	Native_5003_ChrWaitMotion	ffxsym	agent-review	high	slot 0 of 0x5003 in the ROM table; same id as FFX.exe
 func_00150868	Native_5003_ChrWaitMotion_Poll	ffxsym	agent-review	high	slot 1 of 0x5003 in the ROM table; same id as FFX.exe
@@ -2440,7 +2418,6 @@ func_00150F08	Native_5016_ChrSetOffset	ffxsym	agent-review	high	slot 3 of 0x5016
 func_00151000	Native_5018_ChrSetMotionSpeed	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_5018_ChrSetMotionSpeed
 func_00151060	Native_5019_ChrPlayMotionMarks	ps2	agent-review	high	slot 3 of 0x5019 in the ROM table; named from the code
 func_00151088	Native_501a_ChrPlayMotion	ffxsym	agent-review	high	slot 3 of 0x501a in the ROM table; same id as FFX.exe
-func_001510B0	Native_501b_ChrSetMotion	ffxsym	agent-review	high	slot 3 of 0x501b in the ROM table; same id as FFX.exe
 func_001510D8	Native_501d_ChrSetSequence	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_501d_ChrSetSequence
 func_00151100	Native_501e_ChrWaitMotion	ffxsym	agent-review	high	slot 0 of 0x501e in the ROM table; same id as FFX.exe
 func_00151108	Native_501e_ChrWaitMotion_Poll	ffxsym	agent-review	high	slot 1 of 0x501e in the ROM table; same id as FFX.exe
@@ -2478,8 +2455,6 @@ func_00151E10	Native_503c_ChrDisposeMgrp	ffxsym	agent-pc	high	script native hand
 func_00151E38	Native_503d_ChrDisposeData	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_503d_ChrDisposeData
 func_00151E68	Native_503e_ChrDisposeData	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_503e_ChrDisposeData
 func_00151EC8	Native_503f_ChrSetSequence	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_503f_ChrSetSequence
-func_00151F18	Native_5040_ChrSetMotion2	ffxsym	agent-review	high	slot 3 of 0x5040 in the ROM table; same id as FFX.exe
-func_00151F68	chMotionSetLow_	switch	xport	medium	sw@710044ab30 via bridge steam callgraph(medium); steam@a7aae0 callgraph+bridge agrees
 func_001520E8	Native_5041_ChrPlayMotionMarks	ps2	agent-review	high	slot 3 of 0x5041 in the ROM table; named from the code
 func_00152110	Native_5042_ChrPlayMotion2	ffxsym	agent-review	high	slot 3 of 0x5042 in the ROM table; same id as FFX.exe
 func_00152138	Native_5043_ChrPlayMarksOf	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_5043_ChrPlayMarksOf
@@ -2825,8 +2800,6 @@ func_001661A8	hdd_set_pass_names	ffxsym	agent-pc	high	pc@0x777940 writes ffxpass
 func_00166218	get_hdd_name	switch	xport	high	sw@71003331e0 via steam strings(high); steam@777fb0 strings agrees
 func_00166298	hdd_ModeToString	ps2	agent-review	high	name checked against the C body; formats mode bits into s/r/w/x/- string
 func_00166390	hdd_mount_flg_get	ffxsym	agent-pc	high	pc@0x779560 returns mounted flag set by hdd_mount/unmount; fh v3
-func_001663A0	hdd_mount	switch	agent-review	high	sw@7100333270 strs=5/5 score=2.71 e.g.'hdd_mount_out_err'; steam@779580 strings agrees
-func_00166458	hdd_unmount	switch	agent-review	high	sw@7100333420 via steam strings(high); steam@779820 strings agrees
 func_001664D8	hd_file_read	ffxsym	agent-review	high	pc@0x7783f0 open/lseek64/lseek/ioctl wait/read/close; Switch callee match 0.88
 func_00166670	hd_file_read_th	switch	xport	high	sw@7100333680 via bridge steam callgraph(high); steam@778700 callgraph+bridge agrees
 func_001667B8	hd_file_read_ex_th_main	ffxsym	agent-review	high	name checked against the C body; pc@0x778550 queues path/buf/size/offset, signals BG thread, waits; callee match
@@ -3389,9 +3362,6 @@ func_0017A978	yiStrToUpper	ps2	agent-review	high	name checked against the C body
 func_0017A9C0	yiObjInit	ffxsym	agent-pc	high	pc@0x90ff40 clears object, GS tag 0x6C040014, identity matrix
 func_0017AB10	yiCopyVec4	ps2	agent-review	high	name checked against the C body; copies four floats
 func_0017ADF8	yiObjLoad	ffxsym	agent-pc	high	pc@0x90edb0 record to object fields +0x80..., loader caller
-func_0017AE98	yiObjSave	ffxsym	agent-review	high	pc@0x90ee60 object fields to 0x40-byte record, saver caller
-func_0017AF38	yiCameraLoad	ffxsym	agent-pc	high	pc@0x90ef10 u16s and three vectors into camera node, loader
-func_0017AFB0	yiCameraSave	ps2	agent-review	high	name checked against the C body; inverse of yiCameraLoad, saver caller
 func_0017B028	yiFogLoad	ffxsym	agent-review	high	name checked against the C body; pc@0x90f090 chunk 4 record to render fog fields
 func_0017B0D0	yiFogSave	ps2	agent-review	high	name checked against the C body; inverse of yiFogLoad, chunk 4 in saver
 func_0017B270	yiLoadMatrixChunk	ffxsym	agent-pc	high	pc@0x90ed10 count + 16x4 floats from chunk to render
@@ -3426,7 +3396,6 @@ func_0017EA28	yiImage_ResetEntry	ps2	agent-review	high	name checked against the 
 func_0017EA60	yiLog2Ceil16	ffxsym	agent-pc	high	pc@0x917430 index of only set bit else highest+1, -1 none
 func_0017EAB0	yiIsPow2	ffxsym	agent-pc	high	pc@0x9173e0 1 when at most one of low 16 bits set
 func_0017EB28	yiImage_BuildTexRegs	ps2	agent-review	high	builds tex0/regionRepeat/regionClamp registers
-func_0017EDC8	yiImageRman_entry	switch	agent-review	high	sw@710053c930 strs=3/3 score=2.00 e.g."GSmem overflow.(%dx%d)'%s'"; steam@9175f0 strings+bridge agrees
 func_0017F148	yiPow2Ceil	ffxsym	agent-pc	high	pc@0x917460 smallest 1<<k (k<16) >= n else 0
 func_0017F180	yiImageRman_foecrentry	switch	strings	high	sw@710053d0c0 strs=3/3 score=2.00 e.g.'Invalid color mode'; steam@9178e0 strings+bridge agrees
 func_0017F448	yiImageRectFree	ffxsym	agent-pc	high	pc@0x917490 rect inside page, pow2 aligned, overlaps no list image
@@ -3539,9 +3508,7 @@ func_0018DA60	Native_8020_MapPartAnimOn	ffxsym	agent-pc	high	script native handl
 func_0018DA88	Native_8021_MapPartAnimOff	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_8021_MapPartAnimOff
 func_0018DAB0	Native_8022_MapPartAnimMode	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_8022_MapPartAnimMode
 func_0018DB10	Native_8023_BgSetScrOffset	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_8023_BgSetScrOffset
-func_0018DB90	Native_8025_SceneGetBC	ffxsym	agent-review	high	slot 2 of 0x8025 in the ROM table; same id as FFX.exe
 func_0018DC80	Native_8028_BgSetScrBank	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_8028_BgSetScrBank
-func_0018DCA8	Native_8029_SceneGetAC	ffxsym	agent-review	high	slot 2 of 0x8029 in the ROM table; same id as FFX.exe
 func_0018DD60	Native_802b_SceneWaveDCStop	ps2	agent-review	high	slot 3 of 0x802b in the ROM table; named from the code
 func_0018DDC0	Native_802e_MapPartAnimRate	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_802e_MapPartAnimRate
 func_0018DE20	Native_802f_MapPartLastFrame	ffxsym	agent-pc	high	script native handler, same id and slot as FFX.exe Native_802f_MapPartLastFrame
@@ -3850,7 +3817,6 @@ func_0019B498	rcbgFPm173Init	ffxsym	agent-pc	high	pc@0x922b70 clears, type 0x200
 func_0019B4F0	rcbgFPm173Proc000	switch	callgraph	medium	sw@7100553060 votes=2 struct=2 size=0.59 strs=0; steam@922be0(unnamed)
 func_0019B5A8	rcbgFPm173ProcJect	switch	callgraph	high	sw@7100553190 votes=3 struct=3 size=0.69 strs=0; steam@922c50(unnamed)
 func_0019B670	rcbgFPm173ProcKonjyo	switch	callgraph	high	sw@71005532b0 votes=2 struct=2 size=0.93 strs=0; steam@922e60(unnamed)
-func_0019B6F0	rcbgFPm173ProcSphere	switch	order	medium	sw@7100553320 gap=1 size=0.59 struct=1; steam@922eb0(unnamed)
 func_0019B748	rcbgFPm173ProcKieru	switch	xport	high	sw@71005533b0 via bridge steam callgraph(high); steam@922dc0 callgraph+bridge agrees
 func_0019B810	rcbgFPm173Start	ffxsym	agent-pc	high	pc@0x922ef0 chr handles from ids, state, time 0
 func_0019B878	rcbgFPm173End	ffxsym	agent-review	high	name checked against the C body; pc@0x922b50 tiny setter done=1
@@ -3890,10 +3856,8 @@ func_0019C428	Yn_MapPartAnimeOn	ffxsym	agent-pc	high	pc@0x919f90 anim flags set 
 func_0019C490	Yn_MapPartAnimeOff	ffxsym	agent-pc	high	pc@0x919f40 anim flags clear bit1; native 8021
 func_0019C500	Yn_MapPartAnimeSetMode	ffxsym	agent-pc	high	pc@0x919fe0 anim flags mask 0xf00 or v; native 8022
 func_0019C580	Yn_PreBgSetScrOffset	ffxsym	agent-pc	high	pc@0x91ad40 two floats + rcbgSceneSetMatrix; native 8023
-func_0019C5F8	Yn_SceneGetBC	ffxsym	agent-pc	high	pc@0x91a730 get float; native 8025
 func_0019C678	Yn_SceneWaveC0Stop	ps2	agent-review	high	name checked against the C body; ends wave started by SceneSetC0; native 8027
 func_0019C6A8	Yn_PreBgSetScrBank	ffxsym	agent-pc	high	pc@0x91ad10 set float + SetMatrix; native 8028
-func_0019C6E0	Yn_SceneGetAC	ffxsym	agent-pc	high	pc@0x91a6d0 get float; native 8029
 func_0019C718	Yn_SceneSetDC	ffxsym	agent-pc	high	pc@0x91aa00 4 args stored, tail zeroed; native 802a
 func_0019C758	Yn_SceneWaveDCStop	ps2	agent-review	high	name checked against the C body; resets wave state; native 802b
 func_0019C788	YnMapChain_setBit0	ffxsym	agent-pc	high	pc@0x91a220 flags set bit0; native 802c
@@ -3996,8 +3960,6 @@ func_0019E0E0	rcdtParseGetMode	ffxsym	agent-pc	high	pc@0x92bd10 returns mode
 func_0019E0E8	rcdtRsd2New	ffxsym	agent-pc	high	pc@0x924750 rcAlloc 0x20 then Init
 func_0019E128	rcdtRsd2Delete	ps2	agent-review	high	name checked against the C body; Fini then free
 func_0019E150	rcdtRsd2Init	ffxsym	agent-pc	high	pc@0x924390 clears 0x20 bytes
-func_0019E160	rcdtRsd2Load	steam	strings+bridge	high	steam@9243c0 strs=3/4 score=1.57 e.g.'rcdtRsdLoad : File not found.'; steam->switch bridge strings(high)
-func_0019E248	rcdtRsdLoad	ffxsym	agent-review	high	pc@0x9243c0 .rsd keyword parser PLY MAT GRP NTEX TEX VGR
 func_0019E550	rcdtRsdLoad_LoadPly	ffxsym	agent-pc	high	pc@0x924090 .ply loader, File not found message
 func_0019E8A8	rcdtRsdLoad_LoadMat	ffxsym	agent-pc	high	pc@0x923b60 extension compare mat/ma2 dispatch; was rcdtRsd2Load (low)
 func_0019E960	rcdtRsdLoad_LoadMatRsd	ffxsym	agent-review	high	name checked against the C body; pc@0x923bc0 .mat loader, C/G/T/D prim types, file-not-found path
@@ -4230,7 +4192,6 @@ func_001A7F88	MsCameraAimPolar2	ffxsym	agent-pc	high	pc@0x7c09b0 AimPolar with o
 func_001A8058	MsCameraAimPolar3	ffxsym	agent-pc	high	pc@0x7c0a30 AimPolar2, length = dist - z
 func_001A8128	MsCameraSetRoll	switch	xport	high	sw@710039c280 via steam callgraph(high); steam@7bfa00 xport agrees
 func_001A81E8	MsCameraSetScrDpt	switch	xport	high	sw@710039c380 via steam callgraph(high); steam@7bfb50 xport agrees
-func_001A82A8	MsCameraSetDepthMaskMode	ffxsym	agent-pc	high	pc@0x7bcf50 slot param w10, flag CB0, CB4 when current
 func_001A83F0	MsCameraSetFocusList	ffxsym	agent-pc	high	pc@0x7bf520 kind 8, focus list, flags, weight
 func_001A8518	MsCameraFocusWeights	ffxsym	agent-pc	high	pc@0x7c0ae0 distance-weighted blend of focus points
 func_001A8850	MsCameraSetTargetPolar	ffxsym	agent-pc	high	pc@0x7bf600 kind 9, target polar
@@ -4509,12 +4470,9 @@ func_001B6598	MsGetChrStatStone	switch	xport	high	sw@71003495d0 via steam callgr
 func_001B65D8	MsGetChrStatZombie	ffxsym	agent-pc	high	pc@0x795880 statusFlags bit1 (zombie; poison is bit 3); order with Death/Poison/Stone getters
 func_001B6620	MsGetChrStatWeak	switch	order	medium	sw@7100349630 gap=3 size=0.75 struct=1; steam@795850 xport agrees
 func_001B6660	MsGetTransChrPos	ffxsym	agent-pc	high	pc@0x795ac0 carrier model Ch_OptposGet else MsGetChrBtlPos
-func_001B66E0	msGetChrPos	switch	agent-review	high	sw@71003496b0 via steam callgraph(high); steam@796eb0 xport agrees
-func_001B6790	MsGetChrPos	switch	agent-review	high	sw@7100349770 via steam callgraph(high); steam@7956f0 xport agrees
 func_001B67E8	MsGetChrTopPos	steam	callgraph	high	steam@795990 votes=4 struct=5 size=0.75 strs=0
 func_001B6898	MsGetChrCenterPos	steam	xport	high	steam@794c30 via switch callgraph(high)
 func_001B6938	MsGetChrBottomPos	switch	xport	high	sw@7100349910 via steam callgraph(high); steam@794840 callgraph agrees
-func_001B69D0	MsGetChrCameraPos	switch	xport	low	DUPNAME also func_001AC458; sw@71003499d0 via steam callgraph(high)
 func_001B6AD0	MsGetChrTargetDir	ffxsym	agent-pc	high	pc@0x7958c0 MsNearRag(dir, +0x53c if flag else +0x49c)
 func_001B6B40	MsGetChrScale	switch	xport	high	sw@7100349b50 via steam callgraph(high); steam@795730 xport agrees
 func_001B6BB0	MsSetChrPos	switch	xport	high	sw@7100349ba0 via steam callgraph(high); steam@796160 xport agrees
@@ -4534,7 +4492,6 @@ func_001B72A0	MsSetChrDirLeave	ffxsym	agent-pc	high	pc@0x795e70 if direction fla
 func_001B72F0	MsGetChrBtlPos	switch	xport	high	sw@71003465c0 via steam callgraph(high); steam@7948f0 xport agrees
 func_001B73C8	MsGetChrBtlPosHeight	switch	xport	high	sw@710034a690 via bridge steam callgraph(high); steam@7949a0 callgraph+bridge agrees
 func_001B7448	MsGetChrBtlPosHeight2	ps2	agent-review	high	name checked against the C body; Switch name from hint; float getter beside MsGetChrBtlPosHeight
-func_001B7498	MsSetChrWeight	switch	agent-review	high	sw@710034a730 via steam callgraph(high); steam@7968f0 xport agrees
 func_001B7518	msSetChrWeight	ffxsym	agent-review	high	pc@0x7972c0 Ch_SetWeight(*p, v) if set
 func_001B7538	MsGetChrEscapePos	switch	xport	high	sw@710034a7a0 via steam callgraph(high); steam@794ed0 xport agrees
 func_001B75A0	MsGetChrTargetPos	switch	xport	high	sw@710034a800 via steam callgraph(high); steam@795930 callgraph agrees
@@ -4941,7 +4898,6 @@ func_001CEFB8	MsStatusEffectReflect	switch	xport	high	sw@7100351fb0 via steam ca
 func_001CF040	MsEtEffectEncount	switch	xport	high	sw@7100352030 via steam callgraph(high); steam@79e600 xport agrees
 func_001CF0C0	MsEtCriticalEffect	ffxsym	agent-review	high	name checked against the C body; pc@0x79e590 starts op_et_eff 0x36 with kind 0xC id; layout position
 func_001CF130	MsStatusEffectCheck	switch	xport	high	sw@7100352120 via steam callgraph(high); steam@79f010 xport agrees
-func_001CF278	MsStatusDefenseEffect	switch	xport	medium	sw@7100352470 via steam callgraph(medium)
 func_001CF3F0	MsStatusEffectClear	switch	xport	high	sw@7100352970 via steam callgraph(high); steam@79f130 callgraph agrees
 func_001CF458	MsSetChrEffect8	ffxsym	agent-pc	high	pc@0x79eba0 calls chr effect kind 8 with global 1, counts +fAD3
 func_001CF4B0	MsSetCommonEffect7	ps2	agent-review	high	effect kind 7 from the common battle effect data (g_BtlEffectData); no owner resource involved
@@ -5042,7 +4998,6 @@ func_001D7FA8	MsSetChrMotionInfo	switch	xport	high	sw@7100357c00 via bridge stea
 func_001D8078	MsNumberInit	switch	xport	high	sw@7100361a00 via steam callgraph(high); steam@79fa10 callgraph agrees
 func_001D8088	MsNumberGetMem	switch	order	high	sw@7100361a10 gap=1 size=0.75 struct=3; steam@79f9d0 xport agrees
 func_001D80F0	MsNumberFreeMem	switch	callgraph	high	sw@7100361a60 votes=2 struct=1 size=0.81 strs=0; steam@79f9b0 xport agrees
-func_001D8128	graphicProject3DPointOntoScreenConsider2DScene	steam	xport	medium	steam@642aa0 via switch callgraph(medium)
 func_001D8170	MsCalcCursorPos	switch	xport	high	sw@7100361be0 via steam callgraph(high); steam@79f3a0 xport agrees
 func_001D83C8	MsNumberDigits	ffxsym	agent-pc	high	pc@0x79fc00 decimal digits lowest first up to 9 into buffer
 func_001D8430	MsNumberCalcProcess	switch	xport	high	sw@7100361df0 via steam callgraph(high)
@@ -5142,7 +5097,6 @@ func_001DD3F8	MsFieldItemRead	switch	xport	high	sw@7100358b50 via steam callgrap
 func_001DD520	MsFieldItemFree	ffxsym	agent-pc	high	pc@0x798f90 frees the two field item tables
 func_001DD578	MsFieldItemGet	switch	agent-review	high	sw@7100358c60 via steam callgraph(high); steam@798fe0 callgraph agrees
 func_001DD5A8	MsFieldItemGetMes	switch	xport	high	sw@7100358ee0 via steam callgraph(high); steam@799000 callgraph agrees
-func_001DD5F8	msFieldItemGet	switch	agent-review	high	sw@7100358c90 via steam callgraph(high); steam@799430 callgraph agrees
 func_001DD7B8	MsImportantInit	switch	xport	high	sw@7100353d00 via steam callgraph(high)
 func_001DD7D0	MsImportantRead	switch	xport	high	sw@7100353d20 via steam callgraph(high); steam@790910 callgraph agrees
 func_001DD870	MsImportantPtr	switch	xport	high	sw@7100353db0 via steam callgraph(high); steam@7908f0 callgraph agrees
@@ -5350,7 +5304,6 @@ func_001EFBF8	TOMakePktSampleBlueWindowXY2	switch	xport	high	sw@7100502fe0 via s
 func_001EFCE0	TOAdpBoxXY2RGBA	ps2	agent-review	high	name checked against the C body; same box as TODrawBoxXY2RGBA but written into a given packet (Adp form); returns cursor
 func_001EFF08	TOMakePktBoxXYWHRGBA	switch	xport	high	sw@7100503e90 via steam callgraph(high)
 func_001F0018	TOMakePktDirectBoxXYWH	switch	xport	high	sw@7100503f00 via bridge steam callgraph2(high); steam@8fc6a0 callgraph+bridge agrees
-func_001F0328	TODrawBoxXYWHC2	switch	xport	low	CONFLICT other port says TODrawCrossBoxXYWHC2 (callgraph high); via steam callgraph(high)
 func_001F0458	TODrawBoxXY2C2	ffxsym	agent-review	high	name checked against the C body; pc@0x8f3c70 gradient quad x0,y0,x1,y1 with c0/c1; sibling of XYWHC2 by layout
 func_001F0580	TODrawBoxXYWHC2FW	ffxsym	agent-pc	high	pc@0x8f3eb0 c0 to c1 interpolated at w/full for right vertices; TOBtlDrawLimitGauge caller
 func_001F0740	TOMakePktMovieFont1612	switch	xport	high	sw@7100504cc0 via steam callgraph(high)
@@ -5383,7 +5336,6 @@ func_001F2A98	TOMakePktBarCapsRGBA	ps2	agent-review	high	name checked against th
 func_001F2D28	ToMakeBtlEasyEdgeFontChrName	switch	callgraph	high	sw@7100508800 votes=2 struct=1 size=0.92 strs=0
 func_001F2E60	TOMakePktZClear	ps2	agent-review	high	name checked against the C body; TEST ATST NEVER AFAIL ZB_ONLY, two vertices at z: z-buffer only sprite clear
 func_001F2F68	TOMkpSetEnvScreenScissor	ps2	agent-review	high	name checked against the C body; cursor = TOAdpSetEnvScreenScissor(cursor) then TOCtrlPkt
-func_001F2F98	TOMkpWindow1612FrameXYWH	ps2	agent-review	high	name checked against the C body; cursor = TOMkpWindow1612Frame(cursor,a,b,c,d) then TOCtrlPkt
 func_001F2FE0	TOMkpValueFontSRight	ps2	agent-review	high	name checked against the C body; cursor = TOAdpValueFontSRight(cursor,...) then TOCtrlPkt
 func_001F3028	TOMkpButtonIconCode	ps2	agent-review	high	name checked against the C body; TOAdpButtonIcon with button id = s[1]-0x34 from a code string
 func_001F30A8	TOMakePktBtlIcon	ps2	agent-review	high	name checked against the C body; full-alpha form of TOMakePktBtlIconA (calls icon builder with 0x80)
@@ -5507,7 +5459,6 @@ func_001F8138	TOAdpValueFontS	ps2	agent-review	high	name checked against the C b
 func_001F8258	TOAdpValueFontSRight	ps2	agent-review	high	name checked against the C body; sprintf number then small font, x - 11*len right aligned
 func_001F8390	TOAdpValueFontLRight	ps2	agent-review	high	name checked against the C body; sprintf number, x - 12*len, MesFontLStyle; right aligned value
 func_001F85D0	TOAdpBarCaps	ffxsym	agent-pc	high	pc@0x8ebc00 three bar pieces UV 0x67/0x75, TOGsALPHA(0,1,0,1,0x80), (cursor,x,y,w,r,g,b,a)
-func_001F8860	TOMkpWindow1612Frame	ffxsym	agent-pc	high	pc@0x8eadf0 nine-sprite window frame, TEX0 0x4005d406_21313e00, 0x50ab4000_00008009; (packet,x,y,w,h)
 func_001F8D88	TOAddPktMenuActionNameIcon	ps2	agent-review	high	name checked against the C body; MsGetComData name + icon drawn via TOAddPktMenuIcon and text
 func_001F8E30	TOAddPktMenuItemNameIcon	ps2	agent-review	high	name checked against the C body; MsGetRomItem name + icon
 func_001F8ED8	TOAddPktMenuWeaponNameIcon	ps2	agent-review	high	name checked against the C body; MsGetSaveWeapon name, icon, equipped marker
@@ -5610,16 +5561,13 @@ func_001FD768	TOGetEasyShapeAdrs	ps2	agent-review	high	name checked against the 
 func_001FD818	TOAdpSetShapeSheetA	ps2	agent-review	high	name checked against the C body; GS state packet: alpha, test, TEX0 tbp 0x3e00 clut 0x2ea0
 func_001FD8C8	TOAdpSetShapeSheetB	ps2	agent-review	high	name checked against the C body; GS state packet: alpha, test, TEX0 tbp 0x3f00 clut 0x2ea4
 func_001FD978	TOAdpSetShapeSheetC	ps2	agent-review	high	name checked against the C body; GS state packet: alpha, test, two TEX0 tbp 0x3dc0
-func_001FDA70	TOMkpShapePartIndexXYWHC2	switch	xport	high	sw@710051e4a0 via steam callgraph(high)
 func_001FDDD8	TOAdpEasyShapeXYWHC2	ffxsym	agent-pc	high	pc@0x8ed380 (ret,id,x,y,w,h,c0,c1) shape id ranges, same signature and ranges as PC
 func_001FE170	TOAddPktShapeXY	ps2	agent-review	high	name checked against the C body; TOAdpEasyShapeXYWHC2 with w=h=0 and neutral colours
 func_001FE1A0	TOAddPktShapeXYC2	ps2	agent-review	high	name checked against the C body; TOAdpEasyShapeXYWHC2 with w=h=0 and given c0/c1
 func_001FE1E8	TOMkpShapeXY	switch	xport	high	sw@7100509350 via steam callgraph2(high)
 func_001FE240	TOMkpShapeXYC2	ffxsym	agent-review	high	name checked against the C body; pc@0x903a50 global cursor wrapper passing no width, c0/c1; layout order after TOMkpShapeXY
 func_001FE298	TOMkpShapeXYWHC2	ffxsym	agent-pc	high	pc@0x903b70 global cursor TOAdpEasyShapeXYWHC2(id,x,y,w,h,c0,c1) + flush
-func_001FE7F8	TOMakePktShapeCursor	switch	xport	low	CONFLICT other port says TkMn2DrawCrossCursor (callgraph high); via steam callgraph(high)
 func_001FF020	TOAdpShapePair	ffxsym	agent-review	high	name checked against the C body; pc@0x8f0990 (cursor,id1,id2,x,y,w,c,c1): fixed id1 then id2 stretched, width from layout of id1
-func_001FF0F8	TOMkpShapeLeftRight	ffxsym	agent-review	high	name checked against the C body; pc@0x8f5e90 shape a stretched w - width(b), then b at x+w-width(b) with c1,c1
 func_001FF1D8	TOMkpShapePair	ps2	agent-review	high	name checked against the C body; global-cursor form of ShapePair: id a fixed then id b stretched
 func_001FF2B0	TODrawMenuPlateXYWC2_Rfix	switch	callgraph	high	sw@7100521500 votes=2 struct=2 size=0.90 strs=0
 func_001FFDA0	TOMenuTransSmallFacePlyTex	ffxsym	agent-pc	high	pc@0x901160 TOTransImageHL(0x1cc0000,0x3100,0x13,0,0,0x100,0x80)
@@ -6247,8 +6195,6 @@ func_00221088	TkBtlEndGetText	switch	xport	high	sw@71004b25f0 via steam callgrap
 func_002210B8	BtlEnd_SetFlag	ffxsym	agent-pc	high	pc@0x8bdb60 sets flag = 1
 func_002210C8	TOBtlEndSetFlagMark	ffxsym	agent-pc	high	pc@0x8be020 SetFlag, entry k byte +0xA = 0xf
 func_00221108	BtlEnd_GetSP	ffxsym	agent-pc	high	pc@0x8bda50 thunk to MsGetSaveSP; compared with 98/99
-func_00221128	BtlEnd_GetResult	ffxsym	agent-pc	high	pc@0x8bda10 results table getter [i]
-func_00221140	BtlEnd_SetResult	ps2	agent-review	high	name checked against the C body; results table setter (PC SetTable_02310f20)
 func_00221158	BtlEnd_AddSaveAP	ps2	agent-review	high	name checked against the C body; wrapper to MsSaveAddAP (PC jump thunk 0x8ba390)
 func_00221178	BtlEnd_GetNextAP	ffxsym	agent-pc	high	pc@0x8bda40 tail call MsGetNextAP
 func_00221198	BtlEnd_GetSaveNextAP	ffxsym	agent-pc	high	pc@0x8bda00 wrapper of MsGetSaveNextAP
@@ -6356,7 +6302,6 @@ func_00227460	TkMn2SeqGetPos	ffxsym	agent-pc	high	pc@0x8c2b50 TOSeqGetPoint(1,na
 func_00227478	TkMn2SeqGetPosCustom	ffxsym	agent-pc	high	pc@0x8c2b70 TOSeqGetPoint(i,name,out)
 func_00227480	TkMn2SeqStartScene	ffxsym	agent-pc	high	pc@0x8c2bf0 TOSeqStartScene(1,name)
 func_00227490	TkMn2SeqStopScene	ffxsym	agent-pc	high	pc@0x8c2c10 TOSeqStopScene(1,name)
-func_002274A0	TkMn2DrawMenuWindowScissor	switch	order	low	sw@71004c76b0 gap=1 size=0.70 struct=0
 func_00227570	TkMn2DumpPlate	switch	strings	high	sw@71004c7740 strs=6/6 score=6.00 e.g.'c1 = 0x%x'; steam@8c1880 strings+bridge agrees
 func_002275F0	TkMn2GetCommandName	switch	xport	high	sw@71004c61f0 via steam callgraph(high); steam@8c1a00 callgraph agrees
 func_00227648	TkMn2GetCommandHelp	switch	xport	high	sw@71004c77c0 via steam callgraph(high); steam@8c19c0 callgraph agrees
@@ -6374,7 +6319,6 @@ func_00227E88	TkMn2GetSummonGrow	switch	xport	high	sw@71004c8240 via steam callg
 func_00227EA8	TkMn2GetSummonGrowMax	ffxsym	agent-pc	high	pc@0x8c1c40 runs SetSummonGrowMax then returns cached value
 func_00227ED0	TkMn2GetKaizou	ffxsym	agent-pc	high	pc@0x8c1b70 MsGetRomKaizou first record
 func_00227EF0	TkMn2GetKaizouMax	ffxsym	agent-pc	high	pc@0x8c1b90 MsGetRomKaizou count
-func_00227F10	TkSetLegendAbility	switch	strings	high	sw@71004c8330 strs=2/2 score=2.00 e.g.'TK:not found Legend weapon(%d)'; steam@8c30c0 strings+bridge agrees
 func_002281E0	TOMenuGetAbilitymapWorkAdrs_thunk	ffxsym	agent-pc	high	pc@0x8c1b10 wraps TK_MENU buffer getter; callers WShop/Tuto same as PC
 func_00228220	TkMn2GetExcelData	ffxsym	agent-pc	high	pc@0x8c1af0 (id,table) MsGetExcelData, text dropped
 func_00228240	TkMn2BuySellWindow	ffxsym	agent-review	high	name checked against the C body; pc@0x8bf170 item buy/sell qty window; size/callees match Switch TkMn2BuySellWindow
@@ -7414,7 +7358,6 @@ func_00269918	pppFpIDoff	switch	xport	high	sw@71002d6800 via bridge steam callgr
 func_00269978	pppFpIDfree	ffxsym	agent-review	high	name checked against the C body; pc@7295f0 free objects of effects with id, mark idle; was pppFpIDforceOff (medium)
 func_00269A40	pppFpIDdispOn	switch	xport	high	sw@71002d6950 via steam callgraph(high); steam@7296a0 callgraph agrees
 func_00269AA8	pppFpIDdispOff	switch	xport	high	sw@71002d69a0 via steam callgraph(high); steam@729660 callgraph agrees
-func_00269B08	pppFpIDstart	switch	order	low	sw@71002d69f0 gap=4 size=0.57 struct=0
 func_00269B68	pppFpSetDisp	ffxsym	agent-pc	high	pc@729050 stores display switch; was pppFpDisp (low)
 func_00269B78	pppGetMngStatus	ps2	agent-review	high	name checked against the C body; slot state: inactive/stopping/active
 func_00269BA8	Fp_IdState	ffxsym	agent-pc	high	pc@72a760 state of first entry with id, -1 when missing; was pppGetIDstatus (low)
@@ -7758,7 +7701,6 @@ func_00282B88	KeMdl_MkTkClut	ffxsym	agent-pc	high	pc@767530 palette gradient bet
 func_00282E68	KeMdl_Draw	ffxsym	agent-pc	high	pc@766ff0 model draw request from flags/palette/uv; called by the six pppKeMdlTfd draws
 func_00283530	pppKeTh	switch	callgraph	high	sw@71002ce940 votes=1 struct=5 size=1.00 strs=0
 func_002839F8	pppKeThDraw	ffxsym	agent-pc	high	pc@736580 key byte 0x58 selects 0x48/0x42/0x51801 or 0xA8/0x70000, KeThCp_Draw
-func_00283C50	pppKeThResCon	ffxsym	agent-pc	high	pc@0x736d50 pppKeThRes ctor: func_00282060(pool,1,3) matches table record pppKeThResCon
 func_00283CB8	pppKeThRes8Con	ffxsym	agent-pc	high	pc@0x736cc0 pppKeThRes ctor: func_00282060(pool,1,8) matches table record pppKeThRes8Con
 func_00283CD8	pppKeThRes8x4Con	ffxsym	agent-pc	high	pc@0x736d20 pppKeThRes ctor: func_00282060(pool,4,8) matches table record pppKeThRes8x4Con
 func_00283CF8	pppKeThRes8x128Con	ffxsym	agent-pc	high	pc@0x736cf0 pppKeThRes ctor: func_00282060(pool,128,8) matches table record pppKeThRes8x128Con
@@ -8017,7 +7959,6 @@ func_00295CA0	opus_osu_copy	ffxsym	agent-pc	high	pc@0x800eb0 copies parent field
 func_00295CF8	opus_copy_1k_save	ps2	agent-review	high	copies 0x400 bytes (src,dst): saves block; PC opus_copy_1k_00800af0; was Ch_DrawMainEffect (high)
 func_00295D28	opus_copy_1k_restore	ps2	agent-review	high	copies 0x400 bytes (dst,src): restores block; PC opus_copy_1k_00800ab0
 func_00295D58	opus_prog_on	ffxsym	agent-pc	high	pc@0x801700 allocates free list slot and block in pool (fh v3 exact)
-func_00295E28	opus_prog_on2	switch	xport	medium	sw@71003f4c90 via bridge steam callgraph(medium); steam@8016a0 callgraph+bridge agrees
 func_00295EB8	opus_prog_off	ffxsym	agent-pc	high	pc@0x8014c0 removes id from the three lists, frees work (fh v3 exact)
 func_00296008	opus_draw_on	switch	xport	high	sw@71003f4f50 via bridge steam callgraph(high); steam@800c80 callgraph+bridge agrees
 func_00296070	opus_draw_off	switch	xport	high	sw@71003f4fa0 via steam callgraph(high); steam@800c30 callgraph agrees
@@ -8279,7 +8220,6 @@ func_002A5168	opu_part_run	switch	xport	high	sw@71003e4860 via bridge steam fpta
 func_002A5450	opu_part_kill	switch	xport	high	sw@71003e4c00 via bridge steam fptable(high); steam@80b930 fptable+bridge agrees
 func_002A5488	op_part_init_check	ffxsym	agent-pc	high	pc@0x80b650 ptr >= 0x100000 check (fh v3 exact)
 func_002A54A0	opu_motion	switch	fptable	high	sw@71003e4c60 table=373208 idx=3 anchors=5/6 size=0.74; steam@804400 callgraph+bridge agrees
-func_002A5658	opu_motion_etc	ffxsym	agent-review	high	pc@0x8047b0 Ch_SetMotionSpeed / MsEffectEndMotion
 func_002A5750	opu_matrix_chara	ffxsym	agent-pc	high	pc@0x804840 chara matrix by nibble, flags 0x800/0x4800
 func_002A5AD8	opu_v_en_bone	switch	xport	high	sw@71003e5500 via bridge steam callgraph(high); steam@804bb0 callgraph+bridge agrees
 func_002A62B0	opu_mdc	switch	xport	high	sw@71003e6190 via bridge steam callgraph(high); steam@803b20 callgraph+bridge agrees
@@ -8305,7 +8245,6 @@ func_002A75B0	op_mdc_mem_transfer_cue_free_all	switch	xport	high	sw@71003e88f0 v
 func_002A75E8	op_mdc_mem_transfer_cue_free	steam	callgraph	high	steam@803650 votes=2 struct=1 size=0.82 strs=0
 func_002A7620	opus_motion_set	ffxsym	agent-review	high	name checked against the C body; pc@0x806230 battle/field motion set via Ch_SetSequence, returns frame
 func_002A7750	opus_mdc_break_make_VitaSafe	switch	callgraph2	high	sw@71003e7100 votes=3 struct=2 size=0.79 strs=0
-func_002A7BA8	opus_mdc_break_draw	ffxsym	agent-review	high	name checked against the C body; pc@0x805510 updates break pieces and draws their GS packets
 func_002A81D0	opu_weapon_etc	ffxsym	agent-pc	high	pc@0x8139b0 weapon trail record, bone matrices, op_2point_shadow, afterimage
 func_002A8460	opus_mdc_rec_init	ffxsym	agent-pc	high	pc@0x813950 trail record header init, history and pairs pointers
 func_002A8490	op_2point_shadow	switch	xport	high	sw@7100405270 via bridge steam callgraph(high); steam@8135e0 callgraph+bridge agrees
@@ -9014,8 +8953,6 @@ func_002DD968	sceVu0InterVectorXYZ	scedb	bytes	high	libvu0; bytes match
 func_002DD998	sceVu0ScaleVectorXYZ	scedb	bytes	high	libvu0; bytes match
 func_002DD9B0	sceVu0ClipScreen	scedb	bytes	high	libvu0; bytes match
 func_002DD9F8	sceVu0ClipScreen3	scedb	bytes	high	libvu0; bytes match
-func_002DDA58	FFXVu0ClipAll	ps2	agent-review	high	name checked against the C body; transform vertices by matrix, clip against lower/upper boxes per vertex
-func_002DDAE8	sceVpu0Reset	scedb	bytes	high	libvu0; bytes match
 func_002DDB48	_send_to_iop	ico	ico-mainmap-sizeseq	high	ICO sce/libpad/libpad size-seq run 30
 func_002DDC78	scePadInit	ico	ico-mainmap-sizeseq	high	ICO sce/libpad/libpad size-seq run 30
 func_002DDDB8	scePadInit2	ico	ico-mainmap-sizeseq	high	ICO sce/libpad/libpad size-seq run 30
@@ -10064,3 +10001,519 @@ func_001EEDF8	Native_711b_btlSetCameraStandard	ffxparser	native-table	high	inter
 func_001E78F0	Native_711c_btlSetGameOverEffNum	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
 func_001EA7E0	Native_711d_btlSetShadowHeight	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
 func_0018D4C0	Native_800a_mpfpbindpos	ffxparser	native-table	high	internal name of the script function at this id in FFX.exe (Karifean/FFXDataParser), same id in the ROM table, checked against the C code
+func_00100108	SG_InitBoneIdentity	ps2	agent-review	high	sets parent and links to NULL and the matrices to identity (asm only)
+func_001001B8	Ch_ModelDataMapping	ps2	agent-review	high	relocates all pointers in the model header, parts, strips and envelope tables by (self - stored base); like Ch_TexDataMapping
+func_00103788	Ch_DrawMainSituation	ps2	agent-review	high	sets g_ChrDrawSituation = mode, Ch_DrawMain between MFIFO reset/end/sync, resets situation to 0
+func_0010D048	Ch_Vif1ChainEndHandler	ps2	agent-review	high	interrupt style: if D1_CHCR tag is IRQ+END, g_ChrVif1ChainEndCount++ and time stamp; SYNC, EI
+func_0010EBD8	Ch_PacketBuildDrawSetup	ps2	agent-review	high	writes the GS register, specular TEX0, fog and GIF tag part of Ch_DrawBuildSetupPacket
+func_001181B8	Sg_DrawFilterDispQuad	ps2	agent-review	high	full-screen quad textured from g_SgVramAddrDisp with alpha a; Sg_DrawFilterQuad uses the draw buffer
+func_0011AD90	Sg_SyncVCallback	ps2	agent-review	high	registered with TkSetSyncVCallback: V counters++, TkScanControler
+func_0011BEF8	Sg_MemFill	ps2	agent-review	high	fills a block's payload with word v, 16 bytes a step
+func_0011C6E0	Sg_MemRealloc	ps2	agent-review	high	null: Sg_MemGet; shrink splits a free block; grow gets new, copies, frees old
+func_0011C7E8	Sg_MemSetSumCheck	ps2	agent-review	high	sets chk bit 26 and stores Sg_MemGetSum; Sg_MemCheckHeap verifies sum when chk is set
+func_0011CA28	Sg_MemFree	ps2	agent-review	high	checks double free and owner kind, Sg_MemClearStr, Sg_MemSetFree; body of user_free
+func_0011CC78	Sg_MemCache_SlideNextFree	ps2	agent-review	high	moves a block to the end of the free block after it; returns same ptr if that is in use
+func_0011CD30	Sg_MemCache_MoveToFree	ps2	agent-review	high	moves block b to the tail of free block a (from Sg_MemCache_SerchFree)
+func_0011D420	user_mallocD	ps2	agent-review	high	user_malloc on debug heap 1, 0 unless ffx_debugmode; wrapped by yiMallocD
+func_0011D4B8	user_mallocTail	ps2	agent-review	high	user_malloc with Sg_MemGet from_tail = 1
+func_0011D678	Sg_MemGetTmp	ps2	agent-review	high	Sg_MemGet kind 0xE, caller ra kept in g_SgMemGetTmpRtAddr
+func_0011D6D0	Sg_StrDup	ps2	agent-review	high	strlen+1 user_malloc (kind 0xD) and strcpy
+func_0011FC58	Sg_SetDispTkAnti	ps2	agent-review	high	if g_SgTkAntiEnable: writes PMODE/DISPFB/DISPLAY with circuit 1 offset by TkAntiX/Y
+func_00120150	DebugPrintfEuc	ps2	agent-review	high	DebugPrintf with Sg_SjisToEucStr before output
+func_00122BF0	Sg_MapSaveNamesToReg	ps2	agent-review	high	Sg_RegSetString of 3 map dir names and 3 map names; Sg_MapInitAll reads them back
+func_001238C8	Sg_ExpandVtexNormStrips	ps2	agent-review	high	per-strip u8 counts; each u64 desc -> ST, norm, vtex quads (0x30), back refs reuse packet data; appends VIF end tag
+func_001239CC	Sg_ExpandVtexNormTriples	ps2	agent-review	high	same desc -> ST/norm/vtex expansion as 001238C8, unrolled 3 per pass over a flat count; no strip counts, no end tag
+func_00123BAC	Sg_CopyIndexedVtexNorm	ps2	agent-review	high	copies vtex/norm quadwords (sg_getvtex, sg_getnorm tables) by u16 index pairs, 0x30 stride
+func_00123C78	Sg_RotTransPersIndexedVtex	ps2	agent-review	high	indexed vtex * vf4-7 matrix, perspective divide, ftoi4 to dst
+func_00123CD8	Sg_EnvelopeVtexWeight8	ps2	agent-review	high	matrix*pos: unweighted set, then u8-weighted store and accumulate; index = high byte + 256-entry page; positions in Apply_Envelope
+func_00123EC4	Sg_EnvelopeVtexWeight16	ps2	agent-review	high	matrix*pos: unweighted set, then store and accumulate with 10-byte records (u16 index, u16 weight); positions in Apply_Envelope
+func_00124058	Sg_EnvelopeNormWeight8	ps2	agent-review	high	as Sg_EnvelopeVtexWeight8 but rotation only (no translation row); u8 weight/255; called on normals in Apply_Envelope
+func_00124260	Sg_EnvelopeNormWeight16	ps2	agent-review	high	as Sg_EnvelopeVtexWeight16 but rotation only (no translation row); 10-byte records with u16 weight; called on normals
+func_001248C8	TkParseStartMapText	ps2	agent-review	high	scans "user map index" lines with # comments; line of Sg_GetUserName sets TkSetLocalStartMapIndex
+func_00124A98	TkLoadStartMapFile	ps2	agent-review	high	opens g_TkStartMapFilePath (startmap.txt), reads it whole, parses it with func_001248C8, frees
+func_00124E00	TkSetupScene	ps2	agent-review	high	removes old scene, AtelEventSetUp(id), sets g_TkSceneActive, clears the jump request; pair of TkRemoveScene
+func_00124F18	TkVU1SendChain	ps2	agent-review	high	waits VU1 path, flushes cache, sets TTE and sceDmaSend (chain mode) on channel 1
+func_00124F68	TkSendVU1ChainIfRequested	ps2	agent-review	high	gets packet from func_2065BA8; if flag D_00580E66 set sends it on VU1 and syncs; then clears the flag
+func_00125560	TkLoadStreamDVDPosTable	ps2	agent-review	high	frees old g_SndStreamDVDPosTable, loads CD file 0x19/0 into it (min 0x8000 bytes)
+func_00125788	TkInitScene_LoadBattleMusicHeader	ps2	agent-review	high	'BATTLE MUSIC' step: reads CD file 0x26/0x10 into g_TkSqsMusicHeader and stores its size
+func_00125878	TkInitScene_SndSaveStandby	ps2	agent-review	high	'SND SAVE STB' step: func_00252768(i,1) and SqsReportStandbyStatus for 0x62 entries
+func_00125D60	Math_ExpEaseLookup	ps2	agent-review	high	corrected from Math_SinLookup after reading the code
+func_00125D90	Math_ExpEaseLookupReverse	ps2	agent-review	high	corrected from Math_CosLookup after reading the code
+func_00125DC8	Math_InitExpEaseTable	ps2	agent-review	high	table is not a sine: entry 64 and 63 = 0x1000, each lower entry 9/10 of the next (exponential ease); the final 0 goes to entry -1, not entry 0
+func_00125E40	TkInit	ps2	agent-review	high	whole Tk start-up (work, threads, pads, mc, sound), ends with message 'TK INIT DONE'; name now free
+func_00126C20	AtelSetVarSlotFromStack	ps2	agent-review	high	pops var and slot index (clamped 0-7), stores var address (0 if var 0) in pairs1A4[slot].w0, returns the slot
+func_0012A0B8	Native_0068_MsgSetSize	ps2	agent-review	high	id 0x068; window width = second arg, height = last arg
+func_0012A138	Native_0067_MsgSetSizePacked	ps2	agent-review	high	id 0x067; splits one int into low half (width) and high half (height), then calls the 0x068 handler
+func_0012A1B8	Native_0069_MsgSetInitialCancelChoice	ps2	agent-review	high	id 0x069; sets window initialChoice and cancelChoice, used by TOSetSelectMessageWindow
+func_0012C188	Native_00be_SetEventJumpEnable	ps2	agent-review	high	id 0x0be; ctrl flags bit 7, which AtelSetEventJump2 requires to do the jump (and then clears)
+func_0012D498	Native_00e5_MsgSetSelectLocksControl	ps2	agent-review	high	id 0x0e5; bit 11 lets AtelUpdateWindowStatus set bit 10 (selection window open), which blocks user control
+func_0012D5F8	Native_00e9_SetHyoukaMenuEnable	ps2	agent-review	high	id 0x0e9; ctrl flags bit 12, the value AtelGetHyoukaMenuEnable starts from
+func_0012D748	Native_00ef_MinimapSetOwnVisible	ps2	agent-review	high	id 0x0ef; own flags34 bit 27 = result of AtelGetGuideMapActorInfo; rcbgGuide skips the actor when 0
+func_0012E270	Native_0115_BgSepSetWaterKickEnable	ps2	agent-review	high	id 0x115; bit 19 only read in Atel_KickBGSepsOnFlag: allows SEPs flagged 0x100/0x200 to play on water change
+func_0012EA90	Native_012b_SetInteractLoveParamEnable	ps2	agent-review	high	id 0x12b; bit 22 gates Atel_AddLoveParam, which is called for the interaction actor
+func_0012EAF8	Native_012c_SetInteractLoveParamGain	ps2	agent-review	high	id 0x12c; h6 (male) and h4 (female) = amounts Atel_AddLoveParam adds
+func_0012EFA0	Atel_MsgNumberInputStart	ps2	agent-review	high	sets pos, style, text, flags, Native_010f_MsgSetNumberInput, opens with 0x42 (number input) and starts select wait
+func_0012F208	Atel_MsgNumberInputResult	ps2	agent-review	high	finishes the select, then returns Native_0110_MsgGetInputValue of the window
+func_0012F268	Native_0139_MsgNumberInput	ps2	agent-review	high	corrected from Native_0139_MsgChoice after reading the code
+func_0012F270	Native_0139_MsgNumberInput_Poll	ps2	agent-review	high	corrected from Native_0139_MsgChoice_Poll after reading the code
+func_0012F290	Native_0139_MsgNumberInput_Result	ps2	agent-review	high	corrected from Native_0139_MsgChoice_Result after reading the code
+func_0012F2B0	Native_013a_MsgNumberInputEx	ps2	agent-review	high	corrected from Native_013a_MsgChoiceEx after reading the code
+func_0012F2B8	Native_013a_MsgNumberInputEx_Poll	ps2	agent-review	high	corrected from Native_013a_MsgChoiceEx_Poll after reading the code
+func_0012F2D8	Native_013a_MsgNumberInputEx_Result	ps2	agent-review	high	corrected from Native_013a_MsgChoiceEx_Result after reading the code
+func_0012F2F8	Atel_MsgSelectStart	ps2	agent-review	high	sets pos, style, text, flags, initial/cancel choice, opens with flag 2 (selection) and starts MsgSelect
+func_0012F540	Native_013b_MsgChoice	ps2	agent-review	high	corrected from Native_013b_MsgShowWait after reading the code
+func_0012F548	Native_013b_MsgChoice_Poll	ps2	agent-review	high	corrected from Native_013b_MsgShowWait_Poll after reading the code
+func_0012F568	Native_013b_MsgChoice_Result	ps2	agent-review	high	corrected from Native_013b_MsgShowWait_Result after reading the code
+func_0012F588	Native_013c_MsgChoiceEx	ps2	agent-review	high	corrected from Native_013c_MsgShowWaitEx after reading the code
+func_0012F590	Native_013c_MsgChoiceEx_Poll	ps2	agent-review	high	corrected from Native_013c_MsgShowWaitEx_Poll after reading the code
+func_0012F5B0	Native_013c_MsgChoiceEx_Result	ps2	agent-review	high	corrected from Native_013c_MsgShowWaitEx_Result after reading the code
+func_0012F740	Native_013e_WorkerSetRunInBattleEnd	ps2	agent-review	high	id 0x13e; own flags34 bit 31: exec loop keeps running the worker while ctrl battle-end state is 2
+func_0012FCE0	Native_0149_MinimapSetCtrlTopMarker	ps2	agent-review	high	flag 0x800 makes rcbgGuide draw the controlled actor as the player marker; neighbours 0x147/0x148 say Marker, not Mark
+func_00130D30	Native_0177_WorkerSetRunInBattle	ps2	agent-review	high	id 0x177; own bit 22: exec and signals run during battle, model kept; when on also sets bit 31 (battle end)
+func_00132DE8	Native_01ca_SetOwnKeepBattlePos	ps2	agent-review	high	id 0x1ca; pushes own id, calls func_00132DB0 (flags38|=4): after battle position/yaw come from the chr
+func_00133100	Native_01d0_SetOwnKeepBattleMotion	ps2	agent-review	high	id 0x1d0; own id to func_001330B8 (flags38|=8): Atel_RestoreActorModel then skips Ch_ResetMotion
+func_001333D0	Native_01d5_CdQueueModuleRead	ps2	agent-review	high	id 0x1d5; GetCD()->f88(group,index) = cd_QueueModuleRead: queues a sector request for a module file
+func_001334F0	Native_01d7_CdQueueSector	ps2	agent-review	high	id 0x1d7; GetCD()->f8C(sector) = CdQueueSector
+func_00133BB8	Native_01e4_SetHamonWave	ps2	agent-review	high	id 0x1e4; hamon screen effect phase speed, spatial frequency, amplitude and blend alpha (yi_188D98)
+func_00133C68	Native_01e5_SetHamonColor	ps2	agent-review	high	id 0x1e5; r,g,b bytes used as vertex colour of the hamon effect grid
+func_00133CE0	Native_01e6_SetHamonFadeLine	ps2	agent-review	high	id 0x1e6; enables line fade, sets the world height used by yiScreff_CalcFadeLine, and flag 2 (no per-row fade)
+func_00134770	Native_020c_SetKeepBattlePosParty	ps2	agent-review	high	id 0x20c; sets flags38 0x100 (AtelGetKeepBattleParty) on worker id, then keep-battle-position (func_00132DB0)
+func_001349D8	Native_0212_SetCameraWaterLevel	ps2	agent-review	high	id 0x212; enable bit 16 and height f208: AtelUpdateWaterStatus sets in-water when camera y passes f208
+func_00135058	Native_022b_WaitAbilityMapStart_Poll	ps2	agent-review	high	id 0x22b poll slot; after a args.v1-call countdown returns 5 (done) once func_00265ED0 (g_AbmapRunning) is nonzero, else 0
+func_001350D8	Native_022c_MenuSetDummyAnalogControler	ps2	agent-review	high	id 0x22c; TOMenuSetDummyAnalogControler(axis, value)
+func_00135640	Native_0241_SetPauseEnable	ps2	agent-review	high	id 0x241; ctrl f210 bit 3, only read in Atel_CheckPause: 0 clears the pause request
+func_00135690	Native_024d_SetSoftResetEnable	ps2	agent-review	high	corrected from Native_024d_CtrlSetField210Bit6 after reading the code
+func_00137530	Native_c02f_SetCameraWaterLevel	ps2	agent-review	high	id 0xc02f; same body as 0x212: enable bit 16 and height f208 for AtelUpdateWaterStatus
+func_001376C0	Native_c037_ChangeMacroText	ps2	agent-review	high	id 0xc037; text n of g_TOChangeMacroTablePtr (kanji/hiragana offset pair); like Native_013f_MacroDicText
+func_00138738	AtelSumMenuLinkDummies	ps2	agent-review	high	returns the sum of the eleven g_TkMenu*LinkDummy variables
+func_00139308	AtelScanExtraKeyTable	ps2	agent-review	high	outside battle walks the event script's extra key table for entries matching key,key2; result is not used
+func_00139440	AtelGetEventExpandList	ps2	agent-review	high	AtelGetBinHdrExpandList of controller 0's script, or the empty list
+func_0013AF90	AtelGetIDFromBindPC	ps2	agent-review	high	worker index whose boundPcId == id, else -1; inverse of AtelGetBindPCFromID
+func_0013B1A8	AtelGetElemHandleFromBindPC	ps2	agent-review	high	worker of PC id -> AtelGetElemHandle(idx) if AtelIsElemBind; like AtelGetCharHandleFromBindPC
+func_0013B210	AtelGetElemHandleFromBindPC2	ps2	agent-review	high	second identical copy, same order and suffix as AtelGetCharHandleFromBindPC2
+func_00142560	AtelRegistSignal2WithoutSameLevel	ps2	agent-review	high	AtelRegistSignal2 but returns 0 if a queued non-reply signal has the same level
+func_00142610	AtelRegistSignal2WithoutSameTag	ps2	agent-review	high	request-struct form behind AtelRegistSignalWithoutSameTag: returns 0 if same entry is queued
+func_00142FF0	Atel_GetEventActorPos	ps2	agent-review	high	x,y,z of an event-controller actor; pair of Atel_GetEventActorRot
+func_00143170	AtelSetBattleStatus	ps2	agent-review	high	writes ctrl 0 f210 bit 0; AtelGetBattleStatus reads the same bit
+func_00145EC0	Atel_SetElemsHideEventShadowOff	ps2	agent-review	high	for both attached models: Ch_SetHideEvent(v) and Ch_SetShadowMode(0)
+func_001463F0	AtelEventSetUpForBattle	ps2	agent-review	high	battle entry: standby voice, battle music, foot/vibrate/render state, swaps chr work; partner of AtelEventRemoveForBattle
+func_001478B8	Atel_BattleEndDoneStep	ps2	agent-review	high	callback queued by AtelRegistBattleEndDone: clears battle-end state, BG SEPs back, resets motion history
+func_001493C8	AtelDebugSetHyoukaMenuDisable	ps2	agent-review	high	debug only: ctrl bit 21, whose only reader is AtelGetHyoukaMenuEnable (set = disabled)
+func_0014B498	AtelGetSystemEventLevel	ps2	agent-review	high	signal level of system event i for actor type (g_AtelSystemEventLevelsType*), 0xFF if none
+func_0014B7A0	AtelGetIDFromCharHandle	ps2	agent-review	high	id of the actor bound to this Chr, else -1
+func_0014C478	AtelAddShapeTex1Nearest	ps2	agent-review	high	adds a packet to OT a setting TEX1 = 1 (LCM fixed, nearest filter); used for drawMode 0
+func_0014C4E0	AtelAddShapeTex1Default	ps2	agent-review	high	adds a packet to OT a restoring TEX1 from g_GsEnvInitPacket
+func_00150810	Native_5000_ChrSetSequence	ps2	agent-review	high	corrected from Native_5000_ChrSetMotion after reading the code
+func_001510B0	Native_501b_ChrSetSequence	ps2	agent-review	high	corrected from Native_501b_ChrSetMotion after reading the code
+func_00151F18	Native_5040_ChrSetSequence	ps2	agent-review	high	corrected from Native_5040_ChrSetMotion2 after reading the code
+func_00151F68	Atel_ChrPlayMotionByMode	ps2	agent-review	high	pops 5 args (and actor if other), mode 0 PlayMotionMarks, 1 MotionSetLow2, 2 PlayMotionInclEnd
+func_001521D8	Atel_ChrSetSequence	ps2	agent-review	high	pops sequence (and actor if other), Ch_SetSequence; shared body of 6 natives
+func_00152420	Native_5050_ChrSetMotionSeqLevelOf	ps2	agent-review	high	is in the ROM native table (pointer at 0x30c764, between 504f and 5051), so opcode 0x5050; name body OK
+func_00152D08	Atel_ChrDataReadSyncPoll	ps2	agent-review	high	shared poll body of natives 504f/5064: Ch_DataReadSync, result to p[3] when p[2]
+func_001543E0	MsAtelCameraRect	ps2	agent-review	high	pops x,y,z and calls MsCameraSetRect; like MsAtelCameraPolar
+func_00154B08	MsAtelCameraYFilter	ps2	agent-review	high	pops 3 floats and adds a Y limit to the camera area; like MsAtelCameraLineFilter
+func_00157BE8	MovieBuildFramePacketDebug	ps2	agent-review	high	MovieBuildFramePacket variant: pad 1 changes zoom, offset, blend (g_MovieDebugDraw*), then builds the frame sprite packet
+func_001585D0	MovieReleaseTaskAndWork	ps2	agent-review	high	Asserts g_MovieWorkBase, calls g_MovieTaskGroup->leave, clears task group, ready, mode and work pointers
+func_00158660	MovieEndMessageAndCamera	ps2	agent-review	high	TOMovieMessageEnd if active, clears b5076D, yiRenderDisable(0x800) if b50773, resets camera matrix if active
+func_001586F8	MovieResetCameraMatrix	ps2	agent-review	high	If g_MovieCameraMatrixActive: clears b5076D, MsSetCameraMatrix(0...), clears the flag; camera part only of func_00158660
+func_00158FE8	MovieSetDolbyFromSaveOption	ps2	agent-review	high	g_MovieDolbyFlag = bit 7 of save menu options.bytes[0]; copies it to w50714/w506C8 of the open movie
+func_00159C88	MovieReleaseStartHold	ps2	agent-review	high	Clears flag 0x100 of a running movie; the player loop waits while 0x100 is set before the first picture
+func_0015A120	MovieCheckEndAndRelease	ps2	agent-review	high	On end flag (0x8000, memory movie 0x2000) releases the movie; returns 1 when nothing is left to wait for, 0 while playing
+func_0015A568	MovieDebug_ExpandFontChar	ps2	agent-review	high	8x16 1bpp glyph (ch-0x20) from font to 16x16 RGBA32, each pixel doubled in x; source of MovieDebug_DrawChar upload
+func_0015C810	MovieViewer_CameraSetup	ps2	agent-review	high	Consumes the stream block at p5059C and, if not empty, passes it to camera builder func_00254730 and sets b5076D
+func_0015CB00	MovieViewer_PlayLoop	ps2	agent-review	high	Movie task body: start, buffers, per-frame decode/audio/frame out/stream reads, loop flag 0x80, end flag 0x8000
+func_0015DDB8	MovieViewer_FrameOutWithMessage	ps2	agent-review	high	If a picture was decoded: runs MovieViewer_FrameOut on the decoder stack, debug text, then TODrawMovieMessage
+func_0015E8C0	MovieViewer_AudioMixHalves	ps2	agent-review	high	Sibling of MovieViewer_Audio: passes p5059C+0x10 (and second block when w506C8 == 1) to AudioMixHalves, no ADPCM decode
+func_0015FC20	MovieMemReadAndDecodeTask	ps2	agent-review	high	Task: selects file group, reads work->source into work->buffer, waits, then runs func_0015FCE8
+func_0015FCE8	MovieMemDecodeLoop	ps2	agent-review	high	IPU loop over MovieChunks of a memory movie: decode, wait hdr->delay, show via displayTags[2], rewind at end, until stop
+func_001600E0	chr_movie_decode_loop	ps2	agent-review	high	Same IPU chunk loop for ChrMovieBuf: one displayTags upload to 0x3400, one tick per frame, until state.stop; task of chr_movie_main
+func_00162618	dvd_cd_modulesize_file	ps2	agent-review	high	swapped: file 16 goes to g_CdDecodeWork+4, which the HDD path loads from pfs0:modulesize.bin and debug mode from cdidx modulesize.bin
+func_001626D8	dvd_cd_sizetbl_file	ps2	agent-review	high	swapped: file 15 goes to g_CdPackedSizes, which the HDD path loads from pfs0:sizetbl.bin and debug mode from cdidx sizetbl.bin
+func_001663A0	hdd_mount_dev	ps2	agent-review	high	sceMount if not mounted, debug string hdd_mount_in; candidate agrees
+func_00166458	hdd_unmount_dev	ps2	agent-review	high	sceUmount if mounted, debug string hdd_unmount_in; candidate agrees
+func_00166FC0	hdd_format_check	ps2	agent-review	high	sceDevctl 0x4807 on HDD device; debug strings hdd_format_check_in/out
+func_00167A30	hdd_CountDirMode0BySize	ps2	agent-review	high	counts sceDread entries with first word 0 and size == arg; arg named mode in source is a size
+func_00168A60	hdd_VerifyDispThreadMain	ps2	agent-review	high	task made by hdd_ReadModuleFiles: clears frame each tick until g_HddVerifyResults is freed
+func_00170BC4	SaMovAddMotionPrediction	ps2	agent-review	high	reads reference blocks at motionX/Y (qfsrv, wraps to next blocks), adds s16 decoded residual, clamps to u8: Y 16x16, Cb/Cr 8x8
+func_00170D4C	SaMovPackDecodedToU8	ps2	agent-review	high	s16 decoded (0x60) saturated and packed to u8 output (0x64), offset+24 groups of 32; no prediction added
+func_00170DC4	SaMovFillBlackMacroblock	ps2	agent-review	high	fills 256 s16 with 0 (Y) and 128 s16 with 0x80 (Cb/Cr); used for reference blocks outside the picture
+func_001710D4	task_run_asm	ps2	agent-review	high	saves regs in scheduler, sorts live tasks into 16 priority queues, resumes each when its wait hits 0, restores; pairs task_create_asm
+func_00171568	printf_hook_set	ps2	agent-review	high	copies first 2 instrs of printf (002EF240) to trampoline 001715C0, then patches printf with j fn; used by printf_init_over/cut
+func_001715D8	SaPackRgba32ToRgb24	ps2	agent-review	high	in place: each 4 32-bit pixels -> 12 bytes, top byte dropped; count = pixels
+func_001724C8	yiReadPackedFileToWorkBuf	ps2	agent-review	high	size check against wBCB1C, TkReadMapFile(group, idx) into wBCB10; group/index form of yiReadFileToWorkBuf
+func_00172550	yiCdQueryFileSize	ps2	agent-review	high	selects CD group (f10) and queries file size (f14), result unused; same calls as TkCdSize
+func_00173108	yiScreff_entryIfEnabled	ps2	agent-review	high	calls yiScreff_entry only if render status bit 0x1000000 is set
+func_00173828	yiGetFogParam	ps2	agent-review	high	exact inverse of yiSetFogParam: returns f68378, f6837C times scale, and f68374
+func_001745E8	yiSetBattleCenter	ps2	agent-review	high	0x600150 is g_YiBattleCenter: copies input and divides by scale f68210; inverse of yiGetBattleCenter
+func_00174648	yiSetCameraMulMatrix	ps2	agent-review	high	g_YiCameraMulMatrix = *p
+func_00174698	yiGetCameraMulMatrix	ps2	agent-review	high	*p = g_YiCameraMulMatrix
+func_00174A08	yiClearLoadedObjTexIds	ps2	agent-review	high	sets g_YiLoaded Obj/Tex group and file to -1: 0 both, 1 texture, 2 object
+func_00174FF8	yiGetMatrixChunkVec	ps2	agent-review	high	copies Vec4 i of the table loaded by yiLoadMatrixChunk, returns 1, or 0 if i >= count
+func_00175060	yiSetPaletteHsvInt	ps2	agent-review	high	palette.hsv[0..3] from ints; func_001750E8 is the float version
+func_00175270	yiRender_sendTagsToMFIFO	ps2	agent-review	high	copies the built DMA tag list pBCB30 through scratchpad to the MFIFO in blocks of 0x200
+func_00175FA8	yiRender_calcBounds	ps2	agent-review	high	min/max over vertices of all objects with w14 != 1 into 681E0/681F0, size into 68200
+func_00176138	yiRender_setfrustum	ps2	agent-review	high	computes g_YiFrustum ratios and (neg) cosines X/Y from screen depth and margin, before culling
+func_001766D0	yiRender_addZbufTest2	ps2	agent-review	high	adds direct block with GS ZBUF_2 (Z writes on) and TEST_2 = 0x70000 at the end of drawing
+func_00178730	yiSendClutPacket	ps2	agent-review	high	clut mode 2-4: sends the yiClutAlloc_makepacket packet (ctx+0x10, qwc 13B10-1) by GIF DMA; then texflush
+func_00179A10	yiDrawThreeSegmentMeter	ps2	agent-review	high	draws a bar with three coloured segments ending at v1, v2, v3 and ticks each 0x104; no caller and nothing shows that the values are a load
+func_0017A398	yiDrawCaptureThumbnail	ps2	agent-review	high	textured sprite: VRAM page 0xD0 buffer (512x416 CT16) drawn at 128x104 in the top left corner
+func_0017A600	g_YiAsciiFont8x8	ps2	agent-review	high	DATA in .text: 64 glyphs x 8 bytes from 0x20, 1 bit per pixel, read by yiPrintGs8
+func_0017AB40	yiObjLoadWideRecord	ps2	agent-review	high	record to object: h80-84 and vectors 50/60/70; 0x80-byte record, not the 0x40-byte one of yiObjLoad
+func_0017ABA8	yiObjSaveWideRecord	ps2	agent-review	high	exact inverse of func_0017AB40: object to 0x80-byte record
+func_0017AC10	yiPacketNodeLoadWideRecord	ps2	agent-review	high	record to packet node: h30/32/36, f38, f3C, qwc w48, three vectors; larger layout than yiCameraLoad
+func_0017AC88	yiPacketNodeSaveWideRecord	ps2	agent-review	high	exact inverse of func_0017AC10: packet node to record
+func_0017AD00	yiFogLoadWithoutAngles	ps2	agent-review	high	record to ctx fog colour, 3 fog params, 3 back colours; unlike yiFogLoad no angles and no vector
+func_0017AE98	yiObjSaveChunk	ps2	agent-review	high	inverse of yiObjLoad: object to 0x40-byte record, written as chunk 0 by yiArc_packetwriteV110
+func_0017AF38	yiPacketNodeLoad	ps2	agent-review	high	corrected from yiCameraLoad after reading the code
+func_0017AFB0	yiPacketNodeSave	ps2	agent-review	high	corrected from yiCameraSave after reading the code
+func_0017B1F8	yiCopyRecordFourVec4	ps2	agent-review	high	copies h0, h2, w4, w8 and four Vec4 between two records of the same layout
+func_0017B390	yiSendFrameRegsPacket	ps2	agent-review	high	builds GIF packet with A+D writes to FRAME_1 and FRAME_2 and sends it on DMA channel 2
+func_0017C778	yiSendLoadImageGifVif1	ps2	agent-review	high	builds image upload (0x50-byte header + pixels), sends it by GIF, then again as VIF1 DIRECTHL
+func_0017CA18	yiExecStoreImage	ps2	agent-review	high	sends store packet, waits FINISH, reverses GS bus, sceDmaRecvN to buffer; like sceGsExecStoreImage
+func_0017CCF8	yiStoreVramToTextureData	ps2	agent-review	high	reads VRAM from 0x3C00 (64x1024 CT32) back into ctx->textureData, the buffer yiLoadVramImage writes
+func_0017DB20	yiMemoryPrintConstants	ps2	agent-review	high	only prints eight constants (0x40, one 0x80) with '%d' in yiMemory.c
+func_0017EDC8	yiImageRman_entry	ps2	agent-review	high	finds a 256x256 VRAM page with room or allocates one; assert name string in both this and foecrentry
+func_00180270	yiImage_DuplicatePixelPairs	ps2	agent-review	high	PSMT4/PSMT8: copies first pixel of each pair over the second (halves X detail); see PackHalfWidth
+func_00180BE8	yiVifCtx_Dump	ps2	agent-review	high	walks 0x400 VU quadwords x 4 words with SyncV each 16, same loop as yiDumpVu1Mem, printing removed
+func_001812C8	yiScanGifTags	ps2	agent-review	high	loops over GIF tags reading nloop and nreg with empty bodies; no output (stripped dump)
+func_00181C28	yiOmd_SplitByBounds	ps2	agent-review	high	node packets to two OMDs: triangles touching the XZ box go to dst1, the others to dst2
+func_001836E0	yiOmd_ExtractInBounds	ps2	agent-review	high	node packets to one OMD with only triangles touching the XZ box, others dropped
+func_00184F50	yiDrawAcc_SendClearPacket	ps2	agent-review	high	clears Z area, then fills target frame/scissor (or w x h) with black, sets TEST and alpha write mask
+func_00186C00	g_YiAsciiFont8x16	ps2	agent-review	high	DATA in .text: 102 glyphs x 16 bytes from 0x20, 1 bit per pixel, read by yiPrintGs and MovieDebug_ExpandFontChar
+func_00187EA0	yiKeyFrame_attachChrDObj	ps2	agent-review	high	takes free anim entry type 4 (Ch_ElemGetMatrix to dobj matrix) for this dobj; no-op if already attached
+func_0018A4E8	yiScreff_BuildClearPacket	ps2	agent-review	high	builds on the stack a black fullscreen sprite packet for FRAME page 0xD0; never sent
+func_0018A5E0	yiScreff_CaptureFrameAfterDelay	ps2	agent-review	high	counts wC0E10; only when it is 10 draws the display buffer into VRAM page 0xD0, then restores GS state
+func_0018ABA8	yiClutAlloc_ReadbackAll	ps2	agent-review	high	same address walk as yiClutAlloc_UploadAll but sceGsExecStoreImage: count CLUTs from VRAM to dst
+func_0018ADB8	yiClutAlloc_ReadbackAllToPacket	ps2	agent-review	high	same VRAM CLUT walk as yiClutAlloc_ReadbackAll (StoreImage 16x16) but writes into o->rec[i].q of the CLUT packet
+func_0018CEC8	yiPalette_ApplyFadeContrast	ps2	agent-review	high	per image with fadeScale != 1: yiColor_ScaleContrast(clut, fadeScale), then yiClutAlloc_copy16/copy256 into the packet
+func_0018D158	Native_8001_RenderBit4OnOff	ps2	agent-review	high	script table id 8001: yiRenderEnable/Disable(0x10) by argument
+func_0018D770	Native_8014_MapPartSetZ	ps2	agent-review	high	table id 8014: Yn_MapPartSet14; f14 is the layer Z (rcbgGetZ(v->f14))
+func_0018D7F8	Native_8016_MapPartSetTexPos	ps2	agent-review	high	table id 8016: Yn_MapPartSet24; i24/i28 are the texture region origin (GS CLAMP, texel lookup)
+func_0018DB90	Native_8025_BgGetScrOffsetY	ps2	agent-review	high	corrected from Native_8025_SceneGetBC after reading the code
+func_0018DBB0	Native_8026_SceneWaveC0Start	ps2	agent-review	high	table id 8026: sets the wave parameters iC8-iE0 run by rcbgSceneWaveC0Update; pair of WaveC0Stop
+func_0018DCA8	Native_8029_BgGetScrBank	ps2	agent-review	high	corrected from Native_8029_SceneGetAC after reading the code
+func_0018DCC8	Native_802a_SceneWaveDCStart	ps2	agent-review	high	table id 802a: Yn_SceneSetDC starts the wave of rcbgSceneWaveDCProc; pair of 802b SceneWaveDCStop
+func_0018E598	Native_804c_MapPartSetScale	ps2	agent-review	high	table id 804c: Yn_MapPartSet44(part, f, f), f44/f48 = scale X/Y
+func_0018E5F8	Native_804d_MapPartSetScaleX	ps2	agent-review	high	table id 804d: Yn_MapPartSet44(part, f, 0), 0 leaves Y unchanged
+func_0018E658	Native_804e_MapPartSetScaleY	ps2	agent-review	high	table id 804e: Yn_MapPartSet44(part, 0, f), 0 leaves X unchanged
+func_001908B0	rcPrimDiamond	ps2	agent-review	high	4 points at 90/180/0/270 degrees, vertical pair at half radius, drawn as a triangle strip (0x4C) by rcPrimDraw2D
+func_00190A00	rcPrimDiamondLine	ps2	agent-review	high	Same diamond in outline order with a closing fifth point, drawn as a line strip (0x42); compare rcPrimTriLine
+func_00192848	rcbgRestoreRegPacket	ps2	agent-review	high	Writes the A+D tag with default ZBUF, TEST, TEX1, TEXA from g_GsEnvInitPacket and returns the end; body of rcbgRestoreReg
+func_001946E0	rcbgProc	ps2	agent-review	high	Whole body of Yn_FieldProc: preload fp objects, scene proc, debug draw; joins rcbgInit/rcbgFini
+func_00195A88	rcbgModelPrintVertexXZ	ps2	agent-review	high	rcPrints index, x and z of every s16 vertex of the model
+func_00195C58	rcbgGuideMakeModelFromId	ps2	agent-review	high	Builds a one-primitive triangle model from Sg_IdGetPtr vertices and groups, sets g->model, calls rcbgGuideSetModelSub
+func_00199630	rcbgSceneDrawLayerSorted	ps2	agent-review	high	Draws layers in descending z; args select normal pass, bit-6 (after ot3d) pass, or redraw of layers at z >= f108
+func_00199E08	rcbgSceneGetLayerAlpha	ps2	agent-review	high	Bounds-checks x,y in layer idx and returns the palette alpha (byte 3) of the texel there, 0 outside
+func_0019A2E0	rcbgTrxSendFrame	ps2	agent-review	high	BITBLTBUF/TRXPOS/TRXREG/TRXDIR + REF to the pendingFrame entry, sceDmaSend on GIF and sync; used by rcbgTrxDraw
+func_0019A420	rcbgTrxInitImageTags	ps2	agent-review	high	Writes the IMAGE-mode GIF tag (NLOOP from stride) at the head of every frame entry
+func_0019B4F8	rcbgFPm173Proc	ps2	agent-review	high	If active, dispatches state to rcbgFPm173ProcJect/Konjyo/func_0019B6F0/ProcKieru, then time++
+func_0019B6F0	rcbgFPm173ProcState2	ps2	agent-review	high	Sphere is not shown by the code: state 2 of rcbgFPm173Proc only restarts fp effect 0x4E at time 0x7C and clears active
+func_0019C5F8	Yn_PreBgGetScrOffsetY	ps2	agent-review	high	corrected from Yn_SceneGetBC after reading the code
+func_0019C6E0	Yn_PreBgGetScrBank	ps2	agent-review	high	corrected from Yn_SceneGetAC after reading the code
+func_0019D3C8	rcDummyLinkRefs	ps2	agent-review	high	No callers; calls unrelated rcdt/rcbg/rcef routines on uninitialised locals, so it only references them
+func_0019E160	rcdtRsd2Fini	ps2	agent-review	high	corrected from rcdtRsd2Load after reading the code
+func_0019E248	rcdtRsdLoad	ps2	agent-review	high	Parses the .rsd tokens via rcdtRsdLoad_LoadPly/LoadMat; its own error string is "rcdtRsdLoad : File not found."
+func_001A2148	rcefTaskWaitMotionSeq	ps2	agent-review	high	Task sequence: returns to its caller once MsEffectCheckMotion(arg0) is -1 (no pending motion)
+func_001A2198	rcefTaskWaitMoveSeq	ps2	agent-review	high	Task sequence: returns to its caller once MsMoveCheck(arg0) is 0 (character not moving)
+func_001A2270	rcefTaskWaitMotionFrameStopSeq	ps2	agent-review	high	Waits until the motion frame equals arg1, sets the effect motion speed to 0, then returns
+func_001A2300	rcefTaskWaitEffectFlagSeq	ps2	agent-review	high	Task sequence: returns to its caller once AtelGetEffectFlag(arg0) is nonzero
+func_001A2608	rcefChrDraw	ps2	agent-review	high	Draws the mdc copy made by rcefChrNew: view/screen matrix, texture and clut load, op1_mdc_draw
+func_001A3890	rcefCalcChrClutAddMul	ps2	agent-review	high	All CLUTs of the character: dst = clamp((org + add) * mul) per channel
+func_001A4288	rcefPlaySe	ps2	agent-review	high	Gets sound resource 6/id and always calls op_oef2_se_on(se, 0x40, 0x100); pair of rcefPlayStream
+func_001A4310	rcefPlaySeIfCueIdle	ps2	agent-review	high	op_oef2_se_on(id, 0x40, 0x100) only when op_oef2_sound_cue_check returns 0
+func_001A82A8	MsCameraSetFocusEnable	ps2	agent-review	high	corrected from MsCameraSetDepthMaskMode after reading the code
+func_001A8340	MsCameraSetFocus	ps2	agent-review	high	stores focus value [which]; MsCamera matrix step passes it to Sg_SetFocus(which, v)
+func_001A89B0	MsCameraTargetPolar	ps2	agent-review	high	area target v30 to polar around rec origin plus yaw offset v50[0]; step for MsCameraSetTargetPolar (kind 9)
+func_001A8B38	MsCameraAddYFilter	ps2	agent-review	high	adds limit type 1/3, which MsCameraLimits applies to v50[1] (min lo, max hi); like MsCameraAddLineFilter
+func_001A8DA0	MsCameraSleepFilter	ps2	agent-review	high	sets area b05; MsCameraMoveStep skips MsCameraLimits when set; Native_600e_camSleepFilter
+func_001A9550	MsCameraSetMoveFrame	ps2	agent-review	high	starts fades with total frames and mode (1 linear, 3 cosine) for MsAtelCameraMoveFrame
+func_001A96A8	MsCameraSetMoveAcc	ps2	agent-review	high	starts mode 2 fades with accel/const/decel times t0,t1,t2 for MsAtelCameraMoveAcc
+func_001A9860	MsCameraSetMoveDivide	ps2	agent-review	high	sets area v70, the divisors MsCameraProcess uses to approach the target per frame
+func_001A9948	MsCameraSetShakeOffset	ps2	agent-review	high	if camera a is current, sets rec v90, the shake offset added to the position (v10 = v20 + v90)
+func_001AC400	MsApplyMatrixTrans	ps2	agent-review	high	dst = unit rotation columns, translation column = matrix * vec; loads basis like MsMulMatrix
+func_001ACF10	MsRndClock	ps2	agent-review	high	LCG on g_MsRndSeedClock mixed with TkGetTotalSyncVCounter, returns 31 bits
+func_001AFA20	MsDebugFill	ps2	agent-review	high	if TODebugGetPadPrintFlag: n<0 cycles g_MsDebugFillColor 0-7, then Sg_DebugFill(n)
+func_001B0FE8	MsCheckHitTerminateAll	ps2	agent-review	high	-1 and records actorId if any of 31 chrs has hitTerminateFlag, else 0; cf. MsCheckChrHitMotionAll
+func_001B1490	MsBtlReadCueRegistChrWeapon	ps2	agent-review	high	for weapon slots in mask: sets the weapon model id and MsBtlReadCueRegist's its model reads
+func_001B38E8	MsSelectRandomFormation	ps2	agent-review	high	random pick in the run of formations with partyCount==arg, sets selectedFormation, MsCopyPointsOffset
+func_001B3A80	MsSelectRandomFormation3	ps2	agent-review	high	calls the random formation pick with partyCount 3; the extra random scalar index is unused
+func_001B5298	MsSetChrFormation	ps2	agent-review	high	sets movePosition.formation and battlePosition.formation = v, -1 if id valid
+func_001B66E0	MsGetChrPosFromBtlChr	ps2	agent-review	high	too close to applied MsGetChrBtlPos, which returns the battle/home position; this takes a BtlChr* and returns the current position (body of MsGetChrPos)
+func_001B6790	MsGetChrPos	ps2	agent-review	high	id version: MsBtlChrNumCheck then BtlChr* position getter; counterpart of MsSetChrPos; candidate agrees
+func_001B69D0	MsGetChrOrgCenterPos	ps2	agent-review	high	translation of Ch_GetOrgMatrix if set, else chr pos raised by half height when flying/underwater
+func_001B7498	MsSetBtlChrWeight	ps2	agent-review	high	Ch_SetWeight: >0 own weight f19C, <0 -1.0, 0 0.0; candidate agrees
+func_001B84F8	MsGetChrMotionSpeedNormal	ps2	agent-review	high	returns c->motionSpeedNormal, 0 for invalid id
+func_001B8548	MsCheckChrDisableMove	ps2	agent-review	high	1 if disableMoveFlag or stone is set, else 0
+func_001B8670	MsSetChrTargetDir	ps2	agent-review	high	sets override flag f1D0 and angle f1FC, which MsGetChrTargetDir returns
+func_001BB140	MsCheckRamChrNameConvert	ps2	agent-review	high	-1 if lang 0, English off and fA95: MsGetRamChrName then converts with Atel_NameFromLang1
+func_001BD360	MsGetSaveConfigEnglish	ps2	agent-review	high	reads options bit 16, which MsSetSaveConfigEnglish writes; same MsGetCheckEnglish and lang 6 guards
+func_001C0618	MsCalcLevelFromAP	ps2	agent-review	high	largest level whose player AP curve value (next function) is <= b
+func_001C0680	MsCalcLevelAP	ps2	agent-review	high	(x*apCubic + apQuadratic)*x*x - apLinear from the player data table; inverse is the function above
+func_001C3758	MsCounterCommandProcess	ps2	agent-review	high	on counterPending: MsInsertBtlCommand of c2 forcedCommand at the attacker, then clears counterPending
+func_001C9278	MsCheckChrBtlPosAll	ps2	agent-review	high	1 if any of 31 chrs has adjustPos; MsCheckPlyBtlPosAll does the same test for 18
+func_001CA438	MsCheckChrDamageEnd	ps2	agent-review	high	fAB0=1 and returns 1 when number count and effect counters are 0, else fAB0=5 (retry) and 0
+func_001CDD38	MsEffectPlayEndMotion	ps2	agent-review	high	motion[1] is the motion MsEffectEnd plays when the effect ends; nothing shows a "return"; this resets the motion disable and plays it without the direction turning
+func_001CF278	MsSetHitFlagEffect	ps2	agent-review	high	MsSetChrEffectNext per hitFlags bit (Shell, Protect, Defend, shield, immunity); returns bit count
+func_001D1510	MsGetSummonMagicEffect	ps2	agent-review	high	SummonEffects by mode: first/repeat, dismiss, death; returns magicEffect, outputs type and lowerMusic
+func_001D1A30	MsActivateSavedParty	ps2	agent-review	high	participation.active = 1 for each non-escaped g_BtlPartySaved member
+func_001D2170	MsCheckMotionPosEnable	ps2	agent-review	high	predicate: whether MsMotionPosCheck should compute adjustPos for this chr
+func_001D2958	MsMoveChrOne	ps2	agent-review	high	per-chr step of MsMoveChr (loops 31): spline, polar and target moves plus direction ramp
+func_001D3B10	MsGetChrTargetDist	ps2	agent-review	high	distance chr to MsGetChrTargetInfo(kind) target minus both radii
+func_001D8128	MsGsPosToScreenPos	ps2	agent-review	high	GS 12.4 coords to pixels: x/16-0x700, y/16-0x730, null outputs allowed
+func_001D9730	MsCheckNoInputCue	ps2	agent-review	high	1 if no input cue has this id and sub, 0 if one is found
+func_001DB3B8	MsCheckRegenBeforeAction	ps2	agent-review	high	2 if regen will tick on a zombie chr, 1 if only on others, 0 none; same test as MsCheckStatusBeforeAction
+func_001DD5F8	MsFieldItemGetRewards	ps2	agent-review	high	fills BattleRewards from field item table entry: item, key item, gear or gil
+func_001E0410	MsInitBallSpline	ps2	agent-review	high	stores start pos in f50 and target offset g_BtlBallTargetOfs, both read by MsSetBallSpline
+func_001E6418	Native_7029_btlSetFlying	ps2	agent-review	high	is in the ROM native table (pointer at 0x320344, between 7028 and 702a), so opcode 0x7029; name body OK
+func_001E7918	Native_7126_btlSetChrNoDispose	ps2	agent-review	high	is in the ROM native table (pointer at 0x321314, after 7125), so opcode 0x7126; name body OK
+func_001E9380	Native_7032_btlSetChrBtlDir	ps2	agent-review	high	is in the ROM native table (pointer at 0x3203d4, between 7031 and 7033), so opcode 0x7032; name body OK
+func_001EFDF8	TOMakePktBoxXY2RGBA	ps2	agent-review	high	flat RGBA sprite x0,y0..x1,y1; same code as TOMakePktBoxXYWHRGBA but with corner coordinates
+func_001F0108	TODrawBoxXY2RGBA	ps2	agent-review	high	second copy of func_001EFDF8 in the TODrawBox group; flat RGBA box by corners
+func_001F0218	TODrawBoxXYWHRGBA	ps2	agent-review	high	same body as TOMakePktBoxXYWHRGBA, in the TODrawBox group; flat RGBA box x,y,w,h
+func_001F0328	TODrawBoxXYWHC2	ps2	agent-review	high	quad x,y,w,h with c0 on left and c1 on right vertices; XYWH twin of TODrawBoxXY2C2
+func_001F0A20	TOMakePktMovieFont1612Edge	ps2	agent-review	high	glyph drawn 10 times at g_TOMovieFontEdgeOffsets, before TOMakePktMovieFont1612Font
+func_001F1408	TOMakePktFont1612Edge	ps2	agent-review	high	glyph drawn 10 times at g_TOFontEdgeOffsets, then TOCtrlPkt; edge pass of TOMakePktFont1612 style 1
+func_001F1630	_TOMakePktFont1612Edge	ps2	agent-review	high	same as func_001F1408 without TOCtrlPkt, as _TOMakePktFont1612Shadow; used by the TOAddPkt list builders
+func_001F24B8	TOMkpHandCursorResetScissor	ps2	agent-review	high	sets full-screen scissor, then if c == 0 draws shape 0x2D (the hand cursor of func_001FE578) at a,b
+func_001F2F98	TOMkpWindowFrameSheet3E00	ps2	agent-review	high	corrected from TOMkpWindow1612FrameXYWH after reading the code
+func_001F31E0	TOMkpBlackBarXYW	ps2	agent-review	high	wraps func_001F9200: black 0x80-alpha box x,y,w, 19 px high; alpha argument is ignored by the callee
+func_001F6F88	TOAdpWindowFrameSheet3E00	ps2	agent-review	high	9-part window frame x0,y0,x1,y1 from texture page 0x3E00; twin of TOAdpWindowFrameSheet3F00
+func_001F8418	TOAdpCursorFlipRGBA	ps2	agent-review	high	cursor sprite of TkMenuDrawCursor2, coloured; c=0 plain left of x, c=1 mirrored right of x
+func_001F8800	TOAdpIconSpriteTriple	ps2	agent-review	high	three func_001F9548 calls: icon sprites 8, 3 and 2 at fixed offsets from x,y
+func_001F8860	TOAdpWindow1612Frame	ps2	agent-review	high	corrected from TOMkpWindow1612Frame after reading the code
+func_001F8BD8	TOAdpThreePartBarH14	ps2	agent-review	high	left cap, stretched middle, right cap, 14 px high, fixed 0x80 grey; x,y,w
+func_001F9200	TOAdpBlackBarXYW	ps2	agent-review	high	packet-pointer version of TOMkpBlackBarXYW: opaque black bar
+func_001F9378	TOAdpThreePartBarH18RGBA	ps2	agent-review	high	left cap 12, stretched middle, right cap 12, 18 px high, RGBA colour; x,y,w
+func_001F9548	TOAdpIconSprite	ps2	agent-review	high	draws sprite idx of g_TOIconSpriteRects (u,v,w,h) at x,y into the given list
+func_001F9960	TOAdpBtlDamageNumRGBA	ps2	agent-review	high	list builder behind TOMakePktBtlDamageNumRGBA: 12x16 glyph a (5 per row) from page 0x3F00
+func_001F9B48	TOAdpBtlIconRGBA	ps2	agent-review	high	list builder behind TOMakePktBtlIcon/IconA: g_TOBtlIconUvRects[a] at b,c with RGBA
+func_001F9D78	TOAdpButtonIconRGBA	ps2	agent-review	high	list builder behind TOMkpButtonIcon: button code to shape (0x30-39, 0x40-4F d-pad bits, 0x60) with RGBA
+func_001FBD08	TOMkpZFillRectXY2	ps2	agent-review	high	Sprite x0,y0-x1,y1 at depth z, ATST NEVER + AFAIL ZB_ONLY + ZTST ALWAYS: writes Z only. Unlike TOMakePktZClear sets scissor, one RGBA
+func_001FBE20	TOMkpVertBarStep10	ps2	agent-review	high	Untextured grey 0xE3 sprite, 2 px wide, 80 px high, at y + n*10; n == 8 ends at y+0xAC
+func_001FC1F0	TOMkpSheetBSprite32x11Scale	ps2	agent-review	high	Sheet B (TEX0 TBP 3F00) texels DF,8D-FF,98 as sprite centred on x,y, size 32x11 * scale/100, alpha arg
+func_001FC9B0	TOMkpPadShapeByIndex	ps2	agent-review	high	Draws 4 shapes g_TOPadDpadShapeIds[n] and, for n >= 0x10, g_TOPadButtonShapeIds[n-0x10]; index, not a pad bit mask
+func_001FDA70	TOAdpShapePartIndexXYWHC2	ps2	agent-review	high	corrected from TOMkpShapePartIndexXYWHC2 after reading the code
+func_001FDD78	TOMkpShapePartIndexXYWHC2	ps2	agent-review	high	cursor wrapper + TOCtrlPkt = the Mkp form, like TOMkpShapeXYWHC2; func_001FDA70 has the name now but takes a packet and returns its end: rename it first (TOAdpShapePartIndexXYWHC2)
+func_001FE2F8	TOAdpShapeCursorId8Id9	ps2	agent-review	high	Appends cursor shape to packet p and returns end; mode 0 = shape 8, mode 1 = shape 9; part 0 tinted g_TOCursorColorHand
+func_001FE578	TOAdpShapeCursorId45Id9	ps2	agent-review	high	Same body as func_001FE2F8 but mode 0 = shape 0x2D (45); mode 1 = shape 9; appends to p and returns end
+func_001FE7F8	TOMakePktShapeCursor	ps2	agent-review	high	Cursor shape into current packet: mode 0 shape 0x2D, 4 shape 8, 5 shape 9 (4/5 clamped to screen), tint g_TOCursorColor*
+func_001FECB8	TOMkpShapeGsXY	ps2	agent-review	high	Looks up shape by id (bank 0/1), sets TEX0, draws parts with x,y in raw GS 12.4 units (no Offset helper)
+func_001FEE30	TOMkpShapePartsGsXY	ps2	agent-review	high	Part loop of a MenuShape: flipX/flipY, dx<<4 + x written directly as XYZ; no TEX0 setup of its own
+func_001FF0F8	TOAdpShapeLeftRight	ps2	agent-review	high	corrected from TOMkpShapeLeftRight after reading the code
+func_001FF398	TOMkpSheetABoxXYWHC2	ps2	agent-review	high	Untextured gouraud strip x,y,w,h, left edge c0, right edge c1; unlike the TODrawBox group it also sets TEX0 to sheet A
+func_001FF500	TOMkpPlateShape4And5XYWC2_Rfix	ps2	agent-review	high	Shape 4 stretched to w - shape5.w with c0->c1, then shape 5 at the right end in c1; h arg unused; cf. TODrawMenuPlateXYWC2_Rfix
+func_001FF828	TOMkpSheetBSprite178x65	ps2	agent-review	high	Sheet B texels 0,0-B2,41 drawn 1:1 with top-left at x,y, fixed alpha 0x80
+func_001FF9F0	TOMkpSheetBSprite178x65Alpha	ps2	agent-review	high	Same as func_001FF828 with the vertex alpha taken from the third argument
+func_001FFBC8	TOMkpSheetBSprite178x65Scale	ps2	agent-review	high	Same texels, sprite centred on x,y, size 178x65 * scale/100, alpha argument
+func_001FFFF0	TOMkpFacePlySmnSprite	ps2	agent-review	high	g_TOPktCursor = func_00200040(cursor, id, x, y, 0x80 x4); Mkp wrapper like TOMkpFaceSprite
+func_00200040	TOAdpFacePlySmnSprite	ps2	agent-review	high	Appends 91x98 face: id<7 from 3A00 (TOMenuTransFacePlyTex), else id-8 from 3800 (TOMenuTransFaceSmnTex); RGBA args
+func_002040F8	TOApplyMacroCommandBaseType	ps2	agent-review	high	For 32 macro commands of slot i: type = baseType, then baseType = -1
+func_002070A8	TODrawChangeMacroLimit	ps2	agent-review	high	TODrawChangeMacro2 loop with explicit id, count and limit args, TOMakePktFont1612 per glyph; returns the count
+func_00208458	TOMesToSjis	ps2	agent-review	high	Converts message font codes to 2-byte chars via g_TOSjisConvTable, zero terminated; Japanese branch handles 2-byte codes
+func_0020BEE0	TOGetMenuLangFileGroup	ps2	agent-review	high	Returns file group 4 if lang swap flag and current language are 1, else 0x12; passed to TODVDFileStartRead(group)
+func_002130F8	TOBtlWinRangeNoop	ps2	agent-review	high	Clamps top-cols and start+rows*cols to 0..count, discards both and returns 0; no side effect
+func_00217830	TODrawAMES_AREA_XY	ps2	agent-review	high	TODrawAMES family: type 10/0x2000, area 0,12,0x200,12, position from args b,c, priority 4, focus, open
+func_00220748	TOMenuQueuePushA	ps2	agent-review	high	appends to a 4-entry queue that is only ever reset; nothing reads it, so "Req" is not proven (struct name ReqQueue is marked as guessed)
+func_00220798	TOMenuQueuePushB	ps2	agent-review	high	same as func_00220748 for D_00692C20; "Req" is not proven
+func_00221128	BtlEnd_GetApLeft	ps2	agent-review	high	corrected from BtlEnd_GetResult after reading the code
+func_00221140	BtlEnd_SetApLeft	ps2	agent-review	high	corrected from BtlEnd_SetResult after reading the code
+func_00222820	BtlEnd_DrawChrSpRow	ps2	agent-review	high	row: chr name, sphere level value, plate and step mark for list entry r
+func_00222910	BtlEnd_DrawChrApValues	ps2	agent-review	high	draws BtlEnd_GetResult AP and AP left to next level for one list entry
+func_00223878	BtlEnd_DrawCaptionFixed	ps2	agent-review	high	caption text in a fixed 0xE8x0x16 window; BtlEnd_DrawCaption sizes it from the text
+func_002243C0	BtlEnd_DrawSheetCellPlate	ps2	agent-review	high	plate shape pair 0xDA/0xDB plus TOMkpMenuSheetCell(a0), kicked at once
+func_00225668	TkMn2DrawHLine	ps2	agent-review	high	line primitive (0x1C9) x..x+w at y, colours c0 to c1
+func_002259E8	TkMn2SendDmaVif1	ps2	agent-review	high	DMA channel 1 with tag transfer on, FlushCache, sceDmaSend
+func_00225BE8	TkMn2DrawEntryBar	ps2	agent-review	high	TOMoveEntry (width grows from 0) then TOAddPktWindowEntryBar
+func_00225C70	TkMn2DrawWindowEntryBar	ps2	agent-review	high	TOMoveWindowEntry (full width at once) then TOAddPktWindowEntryBar
+func_00225CF8	TkMn2AddPktScreenStrip	ps2	agent-review	high	adds 512x32 textured sprite at x,y with alpha/gray to a packet
+func_00225DE0	TkMn2DrawScreenStrip	ps2	agent-review	high	draws one strip to g_TkMn2DrawCursor; TkMn2DrawScreenStrips loops it 13 times
+func_00225F30	TkMn2DrawChrStatusPlate	ps2	agent-review	high	wraps TOMenuDrawChrStatusPlate, highlight rect if chr is in party bits
+func_00226018	TkMn2DrawChrSmallPlate	ps2	agent-review	high	optional party rect, then TOMenuDrawChrSmallPlate wrapped in a DMA tag; twin of TkMn2DrawChrStatusPlate
+func_00226100	TkMn2DrawChrHpMpPlate	ps2	agent-review	high	wraps TOMenuDrawChrHpMpPlate with DMA tag
+func_00226188	TkMn2DrawChrNamePlate	ps2	agent-review	high	wraps TOMenuDrawChrNamePlate with DMA tag
+func_00226210	TkMn2DrawSheetCellPlate	ps2	agent-review	high	wraps TOAddPktSheetCellPlate with DMA tag
+func_00226290	TkMn2DrawSheetCellPlateShade	ps2	agent-review	high	wraps TOAddPktSheetCellPlateRGBA with g_TkMn2FontShade colour
+func_00226D88	TkMn2DrawShapeByKind	ps2	agent-review	high	wraps TOAdpShapeByKind(x,y,kind) into g_TkMn2DrawCursor packet
+func_00226E10	TkMn2DrawShapeXY	ps2	agent-review	high	wraps TOAddPktShapeXY(shape,x,y) into g_TkMn2DrawCursor packet; args x,y,shape
+func_002270F8	TkMn2DrawHandCursor	ps2	agent-review	high	draws func_001FE578 mode 0 (shape 0x2D, g_TOCursorColorHand) at x,y; c!=0 blinks on frame count & 2
+func_002274A0	TkMn2DrawScissorWipeY	ps2	agent-review	high	full-width scissor over y..y+h; mode 1 shows |ratio| part, mode 2 the remainder, sign picks top/bottom side
+func_00227F10	TkFindLegendWeapon	ps2	agent-review	high	corrected from TkSetLegendAbility after reading the code
+func_00227FD8	TkSetLegendAbility	ps2	agent-review	high	this is the setter (copies 4 abilities, recalcs); called by Native_0215_SetLegendAbility; func_00227F10, which has the name now, only finds the weapon: rename it first (TkFindLegendWeapon)
+func_0022D588	MenuSummon_CloseStatusWindow	ps2	agent-review	high	sets closeRequested, clears g_TkMenuSummonStatusWindow; inverse of MenuSummon_OpenStatusWindow
+func_0022F9E8	MenuSummon_CmdSelectionCheck	ps2	agent-review	high	installed as control.check (MenuSelectionCheck); returns 0 for cmd kind 1 when summon id >= 14, else 1
+func_00231E10	MenuKaizou_DrawStatusBG	ps2	agent-review	high	same alpha=level>>5 fill as TkMn2DrawStatusBG, only the top y differs; Alpha suffix claims a difference that does not exist
+func_00236560	MenuSubCmd_OpenMain	ps2	agent-review	high	Base variant of MenuSubCmd_OpenMainA/B/C: yes/no window, style 1, waitForInput 1, playSound 1
+func_002396F8	MenuWShop_SubWindow4Draw	ps2	agent-review	high	installed as draw by MenuWShop_OpenSubWindow4; owner face, compare panel, gil plate
+func_0023EC50	MenuSaveLoad_FinishSyncToggle	ps2	agent-review	high	completes only step 2 of MenuSaveLoad_SyncToggle's card query; returns 1 when nothing is left pending, 0 while busy
+func_0023ED88	MenuSaveLoad_ScanSlots	ps2	agent-review	high	state machine: reads SaveSummary of 99 slots, sets slot states/used KB/latest slot, then free KB and MarkSlots
+func_00241308	TOSaveMenuOpen	ps2	agent-review	high	identical to TOLoadMenuOpen except g_TkMenuLoadMode = 0 instead of 1
+func_00242300	MenuMain_LoadPsmt8Image256	ps2	agent-review	high	sceGsExecLoadImage of a 256x256 PSMT8 (0x13), bw 4 image to VRAM y/64
+func_00244678	MenuMain_SaveVram7Blocks	ps2	agent-review	high	as MenuMain_SaveVram (13 blocks from 0xBC000) but 7 blocks of 0x10000 bytes from VRAM 0x68000
+func_00244938	MenuMain_RestoreVram7Blocks	ps2	agent-review	high	inverse of func_00244678: MenuMain_LoadVramBlock x7 to VRAM 0x68000
+func_002449E0	TkMenuSwapDBuffDc	ps2	agent-review	high	sceGsSwapDBuffDc, then programs PMODE and both DISPFB/DISPLAY circuits, circuit 1 one line up
+func_00245B68	TkMenuDrawBarCaps	ps2	agent-review	high	menu packet wrapper of func_001F87D8 = TOAdpBarCaps in 0x80 grey; x,y,w
+func_00245C70	TkMenuDrawBarCaps2	ps2	agent-review	high	byte-for-byte same body as func_00245B68 (TOAdpBarCaps in grey); second copy
+func_00245D00	TkMenuDrawEndCapBarRSprite20	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarR with sprite id 0x20, flag 0
+func_00245D90	TkMenuDrawEndCapBarRSprite24	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarR with sprite id 0x24, flag 0
+func_00245E20	TkMenuDrawEndCapBarRSprite26	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarR with sprite id 0x26, flag 1
+func_00245EB0	TkMenuDrawEndCapBarRSprite22	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarR with sprite id 0x22, flag 1
+func_00245F40	TkMenuDrawEndCapBarLSprite20	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarL (mirrored) with sprite id 0x20, flag 0
+func_00245FD0	TkMenuDrawEndCapBarLSprite24	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarL (mirrored) with sprite id 0x24, flag 0
+func_00246060	TkMenuDrawEndCapBarLSprite26	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarL (mirrored) with sprite id 0x26, flag 1
+func_002460F0	TkMenuDrawEndCapBarLSprite22	ps2	agent-review	high	packet wrapper of TkMenuDrawEndCapBarL (mirrored) with sprite id 0x22, flag 1
+func_00246180	TkMenuDrawSp3ThreeSegmentBar	ps2	agent-review	high	menu packet (DMA tag) wrapper of the builder TkMenuDrawThreeSegmentBar; x,y,w1,w2
+func_00246348	TkMenuDrawBaseMesClutNonEmpty	ps2	agent-review	high	if strlen(s) != 0 adds TOAddPktBaseMesFont(s,x,y,clut) to the menu packet
+func_002464C0	TkMenuDrawEasyMes1612ClutAlpha	ps2	agent-review	high	wraps TOAddPktMesFontLStyleAlpha(s,x,y,clut,alpha); sibling of TkMenuDrawEasyMes1612ClutRight
+func_00246558	TkMenuDrawChar1612	ps2	agent-review	high	wraps TOAddPktMesFontLChar: draws one 1612 font glyph at x,y
+func_002465E0	TkMenuDrawValueFontS	ps2	agent-review	high	menu packet wrapper of TOAdpValueFontS(value,x,y,clut), left aligned
+func_00246670	TkMenuDrawValueFontSRight	ps2	agent-review	high	menu packet wrapper of TOAdpValueFontSRight(value,x,y,clut)
+func_00246700	TkMenuDrawValueFontLRight	ps2	agent-review	high	menu packet wrapper of TOAdpValueFontLRight(value,x,y,clut)
+func_00246958	TkMenuDrawItemNameIcon	ps2	agent-review	high	menu packet wrapper of TOAddPktMenuItemNameIcon
+func_002469E8	TkMenuDrawWeaponNameIcon	ps2	agent-review	high	menu packet wrapper of TOAddPktMenuWeaponNameIcon
+func_00246A78	TkMenuDrawAbilityNameIcon	ps2	agent-review	high	menu packet wrapper of TOAddPktMenuAbilityNameIcon
+func_00246B08	TkMenuDrawChrNameIcon	ps2	agent-review	high	menu packet wrapper of TOAddPktChrNameIcon
+func_00246B98	TkMenuDrawKeyItemNameIcon	ps2	agent-review	high	menu packet wrapper of TOAddPktMenuKeyItemNameIcon
+func_00246C28	TkMenuDrawActionNameIcon	ps2	agent-review	high	menu packet wrapper of TOAddPktMenuActionNameIcon
+func_00246CB8	TkMenuDrawThreePartBarH14	ps2	agent-review	high	menu packet wrapper of func_001F8BD8: cap, stretched middle, cap, 14 px high; x,y,w
+func_00246D40	TkMenuDrawWindowFrameSetScissor	ps2	agent-review	high	draws func_001F6F88 frame for x,y,w,h, then scissors to the inside; returns 1 if there is an inside
+func_00246E30	TkMenuDrawWindowFrame	ps2	agent-review	high	draws func_001F6F88 frame for x,y,w,h; same as func_00246D40 without the inner scissor
+func_00246EC0	TkMenuDrawThreePartBarH18	ps2	agent-review	high	menu packet wrapper of func_001F9350/9378: three-part bar 18 px high in grey; x,y,w
+func_00246F48	TkMenuDrawBlackBarFullWidth	ps2	agent-review	high	func_001F91D8(0,y,0x200): black 0x80-alpha box 19 px high across the screen
+func_00246FC8	TkMenuDrawBlackBar	ps2	agent-review	high	func_001F91D8(x,y,w): black 0x80-alpha box 19 px high
+func_00247138	TkMenuDrawCurvedBox	ps2	agent-review	high	menu packet wrapper of MenuDraw_CurvedBox(flags, box)
+func_002471B8	TkMenuDrawScissorWipeY	ps2	agent-review	high	scissor over bounds y/height less 3 px edges; mode 1 shows |v|/4096 part, mode 2 the remainder
+func_002472A8	TkMenuDrawScissorWipeYTrimTop10	ps2	agent-review	high	calls func_002471B8 with y+10/height-10, then restores the bounds
+func_00247300	TkMenuDrawIconSpriteTriple	ps2	agent-review	high	menu packet wrapper of func_001F8800 (icon sprites 8, 3, 2 at x,y)
+func_00247380	TkMenuDrawIconSprite	ps2	agent-review	high	menu packet wrapper of func_001F9548 (x, y, g_TOIconSpriteRects index)
+func_00247BC8	TkMenuDrawSp3WithBorder	ps2	agent-review	high	draws the sprite and then a border over it; Sp3Border reads as border only
+func_00247CF8	TkMenuDrawSp3AWithBorder	ps2	agent-review	high	draws the sprite with given alpha and then a border over it; Sp3ABorder reads as border only
+func_00247E30	TkMenuDrawSp3P2	ps2	agent-review	high	the argument 2 is unused in MenuDraw_Sp3Body, so there is no mode; named after callee MenuDraw_SpriteP2
+func_00247EB8	TkMenuDrawSp3P2A	ps2	agent-review	high	the argument 2 is unused in MenuDraw_Sp3Body, so there is no mode; named after callee MenuDraw_SpriteP2A
+func_002491D0	TkMenuDrawScrollListRows	ps2	agent-review	high	calls row callback(index,x,y) for each visible row from top index, y shifted by scroll/4096 rows, extra rows added
+func_002492A0	TkMenuSendDmaVif1	ps2	agent-review	high	tag-transfer DMA send of g_TkMenuPacketBase on channel 1 (VIF1) after VU1 sync and FlushCache; like TkMn2SendDmaVif1
+func_00249988	TkMenuDrawShapeXY	ps2	agent-review	high	menu packet wrapper of TOAddPktShapeXY(shape,x,y); args x,y,shape
+func_00251BD0	SqsSetReverb	ps2	agent-review	high	Command 10; the IOP handler fills SdEffectAttr (core, mode, depth, delay, feedback) and sets the SPU2 effect attributes
+func_00251D58	SqsWaveSlotLoad	ps2	agent-review	high	Command 0xF; the IOP wave thread loads wave id b into slot a; waits for completion
+func_002524B8	iMusicPlayStatus	ps2	agent-review	high	RPC 8: playing state of both IOP music controls, ORed over the last 4 replies; behind Native_01bb_GetMusicPlayState
+func_00252768	SqsSeBlockWaveLoad	ps2	agent-review	high	Command 0x28; the IOP finds entry a of the SE block and loads its wave; b=1 waits for completion
+func_00252AE8	SqsSePlayStatus	ps2	agent-review	high	RPC 0xE: bit mask of the 24 active IOP SE voices, ORed over the last 4 replies
+func_00252BB0	iVoiceStandby	ps2	agent-review	high	Command 0x34 with file name, sector, offset: the IOP opens the VAG stream that iVoiceStart later plays
+func_00253628	SqsBattleStreamingDataSend	ps2	agent-review	high	SIF DMA of two stream buffers to the IOP wave buffer (+0x10000 for b); precedes SqsBattleStreamingStart
+func_00253988	SqsSpuCaptureRead	ps2	agent-review	high	RPC 0x18: the IOP reads 0x800 bytes at SPU2 address 0x1800; returned in out after 0x40 bytes
+func_00253A98	SqsSpuVoiceKeyOn	ps2	agent-review	high	RPC 0x1A: the IOP writes raw start/loop address, pitch, ADSR, volume to core 1 voices and keys them on
+func_00253AF8	SqsSpuVoiceSetParam	ps2	agent-review	high	RPC 0x1B: writes the same raw voice registers at volume 0x3FFF without a key on
+func_00253C98	SqsReportIopSoundLoad	ps2	agent-review	high	RPC 0x1E: measured IOP sound tick time * 100 / 0x96000, i.e. CPU load percent*1000 OR its remainder in 1/1000
+func_00253D58	SqsIopSoundInfoRequest	ps2	agent-review	high	When no SIF DMA runs, RPC 0x15: the IOP sends its 0x4C0-byte track and voice status to EE address a
+func_00254730	set_movie_camera_data	ps2	agent-review	high	Per-frame movie stream camera: fov to screen depth and view-screen matrix m1, eye/up/direction vectors v0-v2
+func_00255100	pc_ReadWholeFileDebugMem	ps2	agent-review	high	pc_ReadWholeFile, but allocates with func_0011D420 (debug memory) unless on PC with ffx_debugmode 0
+func_00255A08	sa_meth01dec	ps2	agent-review	high	LZ+RLE decoder, 11-bit distance, 4-bit length+3; returns bytes read, stores output size; whole source in memory
+func_00255B80	sa_meth02dec	ps2	agent-review	high	as sa_meth01dec but 12-bit distance, 3-bit length+3 (window 0xFFF)
+func_00255CF8	sa_meth01dec_split	ps2	agent-review	high	2K-window decoder whose source pointer jumps to a second buffer (a3) after len bytes; cd_decode_data type 1
+func_00255EC8	sa_meth02dec_split	ps2	agent-review	high	4K-window decoder whose source pointer jumps to a second buffer (a3) after len bytes; cd_decode_data type 2
+func_00256650	abmap_send_gs_reg	ps2	agent-review	high	builds one A+D packet (data a, GS reg b) in the scratchpad buffer and kicks it on GIF DMA; like abmap_send_gs_env
+func_00256708	abmap_send_line	ps2	agent-review	high	GIF tag PRE PRIM=1 (line), regs RGBAQ + 2 XYZ from x0,y0,x1,y1; immediate GIF DMA send
+func_002567F0	abmap_draw_rect_outline	ps2	agent-review	high	PRIM 0x42 blended line strip, 5 vertices closing the rect x0,y0-x1,y1, linked in OT
+func_002568C8	abmap_draw_filled_rect	ps2	agent-review	high	PRIM 0x46 blended sprite with 2 vertices x0,y0 and x1,y1 in one colour, linked in OT
+func_00256EB8	abmap_dump_panel	ps2	agent-review	high	only prints the record's fields with g_AbmapDumpPanelFmt; pair of abmap_dump_bytes
+func_00257108	abmap_draw_mes_font_default	ps2	agent-review	high	BaseMesFont text, clut 0, colour 0x80; plain call, or RGBA with f11569 alpha while fading; links packet in OT
+func_002571B8	abmap_draw_mes_font_rgba	ps2	agent-review	high	pushes GS env, then BaseMesFontLClutRGBA with caller's clut and r,g,b,a; links packet in OT
+func_00257490	abmap_draw_mes_font_clut	ps2	agent-review	high	TOAddPktBaseMesFontRGBA with caller's clut d, 0x80 grey, f11569 alpha; links packet in OT
+func_00257518	abmap_draw_str_font_mcode	ps2	agent-review	high	wraps TOAdpStrFontMCode (clut 0, f11569 alpha) and links packet in OT
+func_002575A0	abmap_draw_mes_font1612_wot	ps2	agent-review	high	wraps TOAddPktMesFont1612 and links it with func_002B2A28, the g_OpWotBucket list
+func_00257630	abmap_draw_mes_font_wot	ps2	agent-review	high	TOAddPktBaseMesFontRGBA clut 0, linked with func_002B2A28 in g_OpWotBucket instead of the OT bucket
+func_002576B8	abmap_draw_item_icon_name	ps2	agent-review	high	wraps TOAdpMenuIconItemAbmap: item icon plus item name, linked in OT
+func_00257720	abmap_draw_command_icon_name	ps2	agent-review	high	wraps TOAddPktCommandIconName: command icon plus name, linked in OT
+func_00257788	abmap_draw_mes_value	ps2	agent-review	high	wraps TOAddPktMesValueRGBA (left-aligned number, f11569 alpha), linked in OT
+func_00257810	abmap_draw_value_right	ps2	agent-review	high	wraps TOAdpValueFontLClutRightRGBA (x -= digits*width, right-aligned number), linked in OT
+func_00257E60	AbmapItemAddNodeEffect	ps2	agent-review	high	AbmSphereVisitor: ORs the item's effect on this node (special check or flags & nodeMask) into req->result
+func_002638C0	abmap_state_choosing_move_target	ps2	agent-review	high	active.update set by AbmapInitChoosingMoveTarget; twin of abmap_state_choosing_item_target
+func_00263DE8	abmap_state_cursor_mode	ps2	agent-review	high	active.update set by abmap_enter_cursor_mode: free cursor, player change, window cycling, open menu/quit
+func_002659F8	eiAbmDraw	ps2	agent-review	high	per-frame draw of the map unless f1156A busy: op loop, GS1 dbuff, eiAbmDrawImmediate, op_ot_draw; pair eiAbmCalc
+func_00268610	pppCallObjectCallbacks	ps2	agent-review	high	Walks owner->list and calls table[cls->callbackIndex](object, context) when it is set; next is saved before the call
+func_00269B08	pppFpIDonThenStop	ps2	agent-review	high	Like pppFpIDon but stopMode PPP_STOP_AFTER_START; pppFpLoop starts the part, then requests its stop
+func_0026A900	pppFpIDresetTime	ps2	agent-review	high	For every slot whose effectId matches: currentTime = 0
+func_0026A958	pppFpRestartAll	ps2	agent-review	high	status = 0 for every fp slot; pppFpLoop then frees the objects and runs _pppStartPart again
+func_0026ABD8	pppCallSlotCallback	ps2	agent-review	high	Stores ev->w4 in slot work 0 and calls g_pppSlotCallbackTable[callbackIndex](base, w4) if present
+func_0026CAE8	pppMatrixFrontXYZ	ps2	agent-review	high	pppGetRotMatrixXYZ + scale, only the translation goes through the view matrix, m50 = screen * local (front-facing)
+func_0026CD70	pppMatrixParentLoc	ps2	agent-review	high	If the key has a class, transforms position by the m10 matrix of base->user (the spawning object); position only
+func_0026DAD8	pppCopyVecFromRef	ps2	agent-review	high	Resolves k->source to another script work (or dummy) at its key time, then copies its 3 floats into slot 0 each frame
+func_00270DD8	prcClipVertex	ps2	agent-review	high	Same routine as rcbgClipVertex: ANDs the vclip flags of n vertices; nonzero when all lie outside one plane
+func_00271790	pppDrawShapeFieldInitParticle	ps2	agent-review	high	Called per particle by pppDrawShapeFieldEmit; same role and body as pppShapeFieldSpdInitParticle
+func_00275A68	pppDrawShapeFieldCameraAlloc	ps2	agent-review	high	Allocates parts and colors for the camera-position ShapeField variant; twin of pppDrawShapeFieldAlloc
+func_00275B30	pppDrawShapeFieldCameraCon	ps2	agent-review	high	Constructor slot of the func_00275C20 table record; clears T6_PSysB like pppDrawShapeFieldCon
+func_00275BB8	pppDrawShapeFieldCameraDes	ps2	agent-review	high	Destructor slot of the func_00275C20 table record; frees parts and colors like pppDrawShapeFieldDes
+func_00275C20	pppDrawShapeFieldCameraDraw	ps2	agent-review	high	Draw slot; pppDrawShapeFieldDraw flow with an emitter that places particles at the camera
+func_00275DF0	pppDrawShapeFieldCameraInitParticle	ps2	agent-review	high	Per-particle init called by func_00275F00; same body as func_00271790 for PtEmitterB
+func_00275F00	pppDrawShapeFieldCameraEmit	ps2	agent-review	high	Emits a burst at row 3 of the inverted g_pppCameraMatrix (camera position) plus random spread
+func_00276008	pppDrawShapeFieldCameraRender	ps2	agent-review	high	Twin of pppDrawShapeFieldRender for PtEmitterB; draws active particles with op_shape_draw
+func_00276C38	pppDrawShapeFieldCameraStep	ps2	agent-review	high	Twin of pppDrawShapeFieldStep: age, velocity, scale and animation frame of active particles
+func_0027D888	pppDrawMatrixSclLoc	ps2	agent-review	high	Writes a draw matrix to slot 0: m10 scaled by key scale, key translation added in the space chosen by mode, times screen
+func_002803F8	KeThBP_MkGifPkStripStart	ps2	agent-review	high	nested in KeThBP_MkGifPk: projects first 3 points, emits 0xD0 bytes with the start tag (table[2]) for the first segment
+func_00280860	KeThBP_MkGifPkStripBody	ps2	agent-review	high	nested in KeThBP_MkGifPk: loops st->left segments, tag table[1], 0x150 packet bytes per segment
+func_00280D28	KeThBP_MkGifPkStripEnd	ps2	agent-review	high	nested in KeThBP_MkGifPk: closes the strip at the last point, tag table[2], 0xD0 packet bytes, reads no new segment
+func_002830A0	KeHaze_InitDrawRegs	ps2	agent-review	high	Builds TEX0/TEST/ALPHA/CLAMP packet rows and loads them with matrix and size constants into VU0 registers for func_002832F0
+func_002832F0	KeHaze_MkGifPk	ps2	agent-review	high	Projects the point, rejects when off screen, writes a 0x260-byte refraction fan at out, sets depth; 1 if written
+func_00283B00	pppKeThCon	ps2	agent-review	high	Constructor slot of the pppKeTh/pppKeThDraw table record; clears its KeThCp and accumulators
+func_00283BA0	pppKeThPath	ps2	agent-review	high	Fills a KeThPath node (pos, r1, dw, r0, next) that pppKeTh takes as its paths source
+func_00283C50	pppKeThPathCon	ps2	agent-review	high	corrected from pppKeThResCon after reading the code
+func_00283C98	pppKeThResCon	ps2	agent-review	high	KeThResHd_Init(pool,1,3); program table record before pppKeThRes8Con
+func_00293D48	op_heap_display_set_heap	ps2	agent-review	high	Debug only: func_206C3B8(b) as op_heap_display_set, then func_206C440(a, b) with heap a (HeapMgr in overlays) and label b
+func_00293E08	op_fog_param_init	ps2	agent-review	high	Writes constant scale/clamp vectors v20, v30, v40 of g_OpFogParam; op_fog_param_set fills the variable part
+func_00295E28	opus_prog_on_id	ps2	agent-review	high	opus_prog_on without the block search: puts the given id in the first free entry of lists[key] and counts usage
+func_002967E8	opu_code_name_print	ps2	agent-review	high	Debug only: decodes *pc into opcode/sub mode and prints the matching g_OpuCodeName*Msg
+func_002979B8	op_et_monster_free_all	ps2	agent-review	high	op_et_monster_free for every owu_chr_status entry with a chr
+func_00299BC0	op_et_bindeff2_ripple_check	ps2	agent-review	high	If bindeff2 is on (flag 0x10) sets flag 0x400; map index search result unused; always returns 0; see caller's ripple on/off text
+func_00299C58	op_et_bindeff2_ripple_check_all	ps2	agent-review	high	ORs func_00299BC0 over all chr status entries, prints '(op) ripple on' or 'ripple off'
+func_00299E68	opus_get_resource_index	ps2	agent-review	high	Index of effect key in pool->resources[16], optionally added to a free slot; 0xFF if none; cf. opus_get_eff_status_index
+func_0029A2E8	opus_chr_handles_reset	ps2	agent-review	high	Disposes owu_chr_hd from OP_BATTLE_HANDLES up, zeroes the battle ones and refills them with MsGetChrHandle in battle
+func_0029B830	op_et_cue_busy_check	ps2	agent-review	high	-1 while the b[1] pray-effect flag, the sound cue or the tex/clut cue is pending, else 0; same polarity as the *_cue_check callees
+func_002A38A0	opus_frame_grab_path3	ps2	agent-review	high	Draws frame buffer (flag picks which) as a tinted sprite into FRAME_1 FBP 0xD0 (block 1A00), restores frame; direct GIF send
+func_002A5658	opu_motion_etc	ps2	agent-review	high	Opcode 0x41 after opu_motion: sub-ops Ch_SetMotionSpeed and MsEffectEndMotion; follows the opu_*_etc pattern
+func_002A7BA8	opus_mdc_break_calc_draw	ps2	agent-review	high	Steps the pieces of opus_mdc_break_make unless paused, raises completion flags when none are left, else draws them
+func_002A9F10	op_ota_encount1_surface_make	ps2	agent-review	high	Only call is in op_ota_encount1_draw: builds the EncSurface OMD (vertices, wave z, normals, screen UVs, GT4 quads)
+func_002AAF30	opus_encount4_draw	ps2	agent-review	high	opu_encount mode 10 final handler: draws active EncModels (opus_encount4_init/calc data) with op1_md_draw
+func_002AB178	opus_encount4_ref_draw	ps2	agent-review	high	opu_encount mode 11: same EncModel loop as func_002AAF30 but op_md_ref_nolight with an environment texture
+func_002AE620	opp_anmm_scale_random	ps2	agent-review	high	g_OppAnimHandlerTable entry after opp_anmm_scale; adds signed random*arg to the same g_OppAnimChannelOffsetTable channel
+func_002AE7B0	opp_anmm_scale_random_unused	ps2	agent-review	high	Same inline oppAddRandomScale body as func_002AE620, but absent from g_OppAnimHandlerTable and has no callers
+func_002AF368	opp_dbg_draw_texture	ps2	agent-review	high	opp_dbg case 2: links a packet with TEX0 from the draw args and one full-UV sprite
+func_002AF4B8	opp_dbg_draw_texture_direct	ps2	agent-review	high	Same sprite from a TEX0 pointer plus ALPHA 0xC8/0x80, built on the stack and sent at once by sceDmaSend on GIF
+func_002B22F8	op_vram_clear	ps2	agent-review	high	Uploads zero PSMCT32 blocks from block address x0 for n blocks (n/32 passes of 8 transfers)
+func_002B24F8	op_vram_fill_rgb	ps2	agent-review	high	Like op_vram_clear but the source is an RGB24 colour pattern and the PSM is an argument (1 = CT24, 0x31 = Z24)
+func_002B2A28	op_packet_add_wot	ps2	agent-review	high	Tags packet with qwc and links it into g_OpWotBucket[prio], clamped to 0..15
+func_002B2A80	op_packet_add_ot_after_ppp	ps2	agent-review	high	Tags packet with qwc and links it into g_OpOtBucketAfterPpp[prio], clamped to 0..14
+func_002B2AD8	op_packet_add_ot_model	ps2	agent-review	high	Tags packet with qwc and links it into g_OpModelOrderingTable[prio], clamped to 0..0xFFF
+func_002B2B30	op_packet_add_ot_main	ps2	agent-review	high	Tags packet with qwc and links it into g_OpOtBucketMain[prio], clamped to 0..0x103B
+func_002B2F30	op_flash_ot	ps2	agent-review	high	Builds full screen colour sprite with ALPHA a2/a3 at p and links it to the OT; returns p+0x60; OT form of op_flash_path3
+func_002B3E38	op_random_min_ratio	ps2	agent-review	high	r in [-1,1) from VU0 R; range * sign(r) * (min + (1-min)*|r|), i.e. signed random with minimum magnitude ratio
+func_002B4BA8	op_oef2_tex0_remap	ps2	agent-review	high	op_md_tex0_remap / op_shape_tex0_remap over all models and shapes in Oef2Hdr sections 8 and 4
+func_002B64B0	op_point_mirror_rot_y	ps2	agent-review	high	out.xz = origin.xz + rotY(angle) * (origin - target).xz: target mirrored through origin, then rotated
+func_002B7E18	op_mdc_triangle_count	ps2	agent-review	high	Sums count of the leading MDC_TRIANGLE_GROUP groups of every model entry
+func_002B7FB0	op_md_prim_ot	ps2	agent-review	high	op1_md_draw flag 0x80, no fog: links each primitive into g_OpModelOrderingTable by its own depth (one8 uses one bucket)
+func_002BAF68	op_md_prim_ot_fog	ps2	agent-review	high	op1_md_draw flags 0x80 + 0x300: per-primitive OT link with g_OpFogParam vertex fog
+func_002BCB60	op_md_path3	ps2	agent-review	high	op1_md_draw flag 4, no fog: primitives sent directly over GIF DMA, no ordering table
+func_002C0068	op_md_path3_fog	ps2	agent-review	high	op1_md_draw flags 4 + 0x300: direct GIF DMA with g_OpFogParam vertex fog
+func_002C19A0	op_md_path3_clip	ps2	agent-review	high	op1_md_draw flag 0x2000: direct GIF DMA, polygons clipped against frustum planes (OP_MD_DRAW_CLIP_*)
+func_002CF8F8	op_tex0_texel_to_stq	ps2	agent-review	high	TW/TH of TEX0 -> sizes; returns float (a mod w)/w, (b mod h)/h, 1.0, 0 as one STQ quadword
+func_002CFA20	op_tex_draw_to_frame_packet	ps2	agent-review	high	GIF packet: FRAME/SCISSOR set to texture size at base v, TEX0, full-texture sprite, then default FRAME/SCISSOR/TEST restored
+func_002CFC70	op_tim2_upload_packet	ps2	agent-review	high	Packet twin of op_tim2_upload: LOADIMAGE setup + REF tags for CLUT and image, linked by func_002B2B30; returns packet end
+func_002D0CE0	op_matrix_light4_vector_noneg	ps2	agent-review	high	Same body as op_matrix_light4_vector except the input scale is +1.0 (0x3f80) instead of -1.0 (0xbf80)
+func_002D0F58	op_md_normal_light4_plus_ffx	ps2	agent-review	high	Per normal: request light matrix/colours * level + op_ffxlight_to_omdlight lights * level; writes normal colour buffer, no vertices
+func_002D10D8	op_md_vertex_point4_plus_ffx_fog	ps2	agent-review	high	Per vertex: project, fog from g_OpFogParam, 4 point lights with 1/r^2 falloff; its vna-listed normals add FFX lights
+func_002D14D8	op_md_vertex_point4_s16	ps2	agent-review	high	Projects s16 vertices (stride 6) and lights s16 normals by 4 point lights with 1/r^2 falloff
+func_002D17F0	op_md_vertex_point4_float	ps2	agent-review	high	Same as func_002D14D8 but reads float vertices and normals (lqc2, stride 0x10)
+func_002D1AB8	op_md_ref_uv_make	ps2	agent-review	high	Reflection UVs: rotated normal (n+3)*0.5 plus position offset modulo texture w/h; fills the envBuf of op_md_ref_nolight
+func_002D1E70	TkInitPowerOffThread	ps2	agent-review	high	creates sema, starts TkPowerOffThread on it, registers sceCdPOffCallback that signals the sema
+func_002D27B8	TkGetControlerActuatorCount	ps2	agent-review	high	pad type 5 only: counts the actuator ids shift[0], shift[1] that are not 8 (unassigned); 0 to 2
+func_002D4C60	Math_ApplyMatrixDiscard	ps2	agent-review	high	4x4 matrix times vector into a local that is never stored; out argument unused
+func_002D4CC8	Math_MulMatrixDiscard	ps2	agent-review	high	4x4 matrix product into a local that is never stored; out argument unused
+func_002D5A40	Math_SegmentNearestTFromCoords	ps2	agent-review	high	same VU0 math as Math_SegmentNearestT (clamped t), but point and segment ends come as nine floats
+func_002D5EA8	SndSyncStandby	ps2	agent-review	high	Accumulates SqsReportStandbyStatus; with wait set loops on TkSyncV until clear; body of SndSyncMusicStandby/SndSyncTrans
+func_002D6688	TkSndUpdateIfSyncVChanged	ps2	agent-review	high	If the given nonzero count differs from TkGetSyncVCounter, sets the SyncV flag and runs TkSndUpdateMain; returns the counter
+func_002D7480	SndStandbyStreamMain	ps2	agent-review	high	SndStandbyStream after its parameter lookup: resolves the PC name or DVD position and issues the voice standby command
+func_002D88E0	TkSendDeci2String	ps2	agent-review	high	Debug only: copies the string and length into g_TkDeci2Packet and retries the DECI2 request up to 0x80 times
+func_002D90C0	TkMcGetInfoPortSel	ps2	agent-review	high	unless TGS: TkMcGetInfo on port g_TkMcPortSel, with g_TkMcPortSel itself as type output
+func_002D9198	TkMcMakeFilePath	ps2	agent-review	high	formats name with number, then builds "/name/name"; TkMcMakePath builds the "/name" wildcard form
+func_002D92D8	TkInitHddEnable	ps2	agent-review	high	sets the FFXGetHddEnable flag: 1 only if lang 0 and not Asia mode; prints 'HDD Enable:%d'
+func_002D9328	TkCopyIopModuleArgs	ps2	agent-review	high	copies module arg string turning newline into NUL, returns length with terminator; used for sceSifLoadModule
+func_002DDA58	FFXVu0ClipAll	ps2	agent-review	high	Transforms vertices, tests each against lower/upper * w; 0 once one is inside, 1 if all are clipped
+func_002DDAE8	FFXVpu0Reset	ps2	agent-review	high	Clears VIF0 MARK/ERR, FBRST reset, sets the VU0 reset bit in FBRST, writes g_Vif0ResetPacket to the VIF0 FIFO

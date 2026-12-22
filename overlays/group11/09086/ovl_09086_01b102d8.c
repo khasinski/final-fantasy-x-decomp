@@ -27,7 +27,7 @@ void func_01B102D8(register Msg102D8 *s0)
         int dummy;
 
         p = s0->node->parent;
-        func_002DD020(p->v20, p->v20, s0->node->v20);
+        sceVu0AddVector(p->v20, p->v20, s0->node->v20);
         dummy = 0;
     }
 }

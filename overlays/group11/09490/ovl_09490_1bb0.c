@@ -13,7 +13,7 @@ void func_01B01BB0(P8Task *arg0) {
     SeededTrail *trail;
 
     if (blk->remaining > 0) {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             blk->remaining--;
         }
     }
@@ -23,7 +23,7 @@ void func_01B01BB0(P8Task *arg0) {
 
     if (blk->remaining <= 0) {
         if (blk->mode == 0 && trail->steps > 0) {
-            if (func_00116068() != 0) {
+            if (Sg_GetCurExecFrames() != 0) {
                 trail->steps--;
             }
             MMI_COPY_VEC_A3(pos, blk->lastPosition);
@@ -32,14 +32,14 @@ void func_01B01BB0(P8Task *arg0) {
             return;
         }
     } else {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             func_01B01B58(blk->mode, pos);
         }
         MMI_COPY_VEC_A3(blk->lastPosition, pos);
     }
 
     if (blk->mode == 0) {
-        func_002DD128(mat);
+        sceVu0UnitMatrix(mat);
         mat[2].z = 0.2f;
         mat[1].y = 0.2f;
         mat[0].x = 0.2f;

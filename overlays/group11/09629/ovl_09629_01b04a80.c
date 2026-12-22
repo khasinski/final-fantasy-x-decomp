@@ -54,11 +54,11 @@ typedef struct DrawParam4A80 {
     u8 pad48[0x28];     /* 0x48..0x6F (sp+0x98..0xBF) */
 } DrawParam4A80;
 
-extern s32 D_00303550;
+extern s32 g_SgPacketPtr;
 extern s32 D_01B00048;
 extern u8 D_01B009E0[];
 
-int func_002B7CE8(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
+int op1_mdc_ref_nolight(void *mdc, void *req, void *m2, void *m3, void *m4, void *a5, float scale, void *m6);
 extern void func_01B04A78(void *msg);
 extern void func_01B04C48(void *msg);
 
@@ -104,12 +104,12 @@ void ovl_09629_01b04a80(Ctx4A80 *a0)
             param.w0C = 0;
             param.w10 = s1->w98;
             param.w14 = s1->w9C;
-            param.w04 = D_00303550;
+            param.w04 = g_SgPacketPtr;
             param.w38 = 0;
             param.w18 = s1->w78;
             param.w3C = 0;
             param.w40 = 0;
-            func_002DCE38(mat, D_01B009E0, s1->p6C + 0xA0);
+            sceVu0MulMatrix(mat, D_01B009E0, s1->p6C + 0xA0);
 
             p = s1->p6C + 0xA0;
             {
@@ -121,7 +121,7 @@ void ovl_09629_01b04a80(Ctx4A80 *a0)
                 param.p24 = mat;
                 param.p28 = mat;
                 param.p2C = mat;
-                D_01B00048 = func_002B7CE8((void *)a0_arg, &param, p, 0, 0, (void *)t1_arg, 0.0f, p);
+                D_01B00048 = op1_mdc_ref_nolight((void *)a0_arg, &param, p, 0, 0, (void *)t1_arg, 0.0f, p);
             }
         }
 

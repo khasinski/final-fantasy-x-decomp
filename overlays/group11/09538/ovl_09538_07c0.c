@@ -49,7 +49,7 @@ int ovl_09538_07c0(void)
     for (i = 0; i < g_ovl_info.total; i++) {
         int idx = order[i];
         P8HitSound *hit;
-        float scale = func_002B3DF8(0.2f) * 0.2f + 0.2f;
+        float scale = op_random_p(0.2f) * 0.2f + 0.2f;
         fn_ovl_36f8(mgr, ctx, 0, delay, 18, g_ovl_dat_3cb8, scale);
         delay += 15;
         fn_ovl_0dd8(idx, &ctx->trans.v.x, 5);

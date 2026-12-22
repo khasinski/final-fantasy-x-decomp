@@ -3,9 +3,9 @@
 #include "ovl_resident.h"
 extern void func_01B03EF8(s32, float (*)[4]);
 extern void *func_01B037F0(s32);
-extern s32 func_0010D380(void *, s32, s32);
-extern s32 func_0010D3A8(void *, s32, s32);
-extern void func_0010D4D8(void *, s32);
+extern s32 Ch_TextureSetImageBase(void *, s32, s32);
+extern s32 Ch_TextureSetClutBase(void *, s32, s32);
+extern void Ch_TextureLoadClut(void *, s32);
 extern void func_01B01938(float *, float *, float *, float *);
 extern void func_01B06FF8(float *, float *, float *);
 
@@ -42,26 +42,26 @@ void func_01B02C60(SceneTask *task) {
 
     func_01B03EF8(0, m4);
     p = func_01B037F0(2);
-    func_0010D380(p, -1, 0x3C00);
-    func_0010D3A8(p, -1, 0x2EE0);
+    Ch_TextureSetImageBase(p, -1, 0x3C00);
+    Ch_TextureSetClutBase(p, -1, 0x2EE0);
     func_0010D4A0(p, -1);
-    func_0010D4D8(p, -1);
+    Ch_TextureLoadClut(p, -1);
 
     for (i = 0; i < 3; i++) {
         Selected *it = &scene->selected[i];
 
-        func_002DD128(m1);
-        func_002DD318(m1, m1, it->rotation[2]);
-        func_002DD270(m1, m1, -1.5707964f);
-        func_002DD128(m0);
-        func_002DD270(m0, m0, it->rotation[0]);
-        func_002DD318(m0, m0, it->rotation[1]);
-        func_002DCE38(m0, m0, m1);
+        sceVu0UnitMatrix(m1);
+        sceVu0RotMatrixY(m1, m1, it->rotation[2]);
+        sceVu0RotMatrixX(m1, m1, -1.5707964f);
+        sceVu0UnitMatrix(m0);
+        sceVu0RotMatrixX(m0, m0, it->rotation[0]);
+        sceVu0RotMatrixY(m0, m0, it->rotation[1]);
+        sceVu0MulMatrix(m0, m0, m1);
 
-        func_002DCE38(m2, m4, *it->matrix);
-        func_002DCE08(va, m2, (*it->points[0]));
-        func_002DCE08(vb, m2, (*it->points[1]));
-        func_002DCE08(vc, m2, (*it->points[2]));
+        sceVu0MulMatrix(m2, m4, *it->matrix);
+        sceVu0ApplyMatrix(va, m2, (*it->points[0]));
+        sceVu0ApplyMatrix(vb, m2, (*it->points[1]));
+        sceVu0ApplyMatrix(vc, m2, (*it->points[2]));
         func_01B01938(ve, va, vb, vc);
 
         ve[0] *= 1000.0f;
@@ -77,29 +77,29 @@ void func_01B02C60(SceneTask *task) {
         vd[1] = -6.0f;
         vd[2] = 0.0f;
         vd[3] = 1.0f;
-        func_002DCE08(vd, m0, vd);
+        sceVu0ApplyMatrix(vd, m0, vd);
         m0[3][0] += vd[0];
         m0[3][1] += vd[1];
         m0[3][2] += vd[2];
 
-        func_002DD128(m3);
-        func_002DD270(m3, m3, wrap_angle(vf[0] - it->direction[0]));
-        func_002DD318(m3, m3, wrap_angle(vf[1] - it->direction[1]));
-        func_002DCE38(m0, m3, m0);
+        sceVu0UnitMatrix(m3);
+        sceVu0RotMatrixX(m3, m3, wrap_angle(vf[0] - it->direction[0]));
+        sceVu0RotMatrixY(m3, m3, wrap_angle(vf[1] - it->direction[1]));
+        sceVu0MulMatrix(m0, m3, m0);
 
         vd[0] = ((*it->points[0])[0] + (*it->points[1])[0] + (*it->points[2])[0]) / 3.0f;
         vd[1] = ((*it->points[0])[1] + (*it->points[1])[1] + (*it->points[2])[1]) / 3.0f;
         vd[2] = ((*it->points[0])[2] + (*it->points[1])[2] + (*it->points[2])[2]) / 3.0f;
         vd[3] = 1.0f;
-        func_002DCE08(vd, m2, vd);
+        sceVu0ApplyMatrix(vd, m2, vd);
         m0[3][0] += vd[0];
         m0[3][1] += vd[1];
         m0[3][2] += vd[2];
         m0[3][3] = 1.0f;
 
-        func_002DD998(m0[0], m0[0], 0.002f);
-        func_002DD998(m0[1], m0[1], 0.002f);
-        func_002DD998(m0[2], m0[2], 0.002f);
+        sceVu0ScaleVectorXYZ(m0[0], m0[0], 0.002f);
+        sceVu0ScaleVectorXYZ(m0[1], m0[1], 0.002f);
+        sceVu0ScaleVectorXYZ(m0[2], m0[2], 0.002f);
         func_01B02AF8(m0);
     }
 }

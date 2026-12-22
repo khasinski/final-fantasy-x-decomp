@@ -110,7 +110,7 @@ int MsCalcCommand(BattleCommand *a0, int a1) {
                                 slot->gilPending = 0;
                                 slot->stolenGil = 0;
                             }
-                            if (((cmd->flags >> 18) & 1) && ((caster->params.abilityFlags[2] >> 2) & 1) && D_003172F0.f2115 == 0) {
+                            if (((cmd->flags >> 18) & 1) && ((caster->params.abilityFlags[2] >> BTL_AB2_CAPTURE) & 1) && D_003172F0.f2115 == 0) {
                                 tgt->captureOnDeath = 1;
                             } else {
                                 tgt->captureOnDeath = 0;
@@ -205,9 +205,9 @@ int MsGetGuardChr(int id1, int id2) {
     for (i = start; i < end; i++) {
         BtlChr *c = MsGetChr(i);
         if (i != id1) {
-            if (i != id2 && c->participation.bytes.active != 0 && (((c->params.statusFlags2 >> 12) & 1) || ((c->params.statusFlags2 >> 13) & 1)) && c->condition.bytes.death == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
+            if (i != id2 && c->participation.bytes.active != 0 && (((c->params.statusFlags2 >> BTL_ST2_GUARD) & 1) || ((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1)) && c->condition.bytes.death == 0 && MsAutoCommandStatusCheck(c, 1, 1, 1) != 0) {
                 int val = c->params.currentHp;
-                val <<= (c->params.statusFlags2 >> 13) & 1;
+                val <<= (c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1;
                 if (id2 == 0) {
                     val += MsAddLoveParam(i, 0) / 2;
                 }
@@ -553,7 +553,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
             if (D_003172F0.f36 == 0) {
                 hit_flags = DmgCalc_InflictStatus(a0, caster, a2, target, cmd, &applied.counts, &removed.counts, res, hit_flags, p_dmg, &varBC);
                 hit_flags = DmgCalc_InflictStatus_Extra(a0, caster, a2, target, cmd, &applied.counts, &removed.counts, res, hit_flags, p_dmg, status_mask);
-                if (!((res->statusFlags >> 2) & 1)) {
+                if (!((res->statusFlags >> BTL_ST_STONE) & 1)) {
                     res->specialBuffs |= cmd->specialBuffs;
                 }
             }
@@ -591,7 +591,7 @@ int DmgCalc(int a0, BtlChr *caster, int a2, BtlChr *target, BattleActionData *cm
             }
         }
     }
-    max_dmg = ((caster->params.abilityFlags[1] >> 11) & 1) ? 99999 : 9999;
+    max_dmg = ((caster->params.abilityFlags[1] >> BTL_AB1_BREAK_DAMAGE_LIMIT) & 1) ? 99999 : 9999;
     if ((cmd->attackFlags >> 7) & 1) {
         max_dmg = 99999;
     } else if ((cmd->attackFlags >> 6) & 1) {
@@ -728,7 +728,7 @@ int DmgCalc_ShieldBoost(BtlChr *c, u32 *flags, int dmg) {
 }
 
 int DmgCalc_Berserk(BtlChr *c, int v) {
-    if (((c->params.statusFlags >> 9) & 1) && c->currentCommandId == c->params.forcedCommand) {
+    if (((c->params.statusFlags >> BTL_ST_BERSERK) & 1) && c->currentCommandId == c->params.forcedCommand) {
         v = v * 3 / 2;
     }
     return v;
@@ -743,7 +743,7 @@ int DmgCalc_MagicBooster(BtlChr *c, BattleActionData *t, int kind, int *dmg) {
                 *dmg = *dmg * 3 / 2;
             }
         }
-    } else if (((c->params.abilityFlags[0] >> 6) & 1) && (u32)(t->submenu - 1) < 2) {
+    } else if (((c->params.abilityFlags[0] >> BTL_AB0_MAGIC_BOOSTER) & 1) && (u32)(t->submenu - 1) < 2) {
         if (dmg != 0) {
             *dmg = *dmg * 3 / 2;
         }
@@ -753,7 +753,7 @@ int DmgCalc_MagicBooster(BtlChr *c, BattleActionData *t, int kind, int *dmg) {
 }
 
 int DmgCalc_Alchemy(BtlChr *c, BattleActionData *act, int b, int kind, int dmg) {
-    if (((c->params.abilityFlags[0] >> 9) & 1) && (b >> 12) == 2 && ((act->attackFlags >> 4) & 1)) {
+    if (((c->params.abilityFlags[0] >> BTL_AB0_ALCHEMY) & 1) && (b >> 12) == 2 && ((act->attackFlags >> 4) & 1)) {
         if (kind == 6 || kind == 8) {
             dmg <<= 1;
         }
@@ -767,7 +767,7 @@ int MsCheckUseCommand(int id, BattleActionData *t, int add) {
 
     if (t != 0) {
         c = MsGetChr(id);
-        if (t->overdriveCost != 0 && (c->params.overdrive < c->params.maxOverdrive || ((c->params.statusFlags2 >> 10) & 1)) && g_BtlDebugNoCost == 0) {
+        if (t->overdriveCost != 0 && (c->params.overdrive < c->params.maxOverdrive || ((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1)) && g_BtlDebugNoCost == 0) {
             return -1;
         }
         if (((t->flags >> 17) & 1) && c->params.statusTurns[BTL_SILENCE] != 0) {
@@ -797,11 +797,11 @@ int MsGetCommandMP(int id, BattleActionData *t) {
         mul = 1;
         div = 1;
         add = 0;
-        if ((c->params.abilityFlags[0] >> 14) & 1) {
+        if ((c->params.abilityFlags[0] >> BTL_AB0_HALF_MP) & 1) {
             div = 2;
             add = 1;
         }
-        if ((c->params.abilityFlags[0] >> 15) & 1) {
+        if ((c->params.abilityFlags[0] >> BTL_AB0_ONE_MP) & 1) {
             if (mp != 0) {
                 mp = 1;
                 div = 1;
@@ -1146,48 +1146,48 @@ int DmgCalc_CheckNuls(BattleActionData *command, int mask, BtlDamageEntry *f) {
 
     if (mask & 1) {
         need++;
-        if (f->statusTurns[BTL_NUL_ELEMENT_01] != 0) {
-            e = f->statusTurns[BTL_NUL_ELEMENT_01];
+        if (f->statusTurns[BTL_NUL_BLAZE] != 0) {
+            e = f->statusTurns[BTL_NUL_BLAZE];
             have++;
         }
     }
     if ((mask >> 2) & 1) {
         need++;
-        if (f->statusTurns[BTL_NUL_ELEMENT_04] != 0) {
-            g = f->statusTurns[BTL_NUL_ELEMENT_04];
+        if (f->statusTurns[BTL_NUL_SHOCK] != 0) {
+            g = f->statusTurns[BTL_NUL_SHOCK];
             have++;
         }
     }
     if ((mask >> 1) & 1) {
         need++;
-        if (f->statusTurns[BTL_NUL_ELEMENT_02] != 0) {
-            h = f->statusTurns[BTL_NUL_ELEMENT_02];
+        if (f->statusTurns[BTL_NUL_FROST] != 0) {
+            h = f->statusTurns[BTL_NUL_FROST];
             have++;
         }
     }
     if ((mask >> 3) & 1) {
         need++;
-        if (f->statusTurns[BTL_NUL_ELEMENT_08] != 0) {
-            d = f->statusTurns[BTL_NUL_ELEMENT_08];
+        if (f->statusTurns[BTL_NUL_TIDE] != 0) {
+            d = f->statusTurns[BTL_NUL_TIDE];
             have++;
         }
     }
     if (have > 0 && have >= need) {
         if (e != 0 && e < 0xFE) {
             e--;
-            f->statusTurns[BTL_NUL_ELEMENT_01] = e;
+            f->statusTurns[BTL_NUL_BLAZE] = e;
         }
         if (g != 0 && g < 0xFE) {
             g--;
-            f->statusTurns[BTL_NUL_ELEMENT_04] = g;
+            f->statusTurns[BTL_NUL_SHOCK] = g;
         }
         if (h != 0 && h < 0xFE) {
             h--;
-            f->statusTurns[BTL_NUL_ELEMENT_02] = h;
+            f->statusTurns[BTL_NUL_FROST] = h;
         }
         if (d != 0 && d < 0xFE) {
             d--;
-            f->statusTurns[BTL_NUL_ELEMENT_08] = d;
+            f->statusTurns[BTL_NUL_TIDE] = d;
         }
         r = -1;
     }
@@ -1200,13 +1200,13 @@ int DmgCalc_CheckCounter(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleAc
     if (((act->targeting >> 2) & 3) == 0 && c->activeCommandSub == 0) {
         if (a != b && *(s8 *)&g_BtlCounterOn != 0 /* DEBT(TYPE): read as signed here */) {
             if (mode == 1) {
-                if ((c2->params.abilityFlags[0] >> 4) & 1) {
+                if ((c2->params.abilityFlags[0] >> BTL_AB0_EVADE_COUNTER) & 1) {
                     r = 2;
-                } else if ((c2->params.abilityFlags[0] >> 3) & 1) {
+                } else if ((c2->params.abilityFlags[0] >> BTL_AB0_COUNTER) & 1) {
                     r = 1;
                 }
             } else if (mode == 2) {
-                if ((c2->params.abilityFlags[0] >> 5) & 1) r = 1;
+                if ((c2->params.abilityFlags[0] >> BTL_AB0_MAGIC_COUNTER) & 1) r = 1;
             }
             if (flag != 0 && r != 0 && MsCheckWrongStatus(act) != 0) {
                 c2->params.counterPending = 1;
@@ -1216,7 +1216,7 @@ int DmgCalc_CheckCounter(int flag, int a, BtlChr *c, int b, BtlChr *c2, BattleAc
     return r;
 }
 
-int func_001C3758(int id, BtlChr *c, int x, BtlChr *c2) {
+int MsCounterCommandProcess(int id, BtlChr *c, int x, BtlChr *c2) {
     int r = 0;
     if (MsAutoCommandStatusCheck(c2, 1, 1, 1) != 0) {
         BattleCommand e;
@@ -1240,7 +1240,7 @@ int func_001C3758(int id, BtlChr *c, int x, BtlChr *c2) {
 
 void DmgCalc_QueueRemoveStatusOnHit(int unused, BtlChr *c, BattleActionData *act, BattleEffectCounts *unused2, BattleEffectCounts *cnt, BtlDamageEntry *b) {
     if ((act->attackFlags & 3) == 1) {
-        if (((b->statusFlags >> 8) & 1) && !((c->params.autoStatus.flags >> 8) & 1)) {
+        if (((b->statusFlags >> BTL_ST_CONFUSE) & 1) && !((c->params.autoStatus.flags >> 8) & 1)) {
             b->statusFlags &= ~0x100;
             cnt->withFlag40++;
         }
@@ -1303,7 +1303,7 @@ int DmgCalc_GravImmunity(BtlChr *c, int kind, u32 *flags, u32 mask, BattleHitFai
 }
 
 int DmgCalc_ApplyZombieDrainInteraction(BtlChr *c, BattleActionData *a, BtlDamageEntry *b, int dmg) {
-    int s = ((c->params.statusFlags >> 1) & 1) + ((b->statusFlags >> 1) & 1);
+    int s = ((c->params.statusFlags >> BTL_ST_ZOMBIE) & 1) + ((b->statusFlags >> BTL_ST_ZOMBIE) & 1);
     if ((a->flags >> 8) & 1) {
         if (s == 1) {
             dmg = -dmg;
@@ -1375,7 +1375,7 @@ int DmgCalc_Elem(BtlChr *c, int unused_a1, int mask, int dmg) {
 
 int DmgCalc_Armored(BtlChr *c, BtlChr *c2, BattleActionData *a2, BtlDamageEntry *a3, int *out, int dmg) {
     if (((a2->flags >> 16) & 1) == 0 && (c2->params.specialFlags & 1) != 0) {
-        if (((c->params.abilityFlags[0] >> 13) & 1) == 0 && ((a3->statusFlags >> 6) & 1) == 0) {
+        if (((c->params.abilityFlags[0] >> BTL_AB0_PIERCING) & 1) == 0 && ((a3->statusFlags >> BTL_ST_ARMOR_BREAK) & 1) == 0) {
             dmg /= 3;
             *out = 1;
         }
@@ -1384,10 +1384,10 @@ int DmgCalc_Armored(BtlChr *c, BtlChr *c2, BattleActionData *a2, BtlDamageEntry 
 }
 
 int DmgCalc_Defend(BtlChr *c, BattleActionData *a, u32 *flags, BtlDamageEntry *b, int dmg) {
-    if ((a->attackFlags & 3) == 1 && (((b->statusFlags2 >> 11) & 1) || ((b->statusFlags2 >> 13) & 1))) {
+    if ((a->attackFlags & 3) == 1 && (((b->statusFlags2 >> BTL_ST2_DEFEND) & 1) || ((b->statusFlags2 >> BTL_ST2_SENTINEL) & 1))) {
         c->params.blockedHit = 1;
         dmg /= 2;
-        if ((b->statusFlags2 >> 11) & 1) {
+        if ((b->statusFlags2 >> BTL_ST2_DEFEND) & 1) {
             *flags |= 8;
         } else {
             *flags |= 0x10;
@@ -1397,7 +1397,7 @@ int DmgCalc_Defend(BtlChr *c, BattleActionData *a, u32 *flags, BtlDamageEntry *b
 }
 
 int func_001C3D78(BattleActionData *a, BtlDamageEntry *b, int dmg) {
-    if ((a->attackFlags & 3) != 1 && ((b->statusFlags2 >> 7) & 1) != 0) {
+    if ((a->attackFlags & 3) != 1 && ((b->statusFlags2 >> BTL_ST2_BOOST) & 1) != 0) {
         dmg /= 5;
     }
     return dmg;
@@ -1406,12 +1406,12 @@ int func_001C3D78(BattleActionData *a, BtlDamageEntry *b, int dmg) {
 int DmgCalc_PowerMagicBreak(BtlChr *c, BattleActionData *act, int dmg) {
     int m = act->attackFlags & 3;
     if (m == 1) {
-        if ((c->params.statusFlags >> 4) & 1) {
+        if ((c->params.statusFlags >> BTL_ST_POWER_BREAK) & 1) {
             dmg /= 2;
         }
     }
     if (m == 2) {
-        if ((c->params.statusFlags >> 5) & 1) {
+        if ((c->params.statusFlags >> BTL_ST_MAGIC_BREAK) & 1) {
             dmg /= 2;
         }
     }
@@ -1442,7 +1442,7 @@ int DmgCalc_ReelBonus(BtlChr *c, int v) {
 
 void DmgCalc_ShatterFail(BtlChr *unused, BtlDamageEntry *a, int b, int *p, BattleEffectCounts *cnt, int *arr) {
     int i;
-    if (((a->statusFlags >> 2) & 1) != 0 && ((b >> 2) & 1) != 0 && ((a->statusFlags2 >> 8) & 1) == 0) {
+    if (((a->statusFlags >> BTL_ST_STONE) & 1) != 0 && ((b >> 2) & 1) != 0 && ((a->statusFlags2 >> BTL_ST2_EJECT) & 1) == 0) {
         *p = 0;
         for (i = 2; i >= 0; i--) {
             arr[i] = 0;
@@ -1483,7 +1483,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
     int hit;
     int r;
 
-    if (((flags >> 23) & 1) && !(dst->params.statusFlags & 1) && !((dst->params.statusFlags >> 1) & 1)) {
+    if (((flags >> 23) & 1) && !(dst->params.statusFlags & 1) && !((dst->params.statusFlags >> BTL_ST_ZOMBIE) & 1)) {
         return 2;
     }
     type = (flags >> 3) & 7;
@@ -1515,7 +1515,7 @@ int DmgCalc_CheckHit(BtlChr *src, BtlChr *dst, BattleActionData *act, BtlDamageE
             return 0;
         }
     }
-    if ((b->statusFlags >> 2) & 1) {
+    if ((b->statusFlags >> BTL_ST_STONE) & 1) {
         return 0;
     }
     if (D_003172F0.f4F != 0) {
@@ -1587,7 +1587,7 @@ u32 DmgCalc_Delay(BtlChr *c, BattleActionData *act, u32 flags, int *t) {
 }
 
 int DmgCalc_Threaten(BtlChr *target, BtlDamageEntry *act, u32 *flags, u32 mask, int t0, BattleHitFailures *cnt, int *t2) {
-    if ((t0 & 4) && ((act->statusFlags >> 11) & 1)) {
+    if ((t0 & 4) && ((act->statusFlags >> BTL_ST_THREATEN) & 1)) {
         t2[2] = 0;
         *flags &= ~mask;
         cnt->byType.missed += 1;
@@ -1634,7 +1634,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                 } else {
                     int r = brnd(MsGetRndChr(a0, 2)) % 101;
                     if (i == 0) {
-                        if ((res->statusFlags >> 1) & 1) {
+                        if ((res->statusFlags >> BTL_ST_ZOMBIE) & 1) {
                             resist = 0xFE;
                         }
                     }
@@ -1657,8 +1657,8 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                     bit = 1 << i;
                     st = MsCheckStat(i);
                     if ((cmd->attackFlags >> 5) & 1) {
-                        if (((res->statusFlags >> 2) & 1) && !((bit >> 2) & 1)) {
-                        } else if (i == 0 && ((res->statusFlags >> 1) & 1)) {
+                        if (((res->statusFlags >> BTL_ST_STONE) & 1) && !((bit >> 2) & 1)) {
+                        } else if (i == 0 && ((res->statusFlags >> BTL_ST_ZOMBIE) & 1)) {
                             if ((target->params.specialFlags >> 2) & 1) {
                                 immune++;
                             } else {
@@ -1675,7 +1675,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                             }
                         }
                     } else {
-                        if ((res->statusFlags >> 2) & 1) {
+                        if ((res->statusFlags >> BTL_ST_STONE) & 1) {
                         } else if (target->params.statusFlags & bit) {
                         } else {
                             int ok;
@@ -1767,7 +1767,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                         }
                     }
                     st = MsCheckStatCount(j);
-                    if ((res->statusFlags >> 2) & 1) {
+                    if ((res->statusFlags >> BTL_ST_STONE) & 1) {
                         mask = bit;
                     } else if ((cmd->attackFlags >> 5) & 1) {
                         u8 *p = &res_t[j];
@@ -1789,7 +1789,7 @@ int DmgCalc_InflictStatus(int a0, BtlChr *caster, int a2, BtlChr *target, Battle
                         if (imm > 0) {
                             mask = bit;
                         } else {
-                            if (res->statusTurns[BTL_HASTE] == 0xFF || res->statusTurns[BTL_SLOW] == 0xFF || ((res->statusFlags >> 11) & 1)) {
+                            if (res->statusTurns[BTL_HASTE] == 0xFF || res->statusTurns[BTL_SLOW] == 0xFF || ((res->statusFlags >> BTL_ST_THREATEN) & 1)) {
                                 f = 0;
                             } else {
                                 f = 1;
@@ -1903,7 +1903,7 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
     int m1;
     int m2;
 
-    if ((out->statusFlags >> 2) & 1) {
+    if ((out->statusFlags >> BTL_ST_STONE) & 1) {
         if ((brnd(MsGetRndChr(id, 2)) % 0x65) < cmd->shatterChance) {
             mask |= 0x100;
             out->statusFlags |= 1;
@@ -1930,7 +1930,7 @@ int DmgCalc_InflictStatus_Extra(int id, BtlChr *caster, int arg2, BtlChr *c, Bat
 
             if (D_003172F0.f4F == 0) {
                 __asm__("" : "+r"(mask)); /* DEBT(ORDER): keep the mask live across the status branch */
-                if (!((out->statusFlags >> 2) & 1) ||
+                if (!((out->statusFlags >> BTL_ST_STONE) & 1) ||
                     m8 || (mask & 1) || m1 || m2 ||
                     ((mask >> 3) & 1) || ((mask >> 4) & 1) || ((mask >> 5) & 1)) {
                     if ((cmd->attackFlags >> 5) & 1) {
@@ -2076,9 +2076,9 @@ int Battle_Steal(BtlChr *a0, BtlChr *a1, BtlItemSlot *a2, BtlDamageSlot *a3, int
         a3->itemPending = 1;
         r = brnd(10) % 255;
         lim = 0x20;
-        if ((a0->params.abilityFlags[1] >> 8) & 1) {
+        if ((a0->params.abilityFlags[1] >> BTL_AB1_MASTER_THIEF) & 1) {
             lim = 0x100;
-        } else if ((a0->params.abilityFlags[1] >> 7) & 1) {
+        } else if ((a0->params.abilityFlags[1] >> BTL_AB1_PICKPOCKET) & 1) {
             lim = 0x80;
         }
         if ((r < stealRate || g_BtlDebugAlwaysHit != 0) && a4 == 0) {
@@ -2254,11 +2254,11 @@ int DmgCalc_ResultType(int casterId, int targetId, int mode, int critical, int d
         ret = 5;
         unused = max_val / denom;
         if (critical != 0 || (magicDefense >= 100 && mode == 2) || (defense >= 100 && mode == 1)) {
-            if (mode == 2 && (reactionFlags & 2) && !((statusFlags >> 7) & 1)) {
+            if (mode == 2 && (reactionFlags & 2) && !((statusFlags >> BTL_ST_MENTAL_BREAK) & 1)) {
                 flag = 1;
                 ret = 3;
             }
-            if (mode == 1 && (reactionFlags & 1) && !((statusFlags >> 6) & 1)) {
+            if (mode == 1 && (reactionFlags & 1) && !((statusFlags >> BTL_ST_ARMOR_BREAK) & 1)) {
                 flag = 1;
                 ret = 4;
             }

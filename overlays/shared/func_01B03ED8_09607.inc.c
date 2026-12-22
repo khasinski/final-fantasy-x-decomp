@@ -4,7 +4,7 @@ void SHARED_FN(void)
     ParticleScene9607 *scene = SHARED_S1;
     P8Task *task;
 
-    func_00173CD8(SHARED_S2, scene->bounds.min, scene->bounds.max, 128,
+    yiRectToOMD_maketex(SHARED_S2, scene->bounds.min, scene->bounds.max, 128,
                   0x201D0UL, 0x007F0000007F0000UL, 1.0f);
     InitModelEmitter(&scene->emitter, &scene->facing[1]);
 

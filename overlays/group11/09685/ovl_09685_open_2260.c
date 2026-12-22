@@ -5,8 +5,8 @@
 #include "ffx/op_timed.h"
 
 #include "ovl_resident.h"
-extern void *D_006A3924;
-extern void *D_006A3BCC;
+extern void *g_PppCurrentHeapMgr;
+extern void *g_pppPacketPtr;
 extern int D_01B0044C;
 extern int D_01B00450;
 extern int D_01B00454;
@@ -45,28 +45,28 @@ int func_01B02318(void)
     if (D_01B00454 == 0) {
         return 0;
     }
-    D_006A3924 = D_01B00478;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B0045C;
+    g_PppCurrentHeapMgr = D_01B00478;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B0045C;
     D_01B00464 = D_01B00460;
-    if (func_0014AA50(0xD) != 0) {
+    if (AtelGetEffectFlag(0xD) != 0) {
         func_01B03450(D_01B00F98);
         op_func_before_wot_free((u32)D_01B00E74);
-        func_002B2C50(0);
+        op_wot_triger(0);
         func_01B02910(D_01B04508);
         func_01B02910(D_01B04530, D_01B00E70);
         func_001CDDD8(D_01B0046C);
         return 1;
     }
-    if (func_0014AA50(0xB) != 0) {
+    if (AtelGetEffectFlag(0xB) != 0) {
         func_01B032F8(D_01B010A8);
     }
-    if (func_0014AA50(0xC) != 0) {
+    if (AtelGetEffectFlag(0xC) != 0) {
         func_01B03450(D_01B00F98);
         func_01B03450(D_01B010A8);
         op_func_before_wot_free((u32)D_01B00E74);
-        func_002B2C50(0);
+        op_wot_triger(0);
         func_01B02910(D_01B04530, D_01B00E70);
         func_001CDDD8(D_01B0046C);
         return 1;

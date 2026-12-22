@@ -9,57 +9,57 @@
 extern RcefMainCtx D_00313CB0;
 extern s32 D_00313E50;
 
-void func_0019FC00(struct RcefMainCtx *o, int a1, u8 *a2, int a3, int t0, u8 *t1, int t2, int *t3, struct HeapMgr *env);
-void func_0019FE38(RcefMainCtx *ctx);
-void func_0019FE48(RcefMainCtx *ctx);
-void func_0019FE58(RcefMainCtx *ctx);
-RcefObj *func_0019FF90(RcefMainCtx *ctx, W3TaskFn fn);
+void rcefMainInit(struct RcefMainCtx *o, int a1, u8 *a2, int a3, int t0, u8 *t1, int t2, int *t3, struct HeapMgr *env);
+void rcefMainSetEnv(RcefMainCtx *ctx);
+void rcefMainSetEnv2(RcefMainCtx *ctx);
+void rcefMainProcRunAfter(RcefMainCtx *ctx);
+RcefObj *rcefMainCreateTask(RcefMainCtx *ctx, W3TaskFn fn);
 
 /* The scheduler links the task at the start of the new effect object. */
 static inline W3Task *RcefStartTask(RcefMainCtx *ctx, W3TaskFn fn)
 {
-    return &func_0019FF90(ctx, fn)->task;
+    return &rcefMainCreateTask(ctx, fn)->task;
 }
 void rcefMainKickPar(RcefMainCtx *ctx, RcefObj *o, int idx, int sub);
-void func_001A1378(RcefObj *o, int chr_id, int optpos);
-void func_001A13A0(RcefObj *o, int chr_id, int bone);
-void func_001A1420(RcefObj *o, u32 flags);
+void rcefObjAttachChr(RcefObj *o, int chr_id, int optpos);
+void rcefObjAttachChrOpt(RcefObj *o, int chr_id, int bone);
+void rcefObjSetMode(RcefObj *o, u32 flags);
 void func_001A2B58(int ready);
 void func_001A2B68(void);
 void func_001A2B80(int chr_id, int motion_id);
-void func_001A36D8(unsigned char r, unsigned char g, unsigned char b, unsigned char a, int frames);
+void rcefColorSet(unsigned char r, unsigned char g, unsigned char b, unsigned char a, int frames);
 void func_001A37F0(void);
-void func_001A3800(int chr_id, int a1);
-void func_001A4288(int se_id);
-void func_001A42D0(int a0, int a1);
-void func_001A4310(int a0);
+void rcefSetDamage(int chr_id, int a1);
+void rcefPlaySe(int se_id);
+void rcefPlayStream(int a0, int a1);
+void rcefPlaySeIfCueIdle(int a0);
 
-void func_001A1D08(W3Task *t, W3TaskFn fn);
-void func_001A1D20(W3Task *t, W3TaskFn fn);
-void func_001A1D50(W3Task *t, W3TaskFn fn);
-void func_001A1DF0(W3Task *t, int n);
+void rcefTaskSetSeq(W3Task *t, W3TaskFn fn);
+void rcefTaskSetSeqCont(W3Task *t, W3TaskFn fn);
+void rcefTaskCallSeq(W3Task *t, W3TaskFn fn);
+void rcefTaskWait(W3Task *t, int n);
 void func_001A2058(W3Task *t);
 void func_001A2098(W3Task *t);
 void func_001A20D8(W3Task *t);
-void func_001A2148(W3Task *t);
+void rcefTaskWaitMotionSeq(W3Task *t);
 void func_001A21E0(W3Task *t);
 void func_001A2210(W3Task *t);
 
 /* position/motion helpers from rcef_1A21E0.c used by effect overlays */
-void func_001A2E80(int chr_id, int id, float *out);
-float func_001A30E0(int a);   /* (optpos0.y - optpos2.y) * 9.0f */
-float func_001A3140(int chr_id);  /* func_00110910(handle) * 9.0f */
-float func_00110910(Chr *chr);
+void rcefGetChrMatrixOpt(int chr_id, int id, float *out);
+float rcefGetChrEyeHeight(int a);   /* (optpos0.y - optpos2.y) * 9.0f */
+float rcefGetChrWidth(int chr_id);  /* Ch_GetThickness(handle) * 9.0f */
+float Ch_GetThickness(Chr *chr);
 int func_002EFD78(void);          /* rng */
-void func_002DCE08(float out[4], const float m[16], const float v[4]);
-void func_002DD998(float out[4], const float v[4], float scale);
+void sceVu0ApplyMatrix(float out[4], const float m[16], const float v[4]);
+void sceVu0ScaleVectorXYZ(float out[4], const float v[4], float scale);
 void MsDamageSetMotion(int chr_id, int a1, int a2);
-void func_001A0000(RcefMainCtx *ctx, RcefObj *o, int idx);
-void func_001A2F00(int chr_id, int idx, void *out);
-void func_001A0040(RcefMainCtx *ctx, RcefObj *o, int idx);
+void rcefObjAnimeStart(RcefMainCtx *ctx, RcefObj *o, int idx);
+void rcefGetChrPos(int chr_id, int idx, void *out);
+void rcefObjSetupDraw(RcefMainCtx *ctx, RcefObj *o, int idx);
 
 Chr *rcefGetChrHandle(int chr_id);   /* 0x001A2AB0 */
-void func_00110C30(Chr *chr, s32 i, float v);
+void Ch_ModelSetAlpha(Chr *chr, s32 i, float v);
 struct Chr;
 s8 Ch_ModelSetHide(struct Chr *chr, s32 i, s32 v); /* 0x00110BC8 */
 

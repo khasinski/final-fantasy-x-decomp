@@ -11,7 +11,7 @@ P8PObj *func_01B04108(P8PppMgr *mgr, P8PObj *o, int idx, int delay, int trigger,
     *(o->position.f + 3) = 1.0f;
     o->rotation[0] = o->rotation[1] = o->rotation[2] = o->rotation[3] = 0;
     *o->scale.f = *(o->scale.f + 1) = *(o->scale.f + 2) = *(o->scale.f + 3) = scale;
-    D_006A3924 = mgr;
+    g_PppCurrentHeapMgr = mgr;
     _pppStartPart(o, 0x1000, mgr->cfg->parts[idx], 1);
     func_01B04088(o, delay, trigger, on_frame);
     func_01B047E8(&mgr->list, o);

@@ -202,7 +202,7 @@ void *TOAdpSetEnvScreenScissor(void *list);
 
 void *TOAdpSetEnvSubFont(void *list);
 
-void *func_001F8800(void *list, int a, int b);
+void *TOAdpIconSpriteTriple(void *list, int a, int b);
 
 void *TOAddPktMenuIcon(void *list, int a, int b, u8 c);
 
@@ -212,7 +212,7 @@ void *func_001F9D50(void *list, int a, int b, int c);
 
 void *TOAddPktBaseMesFontPlain(void *list, void *a, int b, int c);
 
-void *func_001F6F88(void *list, int a, int b, int c, int d);
+void *TOAdpWindowFrameSheet3E00(void *list, int a, int b, int c, int d);
 
 void *TOAdpValueFontSRight(void *list, int a, int b, int c, int d);
 
@@ -264,19 +264,19 @@ void *TOAddPktMesFont1612Grey(void *list, u8 *a, int b, int c, int d, int e);
 
 void *TOAdpFaceSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
 
-void *func_00200040(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpFacePlySmnSprite(void *list, int a, int b, int c, int d, int e, int f, int g);
 
 void *TOAdpMovieImage(void *list, int a, int b, int c, int d, int e);
 
-void *func_001F9B48(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpBtlIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
-void *func_001F9200(void *list, int a, int b, int c, int d, int e, int f, u8 g);
+void *TOAdpBlackBarXYW(void *list, int a, int b, int c, int d, int e, int f, u8 g);
 
 void *TOAddPktBaseMesFontLClutAlpha(void *list, int a, void *b, int c, int d, int e, int f);
 
-void *func_001F9960(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpBtlDamageNumRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
-void *TOMkpShapePartIndexXYWHC2(void *list, int a, int b, int c, int d, int e, int f, int g);
+void *TOAdpShapePartIndexXYWHC2(void *list, int a, int b, int c, int d, int e, int f, int g);
 
 extern Task *g_TOMenuWorldMapTask;
 
@@ -290,7 +290,7 @@ extern Task *g_TkMenuLimitModeWindow;
 
 void TODrawPlainText(u8 *str, int x, int y, u8 a3, u8 a4);
 
-void func_00246CB8(int a, int b, int c);
+void TkMenuDrawThreePartBarH14(int a, int b, int c);
 
 extern s8 g_TOBtlInfoWinOpen;
 
@@ -316,13 +316,13 @@ void TOInitWindowCallBack(MenuSlot *s);
 
 s32 TOWinGrowRightEnd();
 
-void *func_001F8418(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpCursorFlipRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 void *TOAdpBarCaps(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
-void *func_001F9378(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpThreePartBarH18RGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
-void *func_001F9D78(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
+void *TOAdpButtonIconRGBA(void *list, int a, int b, int c, u8 d, u8 e, u8 f, u8 g);
 
 extern MenuShapeBank g_TOShapeBank0;
 

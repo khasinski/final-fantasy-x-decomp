@@ -9,7 +9,7 @@ extern s32 D_01B00044;
 extern void *D_01B00048;
 extern void *D_01B007B8;
 extern u32 D_01B00BA8;
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 
 typedef struct {
     void *a;
@@ -26,7 +26,7 @@ s32 func_01B09EC8(void) {
     }
 
     D_01B00CE0++;
-    D_006A3924 = D_01B17E88;
+    g_PppCurrentHeapMgr = D_01B17E88;
     D_01B00048 = D_01B0004C;
     func_01B05758();
 

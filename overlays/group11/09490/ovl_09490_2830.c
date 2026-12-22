@@ -6,7 +6,7 @@ extern s32 D_01B00B20[];
 extern float D_01B00B38[];
 extern void D_01B07978(P8PObj *);
 
-extern s32 func_001C00A0(s32);
+extern s32 MsGetSaveChrWeaponModel(s32);
 extern void func_01B080C8(void *, void *, void *);
 extern void func_01B081D0(void *, void *, void *);
 
@@ -30,7 +30,7 @@ void func_01B028B0(BounceFlight *arg0, float *arg1) {
     P8PObj *w;
     s32 idx;
 
-    idx = func_001C00A0(func_01B04838(-1)) - 0x4029;
+    idx = MsGetSaveChrWeaponModel(func_01B04838(-1)) - 0x4029;
     w = &arg0->impact;
     func_01B07360(&D_01B0B2D0, w, D_01B00B20[idx], 0, 0, D_01B07978, D_01B00B38[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
@@ -55,7 +55,7 @@ void func_01B02970(P8Task *arg0) {
     s = D_01B0B398;
     sub = &s->bounce;
 
-    if (obj->remaining > 0 && func_00116068() != 0) {
+    if (obj->remaining > 0 && Sg_GetCurExecFrames() != 0) {
         obj->remaining--;
     }
 
@@ -167,7 +167,7 @@ void func_01B02CD0(P8Task *arg0) {
     s = D_01B0B398;
     sub = &s->bounce;
 
-    if (obj->remaining > 0 && func_00116068() != 0) {
+    if (obj->remaining > 0 && Sg_GetCurExecFrames() != 0) {
         obj->remaining--;
     }
 
@@ -199,9 +199,9 @@ void func_01B02CD0(P8Task *arg0) {
         zero.w = 1.0f;
         MMI_COPY_VEC_A3(&obj->velocity, &zero);
 
-        pos.x = func_002B3DB0(1.0f);
-        pos.y = -(func_002B3DB0(1.0f) + 3.0f);
-        t = func_002B3DB0(0.2f) + 0.1f;
+        pos.x = op_random(1.0f);
+        pos.y = -(op_random(1.0f) + 3.0f);
+        t = op_random(0.2f) + 0.1f;
         if (t < 0.05f && t > -0.05f) {
             t = 0.1f;
         }
@@ -225,8 +225,8 @@ void func_01B02CD0(P8Task *arg0) {
         VU0_LENGTH_XYZ_A3(len, &obj->velocity);
         obj->motion.rebound.w = len;
 
-        obj->angularVelocity.x = (func_002B3DB0(0.1f) + 0.05f) * 3.1415927f;
-        obj->angularVelocity.y = -(func_002B3DF8(0.1f) + 0.05f) * 3.1415927f;
+        obj->angularVelocity.x = (op_random(0.1f) + 0.05f) * 3.1415927f;
+        obj->angularVelocity.y = -(op_random_p(0.1f) + 0.05f) * 3.1415927f;
         obj->angularVelocity.z = 0.0f;
         obj->remaining = 0x28;
 

@@ -189,7 +189,7 @@ void func_01B0A900(MsgA900 *a0)
                     void *v848;
                     __asm__("" : : : "$2", "$3", "$5", "$7", "$8"); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
                     v848 = D_01B00848;
-                    func_0014D3F0(7, 2, op_oef2_a_get(v848, 5, 0));
+                    TkSetVibrateStream(7, 2, op_oef2_a_get(v848, 5, 0));
                 }
 
                 {

@@ -667,7 +667,7 @@ int _pppRunPartFp(void *a, int flags)
     return advanceManagerTime(m);
 }
 
-void func_00268610(Slot80 *owner, PartCallback *tbl, void *context)
+void pppCallObjectCallbacks(Slot80 *owner, PartCallback *tbl, void *context)
 {
     ScriptWork *n = owner->list;
     ScriptWork *next;

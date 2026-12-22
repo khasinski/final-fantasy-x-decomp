@@ -13,8 +13,8 @@ int func_01B03778(Slot80 *p, void *pos)
     float s;
 
     SelectParticleHeap(&D_01B007B8);
-    func_00267658(p, 0x1000, arr[1], 1);
-    func_002DD0B0(&p->pose.position.x, pos);
+    _pppStartPart(p, 0x1000, arr[1], 1);
+    sceVu0CopyVector(&p->pose.position.x, pos);
     p->pose.angles[0] = 0;
     s = D_01B00748 * D_01B00764;
     p->pose.angles[3] = 1;

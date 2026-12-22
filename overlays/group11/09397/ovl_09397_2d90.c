@@ -138,7 +138,7 @@ int func_01B02EF0(void)
             s0->w28--;
             if (s0->w28 == 0) {
                 int r;
-                s0->f24 = func_002B3DF8(20.0f) + 20.0f;
+                s0->f24 = op_random_p(20.0f) + 20.0f;
                 r = (func_002EFD78() % 21) + 20;
                 s0->w30 = 1;
                 s0->w2C = r;

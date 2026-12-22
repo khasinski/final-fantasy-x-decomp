@@ -10,6 +10,6 @@ extern int fn_0a38(void);
 
 void ovl_09109_0528(void)
 {
-    func_001E4C80(0, (g_hdr_210 >> 10) & 1);
-    func_001E4C80(1, g_tbl_40[fn_0a38()]);
+    MsEffectSetCameraBuf(0, (g_hdr_210 >> 10) & 1);
+    MsEffectSetCameraBuf(1, g_tbl_40[fn_0a38()]);
 }

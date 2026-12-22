@@ -2,7 +2,7 @@
 #include "p9_overlay.h"
 #include "vu0.h"
 
-void func_002DD038(float dst[4], float a[4], float b[4]);
+void sceVu0SubVector(float dst[4], float a[4], float b[4]);
 void func_01B038A0(P8Task *task);
 void func_01B048B0(P9Vec *rot, P9Vec *from, P9Vec *to);
 void func_01B04F68(Flight *s, float m[4][4], int a2);
@@ -22,10 +22,10 @@ void func_01B05A10(Flight *s, float speed)
     s->vel.w = 0.0f;
     s->vel.z = -speed;
     func_01B048B0(&rot, &s->pos, &s->target);
-    func_002DD128(m);
-    func_002DD270(m, m, rot.x);
-    func_002DD318(m, m, rot.y);
-    func_002DCE08((float *)&s->vel, m, (float *)&s->vel);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixX(m, m, rot.x);
+    sceVu0RotMatrixY(m, m, rot.y);
+    sceVu0ApplyMatrix((float *)&s->vel, m, (float *)&s->vel);
     s->speed = speed;
     task = func_01B03820(func_01B05AB8);
     task->arg.work = s;
@@ -47,23 +47,23 @@ void func_01B05AB8(P8Task *task)
     if (s->delay == 0) {
         MMI_COPY_VEC_A3(diff, &s->pos);
     } else {
-        func_002DD020(diff, (float *)&s->pos, (float *)&s->vel);
+        sceVu0AddVector(diff, (float *)&s->pos, (float *)&s->vel);
     }
     target = &s->target;
-    func_002DD038(diff, diff, (float *)target);
+    sceVu0SubVector(diff, diff, (float *)target);
     VU0_LENGTH_XYZ_A3(len, diff);
 
     if (len > s->speed) {
         if (s->delay == 0) {
             s->delay = -1;
         } else {
-            func_002DD020((float *)&s->pos, (float *)&s->pos, (float *)&s->vel);
+            sceVu0AddVector((float *)&s->pos, (float *)&s->pos, (float *)&s->vel);
         }
         if (s->cbMove != 0) {
             s->cbMove(s);
         }
         if (!(s->flags & 2)) {
-            func_002DD128(m);
+            sceVu0UnitMatrix(m);
             m[2][2] = 1.0f;
             m[1][1] = 1.0f;
             m[0][0] = 1.0f;
@@ -84,7 +84,7 @@ void func_01B05AB8(P8Task *task)
     }
     if (s->flags & 1) {
         float sc;
-        func_002DD128(m);
+        sceVu0UnitMatrix(m);
         sc = s->trailScale;
         m[2][2] = sc;
         m[1][1] = sc;
@@ -101,7 +101,7 @@ void func_01B05C90(P8Task *task)
     if (s->trail.steps > 0) {
         float sc;
         s->trail.steps = (int)(s->trail.steps * 0.5f);
-        func_002DD128(m);
+        sceVu0UnitMatrix(m);
         sc = s->trailScale;
         m[2][2] = sc;
         m[1][1] = sc;

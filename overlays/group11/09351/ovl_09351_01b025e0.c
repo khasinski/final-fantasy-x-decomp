@@ -17,8 +17,8 @@ void func_01B025E0(void)
 
 void func_01B025E8(void)
 {
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     func_01B0CA38(&D_01B0E828->transitions[0], 30, 0, 1.0f, 0.5f);
 }
 

@@ -12,6 +12,6 @@ void func_01B027E0(void)
 {
     Work9435_09435_27e0 *w = D_01B09248;
 
-    func_00297CE8(w->wD34);
+    op_et_weapon_afterimage_fade(w->wD34);
     w->wD34 = -1;
 }

@@ -17,7 +17,7 @@ int func_01B037B8(void)
 {
     if (D_01B00AE0 == 0) {
         if ((D_01B032F0 == 1 && D_01B032F4 == 1) || (D_01B032F0 - 1 == D_01B032F4)) {
-            func_001CDD38(D_01B007C0);
+            MsEffectPlayEndMotion(D_01B007C0);
             D_01B00AE0++;
         }
     } else {

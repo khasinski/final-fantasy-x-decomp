@@ -1,7 +1,7 @@
 #include "scene.h"
 #include "ovl_resident.h"
 
-extern void func_001CE2F0(s32, s32);
+extern void MsEffectEndMotion(s32, s32);
 extern void func_01B0FC98(void *);
 
 void func_01B03D08(AnimationTask *s2) {
@@ -12,17 +12,17 @@ void func_01B03D08(AnimationTask *s2) {
 loop:
     switch (s0->state) {
     case 0:
-        func_001CE050(s1->animation, 184);
+        MsEffectSetMotion(s1->animation, 184);
         s0->state++;
         break;
     case 1:
         if (func_001CE1A8(s1->animation) != 0) {
-            func_001CE050(s1->animation, 185);
+            MsEffectSetMotion(s1->animation, 185);
             s0->state++;
         }
         break;
     case 10:
-        func_001CE050(s1->animation, 186);
+        MsEffectSetMotion(s1->animation, 186);
         s0->timer = 96;
         s0->state++;
         break;
@@ -33,12 +33,12 @@ loop:
         }
         break;
     case 20:
-        func_001CE050(s1->animation, 187);
+        MsEffectSetMotion(s1->animation, 187);
         s0->state++;
         break;
     case 21:
         if (func_001CE1A8(s1->animation) != 0) {
-            func_001CE2F0(s1->animation, 0);
+            MsEffectEndMotion(s1->animation, 0);
             m0[0] = s2->task;
             func_01B0FC98(m0);
             s0->state = 20000;

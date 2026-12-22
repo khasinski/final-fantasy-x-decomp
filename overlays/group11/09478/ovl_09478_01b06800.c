@@ -20,7 +20,7 @@ void func_01B06800(void)
     r = func_01B0A378(0x3018);
     s1[0x14] = 0x20;
     *(void **)(s1 + 0xC4) = r;
-    func_00110648(r, 0);
+    Ch_EnClip(r, 0);
     func_01B09FE0(0, s2);
     {
         register u_long128 *dst __asm__("$6") = (u_long128 *)(s0 + 0xC80); /* DEBT(REG): pin to match ee-gcc register allocation */

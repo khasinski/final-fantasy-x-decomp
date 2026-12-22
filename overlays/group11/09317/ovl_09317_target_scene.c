@@ -289,7 +289,7 @@ static __inline__ void calc_center(float *dst)
 
     /* i is mentioned first so that it is numbered, and allocated, ahead of n. */
     n = i = 0;
-    func_002DD0B0(origin, D_01B00710);
+    sceVu0CopyVector(origin, D_01B00710);
     p = pos;
     sum[0] = 0.0f;
     sum[1] = 0.0f;

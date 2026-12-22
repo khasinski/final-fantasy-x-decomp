@@ -61,8 +61,8 @@ extern Ovl09245Sub1260 D_01B01260;
 extern Ovl09245Node_09245_01b03308 D_01B015C0;
 extern u8 D_01B01710[];
 
-float func_001B63B8(s32);
-float func_001B73C8(s32);
+float MsGetChrHeight(s32);
+float MsGetChrBtlPosHeight(s32);
 void func_01B02E70(void *);
 void func_01B042C8(void *);
 void func_01B05650(void *);
@@ -147,8 +147,8 @@ void func_01B03308(Ovl09245Task *a0, EgoChr *a1, Ovl09245Table_09245_01b03308 *a
     call_func_01B05848(a1, &D_01B015C0);
 
     a0->f2C = a0->f38 = D_01B01260.f54;
-    a0->f2C -= func_001B73C8(a1->id);
-    a0->f2C += -func_001B63B8(a1->id) * 0.2f;
+    a0->f2C -= MsGetChrBtlPosHeight(a1->id);
+    a0->f2C += -MsGetChrHeight(a1->id) * 0.2f;
     a0->f34 = 1.0f;
     a0->f30 = 0.05f;
     a0->f28 = 25.0f;

@@ -72,13 +72,13 @@ extern Vec4 g_vec_15b0;
 extern void func_01B07C80(void *msg);
 extern void func_00110830(void *a0, void *a1);
 extern void func_01B0FC38(void *msg);
-extern void func_001A8128(s32 id, float val);
+extern void MsCameraSetRoll(s32 id, float val);
 extern void func_01B0F190(void *msg);
-extern void func_001AAC18(float a, float b);
+extern void MsScreenOffset(float a, float b);
 extern void func_01B07E28(void *msg);
 extern void func_01B07740(void *msg);
 extern void func_01B16060(void *msg);
-extern int func_001B6FB8(int idx);
+extern int MsGetChrMotionLevel(int idx);
 
 void ovl_09647_01b057a0(void **arg0) {
     union {
@@ -105,7 +105,7 @@ retry:
             u0.msg[0] = &g_cam_0d10;
             u0.msg[1] = g_sym_0a98;
             func_01B07C80(u0.msg);
-            func_001A81E8(g_cam_0d10.id260, 600.0f);
+            MsCameraSetScrDpt(g_cam_0d10.id260, 600.0f);
             func_00110830(g_val_0ff0, g_sym_0b80);
             g_step = 4;
         /* fallthrough */
@@ -122,24 +122,24 @@ retry:
                 g_step = 100;
                 goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
             }
-            func_002DCEC8(&u0.vec, &g_vec_0fc0);
-            func_002DCEC8(&g_vec_15b0, &g_vec_0fe0);
+            sceVu0Normalize(&u0.vec, &g_vec_0fc0);
+            sceVu0Normalize(&g_vec_15b0, &g_vec_0fe0);
             p = u1.msg;
             u1.msg[0] = &g_obj_0ce0;
             p[1] = g_sym_0a78;
             func_01B0FC38(p);
-            func_002DD0B0(&g_obj_0ce0.pos, &g_vec_0fd0);
+            sceVu0CopyVector(&g_obj_0ce0.pos, &g_vec_0fd0);
             g_obj_0ce0.pos.y = g_f_0684;
-            func_001A81E8(g_cam_0d10.id260, 600.0f);
+            MsCameraSetScrDpt(g_cam_0d10.id260, 600.0f);
             g_cam_0d10.p15C = g_sym_0830;
             g_cam_0d10.flags264 |= 1;
             g_cam_0d10.f1DC = 1.0f;
             g_cam_0d10.p240 = &g_obj_0ce0;
-            func_002DD0B0(&g_cam_0d10.pos, &g_vec_0fd0);
+            sceVu0CopyVector(&g_cam_0d10.pos, &g_vec_0fd0);
             g_cam_0d10.pos.x -= u0.vec.x * 90.0f;
             g_cam_0d10.pos.z -= u0.vec.z * 90.0f;
             g_cam_0d10.pos.y = g_f_0684 - 15.0f;
-            id = func_001AF358();
+            id = MsGetBattleScene();
             if (id != 0x2470000) {
                 if (id == 0x24A0000) {
                     g_cam_0d10.pos.x -= u0.vec.x * 30.0f;
@@ -154,7 +154,7 @@ retry:
             if (g_state_11e0 == 2) {
                 g_cam_0d10.pos.y -= 20.0f;
             }
-            func_002DD068(&g_vec_15b0, &g_vec_15b0, 20.0f);
+            sceVu0ScaleVector(&g_vec_15b0, &g_vec_15b0, 20.0f);
             g_f_1590 = 0.31415927f;
             g_f_1594 = 1.0f;
             g_f_1598 = 30.0f;
@@ -168,8 +168,8 @@ retry:
             g_obj_0ce0.pos.z += g_vec_15b0.z;
             g_obj_1550.b1C = 0;
             g_obj_1550.f20 = 1.0f;
-            func_002DD068(&g_vec_15b0, &g_vec_15b0, 0.75f);
-            func_001A8128(g_cam_0d10.id260, 0.31415927f - g_f_1590);
+            sceVu0ScaleVector(&g_vec_15b0, &g_vec_15b0, 0.75f);
+            MsCameraSetRoll(g_cam_0d10.id260, 0.31415927f - g_f_1590);
             g_f_1590 *= 0.9f;
             if (g_time >= 6.3f) {
                 if (g_flag_157c != 0) {
@@ -188,7 +188,7 @@ retry:
                     g_flag_157c = 0;
                 }
                 g_obj_1550.b1C = (u8)(s32)((g_f_15a0 + g_f_159c) * 120.0f);
-                func_001AAC18(0.0f, (func_001ACED8() - 1.49f) * g_f_1598);
+                MsScreenOffset(0.0f, (frnd() - 1.49f) * g_f_1598);
                 g_f_1598 *= 0.9f;
                 g_f_159c *= 0.9f;
             }
@@ -214,13 +214,13 @@ retry:
             float f20, f21, f22, f23, f24;
             float tx, tz;
 
-            func_002DCEC8(&u0.vec, &g_vec_0fc0);
+            sceVu0Normalize(&u0.vec, &g_vec_0fc0);
             p = u1.msg;
             p[1] = g_sym_0a78;
             u1.msg[0] = &g_obj_0ce0;
             func_01B0FC38(p);
-            func_002DD0B0(&g_obj_0ce0.pos, &g_vec_0cd0);
-            func_001A81E8(g_cam_0d10.id260, 800.0f);
+            sceVu0CopyVector(&g_obj_0ce0.pos, &g_vec_0cd0);
+            MsCameraSetScrDpt(g_cam_0d10.id260, 800.0f);
             {
                 s32 id;
                 g_cam_0d10.flags264 |= 1;
@@ -252,7 +252,7 @@ retry:
                     f22 = -100.0f;
                     break;
                 default:
-                    switch (func_001B6FB8(g_u8_0688)) {
+                    switch (MsGetChrMotionLevel(g_u8_0688)) {
                         case 0:
                             f23 = 4.0f;
                             f20 = -600.0f;
@@ -279,24 +279,24 @@ retry:
                 }
             }
 
-            func_002DD0B0(&g_cam_0d10.pos, &g_vec_0cd0);
+            sceVu0CopyVector(&g_cam_0d10.pos, &g_vec_0cd0);
             g_cam_0d10.pos.x += u0.vec.x * f20;
             g_cam_0d10.pos.z += u0.vec.z * f20;
             g_cam_0d10.pos.y -= f24;
-            func_002DCEC8(&u0.vec, &g_vec_0fc0);
+            sceVu0Normalize(&u0.vec, &g_vec_0fc0);
             tx = u0.vec.x;
             tz = u0.vec.z;
             u0.vec.x = tz;
             u0.vec.y = 0.0f;
             u0.vec.z = -tx;
             u0.vec.w = 0.0f;
-            func_002DD068(&u0.vec, &u0.vec, f22);
-            func_002DD020(&g_cam_0d10.pos, &g_cam_0d10.pos, &u0.vec);
-            func_002DCEC8(&g_vec_15b0, &g_vec_0fe0);
+            sceVu0ScaleVector(&u0.vec, &u0.vec, f22);
+            sceVu0AddVector(&g_cam_0d10.pos, &g_cam_0d10.pos, &u0.vec);
+            sceVu0Normalize(&g_vec_15b0, &g_vec_0fe0);
             g_obj_0ce0.pos.x += g_vec_15b0.x * f21;
             g_obj_0ce0.pos.z += g_vec_15b0.z * f21;
-            func_002DD068(&g_vec_15b0, &g_vec_15b0, f23);
-            func_001A8128(g_cam_0d10.id260, 0.23561947f);
+            sceVu0ScaleVector(&g_vec_15b0, &g_vec_15b0, f23);
+            MsCameraSetRoll(g_cam_0d10.id260, 0.23561947f);
             g_f_1594 = 1.0f;
             g_f_1598 = 60.0f;
             g_f_159c = 0.5f;
@@ -309,7 +309,7 @@ retry:
             g_obj_0ce0.pos.z -= g_vec_15b0.z;
             g_obj_1550.b1C = 0;
             g_obj_1550.f20 = 1.0f;
-            func_002DD068(&g_vec_15b0, &g_vec_15b0, 0.95f);
+            sceVu0ScaleVector(&g_vec_15b0, &g_vec_15b0, 0.95f);
             if (g_time >= 6.3f) {
                 if (g_flag_157c != 0) {
                     MsgF190 *pm = &u1.f190;
@@ -328,7 +328,7 @@ retry:
                     g_flag_157c = 0;
                 }
                 g_obj_1550.b1C = (u8)(s32)((g_f_15a0 + g_f_159c) * 120.0f);
-                func_001AAC18(0.0f, (func_001ACED8() - 1.49f) * g_f_1598);
+                MsScreenOffset(0.0f, (frnd() - 1.49f) * g_f_1598);
                 g_f_1598 *= 0.9f;
                 g_f_159c *= 0.9f;
             }

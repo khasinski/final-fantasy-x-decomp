@@ -28,7 +28,7 @@ void func_01B04540(AnimatedParticlePool *pool, float *matrix, float gravity, flo
 
     if (source != 0) {
         pool->matrix_on = 1;
-        func_002DD0C0(destination, matrix);
+        sceVu0CopyMatrix(destination, matrix);
     } else {
         pool->matrix_on = 0;
     }

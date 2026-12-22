@@ -19,10 +19,10 @@ void func_01B0ACD8(register EgoPartArg *a)
     obj->heap = a->heap;
     obj->flags = 0;
     obj->delay = 0;
-    D_006A3924 = obj->heap;
+    g_PppCurrentHeapMgr = obj->heap;
     _pppStartPart(&obj->particle, 0x1000, a->res->config.parts[a->idx], 1);
     scale = &a->res->scale[a->idx];
-    func_002DD0B0(&a->obj->scale, scale);
+    sceVu0CopyVector(&a->obj->scale, scale);
     obj->context = 0;
     obj->partCallbacks = 0;
 }
@@ -32,7 +32,7 @@ void func_01B0ADE0(register EgoPartArg *a)
     int ret;
 
     if (!(a->obj->flags & 4)) {
-        D_006A3924 = a->obj->heap;
+        g_PppCurrentHeapMgr = a->obj->heap;
         _pppAllFreePObject(&a->obj->particle);
     }
     ret = 0;

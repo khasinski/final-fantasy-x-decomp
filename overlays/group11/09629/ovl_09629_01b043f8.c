@@ -15,7 +15,7 @@ extern u8 D_01B00B40[];
 extern void func_01B028F0(void);
 extern void func_01B0D3A0(void *);
 extern void func_01B051E8(void *);
-extern void func_00269918(int);
+extern void pppFpIDoff(int);
 extern void func_01B04398(void *);
 
 static __inline__ void call_d3a0(void *a) { void *m[1]; m[0] = a; func_01B0D3A0(m); }
@@ -31,23 +31,23 @@ int func_01B043F8(void)
     call_51e8(D_01B00A38, 0);
     D_01B00A38[0x1B] = 1;
     call_51e8(D_01B00A58, 0);
-    func_002B4980(D_01B00618);
+    op_oef2_set2(D_01B00618);
     v0 = P8ParticleConfig(D_01B00618, 0);
     D_01B0E49C = v0;
-    func_002678E0(v0, &D_01B00050);
-    func_00267A68(&D_01B0E470, D_01B0E49C, D_01BE8030, 0x00100000);
-    func_002D02E8(D_01B00618, 0, 1000, 2);
+    _pppInitData(v0, &D_01B00050);
+    pppInitEnv(&D_01B0E470, D_01B0E49C, D_01BE8030, 0x00100000);
+    op_oef2_tex_clut_cue_multi(D_01B00618, 0, 1000, 2);
     func_002944B0(D_01B00618, 0, 1000, 2);
-    func_00269918(21);
-    func_00269918(22);
-    func_00269918(31);
-    func_00269918(32);
-    func_00269918(33);
-    func_00269918(34);
-    func_00269918(35);
-    func_00269918(36);
-    func_00269918(37);
-    func_00269918(38);
+    pppFpIDoff(21);
+    pppFpIDoff(22);
+    pppFpIDoff(31);
+    pppFpIDoff(32);
+    pppFpIDoff(33);
+    pppFpIDoff(34);
+    pppFpIDoff(35);
+    pppFpIDoff(36);
+    pppFpIDoff(37);
+    pppFpIDoff(38);
     func_01B04398(D_01B00B40);
     return 0;
 }

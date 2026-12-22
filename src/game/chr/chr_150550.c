@@ -96,15 +96,15 @@ int Native_4046_SetShadowSemi(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return 0;
 }
 
-int Native_5000_ChrSetMotion(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+int Native_5000_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001521D8(a, ctx, 0);
+    Atel_ChrSetSequence(a, ctx, 0);
     return 0;
 }
 
 int Native_5002_ChrSetSequence(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    func_001521D8(a, ctx, 0);
+    Atel_ChrSetSequence(a, ctx, 0);
     return 0;
 }
 

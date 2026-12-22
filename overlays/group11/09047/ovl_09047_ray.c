@@ -14,7 +14,7 @@ typedef struct EgoRay {
 float func_01B0CBD0(float x);               /* sqrtf (VU0) */
 double func_002E76D0(double x);             /* atan */
 double func_002E8C28(double y, double x);   /* atan2 */
-void func_002DD038(void *dst, void *a, void *b);
+void sceVu0SubVector(void *dst, void *a, void *b);
 float func_01B0C0E8(float *v);
 
 int func_01B0BE70(EgoRay *ray)
@@ -49,7 +49,7 @@ float func_01B0C080(EgoFloat4 *a, EgoFloat4 *b)
 {
     EgoFloat4 d;
 
-    func_002DD038(&d, a, b);
+    sceVu0SubVector(&d, a, b);
     return func_01B0C0E8(&d.x);
 }
 

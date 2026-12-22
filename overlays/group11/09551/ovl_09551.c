@@ -17,8 +17,8 @@ void func_01B00530(W3Task *t)
 {
     W3Task *task = t;
 
-    func_001A1D08(task, func_01B00568);
-    func_001A1D50(task, func_001A2058);
+    rcefTaskSetSeq(task, func_01B00568);
+    rcefTaskCallSeq(task, func_001A2058);
 }
 
 void func_01B00568(W3Task *t)
@@ -26,14 +26,14 @@ void func_01B00568(W3Task *t)
     W3Task *task = t;
 
     func_001A2B58(0);
-    func_001A1D08(task, func_01B005B0);
-    func_001A1D50(task, func_001A2098);
+    rcefTaskSetSeq(task, func_01B005B0);
+    rcefTaskCallSeq(task, func_001A2098);
 }
 
 void func_01B005B0(W3Task *t)
 {
     func_001A2B68();
-    func_001A1D08(t, func_01B005E0);
+    rcefTaskSetSeq(t, func_01B005E0);
 }
 
 void func_01B005E0(W3Task *t)
@@ -43,8 +43,8 @@ void func_01B005E0(W3Task *t)
 
 int func_01B005F0(int eff_id)
 {
-    func_0019FC00(&D_00313CB0, eff_id, D_01B00730, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, (int *)D_01B004F0, (struct HeapMgr *)D_01B004F8);
-    func_0019FF90(&D_00313CB0, func_01B00530);
+    rcefMainInit(&D_00313CB0, eff_id, D_01B00730, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, (int *)D_01B004F0, (struct HeapMgr *)D_01B004F8);
+    rcefMainCreateTask(&D_00313CB0, func_01B00530);
     return 0;
 }
 
@@ -56,19 +56,19 @@ int func_01B00660(void)
 
 int func_01B00688(void)
 {
-    func_0019FE38(&D_00313CB0);
+    rcefMainSetEnv(&D_00313CB0);
     return 0;
 }
 
 int func_01B006B0(void)
 {
-    func_0019FE48(&D_00313CB0);
+    rcefMainSetEnv2(&D_00313CB0);
     return 0;
 }
 
 int func_01B006D8(void)
 {
-    func_0019FE58(&D_00313CB0);
+    rcefMainProcRunAfter(&D_00313CB0);
     return 0;
 }
 

@@ -303,7 +303,7 @@ again:
         break;
     case 31:
         if (s->frame >= 90) {
-            func_001C5E90(D_01B00710, -5, 0);
+            MsSetDamage(D_01B00710, -5, 0);
             s->state = 50;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }

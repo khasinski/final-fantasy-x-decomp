@@ -14,8 +14,8 @@ extern float D_01B011D0[];
 extern s32 D_01B011EC;
 extern s32 D_01B011F0;
 
-extern int func_00294B70(void *, s32, s32);
-extern void func_00117F58(s32, s32, s32, s32);
+extern int op_oef2_se_on(void *, s32, s32);
+extern void Sg_FilterAdd(s32, s32, s32, s32);
 
 s32 func_01B01D58(Slot80 *s1) {
     s32 i;
@@ -40,17 +40,17 @@ s32 func_01B01D58(Slot80 *s1) {
         }
     }
     if (D_01B011EC == 0) {
-        func_00294B70(D_01B009C4, 0x40, 0x100);
+        op_oef2_se_on(D_01B009C4, 0x40, 0x100);
     }
     D_01B011EC++;
     if (D_01B011EC >= 41) {
         D_01B011F0 -= 12;
         D_01B011F0 = D_01B011F0 < 0 ? 0 : (D_01B011F0 > 128 ? 128 : D_01B011F0);
-        func_00117F58(96, 96, 96, D_01B011F0);
+        Sg_FilterAdd(96, 96, 96, D_01B011F0);
     }
     func_002675B0(s1);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
     SelectParticleHeap(&D_01B009D8);
     return func_00267FA0(s1, PARTICLE_STEP_CALLBACKS) == 0;
 }

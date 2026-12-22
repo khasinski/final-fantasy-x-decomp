@@ -32,7 +32,7 @@ extern u8 D_01B00A74;
 extern u8 D_01B00A78[];
 extern ObjAB8 D_01B00AB8;
 extern void *D_01B17B58[];
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 
 extern void func_01B04F58(void);
 extern void func_01B16B70(Msg78F8B *);
@@ -48,7 +48,7 @@ int func_01B078F8(void)
         return 0;
     }
 
-    D_006A3924 = D_01B17B58;
+    g_PppCurrentHeapMgr = D_01B17B58;
     func_01B04F58();
 
     m1.p0 = &D_01B00A60;

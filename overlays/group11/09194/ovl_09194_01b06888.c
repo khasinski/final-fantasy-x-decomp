@@ -18,7 +18,7 @@ extern u8 D_01B01458[];
 extern u8 D_01B01490[];
 extern u8 D_01B17B58[];
 
-extern void func_001CE2F0(s32, s32);
+extern void MsEffectEndMotion(s32, s32);
 extern void func_01B055F0(void *, void *);
 extern void func_01B08738(void *);
 extern void func_01B0C990(void *);
@@ -55,12 +55,12 @@ void func_01B06888(TaskArg6888 *s2)
         void *tex;
         if (D_01B011E0 == 1) {
             if (D_01B011E4 == 0x1071) {
-                func_0014D3F0(7, 0, func_002B49A0(D_01B00668, 5, 1));
+                TkSetVibrateStream(7, 0, func_002B49A0(D_01B00668, 5, 1));
             } else {
-                func_0014D3F0(7, 0, func_002B49A0(D_01B00668, 5, 2));
+                TkSetVibrateStream(7, 0, func_002B49A0(D_01B00668, 5, 2));
             }
         } else {
-            func_0014D3F0(7, 0, func_002B49A0(D_01B00668, 5, 0));
+            TkSetVibrateStream(7, 0, func_002B49A0(D_01B00668, 5, 0));
         }
         *(float *)(s5 + 0x18) = 0.0f;
         *(u8 *)(s5 + 0x1C) = 1;
@@ -122,7 +122,7 @@ void func_01B06888(TaskArg6888 *s2)
             func_01B14E70(packet.slots);
         }
     case 3:
-        func_002DD020(D_01B00B20, D_01B00B20, s5 + 0x610);
+        sceVu0AddVector(D_01B00B20, D_01B00B20, s5 + 0x610);
         *(float *)(s5 + 0x614) += 0.120000005f;
         if (*(float *)(s5 + 0x614) < 0.0f) {
             break;
@@ -240,7 +240,7 @@ void func_01B06888(TaskArg6888 *s2)
         if (func_001CE1A8(D_01B00680) == 0) {
             break;
         }
-        func_001CE2F0(D_01B00680, 0);
+        MsEffectEndMotion(D_01B00680, 0);
         p0 = D_01B012E0;
         p1 = p0 + 0xA0;
         m30[0] = p0;

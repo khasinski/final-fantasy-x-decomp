@@ -10,8 +10,8 @@ extern char D_01B04628[];
 
 void func_01B01E68(void *res)
 {
-    func_002B4980(res);
-    func_002D02E8(res, 0, 1000, 0x100);
+    op_oef2_set2(res);
+    op_oef2_tex_clut_cue_multi(res, 0, 1000, 0x100);
     func_002944B0(res, 0, 1000, 0x100);
 }
 

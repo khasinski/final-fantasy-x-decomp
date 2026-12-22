@@ -7,7 +7,7 @@
 
 int SndSyncMusicStandby(int a)
 {
-    return func_002D5EA8(a);
+    return SndSyncStandby(a);
 }
 
 void SndMusicStart(u32 id)

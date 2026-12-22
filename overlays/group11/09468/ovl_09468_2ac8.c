@@ -30,8 +30,8 @@ void ovl_09468_2ac8(Msg2AC8 *m) {
         PppPdt *part = cfg->config.parts[idx];
         o->mgr = mgr;
         o->owner = m->owner;
-        D_006A3924 = mgr;
-        func_00267658(&o->particle, 0x1000, part, 1);
+        g_PppCurrentHeapMgr = mgr;
+        _pppStartPart(&o->particle, 0x1000, part, 1);
     }
     {
         /* DEBT(ORDER): Reload the message in index, node and configuration order after starting the particle. */
@@ -39,7 +39,7 @@ void ovl_09468_2ac8(Msg2AC8 *m) {
         int idx = msg->idx;
         Ovl9468Node *node = msg->obj;
         ParticleNodeConfig *cfg = msg->cfg;
-        func_002DD0B0(node->pos20, cfg->vecs[idx]);
+        sceVu0CopyVector(node->pos20, cfg->vecs[idx]);
     }
     o->wF8 = 0;
     o->partCallbacks = 0;

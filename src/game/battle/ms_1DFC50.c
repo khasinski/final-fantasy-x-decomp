@@ -275,12 +275,12 @@ void MsAbilityMapSetCommand(int a, int v)
 
 extern float g_BtlBallTargetOfs[];
 
-void func_001E0410(s32 id) {
+void MsInitBallSpline(s32 id) {
     float pos[4];
     BtlChr *c = MsGetChr(id);
     int i;
 
-    func_001B6790(id, pos);
+    MsGetChrPos(id, pos);
     for (i = 0; i < 3; i++) {
         c->f50[i] = pos[i];
     }
@@ -331,7 +331,7 @@ void MsSetBallSpline(int id) {
     case 0:
     case 1:
         if (target == owner_id && chr->motionLevel == 0) {
-            func_001B6790(target, pos);
+            MsGetChrPos(target, pos);
             MsGetChrDir(target, rot);
             MsVectorPolar2Rect(tmp, 0, rot[0], 0.0f, 40.0f);
             MsAddPoint(pos, pos, tmp);

@@ -3,7 +3,7 @@
 #include "ovl_resident.h"
 #include "externs.h"
 extern void func_01B0D920(void *);
-extern void func_001CE2F0(s32, s32);
+extern void MsEffectEndMotion(s32, s32);
 
 typedef struct {
     void *p00;
@@ -25,13 +25,13 @@ void func_01B06FB8(Ctx6FB8 *a0) {
 retry:
     switch (*(u32 *)(s + 0x28)) {
         case 0:
-            func_002DD0B0(s, *(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20);
+            sceVu0CopyVector(s, *(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20);
             *(s32 *)(s + 0x2C) = 30;
             (*(u32 *)(s + 0x28))++;
             /* fallthrough */
         case 1:
             if (*(s32 *)(s + 0x2C) <= 0) {
-                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE2);
+                MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE2);
                 {
                     u32 st = *(u32 *)(s + 0x28);
                     *(u32 *)(s + 0x28) = st + 1;
@@ -45,13 +45,13 @@ retry:
             }
             break;
         case 30:
-            func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE3);
+            MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE3);
             *(s32 *)(s + 0x2C) = 130;
             (*(u32 *)(s + 0x28))++;
             break;
         case 31:
             if (*(s32 *)(s + 0x2C) <= 0) {
-                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE4);
+                MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE4);
                 {
                     u32 st = *(u32 *)(s + 0x28);
                     *(u32 *)(s + 0x28) = st + 1;
@@ -78,7 +78,7 @@ retry:
                 arg.a = *(void **)(s + 0x48);
                 arg.b = 0;
                 func_01B0D610(&arg);
-                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE5);
+                MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE5);
                 {
                     s32 b = 0x10000;
                     s32 a = -0xE00;
@@ -100,8 +100,8 @@ retry:
                 vec[1] = *(float *)(s + 0x44);
                 vec[2] = *(float *)(s + 0x40);
                 vec[3] = 0.0f;
-                func_002DCE08(vec, *(u8 **)(s + 0x4C) + 0xA0, vec);
-                func_002DD020(*(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20, *(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20, vec);
+                sceVu0ApplyMatrix(vec, *(u8 **)(s + 0x4C) + 0xA0, vec);
+                sceVu0AddVector(*(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20, *(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20, vec);
                 *(float *)(s + 0x40) *= 0.7f;
                 *(float *)(s + 0x44) *= 0.7f;
                 if (*(s32 *)(s + 0x30) <= 0) {
@@ -131,13 +131,13 @@ retry:
             }
             break;
         case 10000:
-            func_002DD0B0(*(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20, s);
+            sceVu0CopyVector(*(u8 **)(*(u8 **)(s + 0x4C) + 0x140) + 0x20, s);
             *(s32 *)(s + 0x2C) = 0x104;
             (*(u32 *)(s + 0x28))++;
             break;
         case 10001:
             if (*(s32 *)(s + 0x2C) <= 0) {
-                func_001CE050(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE6);
+                MsEffectSetMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0xE6);
                 {
                     u32 st = *(u32 *)(s + 0x28);
                     *(u32 *)(s + 0x28) = st + 1;
@@ -148,7 +148,7 @@ retry:
             if (func_001CE1A8(*(s32 *)(*(u8 **)(s + 0x48) + 0x54)) != 0) {
                 tmp0 = *(void **)(s + 0x48);
                 func_01B0D920(&tmp0);
-                func_001CE2F0(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0);
+                MsEffectEndMotion(*(s32 *)(*(u8 **)(s + 0x48) + 0x54), 0);
                 tmp1 = a0->p00;
                 func_01B16B40(&tmp1);
                 *(u32 *)(s + 0x28) = 20000;

@@ -67,7 +67,7 @@ void opu_test_data_read(int unusedMode)
 void func_206A6B0(void);
 void func_2069D88(void);
 void op_oef2_tex_clut_ovl_clear(u32 mask);
-void func_002B22F8(s32, s32);
+void op_vram_clear(s32, s32);
 int opus_chr_handle_count(void);
 Chr *opd_target_handle_by_index();
 void opd_camera_change(int a);
@@ -182,7 +182,7 @@ do_reload:
             func_2069D88();
             op_oef2_tex_clut_ovl_clear(0xFFFFFFFFU);
             if (hw->h40 & OP_TEST_EXTRA) {
-                func_002B22F8(0x3400, 0x800);
+                op_vram_clear(0x3400, 0x800);
             }
             DBG.b0 = 0;
             DBG.b1 = 0;
@@ -537,7 +537,7 @@ int op_et_battle_genko_counter_get(void) {
     return D_0054D5E8[0]->genkoCounter;
 }
 
-int func_0029B830(int a) {
+int op_et_cue_busy_check(int a) {
     int r;
     if (D_00703FF0.b[1] != 0) {
         r = -1;
@@ -595,7 +595,7 @@ u16 *opu_jump(ScriptThread *th, u16 *pc) {
 extern u8 g_OpOvlEffect;
 int op_irandom_p(int a);
 int MsEffectGetLastMagicNum(void);
-int func_001B8548(int id);
+int MsCheckChrDisableMove(int id);
 int func_001730F0(void);
 int MsBattleGetNum(void);
 float Sg_GetSuimen(void);
@@ -618,7 +618,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x1000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         v = MsEffectGetLastMagicNum();
         if (g_OpDebugMode != 0 && (s16)th->h3B8 != 0) {
             v = (s16)th->h3B8;
@@ -631,7 +631,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x2000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         v = MsEffectGetLastMagicNum();
         if (g_OpDebugMode != 0 && (s16)th->h3B8 != 0) {
             v = (s16)th->h3B8;
@@ -644,7 +644,7 @@ u16 *opu_jump_etc(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x3000:
-        if (th->inBattle != 0 && func_001B8548(sub->characterId) != 0) {
+        if (th->inBattle != 0 && MsCheckChrDisableMove(sub->characterId) != 0) {
             ofs = (s16)pc[1];
             goto do_jump; /* DEBT(GOTO): preserve ee-gcc CFG */
         } else {
@@ -858,7 +858,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
 
     switch (th->flags & 0xF000) {
     case 0x0000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         if (MsGetChrFly(sub->characterId) != 0) {
             if (inv == 0) {
                 pc = opusJumpAt(pc, 1);
@@ -874,7 +874,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x1000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         if (MsGetDamageResult(e->key, sub->characterId, 0, 0, th->result.words) == 1) {
             pc = opusJumpAt(pc, 1);
         } else {
@@ -882,7 +882,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
         }
         break;
     case 0x2000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         if (sub->characterId < 8) {
             pc = opusJumpAt(pc, 1);
         } else {
@@ -921,7 +921,7 @@ u16 *opu_jump_etc2(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x4000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         for (i = 0; i < e->targetCount; i++) {
             idx = opus_get_chr_status_index(owu_chr_hd[e->targets[i]], 0, 0);
             if (idx >= 0) {
@@ -958,7 +958,7 @@ do_jump:
         }
         break;
     case 0x6000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         idx = opus_get_chr_status_index(owu_chr_hd[sub->characterId], 0, 0);
         re = &owu_chr_status[idx];
         if (re->statusFlags & OP_STATUS_STONE) {
@@ -1016,7 +1016,7 @@ u16 *opu_sloop(ScriptThread *th, u16 *pc) {
         pc += 2;
         break;
     case 0x200:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         e = &owu_eff_status[sub->effectIndex];
         r = MsGetDamageInfo(e->key, sub->characterId, 0, 0, 0);
         sub->control.loopcnt[idx] = r;
@@ -1253,18 +1253,18 @@ u16 *opu_en_on(ScriptThread *th, u16 *pc)
         break;
     }
     case 0x9000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsSetChrVisible(sub->characterId, 1);
         break;
     case 0xA000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsSetChrVisible(sub->characterId, 0);
         break;
     case 0xB000: {
         int i;
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         MMI_SQ_ZERO(0, th);
         MMI_SQ_ZERO(0x10, th);
         for (i = 0; i < eff->targetCount; i++) {
@@ -1483,7 +1483,7 @@ u16 *opu_damage(ScriptThread *th, u16 *pc)
     OpEffectStatus *e;
     int mode;
 
-    func_002967E8(th, pc);
+    opu_code_name_print(th, pc);
     sub = th->sub;
     e = &owu_eff_status[sub->effectIndex];
     if (th->flags & 0x800) {
@@ -1517,7 +1517,7 @@ u16 *opu_damage_motion(ScriptThread *th, u16 *pc)
     int mode;
     int id;
 
-    func_002967E8(th, pc);
+    opu_code_name_print(th, pc);
     sub = th->sub;
     e = &owu_eff_status[sub->effectIndex];
     switch ((s16)th->flags & 0xF000) {
@@ -1602,7 +1602,7 @@ u16 *opu_fin_type(ScriptThread *th, u16 *pc)
 u16 *opu_death(ScriptThread *th, u16 *pc) {
     ScriptSub *sub;
 
-    func_002967E8(th, pc);
+    opu_code_name_print(th, pc);
     sub = th->sub;
     if (((s16)th->flags & 0xF000) == 0) {
         if (MsGetDeathLevel(sub->characterId) == 0) {
@@ -1620,12 +1620,12 @@ u16 *opu_sys(ScriptThread *th, u16 *pc)
 
     switch ((s16)th->flags & 0xF000) {
     case 0x0000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         MsEffectWaitFlag(1);
         sub->flags.mode |= OPUS_GLOBAL_PACKET;
         break;
     case 0x1000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         MsEffectWaitFlag(0);
         sub->flags.mode &= ~OPUS_GLOBAL_PACKET;
         break;

@@ -72,7 +72,7 @@ void ovl_09727_3bd8(void **arg)
             m0[1] = g_ovl_dat_0be8;
             fn_ovl_9920(m0);
 
-            func_002DD0B0(&eff->f270, eff->b240);
+            sceVu0CopyVector(&eff->f270, eff->b240);
             eff->f274 += 20.0f;
 
             p688 = eff->b2B0;
@@ -126,7 +126,7 @@ void ovl_09727_3bd8(void **arg)
             m0[5] = 0;
             fn_ovl_cc08(m0);
 
-            func_001C5E90((int)g_ovl_ptr_814, eff->p590->w54, 32);
+            MsSetDamage((int)g_ovl_ptr_814, eff->p590->w54, 32);
             eff->w58C++;
         }
         break;

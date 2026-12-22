@@ -170,7 +170,7 @@ int Native_0114_CtrlSetByte2Bits(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     return r;
 }
 
-int func_0012E270(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0115_BgSepSetWaterKickEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s32 *w = &AtelGetCurCtrlWork()->flags.w;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
@@ -377,7 +377,7 @@ int Native_0127_WorkerInTouchRange(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return Native_0128_WorkerInRadius(a, op, ctx);
 }
 
-int func_0012EA90(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_012b_SetInteractLoveParamEnable(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     s32 *w = &AtelGetCurCtrlWork()->flags.w;
     int on = AtelPopStackInteger(a, ctx) != 0;
 
@@ -385,7 +385,7 @@ int func_0012EA90(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return on;
 }
 
-int func_0012EAF8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_012c_SetInteractLoveParamGain(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     EvGameState *ev = AtelGetCurCtrlWork();
     int x = AtelPopStackInteger(a, ctx);
 
@@ -555,7 +555,7 @@ s32 Native_0138_SetGil(Actor *a, AtelOpState *unused, ScriptCtx *ctx)
     return MsGetGIL();
 }
 
-void func_0012EFA0(Actor *a, void *b, ScriptCtx *c, s32 d)
+void Atel_MsgNumberInputStart(Actor *a, void *b, ScriptCtx *c, s32 d)
 {
     s32 saved0;
     s32 saved1;
@@ -602,39 +602,39 @@ void func_0012EFA0(Actor *a, void *b, ScriptCtx *c, s32 d)
     Native_007d_MsgSelect(a, b, c);
 }
 
-s32 func_0012F208(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Atel_MsgNumberInputResult(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
     Native_007d_MsgSelect_Result(a, op, ctx);
     AtelPushStackInteger(a, ctx, op->message.window);
     return Native_0110_MsgGetInputValue(a, op, ctx);
 }
 
-void Native_0139_MsgChoice(Actor *a, AtelOpState *b, ScriptCtx *c)
+void Native_0139_MsgNumberInput(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_0012EFA0(a, b, c, 0);
+    Atel_MsgNumberInputStart(a, b, c, 0);
 }
 
-s32 Native_0139_MsgChoice_Poll(Actor *a, AtelOpState *op)
+s32 Native_0139_MsgNumberInput_Poll(Actor *a, AtelOpState *op)
 {
     return Native_007d_MsgSelect_Poll(a, op);
 }
 
-s32 Native_0139_MsgChoice_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_0139_MsgNumberInput_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_0012F208(a, op, ctx);
+    return Atel_MsgNumberInputResult(a, op, ctx);
 }
 
-void Native_013a_MsgChoiceEx(Actor *a, AtelOpState *b, ScriptCtx *c)
+void Native_013a_MsgNumberInputEx(Actor *a, AtelOpState *b, ScriptCtx *c)
 {
-    func_0012EFA0(a, b, c, 8);
+    Atel_MsgNumberInputStart(a, b, c, 8);
 }
 
-s32 Native_013a_MsgChoiceEx_Poll(Actor *a, AtelOpState *op)
+s32 Native_013a_MsgNumberInputEx_Poll(Actor *a, AtelOpState *op)
 {
     return Native_007d_MsgSelect_Poll(a, op);
 }
 
-s32 Native_013a_MsgChoiceEx_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
+s32 Native_013a_MsgNumberInputEx_Result(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 {
-    return func_0012F208(a, op, ctx);
+    return Atel_MsgNumberInputResult(a, op, ctx);
 }

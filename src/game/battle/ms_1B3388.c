@@ -219,7 +219,7 @@ int MsBtlGetPos(int mode, BtlChr *chr, int formation, int type, int idx, float *
     return ret;
 }
 
-void func_001B38E8(int arg0)
+void MsSelectRandomFormation(int arg0)
 {
     BattleFormation *p = (BattleFormation *)D_003172F0.sceneBanks[0].data;
     int n = p->formationCount;
@@ -283,10 +283,10 @@ void MsCopyPointsOffset(u8 *src_base, u8 *dst_base, int idx)
     }
 }
 
-void func_001B3A80(void) {
+void MsSelectRandomFormation3(void) {
     BattleFormation *p;
     int r;
-    func_001B38E8(3);
+    MsSelectRandomFormation(3);
     p = g_MsBtlFormationTable;
     if (p->scalarCount > 0) {
         r = func_001ACEA0() % p->scalarCount;
@@ -476,7 +476,7 @@ void MsSetChrPosAfterSummon(int summoner, int unusedId, int unusedFlag)
     chr->battlePosition.kind = 0xD;
     MsPushBtlPos(chr);
     MsRegSEfade(summoner, chr->fC36, 0x14);
-    func_001B7498(summoner, 1);
+    MsSetBtlChrWeight(summoner, 1);
     if (flag != 0) {
         MsSetMotion(summoner, 1, 1, 0, 1, 0, 0);
     } else {

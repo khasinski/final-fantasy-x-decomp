@@ -17,8 +17,8 @@ void SHARED_FN(void)
     p1 = SHARED_S1(1);
     t1 = SHARED_S2(1);
 
-    func_002B41B0(SHARED_S3);
-    func_002B41B0(SHARED_S4, SHARED_S5());
+    op_num(SHARED_S3);
+    op_num(SHARED_S4, SHARED_S5());
 
     if (t1 & 0x10) {
         if (SHARED_S5() == 0) {
@@ -42,9 +42,9 @@ void SHARED_FN(void)
         cam->targetSelect = (cam->targetSelect + 1) & 1;
     }
     if (cam->targetSelect == 0) {
-        func_002B41B0(SHARED_S9);
+        op_num(SHARED_S9);
     } else {
-        func_002B41B0(SHARED_S10);
+        op_num(SHARED_S10);
     }
 
     if (p0 & 0x40) {
@@ -91,9 +91,9 @@ void SHARED_FN(void)
                 dst[1] += dv;
             }
             if (cam->targetSelect == 0) {
-                func_002DD128(mtx);
-                func_002DD318(mtx, mtx, cam->yaw);
-                func_002DCE08(vec, mtx, vec);
+                sceVu0UnitMatrix(mtx);
+                sceVu0RotMatrixY(mtx, mtx, cam->yaw);
+                sceVu0ApplyMatrix(vec, mtx, vec);
             }
             dst[0] += vec[0];
             dst[1] += vec[1];
@@ -118,13 +118,13 @@ void SHARED_FN(void)
             } else if (p0 & 2) {
                 vec[2] -= dv;
             }
-            func_002DD128(mtx);
-            func_002DD270(mtx, mtx, cam->pitch);
-            func_002DD318(mtx, mtx, cam->yaw);
+            sceVu0UnitMatrix(mtx);
+            sceVu0RotMatrixX(mtx, mtx, cam->pitch);
+            sceVu0RotMatrixY(mtx, mtx, cam->yaw);
             mtx[12] = cam->eye[0];
             mtx[13] = cam->eye[1];
             mtx[14] = cam->eye[2];
-            func_002DCE08(cam->ref, mtx, vec);
+            sceVu0ApplyMatrix(cam->ref, mtx, vec);
         }
     }
 
@@ -153,30 +153,30 @@ void SHARED_FN(void)
         }
     }
 
-    func_002DD038(vec, cam->ref, cam->eye);
+    sceVu0SubVector(vec, cam->ref, cam->eye);
     fptodp(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]);
     cam->dist = (float)func_002E9290((double)(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]));
 
-    func_002B41B0(SHARED_S25, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
-    func_002B41B0(SHARED_S26, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
-    func_002B41B0(SHARED_S27, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
-    func_002B41B0(SHARED_S28, (double)cam->dist, (double)cam->screenDepth);
+    op_num(SHARED_S25, (double)cam->pitch, (double)cam->yaw, (double)cam->roll);
+    op_num(SHARED_S26, (double)cam->eye[0], (double)cam->eye[1], (double)cam->eye[2]);
+    op_num(SHARED_S27, (double)cam->ref[0], (double)cam->ref[1], (double)cam->ref[2]);
+    op_num(SHARED_S28, (double)cam->dist, (double)cam->screenDepth);
 
     v70[0] = 0.0f;
     v70[1] = 0.0f;
     v70[2] = 0.0f;
     v70[3] = 1.0f;
     SHARED_S29(v70);
-    func_001A9EF0(SHARED_S30, 1, &v60[0], &v60[1], &v60[2]);
+    Cam_GetPos(SHARED_S30, 1, &v60[0], &v60[1], &v60[2]);
     v60[3] = 1.0f;
     v60[1] = 0.0f;
-    func_002B41B0(SHARED_S31, (double)SHARED_S32(v70, v60));
+    op_num(SHARED_S31, (double)SHARED_S32(v70, v60));
 
     for (i = 0; i <= SHARED_S17; i++) {
         Vec3 *p = &SHARED_S19[i];
-        func_002B41B0(SHARED_S33, (double)p->x, (double)p->y, (double)p->z, (double)SHARED_S22[i]);
+        op_num(SHARED_S33, (double)p->x, (double)p->y, (double)p->z, (double)SHARED_S22[i]);
         p = &SHARED_S20[i];
-        func_002B41B0(SHARED_S34, (double)p->x, (double)p->y, (double)p->z, (double)SHARED_S24[i]);
+        op_num(SHARED_S34, (double)p->x, (double)p->y, (double)p->z, (double)SHARED_S24[i]);
     }
-    func_002B41B0(SHARED_S35);
+    op_num(SHARED_S35);
 }

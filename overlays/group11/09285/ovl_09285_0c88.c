@@ -14,7 +14,7 @@ extern P8PObj g_ovl_ctx[];
 extern u8 g_ovl_mgr[];
 
 extern void fn_ovl_0d98(int, void *);
-extern void func_002DD968(void *, void *, void *, float);
+extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float fn_ovl_4588(float, float, float, float);
 extern void fn_ovl_3f10(void *, void *);
 extern void fn_ovl_37c0(void *);
@@ -32,7 +32,7 @@ void ovl_09285_0c88(void *task)
         fn_ovl_0d98(arc->idx, arc->dst);
     }
     ctx = g_ovl_ctx;
-    func_002DD968(&ctx->trans.v.x, arc->src, arc->dst, arc->t);
+    sceVu0InterVectorXYZ(&ctx->trans.v.x, arc->src, arc->dst, arc->t);
     ctx->trans.v.y -= fn_ovl_4588(0.0f, 30.0f, 0.0f, arc->t);
     arc->t += 0.05f;
     if (arc->t >= 1.0f) {

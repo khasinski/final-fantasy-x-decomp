@@ -15,7 +15,7 @@ void func_002D9190(char *unusedFmt, char *unusedName, int unusedLen) {
 typedef struct { s8 a; s8 b; } S2Bytes_2D9208;
 extern S2Bytes_2D9208 g_TkMcPathSlash;
 
-void func_002D9198(char *arg0, char *arg1, int arg2)
+void TkMcMakeFilePath(char *arg0, char *arg1, int arg2)
 {
     char sp[0x400];
 
@@ -61,7 +61,7 @@ int FFXGetHddEnable(void)
     return D_005661EC;
 }
 
-int func_002D92D8(void)
+int TkInitHddEnable(void)
 {
     int ok = 1;
     int ret;
@@ -79,7 +79,7 @@ int func_002D92D8(void)
 }
 
 /* copies src to dst turning '\n' into '\0'; returns length including the terminator */
-int func_002D9328(char *dst, const char *src)
+int TkCopyIopModuleArgs(char *dst, const char *src)
 {
     int len;
     u8 c, d;
@@ -148,7 +148,7 @@ void TkSg_IOPInit(void)
     int cnt;
     int i;
 
-    func_002D92D8();
+    TkInitHddEnable();
     if (TkGetTGS() != 0) {
         dir = g_TkIopCdDemoDirPath;
     } else {
@@ -224,7 +224,7 @@ void TkSg_IOPInit(void)
                 }
             }
 
-            arglen = func_002D9328(argbuf, m->arg);
+            arglen = TkCopyIopModuleArgs(argbuf, m->arg);
             argp = (arglen != 0) ? argbuf : 0;
             while ((r = sceSifLoadModule((int)buf, arglen, (int)argp)) < 0) { /* DEBT(TYPE): sceSifLoadModule ptr args */
                 if (retry < 0) {

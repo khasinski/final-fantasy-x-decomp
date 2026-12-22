@@ -341,8 +341,8 @@ void MenuSelList_DrawRow(Task *t, int x, int y, int idx, int mode)
     if (idx < 0 || idx >= (u16)t->itemCount) {
         return;
     }
-    func_00226D88(x, y, 0x10);
-    func_00226E10(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    TkMn2DrawShapeByKind(x, y, 0x10);
+    TkMn2DrawShapeXY(x + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, y + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     e = &table[idx];
     if (e->active != 0) {
         u8 *mes;
@@ -389,7 +389,7 @@ void MenuSelList_DrawCursor(Task *t, int a1, int a2)
     } else {
         x = a1 + g_TkMenuSelListRowPos[0];
     }
-    func_002270F8(x, y, 0);
+    TkMn2DrawHandCursor(x, y, 0);
 }
 
 void MenuSelList_DrawList(Task *t, s32 unused)
@@ -397,12 +397,12 @@ void MenuSelList_DrawList(Task *t, s32 unused)
     s16 y = g_TkMenuSelListRightColPos[1];
 
     if (t->firstRow == t->targetRow) {
-        func_002274A0(y, 0xE0, 0, t->transition);
+        TkMn2DrawScissorWipeY(y, 0xE0, 0, t->transition);
         MenuSelList_DrawRows(t, 0, t->firstRow, 0, -0x20);
     } else {
-        func_002274A0(y, 0xE0, 1, t->transition);
+        TkMn2DrawScissorWipeY(y, 0xE0, 1, t->transition);
         MenuSelList_DrawRows(t, 1, t->firstRow, 0, -0x20);
-        func_002274A0(y, 0xE0, 2, t->transition);
+        TkMn2DrawScissorWipeY(y, 0xE0, 2, t->transition);
         MenuSelList_DrawRows(t, 2, t->targetRow, 0, -(t->transition * 0xE0) / 0x1000 - 0x20);
     }
     TkMn2DrawScissorClear();
@@ -434,7 +434,7 @@ void MenuLimit_WindowDraw(Task *t)
         w = TkMn2StringWidth(scratch.text);
         TkMn2DrawMesL(g_TkMenuLimitWindowPlate.rect[0] + (g_TkMenuLimitWindowPlate.rect[2] - w) / 2, g_TkMenuLimitWindowPlate.rect[1] + 4, scratch.text, 0);
     } else {
-        func_00226210(g_TkMenuLimitFrameRect[0], g_TkMenuLimitFrameRect[1], 0);
+        TkMn2DrawSheetCellPlate(g_TkMenuLimitFrameRect[0], g_TkMenuLimitFrameRect[1], 0);
     }
     MenuSelList_DrawList(t, k);
     func_00225B00();
@@ -793,7 +793,7 @@ void MenuLimit_Draw(void)
     TkMenuDrawKick();
     TkVU1SyncPath_thunk();
     V5_TkMn2DrawInitPacket_void();
-    func_00225F30(g_TkMenuLimitIconPos[0], g_TkMenuLimitIconPos[1], k);
+    TkMn2DrawChrStatusPlate(g_TkMenuLimitIconPos[0], g_TkMenuLimitIconPos[1], k);
     DrawLimitPageOverDrive(g_TkMenuLimitPageRect[0], g_TkMenuLimitPageRect[1], k);
     func_00225B00();
 }

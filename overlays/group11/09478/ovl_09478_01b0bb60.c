@@ -23,7 +23,7 @@ typedef struct {
     u32 f08;
 } PoolNodeBC80;
 
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 extern PoolNodeBC80 g_pool_bc80[1023];
 extern u16 g_bc80_free;
 extern u16 g_bc80_used;
@@ -41,7 +41,7 @@ s32 ovl_09478_01b0bb60(ObjBB60 *a0) {
 
     s1->f08 = s1->f00;
     while ((s0 = fn_01b0c060(s1)) != 0) {
-        D_006A3924 = a0;
+        g_PppCurrentHeapMgr = a0;
         fn_00267530(s0);
         cnt++;
         s0->f124 &= 0x7FFF;

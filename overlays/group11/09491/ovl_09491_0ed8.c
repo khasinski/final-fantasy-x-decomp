@@ -73,7 +73,7 @@ void ovl_09491_0ed8(void)
     }
     w->f7f8 = 30;
     w->f7f4 = 30;
-    w->f7fc = func_00297C28(ovl_get_se(-1), 0, 0, 0, 0, 0, 0);
+    w->f7fc = op_et_weapon_afterimage(ovl_get_se(-1), 0, 0, 0, 0, 0, 0);
     ovl_fade(w->sub6d0, 20, 0, 1.0f, 0.5f);
 }
 
@@ -156,6 +156,6 @@ void ovl_09491_1250(void)
 {
     Work9491_09491 *w = g_work;
 
-    func_00297CE8(w->f7fc);
+    op_et_weapon_afterimage_fade(w->f7fc);
     w->f7fc = -1;
 }

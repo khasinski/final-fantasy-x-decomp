@@ -10,8 +10,8 @@ extern int func_01B01E48(char *, ...);
 int func_01B01508(Slot80 *p)
 {
     func_01B01E48(D_01B02B00, D_01B00850);
-    D_006A3924 = &D_01B00560;
-    func_00267658(p, 0x1000, D_01B0055C->parts[1], 1);
+    g_PppCurrentHeapMgr = &D_01B00560;
+    _pppStartPart(p, 0x1000, D_01B0055C->parts[1], 1);
     p->pose.position.x = -33.0f;
     p->pose.position.y = -18.0f;
     p->pose.position.z = 21.0f;

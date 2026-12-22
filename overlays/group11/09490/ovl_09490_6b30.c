@@ -40,7 +40,7 @@ s32 func_01B06B30(Ctrl6B30 *ctrl) {
     u16 flags;
     s32 done;
 
-    if (func_00116068() == 0) {
+    if (Sg_GetCurExecFrames() == 0) {
         return 0;
     }
     if (ctrl->wait > 0) {

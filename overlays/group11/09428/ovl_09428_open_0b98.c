@@ -23,16 +23,16 @@ void func_01B00EE0(W3Task *t)
     RcefObj *o;
     int i;
 
-    ang = func_001A3620(1, D_01B01B00[1], D_01B01B00[2], (float)D_01B01B14 / 25.0f);
+    ang = rcefLerp(1, D_01B01B00[1], D_01B01B00[2], (float)D_01B01B14 / 25.0f);
     if (D_01B01B14 == 0) {
-        func_0019FF90(&D_00313CB0, func_01B00A88);
+        rcefMainCreateTask(&D_00313CB0, func_01B00A88);
     }
-    o = func_0019FF90(&D_00313CB0, func_01B01538);
+    o = rcefMainCreateTask(&D_00313CB0, func_01B01538);
     func_01B00B98(o, ang, 0, 2);
     if ((D_01B01B14 & 0xF) == 0) {
         VEC3_COPY(pos, o->pos);
         VEC3_COPY(vel, o->vel);
-        o = func_0019FF90(&D_00313CB0, func_01B01540);
+        o = rcefMainCreateTask(&D_00313CB0, func_01B01540);
         o->pos[0] = pos[0];
         o->pos[1] = pos[1];
         o->pos[2] = pos[2];
@@ -44,13 +44,13 @@ void func_01B00EE0(W3Task *t)
         o->vel[3] = 0.0f;
     }
     for (i = 1; i < 2; i++) {
-        RcefObj *o3 = func_0019FF90(&D_00313CB0, func_01B01538);
+        RcefObj *o3 = rcefMainCreateTask(&D_00313CB0, func_01B01538);
         func_01B00B98(o3, ang, i, 2);
     }
     D_01B01B14++;
     if (D_01B01B14 >= 26) {
         D_01B01B14 = 0;
-        func_001A1D08(t, func_01B010A8);
+        rcefTaskSetSeq(t, func_01B010A8);
     }
 }
 
@@ -62,17 +62,17 @@ void func_01B010A8(W3Task *t)
     RcefObj *o;
     int i;
 
-    ang = func_001A3620(1, D_01B01B00[2], D_01B01B00[1], (float)D_01B01B14 / 25.0f);
+    ang = rcefLerp(1, D_01B01B00[2], D_01B01B00[1], (float)D_01B01B14 / 25.0f);
     if (D_01B01B14 >= 25) {
-        o = func_0019FF90(&D_00313CB0, func_01B01460);
+        o = rcefMainCreateTask(&D_00313CB0, func_01B01460);
     } else {
-        o = func_0019FF90(&D_00313CB0, func_01B01538);
+        o = rcefMainCreateTask(&D_00313CB0, func_01B01538);
     }
     func_01B00B98(o, ang, 0, 2);
     if ((D_01B01B14 & 0xF) == 0) {
         VEC3_COPY(pos, o->pos);
         VEC3_COPY(vel, o->vel);
-        o = func_0019FF90(&D_00313CB0, func_01B01540);
+        o = rcefMainCreateTask(&D_00313CB0, func_01B01540);
         o->pos[0] = pos[0];
         o->pos[1] = pos[1];
         o->pos[2] = pos[2];
@@ -84,7 +84,7 @@ void func_01B010A8(W3Task *t)
         o->vel[3] = 0.0f;
     }
     for (i = 1; i < 2; i++) {
-        RcefObj *o3 = func_0019FF90(&D_00313CB0, func_01B01538);
+        RcefObj *o3 = rcefMainCreateTask(&D_00313CB0, func_01B01538);
         func_01B00B98(o3, ang, i, 2);
     }
     D_01B01B14++;

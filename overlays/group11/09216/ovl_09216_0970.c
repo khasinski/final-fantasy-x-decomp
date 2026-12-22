@@ -108,7 +108,7 @@ int ovl_09216_0970(void)
         for (i = 0; i < D_01B00578.w04; i++, e++) {
             func_01B01220(i, &e->v130, 3);
             copy_vec(&e->v140, &vec10);
-            func_002DD038(&tmp, &vec10, &e->v130);
+            sceVu0SubVector(&tmp, &vec10, &e->v130);
             e->f150 = (float)sqrt((double)(tmp.x * tmp.x + tmp.z * tmp.z));
             e->w154 = 0;
         }
@@ -151,9 +151,9 @@ void ovl_09216_0c18(void)
                 tmp.y = 0.0f;
                 tmp.z = -e->f150;
                 tmp.w = 1.0f;
-                func_002DCE08(&tmp, ctx->mat80, &tmp);
-                func_002DD020(&tmp, &tmp, &e->v140);
-                func_002DD038(&diff, &tmp, &e->v130);
+                sceVu0ApplyMatrix(&tmp, ctx->mat80, &tmp);
+                sceVu0AddVector(&tmp, &tmp, &e->v140);
+                sceVu0SubVector(&diff, &tmp, &e->v130);
                 if ((float)sqrt((double)(diff.x * diff.x + diff.z * diff.z)) < e->f150 * e->f150 * 0.0018f) {
                     func_01B03B40(&D_01B05160, e, 0.1f, 0, 0, 0, D_01B04100);
                     func_01B01220(i, &e->pos, 1);
@@ -173,11 +173,11 @@ void ovl_09216_0db8(OvlCtx_09216_0970 *a0)
         a0->p104 = 0;
         return;
     }
-    func_002DD128(mat);
-    func_002DD270(mat, mat, 0.095993116f);
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixX(mat, mat, 0.095993116f);
     mat[3][2] = -3.0f;
     func_01B017E0(-1, 21, a0->mat80);
-    func_002DCE38(a0->mat80, a0->mat80, mat);
+    sceVu0MulMatrix(a0->mat80, a0->mat80, mat);
     {
         Vec4 *dst = &a0->pos;
         Vec4 *src = (Vec4 *)a0->mat80[3];

@@ -19,12 +19,12 @@ s32 ovl_09646_1080(s32 a0)
     func_01B046C0();
     func_01B04DA8();
     func_01B05828();
-    func_002B22F8(0x3400, 0x800);
+    op_vram_clear(0x3400, 0x800);
     func_01B01298();
-    func_002B4980(D_01B0EFE0);
+    op_oef2_set2(D_01B0EFE0);
     func_01B03F90(D_01B0EFE0, 0, 1000);
     func_01B04858(D_01B0EFE0, 0, 1000);
-    func_002B4980(D_01BC3630);
+    op_oef2_set2(D_01BC3630);
     func_01B04858(D_01BC3630, 0, 1000);
     D_01B09714 = 0;
     return 0;

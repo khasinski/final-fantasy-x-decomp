@@ -46,7 +46,7 @@ void func_01B01648(P8Task *a0)
     func_01B063F0();
     D_01B00764 = D_01B09060;
     r = func_01B08618(&D_01B08FD8);
-    if (func_0011ABB8() == 0) {
+    if (Sg_GetPause() == 0) {
         int r2 = func_01B041E8(&D_01B09038);
         if (r != 0 && r2 != 0) {
             w->ready = 1;
@@ -61,7 +61,7 @@ void func_01B016F0(P8Task *task)
     SceneWork_09438 *w = D_01B09058;
     int r;
 
-    if (func_0011ABB8() == 0) {
+    if (Sg_GetPause() == 0) {
         r = func_01B05148(&D_01B08F90, D_01B08FD4);
     } else {
         r = 0;
@@ -99,21 +99,21 @@ void func_01B01760(void)
 
 void func_01B01828(void)
 {
-    func_0011ABA8(0);
+    Sg_SetPause(0);
 }
 
 void func_01B01830(void)
 {
     SceneWork_09438 *w = D_01B09058;
 
-    w->characterKey = func_00297C28(func_01B02590(-1), 0, 0, 0, 0, 0, 0);
+    w->characterKey = op_et_weapon_afterimage(func_01B02590(-1), 0, 0, 0, 0, 0, 0);
 }
 
 void func_01B01880(void)
 {
     SceneWork_09438 *w = D_01B09058;
 
-    func_00297CE8(w->characterKey);
+    op_et_weapon_afterimage_fade(w->characterKey);
     w->characterKey = -1;
 }
 
@@ -163,19 +163,19 @@ void func_01B019B8(void)
             return;
         }
         func_01B06430(&slot->animation, animation);
-        slot->pos[0] = pos[0] + func_002B3DB0(5.0f);
+        slot->pos[0] = pos[0] + op_random(5.0f);
         slot->pos[1] = pos[1];
-        slot->pos[2] = pos[2] + func_002B3DB0(5.0f);
+        slot->pos[2] = pos[2] + op_random(5.0f);
         slot->pos[3] = 1.0f;
-        slot->velocity[0] = func_002B3DB0(0.25f);
-        slot->velocity[1] = -func_002B3DF8(0.25f);
-        slot->velocity[2] = func_002B3DB0(0.25f);
-        slot->angle = func_002B3DB0(3.1415927f);
+        slot->velocity[0] = op_random(0.25f);
+        slot->velocity[1] = -op_random_p(0.25f);
+        slot->velocity[2] = op_random(0.25f);
+        slot->angle = op_random(3.1415927f);
         slot->acceleration[0] = 0.0f;
         slot->acceleration[1] = 0.01f;
         slot->acceleration[2] = 0.0f;
         slot->accelerationScale = 1.0f;
-        slot->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.4f;
+        slot->baseScale = (op_random(0.2f) + 1.0f) * 0.4f;
         slot->life = 0x20;
         slot->colorDuration = 0x10;
         slot->colorFrame = -0x10;
@@ -185,19 +185,19 @@ void func_01B019B8(void)
     slot = func_01B08920();
     if (slot != 0) {
         func_01B06430(&slot->animation, animation);
-        slot->pos[0] = pos[0] + func_002B3DB0(5.0f);
+        slot->pos[0] = pos[0] + op_random(5.0f);
         slot->pos[1] = pos[1];
-        slot->pos[2] = pos[2] + func_002B3DB0(5.0f);
+        slot->pos[2] = pos[2] + op_random(5.0f);
         slot->pos[3] = 1.0f;
-        slot->velocity[0] = func_002B3DB0(1.0f);
-        slot->velocity[1] = -(func_002B3DF8(0.5f) + 1.0f);
-        slot->velocity[2] = func_002B3DB0(1.0f);
-        slot->angle = func_002B3DB0(3.1415927f);
+        slot->velocity[0] = op_random(1.0f);
+        slot->velocity[1] = -(op_random_p(0.5f) + 1.0f);
+        slot->velocity[2] = op_random(1.0f);
+        slot->angle = op_random(3.1415927f);
         slot->acceleration[0] = 0.0f;
         slot->acceleration[1] = 0.1f;
         slot->acceleration[2] = 0.0f;
         slot->accelerationScale = 1.0f;
-        slot->baseScale = (func_002B3DF8(0.2f) + 1.0f) * 0.012f;
+        slot->baseScale = (op_random_p(0.2f) + 1.0f) * 0.012f;
         slot->life = 0x14;
         slot->colorDuration = 0x14;
         slot->endColor.rgba[3] = 0;

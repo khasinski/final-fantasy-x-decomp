@@ -12,7 +12,7 @@ void ovl_09351_01b05468(void)
     ParticleScene9351 *scene = D_01B0E828;
     P8Task *task;
 
-    func_00173CD8(D_01B0E82C, scene->bounds.min, scene->bounds.max, 128,
+    yiRectToOMD_maketex(D_01B0E82C, scene->bounds.min, scene->bounds.max, 128,
                   0x201C8UL, 0x007F0000007F0000UL, 1.0f);
     InitModelEmitter(&scene->emitter, &scene->facing[1]);
 

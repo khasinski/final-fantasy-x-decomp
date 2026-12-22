@@ -38,8 +38,8 @@ void func_01B08050(Ovl09432Ctx *a0) {
     void *tmp14;
     OvlSubB *s = a0->p04;
 
-    s->f50 = s->f28 + (0.5f - (func_001ACED8() - 0.99f)) * 3.0f;
-    s->f58 = s->f2C + (0.5f - (func_001ACED8() - 0.99f)) * 3.0f;
+    s->f50 = s->f28 + (0.5f - (frnd() - 0.99f)) * 3.0f;
+    s->f58 = s->f2C + (0.5f - (frnd() - 0.99f)) * 3.0f;
 
 retry:
     switch (s->state18) {

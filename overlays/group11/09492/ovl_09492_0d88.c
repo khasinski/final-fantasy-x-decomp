@@ -20,7 +20,7 @@ void func_01B00D88(void)
 
     res = -1;
     {
-        int id = func_001AF358();
+        int id = MsGetBattleScene();
         int idx = 0;
         int *p0 = D_01B004A0;
         for (; *p0 != -1; p0++, idx++) {

@@ -20,7 +20,7 @@ u8 *TOGetSaveChrName(int i)
     if (i >= 20) {
         return MsGetRamChrName(i);
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         Atel_NameFromLang1((u8 *)MsGetSaveChrName(i), g_TOSaveChrNames[i].text);
         return g_TOSaveChrNames[i].text;
     }

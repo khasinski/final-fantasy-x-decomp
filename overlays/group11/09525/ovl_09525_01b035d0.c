@@ -9,13 +9,13 @@ void ovl_09525_01b035d0(float (*dst)[4], float *dir)
     float v1[4];
     float v2[4];
 
-    func_002DCEC8(v2, dir);
+    sceVu0Normalize(v2, dir);
     v0[0] = v2[2];
     v0[1] = 0.0f;
     v0[2] = -v2[0];
-    func_002DCEC8(v0, v0);
-    func_002DCE80(v1, v2, v0);
-    func_002DCEC8(v1, v1);
+    sceVu0Normalize(v0, v0);
+    sceVu0OuterProduct(v1, v2, v0);
+    sceVu0Normalize(v1, v1);
 
     dst[0][0] = v0[0];
     dst[0][1] = v0[1];

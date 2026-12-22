@@ -19,7 +19,7 @@ void func_01B03800(ParticleModel *model)
         if (--motion->remaining == 0) {
             BlurTrack *blur;
 
-            func_002DD068(motion->acceleration, motion->acceleration, 10.0f);
+            sceVu0ScaleVector(motion->acceleration, motion->acceleration, 10.0f);
             blur = &effect->beamBlur;
             blur->onFinish = 0;
             blur->start = 60;

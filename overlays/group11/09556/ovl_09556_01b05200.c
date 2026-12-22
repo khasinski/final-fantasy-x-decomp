@@ -83,14 +83,14 @@ void ovl_09556_01b05200(Obj5200 *s0, u8 *a1, Arg5200_A2 *s7, s32 s6, s32 t0)
     asm("" : "+f"(f20), "+f"(f1) : "r"(va1), "m"(tmp[1]), "f"(f0)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     a1p = (float *) (va1 + 0xA0);
     tmp[0] = f0;
-    func_002DCE08(a0p, a1p, a2p);
+    sceVu0ApplyMatrix(a0p, a1p, a2p);
   }
 
   s0->v310[1] -= 0.2f;
   msg[0] = s0->sub2F0;
   p0[1] = D_01B008E8;
   func_01B0B7B0(p0);
-  func_002DD0B0(s0->v310, p370);
+  sceVu0CopyVector(s0->v310, p370);
   s0->v310[1] -= ((float) t0) * 10.0f;
   msg[0] = s0->sub320;
   p0[1] = D_01B008E8;

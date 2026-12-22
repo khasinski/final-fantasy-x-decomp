@@ -93,7 +93,7 @@ int TOWaitBtlWinStart(BattleMenuWindow *o)
     return 0;
 }
 
-int func_002130F8(BattleMenuWindow *o)
+int TOBtlWinRangeNoop(BattleMenuWindow *o)
 {
     s16 start;
     s16 end;
@@ -345,7 +345,7 @@ void TOBtlDrawCtbWindow(int x, int y)
 void TODrawBtlCtbParts(int id, int val, int x, int y)
 {
     if (val >= 0x3C) {
-        func_001EFDF8(x, y, x + 0x28, y + 0x14, 0x59, 0xF, 0x7C, 0x80);
+        TOMakePktBoxXY2RGBA(x, y, x + 0x28, y + 0x14, 0x59, 0xF, 0x7C, 0x80);
     }
     if (val >= 0x28 && val < 0x3C) {
         int x0 = x - 0x28;
@@ -353,8 +353,8 @@ void TODrawBtlCtbParts(int id, int val, int x, int y)
         int x1;
 
         x1 = x0 + val;
-        func_001EFDF8(x, y, x1, y1, 0x59, 0xF, 0x7C, 0x80);
-        func_001EFDF8(x1, y, x + 0x28, y1, 0x95, 0x39, 0xC1, 0x80);
+        TOMakePktBoxXY2RGBA(x, y, x1, y1, 0x59, 0xF, 0x7C, 0x80);
+        TOMakePktBoxXY2RGBA(x1, y, x + 0x28, y1, 0x95, 0x39, 0xC1, 0x80);
     }
     if (val >= 0x14 && val < 0x28) {
         int x0 = x - 0x14;
@@ -362,11 +362,11 @@ void TODrawBtlCtbParts(int id, int val, int x, int y)
         int x1;
 
         x1 = x0 + val;
-        func_001EFDF8(x, y, x1, y1, 0x95, 0x39, 0xC1, 0x80);
-        func_001EFDF8(x1, y, x + 0x28, y1, 0xB5, 0x75, 0xD6, 0x80);
+        TOMakePktBoxXY2RGBA(x, y, x1, y1, 0x95, 0x39, 0xC1, 0x80);
+        TOMakePktBoxXY2RGBA(x1, y, x + 0x28, y1, 0xB5, 0x75, 0xD6, 0x80);
     }
     if (val < 0x14) {
-        func_001EFDF8(x, y, x + val, y + 0x14, 0xB5, 0x75, 0xD6, 0x80);
+        TOMakePktBoxXY2RGBA(x, y, x + val, y + 0x14, 0xB5, 0x75, 0xD6, 0x80);
     }
     if (val >= 0x14) {
         val = 0x14;

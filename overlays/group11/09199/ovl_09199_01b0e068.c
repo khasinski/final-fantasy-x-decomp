@@ -55,7 +55,7 @@ void func_01B0E068(ArgE068 *a0)
         m[1] = &it->f240;
         g_fn_18f0(m);
         it->f24C = 1.0f;
-        f = func_001ACED8();
+        f = frnd();
         it->f244 -= (f - 0.99f) * 300.0f + 100.0f;
         it->w218 += 0x8000;
         it->p1CC = g_sym_0ab0;

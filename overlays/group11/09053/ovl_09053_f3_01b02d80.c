@@ -18,7 +18,7 @@ int func_01B02DB0(int a0)
 
 int func_01B02DF0(int a0)
 {
-    int r = (int)func_00102B98(a0);
+    int r = (int)Ch_Allocate(a0);
 
     ChN_ReadSystemMGRP(a0, 1);
     return r;
@@ -32,15 +32,15 @@ void func_01B02E30(int a0)
 
 void func_01B02E60(int a0, u16 a1, u16 a2)
 {
-    func_002D02E8((struct Oef2Hdr *)a0, a1, a2, 1);
+    op_oef2_tex_clut_cue_multi((struct Oef2Hdr *)a0, a1, a2, 1);
 }
 
 int func_01B02E70(void)
 {
     int r = 1;
 
-    if (func_002D0570(1) != 0) {
-        func_002D05F0(1);
+    if (op_oef2_tex_clut_cue_check(1) != 0) {
+        op_oef2_tex_clut_cue_trans(1);
         r = 0;
     }
     return r;

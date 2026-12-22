@@ -20,7 +20,7 @@ void ovl_09209_01b04798(void)
     p->x = v.x + 15.0f;
     p->y = v.y - 14.0f;
     p->z = v.z + 151.0f;
-    if (func_001AF358() == 0x01590000) {
+    if (MsGetBattleScene() == 0x01590000) {
         p->z = v.z + 130.0f;
     }
     p = &g_sym_0a74;

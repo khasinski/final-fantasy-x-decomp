@@ -60,15 +60,15 @@ void func_01B1A8D8(void *, void *, int);
 void func_01B1ABC0(void *, int, float, float);
 void func_01B1AC68(void *, void *, int);
 struct Chr;
-void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
-struct Chr *func_0013B150(int id);
+void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+struct Chr *AtelGetCharHandleFromBindPC2(int id);
 
 int func_01B19C58(void)
 {
     float v[4];
     int i;
 
-    func_00107428(D_01B181E4, 0, 0, (struct Vec4 *)v);
+    Ch_ElemGetPos(D_01B181E4, 0, 0, (struct Vec4 *)v);
     for (i = 0; i < 83; i++) {
         func_01B18968(&D_01B18100[1], D_01B009C0, v);
     }
@@ -86,22 +86,22 @@ int func_01B19CD0(int a0)
     func_01B1A348(D_01B1B0D8);
     D_01B00504 = a0;
     D_01B00508 = D_01B1B260;
-    func_002B4980(D_01B1B260);
-    func_002D02E8(D_01B00508, 0, 1000, 0x2000);
+    op_oef2_set2(D_01B1B260);
+    op_oef2_tex_clut_cue_multi(D_01B00508, 0, 1000, 0x2000);
     D_01B0050C = P8ParticleConfig(D_01B00508, 0);
-    func_002678E0(D_01B0050C, D_01B00040);
-    func_00267A68(&D_01B00510, D_01B0050C, D_01B004F4, 0x80000);
+    _pppInitData(D_01B0050C, D_01B00040);
+    pppInitEnv(&D_01B00510, D_01B0050C, D_01B004F4, 0x80000);
     BindParticleResources(&D_01B00510, D_01B0050C);
     func_01B1AC68(D_01B181F0, D_01B00428, 1);
     func_01B1AC68(D_01B18300, D_01B00440, 2);
     func_01B1AC68(D_01B18410, D_01B00470, 2);
     func_01B1AC68(D_01B18520, D_01B004A0, 2);
     func_01B1AC68(D_01B18630, D_01B004D0, 1);
-    D_01B181E0 = func_0013B150(0);
+    D_01B181E0 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B181E0 == 0) {
         func_01B1A378(D_01B1B0E8);
     }
-    D_01B181E4 = func_0013B150(0x14);
+    D_01B181E4 = AtelGetCharHandleFromBindPC2(0x14);
     if (D_01B181E4 == 0) {
         func_01B1A378(D_01B1B0F8);
     }

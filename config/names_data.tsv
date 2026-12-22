@@ -97,7 +97,6 @@ D_00308914	g_SgIdColorBySurface	ps2	agent-review	high	1: line colour from tri->s
 D_00308918	g_TkStartMapFilePath	ps2	agent-review	high	text /ffx/proj/event/startmap.txt, opened by func_00124A98
 D_00308935	g_TkFirstCallFlag	ps2	agent-review	high	initially 1, func_00124530 returns it and clears; nobody sets it again
 D_00308938	g_SndStreamDVDPosTable	ps2	agent-review	high	module 0x19 file, offset table looked up by SndStreamDVDPos
-D_00308940	g_MathSinLookupTable	ps2	agent-descr	high	u16 table indexed by x/64, built by func_00125DC8
 D_003089C8	g_AtelNativeTableId1	ps2	agent-descr	high	AtelSetNativeTable(1, ...)
 D_00308BC0	g_AtelNativeTableId0	ps2	agent-descr	high	AtelSetNativeTable(0, ...)
 D_0030B170	g_AtelCardSlotUsedMask	ps2	agent-descr	high	bit per save slot set in AtelNativeCardPoll when file found
@@ -4342,3 +4341,4 @@ D_007950A8	g_FioVersion	ps2	agent-descr	high	_fs_version
 D_007950C0	g_FioRcvIntrArg	ps2	agent-review	high	context argument registered with _sceFs_Rcv_Intr in sceFsInit
 D_00795100	g_FioCallbacks	ps2	agent-descr	high	FioCallback
 D_00795140	g_LoadFileBuf	ps2	agent-descr	high	U5LfBuf used by loadfile
+D_00308940	g_MathExpEaseTable	ps2	agent-review	high	corrected from g_MathSinLookupTable after reading the code

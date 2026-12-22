@@ -14,13 +14,13 @@ extern int D_01B01C30[16];
 
 extern void func_01B007D0(W3Task *);
 
-extern float func_001A2A08(int);
+extern float rcefTargetGetDist(int);
 extern float func_001A2A28(void);
-extern float func_001A2A38(int);
-extern float func_001A2A58(int);
-extern void func_001A2F50(int, int, float *, float *);
-extern void func_001A3040(int, int, float *);
-extern float func_001A3360(float, float);
+extern float rcefTargetGetAngle(int);
+extern float rcefTargetGetHeight(int);
+extern void rcefGetChrElemPos(int, int, float *, float *);
+extern void rcefGetChrPosOptY0(int, int, float *);
+extern float rcAngleDiff(float, float);
 
 void func_01B00580(W3Task *t)
 {
@@ -39,20 +39,20 @@ void func_01B00580(W3Task *t)
     v0[1] = max_ang;
     v0[2] = max_ang;
     v0[3] = max_ang;
-    func_001A2F50(D_00313CB0.caster, 0x4A, v0, v1);
+    rcefGetChrElemPos(D_00313CB0.caster, 0x4A, v0, v1);
     for (i = 0; i < D_01B01B28; i++) {
         float dist;
-        dist = func_001A2A08(i) + 20.0f;
+        dist = rcefTargetGetDist(i) + 20.0f;
         if (D_01B01B0C < dist) {
             D_01B01B0C = dist;
             D_01B01B1C = (int)(dist / 3.0f);
-            D_01B01B10 = func_001A2A58(i);
+            D_01B01B10 = rcefTargetGetHeight(i);
         }
-        dist = func_001A3360(func_001A2A38(i), base_ang);
+        dist = rcAngleDiff(rcefTargetGetAngle(i), base_ang);
         if (max_ang < dist) {
             max_ang = dist;
         }
-        func_001A3040(D_00313CB0.targets[i], 0, D_01B01B30[i]);
+        rcefGetChrPosOptY0(D_00313CB0.targets[i], 0, D_01B01B30[i]);
     }
     if (max_ang < 0.436332315f) {
         max_ang = 0.436332315f;
@@ -65,6 +65,6 @@ void func_01B00580(W3Task *t)
     D_01B01B18 = 0;
     D_01B01B20 = 0;
     func_002EF0D0(D_01B01C30, 0, 0x40);
-    func_001A1D08(t, func_01B007D0);
-    func_001A1D50(t, func_001A2058);
+    rcefTaskSetSeq(t, func_01B007D0);
+    rcefTaskCallSeq(t, func_001A2058);
 }

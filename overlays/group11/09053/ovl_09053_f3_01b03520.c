@@ -24,19 +24,19 @@ void func_01B03528(P8Motion *m, int motion)
 void func_01B03568(void)
 {
     Sg_Blur(0);
-    func_001AAC18(0.0f, 0.0f);
+    MsScreenOffset(0.0f, 0.0f);
 }
 
 void func_01B03590(void)
 {
-    func_00173730(&D_01B05EE0);
-    func_001737A8(&D_01B05EF0);
+    yiGetColorScale(&D_01B05EE0);
+    yiGetColorOffsetInt(&D_01B05EF0);
     yiGetBackColor(&D_01B05F00);
 }
 
 void func_01B035C8(void)
 {
-    func_00173720(&D_01B05EE0);
-    func_00173740(&D_01B05EF0);
-    func_00173650(&D_01B05F00);
+    yiSetColorScale(&D_01B05EE0);
+    yiSetColorOffset(&D_01B05EF0);
+    yiSetBackColor(&D_01B05F00);
 }

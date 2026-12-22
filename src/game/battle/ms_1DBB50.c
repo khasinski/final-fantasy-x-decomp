@@ -82,7 +82,7 @@ u8 *MsMenuGetText(int kind, int id, int hira)
         switch (kind) {
         case 3:
         case 16:
-            if (func_001BD360() == 1) {
+            if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[16];
             }
             if (r->data != 0 && r->loading == 0) {
@@ -92,7 +92,7 @@ u8 *MsMenuGetText(int kind, int id, int hira)
             break;
         case 7:
         case 14:
-            if (func_001BD360() == 1) {
+            if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[14];
             }
             if (r->data != 0 && r->loading == 0) {
@@ -102,7 +102,7 @@ u8 *MsMenuGetText(int kind, int id, int hira)
             break;
         case 9:
         case 15:
-            if (func_001BD360() == 1) {
+            if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[15];
             }
             if (r->data != 0 && r->loading == 0) {
@@ -162,7 +162,7 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
             break;
         case 3:
         case 16:
-            if (func_001BD360() == 1) {
+            if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[16];
             }
             if (r->data != 0 && r->loading == 0) {
@@ -172,7 +172,7 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
             break;
         case 7:
         case 14:
-            if (func_001BD360() == 1) {
+            if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[14];
             }
             if (r->data != 0 && r->loading == 0) {
@@ -182,7 +182,7 @@ u8 *MsMenuGetHelp(int kind, int id, int hira)
             break;
         case 9:
         case 15:
-            if (func_001BD360() == 1) {
+            if (MsGetSaveConfigEnglish() == 1) {
                 r = &g_BtlMenuText[15];
             }
             if (r->data != 0 && r->loading == 0) {
@@ -394,7 +394,7 @@ void *MsGetMenuChrInfo(int id, int kind)
                 return result = base + p->help.parts[hira].offset;
             }
         } else if (chr != 0) {
-            MonsterData *tbl = chr->monsterData[func_001BD360()];
+            MonsterData *tbl = chr->monsterData[MsGetSaveConfigEnglish()];
 
             switch (kind) {
             case 0:

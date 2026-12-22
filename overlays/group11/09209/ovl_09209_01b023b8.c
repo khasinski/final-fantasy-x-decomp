@@ -38,8 +38,8 @@ void func_01B023B8(void)
     func_01B09080(0);
     obj = func_01B093B0(0);
     obj->useTransform = 1;
-    func_002DD128(obj->transform.m);
-    func_002DD318(obj->transform.m, obj->transform.m, w->f6278);
+    sceVu0UnitMatrix(obj->transform.m);
+    sceVu0RotMatrixY(obj->transform.m, obj->transform.m, w->f6278);
     copy_vec(&obj->transform.m[3][0], w->q9D0);
 }
 

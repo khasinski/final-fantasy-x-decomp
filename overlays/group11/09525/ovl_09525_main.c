@@ -82,18 +82,18 @@ int func_01B036B8(void)
         pppInitEnv(&D_01B06270, &D_01B06360, D_01B650F0, 0x80000);
     }
     if (Sg_GetCurExecFrames() == 0) {
-        D_006A3BC4 = 1;
+        g_pppUpdatePaused = 1;
     } else {
-        D_006A3BC4 = 0;
+        g_pppUpdatePaused = 0;
     }
-    func_001AACA0(D_006A3A70);
-    ((int (*)(void *))func_001A9EE0)(D_006A3970);
-    D_006A3BCC = D_01BE54F0;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    ((int (*)(void *))MsCopyCameraMatrix)(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01BE54F0;
 
-    if (func_0014AA50(10) != 0) {
+    if (AtelGetEffectFlag(10) != 0) {
         if (D_01B062F8 == 0) {
             yiRenderDisable(0x400);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B061F0);
             func_01B033A8(&D_01B06170, 5, -163.646606f, 248.576172f, -70.3990021f, 0.0f, -16384.0f, 0.0f,
                           0.5f, 0.5f, 0.5f);
@@ -102,33 +102,33 @@ int func_01B036B8(void)
         if (D_01B062CC >= 90) {
             func_01B034B8(&D_01B06170);
         }
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062CC++;
         }
-    } else if (func_0014AA50(11) != 0) {
+    } else if (AtelGetEffectFlag(11) != 0) {
         if (D_01B062FC == 0) {
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B06070);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B060F0);
             func_01B033A8(&D_01B061F0, 12, -52.1817017f, 1.5f, -10.3865128f, 0.0f, -15872.0f, 0.0f,
                           0.0240000002f, 0.0240000002f, 0.0240000002f);
             D_01B062FC = 1;
         }
         func_01B034B8(&D_01B061F0);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062D0++;
         }
-    } else if (func_0014AA50(8) != 0) {
-    } else if (func_0014AA50(7) != 0) {
+    } else if (AtelGetEffectFlag(8) != 0) {
+    } else if (AtelGetEffectFlag(7) != 0) {
         if (D_01B062F0 == 0) {
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B05E70);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B05EF0);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B05F70);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B05FF0);
             func_01B033A8(&D_01B06070, 10, -13.9147501f, -4.41632414f, -72.7475128f, 0.0f, -19456.0f, 0.0f,
                           0.159998f, 0.159998f, 0.159998f);
@@ -138,16 +138,16 @@ int func_01B036B8(void)
         }
         func_01B034B8(&D_01B06070);
         func_01B034B8(&D_01B060F0);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             func_01B02DB8(D_01B062A0, 3, -0.5f, 2.0f);
         }
         func_01B02FD0();
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062C4++;
         }
-    } else if (func_0014AA50(6) != 0) {
+    } else if (AtelGetEffectFlag(6) != 0) {
         if (D_01B062EC == 0) {
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B05DF0);
             func_01B033A8(&D_01B05E70, 7, -37.0f, -0.5f, -70.0f, 0.0f, -16384.0f, 0.0f,
                           0.0399999991f, 0.0399999991f, 0.0399999991f);
@@ -173,32 +173,32 @@ int func_01B036B8(void)
         }
         func_01B03550(&D_01B05F70);
         func_01B03550(&D_01B05FF0);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             func_01B02DB8(D_01B062A0, 8, -1.5f, 10.0f);
         }
         func_01B02FD0();
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062C0++;
         }
-    } else if (func_0014AA50(5) != 0) {
+    } else if (AtelGetEffectFlag(5) != 0) {
         if (D_01B062E8 == 0) {
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B05D70);
             func_01B033A8(&D_01B05DF0, 2, 0.0f, 0.0f, 0.0f, 0.0f, -16384.0f, 0.0f, 0.5f, 0.5f, 0.5f);
             D_01B062E8 = 1;
         }
         func_01B034B8(&D_01B05DF0);
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062BC++;
         }
-    } else if (func_0014AA50(9) != 0) {
-    } else if (func_0014AA50(4) != 0 && D_01B062B4 >= 48) {
+    } else if (AtelGetEffectFlag(9) != 0) {
+    } else if (AtelGetEffectFlag(4) != 0 && D_01B062B4 >= 48) {
         if (D_01B062E4 == 0) {
             {
                 int k;
 
                 for (k = 0; k < 8; k++) {
-                    D_006A3924 = &D_01B06270;
+                    g_PppCurrentHeapMgr = &D_01B06270;
                     _pppAllFreePObject(&D_01B058F0[k]);
                 }
             }
@@ -209,10 +209,10 @@ int func_01B036B8(void)
         if (D_01B062B8 >= 25) {
             func_01B034B8(&D_01B05D70);
         }
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062B8++;
         }
-    } else if (func_0014AA50(3) != 0) {
+    } else if (AtelGetEffectFlag(3) != 0) {
         OefPartObj *part;
 
         if (D_01B062E0 == 0) {
@@ -220,12 +220,12 @@ int func_01B036B8(void)
                 int k;
 
                 for (k = 0; k < 8; k++) {
-                    D_006A3924 = &D_01B06270;
+                    g_PppCurrentHeapMgr = &D_01B06270;
                     _pppAllFreePObject(&D_01B058F0[k]);
                 }
             }
             op_spline_xyz_table(D_01B05720, D_01B00590, 4);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppStartPart((struct PppMngFull *)&D_01B05CF0, 0x1000, (u32 *)D_01B06360.pdt[14], 1);
             D_01B05CF0.enabled = 1;
             D_01B062E0 = 1;
@@ -239,31 +239,31 @@ int func_01B036B8(void)
 
             op_spline_xyz(a0, t, D_01B00590, D_01B05720, 4);
             op_spline_xyz(a1, t - 0.0199999996f, D_01B00590, D_01B05720, 4);
-            func_002DD038(a2, a1, a0);
-            func_01B035D0((float (*)[4])D_006A3930, a2);
-            scale_row(((float (*)[4])D_006A3930)[0], part->scale[0]);
-            scale_row(((float (*)[4])D_006A3930)[1], part->scale[1]);
-            scale_row(((float (*)[4])D_006A3930)[2], part->scale[2]);
-            ((float (*)[4])D_006A3930)[3][0] = a0[0];
-            ((float (*)[4])D_006A3930)[3][1] = a0[1];
-            ((float (*)[4])D_006A3930)[3][2] = a0[2];
-            func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-            func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-            D_006A3924 = &D_01B06270;
+            sceVu0SubVector(a2, a1, a0);
+            func_01B035D0((float (*)[4])g_pppWorldMatrix, a2);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->scale[0]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->scale[1]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->scale[2]);
+            ((float (*)[4])g_pppWorldMatrix)[3][0] = a0[0];
+            ((float (*)[4])g_pppWorldMatrix)[3][1] = a0[1];
+            ((float (*)[4])g_pppWorldMatrix)[3][2] = a0[2];
+            sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+            sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+            g_PppCurrentHeapMgr = &D_01B06270;
             if (_pppRunPart(part, 0x30) != 0) {
                 part->enabled = 0;
             }
         }
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062B4++;
         }
-    } else if (func_0014AA50(2) != 0 && D_01B062AC != 0) {
+    } else if (AtelGetEffectFlag(2) != 0 && D_01B062AC != 0) {
         int n;
 
         if (D_01B062DC == 0) {
             D_01B062DC = 1;
             op_spline_xyz_table(D_01B05760, D_01B005D0, 4);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B05870);
             {
                 int k;
@@ -280,7 +280,7 @@ int func_01B036B8(void)
                 OefPartObj *p = &D_01B058F0[D_01B00610];
 
                 if (p->enabled != 0) {
-                    D_006A3924 = &D_01B06270;
+                    g_PppCurrentHeapMgr = &D_01B06270;
                     _pppAllFreePObject(p);
                 }
                 op_spline_xyz(b0, t, D_01B005D0, D_01B05760, 4);
@@ -295,19 +295,19 @@ int func_01B036B8(void)
                 }
             }
         }
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062B0++;
         }
-    } else if (func_0014AA50(1) != 0) {
+    } else if (AtelGetEffectFlag(1) != 0) {
         OefPartObj *part;
 
         if (D_01B062D8 == 0) {
             yiRenderEnable(0x400);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppAllFreePObject(&D_01B057F0);
             D_01B062D8 = 1;
             op_spline_xyz_table(D_01B057A0, D_01B00620, 4);
-            D_006A3924 = &D_01B06270;
+            g_PppCurrentHeapMgr = &D_01B06270;
             _pppStartPart((struct PppMngFull *)&D_01B05870, 0x1000, (u32 *)D_01B06360.pdt[14], 1);
             D_01B05870.enabled = 1;
             D_01B05870.scale[2] = 0.540000021f;
@@ -320,28 +320,28 @@ int func_01B036B8(void)
 
             op_spline_xyz(b0, t, D_01B00620, D_01B057A0, 4);
             op_spline_xyz(b1, t - 0.0076923077f, D_01B00620, D_01B057A0, 4);
-            func_002DD038(b2, b1, b0);
-            func_01B035D0((float (*)[4])D_006A3930, b2);
-            scale_row(((float (*)[4])D_006A3930)[0], part->scale[0]);
-            scale_row(((float (*)[4])D_006A3930)[1], part->scale[1]);
-            scale_row(((float (*)[4])D_006A3930)[2], part->scale[2]);
-            ((float (*)[4])D_006A3930)[3][0] = b0[0];
-            ((float (*)[4])D_006A3930)[3][1] = b0[1];
-            ((float (*)[4])D_006A3930)[3][2] = b0[2];
-            func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-            func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-            D_006A3924 = &D_01B06270;
+            sceVu0SubVector(b2, b1, b0);
+            func_01B035D0((float (*)[4])g_pppWorldMatrix, b2);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[0], part->scale[0]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[1], part->scale[1]);
+            scale_row(((float (*)[4])g_pppWorldMatrix)[2], part->scale[2]);
+            ((float (*)[4])g_pppWorldMatrix)[3][0] = b0[0];
+            ((float (*)[4])g_pppWorldMatrix)[3][1] = b0[1];
+            ((float (*)[4])g_pppWorldMatrix)[3][2] = b0[2];
+            sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+            sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+            g_PppCurrentHeapMgr = &D_01B06270;
             if (_pppRunPart(part, 0x30) != 0) {
                 part->enabled = 0;
             }
         }
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062A8++;
-            if (func_0014AA50(2) != 0) {
+            if (AtelGetEffectFlag(2) != 0) {
                 D_01B062AC = 1;
             }
         }
-    } else if (func_0014AA50(0) != 0) {
+    } else if (AtelGetEffectFlag(0) != 0) {
         if (D_01B062D4 == 0) {
             func_01B033A8(&D_01B057F0, 1, -1811.23193f, 44.9242096f, -207.543579f, 0.0f, 0.0f, 0.0f,
                           0.899999976f, 0.899999976f, 0.899999976f);
@@ -350,11 +350,11 @@ int func_01B036B8(void)
         if (D_01B062A4 >= 170) {
             func_01B034B8(&D_01B057F0);
         }
-        if (D_006A3BC4 == 0) {
+        if (g_pppUpdatePaused == 0) {
             D_01B062A4++;
         }
     }
-    if (func_0014AA50(15) != 0) {
+    if (AtelGetEffectFlag(15) != 0) {
         MsEffectTerminate(D_01B057E0);
     }
     D_01B0629C++;

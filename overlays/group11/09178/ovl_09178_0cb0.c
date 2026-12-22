@@ -41,14 +41,14 @@ void ovl_09178_0cb0(BeamWork *work)
     dz = (p1[2] - p0[2]) / 3.0f;
     MMI_COPY_VEC_A3(work->control[0].f, p0);
 
-    off[0] = func_002B3DB0(40.0f);
-    off[1] = func_002B3DF8(20.0f);
+    off[0] = op_random(40.0f);
+    off[1] = op_random_p(20.0f);
     off[2] = 0.0f;
     off[3] = 1.0f;
     fn_ovl_4df0(rot, p0, p1);
-    func_002DD128(mat);
-    func_002DD318(mat, mat, rot[1]);
-    func_002DCE08(off, mat, off);
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixY(mat, mat, rot[1]);
+    sceVu0ApplyMatrix(off, mat, off);
 
     {
         float *vp = work->control[1].f;

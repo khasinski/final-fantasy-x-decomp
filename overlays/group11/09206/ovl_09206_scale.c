@@ -2,9 +2,9 @@
 
 /* 1024 / resident scale (family F9, TU rank 280, file09206). */
 
-float func_001AA038(void);
+float MsCameraGetScrDpt(void);
 
 float func_01B0A098(void)
 {
-    return 1024.0f / func_001AA038();
+    return 1024.0f / MsCameraGetScrDpt();
 }

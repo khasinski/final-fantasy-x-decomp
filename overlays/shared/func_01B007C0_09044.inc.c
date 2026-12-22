@@ -7,7 +7,7 @@ void SHARED_FN(V6HeapOwner *o)
 
     c = o->u.cfg;
     BindParticleResources(&SHARED_S1, c);
-    D_006A3924 = &SHARED_S1;
+    g_PppCurrentHeapMgr = &SHARED_S1;
     key = (o->keyHigh << 16) + o->keyLow;
     for (i = 0; i < 64; i++) {
         if (SHARED_S2[i] == key) {
@@ -22,10 +22,10 @@ void SHARED_FN(V6HeapOwner *o)
     SHARED_S3(SHARED_S4);
     func_002EA328(1);
 found:
-    D_006A3924 = &SHARED_S1;
+    g_PppCurrentHeapMgr = &SHARED_S1;
     _pppAllFreePObject(&SHARED_S5[i]);
 alloc:
-    D_006A3924 = &SHARED_S1;
+    g_PppCurrentHeapMgr = &SHARED_S1;
     SHARED_S2[i] = key;
     o->slot = &SHARED_S5[i];
     _pppStartPart(&SHARED_S5[i], 0x1000, o->u.cfg->parts[o->partIndex], 1);

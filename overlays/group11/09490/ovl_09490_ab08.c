@@ -1,13 +1,13 @@
 #include "trail_scene.h"
 #include "ovl_resident.h"
 
-extern void *func_002B2F30(u8 *p, u32 col, u8 a2, u8 a3);
+extern void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3);
 
 void func_01B0AB08(P8Task *task) {
     TrailFlash *fade = task->arg.work;
 
     if (fade->delay > 0) {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             fade->delay--;
         }
         return;
@@ -18,11 +18,11 @@ void func_01B0AB08(P8Task *task) {
             func_01B07080(task);
             return;
         }
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             fade->hold--;
         }
     } else {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             fade->remaining--;
         }
     }
@@ -35,6 +35,6 @@ void func_01B0AB08(P8Task *task) {
         rgba[1] = (fade->startColor.rgba[1] * fade->remaining + fade->endColor.rgba[1] * (fade->duration - fade->remaining)) / fade->duration;
         rgba[2] = (fade->startColor.rgba[2] * fade->remaining + fade->endColor.rgba[2] * (fade->duration - fade->remaining)) / fade->duration;
         rgba[3] = (fade->startColor.rgba[3] * fade->remaining + fade->endColor.rgba[3] * (fade->duration - fade->remaining)) / fade->duration;
-        func_002B2F30((u8 *)fade, col.packed, fade->drawArgs[0], fade->drawArgs[1]);
+        op_flash_ot((u8 *)fade, col.packed, fade->drawArgs[0], fade->drawArgs[1]);
     }
 }

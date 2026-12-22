@@ -62,7 +62,7 @@ extern u8 D_01B0A228[];
 extern Ovl09494Work_09494_2790 *D_01B0A310;
 extern int D_01B0A328;
 
-extern void func_00110310(void *, float);
+extern void Ch_SetDirF(void *, float);
 
 extern void *func_01B03630(int);
 extern void func_01B03918(int, void *);
@@ -102,7 +102,7 @@ void func_01B027A0(void)
     } else if (b < -3.1415927f) {
         b += 6.2831855f;
     }
-    func_00110310(h, b);
+    Ch_SetDirF(h, b);
 }
 
 void func_01B028B8(SubObj_09494_2790 *o)
@@ -113,12 +113,12 @@ void func_01B028B8(SubObj_09494_2790 *o)
     float s;
 
     func_01B04EB8(m0, m1);
-    func_002DCF48(o->m80, m1);
+    sceVu0InversMatrix(o->m80, m1);
     off.x = 0.0f;
     off.y = 0.0f;
     off.z = 5.0f;
     off.w = 1.0f;
-    func_002DCE08(&o->vD0, o->m80, &off);
+    sceVu0ApplyMatrix(&o->vD0, o->m80, &off);
     o->vD0.w = 1.0f;
     s = func_01B08320() * 0.00100000005f;
     o->f6C = s;
@@ -147,10 +147,10 @@ void func_01B029B0(void)
     copy_vec(&w->v1BA0, &w->v1C10);
     h = func_01B03630(1);
     if (w->w1F1C != -1) {
-        func_001072C0(h, 0, 0);
+        Ch_BindToElem(h, 0, 0);
     }
     s = &w->s850;
-    func_001072C0(h, func_01B03630(-1), 0x12);
+    Ch_BindToElem(h, func_01B03630(-1), 0x12);
     func_01B06108(D_01B0A228, s, 7, 0, 0, 0, 0.00100000005f);
     s->p104 = (void *)func_01B028B8;
     s->b126 = 2;
@@ -181,7 +181,7 @@ void func_01B02AC0(void)
 
 void func_01B02B40(void)
 {
-    func_001072C0(func_01B03630(1), 0, 0);
+    Ch_BindToElem(func_01B03630(1), 0, 0);
 }
 
 void func_01B02B68(void)

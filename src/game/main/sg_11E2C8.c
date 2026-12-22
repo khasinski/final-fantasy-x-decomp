@@ -254,7 +254,7 @@ void Sg_DbColor8(s32 f)
 void Sg_DbInitAll(void)
 {
     if (ffx_debugmode) {
-        g_SgDbBufferStart = g_SgDbBufferCur = func_0011D420(0x10000, 6, g_SgDbSrcFileName, 0x209);
+        g_SgDbBufferStart = g_SgDbBufferCur = user_mallocD(0x10000, 6, g_SgDbSrcFileName, 0x209);
         Sg_DbInitTables();
     }
 }

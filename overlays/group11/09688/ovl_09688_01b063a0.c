@@ -7,7 +7,7 @@ extern s32 D_01B0100C;
 extern s32 func_01B070D8(s32 a0);
 extern void func_01B06710(void);
 extern void func_001CDDD8(void *a0);
-extern u8 *func_001E4680(void *a0, s32 *a1, s32 a2, s32 *a3);
+extern u8 *MsGetTargetListWakka(void *a0, s32 *a1, s32 a2, s32 *a3);
 
 void func_01B063A0(void)
 {
@@ -30,7 +30,7 @@ void func_01B06418(void)
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        u8 *buf = func_001E4680(D_01B0DBD8, &sp00, i, &sp04);
+        u8 *buf = MsGetTargetListWakka(D_01B0DBD8, &sp00, i, &sp04);
         if (sp04 != 0) {
             s32 j;
             slot->scriptIndex = sp04;

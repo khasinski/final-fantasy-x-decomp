@@ -90,9 +90,9 @@ int ovl_09319_0b50(void)
     v40.y = 0.0f;
     v40.z = -6.0f;
     v40.w = 1.0f;
-    func_002DD128(mat);
-    func_002DD318(mat, mat, ang);
-    func_002DCE08(&v40, mat, &v40);
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixY(mat, mat, ang);
+    sceVu0ApplyMatrix(&v40, mat, &v40);
     VEC_COPY(&w->v10, &eff->vD0);
     VU0_ADD_XYZ_INPLACE(&w->v10, &v40);
     {

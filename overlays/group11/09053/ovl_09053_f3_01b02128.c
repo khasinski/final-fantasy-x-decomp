@@ -17,7 +17,7 @@ int func_01B02128(int idx)
 
 int func_01B02198(int idx)
 {
-    return func_001B8548(func_01B01598(idx)) == 0;
+    return MsCheckChrDisableMove(func_01B01598(idx)) == 0;
 }
 
 int func_01B021C0(int idx)
@@ -48,5 +48,5 @@ void func_01B02210(int idx, int speed)
 
 int func_01B02298(int idx)
 {
-    return func_001B84F8(func_01B01598(idx));
+    return MsGetChrMotionSpeedNormal(func_01B01598(idx));
 }

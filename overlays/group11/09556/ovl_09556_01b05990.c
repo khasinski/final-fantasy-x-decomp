@@ -103,7 +103,7 @@ extern void func_01B0BC80(void *m);
 extern void func_01B0C938(void *m);
 extern void func_01B0E1F0(void *m);
 extern s32 func_01B03B08(s32 a0);
-extern float func_001B6410(s32 a0);
+extern float MsGetChrWidth(s32 a0);
 extern void func_01B0AAF8(void *m);
 extern void func_01B0AC28(void *m);
 extern void func_01B04068(void *a0, void *a1);
@@ -158,7 +158,7 @@ retry:
             struct AtelRumbleBank *r = func_002B49A0(D_01B00500, 5, 0);
             sub640 = o->sub640;
             v660 = o->v660;
-            func_0014D3F0(7, 0, r);
+            TkSetVibrateStream(7, 0, r);
         }
 
         sub670 = o->sub670;
@@ -198,7 +198,7 @@ retry:
         u.m1[1] = v660;
         func_01B079A0(p1);
         o->v660[3] = 1.0f;
-        func_002DD0B0(o->v40, v660);
+        sceVu0CopyVector(o->v40, v660);
 
         u.m1[0] = sub670;
         p1[1] = s08e8;
@@ -307,10 +307,10 @@ retry:
             func_01B0C938(p1);
         }
 
-        func_002DD038(v20, v6c0, v660);
-        func_002DCEC8(vec, v20);
-        func_002DD068(vec, vec, func_001B6410(o->w5F4) * 3.0f);
-        func_002DD038(v20, v20, vec);
+        sceVu0SubVector(v20, v6c0, v660);
+        sceVu0Normalize(vec, v20);
+        sceVu0ScaleVector(vec, vec, MsGetChrWidth(o->w5F4) * 3.0f);
+        sceVu0SubVector(v20, v20, vec);
 
         p1[1] = D_01B00908;
         u.m1[0] = &D_01B00930;

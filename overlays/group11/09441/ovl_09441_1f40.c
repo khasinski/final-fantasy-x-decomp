@@ -21,7 +21,7 @@ void func_01B01F40(P8Task *task) {
     TargetMotion_09441 *p;
     s32 i;
 
-    if (func_0011ABB8() != 0) {
+    if (Sg_GetPause() != 0) {
         return;
     }
 
@@ -56,17 +56,17 @@ void func_01B01F40(P8Task *task) {
                 r = p->endRadius;
             }
 
-            add_angle(&p->rotation[0], func_002B3DF8(0.015707964f) + 0.015707964f);
-            add_angle(&p->rotation[1], -(func_002B3DB0(0.015707964f) + 0.09424778f));
+            add_angle(&p->rotation[0], op_random_p(0.015707964f) + 0.015707964f);
+            add_angle(&p->rotation[1], -(op_random(0.015707964f) + 0.09424778f));
 
             v0[2] = -r;
-            func_002DD128(mat);
-            func_002DD318(mat, mat, p->angle);
-            func_002DCE08(v1, mat, v0);
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixY(mat, mat, p->angle);
+            sceVu0ApplyMatrix(v1, mat, v0);
             func_01B04B18(i, p->matrix, p->rotation);
-            func_002DD998(p->matrix[0], p->matrix[0], p->scale[0]);
-            func_002DD998(p->matrix[1], p->matrix[1], p->scale[1]);
-            func_002DD998(p->matrix[2], p->matrix[2], p->scale[2]);
+            sceVu0ScaleVectorXYZ(p->matrix[0], p->matrix[0], p->scale[0]);
+            sceVu0ScaleVectorXYZ(p->matrix[1], p->matrix[1], p->scale[1]);
+            sceVu0ScaleVectorXYZ(p->matrix[2], p->matrix[2], p->scale[2]);
 
             {
                 float *dst = p->matrix[3];

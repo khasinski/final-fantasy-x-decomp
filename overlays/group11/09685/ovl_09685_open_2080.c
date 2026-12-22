@@ -45,16 +45,16 @@ int func_01B02080(void *arg)
     D_01B00DF0 = D_01B00468;
     D_01B0046C = arg;
     D_01B00470 = D_01B05770;
-    func_002B4980(D_01B00470);
-    func_002D02E8(D_01B00470, 0, 0x3E8, 0x2000);
+    op_oef2_set2(D_01B00470);
+    op_oef2_tex_clut_cue_multi(D_01B00470, 0, 0x3E8, 0x2000);
     D_01B00474 = P8ParticleConfig(D_01B00470, 0);
-    func_002678E0(D_01B00474, D_01B00040);
-    func_00267A68(&D_01B00478, D_01B00474, D_01B00458, 0x80000);
+    _pppInitData(D_01B00474, D_01B00040);
+    pppInitEnv(&D_01B00478, D_01B00474, D_01B00458, 0x80000);
     c = D_01B00474;
     BindParticleResources(&D_01B00478, c);
     func_01B03248(D_01B00F98, D_01B00338, 2);
     func_01B03248(D_01B010A8, D_01B00368, 1);
     D_01B00E74 = op_func_before_wot_set(func_01B01628, 0, 0, 0);
-    func_002B2C50(1);
+    op_wot_triger(1);
     return 1;
 }

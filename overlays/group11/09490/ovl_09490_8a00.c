@@ -27,9 +27,9 @@ void func_01B08A00(AnimatedTrail *tr, P9Vec *basis, P9Vec *curPos) {
     func_01B06120(m1, m2);
     res = tr->animation.data;
     fr = &res->frames[tr->animation.frame];
-    if (func_00116068() == 0 && tr->animation.frame <= 0) {
+    if (Sg_GetCurExecFrames() == 0 && tr->animation.frame <= 0) {
         cur = &res->frames[0];
-    } else if (func_00116068() == 0) {
+    } else if (Sg_GetCurExecFrames() == 0) {
         cur = fr;
     } else if (tr->animation.playing == 0) {
         cur = fr;
@@ -56,7 +56,7 @@ done_anim:
     draw = &D_01B00F20;
     draw->matrix = mat0;
     draw->secondMatrix = 0;
-    if (func_00116068() != 0) {
+    if (Sg_GetCurExecFrames() != 0) {
         int h = tr->head + 1;
         tr->head = h;
         if (h >= 32) {
@@ -80,7 +80,7 @@ done_anim:
             }
             acc -= segLen;
             MMI_COPY_VEC_A3(&p0, ShapeTrailSample(tr, idx));
-            func_002DD038(&diff, &tr->position[prev], &p0);
+            sceVu0SubVector(&diff, &tr->position[prev], &p0);
             VU0_LENGTH_XYZ_A3(segLen, &diff);
             idx--;
             if (idx < 0) {
@@ -102,8 +102,8 @@ done_anim:
         if (acc >= segLen) {
             MMI_COPY_VEC_A3(&interp, &p0);
         } else {
-            func_002DD998(&interp, &diff, acc / segLen);
-            func_002DD020(&interp, &p0, &interp);
+            sceVu0ScaleVectorXYZ(&interp, &diff, acc / segLen);
+            sceVu0AddVector(&interp, &p0, &interp);
             acc += tr->spacing;
         }
 
@@ -111,16 +111,16 @@ done_anim:
             float t = (float)(i + 1) / (float)tr->steps;
             float scale = tr->startScale * (1.0f - t) + tr->endScale * t;
             interp.w = 1.0f;
-            func_002DD128(mat0);
-            func_002DD998(&mat0[0], &basis[0], scale);
-            func_002DD998(&mat0[1], &basis[1], scale);
-            func_002DD998(&mat0[2], &basis[2], scale);
-            func_002DCE08(&mat0[3], m2, &interp);
-            func_002DCE38(mat0, m1, mat0);
+            sceVu0UnitMatrix(mat0);
+            sceVu0ScaleVectorXYZ(&mat0[0], &basis[0], scale);
+            sceVu0ScaleVectorXYZ(&mat0[1], &basis[1], scale);
+            sceVu0ScaleVectorXYZ(&mat0[2], &basis[2], scale);
+            sceVu0ApplyMatrix(&mat0[3], m2, &interp);
+            sceVu0MulMatrix(mat0, m1, mat0);
         }
 
         if (draw->color.channel[3] != 0) {
-            draw->packet = func_002CD590((u8 *)tr->animation.data + cur->offset, draw);
+            draw->packet = op_shape_draw((u8 *)tr->animation.data + cur->offset, draw);
         }
     }
 }

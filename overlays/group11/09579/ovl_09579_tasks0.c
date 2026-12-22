@@ -1,5 +1,5 @@
 #include "rcef_overlay.h"
-extern int D_00313E48;
+extern int g_RcefMainCaster;
 void func_0019FDF0(void *);
 void func_01B00580(W3Task *t);
 void func_01B007C0(W3Task *t);
@@ -13,13 +13,13 @@ void func_01B00A68(W3Task *t);
 void func_01B007C0(W3Task *t)
 {
     func_001A2B58(0);
-    func_001A1D08(t, func_01B00808);
-    func_001A1D50(t, func_001A2098);
+    rcefTaskSetSeq(t, func_01B00808);
+    rcefTaskCallSeq(t, func_001A2098);
 }
 
 void func_01B00808(W3Task *t)
 {
-    func_001A2B80(D_00313E48, 192);
-    func_001A1D08(t, func_01B00850);
-    func_001A1DF0(t, 19);
+    func_001A2B80(g_RcefMainCaster, 192);
+    rcefTaskSetSeq(t, func_01B00850);
+    rcefTaskWait(t, 19);
 }

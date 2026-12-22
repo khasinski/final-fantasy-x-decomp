@@ -75,7 +75,7 @@ s32 yiClutAlloc_get256(s32 mode) {
 extern u32 _yi_g_YiClutOffsetsMode2[] __asm__("g_YiClutOffsetsMode2"); /* DEBT(TYPE): u32 shifts */
 extern u32 _yi_g_YiClutOffsetsMode34[] __asm__("g_YiClutOffsetsMode34"); /* DEBT(TYPE): u32 shifts */
 
-void func_0018ABA8(u8 *dst, int count, int mode)
+void yiClutAlloc_ReadbackAll(u8 *dst, int count, int mode)
 {
     GsStoreImage tag;
     int addr;
@@ -124,7 +124,7 @@ void func_0018ABA8(u8 *dst, int count, int mode)
     }
 }
 
-int func_0018ADB8(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end (non-void keeps $v0 live for bnezl) */
+int yiClutAlloc_ReadbackAllToPacket(R2Sys460 *o, int count, int mode) /* DEBT(TYPE): falls off end (non-void keeps $v0 live for bnezl) */
 {
     GsStoreImage tag;
     int addr;

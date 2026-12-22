@@ -10,7 +10,7 @@ extern s32 D_01B06D30;
 extern s32 D_01B06D34;
 
 void func_01B033C8(float *, float *);
-void *func_002CD590(void *, ShapeDrawParams *);
+void *op_shape_draw(void *, ShapeDrawParams *);
 
 void ovl_09116_01b01440(P8Task *task) {
     float mat00[16];
@@ -28,7 +28,7 @@ void ovl_09116_01b01440(P8Task *task) {
     draw = &D_01B00720;
     draw->matrix = matC0;
     draw->secondMatrix = mat100;
-    func_002DD128(mat00);
+    sceVu0UnitMatrix(mat00);
 
     for (i = 0; i < D_01B06D30; i++, e++) {
         if (e->active == 0) {
@@ -75,8 +75,8 @@ void ovl_09116_01b01440(P8Task *task) {
             e->motion.velocity[1] = 0.0f;
             e->motion.acceleration[1] = 0.0f;
             e->colorDuration <<= 1;
-            e->motion.velocity[0] *= func_002B3DF8(0.5f) + 1.0f;
-            e->motion.velocity[2] *= func_002B3DF8(0.5f) + 1.0f;
+            e->motion.velocity[0] *= op_random_p(0.5f) + 1.0f;
+            e->motion.velocity[2] *= op_random_p(0.5f) + 1.0f;
         }
 
         {
@@ -85,12 +85,12 @@ void ovl_09116_01b01440(P8Task *task) {
             mat00[5] = s;
             mat00[0] = s;
         }
-        func_002DD1C8(matC0, mat00, e->motion.velocity[3]);
-        func_002DCE08(&matC0[12], mat80, e->motion.position);
-        func_002DD0C0(mat100, matC0);
+        sceVu0RotMatrixZ(matC0, mat00, e->motion.velocity[3]);
+        sceVu0ApplyMatrix(&matC0[12], mat80, e->motion.position);
+        sceVu0CopyMatrix(mat100, matC0);
         mat100[14] += e->zOffset;
-        func_002DCE38(mat100, mat40, mat100);
-        func_002DCE38(matC0, mat40, matC0);
+        sceVu0MulMatrix(mat100, mat40, mat100);
+        sceVu0MulMatrix(matC0, mat40, matC0);
 
         {
             ShapeAnimation *anim = e->motion.animation.data;
@@ -98,7 +98,7 @@ void ovl_09116_01b01440(P8Task *task) {
             if (e->stopOnLastFrame == 1 && e->motion.animation.playing == 0) {
                 e->active = 0;
             }
-            draw->packet = func_002CD590((u8 *)anim + fr->offset, draw);
+            draw->packet = op_shape_draw((u8 *)anim + fr->offset, draw);
         }
         active++;
     }

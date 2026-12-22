@@ -4,7 +4,7 @@
 extern void func_01B0B138(void *);
 extern void yiRenderDisable(int);
 extern void yiRenderEnable(int);
-extern void func_00173A38(void *);
+extern void yiSetFogColor(void *);
 
 void ovl_09621_01b0acb0(char **a0)
 {
@@ -33,5 +33,5 @@ void ovl_09621_01b0acb0(char **a0)
     yiSetColorScale(vec0);
     yiRenderDisable(4);
     yiRenderEnable(1);
-    func_00173A38(v1);
+    yiSetFogColor(v1);
 }

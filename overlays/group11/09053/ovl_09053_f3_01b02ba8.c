@@ -4,6 +4,6 @@
 
 void func_01B02BA8(float *out)
 {
-    func_001AF2E8(out);
+    MsGetMapCenter(out);
     out[3] = 1.0f;
 }

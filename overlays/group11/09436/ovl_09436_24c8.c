@@ -129,7 +129,7 @@ void func_01B024C8(void) {
 
             it->unkB4 = -4.0f;
             it->unkC4 = -4.0f / half_neg;
-            func_002DD0C0(it->mat00, it->mat40);
+            sceVu0CopyMatrix(it->mat00, it->mat40);
             it->unk80 = 0.0f;
             it->unk84 = 0.0f;
             it->unk88 = 0.0f;
@@ -138,8 +138,8 @@ void func_01B024C8(void) {
             } else {
                 it->unk90 = -6.2831855f;
             }
-            it->unk94 = func_002B3DB0(0.31415927f);
-            it->unk98 = func_002B3DB0(1.5707964f);
+            it->unk94 = op_random(0.31415927f);
+            it->unk98 = op_random(1.5707964f);
             r1 = func_01B02F98(i);
             r2 = func_01B02F50(i);
             if (r1 <= 13.0f && r2 <= 26.0f) {
@@ -157,6 +157,6 @@ void func_01B024C8(void) {
     func_01B053B0(task);
     func_01B09048(s + 0x11E0, 30, 50, 0.5f, 1.0f);
     *(float *)(s + 0x11E0) = 0.6f;
-    func_00297CE8(*(s32 *)(s + 0x54BC));
+    op_et_weapon_afterimage_fade(*(s32 *)(s + 0x54BC));
     *(s32 *)(s + 0x54BC) = -1;
 }

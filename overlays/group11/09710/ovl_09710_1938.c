@@ -12,11 +12,11 @@ extern int D_01B012C4;
 extern int D_01B012C8;
 extern char D_01B04BB0[];
 
-extern u8 D_006A3930;
-extern u8 D_006A3970;
-extern u8 D_006A39B0;
-extern u8 D_006A3A70;
-extern u8 D_006A3AB0;
+extern u8 g_pppWorldMatrix;
+extern u8 g_pppCameraMatrix;
+extern u8 g_pppWorldViewMatrix;
+extern u8 g_pppScreenMatrix;
+extern u8 g_pppWorldScreenMatrix;
 
 extern void func_01B01628(void *, int, float, float);
 extern int func_01B03970(char *, ...);

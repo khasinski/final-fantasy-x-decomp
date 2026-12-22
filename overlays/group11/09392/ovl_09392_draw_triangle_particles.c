@@ -152,7 +152,7 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
     ch = sceDmaGetChan(2);
     cnt = 0;
     func_01B04988(screen, view);
-    func_002DD128(identity);
+    sceVu0UnitMatrix(identity);
     VU0_SET_I_255();
     __asm__ volatile("vsub.xyzw $vf21, $vf0, $vf0");
     VU0_SET_GUARD_BAND(20);
@@ -189,8 +189,8 @@ int func_01B01AD0(Mesh *mesh, Particle *part, Matrix model, int alpha)
                 add_angle(&part->angles[0], part->spin[0]);
                 add_angle(&part->angles[1], part->spin[1]);
                 pos = local[3];
-                func_002DD318(local, identity, part->angles[1]);
-                func_002DD270(local, local, part->angles[0]);
+                sceVu0RotMatrixY(local, identity, part->angles[1]);
+                sceVu0RotMatrixX(local, local, part->angles[0]);
                 add_xyz(pos, part->center, part->offset);
                 multiply_matrix(local, combined, local);
                 LOAD_PROJECTION(local);

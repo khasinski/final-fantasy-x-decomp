@@ -418,7 +418,7 @@ s32 Cache_SweepBG(s32 flag)
     for (i = 0; i < count; i++) {
         h = g_CacheSweepList[i];
         old = h->payload;
-        h->payload = func_0011CC78(old);
+        h->payload = Sg_MemCache_SlideNextFree(old);
         if (old != h->payload) {
             func_00110CD8(h);
             if (h->b4 == 1) {
@@ -436,7 +436,7 @@ s32 Cache_SweepBG(s32 flag)
         if (free_ptr != 0) {
             old = h->payload;
             func_00110CD8(h);
-            h->payload = func_0011CD30(free_ptr, h->payload);
+            h->payload = Sg_MemCache_MoveToFree(free_ptr, h->payload);
             if (h->b4 == 1) {
                 Ch_MoveChrBlk(h->payload, old);
             } else if (h->b4 == 2) {

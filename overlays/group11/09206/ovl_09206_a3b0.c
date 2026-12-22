@@ -36,9 +36,9 @@ void func_01B0A3B0(P9Track *tr, float *dst)
     vec[2] = z;
     vec[3] = 1.0f;
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     func_01B08DD8(m, rot);
-    func_002DCE08(vec, m, vec);
+    sceVu0ApplyMatrix(vec, m, vec);
 
     VU0_ADD_XYZ_SRC_FIRST(dst, tr->ref, vec);
 }
@@ -74,9 +74,9 @@ void func_01B0A4E0(P9Track *tr, float *dst)
     vec[2] = z;
     vec[3] = 1.0f;
 
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     func_01B08DD8(m, rot);
-    func_002DCE08(vec, m, vec);
+    sceVu0ApplyMatrix(vec, m, vec);
 
     VU0_ADD_XYZ_SRC_FIRST(dst, tr->ref, vec);
 }

@@ -6,8 +6,8 @@
 #include "ovl_resident.h"
 extern ShapeDrawWork D_01B007A0;
 extern u8 D_01B05B60[];
-extern void func_002DD968(void *, const void *, const void *, float);
-extern void *func_002CD590(void *, ShapeDrawParams *);
+extern void sceVu0InterVectorXYZ(void *, const void *, const void *, float);
+extern void *op_shape_draw(void *, ShapeDrawParams *);
 extern float func_01B04BF0(float, float, float, float);
 extern float func_01B04C80(float, float, float, float, float, float);
 extern void func_01B04E38(float out[3], float from[3], float to[3]);
@@ -39,21 +39,21 @@ void func_01B00F30(void *task)
     if (beam->timer > 0)
         beam->timer--;
     t = beam->timer ? (float)beam->timer / 20.0f : 0.0f;
-    func_002DD968(center, beam->start, beam->end, t);
+    sceVu0InterVectorXYZ(center, beam->start, beam->end, t);
     seg = beam->segments;
     center[1] -= func_01B04BF0(0, 30, 0, t);
     next = (float)(beam->timer + 1) / 20.0f;
-    func_002DD968(offset, beam->start, beam->end, next);
+    sceVu0InterVectorXYZ(offset, beam->start, beam->end, next);
     offset[1] -= func_01B04BF0(0, 30, 0, next);
     func_01B04E38(direction, offset, center);
-    func_002DD128(basis);
+    sceVu0UnitMatrix(basis);
     func_01B05060(basis, direction);
     offset[0] = 0;
     offset[1] = func_01B04C80(0, 3, 8, 25, 0, t);
     offset[2] = 0;
     offset[3] = 1;
     func_01B02EB8(view, projection);
-    func_002DD128(scale);
+    sceVu0UnitMatrix(scale);
     scale[0][0] = scale[1][1] = scale[2][2] = 0.05f;
 
     if (beam->timer) {
@@ -77,12 +77,12 @@ void func_01B00F30(void *task)
             else if (angle < -3.1415927f)
                 angle += 6.2831855f;
             active->angle = angle;
-            func_002DD128(rotation_base);
-            func_002DD1C8(rotation_base, rotation_base, active->angle);
-            func_002DCE38(rotation_base, basis, rotation_base);
-            func_002DCE08(position, rotation_base, offset);
+            sceVu0UnitMatrix(rotation_base);
+            sceVu0RotMatrixZ(rotation_base, rotation_base, active->angle);
+            sceVu0MulMatrix(rotation_base, basis, rotation_base);
+            sceVu0ApplyMatrix(position, rotation_base, offset);
             addPosition(position, position, center);
-            func_002DCE08(position, beam, position);
+            sceVu0ApplyMatrix(position, beam, position);
             addPosition(position, beam->origin, position);
             point = active->position;
             /* DEBT(ORDER): Materialize the destination address before copying the transformed position. */
@@ -90,15 +90,15 @@ void func_01B00F30(void *task)
             MMI_COPY_LQ_A3(active->position, position);
             MMI_COPY_SQ_A3(point);
             D_01B007A0.draw.color.word = active->color.packed;
-            func_002DD128(object);
-            func_002DD998(object[0], object[0], active->scale);
-            func_002DD998(object[1], object[1], active->scale);
-            func_002DD998(z_axis, z_axis, active->scale);
-            func_002DCE08(object[3], projection, active->position);
-            func_002DCE38(object, view, object);
+            sceVu0UnitMatrix(object);
+            sceVu0ScaleVectorXYZ(object[0], object[0], active->scale);
+            sceVu0ScaleVectorXYZ(object[1], object[1], active->scale);
+            sceVu0ScaleVectorXYZ(z_axis, z_axis, active->scale);
+            sceVu0ApplyMatrix(object[3], projection, active->position);
+            sceVu0MulMatrix(object, view, object);
 
             frame = ShapePlayerTick(&seg->player);
-            D_01B007A0.draw.packet = func_002CD590((u8 *)seg->player.data + frame->offset, &D_01B007A0.draw);
+            D_01B007A0.draw.packet = op_shape_draw((u8 *)seg->player.data + frame->offset, &D_01B007A0.draw);
             func_01B05730(&seg->trail, (P9Vec *)scale, (P9Vec *)point);
         }
         /* DEBT(FAKE): Two extra uses of the Z-axis address around the sequence-state copy raise its allocation

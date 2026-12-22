@@ -9,7 +9,7 @@
 
 u8 *TOGetTableKind2Data(int i);
 
-int func_0012A0B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0068_MsgSetSize(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int p = AtelPopStackInteger(a, ctx);
     int q = AtelPopStackInteger(a, ctx);
     AtelMessageWindow *e = AtelGetMesWinWork(AtelPopStackInteger(a, ctx));
@@ -19,15 +19,15 @@ int func_0012A0B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 0;
 }
 
-int func_0012A138(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0067_MsgSetSizePacked(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int v = AtelPopStackInteger(a, ctx);
 
     AtelPushStackInteger(a, ctx, v & 0xFFFF);
     AtelPushStackInteger(a, ctx, (u32)v >> 16);
-    return func_0012A0B8(a, op, ctx);
+    return Native_0068_MsgSetSize(a, op, ctx);
 }
 
-int func_0012A1B8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_0069_MsgSetInitialCancelChoice(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int p = AtelPopStackInteger(a, ctx);
     int q = AtelPopStackInteger(a, ctx);
     int id = AtelPopStackInteger(a, ctx);

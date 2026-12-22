@@ -4,12 +4,12 @@
 extern PARTICLE_SCENE *EFFECT;
 extern u8 RESOURCES[];
 extern ParticleObjectConfig OBJECTS;
-extern void func_002DD128(void *);
-extern void func_002DD270(void *, void *, float);
-extern void func_002DCE38(void *, void *, void *);
-extern void func_002DCE08(void *, void *, void *);
-extern void func_002DD998(void *, void *, float);
-extern float func_002B3DB0(float);
+extern void sceVu0UnitMatrix(void *);
+extern void sceVu0RotMatrixX(void *, void *, float);
+extern void sceVu0MulMatrix(void *, void *, void *);
+extern void sceVu0ApplyMatrix(void *, void *, void *);
+extern void sceVu0ScaleVectorXYZ(void *, void *, float);
+extern float op_random(float);
 extern s32 INIT_MODEL(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 extern void MODEL_UPDATE(ParticleModel *);
 extern void INIT_COLOR(ColorTrack *, int);
@@ -34,9 +34,9 @@ void EMIT_PARTICLES(void) {
         position = effect->emitter.position;
         EMITTER_ADD_VECTOR(position, velocity);
     }
-    func_002DD128(matrix);
-    func_002DD270(matrix, matrix, ROTATION);
-    func_002DCE38(effect->emitter.matrix, effect->emitter.matrix, matrix);
+    sceVu0UnitMatrix(matrix);
+    sceVu0RotMatrixX(matrix, matrix, ROTATION);
+    sceVu0MulMatrix(effect->emitter.matrix, effect->emitter.matrix, matrix);
     /* DEBT(ORDER): Keep effect live across this point. */
     __asm__ volatile("" : "+r"(effect));
     if (--emitter->countdown == 0) {
@@ -71,21 +71,21 @@ void EMIT_PARTICLES(void) {
             __asm__("");
             /* DEBT(ORDER): Require p at this point to constrain instruction scheduling. */
             __asm__("");
-            func_002DCE08((float *)effect, transform, p->offset);
-            func_002DD998((float *)effect, (float *)effect, 0.045f);
+            sceVu0ApplyMatrix((float *)effect, transform, p->offset);
+            sceVu0ScaleVectorXYZ((float *)effect, (float *)effect, 0.045f);
             p->position[0] = point[0] * position_scale;
             p->position[1] = point[1] * position_scale;
             p->position[2] = point[2] * position_scale;
             p->velocity[0] = point[0] * HORIZONTAL_SPEED;
-            p->velocity[1] = VERTICAL_SPEED + func_002B3DB0(VERTICAL_JITTER);
+            p->velocity[1] = VERTICAL_SPEED + op_random(VERTICAL_JITTER);
             p->velocity[2] = point[2] * HORIZONTAL_SPEED;
             p->acceleration[0] = point[0] * 0.001f;
             p->acceleration[1] = 0.3f;
             p->acceleration[2] = point[2] * 0.001f;
             p->acceleration[3] = 0.0f;
-            p->spin[0] = func_002B3DB0(0.08726647f);
-            p->spin[1] = func_002B3DB0(0.08726647f);
-            p->spin[2] = func_002B3DB0(0.08726647f);
+            p->spin[0] = op_random(0.08726647f);
+            p->spin[1] = op_random(0.08726647f);
+            p->spin[2] = op_random(0.08726647f);
         }
 
         INIT_MODEL(RESOURCES, model, MODEL_ID, 0, 0, 0, 0.2f);

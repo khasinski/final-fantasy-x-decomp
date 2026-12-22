@@ -12,7 +12,7 @@ typedef struct {
 typedef struct { u8 colors[3][4]; u16 vertex[3], unused, uv[3][2]; } Triangle;
 
 extern int func_002DA610(int, int);
-extern void func_002DCE38(void *, void *, void *);
+extern void sceVu0MulMatrix(void *, void *, void *);
 extern void PROJECTION_MATRICES(Matrix *, Matrix *);
 extern void DEPTH_PARAMS(float *, void *);
 
@@ -101,8 +101,8 @@ void DRAW_LIT_MESH(Mesh *mesh, Matrix *world, Vec *vertices, int alpha)
     PROJECTION_MATRICES(&projection, &view);
     DEPTH_PARAMS(fog_params, fog_color);
     packet = (Packet *)((u8 *)mesh + mesh->packets);
-    func_002DCE38(&transform, &view, world);
-    func_002DCE38(&transform, &projection, &transform);
+    sceVu0MulMatrix(&transform, &view, world);
+    sceVu0MulMatrix(&transform, &projection, &transform);
     stq[2] = 1.0f;
     stq[3] = 0.0f;
     __asm__ volatile(

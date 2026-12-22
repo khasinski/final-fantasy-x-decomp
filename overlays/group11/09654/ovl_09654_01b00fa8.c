@@ -222,7 +222,7 @@ void *ovl_09654_01b00fa8(
     vtx_cur = vtx_base + num_vtx * 4;
     lo_hdr = lo_buf;
     tot_lo = 0;
-    r = func_002B3DF8(half_h * 0.3f) + 10.0f + half_h * 0.05f;
+    r = op_random_p(half_h * 0.3f) + 10.0f + half_h * 0.05f;
     col0[3] = 0x80;
     col1[3] = 0x80;
     col2[3] = 0x80;
@@ -575,7 +575,7 @@ void *ovl_09654_01b00fa8(
     }
 
     *p_vtx_io = vtx_cur;
-    func_002DCF48(a1, a1);
+    sceVu0InversMatrix(a1, a1);
     g_fn_34f0(a1, vtx_base, num_vtx);
     return lo_buf;
 }

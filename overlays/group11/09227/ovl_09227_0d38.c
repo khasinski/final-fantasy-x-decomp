@@ -14,23 +14,23 @@ extern u8 D_01C01400[];
 extern void *D_01D01410;
 extern HeapCfg D_01D01550;
 
-void func_002B4980(void *res);
+void op_oef2_set2(void *res);
 int func_002944B0(void *res, int a, int b, int c);
 void *func_002B49A0(void *res, int a, int b);
-void *func_001B4EA8(int id, int n);
-float func_001B63B8(int id);
-int func_001B5810(int id, int v);
+void *MsGetWeaponHandle(int id, int n);
+float MsGetChrHeight(int id);
+int MsSetChrVisible(int id, int v);
 int func_001CDAF8(int id);
 void func_001CDC58(int id, int v);
 void func_001CDDD8(int id);
-void func_001CE2F0(int h, int v);
-int func_001CE050(int h, int v);
-int func_00294B70(void *h, int a, int b);
+void MsEffectEndMotion(int h, int v);
+int MsEffectSetMotion(int h, int v);
+int op_oef2_se_on(void *h, int a, int b);
 void *func_00107378(void *chr, void *dst);
 void func_00110830(void *chr, void *m);
-signed char func_001108B8(void *chr, int v);
-void func_0026BEB0(void *m, int angle);
-void func_002DCE08(void *out, void *m, void *in);
+signed char Ch_SetShadowMode(void *chr, int v);
+void pppGetRotMatrixZ(void *m, int angle);
+void sceVu0ApplyMatrix(void *out, void *m, void *in);
 void func_01B00938(float *p, float scale);
 
 int func_01B00D38(void)
@@ -66,32 +66,32 @@ int func_01B00D38(void)
     ia = D_01D01400 - 0xA1;
     ib = D_01D01400 - 0xBF;
     if (D_01D01400 == 0xA1) {
-        func_00294B70(D_01B012C4, 0x40, 0x100);
-        func_00294B70(D_01B012C8, 0x40, 0x100);
+        op_oef2_se_on(D_01B012C4, 0x40, 0x100);
+        op_oef2_se_on(D_01B012C8, 0x40, 0x100);
     }
     if (ib >= 0 || ia >= 0) {
-        func_00107428(D_01D0140C, 0xA8, 0, (struct Vec4 *)a);
-        func_00107428(D_01D0140C, 0xEB, 0, (struct Vec4 *)b);
-        func_00107428(D_01D0140C, 0x2D, 0, (struct Vec4 *)D_01D01530);
+        Ch_ElemGetPos(D_01D0140C, 0xA8, 0, (struct Vec4 *)a);
+        Ch_ElemGetPos(D_01D0140C, 0xEB, 0, (struct Vec4 *)b);
+        Ch_ElemGetPos(D_01D0140C, 0x2D, 0, (struct Vec4 *)D_01D01530);
         mid[0] = (a[0] + b[0]) * 0.5;
         mid[1] = (a[1] + b[1]) * 0.5;
         mid[2] = (a[2] + b[2]) * 0.5;
         D_01D01530[1] = mid[1];
-        func_001072F8(D_01D0140C, 0x2D, w);
-        func_002DD068(&w[0], &w[0], 100.0f);
-        func_002DD068(&w[4], &w[4], 100.0f);
-        func_002DD068(&w[8], &w[8], 100.0f);
+        Ch_ElemGetMatrix(D_01D0140C, 0x2D, w);
+        sceVu0ScaleVector(&w[0], &w[0], 100.0f);
+        sceVu0ScaleVector(&w[4], &w[4], 100.0f);
+        sceVu0ScaleVector(&w[8], &w[8], 100.0f);
         __asm__("por %0,$0,$0" : "=r"(zz)); *(u_long128 *)&w[12] = zz;
         w[15] = 1.0f;
-        func_0026BEB0(r, 0x4000);
-        func_002DCE38(m, w, r);
+        pppGetRotMatrixZ(r, 0x4000);
+        sceVu0MulMatrix(m, w, r);
         z = 0.0f;
         one = 1.0f;
         c[0] = one;
         c[2] = z;
         c[1] = z;
         c[3] = one;
-        func_002DCE08(D_01D01520, w, c);
+        sceVu0ApplyMatrix(D_01D01520, w, c);
         m[12] = mid[0];
         m[13] = mid[1];
         m[14] = mid[2];
@@ -111,36 +111,36 @@ int func_01B00D38(void)
         }
         hm = &D_01B013D0;
         BindParticleResources(hm, &D_01D01550);
-        D_006A3924 = hm;
-        func_001AACA0(D_006A3A70);
-        func_001A9EE0(D_006A3970);
-        D_006A3BCC = D_01C01400;
+        g_PppCurrentHeapMgr = hm;
+        MsCopyScreenMatrix(g_pppScreenMatrix);
+        MsCopyCameraMatrix(g_pppCameraMatrix);
+        g_pppPacketPtr = D_01C01400;
         if (D_01B012D0.slotIndex != 0 && ib >= 0) {
             D_01B012D0.pose.scale[0] = D_01B012D0.pose.scale[1] = D_01B012D0.pose.scale[2] = D_01B012D0.pose.scale[3] = 0.35f;
-            func_002DD068(D_006A3930, &m[0], D_01B012D0.pose.scale[0]);
-            func_002DD068(D_006A3930 + 0x10, &m[4], D_01B012D0.pose.scale[1]);
-            func_002DD068(D_006A3930 + 0x20, &m[8], D_01B012D0.pose.scale[2]);
-            *(u_long128 *)(D_006A3930 + 0x30) = *(u_long128 *)&m[12];
-            func_002DD068(d, D_01D01520, 5.0f);
-            ((float *)(D_006A3930 + 0x30))[0] += d[0];
-            ((float *)(D_006A3930 + 0x30))[1] += d[1];
-            ((float *)(D_006A3930 + 0x30))[2] += d[2];
-            func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-            func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-            D_006A3924 = &D_01B013D0;
+            sceVu0ScaleVector(g_pppWorldMatrix, &m[0], D_01B012D0.pose.scale[0]);
+            sceVu0ScaleVector(g_pppWorldMatrix + 0x10, &m[4], D_01B012D0.pose.scale[1]);
+            sceVu0ScaleVector(g_pppWorldMatrix + 0x20, &m[8], D_01B012D0.pose.scale[2]);
+            *(u_long128 *)(g_pppWorldMatrix + 0x30) = *(u_long128 *)&m[12];
+            sceVu0ScaleVector(d, D_01D01520, 5.0f);
+            ((float *)(g_pppWorldMatrix + 0x30))[0] += d[0];
+            ((float *)(g_pppWorldMatrix + 0x30))[1] += d[1];
+            ((float *)(g_pppWorldMatrix + 0x30))[2] += d[2];
+            sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+            sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+            g_PppCurrentHeapMgr = &D_01B013D0;
             if (_pppRunPart(&D_01B012D0, PARTICLE_STEP_CALLBACKS) != 0) {
                 D_01B012D0.slotIndex = 0;
             }
         }
         if (D_01B01350.slotIndex != 0 && ia >= 0) {
             D_01B01350.pose.scale[0] = D_01B01350.pose.scale[1] = D_01B01350.pose.scale[2] = D_01B01350.pose.scale[3] = 0.3f;
-            func_002DD068(D_006A3930, &m[0], D_01B01350.pose.scale[0]);
-            func_002DD068(D_006A3930 + 0x10, &m[4], D_01B01350.pose.scale[1]);
-            func_002DD068(D_006A3930 + 0x20, &m[8], D_01B01350.pose.scale[2]);
-            *(u_long128 *)(D_006A3930 + 0x30) = *(u_long128 *)&m[12];
-            func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-            func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-            D_006A3924 = &D_01B013D0;
+            sceVu0ScaleVector(g_pppWorldMatrix, &m[0], D_01B01350.pose.scale[0]);
+            sceVu0ScaleVector(g_pppWorldMatrix + 0x10, &m[4], D_01B01350.pose.scale[1]);
+            sceVu0ScaleVector(g_pppWorldMatrix + 0x20, &m[8], D_01B01350.pose.scale[2]);
+            *(u_long128 *)(g_pppWorldMatrix + 0x30) = *(u_long128 *)&m[12];
+            sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+            sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+            g_PppCurrentHeapMgr = &D_01B013D0;
             if (_pppRunPart(&D_01B01350, PARTICLE_STEP_CALLBACKS) != 0) {
                 D_01B01350.slotIndex = 0;
             }
@@ -148,9 +148,9 @@ int func_01B00D38(void)
     }
     if (D_01D01400 == 0x183) {
         func_00110830(D_01D01410, 0);
-        func_001108B8(D_01D01410, D_01D0141C);
-        func_001CE2F0(D_01D01404, 0);
-        func_001CE2F0(D_01D01408, 0);
+        Ch_SetShadowMode(D_01D01410, D_01D0141C);
+        MsEffectEndMotion(D_01D01404, 0);
+        MsEffectEndMotion(D_01D01408, 0);
         func_001CDDD8(D_01B012C0);
     }
     D_01D01400++;

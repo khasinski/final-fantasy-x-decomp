@@ -10,7 +10,7 @@
 int func_01B01008(void *o)
 {
     func_01B020A0(D_01B02B78, D_01B008B0);
-    D_006A3924 = D_01B005F8;
+    g_PppCurrentHeapMgr = D_01B005F8;
     func_00267530(o);
     return 1;
 }

@@ -11,7 +11,7 @@ typedef struct {
 
 extern int D_01B00044;
 extern u8 D_01B1E340[];
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 extern u8 D_01B00CEC;
 extern u8 D_01B00AB0[];
 extern NodeTick_09208_01b0fbb8 D_01B00CD8;
@@ -35,7 +35,7 @@ int func_01B0FBB8(void)
         return 0;
     }
 
-    D_006A3924 = D_01B1E340;
+    g_PppCurrentHeapMgr = D_01B1E340;
     func_01B0C3A8();
 
     {

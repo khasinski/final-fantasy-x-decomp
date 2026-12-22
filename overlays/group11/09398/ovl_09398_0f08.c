@@ -25,22 +25,22 @@ void ovl_09398_0f08(P8CharacterPath *path)
         func_01B05290(&p->animation, *func_01B04458(D_01B06490, 0));
         MMI_COPY_VEC_A3(&p->pos, &v0);
         {
-            float r = func_002B3DB0(2.0f);
+            float r = op_random(2.0f);
             float fx = p->pos[0];
             fx += r;
             p->pos[0] = fx;
         }
         p->pos[1] -= 2.0f;
-        p->pos[2] += func_002B3DB0(2.0f);
-        p->velocity[0] = func_002B3DB0(0.2f);
-        p->velocity[1] = func_002B3DB0(0.1f) + (-0.3f);
-        p->velocity[2] = func_002B3DB0(0.2f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->pos[2] += op_random(2.0f);
+        p->velocity[0] = op_random(0.2f);
+        p->velocity[1] = op_random(0.1f) + (-0.3f);
+        p->velocity[2] = op_random(0.2f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = p->velocity[0] * 0.02f;
         p->acceleration[1] = p->velocity[1] * 0.02f;
         p->acceleration[2] = p->velocity[2] * 0.02f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.5f) + 1.0f) * 0.5f;
+        p->baseScale = (op_random(0.5f) + 1.0f) * 0.5f;
         p->life = 32;
         p->colorDuration = 32;
         p->startColor.rgba[0] = 250;
@@ -54,18 +54,18 @@ void ovl_09398_0f08(P8CharacterPath *path)
         if (p != 0) {
             func_01B05290(&p->animation, *func_01B04458(D_01B06490, 1));
             MMI_COPY_VEC_A3(&p->pos, &v0);
-            p->pos[0] += func_002B3DB0(2.0f);
+            p->pos[0] += op_random(2.0f);
             p->pos[1] -= 2.0f;
-            p->pos[2] += func_002B3DB0(2.0f);
-            p->velocity[0] = func_002B3DB0(0.5f);
-            p->velocity[1] = func_002B3DB0(0.5f) + (-2.0f);
-            p->velocity[2] = func_002B3DB0(0.5f);
-            p->angle = func_002B3DB0(3.1415927f);
+            p->pos[2] += op_random(2.0f);
+            p->velocity[0] = op_random(0.5f);
+            p->velocity[1] = op_random(0.5f) + (-2.0f);
+            p->velocity[2] = op_random(0.5f);
+            p->angle = op_random(3.1415927f);
             p->acceleration[0] = p->velocity[0] * (-0.01f);
-            p->acceleration[1] = p->velocity[1] * (-(func_002B3DB0(0.02f) + 0.1f));
+            p->acceleration[1] = p->velocity[1] * (-(op_random(0.02f) + 0.1f));
             p->acceleration[2] = p->velocity[2] * (-0.01f);
             p->accelerationScale = 1.0f;
-            p->baseScale = (func_002B3DB0(0.5f) + 1.0f) * 0.03f;
+            p->baseScale = (op_random(0.5f) + 1.0f) * 0.03f;
             p->life = 24;
             p->colorDuration = 0;
         }

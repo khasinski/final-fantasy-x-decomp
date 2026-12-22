@@ -70,7 +70,7 @@ void func_01B02A88(SubObj_09437_2d48 *o);
 
 void func_01B02B40(void)
 {
-    func_001072C0(func_01B03630(1), 0, 0);
+    Ch_BindToElem(func_01B03630(1), 0, 0);
 }
 
 void func_01B02B68(void)

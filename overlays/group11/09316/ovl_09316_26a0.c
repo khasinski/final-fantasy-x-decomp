@@ -62,8 +62,8 @@ extern void func_01B0B4F0(void *);
 extern void func_01B0B528(void *);
 extern void func_01B0BD98(void *);
 
-extern void func_001D41D8(int, int, int, int, int, int, float, float, float, float, float);
-extern void func_001CE2F0(int, int);
+extern void MsSetMove(int, int, int, int, int, int, float, float, float, float, float);
+extern void MsEffectEndMotion(int, int);
 
 /* DEBT(TYPE): pinned $4 holds D_01B00530 (u32) in case 0 init and split overlay pointers later; separate local reorders lui D_01B01460/D_01B00908 and moves $17=0 into jal delay slot. */
 typedef union {
@@ -196,7 +196,7 @@ again:
     }
 
     case 10:
-        func_001CE050(D_01B00530, 0xB8);
+        MsEffectSetMotion(D_01B00530, 0xB8);
         args.parent = 0;
         args.node = D_01B00EA8;
         func_01B0B4F0(&args);
@@ -210,9 +210,9 @@ again:
             u8 *p18e0 = D_01B018E0;
             u8 *p14e0;
             u8 *p908;
-            int r = func_001CE050(D_01B00530, 0xB9);
+            int r = MsEffectSetMotion(D_01B00530, 0xB9);
             float f1 = 1.0f;
-            func_001D41D8(D_01B00530, 2, st->node->actor,
+            MsSetMove(D_01B00530, 2, st->node->actor,
                           r, 0, 0, 0.0f, 0.0f, f1, 0.0f, 0.0f);
             p14e0 = p1510 - 0x30;
             p908 = D_01B00908;
@@ -255,7 +255,7 @@ again:
         break;
 
     case 20:
-        func_001CE050(D_01B00530, 0xBA);
+        MsEffectSetMotion(D_01B00530, 0xBA);
         st->counter2C = 0;
         st->state++;
         break;
@@ -293,7 +293,7 @@ again:
             args.p10 = D_01B0E130;
             args.p14 = 0;
             func_01B0BD98(&args);
-            func_001C5E90(D_01B00530, -5, 0);
+            MsSetDamage(D_01B00530, -5, 0);
             st->state++;
         }
         break;
@@ -307,8 +307,8 @@ again:
 
     case 30:
         {
-            int r = func_001CE050(D_01B00530, 0xBB);
-            func_001D41D8(D_01B00530, 1, st->node->actor,
+            int r = MsEffectSetMotion(D_01B00530, 0xBB);
+            MsSetMove(D_01B00530, 1, st->node->actor,
                           r, 0, 0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f);
         }
         st->state++;
@@ -316,14 +316,14 @@ again:
 
     case 31:
         if (func_001CE1A8(D_01B00530) != 0) {
-            func_001CE050(D_01B00530, 0xBC);
+            MsEffectSetMotion(D_01B00530, 0xBC);
             st->state++;
         }
         break;
 
     case 32:
         if (func_001CE1A8(D_01B00530) != 0) {
-            func_001CE2F0(D_01B00530, 0);
+            MsEffectEndMotion(D_01B00530, 0);
             st->state = 10000;
             goto again; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -333,7 +333,7 @@ again:
         if (D_01B018C8 & 4) {
             detach = D_01B00E80;
             func_01B034B0(&detach);
-            func_001CE2F0(D_01B00530, 0);
+            MsEffectEndMotion(D_01B00530, 0);
             release = &arg0->task->link;
             func_01B0CDF0(&release);
         }

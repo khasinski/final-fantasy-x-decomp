@@ -66,7 +66,7 @@ void *ovl_09427_63a8(void *ctx, Cmd1 *cmd)
 
 void *ovl_09427_63d0(void *ctx, Cmd1U *cmd)
 {
-    func_00117E58(cmd->a);
+    Sg_Blur(cmd->a);
     return cmd + 1;
 }
 

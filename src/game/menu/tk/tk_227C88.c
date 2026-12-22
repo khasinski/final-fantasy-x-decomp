@@ -16,8 +16,8 @@ void TkMn2DrawGillPlate(int p, int x, int y)
     s32 v[2];
 
     _tk_TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &v[0], &v[1]);
-    func_00226E10(p + 0x60, x, 0xD5);
-    func_00226E10(p + 0x60 + v[0], x, 0xD6);
+    TkMn2DrawShapeXY(p + 0x60, x, 0xD5);
+    TkMn2DrawShapeXY(p + 0x60 + v[0], x, 0xD6);
     TkMn2DrawValueSR(p + g_TkMn2GillPlateValueOfs[0] - g_TkMn2GillPlateBaseOfs[0] + 0x60, x + g_TkMn2GillPlateValueOfs[1] - g_TkMn2GillPlateBaseOfs[1], y, 0x25);
 }
 
@@ -89,7 +89,7 @@ int TkMn2GetKaizouMax(void) {
 extern char g_TkLegendWeaponFoundFmt[];
 extern char g_TkLegendWeaponNotFoundFmt[];
 
-SaveEquipment *TkSetLegendAbility(int id)
+SaveEquipment *TkFindLegendWeapon(int id)
 {
     s32 count;
     s32 idx;
@@ -108,7 +108,7 @@ SaveEquipment *TkSetLegendAbility(int id)
     return 0;
 }
 
-int func_00227FD8(int id, int sel)
+int TkSetLegendAbility(int id, int sel)
 {
     u16 *src;
     u16 *dst;
@@ -177,7 +177,7 @@ int func_00227FD8(int id, int sel)
         break;
     }
     ok = 0;
-    rec = TkSetLegendAbility(id);
+    rec = TkFindLegendWeapon(id);
     if (rec != 0) {
         if (src != 0) {
             dst = rec->abilities;
@@ -231,24 +231,24 @@ void TkMn2BuySellWindow(int x, int y, int item, int count, int max_count, int un
 
     px = x + g_TkMn2IShopBuySellItemPlate.rect[0] - g_TkMn2IShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellItemOfs[0];
     py = y + g_TkMn2IShopBuySellItemPlate.rect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellItemOfs[1];
-    func_00226D88(px, py, 8);
-    func_00226E10(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    TkMn2DrawShapeByKind(px, py, 8);
+    TkMn2DrawShapeXY(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     _tk_TkMn2DrawMenuItem(item, px, py, 0);
 
     px = x + g_TkMn2IShopBuySellItemPlate.rect[0] - g_TkMn2IShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellCountIconOfs[0];
     py = y + g_TkMn2IShopBuySellItemPlate.rect[1] - g_TkMn2IShopBuySellPlate.rect[1] + g_TkMn2IShopBuySellCountIconOfs[1];
-    func_00226E10(px + 0x10, py, 0xFF);
+    TkMn2DrawShapeXY(px + 0x10, py, 0xFF);
     TkMn2DrawValueMR(px + g_TkMn2IShopBuySellCountOfs[0], py + g_TkMn2IShopBuySellCountOfs[1], count, 0);
     TkMn2DrawValueMR(px + g_TkMn2IShopBuySellMaxCountOfs[0], py + g_TkMn2IShopBuySellMaxCountOfs[1], max_count, 0);
 
     px = x + g_TkMn2IShopBuySellGilPlateRect[0] - g_TkMn2IShopBuySellPlate.rect[0];
     py = y + g_TkMn2IShopBuySellGilPlateRect[1] - g_TkMn2IShopBuySellPlate.rect[1];
-    func_00226210(px, py, 0x14);
+    TkMn2DrawSheetCellPlate(px, py, 0x14);
     _tk_TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
-    func_00226E10(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD5);
-    func_00226E10(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD6);
-    func_00226E10(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD5);
-    func_00226E10(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60 + pt0, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD5);
+    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2IShopBuySellGilShapeOfs1[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD5);
+    TkMn2DrawShapeXY(px + g_TkMn2IShopBuySellGilShapeOfs2[0] + 0x60 + pt0, py + g_TkMn2IShopBuySellGilShapeOfs2[1], 0xD6);
 
     TkMn2DrawValueSR(
         x + g_TkMn2IShopBuySellGilPlateRect[0] - g_TkMn2IShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs1[0] + g_TkMn2IShopBuySellPriceOfs[0],
@@ -285,18 +285,18 @@ void TkMn2WeaponBuySellWindow(int x, int y, int item, int price, int gil)
 
     px = x + g_TkMn2WShopBuySellItemPlate.rect[0] - g_TkMn2WShopBuySellPlate.rect[0] + g_TkMn2WShopBuySellWeaponOfs[0];
     py = y + g_TkMn2WShopBuySellItemPlate.rect[1] - g_TkMn2WShopBuySellPlate.rect[1] + g_TkMn2WShopBuySellWeaponOfs[1];
-    func_00226D88(px, py, 8);
-    func_00226E10(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
+    TkMn2DrawShapeByKind(px, py, 8);
+    TkMn2DrawShapeXY(px + g_TkMenuWeaponAbilityIconOfs[0] + 0x58, py + g_TkMenuWeaponAbilityIconOfs[1], 0xD7);
     TkMn2DrawMenuWeapon2(item, px, py, 0);
 
     px = x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0];
     py = y + g_TkMn2WShopBuySellGilPlateRect[1] - g_TkMn2WShopBuySellPlate.rect[1];
-    func_00226210(px, py, 0x14);
+    TkMn2DrawSheetCellPlate(px, py, 0x14);
     _tk_TOSeqGetPoint(1, g_TkMn2GillSeqPosGilshape2, &pt0, &pt1);
-    func_00226E10(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD5);
-    func_00226E10(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD6);
-    func_00226E10(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD5);
-    func_00226E10(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60 + pt0, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD5);
+    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs1[0] + 0x60 + pt0, py + g_TkMn2WShopBuySellGilShapeOfs1[1], 0xD6);
+    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD5);
+    TkMn2DrawShapeXY(px + g_TkMn2WShopBuySellGilShapeOfs2[0] + 0x60 + pt0, py + g_TkMn2WShopBuySellGilShapeOfs2[1], 0xD6);
 
     TkMn2DrawValueSR(
         x + g_TkMn2WShopBuySellGilPlateRect[0] - g_TkMn2WShopBuySellPlate.rect[0] + g_TkMn2IShopBuySellGilShapeOfs1[0] + g_TkMn2WShopBuySellPriceOfs[0],

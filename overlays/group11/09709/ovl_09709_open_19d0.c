@@ -3,7 +3,7 @@
 #include "particle_runtime.h"
 
 #include "ovl_resident.h"
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 
 extern T6_PrOps D_01B00040[];
 extern u8 D_01B00540[];
@@ -33,7 +33,7 @@ void func_01B02228(void *, void *, int);
 void func_01B022D8(void *);
 int func_01B02430(void *);
 struct Chr;
-struct Chr *func_0013B150(int id);
+struct Chr *AtelGetCharHandleFromBindPC2(int id);
 void func_001CDC58(int, int);
 int func_001CDAF8(int);
 void func_001CDDD8(int);
@@ -48,18 +48,18 @@ int func_01B019D0(int a0)
     D_01B00648 = mem + 0x80000;
     D_01B00650 = D_01B026E0;
     D_01B0064C = a0;
-    func_002B4980(D_01B026E0);
-    func_002D02E8(D_01B00650, 0, 1000, 0x2000);
+    op_oef2_set2(D_01B026E0);
+    op_oef2_tex_clut_cue_multi(D_01B00650, 0, 1000, 0x2000);
     D_01B00654 = P8ParticleConfig(D_01B00650, 0);
-    func_002678E0(D_01B00654, D_01B00040);
-    func_00267A68(&D_01B00658, D_01B00654, D_01B00644, 0x80000);
+    _pppInitData(D_01B00654, D_01B00040);
+    pppInitEnv(&D_01B00658, D_01B00654, D_01B00644, 0x80000);
     BindParticleResources(&D_01B00658, D_01B00654);
     func_01B02228(D_01B00AA0, D_01B00540, 9);
-    D_01B00A94 = func_0013B150(0);
+    D_01B00A94 = AtelGetCharHandleFromBindPC2(0);
     if (D_01B00A94 == 0) {
         func_01B021A0(D_01B02660);
     }
-    D_01B00A98 = func_0013B150(1);
+    D_01B00A98 = AtelGetCharHandleFromBindPC2(1);
     if (D_01B00A98 == 0) {
         func_01B021A0(D_01B02670);
     }
@@ -94,14 +94,14 @@ int func_01B01BF0(void)
     if (D_01B00640 == 0) {
         return 0;
     }
-    D_006A3924 = &D_01B00658;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B00648;
-    if (func_0014AA50(0) != 0) {
+    g_PppCurrentHeapMgr = &D_01B00658;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B00648;
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B022D8(D_01B00AA0);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B02430(D_01B00AA0);
         func_01B02170(D_01B02678, D_01B00A90);
         func_001CDDD8(D_01B0064C);

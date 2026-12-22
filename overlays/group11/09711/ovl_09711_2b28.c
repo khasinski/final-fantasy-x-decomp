@@ -31,14 +31,14 @@ int func_01B021B0(int);
 int func_01B025A8(void);
 void func_01B02528(int);
 SceneCamera *func_01B025B8(int);
-void func_002B41B0(const char *, ...);
+void op_num(const char *, ...);
 void func_01B019F8(float *, float *, float *);
 void func_01B026D0(SceneCamera *, int, Vec3 *, int, int);
 void func_01B029A8(SceneCamera *, float *, int, int);
 void func_01B02A28(SceneCamera *, float *, int, int);
 double fptodp(float);
 void func_01B021C8(float *);
-void func_001A9EF0(int, int, float *, float *, float *);
+void Cam_GetPos(int, int, float *, float *, float *);
 float func_01B01BA0(float *, float *);
 
 static inline void wrap_angle(float *p, float d)
@@ -74,8 +74,8 @@ void func_01B02B28(void)
     pad1_h = func_01B02180(1);
     pad1_t = func_01B021B0(1);
 
-    func_002B41B0(D_01B0AE60);
-    func_002B41B0(D_01B0AE88, func_01B025A8());
+    op_num(D_01B0AE60);
+    op_num(D_01B0AE88, func_01B025A8());
 
     if (pad1_t & 0x10) {
         if (func_01B025A8() == 0) {
@@ -97,9 +97,9 @@ void func_01B02B28(void)
         c->targetSelect = (c->targetSelect + 1) & 1;
     }
     if (c->targetSelect == 0) {
-        func_002B41B0(D_01B0AE98);
+        op_num(D_01B0AE98);
     } else {
-        func_002B41B0(D_01B0AEA8);
+        op_num(D_01B0AEA8);
     }
     if (pad0_h & 0x40) {
         rot_step = 0.034906585f;
@@ -142,9 +142,9 @@ void func_01B02B28(void)
                 tgt[1] += mov_step;
             }
             if (c->targetSelect == 0) {
-                func_002DD128(mtx);
-                func_002DD318(mtx, mtx, c->yaw);
-                func_002DCE08(delta, mtx, delta);
+                sceVu0UnitMatrix(mtx);
+                sceVu0RotMatrixY(mtx, mtx, c->yaw);
+                sceVu0ApplyMatrix(delta, mtx, delta);
             }
             tgt[0] += delta[0];
             tgt[1] += delta[1];
@@ -169,13 +169,13 @@ void func_01B02B28(void)
             } else if (pad0_h & 0x2) {
                 delta[2] -= mov_step;
             }
-            func_002DD128(mtx);
-            func_002DD270(mtx, mtx, c->pitch);
-            func_002DD318(mtx, mtx, c->yaw);
+            sceVu0UnitMatrix(mtx);
+            sceVu0RotMatrixX(mtx, mtx, c->pitch);
+            sceVu0RotMatrixY(mtx, mtx, c->yaw);
             mtx[12] = c->eye[0];
             mtx[13] = c->eye[1];
             mtx[14] = c->eye[2];
-            func_002DCE08(c->ref, mtx, delta);
+            sceVu0ApplyMatrix(c->ref, mtx, delta);
         }
     }
     if (pad1_h & 0x1000) {
@@ -201,27 +201,27 @@ void func_01B02B28(void)
             func_01B02A28(c, D_01B0BFE0, D_01B0C0E0 + 1, 32);
         }
     }
-    func_002DD038(delta, c->ref, c->eye);
+    sceVu0SubVector(delta, c->ref, c->eye);
     fptodp(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
     c->dist = (float)func_002E9290((double)(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]));
-    func_002B41B0(D_01B0AF28, (double)c->pitch, (double)c->yaw, (double)c->roll);
-    func_002B41B0(D_01B0AF38, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
-    func_002B41B0(D_01B0AF48, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
-    func_002B41B0(D_01B0AF58, (double)c->dist, (double)c->screenDepth);
+    op_num(D_01B0AF28, (double)c->pitch, (double)c->yaw, (double)c->roll);
+    op_num(D_01B0AF38, (double)c->eye[0], (double)c->eye[1], (double)c->eye[2]);
+    op_num(D_01B0AF48, (double)c->ref[0], (double)c->ref[1], (double)c->ref[2]);
+    op_num(D_01B0AF58, (double)c->dist, (double)c->screenDepth);
     v1[0] = 0.0f;
     v1[1] = 0.0f;
     v1[2] = 0.0f;
     v1[3] = 1.0f;
     func_01B021C8(v1);
-    func_001A9EF0(D_01B0B41C, 1, &v0[0], &v0[1], &v0[2]);
+    Cam_GetPos(D_01B0B41C, 1, &v0[0], &v0[1], &v0[2]);
     v0[3] = 1.0f;
     v0[1] = 0.0f;
-    func_002B41B0(D_01B0AE20, (double)func_01B01BA0(v1, v0));
+    op_num(D_01B0AE20, (double)func_01B01BA0(v1, v0));
     for (i = 0; i <= D_01B0C0E0; i++) {
         Vec3 *p = &D_01B0B8E0[i];
-        func_002B41B0(D_01B0AF70, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BEE0[i]);
+        op_num(D_01B0AF70, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BEE0[i]);
         p = &D_01B0BBE0[i];
-        func_002B41B0(D_01B0AF80, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BFE0[i]);
+        op_num(D_01B0AF80, (double)p->x, (double)p->y, (double)p->z, (double)D_01B0BFE0[i]);
     }
-    func_002B41B0(D_01B0AF90);
+    op_num(D_01B0AF90);
 }

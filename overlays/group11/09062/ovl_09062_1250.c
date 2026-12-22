@@ -96,13 +96,13 @@ void ovl_09062_1250(void)
             }
             o->pos[1] = c->floorY;
             if (my_fabs((double)c->jitter) > 0.01) {
-                c->vx += func_002B3DB0(c->jitter);
-                c->vz += func_002B3DB0(c->jitter);
+                c->vx += op_random(c->jitter);
+                c->vz += op_random(c->jitter);
                 c->jitter *= 0.5f;
             }
-            c->drot[0] = func_002B3DB0(0.47123894f);
-            c->drot[1] = func_002B3DB0(0.47123894f);
-            c->drot[2] = func_002B3DB0(0.47123894f);
+            c->drot[0] = op_random(0.47123894f);
+            c->drot[1] = op_random(0.47123894f);
+            c->drot[2] = op_random(0.47123894f);
             c->vy = -vy * c->bounce;
             if (my_fabs((double)c->vy) < (double)c->grav) {
                 c->vx *= 0.5f;

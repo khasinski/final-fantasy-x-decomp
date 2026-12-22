@@ -10,16 +10,16 @@ void func_01B0B3B0(Slot80 *p) {
         HeapCfg *cfg = D_01B004F4;
         PppPdt **parts = cfg->parts;
         HeapMgr *env = &D_01B004F8;
-        HeapMgr **slot = &D_006A3924;
+        HeapMgr **slot = &g_PppCurrentHeapMgr;
         *slot = env;
-        func_00267658(p, 0x1000, parts[1], 1);
+        _pppStartPart(p, 0x1000, parts[1], 1);
     } else if (idx == 1) {
         HeapCfg *cfg = D_01B004F4;
         PppPdt **parts = cfg->parts;
         HeapMgr *env = &D_01B004F8;
-        HeapMgr **slot = &D_006A3924;
+        HeapMgr **slot = &g_PppCurrentHeapMgr;
         *slot = env;
-        func_00267658(p, 0x1000, parts[0], 1);
+        _pppStartPart(p, 0x1000, parts[0], 1);
     }
     p->pose.angles[3] = 1;
     p->pose.position.x = 0.0f;

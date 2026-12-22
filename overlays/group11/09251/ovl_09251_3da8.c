@@ -7,7 +7,7 @@ void func_01B03DA8(void *dst, void *m1, void *m2)
     void *b = m2;
     void *a = m1;
     void *d = dst;
-    func_00300280();
+    DIntr();
     __asm__ volatile(
         "lqc2 $vf31, 0x0(%2)\n"
         "lqc2 $vf27, 0x0(%1)\n"
@@ -40,5 +40,5 @@ void func_01B03DA8(void *dst, void *m1, void *m2)
         :
         : "r"(dst), "r"(m1), "r"(m2)
         : "memory");
-    func_003002C8();
+    EIntr();
 }

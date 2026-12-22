@@ -37,14 +37,14 @@ void func_01B054F0(P9MotObj *obj, float mtx[4][4], int count)
             float s = obj->scale; /* DEBT(ORDER): loads hoisted above the colour store */
 
             ctx->color.word = col;
-            func_002DD998(m[0], mtx[0], s);
+            sceVu0ScaleVectorXYZ(m[0], mtx[0], s);
         }
-        func_002DD998(m[1], mtx[1], obj->scale);
-        func_002DD998(m[2], mtx[2], obj->scale);
-        func_002DCE08(m[3], wld, &obj->pos.x);
-        func_002DCE38(m, rot, m);
+        sceVu0ScaleVectorXYZ(m[1], mtx[1], obj->scale);
+        sceVu0ScaleVectorXYZ(m[2], mtx[2], obj->scale);
+        sceVu0ApplyMatrix(m[3], wld, &obj->pos.x);
+        sceVu0MulMatrix(m, rot, m);
         data = obj->head.data;
         key = ShapePlayerTick(&obj->head);
-        ctx->packet = func_002CD590((u8 *)data + key->offset, ctx);
+        ctx->packet = op_shape_draw((u8 *)data + key->offset, ctx);
     }
 }

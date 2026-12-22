@@ -11,10 +11,10 @@ extern int D_01B003D8[];
 extern u8 D_01B003E0[0x38];
 extern int D_01B00D68;
 extern u8 D_01B00D70[];
-extern s32 D_00313E48;
+extern s32 g_RcefMainCaster;
 
-float func_001A30E0_f(int chr_id) __asm__("func_001A30E0");
-float func_001A3140_f(int chr_id) __asm__("func_001A3140");
+float func_001A30E0_f(int chr_id) __asm__("rcefGetChrEyeHeight");
+float func_001A3140_f(int chr_id) __asm__("rcefGetChrWidth");
 
 void func_01B00458(W3Task *t);
 void func_01B004A0(W3Task *t);
@@ -34,58 +34,58 @@ void func_01B00BF0(W3Task *t);
 void func_01B00418(W3Task *t)
 {
     D_01B00D68 = 0;
-    func_001A1D08(t, func_01B00458);
-    func_001A1D50(t, func_001A2058);
+    rcefTaskSetSeq(t, func_01B00458);
+    rcefTaskCallSeq(t, func_001A2058);
 }
 
 void func_01B00458(W3Task *t)
 {
     func_001A2B58(0);
-    func_001A1D08(t, func_01B004A0);
-    func_001A1D50(t, func_001A2098);
+    rcefTaskSetSeq(t, func_01B004A0);
+    rcefTaskCallSeq(t, func_001A2098);
 }
 
 void func_01B004A0(W3Task *t)
 {
-    int caster = D_00313E48;
+    int caster = g_RcefMainCaster;
 
     func_001A2B80(caster, 178);
-    func_001A1D08(t, func_01B00510);
-    func_001A1D50(t, func_001A2148);
+    rcefTaskSetSeq(t, func_01B00510);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
 void func_01B00510(W3Task *t)
 {
     func_001A2B80(D_00313CB0.caster, 179);
-    func_0019FF90(&D_00313CB0, func_01B00B18);
-    func_001A4288(0);
-    func_001A1D20(t, func_01B00570);
+    rcefMainCreateTask(&D_00313CB0, func_01B00B18);
+    rcefPlaySe(0);
+    rcefTaskSetSeqCont(t, func_01B00570);
 }
 
 void func_01B00570(W3Task *t)
 {
-    func_0019FF90(&D_00313CB0, func_01B006B0);
-    func_0019FF90(&D_00313CB0, func_01B006B0);
+    rcefMainCreateTask(&D_00313CB0, func_01B006B0);
+    rcefMainCreateTask(&D_00313CB0, func_01B006B0);
     if (++D_01B00D68 >= 60) {
-        func_001A1D08(t, func_01B00600);
+        rcefTaskSetSeq(t, func_01B00600);
     }
 }
 
 void func_01B00600(W3Task *t)
 {
-    int caster = D_00313E48;
+    int caster = g_RcefMainCaster;
 
     func_001A2B80(caster, 180);
-    func_001A1D08(t, func_01B00670);
-    func_001A1D50(t, func_001A2148);
+    rcefTaskSetSeq(t, func_01B00670);
+    rcefTaskCallSeq(t, rcefTaskWaitMotionSeq);
     t->frame[t->sp].count = caster;
 }
 
 void func_01B00670(W3Task *t)
 {
     func_001A2B68();
-    func_001A1D08(t, func_01B006A0);
+    rcefTaskSetSeq(t, func_01B006A0);
 }
 
 void func_01B006A0(W3Task *t)
@@ -109,8 +109,8 @@ void func_01B006B0(W3Task *t)
 
     a = (float)func_002EFD78() * 4.656612873077393e-10f;
     b = (float)func_002EFD78() * 4.656612873077393e-10f;
-    func_001A2E80(caster, 0, m1);
-    func_001A2E80(tgt, 0, m2);
+    rcefGetChrMatrixOpt(caster, 0, m1);
+    rcefGetChrMatrixOpt(tgt, 0, m2);
     lc = func_001A30E0_f(caster);
     lt = func_001A30E0_f(tgt);
     hc = func_001A3140_f(caster);
@@ -124,8 +124,8 @@ void func_01B006B0(W3Task *t)
     x = -hc;
     va[2] = x + x;
     vb[1] = -b * lt;
-    func_002DCE08(va, m1, va);
-    func_002DCE08(vb, m2, vb);
+    sceVu0ApplyMatrix(va, m1, va);
+    sceVu0ApplyMatrix(vb, m2, vb);
     VEC3_SUB(d, vb, va);
     k = 0.06666667f;
     VEC3_SCALE(d, d, k);
@@ -141,20 +141,20 @@ void func_01B006B0(W3Task *t)
     o->vel[3] = 0;
     o->scale[3] = 0;
     o->scale[2] = o->scale[1] = o->scale[0] = 0.01f;
-    func_001A0040(&D_00313CB0, o, 1);
+    rcefObjSetupDraw(&D_00313CB0, o, 1);
     *((u8 *)o + 984) = 66;
     if (func_002EFD78() % 6 < 3) {
-        func_001A1D08(t, func_01B00928);
-        func_001A1DF0(t, 15);
+        rcefTaskSetSeq(t, func_01B00928);
+        rcefTaskWait(t, 15);
     } else {
-        func_001A1D08(t, func_01B006A0);
-        func_001A1DF0(t, 30);
+        rcefTaskSetSeq(t, func_01B006A0);
+        rcefTaskWait(t, 30);
     }
 }
 
 void func_01B00928(W3Task *t)
 {
-    func_0019FF90(&D_00313CB0, func_01B00968);
+    rcefMainCreateTask(&D_00313CB0, func_01B00968);
     t->flags |= 4;
 }
 
@@ -166,7 +166,7 @@ void func_01B00968(W3Task *t)
     int tgt = D_00313CB0.targets[0];
     float l, h, x, y, ang, z;
 
-    func_001A2E80(tgt, 0, m);
+    rcefGetChrMatrixOpt(tgt, 0, m);
     l = func_001A30E0_f(tgt);
     h = func_001A3140_f(tgt);
     x = (float)func_002EFD78() * 4.656612873077393e-10f;
@@ -177,7 +177,7 @@ void func_01B00968(W3Task *t)
     w[3] = 1.0f;
     w[2] = -h * 0.5f;
     w[1] = y * -l;
-    func_002DCE08(w, m, w);
+    sceVu0ApplyMatrix(w, m, w);
     ang = (float)func_002EFD78() * 4.656612873077393e-10f * 360.0f;
     z = (float)func_002EFD78() * 4.656612873077393e-10f * 0.05f + 0.05f;
     o->rot[2] = ang;
@@ -191,41 +191,41 @@ void func_01B00968(W3Task *t)
     o->pos[1] = w[1];
     o->pos[2] = w[2];
     o->scale[2] = o->scale[1] = o->scale[0] = z;
-    func_001A0000(&D_00313CB0, o, 0);
-    func_001A1D08(t, func_01B006A0);
-    func_001A1D50(t, func_001A2110);
+    rcefObjAnimeStart(&D_00313CB0, o, 0);
+    rcefTaskSetSeq(t, func_01B006A0);
+    rcefTaskCallSeq(t, func_001A2110);
 }
 
 void func_01B00B18(W3Task *t)
 {
-    func_001A1D08(t, func_01B00B50);
-    func_001A1DF0(t, 15);
+    rcefTaskSetSeq(t, func_01B00B50);
+    rcefTaskWait(t, 15);
 }
 
 void func_01B00B50(W3Task *t)
 {
     MsDamageSetMotion(D_00313E50, 5, 1);
-    func_001A1D08(t, func_01B00BA0);
-    func_001A1DF0(t, 20);
+    rcefTaskSetSeq(t, func_01B00BA0);
+    rcefTaskWait(t, 20);
 }
 
 void func_01B00BA0(W3Task *t)
 {
     MsDamageSetMotion(D_00313E50, 5, 1);
-    func_001A1D08(t, func_01B00BF0);
-    func_001A1DF0(t, 20);
+    rcefTaskSetSeq(t, func_01B00BF0);
+    rcefTaskWait(t, 20);
 }
 
 void func_01B00BF0(W3Task *t)
 {
-    func_001A3800(D_00313E50, 0);
+    rcefSetDamage(D_00313E50, 0);
     t->flags |= 4;
 }
 
 int func_01B00C30(int eff_id)
 {
-    func_0019FC00(&D_00313CB0, eff_id, D_01B00D70, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B003D8, (struct HeapMgr *)D_01B003E0);
-    func_0019FF90(&D_00313CB0, func_01B00418);
+    rcefMainInit(&D_00313CB0, eff_id, D_01B00D70, 0x01E80000, 0x00080000, (u8 *)0x01D80000, 1, D_01B003D8, (struct HeapMgr *)D_01B003E0);
+    rcefMainCreateTask(&D_00313CB0, func_01B00418);
     return 0;
 }
 
@@ -237,19 +237,19 @@ int func_01B00CA0(void)
 
 int func_01B00CC8(void)
 {
-    func_0019FE38(&D_00313CB0);
+    rcefMainSetEnv(&D_00313CB0);
     return 0;
 }
 
 int func_01B00CF0(void)
 {
-    func_0019FE48(&D_00313CB0);
+    rcefMainSetEnv2(&D_00313CB0);
     return 0;
 }
 
 int func_01B00D18(void)
 {
-    func_0019FE58(&D_00313CB0);
+    rcefMainProcRunAfter(&D_00313CB0);
     return 0;
 }
 

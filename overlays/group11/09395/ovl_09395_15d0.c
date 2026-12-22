@@ -20,17 +20,17 @@ void func_01B015D0(float *s5, float *a1, float *s0, s32 s3) {
 
     up = D_01B05980;
     t = 0.0f;
-    func_002DD038(diff, a1, s5);
+    sceVu0SubVector(diff, a1, s5);
     step = 1.0f / (float)(s3 - 1);
     for (i = 0; i < s3; i++, s0 += 4) {
-        func_002DD998(tmp, diff, t);
+        sceVu0ScaleVectorXYZ(tmp, diff, t);
         t += step;
-        func_002DD020(s0, s5, tmp);
+        sceVu0AddVector(s0, s5, tmp);
         if (i != 0 && i != s3 - 1) {
-            func_002DCE80(side, &up, diff);
-            func_002DCEC8(side, side);
-            func_002DD998(tmp, side, D_01B0095C * (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f));
-            func_002DD020(s0, s0, tmp);
+            sceVu0OuterProduct(side, &up, diff);
+            sceVu0Normalize(side, side);
+            sceVu0ScaleVectorXYZ(tmp, side, D_01B0095C * (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f));
+            sceVu0AddVector(s0, s0, tmp);
             s0[1] += D_01B00960 * (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f);
         }
     }

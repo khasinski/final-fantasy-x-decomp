@@ -84,7 +84,7 @@ void func_01B03E98(Ovl9727Eff_09727 *eff, void *arg1, float arg2) {
     m0[2] = 0;
     func_01B05C28(m0);
 
-    eff->f244 += (func_001ACED8() - 0.99f) * 20.0f + -10.0f;
+    eff->f244 += (frnd() - 0.99f) * 20.0f + -10.0f;
     scale = arg2 * 1.2f * 0.9f;
     eff->f2AC = scale;
 
@@ -108,8 +108,8 @@ void func_01B03E98(Ovl9727Eff_09727 *eff, void *arg1, float arg2) {
     m0[1] = 0;
     func_01B0C360(m0);
 
-    eff->f240 += (func_001ACED8() - 0.99f) * 20.0f + -10.0f;
-    eff->f248 += (func_001ACED8() - 0.99f) * 20.0f + -10.0f;
+    eff->f240 += (frnd() - 0.99f) * 20.0f + -10.0f;
+    eff->f248 += (frnd() - 0.99f) * 20.0f + -10.0f;
 
     eff->f584 = arg2;
     eff->p590 = arg1;

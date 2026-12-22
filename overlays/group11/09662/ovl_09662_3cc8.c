@@ -121,9 +121,9 @@ void ovl_09662_3cc8(Work9662_09662 *w, void *target, float scale)
     p[1] = 0;
     fn_ovl_c170(p);
 
-    w->pos240.x += (func_001ACED8() - c99) * c10 + cm5;
-    w->pos240.y += (func_001ACED8() - c99) * 4.0f + -2.0f;
-    w->pos240.z += (func_001ACED8() - c99) * c10 + cm5;
+    w->pos240.x += (frnd() - c99) * c10 + cm5;
+    w->pos240.y += (frnd() - c99) * 4.0f + -2.0f;
+    w->pos240.z += (frnd() - c99) * c10 + cm5;
 
     w->f584 = scale;
     w->w590 = target;

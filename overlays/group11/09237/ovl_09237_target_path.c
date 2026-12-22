@@ -5,7 +5,7 @@ extern int D_01B01394, D_01B01398, D_01B0139C;
 extern float D_01B013A0, D_01B013A4, D_01B013F0, D_01B013F4;
 extern float D_01B013B0[4], D_01B013C0[4], D_01B013D0[4], D_01B013E0[4];
 extern float D_01B01400[4], D_01B01420[4];
-extern void func_001A3000(int, int, float *);
+extern void rcefGetChrPosOpt(int, int, float *);
 extern void func_01B00B10(W3Task *);
 extern void func_01B008E8(W3Task *);
 
@@ -23,12 +23,12 @@ void func_01B005A0(W3Task *t)
     float delta[4];
     float frameCount;
 
-    func_001A2F00(caster, 0x119, D_01B013B0);
-    func_001A2E80(caster, 0, D_01B01400);
+    rcefGetChrPos(caster, 0x119, D_01B013B0);
+    rcefGetChrMatrixOpt(caster, 0, D_01B01400);
     D_01B013C0[0] = D_01B013C0[1] = D_01B013C0[2] = D_01B013C0[3] = 0.0f;
     targetCount = D_00313CB0.target_count;
     for (index = 0; index < targetCount; index++) {
-        func_001A3000(D_00313CB0.targets[index], 0, delta);
+        rcefGetChrPosOpt(D_00313CB0.targets[index], 0, delta);
         RC_VEC3_ADD(D_01B013C0, D_01B013C0, delta);
     }
     count = (float)targetCount;
@@ -54,8 +54,8 @@ void func_01B005A0(W3Task *t)
     VEC3_SCALE(secondStep, firstStep, 1.0f / (float)(D_01B0139C - D_01B01394));
     D_01B013F0 = 400.0f / (float)((D_01B01394 * D_01B01394 + D_01B01394) / 2);
     D_01B013F4 = D_01B013F0 * -0.5f;
-    func_001A4310(2);
-    func_0019FF90(&D_00313CB0, func_01B00B10);
-    func_001A1D08(t, func_01B008E8);
-    func_001A1DF0(t, 5);
+    rcefPlaySeIfCueIdle(2);
+    rcefMainCreateTask(&D_00313CB0, func_01B00B10);
+    rcefTaskSetSeq(t, func_01B008E8);
+    rcefTaskWait(t, 5);
 }

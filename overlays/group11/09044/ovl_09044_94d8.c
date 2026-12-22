@@ -128,15 +128,15 @@ typedef struct F7Buf {
     } tag0;
 } F7Buf;
 
-extern u_long128 D_006F2CE0[];
-extern u32 D_006F2E60[];
+extern u_long128 g_GsEnvInitPacket[];
+extern u32 g_OpDrawStats[];
 
-void *func_002B3888(s32 size);
+void *op_spr_alloc(s32 size);
 u32 func_002DA610(s32 a0, s32 a1);
-float func_002B3DB0(float a0);
-float func_002B6190(float *a0, float f0, float f1, float f2, float f3);
-void func_002B21E8(void);
-void func_002B39C0(s32 size);
+float op_random(float a0);
+float op_deg_get(float *a0, float f0, float f1, float f2, float f3);
+void op_gs1_transfer(void);
+void op_spr_free(s32 size);
 
 static inline void d2_wait(void)
 {
@@ -187,7 +187,7 @@ wait:
  * Evidence (docs/ASM_POLICY.md §6 rule 2): COP2 macro-mode instructions, MMI ppacw/pextlb/pextlh,
  * 64-bit dsll/dsll32 packing, trapping `add` table-offset arithmetic, and fixed scratch registers
  * ($2, $3, $10).
- * Consumes: pt (F7Particle *), buf (F7Buf *), sin_tbl (D_004F4610).
+ * Consumes: pt (F7Particle *), buf (F7Buf *), sin_tbl (eff_sin_t).
  * Produces: updated buf->last_giftag, GIF tag + RGBAQ/XYZ2 packet at old buf->pkt_cur,
  *           and pkt pointing to the written vertex payload (old pkt_cur + 0x10). */
 #define EMIT_PARTICLE_VERT(pkt, pt, buf, sin_tbl) \
@@ -250,7 +250,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
     u32 nvert;
     u8 *start;
 
-    buf = (F7Buf *)func_002B3888(0x1300);
+    buf = (F7Buf *)op_spr_alloc(0x1300);
     {
         F7SetupPkt *setup = &buf->pkt.setup;
         setup->dma_lo = 0x70000004ULL;
@@ -260,7 +260,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
         setup->alpha_lo = sub->bC2;
         setup->alpha_hi = sub->bC3;
         setup->alpha_reg = 0x42ULL;
-        setup->reg30 = D_006F2CE0[3];
+        setup->reg30 = g_GsEnvInitPacket[3];
         setup->test_val = 0x3000DULL;
         setup->test_reg = 0x47ULL;
     }
@@ -300,14 +300,14 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
                     u32 idx = pool->cur_idx % pool->count;
 
                     pt = (F7Particle *)((u8 *)p_base + idx * 48);
-                    pt->f10 = e->f70 + func_002B3DB0(2.0f);
+                    pt->f10 = e->f70 + op_random(2.0f);
                     pt->f14 = sub->f40 * (1.0f / 256.0f);
                     pt->f18 = sub->f44 * (1.0f / 4096.0f);
-                    r = func_002B6190(&pt->f08, node_arg->v90.f[1], node_arg->v90.f[2], e->f74, e->f78);
-                    pt->f08 = (node_arg->f30 - node_arg->f34) + func_002B3DB0(2.0f);
-                    pt->f0C = (sub->f48 + func_002B3DB0(sub->f48 * (1.0f / 64.0f))) * (1.0f / 256.0f);
+                    r = op_deg_get(&pt->f08, node_arg->v90.f[1], node_arg->v90.f[2], e->f74, e->f78);
+                    pt->f08 = (node_arg->f30 - node_arg->f34) + op_random(2.0f);
+                    pt->f0C = (sub->f48 + op_random(sub->f48 * (1.0f / 64.0f))) * (1.0f / 256.0f);
                     pt->h1C = (s16)(s32)r;
-                    pt->h1E = (s16)((float)(s16)(s32)(sub->f30 + func_002B3DB0(sub->f34)) * (1.0f / 256.0f));
+                    pt->h1E = (s16)((float)(s16)(s32)(sub->f30 + op_random(sub->f34)) * (1.0f / 256.0f));
                     pt->v20 = node_arg->v90.q;
                     /* DEBT(ORDER): Finish copying v20 before loading sub->f4C and decrementing acc. */
                     __asm__("" : : : "memory");
@@ -350,7 +350,7 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
                     }
                 }
 
-                EMIT_PARTICLE_VERT(pkt, pt, buf, D_004F4610);
+                EMIT_PARTICLE_VERT(pkt, pt, buf, eff_sin_t);
                 pkt += 0x20;
                 nvert++;
                 buf->pkt_cur.p = pkt;
@@ -410,11 +410,11 @@ void func_01B094D8(F7Pool *pool, F7EmitList *emit, F7Sub *sub, F7Node *node_arg,
         buf->total_verts += nvert;
     }
     {
-        u32 *st = D_006F2E60;
+        u32 *st = g_OpDrawStats;
         st[1] += buf->total_verts;
         st[4] += buf->total_verts;
     }
     d2_wait();
-    func_002B21E8();
-    func_002B39C0(0x1300);
+    op_gs1_transfer();
+    op_spr_free(0x1300);
 }

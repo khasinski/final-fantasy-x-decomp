@@ -12,6 +12,6 @@ int func_01B0D980(void)
     g_fn_1cc8(&a[0]);
     a[1] = g_sym_7090;
     g_fn_1bc0(&a[1]);
-    func_001736F0(func_00173708() | 4);
+    yiSetDrawMask(yiGetDrawMask() | 4);
     return 0;
 }

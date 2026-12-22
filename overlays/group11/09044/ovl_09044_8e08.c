@@ -126,15 +126,15 @@ typedef struct F4bBuf {
     float d2[4];
 } F4bBuf;
 
-extern u_long128 D_006F2CE0[];
-extern u_long128 D_006F2D90[];
-extern u32 D_006F2E60[];
+extern u_long128 g_GsEnvInitPacket[];
+extern u_long128 g_OpMdGsEnvPacket[];
+extern u32 g_OpDrawStats[];
 
-void *func_002B3888(s32 size);
+void *op_spr_alloc(s32 size);
 u32 func_002DA610(s32 a0, s32 a1);
-void func_002B56D8(void *dst, void *a, void *b);
-void func_002B21E8(void);
-void func_002B39C0(s32 size);
+void op_mul_m(void *dst, void *a, void *b);
+void op_gs1_transfer(void);
+void op_spr_free(s32 size);
 
 static inline void d2_wait(void)
 {
@@ -179,15 +179,15 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
     register F4bPtr r9 __asm__("$9"); /* DEBT(REG): pin to match ee-gcc allocation */
     register s32 a2v __asm__("$11"); /* DEBT(REG): pin to match ee-gcc allocation */
 
-    buf = (F4bBuf *)func_002B3888(0x1300);
+    buf = (F4bBuf *)op_spr_alloc(0x1300);
     {
         F4bSetupPkt *setup = &buf->pkt.setup;
         setup->dma_lo = 0x70000002ULL;
         setup->dma_hi = 0;
         setup->gif_lo = 0x1000000000008001ULL;
         setup->gif_hi = 0xEEEEEEEEULL;
-        t_ce0 = D_006F2CE0;
-        t_d90 = D_006F2D90;
+        t_ce0 = g_GsEnvInitPacket;
+        t_d90 = g_OpMdGsEnvPacket;
         buf2 = buf;
         setup->alpha_lo = sub->bC2;
         setup->alpha_hi = sub->bC3;
@@ -207,7 +207,7 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
         *(u_long64 *)(p1100 + 8) = tag_hi;
         *(u_long128 *)(p1100 + 0x20) = t_d90[3];
     }
-    func_002B56D8(buf, mtx2, mtx1);
+    op_mul_m(buf, mtx2, mtx1);
     __asm__ volatile("lqc2     $vf12, 0x00(%0)\n"
                      "lqc2     $vf13, 0x10(%0)\n"
                      "lqc2     $vf14, 0x20(%0)\n"
@@ -470,11 +470,11 @@ void func_01B08E08(F4bTris *tris, F4bSub *sub_arg, F4bNode *node, void *mtx0_arg
             D2_KICK(r8);
             buf->total_verts += nvert_r;
         }
-        D_006F2E60[1] += buf->total_verts;
-        D_006F2E60[4] += buf->total_verts;
+        g_OpDrawStats[1] += buf->total_verts;
+        g_OpDrawStats[4] += buf->total_verts;
     }
 
     d2_wait();
-    func_002B21E8();
-    func_002B39C0(0x1300);
+    op_gs1_transfer();
+    op_spr_free(0x1300);
 }

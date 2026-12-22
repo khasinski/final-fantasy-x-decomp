@@ -38,8 +38,8 @@ extern P8PppCfg *D_01B1055C;
 extern u8 D_01BADF80[];
 extern u8 D_01CADF80[];
 
-extern void func_002678E0(P8PppCfg *, void *);
-extern void func_00267A68(struct HeapMgr *, P8PppCfg *, void *, int);
+extern void _pppInitData(P8PppCfg *, void *);
+extern void pppInitEnv(struct HeapMgr *, P8PppCfg *, void *, int);
 
 extern void func_01B02860(void);
 extern void func_01B03760(void);
@@ -84,11 +84,11 @@ int func_01B03FD8(void)
     m.p0 = D_01B00A68;
     m.p4 = &D_01B00A28;
     func_01B043A8(&m);
-    func_002B4980(D_01B00640);
+    op_oef2_set2(D_01B00640);
     D_01B1055C = P8ParticleConfig(D_01B00640, 0);
-    func_002678E0(D_01B1055C, D_01B00050);
-    func_00267A68(&D_01B10530, D_01B1055C, D_01BADF80, 0x100000);
-    func_002D02E8(D_01B00640, 0, 1000, 2);
+    _pppInitData(D_01B1055C, D_01B00050);
+    pppInitEnv(&D_01B10530, D_01B1055C, D_01BADF80, 0x100000);
+    op_oef2_tex_clut_cue_multi(D_01B00640, 0, 1000, 2);
     func_002944B0(D_01B00640, 0, 1000, 2);
     func_01B03F78((Obj3F78 *)D_01B00B70);
     return 0;

@@ -41,7 +41,7 @@ void func_01B02AC0(void) {
     copy_vec(pos, src_pos);
     five = 5;
     pos[1] -= 42.0f;
-    func_002DD128(mat0);
+    sceVu0UnitMatrix(mat0);
     vec1_p = vec1;
     vec0_p = vec0;
     mat1_p = mat1;
@@ -53,26 +53,26 @@ void func_01B02AC0(void) {
                 break;
             }
             func_01B07678(&p->animation, *func_01B06840(D_01B0AA48, 3));
-            func_002DD318(mat1_p, mat0, func_002B3DB0(3.1415927f));
-            vec0[2] = func_002B3DF8(50.0f) + func_002B3DF8(50.0f) + 10.0f;
-            func_002DCE08(vec1_p, mat1_p, vec0_p);
+            sceVu0RotMatrixY(mat1_p, mat0, op_random(3.1415927f));
+            vec0[2] = op_random_p(50.0f) + op_random_p(50.0f) + 10.0f;
+            sceVu0ApplyMatrix(vec1_p, mat1_p, vec0_p);
             copy_vec(p->pos, pos);
-            p->pos[0] += func_002B3DB0(10.0f);
-            p->pos[1] += func_002B3DB0(10.0f);
-            p->pos[2] += func_002B3DB0(10.0f);
-            p->velocity[0] = vec1[0] * 0.07f + func_002B3DB0(1.0f);
-            p->velocity[1] = func_002B3DB0(0.3f);
-            p->velocity[2] = vec1[2] * 0.07f + func_002B3DB0(1.0f);
-            p->angle = func_002B3DB0(3.1415927f);
+            p->pos[0] += op_random(10.0f);
+            p->pos[1] += op_random(10.0f);
+            p->pos[2] += op_random(10.0f);
+            p->velocity[0] = vec1[0] * 0.07f + op_random(1.0f);
+            p->velocity[1] = op_random(0.3f);
+            p->velocity[2] = vec1[2] * 0.07f + op_random(1.0f);
+            p->angle = op_random(3.1415927f);
             p->acceleration[0] = 0.0f;
             p->acceleration[1] = 0.05f;
             p->acceleration[2] = 0.0f;
             p->accelerationScale = 1.0f;
-            p->baseScale = (func_002B3DB0(0.4f) + 1.0f) * 0.02f;
+            p->baseScale = (op_random(0.4f) + 1.0f) * 0.02f;
             p->life = 70;
             p->colorDuration = 0;
             p->delay = func_002EFD78() % five;
-            p->angularVelocity = func_002B3DB0(0.62831855f);
+            p->angularVelocity = op_random(0.62831855f);
         }
         copy_vec_r(pos, src_pos);
     }

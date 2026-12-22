@@ -14,8 +14,8 @@ void func_01B022D0(void)
     func_01B0A550(0);
     obj = func_01B0A880(0);
     obj->active = 1;
-    func_002DD128(obj->matrix);
-    func_002DD318(obj->matrix, obj->matrix, scene->heading);
+    sceVu0UnitMatrix(obj->matrix);
+    sceVu0RotMatrixY(obj->matrix, obj->matrix, scene->heading);
     MMI_COPY_VEC_A3(obj->matrix[3], scene->front);
 }
 

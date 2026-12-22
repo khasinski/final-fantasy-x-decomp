@@ -17,7 +17,7 @@ typedef struct {
 extern u8 D_01B0A2F8;
 extern Ovl09474State_01b02bd8 *D_01B0A480;
 
-extern void func_00173650(void *);
+extern void yiSetBackColor(void *);
 extern void func_01B055C8(void *);
 extern void func_01B06540(void *, void *);
 extern void func_01B09A40(void *, int, int, float, float);
@@ -35,5 +35,5 @@ void func_01B02BD8(void) {
     s->obj[0].pos[1] = s->vecCD0[1];
     s->obj[7].pos[1] += 3000.0f;
     func_01B055C8(c);
-    func_00173650(c);
+    yiSetBackColor(c);
 }

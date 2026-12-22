@@ -24,11 +24,11 @@ int func_01B00EE0(int a0)
     func_01B04998();
     func_01B05080();
     func_01B05B00();
-    func_002B22F8(0x3400, 0x800);
-    func_002B4980(D_01B0EBE0);
+    op_vram_clear(0x3400, 0x800);
+    op_oef2_set2(D_01B0EBE0);
     func_01B04268(D_01B0EBE0, 0, 2);
     func_01B04B30(D_01B0EBE0, 0, 0x3E8);
-    func_002B4980(D_01BDE0A0);
+    op_oef2_set2(D_01BDE0A0);
     func_01B04B40(D_01BDE0A0, 0, 0);
     D_01B0935C = 0;
     return 0;

@@ -67,7 +67,7 @@ int func_01B031D8(int effect)
     init_resources(&D_01B009A0, effect, &D_01B009A4, D_01BCB380,
                    &D_01B009BC, &D_01B009A8, &D_01B009B0, &D_01B009B8, &D_01B009AC);
     op_oef2_set2((char *)D_01B079B0);
-    func_002D02E8(D_01B009C0, 0, 1000, 0x2000);
+    op_oef2_tex_clut_cue_multi(D_01B009C0, 0, 1000, 0x2000);
     op_oef2_sound_cue_multi(D_01B009C0, 0, 1000, 0x2000);
     load_se(&D_01B009CC, D_01B009C0, 0);
     load_se(&D_01B009C8, D_01B009C0, 1);
@@ -82,7 +82,7 @@ int func_01B031D8(int effect)
     D_01B00F54 = MsGetTargetSortList(D_01B009BC, &D_01B00F58, 0);
     func_002EF0D0(D_01B00F60, 0, sizeof(D_01B00F60));
     for (i = 0; i < D_01B00F58; i++) {
-        func_001BB930(D_01B009BC, D_01B00F54[i], &hit, 0, 0, 0, 0, 0);
+        MsGetDamageStatus(D_01B009BC, D_01B00F54[i], &hit, 0, 0, 0, 0, 0);
         D_01B00F60[i] = hit & 1;
     }
     /* The original performs a separate pass over the target count here. */
@@ -100,8 +100,8 @@ int func_01B031D8(int effect)
     D_01B00F70[1] = -30.0f;
     D_01B00F70[2] = -54.0f;
     D_01B00F70[3] = 0.0f;
-    func_001E4C30(0, D_01B00F70[0]);
-    func_001E4C30(1, D_01B00F70[1]);
-    func_001E4C30(2, D_01B00F70[2]);
+    MsEffectSetCameraBufFloat(0, D_01B00F70[0]);
+    MsEffectSetCameraBufFloat(1, D_01B00F70[1]);
+    MsEffectSetCameraBufFloat(2, D_01B00F70[2]);
     return 1;
 }

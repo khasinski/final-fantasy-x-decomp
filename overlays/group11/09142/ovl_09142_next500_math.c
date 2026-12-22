@@ -9,23 +9,23 @@ extern float D_01B04710[4];
 
 void func_01B02D18(float *m)
 {
-    func_002DCEC8(m, m);
-    func_002DCEC8(m + 4, m + 4);
-    func_002DCEC8(m + 8, m + 8);
+    sceVu0Normalize(m, m);
+    sceVu0Normalize(m + 4, m + 4);
+    sceVu0Normalize(m + 8, m + 8);
 }
 void func_01B02D58(void *a, int b, float *m)
 {
-    func_001072F8(a, b, m);
+    Ch_ElemGetMatrix(a, b, m);
     func_01B02D18(m);
 }
 void func_01B02D80(float *dst, float *src)
 {
-    func_002DD0B0(dst, src + 8);
+    sceVu0CopyVector(dst, src + 8);
 }
 
 void func_01B02D98(float *dst, float *src)
 {
-    func_002DD0B0(dst, src + 8);
+    sceVu0CopyVector(dst, src + 8);
 }
 
 void func_01B02DB0(float *v)
@@ -35,7 +35,7 @@ void func_01B02DB0(float *v)
 
 void func_01B02E90(float *m, float scale)
 {
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[10] = scale;
     m[5] = scale;
     m[0] = scale;
@@ -45,9 +45,9 @@ void func_01B02ED0(float *a, float *b)
 {
     float tmp[4];
 
-    func_002DD0B0(tmp, a);
-    func_002DD0B0(a, b);
-    func_002DD0B0(b, tmp);
+    sceVu0CopyVector(tmp, a);
+    sceVu0CopyVector(a, b);
+    sceVu0CopyVector(b, tmp);
 }
 
 #define SHARED_FN func_01B02F20

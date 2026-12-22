@@ -2,7 +2,7 @@
 #define OVL_09584_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09584. */
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 extern void *D_01B00910;
 extern int D_01B00D60;
 extern void *D_01B00D68[9];

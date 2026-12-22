@@ -34,7 +34,7 @@ void func_01B08560(u8 *a0, void *a1) {
     arg.p.b = D_01B009F8;
     func_01B0D668(&arg.p);
 
-    func_002DD0B0(a0 + 0x190, a1);
+    sceVu0CopyVector(a0 + 0x190, a1);
     *(float *)(a0 + 0x19C) = f20;
 
     arg.p.a = s4;

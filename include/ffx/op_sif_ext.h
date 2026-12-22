@@ -10,7 +10,7 @@
 int abmap_chr_node(int ch);
 
 /* ---- #83 c_25A8D0 ---- */
-u8 *func_001FE2F8(void *a, int b, int c, int d);
+u8 *TOAdpShapeCursorId8Id9(void *a, int b, int c, int d);
 
 /* ---- #84, #85 c_27EBD8 ---- */
 

@@ -40,7 +40,7 @@ void func_01B01CB0(void) {
     func_01B04520(-1, 0);
 
     p = func_01B04010(s + 0x9F0);
-    if (func_001AF358() == 0x18B0046) {
+    if (MsGetBattleScene() == 0x18B0046) {
         *(float *)(s + 0x9F4) = *(float *)(s + 0x9E4);
     } else {
         *(float *)(s + 0x9F4) = func_01B03D30(p);

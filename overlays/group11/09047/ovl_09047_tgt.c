@@ -106,16 +106,16 @@ void func_01B02B28(int id)
 
 void func_01B02B38(void)
 {
-    func_001AACA0(D_01B00820);
-    func_001A9EE0(D_01B007E0);
-    func_002DCE38(D_01B00860, D_01B00820, D_01B007E0);
-    func_002DD0C0(D_006A3A70, D_01B00820);
-    func_002DD0C0(D_006A3970, D_01B007E0);
+    MsCopyScreenMatrix(D_01B00820);
+    MsCopyCameraMatrix(D_01B007E0);
+    sceVu0MulMatrix(D_01B00860, D_01B00820, D_01B007E0);
+    sceVu0CopyMatrix(g_pppScreenMatrix, D_01B00820);
+    sceVu0CopyMatrix(g_pppCameraMatrix, D_01B007E0);
     if (Sg_GetCurExecFrames() == 0) {
-        D_006A3BC4 = 1;
+        g_pppUpdatePaused = 1;
         D_01B00040 = 1;
     } else {
-        D_006A3BC4 = 0;
+        g_pppUpdatePaused = 0;
         D_01B00040 = 0;
     }
 }

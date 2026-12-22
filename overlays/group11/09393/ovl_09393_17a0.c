@@ -21,7 +21,7 @@ extern int D_01B00660[5];
 extern u8 D_01B07AE8[];
 extern Work09393_09393_17a0 *D_01B07C10;
 
-float func_002B3DF8(float a0);
+float op_random_p(float a0);
 void func_01B045C0(void *a0, void *a1, int a2, int a3, float f0, int t0, void *t1);
 void func_01B078A0(void *a0, int a1, int a2, float f0, float f1);
 
@@ -33,7 +33,7 @@ void func_01B017A0(void)
     int i;
 
     for (i = 0; i < 5; i++) {
-        float r = (func_002B3DF8(0.5f) + 1.0f) * 0.15f;
+        float r = (op_random_p(0.5f) + 1.0f) * 0.15f;
         u8 *d0;
         u8 *d1;
 

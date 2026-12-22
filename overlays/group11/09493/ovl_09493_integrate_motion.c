@@ -78,11 +78,11 @@ void func_01B01C90(void) {
                 m->angles[2] = lerp_ang(m->ends[2], 0.0f, t);
 
                 if (m->rotate == 1) {
-                    func_002DD128(mat);
-                    func_002DD1C8(mat, mat, m->angles[2]);
-                    func_002DD270(mat, mat, m->angles[0]);
-                    func_002DD318(mat, mat, m->angles[1]);
-                    func_002DCE38(it->motion.rotated, it->mat00, mat);
+                    sceVu0UnitMatrix(mat);
+                    sceVu0RotMatrixZ(mat, mat, m->angles[2]);
+                    sceVu0RotMatrixX(mat, mat, m->angles[0]);
+                    sceVu0RotMatrixY(mat, mat, m->angles[1]);
+                    sceVu0MulMatrix(it->motion.rotated, it->mat00, mat);
                 }
                 {
                     float *dst;

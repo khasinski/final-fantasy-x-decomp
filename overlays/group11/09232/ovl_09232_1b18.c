@@ -14,8 +14,8 @@ int func_01B01B18(Slot80 *a0)
     float s;
 
     SelectParticleHeap(&D_01B00808);
-    func_00267658(a0, 0x1000, parts[2], 1);
-    func_002DD0B0(&a0->pose.position.x, D_01B009D0);
+    _pppStartPart(a0, 0x1000, parts[2], 1);
+    sceVu0CopyVector(&a0->pose.position.x, D_01B009D0);
     {
         float y = a0->pose.position.y + 1.0f;
         float f = D_01B00798;
@@ -30,6 +30,6 @@ int func_01B01B18(Slot80 *a0)
     }
     a0->pose.scale[2] = a0->pose.scale[1] = a0->pose.scale[0] = s;
     a0->pose.scale[3] = 1.0f;
-    func_0014D3F0(7, 0, D_01B007FC);
+    TkSetVibrateStream(7, 0, D_01B007FC);
     return 1;
 }

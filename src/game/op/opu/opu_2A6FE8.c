@@ -514,7 +514,7 @@ void op_spr_free(int size);
 void op_unit_m(void *m);
 void op_rt_m(void *dst, void *src, void *rot, void *pos);
 
-void func_002A7BA8(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera, int paused)
+void opus_mdc_break_calc_draw(MdcBreakWork *work, ScriptSub *sub, void *local, void *camera, int paused)
 {
     register MdcBreakScratch *spr __asm__("$19"); /* DEBT(REG): keep spr in $s3 and ctx in $s4 */
     MdcBreakContext *ctx;
@@ -718,7 +718,7 @@ u16 *opu_weapon_etc(ScriptThread *th, u16 *pc)
     case 7:
         flag = 0;
     set_shadow:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsSetChrShadow(sub->characterId, flag);
         break;
@@ -991,7 +991,7 @@ void op_2point_shadow(OpWeaponTrail *s, void *a1, void *a2)
 
 void op_unit_m(void *m);
 void op_rtp_w1(void *dst, void *mat, void *src);
-void func_002B2AD8(void *pkt, s32 qwc, s32 pri, s32 flag);
+void op_packet_add_ot_model(void *pkt, s32 qwc, s32 pri, s32 flag);
 extern float g_OpCameraMatrix[4][4];
 extern float g_OpScreenMatrix[4][4];
 
@@ -1159,7 +1159,7 @@ u8 *weaponShadowDraw(OpWeaponTrail *l, s32 prog, u8 *pkt_arg, u32 col0, u32 col1
     }
     }
 
-    func_002B2AD8(pkt, (cur - pkt) / 16, 0x3FF, 0);
+    op_packet_add_ot_model(pkt, (cur - pkt) / 16, 0x3FF, 0);
     g_OpDrawStats.submittedQuads += count;
     g_OpDrawStats.drawnQuads += count;
     return cur;
@@ -1577,8 +1577,8 @@ typedef struct EncModels {
 int opus_encount4_size_get(Oef2Hdr *res, int start, int n);
 void opus_encount4_init(EncModels *p, Oef2Hdr *res, OpusPool *p324, ScriptSub *sub, EncModelInitCommand *pc);
 int opus_encount4_calc(EncModels *p, ScriptThread *th, OpusPool *obj300, ScriptSub *sub, ScriptSub *no, s16 *pc);
-void func_002AAF30(void *models, void *command);
-void func_002AB178(void *models, void *command);
+void opus_encount4_draw(void *models, void *command);
+void opus_encount4_ref_draw(void *models, void *command);
 /* One ray per pixel along the 512 by 416 viewport perimeter.
    The final edge writes its UVs after advancing to the next record. */
 enum { ENC_RAYS = 2 * (512 + 416), ENC_RAY_ADDRESS = 0x1D00000 };
@@ -1732,9 +1732,9 @@ u16 *opu_encount(ScriptThread *th, u16 *instruction)
         void *m = opus_local_get(th, sub);
         op_m_copy(p->local, m);
         if (mode == 10) {
-            op_func_final_set(func_002AAF30, p, pc, 1);
+            op_func_final_set(opus_encount4_draw, p, pc, 1);
         } else {
-            op_func_final_set(func_002AB178, p, pc, 1);
+            op_func_final_set(opus_encount4_ref_draw, p, pc, 1);
         }
         pc += 5;
         break;
@@ -1926,7 +1926,7 @@ typedef struct EncSurface {
     Vec4 normals[ENC_POINT_COUNT];
 } EncSurface;
 
-void *func_002A9F10(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
+void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th);
 void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
 {
     EncWork *w = (EncWork *)arg0;
@@ -1953,7 +1953,7 @@ void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
         __asm__("" : "+r"(_a0) : "r"(_a1)); /* DEBT(ORDER): prepare the source script after the target */
         __asm__("" : "+r"(_t0) : "r"(_a0)); /* DEBT(ORDER): pass the work record after the source */
         __asm__("" : "+r"(_a2), "+r"(m) : "r"(_t0)); /* DEBT(ORDER): set the texture descriptor after the work record */
-        func_002A9F10(_a0, _a1, _a2, m, _t0);
+        op_ota_encount1_surface_make(_a0, _a1, _a2, m, _t0);
     }
     opps_md_init_notc(request, mem, pool, source, -1);
     {
@@ -1988,13 +1988,13 @@ void func_002B2730(s32);void op_ota_encount1_draw(void *arg0, void *slot)
     op_spr_free(0x400);
 }
 
-/* func_002A9F10 (tier-1 VU0: one vsqrt sequence).
+/* op_ota_encount1_surface_make (tier-1 VU0: one vsqrt sequence).
  * DEBT(REG): `...` variables pin temporaries to the registers of the original.
  * DEBT(ORDER): every empty `__asm__ volatile("" ...)` / `__asm__("" ...)` statement is a code-free scheduling
  * barrier or allocation hint; none of them emits an instruction. */
 extern float eff_sin_t[];
 
-void *func_002A9F10(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th)
+void *op_ota_encount1_surface_make(ScriptSub *A, ScriptSub *B, Oef2TextureHeader *src, EncSurface *surface, EncWork *th)
 {
     OmdH *out = &surface->model;
     float mtx[16];
@@ -2394,7 +2394,7 @@ int opus_encount4_size_get(Oef2Hdr *res, int start, int n)
     return total * sizeof(Vec4) + (sizeof(EncModels) + n * sizeof(EncModel));
 }
 
-float func_002B3E38(float, float);
+float op_random_min_ratio(float, float);
 
 void opus_encount4_init(EncModels *p_arg, Oef2Hdr *res, OpusPool *p324, ScriptSub *sub, EncModelInitCommand *pc)
 {
@@ -2606,10 +2606,10 @@ void opus_encount4_init(EncModels *p_arg, Oef2Hdr *res, OpusPool *p324, ScriptSu
                          :
                          : "r"(&p->displacement), "r"(&p->velocity), "r"(&p->acceleration)
                          : "memory");
-        p->spin[0] = func_002B3E38(16.0f, 0.5f);
+        p->spin[0] = op_random_min_ratio(16.0f, 0.5f);
         i = i_next;
-        p->spin[1] = func_002B3E38(16.0f, 0.5f);
-        p->spin[2] = func_002B3E38(16.0f, 0.5f);
+        p->spin[1] = op_random_min_ratio(16.0f, 0.5f);
+        p->spin[2] = op_random_min_ratio(16.0f, 0.5f);
         p++;
         idx++;
         r2 = w->count;
@@ -2740,7 +2740,7 @@ int opus_encount4_calc(EncModels *p_arg, ScriptThread *th, OpusPool *obj300, Scr
 void opus_view_screen_matrix(void *);
 void op_unit_m_scale2(void *, void *);
 
-void func_002AAF30(void *models, void *command)
+void opus_encount4_draw(void *models, void *command)
 {
     EncModelDrawCommand *pc = command;
     float scale[4];
@@ -2818,7 +2818,7 @@ void func_002AAF30(void *models, void *command)
 }
 
 
-void func_002AB178(void *models, void *command)
+void opus_encount4_ref_draw(void *models, void *command)
 {
     EncModelDrawCommand *pc = command;
     float scale[4];

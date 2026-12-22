@@ -18,8 +18,8 @@ void func_01B03BA0(void)
 {
     s32 v;
 
-    func_00103208(func_01B053A8(1));
-    func_00103208(func_01B053A8(2));
+    Ch_Dispose(func_01B053A8(1));
+    Ch_Dispose(func_01B053A8(2));
     func_01B06BA8(0x3011);
     func_01B06BA8(0x3013);
     func_01B067D0(0, 0);
@@ -31,9 +31,9 @@ void func_01B03BA0(void)
     func_01B06650(-1, 0);
     func_01B061A0(-1, 1);
     func_01B06420(1);
-    func_00118098(0, 0);
-    func_00118098(1, 0);
-    func_00117E58(0);
+    Sg_SetFocus(0, 0);
+    Sg_SetFocus(1, 0);
+    Sg_Blur(0);
     v = func_01B053E0(0, 1);
     if (v != 0) {
         func_00110718(v, 0);

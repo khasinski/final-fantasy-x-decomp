@@ -45,11 +45,11 @@ void func_01B0B280(ArgB280 *a0) {
         *(float *)(s1 + 0x1B8) = 1.0f;
         *(float *)(s1 + 0x1B4) = 1.0f;
         *(float *)(s1 + 0xB4) = 1.0f;
-        func_002DD128(s1 + 0x160);
-        func_002DD128(s0);
-        func_002DD0C0(s1 + 0xE0, s0);
-        func_002DD0C0(s1 + 0x20, s0);
-        func_002DD0B0(s1 + 0x130, D_01B00930);
+        sceVu0UnitMatrix(s1 + 0x160);
+        sceVu0UnitMatrix(s0);
+        sceVu0CopyMatrix(s1 + 0xE0, s0);
+        sceVu0CopyMatrix(s1 + 0x20, s0);
+        sceVu0CopyVector(s1 + 0x130, D_01B00930);
         __asm__(""); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
     }
 }

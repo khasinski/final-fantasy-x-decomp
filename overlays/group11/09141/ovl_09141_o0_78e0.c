@@ -16,7 +16,7 @@ typedef struct {
 } Ovl9141Arg78E0;
 
 extern void func_01B07BC8(Ovl9141Arg78E0 *arg);
-extern void func_001B6B40(u8 idx, float *v);
+extern void MsGetChrScale(u8 idx, float *v);
 
 void func_01B078E0(register Ovl9141Arg78E0 *arg)
 {
@@ -24,7 +24,7 @@ void func_01B078E0(register Ovl9141Arg78E0 *arg)
     if ((u8)(arg->flags & 1) == 0) {
         return;
     }
-    func_001B6B40(arg->p->b40, arg->p->v20);
+    MsGetChrScale(arg->p->b40, arg->p->v20);
     arg->p->v20[0] = arg->p->v20[0] * arg->p->v30[0];
     arg->p->v20[1] = arg->p->v20[1] * arg->p->v30[1];
     arg->p->v20[2] = arg->p->v20[2] * arg->p->v30[2];

@@ -30,7 +30,7 @@ int CdDiscWait(S58FE54 *s)
             }
             read_err_disp_set(1);
             movie_wait();
-            func_0015DDB8();
+            MovieViewer_FrameOutWithMessage();
         }
     }
     return 1;
@@ -110,11 +110,11 @@ void CdReadSectors(int lsn, int sectors, int buf, u8 *mode, S58FE54 *s)
                 }
                 CdDiscWait(s);
                 movie_wait();
-                func_0015DDB8();
+                MovieViewer_FrameOutWithMessage();
             }
             sceCdBreak();
             movie_wait();
-            func_0015DDB8();
+            MovieViewer_FrameOutWithMessage();
         }
     }
 }
@@ -214,7 +214,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
                     stopped = 1;
                     audioStop(s);
                 }
-                func_0015DDB8();
+                MovieViewer_FrameOutWithMessage();
             }
         }
     } else {
@@ -240,7 +240,7 @@ int hdd_MovieDiscWait(int a0, S58FE54 *s)
                         stopped = 1;
                         audioStop(s);
                     }
-                    func_0015DDB8();
+                    MovieViewer_FrameOutWithMessage();
                     func_00160BA8();
                 }
                 cnt++;

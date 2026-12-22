@@ -39,7 +39,7 @@ void func_01B0C320(EgoBgAmb **command)
     func_01B0C720(command);
     /* DEBT(FAKE): INIT_COLORS supplies the handwritten lui sequence at this use. */
     INIT_COLORS(effect->startColor, effect->endColor, packed);
-    func_00173740(packed);
+    yiSetColorOffset(packed);
     yiRenderEnable(4);
     effect->active = 1;
 }

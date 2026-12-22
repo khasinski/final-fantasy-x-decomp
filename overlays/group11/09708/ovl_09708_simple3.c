@@ -8,7 +8,7 @@ extern char D_01B02868[];
 int func_01B017F8(Slot80 *p)
 {
     func_01B02430(D_01B02868, D_01B00C30);
-    D_006A3924 = &D_01B00678;
+    g_PppCurrentHeapMgr = &D_01B00678;
     _pppAllFreePObject(p);
     return 1;
 }

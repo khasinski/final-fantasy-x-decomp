@@ -540,8 +540,8 @@ float op_random_p(float range)
     return scaledOpRandom(range, 0);
 }
 
-float func_002B3E38(float range, float minimum);
-INCLUDE_HASM("game/op/op_2B33F8", func_002B3E38);
+float op_random_min_ratio(float range, float minimum);
+INCLUDE_HASM("game/op/op_2B33F8", op_random_min_ratio);
 
 
 

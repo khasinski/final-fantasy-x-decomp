@@ -17,9 +17,9 @@ extern u8 g_sym_0b00[];
 extern u8 g_sym_0b50[];
 extern u8 g_sym_0b90[];
 extern u8 g_sym_96f0[];
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 
-extern s32 func_002D0570(s32);
+extern s32 op_oef2_tex_clut_cue_check(s32);
 extern void func_001CDC58(void *, s32);
 extern void fn_01b187a8(void *);
 extern void fn_01b0ca60(Ctx9FA8 *);
@@ -31,19 +31,19 @@ s32 ovl_09196_01b09fa8(void) {
     while (1) {
         switch (g_state_0044) {
         case 0:
-            if (func_0029B830(2) == 0) {
+            if (op_et_cue_busy_check(2) == 0) {
                 g_state_0044++;
                 continue;
             }
             return 0;
         case 1:
-            if (func_002D0570(2) != 0) {
+            if (op_oef2_tex_clut_cue_check(2) != 0) {
                 return 0;
             }
             g_state_0044++;
             continue;
         case 2:
-            if (func_00294578(2) != 0) {
+            if (op_oef2_sound_cue_check(2) != 0) {
                 return 0;
             }
             func_001CDC58(g_sym_073c, 0);
@@ -54,7 +54,7 @@ s32 ovl_09196_01b09fa8(void) {
     }
 
     func_002B37A0();
-    D_006A3924 = g_sym_96f0;
+    g_PppCurrentHeapMgr = g_sym_96f0;
     g_sym_0048 = g_sym_004c;
     g_tick_0738++;
 

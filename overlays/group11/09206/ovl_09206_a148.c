@@ -5,13 +5,13 @@
     MMI_COPY_VEC_A3(dst, src); \
 } while (0)
 
-void func_002DD968(float *dst, P9Vec *v1, P9Vec *v0, float t);
+void sceVu0InterVectorXYZ(float *dst, P9Vec *v1, P9Vec *v0, float t);
 
 void func_01B0A148(P9Track *s, float *dst)
 {
     s->pos += s->step;
     if (s->pos < 1.0f) {
-        func_002DD968(dst, &s->to, &s->from, s->pos);
+        sceVu0InterVectorXYZ(dst, &s->to, &s->from, s->pos);
     } else {
         COPY_VEC(dst, &s->to);
         s->type = 0;

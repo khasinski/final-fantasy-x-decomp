@@ -61,7 +61,7 @@ void *memcpy(void *, const void *, u32);
 extern void (*D_01B04AF0[])(void *, void *);
 void func_01B12198(Ovl09194Arg *);
 void func_01B122B0(void *, void *, void *);
-void func_002DD050(void *, void *, void *);
+void sceVu0MulVector(void *, void *, void *);
 
 void func_01B11C40(register Ovl09194Arg *arg)
 {
@@ -98,26 +98,26 @@ void func_01B11C40(register Ovl09194Arg *arg)
         c.obj->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&c);
     }
         D_01B04AF0[node->b14C](node->f60, &node->f148->v20);
-        func_002DD068(vec, &node->f144->v20, node->f144->v20.s.w * 0.001f);
-        func_002DD068(node->f20, node->f60, vec[0]);
-        func_002DD068(node->f30, node->f70, vec[1]);
-        func_002DD068(node->f40, node->f80, vec[2]);
-        func_002DD0B0(node->f50, &node->f140->v20);
+        sceVu0ScaleVector(vec, &node->f144->v20, node->f144->v20.s.w * 0.001f);
+        sceVu0ScaleVector(node->f20, node->f60, vec[0]);
+        sceVu0ScaleVector(node->f30, node->f70, vec[1]);
+        sceVu0ScaleVector(node->f40, node->f80, vec[2]);
+        sceVu0CopyVector(node->f50, &node->f140->v20);
         if (parent == 0) {
             *(u_long128 *)&node->v120 = *(u_long128 *)&node->f148->v20;
-            func_002DD0B0(node->f130, &node->f144->v20);
+            sceVu0CopyVector(node->f130, &node->f144->v20);
             node->f13C *= 1000.0f;
-            func_002DD0C0(node->fE0, node->f60);
-            func_002DD0C0(node->fA0, node->f20);
+            sceVu0CopyMatrix(node->fE0, node->f60);
+            sceVu0CopyMatrix(node->fA0, node->f20);
         } else {
             node->v120.s.x = parent->v120.s.x + node->f148->v20.s.x;
             node->v120.s.y = parent->v120.s.y + node->f148->v20.s.y;
             node->v120.s.z = parent->v120.s.z + node->f148->v20.s.z;
-            func_002DD050(node->f130, parent->f130, &node->f144->v20);
+            sceVu0MulVector(node->f130, parent->f130, &node->f144->v20);
             node->f13C *= 1000.0f;
-            func_002DCE38(node->fE0, parent->fE0, node->f60);
-            func_002DCE38(node->fA0, parent->fA0, node->f20);
-            func_002DCE08(node->fD0, parent->fE0, node->f50);
+            sceVu0MulMatrix(node->fE0, parent->fE0, node->f60);
+            sceVu0MulMatrix(node->fA0, parent->fA0, node->f20);
+            sceVu0ApplyMatrix(node->fD0, parent->fE0, node->f50);
             func_01B122B0(node->fD0, node->fD0, parent->fD0);
         }
 }

@@ -22,8 +22,8 @@ int func_01B015E0(Slot80 *s1)
         s1->pose.scale[2] = f;
     }
     pppSetMatrix(s1);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B00800;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00800;
     return _pppRunPart(s1, PARTICLE_STEP_CALLBACKS) == 0;
 }

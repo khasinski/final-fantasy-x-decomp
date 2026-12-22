@@ -3,7 +3,7 @@
 #include "ovl_msg_types.h"
 #include "externs.h"
 extern void func_01B043D8(void *);
-extern void *func_002DD0B0(void *, void *);
+extern void *sceVu0CopyVector(void *, void *);
 extern void func_01B06EB0(void *);
 
 
@@ -37,13 +37,13 @@ void func_01B04628(u8 *a0, void *a1, void *a2, s32 a3) {
 
     *(s16 *)(a0 + 0x1C) = 0;
     *(float *)(a0 + 0x18) = 0.0f;
-    func_002DD0B0(a0 + 0x210, a2);
+    sceVu0CopyVector(a0 + 0x210, a2);
 
     arg.p.a = s2;
     arg.p.b = D_01B008C8;
     func_01B05C60(&arg.p);
 
-    func_002DD0B0(a0 + 0x70, a1);
+    sceVu0CopyVector(a0 + 0x70, a1);
 
     {
         void *t = a0 + 0x80;

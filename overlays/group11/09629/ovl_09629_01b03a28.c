@@ -22,8 +22,8 @@ typedef struct {
 
 extern u8 g_fn_36e0[];
 
-extern void func_00106700(s32 idx, float *out);
-extern void func_001065A8(s32 idx, float *out);
+extern void Sg_LightGetColor(s32 idx, float *out);
+extern void Sg_LightGetDir(s32 idx, float *out);
 
 void ovl_09629_01b03a28(Obj3A28 *o)
 {
@@ -40,42 +40,42 @@ void ovl_09629_01b03a28(Obj3A28 *o)
     msg[1] = o->subB8;
     func_01B0D458(p);
 
-    func_00106700(3, o->v00);
+    Sg_LightGetColor(3, o->v00);
     tmp[0] = 0.3f;
     tmp[1] = 0.3f;
     tmp[2] = 0.3f;
     tmp[3] = 0.3f;
-    func_002DD038(o->v20, tmp, o->v00);
+    sceVu0SubVector(o->v20, tmp, o->v00);
 
-    func_00106700(2, o->v30);
+    Sg_LightGetColor(2, o->v30);
     tmp[0] = 0.45f;
     tmp[1] = 0.15f;
     tmp[2] = 0.1f;
     tmp[3] = 1.0f;
-    func_002DD038(o->v40, tmp, o->v30);
+    sceVu0SubVector(o->v40, tmp, o->v30);
 
-    func_00106700(1, o->v90);
+    Sg_LightGetColor(1, o->v90);
     tmp[0] = 0.0f;
     tmp[1] = 0.0f;
     tmp[2] = 0.0f;
     tmp[3] = 1.0f;
-    func_002DD038(o->vA0, tmp, o->v90);
+    sceVu0SubVector(o->vA0, tmp, o->v90);
 
-    func_00106700(0, o->v70);
+    Sg_LightGetColor(0, o->v70);
     tmp[0] = 0.0f;
     tmp[1] = 0.0f;
     tmp[2] = 0.0f;
     tmp[3] = 1.0f;
-    func_002DD038(o->v80, tmp, o->v70);
+    sceVu0SubVector(o->v80, tmp, o->v70);
 
-    func_001065A8(2, o->v50);
-    func_002DCEC8(o->v50, o->v50);
+    Sg_LightGetDir(2, o->v50);
+    sceVu0Normalize(o->v50, o->v50);
 
     o->v60[0] = 0.5f;
     o->v60[1] = -1.0f;
     o->v60[2] = 0.0f;
     o->v60[3] = 1.0f;
-    func_002DCEC8(o->v60, o->v60);
+    sceVu0Normalize(o->v60, o->v60);
 
     o->wB0 = 0;
     o->wB4 = 0;

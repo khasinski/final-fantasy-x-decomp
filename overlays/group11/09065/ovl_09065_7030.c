@@ -43,7 +43,7 @@ void func_01B07030(Ovl7030Pool *pool, u32 count)
                          : "memory");
         it->v.s.h0C = 32;
         it->col.rgba = 0x80008080;
-        it->col.b[2] = func_002B3D10(64) + 64;
+        it->col.b[2] = op_irandom(64) + 64;
     }
 }
 
@@ -53,7 +53,7 @@ void func_01B070C8(Ovl7030Pool *pool, float *src, u_long128 *vel)
     u32 c;
 
     it = &pool->items[pool->cursor % pool->count];
-    func_002B5978(it->pos, src, 16.0f);
+    op_xyz_scale(it->pos, src, 16.0f);
     it->v.q = *vel;
     c = pool->cursor;
     it->v.s.h0C = 0;

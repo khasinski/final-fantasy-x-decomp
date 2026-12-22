@@ -25,7 +25,7 @@ extern HeapMgr D_01B06068;
 
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 struct Chr;
 extern void func_01B00BA0(void *);
 extern void func_01B00C38(void *);
@@ -47,9 +47,9 @@ void func_01B04500(Obj4500 *a0) {
         switch (e->type) {
             case 0:
                 if (e->bone != -1) {
-                    func_00107428(a0->character, e->bone, 0, &sub->pose.position);
+                    Ch_ElemGetPos(a0->character, e->bone, 0, &sub->pose.position);
                     if (e->secondBone != -1) {
-                        func_00107428(a0->character, e->secondBone, 0, &pos);
+                        Ch_ElemGetPos(a0->character, e->secondBone, 0, &pos);
                         sub->pose.position.x = (sub->pose.position.x + pos.x) * 0.5f;
                         sub->pose.position.y = (sub->pose.position.y + pos.y) * 0.5f;
                         sub->pose.position.z = (sub->pose.position.z + pos.z) * 0.5f;
@@ -67,18 +67,18 @@ void func_01B04500(Obj4500 *a0) {
                 break;
 
             case 1:
-                func_001072F8(a0->character, e->bone, mat);
+                Ch_ElemGetMatrix(a0->character, e->bone, mat);
                 {
                     float scale = sub->pose.scale[0] * 1000.0f;
-                    func_002DD068((float *)(D_006A3930 + 0x00), mat[0], scale);
-                    func_002DD068((float *)(D_006A3930 + 0x10), mat[1], scale);
-                    func_002DD068((float *)(D_006A3930 + 0x20), mat[2], scale);
+                    sceVu0ScaleVector((float *)(g_pppWorldMatrix + 0x00), mat[0], scale);
+                    sceVu0ScaleVector((float *)(g_pppWorldMatrix + 0x10), mat[1], scale);
+                    sceVu0ScaleVector((float *)(g_pppWorldMatrix + 0x20), mat[2], scale);
                 }
-                *(int128 *)(D_006A3930 + 0x30) = *(int128 *)mat[3];
-                func_002DCE08((float *)(D_006A3930 + 0x30), D_006A3930, e->off);
-                *(float *)(D_006A3930 + 0x3C) = 1.0f;
-                func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-                func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
+                *(int128 *)(g_pppWorldMatrix + 0x30) = *(int128 *)mat[3];
+                sceVu0ApplyMatrix((float *)(g_pppWorldMatrix + 0x30), g_pppWorldMatrix, e->off);
+                *(float *)(g_pppWorldMatrix + 0x3C) = 1.0f;
+                sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+                sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
                 SelectParticleHeap(&D_01B06068);
                 if (func_00267FA0(sub, PARTICLE_STEP_CALLBACKS) != 0) {
                     sub->slotIndex = 0;

@@ -28,7 +28,7 @@ int TOMenuOpen(int a)
     if (MsBattleGetStatus() != 0) {
         return 1;
     }
-    g_TOMenuOpenEnglish = func_001BD360();
+    g_TOMenuOpenEnglish = MsGetSaveConfigEnglish();
     g_TOMenuOpenFlag = 1;
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(2);
@@ -38,7 +38,7 @@ int TOMenuOpen(int a)
     TkMenuStart(a);
     TOMenuClearControlPadBuff();
     TOSetExeMessageWindowArea(0);
-    if (g_TOMenuOpenEnglish != func_001BD360()) {
+    if (g_TOMenuOpenEnglish != MsGetSaveConfigEnglish()) {
         TOSwapInternationalMessageWindow();
     }
     g_TOMenuOpenFlag = 0;
@@ -331,7 +331,7 @@ void func_00220728(s32 v)
     g_TOMenuOpenParam = (v ^ g_TOMenuOpenParam) & 0xFFFF0000;
 }
 
-int func_00220748(int a, int b)
+int TOMenuQueuePushA(int a, int b)
 {
     if (D_00692C00.n >= 4) {
         return 0;
@@ -342,7 +342,7 @@ int func_00220748(int a, int b)
     return 1;
 }
 
-int func_00220798(int a, int b)
+int TOMenuQueuePushB(int a, int b)
 {
     if (D_00692C20.n >= 4) {
         return 0;

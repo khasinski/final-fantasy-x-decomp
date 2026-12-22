@@ -86,7 +86,7 @@ s32 ovl_09486_0b18(void)
         u8 *q;
         s32 off;
 
-        s = (func_002B3DF8(0.2f) + 1.0f) * 0.27f;
+        s = (op_random_p(0.2f) + 1.0f) * 0.27f;
         func_01B03BE0(mgr, ctx, 0, delay, s, 30, D_01B04180);
         MMI_COPY_VEC_A3(&ctx->trans, &v1);
         ctx->rot.v.y = ang;
@@ -102,9 +102,9 @@ s32 ovl_09486_0b18(void)
         delay += 75;
         ctx++;
 
-        v1.v.x = v0.v.x + func_002B3DB0(10.0f);
-        v1.v.y = v0.v.y - func_002B3DF8(10.0f);
-        v1.v.z = v0.v.z + func_002B3DB0(10.0f);
+        v1.v.x = v0.v.x + op_random(10.0f);
+        v1.v.y = v0.v.y - op_random_p(10.0f);
+        v1.v.z = v0.v.z + op_random(10.0f);
     }
 
     d = delay - 75;

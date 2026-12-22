@@ -32,7 +32,7 @@ s32 TOConvAlbhedWord(u8 *src, u8 *dst)
     s32 ret;
     int c;
 
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         c = *src;
         __asm__("" : : : "memory");
         if ((u8)c >= 0xAF) {

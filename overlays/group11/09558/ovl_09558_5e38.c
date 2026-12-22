@@ -9,7 +9,7 @@ void func_01B05E38(CharacterInit *arg)
     CharacterDraw *draw = arg->draw;
     draw->node.klass = &D_01B03670;
     EgoLinkChild(&draw->node, arg->parent);
-    func_002DD128(draw->matrix);
+    sceVu0UnitMatrix(draw->matrix);
 
     {
         volatile CharacterDraw *ordered = draw; /* DEBT(FAKE): volatile pointer only steers field store order */
@@ -53,5 +53,5 @@ void func_01B05E38(CharacterInit *arg)
         func_01B06FE0(request);
     }
 
-    func_00107BE8(draw->source->character, 1);
+    Ch_SetCalcNorm(draw->source->character, 1);
 }

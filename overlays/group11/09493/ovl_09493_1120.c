@@ -55,5 +55,5 @@ void ovl_09493_1120(void)
     }
     func_01B02D40(s0->fFC0);
     func_01B05D48(s0->fFB0, &s.sp00, s0->fFC0);
-    s0->w5728 = func_00297C28(func_01B02540(-1), 0, 0, 0, 0, 0, 0);
+    s0->w5728 = op_et_weapon_afterimage(func_01B02540(-1), 0, 0, 0, 0, 0, 0);
 }

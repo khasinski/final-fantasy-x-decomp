@@ -63,18 +63,18 @@ void func_01B02860(P8Task *a0)
             }
             func_01B09EE0(&p->animation, *func_01B090A8(D_01B0D6B8, 0));
             COPY_VEC(p->pos, v00);
-            p->pos[0] += func_002B3DB0(8.0f);
-            p->pos[1] += func_002B3DB0(8.0f);
-            p->pos[2] += func_002B3DB0(8.0f);
-            p->velocity[0] = func_002B3DB0(1.0f);
-            p->velocity[1] = func_002B3DB0(1.0f);
-            p->velocity[2] = func_002B3DB0(1.0f);
-            p->angle = func_002B3DB0(3.1415927f);
+            p->pos[0] += op_random(8.0f);
+            p->pos[1] += op_random(8.0f);
+            p->pos[2] += op_random(8.0f);
+            p->velocity[0] = op_random(1.0f);
+            p->velocity[1] = op_random(1.0f);
+            p->velocity[2] = op_random(1.0f);
+            p->angle = op_random(3.1415927f);
             p->acceleration[0] = 0.0f;
             p->acceleration[1] = -0.1f;
             p->acceleration[2] = 0.0f;
             p->accelerationScale = 1.0f;
-            p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.08f;
+            p->baseScale = (op_random(0.2f) + 1.0f) * 0.08f;
             p->scaleFactor = 0.0f;
             p->scaleDuration = 0x10;
             p->scaleFrame = 0;

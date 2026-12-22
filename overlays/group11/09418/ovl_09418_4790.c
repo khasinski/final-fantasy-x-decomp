@@ -23,7 +23,7 @@ extern int D_01B00044;
 extern u32 D_01B00048;
 extern u32 D_01B0004C;
 extern u8 D_01B0F4D0[];
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 extern B40Struct D_01B00B40;
 extern u8 D_01B00B54;
 extern u8 D_01B00930[];
@@ -55,7 +55,7 @@ int func_01B04790(void)
     } arg;
 
     if (D_01B00044 >= 4) {
-        D_006A3924 = D_01B0F4D0;
+        g_PppCurrentHeapMgr = D_01B0F4D0;
         D_01B00048 = D_01B0004C;
         func_01B02E58();
         D_01B00B54++;

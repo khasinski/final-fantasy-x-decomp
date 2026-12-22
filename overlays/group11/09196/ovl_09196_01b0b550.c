@@ -2,7 +2,7 @@
 #include "p6_ring.h"
 
 extern void g_fn_b390(EgoReservation *);
-void func_002DD0B0(void *, void *);
+void sceVu0CopyVector(void *, void *);
 
 void func_01B0B550(EgoShortVisit *m)
 {
@@ -20,6 +20,6 @@ void func_01B0B550(EgoShortVisit *m)
         arg.ring = &o->ring;
         arg.count = 1;
         g_fn_b390(&arg);
-        func_002DD0B0(arg.segments[0], (u8 *)o->source + 0x20);
+        sceVu0CopyVector(arg.segments[0], (u8 *)o->source + 0x20);
     }
 }

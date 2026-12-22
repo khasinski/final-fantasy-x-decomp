@@ -10,11 +10,11 @@ extern int D_01B051A4;
 extern float D_01B053D0[4];
 extern char D_01B07008[];
 
-extern u8 D_006A3930;
-extern u8 D_006A3970;
-extern u8 D_006A39B0;
-extern u8 D_006A3A70;
-extern u8 D_006A3AB0;
+extern u8 g_pppWorldMatrix;
+extern u8 g_pppCameraMatrix;
+extern u8 g_pppWorldViewMatrix;
+extern u8 g_pppScreenMatrix;
+extern u8 g_pppWorldScreenMatrix;
 
 extern int func_01B063F0(char *, ...);
 extern AnimatedParticle *func_01B06B48(void *, void *);
@@ -38,15 +38,15 @@ void func_01B05400(void *a0, void *a1, float *a2)
     p->pos[0] = a2[0] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
     p->pos[1] = a2[1] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
     p->pos[2] = a2[2] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f * 1.70000005f;
-    p->anim.rotation = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->anim.rotation = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->anim.scale = ((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 0.0625f * 0.100000001f;
 }
 
 void func_01B05588(void)
 {
     func_01B063F0(D_01B07008, D_01B051A4);
-    D_006A3924 = &D_01B004C0;
-    func_00267658(&D_01B004F0, 0x1000, D_01B004BC->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B004C0;
+    _pppStartPart(&D_01B004F0, 0x1000, D_01B004BC->parts[0], 1);
     D_01B004F0.pose.position.x = 0.0f;
     D_01B004F0.pose.position.y = 0.0f;
     D_01B004F0.pose.position.z = 0.0f;

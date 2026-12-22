@@ -6,7 +6,7 @@
 #include "ovl_resident.h"
 #include "ovl_globals.h"
 #include "externs.h"
-extern void *D_006A3BCC;
+extern void *g_pppPacketPtr;
 extern void *D_01B005E8;
 extern char D_01B02C30[];
 
@@ -20,24 +20,24 @@ int func_01B01AC0(void)
     if (D_01B005E0 == 0) {
         return 0;
     }
-    D_006A3924 = D_01B005F8;
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
-    D_006A3BCC = D_01B005E8;
-    if (func_0014AA50(0) != 0) {
+    g_PppCurrentHeapMgr = D_01B005F8;
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
+    g_pppPacketPtr = D_01B005E8;
+    if (AtelGetEffectFlag(0) != 0) {
         func_01B02208(D_01B00A18);
         func_01B02208(D_01B00C38);
     }
-    if (func_0014AA50(4) != 0) {
+    if (AtelGetEffectFlag(4) != 0) {
         func_01B02208(D_01B00908);
     }
-    if (func_0014AA50(1) != 0) {
+    if (AtelGetEffectFlag(1) != 0) {
         func_01B02360(D_01B00A18);
     }
-    if (func_0014AA50(2) != 0) {
+    if (AtelGetEffectFlag(2) != 0) {
         func_01B02208(D_01B00B28);
     }
-    if (func_0014AA50(3) != 0) {
+    if (AtelGetEffectFlag(3) != 0) {
         func_01B02360(D_01B00B28);
         func_01B02360(D_01B00C38);
         func_01B020A0(D_01B02C30, D_01B008B0);

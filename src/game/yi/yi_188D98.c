@@ -480,7 +480,7 @@ void yiScreff_draw(Sys597F00 *s)
     *(u8 *)sceDmaGetChan(2) &= 0xBF;
 }
 
-void func_0018A4E8(void)
+void yiScreff_BuildClearPacket(void)
 {
     u32 pkt[64];
     u32 *p1, *p2, *p3, *p4, *p5, *p6, *p7;
@@ -553,7 +553,7 @@ static inline void yi_gif_ad(YiGifQword *p, u64 val, int reg)
     p->w[3] = 0;
 }
 
-void func_0018A5E0(Sys597F00 *s)
+void yiScreff_CaptureFrameAfterDelay(Sys597F00 *s)
 {
     s32 dbuf;
     u32 fbp;

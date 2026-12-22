@@ -15,13 +15,13 @@ extern char D_01B02B60[];
 extern int func_01B01EB0(char *, ...);
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 int func_01B016E8(void)
 {
     func_01B01EB0(D_01B02B60, D_01B00458);
-    D_006A3924 = &D_01B00478;
-    func_00267658(&D_01B006B0, 0x1000, D_01B00474->parts[1], 1);
+    g_PppCurrentHeapMgr = &D_01B00478;
+    _pppStartPart(&D_01B006B0, 0x1000, D_01B00474->parts[1], 1);
     D_01B006B0.pose.position.x = 0.0f;
     D_01B006B0.pose.position.y = 0.0f;
     D_01B006B0.pose.position.z = 0.0f;
@@ -37,16 +37,16 @@ int func_01B016E8(void)
 
 int func_01B01798(void)
 {
-    D_006A3924 = &D_01B00478;
-    func_001AACA0(&D_006A3A70);
-    func_001A9EE0(&D_006A3970);
-    func_00107428((struct Chr *)D_01B00450, 0xB, 0, (struct Vec4 *)D_01B00BE0);
+    g_PppCurrentHeapMgr = &D_01B00478;
+    MsCopyScreenMatrix(&g_pppScreenMatrix);
+    MsCopyCameraMatrix(&g_pppCameraMatrix);
+    Ch_ElemGetPos((struct Chr *)D_01B00450, 0xB, 0, (struct Vec4 *)D_01B00BE0);
     D_01B006B0.pose.position.x = D_01B00BE0[0];
     D_01B006B0.pose.position.y = D_01B00BE0[1];
     D_01B006B0.pose.position.z = D_01B00BE0[2];
     func_002675B0(&D_01B006B0);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B00478;
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00478;
     return func_00267FA0(&D_01B006B0, PARTICLE_STEP_CALLBACKS) == 0;
 }

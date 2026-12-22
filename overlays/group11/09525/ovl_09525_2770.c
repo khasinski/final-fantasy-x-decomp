@@ -10,8 +10,8 @@ typedef struct Part30_09525_2770 {
     u8 pad2A[6];
 } Part30_09525_2770;
 
-extern u8 D_006A3970[];
-extern u8 D_006A3A70[];
+extern u8 g_pppCameraMatrix[];
+extern u8 g_pppScreenMatrix[];
 extern u16 D_01B00568;
 extern u16 D_01B0056C;
 extern u8 D_01B0056E;
@@ -22,7 +22,7 @@ extern char D_01B04708[];
 extern char D_01B04720[];
 extern u_long128 D_01B06340;
 
-extern void func_002DCFD8(void *dst, const void *src, float divisor);
+extern void sceVu0DivVectorXYZ(void *dst, const void *src, float divisor);
 extern int func_002EF240(const char *, ...);
 extern void func_01B02000(void *, int, int);
 extern void func_01B02570(void);

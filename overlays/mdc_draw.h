@@ -32,7 +32,7 @@ static __inline__ OpMdDrawReq *mdcRequest(OverlayDraw *draw)
 }
 
 /* Both symbol spellings resolve to the resident renderer at 0x002B7BE8. */
-u8 *func_002B7BE8(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
+u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
 u8 *op1_mdc_draw(MdcHdr *, OpMdDrawReq *, void *, void *, void *);
 
 #endif

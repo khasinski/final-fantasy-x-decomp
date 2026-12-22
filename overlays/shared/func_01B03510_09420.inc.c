@@ -2,7 +2,7 @@
 int SHARED_FN(void)
 {
     if (SHARED_S1 == 0) {
-        if (func_0029B830(0x2000) != 0) {
+        if (op_et_cue_busy_check(0x2000) != 0) {
             return 1;
         }
         SHARED_S1 = SHARED_S1 + 1;

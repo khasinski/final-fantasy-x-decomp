@@ -20,7 +20,7 @@ void ovl_09304_0e78(ParticleProjectile *o)
     float ang;
 
     func_01B03C70(&g_mgr_7258, s, 0, 0, 0, extra, 0.12f);
-    func_002DD0B0(s->trans.f, o->target);
+    sceVu0CopyVector(s->trans.f, o->target);
     ang = o->object.rot.v.y + 3.1415927f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;

@@ -14,9 +14,9 @@ float MsGetChrBetweenDist(int a, int b) {
     float vb[4];
     float ra, rb;
 
-    func_001B6790(a, va);
+    MsGetChrPos(a, va);
     ra = MsGetChrWidth(a);
-    func_001B6790(b, vb);
+    MsGetChrPos(b, vb);
     rb = MsGetChrWidth(b);
     return MsPointLen2D(va, vb) - ra - rb;
 }
@@ -588,7 +588,7 @@ void MsSetRamChr(int unused, int id)
         }
     } else {
         MonsterData *m = c->monsterData[0];
-        MonsterData *lang = c->monsterData[func_001BD360()];
+        MonsterData *lang = c->monsterData[MsGetSaveConfigEnglish()];
         BattleMonsterFile *m48 = c->file.monsterFile;
         int cnt;
         int i;

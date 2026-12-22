@@ -108,7 +108,7 @@ void DRAW_HEIGHT_BAND_MESH(P1Chr *character, MdcHdr *mesh, Matrix world, Matrix 
     int k;
     func_002DA610(0, 0);
     Ch_TextureLoadImage(character, -1);
-    func_0010D4D8(character, -1);
+    Ch_TextureLoadClut(character, -1);
     func_002DA610(0, 0);
     DEPTH_PARAMS(depth, fogColor);
     ch = sceDmaGetChan(2);

@@ -3,7 +3,7 @@
 #include "ovl_globals.h"
 
 extern HeapMgr D_01B003E0;
-void func_002DCE38(void *a, void *b, void *c);
+void sceVu0MulMatrix(void *a, void *b, void *c);
 extern char D_01B02300[];
 extern int D_01B00490;
 int func_01B010B8(char *fmt, ...);
@@ -11,16 +11,16 @@ int func_01B010B8(char *fmt, ...);
 int func_01B008C8(Slot80 *p)
 {
     pppSetMatrix(p);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B003E0;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B003E0;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 
 int func_01B00950(Slot80 *p)
 {
     func_01B010B8(D_01B02300, D_01B00490);
-    D_006A3924 = &D_01B003E0;
+    g_PppCurrentHeapMgr = &D_01B003E0;
     _pppAllFreePObject(p);
     return 1;
 }

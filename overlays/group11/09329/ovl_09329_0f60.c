@@ -21,6 +21,6 @@ void ovl_09329_0f60(u8 *s1)
     Obj130_09329_0f60 *s0 = &D_01B06D20;
 
     func_01B03F88(D_01B07358, s0, ARG_A2, 0, 0, D_01B04528, 0.1f);
-    func_002DD0B0(s0->vecD0, s1 + 0x260);
+    sceVu0CopyVector(s0->vecD0, s1 + 0x260);
     func_01B010B8(s1);
 }

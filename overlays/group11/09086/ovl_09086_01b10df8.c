@@ -41,6 +41,6 @@ void func_01B10DF8(register Msg10DF8 *s0)
         m2.tag = s0->tag;
         m2.node->klass->methods[EGO_NODE_VISIT].visit((EgoIter *)&m2);
 
-        func_002DCE08(n->v20, (u8 *)n->p34 + 0xA0, (u8 *)n->p30 + 0x20);
+        sceVu0ApplyMatrix(n->v20, (u8 *)n->p34 + 0xA0, (u8 *)n->p30 + 0x20);
     }
 }

@@ -2,7 +2,7 @@
 #define OVL_09693_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09693. */
-extern void *D_00303550;
+extern void *g_SgPacketPtr;
 extern unsigned char D_01B00720[];
 extern unsigned char D_01B00750[];
 extern unsigned char D_01B00920[];

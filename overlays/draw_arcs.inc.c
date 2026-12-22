@@ -67,10 +67,10 @@ typedef struct {
 extern void func_002B37A0(void);
 extern void func_002B37A8(void);
 extern void func_002B37B0(void);
-extern u32 D_006F2E60[];
-extern float D_004F4610[]; /* eff_sin_t */
-extern void *func_002B3888(s32 size);
-extern void func_002B39C0(s32 size);
+extern u32 g_OpDrawStats[];
+extern float eff_sin_t[]; /* eff_sin_t */
+extern void *op_spr_alloc(s32 size);
+extern void op_spr_free(s32 size);
 extern u32 func_002DA610(s32, s32);
 
 /* INLINE_ASM: Hand-scheduled VU0/MMI arc vertex emission (line-strip loop or single point).
@@ -216,7 +216,7 @@ extern u32 func_002DA610(s32, s32);
 
 void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
 {
-    ArcBuffer *buf = func_002B3888(0x1200);
+    ArcBuffer *buf = op_spr_alloc(0x1200);
     int vertex_count;
     u32 arc_index;
     Arc *arc;
@@ -285,15 +285,15 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
 #ifdef ARC_MARKERS
         /* The empty retail timing marker preserves the sine table in $a0. */
         __asm__ volatile(".set noreorder\n\t"
-                         "lui      $4, %%hi(D_004F4610)\n\t"
-                         "addiu    $4, $4, %%lo(D_004F4610)\n\t"
+                         "lui      $4, %%hi(eff_sin_t)\n\t"
+                         "addiu    $4, $4, %%lo(eff_sin_t)\n\t"
                          "nop\n\t"
                          ".set reorder"
                          : : : "$4");
         func_002B37A0();
         DRAW_ARC_VERTICES_A0(arc, buf, vertex_count);
 #else
-        DRAW_ARC_VERTICES(arc, buf, D_004F4610, vertex_count);
+        DRAW_ARC_VERTICES(arc, buf, eff_sin_t, vertex_count);
 #endif
 #ifdef ARC_MARKERS
         {
@@ -324,8 +324,8 @@ void DRAW_ARCS(ArcList *list, u8 *effect, float *matrix, int paused)
         func_002B37B0();
 #endif
     }
-    D_006F2E60[1] += buf->total_vertices;
-    D_006F2E60[4] += buf->total_vertices;
+    g_OpDrawStats[1] += buf->total_vertices;
+    g_OpDrawStats[4] += buf->total_vertices;
     d2_wait();
-    func_002B39C0(0x1200);
+    op_spr_free(0x1200);
 }

@@ -81,7 +81,7 @@ void ovl_09194_01b06db8(Obj6DB8 *s0) {
         s0->f614 = fm3;
         s0->f58 = cm2000;
 
-        if (func_001CE940(arg680) == 0xFF) {
+        if (MsGetSummonerNum(arg680) == 0xFF) {
             s32 one = 1;
             msg.c.f00 = p12e0;
             msg.c.f04 = g_sym_0a78;
@@ -89,7 +89,7 @@ void ovl_09194_01b06db8(Obj6DB8 *s0) {
             msg.c.f0C = 0;
             fn_01b0c8f0(&msg);
         } else {
-            s32 v = func_001CE940(g_sym_0680);
+            s32 v = MsGetSummonerNum(g_sym_0680);
             msg.c.f00 = p12e0;
             msg.c.f04 = g_sym_0a78;
             msg.c.f08 = v;

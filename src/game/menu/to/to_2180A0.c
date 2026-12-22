@@ -165,7 +165,7 @@ void TOBtlSetTargetHelpMes(int id)
         if (kind == 0x14) {
             int sub = MsGetRamChrIconNumber(id);
 
-            if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+            if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                 g_TOBtlHelpMesText[0] = 0x2C;
                 g_TOBtlHelpMesText[1] = sub + 0x30;
                 g_TOBtlHelpMesText[2] = 0;

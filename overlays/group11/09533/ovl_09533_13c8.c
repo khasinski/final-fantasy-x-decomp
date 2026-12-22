@@ -29,7 +29,7 @@ void func_01B013C8(void *pool, void *tex, float *pos, float *dir)
         func_01B02BC0(D_01B037B0);
         return;
     }
-    func_002DD998(v, dir, (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) + 1.902639031f);
+    sceVu0ScaleVectorXYZ(v, dir, (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) + 1.902639031f);
     p->w34 = 16;
     p->f10 = pos[0] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;
     p->f14 = pos[1] + (((float)(func_002EFD78() & 0x7FFF) / 32767.0f - 0.5f) * 2.0f) * 1.5;

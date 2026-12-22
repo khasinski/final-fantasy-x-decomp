@@ -206,13 +206,13 @@ void MsSetWeaponName(SaveEquipment *r)
 int MsApUp(int idx, BtlChr *c, int v, int r) {
     if (c->condition.bytes.escaped == 0) {
         int add = 0;
-        if (!((c->params.abilityFlags[1] >> 6) & 1)) add = v;
+        if (!((c->params.abilityFlags[1] >> BTL_AB1_NO_AP) & 1)) add = v;
         if (c->participation.bytes.active != 0 && c->condition.bytes.death == 0) {
-            if ((c->params.abilityFlags[1] >> 14) & 1) r = 2;
-            if ((c->params.abilityFlags[1] >> 5) & 1) {
+            if ((c->params.abilityFlags[1] >> BTL_AB1_GILLIONAIRE) & 1) r = 2;
+            if ((c->params.abilityFlags[1] >> BTL_AB1_TRIPLE_AP) & 1) {
                 add *= 3;
             } else {
-                add <<= (c->params.abilityFlags[1] >> 4) & 1;
+                add <<= (c->params.abilityFlags[1] >> BTL_AB1_DOUBLE_AP) & 1;
             }
         }
         btlgetdata.nextAP[idx] = MsCheckRange(btlgetdata.nextAP[idx] + add, 0, 999999999);
@@ -357,20 +357,20 @@ void MsFieldItemFree(void) {
     }
 }
 
-BattleRewards *func_001DD578(int a)
+BattleRewards *MsFieldItemGet(int a)
 {
-    func_001DD5F8(a, &btlgetdata);
+    MsFieldItemGetRewards(a, &btlgetdata);
     return &btlgetdata;
 }
 
 BattleRewards *MsFieldItemGetMes(int a)
 {
     MsBtlGetClear(&btlgetdata_mes, 0xB);
-    func_001DD5F8(a, &btlgetdata_mes);
+    MsFieldItemGetRewards(a, &btlgetdata_mes);
     return &btlgetdata_mes;
 }
 
-void func_001DD5F8(int idx, BattleRewards *buf)
+void MsFieldItemGetRewards(int idx, BattleRewards *buf)
 {
     FieldReward *ent;
     int slot;

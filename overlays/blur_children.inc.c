@@ -32,7 +32,7 @@ extern u8 *D_01B00048;
 extern float BLUR_CAMERA[4][4];
 
 extern void *Sg_GetDBuffDC(s32 *p);
-extern void func_002B2A80(void *pkt, u32 qwc, s32 pri, s32 flag);
+extern void op_packet_add_ot_after_ppp(void *pkt, u32 qwc, s32 pri, s32 flag);
 
 void BLUR_DRAW(EgoIter *arg0) {
     EgoIter children[2];
@@ -92,7 +92,7 @@ void BLUR_DRAW(EgoIter *arg0) {
         {
             float (*local)[4] = s2->transform->matrix;
             __asm__("" : "+r"(local));
-            func_002DCE38(transform, camera, local);
+            sceVu0MulMatrix(transform, camera, local);
         }
         v20 = s2->fade.currentColor;
         dbuf = (u8 *)Sg_GetDBuffDC(&dbIdx);
@@ -198,7 +198,7 @@ void BLUR_DRAW(EgoIter *arg0) {
         t1[19].ul = 0;
 
         p.pkt += 0x100;
-        func_002B2A80(base, (p.pkt - (u32)base) >> 4, 0, 0);
+        op_packet_add_ot_after_ppp(base, (p.pkt - (u32)base) >> 4, 0, 0);
         D_01B00048 = (u8 *)p.pkt;
     }
 

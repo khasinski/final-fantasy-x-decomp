@@ -3,13 +3,13 @@
  */
 #include "../../color_transition.h"
 
-void func_002DD038(void *dst, void *a, void *b);
+void sceVu0SubVector(void *dst, void *a, void *b);
 
 void func_01B02D48(ColorTransitionMessage *message)
 {
     ColorTransition *transition = message->transition;
 
-    func_002DD038(&transition->delta, &transition->target, &transition->current);
+    sceVu0SubVector(&transition->delta, &transition->target, &transition->current);
     transition->remaining = message->repetitions;
     transition->step = message->step;
     transition->phase = 0.0f;

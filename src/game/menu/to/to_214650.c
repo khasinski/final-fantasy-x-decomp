@@ -1187,9 +1187,9 @@ void _TOBtlDrawTargetCursor(void)
             MsGetChrTargetPos(i, &x, &y);
             TOMkpSetEnvWindowSheet();
             if (i < 20) {
-                func_001FE7F8(4, x, y);
+                TOMakePktShapeCursor(4, x, y);
             } else {
-                func_001FE7F8(5, x, y);
+                TOMakePktShapeCursor(5, x, y);
             }
         }
     }

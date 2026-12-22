@@ -426,7 +426,7 @@ u16 *opu_part_init(ScriptThread *th, u16 *pc)
         sub->drawSelector = OPUS_PARTICLE_DRAW;
         break;
     case 0x1000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         h = MsGetChrHeight(sub->characterId);
         w = MsGetChrWidth(sub->characterId);
         if (h < w) {
@@ -628,8 +628,8 @@ u16 *opu_motion(ScriptThread *th, u16 *pc)
 
 extern int g_OpuMotionIdTable[];
 
-/* opu_motion_etc (ffx-rust): speed / end-motion commands of the unit's character */
-u16 *func_002A5658(ScriptThread *th, u16 *pc)
+/* Speed / end-motion commands of the unit's character */
+u16 *opu_motion_etc(ScriptThread *th, u16 *pc)
 {
     ScriptSub *u = th->sub;
     Chr *c = owu_chr_hd[u->characterId];
@@ -640,12 +640,12 @@ u16 *func_002A5658(ScriptThread *th, u16 *pc)
         pc += 2;
         break;
     case 0x1000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         pc += 1;
         MsEffectEndMotion(u->characterId, 0);
         break;
     case 0x2000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         MsEffectEndMotion(u->characterId, g_OpuMotionIdTable[pc[1]]);
         pc += 2;
         break;
@@ -951,7 +951,7 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         return pc + 3;
     }
     case 9:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         chr = MsGetWeaponHandle(sub->characterId, 0);
         if (chr != 0) {
             f = *OPUS_FLOAT_AT(sub, (s16)pc[1]);
@@ -992,8 +992,8 @@ u16 *opu_v_en_bone(ScriptThread *th, u16 *pc)
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         break;
     default:
-        func_002967E8(th, pc);
-        func_001B6790(sub->characterId, th->result.values[0]);
+        opu_code_name_print(th, pc);
+        MsGetChrPos(sub->characterId, th->result.values[0]);
         op_xyz_scale(sub->params[1].xyz, th->result.values[0], 16.0f);
         sub->params[1].xyz[1] -= 256.0f;
         break;
@@ -1180,7 +1180,7 @@ u16 *opu_situation(ScriptThread *th, u16 *pc)
         break;
     case 0x1000:
         opus_copy_1k_save((u_long128 *)th, buf);
-        func_00103788((s16)pc[1]);
+        Ch_DrawMainSituation((s16)pc[1]);
         pc += 2;
         opus_copy_1k_restore((u_long128 *)th, buf);
         break;
@@ -1206,11 +1206,11 @@ u16 *opu_matrix_bone(ScriptThread *s2, u16 *s3)
 
     switch ((s16)s2->flags & 0xF000) {
     case 0x0000:
-        func_002967E8(s2, s3);
+        opu_code_name_print(s2, s3);
         s0 = (s16)s3[1];
         break;
     case 0x1000:
-        func_002967E8(s2, s3);
+        opu_code_name_print(s2, s3);
         s0 = (int)*(float *)((u8 *)s4 + ((u8 *)s3)[2]);
         break;
     default:
@@ -1277,7 +1277,7 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
             MdcBreakParams *params;
             void *center;
 
-            func_002967E8(th, pc);
+            opu_code_name_print(th, pc);
             bit = 1;
             for (i = 0; i < MDC_BREAK_SLOTS; i++) {
                 if ((bit & pool->breakSlots) == 0) {
@@ -1308,12 +1308,12 @@ u16 *opu_mdc_break(ScriptThread *th, u16 *pc)
         Ch_TextureLoadImage(chr, -1);
         pc += 1;
         Ch_TextureLoadClut(chr, -1);
-        func_002A7BA8(work, sub, th->localMatrix, th->m2C0, th->updatesPaused);
+        opus_mdc_break_calc_draw(work, sub, th->localMatrix, th->m2C0, th->updatesPaused);
         MsEffectWaitFlag(1);
         sub->flags.mode |= OPUS_GLOBAL_PACKET;
         break;
     case 0x2000:
-        func_002967E8(th, pc);
+        opu_code_name_print(th, pc);
         Ch_TextureSetImageBase(chr, -1, -1);
         Ch_TextureSetClutBase(chr, -1, -1);
         i = sub->a8.w;

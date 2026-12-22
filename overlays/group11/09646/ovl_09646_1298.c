@@ -183,7 +183,7 @@ s32 ovl_09646_1328(void)
     P8PppMgr *mgr;
     P8Task *t;
 
-    func_002B4980(D_01BC3630);
+    op_oef2_set2(D_01BC3630);
     p = D_01BDE680;
     D_01B09758 = 0;
     D_01B0975C = p + 0x40000;
@@ -321,16 +321,16 @@ void ovl_09646_1868(void)
     func_01B06C70(0);
     m = func_01B06FA0(0);
     m->useTransform = 1;
-    func_002DD128(m);
-    func_002DD318(m, m, w->f22F0);
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixY(m, m, w->f22F0);
     copy_vec(m->transform.m[3], w->v1990);
 }
 
 void ovl_09646_18d8(void)
 {
-    func_00103208(func_01B02760(3));
-    func_00103208(func_01B02760(4));
-    func_00103208(func_01B02760(5));
+    Ch_Dispose(func_01B02760(3));
+    Ch_Dispose(func_01B02760(4));
+    Ch_Dispose(func_01B02760(5));
     func_01B03F60(0x301A);
     func_01B03F60(0x301B);
     func_01B03F60(0x301C);
@@ -349,17 +349,17 @@ void ovl_09646_1940(void)
     p = func_01B03F20(0x301A);
     d78->pC4 = p;
     d78->b17 = 0x20;
-    func_00110648(p, 0);
+    Ch_EnClip(p, 0);
 
     p = func_01B03F20(0x301B);
     d78->pC8 = p;
     d78->b18 = 0x21;
-    func_00110648(p, 0);
+    Ch_EnClip(p, 0);
 
     p = func_01B03F20(0x301C);
     d78->pCC = p;
     d78->b19 = 0x22;
-    func_00110648(p, 0);
+    Ch_EnClip(p, 0);
 
     d78->w04 += 3;
 
@@ -422,8 +422,8 @@ void ovl_09646_1940(void)
 void ovl_09646_1c00(void)
 {
     Work9646 *w = D_01B098A0;
-    func_00118098(0, 0x10000);
-    func_00118098(1, 0x20000);
+    Sg_SetFocus(0, 0x10000);
+    Sg_SetFocus(1, 0x20000);
     func_01B08AA0(w->b1C10, 1, 0, 1.0f, 0.34f);
 }
 

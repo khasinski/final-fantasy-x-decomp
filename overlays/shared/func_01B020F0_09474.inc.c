@@ -7,8 +7,8 @@ void SHARED_FN(void)
     SHARED_S2(0);
     s0 = SHARED_S3(0);
     s0->useTransform = 1;
-    func_002DD128(s0);
-    func_002DD318(s0, s0, s1->fEC8);
+    sceVu0UnitMatrix(s0);
+    sceVu0RotMatrixY(s0, s0, s1->fEC8);
     {
         u_long128 *dst = &s0->transform.q[3];
         u_long128 *src = &s1->vC60;

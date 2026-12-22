@@ -24,5 +24,5 @@ void func_01B00F50(void)
 {
     TargetScene *w = D_01B09098;
 
-    w->character = func_00297C28(func_01B02878(-1), 0, 0, 0, 0, 0, 0);
+    w->character = op_et_weapon_afterimage(func_01B02878(-1), 0, 0, 0, 0, 0, 0);
 }

@@ -46,15 +46,15 @@ void ovl_09287_0df0(void)
             MMI_COPY_VEC_A3(&v00, &v20);
         }
         func_01B053A8(s0, *func_01B04570(D_01B069F8, 1));
-        s0->position[0] = v00.x + func_002B3DB0(5.0f);
-        s0->position[1] = v00.y + func_002B3DB0(5.0f);
-        s0->position[2] = v00.z + func_002B3DB0(5.0f);
+        s0->position[0] = v00.x + op_random(5.0f);
+        s0->position[1] = v00.y + op_random(5.0f);
+        s0->position[2] = v00.z + op_random(5.0f);
         s0->position[3] = 1.0f;
-        s0->velocity[0] = (func_001ACED8() - 1.5f) * 0.6f;
-        s0->velocity[1] = (func_001ACED8() - 1.5f) * 0.8f - 0.38f;
-        s0->velocity[2] = (func_001ACED8() - 1.5f) * 0.6f;
-        s0->angle = func_002B3DB0(3.1415927f);
-        s0->scale = (func_002B3DB0(1.0f) + 1.0f) * 0.03f;
+        s0->velocity[0] = (frnd() - 1.5f) * 0.6f;
+        s0->velocity[1] = (frnd() - 1.5f) * 0.8f - 0.38f;
+        s0->velocity[2] = (frnd() - 1.5f) * 0.6f;
+        s0->angle = op_random(3.1415927f);
+        s0->scale = (op_random(1.0f) + 1.0f) * 0.03f;
         sz = (func_002EFD78() % 16) + 16;
         s0->endColor.rgba[3] = 0;
         s0->life = sz;
@@ -76,15 +76,15 @@ void ovl_09287_0df0(void)
             MMI_COPY_VEC_A3(&v00, &v20);
         }
         func_01B053A8(s0, *func_01B04570(D_01B069F8, 0));
-        s0->position[0] = v00.x + func_002B3DB0(5.0f);
-        s0->position[1] = v00.y + func_002B3DB0(5.0f);
-        s0->position[2] = v00.z + func_002B3DB0(5.0f);
+        s0->position[0] = v00.x + op_random(5.0f);
+        s0->position[1] = v00.y + op_random(5.0f);
+        s0->position[2] = v00.z + op_random(5.0f);
         s0->position[3] = 1.0f;
-        s0->velocity[0] = (func_001ACED8() - 1.5f) * 0.6f;
-        s0->velocity[1] = (func_001ACED8() - 1.5f) * 0.8f - 0.38f;
-        s0->velocity[2] = (func_001ACED8() - 1.5f) * 0.6f;
-        s0->angle = func_002B3DB0(3.1415927f);
-        s0->scale = (func_002B3DB0(1.0f) + 1.0f) * 0.15f;
+        s0->velocity[0] = (frnd() - 1.5f) * 0.6f;
+        s0->velocity[1] = (frnd() - 1.5f) * 0.8f - 0.38f;
+        s0->velocity[2] = (frnd() - 1.5f) * 0.6f;
+        s0->angle = op_random(3.1415927f);
+        s0->scale = (op_random(1.0f) + 1.0f) * 0.15f;
         sz = (func_002EFD78() % 16) + 16;
         s0->startColor.rgba[3] = 64;
         s0->endColor.rgba[3] = 0;

@@ -7,7 +7,7 @@ extern u8 D_01B0A228[];
 extern u8 D_01B066A8[];
 extern int D_01B00748[];
 
-extern float func_002B3DB0(float);
+extern float op_random(float);
 extern void func_01B037E8(int, void *, int);
 extern int func_01B06108(void *, void *, float, int, int, int, void *);
 

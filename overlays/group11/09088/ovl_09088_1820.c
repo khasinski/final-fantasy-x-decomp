@@ -1,10 +1,10 @@
 #include "scene.h"
 
-extern void func_002DD128(float (*m)[4]);
+extern void sceVu0UnitMatrix(float (*m)[4]);
 
 void func_01B01820(float (*m)[4])
 {
-    func_002DD128(m);
+    sceVu0UnitMatrix(m);
     m[2][2] = 0.01f;
     m[1][1] = 0.01f;
     m[0][0] = 0.01f;

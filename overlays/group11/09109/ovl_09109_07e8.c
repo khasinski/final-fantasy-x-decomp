@@ -51,12 +51,12 @@ void ovl_09109_07e8(void)
             }
             fn_4438(&s->animation, func_002B49A0(g_b410, 9, 0));
             MMI_COPY_VEC_A3(&s->pos, &pos);
-            s->pos[0] += func_002B3DB0(1.0f);
-            s->pos[2] += func_002B3DB0(1.0f);
-            s->velocity[0] = func_002B3DB0(0.25f) + func_002B3DB0(0.25f);
-            s->velocity[1] = func_002B3DB0(0.3f) + (-0.35f);
-            s->velocity[2] = func_002B3DB0(0.25f) + func_002B3DB0(0.25f);
-            s->angle = func_002B3DB0(3.1415927f);
+            s->pos[0] += op_random(1.0f);
+            s->pos[2] += op_random(1.0f);
+            s->velocity[0] = op_random(0.25f) + op_random(0.25f);
+            s->velocity[1] = op_random(0.3f) + (-0.35f);
+            s->velocity[2] = op_random(0.25f) + op_random(0.25f);
+            s->angle = op_random(3.1415927f);
             s->acceleration[0] = s->velocity[0] * (-1.0f / 28.0f);
             s->acceleration[1] = s->velocity[1] * (-1.0f / 28.0f);
             s->acceleration[2] = s->velocity[2] * (-1.0f / 28.0f);

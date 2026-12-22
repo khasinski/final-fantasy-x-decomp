@@ -366,7 +366,7 @@ loop_1:
                     }
                 } while (idx < state->count);
             }
-            func_001C5E90(D_01B005D0, -5, 2);
+            MsSetDamage(D_01B005D0, -5, 2);
             {
                 s32 cnt;
                 idx = 0;
@@ -375,7 +375,7 @@ loop_1:
                     do {
                         node = state->nodes[idx];
                         *(u16 *)(node + 0x94) &= ~0x100;
-                        func_001C69C8(*(int *)(node + 0x54), 0xF, 1);
+                        MsDamageSetMotion(*(int *)(node + 0x54), 0xF, 1);
                         idx++;
                     } while (idx < state->count);
                 }

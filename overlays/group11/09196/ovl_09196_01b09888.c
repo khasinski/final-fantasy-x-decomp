@@ -64,20 +64,20 @@ extern HeapCfg *D_01B1971C;
 extern u8 D_01C4B540[];
 extern u8 D_01D4B540[];
 
-void func_00105018(s32, s32);
-void func_001134A8(s32);
-void func_00118F70(s32, s32, s32, s32);
+void ChN_ReadSystemMGRPstart(s32, s32);
+void Ch_DataRead(s32);
+void Sg_AccSetClear(s32, s32, s32, s32);
 s32 func_001B4E58(s32);
-void func_001B6B40(s32, void *);
-int func_001B6E48(s32, float *);
+void MsGetChrScale(s32, void *);
+int MsGetChrDir(s32, float *);
 void func_001B72F0(s32, void *);
-void func_001D9F08(s32);
-s32 func_00294468(void *, s32, s32);
+void MsBattleSpecialCameraPause(s32);
+s32 op_oef2_stream_cue(void *, s32, s32);
 int func_002944B0(struct Oef2Hdr *, u16, u16, int);
-void func_002B4980(struct Oef2Hdr *);
+void op_oef2_set2(struct Oef2Hdr *);
 struct Oef2Hdr;
-int func_002D02E8(struct Oef2Hdr *p, u16 start, u16 end, int mask);
-void func_002DD0B0(void *, void *);
+int op_oef2_tex_clut_cue_multi(struct Oef2Hdr *p, u16 start, u16 end, int mask);
+void sceVu0CopyVector(void *, void *);
 
 void func_01B06360(void);
 void func_01B079D0(void *);
@@ -124,15 +124,15 @@ s32 func_01B09888(void)
 
     func_01B06360();
     D_01B0004C = D_01D4B540;
-    func_002B4980(D_01B00730);
-    func_002B4980(D_01B00734);
+    op_oef2_set2(D_01B00730);
+    op_oef2_set2(D_01B00734);
     D_01B1971C = P8ParticleConfig(D_01B00730, 0);
-    func_002678E0(D_01B1971C, &D_01B00050);
-    func_00267A68(&D_01B196F0, D_01B1971C, D_01C4B540, 0x100000);
-    func_002D02E8(D_01B00730, 0, 0xB, 2);
+    _pppInitData(D_01B1971C, &D_01B00050);
+    pppInitEnv(&D_01B196F0, D_01B1971C, D_01C4B540, 0x100000);
+    op_oef2_tex_clut_cue_multi(D_01B00730, 0, 0xB, 2);
     func_002944B0(D_01B00734, 0, 0x3E8, 2);
-    func_00294468(func_002B49A0(D_01B00734, 6, 6), 0, 2);
-    func_00294468(func_002B49A0(D_01B00734, 6, 7), 1, 2);
+    op_oef2_stream_cue(func_002B49A0(D_01B00734, 6, 6), 0, 2);
+    op_oef2_stream_cue(func_002B49A0(D_01B00734, 6, 7), 1, 2);
 
     call_func_01B18650(D_01B00B00);
     call_func_01B18650(D_01B00B18);
@@ -148,11 +148,11 @@ s32 func_01B09888(void)
     D_01B00BC0.f[3] = 1.0f;
 
     call_func_01B11270(&D_01B00DE0, &D_01B00B30);
-    func_002DD0B0(D_01B00DE0.v20_09196_01b09888.f, &D_01B00BC0);
+    sceVu0CopyVector(D_01B00DE0.v20_09196_01b09888.f, &D_01B00BC0);
     D_01B00DE0.v20_09196_01b09888.f[1] -= 600.0f;
 
     call_func_01B11270(&D_01B00E10, &D_01B00B30);
-    func_002DD0B0(D_01B00E10.v20_09196_01b09888.f, &D_01B00BC0);
+    sceVu0CopyVector(D_01B00E10.v20_09196_01b09888.f, &D_01B00BC0);
 
     call_func_01B14AC8_a(D_01B00E40, &D_01B00B30, D_01B008F0, &D_01B00E10, D_01B008C0, D_01B00890);
 
@@ -162,12 +162,12 @@ s32 func_01B09888(void)
     D_01B02450.v20_09196_01b09888.q = D_01B00BC0.q;
 
     call_func_01B11270(&D_01B02420, &D_01B00B30);
-    func_001B6B40(D_01B00740, D_01B02420.v20_09196_01b09888.f);
+    MsGetChrScale(D_01B00740, D_01B02420.v20_09196_01b09888.f);
     D_01B02420.v20_09196_01b09888.f[3] = 0.001f;
 
     call_func_01B13678(&D_01B02480, &D_01B00B30);
     D_01B02480.v20_09196_01b09888.w[0] = 0;
-    func_001B6E48(D_01B00740, &f38);
+    MsGetChrDir(D_01B00740, &f38);
     D_01B02480.v20_09196_01b09888.w[2] = 0;
     D_01B02480.v20_09196_01b09888.w[1] = (s32)((4.712389f - f38) * 32768.0f / 3.1415927f);
 
@@ -195,7 +195,7 @@ s32 func_01B09888(void)
     D_01B02690.v20_09196_01b09888.w[2] = 0;
 
     call_func_01B11270(&D_01B02660, &D_01B00B30);
-    func_001B6B40(D_01B00750, D_01B02660.v20_09196_01b09888.f);
+    MsGetChrScale(D_01B00750, D_01B02660.v20_09196_01b09888.f);
     D_01B02660.v20_09196_01b09888.f[3] = 0.001f;
 
     call_func_01B13678(&D_01B026C0, &D_01B00B30);
@@ -206,8 +206,8 @@ s32 func_01B09888(void)
     call_func_01B14AC8(&D_01B026F0, &D_01B00B30, D_01B01D60, &D_01B02690, &D_01B026C0, &D_01B02660);
     D_01B026F0.b14C = 1;
 
-    func_00105018(0x300F, 1);
-    func_001134A8(0x300F);
+    ChN_ReadSystemMGRPstart(0x300F, 1);
+    Ch_DataRead(0x300F);
 
     call_func_01B13678(&D_01B01FF0, &D_01B00B30);
     D_01B01FF0.v20_09196_01b09888.w[0] = 0;
@@ -215,7 +215,7 @@ s32 func_01B09888(void)
     D_01B01FF0.v20_09196_01b09888.w[2] = 0;
 
     call_func_01B11270(&D_01B01FC0, &D_01B00B30);
-    func_002DD0B0(D_01B01FC0.v20_09196_01b09888.f, D_01B02420.v20_09196_01b09888.f);
+    sceVu0CopyVector(D_01B01FC0.v20_09196_01b09888.f, D_01B02420.v20_09196_01b09888.f);
     D_01B01FC0.v20_09196_01b09888.f[3] *= 4.0f;
 
     call_func_01B11270(&D_01B01F90, &D_01B00B30);
@@ -229,10 +229,10 @@ s32 func_01B09888(void)
     call_func_01B14AC8(&D_01B02020, &D_01B00B30, D_01B008F0, D_01B01F50, &D_01B01FF0, &D_01B01FC0);
     D_01B02020.b14C = 1;
 
-    func_00105018(0x3010, 1);
-    func_001134A8(0x3010);
-    func_001D9F08(1);
-    func_00118F70(1, 0, 0, 0);
+    ChN_ReadSystemMGRPstart(0x3010, 1);
+    Ch_DataRead(0x3010);
+    MsBattleSpecialCameraPause(1);
+    Sg_AccSetClear(1, 0, 0, 0);
     func_01B09818(D_01B032C0);
     func_01B079D0(D_01B02C50);
     return 0;

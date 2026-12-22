@@ -8,7 +8,7 @@ extern int g_ovl_48;
 extern int g_ovl_4c;
 extern int g_ovl_75c;
 extern u8 g_ovl_b34;
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 
 extern void fn_ovl_1e98(void);
 extern void fn_ovl_c288(void *);
@@ -29,7 +29,7 @@ int ovl_09522_2a28(void)
         return 0;
     }
     func_002B37A0();
-    D_006A3924 = g_ovl_d1d0;
+    g_PppCurrentHeapMgr = g_ovl_d1d0;
     g_ovl_48 = g_ovl_4c;
     fn_ovl_1e98();
 

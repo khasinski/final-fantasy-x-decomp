@@ -75,7 +75,7 @@ void op_func_final_free(u32 id) {
     (dst) = _q; \
 }
 
-void *func_002B2F30(u8 *p, u32 col, u8 a2, u8 a3)
+void *op_flash_ot(u8 *p, u32 col, u8 a2, u8 a3)
 {
     u_long128 qcol;
     u64 t10 = 0x40A3400000008001ULL;
@@ -97,7 +97,7 @@ void *func_002B2F30(u8 *p, u32 col, u8 a2, u8 a3)
     MAKE_XYZ2_9000(v1);
     *(u_long128 *)(p + 0x40) = v0;
     *(u_long128 *)(p + 0x50) = v1;
-    ((void (*)(void *, s32, s32, s32))func_002B2A80)(p, 6, 0x17, 0);
+    ((void (*)(void *, s32, s32, s32))op_packet_add_ot_after_ppp)(p, 6, 0x17, 0);
     return p + 0x60;
 }
 

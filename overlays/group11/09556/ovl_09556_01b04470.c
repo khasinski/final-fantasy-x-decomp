@@ -55,9 +55,9 @@ extern u8 D_01B008E4;
 extern Vector D_01B00760[4], D_01B00810[4], D_01B00850[4];
 extern void *D_01B00048;
 extern float eff_sin_t[4096];
-extern void func_002DD038(void *, void *, void *), func_002DCFB8(void *, void *, float);
+extern void sceVu0SubVector(void *, void *, void *), sceVu0DivVector(void *, void *, float);
 extern float KeVu0VecLen(void *);
-extern void *func_002CD590(void *, void *);
+extern void *op_shape_draw(void *, void *);
 extern void func_01B0B8F8(void *), func_01B0B800(void *), func_01B0BD78(void *),
     func_01B0BCD0(void *), func_01B0CA30(void *), func_01B0C988(void *),
     func_01B10968(void *), func_01B10940(void *);
@@ -127,7 +127,7 @@ retry:
         index = trail->samples % 16;
         index = 15 - index;
         first = index;
-        func_002DD0B0(trail->history[index], trail->source->position);
+        sceVu0CopyVector(trail->history[index], trail->source->position);
         if (++trail->samples < 2)
             break;
         {
@@ -145,9 +145,9 @@ retry:
             work.current[2] = 0;
             work.current[3] = 0;
 
-            func_002DD038(work.previous, work.color, work.current);
+            sceVu0SubVector(work.previous, work.color, work.current);
             history = trail->history;
-            func_002DCFB8(work.colorStep, work.previous, 63);
+            sceVu0DivVector(work.colorStep, work.previous, 63);
             scale = 0.3f;
             work.draw.field18 = 0;
             work.draw.intensity = 128;
@@ -156,19 +156,19 @@ retry:
             work.draw.field0e = work.draw.field0c = 0;
             work.draw.field1c = 0;
             shape = trail->animation;
-            func_002DD0C0(work.basis, D_01B00760);
+            sceVu0CopyMatrix(work.basis, D_01B00760);
             work.basis[0][0] *= 0.2f;
             work.basis[1][1] *= 0.2f;
             work.basis[2][2] *= 0.2f;
-            func_002DD128(work.matrix);
+            sceVu0UnitMatrix(work.matrix);
             stop = trail->samples < 17 ? 0 : first;
-            func_002DD0B0(work.current, history[index]);
+            sceVu0CopyVector(work.current, history[index]);
             index++;
-            func_002DD0B0(work.previous, work.current);
+            sceVu0CopyVector(work.previous, work.current);
             if (first == 15)
                 index = 0;
-            func_002DD0B0(work.next, history[index]);
-            func_002DD038(work.difference, work.next, work.previous);
+            sceVu0CopyVector(work.next, history[index]);
+            sceVu0SubVector(work.difference, work.next, work.previous);
             distance = KeVu0VecLen(work.difference);
             clock = trail->ticks;
             duration = shape->frames[0].duration;
@@ -190,7 +190,7 @@ retry:
                 ROTATE_TRAIL_BASIS(work.matrix, work.rotation);
                 VU0_MUL_MATRIX(work.matrix, D_01B00850, work.matrix);
                 work.draw.packet = D_01B00048;
-                D_01B00048 = func_002CD590(image, &work.draw);
+                D_01B00048 = op_shape_draw(image, &work.draw);
                 if (--copies == 0)
                     goto endTrail; /* DEBT(GOTO): preserve ee-gcc CFG */
                 VU0_KE_SUB_XYZW(work.color, work.color, work.colorStep);

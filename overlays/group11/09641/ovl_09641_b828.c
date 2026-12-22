@@ -86,7 +86,7 @@ extern RotObj_09641_b828 D_01B051E0;
 extern NodeObj D_01B05600;
 extern NodeObj D_01B05B40;
 
-extern void func_001AF2E8(float *);
+extern void MsGetMapCenter(float *);
 
 extern void func_01B0D2D8(void *);
 extern void func_01B0D370(void *);
@@ -361,13 +361,13 @@ void func_01B0B828(ArgB828 *arg)
 
         call_ppi_b(func_01B0FA30, p4AF0, D_01B00F90, D_01B00B90, 0);
 
-        func_001AF2E8(vec1);
+        MsGetMapCenter(vec1);
         __asm__("" :  : "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         __asm__("" :  : "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         __asm__("" :  : "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         __asm__("" :  : "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1), "r"(vec1)); /* DEBT(ORDER): barrier to match ee-gcc scheduling */
         {
-            s32 area = func_001AF358();
+            s32 area = MsGetBattleScene();
             switch (area) {
             case 0x02350000:
             case 0x02360000:
@@ -397,7 +397,7 @@ void func_01B0B828(ArgB828 *arg)
             call_func_01B13FF0_v(obj1, D_01B00F90);
             call_pp(func_01B0F9C0, p4AF0, &obj1->x);
 
-            if (func_001AF358() == 0x02370000) {
+            if (MsGetBattleScene() == 0x02370000) {
                 obj1->y -= 0x4000;
             }
 
@@ -424,8 +424,8 @@ void func_01B0B828(ArgB828 *arg)
                 D_01B00FF0.x = 0.0f;
                 D_01B00FF0.y = 0.0f;
                 D_01B00FF0.z = 30.0f;
-                func_001CE050(D_01B00B90, 0xDF);
-                func_00110A88(p4AF0->p58, 0);
+                MsEffectSetMotion(D_01B00B90, 0xDF);
+                Ch_MotionSetHokan(p4AF0->p58, 0);
 
                 call_d738_p(p43B0, D_01B00F90, 700.0f);
 
@@ -433,7 +433,7 @@ void func_01B0B828(ArgB828 *arg)
                 vec1[1] = -20.0f;
                 vec1[2] = m70_900;
                 vec1[3] = one900;
-                func_002DCE08(vec1, p5600_loc->mtx, vec1);
+                sceVu0ApplyMatrix(vec1, p5600_loc->mtx, vec1);
 
                 call_d648_p(p43B0, vec1, 0.01f);
 
@@ -509,12 +509,12 @@ void func_01B0B828(ArgB828 *arg)
             call_pppi(func_01B0D588, p43B0, vec1, vec2, 0);
             call_pfii(func_01B0D6A8, p43B0, 400.0f, 0, 0);
 
-            if (func_001AF358() != 0x02370000) {
+            if (MsGetBattleScene() != 0x02370000) {
                 u8 *p = func_001E4F58(16, &count);
                 s32 i;
                 for (i = 0; i < count; i++, p++) {
                     if (*p != D_01B00B90 && *p != D_01B00B84 && *p != 0xFF) {
-                        func_001B5810(*p, 0);
+                        MsSetChrVisible(*p, 0);
                     }
                 }
             }
@@ -558,7 +558,7 @@ void func_01B0B828(ArgB828 *arg)
                 vec1[1] = f0;
                 vec1[2] = m70;
                 vec1[3] = one;
-                func_002DCE08(a0, a1, a2);
+                sceVu0ApplyMatrix(a0, a1, a2);
             }
 
             call_func_01B0D648_r(p43B0, vec1, 0.01f);
@@ -578,7 +578,7 @@ void func_01B0B828(ArgB828 *arg)
             vec1[1] = -40.0f;
             vec1[2] = -70.0f;
             vec1[3] = 1.0f;
-            func_002DCE08(vec1, (u8 *)p5B40 - 0x4A0, vec1);
+            sceVu0ApplyMatrix(vec1, (u8 *)p5B40 - 0x4A0, vec1);
 
             call_ppf(func_01B0D648, p43B0, vec1, 1.0f);
 
@@ -591,7 +591,7 @@ void func_01B0B828(ArgB828 *arg)
             vec1[1] = -20.0f;
             vec1[2] = -70.0f;
             vec1[3] = 1.0f;
-            func_002DCE08(vec1, (u8 *)p5B40 - 0x4A0, vec1);
+            sceVu0ApplyMatrix(vec1, (u8 *)p5B40 - 0x4A0, vec1);
 
             call_ppf(func_01B0D648, p43B0, vec1, 0.4f);
 

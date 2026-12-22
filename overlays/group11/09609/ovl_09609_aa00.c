@@ -2,26 +2,26 @@
 #include "externs.h"
 
 
-extern int func_002D28E8(s32, s32, s32);
-extern u16 func_002D2938(s32, s32, s32);
-extern u16 func_002D2978(s32, s32, s32);
-extern s32 func_002D4128(void);
+extern int TkGetControlerHist(s32, s32, s32);
+extern u16 TkGetControlerReptHist(s32, s32, s32);
+extern u16 TkGetControlerTrigHist(s32, s32, s32);
+extern s32 TkGetLastSyncVCounter(void);
 
 void func_01B0AA00(void) {
     s32 i;
     s32 j;
     s32 n;
 
-    n = func_002D4128();
+    n = TkGetLastSyncVCounter();
     for (i = 0; i < 2; i++) {
         u16 a = 0;
         u16 b = 0;
         u16 c = 0;
 
         for (j = 1 - n; j <= 0; j++) {
-            a |= func_002D28E8(i, 0, j);
-            b |= func_002D2938(i, 0, j);
-            c |= func_002D2978(i, 0, j);
+            a |= TkGetControlerHist(i, 0, j);
+            b |= TkGetControlerReptHist(i, 0, j);
+            c |= TkGetControlerTrigHist(i, 0, j);
         }
         D_01B12E90[i] = a;
         D_01B12E98[i] = b;

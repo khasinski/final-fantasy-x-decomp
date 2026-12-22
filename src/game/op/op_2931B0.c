@@ -36,7 +36,7 @@ void func_2058390(void);
 void op_view_screen_set(void);
 void op_oef2_tex_clut_init(void);
 void op_oef2_sound_init(void);
-void func_00293E08(void);
+void op_fog_param_init(void);
 void SndStandbySepWave(void);
 int op_oef2_sep_wave_load(Oef2SoundCue *o, int flags);
 
@@ -47,7 +47,7 @@ void ops_init_work(void);
 void func_206B608(void);
 void func_206A6B0(void);
 void op_init_draw(void);
-void func_002B22F8(s32, s32);
+void op_vram_clear(s32, s32);
 void TkSetDebugMenuStatus(s32);
 void func_002B4220(s32);
 void func_2069D88(void);
@@ -89,7 +89,7 @@ void op_init_ffx(void)
     if (g_OpRuntimeState.primary != 0) {
         g_OpRuntimeState.mirror = 0;
     }
-    func_002B22F8(0x3400, 0xC00);
+    op_vram_clear(0x3400, 0xC00);
     func_002EFD68(0x3F4CF27B);
     {
         u32 seed = 0xBFBFBFBFU;
@@ -186,7 +186,7 @@ void ops_init_work(void)
     op_view_screen_set();
     op_oef2_tex_clut_init();
     op_oef2_sound_init();
-    func_00293E08();
+    op_fog_param_init();
     name = (char *)Sg_GetUserName();
     g_OpRuntimeState.userNameMatch = 0;
     if (name != 0) {
@@ -516,7 +516,7 @@ int opd_heap_seg_size_sum(u8 *p)
     return total;
 }
 
-void func_00293D48(int a, int b) {
+void op_heap_display_set_heap(int a, int b) {
     if (g_OpDebugMode != 0) {
         func_206C3B8(b);
         func_206C440(a, b);
@@ -541,7 +541,7 @@ void func_00293DE8(void) {
     }
 }
 
-void func_00293E08(void)
+void op_fog_param_init(void)
 {
     V6Env *e = &g_OpFogParam;
     int unused[4]; /* DEBT(PADDING): the original reserves a 16-byte frame */
@@ -569,7 +569,7 @@ void op_fog_param_set(void)
     e->col[0] = rgb[0];
     e->col[1] = rgb[1];
     e->col[2] = rgb[2];
-    func_00173828(&e->f4, &e->f8, &e->fC);
+    yiGetFogParam(&e->f4, &e->f8, &e->fC);
     e->f1C = 255.0f;
     e->f18 = -e->f4;
     e->f14 = 255.0f - e->fC;

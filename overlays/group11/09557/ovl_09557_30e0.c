@@ -54,7 +54,7 @@ void func_01B030E0(u8 *s0, void *s3, u8 *s2) {
         func_01B096A0(p);
     }
 
-    func_002DD0B0(s0 + 0x190, s3);
+    sceVu0CopyVector(s0 + 0x190, s3);
     *(float *)(s0 + 0x194) -= 0.4f;
 
     {

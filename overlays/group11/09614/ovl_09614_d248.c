@@ -82,7 +82,7 @@ extern ResourceNode D_01B0AB50[6];
 extern void Ch_MotionSetHokan(struct Chr *, s32);
 extern s32 MsEffectCheckMotion(s32);
 extern void op_et_bindeff(struct Chr *);
-extern int func_002D0570(s32);
+extern int op_oef2_tex_clut_cue_check(s32);
 
 extern void func_01B0F038(EffectInitMessage_09614 *);
 extern void func_01B0F0A0(void *);
@@ -325,7 +325,7 @@ void ovl_09614_d248(EffectControllerArg *arg)
 retry:
     switch (s->state) {
     case 0:
-        func_0014D3F0(7, 0, op_oef2_a_get(D_01B00960, 5, 0));
+        TkSetVibrateStream(7, 0, op_oef2_a_get(D_01B00960, 5, 0));
         {
             SceneTranslationInit *init;
             SceneTranslationInit *message = &m60.h.translation;
@@ -463,9 +463,9 @@ retry:
                 vec40[1] = 0.0f;
                 vec40[2] = 0.0f;
                 vec40[3] = 1.0f;
-                func_002DD0C0(mat00, p5600->matrix);
-                func_002DD0B0(mat00[3], D_01B00CC0);
-                func_002DCE08(vec40, mat00, vec40);
+                sceVu0CopyMatrix(mat00, p5600->matrix);
+                sceVu0CopyVector(mat00[3], D_01B00CC0);
+                sceVu0ApplyMatrix(vec40, mat00, vec40);
                 p4dc0->vector[0] += vec40[0];
                 p4dc0->vector[2] += vec40[2];
                 m60.h.vectorNode.object = p4df0;
@@ -861,7 +861,7 @@ retry:
         goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
 
     case 40:
-        if (func_002D0570(2) == 0) {
+        if (op_oef2_tex_clut_cue_check(2) == 0) {
             s->state++;
             goto retry; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
@@ -978,7 +978,7 @@ retry:
             asm("" :  : "r"(r_4));
             vec40[3] = w;
             vec40[0] = 0.0f;
-            func_002DCE08((float *)r_4, matrix, vec40);
+            sceVu0ApplyMatrix((float *)r_4, matrix, vec40);
             vec40[1] -= 50.0f;
             m60.h.p.p0 = p4af0;
             m60.h.p.p4 = NULL;
@@ -996,7 +996,7 @@ retry:
             command->w1.p0 = (AnimationNode *)r_3;
             command->w1.w4 = 1;
             func_01B1B160(command);
-            func_001CE050(D_01B00B84, 0xB1);
+            MsEffectSetMotion(D_01B00B84, 0xB1);
             s->state++;
         }
         break;
@@ -1109,7 +1109,7 @@ retry:
         break;
 
     case 90:
-        func_0014D3F0(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
+        TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00960, 5, 0));
         D_01B0ACA8.state = 900;
         s->state++;
         break;
@@ -1135,7 +1135,7 @@ retry:
         vec40[1] = 0.0f;
         vec40[2] = 30.0f;
         vec40[3] = 1.0f;
-        func_002DCE08(vec40, p5600->matrix, vec40);
+        sceVu0ApplyMatrix(vec40, p5600->matrix, vec40);
         {
             MsgU *msg = &m60.h;
             m60.h.p.p0 = p4af0;
@@ -1165,7 +1165,7 @@ retry:
             ((SceneVectorNode *)r_2)->vector[2] = z;
             ((SceneVectorNode *)r_2)->vector[3] = 1.0f;
             rotation->angles[0] = 0;
-            func_001CE050(actor, 0xB3);
+            MsEffectSetMotion(actor, 0xB3);
         }
         {
             r_5 = (u32)p4b90;

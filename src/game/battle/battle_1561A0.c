@@ -31,7 +31,7 @@ int Native_607e_camFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
     int v1;
 
     v1 = MsAtelGetCamera(a, 0, 0);
-    MsCameraSetDepthMaskMode(v1, AtelPopStackInteger(a, ctx));
+    MsCameraSetFocusEnable(v1, AtelPopStackInteger(a, ctx));
     return v1;
 }
 
@@ -42,7 +42,7 @@ int Native_607f_camSetFocus(Actor *a, AtelOpState *op, ScriptCtx *ctx)
 
     v1 = MsAtelGetCamera(a, 0, 0);
     v2 = AtelPopStackInteger(a, ctx);
-    func_001A8340(v1, AtelPopStackInteger(a, ctx), v2);
+    MsCameraSetFocus(v1, AtelPopStackInteger(a, ctx), v2);
     return v1;
 }
 

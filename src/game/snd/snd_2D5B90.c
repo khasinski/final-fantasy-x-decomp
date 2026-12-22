@@ -104,11 +104,11 @@ s32 SndSqsShoutStreamingPlayState(void) {
 }
 
 s32 func_002D5E48(int v) {
-    return func_002524B8(v);
+    return iMusicPlayStatus(v);
 }
 
 s32 func_002D5E68(int v) {
-    return func_00252AE8(v);
+    return SqsSePlayStatus(v);
 }
 
 s32 func_002D5E88(void) {
@@ -119,7 +119,7 @@ s32 func_002D5E98(void) {
     return D_0078BA1C;
 }
 
-s32 func_002D5EA8(s32 wait) {
+s32 SndSyncStandby(s32 wait) {
     s32 v;
 
     for (;;) {
@@ -372,7 +372,7 @@ void SndStatusUpdate(void)
     s32 s2 = SndSqsVagStreamingPlayState();
     s32 s0 = SndSqsShoutStreamingPlayState();
 
-    D_0078BA1C |= func_002D5EA8(0);
+    D_0078BA1C |= SndSyncStandby(0);
     g_SndShoutStreamBusy |= s0;
     g_SndVagStreamBusy |= s2;
     g_SndStreamBusyFlags |= g_SndVagStreamBusy | g_SndShoutStreamBusy;
@@ -404,7 +404,7 @@ void TkSndUpdate2(void) {
     }
 }
 
-s32 func_002D6688(s32 a) {
+s32 TkSndUpdateIfSyncVChanged(s32 a) {
     s32 cur = TkGetSyncVCounter();
 
     if (a == 0) {

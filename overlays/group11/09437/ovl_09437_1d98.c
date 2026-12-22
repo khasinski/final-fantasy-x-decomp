@@ -18,7 +18,7 @@ void func_01B01D98(void)
 
     func_01B03AC8(-1, s1 + 0x1C10, 0);
     *(float *)(s1 + 0x1F10) = func_01B039A0(-1);
-    s0 = func_001E4E30();
+    s0 = MsEffectChrGetLoveLoveMax();
     if (s0 >= 0) {
         s32 v;
         *(s32 *)(s1 + 0x1F18) = s0;

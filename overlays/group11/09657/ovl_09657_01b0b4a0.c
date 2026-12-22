@@ -292,13 +292,13 @@ retry:
                 m50.v.v10[1] = 0.0f;
                 m50.v.v10[2] = 0.0f;
                 m50.v.v10[3] = 0.0f;
-                func_001B6790(D_01B00918, s4->vec30);
-                func_002DD0B0(s4->vec40, &targets->center.v);
-                if (func_001AF358() == 0x01590000) {
+                MsGetChrPos(D_01B00918, s4->vec30);
+                sceVu0CopyVector(s4->vec40, &targets->center.v);
+                if (MsGetBattleScene() == 0x01590000) {
                     m50.v.v10[2] += 80.0f;
-                    func_002DD020(m->v.v0, s4->vec30, m50.v.v10);
+                    sceVu0AddVector(m->v.v0, s4->vec30, m50.v.v10);
                     MsSetChrPos(D_01B00918, m->v.v0);
-                    func_002DD020(&targets->center.v, &targets->center.v, m50.v.v10);
+                    sceVu0AddVector(&targets->center.v, &targets->center.v, m50.v.v10);
                 }
             }
             s4->state = 10;
@@ -336,8 +336,8 @@ retry:
             m50.linkedInit.source = p71a0;
             m50.linkedInit.link = p51f0;
             func_01B0EDD8(&m->linkedInit);
-            func_00282060(p0d80, 1, 96);
-            func_00282060(p1fe0, 4, 64);
+            KeThResHd_Init(p0d80, 1, 96);
+            KeThResHd_Init(p1fe0, 4, 64);
 
             m->particle.node = p5130;
             m50.particle.p4C = p5240;
@@ -505,7 +505,7 @@ retry:
             ((ScaleNodeInit *)&m50)->node = p72f0;
             p6f50->target.r = 255.0f;
             func_01B14848(&m->scaleInit);
-            func_002DD0B0(&p72f0->v.x, &p7150->node.v);
+            sceVu0CopyVector(&p72f0->v.x, &p7150->node.v);
             m->scaleInit.parent = D_01B00D00;
             m->scaleInit.node = p7320;
             func_01B14848(&m->scaleInit);
@@ -632,7 +632,7 @@ retry:
             s4->state = 51;
             /* fallthrough */
         case 51: {
-            func_0014D3F0(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
+            TkSetVibrateStream(7, 1, op_oef2_a_get(D_01B00848, 5, 0));
             p7290->v.x = 1.0f;
             p7290->v.y = 1.0f;
             p7290->v.z = 1.0f;
@@ -728,7 +728,7 @@ retry:
             p73e0->v.x = 1.0f;
             p73e0->v.y = 1.0f;
             p73e0->v.z = 1.0f;
-            func_002DD0B0(&p7380->v.x, p5290->position);
+            sceVu0CopyVector(&p7380->v.x, p5290->position);
             p7bc0->position = p7380;
             m84 = p8fd0;
             func_01B19090(&m84);
@@ -792,7 +792,7 @@ retry:
         case 64:
             if (s4->stateFrames >= 58) {
                 MsSetChrPos(D_01B00918, s4->vec30);
-                func_002DD0B0(&targets->center.v, s4->vec40);
+                sceVu0CopyVector(&targets->center.v, s4->vec40);
                 m88 = p8ed0;
                 func_01B19198(&m88);
                 m8C = p8ed0;
@@ -858,7 +858,7 @@ retry:
                 m->color.step = r_f2;
                 m->color.repetitions = 1;
                 func_01B0F9B0(&m->color);
-                func_001C5E90(D_01B00908, -5, 0);
+                MsSetDamage(D_01B00908, -5, 0);
                 p6d50->factors[2] = 1.0f;
                 p6d50->factors[1] = 1.0f;
                 p6d50->factors[0] = 1.0f;

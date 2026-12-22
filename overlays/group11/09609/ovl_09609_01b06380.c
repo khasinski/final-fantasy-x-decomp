@@ -20,7 +20,7 @@ extern void func_01B09E40(P8PppMgr *, void *, void *, s32);
 extern void func_01B0D8B0(void *, s32);
 
 void func_01B06380(void) {
-    func_002B4980(&D_01C03DD0);
+    op_oef2_set2(&D_01C03DD0);
     func_01B08C70(&D_01C03DD0, 0, 0x16);
 }
 

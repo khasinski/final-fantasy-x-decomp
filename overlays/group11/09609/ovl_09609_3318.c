@@ -113,7 +113,7 @@ void func_01B03318(Reel3318 *r, s32 x, s32 y) {
     p->d[1] = 0xEULL;
     p++;
 
-    p->d[0] = D_006F2CE0[10];
+    p->d[0] = g_GsEnvInitPacket[10];
     p->d[1] = 0x40ULL;
 
     sceDmaSend(ch, (void *)0xF0000000U);

@@ -26,7 +26,7 @@ void func_01B0A370(register EgoIter *it)
     m1.cur = &obj->frame->node;
     m1.mark = it->mark;
     m1.cur->klass->methods[EGO_NODE_VISIT].visit(&m1);
-    func_002DCE08(&pos, obj->frame->mA0, &obj->pos->v);
+    sceVu0ApplyMatrix(&pos, obj->frame->mA0, &obj->pos->v);
     if (obj->flags & 1) {
         if (--obj->delay == -1) {
             if (obj->flags & 2) {

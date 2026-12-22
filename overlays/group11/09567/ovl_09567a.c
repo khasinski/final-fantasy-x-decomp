@@ -17,7 +17,7 @@ extern void *D_01B00DE4;
 extern void *D_01B00DE0;
 extern char D_01B01D10[];
 struct Chr;
-void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 extern int D_01B00760[];
 void Sg_PLightAllocate(int);
 void Sg_PLightDefine(int idx, float x, float y, float z, float w, int a, int b, int c, int d);
@@ -37,9 +37,9 @@ void func_01B00FC0(Slot80 *p)
 {
     int index = p - D_01B00860;
     int i;
-    D_006A3924 = &D_01B007B0;
+    g_PppCurrentHeapMgr = &D_01B007B0;
     _pppStartPart(p, 0x1000, D_01B007A8->parts[0], 1);
-    func_00107428(D_01B00DE4, D_01B00760[index], 0, (struct Vec4 *)&p->pose.position.x);
+    Ch_ElemGetPos(D_01B00DE4, D_01B00760[index], 0, (struct Vec4 *)&p->pose.position.x);
     p->pose.angles[0] = 0;
     p->pose.angles[1] = 0;
     p->pose.angles[2] = 0;
@@ -59,17 +59,17 @@ void func_01B00FC0(Slot80 *p)
 int func_01B01148(Slot80 *p)
 {
     int index = p - D_01B00860;
-    func_00107428(D_01B00DE4, D_01B00760[index], 0, (struct Vec4 *)&p->pose.position.x);
+    Ch_ElemGetPos(D_01B00DE4, D_01B00760[index], 0, (struct Vec4 *)&p->pose.position.x);
     pppSetMatrix(p);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B007B0;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B007B0;
     return _pppRunPart(p, PARTICLE_STEP_CALLBACKS) == 0;
 }
 int func_01B01208(Slot80 *p)
 {
     func_01B019A0(D_01B01D10, D_01B00DE8);
-    D_006A3924 = &D_01B007B0;
+    g_PppCurrentHeapMgr = &D_01B007B0;
     _pppAllFreePObject(p);
     return 1;
 }
@@ -77,7 +77,7 @@ int func_01B01208(Slot80 *p)
 void func_01B01258(Slot80 *p)
 {
     float s;
-    D_006A3924 = &D_01B007B0;
+    g_PppCurrentHeapMgr = &D_01B007B0;
     _pppStartPart(p, 0x1000, D_01B007A8->parts[1], 1);
     p->pose.position.x = 19.899818f;
     p->pose.position.y = -12.19992f;
@@ -94,5 +94,5 @@ void func_01B01258(Slot80 *p)
     p->pose.scale[3] = 1.0f;
     Sg_PLightAllocate(1);
     Sg_PLightDefine(0, 19.899818f, -12.19992f, 49.39981f, 1000.0f, 0xFF, 0, 0, 0);
-    func_0010DC38(D_01B00DE0, 1);
+    Ch_PLightSetEnable(D_01B00DE0, 1);
 }

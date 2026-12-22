@@ -22,7 +22,7 @@ void ovl_09476_16c8(Ovl09476Obj *s1)
     Ovl09476Obj *s0 = func_01B08708();
 
     if (s0 != 0) {
-        float r = (func_002B3DF8(1.0f) + 0.5f) * 0.02f;
+        float r = (op_random_p(1.0f) + 0.5f) * 0.02f;
         func_01B04790(D_01B087A0, s0, 4, 0, r, 0, 0);
         {
             u_long128 *dst = (u_long128 *)&s0->fD0;

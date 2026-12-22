@@ -33,7 +33,7 @@ void func_01B01CA0(void) {
     Item1CA0_09436_1ca0 *it;
     s32 i;
 
-    func_002DD128(mat);
+    sceVu0UnitMatrix(mat);
     func_01B064F8(mat, 0.06f);
 
     it = (Item1CA0_09436_1ca0 *)(s + 0x1220);
@@ -50,7 +50,7 @@ void func_01B01CA0(void) {
             func_01B06B70(it->unk170, mat, vec);
             if (it->unk3A0 == 0) {
                 u8 *obj = it->unk40;
-                func_01B05548(D_01B09290, obj, 1, 0, 0, 0, (func_002B3DB0(0.5f) + 1.0f) * 0.3f);
+                func_01B05548(D_01B09290, obj, 1, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
                 *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
                 copy_vec(it->unk40 + 0xD0, it->p30);
                 *(float *)(obj + 0xD4) -= 0.5f;

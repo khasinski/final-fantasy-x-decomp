@@ -22,14 +22,14 @@ typedef struct {
 } Particle_09525;
 
 extern Particle_09525 *func_01B02D80(void);
-extern unsigned short func_0010B948(void *);
+extern unsigned short Ch_GetNbElem(void *);
 struct Chr;
 struct Vec4;
-extern void func_00107428(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
+extern void Ch_ElemGetPos(struct Chr *chr, int bone, struct Vec4 *in, struct Vec4 *out);
 
 void func_01B02DB8(void *model, int count, float bias, float scale)
 {
-    int points = func_0010B948(model);
+    int points = Ch_GetNbElem(model);
     int end = -1;
     int life = 8;
     float one = 1.0f;
@@ -45,7 +45,7 @@ void func_01B02DB8(void *model, int count, float bias, float scale)
         p->lifetime = life;
         p->age = 0;
         p->frame = 0;
-        func_00107428(model, (int)(points * random_unit()), 0, (struct Vec4 *)p->pos);
+        Ch_ElemGetPos(model, (int)(points * random_unit()), 0, (struct Vec4 *)p->pos);
         p->pos[3] = one;
         p->rate = (random_unit() + one) * rate;
         p->vel[0] = (random_unit() + bias) * scale;

@@ -2,7 +2,7 @@
 
 #include "ovl_resident.h"
 #include "vu0.h"
-extern int func_001B6BB0(int, P8Point *);
+extern int MsSetChrPos(int, P8Point *);
 
 extern int func_01B00DF8(int);
 extern int func_01B02AE8(P8Motion *);
@@ -27,10 +27,10 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
     P8Task *t;
 
     id = func_01B00DF8(a1);
-    func_001B6790(id, (float *)&v00);
+    MsGetChrPos(id, (float *)&v00);
     copy_vec(&a0->origin, &v00);
     copy_vec(&a0->destination, a2);
-    func_002DD038(&v10, a2, &v00);
+    sceVu0SubVector(&v10, a2, &v00);
 
     {
         float z = 0.0f;
@@ -39,9 +39,9 @@ void ovl_09355_4cf0(P8CharacterPath *a0, int a1, P8Point *a2, int a3, float f12,
         a0->control[0].x = z;
     }
     copy_vec(&a0->control[4], &v10);
-    func_002DD068(&a0->control[1], &v10, f12);
-    func_002DD068(&a0->control[2], &v10, f13);
-    func_002DD068(&a0->control[3], &v10, f14);
+    sceVu0ScaleVector(&a0->control[1], &v10, f12);
+    sceVu0ScaleVector(&a0->control[2], &v10, f13);
+    sceVu0ScaleVector(&a0->control[3], &v10, f14);
 
     for (i = 4; i >= 0; i--) {
         a0->control[i].w = 1.0f;
@@ -82,12 +82,12 @@ void ovl_09355_4e78(P8Task *a0)
         pos.x = func_01B044E0(s0->control[0].x, s0->control[1].x, s0->control[2].x, s0->control[3].x, s0->control[4].x, t);
         pos.y = func_01B044E0(s0->control[0].y, s0->control[1].y, s0->control[2].y, s0->control[3].y, s0->control[4].y, t);
         pos.z = func_01B044E0(s0->control[0].z, s0->control[1].z, s0->control[2].z, s0->control[3].z, s0->control[4].z, t);
-        func_002DD020(&pos, &s0->origin, &pos);
+        sceVu0AddVector(&pos, &s0->origin, &pos);
     } else {
         copy_vec(&pos, &s0->destination);
     }
 
-    func_001B6BB0(s0->characterId, &pos);
+    MsSetChrPos(s0->characterId, &pos);
 
     if (s0->remaining >= 0) {
         if (s0->onStep != 0) {

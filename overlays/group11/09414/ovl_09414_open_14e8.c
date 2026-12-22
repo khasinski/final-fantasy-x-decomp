@@ -16,8 +16,8 @@ extern int func_01B01EB0(char *, ...);
 int func_01B014E8(void)
 {
     func_01B01EB0(D_01B02B38, D_01B00458);
-    D_006A3924 = &D_01B00478;
-    func_00267658(&D_01B00530, 0x1000, D_01B00474->parts[0], 1);
+    g_PppCurrentHeapMgr = &D_01B00478;
+    _pppStartPart(&D_01B00530, 0x1000, D_01B00474->parts[0], 1);
     {
         float f1;
         float f0;
@@ -73,13 +73,13 @@ int func_01B014E8(void)
 
 int func_01B015D8(void)
 {
-    D_006A3924 = &D_01B00478;
-    func_001AACA0(&D_006A3A70);
-    func_001A9EE0(&D_006A3970);
+    g_PppCurrentHeapMgr = &D_01B00478;
+    MsCopyScreenMatrix(&g_pppScreenMatrix);
+    MsCopyCameraMatrix(&g_pppCameraMatrix);
     func_002675B0(&D_01B00530);
-    func_002DCE38(&D_006A39B0, &D_006A3970, &D_006A3930);
-    func_002DCE38(&D_006A3AB0, &D_006A3A70, &D_006A39B0);
-    D_006A3924 = &D_01B00478;
+    sceVu0MulMatrix(&g_pppWorldViewMatrix, &g_pppCameraMatrix, &g_pppWorldMatrix);
+    sceVu0MulMatrix(&g_pppWorldScreenMatrix, &g_pppScreenMatrix, &g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00478;
     func_00267FA0(&D_01B00530, PARTICLE_STEP_CALLBACKS);
     return 1;
 }

@@ -4,9 +4,9 @@
 
 void opus_rt_m_chara(void *dst, int id, float scale, void *a2, void *a3, int live);
 void *opps_mdc_init(void *ctx, void *th, void *obj300, void *sub, int id);
-void func_002B0DC8(void *ctx, void *th, void *obj300, void *sub, s16 *pc);
+void opps_mdc_point4_init(void *ctx, void *th, void *obj300, void *sub, s16 *pc);
 void *opus_local_get(void *th, void *sub);
-void func_002B56D8(void *dst, void *a, void *b);
+void op_mul_m(void *dst, void *a, void *b);
 void *opus_no_get(void *obj300, void *sub, short id);
 void func_01B02F68(void *a0, void *a1, void *a2, void *a3);
 void func_01B03078(void *p00, void *ctx, void *sub, void *other, void *pD0);
@@ -110,16 +110,16 @@ s16 *func_01B02C28(F2bTh *th, s16 *pc)
         ctx->p2C = m00;
         ctx->p28 = m40;
         ctx->p24 = m80;
-        func_002B0DC8(ctx, th, obj, sub, pc + 2);
+        opps_mdc_point4_init(ctx, th, obj, sub, pc + 2);
         part = ((F2bModel *)a)->parts;
         {
             void *local = opus_local_get(th, sub);
-            func_002B56D8(m40_p, th->m2C0, local);
+            op_mul_m(m40_p, th->m2C0, local);
         }
         other = opus_no_get(obj, sub, pc[1]);
         for (i = ((F2bModel *)a)->count; i > 0; i--, part++) {
-            func_002B56D8(m00, m80_p, part->m04);
-            func_002B56D8(mC0_p, m40_p, m00);
+            op_mul_m(m00, m80_p, part->m04);
+            op_mul_m(mC0_p, m40_p, m00);
             func_01B03078(part->p00, ctx, sub, other, vD0);
         }
         pc += 7;

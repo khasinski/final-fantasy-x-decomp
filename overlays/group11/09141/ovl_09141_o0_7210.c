@@ -18,7 +18,7 @@ typedef struct {
 } Ovl9141Arg7210;
 
 extern void func_01B074F0(Ovl9141Arg7210 *arg);
-extern void func_001B6898(u8 idx, float *v);
+extern void MsGetChrCenterPos(u8 idx, float *v);
 
 void func_01B07210(register Ovl9141Arg7210 *arg)
 {
@@ -30,9 +30,9 @@ void func_01B07210(register Ovl9141Arg7210 *arg)
     }
     d = arg->p;
     if ((u8)(d->b31 & 1) != 0) {
-        func_001B6898(d->b30, d->v20);
+        MsGetChrCenterPos(d->b30, d->v20);
     } else {
-        func_001B6790(d->b30, d->v20);
+        MsGetChrPos(d->b30, d->v20);
     }
     arg->p->f2C = 1.0f;
 }

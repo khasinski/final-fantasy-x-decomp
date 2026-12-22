@@ -23,7 +23,7 @@ void func_01B0AAF0(void *a0, void *a1, void *a2);
 float func_01B0AC98(void *a0, void *a1);
 void func_01B066E8(void);
 void *func_01B06578(void);
-float func_002B3DB0(float f);
+float op_random(float f);
 
 void func_01B05938(void)
 {
@@ -163,12 +163,12 @@ void func_01B05DC0(void)
         case 1:
             v3[0] = 40.0f;
             v3[1] = 10.0f;
-            v3[2] = func_002B3DB0(15.0f);
+            v3[2] = op_random(15.0f);
             break;
         case 2:
             v3[0] = -40.0f;
             v3[1] = 10.0f;
-            v3[2] = func_002B3DB0(15.0f);
+            v3[2] = op_random(15.0f);
             break;
         }
         func_01B0ABF8(v2, sub->end, v3);

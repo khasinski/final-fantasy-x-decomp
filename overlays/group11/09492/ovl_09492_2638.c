@@ -5,6 +5,6 @@ void func_01B02638(void)
 {
     TargetScene *w = D_01B09098;
 
-    func_00297CE8(w->character);
+    op_et_weapon_afterimage_fade(w->character);
     w->character = -1;
 }

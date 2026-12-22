@@ -68,9 +68,9 @@ typedef struct Ovl09114Ctx1280_09114_11280 {
 
 
 extern void func_01B118E0(void *dst, void *m1, void *m2);
-extern void func_001A7840(s32 cam, s32 idx, float *v);
-extern void func_001A8128(s32 cam, float v);
-extern void func_001AAC30(int a, float x, float y);
+extern void MsCameraSetRect(s32 cam, s32 idx, float *v);
+extern void MsCameraSetRoll(s32 cam, float v);
+extern void MsScreenOffsetID(int a, float x, float y);
 
 static inline void make_rot_zxy(void *dst, s32 *rot) {
     float m0[4][4];
@@ -78,8 +78,8 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
     float s;
     float c;
 
-    s = D_004F4610[(s32)(rot[2] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[2] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[2] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = c;
     m0[0][1] = s;
@@ -98,8 +98,8 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
     m0[3][2] = 0.0f;
     m0[3][3] = 1.0f;
 
-    s = D_004F4610[(s32)(rot[0] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[0] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[0] + 0x4000) & 0xFFFF) >> 4];
 
     m1[0][0] = 1.0f;
     m1[0][1] = 0.0f;
@@ -120,8 +120,8 @@ static inline void make_rot_zxy(void *dst, s32 *rot) {
 
     func_01B118E0(m1, m1, m0);
 
-    s = D_004F4610[(s32)(rot[1] & 0xFFFF) >> 4];
-    c = D_004F4610[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
+    s = eff_sin_t[(s32)(rot[1] & 0xFFFF) >> 4];
+    c = eff_sin_t[(s32)((rot[1] + 0x4000) & 0xFFFF) >> 4];
 
     m0[0][0] = c;
     m0[0][1] = 0.0f;
@@ -211,9 +211,9 @@ void func_01B11280(Ovl09114Ctx1280_09114_11280 *ctx) {
             if (node->unk120 < 0.0f) {
                 node->unk120 = 0.0f;
             }
-            func_002DD068(m0[0], node->unk110, node->unk120 / node->unk124);
+            sceVu0ScaleVector(m0[0], node->unk110, node->unk120 / node->unk124);
             base = node->vec20;
-            func_002DD038(base, node->unk100, m0[0]);
+            sceVu0SubVector(base, node->unk100, m0[0]);
             node->vec20[3] = 1.0f;
             break;
         default:
@@ -309,10 +309,10 @@ void func_01B11280(Ovl09114Ctx1280_09114_11280 *ctx) {
             }
         }
 
-        func_001A7840(node->unk134, 1, node->vec40);
-        func_001A7840(node->unk134, 0, base);
-        func_001A8128(node->unk134, node->unk7C);
-        func_001AAC30(node->unk134, node->unkB0, node->unkB4);
-        func_001A81E8(node->unk134, node->unk68);
+        MsCameraSetRect(node->unk134, 1, node->vec40);
+        MsCameraSetRect(node->unk134, 0, base);
+        MsCameraSetRoll(node->unk134, node->unk7C);
+        MsScreenOffsetID(node->unk134, node->unkB0, node->unkB4);
+        MsCameraSetScrDpt(node->unk134, node->unk68);
     }
 }

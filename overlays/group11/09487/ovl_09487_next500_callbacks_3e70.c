@@ -3,7 +3,7 @@
 void _pppAllFreePObject(void *);
 int func_01B03E70(void *p)
 {
-    D_006A3924 = D_01B007D8;
+    g_PppCurrentHeapMgr = D_01B007D8;
     _pppAllFreePObject(p);
     return 1;
 }

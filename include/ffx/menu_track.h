@@ -192,7 +192,7 @@ int TOMkpPlainDrawRegs(void); /* DEBT(TYPE): defined void in c_1F1408, hands bac
 
 void MsGetChrTargetPos(int id, s32 *a, s32 *b); /* DEBT(TYPE): defined with a u8 id in c_1B6B40 */
 void TOMkpSetEnvWindowSheet(void);
-void func_001FE7F8(int kind, int x, int y);
+void TOMakePktShapeCursor(int kind, int x, int y);
 
 void TOMkpSetEnvSubFont(void);
 

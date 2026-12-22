@@ -22,7 +22,7 @@ static __inline__ void start_part(HeapMgr *env, Slot80 *p, HeapMgr **envslot)
 
 int func_01B00CC8(Slot80 *p)
 {
-    start_part(&D_01B00768, p, &D_006A3924);
+    start_part(&D_01B00768, p, &g_PppCurrentHeapMgr);
     Ch_OptposGet((struct Chr *)D_01B008B0, 0x10, &p->pose.position.x);
     {
         /* DEBT(REG): keep the character handle in a0 during the transform writes. */

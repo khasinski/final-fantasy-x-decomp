@@ -39,6 +39,6 @@ void func_01B014A0(void *a0, void *a1, float *a2)
     p->vel[0] = D_530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->vel[1] = D_530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
     p->vel[2] = D_530 * ((((float)(func_002EFD78() & 0x7FFF) / 32767.0f) - 0.5f) * 2.0f);
-    p->rot = func_002D56C0(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
+    p->rot = TkDegtoRad(((float)(func_002EFD78() & 0x7FFF) / 32767.0f) * 360.0f);
     p->scale = D_520 * 0.899999976f + (D_520 * 0.100000001f) * ((float)(func_002EFD78() & 0x7FFF) / 32767.0f);
 }

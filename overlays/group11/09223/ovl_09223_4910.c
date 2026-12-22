@@ -81,7 +81,7 @@ void func_01B04910(Sub4910 *a0) {
             a1 += 0xA80;
             vec[2] = f1;
             vec[0] = 0.0f;
-            func_002DCE08(a0_, a1, a2_);
+            sceVu0ApplyMatrix(a0_, a1, a2_);
         }
 
         arg.p.a = s4;
@@ -142,6 +142,6 @@ void func_01B04910(Sub4910 *a0) {
         }
     }
 
-    func_002DD0B0(&a0->unk9E0, D_01B00B50);
+    sceVu0CopyVector(&a0->unk9E0, D_01B00B50);
     a0->unk9E4 -= D_01B00BD4 * 10.0f;
 }

@@ -48,7 +48,7 @@ void ovl_09062_0fe0(ParticleProjectile *obj)
         }
         func_01B043A0(g_mgr_6540, sub, 7, 0, 0, cb, base->impactScale);
     }
-    func_002DD0B0(sub->trans.f, obj->target);
+    sceVu0CopyVector(sub->trans.f, obj->target);
     ang = obj->object.rot.v.y + 3.1415927f;
     if (ang > 3.1415927f) {
         ang -= 6.2831855f;
@@ -62,21 +62,21 @@ void ovl_09062_0fe0(ParticleProjectile *obj)
     }
 
     s = &g_ptr_612c[obj->index];
-    s->rot[0] = func_002B3DB0(0.8f);
-    s->rot[1] = func_002B3DB0(0.8f);
-    s->rot[2] = func_002B3DB0(0.8f);
+    s->rot[0] = op_random(0.8f);
+    s->rot[1] = op_random(0.8f);
+    s->rot[2] = op_random(0.8f);
     s->rot[3] = 0.0f;
 
-    func_002DD128(mat);
-    func_002DD318(mat, mat, func_002B3DB0(3.1415927f));
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixY(mat, mat, op_random(3.1415927f));
     vec[0] = 0.0f;
     vec[1] = 0.0f;
-    vec[2] = func_002B3DF8(1.5f) + 0.5f;
+    vec[2] = op_random_p(1.5f) + 0.5f;
     vec[3] = 1.0f;
-    func_002DCE08(vec, mat, vec);
+    sceVu0ApplyMatrix(vec, mat, vec);
 
     s->vel[0] = vec[0];
-    s->vel[1] = -func_002B3DF8(1.8f);
+    s->vel[1] = -op_random_p(1.8f);
     s->vel[2] = vec[2];
     s->vel[3] = 0.0f;
 
@@ -86,7 +86,7 @@ void ovl_09062_0fe0(ParticleProjectile *obj)
     s->f2C = func_01B01ED0(0) - 1.0f;
     s->f30 = 0.95f;
     s->f34 = 0.6f;
-    s->f38 = func_002B3DF8(1.0f);
+    s->f38 = op_random_p(1.0f);
     s->w3C = 20;
     s->w40 = 0;
 }

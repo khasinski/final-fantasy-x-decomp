@@ -54,9 +54,9 @@ struct Chr;
 extern struct Chr *func_01B03518(int);
 extern void func_01B047C0(int, int);
 extern void func_01B04768(int, int);
-extern void func_00117A68(struct Chr *);
+extern void Ch_ClutCreate(struct Chr *);
 struct T6_PackBuf;
-extern void func_002A3BD8(struct Chr *chr, struct T6_PackBuf *buf);
+extern void op_chara_hsv_make(struct Chr *chr, struct T6_PackBuf *buf);
 
 void func_01B02530(P8Task *a0);
 void func_01B025B0(P8Task *);
@@ -142,7 +142,7 @@ void func_01B02618(void)
 void func_01B02678(void)
 {
     func_01B098F8(D_01B09E00->sub1190);
-    func_001178E0(func_01B03518(-1));
+    Ch_ClutDispose(func_01B03518(-1));
     func_01B047C0(-1, 0);
     func_01B04768(-1, 0);
 }
@@ -163,6 +163,6 @@ void func_01B02748(void)
 {
     struct Chr *s0 = func_01B03518(-1);
 
-    func_00117A68(s0);
-    func_002A3BD8(s0, (struct T6_PackBuf *)D_01B09E08);
+    Ch_ClutCreate(s0);
+    op_chara_hsv_make(s0, (struct T6_PackBuf *)D_01B09E08);
 }

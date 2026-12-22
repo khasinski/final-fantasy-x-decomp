@@ -53,7 +53,7 @@ void func_01B02328(void)
 
     s = D_01B0AB88;
     s->liftVelocity = 0.0f;
-    id = func_001AF358();
+    id = MsGetBattleScene();
     found = -1;
     i = 0;
     p = D_01B01008;

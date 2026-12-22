@@ -58,7 +58,7 @@ int yiHighestBit(int a) {
     return r;
 }
 
-void func_0017A398(void)
+void yiDrawCaptureThumbnail(void)
 {
     u32 pkt[0x40];
     u32 *p1, *p2, *p3, *p4, *p5, *p6, *p7, *p8, *p9, *p10;
@@ -143,7 +143,7 @@ int yiPrintf(const char *fmt, ...)
 __asm__(".text\n.space 0xC0");
 
 /* 8x8 ASCII bitmap font (64 glyphs x 8 bytes, embedded in .text). */
-const u8 func_0017A600[0x200] __attribute__((section(".text"), aligned(8))) = {
+const u8 g_YiAsciiFont8x8[0x200] __attribute__((section(".text"), aligned(8))) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /*   */
     0x1C, 0x1C, 0x1C, 0x18, 0x18, 0x00, 0x18, 0x00, /* ! */
     0x36, 0x36, 0x24, 0x00, 0x00, 0x00, 0x00, 0x00, /* " */

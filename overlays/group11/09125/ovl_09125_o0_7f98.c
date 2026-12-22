@@ -5,7 +5,7 @@
 
 void func_01B07F98(register void *out, register void *m0, register void *m1)
 {
-    func_00300280();
+    DIntr();
     __asm__ volatile(
         ".set noreorder\n\t"
         "lqc2 $vf31, 0(%2)\n\t"
@@ -38,5 +38,5 @@ void func_01B07F98(register void *out, register void *m0, register void *m1)
         "sqc2 $vf26, 48(%0)\n\t"
         ".set reorder"
         : : "r"(out), "r"(m0), "r"(m1) : "memory");
-    func_003002C8();
+    EIntr();
 }

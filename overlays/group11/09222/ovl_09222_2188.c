@@ -16,7 +16,7 @@ extern u8 D_01B009B0[];
 extern u8 D_01B00A80[];
 extern u8 D_01B00E18[];
 
-extern float func_00110180(void *);
+extern float Ch_GetJimen(void *);
 
 extern void func_01B082E0(void *);
 extern void func_01B09C10(void *);
@@ -92,7 +92,7 @@ void func_01B02188(u8 *s1)
         a2p = u.v0;
         u.v0[2] = f1;
         u.v0[0] = 0.0f;
-        func_002DCE08(a0p, a1p, a2p);
+        sceVu0ApplyMatrix(a0p, a1p, a2p);
     }
 
     {
@@ -223,9 +223,9 @@ void func_01B02188(u8 *s1)
         func_01B0AAA8(a0m);
     }
 
-    func_002DD0B0(p550, D_01B00A80);
+    sceVu0CopyVector(p550, D_01B00A80);
 
-    fval = func_00110180(func_001B4E58(D_01B00428));
+    fval = Ch_GetJimen(func_001B4E58(D_01B00428));
 
     {
         u8 *v0p = s1 + 0x500;

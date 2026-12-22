@@ -2,7 +2,7 @@
 #define OVL_09395_EXTERNS_H
 
 /* Shared extern declarations for overlay container 09395. */
-extern void *D_006A3924;
+extern void *g_PppCurrentHeapMgr;
 extern float D_01B00950;
 extern void *D_01B009C0;
 extern void *D_01B00E90;

@@ -11,8 +11,8 @@ extern P9Vm D_01B0DEF8;
 extern P8Motion D_01B0DF58;
 
 extern void func_001CDDD8(void *);
-extern int func_001E4640(s32);
-extern u8 *func_001E4680(void *, s32 *, s32, s32 *);
+extern int MsRestartMagicCamera(s32);
+extern u8 *MsGetTargetListWakka(void *, s32 *, s32, s32 *);
 extern void func_01B06980(void);
 extern int func_01B09098(P8Motion *);
 extern s32 func_01B09FF8(void *, void *);
@@ -37,7 +37,7 @@ void func_01B064F0(P8Task *arg0) {
     case 1:
         func_01B0AA00();
         if (func_01B0D640(&D_01B0DEF8) == 1) {
-            func_001E4640(func_01B073A8(-1));
+            MsRestartMagicCamera(func_01B073A8(-1));
             func_01B06720();
             work->state = 2;
         }
@@ -86,7 +86,7 @@ void func_01B06720(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        u8 *arr = func_001E4680(D_01B0DEA8, &cnt, i, &id);
+        u8 *arr = MsGetTargetListWakka(D_01B0DEA8, &cnt, i, &id);
         if (id != 0) {
             s32 j;
             slot->scriptIndex = id;

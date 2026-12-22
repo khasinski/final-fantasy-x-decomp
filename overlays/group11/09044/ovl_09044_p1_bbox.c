@@ -3,10 +3,10 @@
 #include "ffx/mdc_model.h"
 #include "vu0.h"
 
-/* Bounding-box helper linked into every p1 effect overlay: a byte-identical copy of resident func_002B7EA0
+/* Bounding-box helper linked into every p1 effect overlay: a byte-identical copy of resident op_md_list_bounds
  * (src/game/op/op_2B6B50.c). Keep the two in step. */
 
-void func_002B56D8(void *dst, void *a, void *b);
+void op_mul_m(void *dst, void *a, void *b);
 
 /* Transforms every vertex of every mesh of model and grows the box [min, max] (xyz) around them. */
 void func_01B02F68(MdcHdr *model, void *view, float *min, float *max)
@@ -37,7 +37,7 @@ next:
     mesh = (OmdH *)part->pkt;
     k = mesh->vc;
     v = (Vec4 *)(mesh->va + (int)mesh);
-    func_002B56D8(m, view, part->mat);
+    op_mul_m(m, view, part->mat);
     __asm__ volatile("lqc2     $vf28, 0x0(%0)\n"
                      "lqc2     $vf29, 0x10(%0)\n"
                      "lqc2     $vf30, 0x20(%0)\n"

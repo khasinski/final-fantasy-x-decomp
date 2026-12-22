@@ -25,10 +25,10 @@ struct Sprite {
 };
 
 extern Sprite D_01B18BA0[256];
-extern float D_006A3970[4][4], D_006A3A70[4][4];
-extern int D_006A3BC4;
-extern void *D_006A3BCC;
-extern void func_0026BEB0(void *, u32);
+extern float g_pppCameraMatrix[4][4], g_pppScreenMatrix[4][4];
+extern int g_pppUpdatePaused;
+extern void *g_pppPacketPtr;
+extern void pppGetRotMatrixZ(void *, u32);
 extern void func_01B049B8(void *, void *, float);
 extern void *op_shape_draw(void *, void *);
 
@@ -42,7 +42,7 @@ void func_01B06038(void)
     draw.flags08 = 0;
     draw.flags18 = 0;
     draw.matrix = draw.matrix1C = transformed;
-    func_002DD128(model);
+    sceVu0UnitMatrix(model);
     for (i = 256; i != 0; i--, sprite++) {
         if (sprite->shape) {
             Frame_09559 *frame;
@@ -50,12 +50,12 @@ void func_01B06038(void)
                 model[0][0] = model[1][1] = model[2][2] = sprite->scale;
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->position;
             } else {
-                func_0026BEB0(model, sprite->rotation);
+                pppGetRotMatrixZ(model, sprite->rotation);
                 func_01B049B8(model, model, sprite->scale);
                 *(u_long128 *)model[3] = *(u_long128 *)sprite->position;
-                VU0_ABM_MUL_MATRIX(model, D_006A3970, model);
+                VU0_ABM_MUL_MATRIX(model, g_pppCameraMatrix, model);
             }
-            VU0_ABM_MUL_MATRIX(transformed, D_006A3A70, model);
+            VU0_ABM_MUL_MATRIX(transformed, g_pppScreenMatrix, model);
             {
                 int index;
                 u32 color;
@@ -68,12 +68,12 @@ void func_01B06038(void)
                 draw.color = color;
                 shape = sprite->shape;
                 frame = (Frame_09559 *)(shape + (0x10 + index * 8));
-                packet = *(void **)&D_006A3BCC;
+                packet = *(void **)&g_pppPacketPtr;
                 offset = frame->offset;
                 draw.packet = packet;
-                D_006A3BCC = op_shape_draw(shape + offset, out);
+                g_pppPacketPtr = op_shape_draw(shape + offset, out);
             }
-            if (!D_006A3BC4) {
+            if (!g_pppUpdatePaused) {
                 sprite->update(sprite, frame);
             }
         }

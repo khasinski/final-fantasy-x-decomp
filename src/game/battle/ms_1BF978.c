@@ -436,15 +436,15 @@ int MsAddEquipment(SaveEquipment *src) {
     return 0;
 }
 
-int func_001C0618(int a, int b) {
+int MsCalcLevelFromAP(int a, int b) {
     int i = 0;
-    while (func_001C0680(a, i + 1) <= b) {
+    while (MsCalcLevelAP(a, i + 1) <= b) {
         i++;
     }
     return i;
 }
 
-int func_001C0680(int a, int x) {
+int MsCalcLevelAP(int a, int x) {
     BattlePlayerData *e = MsGetExcelData(a, g_MsPlayerDataTable, 0);
     int sq = x * x;
     return (x * e->apCubic + e->apQuadratic) * sq - e->apLinear;

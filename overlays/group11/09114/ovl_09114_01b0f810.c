@@ -81,7 +81,7 @@ void func_01B0F880(SNodeCtxF810 *ctx)
     }
 
     if (ctx->b04 & 1) {
-        func_00103788((int)ctx->node->p1C);
+        Ch_DrawMainSituation((int)ctx->node->p1C);
         __asm__(""); /* DEBT(ORDER): keep jal and the shared epilogue instead of a sibling jump. */
     }
 }

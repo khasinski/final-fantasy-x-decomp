@@ -31,10 +31,10 @@ typedef struct {
     s16 nnorms;
 } Mesh_09311;
 
-extern u64 D_006F2CE0[];
+extern u64 g_GsEnvInitPacket[];
 
-extern void *func_002DB6D8(s32);
-extern void func_002DBA28(void *, void *);
+extern void *sceDmaGetChan(s32);
+extern void sceDmaSend(void *, void *);
 extern void *Sg_GetDBuffDC(s32 *p);
 extern void func_01B00BE0(float *, float *, int, float *, float *);
 extern void func_01B03E40(float *, float *);
@@ -167,7 +167,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     int remaining;
 
     func_002DA610(0, 0);
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
 
     p = (Qword *)0x70000000;
     p->q = 0;
@@ -231,11 +231,11 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     p->d[1] = 0x3FULL;
     p++;
 
-    p->d[0] = D_006F2CE0[4];
+    p->d[0] = g_GsEnvInitPacket[4];
     p->d[1] = 0x4CULL;
     p++;
 
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 0x47ULL;
     p++;
 
@@ -260,7 +260,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     p++;
     p->d[0] = 1;
     p->d[1] = 0x45;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 
     alpha = (u64)fix << 32;
@@ -298,7 +298,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
         }
     }
 
-    ch = func_002DB6D8(2);
+    ch = sceDmaGetChan(2);
     cnt = 0;
     func_01B03E40(m00, m40);
     info = 0;
@@ -436,7 +436,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
                 p += 3;
                 if (++cnt >= 1) {
                     func_002DA610(0, 0);
-                    func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
+                    sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
                     cnt = 0;
                     info = (info + 1) & 1;
                     p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
@@ -452,7 +452,7 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
             pkt->w[0] = (cnt * 12) | 0x70000000;
             cnt = 0;
             func_002DA610(0, 0);
-            func_002DBA28(ch, (void *)((uptr)pkt | 0x80000000U));
+            sceDmaSend(ch, (void *)((uptr)pkt | 0x80000000U));
             info = (info + 1) & 1;
             p = info == 0 ? (Qword *)0x70000100 : (Qword *)0x70002100;
             pkt = p;
@@ -473,6 +473,6 @@ void func_01B00C48(Mesh_09311 *mesh, float *view, float *light, u32 fix, int mod
     p++;
     p->d[0] = 0;
     p->d[1] = 0x45;
-    func_002DBA28(ch, (void *)0xF0000000U);
+    sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);
 }

@@ -20,5 +20,5 @@ void SHARED_FN(void)
     } else if (b < -3.1415927f) {
         b += 6.2831855f;
     }
-    func_00110310(h, b);
+    Ch_SetDirF(h, b);
 }

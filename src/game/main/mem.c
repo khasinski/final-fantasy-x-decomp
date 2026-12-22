@@ -224,7 +224,7 @@ int Sg_MemGetSize(u8 *p)
     return (u8 *)((R0Blk *)p - 1)->end - p;
 }
 
-void func_0011BEF8(R0Blk *b, u32 v)
+void Sg_MemFill(R0Blk *b, u32 v)
 {
     int n = ((u32)b->end - (u32)b - sizeof(R0Blk)) >> 4;
     u32 *q = (u32 *)(b + 1);
@@ -571,7 +571,7 @@ alloc_found:
     }
 }
 
-s32 func_0011C6E0(s32 a, s32 b, s32 c, s32 d) {
+s32 Sg_MemRealloc(s32 a, s32 b, s32 c, s32 d) {
     R0Blk *end;
     u32 aligned_sz;
     u32 cur_sz;
@@ -596,11 +596,11 @@ s32 func_0011C6E0(s32 a, s32 b, s32 c, s32 d) {
     }
     new_ptr = Sg_MemGet(0, a, hdr->flags & 0xF, (s32)aligned_sz, 0);
     func_002EEF1C(new_ptr, (void *)c, (s32)cur_sz);
-    func_0011CA28((void *)c, hdr->flags & 0xF);
+    Sg_MemFree((void *)c, hdr->flags & 0xF);
     return (s32)new_ptr;
 }
 
-void func_0011C7E8(u8 *p, int f)
+void Sg_MemSetSumCheck(u8 *p, int f)
 {
     R0Blk *b = (R0Blk *)p - 1;
     u32 bit = (f & 1) << 26;
@@ -672,7 +672,7 @@ s32 Sg_MemIsFree(void *p)
     return (h->flags & 0xF) == 0;
 }
 
-void func_0011CA28(void *a, s32 kind)
+void Sg_MemFree(void *a, s32 kind)
 {
     R0Blk *blk = (R0Blk *)a - 1;
 
@@ -760,7 +760,7 @@ void *Sg_MemCache_SerchFree(void *mem)
     return 0;
 }
 
-void *func_0011CC78(void *mem)
+void *Sg_MemCache_SlideNextFree(void *mem)
 {
     R0Blk *hdr = ((R0Blk *)mem) - 1;
     R0Blk *nxt = hdr->end;
@@ -789,7 +789,7 @@ void *func_0011CC78(void *mem)
     return dst + 1;
 }
 
-void *func_0011CD30(void *a, void *b)
+void *Sg_MemCache_MoveToFree(void *a, void *b)
 {
     R0Blk *ha = (R0Blk *)a - 1;
     R0Blk *hb = (R0Blk *)b - 1;
@@ -1015,11 +1015,11 @@ void *user_aligned_malloc(s32 size, u32 align, s32 heap, u8 *name, s32 line)
         void *tmp;
 
         func_002EF240(g_SgAlignedMallocDebugFmt, size, p, mask, rem, pad);
-        func_0011CA28(p, heap1);
+        Sg_MemFree(p, heap1);
         tmp = Sg_MemGet(0, 0, heap1, pad, 0);
         ((void (*)(void))Sg_MemDump)(); /* DEBT(TYPE): Sg_MemDump takes 0 args here */
         p = Sg_MemGet(0, 0, heap1, size, (char *)name);
-        func_0011CA28(tmp, heap1);
+        Sg_MemFree(tmp, heap1);
         func_002EF240(g_SgAlignedMallocResultFmt, p);
         func_002EF240(g_SgAlignedMallocNewlineStr);
     }
@@ -1041,7 +1041,7 @@ void *user_malloc(int size, int heap, const char *name, int line)
     return p;
 }
 
-void *func_0011D420(s32 size, s32 align, u8 *name, s32 line)
+void *user_mallocD(s32 size, s32 align, u8 *name, s32 line)
 {
     s32 ra_save;
     void *p;
@@ -1056,7 +1056,7 @@ void *func_0011D420(s32 size, s32 align, u8 *name, s32 line)
     return p;
 }
 
-void *func_0011D4B8(s32 size, s32 heap, u8 *name, s32 line)
+void *user_mallocTail(s32 size, s32 heap, u8 *name, s32 line)
 {
     char buf[0x400];
     s32 ra_save;
@@ -1072,10 +1072,10 @@ void *func_0011D4B8(s32 size, s32 heap, u8 *name, s32 line)
 
 s32 func_0011D568(s32 a, s32 b, s32 c)
 {
-    return func_0011C6E0(0, c, a, b);
+    return Sg_MemRealloc(0, c, a, b);
 }
 
 void user_free(void *payload, s32 heap)
 {
-    func_0011CA28(payload, heap + 1);
+    Sg_MemFree(payload, heap + 1);
 }

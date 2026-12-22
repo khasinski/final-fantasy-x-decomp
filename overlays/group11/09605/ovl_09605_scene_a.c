@@ -33,7 +33,7 @@ void func_01B01120(TtRing *r, TtEnt *tbl, int n);
 void func_01B006F0(Slot80 *p)
 {
     func_01B01078(D_01B01400, D_01B005D4);
-    D_006A3924 = &D_01B00498;
+    g_PppCurrentHeapMgr = &D_01B00498;
     _pppStartPart(p, 0x1000, D_01B00494->parts[0], 1);
     p->pose.position.x = -1561.0f;
     p->pose.position.y = -4210.1997f;
@@ -60,13 +60,13 @@ int func_01B007F8(Slot80 *p)
     p->scale[2] = (int)D_01B00468[2];
     p->scale[3] = (int)D_01B00468[3];
     pppSetMatrix(p);
-    func_002DCE38(D_006A39B0, D_006A3970, D_006A3930);
-    func_002DCE38(D_006A3AB0, D_006A3A70, D_006A39B0);
-    D_006A3924 = &D_01B00498;
+    sceVu0MulMatrix(g_pppWorldViewMatrix, g_pppCameraMatrix, g_pppWorldMatrix);
+    sceVu0MulMatrix(g_pppWorldScreenMatrix, g_pppScreenMatrix, g_pppWorldViewMatrix);
+    g_PppCurrentHeapMgr = &D_01B00498;
     if (_pppRunPart(p, PARTICLE_STEP_CALLBACKS) != 0) {
-        D_006A3924 = &D_01B00498;
+        g_PppCurrentHeapMgr = &D_01B00498;
         _pppAllFreePObject(p);
-        D_006A3924 = &D_01B00498;
+        g_PppCurrentHeapMgr = &D_01B00498;
         _pppStartPart(p, 0x1000, D_01B00494->parts[0], 1);
     }
     return 1;
@@ -75,7 +75,7 @@ int func_01B007F8(Slot80 *p)
 int func_01B00908(Slot80 *p)
 {
     func_01B01078(D_01B01420, D_01B005D4);
-    D_006A3924 = &D_01B00498;
+    g_PppCurrentHeapMgr = &D_01B00498;
     _pppAllFreePObject(p);
     return 1;
 }
@@ -88,7 +88,7 @@ int func_01B00958(int a0)
     D_01B0048C = a0;
     D_01B00490 = D_01B014C0;
     op_oef2_set2(D_01B014C0);
-    func_002D02E8(D_01B00490, 0, 0x3E8, 0x2000);
+    op_oef2_tex_clut_cue_multi(D_01B00490, 0, 0x3E8, 0x2000);
     D_01B00494 = op_oef2_a_get(D_01B00490, 8, 0);
     _pppInitData(D_01B00494, D_01B00040);
     pppInitEnv(&D_01B00498, D_01B00494, D_01B00484, 0x80000);

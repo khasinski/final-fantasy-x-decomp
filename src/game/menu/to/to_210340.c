@@ -130,7 +130,7 @@ extern s32 _w_g_TOBtlTargetSelectedMask __asm__("g_TOBtlTargetSelectedMask");
 extern s16 _h_g_TOBtlActiveChrIdx __asm__("g_TOBtlActiveChrIdx");
 int TOBtlDrawCommandWindow(BattleMenuWindow *o);
 void _TOBtlAddCursorQueue(int a, s16 x, s16 y) __asm__("TOBtlAddCursorQueue");
-void _func_001F0328(int x, int y, int w, int h, u32 c0, u32 c1) __asm__("func_001F0328");
+void _TODrawBoxXYWHC2(int x, int y, int w, int h, u32 c0, u32 c1) __asm__("TODrawBoxXYWHC2");
 void _TOMkpScrollBar(int x, int y, int w, int h, int pages, int rows, int top) __asm__("TOMkpScrollBar");
 void _func_00207F60(int a, int b, int c, u8 d) __asm__("func_00207F60");
 void _TOMkpBaseMesFontPlain(void *a, int b, int c) __asm__("TOMkpBaseMesFontPlain");
@@ -321,7 +321,7 @@ int TODrawWaitBtlWinMain(BattleMenuWindow *o)
 
     n = o->count - 1;
     pages = (n + o->cols) / o->cols;
-    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
+    _TODrawBoxXYWHC2(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
     _TOMkpScrollBar(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
     TOMakePktScissor(o->area[0], o->area[1], o->area[2], o->area[3]);
     o->draw(o);
@@ -804,7 +804,7 @@ int TOBtlDrawCommandWindow(BattleMenuWindow *o)
 
     n = o->count - 1;
     pages = (n + o->cols) / o->cols;
-    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
+    _TODrawBoxXYWHC2(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
     _TOMkpScrollBar(o->frame[2] - 10, o->area[1], 4, o->area[3] - o->area[1], pages, o->rows, o->top / o->cols);
     TOMakePktScissor(o->area[0], o->area[1], o->area[2], o->area[3]);
     o->draw(o);
@@ -1205,7 +1205,7 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
     if (w > maxW) {
         maxW = w;
     }
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         totalW = maxW + 0x6C;
         totalH = o->rows * 20;
     } else {
@@ -1226,18 +1226,18 @@ int TODrawWaitBtlWinInputGil(BattleMenuWindow *o)
     o->area[1] = o->posY + 1;
     o->area[2] = o->area[0] + totalW;
     o->area[3] = o->area[1] + totalH;
-    _func_001F0328(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
+    _TODrawBoxXYWHC2(o->frame[0], o->frame[1], o->frame[2] - o->frame[0], o->frame[3] - o->frame[1], g_TOBtlWinFrameColor0, g_TOBtlWinFrameColor1);
     TOMakePktScissor(o->area[0] - 20, o->area[1], o->area[2], o->area[3]);
     x = o->area[2];
     y0 = o->area[1];
     y = y0 + 4;
     _TOMkpBaseMesFontPlain(o->label[0], o->area[0] - 20, y);
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         int off = g_TOBtlGilInputBox.h4 * 12 + 12;
-        _func_001F0328(x - off, y, 12, 20, 0x80008080, 0x80008080);
+        _TODrawBoxXYWHC2(x - off, y, 12, 20, 0x80008080, 0x80008080);
     } else {
         int off = g_TOBtlGilInputBox.h4 * 9 + 9;
-        _func_001F0328(x - off, y, 9, 20, 0x80008080, 0x80008080);
+        _TODrawBoxXYWHC2(x - off, y, 9, 20, 0x80008080, 0x80008080);
     }
     _TOMkpValueFontLClutRightType(9, g_TOBtlGilInputBox.w10, x, y, 0);
     y = y0 + 0x22;

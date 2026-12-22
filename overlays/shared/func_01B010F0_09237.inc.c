@@ -3,13 +3,13 @@ void SHARED_FN(W3Task *t)
 {
     RcefObj *o = (RcefObj *)t;
 
-    func_001A13A0(o, D_00313CB0.targets[t->frame[t->sp].count], 6);
-    func_001A1420(o, 0x10);
+    rcefObjAttachChrOpt(o, D_00313CB0.targets[t->frame[t->sp].count], 6);
+    rcefObjSetMode(o, 0x10);
     o->scale[3] = 0;
     o->scale[0] = 0.15f;
     o->scale[1] = 0.15f;
     o->scale[2] = 0.15f;
-    func_0019FFD0(&D_00313CB0, o, 0, 0);
-    func_001A1D08(t, SHARED_S1);
-    func_001A1D50(t, func_001A20D8);
+    rcefMainKickPar(&D_00313CB0, o, 0, 0);
+    rcefTaskSetSeq(t, SHARED_S1);
+    rcefTaskCallSeq(t, func_001A20D8);
 }

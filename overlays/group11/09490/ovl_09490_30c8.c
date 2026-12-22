@@ -23,7 +23,7 @@ void func_01B030C8(P9Vm *arg0) {
     sub = &s->bounce;
 
     if (sub->delay > 0) {
-        if (func_00116068() != 0) {
+        if (Sg_GetCurExecFrames() != 0) {
             sub->delay--;
         }
         return;
@@ -46,8 +46,8 @@ void func_01B030C8(P9Vm *arg0) {
     v2.w = 1.0f;
 
     if (sub->mode == 0) {
-        v2.x = func_002B3DB0(5.0f);
-        v2.y = func_002B3DB0(2.0f) + -16.0f;
+        v2.x = op_random(5.0f);
+        v2.y = op_random(2.0f) + -16.0f;
         func_01B081D0(&v1, &v0, &v2);
     }
 
@@ -57,9 +57,9 @@ void func_01B030C8(P9Vm *arg0) {
     destinationPtr = &obj->motion.destination;
     func_01B04A88(0, &destinationPtr->x, 4);
     if (sub->mode == 0) {
-        obj->motion.destination.x += func_002B3DB0(4.0f);
-        obj->motion.destination.y += func_002B3DB0(4.0f);
-        obj->motion.destination.z += func_002B3DB0(4.0f);
+        obj->motion.destination.x += op_random(4.0f);
+        obj->motion.destination.y += op_random(4.0f);
+        obj->motion.destination.z += op_random(4.0f);
     }
 
     func_01B080C8(&obj->angles, positionPtr, destinationPtr);

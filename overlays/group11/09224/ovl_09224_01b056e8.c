@@ -9,7 +9,7 @@ extern int D_01B0AFF8;
 extern int D_01B0AFFC;
 
 void func_01B02930(float m1[4][4], float m2[4][4]);
-void func_002DD0C0(float dst[4][4], float src[4][4]);
+void sceVu0CopyMatrix(float dst[4][4], float src[4][4]);
 
 void func_01B056E8(void)
 {
@@ -28,7 +28,7 @@ void func_01B056E8(void)
     func_01B02930(m1, m2);
     ctx = &D_01B00670;
     ctx->matrix = m3;
-    func_002DD128(m0);
+    sceVu0UnitMatrix(m0);
 
     for (i = 0; i < D_01B0AFF8; i++, item++) {
         if (item->active != 0) {
@@ -43,17 +43,17 @@ void func_01B056E8(void)
             m0[2][2] = sc;
             m0[1][1] = sc;
             m0[0][0] = sc;
-            func_002DD1C8(m3, m0, item->rotZ);
-            func_002DCE08(m3[3], m2, (float *)&item->pos);
+            sceVu0RotMatrixZ(m3, m0, item->rotZ);
+            sceVu0ApplyMatrix(m3[3], m2, (float *)&item->pos);
 
             ctx->secondMatrix = 0;
             if (item->flags & 1) {
-                func_002DD0C0(m4, m3);
+                sceVu0CopyMatrix(m4, m3);
                 m4[3][2] += item->zOffset;
-                func_002DCE38(m4, m1, m4);
+                sceVu0MulMatrix(m4, m1, m4);
                 ctx->secondMatrix = m4;
             }
-            func_002DCE38(m3, m1, m3);
+            sceVu0MulMatrix(m3, m1, m3);
 
             if (item->colorDuration > 0) {
                 int t = item->colorFrame;
@@ -79,7 +79,7 @@ void func_01B056E8(void)
                     draw = item->animation.playing;
                 }
                 if (draw == 1) {
-                    ctx->packet = func_002CD590((u8 *)data + key->offset, ctx);
+                    ctx->packet = op_shape_draw((u8 *)data + key->offset, ctx);
                 } else {
                     item->life = 1;
                 }

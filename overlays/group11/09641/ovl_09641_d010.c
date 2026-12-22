@@ -11,7 +11,7 @@ extern int D_01B1B0C0;
 extern int D_01B1B0C4;
 extern int D_01B0ACA0;
 
-extern int func_002D0570(int);
+extern int op_oef2_tex_clut_cue_check(int);
 extern void func_001CDC58(int, int);
 extern int func_001CDAF8(int);
 extern void func_01B190D8(void *);
@@ -32,19 +32,19 @@ int func_01B0D010(void)
 loop:
     switch (D_01B00044) {
     case 0:
-        if (func_0029B830(2) == 0) {
+        if (op_et_cue_busy_check(2) == 0) {
             D_01B00044++;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         return 0;
     case 1:
-        if (func_002D0570(2) == 0) {
+        if (op_oef2_tex_clut_cue_check(2) == 0) {
             D_01B00044++;
             goto loop; /* DEBT(GOTO): preserve ee-gcc CFG */
         }
         return 0;
     case 2:
-        if (func_00294578(2) != 0) {
+        if (op_oef2_sound_cue_check(2) != 0) {
             return 0;
         }
         func_001CDC58(D_01B00B80, 1);
@@ -67,7 +67,7 @@ loop:
         int v4c = D_01B0004C;
         int vfbd0 = D_01B1B0C0;
         u32 t = D_01B00F6C;
-        D_006A3924 = D_01B1A040;
+        g_PppCurrentHeapMgr = D_01B1A040;
         D_01B00048 = v4c;
         D_01B00F6C = t + 1;
         D_01B0ACA0 = 0;

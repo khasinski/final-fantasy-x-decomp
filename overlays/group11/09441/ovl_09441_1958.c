@@ -17,7 +17,7 @@ void func_01B01958(void) {
 
     func_01B03328(-1, s->origin, 0);
     s->initialYaw = func_01B03200(-1);
-    id = func_001AF358();
+    id = MsGetBattleScene();
     res = -1;
     p = D_01B00590;
     idx = 0;

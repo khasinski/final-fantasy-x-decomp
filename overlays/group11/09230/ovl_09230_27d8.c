@@ -109,8 +109,8 @@ extern Inst27D8 D_01B01E40;
 extern Inst27D8 D_01B01F40;
 extern u8 D_01B106A0[];
 extern void *D_01B106CC;
-extern void func_00108290(void *);
-extern void func_001CE2F0(s32, s32);
+extern void Ch_CalcElement(void *);
+extern void MsEffectEndMotion(s32, s32);
 extern void func_01B03580(Pkt27D8 *);
 extern void func_01B03AE0(Pkt27D8 *);
 extern void func_01B03BA8(Pkt27D8 *);
@@ -249,7 +249,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         p_11c0 = D_01B011C0;
         r2_18_1 = &D_01B01780;
         id = *(s32 *) (v1_hi + 0x5F8);
-        func_001CE050(id, 0xBA);
+        MsEffectSetMotion(id, 0xBA);
       }
       {
         u8 *v0_18e0;
@@ -321,7 +321,7 @@ void func_01B027D8(Ctx27D8 *ctx)
           func_01B04AE0(a0r);
         }
       }
-      func_002DD0B0(p_11c0 + 0x30, ((u8 *) r2_18_1) + 0xD0);
+      sceVu0CopyVector(p_11c0 + 0x30, ((u8 *) r2_18_1) + 0xD0);
       p.w[0].p = p_1290;
       p.w[1].p = p_9d8;
       func_01B03580(&p);
@@ -529,7 +529,7 @@ void func_01B027D8(Ctx27D8 *ctx)
         id = D_01B005F8;
         {
           s32 a1_m5 = -5;
-          func_001C5E90(id, a1_m5, 0);
+          MsSetDamage(id, a1_m5, 0);
         }
       }
       {
@@ -569,7 +569,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       func_01B04688(&d4);
       d5 = p_1a30;
       func_01B042B8(&d5);
-      func_001CE2F0(D_01B005F8, 0);
+      MsEffectEndMotion(D_01B005F8, 0);
       st->timer = 0;
       st->state++;
     }
@@ -587,7 +587,7 @@ void func_01B027D8(Ctx27D8 *ctx)
       p_1160->v[2] = 0.012f;
       p_1160->v[3] = 1.0f;
       p_1160->v[1] = 0.0f;
-      func_00108290(func_001B4E58(D_01B005F8));
+      Ch_CalcElement(func_001B4E58(D_01B005F8));
       {
         void *r = func_001B4E58(D_01B005F8);
         p.w[1].p = p_9d8;

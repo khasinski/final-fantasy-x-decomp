@@ -261,7 +261,7 @@ void MsStatusEffectCheck(int id) {
     c->params.shownStatusColor = v;
 }
 
-s32 func_001CF278(int unused0, s32 arg1, s32 arg2)
+s32 MsSetHitFlagEffect(int unused0, s32 arg1, s32 arg2)
 {
     s32 state0;
 
@@ -670,11 +670,11 @@ int MsResetWeaponEffectAttribute(int unused, BtlChr *c) {
 
 int MsGetColorStatus(int id) {
     BtlChr *c = MsGetChr((u8)id);
-    int f = (c->params.statusFlags >> 1) & 1;
+    int f = (c->params.statusFlags >> BTL_ST_ZOMBIE) & 1;
     if (c->condition.bytes.stone != 0) {
         f |= 2;
     }
-    if ((c->params.statusFlags >> 9) & 1) {
+    if ((c->params.statusFlags >> BTL_ST_BERSERK) & 1) {
         f |= 4;
     }
     if (c->params.statusTurns[BTL_HASTE] != 0) {
@@ -683,7 +683,7 @@ int MsGetColorStatus(int id) {
     if (c->params.statusTurns[BTL_SLOW] != 0) {
         f |= 0x10;
     }
-    if ((c->params.statusFlags2 >> 10) & 1) {
+    if ((c->params.statusFlags2 >> BTL_ST2_CURSE) & 1) {
         f |= 0x20;
     }
     return f;
@@ -702,11 +702,11 @@ int MsEffectSetGuard(int id) {
         int b;
         BtlChr *c = MsGetChr(id);
         b = -1;
-        if ((c->params.statusFlags2 >> 6) & 1) {
+        if ((c->params.statusFlags2 >> BTL_ST2_SHIELD) & 1) {
             a = 0x77;
             b = 0x48;
         }
-        if ((c->params.statusFlags2 >> 13) & 1) {
+        if ((c->params.statusFlags2 >> BTL_ST2_SENTINEL) & 1) {
             a = 0x77;
             b = 0x4A;
         }

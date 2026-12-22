@@ -98,6 +98,6 @@ void func_01B04178(u32 alpha)
     D_01B05F60.xyz3[2] = 0x00FFFFFF;
     D_01B05F60.xyz3[3] = 0;
 
-    func_002B2A80(&D_01B05F60, 16, 1, 0);
+    op_packet_add_ot_after_ppp(&D_01B05F60, 16, 1, 0);
     func_01B04108();
 }

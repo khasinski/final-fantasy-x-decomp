@@ -39,7 +39,7 @@ void MsNumberFreeMem(void) {
     }
 }
 
-void func_001D8128(int a, int b, int *outa, int *outb)
+void MsGsPosToScreenPos(int a, int b, int *outa, int *outb)
 {
     if (outa != 0) {
         *outa = a / 16 - 0x700;
@@ -53,7 +53,7 @@ void func_001D8128(int a, int b, int *outa, int *outb)
 
 void MsMulMatrix(void *dst, void *a, void *b);
 float MsRotTransPers(void *screen, void *matrix, void *vertex, int mode);
-int func_001B69D0(int id, void *pos);
+int MsGetChrOrgCenterPos(int id, void *pos);
 struct Chr;
 void Ch_OptposGet(struct Chr *chr, int index, void *dst);
 
@@ -104,7 +104,7 @@ void MsCalcCursorPos(void)
         w = MsRotTransPers(out60, mat, pos50, 1);
         c->projectedCursor.x = out60[0];
         c->projectedCursor.y = out60[1];
-        func_001D8128(out60[0], out60[1], &x, &y);
+        MsGsPosToScreenPos(out60[0], out60[1], &x, &y);
         if (w <= 0.0f) {
             x = -0x200;
         }
@@ -113,7 +113,7 @@ void MsCalcCursorPos(void)
         {
             u8 opt = c->numberPrintElement;
             if (opt == 0xFF || chr == 0) {
-                func_001B69D0(i, pos40);
+                MsGetChrOrgCenterPos(i, pos40);
             } else {
                 Ch_OptposGet(chr, opt, pos40);
             }
@@ -124,7 +124,7 @@ void MsCalcCursorPos(void)
             pos50[1] -= h;
         }
         w = MsRotTransPers(out60, mat, pos50, 1);
-        func_001D8128(out60[0], out60[1], &x, &y);
+        MsGsPosToScreenPos(out60[0], out60[1], &x, &y);
         if (w <= 0.0f) {
             x = -0x200;
         }
@@ -205,7 +205,7 @@ void MsNumberDrawProcess(void)
     if (state != 0x1F && state != 0x20 && state != 0x21) {
         for (i = 0; i < 0x1F; i++) {
             c = MsGetChr(i);
-            if (c->f10 != 0 && c->participation.bytes.active != 0 && ((c->params.statusFlags2 >> 14) & 1) != 0 && c->f15 != 0 && c->f40 != 0.0) {
+            if (c->f10 != 0 && c->participation.bytes.active != 0 && ((c->params.statusFlags2 >> BTL_ST2_DOOM) & 1) != 0 && c->f15 != 0 && c->f40 != 0.0) {
                 u8 *digits;
                 u8 cnt = c->params.doomCount;
                 u8 spd = c->params.doomDuration;

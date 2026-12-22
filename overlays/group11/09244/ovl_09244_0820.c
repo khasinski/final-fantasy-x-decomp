@@ -40,7 +40,7 @@ extern void func_01B00AF8(void *);
 extern void func_01B03EC0(void);
 extern void func_01B03ED0(void);
 
-float func_002B3DB0(float);
+float op_random(float);
 void func_01B03828(void *, void *, void *, int);
 void func_01B00FE0(int, void *, int);
 void *func_01B03900(void *, void *, int, int, float, int, void *);
@@ -79,12 +79,12 @@ int func_01B00820(void)
             Vec4 *vp = &ctx->pos;
             MMI_COPY_VEC_A3(vp, &v0);
         }
-        ctx->fC0 = func_002B3DB0(6.2831855f);
-        ctx->fC4 = func_002B3DB0(6.2831855f);
-        ctx->fC8 = func_002B3DB0(6.2831855f);
-        ctx->fE0 += func_002B3DB0(4.0f);
-        ctx->fE4 += func_002B3DB0(3.0f);
-        ctx->fE8 += func_002B3DB0(4.0f);
+        ctx->fC0 = op_random(6.2831855f);
+        ctx->fC4 = op_random(6.2831855f);
+        ctx->fC8 = op_random(6.2831855f);
+        ctx->fE0 += op_random(4.0f);
+        ctx->fE4 += op_random(3.0f);
+        ctx->fE8 += op_random(4.0f);
         ctx->w120 = func_01B00D90(0);
         ctx++;
     }

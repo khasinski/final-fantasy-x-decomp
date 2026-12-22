@@ -14,10 +14,10 @@ extern int D_01B007E0;
 extern char D_01B01FE8[];
 extern char D_01B01FF8[];
 
-extern void *D_006A3924;
-extern u8 D_006A3970;
-extern u8 D_006A3A70;
-extern void *D_006A3BCC;
+extern void *g_PppCurrentHeapMgr;
+extern u8 g_pppCameraMatrix;
+extern u8 g_pppScreenMatrix;
+extern void *g_pppPacketPtr;
 
 extern int func_01B01380(char *, ...);
 extern void func_01B013D8(char *, ...);

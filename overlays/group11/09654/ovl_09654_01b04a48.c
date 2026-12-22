@@ -21,7 +21,7 @@ void func_01B04A48(void)
     h = g_fn_7ba8(0x3018);
     sym[0x14] = 0x20;
     *(void **)(sym + 0xC4) = h;
-    func_00110648(h, 0);
+    Ch_EnClip(h, 0);
     g_fn_7810(0, p);
     dst = st + 0xC80;
     src = st + 0xC60;
@@ -39,7 +39,7 @@ void func_01B04AE8(void)
 {
     u8 *st = g_state_db20;
 
-    func_00118098(0, 0x8000);
-    func_00118098(1, 0x10000);
+    Sg_SetFocus(0, 0x8000);
+    Sg_SetFocus(1, 0x10000);
     g_fn_cc88(st + 0x17B0, 0x14, 0, 1.0f, 0.5f);
 }

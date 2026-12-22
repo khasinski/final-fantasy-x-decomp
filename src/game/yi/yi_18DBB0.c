@@ -3,7 +3,7 @@
 #include "ffx/yi_image.h"
 #include "ffx/yi_snd_req.h"
 
-int func_0018DBB0(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_8026_SceneWaveC0Start(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1, n2, n3;
     float f0;
 
@@ -26,11 +26,11 @@ int Native_8028_BgSetScrBank(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     return 1;
 }
 
-float Native_8029_SceneGetAC(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
-    return Yn_SceneGetAC();
+float Native_8029_BgGetScrBank(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+    return Yn_PreBgGetScrBank();
 }
 
-int func_0018DCC8(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
+int Native_802a_SceneWaveDCStart(Actor *a, AtelOpState *op, ScriptCtx *ctx) {
     int n0, n1;
     float f0, f1;
 

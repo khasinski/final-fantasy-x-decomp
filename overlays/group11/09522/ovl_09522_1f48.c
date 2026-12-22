@@ -110,19 +110,19 @@ void ovl_09522_1f48(Ovl09522Ctx *a0)
 
     switch (s0->substate) {
     case 0:
-        func_001CE050(*(int *)(s0->p40 + 0x54), 24);
+        MsEffectSetMotion(*(int *)(s0->p40 + 0x54), 24);
         s0->substate++;
         break;
 
     case 1:
         if (func_001CE1A8(*(int *)(s0->p40 + 0x54)) != 0) {
-            func_001CE050(*(int *)(s0->p40 + 0x54), 25);
+            MsEffectSetMotion(*(int *)(s0->p40 + 0x54), 25);
             s0->substate++;
         }
         break;
 
     case 10:
-        func_001C5E90(g_ovl_760, *(int *)(s0->p40 + 0x54), 0);
+        MsSetDamage(g_ovl_760, *(int *)(s0->p40 + 0x54), 0);
         s0->substate++;
         break;
     }

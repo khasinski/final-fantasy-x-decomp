@@ -22,15 +22,15 @@ extern MdcHdr *D_01B056E8;
 extern State9319_09319 *D_01B056EC;
 extern u8 *D_01B056F0;
 
-extern void *func_001038F8(void);
-extern void func_001051A0(void *, int, int);
-extern void func_0010D4D8(void *, int);
-extern void func_00110820(void *, int);
-extern void func_00110AC0(void *, int);
-extern void func_00110BC8(void *, int, int);
-extern void func_00117A68(void *);
-extern void func_002A3BD8(void *, void *);
-extern void func_002A3CA0(void *, void *, int, int, int, int);
+extern void *Sg_PacketGetPtr(void);
+extern void Ch_SetSysMotion(void *, int, int);
+extern void Ch_TextureLoadClut(void *, int);
+extern void Ch_SetMotionSpeed(void *, int);
+extern void Ch_MotionSetNextHokan(void *, int);
+extern void Ch_ModelSetHide(void *, int, int);
+extern void Ch_ClutCreate(void *);
+extern void op_chara_hsv_make(void *, void *);
+extern void op_chara_hsv(void *, void *, int, int, int, int);
 struct Chr;
 
 extern int func_01B01660(int);
@@ -54,20 +54,20 @@ void ovl_09319_1200(void)
     s0 = func_01B01660(0);
     func_01B03240(1, 15360, 12000);
     if (s0 == 13) {
-        func_00110BC8(s1, 1, 1);
+        Ch_ModelSetHide(s1, 1, 1);
     }
     op_mdc_all_make_delhide(D_01B056E8, s1, 1, 0);
-    func_00110AC0(s1, 0);
+    Ch_MotionSetNextHokan(s1, 0);
     if (s0 == 8) {
-        func_001051A0(s1, 1, 18);
+        Ch_SetSysMotion(s1, 1, 18);
     } else {
-        func_001051A0(s1, 1, 16);
+        Ch_SetSysMotion(s1, 1, 16);
     }
-    func_00110820(s1, 0);
-    func_00110648(s1, 0);
+    Ch_SetMotionSpeed(s1, 0);
+    Ch_EnClip(s1, 0);
     func_01B02948(1, 1);
-    func_00117A68(s1);
-    func_002A3BD8(s1, D_01B056F0);
+    Ch_ClutCreate(s1);
+    op_chara_hsv_make(s1, D_01B056F0);
 }
 
 void ovl_09319_1318(void)
@@ -86,13 +86,13 @@ void ovl_09319_1360(float (*a0)[4], u8 a1)
     float m4[4][4];
     void *s0;
 
-    func_002A3CA0(func_01B016F8(1), D_01B056F0, 0, -128, -32, 0);
+    op_chara_hsv(func_01B016F8(1), D_01B056F0, 0, -128, -32, 0);
     s0 = func_01B016F8(1);
     func_0010D4A0(s0, -1);
-    func_0010D4D8(s0, -1);
+    Ch_TextureLoadClut(s0, -1);
 
     draw.flags = 28;
-    draw.packetStart = func_001038F8();
+    draw.packetStart = Sg_PacketGetPtr();
     draw.drawIdLo = 68;
     draw.drawIdHi = 128;
     draw.x0A = 0;
@@ -119,13 +119,13 @@ void ovl_09319_1360(float (*a0)[4], u8 a1)
     draw.lightLevel = 0;
 
     func_01B02F80(m1, m2);
-    func_002DCE38(m0, m2, a0);
-    func_002DCE38(m0, m1, m0);
-    func_002DD128(m4);
-    func_002DD128(m3);
+    sceVu0MulMatrix(m0, m2, a0);
+    sceVu0MulMatrix(m0, m1, m0);
+    sceVu0UnitMatrix(m4);
+    sceVu0UnitMatrix(m3);
     draw.matrix = m0;
     draw.lightColors = m4;
     draw.lightPositions = m3;
     draw.localMatrix = a0;
-    func_002B7BE8(D_01B056E8, mdcRequest(&draw), a0, m2, m1);
+    op1_mdc_draw(D_01B056E8, mdcRequest(&draw), a0, m2, m1);
 }

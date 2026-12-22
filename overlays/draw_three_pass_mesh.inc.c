@@ -35,16 +35,16 @@ typedef struct {
 } ShortVec;
 
 extern void func_002DA610(int, int);
-extern void func_002DD128(Matrix);
-extern void func_002DD3C0(Matrix, Matrix, float *);
+extern void sceVu0UnitMatrix(Matrix);
+extern void sceVu0RotMatrix(Matrix, Matrix, float *);
 extern void *GET_VIEW(int);
-extern void func_002DD0C0(Matrix, void *);
-extern void func_002DCE38(Matrix, Matrix, Matrix);
-extern int func_002DD9F8(Vec, Vec, Vec);
+extern void sceVu0CopyMatrix(Matrix, void *);
+extern void sceVu0MulMatrix(Matrix, Matrix, Matrix);
+extern int sceVu0ClipScreen3(Vec, Vec, Vec);
 extern unsigned long *op_oef2_a_get(void *, int, int);
 extern MESH_EFFECT_TYPE *EFFECT;
 extern u8 TEXTURES[];
-extern unsigned long D_006F2CE0[];
+extern unsigned long g_GsEnvInitPacket[];
 
 /* out = m * in, optionally divided by its w. */
 static inline void transform(Vec out, Matrix m, Vec in, int project)
@@ -181,16 +181,16 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     st[2] = 1;
     position[3] = 1;
     st[3] = 0;
-    func_002DD128(axis);
-    func_002DD3C0(axis, axis, fx->mesh.rotation.vectors.axis);
+    sceVu0UnitMatrix(axis);
+    sceVu0RotMatrix(axis, axis, fx->mesh.rotation.vectors.axis);
     camera = GET_VIEW(0);
-    func_002DD128(env);
-    func_002DD3C0(env, env, fx->mesh.rotation.vectors.reflection);
-    func_002DD0C0(view, camera);
+    sceVu0UnitMatrix(env);
+    sceVu0RotMatrix(env, env, fx->mesh.rotation.vectors.reflection);
+    sceVu0CopyMatrix(view, camera);
     view[3][0] = 0;
     view[3][1] = 0;
     view[3][2] = 0;
-    func_002DCE38(env, env, view);
+    sceVu0MulMatrix(env, env, view);
     for (left = mesh->faceCount; left > 0; left -= g->count, g = (Group *)face) {
         face = (Face *)(g + 1);
         tex = ((unsigned long)g->tex0[1] << 32) | g->tex0[0];
@@ -252,7 +252,7 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
                     d5 = d6 ^ j;
                     d6 = d5 + left;
                 }
-                if (!func_002DD9F8(projected[0], projected[1], projected[2])) {
+                if (!sceVu0ClipScreen3(projected[0], projected[1], projected[2])) {
                     func_002DA610(0, 0);
                     sceDmaSend(ch, DMA_SCRATCHPAD_CHAIN(base));
                 }
@@ -268,10 +268,10 @@ void DRAW_THREE_PASS_MESH(Mesh *mesh, Matrix matrix, Vec *externalUV, int alpha,
     p->d[0] = 0x1000000000008002UL;
     p->d[1] = 14;
     p++;
-    p->d[0] = D_006F2CE0[12];
+    p->d[0] = g_GsEnvInitPacket[12];
     p->d[1] = 71;
     p++;
-    p->d[0] = D_006F2CE0[6];
+    p->d[0] = g_GsEnvInitPacket[6];
     p->d[1] = 78;
     sceDmaSend(ch, (void *)0xF0000000U);
     func_002DA610(0, 0);

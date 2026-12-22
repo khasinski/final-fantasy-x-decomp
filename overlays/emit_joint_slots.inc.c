@@ -21,15 +21,15 @@ extern P8PppMgr RESOURCES[];
 extern ShapeAnimation **GET_ANIMATION(P8PppMgr *a0, s32 a1);
 extern float GET_HEIGHT(s32 a0);
 extern void GET_JOINT(s32 a0, s32 a1, s32 a2, float *a3);
-extern void func_002DD128(float (*m)[4]);
+extern void sceVu0UnitMatrix(float (*m)[4]);
 extern void ROTATE_MATRIX(float (*m)[4], float *v);
-extern void func_002DD270(float (*dst)[4], float (*src)[4], float a0);
-extern void func_002DD318(float (*dst)[4], float (*src)[4], float a0);
-extern void func_002DCE38(float (*dst)[4], float (*a1)[4], float (*a2)[4]);
-extern void func_002DCE08(float *dst, float (*m)[4], float *src);
+extern void sceVu0RotMatrixX(float (*dst)[4], float (*src)[4], float a0);
+extern void sceVu0RotMatrixY(float (*dst)[4], float (*src)[4], float a0);
+extern void sceVu0MulMatrix(float (*dst)[4], float (*a1)[4], float (*a2)[4]);
+extern void sceVu0ApplyMatrix(float *dst, float (*m)[4], float *src);
 extern AnimatedParticleSlot *ALLOC_SLOT(void);
 extern void PLAY_SHAPE(ShapePlayer *, ShapeAnimation *);
-extern float func_002B3DB0(float a0);
+extern float op_random(float a0);
 
 void EMIT_JOINT(void)
 {
@@ -66,21 +66,21 @@ void EMIT_JOINT(void)
                      : "memory");
 
     emitter->position[1] -= 3.0f;
-    func_002DD128(emitter->matrix);
+    sceVu0UnitMatrix(emitter->matrix);
     ROTATE_MATRIX(emitter->matrix, emitter->rotation);
     emitter->matrix[3][2] = -100.0f;
     wrap_angle(&emitter->orbitAngle, 0.0017453293f);
 
-    func_002DD128(matrix);
-    func_002DD270(matrix, matrix, emitter->orbitAngle);
-    func_002DCE38(emitter->matrix, emitter->matrix, matrix);
+    sceVu0UnitMatrix(matrix);
+    sceVu0RotMatrixX(matrix, matrix, emitter->orbitAngle);
+    sceVu0MulMatrix(emitter->matrix, emitter->matrix, matrix);
     emitter->matrix[3][2] = 0.0f;
 
     offset[0] = 0.0f;
     offset[1] = 0.0f;
     offset[2] = -40.0f;
     offset[3] = 1.0f;
-    func_002DCE08(offset, emitter->matrix, offset);
+    sceVu0ApplyMatrix(offset, emitter->matrix, offset);
 
     __asm__ volatile("lqc2     $vf1, 0(%0)\n"
                      "lqc2     $vf2, 0(%1)\n"
@@ -105,23 +105,23 @@ void EMIT_JOINT(void)
             break;
         }
         PLAY_SHAPE(&p->animation, animation);
-        func_002DD128(matrix);
-        func_002DD318(matrix, matrix, func_002B3DB0(3.1415927f));
-        offset[2] = func_002B3DB0(10.0f);
-        func_002DCE08(delta, matrix, offset);
+        sceVu0UnitMatrix(matrix);
+        sceVu0RotMatrixY(matrix, matrix, op_random(3.1415927f));
+        offset[2] = op_random(10.0f);
+        sceVu0ApplyMatrix(delta, matrix, offset);
         COPY_VEC(p->pos, *point);
         p->pos[0] += delta[0];
-        p->pos[1] += func_002B3DB0(1.0f);
+        p->pos[1] += op_random(1.0f);
         p->pos[2] += delta[2];
-        p->velocity[0] = func_002B3DB0(0.2f);
-        p->velocity[1] = func_002B3DB0(0.1f) + -0.3f;
-        p->velocity[2] = func_002B3DB0(0.2f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = op_random(0.2f);
+        p->velocity[1] = op_random(0.1f) + -0.3f;
+        p->velocity[2] = op_random(0.2f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = 0.0001f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.35f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.35f;
         p->life = 0x20;
         p->colorDuration = 0x10;
         p->colorFrame = -0x10;

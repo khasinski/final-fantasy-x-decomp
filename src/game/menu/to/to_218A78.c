@@ -52,7 +52,7 @@ void TOBtlDrawInfoWin(int id, int x, int y)
         if (f3 != 0) {
             h += 0x10;
         }
-        if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+        if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             if (g_TOBtlInfoWinParam.statusCount > 0) {
                 h += 0x12;
             }
@@ -101,7 +101,7 @@ void TOBtlDrawInfoWin(int id, int x, int y)
         }
         if (g_TOBtlInfoWinParam.statusCount > 0) {
             y1 += 2;
-            if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+            if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                 TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x10, 5);
             } else {
                 TOBtlDrawGradientBarThreePart(x1, y1, 0xA3, 0x16, 5);
@@ -334,7 +334,7 @@ void TOBtlDrawInfoWinStatus(int a, int x, int y)
         }
     }
     text = MsMenuGetText(1, g_TOBtlInfoWinParam.statusText[g_TOBtlInfoWinParam.statusIndex], 1);
-    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         TOTextWidth12Out(text, &w[0]);
         TOMkpStrFontMCode(text, x + (0xA9 - w[0]) / 2, y);
     } else {
@@ -557,7 +557,7 @@ void _TOBtlDrawLibraLeft(s32 x, s32 y)
     TOMkpBaseMesFont(MsGetRamChrName(g_TOBtlLibraState.info.character), x + g_TOBtlLibraNameRectX + (g_TOBtlLibraNameRectW - dim[0]) / 2, y + g_TOBtlLibraNameRectY, 0);
     px = x + g_TOBtlLibraHpX;
     py = y + g_TOBtlLibraHpY;
-    func_001F0328(px, py, 0x9D, 0xE, 0x42000000, 0x42000000);
+    TODrawBoxXYWHC2(px, py, 0x9D, 0xE, 0x42000000, 0x42000000);
     TOMkpShapeXY(0xE9, px, py);
     py1 = py + 1;
     TOMkpValueFont3d80(MsGetRamChrHP(g_TOBtlLibraState.info.character), px + 0x50, py1, 0);
@@ -999,7 +999,7 @@ void TOBtlDrawTidusLimitWindow(void)
     case 3:
     case 4:
         TOMkpShapeThreePartBar(g_TOBtlTidusLimitWin.h2, g_TOBtlTidusLimitWin.h4, g_TOBtlTidusLimitWin.h6);
-        func_001F0328(g_TOBtlTidusLimitWin.h8, g_TOBtlTidusLimitWin.h4, g_TOBtlTidusLimitWin.hC, 9, g_TOBtlTidusLimitWin.w14, g_TOBtlTidusLimitWin.w14);
+        TODrawBoxXYWHC2(g_TOBtlTidusLimitWin.h8, g_TOBtlTidusLimitWin.h4, g_TOBtlTidusLimitWin.hC, 9, g_TOBtlTidusLimitWin.w14, g_TOBtlTidusLimitWin.w14);
         TOMkpShapeXY(0x1DD, g_TOBtlTidusLimitWin.hE, g_TOBtlTidusLimitWin.h4);
         text = MsGetRomBtlText(0x3010, 0);
         _TOGetMessageWH(0, text, &size[0], &size[1], 0, 0);
@@ -1542,7 +1542,7 @@ void TOBtlDrawStatusWin(void)
                     ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
                     ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
                 }
-                if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
                     TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
                 } else {
@@ -1563,7 +1563,7 @@ void TOBtlDrawStatusWin(void)
                     ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
                     ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
                 }
-                if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
                     TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
                 } else {
@@ -1583,7 +1583,7 @@ void TOBtlDrawStatusWin(void)
                     ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
                     ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
                 }
-                if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
                     TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
                 } else {
@@ -1603,7 +1603,7 @@ void TOBtlDrawStatusWin(void)
                     ToMakeBtlEasyEdgeFontChrName(p00[0], p00[1] + 0x13, p00[0] + 0x32, p00[1] + 0x13, 0x00808080, 0x80000000);
                     ToMakeBtlEasyEdgeFontChrName(p00[0] + 0x32, p00[1] + 0x13, p00[0] + 0x32 + width, p00[1] + 0x13, 0x80000000, 0x80000000);
                 }
-                if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+                if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                     w = TOGetTextWidth(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), 1);
                     TOMkpMesFont1612Grey(MsGetSaveChrName(g_TOBtlStatusWinChrIds[i]), p30[0] - w, p30[1], g_TOBtlStatusWinEnt[i].pad19[0], 1);
                 } else {
@@ -1617,7 +1617,7 @@ void TOBtlDrawStatusWin(void)
                             g_TOBtlStatusWinEnt[i].pad3E = 0;
                         }
                     }
-                    if (TOGetFFXLang() == 0 && func_001BD360() == 0) {
+                    if (TOGetFFXLang() == 0 && MsGetSaveConfigEnglish() == 0) {
                         TOMkpStrFontMCode(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].pad3E], 1), p60[0], p70[1]);
                     } else {
                         TOMkpBaseMesFontPlain(MsMenuGetText(1, g_TOBtlStatusWinEnt[i].st_buf[g_TOBtlStatusWinEnt[i].pad3E], 1), p60[0], p70[1]);

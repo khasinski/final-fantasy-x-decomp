@@ -4,8 +4,8 @@
 #include "ovl_resident.h"
 #include "externs.h"
 
-extern void func_001B60A8(int);
-extern void func_001CE540(int);
+extern void MsSetAllBodyHit(int);
+extern void MsSetChrMoveFlagAll(int);
 
 extern void func_01B02A30(int, float *, int);
 extern void func_01B02B60(int, float *);
@@ -45,9 +45,9 @@ void func_01B01D38(void)
     if (sub->preset != -1) {
         sub->phase = 3;
     } else {
-        func_001B60A8(1);
+        MsSetAllBodyHit(1);
     }
-    func_001CE540(0);
+    MsSetChrMoveFlagAll(0);
     func_01B03558(-1, 1);
 }
 
@@ -101,19 +101,19 @@ void func_01B01ED0(void)
             break;
         }
         func_01B06718(&p->animation, tex);
-        p->pos[0] = pos[0] + func_002B3DB0(5.0f);
+        p->pos[0] = pos[0] + op_random(5.0f);
         p->pos[1] = pos[1];
-        p->pos[2] = pos[2] + func_002B3DB0(5.0f);
+        p->pos[2] = pos[2] + op_random(5.0f);
         p->pos[3] = 1.0f;
-        p->velocity[0] = func_002B3DB0(0.25f);
-        p->velocity[1] = -(func_002B3DB0(0.5f) + 0.2f);
-        p->velocity[2] = func_002B3DB0(0.25f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->velocity[0] = op_random(0.25f);
+        p->velocity[1] = -(op_random(0.5f) + 0.2f);
+        p->velocity[2] = op_random(0.25f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = -0.02f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.2f) + 1.0f) * 0.02f;
+        p->baseScale = (op_random(0.2f) + 1.0f) * 0.02f;
         p->life = 0x18;
         p->colorDuration = 0x18;
         p->endColor.rgba[3] = 0;

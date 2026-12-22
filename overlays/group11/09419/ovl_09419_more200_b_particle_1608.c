@@ -10,7 +10,7 @@ int func_01B03408(char *fmt, ...);
 int func_01B01608(Slot80 *p)
 {
     func_01B03408(D_01B04010, D_01B01058);
-    D_006A3924 = &D_01B007E8;
+    g_PppCurrentHeapMgr = &D_01B007E8;
     _pppAllFreePObject(p);
     return 1;
 }

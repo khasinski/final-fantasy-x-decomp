@@ -771,7 +771,7 @@ void abmap_start_radius_lerp(void)
 void abmap_enter_cursor_mode(void)
 {
     lpamng->f11574 = 0;
-    lpamng->active.update = func_00263DE8;
+    lpamng->active.update = abmap_state_cursor_mode;
     lpamng->active.draw = AbmapSetHelpMessage;
     lpamng->f11573 = 0;
 }
@@ -800,14 +800,14 @@ void AbmapShowItemTargets(int a, int b, int c)
     lpamng->f11573 = 1;
 }
 
-void func_002638C0(void);
+void abmap_state_choosing_move_target(void);
 
 void AbmapInitChoosingMoveTarget(void)
 {
     u16 h0;
 
     h0 = lpamng->points[lpamng->currentPlayer].nodeIndex;
-    lpamng->active.update = func_002638C0;
+    lpamng->active.update = abmap_state_choosing_move_target;
     lpamng->active.draw = abmap_help_hook_move_target;
     AbmapCalcMoveCosts(h0, func_001BE7B8(lpamng->currentPlayer), lpamng->currentPlayer);
     AbmapMaskNodeFlags(0xFC);
@@ -1173,7 +1173,7 @@ void AbmapInitMovingToTarget(int, int);
 void AbmapEnterCommandMenu(void);
 void abmap_start_window_shrink(int);
 
-void func_002638C0(void)
+void abmap_state_choosing_move_target(void)
 {
     GlobalWork *w;
     u16 f;
@@ -1314,7 +1314,7 @@ void AbmapPadQuitHandler(AbmMenuWindow *chr, AbmMenuEntry *sub, int sel, int ok)
     g_AbmapRunning = 0;
 }
 
-void func_00263DE8(void)
+void abmap_state_cursor_mode(void)
 {
     u16 pad;
 
@@ -1544,9 +1544,9 @@ void AbmapPadEntryDrawHelp_e(AbmMenuWindow *menu, AbmMenuEntry *entry, int index
 {
     x += 0xE;
     if (entry->disabled != 0) {
-        func_00257490(entry->label.text, x, y, 1);
+        abmap_draw_mes_font_clut(entry->label.text, x, y, 1);
     } else {
-        func_00257108(entry->label.text, x, y);
+        abmap_draw_mes_font_default(entry->label.text, x, y);
     }
 }
 
@@ -1562,20 +1562,20 @@ void AbmapPadEntryDrawItem(AbmMenuWindow *menu, AbmMenuEntry *entry, s32 index, 
     item = entry->arg.itemId;
     count = MsGetSaveItemNum(item);
     if (entry->disabled != 0) {
-        func_002576B8(item, x, y, 1);
-        func_00257810(count, (x + (s16)menu->bounds.width) - 0x11, y, 1);
+        abmap_draw_item_icon_name(item, x, y, 1);
+        abmap_draw_value_right(count, (x + (s16)menu->bounds.width) - 0x11, y, 1);
         return;
     }
-    func_002576B8(item, x, y, 0);
-    func_00257810(count, (x + (s16)menu->bounds.width) - 0x11, y, 0);
+    abmap_draw_item_icon_name(item, x, y, 0);
+    abmap_draw_value_right(count, (x + (s16)menu->bounds.width) - 0x11, y, 0);
 }
 
 void func_002646E0(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
     if (entry->disabled != 0) {
-        func_00257490(entry->label.text, x, y, 1);
+        abmap_draw_mes_font_clut(entry->label.text, x, y, 1);
     } else {
-        func_00257108(entry->label.text, x, y);
+        abmap_draw_mes_font_default(entry->label.text, x, y);
     }
 }
 
@@ -1591,7 +1591,7 @@ void AbmapPadSphereShowHelp(AbmMenuWindow *menu, AbmMenuEntry *entry, int index)
 
 void AbmapPadEntryDrawText(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
-    func_002571B8(entry->label.text, x + 4, y - 4, 0, 0x80, 0x80, 0x80, lpamng->f11569);
+    abmap_draw_mes_font_rgba(entry->label.text, x + 4, y - 4, 0, 0x80, 0x80, 0x80, lpamng->f11569);
 }
 
 #ifndef ATTR_REG_PREC_S3
@@ -1605,7 +1605,7 @@ void ATTR_REG_PREC_S3 AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *e
 
     player = MsGetSavePlayerPtr(lpamng->currentPlayer);
     y = rowY - 4;
-    func_00257108(entry->label.text, x, y);
+    abmap_draw_mes_font_default(entry->label.text, x, y);
     /* Slot 1 registers exactly ten stat rows with indices 0 through 9. */
     stat = entry->arg.word;
     switch (stat) {
@@ -1640,17 +1640,17 @@ void ATTR_REG_PREC_S3 AbmapPadEntryDrawStat(AbmMenuWindow *menu, AbmMenuEntry *e
         value = player->stats[7];
         break;
     }
-    if ((FFXGetLang() == 0) && (func_001BD360() == 0)) {
-        func_00257810(value, x + 0x80, y, 0);
+    if ((FFXGetLang() == 0) && (MsGetSaveConfigEnglish() == 0)) {
+        abmap_draw_value_right(value, x + 0x80, y, 0);
         return;
     }
-    func_00257810(value, x + 0xA0, y, 0);
+    abmap_draw_value_right(value, x + 0xA0, y, 0);
 }
 
 void AbmapPadEntryDrawCommandIcon(AbmMenuWindow *menu, AbmMenuEntry *entry, int index, int x, int y)
 {
     if (entry->disabled == 0) {
-        func_00257720(entry->label.commandId, x - 0x1C, y - 4, 0);
+        abmap_draw_command_icon_name(entry->label.commandId, x - 0x1C, y - 4, 0);
     }
 }
 
@@ -1660,9 +1660,9 @@ void AbmapPadEntryDrawCommandIconCol4(AbmMenuWindow *menu, AbmMenuEntry *entry, 
         x -= 0x1C;
         if ((index & 3) == 3) {
             x -= 0x14;
-            func_00257720(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
         } else {
-            func_00257720(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
         }
     }
 }
@@ -1673,9 +1673,9 @@ void AbmapPadEntryDrawCommandIconCol3(AbmMenuWindow *menu, AbmMenuEntry *entry, 
         x -= 0x1C;
         if ((index & 3) >= 2) {
             x += 0x10;
-            func_00257720(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
         } else {
-            func_00257720(entry->label.commandId, x, y - 4, 0);
+            abmap_draw_command_icon_name(entry->label.commandId, x, y - 4, 0);
         }
     }
 }
@@ -1786,7 +1786,7 @@ void eiAbmStart(void)
     }
     AbmapFillCommandMenu(3, 0x40);
     if (FFXGetLang() == 0) {
-        if (FFXGetLang() == 0 && func_001BD360() == 0) {
+        if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
             abmap_menu_setup_window(2, 0x1A, 0x128, 0x1D, 6, 4, 0, 0x20, AbmapPadEntryDrawCommandIconCol4, 0);
         } else if (FFXGetLang() == 0) {
             abmap_menu_setup_window(2, 0x1A, 0x100, 0x1D, 8, 3, 0, 0x20, AbmapPadEntryDrawCommandIcon, 0);
@@ -1807,7 +1807,7 @@ void eiAbmStart(void)
         abmap_menu_setup_window(9, 0x1E, 0x118, 8, 1, 1, 0, 4, func_002646E0, 0);
     }
     addMenuPrim(9, func_00256FA0(0x2B), 0x2B);
-    if (FFXGetLang() == 0 && func_001BD360() == 0) {
+    if (FFXGetLang() == 0 && MsGetSaveConfigEnglish() == 0) {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xA, 1, 1, 0, 2, func_002646E0, 0);
     } else if (g_AbmapCjkText != 0) {
         abmap_menu_setup_window(0xA, 0x1E, 0x118, 0xB, 1, 1, 0, 2, func_002646E0, 0);
@@ -1985,7 +1985,7 @@ after_25B160:
     lpamng->f1156A = 0;
 }
 
-void func_002659F8(void)
+void eiAbmDraw(void)
 {
     SgDBuffDc *src;
 
@@ -2086,7 +2086,7 @@ void AbmapBuildInitialSave(SaveSphereGrid *dst)
 
 void eiAbmSetLang(void)
 {
-    if (func_001BD360() == 0) {
+    if (MsGetSaveConfigEnglish() == 0) {
         T6_VT->f10(0xD);
     } else {
         T6_VT->f10(7);
@@ -2097,7 +2097,7 @@ void eiAbmSetLang(void)
     FlushCache(0);
 }
 
-void *func_0011D678(s32 size);
+void *Sg_MemGetTmp(s32 size);
 
 void eiAbmLoad(void) {
     int w0, h0, w1, h1, h;
@@ -2110,8 +2110,8 @@ void eiAbmLoad(void) {
     h1 = D_0078E498.f14(0x11);
     h = h0 < h1 ? h1 : h0;
     /* DEBT(CAST): a word temporary keeps both table addresses live across allocation. */
-    g_AbmapSphereParams = (void *)(int)func_0011D678(w0 >= w1 ? w0 : w1);
-    g_AbmapExcelTable = (void *)(int)func_0011D678(h);
+    g_AbmapSphereParams = (void *)(int)Sg_MemGetTmp(w0 >= w1 ? w0 : w1);
+    g_AbmapExcelTable = (void *)(int)Sg_MemGetTmp(h);
     eiAbmSetLang();
 }
 

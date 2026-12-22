@@ -29,11 +29,11 @@ int func_01B0AEA0(void)
     if (D_01B00350 != 0) {
         int i;
         for (i = 0; i < D_01B00468; i++) {
-            func_0010C790(D_01B00470[i], 0);
+            Ch_DrawSetSituation(D_01B00470[i], 0);
         }
         for (i = 0; i < 2; i++) {
             if (D_01B00338[i] != 0) {
-                func_0010C790(D_01B00338[i], 0);
+                Ch_DrawSetSituation(D_01B00338[i], 0);
             }
         }
         D_01B0A7B8 = 1;

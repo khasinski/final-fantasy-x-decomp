@@ -26,7 +26,7 @@ extern ParticleScene9607 *D_01B0A988;
 extern struct YiMesh1854D8 *D_01B0A98C;
 extern u8 *D_01B0A990;
 
-void func_002B4980(void *a0);
+void op_oef2_set2(void *a0);
 P8PppCfg *func_002B49A0(void *a0, int a1, int a2);
 void func_01B06010(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B012B8(void);
@@ -45,7 +45,7 @@ int func_01B01058(void)
     P8PppMgr *manager;
     P8Task *task;
 
-    func_002B4980(D_01BABFD0);
+    op_oef2_set2(D_01BABFD0);
     arena = &D_01BC7140;
     D_01B0A8A0 = 0;
     D_01B0A8A4 = arena->work;

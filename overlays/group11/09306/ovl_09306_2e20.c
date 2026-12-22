@@ -68,8 +68,8 @@ void func_01B02E20(Ctx2E20 *ctx) {
         if (t >= 1.0f) {
             n->unk44 = 1.0f;
         }
-        func_002DD038(tmp, n->unk40->unk20, n->unk30);
-        func_002DD068(tmp, tmp, n->unk44);
+        sceVu0SubVector(tmp, n->unk40->unk20, n->unk30);
+        sceVu0ScaleVector(tmp, tmp, n->unk44);
         {
             float *dst = n->unk20;
             __asm__ volatile("lqc2     $vf1, 0(%0)\n"

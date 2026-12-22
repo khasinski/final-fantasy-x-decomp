@@ -4,7 +4,7 @@
 P9Camera *func_01B09BE8(int id);
 void func_01B0A070(P9Camera *slot, int samples1, int samples0, float amplitude1, float amplitude0);
 void func_01B0A090(P9Camera *slot);
-void func_00118098(u32 a, u32 b);
+void Sg_SetFocus(u32 a, u32 b);
 void func_01B060B8(s32 a);
 
 P9Word *func_01B0B110(P9Vm *vm, P9Word *pc)
@@ -24,7 +24,7 @@ P9Word *func_01B0B188(P9Vm *vm, P9Word *pc)
 
 P9Word *func_01B0B1C0(P9Vm *vm, P9Word *pc)
 {
-    func_00118098(pc->cmd.arg, pc[1].value);
+    Sg_SetFocus(pc->cmd.arg, pc[1].value);
     return pc + 2;
 }
 

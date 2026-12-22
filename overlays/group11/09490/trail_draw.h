@@ -4,6 +4,6 @@
 #include "ffx/types.h"
 
 extern ShapeDrawParams D_01B00F20;
-void *func_002CD590(void *, ShapeDrawParams *);
+void *op_shape_draw(void *, ShapeDrawParams *);
 
 #endif

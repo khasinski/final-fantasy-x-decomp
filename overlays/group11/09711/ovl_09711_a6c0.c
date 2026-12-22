@@ -24,7 +24,7 @@ extern u8 D_01D986F0[];
 void func_002B2730(int);
 void func_01B06CB8(void);
 void func_01B044C8(void *);
-void func_00103788(int);
+void Ch_DrawMainSituation(int);
 void func_01B04560(int, int, int, u8, u8, u8);
 void func_01B04650(int, int, int, int, u8, u8, u8, int);
 void func_01B05C70(void);
@@ -39,14 +39,14 @@ int func_01B0A6C0(void)
     if (D_01B0CB88 == 0) {
         return 0;
     }
-    func_001AACA0(D_006A3A70);
-    func_001A9EE0(D_006A3970);
+    MsCopyScreenMatrix(g_pppScreenMatrix);
+    MsCopyCameraMatrix(g_pppCameraMatrix);
     SelectParticleHeap(&D_01B0CA20);
     if (D_01B0C1A0.slotIndex != 0) {
         func_002B2730(0);
         func_01B06CB8();
     }
-    D_006A3BCC = D_01D986F0;
+    g_pppPacketPtr = D_01D986F0;
     func_01B044C8(&D_01B0C120);
     func_01B044C8(&D_01B0C1A0);
     func_01B044C8(&D_01B0C220);
@@ -65,7 +65,7 @@ int func_01B0A6C0(void)
     func_01B044C8(&D_01B0C8A0);
     func_01B044C8(&D_01B0C920);
     if (D_01B0C1A0.slotIndex != 0) {
-        func_00103788(1);
+        Ch_DrawMainSituation(1);
     }
     switch (D_01B0CAD8) {
     case 1:
@@ -100,10 +100,10 @@ int func_01B0A6C0(void)
     /* DEBT(FAKE): force the original s0 save and restore with a dummy output. */
     __asm__ volatile("" : "=r"(_s0));
     func_01B05C70();
-    if (D_006A3BC4 == 0) {
+    if (g_pppUpdatePaused == 0) {
         D_01B0CAD8 = D_01B0CAD4;
         D_01B0CAD0++;
     }
-    D_01B1D4AC = D_006A3BCC;
+    D_01B1D4AC = g_pppPacketPtr;
     return 0;
 }

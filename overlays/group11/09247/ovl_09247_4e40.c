@@ -40,7 +40,7 @@ void func_01B04E48(EgoShortVisit *a)
 
     if (a->done & 1) {
         Obj4DB0_09247_4e40 *obj = (Obj4DB0_09247_4e40 *)a->cur;
-        func_00103788((int)obj->p24);
+        Ch_DrawMainSituation((int)obj->p24);
         if (obj->flags & 1) {
             void *t0 = obj->p1C;
             void *t1;

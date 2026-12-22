@@ -21,13 +21,13 @@ void func_01B08448(void)
     u8 *state = D_01B102F0;
     int i;
     displacement[2] = -100000.0f;
-    func_002DD128(matrix);
-    func_002DD318(matrix, matrix, -*(float *)(state + 0x1B08));
+    sceVu0UnitMatrix(matrix);
+    sceVu0RotMatrixY(matrix, matrix, -*(float *)(state + 0x1B08));
     for (i = 1; i < D_01B00EE8.count; i++) {
         func_01B08D70(i, world, 0);
         DIFFERENCE(relative, world, state + 0xCA0);
         relative[3] = 1.0f;
-        func_002DCE08(relative, matrix, relative);
+        sceVu0ApplyMatrix(relative, matrix, relative);
         relative[2] += func_01B090E0(i);
         if (relative[2] > displacement[2]) {
             displacement[2] = relative[2];

@@ -372,7 +372,7 @@ void *rcdtRsd2New(void) {
 }
 
 void rcdtRsd2Delete(void *p) {
-    rcdtRsd2Load(p);
+    rcdtRsd2Fini(p);
     _rcFree(p);
 }
 
@@ -380,7 +380,7 @@ void rcdtRsd2Init(RsdData *p) {
     func_002EF0D0(p, 0, 0x20);
 }
 
-void rcdtRsd2Load(RsdData *d) {
+void rcdtRsd2Fini(RsdData *d) {
     int i;
 
     if (d->vtx != 0) {

@@ -38,7 +38,7 @@ int SndSyncTrans(int a)
 {
     int r;
 
-    r = func_002D5EA8(a);
+    r = SndSyncStandby(a);
     if (a == 0) {
         D_0078BA1C |= r;
     }
@@ -53,7 +53,7 @@ int SndSyncWaveTrans(int a)
 void SndSepTrans(void *a, int b)
 {
     SqsSeSeparateDataSend(a, b, 1);
-    func_002D5EA8(1);
+    SndSyncStandby(1);
 }
 
 void SndSepTransNonblock(void *a, int b)
@@ -139,7 +139,7 @@ void SndSetWaveData(s16 *arg0)
     p = arg0;
     for (i = 0; i < 16; i++, p++) {
         if (*p != -1) {
-            func_00251D58(i, *p);
+            SqsWaveSlotLoad(i, *p);
         }
     }
 }

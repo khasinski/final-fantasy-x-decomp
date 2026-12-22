@@ -53,7 +53,7 @@ void func_01B072D0(EgoIter *arg)
                     register u32 rnd __asm__("$3");
                     p->anim.frame = 0;
                     p->anim.timer = 0;
-                    r = func_001ACED8() - center;
+                    r = frnd() - center;
                     rnd = func_001ACEA0();
                     p->anim.timer = rnd;
                     p->animationIndex = ((rnd & 3) == 0);
@@ -68,10 +68,10 @@ void func_01B072D0(EgoIter *arg)
                     }
                     p->growth = 0.0f;
                     p->active = 1;
-                    p->vx = 2.0f - (func_001ACED8() - center) * 4.0f;
-                    p->vy = -(func_001ACED8() - center) * scale;
-                    p->vz = 2.0f - (func_001ACED8() - center) * 4.0f;
-                    func_002DD0B0(p->pos, st->v40);
+                    p->vx = 2.0f - (frnd() - center) * 4.0f;
+                    p->vy = -(frnd() - center) * scale;
+                    p->vz = 2.0f - (frnd() - center) * 4.0f;
+                    sceVu0CopyVector(p->pos, st->v40);
                     p->pos[1] -= 2.0f;
                 }
             }
@@ -110,7 +110,7 @@ void func_01B072D0(EgoIter *arg)
             if (p->active && p->c.rgba.a != 0) {
                 float scale;
                 u32 rot;
-                func_002DCE08(mat[3], D_01B009B0, p->pos);
+                sceVu0ApplyMatrix(mat[3], D_01B009B0, p->pos);
                 rot = p->rot;
                 scale = p->baseScale * p->growth;
                 mat[2][2] = scale;
@@ -136,7 +136,7 @@ void func_01B072D0(EgoIter *arg)
                      * register across the loop but rebuilds it from sp for this call. */
                     void *dst;
                     __asm__("addiu %0, $sp, 64" : "=r"(dst));
-                    func_002DCE38(dst, D_01B009F0, mat);
+                    sceVu0MulMatrix(dst, D_01B009F0, mat);
                 }
                 __asm__("" :: "r"(mtx));
                 if (p->growth < 4.0f) {

@@ -209,7 +209,7 @@ void ovl_09640_1180(void)
     func_01B05B20(0);
     s0 = func_01B05E50(0);
     s0->useTransform = 1;
-    func_002DD128(s0);
-    func_002DD318(s0, s0, s1->f740);
+    sceVu0UnitMatrix(s0);
+    sceVu0RotMatrixY(s0, s0, s1->f740);
     VEC_COPY(&s0->transform.m[3], &s1->v420);
 }

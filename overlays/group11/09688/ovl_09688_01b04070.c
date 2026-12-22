@@ -6,7 +6,7 @@
 
 extern s32 D_01B00B20[];
 
-extern void func_002DD128(float (*m)[4]);
+extern void sceVu0UnitMatrix(float (*m)[4]);
 extern void func_01B067B8(SeededTrail *a0, float (*m)[4], float *v);
 extern void func_01B06738(SeededTrail *a0, ShapeAnimation *tex);
 
@@ -37,7 +37,7 @@ void func_01B04070(P8Task *a0)
     }
 
     if (sub->mode == 0) {
-        func_002DD128(m00);
+        sceVu0UnitMatrix(m00);
         m00[2][2] = 0.2f;
         m00[1][1] = 0.2f;
         m00[0][0] = 0.2f;

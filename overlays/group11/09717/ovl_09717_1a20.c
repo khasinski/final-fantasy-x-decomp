@@ -213,17 +213,17 @@ void ovl_09717_1c70(void)
     if (p != 0) {
         func_01B06650(&p->animation, func_002B49A0(g_ovl_f140, 9, 0));
         func_01B02E08(-1, 10, 0, p);
-        p->pos[0] += func_002B3DB0(2.0f);
-        p->pos[2] += func_002B3DB0(2.0f);
-        p->velocity[0] = func_002B3DB0(0.1f);
-        p->velocity[1] = func_002B3DB0(0.2f);
-        p->velocity[2] = func_002B3DB0(0.1f);
-        p->angle = func_002B3DB0(3.1415927f);
+        p->pos[0] += op_random(2.0f);
+        p->pos[2] += op_random(2.0f);
+        p->velocity[0] = op_random(0.1f);
+        p->velocity[1] = op_random(0.2f);
+        p->velocity[2] = op_random(0.1f);
+        p->angle = op_random(3.1415927f);
         p->acceleration[0] = 0.0f;
         p->acceleration[1] = -0.005f;
         p->acceleration[2] = 0.0f;
         p->accelerationScale = 1.0f;
-        p->baseScale = (func_002B3DB0(0.5f) + 1.0f) * 0.5f;
+        p->baseScale = (op_random(0.5f) + 1.0f) * 0.5f;
         p->life = -1;
         p->colorDuration = 0;
     }
@@ -260,12 +260,12 @@ void ovl_09717_1e70(Ovl09717Obj *obj)
     float f;
 
     func_01B04038(m0, m1);
-    func_002DCF48(obj->m80, m1);
+    sceVu0InversMatrix(obj->m80, m1);
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 5.0f;
     v[3] = 1.0f;
-    func_002DCE08(obj->pos, obj->m80, v);
+    sceVu0ApplyMatrix(obj->pos, obj->m80, v);
     obj->pos[3] = 1.0f;
     f = func_01B074A0() * 0.01f;
     obj->f6C = f;
@@ -364,7 +364,7 @@ void ovl_09717_20d8(int idx)
     float f;
 
     obj = ovl_09717_1db8(idx);
-    f = (func_002B3DF8(0.5f) + 1.0f) * 0.6f;
+    f = (op_random_p(0.5f) + 1.0f) * 0.6f;
     obj->f6C = f;
     obj->f68 = f;
     obj->f64 = f;
@@ -446,11 +446,11 @@ void ovl_09717_22b8(OvlEvt *e)
     k = idx * 2;
     obj = &g_ovl_998c->objs2[k];
     pos = g_tbl_0c20[idx];
-    f = (func_002B3DB0(0.1f) + 1.0f) * 0.3f;
+    f = (op_random(0.1f) + 1.0f) * 0.3f;
     func_01B05288(&g_ovl_9888, obj, 5, 0, 0, 0, f);
     MMI_COPY_VEC_A3(obj->pos, pos);
     obj++;
-    f = (func_002B3DB0(0.1f) + 1.0f) * 0.3f;
+    f = (op_random(0.1f) + 1.0f) * 0.3f;
     func_01B05288(&g_ovl_9888, obj, 7, 30, 0, 0, f);
     MMI_COPY_VEC_A3(obj->pos, pos);
     obj->p104 = ovl_09717_2298;

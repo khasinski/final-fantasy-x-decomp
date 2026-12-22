@@ -43,7 +43,7 @@ int func_01B01C68(PtPool_09419_1c68 *pool)
             func_01B01658(pool, D_01B00FD0, pos);
         }
     }
-    if (func_0014AA50(1) != 0 && D_01B01170 < 0x19) {
+    if (AtelGetEffectFlag(1) != 0 && D_01B01170 < 0x19) {
         for (i = 0; i < 15; i++) {
             func_01B018D0(pool, D_01B00FD0, pos);
         }
@@ -65,5 +65,5 @@ int func_01B01C68(PtPool_09419_1c68 *pool)
         int prev = D_01B007D0;
         D_01B007D0 = func_01B03BA8(pool, &D_01B00FA0, prev, 50.0f);
     }
-    return func_0014AA50(2) == 0;
+    return AtelGetEffectFlag(2) == 0;
 }

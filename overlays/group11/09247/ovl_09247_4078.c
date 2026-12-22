@@ -35,7 +35,7 @@ void func_01B04078(Arg4078 *arg) {
     o->col30[1] = (float)o->particle.scale[1] * (1.0f / 4096.0f);
     o->col30[2] = (float)o->particle.scale[2] * (1.0f / 4096.0f);
     o->col30[3] = (float)o->particle.scale[3] * (1.0f / 4096.0f);
-    func_002DD0B0(o->dst40, arg->vec);
+    sceVu0CopyVector(o->dst40, arg->vec);
     ordered->flags = o->flags | 1U;
     v = arg->frames;
     ordered->remaining = v;
@@ -78,13 +78,13 @@ void func_01B04128(Arg4128 *arg) {
         PppPdt *part = cfg->config.parts[idx];
         node->mgr = mgr;
         node->owner = arg->owner;
-        D_006A3924 = mgr;
-        func_00267658(&node->particle, 0x1000, part, 1);
+        g_PppCurrentHeapMgr = mgr;
+        _pppStartPart(&node->particle, 0x1000, part, 1);
     }
     {
         s32 idx = arg->idx;
         ParticleNodeConfig *cfg = arg->cfg;
-        func_002DD0B0(arg->node->pos20, cfg->vecs[idx]);
+        sceVu0CopyVector(arg->node->pos20, cfg->vecs[idx]);
     }
     ordered->color[3] = 4096.0f;
     ordered->modulator = arg->modulator;
@@ -98,7 +98,7 @@ void func_01B04128(Arg4128 *arg) {
 void func_01B04240(Arg4240 *arg) {
     EffectNode *o = arg->node;
     if (!(o->flags & 4)) {
-        D_006A3924 = o->mgr;
+        g_PppCurrentHeapMgr = o->mgr;
         func_00267530(&o->particle);
         /* DEBT(ORDER): retain the cleanup return path after freeing the slot. */
         __asm__("");

@@ -12,9 +12,9 @@ int func_01B00730(int id)
     func_01B01A68();
     func_01B01C28();
     func_01B025D0();
-    func_002B22F8(0x3400, 0x800);
+    op_vram_clear(0x3400, 0x800);
     op_oef2_set2(D_01B07A10);
-    func_002D02E8(D_01B07A10, 0, 1000, 1);
+    op_oef2_tex_clut_cue_multi(D_01B07A10, 0, 1000, 1);
     func_002944B0(D_01B07A10, 0, 1000, 1);
     D_01B02C44 = 0;
     return 0;
