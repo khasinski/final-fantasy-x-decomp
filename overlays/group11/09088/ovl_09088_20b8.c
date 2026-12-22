@@ -99,7 +99,7 @@ s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
                     g_PppCurrentHeapMgr = mgr;
                     if (func_00267FA0(slot, PARTICLE_STEP_CALLBACKS) == 1) {
                         g_PppCurrentHeapMgr = mgr;
-                        func_00267530(slot);
+                        _pppAllFreePObject(slot);
                         e->flags &= 0x7FFF;
                         func_01B02820(list, e);
                     } else if (e->partCallbacks != 0) {

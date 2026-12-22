@@ -1,4 +1,5 @@
 #include "common.h"
+#include "ffx/particle_slot.h"
 
 #include "ovl_resident.h"
 #include "ovl_globals.h"
@@ -13,9 +14,7 @@ typedef struct {
     float f14;
     float f18;
     float f1C;
-    u8 buf20[0x1E];
-    u16 f3E;
-    u8 pad40[0x60];
+    Slot80 slot;
 } Ovl09563Obj;
 
 typedef struct {
@@ -44,7 +43,8 @@ extern void yiGetBackColor(void *);
 extern void yiSetBackColor(void *);
 extern void func_001CDDD8(int);
 extern int MsEffectCameraGet(int, int, int);
-extern void func_00267530(void *);
+struct PppMngFull;
+extern void _pppAllFreePObject(struct PppMngFull *);
 extern void _pppInitData(void *, void *);
 extern void pppInitEnv(void *, void *, void *, int);
 extern void pppCreateHeap(void *, void *, int);
@@ -79,14 +79,14 @@ void func_01B049C0(Ovl09563Obj *a0, int a1, int a2, int a3, int a4,
     a0->f14 = f1;
     a0->f18 = f2;
     a0->f1C = 1.0f;
-    func_01B00A90(a0->buf20, a1, f0, f1, f2, f3, f4, f5, f6, f7, f8);
+    func_01B00A90(&a0->slot, a1, f0, f1, f2, f3, f4, f5, f6, f7, f8);
 }
 
 void func_01B04A10(Ovl09563Obj *a0) {
-    if (a0->f3E != 0) {
+    if (a0->slot.slotIndex != 0) {
         g_PppCurrentHeapMgr = &D_01B06068;
-        func_00267530(a0->buf20);
-        a0->f3E = 0;
+        _pppAllFreePObject(&a0->slot);
+        a0->slot.slotIndex = 0;
     }
 }
 
@@ -95,7 +95,7 @@ void func_01B04A58(void) {
     OvlGroup *g = D_01B060A0;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 12; j++) {
-            g->objs[j].f3E = 0;
+            g->objs[j].slot.slotIndex = 0;
         }
         g++;
     }
@@ -200,9 +200,9 @@ int func_01B04AC0(void) {
         }
 
         if (D_01B06FD0 == 0x106 || D_01B06FD0 == 0x14D || D_01B06FD0 == 0x20F || D_01B06FD0 == 0x2E1) {
-            D_01B060A0[0].objs[0].f3E = 0;
+            D_01B060A0[0].objs[0].slot.slotIndex = 0;
         } else if (D_01B06FD0 == 0x122 || D_01B06FD0 == 0x1A4 || D_01B06FD0 == 0x23F) {
-            D_01B060A0[0].objs[0].f3E = 1;
+            D_01B060A0[0].objs[0].slot.slotIndex = 1;
         } else if (D_01B06FD4 == 0) {
             func_01B04A58();
             op_oef2_tex_clut_cue_multi(D_01B06FC0, 0, 19, 0x100);

@@ -53,7 +53,7 @@ s32 ovl_09064_01b0b170(Slot80 *a0)
     SelectParticleHeap(&D_01B004F8);
     if (func_00267FA0(a0, PARTICLE_STEP_CALLBACKS) != 0) {
         SelectParticleHeap(&D_01B004F8);
-        func_00267530(a0);
+        _pppAllFreePObject(a0);
         return 0;
     }
     return 1;

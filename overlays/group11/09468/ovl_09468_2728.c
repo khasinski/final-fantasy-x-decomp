@@ -95,7 +95,7 @@ void ovl_09468_2728(void *node, void *unused)
     g_PppCurrentHeapMgr = o->mgr;
     if (func_00267FA0(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = o->mgr;
-        func_00267530(pobj);
+        _pppAllFreePObject(pobj);
         msg[0] = o;
         fn_ovl_2ce0(msg);
         o->flags |= 4U;

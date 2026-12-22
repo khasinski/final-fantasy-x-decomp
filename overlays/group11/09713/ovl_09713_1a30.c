@@ -42,7 +42,7 @@ int func_01B01AE0(Slot80 *p)
     g_PppCurrentHeapMgr = &D_01B008A8;
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B008A8;
-        func_00267530(p);
+        _pppAllFreePObject(p);
         g_PppCurrentHeapMgr = &D_01B008A8;
         _pppStartPart(p, 0x1000, D_01B008A0->parts[1], 1);
     }

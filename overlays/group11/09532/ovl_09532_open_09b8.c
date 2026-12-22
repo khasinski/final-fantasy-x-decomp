@@ -128,6 +128,6 @@ int func_01B00F20(Slot80 *p)
 {
     func_01B01380(D_01B01FB0, D_01B00504);
     g_PppCurrentHeapMgr = &D_01B00528;
-    func_00267530(p);
+    _pppAllFreePObject(p);
     return 1;
 }

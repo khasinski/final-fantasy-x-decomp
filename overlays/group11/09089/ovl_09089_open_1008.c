@@ -8,12 +8,12 @@
 extern char D_01B02B78[];
 
 extern int func_01B020A0(const char *, int);
-extern void func_00267530(void *);
-
+struct PppMngFull;
+extern void _pppAllFreePObject(struct PppMngFull *);
 int func_01B01008(void *o)
 {
     func_01B020A0(D_01B02B78, D_01B008B0);
     g_PppCurrentHeapMgr = D_01B005F8;
-    func_00267530(o);
+    _pppAllFreePObject(o);
     return 1;
 }

@@ -110,7 +110,7 @@ void func_01B04280(Update *ctx)
     g_PppCurrentHeapMgr = o->mgr;
     if (func_00267FA0(pobj, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = o->mgr;
-        func_00267530(pobj);
+        _pppAllFreePObject(pobj);
         msg[0] = o;
         func_01B04618(msg);
         o->flags |= 4U;

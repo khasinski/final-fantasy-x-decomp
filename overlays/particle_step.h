@@ -7,6 +7,6 @@
 /* Overlay relocation names for pppSetMatrix, _pppRunPart and _pppAllFreePObject. */
 void pppSetMatrix(Slot80 *slot);
 int func_00267FA0(Slot80 *slot, int flags);
-void func_00267530(Slot80 *slot);
+void _pppAllFreePObject(Slot80 *slot);
 
 #endif

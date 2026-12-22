@@ -78,7 +78,7 @@ int func_01B19930(void)
 int func_01B19A18(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
-    func_00267530(&D_01B00840);
+    _pppAllFreePObject(&D_01B00840);
     func_01B1A348(D_01B1B078);
     return 1;
 }
@@ -122,7 +122,7 @@ int func_01B19B08(void)
 int func_01B19C10(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
-    func_00267530(&D_01B00940);
+    _pppAllFreePObject(&D_01B00940);
     func_01B1A348(D_01B1B0C0);
     return 1;
 }

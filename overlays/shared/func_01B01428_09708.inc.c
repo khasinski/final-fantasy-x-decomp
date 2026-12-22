@@ -14,7 +14,7 @@ int SHARED_FN(Slot80 *p)
     g_PppCurrentHeapMgr = &SHARED_S7;
     if (func_00267FA0(p, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &SHARED_S7;
-        func_00267530(p);
+        _pppAllFreePObject(p);
         g_PppCurrentHeapMgr = &SHARED_S7;
         _pppStartPart(p, 0x1000, SHARED_S8->parts[5], 1);
     }

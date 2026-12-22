@@ -86,7 +86,7 @@ int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
                     }
                     if (ret == 1) {
                         g_PppCurrentHeapMgr = manager;
-                        func_00267530(slot);
+                        _pppAllFreePObject(slot);
                         node->flags &= 0x7FFF;
                         fn_ovl_3fa0(list, node);
                     } else if (node->partCallbacks != 0) {

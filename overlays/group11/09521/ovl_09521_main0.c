@@ -145,7 +145,7 @@ int func_01B18C90(void)
 int func_01B18DB0(void)
 {
     g_PppCurrentHeapMgr = &D_01B00510;
-    func_00267530(&D_01B00540);
+    _pppAllFreePObject(&D_01B00540);
     func_01B1A348(D_01B1AF58, D_01B181E8);
     return 1;
 }
@@ -183,7 +183,7 @@ int func_01B18EC0(void)
     g_PppCurrentHeapMgr = &D_01B00510;
     if (func_00267FA0(&D_01B005C0, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
-        func_00267530(&D_01B005C0);
+        _pppAllFreePObject(&D_01B005C0);
         func_01B1A348(D_01B1AF88);
         return 0;
     }
@@ -223,7 +223,7 @@ int func_01B190B0(void)
     g_PppCurrentHeapMgr = &D_01B00510;
     if (func_00267FA0(&D_01B00640, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
-        func_00267530(&D_01B00640);
+        _pppAllFreePObject(&D_01B00640);
         func_01B1A348(D_01B1AFB0);
         return 0;
     }
@@ -271,7 +271,7 @@ int func_01B19308(void)
     g_PppCurrentHeapMgr = &D_01B00510;
     if (func_00267FA0(&D_01B00740, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
-        func_00267530(&D_01B00740);
+        _pppAllFreePObject(&D_01B00740);
         func_01B1A348(D_01B1AFE8);
         return 0;
     }
@@ -312,7 +312,7 @@ int func_01B19500(void)
     g_PppCurrentHeapMgr = &D_01B00510;
     if (func_00267FA0(&D_01B006C0, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
-        func_00267530(&D_01B006C0);
+        _pppAllFreePObject(&D_01B006C0);
         func_01B1A348(D_01B1B018);
         return 0;
     }
@@ -353,7 +353,7 @@ int func_01B196E8(void)
     g_PppCurrentHeapMgr = &D_01B00510;
     if (func_00267FA0(&D_01B007C0, PARTICLE_STEP_CALLBACKS) != 0) {
         g_PppCurrentHeapMgr = &D_01B00510;
-        func_00267530(&D_01B007C0);
+        _pppAllFreePObject(&D_01B007C0);
         func_01B1A348(D_01B1B048);
         return 0;
     }

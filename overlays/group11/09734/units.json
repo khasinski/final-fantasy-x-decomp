@@ -75,8 +75,7 @@
     "discovered_code_bytes": 44,
     "syms": {
       "D_006A3924": "0x006A3924",
-      "D_01B006B0": "0x01B00800",
-      "func_00267530": "0x00267530"
+      "D_01B006B0": "0x01B00800"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [
@@ -96,8 +95,7 @@
     "discovered_code_bytes": 44,
     "syms": {
       "D_006A3924": "0x006A3924",
-      "D_01B006B0": "0x01B00800",
-      "func_00267530": "0x00267530"
+      "D_01B006B0": "0x01B00800"
     },
     "cc": "tools/cc/ee-gcc2.96/bin/ee-gcc",
     "cflags": [

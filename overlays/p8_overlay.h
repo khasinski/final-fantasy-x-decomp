@@ -15,7 +15,8 @@ extern P8Mtx g_pppWorldScreenMatrix;
 extern P8Vec g_pppChrScale;
 extern void *g_pppPacketPtr;
 
-void _pppAllFreePObject(P8PObj *o);
+struct PppMngFull;
+void _pppAllFreePObject(struct PppMngFull *o);
 struct PppPdt;
 void _pppStartPart(P8PObj *o, int a1, struct PppPdt *pdt, int a3);
 void _pppInitData(P8PppCfg *cfg, void *data);

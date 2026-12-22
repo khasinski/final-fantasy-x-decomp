@@ -67,7 +67,7 @@ s32 func_01B02148(Slot80 *s3)
         *p6a = p9d8;
         if (func_00267FA0(s3, PARTICLE_STEP_CALLBACKS) != 0) {
             *p6a = p9d8;
-            func_00267530(s3);
+            _pppAllFreePObject(s3);
             idx = 0x1000;
             *p6a = p9d8;
             _pppStartPart(s3, idx, D_01B009D0->parts[3], 1);

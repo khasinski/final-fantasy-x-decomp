@@ -18,7 +18,7 @@ int SHARED_FN(Slot80 *p)
             HeapMgr *h = &D_01B007B8;
             g_PppCurrentHeapMgr = h;
         }
-        func_00267530(p);
+        _pppAllFreePObject(p);
         {
             HeapMgr *h = &D_01B007B8;
             g_PppCurrentHeapMgr = h;

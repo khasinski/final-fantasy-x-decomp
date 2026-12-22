@@ -152,7 +152,7 @@ int func_01B01390(void)
             return 0;
         }
         g_PppCurrentHeapMgr = &D_01B00478;
-        func_00267530(&D_01B004B0);
+        _pppAllFreePObject(&D_01B004B0);
         g_PppCurrentHeapMgr = &D_01B00478;
         _pppStartPart(&D_01B004B0, 0x1000, D_01B00474->parts[2], 1);
     }

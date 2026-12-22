@@ -20,6 +20,6 @@ extern int D_01B00BD4;
 extern unsigned short D_01B00BE0;
 extern unsigned short D_01B00BE4;
 extern unsigned char D_01B00BE6;
-extern void func_00267530(void *);
-
+struct PppMngFull;
+extern void _pppAllFreePObject(struct PppMngFull *);
 #endif /* OVL_09734_EXTERNS_H */

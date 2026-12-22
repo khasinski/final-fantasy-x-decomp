@@ -83,7 +83,7 @@ int func_01B00968(void)
 int func_01B00A60(void)
 {
     g_PppCurrentHeapMgr = &D_01B00610;
-    func_00267530(&D_01B00640);
+    _pppAllFreePObject(&D_01B00640);
     func_01B00E20(D_01B011A0, D_01B005F8);
     return 1;
 }

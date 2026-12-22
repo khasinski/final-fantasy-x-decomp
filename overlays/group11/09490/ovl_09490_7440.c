@@ -113,7 +113,7 @@ s32 func_01B07440(P8PppMgr *manager, u8 *packet) {
 
                     if (ret == 1) {
                         g_PppCurrentHeapMgr = manager;
-                        func_00267530(slot);
+                        _pppAllFreePObject(slot);
                         cur->flags &= ~0x8000;
                         func_01B07BF8(list, cur);
                     } else if (cur->partCallbacks != 0) {

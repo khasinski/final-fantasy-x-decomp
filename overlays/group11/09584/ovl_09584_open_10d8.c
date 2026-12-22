@@ -98,7 +98,7 @@ int func_01B01380(Slot80 *p)
         Ch_DrawSetSituation(D_01B00D68[i], 0);
     }
     g_PppCurrentHeapMgr = &D_01B00928;
-    func_00267530(p);
+    _pppAllFreePObject(p);
     return 1;
 }
 

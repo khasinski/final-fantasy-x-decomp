@@ -99,7 +99,7 @@ void func_01B04240(Arg4240 *arg) {
     EffectNode *o = arg->node;
     if (!(o->flags & 4)) {
         g_PppCurrentHeapMgr = o->mgr;
-        func_00267530(&o->particle);
+        _pppAllFreePObject(&o->particle);
         /* DEBT(ORDER): retain the cleanup return path after freeing the slot. */
         __asm__("");
     }

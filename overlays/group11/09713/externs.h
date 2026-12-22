@@ -12,7 +12,8 @@ extern void *D_01B00A64;
 extern unsigned char D_01B00AB0[];
 extern char D_01B02B78[];
 extern char D_STR[];
-extern void func_00267530(void *);
+struct PppMngFull;
+extern void _pppAllFreePObject(struct PppMngFull *);
 extern int func_01B020A0(const char *, int);
 
 #endif /* OVL_09713_EXTERNS_H */

@@ -4,6 +4,6 @@ extern unsigned char D_01B007B8[];
 int func_01B03D88(void *a0)
 {
     g_PppCurrentHeapMgr = D_01B007B8;
-    func_00267530(a0);
+    _pppAllFreePObject(a0);
     return 1;
 }

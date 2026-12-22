@@ -93,7 +93,7 @@ int func_01B00C70(void)
 int func_01B00D90(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
-    func_00267530(&D_01B004D0);
+    _pppAllFreePObject(&D_01B004D0);
     func_01B016A0(D_01B01A20, D_01B00954);
     return 1;
 }
@@ -136,7 +136,7 @@ int func_01B00EA0(void)
 int func_01B00FB0(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
-    func_00267530(&D_01B00550);
+    _pppAllFreePObject(&D_01B00550);
     func_01B016A0(D_01B01A50);
     return 0;
 }
@@ -179,7 +179,7 @@ int func_01B010B0(void)
 int func_01B011C8(void)
 {
     g_PppCurrentHeapMgr = &D_01B00498;
-    func_00267530(&D_01B005D0);
+    _pppAllFreePObject(&D_01B005D0);
     func_01B016A0(D_01B01A78);
     return 0;
 }
