@@ -59,7 +59,10 @@ extern void MsEffectReady(int, int);
 extern int MsEffectMotionLevel(int);
 extern void MsEffectTerminate(int);
 extern void op_oef2_set2(void *);
+extern void *op_spr_alloc(int);
+extern void op_spr_free(int);
 extern int Sg_GetCurExecFrames(void);
+extern void *Sg_PacketGetPtr(void);
 
 /* Additional frequently referenced resident functions */
 extern void func_002DD080(void *, void *, void *);

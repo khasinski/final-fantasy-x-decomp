@@ -36,7 +36,6 @@ extern u64 D_006F2CE0[];
 extern void *func_002DB6D8(s32);
 extern void func_002DBA28(void *, u32);
 extern void *Sg_GetDBuffDC(s32 *p);
-extern s32 Sg_PacketGetPtr(void);
 extern void func_01B00BE0(float *, float *, int, float *, float *);
 extern void func_01B03E40(float *, float *);
 extern float func_01B05B78(float, float, float, float);
