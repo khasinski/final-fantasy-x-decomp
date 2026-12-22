@@ -102,7 +102,7 @@ retry:
             func_002DD020(s + 0x2C0, s + 0x40, vec);
             *(float *)(s + 0x2CC) = 1.0f;
             if (*(s32 *)(s + 0x20) == 0) {
-                func_001CE050((int)(*(void **)(*(u8 **)(s + 0x30) + 0x54)), 0x49);
+                func_001CE050(*(int *)(*(u8 **)(s + 0x30) + 0x54), 0x49);
             }
             if (*(float *)(s + 0x2C) >= 1.0f) {
                 func_002DD020(s + 0x2C0, s + 0x40, s + 0x50);
@@ -212,7 +212,7 @@ retry:
             arg.p.b = 0;
             func_01B0D188(p);
 
-            func_001C5E90((int)D_01B0073C, D_01B00748, 2);
+            func_001C5E90(D_01B0073C, D_01B00748, 2);
             {
                 u8 *v1 = *(u8 **)(s + 0x30);
                 func_001CE2F0(*(s32 *)(v1 + 0x54), 5);

@@ -6,7 +6,7 @@
 typedef struct {
     void *a;
     void *b;
-    void *c;
+    int c;
     u8 d;
 } Args4B;
 
