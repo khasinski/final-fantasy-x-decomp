@@ -28,9 +28,9 @@ extern void func_01B01350(int, float *, int);
 extern void func_01B02D38(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(void *);
-extern void func_01B03B98(void *, void *, void *, int);
-extern P8PObj *func_01B03C70(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern ShapeAnimation **func_01B04200(P8PppMgr *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void func_01B04AA8(float *, float *, float *);
 extern void func_01B05218(AnimatedTrail *, ShapeAnimation *, float *);
 extern void func_01B056A8(void *, int, float);
@@ -60,8 +60,8 @@ int func_01B00A00(void)
     g_ptr_7630 = base;
 
     mgr->cfg = P8ParticleConfig(g_buf_c960, 0);
-    func_01B03B98(mgr, g_data_0040, g_ptr_7630, 0x40000);
-    func_01B03C70(mgr, &g_slot_73d0, 1, 0x12, 0, 0, 0.12f);
+    particle_mgr_init(mgr, g_data_0040, g_ptr_7630, 0x40000);
+    particle_mgr_start(mgr, &g_slot_73d0, 1, 0x12, 0, 0, 0.12f);
 
     func_01B01350(-1, vec, 0);
     g_slot_73d0.rot.v.y = func_01B01228(-1);
@@ -89,7 +89,7 @@ int func_01B00A00(void)
     for (i = 0; i < 5; i++, proj++, tbl++) {
         s32 val = *tbl + 0x14;
 
-        func_01B03C70(mgr, &proj->object, 2, val, 0, 0, 0.01f);
+        particle_mgr_start(mgr, &proj->object, 2, val, 0, 0, 0.01f);
         sceVu0CopyVector(proj->object.trans.f, vec);
 
         vec60[0] = op_random(1.0f);
@@ -111,7 +111,7 @@ int func_01B00A00(void)
         proj->onMove = 0;
         proj->flags = 1;
 
-        func_01B05218(&proj->trail, *func_01B04200(mgr, 0), proj->object.trans.f);
+        func_01B05218(&proj->trail, *particle_mgr_get_shape_anim(mgr, 0), proj->object.trans.f);
 
         proj->trail.spacing = 0.5f;
         proj->trail.startColor.rgba[0] = 0x20;

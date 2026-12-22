@@ -76,7 +76,7 @@ void func_01B024C8(void) {
     }
 
     obj = s + idx * 0x130;
-    func_01B05548(D_01B09290, obj, idx, 0, 0, 0, 0.3f);
+    particle_mgr_start(D_01B09290, obj, idx, 0, 0, 0, 0.3f);
     *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
     copy_vec(obj + 0xD0, s + 0xFC0);
     *(float *)(obj + 0xD4) -= 0.5f;

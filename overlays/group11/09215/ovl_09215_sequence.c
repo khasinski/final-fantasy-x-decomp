@@ -40,7 +40,7 @@ extern Burst_09215 D_01B07440[];
 extern u8 D_01B09140[][64], D_01B0EBC0[], D_01B00568[];
 extern void func_01B02938(int, int, int);
 extern void func_01B03010(int, P8Motion *, const P8MotCmd *);
-extern void func_01B03F48(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
+extern void particle_mgr_start(void *, void *, int, int, int, void (*)(Effect_09215 *), float);
 extern void func_01B01628(int, float *, int);
 extern float func_01B01500(int);
 extern int func_01B013D8(int);
@@ -48,8 +48,8 @@ extern void func_01B036D0(void *, void *, void *);
 extern void func_01B04C78(float *, float *, float *);
 extern void func_01B04D80(float *, float *, float *);
 extern void func_01B01038(Burst_09215 *);
-extern void func_01B04508(Effect_09215 *);
-extern void **func_01B044D8(void *, int);
+extern void particle_apply_damage(Effect_09215 *);
+extern void **particle_mgr_get_shape_anim(void *, int);
 extern void func_01B054F0(void *, void *, float *);
 extern void func_01B05980(Burst_09215 *, int, float);
 
@@ -91,14 +91,14 @@ void ovl_09215_sequence(void)
     case 2:
         index = state->index - 1;
         effect = &D_01B06140[index];
-        func_01B03F48(D_01B09348, effect, 2, 0, 0, 0, 0.1f);
+        particle_mgr_start(D_01B09348, effect, 2, 0, 0, 0, 0.1f);
         func_01B01628(-1, effect->pos, 2);
         effect->heading = func_01B01500(-1);
         effect->pos[1] += 11.0f;
         effect->rot[2] -= 17.0f;
 
         burst = &D_01B07440[index];
-        func_01B03F48(D_01B09348, burst, 0, 0, 0, 0, 0.11f);
+        particle_mgr_start(D_01B09348, burst, 0, 0, 0, 0, 0.11f);
         func_01B01628(-1, burst->effect.pos, 2);
         func_01B01628(index, burst->target, 1);
         model = D_01B09140[index];
@@ -118,7 +118,7 @@ void ovl_09215_sequence(void)
         burst->manager = D_01B09348;
         burst->w388 = 0;
         burst->index = index;
-        func_01B054F0(burst->particle, *func_01B044D8(D_01B09348, 0), burst->effect.pos);
+        func_01B054F0(burst->particle, *particle_mgr_get_shape_anim(D_01B09348, 0), burst->effect.pos);
         burst->duration = 56;
         burst->sizeZ = 0.8f;
         burst->mode = 16;
@@ -132,7 +132,7 @@ void ovl_09215_sequence(void)
         if (frames >= 2)
             frames--;
         effect = &D_01B06AC0[index];
-        func_01B03F48(D_01B09348, effect, 1, frames, 0, func_01B04508, 0.14f);
+        particle_mgr_start(D_01B09348, effect, 1, frames, 0, particle_apply_damage, 0.14f);
         func_01B01628(index, effect->pos, 1);
         effect->heading = func_01B01500(index);
         effect->handle = func_01B013D8(index);

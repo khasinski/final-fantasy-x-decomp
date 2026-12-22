@@ -38,7 +38,7 @@ void func_01B066E8(void);
 void *func_01B06578(void);
 s32 func_01B070D8(s32 a0);
 s32 MsGetSaveChrWeaponModel(s32 a0);
-void func_01B0A208(P8PObj *);
+void particle_apply_damage(P8PObj *);
 void func_01B095D8(void *a0, s32 a1, s32 a2);
 void func_01B09338(void *a0, s32 a1, void *a2, s32 a3);
 void func_01B06CD8(void *a0, void *a1, s32 a2);
@@ -85,7 +85,7 @@ void func_01B04B80(void)
     }
     group->count = cnt;
     group->completed = 0;
-    func_01B0A0B8(&D_01B0DBE0, group->source);
+    particle_mgr_free(&D_01B0DBE0, group->source);
     func_01B066E8();
     Ch_SetTransparent(func_01B06578(), 0.0f, 1);
 }
@@ -105,7 +105,7 @@ void func_01B04D48(void)
     Scene9688 *base = D_01B0DCA8;
     P8PObj *w = &base->items[15];
 
-    func_01B09C48(&D_01B0DBE0, w, 15, 0, 0, 0, 0.5f);
+    particle_mgr_start(&D_01B0DBE0, w, 15, 0, 0, 0, 0.5f);
     {
         u8 *hi;
         copy_vec(&w->trans.q, base->origin);
@@ -122,7 +122,7 @@ void func_01B04DC8(SceneMotion *sub, float *ang)
     s32 id;
 
     idx = MsGetSaveChrWeaponModel(func_01B070D8(-1)) - 16425;
-    func_01B09C48(&D_01B0DBE0, w, D_01B00DB0[idx], 0, 0, func_01B0A208, D_01B00DC8[idx]);
+    particle_mgr_start(&D_01B0DBE0, w, D_01B00DB0[idx], 0, 0, particle_apply_damage, D_01B00DC8[idx]);
     copy_vec(&w->trans.q, sub->end);
     *w->rot.f = ang[0];
     *(w->rot.f + 1) = ang[1];

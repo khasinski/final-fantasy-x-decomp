@@ -20,7 +20,7 @@ extern u8 D_01B91540[];
 extern void func_01B00C58(void);
 extern void func_01B00CE8(void);
 
-void func_01B043B0(void *, void *, void *, int);
+void particle_mgr_init(void *, void *, void *, int);
 void func_01B00D50(void);
 void func_01B00DB0(void);
 void func_01B07368(EffectScript *, EffectScriptWord *);
@@ -39,7 +39,7 @@ int func_01B00B50(void)
     D_01B07B6C = buf + 0xE0000;
     D_01B07B68 = buf + 0x148000;
     mgr->cfg = op_oef2_a_get(&D_01B0D5C0, 8, 0);
-    func_01B043B0(mgr, D_01B00040, buf, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, buf, 0x40000);
     func_01B00D50();
     func_01B00DB0();
     func_01B07368(&D_01B07AE8, D_01B00608);

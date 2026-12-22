@@ -44,8 +44,8 @@ extern void fn_ovl_2f88(int, P8Motion *, const P8MotCmd *);
 extern void fn_ovl_3648(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_3de8(void *, void *, void *, int);
-extern int fn_ovl_3ec0(void *, void *, float, int, int, int, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void fn_ovl_4bf0(void *, void *, void *);
 extern void fn_ovl_4cf8(void *, void *, void *);
 extern void fn_ovl_5248(BlurTrack *, int);
@@ -79,10 +79,10 @@ int ovl_09342_0990(void)
     res = g_ovl_res;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    fn_ovl_3de8(mgr, g_ovl_dat_0040, g_ovl_ptr_5ae0, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5ae0, 0x40000);
 
     ctx = &g_ovl_59b0;
-    fn_ovl_3ec0(mgr, ctx, 1.2f, 0, 66, 0, 0);
+    particle_mgr_start(mgr, ctx, 1.2f, 0, 66, 0, 0);
     fn_ovl_15a0(-1, ctx->trans.f, 3);
     ctx->rot.f[1] = fn_ovl_1478(-1);
     p += 0x240000;

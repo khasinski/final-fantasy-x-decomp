@@ -32,9 +32,9 @@ extern void fn_00267530(ObjBB60 *);
 extern void effect_list_remove(ListBB60 *, ObjBB60 *);
 extern ObjBB60 *effect_list_iter_get(ListBB60 *);
 extern void effect_list_iter_next(ListBB60 *);
-extern void fn_01b0a0d0(s32, s32);
+extern void effect_apply_damage(s32, s32);
 
-s32 ovl_09478_01b0bb60(ObjBB60 *a0) {
+s32 particle_mgr_free_all(ObjBB60 *a0) {
     s32 cnt = 0;
     ListBB60 *s1 = &a0->list;
     ObjBB60 *s0;
@@ -53,32 +53,32 @@ s32 ovl_09478_01b0bb60(ObjBB60 *a0) {
     return cnt;
 }
 
-u8 *ovl_09478_01b0bc10(ObjBB60 *a0, s32 a1) {
+u8 *particle_mgr_get_resource(ObjBB60 *a0, s32 a1) {
     return a0->f20 + a1 * 32;
 }
 
-s32 *ovl_09478_01b0bc20(ObjBB60 *a0, s32 a1) {
+s32 *particle_mgr_get_shape_anim(ObjBB60 *a0, s32 a1) {
     return a0->f24 + a1;
 }
 
-void ovl_09478_01b0bc30(void) {
-    fn_01b0a0d0(-5, 0);
+void effect_apply_damage_all(void) {
+    effect_apply_damage(-5, 0);
 }
 
-void ovl_09478_01b0bc40(void) {
-    fn_01b0a0d0(-5, 2);
+void effect_apply_damage_all_no_motion(void) {
+    effect_apply_damage(-5, 2);
 }
 
-void ovl_09478_01b0bc50(ObjBB60 *a0) {
-    fn_01b0a0d0(a0->f120, 0);
+void particle_apply_damage(ObjBB60 *a0) {
+    effect_apply_damage(a0->f120, 0);
 }
 
-void ovl_09478_01b0bc60(ObjBB60 *a0) {
-    fn_01b0a0d0(a0->f120, 8);
+void particle_apply_hit_motion_only(ObjBB60 *a0) {
+    effect_apply_damage(a0->f120, 8);
 }
 
-void ovl_09478_01b0bc70(ObjBB60 *a0) {
-    fn_01b0a0d0(a0->f120, 2);
+void particle_apply_damage_no_motion(ObjBB60 *a0) {
+    effect_apply_damage(a0->f120, 2);
 }
 
 void effect_list_pool_init(void) {

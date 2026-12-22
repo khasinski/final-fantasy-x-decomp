@@ -16,13 +16,13 @@ extern int D_01B0A2B4;
 extern EffectScript D_01B0A240;
 extern P8Motion D_01B0A2A0;
 extern u8 D_01B00658[];
-extern void D_01B06750(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
 void func_01B07538(void);
 int func_01B09760(EffectScript *);
 extern int func_01B05330(P8Motion *);
 void effect_task_free(void *a0);
-int func_01B06290(void *a0, void *a1);
+int particle_mgr_update(void *a0, void *a1);
 void func_01B03890(int a0, void *a1, int a2);
 float func_01B03768(int a0);
 void func_01B00C58(void);
@@ -38,7 +38,7 @@ float func_01B06D90(float f0, void *a0, int a1, int a2);
 float func_01B07088(void *a0, void *a1);
 void func_01B06EE0(void *a0, void *a1, void *a2);
 void func_01B077D8(void *a0, void *a1, void *a2);
-void func_01B06620(void *a0, void *a1);
+void particle_mgr_free(void *a0, void *a1);
 
 void func_01B019D8(void);
 
@@ -66,7 +66,7 @@ void func_01B01910(void)
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B06290(&D_01B0A1F8, D_01B0A23C);
+        r = particle_mgr_update(&D_01B0A1F8, D_01B0A23C);
     } else {
         r = 0;
     }
@@ -142,7 +142,7 @@ void func_01B01AF8(void)
         float ang;
         u8 *s0;
 
-        func_01B061B0(&D_01B0A1F8, s1, 6, 0, 0, 0, 0.2f);
+        particle_mgr_start(&D_01B0A1F8, s1, 6, 0, 0, 0, 0.2f);
         {
             float *dst = s1->trans.f;
             float *src = w->origin;
@@ -219,7 +219,7 @@ void func_01B01D90(void)
         idx = 7;
     }
     s0 = &w->objects[idx];
-    func_01B061B0(&D_01B0A1F8, s0, idx, 0, 0x9B, func_01B01D78, 0.02f);
+    particle_mgr_start(&D_01B0A1F8, s0, idx, 0, 0x9B, func_01B01D78, 0.02f);
     s0->rot.f[1] = w->angle;
     s0->on_tick = func_01B01C48;
     s0->mode = 2;
@@ -232,7 +232,7 @@ void func_01B01E60(void)
     float ang;
     u8 *v0;
 
-    func_01B061B0(&D_01B0A1F8, s0, 9, 0, 0, 0, 0.08f);
+    particle_mgr_start(&D_01B0A1F8, s0, 9, 0, 0, 0, 0.08f);
     {
         float *dst = s0->trans.f;
         float *src = w->origin;
@@ -309,7 +309,7 @@ void func_01B01FF0(PathTask *arg)
         P8PObjFn cb;
         P8PObj *impact;
 
-        func_01B06620(&D_01B0A1F8, &path->moving);
+        particle_mgr_free(&D_01B0A1F8, &path->moving);
         switch (path->spline.mode) {
         case 0:
             effectId = 4;
@@ -321,9 +321,9 @@ void func_01B01FF0(PathTask *arg)
             effectId = 3;
             break;
         }
-        cb = (path->spline.center == 1) ? D_01B06750 : 0;
+        cb = (path->spline.center == 1) ? effect_apply_damage_all : 0;
         impact = &path->impact;
-        func_01B061B0(&D_01B0A1F8, impact, effectId, 0, 0, cb, 0.05f);
+        particle_mgr_start(&D_01B0A1F8, impact, effectId, 0, 0, cb, 0.05f);
         impact->rot.f[1] = path->moving.rot.f[1];
         {
             float *dst = path->impact.trans.f;

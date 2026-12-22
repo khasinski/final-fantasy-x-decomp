@@ -23,7 +23,7 @@
       "g_hdr_40": "0x01B00040",
       "g_528": "0x01B00528",
       "ovl_0f50": "0x01B00F50",
-      "ovl_3ae8": "0x01B03AE8",
+      "particle_mgr_init": "0x01B03AE8",
       "ovl_7150": "0x01B07150",
       "effect_task_alloc": "0x01B03860",
       "effect_task_enqueue": "0x01B03A28",
@@ -32,7 +32,7 @@
       "ovl_7170": "0x01B07170",
       "ovl_0c88": "0x01B00C88",
       "effect_task_free": "0x01B038E0",
-      "ovl_3ca0": "0x01B03CA0"
+      "particle_mgr_update": "0x01B03CA0"
     },
     "cflags": [
       "-O2"
@@ -53,7 +53,7 @@
       "g_7818": "0x01B07818",
       "g_res_data": "0x01B0D040",
       "g_510": "0x01B00510",
-      "ovl_3bc0": "0x01B03BC0",
+      "particle_mgr_start": "0x01B03BC0",
       "ovl_7308": "0x01B07308",
       "ovl_4f88": "0x01B04F88",
       "ovl_1740": "0x01B01740"

@@ -63,7 +63,7 @@ extern Ovl09494Work_09437_2d48 *D_01B0A310;
 
 
 extern void *func_01B03630(int);
-extern void func_01B06578(void *, void *);
+extern void particle_mgr_free(void *, void *);
 
 void func_01B028B8(SubObj_09437_2d48 *o);
 void func_01B02A88(SubObj_09437_2d48 *o);
@@ -75,5 +75,5 @@ void func_01B02B40(void)
 
 void func_01B02B68(void)
 {
-    func_01B06578(D_01B0A228, &D_01B0A310->s850);
+    particle_mgr_free(D_01B0A228, &D_01B0A310->s850);
 }

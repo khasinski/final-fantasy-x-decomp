@@ -42,7 +42,7 @@ void func_01B041E0(P8Task *task) {
 }
 
 void func_01B042D8(SeededTrail *sub) {
-    func_01B06A40(sub, *func_01B0A4A8(&D_01B0DEB0, 0xA));
+    func_01B06A40(sub, *particle_mgr_get_shape_anim(&D_01B0DEB0, 0xA));
     sub->steps = 0x10;
     sub->spacing = 1.0f;
     sub->endScale = 0.5f;

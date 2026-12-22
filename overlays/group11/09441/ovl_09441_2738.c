@@ -2,7 +2,7 @@
 
 extern u8 D_01B10250[];
 
-void func_01B04688(int a0, int a1);
+void effect_apply_damage(int a0, int a1);
 void func_01B055D8(void *a0, int a1, int a2);
 
 void func_01B02738(P8PObj *a0)
@@ -12,6 +12,6 @@ void func_01B02738(P8PObj *a0)
 
 void func_01B02750(P8PObj *a0)
 {
-    func_01B04688(a0->param.chr, 0);
+    effect_apply_damage(a0->param.chr, 0);
     func_01B055D8(D_01B10250, 0, 3);
 }

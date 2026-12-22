@@ -10,7 +10,7 @@ extern unsigned char D_01BD9FC0[];
 extern int func_01B029D8(int);
 extern float func_01B02F98(int);
 extern void func_01B04CD0(void *, void *, void *);
-extern void func_01B05548(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B06380(float *, float *, float *);
 extern void func_01B09048(void *, int, int, float, float);
 

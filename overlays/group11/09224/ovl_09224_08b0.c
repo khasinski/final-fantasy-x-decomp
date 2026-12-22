@@ -19,7 +19,7 @@ extern const P8MotCmd D_01B00418[];
 extern void D_01B00B88(P8Task *);
 extern void D_01B00BB8(P8Task *);
 
-extern void func_01B03AA8(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01260(s32, void *, s32);
 extern float func_01B01138(s32);
 extern void func_01B048B0(void *, void *, void *);
@@ -47,10 +47,10 @@ s32 ovl_09224_08b0(void)
     s2 = D_01B0B910;
     s4 = &D_01B06078;
     s4->cfg = P8ParticleConfig(s2, 0);
-    func_01B03AA8(s4, D_01B00040, D_01B06320, 0x40000);
+    particle_mgr_init(s4, D_01B00040, D_01B06320, 0x40000);
 
     s0 = &D_01B060C0[0];
-    func_01B03B80(s4, s0, 0, 24, 0, 0, 0.03f);
+    particle_mgr_start(s4, s0, 0, 24, 0, 0, 0.03f);
     func_01B01260(-1, &s0->trans.f, 0);
     s0->rot.v.y = func_01B01138(-1);
     s0->trans.v.y -= 8.0f;
@@ -75,7 +75,7 @@ s32 ovl_09224_08b0(void)
         w->cbHit = D_01B00DA0;
         w->delay = 28;
         w->index = 0;
-        tex = *func_01B04110(s4, 0);
+        tex = *particle_mgr_get_shape_anim(s4, 0);
         func_01B04F48(&w->animation, tex);
         w->flags = 1;
         w->color.packed = 0x80808080;

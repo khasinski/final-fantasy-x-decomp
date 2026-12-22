@@ -16,7 +16,7 @@ extern u8 *D_01B0A47C;
 extern u8 *D_01B0A480;
 extern u8 D_01B0FB90[];
 
-extern void func_01B06128(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01CB0(void);
 extern void func_01B01DC8(void);
 extern void func_01B09790(EffectScript *, EffectScriptWord *);
@@ -38,7 +38,7 @@ s32 func_01B01A60(void) {
     D_01B0A47C = s1 + 0x1E0000;
     D_01B0A478 = s1 + 0x230000;
     s0->cfg = P8ParticleConfig(D_01B0FB90, 0);
-    func_01B06128(s0, D_01B00040, s1, 0x40000);
+    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
     func_01B01CB0();
     func_01B01DC8();
     func_01B09790(&D_01B0A398, D_01B00720);

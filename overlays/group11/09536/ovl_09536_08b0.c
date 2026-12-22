@@ -44,7 +44,7 @@ extern unsigned char g_ovl_dat_0040[];
 extern unsigned char g_ovl_dat_0450[];
 extern P8MotCmd g_ovl_cam_cfg[];
 extern Ovl09536Ctx g_ovl_ctx;
-extern unsigned char g_ovl_dat_3f20[];
+extern unsigned char particle_apply_damage[];
 extern P8Motion g_ovl_dat_4808;
 extern Ovl09536Fade g_ovl_fades[];
 extern Ovl09536ColorFade *g_ovl_cfade_p;
@@ -63,8 +63,8 @@ extern void fn_ovl_2e70(int);
 extern void fn_ovl_30e8(void *, void *, void *);
 extern Ovl09536Task *effect_task_alloc(int (*)(void));
 extern void effect_task_enqueue(Ovl09536Task *);
-extern void fn_ovl_3888(P8PppMgr *, void *, void *, int);
-extern void fn_ovl_3960(P8PppMgr *, P8PObj *, int, int, int, void *, float);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
 extern void fn_ovl_4490(Ovl09536Fade *, float, float, int, int);
 extern void fn_ovl_46c8(Ovl09536ColorFade *);
 
@@ -86,7 +86,7 @@ int ovl_09536_08b0(void) {
     g_ovl_ptr_5c04 = p + 0x40000;
     g_ovl_ptr_5c00 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_dat_c870, 0);
-    fn_ovl_3888(mgr, g_ovl_dat_0040, g_ovl_ptr_5c00, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5c00, 0x40000);
     fn_ovl_2430(targets);
 
     obj = g_ovl_objs;
@@ -100,11 +100,11 @@ int ovl_09536_08b0(void) {
         void *slot;
 
         if (fn_ovl_1980(id) == 0) {
-            fn_ovl_3960(mgr, obj, 0, delay, 30, g_ovl_dat_3f20, scale);
+            particle_mgr_start(mgr, obj, 0, delay, 30, particle_apply_damage, scale);
             fn_ovl_1040(id, &obj->trans, 7);
             obj->trans.v.y -= 0.5f;
         } else {
-            fn_ovl_3960(mgr, obj, 1, delay, 30, g_ovl_dat_3f20, scale);
+            particle_mgr_start(mgr, obj, 1, delay, 30, particle_apply_damage, scale);
             fn_ovl_1040(id, &obj->trans, 5);
         }
 

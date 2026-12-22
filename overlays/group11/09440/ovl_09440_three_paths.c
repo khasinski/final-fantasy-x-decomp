@@ -1,7 +1,7 @@
 /* Set up three curved paths from the effect origin to the battle position. */
 #include "paths.h"
 
-extern void **func_01B06740(P8PppMgr *, int);
+extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void func_01B06FE8(void *, void *, void *), func_01B03890(int, void *, int);
 extern void func_01B07758(void *, void *, void *);
 extern PathTask *effect_task_alloc(void (*)(PathTask *));
@@ -120,7 +120,7 @@ void func_01B02D18(void)
     register EffectWork *work __asm__("$23") = D_01B0A2C0;
     /* DEBT(FAKE): Keep the quarter-point address live across the dispatch. */
     int quarterIndex;
-    void *shape = *func_01B06740(&D_01B0A1F8, 3);
+    void *shape = *particle_mgr_get_shape_anim(&D_01B0A1F8, 3);
     float angle;
     /* DEBT(REG): Keep path in $22 for the assignment from work->paths. */
     register CurvedPath *path __asm__("$22");
@@ -173,7 +173,7 @@ void func_01B02D18(void)
 
         spline = &record->spline;
         copyPathPoint(frame.point.f, originAddress);
-        func_01B061B0(&D_01B0A1F8, &path->moving, 0, 0, 0, 0, 0.008f);
+        particle_mgr_start(&D_01B0A1F8, &path->moving, 0, 0, 0, 0, 0.008f);
         record->moving.rot.f[1] = work->angle;
         pathBase = &path->startCopy;
         middle = &middlePath->spline.control[2];

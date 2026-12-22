@@ -22,7 +22,7 @@ extern WorkA480 *D_01B0A480;
 extern u8 D_01B0A2F8[];
 
 extern EffObj_09474_2f08 *func_01B0A260(void);
-extern void func_01B060D0(void *, EffObj_09474_2f08 *, int, int, int, int, float);
+extern void particle_mgr_start(void *, EffObj_09474_2f08 *, int, int, int, int, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
@@ -43,13 +43,13 @@ void func_01B02F08(P8Task *task)
 
     e = func_01B0A260();
     if (e != 0) {
-        func_01B060D0(D_01B0A2F8, e, 1, 0, 0, 0, 0.01f);
+        particle_mgr_start(D_01B0A2F8, e, 1, 0, 0, 0, 0.01f);
         copy_q(&e->vD0, &w->vCD0);
         e->fC4 = w->fEC8;
 
         e = func_01B0A260();
         if (e != 0) {
-            func_01B060D0(D_01B0A2F8, e, 0, 0, 0, 0, 0.02f);
+            particle_mgr_start(D_01B0A2F8, e, 0, 0, 0, 0, 0.02f);
             copy_q(&e->vD0, &w->vCD0);
             e->fC4 = w->fEC8;
         }

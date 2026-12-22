@@ -37,8 +37,8 @@ extern const P8MotCmd D_01B005C8[];
 extern BlurTrack D_01B08250;
 extern ParticleShake D_01B08270;
 
-extern void func_01B04010(void *, void *, void *, s32);
-extern int func_01B040E8(void *, void *, s32, s32, s32, void *, float);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern int particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B061D8(void *, void *, void *, s32);
@@ -68,9 +68,9 @@ s32 ovl_09424_0a50(void)
     D_01B08800 = p;
     mgr = &D_01B08300;
     mgr->cfg = P8ParticleConfig(D_01B0D9B0, 0);
-    func_01B04010(mgr, D_01B00040, D_01B08800, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B08800, 0x40000);
     e = &D_01B08340;
-    func_01B040E8(mgr, e, 0, 0, 0, 0, 0.05f);
+    particle_mgr_start(mgr, e, 0, 0, 0, 0, 0.05f);
     e->on_tick = func_01B012A8;
 
     e = D_01B063A0;
@@ -78,7 +78,7 @@ s32 ovl_09424_0a50(void)
     p568 = D_01B00568;
     for (i = 0; i < 5; i++, p6990++) {
         s32 val = *p568;
-        func_01B040E8(mgr, e, 2, val, 0, (void *)func_01B012B0, 0.08f);
+        particle_mgr_start(mgr, e, 2, val, 0, (void *)func_01B012B0, 0.08f);
         e++;
         p6990->w4D0 = val;
         t = effect_task_alloc(func_01B00DD8);

@@ -1,6 +1,6 @@
 #define BEAM_PATH_INIT func_01B025B8
 #define BEAM_DIRECTION func_01B08020
-#define BEAM_SETUP func_01B072F0
+#define BEAM_SETUP particle_mgr_start
 #define BEAM_MODEL_TABLE D_01B0BB70
 #define BEAM_MODEL_ID 2
 #include "group11/beam_path.inc"

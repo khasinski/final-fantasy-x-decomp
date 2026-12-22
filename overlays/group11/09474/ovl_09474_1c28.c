@@ -22,7 +22,7 @@ extern s32 D_01B0A48C;
 extern u8 D_01B0FA30[];
 extern u8 D_01C028C0[];
 
-extern void func_01B05FF8(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01F28(void);
 extern void func_01B01F98(void);
 extern void func_01B020F0(void);
@@ -57,7 +57,7 @@ s32 func_01B01C28(void) {
 
     t = (P8PppMgr *)D_01B0A2F8;
     t->cfg = P8ParticleConfig(D_01B0FA30, 0);
-    func_01B05FF8(t, D_01B00040, base, 0x40000);
+    particle_mgr_init(t, D_01B00040, base, 0x40000);
 
     func_01B01F28();
     func_01B01F98();

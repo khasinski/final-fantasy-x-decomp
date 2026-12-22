@@ -15,10 +15,10 @@ extern void *MsGetWeaponHandle(u32, int);
 extern void func_01B015A0(int, MotionVector *, int);
 extern void func_01B016D0(int, MotionVector *);
 extern s32 func_01B02098(int, int);
-extern void func_01B02900(s32, int);
+extern void effect_apply_damage(s32, int);
 extern int func_01B03040(P8Motion *);
 extern void effect_task_free(P8Task *);
-extern int func_01B03FA0(void *, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09342_10d0(int a0);
 void ovl_09342_1128(u8 *a0, int a1, int a2);
@@ -26,7 +26,7 @@ void ovl_09342_1128(u8 *a0, int a1, int a2);
 void ovl_09342_0ed0(P8Task *a0)
 {
     int r1 = func_01B03040(&D_01B055F8);
-    int r2 = func_01B03FA0(D_01B05970, D_01B05AE4);
+    int r2 = particle_mgr_update(D_01B05970, D_01B05AE4);
     int i;
     int n;
 
@@ -55,7 +55,7 @@ void ovl_09342_0fb0(P8Task *a0)
         return;
     }
     if (e->motion.done == 0 && func_01B03040(&e->motion) == 1) {
-        func_01B02900(e->motion.slot, 2);
+        effect_apply_damage(e->motion.slot, 2);
     }
     VU0_ADD_XYZ_INPLACE(&e->velocity, &e->acceleration);
 

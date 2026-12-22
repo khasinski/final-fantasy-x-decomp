@@ -35,10 +35,10 @@ extern u8 D_01B0DB50[];
 
 extern void func_01B012D8(P8PObj *);
 extern void func_01B01338(void);
-extern void func_01B04B80(void);
-extern void func_01B04B90(void);
+extern void particle_apply_damage(void);
+extern void particle_apply_hit_motion_only(void);
 
-void func_01B045C0(void *, void *, int, int, float, int, void *);
+void particle_mgr_start(void *, void *, int, int, float, int, void *);
 void func_01B01CA0(int, void *, int);
 extern void func_01B036F8(int, P8Motion *, const P8MotCmd *);
 void func_01B03490(int, void *, void *);
@@ -80,7 +80,7 @@ void func_01B01348(Task09393 *t)
         tgt = slot + 3;
         fp_tgt = tgt;
 
-        func_01B045C0(D_01B07AE8, ctx, 2, 2, 0.1f, 0, 0);
+        particle_mgr_start(D_01B07AE8, ctx, 2, 2, 0.1f, 0, 0);
         ctx->rot.v.y = w->unk1A14;
         ctx->on_tick = func_01B012D8;
         ctx->param.chr = chr;
@@ -117,10 +117,10 @@ void func_01B01348(Task09393 *t)
                 owner = fp_tgt;
                 cb = func_01B01338;
             } else {
-                cb = func_01B04B90;
+                cb = particle_apply_hit_motion_only;
             }
         } else {
-            cb = func_01B04B80;
+            cb = particle_apply_damage;
         }
 
         sc = (op_random(0.2f) + 1.0f) * 0.13f;
@@ -128,7 +128,7 @@ void func_01B01348(Task09393 *t)
             int off = idx * 304;
             ctx = (P8PObj *)((u8 *)w->ctxB + off);
         }
-        func_01B045C0(D_01B07AE8, ctx, 0, 6, sc, 0, cb);
+        particle_mgr_start(D_01B07AE8, ctx, 0, 6, sc, 0, cb);
         ctx->rot.v.y = w->unk1A14;
         func_01B01CA0(tgt, ctx->trans.f, 3);
         ctx->trans.f[1] -= 10.0f;

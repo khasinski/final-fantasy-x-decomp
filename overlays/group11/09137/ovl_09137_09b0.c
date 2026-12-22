@@ -15,10 +15,10 @@ extern u8 g_tbl_540[];
 extern P8Fade g_fade_4f70[];
 extern void fn_ovl_0b70(P8Task *);
 extern void fn_ovl_0bf8(struct ScriptWork *, int);
-extern void fn_ovl_3ef0(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-extern void fn_ovl_3878(P8PppMgr *, void *, void *, int);
-extern void fn_ovl_3950(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_1030(int, void *, int);
 extern void fn_ovl_30d8(void *, void *, void *);
 extern void fn_ovl_4450(float, float);
@@ -38,10 +38,10 @@ int ovl_09137_09b0(void)
     g_ptr_4ff0 = s0 + 0xC0000;
     s2 = &g_work_4ff8;
     s2->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    fn_ovl_3878(s2, g_hdr_40, g_ptr_5170, 0x40000);
+    particle_mgr_init(s2, g_hdr_40, g_ptr_5170, 0x40000);
 
     s1 = &g_obj_5040;
-    fn_ovl_3950(s2, s1, 0, 0, 0x12, fn_ovl_3ef0, 0.3f);
+    particle_mgr_start(s2, s1, 0, 0, 0x12, effect_apply_damage_all, 0.3f);
     fn_ovl_1030(0, &s1->trans, 5);
 
     s0 = s0 + 0x140000;

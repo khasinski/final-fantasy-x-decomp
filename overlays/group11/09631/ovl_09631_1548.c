@@ -32,7 +32,7 @@ extern void *D_01B0A1E8;
 extern void *D_01B01244;
 
 void op_oef2_set2(void *a0);
-void func_01B06190(P8PppMgr *a0, void *a1, void *a2, int a3);
+void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B017B8(void);
 void func_01B01A70(void);
 void func_01B018D0(void);
@@ -51,7 +51,7 @@ void func_01B019D8(void *a0);
 void func_01B07E18(void);
 void func_01B01940(void);
 void effect_task_free(void *a0);
-int func_01B06348(P8PppMgr *a0, void *a1);
+int particle_mgr_update(P8PppMgr *a0, void *a1);
 extern void MsEffectTerminate(int);
 void func_01B03948(int a0, void *a1, int a2);
 float func_01B03820(int a0);
@@ -86,7 +86,7 @@ int func_01B01548(void)
     D_01B0A1E0 = s0 + 0x1C0000;
     s1 = &D_01B0A0B8;
     s1->cfg = P8ParticleConfig(D_01B0F920, 0);
-    func_01B06190(s1, D_01B00040, s0, 0x40000);
+    particle_mgr_init(s1, D_01B00040, s0, 0x40000);
     func_01B017B8();
     func_01B01A70();
     func_01B018D0();
@@ -129,7 +129,7 @@ void func_01B01750(void)
 {
     u8 *s0 = D_01B0A1E0;
 
-    if (func_01B06348(&D_01B0A0B8, D_01B0A0FC) == 1) {
+    if (particle_mgr_update(&D_01B0A0B8, D_01B0A0FC) == 1) {
         if (*(int *)(s0 + 0x3158) == 1) {
             MsEffectTerminate(D_01B0A0B0);
         }

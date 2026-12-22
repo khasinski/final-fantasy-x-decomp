@@ -14,7 +14,7 @@
       "D_01B003B0": "0x01B003B0",
       "D_01B004B4": "0x01B004B4",
       "D_01B007B0": "0x01B007B0",
-      "D_01B03C78": "0x01B03C78",
+      "particle_apply_damage": "0x01B03C78",
       "D_01B041B8": "0x01B041B8",
       "D_01B04200": "0x01B04200",
       "D_01B04B80": "0x01B04B80",
@@ -26,8 +26,8 @@
       "func_01B02E40": "0x01B02E40",
       "effect_task_alloc": "0x01B03358",
       "effect_task_enqueue": "0x01B03520",
-      "func_01B035E0": "0x01B035E0",
-      "func_01B036B8": "0x01B036B8"
+      "particle_mgr_init": "0x01B035E0",
+      "particle_mgr_start": "0x01B036B8"
     },
     "cflags": [
       "-O2"

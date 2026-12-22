@@ -7,7 +7,7 @@ extern ParticleScene9351 *D_01B0E828;
 extern void D_01B037E0(ParticleModel *);
 extern void D_01B03800(ParticleModel *);
 
-extern void func_01B08B18(void *, ParticleModel *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, ParticleModel *, s32, s32, s32, s32, float);
 extern void func_01B0C650(BlurTrack *, s32);
 
 void func_01B03930(void)
@@ -17,13 +17,13 @@ void func_01B03930(void)
     ParticleModelMotion *motion;
     BlurTrack *blur;
 
-    func_01B08B18(D_01B0D6B8, model, 8, 0, 0, 0, 0.04f);
+    particle_mgr_start(D_01B0D6B8, model, 8, 0, 0, 0, 0.04f);
     model->pitch = scene->facing[0];
     model->update = D_01B037E0;
     model->heading = scene->facing[1];
 
     model++;
-    func_01B08B18(D_01B0D6B8, model, 9, 0xF, 0, 0, 0.0f);
+    particle_mgr_start(D_01B0D6B8, model, 9, 0xF, 0, 0, 0.0f);
     model->pitch = scene->facing[0];
     model->update = D_01B03800;
     model->heading = scene->facing[1];

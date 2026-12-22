@@ -15,7 +15,7 @@ extern ScriptSlotCallback g_ovl_dat_04d8[];
 extern P8SeqCmd g_ovl_dat_05a0[];
 extern P8MotCmd g_ovl_dat_05b8[];
 extern P8Targets g_ovl_dat_0608;
-extern void g_ovl_dat_4288(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern P8Motion g_ovl_52e8;
 extern P8Fade g_ovl_5310[];
 extern P8PppMgr g_ovl_mgr;
@@ -36,8 +36,8 @@ extern void fn_ovl_31d8(int);
 extern void fn_ovl_3450(P8SoundSequence *, void *, P8SeqCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_3bf0(P8PppMgr *, void *, void *, int);
-extern P8PObj *fn_ovl_3cc8(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_5098(P8Fade *, float, float, int, int);
 
 static inline void copy_vec(float *dst, float *src)
@@ -61,7 +61,7 @@ int ovl_09484_0a00(void)
     g_ovl_ptr_5390 = p + 0x120000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3bf0(mgr, g_ovl_dat_0040, g_ovl_ptr_79e0, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_79e0, 0x40000);
     fn_ovl_2798(ids);
     ctx = g_ovl_53e0;
     fn_ovl_1280(-1);
@@ -79,7 +79,7 @@ int ovl_09484_0a00(void)
         if (fn_ovl_1ce8(id) == 0) {
             P8HitSound *hit;
 
-            fn_ovl_3cc8(mgr, ctx, 1, delay, 18, g_ovl_dat_4288, scale * 0.4f);
+            particle_mgr_start(mgr, ctx, 1, delay, 18, particle_apply_damage, scale * 0.4f);
             copy_vec(ctx->trans.f, pos);
             ctx->rot.v.y = ang;
             ctx->param.chr = fn_ovl_1158(id);
@@ -88,7 +88,7 @@ int ovl_09484_0a00(void)
             ctx->attachment = &hit->sound;
 
             ctx++;
-            fn_ovl_3cc8(mgr, ctx, 0, delay + 20, 0, 0, scale * 0.3f);
+            particle_mgr_start(mgr, ctx, 0, delay + 20, 0, 0, scale * 0.3f);
             copy_vec(ctx->trans.f, pos);
             ctx->trans.f[1] = fn_ovl_17f8(id) - 0.5f;
             ctx->rot.v.y = ang;
@@ -97,7 +97,7 @@ int ovl_09484_0a00(void)
         } else {
             P8HitSound *hit;
 
-            fn_ovl_3cc8(mgr, ctx, 2, delay, 18, g_ovl_dat_4288, scale * 0.3f);
+            particle_mgr_start(mgr, ctx, 2, delay, 18, particle_apply_damage, scale * 0.3f);
             copy_vec(ctx->trans.f, pos);
             ctx->rot.v.y = ang;
             ctx->param.chr = fn_ovl_1158(id);

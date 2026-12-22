@@ -24,7 +24,7 @@ typedef struct {
 extern u8 D_01B0AA60[];
 extern Work9555_09555 *D_01B0ABE8;
 
-extern void **func_01B06B10(void *, s32);
+extern void **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B02AE0(float *);
 extern void func_01B07B28(void *, void *, float *);
 extern void func_01B02B90(P8Task *);
@@ -38,7 +38,7 @@ void func_01B02EE8(void)
     void *p;
     float vec[4];
 
-    p = *func_01B06B10(D_01B0AA60, 10);
+    p = *particle_mgr_get_shape_anim(D_01B0AA60, 10);
     func_01B02AE0(vec);
     func_01B07B28(o, p, vec);
 

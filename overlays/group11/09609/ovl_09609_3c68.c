@@ -11,7 +11,7 @@ void func_01B03C68(float *arg0) {
     ShapeAnimation *val;
     AnimatedParticleSlot *p;
 
-    val = *func_01B0A4A8(&D_01B0DEB0, 0);
+    val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 0);
     p = func_01B0D948();
     if (p != 0) {
         func_01B0B458(&p->animation, val);
@@ -38,7 +38,7 @@ void func_01B03C68(float *arg0) {
         if ((D_00307F2C & 7) == 0) {
             p = func_01B0D948();
             if (p != 0) {
-                val = *func_01B0A4A8(&D_01B0DEB0, 12);
+                val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 12);
                 func_01B0B458(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];
@@ -67,7 +67,7 @@ void func_01B03EE8(float *arg0) {
     if ((D_00307F2C & 3) == 0) {
         p = func_01B0D948();
         if (p != 0) {
-            val = *func_01B0A4A8(&D_01B0DEB0, 16);
+            val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 16);
             func_01B0B458(&p->animation, val);
             p->pos[0] = arg0[0] + op_random(2.0f);
             p->pos[1] = arg0[1];
@@ -89,7 +89,7 @@ void func_01B03EE8(float *arg0) {
 
             p = func_01B0D948();
             if (p != 0) {
-                val = *func_01B0A4A8(&D_01B0DEB0, 17);
+                val = *particle_mgr_get_shape_anim(&D_01B0DEB0, 17);
                 func_01B0B458(&p->animation, val);
                 p->pos[0] = arg0[0] + op_random(2.0f);
                 p->pos[1] = arg0[1];

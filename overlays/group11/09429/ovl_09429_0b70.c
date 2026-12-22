@@ -44,18 +44,18 @@ extern u8 fn_10f0[];
 extern u8 fn_1120[];
 extern u8 fn_11d8[];
 extern void fn_1400(P8PObj *);
-extern void fn_4730(P8PObj *);
-extern void fn_4740(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
+extern void particle_apply_hit_motion_only(P8PObj *);
 
-extern void fn_4098(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void fn_1728(int);
-extern void fn_4170(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void fn_1850(int, void *, int);
 extern int fn_1600(int);
 extern void fn_5f48(void *, int);
 extern P8Task *fn_6148(AttachedParticle *, int);
 extern AttachedParticle *fn_61e0(void);
-extern ShapeAnimation **fn_4700(P8PppMgr *, int);
+extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void fn_5538(ShapePlayer *, ShapeAnimation *);
 extern void fn_5ba8(BlurTrack *, int);
 extern void fn_5cb0(ParticleShake *, int);
@@ -90,18 +90,18 @@ int ovl_09429_0b70(void)
         P8PObj *o1;
 
         mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-        fn_4098(mgr, g_hdr_40, g_ptr_6920, 0x40000);
+        particle_mgr_init(mgr, g_hdr_40, g_ptr_6920, 0x40000);
         fn_1728(-1);
 
         t = 40;
         obj = (P8PObj *)(heap + 0x165000);
         o1 = obj + 1;
         for (i = 0; i < 11; i++) {
-            fn_4170(mgr, obj, 1, 0.15f, t, 0, 0);
+            particle_mgr_start(mgr, obj, 1, 0.15f, t, 0, 0);
             obj->param.chr = k0;
             obj->on_tick = fn_1400;
             obj->mode = 2;
-            fn_4170(mgr, o1, 1, 0.15f, t, 0, 0);
+            particle_mgr_start(mgr, o1, 1, 0.15f, t, 0, 0);
             o1->param.chr = k1;
             o1->on_tick = fn_1400;
             o1->mode = 2;
@@ -124,8 +124,8 @@ int ovl_09429_0b70(void)
         for (j = 0; j < 3; j++) {
             P8PObjFn cb;
             t += func_002EFD78() % 8 + 13;
-            cb = (j == 2) ? fn_4730 : fn_4740;
-            fn_4170(&g_mgr_68e0, obj, 0, 0.2f, t, 0, cb);
+            cb = (j == 2) ? particle_apply_damage : particle_apply_hit_motion_only;
+            particle_mgr_start(&g_mgr_68e0, obj, 0, 0.2f, t, 0, cb);
             obj->rot.v.x = op_random(0.17453293f);
             obj->rot.v.y = op_random(6.2831855f);
             obj->rot.v.z = op_random(0.17453293f);
@@ -151,7 +151,7 @@ int ovl_09429_0b70(void)
             if (n == 0) {
                 break;
             }
-            fn_5538(&n->animation, *fn_4700(&g_mgr_68e0, 3));
+            fn_5538(&n->animation, *particle_mgr_get_shape_anim(&g_mgr_68e0, 3));
             /* DEBT(FAKE): Keep s4 out of the loop constants across animation setup. */
             __asm__("" : : : "$20");
             n->target = cm1;

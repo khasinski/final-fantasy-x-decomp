@@ -30,7 +30,7 @@ extern u8 D_01B00040[];
 extern u8 D_01B004C8[];
 extern const P8MotCmd D_01B004E0[];
 extern OvlTbl538 D_01B00538;
-extern u8 D_01B048C0[];
+extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B056B8;
 extern Ovl09320Ctx D_01B056E0[];
 extern OvlWork6060 D_01B06060;
@@ -40,8 +40,8 @@ extern Ovl09320Ctx D_01B061E0;
 extern void *D_01B06310;
 extern void *D_01B06314;
 
-extern void func_01B04248(void *, void *, void *, int);
-extern void func_01B04320(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B01A00(int, void *, int);
 extern float func_01B018D8(int);
 extern void func_01B03AA8(void *, void *, void *);
@@ -66,9 +66,9 @@ int func_01B00930(void)
     D_01B06314 = p + 0x40000;
     mgr = &D_01B06070;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B04248(mgr, D_01B00040, D_01B06310, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06310, 0x40000);
     ctx = &D_01B061E0;
-    func_01B04320(mgr, ctx, 1, 0x16, 0, 0, 0.15f);
+    particle_mgr_start(mgr, ctx, 1, 0x16, 0, 0, 0.15f);
     func_01B01A00(-1, ctx->fD0, 0);
     ctx->fC4 = func_01B018D8(-1);
     ctx->w104 = (void *)func_01B00C00;
@@ -78,7 +78,7 @@ int func_01B00930(void)
 
     ctx = D_01B056E0;
     for (i = 0; i < D_01B00538.cnt; i++, ctx++) {
-        func_01B04320(mgr, ctx, 0, 0x2E, 0, D_01B048C0, 0.1f);
+        particle_mgr_start(mgr, ctx, 0, 0x2E, 0, effect_apply_damage_all, 0.1f);
         func_01B01A00(i, ctx->fD0, 1);
         func_01B05050(vec, ctx->fD0, D_01B061E0.fD0);
         ctx->fC4 = vec[1];

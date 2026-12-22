@@ -38,12 +38,12 @@ void func_01B02110(void)
     u8 *s0 = D_01B096E0;
     Sub720_9394 *s2 = &s1->sub720;
 
-    func_01B04F98(s0, s2, 5, 0, 0, 0, 0.19f);
+    particle_mgr_start(s0, s2, 5, 0, 0, 0, 0.19f);
     func_01B02B18(-1, 0x17, 0, s2->subD0);
     s2->fC4 = s1->f984;
 
     s2 = &s1->sub850;
-    func_01B04F98(s0, s2, 5, 0, 0, 0, 0.19f);
+    particle_mgr_start(s0, s2, 5, 0, 0, 0, 0.19f);
     func_01B02B18(-1, 0x1A, 0, s2->subD0);
     s2->fC4 = s1->f984;
 }

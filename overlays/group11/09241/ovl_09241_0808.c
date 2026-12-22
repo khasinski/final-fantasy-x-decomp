@@ -18,8 +18,8 @@ extern u8 D_01B09510[];
 extern u8 D_01B81A40[];
 
 void func_01B009B0(s32 a0);
-void func_01B03548(P8PppMgr *sys, void *a1, void *a2, u32 a3);
-void func_01B03620(P8PppMgr *sys, P8PObj *obj, s32 a2, s32 a3, float f0, s32 t0, void *t1);
+void particle_mgr_init(P8PppMgr *sys, void *a1, void *a2, u32 a3);
+void particle_mgr_start(P8PppMgr *sys, P8PObj *obj, s32 a2, s32 a3, float f0, s32 t0, void *t1);
 void func_01B00D00(s32 a0, float *pos, s32 a2);
 float func_01B00BD8(s32 a0);
 void func_01B019C8(s32 a0, s32 a1);
@@ -40,9 +40,9 @@ s32 func_01B00808(void)
 
     mgr = &D_01B04118;
     mgr->cfg = P8ParticleConfig(D_01B09510, 0);
-    func_01B03548(mgr, D_01B00040, D_01B04290, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B04290, 0x40000);
     ctx = &D_01B04160;
-    func_01B03620(mgr, ctx, 0, 0, 0.04f, 0x96, D_01B00930);
+    particle_mgr_start(mgr, ctx, 0, 0, 0.04f, 0x96, D_01B00930);
     func_01B00D00(-1, ctx->trans.f, 0);
     ctx->rot.v.y = func_01B00BD8(-1);
     ctx->trans.f[1] -= 0.5f;

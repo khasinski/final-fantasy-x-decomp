@@ -69,7 +69,7 @@ void func_01B047F0(void)
 {
     Scene9688 *g = D_01B0DCA8;
     P8PObj *it = &g->items[16];
-    func_01B09C48(&D_01B0DBE0, it, 16, 0, 0, 0, 0.1f);
+    particle_mgr_start(&D_01B0DBE0, it, 16, 0, 0, 0, 0.1f);
     copy_vec(g->items[16].trans.f, g->origin);
     it->rot.v.y = g->heading;
 }

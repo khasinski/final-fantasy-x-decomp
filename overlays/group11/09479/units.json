@@ -43,9 +43,9 @@
       "effect_task_alloc": "0x01B03890",
       "effect_task_free": "0x01B03910",
       "effect_task_enqueue": "0x01B03A58",
-      "func_01B03B18": "0x01B03B18",
-      "func_01B03BF0": "0x01B03BF0",
-      "func_01B03CD0": "0x01B03CD0",
+      "particle_mgr_init": "0x01B03B18",
+      "particle_mgr_start": "0x01B03BF0",
+      "particle_mgr_update": "0x01B03CD0",
       "func_01B047D0": "0x01B047D0",
       "func_01B04920": "0x01B04920",
       "func_01B04CF8": "0x01B04CF8"

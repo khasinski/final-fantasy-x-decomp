@@ -4,7 +4,7 @@
 #include "externs.h"
 
 extern void func_0029A860(void);
-extern s32 func_01B064C8(void *, void *);
+extern s32 particle_mgr_update(void *, void *);
 
 void func_01B01D00(void)
 {
@@ -12,7 +12,7 @@ void func_01B01D00(void)
     s32 r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B064C8(D_01B0A508, D_01B0A54C);
+        r = particle_mgr_update(D_01B0A508, D_01B0A54C);
     } else {
         r = 0;
     }

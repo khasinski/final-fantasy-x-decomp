@@ -49,8 +49,8 @@ extern void func_01B04190(int, P8Motion *, const P8MotCmd *);
 void func_01B045D8(int a0);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
-void func_01B04FF0(void *a0, void *a1, void *a2, int a3);
-void *func_01B050C8(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
+void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
+void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void func_01B06B00(void *a0, int a1);
 void func_01B06F58(void *a0, int a1);
 void func_01B07110(void *a0, int a1, int a2, float a3, float a4);
@@ -72,43 +72,43 @@ int func_01B018A0(void)
 
     mgr = &D_01B08170;
     mgr->cfg = P8ParticleConfig(D_01B0D450, 0);
-    func_01B04FF0(mgr, D_01B00040, D_01B081B0, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B081B0, 0x40000);
 
     func_01B027A8(-1, v00, 0);
     dir = func_01B02680(-1);
 
     p = &D_01B07740[0];
-    func_01B050C8(&D_01B08170, p, 3, 10, -1, 0, 0.06f);
+    particle_mgr_start(&D_01B08170, p, 3, 10, -1, 0, 0.06f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
     p = &D_01B07740[1];
-    func_01B050C8(&D_01B08170, p, 3, 35, -1, 0, 0.06f);
+    particle_mgr_start(&D_01B08170, p, 3, 35, -1, 0, 0.06f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 30.0;
 
     p = &D_01B07740[2];
-    func_01B050C8(&D_01B08170, p, 1, 98, 0, D_01B020B8, 0.6f);
+    particle_mgr_start(&D_01B08170, p, 1, 98, 0, D_01B020B8, 0.6f);
     p->offset.v.x += 500.0f;
 
     p = &D_01B07740[3];
-    func_01B050C8(&D_01B08170, p, 4, 118, -1, 0, 0.03f);
+    particle_mgr_start(&D_01B08170, p, 4, 118, -1, 0, 0.03f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 10.0f;
     p->offset.v.z -= 20.0f;
 
     p = &D_01B07740[4];
-    func_01B050C8(&D_01B08170, p, 5, 168, -1, 0, 0.52f);
+    particle_mgr_start(&D_01B08170, p, 5, 168, -1, 0, 0.52f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 20.0f;
     p->offset.v.z -= 5.0f;
 
     p = &D_01B07740[5];
-    func_01B050C8(&D_01B08170, p, 2, 208, 0, D_01B02128, 0.32f);
+    particle_mgr_start(&D_01B08170, p, 2, 208, 0, D_01B02128, 0.32f);
     MMI_COPY_VEC_A3(p->trans.f, v00);
     p->rot.v.y = dir;
     p->trans.f[1] -= 12.0f;

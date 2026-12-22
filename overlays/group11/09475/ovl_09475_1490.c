@@ -11,7 +11,7 @@ extern EffectScript D_01B09F68;
 extern u8 *D_01B0A06C;
 extern u8 D_01B91140[];
 
-extern void func_01B061F0(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01700(void);
 extern void func_01B09858(EffectScript *, EffectScriptWord *);
 extern void func_01B057D8(s32);
@@ -32,7 +32,7 @@ s32 func_01B01490(void) {
 
     t = (P8PppMgr *)D_01B09F20;
     t->cfg = P8ParticleConfig(&D_01B0FCB0, 0);
-    func_01B061F0(t, D_01B00040, base, 0x40000);
+    particle_mgr_init(t, D_01B00040, base, 0x40000);
 
     func_01B01700();
     func_01B09858(&D_01B09F68, D_01B00508);

@@ -43,11 +43,11 @@ extern void D_01B00D40(P8Task *);
 extern void D_01B00D70(P8Task *);
 extern u8 D_01B071E0[];
 
-extern void func_01B03EB0(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern float func_01B01540(s32);
 extern void func_01B01668(s32, void *, s32);
 extern void func_01B04DC0(void *, void *, void *);
-extern void func_01B03F88(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B03710(void *, void *, void *);
 extern void func_01B00FD0(void *);
 extern void func_01B00F60(void *);
@@ -77,7 +77,7 @@ s32 ovl_09329_0970(void)
     D_01B07398 = mem;
     ctx = &D_01B07358;
     ctx->cfg = P8ParticleConfig(res, 0);
-    func_01B03EB0(ctx, D_01B00040, D_01B07398, 0x40000);
+    particle_mgr_init(ctx, D_01B00040, D_01B07398, 0x40000);
 
     f20 = func_01B01540(-1);
     v10.x = 0.0f;
@@ -93,7 +93,7 @@ s32 ovl_09329_0970(void)
     func_01B04DC0(&v10, &v00, &v20);
 
     s4 = D_01B06E50;
-    func_01B03F88(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
+    particle_mgr_start(ctx, s4, ARG_A2, 4, ARG_T0, 0, 0.12f);
     MMI_COPY_VEC_A3(&s4->trans, &v00);
     {
         s32 r = func_002EFD78() % 5;
@@ -117,7 +117,7 @@ s32 ovl_09329_0970(void)
         func_01B00FD0(s1);
         s1++;
         for (i = 0; i < 2; i++, s5 += 2, s1++) {
-            func_01B03F88(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
+            particle_mgr_start(ctx, s4, ARG_A2, s5, ARG_T0, 0, 0.12f);
             MMI_COPY_VEC_A3(&s4->trans, &v00);
             s4->rot.v.y = f20;
             s4->trans.v.y += D_01B004C8[func_002EFD78() % 5];

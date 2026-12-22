@@ -13,7 +13,7 @@ extern P8Motion D_01B0B1D8;
 
 extern void func_01B04098(s32, float *, s32);
 extern void func_01B05888(s32, void *, void *);
-extern s32 func_01B069B8(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
+extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
 extern void func_01B034F0(ParticleModel *);
 extern void func_01B0A1D8(void *, s32);
 extern void func_01B05DD8(P8Motion *, s32);
@@ -63,7 +63,7 @@ void func_01B03588(void) {
         target->mode = 0;
         target->finished = 0;
         target->remaining = 16;
-        func_01B069B8(D_01B0B130, model, 5, trigger, 0, func_01B034F0, 0.1f);
+        particle_mgr_start(D_01B0B130, model, 5, trigger, 0, func_01B034F0, 0.1f);
 
         copy_vec(model->position, v);
         model->arg.value = i;

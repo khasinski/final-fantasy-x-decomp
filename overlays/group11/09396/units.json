@@ -266,11 +266,11 @@
       "func_01B07388": "0x01B07388",
       "func_01B03608": "0x01B03608",
       "effect_task_free": "0x01B041A8",
-      "func_01B04568": "0x01B04568",
+      "particle_mgr_update": "0x01B04568",
       "func_01B01A40": "0x01B01A40",
       "func_01B01B68": "0x01B01B68",
-      "func_01B04A08": "0x01B04A08",
-      "func_01B04488": "0x01B04488",
+      "particle_mgr_get_resource": "0x01B04A08",
+      "particle_mgr_start": "0x01B04488",
       "func_01B02008": "0x01B02008",
       "func_01B03238": "0x01B03238"
     }
@@ -319,7 +319,7 @@
       "func_01B03998": "0x01B03998",
       "effect_task_alloc": "0x01B04128",
       "effect_task_enqueue": "0x01B042F0",
-      "func_01B043B0": "0x01B043B0",
+      "particle_mgr_init": "0x01B043B0",
       "func_01B07368": "0x01B07368"
     }
   },
@@ -337,7 +337,7 @@
       "D_01B07B68": "0x01B07B68",
       "func_01B00EF0": "0x01B00EF0",
       "func_01B00FB0": "0x01B00FB0",
-      "func_01B04488": "0x01B04488"
+      "particle_mgr_start": "0x01B04488"
     }
   },
   {
@@ -350,7 +350,7 @@
     "functions": 1,
     "discovered_code_bytes": 12,
     "syms": {
-      "func_01B02EC8": "0x01B02EC8"
+      "effect_apply_damage": "0x01B02EC8"
     }
   },
   {
@@ -384,8 +384,8 @@
       "func_01B01110": "0x01B01110",
       "effect_task_alloc": "0x01B04128",
       "effect_task_enqueue": "0x01B042F0",
-      "func_01B04488": "0x01B04488",
-      "func_01B048F8": "0x01B048F8",
+      "particle_mgr_start": "0x01B04488",
+      "particle_mgr_free": "0x01B048F8",
       "func_01B07488": "0x01B07488",
       "func_01B075F8": "0x01B075F8"
     }

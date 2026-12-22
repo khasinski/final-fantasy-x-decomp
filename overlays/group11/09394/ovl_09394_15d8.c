@@ -30,7 +30,7 @@ extern u8 *D_01B097AC;
 extern u8 *D_01B097B0;
 extern u8 D_01B0F2B0[];
 
-extern void func_01B04EC0(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B018A8(void);
 extern void func_01B08528(EffectScript *, EffectScriptWord *);
 extern void func_01B044A8(int);
@@ -42,7 +42,7 @@ extern void func_01B06320(void);
 extern int func_01B08548(EffectScript *);
 extern int func_01B04118(P8Motion *);
 extern void effect_task_free(void *);
-extern int func_01B05078(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
 extern void func_01B03628(int);
 extern float func_01B02550(int);
@@ -67,7 +67,7 @@ int func_01B015D8(void)
     D_01B097A8 = (Obj9394 *)(s1 + 0x210000);
     s0 = &D_01B096E0;
     s0->cfg = P8ParticleConfig(D_01B0F2B0, 0);
-    func_01B04EC0(s0, D_01B00040, s1, 0x40000);
+    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
     func_01B01818();
     func_01B018A8();
     func_01B08528(&D_01B09728, D_01B006C0);
@@ -108,7 +108,7 @@ void func_01B017B0(P8Task *task)
 {
     Obj9394 *s0 = D_01B097A8;
 
-    if (func_01B05078(&D_01B096E0, D_01B09724) == 1 && s0->wEBC == 1) {
+    if (particle_mgr_update(&D_01B096E0, D_01B09724) == 1 && s0->wEBC == 1) {
         MsEffectTerminate(D_01B096D8);
     }
 }

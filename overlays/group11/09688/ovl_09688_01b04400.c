@@ -38,7 +38,7 @@ void func_01B04400(P8Task *a0)
         if (ent->remaining == 0) {
             s32 mode;
             func_01B04308(ent, ent->rotation, sub->mode);
-            func_01B0A0B8(&D_01B0DBE0, &ent->object);
+            particle_mgr_free(&D_01B0DBE0, &ent->object);
             mode = sub->mode;
             if (mode == 0) {
                 ent->remaining--;

@@ -31,13 +31,13 @@ typedef struct {
     int w1F20;
 } ObjA310_09494_2fd8;
 
-extern u8 D_01B066A8[];
+extern u8 effect_apply_damage_all[];
 extern u8 D_01B0A228[];
 extern ObjA310_09494_2fd8 *D_01B0A310;
 
 extern void func_01B02D40(void);
-extern void func_01B06578(void *, void *);
-extern void func_01B06108(void *, void *, float, int, int, int, void *);
+extern void particle_mgr_free(void *, void *);
+extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void func_01B097B8(ColorTrack *, int);
 extern void func_01B044B0(int, int);
 
@@ -72,8 +72,8 @@ void func_01B02FD8(void)
     if (s2->w1F20 == 0) {
         Sub390 *f390 = &s2->f390;
         u8 *a228 = D_01B0A228;
-        func_01B06578(a228, s2->f130);
-        func_01B06108(a228, f390, 0.02f, 3, 0, 0, D_01B066A8);
+        particle_mgr_free(a228, s2->f130);
+        particle_mgr_start(a228, f390, 0.02f, 3, 0, 0, effect_apply_damage_all);
         {
             /* DEBT(REG): Use v1 for the quadword destination. */
             register float *f460 __asm__("$3") = s2->f390.fD0;

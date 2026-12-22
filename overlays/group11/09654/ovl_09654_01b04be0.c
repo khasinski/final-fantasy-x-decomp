@@ -50,7 +50,7 @@ void func_01B04CC0(void *a0, int a1)
         u8 *obj = g_fn_d4a8();
         if (obj != 0) {
             float r = op_random_p(1.0f);
-            g_fn_8ec0(g_sym_d9d8, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
+            particle_mgr_start(g_sym_d9d8, obj, 4, 0, 0, 0, (r + 0.5f) * 0.01f);
             g_fn_6a40(-1, g_tbl_0770[a1], 0, obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
             *(float *)(obj + 0xD4) = g_fn_69f0(-1);
@@ -77,7 +77,7 @@ void func_01B04DF0(u8 *a0)
         u8 *obj = g_fn_d4a8();
         if (obj != 0) {
             float r = op_random_p(1.0f);
-            g_fn_8ec0(g_sym_d9d8, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
+            particle_mgr_start(g_sym_d9d8, obj, 3, 0, 0, 0, (r + 0.5f) * 0.015f);
             g_fn_4bd0(obj + 0xD0);
             *(float *)(obj + 0xC4) = *(float *)(st + 0x1B08);
             *(float *)(obj + 0xD4) = g_fn_69f0(-1);

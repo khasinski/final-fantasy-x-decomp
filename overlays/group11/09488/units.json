@@ -16,7 +16,7 @@
       "g_ovl_dat_05a8": "0x01B005A8",
       "g_ovl_dat_05b8": "0x01B005B8",
       "g_ovl_dat_0608": "0x01B00608",
-      "g_ovl_dat_4050": "0x01B04050",
+      "particle_apply_damage": "0x01B04050",
       "g_ovl_4808": "0x01B04808",
       "g_ovl_4830": "0x01B04830",
       "g_ovl_mgr": "0x01B048B0",
@@ -34,8 +34,8 @@
       "fn_ovl_3218": "0x01B03218",
       "effect_task_alloc": "0x01B03730",
       "effect_task_enqueue": "0x01B038F8",
-      "fn_ovl_39b8": "0x01B039B8",
-      "fn_ovl_3a90": "0x01B03A90",
+      "particle_mgr_init": "0x01B039B8",
+      "particle_mgr_start": "0x01B03A90",
       "fn_ovl_45c0": "0x01B045C0"
     }
   }

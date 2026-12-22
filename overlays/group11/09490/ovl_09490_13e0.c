@@ -40,7 +40,7 @@ void func_01B013E0(float *pos) {
     if ((D_00307F2C & 3) == 0) {
         p = func_01B0AD18();
         if (p != 0) {
-            tex = *func_01B07948(&D_01B0B2D0, 8);
+            tex = *particle_mgr_get_shape_anim(&D_01B0B2D0, 8);
             func_01B08760(&p->animation, tex);
             p->pos[0] = pos[0] + op_random(2.0f);
             p->pos[1] = pos[1];

@@ -529,7 +529,7 @@
     "functions": 1,
     "discovered_code_bytes": 136,
     "syms": {
-      "fn_ovl_3aa0": "0x01B03AA0",
+      "particle_mgr_update": "0x01B03AA0",
       "fn_ovl_44a8": "0x01B044A8",
       "fn_ovl_44e0": "0x01B044E0",
       "g_ovl_0910": "0x01B00910",
@@ -547,7 +547,7 @@
         "text_start": "0x01B00B68",
         "text_end": "0x01B00BF0",
         "syms": {
-          "fn_ovl_3aa0": "0x01B03AA0",
+          "particle_mgr_update": "0x01B03AA0",
           "fn_ovl_44a8": "0x01B044A8",
           "fn_ovl_44e0": "0x01B044E0",
           "g_ovl_0910": "0x01B00910",
@@ -562,7 +562,7 @@
         "text_start": "0x01B00AA0",
         "text_end": "0x01B00B28",
         "syms": {
-          "fn_ovl_3aa0": "0x01B03960",
+          "particle_mgr_update": "0x01B03960",
           "fn_ovl_44a8": "0x01B04368",
           "fn_ovl_44e0": "0x01B043A0",
           "g_ovl_0910": "0x01B008D0",
@@ -577,7 +577,7 @@
         "text_start": "0x01B00B28",
         "text_end": "0x01B00BB0",
         "syms": {
-          "fn_ovl_3aa0": "0x01B039E8",
+          "particle_mgr_update": "0x01B039E8",
           "fn_ovl_44a8": "0x01B043F0",
           "fn_ovl_44e0": "0x01B04428",
           "g_ovl_0910": "0x01B008B0",
@@ -592,7 +592,7 @@
         "text_start": "0x01B00BD8",
         "text_end": "0x01B00C60",
         "syms": {
-          "fn_ovl_3aa0": "0x01B03B10",
+          "particle_mgr_update": "0x01B03B10",
           "fn_ovl_44a8": "0x01B04518",
           "fn_ovl_44e0": "0x01B04550",
           "g_ovl_0910": "0x01B008F0",
@@ -672,9 +672,9 @@
       "fn_ovl_3148": "0x01B03148",
       "effect_task_alloc": "0x01B03660",
       "effect_task_enqueue": "0x01B03828",
-      "fn_ovl_38e8": "0x01B038E8",
-      "fn_ovl_39c0": "0x01B039C0",
-      "fn_ovl_3f60": "0x01B03F60",
+      "particle_mgr_init": "0x01B038E8",
+      "particle_mgr_start": "0x01B039C0",
+      "effect_apply_damage_all": "0x01B03F60",
       "fn_ovl_44c0": "0x01B044C0",
       "fn_ovl_4d90": "0x01B04D90",
       "g_fade_4fe0": "0x01B04FE0",

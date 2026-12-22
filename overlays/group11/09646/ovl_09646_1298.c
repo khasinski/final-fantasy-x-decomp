@@ -111,7 +111,7 @@ extern u8 *D_01B098A4;
 extern void func_01B03EB0(s32);
 extern s32 func_01B03EE0(s32);
 extern s32 func_01B026C8(s32);
-extern void func_01B05160(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B087C8(EffectScript *, EffectScriptWord *);
 extern void func_01B04748(s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -122,7 +122,7 @@ extern s32 func_01B087E8(EffectScript *);
 extern int func_01B043B8(P8Motion *);
 extern void func_01B06DE8(void);
 extern void effect_task_free(void *);
-extern s32 func_01B05318(void *, void *);
+extern s32 particle_mgr_update(void *, void *);
 extern void func_01B02918(s32, void *, s32);
 extern float func_01B027F0(s32);
 extern void func_01B03B88(s32, void *);
@@ -140,8 +140,8 @@ extern void func_01B06070(void *, void *, void *);
 extern void func_01B061E8(void *, float);
 extern void func_01B040D8(s32, float);
 extern void func_01B08AA0(void *, s32, s32, float, float);
-extern void func_01B056A8(void *, void *);
-extern s32 func_01B05238(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_free(void *, void *);
+extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B088E8(void *, s32);
 extern void func_01B09270(void *, s32);
 
@@ -201,7 +201,7 @@ s32 ovl_09646_1328(void)
 
     mgr = &D_01B09718;
     mgr->cfg = P8ParticleConfig(D_01B0EFE0, 0);
-    func_01B05160(mgr, D_01B00040, p, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, p, 0x40000);
     ovl_09646_1668();
     ovl_09646_1868();
     func_01B087C8(&D_01B09760, D_01B007D0);
@@ -252,7 +252,7 @@ void ovl_09646_14c8(P8Task *a0)
 void ovl_09646_1600(P8Task *task)
 {
     Work9646 *w = D_01B098A0;
-    if (func_01B05318(&D_01B09718, D_01B0975C) == 1 && w->w230C == 1) {
+    if (particle_mgr_update(&D_01B09718, D_01B0975C) == 1 && w->w230C == 1) {
         MsEffectTerminate(D_01B09710);
     }
 }
@@ -436,13 +436,13 @@ void ovl_09646_1c60(void)
     ColorTrack *a;
     ScreenProjection *b;
 
-    func_01B056A8(mgr, &w->sub[5]);
-    func_01B056A8(mgr, &w->sub[8]);
-    func_01B056A8(mgr, &w->sub[7]);
-    func_01B056A8(mgr, &w->sub[6]);
+    particle_mgr_free(mgr, &w->sub[5]);
+    particle_mgr_free(mgr, &w->sub[8]);
+    particle_mgr_free(mgr, &w->sub[7]);
+    particle_mgr_free(mgr, &w->sub[6]);
 
     s = &w->sub[1];
-    func_01B05238(mgr, s, 1, 6, 0, 0, 0.01f);
+    particle_mgr_start(mgr, s, 1, 6, 0, 0, 0.01f);
     copy_vec(s->pos, w->v19D0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 12.0f;
@@ -484,7 +484,7 @@ void ovl_09646_1de8(void)
     ColorTrack *a;
     ScreenProjection *b;
 
-    func_01B05238(&D_01B09718, s, 2, 6, 0, 0, 0.012f);
+    particle_mgr_start(&D_01B09718, s, 2, 6, 0, 0, 0.012f);
     copy_vec(s->pos, w->v19B0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 10.0f;
@@ -527,7 +527,7 @@ void ovl_09646_1f68(void)
     ColorTrack *a;
     ScreenProjection *b;
 
-    func_01B05238(&D_01B09718, s, 3, 6, 0, 0, 0.008f);
+    particle_mgr_start(&D_01B09718, s, 3, 6, 0, 0, 0.008f);
     copy_vec(s->pos, w->v19F0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 6.0f;
@@ -570,7 +570,7 @@ void ovl_09646_20e8(void)
     Work9646 *w = D_01B098A0;
     ColorTrack *a;
 
-    func_01B05238(&D_01B09718, &w->sub[0], 0, 0, 0, 0, 0.01f);
+    particle_mgr_start(&D_01B09718, &w->sub[0], 0, 0, 0, 0, 0.01f);
     copy_vec(w->sub[0].pos, w->v1A60);
     w->sub[0].fC4 = w->f22F0;
     w->sub[0].pos[1] -= 0.5f;
@@ -649,13 +649,13 @@ void ovl_09646_2278(void)
     w->timer[2] = 0x23;
 
     s = &w->sub2[0];
-    func_01B05238(&D_01B09718, s, 0xD, 0x13, 0, 0, 0.015f);
+    particle_mgr_start(&D_01B09718, s, 0xD, 0x13, 0, 0, 0.015f);
     copy_vec(s->pos, w->v1AA0[0]);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub2[1];
-    func_01B05238(&D_01B09718, s, 0xD, 0x1B, 0, 0, 0.015f);
+    particle_mgr_start(&D_01B09718, s, 0xD, 0x1B, 0, 0, 0.015f);
     copy_vec(s->pos, w->v1AA0[1]);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;

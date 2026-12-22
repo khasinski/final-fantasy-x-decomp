@@ -1,7 +1,7 @@
 /* Set up four curved paths from the effect origin to the battle position. */
 #include "paths.h"
 
-extern void **func_01B06740(P8PppMgr *, int);
+extern void **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void func_01B06FE8(void *, void *, void *), func_01B03890(int, void *, int);
 extern void func_01B07758(void *, void *, void *);
 extern PathTask *effect_task_alloc(void (*)(PathTask *));
@@ -28,8 +28,8 @@ extern void effect_task_enqueue(PathTask *);
         P8PppMgr *asset; \
         scale = 0.012f; \
         asset = &D_01B0A1F8; \
-        func_01B061B0(asset, &path->moving, 2, 0, 0, 0, scale); \
-    } else func_01B061B0(&D_01B0A1F8, &path->moving, (type), 0, 0, 0, (narrow) ? 0.012f : 0.008f); \
+        particle_mgr_start(asset, &path->moving, 2, 0, 0, 0, scale); \
+    } else particle_mgr_start(&D_01B0A1F8, &path->moving, (type), 0, 0, 0, (narrow) ? 0.012f : 0.008f); \
     record->moving.rot.f[1] = work->angle; \
     if (narrow) { \
         frame.offset.w[0] = 0; \
@@ -98,7 +98,7 @@ void func_01B02280(void)
 {
     PathFrame frame;
     EffectWork *work = D_01B0A2C0;
-    void *shape = *func_01B06740(&D_01B0A1F8, 3);
+    void *shape = *particle_mgr_get_shape_anim(&D_01B0A1F8, 3);
     float angle;
     CurvedPath *cursor;
     /* DEBT(REG): Retain the EE register assignments for path and mode operands. */

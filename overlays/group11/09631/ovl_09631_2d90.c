@@ -4,10 +4,10 @@
 #include "externs.h"
 
 
-void **func_01B067F8(void *a0, int a1);
+void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01CA8(ModelTrail *trail, TrailRes *resource);
-void func_01B066D8(void *a0, void *a1);
-void func_01B06268(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void particle_mgr_free(void *a0, void *a1);
+void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B05138(int a0, void *a1, void *a2);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *);
@@ -24,7 +24,7 @@ void func_01B02D90(void)
     P8Task *t;
     int i;
 
-    s4 = *func_01B067F8(D_01B0A0B8, 8);
+    s4 = *particle_mgr_get_shape_anim(D_01B0A0B8, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
         func_01B01CA8(trail, s4);
@@ -34,9 +34,9 @@ void func_01B02D90(void)
         trail++;
     }
     scene->set.enabled = 1;
-    func_01B066D8(D_01B0A0B8, &scene->actors[1]);
+    particle_mgr_free(D_01B0A0B8, &scene->actors[1]);
     first = &scene->actors[6];
-    func_01B06268(D_01B0A0B8, first, 6, 0, 0, 0, 0.3f);
+    particle_mgr_start(D_01B0A0B8, first, 6, 0, 0, 0, 0.3f);
     {
         u8 *dst = (u8 *)scene->actors[6].position;
         u8 *src = (u8 *)scene->origin;
@@ -46,7 +46,7 @@ void func_01B02D90(void)
     first->rotation[1] = scene->set.yaw;
     first->scale[1] *= 1.5f;
     second = &scene->actors[7];
-    func_01B06268(D_01B0A0B8, second, 7, 0, 0, 0, 0.075f);
+    particle_mgr_start(D_01B0A0B8, second, 7, 0, 0, 0, 0.075f);
     {
         u8 *dst = (u8 *)scene->actors[7].position;
         u8 *src = (u8 *)scene->origin;

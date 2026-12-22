@@ -15,13 +15,13 @@ extern int g_0688[];
 extern void fn_0b50(P8Task *);
 
 extern int func_01B032F0(P8Motion *);
-extern int func_01B04250(P8PppMgr *, u8 *);
+extern int particle_mgr_update(P8PppMgr *, u8 *);
 extern void func_01B01E98(void *);
 extern float func_01B01CA0(int);
 extern void func_01B01850(int, void *, int);
 extern void func_01B04EA0(void *, void *, void *);
 extern P8PObj *func_01B05F98(void);
-extern void func_01B04170(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 extern void func_01B01E10(int, int, void *);
 
 void ovl_09429_1120(P8Task *task)
@@ -30,7 +30,7 @@ void ovl_09429_1120(P8Task *task)
     int r1;
 
     r0 = func_01B032F0(&g_68a8);
-    r1 = func_01B04250(&g_68e0, g_6924);
+    r1 = particle_mgr_update(&g_68e0, g_6924);
     if (r1 == 1 && r0 == 1 && g_68d0 <= 0 && (g_68d8->flags & 0x8000) && (g_68d4->flags & 0x8000)) {
         task->arg.value = 3;
         task->top->fn = fn_0b50;
@@ -84,7 +84,7 @@ void ovl_09429_11d8(void)
         sceVu0RotMatrixY(m0, m0, op_random(3.1415927f));
         sceVu0MulMatrix(m0, m1, m0);
         sceVu0ApplyMatrix(vC0, m0, vB0);
-        func_01B04170(&g_68e0, obj, 0, 0.2f, 0, 0, 0);
+        particle_mgr_start(&g_68e0, obj, 0, 0.2f, 0, 0, 0);
         obj->rot.v.x = op_random(0.17453294f);
         obj->rot.v.y = op_random(6.2831855f);
         obj->rot.v.z = op_random(0.17453294f);

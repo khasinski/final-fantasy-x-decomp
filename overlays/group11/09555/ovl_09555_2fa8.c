@@ -50,7 +50,7 @@ typedef struct {
 extern float D_01B007C0[];
 extern Work9555_09555_2fa8 *D_01B0ABE8;
 
-extern int func_01B06580(void *, void *, s32, s32, s32, s32, float);
+extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B0A5B8(void *, s32);
 
 void func_01B02FA8(void)
@@ -61,13 +61,13 @@ void func_01B02FA8(void)
     ColorTrack *a;
     ScreenProjection *b;
 
-    func_01B069F0(mgr, &w->sub[5]);
-    func_01B069F0(mgr, &w->sub[8]);
-    func_01B069F0(mgr, &w->sub[7]);
-    func_01B069F0(mgr, &w->sub[6]);
+    particle_mgr_free(mgr, &w->sub[5]);
+    particle_mgr_free(mgr, &w->sub[8]);
+    particle_mgr_free(mgr, &w->sub[7]);
+    particle_mgr_free(mgr, &w->sub[6]);
 
     s = &w->sub[1];
-    func_01B06580(mgr, s, 1, 6, 0, 0, 0.01f);
+    particle_mgr_start(mgr, s, 1, 6, 0, 0, 0.01f);
     copy_vec(s->pos, w->v19D0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 12.0f;
@@ -109,7 +109,7 @@ void func_01B03130(void)
     ColorTrack *a;
     ScreenProjection *b;
 
-    func_01B06580(D_01B0AA60, s, 2, 6, 0, 0, 0.012f);
+    particle_mgr_start(D_01B0AA60, s, 2, 6, 0, 0, 0.012f);
     copy_vec(s->pos, w->v19B0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 10.0f;
@@ -152,7 +152,7 @@ void func_01B032B0(void)
     ColorTrack *a;
     ScreenProjection *b;
 
-    func_01B06580(D_01B0AA60, s, 3, 6, 0, 0, 0.008f);
+    particle_mgr_start(D_01B0AA60, s, 3, 6, 0, 0, 0.008f);
     copy_vec(s->pos, w->v19F0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 6.0f;
@@ -195,7 +195,7 @@ void func_01B03430(void)
     Work9555_09555_2fa8 *w = D_01B0ABE8;
     ColorTrack *a;
 
-    func_01B06580(D_01B0AA60, &w->sub[0], 0, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B0AA60, &w->sub[0], 0, 0, 0, 0, 0.01f);
     copy_vec(w->sub[0].pos, w->v1A60);
     w->sub[0].fC4 = w->f22F0;
     w->sub[0].pos[1] -= 0.5f;
@@ -274,13 +274,13 @@ void func_01B035C0(void)
     w->timer[2] = 0x23;
 
     s = &w->sub2[0];
-    func_01B06580(D_01B0AA60, s, 0xD, 0x13, 0, 0, 0.015f);
+    particle_mgr_start(D_01B0AA60, s, 0xD, 0x13, 0, 0, 0.015f);
     copy_vec(s->pos, w->v1AA0[0]);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub2[1];
-    func_01B06580(D_01B0AA60, s, 0xD, 0x1B, 0, 0, 0.015f);
+    particle_mgr_start(D_01B0AA60, s, 0xD, 0x1B, 0, 0, 0.015f);
     copy_vec(s->pos, w->v1AA0[1]);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;

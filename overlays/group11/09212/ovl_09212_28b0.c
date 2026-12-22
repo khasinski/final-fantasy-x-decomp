@@ -10,9 +10,9 @@ void func_01B05388(int a0, void *a1, void *a2);
 void sceVu0UnitMatrix(void *a0);
 void sceVu0RotMatrixY(void *a0, void *a1, float a2);
 void sceVu0MulMatrix(void *a0, void *a1, void *a2);
-int func_01B064B8(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
-void func_01B06928(void *a0, void *a1);
-void **func_01B06A48(void *a0, int a1);
+int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void particle_mgr_free(void *a0, void *a1);
+void **particle_mgr_get_shape_anim(void *a0, int a1);
 void func_01B01DC8(ModelTrail *trail, TrailRes *resource);
 void func_01B04D18(int a0, int a1, float f0, float f1, float f2);
 void func_01B09CD8(BlurTrack *a0, int a1);
@@ -60,7 +60,7 @@ void func_01B02A20(void)
     u8 *s0 = D_01B0A8E8;
     u8 *s1 = s0 + 0x4C0;
 
-    func_01B064B8(D_01B0A7A0, s1, 4, 0, 0, 0, 0.8f);
+    particle_mgr_start(D_01B0A7A0, s1, 4, 0, 0, 0, 0.8f);
     {
         u8 *dst = s0 + 0x590;
         u8 *src = s0 + 0xAC0;
@@ -80,8 +80,8 @@ void func_01B02A98(void)
     BlurTrack *s4;
     int i;
 
-    func_01B06928(D_01B0A7A0, s3 + 0x5F0);
-    func_01B064B8(D_01B0A7A0, s1, 3, 0, 0, 0, 0.8f);
+    particle_mgr_free(D_01B0A7A0, s3 + 0x5F0);
+    particle_mgr_start(D_01B0A7A0, s1, 3, 0, 0, 0, 0.8f);
     {
         u8 *dst = s3 + 0x460;
         MMI_COPY_VEC_A3(dst, s2);
@@ -98,7 +98,7 @@ void func_01B02A98(void)
         MMI_COPY_VEC_A3(dst, s2);
     }
     *(float *)(s3 + 0xAB4) += 100.0f;
-    tex = *func_01B06A48(D_01B0A7A0, 8);
+    tex = *particle_mgr_get_shape_anim(D_01B0A7A0, 8);
     trail = scene->set.trails;
     for (i = 0; i < 4; i++) {
         func_01B01DC8(trail, tex);

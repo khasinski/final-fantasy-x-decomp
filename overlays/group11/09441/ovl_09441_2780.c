@@ -59,7 +59,7 @@ void func_01B02780(void) {
             s32 flag;
             object = &base->impacts[i];
 
-            func_01B05C48(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, func_01B02750);
+            particle_mgr_start(&D_01B092E0, object, 0.3f, 2, rnd + 48, 0, func_01B02750);
             {
                 float *d = object->trans.f;
                 MMI_COPY_VEC_A3(d, v);
@@ -76,7 +76,7 @@ void func_01B02780(void) {
             if (flag != 0) {
                 float yaw;
                 object = &base->followers[i];
-                func_01B05C48(&D_01B092E0, object, 0.3f, 4, 20, 0, 0);
+                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 20, 0, 0);
                 yaw = base->targetYaw;
                 object->param.chr = i;
                 object->on_tick = func_01B02738;
@@ -97,9 +97,9 @@ void func_01B02780(void) {
         } else {
             object = &base->followers[i];
             if (D_01B093BC != 0) {
-                func_01B05C48(&D_01B092E0, object, 0.3f, 4, 0, 20, func_01B02750);
+                particle_mgr_start(&D_01B092E0, object, 0.3f, 4, 0, 20, func_01B02750);
             } else {
-                func_01B05C48(&D_01B092E0, object, 0.0f, 4, 0, 20, func_01B02750);
+                particle_mgr_start(&D_01B092E0, object, 0.0f, 4, 0, 20, func_01B02750);
             }
             func_01B03328(i, object->trans.f, 4);
             object->rot.v.y = base->targetYaw;

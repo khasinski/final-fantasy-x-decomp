@@ -28,7 +28,7 @@ extern int D_01B01008[];
 extern u8 D_01B01028[];
 extern void D_01B022B8(P8PObj *);
 
-extern P8PObj *func_01B062B0(void *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B05A38(void *, void *, void *);
 extern void func_01B09D48(void *, float, float, int, int);
 extern void func_01B09960(BlurTrack *, int);
@@ -69,7 +69,7 @@ void func_01B02328(void)
     y = s->vec1580[1];
     if (found != -1) base_y = y - 0.2f; else base_y = y;
 
-    func_01B062B0(D_01B0A9C0, &s->parts.objects[0], 0, 0, 0, 0, 0.035f);
+    particle_mgr_start(D_01B0A9C0, &s->parts.objects[0], 0, 0, 0, 0, 0.035f);
     copy_first_position(s->parts.objects[0].trans.f, s->vec1580);
     s->parts.objects[0].trans.f[1] -= 12.0f;
     s->parts.objects[0].rot.v.y = s->f1840;
@@ -77,13 +77,13 @@ void func_01B02328(void)
     s->parts.objects[0].on_tick = D_01B022B8;
 
     sub2 = &s->parts.objects[2];
-    func_01B062B0(D_01B0A9C0, sub2, 2, 0x98, 0, 0, 0.003f);
+    particle_mgr_start(D_01B0A9C0, sub2, 2, 0x98, 0, 0, 0.003f);
     copy_last_position(sub2, s->vec1580);
     sub2->rot.v.y = s->f1840;
     sub2->trans.f[1] = base_y - 0.2f;
 
     sub1 = &s->parts.objects[1];
-    func_01B062B0(D_01B0A9C0, sub1, 1, 0x66, 0, 0, 0.035f);
+    particle_mgr_start(D_01B0A9C0, sub1, 1, 0x66, 0, 0, 0.035f);
     copy_middle_position(sub1->trans.f, s->vec1580);
 
     func_01B05A38(s->buf1800, D_01C00590, D_01B01028);

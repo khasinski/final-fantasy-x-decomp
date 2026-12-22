@@ -10,7 +10,7 @@ typedef struct {
 extern u8 D_01B06490[];
 
 extern void func_01B015A8(int, Vec4 *, int);
-extern ShapeAnimation **func_01B04458(void *, int);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void func_01B05290(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B05CC0(void);
 
@@ -22,7 +22,7 @@ void ovl_09398_0f08(P8CharacterPath *path)
     func_01B015A8(-1, &v0, 0);
     p = func_01B05CC0();
     if (p != 0) {
-        func_01B05290(&p->animation, *func_01B04458(D_01B06490, 0));
+        func_01B05290(&p->animation, *particle_mgr_get_shape_anim(D_01B06490, 0));
         MMI_COPY_VEC_A3(&p->pos, &v0);
         {
             float r = op_random(2.0f);
@@ -52,7 +52,7 @@ void ovl_09398_0f08(P8CharacterPath *path)
         p->endColor.rgba[3] = 0;
         p = func_01B05CC0();
         if (p != 0) {
-            func_01B05290(&p->animation, *func_01B04458(D_01B06490, 1));
+            func_01B05290(&p->animation, *particle_mgr_get_shape_anim(D_01B06490, 1));
             MMI_COPY_VEC_A3(&p->pos, &v0);
             p->pos[0] += op_random(2.0f);
             p->pos[1] -= 2.0f;

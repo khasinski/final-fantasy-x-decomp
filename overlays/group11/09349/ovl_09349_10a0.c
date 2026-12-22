@@ -19,7 +19,7 @@ extern void fn_ovl_0b30(P8Task *);
 extern void fn_ovl_1b90(int, int, int, void *);
 extern int fn_ovl_3190(P8Motion *);
 extern void fn_ovl_39a0(void *, int, int);
-extern int fn_ovl_40f0(void *, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09349_10a0(P8Task *task)
 {
@@ -38,7 +38,7 @@ void ovl_09349_10a0(P8Task *task)
         }
     }
     r = fn_ovl_3190(&g_ovl_6588);
-    if (fn_ovl_40f0(g_ovl_mgr, g_ovl_ptr_7014) == 1 && (g_ovl_694c & 0x8000) && r == 1) {
+    if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_7014) == 1 && (g_ovl_694c & 0x8000) && r == 1) {
         task->arg.value = 3;
         task->top->fn = fn_ovl_0b30;
     }

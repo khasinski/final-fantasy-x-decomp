@@ -49,13 +49,13 @@ void func_01B029D8(int idx, int val);
 void func_01B02F10(int idx, void *dst);
 void *func_01B032A8(int id);
 void func_01B032E8(int id);
-int func_01B046A0(void *a0, void *a1);
+int particle_mgr_update(void *a0, void *a1);
 
 void func_01B00EB8(void)
 {
     Work09393_09393_0eb8 *w = D_01B07C10;
 
-    if (func_01B046A0(D_01B07AE8, D_01B07B2C) == 1 && w->unk1C60 == 1) {
+    if (particle_mgr_update(D_01B07AE8, D_01B07B2C) == 1 && w->unk1C60 == 1) {
         MsEffectTerminate(D_01B07AE0);
     }
 }

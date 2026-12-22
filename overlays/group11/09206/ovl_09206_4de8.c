@@ -18,7 +18,7 @@ extern u8 D_01B0C708[];
 extern Work1970 *D_01B0C870;
 
 extern void func_01B05A00(int, int, int, void *);
-extern ShapeAnimation **func_01B08410(void *, int);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void func_01B08CB8(void *, void *, void *);
 extern void func_01B09248(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0BD58(void);
@@ -46,7 +46,7 @@ void func_01B04DE8(void)
         int i;
 
         w->fD64--;
-        ptr = func_01B08410(D_01B0C708, 3);
+        ptr = particle_mgr_get_shape_anim(D_01B0C708, 3);
         tex = *ptr;
         for (i = 0; i < 2; i++) {
             AnimatedParticleSlot *p = func_01B0BD58();

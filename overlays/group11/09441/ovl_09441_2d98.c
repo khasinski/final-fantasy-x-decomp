@@ -9,7 +9,7 @@ void MsEffectChrMotionIn(int a0);
 
 void func_01B02D98(void)
 {
-    func_01B060B8(&D_01B092E0, &D_01B093A8->objects[3]);
+    particle_mgr_free(&D_01B092E0, &D_01B093A8->objects[3]);
 }
 
 int func_01B02DB0(void)

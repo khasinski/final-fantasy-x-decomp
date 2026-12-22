@@ -52,7 +52,7 @@ extern void func_01B09988(void *, int, float *, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern Spawn9397 *func_01B096C8(void);
-extern void func_01B05FF0(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 
 void func_01B02920(void)
 {
@@ -124,7 +124,7 @@ void func_01B02B38(TaskArg9397 *a0)
     a0->w2C = (func_002EFD78() % 11) + 10;
     s0 = func_01B096C8();
     if (s0 != 0) {
-        func_01B05FF0(D_01B09D38, s0, 1, 0, 0, 0, 0.2f);
+        particle_mgr_start(D_01B09D38, s0, 1, 0, 0, 0, 0.2f);
         P8CopyTaskVector(&s0->qD0, &s1->qE50);
         s0->fC4 = s1->fE44;
         s0->fE0 = op_random(30.0f);

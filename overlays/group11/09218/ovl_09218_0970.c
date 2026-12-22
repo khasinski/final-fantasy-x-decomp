@@ -59,7 +59,7 @@ extern u8 D_01B00518[];
 extern const P8MotCmd D_01B00530[];
 extern Cfg578_09218_0970 D_01B00578;
 extern void D_01B00950(P8Task *);
-extern u8 D_01B043C0[];
+extern u8 particle_apply_damage[];
 extern P8Motion D_01B048F8;
 extern OvlCtx_09218_0970 D_01B04920[];
 extern P8PppMgr D_01B05420;
@@ -83,9 +83,9 @@ extern int func_01B02F80(P8Motion *);
 extern void func_01B03588(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03D28(void *, void *, void *, int);
-extern PartObj_09218_0970 *func_01B03E00(void *, void *, float, int, int, int, void *);
-extern int func_01B03EE0(void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern PartObj_09218_0970 *particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09218_0c00(P8Task *a0);
 int ovl_09218_0ce8(void);
@@ -111,10 +111,10 @@ int ovl_09218_0970(void)
     D_01B057F0 = p;
     D_01B057F4 = p + 0x40000;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B03D28(mgr, D_01B00040, D_01B057F0, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B057F0, 0x40000);
 
     ctx = &D_01B05460[0];
-    obj = func_01B03E00(mgr, ctx, 0.04f, 0, 16, 0, 0);
+    obj = particle_mgr_start(mgr, ctx, 0.04f, 0, 16, 0, 0);
     func_01B014E0(-1, &ctx->pos, 1);
     obj->f68 *= 1.9f;
     ctx->p104 = (void *)ovl_09218_0f28;
@@ -123,7 +123,7 @@ int ovl_09218_0970(void)
     ctx->p110 = p;
 
     ctx += 2;
-    obj = func_01B03E00(mgr, ctx, 0.09f, 2, 16, 0, 0);
+    obj = particle_mgr_start(mgr, ctx, 0.09f, 2, 16, 0, 0);
     func_01B014E0(-1, &ctx->pos, 3);
     obj->f68 *= 1.2f;
     ctx->p104 = (void *)ovl_09218_0fd0;
@@ -147,7 +147,7 @@ int ovl_09218_0970(void)
 
 void ovl_09218_0c00(P8Task *a0)
 {
-    int r = func_01B03EE0(&D_01B05420, D_01B057F4);
+    int r = particle_mgr_update(&D_01B05420, D_01B057F4);
     int i;
 
     ovl_09218_0ce8();
@@ -199,7 +199,7 @@ int ovl_09218_0ce8(void)
                 sceVu0AddVector(&tmp, &tmp, &e->v140);
                 sceVu0SubVector(&diff, &tmp, &e->v130);
                 if ((float)sqrt((double)(diff.x * diff.x + diff.z * diff.z)) < e->f150 * e->f150 * 0.0018f) {
-                    func_01B03E00(&D_01B05420, e, 0.1f, 1, 0, 0, D_01B043C0);
+                    particle_mgr_start(&D_01B05420, e, 0.1f, 1, 0, 0, particle_apply_damage);
                     func_01B014E0(i, &e->pos, 1);
                     e->w120 = func_01B01290(i);
                     e->w154 = 40;

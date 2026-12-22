@@ -15,13 +15,13 @@ extern u8 g_pppChrScale[];
 extern void *g_pppPacketPtr;
 
 extern void _pppStartPart(Slot80 *, s32, PppPdt *, s32);
-extern void func_01B02038(void *, s32, s32, s32);
+extern void particle_obj_init(void *, s32, s32, s32);
 extern void func_01B017F8(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, void *);
 extern void sceVu0CopyVectorXYZ(void *, void *);
 extern s32 func_01B01B20(SoundSequence *);
 
-SceneParticle *ovl_09088_20b8(ParticleManager *mgr, SceneParticle *obj, s32 idx, s32 a3, s32 t0, s32 t1, float scale)
+SceneParticle *particle_mgr_start(ParticleManager *mgr, SceneParticle *obj, s32 idx, s32 a3, s32 t0, s32 t1, float scale)
 {
     obj->position[0] = obj->position[1] = obj->position[2] = 0.0f;
     obj->position[3] = 1.0f;
@@ -29,12 +29,12 @@ SceneParticle *ovl_09088_20b8(ParticleManager *mgr, SceneParticle *obj, s32 idx,
     g_PppCurrentHeapMgr = mgr;
     obj->angles[0] = obj->angles[1] = obj->angles[2] = obj->angles[3] = 0;
     _pppStartPart((Slot80 *)obj, 0x1000, mgr->cfg->parts[idx], 1);
-    func_01B02038(obj, a3, t0, t1);
+    particle_obj_init(obj, a3, t0, t1);
     effect_list_push_back(&mgr->list, obj);
     return obj;
 }
 
-s32 ovl_09088_2198(ParticleManager *mgr, void *a1)
+s32 particle_mgr_update_2d_sound(ParticleManager *mgr, void *a1)
 {
     float m00[4][4];
     float m40[4][4];

@@ -30,7 +30,7 @@ extern u8 D_01B08D60[];
 extern void func_01B05FC8(float *, float);
 extern float func_01B05B38(float, float, float, float, float);
 extern void func_01B06640(void *, float *, float *);
-extern void func_01B05018(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 typedef struct {
     float p00[4];
@@ -76,7 +76,7 @@ void func_01B01608(void) {
             func_01B06640(it->render, mat, vec);
             if (it->remaining == 0) {
                 u8 *obj = it->object;
-                func_01B05018(D_01B08D60, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
+                particle_mgr_start(D_01B08D60, obj, 2, 0, 0, 0, (op_random(0.5f) + 1.0f) * 0.3f);
                 *(float *)(obj + 0xC4) = *(float *)(s + 0xFB4);
                 copy_vec(it->object + 0xD0, endpoint);
                 copy_vec(it->p40, endpoint);

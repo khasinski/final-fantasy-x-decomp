@@ -16,7 +16,7 @@ extern u8 g_hdr_40[];
 extern EffectScript g_seq;
 extern EffectScriptWord g_seq_tbl[];
 
-extern void ovl_init_mgr(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void ovl_setup(void);
 extern void ovl_init_seq(EffectScript *, EffectScriptWord *);
 extern void ovl_set_mode(int);
@@ -35,7 +35,7 @@ int ovl_09491_0c48(void)
     g_work = heap + 0x140000;
     g_flag0 = 0;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
-    ovl_init_mgr(mgr, g_hdr_40, heap, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, heap, 0x40000);
     ovl_setup();
     ovl_init_seq(&g_seq, g_seq_tbl);
     ovl_set_mode(1);

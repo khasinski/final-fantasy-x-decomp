@@ -5,7 +5,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_3e68[];
+extern u8 particle_apply_damage[];
 extern u8 g_ovl_dat_0518[];
 extern OvlHdr g_ovl_hdr;
 extern void *g_ovl_ptr_4d70;
@@ -13,8 +13,8 @@ extern void *g_ovl_ptr_4d74;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 
-extern void fn_ovl_37d0(void *, void *, void *, int);
-extern void fn_ovl_38a8(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_0f88(int, void *, int);
 extern float fn_ovl_0e60(int);
 extern int fn_ovl_0d38(int);
@@ -35,11 +35,11 @@ int ovl_09616_0968(void)
     g_ovl_ptr_4d74 = p + 0x40000;
     g_ovl_ptr_4d70 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_37d0(mgr, g_ovl_dat_0040, g_ovl_ptr_4d70, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4d70, 0x40000);
     for (i = 0; i < g_ovl_hdr.count; i++) {
         P8PObj *ctx = &g_ovl_ctx[i];
         u8 *q;
-        fn_ovl_38a8(mgr, ctx, 0, delay, 0.1f, 20, g_ovl_dat_3e68);
+        particle_mgr_start(mgr, ctx, 0, delay, 0.1f, 20, particle_apply_damage);
         fn_ovl_0f88(i, &ctx->trans.v.x, 0);
         ctx->rot.v.y = fn_ovl_0e60(i);
         ctx->offset.v.z = -6.0f;

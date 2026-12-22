@@ -8,7 +8,7 @@ extern unsigned char g_ovl_dat_0040[];
 extern unsigned char g_ovl_dat_0568[];
 extern unsigned char g_ovl_dat_0590[];
 extern const P8MotCmd g_ovl_dat_05a8[];
-extern unsigned char g_ovl_dat_40f0[];
+extern unsigned char effect_apply_damage_all[];
 extern P8Motion g_ovl_dat_5048;
 extern P8PObj g_ovl_obj_5070;
 extern P8SoundFollower g_ovl_cam;
@@ -25,8 +25,8 @@ extern void fn_ovl_2c18(int, P8Motion *, const P8MotCmd *);
 extern void fn_ovl_32d8(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_3a78(P8PppMgr *, void *, void *, int);
-extern void fn_ovl_3b50(P8PppMgr *, P8PObj *, int, float, int, int, void *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void fn_ovl_4880(P8Vec *, P8Vec *, P8Vec *);
 extern void fn_ovl_4ed8(P8SoundFollower *, void *, void *, int);
 
@@ -45,10 +45,10 @@ int ovl_09193_09e8(void) {
     g_ovl_ptr_5974 = p + 0x80000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3a78(mgr, g_ovl_dat_0040, g_ovl_ptr_5970, 0x80000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5970, 0x80000);
 
     obj = &g_ovl_objs[3];
-    fn_ovl_3b50(mgr, obj, 3, 0.06f, 38, 0, 0);
+    particle_mgr_start(mgr, obj, 3, 0.06f, 38, 0, 0);
     fn_ovl_1230(-1, &obj->trans, 1);
     fn_ovl_1230(0, &pos2, 1);
     fn_ovl_4880(&ang, &obj->trans, &pos2);
@@ -61,7 +61,7 @@ int ovl_09193_09e8(void) {
     cam->target = -1;
 
     obj--;
-    fn_ovl_3b50(mgr, obj, 2, 0.06f, 48, 2, g_ovl_dat_40f0);
+    particle_mgr_start(mgr, obj, 2, 0.06f, 48, 2, effect_apply_damage_all);
     fn_ovl_1230(0, &obj->trans, 1);
     {
         float a1 = ang.v.x + 3.1415927f;
@@ -79,7 +79,7 @@ int ovl_09193_09e8(void) {
     obj->attachment = slot;
 
     obj = &g_ovl_objs[0];
-    fn_ovl_3b50(mgr, obj, 0, 0.04f, 48, 0, 0);
+    particle_mgr_start(mgr, obj, 0, 0.04f, 48, 0, 0);
     fn_ovl_1230(0, &obj->trans, 3);
     obj->rot.v.x = 1.5707964f;
     a = ang.v.y + 3.1415927f;
@@ -93,7 +93,7 @@ int ovl_09193_09e8(void) {
     obj->offset.v.y = -15.0f;
 
     obj = &g_ovl_obj_5070;
-    fn_ovl_3b50(mgr, obj, 1, 0.04f, 43, 0, 0);
+    particle_mgr_start(mgr, obj, 1, 0.04f, 43, 0, 0);
     obj->rot.v.x = ang.v.x;
     obj->rot.v.y = ang.v.y;
     sceVu0InterVectorXYZ(&obj->trans, &g_ovl_objs[3].trans, &g_ovl_objs[2].trans, 0.5f);

@@ -7,7 +7,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern void g_ovl_dat_3cb8(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern P8SeqCmd g_ovl_dat_0360[];
 extern P8MotCmd g_ovl_dat_0378[];
 extern P8Targets g_ovl_info;
@@ -17,10 +17,10 @@ extern void *g_ovl_ptr_5564;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 
-extern void fn_ovl_3620(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int fn_ovl_21c8(signed char *);
 extern void fn_ovl_0cb0(int);
-extern P8PObj *fn_ovl_36f8(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_0dd8(int, void *, int);
 extern int fn_ovl_0b88(int);
 extern void fn_ovl_2e80(P8SoundSequence *, void *, P8SeqCmd *);
@@ -42,7 +42,7 @@ int ovl_09538_07c0(void)
     g_ovl_ptr_5564 = p + 0x40000;
     g_ovl_ptr_5560 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3620(mgr, g_ovl_dat_0040, g_ovl_ptr_5560, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5560, 0x40000);
     fn_ovl_21c8(order);
     ctx = g_ovl_ctx;
     fn_ovl_0cb0(-1);
@@ -50,7 +50,7 @@ int ovl_09538_07c0(void)
         int idx = order[i];
         P8HitSound *hit;
         float scale = op_random_p(0.2f) * 0.2f + 0.2f;
-        fn_ovl_36f8(mgr, ctx, 0, delay, 18, g_ovl_dat_3cb8, scale);
+        particle_mgr_start(mgr, ctx, 0, delay, 18, particle_apply_damage, scale);
         delay += 15;
         fn_ovl_0dd8(idx, &ctx->trans.v.x, 5);
         ctx->param.chr = fn_ovl_0b88(idx);

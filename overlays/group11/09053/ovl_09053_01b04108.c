@@ -2,9 +2,9 @@
 #include "p8_overlay.h"
 #include "ffx/types.h"
 
-extern void func_01B04088(P8PObj *, int, int, P8PObjFn);
+extern void particle_obj_init(P8PObj *, int, int, P8PObjFn);
 
-P8PObj *func_01B04108(P8PppMgr *mgr, P8PObj *o, int idx, int delay, int trigger, P8PObjFn on_frame, float scale)
+P8PObj *particle_mgr_start(P8PppMgr *mgr, P8PObj *o, int idx, int delay, int trigger, P8PObjFn on_frame, float scale)
 {
     /* EE GCC changes store scheduling with indexed union members. */
     *o->position.f = *(o->position.f + 1) = *(o->position.f + 2) = 0.0f;
@@ -13,7 +13,7 @@ P8PObj *func_01B04108(P8PppMgr *mgr, P8PObj *o, int idx, int delay, int trigger,
     *o->scale.f = *(o->scale.f + 1) = *(o->scale.f + 2) = *(o->scale.f + 3) = scale;
     g_PppCurrentHeapMgr = mgr;
     _pppStartPart(o, 0x1000, mgr->cfg->parts[idx], 1);
-    func_01B04088(o, delay, trigger, on_frame);
+    particle_obj_init(o, delay, trigger, on_frame);
     effect_list_push_back(&mgr->list, o);
     return o;
 }

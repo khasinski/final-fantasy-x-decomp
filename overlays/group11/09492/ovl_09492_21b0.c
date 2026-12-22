@@ -8,7 +8,7 @@ extern const P8MotCmd g_data_5a0[];
 extern const P8MotCmd g_data_5c0[];
 extern const P8MotCmd g_data_5e0[];
 extern const P8MotCmd g_data_600[];
-extern void g_data_5910(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern P8PppMgr g_env_8fd0;
 extern P8Motion g_state_9078;
 extern u8 g_buf_ea20[];
@@ -18,7 +18,7 @@ extern int func_ovl_27e0(int);
 extern void func_ovl_4418(int, P8Motion *, const P8MotCmd *);
 extern void func_ovl_4ad8(void *, void *, void *);
 extern void func_ovl_4ce0(void *, int, int);
-extern P8PObj *func_ovl_5350(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 
 static __inline__ void copy_vec4(void *dst, void *src)
 {
@@ -55,7 +55,7 @@ void func_01B021B0(TargetMotion_09492 *s)
     scale = (op_random(0.2f) + 1.0f) * 0.35f;
     idx = s->next - 1;
     p = &s->parts[idx];
-    func_ovl_5350(&g_env_8fd0, p, 0, 3, 0, g_data_5910, scale);
+    particle_mgr_start(&g_env_8fd0, p, 0, 3, 0, particle_apply_damage, scale);
     func_ovl_2a30(s->targets[idx], p->trans.f, 4);
     p->rot.v.y = s->initialRotation[1];
     p->param.chr = func_ovl_27e0(s->targets[idx]);

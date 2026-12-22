@@ -16,7 +16,7 @@ extern int g_ovl_w4470;
 extern P8PppMgr g_ovl_mgr;
 extern void *g_ovl_ptr_4720;
 
-extern void fn_ovl_3808(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void fn_ovl_3068(void *, void *, void *);
 extern void fn_ovl_29a8(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -35,7 +35,7 @@ int ovl_09332_0880(void)
     res = g_ovl_res;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    fn_ovl_3808(mgr, g_ovl_dat_0040, g_ovl_ptr_4720, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4720, 0x40000);
     g_ovl_w4460 = 410;
     g_ovl_w4464 = 440;
     g_ovl_w4468 = 440;

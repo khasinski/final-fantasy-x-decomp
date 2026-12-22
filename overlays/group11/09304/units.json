@@ -16,9 +16,9 @@
       "func_01B033F8": "0x01B033F8",
       "effect_task_alloc": "0x01B03910",
       "effect_task_enqueue": "0x01B03AD8",
-      "func_01B03B98": "0x01B03B98",
-      "func_01B03C70": "0x01B03C70",
-      "func_01B04200": "0x01B04200",
+      "particle_mgr_init": "0x01B03B98",
+      "particle_mgr_start": "0x01B03C70",
+      "particle_mgr_get_shape_anim": "0x01B04200",
       "func_01B049A0": "0x01B049A0",
       "func_01B04AA8": "0x01B04AA8",
       "func_01B05218": "0x01B05218",
@@ -55,11 +55,11 @@
     "discovered_code_bytes": 280,
     "syms": {
       "func_01B033F8": "0x01B033F8",
-      "func_01B03C70": "0x01B03C70",
+      "particle_mgr_start": "0x01B03C70",
       "g_buf_7210": "0x01B07210",
       "g_buf_c960": "0x01B0C960",
       "g_data_0570": "0x01B00570",
-      "g_data_4210": "0x01B04210",
+      "effect_apply_damage_all": "0x01B04210",
       "g_mgr_7258": "0x01B07258",
       "g_slots_6c20": "0x01B06C20"
     },
@@ -202,7 +202,7 @@
     "syms": {
       "fn_5938": "0x01B05938",
       "effect_task_free": "0x01B03990",
-      "func_01B040E0": "0x01B040E0",
+      "particle_mgr_free": "0x01B040E0",
       "func_01B05298": "0x01B05298"
     },
     "cflags": [
@@ -216,7 +216,7 @@
         "syms": {
           "fn_5938": "0x01B05938",
           "effect_task_free": "0x01B03990",
-          "func_01B040E0": "0x01B040E0",
+          "particle_mgr_free": "0x01B040E0",
           "func_01B05298": "0x01B05298"
         }
       },
@@ -227,7 +227,7 @@
         "syms": {
           "fn_5938": "0x01B06068",
           "effect_task_free": "0x01B040C0",
-          "func_01B040E0": "0x01B04810",
+          "particle_mgr_free": "0x01B04810",
           "func_01B05298": "0x01B059C8"
         }
       },
@@ -238,7 +238,7 @@
         "syms": {
           "fn_5938": "0x01B05F30",
           "effect_task_free": "0x01B03F88",
-          "func_01B040E0": "0x01B046D8",
+          "particle_mgr_free": "0x01B046D8",
           "func_01B05298": "0x01B05890"
         }
       },
@@ -249,7 +249,7 @@
         "syms": {
           "fn_5938": "0x01B05C10",
           "effect_task_free": "0x01B03C68",
-          "func_01B040E0": "0x01B043B8",
+          "particle_mgr_free": "0x01B043B8",
           "func_01B05298": "0x01B05570"
         }
       },
@@ -260,7 +260,7 @@
         "syms": {
           "fn_5938": "0x01B05CD8",
           "effect_task_free": "0x01B03D30",
-          "func_01B040E0": "0x01B04480",
+          "particle_mgr_free": "0x01B04480",
           "func_01B05298": "0x01B05638"
         }
       },
@@ -271,7 +271,7 @@
         "syms": {
           "fn_5938": "0x01B0C458",
           "effect_task_free": "0x01B08838",
-          "func_01B040E0": "0x01B08F88",
+          "particle_mgr_free": "0x01B08F88",
           "func_01B05298": "0x01B0A140"
         }
       },
@@ -282,7 +282,7 @@
         "syms": {
           "fn_5938": "0x01B05DB0",
           "effect_task_free": "0x01B03E08",
-          "func_01B040E0": "0x01B04558",
+          "particle_mgr_free": "0x01B04558",
           "func_01B05298": "0x01B05710"
         }
       },
@@ -293,7 +293,7 @@
         "syms": {
           "fn_5938": "0x01B08630",
           "effect_task_free": "0x01B044B0",
-          "func_01B040E0": "0x01B04C00",
+          "particle_mgr_free": "0x01B04C00",
           "func_01B05298": "0x01B06318"
         }
       }

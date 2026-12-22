@@ -6,7 +6,7 @@ extern PartScene9348 *D_01B0AB88;
 
 extern void Ch_Vu1SetClipmode(void *, int);
 extern void *func_01B03810(int, int);
-extern P8PObj *func_01B062B0(void *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B09960(BlurTrack *, int);
 extern void func_01B09A68(ParticleShake *, int);
 extern void func_01B09D48(void *, int, int, float, float);
@@ -38,7 +38,7 @@ void func_01B033C8(void) {
     u8 *p;
     float y;
 
-    func_01B062B0(&D_01B0AA48, obj, 2, 21, 0, 0, 0.3f);
+    particle_mgr_start(&D_01B0AA48, obj, 2, 21, 0, 0, 0.3f);
     copy_vec(obj->trans.f, s->vec1570);
     *(obj->rot.f + 1) = s->f1840;
     *(obj->trans.f + 1) -= 2.0f;

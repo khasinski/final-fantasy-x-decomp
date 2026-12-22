@@ -15,7 +15,7 @@ extern int MsRestartMagicCamera(s32);
 extern u8 *MsGetTargetListWakka(int, s32 *, s32, s32 *);
 extern void func_01B06980(void);
 extern int func_01B09098(P8Motion *);
-extern s32 func_01B09FF8(void *, void *);
+extern s32 particle_mgr_update(void *, void *);
 extern void func_01B0AA00(void);
 extern void func_01B0B418(void);
 extern void func_01B0D620(EffectScript *, EffectScriptWord *);
@@ -68,7 +68,7 @@ void func_01B064F0(P8Task *arg0) {
 void func_01B066A8(void) {
     FlightScene *work = D_01B0DF78;
 
-    if (func_01B09FF8(&D_01B0DEB0, D_01B0DEF4) == 1) {
+    if (particle_mgr_update(&D_01B0DEB0, D_01B0DEF4) == 1) {
         if (work->done == 1) {
             func_01B06A18();
             MsEffectTerminate(D_01B0DEA8);

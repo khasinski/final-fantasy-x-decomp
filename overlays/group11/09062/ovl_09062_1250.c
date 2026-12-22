@@ -32,7 +32,7 @@ typedef struct {
 extern Coin50 *D_01B0612C;
 extern u8 D_01B06540[];
 
-extern void func_01B04810(void *, void *);
+extern void particle_mgr_free(void *, void *);
 
 static inline double my_fabs(double x)
 {
@@ -67,7 +67,7 @@ void ovl_09062_1250(void)
         o = c->p20;
         if (c->state == 1) {
             if (--c->timer == 0) {
-                func_01B04810(D_01B06540, o);
+                particle_mgr_free(D_01B06540, o);
                 continue;
             }
             alpha = (u16)((c->timer << 12) / div20);

@@ -14,7 +14,7 @@ extern u8 D_01B096E0[];
 
 extern void func_01B02B18(s32, s32, s32, float *);
 extern AnimatedParticleSlot *func_01B08BF8(void);
-extern ShapeAnimation **func_01B05528(void *, s32);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B06360(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09394_01b01d80(void)
@@ -41,7 +41,7 @@ void ovl_09394_01b01d80(void)
             if (p == 0) {
                 return;
             }
-            func_01B06360(&p->animation, *func_01B05528(D_01B096E0, 3));
+            func_01B06360(&p->animation, *particle_mgr_get_shape_anim(D_01B096E0, 3));
             MMI_COPY_VEC_A3(p->pos, pos);
             p->pos[0] += op_random(2.0f);
             p->pos[1] += op_random(2.0f);
@@ -64,7 +64,7 @@ void ovl_09394_01b01d80(void)
             if (p == 0) {
                 return;
             }
-            func_01B06360(&p->animation, *func_01B05528(D_01B096E0, 2));
+            func_01B06360(&p->animation, *particle_mgr_get_shape_anim(D_01B096E0, 2));
             MMI_COPY_VEC_A3(p->pos, pos);
             p->pos[0] += op_random(2.0f);
             p->pos[1] += op_random(2.0f);

@@ -20,8 +20,8 @@
       "fn_ovl_3648": "0x01B03648",
       "effect_task_alloc": "0x01B03B60",
       "effect_task_enqueue": "0x01B03D28",
-      "fn_ovl_3de8": "0x01B03DE8",
-      "fn_ovl_3ec0": "0x01B03EC0",
+      "particle_mgr_init": "0x01B03DE8",
+      "particle_mgr_start": "0x01B03EC0",
       "fn_ovl_4bf0": "0x01B04BF0",
       "fn_ovl_4cf8": "0x01B04CF8",
       "fn_ovl_5248": "0x01B05248",
@@ -69,10 +69,10 @@
       "func_01B015A0": "0x01B015A0",
       "func_01B016D0": "0x01B016D0",
       "func_01B02098": "0x01B02098",
-      "func_01B02900": "0x01B02900",
+      "effect_apply_damage": "0x01B02900",
       "func_01B03040": "0x01B03040",
       "effect_task_free": "0x01B03BE0",
-      "func_01B03FA0": "0x01B03FA0"
+      "particle_mgr_update": "0x01B03FA0"
     },
     "cflags": [
       "-O2"
@@ -95,10 +95,10 @@
           "func_01B015A0": "0x01B015A0",
           "func_01B016D0": "0x01B016D0",
           "func_01B02098": "0x01B02098",
-          "func_01B02900": "0x01B02900",
+          "effect_apply_damage": "0x01B02900",
           "func_01B03040": "0x01B03040",
           "effect_task_free": "0x01B03BE0",
-          "func_01B03FA0": "0x01B03FA0"
+          "particle_mgr_update": "0x01B03FA0"
         }
       }
     ]

@@ -10,7 +10,7 @@ extern u8 *D_01B09358;
 
 int func_01B02A70(int a0);
 int op_et_weapon_afterimage(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
-int func_01B05548(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+int particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B04418(int a0, void *a1, void *a2);
 void func_01B03E98(int a0, void *a1);
 extern void func_01B04610(int, P8Motion *, const P8MotCmd *);
@@ -29,7 +29,7 @@ void func_01B015F0(void)
     u8 *s2 = s0 + 0xF70;
     u8 *s3;
 
-    func_01B05548(D_01B09290, s1, 7, 0, 0, 0, 0.15f);
+    particle_mgr_start(D_01B09290, s1, 7, 0, 0, 0, 0.15f);
     {
         u8 *dst = s0 + 0x920;
         MMI_COPY_VEC_A3(dst, s2);

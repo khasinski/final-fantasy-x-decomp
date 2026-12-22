@@ -10,7 +10,7 @@
     "discovered_code_bytes": 148,
     "syms": {
       "fn_ovl_0c40": "0x01B00C40",
-      "fn_ovl_3c70": "0x01B03C70",
+      "particle_mgr_update": "0x01B03C70",
       "g_ovl_mgr": "0x01B04688",
       "g_ovl_ptr_4978": "0x01B04978"
     },
@@ -24,7 +24,7 @@
         "text_end": "0x01B00EAC",
         "syms": {
           "fn_ovl_0c40": "0x01B00C40",
-          "fn_ovl_3c70": "0x01B03C70",
+          "particle_mgr_update": "0x01B03C70",
           "g_ovl_mgr": "0x01B04688",
           "g_ovl_ptr_4978": "0x01B04978"
         }
@@ -55,8 +55,8 @@
       "func_01B00E18": "0x01B00E18",
       "effect_task_alloc": "0x01B03830",
       "effect_task_enqueue": "0x01B039F8",
-      "func_01B03AB8": "0x01B03AB8",
-      "func_01B03B90": "0x01B03B90"
+      "particle_mgr_init": "0x01B03AB8",
+      "particle_mgr_start": "0x01B03B90"
     }
   }
 ]

@@ -20,7 +20,7 @@ extern void func_01B03D78(void);
 extern void func_01B03DD8(void);
 extern void func_01B064C0(void *);
 extern void func_01B06860(s32);
-extern void func_01B07288(P8PppMgr *, void *, void *, s32);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, s32);
 extern s32 func_01B07440(P8PppMgr *, u8 *);
 extern void func_01B08720(void);
 extern void func_01B0A9A0(EffectScript *, EffectScriptWord *);
@@ -47,7 +47,7 @@ s32 func_01B03A38(void) {
 
     st = &D_01B0B2D0;
     st->cfg = op_oef2_a_get(&D_01B10AB0, 8, 0);
-    func_01B07288(st, D_01B00040, base, 0x40000);
+    particle_mgr_init(st, D_01B00040, base, 0x40000);
     func_01B03CF8();
     func_01B03D78();
     func_01B06860(1);

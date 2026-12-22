@@ -26,9 +26,9 @@ extern const P8MotCmd D_01B00468[];
 extern const P8MotCmd D_01B00478[];
 extern P8Motion D_01B06A18;
 
-extern void func_01B04020(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01E20(void *);
-extern P8PObj *func_01B040F8(void *, void *, s32, s32, s32, void *, float);
+extern P8PObj *particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float func_01B016B0(s32);
 extern void func_01B06580(P8CharacterPath *, s32, float *, s32, float, float, float);
 extern signed char MsGetChrFormation(s32);
@@ -46,7 +46,7 @@ extern void func_01B00C78(P8Task *);
 extern void func_01B00DA0(P8CharacterPath *);
 extern void func_01B00EC8(P8CharacterPath *);
 extern void func_01B013A8(P8CharacterPath *);
-extern void func_01B046A8(void);
+extern void effect_apply_damage_all_no_motion(void);
 
 s32 ovl_09294_0900(void)
 {
@@ -63,13 +63,13 @@ s32 ovl_09294_0900(void)
     D_01B07F80 = p;
     mgr = &D_01B07BA8;
     mgr->cfg = P8ParticleConfig(D_01B0D2E0, 0);
-    func_01B04020(mgr, D_01B00040, D_01B07F80, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B07F80, 0x40000);
 
     func_01B01E20(v00);
     {
         P8PObj *e0 = &D_01B07BF0;
         float *dst;
-        func_01B040F8(mgr, e0, 1, 0x1D, 0, 0, 0.5f);
+        particle_mgr_start(mgr, e0, 1, 0x1D, 0, 0, 0.5f);
         dst = e0->trans.f;
         MMI_COPY_VEC_A3(dst, v00);
         e0->trans.f[1] -= 4.0f;
@@ -90,7 +90,7 @@ s32 ovl_09294_0900(void)
 
     e = D_01B071C0;
     for (i = 0; i < D_01B004D8[1]; i++, c++) {
-        func_01B040F8(mgr, e, 0, 0x25, 0, (void *)func_01B046A8, 0.3f);
+        particle_mgr_start(mgr, e, 0, 0x25, 0, (void *)effect_apply_damage_all_no_motion, 0.3f);
         func_01B017D8(i, e->trans.f, 1);
         e->rot.v.y = func_01B016B0(i);
         func_01B019B0(i, v00);

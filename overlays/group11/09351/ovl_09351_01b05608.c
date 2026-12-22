@@ -5,7 +5,7 @@ extern u8 D_01B0D6B8[];
 extern ParticleModel D_01B0D700;
 
 extern void effect_task_free(P8Task *);
-extern void func_01B08F88(void *, void *);
+extern void particle_mgr_free(void *, void *);
 
 void func_01B05608(void)
 {
@@ -16,5 +16,5 @@ void func_01B05608(void)
         effect_task_free(p);
         s0->updateTask = 0;
     }
-    func_01B08F88(D_01B0D6B8, &D_01B0D700);
+    particle_mgr_free(D_01B0D6B8, &D_01B0D700);
 }

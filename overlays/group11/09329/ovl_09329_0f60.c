@@ -12,15 +12,15 @@ typedef struct {
 } Obj130_09329_0f60;
 
 extern Obj130_09329_0f60 D_01B06D20;
-extern u8 D_01B04528[];
+extern u8 effect_apply_damage_all[];
 
-extern void func_01B03F88(void *, void *, s32, s32, s32, void *, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 
 void ovl_09329_0f60(u8 *s1)
 {
     Obj130_09329_0f60 *s0 = &D_01B06D20;
 
-    func_01B03F88(D_01B07358, s0, ARG_A2, 0, 0, D_01B04528, 0.1f);
+    particle_mgr_start(D_01B07358, s0, ARG_A2, 0, 0, effect_apply_damage_all, 0.1f);
     sceVu0CopyVector(s0->vecD0, s1 + 0x260);
     func_01B010B8(s1);
 }

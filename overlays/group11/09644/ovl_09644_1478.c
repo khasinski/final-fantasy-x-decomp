@@ -8,7 +8,7 @@ extern void func_01B02CC0(int);
 extern void func_01B03070(int, int);
 extern void func_01B03448(int);
 extern void func_01B03B40(void *, int);
-extern void func_01B04BF0(void *);
+extern void particle_mgr_free_all(void *);
 extern void func_01B06298(void);
 
 void ovl_09644_1478(void)
@@ -25,5 +25,5 @@ void ovl_09644_1478(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     func_01B06298();
-    func_01B04BF0(D_01B08948);
+    particle_mgr_free_all(D_01B08948);
 }

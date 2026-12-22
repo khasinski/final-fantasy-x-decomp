@@ -14,7 +14,7 @@ extern Oef2Hdr D_01B0DF70;
 extern u8 D_01BD3200[];
 
 
-void func_01B04968(P8PppMgr *, void *, void *, int);
+void particle_mgr_init(P8PppMgr *, void *, void *, int);
 void func_01B017F0(void);
 void func_01B07920(EffectScript *, EffectScriptWord *);
 void func_01B03F50(int);
@@ -29,7 +29,7 @@ void effect_task_enqueue(P8Task *);
 #define SHARED_S5 D_01B081A0
 #define SHARED_S6 D_01B08118
 #define SHARED_S7 D_01B0DF70
-#define SHARED_S8 func_01B04968
+#define SHARED_S8 particle_mgr_init
 #define SHARED_S9 func_01B017F0
 #define SHARED_S10 func_01B07920
 #define SHARED_S11 D_01B08120

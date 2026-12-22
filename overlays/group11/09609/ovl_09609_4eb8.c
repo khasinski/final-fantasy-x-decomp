@@ -7,7 +7,7 @@
 extern s32 D_01B00DF0[];
 extern float D_01B00E08[];
 extern const P8MotCmd D_01B00FF8[];
-extern void D_01B0A4D8(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern P8Motion D_01B0DF58;
 extern u8 D_01B17DF0[];
 extern u8 D_01C03DD0[];
@@ -27,7 +27,7 @@ void func_01B04EB8(void) {
     P8Vec *src;
     u8 *hi;
 
-    func_01B09F18(&D_01B0DEB0, w, 0xD, 0, 0, 0, 0.5f);
+    particle_mgr_start(&D_01B0DEB0, w, 0xD, 0, 0, 0, 0.5f);
     dst = &w->trans;
     src = &s->origin;
     MMI_COPY_VEC_A3(dst, src);
@@ -43,7 +43,7 @@ void func_01B04F38(BounceFlight *arg0, float *arg1) {
 
     idx = MsGetSaveChrWeaponModel(func_01B073A8(-1)) - 0x4029;
     w = &arg0->impact;
-    func_01B09F18(&D_01B0DEB0, w, D_01B00DF0[idx], 0, 0, D_01B0A4D8, D_01B00E08[idx]);
+    particle_mgr_start(&D_01B0DEB0, w, D_01B00DF0[idx], 0, 0, particle_apply_damage, D_01B00E08[idx]);
     MMI_COPY_VEC_A3(&w->trans, &arg0->motion.destination);
     *w->rot.f = arg1[0];
     *(w->rot.f + 1) = arg1[1];

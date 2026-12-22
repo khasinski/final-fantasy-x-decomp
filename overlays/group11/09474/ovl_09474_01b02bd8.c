@@ -19,7 +19,7 @@ extern Ovl09474State_01b02bd8 *D_01B0A480;
 
 extern void yiSetBackColor(void *);
 extern void func_01B055C8(void *);
-extern void func_01B06540(void *, void *);
+extern void particle_mgr_free(void *, void *);
 extern void func_01B09A40(void *, int, int, float, float);
 
 void func_01B02BD8(void) {
@@ -30,7 +30,7 @@ void func_01B02BD8(void) {
     func_01B09A40(p, 75, 0, 0.0f, 0.3f);
     *(float *)(p + 0x0C) = 0.0f;
     *(float *)(p + 0x1C) = 1.0f;
-    func_01B06540(&D_01B0A2F8, &s->obj[8]);
+    particle_mgr_free(&D_01B0A2F8, &s->obj[8]);
     s->obj[1].pos[1] = s->vecCD0[1];
     s->obj[0].pos[1] = s->vecCD0[1];
     s->obj[7].pos[1] += 3000.0f;

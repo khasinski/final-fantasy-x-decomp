@@ -8,7 +8,7 @@
 #define EFFECT D_01B0A988
 #define RESOURCES D_01B0A860
 #define OBJECTS D_01B00B50
-#define INIT_MODEL func_01B060E8
+#define INIT_MODEL particle_mgr_start
 #define MODEL_UPDATE func_01B02710
 #define INIT_COLOR func_01B09798
 #define SET_OBJECT func_01B04B58

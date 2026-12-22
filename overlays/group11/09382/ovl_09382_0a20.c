@@ -6,7 +6,7 @@ extern unsigned char *g_ovl_ptr_49f4;
 extern unsigned char g_ovl_dat_0040[];
 extern PartCallback g_ovl_cb_cfg[];
 extern unsigned char g_ovl_dat_0578[];
-extern unsigned char g_ovl_dat_3fe8[];
+extern unsigned char effect_apply_damage_all[];
 extern float g_ovl_floor_y;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_objs[];
@@ -20,8 +20,8 @@ extern float fn_ovl_1578(int);
 extern void fn_ovl_31d0(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_3970(P8PppMgr *, void *, void *, int);
-extern void fn_ovl_3a48(P8PppMgr *, P8PObj *, int, int, int, void *, float);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, void *, float);
 extern void fn_ovl_4530(void *, int);
 
 int ovl_09382_0a20(void) {
@@ -36,10 +36,10 @@ int ovl_09382_0a20(void) {
     g_ovl_ptr_49f4 = p + 0x40000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_dat_9fc0, 0);
-    fn_ovl_3970(mgr, g_ovl_dat_0040, g_ovl_ptr_49f0, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_49f0, 0x40000);
 
     obj = &g_ovl_objs[1];
-    fn_ovl_3a48(mgr, obj, 1, 0, 40, g_ovl_dat_3fe8, 0.07f);
+    particle_mgr_start(mgr, obj, 1, 0, 40, effect_apply_damage_all, 0.07f);
     fn_ovl_1128(0, &obj->trans, 2);
     *(obj->rot.f + 1) = fn_ovl_1000(0);
     obj->trans.f[1] += 6.0f;
@@ -48,7 +48,7 @@ int ovl_09382_0a20(void) {
     obj->attachment = slot;
 
     obj--;
-    fn_ovl_3a48(mgr, obj, 0, 20, 0, 0, 0.03f);
+    particle_mgr_start(mgr, obj, 0, 20, 0, 0, 0.03f);
     fn_ovl_1128(0, &obj->trans, 2);
     *(obj->rot.f + 1) = fn_ovl_1000(0);
     obj->trans.f[1] += 6.0f;

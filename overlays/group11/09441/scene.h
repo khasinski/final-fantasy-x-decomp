@@ -44,8 +44,8 @@ void func_01B01F40(P8Task *);
 void func_01B02460(P8Task *);
 void func_01B02738(P8PObj *);
 void func_01B02750(P8PObj *);
-s32 func_01B05C48(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
-void func_01B060B8(P8PppMgr *, P8PObj *);
+s32 particle_mgr_start(P8PppMgr *, P8PObj *, float, int, int, int, P8PObjFn);
+void particle_mgr_free(P8PppMgr *, P8PObj *);
 
 void func_01B03328(int, float *, int);
 void func_01B04B18(int, float (*)[4], float *);

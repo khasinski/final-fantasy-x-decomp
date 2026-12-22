@@ -18,11 +18,11 @@ extern P8Fade g_fade_4fe0[];
 extern void fn_ovl_0bf0(struct ScriptWork *, int);
 extern void fn_ovl_0c68(struct ScriptWork *, int);
 extern void fn_ovl_0b68(P8Task *);
-extern void fn_ovl_3f60(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-extern void fn_ovl_38e8(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int fn_ovl_19e0(int);
-extern void fn_ovl_39c0(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_10a0(int, void *, int);
 extern float fn_ovl_0f78(int);
 extern void fn_ovl_3148(void *, void *, void *);
@@ -44,12 +44,12 @@ int ovl_09128_0930(void)
     g_ptr_5060 = s3 + 0xC0000;
     s2 = &g_work_5068;
     s2->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    fn_ovl_38e8(s2, g_hdr_40, g_ptr_5440, 0x40000);
+    particle_mgr_init(s2, g_hdr_40, g_ptr_5440, 0x40000);
 
     if (fn_ovl_19e0(0) == 0) {
         ScriptSlotCallback *tbl;
         s1 = &g_obj_50b0;
-        fn_ovl_39c0(s2, s1, 0, 0, 0x14, fn_ovl_3f60, 0.2f);
+        particle_mgr_start(s2, s1, 0, 0, 0x14, effect_apply_damage_all, 0.2f);
         fn_ovl_10a0(0, &s1->trans, 7);
         *(s1->trans.f + 1) -= 0.5f;
         tbl = g_tbl_428;
@@ -58,7 +58,7 @@ int ovl_09128_0930(void)
     } else {
         ScriptSlotCallback *tbl;
         s1 = &g_obj_51e0;
-        fn_ovl_39c0(s2, s1, 1, 0, 0x14, fn_ovl_3f60, 0.2f);
+        particle_mgr_start(s2, s1, 1, 0, 0x14, effect_apply_damage_all, 0.2f);
         fn_ovl_10a0(0, &s1->trans, 5);
         tbl = g_tbl_470;
         tbl[13] = fn_ovl_0c68;

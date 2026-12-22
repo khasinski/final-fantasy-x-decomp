@@ -12,7 +12,7 @@ extern Oef2Hdr D_01B0C730;
 
 extern ImpactParticle *func_01B013B8(void);
 extern void func_01B022B8(s32, s32, float *);
-extern ShapeAnimation **func_01B04BA8(void *, s32);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B059E0(ShapePlayer *, ShapeAnimation *);
 
 static __inline__ float wrap_rad_9116(float a) {
@@ -125,7 +125,7 @@ void func_01B00DB8(void) {
         if (elem == 0) {
             return;
         }
-        tex = *func_01B04BA8(D_01B06D38, 1);
+        tex = *particle_mgr_get_shape_anim(D_01B06D38, 1);
         MMI_COPY_VEC_A3(elem->motion.position, pos);
         elem->motion.velocity[0] = 0.0f;
         elem->motion.velocity[1] = 0.0f;
@@ -151,7 +151,7 @@ void func_01B00DB8(void) {
     if (elem == 0) {
         return;
     }
-    tex = *func_01B04BA8(D_01B06D38, 2);
+    tex = *particle_mgr_get_shape_anim(D_01B06D38, 2);
     MMI_COPY_VEC_A3(elem->motion.position, pos);
     elem->motion.velocity[0] = 0.0f;
     elem->motion.velocity[1] = 0.0f;

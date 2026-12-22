@@ -32,8 +32,8 @@ extern u8 D_01B004C8[];
 extern P8Motion D_01B05FE8;
 extern const P8MotCmd D_01B004E0[];
 
-extern void func_01B03F08(void *, void *, void *, s32);
-extern void func_01B03FE0(void *, void *, s32, s32, s32, void *, float);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern void func_01B016C0(s32, void *, s32);
 extern s32 func_01B01470(s32);
 extern void MsMoveSplineSet(s32);
@@ -49,7 +49,7 @@ extern void func_01B00D70(P8Task *);
 extern void func_01B00DF0(P8Task *);
 extern void func_01B011D0(void);
 extern void func_01B012A8(void);
-extern void func_01B045A0(void);
+extern void particle_apply_damage(void);
 
 s32 ovl_09287_0a40(void)
 {
@@ -65,15 +65,15 @@ s32 ovl_09287_0a40(void)
     D_01B06DD0 = p;
     mgr = &D_01B069F8;
     mgr->cfg = P8ParticleConfig(D_01B0C120, 0);
-    func_01B03F08(mgr, D_01B00040, D_01B06DD0, 0x100000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06DD0, 0x100000);
     e = &D_01B06CA0;
-    func_01B03FE0(mgr, e, 2, 0x30, 0xA, (void *)func_01B011D0, 0.4f);
+    particle_mgr_start(mgr, e, 2, 0x30, 0xA, (void *)func_01B011D0, 0.4f);
     func_01B016C0(0, e->subD0, 0);
     e->p104 = (void *)func_01B012A8;
 
     e = D_01B06010;
     for (i = 0; i < D_01B00618[1]; i++, e++) {
-        func_01B03FE0(mgr, e, 1, 0x3A, 0, (void *)func_01B045A0, 0.4f);
+        particle_mgr_start(mgr, e, 1, 0x3A, 0, (void *)particle_apply_damage, 0.4f);
         func_01B016C0(i, e->subD0, 1);
         e->w120 = func_01B01470(i);
     }

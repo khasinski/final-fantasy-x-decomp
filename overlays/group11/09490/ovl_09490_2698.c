@@ -36,6 +36,6 @@ void func_01B02698(void) {
 
     blk->count = count;
     blk->completed = 0;
-    func_01B07828(&D_01B0B2D0, blk->source);
+    particle_mgr_free(&D_01B0B2D0, blk->source);
     func_01B03E48();
 }

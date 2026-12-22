@@ -105,8 +105,8 @@ extern void func_01B05450(s32, void *, void *);
 extern void func_01B05A78(s32 *);
 extern void func_01B05AB0(s32);
 extern void effect_task_free(void);
-extern void func_01B06580(void *, void *, s32, s32, s32, s32, float);
-extern ShapeAnimation **func_01B06B10(void *, s32);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B07530(void *, float);
 extern void func_01B07948(ShapePlayer *, ShapeAnimation *);
 extern void func_01B07BA8(void *, void *, void *);
@@ -210,7 +210,7 @@ void func_01B01FD8(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[12];
 
-    func_01B06580(D_01B0AA60, s, 0xC, 0, 0, 0, 0.0055f);
+    particle_mgr_start(D_01B0AA60, s, 0xC, 0, 0, 0, 0.0055f);
     copy_vec(s->pos, w->v1A60);
     s->cb104 = (void *)func_01B01FD0;
     w->w22F4 = 0x28;
@@ -320,7 +320,7 @@ void func_01B022C8(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[11];
 
-    func_01B06580(D_01B0AA60, s, 0xB, 0, 0, 0, 0.01f);
+    particle_mgr_start(D_01B0AA60, s, 0xB, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->v1A60);
     s->pos[1] -= 5000.0f;
     s->fC4 = w->f22F0;
@@ -341,8 +341,8 @@ void func_01B02388(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[10];
 
-    func_01B069F0(D_01B0AA60, &w->sub[11]);
-    func_01B06580(D_01B0AA60, s, 0xA, 0, 0, 0, 0.01f);
+    particle_mgr_free(D_01B0AA60, &w->sub[11]);
+    particle_mgr_start(D_01B0AA60, s, 0xA, 0, 0, 0, 0.01f);
     copy_vec(s->pos, w->v1A60);
     s->pos[1] -= 100.0f;
     s->fC4 = w->f22F0;
@@ -357,8 +357,8 @@ void func_01B02460(void)
     Sub130_09555_1d08 *s = &w->sub[9];
     float ang;
 
-    func_01B069F0(D_01B0AA60, &w->sub[10]);
-    func_01B06580(D_01B0AA60, s, 9, 0, 0, 0, 0.008f);
+    particle_mgr_free(D_01B0AA60, &w->sub[10]);
+    particle_mgr_start(D_01B0AA60, s, 9, 0, 0, 0, 0.008f);
     copy_vec(s->pos, w->v1A60);
     ang = w->f22F0 + 3.1415927f;
     if (ang > 3.1415927f) {
@@ -387,7 +387,7 @@ void func_01B02568(void)
     v10[3] = 1.0f;
 
     s = &w->sub[8];
-    func_01B06580(D_01B0AA60, s, 8, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0AA60, s, 8, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = -16.5f;
     v10[2] = -0.8f;
@@ -403,7 +403,7 @@ void func_01B02568(void)
     s->pos[1] -= 0.5f;
 
     s = &w->sub[7];
-    func_01B06580(D_01B0AA60, s, 7, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0AA60, s, 7, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = 0.0f;
     v10[2] = 15.5f;
@@ -413,7 +413,7 @@ void func_01B02568(void)
     s->pos[1] -= 0.5f;
 
     s = &w->sub[6];
-    func_01B06580(D_01B0AA60, s, 6, 0, 0, 0, 0.013f);
+    particle_mgr_start(D_01B0AA60, s, 6, 0, 0, 0, 0.013f);
     copy_vec(s->pos, w->v1A60);
     v10[0] = 16.5f;
     v10[2] = -0.8f;
@@ -459,19 +459,19 @@ void func_01B029A8(void)
     Sub130_09555_1d08 *s;
 
     s = &w->sub10A0[0];
-    func_01B06580(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19B0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub10A0[1];
-    func_01B06580(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19D0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
 
     s = &w->sub10A0[2];
-    func_01B06580(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 4, 0, 0, 0, 0.007f);
     copy_vec(s->pos, w->v19F0);
     s->fC4 = w->f22F0;
     s->pos[1] -= 0.5f;
@@ -492,7 +492,7 @@ void func_01B02B20(void)
     Work9555_09555_1d08 *w = D_01B0ABE8;
     Sub130_09555_1d08 *s = &w->sub[5];
 
-    func_01B06580(D_01B0AA60, s, 5, 0, 0, 0, 0.007f);
+    particle_mgr_start(D_01B0AA60, s, 5, 0, 0, 0, 0.007f);
     s->fC4 = w->f22F0;
     s->cb104 = (void *)func_01B02B18;
 }
@@ -529,7 +529,7 @@ void func_01B02B90(void)
             if (sp == 0) {
                 return;
             }
-            func_01B07948(&sp->animation, *func_01B06B10(D_01B0AA60, 2));
+            func_01B07948(&sp->animation, *particle_mgr_get_shape_anim(D_01B0AA60, 2));
             copy_vec(sp->pos, pos);
             sp->pos[0] += op_random(1.0f);
             sp->pos[1] += op_random(1.0f);

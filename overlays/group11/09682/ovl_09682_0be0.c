@@ -24,7 +24,7 @@ extern P8PObj *g_ovl_work;
 extern SpawnTbl_09682_0be0 g_ovl_tbl[];
 extern u8 g_ovl_mgr[];
 
-extern int fn_ovl_3950(void *, void *, int, int, float, int, int);
+extern int particle_mgr_start(void *, void *, int, int, float, int, int);
 
 P8PObj *ovl_09682_0be0(int idx)
 {
@@ -32,7 +32,7 @@ P8PObj *ovl_09682_0be0(int idx)
     P8PObj *ctx = &g_ovl_work[idx];
     P8Vec *dst;
 
-    fn_ovl_3950(g_ovl_mgr, ctx, e->w18, 0, e->f10, 0, 0);
+    particle_mgr_start(g_ovl_mgr, ctx, e->w18, 0, e->f10, 0, 0);
     dst = &ctx->trans;
     MMI_COPY_VEC_A3(dst, &e->pos);
     ctx->rot.v.y = e->f14;

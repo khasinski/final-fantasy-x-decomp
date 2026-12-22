@@ -18,14 +18,14 @@ extern P8Motion D_01B0E808;
 
 extern void func_01B061F8(s32, void *, s32);
 extern void func_01B079E8(s32, void *, void *);
-extern s32 func_01B08B18(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
+extern s32 particle_mgr_start(void *, ParticleModel *, s32, s32, s32, ParticleModelUpdate, float);
 extern void func_01B0C758(ParticleShake *, s32);
 extern void func_01B07468(s32, s32);
 extern void func_01B07F38(P8Motion *, s32);
 extern void func_01B07000(s32);
 
 extern void func_01B06840(void *);
-extern ShapeAnimation **func_01B090A8(void *, s32);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B0CD08(void);
 
@@ -77,7 +77,7 @@ void ovl_09351_01b056f0(void)
         target->delay = delay;
         target->mode = 0;
         target->finished = 0;
-        func_01B08B18(D_01B0D6B8, model, 13, trigger, 0, D_01B05658, 0.1f);
+        particle_mgr_start(D_01B0D6B8, model, 13, trigger, 0, D_01B05658, 0.1f);
 
         {
             void *dst = model->position;
@@ -131,7 +131,7 @@ void ovl_09351_01b05948(void)
         if (p == 0) {
             break;
         }
-        tex = func_01B090A8(D_01B0D6B8, 0);
+        tex = particle_mgr_get_shape_anim(D_01B0D6B8, 0);
         func_01B09EE0(&p->animation, *tex);
         sceVu0UnitMatrix(mtx);
         sceVu0RotMatrixY(mtx, mtx, op_random(3.1415927f));
@@ -164,7 +164,7 @@ void ovl_09351_01b05948(void)
         if (p == 0) {
             break;
         }
-        tex = func_01B090A8(D_01B0D6B8, 1);
+        tex = particle_mgr_get_shape_anim(D_01B0D6B8, 1);
         func_01B09EE0(&p->animation, *tex);
         sceVu0UnitMatrix(mtx);
         sceVu0RotMatrixY(mtx, mtx, op_random(3.1415927f));

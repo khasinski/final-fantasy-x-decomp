@@ -33,7 +33,7 @@ extern Ovl09476Work_1590 *D_01B08868;
 extern void func_01B00DC8(void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B04790(void *, void *, int, int, float, int, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, int);
 
 void ovl_09476_1590(void)
 {
@@ -41,7 +41,7 @@ void ovl_09476_1590(void)
     Ovl09476Sub *s0 = &s1->sub;
     float ang;
 
-    func_01B04790(D_01B087A0, s0, 3, 4, 0.025f, 0, 0);
+    particle_mgr_start(D_01B087A0, s0, 3, 4, 0.025f, 0, 0);
     {
         u_long128 *dst = (u_long128 *)&s0->fD0;
         u_long128 *src;

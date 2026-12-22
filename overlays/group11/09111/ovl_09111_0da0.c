@@ -87,7 +87,7 @@ void ovl_09111_0f40(void *task)
     float ang;
 
     if (--g_57dc == 0) {
-        ovl_27e0(-5, 0);
+        effect_apply_damage(-5, 0);
         g_57e0 = 1;
         effect_task_free(task);
         return;

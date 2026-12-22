@@ -19,7 +19,7 @@ extern int g_55fc;
 extern P8Motion g_55c8;
 extern const P8MotCmd g_508[];
 
-extern void ovl_3cc8(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern float ovl_17f0(int);
 extern void ovl_4bd8(void *, void *, void *);
 extern float ovl_4c78(void *, void *);
@@ -44,7 +44,7 @@ int ovl_09111_0958(void)
     g_5bc4 = heap + 0x40000;
     g_5bc0 = heap;
     mgr->cfg = P8ParticleConfig(g_res_data, 0);
-    ovl_3cc8(mgr, g_hdr_40, g_5bc0, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, g_5bc0, 0x40000);
 
     ovl_1480(-1, v0, 0);
     ovl_1480(0, v1, 0);

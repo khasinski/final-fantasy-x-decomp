@@ -34,7 +34,7 @@ int func_01B03268(int id);
 void func_01B03AD0(int a0);
 u8 *effect_task_alloc(void *fn);
 void effect_task_enqueue(void *p);
-void func_01B044E8(void *a0, void *a1, void *a2, int a3);
+void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
 void func_01B074A0(EffectScript *, EffectScriptWord *);
 
 void func_01B00C10(void)
@@ -64,7 +64,7 @@ int func_01B00C40(void)
     p->count += 3;
     mgr = &D_01B07AE8;
     mgr->cfg = op_oef2_a_get(&D_01B0DB50, 8, 0);
-    func_01B044E8(mgr, D_01B00040, buf, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, buf, 0x40000);
     func_01B00F20();
     func_01B074A0(&D_01B07B30, D_01B00678);
     func_01B03AD0(1);

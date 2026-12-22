@@ -28,7 +28,7 @@ typedef struct {
 
 extern Obj130_09329 D_01B062E0[];
 
-extern void func_01B03F88(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void ovl_09329_0df0(Work2A0_09329 *s2)
 {
@@ -44,7 +44,7 @@ void ovl_09329_0df0(Work2A0_09329 *s2)
         s2->pos.y = 0.0f;
         MMI_COPY_VEC_A3(&s2->pos260, &s2->pos);
         obj = &D_01B062E0[s2->idx294];
-        func_01B03F88(D_01B07358, obj, 2, 0, 0, 0, 0.1f);
+        particle_mgr_start(D_01B07358, obj, 2, 0, 0, 0, 0.1f);
         MMI_COPY_VEC_A3(&obj->vecD0, &s2->pos260);
         s2->cb280 = 0;
         func_01B010B8(s2);

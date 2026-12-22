@@ -1,7 +1,7 @@
 #include "ffx/types.h"
 #include "p8_overlay.h"
 
-int func_01B04578(P8PppMgr *mgr, P8PObj *o)
+int particle_mgr_free(P8PppMgr *mgr, P8PObj *o)
 {
     if (effect_list_remove(&mgr->list, o) == 0) {
         return 0;
@@ -12,7 +12,7 @@ int func_01B04578(P8PppMgr *mgr, P8PObj *o)
     return 1;
 }
 
-int func_01B045D8(P8PppMgr *mgr)
+int particle_mgr_free_all(P8PppMgr *mgr)
 {
     P8List *list = &mgr->list;
     P8PObj *o;
@@ -32,12 +32,12 @@ int func_01B045D8(P8PppMgr *mgr)
     return n;
 }
 
-T6_LtRes *func_01B04688(P8PppMgr *mgr, int idx)
+T6_LtRes *particle_mgr_get_resource(P8PppMgr *mgr, int idx)
 {
     return &mgr->res[idx];
 }
 
-ShapeAnimation **func_01B04698(P8PppMgr *mgr, int idx)
+ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *mgr, int idx)
 {
     return &mgr->tbl[idx];
 }

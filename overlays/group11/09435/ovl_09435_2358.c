@@ -34,7 +34,7 @@ extern const P8MotCmd D_01B00660[];
 extern const P8MotCmd D_01B00678[];
 extern const P8MotCmd D_01B00690[];
 extern const P8MotCmd D_01B006A8[];
-extern u8 D_01B05AB8[];
+extern u8 particle_apply_damage[];
 extern u8 D_01B09180[];
 extern P8Motion D_01B09228;
 
@@ -44,7 +44,7 @@ extern void func_01B02BD8(int, void *, int);
 extern void func_01B045C0(int, P8Motion *, const P8MotCmd *);
 extern void func_01B04C80(void *, void *, void *);
 extern void func_01B04E88(void *, int, int);
-extern void func_01B054F8(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 
 void func_01B02358(Sub2358 *s)
 {
@@ -76,7 +76,7 @@ void func_01B02358(Sub2358 *s)
     scale = (op_random(0.2f) + 1.0f) * 0.35f;
     idx = s->f958 - 1;
     p = &s->parts[idx];
-    func_01B054F8(D_01B09180, p, 1, 3, 0, D_01B05AB8, scale);
+    particle_mgr_start(D_01B09180, p, 1, 3, 0, particle_apply_damage, scale);
     func_01B02BD8(s->b984[idx], p->trans.f, 4);
     p->rot.v.y = s->v720[1];
     p->param.chr = func_01B02988(s->b984[idx]);

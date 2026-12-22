@@ -105,8 +105,8 @@ void func_01B05A90(s32);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_free(void *);
 void effect_task_enqueue(P8Task *);
-void func_01B064A8(void *, void *, void *, s32);
-s32 func_01B06660(void *, void *);
+void particle_mgr_init(void *, void *, void *, s32);
+s32 particle_mgr_update(void *, void *);
 void func_01B07908(void);
 void func_01B07FB8(s32);
 void func_01B08130(void);
@@ -145,7 +145,7 @@ s32 func_01B01758(void)
 
     mgr = &D_01B0AA60;
     mgr->cfg = P8ParticleConfig(D_01B10320, 0);
-    func_01B064A8(mgr, D_01B00040, base, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, base, 0x40000);
     func_01B01A98();
     func_01B01C98();
     func_01B09B10(&D_01B0AAA8, D_01B007D0);
@@ -194,7 +194,7 @@ void func_01B01A30(P8Task *task)
 {
     Ovl09555Work *w = D_01B0ABE8;
 
-    if (func_01B06660(&D_01B0AA60, D_01B0AAA4) == 1 && w->w230C == 1) {
+    if (particle_mgr_update(&D_01B0AA60, D_01B0AAA4) == 1 && w->w230C == 1) {
         MsEffectTerminate(D_01B0AA58);
     }
 }

@@ -15,7 +15,7 @@ extern void *D_01B0A06C;
 extern void MsEffectTerminate(int);
 extern void func_01B01768(void);
 extern int func_01B05448(P8Motion *);
-extern int func_01B063A8(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B07650(void);
 extern int func_01B09878(EffectScript *);
 
@@ -41,7 +41,7 @@ void func_01B01698(SceneTask *task)
 {
     TriangleScene *s = D_01B0A068;
 
-    if (func_01B063A8(D_01B09F20, D_01B09F64) == 1 && s->ready == 1) {
+    if (particle_mgr_update(D_01B09F20, D_01B09F64) == 1 && s->ready == 1) {
         MsEffectTerminate(D_01B09F18);
     }
 }

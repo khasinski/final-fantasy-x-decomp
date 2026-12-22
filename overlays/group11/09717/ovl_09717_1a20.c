@@ -113,7 +113,7 @@ extern float g_tbl_0c20[][4];
 extern OvlTblD00 g_tbl_0d00[];
 
 extern void func_01B02618(int);
-extern void func_01B051B0(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void func_01B08818(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -121,13 +121,13 @@ extern void func_01B08E48(void *, int);
 extern void func_01B06610(void);
 extern int func_01B08838(EffectScript *);
 extern void effect_task_free(void *);
-extern int func_01B05368(void *, void *);
-extern void func_01B05758(void *);
+extern int particle_mgr_update(void *, void *);
+extern void particle_mgr_free_all(void *);
 extern AnimatedParticleSlot *func_01B08EE0(void);
 extern void func_01B06650(ShapePlayer *, ShapeAnimation *);
 extern void func_01B02E08(int, int, int, void *);
-extern int func_01B05288(void *, void *, int, int, int, int, float);
-extern void func_01B056F8(void *, void *);
+extern int particle_mgr_start(void *, void *, int, int, int, int, float);
+extern void particle_mgr_free(void *, void *);
 extern void func_01B04038(void *, void *);
 extern float func_01B074A0(void);
 extern void func_01B08938(void *, int);
@@ -156,7 +156,7 @@ int ovl_09717_1a20(void)
     func_01B02618(g_ovl_9880);
     mgr = &g_ovl_9888;
     mgr->cfg = P8ParticleConfig(&g_ovl_f140, 0);
-    func_01B051B0(mgr, g_data_0040, g_ovl_98c8, 0x100000);
+    particle_mgr_init(mgr, g_data_0040, g_ovl_98c8, 0x100000);
     ovl_09717_1c50();
     func_01B08818(&g_ovl_98d0, g_data_0f40);
     func_01B08818(&g_ovl_9930, g_data_0f90);
@@ -190,7 +190,7 @@ void ovl_09717_1be8(P8Task *task)
     Ovl09717Work *w;
 
     w = g_ovl_998c;
-    if (func_01B05368(&g_ovl_9888, g_ovl_98cc) == 1 && w->w5EC4 == 1) {
+    if (particle_mgr_update(&g_ovl_9888, g_ovl_98cc) == 1 && w->w5EC4 == 1) {
         MsEffectTerminate(g_ovl_9880);
     }
 }
@@ -202,7 +202,7 @@ void ovl_09717_1c50(void)
 
 void ovl_09717_1c60(void)
 {
-    func_01B05758(&g_ovl_9888);
+    particle_mgr_free_all(&g_ovl_9888);
 }
 
 void ovl_09717_1c70(void)
@@ -236,7 +236,7 @@ Ovl09717Obj *ovl_09717_1db8(int idx)
 
     t = &g_tbl_0660[idx];
     obj = &g_ovl_998c->objs[idx];
-    func_01B05288(&g_ovl_9888, obj, t->w18, 0, 0, 0, t->f10);
+    particle_mgr_start(&g_ovl_9888, obj, t->w18, 0, 0, 0, t->f10);
     MMI_COPY_VEC_A3(obj->pos, t->pos);
     obj->fC4 = t->f14;
     return obj;
@@ -249,7 +249,7 @@ void ovl_09717_1e40(OvlEvt *e)
 
 void ovl_09717_1e48(OvlEvt *e)
 {
-    func_01B056F8(&g_ovl_9888, &g_ovl_998c->objs[e->w30]);
+    particle_mgr_free(&g_ovl_9888, &g_ovl_998c->objs[e->w30]);
 }
 
 void ovl_09717_1e70(Ovl09717Obj *obj)
@@ -447,11 +447,11 @@ void ovl_09717_22b8(OvlEvt *e)
     obj = &g_ovl_998c->objs2[k];
     pos = g_tbl_0c20[idx];
     f = (op_random(0.1f) + 1.0f) * 0.3f;
-    func_01B05288(&g_ovl_9888, obj, 5, 0, 0, 0, f);
+    particle_mgr_start(&g_ovl_9888, obj, 5, 0, 0, 0, f);
     MMI_COPY_VEC_A3(obj->pos, pos);
     obj++;
     f = (op_random(0.1f) + 1.0f) * 0.3f;
-    func_01B05288(&g_ovl_9888, obj, 7, 30, 0, 0, f);
+    particle_mgr_start(&g_ovl_9888, obj, 7, 30, 0, 0, f);
     MMI_COPY_VEC_A3(obj->pos, pos);
     obj->p104 = ovl_09717_2298;
     obj->w120 = 36;

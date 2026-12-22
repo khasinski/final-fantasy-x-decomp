@@ -51,10 +51,10 @@ extern P8PObj D_01B06040;
 extern s8 D_01B06320[];
 extern Spawner9313 D_01B06170;
 extern int D_01B003B0[];
-extern void D_01B049F0(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern void func_01B00788(P8Task *task);
 
-void func_01B04358(P8PppMgr *a0, void *a1, void *a2, int a3);
+void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B05800(void *a0, float f0, float f1, int a1, int a2);
 void func_01B03940(int a0);
 void func_01B05A38(void *a0, int a1);
@@ -65,10 +65,10 @@ void effect_task_enqueue(P8Task *t);
 void *Sg_PacketGetPtr(void);
 extern int func_01B035B0(P8Motion *);
 float func_01B019E8(int a0);
-P8PObj *func_01B04430(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, P8PObjFn);
 void func_01B01B10(int a0, void *a1, int a2);
 void func_01B02F00(void *a0);
-int func_01B04510(P8PppMgr *a0, void *a1);
+int particle_mgr_update(P8PppMgr *a0, void *a1);
 int func_01B018C0(int a0);
 void MsEffectEndMotion(int a0, int a1);
 void func_01B031E0(void *a0, void *a1);
@@ -98,7 +98,7 @@ int func_01B007A8(void)
     D_01B06328 = (Particle9313 *)(base + 0x165000);
     D_01B06378 = base;
     s0->cfg = P8ParticleConfig(&D_01B0B6E0, 0);
-    func_01B04358(s0, D_01B00040, D_01B06378, 0x40000);
+    particle_mgr_init(s0, D_01B00040, D_01B06378, 0x40000);
     func_01B05800(D_01B06240, 1.0f, 0.75f, 0x10, 0);
     func_01B05800(D_01B06240 + 0x40, 0.75f, 1.0f, 0x10, 0xBD);
     func_01B03940(1);
@@ -170,14 +170,14 @@ void func_01B00A40(P8Task *a0)
     s0 = &D_01B06338;
     ang = func_01B019E8(-1);
     s1 = D_01B05CB0;
-    func_01B04430(s0, s1, 3, 0.12f, 0, 0, 0);
+    particle_mgr_start(s0, s1, 3, 0.12f, 0, 0, 0);
     func_01B01B10(-1, s1->trans.f, 0);
     s1->rot.v.y = ang;
     s1->trans.v.y -= 21.6f;
     s1->offset.v.z = -19.2f;
     s1++;
 
-    func_01B04430(s0, s1, 3, 0.07f, 0, 0, 0);
+    particle_mgr_start(s0, s1, 3, 0.07f, 0, 0, 0);
     func_01B01B10(-1, s1->trans.f, 0);
     s1->rot.v.y = ang;
     s1->trans.v.y -= 19.2f;
@@ -185,7 +185,7 @@ void func_01B00A40(P8Task *a0)
     s1->offset.v.z = -10.8f;
     s1++;
 
-    func_01B04430(s0, s1, 3, 0.07f, 0, 0, 0);
+    particle_mgr_start(s0, s1, 3, 0.07f, 0, 0, 0);
     func_01B01B10(-1, s1->trans.f, 0);
     s1->rot.v.y = ang;
     s1->trans.v.y -= 19.2f;
@@ -193,7 +193,7 @@ void func_01B00A40(P8Task *a0)
     s1->offset.v.z = -10.8f;
 
     s1 = &D_01B06040;
-    func_01B04430(s0, s1, 0, 0.2f, 0, 0, 0);
+    particle_mgr_start(s0, s1, 0, 0.2f, 0, 0, 0);
     func_01B01B10(-1, s1->trans.f, 3);
     s1->rot.v.y = ang;
     s1->trans.v.y -= 1.0f;
@@ -221,7 +221,7 @@ void func_01B00A40(P8Task *a0)
 void func_01B00CF8(P8Task *a0)
 {
     int r0 = func_01B035B0(&D_01B05C88);
-    int r1 = func_01B04510(&D_01B06338, D_01B0637C);
+    int r1 = particle_mgr_update(&D_01B06338, D_01B0637C);
     int i;
 
     if (r1 == 1 && r0 == 1) {
@@ -453,7 +453,7 @@ void func_01B015D0(P8Task *a0)
         P8PObj *r = func_01B05A88();
         if (r != 0) {
             s0 = r;
-            func_01B04430(&D_01B06338, s0, 1, 0.2f, 0, 0, D_01B049F0);
+            particle_mgr_start(&D_01B06338, s0, 1, 0.2f, 0, 0, particle_apply_damage);
             func_01B01B10(id, s0->trans.f, 1);
             s0->rot.v.y = func_01B019E8(id);
             s0->param.chr = func_01B018C0(id);
@@ -461,7 +461,7 @@ void func_01B015D0(P8Task *a0)
         r = func_01B05A88();
         if (r != 0) {
             s0 = r;
-            func_01B04430(&D_01B06338, s0, 2, 0.15f, 2, 0, 0);
+            particle_mgr_start(&D_01B06338, s0, 2, 0.15f, 2, 0, 0);
             func_01B01B10(id, s0->trans.f, 3);
             s0->rot.v.y = func_01B019E8(id);
             s0->trans.v.y -= 1.0f;

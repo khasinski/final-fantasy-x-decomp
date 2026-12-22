@@ -14,7 +14,7 @@ typedef struct {
 
 extern u8 g_ovl_mgr[];
 
-extern void **fn_ovl_44d8(void *, int);
+extern void **particle_mgr_get_shape_anim(void *, int);
 extern void fn_ovl_5310(void *, void *);
 extern ShapeParticle *fn_ovl_5d30(void);
 
@@ -27,7 +27,7 @@ void ovl_09215_1038(Ovl09215Obj *obj)
         if (part == 0) {
             return;
         }
-        fn_ovl_5310(part, *fn_ovl_44d8(g_ovl_mgr, 0));
+        fn_ovl_5310(part, *particle_mgr_get_shape_anim(g_ovl_mgr, 0));
         sceVu0CopyVector(&part->position[0], obj->pos);
         part->velocity[0] = (frnd() - 1.5f) * 0.6f;
         part->velocity[1] = (frnd() - 1.5f) * 0.6f;
@@ -44,7 +44,7 @@ void ovl_09215_1038(Ovl09215Obj *obj)
         if (part == 0) {
             return;
         }
-        fn_ovl_5310(part, *fn_ovl_44d8(g_ovl_mgr, 1));
+        fn_ovl_5310(part, *particle_mgr_get_shape_anim(g_ovl_mgr, 1));
         sceVu0CopyVector(&part->position[0], obj->pos);
         part->position[0] += obj->sx * (frnd() - 1.5f);
         part->position[1] += obj->sy * (frnd() - 1.5f);

@@ -36,7 +36,7 @@ typedef struct {
 extern Work9491_09491 *g_work;
 extern u8 g_698[];
 extern u8 g_6b0[];
-extern u8 g_4508[];
+extern u8 effect_apply_damage_all[];
 
 extern float ovl_get_dist(int);
 extern void ovl_cam_set(void *, void *, void *);
@@ -44,7 +44,7 @@ extern void *ovl_get_se(int);
 extern void ovl_fade(void *, int, int, float, float);
 extern float ovl_bezier(float, float, float, float, float, float);
 extern void ovl_set_pos(int, void *);
-extern void ovl_spawn(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void ovl_init_7b0(void *, void *, void *);
 extern void ovl_6f68(void *, int);
 
@@ -115,7 +115,7 @@ void ovl_09491_10e8(void)
         tbl = g_6b0;
     }
     obj = &w->objs[idx];
-    ovl_spawn(g_mgr, obj, idx, 0, 2, g_4508, 0.15f);
+    particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
     ovl_get_pos(0, obj->posd0, 4);
     obj->fc4 = w->f7f0;
     ovl_init_7b0(w->sub7b0, g_res_data, tbl);

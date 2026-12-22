@@ -14,7 +14,7 @@ extern u8 D_01B06D78;
 extern void func_1B021D8(s32, s32, s32, float *);
 extern float func_1B01C10(s32);
 extern ScaledImpactParticle *func_1B01440(void);
-extern ShapeAnimation **func_1B04BE8(void *, s32);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, s32);
 extern void func_1B05A20(ShapePlayer *, ShapeAnimation *);
 
 static inline void *call_2b49a0(void *a0, s32 a1, s32 a2)
@@ -122,7 +122,7 @@ void ovl_09461_0e18(void)
             if (p2 == 0) {
                 return;
             }
-            data = *func_1B04BE8(&D_01B06D78, 1);
+            data = *particle_mgr_get_shape_anim(&D_01B06D78, 1);
             copy_vec(p2->motion.position, vec40.v);
             p2->motion.velocity[0] = 0.0f;
             p2->motion.velocity[1] = 0.0f;
@@ -156,7 +156,7 @@ void ovl_09461_0e18(void)
         if (p3 == 0) {
             return;
         }
-        data = *func_1B04BE8(&D_01B06D78, 2);
+        data = *particle_mgr_get_shape_anim(&D_01B06D78, 2);
         copy_vec(p3->motion.position, vec40.v);
         p3->motion.velocity[0] = 0.0f;
         p3->motion.velocity[1] = 0.0f;

@@ -10,7 +10,7 @@ extern u8 g_84d8[];
 extern u16 g_6dc0;
 extern void fn_0920(P8Task *);
 
-extern int func_01B043C0(void *, int);
+extern int particle_mgr_update(void *, int);
 extern void func_01B02C30(int, int);
 extern void func_01B02688(int, int);
 extern float func_01B04E00(float, float, float, float, float);
@@ -33,7 +33,7 @@ void ovl_09295_0e50(P8Task *task)
             break;
         }
     }
-    r = func_01B043C0(g_84d8, g_88b4);
+    r = particle_mgr_update(g_84d8, g_88b4);
     if (r == 1 && (g_6dc0 & 0x8000) && ok == 1) {
         for (i = 0; i < n; i++) {
             func_01B02C30(i, 0);

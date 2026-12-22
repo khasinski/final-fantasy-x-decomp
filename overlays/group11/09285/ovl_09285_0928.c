@@ -17,7 +17,7 @@ typedef struct {
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_4040[];
+extern u8 effect_apply_damage_all[];
 extern int g_ovl_delays[];
 extern u8 g_ovl_dat_0498[];
 extern u8 g_ovl_dat_04b0[];
@@ -30,9 +30,9 @@ extern P8PObj g_ovl_ctx[];
 extern void *g_ovl_ptr_5130;
 extern void *g_ovl_ptr_5134;
 
-extern void fn_ovl_39c8(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern int fn_ovl_0d78(void);
-extern void fn_ovl_3aa0(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_1180(int, void *, int);
 extern float fn_ovl_1058(int);
 extern void fn_ovl_3228(void *, void *, void *);
@@ -65,12 +65,12 @@ int ovl_09285_0928(void)
     g_ovl_ptr_5130 = p;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(res, 0);
-    fn_ovl_39c8(mgr, g_ovl_dat_0040, g_ovl_ptr_5130, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5130, 0x40000);
     arc = &g_ovl_arc;
     idx = fn_ovl_0d78();
     delay = g_ovl_delays[idx];
     ctx = &g_ovl_ctx[0];
-    fn_ovl_3aa0(mgr, ctx, 0, delay - 1, 0.12f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, delay - 1, 0.12f, 0, 0);
     fn_ovl_1180(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = fn_ovl_1058(-1);
     q = p + 0x140000;
@@ -86,7 +86,7 @@ int ovl_09285_0928(void)
         fn_ovl_17c8(pos);
     }
     ctx = &g_ovl_ctx[1];
-    fn_ovl_3aa0(mgr, ctx, 1, delay + 19, 0.9f, 0, g_ovl_dat_4040);
+    particle_mgr_start(mgr, ctx, 1, delay + 19, 0.9f, 0, effect_apply_damage_all);
     pos_p = &ctx->trans.q;
     fn_ovl_1180(0, pos_p, 3);
     ctx->rot.v.y = fn_ovl_1058(-1);

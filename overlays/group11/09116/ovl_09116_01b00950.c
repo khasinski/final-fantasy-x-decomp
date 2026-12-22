@@ -14,7 +14,7 @@ extern int D_01B0052C;
 extern void D_01B00CF8(P8Task *);
 extern void D_01B00D28(P8Task *);
 extern void D_01B01830(P8PObj *);
-extern u8 D_01B04BD8[];
+extern u8 particle_apply_damage[];
 extern P8Motion D_01B062E8;
 extern P8PObj D_01B06310[];
 extern Ovl09116Fade D_01B06C90[];
@@ -40,8 +40,8 @@ void func_01B03B28(int a0);
 void func_01B03DA0(void *a0, void *a1, void *a2);
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_enqueue(P8Task *a0);
-void func_01B04540(void *a0, void *a1, void *a2, int a3);
-void *func_01B04618(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
+void particle_mgr_init(void *a0, void *a1, void *a2, int a3);
+void *particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float a6);
 void func_01B05348(float *a0, float *a1, float *a2);
 float func_01B054F0(float *a0, float *a1);
 void func_01B06098(void *a0, int a1, int a2, float a3, float a4);
@@ -68,10 +68,10 @@ int func_01B00950(void)
 
     mgr = &D_01B06D38;
     mgr->cfg = P8ParticleConfig(D_01B0C730, 0);
-    func_01B04540(mgr, D_01B00040, D_01B06FE0, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06FE0, 0x40000);
 
     obj = &D_01B06D80;
-    func_01B04618(mgr, obj, 0, 0x1D, 0, 0, 0.12f);
+    particle_mgr_start(mgr, obj, 0, 0x1D, 0, 0, 0.12f);
     func_01B01CF8(-1, obj->trans.f, 1);
     obj->on_tick = D_01B01830;
     func_01B03DA0(base + 0x18E000, D_01B0C730, D_01B004A0);
@@ -94,7 +94,7 @@ int func_01B00950(void)
 
     obj = D_01B06310;
     for (i = 0; i < n; i++, obj++) {
-        func_01B04618(mgr, obj, 1, delay + (func_002EFD78() % 10), 0, D_01B04BD8, 0.2f);
+        particle_mgr_start(mgr, obj, 1, delay + (func_002EFD78() % 10), 0, particle_apply_damage, 0.2f);
         func_01B01CF8(i, obj->trans.f, 1);
         obj->param.chr = func_01B01AA8(i);
         func_01B05348(v20, obj->trans.f, v00);

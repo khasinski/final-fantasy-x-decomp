@@ -18,7 +18,7 @@ extern void func_01B037E8(int, void *, int);
 extern float func_01B03B58(int);
 extern void func_01B04A58(int, void *);
 extern void func_01B04FD8(int, void *, void *);
-extern int func_01B06108(void *, void *, int, int, int, int, float);
+extern int particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B06F40(void *, void *, void *);
 extern void func_01B09970(void *, int, int, float, float);
 
@@ -40,7 +40,7 @@ void func_01B02018(void)
     Ovl09494Work_09437 *w = D_01B0A310;
     Sub260 *s = &w->s260;
 
-    func_01B06108(D_01B0A228, s, 2, 0, 0, 0, 0.0149999997f);
+    particle_mgr_start(D_01B0A228, s, 2, 0, 0, 0, 0.0149999997f);
     copy_vec(&s->vD0, &w->v1C10);
     s->fC4 = w->f1F10;
     s->vD0.y -= 0.5f;

@@ -36,7 +36,7 @@ void ovl_09176_0f20(BeamWork *work)
     }
 
     ctx = &work->impact;
-    fn_ovl_40c0(&g_ovl_mgr, ctx, type, 0, 0, g_ovl_dat_4680, 0.06f);
+    particle_mgr_start(&g_ovl_mgr, ctx, type, 0, 0, g_ovl_dat_4680, 0.06f);
     MMI_COPY_VEC_A3(ctx->trans.f, vec);
     ctx->rot.v.y = fn_ovl_1678(-1);
     ctx->param.chr = fn_ovl_1550(-1);

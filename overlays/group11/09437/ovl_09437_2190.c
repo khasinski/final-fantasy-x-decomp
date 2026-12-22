@@ -6,7 +6,7 @@
 
 extern void func_01B03AC8(s32, void *, s32);
 extern float func_01B03E38(s32);
-extern s32 func_01B063E8(void *, void *, s32, s32, s32, s32, float);
+extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B07220(void *, void *, void *);
 
 void func_01B02190(void)
@@ -31,14 +31,14 @@ void func_01B02190(void)
 
     s3 = s0 + 0xE40;
     r = (op_random(0.2f) + 1.0f) * 0.0125f;
-    func_01B063E8(D_01B0A508, s3, 9, 0, 0, 0, r);
+    particle_mgr_start(D_01B0A508, s3, 9, 0, 0, 0, r);
     copy_vec(s0 + 0xF10, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x1F10);
     *(float *)(s3 + 0xE8) = -5.0f;
 
     s3 = s0 + 0xF70;
     r = (op_random(0.2f) + 1.0f) * 0.0125f;
-    func_01B063E8(D_01B0A508, s3, 9, 5, 0, 0, r);
+    particle_mgr_start(D_01B0A508, s3, 9, 5, 0, 0, r);
     copy_vec(s0 + 0x1040, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x1F10);
     *(float *)(s3 + 0xE8) = -13.0f;
@@ -46,7 +46,7 @@ void func_01B02190(void)
 
     s3 = s0 + 0x10A0;
     r = (op_random(0.2f) + 1.0f) * 0.0125f;
-    func_01B063E8(D_01B0A508, s3, 9, 8, 0, 0, r);
+    particle_mgr_start(D_01B0A508, s3, 9, 8, 0, 0, r);
     copy_vec(s0 + 0x1170, s2);
     *(float *)(s3 + 0xC4) = *(float *)(s0 + 0x1F10);
     *(float *)(s3 + 0xE8) = -17.0f;

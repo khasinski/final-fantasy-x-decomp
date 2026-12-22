@@ -20,7 +20,7 @@ extern P8PppMgr D_01B068D8;
 extern u8 D_01B00040[];
 extern Cfg4D8 D_01B004D8;
 extern P8PObj D_01B04E90[][6];
-extern u8 D_01B03F40[];
+extern u8 particle_apply_hit_motion_only[];
 extern Sub40_09291_08d0 D_01B06450[][6];
 extern u8 D_01B00468[];
 extern s32 D_01B068D0;
@@ -31,9 +31,9 @@ extern const P8MotCmd D_01B00480[];
 extern void D_01B00BE0(P8Task *);
 
 extern double sqrt(double);
-extern void func_01B03898(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B01050(s32, void *, s32);
-extern void func_01B03970(void *, void *, s32, s32, float, s32, void *);
+extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 extern s32 func_01B00E00(s32);
 extern void func_01B030F8(void *, void *, void *);
 extern void func_01B04CF8(P8SoundFollower *, void *, void *, s32);
@@ -57,7 +57,7 @@ s32 ovl_09291_08d0(void)
         D_01B0691C = end;
     }
     mgr->cfg = P8ParticleConfig(D_01B0BEC0, 0);
-    func_01B03898(mgr, D_01B00040, D_01B06918, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06918, 0x40000);
 
     func_01B01050(-1, v0, 0);
     for (i = 0; i < D_01B004D8.w04; i++) {
@@ -73,7 +73,7 @@ s32 ovl_09291_08d0(void)
             P8PObj *ctx = &D_01B04E90[i][j];
             Sub40_09291_08d0 *sub;
 
-            func_01B03970(mgr, ctx, 0, delay, 0.3f, 0, D_01B03F40);
+            particle_mgr_start(mgr, ctx, 0, delay, 0.3f, 0, particle_apply_hit_motion_only);
             func_01B01050(i, ctx->trans.f, 1);
             ctx->rot.v.x += 0.34906587f;
             ctx->trans.f[0] += op_random(5.0f);

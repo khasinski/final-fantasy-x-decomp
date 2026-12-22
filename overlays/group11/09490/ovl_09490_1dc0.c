@@ -11,11 +11,11 @@ void func_01B01DC0(void) {
     s32 idx;
 
     if (sub->mode != 0) {
-        func_01B07828(&D_01B0B2D0, sub->source);
+        particle_mgr_free(&D_01B0B2D0, sub->source);
     }
     idx = D_01B00938[sub->mode];
     elem = &work->objects[idx];
-    func_01B07360(&D_01B0B2D0, elem, idx, 0, 0, 0, 0.2f);
+    particle_mgr_start(&D_01B0B2D0, elem, idx, 0, 0, 0, 0.2f);
     func_01B03E00(elem->trans.f);
     *(elem->rot.f + 1) = work->yaw;
     elem->offset.v.y = 3.0f;
@@ -25,7 +25,7 @@ void func_01B01DC0(void) {
 void func_01B01E90(TrailFlight *obj, float *vec, s32 idx) {
     P8PObj *elem = &obj->impact;
 
-    func_01B07360(&D_01B0B2D0, elem, D_01B00948[idx], 0, 0, func_01B07978, 0.2f);
+    particle_mgr_start(&D_01B0B2D0, elem, D_01B00948[idx], 0, 0, particle_apply_damage, 0.2f);
     MMI_COPY_VEC_A3(elem->trans.f, obj->end);
     /* EE GCC allocates the object and impact pointers differently for named lanes. */
     *elem->rot.f = vec[0];

@@ -6,7 +6,7 @@ typedef float Vec4[4] __attribute__((aligned(16)));
 
 extern void D_01B01090(P8Task *);
 extern P8PObj D_01B06490;
-extern void D_01B04BD0(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 extern u8 D_01B004C8[];
 
 void func_01B01298(SeededTrail *, ShapeAnimation *);
@@ -107,7 +107,7 @@ void ovl_09315_01b00c28(P8Task *arg0) {
         P8PObj *s0 = &D_01B06490;
         u8 *b1f00;
         float *v;
-        func_01B04630(&D_01B06320, s0, 1, 0x23, 0, D_01B04BD0, 0.18f);
+        particle_mgr_start(&D_01B06320, s0, 1, 0x23, 0, effect_apply_damage_all, 0.18f);
         b1f00 = w->attachment;
         v = w->fades[1].start;
         {

@@ -10,9 +10,9 @@ extern char g_ovl_mgr[];
 extern void *g_ovl_ptr_4fe4;
 
 extern int fn_ovl_0d58(int);
-extern void fn_ovl_2308(int, int);
+extern void effect_apply_damage(int, int);
 extern int fn_ovl_2a48(P8Motion *);
-extern int fn_ovl_39a8(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void fn_ovl_0870(P8Task *);
 
 void ovl_09289_0ac8(P8Task *t)
@@ -24,12 +24,12 @@ void ovl_09289_0ac8(P8Task *t)
     for (i = 0; i < g_ovl_hdr.count; i++) {
         if (g_ovl_timers[i] > 0) {
             if (--g_ovl_timers[i] == 0) {
-                fn_ovl_2308(fn_ovl_0d58(i), 0);
+                effect_apply_damage(fn_ovl_0d58(i), 0);
             }
         }
     }
     r0 = fn_ovl_2a48(&g_ovl_dat_4dc8);
-    r1 = fn_ovl_39a8(g_ovl_mgr, g_ovl_ptr_4fe4);
+    r1 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_4fe4);
     if (r1 == 1 && r0 == 1) {
         t->arg.value = 3;
         t->top->fn = fn_ovl_0870;

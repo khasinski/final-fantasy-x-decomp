@@ -7,8 +7,8 @@ extern u8 D_01B0A408;
 extern u8 D_01B0A448;
 extern PartScene9612 *D_01B0A568;
 
-extern P8PObj *func_01B05CB0(void *, P8PObj *, int, int, int, P8PObjFn, float);
-extern ShapeAnimation **func_01B06240(void *, int);
+extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void func_01B07078(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B09A18(void);
 
@@ -33,7 +33,7 @@ void func_01B02908(void) {
             if (p == 0) {
                 break;
             }
-            tex = func_01B06240(&D_01B0A408, 2);
+            tex = particle_mgr_get_shape_anim(&D_01B0A408, 2);
             func_01B07078(&p->animation, *tex);
             copy_vec(p->pos, s->vec1500);
             p->pos[1] += op_random(20.0f) - 30.0f;
@@ -70,7 +70,7 @@ void func_01B02B90(void) {
 void func_01B02BB0(void) {
     PartScene9612 *s = D_01B0A568;
     P8PObj *obj = &s->parts.objects[6];
-    func_01B05CB0(&D_01B0A448, obj, 1, 0, 0, 0, 0.055f);
+    particle_mgr_start(&D_01B0A448, obj, 1, 0, 0, 0, 0.055f);
     copy_vec(obj->trans.f, s->vec1500);
     obj->rot.v.y = s->f1800;
     obj->trans.f[1] += 20.0f;

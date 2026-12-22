@@ -30,7 +30,7 @@ extern u8 D_01B006F0[];
 
 extern int func_01B03110(P8Motion *);
 extern s32 func_01B064C8(EffectScript *);
-extern s32 func_01B04070(P8PppMgr *, void *);
+extern s32 particle_mgr_update(P8PppMgr *, void *);
 extern void func_01B06708(void);
 extern void func_01B02338(s32, s32);
 extern void func_01B02850(s32, s32, float);
@@ -38,7 +38,7 @@ extern void func_01B021E8(s32);
 extern void func_01B07A98(BlurTrack *, s32);
 extern void func_01B01670(s32, void *, s32);
 extern void func_01B017A0(s32, void *);
-extern P8PObj *func_01B03F90(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern CamObj_09347 *func_01B068F8(s32);
 extern void func_01B06A10(void *, s32, void *, s32, s32);
 extern void func_01B069A8(void *, s32, void *, void *, s32);
@@ -48,7 +48,7 @@ void ovl_09347_0f38(P8Task *s3)
     s32 a = func_01B03110(&D_01B07DD8);
     s32 b = func_01B064C8(&D_01B07D18);
     s32 c = func_01B064C8(&D_01B07D78);
-    s32 d = func_01B04070(&D_01B07E88, D_01B08134);
+    s32 d = particle_mgr_update(&D_01B07E88, D_01B08134);
 
     if (d == 1 && a == 1 && b == 1 && c == 1) {
         func_01B06708();
@@ -101,7 +101,7 @@ void ovl_09347_1100(void)
 {
     P8PObj *s0 = &D_01B07ED0;
 
-    func_01B03F90(&D_01B07E88, s0, 0, 0, 8, ovl_09347_1008, 0.4f);
+    particle_mgr_start(&D_01B07E88, s0, 0, 0, 8, ovl_09347_1008, 0.4f);
     func_01B01670(-1, s0->trans.f, 1);
     s0->trans.f[1] += 5.0f;
 }

@@ -11,7 +11,7 @@ extern void *D_01B093AC;
 extern Oef2Hdr D_01B10250;
 extern u8 D_01C01380[];
 
-void func_01B05B70(void *, void *, void *, int);
+void particle_mgr_init(void *, void *, void *, int);
 void func_01B01958(void);
 void func_01B08B28(EffectScript *, EffectScriptWord *);
 void func_01B05158(int);
@@ -24,7 +24,7 @@ void func_01B05158(int);
 #define SHARED_S5 D_01B093A8
 #define SHARED_S6 D_01B09320
 #define SHARED_S7 D_01B10250
-#define SHARED_S8 func_01B05B70
+#define SHARED_S8 particle_mgr_init
 #define SHARED_S9 func_01B01958
 #define SHARED_S10 func_01B08B28
 #define SHARED_S11 D_01B09328

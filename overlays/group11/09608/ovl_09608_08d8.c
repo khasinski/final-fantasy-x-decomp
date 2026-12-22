@@ -42,8 +42,8 @@ extern void func_01B02B38(int, P8Motion *, const P8MotCmd *);
 extern void func_01B03118(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03998(void *, void *, void *, int);
-extern void func_01B03A70(void *, void *, int, float, int, int, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, float, int, int, void *);
 
 int func_01B008D8(void)
 {
@@ -80,7 +80,7 @@ int func_01B008D8(void)
 
     mgr = &g_mgr_45d8;
     mgr->cfg = P8ParticleConfig(g_buf_a130, 0);
-    func_01B03998(mgr, g_data_0050, g_ptr_4ae0, 0x40000);
+    particle_mgr_init(mgr, g_data_0050, g_ptr_4ae0, 0x40000);
 
     for (i = 0; i < 3; i++) {
         who = g_tbl_0040[i];
@@ -90,26 +90,26 @@ int func_01B008D8(void)
             switch (who) {
             case -1:
                 s = g_slot_4750;
-                func_01B03A70(mgr, s, 1, 0.3f, 0xB, 0, 0);
+                particle_mgr_start(mgr, s, 1, 0.3f, 0xB, 0, 0);
                 func_01B01150(-1, s->trans.f, 3);
                 s->rot.v.y = func_01B01028(-1);
                 s->trans.f[1] -= 0.5f;
                 s++;
-                func_01B03A70(mgr, s, 2, 0.3f, 0x27, 0, 0);
+                particle_mgr_start(mgr, s, 2, 0.3f, 0x27, 0, 0);
                 func_01B01150(-1, s->trans.f, 3);
                 s->rot.v.y = func_01B01028(-1);
                 s->trans.f[1] -= 0.5f;
                 break;
             case 0:
                 s = g_slot_4620;
-                func_01B03A70(mgr, s, 0, 0.3f, 8, 0, 0);
+                particle_mgr_start(mgr, s, 0, 0.3f, 8, 0, 0);
                 func_01B01150(0, s->trans.f, 3);
                 s->rot.v.y = func_01B01028(0);
                 s->trans.f[1] -= 0.5f;
                 break;
             case 1:
                 s = g_slot_49b0;
-                func_01B03A70(mgr, s, 3, 0.3f, 8, 0, 0);
+                particle_mgr_start(mgr, s, 3, 0.3f, 8, 0, 0);
                 func_01B01150(1, s->trans.f, 3);
                 s->rot.v.y = func_01B01028(1);
                 s->trans.f[1] -= 0.5f;

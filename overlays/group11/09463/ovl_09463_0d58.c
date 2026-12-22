@@ -14,7 +14,7 @@ extern void g_fn_0960(P8Task *);
 extern void func_01B020F8(int, int);
 extern void func_01B025B0(int, int, float, float, float);
 extern void func_01B03170(void *, int);
-extern int func_01B03E30(void *, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09463_0d58(P8Task *t)
 {
@@ -27,7 +27,7 @@ void ovl_09463_0d58(P8Task *t)
         }
     }
 
-    if (func_01B03E30(g_data_6638, g_ptr_67b4) == 1 && (g_flags_6500 & P8_PATH_COMPLETE) && g_val_661c <= 0) {
+    if (particle_mgr_update(g_data_6638, g_ptr_67b4) == 1 && (g_flags_6500 & P8_PATH_COMPLETE) && g_val_661c <= 0) {
         SetTaskCountdown(t, 3, g_fn_0960);
     }
 }

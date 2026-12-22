@@ -14,7 +14,7 @@ extern u8 D_01B84980[];
 
 extern void func_01B01760(void);
 extern void func_01B04578(int);
-extern void func_01B04F90(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void func_01B085F8(EffectScript *, EffectScriptWord *);
 extern void func_01B08888(void *, int);
 
@@ -31,7 +31,7 @@ int ovl_09438_1518(void)
     D_01B0905C = p + 0x180000;
     D_01B09058 = (SceneWork_09438 *)(p + 0x1F8000);
     mgr->cfg = P8ParticleConfig(&D_01B0F660, 0);
-    func_01B04F90(mgr, D_01B00040, D_01B08FD0, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B08FD0, 0x40000);
     func_01B01760();
     func_01B085F8(&D_01B08FD8, D_01B00458);
     func_01B04578(1);

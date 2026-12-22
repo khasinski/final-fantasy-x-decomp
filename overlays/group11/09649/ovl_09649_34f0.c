@@ -4,7 +4,7 @@
 extern ParticleScene9649 *D_01B0B1F8;
 
 extern s32 func_01B03E48(s32);
-extern void func_01B053F8(s32, s32);
+extern void effect_apply_damage(s32, s32);
 extern void func_01B05428(s32, s32);
 extern void func_01B060A8(void *, s32, void *, s32);
 
@@ -13,7 +13,7 @@ void func_01B034F0(ParticleModel *model)
     s32 index = model->arg.value;
     ParticleTarget *target = &D_01B0B1F8->targets[index];
 
-    func_01B053F8(func_01B03E48(index), 2);
+    effect_apply_damage(func_01B03E48(index), 2);
     func_01B05308(index, 0);
     func_01B05428(index, 6);
     func_01B051B8(index, 1);

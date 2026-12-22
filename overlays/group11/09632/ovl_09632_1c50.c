@@ -29,7 +29,7 @@ extern void func_01B038D0(int);
 extern void func_01B03C80(int, void *);
 extern void func_01B04058(int);
 extern void func_01B04750(void *, int);
-extern void func_01B05800(void *);
+extern void particle_mgr_free_all(void *);
 extern void func_01B06D68(int);
 extern void func_01B06EA8(void);
 extern EffectCamera *func_01B07098(int);
@@ -60,5 +60,5 @@ void func_01B01CC0(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     func_01B06EA8();
-    func_01B05800(D_01B09558);
+    particle_mgr_free_all(D_01B09558);
 }

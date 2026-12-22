@@ -42,7 +42,7 @@ extern u8 D_01B00518[];
 extern const P8MotCmd D_01B00530[];
 extern Cfg578_09216_0970 D_01B00578;
 extern void D_01B00950(P8Task *);
-extern u8 D_01B04100[];
+extern u8 particle_apply_damage[];
 extern P8Motion D_01B04638;
 extern OvlCtx_09216_0970 D_01B04660[];
 extern P8PppMgr D_01B05160;
@@ -62,9 +62,9 @@ extern int func_01B02CC0(P8Motion *);
 extern void func_01B032C8(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03A68(void *, void *, void *, int);
-extern PartObj_09216_0970 *func_01B03B40(void *, void *, float, int, int, int, void *);
-extern int func_01B03C20(void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern PartObj_09216_0970 *particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09216_0b98(P8Task *a0);
 void ovl_09216_0c18(void);
@@ -91,10 +91,10 @@ int ovl_09216_0970(void)
     D_01B05400 = p;
     D_01B05404 = p + 0x40000;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B03A68(mgr, D_01B00040, D_01B05400, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05400, 0x40000);
 
     ctx = &D_01B052D0;
-    obj = func_01B03B40(mgr, ctx, 0.14f, 1, 16, 0, 0);
+    obj = particle_mgr_start(mgr, ctx, 0.14f, 1, 16, 0, 0);
     func_01B01220(-1, &ctx->pos, 1);
     obj->f68 *= 1.9f;
     ctx->p104 = (void *)ovl_09216_0db8;
@@ -121,7 +121,7 @@ int ovl_09216_0970(void)
 
 void ovl_09216_0b98(P8Task *a0)
 {
-    int r = func_01B03C20(&D_01B05160, D_01B05404);
+    int r = particle_mgr_update(&D_01B05160, D_01B05404);
     ovl_09216_0c18();
     if (func_01B02CC0(&D_01B04638) == 1 && r == 1) {
         a0->arg.value = 3;
@@ -155,7 +155,7 @@ void ovl_09216_0c18(void)
                 sceVu0AddVector(&tmp, &tmp, &e->v140);
                 sceVu0SubVector(&diff, &tmp, &e->v130);
                 if ((float)sqrt((double)(diff.x * diff.x + diff.z * diff.z)) < e->f150 * e->f150 * 0.0018f) {
-                    func_01B03B40(&D_01B05160, e, 0.1f, 0, 0, 0, D_01B04100);
+                    particle_mgr_start(&D_01B05160, e, 0.1f, 0, 0, 0, particle_apply_damage);
                     func_01B01220(i, &e->pos, 1);
                     e->w120 = func_01B00FD0(i);
                     e->w154 = 1;

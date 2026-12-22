@@ -36,7 +36,7 @@ extern void fn_ovl_3298(int, P8Motion *, const P8MotCmd *);
 extern void fn_ovl_36e0(int);
 extern OvlTaskObj_09391_0960 *effect_task_alloc(void *);
 extern void effect_task_enqueue(OvlTaskObj_09391_0960 *);
-extern void fn_ovl_40f8(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void fn_ovl_5c50(void *, float, float, int, int);
 extern void fn_ovl_5e88(void *, int);
 
@@ -56,7 +56,7 @@ int ovl_09391_0960(void)
     g_ovl_ptr_64e0 = p + 0x140000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_40f8(mgr, g_ovl_dat_0040, g_ovl_ptr_6528, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6528, 0x40000);
 
     list = MsGetTargetRandomList2(g_ovl_6430, &count);
     work = (OvlWork_09391_0960 *)(p + 0x190000);

@@ -10,13 +10,13 @@ extern ParticleScene9351 *D_01B0E828;
 extern ParticleModel D_01B0DA90[];
 extern void D_01B03EA8(ParticleImpactModel *);
 
-extern void func_01B08B18(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
+extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern void func_01B0C1C8(ParticleImpactModel *a0, s32 a1, float f0);
-extern void func_01B08F88(void *a0, void *a1);
+extern void particle_mgr_free(void *a0, void *a1);
 extern void effect_task_free(P8Task *a0);
 extern void func_01B06698(s32 a0, s32 a1, s32 a2, float *a3);
 extern AnimatedParticleSlot *func_01B0CD08(void);
-extern ShapeAnimation **func_01B090A8(void *a0, s32 a1);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
 
 void func_01B040A8(void)
@@ -27,7 +27,7 @@ void func_01B040A8(void)
     s32 i;
     ParticleTarget *e;
 
-    func_01B08B18(D_01B0D6B8, big, 9, 0, 0, 0, 0.06000000238418579f);
+    particle_mgr_start(D_01B0D6B8, big, 9, 0, 0, 0, 0.06000000238418579f);
     COPY_VEC(big->model.position, g->launchPoint);
     big->model.pitch = g->facing[0];
     big->model.heading = g->facing[1];
@@ -69,8 +69,8 @@ void func_01B04200(void)
     ParticleModel *it0 = &D_01B0DA90[0];
     ParticleModel *it1 = &D_01B0DA90[1];
 
-    func_01B08F88(D_01B0D6B8, it0);
-    func_01B08B18(D_01B0D6B8, it1, 4, 0, 0, 0, 0.18f);
+    particle_mgr_free(D_01B0D6B8, it0);
+    particle_mgr_start(D_01B0D6B8, it1, 4, 0, 0, 0, 0.18f);
     {
         /* DEBT(REG): Keep src in $3 for the vector load. */
         register void *src __asm__("$3") = it0->position;
@@ -114,7 +114,7 @@ void func_01B042A0(P8Task *a0)
         if (p == 0) {
             break;
         }
-        func_01B09EE0(&p->animation, *func_01B090A8(D_01B0D6B8, 2));
+        func_01B09EE0(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 2));
         COPY_VEC(p->pos, *pt);
         p->pos[0] += op_random(1.0f);
         p->pos[1] = floor_y - 1.0f;

@@ -32,7 +32,7 @@ extern Ovl09632State *D_01B096A0;
 extern void MsEffectTerminate(int);
 extern void func_01B01CC0(void);
 extern int func_01B044B0(P8Motion *);
-extern int func_01B05410(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B066B8(void);
 extern void func_01B06EE0(void);
 extern int func_01B088E0(EffectScript *);
@@ -63,7 +63,7 @@ void func_01B01AF0(void)
 {
     Ovl09632State *s = D_01B096A0;
 
-    if (func_01B05410(D_01B09558, D_01B0959C) == 1 && s->wE1C == 1) {
+    if (particle_mgr_update(D_01B09558, D_01B0959C) == 1 && s->wE1C == 1) {
         MsEffectTerminate(D_01B09550);
     }
 }

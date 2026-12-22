@@ -15,7 +15,7 @@ typedef struct {
 extern Cnt2258_09436_2258 D_01B008F8;
 
 extern void func_01B03E98(s32, s32);
-extern void func_01B03F88(s32, s32);
+extern void effect_apply_damage(s32, s32);
 
 typedef struct {
     float mat00[12];
@@ -91,7 +91,7 @@ void func_01B02258(void) {
             }
             if (it->unkD0 == 0) {
                 func_01B03E98(i, 0);
-                func_01B03F88(func_01B029D8(i), 0);
+                effect_apply_damage(func_01B029D8(i), 0);
             }
         }
     }

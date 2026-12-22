@@ -28,7 +28,7 @@ extern struct Oef2Hdr D_01B167A0;
 extern void func_01B06B60(float *out);
 extern AnimatedParticleSlot *func_01B0F728(void);
 extern void func_01B0CFB8(ShapePlayer *, ShapeAnimation *);
-extern void func_01B0B690(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
+extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 t0, s32 t1, float f);
 extern void func_01B09210(s32 a0, s32 a1, s32 a2, void *a3);
 extern void func_01B0F2A0(void *a0, s32 a1);
 extern void func_01B0F458(void *a0, s32 a1, s32 a2, float f12, float f13);
@@ -102,12 +102,12 @@ void ovl_09478_01b06d48(void)
     ParticlePoseView *s2 = &g->scene.particles.poses[5];
     ColorTrack *v0;
 
-    func_01B0B690(D_01B101A8, s2, 5, 0, 0, 0, 0.006f);
+    particle_mgr_start(D_01B101A8, s2, 5, 0, 0, 0, 0.006f);
     s2->rotation[1] = g->scene.heading;
     func_01B09210(-1, 76, 0, s2->translation);
 
     s2 = &g->scene.particles.poses[9];
-    func_01B0B690(D_01B101A8, s2, 9, 60, 0, 0, 0.03f);
+    particle_mgr_start(D_01B101A8, s2, 9, 60, 0, 0, 0.03f);
     COPY_VEC(s2->translation, g->scene.origin.f);
     s2->translation[1] -= 0.5f;
     s2->rotation[1] = g->scene.heading;

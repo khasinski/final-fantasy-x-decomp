@@ -18,7 +18,7 @@ extern Hdr628 D_01B00628;
 extern Item81F0 D_01B081F0[];
 
 extern s32 func_01B01578(s32);
-extern void func_01B02B28(s32, s32);
+extern void effect_apply_damage(s32, s32);
 extern void func_01B01398(void *);
 extern void func_01B04E18(void *, void *, void *);
 
@@ -39,7 +39,7 @@ void ovl_09424_10d0(void)
         } else if (s1->w04 > 0) {
             s1->w04--;
             if (s1->w04 == 0) {
-                func_01B02B28(func_01B01578(i), 0);
+                effect_apply_damage(func_01B01578(i), 0);
             }
         }
     }

@@ -12,14 +12,14 @@ extern ParticleShake D_01B08270;
 extern void D_01B00A30(P8Task *);
 
 extern int func_01B03268(P8Motion *);
-extern s32 func_01B041C8(void *, void *);
+extern s32 particle_mgr_update(void *, void *);
 
 void ovl_09424_0d10(P8Task *a0)
 {
     s32 s0 = func_01B03268(&D_01B06358);
     s32 s1 = func_01B03268(&D_01B06378);
 
-    if (func_01B041C8(D_01B08300, D_01B08804) == 1 && s0 == 1 && s1 == 1) {
+    if (particle_mgr_update(D_01B08300, D_01B08804) == 1 && s0 == 1 && s1 == 1) {
         BlurTrack *o1 = &D_01B08250;
         ParticleShake *o2 = &D_01B08270;
         s32 c3 = 3;

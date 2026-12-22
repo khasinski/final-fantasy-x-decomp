@@ -23,7 +23,7 @@ extern void func_01B019D0(void);
 extern void func_01B05EC8(s32);
 extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(void *);
-extern void func_01B068E0(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B09F48(EffectScript *, EffectScriptWord *);
 extern void func_01B0A6F0(void *, s32);
 
@@ -42,7 +42,7 @@ s32 func_01B00ED8(void)
     D_01B0B1F8 = s1 + 0x220000;
     s0 = &D_01B0B130;
     s0->cfg = P8ParticleConfig(D_01B10960, 0);
-    func_01B068E0(s0, D_01B00040, s1, 0x40000);
+    particle_mgr_init(s0, D_01B00040, s1, 0x40000);
     func_01B01120();
     func_01B019D0();
     func_01B05EC8(1);

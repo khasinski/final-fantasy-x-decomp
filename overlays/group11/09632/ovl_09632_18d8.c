@@ -18,7 +18,7 @@ extern void *D_01B096A0;
 extern void *D_01B096A4;
 extern s32 D_01B096A8;
 
-extern void func_01B05258(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B01B58(void);
 extern void func_01B01C50(void);
 extern void func_01B088C0(EffectScript *, EffectScriptWord *);
@@ -38,7 +38,7 @@ int func_01B018D8(void) {
     D_01B096A4 = p + 0x140000;
     D_01B096A0 = p + 0x1D1400;
     env->cfg = op_oef2_a_get(&D_01B0EDE0, 8, 0);
-    func_01B05258(env, D_01B00040, p, 0x40000);
+    particle_mgr_init(env, D_01B00040, p, 0x40000);
     func_01B01B58();
     func_01B01C50();
     func_01B088C0(&D_01B095A0, D_01B00810);

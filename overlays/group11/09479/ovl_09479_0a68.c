@@ -56,9 +56,9 @@ extern void func_01B03298(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03B18(void *, void *, void *, int);
-extern void func_01B03BF0(void *, void *, int, int, float, int, void *);
-extern int func_01B03CD0(void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
+extern int particle_mgr_update(void *, void *);
 extern float func_01B047D0(float, float *, int, int);
 extern void func_01B04920(Vec4 *, Vec4 *, Vec4 *);
 extern float func_01B04CF8(float, float *, int, int);
@@ -84,9 +84,9 @@ int ovl_09479_0a68(void)
     res = D_01B0A560;
     mgr = &D_01B05020;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B03B18(mgr, D_01B00040, D_01B05190, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05190, 0x40000);
     ctx = &D_01B05060;
-    func_01B03BF0(mgr, ctx, 0, 10, 0.8f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 10, 0.8f, 0, 0);
     func_01B012D0(-1, &ctx->pos, 0);
     ctx->pos.y -= 0.5f;
     ctx->fC4 = func_01B011A8(-1);
@@ -113,7 +113,7 @@ void ovl_09479_0be0(P8Task *a0)
     }
     func_01B02D70(&D_01B04F88);
     func_01B02D70(&D_01B04FA8);
-    if (func_01B03CD0(&D_01B05020, D_01B05194) == 1 && D_01B0501C == 1) {
+    if (particle_mgr_update(&D_01B05020, D_01B05194) == 1 && D_01B0501C == 1) {
         func_01B03010(&D_01B04F88, 2);
         func_01B03010(&D_01B04FA8, 0);
         a0->arg.value = 3;

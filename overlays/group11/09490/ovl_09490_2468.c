@@ -4,7 +4,7 @@
 
 extern s32 D_01B00A40[];
 extern float D_01B00A50[];
-extern void D_01B07978(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 
 
 static inline void copy_vec(void *dst, void *src) {
@@ -14,7 +14,7 @@ static inline void copy_vec(void *dst, void *src) {
 void func_01B02468(TrailFlight *item, float *rot, s32 idx) {
     P8PObj *sub = &item->impact;
 
-    func_01B07360(&D_01B0B2D0, sub, D_01B00A40[idx], 0, 0, &D_01B07978, D_01B00A50[idx]);
+    particle_mgr_start(&D_01B0B2D0, sub, D_01B00A40[idx], 0, 0, &particle_apply_damage, D_01B00A50[idx]);
     copy_vec(item->impact.trans.f, item->end);
     *sub->rot.f = rot[0];
     *(sub->rot.f + 1) = rot[1];
@@ -45,7 +45,7 @@ void func_01B02510(P8Task *arg0) {
 
     if (item->remaining <= 0) {
         func_01B02468(item, item->angles, blk->mode);
-        func_01B07828(&D_01B0B2D0, &item->moving);
+        particle_mgr_free(&D_01B0B2D0, &item->moving);
         blk->completed++;
         effect_task_free(arg0);
     }

@@ -16,7 +16,7 @@ extern u8 *D_01B04AE4;
 
 extern void func_01B01E18(int, int);
 extern int func_01B02BF0(P8Motion *);
-extern int func_01B03B50(void *, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09608_0c60(P8Task *a0)
 {
@@ -33,7 +33,7 @@ void ovl_09608_0c60(P8Task *a0)
     r0 = func_01B02BF0(&D_01B04568[0]);
     r1 = func_01B02BF0(&D_01B04568[1]);
     r2 = func_01B02BF0(&D_01B04568[2]);
-    if (func_01B03B50(&D_01B045D8, D_01B04AE4) == 1 && r0 == 1 && r1 == 1 && r2 == 1 &&
+    if (particle_mgr_update(&D_01B045D8, D_01B04AE4) == 1 && r0 == 1 && r1 == 1 && r2 == 1 &&
         D_01B045C8[0] <= 0 && D_01B045C8[1] <= 0 && D_01B045C8[2] <= 0) {
         a0->arg.value = 3;
         a0->top->fn = D_01B008B8;

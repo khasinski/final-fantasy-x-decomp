@@ -37,13 +37,13 @@ extern Oef2Hdr D_01B0B1B0;
 extern u8 D_01B76600[];
 
 extern void func_01B00AF8(void *);
-extern void func_01B03EC0(void);
-extern void func_01B03ED0(void);
+extern void particle_apply_damage(void);
+extern void particle_apply_hit_motion_only(void);
 
 float op_random(float);
-void func_01B03828(void *, void *, void *, int);
+void particle_mgr_init(void *, void *, void *, int);
 void func_01B00FE0(int, void *, int);
-void *func_01B03900(void *, void *, int, int, float, int, void *);
+void *particle_mgr_start(void *, void *, int, int, float, int, void *);
 int func_01B00D90(int);
 void func_01B04630(void *, void *, void *);
 void func_01B04738(void *, void *, void *);
@@ -68,13 +68,13 @@ int func_01B00820(void)
     D_01B0583C = buf + 0x40000;
     mgr = &D_01B057F8;
     mgr->cfg = op_oef2_a_get(&D_01B0B1B0, 8, 0);
-    func_01B03828(mgr, D_01B00040, D_01B05838, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05838, 0x40000);
 
     ctx = D_01B05150;
     func_01B00FE0(0, &v0, 1);
     for (i = 0; i < 4; i++) {
-        func_01B03900(mgr, ctx, 0, D_01B00388[i], 0.15f, 0,
-                      (i == 3) ? func_01B03EC0 : func_01B03ED0);
+        particle_mgr_start(mgr, ctx, 0, D_01B00388[i], 0.15f, 0,
+                      (i == 3) ? particle_apply_damage : particle_apply_hit_motion_only);
         {
             Vec4 *vp = &ctx->pos;
             MMI_COPY_VEC_A3(vp, &v0);

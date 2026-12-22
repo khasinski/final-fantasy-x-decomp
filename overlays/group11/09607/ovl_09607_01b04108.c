@@ -8,8 +8,8 @@ extern u8 D_01B0BC78[];
 extern ParticleObjectConfig D_01B00E98;
 extern void func_01B049D0(int, float *, int);
 extern float func_01B048A8(int);
-extern s32 func_01B072F0(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
-extern void func_01B078B0(void);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern void particle_apply_damage(void);
 extern void *func_01B04780(int);
 extern void func_01B05C40(int, void *);
 extern void func_01B06710(void *, int);
@@ -33,7 +33,7 @@ void func_01B04108(void)
             float speed = (op_random(0.2f) + 1.0f) * 0.2f;
             float *dst;
 
-            func_01B072F0(D_01B0BB70, obj, 9, delay, 0, 0, speed);
+            particle_mgr_start(D_01B0BB70, obj, 9, delay, 0, 0, speed);
             dst = obj->position;
             /* DEBT(ORDER): Keep lq/sq split so ee-gcc keeps loop bound 2 in s6 and base in s7 (merging swaps s6/s7 and reorders li s4,10). */
             MMI_COPY_LQ_A3(dst, buf);
@@ -43,7 +43,7 @@ void func_01B04108(void)
             obj->scale[2] = op_random(10.0f);
             obj->heading = heading;
             if (j == 2) {
-                obj->onEvent = func_01B078B0;
+                obj->onEvent = particle_apply_damage;
                 obj->arg.ptr = func_01B04780(target);
             }
             delay += MsRnd() % 10 + 5;

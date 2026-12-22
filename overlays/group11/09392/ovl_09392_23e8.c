@@ -80,7 +80,7 @@ extern Obj9392 *D_01B09910;
 extern u8 *D_01B09914;
 extern struct Oef2Hdr D_01B0F3B0;
 
-extern void func_01B05B00(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B08AB8(EffectScript *, EffectScriptWord *);
 extern void func_01B050E8(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -89,14 +89,14 @@ extern void func_01B09260(void *);
 extern int func_01B08AD8(EffectScript *);
 extern int func_01B04D58(P8Motion *);
 extern void effect_task_free(void *);
-extern int func_01B05CB8(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B04268(int);
 extern float func_01B03190(int);
 extern void func_01B032B8(int, void *, int);
 extern void func_01B09408(void *);
 struct Chr;
 extern struct Chr *func_01B03100(int);
-extern void func_01B05BD8(void *, void *, int, int, int, int, float);
+extern void particle_mgr_start(void *, void *, int, int, int, int, float);
 extern void func_01B094C8(void *, int, void *, int);
 extern void func_01B09028(void *, int, int, float, float);
 extern void func_01B08D48(ParticleShake *, int);
@@ -135,7 +135,7 @@ int func_01B023E8(void)
     D_01B09910 = (Obj9392 *)(base + 0x190000);
     s0 = &D_01B09848;
     s0->cfg = P8ParticleConfig(&D_01B0F3B0, 0);
-    func_01B05B00(s0, D_01B00040, base, 0x40000);
+    particle_mgr_init(s0, D_01B00040, base, 0x40000);
     func_01B02610();
     func_01B026B0();
     func_01B08AB8(&D_01B09890, D_01B006D8);
@@ -171,7 +171,7 @@ void func_01B025A0(P8Task *task)
 {
     Obj9392 *s0 = D_01B09910;
 
-    if (func_01B05CB8(&D_01B09848, D_01B0988C) == 1 && s0->wD80C == 1) {
+    if (particle_mgr_update(&D_01B09848, D_01B0988C) == 1 && s0->wD80C == 1) {
         MsEffectTerminate(D_01B09840);
     }
 }
@@ -213,7 +213,7 @@ void func_01B02730(void)
     float zero;
     Obj9392 *s0 = D_01B09910;
 
-    func_01B05BD8(&D_01B09848, &s0->slots[0], 0, 0, 0, 0, 0.12f);
+    particle_mgr_start(&D_01B09848, &s0->slots[0], 0, 0, 0, 0, 0.12f);
     P8CopyTaskVector(&s0->slots[0].pos, &s0->qD20);
     s0->slots[0].pos.v.y -= 1.5f;
     s0->slots[0].fC4 = s0->fD14;
@@ -232,7 +232,7 @@ void func_01B027F8(void)
     ParticleShake *s0;
     float tmp;
 
-    func_01B05BD8(&D_01B09848, s2, 2, 0, 0, 0, 0.24f);
+    particle_mgr_start(&D_01B09848, s2, 2, 0, 0, 0, 0.24f);
     P8CopyTaskVector(&s2->pos, &s1->qD20);
     tmp = s2->pos.v.y - 0.2f;
     s2->fC4 = s1->fD14;
@@ -350,7 +350,7 @@ void func_01B02C00(void)
     int i;
 
     for (i = 0; i < 5; i++, slot++) {
-        func_01B05BD8(&D_01B09848, slot, 4, D_01B006C0[i] - 45, 0, 0, 0.12f);
+        particle_mgr_start(&D_01B09848, slot, 4, D_01B006C0[i] - 45, 0, 0, 0.12f);
         slot->p104 = func_01B02BC8;
         slot->w120 = D_01B006A8[i];
         slot->fC4 = s2->fD14;
@@ -383,7 +383,7 @@ void func_01B02DA0(void)
     SubD590_9392 *s0;
     float tmp;
 
-    func_01B05BD8(&D_01B09848, s1, 3, 0, 0, 0, 0.28f);
+    particle_mgr_start(&D_01B09848, s1, 3, 0, 0, 0, 0.28f);
     P8CopyTaskVector(&s1->pos, &s2->qD20);
     tmp = s1->pos.v.y - 1.0f;
     s1->fC4 = s2->fD14;

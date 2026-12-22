@@ -3,7 +3,7 @@
 #define PARTICLE_SCENE ParticleScene9607
 #define EFFECT D_01B0BC98
 #define RESOURCES D_01B0BB70
-#define GET_ANIMATION func_01B07880
+#define GET_ANIMATION particle_mgr_get_shape_anim
 #define GET_HEIGHT func_01B04E20
 #define GET_JOINT func_01B04E70
 #define ROTATE_MATRIX func_01B08248

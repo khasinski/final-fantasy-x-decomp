@@ -7,7 +7,7 @@ extern P8Motion D_01B054A8;
 extern int func_01B037F8(P8Motion *);
 extern void func_01B02780(int, int);
 extern void func_01B01898(void);
-extern void func_01B030B8(int, int);
+extern void effect_apply_damage(int, int);
 extern void func_01B01778(void);
 extern int MsVoiceStatus(void);
 extern void func_01B01730(void);
@@ -27,7 +27,7 @@ void ovl_09096_14e0(P8Task *t)
                 func_01B01898();
             }
             if (D_01B05544 == 70) {
-                func_01B030B8(-5, 0);
+                effect_apply_damage(-5, 0);
                 func_01B02780(0, -1);
             }
         }
@@ -35,7 +35,7 @@ void ovl_09096_14e0(P8Task *t)
     } else {
         if (D_01B05548 > 0) {
             if (--D_01B05548 == 0) {
-                func_01B030B8(-5, 0);
+                effect_apply_damage(-5, 0);
             }
         } else {
             D_01B05544 = 101;

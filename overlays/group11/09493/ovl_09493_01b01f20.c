@@ -82,7 +82,7 @@ extern s32 func_01B030A8(s32, s32);
 extern void func_01B03968(s32, float *);
 extern u8 *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(u8 *);
-extern void func_01B05018(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void func_01B05D48(float *, float *, float *);
 extern void func_01B086C8(Ovl09493Fade *, s32);
 extern void func_01B08838(Ovl09493Sub1130 *, s32);
@@ -112,7 +112,7 @@ void func_01B01F20(void) {
     }
 
     obj = &work->objs[idx];
-    func_01B05018(D_01B08D60, obj, idx, 0, 0, 0, 0.3f);
+    particle_mgr_start(D_01B08D60, obj, idx, 0, 0, 0, 0.3f);
     obj->rot.v.y = work->unkFB4;
     MMI_COPY_VEC_A3(obj->trans.f, work->vecFC0);
     obj->trans.f[1] -= 0.5f;

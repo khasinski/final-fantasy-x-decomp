@@ -40,9 +40,9 @@ extern void fn_ovl_2c78(int, P8Motion *, const P8MotCmd *);
 extern void fn_ovl_3338(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_3ad8(void *, void *, void *, int);
-extern void fn_ovl_3bb0(void *, void *, int, int, int, void *, float);
-extern void fn_ovl_4150(void);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void effect_apply_damage_all(void);
 extern void fn_ovl_55e8(void *, int);
 
 int ovl_09286_0960(void)
@@ -61,14 +61,14 @@ int ovl_09286_0960(void)
     g_ovl_5ab0 = p + 0x140000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3ad8(mgr, g_ovl_dat_0040, g_ovl_5d60, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_5d60, 0x40000);
 
     state = &g_ovl_state;
     idx = fn_ovl_0e88();
     ctx = g_ovl_ctx;
     val = g_ovl_tab_0478[idx];
 
-    fn_ovl_3bb0(mgr, ctx, 0, val - 1, 0, 0, 0.12f);
+    particle_mgr_start(mgr, ctx, 0, val - 1, 0, 0, 0.12f);
     fn_ovl_1290(-1, ctx->trans.f, 0);
     ctx->rot.v.y = fn_ovl_1168(-1);
     fn_ovl_3338(p + 0x163000, g_ovl_res, g_ovl_dat_04b0);
@@ -76,7 +76,7 @@ int ovl_09286_0960(void)
     fn_ovl_18d8(&v);
 
     ctx++;
-    fn_ovl_3bb0(mgr, ctx, 1, val + 0x13, 0, (void *)fn_ovl_4150, 0.9f);
+    particle_mgr_start(mgr, ctx, 1, val + 0x13, 0, (void *)effect_apply_damage_all, 0.9f);
     fn_ovl_1290(0, ctx->trans.f, 0);
     ctx->rot.v.y = fn_ovl_1168(-1);
     MMI_COPY_VEC_A3(ctx->trans.f, &v);

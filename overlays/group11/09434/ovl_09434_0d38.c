@@ -36,7 +36,7 @@ extern int ovl_seq_step(EffectScript *);
 extern int ovl_check_77e8(P8Motion *);
 extern void ovl_0ed0(void);
 extern void effect_task_free(void *);
-extern int ovl_mgr_step(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern int ovl_get_chr(int);
 extern void ovl_init_bf0(void *, void *, void *, int);
 
@@ -57,7 +57,7 @@ void ovl_09434_0dc0(void)
 {
     Work9434_09434_0d38 *w = g_work;
 
-    if (ovl_mgr_step(g_mgr, g_ptr1) == 1 && w->done == 1) {
+    if (particle_mgr_update(g_mgr, g_ptr1) == 1 && w->done == 1) {
         MsEffectTerminate(g_eff_handle);
     }
 }

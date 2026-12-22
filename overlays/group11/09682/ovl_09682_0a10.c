@@ -18,14 +18,14 @@ extern void *g_ovl_ptr_69a4;
 extern Ovl09682Work *g_ovl_work;
 extern P8PppMgr g_ovl_mgr;
 
-extern void fn_ovl_3878(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void fn_ovl_6830(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern int fn_ovl_6850(EffectScript *);
 extern void fn_ovl_0bd8(void);
 extern void effect_task_free(void *);
-extern int fn_ovl_3a30(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void MsEffectTerminate(int);
 void ovl_09682_0af8(P8Task *task);
 void ovl_09682_0b60(P8Task *);
@@ -41,7 +41,7 @@ int ovl_09682_0a10(void)
     g_ovl_ptr_69a0 = p;
     g_ovl_work = (Ovl09682Work *)(p + 0x140000);
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3878(mgr, g_ovl_dat_0040, g_ovl_ptr_69a0, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_69a0, 0x40000);
     ovl_09682_0bc8();
     fn_ovl_6830(&g_ovl_script, g_ovl_dat_0510);
     task = effect_task_alloc(ovl_09682_0af8);
@@ -68,7 +68,7 @@ void ovl_09682_0b60(P8Task *task)
 {
     Ovl09682Work *w = g_ovl_work;
 
-    if (fn_ovl_3a30(&g_ovl_mgr, g_ovl_ptr_69a4) == 1 && w->done == 1) {
+    if (particle_mgr_update(&g_ovl_mgr, g_ovl_ptr_69a4) == 1 && w->done == 1) {
         MsEffectTerminate(g_ovl_arg0);
     }
 }

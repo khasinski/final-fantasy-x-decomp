@@ -13,7 +13,7 @@ static __inline__ void copy_vec(P8Vec *dst, const P8Vec *src)
     MMI_COPY_VEC_A3(dst, src);
 }
 
-int ovl_09053_pppcalc(P8PppMgr *manager, void *arg1)
+int particle_mgr_update(P8PppMgr *manager, void *arg1)
 {
     P8Mtx m;
     P8Mtx unit;

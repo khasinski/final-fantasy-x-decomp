@@ -28,7 +28,7 @@ extern EffectScriptWord g_sym_0b30[];
 extern u8 g_sym_5d58[];
 extern u8 g_sym_5e28[];
 
-extern void func_01B0B5B8(void *a0, void *a1, void *a2, s32 a3);
+extern void particle_mgr_init(void *a0, void *a1, void *a2, s32 a3);
 extern void func_01B05E90(void);
 extern void func_01B0FC28(void *a0, s32 a1);
 extern void func_01B05F80(void);
@@ -61,7 +61,7 @@ s32 ovl_09478_01b05b40(void)
     {
         P8PppMgr *d1a8 = &g_sym_01a8;
         d1a8->cfg = P8ParticleConfig(g_sym_67a0, 0);
-        func_01B0B5B8(d1a8, g_sym_0040, base, 0x40000);
+        particle_mgr_init(d1a8, g_sym_0040, base, 0x40000);
     }
     func_01B05E90();
     func_01B0FC28(base + 0x228000, 100);

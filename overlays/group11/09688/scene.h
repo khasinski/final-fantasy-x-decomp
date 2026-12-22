@@ -64,9 +64,9 @@ extern P8PppMgr D_01B0DBE0;
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(P8Task *);
 extern void effect_task_enqueue(P8Task *);
-extern P8PObj *func_01B09C48(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern s32 func_01B09D28(P8PppMgr *, s32);
-extern int func_01B0A0B8(P8PppMgr *, P8PObj *);
-extern ShapeAnimation **func_01B0A1D8(P8PppMgr *, s32);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern s32 particle_mgr_update(P8PppMgr *, s32);
+extern int particle_mgr_free(P8PppMgr *, P8PObj *);
+extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, s32);
 
 #endif

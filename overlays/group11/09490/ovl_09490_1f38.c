@@ -36,7 +36,7 @@ void func_01B01F38(P8Task *arg0) {
         if (item->remaining == 0) {
             func_01B01E90(item, item->angles, blk->mode);
             if (blk->mode != 0) {
-                func_01B07828(&D_01B0B2D0, &item->moving);
+                particle_mgr_free(&D_01B0B2D0, &item->moving);
                 blk->completed++;
                 effect_task_free(arg0);
                 return;

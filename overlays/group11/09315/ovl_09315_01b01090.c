@@ -39,7 +39,7 @@ void func_01B01090(P8Task *task)
     if (elem->remaining <= 0) {
         if (elem->remaining == 0) {
             P8PObj *s0 = &elem->impact;
-            func_01B04630(&D_01B06320, s0, 2, 0, 0, 0, 0.15f);
+            particle_mgr_start(&D_01B06320, s0, 2, 0, 0, 0, 0.15f);
             {
                 /* DEBT(REG): Keep the impact translation address in a0 for the quadword store. */
                 register u_long128 *dst __asm__("$4") = &s0->trans.q;

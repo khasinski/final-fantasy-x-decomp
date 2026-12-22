@@ -1,7 +1,7 @@
 #include "flight.h"
 #include "ovl_resident.h"
 #include "externs.h"
-extern void D_01B04120(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 extern u8 D_01B06030[];
 extern u8 D_01B00400[];
 
@@ -16,7 +16,7 @@ void ovl_09224_0c48(Flight *flight)
         if (p == 0) {
             break;
         }
-        func_01B04F48(&p->animation, *func_01B04110(&D_01B06078, 1));
+        func_01B04F48(&p->animation, *particle_mgr_get_shape_anim(&D_01B06078, 1));
         sceVu0CopyVector(&p->pos.x, &flight->pos);
         p->pos.x += op_random(1.0f);
         p->pos.y += op_random(1.0f);
@@ -41,7 +41,7 @@ void ovl_09224_0da0(Flight *flight)
     P8PObj *s1 = &D_01B060C0[1];
     float ang;
 
-    func_01B03B80(&D_01B06078, s1, 1, 0, 0, D_01B04120, 0.03f);
+    particle_mgr_start(&D_01B06078, s1, 1, 0, 0, effect_apply_damage_all, 0.03f);
     sceVu0CopyVector(s1->trans.f, &flight->target);
     ang = D_01B060C0[0].rot.v.y + 3.1415927f;
     if (ang > 3.1415927f) {

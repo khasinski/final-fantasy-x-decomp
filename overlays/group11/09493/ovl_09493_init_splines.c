@@ -6,7 +6,7 @@
 #define INIT_SPLINES func_01B018F0
 #define WORK D_01B08E28
 #define RESOURCES D_01B08D60
-#define GET_RESOURCE func_01B055A8
+#define GET_RESOURCE particle_mgr_get_shape_anim
 #define GET_ANGLES func_01B05D48
 #define INIT_RENDER func_01B065C0
 #define UPDATE_SPLINES func_01B01608

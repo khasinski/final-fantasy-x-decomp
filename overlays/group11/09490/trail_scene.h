@@ -14,8 +14,8 @@ extern P8PppMgr D_01B0B2D0;
 P8Task *effect_task_alloc(P8TaskFn);
 void effect_task_free(P8Task *);
 void effect_task_enqueue(P8Task *);
-P8PObj *func_01B07360(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-int func_01B07828(P8PppMgr *, P8PObj *);
+P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+int particle_mgr_free(P8PppMgr *, P8PObj *);
 
 struct Chr;
 struct MdcHdr;
@@ -42,8 +42,8 @@ void func_01B04478(float *angles, float *position, int alpha);
 void func_01B046A8(P8PObj *);
 int func_01B04838(int);
 void func_01B04A88(int, float *position, int);
-ShapeAnimation **func_01B07948(P8PppMgr *, int);
-void func_01B07978(P8PObj *);
+ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
+void particle_apply_damage(P8PObj *);
 
 extern AnimatedParticleSlot *D_01B10470;
 void func_01B0AAC8(TrailFlash *, int);

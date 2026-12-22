@@ -40,8 +40,8 @@
       "func_01B04818": "0x01B04818",
       "effect_task_alloc": "0x01B04D30",
       "effect_task_enqueue": "0x01B04EF8",
-      "func_01B04FB8": "0x01B04FB8",
-      "func_01B05090": "0x01B05090",
+      "particle_mgr_init": "0x01B04FB8",
+      "particle_mgr_start": "0x01B05090",
       "func_01B06418": "0x01B06418"
     }
   },
@@ -64,7 +64,7 @@
       "func_01B04210": "0x01B04210",
       "func_01B04870": "0x01B04870",
       "func_01B04A10": "0x01B04A10",
-      "func_01B05170": "0x01B05170"
+      "particle_mgr_update": "0x01B05170"
     }
   },
   {

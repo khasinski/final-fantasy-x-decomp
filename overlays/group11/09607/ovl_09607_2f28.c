@@ -5,7 +5,7 @@ extern u8 D_01B0BB70[];
 extern ParticleScene9607 *D_01B0BC98;
 
 extern void func_01B061C0(s32, void *, void *);
-extern s32 func_01B072F0(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 extern void func_01B0AC18(ParticleShake *, s32);
 extern void func_01B0B6C8(Burst *, s32);
 extern P8Task *effect_task_alloc(P8TaskFn);
@@ -33,7 +33,7 @@ void func_01B02F28(void) {
     MMI_COPY_VEC_A3(scene->source, scene->offsetPoint);
 
     model = &scene->burstModel;
-    func_01B072F0(D_01B0BB70, model, 6, 17, 0, 0, 0.12f);
+    particle_mgr_start(D_01B0BB70, model, 6, 17, 0, 0, 0.12f);
     MMI_COPY_VEC_A3(scene->burstModel.position, scene->offsetPoint);
     model->heading = scene->facing[1];
     model->position[1] -= 1.0f;

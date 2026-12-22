@@ -35,7 +35,7 @@ extern void fn_ovl_10c8(int);
 extern void fn_ovl_3248(int);
 extern Ovl09369Task *effect_task_alloc(void (*)(void));
 extern void effect_task_enqueue(Ovl09369Task *);
-extern void fn_ovl_3c60(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void fn_ovl_5278(Ovl09369Fade *, float, float, int, int);
 
 int ovl_09369_0b80(void) {
@@ -53,7 +53,7 @@ int ovl_09369_0b80(void) {
 
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_3c60(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x80000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_62d0, 0x80000);
 
     f = g_ovl_fades;
     fn_ovl_5278(f, 1.0f, 0.5f, 64, 0);

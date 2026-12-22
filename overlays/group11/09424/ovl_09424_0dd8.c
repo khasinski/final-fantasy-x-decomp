@@ -38,7 +38,7 @@ typedef struct {
 
 extern u8 D_01B012E8[];
 
-extern void func_01B040E8(void *, void *, s32, s32, s32, void *, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, void *, float);
 extern float func_01B04FC0(void *, void *);
 extern float func_01B01C18(s32);
 extern void func_01B05B20(void *, s32, float);
@@ -64,7 +64,7 @@ void ovl_09424_0dd8(TaskDD8 *a0)
 
     s2 = D_01B08300;
     s4 = s5;
-    func_01B040E8(s2, s4, 1, 0, 0, 0, 0.1f);
+    particle_mgr_start(s2, s4, 1, 0, 0, 0, 0.1f);
     pD0 = &s4->vecD0;
     func_01B01350(pD0);
     {
@@ -95,7 +95,7 @@ void ovl_09424_0dd8(TaskDD8 *a0)
     s0 = (s32)(func_01B04FC0(pD0, p360) / 6.0f);
     {
         float rate = (op_random_p(0.25f) + 0.75f) * 0.1f;
-        func_01B040E8(s2, s4, 3, s0, 0, D_01B012E8, rate);
+        particle_mgr_start(s2, s4, 3, s0, 0, D_01B012E8, rate);
     }
     MMI_COPY_VEC_A3(&s4->vecD0, &s5->vec360);
 

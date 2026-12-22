@@ -8,7 +8,7 @@ extern u8 D_01B00040[];
 extern u8 D_01B00568[];
 extern u8 D_01B00580[];
 extern void D_01B009C0(P8Task *);
-extern u8 D_01B04198[];
+extern u8 effect_apply_damage_all[];
 extern ColorTrack D_01B05780;
 extern ParticleShake D_01B05820;
 extern P8Fade D_01B05850[];
@@ -32,9 +32,9 @@ extern void func_01B03380(void *, void *, void *);
 extern void func_01B03588(void *, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03B20(void *, void *, void *, int);
-extern int func_01B03BF8(void *, void *, float, int, int, int, void *);
-extern int func_01B03CD8(void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B04F80(void *, int);
 extern void func_01B050F0(ParticleShake *, int);
 extern void func_01B053D0(P8Fade *, float, float, int, int);
@@ -64,7 +64,7 @@ int ovl_09207_09e0(void)
     D_01B06304 = p + 0x40000;
     D_01B06300 = p;
     mgr->cfg = P8ParticleConfig(D_01B0C030, 0);
-    func_01B03B20(mgr, D_01B00040, D_01B06300, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06300, 0x40000);
     rot = func_01B011B0(0);
     if (func_01B01750(0) == 0x108C) {
         func_01B012D8(0, &pos0, 5);
@@ -73,7 +73,7 @@ int ovl_09207_09e0(void)
     }
 
     ctx = &D_01B05D10[1];
-    func_01B03BF8(mgr, ctx, 0.08f, 1, 0, 0, 0);
+    particle_mgr_start(mgr, ctx, 0.08f, 1, 0, 0, 0);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
@@ -84,7 +84,7 @@ int ovl_09207_09e0(void)
     MMI_COPY_VEC_A3(pos1p, &ctx->trans);
 
     ctx = &D_01B05D10[0];
-    func_01B03BF8(mgr, ctx, 0.06f, 0, 16, 0, D_01B04198);
+    particle_mgr_start(mgr, ctx, 0.06f, 0, 16, 0, effect_apply_damage_all);
     copy_vec(&ctx->trans, &pos0);
     ctx->rot.v.y = rot;
     ctx->trans.v.y -= 14.0f;
@@ -96,13 +96,13 @@ int ovl_09207_09e0(void)
 
     if (func_01B01C18(0) == 0) {
         ctx = &D_01B05D10[3];
-        func_01B03BF8(mgr, ctx, 0.06f, 3, 16, 0, 0);
+        particle_mgr_start(mgr, ctx, 0.06f, 3, 16, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
         ctx->trans.v.y -= 0.5f;
 
         ctx = &D_01B05D10[4];
-        func_01B03BF8(mgr, ctx, 0.08f, 4, 14, 0, 0);
+        particle_mgr_start(mgr, ctx, 0.08f, 4, 14, 0, 0);
         copy_vec(&ctx->trans, &pos0);
         ctx->rot.v.y = rot;
         ctx->trans.v.y -= 14.0f;
@@ -114,7 +114,7 @@ int ovl_09207_09e0(void)
     for (i = 0; i < 3; i++, ctx++) {
         delay += 2;
         pos1.v.y += 18.75f;
-        func_01B03BF8(mgr, ctx, 0.08f, 2, delay, 0, 0);
+        particle_mgr_start(mgr, ctx, 0.08f, 2, delay, 0, 0);
         ctx->rot.v.y = rot;
         copy_vec(&ctx->trans, pos1p);
     }
@@ -162,7 +162,7 @@ void ovl_09207_0e30(P8Task *a0)
             func_01B03588(D_01B0C030, 0, 0);
         }
     }
-    if (func_01B03CD8(&D_01B05CC8, D_01B06304) == 1) {
+    if (particle_mgr_update(&D_01B05CC8, D_01B06304) == 1) {
         a0->arg.value = 3;
         a0->top->fn = D_01B009C0;
     }

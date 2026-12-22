@@ -22,7 +22,7 @@ extern u8 D_01B07AE8[];
 extern Work09393_09393_17a0 *D_01B07C10;
 
 float op_random_p(float a0);
-void func_01B045C0(void *a0, void *a1, int a2, int a3, float f0, int t0, void *t1);
+void particle_mgr_start(void *a0, void *a1, int a2, int a3, float f0, int t0, void *t1);
 void func_01B078A0(void *a0, int a1, int a2, float f0, float f1);
 
 void func_01B017A0(void)
@@ -37,7 +37,7 @@ void func_01B017A0(void)
         u8 *d0;
         u8 *d1;
 
-        func_01B045C0(D_01B07AE8, p, 3, D_01B00660[i], r, 0, 0);
+        particle_mgr_start(D_01B07AE8, p, 3, D_01B00660[i], r, 0, 0);
         *(float *)(p + 0xC4) = w->unk1A14;
         d0 = p + 0xD0;
         MMI_COPY_VEC_A3(d0, w->unk1A20);

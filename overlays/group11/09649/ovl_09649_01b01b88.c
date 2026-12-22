@@ -2,7 +2,7 @@
 #define MESH_SCENE ParticleScene9649
 #define MESH_WORK D_01B0B1F8
 #define MESH_PREPARE func_01B01A40
-#define MESH_MODEL_ENTRY func_01B06F38
+#define MESH_MODEL_ENTRY particle_mgr_get_resource
 #define MESH_ROTATE func_01B07910
 #define MESH_SCALE func_01B07968
 #define MESH_DRAW func_01B01AE0

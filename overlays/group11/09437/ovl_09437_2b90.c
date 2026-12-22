@@ -7,7 +7,7 @@
 extern int Ch_SetHideEffect(s32, s32);
 extern void func_01B02A60(void);
 extern void *func_01B03910(s32);
-extern void func_01B063E8(void *, void *, s32, s32, s32, s32, float);
+extern void particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void func_01B02B90(void)
 {
@@ -22,7 +22,7 @@ void func_01B02B90(void)
     }
     Ch_BindToElem(s1, func_01B03910(-1), 18);
     s0 += 0x850;
-    func_01B063E8(D_01B0A508, s0, 7, 0, 0, 0, 0.001f);
+    particle_mgr_start(D_01B0A508, s0, 7, 0, 0, 0, 0.001f);
     *(void (**)(void))(s0 + 0x104) = func_01B02A60;
     s0[0x126] = 2;
     *(s32 *)(s0 + 0x120) = 6;

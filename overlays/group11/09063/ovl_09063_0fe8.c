@@ -18,11 +18,11 @@ extern P8PppMgr g_mgr_6420[];
 extern u8 g_ovl_63e0[];
 extern u8 g_res_c2b0[];
 extern u8 g_data_03a0[];
-extern void fn_4808(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-extern P8PObj *func_01B04268(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B039F0(void *, void *, void *);
-extern void func_01B046D8(void *, void *);
+extern void particle_mgr_free(void *, void *);
 
 void ovl_09063_0fe8(ParticleProjectile *obj)
 {
@@ -38,11 +38,11 @@ void ovl_09063_0fe8(ParticleProjectile *obj)
     {
         P8PObjFn cb;
         if (obj->index == 0) {
-            cb = fn_4808;
+            cb = effect_apply_damage_all;
         } else {
             cb = 0;
         }
-        func_01B04268(g_mgr_6420, sub, 7, 0, 0, cb, base->impactScale);
+        particle_mgr_start(g_mgr_6420, sub, 7, 0, 0, cb, base->impactScale);
     }
     sceVu0CopyVector(sub->trans.f, obj->target);
     ang = obj->object.rot.v.y + 3.1415927f;
@@ -106,7 +106,7 @@ void ovl_09063_1268(void)
         obj = s->obj;
         if (s->w30 == 0) {
             if (--s->w2C == 0) {
-                func_01B046D8(g_mgr_6420, obj);
+                particle_mgr_free(g_mgr_6420, obj);
                 continue;
             }
             h = (u16)((s->w2C << 12) / 20);

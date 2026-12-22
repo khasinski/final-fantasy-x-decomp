@@ -32,7 +32,7 @@ extern void ovl_2f98(int, P8Motion *, const P8MotCmd *);
 extern void ovl_5580(void *, void *, void *, int);
 extern OvlTask9099 *effect_task_alloc(void (*)(void *));
 extern void effect_task_enqueue(OvlTask9099 *);
-extern void ovl_2910(int, int);
+extern void effect_apply_damage(int, int);
 extern void effect_task_free(void *);
 extern void ovl_2790(int, int, float);
 extern float ovl_4ab0(float, void *, int, int);
@@ -109,7 +109,7 @@ void ovl_09099_1060(void *task)
     float t;
 
     if (--g_590c == 0) {
-        ovl_2910(-5, 0);
+        effect_apply_damage(-5, 0);
         g_5914 = 1;
         effect_task_free(task);
         return;

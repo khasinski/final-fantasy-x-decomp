@@ -16,9 +16,9 @@ extern P8PppMgr g_7ba8;
 extern void fn_08e0(P8Task *);
 
 extern int func_01B03278(P8Motion *);
-extern int func_01B041D8(void *, int);
+extern int particle_mgr_update(void *, int);
 extern ShapeParticle *func_01B05BC8(void);
-extern ShapeAnimation **func_01B04688(P8PppMgr *, int);
+extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern void func_01B054C0(ShapePlayer *, ShapeAnimation *);
 
 void ovl_09294_0c78(P8Task *task)
@@ -36,7 +36,7 @@ void ovl_09294_0c78(P8Task *task)
         }
     }
     r0 = func_01B03278(&g_6a18);
-    r1 = func_01B041D8(&g_7ba8, g_7f84);
+    r1 = particle_mgr_update(&g_7ba8, g_7f84);
     if (r1 == 1 && ok == 1 && r0 == 1) {
         SetTaskCountdown(task, 3, fn_08e0);
     }
@@ -55,7 +55,7 @@ void ovl_09294_0da0(P8CharacterPath *arg)
         return;
     }
     MsGetChrPos(arg->characterId, pos);
-    func_01B054C0(&p->animation, *func_01B04688(&g_7ba8, 3));
+    func_01B054C0(&p->animation, *particle_mgr_get_shape_anim(&g_7ba8, 3));
     p->position[0] = pos[0];
     p->position[1] = pos[1] - 4.0f;
     p->position[2] = pos[2];

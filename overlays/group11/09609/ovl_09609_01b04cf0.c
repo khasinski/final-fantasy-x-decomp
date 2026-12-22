@@ -43,7 +43,7 @@ void func_01B04CF0(void) {
     }
     blk->count = n;
     blk->completed = 0;
-    func_01B0A388(&D_01B0DEB0, blk->source);
+    particle_mgr_free(&D_01B0DEB0, blk->source);
     func_01B069F0();
     Ch_SetTransparent(func_01B06880(), 0.0f, 1);
 }

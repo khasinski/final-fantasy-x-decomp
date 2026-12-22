@@ -23,12 +23,12 @@ extern u8 D_01B003F0[];
 extern P8Motion D_01B064B8;
 extern const P8MotCmd D_01B00420[];
 
-extern void func_01B03FB8(void *, void *, void *, s32);
+extern void particle_mgr_init(void *, void *, void *, s32);
 extern void func_01B063C8(void *, s32);
 extern float func_01B01648(s32);
 extern void func_01B04EC8(void *, void *, void *);
 extern P8PObj *func_01B06418(void);
-extern P8PObj *func_01B04090(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B010D8(Flight *);
 extern int func_01B02B60(s8 *);
 extern void func_01B03818(void *, void *, void *);
@@ -66,7 +66,7 @@ s32 ovl_09328_08a0(void)
     D_01B06520 = p + 0x140000;
     mgr = &D_01B06528;
     mgr->cfg = P8ParticleConfig(D_01B0B8E0, 0);
-    func_01B03FB8(mgr, D_01B00040, D_01B06568, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06568, 0x40000);
     func_01B063C8(p + 0x164980, 0x80);
 
     s1 = (Flight *)(p + 0x160A80);
@@ -103,7 +103,7 @@ s32 ovl_09328_08a0(void)
         if (s0 == 0) {
             break;
         }
-        func_01B04090(mgr, s0, 1, s3, 0, 0, 0.12f);
+        particle_mgr_start(mgr, s0, 1, s3, 0, 0, 0.12f);
         copy_vec(s0->trans.f, v90);
         s0->rot.v.y = fs0f;
         s0->trans.f[1] += D_01B003D8[s4];

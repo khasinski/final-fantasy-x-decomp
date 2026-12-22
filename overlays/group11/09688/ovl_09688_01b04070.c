@@ -47,7 +47,7 @@ void func_01B04070(P8Task *a0)
 
 void func_01B04168(SeededTrail *a0)
 {
-    ShapeAnimation *tex = *func_01B0A1D8(&D_01B0DBE0, 11);
+    ShapeAnimation *tex = *particle_mgr_get_shape_anim(&D_01B0DBE0, 11);
     func_01B06738(a0, tex);
     a0->steps = 0x10;
     a0->spacing = 1.0f;
@@ -77,10 +77,10 @@ void func_01B04240(void)
     P8PObj *it;
     float f;
 
-    func_01B0A0B8(&D_01B0DBE0, sub->source);
+    particle_mgr_free(&D_01B0DBE0, sub->source);
     idx = D_01B00B20[sub->mode];
     it = &g->items[idx];
-    func_01B09C48(&D_01B0DBE0, it, idx, 0, 0, 0, 0.2f);
+    particle_mgr_start(&D_01B0DBE0, it, idx, 0, 0, 0, 0.2f);
     func_01B066A0(it->trans.f);
     it->rot.v.y = g->heading;
     it->offset.v.y = 3.0f;

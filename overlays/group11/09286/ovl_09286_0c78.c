@@ -19,10 +19,10 @@ extern u8 g_ovl_mgr[];
 extern void fn_ovl_0ea8(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float fn_ovl_4698(float, float, float, float);
-extern void fn_ovl_4020(void *, void *);
+extern void particle_mgr_free(void *, void *);
 extern int effect_task_free(void *);
 extern ShapeParticle *fn_ovl_5680(void);
-extern int *fn_ovl_4140(void *, int);
+extern int *particle_mgr_get_shape_anim(void *, int);
 extern void fn_ovl_4f78(void *, int);
 
 void ovl_09286_0c78(void *arg0)
@@ -43,7 +43,7 @@ void ovl_09286_0c78(void *arg0)
     ctx->trans.v.y -= fn_ovl_4698(0.0f, 30.0f, 0.0f, st->f20);
     st->f20 += 0.05f;
     if (st->f20 >= 1.0f) {
-        fn_ovl_4020(g_ovl_mgr, ctx);
+        particle_mgr_free(g_ovl_mgr, ctx);
         effect_task_free(arg0);
     } else {
         i = 0;
@@ -52,7 +52,7 @@ void ovl_09286_0c78(void *arg0)
             if (p == 0) {
                 break;
             }
-            fn_ovl_4f78(p, *fn_ovl_4140(g_ovl_mgr, 0));
+            fn_ovl_4f78(p, *particle_mgr_get_shape_anim(g_ovl_mgr, 0));
             sceVu0CopyVector(&p->position[0], &ctx->trans.v.x);
             p->position[0] += op_random(1.0f);
             p->position[1] += op_random(1.0f);

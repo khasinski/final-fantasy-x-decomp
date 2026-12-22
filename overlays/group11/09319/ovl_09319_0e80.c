@@ -21,7 +21,7 @@ typedef struct {
 } Work09319_09319;
 
 extern u8 D_01B006C0[];
-extern u8 D_01B04770[];
+extern u8 effect_apply_damage_all[];
 extern Work09319_09319 *D_01B056EC;
 extern P8PObj D_01B05740[];
 extern u8 D_01B0B310[];
@@ -33,7 +33,7 @@ extern void func_01B018B0(int, P8Vec *, int);
 extern void func_01B030A0(int, P8Vec *, Work09319_09319 *);
 extern void func_01B03958(void *, void *, void *);
 extern void effect_task_free(void *);
-extern int func_01B041D0(void *, P8PObj *, int, float, int, int, void *);
+extern int particle_mgr_start(void *, P8PObj *, int, float, int, int, void *);
 
 void ovl_09319_0e80(void *task)
 {
@@ -59,12 +59,12 @@ void ovl_09319_0e80(void *task)
     case 1:
         if (cnt == 0) {
             eff = &D_01B05740[3];
-            func_01B041D0(D_01B056F8, eff, 3, 0.1f, 85, 0, 0);
+            particle_mgr_start(D_01B056F8, eff, 3, 0.1f, 85, 0, 0);
             VEC_COPY(&eff->trans, &w->v10);
             *(eff->trans.f + 1) -= 4.5f;
             *(eff->rot.f + 1) = w->f04;
             eff = &D_01B05740[0];
-            func_01B041D0(D_01B056F8, eff, 0, 0.18f, 95, 0, D_01B04770);
+            particle_mgr_start(D_01B056F8, eff, 0, 0.18f, 95, 0, effect_apply_damage_all);
             func_01B018B0(0, &eff->trans, 1);
             *(eff->rot.f + 1) = func_01B01788(0);
             func_01B03958(w->sub60, D_01B0B310, D_01B006C0);
@@ -93,7 +93,7 @@ void ovl_09319_0e80(void *task)
     case 2:
         if (cnt == 0) {
             eff = &D_01B05740[1];
-            func_01B041D0(D_01B056F8, eff, 1, 0.05f, 0, 0, 0);
+            particle_mgr_start(D_01B056F8, eff, 1, 0.05f, 0, 0, 0);
             VEC_COPY(&eff->trans, &w->v10);
             *(eff->rot.f + 1) = w->f04;
             w->w10C = 40;

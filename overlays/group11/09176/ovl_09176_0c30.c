@@ -29,7 +29,7 @@ void ovl_09176_0c30(BeamWork *work)
 
     fn_ovl_17a0(work->target, p0, 5);
     fn_ovl_17a0(-1, p1, 5);
-    fn_ovl_40c0(&g_ovl_mgr, &work->projectile, 0, 0, 16, g_ovl_dat_4680, 0.06f);
+    particle_mgr_start(&g_ovl_mgr, &work->projectile, 0, 0, 16, g_ovl_dat_4680, 0.06f);
     MMI_COPY_VEC_A3(work->projectile.trans.f, p0);
     work->projectile.rot.v.y = fn_ovl_1678(0);
     work->projectile.param.chr = fn_ovl_1550(work->target);
@@ -74,7 +74,7 @@ void ovl_09176_0c30(BeamWork *work)
     work->flightFrames = 12;
     work->flightDelay = 16;
     {
-        struct ShapeAnimation *animation = *fn_ovl_4650(&g_ovl_mgr, 8);
+        struct ShapeAnimation *animation = *particle_mgr_get_shape_anim(&g_ovl_mgr, 8);
         fn_ovl_5668(&work->trail, animation, p0);
     }
     work->trail.startColor.rgba[3] = 64;

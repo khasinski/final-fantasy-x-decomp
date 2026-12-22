@@ -12,7 +12,7 @@ extern void func_01B069A8(void *);
 extern void func_01B06FA8(void *, void *, s32);
 extern float func_01B07A48(s32);
 extern void func_01B07C40(void *);
-extern void func_01B08958(s32, s32);
+extern void effect_apply_damage(s32, s32);
 extern void func_01B0ADC0(void *, void *, void *);
 extern float func_01B0AF68(void *, void *);
 
@@ -51,7 +51,7 @@ void func_01B05E50(P8Task *arg0) {
         if (obj->target == 0) {
             type = 0x19;
             for (i = 0; i < s->current->count; i++) {
-                func_01B08958(func_01B073A8(s->current->targets[i]), 0);
+                effect_apply_damage(func_01B073A8(s->current->targets[i]), 0);
             }
             func_01B098A8(D_01B17DF0, 1, 2);
             func_01B09608(D_01C03DD0, 0x12, p270, 0x100);
@@ -60,11 +60,11 @@ void func_01B05E50(P8Task *arg0) {
         }
 
         w = &obj->impact;
-        func_01B09F18(&D_01B0DEB0, w, type, 0, 0, 0, 0.4f);
+        particle_mgr_start(&D_01B0DEB0, w, type, 0, 0, 0, 0.4f);
         MMI_COPY_VEC_A3(&obj->impact.trans.v, p270);
         w->rot.v.y = s->yaw;
         w->trans.v.y -= 0.5f;
-        func_01B0A388(&D_01B0DEB0, &obj->moving);
+        particle_mgr_free(&D_01B0DEB0, &obj->moving);
         sub->completed++;
         effect_task_free(arg0);
     }
@@ -133,7 +133,7 @@ void func_01B060C0(void) {
             obj->remaining += 2;
         }
         obj->duration = obj->remaining;
-        func_01B09F18(&D_01B0DEB0, &obj->moving, 0x27, 0, 0, 0, 0.08f);
+        particle_mgr_start(&D_01B0DEB0, &obj->moving, 0x27, 0, 0, 0, 0.08f);
         {
             P8Vec *c0 = &obj->moving.rot;
             MMI_COPY_VEC_A3(c0, &obj->angles);
@@ -146,7 +146,7 @@ void func_01B060C0(void) {
 
     sub->completed = 0;
     sub->count = 3;
-    func_01B0A388(&D_01B0DEB0, p2730);
+    particle_mgr_free(&D_01B0DEB0, p2730);
     func_01B069F0();
     Ch_SetTransparent(func_01B06880(), 0.0f, 1);
 }

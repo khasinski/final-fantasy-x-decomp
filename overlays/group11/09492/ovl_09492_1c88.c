@@ -11,7 +11,7 @@ extern void func_01B02A30(int, float *, int);
 extern void func_01B02B60(int, float *);
 extern void func_01B03558(int, int);
 extern int func_01B03E20(u8 *);
-extern ShapeAnimation **func_01B058E0(P8PppMgr *, int);
+extern ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *, int);
 extern float func_01B05EC8(float, float, float, float, float, float);
 extern float func_01B06228(float *, float *);
 extern void func_01B06718(ShapePlayer *, ShapeAnimation *);
@@ -93,7 +93,7 @@ void func_01B01ED0(void)
     ShapeAnimation *tex;
     int i;
 
-    tex = *func_01B058E0(&D_01B08FD0, 3);
+    tex = *particle_mgr_get_shape_anim(&D_01B08FD0, 3);
     func_01B02A30(-1, pos, 0);
     for (i = 0; i < 1; i++) {
         AnimatedParticleSlot *p = func_01B08A98();

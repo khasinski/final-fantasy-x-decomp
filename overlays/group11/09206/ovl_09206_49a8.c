@@ -8,7 +8,7 @@ static inline void copy_vec(void *dst, void *src) {
 extern MeshEffect09206 *D_01B0C888;
 extern P8PppMgr D_01B0C700;
 
-extern P8PObj *fn_01b07e80(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void fn_01b06d50(s32, void *, void *);
 void fn_01b067d0(s32, void *);
 void fn_01b06650(s32, s32);
@@ -21,13 +21,13 @@ void ovl_09206_49a8(void) {
     P8PObj *s2 = &s3->objects[4];
     float a, b;
 
-    fn_01b07e80(&D_01B0C700, s2, 0, 0, 0, 0, 0.0007f);
+    particle_mgr_start(&D_01B0C700, s2, 0, 0, 0, 0, 0.0007f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     *(s2->rot.f + 1) = s3->heading;
     *(s2->trans.f + 1) -= 15.0f;
 
     s2 = &s3->objects[5];
-    fn_01b07e80(&D_01B0C700, s2, 0, 0, 0, 0, 0.000525f);
+    particle_mgr_start(&D_01B0C700, s2, 0, 0, 0, 0, 0.000525f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     a = s3->heading + 0.785398185f;
     if (a > 3.14159274f) {
@@ -41,7 +41,7 @@ void ovl_09206_49a8(void) {
     *(s2->trans.f + 1) -= 15.0f;
 
     s2++;
-    fn_01b07e80(&D_01B0C700, s2, 0, 0, 0, 0, 0.00035f);
+    particle_mgr_start(&D_01B0C700, s2, 0, 0, 0, 0, 0.00035f);
     copy_vec(s2->trans.f, s3->emissionPosition.f);
     b = s3->heading + -0.785398185f;
     if (b > 3.14159274f) {

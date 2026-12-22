@@ -4,7 +4,7 @@
 extern Scene9478 *g_state_ptr;
 extern void g_sym_6908(P8PObj *);
 
-extern int g_fn_b690(void *, void *, s32, s32, s32, s32, float);
+extern int particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 extern void g_fn_9210(s32, s32, s32, void *);
 
 void ovl_09478_01b06998(void)
@@ -14,12 +14,12 @@ void ovl_09478_01b06998(void)
     ScreenProjection *p2;
     float s = g_fn_67d0() * 0.0022f;
 
-    g_fn_b690(g_sym_1a8, p1, 8, 0, 0, 0, s);
+    particle_mgr_start(g_sym_1a8, p1, 8, 0, 0, 0, s);
     p1->mode = 2;
     p1->on_tick = g_sym_6908;
 
     p1 = &base->scene.particles.objects[1];
-    g_fn_b690(g_sym_1a8, p1, 1, 0, 0, 0, 0.005f);
+    particle_mgr_start(g_sym_1a8, p1, 1, 0, 0, 0, 0.005f);
     p1->rot.v.y = base->scene.heading;
     g_fn_9210(-1, 0x73, 0, base->scene.particles.objects[1].trans.f);
 

@@ -14,7 +14,7 @@ extern void *g_ovl_ptr_6b90;
 extern void *g_ovl_ptr_6b94;
 extern P8PppMgr g_ovl_mgr;
 
-extern void fn_ovl_38d0(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void fn_ovl_6888(EffectScript *, EffectScriptWord *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
@@ -31,7 +31,7 @@ int ovl_09715_0808(void)
     g_ovl_ptr_6b94 = p + 0x40000;
     g_ovl_ptr_6b90 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_38d0(mgr, g_ovl_dat_0040, g_ovl_ptr_6b90, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_6b90, 0x40000);
     g_ovl_w6a14 = -1;
     g_ovl_w6a18 = 0;
     fn_ovl_6888(&g_ovl_script, g_ovl_dat_0310);

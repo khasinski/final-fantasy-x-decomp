@@ -3,7 +3,7 @@
 
 void func_01B06BD8(u32 a, u32 b, u32 c);
 void func_01B06BE8(void);
-void func_01B082F0(u32 a, u32 b);
+void particle_mgr_free(u32 a, u32 b);
 void func_01B06228(s32 a, u32 b);
 
 EffectScriptWord *func_01B0AB70(EffectScript *vm, EffectScriptWord *pc)
@@ -20,7 +20,7 @@ EffectScriptWord *func_01B0ABA8(EffectScript *vm, EffectScriptWord *pc)
 
 EffectScriptWord *func_01B0ABD0(EffectScript *vm, EffectScriptWord *pc)
 {
-    func_01B082F0(pc[1].value, pc[2].value);
+    particle_mgr_free(pc[1].value, pc[2].value);
     return pc + 3;
 }
 

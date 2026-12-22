@@ -23,8 +23,8 @@
       "fn_ovl_17a0": "0x01B017C0",
       "fn_ovl_1bf0": "0x01B01C10",
       "fn_ovl_3848": "0x01B03868",
-      "fn_ovl_40c0": "0x01B040E0",
-      "fn_ovl_4650": "0x01B04670",
+      "particle_mgr_start": "0x01B040E0",
+      "particle_mgr_get_shape_anim": "0x01B04670",
       "fn_ovl_4df0": "0x01B04E10",
       "fn_ovl_5668": "0x01B05688"
     },
@@ -51,7 +51,7 @@
       "fn_ovl_1550": "0x01B01570",
       "fn_ovl_1678": "0x01B01698",
       "fn_ovl_17a0": "0x01B017C0",
-      "fn_ovl_40c0": "0x01B040E0",
+      "particle_mgr_start": "0x01B040E0",
       "fn_ovl_5488": "0x01B054A8",
       "fn_ovl_5e10": "0x01B05E30"
     },

@@ -7,18 +7,18 @@ extern int g_ovl_flag_68d0;
 extern char g_ovl_mgr[];
 extern void *g_ovl_ptr_691c;
 
-extern int fn_ovl_3a50(void *, void *);
-extern void fn_ovl_23b0(int, int);
+extern int particle_mgr_update(void *, void *);
+extern void effect_apply_damage(int, int);
 extern int fn_ovl_2af0(P8Motion *);
 extern void fn_ovl_08b0(P8Task *);
 
 void ovl_09291_0be0(P8Task *t)
 {
-    int r0 = fn_ovl_3a50(g_ovl_mgr, g_ovl_ptr_691c);
+    int r0 = particle_mgr_update(g_ovl_mgr, g_ovl_ptr_691c);
     int r1;
 
     if (r0 == 1 && g_ovl_flag_68d0 == 0) {
-        fn_ovl_23b0(-5, 2);
+        effect_apply_damage(-5, 2);
         g_ovl_flag_68d0 = 1;
     }
     r1 = fn_ovl_2af0(&g_ovl_dat_4e68);

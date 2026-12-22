@@ -12,12 +12,12 @@ extern P8Motion D_01B056C8;
 extern State9319_09319_0df0 *D_01B056EC;
 
 extern int func_01B03350(P8Motion *);
-extern int func_01B042B0(void *, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09319_0df0(P8Task *a0)
 {
     int r1 = func_01B03350(&D_01B056C8);
-    int r2 = func_01B042B0(D_01B056F8, D_01B05C04);
+    int r2 = particle_mgr_update(D_01B056F8, D_01B05C04);
 
     if (r2 == 1 && r1 == 1 && D_01B056EC->w110 == 1) {
         a0->arg.value = 3;

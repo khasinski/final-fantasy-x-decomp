@@ -27,7 +27,7 @@ void func_01B04B80(P8Task *task) {
     MMI_COPY_VEC_A3(item->moving.trans.f, pos);
     if (item->remaining <= 0) {
         func_01B04A88(item, p280, blk->mode);
-        func_01B0A388(&D_01B0DEB0, &item->moving);
+        particle_mgr_free(&D_01B0DEB0, &item->moving);
         blk->completed++;
         effect_task_free(task);
     }

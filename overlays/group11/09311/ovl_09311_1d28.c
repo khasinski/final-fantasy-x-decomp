@@ -9,7 +9,7 @@ extern u8 D_01B06728[];
 extern int func_01B04210(P8Motion *);
 extern void func_01B04870(void *);
 extern void func_01B04A10(void *, void *);
-extern int func_01B05170(void *, void *);
+extern int particle_mgr_update(void *, void *);
 
 void ovl_09311_1d28(P8Task *task)
 {
@@ -21,7 +21,7 @@ void ovl_09311_1d28(P8Task *task)
     func_01B04A10(D_01B066D0, pos);
     func_01B04870(D_01B066D0);
     a = func_01B04210(&D_01B06598);
-    b = func_01B05170(D_01B06728, D_01B069D4);
+    b = particle_mgr_update(D_01B06728, D_01B069D4);
     if (b == 1 && a == 1) {
         SetTaskCountdown(task, 3, D_01B00BC0);
     }

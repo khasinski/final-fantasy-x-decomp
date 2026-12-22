@@ -29,7 +29,7 @@ void func_01B046E8(void)
     float *s2;
     P8Task *t;
 
-    func_01B082F0(&D_01B0C700, &s1->objects[3]);
+    particle_mgr_free(&D_01B0C700, &s1->objects[3]);
     s3 = s1->poses[1].rotation.f;
     copy_vec(s1->mesh.modelRotation, s3);
     s2 = s1->poses[1].position.f;

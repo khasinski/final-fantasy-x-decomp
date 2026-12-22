@@ -8,7 +8,7 @@ extern P8PppMgr D_01B08FE0;
 extern Scene9642 *D_01B09148;
 
 extern void func_01B02578(int, int, int, void *);
-extern ShapeAnimation **func_01B04F88(void *, int);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *, int);
 extern void func_01B05830(void *, void *, void *);
 extern void func_01B05DC0(ShapePlayer *, ShapeAnimation *);
 extern AnimatedParticleSlot *func_01B08638(void);
@@ -36,7 +36,7 @@ void func_01B01970(void)
         int i;
 
         w->emissionFrames--;
-        ptr = func_01B04F88(&D_01B08FE0, 3);
+        ptr = particle_mgr_get_shape_anim(&D_01B08FE0, 3);
         tex = *ptr;
         for (i = 0; i < 2; i++) {
             AnimatedParticleSlot *p = func_01B08638();

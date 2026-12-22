@@ -27,7 +27,7 @@ extern void func_01B01A80(s32, void *, s32);
 extern void func_01B050D0(void *, void *, void *);
 extern float func_01B05278(void *, void *);
 extern void sceVu0DivVectorXYZ(void *, void *, float);
-extern P8PObj *func_01B043A0(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern float func_01B01DF0(s32);
 extern float func_01B01ED0(s32);
 extern void func_01B051D8(void *, void *, void *);
@@ -96,7 +96,7 @@ void ovl_09062_0978(P8Task *task)
         delay = step;
         p = D_01B06130;
         for (i = 0; i < s6; i++, p++) {
-            P8PObj *r = func_01B043A0(mgr, p, 8, delay, 0, 0, 0.0075f);
+            P8PObj *r = particle_mgr_start(mgr, p, 8, delay, 0, 0, 0.0075f);
             sceVu0AddVector(&v40, &v40, &v30);
             copy_vec(&p->trans.q, &v40);
             p->trans.f[3] = 1.0f;
@@ -126,7 +126,7 @@ void ovl_09062_0978(P8Task *task)
         if (s3 >= 24) {
             break;
         }
-        func_01B043A0(mgr, &coin->flight.object, D_01B00328[i], 0, 0, 0, 0.01f);
+        particle_mgr_start(mgr, &coin->flight.object, D_01B00328[i], 0, 0, 0, 0.01f);
         copy_vec(&coin->flight.object.trans.q, &v00);
         copy_vec(coin->flight.target, &v10);
         d = 5.0f;

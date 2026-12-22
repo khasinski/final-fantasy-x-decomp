@@ -47,7 +47,7 @@ extern void func_01B04A58(int, void *);
 extern void func_01B04D80(int);
 extern int func_01B05288(P8Motion *);
 extern void effect_task_free(void *);
-extern int func_01B061E8(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B07490(void);
 extern int func_01B096B8(EffectScript *);
 
@@ -81,7 +81,7 @@ void func_01B01D00(void)
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B061E8(D_01B0A228, D_01B0A26C);
+        r = particle_mgr_update(D_01B0A228, D_01B0A26C);
     } else {
         r = 0;
     }

@@ -451,8 +451,8 @@
       "func_01B019C8": "0x01B019C8",
       "effect_task_alloc": "0x01B032C0",
       "effect_task_enqueue": "0x01B03488",
-      "func_01B03548": "0x01B03548",
-      "func_01B03620": "0x01B03620"
+      "particle_mgr_init": "0x01B03548",
+      "particle_mgr_start": "0x01B03620"
     },
     "container_layouts": [
       {
@@ -477,8 +477,8 @@
           "func_01B019C8": "0x01B019C8",
           "effect_task_alloc": "0x01B032C0",
           "effect_task_enqueue": "0x01B03488",
-          "func_01B03548": "0x01B03548",
-          "func_01B03620": "0x01B03620"
+          "particle_mgr_init": "0x01B03548",
+          "particle_mgr_start": "0x01B03620"
         }
       }
     ]

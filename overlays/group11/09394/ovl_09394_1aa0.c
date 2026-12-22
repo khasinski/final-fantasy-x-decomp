@@ -50,7 +50,7 @@ void func_01B01AA0(void)
     ParticleShake *s3;
     SubC30_9394 *s2;
 
-    func_01B04F98(D_01B096E0, s1, 1, 0, 0, 0, 0.23f);
+    particle_mgr_start(D_01B096E0, s1, 1, 0, 0, 0, 0.23f);
     MMI_COPY_VEC_A3((u8 *)s0 + 0x200, &s0->q990);
     s1->rot.v.y = s0->f984;
     s1->trans.v.y -= 0.5f;

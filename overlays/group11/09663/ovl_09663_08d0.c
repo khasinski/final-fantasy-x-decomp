@@ -17,12 +17,12 @@ extern P8Targets g_tbl_4d0;
 extern P8Fade g_fade_4f30[2];
 extern void fn_ovl_0bb0(struct ScriptWork *, int);
 extern void fn_ovl_0b28(P8Task *);
-extern void fn_ovl_3ec8(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 
-extern void fn_ovl_3830(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern int fn_ovl_23d8(s8 *);
 extern float fn_ovl_0ec0(int);
-extern P8PObj *fn_ovl_3908(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_0fe8(int, void *, int);
 extern int fn_ovl_0d98(int);
 extern void fn_ovl_3090(P8SoundSequence *, void *, P8SeqCmd *);
@@ -47,7 +47,7 @@ int ovl_09663_08d0(void)
     g_ptr_4fb0 = heap + 0x140000;
     mgr = &g_work_4fb8;
     mgr->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    fn_ovl_3830(mgr, g_hdr_40, g_ptr_6300, 0x40000);
+    particle_mgr_init(mgr, g_hdr_40, g_ptr_6300, 0x40000);
     fn_ovl_23d8(order);
     obj = g_obj_5000;
     heading = fn_ovl_0ec0(-1);
@@ -58,7 +58,7 @@ int ovl_09663_08d0(void)
         float scale = op_random_p(0.2f) * 0.2f + 0.2f;
         P8HitSound *hit;
 
-        fn_ovl_3908(mgr, obj, 0, delay, 0x14, fn_ovl_3ec8, scale);
+        particle_mgr_start(mgr, obj, 0, delay, 0x14, particle_apply_damage, scale);
         delay += 0x14;
         fn_ovl_0fe8(slot, obj->trans.f, 5);
         obj->rot.v.y = heading;

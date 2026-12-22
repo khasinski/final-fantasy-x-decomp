@@ -54,7 +54,7 @@ void func_01B01C80(void)
 {
     SceneWork_09441 *s0 = D_01B093A8;
 
-    func_01B05C48(&D_01B092E0, &s0->objects[0], 0.04f, 0, 0, 0, 0);
+    particle_mgr_start(&D_01B092E0, &s0->objects[0], 0.04f, 0, 0, 0, 0);
     {
         float *dst = s0->objects[0].trans.f;
         float *src = s0->origin;

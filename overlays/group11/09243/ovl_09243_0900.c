@@ -21,7 +21,7 @@ extern u8 D_01B00040[];
 extern u8 D_01B004A0[];
 extern const P8MotCmd D_01B004B8[];
 extern void D_01B008E0(P8Task *);
-extern u8 D_01B03EE0[];
+extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B05168;
 extern Ovl09243Ctx D_01B05190[];
 extern P8CharacterPath D_01B05520;
@@ -38,9 +38,9 @@ extern void func_01B02A08(int, P8Motion *, const P8MotCmd *);
 extern int func_01B02AC0(P8Motion *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03868(void *, void *, void *, int);
-extern void func_01B03940(void *, void *, float, int, int, int, void *);
-extern int func_01B03A20(void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B04670(Vec4 *, Vec4 *, Vec4 *);
 extern void func_01B04778(Vec4 *, Vec4 *, Vec4 *);
 extern void func_01B04CC8(P8CharacterPath *, int, Vec4 *, int, float, float, float);
@@ -64,12 +64,12 @@ int ovl_09243_0900(void)
     D_01B05740 = p;
     mgr = &D_01B05700;
     mgr->cfg = P8ParticleConfig(D_01B0AAA0, 0);
-    func_01B03868(mgr, D_01B00040, D_01B05740, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05740, 0x40000);
 
     ctx = D_01B05190;
     rot = func_01B00EF8(0);
     for (i = 0; i < 2; i++, ctx++) {
-        func_01B03940(mgr, ctx, 0.35f, 0, 28, 0, 0);
+        particle_mgr_start(mgr, ctx, 0.35f, 0, 28, 0, 0);
         func_01B01020(0, &ctx->pos, 1);
         ctx->pos.x += op_random(2.0f);
         ctx->pos.y += op_random(4.0f);
@@ -78,7 +78,7 @@ int ovl_09243_0900(void)
         ctx->w114 += func_002EFD78() % 8;
     }
 
-    func_01B03940(mgr, ctx, 0.35f, 0, 28, 0, D_01B03EE0);
+    particle_mgr_start(mgr, ctx, 0.35f, 0, 28, 0, effect_apply_damage_all);
     func_01B01020(0, &ctx->pos, 1);
     ctx->fC4 = rot;
 
@@ -102,7 +102,7 @@ int ovl_09243_0900(void)
 void ovl_09243_0bd0(P8Task *a0)
 {
     int r = func_01B02AC0(&D_01B05168);
-    if (func_01B03A20(&D_01B05700, D_01B05744) == 1 && r == 1 && (D_01B05520.flags & P8_PATH_COMPLETE)) {
+    if (particle_mgr_update(&D_01B05700, D_01B05744) == 1 && r == 1 && (D_01B05520.flags & P8_PATH_COMPLETE)) {
         a0->arg.value = 3;
         a0->top->fn = D_01B008E0;
     }

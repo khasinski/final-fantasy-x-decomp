@@ -16,7 +16,7 @@ extern void func_01B00BA8(P8Task *);
 extern void func_01B00C28(P8Task *);
 extern void func_01B01248(P8PObj *);
 
-extern void func_01B04558(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern void func_01B01D10(int, void *, int);
 extern float func_01B01BE8(int);
 extern void func_01B05360(float *, float *, float *);
@@ -43,8 +43,8 @@ int func_01B00960(void)
 
     manager = &D_01B06320;
     manager->cfg = P8ParticleConfig(&D_01B0BCC0, 0);
-    func_01B04558(manager, D_01B00040, D_01B066F0, 0x40000);
-    func_01B04630(manager, &D_01B06360, 0, 0x1E, 0, 0, 0.055f);
+    particle_mgr_init(manager, D_01B00040, D_01B066F0, 0x40000);
+    particle_mgr_start(manager, &D_01B06360, 0, 0x1E, 0, 0, 0.055f);
     func_01B01D10(-1, D_01B06360.trans.f, 0);
     D_01B06360.rot.v.y = func_01B01BE8(-1);
     D_01B06360.on_tick = func_01B01248;

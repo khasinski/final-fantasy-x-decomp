@@ -12,7 +12,7 @@ extern const P8MotCmd D_01B00610[];
 extern void D_01B00DF8(P8Task *);
 extern void D_01B00E28(P8Task *);
 extern void D_01B00F08(P8CharacterPath *);
-extern u8 D_01B04468[];
+extern u8 effect_apply_damage_all[];
 extern P8Motion D_01B06338;
 extern P8CharacterPath D_01B06360;
 extern P8SoundFollower D_01B06420;
@@ -33,8 +33,8 @@ extern void func_01B02F90(int, P8Motion *, const P8MotCmd *);
 extern void func_01B03650(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03DF0(P8PppMgr *, void *, void *, int);
-extern void func_01B03EC8(P8PppMgr *, P8PObj *, int, float, int, int, void *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_start(P8PppMgr *, P8PObj *, int, float, int, int, void *);
 extern void func_01B04BF8(P8Vec *, P8Vec *, P8Vec *);
 extern float func_01B04DA0(P8Vec *, P8Vec *);
 extern void func_01B05900(P8CharacterPath *, int, P8Vec *, float, float, float, int);
@@ -60,7 +60,7 @@ int ovl_09398_0a90(void)
     D_01B06860 = heap;
     mgr = &D_01B06490;
     mgr->cfg = op_oef2_a_get(&D_01B0BF40, 8, 0);
-    func_01B03DF0(mgr, D_01B00040, D_01B06860, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B06860, 0x40000);
     func_01B015A8(-1, &v0, 0);
     func_01B01780(-1, &v1);
     v1.v.y = v0.v.y;
@@ -77,7 +77,7 @@ int ovl_09398_0a90(void)
     }
     D_01B06484 = 0;
     eff = &D_01B06730;
-    func_01B03EC8(mgr, eff, 2, 0.1f, 10, 0, D_01B04468);
+    particle_mgr_start(mgr, eff, 2, 0.1f, 10, 0, effect_apply_damage_all);
     func_01B015A8(0, &eff->trans, 0);
     eff->trans.v.y -= 15.0f;
     ang = v2.v.y + 3.1415927f;
@@ -91,7 +91,7 @@ int ovl_09398_0a90(void)
     func_01B03650(q, &D_01B0BF40, D_01B005F8);
     eff->attachment = q;
     eff = &D_01B06600;
-    func_01B03EC8(mgr, eff, 1, 0.15f, D_01B06480 + 4, 0, 0);
+    particle_mgr_start(mgr, eff, 1, 0.15f, D_01B06480 + 4, 0, 0);
     func_01B015A8(0, &eff->trans, 0);
     VEC_COPY(&eff->trans, &v1);
     {

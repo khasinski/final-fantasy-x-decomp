@@ -5,8 +5,8 @@ extern u8 D_01B0A860[];
 extern ParticleScene9607 *D_01B0A988;
 
 void effect_task_free(P8Task *a0);
-void func_01B06558(void *a0, void *a1);
-extern s32 func_01B060E8(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
+void particle_mgr_free(void *a0, void *a1);
+extern s32 particle_mgr_start(void *, ParticleModel *, int, int, int, ParticleModelUpdate, float);
 
 void func_01B02E48(void)
 {
@@ -16,8 +16,8 @@ void func_01B02E48(void)
         effect_task_free(s1->updateTask);
         s1->updateTask = 0;
     }
-    func_01B06558(D_01B0A860, &s1->sourceModel);
-    func_01B06558(D_01B0A860, &s1->model);
+    particle_mgr_free(D_01B0A860, &s1->sourceModel);
+    particle_mgr_free(D_01B0A860, &s1->model);
 }
 
 void func_01B02EA8(void)
@@ -25,7 +25,7 @@ void func_01B02EA8(void)
     ParticleScene9607 *s0 = D_01B0A988;
     ParticleModel *model = &s0->sourceModel;
 
-    func_01B060E8(D_01B0A860, model, 5, 0, 0, 0, 0.15f);
+    particle_mgr_start(D_01B0A860, model, 5, 0, 0, 0, 0.15f);
     {
         float *dst = model->position;
         float *src = s0->ground;

@@ -12,7 +12,7 @@ extern ScriptSlotCallback g_ovl_dat_0470[];
 extern P8SeqCmd g_ovl_dat_04c0[];
 extern P8MotCmd g_ovl_dat_04d8[];
 extern P8Targets g_ovl_dat_0528;
-extern void g_ovl_dat_4050(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 extern P8Motion g_ovl_50a8;
 extern P8Fade g_ovl_50d0[2];
 extern int g_ovl_513c;
@@ -36,9 +36,9 @@ extern void fn_ovl_2fa0(int);
 extern void fn_ovl_3218(P8SoundSequence *, void *, P8SeqCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void fn_ovl_39b8(P8PppMgr *, void *, void *, int);
-extern P8PObj *fn_ovl_3a90(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
-extern int fn_ovl_3b70(void *, void *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern int particle_mgr_update(void *, void *);
 extern void fn_ovl_4578(void *);
 extern void fn_ovl_4590(float, float);
 extern void fn_ovl_45b0(float, float);
@@ -61,7 +61,7 @@ int ovl_09457_0920(void)
     g_ovl_ptr_5150 = p + 0x140000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_39b8(mgr, g_ovl_dat_0040, g_ovl_ptr_64a0, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_64a0, 0x40000);
     fn_ovl_2560(order);
     ctx = g_ovl_ctx;
     f21 = fn_ovl_1048(-1);
@@ -76,12 +76,12 @@ int ovl_09457_0920(void)
 
         f20 = op_random_p(f20) * f20 + f20;
         if (fn_ovl_1ab0(id) == 0) {
-            fn_ovl_3a90(mgr, ctx, 0, delay, 20, g_ovl_dat_4050, f20);
+            particle_mgr_start(mgr, ctx, 0, delay, 20, particle_apply_damage, f20);
             fn_ovl_1170(id, &ctx->trans.v.x, 7);
             ctx->slotCallbacks = g_ovl_dat_0428;
             ctx->trans.v.y -= 0.5f;
         } else {
-            fn_ovl_3a90(mgr, ctx, 1, delay, 20, g_ovl_dat_4050, f20);
+            particle_mgr_start(mgr, ctx, 1, delay, 20, particle_apply_damage, f20);
             fn_ovl_1170(id, &ctx->trans.v.x, 5);
             ctx->slotCallbacks = g_ovl_dat_0470;
         }
@@ -112,7 +112,7 @@ void ovl_09457_0c10(P8Task *task)
 
     fn_ovl_45b0(0.0f, 0.3141592741012573f);
     fn_ovl_4578(g_ovl_ptr_5150);
-    if (fn_ovl_3b70(&g_ovl_mgr, g_ovl_ptr_64a4) == 1 && r == 1 && g_ovl_513c <= 0) {
+    if (particle_mgr_update(&g_ovl_mgr, g_ovl_ptr_64a4) == 1 && r == 1 && g_ovl_513c <= 0) {
         task->arg.value = 3;
         task->top->fn = fn_ovl_0900;
     }

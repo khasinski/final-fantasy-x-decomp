@@ -18,17 +18,17 @@ extern u8 D_01B00570[];
 extern const P8MotCmd D_01B00600[];
 extern const P8MotCmd D_01B00610[];
 extern P8Targets D_01B00658;
-extern void D_01B05000(P8PObj *);
+extern void particle_apply_damage(P8PObj *);
 
 int func_01B07940(EffectScript *);
 extern int func_01B03BC0(P8Motion *);
 void effect_task_free(P8Task *a0);
-int func_01B04B20(void *a0, void *a1);
+int particle_mgr_update(void *a0, void *a1);
 void func_01B02120(int a0, void *a1, int a2);
 float func_01B01FF8(int a0);
 void func_01B00B08(void);
 void *func_01B01F68(int a0);
-void func_01B04A40(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void func_01B041C8(void *a0, void *a1, void *a2);
 void func_01B07A40(ColorTrack *a0, int a1);
 extern void func_01B03B08(int, P8Motion *, const P8MotCmd *);
@@ -62,7 +62,7 @@ void func_01B01780(P8Task *task)
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B04B20(&D_01B080D8, D_01B0811C);
+        r = particle_mgr_update(&D_01B080D8, D_01B0811C);
     } else {
         r = 0;
     }
@@ -102,7 +102,7 @@ void func_01B018A0(void)
     u8 *attachment;
     ColorTrack *color;
 
-    func_01B04A40(&D_01B080D8, p, 4, 8, 0, 0, 0.05f);
+    particle_mgr_start(&D_01B080D8, p, 4, 8, 0, 0, 0.05f);
     {
         float *dst = p->trans.f;
         float *src = w->origin;
@@ -173,11 +173,11 @@ void func_01B01A70(void)
                 a2 = 3;
                 f0 = 0.09f;
             }
-            func_01B04A40(&D_01B080D8, object, a2, delay, 0, D_01B05000, f0);
+            particle_mgr_start(&D_01B080D8, object, a2, delay, 0, particle_apply_damage, f0);
             func_01B02120(id, object->trans.f, 6);
             object->trans.v.y -= 0.5f;
         } else {
-            func_01B04A40(&D_01B080D8, object, D_01B081B4 == 0, delay, 0, D_01B05000, 0.09f);
+            particle_mgr_start(&D_01B080D8, object, D_01B081B4 == 0, delay, 0, particle_apply_damage, 0.09f);
             func_01B02120(id, object->trans.f, 4);
         }
         object->rot.v.y = w->yaw;

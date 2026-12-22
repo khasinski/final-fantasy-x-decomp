@@ -3,7 +3,7 @@
 #include "vector_ops.h"
 #include "externs.h"
 
-extern s32 func_01B063E8(void *, void *, s32, s32, s32, s32, float);
+extern s32 particle_mgr_start(void *, void *, s32, s32, s32, s32, float);
 
 void func_01B02088(void)
 {
@@ -12,7 +12,7 @@ void func_01B02088(void)
     u8 *s2;
     u8 *s3;
 
-    func_01B063E8(D_01B0A508, s1, 10, 0, 0, 0, 0.015f);
+    particle_mgr_start(D_01B0A508, s1, 10, 0, 0, 0, 0.015f);
     s2 = s0 + 0x1C10;
     copy_vec(s0 + 0xCB0, s2);
     *(float *)(s1 + 0xC4) = *(float *)(s0 + 0x1F10);

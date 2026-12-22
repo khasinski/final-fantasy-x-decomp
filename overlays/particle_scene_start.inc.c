@@ -29,7 +29,7 @@ extern u8 *D_01B0A990;
 
 void op_oef2_set2(void *a0);
 void *op_oef2_a_get(struct Oef2Hdr *a0, int a1, int a2);
-void func_01B06010(P8PppMgr *a0, void *a1, void *a2, int a3);
+void particle_mgr_init(P8PppMgr *a0, void *a1, void *a2, int a3);
 void func_01B012B8(void);
 void func_01B01A90(void);
 void func_01B055F8(int a0);
@@ -55,7 +55,7 @@ int func_01B01058(void)
     D_01B0A988 = &arena->scene;
     manager = D_01B0A860;
     manager->cfg = op_oef2_a_get(&D_01B100E0, 8, 0);
-    func_01B06010(manager, D_01B00040, arena->heap, sizeof(arena->heap));
+    particle_mgr_init(manager, D_01B00040, arena->heap, sizeof(arena->heap));
     func_01B012B8();
     func_01B01A90();
     func_01B055F8(1);

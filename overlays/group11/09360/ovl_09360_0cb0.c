@@ -32,9 +32,9 @@ extern u8 *D_01B08644;
 extern u8 D_01B0DBB0[];
 
 extern void func_01B01658(int);
-extern void func_01B041F0(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern float func_01B01880(int);
-extern void func_01B042C8(void *, void *, float, int, int, int, void *);
+extern void particle_mgr_start(void *, void *, float, int, int, int, void *);
 extern void func_01B019A8(int, void *, int);
 extern void func_01B03A50(void *, void *, void *);
 extern void func_01B07B30(void *, int, int, float, float);
@@ -48,7 +48,7 @@ extern void func_01B07D68(void *, int);
 extern void func_01B05650(void);
 extern int func_01B07878(EffectScript *);
 extern int func_01B03448(P8Motion *);
-extern int func_01B043A8(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B010F0(P8Task *);
 extern void func_01B01250(void);
 extern void func_01B01270(void);
@@ -76,11 +76,11 @@ int func_01B00CB0(void)
 
     s1 = &D_01B083A0;
     s1->cfg = P8ParticleConfig(D_01B0DBB0, 0);
-    func_01B041F0(s1, D_01B00040, D_01B08640, 0x40000);
+    particle_mgr_init(s1, D_01B00040, D_01B08640, 0x40000);
 
     fs0 = func_01B01880(-1);
     s3 = &D_01B083E0[1];
-    func_01B042C8(s1, s3, 0.3f, 1, 0xB9, 0x78, func_01B01250);
+    particle_mgr_start(s1, s3, 0.3f, 1, 0xB9, 0x78, func_01B01250);
     func_01B019A8(-1, &s3->trans.v.x, 3);
     s3->trans.v.y -= 0.5f;
     s3->rot.v.y = fs0;
@@ -89,7 +89,7 @@ int func_01B00CB0(void)
     s3->attachment = p1;
 
     s3 = &D_01B083E0[0];
-    func_01B042C8(s1, s3, 0.5f, 0, 0x131, 0x3C, func_01B01270);
+    particle_mgr_start(s1, s3, 0.5f, 0, 0x131, 0x3C, func_01B01270);
     func_01B019A8(-1, &s3->trans.v.x, 0);
     {
         float f2 = fs0 + 3.1415927410125732f;
@@ -146,7 +146,7 @@ void func_01B01068(P8Task *a0)
 {
     Obj9360 *s0 = D_01B0839C;
 
-    if (func_01B043A8(&D_01B083A0, D_01B08644) == 1 && s0->w120 == 1 && s0->w124 == 1) {
+    if (particle_mgr_update(&D_01B083A0, D_01B08644) == 1 && s0->w120 == 1 && s0->w124 == 1) {
         a0->arg.value = 3;
         a0->top->fn = D_01B00C90;
     }

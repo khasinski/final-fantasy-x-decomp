@@ -45,8 +45,8 @@ extern void func_01B016C8(void);
 extern void func_01B083A0(void *, int, float);
 extern float func_01B05668(QVec *, QVec *);
 extern int func_01B027B0(int);
-extern void func_01B04D50(void);
-extern int func_01B04790(void *, void *, int, int, int, void *, float);
+extern void particle_apply_damage(void);
+extern int particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B01778(P8PObj *);
 extern s32 func_01B01C20(int);
 extern void func_01B03F18(void *, void *, void *);
@@ -104,7 +104,7 @@ void func_01B017B0(void)
         }
 
         rate = (op_random(0.3f) + 1.0f) * 0.036f;
-        func_01B04790(D_01B087A0, e2, mode, (int)(dist / 20.0f), 0, (void *)func_01B04D50, rate);
+        particle_mgr_start(D_01B087A0, e2, mode, (int)(dist / 20.0f), 0, (void *)particle_apply_damage, rate);
         e2->on_tick = func_01B01778;
         e2->param.chr = func_01B01C20(i);
         copy_q(&e2->trans, &v1);

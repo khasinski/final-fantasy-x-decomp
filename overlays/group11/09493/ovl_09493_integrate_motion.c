@@ -24,7 +24,7 @@ extern Cnt2258 D_01B00880;
 
 extern void func_01B03968(s32, s32);
 extern s32 func_01B024A8(s32);
-extern void func_01B03A58(s32, s32);
+extern void effect_apply_damage(s32, s32);
 
 extern void func_01B02828(int, float *);
 
@@ -94,7 +94,7 @@ void func_01B01C90(void) {
             if (m->remaining == 0) {
                 func_01B03968(i, 0);
                 func_01B02828(i, it->motion.translated);
-                func_01B03A58(func_01B024A8(i), 0);
+                effect_apply_damage(func_01B024A8(i), 0);
             }
         }
     }

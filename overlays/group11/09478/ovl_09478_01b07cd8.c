@@ -18,7 +18,7 @@ extern void func_01B07A08(int idx, int a1, float f);
 extern void *func_01B08B20(int idx);
 extern void *func_01B08BB8(int idx);
 extern void func_01B09798(int idx, int a1);
-extern void func_01B0A0D0(void *p, int a1);
+extern void effect_apply_damage(void *p, int a1);
 extern void effect_task_free(P8Task *arg0);
 extern void func_01B0C5E8(float m[4][4], float *rot);
 
@@ -62,7 +62,7 @@ void func_01B07CD8(P8Task *arg0) {
                 item->delay--;
                 if (item->delay == 0) {
                     func_01B09798(i, -1);
-                    func_01B0A0D0(func_01B08B20(i), 0);
+                    effect_apply_damage(func_01B08B20(i), 0);
                 }
             }
             continue;
@@ -71,7 +71,7 @@ void func_01B07CD8(P8Task *arg0) {
         if (item->delay > 0) {
             item->delay--;
             if (item->delay == 0) {
-                func_01B0A0D0(func_01B08B20(i), 0);
+                effect_apply_damage(func_01B08B20(i), 0);
             }
         } else {
             wrap_add(&item->rot[0], item->drot[0]);

@@ -15,8 +15,8 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 extern P8SoundFollower g_ovl_obj;
 
-extern void fn_ovl_35f0(void *, void *, void *, int);
-extern void fn_ovl_36c8(void *, void *, int, int, float, int, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_0da8(int, void *, int);
 extern float fn_ovl_0c80(int);
 extern void fn_ovl_4a50(P8SoundFollower *, void *, void *, int);
@@ -37,14 +37,14 @@ int ovl_09516_07b8(void)
     g_ovl_ptr_4ef4 = p + 0x40000;
     mgr = &g_ovl_mgr;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_35f0(mgr, g_ovl_dat_0040, g_ovl_ptr_4ef0, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4ef0, 0x40000);
     ctx = g_ovl_ctx;
-    fn_ovl_36c8(mgr, ctx, 0, 100, 0.6f, 0, 0);
+    particle_mgr_start(mgr, ctx, 0, 100, 0.6f, 0, 0);
     fn_ovl_0da8(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = fn_ovl_0c80(-1);
     ctx->trans.v.y -= 0.5f;
     ctx++;
-    fn_ovl_36c8(mgr, ctx, 1, 75, 0.6f, 0, 0);
+    particle_mgr_start(mgr, ctx, 1, 75, 0.6f, 0, 0);
     fn_ovl_0da8(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = fn_ovl_0c80(-1);
     ctx->trans.v.y -= 0.5f;

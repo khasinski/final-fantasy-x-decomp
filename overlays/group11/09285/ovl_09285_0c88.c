@@ -16,7 +16,7 @@ extern u8 g_ovl_mgr[];
 extern void fn_ovl_0d98(int, void *);
 extern void sceVu0InterVectorXYZ(void *, void *, void *, float);
 extern float fn_ovl_4588(float, float, float, float);
-extern void fn_ovl_3f10(void *, void *);
+extern void particle_mgr_free(void *, void *);
 extern void effect_task_free(void *);
 
 void ovl_09285_0c88(void *task)
@@ -36,7 +36,7 @@ void ovl_09285_0c88(void *task)
     ctx->trans.v.y -= fn_ovl_4588(0.0f, 30.0f, 0.0f, arc->t);
     arc->t += 0.05f;
     if (arc->t >= 1.0f) {
-        fn_ovl_3f10(g_ovl_mgr, ctx);
+        particle_mgr_free(g_ovl_mgr, ctx);
         effect_task_free(task);
     }
 }

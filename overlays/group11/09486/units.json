@@ -13,7 +13,7 @@
     "discovered_code_bytes": 140,
     "syms": {
       "fn_ovl_2d60": "0x01B02D60",
-      "fn_ovl_3cc0": "0x01B03CC0",
+      "particle_mgr_update": "0x01B03CC0",
       "fn_ovl_next": "0x01B00AF8",
       "g_ovl_cnt": "0x01B07044",
       "g_ovl_dat_a": "0x01B04958",
@@ -30,7 +30,7 @@
         "text_end": "0x01B00EFC",
         "syms": {
           "fn_ovl_2d60": "0x01B02D60",
-          "fn_ovl_3cc0": "0x01B03CC0",
+          "particle_mgr_update": "0x01B03CC0",
           "fn_ovl_next": "0x01B00AF8",
           "g_ovl_cnt": "0x01B07044",
           "g_ovl_dat_a": "0x01B04958",
@@ -44,7 +44,7 @@
         "text_end": "0x01B00DAC",
         "syms": {
           "fn_ovl_2d60": "0x01B02C10",
-          "fn_ovl_3cc0": "0x01B03B70",
+          "particle_mgr_update": "0x01B03B70",
           "fn_ovl_next": "0x01B009E0",
           "g_ovl_cnt": "0x01B05BF4",
           "g_ovl_dat_a": "0x01B04808",
@@ -58,7 +58,7 @@
         "text_end": "0x01B00D3C",
         "syms": {
           "fn_ovl_2d60": "0x01B02BA0",
-          "fn_ovl_3cc0": "0x01B03B00",
+          "particle_mgr_update": "0x01B03B00",
           "fn_ovl_next": "0x01B009D0",
           "g_ovl_cnt": "0x01B04CF4",
           "g_ovl_dat_a": "0x01B04908",
@@ -72,7 +72,7 @@
         "text_end": "0x01B00C3C",
         "syms": {
           "fn_ovl_2d60": "0x01B02AA0",
-          "fn_ovl_3cc0": "0x01B03A00",
+          "particle_mgr_update": "0x01B03A00",
           "fn_ovl_next": "0x01B00A00",
           "g_ovl_cnt": "0x01B05314",
           "g_ovl_dat_a": "0x01B05098",
@@ -1618,7 +1618,7 @@
       "D_01B006D0": "0x01B006D0",
       "D_01B00824": "0x01B00824",
       "D_01B00E70": "0x01B00E70",
-      "D_01B04180": "0x01B04180",
+      "effect_apply_damage_all": "0x01B04180",
       "D_01B04958": "0x01B04958",
       "D_01B04980": "0x01B04980",
       "D_01B04A00": "0x01B04A00",
@@ -1639,8 +1639,8 @@
       "func_01B03368": "0x01B03368",
       "effect_task_alloc": "0x01B03880",
       "effect_task_enqueue": "0x01B03A48",
-      "func_01B03B08": "0x01B03B08",
-      "func_01B03BE0": "0x01B03BE0",
+      "particle_mgr_init": "0x01B03B08",
+      "particle_mgr_start": "0x01B03BE0",
       "func_01B04710": "0x01B04710"
     },
     "cflags": [

@@ -5,7 +5,7 @@
 extern u8 D_01B00040[];
 extern u8 D_01B004F0[];
 extern const P8MotCmd D_01B00508[];
-extern u8 D_01B042F0[];
+extern u8 effect_apply_damage_all[];
 extern P8CharacterPath D_01B06450;
 extern ColorTrack D_01B06510;
 extern u8 D_01B065B0[];
@@ -31,8 +31,8 @@ extern void func_01B03260(s32);
 extern void func_01B034D8(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03C78(void *, void *, void *, s32);
-extern void func_01B03D50(void *, void *, s32, s32, float, s32, void *);
+extern void particle_mgr_init(void *, void *, void *, s32);
+extern void particle_mgr_start(void *, void *, s32, s32, float, s32, void *);
 extern void func_01B04A80(float *, float *, float *);
 extern void func_01B04B88(float *, float *, float *);
 extern float func_01B04C28(float *, float *);
@@ -60,7 +60,7 @@ s32 func_01B00980(void) {
     s6638 = &D_01B06638;
 
     s6638->cfg = P8ParticleConfig(D_01B0C420, 0);
-    func_01B03C78(s6638, D_01B00040, D_01B067B0, 0x40000);
+    particle_mgr_init(s6638, D_01B00040, D_01B067B0, 0x40000);
 
     func_01B01430(-1, vec0, 0);
     {
@@ -75,7 +75,7 @@ s32 func_01B00980(void) {
         func_01B04B88(vec2, pvec1, vec3);
 
         n = (s32)(func_01B04C28(vec0, pvec1) / 3.0f);
-        func_01B03D50(s6638, &D_01B06680, 0, n + 3, 0.07f, 2, D_01B042F0);
+        particle_mgr_start(s6638, &D_01B06680, 0, n + 3, 0.07f, 2, effect_apply_damage_all);
         func_01B01430(-1, &D_01B06680.trans.v.x, 3);
         D_01B06680.rot.v.y = func_01B01308(-1);
         D_01B06680.trans.v.y -= 20.0f;

@@ -9,11 +9,11 @@ extern ParticleScene9351 *D_01B0E828;
 extern u8 D_01B0D6B8[];
 extern void D_01B02788(ParticleModel *);
 
-extern void func_01B08B18(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
+extern void particle_mgr_start(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, float f0);
 extern float func_01B09638(float a0, float a1, float a2, float a3, float a4);
-extern void func_01B08F88(void *a0, void *a1);
+extern void particle_mgr_free(void *a0, void *a1);
 extern AnimatedParticleSlot *func_01B0CD08(void);
-extern ShapeAnimation **func_01B090A8(void *a0, s32 a1);
+extern ShapeAnimation **particle_mgr_get_shape_anim(void *a0, s32 a1);
 extern void func_01B09EE0(ShapePlayer *, ShapeAnimation *);
 extern void effect_task_free(P8Task *a0);
 
@@ -22,12 +22,12 @@ void func_01B027A0(void)
     ParticleScene9351 *g = D_01B0E828;
     ParticleModel *it = &g->items[8];
 
-    func_01B08B18(D_01B0D6B8, it, 11, 0, 0, 0, 0.05f);
+    particle_mgr_start(D_01B0D6B8, it, 11, 0, 0, 0, 0.05f);
     it->arg.value = 0x11;
     it->update = D_01B02788;
 
     it = &g->items[9];
-    func_01B08B18(D_01B0D6B8, it, 11, 0, 0, 0, 0.05f);
+    particle_mgr_start(D_01B0D6B8, it, 11, 0, 0, 0, 0.05f);
     BindSecondBeamModel(it, D_01B02788);
 }
 
@@ -50,7 +50,7 @@ void func_01B02860(P8Task *a0)
         v00[3] = 1.0f;
         COPY_VEC(beam->model.position, v00);
         if (beam->remaining == 0) {
-            func_01B08F88(D_01B0D6B8, beam);
+            particle_mgr_free(D_01B0D6B8, beam);
             done = 1;
         } else {
             beam->remaining--;
@@ -61,7 +61,7 @@ void func_01B02860(P8Task *a0)
             if (p == 0) {
                 break;
             }
-            func_01B09EE0(&p->animation, *func_01B090A8(D_01B0D6B8, 0));
+            func_01B09EE0(&p->animation, *particle_mgr_get_shape_anim(D_01B0D6B8, 0));
             COPY_VEC(p->pos, v00);
             p->pos[0] += op_random(8.0f);
             p->pos[1] += op_random(8.0f);

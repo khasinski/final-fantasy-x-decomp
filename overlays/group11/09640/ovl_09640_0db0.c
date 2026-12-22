@@ -61,8 +61,8 @@ extern void func_01B035F8(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_free(void *);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B04010(P8PppMgr *, void *, void *, int);
-extern int func_01B041C8(P8PppMgr *, void *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern int particle_mgr_update(P8PppMgr *, void *);
 extern void func_01B04F20(Vec4 *, Vec4 *, Vec4 *);
 extern void func_01B05470(void);
 extern void func_01B05B20(int);
@@ -88,7 +88,7 @@ int ovl_09640_0db0(void)
     D_01B08944 = heap + 0x160000;
     D_01B08940 = (Work09640_09640_0db0 *)(heap + 0x1C0000);
     mgr->cfg = op_oef2_a_get(&D_01B0E0A0, 8, 0);
-    func_01B04010(mgr, D_01B00040, heap + 0x60000, 0x20000);
+    particle_mgr_init(mgr, D_01B00040, heap + 0x60000, 0x20000);
     ovl_09640_1008();
     ovl_09640_1180();
     func_01B07678(&D_01B08840, D_01B005B8);
@@ -129,7 +129,7 @@ void ovl_09640_0fa0(P8Task *task)
 {
     Work09640_09640_0db0 *s0 = D_01B08940;
 
-    if (func_01B041C8(&D_01B087F8, D_01B0883C) == 1 && s0->w74C == 1) {
+    if (particle_mgr_update(&D_01B087F8, D_01B0883C) == 1 && s0->w74C == 1) {
         MsEffectTerminate(D_01B087F0);
     }
 }

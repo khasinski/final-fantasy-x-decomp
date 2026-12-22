@@ -51,9 +51,9 @@ extern void func_01B03240(int);
 extern void func_01B033D8(void *, int, int, int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B03C58(void *, void *, void *, int);
-extern int func_01B03D30(void *, void *, float, int, int, int, void *);
-extern int func_01B03E10(void *, void *);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern int particle_mgr_start(void *, void *, float, int, int, int, void *);
+extern int particle_mgr_update(void *, void *);
 extern void func_01B04860(P8Fade *, float, float, int, int);
 
 extern void func_01B00F68(P8Task *);
@@ -79,29 +79,29 @@ int ovl_09520_0bf8(void)
     res = D_01B0A2D0;
     mgr = &D_01B04B58;
     mgr->cfg = P8ParticleConfig(res, 0);
-    func_01B03C58(mgr, D_01B00040, D_01B05060, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05060, 0x40000);
     func_01B01410(-1, &pos, 0);
     f20 = func_01B012E8(-1);
 
     ctx = &D_01B04BA0[2];
-    func_01B03D30(mgr, ctx, 0.4f, 2, 0, 0, 0);
+    particle_mgr_start(mgr, ctx, 0.4f, 2, 0, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
     ctx->fE8 = -14.0f;
 
     ctx = &D_01B04BA0[0];
-    func_01B03D30(mgr, ctx, 0.4f, 0, 30, 0, 0);
+    particle_mgr_start(mgr, ctx, 0.4f, 0, 30, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
 
     ctx = &D_01B04BA0[3];
-    func_01B03D30(mgr, ctx, 1.5f, 3, 150, 0, 0);
+    particle_mgr_start(mgr, ctx, 1.5f, 3, 150, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
     ctx->pos.y += 40.0f;
 
     ctx = &D_01B04BA0[1];
-    func_01B03D30(mgr, ctx, 0.6f, 1, 300, 0, 0);
+    particle_mgr_start(mgr, ctx, 0.6f, 1, 300, 0, 0);
     MMI_COPY_VEC_A3(&ctx->pos, &pos);
     ctx->fC4 = f20;
 
@@ -124,7 +124,7 @@ int ovl_09520_0bf8(void)
 void ovl_09520_0ed8(P8Task *a0)
 {
     int r = func_01B02EB0(&D_01B04AA8);
-    if (func_01B03E10(&D_01B04B58, D_01B05064) == 1 && r == 1) {
+    if (particle_mgr_update(&D_01B04B58, D_01B05064) == 1 && r == 1) {
         Ch_ClutDispose(func_01B01258(-1));
         a0->arg.value = 3;
         a0->top->fn = D_01B00BD8;

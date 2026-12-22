@@ -1,7 +1,7 @@
 #define PARTICLE_SCENE ParticleScene9607
 #define EFFECT D_01B0A988
 #define RESOURCES D_01B0A860
-#define GET_ANIMATION func_01B06678
+#define GET_ANIMATION particle_mgr_get_shape_anim
 #define GET_HEIGHT func_01B03C18
 #define SCALE_MATRIX func_01B07098
 #define ALLOC_SLOT func_01B09EB8

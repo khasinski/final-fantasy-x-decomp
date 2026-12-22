@@ -40,14 +40,14 @@ typedef struct {
 extern Work9434_09434 *g_work;
 extern u8 g_6a8[];
 extern u8 g_6c0[];
-extern u8 g_4778[];
+extern u8 effect_apply_damage_all[];
 
 extern void *ovl_get_se(int);
 extern void ovl_1d58(int, int, int, void *);
 extern void ovl_1e78(int, int, void *);
 extern float ovl_get_dist(int);
 extern void ovl_cam_set(void *, void *, void *);
-extern void ovl_spawn(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern int ovl_23b0(int, int);
 extern float ovl_50f0(void *, void *);
 extern void ovl_fade(void *, int, int, float, float);
@@ -100,7 +100,7 @@ void ovl_09434_0fb0(void)
         int k = 28;
         for (i = 0; i < 4; i++, obj++, k += 2) {
             float spd = (op_random(0.2f) + 1.0f) * 0.075f;
-            ovl_spawn(g_mgr, obj, 2, k, 0, 0, spd);
+            particle_mgr_start(g_mgr, obj, 2, k, 0, 0, spd);
             obj->f104 = (void *)ovl_09434_0f28;
             obj->f126 = 2;
         }
@@ -161,7 +161,7 @@ void ovl_09434_1360(void)
         tbl = g_6c0;
     }
     obj = &w->objs[idx];
-    ovl_spawn(g_mgr, obj, idx, 0, 2, g_4778, 0.15f);
+    particle_mgr_start(g_mgr, obj, idx, 0, 2, effect_apply_damage_all, 0.15f);
     ovl_get_pos(0, obj->posd0, 6);
     obj->fc4 = w->fc94;
     if (MsGetBattleScene() == 0x018B0046) {

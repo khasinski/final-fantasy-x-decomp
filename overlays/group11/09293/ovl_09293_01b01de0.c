@@ -45,7 +45,7 @@ void func_01B04070(void *a0);
 void func_01B04150(int a0, int a1, int a2);
 extern int func_01B04260(P8Motion *);
 void effect_task_free(void);
-int func_01B051C0(void *a0, int a1);
+int particle_mgr_update(void *a0, int a1);
 float func_01B05BC8(float a0, float a1, float a2, float a3);
 void func_01B064A8(ShapeParticle *a0, void *a1);
 ShapeParticle *func_01B06BB0(void);
@@ -62,7 +62,7 @@ void func_01B01DE0(P8Task *a0)
 
     s0 = func_01B04260(&D_01B074D8);
     s1 = func_01B02210();
-    v1 = func_01B051C0(D_01B08190, D_01B081D4);
+    v1 = particle_mgr_update(D_01B08190, D_01B081D4);
     if (v1 == 1 && s0 == 1 && s1 == 1) {
         func_01B03858(-1, 0);
         func_01B04150(-1, -1, -1);

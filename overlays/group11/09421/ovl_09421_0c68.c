@@ -8,14 +8,14 @@ extern void *g_ovl_ptr_62d4;
 
 extern void fn_ovl_0930(P8Task *);
 extern int fn_ovl_2fb8(P8Motion *);
-extern int fn_ovl_3f18(void *, void *);
+extern int particle_mgr_update(void *, void *);
 extern int fn_ovl_5108(void);
 
 void ovl_09421_0c68(P8Task *task)
 {
     int r = fn_ovl_2fb8(&g_ovl_5578);
 
-    if (fn_ovl_3f18(g_ovl_mgr, g_ovl_ptr_62d4) == 1 && fn_ovl_5108() == 0 && r == 1) {
+    if (particle_mgr_update(g_ovl_mgr, g_ovl_ptr_62d4) == 1 && fn_ovl_5108() == 0 && r == 1) {
         task->arg.value = 3;
         task->top->fn = fn_ovl_0930;
     }

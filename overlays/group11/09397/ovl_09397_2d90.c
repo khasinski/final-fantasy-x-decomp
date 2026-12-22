@@ -67,7 +67,7 @@ typedef struct {
 extern Obj9397_D *D_01B09E00;
 extern void func_01B02D48(Slot9397_D *);
 
-extern void func_01B05FF0(void *, void *, int, int, int, void *, float);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
 extern void func_01B09160(ParticleShake *, int);
 extern float func_01B06AD8(float, float, float, float);
 extern void func_01B03C20(int, void *);
@@ -80,7 +80,7 @@ extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 extern void func_01B09988(void *, int, void *, int);
 extern void func_01B099B8(void *, int, void *, int);
-extern void func_01B06460(void *, void *);
+extern void particle_mgr_free(void *, void *);
 
 void func_01B02D90(Slot9397_D *a0)
 {
@@ -93,7 +93,7 @@ void func_01B02DA8(void)
     Obj9397_D *s0 = D_01B09E00;
     ColorTrack *v0;
 
-    func_01B05FF0(D_01B09D38, &s0->slot0, 0, 0, 500, func_01B02D90, 0.3f);
+    particle_mgr_start(D_01B09D38, &s0->slot0, 0, 0, 500, func_01B02D90, 0.3f);
     P8CopyTaskVector(&s0->slot0.fD0, &s0->qE50);
     s0->slot0.fD4 -= 20.0f;
     s0->slot0.fC4 = s0->fE44;
@@ -233,7 +233,7 @@ void func_01B032C0(void)
 {
     Obj9397_D *s0 = D_01B09E00;
 
-    func_01B06460(D_01B09D38, &s0->slot0);
+    particle_mgr_free(D_01B09D38, &s0->slot0);
     if (s0->p1440 != 0) {
         effect_task_free(s0->p1440);
         s0->p1440 = 0;

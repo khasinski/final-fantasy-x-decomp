@@ -12,7 +12,7 @@ void func_01B054F0(void *a0, int a1);
 void func_01B04478(int a0, int a1);
 void func_01B04670(int a0);
 void func_01B07C48(void);
-void func_01B065A0(void *a0);
+void particle_mgr_free_all(void *a0);
 void func_0029A890(void);
 
 void func_01B02160(void)
@@ -30,6 +30,6 @@ void func_01B02160(void)
     Sg_SetFocus(0, 0);
     Sg_SetFocus(1, 0);
     func_01B07C48();
-    func_01B065A0(D_01B0A2F8);
+    particle_mgr_free_all(D_01B0A2F8);
     func_0029A890();
 }

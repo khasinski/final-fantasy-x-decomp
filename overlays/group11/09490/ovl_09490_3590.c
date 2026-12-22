@@ -2,7 +2,7 @@
 #include "vu0.h"
 
 #include "ovl_resident.h"
-extern void D_01B07958(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
 extern float func_01B04EA0(s32);
 extern void func_01B05098(float *);
@@ -39,17 +39,17 @@ void func_01B03590(P8Task *arg0) {
         P8PObj *sub;
         if (item->target == 0) {
             id = 0x1A;
-            cb = &D_01B07958;
+            cb = &effect_apply_damage_all;
         } else {
             id = 4;
             cb = 0;
         }
         sub = &item->impact;
-        func_01B07360(&D_01B0B2D0, sub, id, 0, 0, cb, 0.4f);
+        particle_mgr_start(&D_01B0B2D0, sub, id, 0, 0, cb, 0.4f);
         MMI_COPY_VEC_A3(item->impact.trans.f, item->end);
         sub->rot.v.y = work->yaw;
         sub->trans.f[1] -= 0.5f;
-        func_01B07828(&D_01B0B2D0, &item->moving);
+        particle_mgr_free(&D_01B0B2D0, &item->moving);
         blk->completed++;
         effect_task_free(arg0);
     }
@@ -115,7 +115,7 @@ void func_01B03758(void) {
             item->remaining += 2;
         }
         item->duration = item->remaining;
-        func_01B07360(&D_01B0B2D0, &item->moving, 3, 0, 0, 0, 0.08f);
+        particle_mgr_start(&D_01B0B2D0, &item->moving, 3, 0, 0, 0, 0.08f);
         {
             float *c0 = item->moving.rot.f;
             MMI_COPY_VEC_A3(c0, item->angles);
@@ -128,6 +128,6 @@ void func_01B03758(void) {
 
     blk->completed = 0;
     blk->count = 3;
-    func_01B07828(&D_01B0B2D0, source);
+    particle_mgr_free(&D_01B0B2D0, source);
     func_01B03E48();
 }

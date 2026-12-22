@@ -8,7 +8,7 @@ static inline void copy_vec(void *dst, void *src) {
 extern MeshEffect09206 *D_01B0C888;
 extern P8PppMgr D_01B0C700;
 
-extern P8PObj *func_01B07E80(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B067D0(s32, void *);
 extern void func_01B06D50(s32, void *, void *);
 
@@ -17,7 +17,7 @@ void func_01B03F70(void) {
     P8PObj *obj = &s->objects[2];
     P8Vec *p8d0;
 
-    func_01B07E80(&D_01B0C700, obj, 2, 0, 0, 0, 0.2f);
+    particle_mgr_start(&D_01B0C700, obj, 2, 0, 0, 0, 0.2f);
     copy_vec(obj->trans.f, s->restorePosition.f);
     obj->rot.v.y = s->heading;
     obj->trans.v.y -= 120.0f;

@@ -19,12 +19,12 @@ extern P8Motion D_01B07B48;
 int func_01B07388(EffectScript *);
 extern int func_01B03608(P8Motion *);
 void effect_task_free(void *a0);
-int func_01B04568(void *a0, void *a1);
+int particle_mgr_update(void *a0, void *a1);
 float func_01B01A40(int a0);
 void func_01B01B68(int a0, void *a1, int a2);
-u8 *func_01B04A08(void *a0, int a1);
+u8 *particle_mgr_get_resource(void *a0, int a1);
 void op_md_tex0_reset(int a0, u64 a1);
-void func_01B04488(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
+void particle_mgr_start(void *a0, void *a1, int a2, int a3, int a4, void *a5, float f0);
 void func_01B02008(int a0, int a1, void *a2, void *a3);
 float MsCameraGetScrDpt(void);
 void func_01B03238(void *a0, void *a1);
@@ -48,7 +48,7 @@ void func_01B00C58(void *a0)
 void func_01B00CE8(void)
 {
     u8 *w = D_01B07B68;
-    int r = func_01B04568(D_01B07AA0, D_01B07AE4);
+    int r = particle_mgr_update(D_01B07AA0, D_01B07AE4);
 
     if (r == 1 && *(int *)(w + 0xC00) == 1) {
         MsEffectTerminate(D_01B07A98);
@@ -73,7 +73,7 @@ void func_01B00DB0(void)
     int i;
 
     for (i = 3; i < 0x36; i++) {
-        u8 *p = func_01B04A08(D_01B07AA0, i);
+        u8 *p = particle_mgr_get_resource(D_01B07AA0, i);
         op_md_tex0_reset(*(int *)(p + 0x1C), 0x000664A21A00ULL);
     }
 }
@@ -88,12 +88,12 @@ void func_01B00E20(void)
     u8 *s0 = D_01B07AA0;
     u8 *s2 = w + 0x720;
 
-    func_01B04488(s0, s2, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(s0, s2, 0, 0, 0, 0, 0.35f);
     func_01B02008(-1, 0x17, 0, w + 0x7F0);
     *(float *)(s2 + 0xC4) = *(float *)(w + 0x984);
 
     s2 = w + 0x850;
-    func_01B04488(s0, s2, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(s0, s2, 0, 0, 0, 0, 0.35f);
     func_01B02008(-1, 0x1A, 0, w + 0x920);
     *(float *)(s2 + 0xC4) = *(float *)(w + 0x984);
 }

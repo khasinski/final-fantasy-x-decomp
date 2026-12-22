@@ -47,9 +47,9 @@ extern void func_01B03D60(int, P8Motion *, const P8MotCmd *);
 extern void func_01B04420(void *, void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B04BC0(void *, void *, void *, int);
-extern void func_01B04C98(void *, void *, int, int, int, void *, float);
-extern void func_01B05238(void);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern void particle_mgr_start(void *, void *, int, int, int, void *, float);
+extern void effect_apply_damage_all(void);
 extern void func_01B05AD0(float *, float *, float *);
 extern void func_01B066D0(void *, int);
 extern void func_01B06B28(BlurTrack *, int);
@@ -84,9 +84,9 @@ int func_01B01278(void)
 
     w7170 = &D_01B07170;
     w7170->cfg = P8ParticleConfig(&D_01B0CBD0, 0);
-    func_01B04BC0(w7170, D_01B00040, D_01B072E0, 0x40000);
+    particle_mgr_init(w7170, D_01B00040, D_01B072E0, 0x40000);
     w = &D_01B071B0;
-    func_01B04C98(w7170, w, 0, 0x76, 0x25, func_01B05238, 0.2f);
+    particle_mgr_start(w7170, w, 0, 0x76, 0x25, effect_apply_damage_all, 0.2f);
 
     func_01B02378(-1, w->trans.f, 0);
     w->rot.f[0] = 0.5235988f;

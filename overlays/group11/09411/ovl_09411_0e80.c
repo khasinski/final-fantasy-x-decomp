@@ -22,7 +22,7 @@ void ovl_09411_0e80(void)
 {
     EffSlot_09411_0e80 *s = &g_slot_7a30;
 
-    func_01B03F08(g_mgr_7f50, s, 0, 0, 0, 0, 0.1f);
+    particle_mgr_start(g_mgr_7f50, s, 0, 0, 0, 0, 0.1f);
     func_01B015E8(-1, s->posD0, 3);
     s->posD0[1] -= 0.5f;
     s->fC4 = func_01B014C0(-1);

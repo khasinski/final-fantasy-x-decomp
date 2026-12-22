@@ -11,9 +11,9 @@ extern u8 D_01B00440[];
 extern int D_01B09070;
 extern void D_01B01D98(P8Task *);
 
-void func_01B05068(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+void particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 void func_01B047F0(void *a0, void *a1, void *a2);
-void func_01B03AA8(int a0, int a1);
+void effect_apply_damage(int a0, int a1);
 void func_01B034B0(int a0, int a1);
 void func_01B039B8(int a0, void *a1);
 float func_01B02620(int a0);
@@ -33,7 +33,7 @@ void func_01B01F80(void)
     u8 *attachment;
     ColorTrack *color;
 
-    func_01B05068(&D_01B08F90, &w->object, 0, 0, 0, 0, 0.35f);
+    particle_mgr_start(&D_01B08F90, &w->object, 0, 0, 0, 0, 0.35f);
     {
         float *dst = w->object.trans.f;
         float *src = w->target;
@@ -52,7 +52,7 @@ void func_01B01F80(void)
     attachment = w->attachment;
     func_01B047F0(attachment, D_01B0F660, D_01B00440);
     w->object.attachment = attachment;
-    func_01B03AA8(-5, 0);
+    effect_apply_damage(-5, 0);
     if (D_01B09070 == 1) {
         float rot[4];
         float ofs[4];

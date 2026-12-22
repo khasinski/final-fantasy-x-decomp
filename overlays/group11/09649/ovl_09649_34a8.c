@@ -3,7 +3,7 @@
 extern u8 D_01B0B130[];
 extern ParticleScene9649 *D_01B0B1F8;
 extern void effect_task_free(P8Task *);
-extern void func_01B06E28(void *, void *);
+extern void particle_mgr_free(void *, void *);
 
 void func_01B034A8(void)
 {
@@ -12,5 +12,5 @@ void func_01B034A8(void)
         effect_task_free(w->updateTask);
         w->updateTask = 0;
     }
-    func_01B06E28(D_01B0B130, &w->model);
+    particle_mgr_free(D_01B0B130, &w->model);
 }

@@ -18,7 +18,7 @@ extern void func_01B00F90(void);
 extern void func_01B04528(int);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B04F40(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void func_01B085A8(EffectScript *, EffectScriptWord *);
 
 #define SHARED_FN ovl_09493_0d68
@@ -29,7 +29,7 @@ extern void func_01B085A8(EffectScript *, EffectScriptWord *);
 #define SHARED_S5 D_01B08E2C
 #define SHARED_S6 D_01B08E28
 #define SHARED_S7 D_01B0F3A0
-#define SHARED_S8 func_01B04F40
+#define SHARED_S8 particle_mgr_init
 #define SHARED_S9 func_01B00F90
 #define SHARED_S10 func_01B085A8
 #define SHARED_S11 D_01B08DA8

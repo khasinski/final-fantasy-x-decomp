@@ -20,7 +20,7 @@ extern u8 D_01B00428[];
 void func_01B063F0(void);
 int func_01B08618(EffectScript *);
 extern int func_01B041E8(P8Motion *);
-int func_01B05148(P8PppMgr *a0, void *a1);
+int particle_mgr_update(P8PppMgr *a0, void *a1);
 void func_01B02748(int a0, void *a1, int a2);
 float func_01B02620(int a0);
 float func_01B02AB8(int a0);
@@ -30,7 +30,7 @@ void *func_01B02590(int a0);
 void func_01B02878(int a0, void *a1);
 float func_01B05F80(void *a0, void *a1);
 void func_01B08E20(SceneEffect *a0, void *a1, void *a2, int a3);
-ShapeAnimation **func_01B055F8(P8PppMgr *a0, int a1);
+ShapeAnimation **particle_mgr_get_shape_anim(P8PppMgr *a0, int a1);
 AnimatedParticleSlot *func_01B08920(void);
 void func_01B06430(ShapePlayer *, ShapeAnimation *);
 float func_01B05BE0(float f0, float f1, float f2, float f3, float f4, float f5);
@@ -61,7 +61,7 @@ void func_01B016F0(P8Task *task)
     int r;
 
     if (Sg_GetPause() == 0) {
-        r = func_01B05148(&D_01B08F90, D_01B08FD4);
+        r = particle_mgr_update(&D_01B08F90, D_01B08FD4);
     } else {
         r = 0;
     }
@@ -155,7 +155,7 @@ void func_01B019B8(void)
 
     func_01B02748(-1, pos, 3);
     pos[1] -= 2.0f;
-    animation = *func_01B055F8(&D_01B08F90, 4);
+    animation = *particle_mgr_get_shape_anim(&D_01B08F90, 4);
     for (i = 0; i < 2; i++) {
         slot = func_01B08920();
         if (slot == 0) {

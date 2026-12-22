@@ -56,8 +56,8 @@ extern void func_01B018B0(int, Vec4 *, int);
 extern void func_01B03298(int, P8Motion *, const P8MotCmd *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
-extern void func_01B040F8(P8PppMgr *, void *, void *, int);
-extern void func_01B041D0(P8PppMgr *, ObjEff *, int, float, int, int, void *);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_start(P8PppMgr *, ObjEff *, int, float, int, int, void *);
 extern void func_01B05558(P8SoundFollower *, void *, void *, int);
 
 int ovl_09319_0b50(void)
@@ -78,11 +78,11 @@ int ovl_09319_0b50(void)
     D_01B056F0 = heap + 0x190000;
     D_01B056EC = (Work09319_09319_0b50 *)(heap + 0x194000);
     mgr->cfg = op_oef2_a_get(&D_01B0B310, 8, 0);
-    func_01B040F8(mgr, D_01B00040, D_01B05C00, 0x40000);
+    particle_mgr_init(mgr, D_01B00040, D_01B05C00, 0x40000);
     w = D_01B056EC;
     ang = func_01B01788(-1);
     eff = &D_01B059A0;
-    func_01B041D0(mgr, eff, 2, 0.05f, 50, 0, 0);
+    particle_mgr_start(mgr, eff, 2, 0.05f, 50, 0, 0);
     func_01B018B0(-1, &eff->vD0, 3);
     eff->fC4 = ang;
     eff->fE8 = -6.0f;

@@ -10,14 +10,14 @@ extern void D_01B00DB8(P8Task *);
 
 extern int func_01B03678(P8Motion *);
 extern s32 func_01B07AA8(EffectScript *);
-extern s32 func_01B045D8(void *, void *);
+extern s32 particle_mgr_update(void *, void *);
 
 void ovl_09314_12c8(P8Task *s2)
 {
     s32 s0 = func_01B03678(&D_01B08468);
     s32 s1 = func_01B07AA8(&D_01B08408);
 
-    if (func_01B045D8(D_01B085F8, D_01B089D4) == 1 && s0 == 1 && s1 == 1) {
+    if (particle_mgr_update(D_01B085F8, D_01B089D4) == 1 && s0 == 1 && s1 == 1) {
         SetTaskCountdown(s2, 3, D_01B00DB8);
     }
 }

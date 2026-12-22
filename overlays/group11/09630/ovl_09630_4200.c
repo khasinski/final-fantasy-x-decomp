@@ -10,7 +10,7 @@ extern void func_01B02538(void);
 extern void func_01B06478(void *, void *);
 extern void sceVu0RotMatrix(void *, void *, float *);
 extern void func_01B01840(void *, void *, void *, s32, s32, s32);
-extern void func_01B07B38(void *, void *);
+extern void particle_mgr_free(void *, void *);
 extern P8Task *effect_task_alloc(P8TaskFn);
 extern void effect_task_enqueue(P8Task *);
 
@@ -54,7 +54,7 @@ void func_01B04380(void) {
     MeshEffect09630 *s1 = D_01B0C0B0;
     P8Task *s0;
 
-    func_01B07B38(&D_01B0BF48, &s1->objects[3]);
+    particle_mgr_free(&D_01B0BF48, &s1->objects[3]);
     MMI_COPY_VEC_A3(s1->mesh.modelRotation, s1->poses[0].rotation.f);
     MMI_COPY_VEC_A3(s1->mesh.modelPosition, s1->poses[0].position.f);
     sp0[0] = 0.0f;

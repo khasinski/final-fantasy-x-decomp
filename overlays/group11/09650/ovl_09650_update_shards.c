@@ -2,8 +2,8 @@
 #define BEGIN_SHARDS func_01B00E80
 #define END_SHARDS func_01B00FA8
 #define DRAW_SHARD func_01B010C0
-#define SET_TIMER func_01B04C40
-#define GET_MATERIAL func_01B06790
+#define SET_TIMER effect_apply_damage
+#define GET_MATERIAL particle_mgr_get_shape_anim
 #define INIT_MATERIAL func_01B075C8
 #define ALLOC_PARTICLE func_01B09E40
 #define SHARD_WORK D_01B0A478

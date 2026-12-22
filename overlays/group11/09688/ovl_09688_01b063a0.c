@@ -13,7 +13,7 @@ void func_01B063A0(void)
 {
     Scene9688 *w = D_01B0DCA8;
 
-    if (func_01B09D28(&D_01B0DBE0, D_01B0DC24) == 1 && w->done == 1) {
+    if (particle_mgr_update(&D_01B0DBE0, D_01B0DC24) == 1 && w->done == 1) {
         func_01B06710();
         MsEffectTerminate(D_01B0DBD8);
     }

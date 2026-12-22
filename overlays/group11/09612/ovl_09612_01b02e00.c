@@ -4,7 +4,7 @@
 extern u8 D_01B0A448;
 extern PartScene9612 *D_01B0A568;
 
-extern P8PObj *func_01B05CB0(void *, P8PObj *, int, int, int, P8PObjFn, float);
+extern P8PObj *particle_mgr_start(void *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void func_01B09360(BlurTrack *, int);
 extern void func_01B09468(ParticleShake *, int);
 extern void func_01B09748(void *, int, int, float, float);
@@ -27,7 +27,7 @@ void func_01B02E40(void) {
     ParticleShake *wave;
     u8 *p;
 
-    func_01B05CB0(&D_01B0A448, obj, 2, 21, 0, 0, 0.3f);
+    particle_mgr_start(&D_01B0A448, obj, 2, 21, 0, 0, 0.3f);
     copy_vec(obj->trans.f, s->vec1510);
     *(obj->rot.f + 1) = s->f1800;
     *(obj->trans.f + 1) -= 2.0f;

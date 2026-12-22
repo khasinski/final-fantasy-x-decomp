@@ -26,8 +26,8 @@ extern Ovl09289Hdr g_ovl_hdr;
 extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx;
 
-extern void fn_ovl_37f0(void *, void *, void *, int);
-extern OvlNode_09289_0890 *fn_ovl_38c8(void *, void *, int, int, float, int, int);
+extern void particle_mgr_init(void *, void *, void *, int);
+extern OvlNode_09289_0890 *particle_mgr_start(void *, void *, int, int, float, int, int);
 extern void fn_ovl_0fa8(int, void *, int);
 extern float fn_ovl_0e80(int);
 extern void fn_ovl_2990(int, P8Motion *, const P8MotCmd *);
@@ -47,10 +47,10 @@ int ovl_09289_0890(void) {
     g_ovl_ptr_4fe4 = p + 0x50000;
     g_ovl_ptr_4fe0 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_37f0(mgr, g_ovl_dat_0040, g_ovl_ptr_4fe0, 0x50000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_4fe0, 0x50000);
 
     ctx = &g_ovl_ctx;
-    node = fn_ovl_38c8(mgr, ctx, 0, 34, 1.0f, 0, 0);
+    node = particle_mgr_start(mgr, ctx, 0, 34, 1.0f, 0, 0);
     fn_ovl_0fa8(-1, &ctx->trans.v.x, 0);
     ctx->rot.v.y = fn_ovl_0e80(-1);
     ctx->trans.v.y -= 0.2f;

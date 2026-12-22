@@ -8,7 +8,7 @@
 extern u8 g_ovl_buf[];
 extern u8 g_ovl_res[];
 extern u8 g_ovl_dat_0040[];
-extern u8 g_ovl_dat_3f88[];
+extern u8 particle_apply_damage[];
 extern u8 g_ovl_dat_0568[];
 extern u8 g_ovl_dat_0580[];
 extern OvlHdr g_ovl_hdr;
@@ -18,9 +18,9 @@ extern P8PppMgr g_ovl_mgr;
 extern P8PObj g_ovl_ctx[];
 extern P8Fade g_ovl_fade[];
 
-extern void fn_ovl_38f0(void *, void *, void *, int);
+extern void particle_mgr_init(void *, void *, void *, int);
 extern void fn_ovl_10a8(int, void *, int);
-extern Ovl09158Obj *fn_ovl_39c8(void *, void *, int, int, float, int, void *);
+extern Ovl09158Obj *particle_mgr_start(void *, void *, int, int, float, int, void *);
 extern void fn_ovl_3150(void *, void *, void *);
 extern int fn_ovl_0e58(int);
 extern void fn_ovl_44f8(P8Fade *, int, int, float, float);
@@ -42,7 +42,7 @@ int ovl_09161_0a20(void)
     g_ovl_ptr_5b14 = p + 0x40000;
     g_ovl_ptr_5b10 = p;
     mgr->cfg = P8ParticleConfig(g_ovl_res, 0);
-    fn_ovl_38f0(mgr, g_ovl_dat_0040, g_ovl_ptr_5b10, 0x40000);
+    particle_mgr_init(mgr, g_ovl_dat_0040, g_ovl_ptr_5b10, 0x40000);
     n = g_ovl_hdr.count;
     ctx = g_ovl_ctx;
     dat = (n == 1) ? g_ovl_dat_0580 : g_ovl_dat_0568;
@@ -51,7 +51,7 @@ int ovl_09161_0a20(void)
         Ovl09158Obj *obj;
         u8 *q;
         fn_ovl_10a8(i, pos, 0);
-        obj = fn_ovl_39c8(mgr, ctx, 1, delay, 0.025f, 0, 0);
+        obj = particle_mgr_start(mgr, ctx, 1, delay, 0.025f, 0, 0);
         fn_ovl_10a8(i, &ctx->trans.v.x, 5);
         ctx->trans.v.y = pos[1] - 90.0f;
         obj->f64 += obj->f64;
@@ -59,7 +59,7 @@ int ovl_09161_0a20(void)
         fn_ovl_3150(q, g_ovl_res, dat);
         ctx->attachment = q;
         ctx++;
-        fn_ovl_39c8(mgr, ctx, 0, delay + 22, 0.032f, 0, g_ovl_dat_3f88);
+        particle_mgr_start(mgr, ctx, 0, delay + 22, 0.032f, 0, particle_apply_damage);
         delay += 15;
         fn_ovl_10a8(i, &ctx->trans.v.x, 5);
         ctx->trans.v.y = pos[1] - 6.0f;

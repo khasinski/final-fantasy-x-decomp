@@ -23,13 +23,13 @@ extern P8Fade g_fade_5170[];
 extern void fn_ovl_0cf0(P8Task *);
 extern void fn_ovl_0d78(struct ScriptWork *, int);
 extern void fn_ovl_0df0(struct ScriptWork *, int);
-extern void fn_ovl_40e8(P8PObj *);
+extern void effect_apply_damage_all(P8PObj *);
 
-extern void fn_ovl_3a70(P8PppMgr *, void *, void *, int);
+extern void particle_mgr_init(P8PppMgr *, void *, void *, int);
 extern float fn_ovl_1100(int);
 extern void fn_ovl_1228(int, P8Vec *, int);
 extern int fn_ovl_1b68(int);
-extern int fn_ovl_3b48(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
+extern int particle_mgr_start(P8PppMgr *, P8PObj *, int, int, int, P8PObjFn, float);
 extern void fn_ovl_32d0(void *, void *, void *);
 extern float fn_ovl_1678(int);
 extern void fn_ovl_4648(float, float);
@@ -52,7 +52,7 @@ int ovl_09136_0a10(void)
     g_ptr_51f0 = s3 + 0xC0000;
     s2 = &g_work_51f8;
     s2->cfg = op_oef2_a_get(&g_res_data, 8, 0);
-    fn_ovl_3a70(s2, g_hdr_40, g_ptr_55d0, 0x40000);
+    particle_mgr_init(s2, g_hdr_40, g_ptr_55d0, 0x40000);
     f20 = fn_ovl_1100(-1);
     fn_ovl_1228(0, &pos, 5);
 
@@ -60,7 +60,7 @@ int ovl_09136_0a10(void)
         u8 *s0;
 
         s1 = &g_obj_5240[1];
-        fn_ovl_3b48(s2, s1, 1, 0, 0x12, fn_ovl_40e8, 0.4f);
+        particle_mgr_start(s2, s1, 1, 0, 0x12, effect_apply_damage_all, 0.4f);
         copy_vec(&s1->trans, &pos);
         *(s1->rot.f + 1) = f20;
         s0 = s3 + 0x140000;
@@ -68,7 +68,7 @@ int ovl_09136_0a10(void)
         s1->attachment = s0;
 
         s1 = &g_obj_5240[0];
-        fn_ovl_3b48(s2, s1, 0, 0x14, 0, 0, 0.3f);
+        particle_mgr_start(s2, s1, 0, 0x14, 0, 0, 0.3f);
         copy_vec(&s1->trans, &pos);
         {
             float y = fn_ovl_1678(0) - 0.5f;
@@ -83,7 +83,7 @@ int ovl_09136_0a10(void)
         u8 *s0;
 
         s1 = &g_obj_5240[2];
-        fn_ovl_3b48(s2, s1, 2, 0, 0x12, fn_ovl_40e8, 0.3f);
+        particle_mgr_start(s2, s1, 2, 0, 0x12, effect_apply_damage_all, 0.3f);
         copy_vec(&s1->trans, &pos);
         *(s1->rot.f + 1) = f20;
         s0 = s3 + 0x140000;
