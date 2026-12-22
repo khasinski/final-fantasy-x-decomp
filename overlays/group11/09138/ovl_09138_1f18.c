@@ -47,7 +47,7 @@ typedef struct {
 
 extern s32 D_01B00828;
 extern ObjF80_09138_1f18 D_01B00F80;
-extern s32 D_01B0E3FC;
+extern void *D_01B0E3FC;
 
 extern int func_01B01BC8(u32);
 extern void func_01B06CB8(void *);
@@ -115,7 +115,7 @@ void ovl_09138_1f18(Task9138 *a0)
             p[0] = w->sub120;
             p[1] = D_01B00C28;
             p[2] = w->sub590;
-            p[3] = (void *)D_01B0E3FC;
+            p[3] = D_01B0E3FC;
             p[4] = D_01B0E3D0;
             p[5] = (void *)2;
             func_01B0C030(p);
@@ -153,7 +153,7 @@ void ovl_09138_1f18(Task9138 *a0)
             p[0] = w->sub220;
             p[1] = D_01B00C28;
             p[2] = w->sub6E0;
-            p[3] = (void *)D_01B0E3FC;
+            p[3] = D_01B0E3FC;
             p[4] = D_01B0E3D0;
             p[5] = (void *)1;
             func_01B0C030(p);
